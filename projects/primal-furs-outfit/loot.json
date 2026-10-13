@@ -1,0 +1,12 @@
+{
+  "delivery": "container",
+  "name": "Primal Furs Bag",
+  "description": "Open this bag to find the Primal Fur Two-Piece and Primal Fur Boots. Camp clothing fitted for HUM_F.",
+  "template_uuid": "8b582a94-68c7-48e8-9845-f903dc249d74",
+  "display_handle": "h8643fd72ge8cdg4c97g9542gc8f4acfd9bbe",
+  "description_handle": "hf62ae233g67c0g4b07gb670g6f2ad02d97aa",
+  "items": [
+    "ARM_PrimalFursOutfit",
+    "ARM_PrimalFursBoots"
+  ]
+}

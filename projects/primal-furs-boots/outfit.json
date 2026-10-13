@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "module": "PrimalFursBoots",
+  "name": "Primal Fur Boots",
+  "author": "djgLXXII",
+  "description": "Shaggy mid-calf fur boots on soft hide soles. Camp footwear fitted for HUM_F.",
+  "version": [
+    1,
+    0,
+    0,
+    0
+  ],
+  "uuid": "5cd1f5d8-fd70-4ec3-aad2-ac98da55c87e",
+  "template_uuid": "e4bd99e6-029b-4e67-baf6-6ef8fafa98d1",
+  "display_handle": "h5073bd7fg7ed8g4250gbd51g980d5d28407c",
+  "description_handle": "hc66d5a66g8f6ag458bgaaa2gf949be0e58a1",
+  "kind": "camp-boots",
+  "slot": "boots",
+  "using": "ARM_Camp_Shoes",
+  "parent_template": "6bb7a595-7646-48a9-9c44-d39f16c1c5cb",
+  "rarity": "Uncommon",
+  "value": 1,
+  "weight": 1,
+  "armor_class": null,
+  "icon": "Generated_ARM_Camp_Shoes",
+  "treasure_table": "TUT_Chest_Potions",
+  "bodies": [
+    "HUM_F"
+  ]
+}

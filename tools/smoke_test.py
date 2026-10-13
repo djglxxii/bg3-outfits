@@ -1,0 +1,93 @@
+"""Real-tool integration checks, without installing a mod or touching the profile."""
+from pathlib import Path
+import json
+import struct
+import tempfile
+import sys
+import zlib
+import xml.etree.ElementTree as ET
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from bg3outfits.build import build, required_paths, verify_pak
+from bg3outfits.model import create_project, new_manifest, PRESETS
+from bg3outfits.assets import alpha_coverage
+from bg3outfits.tools import BLENDER, ROOT, EXTERNAL, TEXCONV, run, blender_env, divine
+
+
+def main():
+    with tempfile.TemporaryDirectory(prefix="smoke-", dir=EXTERNAL) as temporary:
+        folder = Path(temporary)
+        for kind in PRESETS:
+            manifest = new_manifest("smoke-" + kind, "Smoke " + kind, kind)
+            project = create_project(folder / kind, manifest)
+            pak = build(project)
+            assert verify_pak(pak, manifest) == required_paths(manifest)
+            print(f"PASS {kind}: six-file pak")
+        manifest = new_manifest("toolchain-smoke", "Toolchain Smoke")
+        project = create_project(folder / "mesh", manifest)
+        output = run([BLENDER, "--background", "--python-exit-code", "1", "--python",
+                      ROOT / "tests/create_smoke_art.py", "--", project], env=blender_env())
+        assert "OUTFITS_SMOKE_ART=OK" in output
+        print("PASS Blender fixture export: GLB and exporter-driven GR2")
+        (project / "art/material.json").write_text(json.dumps({"normal_encoding": "bg3-ag",
+            "colors": {"Cloth_Secondary": [1, 0.1, 0.2]}, "mask_slots": ["Thighs", "Underwear_Bra"]}))
+        pak = build(project)
+        paths = verify_pak(pak, manifest)
+        assert len(paths) == 19, paths
+        for body in ("HUM_F", "HUM_M"):
+            assert f"Public/ToolchainSmoke/Assets/{body}_ARM_ToolchainSmoke_Body.GR2" in paths
+            for kind in ("BM", "NM", "PM", "MSK"):
+                assert f"Public/ToolchainSmoke/Assets/{body}_{kind}.DDS" in paths
+        for bank in ("Visuals", "Materials", "Textures"):
+            internal = f"Public/ToolchainSmoke/Content/[PAK]_ToolchainSmoke/{bank}.lsf"
+            assert internal in paths
+            target = folder / (bank + ".lsf")
+            divine("-a", "extract-single-file", "-s", pak, "-d", target, "-f", internal)
+            divine("-a", "convert-resource", "-s", target, "-d", target.with_suffix(".lsx"), "-o", "lsx")
+            tree = ET.parse(target.with_suffix(".lsx"))
+            assert tree.findall(f"./region[@id='{bank[:-1]}Bank']/node/children/node")
+            if bank == "Materials":
+                assert tree.find("./region[@id='MaterialPresetBank']") is not None
+            if bank == "Visuals":
+                assert tree.find(".//node[@id='VertexColorMaskSlots']/attribute[@value='Thighs']") is not None
+        header = (project / "src/Public/ToolchainSmoke/Assets/HUM_F_NM.DDS").read_bytes()
+        assert header[84:88] == b"DXT5" or (header[84:88] == b"DX10" and struct.unpack_from("<I", header, 128)[0] == 77)
+        print("PASS dye defaults, exact mask tags and BG3 AG normal compression")
+        settings = json.loads((project / "art/material.json").read_text())
+        settings["shader"] = "CHAR_BASE_AlphaTest_2S"
+        (project / "art/material.json").write_text(json.dumps(settings))
+        try:
+            build(project)
+        except ValueError as error:
+            assert "see-through" in str(error), error
+        else:
+            raise AssertionError("An opaque base colour was accepted for an alpha-tested shader")
+        # Left half see-through (colour still filled in), right half solid.
+        rows = b"".join(b"\0" + bytes([90, 70, 50, 0] * 8 + [120, 100, 80, 255] * 8) for _ in range(16))
+        chunk = lambda kind, data: (struct.pack(">I", len(data)) + kind + data +
+                                    struct.pack(">I", zlib.crc32(kind + data)))
+        (project / "art/textures/BM.png").write_bytes(
+            b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">IIBBBBB", 16, 16, 8, 6, 0, 0, 0)) +
+            chunk(b"IDAT", zlib.compress(rows)) + chunk(b"IEND", b""))
+        pak = build(project)
+        bank = "Public/ToolchainSmoke/Content/[PAK]_ToolchainSmoke/Materials.lsf"
+        target = folder / "AlphaMaterials.lsf"
+        divine("-a", "extract-single-file", "-s", pak, "-d", target, "-f", bank)
+        divine("-a", "convert-resource", "-s", target, "-d", target.with_suffix(".lsx"), "-o", "lsx")
+        sources = {a.get("value") for a in ET.parse(target.with_suffix(".lsx")).iter("attribute")
+                   if a.get("id") == "SourceFile"}
+        assert sources == {"Public/Shared/Assets/Materials/Characters/CHAR_BASE_AlphaTest_2S.lsf"}, sources
+        check = folder / "bm-alpha"
+        check.mkdir()
+        run([TEXCONV, "-nologo", "-y", "-f", "R8G8B8A8_UNORM", "-o", check,
+             project / "src/Public/ToolchainSmoke/Assets/HUM_F_BM.DDS"])
+        coverage = alpha_coverage(next(check.glob("*.DDS")).read_bytes())
+        assert abs(coverage["clear"] - 0.5) < 0.05, coverage
+        print("PASS alpha-tested two-sided material: opaque BM refused, BC3 keeps the cut-out alpha")
+        print("PASS skinned synthetic meshes: GLB/GR2, four DDS formats, three compiled banks, verified pak")
+    print("No game profile or installed mods were changed.")
+
+
+if __name__ == "__main__":
+    main()

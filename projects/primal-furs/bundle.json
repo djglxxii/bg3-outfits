@@ -1,0 +1,17 @@
+{
+  "module": "PrimalFurs",
+  "name": "Primal Furs",
+  "author": "djgLXXII",
+  "description": "A fur-trimmed hide two-piece and shaggy fur boots for camp, fitted for HUM_F. Find both inside the Primal Furs Bag in the Tutorial Chest.",
+  "uuid": "53c20a7f-2393-4c15-93b7-eb09faaf2a44",
+  "version": [
+    1,
+    0,
+    0,
+    4
+  ],
+  "projects": [
+    "primal-furs-outfit",
+    "primal-furs-boots"
+  ]
+}

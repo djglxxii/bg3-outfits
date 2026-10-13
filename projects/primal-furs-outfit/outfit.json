@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "module": "PrimalFursOutfit",
+  "name": "Primal Fur Two-Piece",
+  "author": "djgLXXII",
+  "description": "A hide bikini top, twisted sash and jagged hide skirt trimmed with ragged fur. Camp clothing fitted for HUM_F; the hide takes dyes.",
+  "version": [
+    1,
+    0,
+    0,
+    0
+  ],
+  "uuid": "3d73a7c9-a551-4171-a943-00d71cd98858",
+  "template_uuid": "44d21925-2d8a-4d4f-b8c0-2393932d5ca5",
+  "display_handle": "hc0fea7ddg1dbeg42e2g9c38gcf7c7130ad3b",
+  "description_handle": "h82cd0f2cgc343g473dg8548ge296992364de",
+  "kind": "camp",
+  "slot": "body",
+  "using": "ARM_Camp_Body",
+  "parent_template": "f369f4fa-2da7-4693-a147-16cfaf02bca5",
+  "rarity": "Uncommon",
+  "value": 1,
+  "weight": 1,
+  "armor_class": null,
+  "icon": "Generated_ARM_Camp_Body",
+  "treasure_table": "TUT_Chest_Potions",
+  "bodies": [
+    "HUM_F"
+  ]
+}

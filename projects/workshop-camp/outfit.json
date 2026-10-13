@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "module": "WorkshopCamp",
+  "name": "Workshop Camp Clothes",
+  "author": "djgLXXII",
+  "description": "An original camp outfit.",
+  "version": [
+    1,
+    0,
+    0,
+    0
+  ],
+  "uuid": "1f69f3bb-1cf7-49c5-aece-22b689e3ff61",
+  "template_uuid": "0bddeaa2-55bf-4a7a-b91f-99d32042d728",
+  "display_handle": "hfa177628gf0efg4c7dg826fg8f5190aafb0f",
+  "description_handle": "h822c3c25gfc06g4000g817bgaa0a8c3187c7",
+  "kind": "camp",
+  "slot": "body",
+  "using": "ARM_Camp_Body",
+  "parent_template": "f369f4fa-2da7-4693-a147-16cfaf02bca5",
+  "rarity": "Uncommon",
+  "value": 1,
+  "weight": 1,
+  "armor_class": null,
+  "icon": "Item_ARM_Leather_3",
+  "treasure_table": "TUT_Chest_Potions",
+  "bodies": [
+    "HUM_F",
+    "HUM_M"
+  ]
+}

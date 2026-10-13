@@ -1,0 +1,81 @@
+"""Authored dye defaults and body-hiding tags, shared by banks and templates."""
+import json
+import math
+import uuid
+from pathlib import Path
+from .xmlio import node, attr
+
+COLOR_PARAMETERS = {"Cloth_Primary", "Cloth_Secondary", "Cloth_Tertiary", "Accent_Color",
+                    "Leather_Primary", "Leather_Secondary", "Leather_Tertiary", "Metal_Primary",
+                    "Metal_Secondary", "Metal_Tertiary", "Custom_1", "Custom_2"}
+# Exact spellings read from the local HUM_F VisualBank, not editor display labels.
+MASK_SLOTS = {"Torso", "Shoulders", "upperarm", "Thighs", "knees", "shins", "feet", "Pants",
+              "Underwear_Bra", "Underwear_Panties", "Underwear_Panties_Tail", "Private_Parts",
+              "ModestyLeaf", "Nipple Covers", "decolletage_01", "decolletage_02", "hands",
+              "Sleeves", "lowerarm", "wrists"}
+# Vanilla character shaders that bind basecolor/normalmap/physicalmap/MSKColor, read from
+# Shared Materials.pak. The value says whether the shader discards pixels by basecolor alpha
+# (IsDiscardingPixels). AlphaTest_2S differs from AlphaTest only by RasterizerStateID 0.
+SHADERS = {"CHAR_BASE": False, "CHAR_BASE_AlphaTest": True, "CHAR_BASE_AlphaTest_2S": True}
+
+
+def settings(project: Path) -> dict:
+    path = project / "art/material.json"
+    if not path.is_file():
+        return {"normal_encoding": "rg", "colors": {}, "mask_slots": [], "shader": "CHAR_BASE"}
+    data = json.loads(path.read_text(encoding="utf-8-sig"))
+    if set(data) - {"normal_encoding", "colors", "mask_slots", "shader"}:
+        raise ValueError("Unknown art/material.json fields")
+    data.setdefault("shader", "CHAR_BASE")
+    if data["shader"] not in SHADERS:
+        raise ValueError("shader must be one of: " + ", ".join(SHADERS))
+    data.setdefault("normal_encoding", "rg")
+    data.setdefault("colors", {})
+    data.setdefault("mask_slots", [])
+    if data["normal_encoding"] not in {"rg", "bg3-ag"}:
+        raise ValueError("normal_encoding must be rg (BC5) or bg3-ag (BC3, X in alpha and Y in green)")
+    if not isinstance(data["colors"], dict) or set(data["colors"]) - COLOR_PARAMETERS:
+        raise ValueError("Unsupported material colour parameter")
+    for name, color in data["colors"].items():
+        if not isinstance(color, list) or len(color) != 3 or any(
+                type(c) not in (int, float) or not math.isfinite(c) or c < 0 or c > 1 for c in color):
+            raise ValueError(f"{name} must be three linear colour values between 0 and 1")
+    if not isinstance(data["mask_slots"], list) or any(not isinstance(s, str) or s not in MASK_SLOTS for s in data["mask_slots"]):
+        raise ValueError("Unsupported vertex colour mask slot")
+    return data
+
+
+def shader_file(shader: str) -> str:
+    return f"Public/Shared/Assets/Materials/Characters/{shader}.lsf"
+
+
+def preset_uuid(m: dict) -> str:
+    return str(uuid.uuid5(uuid.UUID(m["uuid"]), "dye-default-preset"))
+
+
+def default_preset(bank, m: dict, colors: dict):
+    resource = node(bank, "Resource")
+    attr(resource, "ID", preset_uuid(m))
+    attr(resource, "Name", m["module"] + "_DefaultColors", "LSString")
+    presets = node(resource, "Presets")
+    attr(presets, "MaterialResource", "")
+    for name, color in colors.items():
+        p = node(presets, "Vector3Parameters")
+        attr(p, "Parameter", name)
+        attr(p, "Color", "True", "bool")
+        attr(p, "Custom", "False", "bool")
+        attr(p, "Enabled", "True", "bool")
+        attr(p, "Value", " ".join(map(str, color)), "fvec3")
+
+
+def assign_preset(equipment, m: dict):
+    visual_set = node(equipment, "VisualSet")
+    attr(visual_set, "BodySetVisual", "")
+    attr(visual_set, "ShowEquipmentVisuals", "True", "bool")
+    overrides = node(visual_set, "MaterialOverrides")
+    attr(overrides, "MaterialResource", "")
+    obj = node(node(overrides, "MaterialPresets"), "Object", key="MapKey")
+    attr(obj, "MapKey", "02 Colour")
+    attr(obj, "GroupName", "02 Colour")
+    attr(obj, "ForcePresetValues", "False", "bool")
+    attr(obj, "MaterialPresetResource", preset_uuid(m))

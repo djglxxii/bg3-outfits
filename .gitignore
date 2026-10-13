@@ -1,0 +1,15 @@
+tools/external/
+dirs.json
+reference/game/
+*.pak
+__pycache__/
+*.py[cod]
+.venv/
+projects/*/src/
+projects/*/dist/
+projects/*/.build-*/
+projects/*/build-*/
+*.blend1
+*.blend2
+*.pre-outfits
+*.tmp

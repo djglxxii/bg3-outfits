@@ -1,0 +1,20 @@
+{
+  "delivery": "container",
+  "name": "Neon Campwear Bag",
+  "description": "Open this bag to find the Neon Leotard and Neon Leggings and Sneakers. Both pieces are dyable camp clothing fitted for HUM_F.",
+  "template_uuid": "1df494fd-e3e5-5c1c-9cb5-6bfa5c1a5b90",
+  "display_handle": "h0774f986gb4a0g4e6fgad4bgd88fdfa6f04a",
+  "description_handle": "h4d46ced1g0978g4710g92f6g1bf0850421a9",
+  "items": [
+    "ARM_NeonLeotard",
+    "ARM_NeonLeggings"
+  ],
+  "dependencies": [
+    {
+      "Folder": "NeonLeggings",
+      "Name": "Neon Leggings and Sneakers",
+      "UUID": "47ebabeb-3c18-4d99-8ea5-ca3ea872807b",
+      "Version64": "36028797018963969"
+    }
+  ]
+}

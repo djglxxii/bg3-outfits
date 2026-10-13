@@ -1,0 +1,154 @@
+from __future__ import annotations
+
+import json
+import math
+import re
+import uuid
+from pathlib import Path
+
+from .tools import ROOT
+
+# Facts checked against Shared.pak Stats/Generated/Data/Armor.txt and RootTemplates.
+PRESETS = {
+    "camp": ("ARM_Camp_Body", "f369f4fa-2da7-4693-a147-16cfaf02bca5", "body", 1),
+    "camp-boots": ("ARM_Camp_Shoes", "6bb7a595-7646-48a9-9c44-d39f16c1c5cb", "boots", 1),
+    "leather": ("ARM_Leather_Body", "02ae5d88-8044-43df-8363-02a2900776db", "body", 4.5),
+    "chainmail": ("ARM_ChainMail_Body", "b973e3cb-c18d-4514-ba01-ebcabbf26968", "body", 18),
+    "plate": ("ARM_Plate_Body", "95b4e2c4-759a-4d33-a2d1-4e0ee6ed4f29", "body", 20),
+    "robe": ("ARM_Robe_Body", "168b9099-19f5-44e4-b55c-e64ceb60b71f", "body", 1.8),
+    "gloves": ("ARM_Gloves_Leather", "8e34fd76-8b6d-48a5-89e3-942289bec31e", "gloves", 0.5),
+    "head": ("ARM_Helmet_Leather", "c58a1f91-ec1b-49c8-96ab-d94d4be4b584", "head", 0.5),
+    "cloak": ("ARM_Cloak", "a1978b4d-3d93-49ec-9a8b-d19171ed35d5", "cloak", 0.5),
+}
+
+# EquipmentRace Guid values from Mods/Shared[Dev]/EquipmentSettings/EquipmentRaces.lsx.
+RACES = {
+    "HUM_F": "71180b76-5752-4a97-b71f-911a69197f58",
+    "HUM_M": "7d73f501-f65e-46af-a13b-2cacf3985d05",
+    "HUM_FS": "47c0315c-7dc6-4862-b39b-8bf3a10f8b54",
+    "HUM_MS": "e39505f7-f576-4e70-a99e-8e29cd381a11",
+    "GTY_F": "06aaae02-bb9e-4fa3-ac00-b08e13a5b0fa",
+    "GTY_M": "f07faafa-0c6f-4f79-a049-70e96b23d51b",
+    "DWR_F": "b4a34ce7-41be-44d9-8486-938fe1472149",
+    "DWR_M": "abf674d2-2ea4-4a74-ade0-125429f69f83",
+    "HFL_F": "8f00cf38-4588-433a-8175-8acdbbf33f33",
+    "HFL_M": "a933e2a8-aee1-4ecb-80d2-8f47b706f024",
+    "GNO_F": "c491d027-4332-4fda-948f-4a3df6772baa",
+    "GNO_M": "5640e766-aa53-428d-815b-6a0b4ef95aca",
+    "DGB_F": "6d38f246-15cb-48b5-9b85-378016a7a78e",
+    "DGB_M": "9a8bbeba-850c-402f-bac5-ff15696e6497",
+}
+SLOTS = {"body": "Body", "boots": "Footwear", "gloves": "Gloves", "head": "Helmet", "cloak": "Cloak"}
+SLUG = re.compile(r"[a-z][a-z0-9]*(?:-[a-z0-9]+)*\Z")
+SYMBOL = re.compile(r"[A-Za-z][A-Za-z0-9_]*\Z")
+RESERVED = {"CON", "PRN", "AUX", "NUL", *(f"COM{i}" for i in range(1, 10)), *(f"LPT{i}" for i in range(1, 10))}
+
+
+def version64(version: list[int]) -> int:
+    if not isinstance(version, list) or len(version) != 4 or any(type(v) is not int for v in version):
+        raise ValueError("version must be four integers")
+    limits = (255, 255, 65535, 2147483647)
+    if any(v < 0 or v > limit for v, limit in zip(version, limits)):
+        raise ValueError("version components exceed BG3's Version64 bit widths")
+    packed = version[0] << 55 | version[1] << 47 | version[2] << 31 | version[3]
+    if packed >= 1 << 63:
+        raise ValueError("Version64 must fit a signed int64")
+    return packed
+
+
+def handle() -> str:
+    return "h" + str(uuid.uuid4()).replace("-", "g")
+
+
+def new_manifest(slug: str, name: str, kind: str = "camp", author: str = "djgLXXII") -> dict:
+    if not SLUG.fullmatch(slug) or slug.upper() in RESERVED:
+        raise ValueError("Use a lowercase slug such as ash-court-coat (no Windows device names)")
+    using, parent, slot, weight = PRESETS[kind]
+    module = "".join(part.capitalize() for part in slug.split("-"))
+    return {"schema_version": 1, "module": module, "name": name, "author": author,
+            "description": f"An original {kind} outfit.", "version": [1, 0, 0, 0],
+            "uuid": str(uuid.uuid4()), "template_uuid": str(uuid.uuid4()),
+            "display_handle": handle(), "description_handle": handle(),
+            "kind": kind, "slot": slot, "using": using, "parent_template": parent,
+            "rarity": "Uncommon", "value": 1, "weight": weight,
+            "armor_class": None, "icon": "Item_ARM_Leather_3",
+            "treasure_table": "TUT_Chest_Potions", "bodies": ["HUM_F", "HUM_M"]}
+
+
+def validate(m: dict) -> dict:
+    known = set(new_manifest("validation", "Validation"))
+    unknown = set(m) - known
+    if unknown:
+        raise ValueError("Unknown outfit.json fields: " + ", ".join(sorted(unknown)))
+    missing = known - set(m)
+    if missing:
+        raise ValueError("Missing outfit.json fields: " + ", ".join(sorted(missing)))
+    if m["schema_version"] != 1:
+        raise ValueError("Unsupported schema_version")
+    for field in ("module", "using", "icon", "treasure_table"):
+        if not isinstance(m[field], str) or not SYMBOL.fullmatch(m[field]) or m[field].upper() in RESERVED:
+            raise ValueError(f"Invalid {field}: use letters, numbers and underscores, starting with a letter")
+    if m["module"] in {"Shared", "SharedDev", "Gustav", "GustavDev", "GustavX"}:
+        raise ValueError("module must not replace a vanilla game module")
+    for field in ("uuid", "template_uuid", "parent_template"):
+        try:
+            m[field] = str(uuid.UUID(m[field]))
+        except (ValueError, TypeError, AttributeError) as exc:
+            raise ValueError(f"{field} must be a UUID") from exc
+        if m[field] == str(uuid.UUID(int=0)):
+            raise ValueError(f"{field} must not be the zero UUID")
+    if m["uuid"] == m["template_uuid"]:
+        raise ValueError("Mod UUID and template UUID must differ")
+    for field in ("display_handle", "description_handle"):
+        if not isinstance(m[field], str) or not re.fullmatch(r"h[0-9a-f]{8}g[0-9a-f]{4}g[0-9a-f]{4}g[0-9a-f]{4}g[0-9a-f]{12}", m[field]):
+            raise ValueError(f"Invalid localization {field}")
+    if m["display_handle"] == m["description_handle"]:
+        raise ValueError("Name and description need distinct localization handles")
+    for field in ("name", "description", "author"):
+        if not isinstance(m[field], str) or not m[field].strip() or any(ord(c) < 32 and c not in "\n\t\r" for c in m[field]):
+            raise ValueError(f"{field} must be nonempty XML-safe text")
+    if m["kind"] not in PRESETS or m["slot"] != PRESETS[m["kind"]][2]:
+        raise ValueError("kind and slot must match a supported preset")
+    if m["rarity"] not in {"Common", "Uncommon", "Rare", "VeryRare", "Legendary"}:
+        raise ValueError("Invalid rarity")
+    for field in ("value", "weight"):
+        value = m[field]
+        if type(value) not in (int, float) or not math.isfinite(value) or value < 0:
+            raise ValueError(f"{field} must be a finite nonnegative number")
+    if m["armor_class"] is not None:
+        if m["kind"] in {"camp", "camp-boots", "gloves", "head", "cloak"}:
+            raise ValueError("armor_class overrides are supported only on combat body armour/robes")
+        if type(m["armor_class"]) is not int or not 0 <= m["armor_class"] <= 100:
+            raise ValueError("armor_class must be an integer from 0 to 100, or null to inherit")
+    if not isinstance(m["bodies"], list) or not m["bodies"] or any(b not in RACES for b in m["bodies"]):
+        raise ValueError("bodies must contain supported body prefixes")
+    if len(m["bodies"]) != len(set(m["bodies"])):
+        raise ValueError("Duplicate bodies")
+    version64(m["version"])
+    return m
+
+
+def load(project: Path) -> dict:
+    return validate(json.loads((project / "outfit.json").read_text(encoding="utf-8-sig")))
+
+
+def project_path(value: str) -> Path:
+    candidate = Path(value)
+    if candidate.is_dir():
+        return candidate.resolve()
+    if not SLUG.fullmatch(value):
+        raise ValueError("Project must be an existing directory or a valid slug under projects/")
+    return (ROOT / "projects" / value).resolve()
+
+
+def create_project(path: Path, manifest: dict) -> Path:
+    validate(manifest)
+    if path.exists():
+        raise ValueError(f"Project already exists: {path}")
+    path.mkdir(parents=True)
+    for folder in ("art/mesh", "art/textures", "art/icon", "art/source"):
+        dest = path / folder
+        dest.mkdir(parents=True)
+        (dest / ".gitkeep").touch()
+    (path / "outfit.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+    return path

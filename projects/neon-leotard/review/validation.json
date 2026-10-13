@@ -1,0 +1,112 @@
+{
+  "body": "HUM_F",
+  "checks": {
+    "neon-leotard": {
+      "vertices": 11169,
+      "triangles": 21918,
+      "normalized_weights": true,
+      "max_influences": 4,
+      "material_count": 1,
+      "degenerate_triangles": 0
+    },
+    "neon-leggings": {
+      "vertices": 21136,
+      "triangles": 41414,
+      "normalized_weights": true,
+      "max_influences": 4,
+      "material_count": 1,
+      "degenerate_triangles": 0
+    }
+  },
+  "poses": {
+    "rest": {
+      "neon-leotard": {
+        "vertices_below_skin_by_1_5mm": 0,
+        "deepest_mm": 0,
+        "vertex_count": 11169,
+        "max_pose_displacement_mm": 0.0,
+        "above_footwear_region": {
+          "penetrating_vertices": 0,
+          "deepest_mm": 0
+        }
+      },
+      "neon-leggings": {
+        "vertices_below_skin_by_1_5mm": 168,
+        "deepest_mm": 24.71,
+        "vertex_count": 21136,
+        "max_pose_displacement_mm": 0.0,
+        "above_footwear_region": {
+          "penetrating_vertices": 0,
+          "deepest_mm": 0
+        }
+      }
+    },
+    "walking": {
+      "neon-leotard": {
+        "vertices_below_skin_by_1_5mm": 0,
+        "deepest_mm": 0,
+        "vertex_count": 11169,
+        "max_pose_displacement_mm": 30.92,
+        "above_footwear_region": {
+          "penetrating_vertices": 0,
+          "deepest_mm": 0
+        }
+      },
+      "neon-leggings": {
+        "vertices_below_skin_by_1_5mm": 169,
+        "deepest_mm": 24.71,
+        "vertex_count": 21136,
+        "max_pose_displacement_mm": 454.11,
+        "above_footwear_region": {
+          "penetrating_vertices": 1,
+          "deepest_mm": 2.27
+        }
+      }
+    },
+    "seated": {
+      "neon-leotard": {
+        "vertices_below_skin_by_1_5mm": 0,
+        "deepest_mm": 0,
+        "vertex_count": 11169,
+        "max_pose_displacement_mm": 71.87,
+        "above_footwear_region": {
+          "penetrating_vertices": 0,
+          "deepest_mm": 0
+        }
+      },
+      "neon-leggings": {
+        "vertices_below_skin_by_1_5mm": 210,
+        "deepest_mm": 24.71,
+        "vertex_count": 21136,
+        "max_pose_displacement_mm": 498.98,
+        "above_footwear_region": {
+          "penetrating_vertices": 42,
+          "deepest_mm": 5.03
+        }
+      }
+    },
+    "rest-final": {
+      "neon-leotard": {
+        "vertices_below_skin_by_1_5mm": 0,
+        "deepest_mm": 0,
+        "vertex_count": 11169,
+        "max_pose_displacement_mm": 0.0,
+        "above_footwear_region": {
+          "penetrating_vertices": 0,
+          "deepest_mm": 0
+        }
+      },
+      "neon-leggings": {
+        "vertices_below_skin_by_1_5mm": 168,
+        "deepest_mm": 24.71,
+        "vertex_count": 21136,
+        "max_pose_displacement_mm": 0.0,
+        "above_footwear_region": {
+          "penetrating_vertices": 0,
+          "deepest_mm": 0
+        }
+      }
+    }
+  },
+  "in_game_tested": false
+}

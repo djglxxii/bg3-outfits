@@ -1,0 +1,22 @@
+{
+  "blender": {
+    "version": "4.5.14",
+    "url": "https://download.blender.org/release/Blender4.5/blender-4.5.14-windows-x64.zip",
+    "sha256": "b9533d2397ac1984db4466fb23a7a4649391cca93f6e84209f9bcc60d071c8b9"
+  },
+  "lslib": {
+    "version": "1.20.4",
+    "url": "https://github.com/Norbyte/lslib/releases/download/v1.20.4/ExportTool-v1.20.4.zip",
+    "sha256": "5e02368fb8acafda9b45acba37a3f3bf507fc3d65a083a159abbeab06337190e"
+  },
+  "texconv": {
+    "version": "may2026",
+    "url": "https://github.com/microsoft/DirectXTex/releases/download/may2026/texconv.exe",
+    "sha256": "dcfdec10244e02cf5037fba089c55fb7e1326b1c8181742d77d15fa5cb5eef06"
+  },
+  "exporter": {
+    "commit": "f049a5a11b6462350971053cdcb9884b8e852e02",
+    "url": "https://codeload.github.com/Norbyte/dos2de_collada_exporter/zip/f049a5a11b6462350971053cdcb9884b8e852e02",
+    "sha256": "76a4e08f3534daee645dbab5a2b732fff3d11d0918f20cd489a90abe662ab313"
+  }
+}

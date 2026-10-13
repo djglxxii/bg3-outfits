@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "module": "NeonLeotard",
+  "name": "Neon Leotard",
+  "author": "djgLXXII",
+  "description": "A ribbed pink leotard with a scooped neckline and high-cut legs. Dyable camp clothing fitted for HUM_F.",
+  "version": [
+    1,
+    0,
+    0,
+    1
+  ],
+  "uuid": "db9d4c05-27f9-44b7-a783-4cff4b736f31",
+  "template_uuid": "74433f07-0852-46b4-b391-3f11d30e4483",
+  "display_handle": "hd3b71032gab28g43b5gac94gf59517db67eb",
+  "description_handle": "hf399ec0dga6c7g48e5g989fgfc11c9314402",
+  "kind": "camp",
+  "slot": "body",
+  "using": "ARM_Camp_Body",
+  "parent_template": "f369f4fa-2da7-4693-a147-16cfaf02bca5",
+  "rarity": "Uncommon",
+  "value": 1,
+  "weight": 1,
+  "armor_class": null,
+  "icon": "Generated_ARM_Camp_Body",
+  "treasure_table": "TUT_Chest_Potions",
+  "bodies": [
+    "HUM_F"
+  ]
+}

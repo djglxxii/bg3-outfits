@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "module": "WorkshopArmour",
+  "name": "Workshop Leather Armour",
+  "author": "djgLXXII",
+  "description": "An original leather outfit.",
+  "version": [
+    1,
+    0,
+    0,
+    0
+  ],
+  "uuid": "5e5c70cf-ad12-46bb-9491-2528bd23dc37",
+  "template_uuid": "9efc17a4-b162-4a73-a40d-370af0c17115",
+  "display_handle": "hdaad700cg5e7dg48a0g9387gd94bcf7b1bcb",
+  "description_handle": "h339c0a80g54c6g4daeg8c2dg1b77787ce85b",
+  "kind": "leather",
+  "slot": "body",
+  "using": "ARM_Leather_Body",
+  "parent_template": "02ae5d88-8044-43df-8363-02a2900776db",
+  "rarity": "Uncommon",
+  "value": 1,
+  "weight": 4.5,
+  "armor_class": null,
+  "icon": "Item_ARM_Leather_3",
+  "treasure_table": "TUT_Chest_Potions",
+  "bodies": [
+    "HUM_F",
+    "HUM_M"
+  ]
+}

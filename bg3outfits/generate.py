@@ -1,0 +1,149 @@
+from __future__ import annotations
+
+import shutil
+import xml.etree.ElementTree as ET
+from pathlib import Path
+
+from .model import validate, version64, RACES
+from .xmlio import save, node, attr, translated, write, attributes
+from .material import assign_preset, settings as material_settings
+from .loot import settings as loot_settings, container_template, container_stats, treasure_tables
+
+
+def gustav_dependency(profile_dir: str) -> dict:
+    profile = Path(profile_dir) / "modsettings.lsx"
+    if not profile.is_file():
+        raise ValueError(f"Profile missing: {profile}; launch BG3 once or set profile_dir in dirs.json")
+    tree = ET.parse(profile)
+    for entry in tree.findall(".//node[@id='ModuleShortDesc']"):
+        data = attributes(entry)
+        if data.get("Folder") == "GustavX":
+            for required in ("UUID", "Name", "Folder", "Version64"):
+                if not data.get(required):
+                    raise ValueError(f"Local GustavX dependency lacks {required}")
+            return data
+    raise ValueError("GustavX is missing from the local profile; cannot guess its version")
+
+
+def metadata(m: dict, dep: dict, extra_dependencies=()) -> ET.Element:
+    document, root = save("Config", "root")
+    node(root, "Conflicts")
+    dependencies = node(root, "Dependencies")
+    for entry in (dep, *extra_dependencies):
+        dependency = node(dependencies, "ModuleShortDesc")
+        for field in ("Folder", "Name", "UUID", "Version64"):
+            attr(dependency, field, entry[field], "int64" if field == "Version64" else "guid" if field == "UUID" else "LSString")
+        attr(dependency, "MD5", entry.get("MD5", ""), "LSString")
+        attr(dependency, "PublishHandle", entry.get("PublishHandle", "0"), "uint64")
+    info = node(root, "ModuleInfo")
+    for field, value in (("Author", m["author"]), ("Name", m["name"]), ("Folder", m["module"]),
+                         ("UUID", m["uuid"]), ("Description", m["description"]), ("Version64", version64(m["version"]))):
+        attr(info, field, value, "int64" if field == "Version64" else "FixedString" if field == "UUID" else "LSString")
+    for field in ("CharacterCreationLevelName", "LobbyLevelName", "MenuLevelName", "PhotoBooth", "StartupLevelName"):
+        attr(info, field, "")
+    attr(info, "FileSize", 0, "uint64")
+    attr(info, "MD5", "", "LSString")
+    attr(info, "NumPlayers", 4, "uint8")
+    attr(info, "PublishHandle", 0, "uint64")
+    attr(node(info, "PublishVersion"), "Version64", version64(m["version"]), "int64")
+    node(info, "Scripts")
+    modes = node(info, "TargetModes")
+    attr(node(modes, "Target"), "Object", "Story")
+    return document
+
+
+def installed_dependency(settings: dict) -> dict:
+    """Read installed game metadata; a reset profile may contain a placeholder version."""
+    from tempfile import TemporaryDirectory
+    from .tools import divine
+    pak = Path(settings["game_dir"]) / "Data/GustavX.pak"
+    with TemporaryDirectory(prefix="outfits-base-meta-") as temporary:
+        meta = Path(temporary) / "meta.lsx"
+        divine("-a", "extract-single-file", "-s", pak, "-d", meta, "-f", "Mods/GustavX/meta.lsx")
+        info = ET.parse(meta).find(".//node[@id='ModuleInfo']")
+        if info is None:
+            raise ValueError("Installed GustavX metadata has no ModuleInfo")
+        data = attributes(info)
+        if data.get("Folder") != "GustavX" or not all(data.get(k) for k in ("Name", "UUID", "Version64")):
+            raise ValueError("Installed GustavX metadata is incomplete")
+        return data
+
+
+def localization(m: dict, loot=None) -> ET.Element:
+    document = ET.Element("contentList")
+    for field, handle in (("name", "display_handle"), ("description", "description_handle")):
+        entry = ET.SubElement(document, "content", contentuid=m[handle], version="1")
+        entry.text = m[field]
+    if loot and loot["delivery"] == "container":
+        for field, handle in (("name", "display_handle"), ("description", "description_handle")):
+            ET.SubElement(document, "content", contentuid=loot[handle], version="1").text = loot[field]
+    return document
+
+
+def root_template(m: dict, visuals: dict[str, str] | None = None, *, dye_preset=False) -> ET.Element:
+    document, root = save("Templates")
+    item = node(root, "GameObjects")
+    for field, value in (("MapKey", m["template_uuid"]), ("Name", "ARM_" + m["module"]),
+                         ("Type", "item"), ("Stats", "ARM_" + m["module"]),
+                         ("ParentTemplateId", m["parent_template"]), ("Icon", m["icon"])):
+        attr(item, field, value, "LSString" if field == "Name" else "FixedString")
+    translated(item, "DisplayName", m["display_handle"])
+    translated(item, "Description", m["description_handle"])
+    equipment = node(item, "Equipment")
+    if dye_preset:
+        assign_preset(equipment, m)
+    if visuals:
+        # VisualTemplate is the dropped/world item, not the equipped garment.
+        # Keep the parent's folded clothes/shoe visual and physics together.
+        mappings = node(equipment, "Visuals")
+        for body, visual in visuals.items():
+            obj = node(mappings, "Object", key="MapKey")
+            attr(obj, "MapKey", RACES[body], "guid")
+            attr(node(obj, "MapValue"), "Object", visual)
+    return document
+
+
+def stats(m: dict) -> str:
+    lines = [f'new entry "ARM_{m["module"]}"', 'type "Armor"', f'using "{m["using"]}"',
+             f'data "RootTemplate" "{m["template_uuid"]}"', f'data "ValueOverride" "{m["value"]}"',
+             f'data "Rarity" "{m["rarity"]}"', f'data "Weight" "{m["weight"]}"']
+    if m["armor_class"] is not None:
+        lines.append(f'data "ArmorClass" "{m["armor_class"]}"')
+    return "\n".join(lines) + "\n"
+
+
+def write_generated(project: Path, m: dict, dep: dict, visuals: dict | None = None) -> Path:
+    validate(m)
+    project = project.resolve()
+    loot = loot_settings(project)
+    src = project / "src"
+    # Generated directories are replaceable only when owned by this generator.
+    if src.exists():
+        if src.resolve() != src or src.is_symlink() or (hasattr(src, "is_junction") and src.is_junction()):
+            raise ValueError("Refusing to replace a linked src directory")
+        if not (src / ".outfits-generated").is_file():
+            raise ValueError("src exists without .outfits-generated; move hand-authored files before building")
+        if not src.is_relative_to(project) or src.parent != project:
+            raise ValueError("Generated src must stay within its project")
+        shutil.rmtree(src)
+    src.mkdir()
+    (src / ".outfits-generated").write_text("Generated by outfit.py. Edit outfit.json and art/ instead.\n")
+    module = m["module"]
+    public = src / "Public" / module
+    mods = src / "Mods" / module
+    write(mods / "meta.lsx", metadata(m, dep, loot["dependencies"]))
+    write(mods / "Localization/English/english.xml", localization(m, loot))
+    write(src / f"Localization/English/{module}.xml", localization(m, loot))
+    write(public / f'RootTemplates/{m["template_uuid"]}.lsx',
+          root_template(m, visuals, dye_preset=bool(material_settings(project)["colors"])))
+    data = public / "Stats/Generated/Data/Armor.txt"
+    data.parent.mkdir(parents=True, exist_ok=True)
+    data.write_text(stats(m), encoding="utf-8")
+    if loot["delivery"] == "container":
+        if loot["template_uuid"] in {m["uuid"], m["template_uuid"]}:
+            raise ValueError("Container UUID must differ from garment and module UUIDs")
+        write(public / f'RootTemplates/{loot["template_uuid"]}.lsx', container_template(m, loot))
+        (data.parent / "Object.txt").write_text(container_stats(m, loot), encoding="utf-8")
+    treasure = public / "Stats/Generated/TreasureTable.txt"
+    treasure.write_text(treasure_tables(m, loot), encoding="utf-8")
+    return src
