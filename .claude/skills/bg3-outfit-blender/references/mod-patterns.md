@@ -1,0 +1,104 @@
+# Patterns from well-made outfit mods
+
+The evidence is in `docs/third-party-mod-study.md`: six Toolkit-built paks the user rates highly,
+measured on 2026-11-15. This file turns those findings into practice. Part 1 works with today's
+builder. Part 2 needs builder work first: don't promise it, but use it when planning.
+
+None of this has been tested in game by this repo yet. Treat it as the starting choice, and record
+the in-game result in `docs/validation.md`.
+
+## Contents
+
+1. Within the current pipeline
+2. Needs builder work
+3. Don't copy
+
+## 1. Within the current pipeline
+
+### Plan
+
+- **Dyes cover the whole garment.** In every mod studied, each MSK texel belongs to a dye region,
+  and none is left black (undyed). Plan a channel for every part, including trims and stitching,
+  unless the user wants a part to keep a fixed colour. Primal Furs' fur is one such case.
+- **Shader choice.** The best mods use a two-sided alpha-test shader even for opaque cloth. A skirt,
+  sleeve, collar or hood whose inside the camera can see should use `CHAR_BASE_AlphaTest_2S` in
+  `art/material.json`, which the builder already supports. Then keep BM alpha solid wherever
+  the cloth is opaque. Single-sided `CHAR_BASE` suits only closed, skin-tight garments.
+- **Bodies.** A garment for several bodies works best as one topology, refitted to each body with
+  its UVs intact. That is how qmdrss fits 12 bodies. One shared `art/textures/BM.png` (and NM, PM,
+  MSK) then serves every body.
+
+### Model
+
+- **Triangle budget.** Char's pieces use 3,000–9,000 triangles each: Apron body 5.5k, Witching
+  Hour body 7.6k, hat 8.6k, shoes 3.2k. The qmdrss dress uses about 44k in total, including an
+  18k belt. This repo's garments run at 22k–46k. More triangles don't make cloth read better.
+  The normal map does. Spend geometry on the silhouette, hems, folds that change the outline and
+  hard trim. Bake fine wrinkles, seams and weave into NM. `check_garment.py` reports `vertices`
+  and `triangles` among its metrics.
+- **Body under the cloth.** The Char body garments don't mask `Torso` or `Thighs`, so the body
+  stays drawn under them. That works only when the cloth clears the skin in every pose, so keep
+  the 4–7 mm offset. Mask a region only when the garment fully covers it and its pose tests show
+  skin coming through.
+
+### Skin
+
+- **Rigid parts get one influence.** Studied shoes use one influence per vertex across two bones,
+  and hats and circlets one bone. Body-transferred weights blend several bones, which bends
+  things that should stay stiff: a heel, a sole, a hat brim, a circlet, a buckle, a breastplate
+  plate. Bind them rigidly: recipe in `blender-recipes.md` §2a. Typical bones:
+
+  | Part | Bone |
+  |---|---|
+  | Hat, circlet, hood brim | `Head_M` |
+  | Heel and sole | `Ankle_*` |
+  | Toe cap | `Toes_*` |
+  | Buckle or plate on the chest | `Chest_M` |
+  | Buckle or plate on the belly | `Spine1_M` |
+
+  Cloth around a rigid part still blends, so the seam between the two needs smoothing.
+
+### Textures
+
+- **BM is greyscale where dyes apply.** All the studied BMs are essentially grey, with saturation
+  0.01–0.02, and the dyes supply every colour. Char's cloth sits around 0.73 stored (sRGB); the
+  darker Queen dress around 0.35. Put shading, AO, wear and material detail in the grey values.
+  Keep hue out.
+- **NM and PM.** The NM layout matches this repo's `bg3-ag`: R 0, G = Y in DirectX convention,
+  A = X, B = Z. PM blue stays at 1.0, and metal (R) is 0 on cloth and 1 on metal parts. Char's
+  cloth roughness (G) averages about 0.5, with a spread of only 0.01–0.06. The repo's in-game
+  finding that 0.44 looked wet on Neon spandex still stands. Use the art workflow's
+  per-material values and vary them with the texture.
+- **Sizes.** Body pieces are 2048. Hats, shoes and gloves are 1024, small trims 512. The mods
+  often ship PM at half the BM's size. The builder converts each PNG at its own size, so
+  smaller maps for accessories work.
+- **Several pieces share one atlas.** Maid Dress packs the choker into the dress's texture
+  set, giving each piece its own MSK. This repo joins parts into one mesh with one material
+  anyway, so one atlas per item is the norm here.
+
+## 2. Needs builder work
+
+Each of these would change `bg3outfits/` (`generate.py`, `assets.py` or `material.py`) and needs a
+unit test and an in-game check. Raise them with the user as options. Don't hand-edit `src/`: the
+builder regenerates it.
+
+| Pattern | What the mods do | What the builder would need |
+|---|---|---|
+| Race map for bodies you didn't fit | Copy the parent template's whole `Equipment > Visuals` map (and `ParentRace`), replacing only the fitted races | Read the parent's map from `reference/game/RootTemplates.lsx` and write it with the fitted entries swapped. Today it writes the fitted bodies only. Whether the game merges or replaces per race is unverified |
+| Several meshes per item | One GR2, several meshes, each with its own material and texture set (body + pants, shoe + skin piece) | Accept several meshes per body, one `Objects` entry and material each |
+| Skin pieces under footwear and gloves | Mask `feet`/`shins`/`knees` (or `hands`/`wrists`) and draw a trimmed copy of the vanilla limb with the vanilla skin material (HUM_F `5e46e917-0c94-44ae-a41e-96428aa5ea32`; Larian's `BarbarianMagical_B_Gloves` does the same) | Cut the piece at build time from the local body extract. It is Larian geometry, so it must never be committed. Look up the skin material for each body in `reference/game/` |
+| Forced dye preset | `MaterialPresets "02 Colour"` with `ForcePresetValues=True`, plus `Custom=True` overrides | A switch in `material.py:assign_preset`. Neon's colours show with `False` today |
+| Custom inventory icons | Tooltip and controller icon DDS, a 512 BC3 atlas, `GUI/<atlas>.lsx`, `GUI/metadata.lsf` | A new build step. The bg3-data MCP's `bg3_icon_*` tools may help; they are untested here |
+| Cloth physics | `Cloth` flag, `COLOR_0` red as cloth weight (0 pinned, 255 free), `<mesh>_1` proxies and `ClothProxyMapping` `<gr2>.<mesh>.<index>` | Physics resources plus multi-mesh support. The universal-modder note's mapping form disagrees with what qmdrss ships |
+| Dropped-item look | Its own `VisualTemplate` and `PhysicsTemplate` (qmdrss) | The builder keeps the parent's folded-clothes visual on purpose (`generate.py:96`) |
+
+## 3. Don't copy
+
+- **LOD copies.** One mod ships LOD1/LOD2 identical to LOD0. That only costs memory. A single LOD
+  at distance 0 is what the others ship and what the builder writes.
+- **Assets.** These mods' meshes, textures, icons and UUIDs belong to their authors. Learn the
+  structure from `reference/game/mods*/` locally, and never copy their files, UUIDs or texture
+  content into a project.
+- **Combat stats on camp clothes.** The Char items are Legendary combat armour. That is their
+  choice. `AGENTS.md` still rules here: no AC on camp clothes, and armour inherits a verified
+  combat parent.

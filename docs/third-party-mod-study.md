@@ -1,0 +1,210 @@
+# What six well-made outfit mods do
+
+Studied on 2026-11-15. The user supplied six third-party outfit paks in `temp/`.
+They were extracted, converted to LSX and glTF, and measured locally under
+`reference/game/mods*/`, which Git ignores. None of their files, textures or meshes
+are in this repository; this page records only observations and numbers.
+
+These are facts about shipped files, not in-game tests by this repo. Where a mod
+differs from this builder, the difference is noted below. None of those differences
+has been tried here yet.
+
+| Mod | Author | Items | Bodies with fitted meshes |
+| --- | --- | --- | --- |
+| Cursed Apron | Char | body (with and without pants), shoes | HUM_F |
+| Maid Dress | Char | dress, skirt, gloves, shoes, choker | HUM_F |
+| Ribbon Requiem | Char | body, plus a dyeable variant | HUM_F |
+| Witching Hour | Char | body, hat, shoes | HUM_F |
+| Eternal Queen Set (`qmdrss`) | Skirbie | dress, boots, gloves, headwear, hammer, in armour and camp versions | HUM_F/M/FS/MS, GTY_F/M, TIF_F/M/FS/MS, ELF_M/MS |
+| Tifa Bunny Bustier | Ninu | bustier, boots, gloves, head | HUM_F |
+
+All six were made with the Larian Toolkit:
+- one resource per LSX file, named by UUID
+- banks under `Public/<Module>/Content/[PAK]_<Module>/`, the placement this repo adopted after the invisible-Neon fix
+- an `.xml` sidecar beside each GR2
+
+## Body coverage
+
+- **Root templates copy the parent's whole race map.** Each mod template's
+  `Equipment > Visuals` repeats the parent template's map and replaces only the
+  races it fitted. Its `ParentRace` entries are copied too.
+  - Example: the Cursed Apron body's map equals vanilla `ARM_Bard_A`
+    (`da345d08-2186-4e4a-857c-3fd6a104cec6`) for all 16 races listed. The one
+    exception is Human Female, which points at the mod's own visual.
+- **Vanilla does the same.** `ARM_Bard_A` carries its own full 16-race map rather
+  than relying on its parent `ARM_Leather`, which lists 14 races.
+- **What isn't listed.** Neither lists elves, half-elves or tieflings, which reach
+  human visuals through `DefaultParent` in EquipmentRaces. Half-orcs point at the
+  strong-human visuals.
+- **This builder lists only the fitted bodies.** `generate.py:root_template` writes
+  no entries for the others. Whether the game then falls back to the parent's map
+  for those races is still unverified (see `validation.md`).
+- **One topology for every body.** qmdrss gives each piece the same vertex and
+  triangle counts on HUM_F, HUM_M, HUM_MS and GTY_F/M. One garment was refitted to
+  each body with its UVs intact, so every body shares one texture set.
+
+## Visual structure
+
+- **Several meshes per visual.** One GR2 holds several meshes, each its own
+  `Objects` entry with its own material:
+  - Apron "with pants": body and pants
+  - Witching Hour body: body and pants
+  - every shoe: the shoe and a skin piece
+  - qmdrss: 5–9 pieces per body
+- **Single LOD.** The Char mods and qmdrss ship LOD0 only, with LOD distance 0. Tifa
+  adds LOD1 and LOD2 visuals that are identical copies of LOD0.
+- **One UV channel** on every mesh.
+- **Skin pieces.**
+  - Footwear masks `feet`, `shins` and `knees`, then draws its own trimmed lower
+    legs (`HUM_F_NKD_Body_A_Dummy_Legs_Mesh`, 1,922 vertices). That piece uses the
+    vanilla HUM_F skin material `5e46e917-0c94-44ae-a41e-96428aa5ea32`.
+  - The trim means no skin exists under the boot to poke through.
+  - Larian does the same: `HUM_F_ARM_BarbarianMagical_B_Gloves` has a
+    `_Wrists_Mesh` piece with that material.
+  - qmdrss draws body pieces with the matching vanilla skin material for each body.
+  - Skin pieces have black `COLOR_0`.
+  - These pieces are cut from Larian's body mesh. In this repo such a piece could
+    only be generated at build time from the local extract, never committed.
+- **Mask slots seen.**
+  - body: `Pants`, `Sleeves`, `Dragonborn Attachments`, `Underwear_Bra`,
+    `Underwear_Panties`, `Underwear_Panties_Tail`, `Private_Parts`, `ModestyLeaf`,
+    `Nipple Covers`
+  - footwear: `feet`, `shins`, `knees`
+  - gloves: `hands`, `wrists`, `lowerarm`, `Sleeves`
+  - Tifa: `upperarm`
+- **Torso masking differs.** The Char body garments do not mask `Torso` or
+  `Thighs`, so the body stays under the cloth. qmdrss masks `Torso`, `Thighs`,
+  `decolletage_01/02` and `Shoulders`, and draws its own body piece instead.
+- **`SupportsVertexColorMask`.** Visuals that list masks set it to `True`. This
+  builder writes `False`; whether that matters is untested.
+
+## Mesh size
+
+Triangle counts are from glTF read back from each GR2. Triangles, unlike vertices,
+don't change when the GR2 splits vertices at UV seams.
+
+| Piece | Triangles |
+| --- | --- |
+| Cursed Apron body / pants | 5,492 / 978 |
+| Cursed Apron boots / skin piece | 6,614 / 3,390 |
+| Witching Hour body / pants / hat / shoes | 7,638 / 7,317 / 8,588 / 3,234 |
+| Queen dress, all HUM_F pieces | about 43,600, of which the belt alone is 18,046 |
+| Queen heels | 10,968 |
+| Tifa bustier pieces | 192–3,588 each |
+| Ribbon Requiem body | 131,766 (an outlier) |
+| This repo: Neon leotard | 21,918 |
+| This repo: Neon leggings and sneakers | 41,414 |
+| This repo: Primal Furs top and skirt | 46,194 |
+
+The Char pieces use 3,000–9,000 triangles each and get their detail from the
+normal map. qmdrss spends its triangles on silhouette and trim, such as the
+belt.
+
+## Skin weights
+
+- **Body pieces** use up to 4 influences per vertex.
+- **Rigid pieces** use one influence per vertex:
+  - shoes: two bones
+  - hats and circlets: one bone
+
+  So heels, brims and circlets move without bending.
+
+## Materials and shaders
+
+- **Shaders.**
+  - All Char materials use `CHAR_BASE_AlphaTest_2S_Dither` (MaterialType 13), even
+    for opaque cloth.
+  - qmdrss uses `CHAR_BASE_AlphaTest`, with MaterialType 4 on the circlet. Its
+    hammer uses `CHAR_BASE_GM_SSS` with a glow map and `GlowMultiplier` 30.
+  - Tifa uses `CHAR_BASE_AlphaTest_2S_VertCut_VT` with virtual textures.
+  - **MaterialType is not tied to the shader.** In vanilla `HumanArmor` and
+    `Materials` banks it varies (4, 13, 22, 30–48) on the same shader. The builder
+    writes 4, which vanilla also uses and which rendered on Neon.
+  - None uses plain `CHAR_BASE`. The two-sided variants presumably avoid holes
+    where the camera sees inside a skirt, sleeve or collar. That is unconfirmed;
+    see the art workflow's see-through materials section.
+- **Parameters.** The Toolkit writes every shader parameter. Colour parameters
+  (`Cloth_*`, `Leather_*`, `Metal_*`, `Accent_Color`, group "02 Colour") are
+  `Enabled=False` in the material, because the template supplies them. Scalars:
+  `DitherOffset` 1.1618, `Reflectance` 0.5, `Dirt` 0, `Blood` 0.
+- **Shared texture sets.** Maid Dress's choker shares the dress's BM/NM/PM, and
+  each of its six materials has its own MSK. One texture atlas can serve several
+  pieces with different dye layouts.
+
+## Dye presets
+
+- **What the templates do.** Each template's `MaterialOverrides` has a
+  `MaterialPresets` entry, `02 Colour`, with `ForcePresetValues=True`. It points at
+  either a vanilla preset (Char) or the mod's own `MaterialPresetBank` (qmdrss,
+  Tifa). Per-parameter overrides with `Custom=True` follow: `Color_01..03`, or
+  `Cloth_*`/`Leather_*`/`Metal_*`/`Custom_*`.
+- **This builder** writes its own preset with `ForcePresetValues=False`. Neon's
+  default colours still showed in game.
+
+## Textures
+
+Measured on mip 0, decoded with texconv without colour-space conversion.
+
+| Map | Format | Findings |
+| --- | --- | --- |
+| BM | BC1 (DXT1); the bank declares sRGB | **Greyscale**: mean saturation 0.01–0.02. Char cloth's median stored value is 186–189 (about 0.73); the Queen dress's is about 90. Cut-outs use BC1's 1-bit alpha, which stores clear texels as black. |
+| NM | BC3 (DXT5), full resolution | R = 0, G = Y, A = X, B = Z. Z rebuilt from A and G correlates with blue at 0.97–0.98. That is this repo's `bg3-ag` layout with DirectX green. |
+| PM | BC1, often half the BM's size (1024 beside a 2048 BM) | R (metal) is 0 on cloth and 255 on metal parts: about 10% of Maid Dress, about half of the Queen dress. G (roughness) means 0.49–0.51 on Char cloth with a spread of 0.01–0.06 (0.15 on Maid Dress, which includes metal parts), and 0.31 on the Queen dress. B is about 1.0. Ribbon Requiem is an outlier: R is about 0.69 everywhere. |
+| MSK | BC1, full resolution | **Every texel is in a dye region**; none is black. The regions use 2–4 colours from (1, 0, 0), (1, 0.5, 0), (0.5, 0, 1) and (0, 1, 0.5). Tifa also uses (1, 0.73, 0) and (0, 0.73, 1). Which parameter each colour selects has not been verified here, beyond Neon's in-game result in the art workflow. |
+
+- **Sizes.** Body textures are 2048. Accessories are 1024 or 512.
+- **Bank sizes.** Toolkit texture banks declare `Width`/`Height` as one eighth of
+  the real size, so the engine evidently doesn't rely on those values.
+
+## Cloth physics (qmdrss)
+
+- **Flag.** The simulated meshes and the body piece carry the `Cloth` flag.
+- **Paint.** `COLOR_0` red is the cloth weight: 0 is pinned, 255 hangs free.
+  Non-cloth meshes are white.
+- **Proxies.** The GR2 appends a proxy copy of each simulated mesh, named
+  `<mesh>_1` and carrying no metadata.
+- **Mapping.** `ClothProxyMapping` entries read `<gr2>.<mesh>.<index>`, where the
+  index points at those proxies. The universal-modder field note's `..N` form
+  disagrees with this.
+
+## Icons and items
+
+- **Icons.** Every mod ships custom icons:
+  - `Mods/<Mod>/GUI/Assets/Tooltips/ItemIcons` and
+    `ControllerUIIcons/items_png`, with `AssetsLowRes` variants
+  - a 512 BC3 atlas at `Public/<Mod>/Assets/Textures/Icons/`
+  - its `Public/<Mod>/GUI/<atlas>.lsx` (`IconUVList`, `TextureAtlasInfo`)
+  - `Mods/<Mod>/GUI/metadata.lsf`
+
+  This builder reuses the parent's icon.
+- **Char items** use combat-armour stats parents and Legendary or VeryRare rarity:
+  - `ARM_Bard`
+  - `ARM_Robe_Body_Sorcerer`
+  - `ARM_Leather_Body_Druid`
+  - `ARM_Boots_Leather`
+  - `ARM_Hat_Wizard_D`
+  - `ARM_Cloak`, used for a choker
+  - `ARM_Gloves_Leather`
+- **qmdrss** ships armour and camp (`_Vanity_Body_Generic_Rich`) versions of the
+  same look. It also sets its own dropped-item `VisualTemplate` and
+  `PhysicsTemplate`, and equip and unequip sounds.
+
+## What this means for the builder
+
+Already the same as these mods:
+- `[PAK]_` bank placement
+- a single LOD at distance 0
+- one UV channel
+- `bg3-ag` normals
+- a BC1 MSK
+- PM blue at 1.0
+- a neutral BM under dyes
+
+Differences, none tested here:
+1. Only fitted bodies are written to the race map; the mods copy the parent's map.
+2. One mesh and one material per visual. Multi-piece visuals and skin pieces need
+   builder support.
+3. `ForcePresetValues=False`, and `SupportsVertexColorMask=False`.
+4. No custom icons, cloth or dropped-item visual.
+5. BM is written as BC3 sRGB. That is larger than the mods' BC1, but it keeps
+   colour under clear alpha.

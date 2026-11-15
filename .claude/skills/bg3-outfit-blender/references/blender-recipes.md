@@ -1,0 +1,230 @@
+# Blender recipes for BG3 garments
+
+These snippets were run headless against `reference/game/bodies/HUM_F/HUM_F_reference.blend` in the
+portable Blender 4.5.14. They export a GLB that Divine 1.20.4 converts into a skinned GR2: one mesh,
+one primitive, `JOINTS_0`/`WEIGHTS_0`, 82 joints, model `Dummy_Root`. That is what `bg3outfits/assets.py`
+checks. The same code works headless and through the Blender MCP's `execute_blender_code`.
+
+Names in the reference scenes:
+
+| Object | Name |
+|---|---|
+| Armature | `Armature` (82 bones, unique `ls_properties.export_order`) |
+| Body, LOD0 | `<BODY>_NKD_Body_A_Mesh`, parented and bound to `Armature`; `lod_distance` 6.0 |
+| Body, LOD1 | `<BODY>_NKD_Body_A_Mesh_LOD1`, hidden |
+
+Bones: `Root_M`, `Spine1_M`, `Spine2_M`, `Chest_M`, `Neck_M`, `Head_M`, `Scapula_*`, `Shoulder_*`,
+`Elbow_*`, `Wrist_*`, `Hip_*`, `Knee_*`, `Ankle_*`, `Toes_*`, plus twist and finger bones. In these scenes
+Z is up and the body faces +Y.
+
+## Contents
+
+1. Transfer weights from the body
+2. Smooth weights on hanging panels
+   - 2a. Bind rigid parts to one bone
+3. Pose the garment
+4. Set up the export scene and export a GLB
+5. Preview in Blender
+6. Pitfalls
+
+## 1. Transfer weights from the body
+
+Transfer from the LOD0 body, not LOD1. Weight each part from the body directly beneath it, not from a
+band higher up.
+
+```python
+import bpy
+rig = bpy.data.objects["Armature"]
+body = bpy.data.objects["HUM_F_NKD_Body_A_Mesh"]
+garment = bpy.data.objects["HUM_F_ARM_<Module>_Body"]
+
+bpy.ops.object.mode_set(mode="OBJECT") if bpy.context.object and bpy.context.object.mode != "OBJECT" else None
+bpy.ops.object.select_all(action="DESELECT")
+bpy.context.view_layer.objects.active = garment
+garment.select_set(True)
+
+dt = garment.modifiers.new("WeightsFromBody", "DATA_TRANSFER")
+dt.object = body
+dt.use_vert_data = True
+dt.data_types_verts = {"VGROUP_WEIGHTS"}
+dt.vert_mapping = "POLYINTERP_NEAREST"       # nearest face, interpolated
+dt.layers_vgroup_select_src = "ALL"
+dt.layers_vgroup_select_dst = "NAME"
+bpy.ops.object.datalayout_transfer(modifier=dt.name)   # "Generate Data Layers": creates the bone groups
+bpy.ops.object.modifier_apply(modifier=dt.name)
+
+bpy.ops.object.vertex_group_limit_total(group_select_mode="ALL", limit=4)   # Divine keeps 4
+bpy.ops.object.vertex_group_clean(group_select_mode="ALL", limit=0.0001)
+bpy.ops.object.vertex_group_normalize_all(group_select_mode="ALL", lock_active=False)
+
+if not any(m.type == "ARMATURE" for m in garment.modifiers):
+    garment.modifiers.new("Armature", "ARMATURE").object = rig
+garment.parent = rig
+garment.matrix_parent_inverse = rig.matrix_world.inverted()
+lp = garment.data.ls_properties                  # needs io_scene_dos2de enabled
+lp.rigid, lp.cloth, lp.lod, lp.lod_distance, lp.export_order = False, False, 0, 0.0, 0
+```
+
+`tools/create_neon_campwear.py:378` (`transfer_weights`) does the same thing by hand: the nearest point
+on the body triangle, barycentric weights, top four, normalized. Use it when a part needs a custom
+source, such as weights from a lower body region.
+
+Footwear and other parts that hang below or away from the body can pick up the wrong bones from the
+nearest face. A strap might get the arm and a skirt hem the thigh. Check these parts in the pose tests.
+Paint them, or give them a smooth gradient between two bones: for example `Spine1_M → Chest_M →
+Scapula_L` on a strap, with a smoothstep falloff.
+
+## 2. Smooth weights on hanging panels
+
+Smooth only the selected panel's vertices. The smooth operator needs Weight Paint mode, and vertex
+selection masking keeps the rest of the garment untouched (tested):
+
+```python
+for v in garment.data.vertices:
+    v.select = <panel test, e.g. a face attribute or v.co.z < hip height>
+garment.data.use_paint_mask_vertex = True
+bpy.ops.object.mode_set(mode="WEIGHT_PAINT")
+bpy.ops.object.vertex_group_smooth(group_select_mode="ALL", factor=0.5, repeat=5, expand=0.0)
+bpy.ops.object.mode_set(mode="OBJECT")
+garment.data.use_paint_mask_vertex = False
+bpy.ops.object.vertex_group_limit_total(group_select_mode="ALL", limit=4)
+bpy.ops.object.vertex_group_normalize_all(group_select_mode="ALL", lock_active=False)
+```
+
+Primal Furs lesson: smoothing body-derived weights across the skirt removed the seat clipping in the
+idle stance. The front and back points stopped splitting between the legs. Re-run the pose tests after
+smoothing.
+
+### 2a. Bind rigid parts to one bone
+
+Heels, soles, hat brims, circlets, buckles and armour plates should move without bending. The
+studied mods give them one influence per vertex: hats and circlets on one bone, shoes on two bones
+(`docs/third-party-mod-study.md`). Transferred body weights blend several bones and make these parts
+flex. Run this before joining the part into the garment. The check script's limit of 4 and its
+normalization still pass afterwards.
+
+Tested on the HUM_F reference scene: a part bound to `Head_M` followed a 34° head turn by 128 mm. Its
+edge lengths changed by less than 1e-7 m, and every vertex had exactly one influence.
+
+```python
+def make_rigid(obj, bone_name, rig):
+    """Bind every vertex of obj to one bone at full weight."""
+    for vg in list(obj.vertex_groups):
+        obj.vertex_groups.remove(vg)
+    group = obj.vertex_groups.new(name=bone_name)
+    group.add(range(len(obj.data.vertices)), 1.0, "REPLACE")
+    if not any(m.type == "ARMATURE" for m in obj.modifiers):
+        obj.modifiers.new("Armature", "ARMATURE").object = rig
+    obj.parent = rig
+    obj.matrix_parent_inverse = rig.matrix_world.inverted()
+
+make_rigid(bpy.data.objects["<circlet part>"], "Head_M", bpy.data.objects["Armature"])
+```
+
+For a part already inside the joined garment, select its vertices (by a face attribute or a vertex
+group), remove them from every other group, and add them to the one bone at 1.0. A shoe usually needs
+two rigid zones: the heel and sole on `Ankle_*`, the toe cap on `Toes_*`. Hard edges between the zones
+are fine where the real shoe bends at the ball of the foot. Where rigid trim meets cloth, smooth a
+narrow band of the cloth side only (§2), and pose-test the join.
+
+## 3. Pose the garment
+
+`scripts/check_garment.py` builds its test poses from the skeleton's own axes. "Up" runs from `Root_M`
+to `Head_M`, "forward" from ankle to toes, and "lateral" is derived from those two. The axes are
+converted into each bone's local frame, so the same code works for every body. It was verified on
+HUM_F: hips and shoulders reach the requested angles, the knees bend backward, and the counter-rotated
+spine and hips have net rotation 0.
+
+To show a pose to the user without changing the saved file, reuse its functions:
+
+```python
+ns = {"__name__": "bg3_check_garment"}
+exec(open(r"C:\src\Outfits\.claude\skills\bg3-outfit-blender\scripts\check_garment.py").read(), ns)
+rig = bpy.data.objects["Armature"]
+for pb in rig.pose.bones:
+    pb.rotation_mode = "QUATERNION"; pb.rotation_quaternion = (1, 0, 0, 0)
+for bone, axis, degrees in ns["_poses"](rig)["sit"]:
+    ns["_rotate"](rig, bone, axis, degrees)
+bpy.context.view_layer.update()
+# ...screenshot or render..., then clear the pose again before saving
+```
+
+Rotating `Root_M` moves the whole body. To move only the pelvis against the torso, counter-rotate
+`Spine1_M` and both `Hip_*` bones. The `pelvis-*` poses and `contrapposto` do this. BG3's idle stance
+moves the pelvis, so leg swings alone miss seat clipping.
+
+## 4. Set up the export scene and export a GLB
+
+Export from a scene that holds only the garment and its armature. The workbench usually also holds the
+body, old pieces and helpers, and two things break the export there:
+- a hidden armature gives a GLB with no skin, and Divine fails with a null reference
+- another mesh bound to the same skeleton but not parented to it stops the exporter writing joint data
+
+Linking the same objects into a new scene keeps one source of truth:
+
+```python
+rig = bpy.data.objects["Armature"]
+garment = bpy.data.objects["HUM_F_ARM_<Module>_Body"]
+scene = bpy.data.scenes.get("Export") or bpy.data.scenes.new("Export")
+for obj in (rig, garment):
+    if obj.name not in scene.objects:
+        scene.collection.objects.link(obj)
+bpy.context.window.scene = scene
+for obj in scene.objects:
+    obj.hide_set(False)
+    obj.select_set(obj in (rig, garment))
+bpy.context.view_layer.objects.active = garment
+bpy.context.scene.ls_properties.xflip_on_export = False
+
+# run check_garment.py here: it must report no FAIL
+
+result = bpy.ops.export_scene.gltf(
+    filepath=r"C:\src\Outfits\projects\<slug>\art\mesh\HUM_F.glb",
+    export_format="GLB", export_materials="NONE", use_selection=True, use_active_scene=True,
+    export_tangents=True, export_animations=False)
+assert result == {"FINISHED"}, result
+```
+
+These are the settings the repo's own generators use (`tools/create_neon_campwear.py`,
+`tests/create_smoke_art.py`). The builder runs Divine's
+`convert-model -i glb -o gr2 -e apply-basis-transforms` itself. To export a GR2 directly, use
+`bpy.ops.export_scene.dos2de_gltf(filepath=...\HUM_M.gr2, use_selection=True)`. Keep only one format
+per body in `art/mesh/`.
+
+To check an export before building, run the builder's own conversion and read the result back:
+
+```powershell
+$div = "tools\external\lslib\Packed\Tools\Divine.exe"
+& $div -g bg3 -a convert-model -s <in.glb> -d <out.GR2> -i glb -o gr2 -e apply-basis-transforms
+& $div -g bg3 -a convert-model -s <out.GR2> -d <back.gltf> -i gr2 -o gltf
+```
+
+Then confirm that `back.gltf` has 1 mesh, 1 primitive, `JOINTS_0` and `WEIGHTS_0`, and 1 skin.
+Write both files to the scratchpad, not to the repo.
+
+The committed `art/source/<BODY>.blend` must not contain Larian geometry. Save the export scene's
+garment and armature there: `tools/finalize_neon_sources.py` shows one way. Keep the body in the
+ignored workbench.
+
+## 5. Preview in Blender
+
+- Set `scene.view_settings.view_transform = "Standard"`. AgX washes the colours out. Read the enum
+  items first if a script sets this.
+- BG3 normal maps use DirectX green, so invert green in the preview. The `bg3-ag` packing stores
+  X in alpha and Y in green.
+- `preview_material` in `tools/texture_neon_campwear.py:758` builds a preview that flips green and
+  emulates the dye mask channels from `material.json` colours. Copy its approach for a new outfit.
+- Render front, back and three-quarter views, plus close-ups of the areas the docs name (torso, back
+  of the knees, footwear, hems). Save them to `projects/<slug>/review/` and show them to the user.
+
+## 6. Pitfalls
+
+- Look shader nodes up by `type`, never by name. Names are localized.
+- Switch to Object Mode before operators. A blend saved in Sculpt or Edit mode makes operators fail on
+  context.
+- Blender's glTF exporter skips hidden objects. Make visibility explicit before every export.
+- Vanilla GR2 meshes split vertices along UV seams. The reference body keeps all 9,359 of them. Leave
+  the body alone; `check_garment.py` treats vertices at the same position as connected, so seams don't
+  read as self-intersections.
+- Copying positions between a Z-up blend and a Y-up import: `(x, y, z) → (x, z, -y)`. Replacing
+  `obj.data` loses the vertex groups. Replace the object instead.

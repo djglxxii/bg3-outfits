@@ -1,6 +1,7 @@
 tools/external/
 dirs.json
 reference/game/
+temp/
 *.pak
 __pycache__/
 *.py[cod]
