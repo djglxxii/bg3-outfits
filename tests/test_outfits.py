@@ -3,16 +3,19 @@ import json
 import struct
 import tempfile
 import unittest
+import uuid
 import xml.etree.ElementTree as ET
 from pathlib import Path
 from unittest.mock import patch
 
-from bg3outfits.assets import meshes, texture_source, content_dir, alpha_coverage
+from bg3outfits.assets import meshes, texture_source, content_dir, alpha_coverage, asset_uuid
 from bg3outfits.build import required_paths, verify_pak, source_hash
 from bg3outfits.deploy import enable_profile, disable_profile
 from bg3outfits.bundle import load_bundle, members, assemble, required_bundle_paths
-from bg3outfits.generate import write_generated, root_template, localization, metadata, stats, gustav_dependency
-from bg3outfits.model import new_manifest, validate, version64, create_project, load as load_manifest
+from bg3outfits.generate import (write_generated, root_template, race_entries, localization, metadata, stats,
+                                 gustav_dependency)
+from bg3outfits.model import new_manifest, validate, version64, create_project, load as load_manifest, RACES
+from bg3outfits.reference import race_map, ZERO
 from bg3outfits.xmlio import attributes
 from bg3outfits.tools import decode
 from bg3outfits.material import settings as material_settings, preset_uuid, shader_file
@@ -20,6 +23,73 @@ from bg3outfits.loot import settings as loot_settings, bag_entry, bag_table, tre
 
 DEP = {"Folder": "GustavX", "Name": "GustavX", "UUID": "cb555efe-2d9e-131f-8195-a89329d218ea",
        "Version64": "145241946983300916"}
+
+
+def fake(name: str) -> str:
+    """A synthetic, obviously non-Larian ID for the root-template fixture."""
+    return str(uuid.uuid5(uuid.NAMESPACE_OID, "outfits-test:" + name))
+
+
+# A tiny synthetic RootTemplates.lsx in LSLib's shape. Race keys are the EquipmentRace GUIDs the
+# builder already uses; every template and visual ID is made up.
+MAPPED, CHILD = fake("ARM_Fixture_Map"), fake("ARM_Fixture_Child")
+FIXTURE_VISUALS = ((RACES["HUM_M"], (fake("vis:HUM_M:a"), fake("vis:HUM_M:b"))),
+                   (RACES["HUM_F"], (fake("vis:HUM_F:a"), fake("vis:HUM_F:b"))),
+                   (RACES["GTY_F"], (fake("vis:GTY_F"),)))
+FIXTURE_PARENT_RACE = ((RACES["GTY_F"], ZERO), (RACES["DGB_F"], RACES["DGB_M"]))
+
+
+def fixture_template(name, key, parent="", equipment=""):
+    children = f'<children><node id="Equipment"><children>{equipment}</children></node></children>' if equipment else ""
+    return (f'<node id="GameObjects"><attribute id="MapKey" type="FixedString" value="{key}" />'
+            f'<attribute id="Name" type="LSString" value="{name}" />'
+            f'<attribute id="ParentTemplateId" type="FixedString" value="{parent}" />{children}</node>')
+
+
+def fixture_map(name, entries, *, many):
+    objects = "".join(
+        f'<node id="Object"><attribute id="MapKey" type="guid" value="{race}" />' + (
+            "<children>" + "".join(f'<node id="MapValue"><attribute id="Object" type="FixedString" value="{v}" /></node>'
+                                   for v in value) + "</children>" if many else
+            f'<attribute id="MapValue" type="guid" value="{value}" />') + "</node>"
+        for race, value in entries)
+    return f'<node id="{name}"><children>{objects}</children></node>'
+
+
+def write_root_templates(path: Path) -> Path:
+    base = fake("BASE_Fixture")
+    templates = [
+        fixture_template("BASE_Fixture", base),
+        fixture_template("ARM_Fixture_Map", MAPPED, base,
+                         fixture_map("ParentRace", FIXTURE_PARENT_RACE, many=False) +
+                         '<node id="Slot"><attribute id="Object" type="FixedString" value="Body" /></node>' +
+                         fixture_map("Visuals", FIXTURE_VISUALS, many=True)),
+        fixture_template("ARM_Fixture_Child", CHILD, MAPPED,
+                         '<node id="Slot"><attribute id="Object" type="FixedString" value="Body" /></node>'
+                         '<node id="Visuals" />'),
+        fixture_template("ARM_Fixture_NoMap", fake("ARM_Fixture_NoMap"), base,
+                         '<node id="Slot"><attribute id="Object" type="FixedString" value="Body" /></node>'),
+        fixture_template("ARM_Fixture_Orphan", fake("ARM_Fixture_Orphan"), fake("missing")),
+        fixture_template("CycleA", fake("CycleA"), fake("CycleB")),
+        fixture_template("CycleB", fake("CycleB"), fake("CycleA")),
+        fixture_template("Twice", fake("Twice")),
+        fixture_template("Twice", fake("Twice")),
+        fixture_template("ARM_Fixture_Broken", fake("ARM_Fixture_Broken"), "",
+                         fixture_map("Visuals", (("not-a-guid", (fake("vis:broken"),)),), many=True)),
+    ]
+    path.write_text('<?xml version="1.0" encoding="utf-8"?><save><version major="4" minor="0" revision="9" build="0" />'
+                    '<region id="Templates"><node id="Templates"><children>' + "".join(templates) +
+                    "</children></node></region></save>", encoding="utf-8")
+    return path
+
+
+def race_maps(template: ET.Element) -> tuple[list, list]:
+    equipment = template.find(".//node[@id='Equipment']")
+    visuals = [(attributes(o)["MapKey"], [attributes(v)["Object"] for v in o.findall("children/node[@id='MapValue']")])
+               for o in equipment.findall("children/node[@id='Visuals']/children/node[@id='Object']")]
+    parents = [(attributes(o)["MapKey"], attributes(o)["MapValue"])
+               for o in equipment.findall("children/node[@id='ParentRace']/children/node[@id='Object']")]
+    return visuals, parents
 
 
 class OutfitTests(unittest.TestCase):
@@ -84,14 +154,78 @@ class OutfitTests(unittest.TestCase):
         self.assertIsNone(template.find(".//attribute[@id='VisualTemplate']"))
         self.assertIsNotNone(template.find(".//node[@id='Equipment']"))
         self.assertIsNone(template.find(".//node[@id='Slot']"))
+        # Without custom meshes nothing is copied, so the local extract is not needed.
+        project = create_project(self.root / "coat", self.manifest)
+        src = write_generated(project, self.manifest, DEP, root_templates=self.root / "absent.lsx")
+        generated = ET.parse(src / f'Public/AshCourtCoat/RootTemplates/{self.manifest["template_uuid"]}.lsx')
+        for name in ("Visuals", "ParentRace"):
+            self.assertIsNone(generated.find(f".//node[@id='{name}']"))
 
     def test_equipment_mapping_matches_vanilla_shape(self):
-        template = root_template(self.manifest, {"HUM_F": self.manifest["uuid"]})
+        inherited = race_map(MAPPED, write_root_templates(self.root / "RootTemplates.lsx"))
+        template = root_template(self.manifest, {"HUM_F": self.manifest["uuid"]}, inherited=inherited)
         self.assertIsNone(template.find(".//attribute[@id='VisualTemplate']"))
-        obj = template.find(".//node[@id='Visuals']/children/node[@id='Object']")
-        self.assertEqual(attributes(obj)["MapKey"], "71180b76-5752-4a97-b71f-911a69197f58")
-        self.assertEqual(attributes(obj.find("./children/node[@id='MapValue']"))["Object"], self.manifest["uuid"])
+        objects = template.findall(".//node[@id='Visuals']/children/node[@id='Object']")
+        obj = next(o for o in objects if attributes(o)["MapKey"] == "71180b76-5752-4a97-b71f-911a69197f58")
+        self.assertEqual(obj.get("key"), "MapKey")
+        self.assertEqual(obj.find("attribute[@id='MapKey']").get("type"), "guid")
+        self.assertEqual([attributes(v)["Object"] for v in obj.findall("./children/node[@id='MapValue']")],
+                         [self.manifest["uuid"]])
         self.assertIsNone(obj.find("./children/node[@id='MapValue']/children"))
+        for parent in template.findall(".//node[@id='ParentRace']/children/node[@id='Object']"):
+            self.assertEqual(parent.get("key"), "MapKey")
+            self.assertEqual({a.get("type") for a in parent.findall("attribute")}, {"guid"})
+        with self.assertRaisesRegex(ValueError, "race map"):
+            root_template(self.manifest, {"HUM_F": self.manifest["uuid"]})
+
+    def test_generated_template_carries_parent_race_map_with_fitted_body_replaced(self):
+        self.manifest["parent_template"] = MAPPED
+        project = create_project(self.root / "coat", self.manifest)
+        fixture = write_root_templates(self.root / "RootTemplates.lsx")
+        visual = asset_uuid(self.manifest, "visual:HUM_F")
+        src = write_generated(project, self.manifest, DEP, {"HUM_F": visual}, root_templates=fixture)
+        template = ET.parse(src / f'Public/AshCourtCoat/RootTemplates/{self.manifest["template_uuid"]}.lsx').getroot()
+        visuals, parents = race_maps(template)
+        # Same races in the parent's order; only HUM_F changes, to the one custom visual.
+        self.assertEqual(visuals, [(RACES["HUM_M"], list(FIXTURE_VISUALS[0][1])), (RACES["HUM_F"], [visual]),
+                                   (RACES["GTY_F"], list(FIXTURE_VISUALS[2][1]))])
+        self.assertEqual(parents, list(FIXTURE_PARENT_RACE))
+        item = attributes(template.find(".//node[@id='GameObjects']"))
+        self.assertEqual(item["MapKey"], self.manifest["template_uuid"])
+        self.assertEqual(item["ParentTemplateId"], MAPPED)
+        handles = {a.get("id"): a.get("handle") for a in template.iter("attribute") if a.get("handle")}
+        self.assertEqual(handles, {"DisplayName": self.manifest["display_handle"],
+                                   "Description": self.manifest["description_handle"]})
+
+    def test_race_map_walks_up_to_the_nearest_template_with_visuals(self):
+        inherited = race_map(CHILD, write_root_templates(self.root / "RootTemplates.lsx"))
+        self.assertEqual((inherited.visuals_from, inherited.parent_race_from), ("ARM_Fixture_Map", "ARM_Fixture_Map"))
+        self.assertEqual(inherited.visuals, FIXTURE_VISUALS)
+        self.assertEqual(inherited.parent_race, FIXTURE_PARENT_RACE)
+
+    def test_fitted_race_missing_from_parent_is_appended_without_its_redirect(self):
+        inherited = race_map(MAPPED, write_root_templates(self.root / "RootTemplates.lsx"))
+        entries, parents = race_entries(inherited, {"HUM_F": fake("mine:HUM_F"), "DGB_F": fake("mine:DGB_F")})
+        self.assertEqual([race for race, _ in entries], [RACES[b] for b in ("HUM_M", "HUM_F", "GTY_F", "DGB_F")])
+        self.assertEqual(entries[-1], (RACES["DGB_F"], (fake("mine:DGB_F"),)))
+        # DGB_F now has its own visual, so its redirect to DGB_M goes; GTY_F's "no fallback" stays.
+        self.assertEqual(parents, [(RACES["GTY_F"], ZERO)])
+        _, parents = race_entries(inherited, {"GTY_F": fake("mine:GTY_F")})
+        self.assertEqual(parents, list(FIXTURE_PARENT_RACE))
+
+    def test_race_map_failures_name_the_problem_and_keep_src(self):
+        fixture = write_root_templates(self.root / "RootTemplates.lsx")
+        for parent, message in ((fake("ARM_Fixture_Orphan"), "not in"), (fake("unknown"), "Parent template .* not in"),
+                                (fake("ARM_Fixture_NoMap"), "Equipment > Visuals"), (fake("CycleA"), "cycle"),
+                                (fake("Twice"), "more than once"), (fake("ARM_Fixture_Broken"), "not a GUID")):
+            with self.subTest(parent=parent), self.assertRaisesRegex(ValueError, message):
+                race_map(parent, fixture)
+        project = create_project(self.root / "coat", self.manifest)
+        src = write_generated(project, self.manifest, DEP)
+        before = sorted(p.relative_to(src) for p in src.rglob("*"))
+        with self.assertRaisesRegex(ValueError, r"reference --root-templates"):
+            write_generated(project, self.manifest, DEP, {"HUM_F": fake("mine")}, root_templates=self.root / "absent.lsx")
+        self.assertEqual(sorted(p.relative_to(src) for p in src.rglob("*")), before)
 
     def test_meta_uses_local_dependency_and_story(self):
         meta = metadata(self.manifest, DEP)
@@ -278,7 +412,8 @@ class OutfitTests(unittest.TestCase):
         self.assertEqual(decode(text.encode("utf-8")), text.replace("\r\r\n", "\n"))
 
     def test_dye_preset_replaces_inherited_colour_group(self):
-        template = root_template(self.manifest, {"HUM_F": self.manifest["uuid"]}, dye_preset=True)
+        inherited = race_map(MAPPED, write_root_templates(self.root / "RootTemplates.lsx"))
+        template = root_template(self.manifest, {"HUM_F": self.manifest["uuid"]}, dye_preset=True, inherited=inherited)
         preset = template.find(".//node[@id='MaterialPresets']/children/node")
         self.assertEqual(attributes(preset)["MaterialPresetResource"], preset_uuid(self.manifest))
         self.assertEqual(attributes(preset)["MapKey"], "02 Colour")

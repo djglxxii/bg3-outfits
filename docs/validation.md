@@ -39,7 +39,8 @@ Mods directory and modsettings.lsx were not modified.
 - The synthetic skin has two test bones; it proves conversion and packing, not
   correct binding to a BG3 body. Original fitted garments need actual transferred
   vanilla weights and in-game animation tests.
-- Partial body coverage and parent fallback behavior require in-game checks.
+- Unfitted races now get the parent's full race map (see the 2026-11-15 record
+  below), but that their vanilla look actually shows is untested in game.
   Camp-body race overrides can disable expected fallback for some races.
 - Dye-mask channel behavior, cloth physics, vertex-color cutting, multiple
   materials, LOD authoring and custom inventory icon atlases are not implemented
@@ -197,3 +198,38 @@ The last complete run (12:53) gave these results:
 
 The sneakers still need remodelling, and dye swaps and MSK channels other than
 `Cloth_Secondary` remain untested in game.
+
+## Parent race map in generated root templates, 2026-11-15
+
+Generated root templates for outfits with custom meshes now copy the parent's
+complete `Equipment > Visuals` race map and its `ParentRace` entries. Before, they
+listed only the fitted bodies. Toolkit mods and vanilla templates carry the full map,
+so the old builder relied on an unverified per-race fallback to the parent. See
+[the workflow](windows-workflow.md#race-map-in-the-generated-root-template).
+
+- `python outfit.py reference --root-templates` is new. Its output was byte-identical
+  to the existing `reference/game/RootTemplates.lsx`: 15,188 templates from
+  Shared.pak's `_merged.lsf`.
+- All nine preset parents resolve to their own map: 10–16 races, with HUM_F
+  replaced and every other entry copied. SharedDev, Gustav, GustavDev, Honour and
+  GustavX redefine none of them, and HotFix9/10 contain no root templates.
+- 39 unit tests pass. A synthetic RootTemplates fixture covers four things:
+  - order and multi-visual entries are kept, and only fitted entries change
+  - the walk up `ParentTemplateId` finds the nearest map
+  - appended races, and a fitted race's ParentRace redirect being dropped
+  - a missing extract, missing parent, cycle, duplicate, malformed GUID or chain
+    without a map each fails clearly, and `src/` is left untouched
+- `python tools/smoke_test.py` passes. It now reads the packed root template back
+  from compiled LSF: 14 races from `ARM_Camp_Body`, HUM_F/HUM_M replaced and four
+  ParentRace entries kept.
+- A source-only build of the Primal Furs bundle in a scratch worktree matches its
+  previous output in every file except the outfit's root template. That template
+  gained the 13 unfitted camp-body races and four ParentRace entries, and lost
+  nothing: 157 lines added, none removed. Module, template, visual, material and
+  texture UUIDs and localization handles are unchanged. Boots have no mesh yet and
+  still inherit the parent whole.
+
+Nothing was deployed and the game profile was not touched. Still to check in game:
+an unfitted race wearing a HUM_F-only outfit should show the parent's vanilla look,
+not nothing. Try a dwarf, a human male (HUM_M), and a githyanki in camp clothes,
+whose ParentRace disables the human fallback.

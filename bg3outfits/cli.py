@@ -8,6 +8,7 @@ from pathlib import Path
 
 from .model import PRESETS, RACES, new_manifest, create_project, project_path, load
 from .tools import ROOT, BLENDER, DIVINE, TEXCONV, config, divine, run, blender_env, package_paths
+from .reference import ROOT_TEMPLATES
 
 
 def doctor(execute: bool) -> int:
@@ -18,7 +19,9 @@ def doctor(execute: bool) -> int:
               ("Granny", (DIVINE.parent / "granny2.dll").is_file(), str(DIVINE.parent / "granny2.dll")),
               ("texconv", TEXCONV.is_file(), str(TEXCONV)),
               ("BG3 install", (Path(settings["game_dir"]) / "Data/Shared.pak").is_file(), settings["game_dir"]),
-              ("Profile", (Path(settings["profile_dir"]) / "modsettings.lsx").is_file(), settings["profile_dir"])]
+              ("Profile", (Path(settings["profile_dir"]) / "modsettings.lsx").is_file(), settings["profile_dir"]),
+              ("Root templates", ROOT_TEMPLATES.is_file(), str(ROOT_TEMPLATES) if ROOT_TEMPLATES.is_file()
+               else f"{ROOT_TEMPLATES} (custom meshes need it; run: python outfit.py reference --root-templates)")]
     failures = 0
     for name, okay, detail in checks:
         print(f'{"OK" if okay else "MISSING":7} {name}: {detail}')
@@ -71,6 +74,9 @@ def parser() -> argparse.ArgumentParser:
     references.add_argument("--package", default="Models", help="Installed package name, e.g. Models, Shared or Materials")
     references.add_argument("--bodies", nargs="+", choices=RACES,
                             help="Extract these bodies with skeletons as GR2 and Blender-readable glTF")
+    references.add_argument("--root-templates", action="store_true",
+                            help="Extract Shared's root templates to reference/game/RootTemplates.lsx; "
+                                 "builds with custom meshes copy the parent's race map from it")
     references.add_argument("--refresh", action="store_true")
     references.add_argument("--blend", action="store_true", help="Also save Blender reference scenes (requires --bodies)")
     references.add_argument("--limit", type=int, default=50, help="Maximum search results (0 for all)")
@@ -102,9 +108,13 @@ def main(argv=None) -> int:
             subprocess.Popen([str(BLENDER), *args.args], env=blender_env())
             print("Started portable Blender with repository-local settings")
         elif args.command == "reference":
-            from .reference import index, bodies
+            from .reference import index, bodies, root_templates
             if args.blend and not args.bodies:
                 raise ValueError("--blend requires --bodies")
+            if args.root_templates:
+                if args.refresh:
+                    index("Shared", refresh=True)
+                print(root_templates())
             if args.bodies:
                 if args.refresh:
                     index("Models", refresh=True)
@@ -116,7 +126,7 @@ def main(argv=None) -> int:
                     for line in output.splitlines():
                         if line.startswith("OUTFITS_REFERENCE="):
                             print(line)
-            else:
+            elif not args.root_templates:
                 listing = index(args.package, refresh=args.refresh)
                 count = 0
                 for path, size in listing.items():
