@@ -1,0 +1,69 @@
+{
+  "garment": "DOR_Buttons",
+  "checks": [
+    {
+      "status": "fail",
+      "check": "one armature modifier",
+      "detail": "found 0; the garment must be skinned to one vanilla skeleton"
+    },
+    {
+      "status": "ok",
+      "check": "one material",
+      "detail": ""
+    },
+    {
+      "status": "ok",
+      "check": "every face has UV area",
+      "detail": ""
+    },
+    {
+      "status": "ok",
+      "check": "no UV overlaps",
+      "detail": ""
+    },
+    {
+      "status": "ok",
+      "check": "texel density",
+      "detail": "38834 texels/m at 2048; target at least 1300"
+    },
+    {
+      "status": "ok",
+      "check": "no degenerate triangles",
+      "detail": ""
+    },
+    {
+      "status": "ok",
+      "check": "no self-intersecting faces",
+      "detail": ""
+    },
+    {
+      "status": "ok",
+      "check": "rest pose: outside the skin",
+      "detail": ""
+    }
+  ],
+  "metrics": {
+    "vertices": 245,
+    "faces": 240,
+    "uv_fill_percent": 47.2,
+    "uv_overlap_percent": 0.0,
+    "texels_per_metre_at_2048": 38834,
+    "triangles": 420,
+    "edge_length_p95_mm": 3.9,
+    "edges_over_15mm_percent": 0.0,
+    "self_intersecting_faces": 0,
+    "body": "HUM_F_NKD_Body_A_Mesh",
+    "rest_offset_mm": {
+      "p5": 5.2,
+      "median": 7.7,
+      "p95": 9.7
+    },
+    "inward_facing_faces_near_body": 0
+  },
+  "poses": {},
+  "summary": {
+    "fail": 1,
+    "warn": 0,
+    "ok": 7
+  }
+}

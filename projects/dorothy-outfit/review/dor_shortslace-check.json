@@ -1,0 +1,74 @@
+{
+  "garment": "DOR_ShortsLace",
+  "checks": [
+    {
+      "status": "fail",
+      "check": "one armature modifier",
+      "detail": "found 0; the garment must be skinned to one vanilla skeleton"
+    },
+    {
+      "status": "ok",
+      "check": "one material",
+      "detail": ""
+    },
+    {
+      "status": "ok",
+      "check": "every face has UV area",
+      "detail": ""
+    },
+    {
+      "status": "ok",
+      "check": "no UV overlaps",
+      "detail": ""
+    },
+    {
+      "status": "ok",
+      "check": "texel density",
+      "detail": "7304 texels/m at 2048; target at least 1300"
+    },
+    {
+      "status": "ok",
+      "check": "no degenerate triangles",
+      "detail": ""
+    },
+    {
+      "status": "warn",
+      "check": "edge length",
+      "detail": "95% of edges are under 25.9 mm; the repo guideline is about 10 mm at shoulders, elbows, hips and knees (elsewhere longer edges are fine)"
+    },
+    {
+      "status": "ok",
+      "check": "no self-intersecting faces",
+      "detail": ""
+    },
+    {
+      "status": "ok",
+      "check": "rest pose: outside the skin",
+      "detail": ""
+    }
+  ],
+  "metrics": {
+    "vertices": 504,
+    "faces": 336,
+    "uv_fill_percent": 53.1,
+    "uv_overlap_percent": 0.01,
+    "texels_per_metre_at_2048": 7304,
+    "triangles": 672,
+    "edge_length_p95_mm": 25.9,
+    "edges_over_15mm_percent": 20.0,
+    "self_intersecting_faces": 0,
+    "body": "HUM_F_NKD_Body_A_Mesh",
+    "rest_offset_mm": {
+      "p5": 2.9,
+      "median": 5.6,
+      "p95": 10.0
+    },
+    "inward_facing_faces_near_body": 0
+  },
+  "poses": {},
+  "summary": {
+    "fail": 1,
+    "warn": 1,
+    "ok": 7
+  }
+}

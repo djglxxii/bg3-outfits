@@ -32,7 +32,9 @@ the in-game result in `docs/validation.md`.
 
 - **Triangle budget.** Char's pieces use 3,000–9,000 triangles each: Apron body 5.5k, Witching
   Hour body 7.6k, hat 8.6k, shoes 3.2k. The qmdrss dress uses about 44k in total, including an
-  18k belt. This repo's garments run at 22k–46k. More triangles don't make cloth read better.
+  18k belt. Phantom's camp-body item uses 68,968 (body, belt and panties), and its boots 61,544.
+  This repo's garments run at 22k–46k, and Dorothy's boots at 40,801. More triangles don't make
+  cloth read better.
   The normal map does. Spend geometry on the silhouette, hems, folds that change the outline and
   hard trim. Bake fine wrinkles, seams and weave into NM. `check_garment.py` reports `vertices`
   and `triangles` among its metrics.
@@ -85,7 +87,8 @@ builder regenerates it.
 | Pattern | What the mods do | What the builder would need |
 |---|---|---|
 | Race map for bodies you didn't fit | Copy the parent template's whole `Equipment > Visuals` map (and `ParentRace`), replacing only the fitted races | Read the parent's map from `reference/game/RootTemplates.lsx` and write it with the fitted entries swapped. Today it writes the fitted bodies only. Whether the game merges or replaces per race is unverified |
-| Several meshes per item | One GR2, several meshes, each with its own material and texture set (body + pants, shoe + skin piece) | Accept several meshes per body, one `Objects` entry and material each |
+| Several meshes per item | One GR2, several meshes, each with its own material and texture set (body + pants, shoe + skin piece). Serenity instead lists several visual resources per race in the root template, each one GR2 with one mesh | Accept several meshes per body, one `Objects` entry and material each, or write one visual per piece and list them all per race |
+| Hiding another garment under boots | Vanilla trousers paint `COLOR_0` G = 20 under the boot line and set `SupportsVertexColorMask` True; footwear masks `Pants` (art workflow, garment hide regions) Built on 2026-11-16: `"vertex_color_mask": true` in `art/material.json`, plus an export with `COLOR_0` (`tools/export_dorothy.py`). The in-game result is in `docs/validation.md` (Dorothy mask test) |
 | Skin pieces under footwear and gloves | Mask `feet`/`shins`/`knees` (or `hands`/`wrists`) and draw a trimmed copy of the vanilla limb with the vanilla skin material (HUM_F `5e46e917-0c94-44ae-a41e-96428aa5ea32`; Larian's `BarbarianMagical_B_Gloves` does the same) | Cut the piece at build time from the local body extract. It is Larian geometry, so it must never be committed. Look up the skin material for each body in `reference/game/` |
 | Forced dye preset | `MaterialPresets "02 Colour"` with `ForcePresetValues=True`, plus `Custom=True` overrides | A switch in `material.py:assign_preset`. Neon's colours show with `False` today |
 | Custom inventory icons | Tooltip and controller icon DDS, a 512 BC3 atlas, `GUI/<atlas>.lsx`, `GUI/metadata.lsf` | A new build step. The bg3-data MCP's `bg3_icon_*` tools may help; they are untested here |

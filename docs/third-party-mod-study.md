@@ -76,7 +76,10 @@ All six were made with the Larian Toolkit:
   `Thighs`, so the body stays under the cloth. qmdrss masks `Torso`, `Thighs`,
   `decolletage_01/02` and `Shoulders`, and draws its own body piece instead.
 - **`SupportsVertexColorMask`.** Visuals that list masks set it to `True`. This
-  builder writes `False`; whether that matters is untested.
+  builder writes `False` unless `art/material.json` sets `vertex_color_mask`.
+  Vanilla HUM_F footwear is split (19 True, 22 False, all listing masks), so the
+  flag seems to concern the visual's own COLOR_0 codes, not its masks. Untested
+  in game.
 
 ## Mesh size
 
@@ -92,6 +95,10 @@ don't change when the GR2 splits vertices at UV seams.
 | Queen heels | 10,968 |
 | Tifa bustier pieces | 192–3,588 each |
 | Ribbon Requiem body | 131,766 (an outlier) |
+| Phantom of Ruins camp-body item (body 38,124 + belt 30,556 + panties 288) | 68,968 |
+| Phantom of Ruins boots | 61,544 |
+| Vanilla HUM_F naked body, for scale | 16,068 (its LOD1: 8,032) |
+| This repo: Dorothy boots | 40,801 |
 | This repo: Neon leotard | 21,918 |
 | This repo: Neon leggings and sneakers | 41,414 |
 | This repo: Primal Furs top and skirt | 46,194 |
@@ -99,6 +106,18 @@ don't change when the GR2 splits vertices at UV seams.
 The Char pieces use 3,000–9,000 triangles each and get their detail from the
 normal map. qmdrss spends its triangles on silhouette and trim, such as the
 belt.
+
+**Phantom's camp item** (`OBSC_Phantom_of_Ruins_Camp`, `ARM_Camp_Body`,
+`VanityBody`, read 2026-11-18). Its root template lists three HUM_F visuals: the
+body, the belt and the panties. Each visual splits into meshes of at most 16,560
+triangles (Phantom's body and belt have five each).
+
+**Vertices in one mesh.** Ribbon Requiem's body is a single mesh with 79,574
+vertices on 32-bit indices, read back from its GR2. So the game accepts one
+skinned mesh above 65,535 vertices. This repo's builder exports each item as one
+mesh. Dorothy's boots have 32,374 vertices after UV splits for 40,801 triangles
+(0.79 a triangle), on 16-bit indices. Whether Divine writes 32-bit indices from a
+glTF above 65,535 vertices hasn't been tested here.
 
 ## Skin weights
 
@@ -150,7 +169,7 @@ Measured on mip 0, decoded with texconv without colour-space conversion.
 | BM | BC1 (DXT1); the bank declares sRGB | **Greyscale**: mean saturation 0.01–0.02. Char cloth's median stored value is 186–189 (about 0.73); the Queen dress's is about 90. Cut-outs use BC1's 1-bit alpha, which stores clear texels as black. |
 | NM | BC3 (DXT5), full resolution | R = 0, G = Y, A = X, B = Z. Z rebuilt from A and G correlates with blue at 0.97–0.98. That is this repo's `bg3-ag` layout with DirectX green. |
 | PM | BC1, often half the BM's size (1024 beside a 2048 BM) | R (metal) is 0 on cloth and 255 on metal parts: about 10% of Maid Dress, about half of the Queen dress. G (roughness) means 0.49–0.51 on Char cloth with a spread of 0.01–0.06 (0.15 on Maid Dress, which includes metal parts), and 0.31 on the Queen dress. B is about 1.0. Ribbon Requiem is an outlier: R is about 0.69 everywhere. |
-| MSK | BC1, full resolution | **Every texel is in a dye region**; none is black. The regions use 2–4 colours from (1, 0, 0), (1, 0.5, 0), (0.5, 0, 1) and (0, 1, 0.5). Tifa also uses (1, 0.73, 0) and (0, 0.73, 1). Which parameter each colour selects has not been verified here, beyond Neon's in-game result in the art workflow. |
+| MSK | BC1, full resolution | **Every texel is in a dye region**; none is black. The regions use 2–4 colours from (1, 0, 0), (1, 0.5, 0), (0.5, 0, 1) and (0, 1, 0.5). Tifa also uses (1, 0.73, 0) and (0, 0.73, 1). Which parameter each colour selects is in the art workflow's [dye mask table](outfit-art-workflow.md#dye-masks), read from the vanilla shader. Tifa's two values lie between cones. |
 
 - **Sizes.** Body textures are 2048. Accessories are 1024 or 512.
 - **Bank sizes.** Toolkit texture banks declare `Width`/`Height` as one eighth of
@@ -188,6 +207,87 @@ Measured on mip 0, decoded with texconv without colour-space conversion.
 - **qmdrss** ships armour and camp (`_Vanity_Body_Generic_Rich`) versions of the
   same look. It also sets its own dropped-item `VisualTemplate` and
   `PhysicsTemplate`, and equip and unequip sounds.
+
+## A heeled shoe: Luminiari Alee Serenity
+
+Studied on 2026-11-15 from a pak the user supplied, extracted under
+`reference/game/mods/Luminiari_Alee_Serenity/`. The meshes were converted with Divine
+to Collada. glTF export refuses them with "UVs 3, Color maps 1", because they carry
+three UV channels.
+
+- **Items.** A dress, shoes and a bolero, plus "Full" set items that list every
+  piece. Bodies: HUM_F, HUM_FS and two tiefling races. The tieflings get their own
+  legs pieces.
+- **Several visuals per race.** For HUM_F, the shoes' root template lists four
+  visual resources in `Equipment > Visuals`. Each is its own GR2 holding one mesh
+  with one material. Together with several `Objects` in one visual (above), that
+  makes two ways to ship a multi-piece item.
+- **The HUM_F shoe pieces:**
+
+  | Piece | Triangles | Material | Notes |
+  | --- | --- | --- | --- |
+  | Shoes | 18,010 | shoe | Platform wedge, sole at z −0.004. The underside stays on the ground (−0.3 to +0.6 cm) from the toe to the heel's front, with no open arch |
+  | Feet | 824 | shoe | An ankle-sock layer over the foot |
+  | Legs (`HUM_F_Heels_Platform`) | 3,390 | vanilla skin `5e46e917-…` | Masks `feet`, `shins` and `knees`. Spans z 0.06–0.543, where the knee region tops out at 0.542. `COLOR_0` black |
+  | Stockings | 5,936 | stockings | z 0.216–0.818, ending inside the shoe |
+
+- **Heel pose.**
+  - The skeleton is the vanilla rest skeleton; the ankle doesn't move.
+  - The foot is rotated down about the ankle, so the heel sits about 12 cm up
+    (lowest point 0.119 at the back) and the ball at 1.3 cm.
+  - The lower calf and Achilles are slimmer than vanilla. Near the knee the shape
+    matches vanilla, so the seam doesn't show.
+- **Weights.**
+  - The legs, feet and shoes are bound to `Knee_L` and `Knee_R` only, with one
+    influence per vertex. The foot can't flex at the ankle or toes.
+  - The stockings use the hip, hip-twist and knee bones.
+- **Item split.** The stockings and the legs ship with the shoes. The dress alone
+  shows bare vanilla legs.
+- **Masks.** Every visual sets `SupportsVertexColorMask` False. Their meshes have
+  white `COLOR_0`, except the black skin piece.
+- **Why a skin piece.** The shoe is open, so the posed foot shows. A closed boot
+  hides the foot, so it needs no posed foot. It can hide the flat foot with masks
+  instead: the body with `feet`, a garment with `Pants` (see the art workflow's hide
+  regions).
+
+## A lace-up boot: Phantom of Ruins
+
+Studied on 2026-11-17 from a pak the user supplied (`obsc_phantom_of_ruins`, by
+Obscen1ty). It was extracted under `reference/game/mods/obsc_phantom_of_ruins/` and its
+meshes converted under `reference/game/mods-gltf/`. Divine's glTF export refuses the
+boots and the body (an accessor out of bounds), so those went to Collada. The banks
+are in `[PAK]_Armor`, and the GR2s are in `Generated/Public/<Module>/Assets/`.
+
+- **Items.**
+  - The boots item (`ARM_Shoes`) lists two visuals for HUM_F:
+    - the boots (`Footwear` slot)
+    - footless pantyhose (`Body` slot)
+
+    TIF_F gets its own pantyhose with the same boots.
+  - A `_v2` boots item lists the boots alone.
+  - A "Fishnets" item in the hat slot (`ARM_Hat`) lists only the pantyhose.
+  - Camp copies of the boots set `Slot` `VanityBoots`.
+- **The pantyhose has no foot.** It runs from z 1.116 down to 0.197 and ends inside
+  the boot shaft, which reaches 0.271: a 7 cm overlap. Nothing worn sits under the
+  boot below that, so no garment has to be hidden.
+- **The boots** are one visual with five meshes and five materials:
+  - `CHAR_BASE_AlphaTest_2S` or `_2S_Dither`, `SupportsVertexColorMask` True, mask
+    `feet` only.
+  - None of the meshes carries `COLOR_0`. There is one UV channel.
+  - Triangles: 3,040 + 15,584 + 10,272 + 16,560 + 16,088 = 61,544.
+  - A chunky lug-sole platform. The underside is 1–9 mm off the ground from heel to
+    toe, with no open arch.
+  - A closed footbed shows inside the shaft. No skin piece.
+  - **Textures** (DDS headers, read 2026-11-18): each of the five materials has its
+    own BM, NM, PM and MSK, all 2048 × 2048. That is five full 2048 sets for one pair
+    of boots. NM is DXT5. BM, PM and MSK are mostly DXT1, with DXT5 on material 3.
+    The mod's body, belt and pantyhose materials also use 2048 throughout.
+- **Weights.** Every boot vertex has one influence, `Knee_L` or `Knee_R`, as in
+  Serenity, so the boot doesn't flex at the ankle or toes. The pantyhose uses the
+  root, hip, hip-twist and knee bones, with up to 4 influences.
+- **Why it works without hiding garments.** The body's flat foot is masked
+  (`feet`), and the legwear stops above the feet region. Under the boot there is
+  nothing for a `Pants` mask to hide.
 
 ## What this means for the builder
 

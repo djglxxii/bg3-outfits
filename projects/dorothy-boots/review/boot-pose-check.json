@@ -1,0 +1,465 @@
+{
+  "check": {
+    "garment": "DOR_Boots_Check",
+    "checks": [
+      {
+        "status": "ok",
+        "check": "one armature modifier",
+        "detail": "Armature"
+      },
+      {
+        "status": "ok",
+        "check": "armature visible",
+        "detail": ""
+      },
+      {
+        "status": "ok",
+        "check": "bone export order",
+        "detail": "82 bones, unique order"
+      },
+      {
+        "status": "ok",
+        "check": "no other unparented meshes on this skeleton",
+        "detail": ""
+      },
+      {
+        "status": "ok",
+        "check": "BG3 mesh properties",
+        "detail": ""
+      },
+      {
+        "status": "warn",
+        "check": "object name",
+        "detail": "DOR_Boots_Check: the docs use {PREFIX}_ARM_{Module}_Body"
+      },
+      {
+        "status": "ok",
+        "check": "one material",
+        "detail": ""
+      },
+      {
+        "status": "ok",
+        "check": "every face has UV area",
+        "detail": ""
+      },
+      {
+        "status": "warn",
+        "check": "no UV overlaps",
+        "detail": "51.06% of used texels are shared by two faces; baked detail needs unique UVs"
+      },
+      {
+        "status": "ok",
+        "check": "texel density",
+        "detail": "3707 texels/m at 2048; target at least 1300"
+      },
+      {
+        "status": "ok",
+        "check": "every vertex weighted",
+        "detail": ""
+      },
+      {
+        "status": "ok",
+        "check": "at most 4 influences",
+        "detail": ""
+      },
+      {
+        "status": "ok",
+        "check": "normalised weights",
+        "detail": ""
+      },
+      {
+        "status": "ok",
+        "check": "no degenerate triangles",
+        "detail": ""
+      },
+      {
+        "status": "warn",
+        "check": "edge length",
+        "detail": "95% of edges are under 12.3 mm; the repo guideline is about 10 mm at shoulders, elbows, hips and knees (elsewhere longer edges are fine)"
+      },
+      {
+        "status": "ok",
+        "check": "no self-intersecting faces",
+        "detail": ""
+      },
+      {
+        "status": "warn",
+        "check": "rest pose: outside the skin",
+        "detail": "1026 vertices are more than 1.5 mm inside the body (fine only where a mask slot hides it)"
+      },
+      {
+        "status": "warn",
+        "check": "faces point away from the body",
+        "detail": "1959 faces within 3 cm of the skin face into it; recalculate normals unless they are a deliberate inner rim or two-sided card"
+      }
+    ],
+    "metrics": {
+      "vertices": 21831,
+      "faces": 21218,
+      "bones": 82,
+      "uv_fill_percent": 74.1,
+      "uv_overlap_percent": 51.06,
+      "texels_per_metre_at_2048": 3707,
+      "triangles": 40801,
+      "edge_length_p95_mm": 12.3,
+      "edges_over_15mm_percent": 0.9,
+      "self_intersecting_faces": 0,
+      "body": "HUM_F_NKD_Body_A_Mesh",
+      "rest_offset_mm": {
+        "p5": -0.9,
+        "median": 16.6,
+        "p95": 42.0
+      },
+      "inward_facing_faces_near_body": 1959
+    },
+    "poses": {},
+    "summary": {
+      "fail": 0,
+      "warn": 5,
+      "ok": 13
+    }
+  },
+  "poses": {
+    "rest": {
+      "leg": {
+        "inside": 0,
+        "deepest_mm": 0.0,
+        "by_piece": {},
+        "crossing_pairs": {}
+      },
+      "leg+stocking": {
+        "inside": 0,
+        "deepest_mm": 0.0,
+        "by_piece": {},
+        "crossing_pairs": {}
+      },
+      "crossings": {},
+      "toe_tip_dz_mm": 0.0,
+      "heel_dz_mm": 0.0
+    },
+    "walk": {
+      "leg": {
+        "inside": 0,
+        "deepest_mm": 0.0,
+        "by_piece": {},
+        "crossing_pairs": {}
+      },
+      "leg+stocking": {
+        "inside": 0,
+        "deepest_mm": 0.0,
+        "by_piece": {},
+        "crossing_pairs": {}
+      },
+      "crossings": {},
+      "toe_tip_dz_mm": 11.2,
+      "heel_dz_mm": 57.9
+    },
+    "stride": {
+      "leg": {
+        "inside": 0,
+        "deepest_mm": 0.0,
+        "by_piece": {},
+        "crossing_pairs": {}
+      },
+      "leg+stocking": {
+        "inside": 0,
+        "deepest_mm": 0.0,
+        "by_piece": {},
+        "crossing_pairs": {}
+      },
+      "crossings": {},
+      "toe_tip_dz_mm": 90.0,
+      "heel_dz_mm": 159.4
+    },
+    "sit": {
+      "leg": {
+        "inside": 0,
+        "deepest_mm": 0.0,
+        "by_piece": {},
+        "crossing_pairs": {}
+      },
+      "leg+stocking": {
+        "inside": 0,
+        "deepest_mm": 0.0,
+        "by_piece": {},
+        "crossing_pairs": {}
+      },
+      "crossings": {},
+      "toe_tip_dz_mm": 338.4,
+      "heel_dz_mm": 361.8
+    },
+    "arms-raised": {
+      "leg": {
+        "inside": 0,
+        "deepest_mm": 0.0,
+        "by_piece": {},
+        "crossing_pairs": {}
+      },
+      "leg+stocking": {
+        "inside": 0,
+        "deepest_mm": 0.0,
+        "by_piece": {},
+        "crossing_pairs": {}
+      },
+      "crossings": {},
+      "toe_tip_dz_mm": 0.0,
+      "heel_dz_mm": 0.0
+    },
+    "arms-forward": {
+      "leg": {
+        "inside": 0,
+        "deepest_mm": 0.0,
+        "by_piece": {},
+        "crossing_pairs": {}
+      },
+      "leg+stocking": {
+        "inside": 0,
+        "deepest_mm": 0.0,
+        "by_piece": {},
+        "crossing_pairs": {}
+      },
+      "crossings": {},
+      "toe_tip_dz_mm": 0.0,
+      "heel_dz_mm": 0.0
+    },
+    "pelvis-tilt": {
+      "leg": {
+        "inside": 0,
+        "deepest_mm": 0.0,
+        "by_piece": {},
+        "crossing_pairs": {}
+      },
+      "leg+stocking": {
+        "inside": 0,
+        "deepest_mm": 0.0,
+        "by_piece": {},
+        "crossing_pairs": {}
+      },
+      "crossings": {},
+      "toe_tip_dz_mm": -2.9,
+      "heel_dz_mm": -2.9
+    },
+    "pelvis-twist": {
+      "leg": {
+        "inside": 0,
+        "deepest_mm": 0.0,
+        "by_piece": {},
+        "crossing_pairs": {}
+      },
+      "leg+stocking": {
+        "inside": 0,
+        "deepest_mm": 0.0,
+        "by_piece": {},
+        "crossing_pairs": {}
+      },
+      "crossings": {},
+      "toe_tip_dz_mm": 1.4,
+      "heel_dz_mm": 1.4
+    },
+    "contrapposto": {
+      "leg": {
+        "inside": 0,
+        "deepest_mm": 0.0,
+        "by_piece": {},
+        "crossing_pairs": {}
+      },
+      "leg+stocking": {
+        "inside": 0,
+        "deepest_mm": 0.0,
+        "by_piece": {},
+        "crossing_pairs": {}
+      },
+      "crossings": {},
+      "toe_tip_dz_mm": -13.4,
+      "heel_dz_mm": -13.4
+    },
+    "ankle-up-20": {
+      "leg": {
+        "inside": 0,
+        "deepest_mm": 0.0,
+        "by_piece": {},
+        "crossing_pairs": {}
+      },
+      "leg+stocking": {
+        "inside": 0,
+        "deepest_mm": 0.0,
+        "by_piece": {},
+        "crossing_pairs": {}
+      },
+      "crossings": {
+        "Upper x Facings": [
+          20,
+          2.97
+        ]
+      },
+      "toe_tip_dz_mm": 72.7,
+      "heel_dz_mm": -20.2
+    },
+    "ankle-down-30": {
+      "leg": {
+        "inside": 0,
+        "deepest_mm": 0.0,
+        "by_piece": {},
+        "crossing_pairs": {}
+      },
+      "leg+stocking": {
+        "inside": 0,
+        "deepest_mm": 0.0,
+        "by_piece": {},
+        "crossing_pairs": {}
+      },
+      "crossings": {
+        "Upper x Facings": [
+          23,
+          2.69
+        ]
+      },
+      "toe_tip_dz_mm": -103.3,
+      "heel_dz_mm": 29.9
+    },
+    "toe-off": {
+      "leg": {
+        "inside": 0,
+        "deepest_mm": 0.0,
+        "by_piece": {},
+        "crossing_pairs": {}
+      },
+      "leg+stocking": {
+        "inside": 0,
+        "deepest_mm": 0.0,
+        "by_piece": {},
+        "crossing_pairs": {}
+      },
+      "crossings": {
+        "Upper x Facings": [
+          10,
+          2.94
+        ]
+      },
+      "toe_tip_dz_mm": -7.7,
+      "heel_dz_mm": 15.4
+    },
+    "toes-up-35": {
+      "leg": {
+        "inside": 0,
+        "deepest_mm": 0.0,
+        "by_piece": {},
+        "crossing_pairs": {}
+      },
+      "leg+stocking": {
+        "inside": 0,
+        "deepest_mm": 0.0,
+        "by_piece": {},
+        "crossing_pairs": {}
+      },
+      "crossings": {},
+      "toe_tip_dz_mm": 43.0,
+      "heel_dz_mm": 0.0
+    },
+    "toes-up-40": {
+      "leg": {
+        "inside": 0,
+        "deepest_mm": 0.0,
+        "by_piece": {},
+        "crossing_pairs": {}
+      },
+      "leg+stocking": {
+        "inside": 0,
+        "deepest_mm": 0.0,
+        "by_piece": {},
+        "crossing_pairs": {}
+      },
+      "crossings": {},
+      "toe_tip_dz_mm": 46.7,
+      "heel_dz_mm": 0.0
+    },
+    "ankle-up-25": {
+      "leg": {
+        "inside": 0,
+        "deepest_mm": 0.0,
+        "by_piece": {},
+        "crossing_pairs": {}
+      },
+      "leg+stocking": {
+        "inside": 0,
+        "deepest_mm": 0.0,
+        "by_piece": {},
+        "crossing_pairs": {}
+      },
+      "crossings": {
+        "Upper x Facings": [
+          34,
+          2.97
+        ]
+      },
+      "toe_tip_dz_mm": 90.1,
+      "heel_dz_mm": -24.9
+    },
+    "ankle-roll-15": {
+      "leg": {
+        "inside": 0,
+        "deepest_mm": 0.0,
+        "by_piece": {},
+        "crossing_pairs": {}
+      },
+      "leg+stocking": {
+        "inside": 0,
+        "deepest_mm": 0.0,
+        "by_piece": {},
+        "crossing_pairs": {}
+      },
+      "crossings": {
+        "Upper x Facings": [
+          2,
+          2.86
+        ]
+      },
+      "toe_tip_dz_mm": 0.4,
+      "heel_dz_mm": 0.3
+    },
+    "ankle-roll-out-12": {
+      "leg": {
+        "inside": 0,
+        "deepest_mm": 0.0,
+        "by_piece": {},
+        "crossing_pairs": {}
+      },
+      "leg+stocking": {
+        "inside": 0,
+        "deepest_mm": 0.0,
+        "by_piece": {},
+        "crossing_pairs": {}
+      },
+      "crossings": {
+        "Upper x Facings": [
+          2,
+          2.83
+        ]
+      },
+      "toe_tip_dz_mm": 0.9,
+      "heel_dz_mm": -0.3
+    },
+    "kneel-ish": {
+      "leg": {
+        "inside": 0,
+        "deepest_mm": 0.0,
+        "by_piece": {},
+        "crossing_pairs": {}
+      },
+      "leg+stocking": {
+        "inside": 0,
+        "deepest_mm": 0.0,
+        "by_piece": {},
+        "crossing_pairs": {}
+      },
+      "crossings": {
+        "Upper x Facings": [
+          12,
+          2.93
+        ]
+      },
+      "toe_tip_dz_mm": 328.7,
+      "heel_dz_mm": 515.9
+    }
+  }
+}

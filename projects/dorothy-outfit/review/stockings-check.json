@@ -1,0 +1,79 @@
+{
+  "garment": "DOR_Stockings",
+  "checks": [
+    {
+      "status": "fail",
+      "check": "one armature modifier",
+      "detail": "found 0; the garment must be skinned to one vanilla skeleton"
+    },
+    {
+      "status": "ok",
+      "check": "one material",
+      "detail": ""
+    },
+    {
+      "status": "ok",
+      "check": "every face has UV area",
+      "detail": ""
+    },
+    {
+      "status": "ok",
+      "check": "no UV overlaps",
+      "detail": ""
+    },
+    {
+      "status": "ok",
+      "check": "texel density",
+      "detail": "2225 texels/m at 2048; target at least 1300"
+    },
+    {
+      "status": "ok",
+      "check": "no degenerate triangles",
+      "detail": ""
+    },
+    {
+      "status": "warn",
+      "check": "edge length",
+      "detail": "95% of edges are under 25.1 mm; the repo guideline is about 10 mm at shoulders, elbows, hips and knees (elsewhere longer edges are fine)"
+    },
+    {
+      "status": "ok",
+      "check": "no self-intersecting faces",
+      "detail": ""
+    },
+    {
+      "status": "ok",
+      "check": "rest pose: outside the skin",
+      "detail": ""
+    },
+    {
+      "status": "warn",
+      "check": "faces point away from the body",
+      "detail": "48 faces within 3 cm of the skin face into it; recalculate normals unless they are a deliberate inner rim or two-sided card"
+    }
+  ],
+  "metrics": {
+    "vertices": 3938,
+    "faces": 3936,
+    "uv_fill_percent": 72.4,
+    "uv_overlap_percent": 0.0,
+    "texels_per_metre_at_2048": 2225,
+    "triangles": 7824,
+    "edge_length_p95_mm": 25.1,
+    "edges_over_15mm_percent": 26.1,
+    "self_intersecting_faces": 0,
+    "body": "HUM_F_NKD_Body_A_Mesh",
+    "rest_offset_mm": {
+      "p5": 2.8,
+      "median": 4.5,
+      "p95": 7.1
+    },
+    "inward_facing_faces_near_body": 48
+  },
+  "poses": {},
+  "summary": {
+    "fail": 1,
+    "warn": 2,
+    "ok": 7
+  }
+}

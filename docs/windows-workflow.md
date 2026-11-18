@@ -230,8 +230,14 @@ missing texture references. Materials use vanilla `CHAR_BASE.lsf` and bind the
 parameters `basecolor`, `normalmap`, `physicalmap` and optional `MSKColor`.
 The shader and parameter names were confirmed from `Materials.pak`.
 
-An optional `art/material.json` configures `shader`, `normal_encoding`, `colors` and
-`mask_slots`. `shader` is `CHAR_BASE` (default), `CHAR_BASE_AlphaTest` or
+An optional `art/material.json` configures `shader`, `normal_encoding`, `colors`,
+`mask_slots` and `vertex_color_mask`. `vertex_color_mask: true` writes
+`SupportsVertexColorMask` True. Set it when the mesh carries COLOR_0 hide codes for
+other items to act on, such as G = 20 under the boot line for footwear's `Pants` slot
+([garment hide regions](outfit-art-workflow.md#garment-hide-regions-pants)). The build
+refuses it if the converted mesh has no COLOR_0. In game, the codes didn't hide
+anything with the builder's shaders. Vanilla uses VertCut shaders for this, and the
+builder offers none. `shader` is `CHAR_BASE` (default), `CHAR_BASE_AlphaTest` or
 `CHAR_BASE_AlphaTest_2S` (two-sided cut-out, for fur and fringe). The build checks that a
 cut-out shader's BM alpha has both see-through and solid areas, with colour filled in
 beneath the see-through parts; see

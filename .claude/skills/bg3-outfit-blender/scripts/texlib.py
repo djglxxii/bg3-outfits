@@ -1,0 +1,610 @@
+"""Texture baking and composing for BG3 garments (stage 6). Import it from a per-outfit texture script
+that runs in the portable Blender (numpy and mathutils come with it):
+
+    sys.path.insert(0, str(ROOT / ".claude/skills/bg3-outfit-blender/scripts"))
+    import texlib as tl
+
+Method (references/texturing.md has the full walk-through; tools/texture_dorothy_boots.py is the
+worked example):
+1. Bake once and cache: every texel of the UV square gets the rest position, corner normal, piece and
+   face of the triangle it lies on (`mesh_arrays`, `bake_texels`), plus Cycles AO (`bake_ao`). Lines
+   that carry construction (seams, edges, outlines) become per-texel distance and arc length in 3D
+   (`chains`, `sample_chains`, `kd_query`), so stitch rows run across UV islands.
+2. Compose per texel in numpy: height (mm), greyscale tone (sRGB), roughness, metalness and a dye
+   region name. Detail is driven by 3D position or real-world mm along the UVs (`bilinear` over a CC0
+   map at its physical tile size, `fbm`, `stitch`), never by UV pixels alone.
+3. Encode: `height_to_normal` (tangent space from 3D distances between neighbouring texels),
+   `solve_dye_colours` (the default dye so that tone x dye matches a target colour), `encode_maps`
+   (BM, NM in bg3-ag, PM, MSK, with gutters filled from the nearest island texel and, for
+   alpha-tested shaders, one fully clear block), `preview_maps` (the shader's dye mix and an OpenGL
+   normal for review renders), `write_png`.
+
+Every function that needs Blender says so; the rest is plain numpy.
+"""
+import math
+
+import numpy as np
+
+# ------------------------------------------------------------------------------------- colour
+
+def lin(c):
+    """sRGB to linear."""
+    c = np.asarray(c, np.float64)
+    return np.where(c <= 0.04045, c / 12.92, ((c + 0.055) / 1.055) ** 2.4)
+
+
+def srgb(c):
+    """Linear to sRGB, clipped to 0..1."""
+    c = np.clip(np.asarray(c, np.float64), 0, 1)
+    return np.where(c <= 0.0031308, c * 12.92, 1.055 * c ** (1 / 2.4) - 0.055)
+
+
+# ------------------------------------------------------------------------------------- dye masks
+# The twelve reference colours of CHAR_BASE's MSK decode, read from the compiled pixel shader
+# (docs/outfit-art-workflow.md, "Dye masks"). Each texel's base colour is multiplied by the sum of the
+# dye parameters weighted max(0, 1 - 4|msk - ref| / sqrt 3). The weights are not normalised: a mask
+# texel far from every reference (black) renders black.
+CONES = {"Cloth_Primary": (1, .5, 0), "Cloth_Secondary": (1, 0, 0), "Cloth_Tertiary": (1, .5, .5),
+         "Accent_Color": (1, 0, .5), "Leather_Primary": (.5, 0, 1), "Leather_Secondary": (0, 0, 1),
+         "Leather_Tertiary": (.5, .5, 1), "Custom_1": (0, .5, 1), "Metal_Primary": (0, 1, .5),
+         "Metal_Secondary": (0, 1, 0), "Metal_Tertiary": (.5, 1, .5), "Custom_2": (.5, 1, 0)}
+
+
+def q565(c):
+    """A colour as BC1 stores it (5:6:5 bits): 0.5 becomes 16/31 in red and blue."""
+    return np.round(np.asarray(c) * np.array([31, 63, 31])) / np.array([31, 63, 31])
+
+
+def cone_weight(ref):
+    """The weight a texel painted exactly `ref` gets after BC1 rounding (0.96 for a 0.5 component)."""
+    return max(0.0, 1 - 4 * float(np.linalg.norm(q565(ref) - np.array(ref))) / math.sqrt(3))
+
+
+def solve_dye_colours(tone, dye, seen, targets):
+    """Default dye colours (linear) so that base colour x dye matches each target on average.
+    tone: per-texel BM value (sRGB, greyscale); dye: per-texel parameter name; seen: texels that show
+    (leave out hidden faces such as insoles and undersides); targets: {parameter: sRGB colour}.
+    Returns (colours, stats). Colours clip at 1: if a target needs more, raise that region's tone."""
+    colours, stats = {}, {}
+    for name, target in targets.items():
+        sel = (dye == name) & seen
+        weight = cone_weight(CONES[name])
+        mean_bm = float(lin(tone[sel]).mean())
+        colours[name] = [round(float(c), 4) for c in np.clip(lin(target) / (mean_bm * weight), 0, 1)]
+        stats[name] = dict(texels=int((dye == name).sum()), bm_mean_srgb=round(float(tone[sel].mean()), 3),
+                           cone_weight_bc1=round(weight, 3))
+    return colours, stats
+
+
+# ------------------------------------------------------------------------------------- bake (Blender)
+
+def mesh_arrays(obj, face_attrs=None, mirrored=False):
+    """One mesh as numpy arrays, in world space: co, lv (loop vertex), le (loop edge), uv, cn (corner
+    normals), tl (loop triangles: loops), tp (loop triangle: polygon), ls/lt (polygon loop start and
+    total), ev (edge vertices), nl, and one array per INT face attribute in face_attrs ({key: name}).
+    nl is the number of faces to bake: all of them, or with mirrored=True the first half, after checking
+    that the mesh holds the left side (x > 0) first and the right side after it, as mirrored garments
+    sharing one UV layout do (references/uv-layout.md)."""
+    me = obj.data
+    M = np.array(obj.matrix_world, np.float64)
+    co = np.empty(len(me.vertices) * 3)
+    me.vertices.foreach_get("co", co)
+    co = co.reshape(-1, 3) @ M[:3, :3].T + M[:3, 3]
+    n_loops = len(me.loops)
+    lv = np.empty(n_loops, np.int32)
+    me.loops.foreach_get("vertex_index", lv)
+    le = np.empty(n_loops, np.int32)
+    me.loops.foreach_get("edge_index", le)
+    uv = np.empty(n_loops * 2, np.float32)
+    me.uv_layers.active.data.foreach_get("uv", uv)
+    cn = np.empty(n_loops * 3, np.float32)
+    me.corner_normals.foreach_get("vector", cn)
+    cn = cn.reshape(-1, 3) @ M[:3, :3].T.astype(np.float32)
+    me.calc_loop_triangles()
+    tl = np.empty(len(me.loop_triangles) * 3, np.int32)
+    me.loop_triangles.foreach_get("loops", tl)
+    tp = np.empty(len(me.loop_triangles), np.int32)
+    me.loop_triangles.foreach_get("polygon_index", tp)
+    n_poly = len(me.polygons)
+    ls = np.empty(n_poly, np.int32)
+    me.polygons.foreach_get("loop_start", ls)
+    lt = np.empty(n_poly, np.int32)
+    me.polygons.foreach_get("loop_total", lt)
+    ctr = np.empty(n_poly * 3)
+    me.polygons.foreach_get("center", ctr)
+    ev = np.empty(len(me.edges) * 2, np.int32)
+    me.edges.foreach_get("vertices", ev)
+
+    def face_int(name):
+        a = me.attributes.get(name)
+        out = np.zeros(n_poly, np.int32)
+        if a is not None:
+            a.data.foreach_get("value", out)
+        return out
+    nl = n_poly
+    if mirrored:
+        nl = n_poly // 2
+        ctr = ctr.reshape(-1, 3)
+        if not (ctr[:nl, 0] > 0).all() or not (ctr[nl:, 0] < 0).all():
+            raise RuntimeError(f"{obj.name}: faces are not left side then right side")
+    out = dict(co=co, lv=lv, le=le, uv=uv.reshape(-1, 2), cn=cn, tl=tl.reshape(-1, 3), tp=tp, ls=ls, lt=lt,
+               ev=ev.reshape(-1, 2), nl=nl)
+    for key, name in (face_attrs or {}).items():
+        out[key] = face_int(name)
+    return out
+
+
+def face_islands(m, faces):
+    """UV islands of the given faces: union-find over edges whose two faces share both end UVs.
+    Returns ({face: island}, {edge: [faces]})."""
+    parent = {f: f for f in faces}
+
+    def find(f):
+        while parent[f] != f:
+            parent[f] = parent[parent[f]]
+            f = parent[f]
+        return f
+    by_edge = {}
+    for f in faces:
+        for L in range(m["ls"][f], m["ls"][f] + m["lt"][f]):
+            by_edge.setdefault(int(m["le"][L]), []).append(f)
+    corner = {}
+    for f in faces:
+        for L in range(m["ls"][f], m["ls"][f] + m["lt"][f]):
+            corner[(f, int(m["lv"][L]))] = m["uv"][L]
+    for e, fs in by_edge.items():
+        if len(fs) != 2:
+            continue
+        a, b = m["ev"][e]
+        f1, f2 = fs
+        if (np.abs(corner[(f1, a)] - corner[(f2, a)]).max() < 1e-6
+                and np.abs(corner[(f1, b)] - corner[(f2, b)]).max() < 1e-6):
+            parent[find(f1)] = find(f2)
+    roots = {}
+    isl = {f: roots.setdefault(find(f), len(roots)) for f in faces}
+    return isl, by_edge
+
+
+def chains(edges):
+    """Vertex pairs linked into polylines (open or closed): lists of vertex indices. A closed one
+    repeats its first vertex at the end."""
+    adj = {}
+    for a, b in edges:
+        adj.setdefault(a, []).append(b)
+        adj.setdefault(b, []).append(a)
+    seen, out = set(), []
+    starts = [v for v in adj if len(adj[v]) != 2] + list(adj)
+    for s in starts:
+        if s in seen:
+            continue
+        path, prev, cur = [s], None, s
+        seen.add(s)
+        while True:
+            nxt = [v for v in adj[cur] if v != prev and v not in seen]
+            if not nxt:
+                if len(path) > 2 and s in adj[cur] and prev is not None:
+                    path.append(s)            # closed
+                break
+            prev, cur = cur, nxt[0]
+            seen.add(cur)
+            path.append(cur)
+        out.append(path)
+    return out
+
+
+def sample_chains(polys, co, label, step=0.00025):
+    """Dense samples along polylines: positions, arc length (m), unit tangents, label, chain id."""
+    P, S, T, C = [], [], [], []
+    for cid, path in enumerate(polys):
+        pts = co[path]
+        seg = np.diff(pts, axis=0)
+        ln = np.linalg.norm(seg, axis=1)
+        cum = np.concatenate([[0], np.cumsum(ln)])
+        n = max(2, int(cum[-1] / step) + 1)
+        s = np.linspace(0, cum[-1], n)
+        i = np.clip(np.searchsorted(cum, s, side="right") - 1, 0, len(seg) - 1)
+        t = ((s - cum[i]) / np.maximum(ln[i], 1e-12))[:, None]
+        P.append(pts[i] + seg[i] * t)
+        S.append(s)
+        T.append(seg[i] / np.maximum(ln[i], 1e-12)[:, None])
+        C.append(np.full(n, cid))
+    return (np.concatenate(P), np.concatenate(S), np.concatenate(T),
+            np.full(sum(len(s) for s in S), label), np.concatenate(C))
+
+
+def merge_samples(*samples):
+    """Several sample_chains results as one (for one distance field over several labelled lines)."""
+    return tuple(np.concatenate(x) for x in zip(*samples))
+
+
+def kd_query(samples, pts):
+    """Nearest sample per point: distance (m), arc length refined along the tangent (m), label.
+    Needs Blender (mathutils.kdtree)."""
+    from mathutils.kdtree import KDTree
+    P, S, T, L, _ = samples
+    kd = KDTree(len(P))
+    for i, p in enumerate(P):
+        kd.insert(p, i)
+    kd.balance()
+    idx = np.empty(len(pts), np.int64)
+    dist = np.empty(len(pts))
+    find = kd.find
+    for a in range(0, len(pts), 200000):          # lists of coordinates in chunks: a full .tolist() is GBs
+        js, ds = [], []
+        for p in pts[a:a + 200000].tolist():
+            _, j, d = find(p)
+            js.append(j)
+            ds.append(d)
+        idx[a:a + len(js)], dist[a:a + len(ds)] = js, ds
+    s = S[idx] + np.einsum("ij,ij->i", pts - P[idx], T[idx])
+    return dist, s, L[idx]
+
+
+def raster(tri_uv, size):
+    """Texel -> (triangle, barycentrics) for texel centres inside a triangle; -1 where none. Rows run
+    along +V (row 0 is V = 0, the bottom of the image as Blender stores pixels)."""
+    tri = np.full(size * size, -1, np.int32)
+    bary = np.zeros((size * size, 3), np.float32)
+    for t, (a, b, c) in enumerate(tri_uv * size):
+        x0, x1 = int(max(0, math.floor(min(a[0], b[0], c[0]) - 0.5))), int(min(size - 1, math.ceil(max(a[0], b[0], c[0]))))
+        y0, y1 = int(max(0, math.floor(min(a[1], b[1], c[1]) - 0.5))), int(min(size - 1, math.ceil(max(a[1], b[1], c[1]))))
+        det = (b[1] - c[1]) * (a[0] - c[0]) + (c[0] - b[0]) * (a[1] - c[1])
+        if abs(det) < 1e-12:
+            continue
+        ys, xs = np.mgrid[y0:y1 + 1, x0:x1 + 1]
+        px, py = xs + 0.5, ys + 0.5
+        l1 = ((b[1] - c[1]) * (px - c[0]) + (c[0] - b[0]) * (py - c[1])) / det
+        l2 = ((c[1] - a[1]) * (px - c[0]) + (a[0] - c[0]) * (py - c[1])) / det
+        l3 = 1 - l1 - l2
+        inside = (l1 >= -1e-7) & (l2 >= -1e-7) & (l3 >= -1e-7)
+        if not inside.any():
+            continue
+        flat = (ys * size + xs)[inside]
+        tri[flat] = t
+        bary[flat] = np.stack([l1[inside], l2[inside], l3[inside]], axis=1)
+    return tri, bary
+
+
+def bake_texels(meshes, size):
+    """Rasterise the baked faces (m["nl"]) of all meshes into one size x size atlas.
+    Returns dict: idx (covered texel indices, row-major from V = 0), piece (mesh index), tri (that mesh's
+    loop-triangle index), bary (barycentrics), face (polygon index), P (world position, m, float64),
+    N (unit corner-normal interpolation, float32). Per-corner attributes of your own interpolate the
+    same way: np.einsum("nk,nk->n", bary[sel], values[m["tl"][tri[sel]]])."""
+    rows = []
+    for p, m in enumerate(meshes):
+        rows.append((p, np.flatnonzero(m["tp"] < m["nl"])))
+    tri_uv = np.concatenate([meshes[p]["uv"][meshes[p]["tl"][k]] for p, k in rows])
+    tri_piece = np.concatenate([np.full(len(k), p, np.int8) for p, k in rows])
+    tri_local = np.concatenate([k for _, k in rows])
+    tri, bary = raster(tri_uv, size)
+    idx = np.flatnonzero(tri >= 0)
+    t, b = tri[idx], bary[idx]
+    piece = tri_piece[t]
+    n = len(idx)
+    P = np.zeros((n, 3), np.float64)
+    N = np.zeros((n, 3), np.float32)
+    face = np.zeros(n, np.int32)
+    local = tri_local[t]
+    for p, m in enumerate(meshes):
+        sel = np.flatnonzero(piece == p)
+        lt = local[sel]
+        loops = m["tl"][lt]
+        w = b[sel]
+        P[sel] = np.einsum("nk,nkj->nj", w, m["co"][m["lv"][loops]])
+        N[sel] = np.einsum("nk,nkj->nj", w, m["cn"][loops])
+        face[sel] = m["tp"][lt]
+    N /= np.maximum(np.linalg.norm(N, axis=1, keepdims=True), 1e-6)
+    return dict(idx=idx, piece=piece, tri=local, bary=b, face=face, P=P, N=N)
+
+
+def bake_ao(meshes, size, distance, samples, name="TexBake"):
+    """Cycles ambient occlusion of the baked faces of all meshes together, at size x size. Needs
+    Blender. Builds a temporary joined mesh, hides everything else from render, restores it afterwards.
+    Returns a float32 (size, size) array, rows from V = 0. distance is the AO ray length in metres:
+    a few cm for footwear, more for loose clothes."""
+    import bpy
+    verts, faces, uvs, off = [], [], [], 0
+    for m in meshes:
+        verts.append(m["co"])
+        for f in range(m["nl"]):
+            L = range(m["ls"][f], m["ls"][f] + m["lt"][f])
+            faces.append([int(m["lv"][i]) + off for i in L])
+            uvs.extend(m["uv"][i] for i in L)
+        off += len(m["co"])
+    me = bpy.data.meshes.new(name)
+    me.from_pydata(np.concatenate(verts).tolist(), [], faces)
+    layer = me.uv_layers.new(name="UVMap")
+    layer.data.foreach_set("uv", np.array(uvs, np.float32).ravel())
+    obj = bpy.data.objects.new(name, me)
+    scene = bpy.context.scene
+    scene.collection.objects.link(obj)
+    hidden = {o.name: o.hide_render for o in scene.objects}
+    for o in scene.objects:
+        o.hide_render = o is not obj
+    image = bpy.data.images.new(name + "_AO", size, size, alpha=False, float_buffer=True)
+    image.colorspace_settings.name = "Non-Color"
+    mat = bpy.data.materials.new(name)
+    mat.use_nodes = True
+    node = mat.node_tree.nodes.new("ShaderNodeTexImage")
+    node.image = image
+    mat.node_tree.nodes.active = node
+    me.materials.append(mat)
+    scene.render.engine = "CYCLES"
+    scene.cycles.device = "CPU"
+    scene.cycles.samples = samples
+    if scene.world is None:
+        scene.world = bpy.data.worlds.new("World")
+    scene.world.light_settings.distance = distance
+    bake = scene.render.bake
+    bake.margin, bake.margin_type, bake.target = 16, "EXTEND", "IMAGE_TEXTURES"
+    for o in bpy.context.view_layer.objects:
+        o.select_set(o is obj)
+    bpy.context.view_layer.objects.active = obj
+    bpy.ops.object.bake(type="AO", use_clear=True)
+    ao = np.empty(size * size * 4, np.float32)
+    image.pixels.foreach_get(ao)
+    for o in scene.objects:
+        o.hide_render = hidden.get(o.name, o.hide_render)
+    bpy.data.objects.remove(obj, do_unlink=True)
+    return ao.reshape(size, size, 4)[..., 0]
+
+
+def sample_ao(ao_img, idx, size):
+    """The AO bake (any resolution) at the covered texels of a size x size atlas."""
+    ao_size = ao_img.shape[0]
+    row, col = idx // size, idx % size
+    return np.clip(bilinear(ao_img, (col + 0.5) / size * ao_size - 0.5, (row + 0.5) / size * ao_size - 0.5,
+                            wrap=False), 0, 1)
+
+
+# ------------------------------------------------------------------------------------- sources and noise
+
+def load_png(path):
+    """An image as float32 (h, w, 4), linear values as stored (Non-Color), rows from the bottom.
+    Needs Blender."""
+    import bpy
+    img = bpy.data.images.load(str(path), check_existing=False)
+    img.colorspace_settings.name = "Non-Color"
+    w, h = img.size
+    a = np.empty(w * h * 4, np.float32)
+    img.pixels.foreach_get(a)
+    bpy.data.images.remove(img)
+    return a.reshape(h, w, 4)
+
+
+def box_blur(img, r):
+    out = img
+    for axis in (0, 1):
+        acc = np.zeros_like(out)
+        for k in range(-r, r + 1):
+            acc += np.roll(out, k, axis=axis)
+        out = acc / (2 * r + 1)
+    return out
+
+
+def bilinear(img, x, y, wrap=True):
+    """Sample img at pixel coordinates (x, y), wrapping (tiling sources) or clamped."""
+    h, w = img.shape[:2]
+    x0, y0 = np.floor(x).astype(np.int64), np.floor(y).astype(np.int64)
+    fx, fy = (x - x0).astype(np.float32), (y - y0).astype(np.float32)
+    if wrap:
+        x0, y0 = x0 % w, y0 % h
+        x1, y1 = (x0 + 1) % w, (y0 + 1) % h
+    else:
+        x0, y0 = np.clip(x0, 0, w - 1), np.clip(y0, 0, h - 1)
+        x1, y1 = np.clip(x0 + 1, 0, w - 1), np.clip(y0 + 1, 0, h - 1)
+    if img.ndim == 3:
+        fx, fy = fx[:, None], fy[:, None]
+    return (img[y0, x0] * (1 - fx) + img[y0, x1] * fx) * (1 - fy) + (img[y1, x0] * (1 - fx) + img[y1, x1] * fx) * fy
+
+
+def tile_slope_amplitude(src, tile_mm, tilt_deg):
+    """Scale for a normalised height source (unit standard deviation, one tile = tile_mm) so that its
+    mean surface slope is tilt_deg. Measure a real material's tilt first; leather_red_03 is 2.1 deg."""
+    px_mm = tile_mm / src.shape[1]
+    gy, gx = np.gradient(src)
+    return math.tan(math.radians(tilt_deg)) / float(np.hypot(gx, gy).mean() / px_mm)
+
+
+def vnoise(p, seed=0):
+    """Smooth value noise in [-1, 1] at points p (n, 3), one lattice cell per unit."""
+    i = np.floor(p).astype(np.int64)
+    f = (p - i).astype(np.float32)
+    u = f * f * (3 - 2 * f)
+
+    def h(dx, dy, dz):
+        x = ((i[:, 0] + dx) * 73856093) ^ ((i[:, 1] + dy) * 19349663) ^ ((i[:, 2] + dz) * 83492791) ^ (seed * 2654435761)
+        x = (x ^ (x >> 13)) * 1274126177
+        x = x ^ (x >> 16)
+        return (x & 0xFFFF).astype(np.float32) / 32767.5 - 1
+    out = 0
+    for dx in (0, 1):
+        wx = u[:, 0] if dx else 1 - u[:, 0]
+        for dy in (0, 1):
+            wy = u[:, 1] if dy else 1 - u[:, 1]
+            for dz in (0, 1):
+                wz = u[:, 2] if dz else 1 - u[:, 2]
+                out = out + wx * wy * wz * h(dx, dy, dz)
+    return out
+
+
+def fbm(p, scale, octaves=3, seed=0):
+    """Fractal value noise at 3D points p (use mm), features about `scale` across."""
+    total, amp, norm = 0, 1.0, 0.0
+    for o in range(octaves):
+        total = total + amp * vnoise(p / scale * (2 ** o), seed + o)
+        norm += amp
+        amp *= 0.5
+    return total / norm
+
+
+def smoothstep(a, b, x):
+    t = np.clip((x - a) / (b - a), 0, 1)
+    return t * t * (3 - 2 * t)
+
+
+def stitch(d, s, offset, pitch, width, duty=0.62, hole_r=0.28):
+    """A running stitch row at `offset` mm from a line (d: distance to it, s: arc length along it, mm):
+    thread (0..1) and needle holes (0..1). Pitch 3-4 mm and width 0.5-0.75 mm read as leatherwork at
+    4096 on boots."""
+    d = np.where(np.isfinite(d), d, 1e3)
+    a = (d - offset) / (width / 2)
+    ph = np.mod(s / pitch, 1.0)
+    dash = np.clip(np.sin(np.pi * np.clip(ph / duty, 0, 1)), 0, 1) ** 0.35   # sin(pi) can round below 0
+    thread = np.sqrt(np.clip(1 - a * a, 0, 1)) * dash
+    along = (ph - (1 + duty) / 2) * pitch
+    hole = np.exp(-(along ** 2 + (d - offset) ** 2) / hole_r ** 2)
+    return thread.astype(np.float32), hole.astype(np.float32)
+
+
+# ------------------------------------------------------------------------------------- encode
+
+def check_finite(**arrays):
+    for name, arr in arrays.items():
+        if not np.isfinite(arr).all():
+            raise RuntimeError(f"{name}: {int((~np.isfinite(arr)).sum())} texels are not finite")
+
+
+def height_to_normal(size, idx, H, P, texel_m):
+    """Tangent-space normals (n, 3) along +U columns and +V rows from per-texel height H (mm), using
+    the 3D distance between neighbouring texels (P, m) as the run, so island borders and texel-density
+    changes don't create false slopes. texel_m: per-texel texel size in metres (1 / texels per metre)."""
+    valid = np.zeros(size * size, bool)
+    valid[idx] = True
+    valid = valid.reshape(size, size)
+    Hf = np.zeros(size * size, np.float32)
+    Hf[idx] = H / 1000                                                   # metres
+    Hf = Hf.reshape(size, size)
+    Pf = np.zeros((size * size, 3), np.float32)
+    Pf[idx] = P
+    Pf = Pf.reshape(size, size, 3)
+    Tf = np.zeros(size * size, np.float32)
+    Tf[idx] = texel_m
+    Tf = Tf.reshape(size, size)
+
+    def slope(axis):
+        fh = np.roll(Hf, -1, axis) - Hf
+        bh = Hf - np.roll(Hf, 1, axis)
+        fd = np.linalg.norm(np.roll(Pf, -1, axis) - Pf, axis=2)
+        bd = np.linalg.norm(Pf - np.roll(Pf, 1, axis), axis=2)
+        f = np.roll(valid, -1, axis) & (fd < 3 * Tf) & (fd > 0)
+        b = np.roll(valid, 1, axis) & (bd < 3 * Tf) & (bd > 0)
+        num = np.where(f & b, fh + bh, np.where(f, fh, np.where(b, bh, 0)))
+        den = np.where(f & b, fd + bd, np.where(f, fd, np.where(b, bd, 1)))
+        return (num / den)[valid]
+    su, sv = slope(1), slope(0)                                         # +U columns, +V rows
+    del Pf, Hf, Tf
+    nrm = np.stack([-su, -sv, np.ones_like(su)], axis=1)
+    nrm /= np.linalg.norm(nrm, axis=1, keepdims=True)
+    return nrm
+
+
+def tilt_degrees(nrm):
+    """Per-texel tilt of a tangent-space normal from flat. Report its mean per material: 2-4 deg reads
+    as fine leather grain, 6-8 deg as rubber or braid; much more looks noisy in game."""
+    return np.degrees(np.arccos(np.clip(nrm[:, 2], -1, 1)))
+
+
+def fill_index(valid, steps):
+    """Index of a nearby valid texel for every texel within `steps` of one (-1 beyond)."""
+    near = np.where(valid, np.arange(valid.size, dtype=np.int32).reshape(valid.shape), -1).astype(np.int32)
+    for _ in range(steps):
+        empty = near < 0
+        if not empty.any():
+            break
+        for dy, dx in ((0, 1), (0, -1), (1, 0), (-1, 0), (1, 1), (1, -1), (-1, 1), (-1, -1)):
+            nb = np.roll(near, (dy, dx), axis=(0, 1))
+            take = empty & (nb >= 0)
+            near[take] = nb[take]
+            empty &= ~take
+    return near
+
+
+class Atlas:
+    """Covered texels of a size x size map and the gutter fill: every texel within `steps` of an island
+    takes its nearest island texel's value (mip levels then blend like colours, not with the default).
+    full(values, default) spreads per-texel values to the whole map."""
+
+    def __init__(self, size, idx, steps=24):
+        self.size, self.idx = size, idx
+        valid = np.zeros(size * size, bool)
+        valid[idx] = True
+        near = fill_index(valid.reshape(size, size), steps).ravel()
+        pos = np.full(size * size, -1, np.int64)
+        pos[idx] = np.arange(len(idx))
+        self.src = np.where(near >= 0, pos[np.maximum(near, 0)], -1)
+
+    def far(self):
+        """Texels beyond the gutter fill, as a (size, size) mask."""
+        return (self.src < 0).reshape(self.size, self.size)
+
+    def full(self, values, default):
+        values = np.asarray(values, np.float32)
+        out = np.empty((self.size * self.size,) + values.shape[1:], np.float32)
+        out[:] = default
+        hit = self.src >= 0
+        out[hit] = values[self.src[hit]]
+        return out.reshape((self.size, self.size) + values.shape[1:])
+
+    def clear_block(self, block=160, step=32):
+        """(x, y) of a block x block square wholly beyond the gutters, searched from the top-right
+        corner (y counts from the bottom, V = 0). The alpha-tested shaders need some see-through texels
+        (the builder's cut-out check wants 0.1%, with colour under them): 160 px is 0.15% at 4096."""
+        far = self.far()
+        integral = np.pad(far.astype(np.int32).cumsum(0).cumsum(1), ((1, 0), (1, 0)))
+        B, S = block, self.size
+        for y0 in list(range(S - B, -1, -step)):
+            for x0 in list(range(S - B, -1, -step)):
+                if integral[y0 + B, x0 + B] - integral[y0, x0 + B] - integral[y0 + B, x0] + integral[y0, x0] == B * B:
+                    return x0, y0
+        return None
+
+
+def encode_maps(atlas, tone, nrm, rough, metal, dye, clear=None, fallback_dye="Leather_Secondary", block=160):
+    """The four maps the builder reads, as float32 (size, size, 4) arrays, rows from V = 0:
+    BM (greyscale tone, alpha 1, alpha 0 in the clear block), NM (bg3-ag: R 0, G = 0.5 - 0.5 y with
+    DirectX green, B = z, A = 0.5 + 0.5 x), PM (R metal, G roughness, B and A 1), MSK (the dye cones).
+    dye: per-texel parameter names (CONES keys)."""
+    n = len(atlas.idx)
+    one = np.ones(n, np.float32)
+    bm = atlas.full(np.stack([tone, tone, tone, one], 1), (0.5, 0.5, 0.5, 1.0))
+    if clear is not None:
+        x0, y0 = clear
+        bm[y0:y0 + block, x0:x0 + block, 3] = 0.0
+    nm = atlas.full(np.stack([np.zeros(n, np.float32), 0.5 - 0.5 * nrm[:, 1], nrm[:, 2], 0.5 + 0.5 * nrm[:, 0]], 1),
+                    (0.0, 0.5, 1.0, 0.5))
+    pm = atlas.full(np.stack([metal, rough, one, one], 1), (0.0, 0.8, 1.0, 1.0))
+    cones = np.array([CONES[name] for name in dye], np.float32)
+    msk = atlas.full(np.concatenate([cones, one[:, None]], 1), tuple(CONES[fallback_dye]) + (1.0,))
+    return {"BM": bm, "NM": nm, "PM": pm, "MSK": msk}
+
+
+def preview_maps(atlas, tone, nrm, dye, colours):
+    """Review textures for Blender: albedo = linear BM x the shader's cone-weighted dye sum (unlisted
+    parameters 0.5 grey, as an undyed default), stored as sRGB; and the normal in OpenGL convention."""
+    n = len(atlas.idx)
+    one = np.ones(n, np.float32)
+    cones = np.array([CONES[name] for name in dye], np.float32)
+    cone_list = np.array(list(CONES.values()), np.float32)
+    value = np.array([colours.get(k, [1, 1, 1]) if k in colours else [0.5, 0.5, 0.5] for k in CONES], np.float32)
+    mq = q565(cones).astype(np.float32)
+    wts = np.clip(1 - 4 * np.linalg.norm(mq[:, None, :] - cone_list[None], axis=2) / math.sqrt(3), 0, None)
+    albedo = lin(tone)[:, None] * (wts @ value)
+    return {"albedo": atlas.full(np.concatenate([srgb(albedo), one[:, None]], 1).astype(np.float32), (0.5, 0.5, 0.5, 1)),
+            "normal": atlas.full(np.stack([0.5 + 0.5 * nrm[:, 0], 0.5 + 0.5 * nrm[:, 1], 0.5 + 0.5 * nrm[:, 2], one], 1),
+                                 (0.5, 0.5, 1.0, 1.0))}
+
+
+def write_png(path, array):
+    """A float (h, w, 4) array, rows from the bottom, to an 8-bit RGBA PNG as stored (Non-Color).
+    Needs Blender."""
+    import bpy
+    h, w = array.shape[:2]
+    image = bpy.data.images.new(path.stem + "_out", width=w, height=h, alpha=True)
+    image.colorspace_settings.name = "Non-Color"
+    image.pixels.foreach_set(np.ascontiguousarray(np.clip(array, 0, 1), dtype=np.float32).ravel())
+    image.filepath_raw = str(path)
+    image.file_format = "PNG"
+    image.save()
+    bpy.data.images.remove(image)

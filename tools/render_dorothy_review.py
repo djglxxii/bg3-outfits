@@ -1,0 +1,396 @@
+"""Review sheet for Dorothy garment pieces in the workbench (Workbench engine, never saves).
+
+Run after a generator in the same session, or on its own:
+  blender.cmd --background <workbench> --python <generator> --python tools/render_dorothy_review.py -- \
+      --out=<sheet.png> --pieces=DOR_Stockings[,DOR_Other] [--heat=DOR_Stockings] \
+      [--tint=DOR_Other:0.3,0.55,0.85[;Piece:r,g,b]] [--panels=legs|bows|shorts|corset|vest|hardware|boots]
+
+--tint gives a piece its own flat review colour (pieces share DOR_Outfit until the textures exist).
+--textured=<dir> renders the pieces in Cycles with lights and a preview material: preview_albedo.png (the
+shader's dye mix of BM and MSK, sRGB), preview_normal.png (OpenGL tangent space) from <dir>, and the
+roughness and metalness from --pm=<PM.png>. tools/texture_dorothy_boots.py writes all three.
+--checker=<cells> reviews the UVs: every piece gets a checker of <cells> squares across the map, its
+squares tinted by which eighth of the map they lie in, drawn in Workbench texture mode. Squares the
+same size and shape everywhere mean even, unstretched density. Squares that don't line up across a line
+mark a UV seam; the hue also changes at eighth-of-map boundaries inside an island, so hue alone doesn't.
+Panels from one sheet row share a height; rows stack in the order their first panel is listed.
+--panels=boots shows what the game draws with the boots on: the body's feet region is removed from a
+review copy. The stockings are footless (2026-11-17) and shown whole. Panels named "bare ..." leave
+the stockings out.
+"""
+import math
+import sys
+from pathlib import Path
+
+import bpy
+import numpy as np
+from mathutils import Vector
+from mathutils.bvhtree import BVHTree
+
+opts = dict(a[2:].split("=", 1) for a in sys.argv[sys.argv.index("--") + 1:] if a.startswith("--") and "=" in a)
+OUT = Path(opts["out"]).resolve()            # Blender reads relative render paths against the drive root
+PIECES = opts["pieces"].split(",")
+HEAT = opts.get("heat")
+PANELS = opts.get("panels", "legs")
+
+scene = bpy.context.scene
+body = bpy.data.objects["HUM_F_NKD_Body_A_Mesh"]
+pieces = [bpy.data.objects[n] for n in PIECES]
+
+
+def masked_copy(src, keep):
+    """A review-only copy of src without the faces the game hides (keep(polygon, world verts) is False)."""
+    me = src.data.copy()
+    me.name = f"{src.name}_Review"
+    co = [src.matrix_world @ v.co for v in me.vertices]
+    me.transform(src.matrix_world)
+    import bmesh
+    bm = bmesh.new()
+    bm.from_mesh(me)
+    bm.faces.ensure_lookup_table()
+    drop = [f for f, p in zip(bm.faces, me.polygons) if not keep(p, co)]
+    bmesh.ops.delete(bm, geom=drop, context="FACES")
+    bm.to_mesh(me)
+    bm.free()
+    o = bpy.data.objects.new(me.name, me)
+    scene.collection.objects.link(o)
+    return o
+
+
+STOCKINGS = None
+if PANELS == "boots":
+    attr = body.data.color_attributes[0]
+    g = {}
+    for loop in body.data.loops:                     # the vanilla feet code 150 reads back near 151
+        g[loop.vertex_index] = attr.data[loop.index].color[1] * 255
+    feet = {i for i, v in g.items() if abs(v - 150.5) < 2.5}
+    body = masked_copy(body, lambda p, co: not all(i in feet for i in p.vertices))
+    if "DOR_Stockings" in PIECES:
+        STOCKINGS = pieces[PIECES.index("DOR_Stockings")]
+for o in scene.objects:
+    o.hide_render = o.type == "MESH" and o is not body and o not in pieces
+try:
+    scene.render.engine = "BLENDER_WORKBENCH"
+except TypeError as exc:
+    sys.exit(str(exc))
+sh = scene.display.shading
+sh.light = "STUDIO"
+sh.show_cavity = True
+sh.cavity_type = "BOTH"
+sh.show_shadows = False
+types = [i.identifier for i in sh.bl_rna.properties["color_type"].enum_items]
+VERTEX = "ATTRIBUTE" if "ATTRIBUTE" in types else "VERTEX"
+if scene.world is None:
+    scene.world = bpy.data.worlds.new("World")
+scene.world.color = (0.045, 0.045, 0.05)
+scene.render.film_transparent = False
+scene.render.image_settings.file_format = "PNG"
+scene.render.image_settings.color_mode = "RGBA"
+try:
+    scene.view_settings.view_transform = "Standard"
+except TypeError:
+    pass
+
+SKIN = (0.72, 0.55, 0.47, 1.0)
+for slot in body.material_slots:
+    if slot.material:
+        slot.material.diffuse_color = SKIN
+
+for spec in filter(None, opts.get("tint", "").split(";")):
+    piece, rgb = spec.split(":")
+    tint = bpy.data.materials.new(f"DOR_ReviewTint_{piece}")
+    tint.diffuse_color = tuple(float(c) for c in rgb.split(",")) + (1.0,)
+    obj = pieces[PIECES.index(piece)] if piece in PIECES else bpy.data.objects[piece]
+    for slot in obj.material_slots:
+        slot.material = tint
+
+CHECKER = int(opts.get("checker", 0))
+if CHECKER:
+    n = 2048
+    yy, xx = np.mgrid[0:n, 0:n]
+    odd = ((xx * CHECKER // n + yy * CHECKER // n) % 2).astype(np.float32)
+    h = ((xx * 8 // n) + (yy * 8 // n) * 3) % 8 / 8.0              # neighbouring eighths differ in hue
+    rgb = np.stack([0.55 + 0.4 * np.cos(2 * np.pi * (h + k / 3)) for k in range(3)], axis=-1)
+    rgba = np.concatenate([rgb * (0.45 + 0.55 * odd)[..., None], np.ones((n, n, 1))], axis=-1)
+    img = bpy.data.images.new("DOR_ReviewChecker", n, n, alpha=False)
+    img.colorspace_settings.name = "sRGB"
+    img.pixels.foreach_set(rgba.astype(np.float32).ravel())
+    checker = bpy.data.materials.new("DOR_ReviewChecker")
+    checker.use_nodes = True
+    node = checker.node_tree.nodes.new("ShaderNodeTexImage")
+    node.image = img
+    node.interpolation = "Closest"
+    checker.node_tree.nodes.active = node
+    for obj in pieces:
+        for slot in obj.material_slots:
+            slot.material = checker
+    plain = bpy.data.materials.new("DOR_ReviewSkin")   # texture mode would draw the body's own images
+    plain.diffuse_color = SKIN
+    for slot in body.material_slots:
+        slot.material = plain
+
+TEXTURED = opts.get("textured")
+if TEXTURED:
+    folder = Path(TEXTURED)
+    mat = bpy.data.materials.new("DOR_ReviewTextured")
+    mat.use_nodes = True
+    nt = mat.node_tree
+    bsdf = next(n for n in nt.nodes if n.type == "BSDF_PRINCIPLED")
+
+    def tex(path, colorspace):
+        node = nt.nodes.new("ShaderNodeTexImage")
+        node.image = bpy.data.images.load(str(path))
+        node.image.colorspace_settings.name = colorspace
+        return node
+    nt.links.new(tex(folder / "preview_albedo.png", "sRGB").outputs["Color"], bsdf.inputs["Base Color"])
+    split = nt.nodes.new("ShaderNodeSeparateColor")
+    nt.links.new(tex(Path(opts["pm"]), "Non-Color").outputs["Color"], split.inputs["Color"])
+    nt.links.new(split.outputs[0], bsdf.inputs["Metallic"])
+    nt.links.new(split.outputs[1], bsdf.inputs["Roughness"])
+    nmap = nt.nodes.new("ShaderNodeNormalMap")
+    nt.links.new(tex(folder / "preview_normal.png", "Non-Color").outputs["Color"], nmap.inputs["Color"])
+    nt.links.new(nmap.outputs["Normal"], bsdf.inputs["Normal"])
+    for obj in pieces:
+        for slot in obj.material_slots:
+            slot.material = mat
+    for name, rgb in (("skin", SKIN[:3]), ("stocking", (0.85, 0.85, 0.83))):
+        m = bpy.data.materials.new("DOR_Review_" + name)
+        m.use_nodes = True
+        b = next(n for n in m.node_tree.nodes if n.type == "BSDF_PRINCIPLED")
+        b.inputs["Base Color"].default_value = rgb + (1.0,)
+        b.inputs["Roughness"].default_value = 0.6
+        targets = [body] if name == "skin" else [o for o in scene.objects if o.name == "DOR_Stockings"]
+        for o in targets:
+            for slot in o.material_slots:
+                slot.material = m
+    scene.render.engine = "CYCLES"
+    scene.cycles.device = "CPU"
+    scene.cycles.samples = int(opts.get("samples", 48))
+    scene.cycles.use_denoising = True
+    scene.world.color = (0.16, 0.16, 0.17)
+    for name, loc, power in (("key", (0.9, 0.9, 1.2), 40.0), ("fill", (-1.0, 0.6, 0.5), 12.0),
+                             ("rim", (0.2, -1.2, 0.8), 25.0)):
+        light = bpy.data.lights.new("DOR_Review_" + name, "AREA")
+        light.energy, light.size = power, 0.8
+        lo = bpy.data.objects.new("DOR_Review_" + name, light)
+        lo.location = loc
+        lo.rotation_euler = (-Vector(loc)).to_track_quat("-Z", "Y").to_euler()
+        scene.collection.objects.link(lo)
+
+# Pieces whose faces carry DOR_Region (the boot sole's bands, create_dorothy_boots.py REGIONS) get a review
+# colour per region; region 0 and the welt (4) keep the piece's own material.
+REGION_COLOURS = {1: (0.09, 0.085, 0.08), 2: (0.30, 0.28, 0.25), 3: (0.045, 0.045, 0.045)}
+for obj in [] if CHECKER or TEXTURED else pieces:
+    region = obj.data.attributes.get("DOR_Region")
+    if region is None or not obj.material_slots:
+        continue
+    base = len(obj.data.materials)
+    for k, rgb in REGION_COLOURS.items():
+        m = bpy.data.materials.new(f"DOR_ReviewRegion{k}")
+        m.diffuse_color = rgb + (1.0,)
+        obj.data.materials.append(m)
+    for poly, d in zip(obj.data.polygons, region.data):
+        if d.value in REGION_COLOURS:
+            poly.material_index = base + list(REGION_COLOURS).index(d.value)
+
+# Heat map colours on the inspected piece: clearance from the skin, 2 mm red .. 8 mm blue.
+if HEAT:
+    heat = bpy.data.objects[HEAT]
+    body.data.calc_loop_triangles()
+    bv = [body.matrix_world @ v.co for v in body.data.vertices]
+    bvh = BVHTree.FromPolygons(bv, [tuple(t.vertices) for t in body.data.loop_triangles], all_triangles=True)
+    stops = [(0.0, (0.85, 0.05, 0.05)), (0.25, (0.95, 0.85, 0.1)), (0.5, (0.15, 0.8, 0.2)),
+             (0.75, (0.1, 0.75, 0.85)), (1.0, (0.15, 0.25, 0.95))]
+    cols = []
+    for v in heat.data.vertices:
+        co = heat.matrix_world @ v.co
+        p, n, _, _ = bvh.find_nearest(co)
+        t = min(1.0, max(0.0, ((co - p).dot(n) * 1000 - 2.0) / 6.0))
+        for (t0, c0), (t1, c1) in zip(stops, stops[1:]):
+            if t <= t1:
+                f = (t - t0) / (t1 - t0)
+                cols.append(tuple(a + (b - a) * f for a, b in zip(c0, c1)) + (1.0,))
+                break
+    attr = heat.data.color_attributes.new("DOR_Heat", "FLOAT_COLOR", "POINT")
+    attr.data.foreach_set("color", np.array(cols, np.float32).ravel())
+    heat.data.color_attributes.active_color_name = attr.name
+    grey = body.data.color_attributes.new("DOR_Grey", "FLOAT_COLOR", "POINT")
+    grey.data.foreach_set("color", np.tile(np.array(SKIN, np.float32), len(body.data.vertices)))
+    body.data.color_attributes.active_color_name = grey.name
+
+cam_data = bpy.data.cameras.new("DOR_ReviewCam")
+cam_data.type = "ORTHO"
+cam = bpy.data.objects.new("DOR_ReviewCam", cam_data)
+scene.collection.objects.link(cam)
+scene.camera = cam
+
+# name: (direction from target to camera, target, ortho scale, resolution, colour mode)
+if PANELS == "legs":
+    VIEWS = [
+        ("front", (0, 1, 0), (0, 0, 0.48), 1.12, (440, 1000), "MATERIAL"),
+        ("side", (1, 0, 0), (0, 0, 0.48), 1.12, (440, 1000), "MATERIAL"),
+        ("back", (0, -1, 0), (0, 0, 0.48), 1.12, (440, 1000), "MATERIAL"),
+        ("three-quarter", (0.7, 0.7, 0.12), (0, 0, 0.48), 1.12, (440, 1000), "MATERIAL"),
+        ("heat side", (1, 0, 0), (0, 0, 0.48), 1.12, (440, 1000), VERTEX),
+        ("foot side", (1, 0, 0), (0.1, 0.02, 0.08), 0.32, (500, 500), "MATERIAL"),
+        ("foot front", (0.45, 0.8, 0.45), (0.1, 0.03, 0.05), 0.32, (500, 500), "MATERIAL"),
+        ("heel back", (0.35, -0.9, 0.25), (0.1, -0.06, 0.08), 0.32, (500, 500), "MATERIAL"),
+        ("knee back", (0.25, -1, 0.05), (0.1, -0.03, 0.56), 0.36, (500, 500), "MATERIAL"),
+        ("welt", (0.6, 0.8, 0.15), (0.1, 0.0, 0.74), 0.30, (500, 500), "MATERIAL"),
+    ]
+elif PANELS == "bows":
+    # Find each bow as the ribbon standing more than 3.5 mm off the stocking (knot and loops).
+    bows = bpy.data.objects["DOR_StockingBows"]
+    stock = bpy.data.objects["DOR_Stockings"]
+    sv = [stock.matrix_world @ v.co for v in stock.data.vertices]
+    stree = BVHTree.FromPolygons(sv, [tuple(p.vertices) for p in stock.data.polygons], all_triangles=False)
+    co = [bows.matrix_world @ v.co for v in bows.data.vertices]
+    flat = Vector((1, 1, 0))
+    spots = {}
+    for side in (1, -1):
+        raised = [c for c in co if c.x * side > 0 and (c - stree.find_nearest(c)[0]).length > 0.0035]
+        ring = [c for c in sv if c.x * side > 0 and abs(c.z - 0.74) < 0.03]
+        bow = sum(raised, Vector()) / len(raised)
+        axis = sum(ring, Vector()) / len(ring)
+        out = ((bow - axis) * flat).normalized()
+        spots[side] = (bow, out)
+    (pl, ol), (pr, orr) = spots[1], spots[-1]
+    along = ol.cross(Vector((0, 0, 1)))       # tangent toward the leg's outer side, away from the other leg
+    low = Vector((0, 0, -0.055))              # frame the knot, loops and tails together
+    VIEWS = [
+        ("thighs front", (0, 1, 0), (0, 0, 0.69), 0.46, (600, 600), "MATERIAL"),
+        ("thighs three-quarter", (0.7, 0.7, 0.1), (0.03, 0, 0.69), 0.46, (600, 600), "MATERIAL"),
+        ("left side", (1, 0, 0), (0.1, 0, 0.69), 0.46, (600, 600), "MATERIAL"),
+        ("bow L", tuple(ol + Vector((0, 0, 0.15))), tuple(pl + low), 0.19, (450, 450), "MATERIAL"),
+        ("bow L above", tuple(ol + Vector((0, 0, 1.2))), tuple(pl), 0.13, (450, 450), "MATERIAL"),
+        ("bow L along band", tuple(along + ol * 0.25), tuple(pl + low), 0.19, (450, 450), "MATERIAL"),
+        ("bow R", tuple(orr + Vector((0, 0, 0.15))), tuple(pr + low), 0.19, (450, 450), "MATERIAL"),
+    ]
+elif PANELS == "shorts":
+    # A seventh value cuts the scene with the camera's near clip at that distance from the target
+    # (0 = a section through the target). Layer stacks read better from tools' section plots, though.
+    VIEWS = [
+        ("front", (0, 1, 0), (0, 0, 1.02), 0.56, (520, 560), "MATERIAL"),
+        ("side", (1, 0, 0), (0, 0, 1.02), 0.56, (520, 560), "MATERIAL"),
+        ("back", (0, -1, 0), (0, 0, 1.02), 0.56, (520, 560), "MATERIAL"),
+        ("three-quarter", (0.7, 0.7, 0.12), (0, 0, 1.02), 0.56, (520, 560), "MATERIAL"),
+        ("back three-quarter", (0.7, -0.7, 0.12), (0, 0, 1.02), 0.56, (520, 560), "MATERIAL"),
+        ("crotch from below", (0, 0.55, -0.83), (0, 0.0, 0.95), 0.26, (416, 416), "MATERIAL"),
+        ("outer hem from below", (1, 0.3, -0.45), (0.15, 0.02, 0.95), 0.18, (416, 416), "MATERIAL"),
+        ("inner hem from below", (-0.35, -0.45, -0.82), (0.05, -0.04, 0.925), 0.16, (416, 416), "MATERIAL"),
+        ("garter tab", (0.35, 1, 0.15), (0.085, 0.08, 0.78), 0.14, (416, 416), "MATERIAL"),
+    ]
+elif PANELS == "corset":
+    # The A-pose arm hangs beside the torso: the side views clip it away 0.16 m from the midline.
+    VIEWS = [
+        ("front", (0, 1, 0), (0, 0, 1.31), 0.34, (480, 520), "MATERIAL"),
+        ("side", (1, 0, 0), (0, 0, 1.31), 0.34, (480, 520), "MATERIAL", 0.16),
+        ("back", (0, -1, 0), (0, 0, 1.31), 0.34, (480, 520), "MATERIAL"),
+        ("three-quarter", (0.7, 0.7, 0.12), (0, 0, 1.31), 0.34, (480, 520), "MATERIAL", 0.2),
+        ("neckline from above", (0, 0.75, 0.66), (0, 0.06, 1.37), 0.26, (416, 416), "MATERIAL"),
+        ("underbust from below", (0.25, 0.85, -0.47), (0, 0.06, 1.31), 0.28, (416, 416), "MATERIAL"),
+        ("side lace", (0.85, 0.5, -0.15), (0.11, 0.04, 1.27), 0.16, (416, 416), "MATERIAL", 0.25),
+        ("hem point", (0.3, 1, -0.25), (0, 0.12, 1.255), 0.14, (416, 416), "MATERIAL"),
+    ]
+elif PANELS == "vest":
+    VIEWS = [
+        ("front", (0, 1, 0), (0, 0, 1.38), 0.42, (480, 540), "MATERIAL"),
+        ("side", (1, 0, 0), (0, 0, 1.38), 0.42, (480, 540), "MATERIAL", 0.17),
+        ("back", (0, -1, 0), (0, 0, 1.38), 0.42, (480, 540), "MATERIAL"),
+        ("three-quarter", (0.7, 0.7, 0.12), (0, 0, 1.38), 0.42, (480, 540), "MATERIAL", 0.2),
+        ("back three-quarter", (0.7, -0.7, 0.12), (0, 0, 1.38), 0.42, (480, 540), "MATERIAL", 0.2),
+        ("shoulder from above", (0.15, 0.05, 1), (0.08, -0.03, 1.52), 0.24, (416, 416), "MATERIAL"),
+        ("bow front", (0.3, 1, 0.25), (0.1, -0.02, 1.53), 0.15, (416, 416), "MATERIAL"),
+        ("bow back", (0.3, -1, 0.25), (0.1, -0.04, 1.53), 0.15, (416, 416), "MATERIAL"),
+        ("armhole", (1, 0.15, 0.05), (0.12, 0.0, 1.40), 0.26, (416, 416), "MATERIAL", 0.05),
+        ("hem and front edge", (0.35, 0.8, -0.5), (0.09, 0.05, 1.26), 0.2, (416, 416), "MATERIAL"),
+    ]
+elif PANELS == "hardware":
+    VIEWS = [
+        ("front", (0, 1, 0), (0, 0, 1.27), 0.44, (480, 560), "MATERIAL"),
+        ("side", (1, 0, 0), (0, 0, 1.27), 0.44, (480, 560), "MATERIAL", 0.17),
+        ("back", (0, -1, 0), (0, 0, 1.27), 0.44, (480, 560), "MATERIAL"),
+        ("three-quarter", (0.7, 0.7, 0.12), (0, 0, 1.27), 0.44, (480, 560), "MATERIAL", 0.2),
+        ("back three-quarter", (0.7, -0.7, 0.12), (0, 0, 1.27), 0.44, (480, 560), "MATERIAL", 0.2),
+        ("buckle", (0.3, 1, 0.2), (0, 0.1, 1.20), 0.08, (416, 416), "MATERIAL"),
+        ("fly", (0.35, 1, 0.1), (0, 0.1, 1.12), 0.2, (416, 416), "MATERIAL"),
+        ("studs", (0.4, 1, 0.05), (0.1, 0.08, 1.35), 0.2, (416, 416), "MATERIAL"),
+        ("belt cut from above", (0.25, 0.35, 1), (0.07, 0.02, 1.21), 0.2, (416, 416), "MATERIAL", 0.03),
+        ("loop back", (0.25, -1, 0.15), (0.05, -0.1, 1.215), 0.09, (416, 416), "MATERIAL"),
+        ("loop side", (1, 0.05, 0.05), (0.14, 0, 1.215), 0.09, (416, 416), "MATERIAL", 0.05),
+    ]
+elif PANELS == "boots":
+    VIEWS = [
+        ("front", (0, 1, 0.08), (0, 0.02, 0.13), 0.42, (520, 400), "MATERIAL"),
+        ("side", (1, 0, 0), (0.1, 0.025, 0.12), 0.38, (520, 400), "MATERIAL"),
+        ("back", (0, -1, 0.08), (0, 0.0, 0.13), 0.42, (520, 400), "MATERIAL"),
+        ("three-quarter", (0.75, 0.75, 0.25), (0.06, 0.03, 0.12), 0.42, (520, 400), "MATERIAL"),
+        ("lacing", (0.2, 0.75, 0.7), (0.10, 0.02, 0.13), 0.14, (416, 416), "MATERIAL"),
+        ("bow", (0.1, 1, 0.5), (0.098, 0.0, 0.18), 0.07, (416, 416), "MATERIAL"),
+        ("toe", (0.4, 1, 0.35), (0.10, 0.12, 0.045), 0.11, (416, 416), "MATERIAL"),
+        ("heel", (0.25, -1, 0.15), (0.10, -0.09, 0.07), 0.13, (416, 416), "MATERIAL"),
+        ("pull tab", (0.6, -1, 0.35), (0.10, -0.10, 0.18), 0.07, (416, 416), "MATERIAL"),
+        ("side strap", (1, -0.15, 0.1), (0.13, -0.03, 0.14), 0.10, (416, 416), "MATERIAL"),
+        ("bare inner side", (-1, 0, 0), (0.10, 0.025, 0.12), 0.34, (560, 420), "MATERIAL"),
+        ("section at the leg's centre", (1, 0, 0), (0.0975, 0.0, 0.10), 0.30, (560, 420), "MATERIAL", 0.0),
+        ("sole from below", (0.25, 0.3, -1), (0.10, 0.02, 0.03), 0.34, (560, 420), "MATERIAL"),
+        ("arch, inner side low", (-1, 0.15, -0.3), (0.10, -0.03, 0.03), 0.17, (416, 416), "MATERIAL"),
+    ]
+else:
+    raise SystemExit(f"unknown panel set {PANELS}")
+if TEXTURED:   # Cycles renders a near-clip section as the inside of a closed solid: black
+    VIEWS = [v for v in VIEWS if len(v) < 7]
+
+
+def render(view):
+    name, direction, target, scale, (rx, ry), mode = view[:6]
+    d = Vector(direction).normalized()
+    scene.render.resolution_x, scene.render.resolution_y = rx, ry
+    if STOCKINGS is not None:
+        STOCKINGS.hide_render = name.startswith("bare")
+    cam_data.ortho_scale = scale
+    cam_data.clip_start = 4 - view[6] if len(view) > 6 else 0.1
+    cam.location = Vector(target) + d * 4
+    cam.rotation_euler = (-d).to_track_quat("-Z", "Y").to_euler()
+    if not TEXTURED:
+        sh.color_type = "TEXTURE" if CHECKER and mode == "MATERIAL" else mode
+    path = OUT.parent / f"_panel_{name.replace(' ', '_')}.png"
+    scene.render.filepath = str(path)
+    bpy.ops.render.render(write_still=True)
+    img = bpy.data.images.load(str(path))
+    arr = np.array(img.pixels[:], np.float32).reshape(ry, rx, 4)
+    bpy.data.images.remove(img)
+    path.unlink()
+    return arr
+
+
+heights = list(dict.fromkeys(v[4][1] for v in VIEWS))
+gap = 8
+bg = np.array((0.12, 0.12, 0.13, 1.0), np.float32)
+
+
+def row(panels, height):
+    parts = []
+    for p in panels:
+        parts += [p, np.tile(bg, (height, gap, 1))]
+    return np.concatenate(parts[:-1], axis=1)
+
+
+rows = [row([render(v) for v in VIEWS if v[4][1] == h], h) for h in heights]
+width = max(r.shape[1] for r in rows)
+
+
+def pad(a):
+    return np.concatenate([a, np.tile(bg, (a.shape[0], width - a.shape[1], 1))], axis=1) if a.shape[1] < width else a
+
+
+stack = []
+for r in reversed(rows):                      # images are bottom-up
+    stack += [pad(r), np.tile(bg, (gap, width, 1))]
+sheet = np.concatenate(stack[:-1], axis=0)
+img = bpy.data.images.new("sheet", sheet.shape[1], sheet.shape[0], alpha=True)
+img.pixels.foreach_set(sheet.ravel())
+img.filepath_raw = str(OUT)
+img.file_format = "PNG"
+img.save()
+print("OUT sheet", OUT, sheet.shape, "panels", [v[0] for v in VIEWS])

@@ -197,3 +197,132 @@ The last complete run (12:53) gave these results:
 
 The sneakers still need remodelling, and dye swaps and MSK channels other than
 `Cloth_Secondary` remain untested in game.
+
+## Dorothy boots textured (stage 6), 1.0.0.4, deployed 2026-11-18
+
+The boots now have real UVs (stage 5) and one 4096 texture set (stage 6), as
+described in outfit-art-workflow.md ("Dorothy boots textures").
+- **Export:** 40,801 triangles, unchanged. There are 0 UV triangles wound against
+  their boot, and `check_garment` in the export scene reports no FAIL. The WARNs
+  are expected:
+  - UV overlap: the right boot shares the left boot's UVs
+  - edge length
+  - vertices inside the masked feet
+  - the turned-in collar facing the body
+- **Build:** `outfit.py build dorothy` succeeds. The boots' BM, NM, PM and MSK are
+  4096×4096 with 13 mips:
+  - BM: BC3 sRGB
+  - NM: DXT5
+  - PM and MSK: DXT1
+
+  The material binds `MSKColor`, and its preset bank holds four dye defaults:
+  `Leather_Primary` (upper, facings, lining), `Leather_Secondary` (sole, laces),
+  `Leather_Tertiary` (sole stripe) and `Metal_Primary` (hardware).
+- **Deploy:** the bundle was bumped to 1.0.0.4, rebuilt and deployed with BG3 closed.
+  The installed pak's hash matches the build, and `modsettings.lsx` has one Dorothy
+  entry at 1.0.0.4. The clothes are unchanged.
+- **Questions for the in-game test,** HUM_F:
+  1. Do the boots show the leather grain, stitching, rope bead, stripe and lug
+     texture, with no black, stretched or smeared patches on either boot?
+  2. Is the default colour brown leather, a darker sole and laces, a grey stripe and
+     brass hardware?
+  3. Does each of the four channels change on its own when dyed?
+  4. Does the leather look polished or wet?
+  5. Is the detail still visible at normal camera distance, not just close up?
+- **Builder fix:** the cut-out check sampled the colour under clear alpha at a fixed
+  stride. At 4096 that stride lands on the same 16 columns in every row, so it missed
+  the boots' 160 px clear block and crashed. It now hops between clear texels; there
+  is a unit test.
+- **Not yet seen in game:**
+  - 4096 textures from this repo
+  - any MSK channel other than `Cloth_Secondary`
+  - whether the dye defaults reproduce the review colours
+  - how the glossy leather (mean roughness 0.33) reads under the game's lighting
+  - dye swaps on the leather and metal channels
+
+## Dorothy photo-matched boots, 1.0.0.3, deployed 2026-11-17
+
+The boots were rebuilt to a combat-boot photo
+(`projects/dorothy-boots/art/source/reference/combat-boot-style.webp`):
+- a lugged platform sole with a welt band
+- hooks on the top two rows
+- side and heel straps, rivets and a pull tab
+
+They were skinned and exported as one mesh with placeholder art: one flat colour per
+piece, with no UVs or textures yet. The clothes are unchanged from 1.0.0.2.
+- **Mesh:** 40,801 triangles. `check_garment` in the export scene reports no FAIL.
+  The WARNs are placeholder UVs, edge length, vertices inside the masked feet, and the
+  turned-in collar facing the body.
+- **Blender pose tests,** 17 poses: no boot point is inside, or crosses, the visible
+  leg or the stocking. The upper and the lace facings or heel strap cross at the
+  instep crease and behind the ankle in deep ankle bends (outfit-art-workflow.md,
+  "A platform boot shifts every height").
+- **Build:** the pak has both items' visual, material and texture banks. Module
+  version 1.0.0.3.
+- **Questions for the in-game test,** HUM_F:
+  1. Is the boot visible, at the right height, with the foot fully hidden?
+  2. Does the stocking cuff stay inside the shaft, with no skin gap between the
+     stocking and the collar when walking, running, sitting and in combat?
+  3. Are the facings and heel strap clean in walk and run? The pose tests flag them
+     only in deep bends.
+  4. Does the open arch under the platform show anything it shouldn't?
+- **User report, 2026-11-18:** "those boots look fantastic in game". No problems
+  reported. The four questions above weren't answered one by one.
+
+## Dorothy mask test, 2026-11-16
+
+**Result:** the stocking foot shows under the Dorothy boots, so `Pants` did not
+hide the G = 20 vertices. The likely cause is the shader:
+- Vanilla trousers that boots hide use VertCut shaders. `HUM_F_ARM_Barbarian_A_Pants`
+  uses `CHAR_BASE_AlphaTest_2S_VertCut_VT`.
+- 88 of the 95 HUM_F Body visuals with `SupportsVertexColorMask` True (counting
+  those whose material is in the armour bank) use a VertCut shader.
+- Dorothy's clothes use `CHAR_BASE_AlphaTest_2S`, which isn't one.
+- The only VertCut shaders without virtual textures are `CHAR_BASE_VertCut` and
+  `CHAR_BASE_SSS_VertCut`, both one-sided and without cut-out alpha.
+
+Questions 2–4 below have no report yet.
+
+**Fix, built as 1.0.0.2 on 2026-11-17 (not yet deployed or seen in game):** the
+stockings are footless, and the boots keep their block heel and open arch. This
+follows the Phantom of Ruins boots (third-party-mod-study.md): legwear ends inside
+the boot's shaft, so nothing worn is under the boot and nothing needs hiding.
+- The stocking's tube ends at z 0.088 with a 12 mm ankle cuff and a rolled lower
+  edge. That is 7 mm below the lowest shins vertex, inside the boots' shaft.
+- The clothes mask the underwear set, `knees` and `shins`. The feet show without
+  boots. The boots mask `feet` only. No mesh carries COLOR_0, and the clothes no
+  longer set `SupportsVertexColorMask`.
+- Pose tests, boots on: no boot point is inside the bare leg or the stocking, and
+  nothing crosses either, in 18 poses. Clothes alone: the cuff's fold stays at
+  least 2.4 mm below the hidden shins' edge along the shin in every pose, so no gap
+  opens. In ankle bends of 20° or more, the foot touches the roll's underside and
+  the turned-in lip, never the outer wall.
+- Superseded on the way, neither deployed: a wedge sole like Serenity's built from
+  ground to insole line, and before that a fill closing the arch under the block
+  heel. Both enclosed the stocking foot. The user didn't want the separate heel to
+  look filled, then chose the footless stocking and the block heel instead.
+
+Deployed the `Dorothy` bundle 1.0.0.1 to test hiding garments with vertex
+colours before UVs and textures. The art is a placeholder. `tools/export_dorothy.py`
+squeezes each piece's UVs into its own flat-coloured tile and writes flat BM/NM/PM
+maps. Both items use `CHAR_BASE_AlphaTest_2S`.
+
+- **Clothes (`DorothyOutfit`):**
+  - `SupportsVertexColorMask` True, through the new `vertex_color_mask` field in
+    `art/material.json`.
+  - COLOR_0 is black, except on the stocking vertices below z 0.117, which carry
+    G = 20, the code vanilla trousers use under boots.
+  - Masks the underwear set, `knees`, `shins` and `feet`.
+- **Boots (`DorothyBoots`):** mask `feet` and `Pants`.
+- **Checked before deploying:**
+  - The built visual banks carry these flags and slots.
+  - Divine's read-back of the clothes GR2 has COLOR_0 with 2,002 vertices at
+    G = 20, the rest black and alpha 1.
+- **Questions for the in-game test:**
+  1. Does `Pants` hide G = 20 vertices with this non-VertCut, two-sided cut-out
+     shader? With the Dorothy boots on, the stocking foot below the collar should
+     vanish, so nothing pokes through the open shank or the heel.
+  2. Does the same happen under vanilla boots, which also mask `Pants`?
+  3. Without boots, does the whole stocking foot show?
+  4. Are the body's knees, shins and feet and the underwear hidden under the
+     clothes, with the bare thigh band and midriff still showing?

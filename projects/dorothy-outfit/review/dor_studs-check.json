@@ -1,0 +1,74 @@
+{
+  "garment": "DOR_Studs",
+  "checks": [
+    {
+      "status": "fail",
+      "check": "one armature modifier",
+      "detail": "found 0; the garment must be skinned to one vanilla skeleton"
+    },
+    {
+      "status": "ok",
+      "check": "one material",
+      "detail": ""
+    },
+    {
+      "status": "ok",
+      "check": "every face has UV area",
+      "detail": ""
+    },
+    {
+      "status": "ok",
+      "check": "no UV overlaps",
+      "detail": ""
+    },
+    {
+      "status": "ok",
+      "check": "texel density",
+      "detail": "33510 texels/m at 2048; target at least 1300"
+    },
+    {
+      "status": "ok",
+      "check": "no degenerate triangles",
+      "detail": ""
+    },
+    {
+      "status": "ok",
+      "check": "no self-intersecting faces",
+      "detail": ""
+    },
+    {
+      "status": "ok",
+      "check": "rest pose: outside the skin",
+      "detail": ""
+    },
+    {
+      "status": "warn",
+      "check": "faces point away from the body",
+      "detail": "3 faces within 3 cm of the skin face into it; recalculate normals unless they are a deliberate inner rim or two-sided card"
+    }
+  ],
+  "metrics": {
+    "vertices": 550,
+    "faces": 528,
+    "uv_fill_percent": 44.0,
+    "uv_overlap_percent": 0.0,
+    "texels_per_metre_at_2048": 33510,
+    "triangles": 880,
+    "edge_length_p95_mm": 3.1,
+    "edges_over_15mm_percent": 0.0,
+    "self_intersecting_faces": 0,
+    "body": "HUM_F_NKD_Body_A_Mesh",
+    "rest_offset_mm": {
+      "p5": 7.8,
+      "median": 11.4,
+      "p95": 15.6
+    },
+    "inward_facing_faces_near_body": 3
+  },
+  "poses": {},
+  "summary": {
+    "fail": 1,
+    "warn": 1,
+    "ok": 7
+  }
+}

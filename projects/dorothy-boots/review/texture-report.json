@@ -1,0 +1,99 @@
+{
+  "grain_amplitude_mm_per_sd": 0.0216,
+  "creases": {
+    "ball_y_mm": 73.1,
+    "vamp_texels": 35864
+  },
+  "stitch_texels": 53476,
+  "wide_facing_islands": 11,
+  "sole": {
+    "rope_pitch_mm": 2.602,
+    "length_mm": 668.6,
+    "welt_stitch_texels": 20685
+  },
+  "laces": {
+    "texels": 176835,
+    "braided": 176835
+  },
+  "nm_tilt_deg": {
+    "leather": 3.47,
+    "sole": 7.12,
+    "laces": 6.34,
+    "metal": 1.0
+  },
+  "regions": {
+    "Leather_Primary": {
+      "texels": 5387465,
+      "bm_mean_srgb": 0.628,
+      "roughness_mean": 0.329,
+      "cone_weight_bc1": 0.963
+    },
+    "Leather_Secondary": {
+      "texels": 3445900,
+      "bm_mean_srgb": 0.441,
+      "roughness_mean": 0.734,
+      "cone_weight_bc1": 1.0
+    },
+    "Leather_Tertiary": {
+      "texels": 691509,
+      "bm_mean_srgb": 0.784,
+      "roughness_mean": 0.72,
+      "cone_weight_bc1": 0.958
+    },
+    "Metal_Primary": {
+      "texels": 39964,
+      "bm_mean_srgb": 0.728,
+      "roughness_mean": 0.415,
+      "cone_weight_bc1": 0.963
+    }
+  },
+  "colours_linear": {
+    "Leather_Primary": [
+      0.3475,
+      0.1228,
+      0.0401
+    ],
+    "Leather_Secondary": [
+      0.1882,
+      0.0871,
+      0.0409
+    ],
+    "Leather_Tertiary": [
+      0.3077,
+      0.2524,
+      0.1921
+    ],
+    "Metal_Primary": [
+      0.9171,
+      0.7009,
+      0.3493
+    ]
+  },
+  "clear_block_px": {
+    "x": 3936,
+    "y_from_bottom": 3456,
+    "size": 160
+  },
+  "meta": {
+    "sole_length_mm": 668.6,
+    "sole_stations": 215,
+    "lace_tubes": "20 of 20 components read as tubes",
+    "upper": {
+      "islands": {
+        "vamp": 1,
+        "quarter": 2,
+        "tongue": 1,
+        "lining": 2
+      },
+      "seam_edges": {
+        "collar": 64,
+        "back": 17,
+        "vamp": 34
+      }
+    },
+    "facing_outlines": {
+      "chains": 29,
+      "small_loops_dropped": 4
+    }
+  }
+}

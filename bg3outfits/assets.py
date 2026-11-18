@@ -31,9 +31,15 @@ def alpha_coverage(dds: bytes) -> dict:
     if len(pixels) != width * height * 4:
         raise ValueError("DDS is not uncompressed 8-bit RGBA")
     alpha = pixels[3::4]
-    clear = alpha.translate(bytes(1 if a < 128 else 0 for a in range(256))).count(1)
-    step = max(1, len(alpha) // 65536)  # Sample the colour; the counts above are exact.
-    under = [max(pixels[i * 4:i * 4 + 3]) for i in range(0, len(alpha), step) if alpha[i] < 128]
+    mask = alpha.translate(bytes(1 if a < 128 else 0 for a in range(256)))
+    clear = mask.count(1)
+    # Sample the colour; the counts above are exact. Hop from clear texel to clear texel: a fixed
+    # stride lands on the same columns in every row, and at 4096 it stepped over a 160 px clear block.
+    step = max(1, len(alpha) // 65536)
+    under, i = [], mask.find(1)
+    while i >= 0:
+        under.append(max(pixels[i * 4:i * 4 + 3]))
+        i = mask.find(1, i + step)
     return {"clear": clear / len(alpha), "solid": 1 - clear / len(alpha),
             "colour_under_clear": sum(under) / len(under) / 255 if under else None}
 
@@ -53,6 +59,17 @@ def check_cutout(texture: Path, scratch: Path) -> dict:
         raise ValueError(f"{texture.name}: colour under the see-through areas is black; fill it with the "
                          "neighbouring fibre colour or the edges turn dark at a distance")
     return coverage
+
+
+def vertex_color_mask(authored: dict, primitive: dict, body: str) -> str:
+    """SupportsVertexColorMask for a visual. It lets other items' mask slots hide this mesh's
+    COLOR_0-coded vertices, so it needs COLOR_0 in the converted mesh."""
+    if not authored["vertex_color_mask"]:
+        return "False"
+    if "COLOR_0" not in primitive.get("attributes", {}):
+        raise ValueError(f"{body}: vertex_color_mask is set but the mesh has no COLOR_0; export the "
+                         "active colour attribute (export_vertex_color='ACTIVE')")
+    return "True"
 
 
 def asset_uuid(m: dict, key: str) -> str:
@@ -146,7 +163,7 @@ def build_assets(project: Path, m: dict, src: Path, scratch: Path, found: dict) 
                                     ("Name", label, "LSString"), ("SourceFile", relative + "/" + gr2.name, "LSString"),
                                     ("Template", relative + "/" + gr2.stem + "." + model_name + ".0", "FixedString"),
                                     ("Slot", SLOTS[m["slot"]], "FixedString"), ("MaterialType", 0, "uint8"),
-                                    ("SupportsVertexColorMask", "False", "bool"),
+                                    ("SupportsVertexColorMask", vertex_color_mask(authored, primitive, body), "bool"),
                                     ("NeedsSkeletonRemap", "False", "bool"), ("SkeletonResource", "", "FixedString"),
                                     ("BoundsMin", " ".join(map(str, bounds["min"])), "fvec3"),
                                     ("BoundsMax", " ".join(map(str, bounds["max"])), "fvec3")):

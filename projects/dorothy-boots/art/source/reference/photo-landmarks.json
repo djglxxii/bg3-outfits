@@ -1,0 +1,24 @@
+{
+ "photo": "projects/dorothy-boots/art/source/reference/combat-boot-style.webp",
+ "image": [800, 800],
+ "note": "The front boot is the right boot seen from its outer side. Rows are the lacing rows' outer eyelets/hooks, 0 lowest. Silhouette points (toe/heel bead and bottom) are approximate: the photo's extreme is not exactly the model's. Names match tools/create_dorothy_boots.py --landmarks.",
+ "points": {
+  "R outer row 0": [410, 485],
+  "R outer row 1": [438, 460],
+  "R outer row 2": [467, 427],
+  "R outer row 3": [487, 390],
+  "R outer row 4": [498, 353],
+  "R outer row 5": [500, 307],
+  "R outer row 6": [508, 265],
+  "R side rivet upper": [607, 307],
+  "R side rivet lower": [602, 332],
+  "R heel rivet outer": [583, 408],
+  "R tab top": [650, 204],
+  "R tongue top": [513, 192],
+  "R heel breast outer": [575, 638],
+  "R toe bead": [183, 578],
+  "R toe bottom": [178, 648],
+  "R heel bead": [677, 505],
+  "R heel bottom": [678, 618]
+ }
+}

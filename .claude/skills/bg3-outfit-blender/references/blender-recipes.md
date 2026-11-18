@@ -71,6 +71,9 @@ source, such as weights from a lower body region.
 
 Footwear and other parts that hang below or away from the body can pick up the wrong bones from the
 nearest face. A strap might get the arm and a skirt hem the thigh. Check these parts in the pose tests.
+For closed boots, `tools/skin_dorothy_boots.py` does it in two zones. It copies body weights where leg
+shows inside the shaft. Below that it uses a position-based Ankle/Toes function shared by upper and
+sole. See `docs/outfit-art-workflow.md`, "Skinning closed boots".
 Paint them, or give them a smooth gradient between two bones: for example `Spine1_M → Chest_M →
 Scapula_L` on a strap, with a smoothstep falloff.
 

@@ -1,0 +1,184 @@
+"""Dorothy boots: skin weights for the five DOR_Footwear pieces (stage 4), ankle-articulated like
+vanilla boots.
+
+Run after tools/create_dorothy_boots.py, which rebuilds the pieces and so drops their weights:
+
+  blender.cmd --background reference/game/workbench/dorothy.blend --python-exit-code 1
+      --python tools/skin_dorothy_boots.py -- [--save] [--copy-only]
+
+(--copy-only skips the lacing fit below and copies the upper's weights, for comparison.)
+
+Each boot is weighted to its own leg's bones (x > 0 is the left leg). The weights come from the HUM_F
+reference (body and HUM_F_ARM_Footwear_Leather_A, measured 2026-11-15):
+- The body's own skin, below the knee, is Knee_* only from its 0.13 m ring up. Its seam ring at
+  0.096-0.099 m, where the feet hide region ends, is Knee 0.5-0.8 / Ankle. On the foot it is Ankle,
+  with Toes across the ball: Toes share 0.13 at y 0.04-0.06, 0.46 at 0.06-0.08 and 0.90 at 0.08-0.10,
+  around the Toes_* head at y 0.065.
+- Leather_A has the same layout: Knee above about 0.12 m, a Knee/Ankle blend at 0.08-0.12 m, Ankle on
+  the heel and rear foot, Toes 1.0 on the front 9 cm and about half-half at the ball, mostly one or two
+  influences per vertex.
+
+So:
+- Where bare leg (from the body's 0.096 ring) or stocking shows inside the shaft, the upper takes the
+  body's weights at the nearest visible skin point, so leg, stocking and boot move together. The
+  stockings (footless since 2026-11-17, ending at 0.087 inside the shaft) get the same body weights
+  when the clothes are skinned.
+- Below that the upper and sole take Ankle, with Toes across the ball: a smoothstep 3.5 cm either side
+  of a centre 5 mm ahead of the Toes head (the body's own blend is +-3 cm). The heel block and rear
+  sole are therefore Ankle only: rigid, as recipes §2a asks. Sole and upper share this function, so the
+  welt seam moves as one. Pose tests: centred on the Toes head, +-2 cm, a 30-degree toe bend pushed the
+  vamp 1.5 mm through the facings' bottom tips; shifted 5 mm forward, +-2 cm, the vamp folded onto
+  itself at 35 degrees; +-3 cm was clean to 40 degrees on the first boot, but the photo-matched boot's
+  taller toe box (2026-11-17) folded at 40 degrees until +-3.5 cm.
+- The two blend in height. At the front: 0.075 to 0.097 (the body's seam ring). At the heel: from
+  0.072, 6 mm above the 6.6 cm platform's seam (which must stay Ankle-only like the sole), up to 0.13.
+  Starting at 0.075 all round, pointing the foot 30 degrees folded the back of the shaft into a ledge
+  over the heel counter; the longer ramp at the back makes it a soft crease. With the platform, a ramp
+  ending at 0.097 creased under the heel strap. A heel counter rigid up past the strap (Ankle to 0.095
+  or more) let the leg through the shaft's back when the foot pointed down. The heel strap still
+  crumpled into the upper until create_dorothy_boots.py set the ankle arc's rings about 8 mm apart at
+  the back (RING_STEP_ARC_OUT): fitted per vertex, a strap over one 16 mm face cannot follow its crease.
+  Giving the strap and the upper under it one weight set per station along the strap made it worse.
+- Facings, eyelets and laces start from the upper's weights at the nearest upper point, so they bend
+  with the vamp, then are fitted (fit_to_upper): per vertex, the weights over the same bones that best
+  keep it at its place on the bent upper in eight ankle and toe bends. Copied weights alone left the
+  upper 1.8 mm through the facings at a 25-degree ankle bend and the eyelets 0.2 mm into the facings
+  in toe bends (2026-11-17). Weights cannot follow the upper's surface where it bulges between its
+  vertices, though: the upper's foot ring at the lacing's lower end (create_dorothy_boots.py,
+  LACE_RING_AHEAD) is what keeps the vamp out of the facings' tip in toe bends. Eyelets bound rigidly
+  (one weight set per eyelet) cut into the bending facings at a 20-30 degree ankle bend; an eyelet is
+  5 mm across, so following the facing barely changes its shape.
+- The laces' fitted weights are then averaged over 6 mm (LACE_SMOOTH): at each X of the criss-cross
+  two strands, fitted apart, slid through each other where the instep creases (up to 290 crossing
+  pairs at a 25-degree ankle bend; none with the average). The same average on the facings and straps
+  made them cross the upper more: they must hug it.
+BALL_*, BLEND*, Y_* and LACE_SMOOTH are this script's choices, made to match the body and Leather_A as
+above and tuned by the pose tests (no crossing with the visible leg or stocking in 17 poses; see
+docs/outfit-art-workflow.md, skinning closed boots).
+
+The garment-independent steps (copying from a skinned surface, binding, the fit to a bent surface,
+spatial smoothing) are in the skill's skinlib (.claude/skills/bg3-outfit-blender/scripts/skinlib.py,
+method in references/skinning.md).
+"""
+
+import sys
+from pathlib import Path
+
+import bpy
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / ".claude/skills/bg3-outfit-blender/scripts"))
+import skinlib as sl  # noqa: E402
+
+ARGS = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
+SAVE = "--save" in ARGS
+COPY_ONLY = "--copy-only" in ARGS
+
+BODY, RIG = "HUM_F_NKD_Body_A_Mesh", "Armature"
+UPPER, SOLE, FACINGS, EYELETS, LACES = ("DOR_BootUpper", "DOR_BootSole", "DOR_BootFacings",
+                                        "DOR_BootEyelets", "DOR_BootLaces")
+FEET_CODE = 150.5                # body COLOR_0 green of the feet hide region (docs/outfit-art-workflow.md)
+BALL_HALF = 0.035                # Toes blend: centre +- this (the body's own span is +-0.030; the photo-matched
+                                 # boot's tall toe box folded onto itself at a 40-degree toe bend with it)
+BALL_SHIFT = 0.005               # blend centre this far ahead of the Toes head (the body's own centre is ~0.07)
+BLEND = (0.075, 0.097)           # foot weights below, body weights above (the body's seam ring is at 0.096)
+BLEND_BACK = 0.072               # ...but at the heel the blend starts here, 6 mm above the heel seam: the
+                                 # photo-matched boot's platform puts the insole at 0.066 there (0.045 before
+                                 # 2026-11-17), and the seam must stay Ankle-only like the rigid sole
+BLEND_TOP_BACK = 0.130           # ...and ends here at the heel: the platform squeezed the ramp to 2.5 cm,
+                                 # and the back creased sharply under the heel strap when the foot pointed down
+Y_BACK, Y_FRONT = -0.040, 0.000  # the blend's start and end move from the heel's to BLEND between these
+LACE_SMOOTH = 0.006              # lace weights averaged over 6 mm (Gaussian sigma): strands that cross move as one
+for _a in ARGS:                  # tuning overrides for pose tests: --ball-half=, --blend-top-back=, --lace-smooth=
+    if _a.startswith("--lace-smooth="):
+        LACE_SMOOTH = float(_a.split("=", 1)[1])
+    elif _a.startswith("--ball-half="):
+        BALL_HALF = float(_a.split("=", 1)[1])
+    elif _a.startswith("--blend-top-back="):
+        BLEND_TOP_BACK = float(_a.split("=", 1)[1])
+
+rig = bpy.data.objects[RIG]
+body = bpy.data.objects[BODY]
+smooth, add, finish = sl.smooth, sl.add, sl.finish
+
+
+def side_of(p):
+    return "L" if p.x >= 0 else "R"
+
+
+toes_y = {s: (rig.matrix_world @ rig.data.bones[f"Toes_{s}"].head_local).y for s in "LR"}
+
+
+def foot_weights(p):
+    s = side_of(p)
+    t = smooth((p.y - (toes_y[s] + BALL_SHIFT - BALL_HALF)) / (2 * BALL_HALF))
+    return {f"Ankle_{s}": 1.0 - t, f"Toes_{s}": t}
+
+
+# ------------------------------------------------------------------ the body's visible lower legs
+hidden = sl.hidden_by_code(body.data, [FEET_CODE])        # hidden by the boots' `feet` mask
+_bverts, _bweights = sl.world_verts(body), sl.vertex_weights(body)
+legs = {s: sl.SkinSource(body, lambda tri, c, s=s: not hidden(tri) and c.z < 0.30 and abs(c.x) > 0.03
+                         and side_of(c) == s, weights=_bweights, verts=_bverts) for s in "LR"}
+
+
+def body_weights(p):
+    return legs[side_of(p)].weights_at(p)
+
+
+def boot_weights(p):
+    k = smooth((p.y - Y_BACK) / (Y_FRONT - Y_BACK))
+    z0 = BLEND_BACK + (BLEND[0] - BLEND_BACK) * k
+    z1 = BLEND_TOP_BACK + (BLEND[1] - BLEND_TOP_BACK) * k
+    t = smooth((p.z - z0) / (z1 - z0))
+    w = add({}, foot_weights(p), 1.0 - t)
+    if t > 0:
+        add(w, body_weights(p), t)
+    return finish(w)
+
+
+# ------------------------------------------------------------------ apply
+upper = bpy.data.objects[UPPER]
+uv = sl.world_verts(upper)
+uw = [boot_weights(p) for p in uv]
+upper.data.calc_loop_triangles()
+utris = [tuple(t.vertices) for t in upper.data.loop_triangles]
+
+# ------------------------------------------------------------------ pieces lying on the upper
+_up, _forward, _lateral = sl.check_garment()["_axes"](rig)
+FIT_POSES = [                                    # the ankle and toe bends of the boots' pose check
+    [("Ankle_L", _lateral, 20), ("Ankle_R", _lateral, 20)],
+    [("Ankle_L", _lateral, 25), ("Ankle_R", _lateral, 25)],
+    [("Ankle_L", _lateral, -30), ("Ankle_R", _lateral, -30)],
+    [("Ankle_L", _forward, 15), ("Ankle_R", _forward, -15)],
+    [("Ankle_L", _forward, -12), ("Ankle_R", _forward, 12)],
+    [("Toes_L", _lateral, 35), ("Toes_R", _lateral, 35)],
+    [("Toes_L", _lateral, 40), ("Toes_R", _lateral, 40)],
+    [("Ankle_L", _lateral, -15), ("Toes_L", _lateral, 30), ("Ankle_R", _lateral, -15), ("Toes_R", _lateral, 30)],
+]
+FIT_MU = 0.0003 ** 2     # pull toward the copied weights: a whole weight costs as much as a 0.3 mm misfit
+
+results = {UPPER: uw}
+sole = bpy.data.objects[SOLE]
+results[SOLE] = [finish(foot_weights(p)) for p in sl.world_verts(sole)]
+
+if any(o.mode != "OBJECT" for o in [bpy.context.object] if o):
+    bpy.ops.object.mode_set(mode="OBJECT")
+sl.bind(upper, rig, uw)                          # the fit poses the bound upper
+samples = sl.posed_samples(rig, upper, FIT_POSES)
+for name in (FACINGS, EYELETS, LACES):
+    results[name], before, after = sl.fit_to_surface(sl.world_verts(bpy.data.objects[name]), uv, utris, uw, samples,
+                                                     FIT_MU, COPY_ONLY)
+    print(f"OUT {name}: largest misfit to the bent upper over {len(FIT_POSES)} poses, copied weights {before} mm,"
+          f" fitted {after} mm")
+
+if LACE_SMOOTH > 0:
+    results[LACES] = sl.spatial_smooth(sl.world_verts(bpy.data.objects[LACES]), results[LACES], LACE_SMOOTH)
+for name, weights in results.items():
+    obj = bpy.data.objects[name]
+    sl.bind(obj, rig, weights)
+    print("OUT " + sl.summary(obj, weights))
+print("OUT Toes heads y:", {s: round(y, 4) for s, y in toes_y.items()}, "ball blend half-width", BALL_HALF,
+      "height blend", BLEND, "at the heel", (BLEND_BACK, BLEND_TOP_BACK))
+if SAVE:
+    bpy.ops.wm.save_mainfile()
+    print("OUT saved", bpy.data.filepath)

@@ -22,10 +22,16 @@ SHADERS = {"CHAR_BASE": False, "CHAR_BASE_AlphaTest": True, "CHAR_BASE_AlphaTest
 def settings(project: Path) -> dict:
     path = project / "art/material.json"
     if not path.is_file():
-        return {"normal_encoding": "rg", "colors": {}, "mask_slots": [], "shader": "CHAR_BASE"}
+        return {"normal_encoding": "rg", "colors": {}, "mask_slots": [], "shader": "CHAR_BASE",
+                "vertex_color_mask": False}
     data = json.loads(path.read_text(encoding="utf-8-sig"))
-    if set(data) - {"normal_encoding", "colors", "mask_slots", "shader"}:
+    if set(data) - {"normal_encoding", "colors", "mask_slots", "shader", "vertex_color_mask"}:
         raise ValueError("Unknown art/material.json fields")
+    # True: the mesh carries COLOR_0 hide codes that other items' mask slots act on, as vanilla
+    # trousers paint G = 20 under the boot line for footwear's Pants slot.
+    data.setdefault("vertex_color_mask", False)
+    if type(data["vertex_color_mask"]) is not bool:
+        raise ValueError("vertex_color_mask must be true or false")
     data.setdefault("shader", "CHAR_BASE")
     if data["shader"] not in SHADERS:
         raise ValueError("shader must be one of: " + ", ".join(SHADERS))

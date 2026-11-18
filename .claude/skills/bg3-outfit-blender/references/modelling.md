@@ -1,0 +1,158 @@
+# Stage 3: modelling garments with generator scripts
+
+How this repo builds garment meshes: as Python generator scripts that rebuild each piece from named
+constants, on the vanilla body, in the workbench. It is how the Dorothy boots reached a photo match and
+40,801 triangles with no crossings, and how the Dorothy clothes were built. Facts learned per garment
+(offsets that worked, what folded and why) are in `docs/outfit-art-workflow.md` §2; this file is the
+method. When the user gives a reference image, `reference-matching.md` runs alongside it.
+
+Library: `scripts/meshlib.py` (`import meshlib as ml`). Worked examples:
+- `tools/create_dorothy_boots.py`: an SDF solid sampled in rings, a clipped shell, a swept sole with
+  tagged bands, straps and hardware settled onto it, laces laid over everything, landmarks for the
+  photo solve.
+- `tools/create_dorothy_stockings.py`: leg rings cast off body sections, a cuff with chord checks.
+- `tools/create_dorothy_shorts.py`, `create_dorothy_corset.py`: rings round the pelvis and torso
+  from section hulls, turned edges with facings, tacks into body folds.
+- `tools/create_dorothy_vest.py`: a panel laid out on a skin chart and filled with Coons patches.
+- `tools/create_dorothy_hardware.py`, `create_dorothy_stocking_bows.py`: belts, loops, domes and
+  ribbon bows on cloth.
+
+## Why generators
+
+- **Iteration is a constant change.** "The collar is too low", "the strap sits too far back": each
+  becomes a number, a rebuild, the checks and a render, in a minute or two. Hand edits don't survive a
+  change underneath them.
+- **Every later stage reruns.** Skinning, UVs and textures are scripts that read the pieces, so a
+  rebuilt mesh flows through without hand work. Keep face order stable for a given set of constants:
+  later stages rely on it (left faces first, sole bands by station).
+- **Numbers carry their source.** Write where each constant came from next to it: a body measurement,
+  a photo ratio with its pixels, an example mod's mesh, or "my choice". When you show the user, say
+  which numbers are yours, and treat them as yours until the user confirms them.
+
+Hand modelling in the user's Blender is still fine for one-off shapes. Name it, keep its faces facing
+out, and run the same checks.
+
+## Script conventions
+
+One script per piece or per group of pieces that are built together: `tools/create_<outfit>_<piece>.py`.
+- Run headless: `tools\bin\blender.cmd --background reference\game\workbench\<outfit>.blend
+  --python-exit-code 1 --python tools\create_<outfit>_<piece>.py -- [--save]`. Read arguments after
+  `--` with `sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []`.
+- Replace the piece's objects (`ml.make_object`) and change nothing else. Save only with `--save`, so
+  a dry run is free.
+- Print results as `OUT ...` lines (triangle counts, offsets, crossings, clearances), so a run can be
+  filtered with `Select-String OUT`.
+- Rebuilding drops the piece's weights and UVs: rerun the skin and UV scripts after it.
+- Layers go inside out: legwear, then briefs or shorts, then the torso, then what goes over it, then
+  hardware and trims. Each script reads the layers already built under it.
+
+## Building blocks
+
+All coordinates are world space in metres. In the workbench HUM_F faces +y (the toes point to +y),
++x is the body's left and +z is up.
+
+**Rings round a body part** (stockings, shorts, corset, boot shafts). Take horizontal sections of the
+body (`ml.BodySections(body).section(z, xlim)`), find an axis (`axis(z)`: the centroid of the convex
+section), and cast rays from it at angles `ml.pdir(psi)` (0 back, 90° left, 180° front). End each ray
+at the section's convex hull (`hull(z)` with `ml.ray_poly`) for taut cloth that bridges grooves, or at
+the section itself for fitted cloth, then add the offset. Join rings into quads, columns at equal arc
+length round the outline rather than equal angles (equal angles bunch on a flat side).
+
+**Panels on a skin chart** (open garments: a vest, a bolero, a skirt panel). Key the outline on 3D
+body points where the edges must land, not on guessed angles. Map them to a chart (angle round an
+axis, height; above the shoulder, fan the rays up from a point on the axis instead), run a spline
+through the keys, `ml.resample` each edge to its count at equal arc length, and fill with
+`ml.coons(bottom, top, left, right)`. Cast each grid point back onto the skin and offset it. Even out
+rows, then columns, at equal arc length, skipping any pass that would fold a quad.
+
+**Solids sampled in rings** (boots, gloves, anything closed and sculpted). Describe the solid as a
+signed distance (blended profiles, a toe box, a heel) with bounds on every axis, march rays from a
+spine to its surface, and clip the shell exactly at a cut line (vertices within a snap distance moved
+onto it). Close ends by fanning ring planes about a hinge, not with a pole.
+
+**Profile sweeps** (soles, welts, waistbands, belts, piping). Sweep a 2D profile along an outline
+offset with mitred corners. Tag each span of the profile (`Part.add(..., tags=...)`, written as an INT
+face attribute) so the UV and texture stages can find a band: Dorothy's sole has welt, rope, stripe
+and outsole tags.
+
+**Turned edges.** A hem, collar or armhole turns inward: a rounded edge ring, then an inset facing a
+little way back inside. Build the facing as an inset copy of the shell faces along the edge, winding
+reversed, split on the same diagonal as the shell quad above it. Offset it along the garment's own
+normal, not the body's.
+
+**Straps on a surface** (facings, belts over cloth, boot straps). Give each section three points across
+(an 11 mm chord across a curved vamp dips 0.4 mm into it), then `ml.lay_strap(secs, trees, thick)`:
+stations whose faces still cut something are lifted and the strap rebuilt. A large settle lift means
+the path is wrong, not the strap. Free straps (a pull tab, a buckle prong) use `ml.box_strap`.
+
+**Rigid hardware** (buttons, studs, eyelets, rivets, hooks, plates). `ml.dome`, `ml.lathe` and
+`ml.slab` stand `LIFT` (0.25 mm) above the highest surface under them, found against `ml.tree_any` of
+what they sit on. `dome(settle_axis=True)` takes its axis from the surface's mean normal under it, so
+it stands upright on a curved panel. Never sink hardware into cloth: the export joins everything into
+one mesh and sunk parts count as self-intersections.
+
+**Cords** (laces, drawstrings, piping, ribbon edges). `ml.tube` along stations on a path over the
+surface: sample the surface densely, put each station on the highest surface under it plus clearance,
+then settle segments that still cut something. Lay cords in the order they cross (lower strands
+first) and test each against everything laid before it.
+
+**Bows and ribbons.** Lay the ribbon's width along the loop's sides so it reads as a flat band; stack
+layers along the strap; start tails inside the knot (docs §2, "Ribbon bows").
+
+## Symmetry: left first
+
+Build the left half (x > 0), then `ml.pair(left)`: all left faces, then the same faces mirrored with
+their order kept and their winding reversed. Stage 5 copies UVs face by face from left to right
+(`uvlib.mirror_uvs`), and stage 6 bakes the left half only. When the two sides of the body differ
+(legs aren't exactly mirrored), build each side in a side-local frame (x mirrored for the right) and
+mirror the result back, keeping the face order, as `create_dorothy_boots.py` does.
+
+The right side splits its quads along the other diagonal: always place and test against
+`ml.tree_any` (every fan of every face), never one split.
+
+## Checks after every rebuild
+
+Print these from the generator itself, and fix them before showing anything:
+- **Crossings:** `ml.crossings({name: ml.world_mesh(obj, triangles=True)})` returns self crossings
+  per piece and crossing pairs between pieces, on the exporter's triangles. Gate: zero, apart from
+  documented contact.
+- **Clearance:** `ml.clearance(verts, tree)` to each layer underneath and to the visible body
+  (minimum mm and where). Layers 1–2 mm or more apart; hardware 0.25 mm off its surface.
+- **Offset from the skin:** `ml.skin_offsets(verts, body_tree)`: 4–7 mm for cloth, negative only
+  under a masked region.
+- **Footwear:** the lowest point at z 0 (the ground).
+- **Triangles:** report per piece and in total. No self-imposed limit: match the reference, and cap at
+  the largest comparable item in `docs/third-party-mod-study.md` (Phantom's camp-body item 68,968;
+  Phantom's boots 61,544; the qmdrss dress about 43,600 for all its HUM_F pieces). Say which example
+  you capped at. Watch the exported vertex count too: the item is one mesh, and above 65,535 vertices it
+  needs 32-bit indices, which this pipeline hasn't tested.
+- **Landmarks** when matching a photo: `--landmarks=<json>` writes named model points for
+  `photo_match.py solve` (reference-matching.md §5).
+
+Then run `scripts/check_garment.py` on each piece for faces turned toward the body (deliberate inner
+rims excepted) and degenerate faces.
+
+## Review and gate
+
+Render a review sheet: a per-outfit `tools/render_<outfit>_review.py` (Dorothy's takes `--pieces`,
+`--tint`, `--heat` for an offset heat map, and `--panels` for front, back, side, three-quarter and
+close-ups). For a reference image, add the overlay and side by side from the solved camera.
+
+Gate: zero crossings, clearances and offsets in range, the check script clean apart from explained
+warnings, and the user has seen the sheet and approved it. Save the workbench (`--save`) only then,
+and before skinning.
+
+## Pitfalls
+
+`docs/outfit-art-workflow.md` §2 lists them by garment. The ones that recur:
+- Projecting every vertex to its nearest skin point folds fabric into hollows. Bridge them.
+- Measure clearance from an under-layer along the vertex's own ray (outermost hit plus the gap), not
+  to the nearest point: that misses a layer seen edge-on.
+- Don't Laplacian-smooth a grid inside a concave outline; respace at equal arc length instead.
+- Mesh chords cross where curves don't: check at the mesh's own vertices and chords, against every
+  split, and ray-cast the body's section where a ring passes a long body edge.
+- Raising resolution can expose sampling faults a coarse mesh stepped over (failure-modes.md).
+- A generator that reads another piece's live mesh couples the two. `create_dorothy_boots.py` shapes
+  its shaft from `DOR_Stockings`. Rebuild the stocking and the next boot run gives different boots, with
+  new face order, weights, UVs and textures. Once the reading piece is finished, save the input it
+  reads to a data file. Point its generator at that file, and prove it rebuilds the same mesh.

@@ -7,7 +7,7 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 from unittest.mock import patch
 
-from bg3outfits.assets import meshes, texture_source, content_dir, alpha_coverage
+from bg3outfits.assets import meshes, texture_source, content_dir, alpha_coverage, vertex_color_mask
 from bg3outfits.build import required_paths, verify_pak, source_hash
 from bg3outfits.deploy import enable_profile, disable_profile
 from bg3outfits.bundle import load_bundle, members, assemble, required_bundle_paths
@@ -310,6 +310,25 @@ class OutfitTests(unittest.TestCase):
                 path.write_text(json.dumps({"shader": invalid}))
                 material_settings(project)
 
+    def test_vertex_color_mask_is_opt_in_and_needs_colour_data(self):
+        project = create_project(self.root / "coat", self.manifest)
+        self.assertFalse(material_settings(project)["vertex_color_mask"])
+        path = project / "art/material.json"
+        path.write_text(json.dumps({"shader": "CHAR_BASE"}))
+        authored = material_settings(project)
+        self.assertFalse(authored["vertex_color_mask"])
+        with_colour = {"attributes": {"POSITION": 0, "COLOR_0": 3}}
+        self.assertEqual(vertex_color_mask(authored, with_colour, "HUM_F"), "False")
+        path.write_text(json.dumps({"vertex_color_mask": True}))
+        authored = material_settings(project)
+        self.assertEqual(vertex_color_mask(authored, with_colour, "HUM_F"), "True")
+        with self.assertRaisesRegex(ValueError, "COLOR_0"):
+            vertex_color_mask(authored, {"attributes": {"POSITION": 0}}, "HUM_F")
+        for invalid in ("true", 1, None):
+            with self.subTest(invalid=invalid), self.assertRaises(ValueError):
+                path.write_text(json.dumps({"vertex_color_mask": invalid}))
+                material_settings(project)
+
     @staticmethod
     def rgba_dds(pixels, width, height):
         header = bytearray(124)
@@ -328,6 +347,14 @@ class OutfitTests(unittest.TestCase):
         opaque = alpha_coverage(self.rgba_dds([200, 200, 200, 255] * 16, 4, 4))
         self.assertEqual(opaque["clear"], 0)
         self.assertIsNone(opaque["colour_under_clear"])
+
+    def test_alpha_coverage_samples_a_narrow_clear_block_in_a_large_map(self):
+        # The sampling stride here is 4 texels. A fixed stride sampled only columns 0, 4, ... 1020 and
+        # missed the clear columns 1021-1023; Dorothy's 4096 boots lost their 160 px block that way.
+        row = bytes([120, 100, 80, 255] * 1021 + [90, 70, 50, 0] * 3)
+        coverage = alpha_coverage(self.rgba_dds(row * 256, 1024, 256))
+        self.assertAlmostEqual(coverage["clear"], 3 / 1024)
+        self.assertAlmostEqual(coverage["colour_under_clear"], 90 / 255)
 
     def container_config(self):
         return {"delivery": "container", "name": "Neon Campwear Bag", "description": "Both outfit pieces.",

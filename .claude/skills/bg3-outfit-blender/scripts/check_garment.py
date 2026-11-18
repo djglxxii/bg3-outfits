@@ -184,6 +184,46 @@ def _raster(triangles_uv) -> tuple[int, int]:
     return len(owner), len(overlapped)
 
 
+def _uv_winding(mesh, uvd, world) -> tuple[int, int]:
+    """Exported triangles (loop triangles, as the glTF exporter splits faces) whose UV winding disagrees
+    with (a) the rest of their UV island, and (b) the majority on their side of the body (world x).
+    (a) is a fold: the triangle samples its texture mirrored and its tangents point backwards. Two causes
+    seen on the Dorothy boots: a mirrored face whose UVs were extrapolated, and an n-gon that Blender
+    split in 3D across a UV outline that is concave. (b) also counts islands mirrored on purpose."""
+    tris = mesh.loop_triangles
+    parent = list(range(len(tris)))
+
+    def find(i):
+        while parent[i] != i:
+            parent[i] = parent[parent[i]]
+            i = parent[i]
+        return i
+    seen: dict = {}
+    sign = []
+    loops = mesh.loops
+    for ti, t in enumerate(tris):
+        a, b, c = (uvd[i].uv for i in t.loops)
+        area = (b.x - a.x) * (c.y - a.y) - (c.x - a.x) * (b.y - a.y)
+        sign.append(0 if abs(area) < 1e-12 else (1 if area > 0 else -1))
+        for k in range(3):
+            l1, l2 = t.loops[k], t.loops[(k + 1) % 3]
+            e1 = (loops[l1].vertex_index, round(uvd[l1].uv.x, 6), round(uvd[l1].uv.y, 6))
+            e2 = (loops[l2].vertex_index, round(uvd[l2].uv.x, 6), round(uvd[l2].uv.y, 6))
+            j = seen.setdefault((e1, e2) if e1 < e2 else (e2, e1), ti)
+            if j != ti:
+                parent[find(ti)] = find(j)
+    island: dict = {}
+    side: dict = {}
+    for ti, t in enumerate(tris):
+        if sign[ti]:
+            counts = island.setdefault(find(ti), [0, 0])
+            counts[sign[ti] > 0] += 1
+            x = (world @ mesh.polygons[t.polygon_index].center).x
+            counts = side.setdefault(x > 0, [0, 0])
+            counts[sign[ti] > 0] += 1
+    return sum(min(c) for c in island.values()), sum(min(c) for c in side.values())
+
+
 def _check_materials_uvs(r: Report, garment) -> None:
     mesh = garment.data
     used = {p.material_index for p in mesh.polygons}
@@ -220,6 +260,16 @@ def _check_materials_uvs(r: Report, garment) -> None:
     r.metric("uv_overlap_percent", round(overlap * 100, 2))
     r.add("warn" if overlap > 0.005 else "ok", "no UV overlaps",
           f"{overlap * 100:.2f}% of used texels are shared by two faces; baked detail needs unique UVs" if overlap > 0.005 else "")
+
+    folded, against_side = _uv_winding(mesh, uvd, garment.matrix_world)
+    r.metric("uv_folded_triangles", folded)
+    r.metric("uv_triangles_wound_against_their_side", against_side)
+    r.add("fail" if folded else "ok", "no folded UV triangles",
+          f"{folded} exported triangles are wound against the rest of their UV island: they sample the texture "
+          "mirrored. Re-unwrap them, or split n-gons in UV space (uvlib.uv_ear_clip)" if folded else "")
+    if against_side and not folded:
+        r.add("warn", "UV winding by side", f"{against_side} triangles are wound against the majority on their side "
+              "of the body: fine for islands mirrored on purpose, a bug for a stray face")
 
     area3d = sum(p.area for p in mesh.polygons) * (garment.matrix_world.to_scale().length / math.sqrt(3)) ** 2
     area_uv = sum(_uv_area(p, uvd) for p in mesh.polygons)

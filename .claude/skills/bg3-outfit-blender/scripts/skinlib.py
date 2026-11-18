@@ -1,0 +1,385 @@
+"""Skin-weight helpers for BG3 garments (stage 4). Blender only.
+
+    sys.path.insert(0, str(ROOT / ".claude/skills/bg3-outfit-blender/scripts"))
+    import skinlib as sl
+
+references/skinning.md has the method; tools/skin_dorothy_boots.py is the worked example (its blend
+heights and ball position are the boots' own choices; everything here is not).
+
+- Weights are plain dicts {bone name: weight}. `finish` keeps the top four, drops tiny ones and
+  normalises, as the exporter and the game need.
+- `SkinSource`: a skinned surface to copy from (the body under the garment, or a garment piece under a
+  trim): the weights at the nearest point, blended over its triangle. Restrict it to what is visible
+  (`hidden_by_code` drops body triangles inside a masked hide region) and to the right body part.
+- `bind`: vertex groups, one Armature modifier, parented to the rig, ls_properties for export.
+- `posed_samples` + `fit_to_surface`: for parts lying on a bending surface (lace facings, straps,
+  eyelets, appliques). Copying the surface's weights at the nearest point is not enough, because linear
+  blend skinning moves a point between the surface's vertices off the bent surface when their weights
+  differ. The fit finds, per point, the weights over the same bones that best keep it at its place on
+  the bent surface over a set of test poses.
+- `spatial_smooth`: Gaussian-average weights over neighbours so strands that touch or cross (laces,
+  fringes) move as one. Don't use it on parts that must hug a surface: they need its weights.
+- `pose_crossings` with `standard_poses`, `foot_poses`, `body_poses`: the stage-4 gate beyond
+  check_garment's inside counts: triangle crossings between pieces and with the visible body in each
+  pose, on the exporter's triangles.
+"""
+from pathlib import Path
+
+import bpy
+import numpy as np
+from mathutils import Quaternion, Vector
+from mathutils.bvhtree import BVHTree
+from mathutils.geometry import barycentric_transform
+from mathutils.kdtree import KDTree
+
+MIN_W, MAX_INF = 0.01, 4
+_CHECK = {}
+
+
+def check_garment():
+    """The pose helpers of scripts/check_garment.py (_axes, _rotate), loaded once."""
+    if not _CHECK:
+        ns = {"__name__": "bg3_check_garment"}
+        exec(open(Path(__file__).with_name("check_garment.py")).read(), ns)
+        _CHECK.update(ns)
+    return _CHECK
+
+
+def smooth(t):
+    """Scalar smoothstep on 0..1."""
+    t = min(1.0, max(0.0, t))
+    return t * t * (3 - 2 * t)
+
+
+def add(acc, w, k=1.0):
+    """acc += k * w, for weight dicts."""
+    for b, x in w.items():
+        acc[b] = acc.get(b, 0.0) + x * k
+    return acc
+
+
+def finish(w, min_w=MIN_W, max_inf=MAX_INF):
+    """Drop tiny weights, keep the top four, normalize."""
+    items = sorted(((b, x) for b, x in w.items() if x >= min_w), key=lambda bx: -bx[1])[:max_inf]
+    total = sum(x for _, x in items)
+    return {b: x / total for b, x in items}
+
+
+def interp(point, tri, verts, weights):
+    """Weights at a point on triangle tri (vertex indices into verts/weights), blended barycentrically."""
+    a, b, c = (verts[i] for i in tri)
+    bary = barycentric_transform(point, a, b, c, Vector((1, 0, 0)), Vector((0, 1, 0)), Vector((0, 0, 1)))
+    lam = [max(0.0, x) for x in bary]
+    total = sum(lam) or 1.0
+    w = {}
+    for i, l in zip(tri, lam):
+        add(w, weights[i], l / total)
+    return w
+
+
+def world_verts(obj):
+    return [obj.matrix_world @ v.co for v in obj.data.vertices]
+
+
+def vertex_weights(obj):
+    """Per vertex {group name: weight} of a skinned mesh (the body's own, or a bound garment piece)."""
+    groups = {g.index: g.name for g in obj.vertex_groups}
+    return [{groups[g.group]: g.weight for g in v.groups if g.weight > 0} for v in obj.data.vertices]
+
+
+def hidden_by_code(mesh, codes, tol=2.5, attribute="Color"):
+    """Triangle test: True when every corner's COLOR_0 green (x 255) is within tol of one of the hide
+    codes (docs/outfit-art-workflow.md, body hide regions: feet 150.5...). Use it to keep weights from
+    being copied off body skin that a mask hides, where nothing of the body shows."""
+    col = mesh.color_attributes[attribute]
+
+    def hidden(tri):
+        return any(all(abs(col.data[li].color[1] * 255 - code) < tol for li in tri.loops) for code in codes)
+    return hidden
+
+
+class SkinSource:
+    """A skinned surface to copy weights from. keep(tri, centre) chooses its triangles (loop triangles
+    of obj, centre in world space): the visible skin of one leg, the piece under a trim."""
+
+    def __init__(self, obj, keep=None, weights=None, verts=None):
+        self.verts = verts if verts is not None else world_verts(obj)
+        self.weights = weights if weights is not None else vertex_weights(obj)
+        me = obj.data
+        me.calc_loop_triangles()
+        self.tris = []
+        for tri in me.loop_triangles:
+            c = sum((self.verts[i] for i in tri.vertices), Vector()) / 3
+            if keep is None or keep(tri, c):
+                self.tris.append(tuple(tri.vertices))
+        self.tree = BVHTree.FromPolygons(self.verts, self.tris, all_triangles=True)
+
+    def weights_at(self, p):
+        q, _, k, _ = self.tree.find_nearest(p)
+        return interp(q, self.tris[k], self.verts, self.weights)
+
+
+def bind(obj, rig, weights):
+    """Replace obj's vertex groups with weights (one dict per vertex), give it one Armature modifier on
+    rig, parent it to rig keeping its world transform, and set ls_properties for export."""
+    for vg in list(obj.vertex_groups):
+        obj.vertex_groups.remove(vg)
+    for m in [m for m in obj.modifiers if m.type == "ARMATURE"]:
+        obj.modifiers.remove(m)
+    names = sorted({b for w in weights for b in w})
+    vg = {b: obj.vertex_groups.new(name=b) for b in names}
+    for i, w in enumerate(weights):
+        for b, x in w.items():
+            vg[b].add([i], x, "REPLACE")
+    obj.modifiers.new("Armature", "ARMATURE").object = rig
+    world = obj.matrix_world.copy()
+    obj.parent = rig
+    obj.matrix_parent_inverse = rig.matrix_world.inverted() @ world @ obj.matrix_basis.inverted()
+    lp = getattr(obj.data, "ls_properties", None)
+    if lp is not None:
+        lp.rigid, lp.cloth, lp.lod, lp.lod_distance, lp.export_order = False, False, 0, 0.0, 0
+    else:
+        print("OUT warning: io_scene_dos2de is not enabled; ls_properties not set on", obj.name)
+
+
+def summary(obj, weights):
+    """One line: vertex count, influence histogram, share per bone."""
+    ninf = {}
+    for w in weights:
+        ninf[len(w)] = ninf.get(len(w), 0) + 1
+    share = {}
+    for w in weights:
+        add(share, w)
+    total = sum(share.values())
+    return (f"{obj.name}: {len(weights)} verts, influences {dict(sorted(ninf.items()))}, "
+            + ", ".join(f"{b} {x / total:.2f}" for b, x in sorted(share.items(), key=lambda bx: -bx[1])))
+
+
+# ------------------------------------------------------------------------------------- fitting to a bent surface
+
+def posed_samples(rig, surface, poses):
+    """Per pose: the bound surface object's deformed world vertices and each bone's world deform matrix.
+    poses: lists of (bone, axis, degrees) moves, axes from check_garment's _axes(rig) (up, forward,
+    lateral). Restores the rig afterwards."""
+    ns = check_garment()
+    saved = {pb.name: (pb.rotation_mode, pb.rotation_quaternion.copy()) for pb in rig.pose.bones}
+    pp = rig.data.pose_position
+    out = []
+    try:
+        rig.data.pose_position = "POSE"
+        for moves in poses:
+            for pb in rig.pose.bones:
+                pb.rotation_mode = "QUATERNION"
+                pb.rotation_quaternion = Quaternion((1, 0, 0, 0))
+            for bone, axis, deg in moves:
+                ns["_rotate"](rig, bone, axis, deg)
+            bpy.context.view_layer.update()
+            dg = bpy.context.evaluated_depsgraph_get()
+            e = surface.evaluated_get(dg)
+            m = e.to_mesh()
+            verts = [surface.matrix_world @ v.co for v in m.vertices]
+            e.to_mesh_clear()
+            mats = {pb.name: rig.matrix_world @ pb.matrix @ pb.bone.matrix_local.inverted() @ rig.matrix_world.inverted()
+                    for pb in rig.pose.bones}
+            out.append((verts, mats))
+    finally:
+        for pb in rig.pose.bones:
+            pb.rotation_mode, pb.rotation_quaternion = saved[pb.name]
+        rig.data.pose_position = pp
+        bpy.context.view_layer.update()
+    return out
+
+
+def frame(a, b, c):
+    e1 = (b - a).normalized()
+    n = (b - a).cross(c - a).normalized()
+    return e1, n.cross(e1), n
+
+
+def fit_to_surface(points, surf_verts, surf_tris, surf_weights, samples, mu=0.0003 ** 2, copy_only=False):
+    """Weights that keep each point where it sits on a surface as the surface bends. Per point: its
+    offset in the nearest surface triangle's frame gives a target in every sampled pose; the weights over
+    the triangle's bones minimise the misfit, sum to one, stay non-negative, and lean on the copied
+    weights (mu: a whole weight costs as much as a sqrt(mu) misfit, 0.3 mm by default) where the poses
+    leave them free. surf_*: the surface's rest world vertices, loop triangles (vertex index triples) and
+    per-vertex weights; samples: posed_samples(rig, surface, poses). Returns (weights, largest misfit in mm
+    with the copied weights, and after fitting)."""
+    tree = BVHTree.FromPolygons(surf_verts, surf_tris, all_triangles=True)
+    weights, before, after = [], 0.0, 0.0
+    for p in points:
+        q, _, k, _ = tree.find_nearest(p)
+        tri = surf_tris[k]
+        a, b, c = (surf_verts[i] for i in tri)
+        bary = barycentric_transform(q, a, b, c, Vector((1, 0, 0)), Vector((0, 1, 0)), Vector((0, 0, 1)))
+        lam = [max(0.0, x) for x in bary]
+        lam = [x / (sum(lam) or 1.0) for x in lam]
+        e1, e2, n = frame(a, b, c)
+        d = p - q
+        local = (d.dot(e1), d.dot(e2), d.dot(n))
+        w0 = finish(interp(q, tri, surf_verts, surf_weights))
+        cand = sorted(set(w0) | {bn for i in tri for bn in surf_weights[i]})
+        A, y = [], []
+        for verts, mats in samples:
+            a2, b2, c2 = (verts[i] for i in tri)
+            f1, f2, fn = frame(a2, b2, c2)
+            target = a2 * lam[0] + b2 * lam[1] + c2 * lam[2] + f1 * local[0] + f2 * local[1] + fn * local[2]
+            A.append(np.array([list(mats[bn] @ p) for bn in cand]).T)
+            y.append(np.array(list(target)))
+        A, y = np.vstack(A), np.concatenate(y)
+        w0v = np.array([w0.get(bn, 0.0) for bn in cand])
+        active = list(range(len(cand)))
+        while True:
+            Aa, m = A[:, active], len(active)
+            K = np.zeros((m + 1, m + 1))
+            K[:m, :m] = 2 * (Aa.T @ Aa + mu * np.eye(m))
+            K[:m, m] = K[m, :m] = 1.0
+            sol = np.linalg.solve(K, np.concatenate([2 * (Aa.T @ y + mu * w0v[active]), [1.0]]))[:m]
+            if sol.min() >= 0 or m == 1:
+                break
+            active.pop(int(np.argmin(sol)))
+        w = w0 if copy_only else finish({cand[i]: float(x) for i, x in zip(active, sol)})
+        wv = np.array([w.get(bn, 0.0) for bn in cand])
+        res = lambda v: float(np.linalg.norm((A @ v - y).reshape(-1, 3), axis=1).max())
+        before, after = max(before, res(w0v)), max(after, res(wv))
+        weights.append(w)
+    return weights, round(before * 1000, 2), round(after * 1000, 2)
+
+
+# ------------------------------------------------------------------------------------- pose tests
+
+def standard_poses(rig):
+    """check_garment's eight poses, {name: [(bone, axis, degrees), ...]}."""
+    return dict(check_garment()["_poses"](rig))
+
+
+def foot_poses(rig):
+    """The ankle and toe bends the Dorothy boots were tested in (2026-11-17; their fit poses too)."""
+    up, forward, lateral = check_garment()["_axes"](rig)
+    both = lambda bone, axis, l, r=None: [(bone + "_L", axis, l), (bone + "_R", axis, l if r is None else r)]
+    return {
+        "ankle-up-20": both("Ankle", lateral, 20),
+        "ankle-up-25": both("Ankle", lateral, 25),
+        "ankle-down-30": both("Ankle", lateral, -30),
+        "ankle-roll-15": both("Ankle", forward, 15, -15),
+        "ankle-roll-out-12": both("Ankle", forward, -12, 12),
+        "toes-up-35": both("Toes", lateral, 35),
+        "toes-up-40": both("Toes", lateral, 40),
+        "toe-off": both("Ankle", lateral, -15) + both("Toes", lateral, 30),
+    }
+
+
+def body_poses(rig):
+    """Wider torso, arm and leg poses for clothes: the arm, spine and leg moves the Dorothy clothes were
+    checked in (docs/outfit-art-workflow.md, "Skinning layered clothes"), plus crouch and kneel. The
+    angles are the ones the doc reports; crouch and kneel are this library's choice."""
+    up, forward, lateral = check_garment()["_axes"](rig)
+    b = rig.data.bones
+
+    def arm(side, toward):
+        return (b["Elbow_" + side].head_local - b["Shoulder_" + side].head_local).normalized().cross(toward).normalized()
+    arms = lambda toward, deg: [("Shoulder_L", arm("L", toward), deg), ("Shoulder_R", arm("R", toward), deg)]
+    return {
+        "arms-forward-75": arms(forward, 75),
+        "arms-forward-90": arms(forward, 90),
+        "arms-up-100": arms(up, 100),
+        "arms-back-30": arms(forward, -30),
+        "arms-down-20": arms(up, -20),
+        "spine-forward-25": [("Spine1_M", lateral, 12), ("Spine2_M", lateral, 13)],
+        "spine-back-15": [("Spine1_M", lateral, -7), ("Spine2_M", lateral, -8)],
+        "spine-side-15": [("Spine1_M", forward, 7), ("Spine2_M", forward, 8)],
+        "spine-twist-20": [("Spine1_M", up, 10), ("Spine2_M", up, 10)],
+        "leg-side-30": [("Hip_L", forward, -30)],
+        "leg-back-20": [("Hip_L", lateral, -20)],
+        "crouch": [("Hip_L", lateral, 100), ("Hip_R", lateral, 100), ("Knee_L", lateral, -120),
+                   ("Knee_R", lateral, -120), ("Ankle_L", lateral, 25), ("Ankle_R", lateral, 25)],
+        "kneel": [("Hip_L", lateral, 90), ("Knee_L", lateral, -110), ("Hip_R", lateral, -10), ("Knee_R", lateral, -90),
+                  ("Ankle_R", lateral, -30)],
+    }
+
+
+def _reset_pose(rig):
+    for pb in rig.pose.bones:
+        pb.rotation_mode = "QUATERNION"
+        pb.rotation_quaternion = Quaternion((1, 0, 0, 0))
+        pb.location = Vector()
+        pb.scale = Vector((1, 1, 1))
+
+
+def pose_crossings(rig, pieces, poses, against=(), keep=None):
+    """Triangle crossings in each pose, on the exporter's triangles (loop triangles of the deformed
+    meshes). pieces: bound objects, tested against themselves and each other; against: objects tested
+    only against the pieces (the visible body, layers underneath); keep: {object name: fn(rest loop
+    triangle) -> bool} restricting which triangles count, e.g. `not hidden_by_code(...)(tri)` so the
+    body under a masked region is left out. Faces that share a rest position (split normals) are
+    neighbours, not crossings. Returns {pose: {"self": {name: n}, "pairs": {"a x b": n}}}, zero counts
+    left out; the rig's pose is restored. Compare each pose with rest: the vanilla body crosses itself
+    behind the knee, at the hip crease and arm into chest, so count those on the body too."""
+    pieces, against = list(pieces), list(against)
+    objs = pieces + against
+    kept, keys = {}, {}
+    for o in objs:
+        me = o.data
+        me.calc_loop_triangles()
+        fn = (keep or {}).get(o.name)
+        kept[o.name] = [i for i, t in enumerate(me.loop_triangles) if fn is None or fn(t)]
+        if o in pieces:
+            keys[o.name] = [tuple(round(c, 6) for c in o.matrix_world @ v.co) for v in me.vertices]
+    saved = {pb.name: (pb.rotation_mode, pb.rotation_quaternion.copy(), pb.rotation_euler.copy(),
+                       tuple(pb.rotation_axis_angle), pb.location.copy(), pb.scale.copy()) for pb in rig.pose.bones}
+    pp = rig.data.pose_position
+    ns = check_garment()
+    out = {}
+    try:
+        rig.data.pose_position = "POSE"
+        for pose, moves in poses.items():
+            _reset_pose(rig)
+            for bone, axis, deg in moves:
+                ns["_rotate"](rig, bone, axis, deg)
+            bpy.context.view_layer.update()
+            dg = bpy.context.evaluated_depsgraph_get()
+            trees, faces = {}, {}
+            for o in objs:
+                e = o.evaluated_get(dg)
+                m = e.to_mesh()
+                m.calc_loop_triangles()
+                V = [e.matrix_world @ v.co for v in m.vertices]
+                F = [tuple(m.loop_triangles[i].vertices) for i in kept[o.name]]
+                e.to_mesh_clear()
+                trees[o.name], faces[o.name] = BVHTree.FromPolygons(V, F, all_triangles=True), F
+            res = {"self": {}, "pairs": {}}
+            for i, a in enumerate(pieces):
+                F, key = faces[a.name], keys[a.name]
+                sets = [{key[v] for v in f} for f in F]
+                n = sum(1 for p, q in trees[a.name].overlap(trees[a.name]) if p < q and not (sets[p] & sets[q]))
+                if n:
+                    res["self"][a.name] = n
+                for b in pieces[i + 1:] + against:
+                    n = len(trees[a.name].overlap(trees[b.name]))
+                    if n:
+                        res["pairs"][f"{a.name} x {b.name}"] = n
+            out[pose] = res
+    finally:
+        for pb in rig.pose.bones:
+            mode, q, eul, aa, loc, sc = saved[pb.name]
+            pb.rotation_quaternion, pb.rotation_euler, pb.rotation_axis_angle = q, eul, aa
+            pb.location, pb.scale, pb.rotation_mode = loc, sc, mode
+        rig.data.pose_position = pp
+        bpy.context.view_layer.update()
+    return out
+
+
+def spatial_smooth(points, weights, sigma):
+    """Gaussian-average weights over points within 2 sigma (m), so touching parts move together."""
+    kd = KDTree(len(points))
+    for i, p in enumerate(points):
+        kd.insert(p, i)
+    kd.balance()
+    out = []
+    for p in points:
+        acc, tot = {}, 0.0
+        for _, j, d in kd.find_range(p, 2 * sigma):
+            g = np.exp(-0.5 * (d / sigma) ** 2)
+            add(acc, weights[j], g)
+            tot += g
+        out.append(finish({b: x / tot for b, x in acc.items()}))
+    return out

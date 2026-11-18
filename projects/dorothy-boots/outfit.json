@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "module": "DorothyBoots",
+  "name": "Dorothy Lace-Up Boots",
+  "author": "djgLXXII",
+  "description": "Brown leather lace-up ankle boots with a block heel. Camp footwear fitted for HUM_F.",
+  "version": [
+    1,
+    0,
+    0,
+    0
+  ],
+  "uuid": "de19eecc-3cf0-4927-a479-a88f74fda3d4",
+  "template_uuid": "b81bd9f3-e80c-452a-bb1d-ddb7a40a764e",
+  "display_handle": "hf839b77fgf89dg4242gba43ge11e94c15ef1",
+  "description_handle": "h6abb83a3g33ffg48d1g88ccgd132d22d00d7",
+  "kind": "camp-boots",
+  "slot": "boots",
+  "using": "ARM_Camp_Shoes",
+  "parent_template": "6bb7a595-7646-48a9-9c44-d39f16c1c5cb",
+  "rarity": "Uncommon",
+  "value": 1,
+  "weight": 1,
+  "armor_class": null,
+  "icon": "Generated_ARM_Camp_Shoes",
+  "treasure_table": "TUT_Chest_Potions",
+  "bodies": [
+    "HUM_F"
+  ]
+}

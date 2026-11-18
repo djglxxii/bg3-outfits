@@ -40,6 +40,29 @@ If this skill and the docs disagree, follow the docs and fix the skill.
 - **bg3-data MCP**: use it for vanilla lookups (stats parents, root templates, equipment races). Don't use its deploy or game-restart tools here; they rewrite `modsettings.lsx`. Use `python outfit.py deploy`.
 - **Vanilla assets**: `python outfit.py reference --package Models --search HUM_F_ARM_Leather` lists them. Extracts stay under `reference/game/`.
 
+## How outfits are built here: per-outfit scripts on shared libraries
+
+Each stage from 3 to 7 is a headless script under `tools/`, rerun whenever the stage before it
+changes: `create_<outfit>_<piece>.py`, `skin_<outfit>_<item>.py`, `uv_<outfit>_<item>.py`,
+`texture_<outfit>_<item>.py`, `export_<outfit>.py`, plus `render_<outfit>_review.py` for review
+sheets. The Dorothy scripts are the worked examples. The garment-independent steps are libraries in
+`scripts/`, each with a stage guide in `references/`:
+
+| Stage | Library | Guide |
+|---|---|---|
+| 3 Model | `meshlib.py`: body sections, Coons patches, parts and mirroring, straps, hardware, cords, crossing and clearance checks | `modelling.md` |
+| 4 Skin | `skinlib.py`: copying from a skinned surface, binding, the fit to a bending surface, smoothing, pose crossings | `skinning.md` |
+| 5 UV | `uvlib.py`: seam paths, island density, unflip, mirrored UVs, the gate report, the UV-safe export split | `uv-layout.md` |
+| 6 Texture | `texlib.py`: texel bake, seam distance fields, AO, scans at real size, stitches, height to normal, dye solve, map encoding | `texturing.md` |
+
+Conventions, which later stages rely on:
+- Run with `tools\bin\blender.cmd --background reference\game\workbench\<outfit>.blend --python-exit-code 1 --python <script> -- [args]`. Always pass `--`; scripts read their arguments after it.
+- Create, skin and UV scripts save the workbench only with `--save`. Texture and export scripts never save it.
+- Results print as `OUT ...` lines. Gate numbers go to JSON in `projects/<slug>/review/`.
+- Symmetric garments are built left first (`meshlib.pair`): left faces `0..n-1`, then the same faces mirrored. UVs, bakes and checks rely on that order.
+- Place and test against every triangulation of each face (`meshlib.tree_any`), and gate on the exporter's triangles. A mirrored quad splits along the other diagonal.
+- Heavy intermediate data is cached in `reference/game/workbench/build-<outfit>-*/`. LSLib skips dot-prefixed folders, so use the `build-` prefix.
+
 ## Stages and their gates
 
 Do not move past a stage until its gate passes.
@@ -54,53 +77,59 @@ Do not move past a stage until its gate passes.
 - which parts take which dye channel
 - which body regions the garment hides (`mask_slots`)
 
-Mask only regions the mesh actually covers. Otherwise the body vanishes with nothing drawn there.
+Mask only regions the mesh actually covers. Otherwise the body vanishes with nothing drawn there. In the plan, list each masked region with the part that covers it. Leave a region unmasked where skin shows: through cut-out holes, or in a gap between garments.
 
 Settle these in the plan too (`references/mod-patterns.md` §1):
 - **Shader.** Use `CHAR_BASE_AlphaTest_2S` when the camera can see inside the garment (skirts, open sleeves, collars, hoods). The studied mods use two-sided shaders even for opaque cloth.
 - **Dye regions.** Give every part a dye channel unless the user wants it fixed. The studied mods leave no texel undyed.
 - **Other bodies.** The builder maps only fitted bodies, and the fallback for the others is unverified, so tell the user which races will need a check. For several bodies, plan one topology refitted per body, so one texture set serves all.
+- **Map size and UV sharing.** One item has one atlas: 2048 or 4096 (Dorothy's boots use 4096). Decide whether mirrored halves share UVs (vanilla footwear does) and which parts need unique texels (`references/uv-layout.md`).
+- **Triangle budget.** No self-imposed limit. Match the reference, and cap at the largest comparable item in `docs/third-party-mod-study.md`. Examples: Phantom's camp-body item, 68,968 for its body, belt and panties; Phantom's boots, 61,544; the qmdrss dress, about 43,600 for all its HUM_F pieces. Name the example that sets the cap and give its measured count. The builder exports one mesh: past 65,535 vertices it needs 32-bit indices, which this pipeline hasn't tested. Dorothy's boots have 0.79 exported vertices per triangle.
+- **Hanging parts.** Skirts, long ribbon tails and loose panels have no cloth physics here. Check a skirt's hem circumference against the walking and running stride. Keep free-hanging tails short, or lay them on a surface and weight them to what they rest on (`references/skinning.md`).
+- **Finished items that read this one.** A generator that reads another piece's live mesh ties the two together. Dorothy's boots read the stocking. Freeze such inputs to a data file before rebuilding the piece they come from (`references/modelling.md`, pitfalls).
+- **From a reference image:** the feature inventory, with counts of repeated parts (studs, buttons, bows, loops), and the proportions (`references/reference-matching.md` §1–3).
 
 Gate: the user confirms the plan.
 
 **2. Reference scene.** Run `python outfit.py reference --bodies HUM_F --blend`, then build a working scene in `reference/game/workbench/<outfit>.blend`. That folder is git-ignored, because the scene contains the vanilla body. Use the reference body's own `Armature`. Its bones carry the vanilla export order, and a new armature would not. Gate: the body and armature open, and the armature is in Pose Position.
 
-**3. Model.** Follow `docs/outfit-art-workflow.md` §2:
+**3. Model.** Method: `references/modelling.md`. Facts per garment: `docs/outfit-art-workflow.md` §2:
 - 4–7 mm off the body, and at least 1–2 mm between layers
 - fabric bridges hollows and does not sink into them
 - no gaps or floating trims
 - edges of about 1 cm at joints
-- fit to body landmarks, not to the reference image's scale
-- spend triangles on silhouette and hard trim. Bake wrinkles, seams and weave into the NM. The studied Char mods use 3,000–9,000 triangles per piece; this repo's garments have run at 22,000–46,000.
+- fit to body landmarks, not to the reference image's scale. The image gives proportions, the body gives size
+- when the user wants a reference image replicated, follow `references/reference-matching.md`: inventory every feature, measure ratios, solve the photo's camera and compare renders from it with the image before showing the user
+- spend triangles on the silhouette, folds that change the outline and hard trim, within the plan's budget. Bake fine wrinkles, seams and weave into the NM. The studied Char mods use 3,000–9,000 triangles per piece; Dorothy's photo-matched boots use 40,801.
 
-Gate: `check_garment.py` reports no self-intersecting faces, and the rest-pose offsets look right (below).
+Gate: zero crossings within and between pieces (`meshlib.crossings`, on the exporter's triangles), clearances and offsets in range, `check_garment.py` clean apart from explained warnings, and the user has approved the review sheet.
 
-**4. Skin.** Transfer weights from the body directly beneath each part. Use the Data Transfer recipe in `references/blender-recipes.md`. Then:
+**4. Skin.** Method: `references/skinning.md`. Sort each piece by kind: on the skin, on another piece, on a bending surface, strands, hanging or rigid. Copy weights from the body directly beneath each part, limited to the skin it may read, or from the piece it sits on. The interactive Data Transfer recipe is in `references/blender-recipes.md`. Then:
 - smooth the weights across hanging panels (skirts, flaps)
 - bind stiff parts (heels, soles, hat brims, circlets, buckles, plates) to one bone with one influence (recipes §2a)
 - limit each vertex to 4 influences and normalize
 - parent the garment to the armature, with one Armature modifier
 
-Gate: the check script's pose tests (walk, stride, sit, arms raised and forward, pelvis tilt, twist and contrapposto) show no new clipping compared with rest. Show the user the worst pose.
+Gate: the check script's pose tests (walk, stride, sit, arms raised and forward, pelvis tilt, twist and contrapposto) show no new clipping compared with rest. `skinlib.pose_crossings` over those poses, plus `foot_poses` or `body_poses`, shows no new crossings with the visible body or between pieces, apart from named residue in the vanilla body. Show the user the worst pose.
 
-**5. UV.** Follow §3:
+**5. UV.** Method: `references/uv-layout.md`. Facts: `docs/outfit-art-workflow.md` §3:
 - every face has UV area
 - no overlaps when detail is baked
 - at least 1,300 texels/m at 2048
 - seams placed by hand where the garment has real seams
 
-Gate: the check script reports zero-area faces, overlap % and density.
+Gate: `uvlib.uv_report` shows zero overlap, zero-area faces and flips on both mirrored sides, and density per group at or above the floor. The check script reports no folded UV triangles.
 
-**6. Textures and material.** Follow §4:
+**6. Textures and material.** Method: `references/texturing.md` (bake per-texel 3D data, compose from real-world sizes and the garment's construction, encode). Conventions: `docs/outfit-art-workflow.md` §4:
 - BM is sRGB, with AO baked in. Where dye applies it is greyscale: the studied mods' BMs have saturation ≤ 0.02 and carry shading and detail only.
 - NM uses `bg3-ag` packing with DirectX green. Invert Blender's green.
 - PM is R metal, G roughness, B white.
 - MSK holds the dye channels.
-- Body pieces at 2048. Hats, shoes and gloves at 1024, small trims at 512.
+- The atlas size chosen in the plan. 2048 is the default for body pieces. 4096 builds and deploys (Dorothy's boots, 1.0.0.4). Vanilla uses 1024 for hats, shoes and gloves.
 
-Put `shader`, `normal_encoding`, `colors` and `mask_slots` in `art/material.json`. Use `CHAR_BASE_AlphaTest_2S` for fur or fringe, and fill the colour under clear alpha. Preview with the Standard view transform (AgX washes colours out) through a material that flips green. Gate: review renders at front, back and three-quarter views, plus close-ups, saved under `projects/<slug>/review/`.
+Put `shader`, `normal_encoding`, `colors` and `mask_slots` in `art/material.json`, plus `vertex_color_mask: true` when the mesh carries COLOR_0 hide codes (G = 20 under a boot line). Use `CHAR_BASE_AlphaTest_2S` for fur or fringe, and fill the colour under clear alpha. Preview with the Standard view transform (AgX washes colours out) through a material that flips green. Gate: review renders at front, back and three-quarter views, plus close-ups, saved under `projects/<slug>/review/`.
 
-**7. Export.** Export from a scene holding only the garment and its armature, both visible. Use the export recipe in `references/blender-recipes.md`. Write `projects/<slug>/art/mesh/<BODY>.glb` (one format per body). The committed `art/source/<BODY>.blend` must not contain the vanilla body. Gate: `check_garment.py` reports no FAIL in the export scene.
+**7. Export.** Export from a scene holding only the garment and its armature, both visible. Use the export recipe in `references/blender-recipes.md`. For textured items, split n-gons in UV space (`uvlib.uv_ear_clip`) and refuse triangles wound against their side (`uvlib.uv_winding`). `tools/export_dorothy.py` is the worked example. Write `projects/<slug>/art/mesh/<BODY>.glb` (one format per body). The committed `art/source/<BODY>.blend` must not contain the vanilla body. Gate: `check_garment.py` reports no FAIL in the export scene.
 
 **8. Build.** Run `python outfit.py build <slug>`, then `python outfit.py list projects/<slug>/dist/<Module>.pak`. Bump `version` before every test deployment, so the Mod Manager shows which build is loaded. Gate: the build succeeds and the listing has the visual, material and texture banks under `Content/[PAK]_<Module>/`.
 
@@ -119,7 +148,7 @@ Put `shader`, `normal_encoding`, `colors` and `mask_slots` in `art/material.json
 
 It checks:
 - **Structure:** one Armature modifier, the armature visible, unique bone export order, no other unparented meshes on the same skeleton in the scene, and `ls_properties` set to LOD 0, distance 0, not rigid, no cloth.
-- **Material and UVs:** one material, UV area on every face, overlaps, texel density.
+- **Material and UVs:** one material, UV area on every face, overlaps, texel density, and folded UV triangles. A folded triangle is an exported triangle wound against the rest of its UV island; it samples the texture mirrored, so it FAILs. Triangles wound against the majority on their side of the body give a WARN, which is fine for islands mirrored on purpose.
 - **Weights:** every vertex weighted, at most 4 influences, normalized.
 - **Geometry:** degenerate and self-intersecting faces. Vertex and triangle counts are reported as metrics.
 - **Fit**, when a `*_NKD_Body` mesh is in the file: rest offsets, faces turned toward the body, and clipping in eight test poses.
@@ -164,6 +193,8 @@ It uses a different, Collada-based pipeline, so treat it as leads to verify, not
 
 ## References
 
+- `references/modelling.md`, `skinning.md`, `uv-layout.md`, `texturing.md`: the stage guides for stages 3–6 (method, library calls, gates, what to show). Read the one for the stage you are on.
 - `references/blender-recipes.md`: tested bpy snippets for weight transfer, weight smoothing, rigid parts, posing, the export scene and GLB export, and preview.
 - `references/failure-modes.md`: symptom → cause → fix, for in-game, Divine, builder and Blender problems. Read it as soon as something goes wrong.
 - `references/mod-patterns.md`: what well-made Toolkit mods do, split into what works in today's pipeline and what needs builder work.
+- `references/reference-matching.md`: replicating an outfit from a reference image or photo. Covers the feature inventory, same-depth ratios, scaling to the body, a camera solved from landmarks, renders from that camera over the photo, and iterating on the residuals. Its scripts are `scripts/photo_match.py`, `scripts/render_from_camera.py` and `scripts/landmarks_from_empties.py`.

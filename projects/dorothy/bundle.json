@@ -1,0 +1,17 @@
+{
+  "module": "Dorothy",
+  "name": "Dorothy",
+  "author": "djgLXXII",
+  "description": "A corset-and-denim ensemble and lace-up ankle boots for camp, fitted for HUM_F. Find both inside the Dorothy Bag in the Tutorial Chest.",
+  "uuid": "d1793dd9-0bce-4a0f-90ff-b1c2a51172f1",
+  "version": [
+    1,
+    0,
+    0,
+    4
+  ],
+  "projects": [
+    "dorothy-outfit",
+    "dorothy-boots"
+  ]
+}

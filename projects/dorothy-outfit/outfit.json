@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "module": "DorothyOutfit",
+  "name": "Dorothy Corset Ensemble",
+  "author": "djgLXXII",
+  "description": "A white satin corset embroidered with blue flowers, a cropped studded denim vest with satin shoulder bows, high-waisted button-fly denim shorts with a belt and lace frill, and garter-held thigh-high stockings. Camp clothing fitted for HUM_F.",
+  "version": [
+    1,
+    0,
+    0,
+    0
+  ],
+  "uuid": "b19493eb-4cfd-4852-878e-1241ff106c6c",
+  "template_uuid": "4b2adbf8-f868-4c48-84c6-84709aa69d7c",
+  "display_handle": "hdf6f7dc1g8522g4cedgad75g0fb0a4d94ae2",
+  "description_handle": "h5abec672g29b5g45c7g85bfg2fbb2580757a",
+  "kind": "camp",
+  "slot": "body",
+  "using": "ARM_Camp_Body",
+  "parent_template": "f369f4fa-2da7-4693-a147-16cfaf02bca5",
+  "rarity": "Uncommon",
+  "value": 1,
+  "weight": 1,
+  "armor_class": null,
+  "icon": "Generated_ARM_Camp_Body",
+  "treasure_table": "TUT_Chest_Potions",
+  "bodies": [
+    "HUM_F"
+  ]
+}
