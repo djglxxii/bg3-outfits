@@ -1,7 +1,7 @@
 {
   "denim": {
     "amplitude_mm_per_sd": 0.0161,
-    "texels": 4851363
+    "texels": 4853783
   },
   "shorts_lines": {
     "90": 74,
@@ -14,29 +14,29 @@
     "104": 96,
     "(105, 'top')": 152,
     "105": 152,
-    "91": 39,
     "(106, 'top')": 8,
     "106": 302,
-    "(106, 'bottom')": 11
+    "(106, 'bottom')": 11,
+    "91": 39
   },
   "belt": {
     "grain_amplitude_mm_per_sd": 0.0303,
-    "chamfer_texels": 111338
+    "chamfer_texels": 111376
   },
   "satin": {
     "corset_amplitude": 0.0039,
     "ribbon_amplitude": 0.0023
   },
   "corset": {
-    "side_seam_arc_mm": 170.0,
+    "side_seam_arc_mm": 171.1,
     "channel_pitch_mm": 38.0
   },
   "embroidery": {
-    "texels": 54370,
-    "knots": 2349,
+    "texels": 54343,
+    "knots": 2343,
     "mean_srgb": [
-      0.253,
-      0.338,
+      0.254,
+      0.339,
       0.41
     ],
     "target_srgb": [
@@ -48,137 +48,220 @@
   "lace": {
     "DOR_ShortsLace": {
       "repeats": {
-        "0": 16.172,
-        "1": 16.174
+        "0": 16.016,
+        "1": 16.02
       },
-      "cut_percent": 12.1
+      "cut_percent": 12.3
     },
     "DOR_CorsetLace": {
       "repeats": {
         "0": 14.0,
         "1": 14.0
       },
-      "cut_percent": 17.5
+      "cut_percent": 18.0
     }
   },
   "welt": {
     "repeats": {
-      "0": 13.806,
-      "1": 13.806
+      "0": 13.856,
+      "1": 13.856
     },
-    "cut_percent": 26.7,
-    "net_pitch_mm": 2.761
+    "cut_percent": 27.1,
+    "net_pitch_mm": 2.771,
+    "pull_stretch": {
+      "clip_mm": [
+        114.5,
+        79.4,
+        787.9
+      ],
+      "texels": 39160
+    }
   },
   "knit": {
     "amplitude": 0.0091,
     "net_pitch_mm": 3.0
   },
-  "stitch_texels": 36499,
+  "folds": {
+    "Shorts": {
+      "curves": 24,
+      "length_mm": 3452,
+      "texels_near": 2534879,
+      "texels_half_depth": 405755,
+      "profile": "soft",
+      "height_mm_p5_p95": [
+        -1.74,
+        1.26
+      ],
+      "tilt_deg_half_depth": 11.38
+    },
+    "Stockings": {
+      "curves": 66,
+      "length_mm": 4584,
+      "texels_near": 363573,
+      "texels_half_depth": 39515,
+      "profile": "crease",
+      "height_mm_p5_p95": [
+        -0.09,
+        0.42
+      ],
+      "tilt_deg_half_depth": 13.66
+    },
+    "Vest": {
+      "curves": 54,
+      "length_mm": 1680,
+      "texels_near": 681765,
+      "texels_half_depth": 41104,
+      "profile": "crease",
+      "height_mm_p5_p95": [
+        -0.17,
+        0.55
+      ],
+      "tilt_deg_half_depth": 12.18
+    }
+  },
+  "wrinkles": {
+    "texels": 2987170,
+    "height_mm_p5_p95": [
+      -0.53,
+      0.59
+    ]
+  },
+  "drag": {
+    "texels": 1189026,
+    "height_mm_p5_p95": [
+      -2.29,
+      2.35
+    ]
+  },
+  "welt_pull": {
+    "L": {
+      "clip_mm": [
+        114.5,
+        79.4,
+        787.9
+      ],
+      "texels": 59134
+    }
+  },
+  "stitch_texels": 36620,
+  "height_steps": {
+    "DOR_Stockings": 3,
+    "DOR_Shorts": 1,
+    "DOR_ShortsLace": 11,
+    "DOR_Corset": 212,
+    "DOR_CorsetLace": 6,
+    "DOR_Vest": 2
+  },
+  "height_steps_fold_regions": {
+    "Shorts": 1,
+    "Stockings": 1,
+    "Vest": 1
+  },
   "nm_tilt_deg": {
-    "denim": 3.14,
-    "corset": 1.75,
-    "embroidery": 8.59,
+    "denim": 5.37,
+    "corset": 1.76,
+    "embroidery": 8.57,
     "ribbons": 1.24,
-    "lace": 4.24,
-    "welt": 1.93,
-    "knit": 3.97,
-    "garters": 4.58,
+    "lace": 4.25,
+    "welt": 2.41,
+    "knit": 4.29,
+    "garters": 4.6,
     "belt": 3.1,
-    "metal": 0.51
+    "metal": 0.5
   },
   "regions": {
     "Cloth_Primary": {
-      "texels": 4851363,
-      "bm_mean_srgb": 0.733,
+      "texels": 4853783,
+      "bm_mean_srgb": 0.727,
       "roughness_mean": 0.849,
       "dye_unclipped": [
-        0.1246,
-        0.2808,
-        0.5903
+        0.1266,
+        0.2854,
+        0.5999
       ],
       "clipped": false
     },
     "Cloth_Secondary": {
-      "texels": 4284484,
-      "bm_mean_srgb": 0.908,
-      "roughness_mean": 0.618,
+      "texels": 4327310,
+      "bm_mean_srgb": 0.905,
+      "roughness_mean": 0.62,
       "dye_unclipped": [
-        0.9845,
-        0.9006,
-        0.8189
+        0.9927,
+        0.9081,
+        0.8257
       ],
       "clipped": false
     },
     "Leather_Primary": {
-      "texels": 262860,
-      "bm_mean_srgb": 0.579,
-      "roughness_mean": 0.311,
+      "texels": 262897,
+      "bm_mean_srgb": 0.58,
+      "roughness_mean": 0.31,
       "dye_unclipped": [
-        0.6064,
-        0.2549,
-        0.1557
+        0.6051,
+        0.2544,
+        0.1554
       ],
       "clipped": false
     },
     "Metal_Primary": {
-      "texels": 28115,
-      "bm_mean_srgb": 0.857,
+      "texels": 27720,
+      "bm_mean_srgb": 0.86,
       "roughness_mean": 0.335,
       "dye_unclipped": [
-        0.6781,
-        0.6571,
-        0.6781
+        0.6735,
+        0.6526,
+        0.6735
       ],
       "clipped": false
     },
     "Accent_Color": {
-      "texels": 371205,
-      "bm_mean_srgb": 0.818,
+      "texels": 370989,
+      "bm_mean_srgb": 0.816,
       "roughness_mean": 0.427,
       "dye_unclipped": [
-        0.2519,
-        0.4519,
-        0.6753
+        0.2528,
+        0.4535,
+        0.6778
       ],
       "clipped": false
     }
   },
   "colours_linear": {
     "Cloth_Primary": [
-      0.1246,
-      0.2808,
-      0.5903
+      0.1266,
+      0.2854,
+      0.5999
     ],
     "Cloth_Secondary": [
-      0.9845,
-      0.9006,
-      0.8189
+      0.9927,
+      0.9081,
+      0.8257
     ],
     "Leather_Primary": [
-      0.6064,
-      0.2549,
-      0.1557
+      0.6051,
+      0.2544,
+      0.1554
     ],
     "Metal_Primary": [
-      0.6781,
-      0.6571,
-      0.6781
+      0.6735,
+      0.6526,
+      0.6735
     ],
     "Accent_Color": [
-      0.2519,
-      0.4519,
-      0.6753
+      0.2528,
+      0.4535,
+      0.6778
     ]
   },
   "undyed_texels": 0,
   "alpha": {
-    "DOR_Stockings": 5.29,
-    "DOR_ShortsLace": 11.83,
-    "DOR_CorsetLace": 16.76
+    "DOR_Stockings": 5.5,
+    "DOR_ShortsLace": 12.01,
+    "DOR_CorsetLace": 17.28
   },
   "clear_block_px": {
     "x": 3040,
-    "y_from_bottom": 3712,
+    "y_from_bottom": 3776,
     "size": 160
   }
 }

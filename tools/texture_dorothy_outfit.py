@@ -2,7 +2,7 @@
 
 Run headless on the workbench. It never saves the .blend:
   tools\\bin\\blender.cmd --background reference\\game\\workbench\\dorothy.blend --python-exit-code 1 \\
-      --python tools\\texture_dorothy_outfit.py -- [--rebake] [--bake-only]
+      --python tools\\texture_dorothy_outfit.py -- [--rebake] [--bake-only] [--refold]
 
 Method: the skill's texlib (references/texturing.md); tools/texture_dorothy_boots.py is the first worked
 example. This one adds what layered clothes need:
@@ -14,6 +14,10 @@ example. This one adds what layered clothes need:
   the arc length along it, so stitching, scallops, lace and embroidery are drawn in mm along real lines
 - cut-outs: per-texel alpha for the lace eyelets and scallops and the stocking welt (CHAR_BASE_AlphaTest_2S)
 - AO baked with the mirrored halves present as occluders
+- folds (v3, 2026-11-19; references/folds.md): crease curves traced from foldlib's body field on the shorts,
+  stocking knit and vest (TEX_FOLDS), cached in folds.npz (traced again when bake.npz is newer, the trace
+  settings change, or with --refold), and the garter clip's pull on the welt (PULL): ridges fanning down from
+  the clip on the knit, the net's holes stretched toward it on the welt
 
 1. Bake, cached in reference/game/workbench/build-dorothy-outfit-tex/bake.npz (redone when the workbench is
    newer, or with --rebake).
@@ -38,6 +42,7 @@ from mathutils import Vector
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / ".claude/skills/bg3-outfit-blender/scripts"))
+import foldlib as fl  # noqa: E402  (references/folds.md)
 import texlib as tl  # noqa: E402
 
 ARGS = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
@@ -89,6 +94,69 @@ FIELDS = {
              [1, 2, 3, 4]),
     "tab": ("DOR_Vest", [FREE(6)], [6]),
 }
+
+# v3 fold pass (2026-11-19): creases in the NM where the body bunches the cloth (foldlib.body_field), finer than
+# the 30 mm folds the create scripts put in the mesh (references/folds.md). Per piece: the regions it covers, fold
+# spacing (mm), the compression where a fold starts and stops (these four are traced at bake time and cached in
+# folds.npz), the compression for full depth, depth (mm, ridge to valley), bias (the valleys' share of it) and
+# tone (ridge lighter, valley darker). [all mine: spacing from the pitch of the creases in the photo and the
+# turnaround (denim 10-15 mm, the stocking's knit 5-8 mm); depth so that the fold zones' NM tilt comes near the
+# vanilla pants' ~15 deg (review/crease-field-v2.png); the vest's compression is about 10x weaker, as in
+# create_dorothy_vest.py VFOLD.] Region tags: create_dorothy_shorts.py (waistband 1, seat and front 2, legs 3),
+# create_dorothy_stockings.py (knit 1), create_dorothy_vest.py (back 1, front 2).
+# v4 shorts (2026-11-19): in game the 12 mm creases with sharp valleys (and the modelled 30 mm folds) read as
+# contour lines banked at the hip crease, with the cloth above untouched (the user: "the shorts still have an odd
+# look"). The user's model, Skirbie's Dolphin Shorts (docs/third-party-mod-study.md "Soft cloth folds"), has a
+# few broad soft drag folds sweeping from the crotch toward the hips (front: median wavelength 48 mm, heights
+# -2.4..+2.1 mm; back +-0.7 mm) and faint wrinkles over every panel. So the shorts take drag folds 48 mm apart
+# [the study's front], soft (profile "soft": round valleys), seeded lower and stopped later than v3 so they run
+# long, 12 mm off the waistband seam and hems (edge), each fold's depth varied (jitter) and its width wobbling
+# (wobble, mm), plus drape wrinkles everywhere (SHORTS_WRINKLES). depth (ridge to valley) is tuned so the
+# front measures near the study's (scripts/nm_bands.py) [the rest mine]. The stockings and vest keep v3's
+# creases (profile "crease": sharp valleys), now drawn from the two nearest curves like the shorts' folds; from
+# the nearest curve alone they stepped at 148 and 788 texels (texlib.height_steps).
+TEX_FOLDS = {
+    "DOR_Shorts": dict(regions=[2, 3], spacing=48.0, seed=0.04, stop=0.01, full=0.08, depth=7.0, bias=0.5,
+                       tone=(0.03, 0.08), profile="soft", edge=12.0, jitter=(0.55, 1.15), wobble=4.0,
+                       back=0.3, side_mm=(0.0, 60.0), taper=0.15),
+    "DOR_Stockings": dict(regions=[1], spacing=7.0, seed=0.06, stop=0.035, full=0.15, depth=1.4, bias=0.3,
+                          tone=(0.0, 0.08), profile="crease"),
+    "DOR_Vest": dict(regions=[1, 2], spacing=12.0, seed=0.008, stop=0.003, full=0.014, depth=2.2, bias=0.3,
+                     tone=(0.04, 0.10), profile="crease"),
+}
+FOLD_TRACE_KEYS = ("regions", "spacing", "seed", "stop", "edge", "taper", "profile")
+# Drape wrinkles on the shorts (texlib.drape_wrinkles): amp mm (95 % under it), lengths round (along) and up
+# (across) the body, the warp; per region a share of amp (the waistband and placket are stiffer, the facings
+# hidden); tone lighter on the crests, darker in the troughs [amp from the study's back panel and waistband,
+# the lengths from its NM, the rest mine].
+SHORTS_WRINKLES = dict(amp=0.7, along=90.0, across=28.0, warp=30.0, warp_scale=150.0, seed=181,
+                       share={1: 0.5, 2: 1.0, 3: 1.0, 6: 0.5}, tone=(0.02, 0.05))
+# Drag folds on the shorts' front (texlib.fan_folds): soft folds from the crotch (anchor, mm) curving up and out
+# toward the hips over the whole front, where the compression folds only fill the hip crease; faded to nothing
+# toward the back over side_mm of y (front y > 0) [the pattern and spacing from the Dolphin front
+# (reference/game/mods-gltf/slgerie/, git-ignored); depth, bend, length and fade mine, tuned with
+# scripts/nm_bands.py].
+SHORTS_DRAG = dict(anchor_mm=(0.0, 0.0, 950.0), axis=(0.0, 1.0, 0.0), depth=5.5, spacing=48.0, r0=100.0,
+                   bend=0.3, length=120.0, start=(40.0, 80.0), warp=8.0, seed=191, side_mm=(0.0, 60.0),
+                   tone=(0.02, 0.05))
+# Welt pull lines (v3, 2026-11-19): the garter clip pulls the welt up to a peak (create_dorothy_stockings.py
+# welt_pull) and the knit under it into fine tension ridges that fan down from the clip. Ridges every `angle`
+# degrees out to +-`fan`, `height` mm high and `width` mm wide (Gaussian), from `start` mm below the clip, gone by
+# `reach` mm; tone darker on the ridges by `tone` [all mine].
+PULL = dict(angle=10.0, fan=(35.0, 50.0), height=0.45, width=1.0, start=(2.0, 6.0), reach=(40.0, 65.0), tone=0.07,
+            strain=0.8, strain_reach=(8.0, 50.0), strain_fan=(40.0, 65.0))
+# The welt is open net, so the ridges barely show on it: there the pull stretches the net's holes along the rays
+# from the clip, up to 1 + strain long and 1 - strain / 2 wide at the clip, fading over strain_reach mm and
+# strain_fan degrees [mine].
+
+
+def clip_frame(Pm, welt):
+    """The garter clip (the welt's highest texel, mm), the unit vector out from the leg's axis there and the one
+    around the leg (z x out), from the welt texels of one leg."""
+    clip = Pm[welt[np.argmax(Pm[welt, 2])]]
+    out = clip[:2] - Pm[welt, :2].mean(0)
+    out = np.array([out[0], out[1], 0.0]) / np.linalg.norm(out)
+    return clip, out, np.array([-out[1], out[0], 0.0])
 
 
 def log(*a):
@@ -390,16 +458,186 @@ def welt_motifs(cv, P):
             cv.leaf(u0 + s * 1.2, 28.5, math.radians(-90 + 40 * s), 5.5, 2.4)
 
 
-def hex_holes(s, d, pitch, r):
-    """Signed distance (mm) to the nearest hole of a hexagonal net."""
+def hex_holes(s, d, pitch, r, ray=None, along=None, across=None):
+    """Signed distance (mm) to the nearest hole of a hexagonal net. With ray (n, 2: unit direction in s, d) each
+    hole is stretched `along` times along the ray and `across` times across it (per point; distances in the
+    hole's own scaled frame, so near the edge they are mm only roughly)."""
     row_h = pitch * math.sqrt(3) / 2
     j0 = np.floor(d / row_h)
     best = np.full(len(s), 1e3, np.float32)
-    for j in (j0, j0 + 1):
+    rows = (j0, j0 + 1) if ray is None else (j0 - 1, j0, j0 + 1, j0 + 2)
+    for j in rows:
         off = np.where(np.mod(j, 2) == 1, pitch / 2, 0.0)
-        i = np.round((s - off) / pitch)
-        best = np.minimum(best, np.hypot(s - (i * pitch + off), d - j * row_h))
+        i0 = np.round((s - off) / pitch)
+        for di in ((0,) if ray is None else (-1, 0, 1)):
+            ds, dd = s - ((i0 + di) * pitch + off), d - j * row_h
+            if ray is None:
+                dist = np.hypot(ds, dd)
+            else:
+                a = ds * ray[:, 0] + dd * ray[:, 1]
+                c = -ds * ray[:, 1] + dd * ray[:, 0]
+                dist = np.hypot(a / along, c / across)
+            best = np.minimum(best, dist)
     return best - r
+
+
+# ----------------------------------------------------------------------------------------------- folds
+
+def fold_curves(obj, cfg, field):
+    """foldlib curves on the piece's left half (its cfg regions), stopping half a spacing from the free edges,
+    mirrored to the right half."""
+    from collections import defaultdict
+    from mathutils.bvhtree import BVHTree
+    from mathutils.kdtree import KDTree
+    me = obj.data
+    W = obj.matrix_world
+    V = [W @ v.co for v in me.vertices]
+    reg = np.zeros(len(me.polygons), np.int32)
+    me.attributes["DOR_Region"].data.foreach_get("value", reg)
+    keep = [f for f in me.polygons if reg[f.index] in cfg["regions"] and (W @ f.center).x > 0]
+    bvh = BVHTree.FromPolygons(V, [tuple(f.vertices) for f in keep], all_triangles=False)
+    uses = defaultdict(int)
+    for f in keep:
+        for e in f.edge_keys:
+            uses[e] += 1
+    edge_pts = []
+    for (a, b), k in uses.items():
+        pa, pb = V[a], V[b]
+        if k != 1 or (abs(pa.x) < 1e-5 and abs(pb.x) < 1e-5):      # the mirror line is not an edge
+            continue
+        n = max(1, int((pb - pa).length / 0.001))
+        edge_pts += [pa.lerp(pb, i / n) for i in range(n + 1)]
+    ekd = KDTree(max(1, len(edge_pts)))
+    for i, q in enumerate(edge_pts):
+        ekd.insert(q, i)
+    ekd.balance()
+    sp = cfg["spacing"] / 1000
+    edge = cfg.get("edge", 0.5 * cfg["spacing"]) / 1000
+    allowed = (lambda q: q.x >= 0 and ekd.find(q)[2] >= edge) if edge_pts else (lambda q: q.x >= 0)
+    seeds = [V[i] for i in sorted({i for f in keep for i in f.vertices})]
+    curves = fl.trace(bvh, lambda q, n: field.sample(q, n, side=1), seeds, sp, cfg["seed"], cfg["stop"],
+                      allowed=allowed)
+    return curves + fl.mirror_curves(curves)
+
+
+def curve_samples(curves, step=0.00025, taper=0.3):
+    """Dense samples along fold curves: position, arc length (m), tangent, compression, end taper, curve."""
+    P, S, T, Cm, Tp, K = [], [], [], [], [], []
+    for k, curve in enumerate(curves):
+        pts = np.array([tuple(q) for q, _ in curve], np.float64)
+        cs = np.array([c for _, c in curve], np.float64)
+        seg = np.diff(pts, axis=0)
+        ln = np.linalg.norm(seg, axis=1)
+        cum = np.concatenate([[0], np.cumsum(ln)])
+        n = max(2, int(cum[-1] / step) + 1)
+        s = np.linspace(0, cum[-1], n)
+        i = np.clip(np.searchsorted(cum, s, side="right") - 1, 0, len(seg) - 1)
+        t = (s - cum[i]) / np.maximum(ln[i], 1e-12)
+        P.append(pts[i] + seg[i] * t[:, None])
+        S.append(s)
+        T.append(seg[i] / np.maximum(ln[i], 1e-12)[:, None])
+        Cm.append(cs[i] + (cs[i + 1] - cs[i]) * t)
+        e = np.clip(np.minimum(s, cum[-1] - s) / (taper * max(cum[-1], 1e-9)), 0, 1)
+        Tp.append(e * e * (3 - 2 * e))
+        K.append(np.full(n, k))
+    return [np.concatenate(x) for x in (P, S, T, Cm, Tp, K)]
+
+
+def pair_fields(SP, SK, SC, ST, Q, kA, reach, twin, sigma=0.010, step=8, chunk=40000):
+    """For soft folds, per point Q (m) with nearest curve kA: that curve's compression and end taper averaged
+    along it (Gaussian, sigma m, round the nearest point), and the distance (m) to the nearest other curve (not
+    kA, nor its mirror twin[kA], which continues the same fold across the centre seam); inf where none lies
+    within `reach` m. Taken at the nearest point alone, compression and taper jump where that point jumps along
+    a bent curve (its inside), and the fold's depth steps there. Brute force on every `step`th sample (2 mm at
+    0.25 mm steps), each curve against the points in its bounding box grown by reach."""
+    n = len(Q)
+    cA, tA = np.zeros(n, np.float32), np.zeros(n, np.float32)
+    d2 = np.full(n, np.inf)
+    Q = Q.astype(np.float32)
+    for kc in np.unique(SK):
+        m = np.flatnonzero(SK == kc)
+        m = np.concatenate([m[::step], m[-1:]])
+        cp = SP[m].astype(np.float32)
+        cv, tv = SC[m].astype(np.float32), ST[m].astype(np.float32)
+        lo, hi = cp.min(0) - reach, cp.max(0) + reach
+        ii = np.flatnonzero(np.all((Q >= lo) & (Q <= hi), axis=1) & ((kA == kc) | (twin[kA] != kc)))
+        for a in range(0, len(ii), chunk):
+            b = ii[a:a + chunk]
+            dd = ((Q[b, None, :] - cp[None]) ** 2).sum(2)
+            dmin = dd.min(1)
+            own = kA[b] == kc
+            if own.any():
+                w = np.exp(-(dd[own] - dmin[own, None]) / (2 * sigma * sigma))
+                ws = w.sum(1)
+                cA[b[own]], tA[b[own]] = (w * cv).sum(1) / ws, (w * tv).sum(1) / ws
+            d2[b[~own]] = np.minimum(d2[b[~own]], np.sqrt(dmin[~own]))
+    return cA, tA, d2
+
+
+def bake_folds(d):
+    """Per fold piece: the texels near its fold curves, with distance (mm) and arc length (mm) to the nearest
+    curve point, that point's compression and end taper, and its curve. Cached in folds.npz."""
+    t0 = time.time()
+    body, rig = bpy.data.objects["HUM_F_NKD_Body_A_Mesh"], bpy.data.objects["Armature"]
+    field = fl.body_field(body, rig)
+    log(f"fold field {time.time() - t0:.0f} s")
+    P, piece, region = d["P"].astype(np.float64), d["piece"], d["region"]
+    arrays, meta = {}, {"config": {}, "curves": {}}
+    for name, cfg in TEX_FOLDS.items():
+        k = name[4:]
+        curves = fold_curves(bpy.data.objects[name], cfg, field)
+        meta["config"][k] = {key: cfg.get(key) for key in FOLD_TRACE_KEYS}
+        meta["curves"][k] = [round(sum((b[0] - a[0]).length for a, b in zip(c, c[1:])) * 1000) for c in curves]
+        sel = np.flatnonzero((piece == PI[name]) & np.isin(region, cfg["regions"]))
+        if curves:
+            SP, SS, ST, SC, STp, SK = curve_samples(curves, taper=cfg.get("taper", 0.3))
+            cell = 2 * cfg["spacing"] / 1000                     # texels within a cell of a curve point
+            near = set()
+            for key in map(tuple, np.unique(np.floor(SP / cell).astype(np.int64), axis=0).tolist()):
+                near.update((key[0] + a, key[1] + b, key[2] + c) for a in (-1, 0, 1) for b in (-1, 0, 1)
+                            for c in (-1, 0, 1))
+            tk = np.floor(P[sel] / cell).astype(np.int64)
+            hit = np.array([tuple(q) in near for q in tk.tolist()], bool)
+            sel = sel[hit]
+            dist, s, j = tl.kd_query((SP, SS, ST, np.arange(len(SP)), SK), P[sel])
+            j = j.astype(np.int64)
+        else:
+            sel = sel[:0]
+            dist = s = np.zeros(0)
+            j = np.zeros(0, np.int64)
+            SC = STp = SK = np.zeros(0)
+        arrays[f"fold_{k}_i"] = sel.astype(np.int32)
+        arrays[f"fold_{k}_d"] = (dist * 1000).astype(np.float32)
+        arrays[f"fold_{k}_s"] = (s * 1000).astype(np.float32)
+        arrays[f"fold_{k}_c"] = SC[j].astype(np.float32)
+        arrays[f"fold_{k}_t"] = STp[j].astype(np.float32)
+        arrays[f"fold_{k}_k"] = SK[j].astype(np.int16)
+        n_c = len(curves)                                                # the valleys need the other curve
+        twin = np.array([(c_ + n_c // 2) % n_c for c_ in range(n_c)], np.int64)       # curves + mirror_curves
+        if curves:
+            cA, tA, d2 = pair_fields(SP, SK, SC, STp, P[sel], SK[j], 2 * cfg["spacing"] / 1000, twin)
+        else:
+            cA = tA = d2 = np.zeros(0)
+        arrays[f"fold_{k}_c"], arrays[f"fold_{k}_t"] = cA.astype(np.float32), tA.astype(np.float32)
+        arrays[f"fold_{k}_d2"] = np.minimum(d2 * 1000, 1e6).astype(np.float32)
+        log(f"folds {k}: {len(curves)} curves, {sum(meta['curves'][k])} mm, {len(sel)} texels near, "
+            f"{time.time() - t0:.0f} s")
+    np.savez(CACHE / "folds.npz", fold_meta=json.dumps(meta), **arrays)
+    log(f"cached {CACHE / 'folds.npz'}")
+
+
+def load_folds(d):
+    """The cached fold texels, traced again when the bake is newer, the trace settings changed or --refold."""
+    cache = CACHE / "folds.npz"
+    want = {name[4:]: {key: cfg.get(key) for key in FOLD_TRACE_KEYS} for name, cfg in TEX_FOLDS.items()}
+    fresh = cache.is_file() and cache.stat().st_mtime >= (CACHE / "bake.npz").stat().st_mtime
+    if fresh:
+        z = np.load(cache)
+        fresh = json.loads(str(z["fold_meta"]))["config"] == want
+    if "refold" in OPTS or not fresh:
+        bake_folds(d)
+    z = np.load(cache)
+    return {k: z[k] for k in z.files}
 
 
 # --------------------------------------------------------------------------------------------- compose
@@ -814,7 +1052,17 @@ def compose(d, meta):
         eyes[k] = ev.sd
     gimp = np.abs(dt - (23.0 + 1.6 * np.sin(2 * np.pi * st / Pp))) - 0.5
     solid = np.minimum(motif, gimp)
-    net = hex_holes(st, dt, Pp / 5, 0.95)
+    # the garter clip's pull: the net's holes stretch along the rays from the clip (PULL strain)
+    clip, out, around = clip_frame(Pm, sel)
+    v = Pm[sel] - clip
+    u_, w_ = v @ around, -v[:, 2]
+    rho = np.linalg.norm(v, axis=1)
+    th = np.arctan2(u_, w_)
+    strain = (PULL["strain"] * (1 - tl.smoothstep(*PULL["strain_reach"], rho))
+              * (1 - tl.smoothstep(*PULL["strain_fan"], np.degrees(np.abs(th)))) * (np.abs(v @ out) < 15))
+    ray = np.stack([np.sin(th), np.cos(th)], 1)                  # (around, down) ~ (s, d) on the welt
+    net = hex_holes(st, dt, Pp / 5, 0.95, ray, 1 + strain, 1 - strain / 2)
+    rep_pull_net = dict(clip_mm=[round(float(c), 1) for c in clip], texels=int((strain > 0.05).sum()))
     edge_band = g < 1.4
     foot = dj < 6.0                                               # the welt's solid knitted-in hem, under the ribbon
     net_open = (solid > 0.5) & ~edge_band & ~foot & (g > 2.2)
@@ -827,7 +1075,7 @@ def compose(d, meta):
     tone[sel] = WHITE_TONE * (1 + 0.01 * tl.fbm(Pm[sel], 4.0, 2, 151)) + 0.01 * (solid < 0)
     rough[sel] = ROUGH["lace"] - 0.05 * (solid < 0)
     rep["welt"] = dict(repeats=fit, cut_percent=round(100 * float((a_ < 0.5).mean()), 1),
-                       net_pitch_mm=round(float(np.median(Pp)) / 5, 3))
+                       net_pitch_mm=round(float(np.median(Pp)) / 5, 3), pull_stretch=rep_pull_net)
     # the knit leg: jersey loops, a diamond net in relief whose cells sit a little deeper and darker [mine]
     K = on("DOR_Stockings", 1, 3)
     js = src(CC0 / "polyhaven_cotton_jersey/cotton_jersey_disp_2k.png", 2)
@@ -854,6 +1102,102 @@ def compose(d, meta):
     tone[sel] = WHITE_TONE * (0.95 + 0.04 * rib)
     rough[sel] = ROUGH["elastic"]
 
+    # ================================================================= folds (v3 2026-11-19; v4 shorts)
+    # Ridges on the fold curves, valleys between them. Depth follows the compression at the nearest curve point
+    # and tapers at curve ends, varies a little along the fold, and per fold by jitter; wobble (mm) bends each
+    # fold's width with low-frequency noise, so neighbours aren't parallel. Every piece takes the two nearest
+    # curves (foldlib.fold_heights): valleys midway between them, sunk by the depth smoothed in 3D
+    # (texlib.smooth3d, sigma a quarter spacing and at least 3 mm), so nothing steps however close the curves
+    # or however different neighbouring folds' depths. "soft" (the v4 shorts) has round valleys; "crease" (the
+    # stockings and vest, v3's look) sharp ones. Where no curve follows, the valley fades over half a spacing.
+    rep["folds"] = {}
+    fold_zone = {}
+    meta_f = json.loads(str(d["fold_meta"]))
+    for name, cfg in TEX_FOLDS.items():
+        k = name[4:]
+        sel = d[f"fold_{k}_i"].astype(np.int64)
+        dd = d[f"fold_{k}_d"].astype(np.float32)
+        n_half = max(1, len(meta_f["curves"][k]) // 2)                # a curve and its mirror share a depth
+        jit = np.random.default_rng(171).uniform(*cfg.get("jitter", (1.0, 1.0)), n_half).astype(np.float32)
+        along = np.clip(1 + 0.3 * tl.fbm(Pm[sel], 40.0, 2, 161), 0.4, 1.4)
+        side = 1.0
+        if "back" in cfg:                                              # the back's folds fainter (front y > 0)
+            side = cfg["back"] + (1 - cfg["back"]) * tl.smoothstep(*cfg["side_mm"], Pm[sel, 1])
+
+        def depth_at(cc, tt, kk):
+            return (cfg["depth"] * tl.smoothstep(cfg["stop"], cfg["full"], cc.astype(np.float32)) * tt * along
+                    * side * jit[kk.astype(np.int64) % n_half]).astype(np.float32)
+        a = depth_at(d[f"fold_{k}_c"], d[f"fold_{k}_t"], d[f"fold_{k}_k"])
+        wob = cfg["wobble"] * tl.fbm(Pm[sel], 30.0, 2, 163) if cfg.get("wobble") else 0.0
+        sig = max(cfg["spacing"] / 4, 3.0)                                            # [mine]
+        abar = tl.smooth3d(Pm[sel], a, cell=sig / 2, sigma=sig) if len(sel) else a
+        h = fl.fold_heights(np.abs(dd + wob), np.abs(d[f"fold_{k}_d2"] + wob), a, abar, cfg["spacing"],
+                            cfg["bias"], soft=cfg["profile"] == "soft").astype(np.float32)
+        H[sel] += h
+        rel = h / cfg["depth"]
+        lift, sink = cfg["tone"]
+        tone[sel] *= 1 + lift * np.clip(rel, 0, None) / (1 - cfg["bias"]) - sink * np.clip(-rel, 0, None) / cfg["bias"]
+        fold_zone[k] = sel[a > 0.5 * cfg["depth"]]
+        rep["folds"][k] = dict(curves=len(meta_f["curves"][k]), length_mm=int(sum(meta_f["curves"][k])),
+                               texels_near=len(sel), texels_half_depth=len(fold_zone[k]),
+                               profile=cfg["profile"],
+                               height_mm_p5_p95=[round(float(np.percentile(h, q)), 2) for q in (5, 95)]
+                               if len(sel) else None)
+
+    # drape wrinkles over the whole of the shorts (v4, SHORTS_WRINKLES)
+    wc = SHORTS_WRINKLES
+    ws = on("DOR_Shorts", *wc["share"])
+    share = np.zeros(256, np.float32)
+    for reg_, f_ in wc["share"].items():
+        share[reg_] = f_
+    wr = tl.drape_wrinkles(Pm[ws], wc["amp"], wc["along"], wc["across"], wc["warp"], wc["warp_scale"], wc["seed"])
+    wr = (wr * share[region[ws]]).astype(np.float32)
+    H[ws] += wr
+    rel = wr / wc["amp"]
+    tone[ws] *= 1 + wc["tone"][0] * np.clip(rel, 0, 1) - wc["tone"][1] * np.clip(-rel, 0, 1)
+    rep["wrinkles"] = dict(texels=len(ws), height_mm_p5_p95=[round(float(np.percentile(wr, q)), 2) for q in (5, 95)])
+
+    # drag folds on the front of the shorts (v4, SHORTS_DRAG)
+    gc = SHORTS_DRAG
+    gs = on("DOR_Shorts", 2, 3)
+    gf = tl.smoothstep(*gc["side_mm"], Pm[gs, 1])
+    gs, gf = gs[gf > 0], gf[gf > 0]
+    gq = Pm[gs].copy()
+    gq[:, 0] = np.abs(gq[:, 0])                                          # one fan per leg
+    gr = tl.fan_folds(gq, gc["anchor_mm"], gc["axis"], gc["depth"], gc["spacing"], gc["r0"], gc["bend"],
+                      gc["length"], gc["start"], gc["warp"], gc["seed"]) * gf
+    H[gs] += gr
+    rel = gr / (0.5 * gc["depth"])
+    tone[gs] *= 1 + gc["tone"][0] * np.clip(rel, 0, 1) - gc["tone"][1] * np.clip(-rel, 0, 1)
+    rep["drag"] = dict(texels=len(gs), height_mm_p5_p95=[round(float(np.percentile(gr, q)), 2) for q in (5, 95)])
+
+    # welt pull lines: the clip sits on the welt's highest point (create_dorothy_garters.py welt_lift); around
+    # it, u runs around the leg and w down it, and the ridges are the rays of constant angle atan2(u, w). Only the
+    # left leg has texels (the right one shares them through its mirrored UVs), so one fan serves both clips.
+    rep["welt_pull"] = {}
+    for side in (1, -1):
+        ws = on("DOR_Stockings", 2)
+        ws = ws[np.sign(Pm[ws, 0]) == side]
+        if not len(ws):
+            continue
+        clip, out, around = clip_frame(Pm, ws)
+        k = on("DOR_Stockings", 1, 2)
+        k = k[np.sign(Pm[k, 0]) == side]
+        v = Pm[k] - clip
+        k, v = k[np.linalg.norm(v, axis=1) < PULL["reach"][1]], v[np.linalg.norm(v, axis=1) < PULL["reach"][1]]
+        u, w = v @ around, -v[:, 2]
+        rho = np.hypot(u, w)
+        th = np.degrees(np.arctan2(u, w))
+        env = (tl.smoothstep(*PULL["start"], rho) * (1 - tl.smoothstep(*PULL["reach"], np.linalg.norm(v, axis=1)))
+               * (1 - tl.smoothstep(*PULL["fan"], np.abs(th))) * (w > 0) * (np.abs(v @ out) < 15))
+        f = th / PULL["angle"] - np.round(th / PULL["angle"])
+        ridge = np.exp(-((np.abs(f) * np.radians(PULL["angle"]) * rho) / PULL["width"]) ** 2)
+        amp = PULL["height"] * np.clip(1 + 0.3 * tl.fbm(Pm[k], 6.0, 2, 171), 0.4, 1.4) * env
+        H[k] += amp * ridge
+        tone[k] *= 1 - PULL["tone"] * env * ridge
+        rep["welt_pull"]["L" if side > 0 else "R"] = dict(clip_mm=[round(float(c), 1) for c in clip],
+                                                         texels=int((env > 0.05).sum()))
+
     # ================================================================= stitch threads, AO
     H += 0.12 * thread - 0.07 * hole
     tone += 0.06 * thread - 0.18 * hole
@@ -867,6 +1211,12 @@ def compose(d, meta):
 
     # ================================================================= normals, dye, maps
     nrm = tl.height_to_normal(SIZE, idx, H, P, 1 / (tpmm * 1000))
+    # steps in the height field draw thin hard lines in the NM (texlib.height_steps); the fold and wrinkle
+    # fields must have none, so watch the cloth regions they cover (stitch rows and cut-outs are steep on purpose)
+    st_ = tl.height_steps(SIZE, idx, H, P)
+    rep["height_steps"] = {n_: int((piece[st_] == i_).sum()) for n_, i_ in PI.items() if (piece[st_] == i_).any()}
+    rep["height_steps_fold_regions"] = {
+        n_[4:]: int(((piece[st_] == PI[n_]) & np.isin(region[st_], c_["regions"])).sum()) for n_, c_ in TEX_FOLDS.items()}
     tilt = tl.tilt_degrees(nrm)
     mats = {"denim": np.isin(piece, [PI["DOR_Shorts"], PI["DOR_Vest"], PI["DOR_BeltLoops"]]),
             "corset": (piece == PI["DOR_Corset"]) & ~emb, "embroidery": emb,
@@ -875,6 +1225,8 @@ def compose(d, meta):
             "welt": (piece == PI["DOR_Stockings"]) & (region == 2), "knit": (piece == PI["DOR_Stockings"]) & (region == 1),
             "garters": piece == PI["DOR_Garters"], "belt": piece == PI["DOR_Belt"], "metal": metal > 0.5}
     rep["nm_tilt_deg"] = {k_: round(float(tilt[m_].mean()), 2) for k_, m_ in mats.items() if m_.any()}
+    for k_, z_ in fold_zone.items():
+        rep["folds"][k_]["tilt_deg_half_depth"] = round(float(tilt[z_].mean()), 2) if len(z_) else None
     log(f"  normals {time.time() - t0:.0f} s, tilt {rep['nm_tilt_deg']}")
 
     # what shows: not a hidden UV group, and not deep in occlusion (the belt's back on the shorts, the side
@@ -911,6 +1263,7 @@ def compose(d, meta):
 def main():
     data = load_bake()
     meta = json.loads(str(data["meta"]))
+    data.update(load_folds(data))
     if "bake-only" in OPTS:
         log("lines", json.dumps(meta["lines"]))
         for name, table in meta["chains"].items():

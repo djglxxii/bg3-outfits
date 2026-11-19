@@ -289,6 +289,63 @@ are in `[PAK]_Armor`, and the GR2s are in `Generated/Public/<Module>/Assets/`.
   (`feet`), and the legwear stops above the feet region. Under the boot there is
   nothing for a `Pants` mask to hide.
 
+## Soft cloth folds: Skirbie's Dolphin Shorts
+
+Studied on 2026-11-19 from a pak the user supplied (`slgerie`, "Skirbie's Comfy
+Clothie / Underwear", by Skirbie, who also made `qmdrss`). The user picked its
+"Camisole + Dolphin Shorts" as the model for how creases and texturing should look,
+after Dorothy 1.0.0.6's shorts looked odd in game. It was extracted under
+`reference/game/mods/slgerie/`, and the HUM_F mesh was converted under
+`reference/game/mods-gltf/slgerie/`. The comparison renders are there too: neutral
+grey, same lights and cameras.
+
+- **Item.** `CAMP_SLG_Dolphin_No_BT1` lists one HUM_F visual,
+  `HUM_F_Lingerie_Pack_No_BT1_SLG_Dolphin`, with two meshes and two materials:
+  `dolphin` (the shorts) and `camisole`. The other variants are "Custom BT1" and a
+  "Premium" one for a modded body.
+- **Material.** `CHAR_BASE_AlphaTest`, which is one-sided. It has BM, NM, PM and MSK,
+  `SupportsVertexColorMask` False, and a dye default set on `Cloth_Primary`.
+- **Mesh.** A plain shell with no folds modelled:
+  - shorts 2,766 triangles and 1,845 vertices, camisole 4,314
+  - edges 19 mm median (Dorothy's shorts: 6.8 mm, 12,904 triangles)
+  - offset 7.1 mm median, p95 26 mm at the loose leg openings
+- **Maps.** Small, with every crease in the NM:
+  - BM, PM and MSK 1024×512 DXT1; NM 1024×1024 DXT5
+  - 1,378 NM texels per metre (Dorothy: 4,561)
+  - The BM is almost flat white for the dye. It carries only faint fold shading and
+    a grey line round each panel.
+- **What the folds are.** The NM reads like a sculpt or cloth-sim bake:
+  - A few long, broad, soft drag folds sweep from the crotch up and out toward
+    the hips, front and back.
+  - Faint, long, uneven wrinkles cross the rest of every panel.
+  - No evenly spaced lines and no sharp valleys.
+- **Measured from the NM** with the skill's `scripts/nm_bands.py`. Heights are
+  integrated from the normals, with the fabric weave (features under 3 mm) split off
+  and shapes over 40 mm detrended.
+
+  | | Front | Back | Waistband |
+  |---|---|---|---|
+  | Fold heights p5 to p95 | −2.4 to 2.1 mm | −0.7 to 0.8 mm | −1.0 to 0.5 mm |
+  | Fold tilt (mean / p90) | 8.3° / 15.9° | 3.2° / 6.5° | 3.5° / 6.9° |
+  | Share of folds over 8° | 44% | 5% | 6% |
+  | Weave tilt | 5.8° | 5.7° | 6.0° |
+  | Median fold wavelength | 48 mm | 31 mm | 35 mm |
+
+  The same measure on Dorothy's shorts (`nm_bands.py`, masks of the left front
+  and back from the texture bake, 4,561 texels/m):
+
+  | Dorothy shorts | Front fold tilt (mean / p90 / over 8°) | Front heights | Back fold tilt | Back heights | Wavelength (front) |
+  |---|---|---|---|---|---|
+  | 1.0.0.5, no folds | 0.1° / 0.1° / 0% | ±0.05 mm | 0.2° | ±0.1 mm | — |
+  | 1.0.0.6, 12 mm creases | 2.0° / 6.2° / 5% | −0.3 to 0.6 mm | 1.1° | −0.1 to 0.2 mm | 17 mm |
+  | v4 (1.0.0.7) | 8.6° / 15.2° / 51% | −2.3 to 2.6 mm | 2.9° | −0.8 to 0.9 mm | 52 mm |
+
+  1.0.0.6's 5.7° "weave" on the front was its sharp crease valleys; the denim
+  twill alone is 2.8° (1.0.0.5), and v4's is 3.0°. The Dolphin's 5.8° is its
+  knit.
+- **Encoding offset.** Every region of the NM has the same mean offset, x +0.17 and
+  y −0.11 (about 11°). It is likely a bake or tangent-space offset; don't copy it.
+
 ## What this means for the builder
 
 Already the same as these mods:

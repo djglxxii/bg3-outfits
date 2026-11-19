@@ -32,7 +32,8 @@ New in v2:
 - 96 columns, 25 rows; left first, the right half mirrored face for face (uvlib.mirror_uvs)
 - piped edges: the neckline and hem roll over a 2.3 mm bead into a facing
 - the cups' U seams as cords (ml.tube) laid on the shell
-- the side lace gathered every 18 mm, from the panel seam to past the side seam
+- the side lace gathered every 18 mm, from the panel seam to past the side seam, in flutes in and out of its
+  mean surface (0.4-3.1 mm, LACE_FLUTE; v3, 2026-11-19), at least 1 mm off the shorts and belt under it
 - region tags for the UV and texture stages
 - --landmarks=<json> writes model points for photo_match.py solve
 
@@ -107,7 +108,13 @@ LACE_LEN_SEAM = 12 * MM  # where it starts at the panel seam [photo, tapering in
 LACE_TAPER = 12 * MM
 LACE_UP, LACE_PAST = 6 * MM, 4.5 * MM      # hidden top inside the hem; first visible ring past the bead
 LACE_ROWS = (0.3, 0.6, 1.0)
-LACE_RUFFLE = (0.5 * MM, 1.2 * MM, 2.0 * MM, 2.6 * MM)
+# Flutes in and out of the lace's mean surface (2026-11-19; until 1.0.0.5 an outward-only ruffle up to 2.6 mm):
+# the edge ring, then the rows. A strip gathered to ~1.3x in flutes every 18 mm has an amplitude of about
+# 18/pi * sqrt(0.3) = 3.1 mm (the shorts' frill has the derivation). Troughs stay LACE_MIN off the skin and
+# LACE_UNDER_GAP off the shorts and belt where the lace hangs over them [3.1 from that physics, taper mine].
+LACE_FLUTE = (0.4 * MM, 1.4 * MM, 2.4 * MM, 3.1 * MM)
+LACE_FLUTE_VARY = 0.2
+LACE_UNDER_GAP = 1.0 * MM
 LACE_FLARE = 3.0 * MM
 LACE_WAVE = 18 * MM      # a gather about every 1.8 cm [plan: lace gathers]
 LACE_MIN = 2.5 * MM      # nearest the skin where it shows
@@ -730,8 +737,37 @@ for k in range(m - 1):
 waves = max(1, round(cum[-1] / LACE_WAVE))
 rings = [[] for _ in range(2 + len(LACE_ROWS))]
 lace_bottom = []
+_under = [bpy.data.objects[n] for n in ("DOR_Shorts", "DOR_Belt", "DOR_BeltLoops", "DOR_Buckle") if bpy.data.objects.get(n)]
+_uv, _uf = [], []
+for o in _under:
+    V_, F_ = ml.world_mesh(o, triangles=True)
+    _uf += [tuple(i + len(_uv) for i in f) for f in F_]
+    _uv += V_
+under_tree = BVHTree.FromPolygons(_uv, _uf, all_triangles=True) if _uv else None
+
+
+def floor_off(z, d):
+    """How far off the skin (along d from the torso axis at z) a lace trough may come: LACE_MIN, or
+    LACE_UNDER_GAP outside the shorts and belt where they lie under it."""
+    a = torso_axis(z)
+    hit, dist = skin(a, d)
+    best = LACE_MIN
+    if under_tree is not None:
+        origin, left = a.copy(), 0.4
+        while left > 0:
+            h = under_tree.ray_cast(origin, d, left)
+            if h[0] is None:
+                break
+            best = max(best, (h[0] - a).length - dist + LACE_UNDER_GAP)
+            left -= h[3] + 1e-5
+            origin = h[0] + d * 1e-5
+    return best
+
+
 for k, (psi, s, top, edge) in enumerate(lc):
-    w = 0.5 * (1 + math.sin(math.tau * waves * cum[k] / cum[-1]))
+    u = cum[k] / cum[-1]
+    w = math.sin(math.tau * waves * u)
+    vary = 1 + LACE_FLUTE_VARY * (0.7 * math.sin(math.tau * 2 * u + 0.6) + 0.3 * math.sin(math.tau * 5 * u + 2.0))
     s0, s1 = lc[0][1], lc[-1][1]
     taper = ml.smoothstep(0.0, LACE_TAPER, s - s0) * ml.smoothstep(0.0, LACE_TAPER, s1 - s)
     length = LACE_LEN_SEAM + (LACE_LEN_SIDE - LACE_LEN_SEAM) * ml.smoothstep(S_PANEL_HEM, S_SIDE, s)
@@ -742,11 +778,13 @@ for k, (psi, s, top, edge) in enumerate(lc):
     d = ml.pdir(psi)
     ae = torso_axis(edge.z)
     n0 = max(LACE_MIN, Vector((edge.x - ae.x, edge.y - ae.y, 0.0)).length - skin(ae, d)[1])
-    pts = [top, edge + d * (LACE_RUFFLE[0] * w * taper)]
-    for f, amp in zip(LACE_ROWS, LACE_RUFFLE[1:]):
+    pts = [top, at_least(edge + d * (LACE_FLUTE[0] * w * taper * vary), LACE_MIN)]
+    for f, amp in zip(LACE_ROWS, LACE_FLUTE[1:]):
         z = edge.z - (length - LACE_PAST) * f
         hit, _ = skin(torso_axis(z), d)
-        pts.append(at_least(hit + d * (n0 + (LACE_FLARE * f ** 1.5 + amp * w) * taper), LACE_MIN))
+        a = amp * taper * vary
+        base = max(n0 + LACE_FLARE * f ** 1.5 * taper, floor_off(z, d) + a)
+        pts.append(at_least(hit + d * (base + a * w), LACE_MIN))
     for ring, pt in zip(rings, pts):
         ring.append(pt)
     lace_bottom.append(pts[-1].z)

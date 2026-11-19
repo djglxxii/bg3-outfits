@@ -198,6 +198,114 @@ The last complete run (12:53) gave these results:
 The sneakers still need remodelling, and dye swaps and MSK channels other than
 `Cloth_Secondary` remain untested in game.
 
+## Dorothy shorts v4, 1.0.0.7, deployed 2026-11-19
+
+On 1.0.0.6 the user said the shorts "still have an odd look" and pointed to
+Skirbie's Dolphin Shorts as the model. They approved the v4 shorts on a preview copy
+and asked for the vest and stockings to be fixed too, then a build. The method is in
+outfit-art-workflow.md ("The shorts again (v4...)") and the skill's
+`references/folds.md` §5. The boots are unchanged from 1.0.0.4.
+- **Mesh:** the shorts are the 1.0.0.5 shell again (`MESH_FOLDS = False`), 8,168
+  triangles, with 1.0.0.5's skin smoothing. The other pieces keep 1.0.0.6's mesh
+  folds (vest armholes, gathered frill and corset lace, the welt's pull at the
+  garter clip). 15 pieces, 54,388 triangles; 1.0.0.6 had 59,124, the 4,736 more
+  being the shorts' fold mesh.
+- **Textures:**
+  - Shorts: soft compression folds 48 mm apart, drag folds fanning from the crotch,
+    and wrinkles everywhere. Against the Dolphin's NM (`nm_bands.py`): front fold
+    tilt 8.6° mean, 15.2° p90, 51% over 8°, heights −2.3 to +2.6 mm (Dolphin
+    8.3°, 15.9°, 44%, −2.4 to +2.1); back 2.9° mean, 5.9° p90, −0.8 to +0.9 mm
+    (Dolphin 3.2°, 6.5°, −0.65 to +0.76).
+  - Stockings and vest: v3's creases with the same spacing, depth, bias and tone,
+    now drawn from the two nearest curves. Fold-only tilt on the same texels:
+    stockings 12.6° → 12.7°, vest 12.0° → 11.6°.
+  - Height steps (`texlib.height_steps`) in the fold regions: one stray texel
+    each. On the shorts it comes from the drag fan or the wrinkles, and on the
+    stockings from a crease (1.0.0.6: 148). On the vest it's a seam's, there
+    with every fold layer off (1.0.0.6: 788).
+  - No undyed texels, no dye default clipped.
+- **Export:** the GLB has 29,980 vertices. 0 folded UV triangles, and
+  `check_garment` in the export scene reports no FAIL. The WARNs are the same
+  kinds as 1.0.0.5 and 1.0.0.6: UV overlap (mirrored halves), 2,028 triangles
+  wound against their side, edge length, 2,637 faces facing the body.
+- **Build:** `outfit.py build projects/dorothy` succeeds.
+  - BM, NM, PM and MSK are 4096×4096 with 13 mips: BM is BC3 sRGB, NM DXT5, PM and
+    MSK DXT1.
+  - The three root-template UUIDs are unchanged.
+  - `Version64` decodes to 1.0.0.7.
+  - The `outfit.json` files are unchanged.
+  - 37 unit tests pass.
+- **Deploy:** deployed with BG3 closed. The installed pak's hash matches the build,
+  and `modsettings.lsx` has one Dorothy entry at 1.0.0.7; the other 37 entries are
+  kept (one more than at 1.0.0.6, added outside the deploy).
+- **In game, 2026-11-19:** the user said "the shorts look good now" and found them
+  "far more natural than before". The plain shell with Dolphin-style NM folds is
+  proven on HUM_F. The stockings, the vest and motion weren't commented on.
+- **Known from the pose checks:** the shorts' clipping is identical to 1.0.0.5's in
+  every pose (the 1.0.0.6 fold mesh's extra crossings at the hip crease are gone).
+- **Questions for the in-game test,** HUM_F:
+  1. Do the shorts now read like soft cloth: broad folds from the crotch toward
+     the hips, nothing like contour lines at the hip crease?
+  2. Are the back's folds faint enough, and does the seat still look smooth?
+  3. Any thin hard lines anywhere on the shorts, stockings or vest?
+  4. Do the stocking knee creases and vest armhole creases look as they did in
+     1.0.0.6, or fainter?
+  5. Do the folds hold up in motion: no swimming or shimmer walking and running?
+
+## Dorothy fold pass, 1.0.0.6, deployed 2026-11-19
+
+On 1.0.0.5 the user said "the design is far too smooth" and asked for creases where
+the body bends. They chose folds in both the geometry and the textures. The clothes
+were rebuilt through stages 3–7, with the user approving each stage. The method is
+in outfit-art-workflow.md ("Folds where the body bends", and "The fold pass" under
+skinning), and in the skill's `references/folds.md`. The boots are unchanged from
+1.0.0.4.
+- **Mesh:**
+  - shorts folds at the hip crease and under the seat
+  - vest armhole folds
+  - the frill and corset lace gathered in flutes
+  - the stocking welt pulled up 10 mm at the garter clip, with the garter riding it
+
+  15 pieces, 59,124 triangles, up from 54,388.
+- **Textures:** NM creases on the shorts, stocking knit and vest. The fold zones'
+  mean tilt is 14.5°, 13.5° and 14.4°, against about 15° on the vanilla pants and 3°
+  before. The garter clip's pull shows as ridges in the knit and as stretched holes
+  in the welt. The texture report is clean: no undyed texels and no dye default
+  clipped. The default colours moved by less than 1%.
+- **Export:** the GLB has 37,958 vertices with 16-bit indices. 0 folded UV
+  triangles, and `check_garment` in the export scene reports no FAIL. The WARNs are
+  the same kinds as 1.0.0.5:
+  - UV overlap: the mirrored halves share UVs
+  - 2,028 one-off triangles wound against their side
+  - edge length
+  - 2,637 faces facing the body
+- **Build:** `outfit.py build projects/dorothy` succeeds.
+  - BM, NM, PM and MSK are 4096×4096 with 13 mips: BM is BC3 sRGB, NM DXT5, PM and
+    MSK DXT1.
+  - The three root-template UUIDs are unchanged.
+  - `Version64` decodes to 1.0.0.6.
+  - The `outfit.json` files are unchanged.
+  - 37 unit tests pass.
+- **Deploy:** deployed with BG3 closed. The installed pak's hash matches the build,
+  and `modsettings.lsx` has one Dorothy entry at 1.0.0.6; the other 36 entries are kept.
+- **Known from the pose checks, accepted by the user:**
+  - Sit, crouch and kneel cross more at the front hip crease than 1.0.0.5: sit
+    260 → 442 self-crossings, 3.7 → 4.6 mm deep.
+  - In sit and crouch the garter straps come within 0.4 mm of the body more often.
+  - The fly placket crosses 5 times in leg-back and leg-side.
+- **Questions for the in-game test,** HUM_F:
+  1. Do the creases read at normal camera distance: the hip crease, under the seat,
+     behind the knees and round the vest's armholes? Are they still too faint, or
+     now too strong?
+  2. Do they hold up in motion, with no swimming, stretching or shimmer when
+     walking and running?
+  3. Sitting and crouching: does the body or the garter strap show through the
+     shorts' front hip crease more than in 1.0.0.5?
+  4. Do the frill and corset lace read as gathered, and does the welt peak at the
+     garter clip with pull lines below it?
+  5. In close-ups, do the denim weave, stitching and embroidery still read over
+     the folds?
+
 ## Dorothy clothes v2 textured (stages 6–9), 1.0.0.5, deployed 2026-11-18
 
 The clothes were remodelled, skinned, unwrapped and textured to the references

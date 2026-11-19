@@ -1,0 +1,26 @@
+{
+ "_note": "Fold pass (2026-11-19), stage 3 shorts: the photo, then the shorts before (1.0.0.5) and after the fold relief and frill flutes. Panels from render_dorothy_review.py --panels=shorts (5 views of 520 x 560, then 6 close-ups of 416 x 416, 8 px apart). Run: python .claude/skills/bg3-outfit-blender/scripts/compare_sheet.py <this file>",
+ "out": "shorts-v3-folds-stage3-vs-before.png",
+ "images": {
+  "photo": "../art/source/reference/dorothy-photo.png",
+  "before": "shorts-v3-folds-before.png",
+  "after": "shorts-v3-folds-stage3.png"
+ },
+ "rows": [
+  {"height": 520, "items": [
+   {"image": "photo", "box": [60, 700, 660, 1300], "label": "photo"},
+   {"image": "before", "box": [0, 0, 520, 560], "label": "before: front"},
+   {"image": "after", "box": [0, 0, 520, 560], "label": "after: front"},
+   {"image": "before", "box": [1584, 0, 2104, 560], "label": "before: three-quarter"},
+   {"image": "after", "box": [1584, 0, 2104, 560], "label": "after: three-quarter"}
+  ]},
+  {"height": 380, "items": [
+   {"image": "before", "box": [1696, 568, 2112, 984], "label": "before: hip crease"},
+   {"image": "after", "box": [1696, 568, 2112, 984], "label": "after: hip crease"},
+   {"image": "before", "box": [2120, 568, 2536, 984], "label": "before: under the seat"},
+   {"image": "after", "box": [2120, 568, 2536, 984], "label": "after: under the seat"},
+   {"image": "before", "box": [424, 568, 840, 984], "label": "before: outer hem"},
+   {"image": "after", "box": [424, 568, 840, 984], "label": "after: outer hem"}
+  ]}
+ ]
+}

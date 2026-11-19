@@ -1,0 +1,24 @@
+{
+ "_note": "Fold pass (2026-11-19), stage 5: 64-square checker on the UVs laid out after the folds. Panels from render_dorothy_review.py --checker=64 with all 15 pieces (legs: 5 views of 440 x 1000 then 5 close-ups of 500; shorts: 5 of 520 x 560 then 6 of 416; corset: 4 of 480 x 520 then 6 of 416; vest: 5 of 480 x 540 then 7 of 416; 8 px gaps). Run: python .claude/skills/bg3-outfit-blender/scripts/compare_sheet.py <this file>",
+ "out": "outfit-v3-folds-stage5-checker.png",
+ "images": {"legs": "outfit-v3-folds-stage5-checker-legs.png", "shorts": "outfit-v3-folds-stage5-checker-shorts.png",
+            "corset": "outfit-v3-folds-stage5-checker-corset.png", "vest": "outfit-v3-folds-stage5-checker-vest.png"},
+ "rows": [
+  {"height": 500, "items": [
+   {"image": "shorts", "box": [0, 0, 520, 560], "label": "shorts front"},
+   {"image": "shorts", "box": [1056, 0, 1576, 560], "label": "shorts back"},
+   {"image": "shorts", "box": [1696, 568, 2112, 984], "label": "hip crease"},
+   {"image": "shorts", "box": [2120, 568, 2536, 984], "label": "under the seat"},
+   {"image": "legs", "box": [1344, 0, 1784, 1000], "label": "legs three-quarter"},
+   {"image": "legs", "box": [2032, 1008, 2532, 1508], "label": "welt"}
+  ]},
+  {"height": 460, "items": [
+   {"image": "corset", "box": [0, 0, 480, 520], "label": "corset front"},
+   {"image": "corset", "box": [976, 0, 1456, 520], "label": "corset back"},
+   {"image": "vest", "box": [0, 0, 480, 540], "label": "vest front"},
+   {"image": "vest", "box": [976, 0, 1456, 540], "label": "vest back"},
+   {"image": "vest", "box": [1952, 0, 2432, 540], "label": "vest back 3/4"},
+   {"image": "vest", "box": [1272, 548, 1688, 964], "label": "armhole"}
+  ]}
+ ]
+}

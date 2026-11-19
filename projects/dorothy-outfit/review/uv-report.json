@@ -58,7 +58,7 @@
     "rotated": 0,
     "kept": 0
    },
-   "islands": 18,
+   "islands": 17,
    "smart_faces": 148,
    "right_interpolated_faces": 0
   },
@@ -247,44 +247,44 @@
     "rotated": 0,
     "kept": 0
    },
-   "islands": 217,
+   "islands": 182,
    "smart_faces": 780,
    "right_interpolated_faces": 0
   }
  },
  "groups": {
   "cloth": {
-   "area_cm2": 3228.4,
-   "texels_per_m": 4577,
-   "face_density_p5": 0.98,
+   "area_cm2": 3248.8,
+   "texels_per_m": 4578,
+   "face_density_p5": 0.97,
    "face_density_p95": 1.02
   },
   "stocking": {
-   "area_cm2": 2144.7,
+   "area_cm2": 2144.1,
    "texels_per_m": 3204,
    "face_density_p5": 0.97,
    "face_density_p95": 1.04
   },
   "hidden": {
-   "area_cm2": 663.1,
+   "area_cm2": 663.4,
    "texels_per_m": 1373,
    "face_density_p5": 0.98,
    "face_density_p95": 1.02
   },
   "metal": {
-   "area_cm2": 37.2,
-   "texels_per_m": 2746,
-   "face_density_p5": 0.96,
+   "area_cm2": 37.1,
+   "texels_per_m": 2747,
+   "face_density_p5": 0.95,
    "face_density_p95": 1.04
   },
   "corset_front": {
    "area_cm2": 207.9,
-   "texels_per_m": 5721,
+   "texels_per_m": 5722,
    "face_density_p5": 0.98,
    "face_density_p95": 1.02
   }
  },
- "fill_percent": 58.4,
+ "fill_percent": 58.7,
  "left_overlap_cells": 0,
  "zero_area_faces": 0,
  "flipped_faces_left": 0,
@@ -303,7 +303,7 @@
     651
    ],
    "min": 0.96,
-   "max": 3.14
+   "max": 3.02
   }
  ]
 }

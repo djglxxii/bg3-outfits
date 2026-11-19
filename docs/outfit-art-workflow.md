@@ -281,6 +281,84 @@ Fit the garment on the reference body from `reference/game/bodies/`. Then check:
 out folds and bridge hollows. It is better to model the garment cleanly and use
 them only as a check: both garments should report zero.
 
+### Folds where the body bends (Dorothy fold pass, 2026-11-19)
+
+Dorothy 1.0.0.5 fitted cleanly and the user called it "far too smooth". The
+creases where the body bends were missing. The method is in the skill's
+`references/folds.md`, with `scripts/foldlib.py`. These are the facts it rests on:
+
+- **Where cloth bunches.** Posing the skinned HUM_F body through a weighted pose
+  set (both sides) and measuring each triangle's compression shows where the
+  folds go:
+  - the front hip crease, fanning toward the crotch
+  - under the seat
+  - behind the knee
+  - round the armholes, most at the back
+  - the corset, about 0. It is boned and doesn't bend.
+
+  The body's field agrees with the field measured on the skinned garment: the
+  correlation is 0.95 on the shorts, 0.97 on the stockings and 0.90 on the vest.
+- **How deep vanilla goes.** `HUM_F_ARM_ChainShirt_A_Pants`' NM has a mean tilt
+  of about 15°, with deep folds at the crotch and knees. Dorothy's denim had 3°.
+- **What went in the mesh** (1.0.0.6):
+  - shorts folds 30 mm apart and 5 mm ridge to valley, at the hip crease and
+    under the seat, with rings refined under them
+  - vest armhole folds, 30 mm apart and 3 mm deep, held off the skin and the
+    layers under them
+  - the shorts' frill and the corset lace gathered in flutes, in and out of
+    their mean surface. The amplitude comes from the gather: about
+    `P/π · √(r − 1)`, so 4.4 mm and 3.1 mm.
+  - the stocking welt pulled up 10 mm at the garter clip, as in the photo, and
+    cinched 1 mm under the ribbon. The garter follows the measured peak.
+
+  The shorts went from 8,168 to 12,904 triangles, and the clothes from 54,388
+  to 59,124.
+- **What went in the NM.** Creases traced from the same field:
+  - shorts 12 mm apart, 2.2 mm deep
+  - stocking knit 7 mm apart, 1.4 mm deep
+  - vest 12 mm apart, 2.2 mm deep
+
+  The tilt over the fold zones is 14.5°, 13.5° and 14.4°. The garter clip also
+  pulls ridges into the knit below it, and stretches the welt's net holes
+  toward itself.
+- **Left out on purpose.** Waistband buckling and boot-collar bunching. The
+  field shows no compression there.
+- **Cost in poses.** See "The fold pass" under "Skinning layered clothes".
+
+**The shorts again (v4, 2026-11-19, for 1.0.0.7).** In game 1.0.0.6's shorts
+still looked odd: the 12 mm creases and modelled folds read as contour lines
+banked at the hip crease, with untouched cloth above. The user pointed to
+Skirbie's Dolphin Shorts as the model (`docs/third-party-mod-study.md`, "Soft
+cloth folds"). So:
+- **The mesh** is the 1.0.0.5 shell again (`MESH_FOLDS = False` in
+  `tools/create_dorothy_shorts.py`): 8,168 triangles, vertex for vertex, and the
+  1.0.0.5 skin smoothing (10 iterations, groin |x| 0.06). The pose check matches
+  1.0.0.5's in every pose.
+- **The NM** has three layers:
+  - compression folds 48 mm apart (the Dolphin front's wavelength), soft, 7 mm
+    ridge to valley at full compression, varied per fold, fading over 15% of
+    each fold's length, 0.3× on the back;
+  - drag folds fanning from the crotch over the whole front, 48 mm apart and
+    5.5 mm deep (`texlib.fan_folds`);
+  - wrinkles over the whole shorts, ±0.7 mm.
+- **Measured** with `nm_bands.py` against the Dolphin's NM. Front fold tilt
+  8.6° mean, 15.2° p90, 51% over 8°, heights −2.3 to +2.6 mm (Dolphin 8.3°,
+  15.9°, 44%, −2.4 to +2.1). Back 2.9° and −0.8 to +0.9 mm (Dolphin 3.2°,
+  −0.65 to +0.76).
+- **A trap on the way.** The first passes drew thin Y-shaped lines across the
+  cloth. The height stepped wherever the nearest fold curve changed and the
+  neighbouring folds' depths differed. The final field takes the two nearest
+  curves, a valley depth smoothed in 3D, and depth averaged along each curve.
+  `texlib.height_steps` now counts steps in the texture report. The vest's and
+  stockings' v3 creases had 788 and 148 stepped texels, from the same cause and
+  from curves closer than a spacing. For 1.0.0.7 they're drawn from two curves
+  too, keeping their sharp valleys, spacing and depth. The 1.0.0.7 maps have one
+  stray texel in each fold region (shorts, stockings, vest), and the vest's is a
+  seam's.
+- **In game** (1.0.0.7, 2026-11-19) the user found the shorts "far more natural
+  than before". The method is in the skill's `references/folds.md` (the recipe at
+  the top) and `reference-matching.md` §8 (studying a model mod).
+
 ## 3. UV unwrap
 
 - **Every face needs real UV area.** No face may share a single texel. The
@@ -581,8 +659,15 @@ In rough order of impact:
 3. **Construction:** seams with stitch rows, hems (a twin needle on leggings),
    binding stitches, toe caps, eyelets, sole tread.
 4. **Tension and compression folds** where the body bends: behind the knees,
-   above footwear, from hip to crotch. Keep them low (0.7 mm or less in height),
-   irregular and broken up. Evenly spaced rings look like an accordion.
+   above footwear, from hip to crotch. On tight knit (the Neon leggings) keep
+   them low, 0.7 mm or less in height. Woven cloth and looser fits fold deeper
+   and wider. Dorothy 1.0.0.6's 12 mm creases, 2.2 mm deep, matched the vanilla
+   pants' ~15° tilt in their band and still looked like contour lines in game.
+   The v4 shorts take soft folds 48 mm apart, drag folds from the crotch and
+   wrinkles everywhere, measured against a mod the user chose (§2, "Folds where
+   the body bends"). Either way, keep them irregular and broken up, and follow
+   the body's compression rather than placing rings. Evenly spaced rings look
+   like an accordion.
 5. **Roughness by material:** about 0.73 for rib knit, 0.62 for stretch jersey,
    0.55 for leather, 0.86 for rubber, and 0.32 for metal (with metalness 1).
    Spandex at 0.44 looked wet.
@@ -838,6 +923,21 @@ The scripts are `tools/skin_dorothy_outfit.py`, `tools/check_dorothy_outfit_pose
   button cross by 1.8 mm.
 - **Stockings changed, boots unaffected.** With the v2 stocking skinned, the boots' 18-pose check
   matched its v1-stocking result exactly (`boot-pose-check-v2-stocking.json`).
+
+#### The fold pass (2026-11-19)
+
+The folds added rows and depth, so the skin was re-run and every pose compared with 1.0.0.5
+(`projects/dorothy-outfit/review/outfit-v3-folds-stage4-check.json`).
+
+- **Refined rows need more smoothing passes.** The rows refined under the folds took the seat's
+  10 smoothing passes over less cloth, and stride crossed the shell 51 times under the seat. 20 passes
+  cleared it. Widening the groin zone from |x| 0.06 to 0.10 cleared 5 more crossings, where the
+  hip-crease folds meet in stride.
+- **Folds deepen the body's own residue.** Walk, stride, the arm poses, twists and bends stay clean.
+  Sit, crouch and kneel got worse at the front hip crease. In sit, self-crossings went from 260 to 442
+  and the deepest point inside from 3.7 to 4.6 mm. In sit and crouch the garter straps come within
+  0.4 mm of the body more often: 29 points became 65. The clip now rides 9.9 mm higher, on the pulled
+  welt. The fly placket crosses 5 times in leg-back and leg-side. The user accepted these.
 
 ## 6. Build, deploy and test
 

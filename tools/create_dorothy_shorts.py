@@ -32,6 +32,13 @@ New in v2:
 
 Layers off the skin (mm): garter strap 1.5 + 0.8 < frill >= 3.4 < hem facing ~5 < shorts 5 (hem 6.5).
 
+Folds (references/folds.md): v4 (2026-11-19) keeps the shell plain, the 1.0.0.5 one at 8,168 tris
+(MESH_FOLDS = False), and puts every fold in the normal map (texture_dorothy_outfit.py TEX_FOLDS, SHORTS_DRAG,
+SHORTS_WRINKLES), as on the user's model, Skirbie's Dolphin Shorts. v3's modelled folds (curves from
+foldlib.body_field traced 30 mm apart, rings refined under them, the shell moved by the fold relief FOLD;
+12,904 tris) read as contour lines in game. The frill gathers in flutes in and out of its mean surface,
+0.5-4.4 mm (FRILL_FLUTE).
+
 Objects (DOR_Garment): DOR_Shorts (Cloth_Primary), DOR_ShortsLace (Cloth_Secondary). Region tags
 (DOR_Region): shorts waistband 1, seat and front 2, legs 3, waist facing 4, hem facings 5, placket 6;
 frill hidden top 1, frill 2. The v1 pieces move to the hidden DOR_Garment_v1 collection as v1_*.
@@ -48,9 +55,11 @@ import bpy
 import numpy as np
 from mathutils import Vector
 from mathutils.bvhtree import BVHTree
+from mathutils.kdtree import KDTree
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / ".claude/skills/bg3-outfit-blender/scripts"))
+import foldlib as fl  # noqa: E402
 import meshlib as ml  # noqa: E402
 
 ARGS = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
@@ -83,6 +92,17 @@ HEM_OFF = 6.5 * MM       # room under the hem for the turned edge, the frill's t
 SEAM_C = Vector((0.0, -0.02, Z_HIP))
 TURN_THICK, TURN_DEPTH, TURN_ROUND = 1.5 * MM, 8 * MM, 0.6 * MM
 REGION = dict(band=1, body=2, leg=3, waist_facing=4, hem_facing=5, placket=6)
+# Folds (below). spacing and depth: broad denim folds, ~30 mm apart and 5 mm ridge to valley where compression
+# is full; compression seeds a fold at 0.10, ends it under 0.065 and reaches full depth at 0.15 (on the shell:
+# median 0.008, p90 0.147, p99 0.197). Valleys sink 0.3 of the depth, ridges rise 0.7. No folds within 12 mm of the
+# waistband seam, the hems or the placket [all mine, 2026-11-19; for review].
+FOLD = dict(spacing=30 * MM, depth=5.0 * MM, seed=0.10, stop=0.065, full=0.15, bias=0.3, margin=12 * MM)
+# Off since 2026-11-19 (v4): in game the modelled folds read as contour lines under the seat and at the hip crease
+# (the user: "the shorts still have an odd look"). Skirbie's Dolphin Shorts, the user's model, are a plain shell
+# with every crease in the normal map (docs/third-party-mod-study.md, "Soft cloth folds"), so the shorts are the
+# 1.0.0.5 shell again and their folds are texture_dorothy_outfit.py's. The code stays for garments whose folds
+# change the outline (references/folds.md).
+MESH_FOLDS = False
 
 
 def z_top(psi):
@@ -128,7 +148,12 @@ FRILL_MIN_N = 3.4 * MM     # over the garter strap, whose top is 2.3 mm off the 
 FRILL_MIN_FREE = 2.5 * MM  # elsewhere [v1]
 GARTER_PHI = math.radians(170)               # create_dorothy_garters.py PHI; the strap is 14 mm wide (+-5 deg)
 FRILL_ROWS = (0.25, 0.5, 0.75, 1.0)            # of the length under the first visible ring
-FRILL_RUFFLE = (0.4 * MM, 1.2 * MM, 2.0 * MM, 2.6 * MM, 3.0 * MM)   # gather depth: the edge ring, then rows
+# Flutes, in and out of the frill's mean surface: the edge ring, then the rows. A gathered strip with ~1.3x the
+# hem's length in flutes every P = 25 mm has an amplitude of about P/pi * sqrt(1.3 - 1) = 4.4 mm (arc length of
+# a sine ~ 1 + (pi A / P)^2); the gathers start tight under the hem and open toward the bottom [the 4.4 from
+# that physics, the taper mine, 2026-11-19]. Up to 1.0.0.5 the frill bulged outward only, up to 3 mm.
+FRILL_FLUTE = (0.5 * MM, 1.4 * MM, 2.4 * MM, 3.4 * MM, 4.4 * MM)
+FRILL_FLUTE_VARY = 0.2     # flutes vary +-20 % in amplitude round the leg, smoothly [mine]
 FRILL_FLARE = 3.5 * MM     # the bottom stands this much further off than the edge ring [mine]
 FRILL_WAVE = 25 * MM       # a gather about every 2.5 cm (plan §4.7)
 FRILL_CLAMP = 2.5 * MM     # nearest the midline [v1]
@@ -342,18 +367,25 @@ for i in range(1, LEG_ROWS + 1):
         MIR[vl], MIR[vr] = vr, vl
 
 # The left half's shell faces with their region tags; the right half mirrors them face for face.
-left, left_tags = [], []
-for r in range(R - 1):
-    for c in range(NH):
-        left.append((pelvis[r][c], pelvis[r][c + 1], pelvis[r + 1][c + 1], pelvis[r + 1][c]))
-        left_tags.append(REGION["band"] if r < len(WB_MM) - 1 else REGION["body"])
 n_leg = len(legs[1][0])
-for i in range(LEG_ROWS):
-    for j in range(n_leg):
-        j1 = (j + 1) % n_leg
-        rows = legs[1]
-        left.append((rows[i][j], rows[i][j1], rows[i + 1][j1], rows[i + 1][j]))
-        left_tags.append(REGION["leg"])
+
+
+def shell_faces():
+    left, left_tags = [], []
+    for r in range(R - 1):
+        for c in range(NH):
+            left.append((pelvis[r][c], pelvis[r][c + 1], pelvis[r + 1][c + 1], pelvis[r + 1][c]))
+            left_tags.append(REGION["band"] if r < len(WB_MM) - 1 else REGION["body"])
+    for i in range(LEG_ROWS):
+        for j in range(n_leg):
+            j1 = (j + 1) % n_leg
+            rows = legs[1]
+            left.append((rows[i][j], rows[i][j1], rows[i + 1][j1], rows[i + 1][j]))
+            left_tags.append(REGION["leg"])
+    return left, left_tags
+
+
+left, left_tags = shell_faces()
 
 
 def mirrored(faces):
@@ -548,6 +580,141 @@ for _ in range(30):
         verts[i] = p
 assert not folded, f"{len(folded)} shell faces still folded after untangling"
 
+# =============================================================================== folds
+# Where the denim bunches as the legs bend (the user, 2026-11-19: "fabric creases around joints"). foldlib's
+# body field (compression over its weighted pose set, both sides) gives fold curves on the relaxed shell's left
+# half, evenly spaced along the ridge direction; the right half mirrors them. Rings near the curves are refined
+# (one between each pair, Catmull-Rom along the columns, then back off the skin to the target), so the folds
+# have vertices to bend on. Each shell vertex then moves along the shell normal by its fold height: soft ridges
+# on the curves, sharp creases between. The folds fade out at the waistband seam, the hems and round the
+# placket, which stay flat (stiff, doubled cloth). Finer creases go in the normal map (stage 6).
+WSEAM = len(WB_MM) - 1
+field = fl.body_field(body, rig) if MESH_FOLDS else None
+fold_sample = lambda p, n: field.sample(p, n, side=1)
+edge_pts = [verts[pelvis[WSEAM][c]] for c in range(C2)] + [verts[v] for s in legs for v in legs[s][-1]]
+edge_kd = KDTree(len(edge_pts))
+for k, q in enumerate(edge_pts):
+    edge_kd.insert(q, k)
+edge_kd.balance()
+z_seam = min(p.z for p in edge_pts[:C2])
+
+
+def placket_gap(p):
+    """Distance outside the placket's rectangle on the front (0 inside)."""
+    if p.y < 0:
+        return math.inf
+    pk = PLACKET
+    return math.hypot(max(pk["x0"] - p.x, 0.0, p.x - pk["x1"]), max(pk["bottom"] - p.z, 0.0, p.z - pk["top"]))
+
+
+def fold_room(p):
+    return min(edge_kd.find(p)[2], placket_gap(p))
+
+
+def fold_allowed(p):
+    return p.x >= 0.0 and p.z < z_seam and fold_room(p) >= FOLD["margin"]
+
+
+fold_tree = BVHTree.FromPolygons(verts, shell)
+curves = fl.trace(fold_tree, fold_sample, [verts[v] for f in shell for v in f if verts[v].x > 2 * MM],
+                  FOLD["spacing"], FOLD["seed"], FOLD["stop"], allowed=fold_allowed) if MESH_FOLDS else []
+all_curves = curves + fl.mirror_curves(curves)
+curve_pts = [q for cv in all_curves for q, _ in cv]
+curve_kd = KDTree(max(1, len(curve_pts)))
+for k, q in enumerate(curve_pts):
+    curve_kd.insert(q, k)
+curve_kd.balance()
+near_fold = ((lambda p: curve_kd.find(p)[2] < 0.75 * FOLD["spacing"] + 6 * MM) if curve_pts else (lambda p: False))
+
+
+def column_mid(col, k):
+    """Catmull-Rom midpoint between vertices col[k] and col[k + 1] of a column (ends reflected)."""
+    P = [verts[i] for i in col]
+    p0 = P[k - 1] if k > 0 else 2 * P[k] - P[k + 1]
+    p3 = P[k + 2] if k + 2 < len(P) else 2 * P[k + 1] - P[k]
+    return (P[k] + P[k + 1]) * (9 / 16) - (p0 + p3) * (1 / 16)
+
+
+def settle(p, tgt, side):
+    """Back off the skin to tgt; centre vertices stay on the midline, the others CENTRE_GAP off it."""
+    loc, nrm, _, _ = bvh.find_nearest(p)
+    dd = (p - loc).dot(nrm)
+    if dd < tgt:
+        p = p + nrm * (tgt - dd)
+    if side == 0:
+        p.x = 0.0
+    elif side * p.x < CENTRE_GAP:
+        p.x = side * CENTRE_GAP
+    return p
+
+
+refined = dict(pelvis=0, leg=0)
+new_pelvis = []
+for r in range(R):
+    new_pelvis.append(pelvis[r])
+    if WSEAM <= r < R - 1 and any(near_fold(verts[pelvis[rr][c]]) for rr in (r, r + 1) for c in range(C2)):
+        ring = []
+        for c in range(C2):
+            side = 0 if c in (0, NH) else (1 if c < NH else -1)
+            ring.append(add(settle(column_mid([pelvis[rr][c] for rr in range(R)], r), OFF, side)))
+        for c in range(C2):
+            MIR[ring[c]] = ring[(C2 - c) % C2]
+        new_pelvis.append(ring)
+        refined["pelvis"] += 1
+pelvis, R = new_pelvis, len(new_pelvis)
+leg_split = [any(near_fold(verts[v]) for v in legs[1][i] + legs[1][i + 1]) for i in range(LEG_ROWS)]
+for side in (1, -1):
+    rows, new_rows = legs[side], []
+    for i in range(LEG_ROWS + 1):
+        new_rows.append(rows[i])
+        if i < LEG_ROWS and leg_split[i]:
+            new_rows.append([add(settle(column_mid([row[j] for row in rows], i),
+                                        0.5 * (target[rows[i][j]] + target[rows[i + 1][j]]), side))
+                             for j in range(n_leg)])
+    legs[side] = new_rows
+refined["leg"] = sum(leg_split)
+LEG_ROWS = len(legs[1]) - 1
+for i in range(LEG_ROWS + 1):
+    for vl, vr in zip(legs[1][i], legs[-1][i]):
+        MIR[vl], MIR[vr] = vr, vl
+left, left_tags = shell_faces()
+shell = left + mirrored(left)
+
+# Fold heights on the left half (by construction: pelvis columns 0..NH and the left leg), copied to the mirrors.
+shell_vs = sorted({i for f in shell for i in f})
+fold_n = {i: Vector() for i in shell_vs}
+for f in shell:
+    fn = ml.newell(verts, f)
+    for i in f:
+        fold_n[i] += fn
+left_vs = sorted({pelvis[r][c] for r in range(R) for c in range(NH + 1)} | {v for row in legs[1] for v in row})
+band_vs = {pelvis[r][c] for r in range(WSEAM + 1) for c in range(C2)}
+heights, _, _ = fl.relief([verts[v] for v in left_vs], all_curves, FOLD["spacing"], FOLD["depth"],
+                          lambda c: fl.smoothstep(FOLD["stop"], FOLD["full"], c), bias=FOLD["bias"])
+fold_h = {}
+for v, h in zip(left_vs, heights):
+    fold_h[v] = 0.0 if v in band_vs else h * fl.smoothstep(0.0, FOLD["margin"], fold_room(verts[v]))
+for v in shell_vs:
+    if v not in fold_h:
+        fold_h[v] = fold_h[MIR[v]]
+centre_vs = {pelvis[r][c] for r in range(R) for c in (0, NH)} | set(S)
+for v in shell_vs:
+    p = verts[v] + fold_n[v].normalized() * fold_h[v]
+    if v in centre_vs:
+        p.x = 0.0
+    verts[v] = p
+fn = [ml.newell(verts, f).normalized() for f in shell]
+vn = {i: Vector() for i in shell_vs}
+for f, n in zip(shell, fn):
+    for i in f:
+        vn[i] += n
+fold_folded = [k for k, f in enumerate(shell) if fn[k].dot(sum((vn[i] for i in f), Vector()).normalized()) < 0.3]
+assert not fold_folded, f"{len(fold_folded)} shell faces fold over after the fold relief"
+nv_shell = len(verts)
+fold_info = dict(mesh_folds=MESH_FOLDS, curves=len(curves), lengths_mm=[round(sum((b[0] - a[0]).length for a, b in zip(cv, cv[1:])) * 1000)
+                                                 for cv in curves],
+                 h_mm=(round(min(fold_h.values()) * 1000, 2), round(max(fold_h.values()) * 1000, 2)), **refined)
+
 # =============================================================================== turned edges
 # Outward normals of the shorts' own surface: the turn-ins are offset along these, not the body's (at the
 # inner hem the nearest skin is often the underside of the crotch) [v1].
@@ -701,17 +868,22 @@ for side in (1, -1):
     rings = [[] for _ in range(2 + len(FRILL_ROWS))]
     bottoms = []
     for k, (phi, zh, top, edge) in enumerate(fc):
-        w = 0.5 * (1 + math.sin(math.tau * waves * cum[k] / cum[-1]))
+        u = cum[k] / cum[-1]
+        w = math.sin(math.tau * waves * u)
+        vary = 1 + FRILL_FLUTE_VARY * (0.7 * math.sin(math.tau * 3 * u + 0.6) + 0.3 * math.sin(math.tau * 7 * u + 2.0))
         soft = 1 - 0.6 * max(0.0, -math.sin(phi)) ** 2
         d = ldir(phi, side)
         ae = leg_axis(edge.z, side)
-        n0 = max(frill_min(phi), Vector((edge.x - ae.x, edge.y - ae.y, 0.0)).length - skin(ae, d, 0.3)[1])
-        pts = [top, edge + d * (FRILL_RUFFLE[0] * w * soft)]
+        fmin = frill_min(phi)
+        n0 = max(fmin, Vector((edge.x - ae.x, edge.y - ae.y, 0.0)).length - skin(ae, d, 0.3)[1])
+        pts = [top, at_least(edge + d * (FRILL_FLUTE[0] * w * soft * vary), fmin)]
         length = frill_len(phi)
-        for f, amp in zip(FRILL_ROWS, FRILL_RUFFLE[1:]):
+        for f, amp in zip(FRILL_ROWS, FRILL_FLUTE[1:]):
             z = edge.z - (length - FRILL_PAST) * f
             hit, _ = skin(leg_axis(z, side), d, 0.3)
-            pts.append(hit + d * (n0 + FRILL_FLARE * soft * f ** 1.5 + amp * w * soft))
+            a = amp * soft * vary
+            # troughs rest no nearer the skin than fmin: where the flare leaves less room the row stands off
+            pts.append(hit + d * (max(n0 + FRILL_FLARE * soft * f ** 1.5, fmin + a) + a * w))
         for ring, pt in zip(rings, pts):
             if side * pt.x < FRILL_CLAMP:
                 pt.x = side * FRILL_CLAMP
@@ -770,7 +942,7 @@ pairs.update(pairs2)
 pairs = {k: v for k, v in pairs.items() if "DOR_Shorts" in k or "DOR_ShortsLace" in k}
 sV, sF = meshes["DOR_Shorts"]
 lV, lF = meshes["DOR_ShortsLace"]
-shell_offs = ml.skin_offsets([verts[i] for i in range(len(verts)) if i < nv], bvh)
+shell_offs = ml.skin_offsets([verts[i] for i in range(nv_shell)], bvh)
 lace_offs = ml.skin_offsets(lV, bvh)
 s_tree = BVHTree.FromPolygons(sV, sF, all_triangles=True)
 l_tree = BVHTree.FromPolygons(lV, lF, all_triangles=True)
@@ -805,6 +977,7 @@ print("OUT v1 archived:", archived or "none (already)")
 print(f"OUT tris shorts {t1} (placket {2 * len(pf)}) frill {t2}; verts shorts {len(shorts.verts)} frill {len(lace.verts)}")
 print(f"OUT shell skin offset mm min {shell_offs.min():.2f} p5 {np.percentile(shell_offs, 5):.1f} median "
       f"{np.median(shell_offs):.1f} p95 {np.percentile(shell_offs, 95):.1f} max {shell_offs.max():.1f}")
+print(f"OUT folds: {fold_info}")
 print(f"OUT seam points {len(S)}, crotch low z {min(p.z for p in seam):.3f}; leg columns {n_leg}; body pokes per "
       f"round {poke_rounds}; folded faces per untangle round {fold_rounds}; placket lift {placket_lift} mm")
 print(f"OUT frill: {waves} gathers per leg, columns {lace_info[1]['cols']}, bottom z L {lace_info[1]['bottom']} "

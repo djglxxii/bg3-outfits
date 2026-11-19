@@ -329,6 +329,9 @@ elif PANELS == "shorts":
         ("outer hem from below", (1, 0.3, -0.45), (0.15, 0.02, 0.95), 0.18, (416, 416), "MATERIAL"),
         ("inner hem from below", (-0.35, -0.45, -0.82), (0.05, -0.04, 0.925), 0.16, (416, 416), "MATERIAL"),
         ("garter tab", (0.35, 1, 0.15), (0.085, 0.08, 0.78), 0.14, (416, 416), "MATERIAL"),
+        # v3 (2026-11-19): the fold relief at the front hip crease and under the seat.
+        ("hip crease", (0.45, 1, 0.25), (0.07, 0.07, 1.0), 0.2, (416, 416), "MATERIAL"),
+        ("under the seat", (0.45, -1, 0.1), (0.07, -0.08, 0.97), 0.2, (416, 416), "MATERIAL"),
     ]
 elif PANELS == "corset":
     # The A-pose arm hangs beside the torso: the side views clip it away 0.16 m from the midline.
@@ -392,6 +395,20 @@ elif PANELS == "outfit":
         ("belt and buckle", (0.25, 1, 0.12), (0, 0.13, 1.20), 0.10, (480, 480), "MATERIAL"),
         ("vest back", (0.15, -1, 0.08), (0, -0.06, 1.36), 0.30, (480, 480), "MATERIAL"),
         ("shoulder bow", (0.45, 0.55, 0.7), (0.115, -0.035, 1.545), 0.13, (480, 480), "MATERIAL"),
+    ]
+elif PANELS == "folds":
+    # v3 fold pass (2026-11-19): where the textures' fold creases are (texture_dorothy_outfit.py TEX_FOLDS).
+    VIEWS = [
+        ("front", (0, 1, 0), (0, 0, 0.86), 1.84, (500, 1000), "MATERIAL"),
+        ("back", (0, -1, 0), (0, 0, 0.86), 1.84, (500, 1000), "MATERIAL"),
+        ("hip crease", (0.45, 1, 0.25), (0.07, 0.07, 1.0), 0.2, (480, 480), "MATERIAL"),
+        ("crotch", (0.0, 1, -0.15), (0.0, 0.08, 0.97), 0.16, (480, 480), "MATERIAL"),
+        ("under the seat", (0.45, -1, 0.1), (0.07, -0.08, 0.97), 0.2, (480, 480), "MATERIAL"),
+        ("waistband", (0.25, 1, 0.1), (0.04, 0.1, 1.17), 0.18, (480, 480), "MATERIAL"),
+        ("back of the knee", (0.25, -1, 0.05), (0.1, -0.03, 0.56), 0.24, (480, 480), "MATERIAL"),
+        ("front of the knee", (0.25, 1, 0.05), (0.1, 0.03, 0.52), 0.24, (480, 480), "MATERIAL"),
+        ("vest armhole back", (0.55, -1, 0.1), (0.1, -0.06, 1.40), 0.22, (480, 480), "MATERIAL"),
+        ("vest armhole front", (0.55, 1, 0.1), (0.1, 0.06, 1.40), 0.22, (480, 480), "MATERIAL"),
     ]
 elif PANELS == "boots":
     VIEWS = [

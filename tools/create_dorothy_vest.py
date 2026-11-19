@@ -33,6 +33,10 @@ down the arm, with rays round it; the surface under each ray is the outermost of
 taut (its slope limited) so ribbons bridge the step at the vest's armhole edge. The parts are those of the
 thigh bows (create_dorothy_stocking_bows.py): a knot, two loops, two tails.
 
+Folds (v3, 2026-11-19; references/folds.md): drag folds round the armholes, where the body field compresses
+as the arms move, most at the back (VFOLD: 30 mm apart, 3 mm deep, valleys held off the skin and the layers
+under). The fronts hang flat, as in the photo. Finer creases are in the normal map (TEX_FOLDS).
+
 Objects (DOR_Garment): DOR_Vest (Cloth_Primary; DOR_Region back 1, front 2, back hem band 3, binding 4,
 facings 5, tab 6), DOR_Studs (Metal_Primary), DOR_VestBows (Cloth_Secondary; knot 2, loops 3, tails 4, as
 the thigh bows). The v1 pieces are moved to DOR_Garment_v1.
@@ -54,6 +58,7 @@ from mathutils.kdtree import KDTree
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / ".claude/skills/bg3-outfit-blender/scripts"))
+import foldlib as fl  # noqa: E402
 import meshlib as ml  # noqa: E402
 
 ARGS = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
@@ -77,6 +82,13 @@ UNDER_NEAR, UNDER_NEAR_EDGE = 2.5 * MM, 4.0 * MM
 EDGE_ZONE = 12 * MM      # vertices this close to an edge carry the bead and facing under them
 POKE_BODY = 3.0 * MM
 ITERS, LAM = 1000, 0.5   # 2x v1's density per axis needs about 3x its 300 steps (the corset's lesson)
+# Folds (below) [all mine, 2026-11-19]: drag folds round the armholes. Compression seeds a fold at 0.008 and
+# ends it under 0.003, full depth at 0.014 (the vest's own range: p95 0.013, p99 0.019; the shorts' p99 is 0.20).
+# 30 mm apart, as broad as the vest's 6-10 mm quads can carry (finer ones go in the normal map), 3 mm deep, at
+# 25-90 mm long (the compressed zone is short). Valleys sink 0.3 of the depth but stay 3 mm off the skin and 1.5 mm
+# off the corset and lace; nothing within 6 mm of a bound edge.
+VFOLD = dict(spacing=30 * MM, depth=3.0 * MM, seed=0.008, stop=0.003, full=0.014, min_len=25 * MM, max_len=90 * MM,
+             bias=0.3, edge=6 * MM, skin_room=3.0 * MM, under_room=1.5 * MM)
 BAND_ROWS = 4            # back hem band: back-panel rows 0..3, z 1.246..1.275 [turnaround back view, 27 mm]
 UNDER = ("DOR_Corset", "DOR_CorsetLace", "DOR_Shorts", "DOR_Belt", "DOR_BeltLoops", "DOR_Buckle")
 
@@ -608,6 +620,65 @@ for _ in range(8):
         verts[k] = Vector(O[k] + U[k] * RAD[k])
 shell_n = nv
 
+# =============================================================================== folds
+# The user (2026-11-19): "fabric creases around joints". The vest barely compresses in foldlib's pose set: only
+# round the armholes (x 0.11-0.15, z 1.38-1.54) as the arms move, most at the back, where the folds fan from
+# the armhole toward the shoulder blades. Fold curves along the body field's ridges on the left half, mirrored,
+# at thresholds for the vest's own range. The fronts get no drape folds: in the photo they hang flat, and the
+# field has nothing there. Valleys keep the vest's clearances; the folds fade out at the bound edges, which
+# carry a bead and a facing.
+field = fl.body_field(body, rig)
+left_k = sorted({k for key, k in index.items() if key[0] == 1})
+edge_kd = KDTree(len(edge_verts))
+for i, k in enumerate(edge_verts):
+    edge_kd.insert(verts[k], i)
+edge_kd.balance()
+edge_dist = lambda p: edge_kd.find(p)[2]
+arm_curves = fl.trace(BVHTree.FromPolygons(verts, left), lambda p, n: field.sample(p, n, side=1),
+                      [verts[k] for k in left_k if verts[k].x > 2 * MM], VFOLD["spacing"], VFOLD["seed"],
+                      VFOLD["stop"], allowed=lambda p: p.x >= 0 and edge_dist(p) >= VFOLD["edge"],
+                      min_len=VFOLD["min_len"], max_len=VFOLD["max_len"])
+fold_h = np.zeros(nv)
+if arm_curves:
+    hh, _, _ = fl.relief([verts[k] for k in left_k], arm_curves + fl.mirror_curves(arm_curves), VFOLD["spacing"],
+                         VFOLD["depth"], lambda c: fl.smoothstep(VFOLD["stop"], VFOLD["full"], c), bias=VFOLD["bias"])
+    fold_h[left_k] = hh
+fold_n = [Vector() for _ in range(nv)]
+for f in shell:
+    fn = ml.newell(verts, f)
+    for k in f:
+        fold_n[k] += fn
+clamped = 0
+for k in left_k:
+    p = verts[k]
+    h = fold_h[k] * fl.smoothstep(0.0, VFOLD["edge"], edge_dist(p))
+    if h < 0:
+        loc, nrm, _, _ = bvh.find_nearest(p)
+        room = min((p - loc).dot(nrm) - VFOLD["skin_room"], utree.find_nearest(p)[3] - VFOLD["under_room"])
+        if -h > max(0.0, room):
+            h = -max(0.0, room)
+            clamped += 1
+    fold_h[k] = h
+left_set = set(left_k)
+for k in range(nv):
+    if k not in left_set:
+        fold_h[k] = fold_h[MIR[k]]
+for k in range(nv):
+    p = verts[k] + fold_n[k].normalized() * fold_h[k]
+    if abs(verts[k].x) < 1e-9:
+        p.x = 0.0
+    verts[k] = p
+fn_ = [ml.newell(verts, f).normalized() for f in shell]
+vn_ = [Vector() for _ in range(nv)]
+for f, n in zip(shell, fn_):
+    for k in f:
+        vn_[k] += n
+fold_folded = [i for i, f in enumerate(shell) if fn_[i].dot(sum((vn_[k] for k in f), Vector()).normalized()) < 0.3]
+assert not fold_folded, f"{len(fold_folded)} vest faces fold over after the fold relief"
+curve_len = lambda cs: [round(sum((b[0] - a[0]).length for a, b in zip(cv, cv[1:])) * 1000) for cv in cs]
+vfold_info = dict(curves=curve_len(arm_curves), clamped=clamped,
+                  h_mm=(round(float(fold_h.min()) * 1000, 2), round(float(fold_h.max()) * 1000, 2)))
+
 # =============================================================================== bound edges
 vnorm = [Vector() for _ in verts]
 for f in shell:
@@ -1072,6 +1143,7 @@ for name in ("tail+1", "tail-1"):
 bowpts = lb["knot"] + lb["loop+1"] + lb["loop-1"]
 print("OUT bow L extent mm: x %.0f y %.0f z %.0f" % tuple((max(getattr(v, a) for v in bowpts) -
                                                           min(getattr(v, a) for v in bowpts)) / MM for a in "xyz"))
+print(f"OUT folds: {vfold_info}")
 print(f"OUT self crossings {own}; pairs {pairs or 'none'}")
 if "--where" in ARGS:                 # where the self crossings are: region tags, polygons and positions
     for name in NEW:

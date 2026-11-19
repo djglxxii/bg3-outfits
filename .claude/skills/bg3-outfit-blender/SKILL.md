@@ -58,7 +58,8 @@ The Dorothy scripts are the worked examples. The garment-independent steps are l
 | 3 Model | `meshlib.py`: body sections, Coons patches, parts and mirroring, straps, hardware, cords, crossing and clearance checks | `modelling.md` |
 | 4 Skin | `skinlib.py`: copying from a skinned surface, binding, the fit to a bending surface, smoothing, pose crossings | `skinning.md` |
 | 5 UV | `uvlib.py`: seam paths, island density, unflip, mirrored UVs, the gate report, the UV-safe export split | `uv-layout.md` |
-| 6 Texture | `texlib.py`: texel bake, seam distance fields, AO, scans at real size, stitches, height to normal, dye solve, map encoding | `texturing.md` |
+| 6 Texture | `texlib.py`: texel bake, seam distance fields, AO, scans at real size, stitches, wrinkles and drag-fold fans, 3D smoothing, height-step check, height to normal, dye solve, map encoding | `texturing.md` |
+| 3 and 6 Folds | `foldlib.py`: the body's compression field over a pose set, evenly spaced fold curves, fold relief, fold heights (soft or creased) from the two nearest curves | `folds.md` |
 
 Conventions, which later stages rely on:
 - Run with `tools\bin\blender.cmd --background reference\game\workbench\<outfit>.blend --python-exit-code 1 --python <script> -- [args]`. Always pass `--`; scripts read their arguments after it.
@@ -93,6 +94,7 @@ Settle these in the plan too (`references/mod-patterns.md` §1):
 - **Other bodies.** The builder maps only fitted bodies, and the fallback for the others is unverified, so tell the user which races will need a check. For several bodies, plan one topology refitted per body, so one texture set serves all.
 - **Map size and UV sharing.** One item has one atlas: 2048 or 4096 (Dorothy's boots use 4096). Decide whether mirrored halves share UVs (vanilla footwear does) and which parts need unique texels (`references/uv-layout.md`).
 - **Triangle budget.** No self-imposed limit. Match the reference, and cap at the largest comparable item in `docs/third-party-mod-study.md`. Examples: Phantom's camp-body item, 68,968 for its body, belt and panties; Phantom's boots, 61,544; the qmdrss dress, about 43,600 for all its HUM_F pieces. Name the example that sets the cap and give its measured count. The builder exports one mesh: past 65,535 vertices it needs 32-bit indices, which this pipeline hasn't tested. Dorothy's boots have 0.79 exported vertices per triangle.
+- **The details** (`references/garment-details.md`). Go through the checklist and give each detail a place: mesh, NM or BM. It covers faint wrinkles over the whole garment, soft folds where the body bends, weave, seams and stitch rows, turned edges, gathers, pulls at clips and ties, hardware, and layer clearances. When the user names a mod they like, measure it first: extract it, render it beside yours, and run `scripts/nm_bands.py`. Don't reason out a look the user can point to.
 - **Hanging parts.** Skirts, long ribbon tails and loose panels have no cloth physics here. Check a skirt's hem circumference against the walking and running stride. Keep free-hanging tails short, or lay them on a surface and weight them to what they rest on (`references/skinning.md`).
 - **Finished items that read this one.** A generator that reads another piece's live mesh ties the two together. Dorothy's boots read the stocking. Freeze such inputs to a data file before rebuilding the piece they come from (`references/modelling.md`, pitfalls).
 - **From a reference image:** the feature inventory, with counts of repeated parts (studs, buttons, bows, loops), and the proportions (`references/reference-matching.md` §1–3).
@@ -108,6 +110,7 @@ Gate: the user confirms the plan.
 - edges of about 1 cm at joints
 - fit to body landmarks, not to the reference image's scale. The image gives proportions, the body gives size
 - when the user wants a reference image replicated, follow `references/reference-matching.md`: inventory every feature, measure ratios, solve the photo's camera and compare renders from it with the image before showing the user
+- crease where the body bunches the cloth: the hip crease, under the seat, behind the knee, round the armholes. A smooth shell reads as plastic (the Dorothy user: "far too smooth"). Take the folds' places from the body's compression field, and their look from a reference mod (`references/folds.md`). On close-fitting cloth, keep the folds out of the mesh. Dorothy's modelled 30 mm folds read as contour lines in game, and the user's model mod (Dolphin Shorts) is a plain shell with every crease in the NM. Model only what changes the outline: gathers, flounces, drape and pulled edges.
 - spend triangles on the silhouette, folds that change the outline and hard trim, within the plan's budget. Bake fine wrinkles, seams and weave into the NM. The studied Char mods use 3,000–9,000 triangles per piece. Dorothy's photo-matched boots use 40,801, and its clothes 54,388 over 15 pieces (300–10,720 each).
 
 Gate: zero crossings within and between pieces (`meshlib.crossings`, on the exporter's triangles), clearances and offsets in range, `check_garment.py` clean apart from explained warnings, and the user has approved the review sheet.
@@ -118,7 +121,7 @@ Gate: zero crossings within and between pieces (`meshlib.crossings`, on the expo
 - limit each vertex to 4 influences and normalize
 - parent the garment to the armature, with one Armature modifier
 
-Gate: the check script's pose tests (walk, stride, sit, arms raised and forward, pelvis tilt, twist and contrapposto) show no new clipping compared with rest. `skinlib.pose_crossings` over those poses, plus `foot_poses` or `body_poses`, shows no new crossings with the visible body or between pieces, apart from named residue in the vanilla body. Show the user the worst pose.
+Gate: the check script's pose tests (walk, stride, sit, arms raised and forward, pelvis tilt, twist and contrapposto) show no new clipping compared with rest. `skinlib.pose_crossings` over those poses, plus `foot_poses` or `body_poses`, shows no new crossings with the visible body or between pieces, apart from named residue in the vanilla body. Show the user the worst pose. When re-skinning a changed mesh (a fold pass), compare each pose with the last build, and name the poses that got worse (`references/folds.md` §4).
 
 **5. UV.** Method: `references/uv-layout.md`. Facts: `docs/outfit-art-workflow.md` §3:
 - every face has UV area
@@ -137,6 +140,13 @@ Gate: `uvlib.uv_report` shows zero overlap, zero-area faces and flips on both mi
 
 Put `shader`, `normal_encoding`, `colors` and `mask_slots` in `art/material.json`, plus `vertex_color_mask: true` when the mesh carries COLOR_0 hide codes (G = 20 under a boot line). Use `CHAR_BASE_AlphaTest_2S` for fur, fringe and lace, with real holes cut in BM alpha (Dorothy's eyelets, scallops and stocking net), and fill the colour under clear alpha. Preview with the Standard view transform (AgX washes colours out) through a material that flips green and cuts at the alpha. Take colour targets from the reference (`photo_match.py sample`), and say they are yours until the user confirms them. Gate:
 - the texture report is clean: finite values, no undyed texel, no dye default clipped, normal tilt in range per material;
+- the NM carries cloth, not contour lines (`references/folds.md` §5, `references/garment-details.md`):
+  - a few broad, soft folds where the body bends, plus faint wrinkles over the whole garment
+  - measured with `scripts/nm_bands.py` near a reference. The Dolphin Shorts front: fold tilt 8.3° mean and 15.9° at p90, heights −2.4 to +2.1 mm, 48 mm apart; back about ±0.7 mm.
+  - Dorothy 1.0.0.6's 12 mm creases with sharp valleys reached a vanilla-like 14.5° inside their band, and still looked odd in game: evenly spaced, and banked in one zone.
+  - no steps in the height field: `texlib.height_steps` finds 0, or a stray texel, in the fold regions (the report's `height_steps_fold_regions`). Dorothy v4's first fold passes drew thin Y-shaped lines that every other number missed.
+  - a neutral-grey render beside the reference, from the same cameras.
+  - Dorothy 1.0.0.7's shorts passed these against the Dolphin Shorts, and in game the user found them far more natural than 1.0.0.6's.
 - review renders at front, back and three-quarter views, plus close-ups, are saved under `projects/<slug>/review/`;
 - for a reference image, a comparison sheet (`scripts/compare_sheet.py`) puts each reference crop beside the render of the same part;
 - the user approves.
@@ -220,8 +230,11 @@ It uses a different, Collada-based pipeline, so treat it as leads to verify, not
 ## References
 
 - `references/modelling.md`, `skinning.md`, `uv-layout.md`, `texturing.md`: the stage guides for stages 3–6 (method, library calls, gates, what to show). Read the one for the stage you are on.
+- `references/garment-details.md`: the checklist of small details that make clothing read as cloth, with starting numbers and sources. Use it at stage 1 and again at stage 6.
+- `references/folds.md`: creases where the body bunches the cloth, across stages 3–6. It opens with the recipe that worked in game on Dorothy 1.0.0.7: a plain shell, then NM folds measured against a model mod the user chose. It then covers the body's compression field, fold curves, mesh relief, gathers and pulled edges, re-skinning, the three NM layers (compression folds, drag fans, wrinkles), tuning, the height-step check and pull lines. Read it when a garment looks too smooth or the plan asks for folds.
 - `references/blender-recipes.md`: tested bpy snippets for weight transfer, weight smoothing, rigid parts, posing, the export scene and GLB export, and preview.
 - `references/failure-modes.md`: symptom → cause → fix, for in-game, Divine, builder and Blender problems. Read it as soon as something goes wrong.
 - `references/mod-patterns.md`: what well-made Toolkit mods do, split into what works in today's pipeline and what needs builder work.
-- `references/reference-matching.md`: replicating an outfit from a reference image or photo. Covers the feature inventory, same-depth ratios, scaling to the body, a camera solved from landmarks, renders from that camera over the photo, and iterating on the residuals. Its scripts are `scripts/photo_match.py` (also `sample` for colour targets), `scripts/render_from_camera.py`, `scripts/landmarks_from_empties.py` and `scripts/compare_sheet.py`.
+- `references/reference-matching.md`: replicating an outfit from a reference image or photo. Covers the feature inventory, same-depth ratios, scaling to the body, a camera solved from landmarks, renders from that camera over the photo, and iterating on the residuals. §8 studies a model mod for the cloth's surface (folds, wrinkles, weave). Its scripts are `scripts/photo_match.py` (also `sample` for colour targets), `scripts/render_from_camera.py`, `scripts/landmarks_from_empties.py` and `scripts/compare_sheet.py`.
 - `scripts/inspect_build.py` (system Python): reads back GLBs (counts, index size, content comparison), built DDS headers, and the deployed pak and mod-list entry. Read-only.
+- `scripts/nm_bands.py` (system Python): measures a normal map's folds and weave separately, per panel (a rectangle or a mask). It reports fold tilt, heights, fold wavelength and weave tilt. Use it to compare a garment with a reference mod's NM. Read-only.

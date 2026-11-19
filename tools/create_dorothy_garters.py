@@ -11,6 +11,8 @@ face order (uvlib.mirror_uvs):
                        edge, then folded over the clip's top bar (Cloth_Secondary)
   DOR_GarterHardware   the clip plate on the welt with its button, and a slider on the strap (Metal_Primary)
 Region tags (DOR_Region): strap 1; plate 2, button 3, slider 4.
+Since the v3 fold pass (2026-11-19) the clip rides the welt's pulled-up peak: welt_lift() measures it on the
+stocking, so run create_dorothy_stockings.py first.
 
   blender.cmd --background reference/game/workbench/dorothy.blend --python-exit-code 1
       --python tools/create_dorothy_garters.py -- [--save]
@@ -59,6 +61,10 @@ BV, BF = ml.world_mesh(body, triangles=True)
 b_tree = BVHTree.FromPolygons(BV, BF, all_triangles=True)
 SV, SF = ml.world_mesh(stock)
 s_tree, _ = ml.tree_any(SV, SF)
+
+# Since 2026-11-19 the clip pulls the welt's top up into a peak (create_dorothy_stockings.py CLIP_PEAK): the
+# plate, button, fold and the strap's rise over the edge move up with it, by the stocking's own top at PHI.
+Z_WELT_TOP = 0.778          # the stocking's top ring away from the clip
 
 
 def archive_v1(name):
@@ -113,6 +119,28 @@ def direction(phi, side):
     return BK * math.cos(phi) + X * (side * math.sin(phi))
 
 
+def welt_lift():
+    """How far the stocking's top edge rises at the clip: its highest vertex within 3 deg of PHI (left leg)."""
+    a = axis_at(0.78, 1)
+    best = Z_WELT_TOP
+    for v in SV:
+        if v.x <= 0 or v.z < 0.75:
+            continue
+        ang = math.atan2(v.x - a.x, -(v.y - a.y))
+        if abs(math.remainder(ang - PHI, math.tau)) < math.radians(3):
+            best = max(best, v.z)
+    return best - Z_WELT_TOP
+
+
+LIFT = welt_lift()
+Z_RISE = (Z_RISE[0] + LIFT, Z_RISE[1] + LIFT)
+Z_EDGE += LIFT
+PLATE["top"] += LIFT
+PLATE["bottom"] += LIFT
+FOLD += LIFT
+BUTTON["z"] += LIFT
+
+
 def section(z, side, width, n_across, mode):
     """(point, normal) across the strap at height z, inner edge to outer edge. mode 'skin' lies STRAP_N off
     the body; 'stocking' on the stocking; between Z_RISE the strap blends from one to the other."""
@@ -165,8 +193,8 @@ def build(side):
                            handed=side)
     hw.add(bv, bf, [REGION_BUTTON] * len(bf))
     # Strap: from under the shorts down over the welt's top edge, folded over the plate's top.
-    zs = [Z_STRAP_TOP - (Z_STRAP_TOP - 0.81) * i / 14 for i in range(15)]
-    zs += [0.800, 0.794, 0.789, 0.785, 0.7815, 0.779, 0.7765, 0.774, 0.7715, FOLD]
+    zs = [Z_STRAP_TOP - (Z_STRAP_TOP - 0.81 - LIFT) * i / 14 for i in range(15)]
+    zs += [z + LIFT for z in (0.800, 0.794, 0.789, 0.785, 0.7815, 0.779, 0.7765, 0.774, 0.7715)] + [FOLD]
     secs = []
     for z in zs:
         mode = "skin" if z > Z_RISE[0] else ("rise" if z > PLATE["top"] else "stocking")
@@ -223,7 +251,7 @@ _, v1_pairs = ml.crossings({**{n: meshes[n] for n in ("DOR_Garters", "DOR_Garter
                            against=list(v1))
 offs = ml.skin_offsets([v for v in meshes["DOR_Garters"][0] if v.z > Z_RISE[0]], b_tree)
 print("OUT v1 archived" if archived else "OUT v1 already archived")
-print(f"OUT tris strap {t1} hardware {t2}; lifts L {info_l} R {info_r}")
+print(f"OUT tris strap {t1} hardware {t2}; lifts L {info_l} R {info_r}; clip raised {LIFT / MM:.1f} mm with the welt")
 print(f"OUT self crossings {own}; pairs {pairs or 'none'}")
 print(f"OUT strap on skin, offset mm min {offs.min():.2f} max {offs.max():.2f}")
 print(f"OUT against the v1 shorts and frill (rebuilt at 3b): {v1_pairs or 'none'}")

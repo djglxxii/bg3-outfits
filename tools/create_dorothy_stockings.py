@@ -18,6 +18,11 @@ clearance.
 Left first: the left leg's faces, then the right leg's, built in its own side-local frame (x mirrored) and
 fitted to its own side of the body, face for face with reversed winding (uvlib.mirror_uvs).
 
+Folds (v3, 2026-11-19; references/folds.md): the garter clip pulls the welt's top edge up 10 mm into a peak
+that falls off either side (CLIP_PEAK, CLIP_FALL), and the thigh ribbon cinches the stocking 1 mm (PINCH).
+The knee's creases, the pull lines under the clip and the hole stretch in the welt's net are in the normal
+map (texture_dorothy_outfit.py TEX_FOLDS, PULL). create_dorothy_garters.py follows the measured peak.
+
 The v1 stocking, when present, is moved to the hidden collection DOR_Garment_v1 as v1_DOR_Stockings.
 
   blender.cmd --background reference/game/workbench/dorothy.blend --python-exit-code 1
@@ -57,6 +62,19 @@ STEPS = ((0.67, 0.011), (0.44, 0.009), (0.21, 0.013), (0.0, 0.015))   # row step
 WELT_STEP = 0.0075
 REGION_KNIT, REGION_WELT, REGION_CUFF = 1, 2, 3
 X = Vector((1.0, 0.0, 0.0))
+# Folds (2026-11-19, the user: "fabric creases around joints"; the photo): the garter clip pulls the welt's
+# top up into a peak, which scoops down either side, and the thigh ribbon cinches the stocking. The knee and
+# the boot collar's bunching go in the normal map (stage 6).
+CLIP_PHI = math.radians(170)   # create_dorothy_garters.py PHI (0 back, 90 outer, 180 front)
+CLIP_PEAK = 10 * MM            # the top edge at the clip rises this much [photo: the edge ~13 px (about 10 mm)
+                               # higher at the clip than at the thigh's sides]
+CLIP_FLAT = 6 * MM             # under the clip's plate (15 mm wide) the edge is level
+CLIP_FALL = 28 * MM            # then falls off as exp(-arc / CLIP_FALL): 4.4 mm up 30 mm away [mine]
+CLIP_COLS = (1.5, 15 * MM)     # welt columns crowd toward the clip: density bump (height, sigma); 5.6 mm
+                               # apart there, 14 mm elsewhere, one column on the clip [mine]
+PINCH = 1.0 * MM               # the ribbon (create_dorothy_stocking_bows.py Z_BAND 0.721, 13 mm) cinches the
+PINCH_HALF = 11 * MM           # stocking: in by PINCH at its centre, cos^2 to nothing PINCH_HALF away [mine]
+Z_BAND = 0.721
 
 body = bpy.data.objects["HUM_F_NKD_Body_A_Mesh"]
 rig = bpy.data.objects["Armature"]
@@ -118,8 +136,24 @@ def cast(S, Bk, Xs, maxd, slab):
     return pts
 
 
-def fit(S, side, slab):
-    """A ring at S.z: convex hull of the section, recentred, columns evenly spaced along the outline."""
+def column_arcs(cum_total, s_clip, bump):
+    """Arc positions of the COLS columns along an outline cum_total long: one on the clip (s_clip), column 0
+    near the back, spacing even, or crowding toward the clip by the density 1 + h exp(-((s - s_clip)/sigma)^2/2)
+    when bump=(h, sigma)."""
+    s = np.linspace(0.0, cum_total, 4001)
+    h, sig = bump if bump else (0.0, 1.0)
+    d = (s - s_clip + cum_total / 2) % cum_total - cum_total / 2
+    rho = 1 + h * np.exp(-0.5 * (d / sig) ** 2)
+    U = np.concatenate([[0.0], np.cumsum(0.5 * (rho[1:] + rho[:-1]) * np.diff(s))])
+    jc = round(COLS * s_clip / cum_total) % COLS
+    uc = float(np.interp(s_clip, s, U))
+    u = (uc + (np.arange(COLS) - jc) * U[-1] / COLS) % U[-1]
+    return np.interp(u, U, s)
+
+
+def fit(S, side, slab, bump=None):
+    """A ring at S.z: convex hull of the section, recentred, columns evenly spaced along the outline (one on
+    the garter clip's angle; crowding toward it by `bump`, see column_arcs)."""
     Bk, Xs = Vector((0, -1, 0)), X * side
     for _ in range(3):
         hull = ml.hull2d(cast(S, Bk, Xs, 0.20, slab))
@@ -132,7 +166,8 @@ def fit(S, side, slab):
     cum = [0.0]
     for p, q in zip(pts, pts[1:] + pts[:1]):
         cum.append(cum[-1] + math.dist(p, q))
-    phi = [float(np.interp(cum[-1] * j / COLS, cum, dense + [math.tau])) for j in range(COLS)]
+    s_clip = float(np.interp(CLIP_PHI, dense + [math.tau], cum))
+    phi = [float(np.interp(a, cum, dense + [math.tau])) for a in column_arcs(cum[-1], s_clip, bump)]
     r = [ml.ray_poly((0.0, 0.0), (math.cos(a), math.sin(a)), hull) for a in phi]
     return {"S": S, "Bk": Bk, "Xs": Xs, "phi": phi, "r": r}
 
@@ -189,7 +224,7 @@ def build_leg(side, part):
     for i, (z, region, extra) in enumerate(lv):
         above = (zs[i - 1] - z) / 2 if i > 0 else 0.0
         below = (z - zs[i + 1]) / 2 if i + 1 < len(zs) else 0.0
-        ring = fit(leg_centre(z, sfx), side, (-below, 0.0, above))
+        ring = fit(leg_centre(z, sfx), side, (-below, 0.0, above), CLIP_COLS if region == REGION_WELT else None)
         ring["S"].z = z
         ring.update(region=region, extra=extra)
         rings.append(ring)
@@ -327,6 +362,42 @@ def hold_inside_v1():
     return worst / MM
 
 
+def welt_pull():
+    """The clip's pull and the ribbon's cinch, after the fitting passes (Taubin would soften the peak). Welt
+    rows rise by the top edge's lift at their column, fading linearly to nothing at the ribbon (Z_WELT); rows
+    round the ribbon move in toward the leg's axis. Returns the top edge's lift at the clip, mm."""
+    peak = 0.0
+    for leg in legs:
+        for row, ring in zip(leg["rows"], leg["rings"]):
+            z0 = ring["S"].z
+            t = (Z_TOP - z0) / (Z_TOP - Z_WELT)
+            lift_row = 1 - t if 0.0 <= t <= 1.0 else 0.0
+            pinch = PINCH * math.cos(0.5 * math.pi * min(1.0, abs(z0 - Z_BAND) / PINCH_HALF)) ** 2
+            if not lift_row and not pinch:
+                continue
+            C = ring["S"]
+            ref = None
+            for vi, ph in zip(row, ring["phi"]):
+                v = verts[vi]
+                radial = Vector((v.x - C.x, v.y - C.y, 0.0))
+                if ref is None:
+                    hull_r = [r for r in ring["r"]]
+                    circ = sum(math.dist((math.cos(a) * ra, math.sin(a) * ra), (math.cos(b) * rb, math.sin(b) * rb))
+                               for a, ra, b, rb in zip(ring["phi"], hull_r, ring["phi"][1:] + ring["phi"][:1],
+                                                       hull_r[1:] + hull_r[:1]))
+                    ref = circ / math.tau
+                arc = abs(math.remainder(ph - CLIP_PHI, math.tau)) * ref
+                lift = CLIP_PEAK * math.exp(-max(0.0, arc - CLIP_FLAT) / CLIP_FALL)
+                v = v + Vector((0.0, 0.0, lift * lift_row))
+                if pinch and radial.length > 1e-6:
+                    v = v - radial.normalized() * pinch
+                verts[vi] = v
+                peak = max(peak, lift * lift_row)
+    return peak / MM
+
+
+welt_peak_mm = welt_pull()
+pushed += clearance_pass()
 held_mm = hold_inside_v1()
 
 
@@ -370,6 +441,9 @@ print(f"OUT self crossings {own[NAME]} body crossings {body_cross} pushed {pushe
       f"bridge lift mm {[round(l['lift'] * 1000, 1) for l in legs]} held inside v1 (max pull mm) {held_mm:.2f}")
 print("OUT offset mm p1 %.1f p5 %.1f median %.1f p95 %.1f max %.1f" % tuple(np.percentile(offs, [1, 5, 50, 95, 100])))
 print("OUT welt offset mm p5 %.1f median %.1f" % tuple(np.percentile(offs[welt], [5, 50])))
+top_z = [V[i].z for i in range(len(V)) if V[i].x > 0 and V[i].z > Z_TOP - 0.001]
+print(f"OUT welt top z min {min(top_z):.4f} max {max(top_z):.4f} (clip peak {welt_peak_mm:.1f} mm); ribbon pinch "
+      f"{PINCH / MM:.1f} mm")
 
 # The boots, against what stays visible of the new stocking (z < 0.35), as the boots' own report does.
 vis = [t for t in T if all(V[i].z < 0.35 for i in t)]

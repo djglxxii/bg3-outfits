@@ -1,0 +1,97 @@
+# Garment details: what makes clothing read as cloth
+
+A garment can pass every gate and still look wrong in game: pressed flat, plastic, or with creases that
+read as contour lines. This checklist holds the small details that made the difference on this repo's
+outfits, and on the third-party mods the user chose as models. Go through it at stage 1, so each detail
+gets a place in the plan (mesh, NM or BM). Go through it again at stage 6 before showing textures, then in
+game. Each entry gives a starting number and where it came from. A number marked "mine" is a starting
+point, not a fact; say so to the user.
+
+When the user names a mod they like, measure it before designing anything. Extract it under
+`reference/game/mods/`, render it beside your garment on the same body with neutral grey (same lights and
+cameras), and run `scripts/nm_bands.py` on both normal maps. Dorothy's v3 folds were designed by reasoning,
+and the user found them odd in game. Their v4 folds were measured from the user's model, Skirbie's
+Dolphin Shorts (`docs/third-party-mod-study.md`, "Soft cloth folds"), and read far more natural in game
+(1.0.0.7). The study steps are in `reference-matching.md` §8.
+
+## 1. The whole garment
+
+- [ ] **Faint wrinkles everywhere.** Real cloth is never pressed flat, even where nothing bends. The
+  Dolphin Shorts carry long faint wrinkles over every panel: ±0.7 mm on the back, ±0.5–1 mm on the
+  waistband, 30–35 mm apart. `texlib.drape_wrinkles` makes them in 3D, so they cross UV seams. Before v4,
+  Dorothy's shorts were dead smooth above the hip crease.
+- [ ] **Broad, soft folds where the body bends,** few and irregular (`folds.md` §5).
+  - The Dolphin front has drag folds sweeping from the crotch toward the hips, about 48 mm apart and
+    −2.4 to +2.1 mm high. Its fold tilt is 8.3° mean and 15.9° at p90, and 44% of the panel is over 8°.
+    The back is about a third of that.
+  - Use round valleys from the two nearest curves (`foldlib.fold_heights`). Vary the depth per fold
+    and wobble the width.
+  - Evenly spaced creases with sharp valleys read as contour lines. Dorothy 1.0.0.6 had them 12 mm apart.
+  - Dorothy v4 measured 8.6° / 15.2° / 51% on the front and 2.9° on the back.
+- [ ] **Drag folds from where the cloth is pulled:** the crotch, a clip, an armpit, a knot. The body's
+  compression puts folds only where it bends. The Dolphin front also fans folds from the crotch over the
+  whole panel (`texlib.fan_folds`: Dorothy's 48 mm apart, 5.5 mm deep, starting 40–80 mm out).
+- [ ] **No modelled folds on close-fitting cloth.** The Dolphin Shorts are a plain 2,766-triangle shell,
+  with every crease in a 1024 NM. Model folds only where they change the outline: gathers, flounces,
+  draped skirts and sleeves.
+- [ ] **Fabric weave or knit visible in the NM:** tilt from features under 3 mm, about 6° on the Dolphin's
+  knit and 2.8° on Dorothy's denim twill (1.0.0.5, no folds). 1.0.0.6's 5.7° "weave" was its sharp
+  crease valleys, not cloth. Features must span at least 6–8 texels to survive mipmaps
+  (`docs/outfit-art-workflow.md`, "What makes fabric read in game").
+- [ ] **BM nearly flat where dye applies.** Greyscale, carrying only shading: AO, faint fold shading
+  (valleys −5 to −8%, ridges +2 to +3% for Dorothy) and seam lines. The Dolphin BM is almost white.
+- [ ] **Roughness by material.** About 0.73 for rib knit, 0.62 for jersey, 0.55 for leather, 0.86 for
+  rubber, 0.32 for metal. Spandex at 0.44 looked wet.
+
+## 2. Seams, edges and hems
+
+- [ ] **Seams where the real garment has them** (side seams, inseam, centre back, yokes), with a stitch row
+  (`tl.stitch`). Hems on stretch cloth take a twin needle (the Neon leggings). A soft line along each
+  panel edge helps: the Dolphin BM outlines every panel in grey.
+- [ ] **Turned or bound edges, not raw ones.** A rounded edge ring plus an inset facing (`modelling.md`).
+  Hems and armholes get a bead or binding with stitching beside it.
+- [ ] **Edges on stiff parts stay flat.** Waistbands, plackets, bound edges and facings are doubled cloth.
+  Fade folds and wrinkles to about half or less there (Dorothy: 12 mm margins, waistband and placket
+  at 0.5×).
+- [ ] **Cut-outs for lace, net and scallops** as real holes in BM alpha (alpha-tested shader), with colour
+  filled under the clear texels.
+
+## 3. Gathers, ties and pulls
+
+- [ ] **Gathered frills and lace flute in and out of their mean surface,** not outward only. The
+  amplitude follows from the gather: about `P/π · √(r − 1)`. The shorts' frill at P 25 mm and r 1.3 gives
+  4.4 mm, and the corset lace at P 18 mm gives 3.1 mm. Keep them tight under the seam and opening toward
+  the free edge.
+- [ ] **Anything that holds the cloth pulls it.**
+  - A garter clip lifts the welt it holds: 10 mm in Dorothy's photo, falling off over about 28 mm.
+  - A ribbon cinches what it ties: 1 mm.
+  - The cloth below a clip shows pull lines fanning from it. On open net, stretch the holes toward the
+    clip instead; ridges don't show there.
+- [ ] **Bows:** loops stand or puff, tails at the reference's length, rigid knots (`skinning.md`).
+
+## 4. Hardware and closures
+
+- [ ] **Buttons on a placket,** with the placket edge raised (0.5–1.2 mm) and a stitch row along it.
+  Buttonholes or a fly line in the NM.
+- [ ] **Belts** with loops folded over the top edge, a buckle with a prong, and the tip passing through.
+  Studs and rivets on base rings 0.25 mm off the cloth.
+- [ ] **Metal at roughness about 0.32 and metalness 1,** with its own dye channel (Metal_Primary).
+
+## 5. Layers
+
+- [ ] **Each layer clears the one under it** by at least 1 mm (frills over straps 1.5 mm), and clears it
+  in every pose, not only at rest (`skinning.md`).
+- [ ] **AO where layers meet:** under the belt, frills and trims, between the legs and in creases.
+  Bake it with mirrored halves as occluders only (`texturing.md`).
+
+## 6. Checking it
+
+- [ ] A neutral-grey render beside the model mod, from the same cameras. Compare the fold pattern, not the
+  colour.
+- [ ] `scripts/nm_bands.py` on both NMs, per panel: fold tilt (mean, p90, share over 8°), heights, fold
+  wavelength and weave tilt. Aim within about 20% of the model's front and back.
+- [ ] No steps in the height field: `texlib.height_steps` finds 0, or a stray texel, in the fold and wrinkle regions (the
+  texture report's `height_steps_fold_regions`). A step draws a thin hard line that every other number
+  misses.
+- [ ] In game, at normal camera distance and in a dialogue close-up, walking and sitting. Note what the
+  user calls odd, and add the cause and fix here.

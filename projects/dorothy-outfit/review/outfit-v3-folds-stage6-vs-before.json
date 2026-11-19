@@ -1,0 +1,32 @@
+{
+ "_note": "Fold pass (2026-11-19), stage 6: the 1.0.0.5 textures (outfit-v2-stage6-textured.png) beside the fold-pass geometry and textures. render_dorothy_review.py --textured --panels=outfit (4 views of 500 x 1000, then 8 close-ups of 480: corset, embroidery, shorts front, frill, welt and bow, belt and buckle, vest back, shoulder bow) and --panels=folds (front, back, then 8 close-ups of 480: hip crease, crotch, under the seat, waistband, back of the knee, front of the knee, vest armhole back and front); 8 px gaps. Run: python .claude/skills/bg3-outfit-blender/scripts/compare_sheet.py <this file>",
+ "out": "outfit-v3-folds-stage6-vs-before.png",
+ "images": {"before": "outfit-v2-stage6-textured.png", "after": "outfit-v3-folds-stage6-textured.png",
+            "folds": "outfit-v3-folds-stage6-folds.png"},
+ "rows": [
+  {"height": 760, "items": [
+   {"image": "before", "box": [0, 0, 500, 1000], "label": "1.0.0.5 front"},
+   {"image": "after", "box": [0, 0, 500, 1000], "label": "now front"},
+   {"image": "before", "box": [508, 0, 1008, 1000], "label": "1.0.0.5 three-quarter"},
+   {"image": "after", "box": [508, 0, 1008, 1000], "label": "now three-quarter"},
+   {"image": "before", "box": [1524, 0, 2024, 1000], "label": "1.0.0.5 back"},
+   {"image": "after", "box": [1524, 0, 2024, 1000], "label": "now back"}
+  ]},
+  {"height": 400, "items": [
+   {"image": "before", "box": [976, 1008, 1456, 1488], "label": "1.0.0.5 shorts front"},
+   {"image": "after", "box": [976, 1008, 1456, 1488], "label": "now shorts front"},
+   {"image": "before", "box": [1952, 1008, 2432, 1488], "label": "1.0.0.5 welt and bow"},
+   {"image": "after", "box": [1952, 1008, 2432, 1488], "label": "now welt and bow"},
+   {"image": "before", "box": [2928, 1008, 3408, 1488], "label": "1.0.0.5 vest back"},
+   {"image": "after", "box": [2928, 1008, 3408, 1488], "label": "now vest back"}
+  ]},
+  {"height": 400, "items": [
+   {"image": "folds", "box": [0, 1008, 480, 1488], "label": "hip crease"},
+   {"image": "folds", "box": [488, 1008, 968, 1488], "label": "crotch"},
+   {"image": "folds", "box": [976, 1008, 1456, 1488], "label": "under the seat"},
+   {"image": "folds", "box": [1952, 1008, 2432, 1488], "label": "back of the knee"},
+   {"image": "folds", "box": [2928, 1008, 3408, 1488], "label": "vest armhole, back"},
+   {"image": "after", "box": [1464, 1008, 1944, 1488], "label": "frill"}
+  ]}
+ ]
+}

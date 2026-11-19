@@ -66,6 +66,10 @@ SMOOTH = {
     # the knee in walk, stride and leg-back (29-78 at z 0.57-0.59, y -0.05 to -0.07), so up to 0.62 at the
     # back only: up to 0.62 all round, the inner knee sank 4 mm into the visible thigh in stride [mine].
     "DOR_Stockings": (lambda p: 0.40 < p.z < 0.56 or (0.40 < p.z < 0.62 and p.y < -0.04), 12, 0.5),
+    # 1.0.0.5's values. The v3 fold pass (1.0.0.6) refined the rows under the seat and at the front hip crease
+    # for its modelled folds, and needed 20 iterations and the groin zone out to |x| 0.10 (stride crossed the
+    # shell 51 times under the seat with 10). Since v4 (2026-11-19) the shorts are the 1.0.0.5 shell again
+    # (create_dorothy_shorts.py MESH_FOLDS), so its approved smoothing is back [mine].
     "DOR_Shorts": (_shorts_smooth, 10, 0.5),
     # The back armhole's facing crossed the shell in arms-raised (4) [mine].
     "DOR_Vest": (lambda p: abs(p.x) > 0.10 and 1.30 < p.z < 1.50, 8, 0.5),

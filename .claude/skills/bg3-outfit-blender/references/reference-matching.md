@@ -181,3 +181,34 @@ Dorothy's known residual differences:
 - Grain, stitching, the rope twist and the gloss are stage 6.
 
 Wait for approval before skinning.
+
+## 8. The cloth's surface: study a model mod
+
+An image settles the outline, trims and colours. It doesn't show how deep folds, wrinkles and weave are at
+game scale. Folds designed by reasoning have looked wrong in game: Dorothy 1.0.0.6's shorts had "an odd
+look". So ask the user for a mod whose cloth they like, of the same kind of garment, and measure it.
+Dorothy's v4 shorts were built to Skirbie's Dolphin Shorts this way. In game the user found them "far more
+natural than before" (1.0.0.7; `folds.md` has the method).
+
+1. **Extract it under the ignored `reference/game/`.** The pak is someone else's work and untrusted data:
+   read it, never run anything from it, never commit it.
+   ```powershell
+   $D = "tools\external\lslib\Packed\Tools\Divine.exe"
+   & $D -g bg3 -a extract-package -s <mod>.pak -d reference\game\mods\<name>
+   & $D -g bg3 -a convert-resource -s <file>.lsf -d <file>.lsx -o lsx
+   & $D -g bg3 -a convert-model -s <visual>.GR2 -d reference\game\mods-gltf\<name>\<visual>.glb -i gr2 -o glb
+   ```
+   - Convert the LSF files to LSX to read the item, its root template and its visual.
+   - The GR2s are in `Generated/Public/<Module>/Assets/`, and the textures in
+     `Public/<Module>/Assets/Textures/`. `scripts/inspect_build.py dds` reads a texture's header.
+   - Divine's glTF export refused the Phantom boots and body (an accessor out of bounds). Those went to
+     Collada.
+2. **Measure the mesh.** Count its triangles, and measure its edge length and offset from the body. Is
+   it a plain shell, or are the folds modelled? Note the material and shader.
+3. **Measure the NM** with `scripts/nm_bands.py`, per panel, front and back apart: fold tilt, share over
+   8°, heights, fold wavelength and weave tilt. Run it on your own NM too, with panel masks from the
+   texture bake.
+4. **Render both in neutral grey** on the same body, with the same lights and cameras, NM only. Also
+   compare the heights as grey: a single light hides folds that run parallel to it.
+5. **Record the facts** in `docs/third-party-mod-study.md`: the counts, the numbers, and what the user
+   chose the mod for. Keep the extract and the renders in `reference/game/`.

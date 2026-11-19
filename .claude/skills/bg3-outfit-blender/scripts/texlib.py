@@ -464,6 +464,83 @@ def fbm(p, scale, octaves=3, seed=0):
     return total / norm
 
 
+def drape_wrinkles(p, amp, along=90.0, across=28.0, warp=30.0, warp_scale=150.0, seed=0):
+    """Faint, long wrinkles over a whole garment: height (mm) at 3D points p (mm), so they run on across UV
+    seams and islands. Value-noise fbm stretched `along` mm round the body (x and y) and `across` mm up it (z),
+    then bent by a low-frequency warp of `warp` mm over `warp_scale` mm, so they wander into diagonals instead of
+    running in rings. Scaled so that 95 % of |height| is under `amp`. Woven and knit cloth that only has folds
+    where the body bends looks pressed; Skirbie's Dolphin Shorts carry wrinkles like these over every panel
+    (back +-0.7 mm, waistband +-0.9 mm; docs/third-party-mod-study.md "Soft cloth folds")."""
+    p = np.asarray(p, np.float32)
+    w = np.stack([fbm(p, warp_scale, 2, seed + 1), fbm(p, warp_scale, 2, seed + 2),
+                  fbm(p, warp_scale, 2, seed + 3)], 1) * warp
+    q = (p + w) / np.array([along, along, across], np.float32)
+    h = fbm(q, 1.0, 3, seed)
+    return h / max(float(np.percentile(np.abs(h), 95)), 1e-6) * amp
+
+
+def fan_folds(p, anchor, axis, depth, spacing=48.0, r0=100.0, bend=0.3, length=120.0, start=(40.0, 80.0),
+              warp=8.0, seed=0):
+    """Soft drag folds fanning out from an anchor where the cloth is pulled (a crotch, a clip, an armpit, a
+    knot): height (mm) at 3D points p (mm). In the plane across `axis`, r is the distance from the anchor and
+    theta the angle round it from the first in-plane axis (axis x z, or x when the axis is near z). Ridges
+    follow constant u = theta * r0 * (r / r0) ** bend: `spacing` mm apart at r0. With bend 0 they run straight
+    out from the anchor and fan apart; toward bend 1 they keep their spacing and curve toward theta 0 as they
+    go (from a crotch: up, then out toward the hip). Each ridge is a cosine, `depth` mm from ridge to valley. It fades in and out along its length (noise
+    over `length` mm, so neighbours end at different places) and fades in over `start` mm from the anchor, so
+    nothing pinches there. `warp` mm of low-frequency noise keeps neighbours from running parallel.
+    Skirbie's Dolphin Shorts' front carries folds like these, 48 mm apart and -2.4..+2.1 mm high
+    (docs/third-party-mod-study.md "Soft cloth folds")."""
+    p = np.asarray(p, np.float32)
+    ax = np.asarray(axis, np.float32)
+    ax = ax / np.linalg.norm(ax)
+    e1 = np.cross(ax, [0.0, 0.0, 1.0] if abs(ax[2]) < 0.9 else [1.0, 0.0, 0.0]).astype(np.float32)
+    e1 /= np.linalg.norm(e1)
+    e2 = np.cross(ax, e1)
+    v = p - np.asarray(anchor, np.float32)
+    x, y = v @ e1, v @ e2
+    r = np.hypot(x, y)
+    u = np.arctan2(y, x) * r0 * (np.maximum(r, 1.0) / r0) ** bend + warp * fbm(p, 60.0, 2, seed + 1)
+    ridge = np.cos(2 * np.pi * u / spacing)
+    q = np.stack([u / spacing, r / length, np.zeros_like(r)], 1).astype(np.float32)
+    env = smoothstep(-0.15, 0.45, fbm(q, 1.0, 2, seed))
+    return (0.5 * depth * ridge * env * smoothstep(start[0], start[1], r)).astype(np.float32)
+
+
+def smooth3d(p, v, cell=6.0, sigma=12.0):
+    """A smooth version of per-point values v at 3D points p (mm): splatted on a voxel grid of `cell` mm,
+    Gaussian-blurred (sigma mm, normalised by the splatted weight) and read back trilinearly. It never looks at
+    the UV layout, so it runs on across UV seams and islands. Use it for anything that must not step where a
+    per-point lookup changes its source, such as a fold's valley depth between folds of different depths."""
+    p = np.asarray(p, np.float64)
+    v = np.asarray(v, np.float64)
+    r = int(np.ceil(3 * sigma / cell))
+    lo = p.min(0) - (r + 1) * cell
+    g = (p - lo) / cell
+    i0 = np.floor(g).astype(np.int64)
+    f = g - i0
+    shape = tuple(int(s) for s in i0.max(0) + r + 3)
+    corners = []
+    for dx in (0, 1):
+        for dy in (0, 1):
+            for dz in (0, 1):
+                w = (f[:, 0] if dx else 1 - f[:, 0]) * (f[:, 1] if dy else 1 - f[:, 1]) * \
+                    (f[:, 2] if dz else 1 - f[:, 2])
+                flat = np.ravel_multi_index((i0[:, 0] + dx, i0[:, 1] + dy, i0[:, 2] + dz), shape)
+                corners.append((flat, w))
+    n = int(np.prod(shape))
+    S = sum(np.bincount(fl_, w_ * v, n) for fl_, w_ in corners).reshape(shape)
+    W = sum(np.bincount(fl_, w_, n) for fl_, w_ in corners).reshape(shape)
+    x = np.arange(-r, r + 1) * cell
+    k = np.exp(-x * x / (2 * sigma * sigma))
+    k /= k.sum()
+    for ax in range(3):
+        S = np.apply_along_axis(np.convolve, ax, S, k, mode="same")
+        W = np.apply_along_axis(np.convolve, ax, W, k, mode="same")
+    F = (S / np.maximum(W, 1e-12)).ravel()
+    return sum(w_ * F[fl_] for fl_, w_ in corners).astype(np.float32)
+
+
 def smoothstep(a, b, x):
     t = np.clip((x - a) / (b - a), 0, 1)
     return t * t * (3 - 2 * t)
@@ -489,6 +566,28 @@ def check_finite(**arrays):
     for name, arr in arrays.items():
         if not np.isfinite(arr).all():
             raise RuntimeError(f"{name}: {int((~np.isfinite(arr)).sum())} texels are not finite")
+
+
+def height_steps(size, idx, H, P, max_slope=1.0, near_mm=0.5):
+    """Where the height field steps: neighbouring texels (along U or V) that lie within near_mm of each other
+    in 3D but differ in height by more than max_slope times that distance (1.0 = 45 deg). Returns their texel
+    indexes (positions in idx). A step draws a thin hard line in the NM, which a fold, wrinkle or seam field
+    should never do; on Dorothy's v4 shorts a nearest-curve fold field drew Y-shaped lines this way while
+    every other check passed (references/folds.md, failure-modes.md). Stitch holes and threads are steep on
+    purpose, so read the count per piece and region against the features there."""
+    pos = np.full(size * size, -1, np.int64)
+    pos[idx] = np.arange(len(idx))
+    out = []
+    for step in (1, size):
+        nb = pos[np.clip(idx + step, 0, size * size - 1)]
+        i = np.flatnonzero(nb >= 0)
+        j = nb[i]
+        dist = np.linalg.norm(P[i] - P[j], axis=1) * 1000
+        ok = (dist < near_mm) & (dist > 0)
+        i, j, dist = i[ok], j[ok], dist[ok]
+        bad = np.abs(H[i] - H[j]) > max_slope * dist
+        out.append(i[bad])
+    return np.unique(np.concatenate(out))
 
 
 def height_to_normal(size, idx, H, P, texel_m):

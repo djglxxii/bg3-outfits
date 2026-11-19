@@ -1,0 +1,44 @@
+{
+ "_note": "Fold pass (2026-11-19), stage 3 stockings, corset lace and vest: the reference, then before (1.0.0.5) and after. Stockings: render_dorothy_review.py --panels=bows with DOR_GarterHardware (3 views of 600, 4 of 450, 3 of 420, 8 px apart). Lace: --panels=corset (4 views of 480 x 520, then 6 close-ups of 416). Vest: --panels=vest (5 views of 480 x 540, then 7 close-ups of 416). Run: python .claude/skills/bg3-outfit-blender/scripts/compare_sheet.py <this file>",
+ "out": "legs-lace-vest-v3-folds-stage3-vs-before.png",
+ "images": {
+  "photo": "../art/source/reference/dorothy-photo.png",
+  "tur": "../art/source/reference/dorothy-turnaround.png",
+  "sb": "stockings-v3-folds-before.png", "sa": "stockings-v3-folds-stage3.png",
+  "cb": "corset-v3-folds-before.png", "ca": "corset-v3-folds-stage3.png",
+  "vb": "vest-v3-folds-before.png", "va": "vest-v3-folds-stage3.png"
+ },
+ "rows": [
+  {"height": 420, "items": [
+   {"image": "photo", "box": [150, 1180, 650, 1500], "label": "photo: welts"},
+   {"image": "sb", "box": [0, 0, 600, 600], "label": "before: thighs front"},
+   {"image": "sa", "box": [0, 0, 600, 600], "label": "after: thighs front"},
+   {"image": "sb", "box": [608, 0, 1208, 600], "label": "before: three-quarter"},
+   {"image": "sa", "box": [608, 0, 1208, 600], "label": "after: three-quarter"}
+  ]},
+  {"height": 360, "items": [
+   {"image": "sb", "box": [0, 1066, 420, 1486], "label": "before: garter"},
+   {"image": "sa", "box": [0, 1066, 420, 1486], "label": "after: garter"},
+   {"image": "sb", "box": [856, 1066, 1276, 1486], "label": "before: clip side"},
+   {"image": "sa", "box": [856, 1066, 1276, 1486], "label": "after: clip side"},
+   {"image": "sb", "box": [916, 608, 1366, 1058], "label": "before: bow along band"},
+   {"image": "sa", "box": [916, 608, 1366, 1058], "label": "after: bow along band"}
+  ]},
+  {"height": 360, "items": [
+   {"image": "photo", "box": [170, 640, 600, 840], "label": "photo: corset lace"},
+   {"image": "cb", "box": [848, 528, 1264, 944], "label": "before: side lace"},
+   {"image": "ca", "box": [848, 528, 1264, 944], "label": "after: side lace"},
+   {"image": "cb", "box": [2120, 528, 2536, 944], "label": "before: lace front end"},
+   {"image": "ca", "box": [2120, 528, 2536, 944], "label": "after: lace front end"}
+  ]},
+  {"height": 440, "items": [
+   {"image": "tur", "box": [1225, 80, 1345, 200], "label": "turnaround: back"},
+   {"image": "vb", "box": [976, 0, 1456, 540], "label": "before: back"},
+   {"image": "va", "box": [976, 0, 1456, 540], "label": "after: back"},
+   {"image": "vb", "box": [1952, 0, 2432, 540], "label": "before: back 3/4"},
+   {"image": "va", "box": [1952, 0, 2432, 540], "label": "after: back 3/4"},
+   {"image": "vb", "box": [1272, 548, 1688, 964], "label": "before: armhole"},
+   {"image": "va", "box": [1272, 548, 1688, 964], "label": "after: armhole"}
+  ]}
+ ]
+}

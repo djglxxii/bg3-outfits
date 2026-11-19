@@ -98,6 +98,10 @@ Show the user `review/uv-layout-*.png` (the islands coloured by group) and a che
 don't line up mark a seam), plus the density per group. Look at the checker for steps along seams and
 for seams where the real garment has none. Save the workbench after approval; Blender's pack varies a
 little between runs, so re-run the gate on the saved file.
+To save exactly what the user approved, keep the laid-out scene as a preview copy
+(`reference/game/workbench/build-<outfit>-uv-preview.blend`) and copy it over the workbench on approval.
+Save the copy before any check that adds objects: Dorothy's caught the joined `DOR_Outfit_UVCheck` object
+from the gate (2026-11-19).
 
 ## Keeping the UVs through export
 

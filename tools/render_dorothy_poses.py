@@ -70,6 +70,11 @@ SHOTS.update({
     "arms-forward-90-armpit": ("arms-forward-90", "DOR_Vest", (0.13, 0.04, 1.44), (0.75, 0.35, -0.55), 0.34, 0.25,
                                "arms-forward-90: left armpit"),
     "walk-legs": ("walk", "DOR_Shorts", (0.0, 0.0, 0.80), (0.8, 0.6, 0.1), 1.0, 0.8, "walk: three-quarter"),
+    # v3 fold pass (2026-11-19): the fold relief where stride bends it, under the seat of the leg that goes back
+    # and in the front hip crease of the leg that goes forward.
+    "stride-seat": ("stride", "DOR_Shorts", (-0.05, -0.08, 0.95), (-0.35, -1, -0.15), 0.34, 0.4,
+                    "stride: under the right seat"),
+    "stride-hip": ("stride", "DOR_Shorts", (0.08, 0.09, 1.0), (0.5, 1, 0.3), 0.34, 0.4, "stride: left hip crease"),
 })
 chosen = opts["shots"].split(",") if "shots" in opts else list(SHOTS)
 
