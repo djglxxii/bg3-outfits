@@ -78,13 +78,16 @@ def solve_dye_colours(tone, dye, seen, targets):
 
 # ------------------------------------------------------------------------------------- bake (Blender)
 
-def mesh_arrays(obj, face_attrs=None, mirrored=False):
+def mesh_arrays(obj, face_attrs=None, mirrored=False, split=None):
     """One mesh as numpy arrays, in world space: co, lv (loop vertex), le (loop edge), uv, cn (corner
     normals), tl (loop triangles: loops), tp (loop triangle: polygon), ls/lt (polygon loop start and
-    total), ev (edge vertices), nl, and one array per INT face attribute in face_attrs ({key: name}).
-    nl is the number of faces to bake: all of them, or with mirrored=True the first half, after checking
-    that the mesh holds the left side (x > 0) first and the right side after it, as mirrored garments
-    sharing one UV layout do (references/uv-layout.md)."""
+    total), ev (edge vertices), nl, laid, and one array per INT face attribute in face_attrs ({key: name}).
+    laid is the faces to bake (their UVs are laid out; the mirrored ones share them). By default all
+    faces; with mirrored=True the first half, after checking that the mesh holds the left side (x > 0)
+    first and the right side after it, as mirrored garments sharing one UV layout do
+    (references/uv-layout.md). split takes a uvlib.split_faces spec instead: nl (the same as mirrored),
+    (nl, tail) for the left half, its mirror, then unique faces from `tail` on, or (0, 0) for a piece that
+    is all unique. nl is the left half's face count (all faces when nothing is mirrored)."""
     me = obj.data
     M = np.array(obj.matrix_world, np.float64)
     co = np.empty(len(me.vertices) * 3)
@@ -121,14 +124,20 @@ def mesh_arrays(obj, face_attrs=None, mirrored=False):
         if a is not None:
             a.data.foreach_get("value", out)
         return out
-    nl = n_poly
-    if mirrored:
-        nl = n_poly // 2
+    nl, laid = n_poly, np.arange(n_poly)
+    if mirrored and split is None:
+        split = n_poly // 2
+    if split is not None:
+        nl, tail = (split, 2 * split) if isinstance(split, int) else split
+        if isinstance(split, int) and 2 * nl != n_poly:
+            raise RuntimeError(f"{obj.name}: {n_poly} faces is not two halves of {nl}")
         ctr = ctr.reshape(-1, 3)
-        if not (ctr[:nl, 0] > 0).all() or not (ctr[nl:, 0] < 0).all():
+        if nl and (not (ctr[:nl, 0] > 0).all() or not (ctr[nl:2 * nl, 0] < 0).all()):
             raise RuntimeError(f"{obj.name}: faces are not left side then right side")
+        laid = np.concatenate([np.arange(nl), np.arange(tail, n_poly)]) if nl else np.arange(n_poly)
+        nl = nl or n_poly
     out = dict(co=co, lv=lv, le=le, uv=uv.reshape(-1, 2), cn=cn, tl=tl.reshape(-1, 3), tp=tp, ls=ls, lt=lt,
-               ev=ev.reshape(-1, 2), nl=nl)
+               ev=ev.reshape(-1, 2), nl=nl, laid=laid)
     for key, name in (face_attrs or {}).items():
         out[key] = face_int(name)
     return out
@@ -266,14 +275,16 @@ def raster(tri_uv, size):
 
 
 def bake_texels(meshes, size):
-    """Rasterise the baked faces (m["nl"]) of all meshes into one size x size atlas.
+    """Rasterise the baked faces (m["laid"]) of all meshes into one size x size atlas.
     Returns dict: idx (covered texel indices, row-major from V = 0), piece (mesh index), tri (that mesh's
     loop-triangle index), bary (barycentrics), face (polygon index), P (world position, m, float64),
     N (unit corner-normal interpolation, float32). Per-corner attributes of your own interpolate the
     same way: np.einsum("nk,nk->n", bary[sel], values[m["tl"][tri[sel]]])."""
     rows = []
     for p, m in enumerate(meshes):
-        rows.append((p, np.flatnonzero(m["tp"] < m["nl"])))
+        keep = np.zeros(len(m["ls"]), bool)
+        keep[m.get("laid", np.arange(m["nl"]))] = True
+        rows.append((p, np.flatnonzero(keep[m["tp"]])))
     tri_uv = np.concatenate([meshes[p]["uv"][meshes[p]["tl"][k]] for p, k in rows])
     tri_piece = np.concatenate([np.full(len(k), p, np.int8) for p, k in rows])
     tri_local = np.concatenate([k for _, k in rows])
@@ -298,30 +309,43 @@ def bake_texels(meshes, size):
     return dict(idx=idx, piece=piece, tri=local, bary=b, face=face, P=P, N=N)
 
 
-def bake_ao(meshes, size, distance, samples, name="TexBake"):
+def bake_ao(meshes, size, distance, samples, name="TexBake", occlude_mirrored=False):
     """Cycles ambient occlusion of the baked faces of all meshes together, at size x size. Needs
     Blender. Builds a temporary joined mesh, hides everything else from render, restores it afterwards.
     Returns a float32 (size, size) array, rows from V = 0. distance is the AO ray length in metres:
-    a few cm for footwear, more for loose clothes."""
+    a few cm for footwear, more for loose clothes. occlude_mirrored=True adds the faces that aren't baked
+    (the mirrored halves) as a second object that only occludes, so the halves shadow each other where
+    they meet (a crotch, a busk, a belt across the centre). Don't bake those faces into their shared UVs
+    instead: a part on one side only (a belt tip over the right half) would print its shadow on the left."""
     import bpy
-    verts, faces, uvs, off = [], [], [], 0
-    for m in meshes:
-        verts.append(m["co"])
-        for f in range(m["nl"]):
-            L = range(m["ls"][f], m["ls"][f] + m["lt"][f])
-            faces.append([int(m["lv"][i]) + off for i in L])
-            uvs.extend(m["uv"][i] for i in L)
-        off += len(m["co"])
-    me = bpy.data.meshes.new(name)
-    me.from_pydata(np.concatenate(verts).tolist(), [], faces)
-    layer = me.uv_layers.new(name="UVMap")
-    layer.data.foreach_set("uv", np.array(uvs, np.float32).ravel())
-    obj = bpy.data.objects.new(name, me)
+
+    def joined(mname, pick):
+        verts, faces, uvs, off = [], [], [], 0
+        for m in meshes:
+            verts.append(m["co"])
+            for f in pick(m):
+                L = range(m["ls"][f], m["ls"][f] + m["lt"][f])
+                faces.append([int(m["lv"][i]) + off for i in L])
+                uvs.extend(m["uv"][i] for i in L)
+            off += len(m["co"])
+        me = bpy.data.meshes.new(mname)
+        me.from_pydata(np.concatenate(verts).tolist(), [], faces)
+        layer = me.uv_layers.new(name="UVMap")
+        layer.data.foreach_set("uv", np.array(uvs, np.float32).ravel())
+        o = bpy.data.objects.new(mname, me)
+        bpy.context.scene.collection.objects.link(o)
+        return o
+
+    def laid(m):
+        return m.get("laid", range(m["nl"]))
+    obj = joined(name, laid)
+    extra = []
+    if occlude_mirrored:
+        extra.append(joined(name + "_Occluder", lambda m: np.setdiff1d(np.arange(len(m["ls"])), laid(m))))
     scene = bpy.context.scene
-    scene.collection.objects.link(obj)
     hidden = {o.name: o.hide_render for o in scene.objects}
     for o in scene.objects:
-        o.hide_render = o is not obj
+        o.hide_render = o is not obj and o not in extra
     image = bpy.data.images.new(name + "_AO", size, size, alpha=False, float_buffer=True)
     image.colorspace_settings.name = "Non-Color"
     mat = bpy.data.materials.new(name)
@@ -329,7 +353,7 @@ def bake_ao(meshes, size, distance, samples, name="TexBake"):
     node = mat.node_tree.nodes.new("ShaderNodeTexImage")
     node.image = image
     mat.node_tree.nodes.active = node
-    me.materials.append(mat)
+    obj.data.materials.append(mat)
     scene.render.engine = "CYCLES"
     scene.cycles.device = "CPU"
     scene.cycles.samples = samples
@@ -346,7 +370,8 @@ def bake_ao(meshes, size, distance, samples, name="TexBake"):
     image.pixels.foreach_get(ao)
     for o in scene.objects:
         o.hide_render = hidden.get(o.name, o.hide_render)
-    bpy.data.objects.remove(obj, do_unlink=True)
+    for o in [obj] + extra:
+        bpy.data.objects.remove(o, do_unlink=True)
     return ao.reshape(size, size, 4)[..., 0]
 
 
@@ -561,14 +586,17 @@ class Atlas:
         return None
 
 
-def encode_maps(atlas, tone, nrm, rough, metal, dye, clear=None, fallback_dye="Leather_Secondary", block=160):
+def encode_maps(atlas, tone, nrm, rough, metal, dye, clear=None, fallback_dye="Leather_Secondary", block=160,
+                alpha=None):
     """The four maps the builder reads, as float32 (size, size, 4) arrays, rows from V = 0:
-    BM (greyscale tone, alpha 1, alpha 0 in the clear block), NM (bg3-ag: R 0, G = 0.5 - 0.5 y with
-    DirectX green, B = z, A = 0.5 + 0.5 x), PM (R metal, G roughness, B and A 1), MSK (the dye cones).
-    dye: per-texel parameter names (CONES keys)."""
+    BM (greyscale tone, alpha 1 or the per-texel `alpha` of a cut-out shader, 0 in the clear block), NM
+    (bg3-ag: R 0, G = 0.5 - 0.5 y with DirectX green, B = z, A = 0.5 + 0.5 x), PM (R metal, G roughness,
+    B and A 1), MSK (the dye cones). dye: per-texel parameter names (CONES keys). Gutters copy the nearest
+    island texel, alpha included, so a hole at an island's edge stays open in the mips."""
     n = len(atlas.idx)
     one = np.ones(n, np.float32)
-    bm = atlas.full(np.stack([tone, tone, tone, one], 1), (0.5, 0.5, 0.5, 1.0))
+    a = one if alpha is None else np.clip(np.asarray(alpha, np.float32), 0, 1)
+    bm = atlas.full(np.stack([tone, tone, tone, a], 1), (0.5, 0.5, 0.5, 1.0))
     if clear is not None:
         x0, y0 = clear
         bm[y0:y0 + block, x0:x0 + block, 3] = 0.0
@@ -580,18 +608,20 @@ def encode_maps(atlas, tone, nrm, rough, metal, dye, clear=None, fallback_dye="L
     return {"BM": bm, "NM": nm, "PM": pm, "MSK": msk}
 
 
-def preview_maps(atlas, tone, nrm, dye, colours):
+def preview_maps(atlas, tone, nrm, dye, colours, alpha=None):
     """Review textures for Blender: albedo = linear BM x the shader's cone-weighted dye sum (unlisted
-    parameters 0.5 grey, as an undyed default), stored as sRGB; and the normal in OpenGL convention."""
+    parameters 0.5 grey, as an undyed default), stored as sRGB with BM's alpha; and the normal in OpenGL
+    convention."""
     n = len(atlas.idx)
     one = np.ones(n, np.float32)
+    a = one if alpha is None else np.clip(np.asarray(alpha, np.float32), 0, 1)
     cones = np.array([CONES[name] for name in dye], np.float32)
     cone_list = np.array(list(CONES.values()), np.float32)
     value = np.array([colours.get(k, [1, 1, 1]) if k in colours else [0.5, 0.5, 0.5] for k in CONES], np.float32)
     mq = q565(cones).astype(np.float32)
     wts = np.clip(1 - 4 * np.linalg.norm(mq[:, None, :] - cone_list[None], axis=2) / math.sqrt(3), 0, None)
     albedo = lin(tone)[:, None] * (wts @ value)
-    return {"albedo": atlas.full(np.concatenate([srgb(albedo), one[:, None]], 1).astype(np.float32), (0.5, 0.5, 0.5, 1)),
+    return {"albedo": atlas.full(np.concatenate([srgb(albedo), a[:, None]], 1).astype(np.float32), (0.5, 0.5, 0.5, 1)),
             "normal": atlas.full(np.stack([0.5 + 0.5 * nrm[:, 0], 0.5 + 0.5 * nrm[:, 1], 0.5 + 0.5 * nrm[:, 2], one], 1),
                                  (0.5, 0.5, 1.0, 1.0))}
 

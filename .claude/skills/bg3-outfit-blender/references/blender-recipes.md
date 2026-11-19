@@ -189,7 +189,10 @@ assert result == {"FINISHED"}, result
 ```
 
 These are the settings the repo's own generators use (`tools/create_neon_campwear.py`,
-`tests/create_smoke_art.py`). The builder runs Divine's
+`tests/create_smoke_art.py`). For an item of several pieces with real UVs, `tools/export_dorothy.py`
+adds the rest of stage 7: copy and join the pieces, check the list against the collection, split
+n-gons in UV space, refuse folded UV triangles, then read the GLB back with
+`scripts/inspect_build.py glb` (SKILL.md, stage 7). The builder runs Divine's
 `convert-model -i glb -o gr2 -e apply-basis-transforms` itself. To export a GR2 directly, use
 `bpy.ops.export_scene.dos2de_gltf(filepath=...\HUM_M.gr2, use_selection=True)`. Keep only one format
 per body in `art/mesh/`.
@@ -215,8 +218,13 @@ ignored workbench.
   items first if a script sets this.
 - BG3 normal maps use DirectX green, so invert green in the preview. The `bg3-ag` packing stores
   X in alpha and Y in green.
-- `preview_material` in `tools/texture_neon_campwear.py:758` builds a preview that flips green and
-  emulates the dye mask channels from `material.json` colours. Copy its approach for a new outfit.
+- `preview_material` in `tools/render_dorothy_review.py` is the current preview to copy. It renders
+  the texture script's preview albedo (the shader's dye mix already applied) and its OpenGL preview
+  normal, with PM's roughness and metalness. The albedo's alpha is read channel-packed and cut at 0.5
+  for cut-out shaders. The older `preview_material` in `tools/texture_neon_campwear.py` emulates
+  the dye mask in nodes instead.
+- Give render scripts absolute paths. In background mode Blender resolves a relative image or output
+  path against the drive root.
 - Render front, back and three-quarter views, plus close-ups of the areas the docs name (torso, back
   of the knees, footwear, hems). Save them to `projects/<slug>/review/` and show them to the user.
 

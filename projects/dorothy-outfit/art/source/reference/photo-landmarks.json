@@ -1,0 +1,17 @@
+{
+ "_about": "Corset landmarks on dorothy-photo.png (690x1599), read on 3x/4x gridded crops (photo_match.py grid) on 2026-11-18. Image left is the wearer's right (_R); the workbench body is mirror-handed, so solve with --mirror-x. neck_x55/x80: the cup's top edge at 0.55 and 0.80 of the photo's half-width at the bust (142 px from x 372.5). ub_panel: where the side panel seam meets the cup seam. panel_hem: where the V's diagonal hem meets the side panel and the lace begins. buckle: the frame's centre.",
+ "image": [690, 1599],
+ "points": {
+  "corset_dip": [370, 578],
+  "corset_v_point": [368, 790],
+  "neck_x55_R": [294.4, 528.8],
+  "neck_x80_R": [258.9, 520],
+  "neck_x55_L": [450.6, 532.5],
+  "neck_x80_L": [486, 530],
+  "ub_panel_R": [300, 658],
+  "ub_panel_L": [443, 660],
+  "panel_hem_R": [297, 737],
+  "panel_hem_L": [444, 737],
+  "buckle": [364, 813]
+ }
+}

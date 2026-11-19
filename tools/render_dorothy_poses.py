@@ -1,0 +1,152 @@
+"""Posed review renders of the skinned Dorothy clothes (stage 4). Never saves.
+
+  blender.cmd --background reference/game/workbench/dorothy.blend --python-exit-code 1
+      --python tools/skin_dorothy_outfit.py --python tools/render_dorothy_poses.py -- outdir=<dir>
+      [shots=<name>,...]
+
+Workbench, one flat colour per piece, on the visible body (the knees and shins masks removed, as in
+tools/check_dorothy_outfit_poses.py, whose poses these are). Each shot's camera follows a rest point on a
+piece: it aims at that point plus the mean posed displacement of the piece's vertices within 3 cm of it,
+and clips everything more than `near` metres in front of it, so a raised arm does not hide the shot.
+Writes <outdir>/<shot>.png and <outdir>/shots.json (name, pose, label) for a sheet."""
+import json
+import sys
+from pathlib import Path
+
+import bmesh
+import bpy
+from mathutils import Quaternion, Vector
+
+ns = {"__name__": "bg3_check_garment"}
+exec(open(r"C:\src\Outfits\.claude\skills\bg3-outfit-blender\scripts\check_garment.py").read(), ns)
+opts = dict(a.split("=", 1) for a in sys.argv[sys.argv.index("--") + 1:] if "=" in a and not a.startswith("--"))
+OUTDIR = Path(opts["outdir"]).resolve()
+OUTDIR.mkdir(parents=True, exist_ok=True)
+MASKED = (15, 36)
+COLOURS = {
+    "DOR_Stockings": (0.82, 0.82, 0.86), "DOR_StockingBows": (0.75, 0.18, 0.28),
+    "DOR_Garters": (0.12, 0.12, 0.14), "DOR_GarterHardware": (0.85, 0.72, 0.30),
+    "DOR_Shorts": (0.22, 0.36, 0.62), "DOR_ShortsLace": (0.96, 0.96, 0.92),
+    "DOR_Belt": (0.33, 0.20, 0.10), "DOR_BeltLoops": (0.16, 0.27, 0.48), "DOR_Buckle": (0.85, 0.72, 0.30),
+    "DOR_Buttons": (0.85, 0.72, 0.30), "DOR_Corset": (0.55, 0.09, 0.11), "DOR_CorsetLace": (0.08, 0.08, 0.08),
+    "DOR_Vest": (0.30, 0.21, 0.15), "DOR_VestBows": (0.92, 0.55, 0.12), "DOR_Studs": (0.80, 0.80, 0.82),
+}
+SKIN = (0.72, 0.55, 0.47)
+
+rig = bpy.data.objects["Armature"]
+body = bpy.data.objects["HUM_F_NKD_Body_A_Mesh"]
+up, forward, lateral = ns["_axes"](rig)
+b = rig.data.bones
+
+
+def arm_axis(side, toward):
+    return (b["Elbow_" + side].head_local - b["Shoulder_" + side].head_local).normalized().cross(toward).normalized()
+
+
+POSES = {"rest": []}
+POSES.update(ns["_poses"](rig))
+POSES.update({
+    "arms-up-100": [("Shoulder_L", arm_axis("L", up), 100), ("Shoulder_R", arm_axis("R", up), 100)],
+    "arms-forward-90": [("Shoulder_L", arm_axis("L", forward), 90), ("Shoulder_R", arm_axis("R", forward), 90)],
+    "arms-back-35": [("Shoulder_L", arm_axis("L", forward), -35), ("Shoulder_R", arm_axis("R", forward), -35)],
+    "arms-down-20": [("Shoulder_L", arm_axis("L", up), -20), ("Shoulder_R", arm_axis("R", up), -20)],
+    "crouch": [("Hip_L", lateral, 75), ("Hip_R", lateral, 75), ("Knee_L", lateral, -110), ("Knee_R", lateral, -110)],
+    "kneel": [("Hip_L", lateral, 95), ("Knee_L", lateral, -125), ("Hip_R", lateral, -10), ("Knee_R", lateral, -95)],
+})
+
+# shot: (pose, followed piece, rest target, direction from target to camera, ortho scale, near, label)
+BOW_FRONT, BOW_BACK, BOW = (0.45, 1, 0.3), (0.45, -1, 0.3), (0.17, -0.03, 1.49)
+SHOTS = {}
+for pose in ("rest", "arms-raised", "arms-up-100", "arms-forward-90", "arms-back-35", "arms-down-20"):
+    SHOTS[f"bow-{pose}-front"] = (pose, "DOR_VestBows", BOW, BOW_FRONT, 0.24, 0.30, f"{pose}, front")
+    SHOTS[f"bow-{pose}-back"] = (pose, "DOR_VestBows", BOW, BOW_BACK, 0.24, 0.30, f"{pose}, back")
+SHOTS.update({
+    "sit-hip": ("sit", "DOR_Shorts", (-0.13, 0.08, 1.02), (-0.55, 1, 0.45), 0.42, 0.5, "sit: right hip crease"),
+    "crouch-hip": ("crouch", "DOR_Shorts", (-0.13, 0.08, 1.02), (-0.55, 1, 0.45), 0.42, 0.5,
+                   "crouch: right hip crease"),
+    "kneel-front": ("kneel", "DOR_Shorts", (0.0, 0.08, 0.97), (0.25, 1, 0.35), 0.50, 0.6, "kneel: front"),
+    "stride-knee": ("stride", "DOR_Stockings", (0.07, -0.06, 0.58), (0.35, -1, 0.1), 0.34, 0.3,
+                    "stride: back of left knee"),
+    "arms-forward-90-armpit": ("arms-forward-90", "DOR_Vest", (0.13, 0.04, 1.44), (0.75, 0.35, -0.55), 0.34, 0.25,
+                               "arms-forward-90: left armpit"),
+    "walk-legs": ("walk", "DOR_Shorts", (0.0, 0.0, 0.80), (0.8, 0.6, 0.1), 1.0, 0.8, "walk: three-quarter"),
+})
+chosen = opts["shots"].split(",") if "shots" in opts else list(SHOTS)
+
+# the visible body: a deforming copy without the masked faces
+vis = body.copy()
+vis.data = body.data.copy()
+vis.name = "DOR_RenderBody"
+bpy.context.scene.collection.objects.link(vis)
+col = vis.data.color_attributes["Color"]
+masked = {p.index for p in vis.data.polygons
+          if all(any(abs(col.data[li].color[1] * 255 - m) < 2.5 for m in MASKED) for li in p.loop_indices)}
+bm = bmesh.new()
+bm.from_mesh(vis.data)
+bm.faces.ensure_lookup_table()
+bmesh.ops.delete(bm, geom=[f for f in bm.faces if f.index in masked], context="FACES")
+bm.to_mesh(vis.data)
+bm.free()
+
+scene = bpy.context.scene
+for o in scene.objects:
+    if o.type == "MESH":
+        o.hide_render = o.name not in COLOURS and o is not vis
+        o.color = (COLOURS.get(o.name, SKIN)) + (1.0,)
+scene.render.engine = "BLENDER_WORKBENCH"
+sh = scene.display.shading
+sh.light, sh.color_type = "STUDIO", "OBJECT"
+sh.show_cavity, sh.cavity_type = True, "BOTH"
+sh.show_backface_culling = False
+sh.show_shadows = False
+if scene.world is None:
+    scene.world = bpy.data.worlds.new("World")
+scene.world.color = (0.045, 0.045, 0.05)
+scene.view_settings.view_transform = "Standard"
+scene.render.resolution_x = scene.render.resolution_y = 520
+scene.render.film_transparent = False
+scene.render.image_settings.file_format = "PNG"
+cd = bpy.data.cameras.new("DOR_PoseCam")
+cd.type = "ORTHO"
+cam = bpy.data.objects.new("DOR_PoseCam", cd)
+scene.collection.objects.link(cam)
+scene.camera = cam
+
+REST = {n: [bpy.data.objects[n].matrix_world @ v.co for v in bpy.data.objects[n].data.vertices]
+        for n in {s[1] for s in SHOTS.values()}}
+saved = {pb.name: (pb.rotation_mode, pb.rotation_quaternion.copy()) for pb in rig.pose.bones}
+pp = rig.data.pose_position
+done = []
+try:
+    rig.data.pose_position = "POSE"
+    for name in chosen:
+        pose, follow, target, d, scale, near, label = SHOTS[name]
+        for pb in rig.pose.bones:
+            pb.rotation_mode = "QUATERNION"
+            pb.rotation_quaternion = Quaternion((1, 0, 0, 0))
+        for bone, axis, deg in POSES[pose]:
+            ns["_rotate"](rig, bone, axis, deg)
+        bpy.context.view_layer.update()
+        o = bpy.data.objects[follow]
+        e = o.evaluated_get(bpy.context.evaluated_depsgraph_get())
+        m = e.to_mesh()
+        posed = [o.matrix_world @ v.co for v in m.vertices]
+        e.to_mesh_clear()
+        tgt = Vector(target)
+        idx = [i for i, p in enumerate(REST[follow]) if (p - tgt).length < 0.03]
+        shift = sum((posed[i] - REST[follow][i] for i in idx), Vector()) / max(1, len(idx))
+        dv = Vector(d).normalized()
+        cam.location = tgt + shift + dv * 2.0
+        cam.rotation_euler = (-dv).to_track_quat("-Z", "Y").to_euler()
+        cd.ortho_scale = scale
+        cd.clip_start, cd.clip_end = 2.0 - near, 4.0
+        scene.render.filepath = str(OUTDIR / f"{name}.png")
+        bpy.ops.render.render(write_still=True)
+        done.append({"name": name, "pose": pose, "label": label})
+        print("OUT", scene.render.filepath)
+finally:
+    for pb in rig.pose.bones:
+        pb.rotation_mode, pb.rotation_quaternion = saved[pb.name]
+    rig.data.pose_position = pp
+    bpy.context.view_layer.update()
+(OUTDIR / "shots.json").write_text(json.dumps(done, indent=1), encoding="utf-8")

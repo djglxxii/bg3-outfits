@@ -6,9 +6,13 @@ Run after a generator in the same session, or on its own:
       [--tint=DOR_Other:0.3,0.55,0.85[;Piece:r,g,b]] [--panels=legs|bows|shorts|corset|vest|hardware|boots]
 
 --tint gives a piece its own flat review colour (pieces share DOR_Outfit until the textures exist).
+--region-tint=Piece:1=r,g,b/2=r,g,b[;Piece2:...] colours a piece's faces by their DOR_Region tag.
+--panels=bows adds a row of garter close-ups when DOR_GarterHardware is among the pieces.
 --textured=<dir> renders the pieces in Cycles with lights and a preview material: preview_albedo.png (the
-shader's dye mix of BM and MSK, sRGB), preview_normal.png (OpenGL tangent space) from <dir>, and the
-roughness and metalness from --pm=<PM.png>. tools/texture_dorothy_boots.py writes all three.
+shader's dye mix of BM and MSK, sRGB, its alpha cut at 0.5 like the alpha-tested shader),
+preview_normal.png (OpenGL tangent space) from <dir>, and the roughness and metalness from --pm=<PM.png>.
+tools/texture_dorothy_{boots,outfit}.py write all three. --textured2=<dir> --pm2=<PM.png>
+--pieces2=A,B puts a second item's set on more pieces; --panels=outfit frames the whole look.
 --checker=<cells> reviews the UVs: every piece gets a checker of <cells> squares across the map, its
 squares tinted by which eighth of the map they lie in, drawn in Workbench texture mode. Squares the
 same size and shape everywhere mean even, unstretched density. Squares that don't line up across a line
@@ -130,9 +134,18 @@ if CHECKER:
         slot.material = plain
 
 TEXTURED = opts.get("textured")
-if TEXTURED:
-    folder = Path(TEXTURED)
-    mat = bpy.data.materials.new("DOR_ReviewTextured")
+# --textured2=<dir> --pm2=<PM.png> --pieces2=A,B: a second item's texture set on more pieces (the boots
+# beside the clothes), so a sheet can show the whole look.
+PIECES2 = [p for p in opts.get("pieces2", "").split(",") if p]
+pieces2 = [bpy.data.objects[n] for n in PIECES2]
+for o in pieces2:
+    o.hide_render = False
+
+
+def preview_material(name, folder, pm):
+    """Cycles preview of a texture set: the dye-mixed albedo, OpenGL normal, PM's metal and roughness,
+    and the BM's alpha cut at 0.5 as the alpha-tested shader does."""
+    mat = bpy.data.materials.new(name)
     mat.use_nodes = True
     nt = mat.node_tree
     bsdf = next(n for n in nt.nodes if n.type == "BSDF_PRINCIPLED")
@@ -142,24 +155,43 @@ if TEXTURED:
         node.image = bpy.data.images.load(str(path))
         node.image.colorspace_settings.name = colorspace
         return node
-    nt.links.new(tex(folder / "preview_albedo.png", "sRGB").outputs["Color"], bsdf.inputs["Base Color"])
+    albedo = tex(folder / "preview_albedo.png", "sRGB")
+    albedo.image.alpha_mode = "CHANNEL_PACKED"          # colour under the holes stays as painted
+    nt.links.new(albedo.outputs["Color"], bsdf.inputs["Base Color"])
+    cut = nt.nodes.new("ShaderNodeMath")
+    cut.operation = "GREATER_THAN"
+    cut.inputs[1].default_value = 0.5
+    nt.links.new(albedo.outputs["Alpha"], cut.inputs[0])
+    nt.links.new(cut.outputs[0], bsdf.inputs["Alpha"])
     split = nt.nodes.new("ShaderNodeSeparateColor")
-    nt.links.new(tex(Path(opts["pm"]), "Non-Color").outputs["Color"], split.inputs["Color"])
+    nt.links.new(tex(Path(pm), "Non-Color").outputs["Color"], split.inputs["Color"])
     nt.links.new(split.outputs[0], bsdf.inputs["Metallic"])
     nt.links.new(split.outputs[1], bsdf.inputs["Roughness"])
     nmap = nt.nodes.new("ShaderNodeNormalMap")
     nt.links.new(tex(folder / "preview_normal.png", "Non-Color").outputs["Color"], nmap.inputs["Color"])
     nt.links.new(nmap.outputs["Normal"], bsdf.inputs["Normal"])
+    return mat
+
+
+if TEXTURED:
+    mat = preview_material("DOR_ReviewTextured", Path(TEXTURED), opts["pm"])
     for obj in pieces:
         for slot in obj.material_slots:
             slot.material = mat
+    if pieces2:
+        mat2 = preview_material("DOR_ReviewTextured2", Path(opts["textured2"]), opts["pm2"])
+        for obj in pieces2:
+            for slot in obj.material_slots:
+                slot.material = mat2
     for name, rgb in (("skin", SKIN[:3]), ("stocking", (0.85, 0.85, 0.83))):
         m = bpy.data.materials.new("DOR_Review_" + name)
         m.use_nodes = True
         b = next(n for n in m.node_tree.nodes if n.type == "BSDF_PRINCIPLED")
         b.inputs["Base Color"].default_value = rgb + (1.0,)
         b.inputs["Roughness"].default_value = 0.6
-        targets = [body] if name == "skin" else [o for o in scene.objects if o.name == "DOR_Stockings"]
+        # the plain stocking stands in only when the stockings aren't one of the textured pieces
+        targets = [body] if name == "skin" else [o for o in scene.objects if o.name == "DOR_Stockings"
+                                                  and o not in pieces and o not in pieces2]
         for o in targets:
             for slot in o.material_slots:
                 slot.material = m
@@ -177,21 +209,28 @@ if TEXTURED:
         lo.rotation_euler = (-Vector(loc)).to_track_quat("-Z", "Y").to_euler()
         scene.collection.objects.link(lo)
 
-# Pieces whose faces carry DOR_Region (the boot sole's bands, create_dorothy_boots.py REGIONS) get a review
-# colour per region; region 0 and the welt (4) keep the piece's own material.
-REGION_COLOURS = {1: (0.09, 0.085, 0.08), 2: (0.30, 0.28, 0.25), 3: (0.045, 0.045, 0.045)}
+# Faces tagged DOR_Region get a review colour per region. Boot pieces (DOR_Boot*) use the sole's bands
+# (create_dorothy_boots.py REGIONS; region 0 and the welt 4 keep the piece's own material). Other pieces
+# take --region-tint=Piece:k=r,g,b/k=r,g,b[;Piece2:...]; regions not listed keep the piece's material.
+BOOT_REGION_COLOURS = {1: (0.09, 0.085, 0.08), 2: (0.30, 0.28, 0.25), 3: (0.045, 0.045, 0.045)}
+REGION_TINTS = {}
+for spec in filter(None, opts.get("region-tint", "").split(";")):
+    piece, regions = spec.split(":", 1)
+    REGION_TINTS[piece] = {int(k): tuple(float(c) for c in rgb.split(","))
+                           for k, rgb in (r.split("=") for r in regions.split("/"))}
 for obj in [] if CHECKER or TEXTURED else pieces:
     region = obj.data.attributes.get("DOR_Region")
-    if region is None or not obj.material_slots:
+    colours = REGION_TINTS.get(obj.name, BOOT_REGION_COLOURS if obj.name.startswith("DOR_Boot") else None)
+    if region is None or colours is None or not obj.material_slots:
         continue
     base = len(obj.data.materials)
-    for k, rgb in REGION_COLOURS.items():
-        m = bpy.data.materials.new(f"DOR_ReviewRegion{k}")
+    for k, rgb in colours.items():
+        m = bpy.data.materials.new(f"DOR_ReviewRegion_{obj.name}_{k}")
         m.diffuse_color = rgb + (1.0,)
         obj.data.materials.append(m)
     for poly, d in zip(obj.data.polygons, region.data):
-        if d.value in REGION_COLOURS:
-            poly.material_index = base + list(REGION_COLOURS).index(d.value)
+        if d.value in colours:
+            poly.material_index = base + list(colours).index(d.value)
 
 # Heat map colours on the inspected piece: clearance from the skin, 2 mm red .. 8 mm blue.
 if HEAT:
@@ -266,6 +305,17 @@ elif PANELS == "bows":
         ("bow L along band", tuple(along + ol * 0.25), tuple(pl + low), 0.19, (450, 450), "MATERIAL"),
         ("bow R", tuple(orr + Vector((0, 0, 0.15))), tuple(pr + low), 0.19, (450, 450), "MATERIAL"),
     ]
+    garter = bpy.data.objects.get("DOR_GarterHardware")
+    if garter is not None and garter.name in PIECES:
+        # The left clip: the hardware's points on the body's left (+x) below the slider.
+        clip = [garter.matrix_world @ v.co for v in garter.data.vertices]
+        clip = [c for c in clip if c.x > 0 and c.z < 0.80]
+        cl = sum(clip, Vector()) / len(clip)
+        VIEWS += [
+            ("garter L", (0.3, 1, 0.1), (cl.x, cl.y, 0.865), 0.22, (420, 420), "MATERIAL"),
+            ("clip L", (0.35, 1, 0.3), tuple(cl), 0.06, (420, 420), "MATERIAL"),
+            ("clip L side", (1, 0.3, 0.05), tuple(cl + Vector((0, 0, 0.004))), 0.06, (420, 420), "MATERIAL"),
+        ]
 elif PANELS == "shorts":
     # A seventh value cuts the scene with the camera's near clip at that distance from the target
     # (0 = a section through the target). Layer stacks read better from tools' section plots, though.
@@ -291,6 +341,9 @@ elif PANELS == "corset":
         ("underbust from below", (0.25, 0.85, -0.47), (0, 0.06, 1.31), 0.28, (416, 416), "MATERIAL"),
         ("side lace", (0.85, 0.5, -0.15), (0.11, 0.04, 1.27), 0.16, (416, 416), "MATERIAL", 0.25),
         ("hem point", (0.3, 1, -0.25), (0, 0.12, 1.255), 0.14, (416, 416), "MATERIAL"),
+        # v2 (2026-11-18): the gore and U seam cord, and the lace's front end at the panel hem.
+        ("gore and cup seam", (0.25, 1, 0.1), (0.03, 0.11, 1.335), 0.13, (416, 416), "MATERIAL"),
+        ("lace front end", (0.55, 1, -0.1), (0.08, 0.08, 1.265), 0.11, (416, 416), "MATERIAL"),
     ]
 elif PANELS == "vest":
     VIEWS = [
@@ -304,6 +357,9 @@ elif PANELS == "vest":
         ("bow back", (0.3, -1, 0.25), (0.1, -0.04, 1.53), 0.15, (416, 416), "MATERIAL"),
         ("armhole", (1, 0.15, 0.05), (0.12, 0.0, 1.40), 0.26, (416, 416), "MATERIAL", 0.05),
         ("hem and front edge", (0.35, 0.8, -0.5), (0.09, 0.05, 1.26), 0.2, (416, 416), "MATERIAL"),
+        # v2 (2026-11-18): the shoulder bow's tails lie down the upper arm to about x 0.24, z 1.44.
+        ("bow tails front", (0.25, 1, 0.15), (0.17, -0.03, 1.49), 0.2, (416, 416), "MATERIAL"),
+        ("bow tails back", (0.25, -1, 0.15), (0.17, -0.04, 1.49), 0.2, (416, 416), "MATERIAL"),
     ]
 elif PANELS == "hardware":
     VIEWS = [
@@ -312,12 +368,30 @@ elif PANELS == "hardware":
         ("back", (0, -1, 0), (0, 0, 1.27), 0.44, (480, 560), "MATERIAL"),
         ("three-quarter", (0.7, 0.7, 0.12), (0, 0, 1.27), 0.44, (480, 560), "MATERIAL", 0.2),
         ("back three-quarter", (0.7, -0.7, 0.12), (0, 0, 1.27), 0.44, (480, 560), "MATERIAL", 0.2),
-        ("buckle", (0.3, 1, 0.2), (0, 0.1, 1.20), 0.08, (416, 416), "MATERIAL"),
-        ("fly", (0.35, 1, 0.1), (0, 0.1, 1.12), 0.2, (416, 416), "MATERIAL"),
-        ("studs", (0.4, 1, 0.05), (0.1, 0.08, 1.35), 0.2, (416, 416), "MATERIAL"),
+        # v2 (2026-11-18): buckle at the front centre z 1.215, loops at psi 0 and +-27 (back) and
+        # +-130 (front, x +-0.081), belt tip ending at x -0.053 on the body's right.
+        ("buckle", (0.3, 1, 0.2), (0, 0.13, 1.215), 0.08, (416, 416), "MATERIAL"),
+        ("fly", (0.35, 1, 0.1), (0, 0.1, 1.11), 0.2, (416, 416), "MATERIAL"),
+        ("belt tip", (-0.25, 1, 0.15), (-0.035, 0.125, 1.215), 0.1, (416, 416), "MATERIAL"),
         ("belt cut from above", (0.25, 0.35, 1), (0.07, 0.02, 1.21), 0.2, (416, 416), "MATERIAL", 0.03),
-        ("loop back", (0.25, -1, 0.15), (0.05, -0.1, 1.215), 0.09, (416, 416), "MATERIAL"),
-        ("loop side", (1, 0.05, 0.05), (0.14, 0, 1.215), 0.09, (416, 416), "MATERIAL", 0.05),
+        ("loop back", (0.25, -1, 0.15), (0.046, -0.041, 1.22), 0.09, (416, 416), "MATERIAL"),
+        ("loop front", (0.75, 0.65, 0.1), (0.081, 0.10, 1.215), 0.09, (416, 416), "MATERIAL"),
+    ]
+elif PANELS == "outfit":
+    # Stage 6 (2026-11-18): the whole look, then close-ups of the detail the textures carry.
+    VIEWS = [
+        ("front", (0, 1, 0), (0, 0, 0.86), 1.84, (500, 1000), "MATERIAL"),
+        ("three-quarter", (0.7, 0.7, 0.12), (0, 0, 0.86), 1.84, (500, 1000), "MATERIAL"),
+        ("side", (1, 0, 0), (0, 0, 0.86), 1.84, (500, 1000), "MATERIAL"),
+        ("back", (0, -1, 0), (0, 0, 0.86), 1.84, (500, 1000), "MATERIAL"),
+        ("corset", (0.15, 1, 0.08), (0, 0.05, 1.32), 0.24, (480, 480), "MATERIAL"),
+        ("embroidery", (0.2, 1, 0.12), (0.04, 0.11, 1.33), 0.11, (480, 480), "MATERIAL"),
+        ("shorts front", (0.12, 1, 0.05), (0, 0.06, 1.10), 0.30, (480, 480), "MATERIAL"),
+        ("frill", (0.8, 0.6, -0.12), (0.13, 0.02, 0.93), 0.13, (480, 480), "MATERIAL"),
+        ("welt and bow", (0.55, 1, 0.05), (0.09, 0.03, 0.74), 0.15, (480, 480), "MATERIAL"),
+        ("belt and buckle", (0.25, 1, 0.12), (0, 0.13, 1.20), 0.10, (480, 480), "MATERIAL"),
+        ("vest back", (0.15, -1, 0.08), (0, -0.06, 1.36), 0.30, (480, 480), "MATERIAL"),
+        ("shoulder bow", (0.45, 0.55, 0.7), (0.115, -0.035, 1.545), 0.13, (480, 480), "MATERIAL"),
     ]
 elif PANELS == "boots":
     VIEWS = [
@@ -354,7 +428,8 @@ def render(view):
     cam.rotation_euler = (-d).to_track_quat("-Z", "Y").to_euler()
     if not TEXTURED:
         sh.color_type = "TEXTURE" if CHECKER and mode == "MATERIAL" else mode
-    path = OUT.parent / f"_panel_{name.replace(' ', '_')}.png"
+    # named after the sheet: parallel runs into one folder overwrote each other's "front" panels (2026-11-18)
+    path = OUT.parent / f"_panel_{OUT.stem}_{name.replace(' ', '_')}.png"
     scene.render.filepath = str(path)
     bpy.ops.render.render(write_still=True)
     img = bpy.data.images.load(str(path))

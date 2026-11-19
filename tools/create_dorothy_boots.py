@@ -37,10 +37,16 @@ Objects (collection DOR_Footwear), each holding both boots:
   DOR_BootLaces    round laces and a bow (Leather_Secondary)
 
   blender.cmd --background reference/game/workbench/dorothy.blend --python-exit-code 1
-      --python tools/create_dorothy_boots.py -- [--save]
+      --python tools/create_dorothy_boots.py -- [--save] [--freeze-stocking]
+
+The stocking the boots are shaped from is the v1 stocking, frozen in
+projects/dorothy-boots/art/source/stocking-under-boots.json (STOCK_FILE below), so a rebuilt stocking
+doesn't change the finished boots. Its clearance report reads the live DOR_Stockings.
 """
+import json
 import math
 import sys
+from pathlib import Path
 
 import bpy
 import numpy as np
@@ -50,6 +56,13 @@ from mathutils.bvhtree import BVHTree
 ARGS = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
 SAVE = "--save" in ARGS
 LANDMARKS = next((a.split("=", 1)[1] for a in ARGS if a.startswith("--landmarks=")), None)   # JSON out
+# The shaft and the pull tab are shaped from the stocking's lower leg. That input is frozen in a data file
+# (the v1 stocking, 2026-11-15), so rebuilding the stockings never changes these finished boots. Clearance
+# is still reported against the live DOR_Stockings. --freeze-stocking rewrites the file from the live mesh,
+# which changes the boots: only for a deliberate boot rebuild.
+STOCK_FILE = Path(__file__).resolve().parents[1] / "projects/dorothy-boots/art/source/stocking-under-boots.json"
+STOCK_Z_MIN_BELOW = 0.40          # keep triangles that reach below this: the shaft reads 0.105-0.225, the
+FREEZE_STOCKING = "--freeze-stocking" in ARGS      # visible stocking z < 0.35
 MM = 0.001
 COLL = "DOR_Footwear"
 
@@ -310,7 +323,7 @@ def any_tree(part):
 
 # =============================================================================== scene data
 body = bpy.data.objects["HUM_F_NKD_Body_A_Mesh"]
-stock = bpy.data.objects["DOR_Stockings"]
+live_stock = bpy.data.objects.get("DOR_Stockings")
 if bpy.context.object and bpy.context.object.mode != "OBJECT":
     bpy.ops.object.mode_set(mode="OBJECT")
 
@@ -323,8 +336,25 @@ def world(o):
     return V, T
 
 
+def lower_leg(V, T):
+    """The stocking triangles that reach below STOCK_Z_MIN_BELOW, in their original order, reindexed."""
+    keep = [t for t in T if min(V[i].z for i in t) < STOCK_Z_MIN_BELOW]
+    used = sorted({i for t in keep for i in t})
+    new = {old: k for k, old in enumerate(used)}
+    return [V[i] for i in used], [tuple(new[i] for i in t) for t in keep]
+
+
 BODY_V, BODY_T = world(body)
-STOCK_V, STOCK_T = world(stock)
+if FREEZE_STOCKING:
+    fv, ft = lower_leg(*world(live_stock))
+    STOCK_FILE.write_text(json.dumps({
+        "source": "DOR_Stockings, world space, triangles reaching below z %.2f" % STOCK_Z_MIN_BELOW,
+        "verts": [[float(c) for c in v] for v in fv], "tris": [list(t) for t in ft]}) + "\n", encoding="utf-8")
+    print(f"OUT froze {len(ft)} stocking triangles into {STOCK_FILE}")
+_frozen = json.loads(STOCK_FILE.read_text(encoding="utf-8"))
+STOCK_V = [Vector(v) for v in _frozen["verts"]]
+STOCK_T = [tuple(t) for t in _frozen["tris"]]
+LIVE_V, LIVE_T = lower_leg(*world(live_stock)) if live_stock else (STOCK_V, STOCK_T)
 _col = body.data.color_attributes[0]
 _g = np.zeros(len(BODY_V))
 for loop in body.data.loops:                        # BYTE_COLOR reads back ~151 for the vanilla code 150
@@ -344,8 +374,11 @@ def side_data(side):
     bt = [t for t in BODY_T if all(bv[i].x > 0.02 for i in t) and all(bv[i].z < 0.35 for i in t)]
     visible_st = [t for t in st if all(sv[i].z < 0.35 for i in t)]
     visible_bt = [t for t in bt if not all(BODY_FEET[i] for i in t)]
+    lv = [local(v, side) for v in LIVE_V]                # the current stocking, for the clearance report
+    live_vis = [t for t in LIVE_T if all(lv[i].x > 0.02 and lv[i].z < 0.35 for i in t)]
     return dict(stock=BVHTree.FromPolygons(sv, st, all_triangles=True), stock_v=sv,
                 vis_stock=BVHTree.FromPolygons(sv, visible_st, all_triangles=True),
+                live_vis_stock=BVHTree.FromPolygons(lv, live_vis, all_triangles=True),
                 vis_body=BVHTree.FromPolygons(bv, visible_bt, all_triangles=True))
 
 
@@ -1452,12 +1485,12 @@ for side in (1, -1):
         vs = [Vector((v.x * side, v.y, v.z)) for v in p.verts]
         fs = p.faces if side > 0 else [tuple(reversed(f)) for f in p.faces]
         parts[name].add(vs, fs, p.tags)
-    # clearance from what stays visible, in local coordinates
+    # clearance from what stays visible (the live stocking), in local coordinates
     for name, p in (("upper", upper), ("sole", sole), ("trims", facings), ("metal", metal), ("laces", laces)):
         t = tree(p)
-        hs = len(t.overlap(data["vis_stock"]))
+        hs = len(t.overlap(data["live_vis_stock"]))
         hb = len(t.overlap(data["vis_body"]))
-        near = [(data["vis_stock"].find_nearest(v)[3], v) for v in p.verts if v.z < 0.30]
+        near = [(data["live_vis_stock"].find_nearest(v)[3], v) for v in p.verts if v.z < 0.30]
         d, v = min(near, key=lambda e: e[0])
         checks[side, name] = (hs, hb, round(d / MM, 2), tuple(round(c, 3) for c in v))
 

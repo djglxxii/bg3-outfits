@@ -23,8 +23,13 @@
     },
     {
       "status": "ok",
+      "check": "no folded UV triangles",
+      "detail": ""
+    },
+    {
+      "status": "ok",
       "check": "texel density",
-      "detail": "4699 texels/m at 2048; target at least 1300"
+      "detail": "5162 texels/m at 2048; target at least 1300"
     },
     {
       "status": "ok",
@@ -34,7 +39,7 @@
     {
       "status": "warn",
       "check": "edge length",
-      "detail": "95% of edges are under 15.1 mm; the repo guideline is about 10 mm at shoulders, elbows, hips and knees (elsewhere longer edges are fine)"
+      "detail": "95% of edges are under 13.1 mm; the repo guideline is about 10 mm at shoulders, elbows, hips and knees (elsewhere longer edges are fine)"
     },
     {
       "status": "ok",
@@ -49,31 +54,33 @@
     {
       "status": "warn",
       "check": "faces point away from the body",
-      "detail": "98 faces within 3 cm of the skin face into it; recalculate normals unless they are a deliberate inner rim or two-sided card"
+      "detail": "397 faces within 3 cm of the skin face into it; recalculate normals unless they are a deliberate inner rim or two-sided card"
     }
   ],
   "metrics": {
-    "vertices": 496,
-    "faces": 242,
-    "uv_fill_percent": 13.3,
+    "vertices": 896,
+    "faces": 874,
+    "uv_fill_percent": 14.4,
     "uv_overlap_percent": 0.0,
-    "texels_per_metre_at_2048": 4699,
-    "triangles": 484,
-    "edge_length_p95_mm": 15.1,
-    "edges_over_15mm_percent": 5.2,
+    "uv_folded_triangles": 0,
+    "uv_triangles_wound_against_their_side": 0,
+    "texels_per_metre_at_2048": 5162,
+    "triangles": 1756,
+    "edge_length_p95_mm": 13.1,
+    "edges_over_15mm_percent": 0.0,
     "self_intersecting_faces": 0,
     "body": "HUM_F_NKD_Body_A_Mesh",
     "rest_offset_mm": {
-      "p5": 5.1,
-      "median": 7.9,
-      "p95": 12.8
+      "p5": 5.4,
+      "median": 8.0,
+      "p95": 13.5
     },
-    "inward_facing_faces_near_body": 98
+    "inward_facing_faces_near_body": 397
   },
   "poses": {},
   "summary": {
     "fail": 1,
     "warn": 2,
-    "ok": 7
+    "ok": 8
   }
 }

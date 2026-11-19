@@ -189,9 +189,14 @@ def _uv_winding(mesh, uvd, world) -> tuple[int, int]:
     with (a) the rest of their UV island, and (b) the majority on their side of the body (world x).
     (a) is a fold: the triangle samples its texture mirrored and its tangents point backwards. Two causes
     seen on the Dorothy boots: a mirrored face whose UVs were extrapolated, and an n-gon that Blender
-    split in 3D across a UV outline that is concave. (b) also counts islands mirrored on purpose."""
+    split in 3D across a UV outline that is concave. (b) also counts islands mirrored on purpose.
+    Islands don't join across an edge on the mirror plane (both ends at world |x| < 0.01 mm) between faces on
+    opposite sides: a garment whose halves are welded at the centre and share UVs mirrors there on purpose
+    (Dorothy's corset, vest and shorts, 2026-11-18)."""
     tris = mesh.loop_triangles
     parent = list(range(len(tris)))
+    on_plane = {v.index for v in mesh.vertices if abs((world @ v.co).x) < 1e-5}
+    centre_x = [(world @ p.center).x for p in mesh.polygons]
 
     def find(i):
         while parent[i] != i:
@@ -211,6 +216,9 @@ def _uv_winding(mesh, uvd, world) -> tuple[int, int]:
             e2 = (loops[l2].vertex_index, round(uvd[l2].uv.x, 6), round(uvd[l2].uv.y, 6))
             j = seen.setdefault((e1, e2) if e1 < e2 else (e2, e1), ti)
             if j != ti:
+                if (e1[0] in on_plane and e2[0] in on_plane
+                        and (centre_x[t.polygon_index] > 0) != (centre_x[tris[j].polygon_index] > 0)):
+                    continue
                 parent[find(ti)] = find(j)
     island: dict = {}
     side: dict = {}

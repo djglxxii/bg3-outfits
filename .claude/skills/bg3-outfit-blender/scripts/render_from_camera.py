@@ -101,4 +101,17 @@ scene.render.image_settings.file_format = "PNG"
 scene.render.image_settings.color_mode = "RGBA"
 scene.render.filepath = str(bpy.path.abspath(opts["out"]))
 bpy.ops.render.render(write_still=True)
+if cam_j.get("flip_image"):
+    # A camera from `photo_match.py solve --mirror-x`: it sees the mirror-handed workbench model as the
+    # photo's mirror image, so flip the picture left to right.
+    import numpy as np
+    img = bpy.data.images.load(scene.render.filepath)
+    w, h = img.size
+    px = np.empty(w * h * 4, np.float32)
+    img.pixels.foreach_get(px)
+    img.pixels.foreach_set(px.reshape(h, w, 4)[:, ::-1].ravel())
+    img.filepath_raw = scene.render.filepath
+    img.file_format = "PNG"
+    img.save()
+    print("OUT flipped left to right (mirror-x camera)")
 print("OUT render", scene.render.filepath)

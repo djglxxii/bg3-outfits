@@ -1,179 +1,156 @@
-"""Dorothy stage 3a: original thigh-high stockings for HUM_F (welt, tube, and a footless ankle cuff).
+"""Dorothy clothes v2, stage 3a: thigh-high stockings for HUM_F with a lace welt and a footless cuff.
 
-Rings are fitted around the leg: each ring is the convex hull of the body's cross-section in that
-ring's plane (bridging hollows between toes, tendons and the Achilles), resampled at COLS angles
-and pushed out by the clearance. The body is queried for fit only; no body topology is copied.
+Redo of the 2026-11-15 stockings to the reference (projects/dorothy-outfit/review/stage1-redo-plan.md,
+approved 2026-11-18). Heights come from the turnaround's front view, read on grid crops and scaled between
+the crotch (z 0.95) and the knee joint (z 0.563): art/source/reference/turnaround-landmarks.json and
+review/stage2-reference-legs.png. All are [prelim] until the user approves the review sheet.
 
-Footless since 2026-11-17 (the user's choice, after the boots' Pants mask failed to hide the stocking
-foot in game; docs/validation.md, Dorothy mask test). As in Phantom of Ruins (docs/third-party-mod-study.md),
-nothing worn then lies under the boot: the tube ends at Z_END, below the body's lowest shins vertex
-(0.0954) so it covers all of the `shins` region the clothes hide, and above the boots' insole, inside
-the shaft. With FOOTLESS = False the old heel turn, foot and toe cap are built instead.
+Construction, per leg:
+- a lace welt (region 2) from the scalloped top down to under the thigh ribbon. It is a single layer: the
+  scallops and holes are cut out by alpha at stage 6, and skin shows through them (the thigh isn't masked).
+- the knit leg (region 1), fitted ring by ring, bridging hollows.
+- the footless cuff (region 3) inside the boot shaft, rolled like v1's.
+Rings are the convex hull of the body's section in each ring's plane, pushed out by the offset, with
+columns spaced evenly along the outline. Below z 0.30 every vertex is held inside the v1 stocking's surface,
+frozen in projects/dorothy-boots/art/source/stocking-under-boots.json, so the finished boots keep their
+clearance.
+
+Left first: the left leg's faces, then the right leg's, built in its own side-local frame (x mirrored) and
+fitted to its own side of the body, face for face with reversed winding (uvlib.mirror_uvs).
+
+The v1 stocking, when present, is moved to the hidden collection DOR_Garment_v1 as v1_DOR_Stockings.
 
   blender.cmd --background reference/game/workbench/dorothy.blend --python-exit-code 1
       --python tools/create_dorothy_stockings.py -- [--save]
 """
+import json
 import math
 import sys
+from pathlib import Path
 
 import bpy
 import numpy as np
 from mathutils import Vector
 from mathutils.bvhtree import BVHTree
 
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / ".claude/skills/bg3-outfit-blender/scripts"))
+import meshlib as ml  # noqa: E402
+
 ARGS = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
 SAVE = "--save" in ARGS
 NAME = "DOR_Stockings"
+MM = 0.001
 
-Z_TOP = 0.770        # stocking top on the thigh axis: 40% of crotch (0.912) -> knee (0.553), from the turnaround
-WELT = 0.045         # welt depth (photo: a wide soft band)
-Z_A = 0.110          # where the leg tube starts turning into the foot (FOOTLESS = False)
-FOOTLESS = True
-Z_END = 0.088        # footless: the tube's lower edge, 7 mm below the lowest shins vertex
-CUFF = 0.012         # footless: an ankle cuff standing out by WELT_EXTRA, with a rolled edge like the top
-COLS = 24            # columns around the leg; column 0 is the back seam / sole
+# Heights [prelim, turnaround front view, crotch 259 px = 0.95, knee 352 px = 0.563, 4.2 mm/px].
+Z_TOP = 0.778          # scallop peaks; stocking top read at 300.8 px = 0.776, the alpha valleys sit ~5 mm lower
+Z_WELT = 0.724         # lace welt to knit join, hidden under the ribbon (centre 0.721, 13 mm wide)
+Z_END = 0.088          # footless: as v1 (7 mm below the lowest shins vertex, inside the boot shaft)
+CUFF = 0.012           # as v1
+COLS = 40              # thigh ~0.50 m round: 12.5 mm; knee ~0.36 m: 9 mm (docs: ~1 cm at joints) [mine]
 RAYS = 120
-OFF_THIGH, OFF_LOW, WELT_EXTRA = 0.0040, 0.0030, 0.0012
-MIN_CLEAR = 0.0025   # no vertex closer than this to the skin after fitting
-CONCAVE_K = 4.0      # allowed lengthwise concavity (1/m): bridges shallow hollows, follows the calf/Achilles line
+OFF_THIGH, OFF_LOW, CUFF_EXTRA = 4.0 * MM, 3.0 * MM, 1.2 * MM      # as v1 (approved 2026-11-15)
+MIN_CLEAR = 2.5 * MM   # as v1
+CONCAVE_K = 4.0        # as v1: allowed lengthwise concavity (1/m)
+Z_HOLD, Z_FREE = 0.25, 0.30   # below Z_HOLD the stocking stays inside v1's surface; blended up to Z_FREE
+STEPS = ((0.67, 0.011), (0.44, 0.009), (0.21, 0.013), (0.0, 0.015))   # row step below each z [mine]
+WELT_STEP = 0.0075
+REGION_KNIT, REGION_WELT, REGION_CUFF = 1, 2, 3
 X = Vector((1.0, 0.0, 0.0))
 
 body = bpy.data.objects["HUM_F_NKD_Body_A_Mesh"]
 rig = bpy.data.objects["Armature"]
 if bpy.context.object and bpy.context.object.mode != "OBJECT":
     bpy.ops.object.mode_set(mode="OBJECT")
+
+
+# ------------------------------------------------------------------------------- keep v1 for comparison
+def archive_v1(name):
+    obj = bpy.data.objects.get(name)
+    if obj is None or obj.get("dor_v2"):
+        return False
+    coll = bpy.data.collections.get("DOR_Garment_v1")
+    if coll is None:
+        coll = bpy.data.collections.new("DOR_Garment_v1")
+        bpy.context.scene.collection.children.link(coll)
+    mw = obj.matrix_world.copy()
+    for c in list(obj.users_collection):
+        c.objects.unlink(obj)
+    coll.objects.link(obj)
+    for m in [m for m in obj.modifiers if m.type == "ARMATURE"]:
+        obj.modifiers.remove(m)
+    obj.parent = None
+    obj.matrix_world = mw
+    obj.name = obj.data.name = "v1_" + name
+    obj.hide_render = True
+    obj.hide_viewport = True
+    return True
+
+
+archived = archive_v1(NAME)
+
 mw = body.matrix_world
 BV = [mw @ v.co for v in body.data.vertices]
 body.data.calc_loop_triangles()
 bvh = BVHTree.FromPolygons(BV, [tuple(t.vertices) for t in body.data.loop_triangles], all_triangles=True)
 BVN = np.array([tuple(v) for v in BV])
+_frozen = json.loads((ROOT / "projects/dorothy-boots/art/source/stocking-under-boots.json").read_text())
+V1_LOW = BVHTree.FromPolygons([Vector(v) for v in _frozen["verts"]], [tuple(t) for t in _frozen["tris"]],
+                              all_triangles=True)
 
 
 def joint(name):
     return rig.matrix_world @ rig.data.bones[name].head_local
 
 
-def basis(T, side):
-    """Bk points to the back of the leg (and to the sole once T runs along the foot)."""
-    return Vector((0.0, T.z, -T.y)), X * side
-
-
-def convex_hull(points):
-    pts = sorted(set(points))
-    if len(pts) < 3:
-        return pts
-
-    def cross(o, a, b):
-        return (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0])
-
-    lower, upper = [], []
-    for p in pts:
-        while len(lower) >= 2 and cross(lower[-2], lower[-1], p) <= 0:
-            lower.pop()
-        lower.append(p)
-    for p in reversed(pts):
-        while len(upper) >= 2 and cross(upper[-2], upper[-1], p) <= 0:
-            upper.pop()
-        upper.append(p)
-    return lower[:-1] + upper[:-1]
-
-
-def centroid(poly):
-    area = cx = cy = 0.0
-    for (x0, y0), (x1, y1) in zip(poly, poly[1:] + poly[:1]):
-        c = x0 * y1 - x1 * y0
-        area += c
-        cx += (x0 + x1) * c
-        cy += (y0 + y1) * c
-    area *= 0.5
-    if abs(area) < 1e-12:
-        return (sum(p[0] for p in poly) / len(poly), sum(p[1] for p in poly) / len(poly)), 0.0
-    return (cx / (6 * area), cy / (6 * area)), abs(area)
-
-
-def hull_radius(poly, phi):
-    dx, dy = math.cos(phi), math.sin(phi)
-    best = None
-    for (x0, y0), (x1, y1) in zip(poly, poly[1:] + poly[:1]):
-        ex, ey = x1 - x0, y1 - y0
-        den = dx * ey - dy * ex
-        if abs(den) < 1e-12:
-            continue
-        t = (x0 * ey - y0 * ex) / den
-        s = (x0 * dy - y0 * dx) / den
-        if t > 0 and -1e-9 <= s <= 1 + 1e-9:
-            best = t if best is None else min(best, t)
-    return best
-
-
-def cast(S, T, Bk, Xs, multi, maxd, slab):
-    """Section points in the ring plane. `slab` adds parallel planes (offsets along T) whose hits are
-    projected onto the ring, so a ring encloses the body up to halfway to its neighbours."""
+def cast(S, Bk, Xs, maxd, slab):
+    """Section points in the ring's horizontal plane; `slab` adds planes above and below, projected onto
+    it, so a ring encloses the body up to halfway to its neighbours (v1)."""
     pts = []
     for shift in slab:
-        base = S + T * shift
+        base = S + Vector((0, 0, shift))
         for k in range(RAYS):
             a = math.tau * k / RAYS
-            d = Bk * math.cos(a) + Xs * math.sin(a)
-            origin, left = base.copy(), maxd
-            while left > 0:
-                hit, _, _, dist = bvh.ray_cast(origin, d, left)
-                if hit is None:
-                    break
-                q = hit - S
+            hit = bvh.ray_cast(base, Bk * math.cos(a) + Xs * math.sin(a), maxd)[0]
+            if hit is not None:
+                q = hit - base
                 pts.append((round(q.dot(Bk), 6), round(q.dot(Xs), 6)))
-                if not multi:
-                    break
-                left -= dist + 1e-4
-                origin = hit + d * 1e-4
     return pts
 
 
-def fit(S, T, side, multi, maxd, slab=(0.0,), iters=3):
-    Bk, Xs = basis(T, side)
-    for _ in range(iters):
-        pts = cast(S, T, Bk, Xs, multi, maxd, slab)
-        if len(pts) < 3:
-            return None
-        (ca, cb), _ = centroid(convex_hull(pts))
+def fit(S, side, slab):
+    """A ring at S.z: convex hull of the section, recentred, columns evenly spaced along the outline."""
+    Bk, Xs = Vector((0, -1, 0)), X * side
+    for _ in range(3):
+        hull = ml.hull2d(cast(S, Bk, Xs, 0.20, slab))
+        ca, cb = ml.poly_centroid(hull)
         S = S + Bk * ca + Xs * cb
-    hull = convex_hull(cast(S, T, Bk, Xs, multi, maxd, slab))
-    if len(hull) < 3:
-        return None
-    dense = [math.tau * k / 360 for k in range(360)]
-    rr = [hull_radius(hull, a) for a in dense]
-    if any(r is None for r in rr):
-        return None
-    # Angles that space the columns evenly along the outline (used on flat foot sections).
+    hull = ml.hull2d(cast(S, Bk, Xs, 0.20, slab))
+    dense = [math.tau * k / 720 for k in range(720)]
+    rr = [ml.ray_poly((0.0, 0.0), (math.cos(a), math.sin(a)), hull) for a in dense]
     pts = [(r * math.cos(a), r * math.sin(a)) for r, a in zip(rr, dense)]
     cum = [0.0]
     for p, q in zip(pts, pts[1:] + pts[:1]):
         cum.append(cum[-1] + math.dist(p, q))
-    phi_arc = [float(np.interp(cum[-1] * j / COLS, cum, dense + [math.tau])) for j in range(COLS)]
-    _, area = centroid(hull)
-    ring = {"S": S, "T": T.copy(), "Bk": Bk, "Xs": Xs, "hull": hull, "phi_arc": phi_arc, "area": area}
-    sample(ring, 0.0)
-    return ring
+    phi = [float(np.interp(cum[-1] * j / COLS, cum, dense + [math.tau])) for j in range(COLS)]
+    r = [ml.ray_poly((0.0, 0.0), (math.cos(a), math.sin(a)), hull) for a in phi]
+    return {"S": S, "Bk": Bk, "Xs": Xs, "phi": phi, "r": r}
 
 
-def sample(ring, w):
-    """Column angles: w=0 equal angles (leg), w=1 equal spacing along the outline (foot)."""
-    ring["phi"] = [(1 - w) * math.tau * j / COLS + w * pa for j, pa in enumerate(ring["phi_arc"])]
-    ring["r"] = [hull_radius(ring["hull"], p) for p in ring["phi"]]
-
-
-def leg_levels():
-    levels = [(Z_TOP, WELT_EXTRA), (Z_TOP - 0.022, WELT_EXTRA), (Z_TOP - WELT, WELT_EXTRA),
-              (Z_TOP - WELT - 0.004, 0.0)]
-    z = levels[-1][0]
-    z_low = Z_END + CUFF + 0.004 if FOOTLESS else Z_A
+def levels():
+    """(z, region, extra offset), top down. The welt rows are even; the leg's follow STEPS."""
+    out = []
+    n = max(2, round((Z_TOP - Z_WELT) / WELT_STEP))
+    for i in range(n + 1):
+        out.append((Z_TOP - (Z_TOP - Z_WELT) * i / n, REGION_WELT, 0.0))
+    z = Z_WELT
+    z_low = Z_END + CUFF + 0.004
     while z > z_low + 1e-6:
-        step = 0.011 if 0.45 <= z <= 0.66 else (0.015 if z < 0.21 else 0.025)
+        step = next(s for zz, s in STEPS if z > zz)
         z = max(z - step, z_low)
-        levels.append((z, 0.0))
-    if FOOTLESS:                                  # the cuff steps out over 4 mm, as the welt does at the top
-        levels += [(Z_END + CUFF, WELT_EXTRA), (Z_END, WELT_EXTRA)]
-    return levels
+        out.append((z, REGION_KNIT, 0.0))
+    out += [(Z_END + CUFF, REGION_CUFF, CUFF_EXTRA), (Z_END, REGION_CUFF, CUFF_EXTRA)]
+    return out
 
 
 def leg_centre(z, sfx):
@@ -182,193 +159,77 @@ def leg_centre(z, sfx):
     return a.lerp(b, (a.z - z) / (a.z - b.z))
 
 
-def build_leg(side):
-    sfx = "_L" if side > 0 else "_R"
-    down = Vector((0, 0, -1))
-    rings = []
-    levels = leg_levels()
-    zs = [z for z, _ in levels]
-    for i, (z, extra) in enumerate(levels):
-        above = (zs[i - 1] - z) / 2 if i > 0 else 0.0
-        below = (z - zs[i + 1]) / 2 if i + 1 < len(zs) else 0.0
-        ring = fit(leg_centre(z, sfx), down, side, False, 0.20, slab=(-above, 0.0, below))
-        ring["S"].z = z  # recentring stays in the horizontal plane
-        ring["extra"] = extra
-        rings.append(ring)
-    if FOOTLESS:
-        return rings, None, None, {"rings": len(rings), "end_z": Z_END}
-
-    # The foot's centre line, from vertical sections across the midfoot.
-    ankle = joint("Ankle" + sfx)
-    centres = []
-    for y in np.arange(-0.005, 0.0451, 0.01):
-        ring = fit(Vector((ankle.x, y, 0.035)), Vector((0, 1, 0)), side, True, 0.09)
-        if ring:
-            centres.append(ring["S"])
-    ys = np.array([c.y for c in centres])
-    k, z0 = np.polyfit(ys, np.array([c.z for c in centres]), 1)
-    kx, x0 = np.polyfit(ys, np.array([c.x for c in centres]), 1)
-
-    # Heel turn: a circular arc tangent to the leg axis at A and to the foot line.
-    A = rings[-1]["S"]
-    r = (A.z - z0 - k * A.y) / (math.sqrt(1 + k * k) + k)
-    cy, cz = A.y + r, A.z
-    theta_end = math.acos(-k / math.sqrt(1 + k * k))
-    B_y = cy - r * math.cos(theta_end)
-    # Rings are spaced by the outside of the bend (the heel), which is ~6 cm beyond the spine.
-    n_arc = max(8, round((r + 0.06) * theta_end / 0.011))
-    half_out = (r + 0.06) * theta_end / n_arc / 2
-    for i in range(1, n_arc + 1):
-        th = theta_end * i / n_arc
-        S = Vector((A.x + (x0 + kx * B_y - A.x) * i / n_arc, cy - r * math.cos(th), cz - r * math.sin(th)))
-        ring = fit(S, Vector((0, math.sin(th), -math.cos(th))), side, False, 0.15, slab=(-half_out, 0.0, half_out))
-        ring["extra"] = 0.0
-        rings.append(ring)
-
-    # Foot to the toes: the spine levels out over the ball so the toes are cut by upright planes,
-    # then a rounded toe cap pointing straight ahead.
-    Y1, Y2 = 0.035, 0.070
-    y = B_y
-    z_line = z0 + k * B_y
-    last_area = None
-    while True:
-        step = 0.013 if y < Y1 else 0.006
-        y += step
-        b = min(1.0, max(0.0, (y - Y1) / (Y2 - Y1)))
-        b = b * b * (3 - 2 * b)
-        T = Vector((0, 1, k * (1 - b))).normalized()
-        z_line += k * (1 - b) * step
-        ring = fit(Vector((x0 + kx * y, y, z_line)), T, side, True, 0.09, slab=(-step / 2, 0.0, step / 2))
-        if ring is None or ring["area"] < 8e-5:
-            break
-        ring["extra"] = 0.0
-        rings.append(ring)
-        z_line = ring["S"].z
-        last_area = ring["area"]
-    # Even outline spacing phases in through the heel turn and is complete a few rings into the foot.
-    n_leg = len(levels)
-    for i, ring in enumerate(rings):
-        if i < n_leg:
-            w = 0.0
-        elif i < n_leg + n_arc:
-            w = 0.6 * (i - n_leg + 1) / n_arc
-        else:
-            w = min(1.0, 0.6 + 0.15 * (i - n_leg - n_arc + 1))
-        sample(ring, w)
-    tip_ring = rings[-1]
-    T_foot = tip_ring["T"]
-    S_L = tip_ring["S"]
-    near = BVN[(np.linalg.norm(BVN - np.array(S_L), axis=1) < 0.09) & (BVN[:, 0] * side > 0.02)]
-    d_tip = float(((near - np.array(S_L)) @ np.array(T_foot)).max())
-    info = {"arc_radius": round(r, 4), "arc_rings": n_arc, "turn_deg": round(math.degrees(theta_end), 1),
-            "foot_line": (round(z0, 4), round(k, 3), round(x0, 4), round(kx, 3)),
-            "rings": len(rings), "toe_area_cm2": round((last_area or 0) * 1e4, 2), "toe_reach_mm": round(d_tip * 1000, 1)}
-    return rings, T_foot, d_tip, info
-
-
-def offset_for(ring):
-    z = ring["S"].z
-    base = OFF_LOW + (OFF_THIGH - OFF_LOW) * min(1.0, max(0.0, (z - 0.50) / 0.06))
-    return base + ring.get("extra", 0.0)
+def offset_for(z, extra):
+    return OFF_LOW + (OFF_THIGH - OFF_LOW) * ml.smoothstep(0.50, 0.56, z) + extra
 
 
 def bridge_lengthwise(rings):
+    """v1: lift radii so the leg's lengthwise profile is never more concave than CONCAVE_K."""
     s = [0.0]
     for a, b in zip(rings, rings[1:]):
         s.append(s[-1] + (b["S"] - a["S"]).length)
     R = np.array([ring["r"] for ring in rings])
+    R0 = R.copy()
     for _ in range(60):
         for i in range(1, len(rings) - 1):
             f = (s[i] - s[i - 1]) / (s[i + 1] - s[i - 1])
-            interp = R[i - 1] * (1 - f) + R[i + 1] * f
             slack = 0.5 * CONCAVE_K * (s[i] - s[i - 1]) * (s[i + 1] - s[i])
-            R[i] = np.maximum(R[i], interp - slack)
-    lifted = float((R - np.array([ring["r"] for ring in rings])).max())
+            R[i] = np.maximum(R[i], R[i - 1] * (1 - f) + R[i + 1] * f - slack)
     for ring, row in zip(rings, R):
         ring["r"] = list(row)
-    return lifted
+    return float((R - R0).max())
 
 
-def leg_geometry(side, verts, faces, uv_cols):
-    rings, T_foot, d_tip, info = build_leg(side)
-    info["max_bridge_lift_mm"] = round(bridge_lengthwise(rings) * 1000, 1)
-    index_rows = []
+def build_leg(side, part):
+    """One leg into `part` (left: outward faces; right: the same faces reversed, built mirrored)."""
+    sfx = "_L" if side > 0 else "_R"
+    lv = levels()
+    zs = [z for z, _, _ in lv]
+    rings = []
+    for i, (z, region, extra) in enumerate(lv):
+        above = (zs[i - 1] - z) / 2 if i > 0 else 0.0
+        below = (z - zs[i + 1]) / 2 if i + 1 < len(zs) else 0.0
+        ring = fit(leg_centre(z, sfx), side, (-below, 0.0, above))
+        ring["S"].z = z
+        ring.update(region=region, extra=extra)
+        rings.append(ring)
+    lift = bridge_lengthwise(rings)
+    rows = []
 
-    def add_ring(S, Bk, Xs, phis, radii):
-        row = []
-        for phi, radius in zip(phis, radii):
-            verts.append(S + (Bk * math.cos(phi) + Xs * math.sin(phi)) * radius)
-            row.append(len(verts) - 1)
-        index_rows.append(row)
+    def add_ring(S, ring, radii):
+        rows.append([part.add([S + (ring["Bk"] * math.cos(p) + ring["Xs"] * math.sin(p)) * r], [])
+                     for p, r in zip(ring["phi"], radii)])
 
-    top = rings[0]
-    top_r = [r + offset_for(top) for r in top["r"]]
-    # Rolled top edge: an inner lip and the fold, then the welt and the leg.
-    add_ring(top["S"] + Vector((0, 0, -0.0016)), top["Bk"], top["Xs"], top["phi"], [r - 0.0026 for r in top_r])
-    add_ring(top["S"] + Vector((0, 0, 0.0011)), top["Bk"], top["Xs"], top["phi"], [r - 0.0012 for r in top_r])
     for ring in rings:
-        off = offset_for(ring)
-        add_ring(ring["S"], ring["Bk"], ring["Xs"], ring["phi"], [r + off for r in ring["r"]])
-    if FOOTLESS:
-        # Rolled lower edge, the top's mirrored: the fold, then an inner lip turning back up.
-        end = rings[-1]
-        end_r = [r + offset_for(end) for r in end["r"]]
-        add_ring(end["S"] + Vector((0, 0, -0.0011)), end["Bk"], end["Xs"], end["phi"], [r - 0.0012 for r in end_r])
-        add_ring(end["S"] + Vector((0, 0, 0.0016)), end["Bk"], end["Xs"], end["phi"], [r - 0.0026 for r in end_r])
-        first_face = len(faces)
-        for a, b in zip(index_rows, index_rows[1:]):
-            for j in range(COLS):
-                k = (j + 1) % COLS
-                faces.append((a[j], a[k], b[k], b[j]))
-        uv_cols.append([row[0] for row in index_rows])  # seam column
-        info["verts"] = len(index_rows) * COLS
-        return info, first_face, index_rows
-    # Toe cap: quarter-ellipse rings to an apex beyond the longest toe.
-    tip = rings[-1]
-    length = d_tip + OFF_LOW
-    tip_r = [r + OFF_LOW for r in tip["r"]]
-    for k in (1, 2, 3):
-        a = k / 4 * math.pi / 2
-        add_ring(tip["S"] + T_foot * (length * math.sin(a)), tip["Bk"], tip["Xs"], tip["phi"],
-                 [r * math.cos(a) for r in tip_r])
-    verts.append(tip["S"] + T_foot * length)
-    apex = len(verts) - 1
-
-    first_face = len(faces)
-    for a, b in zip(index_rows, index_rows[1:]):
+        add_ring(ring["S"], ring, [r + offset_for(ring["S"].z, ring["extra"]) for r in ring["r"]])
+    # Rolled lower edge inside the boot (v1): the fold, then an inner lip turning back up.
+    end = rings[-1]
+    end_r = [r + offset_for(Z_END, end["extra"]) for r in end["r"]]
+    add_ring(end["S"] + Vector((0, 0, -0.0011)), end, [r - 0.0012 for r in end_r])
+    add_ring(end["S"] + Vector((0, 0, 0.0016)), end, [r - 0.0026 for r in end_r])
+    regions = [ring["region"] for ring in rings] + [REGION_CUFF, REGION_CUFF]
+    for n, (a, b) in enumerate(zip(rows, rows[1:])):
+        tag = regions[n + 1]                      # a band takes its lower row's region: the welt ends at Z_WELT
         for j in range(COLS):
             k = (j + 1) % COLS
-            faces.append((a[j], a[k], b[k], b[j]))
-    last = index_rows[-1]
-    for j in range(COLS):
-        faces.append((last[j], last[(j + 1) % COLS], apex))
-    uv_cols.append([row[0] for row in index_rows] + [apex])  # seam column
-    info["verts"] = len(index_rows) * COLS + 1
-    return info, first_face, index_rows
+            f = (a[j], b[j], b[k], a[k])          # outward for the left leg (phi runs back -> outer -> front)
+            part.faces.append(f if side > 0 else tuple(reversed(f)))
+            part.tags.append(tag)
+    return rows, rings, lift
 
 
-verts, faces, seams = [], [], []
-infos, legs = {}, []
+part = ml.Part()
+legs = []
 for side in (1, -1):
-    info, first_face, rows = leg_geometry(side, verts, faces, seams)
-    infos["L" if side > 0 else "R"] = info
-    legs.append((first_face, rows))
+    f0 = len(part.faces)
+    rows, rings, lift = build_leg(side, part)
+    legs.append(dict(side=side, f0=f0, f1=len(part.faces), rows=rows, rings=rings, lift=lift))
+verts = part.verts
+faces = part.faces
 
-# Outward winding, per leg: a welt face must point away from the centre of its ring.
-flipped = []
-bounds = [legs[0][0], legs[1][0], len(faces)]
-for n, (first_face, rows) in enumerate(legs):
-    face = faces[first_face + 3 * COLS + 5]
-    pts = [verts[i] for i in face]
-    normal = (pts[1] - pts[0]).cross(pts[2] - pts[0])
-    centre = sum(pts, Vector()) / len(pts)
-    axis = sum((verts[i] for i in rows[3]), Vector()) / COLS
-    if normal.dot(centre - axis) < 0:
-        faces[bounds[n]:bounds[n + 1]] = [tuple(reversed(f)) for f in faces[bounds[n]:bounds[n + 1]]]
-        flipped.append(n)
 
-# --- clearance: no vertex nearer the skin than MIN_CLEAR (pushes along the skin normal) -----------
-def clearance():
+# ------------------------------------------------------------------------------- fitting passes (v1)
+def clearance_pass():
     moved = 0
     for i, co in enumerate(verts):
         point, normal, _, _ = bvh.find_nearest(co)
@@ -379,203 +240,150 @@ def clearance():
     return moved
 
 
-# --- Taubin smoothing (no shrinkage) evens out hull facets and clearance bumps --------------------
 fixed = set()
-for _, rows in legs:
-    for row in rows[:3] + (rows[-3:] if FOOTLESS else []):  # rolled lips, folds and welt/cuff edges stay crisp
+for leg in legs:
+    for row in leg["rows"][:1] + leg["rows"][-3:]:      # the top edge and the rolled cuff stay as built
         fixed.update(row)
-neighbours = [set() for _ in verts]
+nb = [set() for _ in verts]
 for f in faces:
     for a, b in zip(f, f[1:] + f[:1]):
-        neighbours[a].add(b)
-        neighbours[b].add(a)
+        nb[a].add(b)
+        nb[b].add(a)
 free = [i for i in range(len(verts)) if i not in fixed]
-nb = [list(neighbours[i]) for i in range(len(verts))]
+nbl = [list(s) for s in nb]
 
 
 def taubin(rounds, lam=0.5, mu=-0.53):
     P = np.array([tuple(v) for v in verts])
     for _ in range(rounds):
         for factor in (lam, mu):
-            avg = np.array([P[nb[i]].mean(axis=0) for i in free])
+            avg = np.array([P[nbl[i]].mean(axis=0) for i in free])
             P[free] += factor * (avg - P[free])
     for i in free:
         verts[i] = Vector(P[i])
 
 
-pushed = clearance()
+pushed = clearance_pass()
 taubin(10)
-pushed += clearance()
+pushed += clearance_pass()
 
-# --- body points poking through between stocking vertices: push those faces out ------------------
-covered = BVN[(BVN[:, 2] < Z_TOP - 0.01) & (BVN[:, 2] > (Z_END + 0.004 if FOOTLESS else -1.0))]
+covered = BVN[(BVN[:, 2] < Z_WELT) & (BVN[:, 2] > Z_END + 0.004)]
 poke_rounds = []
 for _ in range(8):
     gtree = BVHTree.FromPolygons(verts, faces, all_triangles=False)
-    shift = {}
-    pokes = 0
+    shift, pokes = {}, 0
     for p in covered:
         point = Vector(p)
         hit, normal, face, dist = gtree.find_nearest(point)
         if hit is None or dist > 0.03:
             continue
-        # Face normals point out of the leg; a body point on their outer side shows through.
         out = (point - hit).dot(normal)
         if out > -0.0015:
             pokes += 1
             for vi in faces[face]:
-                need = out + 0.0025
-                shift[vi] = max(shift.get(vi, 0.0), need)
+                shift[vi] = max(shift.get(vi, 0.0), out + 0.0025)
     poke_rounds.append(pokes)
     if not pokes:
         break
     for vi, amount in shift.items():
         point, normal, _, _ = bvh.find_nearest(verts[vi])
         verts[vi] = verts[vi] + normal * amount
-    taubin(1)      # spread each push over its neighbours instead of leaving a bump
-    clearance()
+    taubin(1)
+    clearance_pass()
 
 
-# --- the cuff: no ring chord across the body's section -------------------------------------------
-def cuff_chords():
-    """The poke pass tests body vertices, and only above the cuff's fold. At the back of the heel the body
-    has long edges from z 0.067 up to the shins seam (0.096) with no vertex in the cuff's band, and the
-    24-column ring cut that corner between two columns by about its clearance (the clothes pose check
-    found 16 crossings at rest). Per bottom row, and halfway between the cuff's rows, cast the body's
-    section at that height from the ring's centre and push both vertices of any chord nearer the outermost
-    hit than `margin` outward, radially. Then keep the rolled edge's order: end ring outside the fold
-    outside the lip. Returns the largest push per check, mm."""
-    if not FOOTLESS:
-        return {}
-    report = {}
-    for n, (_, rows) in enumerate(legs):
-        r5, r4, r3, fold, lip = rows[-5:]        # leg, cuff top, end ring, fold, lip
-        checks = [(r5, r5, 0.0, 0.0015), (r5, r4, 0.5, 0.0015), (r4, r4, 0.0, 0.0015), (r4, r3, 0.5, 0.0015),
-                  (r3, r3, 0.0, 0.0015), (fold, fold, 0.0, 0.0015), (lip, lip, 0.0, 0.0010)]
-        for c, (ra, rb, t, margin) in enumerate(checks):
-            worst = 0.0
-            for _ in range(6):
-                P = [verts[a].lerp(verts[b], t) for a, b in zip(ra, rb)]
-                C = sum(P, Vector()) / COLS
-                reach = max((p - C).xy.length for p in P) + 0.01
-                push = {}
-                for k in range(360):
-                    d = Vector((math.cos(math.tau * k / 360), math.sin(math.tau * k / 360), 0.0))
-                    origin, left, outer = C.copy(), reach, None
-                    while left > 0:
-                        hit, _, _, dist = bvh.ray_cast(origin, d, left)
-                        if hit is None:
-                            break
-                        outer = (hit - C).xy.length
-                        left -= dist + 1e-4
-                        origin = hit + d * 1e-4
-                    if outer is None:
-                        continue
-                    for j in range(COLS):
-                        e = (P[(j + 1) % COLS] - P[j]).xy
-                        w = (P[j] - C).xy
-                        den = d.x * e.y - d.y * e.x
-                        if abs(den) < 1e-12:
-                            continue
-                        s, u = (w.x * e.y - w.y * e.x) / den, (w.x * d.y - w.y * d.x) / den
-                        if s > 0 and -1e-9 <= u <= 1 + 1e-9:
-                            need = outer + margin - s
-                            if need > 1e-5:
-                                for jj in (j, (j + 1) % COLS):
-                                    push[jj] = max(push.get(jj, 0.0), need)
-                            break
-                if not push:
-                    break
-                for jj, amount in push.items():
-                    worst = max(worst, amount)
-                    for row in ((ra,) if ra is rb else (ra, rb)):
-                        v = verts[row[jj]]
-                        radial = (v - C).xy.normalized()
-                        verts[row[jj]] = v + Vector((radial.x, radial.y, 0.0)) * amount * 1.02
-            report[f"{'LR'[n]}{c}"] = round(worst * 1000, 2)
-        C = sum((verts[i] for i in r3), Vector()) / COLS
-        for j in range(COLS):                    # the rolled edge keeps its order, outermost first
-            for outer_row, inner_row in ((fold, lip), (r3, fold)):
-                o, i = verts[outer_row[j]], verts[inner_row[j]]
-                ro, ri = (o - C).xy.length, (i - C).xy.length
-                if ro < ri + 0.0006:
-                    radial = (o - C).xy.normalized()
-                    verts[outer_row[j]] = o + Vector((radial.x, radial.y, 0.0)) * (ri + 0.0006 - ro)
-    return report
+# ------------------------------------------------------------------------------- hold inside v1 below the boots
+def hold_inside_v1():
+    """Below Z_FREE, pull each vertex in along its ring's radius to the v1 surface (fully below Z_HOLD,
+    allowing a growing excess up to Z_FREE). The boots were shaped around v1. Returns the largest pull, mm."""
+    worst = 0.0
+    for leg in legs:
+        for row, ring in zip(leg["rows"], leg["rings"] + [leg["rings"][-1]] * 2):
+            C = Vector((ring["S"].x, ring["S"].y, 0.0))
+            for vi in row:
+                v = verts[vi]
+                if v.z >= Z_FREE:
+                    continue
+                c = Vector((C.x, C.y, v.z))
+                d = (v - c)
+                r = d.length
+                if r < 1e-6:
+                    continue
+                d /= r
+                r1, origin, left = None, c.copy(), 0.25      # the outermost v1 surface (past the cuff's lip)
+                while left > 0:
+                    hit, _, _, dist = V1_LOW.ray_cast(origin, d, left)
+                    if hit is None:
+                        break
+                    r1 = (hit - c).length
+                    left -= dist + 1e-5
+                    origin = hit + d * 1e-5
+                if r1 is None:
+                    continue
+                allow = r1 + max(0.0, r - r1) * ml.smoothstep(Z_HOLD, Z_FREE, v.z)
+                if r > allow:
+                    worst = max(worst, r - allow)
+                    verts[vi] = c + d * allow
+    return worst / MM
 
 
-cuff_pushes = cuff_chords()
+held_mm = hold_inside_v1()
 
 
-# --- object -------------------------------------------------------------------------------------
-old = bpy.data.objects.get(NAME)
-if old is not None:
-    bpy.data.objects.remove(old, do_unlink=True)
-mesh = bpy.data.meshes.new(NAME)
-mesh.from_pydata([tuple(v) for v in verts], [], faces)
-mesh.update()
-outward = [n for n, (first_face, rows) in enumerate(legs)
-           if mesh.polygons[first_face + 3 * COLS + 5].normal.dot(
-               mesh.polygons[first_face + 3 * COLS + 5].center
-               - sum((mesh.vertices[i].co for i in rows[3]), Vector()) / COLS) > 0]
-assert outward == [0, 1], f"legs with outward normals: {outward}"
-flip_right = flipped
-for p in mesh.polygons:
-    p.use_smooth = True
+def reroll_cuff():
+    """Rebuild the rolled lower edge from the held end ring, so the fold and the lip stay inside it."""
+    for leg in legs:
+        end, fold, lip = leg["rows"][-3:]
+        C = sum((verts[i] for i in end), Vector()) / COLS
+        for e, f_, l_ in zip(end, fold, lip):
+            v = verts[e]
+            radial = Vector(((v - C).x, (v - C).y, 0.0)).normalized()
+            verts[f_] = v + radial * -0.0012 + Vector((0, 0, -0.0011))
+            verts[l_] = v + radial * -0.0026 + Vector((0, 0, 0.0016))
 
-obj = bpy.data.objects.new(NAME, mesh)
-bpy.data.collections["DOR_Garment"].objects.link(obj)
-mat = bpy.data.materials.get("DOR_Outfit") or bpy.data.materials.new("DOR_Outfit")
-mat.diffuse_color = (0.92, 0.92, 0.95, 1.0)
-mesh.materials.append(mat)
 
-# Provisional UVs: seam down the back and sole and around the rolled top, angle-based unwrap.
-seam_pairs = set()
-for col in seams:
-    for a, b in zip(col, col[1:]):
-        seam_pairs.add(frozenset((a, b)))
-for e in mesh.edges:
-    e.use_seam = frozenset(e.vertices) in seam_pairs
-bpy.context.view_layer.objects.active = obj
-for o in bpy.context.view_layer.objects:
-    o.select_set(o is obj)
-mesh.uv_layers.new(name="UVMap")
-bpy.ops.object.mode_set(mode="EDIT")
-bpy.ops.mesh.select_all(action="SELECT")
-bpy.ops.uv.unwrap(method="ANGLE_BASED", margin=0.01)
-bpy.ops.object.mode_set(mode="OBJECT")
+reroll_cuff()
 
-# --- report -------------------------------------------------------------------------------------
-offs = []
-for v in mesh.vertices:
-    point, normal, _, _ = bvh.find_nearest(v.co)
-    offs.append((v.co - point).dot(normal) * 1000)
-offs = np.array(offs)
-mesh.calc_loop_triangles()
-print("OUT legs", infos)
-print(f"OUT verts {len(mesh.vertices)} tris {len(mesh.loop_triangles)} pushed {pushed} flipped {flip_right} "
-      f"body pokes per round {poke_rounds}")
-# Sharp folds: edges whose faces meet at more than 25 degrees (ignoring the rolled top and toe apex).
-import bmesh  # noqa: E402
-bm = bmesh.new()
-bm.from_mesh(mesh)
-sharp = [(round(math.degrees(e.calc_face_angle()), 1), tuple(round(c, 3) for c in (e.verts[0].co + e.verts[1].co) / 2))
-         for e in bm.edges if len(e.link_faces) == 2 and e.calc_face_angle() > math.radians(25)
-         and min(v.co.z for v in e.verts) < Z_TOP - 0.006
-         and not (FOOTLESS and max(v.co.z for v in e.verts) < Z_END + 0.004)]
-bm.free()
-print("OUT sharp edges", len(sharp), sorted(sharp, reverse=True)[:8])
-zones = {}
-for angle, (x, y, z) in sharp:
-    zone = ("toes" if y > 0.06 and z < 0.06 else "foot" if z < 0.06 else "heel/ankle" if z < 0.16 else
-            "knee" if 0.45 < z < 0.66 else "leg")
-    zones.setdefault(zone, []).append(angle)
-print("OUT sharp by zone", {k: (len(v), max(v)) for k, v in zones.items()})
+# ------------------------------------------------------------------------------- object and checks
+for leg, side in zip(legs, (1, -1)):                    # outward check on a welt face of each leg
+    f = faces[leg["f0"] + 2 * COLS + COLS // 2]
+    n = ml.newell(verts, f)
+    c = sum((verts[i] for i in f), Vector()) / len(f)
+    axis = sum((verts[i] for i in leg["rows"][2]), Vector()) / COLS
+    assert n.dot(c - axis) > 0, f"leg {side}: faces point inward"
+nl = legs[0]["f1"]
+assert legs[1]["f1"] - legs[1]["f0"] == nl, "left and right legs differ in face count"
+
+obj, tris = ml.make_object(NAME, part, "DOR_Garment", "DOR_Outfit", tag_attr="DOR_Region")
+obj["dor_v2"] = True
+obj.data.materials[0].diffuse_color = (0.92, 0.92, 0.95, 1.0)
+
+V, T = ml.world_mesh(obj, triangles=True)
+own, _ = ml.crossings({NAME: (V, T)})
+stree = BVHTree.FromPolygons(V, T, all_triangles=True)
+body_cross = len(stree.overlap(bvh))
+offs = ml.skin_offsets(V, bvh)
+welt = [i for i, v in enumerate(V) if v.z > Z_WELT - 0.002]
+print("OUT v1 archived" if archived else "OUT v1 already archived")
+print(f"OUT tris {tris} ({tris // 2} a leg) verts {len(V)} rows {len(legs[0]['rows'])} cols {COLS}")
+print(f"OUT self crossings {own[NAME]} body crossings {body_cross} pushed {pushed} pokes {poke_rounds} "
+      f"bridge lift mm {[round(l['lift'] * 1000, 1) for l in legs]} held inside v1 (max pull mm) {held_mm:.2f}")
 print("OUT offset mm p1 %.1f p5 %.1f median %.1f p95 %.1f max %.1f" % tuple(np.percentile(offs, [1, 5, 50, 95, 100])))
-low = [tuple(t.vertices) for t in mesh.loop_triangles if min(mesh.vertices[i].co.z for i in t.vertices) < 0.2]
-low_tree = BVHTree.FromPolygons([v.co for v in mesh.vertices], low, all_triangles=True)
-print("OUT cuff chord pushes (mm, per leg and check: leg, mid, cuff top, mid, end, fold, lip)", cuff_pushes,
-      "| crossings with the body below 0.2 m:", len(low_tree.overlap(bvh)))
+print("OUT welt offset mm p5 %.1f median %.1f" % tuple(np.percentile(offs[welt], [5, 50])))
+
+# The boots, against what stays visible of the new stocking (z < 0.35), as the boots' own report does.
+vis = [t for t in T if all(V[i].z < 0.35 for i in t)]
+vtree = BVHTree.FromPolygons(V, vis, all_triangles=True)
+boot_report = {}
+for bn in ("DOR_BootUpper", "DOR_BootSole", "DOR_BootFacings", "DOR_BootEyelets", "DOR_BootLaces"):
+    bo = bpy.data.objects.get(bn)
+    if bo is None:
+        continue
+    BVb, BTb = ml.world_mesh(bo, triangles=True)
+    hits = len(BVHTree.FromPolygons(BVb, BTb, all_triangles=True).overlap(vtree))
+    d, p = ml.clearance([v for v in BVb if v.z < 0.30], vtree)
+    boot_report[bn] = (hits, round(d, 2), tuple(round(c, 3) for c in p))
+print("OUT boots vs new stocking (crossings, min mm, where):", boot_report)
 if SAVE:
     bpy.ops.wm.save_mainfile()
     print("OUT saved", bpy.data.filepath)

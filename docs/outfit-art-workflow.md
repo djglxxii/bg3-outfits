@@ -95,7 +95,8 @@ shorts. Metres, z above the soles, +x the body's left, +y its front:
 | Gluteal fold | z 0.92–0.93 |
 | Buttock, furthest back | y −0.129 at z 1.0 |
 | Inner thigh | x 0.010–0.016 at z 0.86–0.94: the thighs almost touch |
-| Bust apex | (±0.065, 0.159, 1.37) |
+| Breast, most forward point | (±0.065, 0.159, 1.369); the front is nearly flat (y 0.155–0.159) from z 1.35 to 1.39 |
+| Nipple | a 2.7 mm bump at (±0.089, 0.157, 1.390), found 2026-11-18. Not the most forward point: key cups and coverage to it |
 | Underbust fold | z 1.32 under the apex, curving up to 1.335 at the breast's inner and outer edges |
 | Cleavage | 3.6 cm deep at the apex height (sternum y 0.123) |
 | Armpit | z 1.405; below 1.40 the A-pose arm is at least 3 cm from the torso side |
@@ -169,6 +170,16 @@ Fit the garment on the reference body from `reference/game/bodies/`. Then check:
     shell faces along the edge, using the same quad diagonal with the winding
     reversed. Facings built from grid columns or edge perpendiculars cross each
     other at the armhole's lowest point and at the neck–shoulder corner.
+  - A piped edge (the v2 vest, 2026-11-18) takes its inward direction at each
+    edge vertex from the two boundary edges there: the cloth lies left of each
+    edge in its face's winding, seen from outside. Don't take it from the mean of
+    the face centres round the vertex. At the bottom of the side opening the
+    cloth wraps more than half way round the vertex, and the taller rows above
+    put that mean in the opening, which turned the bead into the cloth (63
+    crossings).
+  - Key the back armhole by x at each height and keep x monotonic up the
+    curve. One key 15 mm further out than its neighbours (a side-view angle,
+    psi 66 at z 1.40) folded 19 back quads and crossed the armhole's facing.
 - **Hardware and straps** (learned on Dorothy's belt):
   - Don't sink buttons, studs or loop ends into the cloth. The export joins every
     part into one mesh, and `check_garment.py` counts sunk parts as
@@ -188,10 +199,48 @@ Fit the garment on the reference body from `reference/game/bodies/`. Then check:
   - Where a belt end overlaps the belt, lay it over the belt and taper it into
     a thin edge. Don't let it rise out of the belt's volume: the faces would
     cross.
+- **Corsets** (learned on Dorothy's v2 corset, 2026-11-18,
+  `tools/create_dorothy_corset.py`):
+  - Key the cups to the nipple (body landmarks above), not to the breast's most
+    forward point. With the photo's heights at one scale, the neckline peaked at
+    1.387, under the nipple, and it showed in the review. The generator now
+    asserts coverage: the cup surface in front of the nipple and the top edge at
+    least 8 mm above it (15 mm in v2).
+  - Take heights from the photo region by region, anchored on body landmarks.
+    The cups and the band below the underbust needed different scales
+    (reference-matching.md, step 5).
+  - A neckline keyed on one side and mirrored needs a mirrored key past the
+    centre back. The monotone spline then has zero slope there; without it the
+    two halves met in a 5 mm V at the spine.
+  - Lace hanging from a turned hem: don't let its tapered ends get shorter than
+    the depth of its first visible ring plus a few millimetres. Shorter than
+    that, the rows climb back over the edge ring and fold (`check_garment`
+    FAILed 6 folded UV triangles at the ends).
 - **Ribbon bows:** lay the ribbon's width along the loop's sides, so the loop
   reads as a flat band. Stack the layers along the strap. With the width across
   the loop instead, it renders as wire. Run the tails out of slits in the knot's
   corners, so the knot covers where they start.
+  - A bow lying on a garment (Dorothy's thigh bows, redone 2026-11-18,
+    `tools/create_dorothy_stocking_bows.py`): sweep each loop's ribbon round a
+    teardrop outline in the surface's tangent plane, and lean its width out of
+    that plane by about 50°. From the front it reads as a puffy ring with its
+    opening showing, as in the turnaround and the photo. A flattened tube with
+    the opening facing up read as two flat wings, half the reference's height.
+  - Inside the knot, keep the loop a narrow strip standing straight out. Widen
+    and lean it only after it leaves the knot, so it clears the knot's walls and
+    the tails starting below it.
+  - Lay out parts round a leg by arc length at each point's own height. One
+    radius taken at the band made the tails about 20% narrower at the knee,
+    where the thigh is 60 mm across toward the bow instead of 76.
+  - A bow standing on a shoulder (Dorothy's vest bows, 2026-11-18,
+    `tools/create_dorothy_vest.py`): lay the loops out flat as above, then bend
+    each one up about the knot's open end, like a bend deformer in the plane
+    across the shoulder. Flat loops measured 19 mm tall against the
+    turnaround's ~40. Put the bend's pivot at the ribbon's mid-width and keep
+    the radius larger than half the width: the band bends edgewise, and points
+    further from the pivot than the radius turn inside out (8 crossings). The
+    surface rays fan out round the shoulder, so a 90° bend leans the loops
+    apart (75 mm front to back). 105° stands them upright: 55 × 36 × 35 mm.
 - **Closed boots over a masked foot** (learned on Dorothy's boots,
   `tools/create_dorothy_boots.py`):
   - Rings sampled straight off a solid with a flat cut at the insole line
@@ -218,6 +267,14 @@ Fit the garment on the reference body from `reference/game/bodies/`. Then check:
     triangulation of each quad. Mirroring the right boot reverses its faces,
     which splits non-planar quads along the other diagonal. One boot passed and
     the other crossed.
+  - The shaft and the pull tab are shaped from the stocking under them. Once the
+    boots were finished (textured, 1.0.0.4), that input was frozen on 2026-11-18,
+    before the clothes redo: the v1 stocking's triangles below z 0.40 are in
+    `projects/dorothy-boots/art/source/stocking-under-boots.json`. Built from that
+    file, the generator gives the saved boots with zero vertex movement. Its
+    clearance report still reads the live `DOR_Stockings`: 3.08–3.16 mm at the
+    collar and pull tab with v1. A new stocking must stay inside v1's surface
+    below the collar to keep that.
 
 `relax_folds` and `cloth_defects` in
 [texture_neon_campwear.py](../tools/texture_neon_campwear.py) count and smooth
@@ -238,8 +295,11 @@ them only as a check: both garments should report zero.
   seams and inseams. Smart UV Project fills only about 25% of the leotard's
   texture, because the piping broke into hundreds of small islands. Thin tubes
   such as piping and laces unwrap best as straight strips.
-- Island orientation is free when detail is baked from 3D. When hand-painting,
-  keep the fabric grain running the same way on every island.
+- Island orientation is free for detail without a direction (leather grain,
+  noise) baked from 3D. Weave and knit scans are sampled in real-world mm along
+  the UVs, so their grain follows the island: keep the garment's vertical running
+  up the map on every island (`uvlib.orient_islands`, then pack without rotation),
+  as for hand-painting.
 
 ### Dorothy boots UVs (stage 5, 2026-11-18)
 
@@ -280,6 +340,58 @@ images are in `projects/dorothy-boots/review/` (`uv-layout-stage5.png`,
   takes the UV of the nearest point on the left faces around the match, within its
   UV island. The report's `flipped_right` must be 0 as well.
 
+### Dorothy clothes UVs (stage 5, 2026-11-18)
+
+[`tools/uv_dorothy_outfit.py`](../tools/uv_dorothy_outfit.py) lays out the fifteen
+v2 clothes pieces on one 4096 map and writes `DOR_UVGroup`. Rerun it after any
+create or skin script. Review images are in `projects/dorothy-outfit/review/`
+(`outfit-v2-stage5-uv-layout.png`, `outfit-v2-stage5-checker-*.png`,
+`uv-report.json`, `uv-gate-check.json`).
+
+- **Result.** 0 overlaps, flips and zero-area faces; 58% fill. Texels/m: corset
+  front 5,721; denim, lace, ribbons and belt 4,577; stockings 3,204; metal 2,746;
+  hidden 1,373 (relative 1.25 / 1.0 / 0.7 / 0.6 / 0.3, the approved plan's).
+  Per-face spread p5–p95 is 0.96–1.04 in every group.
+- **Mirrored halves share UVs; one-off parts get their own.** Each piece is the
+  left half, its mirror, then a unique tail (the shorts' placket, belt tip, centre
+  back loop, cup cords, vest tab); the buckle and buttons are all unique. The
+  corset, vest and shorts are welded at x = 0, so the shared UVs meet there as a
+  mirror seam: a centre line in the checker, and in the texture.
+- **Construction lines are not seams.** The shorts' pelvis tube and leg annulus
+  meet in a ring above the crotch: a region boundary in the create script, but
+  no seam on real shorts. Seamed there, it showed as a stepped break 1.5 cm above
+  the cuff. Joined, and cut at the side seam and a short inseam, each half is a
+  front and a back panel, as in denim.
+- **A seam on a quad grid follows one column.** A shortest path along the hip's
+  widest line crossed columns in steps near the hem. The side seam now walks one
+  grid column through the widest point, up to the waistband fold and down to the
+  hem (0 jogs).
+- **Closed parts and tubes.** `uvlib.disc_cuts` opens every part that isn't a
+  disc along a cost (the stocking's back line, the inseam, under a bow's knot, the
+  low edge of the vest). A closed tube such as the corset's cup cords is cut
+  between its two farthest points; smart projection broke them into slivers
+  (corset: 105 islands down to 21).
+- **Folds, not stretch.** `uvlib.folded_islands` re-unwraps an island only when
+  it folds (a face against the island's winding, or a self-overlap). The old
+  stretch test flagged a bow tail's gathered start, and the re-projection broke the
+  tail into slivers. The tail's start still reads up to 3.1× in the report: tiny
+  faces inside the knot.
+- **Hidden by coverage.** Corset faces with the vest within 30 mm outward are
+  hidden (754 faces at 0.3), less one ring along the vest's edge, so the corset
+  keeps full detail where it peeks out.
+- **Upright islands** cost little: fill 61% → 58%, denim 4,690 → 4,577 texels/m.
+- **Overlap counting.** A texel centre lying exactly on an edge two faces share was
+  counted as an overlap, and an unrotated pack hit that from run to run (0 or 1
+  cell on the belt). `overlap_raster` now ignores centres within 0.001 px of an
+  edge. The pack itself also varies slightly between runs (fill 57.7–58.4%), so
+  the gate is re-run on the saved file.
+- **The side-winding check counts the one-off parts.** `check_garment`'s "UV
+  winding by side" warns about 2,032 triangles: exactly the unique parts' triangles
+  at x < 0 (166 buckle, 780 buttons, 1,086 in the tails). Since stage 7 the export
+  refuses only folds within a UV island (`check_garment._uv_winding`, which doesn't
+  join islands across the mirror plane); the side test is a refusal only for items
+  whose every part is a mirrored pair (`SIDED`: the boots).
+
 ### Dorothy boots textures (stage 6, 2026-11-18)
 
 [`tools/texture_dorothy_boots.py`](../tools/texture_dorothy_boots.py) writes the
@@ -306,6 +418,59 @@ boots' BM, NM, PM and MSK at 4096, plus the dye defaults in `art/material.json` 
 - **Review:** `render_dorothy_review.py --textured=<build dir> --pm=<PM.png>`
   renders the preview albedo (the shader's dye mix) and the OpenGL normal in Cycles.
   Section views are dropped, because Cycles renders a near-clip section black.
+
+### Dorothy clothes textures (stage 6, 2026-11-18)
+
+[`tools/texture_dorothy_outfit.py`](../tools/texture_dorothy_outfit.py) writes the
+clothes' BM, NM, PM and MSK at 4096 on the stage-5 UVs, the five dye defaults in
+`art/material.json` and `review/texture-report.json`. The bake (Cycles AO at 2048,
+128 samples) takes about 60 s and is cached in
+`reference/game/workbench/build-dorothy-outfit-tex/`; composing takes about 20 s.
+Review: `review/outfit-v2-stage6-textured.png` and `outfit-v2-stage6-vs-reference.png`.
+- **Sources.** Poly Haven `denim_fabric_04`, `crepe_satin` and `cotton_jersey`, plus
+  the boots' `leather_red_03` for the belt (all CC0, recorded with their physical
+  sizes in `art/source/cc0-materials.md`). Lace, embroidery, stitching, the stocking
+  net and the garter ribs are drawn per texel in mm.
+- **Lines are labelled by what they are.** Each piece's lines are measured over the
+  whole mesh and labelled: a boundary between region tags a and b (`10a + b`), the
+  mirror line, a same-region UV seam, a sharp edge (dihedral over 30°), or a free
+  edge (`100 + region`, split into top and bottom by which side the face lies). A
+  "field" measures, for chosen regions, the distance to the nearest of a chosen set
+  of lines and the arc length along it. Stitch rows, binding, boning channels,
+  scallops and the busk embroidery all follow real lines, across UV seams and onto
+  the mirrored half.
+- **Patterns are drawn in line charts.** Lace, the welt motifs and the embroidery are
+  signed-distance shapes (stems, leaves, flowers, knots, eyelets) in (arc length,
+  distance) coordinates. On a closed line the repeat is fitted to the length
+  (`L / round(L / P)`), so the pattern meets itself without a jump. A chain's
+  direction is set by its geometry (|x| of its ends), so both halves run the same way.
+- **Cut-outs.** BM alpha carries the lace eyelets and scallops and the welt net
+  (`CHAR_BASE_AlphaTest_2S`): 2.8% of the map below 128, plus a 160 px clear block.
+- **AO with the mirrored halves as occluders.** The bake keeps the left half and the
+  unique parts, and adds the mirrored faces as a separate object that is visible to
+  rays but isn't baked. Baking both halves into shared UVs would print one-sided
+  shadows (the belt tip's) onto both.
+- **What counts as seen for the dye solve.** Texels with AO 0.3 or less are left out
+  with the hidden group. The belt is a closed tube, and its back against the shorts
+  (AO about 0.05) had pulled the mean down until the leather default clipped at 1.17.
+- **One dye for two tones.** Accent_Color is solved on the ribbons; the embroidery
+  uses the same channel with a darker tone (0.52 against 0.86), so it reads as a
+  darker blue thread without a channel of its own.
+- **Result.** 0 undyed texels, no region clipped, BM saturation 0. NM tilt in
+  degrees: denim 3.1, satin 1.8, embroidery 8.6, ribbons 1.2, lace 4.2, knit 4.0,
+  belt 3.1, metal 0.5. Embroidery mean sRGB (0.25, 0.34, 0.41) against the target
+  (0.25, 0.32, 0.43).
+- **Review renders need absolute paths.** Blender resolves a relative image path
+  against the drive root in background mode ("Cannot read
+  reference\game\...\preview_albedo.png"). The preview material reads alpha as
+  channel-packed and cuts at 0.5, which approximates the game's cut-off.
+- **Export (stage 7).** The clothes keep these UVs (`TEXTURED`): 54,388 triangles;
+  the GLB has 35,738 vertices with 16-bit indices. 0 folded triangles and no FAIL in
+  the export scene. The WARNs are expected: shared UVs on the mirrored halves (97%
+  overlap), the 2,032 one-off triangles wound against their side, edge length, and
+  2,633 faces facing the body, the same faces the stage-3 piece checks reported
+  (2,626 in sum: vest 690, corset 643, belt 397, bows 426). `DOR_GarterHardware`
+  had been missing from the export's piece list since the redo; it is now included.
 
 ## 4. Texture maps
 
@@ -638,6 +803,41 @@ These come from Blender pose tests only and have not been seen in game.
 - **Clean:** rest, arms raised and forward to 75°, arms up to 100° (except two stud
   triangles by 1.8 mm), arms back and down, pelvis tilt, twist and contrapposto,
   spine bend forward, back, side and twist, leg out to the side and back.
+
+#### The v2 redo (2026-11-18)
+
+The rebuilt clothes have 15 pieces and 54.4k triangles, against v1's 16.1k. The skinning is on
+`skinlib`. The user approved it on 2026-11-18 after pose tests only; nothing has been seen in game.
+The scripts are `tools/skin_dorothy_outfit.py`, `tools/check_dorothy_outfit_poses.py` and
+`tools/render_dorothy_poses.py`. The results are in `projects/dorothy-outfit/review/outfit-stage4-check.json`.
+
+- **Compare depths, not counts, across rebuilds.** Crossing counts grow with triangle density. Against
+  v1 the hip-crease depths fell: sit 6.4 → 3.7 mm, kneel 13.1 → 6.8 mm. Their counts rose.
+- **Smooth a fitted shell where it bridges a crease, and nowhere else.** The v2 shorts span the
+  hollow under the buttock, the crotch and the groin. With the body's narrow pelvis-to-thigh blend
+  they folded on themselves: 22–58 crossings in walk, stride and leg-back, and 13 at the groin in
+  stride. Laplacian smoothing confined to those spans (10 passes at 0.5) cleared all of them. The
+  outer front hip crease keeps the body's own weights, as v1 found.
+- **Smooth a stocking only where the body hides it, with one exception at the back.** Smoothing above
+  the masked knee all round sank the inner knee 4 mm into the visible thigh in stride. Going up to
+  z 0.62 at the back only cleared the folds behind the knee in walk and leg-back.
+- **Trims copy their own shell.** Facings, the placket and the vest binding take the shell's weights
+  at the nearest shell point, rather than reading the skin. Read off the skin, they slid against the
+  shell at the back hem in walk (up to 121 crossings).
+- **A standing bow moves as one.** A rigid knot and loops (the vest's weights under the knot's
+  centre) stopped the knot bending round the shoulder and closing on the tails in arms-up (12–44
+  crossings, now 0).
+  - Tails at reference length (165/150 mm) work when weighted to what they lie on. They take the
+    vest, then the upper arm, smoothed along the tail (σ 6 mm). They are blended in from the knot's
+    weights over 4–30 mm. In six arm poses they crossed nothing.
+- **Frills follow the shorts more closely in v2: 1 mm, out to 8 mm.** That's down from 2–12 mm. With
+  the smoothed seat, a wider blend let the lace trail the thigh into the leg in stride.
+- **Sub-millimetre layers cross on facet differences, not on weights.** The placket's edge wall
+  stands 0.25 mm off the front panel. It crosses in pelvis-tilt, leg-side and bend-forward while the
+  placket's top stays at least 0.41 mm up. It is hidden; smoothing the fly didn't help, and made a
+  button cross by 1.8 mm.
+- **Stockings changed, boots unaffected.** With the v2 stocking skinned, the boots' 18-pose check
+  matched its v1-stocking result exactly (`boot-pose-check-v2-stocking.json`).
 
 ## 6. Build, deploy and test
 

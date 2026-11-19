@@ -21,9 +21,20 @@ run in Blender through `tools\bin\blender.cmd`.
 | `photo_match.py solve` | Solves the photo's camera from model/photo landmark pairs; prints the RMS and each landmark's residual |
 | `render_from_camera.py` | Renders chosen meshes from that camera, flat colours, transparent background |
 | `photo_match.py overlay` / `side` | The render's silhouette over the photo; photo and render side by side |
+| `photo_match.py sample` | Median sRGB and linear colour of patches at named pixels: palette swatches, lit patches of a part (stage 6 colour targets) |
+| `compare_sheet.py` | A labelled sheet of reference crops beside review-render crops, row by row, from a JSON layout (any review gate) |
 | `landmarks_from_empties.py` | Model landmarks from empties named `LM <name>`, for hand-modelled meshes |
 
 Generated garments write their own landmarks instead: `create_dorothy_boots.py -- --landmarks=<json>`.
+
+A drawn turnaround sheet has no camera to solve: its views disagree with each other, and its
+proportions aren't a real body's. Scale its front view by two body landmarks instead (crotch and knee
+for the legs), and compare with an orthographic front render. `tools/compare_dorothy_turnaround.py`
+does this. It shows the sheet, the model's outline over the sheet, and front renders of the new and old
+pieces, with the sheet's landmark heights drawn across all of them. Compare positions against each leg's
+own centre, not the image's: the Dorothy sheet stands with its legs 1.7 cm wider apart than HUM_F.
+Read sizes and angles from the photo too, where it shows the same part. On Dorothy the photo settled
+what the sheet's views disagreed on (the bows' angle and loops, 2026-11-18).
 
 ## 1. Inventory the image
 
@@ -101,6 +112,38 @@ phantom SDF wall).
    Exclude an ambiguous point with `--exclude` and see whether the rest agree.
 
 Dorothy's RMS went 23.5 → 17.9 → 11.5 px as the collar, welt, vamp and straps were corrected.
+
+**The workbench body is mirror-handed.** HUM_F's toes point to +y and its `_L` bones sit at +x, so a
+front camera shows `_L` on the image left, where a photo shows the wearer's left on the image right. No
+real camera can produce a mirror image. Without a fix, the Dorothy corset's solve put the camera behind
+the body. Name the photo's points by the wearer's side (`_R` on the image left) and pass `--mirror-x`.
+The solve then runs on the model mirrored in x, and `render_from_camera.py` flips its picture to match.
+A boot seen from one side doesn't need this; a front view of anything paired does. In-game the `_L`
+side is the character's left. The review sheets' front views are the mirror of what the game shows, so
+`compare_dorothy_turnaround.py` flips its renders.
+
+**Torso fronts are nearly flat landmark sets.** Points on the front of a torso lie close to one plane.
+A free solve turns the body or runs the focal length to its limit to fake proportions the model doesn't
+have: the corset's free solve gave a 52° yaw at the focal ceiling. Fix the direction with
+`--view=0,1,0` and a narrow `--fmin/--fmax`. The residuals then show the proportion differences
+directly: every point outward means the model is wider, the top low and the bottom high means it is
+shorter.
+
+**The photo's body is not HUM_F.** Map the photo's features onto the body's own landmarks, a region at a
+time. Don't use one scale for the whole garment. The Dorothy corset needed two:
+- below the underbust, 0.556 mm per px, to put the photo's seam in HUM_F's fold and keep the turnaround's
+  hem point
+- on the cups, 0.71 mm per px, the solve's body-width scale
+
+With the first scale throughout, the neckline peaked under HUM_F's nipple. Check coverage against the
+body itself. HUM_F's nipple is a 2.7 mm bump at (±0.089, 0.157, 1.390). The breast's most forward
+point, (±0.065, 0.159, 1.369), is not the nipple. Have the generator assert that the garment covers it.
+
+**Widths hidden by another layer.** The Dorothy photo's vest covers the corset's sides, so the photo's
+visible corset is only about 0.75–0.8 of the torso's half-width. Fractions of that visible width mapped
+onto HUM_F's full hull put the cup features in about the right place, because HUM_F's bust is wider set
+than the photo model's. Check every such mapping against a body landmark: the cup centre falls on the
+nipple. Don't assume the visible width is the body's width.
 
 ## 6. Render from the solved camera and compare
 

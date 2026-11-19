@@ -1,0 +1,234 @@
+{
+  "image": [
+    2170,
+    725
+  ],
+  "source": "dorothy-turnaround.png, read on 4-8x grid crops (photo_match.py grid), 2026-11-18",
+  "notes": [
+    "Pixels in the image's own coordinates. 'R' is the figure's right (image left in the front view).",
+    "The sheet is an AI-style turnaround: views disagree in places (bow angle, garters only in the front view, 6 fly buttons in the front view against 5 in the close-up and the photo).",
+    "Leg heights map to HUM_F by the fraction between the crotch (z 0.95) and the knee joint (z 0.563). The knee isn't crisp in any view: 346-358 px. 352 is used; +-6 px moves a thigh feature about 1.2 cm.",
+    "Garter columns and bow extents were found from pixel values (pale and blue pixels), 2026-11-18."
+  ],
+  "views": {
+    "front": {
+      "box": [
+        160,
+        10,
+        320,
+        500
+      ],
+      "body": {
+        "crotch": [
+          238.5,
+          259
+        ],
+        "knee_R_estimate": [
+          211,
+          352
+        ]
+      },
+      "legs_R": {
+        "shorts_hem_front": [
+          211,
+          256
+        ],
+        "shorts_hem_outer": [
+          193,
+          250
+        ],
+        "frill_bottom_front": [
+          211,
+          271
+        ],
+        "garter_top": [
+          208,
+          271
+        ],
+        "garter_bottom": [
+          208,
+          301
+        ],
+        "garter_width_px": 3.5,
+        "stocking_top_front": [
+          211,
+          300.8
+        ],
+        "ribbon_front": [
+          211,
+          314
+        ],
+        "bow_knot": [
+          207,
+          317.5
+        ],
+        "bow_span_x": [
+          195,
+          221
+        ],
+        "bow_span_y": [
+          311,
+          325
+        ],
+        "tail_end_outer": [
+          194,
+          361
+        ],
+        "tail_end_inner": [
+          212,
+          356
+        ],
+        "leg_edges_at_ribbon": [
+          193,
+          228
+        ]
+      },
+      "legs_L": {
+        "garter_top": [
+          267,
+          271
+        ],
+        "garter_bottom": [
+          267,
+          301
+        ],
+        "bow_knot": [
+          264,
+          317
+        ],
+        "bow_span_x": [
+          245,
+          283
+        ],
+        "tail_ends": [
+          [
+            260,
+            355
+          ],
+          [
+            275,
+            355
+          ]
+        ],
+        "leg_edges_at_ribbon": [
+          245,
+          283
+        ]
+      },
+      "torso": {
+        "corset_cup_peak_R": [
+          220,
+          128
+        ],
+        "corset_cup_peak_L": [
+          255,
+          128
+        ],
+        "corset_dip": [
+          237,
+          140
+        ],
+        "corset_v_point": [
+          237,
+          182
+        ],
+        "corset_hem_side_R": [
+          207,
+          175
+        ],
+        "belt_centre": [
+          238,
+          192
+        ],
+        "fly_buttons_y": [
+          201,
+          206,
+          213.5,
+          222.6,
+          229,
+          238
+        ]
+      }
+    },
+    "right": {
+      "box": [
+        735,
+        60,
+        830,
+        500
+      ],
+      "legs_R": {
+        "shorts_hem_side": [
+          784,
+          256
+        ],
+        "frill_bottom_side": [
+          784,
+          270
+        ],
+        "stocking_top_side": [
+          784,
+          301
+        ],
+        "ribbon_side": [
+          784,
+          311
+        ],
+        "bow_knot": [
+          797.5,
+          318
+        ],
+        "tail_end": [
+          790,
+          356
+        ]
+      }
+    },
+    "back": {
+      "box": [
+        1215,
+        60,
+        1355,
+        500
+      ],
+      "legs": {
+        "stocking_top": [
+          1258,
+          299
+        ],
+        "ribbon": [
+          1258,
+          309
+        ]
+      },
+      "torso": {
+        "vest_centre_back_neck": [
+          1285,
+          88
+        ],
+        "vest_hem_centre_back": [
+          1285,
+          172
+        ],
+        "shoulder_bow_knot_L": [
+          1325,
+          92
+        ],
+        "shoulder_bow_knot_R": [
+          1243,
+          92
+        ],
+        "shoulder_bow_tail_ends_y": 175
+      }
+    }
+  },
+  "counts": {
+    "fly_buttons": "5 (photo and craft close-up); the front view shows 6",
+    "vest_studs_per_front": "13 in the photo: rows of 2,1,2,1,2,1,2,2 top to bottom",
+    "belt_loops": "7 kept from v1; 2 show either side of the fly in the close-up",
+    "garters": "1 per leg at the front (front view, photo); none in the side or back views",
+    "thigh_bows": 2,
+    "shoulder_bows": 2,
+    "buckle": 1
+  }
+}

@@ -6,13 +6,26 @@ Blender). The process is in references/reference-matching.md.
           The image (or a crop) with a labelled pixel grid, for reading positions. Use the same box on the
           photo and on a render from the solved camera to compare them pixel for pixel.
   solve   <model_landmarks.json> <photo_landmarks.json> <out_camera.json> [--marks=<png>]
-          [--exclude=name,name] [--fmin=400] [--fmax=8000]
+          [--exclude=name,name] [--fmin=400] [--fmax=8000] [--mirror-x]
           Camera from landmark pairs (cv2.solvePnP, searching the focal length). Prints the RMS and every
           landmark's model-minus-photo residual; writes a camera that render_from_camera.py reads.
+          --mirror-x: the workbench body is mirror-handed (toes +y, the _L bones at +x), so a front camera
+          shows _L on the image left, where a photo shows the wearer's left on the image right. Name the
+          photo's points by the wearer's side (_R on the image left) and pass --mirror-x: the solve runs
+          on the model mirrored in x, and the camera written is mirrored back with "flip_image", so
+          render_from_camera.py renders the real model and flips the picture to match the photo.
+          --view=x,y,z: fix the camera's direction (from the model toward the camera, world z up) and
+          solve only its position and focal length. For nearly flat landmark sets (a torso front), where
+          a free camera turns the model to fake a width or height it doesn't have.
   overlay <photo> <render_rgba.png> <out.png> [--mode=outline|blend]
           The render's silhouette (red) over the photo; blend also lays the render over it at 55 %.
   side    <photo> <render.png> <out.png> [--height=700]
           Photo and render side by side.
+  sample  <image> --at="name:x,y;name:x,y" [--r=4]
+          The median colour of a (2r)-px square at each point, in sRGB and linear. Stage 6 colour targets
+          come from this: a palette swatch on a turnaround sheet, or a lit patch of the part in a photo.
+          Pick patches away from highlights and shadow, and compare several; Dorothy's denim target came
+          from the sheet's swatch and was checked against patches on the shorts and vest.
 
 model_landmarks.json: {"name": [x, y, z], ...} in world metres (a generator's --landmarks output, or
 landmarks_from_empties.py). photo_landmarks.json: {"image": [w, h], "points": {"name": [u, v], ...}} in the
@@ -72,12 +85,38 @@ def solve(args):
     names = [n for n in pts if n not in exclude]
     if len(names) < 6:
         sys.exit("need at least 6 landmarks, spread in depth as well as across the image")
+    mirror = "mirror-x" in o
+    S = np.diag([-1.0, 1.0, 1.0]) if mirror else np.eye(3)
+    model = {n: (S @ np.array(p, np.float64)).tolist() for n, p in model.items()}
     obj = np.array([model[n] for n in names], np.float64)
     img = np.array([pts[n] for n in names], np.float64)
+    rfix = None
+    if "view" in o:
+        zc = -(S @ np.array([float(c) for c in o["view"].split(",")]))       # camera forward (OpenCV +z)
+        zc /= np.linalg.norm(zc)
+        yc = -(np.array([0.0, 0.0, 1.0]) - zc[2] * zc)                       # image down
+        yc /= np.linalg.norm(yc)
+        rfix = np.stack([np.cross(yc, zc), yc, zc])
     best = None
     f = float(o.get("fmin", 400))
     while f <= float(o.get("fmax", 8000)):
         K = np.array([[f, 0, W / 2], [0, f, H / 2], [0, 0, 1]], np.float64)
+        if rfix is not None:
+            # Fixed rotation: the projection is linear in the translation.
+            pc = obj @ rfix.T
+            du, dv = img[:, 0] - W / 2, img[:, 1] - H / 2
+            zero = np.zeros_like(du)
+            A = np.concatenate([np.stack([np.full_like(du, f), zero, -du], 1),
+                                np.stack([zero, np.full_like(dv, f), -dv], 1)])
+            b = np.concatenate([du * pc[:, 2] - f * pc[:, 0], dv * pc[:, 2] - f * pc[:, 1]])
+            tv = np.linalg.lstsq(A, b, rcond=None)[0].reshape(3, 1)
+            rv = cv2.Rodrigues(rfix)[0]
+            proj, _ = cv2.projectPoints(obj, rv, tv, K, None)
+            err = float(np.sqrt(np.mean(np.sum((proj[:, 0] - img) ** 2, axis=1))))
+            if best is None or err < best[0]:
+                best = (err, f, rv, tv, K)
+            f *= 1.02
+            continue
         ok, rv, tv = cv2.solvePnP(obj, img, K, None, flags=cv2.SOLVEPNP_SQPNP)
         if ok:
             ok, rv, tv = cv2.solvePnP(obj, img, K, None, rv, tv, useExtrinsicGuess=True,
@@ -101,8 +140,14 @@ def solve(args):
         dx, dy = p - pts[n]
         print(f"  {n:24s} model-photo dx {dx:+6.1f} dy {dy:+6.1f} px{'' if n in names else '  (not fitted)'}")
     M = R.T @ np.diag([1.0, -1.0, -1.0])           # Blender: world-from-camera, looking along -Z, +Y up
+    if mirror:
+        # The camera that saw the mirrored model, mirrored back (a proper rotation again): it sees the real
+        # model as the photo's mirror image, so the render is flipped left to right.
+        C, M = S @ C, S @ M @ S
+        print("mirrored back: camera at", np.round(C, 4), "looking along", np.round(-M[:, 2], 3))
     Path(out_cam).write_text(json.dumps(dict(location=C.tolist(), matrix=M.tolist(), lens=lens, sensor=36.0,
-                                             res=[W, H], rms_px=err), indent=1), encoding="utf-8")
+                                             res=[W, H], rms_px=err, flip_image=mirror), indent=1),
+                             encoding="utf-8")
     print("camera", out_cam)
     if "marks" in o and "photo" in photo:
         im = Image.open(photo["photo"]).convert("RGB")
@@ -146,6 +191,20 @@ def side(args):
     print(out, sheet.size)
 
 
+def sample(args):
+    src = pos(args)[0]
+    o = opts(args)
+    r = int(o.get("r", 4))
+    im = np.asarray(Image.open(src).convert("RGB"), np.float64) / 255
+    for item in o["at"].split(";"):
+        name, xy = item.split(":")
+        x, y = (int(v) for v in xy.split(","))
+        c = np.median(im[max(y - r, 0):y + r, max(x - r, 0):x + r].reshape(-1, 3), axis=0)
+        lin = np.where(c <= 0.04045, c / 12.92, ((c + 0.055) / 1.055) ** 2.4)
+        print(f"{name:20s} at ({x}, {y}): sRGB ({c[0]:.3f}, {c[1]:.3f}, {c[2]:.3f})  "
+              f"linear ({lin[0]:.4f}, {lin[1]:.4f}, {lin[2]:.4f})")
+
+
 if __name__ == "__main__":
     cmd, rest = sys.argv[1], sys.argv[2:]
-    dict(grid=grid, solve=solve, overlay=overlay, side=side)[cmd](rest)
+    dict(grid=grid, solve=solve, overlay=overlay, side=side, sample=sample)[cmd](rest)

@@ -58,6 +58,24 @@ at the section's convex hull (`hull(z)` with `ml.ray_poly`) for taut cloth that 
 the section itself for fitted cloth, then add the offset. Join rings into quads, columns at equal arc
 length round the outline rather than equal angles (equal angles bunch on a flat side).
 
+**Shells relaxed along fixed rays** (shorts with legs, anything that must bridge a cleft and a crotch).
+Keep each vertex on its own ray and relax only its distance along it (an umbrella step on the
+height field, then push out of the body). This is how `create_dorothy_shorts.py` v2 fits. Lessons
+from it (2026-11-18):
+- Cap the step per iteration (3 mm). Where a ray runs nearly tangent to the skin (under the crotch,
+  the inner thigh), a small change in offset moves the vertex a long way, and an uncapped 20 mm step
+  crumpled the faces there.
+- Rows where the rays stay near tangent need a second pass that relaxes in 3D, with collision. Push
+  any vertex still inside out along the skin normal, then untangle: a face whose normal disagrees
+  with its vertices' mean normal (dot < 0.3) is folded, so move its vertices to their neighbours'
+  centroid. Folds collect in the gluteal cleft.
+- Where a leg opening meets the body ring, the hem's column angles bunch at the seam corners and
+  cross. Space the columns at equal arc length on the hull, blend the hem angles toward the top
+  ring's arc length, then smooth the angle steps round the ring.
+- Next to a turned edge, set the target offset by distance up the column from the hem (the facing
+  depth plus 2 mm), then blend to the body offset. A layer worn outside the hem (a frill) otherwise
+  ends up within a millimetre of the facing.
+
 **Panels on a skin chart** (open garments: a vest, a bolero, a skirt panel). Key the outline on 3D
 body points where the edges must land, not on guessed angles. Map them to a chart (angle round an
 axis, height; above the shoulder, fan the rays up from a point on the axis instead), run a spline
@@ -110,6 +128,12 @@ mirror the result back, keeping the face order, as `create_dorothy_boots.py` doe
 The right side splits its quads along the other diagonal: always place and test against
 `ml.tree_any` (every fan of every face), never one split.
 
+A ring-built piece (`ml.dome`, `ml.lathe`) takes its ring's start and direction from a frame of its
+axis, and that frame doesn't mirror. On the right side pass `handed=-1` to `dome`: its ring then runs
+the mirror way, so face k mirrors the left's face k. Without it the right buttons of the Dorothy
+garters failed the mirror check (2026-11-18). Check every pair: each right face's normal, mirrored in
+x, must agree with its left face's.
+
 ## Checks after every rebuild
 
 Print these from the generator itself, and fix them before showing anything:
@@ -120,6 +144,9 @@ Print these from the generator itself, and fix them before showing anything:
   (minimum mm and where). Layers 1–2 mm or more apart; hardware 0.25 mm off its surface.
 - **Offset from the skin:** `ml.skin_offsets(verts, body_tree)`: 4–7 mm for cloth, negative only
   under a masked region.
+- **Coverage:** assert that the garment covers what it must, with a ray from in front of the body
+  feature. The Dorothy corset checks HUM_F's nipple (docs §1 body landmarks), which a review once
+  showed above a neckline keyed to the breast's most forward point.
 - **Footwear:** the lowest point at z 0 (the ground).
 - **Triangles:** report per piece and in total. No self-imposed limit: match the reference, and cap at
   the largest comparable item in `docs/third-party-mod-study.md` (Phantom's camp-body item 68,968;
@@ -152,6 +179,9 @@ and before skinning.
 - Mesh chords cross where curves don't: check at the mesh's own vertices and chords, against every
   split, and ray-cast the body's section where a ring passes a long body edge.
 - Raising resolution can expose sampling faults a coarse mesh stepped over (failure-modes.md).
+- Don't cap a strap or slab end with one n-gon across several points: Blender triangulates it into
+  zero-area slivers along the straight edge (`check_garment` FAIL, and folded provisional UVs). Use a
+  row of quads, one per gap, as `ml.strap_n` now does.
 - A generator that reads another piece's live mesh couples the two. `create_dorothy_boots.py` shapes
   its shaft from `DOR_Stockings`. Rebuild the stocking and the next boot run gives different boots, with
   new face order, weights, UVs and textures. Once the reading piece is finished, save the input it

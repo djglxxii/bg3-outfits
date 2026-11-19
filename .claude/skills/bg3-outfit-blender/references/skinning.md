@@ -8,8 +8,10 @@ method. The bpy recipes for interactive work (Data Transfer, smoothing, rigid pa
 `blender-recipes.md` §1–3.
 
 Library: `scripts/skinlib.py` (`import skinlib as sl`). Worked examples:
-- `tools/skin_dorothy_outfit.py`: fourteen layered clothes pieces: body copies limited per piece,
-  pieces that follow other pieces, distance blends for frills and garters.
+- `tools/skin_dorothy_outfit.py`: fifteen layered clothes pieces: body copies limited per piece,
+  pieces that follow other pieces, distance blends for frills and garters, crease-confined smoothing,
+  rigid bows with weighted tails. Pose checks: `tools/check_dorothy_outfit_poses.py`; renders:
+  `tools/render_dorothy_poses.py`.
 - `tools/skin_dorothy_boots.py`: closed boots: copies from the visible leg, a position function for
   the foot, the fit to a bending surface for facings, eyelets and laces, smoothing for laces.
 
@@ -95,6 +97,28 @@ Typical fixes: a jump in one pose means weights from the wrong bone (a skirt on 
 seat through); a fold at a joint means a blend that's too narrow (widen it to the body's own width);
 a part crossing the surface it lies on means it needs the fit, or the surface needs an edge loop; two
 strands crossing mean they need one smoothed weight field.
+
+From the Dorothy clothes' v2 redo (54.4k triangles, 15 pieces; numbers in docs §5, "The v2 redo"):
+- **Compare depths, not counts, across rebuilds.** Crossing counts grow with triangle density; the
+  deepest crossing per pose is what tells you whether a rebuild got better.
+- **Smooth a fitted shell only where it bridges a crease.** Shorts spanning the hollow under the
+  buttock, the crotch and the groin folded on themselves with the body's narrow blend there.
+  Laplacian smoothing confined to those spans cleared them; the outer hip crease keeps the body's
+  weights.
+- **Smooth legwear only where the body under it is hidden**, or the visible skin comes through
+  (the inner knee sank 4 mm in stride). A wider band at the back only, behind the knee, was the
+  exception that helped.
+- **Trims copy their own shell, not the skin**: facings, plackets and bindings. Read off the skin,
+  they slide against the shell (up to 121 crossings at a back hem in walk).
+- **A standing bow moves as one.** A rigid knot and loops (one copy of the piece under the knot's
+  centre). Weight tails to what they lie on (vest, then upper arm), smoothed along the tail and
+  blended from the knot's weights.
+- **Frill blends get narrower when the shell is smoothed** (1 to 8 mm on Dorothy, from 2 to 12 mm).
+- **Sub-millimetre layers cross on facet differences, not weights.** The placket's edge wall,
+  0.25 mm off the front panel, crosses it in bends where nobody sees it. Smoothing the fly to "fix"
+  it made a button cross by 1.8 mm. Name it as residue.
+- **Check finished items that sit over the rebuilt pieces.** After the stockings were rebuilt, the
+  boots' 18-pose check was rerun and matched exactly.
 
 ## Gate and what to show
 

@@ -23,8 +23,13 @@
     },
     {
       "status": "ok",
+      "check": "no folded UV triangles",
+      "detail": ""
+    },
+    {
+      "status": "ok",
       "check": "texel density",
-      "detail": "2417 texels/m at 2048; target at least 1300"
+      "detail": "2551 texels/m at 2048; target at least 1300"
     },
     {
       "status": "ok",
@@ -34,7 +39,7 @@
     {
       "status": "warn",
       "check": "edge length",
-      "detail": "95% of edges are under 24.1 mm; the repo guideline is about 10 mm at shoulders, elbows, hips and knees (elsewhere longer edges are fine)"
+      "detail": "95% of edges are under 13.7 mm; the repo guideline is about 10 mm at shoulders, elbows, hips and knees (elsewhere longer edges are fine)"
     },
     {
       "status": "ok",
@@ -49,31 +54,33 @@
     {
       "status": "warn",
       "check": "faces point away from the body",
-      "detail": "140 faces within 3 cm of the skin face into it; recalculate normals unless they are a deliberate inner rim or two-sided card"
+      "detail": "248 faces within 3 cm of the skin face into it; recalculate normals unless they are a deliberate inner rim or two-sided card"
     }
   ],
   "metrics": {
-    "vertices": 1301,
-    "faces": 1232,
-    "uv_fill_percent": 40.3,
+    "vertices": 4363,
+    "faces": 4084,
+    "uv_fill_percent": 45.8,
     "uv_overlap_percent": 0.0,
-    "texels_per_metre_at_2048": 2417,
-    "triangles": 2464,
-    "edge_length_p95_mm": 24.1,
-    "edges_over_15mm_percent": 52.7,
+    "uv_folded_triangles": 0,
+    "uv_triangles_wound_against_their_side": 0,
+    "texels_per_metre_at_2048": 2551,
+    "triangles": 8168,
+    "edge_length_p95_mm": 13.7,
+    "edges_over_15mm_percent": 0.3,
     "self_intersecting_faces": 0,
     "body": "HUM_F_NKD_Body_A_Mesh",
     "rest_offset_mm": {
-      "p5": 3.4,
-      "median": 5.5,
-      "p95": 15.4
+      "p5": 3.8,
+      "median": 5.6,
+      "p95": 13.2
     },
-    "inward_facing_faces_near_body": 140
+    "inward_facing_faces_near_body": 248
   },
   "poses": {},
   "summary": {
     "fail": 1,
     "warn": 2,
-    "ok": 7
+    "ok": 8
   }
 }

@@ -23,8 +23,13 @@
     },
     {
       "status": "ok",
+      "check": "no folded UV triangles",
+      "detail": ""
+    },
+    {
+      "status": "ok",
       "check": "texel density",
-      "detail": "33510 texels/m at 2048; target at least 1300"
+      "detail": "27585 texels/m at 2048; target at least 1300"
     },
     {
       "status": "ok",
@@ -48,20 +53,22 @@
     }
   ],
   "metrics": {
-    "vertices": 550,
-    "faces": 528,
-    "uv_fill_percent": 44.0,
+    "vertices": 1586,
+    "faces": 1560,
+    "uv_fill_percent": 28.8,
     "uv_overlap_percent": 0.0,
-    "texels_per_metre_at_2048": 33510,
-    "triangles": 880,
-    "edge_length_p95_mm": 3.1,
+    "uv_folded_triangles": 0,
+    "uv_triangles_wound_against_their_side": 0,
+    "texels_per_metre_at_2048": 27585,
+    "triangles": 2808,
+    "edge_length_p95_mm": 1.8,
     "edges_over_15mm_percent": 0.0,
     "self_intersecting_faces": 0,
     "body": "HUM_F_NKD_Body_A_Mesh",
     "rest_offset_mm": {
-      "p5": 7.8,
-      "median": 11.4,
-      "p95": 15.6
+      "p5": 9.6,
+      "median": 11.3,
+      "p95": 15.4
     },
     "inward_facing_faces_near_body": 3
   },
@@ -69,6 +76,6 @@
   "summary": {
     "fail": 1,
     "warn": 1,
-    "ok": 7
+    "ok": 8
   }
 }

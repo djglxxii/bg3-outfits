@@ -3,11 +3,16 @@
 Each item's pieces are copied, joined into one mesh with one material and exported from a scene holding
 only it and the Armature (recipes §4). The workbench is never saved.
 
-- Textured items (TEXTURED: the boots since stage 6) keep their real UVs (tools/uv_dorothy_boots.py).
-  Their maps come from tools/texture_dorothy_boots.py and are not touched here. The export refuses UV
-  triangles whose winding disagrees with the rest of their boot, as the exporter splits them.
-- Placeholder art for the others: each piece's UVs are squeezed into its own 64 px tile of a 4 x 4
-  grid, and BM/NM/PM.png get one flat colour per tile (flat normal, BG3 AG packing). The cut-out shader
+- Textured items (TEXTURED) keep their real UVs: the boots since their stage 6 (tools/uv_dorothy_boots.py,
+  maps from tools/texture_dorothy_boots.py), the clothes since theirs (tools/uv_dorothy_outfit.py, maps
+  from tools/texture_dorothy_outfit.py). Their maps are not touched here. The export refuses UV triangles
+  wound against the rest of their UV island (folds: the exporter splits them and they sample the texture
+  mirrored). Items whose every part is a mirrored pair (SIDED: the boots) must also agree with the
+  majority on their side of the body; the clothes have unique parts at x < 0 (placket, belt tip, buckle,
+  buttons, centre loop) laid unmirrored, so they are wound against their side on purpose.
+- The piece list must match the item's collection (COLLECTIONS), or the export refuses.
+- Placeholder art for items not in TEXTURED (none since 2026-11-18; kept for a new item's first test
+  build): each piece's UVs are squeezed into its own 64 px tile of a 4 x 4 grid, and BM/NM/PM.png get one flat colour per tile (flat normal, BG3 AG packing). The cut-out shader
   needs a see-through area, so the unused bottom-right corner is clear, with grey under it.
 - No hide codes: neither mesh carries COLOR_0. The stockings are footless (2026-11-17) and end inside
   the boots' shaft, so nothing worn needs hiding under the boots, which mask only the body's `feet`.
@@ -29,7 +34,7 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / ".claude/skills/bg3-outfit-blender/scripts"))
-from uvlib import uv_ear_clip, uv_winding  # noqa: E402  (references/uv-layout.md, "Exporting")
+from uvlib import uv_ear_clip  # noqa: E402  (references/uv-layout.md, "Exporting")
 ARGS = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
 ONLY = ARGS[ARGS.index("--item") + 1] if "--item" in ARGS else None
 SIZE, TILE, INSET, CLEAR = 256, 64, 8, 16
@@ -41,6 +46,7 @@ ITEMS = {
         "DOR_Stockings": ((0.90, 0.90, 0.90), (0.0, 0.80)),
         "DOR_StockingBows": ((0.35, 0.50, 0.85), (0.0, 0.50)),
         "DOR_Garters": ((0.88, 0.88, 0.88), (0.0, 0.60)),
+        "DOR_GarterHardware": ((0.75, 0.75, 0.75), METAL),
         "DOR_Shorts": ((0.25, 0.36, 0.55), (0.0, 0.85)),
         "DOR_ShortsLace": ((0.93, 0.93, 0.92), (0.0, 0.70)),
         "DOR_Belt": ((0.36, 0.20, 0.11), (0.0, 0.55)),
@@ -61,7 +67,11 @@ ITEMS = {
         "DOR_BootLaces": ((0.22, 0.14, 0.09), (0.0, 0.70)),
     }),
 }
-TEXTURED = {"boots"}
+TEXTURED = {"boots", "outfit"}
+SIDED = {"boots"}
+# The export list must hold every mesh in the item's collection: DOR_GarterHardware, added in the redo,
+# was missing from this list until stage 7 (2026-11-18) and would have shipped without its clips.
+COLLECTIONS = {"outfit": "DOR_Garment", "boots": "DOR_Footwear"}
 main = bpy.context.window.scene
 rig = bpy.data.objects["Armature"]
 ns = {"__name__": "bg3_check_garment"}
@@ -149,6 +159,10 @@ def prepare(name, t, material, keep_uv=False):
 
 def export(item):
     slug, module, pieces = ITEMS[item]
+    held = {o.name for o in bpy.data.collections[COLLECTIONS[item]].objects if o.type == "MESH"}
+    if held != set(pieces):
+        raise RuntimeError(f"{module}: the export list and {COLLECTIONS[item]} differ: not exported "
+                           f"{sorted(held - set(pieces))}, not in the collection {sorted(set(pieces) - held)}")
     textured = item in TEXTURED
     if not textured:
         textures(slug, pieces)
@@ -166,11 +180,16 @@ def export(item):
     arms = [m for m in joined.modifiers if m.type == "ARMATURE"]
     if len(arms) != 1 or arms[0].object != rig or joined.parent != rig:
         raise RuntimeError("the joined mesh needs one Armature modifier on Armature and the rig as parent")
-    if textured:
-        flipped = uv_winding(joined)
-        print(f"OUT {module}: {flipped} exported UV triangles wound against their boot")
-        if flipped:
-            raise RuntimeError(f"{module}: {flipped} UV triangles are flipped after triangulation")
+    if textured:   # check_garment's own winding test: islands don't join across the mirror plane
+        me = joined.data
+        me.calc_loop_triangles()
+        folded, against_side = ns["_uv_winding"](me, me.uv_layers[0].data, joined.matrix_world)
+        print(f"OUT {module}: {folded} exported UV triangles folded within their island, "
+              f"{against_side} wound against their side of the body")
+        if folded:
+            raise RuntimeError(f"{module}: {folded} UV triangles are folded after triangulation")
+        if item in SIDED and against_side:
+            raise RuntimeError(f"{module}: {against_side} UV triangles are wound against their side")
 
     scene = bpy.data.scenes.new("DOR_Export_" + module)
     main.collection.objects.unlink(joined)

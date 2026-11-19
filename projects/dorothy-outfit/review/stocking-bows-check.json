@@ -22,19 +22,19 @@
       "detail": ""
     },
     {
+      "status": "fail",
+      "check": "no folded UV triangles",
+      "detail": "8 exported triangles are wound against the rest of their UV island: they sample the texture mirrored. Re-unwrap them, or split n-gons in UV space (uvlib.uv_ear_clip)"
+    },
+    {
       "status": "ok",
       "check": "texel density",
-      "detail": "10014 texels/m at 2048; target at least 1300"
+      "detail": "7956 texels/m at 2048; target at least 1300"
     },
     {
       "status": "ok",
       "check": "no degenerate triangles",
       "detail": ""
-    },
-    {
-      "status": "warn",
-      "check": "edge length",
-      "detail": "95% of edges are under 12.1 mm; the repo guideline is about 10 mm at shoulders, elbows, hips and knees (elsewhere longer edges are fine)"
     },
     {
       "status": "ok",
@@ -49,31 +49,33 @@
     {
       "status": "warn",
       "check": "faces point away from the body",
-      "detail": "120 faces within 3 cm of the skin face into it; recalculate normals unless they are a deliberate inner rim or two-sided card"
+      "detail": "101 faces within 3 cm of the skin face into it; recalculate normals unless they are a deliberate inner rim or two-sided card"
     }
   ],
   "metrics": {
-    "vertices": 870,
-    "faces": 568,
-    "uv_fill_percent": 65.7,
-    "uv_overlap_percent": 0.0,
-    "texels_per_metre_at_2048": 10014,
-    "triangles": 1136,
-    "edge_length_p95_mm": 12.1,
-    "edges_over_15mm_percent": 0.8,
+    "vertices": 2410,
+    "faces": 1904,
+    "uv_fill_percent": 45.7,
+    "uv_overlap_percent": 0.02,
+    "uv_folded_triangles": 8,
+    "uv_triangles_wound_against_their_side": 8,
+    "texels_per_metre_at_2048": 7956,
+    "triangles": 3808,
+    "edge_length_p95_mm": 9.2,
+    "edges_over_15mm_percent": 1.5,
     "self_intersecting_faces": 0,
     "body": "HUM_F_NKD_Body_A_Mesh",
     "rest_offset_mm": {
-      "p5": 6.4,
-      "median": 8.9,
-      "p95": 17.2
+      "p5": 5.2,
+      "median": 7.9,
+      "p95": 15.0
     },
-    "inward_facing_faces_near_body": 120
+    "inward_facing_faces_near_body": 101
   },
   "poses": {},
   "summary": {
-    "fail": 1,
-    "warn": 2,
+    "fail": 2,
+    "warn": 1,
     "ok": 7
   }
 }

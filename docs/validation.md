@@ -198,6 +198,53 @@ The last complete run (12:53) gave these results:
 The sneakers still need remodelling, and dye swaps and MSK channels other than
 `Cloth_Secondary` remain untested in game.
 
+## Dorothy clothes v2 textured (stages 6–9), 1.0.0.5, deployed 2026-11-18
+
+The clothes were remodelled, skinned, unwrapped and textured to the references
+(`projects/dorothy-outfit/review/stage1-redo-plan.md`; outfit-art-workflow.md,
+"Dorothy clothes UVs" and "Dorothy clothes textures"). The boots are unchanged from
+1.0.0.4.
+- **Export:** 15 pieces, 54,388 triangles. The GLB has 35,738 vertices with 16-bit
+  indices. 0 folded UV triangles, and `check_garment` in the export scene reports no
+  FAIL. The WARNs are expected:
+  - UV overlap: the mirrored halves share UVs
+  - 2,032 one-off triangles wound against their side
+  - edge length
+  - 2,633 faces facing the body, as in the stage-3 piece checks
+- **Build:** `outfit.py build projects/dorothy` succeeds. The clothes' BM, NM, PM and
+  MSK are 4096×4096 with 13 mips: BM is BC3 sRGB with alpha, NM is DXT5, PM and MSK
+  are DXT1. The material is `CHAR_BASE_AlphaTest_2S`, binds `MSKColor`, and holds
+  five dye defaults: `Cloth_Primary` (denim), `Cloth_Secondary` (whites),
+  `Accent_Color` (ribbons and embroidery), `Leather_Primary` (belt) and
+  `Metal_Primary` (hardware). The three root-template UUIDs are unchanged.
+- **Deploy:** deployed with BG3 closed. The installed pak's hash matches the build,
+  and `modsettings.lsx` has one Dorothy entry at 1.0.0.5; the other 36 entries are kept.
+- **Questions for the in-game test,** HUM_F:
+  1. Are the clothes visible when worn, with no black, stretched or smeared patches,
+     and the two halves matching at the centre seams?
+  2. Do the lace eyelets, the scalloped edges and the stocking welt show as real
+     holes? Is anything cut out that shouldn't be, or does anything that should be
+     clear show as a solid sheet?
+  3. Are the default colours blue denim, warm white, a brown belt, silver hardware
+     and blue ribbons with darker blue embroidery?
+  4. Does each of the five channels change on its own when dyed? Does the embroidery
+     follow Accent_Color?
+  5. Fit while walking, running, sitting and in combat, and the knees and shins
+     hidden under the stockings.
+  6. Is the detail (denim weave, stitching, embroidery, lace) still visible at
+     normal camera distance?
+- **In-game result (2026-11-18):** the user checked 1.0.0.5 in game and reported
+  "everything looks pretty good", naming no problems. The six questions were not
+  answered one by one. So this confirms, at the user's level of inspection:
+  - the 4096 clothes set renders on HUM_F
+  - the cut-out material, with alpha from this repo's BM
+  - the default colours
+  - the overall fit
+
+  Not confirmed one by one: each dye channel changing on its own (above all
+  `Accent_Color` on the embroidery), the cut-off threshold on soft alpha edges, and
+  close-ups in a dialogue camera.
+
 ## Dorothy boots textured (stage 6), 1.0.0.4, deployed 2026-11-18
 
 The boots now have real UVs (stage 5) and one 4096 texture set (stage 6), as
@@ -239,6 +286,10 @@ described in outfit-art-workflow.md ("Dorothy boots textures").
   - whether the dye defaults reproduce the review colours
   - how the glossy leather (mean roughness 0.33) reads under the game's lighting
   - dye swaps on the leather and metal channels
+- **In-game result (2026-11-18):** the user said "the boots look great" and named no
+  problems. That shows the 4096 set rendering, and the default colours and leather
+  read acceptably to the user. The questions weren't answered one by one, and dye
+  swaps per channel remain unchecked.
 
 ## Dorothy photo-matched boots, 1.0.0.3, deployed 2026-11-17
 

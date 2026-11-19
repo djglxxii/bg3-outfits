@@ -23,8 +23,13 @@
     },
     {
       "status": "ok",
+      "check": "no folded UV triangles",
+      "detail": ""
+    },
+    {
+      "status": "ok",
       "check": "texel density",
-      "detail": "7304 texels/m at 2048; target at least 1300"
+      "detail": "6604 texels/m at 2048; target at least 1300"
     },
     {
       "status": "ok",
@@ -34,7 +39,7 @@
     {
       "status": "warn",
       "check": "edge length",
-      "detail": "95% of edges are under 25.9 mm; the repo guideline is about 10 mm at shoulders, elbows, hips and knees (elsewhere longer edges are fine)"
+      "detail": "95% of edges are under 13.9 mm; the repo guideline is about 10 mm at shoulders, elbows, hips and knees (elsewhere longer edges are fine)"
     },
     {
       "status": "ok",
@@ -48,20 +53,22 @@
     }
   ],
   "metrics": {
-    "vertices": 504,
-    "faces": 336,
-    "uv_fill_percent": 53.1,
-    "uv_overlap_percent": 0.01,
-    "texels_per_metre_at_2048": 7304,
-    "triangles": 672,
-    "edge_length_p95_mm": 25.9,
-    "edges_over_15mm_percent": 20.0,
+    "vertices": 1824,
+    "faces": 1520,
+    "uv_fill_percent": 53.3,
+    "uv_overlap_percent": 0.0,
+    "uv_folded_triangles": 0,
+    "uv_triangles_wound_against_their_side": 0,
+    "texels_per_metre_at_2048": 6604,
+    "triangles": 3040,
+    "edge_length_p95_mm": 13.9,
+    "edges_over_15mm_percent": 2.5,
     "self_intersecting_faces": 0,
     "body": "HUM_F_NKD_Body_A_Mesh",
     "rest_offset_mm": {
-      "p5": 2.9,
-      "median": 5.6,
-      "p95": 10.0
+      "p5": 3.6,
+      "median": 6.3,
+      "p95": 10.1
     },
     "inward_facing_faces_near_body": 0
   },
@@ -69,6 +76,6 @@
   "summary": {
     "fail": 1,
     "warn": 1,
-    "ok": 7
+    "ok": 8
   }
 }

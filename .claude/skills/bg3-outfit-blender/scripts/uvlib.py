@@ -7,9 +7,14 @@ references/uv-layout.md has the method; tools/uv_dorothy_boots.py is the worked 
 layouts are the boots' own; everything here is not).
 
 - Seams: `edge_graph` + `dijkstra` with a cost that keeps a path on a real seam line (the back of a
-  heel, a side seam: cost grows with distance from it).
-- After unwrapping: `islands`, `stretch_outliers` (islands a minimum-stretch unwrap folded: re-project
-  those), `scale_islands` (each island to its group's relative texel density, before packing).
+  heel, a side seam: cost grows with distance from it). `disc_cuts` opens tubes and closed parts into
+  discs along such a cost (`cut_topology` counts a part's boundary loops and Euler characteristic).
+- Unique parts of a mirrored garment (a placket, a buckle): `split_faces` specs (nl, tail); `unflip`,
+  `mirror_uvs` and `uv_report` take them.
+- After unwrapping: `islands`, `folded_islands` (islands that fold over themselves: re-unwrap those;
+  `stretch_outliers` also flags uneven density, which is no fold), `scale_islands` (each island to its group's relative texel density, before packing),
+  `orient_islands` (the garment's vertical up the map on every island, so weave and knit keep their grain; then
+  pack with rotate=False).
 - `unflip`: the exporter splits quads along loop_triangles; a concave UV quad split on the other
   diagonal folds one triangle over. Moves the off-diagonal corner until no exported triangle flips.
 - Mirrored garments: build the right side as the left mirrored with its vertex order reversed, faces in
@@ -75,6 +80,136 @@ def dijkstra(adj, sources, targets, cost):
     raise RuntimeError("no seam path")
 
 
+def components(faces, seams):
+    """Face sets joined across edges that aren't seams (both faces in `faces`)."""
+    fs = set(faces)
+    parent = {f: f for f in fs}
+
+    def find(f):
+        while parent[f] != f:
+            parent[f] = parent[parent[f]]
+            f = parent[f]
+        return f
+    for f in fs:
+        for e in f.edges:
+            if e in seams:
+                continue
+            for g in e.link_faces:
+                if g is not f and g in fs:
+                    parent[find(g)] = find(f)
+    out = defaultdict(list)
+    for f in faces:
+        out[find(f)].append(f)
+    return list(out.values())
+
+
+def cut_topology(comp, seams):
+    """(Euler characteristic, boundary loops as vertex-index sets) of the face set `comp` cut open along
+    `seams`. A disc has characteristic 1 and one loop; a tube 0 and two; a closed shell 2 and none. A vertex
+    on a seam splits into one copy per fan of faces between seams ("wedges")."""
+    cs = set(comp)
+    wedge, nw = {}, 0
+    for v in {v for f in comp for v in f.verts}:
+        fl = [f for f in v.link_faces if f in cs]
+        par = {f: f for f in fl}
+
+        def find(f):
+            while par[f] != f:
+                par[f] = par[par[f]]
+                f = par[f]
+            return f
+        for e in v.link_edges:
+            lf = [f for f in e.link_faces if f in cs]
+            if e not in seams and len(lf) == 2:
+                par[find(lf[0])] = find(lf[1])
+        roots = {}
+        for f in fl:
+            r = find(f)
+            if r not in roots:
+                roots[r], nw = nw, nw + 1
+            wedge[(v, f)] = roots[r]
+    n_edges, bnd = 0, []
+    for e in {e for f in comp for e in f.edges}:
+        lf = [f for f in e.link_faces if f in cs]
+        if len(lf) == 2 and e not in seams:
+            n_edges += 1
+            continue
+        n_edges += len(lf)
+        a, b = e.verts
+        bnd += [(wedge[(a, f)], wedge[(b, f)], a.index, b.index) for f in lf]
+    par = list(range(nw))
+
+    def root(i):
+        while par[i] != i:
+            par[i] = par[par[i]]
+            i = par[i]
+        return i
+    for wa, wb, _, _ in bnd:
+        par[root(wa)] = root(wb)
+    loops = defaultdict(set)
+    for wa, _, va, vb in bnd:
+        loops[root(wa)] |= {va, vb}
+    return nw - n_edges + len(comp), list(loops.values())
+
+
+def disc_cuts(faces, seams, cost, rounds=64):
+    """Extra seam edges that open every component of `faces` (cut along `seams`) into a disc: while a
+    component has two or more boundary loops, cut the cheapest path (cost(v, u) on vertex indices, as for
+    dijkstra) from one loop to the others; a closed one (a capped cord) is cut between its two farthest
+    points. Use a cost that keeps cuts where they hide (the back of a stocking, an inseam, under a knot, the
+    side of a cord facing what it lies on). Returns (cut edges, components still not discs, such as a closed
+    ring: smart-project those)."""
+    cut = set()
+    for _ in range(rounds):
+        progress = False
+        for comp in components(faces, seams | cut):
+            chi, loops = cut_topology(comp, seams | cut)
+            closed = chi == 2 and not loops
+            if not closed and (chi >= 1 or len(loops) < 2):
+                continue
+            adj = defaultdict(list)
+            for e in {e for f in comp for e in f.edges} - seams - cut:
+                a, b = (v.index for v in e.verts)
+                adj[a].append((b, e))
+                adj[b].append((a, e))
+            if closed:
+                # a capped tube or a bead: one cut between its two farthest points opens it into a disc
+                vs = list({v for f in comp for v in f.verts})
+                a = max(vs, key=lambda v: (v.co - vs[0].co).length)
+                b = max(vs, key=lambda v: (v.co - a.co).length)
+                src, dst = {a.index}, {b.index}
+            else:
+                first, rest = loops[0], set().union(*loops[1:])
+                src, dst = first - rest, rest - first
+            if not src or not dst:
+                continue
+            try:
+                path = dijkstra(adj, src, dst, cost)
+            except RuntimeError:
+                continue
+            if path:
+                cut |= set(path)
+                progress = True
+        if not progress:
+            break
+    odd = []
+    for comp in components(faces, seams | cut):
+        chi, loops = cut_topology(comp, seams | cut)
+        if chi != 1 or len(loops) != 1:
+            odd.append(comp)
+    return cut, odd
+
+
+def split_faces(n, spec):
+    """(faces laid out, faces mirrored) of a piece with n faces. spec is nl (faces 0..nl-1 laid out, the
+    rest their mirrors) or (nl, tail): faces 0..nl-1 and tail..n-1 laid out, nl..tail-1 mirrored. The tail
+    is a part with no twin, such as a centre-front placket, a fly button or a centre-back belt loop."""
+    if isinstance(spec, int):
+        return list(range(spec)), range(spec, n)
+    nl, tail = spec
+    return list(range(nl)) + list(range(tail, n)), range(nl, tail)
+
+
 # ------------------------------------------------------------------------------------- islands
 
 def islands(bm, faces, uvl):
@@ -122,6 +257,30 @@ def stretch_outliers(isl, uvl, lo=0.6, hi=1.6):
     return folded
 
 
+def folded_islands(isl, uvl, grid=256, cells=4):
+    """Face indices of islands that fold over themselves in UV: a face wound against the island's majority,
+    or more than `cells` cells of a grid over the island's bounds covered by two of its faces. Uneven density
+    alone is no fold: a ribbon tail gathered into a knot unwraps with tiny faces at its start, and
+    re-projecting it by angle (stretch_outliers) broke it into slivers (Dorothy's thigh bows, 2026-11-18)."""
+    out = []
+    for faces in isl:
+        signs = [uv_area(f, uvl, True) for f in faces]
+        major = 1 if sum(1 for s in signs if s > 0) >= len(signs) / 2 else -1
+        bad = any(s * major < 0 for s in signs)
+        if not bad:
+            pts = [lp[uvl].uv for f in faces for lp in f.loops]
+            u0, v0 = min(p.x for p in pts), min(p.y for p in pts)
+            span = max(max(p.x for p in pts) - u0, max(p.y for p in pts) - v0, 1e-12)
+            tris = []
+            for k, f in enumerate(faces):
+                ls = [((lp[uvl].uv.x - u0) / span, (lp[uvl].uv.y - v0) / span) for lp in f.loops]
+                tris += [(k, (ls[0], ls[i], ls[i + 1])) for i in range(1, len(ls) - 1)]
+            bad = overlap_raster(tris, grid)[1] > cells
+        if bad:
+            out += [f.index for f in faces]
+    return out
+
+
 def scale_islands(isl, uvl, groups, density):
     """Scale each island about its UV centre to its group's relative density (density[group]; the
     group is the island's majority over groups[face index]). Pack afterwards with scale=True, so the
@@ -141,20 +300,62 @@ def scale_islands(isl, uvl, groups, density):
 
 # ------------------------------------------------------------------------------------- flips
 
+def orient_islands(isl, uvl, up=Vector((0, 0, 1)), min_strength=0.5):
+    """Rotate each island about its UV centre so the 3D `up` direction runs toward +V (the garment's
+    vertical up the map). Texture detail sampled in real-world mm along the UVs (texlib `bilinear` over a
+    weave or knit scan) then keeps its grain on every island; pack with rotate=False afterwards. The
+    direction is the UV-area-weighted mean of each triangle's gradient of p.up in UV space; an island
+    whose gradients disagree (strength = |mean| / mean |gradient| under min_strength: a ring lying flat,
+    a bow knot) keeps its unwrap angle. Returns {"rotated": n, "kept": n}."""
+    rotated = kept = 0
+    for faces in isl:
+        acc, mag = Vector((0, 0)), 0.0
+        for f in faces:
+            ls = f.loops
+            for k in range(1, len(ls) - 1):
+                a, b, c = ls[0], ls[k], ls[k + 1]
+                du1, du2 = b[uvl].uv - a[uvl].uv, c[uvl].uv - a[uvl].uv
+                det = du1.x * du2.y - du2.x * du1.y
+                if abs(det) < 1e-14:
+                    continue
+                h1, h2 = (b.vert.co - a.vert.co).dot(up), (c.vert.co - a.vert.co).dot(up)
+                # gradient g with g.du1 = h1, g.du2 = h2
+                g = Vector(((h1 * du2.y - h2 * du1.y) / det, (du1.x * h2 - du2.x * h1) / det))
+                w = abs(det) * 0.5
+                if g.length > 1e-12:
+                    acc += g.normalized() * w
+                    mag += w
+        if mag <= 0 or acc.length / mag < min_strength:
+            kept += 1
+            continue
+        turn = math.pi / 2 - math.atan2(acc.y, acc.x)
+        cs, sn = math.cos(turn), math.sin(turn)
+        cen = sum((l[uvl].uv for f in faces for l in f.loops), Vector((0, 0))) / sum(len(f.loops) for f in faces)
+        for f in faces:
+            for l in f.loops:
+                d = l[uvl].uv - cen
+                l[uvl].uv = cen + Vector((cs * d.x - sn * d.y, sn * d.x + cs * d.y))
+        rotated += 1
+    return {"rotated": rotated, "kept": kept}
+
+
 def unflip(o, nl):
     """The unwrap solves a quad on one diagonal; the exporter may split it on the other (loop triangles),
     and a concave UV quad then gives a flipped triangle (Dorothy's sole lug grooves at the inner toe).
     Move the triangle's off-diagonal corner to the mean of its UV neighbours in that island until none
     flips; give an n-gon alone in its island its own flat shape fitted to its UVs. Works on the first
-    nl faces (object mode). Returns (corners moved, triangles still flipped)."""
+    nl faces, or the laid-out faces of a split_faces spec (object mode). Returns (corners moved, triangles
+    still flipped)."""
     me = o.data
     uv = me.uv_layers.active.data
     P = me.polygons
+    laid = split_faces(len(P), nl)[0]
+    laid_set = set(laid)
 
     def sarea(pts):
         return 0.5 * sum(pts[i - 1][0] * pts[i][1] - pts[i][0] * pts[i - 1][1] for i in range(len(pts)))
     vloops = defaultdict(list)
-    for p in P[:nl]:
+    for p in (P[i] for i in laid):
         for li in p.loop_indices:
             vloops[me.loops[li].vertex_index].append((p.index, li))
     moved = 0
@@ -162,7 +363,7 @@ def unflip(o, nl):
         me.calc_loop_triangles()
         by_poly = defaultdict(list)
         for t in me.loop_triangles:
-            if t.polygon_index < nl:
+            if t.polygon_index in laid_set:
                 by_poly[t.polygon_index].append(t)
         bad, ngons = [], []
         for pi, ts in by_poly.items():
@@ -217,7 +418,7 @@ def unflip(o, nl):
             moved += 1
     me.calc_loop_triangles()
     left = 0
-    for p in P[:nl]:
+    for p in (P[i] for i in laid):
         s = sarea([tuple(uv[li].uv) for li in p.loop_indices])
         left += sum(1 for t in me.loop_triangles if t.polygon_index == p.index
                     and sarea([tuple(uv[k].uv) for k in t.loops]) * s < 0) if len(p.vertices) > 3 else 0
@@ -250,7 +451,10 @@ def mirror_uvs(o, nl, group, mirror=mirror_x):
     the two sides). Where the face sizes differ, each corner takes the UV of the nearest point on the
     left faces around the one nearest the mirrored centre, inside that face's UV island. (Extrapolating
     one face's UVs to corners outside it sent a quad across the atlas.) group: {left face: group}.
-    Returns (faces interpolated, {right face: group})."""
+    Returns (faces interpolated, {right face: group}). nl may be a split_faces spec: the tail is left alone."""
+    if not isinstance(nl, int):
+        assert nl[1] == 2 * nl[0], "mirrored faces must follow the left faces one for one"
+        nl = nl[0]
     me = o.data
     uv = me.uv_layers.active.data
     V = me.vertices
@@ -299,11 +503,17 @@ def mirror_uvs(o, nl, group, mirror=mirror_x):
 def overlap_raster(tris_uv, n):
     """Cells covered, and cells covered by triangles of two different faces (pixel centres), on an
     n x n grid. Takes the loop triangles, which are what the exporter writes; a fan split of a concave
-    UV quad is not. tris_uv: [(face id, ((u, v), (u, v), (u, v)))]."""
+    UV quad is not. tris_uv: [(face id, ((u, v), (u, v), (u, v)))].
+    A pixel centre within 0.001 px of a triangle's edge covers but never clashes: two faces sharing an
+    edge that runs exactly through a centre are no overlap. Without this rule an upright, unrotated pack
+    reported 0 or 1 overlapping cells on the Dorothy belt from run to run, with no triangles crossing
+    (2026-11-18)."""
     import numpy as np
     owner = np.full((n, n), -1, dtype=np.int64)
+    firm = np.zeros((n, n), dtype=bool)
     over = np.zeros((n, n), dtype=bool)
     pairs = set()
+    tol = 1e-3
     for fid, tri in tris_uv:
         (ax, ay), (bx, by), (cx, cy) = [(p[0] * n, p[1] * n) for p in tri]
         det = (by - cy) * (ax - cx) + (cx - bx) * (ay - cy)
@@ -317,22 +527,31 @@ def overlap_raster(tris_uv, n):
         px, py = xs + 0.5, ys + 0.5
         l1 = ((by - cy) * (px - cx) + (cx - bx) * (py - cy)) / det
         l2 = ((cy - ay) * (px - cx) + (ax - cx) * (py - cy)) / det
-        inside = (l1 >= 0) & (l2 >= 0) & (l1 + l2 <= 1)
+        l3 = 1 - l1 - l2
+        inside = (l1 >= 0) & (l2 >= 0) & (l3 >= 0)
         if not inside.any():
             continue
-        yy, xx = ys[inside], xs[inside]
+        # distance in pixels to each edge: barycentric times the altitude onto that edge
+        h1 = abs(det) / max(math.hypot(bx - cx, by - cy), 1e-12)
+        h2 = abs(det) / max(math.hypot(cx - ax, cy - ay), 1e-12)
+        h3 = abs(det) / max(math.hypot(ax - bx, ay - by), 1e-12)
+        strict = (l1 * h1 > tol) & (l2 * h2 > tol) & (l3 * h3 > tol)
+        yy, xx, st = ys[inside], xs[inside], strict[inside]
         cur = owner[yy, xx]
-        clash = (cur >= 0) & (cur != fid)
+        clash = (cur >= 0) & (cur != fid) & st & firm[yy, xx]
         over[yy[clash], xx[clash]] = True
         for other in set(cur[clash].tolist()):
             pairs.add((other, fid))
-        owner[yy[cur < 0], xx[cur < 0]] = fid
+        take = (cur < 0) | (st & ~firm[yy, xx])
+        owner[yy[take], xx[take]] = fid
+        firm[yy[take], xx[take]] = st[take]
     return int((owner >= 0).sum()), int(over.sum()), pairs
 
 
 def uv_report(objs, left, face_group, size, margin_px, density, info=None, label=lambda name: name):
     """The stage-5 gate numbers for pieces sharing one atlas. left: {object name: faces laid out (the
     left side of a mirrored garment, or all faces)}; face_group: {object name: {face: group}}.
+    left[name] may be a split_faces spec: a unique tail is laid out with the left faces and checked with them.
     Returns (report, layout). The gate: left_overlap_cells, zero_area_faces, flipped_faces_left,
     flipped_triangles_left and flipped_right all 0; loops_outside_0_1 0; stretched_islands empty or
     explained; texels_per_m per group at or above the floor (1,300 at 2048 on visible cloth)."""
@@ -349,16 +568,17 @@ def uv_report(objs, left, face_group, size, margin_px, density, info=None, label
     for o in objs:
         me = o.data
         uv = me.uv_layers.active.data
-        nl = left[o.name]
+        laid, mirrored = split_faces(len(me.polygons), left[o.name])
+        laid_set, mirrored = set(laid), set(mirrored)
         bm = bmesh.new()
         bm.from_mesh(me)
         bm.faces.ensure_lookup_table()
         uvl = bm.loops.layers.uv.active
-        lf = [bm.faces[i] for i in range(nl)]
+        lf = [bm.faces[i] for i in laid]
         me.calc_loop_triangles()
         tris_of = defaultdict(list)
         for t in me.loop_triangles:
-            if t.polygon_index < nl:
+            if t.polygon_index in laid_set:
                 tris_of[t.polygon_index].append(tuple(tuple(uv[i].uv) for i in t.loops))
         for faces in islands(bm, lf, uvl):
             signs = [uv_area(f, uvl, True) for f in faces]
@@ -375,10 +595,10 @@ def uv_report(objs, left, face_group, size, margin_px, density, info=None, label
         # (loop triangles), n-gons by their outline, since the export triangulates those in UV space
         rsign = []
         for t in me.loop_triangles:
-            if t.polygon_index >= nl and me.polygons[t.polygon_index].loop_total <= 4:
+            if t.polygon_index in mirrored and me.polygons[t.polygon_index].loop_total <= 4:
                 (ax, ay), (bx, by), (cx, cy) = (uv[i].uv for i in t.loops)
                 rsign.append((bx - ax) * (cy - ay) - (cx - ax) * (by - ay))
-        rsign += [uv_area(bm.faces[i], uvl, True) for i in range(nl, len(bm.faces)) if len(bm.faces[i].verts) > 4]
+        rsign += [uv_area(bm.faces[i], uvl, True) for i in mirrored if len(bm.faces[i].verts) > 4]
         pos = sum(1 for s in rsign if s > 1e-14)
         flipped_right += min(pos, sum(1 for s in rsign if s < -1e-14))
         for f in bm.faces:

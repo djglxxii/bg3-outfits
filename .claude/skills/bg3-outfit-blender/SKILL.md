@@ -31,6 +31,9 @@ If this skill and the docs disagree, follow the docs and fix the skill.
 - Go one stage at a time. Show the result (a render, the check report, a number) and wait for the go-ahead before the next stage. The user has asked for this pace on previous outfits.
 - Agree on the plan (stage 1) before modelling. Bodies, slot and dye channels change everything downstream.
 - Save the `.blend` after every step. Blender has crashed mid-session before and lost unsaved work.
+- Say where every number comes from: a body measurement, reference pixels, an example mod's mesh, or your own choice. Label your choices as yours until the user confirms them. The user has asked "where did that come from?" about a budget that was only a proposal.
+- Run long jobs in the background and say what is running. A 12-panel Cycles review at 64 samples takes about 6 minutes; a 4096 bake about a minute.
+- **Redoing an item.** Back up the workbench first (`<outfit>-pre-redo.blend`). Keep the old pieces hidden in their own collection with a `v1_` prefix, so the new ones can be compared against them. Before rebuilding the pieces, freeze anything finished that reads them (stage 1, "Finished items that read this one"). Keep the project, module and template UUIDs and the handles.
 - An outfit is not finished until it has been checked in game on every body it supports. A clean build or check report is not that check. Don't call an item done on its own evidence.
 
 ## Tools
@@ -44,8 +47,10 @@ If this skill and the docs disagree, follow the docs and fix the skill.
 
 Each stage from 3 to 7 is a headless script under `tools/`, rerun whenever the stage before it
 changes: `create_<outfit>_<piece>.py`, `skin_<outfit>_<item>.py`, `uv_<outfit>_<item>.py`,
-`texture_<outfit>_<item>.py`, `export_<outfit>.py`, plus `render_<outfit>_review.py` for review
-sheets. The Dorothy scripts are the worked examples. The garment-independent steps are libraries in
+`texture_<outfit>_<item>.py`, `export_<outfit>.py`. Review and check helpers sit beside them:
+`render_<outfit>_review.py` (review sheets, textured previews), `check_<outfit>_<item>_poses.py` and
+`render_<outfit>_poses.py` (stage 4), and `compare_<outfit>_turnaround.py` (a drawn reference sheet).
+The Dorothy scripts are the worked examples. The garment-independent steps are libraries in
 `scripts/`, each with a stage guide in `references/`:
 
 | Stage | Library | Guide |
@@ -62,6 +67,9 @@ Conventions, which later stages rely on:
 - Symmetric garments are built left first (`meshlib.pair`): left faces `0..n-1`, then the same faces mirrored. UVs, bakes and checks rely on that order.
 - Place and test against every triangulation of each face (`meshlib.tree_any`), and gate on the exporter's triangles. A mirrored quad splits along the other diagonal.
 - Heavy intermediate data is cached in `reference/game/workbench/build-<outfit>-*/`. LSLib skips dot-prefixed folders, so use the `build-` prefix.
+- **One piece list per item.** Each item's pieces live in one workbench collection (Dorothy's `DOR_Garment` and `DOR_Footwear`). Every script that walks pieces must agree with it. `DOR_GarterHardware` was added in the Dorothy redo, and the skin, UV and texture scripts got it, but the export list didn't. It was caught at stage 7; `export_dorothy.py` now refuses when its list and the collection differ.
+
+**Starting a new outfit.** Copy each stage's Dorothy script and rename it. Replace the constants, the piece names, the object prefix (`DOR_`) and the face attributes (`DOR_Region`, `DOR_UVGroup`). Keep what isn't specific to the garment in the libraries. When code is copied a second time, move it into its library first: the line fields and chart drawing in `texture_dorothy_outfit.py` are the next candidates.
 
 ## Stages and their gates
 
@@ -100,7 +108,7 @@ Gate: the user confirms the plan.
 - edges of about 1 cm at joints
 - fit to body landmarks, not to the reference image's scale. The image gives proportions, the body gives size
 - when the user wants a reference image replicated, follow `references/reference-matching.md`: inventory every feature, measure ratios, solve the photo's camera and compare renders from it with the image before showing the user
-- spend triangles on the silhouette, folds that change the outline and hard trim, within the plan's budget. Bake fine wrinkles, seams and weave into the NM. The studied Char mods use 3,000–9,000 triangles per piece; Dorothy's photo-matched boots use 40,801.
+- spend triangles on the silhouette, folds that change the outline and hard trim, within the plan's budget. Bake fine wrinkles, seams and weave into the NM. The studied Char mods use 3,000–9,000 triangles per piece. Dorothy's photo-matched boots use 40,801, and its clothes 54,388 over 15 pieces (300–10,720 each).
 
 Gate: zero crossings within and between pieces (`meshlib.crossings`, on the exporter's triangles), clearances and offsets in range, `check_garment.py` clean apart from explained warnings, and the user has approved the review sheet.
 
@@ -125,22 +133,40 @@ Gate: `uvlib.uv_report` shows zero overlap, zero-area faces and flips on both mi
 - NM uses `bg3-ag` packing with DirectX green. Invert Blender's green.
 - PM is R metal, G roughness, B white.
 - MSK holds the dye channels.
-- The atlas size chosen in the plan. 2048 is the default for body pieces. 4096 builds and deploys (Dorothy's boots, 1.0.0.4). Vanilla uses 1024 for hats, shoes and gloves.
+- The atlas size chosen in the plan. 2048 is the default for body pieces. 4096 works in game: Dorothy's boots (1.0.0.4) and clothes (1.0.0.5) each use one 4096 set. Vanilla uses 1024 for hats, shoes and gloves.
 
-Put `shader`, `normal_encoding`, `colors` and `mask_slots` in `art/material.json`, plus `vertex_color_mask: true` when the mesh carries COLOR_0 hide codes (G = 20 under a boot line). Use `CHAR_BASE_AlphaTest_2S` for fur or fringe, and fill the colour under clear alpha. Preview with the Standard view transform (AgX washes colours out) through a material that flips green. Gate: review renders at front, back and three-quarter views, plus close-ups, saved under `projects/<slug>/review/`.
+Put `shader`, `normal_encoding`, `colors` and `mask_slots` in `art/material.json`, plus `vertex_color_mask: true` when the mesh carries COLOR_0 hide codes (G = 20 under a boot line). Use `CHAR_BASE_AlphaTest_2S` for fur, fringe and lace, with real holes cut in BM alpha (Dorothy's eyelets, scallops and stocking net), and fill the colour under clear alpha. Preview with the Standard view transform (AgX washes colours out) through a material that flips green and cuts at the alpha. Take colour targets from the reference (`photo_match.py sample`), and say they are yours until the user confirms them. Gate:
+- the texture report is clean: finite values, no undyed texel, no dye default clipped, normal tilt in range per material;
+- review renders at front, back and three-quarter views, plus close-ups, are saved under `projects/<slug>/review/`;
+- for a reference image, a comparison sheet (`scripts/compare_sheet.py`) puts each reference crop beside the render of the same part;
+- the user approves.
 
-**7. Export.** Export from a scene holding only the garment and its armature, both visible. Use the export recipe in `references/blender-recipes.md`. For textured items, split n-gons in UV space (`uvlib.uv_ear_clip`) and refuse triangles wound against their side (`uvlib.uv_winding`). `tools/export_dorothy.py` is the worked example. Write `projects/<slug>/art/mesh/<BODY>.glb` (one format per body). The committed `art/source/<BODY>.blend` must not contain the vanilla body. Gate: `check_garment.py` reports no FAIL in the export scene.
+**7. Export.** Export from a scene holding only the garment and its armature, both visible. Use the export recipe in `references/blender-recipes.md`. `tools/export_dorothy.py` is the worked example. Write `projects/<slug>/art/mesh/<BODY>.glb` (one format per body). The committed `art/source/<BODY>.blend` must not contain the vanilla body.
+- Check that the export list matches the item's collection.
+- For textured items, keep the real UVs. Split n-gons in UV space (`uvlib.uv_ear_clip`). Refuse triangles folded within their UV island (`check_garment._uv_winding`, `references/uv-layout.md`). Refuse triangles wound against their side only when every part is a mirrored pair. Unique parts at x < 0 (a placket, a buckle) are wound that way on purpose.
+- Read the GLB back: `python scripts/inspect_build.py glb <file>`. The exporter splits vertices at UV seams, so the file has more vertices than Blender reports: Dorothy's clothes have 29,980 in Blender and 35,738 in the GLB, 0.66 per triangle; the boots 0.79. Past 65,535 it needs 32-bit indices, which are untested here.
+- Re-exporting a finished item proves nothing until you compare it. Use `inspect_build.py glb-compare <old> <new>`, since the bytes can differ when the content doesn't. Restore the committed file when no change was intended.
 
-**8. Build.** Run `python outfit.py build <slug>`, then `python outfit.py list projects/<slug>/dist/<Module>.pak`. Bump `version` before every test deployment, so the Mod Manager shows which build is loaded. Gate: the build succeeds and the listing has the visual, material and texture banks under `Content/[PAK]_<Module>/`.
+Gate: `check_garment.py` reports no FAIL in the export scene, there are no folded UV triangles, and the vertex count is in range. Explain each WARN to the user. Expected WARNs: shared UVs on mirrored halves, one-off parts against their side, and faces toward the body that earlier checks already explained.
 
-**9. Deploy and test in game.** Only when the user asks, and only with BG3 closed: `python outfit.py deploy <slug>`. Items arrive in the tutorial chest; an old save may need a fresh one. Ask the user to check on every supported body:
+**8. Build.** Run `python outfit.py build <slug>`, or `python outfit.py build projects/<bundle>` for a bundle, then `python outfit.py list projects/<slug>/dist/<Module>.pak`. Bump `version` before every test deployment, so the Mod Manager shows which build is loaded. Then check what was built, under `projects/<slug>/src/`:
+- `inspect_build.py dds Public/<Module>/Assets/<Item>`: size, format and mips per map. BM should be BC3 sRGB (alpha for cut-outs), NM DXT5, PM and MSK DXT1.
+- The `<Item>_Materials.lsx` bank names the planned shader, binds `MSKColor` and holds the dye defaults.
+- `meta.lsx`'s `Version64` decodes to the new version (major << 55, minor << 47, revision << 31, build).
+- The root-template UUIDs are unchanged.
+
+Gate: the build succeeds and the listing has the visual, material and texture banks under `Content/[PAK]_<Module>/`.
+
+**9. Deploy and test in game.** Only when the user asks, and only with BG3 closed: `python outfit.py deploy <slug>`. It refuses while the game runs. When checking processes yourself, the `bg3-data-mcp` processes are the data tool, not the game. Afterwards, `inspect_build.py deployed projects/<slug>` should show the installed pak matching the build, one mod-list entry at the new version, and the other mods kept. Items arrive in the tutorial chest; an old save may need a fresh one. Ask the user to check on every supported body:
 - visible when worn
 - fit while walking, running, sitting and in combat
 - body hiding
 - each dye channel
 - close-up in a dialogue camera
+- for a reference image, how it compares with the reference
+- for cut-outs, real holes where planned and none elsewhere
 
-**10. Record.** Add what was learned to `docs/validation.md` and the project README: facts verified in game, open problems, current file state. Add new failure causes to `references/failure-modes.md` here.
+**10. Record.** Add what was learned to `docs/validation.md` and the project README: facts verified in game, open problems, current file state. Record what the user actually confirmed. A short "looks good" confirms what they saw, not each question; list what is still unconfirmed (often single dye channels and close-ups). Add new failure causes to `references/failure-modes.md`, and update the memory notes for the outfit.
 
 ## The pre-export check
 
@@ -197,4 +223,5 @@ It uses a different, Collada-based pipeline, so treat it as leads to verify, not
 - `references/blender-recipes.md`: tested bpy snippets for weight transfer, weight smoothing, rigid parts, posing, the export scene and GLB export, and preview.
 - `references/failure-modes.md`: symptom → cause → fix, for in-game, Divine, builder and Blender problems. Read it as soon as something goes wrong.
 - `references/mod-patterns.md`: what well-made Toolkit mods do, split into what works in today's pipeline and what needs builder work.
-- `references/reference-matching.md`: replicating an outfit from a reference image or photo. Covers the feature inventory, same-depth ratios, scaling to the body, a camera solved from landmarks, renders from that camera over the photo, and iterating on the residuals. Its scripts are `scripts/photo_match.py`, `scripts/render_from_camera.py` and `scripts/landmarks_from_empties.py`.
+- `references/reference-matching.md`: replicating an outfit from a reference image or photo. Covers the feature inventory, same-depth ratios, scaling to the body, a camera solved from landmarks, renders from that camera over the photo, and iterating on the residuals. Its scripts are `scripts/photo_match.py` (also `sample` for colour targets), `scripts/render_from_camera.py`, `scripts/landmarks_from_empties.py` and `scripts/compare_sheet.py`.
+- `scripts/inspect_build.py` (system Python): reads back GLBs (counts, index size, content comparison), built DDS headers, and the deployed pak and mod-list entry. Read-only.

@@ -328,14 +328,16 @@ def lathe(c, axis, rings, sides):
     return vs, fs
 
 
-def dome(trees, c, n0, r, sides, profile, lift=LIFT, settle_axis=True, above=0.02, below=0.02):
+def dome(trees, c, n0, r, sides, profile, lift=LIFT, settle_axis=True, above=0.02, below=0.02, handed=1):
     """A rigid domed piece (button, stud, eyelet, rivet) on the surfaces under c.
 
     The base ring follows the highest surface under each of its points, `lift` above it, so the piece
     neither sinks into the cloth nor floats; the profile rings (radius fraction, height in mm above the
     base's highest point) and an apex sit on top. With settle_axis the axis is the mean normal of the
     surface under an 8-point ring (twice), not one face's normal, so a dome on a curved panel stands
-    upright. Returns (verts, faces, base height above c, axis)."""
+    upright. Pass handed=-1 for the mirrored (right) copy of a left piece fitted to its own surface: its
+    ring runs the mirror way, so its face k mirrors the left's face k with reversed winding, as
+    uvlib.mirror_uvs expects. Returns (verts, faces, base height above c, axis)."""
     axis = n0.normalized()
     if settle_axis:
         for _ in range(2):
@@ -350,6 +352,7 @@ def dome(trees, c, n0, r, sides, profile, lift=LIFT, settle_axis=True, above=0.0
             nrm = sum(((ring[k + 4] - ring[k]).cross(ring[(k + 6) % 8] - ring[k + 2]) for k in range(4)), Vector())
             axis = nrm.normalized() if nrm.dot(n0) > 0 else -nrm.normalized()
     axis, e1, e2 = _frame(axis)
+    e2 = e2 * handed
     vs, hs = [], []
     for k in range(sides):
         a = math.tau * k / sides
@@ -397,7 +400,9 @@ def strap_n(sections, thick):
     """A strap lying on a surface. Each section lists (bottom point, normal) from its inner edge to its
     outer edge (3 points across keep a chord over a curved surface from dipping into it). The top shares
     vertices; side walls and end caps have their own, so the edges render hard and a thin strap reads
-    flat. No underside: it lies on the surface. Returns (verts, faces)."""
+    flat. No underside: it lies on the surface. Each end cap is a row of quads, one per gap across: a
+    single n-gon cap triangulates into zero-area slivers along its straight edges (check_garment FAIL,
+    Dorothy garters 2026-11-18). Returns (verts, faces)."""
     n, m = len(sections), len(sections[0])
     bot = [[p for p, _ in sec] for sec in sections]
     top = [[p + nrm * thick for p, nrm in sec] for sec in sections]
@@ -422,9 +427,10 @@ def strap_n(sections, thick):
             face([base + 2 * s, base + 2 * s + 1, base + 2 * s + 3, base + 2 * s + 2], out)
     for s, s_in in ((0, 1), (n - 1, n - 2)):
         base = len(V)
-        V += bot[s] + list(reversed(top[s]))
+        V += bot[s] + top[s]
         out = sum(bot[s], Vector()) - sum(bot[s_in], Vector())
-        face(list(range(base, base + 2 * m)), out)
+        for k in range(m - 1):
+            face([base + k, base + k + 1, base + m + k + 1, base + m + k], out)
     return V, F
 
 
@@ -448,7 +454,7 @@ def lay_strap(secs, trees, thick, lift=LIFT, step=0.15 * MM, rounds=12):
             elif fi < n_top + 2 * n_wall:
                 s = (fi - n_top) % n_wall
             else:
-                s = 0 if fi == n_top + 2 * n_wall else ns - 2
+                s = 0 if fi < n_top + 2 * n_wall + (m - 1) else ns - 2
             lifts[s] += step
             lifts[s + 1] += step
     tops = [[(p + nrm * thick, nrm) for p, nrm in sec] for sec in lifted]

@@ -22,9 +22,14 @@
       "detail": ""
     },
     {
+      "status": "fail",
+      "check": "no folded UV triangles",
+      "detail": "8 exported triangles are wound against the rest of their UV island: they sample the texture mirrored. Re-unwrap them, or split n-gons in UV space (uvlib.uv_ear_clip)"
+    },
+    {
       "status": "ok",
       "check": "texel density",
-      "detail": "15186 texels/m at 2048; target at least 1300"
+      "detail": "11053 texels/m at 2048; target at least 1300"
     },
     {
       "status": "ok",
@@ -44,30 +49,32 @@
     {
       "status": "warn",
       "check": "faces point away from the body",
-      "detail": "25 faces within 3 cm of the skin face into it; recalculate normals unless they are a deliberate inner rim or two-sided card"
+      "detail": "325 faces within 3 cm of the skin face into it; recalculate normals unless they are a deliberate inner rim or two-sided card"
     }
   ],
   "metrics": {
-    "vertices": 564,
-    "faces": 360,
-    "uv_fill_percent": 58.8,
-    "uv_overlap_percent": 0.07,
-    "texels_per_metre_at_2048": 15186,
-    "triangles": 720,
-    "edge_length_p95_mm": 10.0,
-    "edges_over_15mm_percent": 0.2,
+    "vertices": 1610,
+    "faces": 1264,
+    "uv_fill_percent": 50.5,
+    "uv_overlap_percent": 0.0,
+    "uv_folded_triangles": 8,
+    "uv_triangles_wound_against_their_side": 8,
+    "texels_per_metre_at_2048": 11053,
+    "triangles": 2528,
+    "edge_length_p95_mm": 10.9,
+    "edges_over_15mm_percent": 0.0,
     "self_intersecting_faces": 0,
     "body": "HUM_F_NKD_Body_A_Mesh",
     "rest_offset_mm": {
-      "p5": 6.3,
-      "median": 12.6,
-      "p95": 33.0
+      "p5": 2.0,
+      "median": 12.5,
+      "p95": 39.3
     },
-    "inward_facing_faces_near_body": 25
+    "inward_facing_faces_near_body": 325
   },
   "poses": {},
   "summary": {
-    "fail": 1,
+    "fail": 2,
     "warn": 1,
     "ok": 7
   }

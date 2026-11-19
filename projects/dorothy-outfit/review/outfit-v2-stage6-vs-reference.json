@@ -1,0 +1,215 @@
+{
+ "_note": "Stage-6 comparison for the Dorothy clothes: reference crops beside the textured review panels (render_dorothy_review.py --panels=outfit: 4 full views of 500 x 1000, then 8 close-ups of 480 x 480, 8 px apart). Run: python .claude/skills/bg3-outfit-blender/scripts/compare_sheet.py <this file>",
+ "out": "outfit-v2-stage6-vs-reference.png",
+ "images": {
+  "tur": "../art/source/reference/dorothy-turnaround.png",
+  "photo": "../art/source/reference/dorothy-photo.png",
+  "sheet": "outfit-v2-stage6-textured.png"
+ },
+ "rows": [
+  {
+   "height": 900,
+   "items": [
+    {
+     "image": "tur",
+     "box": [
+      115,
+      0,
+      360,
+      480
+     ],
+     "label": "turnaround front"
+    },
+    {
+     "image": "sheet",
+     "box": [
+      0,
+      0,
+      500,
+      1000
+     ],
+     "label": "render front"
+    },
+    {
+     "image": "tur",
+     "box": [
+      1165,
+      0,
+      1405,
+      480
+     ],
+     "label": "turnaround back"
+    },
+    {
+     "image": "sheet",
+     "box": [
+      1524,
+      0,
+      2024,
+      1000
+     ],
+     "label": "render back"
+    },
+    {
+     "image": "photo",
+     "label": "photo"
+    }
+   ]
+  },
+  {
+   "height": 440,
+   "items": [
+    {
+     "image": "photo",
+     "box": [
+      150,
+      480,
+      560,
+      860
+     ],
+     "label": "photo corset"
+    },
+    {
+     "image": "sheet",
+     "box": [
+      0,
+      1008,
+      480,
+      1488
+     ],
+     "label": "render corset"
+    },
+    {
+     "image": "tur",
+     "box": [
+      722,
+      555,
+      860,
+      685
+     ],
+     "label": "turnaround corset tile"
+    },
+    {
+     "image": "sheet",
+     "box": [
+      488,
+      1008,
+      968,
+      1488
+     ],
+     "label": "render embroidery"
+    }
+   ]
+  },
+  {
+   "height": 440,
+   "items": [
+    {
+     "image": "photo",
+     "box": [
+      120,
+      1050,
+      380,
+      1330
+     ],
+     "label": "photo frill and welt"
+    },
+    {
+     "image": "sheet",
+     "box": [
+      1464,
+      1008,
+      1944,
+      1488
+     ],
+     "label": "render frill"
+    },
+    {
+     "image": "sheet",
+     "box": [
+      1952,
+      1008,
+      2432,
+      1488
+     ],
+     "label": "render welt and bow"
+    },
+    {
+     "image": "tur",
+     "box": [
+      1085,
+      555,
+      1215,
+      685
+     ],
+     "label": "turnaround frill tile"
+    },
+    {
+     "image": "tur",
+     "box": [
+      1200,
+      555,
+      1290,
+      685
+     ],
+     "label": "turnaround ribbon tile"
+    },
+    {
+     "image": "sheet",
+     "box": [
+      976,
+      1008,
+      1456,
+      1488
+     ],
+     "label": "render shorts"
+    }
+   ]
+  },
+  {
+   "height": 440,
+   "items": [
+    {
+     "image": "sheet",
+     "box": [
+      2440,
+      1008,
+      2920,
+      1488
+     ],
+     "label": "render belt"
+    },
+    {
+     "image": "sheet",
+     "box": [
+      2928,
+      1008,
+      3408,
+      1488
+     ],
+     "label": "render vest back"
+    },
+    {
+     "image": "sheet",
+     "box": [
+      3416,
+      1008,
+      3896,
+      1488
+     ],
+     "label": "render shoulder bow"
+    },
+    {
+     "image": "tur",
+     "box": [
+      960,
+      555,
+      1085,
+      685
+     ],
+     "label": "turnaround shorts tile"
+    }
+   ]
+  }
+ ]
+}

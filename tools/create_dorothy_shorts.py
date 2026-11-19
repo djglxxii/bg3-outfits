@@ -1,119 +1,173 @@
-"""Dorothy stage 3c: high-waisted denim shorts, lace leg frills and garter straps (original geometry).
+"""Dorothy clothes v2, stage 3b: high-waisted denim shorts with a button-fly placket, and the lace leg frill.
 
-Shorts. Topology: a pelvis tube from the waistband down to a hip ring above the crotch (z 1.00), and
-per leg an annulus from [half the hip ring + the crotch seam] down to a tilted hem. The waistband
-row is fitted to the waist (convex hull + 3.5 mm). The crotch seam follows the body's midline + 5 mm,
-bridging the gluteal cleft across a narrow slab, and is pinned. Everything else starts loose and is
-relaxed as a taut membrane (umbrella smoothing) with collision against the body at 5 mm, so the
-denim bridges the small of the back, the navel and the cleft instead of sinking into them.
-Heights come from HUM_F landmarks (natural waist 1.22-1.24, crotch ~0.95, gluteal fold ~0.925),
-not from the turnaround's scale.
+Redo of v1 (review/stage1-redo-plan.md, approved 2026-11-18). v1 built the garter straps here too; they now
+come from create_dorothy_garters.py, and this script doesn't touch them.
 
-Lace frills: a ruffled band per leg, its top hidden inside the hem, hanging 2.8 cm below it.
-Garter straps: one per leg at the front, from inside the shorts to a clip tab on the welt top.
+From the photo, the turnaround and the craft tile (art/source/reference/):
+- high-waisted denim; a waistband 4.4 cm deep, its top under a thin belt (create_dorothy_hardware.py)
+- a waistband button under the belt (the turnaround's sixth; the user asked for it 2026-11-18), then five fly
+  buttons down a placket whose visible edge is 1.6-1.9 cm to the wearer's left (+x) of centre and ends
+  about 2 cm under the last button in a J curve [prelim: photo and craft tile]
+- a hem rising toward the outer thigh, with a short inseam
+- white eyelet lace gathered all round under the hem. Its bottom is nearly level (z about 0.90), so it shows
+  longest on the outer thigh (6.5 cm) and shortest inside (2 cm) [prelim: turnaround column scans]
+- no back pockets (back view)
 
-Layers off the skin (mm): strap 1.5 < lace top 2.5 < hem turn-in ~3.5 < shorts 5.
+Shorts, as v1: a pelvis tube from the waistband to a hip ring above the crotch (z 1.00), and per leg an
+annulus from [half the hip ring + the crotch seam] down to the hem. The waistband's top row is the waist's
+convex hull + 3.5 mm. The crotch seam follows the midline + 5 mm across a narrow slab (it bridges the cleft)
+and is pinned. Everything else relaxes as a taut membrane along fixed rays (a radial height field), against
+the body at 5 mm, so the denim bridges the small of the back, the navel and the cleft. Turned edges at the
+waist and the hems. Heights come from HUM_F landmarks (natural waist 1.22-1.24, crotch about 0.95), not the
+turnaround's scale.
+
+New in v2:
+- density: 96 columns round the waist, 22 rows, 8 leg rows, crotch-seam points every 10 mm (quads of about
+  8 mm at the hip crease and seat; plan §4.7)
+- left first: the left half's faces, then the right half's as mirrors with reversed winding, face for face
+  (uvlib.mirror_uvs); the placket (unique UVs) comes last
+- the placket: a denim strip on the front, tapered from 0.5 mm at the fold (-x) to 1.2 mm at the visible edge
+- the frill: two columns per hem column, a gather about every 25 mm, a length per angle, and nowhere nearer the
+  skin than FRILL_MIN_N where the garter strap passes under it (2.5 mm elsewhere)
+
+Layers off the skin (mm): garter strap 1.5 + 0.8 < frill >= 3.4 < hem facing ~5 < shorts 5 (hem 6.5).
+
+Objects (DOR_Garment): DOR_Shorts (Cloth_Primary), DOR_ShortsLace (Cloth_Secondary). Region tags
+(DOR_Region): shorts waistband 1, seat and front 2, legs 3, waist facing 4, hem facings 5, placket 6;
+frill hidden top 1, frill 2. The v1 pieces move to the hidden DOR_Garment_v1 collection as v1_*.
 
   blender.cmd --background reference/game/workbench/dorothy.blend --python-exit-code 1
       --python tools/create_dorothy_shorts.py -- [--save]
 """
 import math
 import sys
+import time
+from pathlib import Path
 
 import bpy
 import numpy as np
 from mathutils import Vector
 from mathutils.bvhtree import BVHTree
 
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / ".claude/skills/bg3-outfit-blender/scripts"))
+import meshlib as ml  # noqa: E402
+
 ARGS = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
 SAVE = "--save" in ARGS
 MM = 0.001
+T0 = time.time()
 
 # --- shorts ---------------------------------------------------------------------------------------
-Z_HIP = 1.000            # hip ring: the pelvis tube ends here, just above the crotch (~0.95)
-NH = 28                  # columns on each half of the pelvis (front centre .. back centre)
-WAIST_OFF = 3.5 * MM     # the waistband is snug
+Z_HIP = 1.000            # hip ring: the pelvis tube ends here, above the crotch (~0.95) [v1]
+NH = 48                  # columns on each half of the pelvis, front centre .. back centre (7 mm at the waist)
+C2 = 2 * NH
+WB_MM = (0.0, 4.0, 9.0, 18.0, 30.0, 44.0)   # waistband rows under its top (mm); its seam at 44 mm, the depth
+                                            # the waistband button needs under the belt and buckle [mine, 2026-11-18;
+                                            # the turnaround's loops reach about 20 mm under the belt]
+BODY_ROWS = 16           # waistband seam .. hip ring, rows of about 12 mm
+LEG_ROWS = 8
+HEM_EVEN = 25            # smoothing rounds for the hem's angular steps (below) [mine]
+HEM_ARC = 0.6            # how far the hem's angles follow the top ring's arc length (below) [mine]
+SEAM_SPACING = 10 * MM
+WAIST_OFF = 3.5 * MM     # the waistband's top is snug [v1]
 BAND_OFF = 4.0 * MM
 OFF = 5.0 * MM
 INIT_OFF = 15 * MM
-SEAM_SPACING = 20 * MM
-LEG_ROWS = 4
-ROW_F = [0.0, 0.055, 0.14] + [float(f) for f in np.linspace(0.14, 1.0, 10)[1:]]  # waistband seam at row 2
-ITERS = 300
+ITERS = 900              # v1 ran 300 on a mesh 1.7x coarser: the membrane needs ~density^2 more steps to bridge
+LEG_ITERS = 300          # the legs' inner rows, in full 3D (below)
 LAM = 0.5
-CENTRE_GAP = 1.5 * MM    # each leg's fabric stays this far off the midline
-HEM_MAX = 9.0 * MM       # the hem hugs the thigh: under the buttock it would otherwise hang 2 cm off
-# The hem stands a little further off than the rest (the row above it halfway). Its columns are 2 cm
-# apart at the outer hip, where the flat faces between them sag 1.5 mm toward the thigh, and the
-# turned edge, the lace's hidden top and the garter straps all have to fit under it there.
-HEM_OFF = 6.5 * MM
+CENTRE_GAP = 1.5 * MM    # each leg's fabric stays this far off the midline [v1]
+HEM_MAX = 9.0 * MM       # the hem hugs the thigh under the buttock [v1]
+HEM_OFF = 6.5 * MM       # room under the hem for the turned edge, the frill's top and the garter strap [v1]
 SEAM_C = Vector((0.0, -0.02, Z_HIP))
 TURN_THICK, TURN_DEPTH, TURN_ROUND = 1.5 * MM, 8 * MM, 0.6 * MM
+REGION = dict(band=1, body=2, leg=3, waist_facing=4, hem_facing=5, placket=6)
 
 
 def z_top(psi):
-    """Waistband top at the natural waist: 1.215 at the front (psi=180), 1.235 at the back (psi=0)."""
-    return 1.225 + 0.010 * math.cos(psi)
+    """Waistband top: 1.225 at the front (psi 180), 1.235 at the back (psi 0). The front is 1 cm over v1's, so
+    the belt's centre (3.5 mm + half its 13.5 mm under the top) lands at 1.215 [prelim]."""
+    return 1.230 + 0.005 * math.cos(psi)
 
 
-# Leg hem heights every 45 degrees from the back (0) through the outside (90), front (180) and inside
-# (270): under the gluteal fold at the back, highest on the outside, and on the inside a 2 cm inseam
-# below the crotch seam (z 0.940), as in the turnaround's front view. With the inner hem level with the
-# seam the inner leg had no length and its turned edge folded across the gusset.
-HEM_KEYS = (0.920, 0.940, 0.965, 0.955, 0.942, 0.932, 0.920, 0.918)
+def periodic(keys):
+    """A closed Catmull-Rom curve through values every 360/len(keys) degrees round a leg: 0 back, 90 outer,
+    180 front, 270 inner."""
+    n = len(keys)
+
+    def f(phi):
+        u = (phi % math.tau) / (math.tau / n)
+        i, t = int(u) % n, u - int(u)
+        p0, p1, p2, p3 = (keys[(i + k) % n] for k in (-1, 0, 1, 2))
+        return 0.5 * (2 * p1 + (p2 - p0) * t + (2 * p0 - 5 * p1 + 4 * p2 - p3) * t * t
+                      + (3 * p1 - p0 - 3 * p2 + p3) * t ** 3)
+    return f
 
 
-def z_hem(phi):
-    u = (phi % math.tau) / (math.tau / 8)
-    i, t = int(u) % 8, u - int(u)
-    p0, p1, p2, p3 = (HEM_KEYS[(i + k) % 8] for k in (-1, 0, 1, 2))
-    return 0.5 * (2 * p1 + (p2 - p0) * t + (2 * p0 - 5 * p1 + 4 * p2 - p3) * t * t + (3 * p1 - p0 - 3 * p2 + p3) * t ** 3)
+# Hem heights every 45 degrees from the back: under the gluteal fold at the back, highest on the outer
+# thigh, and a 2 cm inseam under the crotch seam [v1, the outer side raised 5 mm from the turnaround's side
+# and front views; prelim].
+HEM_KEYS = (0.920, 0.945, 0.970, 0.958, 0.944, 0.932, 0.920, 0.918)
+z_hem = periodic(HEM_KEYS)
 
+# --- placket --------------------------------------------------------------------------------------
+# Buttons at x = 0 from 1.1935 (the waistband button) to 1.036 (create_dorothy_hardware.py). The strip runs from under the belt's
+# centre (its top hidden) to 20 mm under the last button. x0 is the fold, 2 mm past the buttons' rims; x1 the
+# visible stitched edge, whose lower corner rounds toward the centre (the J).
+PLACKET = dict(top=1.2145, bottom=1.016, x0=-10.5 * MM, x1=18.0 * MM, t0=0.5 * MM, t1=1.2 * MM,
+               lift=0.25 * MM, r_j=13 * MM, across=7, step=5 * MM)
 
-# --- lace frills ----------------------------------------------------------------------------------
-LACE_COLS = 64
-LACE_WAVES = 16
-LACE = [(+6 * MM, 2.5 * MM, 0.0), (-4 * MM, 3.0 * MM, 0.4 * MM), (-28 * MM, 6.0 * MM, 2.0 * MM)]  # dz, n, ruffle
-
-# --- garter straps --------------------------------------------------------------------------------
-STRAP_PHI = math.radians(195)   # front, a little inside: clear of the bow loop that ends near 184 deg
-STRAP_W, TAB_W, TAB_BOTTOM_W = 16 * MM, 22 * MM, 18 * MM
-STRAP_N = 1.5 * MM
-ON_STOCKING = 1.2 * MM
-TAB_DOME = 0.8 * MM
-Z_LIP = 0.7715                  # stocking top (rolled lip)
-Z_LIFT = 0.800                  # the strap leaves the skin here to clear the lip
-TAB_ROWS = (0.770, 0.762, 0.755)
+# --- frill ----------------------------------------------------------------------------------------
+FRILL_KEYS = (25, 50, 65, 55, 37, 25, 20, 20)    # mm showing under the hem, every 45 deg from the back [prelim]
+frill_len = periodic([k * MM for k in FRILL_KEYS])
+FRILL_UP = 6 * MM          # the hidden top runs this far up inside the hem
+FRILL_PAST = 4 * MM        # the first visible ring, past the hem along the shell
+FRILL_FACING_GAP = 1.5 * MM   # under the facing along the shell normal; the facing quads sit ~0.2 mm lower
+FRILL_MIN_N = 3.4 * MM     # over the garter strap, whose top is 2.3 mm off the skin (create_dorothy_garters.py)
+FRILL_MIN_FREE = 2.5 * MM  # elsewhere [v1]
+GARTER_PHI = math.radians(170)               # create_dorothy_garters.py PHI; the strap is 14 mm wide (+-5 deg)
+FRILL_ROWS = (0.25, 0.5, 0.75, 1.0)            # of the length under the first visible ring
+FRILL_RUFFLE = (0.4 * MM, 1.2 * MM, 2.0 * MM, 2.6 * MM, 3.0 * MM)   # gather depth: the edge ring, then rows
+FRILL_FLARE = 3.5 * MM     # the bottom stands this much further off than the edge ring [mine]
+FRILL_WAVE = 25 * MM       # a gather about every 2.5 cm (plan §4.7)
+FRILL_CLAMP = 2.5 * MM     # nearest the midline [v1]
 
 body = bpy.data.objects["HUM_F_NKD_Body_A_Mesh"]
 rig = bpy.data.objects["Armature"]
-stock = bpy.data.objects["DOR_Stockings"]
 if bpy.context.object and bpy.context.object.mode != "OBJECT":
     bpy.ops.object.mode_set(mode="OBJECT")
-mw = body.matrix_world
-BV = [mw @ v.co for v in body.data.vertices]
-body.data.calc_loop_triangles()
-bvh = BVHTree.FromPolygons(BV, [tuple(t.vertices) for t in body.data.loop_triangles], all_triangles=True)
+BV, BF = ml.world_mesh(body, triangles=True)
+bvh = BVHTree.FromPolygons(BV, BF, all_triangles=True)
 BVN = np.array([tuple(v) for v in BV])
-ED = np.array([e.vertices[:] for e in body.data.edges])
-EA, EB = BVN[ED[:, 0]], BVN[ED[:, 1]]
-sm = stock.matrix_world
-s_tree = BVHTree.FromPolygons([sm @ v.co for v in stock.data.vertices],
-                              [tuple(p.vertices) for p in stock.data.polygons], all_triangles=False)
+SECTIONS = ml.BodySections(body)
+
+
+def archive_v1(name):
+    obj = bpy.data.objects.get(name)
+    if obj is None or obj.get("dor_v2"):
+        return False
+    coll = bpy.data.collections.get("DOR_Garment_v1") or bpy.data.collections.new("DOR_Garment_v1")
+    if coll.name not in bpy.context.scene.collection.children:
+        bpy.context.scene.collection.children.link(coll)
+    mw = obj.matrix_world.copy()
+    for c in list(obj.users_collection):
+        c.objects.unlink(obj)
+    coll.objects.link(obj)
+    for m in [m for m in obj.modifiers if m.type == "ARMATURE"]:
+        obj.modifiers.remove(m)
+    obj.parent = None
+    obj.matrix_world = mw
+    obj.name = obj.data.name = "v1_" + name
+    obj.hide_render = obj.hide_viewport = True
+    return True
+
+
+archived = [n for n in ("DOR_Shorts", "DOR_ShortsLace") if archive_v1(n)]
 
 
 def joint(name):
     return rig.matrix_world @ rig.data.bones[name].head_local
-
-
-def smoothstep(x):
-    x = min(1.0, max(0.0, x))
-    return x * x * (3 - 2 * x)
-
-
-def pdir(psi):
-    """Around the pelvis: 0 back, 90 left (+x), 180 front, 270 right."""
-    return Vector((math.sin(psi), -math.cos(psi), 0.0))
 
 
 def ldir(phi, side):
@@ -136,72 +190,20 @@ def skin(origin, d, maxd=0.4):
     return hit[0], hit[3]
 
 
-def section(z, xlim=0.24):
-    m = (EA[:, 2] - z) * (EB[:, 2] - z) < 0
-    a, b = EA[m], EB[m]
-    t = (z - a[:, 2]) / (b[:, 2] - a[:, 2])
-    p = a + (b - a) * t[:, None]
-    return p[np.abs(p[:, 0]) < xlim]
-
-
-def hull2d(pts):
-    pts = sorted(set(map(tuple, pts)))
-
-    def cross(o, a, b):
-        return (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0])
-    lo, up = [], []
-    for p in pts:
-        while len(lo) >= 2 and cross(lo[-2], lo[-1], p) <= 0:
-            lo.pop()
-        lo.append(p)
-    for p in reversed(pts):
-        while len(up) >= 2 and cross(up[-2], up[-1], p) <= 0:
-            up.pop()
-        up.append(p)
-    return lo[:-1] + up[:-1]
-
-
-def centroid2d(poly):
-    a = cx = cy = 0.0
-    for (x0, y0), (x1, y1) in zip(poly, poly[1:] + poly[:1]):
-        c = x0 * y1 - x1 * y0
-        a += c
-        cx += (x0 + x1) * c
-        cy += (y0 + y1) * c
-    return cx / (3 * a), cy / (3 * a)
-
-
-def ray_poly(o, d, poly):
-    """Farthest crossing of the 2D ray o + t d with the polygon's edges."""
-    best = None
-    for (x0, y0), (x1, y1) in zip(poly, poly[1:] + poly[:1]):
-        ex, ey = x1 - x0, y1 - y0
-        den = d[0] * ey - d[1] * ex
-        if abs(den) < 1e-12:
-            continue
-        wx, wy = x0 - o[0], y0 - o[1]
-        t = (wx * ey - wy * ex) / den
-        s = (wx * d[1] - wy * d[0]) / den
-        if t > 0 and -1e-9 <= s <= 1 + 1e-9:
-            best = t if best is None else max(best, t)
-    return best
-
-
 _axes = {}
 
 
 def pelvis_axis(z):
     key = round(z, 3)
     if key not in _axes:
-        _axes[key] = centroid2d(hull2d(section(key)[:, :2]))[1]
-    return Vector((0.0, _axes[key], z))
+        _axes[key] = SECTIONS.axis(key, xlim=0.24)
+    return Vector((0.0, _axes[key].y, z))
 
 
 def seam_profile():
-    """Crotch seam on the midline (x=0), front at the hip ring, under the crotch, back to the hip ring.
-    Rays from SEAM_C; across the cleft at the back and the mons at the front, the farthest hit over a
-    narrow slab of parallel rays bridges the hollow; under the crotch only the midline counts (the
-    inner thighs are 1 cm to either side)."""
+    """Crotch seam on the midline (x=0), front at the hip ring, under the crotch, back to the hip ring. Rays
+    from SEAM_C; across the cleft at the back and the mons at the front the farthest hit over a narrow slab
+    of parallel rays bridges the hollow; under the crotch only the midline counts [v1]."""
     thetas = np.linspace(0.0, math.pi, 181)
     radii = []
     for th in thetas:
@@ -221,21 +223,15 @@ def seam_profile():
     smooth = np.convolve(np.pad(r, k // 2, mode="edge"), np.ones(k) / k, mode="valid")
     r = np.maximum(r, smooth)
     pts = [SEAM_C + Vector((0.0, math.cos(th), -math.sin(th))) * (rr + OFF) for th, rr in zip(thetas, r)]
-    seg = [0.0] + [(b - a).length for a, b in zip(pts, pts[1:])]
-    cum = np.cumsum(seg)
-    count = max(4, round(cum[-1] / SEAM_SPACING))
-    out = []
-    for s in np.linspace(0.0, cum[-1], count + 1):
-        i = min(int(np.searchsorted(cum, s, side="right")) - 1, len(pts) - 2)
-        f = (s - cum[i]) / max(1e-12, cum[i + 1] - cum[i])
-        p = pts[i].lerp(pts[i + 1], f)
+    out = ml.resample(pts, max(4, round(sum((b - a).length for a, b in zip(pts, pts[1:])) / SEAM_SPACING)))
+    for p in out:
         p.x = 0.0
-        out.append(p)
     return out
 
 
 # =============================================================================== shorts topology
 verts = []
+MIR = {}     # vertex -> its mirror vertex (centre vertices map to themselves)
 
 
 def add(p):
@@ -243,39 +239,82 @@ def add(p):
     return len(verts) - 1
 
 
-C2 = 2 * NH
-R = len(ROW_F)
-psis = [math.pi - math.tau * c / C2 for c in range(C2)]   # c=0 front centre, NH back centre
+R = len(WB_MM) + BODY_ROWS
+
+
+def even_psis():
+    """Column angles round the pelvis axis, c=0 front centre, NH back centre, left (+x) between, the right
+    mirrored: evenly spaced along the hip ring's hull. Equal angles crowd the columns to 7 mm at the front and
+    back of the wide pelvis and leave 14.6 mm at the sides (and on the thigh's front-outer hem)."""
+    a = pelvis_axis(Z_HIP)
+    hull = ml.hull2d(SECTIONS.section(Z_HIP, xlim=0.24)[:, :2])
+    fine = np.linspace(math.pi, 0.0, 721)
+    pts = []
+    for psi in fine:
+        d = ml.pdir(psi)
+        t = ml.ray_poly((a.x, a.y), (d.x, d.y), hull)
+        pts.append((a.x + d.x * t, a.y + d.y * t))
+    cum = np.concatenate([[0.0], np.cumsum(np.hypot(*np.diff(np.array(pts), axis=0).T))])
+    left_half = np.interp(np.linspace(0.0, cum[-1], NH + 1), cum, fine)
+    return [float(left_half[c]) if c <= NH else -float(left_half[C2 - c]) for c in range(C2)]
+
+
+psis = even_psis()
 pelvis = [[None] * C2 for _ in range(R)]
 
-# Waistband top: convex hull of the waist (bridges the spine groove), + WAIST_OFF.
+
+def row_z(r, psi):
+    zt = z_top(psi)
+    if r < len(WB_MM):
+        return zt - WB_MM[r] * MM
+    zs = zt - WB_MM[-1] * MM
+    return zs + (Z_HIP - zs) * (r - len(WB_MM) + 1) / BODY_ROWS
+
+
+# Waistband top: the waist's convex hull (bridging the spine groove) + WAIST_OFF.
 a0 = pelvis_axis(1.225)
-hits = [skin(Vector((0.0, a0.y, z_top(p))), pdir(p))[0] for p in psis]
-waist_hull = hull2d([(h.x, h.y) for h in hits])
+hits = [skin(Vector((0.0, a0.y, z_top(p))), ml.pdir(p))[0] for p in psis]
+waist_hull = ml.hull2d([(h.x, h.y) for h in hits])
 for c, psi in enumerate(psis):
-    d = pdir(psi)
-    t = ray_poly((0.0, a0.y), (d.x, d.y), waist_hull) + WAIST_OFF
+    d = ml.pdir(psi)
+    t = ml.ray_poly((0.0, a0.y), (d.x, d.y), waist_hull) + WAIST_OFF
     pelvis[0][c] = add(Vector((d.x * t, a0.y + d.y * t, z_top(psi))))
 
 seam = seam_profile()
 S = [add(p) for p in seam]                                 # front .. back
+for s in S:
+    MIR[s] = s
 
 for r in range(1, R):
     for c, psi in enumerate(psis):
         if r == R - 1 and c in (0, NH):
             pelvis[r][c] = S[0] if c == 0 else S[-1]
             continue
-        zt = z_top(psi)
-        z = zt + (Z_HIP - zt) * ROW_F[r]
-        d = pdir(psi)
-        pelvis[r][c] = add(skin(pelvis_axis(z), d)[0] + d * INIT_OFF)
+        d = ml.pdir(psi)
+        pelvis[r][c] = add(skin(pelvis_axis(row_z(r, psi)), d)[0] + d * INIT_OFF)
+for r in range(R):
+    for c in range(C2):
+        MIR[pelvis[r][c]] = pelvis[r][(C2 - c) % C2]
 
 legs = {}
 for side in (1, -1):
     half = list(range(0, NH + 1)) if side > 0 else [0] + list(range(C2 - 1, NH - 1, -1))
-    top = [pelvis[R - 1][c] for c in half] + S[-2:0:-1]   # front, around the outside, back, seam to front
+    top = [pelvis[R - 1][c] for c in half] + S[-2:0:-1]   # front, round the outside, back, seam to front
     A = leg_axis(0.95, side)
     phis = np.unwrap([math.atan2(side * (verts[v].x - A.x), -(verts[v].y - A.y)) for v in top])
+    # Where the hip ring meets the crotch seam (the back of the cleft and the front) the seam's first points
+    # drop nearly straight down, so their angles round the leg almost repeat (at the front they even reverse)
+    # and the hem bunched there: the turned edge and the frill folded over. So the hem's angles blend toward
+    # the top ring's arc length (HEM_ARC), and the steps between them are smoothed (cyclically, keeping their
+    # sum, one turn). The columns slant a little at those corners.
+    turn = math.tau if phis[-1] > phis[0] else -math.tau
+    ring = [verts[v] for v in top]
+    cum = np.cumsum([0.0] + [(ring[(j + 1) % len(ring)] - ring[j]).length for j in range(len(ring))])
+    phis = (1 - HEM_ARC) * phis + HEM_ARC * (phis[0] + turn * cum[:-1] / cum[-1])
+    steps = np.append(np.diff(phis), phis[0] + turn - phis[-1])
+    for _ in range(HEM_EVEN):
+        steps = steps + 0.5 * (0.5 * (np.roll(steps, 1) + np.roll(steps, -1)) - steps)
+    phis = phis[0] + np.concatenate([[0.0], np.cumsum(steps[:-1])])
     hem = []
     for phi in phis:
         z = z_hem(phi)
@@ -298,24 +337,35 @@ for side in (1, -1):
         rows.append(row)
     rows.append(hem)
     legs[side] = rows
+for i in range(1, LEG_ROWS + 1):
+    for vl, vr in zip(legs[1][i], legs[-1][i]):
+        MIR[vl], MIR[vr] = vr, vl
 
-faces = []
+# The left half's shell faces with their region tags; the right half mirrors them face for face.
+left, left_tags = [], []
 for r in range(R - 1):
-    for c in range(C2):
-        c1 = (c + 1) % C2
-        faces.append((pelvis[r][c], pelvis[r][c1], pelvis[r + 1][c1], pelvis[r + 1][c]))
-for side, rows in legs.items():
-    n = len(rows[0])
-    for i in range(LEG_ROWS):
-        for j in range(n):
-            j1 = (j + 1) % n
-            q = (rows[i][j], rows[i][j1], rows[i + 1][j1], rows[i + 1][j])
-            faces.append(q if side > 0 else tuple(reversed(q)))
+    for c in range(NH):
+        left.append((pelvis[r][c], pelvis[r][c + 1], pelvis[r + 1][c + 1], pelvis[r + 1][c]))
+        left_tags.append(REGION["band"] if r < len(WB_MM) - 1 else REGION["body"])
+n_leg = len(legs[1][0])
+for i in range(LEG_ROWS):
+    for j in range(n_leg):
+        j1 = (j + 1) % n_leg
+        rows = legs[1]
+        left.append((rows[i][j], rows[i][j1], rows[i + 1][j1], rows[i + 1][j]))
+        left_tags.append(REGION["leg"])
+
+
+def mirrored(faces):
+    return [tuple(reversed([MIR[i] for i in f])) for f in faces]
+
+
+shell = left + mirrored(left)
 
 # =============================================================================== relaxation
-# Each free vertex moves only along its own ray out from the pelvis axis (pelvis rows) or its leg's
-# axis (leg rows), at a fixed height: the fit is a radial height field, so rows can't fold, slide past
-# each other or bunch around a ring, and the radial part of the umbrella tension still bridges hollows.
+# Each free vertex moves only along its own ray out from the pelvis axis (pelvis rows) or its leg's axis
+# (leg rows), at a fixed height: the fit is a radial height field, so rows can't fold or slide, and the
+# radial part of the umbrella tension still bridges hollows [v1].
 nv = len(verts)
 fixed = np.zeros(nv, bool)
 xlock = np.zeros(nv, bool)
@@ -330,7 +380,7 @@ for r in range(R):
     for c in range(C2):
         v = pelvis[r][c]
         AX[v] = tuple(pelvis_axis(verts[v].z))
-        if r in (1, 2):
+        if 1 <= r < len(WB_MM):
             target[v] = BAND_OFF
         if c in (0, NH):
             xlock[v] = True
@@ -338,8 +388,15 @@ for r in range(R):
             sidev[v] = 1 if c < NH else -1
 for side, rows in legs.items():
     hemv[rows[-1]] = True
-    target[rows[-1]] = HEM_OFF
-    target[rows[-2]] = (OFF + HEM_OFF) / 2
+    # Within the facing's depth (and 2 mm more) the leg stands off as the hem does, so the facing, TURN_THICK
+    # inside, stays 5 mm off the skin: the frill's hidden top (>= FRILL_MIN_N, over the garter strap) needs 1 mm
+    # under it. Then back to OFF over 8 mm. By distance up the column: the rows are 2.5-10 mm apart.
+    for j in range(n_leg):
+        length = (verts[rows[0][j]] - verts[rows[-1][j]]).length
+        for i in range(1, LEG_ROWS + 1):
+            up = (LEG_ROWS - i) / LEG_ROWS * length
+            f = min(1.0, max(0.0, (up - TURN_DEPTH - 2 * MM) / (8 * MM)))
+            target[rows[i][j]] = HEM_OFF + (OFF - HEM_OFF) * f
     for row in rows[1:]:
         for v in row:
             AX[v] = tuple(leg_axis(verts[v].z, side))
@@ -359,7 +416,7 @@ movable = np.flatnonzero(~fixed)
 P[movable] = AX[movable] + U[movable] * RAD[movable, None]
 
 edges = set()
-for f in faces:
+for f in shell:
     for a, b in zip(f, f[1:] + f[:1]):
         edges.add((min(a, b), max(a, b)))
 E = np.array(sorted(edges))
@@ -367,8 +424,9 @@ deg = np.bincount(E.ravel(), minlength=nv).astype(float)
 
 
 def radial_step(i, amount, nrm):
-    """Radius change that moves vertex i by `amount` along the skin normal (bounded per step)."""
-    return min(0.02, amount / max(0.2, Vector(U[i]).dot(nrm)))
+    """Radius change that moves vertex i by `amount` along the skin normal, bounded per step: v1's 20 mm let a
+    ray nearly tangent to the skin (under the crotch) jump 5x the deficit and crumple the denser rows."""
+    return min(0.003, amount / max(0.2, Vector(U[i]).dot(nrm)))
 
 
 for it in range(ITERS):
@@ -377,8 +435,8 @@ for it in range(ITERS):
     np.add.at(avg, E[:, 1], P[E[:, 0]])
     avg /= deg[:, None]
     RAD[movable] += LAM * np.einsum("ij,ij->i", avg[movable] - P[movable], U[movable])
+    np.minimum(RAD, RMAX, out=RAD)
     for i in movable:
-        RAD[i] = min(RAD[i], RMAX[i])
         p = Vector(AX[i] + U[i] * RAD[i])
         loc, nrm, _, _ = bvh.find_nearest(p)
         dd = (p - loc).dot(nrm)
@@ -388,18 +446,37 @@ for it in range(ITERS):
             RAD[i] -= radial_step(i, dd - HEM_MAX, nrm)
     P[movable] = AX[movable] + U[movable] * RAD[movable, None]
 verts = [Vector(p) for p in P]
-relax_offsets = np.array([(v - bvh.find_nearest(v)[0]).dot(bvh.find_nearest(v)[1]) for v in verts]) / MM
-print(f"OUT after relaxation: skin offset mm min {relax_offsets.min():.2f} max {relax_offsets.max():.1f} "
-      f"(at {tuple(round(c, 3) for c in verts[int(relax_offsets.argmax())])})")
-poke_samples = []
+
+# Second pass, the legs' inner rows in full 3D. Under the crotch the annulus faces down and in, and the leg
+# axis's horizontal rays run nearly along the skin there: vertices on them can't keep their offset without
+# crowding to the midline. Between the fixed hip ring and seam and the hem (still on its rays), each inner
+# row vertex moves to its neighbours' centroid and out along the skin normal to its target.
+free3d = [v for side in legs for row in legs[side][1:-1] for v in row]
+is3d = np.zeros(nv, bool)
+is3d[free3d] = True
+nbrs = [set() for _ in range(nv)]
+for a, b in E:
+    nbrs[a].add(b)
+    nbrs[b].add(a)
+for it in range(LEG_ITERS):
+    moved = {}
+    for i in free3d:
+        c = sum((verts[j] for j in nbrs[i]), Vector()) / len(nbrs[i])
+        p = verts[i].lerp(c, LAM)
+        loc, nrm, _, _ = bvh.find_nearest(p)
+        dd = (p - loc).dot(nrm)
+        if dd < target[i]:
+            p += nrm * (target[i] - dd)
+        if sidev[i] * p.x < CENTRE_GAP:
+            p.x = sidev[i] * CENTRE_GAP
+        moved[i] = p
+    for i, p in moved.items():
+        verts[i] = p
+print(f"OUT relaxed {ITERS} + {LEG_ITERS} steps in {time.time() - T0:.0f} s")
 
 
-# Body points showing between shorts vertices: push those faces out (as for the stockings). A body
-# point is only tested against faces on its own side of the midline; between the thighs the nearest
-# face is otherwise often the other leg's, which the point is correctly outside of.
 def under_shorts(p):
-    """True if the body point lies between the waistband edge and the hems (points beyond an open
-    edge would otherwise read as poking through the edge's faces)."""
+    """True if the body point lies between the waistband edge and the hems."""
     x, y, z = p
     if z > z_top(math.atan2(x, -(y - pelvis_axis(1.225).y))) - 3 * MM:
         return False
@@ -411,28 +488,28 @@ def under_shorts(p):
     return True
 
 
+# Body points showing between shorts vertices: push those faces out. A body point is only tested against
+# faces on its own side of the midline [v1].
 covered = [p for p in BVN[(BVN[:, 2] > 0.90) & (BVN[:, 2] < 1.24) & (np.abs(BVN[:, 0]) < 0.24)] if under_shorts(p)]
-face_side = [int(np.sign(round(sum(verts[i].x for i in f) / len(f), 4))) for f in faces]
+face_side = [int(np.sign(round(sum(verts[i].x for i in f) / len(f), 4))) for f in shell]
 poke_rounds = []
 for _ in range(8):
     trees = {}
     for s in (1, -1):
         keep = [k for k, fs in enumerate(face_side) if fs != -s]
-        trees[s] = (BVHTree.FromPolygons(verts, [faces[k] for k in keep], all_triangles=False), keep)
+        trees[s] = (ml.tree_any(verts, [shell[k] for k in keep]), keep)
     shift = {}
     pokes = 0
     for p in covered:
         point = Vector(p)
-        tree, keep = trees[1 if point.x >= 0 else -1]
-        hit, normal, face, dist = tree.find_nearest(point)
+        (tree, owner), keep = trees[1 if point.x >= 0 else -1]
+        hit, normal, tri, dist = tree.find_nearest(point)
         if hit is None or dist > 0.03:
             continue
         out = (point - hit).dot(normal)
         if out > -0.0015:
             pokes += 1
-            if len(poke_samples) < 12:
-                poke_samples.append((len(poke_rounds), tuple(round(c, 3) for c in point), round(out / MM, 1)))
-            for vi in faces[keep[face]]:
+            for vi in shell[keep[owner[tri]]]:
                 shift[vi] = max(shift.get(vi, 0.0), out + 0.0025)
     poke_rounds.append(pokes)
     if not pokes:
@@ -440,25 +517,43 @@ for _ in range(8):
     for vi, amount in shift.items():
         if fixed[vi]:
             continue
-        RAD[vi] = min(RMAX[vi], RAD[vi] + radial_step(vi, amount, bvh.find_nearest(verts[vi])[1]))
+        nrm = bvh.find_nearest(verts[vi])[1]
+        if is3d[vi]:
+            verts[vi] = verts[vi] + nrm * amount
+            continue
+        RAD[vi] = min(RMAX[vi], RAD[vi] + radial_step(vi, amount, nrm))
         verts[vi] = Vector(AX[vi] + U[vi] * RAD[vi])
 
+# Untangle. Where the leg annulus bridges the gluteal cleft its vertices stop CENTRE_GAP short of the
+# midline, nearly in one plane, and a face there can fold over (one per side at this density; v1's coarser
+# rows didn't). A folded face's normal disagrees with the vertex normals around it; its free vertices move to
+# their neighbours' centroid (off their rays: this runs after the radial fit) until none is left.
+fold_rounds = []
+for _ in range(30):
+    fn = [ml.newell(verts, f).normalized() for f in shell]
+    vn = [Vector() for _ in verts]
+    for f, n in zip(shell, fn):
+        for i in f:
+            vn[i] += n
+    folded = [k for k, f in enumerate(shell) if fn[k].dot(sum((vn[i] for i in f), Vector()).normalized()) < 0.3]
+    fold_rounds.append(len(folded))
+    if not folded:
+        break
+    for i in {i for k in folded for i in shell[k]}:
+        if fixed[i]:
+            continue
+        p = sum((verts[j] for j in nbrs[i]), Vector()) / len(nbrs[i])
+        if sidev[i] and sidev[i] * p.x < CENTRE_GAP:
+            p.x = sidev[i] * CENTRE_GAP
+        verts[i] = p
+assert not folded, f"{len(folded)} shell faces still folded after untangling"
 
 # =============================================================================== turned edges
-def newell(vs, face):
-    n = Vector()
-    pts = [vs[i] for i in face]
-    for a, b in zip(pts, pts[1:] + pts[:1]):
-        n += Vector(((a.y - b.y) * (a.z + b.z), (a.z - b.z) * (a.x + b.x), (a.x - b.x) * (a.y + b.y)))
-    return n
-
-
-# Outward normals of the shorts' own surface. The turn-ins are offset along these, not along the
-# body's: at the inner hem the nearest skin is often the underside of the crotch, whose normal runs
-# along the gusset and would push the turned edge into it.
+# Outward normals of the shorts' own surface: the turn-ins are offset along these, not the body's (at the
+# inner hem the nearest skin is often the underside of the crotch) [v1].
 vnorm = [Vector() for _ in verts]
-for f in faces:
-    fn = newell(verts, f)
+for f in shell:
+    fn = ml.newell(verts, f)
     for i in f:
         vnorm[i] += fn
 vnorm = [n.normalized() for n in vnorm]
@@ -481,7 +576,7 @@ def walk(column, depth):
 
 def turn_rings(edge, columns):
     """Rounded edge ring and an inner facing ring TURN_DEPTH back along each column, TURN_THICK inside."""
-    rounding, inner, normals = [], [], []
+    rounding, inner = [], []
     for e, col in zip(edge, columns):
         p = verts[e]
         nrm = vnorm[e]
@@ -493,194 +588,232 @@ def turn_rings(edge, columns):
             q.x = w.x = 0.0
         rounding.append(add(q))
         inner.append(add(w))
-        normals.append(nrm)
-    return rounding, inner, normals
+    return rounding, inner
 
 
-wr, wi, _ = turn_rings([pelvis[0][c] for c in range(C2)], [[pelvis[r][c] for r in range(R)] for c in range(C2)])
-for c in range(C2):     # inner -> rounding -> row 0, same winding as the tube below
-    c1 = (c + 1) % C2
-    faces.append((wi[c], wi[c1], wr[c1], wr[c]))
-    faces.append((wr[c], wr[c1], pelvis[0][c1], pelvis[0][c]))
-turn_inner = {}
+wr, wi = turn_rings([pelvis[0][c] for c in range(C2)], [[pelvis[r][c] for r in range(R)] for c in range(C2)])
+for c in range(C2):
+    MIR[wr[c]], MIR[wi[c]] = wr[(C2 - c) % C2], wi[(C2 - c) % C2]
+for c in range(NH):      # inner -> rounding -> row 0, the same winding as the tube below
+    left.append((wi[c], wi[c + 1], wr[c + 1], wr[c]))
+    left.append((wr[c], wr[c + 1], pelvis[0][c + 1], pelvis[0][c]))
+    left_tags += [REGION["waist_facing"]] * 2
+hem_rings = {}
 for side, rows in legs.items():
-    n = len(rows[0])
-    hr, hi, hn = turn_rings(rows[-1], [[rows[i][j] for i in range(LEG_ROWS, -1, -1)] for j in range(n)])
-    turn_inner[side] = (hi, hn)
-    # The facing quad starts at hr[j1] so it splits along the same diagonal as the shell quad it lies
-    # under (upper j to lower j1 on the left leg; the right leg reverses both). Where the hem's pull to
-    # HEM_MAX twists those quads by 2 mm, opposite diagonals bulge into each other.
-    for j in range(n):
-        j1 = (j + 1) % n
-        for q in ((rows[-1][j], rows[-1][j1], hr[j1], hr[j]), (hr[j1], hi[j1], hi[j], hr[j])):
-            faces.append(q if side > 0 else tuple(reversed(q)))
+    hem_rings[side] = turn_rings(rows[-1], [[rows[i][j] for i in range(LEG_ROWS, -1, -1)] for j in range(n_leg)])
+for (rl, il), (rr, ir) in zip(zip(*hem_rings[1]), zip(*hem_rings[-1])):
+    MIR[rl], MIR[rr], MIR[il], MIR[ir] = rr, rl, ir, il
+hr, hi = hem_rings[1]
+rows = legs[1]
+# The facing quad starts at hr[j1] so it splits along the same diagonal as the shell quad it lies under [v1].
+for j in range(n_leg):
+    j1 = (j + 1) % n_leg
+    left.append((rows[-1][j], rows[-1][j1], hr[j1], hr[j]))
+    left.append((hr[j1], hi[j1], hi[j], hr[j]))
+    left_tags += [REGION["hem_facing"]] * 2
+
+n_left = len(left)
+shorts = ml.Part()
+shorts.add(verts, left + mirrored(left), left_tags * 2)
+assert ml.newell(verts, left[(len(WB_MM) + 3) * NH]).y > 0, "shorts winding is inverted"
+
+# =============================================================================== placket
+shell_tree, _ = ml.tree_any(verts, shell)
 
 
-# =============================================================================== lace frills
-def farthest(tree, origin, d, maxd=0.3):
-    best, o = None, origin
-    for _ in range(6):
-        hit = tree.ray_cast(o, d, maxd)
-        if hit[0] is None:
-            break
-        best = (hit[0] - origin).length
-        o = hit[0] + d * 1e-5
-    return best
+def placket_section(z):
+    """(point on the shorts, normal scaled to the local thickness) across the strip at height z, fold to edge."""
+    p = PLACKET
+    h = z - p["bottom"]
+    x1 = p["x1"]
+    if h < p["r_j"]:
+        x1 = p["x1"] - p["r_j"] + math.sqrt(max(0.0, p["r_j"] ** 2 - (p["r_j"] - h) ** 2))
+    x1 = max(x1, p["x0"] + 6 * MM)
+    out = []
+    for k in range(p["across"]):
+        f = k / (p["across"] - 1)
+        a = Vector((p["x0"] + (x1 - p["x0"]) * f, pelvis_axis(z).y, z))
+        loc, nrm = ml.from_outside(shell_tree, a, Vector((0, 1, 0)))
+        out.append((loc, nrm * ((p["t0"] + (p["t1"] - p["t0"]) * f) / p["t1"])))
+    return out
 
 
-# Built from the shorts' own hem: two lace columns per hem column. The hidden top ring sits between
-# the turned-in edge and the skin; below the hem the lace keeps 1 mm inside the turned edge's offset,
-# then flares and ruffles, less on the inner thigh where the two legs' frills are a centimetre apart.
-lverts, lfaces, lparts = [], [], []
+zs = list(np.arange(PLACKET["top"], PLACKET["bottom"] + PLACKET["r_j"], -PLACKET["step"]))
+zs += [PLACKET["bottom"] + PLACKET["r_j"] * (1 - math.sin(math.radians(a))) for a in range(0, 91, 15)][1:]
+zs = sorted({round(z, 5) for z in zs}, reverse=True)
+pv, pf, placket_lift, _ = ml.lay_strap([placket_section(z) for z in zs], [shell_tree], PLACKET["t1"],
+                                       lift=PLACKET["lift"])
+shorts.add(pv, pf, [REGION["placket"]] * len(pf))
+
+# =============================================================================== lace frill
+# Built from the shorts' own hem: two frill columns per hem column. The hidden top ring sits under the hem's
+# turned-in facing; the first visible ring FRILL_PAST under the hem, inside the turned edge; then the rows
+# hang to a near-level bottom, flaring and gathering, less on the inner thigh where the legs' frills meet.
+lace = ml.Part()
+
+
+def skin_off(p):
+    loc, nrm, _, _ = bvh.find_nearest(p)
+    return (p - loc).dot(nrm), nrm
+
+
+def at_least(p, n_min):
+    off, nrm = skin_off(p)
+    return p + nrm * (n_min - off) if off < n_min else p
+
+
+def frill_min(phi):
+    """Nearest the frill comes to the skin: FRILL_MIN_N within 10 deg of the garter strap, FRILL_MIN_FREE past 20."""
+    away = abs(math.remainder(phi - GARTER_PHI, math.tau))
+    return FRILL_MIN_N + (FRILL_MIN_FREE - FRILL_MIN_N) * ml.smoothstep(math.radians(10), math.radians(20), away)
+
+
+waves = None
+n_lace_left = None
+lace_info = {}
 for side in (1, -1):
-    f0 = len(lfaces)
-    hem = legs[side][-1]
-    n = len(hem)
-
-    def polar(p):
-        """(angle, height, offset off the skin along the leg ray) of a point around this leg."""
-        a = leg_axis(p.z, side)
-        phi = math.atan2(side * (p.x - a.x), -(p.y - a.y))
-        return phi, p.z, Vector((p.x - a.x, p.y - a.y, 0.0)).length - skin(a, ldir(phi, side), 0.3)[1]
-
-    hem_pol = [polar(verts[v]) for v in hem]
-    # The first two rings are placed off the shorts' own shell, not the skin, because at the back-inner
-    # hem the shell comes in diagonally from under the buttock and lace hung straight down from there
-    # cuts across the turned edge.
-    #   top: hidden, LACE[0][0] up inside the hem, under the turned-in layer and over the skin
-    #   edge: LACE[1][0] past the hem along the shell's own direction, 1 mm inside the turned edge
-    tops, edges = [], []
-    for j in range(n):
-        col = [legs[side][i][j] for i in range(LEG_ROWS, -1, -1)]
-        s, sn = walk(col, LACE[0][0])
-        loc, nrm, _, _ = bvh.find_nearest(s)
-        gap = (s - loc).dot(nrm) - TURN_THICK
-        tops.append(s - sn * (TURN_THICK + max(0.5 * MM, min(1 * MM, gap / 2))))
-        h = verts[col[0]]
-        along = (verts[col[1]] - h).normalized()
-        e = h + along * LACE[1][0] - vnorm[col[0]] * (TURN_THICK + 1 * MM)
-        loc, nrm, _, _ = bvh.find_nearest(e)
-        e += nrm * max(0.0, 1.5 * MM - (e - loc).dot(nrm))
-        edges.append(e)
+    rows = legs[side]
+    hem = rows[-1]
     cols = []
-    for j in range(n):
-        j1 = (j + 1) % n
-        (pa, za, oa), (pb, zb, ob) = hem_pol[j], hem_pol[j1]
-        cols.append((pa, za, tops[j], edges[j]))
-        cols.append((pa + math.remainder(pb - pa, math.tau) / 2, (za + zb) / 2,
-                     (tops[j] + tops[j1]) / 2, (edges[j] + edges[j1]) / 2))
-    waves = round(len(cols) / 4.2)
-    rings = [[], [], []]
-    for k, (phi, z_h, top, edge) in enumerate(cols):
+    for j in range(n_leg):
+        col = [rows[i][j] for i in range(LEG_ROWS, -1, -1)]
+        s, sn = walk(col, FRILL_UP)
+        h = verts[col[0]]
+        a = leg_axis(h.z, side)
+        phi = math.atan2(side * (h.x - a.x), -(h.y - a.y))
+        top = at_least(s - sn * (TURN_THICK + FRILL_FACING_GAP), frill_min(phi))
+        down = (h - verts[col[1]]).normalized()
+        edge = at_least(h + down * FRILL_PAST - vnorm[col[0]] * (TURN_THICK + 1 * MM), frill_min(phi))
+        cols.append((phi, h.z, top, edge))
+    fc = []
+    for j in range(n_leg):
+        pa, za, ta, ea = cols[j]
+        pb, zb, tb, eb = cols[(j + 1) % n_leg]
+        fc.append(cols[j])
+        pm = pa + math.remainder(pb - pa, math.tau) / 2
+        fc.append((pm, (za + zb) / 2, at_least((ta + tb) / 2, frill_min(pm)), at_least((ea + eb) / 2, frill_min(pm))))
+    m = len(fc)
+    cum = [0.0]
+    for k in range(m):
+        cum.append(cum[-1] + (fc[(k + 1) % m][3] - fc[k][3]).length)
+    if waves is None:
+        waves = round(cum[-1] / FRILL_WAVE)
+    rings = [[] for _ in range(2 + len(FRILL_ROWS))]
+    bottoms = []
+    for k, (phi, zh, top, edge) in enumerate(fc):
+        w = 0.5 * (1 + math.sin(math.tau * waves * cum[k] / cum[-1]))
+        soft = 1 - 0.6 * max(0.0, -math.sin(phi)) ** 2
         d = ldir(phi, side)
-        w = math.sin(math.tau * waves * k / len(cols))
-        inner = max(0.0, -math.sin(phi)) ** 2
-        # Then the flare, hanging from the edge ring's own offset off the thigh.
-        n1 = max(LACE[0][1], polar(edge)[2])
-        pts = [top.copy(), edge + d * (LACE[1][2] * w),
-               skin(leg_axis(z_h + LACE[2][0], side), d, 0.3)[0]
-               + d * (n1 + (3.5 * MM + LACE[2][2] * w) * (1 - 0.6 * inner))]
+        ae = leg_axis(edge.z, side)
+        n0 = max(frill_min(phi), Vector((edge.x - ae.x, edge.y - ae.y, 0.0)).length - skin(ae, d, 0.3)[1])
+        pts = [top, edge + d * (FRILL_RUFFLE[0] * w * soft)]
+        length = frill_len(phi)
+        for f, amp in zip(FRILL_ROWS, FRILL_RUFFLE[1:]):
+            z = edge.z - (length - FRILL_PAST) * f
+            hit, _ = skin(leg_axis(z, side), d, 0.3)
+            pts.append(hit + d * (n0 + FRILL_FLARE * soft * f ** 1.5 + amp * w * soft))
         for ring, pt in zip(rings, pts):
-            pt.x = max(pt.x, 2.5 * MM) if side > 0 else min(pt.x, -2.5 * MM)
-            ring.append(len(lverts))
-            lverts.append(pt)
-    m = len(cols)
-    for r0, r1 in zip(rings, rings[1:]):
+            if side * pt.x < FRILL_CLAMP:
+                pt.x = side * FRILL_CLAMP
+            ring.append(pt)
+        bottoms.append(pts[-1].z)
+    part = ml.Part()
+    flat = [p for ring in rings for p in ring]
+    fs, tags = [], []
+    for b in range(len(rings) - 1):
         for k in range(m):
             k1 = (k + 1) % m
-            lfaces.append((r0[k], r0[k1], r1[k1], r1[k]))
-    lparts.append((side, f0, len(lfaces)))
-
-# =============================================================================== garter straps
-gverts, gfaces, gparts = [], [], []
-for side in (1, -1):
-    f0 = len(gfaces)
-    zh = z_hem(STRAP_PHI)
-    zs = ([zh + 0.015, zh + 0.004, zh - 0.010] + [float(z) for z in np.linspace(zh - 0.026, 0.815, 7)]
-          + [Z_LIFT, 0.790, 0.783, 0.778, 0.774] + list(TAB_ROWS))
-    d0 = ldir(STRAP_PHI, side)
-    lip = []
-    for z in (0.760, 0.764, 0.767, 0.769, 0.771):
-        a = leg_axis(z, side)
-        far = farthest(s_tree, a, d0)
-        if far is not None:
-            lip.append(far - skin(a, d0, 0.3)[1])
-    lip_n = max(lip) + ON_STOCKING
-    rows = []
-    for z in zs:
-        on_stocking = z <= TAB_ROWS[0] + 1e-6
-        width = (TAB_BOTTOM_W if z <= TAB_ROWS[-1] + 1e-6 else TAB_W) if on_stocking else STRAP_W
-        a = leg_axis(z, side)
-        radius = skin(a, d0, 0.3)[1]
-        row = []
-        for f in (-0.5, 0.0, 0.5):
-            d = ldir(STRAP_PHI + f * width / radius, side)
-            if on_stocking:
-                dist = farthest(s_tree, a, d) + ON_STOCKING + (TAB_DOME if f == 0.0 else 0.0)
-            else:
-                s = smoothstep((Z_LIFT - z) / (Z_LIFT - Z_LIP))
-                dist = skin(a, d, 0.3)[1] + STRAP_N * (1 - s) + lip_n * s
-            row.append(len(gverts))
-            gverts.append(a + d * dist)
-        rows.append(row)
-    for r0, r1 in zip(rows, rows[1:]):
-        for k in range(2):
-            gfaces.append((r0[k], r0[k + 1], r1[k + 1], r1[k]))
-    gparts.append((side, f0, len(gfaces)))
-
-
-# =============================================================================== objects
-def orient_leg_parts(vs, fs, parts):
-    for side, f0, f1 in parts:
-        probe = fs[(f0 + f1) // 2]
-        c = sum((vs[i] for i in probe), Vector()) / len(probe)
-        radial = c - leg_axis(c.z, side)
+            q = (b * m + k, b * m + k1, (b + 1) * m + k1, (b + 1) * m + k)
+            fs.append(q if side > 0 else tuple(reversed(q)))
+            tags.append(1 if b == 0 else 2)
+    part.add(flat, fs, tags)
+    if side > 0:
+        n_lace_left = len(fs)
+        probe = fs[m + m // 4]
+        c = sum((flat[i] for i in probe), Vector()) / 4
+        radial = c - leg_axis(c.z, 1)
         radial.z = 0.0
-        if newell(vs, probe).dot(radial) < 0:
-            for f in range(f0, f1):
-                fs[f] = tuple(reversed(fs[f]))
+        assert ml.newell(flat, probe).dot(radial) > 0, "frill winding is inverted"
+    lace.extend(part)
+    lace_info[side] = dict(cols=m, bottom=(min(bottoms), max(bottoms)))
 
 
-orient_leg_parts(lverts, lfaces, lparts)
-orient_leg_parts(gverts, gfaces, gparts)
-front_face = faces[5 * C2]          # pelvis row 5, column 0: the front centre must face +y
-assert newell(verts, front_face).y > 0, "shorts winding is inverted"
+# =============================================================================== objects and checks
+def check_mirror(part, n_left, name):
+    bad = []
+    for f in range(n_left):
+        a, b = ml.newell(part.verts, part.faces[f]), ml.newell(part.verts, part.faces[f + n_left])
+        if a.length > 1e-14 and b.length > 1e-14 and Vector((-b.x, b.y, b.z)).dot(a) <= 0:
+            bad.append(f)
+    for f in bad[:6]:
+        for g in (f, f + n_left):
+            c = sum((part.verts[i] for i in part.faces[g]), Vector()) / len(part.faces[g])
+            n = ml.newell(part.verts, part.faces[g])
+            print(f"OUT mirror {name} face {g} centre {tuple(round(x, 4) for x in c)} normal "
+                  f"{tuple(round(x, 2) for x in n.normalized())} area {n.length / 2 * 1e6:.2f} mm2")
+    assert not bad, f"{name}: {len(bad)} right faces don't mirror the left (faces {bad[:12]})"
 
 
-def make(name, vs, fs):
-    old = bpy.data.objects.get(name)
-    if old is not None:
-        bpy.data.objects.remove(old, do_unlink=True)
-    mesh = bpy.data.meshes.new(name)
-    mesh.from_pydata([tuple(v) for v in vs], [], fs)
-    mesh.update()
-    for poly in mesh.polygons:
-        poly.use_smooth = True
-    obj = bpy.data.objects.new(name, mesh)
-    bpy.data.collections["DOR_Garment"].objects.link(obj)
-    mesh.materials.append(bpy.data.materials["DOR_Outfit"])
-    bpy.context.view_layer.objects.active = obj
-    for o in bpy.context.view_layer.objects:
-        o.select_set(o is obj)
-    mesh.uv_layers.new(name="UVMap")             # provisional; stage 5 lays out the atlas
-    bpy.ops.object.mode_set(mode="EDIT")
-    bpy.ops.mesh.select_all(action="SELECT")
-    bpy.ops.uv.smart_project(angle_limit=math.radians(66), island_margin=0.01)
-    bpy.ops.object.mode_set(mode="OBJECT")
-    mesh.calc_loop_triangles()
-    offs = np.array([(v.co - bvh.find_nearest(v.co)[0]).dot(bvh.find_nearest(v.co)[1]) / MM for v in mesh.vertices])
-    print(f"OUT {name} verts {len(mesh.vertices)} tris {len(mesh.loop_triangles)} skin offset mm "
-          f"min {offs.min():.2f} p5 {np.percentile(offs, 5):.1f} median {np.median(offs):.1f} "
-          f"p95 {np.percentile(offs, 95):.1f} max {offs.max():.1f}")
-    return obj
+check_mirror(shorts, n_left, "shorts")
+check_mirror(lace, n_lace_left, "frill")
+assert len(lace.faces) == 2 * n_lace_left
+o1, t1 = ml.make_object("DOR_Shorts", shorts, "DOR_Garment", "DOR_Outfit", tag_attr="DOR_Region")
+o2, t2 = ml.make_object("DOR_ShortsLace", lace, "DOR_Garment", "DOR_Outfit", tag_attr="DOR_Region")
+o1["dor_v2"] = o2["dor_v2"] = True
+
+NAMES = ["DOR_Shorts", "DOR_ShortsLace", "DOR_Garters", "DOR_GarterHardware", "DOR_Stockings", "DOR_StockingBows",
+         "DOR_Corset", "DOR_CorsetLace", "DOR_Vest", "DOR_VestBows"]
+meshes = {n: ml.world_mesh(bpy.data.objects[n], triangles=True) for n in NAMES if bpy.data.objects.get(n)}
+own, pairs = ml.crossings(meshes, against=[n for n in meshes if n not in ("DOR_Shorts", "DOR_ShortsLace")])
+_, pairs2 = ml.crossings({n: meshes[n] for n in ("DOR_Shorts", "DOR_ShortsLace")})
+pairs.update(pairs2)
+pairs = {k: v for k, v in pairs.items() if "DOR_Shorts" in k or "DOR_ShortsLace" in k}
+sV, sF = meshes["DOR_Shorts"]
+lV, lF = meshes["DOR_ShortsLace"]
+shell_offs = ml.skin_offsets([verts[i] for i in range(len(verts)) if i < nv], bvh)
+lace_offs = ml.skin_offsets(lV, bvh)
+s_tree = BVHTree.FromPolygons(sV, sF, all_triangles=True)
+l_tree = BVHTree.FromPolygons(lV, lF, all_triangles=True)
+lace_shorts, at = ml.clearance(lV, s_tree)
+gV, _ = meshes["DOR_Garters"]
+strap_lace, at2 = ml.clearance([v for v in gV if v.z > 0.88], l_tree)
 
 
-shorts_obj = make("DOR_Shorts", verts, faces)
-lace_obj = make("DOR_ShortsLace", lverts, lfaces)
-garter_obj = make("DOR_Garters", gverts, gfaces)
-print(f"OUT seam points {len(S)} crotch low z {min(p.z for p in seam):.3f} front y {seam[0].y:+.3f} "
-      f"back y {seam[-1].y:+.3f}; leg columns {len(legs[1][0])}; body pokes per round {poke_rounds}")
-print("OUT poke samples (round, body point, mm out)", poke_samples)
+def cross_sites(Va, Fa, Vb=None, Fb=None):
+    """Where triangles cross (self, or a against b), counted per 2 cm cell: {(x, y, z) cm: count}."""
+    ta = BVHTree.FromPolygons(Va, Fa, all_triangles=True)
+    if Vb is None:
+        sets = ml.keyed(Va, Fa)
+        hits = [p for p, q in ta.overlap(ta) if p < q and not (sets[p] & sets[q])]
+    else:
+        hits = [p for p, _ in ta.overlap(BVHTree.FromPolygons(Vb, Fb, all_triangles=True))]
+    cells = {}
+    for p in hits:
+        c = sum((Va[i] for i in Fa[p]), Vector()) / 3
+        key = tuple(int(round(x * 50)) * 2 for x in c)
+        cells[key] = cells.get(key, 0) + 1
+    return dict(sorted(cells.items(), key=lambda kv: -kv[1])[:8])
+
+
+if own.get("DOR_Shorts") or own.get("DOR_ShortsLace") or pairs:
+    print("OUT shorts self-crossing cells (cm):", cross_sites(sV, sF))
+    print("OUT frill self-crossing cells (cm):", cross_sites(lV, lF))
+    print("OUT frill x shorts cells (cm):", cross_sites(lV, lF, sV, sF))
+worst = int(np.argmin(lace_offs))
+print(f"OUT frill nearest the skin at {tuple(round(c, 3) for c in lV[worst])}")
+print("OUT v1 archived:", archived or "none (already)")
+print(f"OUT tris shorts {t1} (placket {2 * len(pf)}) frill {t2}; verts shorts {len(shorts.verts)} frill {len(lace.verts)}")
+print(f"OUT shell skin offset mm min {shell_offs.min():.2f} p5 {np.percentile(shell_offs, 5):.1f} median "
+      f"{np.median(shell_offs):.1f} p95 {np.percentile(shell_offs, 95):.1f} max {shell_offs.max():.1f}")
+print(f"OUT seam points {len(S)}, crotch low z {min(p.z for p in seam):.3f}; leg columns {n_leg}; body pokes per "
+      f"round {poke_rounds}; folded faces per untangle round {fold_rounds}; placket lift {placket_lift} mm")
+print(f"OUT frill: {waves} gathers per leg, columns {lace_info[1]['cols']}, bottom z L {lace_info[1]['bottom']} "
+      f"R {lace_info[-1]['bottom']}; skin offset mm min {lace_offs.min():.2f} median {np.median(lace_offs):.1f} "
+      f"max {lace_offs.max():.1f}")
+print(f"OUT clearance mm: frill-shorts {lace_shorts:.2f} at {tuple(round(c, 3) for c in at)}; "
+      f"garter strap-frill {strap_lace:.2f} at {tuple(round(c, 3) for c in at2)}")
+print(f"OUT self crossings {own.get('DOR_Shorts')} shorts, {own.get('DOR_ShortsLace')} frill; pairs {pairs or 'none'}")
+print(f"OUT done in {time.time() - T0:.0f} s")
 if SAVE:
     bpy.ops.wm.save_mainfile()
     print("OUT saved", bpy.data.filepath)

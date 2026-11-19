@@ -1,0 +1,184 @@
+{
+  "denim": {
+    "amplitude_mm_per_sd": 0.0161,
+    "texels": 4851363
+  },
+  "shorts_lines": {
+    "90": 74,
+    "14": 96,
+    "12": 96,
+    "23": 96,
+    "92": 260,
+    "35": 152,
+    "(104, 'bottom')": 96,
+    "104": 96,
+    "(105, 'top')": 152,
+    "105": 152,
+    "91": 39,
+    "(106, 'top')": 8,
+    "106": 302,
+    "(106, 'bottom')": 11
+  },
+  "belt": {
+    "grain_amplitude_mm_per_sd": 0.0303,
+    "chamfer_texels": 111338
+  },
+  "satin": {
+    "corset_amplitude": 0.0039,
+    "ribbon_amplitude": 0.0023
+  },
+  "corset": {
+    "side_seam_arc_mm": 170.0,
+    "channel_pitch_mm": 38.0
+  },
+  "embroidery": {
+    "texels": 54370,
+    "knots": 2349,
+    "mean_srgb": [
+      0.253,
+      0.338,
+      0.41
+    ],
+    "target_srgb": [
+      0.247,
+      0.318,
+      0.431
+    ]
+  },
+  "lace": {
+    "DOR_ShortsLace": {
+      "repeats": {
+        "0": 16.172,
+        "1": 16.174
+      },
+      "cut_percent": 12.1
+    },
+    "DOR_CorsetLace": {
+      "repeats": {
+        "0": 14.0,
+        "1": 14.0
+      },
+      "cut_percent": 17.5
+    }
+  },
+  "welt": {
+    "repeats": {
+      "0": 13.806,
+      "1": 13.806
+    },
+    "cut_percent": 26.7,
+    "net_pitch_mm": 2.761
+  },
+  "knit": {
+    "amplitude": 0.0091,
+    "net_pitch_mm": 3.0
+  },
+  "stitch_texels": 36499,
+  "nm_tilt_deg": {
+    "denim": 3.14,
+    "corset": 1.75,
+    "embroidery": 8.59,
+    "ribbons": 1.24,
+    "lace": 4.24,
+    "welt": 1.93,
+    "knit": 3.97,
+    "garters": 4.58,
+    "belt": 3.1,
+    "metal": 0.51
+  },
+  "regions": {
+    "Cloth_Primary": {
+      "texels": 4851363,
+      "bm_mean_srgb": 0.733,
+      "roughness_mean": 0.849,
+      "dye_unclipped": [
+        0.1246,
+        0.2808,
+        0.5903
+      ],
+      "clipped": false
+    },
+    "Cloth_Secondary": {
+      "texels": 4284484,
+      "bm_mean_srgb": 0.908,
+      "roughness_mean": 0.618,
+      "dye_unclipped": [
+        0.9845,
+        0.9006,
+        0.8189
+      ],
+      "clipped": false
+    },
+    "Leather_Primary": {
+      "texels": 262860,
+      "bm_mean_srgb": 0.579,
+      "roughness_mean": 0.311,
+      "dye_unclipped": [
+        0.6064,
+        0.2549,
+        0.1557
+      ],
+      "clipped": false
+    },
+    "Metal_Primary": {
+      "texels": 28115,
+      "bm_mean_srgb": 0.857,
+      "roughness_mean": 0.335,
+      "dye_unclipped": [
+        0.6781,
+        0.6571,
+        0.6781
+      ],
+      "clipped": false
+    },
+    "Accent_Color": {
+      "texels": 371205,
+      "bm_mean_srgb": 0.818,
+      "roughness_mean": 0.427,
+      "dye_unclipped": [
+        0.2519,
+        0.4519,
+        0.6753
+      ],
+      "clipped": false
+    }
+  },
+  "colours_linear": {
+    "Cloth_Primary": [
+      0.1246,
+      0.2808,
+      0.5903
+    ],
+    "Cloth_Secondary": [
+      0.9845,
+      0.9006,
+      0.8189
+    ],
+    "Leather_Primary": [
+      0.6064,
+      0.2549,
+      0.1557
+    ],
+    "Metal_Primary": [
+      0.6781,
+      0.6571,
+      0.6781
+    ],
+    "Accent_Color": [
+      0.2519,
+      0.4519,
+      0.6753
+    ]
+  },
+  "undyed_texels": 0,
+  "alpha": {
+    "DOR_Stockings": 5.29,
+    "DOR_ShortsLace": 11.83,
+    "DOR_CorsetLace": 16.76
+  },
+  "clear_block_px": {
+    "x": 3040,
+    "y_from_bottom": 3712,
+    "size": 160
+  }
+}

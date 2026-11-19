@@ -7,8 +7,13 @@ onto a mirrored half. The map conventions and the dye decode (read from the game
 `docs/outfit-art-workflow.md` §4; what makes cloth read in game is in its "What makes fabric read in
 game" section. This file is the method.
 
-Library: `scripts/texlib.py` (`import texlib as tl`). Worked example: `tools/texture_dorothy_boots.py`
-(leather, rubber, rope, braid and metal on one 4096 atlas, about 30 s to bake and 20 s to compose).
+Library: `scripts/texlib.py` (`import texlib as tl`). Worked examples:
+- `tools/texture_dorothy_boots.py`: leather, rubber, rope, braid and metal on one 4096 atlas, about
+  30 s to bake and 20 s to compose.
+- `tools/texture_dorothy_outfit.py`: layered clothes (denim, satin, lace, embroidery, knit, leather,
+  metal) with cut-outs and unique parts beside mirrored halves, about 60 s to bake and 20 s to
+  compose. Its line labels (`piece_lines`), fields (`measure`) and chart drawing (`Canvas`, `scallop`,
+  `hex_holes`) live in the script; move them into texlib when a third outfit needs them.
 
 ## Before you start
 
@@ -23,7 +28,10 @@ Library: `scripts/texlib.py` (`import texlib as tl`). Worked example: `tools/tex
   never run anything from them), and record each one's licence and physical tile size (in mm) next to
   the constant that uses it. A missing size is an assumption; say so.
 - **Targets.** The colour of each part (from the reference image or the user), the dye channel of
-  each part (stage-1 plan), its roughness and metalness.
+  each part (stage-1 plan), its roughness and metalness. Read colours with `photo_match.py sample
+  <image> --at="name:x,y;..."` (median sRGB and linear): a turnaround's palette swatches if it has
+  them, checked against lit patches of the part in the photo. Dorothy's cream, denim and brown are
+  the sheet's swatches. The targets are yours until the user confirms them.
 
 ## 1. Bake (cached)
 
@@ -44,8 +52,17 @@ ao = tl.bake_ao(meshes, 2048, distance=0.03, samples=64)
 - **Parts with their own coordinates.** A swept band (station × profile) or a cord (station × side)
   can give each texel coordinates round and along it from its corners; the boots do this for the sole
   and the laces.
+- **Label lines by what they are**, over the whole piece: a boundary between region tags a and b
+  (`10a + b`), the mirror line, a same-region UV seam, a sharp edge, a free edge (`100 + region`,
+  split top and bottom by which side the face lies). A "field" then measures, for chosen regions,
+  the distance to the nearest of a chosen set of labels and the arc length along it. Set each chain's
+  direction from its geometry (the |x| of its ends), so both halves and every run go the same way.
+- **Pieces with unique parts** (a placket, a buckle) are laid as left half, mirror, unique tail:
+  pass the split (`mesh_arrays(split=)`); `bake_texels` bakes the left half and the tail.
 - AO distance: a few cm for footwear, more for loose clothes. AO at 2048 is enough for a 4096 atlas
-  (`tl.sample_ao` resamples it).
+  (`tl.sample_ao` resamples it). With mirrored halves, pass `occlude_mirrored=True`: the mirrored
+  faces join as an occluder that rays hit but that isn't baked. Baking both halves into shared UVs
+  prints a one-sided shadow (a belt tip's) onto both halves.
 - Cache everything in `reference/game/workbench/build-<outfit>-tex/bake.npz` and redo it when the
   workbench is newer or on `--rebake`. Compose runs many times; the bake shouldn't.
 
@@ -61,10 +78,18 @@ Build five arrays over the covered texels: height `H` (mm), `tone` (greyscale sR
 - **Construction:** `tl.stitch(dist_mm, arc_mm, offset, pitch, width)` gives thread and needle holes
   for a running stitch at `offset` mm from a seam line; welts, edge burnishing and folds are functions
   of the same distance; creases and wear are placed by 3D position (the ball of the foot, a knee).
+- **Patterns in line charts.** Lace, scallops, welt motifs and embroidery are signed-distance shapes
+  in (arc length, distance) coordinates of a field, unioned on a canvas. On a closed line fit the
+  repeat to its length (`L / round(L / P)`), or the pattern jumps where it meets itself. Check the
+  size convention of each shape: Dorothy's flowers came out twice as large when diameters were
+  passed as radii.
+- **Cut-outs** (alpha-tested shaders): compose an alpha per texel (lace eyelets, scallop edges, a net)
+  and pass it to `encode_maps`/`preview_maps` (`alpha=`). Report the clear share per piece.
 - **Tone stays greyscale where dye applies.** The dye supplies the colour, so BM carries shading and
   detail only (the studied mods' BMs have saturation ≤ 0.02). Bake AO into the tone at the end
   (`tone * (1 - k * (1 - ao))`).
-- Every texel gets a dye region. Black MSK renders black.
+- Every texel gets a dye region. Black MSK renders black. Two looks on one channel (Dorothy's ribbons
+  and darker embroidery on Accent_Color) differ by tone; solve the channel on the larger part.
 
 ## 3. Encode and solve the dye defaults
 
@@ -84,6 +109,9 @@ preview = tl.preview_maps(atlas, tone, nrm, dye, colours)
 - `solve_dye_colours` sets each region's default dye so that tone × dye matches its target colour on
   average over the texels that show (`seen`: leave out insoles, undersides, linings). It uses the
   shader's cone weight after BC1 rounding. A colour that clips at 1 needs a lighter tone there.
+  For layered clothes, also leave out texels with AO at or below about 0.3: the back of a closed
+  tube against the body or a lace under another layer otherwise pulls the mean down (Dorothy's belt
+  default clipped at 1.17 before this).
 - `CHAR_BASE_AlphaTest_2S` and other cut-out shaders need some fully clear texels with colour under
   them: `clear_block` finds an empty corner. Opaque shaders don't.
 - Write `art/textures/{BM,NM,PM,MSK}.png` with `tl.write_png`, the colours into `art/material.json`'s
@@ -97,12 +125,24 @@ Script convention: `tools/texture_<outfit>_<item>.py -- [--rebake]`. It never sa
 - Render the textured pieces in Cycles with the preview albedo (the shader's dye mix), the OpenGL
   preview normal and PM's roughness and metalness: front, back, three-quarter and close-ups, Standard
   view transform (AgX washes colours out). Dorothy's `render_dorothy_review.py --textured=<cache>
-  --pm=<PM.png>` does this. Drop section views: Cycles renders a near-clip section black.
-- Compare with the reference side by side at the same scale. Check seams across islands, the right
-  half (it shares the left's maps), stitch scale against the reference, and no texel without a dye.
+  --pm=<PM.png>` does this (`--panels=outfit` for clothes; `--textured2/--pm2/--pieces2` adds a
+  second item, such as the boots). Drop section views: Cycles renders a near-clip section black.
+- Pass **absolute paths** to the review render. In background mode Blender resolves a relative image
+  path against the drive root and fails with "Cannot read ...".
+- With cut-outs, the preview material reads the albedo's alpha as channel-packed and cuts at 0.5.
+  The game's threshold is unmeasured.
+- Compare with the reference side by side at the same scale: `scripts/compare_sheet.py <layout.json>`
+  puts reference crops beside the matching render panels, row by row
+  (`projects/dorothy-outfit/review/outfit-v2-stage6-vs-reference.json`). Check seams across islands,
+  the right half (it shares the left's maps), stitch scale against the reference, and no texel without
+  a dye. Tell the user what still differs. On Dorothy: studio light made denim and leather look lighter
+  than the photo, the embroidery was finer than the sheet's, and the frill was crisp eyelet rather
+  than soft ruffled lace.
+- A full textured review (12 panels, 64 samples) takes about 6 minutes: run it in the background.
 - Gate: the report clean (finite, every region seen and solved without clipping, tilt in range), and
   the user has approved the renders. Then export (stage 7) and build; the game is the real check of
-  colour, gloss and dye.
+  colour, gloss and dye. Both Dorothy items (4096, one set each, cut-outs on the clothes) were judged
+  good in game on HUM_F (1.0.0.4 and 1.0.0.5); single dye channels haven't been checked one by one.
 
 ## Pitfalls
 
