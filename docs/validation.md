@@ -205,6 +205,36 @@ The last complete run (12:53) gave these results:
 The sneakers still need remodelling, and dye swaps and MSK channels other than
 `Cloth_Secondary` remain untested in game.
 
+## Derethee with the parent race map, 1.0.0.18, built 2026-11-20
+
+The race-map fix (2026-11-15, below) was merged into this branch, and Derethee was
+rebuilt with it. Nothing was deployed.
+
+- **Maps:** each item's root template now carries its parent's 14-race map:
+  `ARM_Camp_Body` for the corset ensemble, `ARM_Camp_Shoes` for both boots.
+  - Human Female points to the Derethee visual. The other 13 races keep the
+    vanilla camp visuals.
+  - Each item keeps the parent's four `ParentRace` entries: githyanki and
+    dragonborn, male and female, map to none.
+- **Bodies that should show the Derethee mesh:** `EquipmentRaces.lsx` gives
+  Elf/Drow Female (one race), Half-Elf Female and Tiefling Female a `DefaultParent`
+  of Human Female. None of them is in the three maps, so they should fall back to
+  the HUM_F mesh. Untested in game.
+- **Bodies that should show vanilla camp clothes instead:**
+  - every male
+  - Human Strong Female, and through it the half-orc, dragonborn and strong
+    tiefling females
+  - githyanki, dwarf, halfling and gnome females
+
+  Before this merge, the templates listed only HUM_F, so these bodies relied on
+  the game's untested fallback.
+- **In game, still to check:**
+  - an elf, half-elf or drow, and a tiefling female wearing the set (fit, and the
+    tail through the shorts)
+  - one unfitted body, such as a dwarf or a githyanki, showing the vanilla camp look
+    rather than nothing
+- 49 unit tests and the toolchain smoke test pass on the merged tree.
+
 ## Dorothy renamed to Derethee, 1.0.0.17, built 2026-11-20
 
 The user asked to rename the mod from "Dorothy" to "Derethee". They chose to rename
