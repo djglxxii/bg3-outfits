@@ -206,6 +206,38 @@ The last complete run (12:53) gave these results:
 The sneakers still need remodelling, and dye swaps and MSK channels other than
 `Cloth_Secondary` remain untested in game.
 
+## Derethee Outfit Publish Local, 1.0.0.22, 2026-11-20
+
+The user ran Publish Local in the Toolkit on the workspace synced from 1.0.0.21. It
+wrote `DeretheeOutfit_ffa3237f-988c-1691-4933-2c61e5cf556a.pak` (53,399,400 bytes)
+straight into the game's Mods folder. Nothing has been tested in game yet.
+
+- **Listing:** 55 files, the same as ours except the top-level
+  `Localization/English/<Folder>.loca`. That confirms Bagception's finding: Publish
+  Local packs only `Mods/<Folder>/Localization`, which carries the strings.
+- **Contents:** 53 files are byte-identical to ours. Two differ:
+  - `Mods/<Folder>/GUI/metadata.lsf`: the Toolkit re-saved it, with the LSF flag
+    `lsf_keys_adjacency`. Its entries are unchanged. It wrote the same file back
+    into the workspace.
+  - `Mods/<Folder>/meta.lsx`: Version64 1.0.0.22 (one build up), the pak's MD5, and
+    two `Script` entries with a `HardcoreOnly` parameter (UUIDs `1953f77d-…` and
+    `0d6510f5-…`). All 11 Toolkit-built mods under `reference/game/mods` carry the
+    same two. The Toolkit wrote this back into the workspace too.
+- **Next sync:** the workspace is now at 1.0.0.22, so the sync refuses a build
+  below that. Raise `bundle.json` to 1.0.0.22 or later with the next change.
+- **Installed state when checked:** the old `Dorothy.pak` (1.0.0.16) was still in
+  the Mods folder and still enabled in `modsettings.lsx`. The new module was not in
+  the profile yet.
+- **Install for testing:** done at the user's request, with BG3, the Toolkit and any
+  mod manager closed. Both paks' module UUIDs were checked first. Backups are in
+  `projects/dorothy/dist/deployment-backups/20261120-122353/`.
+  - `Dorothy.pak` was moved there, not deleted.
+  - In `modsettings.lsx`, Dorothy's entry (`d1793dd9-…`) went out and Derethee
+    Outfit 1.0.0.22 came in. The other 37 entries are unchanged and in order (38 in
+    total). The profile has no `ModOrder` node.
+  - The Mods folder now holds one Derethee pak, the Toolkit's, and no Dorothy pak.
+  - Old saves holding Dorothy items will show them missing, as accepted at the rename.
+
 ## Derethee Outfit Toolkit identity, 1.0.0.21, built 2026-11-20
 
 The user created the Toolkit project `DeretheeOutfit` on 2026-11-20. The Toolkit named

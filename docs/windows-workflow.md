@@ -462,8 +462,18 @@ repository's pak is for local testing only.
    After any rebuild it reports every LSF as changed: Divine doesn't write LSF
    byte-identically from run to run, though the converted content is the same
    (checked on all 17 of Derethee's, 2026-11-20).
-3. In the Toolkit, use Project Settings, then Publish Local. Compare that pak's
-   listing with this repository's pak before uploading.
+3. In the Toolkit, use Project Settings, then Publish Local. It writes
+   `<Folder>.pak` into the game's Mods folder. Compare that pak's listing with this
+   repository's pak before uploading. Derethee's first one (2026-11-20) matched it,
+   apart from these expected differences:
+   - it has no top-level `.loca`
+   - `GUI/metadata.lsf` is re-saved with the same entries
+   - `meta.lsx` has the next build number, the pak's MD5 and two `Script` entries,
+     as every Toolkit mod has
+
+   The Toolkit writes the last two back into its workspace, and the sync keeps its
+   `meta.lsx` as it finds it. Since the workspace is now a build ahead, raise the
+   manifest's version before the next sync.
 
 Loose files in `Data` are loaded by the game (Bagception's handbook). Once synced,
 the workspace can supply files that a pak lacks, so judge a pak by its listing, not
