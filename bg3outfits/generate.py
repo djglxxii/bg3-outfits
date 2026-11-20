@@ -9,7 +9,7 @@ from .xmlio import save, node, attr, translated, write, attributes
 from .material import assign_preset, settings as material_settings
 from .loot import settings as loot_settings, container_template, container_stats, treasure_tables
 from .reference import ROOT_TEMPLATES, ZERO, RaceMap, race_map
-from .icons import icon_source, icon_name
+from .icons import icon_source, icon_name, container_icon_source, container_icon_name
 from .logo import logo_source, NAME as LOGO_NAME
 
 
@@ -179,7 +179,8 @@ def write_generated(project: Path, m: dict, dep: dict, visuals: dict | None = No
     if loot["delivery"] == "container":
         if loot["template_uuid"] in {m["uuid"], m["template_uuid"]}:
             raise ValueError("Container UUID must differ from garment and module UUIDs")
-        write(public / f'RootTemplates/{loot["template_uuid"]}.lsx', container_template(m, loot))
+        bag_icon = container_icon_name(m) if container_icon_source(project) else None
+        write(public / f'RootTemplates/{loot["template_uuid"]}.lsx', container_template(m, loot, bag_icon))
         (data.parent / "Object.txt").write_text(container_stats(m, loot), encoding="utf-8")
     treasure = public / "Stats/Generated/TreasureTable.txt"
     treasure.write_text(treasure_tables(m, loot), encoding="utf-8")

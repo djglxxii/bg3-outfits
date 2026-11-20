@@ -206,7 +206,60 @@ The last complete run (12:53) gave these results:
 The sneakers still need remodelling, and dye swaps and MSK channels other than
 `Cloth_Secondary` remain untested in game.
 
-## Derethee Outfit publish logo, 1.0.0.23, built 2026-11-20
+## Derethee Bag icon, 1.0.0.25, built 2026-11-20
+
+The user made an icon for the Derethee Bag from the basket subject line in
+`projects/dorothy/icon-brief.md`: a wicker picnic basket, the outfit draped over its
+rim, a red boot behind and a satin bow on the handle. It is
+`projects/dorothy-outfit/art/container-icon/DeretheeBag.png`. Nothing was deployed or
+synced.
+
+- **Art:** 1024 px RGBA with transparent corners. At alpha 16 and above it fills 92%
+  of the height and 81% of the width. It has 15,678 haze pixels (alpha 1–15), which the
+  build clears. Its alpha matches the other three icons: 98% of the object sits at
+  250–254. At 64 px it reads as a basket, unlike the Corset Ensemble's icon beside it.
+- **Builder:**
+  - The one PNG in `art/container-icon/` becomes `Item_LOOT_<Module>_Bag`, in the
+    second cell of the item's sheet (now 128 × 64), with four loose icons of its own.
+    The container template's `Icon` names it.
+  - 68 unit tests and the smoke test pass. The smoke test decodes the two-cell sheet
+    and reads the container template's `Icon` back from a real pak.
+- **Pak:** 61 files: 1.0.0.23's 57 plus the bag's four loose icons. The corset's sheet
+  and index changed; the bag's template is now `Item_LOOT_DeretheeCorset_Bag`.
+- **Read back from the built files:** the index lists `Item_ARM_DeretheeCorset` at U
+  0.5/128–63.5/128 and `Item_LOOT_DeretheeCorset_Bag` at 64.5/128–127.5/128.
+  `projects/dorothy/review/icon-check-1.0.0.25.png` was decoded from the pak's DDS
+  files. It shows no dark fringe and no bleed between the two cells.
+- **Sync:** applied at the user's request, with the Toolkit and BG3 closed.
+  - Four new files (the bag's loose icons).
+  - Changed: the corset's sheet and index, the logo and `Projects/<Folder>/thumbnail.png`,
+    plus 17 LSF files (Divine's bytes, and real changes in the bag template and
+    `GUI/metadata.lsf`).
+  - The merged `meta.lsx` has Version64 1.0.0.25 and keeps the Toolkit's two `Script`
+    entries and its MD5 field.
+  - The replaced files are backed up in `projects/dorothy/toolkit-backup/20261120-141245/`.
+    A second apply a second later found nothing to copy and only backed up `meta.lsx`
+    again (`20261120-141246/`).
+  - A dry run afterwards finds all 60 files matching.
+  - Installed is still the Toolkit's 1.0.0.24. The next Publish Local will make
+    1.0.0.26.
+- **Publish logo replaced:** at the user's request, 1.0.0.25 ships
+  `art/modio/Derethee-thumbnail-zoomed-1920x1080.png` instead of the first thumbnail.
+  - It is a closer edit of the first: 1920 × 1080 RGB, 3.5 MB.
+  - Derethee is larger, and the outfit still matches piece by piece.
+  - The top of her hair is about 3% below the top edge. That is inside the outer 5% band
+    that the brief estimated a page might crop. Her face, boots and the title are within
+    the safe area.
+  - The PNG carries an `iTXt` chunk named `Generation`, holding the image tool's edit
+    prompt and the source file's repo path, with nothing personal in it. It ships
+    unchanged.
+  - The pak's `mod_publish_logo.png` is byte-identical to the source. The Toolkit dry
+    run lists it and `Projects/<Folder>/thumbnail.png` as changed.
+  - The first image moved to the untracked `art/promo/`; Git keeps it (d3d6cf5).
+- **In game, still to check:**
+  - the basket in the Tutorial Chest, the inventory grid and the tooltip
+  - the corset's icon, which now comes from the left half of a two-cell sheet
+  - the new logo in the mod manager
 
 The user made the mod.io thumbnail from `projects/dorothy/thumbnail-brief.md`. It is
 `projects/dorothy/art/modio/Derethee-thumbnail-1920x1080.png`: 1920 × 1080 RGB PNG,

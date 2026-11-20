@@ -4,6 +4,7 @@ import json
 import struct
 import tempfile
 import sys
+import uuid
 import zlib
 import xml.etree.ElementTree as ET
 
@@ -13,7 +14,7 @@ from bg3outfits.build import build, required_paths, verify_pak
 from bg3outfits.model import create_project, new_manifest, PRESETS, RACES
 from bg3outfits.assets import alpha_coverage, asset_uuid
 from bg3outfits.reference import race_map
-from bg3outfits.icons import icon_files, icon_name
+from bg3outfits.icons import icon_files, icon_name, container_icon_name
 from bg3outfits.tools import BLENDER, ROOT, EXTERNAL, TEXCONV, run, blender_env, divine
 
 
@@ -154,6 +155,39 @@ def main():
                               {"h": "144", "mipcount": "1", "w": "144"}}, listed
         print("PASS custom icon: 64 px sheet, index and TextureBank, four loose icons at vanilla sizes, "
               "GUI metadata, colours kept, template Icon set")
+        # Container icon: a blue disc in the sheet's second cell, named by the container's template.
+        handles = new_manifest("smoke-bag", "Smoke Bag")
+        loot = {"delivery": "container", "name": "Smoke Bag", "description": "The smoke coat.",
+                "template_uuid": str(uuid.uuid5(uuid.UUID(manifest["uuid"]), "smoke-bag")),
+                "display_handle": handles["display_handle"], "description_handle": handles["description_handle"],
+                "items": ["ARM_ToolchainSmoke"]}
+        (project / "loot.json").write_text(json.dumps(loot))
+        art = Image.new("RGBA", (512, 512), (0, 0, 0, 0))
+        ImageDraw.Draw(art).ellipse((96, 96, 416, 416), fill=(30, 60, 200, 255))
+        (project / "art/container-icon").mkdir()
+        art.save(project / "art/container-icon/SmokeBag.png")
+        pak = build(project)
+        paths = verify_pak(pak, manifest, project=project)
+        names = [icon_name(manifest), container_icon_name(manifest)]
+        assert icon_files(manifest, names=names) <= paths, icon_files(manifest, names=names) - paths
+        sheet = src / "Public/ToolchainSmoke/Assets/Textures/Icons/ToolchainSmoke_Icons.dds"
+        data = sheet.read_bytes()
+        assert (len(data), data[84:88]) == (128 + 128 * 64, b"DXT5"), len(data)
+        check = folder / "icon-sheet-2"
+        check.mkdir()
+        run([TEXCONV, "-nologo", "-y", "-ft", "png", "-f", "R8G8B8A8_UNORM", "-o", check, sheet])
+        decoded = Image.open(next(check.glob("*.png"))).convert("RGBA")
+        assert decoded.size == (128, 64), decoded.size
+        for x, colour in ((32, (200, 30, 40, 255)), (96, (30, 60, 200, 255))):
+            centre = decoded.getpixel((x, 32))
+            assert max(abs(a - b) for a, b in zip(centre, colour)) <= 8, (x, centre)
+        internal = f'Public/ToolchainSmoke/RootTemplates/{loot["template_uuid"]}.lsf'
+        target = folder / "BagTemplate.lsf"
+        divine("-a", "extract-single-file", "-s", pak, "-d", target, "-f", internal)
+        divine("-a", "convert-resource", "-s", target, "-d", target.with_suffix(".lsx"), "-o", "lsx")
+        icon = ET.parse(target.with_suffix(".lsx")).find(".//node[@id='GameObjects']/attribute[@id='Icon']")
+        assert icon.get("value") == names[1], icon.get("value")
+        print("PASS container icon: second 64 px cell on a 128 x 64 sheet, its loose icons, container template Icon set")
     print("No game profile or installed mods were changed.")
 
 

@@ -1,10 +1,12 @@
-"""Custom inventory icons: the one PNG in art/icon/ becomes the game's icon files.
+"""Custom inventory icons: the one PNG in art/icon/ becomes the game's icon files, and the one PNG in
+art/container-icon/ does the same for the item's loot container (loot.json delivery "container").
 
 The layout follows Bagception's icon builder (C:\\src\\Bagception\\tools\\Build-Icons.py and its
 developer handbook, "Custom icons"), which was verified in game, and vanilla Shared.pak:
 
-- a 64 px icon sheet (DXT5, no mips) at Public/<Module>/Assets/Textures/Icons/<Module>_Icons.dds,
-  which the inventory grid draws from;
+- a 64 px high icon sheet (DXT5, no mips) at Public/<Module>/Assets/Textures/Icons/<Module>_Icons.dds,
+  which the inventory grid draws from: one 64 px cell per icon in a row, the item's first. Bagception's
+  verified sheet holds twenty cells the same way (512 x 256, eight to a row);
 - its index, Public/<Module>/GUI/<Module>_Icons.lsx (IconUVList + TextureAtlasInfo). It is shipped
   as LSX, as vanilla's are; pack_sources leaves GUI uncompiled;
 - the sheet's TextureBank resource in Public/<Module>/Content/UI/[PAK]_UI/Icons.lsx, shaped like
@@ -14,7 +16,8 @@ developer handbook, "Custom icons"), which was verified in game, and vanilla Sha
 - Mods/<Module>/GUI/metadata.lsf, the size of each high-res loose image, in the form vanilla's
   GustavX and every studied Toolkit-built mod ship (Bagception's verified icons had none).
 
-The root template's Icon then names the icon, Item_ARM_<Module>.
+The root template's Icon then names the icon, Item_ARM_<Module>, and the container's template names
+Item_LOOT_<Module>_Bag.
 """
 from __future__ import annotations
 
@@ -23,6 +26,7 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 from .assets import asset_uuid
+from .loot import settings as loot_settings
 from .tools import TEXCONV, run
 from .xmlio import save, node, attr, write
 
@@ -32,6 +36,8 @@ MIN_SIZE = 512
 # near-invisible pixels across the background (14,000-20,000 in the Derethee icons). They are
 # cleared so they cannot speckle the sheet. The threshold is mine (2026-11-20), not a game rule.
 HAZE = 16
+ITEM_FOLDER = "art/icon"
+CONTAINER_FOLDER = "art/container-icon"
 DXT5 = ["-f", "BC3_UNORM", "-dx9"]     # legacy DDS header, as Bagception's verified icons
 BC7 = ["-f", "BC7_UNORM"]
 SHEET_FOLDER = "Assets/Textures/Icons"     # in a bundle: Assets/<member>/Textures/Icons
@@ -43,30 +49,50 @@ LOOSE = (("Assets/Tooltips/ItemIcons", 380, DXT5),
 NOT_PNG = {".jpg", ".jpeg", ".webp", ".tga", ".dds", ".bmp", ".gif", ".tif", ".tiff"}
 
 
-def icon_source(project: Path) -> Path | None:
-    """The project's icon art: the single PNG in art/icon/, or None for the vanilla icon."""
-    folder = project / "art/icon"
+def icon_source(project: Path, place: str = ITEM_FOLDER) -> Path | None:
+    """The project's icon art: the single PNG in art/icon/ (or `place`), or None for the vanilla icon."""
+    folder = project / place
     files = [p for p in folder.iterdir() if p.is_file()] if folder.is_dir() else []
     pngs = sorted(p for p in files if p.suffix.lower() == ".png")
     others = sorted(p.name for p in files if p.suffix.lower() in NOT_PNG)
     if others:
         raise ValueError("Icon art must be a PNG with real alpha: " + ", ".join(others))
     if len(pngs) > 1:
-        raise ValueError("art/icon/ must hold one PNG, the item's icon: " + ", ".join(p.name for p in pngs))
+        raise ValueError(f"{place}/ must hold one PNG, the icon: " + ", ".join(p.name for p in pngs))
     return pngs[0] if pngs else None
+
+
+def container_icon_source(project: Path) -> Path | None:
+    """The loot container's icon art, the single PNG in art/container-icon/, or None for the vanilla backpack's."""
+    source = icon_source(project, CONTAINER_FOLDER)
+    if source is not None:
+        if loot_settings(project)["delivery"] != "container":
+            raise ValueError(f"{CONTAINER_FOLDER}/ holds an icon, but loot.json delivers no container")
+    return source
 
 
 def icon_name(m: dict) -> str:
     return "Item_ARM_" + m["module"]
 
 
+def container_icon_name(m: dict) -> str:
+    return "Item_LOOT_" + m["module"] + "_Bag"
+
+
+def icon_cells(project: Path, m: dict) -> list[tuple[str, Path]]:
+    """(icon name, art) for each of the project's custom icons, in sheet order: the item's, then its container's."""
+    cells = [(icon_name(m), icon_source(project)), (container_icon_name(m), container_icon_source(project))]
+    return [(name, source) for name, source in cells if source is not None]
+
+
 def sheet_name(m: dict) -> str:
     return m["module"] + "_Icons"
 
 
-def icon_files(m: dict, bundle: str | None = None) -> set[str]:
+def icon_files(m: dict, bundle: str | None = None, names: list[str] | None = None) -> set[str]:
     """Pak paths of an item's icon files, built alone or as a member of the module `bundle`
-    (bundle.assemble moves member assets under Assets/<member> and prefixes member banks)."""
+    (bundle.assemble moves member assets under Assets/<member> and prefixes member banks).
+    `names` are the icons on the sheet (icon_cells); the item's own icon by default."""
     member = m["module"]
     module = bundle or member
     sheet = sheet_name(m)
@@ -74,7 +100,8 @@ def icon_files(m: dict, bundle: str | None = None) -> set[str]:
     assets = f"Public/{module}/Assets/{member}/{inner}" if bundle else f"Public/{module}/{SHEET_FOLDER}"
     bank = f"Public/{module}/{UI_BANK}/" + (f"{member}_Icons.lsf" if bundle else "Icons.lsf")
     paths = {f"{assets}/{sheet}.dds", f"Public/{module}/GUI/{sheet}.lsx", bank}
-    paths.update(f"Mods/{module}/GUI/{folder}/{icon_name(m)}.DDS" for folder, _, _ in LOOSE)
+    paths.update(f"Mods/{module}/GUI/{folder}/{name}.DDS" for folder, _, _ in LOOSE
+                 for name in (names or [icon_name(m)]))
     paths.add(f"Mods/{module}/GUI/metadata.lsf")
     return paths
 
@@ -157,24 +184,29 @@ def write_dds(image, target: Path, fmt: list[str], work: Path) -> None:
     target.write_bytes(data)
 
 
-def sheet_index(m: dict, sheet_id: str) -> ET.Element:
-    """The GUI index in vanilla's form (Icons_Items_4.lsx): one 64 px cell, UVs inset half a texel."""
+def sheet_index(m: dict, sheet_id: str, names: list[str] | None = None) -> ET.Element:
+    """The GUI index in vanilla's form (Icons_Items_4.lsx): one 64 px cell per icon in a row, UVs inset
+    half a texel so filtering never samples the next cell (vanilla's and Bagception's inset)."""
+    names = names or [icon_name(m)]
+    width = CELL * len(names)
     document = ET.Element("save")
     ET.SubElement(document, "version", major="4", minor="0", revision="9", build="320")
     info = ET.SubElement(ET.SubElement(document, "region", id="TextureAtlasInfo"), "node", id="root")
     for name, values in (("TextureAtlasIconSize", (("Height", CELL, "int32"), ("Width", CELL, "int32"))),
                          ("TextureAtlasPath", (("Path", f"{SHEET_FOLDER}/{sheet_name(m)}.dds", "string"),
                                                ("UUID", sheet_id, "FixedString"))),
-                         ("TextureAtlasTextureSize", (("Height", CELL, "int32"), ("Width", CELL, "int32")))):
+                         ("TextureAtlasTextureSize", (("Height", CELL, "int32"), ("Width", width, "int32")))):
         entry = node(info, name)
         for field, value, kind in values:
             attr(entry, field, value, kind)
     uvs = ET.SubElement(ET.SubElement(document, "region", id="IconUVList"), "node", id="root")
-    icon = node(uvs, "IconUV")
-    low, high = 0.5 / CELL, (CELL - 0.5) / CELL
-    for field, value, kind in (("MapKey", icon_name(m), "FixedString"), ("U1", low, "float"), ("U2", high, "float"),
-                               ("V1", low, "float"), ("V2", high, "float")):
-        attr(icon, field, value, kind)
+    for index, name in enumerate(names):
+        icon = node(uvs, "IconUV")
+        x = index * CELL
+        for field, value, kind in (("MapKey", name, "FixedString"),
+                                   ("U1", (x + 0.5) / width, "float"), ("U2", (x + CELL - 0.5) / width, "float"),
+                                   ("V1", 0.5 / CELL, "float"), ("V2", (CELL - 0.5) / CELL, "float")):
+            attr(icon, field, value, kind)
     return document
 
 
@@ -213,22 +245,27 @@ def gui_metadata(gui: Path) -> ET.Element:
     return document
 
 
-def build_icon(project: Path, m: dict, src: Path, scratch: Path) -> str | None:
-    """Write the item's icon files into src/; returns the icon name, or None without icon art."""
-    source = icon_source(project)
-    if source is None:
-        return None
-    image = load_icon(source)
+def build_icon(project: Path, m: dict, src: Path, scratch: Path) -> list[str]:
+    """Write the project's icon files into src/; returns the icon names, none without icon art."""
+    cells = [(name, load_icon(source)) for name, source in icon_cells(project, m)]
+    if not cells:
+        return []
+    from PIL import Image
     module = m["module"]
     sheet_id = asset_uuid(m, "icon-sheet")
     public = src / "Public" / module
     work = scratch / "icons"
     work.mkdir()
-    write_dds(scaled(image, CELL), public / SHEET_FOLDER / f"{sheet_name(m)}.dds", DXT5, work)
-    write(public / "GUI" / f"{sheet_name(m)}.lsx", sheet_index(m, sheet_id))
+    names = [name for name, _ in cells]
+    sheet = Image.new("RGBA", (CELL * len(cells), CELL), (0, 0, 0, 0))
+    for index, (_, image) in enumerate(cells):
+        sheet.paste(scaled(image, CELL), (index * CELL, 0))
+    write_dds(sheet, public / SHEET_FOLDER / f"{sheet_name(m)}.dds", DXT5, work)
+    write(public / "GUI" / f"{sheet_name(m)}.lsx", sheet_index(m, sheet_id, names))
     write(public / UI_BANK / "Icons.lsx", sheet_bank(m, sheet_id))
     gui = src / "Mods" / module / "GUI"
-    for folder, size, fmt in LOOSE:
-        write_dds(scaled(image, size), gui / folder / f"{icon_name(m)}.DDS", fmt, work)
+    for name, image in cells:
+        for folder, size, fmt in LOOSE:
+            write_dds(scaled(image, size), gui / folder / f"{name}.DDS", fmt, work)
     write(gui / "metadata.lsx", gui_metadata(gui))
-    return icon_name(m)
+    return names

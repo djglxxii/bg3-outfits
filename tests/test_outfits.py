@@ -18,11 +18,12 @@ from bg3outfits.generate import (write_generated, root_template, race_entries, l
 from bg3outfits.model import new_manifest, validate, version64, create_project, load as load_manifest, RACES
 from bg3outfits.reference import race_map, ZERO
 from bg3outfits.icons import (icon_source, icon_files, icon_name, load_icon, scaled, sheet_index, sheet_bank,
-                               build_icon, LOOSE)
+                               build_icon, LOOSE, container_icon_source, container_icon_name, icon_cells)
 from bg3outfits.xmlio import attributes
 from bg3outfits.tools import decode
 from bg3outfits.material import settings as material_settings, preset_uuid, shader_file
-from bg3outfits.loot import settings as loot_settings, bag_entry, bag_table, treasure_tables, container_template
+from bg3outfits.loot import (settings as loot_settings, bag_entry, bag_table, treasure_tables, container_template,
+                              BACKPACK_ICON)
 from bg3outfits.toolkit import workspace, merged_meta, plan
 from bg3outfits.logo import logo_source, logo_path
 
@@ -122,6 +123,19 @@ def fake_dds(image, target: Path, fmt, work) -> None:
 
 def dds_width(path: Path) -> int:
     return struct.unpack_from("<I", path.read_bytes(), 16)[0]
+
+
+def staged(src: Path) -> set[str]:
+    """What pack_sources packs from src: public LSX outside GUI, and GUI metadata, compile to LSF."""
+    names = set()
+    for path in src.rglob("*"):
+        if path.is_file() and path.name != ".outfits-generated":
+            name = path.relative_to(src).as_posix()
+            public = name.startswith("Public/") and name.endswith(".lsx") and "/GUI/" not in name
+            if public or (name.startswith("Mods/") and name.endswith("/GUI/metadata.lsx")):
+                name = name[:-4] + ".lsf"
+            names.add(name)
+    return names
 
 
 class OutfitTests(unittest.TestCase):
@@ -966,18 +980,7 @@ class OutfitTests(unittest.TestCase):
         scratch = self.root / "scratch"
         scratch.mkdir()
         with patch("bg3outfits.icons.write_dds", side_effect=fake_dds):
-            self.assertEqual(build_icon(first, self.manifest, first / "src", scratch), "Item_ARM_AshCourtCoat")
-
-        def staged(src):    # what pack_sources packs: public LSX outside GUI, and GUI metadata, compile to LSF
-            names = set()
-            for path in src.rglob("*"):
-                if path.is_file() and path.name != ".outfits-generated":
-                    name = path.relative_to(src).as_posix()
-                    public = name.startswith("Public/") and name.endswith(".lsx") and "/GUI/" not in name
-                    if public or (name.startswith("Mods/") and name.endswith("/GUI/metadata.lsx")):
-                        name = name[:-4] + ".lsf"
-                    names.add(name)
-            return names
+            self.assertEqual(build_icon(first, self.manifest, first / "src", scratch), ["Item_ARM_AshCourtCoat"])
         self.assertLessEqual(icon_files(self.manifest), staged(first / "src"))
         src = assemble(bundle, data, DEP)
         member_paths = icon_files(self.manifest, bundle="Pair")
@@ -1003,6 +1006,89 @@ class OutfitTests(unittest.TestCase):
         self.assertEqual(entries, {
             "Assets/Tooltips/ItemIcons/Item_ARM_AshCourtCoat.png": {"h": "380", "mipcount": "1", "w": "380"},
             "Assets/ControllerUIIcons/items_png/Item_ARM_AshCourtCoat.png": {"h": "144", "mipcount": "1", "w": "144"}})
+
+    def test_container_icon_art_needs_a_container(self):
+        project = create_project(self.root / "coat", self.manifest)
+        self.assertIsNone(container_icon_source(project))
+        art = icon_png(project / "art/container-icon/Bag.png")
+        with self.assertRaisesRegex(ValueError, "delivers no container"):
+            container_icon_source(project)
+        (project / "loot.json").write_text(json.dumps(self.container_config()))
+        self.assertEqual(container_icon_source(project), art)
+        icon_png(project / "art/container-icon/Bag2.png")
+        with self.assertRaisesRegex(ValueError, "one PNG"):
+            container_icon_source(project)
+        (project / "art/container-icon/Bag2.png").unlink()
+        # The sheet holds the item's icon first, then its container's; either can stand alone.
+        self.assertEqual(icon_cells(project, self.manifest), [("Item_LOOT_AshCourtCoat_Bag", art)])
+        item = icon_png(project / "art/icon/Coat.png")
+        self.assertEqual(icon_cells(project, self.manifest),
+                         [("Item_ARM_AshCourtCoat", item), ("Item_LOOT_AshCourtCoat_Bag", art)])
+
+    def test_sheet_index_gives_each_icon_its_own_cell(self):
+        names = [icon_name(self.manifest), container_icon_name(self.manifest)]
+        index = sheet_index(self.manifest, asset_uuid(self.manifest, "icon-sheet"), names)
+        size = attributes(index.find(".//node[@id='TextureAtlasTextureSize']"))
+        self.assertEqual((size["Width"], size["Height"]), ("128", "64"))
+        cell = attributes(index.find(".//node[@id='TextureAtlasIconSize']"))
+        self.assertEqual((cell["Width"], cell["Height"]), ("64", "64"))
+        uvs = [attributes(n) for n in index.iter("node") if n.get("id") == "IconUV"]
+        self.assertEqual([uv["MapKey"] for uv in uvs], names)
+        # Inset half a texel inside each cell, as Bagception's verified sheet and vanilla's are.
+        self.assertEqual([[float(uv[k]) for k in ("U1", "U2", "V1", "V2")] for uv in uvs],
+                         [[0.5 / 128, 63.5 / 128, 0.5 / 64, 63.5 / 64], [64.5 / 128, 127.5 / 128, 0.5 / 64, 63.5 / 64]])
+
+    def test_container_template_names_the_custom_icon_only_with_art(self):
+        project = create_project(self.root / "coat", self.manifest)
+        loot = self.container_config()
+        (project / "loot.json").write_text(json.dumps(loot))
+        template = project / f'src/Public/AshCourtCoat/RootTemplates/{loot["template_uuid"]}.lsx'
+        icon = lambda: attributes(ET.parse(template).find(".//node[@id='GameObjects']"))["Icon"]
+        write_generated(project, self.manifest, DEP)
+        self.assertEqual(icon(), BACKPACK_ICON)
+        icon_png(project / "art/container-icon/Bag.png")
+        write_generated(project, self.manifest, DEP)
+        self.assertEqual(icon(), "Item_LOOT_AshCourtCoat_Bag")
+        item = project / f'src/Public/AshCourtCoat/RootTemplates/{self.manifest["template_uuid"]}.lsx'
+        self.assertEqual(attributes(ET.parse(item).find(".//node[@id='GameObjects']"))["Icon"], self.manifest["icon"])
+
+    def test_container_icon_shares_the_sheet_alone_and_in_a_bundle(self):
+        bundle, first, second, data = self.bundle_fixture()
+        (first / "loot.json").write_text(json.dumps(self.container_config()))
+        icon_png(first / "art/icon/Coat.png")
+        icon_png(first / "art/container-icon/Bag.png")
+        write_generated(first, self.manifest, DEP)
+        scratch = self.root / "scratch"
+        scratch.mkdir()
+        names = ["Item_ARM_AshCourtCoat", "Item_LOOT_AshCourtCoat_Bag"]
+        with patch("bg3outfits.icons.write_dds", side_effect=fake_dds):
+            self.assertEqual(build_icon(first, self.manifest, first / "src", scratch), names)
+        alone = icon_files(self.manifest, names=names)
+        self.assertLessEqual({f"Mods/AshCourtCoat/GUI/{folder}/Item_LOOT_AshCourtCoat_Bag.DDS" for folder, _, _ in LOOSE},
+                             alone)
+        self.assertLessEqual(alone, staged(first / "src"))
+        self.assertEqual(dds_width(first / "src/Public/AshCourtCoat/Assets/Textures/Icons/AshCourtCoat_Icons.dds"), 128)
+        paths = required_paths(self.manifest, loot_settings(first))
+        with patch("bg3outfits.build.package_paths", return_value=paths | icon_files(self.manifest)), \
+                self.assertRaisesRegex(ValueError, "Item_LOOT_AshCourtCoat_Bag"):
+            verify_pak(Path("sample.pak"), self.manifest, project=first)
+        with patch("bg3outfits.build.package_paths", return_value=paths | alone):
+            verify_pak(Path("sample.pak"), self.manifest, project=first)
+        src = assemble(bundle, data, DEP)
+        member_paths = icon_files(self.manifest, bundle="Pair", names=names)
+        self.assertLessEqual(member_paths, staged(src))
+        self.assertLessEqual(member_paths, required_bundle_paths(bundle, data))
+        for folder, size, _ in LOOSE:
+            self.assertEqual(dds_width(src / f"Mods/Pair/GUI/{folder}/Item_LOOT_AshCourtCoat_Bag.DDS"), size)
+        uvs = [attributes(n)["MapKey"] for n in ET.parse(src / "Public/Pair/GUI/AshCourtCoat_Icons.lsx").iter("node")
+               if n.get("id") == "IconUV"]
+        self.assertEqual(uvs, names)
+        bag = src / f'Public/Pair/RootTemplates/{self.container_config()["template_uuid"]}.lsx'
+        self.assertEqual(attributes(ET.parse(bag).find(".//node[@id='GameObjects']"))["Icon"], names[1])
+        keys = {attributes(o)["MapKey"] for o in ET.parse(src / "Mods/Pair/GUI/metadata.lsx").iter("node")
+                if o.get("id") == "Object"}
+        self.assertEqual(keys, {f"Assets/{folder}/{name}.png" for folder in ("Tooltips/ItemIcons", "ControllerUIIcons/items_png")
+                                for name in names})
 
 
 if __name__ == "__main__":

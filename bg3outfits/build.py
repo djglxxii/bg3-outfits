@@ -7,7 +7,7 @@ import tempfile
 from pathlib import Path
 
 from .assets import meshes, asset_uuid, build_assets
-from .icons import build_icon, icon_source, icon_files
+from .icons import build_icon, icon_cells, icon_files
 from .logo import logo_source, logo_path, FOLDER as LOGO_FOLDER
 from .generate import installed_dependency, write_generated
 from .model import load
@@ -33,8 +33,9 @@ def verify_pak(pak: Path, m: dict, *, project: Path | None = None) -> set[str]:
         required = required_bundle_paths(project, m)
     else:
         required = required_paths(m, loot_settings(project) if project else None)
-        if project and icon_source(project):
-            required |= icon_files(m)
+        cells = icon_cells(project, m) if project else []
+        if cells:
+            required |= icon_files(m, names=[name for name, _ in cells])
     if project and logo_source(project):
         required.add(logo_path(m))
     missing = required - paths

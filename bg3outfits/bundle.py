@@ -9,7 +9,7 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 from .assets import content_dir
-from .icons import icon_source, icon_files, gui_metadata
+from .icons import icon_cells, icon_files, gui_metadata
 from .logo import logo_source, NAME as LOGO_NAME
 from .model import load, SLUG, FOLDER, version64
 from .generate import metadata, installed_dependency
@@ -67,8 +67,9 @@ def required_bundle_paths(project: Path, m: dict) -> set[str]:
         if loot["delivery"] == "container":
             paths.add(f'Public/{module}/RootTemplates/{loot["template_uuid"]}.lsf')
             paths.add(f"Public/{module}/Stats/Generated/Data/Object.txt")
-        if icon_source(member):
-            paths |= icon_files(item, bundle=module)
+        cells = icon_cells(member, item)
+        if cells:
+            paths |= icon_files(item, bundle=module, names=[name for name, _ in cells])
     return paths
 
 

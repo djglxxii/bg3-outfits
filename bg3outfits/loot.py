@@ -60,12 +60,13 @@ def bag_table(m: dict) -> str:
     return "TT_" + m["module"] + "_CampwearBag"
 
 
-def container_template(m: dict, loot: dict):
+def container_template(m: dict, loot: dict, icon: str | None = None):
+    """The container's root template; `icon` names its custom icon (art/container-icon), else the backpack's."""
     document, root = save("Templates")
     item = node(root, "GameObjects")
     for field, value in (("MapKey", loot["template_uuid"]), ("Name", bag_entry(m)),
                          ("Type", "item"), ("Stats", bag_entry(m)),
-                         ("ParentTemplateId", BACKPACK_PARENT), ("Icon", BACKPACK_ICON)):
+                         ("ParentTemplateId", BACKPACK_PARENT), ("Icon", icon or BACKPACK_ICON)):
         attr(item, field, value, "LSString" if field == "Name" else "FixedString")
     translated(item, "DisplayName", loot["display_handle"])
     translated(item, "Description", loot["description_handle"])

@@ -180,7 +180,7 @@ Bagception's icons, which work in game, and vanilla's files:
 
 | File | What uses it |
 | --- | --- |
-| `Public/<Module>/Assets/Textures/Icons/<Module>_Icons.dds` | the inventory grid: one 64 px cell, DXT5, no mips |
+| `Public/<Module>/Assets/Textures/Icons/<Module>_Icons.dds` | the inventory grid: one 64 px cell per icon in a row (64 × 64, or 128 × 64 with a container icon), DXT5, no mips |
 | `Public/<Module>/GUI/<Module>_Icons.lsx` | the sheet's index (`TextureAtlasInfo`, `IconUVList`), UVs inset half a texel; shipped as LSX like vanilla's |
 | `Public/<Module>/Content/UI/[PAK]_UI/Icons.lsf` | the sheet's `TextureBank` resource; the index names it by UUID (`uuid5(module, "icon-sheet")`) |
 | `Mods/<Module>/GUI/Assets/Tooltips/ItemIcons/Item_ARM_<Module>.DDS` | tooltip, 380 px DXT5; `AssetsLowRes/...` holds the 192 px copy |
@@ -198,6 +198,15 @@ Bagception's lessons:
 The loose icons must sit under the module's own `Mods/<Module>/GUI`, where the game and
 the Toolkit look. A bundle keeps each member's sheet, index and bank under its member
 name and writes one `metadata.lsf` for all of them.
+
+**Container icon.** A project whose `loot.json` delivers a container can give that
+container its own icon: one PNG in `art/container-icon/`, with the same rules as
+`art/icon/`. It is named `Item_LOOT_<Module>_Bag`. It takes the second cell of the
+project's sheet, after the item's icon, and gets its own four loose icons. The
+container's root template then names it. Without a PNG the container keeps the
+vanilla backpack's icon. A PNG there without a container is an error. Bagception's
+icons show that several cells in one sheet work in game (20 cells on a 512 × 256 sheet).
+Only the icon changes: on the ground the container is still the vanilla backpack model.
 
 ## Fit and skin original art
 

@@ -1,9 +1,10 @@
 # Derethee inventory icons: brief for the image model
 
-Three icons: the **Derethee Corset Ensemble** (the chest piece), the **Derethee Lace-Up
-Boots** and **Derethee's Red Boots**. The Derethee Bag keeps the vanilla backpack icon.
-The method follows Bagception's icons (`C:\src\Bagception\art\icons\README.md`,
-`docs/containers.md`), which were verified in game.
+Three item icons: the **Derethee Corset Ensemble** (the chest piece), the **Derethee
+Lace-Up Boots** and **Derethee's Red Boots**. A fourth icon, for the **Derethee Bag**
+that holds them, has its own section below ("The Derethee Bag"). The method follows
+Bagception's icons (`C:\src\Bagception\art\icons\README.md`, `docs/containers.md`),
+which were verified in game.
 
 ## What to deliver
 
@@ -96,6 +97,70 @@ Highlights will paint lighter.
 > - **Sole:** a thin black sole and a black heel tip (`#0A0909`).
 > - **Finish:** a mirror-like patent finish with crisp white highlights, faint soft
 >   creases across the ankle front, and no laces, buckles or zips.
+
+## The Derethee Bag
+
+The container in the Tutorial Chest that holds the three items. Today it shows the
+vanilla backpack icon (`Item_LOOT_GEN_Backpack_C_Posed_A`). The idea is the outfit laid
+over a container, so the player can tell the set is inside before opening it.
+
+**Container.** I recommend a **wicker picnic basket**: a woven, honey-coloured basket
+with an arched handle and a hinged lid propped open. It ties the icon to Derethee's
+storybook setting: in L. Frank Baum's 1900 book, which is in the public domain,
+Dorothy sets out with a little basket. Keep it a plain country basket; give it no
+gingham cloth and no dog, which belong to the 1939 film's look. Its honey colour is also
+the one thing that separates it from the three item icons (blue and white, brown, red).
+If you'd rather have a bag, as the name says, use a soft **denim drawstring sack** in
+the vest's denim, tied with a white satin bow. It matches the outfit, but at 64 px it
+will read as blue and white, like the Corset Ensemble's icon.
+
+**Same delivery rules as the item icons** (one PNG, 1024 × 1024, real alpha, clear
+corners, no text, no shadow, no floor), with these differences:
+
+- **Framing:** the basket and what spills from it fill about 90–95% of the square
+  together. The basket is the base and the larger shape. The outfit sits on top and to
+  the front, covering no more than about the front half of the basket [mine]. If the
+  outfit covers more, the icon reads as a second Corset Ensemble.
+- **Readability at 64 px:** it must read as "a container full of the outfit". The
+  basket's silhouette (the handle arch and the rim) and its honey colour must survive;
+  blue denim, white satin and one red accent show on top. Put it next to the
+  Corset Ensemble's icon at 64 px: the two must not look alike.
+- **Must not look like** the vanilla backpack, the Camp Supply Sack or a coin purse.
+
+**References to attach:** your own icons, for style and for the outfit's design:
+`projects/dorothy-outfit/art/icon/DeretheeCorsetEnsemble.png` and
+`projects/dorothy-red-boots/art/icon/DeretheeRedBoots.png`. Don't attach Larian's icons.
+Bagception's `art/icons/LarderPack.png` and `DyePouch.png` are the user's own art and
+show how a bag with contents spilling out reads at 64 px; attach one only if the style
+drifts, and say it is a style reference, not the subject.
+
+**Subject line** (add it to the shared prompt, replacing "One isolated clothing item"
+with "One container with its contents"):
+
+The basket's colour, `#B08A4E`, is mine: a honey-tan picked to stay clear of the boots'
+brown (`#452A21`) and the corset's white. The other colours are the outfit's.
+
+> Subject: a woven wicker picnic basket in warm honey-tan (`#B08A4E` in the mid-tones)
+> with an arched woven handle and a hinged lid propped open at the back, seen from
+> slightly above and in front. A girl's cottage-core outfit is folded and draped over
+> the front of the rim, spilling a little down the side, the same design as the
+> attached Corset Ensemble icon: an open cropped mid-blue denim vest (`#466893`) with
+> silver studs and white satin shoulder bows, a white satin sweetheart corset
+> (`#E7DED5`) with small navy-blue embroidered flowers (`#3F516E`), and the top of
+> high-waisted blue denim shorts with silver buttons and a thin dark-brown belt
+> (`#452A21`). From the back corner of the basket, the toe and shaft of one glossy
+> cherry-red patent boot (`#5D1517`) stick out, as in the attached Red Boots icon. A
+> white satin ribbon bow is tied on the handle. The basket is the larger shape; the
+> clothes sit on top. No gingham, no animal, no body.
+
+For the denim sack instead, replace the basket sentences with: "a soft, rounded
+drawstring sack of worn mid-blue denim (`#466893`), its mouth open and its drawstring
+a white satin ribbon tied in a bow", and keep the rest.
+
+**Where to save it:** `projects/dorothy-outfit/art/container-icon/DeretheeBag.png` [mine]:
+the bag belongs to `dorothy-outfit`, whose `loot.json` defines it. The build makes it
+`Item_LOOT_DeretheeCorset_Bag` (`docs/windows-workflow.md`, "Custom inventory icons").
+The user made it on 2026-11-20 with the basket subject line; it first shipped in 1.0.0.25.
 
 ## After generating
 

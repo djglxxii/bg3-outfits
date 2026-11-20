@@ -25,9 +25,12 @@ from.
   - Baldur's Gate 3 or Larian logos, or anything else that looks like official art.
   - A watermark, a frame, or a UI mock-up.
   - Any text besides the title and the tagline.
-- **Where to save it:** `projects/dorothy/art/modio/Derethee-thumbnail-1920x1080.png`,
-  as the only file there; the build ships it (see "After generating"). It was first
-  saved under `art/promo/` and moved on 2026-11-20. `art/promo/Derethee-modio.png` is a
+- **Where to save it:** `projects/dorothy/art/modio/`, as the only file there; the
+  build ships it (see "After generating"). The current image is
+  `Derethee-thumbnail-zoomed-1920x1080.png`, a closer edit of the first thumbnail with
+  Derethee larger in the frame. It replaced the first on 2026-11-20 (from 1.0.0.25).
+  The first, `Derethee-thumbnail-1920x1080.png`, is still in Git history (d3d6cf5) and
+  was moved to `art/promo/`, which is untracked. `art/promo/Derethee-modio.png` is a
   different image: a Blender render of the meshes on a different head and hairstyle.
 
 ## Reference image to attach
