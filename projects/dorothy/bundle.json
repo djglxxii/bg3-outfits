@@ -1,14 +1,14 @@
 {
-  "module": "Dorothy",
-  "name": "Dorothy",
+  "module": "Derethee",
+  "name": "Derethee",
   "author": "djgLXXII",
-  "description": "A corset-and-denim ensemble, lace-up ankle boots and red patent boots for camp, fitted for HUM_F. Find them inside the Dorothy Bag in the Tutorial Chest.",
+  "description": "A corset-and-denim ensemble, lace-up ankle boots and red patent boots for camp, fitted for HUM_F. Find them inside the Derethee Bag in the Tutorial Chest.",
   "uuid": "d1793dd9-0bce-4a0f-90ff-b1c2a51172f1",
   "version": [
     1,
     0,
     0,
-    16
+    17
   ],
   "projects": [
     "dorothy-outfit",

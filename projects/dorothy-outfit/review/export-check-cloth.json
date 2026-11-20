@@ -1,5 +1,5 @@
 {
-  "garment": "HUM_F_ARM_DorothyOutfit_Ribbons",
+  "garment": "HUM_F_ARM_DeretheeOutfit_Ribbons",
   "checks": [
     {
       "status": "ok",
@@ -34,7 +34,7 @@
     {
       "status": "warn",
       "check": "object name",
-      "detail": "HUM_F_ARM_DorothyOutfit_Ribbons: the docs use {PREFIX}_ARM_{Module}_Body"
+      "detail": "HUM_F_ARM_DeretheeOutfit_Ribbons: the docs use {PREFIX}_ARM_{Module}_Body"
     },
     {
       "status": "ok",

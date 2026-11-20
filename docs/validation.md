@@ -204,6 +204,37 @@ The last complete run (12:53) gave these results:
 The sneakers still need remodelling, and dye swaps and MSK channels other than
 `Cloth_Secondary` remain untested in game.
 
+## Dorothy renamed to Derethee, 1.0.0.17, built 2026-11-20
+
+The user asked to rename the mod from "Dorothy" to "Derethee". They chose to rename
+everything in the pak, internal IDs included, and to keep the workshop's own names:
+project slugs `dorothy*`, `tools/*_dorothy_*`, the `DOR_` pieces, the workbench.
+
+- **Changed:**
+  - Bundle `module` and `name` are now `Derethee`.
+  - Member modules are `DeretheeOutfit`, `DeretheeBoots` and `DeretheeRedBoots`.
+    These set the stats IDs (`ARM_Derethee*`, `OBJ_DeretheeOutfit_CampwearBag`, `TT_…`),
+    the asset folders and the mesh names.
+  - The items are now the Derethee Corset Ensemble, Derethee Lace-Up Boots and
+    Derethee's Red Boots, in the Derethee Bag, with the bag's description to match.
+- **Kept:** the module, template and item UUIDs, and the localization handles. The
+  asset UUIDs come from the module UUID, so they are unchanged too.
+- **Meshes:** all three GLBs were re-exported under the new names
+  (`tools/export_dorothy.py`; the export scene is now `Export_<Module>`, not
+  `DOR_Export_…`). Positions, UVs, weights, indices and bind matrices are
+  identical to 1.0.0.16's. Only 1–2 tangents per item differ, by 0.0001
+  (export rounding). The red boots' binary chunk is byte-identical. All exports
+  pass `check_garment` with no FAIL.
+- **Build:** `Derethee.pak`, version 1.0.0.17.
+  - Every file was extracted, and its LSF, LSX and LOCA converted to text. No
+    file contains "dorothy" (in ASCII or UTF-16) or "DOR_".
+  - 45 unit tests pass, including a new deploy test.
+- **Deploy:** gains `renamed_paks`. When the profile lists this UUID under
+  another folder name, deploy checks the old pak's UUID, backs it up and
+  removes it, so `Dorothy.pak` and `Derethee.pak` are never installed together.
+- **Saves:** items made before 1.0.0.17 carry the old stats IDs and will
+  probably break. The user accepted this; take new ones from a fresh bag.
+
 ## Dorothy's Red Boots, 1.0.0.16, deployed 2026-11-20
 
 A second pair of boots for the Dorothy bundle, beside the lace-ups (which stay).

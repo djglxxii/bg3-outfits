@@ -10,7 +10,7 @@ from unittest.mock import patch
 from bg3outfits.assets import (meshes, texture_source, content_dir, alpha_coverage, vertex_color_mask,
                                visual_meshes, add_objects, cloth_colliders, check_collider, add_cloth_collider)
 from bg3outfits.build import required_paths, verify_pak, source_hash
-from bg3outfits.deploy import enable_profile, disable_profile
+from bg3outfits.deploy import enable_profile, disable_profile, renamed_paks
 from bg3outfits.bundle import load_bundle, members, assemble, required_bundle_paths
 from bg3outfits.generate import write_generated, root_template, localization, metadata, stats, gustav_dependency
 from bg3outfits.model import new_manifest, validate, version64, create_project, load as load_manifest
@@ -180,6 +180,28 @@ class OutfitTests(unittest.TestCase):
         disable_profile(profile, "retired")
         for parent in profile.findall(".//children"):
             self.assertEqual([attributes(n)["UUID"] for n in parent], ["keep"])
+
+    def test_renamed_module_retires_its_old_pak_only(self):
+        uuid_ = self.manifest["uuid"]
+        entry = ('<node id="ModuleShortDesc"><attribute id="UUID" type="guid" value="{}" />'
+                 '<attribute id="Folder" type="LSString" value="{}" /></node>')
+        profile = ET.fromstring('<save><node id="Mods"><children>' + entry.format(uuid_.upper(), "OldName")
+                                + entry.format("other-mod", "OtherMod") + '</children></node></save>')
+        mod_dir = self.root / "Mods"
+        mod_dir.mkdir()
+        for name in ("OldName", "OtherMod", self.manifest["module"]):
+            (mod_dir / f"{name}.pak").write_bytes(b"pak")
+        self.assertEqual(renamed_paks(profile, self.manifest, mod_dir),
+                         [(mod_dir / "OldName.pak", {"module": "OldName", "uuid": uuid_})])
+        same = ET.fromstring('<save><node id="Mods"><children>' + entry.format(uuid_, self.manifest["module"])
+                             + '</children></node></save>')
+        self.assertEqual(renamed_paks(same, self.manifest, mod_dir), [])
+        (mod_dir / "OldName.pak").unlink()
+        self.assertEqual(renamed_paks(profile, self.manifest, mod_dir), [])
+        escape = ET.fromstring('<save><node id="Mods"><children>' + entry.format(uuid_, "../Escape")
+                               + '</children></node></save>')
+        with self.assertRaises(ValueError):
+            renamed_paks(escape, self.manifest, mod_dir)
 
     def test_generator_rewrites_only_owned_src(self):
         project = create_project(self.root / "coat", self.manifest)

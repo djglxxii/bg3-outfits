@@ -58,6 +58,24 @@ def disable_profile(document: ET.Element, uuid: str) -> None:
                     parent.remove(entry)
 
 
+def renamed_paks(document: ET.Element, m: dict, mod_dir: Path) -> list[tuple[Path, dict]]:
+    """Installed paks of this module under an earlier folder name: the profile lists its UUID with another
+    Folder (Dorothy became Derethee, 2026-11-20). Deploy retires them, or two paks would carry one UUID."""
+    from .model import SYMBOL
+    found = []
+    for entry in document.findall(".//node[@id='ModuleShortDesc']"):
+        data = attributes(entry)
+        folder = data.get("Folder", "")
+        if data.get("UUID", "").lower() != m["uuid"].lower() or folder == m["module"]:
+            continue
+        if not SYMBOL.fullmatch(folder):
+            raise ValueError(f"Refusing to retire a pak with an unexpected folder name: {folder!r}")
+        old_pak = mod_dir / (folder + ".pak")
+        if old_pak.is_file():
+            found.append((old_pak, {"module": folder, "uuid": m["uuid"]}))
+    return found
+
+
 def deploy(project: Path) -> Path:
     if game_running():
         raise ValueError("Close Baldur's Gate 3 before deploying; it locks paks and can rewrite the profile")
@@ -90,6 +108,7 @@ def deploy(project: Path) -> Path:
             old_pak = Path(settings["mod_dir"]) / (old["module"] + ".pak")
             if old_pak.is_file() and old_pak.name != pak.name:
                 retired.append((old_pak, old))
+    retired += [r for r in renamed_paks(document, m, Path(settings["mod_dir"])) if r[0].name != pak.name]
     enable_profile(document, m)
     target_dir = Path(settings["mod_dir"])
     target_dir.mkdir(parents=True, exist_ok=True)

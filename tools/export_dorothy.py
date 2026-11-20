@@ -1,5 +1,8 @@
 """Dorothy: export the clothes, the boots and the red boots as one skinned GLB each.
 
+The mod ships as Derethee since 1.0.0.17 (2026-11-20): the module names below, and so the mesh names
+(HUM_F_ARM_<Module>_Body), are Derethee*; the workshop's own names (DOR_ pieces, dorothy slugs) stay.
+
 Each item's pieces are copied, joined into one mesh with one material and exported from a scene holding
 only it and the Armature (recipes §4). The workbench is never saved.
 
@@ -52,7 +55,7 @@ METAL = (1.0, 0.35)               # (metalness, roughness)
 
 # piece: (base colour sRGB, (metalness, roughness)); tiles in this order, row by row from the top left
 ITEMS = {
-    "outfit": ("dorothy-outfit", "DorothyOutfit", {
+    "outfit": ("dorothy-outfit", "DeretheeOutfit", {
         "DOR_Stockings": ((0.90, 0.90, 0.90), (0.0, 0.80)),
         "DOR_StockingBows": ((0.35, 0.50, 0.85), (0.0, 0.50)),
         "DOR_Garters": ((0.88, 0.88, 0.88), (0.0, 0.60)),
@@ -69,14 +72,14 @@ ITEMS = {
         "DOR_VestBows": ((0.95, 0.94, 0.92), (0.0, 0.40)),
         "DOR_Studs": ((0.75, 0.75, 0.75), METAL),
     }),
-    "boots": ("dorothy-boots", "DorothyBoots", {
+    "boots": ("dorothy-boots", "DeretheeBoots", {
         "DOR_BootUpper": ((0.40, 0.24, 0.13), (0.0, 0.55)),
         "DOR_BootSole": ((0.20, 0.13, 0.08), (0.0, 0.70)),
         "DOR_BootFacings": ((0.36, 0.21, 0.11), (0.0, 0.55)),
         "DOR_BootEyelets": ((0.70, 0.62, 0.45), METAL),
         "DOR_BootLaces": ((0.22, 0.14, 0.09), (0.0, 0.70)),
     }),
-    "redboots": ("dorothy-red-boots", "DorothyRedBoots", {
+    "redboots": ("dorothy-red-boots", "DeretheeRedBoots", {
         "DOR_RedBootUpper": ((0.365, 0.082, 0.09), (0.0, 0.10)),
         "DOR_RedBootSole": ((0.04, 0.035, 0.035), (0.0, 0.60)),
     }),
@@ -259,7 +262,7 @@ def export(item):
             if item in SIDED and against_side:
                 raise RuntimeError(f"{mesh.name}: {against_side} UV triangles are wound against their side")
 
-    scene = bpy.data.scenes.new("DOR_Export_" + module)
+    scene = bpy.data.scenes.new("Export_" + module)
     for mesh in meshes:
         main.collection.objects.unlink(mesh)
         scene.collection.objects.link(mesh)

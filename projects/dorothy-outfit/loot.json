@@ -1,13 +1,13 @@
 {
   "delivery": "container",
-  "name": "Dorothy Bag",
-  "description": "Open this bag to find the Dorothy Corset Ensemble, Dorothy Lace-Up Boots and Dorothy's Red Boots. Camp clothing fitted for HUM_F.",
+  "name": "Derethee Bag",
+  "description": "Open this bag to find the Derethee Corset Ensemble, Derethee Lace-Up Boots and Derethee's Red Boots. Camp clothing fitted for HUM_F.",
   "template_uuid": "ff88c922-bcb6-4322-8de0-aa7d3ba2e5eb",
   "display_handle": "h0d802022gfb3dg406egad08g1aed93960610",
   "description_handle": "h63c1bd29g86ddg484dga059g19cecf975329",
   "items": [
-    "ARM_DorothyOutfit",
-    "ARM_DorothyBoots",
-    "ARM_DorothyRedBoots"
+    "ARM_DeretheeOutfit",
+    "ARM_DeretheeBoots",
+    "ARM_DeretheeRedBoots"
   ]
 }

@@ -153,6 +153,14 @@ are removed, and asset paths are rewritten to the combined module. Deploying thi
 bundle backs up and retires its members' separate paks and companion enablements.
 Use this bundle for the Neon pair; the split deployment above is historical.
 
+To rename a mod, change `module` (the pak, `Mods/` and `Public/` folder name) and
+`name`, and keep `uuid`. Deploy finds the profile entry with the same UUID under
+the old folder name, checks the old pak's own UUID, backs it up to
+`dist/deployment-backups/` and removes it, so two paks never carry one UUID
+(`renamed_paks` in `bg3outfits/deploy.py`; Dorothy became Derethee in 1.0.0.17).
+Member `module` names set the stats IDs (`ARM_<module>`), asset folders and mesh
+names, so renaming them breaks items already in saves.
+
 Module metadata includes the standard empty level fields, MD5, FileSize,
 NumPlayers and PublishHandle fields. PublishVersion is a child of ModuleInfo;
 dependency UUIDs are typed `guid`. A local mod uses PublishHandle 0 and is not a
