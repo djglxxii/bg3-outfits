@@ -1,0 +1,90 @@
+{
+  "creases": {
+    "ball_y_mm": 69.7,
+    "crease_texels": 11612,
+    "ripple_texels": 106002
+  },
+  "stitch_texels": 4319,
+  "nm_tilt_deg": {
+    "patent": 0.46,
+    "patent_plain": 0.28,
+    "creases": 4.21,
+    "ripples": 2.35,
+    "edge": 0.13,
+    "outsole": 1.42,
+    "lining": 0.87
+  },
+  "height_steps": {
+    "patent": 0,
+    "stitched": 0,
+    "sole": 0,
+    "lining": 0
+  },
+  "regions": {
+    "Leather_Primary": {
+      "texels": 2311975,
+      "bm_mean_srgb": 0.767,
+      "roughness_mean": 0.102,
+      "cone_weight_bc1": 0.963
+    },
+    "Leather_Secondary": {
+      "texels": 240427,
+      "bm_mean_srgb": 0.487,
+      "roughness_mean": 0.38,
+      "cone_weight_bc1": 1.0
+    }
+  },
+  "patent_roughness": {
+    "base": 0.1,
+    "mean": 0.102,
+    "p95": 0.108
+  },
+  "colours_linear": {
+    "Leather_Primary": [
+      0.206,
+      0.014,
+      0.016
+    ],
+    "Leather_Secondary": [
+      0.0146,
+      0.0128,
+      0.0128
+    ]
+  },
+  "clear_block_px": {
+    "x": 1024,
+    "y_from_bottom": 1920,
+    "size": 96
+  },
+  "meta": {
+    "seam_edges": {
+      "back": 26,
+      "collar": 64
+    },
+    "seam_chains": {
+      "back": 1,
+      "collar": 1
+    },
+    "back_seam_range_mm": {
+      "y": [
+        -129.2,
+        -107.0
+      ],
+      "z": [
+        66.0,
+        301.6
+      ]
+    },
+    "collar_seam_range_mm": {
+      "y": [
+        -126.6,
+        7.5
+      ],
+      "z": [
+        301.0,
+        301.0
+      ]
+    },
+    "toes_y_mm": 64.7
+  }
+}

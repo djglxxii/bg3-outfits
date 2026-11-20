@@ -1,0 +1,16 @@
+{"out": "model-v2-instep.png",
+ "images": {"v1": "model-v1-review.png", "v2": "model-v2-review.png",
+            "tur": "../art/source/reference/red-boots-turnaround.png",
+            "photo": "../art/source/reference/red-boots-photo.png"},
+ "rows": [
+  {"height": 360, "items": [
+    {"image": "v1", "box": [448, 0, 888, 400], "label": "v1 outer side (hump)"},
+    {"image": "v2", "box": [448, 0, 888, 400], "label": "v2 outer side"},
+    {"image": "tur", "box": [545, 420, 640, 512], "label": "sheet right"},
+    {"image": "photo", "box": [215, 735, 465, 1040], "label": "photo"}]},
+  {"height": 360, "items": [
+    {"image": "v1", "box": [1344, 0, 1784, 400], "label": "v1 three-quarter"},
+    {"image": "v2", "box": [1344, 0, 1784, 400], "label": "v2 three-quarter"},
+    {"image": "v1", "box": [0, 408, 440, 807], "label": "v1 inner side"},
+    {"image": "v2", "box": [0, 408, 440, 807], "label": "v2 inner side"}]}
+ ]}

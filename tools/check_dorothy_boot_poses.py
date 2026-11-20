@@ -4,7 +4,8 @@
   (a) the visible bare leg (body minus its feet hide region) and (b) the visible leg plus the whole
   stocking (DOR_Stockings, footless since 2026-11-17, on its own skin);
   crossings between and within boot pieces; the left toe tip's height change (sign check).
-Args: json=<path>
+Args: json=<path> [pieces=A,B,...] (default the lace-up boots' five; the first is the upper, whose toe tip and
+heel are tracked; pieces=DOR_RedBootUpper,DOR_RedBootSole checks Dorothy's Red Boots)
   blender.cmd --background reference/game/workbench/dorothy.blend --python-exit-code 1
       --python tools/check_dorothy_boot_poses.py -- json=<path>
 Moved from a session scratchpad into tools/ for the clothes redo (2026-11-18): the redo's stage 3a gate
@@ -22,7 +23,12 @@ from mathutils.bvhtree import BVHTree
 ns = {"__name__": "bg3_check_garment"}
 exec(open(r"C:\src\Outfits\.claude\skills\bg3-outfit-blender\scripts\check_garment.py").read(), ns)
 opts = dict(a.split("=", 1) for a in sys.argv[sys.argv.index("--") + 1:] if "=" in a)
-PIECES = ["DOR_BootUpper", "DOR_BootSole", "DOR_BootFacings", "DOR_BootEyelets", "DOR_BootLaces"]
+PIECES = opts["pieces"].split(",") if "pieces" in opts else [
+    "DOR_BootUpper", "DOR_BootSole", "DOR_BootFacings", "DOR_BootEyelets", "DOR_BootLaces"]
+
+
+def short(n):
+    return n[8:] if n.startswith("DOR_Boot") else n[4:]
 FEET = 150.5
 rig = bpy.data.objects["Armature"]
 body = bpy.data.objects["HUM_F_NKD_Body_A_Mesh"]
@@ -102,7 +108,7 @@ poses.update({
     "ankle-roll-out-12": [("Ankle_L", forward, -12), ("Ankle_R", forward, 12)],
     "kneel-ish": [("Hip_L", lateral, 90), ("Knee_L", lateral, -110), ("Ankle_L", lateral, -25)],
 })
-upper = bpy.data.objects["DOR_BootUpper"]
+upper = bpy.data.objects[PIECES[0]]
 tip = max((i for i, v in enumerate(upper.data.vertices) if v.co.x > 0), key=lambda i: upper.data.vertices[i].co.y)
 heel = min((i for i, v in enumerate(upper.data.vertices) if v.co.x > 0), key=lambda i: upper.data.vertices[i].co.y)
 
@@ -142,11 +148,11 @@ def crossings(meshes):
         sets = [{Ka[i] for i in t} for t in Ta]
         n = sum(1 for i, j in trees[a].overlap(trees[a]) if i < j and not (sets[i] & sets[j]))
         if n:
-            out[f"{a[8:]} self"] = n
+            out[f"{short(a)} self"] = n
         for b in names[names.index(a) + 1:]:
             n = len(trees[a].overlap(trees[b]))
             if n:
-                out[f"{a[8:]} x {b[8:]}"] = (n, max(depth(meshes[a], meshes[b], trees[b]),
+                out[f"{short(a)} x {short(b)}"] = (n, max(depth(meshes[a], meshes[b], trees[b]),
                                                     depth(meshes[b], meshes[a], trees[a])))
     return out
 
@@ -189,15 +195,15 @@ try:
                         if o < -0.0015:
                             ins.append(o)
                 if ins:
-                    per[n[8:]] = len(ins)
+                    per[short(n)] = len(ins)
                     deepest = max(deepest, -min(ins))
                 hits = len(BVHTree.FromPolygons(V, T, all_triangles=True).overlap(tree))
                 if hits:
-                    cross[n[8:]] = hits
+                    cross[short(n)] = hits
             res[label] = {"inside": sum(per.values()), "deepest_mm": round(deepest * 1000, 1), "by_piece": per,
                           "crossing_pairs": cross}
         res["crossings"] = crossings(meshes)
-        V = meshes["DOR_BootUpper"][0]
+        V = meshes[PIECES[0]][0]
         res["toe_tip_dz_mm"] = round((V[tip].z - (upper.matrix_world @ upper.data.vertices[tip].co).z) * 1000, 1)
         res["heel_dz_mm"] = round((V[heel].z - (upper.matrix_world @ upper.data.vertices[heel].co).z) * 1000, 1)
         results[name] = res

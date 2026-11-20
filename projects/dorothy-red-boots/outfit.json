@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "module": "DorothyRedBoots",
+  "name": "Dorothy's Red Boots",
+  "author": "djgLXXII",
+  "description": "Glossy cherry-red patent leather pull-on boots with a block heel. Camp footwear fitted for HUM_F.",
+  "version": [
+    1,
+    0,
+    0,
+    0
+  ],
+  "uuid": "fdc61573-3914-43dc-9340-4bed66ea8b25",
+  "template_uuid": "47b3c2ff-a802-4f85-a650-b36fe107312d",
+  "display_handle": "h2fa68cc3g4b9ag4498ga3b2g0b8e69bab32e",
+  "description_handle": "h00d17120g6809g4b6dg810dgade803207ad9",
+  "kind": "camp-boots",
+  "slot": "boots",
+  "using": "ARM_Camp_Shoes",
+  "parent_template": "6bb7a595-7646-48a9-9c44-d39f16c1c5cb",
+  "rarity": "Uncommon",
+  "value": 1,
+  "weight": 1,
+  "armor_class": null,
+  "icon": "Generated_ARM_Camp_Shoes",
+  "treasure_table": "TUT_Chest_Potions",
+  "bodies": [
+    "HUM_F"
+  ]
+}

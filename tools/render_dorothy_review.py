@@ -3,7 +3,7 @@
 Run after a generator in the same session, or on its own:
   blender.cmd --background <workbench> --python <generator> --python tools/render_dorothy_review.py -- \
       --out=<sheet.png> --pieces=DOR_Stockings[,DOR_Other] [--heat=DOR_Stockings] \
-      [--tint=DOR_Other:0.3,0.55,0.85[;Piece:r,g,b]] [--panels=legs|bows|shorts|corset|vest|hardware|outfit|folds|ribbons|boots|denim|leather]
+      [--tint=DOR_Other:0.3,0.55,0.85[;Piece:r,g,b]] [--panels=legs|bows|shorts|corset|vest|hardware|outfit|folds|ribbons|boots|denim|leather|redboots|redboots-detail]
 
 --tint gives a piece its own flat review colour (pieces share DOR_Outfit until the textures exist).
 --region-tint=Piece:1=r,g,b/2=r,g,b[;Piece2:...] colours a piece's faces by their DOR_Region tag.
@@ -20,7 +20,8 @@ mark a UV seam; the hue also changes at eighth-of-map boundaries inside an islan
 Panels from one sheet row share a height; rows stack in the order their first panel is listed.
 --panels=boots shows what the game draws with the boots on: the body's feet region is removed from a
 review copy. The stockings are footless (2026-11-17) and shown whole. Panels named "bare ..." leave
-the stockings out.
+the stockings out. --panels=leather and --panels=redboots (Dorothy's Red Boots) mask the feet the same way,
+as does --panels=redboots-detail (the red boots' texture close-ups).
 """
 import math
 import sys
@@ -62,7 +63,7 @@ def masked_copy(src, keep):
 
 
 STOCKINGS = None
-if PANELS in ("boots", "leather"):
+if PANELS in ("boots", "leather", "redboots", "redboots-detail"):
     attr = body.data.color_attributes[0]
     g = {}
     for loop in body.data.loops:                     # the vanilla feet code 150 reads back near 151
@@ -478,6 +479,31 @@ elif PANELS == "leather":
         ("boots three-quarter", (0.75, 0.75, 0.25), (0.06, 0.03, 0.12), 0.42, (560, 480), "MATERIAL"),
         ("vamp and lacing", (0.4, 1, 0.45), (0.10, 0.07, 0.07), 0.16, (480, 480), "MATERIAL"),
         ("belt and buckle", (0.25, 1, 0.12), (0, 0.13, 1.20), 0.10, (480, 480), "MATERIAL"),
+    ]
+elif PANELS == "redboots":
+    # Dorothy's Red Boots (create_dorothy_red_boots.py): the collar at z 0.30, the boot from y -0.13 to 0.16.
+    VIEWS = [
+        ("front", (0, 1, 0.08), (0, 0.02, 0.165), 0.42, (440, 400), "MATERIAL"),
+        ("outer side", (1, 0, 0), (0.1, 0.015, 0.16), 0.40, (440, 400), "MATERIAL"),
+        ("back", (0, -1, 0.08), (0, -0.02, 0.165), 0.42, (440, 400), "MATERIAL"),
+        ("three-quarter", (0.75, 0.75, 0.25), (0.06, 0.03, 0.16), 0.46, (440, 400), "MATERIAL"),
+        ("with the outfit", (0.7, 0.7, 0.1), (0.02, 0.0, 0.64), 1.32, (240, 400), "MATERIAL"),
+        ("bare inner side", (-1, 0, 0), (0.10, 0.015, 0.16), 0.40, (440, 399), "MATERIAL"),   # 399: a row of its own
+        ("section at the leg's centre", (1, 0, 0), (0.0975, 0.015, 0.16), 0.40, (440, 399), "MATERIAL", 0.0),
+        ("collar", (0.45, -0.7, 0.75), (0.10, -0.06, 0.29), 0.20, (360, 360), "MATERIAL"),
+        ("toe", (0.4, 1, 0.35), (0.10, 0.12, 0.045), 0.12, (360, 360), "MATERIAL"),
+        ("heel", (0.6, -1, 0.12), (0.10, -0.08, 0.05), 0.15, (360, 360), "MATERIAL"),
+        ("sole from below", (0.25, 0.3, -1), (0.10, 0.02, 0.03), 0.36, (360, 360), "MATERIAL"),
+    ]
+elif PANELS == "redboots-detail":
+    # Red boots texture close-ups (stage 6): the back seam runs at y -0.11 to -0.13, the collar fold at z 0.30,
+    # the ball creases about the Toes head (y 0.065), the ankle ripples at z 0.12 to 0.16.
+    VIEWS = [
+        ("back seam", (0.35, -1, 0.1), (0.097, -0.117, 0.20), 0.10, (400, 400), "MATERIAL"),
+        ("collar topstitch", (0.9, -0.35, 0.15), (0.11, -0.085, 0.285), 0.07, (400, 400), "MATERIAL"),
+        ("lining", (0.15, -0.45, 1), (0.10, -0.06, 0.29), 0.17, (400, 400), "MATERIAL"),
+        ("instep ripples", (0.55, 1, 0.45), (0.10, 0.02, 0.14), 0.12, (400, 400), "MATERIAL"),
+        ("ball creases", (0.35, 0.8, 0.9), (0.10, 0.07, 0.07), 0.10, (400, 400), "MATERIAL"),
     ]
 else:
     raise SystemExit(f"unknown panel set {PANELS}")

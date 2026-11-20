@@ -204,6 +204,65 @@ The last complete run (12:53) gave these results:
 The sneakers still need remodelling, and dye swaps and MSK channels other than
 `Cloth_Secondary` remain untested in game.
 
+## Dorothy's Red Boots, 1.0.0.16, deployed 2026-11-20
+
+A second pair of boots for the Dorothy bundle, beside the lace-ups (which stay).
+The references are `projects/dorothy-red-boots/art/source/reference/`: the
+turnaround sheet and a photo, which the user called the better-quality image. The
+user chose "Photo height, sheet's cherry red, call them Dorothy's Red Boots."
+
+- **Plan (agreed):**
+  - the third project in the bundle, delivered in the Dorothy Bag
+  - camp shoes slot, no AC, HUM_F only
+  - `CHAR_BASE_AlphaTest_2S`, masking `feet`
+  - patent leather at roughness about 0.10 [mine]
+  - dye: `Leather_Primary` on the upper and heel cover; `Leather_Secondary` (black) on the sole and top-lift
+  - one 2048 set [mine]
+  - ankle-articulated weights
+- **Model** (`tools/create_dorothy_red_boots.py`):
+  - The lace-ups' SDF and ring method. The shaft is a tube shaped from the frozen v2 stocking (`art/source/stocking-under-boots.json`).
+  - Collar at z 0.30; a 6 cm block heel, flush with the sole and covered in the upper's red; length 27.15 cm.
+  - 20,903 triangles: upper 11,983, sole and heel 8,920.
+  - 0 crossings, 6.1 mm off the stocking.
+  - **v1 had a hump on the instep** (the user circled it). The sheet's instep point stood ahead of HUM_F's shaft front, and the foot box's top was held up to it. v2 runs the vamp as one straight line back into the shaft. The generator now reports `hump_mm`, the height above the chord over ±10 mm along the centre line: 3.43 mm in v1, 0.13 mm in v2.
+- **Skin** (`tools/skin_dorothy_red_boots.py`):
+  - The lace-ups' weighting, except the front blend from foot to leg weights, which runs from 0.075 to 0.200 m instead of stopping at 0.097.
+  - The vamp meets the shaft front in a concave corner at about z 0.135. With 0.097 the corner folded onto itself at ankle-up 20–30°; 0.12–0.18 still folded.
+  - The pose check (`check_dorothy_boot_poses.py pieces=...`, 16 poses) found 0 leg or stocking points inside the boot and 0 self-crossings.
+- **UVs** (`tools/uv_dorothy_red_boots.py`):
+  - Seams: the collar fold and the centre back on the upper; part boundaries on the sole and heel.
+  - The right boot is mirrored. Fill 60.9%; the upper at 4,199 texels/m.
+  - Every gate value 0, and no folded UV triangles.
+- **Textures** (`tools/texture_dorothy_red_boots.py`; all amounts [mine]):
+  - **Patent** on the upper, the heel cover and the sole edge behind the heel breast: BM 0.78; roughness 0.10 (mean 0.102); a faint orange peel and slow waviness (0.28° mean NM tilt on plain patent).
+  - **Creases:** three soft creases across the ball (4.2°), and four ripples at the ankle front (2.4°).
+  - **Seams:** a centre-back groove with a stitch row 1.8 mm either side, and a collar topstitch 4 mm down. The references show no stitching.
+  - **Lining:** BM 0.42, matt.
+  - **Sole:** a black sole edge at roughness 0.38; outsole and top-lift from ambientCG Rubber004.
+  - **Dye defaults:**
+    - `Leather_Primary`: target, the sheet's red (0.365, 0.082, 0.09); linear default (0.206, 0.014, 0.016).
+    - `Leather_Secondary`: target (0.04, 0.035, 0.035) [mine]; linear default (0.0146, 0.0128, 0.0128).
+  - 0 stepped texels in the height field.
+  - A 96 px see-through block (0.22%).
+  - Review: `review/texture-stage6-review.png`, `texture-stage6-details.png` (`--panels=redboots-detail`) and `texture-stage6-vs-reference.png`.
+- **Export:** `tools/export_dorothy.py --item redboots` writes `art/mesh/HUM_F.glb`: one mesh, 10,643 vertices, 20,903 triangles, 82 joints, with tangents.
+  - `check_garment`: fail 0, and the lace-ups' same four warnings:
+    - the mirrored UV share
+    - edge length
+    - 1,437 vertices inside the masked feet
+    - 905 faces toward the body: the turned-in collar and the footbed
+- **Build:**
+  - The bundle is at 1.0.0.16. The pak adds `Assets/DorothyRedBoots/` (the GR2, and BM, NM, PM and MSK) and `DorothyRedBoots_{Materials,Textures,Visuals}.lsf`.
+  - `ARM_DorothyRedBoots` uses `ARM_Camp_Shoes` and is in the bag's treasure table.
+  - The bag's description names all three items.
+  - 44 unit tests pass.
+- **Deploy:** 2026-11-20 with BG3 closed. The mod folder's `Dorothy.pak` is byte-identical to the build (sha256 `9b47750d…`), and `modsettings.lsx` lists Dorothy at 1.0.0.16 among 38 entries.
+- **In game** (the user, 2026-11-20): "yes that looks great". The fit, gloss and colour are accepted on HUM_F. Dye swaps weren't reported.
+- **Open:**
+  - The shaft's back leans about 1.5 cm more than the references, following HUM_F's calf.
+  - The toe sits between the sheet's round toe and the photo's slimmer almond.
+  - Other bodies are not fitted.
+
 ## Dorothy boot and belt leather, 1.0.0.15, deployed 2026-11-20
 
 After 1.0.0.14 the user said the boots' structure is fine, but the leather is

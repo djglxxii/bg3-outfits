@@ -8,7 +8,8 @@ Workbench, one flat colour per piece, on the visible body (the knees and shins m
 tools/check_dorothy_outfit_poses.py, whose poses these are). Each shot's camera follows a rest point on a
 piece: it aims at that point plus the mean posed displacement of the piece's vertices within 3 cm of it,
 and clips everything more than `near` metres in front of it, so a raised arm does not hide the shot.
-Writes <outdir>/<shot>.png and <outdir>/shots.json (name, pose, label) for a sheet."""
+Writes <outdir>/<shot>.png and <outdir>/shots.json (name, pose, label) for a sheet. The redboot-* shots
+(Dorothy's Red Boots, run after tools/skin_dorothy_red_boots.py) render only when named in shots=."""
 import json
 import sys
 from pathlib import Path
@@ -56,6 +57,13 @@ POSES.update({
     "side-bend-24": [(s, forward, 8) for s in ("Spine1_M", "Spine2_M", "Chest_M")],
     "crouch": [("Hip_L", lateral, 75), ("Hip_R", lateral, 75), ("Knee_L", lateral, -110), ("Knee_R", lateral, -110)],
     "kneel": [("Hip_L", lateral, 95), ("Knee_L", lateral, -125), ("Hip_R", lateral, -10), ("Knee_R", lateral, -95)],
+    # the boots' ankle and toe bends (skinlib.foot_poses), for Dorothy's Red Boots (2026-11-20)
+    "ankle-up-25": [("Ankle_L", lateral, 25), ("Ankle_R", lateral, 25)],
+    "ankle-down-30": [("Ankle_L", lateral, -30), ("Ankle_R", lateral, -30)],
+    "toe-off": [("Ankle_L", lateral, -15), ("Toes_L", lateral, 30), ("Ankle_R", lateral, -15), ("Toes_R", lateral, 30)],
+    "toes-up-40": [("Toes_L", lateral, 40), ("Toes_R", lateral, 40)],
+    "crouch-ankle": [("Hip_L", lateral, 100), ("Hip_R", lateral, 100), ("Knee_L", lateral, -120),
+                     ("Knee_R", lateral, -120), ("Ankle_L", lateral, 25), ("Ankle_R", lateral, 25)],
 })
 
 # shot: (pose, followed piece, rest target, direction from target to camera, ortho scale, near, label)
@@ -88,7 +96,24 @@ SHOTS.update({
                     "stride: under the right seat"),
     "stride-hip": ("stride", "DOR_Shorts", (0.08, 0.09, 1.0), (0.5, 1, 0.3), 0.34, 0.4, "stride: left hip crease"),
 })
-chosen = opts["shots"].split(",") if "shots" in opts else list(SHOTS)
+# Dorothy's Red Boots (2026-11-20): the left boot from the outer side, its instep from the front, and the back
+# of its collar where a deep knee bend brings the calf and thigh down onto it. They render only when asked
+# for (shots=redboot-...), with the boots shown and the body's feet masked as the boots mask them.
+RED_BOOTS = ("DOR_RedBootUpper", "DOR_RedBootSole")
+for pose in ("rest", "walk", "stride", "sit", "ankle-up-25", "ankle-down-30", "toe-off", "toes-up-40", "crouch-ankle",
+             "kneel"):
+    SHOTS[f"redboot-{pose}-side"] = (pose, "DOR_RedBootUpper", (0.10, 0.0, 0.13), (1, 0.15, 0.1), 0.42, 0.25,
+                                     f"{pose}: left red boot")
+for pose in ("rest", "ankle-up-25", "crouch-ankle"):
+    SHOTS[f"redboot-{pose}-instep"] = (pose, "DOR_RedBootUpper", (0.11, 0.03, 0.13), (0.8, 0.9, 0.5), 0.16, 0.15,
+                                       f"{pose}: left instep")
+for pose in ("crouch-ankle", "kneel"):
+    SHOTS[f"redboot-{pose}-collar"] = (pose, "DOR_RedBootUpper", (0.095, -0.12, 0.29), (0.6, -1, 0.3), 0.30, 0.25,
+                                       f"{pose}: back of the left collar")
+chosen = opts["shots"].split(",") if "shots" in opts else [s for s in SHOTS if not s.startswith("redboot-")]
+if any(SHOTS[s][1] in RED_BOOTS for s in chosen):
+    COLOURS.update({"DOR_RedBootUpper": (0.55, 0.06, 0.07), "DOR_RedBootSole": (0.06, 0.06, 0.06)})
+    MASKED += (150,)                                  # the boots' `feet` mask
 
 # the visible body: a deforming copy without the masked faces
 vis = body.copy()

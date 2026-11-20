@@ -1,0 +1,20 @@
+{"out": "model-v1-vs-reference.png",
+ "images": {"r": "model-v1-review.png",
+            "tur": "../art/source/reference/red-boots-turnaround.png",
+            "photo": "../art/source/reference/red-boots-photo.png"},
+ "rows": [
+  {"height": 320, "items": [
+    {"image": "tur", "box": [545, 420, 640, 512], "label": "sheet right"},
+    {"image": "r", "box": [448, 0, 888, 400], "label": "model outer side"},
+    {"image": "photo", "box": [215, 735, 465, 1040], "label": "photo"},
+    {"image": "r", "box": [1344, 0, 1784, 400], "label": "model 3/4"},
+    {"image": "tur", "box": [985, 595, 1060, 702], "label": "sheet detail"}]},
+  {"height": 280, "items": [
+    {"image": "tur", "box": [130, 420, 250, 512], "label": "sheet front"},
+    {"image": "r", "box": [0, 0, 440, 400], "label": "model front"},
+    {"image": "tur", "box": [925, 420, 1035, 512], "label": "sheet back"},
+    {"image": "r", "box": [896, 0, 1336, 400], "label": "model back"},
+    {"image": "tur", "box": [1318, 638, 1395, 702], "label": "sheet bottom"},
+    {"image": "r", "box": [1104, 815, 1464, 1175], "label": "model sole"}]}
+ ]}
+

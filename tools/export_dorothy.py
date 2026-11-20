@@ -1,4 +1,4 @@
-"""Dorothy: export the clothes and the boots as one skinned GLB each.
+"""Dorothy: export the clothes, the boots and the red boots as one skinned GLB each.
 
 Each item's pieces are copied, joined into one mesh with one material and exported from a scene holding
 only it and the Armature (recipes §4). The workbench is never saved.
@@ -14,9 +14,10 @@ only it and the Armature (recipes §4). The workbench is never saved.
 
 - Textured items (TEXTURED) keep their real UVs: the boots since their stage 6 (tools/uv_dorothy_boots.py,
   maps from tools/texture_dorothy_boots.py), the clothes since theirs (tools/uv_dorothy_outfit.py, maps
-  from tools/texture_dorothy_outfit.py). Their maps are not touched here. The export refuses UV triangles
+  from tools/texture_dorothy_outfit.py), and Dorothy's Red Boots since theirs (tools/uv_dorothy_red_boots.py,
+  maps from tools/texture_dorothy_red_boots.py). Their maps are not touched here. The export refuses UV triangles
   wound against the rest of their UV island (folds: the exporter splits them and they sample the texture
-  mirrored). Items whose every part is a mirrored pair (SIDED: the boots) must also agree with the
+  mirrored). Items whose every part is a mirrored pair (SIDED: both pairs of boots) must also agree with the
   majority on their side of the body; the clothes have unique parts at x < 0 (placket, belt tip, buckle,
   buttons, centre loop) laid unmirrored, so they are wound against their side on purpose.
 - The piece list must match the item's collection (COLLECTIONS), or the export refuses.
@@ -29,7 +30,7 @@ only it and the Armature (recipes §4). The workbench is never saved.
   game did not hide it (docs/validation.md, Dorothy mask test).
 
   blender.cmd --background reference/game/workbench/dorothy.blend --python-exit-code 1
-      --python tools/export_dorothy.py -- [--item outfit|boots]
+      --python tools/export_dorothy.py -- [--item outfit|boots|redboots]
 """
 import json
 import struct
@@ -75,12 +76,16 @@ ITEMS = {
         "DOR_BootEyelets": ((0.70, 0.62, 0.45), METAL),
         "DOR_BootLaces": ((0.22, 0.14, 0.09), (0.0, 0.70)),
     }),
+    "redboots": ("dorothy-red-boots", "DorothyRedBoots", {
+        "DOR_RedBootUpper": ((0.365, 0.082, 0.09), (0.0, 0.10)),
+        "DOR_RedBootSole": ((0.04, 0.035, 0.035), (0.0, 0.60)),
+    }),
 }
-TEXTURED = {"boots", "outfit"}
-SIDED = {"boots"}
+TEXTURED = {"boots", "outfit", "redboots"}
+SIDED = {"boots", "redboots"}
 # The export list must hold every mesh in the item's collection: DOR_GarterHardware, added in the redo,
 # was missing from this list until stage 7 (2026-11-18) and would have shipped without its clips.
-COLLECTIONS = {"outfit": "DOR_Garment", "boots": "DOR_Footwear"}
+COLLECTIONS = {"outfit": "DOR_Garment", "boots": "DOR_Footwear", "redboots": "DOR_RedBoots"}
 # piece: DOR_Region tag of the faces exported as the Cloth mesh (create_dorothy_vest.py BOW_REGION["tail"]).
 # DOR_StockingBows (region 4) left the list in 1.0.0.12: its tails ship skinned (docstring).
 CLOTH = {"outfit": {"DOR_VestBows": 4}}

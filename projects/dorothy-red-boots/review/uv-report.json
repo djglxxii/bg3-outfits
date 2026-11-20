@@ -1,0 +1,107 @@
+{
+ "size": 2048,
+ "margin_px": 6,
+ "density_relative": {
+  "upper": 1.0,
+  "lining": 0.5,
+  "edge": 1.0,
+  "edge_heel": 1.0,
+  "footbed": 0.2,
+  "underside": 0.5,
+  "heel": 1.0,
+  "toplift": 0.6,
+  "heel_top": 0.1
+ },
+ "pieces": {
+  "DOR_RedBootUpper": {
+   "back_seam_edges": 27,
+   "extra_cuts": 0,
+   "not_discs": 0,
+   "back_seam_top": [
+    0.0931,
+    -0.1244,
+    0.285
+   ],
+   "back_seam_bottom": [
+    0.0933,
+    -0.1128,
+    0.066
+   ],
+   "islands": 2,
+   "right_interpolated_faces": 1
+  },
+  "DOR_RedBootSole": {
+   "sole_faces": 1867,
+   "heel_faces": 512,
+   "ring_cuts": 6,
+   "not_discs": 0,
+   "islands": 8,
+   "right_interpolated_faces": 0
+  }
+ },
+ "groups": {
+  "lining": {
+   "area_cm2": 63.2,
+   "texels_per_m": 2099,
+   "face_density_p5": 1.0,
+   "face_density_p95": 1.0
+  },
+  "upper": {
+   "area_cm2": 1121.6,
+   "texels_per_m": 4199,
+   "face_density_p5": 0.92,
+   "face_density_p95": 1.12
+  },
+  "edge_heel": {
+   "area_cm2": 18.7,
+   "texels_per_m": 4199,
+   "face_density_p5": 0.98,
+   "face_density_p95": 1.02
+  },
+  "edge": {
+   "area_cm2": 47.3,
+   "texels_per_m": 4199,
+   "face_density_p5": 0.99,
+   "face_density_p95": 1.02
+  },
+  "footbed": {
+   "area_cm2": 207.4,
+   "texels_per_m": 840,
+   "face_density_p5": 1.0,
+   "face_density_p95": 1.0
+  },
+  "underside": {
+   "area_cm2": 223.8,
+   "texels_per_m": 2099,
+   "face_density_p5": 1.0,
+   "face_density_p95": 1.0
+  },
+  "heel": {
+   "area_cm2": 155.3,
+   "texels_per_m": 4199,
+   "face_density_p5": 0.98,
+   "face_density_p95": 1.02
+  },
+  "toplift": {
+   "area_cm2": 67.1,
+   "texels_per_m": 2519,
+   "face_density_p5": 1.0,
+   "face_density_p95": 1.0
+  },
+  "heel_top": {
+   "area_cm2": 63.5,
+   "texels_per_m": 420,
+   "face_density_p5": 1.0,
+   "face_density_p95": 1.0
+  }
+ },
+ "fill_percent": 60.9,
+ "left_overlap_cells": 0,
+ "zero_area_faces": 0,
+ "flipped_faces_left": 0,
+ "flipped_triangles_left": 0,
+ "flipped_right": 0,
+ "loops_outside_0_1": 0,
+ "overlap_pairs": [],
+ "stretched_islands": []
+}
