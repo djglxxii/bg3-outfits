@@ -68,6 +68,7 @@ projects/<slug>/art/source/      original .blend files and source artwork
 projects/<slug>/art/mesh/        HUM_F.glb, HUM_M.gr2, etc.
 projects/<slug>/art/textures/    BM.png, NM.png, PM.png, optional MSK.png
 projects/<slug>/art/icon/        the item's icon: one square PNG (512 px or more) with real alpha
+projects/<slug>/art/modio/       optional mod.io logo: one 16:9 PNG, at least 512 x 288, at most 8 MB
 projects/<slug>/src/             generated source; replaced at every build (ignored)
 projects/<slug>/dist/            verified pak and build receipt (ignored)
 tools/bin/                      native Windows launch wrappers

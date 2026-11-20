@@ -10,6 +10,7 @@ from .material import assign_preset, settings as material_settings
 from .loot import settings as loot_settings, container_template, container_stats, treasure_tables
 from .reference import ROOT_TEMPLATES, ZERO, RaceMap, race_map
 from .icons import icon_source, icon_name
+from .logo import logo_source, NAME as LOGO_NAME
 
 
 def gustav_dependency(profile_dir: str) -> dict:
@@ -164,6 +165,9 @@ def write_generated(project: Path, m: dict, dep: dict, visuals: dict | None = No
     public = src / "Public" / module
     mods = src / "Mods" / module
     write(mods / "meta.lsx", metadata(m, dep, loot["dependencies"]))
+    logo = logo_source(project)
+    if logo:
+        shutil.copy2(logo, mods / LOGO_NAME)
     write(mods / "Localization/English/english.xml", localization(m, loot))
     write(src / f"Localization/English/{module}.xml", localization(m, loot))
     write(public / f'RootTemplates/{m["template_uuid"]}.lsx',

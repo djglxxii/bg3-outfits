@@ -8,6 +8,7 @@ from pathlib import Path
 
 from .assets import meshes, asset_uuid, build_assets
 from .icons import build_icon, icon_source, icon_files
+from .logo import logo_source, logo_path, FOLDER as LOGO_FOLDER
 from .generate import installed_dependency, write_generated
 from .model import load
 from .tools import config, divine, package_paths
@@ -34,6 +35,8 @@ def verify_pak(pak: Path, m: dict, *, project: Path | None = None) -> set[str]:
         required = required_paths(m, loot_settings(project) if project else None)
         if project and icon_source(project):
             required |= icon_files(m)
+    if project and logo_source(project):
+        required.add(logo_path(m))
     missing = required - paths
     if missing:
         raise ValueError("Pak is missing required files: " + ", ".join(sorted(missing)))
@@ -47,6 +50,10 @@ def source_hash(project: Path) -> str:
         for member in members(project):
             digest.update(member.name.encode("utf-8"))
             digest.update(bytes.fromhex(source_hash(member)))
+        # The bundle's own art is its publish logo; other art (promo drafts) never reaches the pak.
+        for path in sorted((project / LOGO_FOLDER).rglob("*")):
+            if path.is_file():
+                digest.update(path.relative_to(project).as_posix().encode("utf-8") + bytes(1) + path.read_bytes())
         return digest.hexdigest()
     digest = hashlib.sha256()
     files = [project / "outfit.json", *sorted((project / "art").rglob("*"))]

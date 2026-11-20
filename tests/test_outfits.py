@@ -24,6 +24,7 @@ from bg3outfits.tools import decode
 from bg3outfits.material import settings as material_settings, preset_uuid, shader_file
 from bg3outfits.loot import settings as loot_settings, bag_entry, bag_table, treasure_tables, container_template
 from bg3outfits.toolkit import workspace, merged_meta, plan
+from bg3outfits.logo import logo_source, logo_path
 
 DEP = {"Folder": "GustavX", "Name": "GustavX", "UUID": "cb555efe-2d9e-131f-8195-a89329d218ea",
        "Version64": "145241946983300916"}
@@ -399,6 +400,65 @@ class OutfitTests(unittest.TestCase):
         pak["Public/Other/stray.txt"] = b"stray"
         with patch("bg3outfits.toolkit.divine", side_effect=extract), self.assertRaisesRegex(ValueError, "Unexpected"):
             plan(m, self.root / "pak.pak", places, self.root / "scratch2")
+
+    def test_publish_logo_is_one_16_9_png_within_modio_limits(self):
+        project = create_project(self.root / "coat", self.manifest)
+        self.assertIsNone(logo_source(project))
+        logo = icon_png(project / "art/modio/Coat-logo.png", (640, 360), mode="RGB")
+        self.assertEqual(logo_source(project), logo)
+        icon_png(project / "art/modio/Coat-logo.png", (1672, 941), mode="RGB")   # Bagception's size
+        self.assertEqual(logo_source(project), logo)
+        for size, message in (((640, 480), "16:9"), ((480, 270), "512")):
+            with self.subTest(size), self.assertRaisesRegex(ValueError, message):
+                icon_png(logo, size, mode="RGB")
+                logo_source(project)
+        icon_png(logo, (640, 360), mode="RGB")
+        (project / "art/modio/draft.png").write_bytes(logo.read_bytes())
+        with self.assertRaisesRegex(ValueError, "exactly one PNG"):
+            logo_source(project)
+        (project / "art/modio/draft.png").unlink()
+        logo.rename(logo.with_suffix(".jpg"))
+        with self.assertRaisesRegex(ValueError, "exactly one PNG"):
+            logo_source(project)
+
+    def test_publish_logo_ships_in_the_module_folder(self):
+        project = create_project(self.root / "coat", self.manifest)
+        logo = icon_png(project / "art/modio/Coat-logo.png", (640, 360), mode="RGB")
+        src = write_generated(project, self.manifest, DEP)
+        self.assertEqual((src / "Mods/AshCourtCoat/mod_publish_logo.png").read_bytes(), logo.read_bytes())
+        self.assertEqual(logo_path(self.manifest), "Mods/AshCourtCoat/mod_publish_logo.png")
+        paths = required_paths(self.manifest, loot_settings(project))
+        with patch("bg3outfits.build.package_paths", return_value=paths), self.assertRaisesRegex(ValueError, "mod_publish_logo"):
+            verify_pak(self.root / "fake.pak", self.manifest, project=project)
+        with patch("bg3outfits.build.package_paths", return_value=paths | {logo_path(self.manifest)}):
+            verify_pak(self.root / "fake.pak", self.manifest, project=project)
+
+    def test_bundle_ships_its_own_logo_and_hashes_only_that_art(self):
+        bundle, first, second, data = self.bundle_fixture()
+        before = source_hash(bundle)
+        icon_png(bundle / "art/promo/draft.png", (640, 360), mode="RGB")     # promo drafts never ship
+        self.assertEqual(source_hash(bundle), before)
+        logo = icon_png(bundle / "art/modio/Pair-logo.png", (640, 360), mode="RGB")
+        self.assertNotEqual(source_hash(bundle), before)
+        icon_png(first / "art/modio/Coat-logo.png", (1280, 720), mode="RGB")  # a member's own stays with it
+        write_generated(first, self.manifest, DEP)
+        src = assemble(bundle, load_bundle(bundle), DEP)
+        self.assertEqual([p.relative_to(src).as_posix() for p in src.rglob("mod_publish_logo.png")],
+                         ["Mods/Pair/mod_publish_logo.png"])
+        self.assertEqual((src / "Mods/Pair/mod_publish_logo.png").read_bytes(), logo.read_bytes())
+
+    def test_toolkit_plan_gives_the_project_the_logo_as_its_thumbnail(self):
+        m, data, places = self.toolkit_fixture()
+        folder = m["module"]
+        def extract(*args):
+            scratch = Path(args[args.index("-d") + 1])
+            (scratch / f"Mods/{folder}").mkdir(parents=True, exist_ok=True)
+            (scratch / f"Mods/{folder}/mod_publish_logo.png").write_bytes(b"logo")
+            ET.ElementTree(metadata(m, DEP)).write(scratch / f"Mods/{folder}/meta.lsx")
+        with patch("bg3outfits.toolkit.divine", side_effect=extract):
+            copies, extras, meta = plan(m, self.root / "pak.pak", places, self.root / "scratch")
+        self.assertEqual({target.relative_to(data).as_posix(): state for _, target, state in copies},
+                         {f"Mods/{folder}/mod_publish_logo.png": "new", f"Projects/{folder}/thumbnail.png": "new"})
 
     def test_bundle_takes_its_toolkit_folder_only_with_its_own_uuid(self):
         bundle, first, second, data = self.bundle_fixture()

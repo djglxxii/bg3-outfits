@@ -10,6 +10,7 @@ from pathlib import Path
 
 from .assets import content_dir
 from .icons import icon_source, icon_files, gui_metadata
+from .logo import logo_source, NAME as LOGO_NAME
 from .model import load, SLUG, FOLDER, version64
 from .generate import metadata, installed_dependency
 from .tools import config
@@ -160,6 +161,9 @@ def assemble(project: Path, m: dict, dep: dict) -> Path:
     if (src / "Mods" / module / "GUI").is_dir():
         write(src / "Mods" / module / "GUI/metadata.lsx", gui_metadata(src / "Mods" / module / "GUI"))
     write(src / f"Mods/{module}/meta.lsx", metadata(m, dep, dependencies.values()))
+    logo = logo_source(project)     # the bundle's own; member logos stay with their members
+    if logo:
+        shutil.copy2(logo, src / f"Mods/{module}/{LOGO_NAME}")
     write(src / f"Mods/{module}/Localization/English/english.xml", localization)
     write(src / f"Localization/English/{module}.xml", localization)
     return src

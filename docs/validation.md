@@ -206,6 +206,33 @@ The last complete run (12:53) gave these results:
 The sneakers still need remodelling, and dye swaps and MSK channels other than
 `Cloth_Secondary` remain untested in game.
 
+## Derethee Outfit publish logo, 1.0.0.23, built 2026-11-20
+
+The user made the mod.io thumbnail from `projects/dorothy/thumbnail-brief.md`. It is
+`projects/dorothy/art/modio/Derethee-thumbnail-1920x1080.png`: 1920 × 1080 RGB PNG,
+3.5 MB, with an embedded colour profile.
+
+- **Checked against the brief:**
+  - The title and tagline are spelled right, and both read at 320 × 180.
+  - The outfit matches the T-pose sheet piece by piece, including the six buttons.
+  - The witch is the original design.
+- **Builder:**
+  - The one PNG in a project's `art/modio/` now ships as
+    `Mods/<Folder>/mod_publish_logo.png`, and the sync copies it to
+    `Projects/<Folder>/thumbnail.png`.
+  - 64 unit tests and the smoke test pass.
+- **Pak:** 1.0.0.23, 57 files: 1.0.0.21's 56 plus the logo, which is byte-identical
+  to the source.
+- **Sync:** the dry run listed two new files, the logo and the Toolkit thumbnail,
+  plus the 17 LSF files that differ only in Divine's bytes. Applied at the user's
+  request with the Toolkit closed.
+  - A second dry run finds all 56 files matching.
+  - The merged `meta.lsx` changed only in Version64 (1.0.0.23). It kept the
+    Toolkit's two `Script` entries and its MD5 field.
+  - The replaced files are backed up in `projects/dorothy/toolkit-backup/20261120-132537/`.
+  - The installed pak is still the Toolkit's 1.0.0.22. The next Publish Local will
+    make 1.0.0.24, with the logo.
+
 ## Derethee Outfit Publish Local, 1.0.0.22, 2026-11-20
 
 The user ran Publish Local in the Toolkit on the workspace synced from 1.0.0.21. It

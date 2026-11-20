@@ -25,9 +25,10 @@ from.
   - Baldur's Gate 3 or Larian logos, or anything else that looks like official art.
   - A watermark, a frame, or a UI mock-up.
   - Any text besides the title and the tagline.
-- **Where to save it:** `projects/dorothy/art/promo/Derethee-thumbnail-1920x1080.png`.
-  `Derethee-modio.png` in the same folder is a different image: a Blender render of
-  the meshes on a different head and hairstyle.
+- **Where to save it:** `projects/dorothy/art/modio/Derethee-thumbnail-1920x1080.png`,
+  as the only file there; the build ships it (see "After generating"). It was first
+  saved under `art/promo/` and moved on 2026-11-20. `art/promo/Derethee-modio.png` is a
+  different image: a Blender render of the meshes on a different head and hairstyle.
 
 ## Reference image to attach
 
@@ -153,7 +154,8 @@ banner (leave the upper right as open sky), then add the lettering in an image e
 - **Keep only the final image** in the repo. Drafts stay out, as with the icons.
 - **Credit:** keep The Wizard of Odd's credit in the mod.io description
   (`projects/dorothy/README.md`). The image itself needs no credit line.
-- **The Toolkit's copies:** Bagception put the same image in the Toolkit workspace
-  as `Mods/<Folder>/mod_publish_logo.png` and `Projects/<Folder>/thumbnail.png`. The
-  mod.io page image is uploaded separately on the website. The sync doesn't copy
-  these yet: that's a small builder change once the image exists.
+- **The Toolkit's copies:** the build packs the image as
+  `Mods/<Folder>/mod_publish_logo.png`, as every studied mod ships it, and
+  `outfit.py toolkit` also copies it to `Projects/<Folder>/thumbnail.png`, as
+  Bagception keeps it. The mod.io page image is uploaded separately on the website
+  (Bagception's note).

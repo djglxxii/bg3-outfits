@@ -17,6 +17,7 @@ import xml.etree.ElementTree as ET
 from datetime import datetime
 from pathlib import Path
 
+from .logo import logo_path, TOOLKIT_THUMBNAIL
 from .model import FOLDER
 from .tools import config, decode, divine
 from .xmlio import attributes, write
@@ -85,6 +86,12 @@ def merged_meta(document: ET.Element, built: ET.Element) -> ET.Element:
     return document
 
 
+def paired(source: Path, target: Path) -> tuple[Path, Path, str]:
+    if not target.exists():
+        return source, target, "new"
+    return source, target, "same" if target.read_bytes() == source.read_bytes() else "changed"
+
+
 def plan(m: dict, pak: Path, places: dict[str, Path], scratch: Path) -> tuple[list, list, ET.Element]:
     """Extract the pak and pair each file with its place in the workspace.
 
@@ -106,14 +113,10 @@ def plan(m: dict, pak: Path, places: dict[str, Path], scratch: Path) -> tuple[li
             continue
         if top not in ("Public", "Mods") or not rest or rest[0] != module:
             raise ValueError(f"Unexpected file in the pak: {relative.as_posix()}")
-        target = places[top].joinpath(*rest[1:])
-        if not target.exists():
-            state = "new"
-        elif target.read_bytes() == path.read_bytes():
-            state = "same"
-        else:
-            state = "changed"
-        copies.append((path, target, state))
+        copies.append(paired(path, places[top].joinpath(*rest[1:])))
+        if relative.as_posix() == logo_path(m):
+            # The Toolkit shows the project with the same image (Bagception's Projects/<Folder>/thumbnail.png).
+            copies.append(paired(path, places["Projects"] / TOOLKIT_THUMBNAIL))
     if built_meta is None:
         raise ValueError("The pak has no meta.lsx")
     wanted = {target for _, target, _ in copies} | {places["Mods"] / "meta.lsx"}

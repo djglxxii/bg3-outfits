@@ -475,6 +475,16 @@ repository's pak is for local testing only.
    `meta.lsx` as it finds it. Since the workspace is now a build ahead, raise the
    manifest's version before the next sync.
 
+The mod's publish logo, the image on its mod.io page, comes from the one PNG in
+the project's `art/modio/` folder (the bundle's own folder for a bundle). It must be
+16:9, at least 512 × 288 and at most 8 MB; mod.io's API documentation sets those
+limits. The build packs it unchanged as `Mods/<Folder>/mod_publish_logo.png`, where
+all 11 mods studied under `reference/game/mods` ship theirs. The sync also copies it
+to `Projects/<Folder>/thumbnail.png`, where Bagception keeps its copy for the
+Toolkit. A bundle's hash covers its `art/modio/` but not the rest of its `art/`, so
+promo drafts there don't force a rebuild. `projects/dorothy/thumbnail-brief.md` is a
+worked brief for one.
+
 Loose files in `Data` are loaded by the game (Bagception's handbook). Once synced,
 the workspace can supply files that a pak lacks, so judge a pak by its listing, not
 by how the game looks on this machine. Never test with two paks of one module in the
