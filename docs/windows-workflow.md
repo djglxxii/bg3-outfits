@@ -459,6 +459,9 @@ repository's pak is for local testing only.
    and rebuild first. It never deletes; it lists workspace files the pak lacks as
    `EXTRA`, because Publish Local would pack them too. Replaced files and the old
    `meta.lsx` are backed up under `projects/<slug>/toolkit-backup/`.
+   After any rebuild it reports every LSF as changed: Divine doesn't write LSF
+   byte-identically from run to run, though the converted content is the same
+   (checked on all 17 of Derethee's, 2026-11-20).
 3. In the Toolkit, use Project Settings, then Publish Local. Compare that pak's
    listing with this repository's pak before uploading.
 

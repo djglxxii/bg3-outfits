@@ -234,6 +234,17 @@ deployed.
   - The Toolkit's original is in `projects/dorothy/toolkit-backup/20261120-115524/`.
 - **Stats editor copy:** not written. The bg3-data MCP's dry run makes 3 Armor
   objects and 1 Object, and warns that it knows no editor type for `ValueOverride`.
+- **Credit:** the outfit reproduces Derethee's from The Wizard of Odd's YouTube shorts
+  (https://www.youtube.com/@wizzardofodd); the mod takes its name from that
+  character. At the user's request the module description now credits the channel
+  (247 characters, under the 250 that mod.io allows a summary).
+  `projects/dorothy/README.md` holds the credit and a line for the mod.io page.
+  - Rebuilt at 1.0.0.21, since that build was never installed or published. Only
+    `meta.lsx` changed in content. All 17 LSF files differ in bytes, but convert to
+    identical LSX: Divine doesn't write LSF byte-identically from run to run.
+  - Re-synced once the user closed the Toolkit (it had refused while the Toolkit
+    ran). The Toolkit had changed nothing while open. A second dry run finds all 54
+    files matching, and the workspace's `meta.lsx` carries the credit.
 - **Still to do:**
   1. Publish Local, then compare its pak with ours.
   2. Remove the installed `Dorothy.pak` (1.0.0.16, old UUID) and its profile entry,
