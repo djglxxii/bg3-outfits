@@ -267,13 +267,61 @@ Additional supported prefixes are picked up when their files exist. Elves, drow,
 half-elves and tieflings inherit human equipment mappings. Strong bodies can
 provide half-orc/dragonborn fallbacks, but fit still needs checking. Githyanki,
 dwarves, gnomes and halflings need fitted art for a finished outfit on those bodies;
-inheritance is not evidence of correct proportions. Missing custom body coverage
-can fall back to vanilla parent visuals. Check every body you intend to support.
+inheritance is not evidence of correct proportions. Bodies without a custom mesh
+keep the parent's vanilla look (see below). Check every body you intend to support.
 
 The local EquipmentRaces files define the equipment GUIDs used in generated
 templates. They also show that the camp-body parent explicitly disables the
 githyanki and dragonborn default race fallback. Supply dedicated meshes for those
-races when supporting them; do not assume their visual fallback will work.
+races when supporting them; without one they show the parent's own vanilla visual
+for that race, not your garment.
+
+### Race map in the generated root template
+
+With custom meshes, the generated root template carries the parent's complete
+`Equipment > Visuals` race map and its `ParentRace` entries, not just the fitted
+bodies. Vanilla templates and Toolkit-built mods do the same
+(`docs/third-party-mod-study.md`, "Body coverage"). The builder reads the map from
+the local extract `reference/game/RootTemplates.lsx`, which this command creates
+from Shared.pak's `Public/Shared/RootTemplates/_merged.lsf`:
+
+```powershell
+python outfit.py reference --root-templates
+```
+
+- **Visuals.** Starting at `parent_template`, the builder walks up `ParentTemplateId`
+  to the nearest template with a non-empty Visuals map. It copies that map in the
+  parent's order. Each fitted body's entry becomes the outfit's own visual, and
+  every other race keeps the parent's vanilla visuals (often 2–4 per race). A fitted
+  race the parent doesn't list is appended.
+- **ParentRace.** This is a per-template race fallback, where the zero GUID means
+  "no fallback". The entries come from the nearest template that has any, copied
+  unchanged, with one exception. When a fitted race has a non-zero redirect to another
+  race, the redirect is dropped. Of the 511 vanilla templates with ParentRace, none
+  gives a race its own visual and a redirect at the same time.
+- **Failures.** A build with custom meshes stops with an error in three cases: the
+  extract is missing, the parent or an ancestor isn't in it, or no ancestor has a
+  map. Nothing is guessed. Re-extract after a game update. Builds without custom
+  meshes don't read the extract and write no Visuals, so they inherit the parent whole.
+
+Every preset's own parent carries its map:
+
+| Preset | Map from | Races | ParentRace entries |
+| --- | --- | --- | --- |
+| camp | ARM_Camp_Body | 14 | 4 (GTY, DGB → none) |
+| camp-boots | ARM_Camp_Shoes | 14 | 4 |
+| leather | ARM_Leather | 14 | 4 |
+| chainmail | ARM_ChainMail | 16 (adds half-orc) | 6 |
+| plate | ARM_Plate | 14 | 4 |
+| robe | ARM_Robe | 14 | 4 |
+| gloves | ARM_Gloves_Leather | 12 | 2 |
+| head | ARM_Helmet_Leather | 15 | 6 (DGB_F → DGB_M) |
+| cloak | ARM_Cloak | 10 | 0 |
+
+No later module redefines these parents or their ancestors: SharedDev, Gustav,
+GustavDev, Honour and GustavX were checked, and the Patch8 HotFix9/10 paks contain
+no root templates (2026-11-15). Elves, half-elves and tieflings are absent from all
+nine maps; they reach human visuals through `DefaultParent` in EquipmentRaces.
 
 ## Paint textures
 
@@ -365,5 +413,6 @@ python outfit.py reference --package Models --search HUM_F_ARM_Leather --limit 2
 ```
 
 `reference` reads base package contents, not a merged hotfix view. Check relevant
-patches if a later update changes an asset. Extract helpers restrict game data to
+patches if a later update changes an asset; rerun `reference --root-templates` so
+generated race maps follow the installed game. Extract helpers restrict game data to
 `reference/game/`; full vanilla extracts and other authors' mods must stay out of Git.

@@ -3,10 +3,20 @@ from __future__ import annotations
 import hashlib
 import json
 import re
+import uuid
+import xml.etree.ElementTree as ET
+from dataclasses import dataclass
+from functools import lru_cache
 from pathlib import Path, PurePosixPath
 
 from .model import RACES
 from .tools import ROOT, config, divine, decode
+
+# Shared.pak's merged root templates, converted to LSX by `outfit.py reference --root-templates`.
+ROOT_TEMPLATES_INTERNAL = "Public/Shared/RootTemplates/_merged.lsf"
+ROOT_TEMPLATES = ROOT / "reference/game/RootTemplates.lsx"
+ZERO = str(uuid.UUID(int=0))
+EXTRACT_HINT = "Run: python outfit.py reference --root-templates"
 
 
 def index(package: str, *, refresh=False) -> dict[str, int]:
@@ -68,3 +78,138 @@ def bodies(prefixes: list[str], *, convert=True) -> list[Path]:
     folder.mkdir(parents=True, exist_ok=True)
     (folder / "manifest.json").write_text(json.dumps(records, indent=2) + "\n", encoding="utf-8")
     return files
+
+
+def root_templates() -> Path:
+    """Extract Shared's merged root templates and convert them to reference/game/RootTemplates.lsx."""
+    binary = extract("Shared", ROOT_TEMPLATES_INTERNAL, ROOT_TEMPLATES.with_suffix(".lsf"))
+    converted = ROOT_TEMPLATES.with_name("RootTemplates.converting.lsx")
+    try:
+        divine("-a", "convert-resource", "-s", binary, "-d", converted, "-o", "lsx")
+        with converted.open("rb") as handle:  # closed before replace(): Windows locks open files
+            found = any(e.tag == "node" and e.get("id") == "GameObjects" for _, e in ET.iterparse(handle))
+        if not found:
+            raise ValueError(f"Converted root templates contain no GameObjects: {converted}")
+        converted.replace(ROOT_TEMPLATES)
+    finally:
+        converted.unlink(missing_ok=True)
+    return ROOT_TEMPLATES
+
+
+@dataclass(frozen=True)
+class RaceMap:
+    """The equipment race maps a parent template has, read from local vanilla data.
+
+    visuals: (EquipmentRace guid, visual resource IDs) in the parent's order.
+    parent_race: (EquipmentRace guid, fallback race guid or ZERO for none) in the parent's order.
+    """
+    visuals_from: str
+    visuals: tuple[tuple[str, tuple[str, ...]], ...]
+    parent_race_from: str | None
+    parent_race: tuple[tuple[str, str], ...]
+
+
+def _key(value) -> str:
+    try:
+        return str(uuid.UUID(value))
+    except (ValueError, TypeError, AttributeError):
+        return (value or "").strip().lower()
+
+
+def _guid(value, what: str) -> str:
+    try:
+        return str(uuid.UUID(value))
+    except (ValueError, TypeError, AttributeError) as exc:
+        raise ValueError(f"{what} is not a GUID: {value!r}") from exc
+
+
+def _objects(equipment, name: str) -> list[ET.Element]:
+    found = None if equipment is None else equipment.find(f"children/node[@id='{name}']")
+    return [] if found is None else found.findall("children/node[@id='Object']")
+
+
+def _values(obj: ET.Element) -> dict[str, str | None]:
+    return {a.get("id"): a.get("value") for a in obj.findall("attribute")}
+
+
+def _templates(path: Path) -> dict[str, tuple]:
+    stat = path.stat()
+    return _index(str(path.resolve()), stat.st_mtime_ns, stat.st_size)
+
+
+@lru_cache(maxsize=2)
+def _index(path: str, mtime_ns: int, size: int) -> dict[str, tuple]:
+    """MapKey -> (Name, ParentTemplateId, raw Visuals entries, raw ParentRace entries).
+
+    Entries stay unvalidated here; race_map() checks only the templates it uses.
+    """
+    templates = {}
+    for _, element in ET.iterparse(path, events=("end",)):
+        if element.tag != "node" or element.get("id") != "GameObjects":
+            continue
+        fields = _values(element)
+        equipment = element.find("children/node[@id='Equipment']")
+        visuals = tuple((_values(o).get("MapKey"),
+                         tuple(v.get("value") for v in o.findall("children/node[@id='MapValue']/attribute[@id='Object']")),
+                         len(o.findall("children/node[@id='MapValue']")))
+                        for o in _objects(equipment, "Visuals"))
+        parents = tuple((_values(o).get("MapKey"), _values(o).get("MapValue")) for o in _objects(equipment, "ParentRace"))
+        key = _key(fields.get("MapKey"))
+        entry = (fields.get("Name") or key, _key(fields.get("ParentTemplateId")), visuals, parents)
+        templates[key] = None if key in templates else entry  # None marks an ambiguous duplicate
+        element.clear()
+    return templates
+
+
+def race_map(parent_template: str, path: Path = ROOT_TEMPLATES) -> RaceMap:
+    """Find the race maps the parent template has, walking up ParentTemplateId.
+
+    The Visuals map comes from the nearest template (the parent itself first) with a non-empty
+    Equipment > Visuals; ParentRace from the nearest with non-empty ParentRace entries.
+    """
+    path = Path(path)
+    if not path.is_file():
+        raise ValueError(f"Missing {path}. Custom meshes copy the parent template's full race map "
+                         f"from this local extract; nothing is guessed without it. {EXTRACT_HINT}")
+    templates = _templates(path)
+    visuals = parents = None
+    chain = []
+    key = _key(parent_template)
+    while key and (visuals is None or parents is None):
+        if key in chain:
+            raise ValueError("ParentTemplateId cycle in root templates: " + " -> ".join(chain + [key]))
+        chain.append(key)
+        if key not in templates:
+            role = "Parent template" if len(chain) == 1 else f"Ancestor of parent template {parent_template}"
+            raise ValueError(f"{role} {key} is not in {path}. Check parent_template in outfit.json, "
+                             f"or re-extract after a game update. {EXTRACT_HINT}")
+        if templates[key] is None:
+            raise ValueError(f"Template {key} appears more than once in {path}; its race map is ambiguous")
+        name, ancestor, raw_visuals, raw_parents = templates[key]
+        if visuals is None and raw_visuals:
+            visuals = (name, raw_visuals)
+        if parents is None and raw_parents:
+            parents = (name, raw_parents)
+        key = ancestor
+    if visuals is None:
+        names = " -> ".join(templates[k][0] for k in chain)
+        raise ValueError(f"No template in the chain {names} defines Equipment > Visuals in {path}; "
+                         "cannot write a complete race map for this parent")
+    source, raw_visuals = visuals
+    entries, seen = [], set()
+    for race, objects, count in raw_visuals:
+        race = _guid(race, f"{source} Visuals race")
+        if race in seen:
+            raise ValueError(f"{source} maps race {race} twice in Visuals")
+        if len(objects) != count or not all(objects):
+            raise ValueError(f"{source} has a Visuals entry for {race} without a visual Object")
+        seen.add(race)
+        entries.append((race, tuple(objects)))
+    fallbacks, seen = [], set()
+    for race, parent in (parents[1] if parents else ()):
+        race = _guid(race, f"{parents[0]} ParentRace race")
+        if race in seen:
+            raise ValueError(f"{parents[0]} lists race {race} twice in ParentRace")
+        seen.add(race)
+        fallbacks.append((race, _guid(parent, f"{parents[0]} ParentRace value for {race}")))
+    return RaceMap(source, tuple(entries), parents[0] if parents else None, tuple(fallbacks))

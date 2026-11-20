@@ -10,8 +10,9 @@ import xml.etree.ElementTree as ET
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from bg3outfits.build import build, required_paths, verify_pak
-from bg3outfits.model import create_project, new_manifest, PRESETS
-from bg3outfits.assets import alpha_coverage
+from bg3outfits.model import create_project, new_manifest, PRESETS, RACES
+from bg3outfits.assets import alpha_coverage, asset_uuid
+from bg3outfits.reference import race_map
 from bg3outfits.tools import BLENDER, ROOT, EXTERNAL, TEXCONV, run, blender_env, divine
 
 
@@ -51,6 +52,24 @@ def main():
                 assert tree.find("./region[@id='MaterialPresetBank']") is not None
             if bank == "Visuals":
                 assert tree.find(".//node[@id='VertexColorMaskSlots']/attribute[@value='Thighs']") is not None
+        internal = f'Public/ToolchainSmoke/RootTemplates/{manifest["template_uuid"]}.lsf'
+        target = folder / "RootTemplate.lsf"
+        divine("-a", "extract-single-file", "-s", pak, "-d", target, "-f", internal)
+        divine("-a", "convert-resource", "-s", target, "-d", target.with_suffix(".lsx"), "-o", "lsx")
+        equipment = ET.parse(target.with_suffix(".lsx")).find(".//node[@id='Equipment']")
+        packed = {o.find("attribute[@id='MapKey']").get("value"):
+                  [v.find("attribute").get("value") for v in o.findall("children/node[@id='MapValue']")]
+                  for o in equipment.findall("children/node[@id='Visuals']/children/node[@id='Object']")}
+        fallbacks = [tuple(a.get("value") for a in o.findall("attribute"))
+                     for o in equipment.findall("children/node[@id='ParentRace']/children/node[@id='Object']")]
+        inherited = race_map(manifest["parent_template"])
+        expected = dict(inherited.visuals)
+        for body in ("HUM_F", "HUM_M"):
+            expected[RACES[body]] = (asset_uuid(manifest, "visual:" + body),)
+        assert packed == {race: list(values) for race, values in expected.items()}, packed
+        assert fallbacks == list(inherited.parent_race), fallbacks
+        print(f"PASS packed root template: {len(packed)}-race map from {inherited.visuals_from}, "
+              f"HUM_F/HUM_M replaced, {len(fallbacks)} ParentRace entries")
         header = (project / "src/Public/ToolchainSmoke/Assets/HUM_F_NM.DDS").read_bytes()
         assert header[84:88] == b"DXT5" or (header[84:88] == b"DX10" and struct.unpack_from("<I", header, 128)[0] == 77)
         print("PASS dye defaults, exact mask tags and BG3 AG normal compression")

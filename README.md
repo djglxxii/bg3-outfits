@@ -82,6 +82,11 @@ have been left in place.
 
 ## Build and install
 
+With custom meshes, the generated root template copies the parent template's full
+race→visual map, replacing only the bodies you fitted. Unfitted races should then
+show the parent's vanilla look; that is not yet tested in game. The map comes from the local `reference/game/RootTemplates.lsx`
+(`python outfit.py reference --root-templates`); the build stops if it is missing.
+
 `build` generates LSX/localization/stats, converts supplied meshes and textures,
 compiles public LSX to LSF and localization to LOCA, then packs and checks every
 path. Without custom art, a pak contains the six required data files. `meta.lsx`
@@ -107,6 +112,7 @@ has both. On another Windows machine:
 
 ```powershell
 python outfit.py install
+python outfit.py reference --root-templates
 python outfit.py doctor --run
 python -m unittest tests.test_outfits -v
 python tools/smoke_test.py
