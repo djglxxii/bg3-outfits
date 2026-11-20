@@ -204,6 +204,78 @@ The last complete run (12:53) gave these results:
 The sneakers still need remodelling, and dye swaps and MSK channels other than
 `Cloth_Secondary` remain untested in game.
 
+## Dorothy worn denim, 1.0.0.14, deployed 2026-11-20
+
+After 1.0.0.13 the user wasn't "super happy" with the shorts' and vest's
+texture. They asked about reusing Serenity's dress texture or the jean shorts in
+Ayuro's Sugewa mod. Neither was copied:
+- Serenity's maps are plain white cloth, not denim.
+- Sugewa's are ported from another game: a "BLACK DESERT 2014" patch is baked in.
+- Both are other authors' work, painted for their own UV layouts.
+
+Instead the denim was rebuilt in our own maps to Sugewa's measured look
+(`docs/third-party-mod-study.md`, "Worn denim"). The user chose "worn denim like
+Sugewa's" and wanted a preview first.
+- **The change** (`tools/texture_dorothy_outfit.py`, `DENIM`; method in the
+  skill's `references/texturing.md`, "Denim that reads as worn"). All values
+  are [mine]:
+  - quieter cloth (the scan's slub at a third);
+  - topstitching 1.2 mm thick at a 4 mm stitch, lighter, doubled on the
+    waistband, fly and bound edges;
+  - a groove and a raised welt at each seam, with the panels sinking 0.7 mm
+    toward the seams;
+  - a roped hem, patchy pale edges, a thigh and seat fade, and lighter fold
+    crests.
+
+  Only the tone and relief changed: no mesh, UV or dye-mask change, and the
+  corset, lace, ribbons and belt are untouched.
+- **Preview:** `projects/dorothy-outfit/review/denim-worn-stage6-compare.png`
+  shows 1.0.0.13, wear ×1.0 and wear ×1.8, with the shorts and vest in ten
+  views. `--panels=denim` was added to `render_dorothy_review.py`. The user:
+  "Go with 1.8, build and deploy it". The ×1.8 sheet is
+  `denim-worn-stage6-textured.png`.
+- **Checks:**
+  - **Colour bands** (`scripts/bm_bands.py`, robust spread relative to the mean):
+
+    | | Sugewa | 1.0.0.13 shorts / vest | 1.0.0.14 shorts / vest |
+    |---|---|---|---|
+    | weave, finer than 0.5 mm | 2.0% | 1.6% / 3.0% | 1.2% / 1.9% |
+    | grain, 0.5–2.5 mm | 0.8% | 2.1% / 3.2% | 1.6% / 2.6% |
+
+    The grain is down by a fifth to a quarter, and still about twice Sugewa's.
+    Our BM's AO and fold shading also fall in these masks.
+  - **Relief:** the denim's NM mean tilt went from 5.3° to 6.3°. Shorts folds
+    (over 3 mm) went from 4.3° to 4.6°, and the vest's from 3.0° to 3.7°.
+    Sugewa's are 17.4° and 9.4°, mostly its sculpted shapes. The fold shapes the
+    user approved at 1.0.0.7 were kept.
+  - **Steps:** the height field before the stitching steps at 1 texel on the
+    shorts and none on the vest. The thicker threads add steps on their own
+    edges (shorts 122, belt loops 105, vest 273 in all), which are meant to be
+    steep.
+  - **Dye:** `Cloth_Primary`'s seen BM mean went from 0.727 to 0.748, and its
+    default dye from (0.1265, 0.2852, 0.5995) to (0.1189, 0.2681, 0.5635)
+    linear, unclipped. The other channels are unchanged.
+  - 44 unit tests pass.
+- **Build:** the pak differs from 1.0.0.13's only in:
+  - the outfit's BM, NM and PM;
+  - `Cloth_Primary` in the outfit's material bank;
+  - `Version64` (1.0.0.14).
+
+  The GR2, MSK, boots, templates, stats and localization are unchanged. Other
+  LSF files differ in bytes only.
+- **Deploy:** 2026-11-20 with BG3 closed. The mod folder's `Dorothy.pak` is
+  byte-identical to `projects/dorothy/dist/Dorothy.pak`, and `modsettings.lsx`
+  lists Dorothy at 1.0.0.14.
+- **To check in game:**
+  1. Do the shorts and vest read as worn denim rather than felt, at a normal
+     camera distance and in a dialogue close-up?
+  2. Does the topstitching show without looking drawn on?
+  3. Are the pale edges, the thigh fade and the roped hem visible without
+     looking dirty or blotchy?
+  4. Does `Cloth_Primary` still dye cleanly?
+- **In game** (the user, 2026-11-20): "That looks great." Worn denim accepted.
+  The dye channels weren't reported one by one.
+
 ## Dorothy open vest fronts, 1.0.0.13, deployed 2026-11-19
 
 After 1.0.0.12 the user asked for the vest to "naturally open a bit, like the

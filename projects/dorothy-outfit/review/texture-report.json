@@ -1,7 +1,9 @@
 {
   "denim": {
     "amplitude_mm_per_sd": 0.0161,
-    "texels": 4841632
+    "texels": 4841632,
+    "wear": 1.8,
+    "shorts_cushion_p5": 0.283
   },
   "shorts_lines": {
     "90": 74,
@@ -92,7 +94,7 @@
         -1.74,
         1.26
       ],
-      "tilt_deg_half_depth": 11.37
+      "tilt_deg_half_depth": 11.55
     },
     "Stockings": {
       "curves": 66,
@@ -116,7 +118,7 @@
         -0.17,
         0.55
       ],
-      "tilt_deg_half_depth": 12.18
+      "tilt_deg_half_depth": 13.11
     }
   },
   "wrinkles": {
@@ -143,20 +145,30 @@
       "texels": 59243
     }
   },
-  "stitch_texels": 36227,
-  "height_steps": {
+  "height_steps_without_stitching": {
     "DOR_Stockings": 3,
+    "DOR_Shorts": 1,
     "DOR_ShortsLace": 12,
-    "DOR_Corset": 208,
+    "DOR_Corset": 207,
     "DOR_CorsetLace": 3
   },
+  "stitch_texels": 101506,
+  "height_steps": {
+    "DOR_Stockings": 3,
+    "DOR_Shorts": 122,
+    "DOR_ShortsLace": 12,
+    "DOR_BeltLoops": 105,
+    "DOR_Corset": 208,
+    "DOR_CorsetLace": 3,
+    "DOR_Vest": 273
+  },
   "height_steps_fold_regions": {
-    "Shorts": 0,
+    "Shorts": 29,
     "Stockings": 3,
-    "Vest": 0
+    "Vest": 187
   },
   "nm_tilt_deg": {
-    "denim": 5.34,
+    "denim": 6.29,
     "corset": 1.75,
     "embroidery": 8.57,
     "ribbons": 1.21,
@@ -170,12 +182,12 @@
   "regions": {
     "Cloth_Primary": {
       "texels": 4841632,
-      "bm_mean_srgb": 0.727,
-      "roughness_mean": 0.849,
+      "bm_mean_srgb": 0.748,
+      "roughness_mean": 0.847,
       "dye_unclipped": [
-        0.1265,
-        0.2852,
-        0.5995
+        0.1189,
+        0.2681,
+        0.5635
       ],
       "clipped": false
     },
@@ -226,9 +238,9 @@
   },
   "colours_linear": {
     "Cloth_Primary": [
-      0.1265,
-      0.2852,
-      0.5995
+      0.1189,
+      0.2681,
+      0.5635
     ],
     "Cloth_Secondary": [
       1.0,

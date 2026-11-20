@@ -375,6 +375,21 @@ elif PANELS == "vestopen":
         ("front-left", (0.45, 0.9, 0.1), (0.03, 0.02, 1.33), 0.36, (400, 460), "MATERIAL"),
         ("left front edge", (0.6, 1, -0.1), (0.1, 0.1, 1.30), 0.2, (400, 460), "MATERIAL"),
     ]
+elif PANELS == "denim":
+    # Worn denim (2026-11-20): the shorts and vest at a distance, then the seams, hem and edges close up.
+    # Unclipped, for --textured.
+    VIEWS = [
+        ("shorts front", (0, 1, 0), (0, 0, 1.02), 0.56, (440, 480), "MATERIAL"),
+        ("shorts back", (0, -1, 0), (0, 0, 1.02), 0.56, (440, 480), "MATERIAL"),
+        ("vest back", (0, -1, 0), (0, 0, 1.38), 0.42, (440, 480), "MATERIAL"),
+        ("vest front-left", (0.45, 0.9, 0.1), (0.03, 0.02, 1.33), 0.36, (440, 480), "MATERIAL"),
+        ("waistband and fly", (0.35, 1, 0.1), (0.02, 0.1, 1.10), 0.16, (440, 440), "MATERIAL"),
+        ("hip crease", (0.45, 1, 0.25), (0.07, 0.07, 1.0), 0.2, (440, 440), "MATERIAL"),
+        ("seat seam", (0.25, -1, 0.1), (0.03, -0.08, 1.02), 0.2, (440, 440), "MATERIAL"),
+        ("hem", (0.8, 0.6, -0.12), (0.13, 0.02, 0.94), 0.14, (440, 440), "MATERIAL"),
+        ("vest back band", (0.15, -1, 0.08), (0.03, -0.08, 1.30), 0.18, (440, 440), "MATERIAL"),
+        ("vest front edge", (0.6, 1, -0.1), (0.1, 0.1, 1.30), 0.2, (440, 440), "MATERIAL"),
+    ]
 elif PANELS == "hardware":
     VIEWS = [
         ("front", (0, 1, 0), (0, 0, 1.27), 0.44, (480, 560), "MATERIAL"),

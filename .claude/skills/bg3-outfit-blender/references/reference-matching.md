@@ -208,7 +208,21 @@ natural than before" (1.0.0.7; `folds.md` has the method).
 3. **Measure the NM** with `scripts/nm_bands.py`, per panel, front and back apart: fold tilt, share over
    8°, heights, fold wavelength and weave tilt. Run it on your own NM too, with panel masks from the
    texture bake.
+   - **Its density first.** For a third-party mesh, texels per metre = map size × √(UV area ÷ 3D area),
+     summed over the garment's triangles (Blender, on the converted glb). A mod's NM can be smaller
+     than its BM: Sugewa's shorts have a 3072 BM but a 1024 NM, so measure each at its own density.
+     Rasterise the mesh's UV triangles into a mask (v flipped: row = (1 − v) × size).
+   - **Measure the BM too** with `scripts/bm_bands.py`: the luminance spread, relative to the mean, in
+     weave, grain, mottle and wash bands. The "robust" figure is the cloth; the std and p99 add the
+     seams and stitching. This is what showed Dorothy's denim grain at 2–3× the model's (felt-like),
+     and that the model's look came from construction, not from the cloth's texture.
 4. **Render both in neutral grey** on the same body, with the same lights and cameras, NM only. Also
    compare the heights as grey: a single light hides folds that run parallel to it.
 5. **Record the facts** in `docs/third-party-mod-study.md`: the counts, the numbers, and what the user
    chose the mod for. Keep the extract and the renders in `reference/game/`.
+
+**Copy the look, not the maps.** When a user asks to reuse another mod's texture, say no to the files and
+offer to rebuild the look in your own maps. The maps belong to their author; a mod's maps may themselves be
+ported from another game (Sugewa's shorts carry a "BLACK DESERT 2014" patch in the BM); and they are painted
+for that mod's UV layout, so on yours they would be scrambled anyway. Dorothy 1.0.0.14's worn denim was
+rebuilt this way from Sugewa's measurements (`texturing.md`, "Denim that reads as worn").

@@ -62,6 +62,7 @@ Where each fact comes from:
 | `… needs BM.png/.tga` | Custom mesh without the full BM/NM/PM set | Provide all three, either shared or per body | builder |
 | `Textures are present without a custom mesh` | Maps in `art/textures/` but no mesh | Add the mesh or remove the maps | builder |
 | Packing silently omits files | Staging under a dot-prefixed directory | Use `build-` staging. The builder already does | repo |
+| `[FATAL] Cannot proceed without absolute path [E2]` | Divine was given a relative `-s` or `-d` path (in a study script or by hand) | Pass absolute paths (`Path.resolve()`); from Git Bash, `cygpath -wa` | repo |
 
 ## Blender
 

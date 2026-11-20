@@ -91,6 +91,32 @@ Build five arrays over the covered texels: height `H` (mm), `tone` (greyscale sR
 - Every texel gets a dye region. Black MSK renders black. Two looks on one channel (Dorothy's ribbons
   and darker embroidery on Accent_Color) differ by tone; solve the channel on the larger part.
 
+### Denim that reads as worn
+
+At game distance a cloth's look comes from its construction more than its weave. Dorothy's 1.0.0.13 denim
+had strong per-texel grain: 2–3% luminance spread at 0.5–2.5 mm, against 0.8% on the model mod's
+(`scripts/bm_bands.py`). It read as felt. Its 0.6 mm thread at a 3 mm pitch didn't show even in close-ups.
+1.0.0.14 (`DENIM` in `tools/texture_dorothy_outfit.py`, after the jean shorts in the Sugewa mod;
+`docs/third-party-mod-study.md`) has these, all values [mine]:
+- **Quieter cloth.** The scan's slub is cut to a third. The weave stays.
+- **Topstitching that shows.** The thread is 1.2 mm thick at a 4 mm stitch, +0.15 lighter and 0.22 mm high,
+  and doubled 3.6 mm apart on the waistband, fly and bound edges. Keep a separate thread strength for the
+  denim (a mask), so the corset's fine stitching stays fine.
+- **Seam relief.** A 0.35 mm groove on each seam line, and a 0.45 mm welt 3.5 mm off it over the
+  allowances, a little lighter. The panels sink 0.7 mm toward each seam over 14 mm, so they puff between
+  them (`tl.smooth3d`-smoothed, sigma 4 mm).
+- **Wear.** A roped hem: ridges every 7 mm slanted 35° across the band under the fold, lighter on top.
+  Edges pale in patches. The thighs and seat faded, and the fold crests lifted a little (whiskers).
+- **One wear scale** multiplies the tone effects: wash, fade, welts, roping and edges. Render previews at
+  two levels and let the user pick: they chose 1.8 over 1.0.
+
+**Fade by zone where the nearest line changes kind.** A welt drawn from the distance to a seam steps where
+the nearest line becomes a hem fold (on the bisector between them). Smooth the indicator "the nearest line
+is a seam" in 3D (`tl.smooth3d`, sigma about 3 mm) to f. Scale seam features by clip(2f − 1) and fold-edge
+features by clip(1 − 2f); both reach 0 on the bisector. Check `height_steps_without_stitching` in the
+report. Dorothy's shorts had 1 step, the vest none. Thicker threads add steps along their own edges; those
+are meant to be steep.
+
 ## 3. Encode and solve the dye defaults
 
 ```python

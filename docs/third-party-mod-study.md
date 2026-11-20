@@ -391,6 +391,48 @@ Phantom. The renders are in `reference/game/mods-gltf/tashascauldron/`.
 - **The waist cloth** is a loincloth with a ragged hem: pinned at the waist, free
   over its lower 38%.
 
+## Worn denim: Ayuro's Sugewa
+
+Studied on 2026-11-20 from a pak the user supplied
+(`AYU_BDO_Sugewa_47a3b95e-dcd5-49c8-a612-5e5f6d57107f.pak`, by Ayuro). The user
+picked its jean shorts as the model for Dorothy's denim. It was extracted under
+`reference/game/mods/AYU_BDO_Sugewa/`. The pants GR2s were converted to glb and
+the content banks to LSX under `reference/game/mods/AYU_BDO_Sugewa-gltf/`, and the
+maps to PNG under `reference/game/mods/study-png/`.
+- **Provenance.** The outfit is ported from Black Desert Online: the shorts' BM
+  has a "BLACK DESERT 2014" leather patch baked in, and the meshes are named
+  `PVW_10_LB_0095`. Study it; don't ship any of it.
+- **Mesh.** `HUM_F_CLT_SUGEWA_Pants`: the shorts `PVW_10_LB_0095` (1,877
+  triangles, 0.213 m², z 0.915–1.134 m) on the `lb` maps, and `PVW_10_LB_0095_01`
+  (711 triangles) on `lb_01`. `lb_01` is a separate set of frayed-thread cards for
+  the cut-off hems: white threads on black alpha.
+- **Maps.**
+  - `lb` BM 3072², NM 1024², PM and MSK 1024².
+  - The shorts have 4,818 BM texels per metre (3072 × √(UV area ÷ 3D area)) but
+    only 1,606 in the NM. Dorothy's denim has 4,544 in both.
+  - The BM is greyscale and bright (mean 0.92) for the dye. The NM is packed
+    bg3-ag.
+- **What the look is.** Quiet, bright cloth. The character is in the
+  construction:
+  - chunky pale topstitching, often doubled;
+  - raised welts and puckered seam edges;
+  - panels that puff between the seams;
+  - roped hems, and frayed white edges at the cut-offs and pockets.
+- **Measured** (`scripts/bm_bands.py` and `scripts/nm_bands.py`, mask from the
+  shorts' UVs):
+  - BM luminance spread relative to the mean, robust: weave (under 0.5 mm)
+    2.0%, grain (0.5–2.5 mm) 0.8%, mottle (2.5–12 mm) 1.1%, wash (12–50 mm)
+    1.2%. Mean 0.923, p5 0.842.
+  - NM: mean tilt 17.4°; folds over 3 mm 9.4° mean (p90 19.3°, 47% over 8°);
+    finer than 3 mm 10.7° (seam edges at its low NM density); heights −3.3 to
+    2.7 mm (p5–p95); fold wavelength 37 mm.
+  - Dorothy 1.0.0.13 for comparison: BM grain 2.1% (shorts) and 3.2% (vest), which
+    read as felt; NM tilt 5.9° and 5.1°, folds 4.3° and 3.0°.
+- **Used for** Dorothy 1.0.0.14's worn denim, rebuilt in our own maps
+  (`docs/validation.md`; the skill's `references/texturing.md`, "Denim that reads
+  as worn"). Fraying was left out: Dorothy's hems are finished with lace, and the
+  vest's edges are bound.
+
 ## What this means for the builder
 
 Already the same as these mods:

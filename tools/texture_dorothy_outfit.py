@@ -18,6 +18,8 @@ example. This one adds what layered clothes need:
   stocking knit and vest (TEX_FOLDS), cached in folds.npz (traced again when bake.npz is newer, the trace
   settings change, or with --refold), and the garter clip's pull on the welt (PULL): ridges fanning down from
   the clip on the knit, the net's holes stretched toward it on the welt
+- worn denim (v5, 2026-11-20; DENIM): a quieter cloth, heavy double topstitching, welts, panels puffed between
+  the seams, roped hems and worn edges, after the jean shorts in the Sugewa mod (measured, not copied)
 
 1. Bake, cached in reference/game/workbench/build-dorothy-outfit-tex/bake.npz (redone when the workbench is
    newer, or with --rebake).
@@ -117,12 +119,12 @@ FIELDS = {
 # the nearest curve alone they stepped at 148 and 788 texels (texlib.height_steps).
 TEX_FOLDS = {
     "DOR_Shorts": dict(regions=[2, 3], spacing=48.0, seed=0.04, stop=0.01, full=0.08, depth=7.0, bias=0.5,
-                       tone=(0.03, 0.08), profile="soft", edge=12.0, jitter=(0.55, 1.15), wobble=4.0,
+                       tone=(0.06, 0.08), profile="soft", edge=12.0, jitter=(0.55, 1.15), wobble=4.0,
                        back=0.3, side_mm=(0.0, 60.0), taper=0.15),
     "DOR_Stockings": dict(regions=[1], spacing=7.0, seed=0.06, stop=0.035, full=0.15, depth=1.4, bias=0.3,
                           tone=(0.0, 0.08), profile="crease"),
     "DOR_Vest": dict(regions=[1, 2], spacing=12.0, seed=0.008, stop=0.003, full=0.014, depth=2.2, bias=0.3,
-                     tone=(0.04, 0.10), profile="crease"),
+                     tone=(0.06, 0.10), profile="crease"),
 }
 FOLD_TRACE_KEYS = ("regions", "spacing", "seed", "stop", "edge", "taper", "profile")
 # Drape wrinkles on the shorts (texlib.drape_wrinkles): amp mm (95 % under it), lengths round (along) and up
@@ -130,7 +132,7 @@ FOLD_TRACE_KEYS = ("regions", "spacing", "seed", "stop", "edge", "taper", "profi
 # hidden); tone lighter on the crests, darker in the troughs [amp from the study's back panel and waistband,
 # the lengths from its NM, the rest mine].
 SHORTS_WRINKLES = dict(amp=0.7, along=90.0, across=28.0, warp=30.0, warp_scale=150.0, seed=181,
-                       share={1: 0.5, 2: 1.0, 3: 1.0, 6: 0.5}, tone=(0.02, 0.05))
+                       share={1: 0.5, 2: 1.0, 3: 1.0, 6: 0.5}, tone=(0.04, 0.05))
 # Drag folds on the shorts' front (texlib.fan_folds): soft folds from the crotch (anchor, mm) curving up and out
 # toward the hips over the whole front, where the compression folds only fill the hip crease; faded to nothing
 # toward the back over side_mm of y (front y > 0) [the pattern and spacing from the Dolphin front
@@ -138,7 +140,9 @@ SHORTS_WRINKLES = dict(amp=0.7, along=90.0, across=28.0, warp=30.0, warp_scale=1
 # scripts/nm_bands.py].
 SHORTS_DRAG = dict(anchor_mm=(0.0, 0.0, 950.0), axis=(0.0, 1.0, 0.0), depth=5.5, spacing=48.0, r0=100.0,
                    bend=0.3, length=120.0, start=(40.0, 80.0), warp=8.0, seed=191, side_mm=(0.0, 60.0),
-                   tone=(0.02, 0.05))
+                   tone=(0.05, 0.05))
+# v5 worn denim (2026-11-20): the ridges' tone lifts above (folds 0.03 -> 0.06 shorts, 0.04 -> 0.06 vest; wrinkles
+# 0.02 -> 0.04; drag 0.02 -> 0.05) fade the crests the way worn denim fades (whiskers) [mine].
 # Welt pull lines (v3, 2026-11-19): the garter clip pulls the welt up to a peak (create_dorothy_stockings.py
 # welt_pull) and the knit under it into fine tension ridges that fan down from the clip. Ridges every `angle`
 # degrees out to +-`fan`, `height` mm high and `width` mm wide (Gaussian), from `start` mm below the clip, gone by
@@ -656,6 +660,31 @@ WHITE_TONE = 0.975
 # boots wear 3.0 at twice this density.
 TILT = dict(denim=3.5, satin=1.0, ribbon=0.6, knit=2.0, leather=3.0)
 DENIM_MM, SATIN_MM, JERSEY_MM, GRAIN_MM = 272.9, 263.2, 263.6, 300.0      # tile widths (cc0-materials.md)
+# v5 worn denim (2026-11-20). The user wanted the shorts and vest to look like the worn jean shorts in Ayuro's
+# Sugewa mod (AYU_BDO_Sugewa; extract and measurements in reference/game/mods/, git-ignored; the study is in
+# docs/third-party-mod-study.md, "Worn denim"). Measured, not copied (its art is ported from another game). At
+# nearly our density (4818 texels/m on its colour map, ours 4544) its colour map is bright and quiet: luminance
+# spread relative to the mean (robust) 2.0 % finer than 0.5 mm, 0.8 % at 0.5-2.5 mm, 1.1 % at 2.5-12 mm, 1.2 % at
+# 12-50 mm; ours at 1.0.0.13 had 1.6-3.0 % and 2.1-3.2 % in the first two (the grain that read as felt). Its
+# character is in the construction: heavy pale topstitching (often double), raised welts beside the seams,
+# panels that puff between them, roped hems, pale worn edges, and a NM with about three times our tilt (17.4 deg
+# mean; ours 5.9 shorts, 5.1 vest). So: slub, twill, mottle and wash are tone per sd of the source (the grain cut
+# to near Sugewa's); fade the thigh and seat lightening; thread (mm) pitch, width, the second row's gauge,
+# height and tone; seam: the groove on the line (depth, width, tone) and the welt over the allowances (height,
+# centre, width, tone), faded over `zone` mm where the nearest line changes kind; cushion: the cloth sinks
+# `height` mm toward each seam over `reach` mm (smoothed `sigma` mm), darker by `tone`; roping: ridges every
+# `pitch` mm slanted `angle` deg across the hem band, gone between `reach` mm, `height` mm peak to peak, phase
+# wobble `jitter` turns, lighter by `tone` on top; edge: worn edges lighter by `tone`, patchy over `patch` mm.
+# wear scales how worn it looks: the wash, the thigh and seat fade, the welts', roping's and edges' lightening
+# (--wear=<x> overrides it for a preview). The user chose 1.8 over 1.0 from the preview (2026-11-20, review/
+# denim-worn-stage6-compare.png). [targets from Sugewa as above; every value mine]
+DENIM = dict(slub=0.015, twill=0.02, mottle=0.010, wash=0.03, fade=0.06, wear=1.8,
+             thread=dict(pitch=4.0, width=1.2, gauge=3.6, height=0.22, tone=0.15),
+             seam=dict(groove_d=0.35, groove_w=0.6, groove_tone=0.08, welt_h=0.45, welt_at=3.5, welt_w=2.2,
+                       welt_tone=0.07, zone=3.0),
+             cushion=dict(height=0.7, reach=14.0, sigma=4.0, tone=0.04),
+             roping=dict(pitch=7.0, angle=35.0, height=0.3, reach=(4.5, 7.0), jitter=0.15, tone=0.07),
+             edge=dict(tone=0.16, patch=8.0, patchy=0.5))
 # Roughness (stage-1 plan §4.1)
 ROUGH = dict(knit=0.62, ribbon=0.40, elastic=0.60, denim=0.85, lace=0.75, satin=0.38, embroidery=0.55,
              leather=0.33, silver=0.32)
@@ -686,6 +715,7 @@ def compose(d, meta):
     emb = np.zeros(n, bool)                     # embroidery texels (left out of the Accent solve)
     thread = np.zeros(n, np.float32)
     hole = np.zeros(n, np.float32)
+    denim = np.zeros(n, bool)                   # denim texels: heavier topstitching (DENIM)
 
     def on(name, *regions):
         m = piece == PI[name]
@@ -722,100 +752,137 @@ def compose(d, meta):
         return fit[c], {i: round(float(f), 3) for i, f in enumerate(fit)}
 
     # ================================================================= denim: shorts, belt loops, vest
+    # v5 worn denim (2026-11-20, DENIM): a quiet cloth; heavy pale topstitching, welts over the seam allowances,
+    # panels that puff between the seams, roped hems and patchy worn edges carry the look.
+    dn, th, sm, ew = DENIM, DENIM["thread"], DENIM["seam"], DENIM["edge"]
+    wear = float(OPTS.get("wear", dn["wear"]))
     dh = src(CC0 / "polyhaven_denim_fabric_04/denim_fabric_04_disp_2k.png", 1)
     dc = src(CC0 / "polyhaven_denim_fabric_04/denim_fabric_04_diff_2k.jpg", 1, lum=True)
     dr = src(CC0 / "polyhaven_denim_fabric_04/denim_fabric_04_rough_2k.jpg", 1)
     amp = tl.tile_slope_amplitude(dh, DENIM_MM, TILT["denim"])
     D = np.concatenate([on("DOR_Shorts"), on("DOR_BeltLoops"), on("DOR_Vest")])
+    denim[D] = True
     back = np.where(piece[D] == PI["DOR_Shorts"], np.isin(region[D], [4, 5]),       # facings: the paler back
                     (piece[D] == PI["DOR_Vest"]) & (region[D] == 5))               # of the twill
     tw = at(dh, DENIM_MM, D)
     H[D] = amp * tw * np.where(back, 0.5, 1.0)
     slub = at(dc, DENIM_MM, D)
-    tone[D] = np.where(back, 0.88 + 0.015 * slub, 0.74 + 0.045 * slub + 0.02 * tw)
-    tone[D] *= 1 + 0.03 * tl.fbm(Pm[D], 60.0, 2, 101) + 0.015 * tl.fbm(Pm[D], 12.0, 2, 102)
+    tone[D] = np.where(back, 0.88 + 0.015 * slub, 0.74 + dn["slub"] * slub + dn["twill"] * tw)
+    tone[D] *= 1 + wear * dn["wash"] * tl.fbm(Pm[D], 60.0, 2, 101) + dn["mottle"] * tl.fbm(Pm[D], 12.0, 2, 102)
     rough[D] = ROUGH["denim"] + 0.03 * np.clip(at(dr, DENIM_MM, D), -2, 2)
     dye[D] = "Cloth_Primary"
     del dh, dc, dr
-    rep["denim"] = dict(amplitude_mm_per_sd=round(amp, 4), texels=len(D))
-    # gentle fading where denim wears: the front thighs and the seat [mine]
+    rep["denim"] = dict(amplitude_mm_per_sd=round(amp, 4), texels=len(D), wear=wear)
+    # fading where denim wears: the front thighs and the seat [mine]
     S = on("DOR_Shorts", 2, 3)
     z = Pm[S, 2]
-    tone[S] += 0.035 * tl.smoothstep(0.25, 0.75, np.abs(Nn[S, 1])) * tl.smoothstep(935, 965, z) \
+    tone[S] += wear * dn["fade"] * tl.smoothstep(0.25, 0.75, np.abs(Nn[S, 1])) * tl.smoothstep(935, 965, z) \
         * tl.smoothstep(1110, 1040, z) * (0.6 + 0.4 * tl.fbm(Pm[S], 25.0, 2, 103))
+
+    def drows(sel_, dd_, ss_, offsets):
+        """Denim topstitching: thicker thread at a longer stitch."""
+        rows(sel_, dd_, ss_, offsets, th["pitch"], th["width"])
+
+    def worn(sel_, w_):
+        """A pale worn edge, patchy along its length."""
+        tone[sel_] += wear * ew["tone"] * w_ * (1 - ew["patchy"] * (0.5 + 0.5 * tl.fbm(Pm[sel_], ew["patch"], 2, 105)))
+
+    def seam(dd_):
+        """The groove on a seam line and the welt over the allowances beside it (0..1 each)."""
+        return np.exp(-(dd_ / sm["groove_w"]) ** 2), np.exp(-((dd_ - sm["welt_at"]) / sm["welt_w"]) ** 2)
+
+    def zones(sel_, member):
+        """Where the nearest line is a seam (member) or not, each 1 well inside its own texels and 0 where the
+        nearest line changes kind: what is drawn from either line's distance fades out there instead of stepping."""
+        f = tl.smooth3d(Pm[sel_], member.astype(np.float32), cell=sm["zone"] / 2, sigma=sm["zone"])
+        return np.clip(2 * f - 1, 0, 1).astype(np.float32), np.clip(1 - 2 * f, 0, 1).astype(np.float32)
+
+    def cushion(sel_, dd_, sink):
+        """Panels puff between the seams: the cloth sinks toward each seam line (sink) over `reach` mm."""
+        cu = dn["cushion"]
+        c = np.where(sink, tl.smoothstep(0.0, cu["reach"], dd_), 1.0).astype(np.float32)
+        c = tl.smooth3d(Pm[sel_], c, cell=cu["sigma"] / 2, sigma=cu["sigma"])
+        H[sel_] += cu["height"] * (c - 1)
+        tone[sel_] -= cu["tone"] * (1 - c)
+        return c
+
+    def roping(sel_, dd_, ss_, cc_, name_, k_, w_, scale=1.0):
+        """Roped hem: ridges slanting across the band beside a folded edge, lighter on top (k_: the texels)."""
+        rp = dn["roping"]
+        pitch, _ = pitch_for(name_, cc_[k_], rp["pitch"])
+        ph = (ss_[k_] + dd_[k_] * math.tan(math.radians(rp["angle"]))) / pitch \
+            + rp["jitter"] * tl.fbm(Pm[sel_[k_]], 20.0, 2, 106)
+        ridge = np.cos(2 * np.pi * ph) * (1 - tl.smoothstep(*rp["reach"], dd_[k_])) * w_ * scale
+        H[sel_[k_]] += 0.5 * rp["height"] * ridge
+        tone[sel_[k_]] += wear * rp["tone"] * ridge
 
     # shorts: waistband seam, waist fold, hem fold, centre back and crotch, side seam and inseam
     sel, dd, ss, cc = F.get("shorts")
     lab = labels("shorts", cc)
     ln = chain_len("shorts", cc)
     reg = region[sel]
-    groove = np.zeros(len(sel), np.float32)
-    wear = np.zeros(len(sel), np.float32)
-    m_ = (lab == 12)
-    groove[m_] = np.exp(-(dd[m_] / 0.5) ** 2)
-    k = np.flatnonzero(m_ & (reg == 1))
-    rows(sel[k], dd[k], ss[k], (1.8,))
+    seams = np.isin(lab, [12, 90, 91])
+    zone, other = zones(sel, seams)
+    g_, w_ = seam(dd)
+    groove = np.where(seams, g_ * zone, 0).astype(np.float32)
+    welt = np.where(seams & np.isin(reg, [1, 2, 3]), w_ * zone, 0).astype(np.float32)
+    k = np.flatnonzero((lab == 12) & (reg == 1))
+    drows(sel[k], dd[k], ss[k], (1.8, 1.8 + th["gauge"]))
     k = np.flatnonzero((lab == 14) & (reg == 1))
-    rows(sel[k], dd[k], ss[k], (1.8,))
-    wear[k] = 1 - tl.smoothstep(0.0, 1.6, dd[k])
+    drows(sel[k], dd[k], ss[k], (1.8, 1.8 + th["gauge"]))
+    worn(sel[k], 1 - tl.smoothstep(0.0, 1.6, dd[k]))
+    roping(sel, dd, ss, cc, "shorts", k, other[k], scale=0.5)
     k = np.flatnonzero((lab == 35) & (reg == 3))
-    rows(sel[k], dd[k], ss[k], (5.0,))
-    wear[k] = 1 - tl.smoothstep(0.0, 1.8, dd[k])
-    m_ = (lab == 90)
-    groove[m_] = np.exp(-(dd[m_] / 0.45) ** 2)
-    k = np.flatnonzero(m_ & (Pm[sel, 1] < 40) & np.isin(reg, [1, 2, 3]))     # back and crotch; the front is under the placket
-    rows(sel[k], dd[k], ss[k], (3.2,))
-    m_ = (lab == 91)
-    groove[m_] = np.exp(-(dd[m_] / 0.45) ** 2)
-    wear[m_] = np.maximum(wear[m_], 0.5 * np.exp(-((dd[m_] - 3.0) / 1.6) ** 2))   # the allowance's ridge
-    k = np.flatnonzero(m_ & (ln < 100) & np.isin(reg, [2, 3]))                    # the short inseam is felled
-    rows(sel[k], dd[k], ss[k], (3.2,))
-    H[sel] -= 0.22 * groove
-    tone[sel] -= 0.07 * groove
-    tone[sel] += 0.09 * wear
-    H[sel] -= 0.04 * wear
+    drows(sel[k], dd[k], ss[k], (5.0,))
+    worn(sel[k], 1 - tl.smoothstep(0.0, 1.8, dd[k]))
+    roping(sel, dd, ss, cc, "shorts", k, other[k])
+    k = np.flatnonzero((lab == 90) & (Pm[sel, 1] < 40) & np.isin(reg, [1, 2, 3]))   # back and crotch; the front is under the placket
+    drows(sel[k], dd[k], ss[k], (3.2,))
+    k = np.flatnonzero((lab == 91) & (ln < 100) & np.isin(reg, [2, 3]))              # the short inseam is felled
+    drows(sel[k], dd[k], ss[k], (3.2,))
+    H[sel] += sm["welt_h"] * welt - sm["groove_d"] * groove
+    tone[sel] += wear * sm["welt_tone"] * welt - sm["groove_tone"] * groove
+    c = cushion(sel, dd, seams)
+    rep["denim"]["shorts_cushion_p5"] = round(float(np.percentile(c, 5)), 3)
     sel, dd, ss, cc = F.get("placket")
-    rows(sel, dd, ss, (2.2,))
-    tone[sel] += 0.08 * (1 - tl.smoothstep(0.0, 1.2, dd))
+    drows(sel, dd, ss, (2.2, 2.2 + th["gauge"]))
+    worn(sel, 1 - tl.smoothstep(0.0, 1.2, dd))
     H[sel] -= 0.10 * (1 - tl.smoothstep(0.0, 0.8, dd))
     rep["shorts_lines"] = meta["lines"]["DOR_Shorts"]
 
     # belt loops: a row down each edge
     sel, dd, ss, cc = F.get("loop_edge")
-    rows(sel, dd, ss, (1.3,), pitch=2.6, width=0.5)
-    tone[sel] += 0.06 * (1 - tl.smoothstep(0.0, 0.9, dd))
+    rows(sel, dd, ss, (1.3,), pitch=3.2, width=0.8)
+    worn(sel, 1 - tl.smoothstep(0.0, 0.9, dd))
 
-    # vest: rows beside the bound edges, the hem band, the centre back; seams; the tab
+    # vest: double rows beside the bound edges, single rows beside the seams; every line a seam with a welt on
+    # the panels (so no kind changes between them); the binding's bead stays up and wears pale; the tab
     sel, dd, ss, cc = F.get("vest")
     lab = labels("vest", cc)
     reg = region[sel]
-    groove = np.zeros(len(sel), np.float32)
-    wear = np.zeros(len(sel), np.float32)
+    panel = np.isin(reg, [1, 2, 3])
+    g_, w_ = seam(dd)
+    groove = g_.astype(np.float32)
+    welt = np.where(panel, w_, 0).astype(np.float32)
     bind = np.isin(lab, [14, 24, 34])
-    k = np.flatnonzero(bind & np.isin(reg, [1, 2, 3]))
-    rows(sel[k], dd[k], ss[k], (1.6,))
-    groove[k] = np.exp(-(dd[k] / 0.5) ** 2)
+    k = np.flatnonzero(bind & panel)
+    drows(sel[k], dd[k], ss[k], (1.6, 1.6 + th["gauge"]))
     k = np.flatnonzero(bind & (reg == 4))                      # the rolled edge itself wears pale
-    wear[k] = 0.8
+    worn(sel[k], np.full(len(k), 0.8, np.float32))
     k = np.flatnonzero((lab == 13) & np.isin(reg, [1, 3]))
-    rows(sel[k], dd[k], ss[k], (1.6,))
-    groove[k] = np.exp(-(dd[k] / 0.45) ** 2)
-    k = np.flatnonzero(np.isin(lab, [12, 23]))
-    groove[k] = np.exp(-(dd[k] / 0.45) ** 2)
-    wear[k] = 0.5 * np.exp(-((dd[k] - 3.0) / 1.6) ** 2)
+    drows(sel[k], dd[k], ss[k], (1.6,))
     k = np.flatnonzero((lab == 12) & (reg == 1))               # allowances pressed to the back
-    rows(sel[k], dd[k], ss[k], (3.0,))
+    drows(sel[k], dd[k], ss[k], (3.0,))
     k = np.flatnonzero(lab == 90)
-    groove[k] = np.exp(-(dd[k] / 0.45) ** 2)
-    rows(sel[k], dd[k], ss[k], (3.2,))
-    H[sel] -= 0.22 * groove
-    tone[sel] -= 0.07 * groove
-    tone[sel] += 0.09 * wear
+    drows(sel[k], dd[k], ss[k], (3.2,))
+    H[sel] += sm["welt_h"] * welt - sm["groove_d"] * groove
+    tone[sel] += wear * sm["welt_tone"] * welt - sm["groove_tone"] * groove
+    cushion(sel, dd, panel)                                    # the bead (region 4) stays up
     B = on("DOR_Vest", 4)
     H[B] += 0.05 * tl.fbm(Pm[B], 2.0, 2, 104)
     sel, dd, ss, cc = F.get("tab")
-    rows(sel, dd, ss, (1.8,))
-    tone[sel] += 0.08 * (1 - tl.smoothstep(0.0, 1.0, dd))
+    drows(sel, dd, ss, (1.8,))
+    worn(sel, 1 - tl.smoothstep(0.0, 1.0, dd))
     H[sel] -= 0.08 * (1 - tl.smoothstep(0.0, 0.8, dd))
 
     # ================================================================= belt: smooth leather, creased edges
@@ -1199,8 +1266,12 @@ def compose(d, meta):
                                                          texels=int((env > 0.05).sum()))
 
     # ================================================================= stitch threads, AO
-    H += 0.12 * thread - 0.07 * hole
-    tone += 0.06 * thread - 0.18 * hole
+    # the cloth's own fields (folds, wrinkles, welts, cushions, roping) before the stitching: these must not step
+    st_ = tl.height_steps(SIZE, idx, H, P)
+    rep["height_steps_without_stitching"] = {n_: int((piece[st_] == i_).sum()) for n_, i_ in PI.items()
+                                             if (piece[st_] == i_).any()}
+    H += np.where(denim, DENIM["thread"]["height"], 0.12) * thread - 0.07 * hole
+    tone += np.where(denim, DENIM["thread"]["tone"], 0.06) * thread - 0.18 * hole
     rough = np.where(thread > 0.3, np.minimum(rough, 0.7), rough)
     rep["stitch_texels"] = int((thread > 0.3).sum())
     occl = np.where(metal > 0.5, 0.45, 0.70)
