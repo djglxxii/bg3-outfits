@@ -40,12 +40,14 @@ Mods directory and modsettings.lsx were not modified.
   correct binding to a BG3 body. Original fitted garments need actual transferred
   vanilla weights and in-game animation tests.
 - Unfitted races now get the parent's full race map (see the 2026-11-15 record
-  below), but that their vanilla look actually shows is untested in game.
+  below). In game on Derethee 1.0.0.26, elf and tiefling females wore the HUM_F mesh
+  and other bodies showed the vanilla camp clothes (the 1.0.0.26 record below).
   Camp-body race overrides can disable expected fallback for some races.
-- Dye-mask channel behavior, vertex-color cutting, multiple materials and LOD
-  authoring are not implemented or validated by the simple one-material
-  pipeline. Custom inventory icons are built since Derethee 1.0.0.19
-  (2026-11-20); they are untested in game. Cloth meshes (further skinned meshes on
+  The other races' default parents still need checking for each parent template.
+- Vertex-color cutting, multiple materials and LOD authoring are not implemented
+  or validated by the simple one-material pipeline. Dye channels from the MSK work
+  in game on Derethee 1.0.0.26 (the user, 2026-11-20). Custom inventory icons are built since Derethee 1.0.0.19
+  (2026-11-20), and item and container icons look right in game since 1.0.0.26. Cloth meshes (further skinned meshes on
   the same material, flagged Cloth) are built since 2026-11-19. Dorothy 1.0.0.8's
   swing in game; where they hang is set by where the pin ends (below). A
   garment's own cloth colliders are built since Dorothy 1.0.0.10, and its arm
@@ -205,6 +207,69 @@ The last complete run (12:53) gave these results:
 
 The sneakers still need remodelling, and dye swaps and MSK channels other than
 `Cloth_Secondary` remain untested in game.
+
+## Derethee release text, 1.0.0.27, built 2026-11-20
+
+Changes for the mod.io release (`projects/dorothy/publishing/modio-listing.md`). Synced;
+nothing deployed.
+
+- **Player-facing text** names the bodies in the game's own terms. "HUM_F" is gone.
+  The user's words: "Summary should plainly state which bodies it's fitted for, but
+  don't use internal keys."
+  - The Mod Manager description (`bundle.json`) is now the mod.io summary: "…Fitted
+    for Body Type 1 humans, elves, half-elves, drow and tieflings. In the Tutorial
+    Chest." It is 246 characters and still credits The Wizard of Odd.
+  - The tooltips of the three items and the bag end "fitted for Body Type 1 humans,
+    elves, half-elves, drow and tieflings", under their existing handles. The module
+    XML and the global LOCA source are identical.
+  - Half-elf women weren't looked at in game. They reach the outfit by the same
+    `DefaultParent` route that works for elves and tieflings (1.0.0.18).
+- **Image metadata:** at the user's request, the PNG text chunks were removed from the
+  cover (`art/modio`), the items image (`art/promo`) and the bag icon's source. Each
+  had held the prompt that made it. The chunks were rewritten without re-encoding, so
+  pixels and ICC profiles are identical. Originals are in
+  `projects/dorothy/dist/art-backups/20261120-143336/`. The packed logo is
+  byte-identical to the stripped source and has no text chunk.
+- **Existing saves:** the user reported that "existing saves had the bag in the
+  tutorial chest", and the listing says so.
+- **Pak:** 61 files, as in 1.0.0.25.
+- **Sync:** applied once, with BG3 and the Toolkit closed.
+  - Changed: `english.xml`, the logo, the Toolkit thumbnail, and 17 LSF files
+    (Divine's bytes).
+  - The merged `meta.lsx` has Version64 1.0.0.27 and the new description, and keeps
+    the Toolkit's MD5 field and two `Script` entries.
+  - Backup: `projects/dorothy/toolkit-backup/20261120-143514/`.
+  - A dry run afterwards finds all 60 files matching.
+- **Publish Local 1.0.0.28** (the user, 14:37): 60 files, ours minus the top-level
+  `.loca`. It is the only Derethee pak in the Mods folder.
+  - As before, only `GUI/metadata.lsf` (re-saved, the same eight entries) and
+    `meta.lsx` differ. `meta.lsx` has Version64 1.0.0.28, MD5 `6290b6c7…`,
+    PublishHandle 0 and the two `Script` entries, with the new description.
+  - All four tooltips name the bodies, and none says HUM_F. The logo is
+    byte-identical to the stripped source.
+  - The profile entry was raised from 1.0.0.26 to 1.0.0.28, with the meta's MD5, and
+    BG3 and the Toolkit closed. The game had rewritten the profile at 14:18 with 38
+    entries; the other 37 are unchanged. Backup:
+    `projects/dorothy/dist/deployment-backups/20261120-143801/`.
+  - The workspace is at 1.0.0.28. The Toolkit's Publish may stamp 1.0.0.29.
+
+## Derethee in game, 1.0.0.26, 2026-11-20
+
+The user tested the Toolkit's Publish Local 1.0.0.26, the pak installed in the Mods
+folder, on its own.
+
+- **Icons and logo:** after the checklist (the basket in the Tutorial Chest, the
+  inventory grid and the tooltip; the Corset Ensemble's icon from the two-cell sheet;
+  the zoomed logo in the mod manager), the user said: "Everything looks great."
+- **Bodies:** "Yes elves, humans, and tiefling (female) shows correct. Non compatible
+  body types appear to default to standard camp clothes".
+  - This confirms the 1.0.0.18 expectations in game. Human, elf and tiefling females
+    wear the Derethee mesh. Elf and drow females are one equipment race, so drow are
+    covered too. Bodies outside the map show the parent's vanilla camp clothes rather
+    than nothing.
+  - Half-elf females (`DefaultParent` Human Female) weren't named. They should behave
+    like the others, but haven't been checked.
+- **Dyes:** "Dyes work correctly" (the user, the same day).
 
 ## Derethee Bag icon, 1.0.0.25, built 2026-11-20
 

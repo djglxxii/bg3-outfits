@@ -27,3 +27,9 @@ and the Toolkit. Keep a credit line in the mod.io page text as well, for example
 
 The meshes, textures and skinning were made in this repository from reference images
 of the outfit.
+
+## mod.io release
+
+The listing copy, its credit lines and the open review questions are in
+`publishing/modio-listing.md`; `publishing/modio-description.html` is generated from it
+for mod.io's description field.

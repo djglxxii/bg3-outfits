@@ -27,6 +27,12 @@ from bg3outfits.loot import (settings as loot_settings, bag_entry, bag_table, tr
 from bg3outfits.toolkit import workspace, merged_meta, plan
 from bg3outfits.logo import logo_source, logo_path
 
+import importlib.util
+_spec = importlib.util.spec_from_file_location("build_listing_html",
+                                               Path(__file__).resolve().parents[1] / "tools/build_listing_html.py")
+listing_html = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(listing_html)
+
 DEP = {"Folder": "GustavX", "Name": "GustavX", "UUID": "cb555efe-2d9e-131f-8195-a89329d218ea",
        "Version64": "145241946983300916"}
 
@@ -1089,6 +1095,19 @@ class OutfitTests(unittest.TestCase):
                 if o.get("id") == "Object"}
         self.assertEqual(keys, {f"Assets/{folder}/{name}.png" for folder in ("Tooltips/ItemIcons", "ControllerUIIcons/items_png")
                                 for name in names})
+
+    def test_listing_html_takes_the_full_description_only(self):
+        listing = ("# Listing\n\n## Short summary\n\nNot in the page.\n\n## Full description\n\n"
+                   "### Credits\n\nBy **The Wizard of Odd**: [the shorts](https://www.youtube.com/@wizzardofodd), "
+                   "*all* credit <theirs> & more.\n\n- one\n  continued\n- two\n\n## Images\n\nNot in the page.\n")
+        page = listing_html.to_html(listing_html.description(listing))
+        self.assertEqual(page, '<h2>Credits</h2>\n<p>By <strong>The Wizard of Odd</strong>: '
+                               '<a href="https://www.youtube.com/@wizzardofodd">the shorts</a>, <em>all</em> credit '
+                               '&lt;theirs&gt; &amp; more.</p>\n<ul>\n  <li>one continued</li>\n  <li>two</li>\n</ul>\n')
+        # Only https links become anchors; anything else stays text.
+        self.assertNotIn("<a", listing_html.inline("[x](javascript:alert(1))"))
+        with self.assertRaisesRegex(ValueError, "no"):
+            listing_html.description("# Listing\n\n## Short summary\n\nText.\n")
 
 
 if __name__ == "__main__":

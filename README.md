@@ -103,13 +103,17 @@ python outfit.py deploy ash-court-coat
 This copies the verified pak to `mod_dir`, enables it in the configured profile,
 and preserves the first `modsettings.lsx.pre-outfits` backup. It refuses deployment
 while BG3 runs or when the source/pak has changed since the build. Test items are
-added to the tutorial chest through `TUT_Chest_Potions`; already-generated chest
-inventories may require a fresh test save.
+added to the tutorial chest through `TUT_Chest_Potions`. Derethee's bag also appeared
+in an existing save's chest (2026-11-20); other already-generated chest inventories
+may still need a fresh test save.
 
 To publish on mod.io, create a Larian Toolkit project, adopt its folder and UUID,
 then copy the verified build into its workspace with `python outfit.py toolkit <slug>`
 (add `--apply` after reading the dry run). See
-[the workflow](docs/windows-workflow.md#publish-through-the-larian-toolkit).
+[the workflow](docs/windows-workflow.md#publish-through-the-larian-toolkit). The
+[release steps](docs/windows-workflow.md#release-on-modio) cover the listing, the
+Toolkit's Publish and finishing the mod.io page; `tools/build_listing_html.py` turns a
+project's listing into the HTML for mod.io's description field.
 
 ## Recreate the toolchain
 

@@ -505,6 +505,65 @@ under `Data/Editor/Mods/<Folder>`, though (the bg3-data MCP's notes), so don't e
 stats there unless that copy has been generated and checked. The bg3-data MCP's `bg3_toolkit_export` and
 `bg3_toolkit_check` make and compare it.
 
+### Release on mod.io
+
+Directions from Bagception's and More Hirelings' releases
+(`C:\src\Bagception\docs\developer-handbook.md`,
+`C:\src\MoreHirelings\docs\publishing\modio-publishing-2.md`) and Larian's
+[publishing guide](https://docs.baldursgate3.game/Getting_Started%3A_Publishing_a_Mod).
+The listing copy lives with the project: `projects/dorothy/publishing/modio-listing.md`
+is a worked one. `python tools/build_listing_html.py <listing.md>` writes its full
+description as HTML for mod.io's description field (`--check` reports a stale copy).
+
+**Before the Toolkit**
+
+1. Settle the listing. The mod.io summary allows 250 characters. Keep the manifest's
+   `description`, which the in-game Mod Manager shows, in step with it.
+2. Test the exact content in game first: the Toolkit's last Publish Local pak, with
+   no second pak of the module in the Mods folder.
+3. If the manifest changed, raise its version above the workspace's, rebuild, and
+   sync (`python outfit.py toolkit <slug> --apply`) with the game and the Toolkit
+   closed.
+
+**Publish from the Toolkit** (the user's step, or the bg3-data MCP's `bg3_toolkit_ui`
+publish, only when the user asks)
+
+4. Open the project, go to Project Settings, and sign in to mod.io. The button reads
+   Logout once signed in. Check the Name, Author, Description and thumbnail.
+5. Click Publish. If it is disabled, run Publish Local first in the same Toolkit
+   session; that run stamps one more build number, which is expected (Bagception,
+   1.0.0.18 tested, 1.0.0.19 published).
+6. The Toolkit uploads the package, creates the mod.io page, and writes the module's
+   `PublishHandle` (its mod.io ID) into the workspace's `meta.lsx`. The sync keeps that
+   file, so later syncs keep the handle. Close the Toolkit.
+7. Audit the uploaded pak, which Publish also leaves in the Mods folder, against this
+   repository's build, as for any Publish Local: only the top-level `.loca`, the
+   re-saved `GUI/metadata.lsf` and `meta.lsx` may differ. Then raise the profile entry
+   to the published version.
+
+**Finish the page on mod.io.** The Toolkit's upload makes a page that is neither live
+nor public. Under your mods, edit it:
+
+8. Paste the summary and the description HTML (everything below its comment). Upload
+   the logo: the page's image is stored on mod.io, separately from the pak's. Set the
+   tags and add the gallery images.
+9. Under Files, wait for the upload to pass scanning, paste the release note as its
+   changelog, select it as the live file and use Go live.
+10. Set visibility to **Public**. More Hirelings 1.x went live as Private: live, but
+    visible only to its author.
+11. Record the mod.io ID, the URL, the version and the date in the listing's release
+    record.
+
+**Afterwards**
+
+12. The Mod Manager card shows the cover and the full description only once the mod
+    is on mod.io (More Hirelings 2). To test the mod.io download, move the Toolkit's
+    local pak out of the Mods folder first: the download arrives under another file
+    name, and two paks of one module must never load together.
+13. Commit the listing, its HTML and the release record.
+
+### Vanilla references
+
 For other vanilla references, search a package without unpacking all its contents:
 
 ```powershell
