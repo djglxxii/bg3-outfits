@@ -204,6 +204,78 @@ The last complete run (12:53) gave these results:
 The sneakers still need remodelling, and dye swaps and MSK channels other than
 `Cloth_Secondary` remain untested in game.
 
+## Dorothy open vest fronts, 1.0.0.13, deployed 2026-11-19
+
+After 1.0.0.12 the user asked for the vest to "naturally open a bit, like the
+sides are naturally falling open from her breasts". Until then the fronts
+followed the torso's contour below the bust.
+- **The change** (`tools/create_dorothy_vest.py`, `OPEN` and `OPEN_SIM`):
+  - Below z 1.40 each front is recut to hang from the bust: from each column's
+    most forward point down, it moves 0.6 of the way to plumb and out by up to
+    15 mm at the hem. Both fade out over the half of the panel nearest the side
+    seam. The user chose these values from four shown
+    (`projects/dorothy-outfit/review/vest-open-stage3.png`): "go with 0.6 / 15 mm
+    and save it". Plumb (1.0) looked boxy.
+  - Blender cloth then settles the recut panel for 150 frames, pinned above
+    z 1.40, against one envelope collider: the outermost skin or under-layer along
+    the chart's rays. Studs, folds and bows follow the settled shell. The right
+    half is mirrored.
+  - The hem corner moved 44 mm forward and 12 mm out. 269 vertices are free;
+    the largest move is 45.4 mm. After settling, edge lengths are 0.998–1.004×
+    the recut's.
+  - Why a recut: each front's hem is 50 mm wide and joins the back by a 38 mm
+    side seam. Dropped as it was, the inextensible cloth only swung the hem out
+    14 mm, whatever the bending stiffness. Blender 4.5 ignored `rest_shape_key`.
+    The garments themselves as colliders let the cloth through the corset, and an
+    envelope facing inward threw it through. The method is in the skill's
+    `references/modelling.md` ("Panels that hang off the body") and three rows of
+    `references/failure-modes.md`.
+- **Checks:**
+  - The generator is deterministic (two runs agree to 0.0 mm). `OPEN = False`
+    rebuilds 1.0.0.12's vest exactly. No crossings with any piece. The topology
+    is unchanged: 53,748 triangles in the joined mesh.
+  - **Skin and poses:** the vest, studs and bows were re-skinned with the
+    existing recipe (`tools/skin_dorothy_outfit.py`). Every one of the 25 poses
+    gives the same results as 1.0.0.12. The check was rerun on the saved, textured
+    workbench: `projects/dorothy-outfit/review/outfit-stage4-check.json`, fail 0,
+    warn 5. Posed renders: `vest-open-stage4-poses.png`. The rest-offset
+    95th percentile went from 15.2 to 23.5 mm, because the fronts now stand off.
+  - **UVs:** the cut changed edge lengths by 0.58–2.63×, so the atlas was
+    re-laid out (`tools/uv_dorothy_outfit.py`). Fill is 58.2%, with no flips,
+    zero-area faces or stretched islands. The gate reports one 0.7 px² overlap
+    inside the unchanged belt tip's island (faces 871 and 873). It was already in
+    1.0.0.12; the old raster missed it. Review:
+    `vest-open-stage5-checker.png`, `vest-open-stage5-uv-layout.png`.
+  - **Textures:** BM, NM, PM and MSK were rebaked (`tools/texture_dorothy_outfit.py`),
+    with the AO and fold curves redone. The corset and lace frill now darken where
+    the fronts hang away from them. The five dye base colours moved by under
+    1.5%. `Cloth_Secondary` now clips by 0.7% in red, because more of the corset
+    is in the fronts' shade (seen BM mean 0.903 → 0.898). That is under 1/255 in
+    sRGB, and it was left as it is. Review: `vest-open-stage6-before-after.png`,
+    `vest-open-stage6-textured.png`.
+  - **Export:** no FAIL. The warnings are 1.0.0.12's.
+- **Build:** the pak differs from 1.0.0.12's only in:
+  - the outfit GR2: the body mesh goes from 35,090 to 35,134 vertices (UV seams)
+    with the same 53,748 triangles, and the Ribbons mesh is unchanged at 420
+    vertices and 640 triangles;
+  - the outfit's BM, NM, PM and MSK (the atlas was repacked);
+  - the five dye base colours in the material bank;
+  - the visual bank's `BoundsMin`, by 0.4 mm;
+  - `Version64` (1.0.0.13).
+
+  The other LSF resources differ in bytes only; as LSX they are identical. The
+  boots, templates, stats and localization are unchanged. 44 unit tests pass.
+- **Deploy:** deployed with BG3 closed. The installed pak's hash matches the build,
+  and `modsettings.lsx` has one Dorothy entry at 1.0.0.13; the other 37 entries are
+  kept.
+- **Questions for the in-game test,** HUM_F, standing, walking, running, sitting,
+  arms forward:
+  1. Do the fronts read as falling open off the bust?
+  2. Do they stay outside the corset and its lace when she moves and bends?
+  3. Any new clipping at the armholes or the belt?
+- **In game** (the user, 2026-11-19): "Yes this looks great." The three questions
+  were not answered one by one. The open fronts are accepted.
+
 ## Dorothy skinned thigh tails, 1.0.0.12, deployed 2026-11-19
 
 On 1.0.0.11 the user reported: "the L is still there" (see 1.0.0.11, below). So

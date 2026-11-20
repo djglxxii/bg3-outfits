@@ -117,6 +117,24 @@ first) and test each against everything laid before it.
 **Bows and ribbons.** Lay the ribbon's width along the loop's sides so it reads as a flat band; stack
 layers along the strap; start tails inside the knot (docs §2, "Ribbon bows").
 
+**Panels that hang off the body** (open vest or jacket fronts falling off the bust, a skirt over the
+hips). A membrane relaxed onto the body follows its contour; real cloth bridges from the high point
+and hangs. `tools/create_dorothy_vest.py` (`OPEN`, 2026-11-19) does it in two steps:
+1. Recut the panel's free part to the hung shape: below each column's high point, move it part of the
+   way to plumb and out a little at the hem, fading toward the seam it joins. This is the cloth's new
+   rest shape.
+2. Settle that in Blender cloth (pinned above the free part) against one collider: an envelope of the
+   outermost skin or under-layer along the generator's own rays, a few tenths of a mm out. Then push
+   anything still too close out and mirror the half.
+
+Why both steps: the cloth keeps its edge lengths. A narrow panel joined by a short seam (the vest's
+50 mm hem) can only swing out when dropped, not hang forward, so the hang must be in the rest shape.
+Blender 4.5 ignored `rest_shape_key` for this, so the recut is the mesh itself. Two collider traps
+(failure-modes.md): thin garments as colliders let the cloth through them, and an envelope whose faces
+point inward throws the cloth through. Check each envelope face against the outward direction from
+the body axis and flip it if most face in. Afterwards check: determinism (two runs agree), no folded
+faces, no crossings, and that the switch off rebuilds the old mesh exactly.
+
 ## Symmetry: left first
 
 Build the left half (x > 0), then `ml.pair(left)`: all left faces, then the same faces mirrored with

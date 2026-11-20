@@ -364,6 +364,17 @@ elif PANELS == "vest":
         ("bow tails front", (0.25, 1, 0.15), (0.17, -0.03, 1.49), 0.2, (416, 416), "MATERIAL"),
         ("bow tails back", (0.25, -1, 0.15), (0.17, -0.04, 1.49), 0.2, (416, 416), "MATERIAL"),
     ]
+elif PANELS == "vestopen":
+    # Open fronts (2026-11-19): how far the vest's fronts stand off the corset below the bust, one row per sheet.
+    VIEWS = [
+        ("front", (0, 1, 0), (0, 0, 1.33), 0.36, (400, 460), "MATERIAL"),
+        ("side", (1, 0, 0), (0, 0.04, 1.33), 0.36, (400, 460), "MATERIAL", 0.17),
+        ("three-quarter", (0.7, 0.7, 0.12), (0, 0, 1.33), 0.36, (400, 460), "MATERIAL", 0.2),
+        ("from below", (0.35, 0.8, -0.5), (0.08, 0.06, 1.29), 0.26, (400, 460), "MATERIAL"),
+        # unclipped, so --textured (Cycles, which drops near-clip sections) keeps an angled view
+        ("front-left", (0.45, 0.9, 0.1), (0.03, 0.02, 1.33), 0.36, (400, 460), "MATERIAL"),
+        ("left front edge", (0.6, 1, -0.1), (0.1, 0.1, 1.30), 0.2, (400, 460), "MATERIAL"),
+    ]
 elif PANELS == "hardware":
     VIEWS = [
         ("front", (0, 1, 0), (0, 0, 1.27), 0.44, (480, 560), "MATERIAL"),

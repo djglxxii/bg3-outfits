@@ -50,6 +50,10 @@ POSES.update({
     "arms-forward-90": [("Shoulder_L", arm_axis("L", forward), 90), ("Shoulder_R", arm_axis("R", forward), 90)],
     "arms-back-35": [("Shoulder_L", arm_axis("L", forward), -35), ("Shoulder_R", arm_axis("R", forward), -35)],
     "arms-down-20": [("Shoulder_L", arm_axis("L", up), -20), ("Shoulder_R", arm_axis("R", up), -20)],
+    # the spine poses of tools/check_dorothy_outfit_poses.py (added 2026-11-19 for the vest's open fronts)
+    "bend-forward-36": [(s, lateral, -12) for s in ("Spine1_M", "Spine2_M", "Chest_M")],
+    "twist-36": [(s, up, 12) for s in ("Spine1_M", "Spine2_M", "Chest_M")],
+    "side-bend-24": [(s, forward, 8) for s in ("Spine1_M", "Spine2_M", "Chest_M")],
     "crouch": [("Hip_L", lateral, 75), ("Hip_R", lateral, 75), ("Knee_L", lateral, -110), ("Knee_R", lateral, -110)],
     "kneel": [("Hip_L", lateral, 95), ("Knee_L", lateral, -125), ("Hip_R", lateral, -10), ("Knee_R", lateral, -95)],
 })
@@ -64,8 +68,12 @@ for pose in ("rest", "arms-raised", "arms-up-100", "arms-forward-90", "arms-back
 THIGH, THIGH_SIDE = (0.108, 0.042, 0.70), (1, 0.7, 0.15)
 for pose in ("rest", "walk", "stride", "sit", "crouch", "kneel"):
     SHOTS[f"thighbow-{pose}"] = (pose, "DOR_StockingBows", THIGH, THIGH_SIDE, 0.40, 0.30, f"{pose}: left thigh bow")
+# open fronts (2026-11-19): the left vest front, which hangs off the bust, from the front-outer side
+VEST, VEST_SIDE = (0.11, 0.12, 1.30), (1, 0.85, 0.1)
+for pose in ("rest", "walk", "sit", "arms-down-20", "arms-forward-90", "bend-forward-36", "twist-36", "side-bend-24"):
+    SHOTS[f"vestfront-{pose}"] = (pose, "DOR_Vest", VEST, VEST_SIDE, 0.36, 0.12, f"{pose}: left vest front")
 SHOTS.update({
-    "sit-hip": ("sit", "DOR_Shorts", (-0.13, 0.08, 1.02), (-0.55, 1, 0.45), 0.42, 0.5, "sit: right hip crease"),
+    "sit-hip":("sit", "DOR_Shorts", (-0.13, 0.08, 1.02), (-0.55, 1, 0.45), 0.42, 0.5, "sit: right hip crease"),
     "crouch-hip": ("crouch", "DOR_Shorts", (-0.13, 0.08, 1.02), (-0.55, 1, 0.45), 0.42, 0.5,
                    "crouch: right hip crease"),
     "kneel-front": ("kneel", "DOR_Shorts", (0.0, 0.08, 0.97), (0.25, 1, 0.35), 0.50, 0.6, "kneel: front"),

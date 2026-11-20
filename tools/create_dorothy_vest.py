@@ -33,6 +33,17 @@ down the arm, with rays round it; the surface under each ray is the outermost of
 taut (its slope limited) so ribbons bridge the step at the vest's armhole edge. The parts are those of the
 thigh bows (create_dorothy_stocking_bows.py): a knot, two loops, two tails.
 
+Open fronts (2026-11-19, after 1.0.0.12; OPEN, OPEN_SIM): below z 1.40 each front falls open off the bust
+instead of following the torso. The shell's front patch is recut there: from each column's most forward
+point down, y moves `hang` (0.6) of the way to plumb and x moves out by up to `spread` (15 mm) at the hem,
+both fading out over the half of the panel nearest the side seam. Blender cloth then settles the recut panel
+for 150 frames (pinned above z 1.40, its rest shape the recut) against one envelope collider: the outermost
+skin or under-layer along the chart rays. The front hem is only 50 mm wide and joins the back by a 38 mm
+side seam, so without the recut, inextensible cloth only swings the hem out (14 mm) and can't hang forward.
+The garments themselves as colliders let the cloth through, and an envelope that faces inward throws it
+through, so the envelope's faces are checked against the outward horizontal direction from the torso axis.
+Folds, studs and bows follow the settled shell; the right half is mirrored. OPEN = False rebuilds 1.0.0.12.
+
 Folds (v3, 2026-11-19; references/folds.md): drag folds round the armholes, where the body field compresses
 as the arms move, most at the back (VFOLD: 30 mm apart, 3 mm deep, valleys held off the skin and the layers
 under). The fronts hang flat, as in the photo. Finer creases are in the normal map (TEX_FOLDS).
@@ -46,6 +57,7 @@ the thigh bows). The v1 pieces are moved to DOR_Garment_v1.
 """
 import json
 import math
+import os
 import sys
 import time
 from pathlib import Path
@@ -91,6 +103,18 @@ VFOLD = dict(spacing=30 * MM, depth=3.0 * MM, seed=0.008, stop=0.003, full=0.014
              bias=0.3, edge=6 * MM, skin_room=3.0 * MM, under_room=1.5 * MM)
 BAND_ROWS = 4            # back hem band: back-panel rows 0..3, z 1.246..1.275 [turnaround back view, 27 mm]
 UNDER = ("DOR_Corset", "DOR_CorsetLace", "DOR_Shorts", "DOR_Belt", "DOR_BeltLoops", "DOR_Buckle")
+# Open fronts (the user, 2026-11-19: the sides should be "naturally falling open from her breasts"; the relaxed
+# shell follows the corset in under the bust). Each front below z_pin is recut to hang from the bust: below
+# each column's most forward point it comes `hang` of the way to the plumb line and moves `spread` out to the
+# side at the hem, both fading toward the side seam (open fronts, below). Blender's cloth then settles it for
+# `frames` frames, `distance` off an envelope of the body and the layers under the vest; the back patch, the
+# seams and everything above z_pin stay where the relaxation put them. Denim-like stiffness. Plumb (hang 1.0)
+# looked boxy; hang 0.6 with spread 15 mm reads as fallen open (review/vest-open-stage3.png). OPEN = False
+# rebuilds 1.0.0.12's vest. DOR_VEST_OPEN='{"hang": 0.8}' (JSON) overrides OPEN_SIM for a preview. [all mine]
+OPEN = True
+OPEN_SIM = dict(z_pin=1.40, frames=150, quality=12, mass=0.3, tension=40.0, shear=40.0, bending=10.0,
+                air_damping=2.0, distance=3.0 * MM, env_psi=(40, 221, 1.0), env_h=(1.20, 1.4301, 0.0025),
+                env_off=0.5 * MM, hang=0.6, lean=0.0, w_cols=0.5, spread=15 * MM)
 
 # --- outline (left side) --------------------------------------------------------------------------
 FX = 0.091               # the fronts' edges [turnaround front view, +-30.4 px]
@@ -643,6 +667,141 @@ for _ in range(8):
         RAD[k] += amount
         verts[k] = Vector(O[k] + U[k] * RAD[k])
 shell_n = nv
+
+# =============================================================================== open fronts
+OPEN_SIM.update(json.loads(os.environ.get("DOR_VEST_OPEN", "{}")))
+open_info = {}
+if OPEN:
+    scene = bpy.context.scene
+    left_k = sorted({k for key, k in index.items() if key[0] == 1})
+    free_k = {k for key, k in index.items() if key[0] == 1 and key[1] == "F" and verts[k].z < OPEN_SIM["z_pin"]}
+    loc_of = {k: n for n, k in enumerate(left_k)}
+    # The cut: the relaxed fronts have too little cloth below the bust to hang (each front meets the back only at
+    # the 38 mm side seam, and its hem is 50 mm wide): dropped as they are, they only swung 14 mm out at the hem,
+    # still following the corset in, whatever the bending stiffness (0.1-10). So the cloth starts from a hung
+    # shape and takes it as its rest shape. Below each front column's most forward point the cloth comes
+    # forward to the plumb line from it, leaned back by `lean`, by the fraction `hang` of the way, and out to
+    # the side by `spread` at the hem (in proportion to the drop); columns near the side seam move less
+    # (smoothstep over the first `w_cols` of the panel's width).
+    col_of = {k: (key[2], key[3]) for key, k in index.items() if k in free_k}
+    apex = {}
+    for k, (j, i) in col_of.items():
+        if i not in apex or verts[k].y > verts[apex[i]].y:
+            apex[i] = k
+    hung = {k: verts[k].copy() for k in left_k}
+    z_hem = verts[V("F", 0, NF_U)].z
+    for k, (j, i) in col_of.items():
+        a, p = verts[apex[i]], verts[k]
+        if p.z < a.z:
+            plumb = a.y - (a.z - p.z) * math.tan(math.radians(OPEN_SIM["lean"]))
+            w = fl.smoothstep(0.0, OPEN_SIM["w_cols"], i / NF_U)
+            down = min(1.0, (a.z - p.z) / max(1e-6, a.z - z_hem))
+            hung[k] = Vector((p.x + OPEN_SIM["spread"] * w * down, p.y + max(0.0, plumb - p.y) * w * OPEN_SIM["hang"],
+                              p.z))
+    # The cloth starts from the hung shape, which is also its rest shape. (Starting from the relaxed shell with
+    # the hung shape as rest_shape_key gave the relaxed run's result exactly: Blender 4.5 ignored the key.)
+    sim_me = bpy.data.meshes.new("DOR_VestOpenSim")
+    sim_me.from_pydata([hung[k] for k in left_k], [], [tuple(loc_of[k] for k in f) for f in left])
+    sim = bpy.data.objects.new(sim_me.name, sim_me)
+    scene.collection.objects.link(sim)
+    pin = sim.vertex_groups.new(name="DOR_Pin")
+    for k in left_k:
+        pin.add([loc_of[k]], 0.0 if k in free_k else 1.0, "REPLACE")
+    cloth = sim.modifiers.new("DOR_Cloth", "CLOTH")
+    st = cloth.settings
+    st.vertex_group_mass = pin.name
+    st.quality, st.mass, st.air_damping = OPEN_SIM["quality"], OPEN_SIM["mass"], OPEN_SIM["air_damping"]
+    st.tension_stiffness = st.compression_stiffness = OPEN_SIM["tension"]
+    st.shear_stiffness, st.bending_stiffness = OPEN_SIM["shear"], OPEN_SIM["bending"]
+    # The collider is one envelope round the torso: along each horizontal chart ray, the outermost of the skin
+    # and the layers under the vest. With the layers themselves as colliders the cloth went through the corset
+    # (2026-11-19 first runs; their facings face inward, a likely cause).
+    env_psi = np.radians(np.arange(*OPEN_SIM["env_psi"]))
+    env_h = np.arange(*OPEN_SIM["env_h"])
+    env_v = []
+    for h in env_h:
+        for psi in env_psi:
+            o, d = chart_ray(psi, h)
+            hit = bvh.ray_cast(o, d, 0.5)
+            r = max(hit[3] if hit[0] is not None else 0.0, outer_hit(o, d) or 0.0) + OPEN_SIM["env_off"]
+            env_v.append(o + d * r)
+    n_psi = len(env_psi)
+    env_f = [(j * n_psi + i, j * n_psi + i + 1, (j + 1) * n_psi + i + 1, (j + 1) * n_psi + i)
+             for j in range(len(env_h) - 1) for i in range(n_psi - 1)]
+
+    def facing_out(f):
+        c = sum((env_v[k] for k in f), Vector()) / len(f)
+        out_ = c - torso_axis(min(c.z, Z_SPH))
+        out_.z = 0.0
+        return ml.newell(env_v, f).dot(out_) > 0
+    if sum(facing_out(f) for f in env_f) < len(env_f) / 2:
+        env_f = [tuple(reversed(f)) for f in env_f]
+    open_info["envelope_out"] = round(sum(facing_out(f) for f in env_f) / len(env_f), 3)
+    coll = bpy.data.collections.new("DOR_VestOpenColliders")
+    scene.collection.children.link(coll)
+    cm = bpy.data.meshes.new("DOR_VestOpenEnvelope")
+    cm.from_pydata(env_v, [], env_f)
+    co_ = bpy.data.objects.new(cm.name, cm)
+    coll.objects.link(co_)
+    co_.modifiers.new("Collision", "COLLISION")
+    co_.collision.thickness_outer = 0.0005
+    co_.collision.thickness_inner = 0.02
+    cs = cloth.collision_settings
+    cs.use_collision, cs.collection, cs.distance_min = True, coll, OPEN_SIM["distance"]
+    cs.collision_quality, cs.use_self_collision = 4, False
+    cloth.point_cache.frame_start, cloth.point_cache.frame_end = 1, OPEN_SIM["frames"]
+    frames = scene.frame_start, scene.frame_end, scene.frame_current
+    try:
+        scene.frame_start, scene.frame_end = 1, OPEN_SIM["frames"]
+        for fr in range(1, OPEN_SIM["frames"] + 1):
+            scene.frame_set(fr)
+        ev = sim.evaluated_get(bpy.context.evaluated_depsgraph_get())
+        settled = [Vector(v.co) for v in ev.data.vertices]
+    finally:
+        scene.frame_start, scene.frame_end = frames[:2]
+        scene.frame_set(frames[2])
+        bpy.data.objects.remove(sim, do_unlink=True)
+        bpy.data.meshes.remove(sim_me)
+        for ob in list(coll.objects):
+            me_ = ob.data
+            bpy.data.objects.remove(ob, do_unlink=True)
+            bpy.data.meshes.remove(me_)
+        bpy.data.collections.remove(coll)
+    before = {k: verts[k].copy() for k in free_k}
+    pushed = 0
+    for k in free_k:
+        p = settled[loc_of[k]]
+        for _ in range(4):                   # the shell's own clearances: off the skin, off the layers under it
+            loc, nrm, _, _ = bvh.find_nearest(p)
+            s = (p - loc).dot(nrm)
+            q, _, _, t = utree.find_nearest(p)     # the corset's facings face in: go by the direction to p
+            if s >= tmin[k] and t >= near_u[k]:
+                break
+            p = p + nrm * max(0.0, tmin[k] - s)
+            if t < near_u[k]:
+                p = q + (p - q).normalized() * near_u[k]
+            pushed += 1
+        verts[k] = p
+        m = verts[MIR[k]]
+        m.x, m.y, m.z = -p.x, p.y, p.z
+    def ratios(ref):
+        r = np.array([(verts[a] - verts[b]).length / (ref[a] - ref[b]).length for a, b in E
+                      if (a in free_k or b in free_k) and (ref[a] - ref[b]).length > 1e-9])
+        return round(float(r.min()), 3), round(float(r.max()), 3)
+    relaxed = {k: before.get(k, verts[k]) for k in range(nv)}
+    edge_rows = [(before[k], verts[k]) for k in (V("F", j, NF_U) for j in range(NV + 1)) if k in free_k]
+    open_info.update(free=len(free_k), pushed=pushed,
+                     moved_mm=round(max((verts[k] - before[k]).length for k in free_k) / MM, 1),
+                     cut_vs_relaxed=ratios(relaxed), settled_vs_rest=ratios({**relaxed, **hung}),
+                     front_edge_mm=[(round(b.z / MM), round(b.x / MM), round(b.y / MM), "->", round(a.z / MM),
+                                     round(a.x / MM), round(a.y / MM)) for b, a in edge_rows[::4] + edge_rows[-1:]])
+    _fn = [ml.newell(verts, f).normalized() for f in shell]
+    _vn = [Vector() for _ in range(nv)]
+    for f, n in zip(shell, _fn):
+        for k in f:
+            _vn[k] += n
+    open_folded = [i for i, f in enumerate(shell) if _fn[i].dot(sum((_vn[k] for k in f), Vector()).normalized()) < 0.3]
+    assert not open_folded, f"{len(open_folded)} vest faces fold over after the open fronts' drop"
 
 # =============================================================================== folds
 # The user (2026-11-19): "fabric creases around joints". The vest barely compresses in foldlib's pose set: only
@@ -1206,6 +1365,7 @@ if HANG:
 bowpts = lb["knot"] + lb["loop+1"] + lb["loop-1"]
 print("OUT bow L extent mm: x %.0f y %.0f z %.0f" % tuple((max(getattr(v, a) for v in bowpts) -
                                                           min(getattr(v, a) for v in bowpts)) / MM for a in "xyz"))
+print(f"OUT open fronts ({OPEN_SIM}): {open_info}")
 print(f"OUT folds: {vfold_info}")
 print(f"OUT self crossings {own}; pairs {pairs or 'none'}")
 if "--where" in ARGS:                 # where the self crossings are: region tags, polygons and positions

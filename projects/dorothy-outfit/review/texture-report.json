@@ -1,7 +1,7 @@
 {
   "denim": {
     "amplitude_mm_per_sd": 0.0161,
-    "texels": 4853783
+    "texels": 4841632
   },
   "shorts_lines": {
     "90": 74,
@@ -14,26 +14,26 @@
     "104": 96,
     "(105, 'top')": 152,
     "105": 152,
+    "91": 39,
     "(106, 'top')": 8,
     "106": 302,
-    "(106, 'bottom')": 11,
-    "91": 39
+    "(106, 'bottom')": 11
   },
   "belt": {
     "grain_amplitude_mm_per_sd": 0.0303,
-    "chamfer_texels": 111376
+    "chamfer_texels": 109813
   },
   "satin": {
     "corset_amplitude": 0.0039,
     "ribbon_amplitude": 0.0023
   },
   "corset": {
-    "side_seam_arc_mm": 171.1,
+    "side_seam_arc_mm": 130.0,
     "channel_pitch_mm": 38.0
   },
   "embroidery": {
-    "texels": 54343,
-    "knots": 2343,
+    "texels": 53513,
+    "knots": 2307,
     "mean_srgb": [
       0.255,
       0.34,
@@ -70,11 +70,11 @@
     "net_pitch_mm": 2.771,
     "pull_stretch": {
       "clip_mm": [
-        114.5,
-        79.4,
+        109.3,
+        79.6,
         787.9
       ],
-      "texels": 39160
+      "texels": 38801
     }
   },
   "knit": {
@@ -85,49 +85,49 @@
     "Shorts": {
       "curves": 24,
       "length_mm": 3452,
-      "texels_near": 2534879,
-      "texels_half_depth": 405755,
+      "texels_near": 2497560,
+      "texels_half_depth": 399794,
       "profile": "soft",
       "height_mm_p5_p95": [
         -1.74,
         1.26
       ],
-      "tilt_deg_half_depth": 11.38
+      "tilt_deg_half_depth": 11.37
     },
     "Stockings": {
       "curves": 66,
       "length_mm": 4584,
-      "texels_near": 363573,
-      "texels_half_depth": 39515,
+      "texels_near": 358186,
+      "texels_half_depth": 38940,
       "profile": "crease",
       "height_mm_p5_p95": [
         -0.09,
         0.42
       ],
-      "tilt_deg_half_depth": 13.66
+      "tilt_deg_half_depth": 13.65
     },
     "Vest": {
       "curves": 54,
       "length_mm": 1680,
-      "texels_near": 681765,
-      "texels_half_depth": 41104,
+      "texels_near": 671635,
+      "texels_half_depth": 40504,
       "profile": "crease",
       "height_mm_p5_p95": [
         -0.17,
         0.55
       ],
-      "tilt_deg_half_depth": 12.19
+      "tilt_deg_half_depth": 12.18
     }
   },
   "wrinkles": {
-    "texels": 2987170,
+    "texels": 2943099,
     "height_mm_p5_p95": [
       -0.53,
       0.59
     ]
   },
   "drag": {
-    "texels": 1189026,
+    "texels": 1171539,
     "height_mm_p5_p95": [
       -2.29,
       2.35
@@ -136,132 +136,130 @@
   "welt_pull": {
     "L": {
       "clip_mm": [
-        114.5,
-        79.4,
+        109.3,
+        79.6,
         787.9
       ],
-      "texels": 59134
+      "texels": 59243
     }
   },
-  "stitch_texels": 36620,
+  "stitch_texels": 36227,
   "height_steps": {
     "DOR_Stockings": 3,
-    "DOR_Shorts": 1,
-    "DOR_ShortsLace": 11,
-    "DOR_Corset": 211,
-    "DOR_CorsetLace": 6,
-    "DOR_Vest": 3
+    "DOR_ShortsLace": 12,
+    "DOR_Corset": 208,
+    "DOR_CorsetLace": 3
   },
   "height_steps_fold_regions": {
-    "Shorts": 1,
-    "Stockings": 1,
-    "Vest": 1
+    "Shorts": 0,
+    "Stockings": 3,
+    "Vest": 0
   },
   "nm_tilt_deg": {
-    "denim": 5.37,
-    "corset": 1.76,
+    "denim": 5.34,
+    "corset": 1.75,
     "embroidery": 8.57,
     "ribbons": 1.21,
-    "lace": 4.25,
+    "lace": 4.24,
     "welt": 2.41,
-    "knit": 4.29,
-    "garters": 4.6,
-    "belt": 3.1,
+    "knit": 4.28,
+    "garters": 4.57,
+    "belt": 3.03,
     "metal": 0.5
   },
   "regions": {
     "Cloth_Primary": {
-      "texels": 4853783,
+      "texels": 4841632,
       "bm_mean_srgb": 0.727,
       "roughness_mean": 0.849,
       "dye_unclipped": [
-        0.1266,
-        0.2854,
-        0.5999
+        0.1265,
+        0.2852,
+        0.5995
       ],
       "clipped": false
     },
     "Cloth_Secondary": {
-      "texels": 4327120,
-      "bm_mean_srgb": 0.903,
-      "roughness_mean": 0.62,
+      "texels": 4278402,
+      "bm_mean_srgb": 0.898,
+      "roughness_mean": 0.619,
       "dye_unclipped": [
-        0.9968,
-        0.9119,
-        0.8291
+        1.0068,
+        0.921,
+        0.8374
       ],
-      "clipped": false
+      "clipped": true
     },
     "Leather_Primary": {
-      "texels": 262897,
-      "bm_mean_srgb": 0.58,
+      "texels": 259007,
+      "bm_mean_srgb": 0.577,
       "roughness_mean": 0.31,
       "dye_unclipped": [
-        0.6052,
-        0.2544,
-        0.1554
+        0.613,
+        0.2577,
+        0.1574
       ],
       "clipped": false
     },
     "Metal_Primary": {
-      "texels": 27720,
-      "bm_mean_srgb": 0.86,
+      "texels": 27259,
+      "bm_mean_srgb": 0.858,
       "roughness_mean": 0.335,
       "dye_unclipped": [
-        0.6735,
-        0.6526,
-        0.6735
+        0.6759,
+        0.655,
+        0.6759
       ],
       "clipped": false
     },
     "Accent_Color": {
-      "texels": 370993,
-      "bm_mean_srgb": 0.812,
+      "texels": 364259,
+      "bm_mean_srgb": 0.813,
       "roughness_mean": 0.427,
       "dye_unclipped": [
-        0.2554,
-        0.4583,
-        0.6849
+        0.2553,
+        0.458,
+        0.6845
       ],
       "clipped": false
     }
   },
   "colours_linear": {
     "Cloth_Primary": [
-      0.1266,
-      0.2854,
-      0.5999
+      0.1265,
+      0.2852,
+      0.5995
     ],
     "Cloth_Secondary": [
-      0.9968,
-      0.9119,
-      0.8291
+      1.0,
+      0.921,
+      0.8374
     ],
     "Leather_Primary": [
-      0.6052,
-      0.2544,
-      0.1554
+      0.613,
+      0.2577,
+      0.1574
     ],
     "Metal_Primary": [
-      0.6735,
-      0.6526,
-      0.6735
+      0.6759,
+      0.655,
+      0.6759
     ],
     "Accent_Color": [
-      0.2554,
-      0.4583,
-      0.6849
+      0.2553,
+      0.458,
+      0.6845
     ]
   },
   "undyed_texels": 0,
   "alpha": {
-    "DOR_Stockings": 5.5,
-    "DOR_ShortsLace": 12.01,
-    "DOR_CorsetLace": 17.28
+    "DOR_Stockings": 5.49,
+    "DOR_ShortsLace": 12.02,
+    "DOR_CorsetLace": 17.3
   },
   "clear_block_px": {
     "x": 3040,
-    "y_from_bottom": 3776,
+    "y_from_bottom": 3712,
     "size": 160
   }
 }
