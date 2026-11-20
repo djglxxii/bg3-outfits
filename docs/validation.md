@@ -241,8 +241,20 @@ synced.
     A second apply a second later found nothing to copy and only backed up `meta.lsx`
     again (`20261120-141246/`).
   - A dry run afterwards finds all 60 files matching.
-  - Installed is still the Toolkit's 1.0.0.24. The next Publish Local will make
-    1.0.0.26.
+- **Publish Local 1.0.0.26** (the user, 14:14): 60 files, ours minus the top-level
+  `.loca`.
+  - As at 1.0.0.22 and 1.0.0.24, only `GUI/metadata.lsf` and `meta.lsx` differ from
+    ours. `metadata.lsf` is re-saved with the same eight entries, the bag's two
+    included. `meta.lsx` has Version64 1.0.0.26, MD5 `7f46dfe6…` and the two `Script`
+    entries.
+  - The bag's icons, the two-cell corset sheet and the logo are byte-identical to ours.
+    The logo is the zoomed thumbnail.
+  - The profile entry was raised from 1.0.0.24 to 1.0.0.26, with BG3 and the Toolkit
+    closed. Its MD5 was set to the new meta's, as the game itself had written for
+    1.0.0.24. The other 38 entries are unchanged, and the backup is in
+    `projects/dorothy/dist/deployment-backups/20261120-141537/`.
+  - The workspace is now at 1.0.0.26, so `bundle.json` must reach 1.0.0.26 or more
+    before the next sync.
 - **Publish logo replaced:** at the user's request, 1.0.0.25 ships
   `art/modio/Derethee-thumbnail-zoomed-1920x1080.png` instead of the first thumbnail.
   - It is a closer edit of the first: 1920 × 1080 RGB, 3.5 MB.
