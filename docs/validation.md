@@ -232,6 +232,17 @@ The user made the mod.io thumbnail from `projects/dorothy/thumbnail-brief.md`. I
   - The replaced files are backed up in `projects/dorothy/toolkit-backup/20261120-132537/`.
   - The installed pak is still the Toolkit's 1.0.0.22. The next Publish Local will
     make 1.0.0.24, with the logo.
+- **Publish Local 1.0.0.24** (the user, 13:27): 56 files, ours minus the top-level
+  `.loca`. Its `mod_publish_logo.png` is byte-identical to the source, and the
+  Toolkit project now has `thumbnail.png`.
+  - As at 1.0.0.22, only `GUI/metadata.lsf` (re-saved) and `meta.lsx` (Version64
+    1.0.0.24, MD5 `3d5bece8…`) differ from ours.
+  - The items are the same as in 1.0.0.22, so in-game results for that build hold.
+  - The profile entry was raised from 1.0.0.22 to 1.0.0.24, with BG3 closed. The
+    other 37 entries are unchanged, and the backup is in
+    `projects/dorothy/dist/deployment-backups/20261120-133740/`.
+  - The workspace is now at 1.0.0.24, so `bundle.json` must reach 1.0.0.24 or more
+    before the next sync.
 
 ## Derethee Outfit Publish Local, 1.0.0.22, 2026-11-20
 
