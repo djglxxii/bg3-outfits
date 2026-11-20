@@ -1,0 +1,124 @@
+# Icons, thumbnail and release
+
+The steps and file facts are in `docs/windows-workflow.md`: "Custom inventory icons", "Publish
+through the Larian Toolkit" and "Release on mod.io". This guide adds what Derethee's release
+taught (2026-11-20), the judgment calls and the user's standing rules. The worked examples are
+`projects/dorothy/icon-brief.md`, `projects/dorothy/thumbnail-brief.md` and
+`projects/dorothy/publishing/modio-listing.md`.
+
+## 1. Art the user generates from a brief
+
+The user makes icons and the mod.io thumbnail with their own image model. Your part is the
+brief: what to deliver, what to attach, a shared prompt, and the checks after generating.
+
+- **What to attach.** Renders of the actual in-game models (`tools/render_dorothy_icon_refs.py`
+  writes each project's `review/icon-reference.png`), or a character sheet rebuilt from in-game
+  screenshots (`projects/dorothy/art/promo/Derethee-360-Tpose.png`, local and untracked). Never attach the source's photos
+  or video frames: they show a real person and are someone else's work. Never attach Larian art.
+- **Characters from the source.** Paint them as originals. Derethee's thumbnail brief kept its
+  witch clear of the 1939 film's and *Wicked*'s designs, and named neither in the prompt.
+- **Item icons.** One PNG per item in `art/icon/`: 1024 × 1024 RGBA, every corner at alpha 0,
+  the item filling 90–95% of the square, the same camera and light across the set. No text,
+  frame, slot square, floor, shadow or body. Look at each one at 64 px: the items of a set must
+  differ by silhouette and colour alone.
+- **Container icon.** A `loot.json` container can have its own icon in `art/container-icon/`,
+  with the same rules. Derethee's is a wicker picnic basket with the outfit draped over it.
+- **Thumbnail format, every outfit** (the user, 2026-11-20). Show an example character wearing
+  the outfit, beside each item shown on its own and labelled with its in-game name, under the
+  mod's title. The model is `projects/dorothy/art/modio/Derethee-items-explained-1920x1080.png`.
+  A painted scene can go in the gallery instead. Deliver a 1920 × 1080 PNG. mod.io takes JPG or
+  PNG, at most 8 MB and at least 512 × 288, preferably 16:9. Look at it at 320 × 180, mod.io's
+  smallest copy.
+- **After generating.** Check every piece against the real outfit, counts included (six
+  buttons, the stocking bows, the boot soles). An image of a different outfit misleads the
+  people who download it. Keep only the final PNG in the repo; drafts go in the untracked
+  `art/promo/`.
+- **Hidden text.** Image-model PNGs can carry their prompt in a text chunk. Derethee's cover,
+  gallery image and bag-icon source each held a `Generation` chunk. The `art/modio` PNG ships
+  byte for byte in the pak and is uploaded to mod.io, and so are gallery images. Check them for
+  `tEXt`, `iTXt` and `zTXt` chunks, and offer to strip them. Strip at chunk level: keep `IHDR`,
+  `iCCP`, `IDAT` and `IEND`, so pixels and colour profile stay identical. Back up the originals
+  first. Icons are converted to DDS, so their PNG chunks don't ship.
+- **Never say in public text that art was AI-generated**, and don't propose a disclosure line.
+  The user objects to advertising it. Leave it out of listings, release notes, credits and Mod
+  Manager text.
+
+## 2. Player-facing text
+
+- **Name bodies the way the game does.** Write "Body Type 1 humans, elves, half-elves, drow and
+  tieflings", never internal keys like `HUM_F`. That goes for tooltips (the `description` in
+  `outfit.json` and `loot.json`, changed under the existing handles), the Mod Manager text and
+  the listing.
+- **Which bodies wear a HUM_F mesh.** The builder copies the parent's race map, so these bodies
+  reach the HUM_F mesh through `DefaultParent` Human Female:
+  - Elf and drow females share one equipment race.
+  - Half-elf and tiefling females.
+
+  Human, elf, tiefling and half-elf women (Shadowheart) were seen wearing Derethee. Every other
+  body shows the parent's vanilla look: males; Human Strong Female and with it half-orc,
+  dragonborn and strong-tiefling females; githyanki, dwarf, halfling and gnome females. Name
+  only bodies seen in game. Say plainly when one is inferred, until someone looks.
+- **Credit the design's creator** in four places: the summary, the description's opening
+  paragraph, a Credits section with a link, and the Mod Manager text. Keep the credit in every
+  update.
+- **The Mod Manager description** is the manifest's `description` (`bundle.json` for a bundle).
+  Make it the mod.io summary word for word, at most 250 characters.
+- **Companion mods.** A helpful optional mod is mentioned in the text, not listed as a mod.io
+  dependency. Derethee points to the user's own Tutorial Chest: Camped Out for games already in
+  progress. Repeat that mod's caveats: its chest clears what's left inside on every load.
+- **Tags** claim only what was tested: races seen, and "Patch N Tested" only for the patch the
+  release was tested on.
+- **The listing file.** Copy Derethee's layout: Credit, Settings, Module metadata, Short
+  summary, Full description, Images, First release note, Release record and Review questions.
+  `python tools/build_listing_html.py <listing.md>` writes the description HTML, and `--check`
+  reports a stale copy. Put open decisions under Review questions, then record the user's answer
+  quoted and dated.
+
+## 3. The Toolkit cycle
+
+mod.io takes mods only from Larian's Toolkit. Once a mod has a Toolkit project:
+
+1. **Adopt the Toolkit's identity once.** Copy the Toolkit's folder name and UUID into the
+   manifest. After that, `outfit.py deploy` is no longer how the mod is installed: the Toolkit's
+   Publish Local pak, which has the same file name, is what gets tested. Retire any older pak of
+   the outfit and its profile entry. Dorothy.pak was still installed and enabled beside the new
+   module.
+2. **For each change:**
+   - Raise the manifest's version above the workspace's; each Publish Local adds one to the
+     build number. Then rebuild.
+   - Run `python outfit.py toolkit <slug>`, the dry run. Expect every LSF to show as "changed"
+     after a rebuild, because Divine's bytes vary. Derethee has 17.
+   - Run `--apply` once, with BG3 and `Glasses.exe` (the Toolkit) closed. A second run only
+     makes another backup.
+3. **The user runs Publish Local. Then audit its pak:**
+   - Extract it and our pak with Divine `extract-package`, using absolute paths. Extract to a
+     short folder, or compare with `find` and `sha256sum`: Python's `rglob` and `is_file`
+     silently skipped icon paths of 260 characters or more and reported a file "missing" that
+     was there.
+   - The only allowed differences: no top-level `.loca`, a re-saved `GUI/metadata.lsf`, and
+     `meta.lsx`. `meta.lsx` gains the next build number, the pak's MD5, two `Script` entries and
+     `PublishHandle`.
+   - Check the logo is byte-identical to `art/modio`, and read the tooltip text.
+4. **Raise the profile entry.** In `modsettings.lsx`, set the module's `ModuleShortDesc` to the
+   pak's `Version64` and the meta's `MD5`, with BG3 and the Toolkit closed.
+   - Back up the file first, to `projects/<slug>/dist/deployment-backups/<timestamp>/`.
+   - Write a temporary file and replace the original with it.
+   - Confirm every other entry is unchanged. The game rewrites the profile itself, so count the
+     entries again each time.
+5. **Test in game** with the Toolkit's pak as the only pak of the module.
+6. **Publish** only when the user explicitly asks. They usually press it themselves. Then audit
+   the uploaded pak the same way, record the `PublishHandle` (the mod.io ID), and finish the
+   page with the workflow's steps 8–11.
+
+`Version64` is `major << 55 | minor << 47 | revision << 31 | build`; 1.0.0.28 is
+36028797018963996.
+
+## 4. Who does what
+
+- The user generates art, runs the Toolkit (Publish Local and Publish) and finishes the mod.io
+  page.
+- You write the briefs and the listing, rebuild, sync, audit each pak, raise the profile entry,
+  and record each step in `docs/validation.md`.
+- Writes to the game's `Data` folder or the profile happen only with the game and the Toolkit
+  closed.
+- Commit only when asked.

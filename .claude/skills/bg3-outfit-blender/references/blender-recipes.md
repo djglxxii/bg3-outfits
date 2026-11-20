@@ -197,6 +197,17 @@ n-gons in UV space, refuse folded UV triangles, then read the GLB back with
 `bpy.ops.export_scene.dos2de_gltf(filepath=...\HUM_M.gr2, use_selection=True)`. Keep only one format
 per body in `art/mesh/`.
 
+**With a cloth part**, the GLB holds two skinned meshes: the joined garment and the cloth mesh
+(Dorothy's `HUM_F_ARM_<Module>_Ribbons`). Both sit on the same armature and are both selected.
+- Give the cloth mesh its `COLOR_0` pin paint as the active and render colour attribute, and set
+  `ls_properties.cloth`.
+- With `export_materials="NONE"`, the exporter writes colours only through the "no material"
+  switch: `export_vertex_color="ACTIVE", export_active_vertex_color_when_no_material=True`.
+- Only the cloth mesh has a colour attribute, so only it gets `COLOR_0`.
+- Run `check_garment.py` on each mesh, with `cloth=True` for the cloth one.
+
+`tools/export_dorothy.py` (`split_off`, `paint_cloth`) is the worked example.
+
 To check an export before building, run the builder's own conversion and read the result back:
 
 ```powershell
@@ -205,7 +216,8 @@ $div = "tools\external\lslib\Packed\Tools\Divine.exe"
 & $div -g bg3 -a convert-model -s <out.GR2> -d <back.gltf> -i gr2 -o gltf
 ```
 
-Then confirm that `back.gltf` has 1 mesh, 1 primitive, `JOINTS_0` and `WEIGHTS_0`, and 1 skin.
+Then confirm that `back.gltf` has one mesh per exported mesh (two with a cloth part), one primitive
+each, `JOINTS_0` and `WEIGHTS_0`, and one skin.
 Write both files to the scratchpad, not to the repo.
 
 The committed `art/source/<BODY>.blend` must not contain Larian geometry. Save the export scene's

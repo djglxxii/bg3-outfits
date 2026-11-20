@@ -10,6 +10,10 @@ Where each fact comes from:
 - **wiki**: bg3.wiki, Modding:Meshes (Blender).
 - **study**: what six well-made Toolkit mods ship (`docs/third-party-mod-study.md`, patterns in
   `mod-patterns.md`). This is file evidence, not an in-game test here.
+- **tested**: reproduced and fixed here, in Blender, a script or a pak audit.
+- **in game**: seen by the user in game, as recorded in `docs/validation.md`.
+- **Bagception**, **MoreHirelings**: the user's released mods (`C:\src\Bagception`,
+  `C:\src\MoreHirelings`) and their publishing notes.
 
 ## In game
 
@@ -18,7 +22,7 @@ Where each fact comes from:
 | Item has its name and stats but nothing is drawn when worn | Banks were loose in `Content/*.lsf` rather than `Content/[PAK]_<Module>/` | The builder now writes `[PAK]_<Module>`. Check `outfit.py list` | repo |
 | Invisible after a re-export | Mesh or model node names changed, so `ObjectID`/`Template` no longer match | Rebuild: the builder reads the names back from the GR2 | UM; the builder handles it |
 | Worn item shows the parent's vanilla look | Body not covered by a custom mesh falls back to parent visuals. Or a placeholder visual GUID | Add a mesh for that body, or accept the fallback knowingly | repo, UM |
-| An unfitted race shows nothing at all | The builder writes race entries for fitted bodies only. Toolkit mods and vanilla copy the parent's whole race map, so a per-race fallback is unverified | Fit that body, or plan the builder change in `mod-patterns.md` §2. Test every race the user cares about | study |
+| An unfitted race shows nothing at all | A pak built before 2026-11-20 wrote race entries for fitted bodies only. The builder now copies the parent's whole race map, as Toolkit mods and vanilla do, and refuses to build without `reference/game/RootTemplates.lsx` | Rebuild with the current builder. On Derethee 1.0.0.26–1.0.0.28, elf, tiefling and half-elf females wore the HUM_F mesh, and other bodies showed the vanilla camp clothes | study, in game |
 | You can see through a skirt, sleeve, collar or hood from some angles | Single-sided `CHAR_BASE` culls back faces, so the inside is invisible | `"shader": "CHAR_BASE_AlphaTest_2S"` in `material.json`, with BM alpha solid where the cloth is opaque. The studied mods use two-sided shaders throughout | study; culling unconfirmed |
 | A heel, sole, hat brim, circlet or buckle bends or wobbles | Transferred weights blend several bones across a part that should be stiff | One influence on one bone (recipes §2a) | study |
 | Vanilla skin pokes through tight boots, stockings or gloves when moving | The limb is still drawn under the garment | Loosen the fit and pose-test. The mods' fix is to mask `feet`/`shins`/`knees` and ship a trimmed skin piece, which needs multi-mesh builder support (`mod-patterns.md` §2) | study, vanilla |
@@ -42,7 +46,7 @@ Where each fact comes from:
 | A cloth part passes into a limb when it moves | The limb has no cloth collider (HUM_F's body set covers only the legs and torso) | Give the visual its own snug set in `art/cloth_collider.json` (`tools/fit_dorothy_colliders.py`, preview with `tools/preview_dorothy_cloth.py colliders=fitted`). Works for the arms in game (Dorothy 1.0.0.10) | game data, preview, in game |
 | A dye does nothing | The colour name isn't a parameter of the shader. Or the BM is strongly coloured where the dye should apply | Use exact parameter names (`Cloth_Primary`...). Make the BM neutral and light in dyed areas. Only pink and teal on `Cloth_Secondary` are proven in game | repo |
 | A dye recolours only part of the item, or looks muddy | MSK leaves parts black (undyed), or the BM carries hue | The studied mods' BMs are greyscale (saturation ≤ 0.02), and their MSKs put every texel in a dye region | study |
-| Change not visible after deploy | Old pak still loaded, the chest inventory was already generated, or the version wasn't bumped | Bump `version`, redeploy with the game closed, test in a fresh save | repo |
+| Change not visible after deploy | Old pak still loaded, the chest inventory was already generated, or the version wasn't bumped. After adopting a Toolkit identity the module's folder changes, so the old pak stays installed and enabled beside the new one (Dorothy.pak beside Derethee, 2026-11-20) | Bump `version`, redeploy with the game closed. Move the old pak out and remove its profile entry. Try a fresh save if the chest was already generated; Derethee's bag did reach an existing save's chest | repo |
 | A garment looks smooth, like moulded plastic, though it fits and its seams and weave read | No creases where the body bends under it. Dorothy 1.0.0.5's denim NM had a mean tilt of 3°, against about 15° on vanilla `HUM_F_ARM_ChainShirt_A_Pants`, whose folds sit at the crotch and knees | Take the folds' places from the body's compression field over a pose set (`foldlib`, `folds.md`), and their look from a mod the user likes. Put only outline-changing folds (gathers, pulled edges, loose drape) in the mesh, the rest in the NM, and tune with `scripts/nm_bands.py` against the reference | repo |
 | The folds look odd in game: evenly spaced lines banked in one zone, smooth cloth above them | Creases traced close together (Dorothy 1.0.0.6's shorts: 12 mm) with sharp valleys, plus modelled folds on close-fitting cloth. Their in-band tilt matched vanilla's 14.5°, so the number hid it | Take spacing, profile and coverage from a reference the user chose (the Dolphin Shorts: soft folds 48 mm apart, drag folds fanning from the crotch, faint wrinkles everywhere), keep fitted cloth's folds out of the mesh, and compare per panel with `nm_bands.py`: tilt, share over 8°, heights and wavelength (`folds.md` §5). Dorothy 1.0.0.7 did this, and in game the user found the shorts far more natural | repo |
 
@@ -63,6 +67,18 @@ Where each fact comes from:
 | `Textures are present without a custom mesh` | Maps in `art/textures/` but no mesh | Add the mesh or remove the maps | builder |
 | Packing silently omits files | Staging under a dot-prefixed directory | Use `build-` staging. The builder already does | repo |
 | `[FATAL] Cannot proceed without absolute path [E2]` | Divine was given a relative `-s` or `-d` path (in a study script or by hand) | Pass absolute paths (`Path.resolve()`); from Git Bash, `cygpath -wa` | repo |
+
+## Icons, the Toolkit and release
+
+| Symptom | Cause | Fix | Source |
+|---|---|---|---|
+| `toolkit` refuses: "The Toolkit's version is newer than the build's" | Each Publish Local adds one to the workspace's build number | Raise the manifest's version above the workspace's, rebuild, then sync | builder |
+| The sync lists every LSF as changed after a rebuild that changed nothing in them | Divine doesn't write LSF byte-identically from run to run; the converted content is the same | Expected (17 on Derethee). Apply once | repo |
+| A Publish Local audit reports a file missing that the pak listing shows | The extracted path was 260 characters or more, and Python's `rglob`/`is_file` skipped it without an error | Extract to a short folder, or compare with `find` and `sha256sum` (`release.md` §3) | tested |
+| A shipped image carries its generator's prompt | Image-model PNGs can hold a `tEXt`/`iTXt` chunk (Derethee's `Generation`). The `art/modio` PNG ships byte for byte and goes to mod.io | Strip the text chunks, keeping `IHDR`, `iCCP`, `IDAT` and `IEND`; back up first (`release.md` §1) | tested |
+| A dark halo round an icon, or magenta blocks in it | Resizing on straight alpha, or Pillow's DXT5 writer | The builder resizes on premultiplied alpha, refills clear pixels and compresses with texconv (`docs/windows-workflow.md`, "Custom inventory icons") | Bagception |
+| The Mod Manager card lacks the cover or the full description | Both appear only once the mod is on mod.io; locally the card shows `mod_publish_logo.png` and the summary | Expected before release (More Hirelings 2) | MoreHirelings |
+| The mod.io page keeps the old image after a new upload | The page's logo is stored on mod.io, apart from the pak's `mod_publish_logo.png` | Upload the new image on the website too | Bagception |
 
 ## Blender
 

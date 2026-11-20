@@ -33,6 +33,7 @@ Library: `scripts/skinlib.py` (`import skinlib as sl`). Worked examples:
 | On a bending surface, touching it | lace facings, straps, eyelets, appliqués | That surface's, then fitted (`sl.fit_to_surface`) |
 | Strands that touch | laces, fringe, tassels | Fitted or copied, then `sl.spatial_smooth` |
 | Hanging | skirts, flaps, coat tails | The body's, then smoothed across the panel (recipes §2) |
+| Cloth | ribbon tails and loose parts that should swing | Skinned like what they hang from, in their own mesh flagged Cloth, with pin paint (below) |
 | Rigid | soles, heels, hat brims, buckles, plates | One bone, one influence (recipes §2a), or a position function that comes out single-bone there |
 | Over a masked region | a boot's foot, a glove's hand | A position function by bone heads and measured blends; nearest-face copies hit the wrong part |
 
@@ -64,6 +65,30 @@ weights, before_mm, after_mm = sl.fit_to_surface(sl.world_verts(part), surf_vert
 Report `before_mm` and `after_mm` (largest misfit with copied weights, then fitted). It can't fix a
 surface that bulges between its own vertices: put an edge loop on the surface where the part ends,
 so the steep part of a weight ramp lies off it (a stage-3 change; Dorothy's `LACE_RING_AHEAD`).
+
+## Cloth parts
+
+The facts are in `docs/windows-workflow.md`, "Fit and skin original art": the Cloth flag, the
+`COLOR_0` pin paint, `ClothProxyMapping` and the cloth colliders. Dorothy's bow tails are the worked
+example. They were tried in game from 1.0.0.8 to 1.0.0.12, and `docs/validation.md` has each step.
+
+- **A cloth part is still skinned.** Give it the weights of what it hangs from, and put it in its
+  own mesh with `ls_properties.cloth` set.
+- **Paint `COLOR_0` red 0 where the part is pinned and 1 where it is free**, with nothing in
+  between, as the Deathstalker does. Pin every connected part somewhere.
+  `check_garment.py --cloth` checks both.
+- **Pin what should rest on the body.** End the pin where a plumb drop clears the body, lifted a few
+  mm there, and leave no outward kick where the pin ends. In game, the free part drops from where
+  the pin ends: a tail pinned on top of the shoulder fell into the arm, and one kicked out of its
+  knot hung like an upside-down L. Preview the drop with `tools/preview_dorothy_cloth.py` before a
+  build.
+- **Arms need the garment's own colliders.** HUM_F's body set has no arm capsules, so the cloth
+  passes into a moving arm. Fit a snug set into `art/cloth_collider.json` with
+  `tools/fit_dorothy_colliders.py`. It works in game from 1.0.0.10.
+- **Near the thigh, ship the part skinned.** The body's leg capsules stand 4–6 cm off the thigh and
+  act on a mod's cloth whatever its own set holds. They push the tail out into an L. Shape such
+  parts with a Blender cloth drop (`tools/bake_dorothy_thigh_tails.py`) and ship them skinned in the
+  settled shape. They look right in game from 1.0.0.12.
 
 ## Bind
 

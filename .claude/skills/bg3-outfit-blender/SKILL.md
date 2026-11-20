@@ -4,10 +4,13 @@ description: >-
   Author Baldur's Gate 3 clothing and armour art in Blender for this repository's outfit pipeline:
   planning a garment, fitting it to the vanilla body references, transferring skin weights, UV
   unwrapping, painting BG3 texture maps (BM/NM/PM/MSK) and dye masks, exporting GLB/GR2, checking the
-  mesh before export, then building, deploying and testing with outfit.py. Use it whenever the user
-  works on an outfit's mesh, .blend, weights, UVs, textures, materials or export; starts a new outfit
-  or adds a body (HUM_F, HUM_M, GTY_F...); or reports clipping, stretching, invisible or flat-looking
-  items in game, or Divine/GR2/build errors about meshes, even if they don't name Blender.
+  mesh before export, then building, deploying and testing with outfit.py, and releasing it (item
+  icons, the mod.io thumbnail and listing, the Larian Toolkit sync, Publish Local audits). Use it
+  whenever the user works on an outfit's mesh, .blend, weights, UVs, textures, materials or export;
+  starts a new outfit or adds a body (HUM_F, HUM_M, GTY_F...); asks for an icon or thumbnail brief,
+  a mod.io listing or a Toolkit sync for an outfit; or reports clipping, stretching, invisible or
+  flat-looking items in game, or Divine/GR2/build errors about meshes, even if they don't name
+  Blender.
 ---
 
 # BG3 outfit art in Blender
@@ -50,7 +53,7 @@ changes: `create_<outfit>_<piece>.py`, `skin_<outfit>_<item>.py`, `uv_<outfit>_<
 `texture_<outfit>_<item>.py`, `export_<outfit>.py`. Review and check helpers sit beside them:
 `render_<outfit>_review.py` (review sheets, textured previews), `check_<outfit>_<item>_poses.py` and
 `render_<outfit>_poses.py` (stage 4), and `compare_<outfit>_turnaround.py` (a drawn reference sheet).
-The Dorothy scripts are the worked examples. The garment-independent steps are libraries in
+The Dorothy scripts are the worked examples. That outfit shipped as Derethee, and in the user's words it "turned out very good" (2026-11-20). Its projects (`projects/dorothy*`) are the model for every stage, from plan to release. The garment-independent steps are libraries in
 `scripts/`, each with a stage guide in `references/`:
 
 | Stage | Library | Guide |
@@ -91,7 +94,7 @@ Mask only regions the mesh actually covers. Otherwise the body vanishes with not
 Settle these in the plan too (`references/mod-patterns.md` §1):
 - **Shader.** Use `CHAR_BASE_AlphaTest_2S` when the camera can see inside the garment (skirts, open sleeves, collars, hoods). The studied mods use two-sided shaders even for opaque cloth.
 - **Dye regions.** Give every part a dye channel unless the user wants it fixed. The studied mods leave no texel undyed.
-- **Other bodies.** The builder maps only fitted bodies, and the fallback for the others is unverified, so tell the user which races will need a check. For several bodies, plan one topology refitted per body, so one texture set serves all.
+- **Other bodies.** The builder copies the parent's race map and swaps in only the fitted bodies. A HUM_F fit is therefore also worn by elf, drow, half-elf and tiefling females, through `DefaultParent`; every other body shows the parent's vanilla look. Derethee showed both in game (`references/release.md` §2 has the list). Tell the user which bodies that leaves on vanilla, and which still need a look in game. To cover more bodies, plan one topology refitted per body, so one texture set serves all.
 - **Map size and UV sharing.** One item has one atlas: 2048 or 4096 (Dorothy's boots use 4096). Decide whether mirrored halves share UVs (vanilla footwear does) and which parts need unique texels (`references/uv-layout.md`).
 - **Triangle budget.** No self-imposed limit. Match the reference, and cap at the largest comparable item in `docs/third-party-mod-study.md`. Examples: Phantom's camp-body item, 68,968 for its body, belt and panties; Phantom's boots, 61,544; the qmdrss dress, about 43,600 for all its HUM_F pieces. Name the example that sets the cap and give its measured count. The builder exports one mesh: past 65,535 vertices it needs 32-bit indices, which this pipeline hasn't tested. Dorothy's boots have 0.79 exported vertices per triangle.
 - **The details** (`references/garment-details.md`). Go through the checklist and give each detail a place: mesh, NM or BM. It covers faint wrinkles over the whole garment, soft folds where the body bends, weave, seams and stitch rows, turned edges, gathers, pulls at clips and ties, hardware, and layer clearances. When the user names a mod they like, measure it first: extract it, render it beside yours, and run `scripts/nm_bands.py`. Don't reason out a look the user can point to.
@@ -154,7 +157,7 @@ Put `shader`, `normal_encoding`, `colors` and `mask_slots` in `art/material.json
 **7. Export.** Export from a scene holding only the garment and its armature, both visible. Use the export recipe in `references/blender-recipes.md`. `tools/export_dorothy.py` is the worked example. Write `projects/<slug>/art/mesh/<BODY>.glb` (one format per body). The committed `art/source/<BODY>.blend` must not contain the vanilla body.
 - Check that the export list matches the item's collection.
 - For textured items, keep the real UVs. Split n-gons in UV space (`uvlib.uv_ear_clip`). Refuse triangles folded within their UV island (`check_garment._uv_winding`, `references/uv-layout.md`). Refuse triangles wound against their side only when every part is a mirrored pair. Unique parts at x < 0 (a placket, a buckle) are wound that way on purpose.
-- Read the GLB back: `python scripts/inspect_build.py glb <file>`. The exporter splits vertices at UV seams, so the file has more vertices than Blender reports: Dorothy's clothes have 29,980 in Blender and 35,738 in the GLB, 0.66 per triangle; the boots 0.79. Past 65,535 it needs 32-bit indices, which are untested here.
+- Read the GLB back: `python scripts/inspect_build.py glb <file>`. The exporter splits vertices at UV seams, so the file has more vertices than Blender reports. Dorothy's v2 clothes had 29,980 in Blender and 35,738 in the GLB. The shipped Derethee clothes GLB holds 35,134 vertices for 53,748 triangles (0.65 per triangle), plus the 420-vertex cloth ribbon mesh. The boots run at 0.79. Past 65,535 it needs 32-bit indices, which are untested here.
 - Re-exporting a finished item proves nothing until you compare it. Use `inspect_build.py glb-compare <old> <new>`, since the bytes can differ when the content doesn't. Restore the committed file when no change was intended.
 
 Gate: `check_garment.py` reports no FAIL in the export scene, there are no folded UV triangles, and the vertex count is in range. Explain each WARN to the user. Expected WARNs: shared UVs on mirrored halves, one-off parts against their side, and faces toward the body that earlier checks already explained.
@@ -167,7 +170,7 @@ Gate: `check_garment.py` reports no FAIL in the export scene, there are no folde
 
 Gate: the build succeeds and the listing has the visual, material and texture banks under `Content/[PAK]_<Module>/`.
 
-**9. Deploy and test in game.** Only when the user asks, and only with BG3 closed: `python outfit.py deploy <slug>`. It refuses while the game runs. When checking processes yourself, the `bg3-data-mcp` processes are the data tool, not the game. Afterwards, `inspect_build.py deployed projects/<slug>` should show the installed pak matching the build, one mod-list entry at the new version, and the other mods kept. Items arrive in the tutorial chest; an old save may need a fresh one. Ask the user to check on every supported body:
+**9. Deploy and test in game.** Only when the user asks, and only with BG3 closed: `python outfit.py deploy <slug>`. It refuses while the game runs. When checking processes yourself, the `bg3-data-mcp` processes are the data tool, not the game. Afterwards, `inspect_build.py deployed projects/<slug>` should show the installed pak matching the build, one mod-list entry at the new version, and the other mods kept. Once the mod has adopted a Larian Toolkit identity, test the Toolkit's Publish Local pak instead: sync, audit it and raise the profile entry (`references/release.md` §3). Never let two paks of one module load. Items arrive in the tutorial chest. Derethee's bag also appeared in an existing save's chest; if a change doesn't show, try a fresh save. Ask the user to check on every supported body:
 - visible when worn
 - fit while walking, running, sitting and in combat
 - body hiding
@@ -177,6 +180,14 @@ Gate: the build succeeds and the listing has the visual, material and texture ba
 - for cut-outs, real holes where planned and none elsewhere
 
 **10. Record.** Add what was learned to `docs/validation.md` and the project README: facts verified in game, open problems, current file state. Record what the user actually confirmed. A short "looks good" confirms what they saw, not each question; list what is still unconfirmed (often single dye channels and close-ups). Add new failure causes to `references/failure-modes.md`, and update the memory notes for the outfit.
+
+**11. Release.** Method: `references/release.md`. Steps: `docs/windows-workflow.md`, "Custom inventory icons", "Publish through the Larian Toolkit" and "Release on mod.io".
+- Write the icon and thumbnail briefs; the user generates the images. Every thumbnail shows an example character wearing the outfit beside each item on its own, named.
+- Write the listing.
+- Sync, then audit each Publish Local pak.
+- The user publishes, and only on their own say-so.
+
+Public text names bodies in the game's terms, credits the design's creator, and never mentions how the art was made. Gate: the user has seen the Toolkit's pak in game, and the listing's review questions are answered.
 
 ## The pre-export check
 
@@ -215,7 +226,7 @@ How to read the results:
 
 ## Limits of this pipeline
 
-The builder makes one skinned mesh with one material per body and a single LOD. It copies the parent's full race map, replacing only the fitted bodies (merged 2026-11-20; on Derethee 1.0.0.26, elf and tiefling females wore the HUM_F mesh and other bodies the parent's vanilla look in game). It makes a custom inventory icon from one PNG in `art/icon/`, and one for a `loot.json` container from `art/container-icon/` (`docs/windows-workflow.md`, "Custom inventory icons"; built 2026-11-20, working in game since Derethee 1.0.0.26), or keeps the vanilla icons without them. It can add further skinned meshes on that same material, and maps those flagged Cloth for the game's cloth simulation (`docs/windows-workflow.md`; built 2026-11-19, swinging in game since Dorothy 1.0.0.8), with the garment's own cloth colliders from `art/cloth_collider.json` (arm capsules working in game since Dorothy 1.0.0.10). It does not make:
+The builder makes one skinned mesh with one material per body and a single LOD. It copies the parent's full race map, replacing only the fitted bodies (merged 2026-11-20). In game on Derethee 1.0.0.26–1.0.0.28, elf, tiefling and half-elf females wore the HUM_F mesh, and other bodies the parent's vanilla look. It packs the mod.io logo from one PNG in `art/modio/` and syncs the build into a Larian Toolkit workspace (`python outfit.py toolkit`). It makes a custom inventory icon from one PNG in `art/icon/`, and one for a `loot.json` container from `art/container-icon/` (`docs/windows-workflow.md`, "Custom inventory icons"; built 2026-11-20, working in game since Derethee 1.0.0.26), or keeps the vanilla icons without them. It can add further skinned meshes on that same material, and maps those flagged Cloth for the game's cloth simulation (`docs/windows-workflow.md`; built 2026-11-19, swinging in game since Dorothy 1.0.0.8), with the garment's own cloth colliders from `art/cloth_collider.json` (arm capsules working in game since Dorothy 1.0.0.10). It does not make:
 - several materials per item, including skin pieces under footwear
 - forced dye presets
 - virtual-texture or VertCut shaders
@@ -232,6 +243,7 @@ It uses a different, Collada-based pipeline, so treat it as leads to verify, not
 - `references/blender-recipes.md`: tested bpy snippets for weight transfer, weight smoothing, rigid parts, posing, the export scene and GLB export, and preview.
 - `references/failure-modes.md`: symptom → cause → fix, for in-game, Divine, builder and Blender problems. Read it as soon as something goes wrong.
 - `references/mod-patterns.md`: what well-made Toolkit mods do, split into what works in today's pipeline and what needs builder work.
+- `references/release.md`: stage 11. It covers the briefs for item icons, the container icon and the mod.io thumbnail, which follows the user's standard format, and hidden PNG text. It also covers player-facing text (body names, credit, the summary, tags, companion mods), the Toolkit cycle (version, sync, Publish Local audit, profile entry) and who does what.
 - `references/reference-matching.md`: replicating an outfit from a reference image or photo. Covers the feature inventory, same-depth ratios, scaling to the body, a camera solved from landmarks, renders from that camera over the photo, and iterating on the residuals. §8 studies a model mod for the cloth's surface (folds, wrinkles, weave). Its scripts are `scripts/photo_match.py` (also `sample` for colour targets), `scripts/render_from_camera.py`, `scripts/landmarks_from_empties.py` and `scripts/compare_sheet.py`.
 - `scripts/inspect_build.py` (system Python): reads back GLBs (counts, index size, content comparison), built DDS headers, and the deployed pak and mod-list entry. Read-only.
 - `scripts/nm_bands.py` (system Python): measures a normal map's folds and weave separately, per panel (a rectangle or a mask). It reports fold tilt, heights, fold wavelength and weave tilt. Use it to compare a garment with a reference mod's NM. Read-only.

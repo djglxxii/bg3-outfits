@@ -18,6 +18,14 @@ setting-up-a-repo.md describes Linux; its Wine/Proton advice does not apply here
 - Check inheritance against local game data. Do not invent root-template UUIDs,
   equipment race GUIDs, combat parents or body compatibility. Record factual
   discoveries in docs; keep full extracts only in reference/game/.
+- Keep `docs/developer-handbook.md` as the running record of what you learn about
+  making outfits: discoveries, tips and tricks, dead ends, tooling quirks, and how
+  the user likes to work. Add an entry when you learn something, not at the end of
+  the task, because context summaries drop the details. Keep entries short and
+  dated, and link the evidence (a validation.md section, commit, file or
+  measurement) rather than copying it. The handbook is the inbox for revising the
+  skills in `.claude/skills/` and the docs: when an entry is folded into one, mark
+  where it went instead of deleting it.
 - Do not give camp clothes an AC or change their vanity slot. Armour inherits
   a verified combat parent unless the authored manifest deliberately overrides AC.
 - Public LSX compiles to LSF; Mods/<Module>/meta.lsx stays LSX. English localization
