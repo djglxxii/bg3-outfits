@@ -1,0 +1,87 @@
+{
+ "comment": "Dorothy's cloth colliders (arms), fitted to HUM_F_NKD_Body_A by tools/fit_dorothy_colliders.py; positions in the game's bone frames (tools/cloth_colliders.py). The arm capsules keep the shoulder tails out of the arms in game (1.0.0.10); the HUM_F body's own leg capsules act on a mod's cloth too (1.0.0.11, docs/validation.md).",
+ "pad_mm": 3.0,
+ "limbs": [
+  "arms"
+ ],
+ "bodies": {
+  "HUM_F": {
+   "spheres": [
+    {
+     "name": "Shoulder_L",
+     "bone": "Shoulder_L",
+     "position": [
+      -0.0,
+      0.003076,
+      -0.009379
+     ],
+     "radius": 0.0539,
+     "links": []
+    },
+    {
+     "name": "Elbow_L",
+     "bone": "Elbow_L",
+     "position": [
+      0.000963,
+      0.005795,
+      -0.010705
+     ],
+     "radius": 0.0396,
+     "links": [
+      "Shoulder_L"
+     ]
+    },
+    {
+     "name": "Wrist_L",
+     "bone": "Wrist_L",
+     "position": [
+      -0.0,
+      0.001081,
+      0.007219
+     ],
+     "radius": 0.0237,
+     "links": [
+      "Elbow_L"
+     ]
+    },
+    {
+     "name": "Shoulder_R",
+     "bone": "Shoulder_R",
+     "position": [
+      -0.0,
+      -0.003057,
+      0.009467
+     ],
+     "radius": 0.0539,
+     "links": []
+    },
+    {
+     "name": "Elbow_R",
+     "bone": "Elbow_R",
+     "position": [
+      -0.000973,
+      -0.005777,
+      0.010925
+     ],
+     "radius": 0.0396,
+     "links": [
+      "Shoulder_R"
+     ]
+    },
+    {
+     "name": "Wrist_R",
+     "bone": "Wrist_R",
+     "position": [
+      -0.0,
+      -0.001082,
+      -0.007185
+     ],
+     "radius": 0.0237,
+     "links": [
+      "Elbow_R"
+     ]
+    }
+   ]
+  }
+ }
+}

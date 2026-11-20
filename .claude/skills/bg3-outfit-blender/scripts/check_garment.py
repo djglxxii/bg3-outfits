@@ -5,7 +5,7 @@ Headless (exits non-zero when any check fails):
     tools\\bin\\blender.cmd --background <scene.blend> --python-exit-code 1 ^
         --python .claude\\skills\\bg3-outfit-blender\\scripts\\check_garment.py -- ^
         --garment HUM_F_ARM_AshCourtCoat_Body [--body HUM_F_NKD_Body_A_Mesh] ^
-        [--no-poses] [--json projects\\<slug>\\review\\garment-check.json]
+        [--no-poses] [--cloth] [--json projects\\<slug>\\review\\garment-check.json]
 
 Live Blender through the Blender MCP (execute_blender_code):
 
@@ -84,7 +84,7 @@ def _world_bvh(obj, depsgraph):
 
 # --------------------------------------------------------------------------- structure
 
-def _check_structure(r: Report, garment, rig) -> None:
+def _check_structure(r: Report, garment, rig, cloth: bool = False) -> None:
     mods = _armature_modifiers(garment)
     if len(mods) != 1 or mods[0].object is None:
         r.add("fail", "one armature modifier", f"found {len(mods)}; the garment must be skinned to one vanilla skeleton")
@@ -142,9 +142,14 @@ def _check_structure(r: Report, garment, rig) -> None:
             problems.append(f"lod_distance={lp.lod_distance} (a non-zero LOD0 distance with no next tier vanishes at range)")
         if lp.rigid:
             problems.append("rigid=True on a skinned garment")
-        if lp.cloth:
-            problems.append("cloth=True (cloth physics is not implemented by this repo's builder)")
+        if lp.cloth and not cloth:
+            problems.append("cloth=True on a mesh not checked as cloth: export cloth parts as their own mesh "
+                            "and check it with check(..., cloth=True)")
+        if cloth and not lp.cloth:
+            problems.append("cloth=False on the cloth mesh: the game simulates only meshes flagged Cloth")
         r.add("fail" if problems else "ok", "BG3 mesh properties", "; ".join(problems))
+    if cloth:
+        _check_cloth_paint(r, garment)
 
     if not garment.name.endswith("_Body") or "_ARM_" not in garment.name:
         r.add("warn", "object name", f"{garment.name}: the docs use {{PREFIX}}_ARM_{{Module}}_Body")
@@ -488,7 +493,56 @@ def _check_poses(r: Report, garment, rig, body) -> None:
 
 # --------------------------------------------------------------------------- entry points
 
-def check(garment_name: str, body_name: str | None = None, poses: bool = True) -> dict:
+def _check_cloth_paint(r: Report, garment) -> None:
+    """A cloth mesh's COLOR_0 red is its paint: 1 free, 0 pinned to the skin, nothing between (the
+    Deathstalker's cloth and Dorothy's, the only paint this pipeline has tried in game; qmdrss and vanilla's
+    cloth proxies grade it, docs/windows-workflow.md). Every connected part needs a pinned vertex, or the
+    simulation lets it fall away from the body."""
+    me = garment.data
+    ca = me.color_attributes.active_color
+    if ca is None:
+        r.add("fail", "cloth paint", "the cloth mesh has no active colour attribute for COLOR_0 (red: 1 free, 0 pinned)")
+        return
+    red = [0.0] * len(me.vertices)
+    seen = [False] * len(me.vertices)
+    if ca.domain == "POINT":
+        for i, d in enumerate(ca.data):
+            red[i], seen[i] = d.color[0], True
+    else:
+        for li, loop in enumerate(me.loops):
+            v = loop.vertex_index
+            if seen[v] and abs(red[v] - ca.data[li].color[0]) > 1e-3:
+                r.add("fail", "cloth paint", f"vertex {v} has different paint on its corners")
+                return
+            red[v], seen[v] = ca.data[li].color[0], True
+    between = sum(1 for x in red if 1e-3 < x < 1 - 1e-3)
+    parent = list(range(len(me.vertices)))
+
+    def root(a):
+        while parent[a] != a:
+            parent[a] = parent[parent[a]]
+            a = parent[a]
+        return a
+    for e in me.edges:
+        parent[root(e.vertices[0])] = root(e.vertices[1])
+    pinned = {root(i) for i, x in enumerate(red) if x < 0.5}
+    parts = {root(i) for i in range(len(red))}
+    loose = len(parts - pinned)
+    free = sum(1 for x in red if x >= 0.5)
+    r.metric("cloth_free_vertices", free)
+    r.metric("cloth_pinned_vertices", len(red) - free)
+    problems = []
+    if between:
+        problems.append(f"{between} vertices painted between 0 and 1 (this pipeline has only tried 0 or 1 in game; qmdrss and vanilla's cloth proxies grade it)")
+    if loose:
+        problems.append(f"{loose} of {len(parts)} parts have no pinned vertex and would fall away")
+    if not free:
+        problems.append("no free vertex: nothing to simulate")
+    r.add("fail" if problems else "ok", "cloth paint",
+          "; ".join(problems) or f"{free} free, {len(red) - free} pinned, {len(parts)} parts all pinned somewhere")
+
+
+def check(garment_name: str, body_name: str | None = None, poses: bool = True, cloth: bool = False) -> dict:
     garment = bpy.data.objects.get(garment_name)
     r = Report(garment_name)
     if garment is None or garment.type != "MESH":
@@ -500,7 +554,7 @@ def check(garment_name: str, body_name: str | None = None, poses: bool = True) -
     rig = mods[0].object if mods else None
     r.metric("vertices", len(garment.data.vertices))
     r.metric("faces", len(garment.data.polygons))
-    _check_structure(r, garment, rig)
+    _check_structure(r, garment, rig, cloth)
     _check_materials_uvs(r, garment)
     _check_weights(r, garment, rig)
     _check_geometry(r, garment)
@@ -536,8 +590,9 @@ def _main(argv: list[str]) -> None:
     parser.add_argument("--body")
     parser.add_argument("--no-poses", action="store_true")
     parser.add_argument("--json", type=Path)
+    parser.add_argument("--cloth", action="store_true", help="the mesh is a Cloth mesh: check its paint")
     args = parser.parse_args(argv)
-    data = check(args.garment, args.body, poses=not args.no_poses)
+    data = check(args.garment, args.body, poses=not args.no_poses, cloth=args.cloth)
     print(format_report(data))
     print("GARMENT_CHECK_JSON=" + json.dumps(data))
     if args.json:

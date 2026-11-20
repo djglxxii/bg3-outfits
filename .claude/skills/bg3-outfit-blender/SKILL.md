@@ -95,7 +95,7 @@ Settle these in the plan too (`references/mod-patterns.md` §1):
 - **Map size and UV sharing.** One item has one atlas: 2048 or 4096 (Dorothy's boots use 4096). Decide whether mirrored halves share UVs (vanilla footwear does) and which parts need unique texels (`references/uv-layout.md`).
 - **Triangle budget.** No self-imposed limit. Match the reference, and cap at the largest comparable item in `docs/third-party-mod-study.md`. Examples: Phantom's camp-body item, 68,968 for its body, belt and panties; Phantom's boots, 61,544; the qmdrss dress, about 43,600 for all its HUM_F pieces. Name the example that sets the cap and give its measured count. The builder exports one mesh: past 65,535 vertices it needs 32-bit indices, which this pipeline hasn't tested. Dorothy's boots have 0.79 exported vertices per triangle.
 - **The details** (`references/garment-details.md`). Go through the checklist and give each detail a place: mesh, NM or BM. It covers faint wrinkles over the whole garment, soft folds where the body bends, weave, seams and stitch rows, turned edges, gathers, pulls at clips and ties, hardware, and layer clearances. When the user names a mod they like, measure it first: extract it, render it beside yours, and run `scripts/nm_bands.py`. Don't reason out a look the user can point to.
-- **Hanging parts.** Skirts, long ribbon tails and loose panels have no cloth physics here. Check a skirt's hem circumference against the walking and running stride. Keep free-hanging tails short, or lay them on a surface and weight them to what they rest on (`references/skinning.md`).
+- **Hanging parts.** Skirts, long ribbon tails and loose panels are skinned, unless they go in a Cloth mesh (below), which swings in game (Dorothy 1.0.0.8, `docs/validation.md`). The game drops a free part from where its pin ends, stopped only by cloth colliders. HUM_F's body set has none on the arms, so give the garment its own snug set in `art/cloth_collider.json`, fitted with `tools/fit_dorothy_colliders.py`; its arm capsules work in game (Dorothy 1.0.0.10). The body set's leg capsules stand 4–6 cm off the thigh and act on a mod's cloth whatever its own set holds (Dorothy 1.0.0.11). They push a free part near the thigh out, and it hangs like an upside-down L. Ship parts that hang close to the thigh skinned. If they should look hung, shape them with a cloth drop first (`tools/bake_dorothy_thigh_tails.py`; Dorothy 1.0.0.12 looks right in game; `docs/validation.md`, `docs/windows-workflow.md`). Then pin the part that should rest on the body, end the pin where a plumb drop clears it, and leave no outward kick at the pin's end. On 1.0.0.8 a tail pinned on top of the shoulder fell into the arm, and one kicked out of its knot hung like an upside-down L. Preview the drop with Blender's cloth before a build (`tools/preview_dorothy_cloth.py`). Check a skirt's hem circumference against the walking and running stride. Keep skinned free-hanging tails short, or lay them on a surface and weight them to what they rest on (`references/skinning.md`).
 - **Finished items that read this one.** A generator that reads another piece's live mesh ties the two together. Dorothy's boots read the stocking. Freeze such inputs to a data file before rebuilding the piece they come from (`references/modelling.md`, pitfalls).
 - **From a reference image:** the feature inventory, with counts of repeated parts (studs, buttons, bows, loops), and the proportions (`references/reference-matching.md` §1–3).
 
@@ -183,7 +183,7 @@ Gate: the build succeeds and the listing has the visual, material and texture ba
 `scripts/check_garment.py` is read-only. It restores the pose and never saves.
 
 It checks:
-- **Structure:** one Armature modifier, the armature visible, unique bone export order, no other unparented meshes on the same skeleton in the scene, and `ls_properties` set to LOD 0, distance 0, not rigid, no cloth.
+- **Structure:** one Armature modifier, the armature visible, unique bone export order, no other unparented meshes on the same skeleton in the scene, and `ls_properties` set to LOD 0, distance 0, not rigid, no cloth. With `--cloth` (`check(..., cloth=True)`), the mesh must be flagged Cloth, and its active colour attribute is checked as cloth paint: red 0 or 1 only, every connected part pinned somewhere.
 - **Material and UVs:** one material, UV area on every face, overlaps, texel density, and folded UV triangles. A folded triangle is an exported triangle wound against the rest of its UV island; it samples the texture mirrored, so it FAILs. Triangles wound against the majority on their side of the body give a WARN, which is fine for islands mirrored on purpose.
 - **Weights:** every vertex weighted, at most 4 influences, normalized.
 - **Geometry:** degenerate and self-intersecting faces. Vertex and triangle counts are reported as metrics.
@@ -215,9 +215,8 @@ How to read the results:
 
 ## Limits of this pipeline
 
-The builder makes one skinned mesh with one material per body, a single LOD and the vanilla inventory icon. It does not make:
-- cloth physics
-- several meshes or materials per item, including skin pieces under footwear
+The builder makes one skinned mesh with one material per body, a single LOD and the vanilla inventory icon. It can add further skinned meshes on that same material, and maps those flagged Cloth for the game's cloth simulation (`docs/windows-workflow.md`; built 2026-11-19, swinging in game since Dorothy 1.0.0.8), with the garment's own cloth colliders from `art/cloth_collider.json` (arm capsules working in game since Dorothy 1.0.0.10). It does not make:
+- several materials per item, including skin pieces under footwear
 - race-map entries for bodies you didn't fit
 - custom icons
 - forced dye presets

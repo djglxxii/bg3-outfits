@@ -3,6 +3,15 @@
 Each item's pieces are copied, joined into one mesh with one material and exported from a scene holding
 only it and the Armature (recipes §4). The workbench is never saved.
 
+- Cloth (ribbon revision, 2026-11-19): the faces of the CLOTH regions (the shoulder bows' tails) leave the
+  joined mesh for a second skinned mesh, HUM_F_ARM_<Module>_Ribbons, flagged Cloth (ls_properties.cloth) and
+  painted COLOR_0 red from DOR_ClothFree (1 free, 0 pinned in the knot; green and blue 0, alpha 1), as the
+  Deathstalker's streamers (docs/third-party-mod-study.md). Both meshes share the material and textures; the
+  builder maps the Cloth mesh in the visual's ClothProxyMapping. Only that mesh carries COLOR_0.
+  The thigh bows' tails were cloth in 1.0.0.8-1.0.0.11; since 1.0.0.12 they stay in the joined mesh, skinned
+  to their knot in the shape cloth hangs them (tools/bake_dorothy_thigh_tails.py): the HUM_F body's leg
+  capsules act on a mod's cloth and pushed them out into an upside-down L (docs/validation.md).
+
 - Textured items (TEXTURED) keep their real UVs: the boots since their stage 6 (tools/uv_dorothy_boots.py,
   maps from tools/texture_dorothy_boots.py), the clothes since theirs (tools/uv_dorothy_outfit.py, maps
   from tools/texture_dorothy_outfit.py). Their maps are not touched here. The export refuses UV triangles
@@ -14,7 +23,7 @@ only it and the Armature (recipes §4). The workbench is never saved.
 - Placeholder art for items not in TEXTURED (none since 2026-11-18; kept for a new item's first test
   build): each piece's UVs are squeezed into its own 64 px tile of a 4 x 4 grid, and BM/NM/PM.png get one flat colour per tile (flat normal, BG3 AG packing). The cut-out shader
   needs a see-through area, so the unused bottom-right corner is clear, with grey under it.
-- No hide codes: neither mesh carries COLOR_0. The stockings are footless (2026-11-17) and end inside
+- No hide codes: no mesh carries one (only the cloth mesh has COLOR_0, its green 0). The stockings are footless (2026-11-17) and end inside
   the boots' shaft, so nothing worn needs hiding under the boots, which mask only the body's `feet`.
   The 1.0.0.1 test painted the stocking foot with the Pants code (G = 20) for the boots to hide; the
   game did not hide it (docs/validation.md, Dorothy mask test).
@@ -72,6 +81,9 @@ SIDED = {"boots"}
 # The export list must hold every mesh in the item's collection: DOR_GarterHardware, added in the redo,
 # was missing from this list until stage 7 (2026-11-18) and would have shipped without its clips.
 COLLECTIONS = {"outfit": "DOR_Garment", "boots": "DOR_Footwear"}
+# piece: DOR_Region tag of the faces exported as the Cloth mesh (create_dorothy_vest.py BOW_REGION["tail"]).
+# DOR_StockingBows (region 4) left the list in 1.0.0.12: its tails ship skinned (docstring).
+CLOTH = {"outfit": {"DOR_VestBows": 4}}
 main = bpy.context.window.scene
 rig = bpy.data.objects["Armature"]
 ns = {"__name__": "bg3_check_garment"}
@@ -157,6 +169,58 @@ def prepare(name, t, material, keep_uv=False):
     return obj
 
 
+def split_off(obj, region):
+    """Move obj's faces tagged DOR_Region == region into a new object (weights, UVs and attributes kept)."""
+    part = obj.copy()
+    part.data = obj.data.copy()
+    part.name = obj.name + "_cloth"
+    main.collection.objects.link(part)
+    for o, take in ((obj, False), (part, True)):
+        bm = bmesh.new()
+        bm.from_mesh(o.data)
+        tag = bm.faces.layers.int["DOR_Region"]
+        bmesh.ops.delete(bm, geom=[f for f in bm.faces if (f[tag] == region) != take], context="FACES")
+        bm.to_mesh(o.data)
+        bm.free()
+    if not part.data.polygons:
+        raise RuntimeError(f"{obj.name}: no faces tagged {region} to export as cloth")
+    return part
+
+
+def join(objs, name):
+    for o in bpy.context.view_layer.objects:
+        o.select_set(o in objs)
+    bpy.context.view_layer.objects.active = objs[0]
+    bpy.ops.object.join()
+    joined = bpy.context.view_layer.objects.active
+    joined.name = joined.data.name = name
+    for p in joined.data.polygons:
+        p.material_index = 0
+    arms = [m for m in joined.modifiers if m.type == "ARMATURE"]
+    if len(arms) != 1 or arms[0].object != rig or joined.parent != rig:
+        raise RuntimeError(f"{name} needs one Armature modifier on Armature and the rig as parent")
+    return joined
+
+
+def paint_cloth(obj):
+    """COLOR_0 per corner: red = DOR_ClothFree (1 free, 0 pinned), green and blue 0, alpha 1."""
+    me = obj.data
+    free = np.empty(len(me.vertices), np.float32)
+    me.attributes["DOR_ClothFree"].data.foreach_get("value", free)
+    if not np.all((free == 0) | (free == 1)):
+        raise RuntimeError(f"{obj.name}: DOR_ClothFree must be 0 or 1")
+    corner = np.empty(len(me.loops), np.int32)
+    me.loops.foreach_get("vertex_index", corner)
+    cols = np.zeros((len(me.loops), 4), np.float32)
+    cols[:, 0], cols[:, 3] = free[corner], 1.0
+    ca = me.color_attributes.new("Col", "BYTE_COLOR", "CORNER")
+    ca.data.foreach_set("color", cols.ravel())
+    me.color_attributes.active_color = ca
+    me.color_attributes.render_color_index = me.color_attributes.find(ca.name)
+    me.ls_properties.cloth = True
+    print(f"OUT {obj.name}: cloth paint {int(free.sum())} free, {int((free == 0).sum())} pinned vertices")
+
+
 def export(item):
     slug, module, pieces = ITEMS[item]
     held = {o.name for o in bpy.data.collections[COLLECTIONS[item]].objects if o.type == "MESH"}
@@ -169,31 +233,31 @@ def export(item):
     material = bpy.data.materials.get("DOR_Placeholder") or bpy.data.materials.new("DOR_Placeholder")
     copies = [prepare(n, t, material, keep_uv=textured) for t, n in enumerate(pieces)]
     bpy.context.window.scene = main
-    for o in bpy.context.view_layer.objects:
-        o.select_set(o in copies)
-    bpy.context.view_layer.objects.active = copies[0]
-    bpy.ops.object.join()
-    joined = bpy.context.view_layer.objects.active
-    joined.name = joined.data.name = f"HUM_F_ARM_{module}_Body"
-    for p in joined.data.polygons:
-        p.material_index = 0
-    arms = [m for m in joined.modifiers if m.type == "ARMATURE"]
-    if len(arms) != 1 or arms[0].object != rig or joined.parent != rig:
-        raise RuntimeError("the joined mesh needs one Armature modifier on Armature and the rig as parent")
+    cloth_parts = [split_off(c, CLOTH[item][n]) for c, n in zip(copies, pieces) if n in CLOTH.get(item, {})]
+    joined = join(copies, f"HUM_F_ARM_{module}_Body")
+    meshes = [joined]
+    if cloth_parts:
+        cloth = join(cloth_parts, f"HUM_F_ARM_{module}_Ribbons")
+        paint_cloth(cloth)
+        meshes.append(cloth)
+    for order, mesh in enumerate(meshes, 1):     # the GR2's mesh order: the visual's ObjectIDs end in it
+        mesh.data.ls_properties.export_order = order
     if textured:   # check_garment's own winding test: islands don't join across the mirror plane
-        me = joined.data
-        me.calc_loop_triangles()
-        folded, against_side = ns["_uv_winding"](me, me.uv_layers[0].data, joined.matrix_world)
-        print(f"OUT {module}: {folded} exported UV triangles folded within their island, "
-              f"{against_side} wound against their side of the body")
-        if folded:
-            raise RuntimeError(f"{module}: {folded} UV triangles are folded after triangulation")
-        if item in SIDED and against_side:
-            raise RuntimeError(f"{module}: {against_side} UV triangles are wound against their side")
+        for mesh in meshes:
+            me = mesh.data
+            me.calc_loop_triangles()
+            folded, against_side = ns["_uv_winding"](me, me.uv_layers[0].data, mesh.matrix_world)
+            print(f"OUT {mesh.name}: {folded} exported UV triangles folded within their island, "
+                  f"{against_side} wound against their side of the body")
+            if folded:
+                raise RuntimeError(f"{mesh.name}: {folded} UV triangles are folded after triangulation")
+            if item in SIDED and against_side:
+                raise RuntimeError(f"{mesh.name}: {against_side} UV triangles are wound against their side")
 
     scene = bpy.data.scenes.new("DOR_Export_" + module)
-    main.collection.objects.unlink(joined)
-    scene.collection.objects.link(joined)
+    for mesh in meshes:
+        main.collection.objects.unlink(mesh)
+        scene.collection.objects.link(mesh)
     scene.collection.objects.link(rig)
     bpy.context.window.scene = scene
     for o in scene.objects:
@@ -202,20 +266,26 @@ def export(item):
     bpy.context.view_layer.objects.active = joined
     lp = scene.ls_properties
     lp.game, lp.root_model_name, lp.xflip_on_export, lp.metadata_version = "bg3", f"HUM_F_{module}_Rig", False, 3
-    data = ns["check"](joined.name, poses=False)
-    print(ns["format_report"](data))
     review = ROOT / "projects" / slug / "review"
-    (review / "export-check.json").write_text(json.dumps(data, indent=2), encoding="utf-8")
-    fails = [c for c in data["checks"] if c["status"] == "fail"]
-    if fails:
-        raise RuntimeError(f"{module}: check_garment FAIL in the export scene: {fails}")
+    for mesh, report in zip(meshes, ("export-check.json", "export-check-cloth.json")):
+        data = ns["check"](mesh.name, poses=False, cloth=mesh is not joined)
+        print(ns["format_report"](data))
+        (review / report).write_text(json.dumps(data, indent=2), encoding="utf-8")
+        fails = [c for c in data["checks"] if c["status"] == "fail"]
+        if fails:
+            raise RuntimeError(f"{mesh.name}: check_garment FAIL in the export scene: {fails}")
     output = ROOT / "projects" / slug / "art/mesh/HUM_F.glb"
     result = bpy.ops.export_scene.gltf(
         filepath=str(output), export_format="GLB", export_materials="NONE", use_selection=True,
         use_active_scene=True, export_tangents=True, export_animations=False,
-        export_vertex_color="NONE", export_active_vertex_color_when_no_material=False)
+        # With export_materials NONE the exporter writes a mesh's colour attribute only through this
+        # "no material" switch; only the cloth mesh has one (its render colour), so only it gets COLOR_0.
+        export_vertex_color="ACTIVE" if len(meshes) > 1 else "NONE",
+        export_active_vertex_color_when_no_material=len(meshes) > 1)
     assert result == {"FINISHED"}, result
-    print(f"OUT exported {output} ({len(joined.data.vertices)} vertices, {sum(len(p.vertices) - 2 for p in joined.data.polygons)} triangles)")
+    for mesh in meshes:
+        print(f"OUT exported {mesh.name} to {output} ({len(mesh.data.vertices)} vertices, "
+              f"{sum(len(p.vertices) - 2 for p in mesh.data.polygons)} triangles)")
     bpy.context.window.scene = main
 
 

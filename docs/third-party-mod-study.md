@@ -178,8 +178,12 @@ Measured on mip 0, decoded with texconv without colour-space conversion.
 ## Cloth physics (qmdrss)
 
 - **Flag.** The simulated meshes and the body piece carry the `Cloth` flag.
-- **Paint.** `COLOR_0` red is the cloth weight: 0 is pinned, 255 hangs free.
-  Non-cloth meshes are white.
+- **Paint.** `COLOR_0` red is the cloth weight: 0 is pinned, 255 hangs free, and
+  it is graded in between. The dress's two cloth meshes (`Body.Dress.Inner` and
+  `Body.Dress.Outer`, 3,103 and 3,478 vertices) each have 636 vertices between 0
+  and 255, in 90 distinct values. The weight ramps down the skirt from 0 at about
+  1.0 m to 255 at about 0.6 m (HUM_F and GTY_F files, read from Divine's glTF on
+  2026-11-19). Non-cloth meshes are white.
 - **Proxies.** The GR2 appends a proxy copy of each simulated mesh, named
   `<mesh>_1` and carrying no metadata.
 - **Mapping.** `ClothProxyMapping` entries read `<gr2>.<mesh>.<index>`, where the
@@ -346,6 +350,47 @@ grey, same lights and cameras.
 - **Encoding offset.** Every region of the NM has the same mean offset, x +0.17 and
   y −0.11 (about 11°). It is likely a bake or tangent-space offset; don't copy it.
 
+## Cloth ribbons: Deathstalker (Tasha's Cauldron Outfits)
+
+Studied on 2026-11-19 from a pak the user supplied
+(`tashascauldronoutfits_3102fb42-e7bp.pak`). The user named its "Deathstalker"
+outfit as a model for ribbons that float free of the body and whip around, when
+Dorothy's bow tails lay flat on the leg and arm. It was extracted under
+`reference/game/mods/tashascauldron/`. The GR2 was converted to Collada under
+`reference/game/mods-dae/tashascauldron/`; the glTF export failed, as it did for
+Phantom. The renders are in `reference/game/mods-gltf/tashascauldron/`.
+
+- **Item.** "Deathstalker" is root template `TW_B_Bhaalist` (V2 is
+  `TW_B_Bhaalist2`). Its parent is `f369f4fa…` (`ARM_Camp_Body`), the same parent
+  as Dorothy's clothes. It sets no `PhysicsTemplate` of its own, so it inherits the
+  parent's `d419bed1-2abe-1577-887c-7efea449df0d`.
+- **Visual.** One GR2 with 10 meshes, kitbashed from vanilla meshes (Bhaal armour,
+  Orin's jewellery, a Mummy's laces, a plate belt), each with its own material.
+  `SupportsVertexColorMask` is False, and the underwear set is masked.
+- **Cloth flag.** Three meshes carry `DivModelType` `Cloth`: the waist cloth, the
+  jewellery and the laces. The succubus underwear is `Rigid`, and the rest have no
+  type. The DAE has no `LODDistance` on any mesh, so the cloth works at distance 0.
+- **Mapping.** `ClothProxyMapping` has two `Object` entries, for the waist cloth and
+  the laces. Each has only a `MapKey`, the mesh's own ObjectID
+  (`Body_Bhaalist.MMY_HUM_F_ARM_Laces_D_Mesh.7`), with no value and no separate
+  proxy mesh in the GR2. The jewellery is flagged but not mapped; its paint is all
+  pinned anyway. qmdrss instead appends `<mesh>_1` proxies (above).
+- **Paint.** `COLOR_0` red is 0 (pinned) or 1 (free), with nothing between, unlike
+  qmdrss's graded skirt. On every other mesh it is 0, not white as on qmdrss.
+- **The ribbons.** The laces mesh has 30 parts:
+  - **Two long streamers**, 922 and 945 mm long and 55 and 49 mm wide. They are
+    single-sided cards, 3 vertices across and 49 rows (about 19 mm apart), with 192
+    and 176 triangles. In the rest pose they run straight out behind the body,
+    level, from a wrap on the left upper arm and one at the right elbow. They are
+    weighted to one bone each (`Shoulder_L_Twist_02`, `Elbow_R`). Only the root row
+    is pinned; 92% of each streamer is free.
+  - **Wraps** round the left upper arm, right elbow, right thigh and left knee: bands
+    3–13 mm off the skin (median), all pinned.
+  - **Short knot ends** at the elbow: rigid (all pinned, `Elbow_Twist_R`), and
+    standing up to 57 mm off the arm.
+- **The waist cloth** is a loincloth with a ragged hem: pinned at the waist, free
+  over its lower 38%.
+
 ## What this means for the builder
 
 Already the same as these mods:
@@ -362,6 +407,9 @@ Differences, none tested here:
 2. One mesh and one material per visual. Multi-piece visuals and skin pieces need
    builder support.
 3. `ForcePresetValues=False`, and `SupportsVertexColorMask=False`.
-4. No custom icons, cloth or dropped-item visual.
+4. No custom icons, cloth or dropped-item visual. The Deathstalker shows the
+   smallest cloth setup: a second mesh flagged `Cloth`, red paint, and a
+   `ClothProxyMapping` entry naming that mesh. The physics template comes from
+   `ARM_Camp_Body`.
 5. BM is written as BC3 sRGB. That is larger than the mods' BC1, but it keeps
    colour under clear alpha.

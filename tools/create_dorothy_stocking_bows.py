@@ -63,6 +63,34 @@ TAIL = dict(t0=3.5 * MM, u0=-6.5 * MM, w0=4 * MM, w1=14 * MM, flare=30 * MM,
             rows=(0, 1.5, 3, 5, 8, 12, 17, 23, 30, 38, 47, 57, 68, 80, 92, 104, 116, 128, 140, 150, 158),
             spread={1: math.radians(4), -1: math.radians(17)},          # sigma +1 toward the front, -1 outer
             length={1: 170 * MM, -1: 197 * MM})
+# Hanging tails (2026-11-19; the user on 1.0.0.7: the ribbons are "plastered to the legs", they should float
+# free like the Deathstalker's cloth streamers, and chose cloth physics). Each tail lies on the stocking out of
+# the knot for `drape`, then leaves it along the stocking's own slope (`kick` off it), turns toward plumb over
+# `bend` (spread round the leg as before), leaned `lean` out, turning `twist` about its length, with a small
+# sway. That is the rest shape the game's cloth starts from, and the look if the tails ship rigid.
+# HANG = False rebuilds 1.0.0.7's tails. [all mine, to tune on review]
+# 1.0.0.8 left the knot's slit (drape = settle[0]) 5.4 mm off the stocking, kicked 20 deg out, and the cloth
+# hung each tail plumb from there: in game it "stick[s] out slightly like an upside down "L"" (the user,
+# 2026-11-19, "they need to droop naturally"). 1.0.0.9 lays the first `drape` on the stocking and pins it, so
+# the cloth hangs the rest from the leg with no kick (tools/preview_dorothy_cloth.py).
+# 1.0.0.10 still showed the L in game, and 1.0.0.11 proved the HUM_F body's leg capsules cause it: they act on
+# a mod's cloth (docs/validation.md). Since 1.0.0.12 the thigh tails ship skinned, not cloth: after this
+# script, tools/bake_dorothy_thigh_tails.py drops them with Blender cloth against fitted leg capsules and keeps
+# the settled shape (the user chose it). The paint below now only pins that bake.
+HANG = True
+TAIL.update(drape=TAIL["settle"][1], kick=0.0, bend=80 * MM, lean=0.0, sway=(2.0 * MM, 120 * MM),
+            twist={1: math.radians(25), -1: math.radians(-30)},
+            # Hanging spread: 17 deg along a straight line leaves the round thigh (the outer tip stood 70 mm
+            # off); hung near plumb, as the game's cloth will settle them, the two tails just part.
+            hang_spread={1: math.radians(4), -1: math.radians(8)})
+# Cloth paint (DOR_ClothFree, per vertex): 0 = pinned to the skin, 1 = free. The Deathstalker pins only a
+# streamer's root row; here the rows inside the knot and lying on the stocking (s <= PIN) stay pinned.
+PIN = TAIL["drape"]
+# The V notch tapers in over the last notch_ramp x notch of the tail, so the middle column moves at half
+# speed there. Cut into the last row alone (1.0.0.7), it reached past the row before it (notch 12-13 mm,
+# last row 7.5-10.4 mm long), and the two middle tip quads folded over (2026-11-19, the UV gate's
+# stretched islands). The tip itself is unchanged. [mine]
+TAIL["notch_ramp"] = 2.0
 REGION_BAND, REGION_KNOT, REGION_LOOP, REGION_TAIL = 1, 2, 3, 4
 
 
@@ -251,8 +279,8 @@ def build(side, verts, faces, tags, spans):
                 tags.append(REGION_LOOP)
         spans.append((f"loop{sigma:+d}", f0, len(faces)))
 
-    # Two tails: gathered inside the knot, out through the bottom slit, flaring and settling onto the
-    # stocking, with V-cut ends. They diverge enough never to overlap each other.
+    # Two tails: gathered inside the knot, out through the bottom slit, then (HANG) hanging free of the
+    # stocking, or (1.0.0.7) flaring and settling onto it; V-cut ends. They diverge enough never to overlap.
     tl = TAIL
     for sigma in (1, -1):
         alpha = tl["spread"][sigma]
@@ -260,24 +288,50 @@ def build(side, verts, faces, tags, spans):
         q = (math.cos(alpha), sigma * math.sin(alpha))
         s0, s1 = tl["settle"]
         stretch = (tl["length"][sigma] / MM - 30) / (tl["rows"][-1] - 30)
+        s_end = (30 + (tl["rows"][-1] - 30) * stretch) * MM            # the last row
+        ramp = tl["notch_ramp"] * tl["notch"]
+
+        def tu(along, f, w):
+            return sigma * tl["t0"] + d[0] * along + q[0] * f * w, tl["u0"] + d[1] * along + q[1] * f * w
+
+        def width(s):
+            return tl["w0"] + (tl["w1"] - tl["w0"]) * ml.smoothstep(0, 1, s / tl["flare"])
+
+        def lift(s):                                # off the stocking: out of the knot, then settled on it
+            if s <= s0:
+                return k["n"]
+            if s < s1:
+                return BAND_N + (k["n"] - BAND_N) * (1 - ml.smoothstep(0, 1, (s - s0) / (s1 - s0)))
+            return BAND_N + tl["ripple"] * math.sin(math.pi * (s - s1) / (40 * MM)) ** 2
+        sd = tl["drape"] if HANG else None
+        if HANG:
+            # The frame where the tail leaves the stocking, from the part lying on it, so the two join smoothly.
+            w_x = width(sd)
+            p0 = local(side, *tu(sd, 0.0, w_x), lift(sd))
+            d0 = p0 - local(side, *tu(sd - 1 * MM, 0.0, w_x), lift(sd - 1 * MM))
+            w0 = local(side, *tu(sd, 0.5, w_x), lift(sd)) - local(side, *tu(sd, -0.5, w_x), lift(sd))
+            out = local(side, *tu(sd, 0.0, w_x), lift(sd) + 1 * MM) - p0
+            band_t = local(side, tu(sd, 0.0, w_x)[0] + 1 * MM, tu(sd, 0.0, w_x)[1], lift(sd)) - p0
+            band_t.z = 0.0
+            a_h = tl["hang_spread"][sigma]
+            plumb = Vector((0, 0, -1)) * math.cos(a_h) + band_t.normalized() * (sigma * math.sin(a_h))
+            at = ml.hang_ribbon(p0, d0, w0, out, plumb, tl["length"][sigma] - sd, tl["kick"], tl["bend"],
+                                lean=tl["lean"], twist=side * tl["twist"][sigma], sway=tl["sway"])
         rows = []
         for i, s_mm in enumerate(tl["rows"]):
             s = (s_mm if s_mm <= 30 else 30 + (s_mm - 30) * stretch) * MM
-            w = tl["w0"] + (tl["w1"] - tl["w0"]) * ml.smoothstep(0, 1, s / tl["flare"])
-            if s <= s0:
-                n = k["n"]
-            elif s < s1:
-                n = BAND_N + (k["n"] - BAND_N) * (1 - ml.smoothstep(0, 1, (s - s0) / (s1 - s0)))
-            else:
-                n = BAND_N + tl["ripple"] * math.sin(math.pi * (s - s1) / (40 * MM)) ** 2
-            last = i == len(tl["rows"]) - 1
+            w = width(s)
+            n = lift(s)
             row = []
             for c in range(tl["across"]):
                 f = c / (tl["across"] - 1) - 0.5
-                along = s - (tl["notch"] * (1 - 2 * abs(f)) if last else 0.0)
-                t = sigma * tl["t0"] + d[0] * along + q[0] * f * w
-                u = tl["u0"] + d[1] * along + q[1] * f * w
-                row.append(add(local(side, t, u, n)))
+                along = s - tl["notch"] * (1 - 2 * abs(f)) * min(1.0, max(0.0, (s - s_end + ramp) / ramp))
+                if HANG and along > sd:
+                    p, wd = at(along - sd)
+                    row.append(add(p + wd * (f * w)))
+                else:
+                    row.append(add(local(side, *tu(along, f, w), n)))
+                FREE[row[-1]] = 1.0 if along > PIN else 0.0
             rows.append(row)
         f0 = len(faces)
         for a, b in zip(rows, rows[1:]):
@@ -288,6 +342,7 @@ def build(side, verts, faces, tags, spans):
 
 
 verts, faces, tags, spans = [], [], [], []
+FREE = {}                                        # vertex -> cloth paint (tails only; everything else pinned)
 build(1, verts, faces, tags, spans)
 n_left = len(faces)
 build(-1, verts, faces, tags, spans)
@@ -298,6 +353,7 @@ used = sorted({i for f in faces for i in f})
 remap = {old: new for new, old in enumerate(used)}
 verts = [verts[i] for i in used]
 faces = [tuple(remap[i] for i in f) for f in faces]
+FREE = {remap[i]: v for i, v in FREE.items()}
 
 # Orient the left leg's parts outward (away from the leg for the band and tails; for the tubes, their face
 # furthest from the leg), then give the right leg the same faces reversed.
@@ -327,6 +383,9 @@ part = ml.Part()
 part.add(verts, faces, tags)
 obj, tris = ml.make_object(NAME, part, "DOR_Garment", "DOR_Outfit", tag_attr="DOR_Region")
 obj["dor_v2"] = True
+if HANG:
+    free_attr = obj.data.attributes.new("DOR_ClothFree", "FLOAT", "POINT")
+    free_attr.data.foreach_set("value", [FREE.get(i, 0.0) for i in range(len(obj.data.vertices))])
 
 V, T = ml.world_mesh(obj, triangles=True)
 meshes = {NAME: (V, T), "DOR_Stockings": ml.world_mesh(stock, triangles=True)}
@@ -342,6 +401,11 @@ print("OUT v1 archived" if archived else "OUT v1 already archived")
 print(f"OUT tris {tris} ({tris // 2} a leg) verts {len(V)} parts {[s[0] for s in spans[:len(spans) // 2]]}")
 print(f"OUT self crossings {own}; pairs {pairs or 'none'}")
 print(f"OUT gap to stocking mm min {min(gaps):.2f} max {max(gaps):.2f}")
+if HANG:
+    free_v = [i for i, v in FREE.items() if v > 0.5]
+    fg = sorted(gaps[i] for i in free_v)
+    print(f"OUT tails hang: {len(free_v)} free vertices (cloth paint 1), {len(FREE) - len(free_v)} pinned in the "
+          f"knot; free part off the stocking mm min {fg[0]:.1f} median {fg[len(fg) // 2]:.1f} max {fg[-1]:.1f}")
 # The left bow's size seen from the front (x, z), and where each tail ends round the leg.
 left = {name: [part.verts[i] for f in range(f0, f1) for i in part.faces[f]]
         for name, f0, f1 in spans[:len(spans) // 2]}
@@ -354,7 +418,9 @@ for name in ("tail+1", "tail-1"):
     end = min(left[name], key=lambda v: v.z)
     c = centre(end.z, 1)
     phi = math.degrees(math.atan2(end.x - c.x, -(end.y - c.y)))
-    print(f"OUT {name} ({'front' if name == 'tail+1' else 'outer'}): lowest z {end.z:.3f}, end at phi {phi:.0f}")
+    hit, normal, _, _ = s_tree.find_nearest(end)
+    print(f"OUT {name} ({'front' if name == 'tail+1' else 'outer'}): lowest z {end.z:.3f}, end at phi {phi:.0f}, "
+          f"tip {(end - hit).dot(normal) / MM:.1f} mm off the stocking")
 if SAVE:
     bpy.ops.wm.save_mainfile()
     print("OUT saved", bpy.data.filepath)

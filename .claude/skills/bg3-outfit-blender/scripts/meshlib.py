@@ -136,6 +136,60 @@ def resample(pts, count):
     return [at(length * i / count)[0] for i in range(count + 1)]
 
 
+def _slerp(a, b, t):
+    om = math.acos(max(-1.0, min(1.0, a.dot(b))))
+    if om < 1e-6:
+        return a.lerp(b, t).normalized()
+    return ((a * math.sin((1 - t) * om) + b * math.sin(t * om)) / math.sin(om)).normalized()
+
+
+def hang_ribbon(p0, d0, w0, out, hang, length, kick, bend, lean=0.0, twist=0.0, sway=(0.0, 0.1),
+                step=0.25 * MM):
+    """A ribbon tail that leaves a knot and hangs free of the body, as a centreline with a width direction.
+
+    Returns at(s) -> (point, width direction), with s >= 0 the arc length from p0 along the centreline.
+    - p0, d0, w0: where the ribbon leaves the knot, its direction there and its width direction, taken from
+      the part still inside the knot, so the two join without a kink.
+    - out: away from the body at p0. The ribbon leaves at `kick` (radians) from d0 toward out, then bends
+      over `bend` metres to `hang`, leaned `lean` toward out: gravity for a tail on a leg, along the limb for
+      one on the arm. A tail drawn on the surface reads as painted on (Dorothy 1.0.0.7, the user: "plastered
+      to the legs and arms"); one hung like this stands clear, as the cloth tails of the Deathstalker do.
+    - twist: radians the ribbon turns about its length by `length`, ramped in smoothly.
+    - sway = (amplitude, wavelength): a gentle wave across the width once the ribbon has left the knot.
+    The width direction is carried along by parallel transport, so the ribbon doesn't spin on its own.
+    """
+    d0, w0, out, hang = (Vector(v).normalized() for v in (d0, w0, out, hang))
+    k0 = (d0 * math.cos(kick) + out * math.sin(kick)).normalized()
+    o_perp = out - hang * out.dot(hang)
+    g = (hang + o_perp.normalized() * math.tan(lean)).normalized() if o_perp.length > 1e-9 else hang
+    n = int(math.ceil(length / step)) + 1
+    pts, wid, sides = [Vector(p0)], [], []
+    w = (w0 - k0 * w0.dot(k0)).normalized()
+    tan = k0
+    for i in range(n):
+        s = i * step
+        tan_new = _slerp(k0, g, smoothstep(0.0, bend, s))
+        w = (w - tan_new * w.dot(tan_new)).normalized()       # parallel transport across the turn
+        tan = tan_new
+        th = twist * smoothstep(0.0, length, s)
+        wid.append((w * math.cos(th) + tan.cross(w) * math.sin(th)).normalized())
+        sides.append(w.copy())
+        if i < n - 1:
+            pts.append(pts[-1] + tan * step)
+    amp, lam = sway
+    if amp:
+        for i in range(n):
+            s = i * step
+            pts[i] = pts[i] + sides[i] * (amp * math.sin(math.tau * s / lam) * smoothstep(0.0, bend, s))
+
+    def at(s):
+        x = min(max(s / step, 0.0), n - 1.0)
+        i = min(int(x), n - 2)
+        f = x - i
+        return pts[i].lerp(pts[i + 1], f), wid[i].lerp(wid[i + 1], f).normalized()
+    return at
+
+
 def coons(bottom, top, left, right):
     """A bilinearly blended Coons patch: a (rows, cols, dim) grid filling four boundary curves given as
     arrays of points (bottom/top: cols points, left/right: rows points; corners shared). Lay a panel's

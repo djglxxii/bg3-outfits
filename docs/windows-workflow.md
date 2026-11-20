@@ -185,7 +185,26 @@ source files; a local working blend containing Larian geometry belongs under
 `reference/game/` until that geometry is removed.
 
 Export one skinned mesh and one material per body. Use the object name
-`{PREFIX}_ARM_{Module}_Body`, for example `HUM_F_ARM_AshCourtCoat_Body`. Put the
+`{PREFIX}_ARM_{Module}_Body`, for example `HUM_F_ARM_AshCourtCoat_Body`.
+Parts meant to swing under the game's cloth simulation may go in further skinned
+meshes in the same file, on the same material (Dorothy's bow tails swing in game
+since 1.0.0.8, 2026-11-19). The game hangs a free part from where its pin ends,
+stopped only by the cloth colliders (below), so pin what should rest on the body
+and end the pin where a drop clears it, with no outward kick there
+(`validation.md`, Dorothy 1.0.0.9; `tools/preview_dorothy_cloth.py` previews
+it in Blender). Flag such a mesh Cloth
+(`ls_properties.cloth`) and paint its `COLOR_0` red 1 where it is free and 0
+where it is pinned, with every part pinned somewhere. The Deathstalker and Dorothy
+paint only 0 or 1. Graded paint is common elsewhere, but this pipeline hasn't
+tried it:
+- qmdrss ramps its skirt's weight over about 40 cm (`third-party-mod-study.md`).
+- Vanilla's cloth proxies (meshes flagged Cloth and ClothPhysics) ramp too: the
+  `Robe_D` body proxy goes from 0 at 1.14 m to nearly 255 by 0.81 m, and the short
+  cape's over about 65 cm. Their visible LOD0 meshes are painted 0 or 255 only. The builder then lists each
+mesh in the visual's `Objects` as `<GR2>.<mesh>.<index>` and names each cloth
+mesh in a `ClothProxyMapping`, as Tasha's Cauldron's Deathstalker does
+(`third-party-mod-study.md`). `tools/export_dorothy.py` is the worked example,
+and `check_garment.py --cloth` checks the paint. Put the
 export in `art/mesh/HUM_F.glb` or `HUM_F.gr2`. `.gltf` with its `.bin` buffers and
 `.dae` are also accepted by the builder. For GLB, use Blender's glTF exporter with
 the BG3 addon enabled; for GR2, use **File > Export > DOS2/BG3 via glTF**. Include
@@ -193,6 +212,46 @@ the garment and matching armature in the selection. Game is BG3, X-flip is off,
 and GR2 Y-up conversion is on. Save a GLB if you want the builder to run Divine's
 conversion, or export a GR2 directly with the addon. Do not keep both formats for
 the same prefix in `art/mesh/`.
+
+**Cloth colliders** (read from the local game's character banks on 2026-11-19;
+tested in game with Dorothy since 1.0.0.10). A `ClothColliderBank` resource lists `Spheres`, each on a
+bone (`AttachedName`) with a bone-local `Position` and a `Radius`. A sphere's
+`Links` name other spheres, joining them into capsules. A visual names its
+collider in `ClothColliderResourceID`.
+- Every HUM_F naked body uses `HUM_F_NKD_Body_ClothCollider`
+  (`36550e8b-4302-b290-954d-626f53ee7c91`). It has capsules down each leg (hip,
+  thigh twists, knee, ankle) and up the spine (root, spine 1 and 2, chest), and
+  none on the arms.
+- 207 HUM_F Body-slot visuals with cloth set no collider of their own, so their
+  cloth evidently collides with the body's.
+- A few garments set their own. The Bandit pants' leg radii are smaller than the
+  body's, so a garment's own set seems to replace the body's for that visual
+  rather than add to it (an inference; for Dorothy's visual the body's set acted
+  as well, 1.0.0.11, below).
+- Vanilla does have arm capsules. The mummy HUM_F body's `HUM_F_ClothCollider`
+  (`40f01f96-0867-3b5c-153c-ed0698f03b0f`) runs shoulder → elbow → wrist, with
+  spheres at the joints and radii 0.04, 0.03 and 0.03. Jergal's (HUM_M) adds the
+  hand.
+- The body set's leg capsules are 10–13 cm in radius, and they act on a mod's
+  cloth whatever the visual's own set holds.
+  - They push a thigh tail's free part out of its knot to their surface, 4–5 cm
+    off the leg, and it hangs from there: an upside-down L.
+  - Dorothy 1.0.0.10 had snug leg capsules of her own and showed that L in game,
+    though her arm capsules worked. 1.0.0.11, with no leg capsules of her own,
+    kept it.
+  - So a visual's own set adds to the body's, and a part that hangs within a few
+    centimetres of the thigh can't be cloth: ship it skinned. Dorothy 1.0.0.12
+    shapes its thigh tails with a Blender cloth drop and ships them skinned
+    (`tools/bake_dorothy_thigh_tails.py`), which looks right in game.
+- The builder writes a garment's own set from `art/cloth_collider.json`:
+  `{"bodies": {"HUM_F": {"spheres": [{"name", "bone", "position", "radius",
+  "links"}]}}}`, with positions in the bone's frame and sizes in metres. It becomes
+  a `ClothColliderBank` region in the visual bank, and the visual names it in
+  `ClothColliderResourceID`. `tools/fit_dorothy_colliders.py` fits a snug set to
+  the body (`limbs=arms` writes the arms only, as Dorothy ships since 1.0.0.11);
+  `tools/preview_dorothy_cloth.py colliders=fitted` previews it. Since
+  Dorothy 1.0.0.10 its arm capsules keep the shoulder tails out of the arms in
+  game.
 
 Default `bodies` requires HUM_F and HUM_M once any custom mesh is present. Available
 body prefixes are HUM_F/M/FS/MS, GTY_F/M, DWR_F/M, HFL_F/M, GNO_F/M and DGB_F/M.

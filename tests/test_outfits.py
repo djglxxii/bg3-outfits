@@ -7,7 +7,8 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 from unittest.mock import patch
 
-from bg3outfits.assets import meshes, texture_source, content_dir, alpha_coverage, vertex_color_mask
+from bg3outfits.assets import (meshes, texture_source, content_dir, alpha_coverage, vertex_color_mask,
+                               visual_meshes, add_objects, cloth_colliders, check_collider, add_cloth_collider)
 from bg3outfits.build import required_paths, verify_pak, source_hash
 from bg3outfits.deploy import enable_profile, disable_profile
 from bg3outfits.bundle import load_bundle, members, assemble, required_bundle_paths
@@ -328,6 +329,125 @@ class OutfitTests(unittest.TestCase):
             with self.subTest(invalid=invalid), self.assertRaises(ValueError):
                 path.write_text(json.dumps({"vertex_color_mask": invalid}))
                 material_settings(project)
+
+    SKINNED = ("JOINTS_0", "WEIGHTS_0")
+
+    @staticmethod
+    def readback(*meshes, skins=True):
+        """The shape of LSLib's glTF export of a GR2: meshes as (name, attributes, profile, min, max)."""
+        accessors, out = [], []
+        for name, names, profile, lo, hi in meshes:
+            accessors.append({"min": lo, "max": hi})
+            attrs = {a: 9 for a in names}
+            attrs["POSITION"] = len(accessors) - 1
+            out.append({"name": name, "primitives": [{"attributes": attrs}],
+                        "extensions": {"EXT_lslib_profile": profile}})
+        return {"meshes": out, "accessors": accessors, "skins": [{}] if skins else []}
+
+    def test_one_skinned_mesh_keeps_its_object_id(self):
+        gltf = self.readback(("Coat", self.SKINNED, {"Cloth": False, "LOD": 0}, [-1, 0, -1], [1, 2, 1]))
+        found = visual_meshes(gltf, "HUM_F_ARM_Coat_Body", "HUM_F")
+        self.assertEqual(found["objects"], [("HUM_F_ARM_Coat_Body.Coat.0", False)])
+        self.assertEqual(found["bounds"], ([-1, 0, -1], [1, 2, 1]))
+
+    def test_cloth_meshes_are_indexed_in_gr2_order_with_shared_bounds(self):
+        gltf = self.readback(("Body", self.SKINNED, {"Cloth": False}, [-0.2, 0.1, -0.2], [0.2, 1.6, 0.1]),
+                             ("Ribbons", self.SKINNED + ("COLOR_0",), {"Cloth": True}, [-0.3, 0.5, -0.1],
+                              [0.3, 1.5, 0.2]))
+        found = visual_meshes(gltf, "G", "HUM_F")
+        self.assertEqual(found["objects"], [("G.Body.0", False), ("G.Ribbons.1", True)])
+        self.assertEqual(found["bounds"], ([-0.3, 0.1, -0.2], [0.3, 1.6, 0.2]))
+        self.assertEqual(len(found["primitives"]), 2)
+
+    def test_visual_meshes_reject_what_the_builder_cannot_map(self):
+        body = ("Body", self.SKINNED, {"Cloth": False}, [0, 0, 0], [1, 1, 1])
+        two = self.readback(body)
+        two["meshes"][0]["primitives"].append({"attributes": {"POSITION": 0}})
+        cases = {
+            "no mesh": ({"meshes": [], "skins": [{}]}, "no mesh"),
+            "no skin": (self.readback(body, skins=False), "no skin"),
+            "unskinned mesh": (self.readback(("Body", (), {}, [0, 0, 0], [1, 1, 1])), "no skin"),
+            "two materials": (two, "several primitives"),
+            "lod": (self.readback(("Body", self.SKINNED, {"LOD": 1}, [0, 0, 0], [1, 1, 1])), "LOD"),
+            "lod distance": (self.readback(("Body", self.SKINNED, {"LODDistance": 8}, [0, 0, 0], [1, 1, 1])), "LOD"),
+            "unpainted cloth": (self.readback(body, ("R", self.SKINNED, {"Cloth": True}, [0, 0, 0], [1, 1, 1])),
+                                "COLOR_0"),
+            "only cloth": (self.readback(("R", self.SKINNED + ("COLOR_0",), {"Cloth": True}, [0, 0, 0], [1, 1, 1])),
+                           "every mesh is cloth"),
+        }
+        for name, (gltf, message) in cases.items():
+            with self.subTest(name), self.assertRaisesRegex(ValueError, message):
+                visual_meshes(gltf, "G", "HUM_F")
+
+    def test_cloth_proxy_mapping_names_each_cloth_mesh_like_the_deathstalker(self):
+        visual = ET.Element("node", id="Resource")
+        add_objects(visual, [("G.Body.0", False), ("G.Ribbons.1", True)], "mat")
+        children = list(visual.find("children"))
+        self.assertEqual([n.get("id") for n in children], ["Objects", "Objects", "ClothProxyMapping"])
+        objects = [attributes(n) for n in children[:2]]
+        self.assertEqual([o["ObjectID"] for o in objects], ["G.Body.0", "G.Ribbons.1"])
+        self.assertTrue(all(o["MaterialID"] == "mat" and o["LOD"] == "0" for o in objects))
+        mapped = children[2].findall("children/node")
+        self.assertEqual([(n.get("id"), attributes(n)) for n in mapped], [("Object", {"MapKey": "G.Ribbons.1"})])
+        plain = ET.Element("node", id="Resource")
+        add_objects(plain, [("G.Body.0", False)], "mat")
+        self.assertEqual([n.get("id") for n in plain.find("children")], ["Objects"])
+
+    ARM = [{"name": "Shoulder_L", "bone": "Shoulder_L", "position": [0.0, 0.004, -0.002], "radius": 0.054},
+           {"name": "Elbow_L", "bone": "Elbow_L", "position": [0.001, 0.0, 0.003], "radius": 0.0396,
+            "links": ["Shoulder_L"]}]
+
+    def test_cloth_colliders_read_and_validate(self):
+        project = create_project(self.root / "coat", self.manifest)
+        self.assertEqual(cloth_colliders(project), {})
+        path = project / "art/cloth_collider.json"
+        path.write_text(json.dumps({"comment": "fitted", "bodies": {"HUM_F": {"spheres": self.ARM}}}))
+        self.assertEqual(cloth_colliders(project), {"HUM_F": self.ARM})
+        bad_link = copy.deepcopy(self.ARM)
+        bad_link[1]["links"] = ["Wrist_L"]
+        own_link = copy.deepcopy(self.ARM)
+        own_link[0]["links"] = ["Shoulder_L"]
+        twin = copy.deepcopy(self.ARM)
+        twin[1]["name"] = "Shoulder_L"
+        for label, spheres in {
+            "no radius": [dict(self.ARM[0], radius=None)], "zero radius": [dict(self.ARM[0], radius=0)],
+            "centimetres": [dict(self.ARM[0], radius=5.4)], "nan position": [dict(self.ARM[0], position=[0, float("nan"), 0])],
+            "two coordinates": [dict(self.ARM[0], position=[0, 0])], "no bone": [dict(self.ARM[0], bone="")],
+            "unknown link": bad_link, "self link": own_link, "duplicate name": twin, "empty": [],
+        }.items():
+            with self.subTest(label), self.assertRaises(ValueError):
+                path.write_text(json.dumps({"bodies": {"HUM_F": {"spheres": spheres}}}))
+                cloth_colliders(project)
+        for label, data in {"no bodies": {}, "unknown body": {"bodies": {"ELF_Q": {"spheres": self.ARM}}},
+                            "list": [self.ARM]}.items():
+            with self.subTest(label), self.assertRaises(ValueError):
+                path.write_text(json.dumps(data))
+                cloth_colliders(project)
+
+    def test_cloth_collider_bank_has_the_vanilla_form(self):
+        bank = ET.Element("node", id="ClothColliderBank")
+        add_cloth_collider(bank, "id-1", "HUM_F_ARM_Coat_Body_ClothCollider", self.ARM)
+        resource = bank.find("children/node")
+        self.assertEqual(resource.get("id"), "Resource")
+        self.assertEqual(attributes(resource), {"ID": "id-1", "Name": "HUM_F_ARM_Coat_Body_ClothCollider"})
+        spheres = resource.findall("children/node")
+        self.assertEqual([s.get("id") for s in spheres], ["Spheres", "Spheres"])
+        self.assertEqual(attributes(spheres[0]), {"AttachedName": "Shoulder_L", "Name": "Shoulder_L",
+                                                  "Position": "0.0 0.004 -0.002", "Radius": "0.054"})
+        types = {a.get("id"): a.get("type") for a in spheres[0].findall("attribute")}
+        self.assertEqual(types, {"AttachedName": "FixedString", "Name": "FixedString", "Position": "fvec3",
+                                 "Radius": "float"})
+        self.assertIsNone(spheres[0].find("children"))
+        links = spheres[1].findall("children/node")
+        self.assertEqual([(n.get("id"), attributes(n)) for n in links], [("Links", {"Link": "Shoulder_L"})])
+
+    def test_a_collider_needs_cloth_and_the_skeleton_bones(self):
+        cloth = [("G.Body.0", False), ("G.Ribbons.1", True)]
+        check_collider("HUM_F", self.ARM, cloth, {"Root_M", "Shoulder_L", "Elbow_L"})
+        with self.assertRaisesRegex(ValueError, "no cloth"):
+            check_collider("HUM_F", self.ARM, [("G.Body.0", False)], {"Shoulder_L", "Elbow_L"})
+        with self.assertRaisesRegex(ValueError, "Elbow_L"):
+            check_collider("HUM_F", self.ARM, cloth, {"Shoulder_L"})
 
     @staticmethod
     def rgba_dds(pixels, width, height):

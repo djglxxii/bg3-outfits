@@ -10,254 +10,78 @@
  },
  "pieces": {
   "DOR_Stockings": {
-   "split": 2680,
-   "region_seams": 80,
-   "cut_edges": 67,
-   "closed_parts_smart": 0,
-   "oriented": {
-    "rotated": 3,
-    "kept": 0
-   },
-   "islands": 3,
-   "smart_faces": 0,
-   "right_interpolated_faces": 0
+   "split": 2680
   },
   "DOR_StockingBows": {
-   "split": 952,
-   "region_seams": 0,
-   "cut_edges": 12,
-   "closed_parts_smart": 0,
-   "underside_islands": 0,
-   "oriented": {
-    "rotated": 3,
-    "kept": 3
-   },
-   "islands": 6,
-   "smart_faces": 0,
-   "right_interpolated_faces": 0
+   "split": 952
   },
   "DOR_Garters": {
-   "split": 152,
-   "region_seams": 0,
-   "sharp_seams": 0,
-   "cut_edges": 0,
-   "closed_parts_smart": 0,
-   "underside_islands": 0,
-   "oriented": {
-    "rotated": 5,
-    "kept": 0
-   },
-   "islands": 5,
-   "smart_faces": 0,
-   "right_interpolated_faces": 0
+   "split": 152
   },
   "DOR_GarterHardware": {
-   "split": 148,
-   "region_seams": 0,
-   "oriented": {
-    "rotated": 0,
-    "kept": 0
-   },
-   "islands": 17,
-   "smart_faces": 148,
-   "right_interpolated_faces": 0
+   "split": 148
   },
   "DOR_Shorts": {
    "split": [
     1864,
     3728
-   ],
-   "region_seams": 172,
-   "side_seam": {
-    "edges": 29,
-    "jogs": 0,
-    "top": [
-     0.1086,
-     0.047,
-     1.2295
-    ],
-    "hem": [
-     0.1851,
-     0.0356,
-     0.9679
-    ]
-   },
-   "inseam": {
-    "edges": 9,
-    "crotch": [
-     0.0,
-     -0.0032,
-     0.9482
-    ],
-    "hem": [
-     0.0034,
-     -0.0044,
-     0.9193
-    ]
-   },
-   "cut_edges": 2,
-   "closed_parts_smart": 0,
-   "oriented": {
-    "rotated": 11,
-    "kept": 0
-   },
-   "islands": 11,
-   "smart_faces": 0,
-   "right_interpolated_faces": 0
+   ]
   },
   "DOR_ShortsLace": {
-   "split": 760,
-   "region_seams": 152,
-   "cut_edges": 5,
-   "closed_parts_smart": 0,
-   "oriented": {
-    "rotated": 2,
-    "kept": 0
-   },
-   "islands": 2,
-   "smart_faces": 0,
-   "right_interpolated_faces": 0
+   "split": 760
   },
   "DOR_Belt": {
    "split": [
     384,
     768
-   ],
-   "region_seams": 0,
-   "sharp_seams": 20,
-   "cut_edges": 60,
-   "closed_parts_smart": 0,
-   "underside_islands": 0,
-   "oriented": {
-    "rotated": 1,
-    "kept": 2
-   },
-   "islands": 3,
-   "smart_faces": 0,
-   "right_interpolated_faces": 0
+   ]
   },
   "DOR_BeltLoops": {
    "split": [
     60,
     120
-   ],
-   "region_seams": 0,
-   "sharp_seams": 0,
-   "cut_edges": 0,
-   "closed_parts_smart": 0,
-   "underside_islands": 7,
-   "oriented": {
-    "rotated": 18,
-    "kept": 0
-   },
-   "islands": 18,
-   "smart_faces": 0,
-   "right_interpolated_faces": 0
+   ]
   },
   "DOR_Buckle": {
    "split": [
     0,
     0
-   ],
-   "region_seams": 0,
-   "oriented": {
-    "rotated": 0,
-    "kept": 0
-   },
-   "islands": 22,
-   "smart_faces": 178
+   ]
   },
   "DOR_Buttons": {
    "split": [
     0,
     0
-   ],
-   "region_seams": 0,
-   "oriented": {
-    "rotated": 0,
-    "kept": 0
-   },
-   "islands": 54,
-   "smart_faces": 840
+   ]
   },
   "DOR_Corset": {
    "split": [
     1632,
     3264
-   ],
-   "under_vest_faces": 754,
-   "region_seams": 407,
-   "cut_edges": 102,
-   "closed_parts_smart": 0,
-   "oriented": {
-    "rotated": 15,
-    "kept": 6
-   },
-   "islands": 21,
-   "smart_faces": 0,
-   "right_interpolated_faces": 0
+   ]
   },
   "DOR_CorsetLace": {
-   "split": 168,
-   "region_seams": 42,
-   "cut_edges": 0,
-   "closed_parts_smart": 0,
-   "oriented": {
-    "rotated": 2,
-    "kept": 0
-   },
-   "islands": 2,
-   "smart_faces": 0,
-   "right_interpolated_faces": 0
+   "split": 168
   },
   "DOR_Vest": {
    "split": [
     2434,
     4868
-   ],
-   "region_seams": 381,
-   "cut_edges": 5,
-   "closed_parts_smart": 0,
-   "oriented": {
-    "rotated": 11,
-    "kept": 4
-   },
-   "islands": 15,
-   "smart_faces": 0,
-   "right_interpolated_faces": 0
+   ]
   },
   "DOR_VestBows": {
-   "split": 632,
-   "region_seams": 0,
-   "cut_edges": 8,
-   "closed_parts_smart": 0,
-   "underside_islands": 0,
-   "oriented": {
-    "rotated": 4,
-    "kept": 1
-   },
-   "islands": 5,
-   "smart_faces": 0,
-   "right_interpolated_faces": 0
+   "split": 632
   },
   "DOR_Studs": {
-   "split": 780,
-   "region_seams": 0,
-   "oriented": {
-    "rotated": 0,
-    "kept": 0
-   },
-   "islands": 182,
-   "smart_faces": 780,
-   "right_interpolated_faces": 0
+   "split": 780
   }
  },
  "groups": {
   "cloth": {
-   "area_cm2": 3248.8,
-   "texels_per_m": 4578,
+   "area_cm2": 3244.6,
+   "texels_per_m": 4580,
    "face_density_p5": 0.97,
-   "face_density_p95": 1.02
+   "face_density_p95": 1.03
   },
   "stocking": {
    "area_cm2": 2144.1,
@@ -292,18 +116,5 @@
  "flipped_right": 0,
  "loops_outside_0_1": 0,
  "overlap_pairs": [],
- "stretched_islands": [
-  {
-   "piece": "StockingBows",
-   "group": "cloth",
-   "faces": 80,
-   "centre_mm": [
-    100,
-    59,
-    651
-   ],
-   "min": 0.96,
-   "max": 3.02
-  }
- ]
+ "stretched_islands": []
 }

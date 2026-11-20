@@ -60,6 +60,10 @@ SHOTS = {}
 for pose in ("rest", "arms-raised", "arms-up-100", "arms-forward-90", "arms-back-35", "arms-down-20"):
     SHOTS[f"bow-{pose}-front"] = (pose, "DOR_VestBows", BOW, BOW_FRONT, 0.24, 0.30, f"{pose}, front")
     SHOTS[f"bow-{pose}-back"] = (pose, "DOR_VestBows", BOW, BOW_BACK, 0.24, 0.30, f"{pose}, back")
+# ribbon revision (2026-11-19): the left thigh bow's hanging tails from the front-outer side, followed at the knot
+THIGH, THIGH_SIDE = (0.108, 0.042, 0.70), (1, 0.7, 0.15)
+for pose in ("rest", "walk", "stride", "sit", "crouch", "kneel"):
+    SHOTS[f"thighbow-{pose}"] = (pose, "DOR_StockingBows", THIGH, THIGH_SIDE, 0.40, 0.30, f"{pose}: left thigh bow")
 SHOTS.update({
     "sit-hip": ("sit", "DOR_Shorts", (-0.13, 0.08, 1.02), (-0.55, 1, 0.45), 0.42, 0.5, "sit: right hip crease"),
     "crouch-hip": ("crouch", "DOR_Shorts", (-0.13, 0.08, 1.02), (-0.55, 1, 0.45), 0.42, 0.5,

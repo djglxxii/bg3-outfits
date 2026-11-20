@@ -41,9 +41,15 @@ Mods directory and modsettings.lsx were not modified.
   vanilla weights and in-game animation tests.
 - Partial body coverage and parent fallback behavior require in-game checks.
   Camp-body race overrides can disable expected fallback for some races.
-- Dye-mask channel behavior, cloth physics, vertex-color cutting, multiple
-  materials, LOD authoring and custom inventory icon atlases are not implemented
-  or validated by the simple one-mesh/one-material pipeline.
+- Dye-mask channel behavior, vertex-color cutting, multiple materials, LOD
+  authoring and custom inventory icon atlases are not implemented or validated
+  by the simple one-material pipeline. Cloth meshes (further skinned meshes on
+  the same material, flagged Cloth) are built since 2026-11-19. Dorothy 1.0.0.8's
+  swing in game; where they hang is set by where the pin ends (below). A
+  garment's own cloth colliders are built since Dorothy 1.0.0.10, and its arm
+  capsules work in game. The HUM_F body's leg capsules act on a mod's cloth as
+  well (Dorothy 1.0.0.11), so Dorothy 1.0.0.12 ships its thigh tails skinned,
+  which looks right in game.
 - Live deployment has been exercised for Neon campwear; see the record below.
 - The reference extractor reads named base packages. It does not automatically
   overlay hotfix packages; recheck parents and references after relevant game updates.
@@ -197,6 +203,336 @@ The last complete run (12:53) gave these results:
 
 The sneakers still need remodelling, and dye swaps and MSK channels other than
 `Cloth_Secondary` remain untested in game.
+
+## Dorothy skinned thigh tails, 1.0.0.12, deployed 2026-11-19
+
+On 1.0.0.11 the user reported: "the L is still there" (see 1.0.0.11, below). So
+the HUM_F body's leg capsules push the thigh tails' cloth out, and a part that
+hugs the thigh can't be cloth. The user chose to ship the thigh tails skinned and
+keep the shoulder tails as cloth ("go with option A"). Of the two shapes shown,
+skinned in six poses (`projects/dorothy-outfit/review/thigh-skinned-shapes.png`),
+they chose the one Blender's cloth settles: "go with the settled shape".
+- **The change:**
+  - The thigh tails stay in the joined skinned mesh. They move rigidly with their
+    knot, on the stocking's weights under the knot's centre. These are the weights
+    they have had in Blender since 1.0.0.8 (`tools/skin_dorothy_outfit.py`).
+  - Only the shoulder tails are cloth now. `HUM_F_ARM_DorothyOutfit_Ribbons` has
+    420 vertices, 140 of them free (`tools/export_dorothy.py`).
+  - `tools/bake_dorothy_thigh_tails.py` shapes the thigh tails:
+    1. It drops them with Blender cloth for 150 frames in the rest pose, pinned as
+       before (the knot and the first 32 mm), against Dorothy's fitted leg capsules.
+       The capsules come from `tools/fit_dorothy_colliders.py -- pad=3 limbs=legs`,
+       written to the ignored workbench.
+    2. It writes the settled positions back into the mesh.
+    3. `tools/retarget_dorothy_tail_uvs.py` then re-spaces their UVs.
+  - The tails moved up to 26.3 mm. None came closer to the stocking than the
+    1.5 mm floor (mine), so none was pushed. The hanging part stands off the
+    stocking by 2.5 mm at minimum, 16.5 mm median, 31.3 mm at the 95th percentile
+    and 39.7 mm at most.
+  - `art/cloth_collider.json` is now written with `limbs=arms`. Its spheres are
+    those of 1.0.0.11.
+- **Checks:**
+  - **Poses:** the 25-pose test matches the scene before the bake in every pose.
+    Kneel's 24 stocking/bow crossings (3.6 mm) were there before. The rest-offset
+    95th percentile went from 15.2 to 15.6 mm.
+  - **UV gate:** no overlaps, flips or zero-area faces. The ribbons' density
+    spread is unchanged (p5–p95 0.97–1.03).
+  - **Textures:** the AO was rebaked. The BM changed only on the tails' islands
+    and on the stocking under each bow (the tails' shadow); elsewhere it differs
+    by at most 10/255 (bake noise). The ribbon (`Accent_Color`) and
+    `Cloth_Secondary` dye base colours are read from the BM, and they shift in the
+    third decimal.
+  - **Review sheet:** `projects/dorothy-outfit/review/ribbons-thighskin-stage6-textured.png`.
+- **Build:** as LSX, the pak differs from 1.0.0.11's only in:
+  - the outfit GR2: the body mesh gains the 420 thigh-tail vertices (53,748
+    triangles), and the Ribbons mesh keeps the shoulder tails (640 triangles, down
+    from 1,280);
+  - the outfit's BM, NM and PM;
+  - the two dye base colours in the material bank;
+  - `Version64` (1.0.0.12).
+
+  The visual bank with its collider region, the templates, stats and localization
+  are unchanged. 44 unit tests pass.
+- **Deploy:** deployed with BG3 closed. The installed pak's hash matches the build,
+  and `modsettings.lsx` has one Dorothy entry at 1.0.0.12; the other 37 entries are
+  kept.
+- **What to expect:** the thigh tails no longer swing; they move with the thigh.
+  When the knee bends far (sit, crouch, kneel), a tail that hangs below the knee
+  follows the thigh rather than gravity. The pose sheet shown before the choice has
+  this.
+- **Questions for the in-game test,** HUM_F, standing, walking, running, sitting:
+  1. Do the thigh tails hang close down the leg, with no L?
+  2. Do they look acceptable without swinging, and in sitting poses?
+  3. Do the shoulder tails still swing and stay outside the arms?
+- **In game** (the user, 2026-11-19): "Yup, that looks great. I see nothng wrong
+  with it." The L is gone. The three questions were not answered one by one. The
+  ribbon revision (1.0.0.8–1.0.0.12) ends here: thigh tails skinned in a
+  cloth-settled shape, shoulder tails cloth with the outfit's own arm capsules.
+
+## Dorothy collider test, 1.0.0.11, deployed 2026-11-19
+
+The user on 1.0.0.10, in game, with a screenshot: "the shoulder ribbons stay outside
+the arms now. However, the leg ribbons still jut out." And, on what looks wrong:
+"the ribbon sticks out then drops down at nearly a 90 degree angle." In the
+screenshot the front thigh tail leaves its knot sideways, roughly 2–4 cm, then hangs
+plumb roughly 4–5 cm off the leg (scaled by eye from the figure). The outer tail
+hangs closer.
+- **Two causes fit, and this build tells them apart.**
+  1. The HUM_F body's leg capsules (10–13 cm in radius on a 6–7 cm thigh) act on
+     Dorothy's cloth as well as her own set. The preview with the body set gives
+     the same L, in shape and size; with Dorothy's set alone the tails hang close
+     (`projects/dorothy-outfit/review/thigh-L-cause.png`).
+  2. Dorothy's own leg capsules sit somewhere else in game than in the preview.
+     Her arm capsules evidently sit right.
+
+  Vanilla points both ways. 207 HUM_F cloth visuals ship no set, so their cloth
+  collides with the body's. But some garments that ship a set make the legs
+  smaller than the body's (the Bandit pants), which only makes sense if a garment's
+  set replaces the body's.
+- **The change:** 1.0.0.11 is 1.0.0.10 with Dorothy's six leg spheres taken out of
+  `art/cloth_collider.json`; the six arm spheres are unchanged.
+  - If the L stays, the body's set acts on a mod's cloth. Then a part that hugs
+    the thigh can't be cloth: any free part inside a body capsule is pushed out to
+    its surface.
+  - If the L goes, Dorothy's leg capsules caused it. With no leg colliders at all,
+    the tails may then pass into the leg when she walks (the preview without
+    colliders: 109 vertices, up to 53 mm).
+- **Rejected on the way:** thigh tails pinned along the stocking, with only their
+  last 30, 55 or 80 mm free (preview only). The user: "none of those look correct
+  ... the current version looks the most correct". The pin they meant is where the
+  ribbon comes out of the bow, which 1.0.0.9 already pins (32 mm).
+- **Build:** as LSX, the pak is identical to 1.0.0.10's except for two things:
+  - the collider region: 6 spheres and 4 links, down from 12 and 8;
+  - `Version64` (1.0.0.11).
+
+  The GR2s and DDS files are byte-identical, and the visual names the same collider
+  resource.
+- **Deploy:** deployed with BG3 closed. The installed pak's hash matches the build,
+  and `modsettings.lsx` has one Dorothy entry at 1.0.0.11; the other 37 entries are
+  kept. To go back to 1.0.0.10, rewrite the set with
+  `tools/fit_dorothy_colliders.py -- pad=3` and rebuild.
+- **Questions for the in-game test,** HUM_F, standing and then walking:
+  1. Does a thigh ribbon still stick out from the bow and drop at nearly 90°?
+  2. If not, does it go into the leg when she walks or runs?
+  3. Do the shoulder tails still stay outside the arms? (Expected: unchanged.)
+- **In game** (the user, 2026-11-19): "the L is still there". Dorothy's own set
+  has nothing near the thighs now. In the preview the body set gives the same L,
+  in shape and size. So the HUM_F body's leg capsules act on a mod's cloth, and a
+  visual's own set adds to the body's rather than replacing it: her own arm
+  capsules worked in 1.0.0.10. Questions 2 and 3 were not reported. 1.0.0.12 ships
+  the thigh tails skinned.
+
+## Dorothy arm colliders, 1.0.0.10, deployed 2026-11-19
+
+The user on 1.0.0.9, in game: "This is looking very good but the shoulder ribbons
+will clip inside the arms when the character moves about." The game's cloth
+collides with bone capsules, and the HUM_F body's set has none on the arms
+(`windows-workflow.md`, cloth colliders). 1.0.0.10 gives the outfit's visual its
+own set. Nothing else changed: the meshes, textures, boots and templates are those
+of 1.0.0.9.
+- **Why a snug set of its own:** the body set's leg capsules are 10–13 cm in
+  radius. In the preview they push the thigh tails 4–5 cm out from the knot, into
+  an upside-down L. 1.0.0.9's thigh tails drew no complaint in game, which I took
+  to mean the body set doesn't act on a mod's cloth. That inference was unsafe:
+  1.0.0.10 shows the L (see 1.0.0.11). Dorothy's set is snug on
+  every limb a tail can meet, so it doesn't matter whether the game uses it in
+  place of the body's set.
+- **The set** (`art/cloth_collider.json`, written by
+  `tools/fit_dorothy_colliders.py`): on each side, capsules shoulder → elbow →
+  wrist and mid-thigh → knee → ankle. That is 12 spheres, each named after and
+  attached to its bone, as vanilla does. Each segment's centre line and radius are
+  least-squares circles through the HUM_F skin, because the bones run off-centre (the
+  upper arm's is 20–28 mm under its outer skin, 45–50 mm from the inside). 3 mm is
+  added to every radius. Radii: 53.9, 39.6 and 23.7 mm on the arm; 83.8, 58.4 and
+  38.4 mm on the leg.
+- **Preview** (`tools/preview_dorothy_cloth.py colliders=none,body,fitted`): the
+  pose settles, walks two strides with the arms swinging 30°, raises the arms 62°
+  to the side and lowers them, then raises them 50° forward with the elbows bent
+  80°. Each cell is the free tail vertices more than 1 mm inside the body in the
+  worst sampled frame, and the deepest.
+
+  | Phase | No colliders | Fitted | Fitted, +3 mm |
+  | --- | --- | --- | --- |
+  | Shoulder tails, walking | 62, 23.7 mm (every frame) | 4, 2.2 mm | 1, 1.1 mm (1 of 32 frames) |
+  | Shoulder tails, arms raised to the side and lowered | 138, 40.0 mm | 42, 4.0 mm | 1, 1.1 mm |
+  | Shoulder tails, arms forward | 62, 15.0 mm | 10, 4.7 mm | 0 |
+  | Thigh tails, walking | 109, 52.9 mm | 49, 12.8 mm | 35, 10.1 mm |
+  | Thigh tails standing, off the stocking (median) | 20.2 mm | 20.2 mm | 20.2 mm |
+
+  The vanilla body set leaves the shoulders as with no colliders. It keeps the
+  thigh tails out of the leg, but 57 mm off the stocking. In the idle pose the free
+  shoulder tails start at least 2.9 mm outside the +3 mm set, and the thigh tails
+  7.0 mm, so the set doesn't move them at rest. The sheets are
+  `projects/dorothy-outfit/review/colliders-preview-*.png`.
+- **Builder:** `art/cloth_collider.json` becomes a `ClothColliderBank` region in
+  the outfit's visual bank. Its resource is `<visual>_ClothCollider`, with an ID
+  derived from the module UUID and the body, and the visual names it in
+  `ClothColliderResourceID`. The builder refuses spheres for a body without cloth,
+  links to unknown spheres, and bones the mesh's skeleton lacks. Three new unit
+  tests; 44 pass. The smoke test passes.
+- **Build:** as LSX, every resource in the 1.0.0.10 pak is identical to 1.0.0.9's
+  except for two things:
+  - the outfit visual bank: the collider region (12 spheres, 8 links) and the
+    visual's `ClothColliderResourceID`;
+  - `Version64` (1.0.0.10).
+
+  The GR2s and DDS files are byte-identical.
+- **Deploy:** deployed with BG3 closed. The installed pak's hash matches the build,
+  and `modsettings.lsx` has one Dorothy entry at 1.0.0.10; the other 37 entries are
+  kept. Going back to 1.0.0.9 means deleting `art/cloth_collider.json` and
+  rebuilding.
+- **Numbers:** the user approved the 3 mm pad after the preview. The fit's
+  mid-thigh point (40% down), the preview's movements and its 2 mm cloth margin are
+  mine.
+- **Questions for the in-game test,** HUM_F:
+  1. Do the shoulder tails stay outside the arm when walking, running, fighting
+     and casting? Where do they still go in?
+  2. Do the tails still swing freely, or do they now look stuck to the arm?
+  3. Do the thigh tails still hang as in 1.0.0.9: close down the leg, with no L?
+  4. Any jitter where a tail rests on the arm?
+- **In game** (the user, 2026-11-19, with a screenshot): "the shoulder ribbons stay
+  outside the arms now. However, the leg ribbons still jut out." So the game
+  honours a visual's own collider set, at least on the arms. The thigh tails stick
+  out of their knot and drop. 1.0.0.11 (above) found the cause: the body's set.
+
+## Dorothy ribbon droop, 1.0.0.9, deployed 2026-11-19
+
+The user on 1.0.0.8, in game: "They animate quite well, but the leg ribbons stick
+out slightly like an upside down "L" which looks awkard. they need to droop
+naturally. also the shoudler ribbons are falling inside the shoulders. They need
+to flow naturally over the shoulders." The cloth hangs each tail's free part
+from where its pin ends, with nothing to stop it at the body. 1.0.0.8 pinned only
+inside the knot (thigh: 5 mm, kicked 20° out; shoulder: 20 mm, on top of the
+shoulder), so the free part fell from there. 1.0.0.9 lays the first part of each
+tail on the body, pinned, and lets it go where a drop clears the body. Only the
+tails changed; the boots are unchanged from 1.0.0.4.
+- **Preview:** `tools/preview_dorothy_cloth.py` drops the tails under Blender's
+  cloth, pinned and skinned as exported, with no colliders, and counts free
+  vertices that settle more than 1 mm inside the body. Its idle arm angles are
+  stand-ins; the game's are unknown. On 1.0.0.8 it reproduces the shoulders but
+  shows the thigh "L" only faintly (Blender's cloth is probably softer than the
+  game's), so the thigh fix rests on the authored shape having no outward corner.
+
+  | Pose (free vertices inside the body, deepest) | 1.0.0.8 | 1.0.0.9 |
+  | --- | --- | --- |
+  | Shoulder, arms 76° below level | 232 of 280, 48.2 mm | 56 of 140, 6.4 mm |
+  | Shoulder, arms 84° | 138, 47.8 mm | 0 (0.5 mm) |
+  | Shoulder, arms 90° | 105, 45.9 mm | 0 |
+  | Thigh, standing (tips off the skin, median) | 0 (25.2 mm) | 0 (20.2 mm) |
+  | Thigh, walk, thigh forward | 88, 25.9 mm | 70, 26.3 mm |
+- **Thigh tails** (`create_dorothy_stocking_bows.py`, `drape`): each lies on the
+  stocking for 32 mm below the knot (the old settle length, ending 1.5 mm off),
+  pinned. It then leaves along the stocking's own slope, with no kick, and turns
+  toward plumb over 80 mm. As authored, the free part is 1.4–36.2 mm off the
+  stocking (median 7.3), the tips 10.3 (front) and 24.6 mm (outer) off; 1.0.0.8's
+  were 32 and 50.
+- **Shoulder tails** (`create_dorothy_vest.py`, `drape`, `rise`): each drapes over
+  the shoulder cap on 1.0.0.7's route for 85 mm, past the shoulder joint, pinned.
+  The last 30 mm of that rise 8 mm off the arm, so the cloth starts its drop clear
+  of an arm hanging slightly out from plumb. The free part carries on along the
+  arm's line, leaned 4° off it: 7.6–32.2 mm off the skin (median 12.4). 65–80 mm of
+  each tail is free (1.0.0.8: 130–145).
+- **Cloth paint:** 380 free vertices, 460 pinned (1.0.0.8: 620 and 220).
+- **Skin, UVs, textures:** as 1.0.0.8, rerun. Same topology, so the UV layout was
+  kept face for face and the tail rows re-spaced. Pose check, 25 poses: identical to
+  1.0.0.8. UV gate: 0 fail, no stretched islands, fill 58.7%. Re-baked: dye
+  defaults moved by 0.002 or less, fold curves unchanged, one more single-texel
+  height step each on the shorts and vest.
+- **Export and build:** Ribbons mesh 840 vertices, 1,280 triangles, no FAIL on
+  either mesh. The outfit visual bank is identical to 1.0.0.8's apart from the
+  bounds. Divine's round trip keeps the Cloth flag and the paint (red 255 on 380,
+  0 on 460). `Version64` decodes to 1.0.0.9; the module UUID is unchanged. 41 unit
+  tests pass; the smoke test was not rerun (no conversion or package change).
+- **Deploy:** deployed with BG3 closed. The installed pak's hash matches the build,
+  and `modsettings.lsx` has one Dorothy entry at 1.0.0.9; the other 37 entries are
+  kept. Going back to 1.0.0.8 means rebuilding from the workbench backup
+  `dorothy-pre-droop.blend`.
+- **Numbers:** the pin lengths, the 80 mm turn, the 8 mm rise and the 4° lean are
+  mine, chosen from the preview, and await the in-game look.
+- **In game** (the user, 2026-11-19): "This is looking very good but the shoulder
+  ribbons will clip inside the arms when the character moves about." The thigh
+  tails drew no complaint.
+- **Why the arms** (found afterwards in the local game data, not yet tested): the
+  game's cloth collides with bone capsules, and the HUM_F body's set has none on
+  the arms (`windows-workflow.md`, cloth colliders). So the arm can pass through a
+  shoulder tail whenever it moves into it.
+- **Questions for the in-game test,** HUM_F:
+  1. Do the thigh tails hang down from the leg, with no "L" at the knot?
+  2. Do the shoulder tails show over the shoulder and down the outside of the arm,
+     standing and walking? Where do they still go into the arm?
+  3. Is there still enough swing, especially at the shoulders?
+
+## Dorothy cloth ribbons, 1.0.0.8, deployed 2026-11-19
+
+On 1.0.0.7 the user said the bows' tails were "plastered to the legs and arms" and
+should float free. They pointed to the Deathstalker outfit in Tasha's Cauldron
+Outfits, studied in `third-party-mod-study.md`, and chose cloth physics over rigid
+free-hanging tails. The fallback, if the cloth fails in game, is rigid tails on
+these same weights. The boots are unchanged from 1.0.0.4.
+- **Mesh:** each tail leaves its knot and hangs off the surface
+  (`meshlib.hang_ribbon`, `HANG` in the two create scripts).
+  - Thigh tails: 6.2–59.7 mm off the stocking (median 24.3). Shoulder tails:
+    3.7–24.1 mm off the skin (median 13.2), at least 13.6 mm off the vest.
+  - The V-notched tips no longer fold: the notch now tapers in over the last
+    2 × notch of the tail. Since 1.0.0.5 the notch had reached past the row
+    before it.
+  - Same topology, so the 1.0.0.7 UV layout was kept face for face. The tails'
+    rows were then re-spaced along their islands
+    (`tools/retarget_dorothy_tail_uvs.py`).
+  - 15 pieces, 54,388 triangles, as 1.0.0.7.
+- **Skin:**
+  - Thigh tails take their knot's weights (left: Hip_L_Twist_02 0.617,
+    Twist_01 0.221, Hip_L 0.162), so a tail moves as one piece with its bow.
+  - Shoulder tails keep 1.0.0.7's method: the nearer of the arm and the vest,
+    smoothed along the tail.
+  - Only the tails' weights changed.
+- **Checks:**
+  - Pose check, 25 poses, against 1.0.0.7: crouch thigh-bow × stocking crossings
+    26 → 0, kneel 68 → 24. The 24 left are the bow's band at the back of the
+    thigh, where the calf folds into it; none are tails. Every other pose is
+    identical, and no bow crosses the body in any pose.
+  - UV gate: 0 fail. Stretched islands went from one to none: 1.0.0.7's thigh
+    tail tip, at 3.02, is gone.
+- **Textures:** re-baked for the new AO. The dye defaults moved by 0.0035 or
+  less, and the fold curves are unchanged.
+- **Export:** the tails (DOR_Region 4 of both bows) leave the joined mesh for a
+  second skinned mesh, `HUM_F_ARM_DorothyOutfit_Ribbons`: 840 vertices, 1,280
+  triangles, on the same material.
+  - It is flagged Cloth, and its `COLOR_0` (only that mesh has one) is red 1 on
+    620 free vertices and 0 on 220 pinned in the knots. Green and blue are 0,
+    alpha 1.
+  - `check_garment` reports no FAIL on either mesh. The cloth check finds all 8
+    tails pinned.
+  - Divine keeps both meshes, the Cloth flag and the paint through GLB → GR2 →
+    glTF and DAE.
+- **Build:** `outfit.py build dorothy` succeeds.
+  - The outfit visual lists `HUM_F_ARM_DorothyOutfit_Body.…_Body.0` and
+    `….HUM_F_ARM_DorothyOutfit_Ribbons.1`, and maps the second in a
+    `ClothProxyMapping`. This is the Deathstalker's form.
+  - The physics template is inherited from `ARM_Camp_Body`, the same parent as
+    the Deathstalker's.
+  - `Version64` decodes to 1.0.0.8. The module UUID, the three root-template
+    UUIDs and the `outfit.json` files are unchanged.
+  - 41 unit tests and the smoke test pass.
+- **Deploy:** deployed with BG3 closed. The installed pak's hash matches the build,
+  and `modsettings.lsx` has one Dorothy entry at 1.0.0.8; the other 37 entries are
+  kept. The deploy keeps only the first-ever backups (`*.pre-outfits`), so going
+  back to 1.0.0.7 means rebuilding from commit 0b013e0.
+- **Open risk:** no body colliders were found in the local vanilla data, so the
+  free tails may swing through the leg or arm. Corrected later: the colliders are
+  in the body banks, not the armour bank searched then, and HUM_F's covers the legs
+  and torso but not the arms (Dorothy 1.0.0.9).
+- **In game** (the user, 2026-11-19): "They animate quite well", but the thigh
+  tails stick out like an upside-down "L" and the shoulder tails fall inside the
+  shoulders. Fixed for 1.0.0.9 (above).
+- **Questions for the in-game test,** HUM_F (as asked):
+  1. Do the tails hang and swing, walking, running and turning? Or are they
+     rigid, stretched or missing?
+  2. Do they pass through the leg or arm, and how badly?
+  3. Do they settle after movement stops, or jitter?
+  4. Do sitting, crouching and kneeling let the thigh tails fall rather than
+     stick out?
+  5. Any gap or seam where a tail leaves its knot?
 
 ## Dorothy shorts v4, 1.0.0.7, deployed 2026-11-19
 

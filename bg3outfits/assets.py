@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import math
 import struct
 import uuid
 import xml.etree.ElementTree as ET
@@ -72,6 +73,123 @@ def vertex_color_mask(authored: dict, primitive: dict, body: str) -> str:
     return "True"
 
 
+def visual_meshes(gltf: dict, stem: str, body: str) -> dict:
+    """The meshes of a converted GR2, read from LSLib's glTF export of it.
+
+    Returns {"objects": [(ObjectID, cloth), ...], "primitives": [...], "bounds": (min, max)}. ObjectIDs are
+    `<GR2 stem>.<mesh>.<index>`, the index being the mesh's place in the GR2 (a vanilla-built multi-mesh
+    visual, Tasha's Cauldron's Deathstalker, ends its IDs .0 to .9 in mesh order). A mesh is cloth when its
+    per-mesh EXT_lslib_profile says Cloth (the Blender addon's ls_properties.cloth); it must carry COLOR_0,
+    whose red is the paint (1 free, 0 pinned). Every mesh is one skinned primitive at LOD 0, and the meshes
+    share the visual's one material."""
+    mesh_list = gltf.get("meshes", [])
+    if not mesh_list:
+        raise ValueError(f"{body}: the GR2 has no mesh")
+    if not gltf.get("skins"):
+        raise ValueError(f"{body}: mesh has no skin; transfer weights from the matching vanilla body")
+    objects, primitives, lo, hi = [], [], [math.inf] * 3, [-math.inf] * 3
+    for index, mesh in enumerate(mesh_list):
+        name = mesh.get("name")
+        if not name:
+            raise ValueError(f"{body}: LSLib did not report the model and mesh names")
+        if len(mesh.get("primitives", [])) != 1:
+            raise ValueError(f"{body}: {name} has several primitives/materials; export one material per mesh")
+        primitive = mesh["primitives"][0]
+        attributes = primitive.get("attributes", {})
+        if not {"JOINTS_0", "WEIGHTS_0"}.issubset(attributes):
+            raise ValueError(f"{body}: {name} has no skin; transfer weights from the matching vanilla body")
+        profile = mesh.get("extensions", {}).get("EXT_lslib_profile", {})
+        if profile.get("LOD", 0) or profile.get("LODDistance", 0):
+            raise ValueError(f"{body}: {name} is a LOD mesh; export LOD 0 only, at distance 0")
+        cloth = bool(profile.get("Cloth"))
+        if cloth and "COLOR_0" not in attributes:
+            raise ValueError(f"{body}: cloth mesh {name} has no COLOR_0; its red paints free (1) and pinned (0)")
+        bounds = gltf["accessors"][attributes["POSITION"]]
+        lo = [min(a, b) for a, b in zip(lo, bounds["min"])]
+        hi = [max(a, b) for a, b in zip(hi, bounds["max"])]
+        objects.append((f"{stem}.{name}.{index}", cloth))
+        primitives.append(primitive)
+    if all(cloth for _, cloth in objects):
+        raise ValueError(f"{body}: every mesh is cloth; the garment itself must be a skinned, non-cloth mesh")
+    return {"objects": objects, "primitives": primitives, "bounds": (lo, hi)}
+
+
+def add_objects(visual: ET.Element, objects: list[tuple[str, bool]], material_id: str) -> None:
+    """One Objects entry per mesh, all on the visual's material, then a ClothProxyMapping entry naming each
+    cloth mesh by its own ObjectID, with no proxy mesh: the Deathstalker's form."""
+    for object_id, _ in objects:
+        obj = node(visual, "Objects")
+        attr(obj, "ObjectID", object_id)
+        attr(obj, "MaterialID", material_id)
+        attr(obj, "LOD", 0, "uint8")
+    for object_id, cloth in objects:
+        if cloth:
+            attr(node(node(visual, "ClothProxyMapping"), "Object"), "MapKey", object_id)
+
+
+def cloth_colliders(project: Path) -> dict[str, list[dict]]:
+    """art/cloth_collider.json, validated: {body: [sphere, ...]}, or {} when the file is absent.
+
+    The game's cloth collides with bone capsules (docs/windows-workflow.md, "Cloth colliders"). Each sphere
+    is {"name", "bone", "position": [x, y, z] in the bone's own frame, "radius" in metres, "links": [names]};
+    a link joins two spheres into a capsule. tools/fit_dorothy_colliders.py writes one."""
+    path = project / "art/cloth_collider.json"
+    if not path.is_file():
+        return {}
+    data = json.loads(path.read_text(encoding="utf-8"))
+    bodies = data.get("bodies") if isinstance(data, dict) else None
+    if not isinstance(bodies, dict) or not bodies:
+        raise ValueError(f"{path.name}: expected {{\"bodies\": {{\"HUM_F\": {{\"spheres\": [...]}}}}}}")
+    out = {}
+    for body, entry in bodies.items():
+        where = f"{path.name} {body}"
+        if body not in RACES:
+            raise ValueError(f"{where}: unknown body")
+        spheres = entry.get("spheres") if isinstance(entry, dict) else None
+        if not isinstance(spheres, list) or not spheres:
+            raise ValueError(f"{where}: needs a list of spheres")
+        names = [s.get("name") if isinstance(s, dict) else None for s in spheres]
+        if len(set(names)) != len(names):
+            raise ValueError(f"{where}: sphere names must be unique")
+        for s in spheres:
+            if not isinstance(s, dict) or not all(isinstance(s.get(k), str) and s[k] for k in ("name", "bone")):
+                raise ValueError(f"{where}: each sphere needs a name and a bone")
+            position, radius, links = s.get("position"), s.get("radius"), s.get("links", [])
+            if (not isinstance(position, list) or len(position) != 3
+                    or not all(isinstance(v, (int, float)) and math.isfinite(v) for v in position)):
+                raise ValueError(f"{where} {s['name']}: position must be three numbers (the bone's frame)")
+            if not isinstance(radius, (int, float)) or not math.isfinite(radius) or not 0 < radius < 1:
+                raise ValueError(f"{where} {s['name']}: radius must be a number of metres between 0 and 1")
+            if not isinstance(links, list) or any(l not in names or l == s["name"] for l in links):
+                raise ValueError(f"{where} {s['name']}: links must name other spheres in the set")
+        out[body] = spheres
+    return out
+
+
+def check_collider(body: str, spheres: list[dict], objects: list[tuple[str, bool]], skeleton: set[str]) -> None:
+    """A collider set only acts on cloth, and its spheres must sit on bones the mesh's skeleton has."""
+    if not any(cloth for _, cloth in objects):
+        raise ValueError(f"{body}: art/cloth_collider.json has spheres for this body, but its mesh has no cloth")
+    missing = sorted({s["bone"] for s in spheres} - skeleton)
+    if missing:
+        raise ValueError(f"{body}: collider spheres name bones the skeleton lacks: {', '.join(missing)}")
+
+
+def add_cloth_collider(bank: ET.Element, resource_id: str, name: str, spheres: list[dict]) -> None:
+    """A ClothColliderBank resource in the vanilla form (HUM_F_NKD_Body_ClothCollider)."""
+    resource = node(bank, "Resource")
+    attr(resource, "ID", resource_id)
+    attr(resource, "Name", name, "LSString")
+    for s in spheres:
+        sphere = node(resource, "Spheres")
+        attr(sphere, "AttachedName", s["bone"])
+        attr(sphere, "Name", s["name"])
+        attr(sphere, "Position", " ".join(str(float(v)) for v in s["position"]), "fvec3")
+        attr(sphere, "Radius", float(s["radius"]), "float")
+        for link in s.get("links", []):
+            attr(node(sphere, "Links"), "Link", link)
+
+
 def asset_uuid(m: dict, key: str) -> str:
     return str(uuid.uuid5(uuid.UUID(m["uuid"]), key))
 
@@ -124,6 +242,11 @@ def build_assets(project: Path, m: dict, src: Path, scratch: Path, found: dict) 
     material_doc, material_bank = save("MaterialBank")
     texture_doc, texture_bank = save("TextureBank")
     authored = material_settings(project)
+    colliders = cloth_colliders(project)
+    if set(colliders) - set(found):
+        raise ValueError("art/cloth_collider.json has spheres for bodies without a mesh: "
+                         + ", ".join(sorted(set(colliders) - set(found))))
+    collider_bank = None
     if authored["colors"]:
         region = ET.SubElement(material_doc, "region", id="MaterialPresetBank")
         preset_bank = ET.SubElement(region, "node", id="MaterialPresetBank")
@@ -143,35 +266,35 @@ def build_assets(project: Path, m: dict, src: Path, scratch: Path, found: dict) 
         info = scratch / (body + ".gltf")
         divine("-a", "convert-model", "-s", gr2.resolve(), "-d", info.resolve(), "-i", "gr2", "-o", "gltf")
         gltf = json.loads(info.read_text(encoding="utf-8"))
-        mesh_list = gltf.get("meshes", [])
-        if len(mesh_list) != 1:
-            raise ValueError(f"{body}: export one skinned mesh with one material and no LOD meshes")
-        mesh = mesh_list[0]
-        if len(mesh.get("primitives", [])) != 1:
-            raise ValueError(f"{body}: multiple primitives/materials are unsupported")
-        primitive = mesh["primitives"][0]
-        if not {"JOINTS_0", "WEIGHTS_0"}.issubset(primitive.get("attributes", {})) or not gltf.get("skins"):
-            raise ValueError(f"{body}: mesh has no skin; transfer weights from the matching vanilla body")
+        found_meshes = visual_meshes(gltf, gr2.stem, body)
         scene = gltf["scenes"][gltf.get("scene", 0)]
         model_name = scene.get("extensions", {}).get("EXT_lslib_profile", {}).get("ModelName")
-        if not model_name or not mesh.get("name"):
+        if not model_name:
             raise ValueError(f"{body}: LSLib did not report the model and mesh names")
-        bounds = gltf["accessors"][primitive["attributes"]["POSITION"]]
+        bounds_min, bounds_max = found_meshes["bounds"]
+        masks = {vertex_color_mask(authored, p, body) for p in found_meshes["primitives"]}
         mat_id = asset_uuid(m, "material:" + body)
         v = node(visual_bank, "Resource")
         for field, value, kind in (("ID", asset_uuid(m, "visual:" + body), "FixedString"),
                                     ("Name", label, "LSString"), ("SourceFile", relative + "/" + gr2.name, "LSString"),
                                     ("Template", relative + "/" + gr2.stem + "." + model_name + ".0", "FixedString"),
                                     ("Slot", SLOTS[m["slot"]], "FixedString"), ("MaterialType", 0, "uint8"),
-                                    ("SupportsVertexColorMask", vertex_color_mask(authored, primitive, body), "bool"),
+                                    ("SupportsVertexColorMask", masks.pop(), "bool"),
                                     ("NeedsSkeletonRemap", "False", "bool"), ("SkeletonResource", "", "FixedString"),
-                                    ("BoundsMin", " ".join(map(str, bounds["min"])), "fvec3"),
-                                    ("BoundsMax", " ".join(map(str, bounds["max"])), "fvec3")):
+                                    ("BoundsMin", " ".join(map(str, bounds_min)), "fvec3"),
+                                    ("BoundsMax", " ".join(map(str, bounds_max)), "fvec3")):
             attr(v, field, value, kind)
-        obj = node(v, "Objects")
-        attr(obj, "ObjectID", gr2.stem + "." + mesh["name"] + ".0")
-        attr(obj, "MaterialID", mat_id)
-        attr(obj, "LOD", 0, "uint8")
+        if body in colliders:
+            check_collider(body, colliders[body], found_meshes["objects"],
+                           {n["name"] for n in gltf.get("nodes", []) if "name" in n})
+            if collider_bank is None:
+                region = ET.Element("region", id="ClothColliderBank")     # first, as in the vanilla banks
+                visual_doc.insert(1, region)
+                collider_bank = ET.SubElement(region, "node", id="ClothColliderBank")
+            collider_id = asset_uuid(m, "cloth-collider:" + body)
+            add_cloth_collider(collider_bank, collider_id, label + "_ClothCollider", colliders[body])
+            attr(v, "ClothColliderResourceID", collider_id)
+        add_objects(v, found_meshes["objects"], mat_id)
         for slot in authored["mask_slots"]:
             attr(node(v, "VertexColorMaskSlots"), "Object", slot)
         material = node(material_bank, "Resource")

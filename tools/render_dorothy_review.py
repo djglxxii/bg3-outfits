@@ -3,7 +3,7 @@
 Run after a generator in the same session, or on its own:
   blender.cmd --background <workbench> --python <generator> --python tools/render_dorothy_review.py -- \
       --out=<sheet.png> --pieces=DOR_Stockings[,DOR_Other] [--heat=DOR_Stockings] \
-      [--tint=DOR_Other:0.3,0.55,0.85[;Piece:r,g,b]] [--panels=legs|bows|shorts|corset|vest|hardware|boots]
+      [--tint=DOR_Other:0.3,0.55,0.85[;Piece:r,g,b]] [--panels=legs|bows|shorts|corset|vest|hardware|outfit|folds|ribbons|boots]
 
 --tint gives a piece its own flat review colour (pieces share DOR_Outfit until the textures exist).
 --region-tint=Piece:1=r,g,b/2=r,g,b[;Piece2:...] colours a piece's faces by their DOR_Region tag.
@@ -409,6 +409,23 @@ elif PANELS == "folds":
         ("front of the knee", (0.25, 1, 0.05), (0.1, 0.03, 0.52), 0.24, (480, 480), "MATERIAL"),
         ("vest armhole back", (0.55, -1, 0.1), (0.1, -0.06, 1.40), 0.22, (480, 480), "MATERIAL"),
         ("vest armhole front", (0.55, 1, 0.1), (0.1, 0.06, 1.40), 0.22, (480, 480), "MATERIAL"),
+    ]
+elif PANELS == "ribbons":
+    # Ribbon revision (2026-11-19): the bows' tails hang free (create_dorothy_stocking_bows.py and
+    # create_dorothy_vest.py HANG). Thigh bow knot at about (0.108, 0.042, 0.70), tails down to z 0.52;
+    # shoulder bow at (0.115, -0.035, 1.545), tails ending near (0.25, 0.0, 1.454) and (0.24, -0.075, 1.462).
+    VIEWS = [
+        ("front", (0, 1, 0), (0, 0, 0.86), 1.84, (500, 1000), "MATERIAL"),
+        ("three-quarter", (0.7, 0.7, 0.12), (0, 0, 0.86), 1.84, (500, 1000), "MATERIAL"),
+        ("side", (1, 0, 0), (0, 0, 0.86), 1.84, (500, 1000), "MATERIAL"),
+        ("back", (0, -1, 0), (0, 0, 0.86), 1.84, (500, 1000), "MATERIAL"),
+        ("thigh bow", (0.55, 1, 0.05), (0.10, 0.04, 0.635), 0.26, (480, 480), "MATERIAL"),
+        ("thigh bow, outer side", (1, 0.1, 0.05), (0.11, 0.04, 0.635), 0.26, (480, 480), "MATERIAL"),
+        ("thigh tail tips", (0.7, 0.8, -0.1), (0.13, 0.06, 0.55), 0.10, (480, 480), "MATERIAL"),
+        ("shoulder bow, front", (0.3, 1, 0.25), (0.18, -0.03, 1.50), 0.17, (480, 480), "MATERIAL"),
+        ("shoulder bow, back", (0.3, -1, 0.25), (0.18, -0.04, 1.50), 0.17, (480, 480), "MATERIAL"),
+        ("shoulder tails, outer side", (1, 0.0, 0.1), (0.2, -0.035, 1.49), 0.18, (480, 480), "MATERIAL"),
+        ("shoulder tail tips", (0.6, 0.6, 0.1), (0.245, -0.035, 1.458), 0.09, (480, 480), "MATERIAL"),
     ]
 elif PANELS == "boots":
     VIEWS = [

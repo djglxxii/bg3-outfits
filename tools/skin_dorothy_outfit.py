@@ -12,14 +12,20 @@ Method: references/skinning.md of the bg3-outfit-blender skill, on skinlib (revi
   shoulder skin under the armholes but not the forearms (v1 lessons, docs/outfit-art-workflow.md
   "Skinning layered clothes"). The garter strap is new in v2: it lies 1.5 mm off the thigh, so it reads
   the leg like the stocking it ends on (v1's garter tab hung off the shorts and blended).
-- FOLLOW pieces sit on other pieces and copy their weights at the nearest point: thigh bows on the
-  stocking; garter clip and slider on the strap or the stocking welt, whichever is nearer; belt, loops,
+- FOLLOW pieces sit on other pieces and copy their weights at the nearest point: the thigh bows' band,
+  knot and loops on the stocking; garter clip and slider on the strap or the stocking welt, whichever is nearer; belt, loops,
   buckle and buttons on the shorts; side lace on the corset; studs and shoulder bows on the vest.
 - FRILL: the shorts' lace takes the shorts' weights within 1 mm of them and the thigh's from 8 mm.
 - BOW: each shoulder bow's knot and loops move as one, on the vest's weights under the knot's centre. Its
   tails lie on the vest, then on the upper arm (plan Q3: "weighted to what they lie on"): they copy
   whichever of the vest and the arm's skin is nearer, smoothed along the tail so the change from vest to
   arm is not a step, and blended in from the knot's weights over the first 4-30 mm.
+- THIGH BOW (2026-11-19 ribbon revision): the band, knot and loops follow the stocking; the tails hang free
+  of it (create_dorothy_stocking_bows.py HANG, shaped by tools/bake_dorothy_thigh_tails.py) and move rigidly
+  with their knot, on the stocking's weights under the knot's centre. Copying the nearest stocking point would
+  hand the tips, which hang below the knee joint, the shin's weights. The tails were cloth in game in
+  1.0.0.8-1.0.0.11; since 1.0.0.12 they ship skinned with these weights (tools/export_dorothy.py), because
+  the HUM_F body's leg capsules push a thigh tail's cloth out into an L (docs/validation.md).
 Each vertex keeps at most four influences, weights under 0.01 dropped, normalized (skinlib.finish).
 
 Pose residue the body itself causes (v1, docs §5): behind the knee, the front hip crease in sit, crouch and
@@ -45,7 +51,7 @@ FRILL_BLEND = (0.001, 0.008)     # the lace: the shorts' weights within 1 mm of 
                                  # used 2-12; with the seat's smoothed weights the frill then trailed the
                                  # thigh in stride) [mine]
 TAIL_SIGMA = 0.006               # bow tails: Gaussian smoothing of the vest/arm choice along the tail [mine]
-BOW_TAIL_REGION = 4              # DOR_VestBows region tag of the tails (create_dorothy_vest.py BOW_REGION)
+BOW_TAIL_REGION = 4              # both bows' region tag of the tails (create_dorothy_vest.py BOW_REGION)
 # Laplacian smoothing of body weights where a joint folds the garment (Primal Furs lesson), as v1:
 # piece: (vertex test on rest position, iterations, factor)
 def _shorts_smooth(p):
@@ -87,7 +93,8 @@ TRIM_FOLLOWS_SHELL = {
     "DOR_Vest": ({4, 5, 6}, {1, 2, 3}),
 }
 TAIL_FROM_KNOT = (0.004, 0.030)  # bow tails: the knot's (vest) weights within 4 mm of the knot, the surface's
-                                 # from 30 mm (the tails settle onto the surface 5-32 mm from the knot) [mine]
+                                 # from 30 mm (v2: the tails settled onto the surface 5-32 mm from the knot; since
+                                 # 2026-11-19 they run lifted along it, 13 mm off median) [mine]
 BOW_KNOT_REGION = 2
 
 # name: (kind, source). Order matters: a piece's source is bound before it.
@@ -97,7 +104,7 @@ PIECES = {
     "DOR_Shorts": ("body", "lower"),
     "DOR_Corset": ("body", "upper"),
     "DOR_Vest": ("body", "upper"),
-    "DOR_StockingBows": ("follow", ["DOR_Stockings"]),
+    "DOR_StockingBows": ("thighbow", "DOR_Stockings"),
     "DOR_GarterHardware": ("follow", ["DOR_Garters", "DOR_Stockings"]),
     "DOR_ShortsLace": ("frill", "DOR_Shorts"),
     "DOR_Belt": ("follow", ["DOR_Shorts"]),
@@ -247,6 +254,25 @@ def bow_weights(obj, vest_name):
     return out
 
 
+def thigh_bow_weights(obj, stocking_name):
+    """Band, knot and loops copy the stocking's weights at the nearest point; each tail takes the stocking's
+    weights under its own knot's centre (left and right knots apart)."""
+    V = sl.world_verts(obj)
+    u = Union([stocking_name])
+    out = [sl.finish(u.nearest(p)[1]) for p in V]
+    tail = region_verts(obj, {BOW_TAIL_REGION})
+    knot = region_verts(obj, {BOW_KNOT_REGION})
+    for side in (1, -1):
+        kv = [V[i] for i in knot if V[i].x * side > 0]
+        w_knot = sl.finish(u.nearest(sum(kv, Vector()) / len(kv))[1])
+        for i in tail:
+            if V[i].x * side > 0:
+                out[i] = dict(w_knot)
+        print(f"OUT DOR_StockingBows tails ({'left' if side > 0 else 'right'}) on the knot's weights "
+              f"{ {b: round(x, 3) for b, x in w_knot.items()} }")
+    return out
+
+
 # ------------------------------------------------------------------ weights per piece, bound in order
 if bpy.context.object and bpy.context.object.mode != "OBJECT":
     bpy.ops.object.mode_set(mode="OBJECT")
@@ -272,6 +298,8 @@ for name, (kind, src) in PIECES.items():
             w.append(sl.finish(sl.add(sl.add({}, ws, 1.0 - t), body_weights(p, "leg"), t) if t > 0 else ws))
     elif kind == "bow":
         w = bow_weights(obj, src)
+    elif kind == "thighbow":
+        w = thigh_bow_weights(obj, src)
     results[name] = w
     sl.bind(obj, rig, w)
     print("OUT", sl.summary(obj, w)[:240])
