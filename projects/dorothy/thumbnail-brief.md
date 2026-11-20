@@ -11,9 +11,10 @@ from.
 ## What to deliver
 
 - **Image:** one PNG, **1920 × 1080** (16:9), sRGB, under 8 MB.
-  - mod.io wants 16:9, at least 512 × 288, at most 8 MB, as PNG, JPG or GIF. It makes
-    320 × 180, 640 × 360 and 1280 × 720 thumbnails from it. (These figures are from
-    mod.io's API documentation as I recall it; check the upload form.)
+  - mod.io's logo must be JPG, JPEG or PNG, at most 8 MB and at least 512 × 288, and it
+    recommends "a high resolution image with a 16 / 9 ratio". It makes 320 × 180,
+    640 × 360 and 1280 × 720 thumbnails from it. (Read 2026-11-20 from the `logo` field
+    of <https://docs.mod.io/restapi/docs/add-mod-media>; GIF is no longer listed.)
   - Three of the four Toolkit-built CHAR_ mods studied here ship 1920 × 1080.
     Bagception's is 1672 × 941. Anything 16:9 and at least 1672 px wide will do.
 - **Readability:** shrink it to **320 × 180** before accepting it. At that size the
@@ -26,11 +27,13 @@ from.
   - A watermark, a frame, or a UI mock-up.
   - Any text besides the title and the tagline.
 - **Where to save it:** `projects/dorothy/art/modio/`, as the only file there; the
-  build ships it (see "After generating"). The current image is
-  `Derethee-thumbnail-zoomed-1920x1080.png`, a closer edit of the first thumbnail with
-  Derethee larger in the frame. It replaced the first on 2026-11-20 (from 1.0.0.25).
-  The first, `Derethee-thumbnail-1920x1080.png`, is still in Git history (d3d6cf5) and
-  was moved to `art/promo/`, which is untracked. `art/promo/Derethee-modio.png` is a
+  build ships it (see "After generating"). Since 1.0.0.29 the current image is not
+  this brief's scene: the user chose `Derethee-items-explained-1920x1080.png`
+  (Derethee dressed beside the three named items) on 2026-11-20. The scenes this brief
+  produced are kept in `art/promo/`, which is untracked, and in Git history: the
+  first, `Derethee-thumbnail-1920x1080.png` (d3d6cf5), and
+  `Derethee-thumbnail-zoomed-1920x1080.png`, a closer edit with Derethee larger in the
+  frame, which shipped from 1.0.0.25 to 1.0.0.28 (a141797) and is now a gallery image. `art/promo/Derethee-modio.png` is a
   different image: a Blender render of the meshes on a different head and hairstyle.
 
 ## Reference image to attach

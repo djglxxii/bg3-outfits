@@ -208,6 +208,39 @@ The last complete run (12:53) gave these results:
 The sneakers still need remodelling, and dye swaps and MSK channels other than
 `Cloth_Secondary` remain untested in game.
 
+## Derethee items thumbnail, 1.0.0.29, built 2026-11-20
+
+The user: "I think I'd rather have `Derethee-items-explained-1920x1080.png` as the
+thumbnail".
+
+- **Art:** the items image moved from `art/promo` to `art/modio`, and the zoomed road
+  scene went the other way. The new image is 1920 × 1080 RGB, 2.4 MB, with no text
+  chunks (stripped earlier the same day). At 320 × 180 the title, Derethee and the three
+  items read (`projects/dorothy/review/thumbnail-items-explained-320x180.png`).
+- **Build:** `bundle.json` 1.0.0.29, one above the Toolkit's 1.0.0.28. 60 files; the
+  packed `mod_publish_logo.png` is byte-identical to the source.
+- **Sync:** applied once, with BG3 and the Toolkit closed.
+  - Changed: the logo, the Toolkit thumbnail, `GUI/metadata.lsf` and the usual 17 LSF
+    files (Divine's bytes).
+  - `meta.lsx` has Version64 1.0.0.29 and keeps the MD5 field and two `Script`
+    entries. Both logo copies match the source.
+  - Backup: `projects/dorothy/toolkit-backup/20261120-145511/`.
+  - A dry run afterwards finds all 60 files matching.
+- **Publish Local 1.0.0.30** (the user, 14:56): 60 files, ours minus the top-level
+  `.loca`. It is the only Derethee pak in the Mods folder.
+  - Only `GUI/metadata.lsf` and `meta.lsx` differ. `meta.lsx` has Version64 1.0.0.30,
+    MD5 `55c717f7…`, PublishHandle 0, the two `Script` entries and the summary as its
+    description.
+  - The logo is byte-identical to the items image. All four tooltips name the bodies,
+    and none says HUM_F.
+  - The profile entry was raised from 1.0.0.28 to 1.0.0.30, with the meta's MD5, and
+    BG3 and the Toolkit closed. 38 entries; the other 37 are unchanged. Backup:
+    `projects/dorothy/dist/deployment-backups/20261120-145837/`.
+  - Audit gotcha: two icon paths in the extracted copy came to 260 characters or more,
+    and Python's `rglob`/`is_file` skipped them silently, so a hash table built that way
+    reported a file "missing". `find` and `sha256sum` saw all of them. Extract audits to
+    a short path, or count with a tool that handles long paths.
+
 ## Derethee release text, 1.0.0.27, built 2026-11-20
 
 Changes for the mod.io release (`projects/dorothy/publishing/modio-listing.md`). Synced;
@@ -222,8 +255,8 @@ nothing deployed.
   - The tooltips of the three items and the bag end "fitted for Body Type 1 humans,
     elves, half-elves, drow and tieflings", under their existing handles. The module
     XML and the global LOCA source are identical.
-  - Half-elf women weren't looked at in game. They reach the outfit by the same
-    `DefaultParent` route that works for elves and tieflings (1.0.0.18).
+  - Half-elf women reach the outfit by the same `DefaultParent` route that works for
+    elves and tieflings (1.0.0.18). That was confirmed in game on 1.0.0.28 (below).
 - **Image metadata:** at the user's request, the PNG text chunks were removed from the
   cover (`art/modio`), the items image (`art/promo`) and the bag icon's source. Each
   had held the prompt that made it. The chunks were rewritten without re-encoding, so
@@ -252,6 +285,10 @@ nothing deployed.
     entries; the other 37 are unchanged. Backup:
     `projects/dorothy/dist/deployment-backups/20261120-143801/`.
   - The workspace is at 1.0.0.28. The Toolkit's Publish may stamp 1.0.0.29.
+- **Half-elf in game, 1.0.0.28:** "Shadowheart wore it fine and she is a high
+  half-elf" (the user, 2026-11-20). Half-Elf Female has a `DefaultParent` of Human
+  Female, so all five races the listing names have now been seen wearing it (drow
+  through the elves' shared equipment race).
 
 ## Derethee in game, 1.0.0.26, 2026-11-20
 
@@ -267,8 +304,8 @@ folder, on its own.
     wear the Derethee mesh. Elf and drow females are one equipment race, so drow are
     covered too. Bodies outside the map show the parent's vanilla camp clothes rather
     than nothing.
-  - Half-elf females (`DefaultParent` Human Female) weren't named. They should behave
-    like the others, but haven't been checked.
+  - Half-elf females (`DefaultParent` Human Female) weren't named here. Shadowheart
+    wore it on 1.0.0.28 (above).
 - **Dyes:** "Dyes work correctly" (the user, the same day).
 
 ## Derethee Bag icon, 1.0.0.25, built 2026-11-20

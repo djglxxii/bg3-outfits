@@ -36,9 +36,8 @@ Keep all of them in every update.
   - Equipment: **Armor**
   - Character Customisation: **Body Type 1**
   - Races: **Human**, **Elf**, **Half-Elf**, **Drow**, **Tiefling**. Human, elf and
-    tiefling women were checked in game on 1.0.0.26. Drow share the elves' equipment
-    race. Half-elf women reach the outfit by the same default-parent route as elves and
-    tieflings (`docs/validation.md`, 1.0.0.18) but haven't been looked at.
+    tiefling women were checked in game on 1.0.0.26, and a half-elf woman (Shadowheart)
+    on 1.0.0.28. Drow share the elves' equipment race.
   - Languages: **English**
   - Add the "Patch N Tested" tag only for the patch the release was tested on.
 
@@ -102,14 +101,18 @@ More Hirelings 2 found this):
 
 - **Mod Manager card:** `Mods/<Folder>/mod_publish_logo.png`, packed into the pak, and
   the Toolkit's `Projects/<Folder>/thumbnail.png`. Both are
-  `projects/dorothy/art/modio/Derethee-thumbnail-zoomed-1920x1080.png`, synced since
-  1.0.0.25.
+  `projects/dorothy/art/modio/Derethee-items-explained-1920x1080.png` (the user's;
+  Derethee dressed beside the three items, named), the user's choice on 2026-11-20,
+  synced since 1.0.0.29. It reads at 320 × 180
+  (`projects/dorothy/review/thumbnail-items-explained-320x180.png`). The zoomed road
+  scene it replaced (1.0.0.25–1.0.0.28) is in Git history (a141797) and in
+  `art/promo/`.
 - **mod.io page logo:** uploaded on the website and stored there. A new package does
   not change it. Upload the same image.
-- **Gallery:** `projects/dorothy/art/promo/Derethee-items-explained-1920x1080.png`
-  (the user's; Derethee dressed beside the three items, named). In-game screenshots
-  would add what the painted images can't prove: Derethee at camp from the front and
-  back, the bag open in the inventory, and the bow tails moving.
+- **Gallery:** `projects/dorothy/art/promo/Derethee-thumbnail-zoomed-1920x1080.png`,
+  the road scene with the witch. In-game screenshots would add what the painted
+  images can't prove: Derethee at camp from the front and back, the bag open in the
+  inventory, and the bow tails moving.
 - Neither image carries text metadata since 2026-11-20 (review question 7). Check any
   new gallery image the same way before uploading it.
 
@@ -132,8 +135,8 @@ when it publishes.
 
 1. **Other bodies.** *Answered 2026-11-20:* "Yes elves, humans, and tiefling (female)
    shows correct. Non compatible body types appear to default to standard camp
-   clothes". Drow share the elves' equipment race. Half-elves weren't named, so the
-   page says they "should" wear it and the Half-Elf tag waits for a check.
+   clothes". Then, on 1.0.0.28: "Shadowheart wore it fine and she is a high half-elf".
+   Drow share the elves' equipment race. The page and the tags name all five.
 2. **Dyes.** *Answered 2026-11-20:* "Dyes work correctly". The page says every piece
    takes dyes.
 3. **Existing saves.** *Answered 2026-11-20:* "existing saves had the bag in the

@@ -519,6 +519,11 @@ description as HTML for mod.io's description field (`--check` reports a stale co
 
 1. Settle the listing. The mod.io summary allows 250 characters. Keep the manifest's
    `description`, which the in-game Mod Manager shows, in step with it.
+   - **Thumbnail format, every outfit** (the user, 2026-11-20): an example character
+     wearing the outfit, beside each item shown on its own and named with its in-game
+     name, under the mod's title. `projects/dorothy/art/modio/` is the model. A scene
+     can still go in the gallery. mod.io takes a JPG or PNG of at most 8 MB and at
+     least 512 × 288, preferably 16:9; ship 1920 × 1080 PNG and check it at 320 × 180.
 2. Test the exact content in game first: the Toolkit's last Publish Local pak, with
    no second pak of the module in the Mods folder.
 3. If the manifest changed, raise its version above the workspace's, rebuild, and
