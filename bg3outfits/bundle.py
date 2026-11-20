@@ -9,7 +9,8 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 from .assets import content_dir
-from .model import load, SLUG, SYMBOL, version64
+from .icons import icon_source, icon_files, gui_metadata
+from .model import load, SLUG, FOLDER, version64
 from .generate import metadata, installed_dependency
 from .tools import config
 from .xmlio import write
@@ -20,8 +21,8 @@ def load_bundle(project: Path) -> dict:
     fields = {"module", "name", "author", "description", "uuid", "version", "projects"}
     if not isinstance(data, dict) or set(data) != fields:
         raise ValueError("bundle.json needs module, name, author, description, uuid, version and projects")
-    if not isinstance(data["module"], str) or not SYMBOL.fullmatch(data["module"]) or data["module"] in {
-            "Shared", "SharedDev", "Gustav", "GustavDev", "GustavX"}:
+    folder = FOLDER.fullmatch(data["module"]) if isinstance(data["module"], str) else None
+    if not folder or folder["name"] in {"Shared", "SharedDev", "Gustav", "GustavDev", "GustavX"}:
         raise ValueError("Invalid bundle module")
     for field in ("name", "author", "description"):
         if not isinstance(data[field], str) or not data[field].strip():
@@ -29,6 +30,8 @@ def load_bundle(project: Path) -> dict:
     data["uuid"] = str(uuid.UUID(data["uuid"]))
     if data["uuid"] == str(uuid.UUID(int=0)):
         raise ValueError("Bundle UUID cannot be zero")
+    if folder["uuid"] and folder["uuid"] != data["uuid"]:
+        raise ValueError("A bundle folder named <Name>_<UUID> must carry the bundle's own UUID")
     version64(data["version"])
     names = data["projects"]
     if not isinstance(names, list) or not names or any(not isinstance(n, str) or not SLUG.fullmatch(n) for n in names):
@@ -63,6 +66,8 @@ def required_bundle_paths(project: Path, m: dict) -> set[str]:
         if loot["delivery"] == "container":
             paths.add(f'Public/{module}/RootTemplates/{loot["template_uuid"]}.lsf')
             paths.add(f"Public/{module}/Stats/Generated/Data/Object.txt")
+        if icon_source(member):
+            paths |= icon_files(item, bundle=module)
     return paths
 
 
@@ -98,9 +103,13 @@ def assemble(project: Path, m: dict, dep: dict) -> Path:
                 continue
             relative = path.relative_to(member_public)
             if relative.parts[0] == "Assets":
-                target = public / "Assets" / old / relative.name
+                target = public / "Assets" / old / Path(*relative.parts[1:])
             elif relative.parts[0] == "Content":
-                target = src / content_dir(module) / (old + "_" + relative.name)
+                # Member banks merge into the bundle's [PAK]_ folder; other [PAK]_ folders (the
+                # icon sheet's [PAK]_UI) keep their place. Each file gains its member's prefix.
+                own = relative.parts[1:-1] in ((), (f"[PAK]_{old}",))
+                folder = src / content_dir(module) if own else public.joinpath(*relative.parts[:-1])
+                target = folder / (old + "_" + relative.name)
             elif relative.parts[:3] == ("Stats", "Generated", "Data"):
                 stats.setdefault(relative.name, []).append(path.read_text(encoding="utf-8"))
                 continue
@@ -118,8 +127,20 @@ def assemble(project: Path, m: dict, dep: dict) -> Path:
                     prefix = f"Public/{old}/Assets/"
                     if value.startswith(prefix):
                         attr.set("value", f"Public/{module}/Assets/{old}/" + value[len(prefix):])
+                    elif relative.parts[0] == "GUI" and attr.get("id") == "Path" and value.startswith("Assets/"):
+                        # An icon index names its sheet relative to Public/<Module>/.
+                        attr.set("value", f"Assets/{old}/" + value[len("Assets/"):])
                 write(target, tree.getroot())
             else:
+                target.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(path, target)
+        # Loose tooltip and controller icons, looked up by icon name under the module's own GUI folder.
+        member_gui = member_src / "Mods" / old / "GUI"
+        for path in sorted(member_gui.rglob("*")) if member_gui.is_dir() else []:
+            if path.is_file() and path.name != "metadata.lsx":     # rewritten once for the bundle below
+                target = src / "Mods" / module / "GUI" / path.relative_to(member_gui)
+                if target.exists():
+                    raise ValueError(f"Bundle path collision: {target}")
                 target.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copy2(path, target)
         for content in ET.parse(member_src / f"Mods/{old}/Localization/English/english.xml").getroot():
@@ -136,6 +157,8 @@ def assemble(project: Path, m: dict, dep: dict) -> Path:
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text("\n".join(fragments), encoding="utf-8")
     (public / "Stats/Generated/TreasureTable.txt").write_text("\n".join(treasures), encoding="utf-8")
+    if (src / "Mods" / module / "GUI").is_dir():
+        write(src / "Mods" / module / "GUI/metadata.lsx", gui_metadata(src / "Mods" / module / "GUI"))
     write(src / f"Mods/{module}/meta.lsx", metadata(m, dep, dependencies.values()))
     write(src / f"Mods/{module}/Localization/English/english.xml", localization)
     write(src / f"Localization/English/{module}.xml", localization)

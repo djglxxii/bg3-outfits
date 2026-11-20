@@ -22,7 +22,8 @@ The method follows Bagception's icons (`C:\src\Bagception\art\icons\README.md`,
 - **Readability:** shrink each icon to 64 × 64 before accepting it. The three must
   read as different things by silhouette and colour alone: blue and white, brown,
   and red.
-- **Where to save them** (as source art for the icon pipeline, still to be built):
+- **Where to save them** (the build turns each into the game's icon files; see
+  `docs/windows-workflow.md`, "Custom inventory icons"):
   - `projects/dorothy-outfit/art/icon/DeretheeCorsetEnsemble.png`
   - `projects/dorothy-boots/art/icon/DeretheeLaceUpBoots.png`
   - `projects/dorothy-red-boots/art/icon/DeretheeRedBoots.png`

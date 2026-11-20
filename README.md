@@ -67,7 +67,7 @@ projects/<slug>/loot.json        optional container delivery and companion depen
 projects/<slug>/art/source/      original .blend files and source artwork
 projects/<slug>/art/mesh/        HUM_F.glb, HUM_M.gr2, etc.
 projects/<slug>/art/textures/    BM.png, NM.png, PM.png, optional MSK.png
-projects/<slug>/art/icon/        original icon art (atlas support is not implemented)
+projects/<slug>/art/icon/        the item's icon: one square PNG (512 px or more) with real alpha
 projects/<slug>/src/             generated source; replaced at every build (ignored)
 projects/<slug>/dist/            verified pak and build receipt (ignored)
 tools/bin/                      native Windows launch wrappers
@@ -104,6 +104,11 @@ and preserves the first `modsettings.lsx.pre-outfits` backup. It refuses deploym
 while BG3 runs or when the source/pak has changed since the build. Test items are
 added to the tutorial chest through `TUT_Chest_Potions`; already-generated chest
 inventories may require a fresh test save.
+
+To publish on mod.io, create a Larian Toolkit project, adopt its folder and UUID,
+then copy the verified build into its workspace with `python outfit.py toolkit <slug>`
+(add `--apply` after reading the dry run). See
+[the workflow](docs/windows-workflow.md#publish-through-the-larian-toolkit).
 
 ## Recreate the toolchain
 

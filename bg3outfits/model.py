@@ -41,6 +41,11 @@ RACES = {
 SLOTS = {"body": "Body", "boots": "Footwear", "gloves": "Gloves", "head": "Helmet", "cloak": "Cloak"}
 SLUG = re.compile(r"[a-z][a-z0-9]*(?:-[a-z0-9]+)*\Z")
 SYMBOL = re.compile(r"[A-Za-z][A-Za-z0-9_]*\Z")
+# A Toolkit project's folder: its name plus "_" and the module UUID (DeretheeOutfit_ffa3237f-...), as the
+# Toolkit creates it and as the studied Toolkit-built mods ship. Only a bundle's own folder may take this
+# form; item modules name stats IDs (ARM_<module>), where a UUID's hyphens do not belong.
+FOLDER = re.compile(r"(?P<name>[A-Za-z][A-Za-z0-9_]*?)"
+                    r"(?:_(?P<uuid>[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}))?\Z")
 RESERVED = {"CON", "PRN", "AUX", "NUL", *(f"COM{i}" for i in range(1, 10)), *(f"LPT{i}" for i in range(1, 10))}
 
 

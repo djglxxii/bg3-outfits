@@ -7,6 +7,7 @@ import tempfile
 from pathlib import Path
 
 from .assets import meshes, asset_uuid, build_assets
+from .icons import build_icon, icon_source, icon_files
 from .generate import installed_dependency, write_generated
 from .model import load
 from .tools import config, divine, package_paths
@@ -31,6 +32,8 @@ def verify_pak(pak: Path, m: dict, *, project: Path | None = None) -> set[str]:
         required = required_bundle_paths(project, m)
     else:
         required = required_paths(m, loot_settings(project) if project else None)
+        if project and icon_source(project):
+            required |= icon_files(m)
     missing = required - paths
     if missing:
         raise ValueError("Pak is missing required files: " + ", ".join(sorted(missing)))
@@ -73,6 +76,7 @@ def build(project: Path, *, source_only=False, settings: dict | None = None) -> 
     with tempfile.TemporaryDirectory(prefix="build-", dir=project) as temporary:
         scratch = Path(temporary)
         build_assets(project, m, src, scratch, found)
+        build_icon(project, m, src, scratch)
         if source_only:
             return src
         return pack_sources(project, m, src, scratch, dep)
@@ -81,9 +85,11 @@ def build(project: Path, *, source_only=False, settings: dict | None = None) -> 
 def pack_sources(project: Path, m: dict, src: Path, scratch: Path, dep: dict) -> Path:
     stage = scratch / "stage"
     shutil.copytree(src, stage, ignore=shutil.ignore_patterns(".outfits-generated"))
-    for path in sorted((stage / "Public").rglob("*.lsx")):
-        if "GUI" in path.relative_to(stage).parts:
-            continue
+    # Public resources compile to LSF, except GUI icon indexes, which ship as LSX like vanilla's.
+    # Mods/<Module>/GUI/metadata compiles too; Mods/<Module>/meta.lsx stays LSX.
+    compiled = [p for p in (stage / "Public").rglob("*.lsx") if "GUI" not in p.relative_to(stage).parts]
+    compiled += list((stage / "Mods").glob("*/GUI/metadata.lsx"))
+    for path in sorted(compiled):
         target = path.with_suffix(".lsf")
         divine("-a", "convert-resource", "-s", path.resolve(), "-d", target.resolve(), "-o", "lsf")
         if not target.is_file():

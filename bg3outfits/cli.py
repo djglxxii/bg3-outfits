@@ -11,6 +11,14 @@ from .tools import ROOT, BLENDER, DIVINE, TEXCONV, config, divine, run, blender_
 from .reference import ROOT_TEMPLATES
 
 
+def _pillow() -> tuple[bool, str]:
+    try:
+        import PIL
+    except ImportError:
+        return False, "custom icons need it; run: python -m pip install pillow"
+    return True, PIL.__version__
+
+
 def doctor(execute: bool) -> int:
     settings = config()
     checks = [("Python 3.12+", sys.version_info >= (3, 12), sys.version.split()[0]),
@@ -21,7 +29,8 @@ def doctor(execute: bool) -> int:
               ("BG3 install", (Path(settings["game_dir"]) / "Data/Shared.pak").is_file(), settings["game_dir"]),
               ("Profile", (Path(settings["profile_dir"]) / "modsettings.lsx").is_file(), settings["profile_dir"]),
               ("Root templates", ROOT_TEMPLATES.is_file(), str(ROOT_TEMPLATES) if ROOT_TEMPLATES.is_file()
-               else f"{ROOT_TEMPLATES} (custom meshes need it; run: python outfit.py reference --root-templates)")]
+               else f"{ROOT_TEMPLATES} (custom meshes need it; run: python outfit.py reference --root-templates)"),
+              ("Pillow", *_pillow())]
     failures = 0
     for name, okay, detail in checks:
         print(f'{"OK" if okay else "MISSING":7} {name}: {detail}')
@@ -65,6 +74,9 @@ def parser() -> argparse.ArgumentParser:
     compile_cmd.add_argument("--source-only", action="store_true", help="Generate src/ and convert art without packing")
     deploy = sub.add_parser("deploy", help="Install a verified build and enable it in the configured profile")
     deploy.add_argument("project")
+    toolkit = sub.add_parser("toolkit", help="Copy a verified build into its Larian Toolkit project (dry run without --apply)")
+    toolkit.add_argument("project")
+    toolkit.add_argument("--apply", action="store_true", help="Write into the game's Data folder")
     listing = sub.add_parser("list", help="List the paths in a pak")
     listing.add_argument("pak", type=Path)
     blender = sub.add_parser("blender", help="Launch portable Blender with repo-local configuration")
@@ -102,6 +114,9 @@ def main(argv=None) -> int:
         elif args.command == "deploy":
             from .deploy import deploy
             print(deploy(project_path(args.project)))
+        elif args.command == "toolkit":
+            from .toolkit import sync
+            print(sync(project_path(args.project), apply=args.apply))
         elif args.command == "list":
             print("\n".join(sorted(package_paths(args.pak))))
         elif args.command == "blender":

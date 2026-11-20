@@ -13,6 +13,7 @@ from bg3outfits.build import build, required_paths, verify_pak
 from bg3outfits.model import create_project, new_manifest, PRESETS, RACES
 from bg3outfits.assets import alpha_coverage, asset_uuid
 from bg3outfits.reference import race_map
+from bg3outfits.icons import icon_files, icon_name
 from bg3outfits.tools import BLENDER, ROOT, EXTERNAL, TEXCONV, run, blender_env, divine
 
 
@@ -105,6 +106,54 @@ def main():
         assert abs(coverage["clear"] - 0.5) < 0.05, coverage
         print("PASS alpha-tested two-sided material: opaque BM refused, BC3 keeps the cut-out alpha")
         print("PASS skinned synthetic meshes: GLB/GR2, four DDS formats, three compiled banks, verified pak")
+        # Custom icon: a red disc with background-removal haze on real alpha.
+        from PIL import Image, ImageDraw
+        art = Image.new("RGBA", (512, 512), (0, 0, 0, 0))
+        ImageDraw.Draw(art).ellipse((96, 96, 416, 416), fill=(200, 30, 40, 255))
+        art.putpixel((20, 20), (255, 255, 255, 9))
+        art.save(project / "art/icon/Smoke.png")
+        pak = build(project)
+        paths = verify_pak(pak, manifest, project=project)
+        assert icon_files(manifest) <= paths, icon_files(manifest) - paths
+        # Byte sizes: DXT5 with the legacy 128-byte header, BC7 with the DX10 header (148), no mips.
+        # The two BC7 sizes equal vanilla's controller icons (20,884 and 5,332 bytes).
+        src = project / "src"
+        expected = {"Public/ToolchainSmoke/Assets/Textures/Icons/ToolchainSmoke_Icons.dds": (128 + 64 * 64, b"DXT5")}
+        for gui, size, header, fourcc in (("Assets/Tooltips/ItemIcons", 380, 128, b"DXT5"),
+                                          ("AssetsLowRes/Tooltips/ItemIcons", 192, 128, b"DXT5"),
+                                          ("Assets/ControllerUIIcons/items_png", 144, 148, b"DX10"),
+                                          ("AssetsLowRes/ControllerUIIcons/items_png", 72, 148, b"DX10")):
+            expected[f"Mods/ToolchainSmoke/GUI/{gui}/{icon_name(manifest)}.DDS"] = (header + size * size, fourcc)
+        for name, (size, fourcc) in expected.items():
+            data = (src / name).read_bytes()
+            assert (len(data), data[84:88]) == (size, fourcc), (name, len(data), data[84:88])
+        # The sheet keeps the art's sRGB bytes: no gamma conversion on the way through texconv.
+        check = folder / "icon-sheet"
+        check.mkdir()
+        run([TEXCONV, "-nologo", "-y", "-ft", "png", "-f", "R8G8B8A8_UNORM", "-o", check,
+             src / "Public/ToolchainSmoke/Assets/Textures/Icons/ToolchainSmoke_Icons.dds"])
+        decoded = Image.open(next(check.glob("*.png"))).convert("RGBA")
+        centre, corner = decoded.getpixel((32, 32)), decoded.getpixel((0, 0))
+        assert max(abs(a - b) for a, b in zip(centre, (200, 30, 40, 255))) <= 8, centre
+        assert corner[3] == 0, corner
+        internal = f'Public/ToolchainSmoke/RootTemplates/{manifest["template_uuid"]}.lsf'
+        target = folder / "IconTemplate.lsf"
+        divine("-a", "extract-single-file", "-s", pak, "-d", target, "-f", internal)
+        divine("-a", "convert-resource", "-s", target, "-d", target.with_suffix(".lsx"), "-o", "lsx")
+        icon = ET.parse(target.with_suffix(".lsx")).find(".//node[@id='GameObjects']/attribute[@id='Icon']")
+        assert icon.get("value") == icon_name(manifest), icon.get("value")
+        assert "Public/ToolchainSmoke/GUI/ToolchainSmoke_Icons.lsx" in paths    # shipped as LSX, as vanilla's
+        target = folder / "metadata.lsf"
+        divine("-a", "extract-single-file", "-s", pak, "-d", target, "-f", "Mods/ToolchainSmoke/GUI/metadata.lsf")
+        divine("-a", "convert-resource", "-s", target, "-d", target.with_suffix(".lsx"), "-o", "lsx")
+        listed = {o.find("attribute[@id='MapKey']").get("value"):
+                  {a.get("id"): a.get("value") for a in o.find("children/node[@id='entries']").findall("attribute")}
+                  for o in ET.parse(target.with_suffix(".lsx")).iter("node") if o.get("id") == "Object"}
+        assert listed == {f"Assets/Tooltips/ItemIcons/{icon_name(manifest)}.png": {"h": "380", "mipcount": "1", "w": "380"},
+                          f"Assets/ControllerUIIcons/items_png/{icon_name(manifest)}.png":
+                              {"h": "144", "mipcount": "1", "w": "144"}}, listed
+        print("PASS custom icon: 64 px sheet, index and TextureBank, four loose icons at vanilla sizes, "
+              "GUI metadata, colours kept, template Icon set")
     print("No game profile or installed mods were changed.")
 
 

@@ -215,10 +215,8 @@ How to read the results:
 
 ## Limits of this pipeline
 
-The builder makes one skinned mesh with one material per body, a single LOD and the vanilla inventory icon. It can add further skinned meshes on that same material, and maps those flagged Cloth for the game's cloth simulation (`docs/windows-workflow.md`; built 2026-11-19, swinging in game since Dorothy 1.0.0.8), with the garment's own cloth colliders from `art/cloth_collider.json` (arm capsules working in game since Dorothy 1.0.0.10). It does not make:
+The builder makes one skinned mesh with one material per body and a single LOD. It copies the parent's full race map, replacing only the fitted bodies (merged 2026-11-20; unfitted bodies should show the parent's vanilla look, untested in game). It makes a custom inventory icon from one PNG in `art/icon/` (`docs/windows-workflow.md`, "Custom inventory icons"; built 2026-11-20, untested in game), or keeps the vanilla icon without one. It can add further skinned meshes on that same material, and maps those flagged Cloth for the game's cloth simulation (`docs/windows-workflow.md`; built 2026-11-19, swinging in game since Dorothy 1.0.0.8), with the garment's own cloth colliders from `art/cloth_collider.json` (arm capsules working in game since Dorothy 1.0.0.10). It does not make:
 - several materials per item, including skin pieces under footwear
-- race-map entries for bodies you didn't fit
-- custom icons
 - forced dye presets
 - virtual-texture or VertCut shaders
 

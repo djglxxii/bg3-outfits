@@ -19,7 +19,10 @@ PARAMETERS = {"BM": "basecolor", "NM": "normalmap", "PM": "physicalmap", "MSK": 
 def content_dir(module: str) -> str:
     # BG3 loads resource banks only from [PAK]_* folders below Content; loose
     # Content/*.lsf files are packed but never read, leaving the garment invisible.
-    return f"Public/{module}/Content/[PAK]_{module}"
+    # A Toolkit folder (<Name>_<UUID>) keeps its banks in [PAK]_<Name>, as Toolkit-built mods do.
+    from .model import FOLDER
+    folder = FOLDER.fullmatch(module)
+    return f"Public/{module}/Content/[PAK]_{folder['name'] if folder else module}"
 
 
 def alpha_coverage(dds: bytes) -> dict:

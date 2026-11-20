@@ -9,6 +9,7 @@ from .xmlio import save, node, attr, translated, write, attributes
 from .material import assign_preset, settings as material_settings
 from .loot import settings as loot_settings, container_template, container_stats, treasure_tables
 from .reference import ROOT_TEMPLATES, ZERO, RaceMap, race_map
+from .icons import icon_source, icon_name
 
 
 def gustav_dependency(profile_dir: str) -> dict:
@@ -98,14 +99,14 @@ def race_entries(inherited: RaceMap, visuals: dict[str, str]) -> tuple[list, lis
 
 
 def root_template(m: dict, visuals: dict[str, str] | None = None, *, dye_preset=False,
-                  inherited: RaceMap | None = None) -> ET.Element:
+                  inherited: RaceMap | None = None, icon: str | None = None) -> ET.Element:
     if visuals and inherited is None:
         raise ValueError("Custom visuals need the parent template's race map (reference.race_map)")
     document, root = save("Templates")
     item = node(root, "GameObjects")
     for field, value in (("MapKey", m["template_uuid"]), ("Name", "ARM_" + m["module"]),
                          ("Type", "item"), ("Stats", "ARM_" + m["module"]),
-                         ("ParentTemplateId", m["parent_template"]), ("Icon", m["icon"])):
+                         ("ParentTemplateId", m["parent_template"]), ("Icon", icon or m["icon"])):
         attr(item, field, value, "LSString" if field == "Name" else "FixedString")
     translated(item, "DisplayName", m["display_handle"])
     translated(item, "Description", m["description_handle"])
@@ -166,7 +167,8 @@ def write_generated(project: Path, m: dict, dep: dict, visuals: dict | None = No
     write(mods / "Localization/English/english.xml", localization(m, loot))
     write(src / f"Localization/English/{module}.xml", localization(m, loot))
     write(public / f'RootTemplates/{m["template_uuid"]}.lsx',
-          root_template(m, visuals, dye_preset=bool(material_settings(project)["colors"]), inherited=inherited))
+          root_template(m, visuals, dye_preset=bool(material_settings(project)["colors"]), inherited=inherited,
+                        icon=icon_name(m) if icon_source(project) else None))
     data = public / "Stats/Generated/Data/Armor.txt"
     data.parent.mkdir(parents=True, exist_ok=True)
     data.write_text(stats(m), encoding="utf-8")

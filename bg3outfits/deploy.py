@@ -61,14 +61,14 @@ def disable_profile(document: ET.Element, uuid: str) -> None:
 def renamed_paks(document: ET.Element, m: dict, mod_dir: Path) -> list[tuple[Path, dict]]:
     """Installed paks of this module under an earlier folder name: the profile lists its UUID with another
     Folder (Dorothy became Derethee, 2026-11-20). Deploy retires them, or two paks would carry one UUID."""
-    from .model import SYMBOL
+    from .model import FOLDER
     found = []
     for entry in document.findall(".//node[@id='ModuleShortDesc']"):
         data = attributes(entry)
         folder = data.get("Folder", "")
         if data.get("UUID", "").lower() != m["uuid"].lower() or folder == m["module"]:
             continue
-        if not SYMBOL.fullmatch(folder):
+        if not FOLDER.fullmatch(folder):
             raise ValueError(f"Refusing to retire a pak with an unexpected folder name: {folder!r}")
         old_pak = mod_dir / (folder + ".pak")
         if old_pak.is_file():
@@ -76,25 +76,31 @@ def renamed_paks(document: ET.Element, m: dict, mod_dir: Path) -> list[tuple[Pat
     return found
 
 
-def deploy(project: Path) -> Path:
-    if game_running():
-        raise ValueError("Close Baldur's Gate 3 before deploying; it locks paks and can rewrite the profile")
+def verified_build(project: Path, action: str = "deploying") -> tuple[dict, Path]:
+    """The project's manifest and its built pak, refusing a pak older than its sources or altered since."""
     if (project / "bundle.json").is_file():
         from .bundle import load_bundle
         m = load_bundle(project)
     else:
         m = load(project)
-    settings = config()
     pak = project / "dist" / (m["module"] + ".pak")
     receipt = project / "dist/build.json"
     if not pak.is_file() or not receipt.is_file():
-        raise ValueError("Build the project before deploying")
+        raise ValueError(f"Build the project before {action}")
     record = json.loads(receipt.read_text(encoding="utf-8"))
     if record.get("source_sha256") != source_hash(project):
-        raise ValueError("Project changed since its build; rebuild before deploying")
+        raise ValueError(f"Project changed since its build; rebuild before {action}")
     if record.get("pak_sha256") != hashlib.sha256(pak.read_bytes()).hexdigest():
-        raise ValueError("Pak changed since its build; rebuild before deploying")
+        raise ValueError(f"Pak changed since its build; rebuild before {action}")
     verify_pak(pak, m, project=project)
+    return m, pak
+
+
+def deploy(project: Path) -> Path:
+    if game_running():
+        raise ValueError("Close Baldur's Gate 3 before deploying; it locks paks and can rewrite the profile")
+    m, pak = verified_build(project)
+    settings = config()
     profile = Path(settings["profile_dir"]) / "modsettings.lsx"
     original = profile.read_bytes()
     document = ET.fromstring(original)

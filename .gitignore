@@ -11,6 +11,7 @@ projects/*/src/
 projects/*/dist/
 projects/*/.build-*/
 projects/*/build-*/
+projects/*/toolkit-backup/
 *.blend1
 *.blend2
 *.pre-outfits

@@ -42,9 +42,10 @@ Mods directory and modsettings.lsx were not modified.
 - Unfitted races now get the parent's full race map (see the 2026-11-15 record
   below), but that their vanilla look actually shows is untested in game.
   Camp-body race overrides can disable expected fallback for some races.
-- Dye-mask channel behavior, vertex-color cutting, multiple materials, LOD
-  authoring and custom inventory icon atlases are not implemented or validated
-  by the simple one-material pipeline. Cloth meshes (further skinned meshes on
+- Dye-mask channel behavior, vertex-color cutting, multiple materials and LOD
+  authoring are not implemented or validated by the simple one-material
+  pipeline. Custom inventory icons are built since Derethee 1.0.0.19
+  (2026-11-20); they are untested in game. Cloth meshes (further skinned meshes on
   the same material, flagged Cloth) are built since 2026-11-19. Dorothy 1.0.0.8's
   swing in game; where they hang is set by where the pin ends (below). A
   garment's own cloth colliders are built since Dorothy 1.0.0.10, and its arm
@@ -204,6 +205,113 @@ The last complete run (12:53) gave these results:
 
 The sneakers still need remodelling, and dye swaps and MSK channels other than
 `Cloth_Secondary` remain untested in game.
+
+## Derethee Outfit Toolkit identity, 1.0.0.21, built 2026-11-20
+
+The user created the Toolkit project `DeretheeOutfit` on 2026-11-20. The Toolkit named
+the module folder `DeretheeOutfit_ffa3237f-988c-1691-4933-2c61e5cf556a` and gave it
+module UUID `ffa3237f-988c-1691-4933-2c61e5cf556a` (project UUID
+`706504fe-f9ef-bc96-b044-dee147a3602b`). The bundle adopted both, as Bagception did,
+because the Toolkit publishes under them. The earlier UUID
+`d1793dd9-0bce-4a0f-90ff-b1c2a51172f1` is retired; never reuse it. Nothing was
+deployed.
+
+- **Builder:**
+  - A module may be named `<Name>_<UUID>` when the suffix is its own UUID.
+  - Its content folder takes the name alone: `Content/[PAK]_DeretheeOutfit`. That is
+    the folder the Toolkit created in its workspace, and the form the Toolkit-built
+    CHAR_ mods and QMDrss ship.
+- **Pak:** `DeretheeOutfit_ffa3237f-988c-1691-4933-2c61e5cf556a.pak`, 1.0.0.21, 56 files.
+- **Toolkit sync:** `python outfit.py toolkit dorothy` is new
+  ([the workflow](windows-workflow.md#publish-through-the-larian-toolkit)). Its dry
+  run listed 54 new files plus the merged `meta.lsx`. The workspace held only the
+  Toolkit's two `meta.lsx` files and empty folders.
+  - Applied 2026-11-20 at the user's request, with BG3 and the Toolkit closed. A
+    second dry run finds all 54 files matching and no extras.
+  - The merged `meta.lsx` differs from the Toolkit's only in name ("Derethee
+    Outfit"), author, description and Version64 (1.0.0.21). The Toolkit's
+    PublishVersion and GustavX MD5 are kept.
+  - The Toolkit's original is in `projects/dorothy/toolkit-backup/20261120-115524/`.
+- **Stats editor copy:** not written. The bg3-data MCP's dry run makes 3 Armor
+  objects and 1 Object, and warns that it knows no editor type for `ValueOverride`.
+- **Still to do:**
+  1. Publish Local, then compare its pak with ours.
+  2. Remove the installed `Dorothy.pak` (1.0.0.16, old UUID) and its profile entry,
+     with a backup.
+  3. Test in game: icons, the race fallback and all the renames are untested.
+
+## Derethee Outfit folder for the Toolkit, 1.0.0.20, built 2026-11-20
+
+The user will publish through a Larian Toolkit project named `DeretheeOutfit`, so that
+the mod reads as an outfit. The Toolkit project's name is the mod's folder name, so
+the mod was renamed again. Nothing was deployed.
+
+- **Changed:**
+  - The bundle `module` is now `DeretheeOutfit`, the folder of its paths and its pak.
+  - The bundle `name`, shown in the in-game mod manager, is now "Derethee Outfit".
+  - `DeretheeOutfit` was already the corset ensemble's member module, so that member
+    became `DeretheeCorset`. This sets `ARM_DeretheeCorset`,
+    `OBJ_DeretheeCorset_CampwearBag`, `Item_ARM_DeretheeCorset` and its asset folder.
+- **Kept:**
+  - Item names, every UUID and every localization handle.
+  - The boots' modules, `DeretheeBoots` and `DeretheeRedBoots`.
+- **Mesh:** the corset GLB was re-exported under the new name. Positions, UVs,
+  weights, indices and bind matrices are identical; two tangents differ by 0.0001.
+  The export check has no FAIL.
+- **Pak:** `DeretheeOutfit.pak`, 1.0.0.20, 56 files. Every file was extracted, with
+  LSF and LOCA converted to text. None contains `Public/Derethee/`,
+  `ARM_DeretheeOutfit`, `DeretheeOutfit_Icons`, "Dorothy" or `DOR_`, in ASCII or
+  UTF-16.
+  - The icon wiring was re-checked for all three items: name, UUID, path and four
+    loose icons each.
+- **Saves:** items from the installed `Dorothy.pak` (1.0.0.16) break, as already
+  accepted. No Derethee build had been installed, so this rename breaks nothing new.
+- **Still to do:** the Toolkit will give the mod a new UUID. The bundle should adopt it.
+  Deploy matches a renamed pak by UUID, so with a new UUID it won't retire the
+  installed `Dorothy.pak` by itself; remove that pak and its profile entry, with a
+  backup, before testing.
+
+## Derethee custom icons, 1.0.0.19, built 2026-11-20
+
+The builder now makes custom inventory icons
+([the workflow](windows-workflow.md#custom-inventory-icons)), and Derethee 1.0.0.19
+carries the user's three:
+- `DeretheeCorsetEnsemble.png`
+- `DeretheeLaceUpBoots.png`
+- `DeretheeRedBoots.png`
+
+They were generated from `projects/dorothy/icon-brief.md` and saved in each member's
+`art/icon/`. Nothing was deployed.
+
+- **Art:** each icon is 1024 px RGBA with transparent corners. Each also held
+  14,000–20,000 near-invisible pixels (alpha 1–15) left by background removal; the
+  build clears them. Nothing is cropped. At alpha 16 and above, the boots fill 93–94%
+  of the square, and the corset ensemble fills 92% of its height but only 41% of
+  its width.
+- **Pak:** 56 files. The 34 of 1.0.0.18 are unchanged. The new files are seven per
+  item (a 64 px sheet, its index, its TextureBank and four loose icons), plus one
+  `Mods/Derethee/GUI/metadata.lsf` listing the six high-res loose icons.
+- **Read back from the pak:**
+  - Each template's `Icon` is `Item_ARM_<member>`. The bag keeps
+    `Item_LOOT_GEN_Backpack_C_Posed_A`.
+  - Each index's `MapKey` matches its template's `Icon`.
+  - Each index's UUID matches its TextureBank `ID`, and the bank's `SourceFile` is
+    the sheet's path in the pak.
+- **Formats** (the toolchain smoke test):
+  - The sheet and tooltip icons are DXT5 with the legacy header. The controller
+    icons are BC7.
+  - The controller icons' sizes equal vanilla's: 20,884 and 5,332 bytes.
+  - The decoded sheet keeps the art's sRGB colours within 8 levels, so there is
+    no gamma shift.
+- **Review:** `projects/dorothy/review/icon-check-1.0.0.19.png` was decoded from the
+  pak's own DDS files: the 64 px cells at actual size and at 3×, and the 380 px
+  tooltips. It shows no dark fringe, no magenta blocks and clean edges.
+- **Tests:** 56 unit tests and the toolchain smoke test pass.
+- **In game, still to check:**
+  - each item's icon in the inventory grid
+  - the tooltip picture, and the controller UI if it's convenient
+  - that one 64 px sheet per item (Bagception used one shared sheet) loads for
+    all three
 
 ## Derethee with the parent race map, 1.0.0.18, built 2026-11-20
 

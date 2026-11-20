@@ -168,9 +168,36 @@ published mod.io catalogue entry. Its metadata follows the installed vanilla and
 Tutorial Chest modules and the
 [BG3ModManager author's template](https://github.com/LaughingLeader/BG3ModdingTools/blob/master/.vscode/BaldursGate3.code-snippets).
 
-The generator starts with vanilla icon `Item_ARM_Leather_3`. A PNG under `art/icon/`
-is source artwork only: a custom inventory icon needs an atlas/metadata pipeline,
-which is not implemented here yet.
+The generator starts with vanilla icon `Item_ARM_Leather_3`.
+
+### Custom inventory icons
+
+Put one PNG in the project's `art/icon/`. It must be square, at least 512 px (1024 is
+best), with real alpha and transparent corners. The build then makes the item's own
+icon (`bg3outfits/icons.py`), named `Item_ARM_<Module>`, and the root template's `Icon`
+names it. Without a PNG the item keeps the manifest's vanilla `icon`. The layout copies
+Bagception's icons, which work in game, and vanilla's files:
+
+| File | What uses it |
+| --- | --- |
+| `Public/<Module>/Assets/Textures/Icons/<Module>_Icons.dds` | the inventory grid: one 64 px cell, DXT5, no mips |
+| `Public/<Module>/GUI/<Module>_Icons.lsx` | the sheet's index (`TextureAtlasInfo`, `IconUVList`), UVs inset half a texel; shipped as LSX like vanilla's |
+| `Public/<Module>/Content/UI/[PAK]_UI/Icons.lsf` | the sheet's `TextureBank` resource; the index names it by UUID (`uuid5(module, "icon-sheet")`) |
+| `Mods/<Module>/GUI/Assets/Tooltips/ItemIcons/Item_ARM_<Module>.DDS` | tooltip, 380 px DXT5; `AssetsLowRes/...` holds the 192 px copy |
+| `Mods/<Module>/GUI/Assets/ControllerUIIcons/items_png/Item_ARM_<Module>.DDS` | controller UI, 144 px BC7; `AssetsLowRes/...` holds the 72 px copy |
+| `Mods/<Module>/GUI/metadata.lsf` | the size of each high-res loose image, as vanilla's and the Toolkit's |
+
+The build reads the art with Pillow (`doctor` reports it). It does these steps, from
+Bagception's lessons:
+
+- clears alpha below 16, the haze that background removal leaves (the threshold is ours)
+- resizes on premultiplied alpha
+- refills transparent pixels with the object's colour, so edges get no dark fringe
+- compresses with texconv, not Pillow's DXT5 writer, which leaves magenta blocks
+
+The loose icons must sit under the module's own `Mods/<Module>/GUI`, where the game and
+the Toolkit look. A bundle keeps each member's sheet, index and bank under its member
+name and writes one `metadata.lsf` for all of them.
 
 ## Fit and skin original art
 
@@ -404,6 +431,47 @@ Close BG3, then use `python outfit.py deploy <slug>` when ready to test in game.
 Test the tutorial chest in a fresh save or an appropriate chest-spawning setup.
 A finished item still needs in-game checks of item naming, slot behavior, AC,
 body/race fit, animations, normals, transparency, dyes and clipping.
+
+### Publish through the Larian Toolkit
+
+mod.io takes mods only from Larian's Toolkit, so a release goes through a Toolkit
+project. The Toolkit packs its workspace in the game's `Data` folder verbatim; this
+repository's pak is for local testing only.
+
+1. Create the project in the Toolkit. It names the module folder `<Name>_<UUID>` and
+   picks the UUID. Put that folder in `module` and its UUID in `uuid` (in
+   `bundle.json` or `outfit.json`), then rebuild. The Toolkit's identity wins because
+   the Toolkit publishes under it. Resource banks then go to `Content/[PAK]_<Name>`,
+   the folder the Toolkit creates.
+2. Close the game and the Toolkit, then preview and copy:
+
+   ```powershell
+   python outfit.py toolkit dorothy            # lists what would change; writes nothing
+   python outfit.py toolkit dorothy --apply
+   ```
+
+   The command copies exactly what the verified pak ships into `Data/Public/<Folder>`
+   and `Data/Mods/<Folder>`. It skips the top-level `Localization/` LOCA: Publish
+   Local packs only `Mods/<Folder>/Localization`, which carries the same strings. It
+   keeps the Toolkit's `meta.lsx` (publish version, dependency MD5s) and sets only
+   the name, author, description and version. It refuses to lower the version: each
+   Publish Local adds one to the build number, so raise the version in the manifest
+   and rebuild first. It never deletes; it lists workspace files the pak lacks as
+   `EXTRA`, because Publish Local would pack them too. Replaced files and the old
+   `meta.lsx` are backed up under `projects/<slug>/toolkit-backup/`.
+3. In the Toolkit, use Project Settings, then Publish Local. Compare that pak's
+   listing with this repository's pak before uploading.
+
+Loose files in `Data` are loaded by the game (Bagception's handbook). Once synced,
+the workspace can supply files that a pak lacks, so judge a pak by its listing, not
+by how the game looks on this machine. Never test with two paks of one module in the
+Mods folder.
+
+The stats need no Toolkit editor copy to ship: Bagception published
+`Stats/Generated` files without one. The Toolkit's Stats Editor works on its own copy
+under `Data/Editor/Mods/<Folder>`, though (the bg3-data MCP's notes), so don't edit
+stats there unless that copy has been generated and checked. The bg3-data MCP's `bg3_toolkit_export` and
+`bg3_toolkit_check` make and compare it.
 
 For other vanilla references, search a package without unpacking all its contents:
 

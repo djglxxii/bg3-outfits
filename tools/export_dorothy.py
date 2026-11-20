@@ -2,6 +2,8 @@
 
 The mod ships as Derethee since 1.0.0.17 (2026-11-20): the module names below, and so the mesh names
 (HUM_F_ARM_<Module>_Body), are Derethee*; the workshop's own names (DOR_ pieces, dorothy slugs) stay.
+Since 1.0.0.20 the mod's own folder is DeretheeOutfit (its Toolkit project name), so the clothes' module
+is DeretheeCorset.
 
 Each item's pieces are copied, joined into one mesh with one material and exported from a scene holding
 only it and the Armature (recipes §4). The workbench is never saved.
@@ -55,7 +57,7 @@ METAL = (1.0, 0.35)               # (metalness, roughness)
 
 # piece: (base colour sRGB, (metalness, roughness)); tiles in this order, row by row from the top left
 ITEMS = {
-    "outfit": ("dorothy-outfit", "DeretheeOutfit", {
+    "outfit": ("dorothy-outfit", "DeretheeCorset", {
         "DOR_Stockings": ((0.90, 0.90, 0.90), (0.0, 0.80)),
         "DOR_StockingBows": ((0.35, 0.50, 0.85), (0.0, 0.50)),
         "DOR_Garters": ((0.88, 0.88, 0.88), (0.0, 0.60)),

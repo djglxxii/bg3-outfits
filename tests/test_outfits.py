@@ -17,10 +17,13 @@ from bg3outfits.generate import (write_generated, root_template, race_entries, l
                                  gustav_dependency)
 from bg3outfits.model import new_manifest, validate, version64, create_project, load as load_manifest, RACES
 from bg3outfits.reference import race_map, ZERO
+from bg3outfits.icons import (icon_source, icon_files, icon_name, load_icon, scaled, sheet_index, sheet_bank,
+                               build_icon, LOOSE)
 from bg3outfits.xmlio import attributes
 from bg3outfits.tools import decode
 from bg3outfits.material import settings as material_settings, preset_uuid, shader_file
 from bg3outfits.loot import settings as loot_settings, bag_entry, bag_table, treasure_tables, container_template
+from bg3outfits.toolkit import workspace, merged_meta, plan
 
 DEP = {"Folder": "GustavX", "Name": "GustavX", "UUID": "cb555efe-2d9e-131f-8195-a89329d218ea",
        "Version64": "145241946983300916"}
@@ -91,6 +94,33 @@ def race_maps(template: ET.Element) -> tuple[list, list]:
     parents = [(attributes(o)["MapKey"], attributes(o)["MapValue"])
                for o in equipment.findall("children/node[@id='ParentRace']/children/node[@id='Object']")]
     return visuals, parents
+
+
+def icon_png(path: Path, size=(512, 512), *, corner=0, haze=0, mode="RGBA") -> Path:
+    """A synthetic icon: a red disc on a green background whose alpha is `corner`."""
+    from PIL import Image, ImageDraw
+    width, height = size
+    image = Image.new("RGBA", size, (0, 255, 0, corner))
+    ImageDraw.Draw(image).ellipse((width // 4, height // 4, 3 * width // 4, 3 * height // 4), fill=(200, 30, 40, 255))
+    if haze:
+        image.putpixel((width // 8, 3), (255, 255, 255, haze))
+    path.parent.mkdir(parents=True, exist_ok=True)
+    image.convert(mode).save(path)
+    return path
+
+
+def fake_dds(image, target: Path, fmt, work) -> None:
+    """Stands in for texconv: a bare DDS header with the image's size and one mip level."""
+    header = bytearray(128)
+    header[:4] = b"DDS "
+    struct.pack_into("<II", header, 12, image.size[1], image.size[0])
+    struct.pack_into("<I", header, 28, 1)
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_bytes(bytes(header))
+
+
+def dds_width(path: Path) -> int:
+    return struct.unpack_from("<I", path.read_bytes(), 16)[0]
 
 
 class OutfitTests(unittest.TestCase):
@@ -291,6 +321,101 @@ class OutfitTests(unittest.TestCase):
         self.assertEqual(tree.find("attribute[@id='ID']").get("value"), "stable-id")
         self.assertEqual(tree.find("attribute[@id='SourceFile']").get("value"), "Public/Pair/Assets/AshCourtCoat/test.GR2")
         self.assertEqual((src / "Public/Pair/Assets/AshCourtCoat/test.GR2").read_bytes(), b"original garment")
+
+    def toolkit_fixture(self):
+        """A module named as the Toolkit names it, a Toolkit workspace and that workspace's own meta.lsx."""
+        folder = f"Pair_{self.manifest['uuid']}"
+        m = dict(self.manifest, module=folder)
+        data = self.root / "Data"
+        places = workspace(m, data)
+        places["Projects"].mkdir(parents=True)
+        (places["Projects"] / "meta.lsx").write_text(
+            '<save><region id="MetaData"><node id="root">'
+            f'<attribute id="Module" type="LSString" value="{m["uuid"]}" /></node></region></save>')
+        toolkit = metadata(dict(m, name="Pair", author="", description="", version=[1, 0, 0, 0]),
+                           dict(DEP, MD5="toolkit-md5"))
+        info = toolkit.find(".//node[@id='ModuleInfo']")
+        publish = info.find("children/node[@id='PublishVersion']/attribute[@id='Version64']")
+        publish.set("value", "144255927718626661")
+        places["Mods"].mkdir(parents=True)
+        ET.ElementTree(toolkit).write(places["Mods"] / "meta.lsx", encoding="utf-8", xml_declaration=True)
+        return m, data, places
+
+    def test_toolkit_workspace_needs_the_toolkit_folder(self):
+        with self.assertRaisesRegex(ValueError, "Toolkit"):
+            workspace(dict(self.manifest, module="Pair"), self.root)
+        with self.assertRaisesRegex(ValueError, "Toolkit"):
+            workspace(dict(self.manifest, module=f"Pair_{uuid.uuid4()}"), self.root)
+        m, data, places = self.toolkit_fixture()
+        self.assertEqual(places["Public"], data / "Public" / m["module"])
+
+    def test_toolkit_meta_keeps_the_toolkit_file_with_the_built_identity(self):
+        m, data, places = self.toolkit_fixture()
+        built = metadata(m, DEP)
+        merged = merged_meta(ET.parse(places["Mods"] / "meta.lsx").getroot(), built)
+        info = attributes(merged.find(".//node[@id='ModuleInfo']"))
+        for field in ("Name", "Author", "Description", "Version64"):
+            self.assertEqual(info[field], attributes(built.find(".//node[@id='ModuleInfo']"))[field])
+        self.assertEqual(attributes(merged.find(".//node[@id='PublishVersion']"))["Version64"], "144255927718626661")
+        self.assertEqual(attributes(merged.find(".//node[@id='ModuleShortDesc']"))["MD5"], "toolkit-md5")
+        # A Publish Local raised the Toolkit's build number past the build's: never go back.
+        newer = ET.parse(places["Mods"] / "meta.lsx").getroot()
+        newer.find(".//node[@id='ModuleInfo']/attribute[@id='Version64']").set("value", str(version64([9, 0, 0, 0])))
+        with self.assertRaisesRegex(ValueError, "newer"):
+            merged_meta(newer, built)
+        extra = dict(DEP, Folder="Other", Name="Other", UUID=str(uuid.uuid4()))
+        with self.assertRaisesRegex(ValueError, "dependencies"):
+            merged_meta(ET.parse(places["Mods"] / "meta.lsx").getroot(), metadata(m, DEP, [extra]))
+
+    def test_toolkit_plan_copies_what_the_pak_ships_and_reports_extras(self):
+        m, data, places = self.toolkit_fixture()
+        folder = m["module"]
+        pak = {f"Public/{folder}/RootTemplates/{self.manifest['template_uuid']}.lsf": b"template",
+               f"Public/{folder}/Stats/Generated/Data/Armor.txt": b"armor",
+               f"Public/{folder}/GUI/Pair_Icons.lsx": b"index",
+               f"Mods/{folder}/GUI/metadata.lsf": b"metadata",
+               f"Localization/English/{folder}.loca": b"loca"}
+        def extract(*args):
+            scratch = Path(args[args.index("-d") + 1])
+            for name, content in pak.items():
+                (scratch / name).parent.mkdir(parents=True, exist_ok=True)
+                (scratch / name).write_bytes(content)
+            ET.ElementTree(metadata(m, DEP)).write(scratch / f"Mods/{folder}/meta.lsx")
+        (places["Public"] / "Stats/Generated/Data").mkdir(parents=True)
+        (places["Public"] / "Stats/Generated/Data/Armor.txt").write_bytes(b"armor")
+        (places["Public"] / "GUI").mkdir()
+        (places["Public"] / "GUI/Pair_Icons.lsx").write_bytes(b"older index")
+        (places["Public"] / "GUI/Stale_Icons.lsx").write_bytes(b"stale")
+        with patch("bg3outfits.toolkit.divine", side_effect=extract):
+            copies, extras, meta = plan(m, self.root / "pak.pak", places, self.root / "scratch")
+        states = {target.relative_to(data).as_posix(): state for _, target, state in copies}
+        self.assertEqual(states, {
+            f"Public/{folder}/RootTemplates/{self.manifest['template_uuid']}.lsf": "new",
+            f"Public/{folder}/Stats/Generated/Data/Armor.txt": "same",
+            f"Public/{folder}/GUI/Pair_Icons.lsx": "changed",
+            f"Mods/{folder}/GUI/metadata.lsf": "new"})
+        self.assertEqual(extras, [places["Public"] / "GUI/Stale_Icons.lsx"])
+        self.assertEqual(attributes(meta.find(".//node[@id='ModuleInfo']"))["Name"], self.manifest["name"])
+        pak["Public/Other/stray.txt"] = b"stray"
+        with patch("bg3outfits.toolkit.divine", side_effect=extract), self.assertRaisesRegex(ValueError, "Unexpected"):
+            plan(m, self.root / "pak.pak", places, self.root / "scratch2")
+
+    def test_bundle_takes_its_toolkit_folder_only_with_its_own_uuid(self):
+        bundle, first, second, data = self.bundle_fixture()
+        toolkit = f'Pair_{data["uuid"]}'
+        data["module"] = toolkit
+        (bundle / "bundle.json").write_text(json.dumps(data))
+        self.assertEqual(load_bundle(bundle)["module"], toolkit)
+        self.assertEqual(content_dir(toolkit), f"Public/{toolkit}/Content/[PAK]_Pair")
+        src = assemble(bundle, load_bundle(bundle), DEP)
+        self.assertEqual(attributes(ET.parse(src / f"Mods/{toolkit}/meta.lsx").find(".//node[@id='ModuleInfo']"))["Folder"],
+                         toolkit)
+        self.assertIn(f'Public/{toolkit}/RootTemplates/{self.manifest["template_uuid"]}.lsf',
+                      required_bundle_paths(bundle, load_bundle(bundle)))
+        for module in (f"Pair_{uuid.uuid4()}", "Pair-Outfit", f"GustavX_{data['uuid']}"):
+            with self.subTest(module), self.assertRaisesRegex(ValueError, "bundle"):
+                (bundle / "bundle.json").write_text(json.dumps(dict(data, module=module)))
+                load_bundle(bundle)
 
     def test_resource_banks_live_in_a_pak_folder_the_game_loads(self):
         self.assertEqual(content_dir("AshCourtCoat"), "Public/AshCourtCoat/Content/[PAK]_AshCourtCoat")
@@ -699,6 +824,125 @@ class OutfitTests(unittest.TestCase):
             path.write_text(json.dumps(loot))
             with self.subTest(items=items), self.assertRaises(ValueError):
                 loot_settings(project)
+
+
+    def test_icon_art_is_the_one_png_in_art_icon(self):
+        project = create_project(self.root / "coat", self.manifest)
+        self.assertIsNone(icon_source(project))
+        first = icon_png(project / "art/icon/Coat.png")
+        self.assertEqual(icon_source(project), first)
+        icon_png(project / "art/icon/Coat2.png")
+        with self.assertRaisesRegex(ValueError, "one PNG"):
+            icon_source(project)
+        (project / "art/icon/Coat2.png").unlink()
+        (project / "art/icon/Coat.jpg").write_bytes(b"jpeg")
+        with self.assertRaisesRegex(ValueError, "PNG with real alpha"):
+            icon_source(project)
+
+    def test_icon_art_must_be_square_large_and_truly_transparent(self):
+        for name, kwargs, message in (("wide", {"size": (512, 400)}, "square"), ("small", {"size": (256, 256)}, "512"),
+                                      ("flat", {"mode": "RGB"}, "alpha"), ("green", {"corner": 255}, "corners")):
+            with self.subTest(name), self.assertRaisesRegex(ValueError, message):
+                load_icon(icon_png(self.root / f"{name}.png", **kwargs))
+        # Background-removal haze (alpha below 16) is cleared; the item is untouched.
+        image = load_icon(icon_png(self.root / "haze.png", corner=10, haze=12))
+        self.assertEqual(image.getpixel((0, 0))[3], 0)
+        self.assertEqual(image.getpixel((64, 3))[3], 0)
+        self.assertEqual(image.getpixel((256, 256)), (200, 30, 40, 255))
+
+    def test_scaled_icons_fill_clear_pixels_with_the_object_colour(self):
+        small = scaled(load_icon(icon_png(self.root / "disc.png")), 64)
+        red, green, blue, alpha = small.getpixel((0, 0))
+        self.assertEqual(alpha, 0)
+        self.assertGreater(red, 150)       # the disc's colour, not black or the old green background
+        self.assertLess(green, 80)
+        red, green, blue, alpha = small.getpixel((32, 32))
+        self.assertEqual(alpha, 255)
+        self.assertLess(max(abs(red - 200), abs(green - 30), abs(blue - 40)), 6)
+
+    def test_icon_index_and_bank_name_the_same_sheet(self):
+        sheet_id = asset_uuid(self.manifest, "icon-sheet")
+        index, bank = sheet_index(self.manifest, sheet_id), sheet_bank(self.manifest, sheet_id)
+        self.assertEqual([r.get("id") for r in index.findall("region")], ["TextureAtlasInfo", "IconUVList"])
+        uv = attributes(index.find(".//node[@id='IconUV']"))
+        self.assertEqual(uv["MapKey"], "Item_ARM_AshCourtCoat")
+        self.assertEqual([float(uv[k]) for k in ("U1", "U2", "V1", "V2")], [0.5 / 64, 63.5 / 64, 0.5 / 64, 63.5 / 64])
+        path = attributes(index.find(".//node[@id='TextureAtlasPath']"))
+        self.assertEqual(path["Path"], "Assets/Textures/Icons/AshCourtCoat_Icons.dds")
+        resource = attributes(bank.find(".//node[@id='Resource']"))
+        self.assertEqual(path["UUID"], resource["ID"])
+        self.assertEqual(resource["SourceFile"], "Public/AshCourtCoat/" + path["Path"])
+        self.assertEqual((resource["SRGB"], resource["Type"]), ("True", "0"))
+
+    def test_root_template_names_the_custom_icon_only_with_icon_art(self):
+        project = create_project(self.root / "coat", self.manifest)
+        template = project / f'src/Public/AshCourtCoat/RootTemplates/{self.manifest["template_uuid"]}.lsx'
+        icon = lambda: attributes(ET.parse(template).find(".//node[@id='GameObjects']"))["Icon"]
+        write_generated(project, self.manifest, DEP)
+        self.assertEqual(icon(), self.manifest["icon"])
+        icon_png(project / "art/icon/Coat.png")
+        write_generated(project, self.manifest, DEP)
+        self.assertEqual(icon(), icon_name(self.manifest))
+
+    def test_pak_requires_icon_files_when_the_item_has_icon_art(self):
+        project = create_project(self.root / "coat", self.manifest)
+        icon_png(project / "art/icon/Coat.png")
+        expected = {"Public/AshCourtCoat/Assets/Textures/Icons/AshCourtCoat_Icons.dds",
+                    "Public/AshCourtCoat/GUI/AshCourtCoat_Icons.lsx",
+                    "Public/AshCourtCoat/Content/UI/[PAK]_UI/Icons.lsf"}
+        expected |= {f"Mods/AshCourtCoat/GUI/{folder}/Item_ARM_AshCourtCoat.DDS" for folder, _, _ in LOOSE}
+        expected.add("Mods/AshCourtCoat/GUI/metadata.lsf")
+        self.assertEqual(icon_files(self.manifest), expected)
+        paths = required_paths(self.manifest)
+        with patch("bg3outfits.build.package_paths", return_value=paths), self.assertRaisesRegex(ValueError, "Icons"):
+            verify_pak(Path("sample.pak"), self.manifest, project=project)
+        with patch("bg3outfits.build.package_paths", return_value=paths | expected):
+            verify_pak(Path("sample.pak"), self.manifest, project=project)
+
+    def test_built_icon_files_match_their_pak_paths_alone_and_in_a_bundle(self):
+        bundle, first, second, data = self.bundle_fixture()
+        icon_png(first / "art/icon/Coat.png")
+        write_generated(first, self.manifest, DEP)
+        scratch = self.root / "scratch"
+        scratch.mkdir()
+        with patch("bg3outfits.icons.write_dds", side_effect=fake_dds):
+            self.assertEqual(build_icon(first, self.manifest, first / "src", scratch), "Item_ARM_AshCourtCoat")
+
+        def staged(src):    # what pack_sources packs: public LSX outside GUI, and GUI metadata, compile to LSF
+            names = set()
+            for path in src.rglob("*"):
+                if path.is_file() and path.name != ".outfits-generated":
+                    name = path.relative_to(src).as_posix()
+                    public = name.startswith("Public/") and name.endswith(".lsx") and "/GUI/" not in name
+                    if public or (name.startswith("Mods/") and name.endswith("/GUI/metadata.lsx")):
+                        name = name[:-4] + ".lsf"
+                    names.add(name)
+            return names
+        self.assertLessEqual(icon_files(self.manifest), staged(first / "src"))
+        src = assemble(bundle, data, DEP)
+        member_paths = icon_files(self.manifest, bundle="Pair")
+        self.assertLessEqual(member_paths, staged(src))
+        self.assertLessEqual(member_paths, required_bundle_paths(bundle, data))
+        shared = {"Mods/Pair/GUI/metadata.lsf"}      # one file for every member's loose icons
+        self.assertFalse((icon_files(load_manifest(second), bundle="Pair") - shared) & required_bundle_paths(bundle, data))
+        index = ET.parse(src / "Public/Pair/GUI/AshCourtCoat_Icons.lsx")
+        bank = ET.parse(src / "Public/Pair/Content/UI/[PAK]_UI/AshCourtCoat_Icons.lsx")
+        path = attributes(index.find(".//node[@id='TextureAtlasPath']"))
+        resource = attributes(bank.find(".//node[@id='Resource']"))
+        self.assertEqual(path["Path"], "Assets/AshCourtCoat/Textures/Icons/AshCourtCoat_Icons.dds")
+        self.assertEqual(resource["SourceFile"], "Public/Pair/" + path["Path"])
+        self.assertEqual(path["UUID"], resource["ID"])
+        self.assertEqual(path["UUID"], asset_uuid(self.manifest, "icon-sheet"))
+        self.assertEqual(dds_width(src / "Public/Pair/Assets/AshCourtCoat/Textures/Icons/AshCourtCoat_Icons.dds"), 64)
+        for folder, size, _ in LOOSE:
+            self.assertEqual(dds_width(src / f"Mods/Pair/GUI/{folder}/Item_ARM_AshCourtCoat.DDS"), size)
+        # One metadata file for the bundle, listing the high-res loose icons only, as vanilla's does.
+        self.assertEqual(len(list(src.rglob("metadata.lsx"))), 1)
+        entries = {attributes(o)["MapKey"]: attributes(o.find("children/node[@id='entries']"))
+                   for o in ET.parse(src / "Mods/Pair/GUI/metadata.lsx").iter("node") if o.get("id") == "Object"}
+        self.assertEqual(entries, {
+            "Assets/Tooltips/ItemIcons/Item_ARM_AshCourtCoat.png": {"h": "380", "mipcount": "1", "w": "380"},
+            "Assets/ControllerUIIcons/items_png/Item_ARM_AshCourtCoat.png": {"h": "144", "mipcount": "1", "w": "144"}})
 
 
 if __name__ == "__main__":
