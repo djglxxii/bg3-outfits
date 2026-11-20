@@ -25,7 +25,7 @@
     "Leather_Primary": {
       "texels": 5387465,
       "bm_mean_srgb": 0.628,
-      "roughness_mean": 0.329,
+      "roughness_mean": 0.606,
       "cone_weight_bc1": 0.963
     },
     "Leather_Secondary": {
@@ -49,8 +49,8 @@
   },
   "colours_linear": {
     "Leather_Primary": [
-      0.3475,
-      0.1228,
+      0.155,
+      0.0608,
       0.0401
     ],
     "Leather_Secondary": [

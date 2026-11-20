@@ -2,7 +2,8 @@
 
 Run headless on the workbench. It never saves the .blend:
   tools\\bin\\blender.cmd --background reference\\game\\workbench\\dorothy.blend --python-exit-code 1 \\
-      --python tools\\texture_dorothy_boots.py -- [--rebake]
+      --python tools\\texture_dorothy_boots.py -- [--rebake | --keep-bake] [--leather-srgb=r,g,b] \\
+      [--leather-rough=x] [--out=<dir>]
 
 The garment-independent steps are in the skill's texlib (.claude/skills/bg3-outfit-blender/scripts/
 texlib.py, walk-through in references/texturing.md). This script is the worked example: what is left
@@ -16,11 +17,14 @@ roles) and the material recipes.
    - Stitch lines are measured in 3D: per texel, the distance to the nearest real seam and the arc length
      along it. Sole and lace texels get coordinates around and across the part.
    - Cycles bakes ambient occlusion at 2048.
+   --keep-bake uses the cache even when the workbench is newer (saved for the clothes only).
    The right boot shares the left boot's UVs (stage 5), so it gets the same maps.
 2. Compose. Height, tone, roughness, metalness and dye region are built per texel. Height becomes a
    tangent-space normal from the 3D distances between neighbouring texels, as in the Neon pipeline.
 3. Write projects/dorothy-boots/art/textures/{BM,NM,PM,MSK}.png and the default dye colours in
-   art/material.json. The preview albedo and normal maps go to the cache folder.
+   art/material.json. The preview albedo and normal maps go to the cache folder. With --out=<dir> all of
+   it (maps, previews, material.json, texture-report.json) goes to <dir> instead, for a preview;
+   --leather-srgb and --leather-rough change the leather's colour target and roughness.
 
 Dye regions come from the game's own decode, read from CHAR_BASE_AlphaTest_2S's compiled pixel shader
 (docs/outfit-art-workflow.md, "Dye masks"). The amplitudes, pitches and tones below are my choices,
@@ -57,11 +61,25 @@ LACE_SIDES = 8                 # create_dorothy_boots.LACE_SIDES
 ROLE = dict(none=0, vamp=1, quarter=2, tongue=3, lining=4)
 SEAM = dict(none=0, back=1, vamp=2, collar=3, edge=4)
 
-# Default look, sRGB, per dye region (texlib.CONES names): the brown boots of the Dorothy reference, as
-# the placeholder tiles showed them in game (tools/export_dorothy.py), and a taupe stripe and antique
-# brass as in the photo. The dye colours are solved so that base colour x dye matches these on average.
-TARGET = {"Leather_Primary": (0.40, 0.24, 0.13), "Leather_Secondary": (0.20, 0.13, 0.08),
+# Default look, sRGB, per dye region (texlib.CONES names): a taupe stripe and antique brass as in the
+# photo. The dye colours are solved so that base colour x dye matches these on average.
+# Leather_Primary is the turnaround's boot brown: the median of its boot pixels over the 8 views (15.5k
+# pixels, 2026-11-20). It is a lit colour, so as a base colour it renders a little darker than the sheet;
+# the clothes' belt uses the same target. Up to 1.0.0.14 it was (0.40, 0.24, 0.13), from the brown
+# placeholder tiles, which the user found too light in game.
+TARGET = {"Leather_Primary": (0.27, 0.165, 0.13), "Leather_Secondary": (0.20, 0.13, 0.08),
           "Leather_Tertiary": (0.45, 0.41, 0.36), "Metal_Primary": (0.70, 0.62, 0.45)}
+# Base roughness of the upper's leather (creases, stitching and wear add to it). Satin, 0.60 [mine; between
+# the studied mods' cloth at about 0.5 and vanilla leather at 0.88-0.95]; the user chose it over 0.80 from
+# the preview (2026-11-20, review/leather-options-compare.png). Up to 1.0.0.14 it was 0.32, leather_red_03's
+# glossy finish, which the user found too shiny in game. For a preview, --leather-srgb=r,g,b and
+# --leather-rough=x override the Leather_Primary target and this, and --out=<dir> writes every output there
+# instead of the project and the cache.
+LEATHER_ROUGH = 0.60
+if "leather-srgb" in OPTS:
+    TARGET["Leather_Primary"] = tuple(float(c) for c in OPTS["leather-srgb"].split(","))
+LEATHER_ROUGH = float(OPTS.get("leather-rough", LEATHER_ROUGH))
+OUT = Path(OPTS["out"]).resolve() if "out" in OPTS else None
 
 
 def log(*a):
@@ -278,7 +296,10 @@ def bake():
 
 def load_bake():
     cache = CACHE / "bake.npz"
-    if "rebake" in OPTS or not cache.is_file() or cache.stat().st_mtime < WORKBENCH.stat().st_mtime:
+    # --keep-bake uses an older cache: the workbench is also saved for the clothes, which leaves the boot
+    # pieces as they were. Check it by reproducing the committed maps with no other options.
+    stale = cache.is_file() and cache.stat().st_mtime < WORKBENCH.stat().st_mtime and "keep-bake" not in OPTS
+    if "rebake" in OPTS or not cache.is_file() or stale:
         bake()
     z = np.load(cache)
     return {k: z[k] for k in z.files}
@@ -344,7 +365,7 @@ def compose(d):
     H[L] = grain
     tone[L] = 0.74 + 0.025 * grain / amp
     tone[L] *= 1 + 0.035 * tl.fbm(pL, 28.0, 3, 11) + 0.015 * tl.fbm(pL, 6.0, 2, 12)
-    rough[L] = 0.32 + 0.035 * np.clip(rvar, -2, 2)
+    rough[L] = LEATHER_ROUGH + 0.035 * np.clip(rvar, -2, 2)
     rep["grain_amplitude_mm_per_sd"] = round(amp, 4)
 
     # flex creases across the vamp at the ball, and soft wrinkles on the shaft front
@@ -539,19 +560,20 @@ def main():
     data = load_bake()
     log("compose")
     maps, preview, colours, rep = compose(data)
-    folder = PROJECT / "art/textures"
+    folder = OUT or PROJECT / "art/textures"
     folder.mkdir(parents=True, exist_ok=True)
     for kind, arr in maps.items():
         tl.write_png(folder / f"{kind}.png", arr)
         log("wrote", folder / f"{kind}.png")
     for kind, arr in preview.items():
-        tl.write_png(CACHE / f"preview_{kind}.png", arr)
+        tl.write_png((OUT or CACHE) / f"preview_{kind}.png", arr)
     mat_path = PROJECT / "art/material.json"
     material = json.loads(mat_path.read_text(encoding="utf-8"))
     material["colors"] = colours
-    mat_path.write_text(json.dumps(material, indent=2) + "\n", encoding="utf-8")
+    (OUT / "material.json" if OUT else mat_path).write_text(json.dumps(material, indent=2) + "\n", encoding="utf-8")
     rep["meta"] = json.loads(str(data["meta"]))
-    (PROJECT / "review/texture-report.json").write_text(json.dumps(rep, indent=2), encoding="utf-8")
+    (OUT / "texture-report.json" if OUT else PROJECT / "review/texture-report.json").write_text(
+        json.dumps(rep, indent=2), encoding="utf-8")
     log("report", json.dumps(rep))
 
 

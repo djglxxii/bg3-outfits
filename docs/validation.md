@@ -204,6 +204,75 @@ The last complete run (12:53) gave these results:
 The sneakers still need remodelling, and dye swaps and MSK channels other than
 `Cloth_Secondary` remain untested in game.
 
+## Dorothy boot and belt leather, 1.0.0.15, deployed 2026-11-20
+
+After 1.0.0.14 the user said the boots' structure is fine, but the leather is
+too light and too shiny, and asked whether the belt would need to change to
+match. It did: the belt is in the clothes item, with its own `Leather_Primary`
+default and its own roughness in the clothes' PM. The two items had never
+matched.
+
+- **Measured:**
+
+  | | colour target (sRGB) | leather roughness |
+  |---|---|---|
+  | boots, 1.0.0.4–1.0.0.14 | 0.40 / 0.24 / 0.13 (from the brown placeholder tiles) | 0.32 (leather_red_03) |
+  | belt, 1.0.0.5–1.0.0.14 | 0.463 / 0.306 / 0.239 (the palette's mid-brown swatch) | 0.33 |
+  | turnaround boots, median of 15.5k pixels over 8 views | 0.27 / 0.165 / 0.13 | satin highlights |
+  | turnaround belt, 8 views | 0.28 / 0.20 / 0.18 | |
+  | photo belt | 0.24 / 0.11 / 0.08 | |
+  | vanilla leather PM G (`ELF_M_ARM_DrowLeather_A_Headwear_Tornleather`, `HUM_F_ARM_ChainShirt_A_Pants`) | | 0.885 mean; 0.93–0.95 |
+  | Phantom of Ruins' black boots | | 0.35 (main leather), 0.49 |
+
+  The old boot target was about twice as bright as the turnaround's boots
+  (relative luminance 0.063 against 0.031), and the belt about 1.5× brighter
+  than the boots. The palette swatch is not the belt's colour: the belt itself
+  is about the boots' brown.
+- **Preview:** `projects/dorothy-boots/review/leather-options-compare.png`,
+  with the boots and belt textured as one set per row (`--panels=leather` in
+  `render_dorothy_review.py`):
+  - A: 1.0.0.14
+  - B: the turnaround brown, roughness 0.60
+  - C: the photo belt's brown, roughness 0.60
+  - D: the turnaround brown, roughness 0.80
+
+  The texture scripts gained `--leather-srgb`, `--leather-rough` and `--out`
+  (and `--keep-bake` for the boots, whose cache was older than the workbench).
+  A with no options reproduced the committed maps byte for byte. D read as
+  suede or rubber. The user: "Go with B, build and deploy it".
+- **The change:**
+  - `Leather_Primary` target (0.27, 0.165, 0.13) in both items.
+  - Base leather roughness 0.60 [mine] on the boots' upper and the belt. The
+    belt's burnished chamfers are 0.05 lower, and the boots' creases, stitching
+    and wear add on top as before.
+  - Region means: boots 0.329 → 0.606, belt 0.31 → 0.58.
+  - Dye defaults (linear): boots (0.3475, 0.1228, 0.0401) → (0.155, 0.0608,
+    0.0401); belt (0.613, 0.2577, 0.1574) → (0.2003, 0.0785, 0.0518).
+    Unclipped.
+  - Only the two PMs changed; BM, NM and MSK are byte-identical. In the
+    clothes' PM only the belt's texels (and their gutters) changed.
+  - Laces, sole, stripe and metal are unchanged. The laces now come out close
+    to the upper's colour.
+- **Build:** the pak differs from 1.0.0.14's only in:
+  - both items' PM;
+  - `Leather_Primary` in both material banks;
+  - `Version64` (1.0.0.15).
+
+  The GR2s, BM, NM, MSK, templates, stats and localization are unchanged. Other
+  LSF files differ in bytes only. 44 unit tests pass.
+- **Deploy:** 2026-11-20 with BG3 closed. The mod folder's `Dorothy.pak` is
+  byte-identical to `projects/dorothy/dist/Dorothy.pak` (sha256 `7b1106f0…`), and
+  `modsettings.lsx` lists Dorothy at 1.0.0.15 among 38 entries.
+- **To check in game:**
+  1. Are the boots a darker brown that no longer glares, while still reading
+     as leather?
+  2. Do the belt and boots look like the same leather?
+  3. Do the laces still stand out enough against the darker upper?
+  4. Does `Leather_Primary` dye both items alike?
+- **In game** (the user, 2026-11-20): "that looks great". The darker satin
+  leather is accepted. The questions weren't answered one by one, and dye swaps
+  weren't reported.
+
 ## Dorothy worn denim, 1.0.0.14, deployed 2026-11-20
 
 After 1.0.0.13 the user wasn't "super happy" with the shorts' and vest's

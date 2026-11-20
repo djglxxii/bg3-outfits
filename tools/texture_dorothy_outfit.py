@@ -2,7 +2,8 @@
 
 Run headless on the workbench. It never saves the .blend:
   tools\\bin\\blender.cmd --background reference\\game\\workbench\\dorothy.blend --python-exit-code 1 \\
-      --python tools\\texture_dorothy_outfit.py -- [--rebake] [--bake-only] [--refold]
+      --python tools\\texture_dorothy_outfit.py -- [--rebake] [--bake-only] [--refold] [--wear=x] \\
+      [--leather-srgb=r,g,b] [--leather-rough=x] [--out=<dir>]
 
 Method: the skill's texlib (references/texturing.md); tools/texture_dorothy_boots.py is the first worked
 example. This one adds what layered clothes need:
@@ -26,6 +27,8 @@ example. This one adds what layered clothes need:
 2. Compose height (mm), tone (sRGB grey), roughness, metalness, alpha and dye region per texel.
 3. Write projects/dorothy-outfit/art/textures/{BM,NM,PM,MSK}.png, the default dye colours in
    art/material.json and review/texture-report.json; preview albedo and normal go to the cache folder.
+   With --out=<dir> all of it goes to <dir> instead, for a preview. --wear, --leather-srgb (the belt's
+   Leather_Primary target) and --leather-rough (the belt's base roughness) override the defaults.
 
 Dye channels (stage-1 plan §4.4): Cloth_Primary denim; Cloth_Secondary the whites; Accent_Color the thigh
 ribbons and the embroidery (darker by tone); Leather_Primary the belt; Metal_Primary the hardware. Colour
@@ -650,8 +653,11 @@ def load_folds(d):
 # and the thigh ribbon's blue from the turnaround's craft tile (review: scratchpad sample_palette.py,
 # sample_blues.py, 2026-11-18). The embroidery shares Accent_Color with the ribbons and is darker by tone:
 # EMBROIDERY_TONE x the ribbon's dye gives about (0.25, 0.33, 0.41) sRGB, the images' embroidery blue.
+# Leather_Primary (the belt) matches the boots (tools/texture_dorothy_boots.py TARGET): the turnaround's boot
+# brown. The turnaround's belt measures about the same, (0.28, 0.20, 0.18) over its 8 views. Up to 1.0.0.14
+# it was the palette's mid-brown swatch (0.463, 0.306, 0.239), about 1.5x brighter than the boots.
 TARGET = {"Cloth_Primary": (0.275, 0.408, 0.576), "Cloth_Secondary": (0.906, 0.871, 0.835),
-          "Leather_Primary": (0.463, 0.306, 0.239), "Metal_Primary": (0.712, 0.702, 0.712),
+          "Leather_Primary": (0.27, 0.165, 0.13), "Metal_Primary": (0.712, 0.702, 0.712),
           "Accent_Color": (0.431, 0.565, 0.678)}
 EMBROIDERY_TARGET = (0.247, 0.318, 0.431)
 RIBBON_TONE, EMBROIDERY_TONE = 0.86, 0.52
@@ -685,9 +691,14 @@ DENIM = dict(slub=0.015, twill=0.02, mottle=0.010, wash=0.03, fade=0.06, wear=1.
              cushion=dict(height=0.7, reach=14.0, sigma=4.0, tone=0.04),
              roping=dict(pitch=7.0, angle=35.0, height=0.3, reach=(4.5, 7.0), jitter=0.15, tone=0.07),
              edge=dict(tone=0.16, patch=8.0, patchy=0.5))
-# Roughness (stage-1 plan §4.1)
+# Roughness (stage-1 plan §4.1). Leather is the belt, satin 0.60 as the boots (2026-11-20; it was 0.33,
+# which the user found too shiny on the boots); its burnished chamfers are 0.05 lower.
 ROUGH = dict(knit=0.62, ribbon=0.40, elastic=0.60, denim=0.85, lace=0.75, satin=0.38, embroidery=0.55,
-             leather=0.33, silver=0.32)
+             leather=0.60, silver=0.32)
+if "leather-srgb" in OPTS:
+    TARGET["Leather_Primary"] = tuple(float(c) for c in OPTS["leather-srgb"].split(","))
+ROUGH["leather"] = float(OPTS.get("leather-rough", ROUGH["leather"]))
+OUT = Path(OPTS["out"]).resolve() if "out" in OPTS else None
 
 
 def compose(d, meta):
@@ -906,7 +917,7 @@ def compose(d, meta):
     tone[sel] -= 0.06 * crease
     edge = (nz > 0.35) & (nz < 0.95)                           # the 45 deg chamfers: burnished
     tone[sel[edge]] *= 0.78
-    rough[sel[edge]] = 0.28
+    rough[sel[edge]] = ROUGH["leather"] - 0.05
     dye[L] = "Leather_Primary"
     rep["belt"] = dict(grain_amplitude_mm_per_sd=round(gamp, 4), chamfer_texels=int(edge.sum()))
 
@@ -1342,18 +1353,19 @@ def main():
         return
     log("compose")
     maps, preview, colours, rep = compose(data, meta)
-    folder = PROJECT / "art/textures"
+    folder = OUT or PROJECT / "art/textures"
     folder.mkdir(parents=True, exist_ok=True)
     for kind, arr in maps.items():
         tl.write_png(folder / f"{kind}.png", arr)
         log("wrote", folder / f"{kind}.png")
     for kind, arr in preview.items():
-        tl.write_png(CACHE / f"preview_{kind}.png", arr)
+        tl.write_png((OUT or CACHE) / f"preview_{kind}.png", arr)
     mat_path = PROJECT / "art/material.json"
     material = json.loads(mat_path.read_text(encoding="utf-8"))
     material["colors"] = colours
-    mat_path.write_text(json.dumps(material, indent=2) + "\n", encoding="utf-8")
-    (PROJECT / "review/texture-report.json").write_text(json.dumps(rep, indent=2), encoding="utf-8")
+    (OUT / "material.json" if OUT else mat_path).write_text(json.dumps(material, indent=2) + "\n", encoding="utf-8")
+    (OUT / "texture-report.json" if OUT else PROJECT / "review/texture-report.json").write_text(
+        json.dumps(rep, indent=2), encoding="utf-8")
     log("report", json.dumps(rep))
 
 

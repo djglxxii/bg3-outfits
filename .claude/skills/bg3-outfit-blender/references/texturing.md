@@ -30,8 +30,26 @@ Library: `scripts/texlib.py` (`import texlib as tl`). Worked examples:
 - **Targets.** The colour of each part (from the reference image or the user), the dye channel of
   each part (stage-1 plan), its roughness and metalness. Read colours with `photo_match.py sample
   <image> --at="name:x,y;..."` (median sRGB and linear): a turnaround's palette swatches if it has
-  them, checked against lit patches of the part in the photo. Dorothy's cream, denim and brown are
-  the sheet's swatches. The targets are yours until the user confirms them.
+  them, checked against lit patches of the part in the photo. Dorothy's cream and denim are the
+  sheet's swatches. The targets are yours until the user confirms them.
+  - **Check each swatch against the part itself.** Mask the part's pixels in every turnaround view
+    (alpha, a hue band, a value range) and take the median. Dorothy's "brown" swatch (0.463, 0.306,
+    0.239) was not the belt (0.28, 0.20, 0.18 over 8 views), and a target taken from placeholder
+    tiles left the boots twice as bright as the sheet's boots (0.27, 0.165, 0.13). The user found
+    both too light in game (1.0.0.15).
+  - **Items that share a material share its targets.** The belt (clothes item) and the boots carry
+    their own `Leather_Primary` default and roughness. Give them the same target, roughness and
+    finish in both texture scripts.
+  - **Roughness from the material, not the scan.** A glossy scan's own roughness map
+    (leather_red_03, about 0.32) reads as patent leather under the game's lights. Measured PM G:
+    vanilla leather 0.885 (torn leather) and 0.93–0.95 (ChainShirt trousers); the studied Char mods'
+    cloth about 0.5; Phantom's black boots 0.35. Dorothy's brown leather is satin at 0.60. 0.80
+    read as suede or rubber in the preview. Keep the scan's variation, and set its mean.
+  - **Preview colour and shine as options.** Both Dorothy texture scripts take `--leather-srgb`,
+    `--leather-rough` and `--out=<dir>`. Run them with no options into a scratch folder first: the
+    maps must equal the committed ones byte for byte. Then render the options side by side
+    (`render_dorothy_review.py --panels=leather`, `compare_sheet.py`). A dye default lives in
+    `material.json` alone, and roughness in the PM alone, so BM, NM and MSK stay byte-identical.
 
 ## 1. Bake (cached)
 

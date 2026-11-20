@@ -205,11 +205,11 @@
     "Leather_Primary": {
       "texels": 259007,
       "bm_mean_srgb": 0.577,
-      "roughness_mean": 0.31,
+      "roughness_mean": 0.58,
       "dye_unclipped": [
-        0.613,
-        0.2577,
-        0.1574
+        0.2003,
+        0.0785,
+        0.0518
       ],
       "clipped": false
     },
@@ -248,9 +248,9 @@
       0.8374
     ],
     "Leather_Primary": [
-      0.613,
-      0.2577,
-      0.1574
+      0.2003,
+      0.0785,
+      0.0518
     ],
     "Metal_Primary": [
       0.6759,

@@ -286,6 +286,11 @@ are in `[PAK]_Armor`, and the GR2s are in `Generated/Public/<Module>/Assets/`.
     own BM, NM, PM and MSK, all 2048 × 2048. That is five full 2048 sets for one pair
     of boots. NM is DXT5. BM, PM and MSK are mostly DXT1, with DXT5 on material 3.
     The mod's body, belt and pantyhose materials also use 2048 throughout.
+  - **Roughness** (PM G on non-metal texels, read 2026-11-20): the black leather
+    materials 2 and 4 average 0.35 (p10–p90 0.27–0.41), material 1 0.49, and
+    materials 3 and 5 0.76–0.77. Its belt materials are 0.49–0.59. Vanilla
+    leather is far rougher (0.885 on a Drow torn-leather PM), so Phantom's boots
+    are deliberately glossy.
 - **Weights.** Every boot vertex has one influence, `Knee_L` or `Knee_R`, as in
   Serenity, so the boot doesn't flex at the ankle or toes. The pantyhose uses the
   root, hip, hip-twist and knee bones, with up to 4 influences.

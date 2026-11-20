@@ -3,7 +3,7 @@
 Run after a generator in the same session, or on its own:
   blender.cmd --background <workbench> --python <generator> --python tools/render_dorothy_review.py -- \
       --out=<sheet.png> --pieces=DOR_Stockings[,DOR_Other] [--heat=DOR_Stockings] \
-      [--tint=DOR_Other:0.3,0.55,0.85[;Piece:r,g,b]] [--panels=legs|bows|shorts|corset|vest|hardware|outfit|folds|ribbons|boots]
+      [--tint=DOR_Other:0.3,0.55,0.85[;Piece:r,g,b]] [--panels=legs|bows|shorts|corset|vest|hardware|outfit|folds|ribbons|boots|denim|leather]
 
 --tint gives a piece its own flat review colour (pieces share DOR_Outfit until the textures exist).
 --region-tint=Piece:1=r,g,b/2=r,g,b[;Piece2:...] colours a piece's faces by their DOR_Region tag.
@@ -62,7 +62,7 @@ def masked_copy(src, keep):
 
 
 STOCKINGS = None
-if PANELS == "boots":
+if PANELS in ("boots", "leather"):
     attr = body.data.color_attributes[0]
     g = {}
     for loop in body.data.loops:                     # the vanilla feet code 150 reads back near 151
@@ -469,6 +469,15 @@ elif PANELS == "boots":
         ("section at the leg's centre", (1, 0, 0), (0.0975, 0.0, 0.10), 0.30, (560, 420), "MATERIAL", 0.0),
         ("sole from below", (0.25, 0.3, -1), (0.10, 0.02, 0.03), 0.34, (560, 420), "MATERIAL"),
         ("arch, inner side low", (-1, 0.15, -0.3), (0.10, -0.03, 0.03), 0.17, (416, 416), "MATERIAL"),
+    ]
+elif PANELS == "leather":
+    # Boot and belt leather (2026-11-20): one row, so options stack into a comparison. The boots go in
+    # --pieces/--textured, the clothes in --pieces2/--textured2.
+    VIEWS = [
+        ("waist to toe", (0.7, 0.7, 0.1), (0.02, 0.0, 0.64), 1.32, (300, 480), "MATERIAL"),
+        ("boots three-quarter", (0.75, 0.75, 0.25), (0.06, 0.03, 0.12), 0.42, (560, 480), "MATERIAL"),
+        ("vamp and lacing", (0.4, 1, 0.45), (0.10, 0.07, 0.07), 0.16, (480, 480), "MATERIAL"),
+        ("belt and buckle", (0.25, 1, 0.12), (0, 0.13, 1.20), 0.10, (480, 480), "MATERIAL"),
     ]
 else:
     raise SystemExit(f"unknown panel set {PANELS}")
