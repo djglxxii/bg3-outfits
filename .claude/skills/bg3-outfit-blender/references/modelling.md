@@ -200,6 +200,15 @@ and before skinning.
 - Don't cap a strap or slab end with one n-gon across several points: Blender triangulates it into
   zero-area slivers along the straight edge (`check_garment` FAIL, and folded provisional UVs). Use a
   row of quads, one per gap, as `ml.strap_n` now does.
+- To lift hardware off a surface, lift along the normal of the nearest surface under it, turned to
+  the part's side, with the part as one solid. The mean of a closed part's own normals is close to
+  zero: lifted along it, a garter clip plate went 1 mm into its own button. Take a floor only from
+  vertices above the surface; one beside a strap's edge reads as "under" it.
+- To lift one layer off another, taper the lift by distance in space (about 8 mm [mine]), so stacked
+  layers and separate keeper loops lift together. Lifting only crossing faces, or tapering over mesh
+  neighbours, folded facings into themselves (`other-bodies.md` §4).
+- A piece that bridges between two body parts (shorts at the crotch) can pinch its own halves
+  together. Check its gap to its own other half, not only to the skin.
 - A generator that reads another piece's live mesh couples the two. `create_dorothy_boots.py` shapes
   its shaft from `DOR_Stockings`. Rebuild the stocking and the next boot run gives different boots, with
   new face order, weights, UVs and textures. Once the reading piece is finished, save the input it

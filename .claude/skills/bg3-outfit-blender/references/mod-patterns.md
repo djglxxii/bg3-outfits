@@ -26,7 +26,8 @@ the in-game result in `docs/validation.md`.
   the cloth is opaque. Single-sided `CHAR_BASE` suits only closed, skin-tight garments.
 - **Bodies.** A garment for several bodies works best as one topology, refitted to each body with
   its UVs intact. That is how qmdrss fits 12 bodies. One shared `art/textures/BM.png` (and NM, PM,
-  MSK) then serves every body.
+  MSK) then serves every body. This repo's method for it is `other-bodies.md` (Derethee, Body Type 1
+  to 2).
 
 ### Model
 

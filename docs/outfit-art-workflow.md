@@ -134,6 +134,7 @@ with no arms. It's larger at the hip (0.165), root (0.18) and chest (0.20).
 | Landmark | HUM_F | HUM_FS |
 | --- | --- | --- |
 | Top of the `feet` hide region | 0.099 | 0.107 |
+| Top of the `knees` hide region | 0.542 | 0.561 |
 | Knee joint | 0.563 | 0.597 |
 | Stocking welt ribbon | 0.740 | 0.768 |
 | Crotch, lowest midline point | 0.912 | 0.939 |
@@ -149,6 +150,15 @@ Half-widths and depths, HUM_F → HUM_FS:
 - hips: 0.177 → 0.210 wide, 0.215 → 0.273 deep
 - waist: 0.102 → 0.128 wide, 0.164 → 0.205 deep
 - underbust: 0.119 → 0.160 wide, 0.196 → 0.250 deep
+
+The `knees` hide region ends 21 mm below the knee joint on HUM_F and 36 mm below it
+on HUM_FS, so more visible thigh skin lies in the band that folds when the knee
+bends. A stocking that hides the fold on HUM_F can let it through on HUM_FS
+(Derethee 1.1.0.1, `projects/dorothy/review/body-type-2-plan.md` §17). Measured
+from COLOR_0 green 15 on each `*_NKD_Body_A.gltf` and the bind pose's `Knee_L`.
+
+How to carry a finished outfit between these bodies: the skill's
+`references/other-bodies.md`.
 
 ## 2. Model
 
@@ -980,13 +990,35 @@ The folds added rows and depth, so the skin was re-run and every pose compared w
   0.4 mm of the body more often: 29 points became 65. The clip now rides 9.9 mm higher, on the pulled
   welt. The fly placket crosses 5 times in leg-back and leg-side. The user accepted these.
 
+### Game animations for pose tests (Derethee Body Type 2, 2026-11-20)
+
+The pose check's synthetic gait bends the knee less than the game's own loops
+(measured with `python tools/anim_poses.py <dae> <BODY>`; the plan's §17):
+
+| Pose or animation (Models.pak) | Knee bend, max |
+| --- | --- |
+| check's walk / stride | 35° / 60° |
+| `HUM_FS_Rig_DFLT_LOCO_Walk_F_Peace_01` | 66° |
+| `HUM_FS_Rig_DFLT_LOCO_Run_F_Peace_01` (SharedDev) | 95° |
+| `HUM_F_Rig_DFLT_LOCO_Run_F_Peace_01` (Shared) | 101° |
+| `HUM_FS_Rig_DFLT_LOCO_Sprint_F_Combat_01` | 117° |
+
+- Extracts go in `reference/game/anims/`. Divine's `convert-model -i gr2 -o dae`
+  writes only the bone tracks: row-major local matrices relative to the parent, with
+  no skeleton. Take the hierarchy and bind pose from the body's reference glTF.
+- Companions have their own idles under SharedDev, such as
+  `HEL_F_Rig_Shadowheart_DFLT_IDLE_Still_Peace_01` and
+  `TIF_FS_Rig_Karlach_DFLT_IDLE_Still_Peace_01` (`docs/companion-promotional-renders.md`).
+
 ## 6. Build, deploy and test
 
 - `python outfit.py build <slug>` writes resource banks to
   `Public/<Module>/Content/[PAK]_<Module>/`. BG3 ignores loose `Content/*.lsf`
   files: items load with names and stats, but are invisible when worn.
 - Bump the version before each test deployment, so the Mod Manager shows which
-  build is loaded.
+  build is loaded. Bump it before building new work: the build writes `dist/`'s pak
+  under the manifest's version, so building first leaves a pak named like the
+  release but holding untested content.
 - Close BG3, then run `python outfit.py deploy <slug>`.
 - In game, check on every supported body:
   - visible when worn

@@ -29,6 +29,13 @@ brief: what to deliver, what to attach, a shared prompt, and the checks after ge
   A painted scene can go in the gallery instead. Deliver a 1920 × 1080 PNG. mod.io takes JPG or
   PNG, at most 8 MB and at least 512 × 288, preferably 16:9. Look at it at 320 × 180, mod.io's
   smallest copy.
+- **A rendered character instead.** The example character can be a Blender render of a companion
+  or the user's own character wearing the actual outfit (the `bg3-character-render` skill; Derethee's
+  Shadowheart, Karlach and Serelith in the untracked `projects/dorothy/art/promo/`). It shows the
+  real meshes and the texture script's dye mix, so it can't invent pieces the way a generated image
+  can; still check the dyes are the defaults the listing describes. It shows Larian characters: use
+  it as the image, never as an attachment to an image-model brief. Credit any other author's head or
+  hair mod it shows.
 - **After generating.** Check every piece against the real outfit, counts included (six
   buttons, the stocking bows, the boot soles). An image of a different outfit misleads the
   people who download it. Keep only the final PNG in the repo; drafts go in the untracked
@@ -58,6 +65,19 @@ brief: what to deliver, what to attach, a shared prompt, and the checks after ge
   body shows the parent's vanilla look: males; Human Strong Female and with it half-orc,
   dragonborn and strong-tiefling females; githyanki, dwarf, halfling and gnome females. Name
   only bodies seen in game. Say plainly when one is inferred, until someone looks.
+- **Which bodies wear a HUM_FS mesh** (Body Type 2). Camp items' race maps name Human Strong
+  Female directly, so a fitted `HUM_FS` replaces that entry.
+  - Body Type 2 humans, elves, drow and half-elves name it directly (player templates
+    `*_Player_Strong`).
+  - Through `DefaultParent`: Tiefling Female Strong, Half-Orc Female, and Karlach in two steps.
+  - Dragonborn women don't get it: the camp maps give Dragonborn Female its own vanilla visual
+    and a `ParentRace` of none.
+
+  In game (Derethee 1.1.0.3), Karlach and a Body Type 2 drow wore it well. A female half-orc gets
+  it too but clips badly, because her body isn't Human Strong Female's: leave half-orcs out of
+  the listing and tags unless her body is fitted. Lae'zel (githyanki) keeps the vanilla camp
+  clothes. Lookup tip: in `EquipmentRaces.lsx` a race's id attribute is `Guid`, not `UUID`, and
+  player root templates carry the `EquipmentRace` they use.
 - **Credit the design's creator** in four places: the summary, the description's opening
   paragraph, a Credits section with a link, and the Mod Manager text. Keep the credit in every
   update.
@@ -85,7 +105,9 @@ mod.io takes mods only from Larian's Toolkit. Once a mod has a Toolkit project:
    module.
 2. **For each change:**
    - Raise the manifest's version above the workspace's; each Publish Local adds one to the
-     build number. Then rebuild.
+     build number. Then rebuild. Raise it before building new work: `outfit.py build` writes
+     `dist/`'s pak under the manifest's version, so a build first leaves a pak named like the
+     release but holding untested content.
    - Run `python outfit.py toolkit <slug>`, the dry run. Expect every LSF to show as "changed"
      after a rebuild, because Divine's bytes vary. Derethee has 17.
    - Run `--apply` once, with BG3 and `Glasses.exe` (the Toolkit) closed. A second run only
@@ -106,9 +128,14 @@ mod.io takes mods only from Larian's Toolkit. Once a mod has a Toolkit project:
    - Confirm every other entry is unchanged. The game rewrites the profile itself, so count the
      entries again each time.
 5. **Test in game** with the Toolkit's pak as the only pak of the module.
-6. **Publish** only when the user explicitly asks. They usually press it themselves. Then audit
-   the uploaded pak the same way, record the `PublishHandle` (the mod.io ID), and finish the
-   page with the workflow's steps 8–11.
+6. **Publish** only when the user explicitly asks. They usually press it themselves. Publish
+   works like Publish Local: it adds one to the build number, writes the pak to the Mods folder,
+   and writes the new `Version64` and the mod.io ID (`PublishHandle`) into the workspace's
+   `meta.lsx`. The next sync keeps the handle and takes the version from the build. Then:
+   - audit the uploaded pak the same way
+   - back up that pak, since the next Publish Local replaces it
+   - record the `PublishHandle`, read from the workspace's `meta.lsx`
+   - finish the page with the workflow's steps 8–11
 
 `Version64` is `major << 55 | minor << 47 | revision << 31 | build`; 1.0.0.28 is
 36028797018963996.

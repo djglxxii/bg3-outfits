@@ -6,7 +6,7 @@ name other spheres (by Name), and each link joins the two into a tapered capsule
 GR2 skeleton's, which Divine's glTF export keeps as node transforms (Y up). Blender's glTF import maps glTF
 (x, y, z) to (x, -z, y), so a point in game space is to_blender(point) in the reference scenes.
 
-Used by tools/fit_dorothy_arm_colliders.py and tools/preview_dorothy_cloth.py.
+Used by tools/fit_dorothy_colliders.py and tools/preview_dorothy_cloth.py.
 """
 from __future__ import annotations
 

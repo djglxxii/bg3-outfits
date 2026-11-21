@@ -4,7 +4,7 @@ Runs on the source workbench and saves a new workbench for the target body; the 
 saved. Topology, UVs, attributes and vertex groups are kept, so one texture set serves both bodies.
 Weights still name the source body's bones: rerun the skin scripts against the target body afterwards.
 
-How a vertex moves (docs/developer-handbook.md, "Refit to another body"):
+How a vertex moves (the method: .claude/skills/bg3-outfit-blender/references/other-bodies.md):
 - Its closest point on the source body (a triangle and barycentric coordinates) is carried to the same
   place on the target body, and its offset from the body is turned with the body's normal there. The
   offset keeps its length, so clearance off the skin stays in millimetres.

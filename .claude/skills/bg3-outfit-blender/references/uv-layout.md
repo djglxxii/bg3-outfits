@@ -120,6 +120,12 @@ can split differently from its twin and fold a UV triangle. For textured items:
 `tools/export_dorothy.py` does all three (`TEXTURED`). Placeholder items squeeze each piece into a flat
 tile and skip this, but they still fail the folded-triangle check if their UVs fold.
 
+**Comparing UVs between exports** (another body, a re-export): the glTF exporter orders vertices
+differently for each body, so comparing UV arrays index by index reports moves that aren't there.
+Compare each triangle's three UV corners as a set. Derethee's Body Type 2 meshes matched Body Type
+1's except 6 triangles per mesh: n-gons split along the other diagonal, with the same corners and
+area (`other-bodies.md` §8).
+
 ## Pitfalls
 
 - Extrapolating a single left face's UVs to a right face of a different shape sent one quad across

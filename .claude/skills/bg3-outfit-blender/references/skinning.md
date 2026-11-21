@@ -23,6 +23,9 @@ Library: `scripts/skinlib.py` (`import skinlib as sl`). Worked examples:
   and positions), and a vanilla item of the same kind (`python outfit.py reference --package Models
   --search HUM_F_ARM_<Kind>`). Write what you measured in the script's docstring: Dorothy's boots
   copied the body's and `Leather_A`'s Knee/Ankle/Toes layout.
+- Skinning a piece refitted to another body has its own rules: weights from the body wearing it,
+  every rule read at the same place rather than the same height, joint blends on the new joint
+  (`other-bodies.md` §6).
 
 ## Sort every piece into one kind
 
@@ -85,10 +88,27 @@ example. They were tried in game from 1.0.0.8 to 1.0.0.12, and `docs/validation.
 - **Arms need the garment's own colliders.** HUM_F's body set has no arm capsules, so the cloth
   passes into a moving arm. Fit a snug set into `art/cloth_collider.json` with
   `tools/fit_dorothy_colliders.py`. It works in game from 1.0.0.10.
+- **Size a collider from the moving limb, not the resting one.** A capsule is round. Where a muscle
+  bulges out of the fitted circle, it moves through cloth resting on it as the limb moves. Body
+  Type 2's deltoid stood 11.6 mm out of its fitted shoulder sphere (Body Type 1's: 5.5), and with the
+  arms raised to the side the shoulder tails went 4.7 mm into the arm. Growing the sphere fixes the
+  move but lifts the resting tails off the arm, so sweep the size and look at both. `bulge_mm=` grows
+  a joint sphere until no skin in its capsule's end tenth stands out more than that. Body Type 1's
+  set already meets 6 mm as fitted. On Body Type 2, 8 mm grew the shoulder sphere 3.6 mm and brought
+  the raise to 0.9 mm, with the idle tails 11 mm off the skin (median) against 7.4 before.
+- **Fit circles robustly.** A slice that holds only part of a limb's ring fits a wider circle (one
+  forearm slice of 67 mm among 49–53). The fitter drops slices more than 4 mm and 3× the median off
+  the radius line [mine].
 - **Near the thigh, ship the part skinned.** The body's leg capsules stand 4–6 cm off the thigh and
   act on a mod's cloth whatever its own set holds. They push the tail out into an L. Shape such
   parts with a Blender cloth drop (`tools/bake_dorothy_thigh_tails.py`) and ship them skinned in the
   settled shape. They look right in game from 1.0.0.12.
+- **A dropped tail's shape is its pin and gravity.** Under Dorothy's hanging thigh tails the fitted
+  leg capsules sit 4–17 mm inside the stocking, and no tail vertex comes within 4 mm of one. So the
+  drop's shape is set by where the pin ends, and a leg that tapers more below it hangs the tail
+  further off. Settle against capsules: dropped against the stocking mesh itself, the tails were held
+  6–9 mm off it even beside the pin, a solver artefact (`collide=stocking` keeps the option; don't
+  ship it). The drop keeps edge lengths within 0.2%, so the UVs need no re-spacing.
 
 ## Bind
 
@@ -112,9 +132,29 @@ summaries and fit misfits as `OUT` lines.
    - Remove hidden regions from the body before counting (keep only triangles not in the mask's
      codes). The remaining body has open ends: limit any inside test to about 1 cm, or a sole below a
      shin's open end counts as "inside".
-3. Compare every pose with rest. Count the body's own self-crossings in the same poses: HUM_F crosses
-   itself behind the knee, at the front hip crease and arm into chest, and a garment on the skin there
-   follows it. That residue isn't fixable by weights; name it to the user.
+   - **Add the game's own motion.** The synthetic gait poses bend the knee far less than the game
+     does, so a garment that passes them can still clip in game. Derethee passed stride on Body Type
+     2, and the user then saw skin through the stockings behind the knee when running.
+
+     | Pose or animation | Knee bend, max |
+     | --- | --- |
+     | `standard_poses` walk / stride | 35° / 60° |
+     | vanilla female walk loop | 66° |
+     | vanilla female run loops (Body Type 2 / 1) | 95° / 101° |
+     | vanilla female combat sprint | 117° |
+
+     `tools/anim_poses.py` samples a vanilla animation and poses the workbench rig with it; the
+     outfit pose check and renders take `anim=<dae>` and `times=` (recipes §3a). Run the run and sprint
+     loops' deepest frames for anything worn on the legs.
+   - **For tight legwear, measure the skin that shows, not just crossings.** Count the visible body
+     triangles the garment covers at rest whose posed normal no longer meets it within 30 mm, per
+     frame, in mm² (Derethee's stage G, `body-type-2-plan.md` §17). Crossing counts in the knee fold
+     grew while the exposed area halved.
+3. Compare every pose with rest. Count the body's own self-crossings in the same poses
+   (`check_dorothy_outfit_poses.py` reports them as `body self`): HUM_F crosses itself behind the
+   knee, at the front hip crease and arm into chest, and a garment on the skin there follows it. That
+   residue isn't fixable by weights; name it to the user. It also separates "the clothes got worse"
+   from "this body folds more" when comparing bodies.
 4. Render the worst poses (pose the rig with `_rotate`, render the review panels, restore the pose)
    and close-ups of any crossing.
 
@@ -133,8 +173,14 @@ From the Dorothy clothes' v2 redo (54.4k triangles, 15 pieces; numbers in docs �
 - **Smooth legwear only where the body under it is hidden**, or the visible skin comes through
   (the inner knee sank 4 mm in stride). A wider band at the back only, behind the knee, was the
   exception that helped.
-- **Trims copy their own shell, not the skin**: facings, plackets and bindings. Read off the skin,
-  they slide against the shell (up to 121 crossings at a back hem in walk).
+- **Trims copy their own shell, not the skin**: facings, plackets, bindings and cords. Read off the
+  skin, they slide against the shell (up to 121 crossings at a back hem in walk). It matters most over
+  a steep weight change: the corset's cup-seam cord, copying the skin under Body Type 2's fuller bust,
+  crossed the shell in a forward bend (76 pairs); following the shell, 4 pairs (`TRIM_FOLLOWS_SHELL`
+  in `tools/skin_dorothy_outfit.py`).
+- **Smoothing tuned on one body is not tuned for another.** Twelve passes behind the knee kept Body
+  Type 1's stocking from folding in walk; on Body Type 2 they pulled it off the skin it should follow,
+  and skin showed when running. Re-tune per body against the run loops (`other-bodies.md` §6).
 - **A standing bow moves as one.** A rigid knot and loops (one copy of the piece under the knot's
   centre). Weight tails to what they lie on (vest, then upper arm), smoothed along the tail and
   blended from the knot's weights.

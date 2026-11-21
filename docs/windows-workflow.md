@@ -375,7 +375,11 @@ Save PNG or TGA files under `art/textures/`:
 | MSK.png | Optional dye mask | BC1_UNORM |
 
 Use a prefix such as `HUM_F_BM.png` for body-specific UV textures. Shared `BM.png`,
-`NM.png`, `PM.png` and `MSK.png` fill in missing prefix-specific maps. Custom meshes
+`NM.png`, `PM.png` and `MSK.png` fill in missing prefix-specific maps. Bodies that
+resolve to the same texture file share one DDS and one TextureBank entry, named after
+the first body in `RACES` order, so a body refitted with the same UVs costs only its
+GR2s (Derethee's two-body pak: 110 MB before this, 59.2 MB after; `bg3outfits/assets.py`
+`shared_textures`, 2026-11-20). Custom meshes
 require BM/NM/PM; the build refuses partial art rather than producing an item with
 missing texture references. Materials use vanilla `CHAR_BASE.lsf` and bind the
 parameters `basecolor`, `normalmap`, `physicalmap` and optional `MSKColor`.
@@ -544,7 +548,10 @@ publish, only when the user asks)
 7. Audit the uploaded pak, which Publish also leaves in the Mods folder, against this
    repository's build, as for any Publish Local: only the top-level `.loca`, the
    re-saved `GUI/metadata.lsf` and `meta.lsx` may differ. Then raise the profile entry
-   to the published version.
+   to the published version. Publish adds one to the build number as Publish Local
+   does, and writes that `Version64` into the workspace's `meta.lsx` beside the handle
+   (Derethee 1.0.0.31, `docs/validation.md`). Back up the uploaded pak: the next
+   Publish Local replaces it.
 
 **Finish the page on mod.io.** The Toolkit's upload makes a page that is neither live
 nor public. Under your mods, edit it:

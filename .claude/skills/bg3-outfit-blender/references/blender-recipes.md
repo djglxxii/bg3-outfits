@@ -23,6 +23,7 @@ Z is up and the body faces +Y.
 2. Smooth weights on hanging panels
    - 2a. Bind rigid parts to one bone
 3. Pose the garment
+   - 3a. Pose from a game animation
 4. Set up the export scene and export a GLB
 5. Preview in Blender
 6. Pitfalls
@@ -156,6 +157,29 @@ Rotating `Root_M` moves the whole body. To move only the pelvis against the tors
 `Spine1_M` and both `Hip_*` bones. The `pelvis-*` poses and `contrapposto` do this. BG3's idle stance
 moves the pelvis, so leg swings alone miss seat clipping.
 
+### 3a. Pose from a game animation
+
+The synthetic poses bend joints less than the game does (`skinning.md`, "Test in poses"), so test
+legwear and anything at a joint with the game's own loops too:
+
+1. Find the animation: `python outfit.py reference --package Models --search LOCO_Run_F`. Female run
+   loops: `HUM_F_Rig_DFLT_LOCO_Run_F_Peace_01` (Shared) and `HUM_FS_Rig_DFLT_LOCO_Run_F_Peace_01`
+   (SharedDev). Companions have their own idles (`HEL_F_Rig_Shadowheart_DFLT_IDLE_Still_Peace_01`).
+2. Extract it into `reference/game/anims/` and convert the GR2 with Divine
+   (`-a convert-model -i gr2 -o dae`).
+3. `python tools/anim_poses.py <anim.dae> <BODY>` prints the knee bend through the loop; pick the
+   deepest frames. In Blender, `apply(rig, world_deltas(Skeleton(body), Animation(dae), t))` poses the
+   workbench armature, with root motion removed.
+
+What the module handles, and what to watch if you write your own:
+- LSLib's DAE of an animation holds only the bone tracks, as row-major local matrices relative to
+  the parent. It has no skeleton, and Blender's Collada import makes nothing from it. Take the
+  hierarchy and bind pose from the body's reference glTF.
+- Set pose bones parents first, updating the view layer after each, or compute every bone's desired
+  global matrix first and derive each `matrix_basis` from the desired parent, the parent's rest and
+  the bone's rest. Setting them in any order without an update reads stale parent matrices and
+  stretches the pose.
+
 ## 4. Set up the export scene and export a GLB
 
 Export from a scene that holds only the garment and its armature. The workbench usually also holds the
@@ -251,3 +275,10 @@ ignored workbench.
   read as self-intersections.
 - Copying positions between a Z-up blend and a Y-up import: `(x, y, z) → (x, z, -y)`. Replacing
   `obj.data` loses the vertex groups. Replace the object instead.
+- `bpy.data.libraries.load` fills the list you hand it: `into.objects = names` replaces the elements
+  of `names` in place with the loaded objects, so a later lookup by those names finds nothing,
+  silently. Pass a copy: `into.objects = list(names)`. Dorothy's Body Type 2 pose renders aimed at
+  Body Type 1's points until this was fixed.
+- Divine's glTF interleaves each mesh's attributes in one buffer view with a 72-byte stride
+  (position, normal, tangent, colour, UV, joints, weights). Reading an accessor as a packed array
+  ignores `byteStride` and returns garbage. Read with the stride, or load the file in Blender.

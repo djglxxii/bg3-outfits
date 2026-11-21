@@ -25,7 +25,8 @@ setting-up-a-repo.md describes Linux; its Wine/Proton advice does not apply here
   dated, and link the evidence (a validation.md section, commit, file or
   measurement) rather than copying it. The handbook is the inbox for revising the
   skills in `.claude/skills/` and the docs: when an entry is folded into one, mark
-  where it went instead of deleting it.
+  where it went instead of deleting it. The `handbook-fold` skill is the method
+  for folding; propose a fold to the user before editing the skills.
 - Do not give camp clothes an AC or change their vanity slot. Armour inherits
   a verified combat parent unless the authored manifest deliberately overrides AC.
 - Public LSX compiles to LSF; Mods/<Module>/meta.lsx stays LSX. English localization
