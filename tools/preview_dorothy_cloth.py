@@ -4,7 +4,8 @@
       [--python tools/create_dorothy_stocking_bows.py --python tools/create_dorothy_vest.py
        --python tools/skin_dorothy_outfit.py]
       --python tools/preview_dorothy_cloth.py -- outdir=<dir> [frames=150] [arms_down=42] [shots=<name>,...]
-      [colliders=none,body,fitted] [collider_json=projects/dorothy-outfit/art/cloth_collider.json]
+      [colliders=none,body,fitted,game] [collider_json=projects/dorothy-outfit/art/cloth_collider.json]
+      [cloth=DOR_StockingBows,DOR_VestBows] [body=HUM_F] [source=reference/game/workbench/dorothy.blend]
 
 Why (ribbon revision, 2026-11-19): on 1.0.0.8 the user saw the game's cloth do what the rest shape did not
 show: the thigh tails "stick out slightly like an upside down L" and the shoulder tails "are falling inside
@@ -26,9 +27,18 @@ on where the cloth takes it before a build.
   - body: the vanilla HUM_F body's set (HUM_F_NKD_Body_ClothCollider), read from the extracted bank under
     reference/game/vanilla/banks/ (legs and torso, no arms).
   - fitted: Dorothy's own set, from collider_json (tools/fit_dorothy_colliders.py).
+  - game: body and fitted together, as the game is believed to apply them (1.0.0.11: the body's set adds to
+    the visual's; docs/validation.md).
   Each capsule is the convex hull of its two spheres, skinned to the spheres' bones, as a Blender collision
   object; the cloth keeps 2 mm off it. Whether the game honours a mod's set, and with what margin, is not
   yet known.
+- cloth [default both bows]: whose tails drop as cloth. Since 1.0.0.12 the thigh tails ship skinned, so
+  `cloth=DOR_VestBows` previews what ships: the stocking bows stay whole and move with their skin.
+- body [default HUM_F] (Body Type 2 plan, stage E, 2026-11-20): the body in the open scene; its glTF gives the
+  bone frames and its own vanilla set is "body" (HUM_FS_NKD_Body_ClothCollider for Body Type 2: larger at the
+  chest, hips and root, docs/outfit-art-workflow.md). On another body than HUM_F each shot aims at the same
+  place on the bow: the nearest pinned tail root to its Body Type 1 point, read in source= (the Body Type 1
+  workbench, same meshes), plus the same offset, framed x1.25 as render_dorothy_poses.py does [mine].
 
 Writes <outdir>/<colliders>/<shot>.png (the colliders hidden, so they hide no tail), colliders-front.png and
 colliders-side.png (the set itself, rest pose) and <outdir>/cloth.json: per collider set, pose and tail object, how
@@ -58,11 +68,17 @@ OUTDIR.mkdir(parents=True, exist_ok=True)
 FRAMES = int(opts.get("frames", 150))
 CONFIGS = opts.get("colliders", "none").split(",")
 COLLIDER_JSON = ROOT / opts.get("collider_json", "projects/dorothy-outfit/art/cloth_collider.json")
-BODY_GLTF = ROOT / "reference/game/bodies/HUM_F/HUM_F_NKD_Body_A.gltf"
-BODY_BANK = ROOT / "reference/game/vanilla/banks/Shared/Public/Shared/Content/Assets/Characters/Humans/[PAK]_Female_Body/_merged.lsx"
-BODY_COLLIDER = "36550e8b-4302-b290-954d-626f53ee7c91"     # HUM_F_NKD_Body_ClothCollider (local game data)
+BODY_TYPE = opts.get("body", "HUM_F")
+BODY_GLTF = ROOT / f"reference/game/bodies/{BODY_TYPE}/{BODY_TYPE}_NKD_Body_A.gltf"
+_HUMANS = ROOT / "reference/game/vanilla/banks/Shared/Public/Shared/Content/Assets/Characters/Humans"
+BODY_BANK, BODY_COLLIDER = {     # the body's own set (local game data)
+    "HUM_F": (_HUMANS / "[PAK]_Female_Body/_merged.lsx", "36550e8b-4302-b290-954d-626f53ee7c91"),
+    "HUM_FS": (_HUMANS / "[PAK]_FemaleStrong_Body/_merged.lsx", "3a2117ae-6a3b-3afb-1249-8d894e45f6b6"),
+}[BODY_TYPE]
 TAIL_REGION = 4
-BOWS = ("DOR_StockingBows", "DOR_VestBows")
+ALL_BOWS = ("DOR_StockingBows", "DOR_VestBows")
+BOWS = tuple(opts["cloth"].split(",")) if "cloth" in opts else ALL_BOWS
+assert set(BOWS) <= set(ALL_BOWS) and BOWS, BOWS
 MASKED = (15, 36)
 COLOURS = {
     "DOR_Stockings": (0.82, 0.82, 0.86), "DOR_Garters": (0.12, 0.12, 0.14), "DOR_GarterHardware": (0.85, 0.72, 0.30),
@@ -74,7 +90,7 @@ COLOURS = {
 BOW_COLOUR, TAIL_COLOUR, SKIN, COLLIDER_COLOUR = (0.36, 0.48, 0.70), (0.95, 0.58, 0.12), (0.72, 0.55, 0.47), (0.2, 0.9, 0.4)
 
 rig = bpy.data.objects["Armature"]
-body = bpy.data.objects["HUM_F_NKD_Body_A_Mesh"]
+body = bpy.data.objects[f"{BODY_TYPE}_NKD_Body_A_Mesh"]
 assert rig.matrix_world == rig.matrix_world.Identity(4)
 up, forward, lateral = ns["_axes"](rig)
 b = rig.data.bones
@@ -91,6 +107,9 @@ def elbow_axis(side):   # +angle bends the forearm forward
 ARMS_DOWN = float(opts.get("arms_down", 42))
 IDLE_ARMS = [("Shoulder_L", arm_axis("L", up), -ARMS_DOWN), ("Shoulder_R", arm_axis("R", up), -ARMS_DOWN)]
 POSES = {"rest": [], "idle": IDLE_ARMS, "walk": ns["_poses"](rig)["walk"] + IDLE_ARMS}
+_arm = b["Elbow_L"].head_local - b["Shoulder_L"].head_local
+print(f"OUT {BODY_TYPE} upper arm at rest {math.degrees(math.asin(-_arm.normalized().dot(up))):.1f} degrees below level; "
+      f"idle lowers it {ARMS_DOWN:g} more")
 
 # "moves": (phase, first frame, last frame); angles in degrees [mine]
 PHASES = [("settle", 1, 30), ("walk", 31, 90), ("raise-side", 91, 140), ("raise-forward", 141, 190), ("end", 191, 210)]
@@ -154,6 +173,29 @@ SHOTS = {
     "moves-end": ("moves", MOVE_FRAMES, SHOULDER, (0.15, 1, 0.08), 0.36, "settled again (frame 210)"),
 }
 chosen = opts["shots"].split(",") if "shots" in opts else list(SHOTS)
+if BODY_TYPE != "HUM_F":
+    before = set(bpy.data.objects)
+    with bpy.data.libraries.load(str(ROOT / opts.get("source", "reference/game/workbench/dorothy.blend")),
+                                 link=False) as (_, into):
+        into.objects = list(ALL_BOWS)            # a copy: the loader fills the list it is given with objects
+    pinned = []              # (Body Type 1 point, this body's point) of each tail's pinned root, by the knot
+    for n, o in zip(ALL_BOWS, into.objects):
+        here = bpy.data.objects[n]
+        assert len(o.data.vertices) == len(here.data.vertices), n
+        f = np.empty(len(o.data.vertices), np.float32)
+        o.data.attributes["DOR_ClothFree"].data.foreach_get("value", f)
+        reg = np.empty(len(o.data.polygons), np.int32)
+        o.data.attributes["DOR_Region"].data.foreach_get("value", reg)
+        roots = {v for p in o.data.polygons if reg[p.index] == TAIL_REGION for v in p.vertices if f[v] < 0.5}
+        pinned += [(o.matrix_world @ o.data.vertices[i].co, here.matrix_world @ here.data.vertices[i].co)
+                   for i in sorted(roots)]
+    for o in set(bpy.data.objects) - before:
+        bpy.data.objects.remove(o, do_unlink=True)
+    KC = 1.25
+    for k, (pose, frame, target, d, scale, label) in SHOTS.items():
+        t = Vector(target)
+        a, b2 = min(pinned, key=lambda ab: (ab[0] - t).length)
+        SHOTS[k] = (pose, frame, tuple(b2 + (t - a)), d, scale * KC, label)
 
 
 def split(obj, keep_tails, name):
@@ -212,10 +254,13 @@ bm.free()
 # collider sets: name -> list of spheres (tools/cloth_colliders.py form)
 BONES = cc.gltf_bones(BODY_GLTF)
 SETS = {"none": None}
-if "body" in CONFIGS:
+if {"body", "game"} & set(CONFIGS):
     SETS["body"] = cc.read_bank(BODY_BANK)[BODY_COLLIDER]["spheres"]
-if "fitted" in CONFIGS:
-    SETS["fitted"] = json.loads(COLLIDER_JSON.read_text(encoding="utf-8"))["bodies"]["HUM_F"]["spheres"]
+if {"fitted", "game"} & set(CONFIGS):
+    SETS["fitted"] = json.loads(COLLIDER_JSON.read_text(encoding="utf-8"))["bodies"][BODY_TYPE]["spheres"]
+if "game" in CONFIGS:
+    assert not {s["name"] for s in SETS["body"]} & {s["name"] for s in SETS["fitted"]}
+    SETS["game"] = SETS["body"] + SETS["fitted"]
 
 _ico = bmesh.new()
 bmesh.ops.create_icosphere(_ico, subdivisions=3, radius=1.0)
@@ -286,10 +331,11 @@ def clearance(points, caps):
 
 scene = bpy.context.scene
 statics = {n: split(bpy.data.objects[n], False, n + "_Static") for n in BOWS}
+statics.update({n: bpy.data.objects[n] for n in ALL_BOWS if n not in BOWS})   # skinned whole, as shipped
 for o in scene.objects:
     if o.type == "MESH":
         o.hide_render = o.name not in COLOURS and o is not vis and o.name not in {s.name for s in statics.values()}
-        o.color = (COLOURS.get(o.name, BOW_COLOUR if o.name.endswith("_Static") else SKIN)) + (1.0,)
+        o.color = (COLOURS.get(o.name, BOW_COLOUR if o in statics.values() else SKIN)) + (1.0,)
 COLL = {k: (build_colliders(k, v) if v is not None else None) for k, v in SETS.items() if k in CONFIGS}
 scene.render.engine = "BLENDER_WORKBENCH"
 sh = scene.display.shading
@@ -321,21 +367,33 @@ def world(obj):
     return out, tris
 
 
+VIS_BONE = {}      # vis vertex -> the bone that weighs most on it, for "where" below
+
+
 def inside(tails, free):
-    """Per tail object: free vertices more than 1 mm inside the posed body, the deepest, offsets (mm)."""
+    """Per tail object: free vertices more than 1 mm inside the posed body, the deepest, offsets (mm), and
+    where: the bone that weighs most on the skin under each of them (stage E, 2026-11-20)."""
+    if not VIS_BONE:
+        names = {g.index: g.name for g in vis.vertex_groups}
+        VIS_BONE.update({v.index: names[max(v.groups, key=lambda g: g.weight).group] if v.groups else ""
+                         for v in vis.data.vertices})
     bV, bT = world(vis)
     tree = BVHTree.FromPolygons(bV, bT, all_triangles=True)
     out = {}
     for n, t in tails.items():
         V, _ = world(t)
-        offs = []
+        offs, where = [], {}
         for v in (V[i] for i in np.flatnonzero(free[n])):
-            hit, normal, _, _ = tree.find_nearest(v)
+            hit, normal, face, _ = tree.find_nearest(v)
             offs.append((v - hit).dot(normal) * 1000)
+            if offs[-1] < -1:
+                bone = VIS_BONE[min(bT[face], key=lambda k: (bV[k] - hit).length)]
+                where[bone] = where.get(bone, 0) + 1
         offs = np.array(offs)
         out[n] = {"free_vertices": int(len(offs)), "inside_1mm": int((offs < -1).sum()),
                   "deepest_mm": round(float(-offs.min()), 1) if (offs < 0).any() else 0.0,
-                  "off_skin_mm": [round(float(np.percentile(offs, q)), 1) for q in (5, 50, 95)]}
+                  "off_skin_mm": [round(float(np.percentile(offs, q)), 1) for q in (5, 50, 95)],
+                  **({"where": where} if where else {})}
     return out
 
 
@@ -357,6 +415,8 @@ def render(name, label, config):
     cd.ortho_scale = scale
     cd.clip_start, cd.clip_end = 1.7, 4.0
     snap(OUTDIR / config / f"{name}.png")
+    print(f"OUT   aimed at {[round(x, 3) for x in tgt + shift]} (target {[round(x, 3) for x in tgt]}, "
+          f"{count} bow vertices followed, shift {shift.length * 1000:.0f} mm)")
     done.append({"name": name, "colliders": config, "pose": spose, "frame": scene.frame_current, "label": label})
 
 
@@ -456,7 +516,8 @@ try:
                                                      "deepest_mm": max(samples[f][n]["deepest_mm"] for f in fs),
                                                      "frames_with_any_inside": sum(samples[f][n]["inside_1mm"] > 0 for f in fs),
                                                      "frames_sampled": len(fs)}
-                entry["per_frame"] = {f: {n: [s[n]["inside_1mm"], s[n]["deepest_mm"]] for n in BOWS}
+                entry["per_frame"] = {f: {n: [s[n]["inside_1mm"], s[n]["deepest_mm"]] + ([s[n]["where"]] if "where" in s[n] else [])
+                                          for n in BOWS}
                                       for f, s in sorted(samples.items())}
             else:
                 entry.update(inside(tails, free))

@@ -25,6 +25,7 @@
   "icon": "Generated_ARM_Camp_Body",
   "treasure_table": "TUT_Chest_Potions",
   "bodies": [
-    "HUM_F"
+    "HUM_F",
+    "HUM_FS"
   ]
 }

@@ -1,0 +1,994 @@
+{
+  "_clearance": {
+    "DOR_Garment": {
+      "short": 9807,
+      "worst_mm": 4.214421729557216,
+      "push_mm": 4.479075320688539,
+      "left_mm": 1.6741999424993992
+    }
+  },
+  "DOR_Stockings": {
+    "vertices": 5440,
+    "moved_mm_median": 26.23730381152458,
+    "moved_mm_max": 59.199190426695985,
+    "edge_stretch_median": 1.1220275958837793,
+    "edge_stretch_5_95": [
+      0.8729554723060873,
+      1.41344488371
+    ],
+    "clearance_change_mm_median": 0.2650350797921419,
+    "clearance_change_mm_95": 0.932161184027791,
+    "inside_before": 0,
+    "inside_after": 0,
+    "rigid": false,
+    "rigid_regions": null,
+    "across_edge_length": null,
+    "moved_by": "body, smoothed in space (8 mm); lifted off the body; pressed in under DOR_GarterHardware",
+    "own_faces_crossing": [
+      0,
+      0
+    ]
+  },
+  "DOR_Garters": {
+    "vertices": 490,
+    "moved_mm_median": 58.997467094657246,
+    "moved_mm_max": 62.038977208676414,
+    "edge_stretch_median": 1.0408937760746402,
+    "edge_stretch_5_95": [
+      0.9945193716309382,
+      1.175421413240876
+    ],
+    "clearance_change_mm_median": 0.36789115983992815,
+    "clearance_change_mm_95": 0.8419245714321729,
+    "inside_before": 0,
+    "inside_after": 0,
+    "rigid": false,
+    "rigid_regions": null,
+    "across_edge_length": [
+      1.119800968423276,
+      1.0019813763569414,
+      0.9887332063534456,
+      1.0274855178126292
+    ],
+    "moved_by": "body, smoothed in space (8 mm); widths kept",
+    "own_faces_crossing": [
+      0,
+      0
+    ]
+  },
+  "DOR_Shorts": {
+    "vertices": 4363,
+    "moved_mm_median": 65.67615104897925,
+    "moved_mm_max": 97.5979467383625,
+    "edge_stretch_median": 1.1869751242251638,
+    "edge_stretch_5_95": [
+      1.0003240640331328,
+      1.380494361697235
+    ],
+    "clearance_change_mm_median": 0.31134719029068947,
+    "clearance_change_mm_95": 1.6906593460589645,
+    "inside_before": 0,
+    "inside_after": 0,
+    "rigid": false,
+    "rigid_regions": null,
+    "across_edge_length": null,
+    "moved_by": "body, smoothed in space (8 mm); regions 6 on the rest of it",
+    "own_faces_crossing": [
+      0,
+      0
+    ]
+  },
+  "DOR_ShortsLace": {
+    "vertices": 1824,
+    "moved_mm_median": 40.03016679984345,
+    "moved_mm_max": 62.19810526574118,
+    "edge_stretch_median": 1.1782616656672829,
+    "edge_stretch_5_95": [
+      1.0140268492873412,
+      1.323593085110689
+    ],
+    "clearance_change_mm_median": 0.3068353980779648,
+    "clearance_change_mm_95": 0.8852333063259715,
+    "inside_before": 0,
+    "inside_after": 0,
+    "rigid": false,
+    "rigid_regions": null,
+    "across_edge_length": null,
+    "moved_by": "body, smoothed in space (8 mm)",
+    "own_faces_crossing": [
+      0,
+      0
+    ]
+  },
+  "DOR_Belt": {
+    "vertices": 896,
+    "moved_mm_median": 85.34362938677766,
+    "moved_mm_max": 97.16061487664665,
+    "edge_stretch_median": 1.0282100373451257,
+    "edge_stretch_5_95": [
+      0.9893649849957509,
+      1.3555432116755157
+    ],
+    "clearance_change_mm_median": 0.45966915786266327,
+    "clearance_change_mm_95": 1.243534823879598,
+    "inside_before": 0,
+    "inside_after": 0,
+    "rigid": false,
+    "rigid_regions": null,
+    "across_edge_length": [
+      1.0420733834191755,
+      1.0001032516639237,
+      0.9826421356057454,
+      1.02381215027722
+    ],
+    "moved_by": "body, smoothed in space (8 mm); widths kept; regions 2 on the rest of it",
+    "own_faces_crossing": [
+      0,
+      0
+    ]
+  },
+  "DOR_BeltLoops": {
+    "vertices": 360,
+    "moved_mm_median": 93.65537445734239,
+    "moved_mm_max": 97.52877923529624,
+    "edge_stretch_median": 1.007433068671609,
+    "edge_stretch_5_95": [
+      0.9928056910440839,
+      1.1196991460634267
+    ],
+    "clearance_change_mm_median": 0.6057957652956247,
+    "clearance_change_mm_95": 1.5136087313294413,
+    "inside_before": 0,
+    "inside_after": 0,
+    "rigid": false,
+    "rigid_regions": null,
+    "across_edge_length": [
+      1.0720083451691877,
+      1.0003488539080134,
+      0.9927773865586144,
+      1.0093813950125405
+    ],
+    "moved_by": "body, smoothed in space (8 mm); widths kept",
+    "own_faces_crossing": [
+      0,
+      0
+    ]
+  },
+  "DOR_Corset": {
+    "vertices": 3928,
+    "moved_mm_median": 117.92888902852623,
+    "moved_mm_max": 160.8403002304387,
+    "edge_stretch_median": 1.2189943645690122,
+    "edge_stretch_5_95": [
+      0.9345878569528168,
+      1.694660509898092
+    ],
+    "clearance_change_mm_median": 0.3576325252652168,
+    "clearance_change_mm_95": 1.7966193147003648,
+    "inside_before": 0,
+    "inside_after": 0,
+    "rigid": false,
+    "rigid_regions": null,
+    "across_edge_length": null,
+    "moved_by": "body, smoothed in space (8 mm); regions 8 on the rest of it",
+    "own_faces_crossing": [
+      0,
+      0
+    ]
+  },
+  "DOR_CorsetLace": {
+    "vertices": 430,
+    "moved_mm_median": 97.2103849953395,
+    "moved_mm_max": 111.42053434367004,
+    "edge_stretch_median": 1.1975009998697708,
+    "edge_stretch_5_95": [
+      1.0371097407166354,
+      1.3726186244665954
+    ],
+    "clearance_change_mm_median": 0.26665651239454746,
+    "clearance_change_mm_95": 0.6890021613799034,
+    "inside_before": 0,
+    "inside_after": 0,
+    "rigid": false,
+    "rigid_regions": null,
+    "across_edge_length": null,
+    "moved_by": "body, smoothed in space (8 mm)",
+    "own_faces_crossing": [
+      0,
+      0
+    ]
+  },
+  "DOR_StockingBows": {
+    "vertices": 2410,
+    "moved_mm_median": 52.21744631177332,
+    "moved_mm_max": 55.84096318074324,
+    "edge_stretch_median": 1.0036753592682084,
+    "edge_stretch_5_95": [
+      0.9747975230037295,
+      1.4164240423858012
+    ],
+    "clearance_change_mm_median": 0.5369652062654495,
+    "clearance_change_mm_95": 1.758605800569056,
+    "inside_before": 0,
+    "inside_after": 0,
+    "rigid": false,
+    "rigid_regions": [
+      2
+    ],
+    "across_edge_length": [
+      1.0123136906136394,
+      0.9998398249834393,
+      0.977501669361556,
+      1.0151410559812568
+    ],
+    "moved_by": "body, smoothed in space (8 mm); widths kept; regions 2 rigid",
+    "own_faces_crossing": [
+      0,
+      0
+    ]
+  },
+  "DOR_Vest": {
+    "vertices": 5147,
+    "moved_mm_median": 145.5437674775569,
+    "moved_mm_max": 191.19213645225292,
+    "edge_stretch_median": 1.2432279712862773,
+    "edge_stretch_5_95": [
+      0.9845880192433365,
+      1.496027951830945
+    ],
+    "clearance_change_mm_median": 0.3624451346695423,
+    "clearance_change_mm_95": 1.3252468779683113,
+    "inside_before": 0,
+    "inside_after": 0,
+    "rigid": false,
+    "rigid_regions": null,
+    "across_edge_length": [
+      1.0186728615205354,
+      1.0035722293338976,
+      0.9996142200136426,
+      1.0380915752187676
+    ],
+    "moved_by": "body, smoothed in space (8 mm); widths kept; regions 5 on the rest of it",
+    "own_faces_crossing": [
+      0,
+      0
+    ]
+  },
+  "DOR_VestBows": {
+    "vertices": 1610,
+    "moved_mm_median": 176.552954417532,
+    "moved_mm_max": 185.41345340453375,
+    "edge_stretch_median": 1.0142419858107847,
+    "edge_stretch_5_95": [
+      0.9785514209573657,
+      1.336894388272525
+    ],
+    "clearance_change_mm_median": 0.6973044946789742,
+    "clearance_change_mm_95": 1.9290066324174404,
+    "inside_before": 0,
+    "inside_after": 0,
+    "rigid": false,
+    "rigid_regions": [
+      2
+    ],
+    "across_edge_length": [
+      1.0352430038932616,
+      0.9980366346323737,
+      0.9656567046590645,
+      1.032982910632363
+    ],
+    "moved_by": "body, smoothed in space (8 mm); widths kept; regions 2 rigid",
+    "own_faces_crossing": [
+      0,
+      0
+    ]
+  },
+  "DOR_BootUpper": {
+    "vertices": 5195,
+    "moved_mm_median": 26.176437418952577,
+    "moved_mm_max": 46.580541382379586,
+    "edge_stretch_median": 1.1700990147118597,
+    "edge_stretch_5_95": [
+      1.0367423757635632,
+      1.2480423883774243
+    ],
+    "clearance_change_mm_median": 0.7057460024952888,
+    "clearance_change_mm_95": 3.3926167525351048,
+    "inside_before": 0,
+    "inside_after": 0,
+    "rigid": false,
+    "rigid_regions": null,
+    "across_edge_length": null,
+    "moved_by": "foot",
+    "own_faces_crossing": [
+      0,
+      0
+    ]
+  },
+  "DOR_BootSole": {
+    "vertices": 9156,
+    "moved_mm_median": 24.789211364431388,
+    "moved_mm_max": 47.94800766236208,
+    "edge_stretch_median": 1.156707720861589,
+    "edge_stretch_5_95": [
+      1.0,
+      1.1877177659756704
+    ],
+    "clearance_change_mm_median": 1.6837716102600098,
+    "clearance_change_mm_95": 6.667818277492188,
+    "inside_before": 1026,
+    "inside_after": 1215,
+    "rigid": false,
+    "rigid_regions": null,
+    "across_edge_length": null,
+    "moved_by": "sole (heights kept)",
+    "own_faces_crossing": [
+      0,
+      0
+    ]
+  },
+  "DOR_RedBootUpper": {
+    "vertices": 6175,
+    "moved_mm_median": 26.165333185036552,
+    "moved_mm_max": 45.8149463742126,
+    "edge_stretch_median": 1.156109692789685,
+    "edge_stretch_5_95": [
+      0.9304956238605487,
+      1.2339037174613654
+    ],
+    "clearance_change_mm_median": 0.6273603066802025,
+    "clearance_change_mm_95": 2.9423872474581003,
+    "inside_before": 50,
+    "inside_after": 68,
+    "rigid": false,
+    "rigid_regions": null,
+    "across_edge_length": null,
+    "moved_by": "foot",
+    "own_faces_crossing": [
+      0,
+      0
+    ]
+  },
+  "DOR_RedBootSole": {
+    "vertices": 4468,
+    "moved_mm_median": 21.838335028682224,
+    "moved_mm_max": 46.026984344188264,
+    "edge_stretch_median": 1.161413138253421,
+    "edge_stretch_5_95": [
+      1.0003462800050604,
+      1.187761470493411
+    ],
+    "clearance_change_mm_median": 1.756719488184899,
+    "clearance_change_mm_95": 5.5400529061444095,
+    "inside_before": 1390,
+    "inside_after": 1598,
+    "rigid": false,
+    "rigid_regions": null,
+    "across_edge_length": null,
+    "moved_by": "sole (heights kept)",
+    "own_faces_crossing": [
+      0,
+      0
+    ]
+  },
+  "DOR_GarterHardware": {
+    "vertices": 466,
+    "moved_mm_median": 58.267028121477495,
+    "moved_mm_max": 59.770990665023035,
+    "edge_stretch_median": 0.9999999999999998,
+    "edge_stretch_5_95": [
+      0.99999999999997,
+      1.0000000000000326
+    ],
+    "clearance_change_mm_median": 0.3101080656051636,
+    "clearance_change_mm_95": 0.8147371117956936,
+    "inside_before": 0,
+    "inside_after": 0,
+    "rigid": true,
+    "rigid_regions": null,
+    "across_edge_length": null,
+    "moved_by": "on DOR_Garters",
+    "own_faces_crossing": [
+      0,
+      0
+    ]
+  },
+  "DOR_Buckle": {
+    "vertices": 184,
+    "moved_mm_median": 81.93898617394854,
+    "moved_mm_max": 82.20104079388932,
+    "edge_stretch_median": 1.0000000000000002,
+    "edge_stretch_5_95": [
+      0.9999999999999102,
+      1.000000000000107
+    ],
+    "clearance_change_mm_median": 0.46863919124007225,
+    "clearance_change_mm_95": 0.786147452890873,
+    "inside_before": 0,
+    "inside_after": 0,
+    "rigid": true,
+    "rigid_regions": null,
+    "across_edge_length": null,
+    "moved_by": "on DOR_Belt",
+    "own_faces_crossing": [
+      0,
+      0
+    ]
+  },
+  "DOR_Buttons": {
+    "vertices": 846,
+    "moved_mm_median": 80.6106046024655,
+    "moved_mm_max": 82.57150451369401,
+    "edge_stretch_median": 1.0000000000000002,
+    "edge_stretch_5_95": [
+      0.999999999999934,
+      1.0000000000000702
+    ],
+    "clearance_change_mm_median": 0.3729364834725857,
+    "clearance_change_mm_95": 1.0265331948176026,
+    "inside_before": 0,
+    "inside_after": 0,
+    "rigid": true,
+    "rigid_regions": null,
+    "across_edge_length": null,
+    "moved_by": "on DOR_Shorts",
+    "own_faces_crossing": [
+      0,
+      0
+    ]
+  },
+  "DOR_Studs": {
+    "vertices": 1586,
+    "moved_mm_median": 142.37701891012193,
+    "moved_mm_max": 148.007558941557,
+    "edge_stretch_median": 1.0000000000000004,
+    "edge_stretch_5_95": [
+      0.999999999999909,
+      1.000000000000091
+    ],
+    "clearance_change_mm_median": 0.5724169313907623,
+    "clearance_change_mm_95": 0.9334877133369446,
+    "inside_before": 0,
+    "inside_after": 0,
+    "rigid": true,
+    "rigid_regions": null,
+    "across_edge_length": null,
+    "moved_by": "on DOR_Vest",
+    "own_faces_crossing": [
+      0,
+      0
+    ]
+  },
+  "DOR_BootFacings": {
+    "vertices": 2204,
+    "moved_mm_median": 26.762165854693716,
+    "moved_mm_max": 33.31613701613133,
+    "edge_stretch_median": 1.1472655789397477,
+    "edge_stretch_5_95": [
+      0.9999999206384711,
+      1.223527711429066
+    ],
+    "clearance_change_mm_median": 0.8072517812252045,
+    "clearance_change_mm_95": 3.8873404264450073,
+    "inside_before": 0,
+    "inside_after": 0,
+    "rigid": false,
+    "rigid_regions": null,
+    "across_edge_length": null,
+    "moved_by": "on DOR_BootUpper",
+    "own_faces_crossing": [
+      0,
+      0
+    ]
+  },
+  "DOR_BootLaces": {
+    "vertices": 3536,
+    "moved_mm_median": 30.175215313848355,
+    "moved_mm_max": 32.82551127833952,
+    "edge_stretch_median": 1.091849882190997,
+    "edge_stretch_5_95": [
+      1.012729954525923,
+      1.2135006112857156
+    ],
+    "clearance_change_mm_median": 0.3766324371099472,
+    "clearance_change_mm_95": 1.535181887447834,
+    "inside_before": 0,
+    "inside_after": 0,
+    "rigid": false,
+    "rigid_regions": null,
+    "across_edge_length": null,
+    "moved_by": "on DOR_BootUpper",
+    "own_faces_crossing": [
+      0,
+      0
+    ]
+  },
+  "DOR_BootEyelets": {
+    "vertices": 1740,
+    "moved_mm_median": 29.379100994207878,
+    "moved_mm_max": 32.24320778419707,
+    "edge_stretch_median": 1.0,
+    "edge_stretch_5_95": [
+      0.99999999999999,
+      1.0000000000000104
+    ],
+    "clearance_change_mm_median": 0.43399352580308914,
+    "clearance_change_mm_95": 1.5018702019006012,
+    "inside_before": 0,
+    "inside_after": 0,
+    "rigid": true,
+    "rigid_regions": null,
+    "across_edge_length": null,
+    "moved_by": "on DOR_BootFacings",
+    "own_faces_crossing": [
+      0,
+      0
+    ]
+  },
+  "_crossings": {
+    "DOR_Stockings x DOR_Garters": [
+      0,
+      0
+    ],
+    "DOR_Stockings x DOR_Shorts": [
+      0,
+      0
+    ],
+    "DOR_Stockings x DOR_ShortsLace": [
+      0,
+      0
+    ],
+    "DOR_Stockings x DOR_Belt": [
+      0,
+      0
+    ],
+    "DOR_Stockings x DOR_BeltLoops": [
+      0,
+      0
+    ],
+    "DOR_Stockings x DOR_Corset": [
+      0,
+      0
+    ],
+    "DOR_Stockings x DOR_CorsetLace": [
+      0,
+      0
+    ],
+    "DOR_Stockings x DOR_StockingBows": [
+      0,
+      0
+    ],
+    "DOR_Stockings x DOR_Vest": [
+      0,
+      0
+    ],
+    "DOR_Stockings x DOR_VestBows": [
+      0,
+      0
+    ],
+    "DOR_Stockings x DOR_GarterHardware": [
+      0,
+      0
+    ],
+    "DOR_Stockings x DOR_Buckle": [
+      0,
+      0
+    ],
+    "DOR_Stockings x DOR_Buttons": [
+      0,
+      0
+    ],
+    "DOR_Stockings x DOR_Studs": [
+      0,
+      0
+    ],
+    "DOR_Garters x DOR_Shorts": [
+      0,
+      0
+    ],
+    "DOR_Garters x DOR_ShortsLace": [
+      0,
+      0
+    ],
+    "DOR_Garters x DOR_Belt": [
+      0,
+      0
+    ],
+    "DOR_Garters x DOR_BeltLoops": [
+      0,
+      0
+    ],
+    "DOR_Garters x DOR_Corset": [
+      0,
+      0
+    ],
+    "DOR_Garters x DOR_CorsetLace": [
+      0,
+      0
+    ],
+    "DOR_Garters x DOR_StockingBows": [
+      0,
+      0
+    ],
+    "DOR_Garters x DOR_Vest": [
+      0,
+      0
+    ],
+    "DOR_Garters x DOR_VestBows": [
+      0,
+      0
+    ],
+    "DOR_Garters x DOR_GarterHardware": [
+      0,
+      0
+    ],
+    "DOR_Garters x DOR_Buckle": [
+      0,
+      0
+    ],
+    "DOR_Garters x DOR_Buttons": [
+      0,
+      0
+    ],
+    "DOR_Garters x DOR_Studs": [
+      0,
+      0
+    ],
+    "DOR_Shorts x DOR_ShortsLace": [
+      0,
+      0
+    ],
+    "DOR_Shorts x DOR_Belt": [
+      0,
+      0
+    ],
+    "DOR_Shorts x DOR_BeltLoops": [
+      0,
+      0
+    ],
+    "DOR_Shorts x DOR_Corset": [
+      0,
+      0
+    ],
+    "DOR_Shorts x DOR_CorsetLace": [
+      0,
+      0
+    ],
+    "DOR_Shorts x DOR_StockingBows": [
+      0,
+      0
+    ],
+    "DOR_Shorts x DOR_Vest": [
+      0,
+      0
+    ],
+    "DOR_Shorts x DOR_VestBows": [
+      0,
+      0
+    ],
+    "DOR_Shorts x DOR_GarterHardware": [
+      0,
+      0
+    ],
+    "DOR_Shorts x DOR_Buckle": [
+      0,
+      0
+    ],
+    "DOR_Shorts x DOR_Buttons": [
+      0,
+      0
+    ],
+    "DOR_Shorts x DOR_Studs": [
+      0,
+      0
+    ],
+    "DOR_ShortsLace x DOR_Belt": [
+      0,
+      0
+    ],
+    "DOR_ShortsLace x DOR_BeltLoops": [
+      0,
+      0
+    ],
+    "DOR_ShortsLace x DOR_Corset": [
+      0,
+      0
+    ],
+    "DOR_ShortsLace x DOR_CorsetLace": [
+      0,
+      0
+    ],
+    "DOR_ShortsLace x DOR_StockingBows": [
+      0,
+      0
+    ],
+    "DOR_ShortsLace x DOR_Vest": [
+      0,
+      0
+    ],
+    "DOR_ShortsLace x DOR_VestBows": [
+      0,
+      0
+    ],
+    "DOR_ShortsLace x DOR_GarterHardware": [
+      0,
+      0
+    ],
+    "DOR_ShortsLace x DOR_Buckle": [
+      0,
+      0
+    ],
+    "DOR_ShortsLace x DOR_Buttons": [
+      0,
+      0
+    ],
+    "DOR_ShortsLace x DOR_Studs": [
+      0,
+      0
+    ],
+    "DOR_Belt x DOR_BeltLoops": [
+      0,
+      0
+    ],
+    "DOR_Belt x DOR_Corset": [
+      0,
+      0
+    ],
+    "DOR_Belt x DOR_CorsetLace": [
+      0,
+      0
+    ],
+    "DOR_Belt x DOR_StockingBows": [
+      0,
+      0
+    ],
+    "DOR_Belt x DOR_Vest": [
+      0,
+      0
+    ],
+    "DOR_Belt x DOR_VestBows": [
+      0,
+      0
+    ],
+    "DOR_Belt x DOR_GarterHardware": [
+      0,
+      0
+    ],
+    "DOR_Belt x DOR_Buckle": [
+      0,
+      0
+    ],
+    "DOR_Belt x DOR_Buttons": [
+      0,
+      0
+    ],
+    "DOR_Belt x DOR_Studs": [
+      0,
+      0
+    ],
+    "DOR_BeltLoops x DOR_Corset": [
+      0,
+      0
+    ],
+    "DOR_BeltLoops x DOR_CorsetLace": [
+      0,
+      0
+    ],
+    "DOR_BeltLoops x DOR_StockingBows": [
+      0,
+      0
+    ],
+    "DOR_BeltLoops x DOR_Vest": [
+      0,
+      0
+    ],
+    "DOR_BeltLoops x DOR_VestBows": [
+      0,
+      0
+    ],
+    "DOR_BeltLoops x DOR_GarterHardware": [
+      0,
+      0
+    ],
+    "DOR_BeltLoops x DOR_Buckle": [
+      0,
+      0
+    ],
+    "DOR_BeltLoops x DOR_Buttons": [
+      0,
+      0
+    ],
+    "DOR_BeltLoops x DOR_Studs": [
+      0,
+      0
+    ],
+    "DOR_Corset x DOR_CorsetLace": [
+      0,
+      0
+    ],
+    "DOR_Corset x DOR_StockingBows": [
+      0,
+      0
+    ],
+    "DOR_Corset x DOR_Vest": [
+      0,
+      0
+    ],
+    "DOR_Corset x DOR_VestBows": [
+      0,
+      0
+    ],
+    "DOR_Corset x DOR_GarterHardware": [
+      0,
+      0
+    ],
+    "DOR_Corset x DOR_Buckle": [
+      0,
+      0
+    ],
+    "DOR_Corset x DOR_Buttons": [
+      0,
+      0
+    ],
+    "DOR_Corset x DOR_Studs": [
+      0,
+      0
+    ],
+    "DOR_CorsetLace x DOR_StockingBows": [
+      0,
+      0
+    ],
+    "DOR_CorsetLace x DOR_Vest": [
+      0,
+      0
+    ],
+    "DOR_CorsetLace x DOR_VestBows": [
+      0,
+      0
+    ],
+    "DOR_CorsetLace x DOR_GarterHardware": [
+      0,
+      0
+    ],
+    "DOR_CorsetLace x DOR_Buckle": [
+      0,
+      0
+    ],
+    "DOR_CorsetLace x DOR_Buttons": [
+      0,
+      0
+    ],
+    "DOR_CorsetLace x DOR_Studs": [
+      0,
+      0
+    ],
+    "DOR_StockingBows x DOR_Vest": [
+      0,
+      0
+    ],
+    "DOR_StockingBows x DOR_VestBows": [
+      0,
+      0
+    ],
+    "DOR_StockingBows x DOR_GarterHardware": [
+      0,
+      0
+    ],
+    "DOR_StockingBows x DOR_Buckle": [
+      0,
+      0
+    ],
+    "DOR_StockingBows x DOR_Buttons": [
+      0,
+      0
+    ],
+    "DOR_StockingBows x DOR_Studs": [
+      0,
+      0
+    ],
+    "DOR_Vest x DOR_VestBows": [
+      0,
+      0
+    ],
+    "DOR_Vest x DOR_GarterHardware": [
+      0,
+      0
+    ],
+    "DOR_Vest x DOR_Buckle": [
+      0,
+      0
+    ],
+    "DOR_Vest x DOR_Buttons": [
+      0,
+      0
+    ],
+    "DOR_Vest x DOR_Studs": [
+      0,
+      0
+    ],
+    "DOR_VestBows x DOR_GarterHardware": [
+      0,
+      0
+    ],
+    "DOR_VestBows x DOR_Buckle": [
+      0,
+      0
+    ],
+    "DOR_VestBows x DOR_Buttons": [
+      0,
+      0
+    ],
+    "DOR_VestBows x DOR_Studs": [
+      0,
+      0
+    ],
+    "DOR_GarterHardware x DOR_Buckle": [
+      0,
+      0
+    ],
+    "DOR_GarterHardware x DOR_Buttons": [
+      0,
+      0
+    ],
+    "DOR_GarterHardware x DOR_Studs": [
+      0,
+      0
+    ],
+    "DOR_Buckle x DOR_Buttons": [
+      0,
+      0
+    ],
+    "DOR_Buckle x DOR_Studs": [
+      0,
+      0
+    ],
+    "DOR_Buttons x DOR_Studs": [
+      0,
+      0
+    ],
+    "DOR_BootUpper x DOR_BootSole": [
+      0,
+      0
+    ],
+    "DOR_BootUpper x DOR_BootFacings": [
+      0,
+      0
+    ],
+    "DOR_BootUpper x DOR_BootLaces": [
+      0,
+      0
+    ],
+    "DOR_BootUpper x DOR_BootEyelets": [
+      0,
+      0
+    ],
+    "DOR_BootSole x DOR_BootFacings": [
+      0,
+      0
+    ],
+    "DOR_BootSole x DOR_BootLaces": [
+      0,
+      0
+    ],
+    "DOR_BootSole x DOR_BootEyelets": [
+      0,
+      0
+    ],
+    "DOR_BootFacings x DOR_BootLaces": [
+      0,
+      0
+    ],
+    "DOR_BootFacings x DOR_BootEyelets": [
+      0,
+      0
+    ],
+    "DOR_BootLaces x DOR_BootEyelets": [
+      0,
+      0
+    ],
+    "DOR_RedBootUpper x DOR_RedBootSole": [
+      0,
+      0
+    ]
+  }
+}

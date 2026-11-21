@@ -1,0 +1,122 @@
+{
+  "garment": "HUM_FS_ARM_DeretheeBoots_Body",
+  "checks": [
+    {
+      "status": "ok",
+      "check": "one armature modifier",
+      "detail": "Armature"
+    },
+    {
+      "status": "ok",
+      "check": "armature visible",
+      "detail": ""
+    },
+    {
+      "status": "ok",
+      "check": "bone export order",
+      "detail": "80 bones, unique order"
+    },
+    {
+      "status": "ok",
+      "check": "no other unparented meshes on this skeleton",
+      "detail": ""
+    },
+    {
+      "status": "ok",
+      "check": "BG3 mesh properties",
+      "detail": ""
+    },
+    {
+      "status": "ok",
+      "check": "one material",
+      "detail": ""
+    },
+    {
+      "status": "ok",
+      "check": "every face has UV area",
+      "detail": ""
+    },
+    {
+      "status": "warn",
+      "check": "no UV overlaps",
+      "detail": "100.00% of used texels are shared by two faces; baked detail needs unique UVs"
+    },
+    {
+      "status": "ok",
+      "check": "no folded UV triangles",
+      "detail": ""
+    },
+    {
+      "status": "ok",
+      "check": "texel density",
+      "detail": "3123 texels/m at 2048; target at least 1300"
+    },
+    {
+      "status": "ok",
+      "check": "every vertex weighted",
+      "detail": ""
+    },
+    {
+      "status": "ok",
+      "check": "at most 4 influences",
+      "detail": ""
+    },
+    {
+      "status": "ok",
+      "check": "normalised weights",
+      "detail": ""
+    },
+    {
+      "status": "ok",
+      "check": "no degenerate triangles",
+      "detail": ""
+    },
+    {
+      "status": "warn",
+      "check": "edge length",
+      "detail": "95% of edges are under 14.0 mm; the repo guideline is about 10 mm at shoulders, elbows, hips and knees (elsewhere longer edges are fine)"
+    },
+    {
+      "status": "ok",
+      "check": "no self-intersecting faces",
+      "detail": ""
+    },
+    {
+      "status": "warn",
+      "check": "rest pose: outside the skin",
+      "detail": "1215 vertices are more than 1.5 mm inside the body (fine only where a mask slot hides it)"
+    },
+    {
+      "status": "warn",
+      "check": "faces point away from the body",
+      "detail": "2011 faces within 3 cm of the skin face into it; recalculate normals unless they are a deliberate inner rim or two-sided card"
+    }
+  ],
+  "metrics": {
+    "vertices": 21831,
+    "faces": 21312,
+    "bones": 80,
+    "uv_fill_percent": 57.0,
+    "uv_overlap_percent": 100.0,
+    "uv_folded_triangles": 0,
+    "uv_triangles_wound_against_their_side": 0,
+    "texels_per_metre_at_2048": 3123,
+    "triangles": 40801,
+    "edge_length_p95_mm": 14.0,
+    "edges_over_15mm_percent": 2.9,
+    "self_intersecting_faces": 0,
+    "body": "HUM_FS_NKD_Body_A_Mesh",
+    "rest_offset_mm": {
+      "p5": -3.4,
+      "median": 17.2,
+      "p95": 41.2
+    },
+    "inward_facing_faces_near_body": 2011
+  },
+  "poses": {},
+  "summary": {
+    "fail": 0,
+    "warn": 4,
+    "ok": 14
+  }
+}

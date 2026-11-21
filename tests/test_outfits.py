@@ -9,7 +9,8 @@ from pathlib import Path
 from unittest.mock import patch
 
 from bg3outfits.assets import (meshes, texture_source, content_dir, alpha_coverage, vertex_color_mask, asset_uuid,
-                               visual_meshes, add_objects, cloth_colliders, check_collider, add_cloth_collider)
+                               visual_meshes, add_objects, cloth_colliders, check_collider, add_cloth_collider,
+                               build_assets)
 from bg3outfits.build import required_paths, verify_pak, source_hash
 from bg3outfits.deploy import enable_profile, disable_profile, renamed_paks
 from bg3outfits.bundle import load_bundle, members, assemble, required_bundle_paths
@@ -616,6 +617,52 @@ class OutfitTests(unittest.TestCase):
         (project / "art/textures/HUM_F_BM.png").touch()
         with self.assertRaises(ValueError):
             texture_source(project, "HUM_F", "BM")
+
+    def test_bodies_that_read_one_texture_share_its_dds_and_resource(self):
+        """A body refitted on the same UV layout (Derethee's Body Type 2) adds no texture to the pak: one DDS and
+        one TextureBank resource per texture file, named after the first body; a body's own map stays its own."""
+        from PIL import Image
+        self.manifest["bodies"] = ["HUM_F", "HUM_FS"]
+        project = create_project(self.root / "coat", self.manifest)
+        for name in ("BM", "NM", "PM", "HUM_FS_PM"):
+            Image.new("RGBA", (8, 8)).save(project / f"art/textures/{name}.png")
+        for body in self.manifest["bodies"]:
+            (project / f"art/mesh/{body}.glb").write_bytes(b"glb")
+
+        def divine(*args):
+            target = Path(args[args.index("-d") + 1])
+            if args[args.index("-o") + 1] == "gr2":
+                target.write_bytes(b"gr2")
+                return
+            target.write_text(json.dumps({
+                "meshes": [{"name": "Body", "primitives": [{"attributes": {"POSITION": 0, "JOINTS_0": 1, "WEIGHTS_0": 2}}]}],
+                "accessors": [{"min": [0, 0, 0], "max": [1, 1, 1]}, {}, {}], "skins": [{}], "nodes": [],
+                "scenes": [{"extensions": {"EXT_lslib_profile": {"ModelName": "Rig"}}}]}), encoding="utf-8")
+
+        def texconv(command):
+            texture = Path(command[-1])
+            with Image.open(texture) as image:
+                fake_dds(image, Path(command[command.index("-o") + 1]) / (texture.stem + ".DDS"), None, None)
+
+        src, scratch = self.root / "src", self.root / "scratch"
+        scratch.mkdir()
+        with patch("bg3outfits.assets.divine", side_effect=divine), patch("bg3outfits.assets.run", side_effect=texconv):
+            build_assets(project, self.manifest, src, scratch, meshes(project, self.manifest))
+        module = self.manifest["module"]
+        self.assertEqual(sorted(p.name for p in (src / f"Public/{module}/Assets").glob("*.DDS")),
+                         ["HUM_FS_PM.DDS", "HUM_F_BM.DDS", "HUM_F_NM.DDS", "HUM_F_PM.DDS"])
+        content = src / content_dir(module)
+        textures = {attributes(r)["Name"]: attributes(r)["ID"]
+                    for r in ET.parse(content / "Textures.lsx").iter("node") if r.get("id") == "Resource"}
+        self.assertEqual(textures, {f"{body}_{kind}": asset_uuid(self.manifest, f"texture:{body}:{kind}")
+                                    for body, kind in (("HUM_F", "BM"), ("HUM_F", "NM"), ("HUM_F", "PM"),
+                                                       ("HUM_FS", "PM"))})
+        used = {attributes(r)["Name"]: {attributes(t)["ParameterName"]: attributes(t)["ID"]
+                                        for t in r.findall("children/node[@id='Texture2DParameters']")}
+                for r in ET.parse(content / "Materials.lsx").iter("node") if r.get("id") == "Resource"}
+        shared = {"basecolor": textures["HUM_F_BM"], "normalmap": textures["HUM_F_NM"]}
+        self.assertEqual(used, {f"HUM_F_ARM_{module}_Body_Material": {**shared, "physicalmap": textures["HUM_F_PM"]},
+                                f"HUM_FS_ARM_{module}_Body_Material": {**shared, "physicalmap": textures["HUM_FS_PM"]}})
 
     def test_pak_requires_compiled_files(self):
         paths = required_paths(self.manifest)

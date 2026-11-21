@@ -109,6 +109,47 @@ proportions and the body's sizes. The method, from Dorothy's boots, is in
 solved from matching landmarks, then renders from that camera compared with the
 photo.
 
+### Body Type 2 (HUM_FS) against HUM_F
+
+Measured 2026-11-20 for the Body Type 2 Derethee
+(`projects/dorothy/review/body-type-2-plan.md`).
+
+**One base mesh.**
+- Both bodies have 8,044 welded vertices, 16,068 triangles and the same 12 hide
+  codes.
+- `tools/body_map.py` pairs 98% of the vertices.
+- About 2,100 quads are split along the other diagonal.
+- The map (`reference/game/bodies/map_HUM_F_HUM_FS.npz`, local) anchors 92% of
+  HUM_F's vertices to a HUM_FS vertex. It fills the rest smoothly onto HUM_FS's
+  surface, and its faces lie within 1.3 mm of that surface for 99% of triangles.
+
+**Skeleton.** It has the same bone names, but no `Shoulder_Twist_L/R`.
+
+**Cloth collider.** `HUM_FS_NKD_Body_ClothCollider`
+(`3a2117ae-6a3b-3afb-1249-8d894e45f6b6`) has the same 14 spheres as HUM_F's,
+with no arms. It's larger at the hip (0.165), root (0.18) and chest (0.20).
+
+**Landmarks.** The same places on the body, read through the map (z in metres):
+
+| Landmark | HUM_F | HUM_FS |
+| --- | --- | --- |
+| Top of the `feet` hide region | 0.099 | 0.107 |
+| Knee joint | 0.563 | 0.597 |
+| Stocking welt ribbon | 0.740 | 0.768 |
+| Crotch, lowest midline point | 0.912 | 0.939 |
+| Shorts' hip ring | 1.000 | 1.048 |
+| Natural waist | 1.23 | 1.31 |
+| Underbust, front | 1.315 | 1.426 |
+| Nipple | (0.090, 0.157, 1.390) | (0.124, 0.176, 1.526) |
+| Back neck at the vest | 1.515 | 1.690 |
+| Shoulder joint, x | 0.152 | 0.214 |
+| Foot, ankle joint to toe tip | 18.8 cm | 24.4 cm |
+
+Half-widths and depths, HUM_F → HUM_FS:
+- hips: 0.177 → 0.210 wide, 0.215 → 0.273 deep
+- waist: 0.102 → 0.128 wide, 0.164 → 0.205 deep
+- underbust: 0.119 → 0.160 wide, 0.196 → 0.250 deep
+
 ## 2. Model
 
 Fit the garment on the reference body from `reference/game/bodies/`. Then check:

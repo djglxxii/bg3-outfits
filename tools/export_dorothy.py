@@ -35,7 +35,12 @@ only it and the Armature (recipes §4). The workbench is never saved.
   game did not hide it (docs/validation.md, Dorothy mask test).
 
   blender.cmd --background reference/game/workbench/dorothy.blend --python-exit-code 1
-      --python tools/export_dorothy.py -- [--item outfit|boots|redboots]
+      --python tools/export_dorothy.py -- [--item outfit|boots|redboots] [--body HUM_F]
+
+- Other bodies (Body Type 2 plan, stage F, 2026-11-20): `--body HUM_FS` on the Body Type 2 workbench
+  (dorothy-fs.blend, tools/refit_to_body.py) writes art/mesh/HUM_FS.glb with HUM_FS_ARM_<Module>_Body (and
+  _Ribbons), root model HUM_FS_<Module>_Rig, and its checks to review/export-check-HUM_FS.json (and
+  -cloth-HUM_FS). The refit keeps every mesh and UV, so the same textures serve both bodies.
 """
 import json
 import struct
@@ -52,6 +57,8 @@ sys.path.insert(0, str(ROOT / ".claude/skills/bg3-outfit-blender/scripts"))
 from uvlib import uv_ear_clip  # noqa: E402  (references/uv-layout.md, "Exporting")
 ARGS = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
 ONLY = ARGS[ARGS.index("--item") + 1] if "--item" in ARGS else None
+BODY = ARGS[ARGS.index("--body") + 1] if "--body" in ARGS else "HUM_F"
+assert f"{BODY}_NKD_Body_A_Mesh" in bpy.data.objects, f"{BODY}: not this workbench's body"
 SIZE, TILE, INSET, CLEAR = 256, 64, 8, 16
 METAL = (1.0, 0.35)               # (metalness, roughness)
 
@@ -244,10 +251,10 @@ def export(item):
     copies = [prepare(n, t, material, keep_uv=textured) for t, n in enumerate(pieces)]
     bpy.context.window.scene = main
     cloth_parts = [split_off(c, CLOTH[item][n]) for c, n in zip(copies, pieces) if n in CLOTH.get(item, {})]
-    joined = join(copies, f"HUM_F_ARM_{module}_Body")
+    joined = join(copies, f"{BODY}_ARM_{module}_Body")
     meshes = [joined]
     if cloth_parts:
-        cloth = join(cloth_parts, f"HUM_F_ARM_{module}_Ribbons")
+        cloth = join(cloth_parts, f"{BODY}_ARM_{module}_Ribbons")
         paint_cloth(cloth)
         meshes.append(cloth)
     for order, mesh in enumerate(meshes, 1):     # the GR2's mesh order: the visual's ObjectIDs end in it
@@ -275,16 +282,17 @@ def export(item):
         o.select_set(True)
     bpy.context.view_layer.objects.active = joined
     lp = scene.ls_properties
-    lp.game, lp.root_model_name, lp.xflip_on_export, lp.metadata_version = "bg3", f"HUM_F_{module}_Rig", False, 3
+    lp.game, lp.root_model_name, lp.xflip_on_export, lp.metadata_version = "bg3", f"{BODY}_{module}_Rig", False, 3
     review = ROOT / "projects" / slug / "review"
-    for mesh, report in zip(meshes, ("export-check.json", "export-check-cloth.json")):
+    tag = "" if BODY == "HUM_F" else "-" + BODY
+    for mesh, report in zip(meshes, (f"export-check{tag}.json", f"export-check-cloth{tag}.json")):
         data = ns["check"](mesh.name, poses=False, cloth=mesh is not joined)
         print(ns["format_report"](data))
         (review / report).write_text(json.dumps(data, indent=2), encoding="utf-8")
         fails = [c for c in data["checks"] if c["status"] == "fail"]
         if fails:
             raise RuntimeError(f"{mesh.name}: check_garment FAIL in the export scene: {fails}")
-    output = ROOT / "projects" / slug / "art/mesh/HUM_F.glb"
+    output = ROOT / "projects" / slug / f"art/mesh/{BODY}.glb"
     result = bpy.ops.export_scene.gltf(
         filepath=str(output), export_format="GLB", export_materials="NONE", use_selection=True,
         use_active_scene=True, export_tangents=True, export_animations=False,

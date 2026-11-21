@@ -5,7 +5,7 @@
   blender.cmd --background reference/game/workbench/dorothy.blend --python-exit-code 1
       [--python tools/create_dorothy_stocking_bows.py]
       --python tools/bake_dorothy_thigh_tails.py -- collider_json=reference/game/workbench/build-dorothy-leg-colliders.json
-      [frames=150] [clear_mm=1.5] [--save]
+      [frames=150] [clear_mm=1.5] [body=HUM_F] [collide=capsules] [--save]
 
 Why (2026-11-19): the thigh tails shipped as cloth in 1.0.0.8-1.0.0.11, and in game each one "sticks out then
 drops down at nearly a 90 degree angle" (the user). 1.0.0.11, with no leg capsules of Dorothy's own, kept
@@ -21,6 +21,13 @@ keeps 2 mm off them; the preview's settings). The settled positions go back into
 rest position; UVs, weights and topology are kept. A free vertex closer than clear_mm [mine] to the stocking
 is pushed out to it. Run tools/retarget_dorothy_tail_uvs.py afterwards, so the UV spacing follows the new
 3D spacing. The cloth paint stays on the mesh for this bake; the export no longer makes these tails cloth.
+body [default HUM_F]: the body in the open scene, whose sphere set is read from collider_json and whose glTF
+gives the bone frames. Body Type 2 (2026-11-20): dorothy-fs.blend, body=HUM_FS, against capsules fitted to its
+own legs; its tails start from Body Type 1's settled shape carried over (tools/refit_to_body.py).
+collide [default capsules]: what the tails fall against. "capsules" is the fitted leg set (1.0.0.12).
+"stocking" is the stocking mesh itself in the rest pose, with the same 2 mm distance: a round capsule stands
+proud of a thigh that is flatter than a circle, up to 20 mm on Body Type 1 and 24 mm on Body Type 2, where the
+tails hang (stage E). collider_json is then not needed.
 """
 import json
 import sys
@@ -41,8 +48,12 @@ opts = dict(a.split("=", 1) for a in ARGS if "=" in a and not a.startswith("--")
 SAVE = "--save" in ARGS
 FRAMES = int(opts.get("frames", 150))
 CLEAR = float(opts.get("clear_mm", 1.5)) / 1000
-SPHERES = json.loads((ROOT / opts["collider_json"]).read_text(encoding="utf-8"))["bodies"]["HUM_F"]["spheres"]
-BONES = cc.gltf_bones(ROOT / "reference/game/bodies/HUM_F/HUM_F_NKD_Body_A.gltf")
+BODY_TYPE = opts.get("body", "HUM_F")
+COLLIDE = opts.get("collide", "capsules")
+assert COLLIDE in ("capsules", "stocking"), COLLIDE
+SPHERES = (json.loads((ROOT / opts["collider_json"]).read_text(encoding="utf-8"))["bodies"][BODY_TYPE]["spheres"]
+           if COLLIDE == "capsules" else [])
+BONES = cc.gltf_bones(ROOT / f"reference/game/bodies/{BODY_TYPE}/{BODY_TYPE}_NKD_Body_A.gltf")
 TAIL_REGION = 4
 rig = bpy.data.objects["Armature"]
 src = bpy.data.objects["DOR_StockingBows"]
@@ -95,6 +106,15 @@ for k, (s1, s2) in enumerate(cc.capsules(SPHERES)):
     ob.modifiers.new("Collision", "COLLISION")
     ob.collision.thickness_outer = 0.001
     ob.collision.thickness_inner = 0.05
+if COLLIDE == "stocking":       # the stocking as it stands in the rest pose (its own frame: no armature)
+    sm = bpy.data.meshes.new("DOR_BakeCollider_Stocking")
+    sm.from_pydata([stock.matrix_world @ v.co for v in stock.data.vertices], [],
+                   [tuple(p.vertices) for p in stock.data.polygons])
+    ob = bpy.data.objects.new(sm.name, sm)
+    coll.objects.link(ob)
+    ob.modifiers.new("Collision", "COLLISION")
+    ob.collision.thickness_outer = 0.001
+    ob.collision.thickness_inner = 0.005
 cs = mod.collision_settings
 cs.use_collision = True
 cs.collection = coll

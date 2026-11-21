@@ -9,7 +9,13 @@ tools/check_dorothy_outfit_poses.py, whose poses these are). Each shot's camera 
 piece: it aims at that point plus the mean posed displacement of the piece's vertices within 3 cm of it,
 and clips everything more than `near` metres in front of it, so a raised arm does not hide the shot.
 Writes <outdir>/<shot>.png and <outdir>/shots.json (name, pose, label) for a sheet. The redboot-* shots
-(Dorothy's Red Boots, run after tools/skin_dorothy_red_boots.py) render only when named in shots=."""
+(Dorothy's Red Boots, run after tools/skin_dorothy_red_boots.py) and laceboot-* shots (the lace-up boots)
+render only when named in shots=. body=HUM_FS renders the Body Type 2 workbench (dorothy-fs.blend): the boot
+shots then aim at the same places on the refitted boots and frame 15% wider (the foot is 16% longer).
+
+anim=<LSLib DAE> times=t1,... [anim_tag=run] adds poses sampled from a vanilla animation (tools/anim_poses.py) and,
+for each, <tag>-<time>-knee (the back of the left knee, as stride-knee) and <tag>-<time>-legs (Body Type 2 plan
+§17, 2026-11-20)."""
 import json
 import sys
 from pathlib import Path
@@ -34,8 +40,9 @@ COLOURS = {
 }
 SKIN = (0.72, 0.55, 0.47)
 
+BODY_TYPE = opts.get("body", "HUM_F")
 rig = bpy.data.objects["Armature"]
-body = bpy.data.objects["HUM_F_NKD_Body_A_Mesh"]
+body = bpy.data.objects[f"{BODY_TYPE}_NKD_Body_A_Mesh"]
 up, forward, lateral = ns["_axes"](rig)
 b = rig.data.bones
 
@@ -95,24 +102,69 @@ SHOTS.update({
     "stride-seat": ("stride", "DOR_Shorts", (-0.05, -0.08, 0.95), (-0.35, -1, -0.15), 0.34, 0.4,
                     "stride: under the right seat"),
     "stride-hip": ("stride", "DOR_Shorts", (0.08, 0.09, 1.0), (0.5, 1, 0.3), 0.34, 0.4, "stride: left hip crease"),
+    # Body Type 2, stage D (2026-11-20): the crotch, from in front and below, where the leg panels cross in the
+    # pelvis poses on Body Type 2, and the cleavage, where the cup-seam cord crossed the panel in bend-forward.
+    "pelvis-twist-crotch": ("pelvis-twist", "DOR_Shorts", (0.0, -0.01, 0.935), (0.0, 0.55, -1), 0.20, 0.12,
+                            "pelvis-twist: crotch from below"),
+    "contrapposto-crotch": ("contrapposto", "DOR_Shorts", (0.0, -0.01, 0.935), (0.0, 0.55, -1), 0.20, 0.12,
+                            "contrapposto: crotch from below"),
+    "bend-forward-36-cleavage": ("bend-forward-36", "DOR_Corset", (0.0, 0.15, 1.34), (0.0, 1, 0.35), 0.26, 0.2,
+                                 "bend-forward-36: cleavage"),
 })
+for _pose in ("rest", "walk"):           # stride-seat's view in the poses around it (stage D)
+    SHOTS[f"{_pose}-seat"] = (_pose, "DOR_Shorts", (-0.05, -0.08, 0.95), (-0.35, -1, -0.15), 0.34, 0.4,
+                              f"{_pose}: under the right seat")
 # Dorothy's Red Boots (2026-11-20): the left boot from the outer side, its instep from the front, and the back
 # of its collar where a deep knee bend brings the calf and thigh down onto it. They render only when asked
 # for (shots=redboot-...), with the boots shown and the body's feet masked as the boots mask them.
+# The lace-up boots (Body Type 2, 2026-11-20): the same three views.
 RED_BOOTS = ("DOR_RedBootUpper", "DOR_RedBootSole")
-for pose in ("rest", "walk", "stride", "sit", "ankle-up-25", "ankle-down-30", "toe-off", "toes-up-40", "crouch-ankle",
-             "kneel"):
-    SHOTS[f"redboot-{pose}-side"] = (pose, "DOR_RedBootUpper", (0.10, 0.0, 0.13), (1, 0.15, 0.1), 0.42, 0.25,
-                                     f"{pose}: left red boot")
-for pose in ("rest", "ankle-up-25", "crouch-ankle"):
-    SHOTS[f"redboot-{pose}-instep"] = (pose, "DOR_RedBootUpper", (0.11, 0.03, 0.13), (0.8, 0.9, 0.5), 0.16, 0.15,
-                                       f"{pose}: left instep")
-for pose in ("crouch-ankle", "kneel"):
-    SHOTS[f"redboot-{pose}-collar"] = (pose, "DOR_RedBootUpper", (0.095, -0.12, 0.29), (0.6, -1, 0.3), 0.30, 0.25,
-                                       f"{pose}: back of the left collar")
-chosen = opts["shots"].split(",") if "shots" in opts else [s for s in SHOTS if not s.startswith("redboot-")]
+LACE_BOOTS = ("DOR_BootUpper", "DOR_BootSole", "DOR_BootFacings", "DOR_BootEyelets", "DOR_BootLaces")
+# Rest targets (side, instep, collar) per body. Body Type 2's are Body Type 1's carried by the refit
+# (tools/refit_to_body.py), read off the refitted uppers' nearest vertices.
+BOOT_TARGETS = {
+    "HUM_F": {"redboot": ((0.10, 0.0, 0.13), (0.11, 0.03, 0.13), (0.095, -0.12, 0.29)),
+              "laceboot": ((0.10, 0.0, 0.11), (0.11, 0.04, 0.12), (0.095, -0.11, 0.19))},
+    "HUM_FS": {"redboot": ((0.115, 0.020, 0.147), (0.126, 0.051, 0.147), (0.103, -0.115, 0.304)),
+               "laceboot": ((0.112, 0.019, 0.121), (0.124, 0.063, 0.130), (0.109, -0.107, 0.207))},
+}[BODY_TYPE]
+K = 1.15 if BODY_TYPE == "HUM_FS" else 1.0
+for kind, upper, what in (("redboot", "DOR_RedBootUpper", "red boot"), ("laceboot", "DOR_BootUpper", "lace-up")):
+    side, instep, collar = BOOT_TARGETS[kind]
+    for pose in ("rest", "walk", "stride", "sit", "ankle-up-25", "ankle-down-30", "toe-off", "toes-up-40",
+                 "crouch-ankle", "kneel"):
+        SHOTS[f"{kind}-{pose}-side"] = (pose, upper, side, (1, 0.15, 0.1), 0.42 * K, 0.25, f"{pose}: left {what}")
+    for pose in ("rest", "ankle-up-25", "crouch-ankle"):
+        SHOTS[f"{kind}-{pose}-instep"] = (pose, upper, instep, (0.8, 0.9, 0.5), 0.16 * K, 0.15,
+                                          f"{pose}: left instep")
+    for pose in ("crouch-ankle", "kneel"):
+        SHOTS[f"{kind}-{pose}-collar"] = (pose, upper, collar, (0.6, -1, 0.3), 0.30 * K, 0.25,
+                                          f"{pose}: back of the left collar")
+if "anim" in opts:
+    sys.path.insert(0, str(Path(r"C:\src\Outfits") / "tools"))
+    import anim_poses
+    _skel, _anim = anim_poses.Skeleton(BODY_TYPE), anim_poses.Animation(Path(opts["anim"]))
+    _tag = opts.get("anim_tag", "anim")
+    for _t in map(float, opts["times"].split(",")):
+        _pose = f"{_tag}-{_t:.2f}"
+        POSES[_pose] = anim_poses.world_deltas(_skel, _anim, _t)
+        SHOTS[f"{_pose}-knee"] = (_pose, "DOR_Stockings", (0.07, -0.06, 0.58), (0.35, -1, 0.1), 0.34, 0.3,
+                                  f"{_pose}: back of left knee")
+        SHOTS[f"{_pose}-legs"] = (_pose, "DOR_Stockings", (0.07, -0.06, 0.58), (1, -0.25, 0.1), 1.0, 0.8,
+                                  f"{_pose}: left side")
+        for _v, _d in (("back", (0, -1, 0.3)), ("inner", (-0.7, -1, 0.15)), ("outer", (1, -0.7, 0.15)),
+                       ("below", (0.1, -1, -0.6))):
+            SHOTS[f"{_pose}-knee-{_v}"] = (_pose, "DOR_Stockings", (0.07, -0.06, 0.58), _d, 0.20, 0.25,
+                                           f"{_pose}: back of left knee, {_v}")
+chosen = opts["shots"].split(",") if "shots" in opts else [s for s in SHOTS
+                                                          if not s.startswith(("redboot-", "laceboot-"))]
 if any(SHOTS[s][1] in RED_BOOTS for s in chosen):
     COLOURS.update({"DOR_RedBootUpper": (0.55, 0.06, 0.07), "DOR_RedBootSole": (0.06, 0.06, 0.06)})
+if any(SHOTS[s][1] in LACE_BOOTS for s in chosen):
+    COLOURS.update({"DOR_BootUpper": (0.36, 0.22, 0.14), "DOR_BootSole": (0.30, 0.25, 0.20),
+                    "DOR_BootFacings": (0.24, 0.14, 0.09), "DOR_BootEyelets": (0.85, 0.72, 0.30),
+                    "DOR_BootLaces": (0.07, 0.07, 0.07)})
+if any(SHOTS[s][1] in RED_BOOTS + LACE_BOOTS for s in chosen):
     MASKED += (150,)                                  # the boots' `feet` mask
 
 # the visible body: a deforming copy without the masked faces
@@ -155,19 +207,46 @@ scene.collection.objects.link(cam)
 scene.camera = cam
 
 REST = {n: [bpy.data.objects[n].matrix_world @ v.co for v in bpy.data.objects[n].data.vertices]
-        for n in {s[1] for s in SHOTS.values()}}
-saved = {pb.name: (pb.rotation_mode, pb.rotation_quaternion.copy()) for pb in rig.pose.bones}
+        for n in {s[1] for s in SHOTS.values()} if n in bpy.data.objects}
+if BODY_TYPE != "HUM_F":
+    # Body Type 2 plan, stage D (2026-11-20): the clothes' rest targets are Body Type 1 points. Each is carried
+    # to the same place on the refitted piece: its nearest vertex on the piece in the Body Type 1 workbench
+    # (source=, the same mesh), that vertex here, plus the same offset.
+    clothes = sorted({SHOTS[s][1] for s in chosen} - set(RED_BOOTS + LACE_BOOTS))
+    before = set(bpy.data.objects)
+    with bpy.data.libraries.load(str(Path(opts.get("source", r"C:\src\Outfits\reference\game\workbench\dorothy.blend"))),
+                                 link=False) as (_, into):
+        into.objects = list(clothes)             # a copy: the loader fills the list it is given with objects
+    src = {n: [o.matrix_world @ v.co for v in o.data.vertices] for n, o in zip(clothes, into.objects)}
+    for o in set(bpy.data.objects) - before:
+        bpy.data.objects.remove(o, do_unlink=True)
+    KC = 1.25                    # the clothes' frame and near clip, wider: Body Type 2's torso and thighs are
+                                 # x1.2-1.35 Body Type 1's (body-type-2-plan.md §12) [mine]
+    for s in chosen:
+        pose, follow, target, d, scale, near, label = SHOTS[s]
+        if follow in src:
+            t = Vector(target)
+            i = min(range(len(src[follow])), key=lambda k: (src[follow][k] - t).length)
+            SHOTS[s] = (pose, follow, tuple(REST[follow][i] + (t - src[follow][i])), d, scale * KC, near * KC, label)
+saved = {pb.name: (pb.rotation_mode, pb.rotation_quaternion.copy(), pb.location.copy()) for pb in rig.pose.bones}
 pp = rig.data.pose_position
 done = []
 try:
     rig.data.pose_position = "POSE"
     for name in chosen:
         pose, follow, target, d, scale, near, label = SHOTS[name]
+        for n in RED_BOOTS + LACE_BOOTS:            # only the shot's own boots (both pairs carry the feet mask)
+            if n in bpy.data.objects and n in COLOURS:
+                bpy.data.objects[n].hide_render = not (n in RED_BOOTS) == (follow in RED_BOOTS) or                     follow not in RED_BOOTS + LACE_BOOTS
         for pb in rig.pose.bones:
             pb.rotation_mode = "QUATERNION"
             pb.rotation_quaternion = Quaternion((1, 0, 0, 0))
-        for bone, axis, deg in POSES[pose]:
-            ns["_rotate"](rig, bone, axis, deg)
+            pb.location = Vector()
+        if isinstance(POSES[pose], dict):              # sampled from a game animation
+            anim_poses.apply(rig, POSES[pose])
+        else:
+            for bone, axis, deg in POSES[pose]:
+                ns["_rotate"](rig, bone, axis, deg)
         bpy.context.view_layer.update()
         o = bpy.data.objects[follow]
         e = o.evaluated_get(bpy.context.evaluated_depsgraph_get())
@@ -185,10 +264,11 @@ try:
         scene.render.filepath = str(OUTDIR / f"{name}.png")
         bpy.ops.render.render(write_still=True)
         done.append({"name": name, "pose": pose, "label": label})
-        print("OUT", scene.render.filepath)
+        print("OUT", scene.render.filepath, f"target {tuple(round(c, 3) for c in tgt)}, {len(idx)} vertices near it, "
+              f"shift {tuple(round(c, 3) for c in shift)}")
 finally:
     for pb in rig.pose.bones:
-        pb.rotation_mode, pb.rotation_quaternion = saved[pb.name]
+        pb.rotation_mode, pb.rotation_quaternion, pb.location = saved[pb.name]
     rig.data.pose_position = pp
     bpy.context.view_layer.update()
 (OUTDIR / "shots.json").write_text(json.dumps(done, indent=1), encoding="utf-8")

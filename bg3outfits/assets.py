@@ -193,6 +193,15 @@ def add_cloth_collider(bank: ET.Element, resource_id: str, name: str, spheres: l
             attr(node(sphere, "Links"), "Link", link)
 
 
+def add_texture_parameter(material: ET.Element, kind: str, texture_id: str) -> None:
+    param = node(material, "Texture2DParameters")
+    attr(param, "ParameterName", PARAMETERS[kind])
+    attr(param, "ID", texture_id)
+    attr(param, "Enabled", "True", "bool")
+    attr(param, "ExportAsPreset", "True", "bool")
+    attr(param, "GroupName", "01 Texture Map")
+
+
 def asset_uuid(m: dict, key: str) -> str:
     return str(uuid.uuid5(uuid.UUID(m["uuid"]), key))
 
@@ -250,6 +259,10 @@ def build_assets(project: Path, m: dict, src: Path, scratch: Path, found: dict) 
         raise ValueError("art/cloth_collider.json has spheres for bodies without a mesh: "
                          + ", ".join(sorted(set(colliders) - set(found))))
     collider_bank = None
+    # Bodies that read the same texture file share one DDS and one texture resource, named after the first
+    # body to use it (RACES order), so a body refitted on one UV layout adds no texture weight to the pak and
+    # the first body's names and IDs stay as a one-body build makes them (Derethee Body Type 2, 2026-11-20).
+    shared_textures: dict[tuple[Path, str], str] = {}
     if authored["colors"]:
         region = ET.SubElement(material_doc, "region", id="MaterialPresetBank")
         preset_bank = ET.SubElement(region, "node", id="MaterialPresetBank")
@@ -318,6 +331,10 @@ def build_assets(project: Path, m: dict, src: Path, scratch: Path, found: dict) 
             texture = texture_source(project, body, kind)
             if texture is None:
                 continue
+            key = (texture.resolve(), kind)
+            if key in shared_textures:
+                add_texture_parameter(material, kind, shared_textures[key])
+                continue
             if kind == "BM" and SHADERS[authored["shader"]]:
                 check_cutout(texture, scratch / f"{body}_BM_alpha")
             output = scratch / f"{body}_{kind}"
@@ -344,11 +361,7 @@ def build_assets(project: Path, m: dict, src: Path, scratch: Path, found: dict) 
                                       ("Streaming", "True", "bool"), ("Type", 1, "int32"),
                                       ("Width", width, "int32"), ("Height", height, "int32"), ("Depth", 1, "int32")):
                 attr(entry, field, value, typ)
-            param = node(material, "Texture2DParameters")
-            attr(param, "ParameterName", PARAMETERS[kind])
-            attr(param, "ID", tex_id)
-            attr(param, "Enabled", "True", "bool")
-            attr(param, "ExportAsPreset", "True", "bool")
-            attr(param, "GroupName", "01 Texture Map")
+            shared_textures[key] = tex_id
+            add_texture_parameter(material, kind, tex_id)
     for name, doc in (("Visuals", visual_doc), ("Materials", material_doc), ("Textures", texture_doc)):
         write(src / content_dir(module) / f"{name}.lsx", doc)

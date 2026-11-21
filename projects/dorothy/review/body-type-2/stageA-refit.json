@@ -1,0 +1,332 @@
+{
+  "DOR_Stockings": {
+    "vertices": 5440,
+    "moved_mm_median": 26.158732871013637,
+    "moved_mm_max": 59.58790917441665,
+    "edge_stretch_median": 1.1190054161501588,
+    "edge_stretch_5_95": [
+      0.8647311498446945,
+      1.4386351327738205
+    ],
+    "clearance_change_mm_median": 0.01861737109720707,
+    "clearance_change_mm_95": 0.567068735836074,
+    "inside_before": 0,
+    "inside_after": 0,
+    "rigid": false
+  },
+  "DOR_Garters": {
+    "vertices": 490,
+    "moved_mm_median": 58.8510815746289,
+    "moved_mm_max": 61.57375525072489,
+    "edge_stretch_median": 1.1226565426291222,
+    "edge_stretch_5_95": [
+      0.9991490257332732,
+      1.2693230712691783
+    ],
+    "clearance_change_mm_median": 0.022303080186247826,
+    "clearance_change_mm_95": 0.11426489800214767,
+    "inside_before": 0,
+    "inside_after": 0,
+    "rigid": false
+  },
+  "DOR_GarterHardware": {
+    "vertices": 466,
+    "moved_mm_median": 57.324699660356046,
+    "moved_mm_max": 60.22108901993847,
+    "edge_stretch_median": 1.0000000000000004,
+    "edge_stretch_5_95": [
+      0.9999999999999661,
+      1.0000000000000293
+    ],
+    "clearance_change_mm_median": 0.056034186854958534,
+    "clearance_change_mm_95": 0.43646676931530237,
+    "inside_before": 0,
+    "inside_after": 0,
+    "rigid": true
+  },
+  "DOR_Shorts": {
+    "vertices": 4363,
+    "moved_mm_median": 65.72994921425287,
+    "moved_mm_max": 97.99252753058134,
+    "edge_stretch_median": 1.1989042078288137,
+    "edge_stretch_5_95": [
+      1.0000344377446,
+      1.4045566552021582
+    ],
+    "clearance_change_mm_median": 0.02508610486984253,
+    "clearance_change_mm_95": 1.4043603092431998,
+    "inside_before": 0,
+    "inside_after": 0,
+    "rigid": false
+  },
+  "DOR_ShortsLace": {
+    "vertices": 1824,
+    "moved_mm_median": 39.78159711634221,
+    "moved_mm_max": 62.138399628278506,
+    "edge_stretch_median": 1.1761224534205783,
+    "edge_stretch_5_95": [
+      0.9892045757605452,
+      1.3564708744507104
+    ],
+    "clearance_change_mm_median": 0.0180716160684824,
+    "clearance_change_mm_95": 0.4145940765738482,
+    "inside_before": 0,
+    "inside_after": 0,
+    "rigid": false
+  },
+  "DOR_Belt": {
+    "vertices": 896,
+    "moved_mm_median": 85.8198787358614,
+    "moved_mm_max": 97.3318653564123,
+    "edge_stretch_median": 1.1785547644419174,
+    "edge_stretch_5_95": [
+      0.997211208256676,
+      1.7090202967223898
+    ],
+    "clearance_change_mm_median": 0.11757994070649147,
+    "clearance_change_mm_95": 0.9435300249606369,
+    "inside_before": 0,
+    "inside_after": 0,
+    "rigid": false
+  },
+  "DOR_BeltLoops": {
+    "vertices": 360,
+    "moved_mm_median": 93.5131632430025,
+    "moved_mm_max": 98.09389479517468,
+    "edge_stretch_median": 1.0327667900860713,
+    "edge_stretch_5_95": [
+      0.9869086030746459,
+      1.3808140936608024
+    ],
+    "clearance_change_mm_median": 0.22539542987942696,
+    "clearance_change_mm_95": 0.8459892589598895,
+    "inside_before": 0,
+    "inside_after": 0,
+    "rigid": false
+  },
+  "DOR_Buckle": {
+    "vertices": 184,
+    "moved_mm_median": 82.13421668241138,
+    "moved_mm_max": 82.44494922619377,
+    "edge_stretch_median": 1.0000000000000013,
+    "edge_stretch_5_95": [
+      0.9999999999998745,
+      1.0000000000000984
+    ],
+    "clearance_change_mm_median": 0.14567049220204353,
+    "clearance_change_mm_95": 0.4367793910205364,
+    "inside_before": 0,
+    "inside_after": 0,
+    "rigid": true
+  },
+  "DOR_Buttons": {
+    "vertices": 846,
+    "moved_mm_median": 80.20287666394633,
+    "moved_mm_max": 83.68456786994662,
+    "edge_stretch_median": 1.0000000000000004,
+    "edge_stretch_5_95": [
+      0.9999999999999291,
+      1.0000000000000684
+    ],
+    "clearance_change_mm_median": 0.13094325549900532,
+    "clearance_change_mm_95": 0.291193719021976,
+    "inside_before": 0,
+    "inside_after": 0,
+    "rigid": true
+  },
+  "DOR_Corset": {
+    "vertices": 3928,
+    "moved_mm_median": 117.97621572689707,
+    "moved_mm_max": 172.06898993023708,
+    "edge_stretch_median": 1.2293283575630911,
+    "edge_stretch_5_95": [
+      0.8748877167606348,
+      1.7603930444861409
+    ],
+    "clearance_change_mm_median": 0.028072623535990715,
+    "clearance_change_mm_95": 1.1370010208338464,
+    "inside_before": 0,
+    "inside_after": 0,
+    "rigid": false
+  },
+  "DOR_CorsetLace": {
+    "vertices": 430,
+    "moved_mm_median": 96.83221511591063,
+    "moved_mm_max": 112.06187547508007,
+    "edge_stretch_median": 1.2162832128063423,
+    "edge_stretch_5_95": [
+      1.0508204150874731,
+      1.3921282256265914
+    ],
+    "clearance_change_mm_median": 0.06143213249742985,
+    "clearance_change_mm_95": 0.48612192040309304,
+    "inside_before": 0,
+    "inside_after": 0,
+    "rigid": false
+  },
+  "DOR_StockingBows": {
+    "vertices": 2410,
+    "moved_mm_median": 51.45141404614715,
+    "moved_mm_max": 55.71233790458433,
+    "edge_stretch_median": 1.0405590648563336,
+    "edge_stretch_5_95": [
+      0.9228860059699481,
+      1.3782006293822946
+    ],
+    "clearance_change_mm_median": 0.1362105831503868,
+    "clearance_change_mm_95": 1.4252000488340848,
+    "inside_before": 0,
+    "inside_after": 0,
+    "rigid": false
+  },
+  "DOR_Vest": {
+    "vertices": 5147,
+    "moved_mm_median": 145.60823095163036,
+    "moved_mm_max": 191.68570880794786,
+    "edge_stretch_median": 1.2560742380516388,
+    "edge_stretch_5_95": [
+      0.9312737759326443,
+      1.5542893967463465
+    ],
+    "clearance_change_mm_median": 0.21347962319850922,
+    "clearance_change_mm_95": 2.0847804844379425,
+    "inside_before": 0,
+    "inside_after": 0,
+    "rigid": false
+  },
+  "DOR_Studs": {
+    "vertices": 1586,
+    "moved_mm_median": 145.84882712968533,
+    "moved_mm_max": 149.47703188162632,
+    "edge_stretch_median": 1.0000000000000007,
+    "edge_stretch_5_95": [
+      0.9999999999999155,
+      1.0000000000000853
+    ],
+    "clearance_change_mm_median": 0.14540646225214005,
+    "clearance_change_mm_95": 0.6889307871460914,
+    "inside_before": 0,
+    "inside_after": 0,
+    "rigid": true
+  },
+  "DOR_VestBows": {
+    "vertices": 1610,
+    "moved_mm_median": 176.2956511440255,
+    "moved_mm_max": 184.78205468906623,
+    "edge_stretch_median": 1.1103410990065612,
+    "edge_stretch_5_95": [
+      0.9923665377784283,
+      1.578146821598758
+    ],
+    "clearance_change_mm_median": 0.43137744069099426,
+    "clearance_change_mm_95": 1.7489249818027017,
+    "inside_before": 0,
+    "inside_after": 0,
+    "rigid": false
+  },
+  "DOR_BootUpper": {
+    "vertices": 5195,
+    "moved_mm_median": 27.547248848501276,
+    "moved_mm_max": 48.38247704372784,
+    "edge_stretch_median": 1.1076180268883158,
+    "edge_stretch_5_95": [
+      0.9916051204561566,
+      1.2909847146741589
+    ],
+    "clearance_change_mm_median": 0.29186252504587173,
+    "clearance_change_mm_95": 1.1777481995522976,
+    "inside_before": 0,
+    "inside_after": 0,
+    "rigid": false
+  },
+  "DOR_BootSole": {
+    "vertices": 9156,
+    "moved_mm_median": 23.414731973180928,
+    "moved_mm_max": 47.608542133372055,
+    "edge_stretch_median": 1.1128371745837216,
+    "edge_stretch_5_95": [
+      0.9541778279563017,
+      1.5704973035761325
+    ],
+    "clearance_change_mm_median": 0.13501569628715515,
+    "clearance_change_mm_95": 2.9890057630836964,
+    "inside_before": 1026,
+    "inside_after": 1028,
+    "rigid": false
+  },
+  "DOR_BootFacings": {
+    "vertices": 2204,
+    "moved_mm_median": 28.75091416981445,
+    "moved_mm_max": 38.55485005591336,
+    "edge_stretch_median": 1.0244276807481447,
+    "edge_stretch_5_95": [
+      0.9836376673050176,
+      1.1644161179118009
+    ],
+    "clearance_change_mm_median": 0.26961881667375565,
+    "clearance_change_mm_95": 1.6563426703214634,
+    "inside_before": 0,
+    "inside_after": 0,
+    "rigid": false
+  },
+  "DOR_BootEyelets": {
+    "vertices": 1740,
+    "moved_mm_median": 29.994943020715855,
+    "moved_mm_max": 39.415959682011305,
+    "edge_stretch_median": 0.9999999999999999,
+    "edge_stretch_5_95": [
+      0.9999999999999893,
+      1.000000000000011
+    ],
+    "clearance_change_mm_median": 0.11285627260804176,
+    "clearance_change_mm_95": 0.4642573650926351,
+    "inside_before": 0,
+    "inside_after": 0,
+    "rigid": true
+  },
+  "DOR_BootLaces": {
+    "vertices": 3536,
+    "moved_mm_median": 31.09991402580864,
+    "moved_mm_max": 40.868851405864255,
+    "edge_stretch_median": 1.0086737187863093,
+    "edge_stretch_5_95": [
+      0.9908945607021945,
+      1.1498404873432684
+    ],
+    "clearance_change_mm_median": 0.06105145439505577,
+    "clearance_change_mm_95": 0.2775487955659628,
+    "inside_before": 0,
+    "inside_after": 0,
+    "rigid": false
+  },
+  "DOR_RedBootUpper": {
+    "vertices": 6175,
+    "moved_mm_median": 26.378776956172885,
+    "moved_mm_max": 47.42995746585396,
+    "edge_stretch_median": 1.0893289521617195,
+    "edge_stretch_5_95": [
+      0.9280843263899534,
+      1.2638148300275578
+    ],
+    "clearance_change_mm_median": 0.31314557418227196,
+    "clearance_change_mm_95": 1.2165920343250036,
+    "inside_before": 50,
+    "inside_after": 50,
+    "rigid": false
+  },
+  "DOR_RedBootSole": {
+    "vertices": 4468,
+    "moved_mm_median": 21.563581201956772,
+    "moved_mm_max": 48.18039447473897,
+    "edge_stretch_median": 1.1404009769339614,
+    "edge_stretch_5_95": [
+      0.9537361617438881,
+      1.4646505938371508
+    ],
+    "clearance_change_mm_median": 0.10929349809885025,
+    "clearance_change_mm_95": 4.262123862281441,
+    "inside_before": 1390,
+    "inside_after": 1384,
+    "rigid": false
+  }
+}

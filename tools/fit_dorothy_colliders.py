@@ -1,7 +1,7 @@
-"""Fit Dorothy's cloth colliders to the HUM_F body: tapered capsules down each arm and leg. Never saves.
+"""Fit Dorothy's cloth colliders to a body: tapered capsules down each arm and leg. Never saves the .blend.
 
   blender.cmd --background reference/game/workbench/dorothy.blend --python-exit-code 1
-      --python tools/fit_dorothy_colliders.py -- [pad=0] [limbs=arms,legs]
+      --python tools/fit_dorothy_colliders.py -- [body=HUM_F] [pad=0] [limbs=arms,legs] [bulge_mm=]
       [out=projects/dorothy-outfit/art/cloth_collider.json]
 
 Why (2026-11-19): on 1.0.0.9 the user saw the shoulder tails "clip inside the arms when the character moves
@@ -26,6 +26,16 @@ the leg spheres, kept the L: the body's set adds to the visual's.)
   (`pad=3 limbs=arms`): the HUM_F body's leg capsules act on a mod's cloth whatever the visual's own set says,
   so thigh-hugging tails can't be cloth (docs/validation.md). tools/bake_dorothy_thigh_tails.py drops the
   thigh tails against the legs (`pad=3 limbs=legs`) to shape them.
+- body [default HUM_F]: the body in the open scene (`<body>_NKD_Body_A_Mesh`), whose glTF under
+  reference/game/bodies/ gives the game's bone frames. Body Type 2 (2026-11-20) runs on dorothy-fs.blend with
+  body=HUM_FS; its skeleton has no Shoulder_Twist bones, which the upper arm's skin owners then just lack.
+- bulge_mm [default off]: grow a sphere until no skin in the end tenth of a capsule it ends stands further
+  out of the capsule than this. Body Type 2's deltoid stood 11.6 mm out of its fitted shoulder sphere (Body
+  Type 1's 5.5), and in the cloth preview the raised arm took the shoulder tails 4.7 mm in (stage E,
+  2026-11-20). Dorothy's sets use bulge_mm=6 [mine: Body Type 1's 5.5 mm shipped and keeps the tails out in
+  game, 1.0.0.10]; Body Type 1's arm set meets it as fitted.
+- out: written as the builder reads it, {"bodies": {body: {"spheres": [...]}}}. An existing file keeps its
+  other bodies, so one file serves every body; its pad and limbs must then match.
 Writes the spheres in the game's bone frames (tools/cloth_colliders.py), for the builder.
 """
 import json
@@ -43,11 +53,13 @@ opts = dict(a.split("=", 1) for a in sys.argv[sys.argv.index("--") + 1:] if "=" 
 PAD = float(opts.get("pad", 0)) / 1000
 OUT = ROOT / opts.get("out", "projects/dorothy-outfit/art/cloth_collider.json")
 LIMBS = opts.get("limbs", "arms,legs").split(",")
+BULGE = float(opts["bulge_mm"]) / 1000 if "bulge_mm" in opts else None
 assert set(LIMBS) <= {"arms", "legs"} and LIMBS, LIMBS
-BODY_GLTF = ROOT / "reference/game/bodies/HUM_F/HUM_F_NKD_Body_A.gltf"
+BODY_TYPE = opts.get("body", "HUM_F")
+BODY_GLTF = ROOT / f"reference/game/bodies/{BODY_TYPE}/{BODY_TYPE}_NKD_Body_A.gltf"
 
 rig = bpy.data.objects["Armature"]
-body = bpy.data.objects["HUM_F_NKD_Body_A_Mesh"]
+body = bpy.data.objects[f"{BODY_TYPE}_NKD_Body_A_Mesh"]
 B = rig.data.bones
 bones = cc.gltf_bones(BODY_GLTF)
 for n in ("Shoulder_L", "Hip_L", "Wrist_R"):
@@ -88,6 +100,13 @@ def segment(a, b, owners, t_range):
         cs.append((cx, cy))
         rs.append(np.sqrt(k + cx * cx + cy * cy))
     ts, cs, rs = np.array(ts), np.array(cs), np.array(rs)
+    # A slice that holds only part of the limb's ring fits a wider circle (Body Type 2's forearm, 2026-11-20: one
+    # slice of 67 mm among 49-53, which fattened the elbow sphere by 8 mm). Slices further off the radius line
+    # than 4 mm and 3x the median residual [mine] are dropped and the lines fitted again; Body Type 1 has none.
+    res = np.abs(rs - np.polyval(np.polyfit(ts, rs, 1), ts))
+    keep = res <= max(0.004, 3 * np.median(res))
+    dropped = [round(float(r) * 1000, 1) for r in rs[~keep]]
+    ts, cs, rs = ts[keep], cs[keep], rs[keep]
     fit_c = [np.polyfit(ts, cs[:, i], 1) for i in range(2)]
     fit_r = np.polyfit(ts, rs, 1)
 
@@ -97,16 +116,44 @@ def segment(a, b, owners, t_range):
 
     residual = float(np.sqrt(np.mean((rs - np.polyval(fit_r, ts)) ** 2)))
     return at, dict(slices=len(ts), radius_mm=[round(float(r) * 1000, 1) for r in rs],
-                    radius_line_residual_mm=round(residual * 1000, 1))
+                    radius_line_residual_mm=round(residual * 1000, 1), **({"dropped_mm": dropped} if dropped else {}))
+
+
+def bulge(centre, radius, segs):
+    """Grow spheres until no owned skin in a capsule's end tenth stands more than BULGE out of it: {name: mm}."""
+    grown = {}
+    for _ in range(10):
+        worst = {}
+        for a, b, owners in segs:
+            if a not in centre or b not in centre:
+                continue
+            c1, c2 = centre[a], centre[b]
+            ax = c2 - c1
+            L = np.linalg.norm(ax)
+            rel = V[np.isin(dom, owners)] - c1
+            t = rel @ ax / (L * L)
+            d = np.linalg.norm(rel - np.outer(t, ax), axis=1) - (radius[a] + (radius[b] - radius[a]) * t)
+            for name, m in ((a, (t >= 0) & (t < 0.1)), (b, (t > 0.9) & (t <= 1))):
+                if m.any():
+                    worst[name] = max(worst.get(name, -1.0), float(d[m].max()))
+        grow = {n: w - BULGE for n, w in worst.items() if w > BULGE + 1e-4}
+        if not grow:
+            break
+        for n, g in grow.items():
+            radius[n] += g
+            grown[n] = grown.get(n, 0.0) + g
+    return {n: round(g * 1000, 1) for n, g in grown.items()}
 
 
 spheres, report = [], {}
 for s in ("L", "R"):
-    up = segment(f"Shoulder_{s}", f"Elbow_{s}",
-                 [f"Shoulder_{s}", f"Shoulder_{s}_Twist_01", f"Shoulder_{s}_Twist_02", f"Shoulder_Twist_{s}"], (0.08, 0.95))
-    fore = segment(f"Elbow_{s}", f"Wrist_{s}", [f"Elbow_{s}", f"Elbow_Twist_{s}"], (0.05, 0.92))
-    thigh = segment(f"Hip_{s}", f"Knee_{s}", [f"Hip_{s}", f"Hip_{s}_Twist_01", f"Hip_{s}_Twist_02"], (0.35, 0.95))
-    shin = segment(f"Knee_{s}", f"Ankle_{s}", [f"Knee_{s}"], (0.05, 0.9))
+    OWN = {"up": [f"Shoulder_{s}", f"Shoulder_{s}_Twist_01", f"Shoulder_{s}_Twist_02", f"Shoulder_Twist_{s}"],
+           "fore": [f"Elbow_{s}", f"Elbow_Twist_{s}"], "thigh": [f"Hip_{s}", f"Hip_{s}_Twist_01", f"Hip_{s}_Twist_02"],
+           "shin": [f"Knee_{s}"]}
+    up = segment(f"Shoulder_{s}", f"Elbow_{s}", OWN["up"], (0.08, 0.95))
+    fore = segment(f"Elbow_{s}", f"Wrist_{s}", OWN["fore"], (0.05, 0.92))
+    thigh = segment(f"Hip_{s}", f"Knee_{s}", OWN["thigh"], (0.35, 0.95))
+    shin = segment(f"Knee_{s}", f"Ankle_{s}", OWN["shin"], (0.05, 0.9))
     report.update({f"upper_arm_{s}": up[1], f"forearm_{s}": fore[1], f"thigh_{s}": thigh[1], f"shin_{s}": shin[1]})
     mid = 0.4                                   # the thigh's upper sphere: 40% down from the hip joint [mine]
     points = {}
@@ -124,21 +171,36 @@ for s in ("L", "R"):
         })
     links = {f"Elbow_{s}": [f"Shoulder_{s}"], f"Wrist_{s}": [f"Elbow_{s}"],
              f"Knee_{s}": [f"Hip_{s}_Twist_01"], f"Ankle_{s}": [f"Knee_{s}"]}
+    radius = {name: float(r) + PAD for name, (c, r) in points.items()}
+    if BULGE is not None:
+        report[f"bulge_grown_mm_{s}"] = bulge(
+            {name: np.array(c, dtype=float) for name, (c, r) in points.items()}, radius,
+            [(f"Shoulder_{s}", f"Elbow_{s}", OWN["up"]), (f"Elbow_{s}", f"Wrist_{s}", OWN["fore"]),
+             (f"Hip_{s}_Twist_01", f"Knee_{s}", OWN["thigh"]), (f"Knee_{s}", f"Ankle_{s}", OWN["shin"])])
     for name, (c, r) in points.items():
         game = cc.to_game([float(x) for x in c])
         spheres.append({"name": name, "bone": name,
                         "position": [round(x, 6) for x in cc.local_position(name, game, bones)],
-                        "radius": round(float(r) + PAD, 4), "links": links.get(name, [])})
+                        "radius": round(radius[name], 4), "links": links.get(name, [])})
 
 doc = {
-    "comment": f"Dorothy's cloth colliders ({', '.join(LIMBS)}), fitted to HUM_F_NKD_Body_A by "
+    "comment": f"Dorothy's cloth colliders ({', '.join(LIMBS)}), fitted to each body's NKD_Body_A by "
                "tools/fit_dorothy_colliders.py; positions in the game's bone frames (tools/cloth_colliders.py). "
                "The arm capsules keep the shoulder tails out of the arms in game (1.0.0.10); the HUM_F body's own "
                "leg capsules act on a mod's cloth too (1.0.0.11, docs/validation.md).",
     "pad_mm": PAD * 1000,
+    **({"bulge_mm": BULGE * 1000} if BULGE is not None else {}),
     "limbs": LIMBS,
-    "bodies": {"HUM_F": {"spheres": spheres}},
+    "bodies": {},
 }
+if OUT.exists():                        # keep the other bodies' sets: one file serves every body
+    old = json.loads(OUT.read_text(encoding="utf-8"))
+    others = {k: v for k, v in old.get("bodies", {}).items() if k != BODY_TYPE}
+    if others:
+        assert (old.get("pad_mm"), old.get("limbs"), old.get("bulge_mm")) == (doc["pad_mm"], LIMBS, doc.get("bulge_mm")),             f"{OUT} holds {sorted(others)} with pad {old.get('pad_mm')} mm, limbs {old.get('limbs')}, bulge {old.get('bulge_mm')}"
+    doc["comment"] = old.get("comment", doc["comment"])
+    doc["bodies"] = old.get("bodies", {})
+doc["bodies"][BODY_TYPE] = {"spheres": spheres}
 OUT.parent.mkdir(parents=True, exist_ok=True)
 OUT.write_bytes((json.dumps(doc, indent=1) + "\n").encode("utf-8"))
 for sp in spheres:

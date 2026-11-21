@@ -1,6 +1,7 @@
 {
- "comment": "Dorothy's cloth colliders (arms), fitted to HUM_F_NKD_Body_A by tools/fit_dorothy_colliders.py; positions in the game's bone frames (tools/cloth_colliders.py). The arm capsules keep the shoulder tails out of the arms in game (1.0.0.10); the HUM_F body's own leg capsules act on a mod's cloth too (1.0.0.11, docs/validation.md).",
+ "comment": "Dorothy's cloth colliders (arms), fitted to each body's NKD_Body_A by tools/fit_dorothy_colliders.py; positions in the game's bone frames (tools/cloth_colliders.py). The arm capsules keep the shoulder tails out of the arms in game (1.0.0.10); the HUM_F body's own leg capsules act on a mod's cloth too (1.0.0.11, docs/validation.md). bulge_mm grows a sphere over a muscle that stands out of its fitted circle: HUM_FS's shoulders by 3.6 mm, HUM_F's not at all (Body Type 2 plan, stage E).",
  "pad_mm": 3.0,
+ "bulge_mm": 8.0,
  "limbs": [
   "arms"
  ],
@@ -77,6 +78,84 @@
       -0.007185
      ],
      "radius": 0.0237,
+     "links": [
+      "Elbow_R"
+     ]
+    }
+   ]
+  },
+  "HUM_FS": {
+   "spheres": [
+    {
+     "name": "Shoulder_L",
+     "bone": "Shoulder_L",
+     "position": [
+      -0.0,
+      0.007356,
+      -0.020168
+     ],
+     "radius": 0.0747,
+     "links": []
+    },
+    {
+     "name": "Elbow_L",
+     "bone": "Elbow_L",
+     "position": [
+      0.000716,
+      0.009348,
+      -0.013873
+     ],
+     "radius": 0.0591,
+     "links": [
+      "Shoulder_L"
+     ]
+    },
+    {
+     "name": "Wrist_L",
+     "bone": "Wrist_L",
+     "position": [
+      0.0,
+      0.006068,
+      0.008882
+     ],
+     "radius": 0.0331,
+     "links": [
+      "Elbow_L"
+     ]
+    },
+    {
+     "name": "Shoulder_R",
+     "bone": "Shoulder_R",
+     "position": [
+      -0.0,
+      -0.007356,
+      0.020173
+     ],
+     "radius": 0.0747,
+     "links": []
+    },
+    {
+     "name": "Elbow_R",
+     "bone": "Elbow_R",
+     "position": [
+      -0.000717,
+      -0.009348,
+      0.013875
+     ],
+     "radius": 0.0591,
+     "links": [
+      "Shoulder_R"
+     ]
+    },
+    {
+     "name": "Wrist_R",
+     "bone": "Wrist_R",
+     "position": [
+      -0.0,
+      -0.006068,
+      -0.008882
+     ],
+     "radius": 0.0331,
      "links": [
       "Elbow_R"
      ]

@@ -41,8 +41,20 @@ Objects (DOR_Garment): DOR_Corset (Cloth_Secondary; embroidery Accent_Color at s
 (Cloth_Secondary). DOR_Region: corset cups 1, centre panel 2, side-front panel 3, side and back 4, busk 5,
 piping 6, facings 7, cup cords 8; lace hidden top 1, lace 2.
 
+Other bodies (Body Type 2, 2026-11-20): the design is keyed to HUM_F, so on another body it is laid out again by
+the same rules rather than carried by the vertex map, which moves the breast's inner half out from under the cups
+(body-type-2-plan.md §13). Widths are already fractions of the target's own section (x_max); every HUM_F height
+goes through H, read off the vertex map (tools/body_map.py) down the front midline; the point landmarks (the
+nipple, the side under the arm, the back) go through the map itself. Absolute sizes stay: the busk, offsets,
+piping, cords and lace lengths are the garment's own. --keep-mesh writes the positions into the corset and lace
+already in the file (the refit's, with their UVs, tags and weights) and refuses unless the faces are the same;
+it takes the cord's station count and the lace's column count from them.
+
   blender.cmd --background reference/game/workbench/dorothy.blend --python-exit-code 1
       --python tools/create_dorothy_corset.py -- [--save] [--landmarks=<json>]
+  blender.cmd --background reference/game/workbench/dorothy-fs.blend --python-exit-code 1
+      --python tools/create_dorothy_corset.py -- --body=HUM_FS --map=reference/game/bodies/map_HUM_F_HUM_FS.npz
+      --keep-mesh [--save]
 """
 import json
 import math
@@ -62,13 +74,59 @@ import meshlib as ml  # noqa: E402
 ARGS = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
 SAVE = "--save" in ARGS
 LANDMARKS = next((a.split("=", 1)[1] for a in ARGS if a.startswith("--landmarks=")), None)
+BODY = next((a.split("=", 1)[1] for a in ARGS if a.startswith("--body=")), "HUM_F")
+MAP = next((a.split("=", 1)[1] for a in ARGS if a.startswith("--map=")), None)
+KEEP_MESH = "--keep-mesh" in ARGS
 MM = 0.001
 T0 = time.time()
 
+# --- the body: HUM_F heights -> this body's ---------------------------------------------------------
+if BODY == "HUM_F":
+    def H(z):
+        return z
+
+    def land(p):
+        return Vector(p)
+else:
+    if not MAP:
+        raise SystemExit(f"--body={BODY} needs --map=<HUM_F -> {BODY} vertex map>")
+    _m = np.load(ROOT / MAP)
+    _tb = lambda p: np.stack([p[:, 0], -p[:, 2], p[:, 1]], 1)        # glTF (Y up) -> Blender
+    _MA, _MB, _MT = _tb(_m["pos_a"]), _tb(_m["pos_b"]), _m["tris"]
+    _ta = BVHTree.FromPolygons([Vector(p) for p in _MA], [tuple(map(int, t)) for t in _MT], all_triangles=True)
+
+    def land(p):
+        """A HUM_F skin point on this body: the same spot of the shared base mesh."""
+        loc, _, f, _ = _ta.find_nearest(Vector(p))
+        a, b, c = (_MA[i] for i in _MT[f])
+        v0, v1, v2 = b - a, c - a, np.array(loc) - a
+        d00, d01, d11, d20, d21 = v0 @ v0, v0 @ v1, v1 @ v1, v2 @ v0, v2 @ v1
+        den = d00 * d11 - d01 * d01
+        v, w = (d11 * d20 - d01 * d21) / den, (d00 * d21 - d01 * d20) / den
+        return Vector((1 - v - w) * _MB[_MT[f][0]] + v * _MB[_MT[f][1]] + w * _MB[_MT[f][2]])
+
+    def _hum_f_skin(o, d):
+        return _ta.ray_cast(Vector(o), Vector(d))[0]
+
+    # Heights down the front midline: the sternum and belly, where the map is smooth (HUM_F 1.24 -> HUM_FS 1.323,
+    # 1.32 -> 1.424, 1.40 -> 1.532; 2026-11-20). The breast is not: its inner half moves out by up to 40 mm.
+    H = ml.pchip([(z, land(_hum_f_skin((0.0, 0.5, z), (0, -1, 0))).z) for z in np.arange(1.16, 1.501, 0.02)])
+
+    def _hum_f_side(z):
+        """HUM_F's torso side at height z: the outermost point of its section inside the arms."""
+        e = np.unique(np.sort(np.concatenate([_MT[:, [0, 1]], _MT[:, [1, 2]], _MT[:, [0, 2]]]), axis=1), axis=0)
+        a, b = _MA[e[:, 0]], _MA[e[:, 1]]
+        m = (a[:, 2] - z) * (b[:, 2] - z) < 0
+        p = a[m] + (b[m] - a[m]) * ((z - a[m, 2]) / (b[m, 2] - a[m, 2]))[:, None]
+        p = p[(p[:, 0] > 0) & (p[:, 0] < 0.16)]
+        return p[np.argmax(p[:, 0])]
+
 # --- shell ----------------------------------------------------------------------------------------
-XLIM = 0.16              # torso sections stop short of the arms (inner arm x >= 0.174 below z 1.40) [v1]
-Z_REF = 1.37             # columns are spaced along the bust's section [v1]
-NH = 48                  # columns per half, front centre .. back centre
+# Torso sections stop short of the arms: HUM_F's inner arm x >= 0.174 below z 1.40 [v1]; HUM_FS's torso reaches
+# 0.189 and its arm starts at 0.228 at z 1.53, the corset's side top (gap 0.184-0.257 at 1.51) [2026-11-20].
+XLIM = {"HUM_F": 0.16, "HUM_FS": 0.205}[BODY]
+Z_REF = H(1.37)          # columns are spaced along the bust's section [v1]
+NH = 48                 # columns per half, front centre .. back centre
 FRONT_WEIGHT = 0.5       # columns 1.5x as dense at the front as on average, 0.5x at the back [mine]
 BUSK_HALF = 10 * MM      # the photo's gore edges are 22 px apart at y 600: 0.08 of the half-width [photo]
 ROWS_UPPER = 12          # neckline .. underbust seam row (intervals): about 6 mm on the cups
@@ -91,14 +149,19 @@ PX_CUP = 0.71 * MM       # ... and above the underbust: the solve's body-width s
 Y_UB = 657               # the photo's underbust seam at the panel seams, where the two scales meet [photo]
 
 
-def photo_z(y):
-    """Height of a photo row, by the two anchors (underbust y 655 -> 1.315, hem point y 790 -> 1.240)."""
+def photo_zf(y):
+    """HUM_F height of a photo row, by the two anchors (underbust y 655 -> 1.315, hem point y 790 -> 1.240)."""
     return 1.240 + (790 - y) * PX
+
+
+def photo_z(y):
+    """Height of a photo row on this body."""
+    return H(photo_zf(y))
 
 
 def photo_z_cup(y):
     """Height of a photo row on the cups (above the underbust seam), continuous with photo_z there."""
-    return photo_z(Y_UB) + (Y_UB - y) * PX_CUP
+    return H(photo_zf(Y_UB) + (Y_UB - y) * PX_CUP)
 
 
 # --- lace -----------------------------------------------------------------------------------------
@@ -122,7 +185,7 @@ LACE_MIN_HIDDEN = 1.8 * MM   # its hidden top, 1.7 mm under the hem facing
 
 REGION = dict(cup=1, centre=2, side_front=3, side_back=4, busk=5, piping=6, facing=7, cord=8)
 
-body = bpy.data.objects["HUM_F_NKD_Body_A_Mesh"]
+body = bpy.data.objects[f"{BODY}_NKD_Body_A_Mesh"]
 if bpy.context.object and bpy.context.object.mode != "OBJECT":
     bpy.ops.object.mode_set(mode="OBJECT")
 BV, BF = ml.world_mesh(body, triangles=True)
@@ -152,6 +215,16 @@ def archive_v1(name):
 
 
 archived = [n for n in ("DOR_Corset", "DOR_CorsetLace") if archive_v1(n)]
+
+# --keep-mesh: the corset and lace in the file fix the cords' stations and the lace's columns (on another body
+# the lengths they come from differ, and the mesh must not).
+CORD_STATIONS = LACE_M = None
+if KEEP_MESH:
+    _c = bpy.data.objects["DOR_Corset"].data
+    _tags = [d.value for d in _c.attributes["DOR_Region"].data]
+    _cv = {v for p, t in zip(_c.polygons, _tags) if t == REGION["cord"] for v in p.vertices}
+    CORD_STATIONS = (len(_cv) // 2 - 2) // CORD_SIDES       # ml.tube: stations x sides + 2 tips, per cup
+    LACE_M = len(bpy.data.objects["DOR_CorsetLace"].data.vertices) // 2 // (2 + len(LACE_ROWS))
 
 _hulls = {}
 
@@ -219,20 +292,24 @@ S_GORE_TOP = BUSK_HALF + 4 * MM                         # the cup meets the neck
 # a 6x crop: (352, 603) (342, 620) (330, 637) on the image left, (393, 600) (403, 620) (417, 640) on the
 # right. Extended, both lines meet the underbust level (y 655) at +-53.5 px: 0.38 of the half-width. The seam
 # turns onto the underbust in a rounded corner (+-45 px at y 640 to +-65 px at y 652) [photo, 2026-11-18].
-S_K = s_at_x(0.38 * x_max(1.315), 1.315)               # the corner, where the two straight seams would meet
+S_K = s_at_x(0.38 * x_max(H(1.315)), H(1.315))         # the corner, where the two straight seams would meet
 K_ROUND = 0.3                                          # the rounded turn: the last 30 % of the diagonal ...
 S_I = S_K + K_ROUND * (S_K - S_GORE_TOP)               # ... and as far again along the underbust
-S_APEX = s_at_x(0.089, 1.390)       # HUM_F's nipple (0.089, 0.157, 1.390): a 2.7 mm bump on the flat front
-                                    # of the breast (its most forward point, 0.065 at 1.369, isn't it)
-S_PANEL_UB = s_at_x(0.52 * x_max(1.317), 1.317)       # panel seam at the underbust: 73/140 [photo]
-S_PANEL_HEM = s_at_x(0.59 * x_max(1.271), 1.271)      # ... and at the hem: 75/127 [photo]
-S_DIAG_HEM = s_at_x(0.80 * x_max(1.283), 1.283)       # the diagonal seam meets the hem: 101/127 [photo]
+NIPPLE = land((0.089, 0.157, 1.390))   # HUM_F's nipple: a 2.7 mm bump on the flat front of the breast (its most
+S_APEX = s_at_x(NIPPLE.x, NIPPLE.z)    # forward point, 0.065 at 1.369, isn't it); HUM_FS (0.123, 0.176, 1.526)
+S_PANEL_UB = s_at_x(0.52 * x_max(H(1.317)), H(1.317))  # panel seam at the underbust: 73/140 [photo]
+S_PANEL_HEM = s_at_x(0.59 * x_max(H(1.271)), H(1.271))  # ... and at the hem: 75/127 [photo]
+S_DIAG_HEM = s_at_x(0.80 * x_max(H(1.283)), H(1.283))  # the diagonal seam meets the hem: 101/127 [photo]
 S_CUP_OUT = S_SIDE                                    # the cups end at the side seam (photo: the silhouette)
 
 # Neckline: the notch at the busk (photo y 580-585), the cup's inner edge rising steeply, then nearly level
 # from 0.55 of the half-width out to 0.8 (y 520-532), then (unseen) under the arm and across the back.
 Z_NECK_SIDE = 1.385      # under the arm: 2 cm below the armpit (z 1.405, docs body landmarks) [mine]
 Z_NECK_BACK = 1.340      # across the back, under the vest (v1 1.335) [mine]
+Z_BACK_HEM = 1.280       # level round the back, under the vest (v1 1.270)
+if BODY != "HUM_F":      # the same spots of the base mesh: the torso's side and the back midline
+    Z_NECK_SIDE = land(_hum_f_side(Z_NECK_SIDE)).z
+    Z_NECK_BACK, Z_BACK_HEM = (land(_hum_f_skin((0.0, -0.5, z), (0, 1, 0))).z for z in (Z_NECK_BACK, Z_BACK_HEM))
 
 
 def neck_key(frac, y):
@@ -249,7 +326,7 @@ z_top = ml.pchip(NECK_KEYS + [(2 * S_BACK - S_SIDE, Z_NECK_SIDE)])
 
 # Hem: a straight V from the point (y 790) to the panel seams (y 735), then rising gently to the sides (y 712)
 # and level round the back (under the vest; v1's back was 1.270).
-Z_POINT, Z_PANEL_HEM, Z_SIDE_HEM, Z_BACK_HEM = 1.240, photo_z(735), photo_z(712), 1.280
+Z_POINT, Z_PANEL_HEM, Z_SIDE_HEM = photo_z(790), photo_z(735), photo_z(712)
 
 
 def z_bot(s):
@@ -269,14 +346,15 @@ def radial(psi, z):
 def crease(psi):
     """(fold height, weight) under the breast along this column: the first height where the skin leaves the
     ribcage's slope by 2 mm. Weight 0 where there is no breast (side, cleavage, back) [v1]."""
-    r27, r29 = radial(psi, 1.27), radial(psi, 1.29)
-    slope = (r29 - r27) / 0.02
-    bulge = max(radial(psi, z) for z in np.arange(1.33, 1.401, 0.005)) - r29
+    z27, z29 = H(1.27), H(1.29)
+    r27, r29 = radial(psi, z27), radial(psi, z29)
+    slope = (r29 - r27) / (z29 - z27)
+    bulge = max(radial(psi, z) for z in np.arange(H(1.33), H(1.401), 0.005)) - r29
     w = min(1.0, max(0.0, (bulge - 0.012) / 0.012))
     if w == 0.0:
         return None, 0.0
-    for z in np.arange(1.29, 1.36, 0.0025):
-        if radial(psi, z) - (r29 + slope * (z - 1.29)) > 0.002:
+    for z in np.arange(z29, H(1.36), 0.0025):
+        if radial(psi, z) - (r29 + slope * (z - z29)) > 0.002:
             return z - 0.00125, w
     return None, 0.0
 
@@ -378,7 +456,7 @@ for c in range(C2):
 
 def busk_off(z):
     """4 mm off the sternum at the hem, 10 mm at the notch (the cleavage bridged) [v1]."""
-    return 4 * MM + 6 * MM * ml.smoothstep(1.320, z_top(0.0), z)
+    return 4 * MM + 6 * MM * ml.smoothstep(H(1.320), z_top(0.0), z)
 
 
 def busk_point(c, z):
@@ -455,11 +533,11 @@ for c in range(C2):
     tmax[grid[R - 1][c]] = HEM_MAX
 P = np.array([tuple(v) for v in verts])
 AX = np.array([tuple(torso_axis(v.z)) for v in verts])
-H = P - AX
-H[:, 2] = 0.0
-H[xlock, 0] = 0.0
-RAD = np.linalg.norm(H, axis=1)
-U = H / np.maximum(RAD, 1e-9)[:, None]
+HOR = P - AX
+HOR[:, 2] = 0.0
+HOR[xlock, 0] = 0.0
+RAD = np.linalg.norm(HOR, axis=1)
+U = HOR / np.maximum(RAD, 1e-9)[:, None]
 RADMAX = np.full(nv, np.inf)
 for c in range(C2):
     zf, w = fold[c if c <= NH else C2 - c]
@@ -517,7 +595,8 @@ def under_corset(p):
     return z_bot(s) + 2 * MM < z < z_top(s) - 2 * MM
 
 
-covered = [p for p in BVN[(BVN[:, 2] > 1.22) & (BVN[:, 2] < 1.41) & (np.abs(BVN[:, 0]) < XLIM)] if under_corset(p)]
+covered = [p for p in BVN[(BVN[:, 2] > H(1.22)) & (BVN[:, 2] < H(1.41)) & (np.abs(BVN[:, 0]) < XLIM)]
+           if under_corset(p)]
 face_side = [int(np.sign(round(sum(verts[i].x for i in f) / len(f), 4))) for f in shell]
 poke_rounds = []
 for _ in range(8):
@@ -633,6 +712,27 @@ for k, ring in enumerate(hem_rings):
         left.append((prev[c], prev[c + 1], ring[c + 1], ring[c]))
         left_tags.append(REGION["piping"] if k < len(BEAD_ANGLES) else REGION["facing"])
     prev = ring
+# A facing that cuts the shell: where the edge dips into a hollow by more than TURN_THICK within TURN_DEPTH
+# (Body Type 2's back neckline into the spine, 2026-11-20; none on HUM_F), its inner ring goes further in,
+# toward the body, both halves alike.
+facing_ring = set(top_rings[-1]) | set(hem_rings[-1])
+facing_pushed = 0
+for _ in range(20):
+    both, tags2 = left + mirrored(left), left_tags * 2
+    sh = [f for f, t in zip(both, tags2) if t in (1, 2, 3, 4, 5)]
+    fc = [f for f, t in zip(both, tags2) if t == REGION["facing"]]
+    (t_sh, own_sh), (t_fc, own_fc) = ml.tree_any(verts, sh), ml.tree_any(verts, fc)
+    hit = {own_fc[j] for i, j in t_sh.overlap(t_fc) if not set(sh[own_sh[i]]) & set(fc[own_fc[j]])}
+    if not hit:
+        break
+    push = {v for k in hit for v in fc[k] if v in facing_ring}
+    push |= {MIR[v] for v in push}
+    for v in push:
+        p = verts[v]
+        d = torso_axis(p.z) - p
+        d.z = 0.0
+        verts[v] = p + d.normalized() * (0.5 * MM)
+    facing_pushed = max(facing_pushed, _ + 1)
 n_left_corset = len(left)
 corset = ml.Part()
 corset.add(verts, left + mirrored(left), left_tags * 2)
@@ -663,7 +763,7 @@ def lay_cord(path, normals, others):
     """A cord along a surface path: stations every CORD_STEP, CORD_R + CORD_GAP off the surface, lifted where
     it still cuts the surface or `others` (ml.tube; cords as in modelling.md)."""
     at, length = ml.polyline(path)
-    n_st = max(2, round(length / CORD_STEP))
+    n_st = CORD_STATIONS - 1 if CORD_STATIONS else max(2, round(length / CORD_STEP))
     cs = [length * i / n_st for i in range(n_st + 1)]
     cum = np.concatenate([[0.0], np.cumsum([(b - a).length for a, b in zip(path, path[1:])])])
     base = []
@@ -690,7 +790,39 @@ def lay_cord(path, normals, others):
     return V, F, (max(lifts) - CORD_R) / MM
 
 
-cpath, cnorm = u_path()
+def source_u_path():
+    """On another body (--keep-mesh): the cords where Body Type 1 has them on the shell, so they stay on the
+    texture's painted seam: each station's foot as a point of the same shell triangle (barycentric) in the
+    source workbench's corset, which has this mesh. The cup's shape still comes from this body's chart."""
+    with bpy.data.libraries.load(str(ROOT / SOURCE), link=False) as (_, into):
+        into.objects = ["DOR_Corset"]
+    so = into.objects[0]
+    SV = [so.matrix_world @ v.co for v in so.data.vertices]
+    n_ring = CORD_STATIONS * CORD_SIDES + 2
+    base = len(verts)                                    # the cords follow the shell and piping in the mesh
+    centres = [sum(SV[base + k * CORD_SIDES:base + (k + 1) * CORD_SIDES], Vector()) / CORD_SIDES
+               for k in range(CORD_STATIONS)]
+    assert len(SV) == base + 2 * n_ring, f"the source corset has {len(SV)} vertices, not {base + 2 * n_ring}"
+    tris = [(f[0], f[k], f[k + 1]) for f in shell for k in range(1, len(f) - 1)]
+    src_tree = BVHTree.FromPolygons(SV, tris, all_triangles=True)
+    path, normals = [], []
+    for c in centres:
+        loc, _, t, _ = src_tree.find_nearest(c)
+        a, b, cc = (SV[i] for i in tris[t])
+        v0, v1, v2 = b - a, cc - a, loc - a
+        d00, d01, d11, d20, d21 = v0.dot(v0), v0.dot(v1), v1.dot(v1), v2.dot(v0), v2.dot(v1)
+        den = d00 * d11 - d01 * d01
+        wv, ww = (d11 * d20 - d01 * d21) / den, (d00 * d21 - d01 * d20) / den
+        w = (1 - wv - ww, wv, ww)
+        i, j, k = tris[t]
+        path.append(verts[i] * w[0] + verts[j] * w[1] + verts[k] * w[2])
+        normals.append((vnorm[i] * w[0] + vnorm[j] * w[1] + vnorm[k] * w[2]).normalized())
+    bpy.data.objects.remove(so, do_unlink=True)
+    return path, normals
+
+
+SOURCE = next((a.split("=", 1)[1] for a in ARGS if a.startswith("--source=")), "reference/game/workbench/dorothy.blend")
+cpath, cnorm = source_u_path() if KEEP_MESH and BODY != "HUM_F" else u_path()
 cord_v, cord_f, cord_lift = lay_cord(cpath, cnorm, [ml.tree_any(corset.verts, corset.faces)[0]])
 cords = ml.Part()
 cords.add(cord_v, cord_f, [REGION["cord"]] * len(cord_f))
@@ -714,6 +846,8 @@ def at_least(p, n_min):
 
 
 span = [c for c in range(NH + 1) if S_PANEL_HEM - 6 * MM <= col_s[c] <= S_SIDE + LACE_PAST_SIDE]
+if LACE_M:                           # the lace in the file: (LACE_M + 1) / 2 hem columns from the same first one
+    span = list(range(span[0], span[0] + (LACE_M + 1) // 2))
 hem_cols = []
 for c in span:
     col = [grid[r][c] for r in range(R - 1, -1, -1)]
@@ -819,8 +953,37 @@ def check_mirror(part, n_left, name, first=0):
 check_mirror(corset, n_left_corset, "corset shell")
 check_mirror(corset, n_left_cords, "cup cords", first=2 * n_left_corset)
 check_mirror(lace, n_left_lace, "lace")
-o1, t1 = ml.make_object("DOR_Corset", corset, "DOR_Garment", "DOR_Outfit", tag_attr="DOR_Region")
-o2, t2 = ml.make_object("DOR_CorsetLace", lace, "DOR_Garment", "DOR_Outfit", tag_attr="DOR_Region")
+def keep_mesh(name, part):
+    """Write the part's positions into the object already in the file, keeping its UVs, tags, groups and
+    modifiers; refuse unless its faces and tags are the part's."""
+    o = bpy.data.objects[name]
+    me = o.data
+    faces = [tuple(p.vertices) for p in me.polygons]
+    if len(me.vertices) != len(part.verts) or faces != [tuple(f) for f in part.faces]:
+        raise SystemExit(f"{name}: the rebuilt mesh isn't the one in the file ({len(part.verts)} vs {len(me.vertices)} "
+                         f"vertices, faces same {faces == [tuple(f) for f in part.faces]}); nothing written")
+    # The file's tags stay (the texture is painted to them); this body's chart may draw a boundary a face over.
+    tags = [d.value for d in me.attributes["DOR_Region"].data]
+    moved = {}
+    for a, b in zip(tags, part.tags):
+        if a != b:
+            moved[(a, b)] = moved.get((a, b), 0) + 1
+    print(f"OUT {name}: tags kept; this body's chart would retag {sum(moved.values())} faces "
+          f"{dict(sorted(moved.items())) or ''}")
+    inv = o.matrix_world.inverted()
+    for v, p in zip(me.vertices, part.verts):
+        v.co = inv @ Vector(p)
+    me.update()
+    return o, sum(len(f) - 2 for f in faces)
+
+
+if KEEP_MESH:
+    o1, t1 = keep_mesh("DOR_Corset", corset)
+    o2, t2 = keep_mesh("DOR_CorsetLace", lace)
+    print("OUT kept the meshes in the file: positions written into DOR_Corset and DOR_CorsetLace")
+else:
+    o1, t1 = ml.make_object("DOR_Corset", corset, "DOR_Garment", "DOR_Outfit", tag_attr="DOR_Region")
+    o2, t2 = ml.make_object("DOR_CorsetLace", lace, "DOR_Garment", "DOR_Outfit", tag_attr="DOR_Region")
 o1["dor_v2"] = o2["dor_v2"] = True
 
 NAMES = ["DOR_Corset", "DOR_CorsetLace", "DOR_Shorts", "DOR_ShortsLace", "DOR_Belt", "DOR_BeltLoops", "DOR_Buckle",
@@ -842,8 +1005,7 @@ sV, sF = meshes["DOR_Shorts"]
 bV, bF = meshes["DOR_Belt"]
 lace_belt, lbt = ml.clearance(lV, BVHTree.FromPolygons(bV, bF, all_triangles=True))
 hem_belt = min(v.z for v in cV) - max(v.z for v in bV if abs(v.x) < 0.02 and v.y > 0)
-# Cover: the corset must be in front of HUM_F's nipple, with its top edge well above it.
-NIPPLE = Vector((0.089, 0.157, 1.390))
+# Cover: the corset must be in front of the nipple, with its top edge well above it.
 cover_hit = c_tree.ray_cast(NIPPLE + Vector((0, 0.2, 0)), Vector((0, -1, 0)))[0]
 top_over_nipple = z_top(s_at_x(NIPPLE.x, NIPPLE.z)) - NIPPLE.z
 assert cover_hit is not None and top_over_nipple > 8 * MM, \
@@ -896,7 +1058,7 @@ print(f"OUT lace: {waves} gathers per side, {m} columns, bottom z {min(lace_bott
 print(f"OUT nipple covered: top edge {top_over_nipple * 1000:.1f} mm above it; cup surface "
       f"{(cover_hit - NIPPLE).length * 1000:.1f} mm in front")
 print(f"OUT self crossings {own}; pairs {gate_pairs or 'none'}; with the v1 vest pieces (rebuilt in 3d) "
-      f"{v1_pairs or 'none'}")
+      f"{v1_pairs or 'none'}; facing rings pushed in for {facing_pushed} rounds of 0.5 mm")
 print(f"OUT done in {time.time() - T0:.0f} s")
 if SAVE:
     bpy.ops.wm.save_mainfile()

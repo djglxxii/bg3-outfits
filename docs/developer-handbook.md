@@ -41,6 +41,355 @@ links to them:
 
 ## Entries
 
+### 2026-11-20 · Skinning · Test with the game's own run: the gait poses bend the knee too little
+The pose check's walk and stride bend the knee 35° and 60°. BG3's female run loops bend it 95° (Body Type 2)
+and 101° (Body Type 1); the sprint reaches 117° and the walk 66°. Derethee passed stride on Body Type 2, and the
+user then saw skin through the stockings behind the knee when running. `tools/anim_poses.py` samples a vanilla
+animation and poses the workbench rig with it; the outfit pose check and renders take `anim=` and `times=`.
+- LSLib's DAE of an animation GR2 holds only the bone tracks (row-major local matrices). Blender's Collada import
+  makes nothing from it. Take the hierarchy and bind pose from the body's reference glTF.
+- The loops: `HUM_F_Rig_DFLT_LOCO_Run_F_Peace_01` (Shared), `HUM_FS_Rig_DFLT_LOCO_Run_F_Peace_01` (SharedDev),
+  both in Models.pak; extracts in `reference/game/anims/`.
+- Evidence: [measured] `python tools/anim_poses.py <dae> <BODY>`; the plan's §17
+- Status: open
+
+### 2026-11-20 · Game data · Body Type 2's knee mask stops further below the knee joint
+The `knees` hide region ends 21 mm below the knee joint on Body Type 1 (mask top 0.542 m, joint 0.563) and 36 mm
+below it on Body Type 2 (0.561, 0.597). More visible thigh skin lies in the band that folds when the knee bends,
+so a stocking that hides the fold on Body Type 1 can let it through on Body Type 2.
+- Evidence: [measured] COLOR_0 green 15 on each `*_NKD_Body_A.gltf`, and the bind pose's `Knee_L`
+- Status: open
+
+### 2026-11-20 · Toolkit and release · Publish leaves its build in the workspace and the Mods folder
+Pressing Publish (to mod.io) works like Publish Local: it adds one to the build number, writes the pak to the
+Mods folder, and writes the new Version64 and the mod.io ID (`PublishHandle`) into the workspace's `meta.lsx`.
+The next sync keeps the handle and takes the version from the build. Read the handle from that file, and back up
+the Mods pak before the next Publish Local replaces it.
+- Evidence: `docs/validation.md`, "Derethee on mod.io, 1.0.0.31"
+- Status: open
+
+### 2026-11-20 · Builder · Bodies that read one texture must share its DDS
+The builder converted and shipped textures once per body, even when every body read the same file. Derethee's
+first two-body build was 110 MB. Bodies that resolve to the same texture file now share one DDS and one
+TextureBank entry, named after the first body in `RACES` order, so the first body's names and IDs don't
+change. The pak is 59.2 MB; a second body costs only its GR2s.
+- Evidence: the plan's §16; `bg3outfits/assets.py` `shared_textures`; the unit test
+  `test_bodies_that_read_one_texture_share_its_dds_and_resource`; the smoke test's 19 → 15 files
+- Status: open
+
+### 2026-11-20 · Export · Compare UVs across bodies per triangle, not per vertex
+The glTF exporter orders vertices differently for each body, so comparing UV arrays index by index reports
+false moves. Compare each triangle's three UV corners as a set: Derethee's Body Type 2 meshes match except 6
+triangles per mesh, n-gons split along the other diagonal with the same corners and area.
+- Evidence: the plan's §16, "No UV moved"
+- Status: open
+
+### 2026-11-20 · Export · A re-export differs only in tangents; keep the committed file
+Re-exporting an unchanged Body Type 1 mesh changed its md5. Only TANGENT differed, by 1e-4 at most (solver
+noise). Restore the committed GLB so a release's mesh stays byte for byte what was tested in game.
+- Evidence: the plan's §16, "Body Type 1 is untouched"
+- Status: open
+
+### 2026-11-20 · Builder · A build overwrites dist's pak under the old version
+`outfit.py build` writes the bundle's pak to `dist/` under the manifest's version, so building new work before
+raising the version leaves a pak named like the release but holding untested content. It's harmless while
+nothing leaves the repo, and the release rebuilds from its commit. Raise the version before any sync or deploy.
+- Evidence: the plan's §16, "Not yet"
+- Status: open
+
+### 2026-11-20 · Cloth · A round collider can't follow a bulging deltoid; set its size from the moving arm
+Fitted capsules are circles. Where a muscle bulges out of the circle, it moves through cloth resting on it as
+the arm moves. Body Type 2's deltoid stood 11.6 mm out of its fitted shoulder sphere (Body Type 1's: 5.5), and
+with the arms raised to the side the shoulder tails went 4.7 mm into the arm (Body Type 1: 1.4). Growing the
+sphere fixes the move but lifts the resting tails off the arm. Sweep the size and look at both.
+`fit_dorothy_colliders.py bulge_mm=` grows a joint sphere until no skin in its capsule's end tenth stands out
+more than that. Body Type 1's set meets 6 mm as fitted. On Body Type 2, 8 mm (+3.6 mm) brought the raise to
+0.9 mm, with the idle tails 11 mm off the skin (median) against 7.4 before.
+- Evidence: body-type-2-plan.md §15; scratch sweep (shoulder sphere +0, +1.5, +3.6, +5.7 mm)
+- Status: open
+
+### 2026-11-20 · Cloth · One partial-ring slice fattens a fitted sphere
+The collider fitter fits a circle per slice. A slice that holds only part of the limb's ring fits a wider circle:
+Body Type 2's forearm had one slice of 67 mm among 49–53. The fitter now drops slices more than 4 mm and 3× the
+median off the radius line [mine]. Body Type 1 has none, so its shipped sets refit identically (checked).
+- Evidence: `tools/fit_dorothy_colliders.py` (`dropped_mm` in its report)
+- Status: open
+
+### 2026-11-20 · Cloth · The thigh tails hang free of the leg capsules; their shape is the pin and gravity
+Under the hanging thigh tails, the fitted leg capsules sit 4–17 mm inside the stocking, and no tail vertex comes
+within 4 mm of one, on either body. So the drop's shape comes from the pinned root and gravity. A body whose
+thigh tapers more below the bow hangs the tails further off the leg: Body Type 2's settled tails stand off the
+stocking by 25.7 mm median and 62 mm at most, against Body Type 1's 16.8 and 39.7. The drop is settled at 150
+frames on both bodies (300 frames gives the same; dropping Body Type 1's shipped tails again moves them 5 mm),
+and rerunning it on `dorothy-pre-thighskin.blend` reproduces 1.0.0.12's numbers exactly. The drop keeps the
+tails' edge lengths within 0.2%, so their UVs need no re-spacing.
+- Evidence: body-type-2-plan.md §15
+- Status: open
+
+### 2026-11-20 · Cloth · Dead end: dropping the tails against the stocking mesh
+Colliding the thigh tails with the stocking mesh itself (2 mm distance), instead of round capsules, held them
+6–9 mm off the stocking even beside the pin. That's a solver artefact, not a resting shape, and it hung them
+further out than the capsules did on both bodies. `bake_dorothy_thigh_tails.py collide=stocking` keeps the
+option, but don't use it for shipped shapes.
+- Evidence: body-type-2-plan.md §15
+- Status: open
+
+### 2026-11-20 · Skinning · On another body, read every skinning rule at the same place, not the same height
+A skin script's zones and blends (smoothing zones, bow-tail blends, the frill's blend off the shorts) were tuned
+on Body Type 1. On Body Type 2, test each garment rule at the Body Type 1 rest position of the same vertex (the
+refit keeps the mesh), and each body rule at the Body Type 1 point of the same skin spot (through the body map).
+Copy the weights themselves from the new body at its own positions. The rules read at Body Type 1's heights did
+worse: stride 88 shorts crossings against 9, kneel 454 against 277, and 4 new vest crossings in the arm poses.
+Body Type 1 then weights exactly as before (largest difference 0.000000).
+- Evidence: `projects/dorothy/review/body-type-2-plan.md` §14; `tools/skin_dorothy_outfit.py --body`
+- Status: open
+
+### 2026-11-20 · Modelling · A refit can pinch a bridging seam; check a piece's gap to its own other half
+On Body Type 2's fuller thighs the refit squeezed the shorts' leg panels beside the crotch seam toward the
+midline. The tightest gap between the halves fell from 4.17 mm to 0.30, while the skin stayed 5 mm or more away,
+and the panels crossed each other in pelvis-twist and contrapposto. `tools/keep_layer_clear.py --halves` pushes
+the halves apart to their Body Type 1 gap, up to 4 mm [mine]. Crossings went from 86 to 51 and from 58 to 27, and
+the deepest from 1.2 mm to 0.67. The rest is weights (next entry). The cost: the lace frill moved 0.9 mm closer
+to the inner thigh (2.57 to 1.66 mm; 2.49 on Body Type 1), with no new crossing in any pose.
+- Evidence: plan §14; `stageD-poses.json`
+- Status: open
+
+### 2026-11-20 · Skinning · Dead end: Body Type 1's weights in a bridging zone on Body Type 2
+Body Type 2's skin under the crotch carries less Root_M (0.16–0.43 at the seam, against 0.39–0.63). Copying
+Body Type 1's tested garment weights into the crotch zone cleared the pelvis poses, but walk, stride and sit then
+pushed the body 2–17 mm through the shorts and lace. Smoothing harder (20 or 40 passes) changed almost
+nothing. Weights must come from the body that's wearing the piece. The crotch residue stays: 0.67 mm at most,
+between thighs that meet on this body.
+- Evidence: plan §14 (trials tc, tz, r20, r40)
+- Status: open
+
+### 2026-11-20 · Skinning · A trim over a steep weight change should follow its shell
+The corset's cup-seam cord copied the skin at its own points. Under Body Type 2's fuller bust, its nearest skin
+points and the shell's carry different weights, so the cord crossed the shell in bend-forward-36 (76 pairs).
+Following the shell's weights instead (as the shorts' and vest's trims do) brought that to 4 pairs, 0.48 mm deep.
+Body Type 1's released weights were left alone.
+- Evidence: plan §14; `TRIM_FOLLOWS_SHELL` in `tools/skin_dorothy_outfit.py`
+- Status: open
+
+### 2026-11-20 · Tooling · `bpy.data.libraries.load` fills the list you hand it
+`into.objects = names` replaces the elements of `names` in place with the loaded objects, so code that later
+looks things up by those names finds nothing, and fails silently. Pass a copy: `into.objects = list(names)`. The
+Body Type 2 pose renders aimed at Body Type 1's points until this was fixed.
+- Evidence: `tools/render_dorothy_poses.py`
+- Status: open
+
+### 2026-11-20 · Skinning · Count the body's own self-crossings in the pose check
+`check_dorothy_outfit_poses.py` now reports the visible body's self-crossings per pose. Body Type 2's toes cross
+at rest (54 pairs), its fingers in arms-forward-90, and its front hip crease in sit, crouch and kneel (158 against
+Body Type 1's 96 in sit). That's the body's residue, not the clothes'. It separates "the clothes got worse" from
+"this body folds more".
+- Evidence: `stageD-poses.json`, `stageD-poses-bt1.json`
+- Status: open
+
+### 2026-11-20 · Modelling · Lay a designed piece out again on a new body; don't carry it
+The vertex map follows Larian's reshaping of the body, and in the chest that reshaping moves the inner breast
+out: a line 60 mm out on Body Type 1 lands 101 mm out at Body Type 2's bust. Carried, the corset's cup seam
+bent into an arch, and the cleavage panel came to lie over the breast and hid its form. A piece built by rules
+(a create script) should be rebuilt on the new body by those rules:
+- heights through a height map read off the vertex map down the midline
+- widths as fractions of the new body's own section
+- the garment's own sizes kept
+- the mesh kept identical (`--keep-mesh`), so one texture set serves
+
+Fitted cloth can stay carried. Check first that the Body Type 1 piece still rebuilds exactly from its script
+(Dorothy's corset: 0.0000 mm). After the rebuild, push the layers above clear of it (`tools/keep_layer_clear.py`).
+- Evidence: `projects/dorothy/review/body-type-2-plan.md` §13; `tools/create_dorothy_corset.py --body`
+- Status: open
+
+### 2026-11-20 · Working with the user · Review against the body's form, not just "no hollow"
+The user judges a garment by the form it should show ("this is where the breasts are, so that area needs to
+show that form"). Slices and a dip map found no hollow, yet the cloth was wrong: it bridged the breast at
+7–17 mm instead of following it at the cup's 5 mm. Measure what the cloth does over the body part under it,
+at its design offset, as well as its own curvature.
+- Evidence: `projects/dorothy/review/body-type-2-plan.md` §13
+- Status: open
+
+### 2026-11-20 · Modelling · Hardware: lift groups away from the surface under them; let the cloth give
+Three fixes in `tools/refit_to_body.py`, found when the clearance push changed the cloth under the hardware:
+- **Direction.** The mean of a closed part's own vertex normals is close to zero, so lifting along it is
+  noise: a garter clip plate went 1 mm into its own button. Lift (and floor) along the normal of the
+  nearest surface under the part instead, turned to the part's side (`away_from`).
+- **Groups.** Lift a rotation group as one solid, so a clip and its button stay together.
+- **Floors from vertices above only.** A vertex beside a strap's edge reads as "under" the strap without
+  crossing it. The buckle's floor asked for 7.4 mm and moved it 1.5 mm. Crossings are the lift's job.
+- **Cloth gives.** A clip whose bar is inside the strap folded over it can't move out. Press the stocking in
+  under it instead: 0.31 mm over 19 vertices brought the clip from 0.02 mm back to 0.30 mm over the welt
+  (Body Type 1: 0.34).
+- Evidence: `projects/dorothy/review/body-type-2-plan.md` §12
+- Status: open
+
+### 2026-11-20 · Modelling · A smoothed field undershoots bulges: push it back out, defined on the body
+A Gaussian mean of displacements undershoots a peak. On Body Type 2's bigger trapezius, deltoid and the side
+of the breast, the corset cups came to 1.0 mm off the skin (5.0 on Body Type 1), the vest's shoulder 1.0
+(5.0) and the shoulder bow tails 1.0 (2.3) [measured]. That is where the shoulder moves most, so it would clip.
+The fix pushes the field out where a cloth vertex lost gap against its own Body Type 1 gap, never in.
+- What worked: deficit vectors (along the body normal) averaged onto the target body's vertices, and every
+  point of every piece moves by the value at its own nearest body point, over a few passes. Layers over one
+  spot move together.
+- Dead end 1: each point pushed along the normal at its own nearest point, with a lift_clear taper. The
+  normals part in the crotch, and the shorts and frill folded (92 and 41 crossing pairs).
+- Dead end 2: a Gaussian mean taken at each point itself. Close layers drifted apart: the shorts came to
+  0.68 mm over the frill (1.55), and a stocking rose under its garter clip.
+- Result: cups 4.82 mm, vest shoulder 4.64, and the lower clothes back to Body Type 1's gaps.
+- Evidence: plan §12; `review/body-type-2/stageC2-measures.json`, `stageC1-measures.json`
+- Status: open
+
+### 2026-11-20 · Modelling · Exact carry copies the target body's own stretch behind the knee
+Body Type 2's knee is 33.6 mm higher than Body Type 1's, but its skin takes up most of that in two vertex
+rows behind the knee: those body edges run from ×0.36 to ×3.5 [measured]. A garment carried exactly
+(nearest point plus offset) inherits it. The stocking's rows there rose 18, 6, then 31 mm, with edges from
+×0.35 to ×3.5. The field smoothed in space (σ 8 mm) spreads it over four rows, ×0.89 to ×1.9, with the same
+clearance. When a refit looks oddly different from an earlier one in one spot, compare its edge stretch with
+the body map's own edges there before blaming the newer method.
+- Evidence: `projects/dorothy/review/body-type-2-plan.md` §11, "Behind the knee"
+- Status: open
+
+### 2026-11-20 · Modelling · After smoothing, put back the smallest gaps, and keep mirrored halves mirrored
+Two fixes the smoothed refit field needed (`tools/refit_to_body.py`):
+- **Gap floors.** Smoothing brought some layers much closer than on Body Type 1: the stocking to 0.08 mm
+  off the ankle (0.72), a button to 0.04 mm over the placket (0.25), a garter clip to 0.04 mm over the welt
+  (0.34). Each piece now keeps at least its smallest Body Type 1 gap (1 mm at most [mine]). Cloth is pushed
+  out with a spatial taper, and hardware as a whole part. A part threaded through or wrapped by a piece on
+  Body Type 1 takes no floor from it: measured against the strap folded over its bar, a garter clip asked
+  for 7.6 mm and drove its plate into its own button.
+- **Symmetry.** The checker treats an edge on x = 0 as a mirror seam only if both ends are within 0.01 mm
+  of the plane. Refitted vertices on the corset, vest and shorts seams drifted off it, the halves joined
+  into one UV island, and the garment check failed with 8,024 "folded" triangles. A mirror-symmetric field
+  (average each point with its mirror point's value, mirrored) keeps them on the plane. Weld vertices
+  within 1 µm, not 0.1 µm: the belt's halves meet at copies 0.26 µm apart, and solver noise swapped them
+  across the plane (9 crossing pairs).
+- Evidence: [measured] refit OUT lines, `projects/dorothy/review/body-type-2/stageC1-refit.json`, `stageC1-rest-check.json`
+- Status: open
+
+### 2026-11-20 · Modelling · Refit clothes with one field smoothed in space, not exact offsets
+The self-crossings in the refitted clothes (entry below) were not the field's fault alone. Blender's
+Surface Deform, bound to the map's Body Type 1 surface, folded the shorts the same way (137 pairs). Forcing
+every vertex back to its exact Body Type 1 offset off the skin brought the folds back too (115). The cause:
+where the body's closest point jumps (the crotch, under the bust), a shell and the facing 1.5 mm inside
+it can't both keep their exact offset. What works (`tools/refit_to_body.py --spatial=DOR_Garment:0.008`):
+- Smooth the displacement in 3D across every piece of the item at once. Each vertex takes the Gaussian
+  mean of the displacements within 3σ. Rigid pieces read the field but don't add to it.
+- At σ 8 mm [mine], self-crossings drop from shorts 119 / corset 203 / vest 138 / frill 25 / belt 14 to
+  8 / 14 / 4 / 0 / 0. Clearance changes by 1–2 mm at most, and nothing goes inside the body. 6 mm left
+  the corset at 40; 10 mm moved the frill's clearance 2 mm.
+- What's left is thin layers lying on their own piece: the shorts' placket, the corset's cup cords, the
+  vest's facings. They ride the rest of their piece (`--layers`), as boot facings ride the upper. Hardware
+  rides the piece it sits on (`--carriers`).
+- Evidence: [measured] scratchpad experiments 2026-11-20 (`try_sdef.py`, `try_field.py`); `projects/dorothy/review/body-type-2/stageC1-refit.json`
+- Status: open. Goes into the skill's refit recipe.
+
+### 2026-11-20 · Modelling · Keeping a strap's width: weld its seams, find "across" from the quad grid
+Hardware keeps its size, so a strap threaded through a slider or buckle has to keep its width too. So do
+the ribbons (plan §8). `--ribbons` finds the edges across a strap from its quads. Cross one pair of a
+quad's opposite edges again and again and you walk the width (to the edge, or round a box strap's
+section). Cross the other pair and you walk the length. The pair crossed on the longer walk (in metres)
+lies across. Those edges keep their source length, and every other edge keeps the field's vector, solved
+by least squares (conjugate gradients). Two traps:
+- End caps built as their own island share positions with the strap end but not vertices. Narrowing
+  the strap left them behind: garters 40 crossing pairs, loops 18, belt 5. Weld coincident vertices for
+  the solve, and the count goes to 0.
+- Hardware parts that touch at shared positions (a garter clip's button on its plate) must move as one
+  solid. Fitted with a centre each, they opened 0.05 mm offsets and crossed (13 pairs). Parts that are
+  only close (an eyelet and hook 0.43 mm apart) still keep a centre each (stage B).
+- Lift rigid parts off what's under them *after* the rigid fit, each part as a solid. Lifted before the
+  fit, a garter clip went back into the stocking (5 pairs).
+- Evidence: [measured] refit OUT lines 2026-11-20; across-edge length ×1.04–1.12 → ×1.00
+- Status: open
+
+### 2026-11-20 · Modelling · Lifting a layer off another: taper in space, test both diagonals
+On Body Type 2, the lace-up's heel strap and lacing-panel tips (built 0.25 mm over the upper) were
+crossed by the upper's vertices bulging between theirs. Lifting them off took three tries:
+- Lifting only the vertices of crossing faces folded the facings into themselves (32 pairs).
+- Tapering the lift over mesh neighbours was worse (285 pairs). The strap lifted, but the keeper loop
+  over it is a separate island and stayed put.
+- Tapering by distance in space (8 mm) works. Stacked layers lift together: 203 vertices, at most
+  0.4 mm, no new crossings.
+
+Test crossings on both triangulations. One non-planar quad pair crossed only when split along the
+other diagonal, which is how BVHTree splits the faces as modelled. `check_garment.py` tests those,
+not the loop triangles.
+- Evidence: [measured] `tools/refit_to_body.py` `lift_clear`, `poly_tree`; plan §10
+- Status: open. Goes into the skill's refit recipe.
+
+### 2026-11-20 · Modelling · A refit can fold a piece into itself: count its own crossings
+Stage A checked clearance off the body and edge stretch, but not whether a piece's faces cross each
+other. When the refit started counting crossings per piece (and between pieces of one item), the
+clothes all came out with folds that Body Type 1 doesn't have: shorts 119 pairs, corset 203, vest
+138, shorts lace 25, belt 14. The body's field, smoothed along each piece, bends layered and folded
+panels by different amounts. Every refit report now prints these counts before and after.
+- Evidence: [measured] `tools/refit_to_body.py` OUT lines, 2026-11-20 run; `projects/dorothy/review/body-type-2/stageB-refit.json`
+- Status: open. Fix in stage C.
+
+### 2026-11-20 · Skinning · Weight blends centred on a joint must use the new body's joint
+A refit carries the boot's shape, but Body Type 2's `Toes` head is not where the foot fit puts Body
+Type 1's. The fit maps y 0.065 to 0.094, but the bone sits at 0.108, 14 mm further forward. The ankle
+is 4 mm behind. So weight rules tied to the boot (blend heights over the sole, the heel's rigid zone)
+can be read off the refitted mesh at the same vertices. Rules tied to a joint (the ball blend round
+`Toes`) must be centred on the new rig's bone.
+- Evidence: [measured] bone heads in `dorothy.blend` and `dorothy-fs.blend`; `tools/skin_dorothy_boots.py`, the HUM_FS values
+- Status: open
+
+### 2026-11-20 · Modelling · Refit footwear: a straight-line foot fit under a kept sole
+The body's field can't carry a sole (entry below). What works (`tools/refit_to_body.py --foot`):
+- Lengths and widths: one 2×3 affine fit of the map's foot pairs, with the right foot mirrored onto
+  the left so the pair stays mirror images. Drop pairs over 3× the median residual, twice. For HUM_F
+  to HUM_FS: x ×1.188, y ×1.161 + 17.9 mm (the heel stays put). Residual: median 1.5 mm, 95% 4.4 mm.
+- Heights: everything at or below the sole's rim keeps its z. The rim is the sole piece's highest
+  point per 5 mm of length. Above the rim, height over the rim grows by the feet's own height ratio
+  (×1.174).
+- A smoothstep by original z, from 0.10 to 0.17, hands over to the body's field, which carries the
+  shaft with the leg. The two disagree there by 5–6 mm median, and up to 26 mm on the red boots.
+- Facings and laces ride the upper (`--carriers`), and eyelets ride the facings.
+- Hardware islands closer than 0.6 mm share one rotation but each keeps its own carried centre. As
+  one solid, the 0.43 mm gap between the top eyelet and hook stayed 0.43 mm and closed in ankle
+  bends. Turned separately, they touched at rest.
+
+Result: both soles flat on z 0 with the same 246 contact points as Body Type 1, platform and heel
+65.6 and 65.4 mm as before, no boot point inside the visible leg, and eyelets on the facings as on
+Body Type 1. In 18 poses no boot crosses the leg or stocking.
+- Evidence: [measured] `projects/dorothy/review/body-type-2/stageB-refit.json`, `stageB-boots-refit.png`,
+  `stageB-boot-poses.json`; plan §10
+- Status: open. Goes into the skill's refit recipe with the body map entry.
+
+### 2026-11-20 · Modelling · Refit: hardware must follow the piece it sits on
+`tools/refit_to_body.py` moved each rigid island (stud, eyelet, button) by the body's field, as a
+best-fit rigid motion. Pieces standing off the body are smoothed along their own mesh, so the vest's
+fronts and the boot facings moved differently from the islands on them. On Body Type 2, 15 of 26
+studs sank into the vest (up to 7.7 mm) and 26 of 52 eyelets into the facings (up to 7.2 mm). Buttons
+and the buckle stayed on. The fix: carry hardware, bows and trims by their carrier piece's motion,
+the same rule skinning uses ("on another piece").
+- Evidence: [measured] stage A check, `projects/dorothy/review/body-type-2/stageA-first-look.png`
+- Status: open. Boots fixed in stage B with `--carriers` (eyelets: 26 sinking → 1, the same one as
+  on Body Type 1, at −0.6 mm); clothes in stage C.
+
+### 2026-11-20 · Modelling · Refit: soles need their own rule
+Carried by the body's field, both pairs of boot soles ended 7 mm below the ground with only part of
+the outsole touching. The sole's height grew from 66 to 86 mm, and its length from 287 to 325 mm
+(the foot is 30% longer). A sole must stay flat on z 0 with the platform height set by the plan (§8
+Q3), so it gets its own rule, not the body's field.
+- Evidence: [measured] lowest z −7.1 mm (lace-up), −7.4 mm (red)
+- Status: open. Fixed in stage B by the foot rule (entry above).
+
+### 2026-11-20 · Tooling · Building a body-to-body map
+Connectivity alone can't pair two bodies whose quads are split along different diagonals. Growing
+across shared edges paired 40% of HUM_F with 4,400 conflicts. What works (`tools/body_map.py`):
+- Seed with UV-unique vertices, checked against a skeleton warp (each vertex moved by its own bones'
+  rest-to-rest transforms).
+- Grow best first, scoring each neighbour pair by the parent pair's displacement.
+- Anchor only pairs whose every neighbour lands within the partner's two-ring. The skeleton warp's
+  residual is no test: it changes by up to an edge length between true pairs.
+- Fill the rest harmonically, project onto the target surface, and un-anchor round any triangle that
+  turns over.
+
+Result for HUM_F → HUM_FS: 92% anchors, one turned triangle, faces within 1.3 mm of the surface (99%).
+- Evidence: the script's OUT lines; `docs/outfit-art-workflow.md`, "Body Type 2 (HUM_FS) against HUM_F"
+- Status: open. Goes into the skill's refit recipe after stage B proves the method.
+
 ### 2026-11-20 · Game data · Body Types 1 and 2 are probably one base mesh
 `HUM_F` and `HUM_FS` have the same 9,359 vertices and 16,068 triangles. They also have the same
 12 hide regions (COLOR_0 green codes) with the same vertex counts, except two that trade 36
@@ -50,7 +399,8 @@ garment be carried from one body to the other precisely. The male pair `HUM_M` a
 share 95% of their UV positions; `HUM_F` and `HUM_M` share 34%.
 - Evidence: [measured] from `reference/game/bodies/*/…_NKD_Body_A.gltf`;
   `projects/dorothy/review/body-type-2-plan.md` §3
-- Status: open. Goes into `docs/outfit-art-workflow.md` when stage A measures the map.
+- Status: confirmed by stage A (98% of vertices pair, about 2,100 quads split the other way); folded
+  into `docs/outfit-art-workflow.md`, "Body Type 2 (HUM_FS) against HUM_F" (2026-11-20)
 
 ### 2026-11-20 · Game data · Body Type 2 has no Shoulder_Twist bones
 `HUM_FS`'s skeleton lacks `Shoulder_Twist_L` and `Shoulder_Twist_R`. Derethee's `HUM_F` mesh
@@ -58,7 +408,7 @@ lists both among its skin joints. A refit to Body Type 2 must take its weights f
 own body and export with Body Type 2's own armature. Proportions also change unevenly: shoulder
 joints sit 41% further out, feet are 30% longer, and the body is 12% taller.
 - Evidence: [measured] glTF node names and bone heads; the plan's §3 table
-- Status: open
+- Status: folded into `docs/outfit-art-workflow.md`, "Body Type 2 (HUM_FS) against HUM_F" (2026-11-20)
 
 ### 2026-11-20 · Game data · Who wears a Body Type 2 mesh
 A camp item's race map lists Human Strong Female by name, so a fitted `HUM_FS` replaces that
@@ -74,6 +424,9 @@ Lookup tip: in `EquipmentRaces.lsx` a race's id attribute is `Guid`, not `UUID`.
 templates carry the `EquipmentRace` they use.
 - Evidence: [measured] `reference/game/EquipmentRaces.lsx`, `reference/game/RootTemplates.lsx`,
   Derethee's generated root templates
+- In game (Derethee 1.1.0.3, 2026-11-20): Karlach and a Body Type 2 drow wear the fitted mesh well. A
+  female half-orc gets it too but clips badly: her body is not Human Strong Female's. Lae'zel (githyanki)
+  keeps the vanilla camp clothes. See `docs/validation.md`, "Derethee Body Type 2, 1.1.0.0".
 - Status: open
 
 ### 2026-11-20 · Tooling · Divine's glTF interleaves vertex data

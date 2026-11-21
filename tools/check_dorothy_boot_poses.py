@@ -5,7 +5,8 @@
   stocking (DOR_Stockings, footless since 2026-11-17, on its own skin);
   crossings between and within boot pieces; the left toe tip's height change (sign check).
 Args: json=<path> [pieces=A,B,...] (default the lace-up boots' five; the first is the upper, whose toe tip and
-heel are tracked; pieces=DOR_RedBootUpper,DOR_RedBootSole checks Dorothy's Red Boots)
+heel are tracked; pieces=DOR_RedBootUpper,DOR_RedBootSole checks Dorothy's Red Boots) [body=HUM_FS] (the
+body prefix: HUM_FS on the Body Type 2 workbench, dorothy-fs.blend)
   blender.cmd --background reference/game/workbench/dorothy.blend --python-exit-code 1
       --python tools/check_dorothy_boot_poses.py -- json=<path>
 Moved from a session scratchpad into tools/ for the clothes redo (2026-11-18): the redo's stage 3a gate
@@ -31,7 +32,7 @@ def short(n):
     return n[8:] if n.startswith("DOR_Boot") else n[4:]
 FEET = 150.5
 rig = bpy.data.objects["Armature"]
-body = bpy.data.objects["HUM_F_NKD_Body_A_Mesh"]
+body = bpy.data.objects[opts.get("body", "HUM_F") + "_NKD_Body_A_Mesh"]
 scene_coll = bpy.context.scene.collection
 
 

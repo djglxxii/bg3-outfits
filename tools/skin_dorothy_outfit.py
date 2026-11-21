@@ -3,7 +3,10 @@
 Run after the create_dorothy_* scripts, which rebuild their pieces and so drop the weights:
 
   blender.cmd --background reference/game/workbench/dorothy.blend --python-exit-code 1
-      --python tools/skin_dorothy_outfit.py -- [--save]
+      --python tools/skin_dorothy_outfit.py -- [--save] [--only=DOR_Stockings]
+  blender.cmd --background reference/game/workbench/dorothy-fs.blend --python-exit-code 1
+      --python tools/skin_dorothy_outfit.py -- --body=HUM_FS [--source=<Body Type 1 workbench>]
+      [--map=<map_HUM_F_HUM_FS.npz>] [--save]   (see "Other bodies" below BODY)
 
 Method: references/skinning.md of the bg3-outfit-blender skill, on skinlib (review/stage1-redo-plan.md §6:
 "pieces on skin, pieces on other pieces, distance blends for frill and garters"). Kinds:
@@ -36,6 +39,7 @@ from pathlib import Path
 
 import bpy
 from mathutils import Vector
+from mathutils.bvhtree import BVHTree
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / ".claude/skills/bg3-outfit-blender/scripts"))
@@ -44,7 +48,24 @@ import skinlib as sl  # noqa: E402
 ARGS = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
 SAVE = "--save" in ARGS
 
-BODY, RIG = "HUM_F_NKD_Body_A_Mesh", "Armature"
+RIG = "Armature"
+# Other bodies (Body Type 2 plan, stage D, 2026-11-20): --body=HUM_FS weights the pieces refitted to that body
+# (reference/game/workbench/dorothy-fs.blend, tools/refit_to_body.py) from its own skin. Every rule below
+# stays Body Type 1's and is read at the same place on the garment or the body, not at the same height:
+# - garment tests (the smoothing zones) and garment distances along a piece (the bow tails' blend from
+#   the knot, their smoothing along the tail, the frill's blend off the shorts) use the Body Type 1 rest
+#   position of the same vertex, from --source (the refit keeps every piece's mesh);
+# - body tests (each leg below the hips, the upper arm for the bow tails) use the Body Type 1 point of
+#   the same spot on the shared base mesh, through --map (tools/body_map.py).
+# The weights themselves are copied at this body's positions. --only=A,B skins just those pieces (their
+# sources must already be bound).
+BODY_TYPE = next((a.split("=", 1)[1] for a in ARGS if a.startswith("--body=")), "HUM_F")
+BODY = f"{BODY_TYPE}_NKD_Body_A_Mesh"
+SOURCE = next((a.split("=", 1)[1] for a in ARGS if a.startswith("--source=")),
+              "reference/game/workbench/dorothy.blend")
+MAP = next((a.split("=", 1)[1] for a in ARGS if a.startswith("--map=")),
+           f"reference/game/bodies/map_HUM_F_{BODY_TYPE}.npz")
+ONLY = next((set(a.split("=", 1)[1].split(",")) for a in ARGS if a.startswith("--only=")), None)
 ARM_BONES = ("Shoulder", "Elbow", "Wrist", "Finger")
 FOREARM_BONES = ("Elbow", "Wrist", "Finger")
 FRILL_BLEND = (0.001, 0.008)     # the lace: the shorts' weights within 1 mm of them, the thigh's from 8 mm (v1
@@ -67,6 +88,13 @@ def _shorts_smooth(p):
     return back or crotch or groin
 
 
+def _shorts_smooth_fs(p):
+    """Body Type 2 (stage D, 2026-11-20): also the centre back seam up the seat, within 4 cm of it (Body Type 1
+    places). With Body Type 1's zones the seat pinched into a vertical groove beside the seam in walk and
+    stride, and the seam crossed itself in stride (9 pairs; 5 with this). 6 cm looked the same [mine]."""
+    return _shorts_smooth(p) or (abs(p.x) < 0.04 and p.y < -0.05 and p.z < 1.10)
+
+
 SMOOTH = {
     # Over the masked knee region [v1: 0.40-0.56]. The v2 stocking folded on itself just above that behind
     # the knee in walk, stride and leg-back (29-78 at z 0.57-0.59, y -0.05 to -0.07), so up to 0.62 at the
@@ -80,6 +108,16 @@ SMOOTH = {
     # The back armhole's facing crossed the shell in arms-raised (4) [mine].
     "DOR_Vest": (lambda p: abs(p.x) > 0.10 and 1.30 < p.z < 1.50, 8, 0.5),
 }
+if BODY_TYPE == "HUM_FS":
+    SMOOTH["DOR_Shorts"] = (_shorts_smooth_fs, 10, 0.5)
+    # Body Type 2 in game, 1.1.0.1 (2026-11-20): when running, thigh skin showed through the stockings behind
+    # the knee. Its knees mask ends 36 mm below the knee joint (Body Type 1: 21), so more visible skin folds
+    # there, and the game's run bends the knee 95 degrees (tools/anim_poses.py). The same zone smoothed 4
+    # times instead of 12 lets the stocking follow that skin: exposed skin in the run's swing frames
+    # 7,400-9,500 -> 3,700-5,100 mm2 (Body Type 1 as shipped: 2,700-6,200), walk and leg-back still free of
+    # stocking folds. No back extension at all exposed less (2,800-3,400) but folded the stocking in walk (17
+    # crossings) [mine]. Body Type 2 plan §17.
+    SMOOTH["DOR_Stockings"] = (SMOOTH["DOR_Stockings"][0], 4, 0.5)
 
 # Trims inside a piece copy the piece's own outer shell at the nearest point instead of reading the skin:
 # piece: (trim region tags, shell region tags). Read off the skin, the shorts' turned hem facing and the
@@ -92,6 +130,11 @@ TRIM_FOLLOWS_SHELL = {
     "DOR_Shorts": ({4, 5, 6}, {1, 2, 3}),
     "DOR_Vest": ({4, 5, 6}, {1, 2, 3}),
 }
+# Body Type 2 only (stage D, 2026-11-20): the corset's cup-seam cord (create_dorothy_corset.py REGION cord 8)
+# follows the shell under it (cup 1, centre 2, side front 3, side back 4, busk 5). Read off the skin, it crossed
+# the shell under the bust in bend-forward-36 (76 pairs) and side-bend-24 (4): under the fuller bust the cord's
+# and the shell's nearest skin points carry different weights. Body Type 1's released weights are unchanged.
+TRIM_FOLLOWS_SHELL.update({"HUM_FS": {"DOR_Corset": ({8}, {1, 2, 3, 4, 5})}}.get(BODY_TYPE, {}))
 TAIL_FROM_KNOT = (0.004, 0.030)  # bow tails: the knot's (vest) weights within 4 mm of the knot, the surface's
                                  # from 30 mm (v2: the tails settled onto the surface 5-32 mm from the knot; since
                                  # 2026-11-19 they run lifted along it, 13 mm off median) [mine]
@@ -121,9 +164,42 @@ body = bpy.data.objects[BODY]
 for name in PIECES:
     assert bpy.data.objects[name].get("dor_v2"), f"{name} is not the v2 piece: run its create script first"
 
-# ------------------------------------------------------------------ body sources
+# ------------------------------------------------------------------ Body Type 1 places (other bodies)
 BW = sl.vertex_weights(body)
 BV = sl.world_verts(body)
+if BODY_TYPE == "HUM_F":
+    REST1 = {n: sl.world_verts(bpy.data.objects[n]) for n in PIECES}
+    BODY1 = None
+else:
+    import numpy as np
+    sys.path.insert(0, str(ROOT / "tools"))
+    import refit_to_body as rb  # noqa: E402
+    before = set(bpy.data.objects)
+    with bpy.data.libraries.load(str(ROOT / SOURCE), link=False) as (_, into):
+        into.objects = list(PIECES)
+    REST1 = {}
+    for n, o in zip(PIECES, into.objects):
+        REST1[n] = sl.world_verts(o)
+        assert len(REST1[n]) == len(bpy.data.objects[n].data.vertices), f"{n}: {SOURCE} has another mesh"
+        assert [len(p.vertices) for p in o.data.polygons] == [len(p.vertices) for p in bpy.data.objects[n].data.polygons]
+    for o in set(bpy.data.objects) - before:
+        bpy.data.objects.remove(o, do_unlink=True)
+    bpy.data.orphans_purge(do_recursive=True)
+    _m = np.load(ROOT / MAP)
+    _sa = rb.Surface(rb.to_blender(_m["pos_a"]), _m["tris"])
+    _sb = rb.Surface(rb.to_blender(_m["pos_b"]), _m["tris"])
+    body.data.calc_loop_triangles()
+    _c = np.array([tuple(sum((BV[i] for i in t.vertices), Vector()) / 3) for t in body.data.loop_triangles])
+    BODY1 = [Vector(p) for p in rb.carry(_c, _sb, _sa)[0]]
+    print(f"OUT {BODY_TYPE}: garment rules at Body Type 1's places ({SOURCE}), body rules through {MAP}")
+
+
+def at1(tri, c):
+    """A body triangle's centre at the same spot of Body Type 1's skin."""
+    return c if BODY1 is None else BODY1[tri.index]
+
+
+# ------------------------------------------------------------------ body sources
 
 
 def share(i, bones):
@@ -138,11 +214,13 @@ no_arm, no_forearm = no(ARM_BONES), no(FOREARM_BONES)
 SOURCES = {
     "upper": sl.SkinSource(body, no_forearm, BW, BV),
     "lower": sl.SkinSource(body, no_arm, BW, BV),
-    "L": sl.SkinSource(body, lambda t, c: no_arm(t, c) and c.x > 0 and c.z < 1.0, BW, BV),
-    "R": sl.SkinSource(body, lambda t, c: no_arm(t, c) and c.x < 0 and c.z < 1.0, BW, BV),
+    "L": sl.SkinSource(body, lambda t, c: no_arm(t, c) and c.x > 0 and at1(t, c).z < 1.0, BW, BV),
+    "R": sl.SkinSource(body, lambda t, c: no_arm(t, c) and c.x < 0 and at1(t, c).z < 1.0, BW, BV),
     # The shoulder bows' tails: the upper arm and shoulder on their own side, never the forearm.
-    "armL": sl.SkinSource(body, lambda t, c: no_forearm(t, c) and c.x > 0.06 and c.z > 1.25, BW, BV),
-    "armR": sl.SkinSource(body, lambda t, c: no_forearm(t, c) and c.x < -0.06 and c.z > 1.25, BW, BV),
+    "armL": sl.SkinSource(body, lambda t, c: no_forearm(t, c) and at1(t, c).x > 0.06 and at1(t, c).z > 1.25,
+                          BW, BV),
+    "armR": sl.SkinSource(body, lambda t, c: no_forearm(t, c) and at1(t, c).x < -0.06 and at1(t, c).z > 1.25,
+                          BW, BV),
 }
 
 
@@ -168,8 +246,9 @@ class Union:
 
 
 def smooth_weights(obj, weights, test, iters, alpha):
-    """Laplacian smoothing over the mesh's edges for the vertices whose rest position passes test."""
-    V = sl.world_verts(obj)
+    """Laplacian smoothing over the mesh's edges for the vertices whose Body Type 1 rest position passes
+    test."""
+    V = REST1[obj.name]
     nb = [[] for _ in V]
     for e in obj.data.edges:
         a, b = e.vertices
@@ -221,13 +300,13 @@ def bow_weights(obj, vest_name):
     the vest and the arm skin is nearer, a Gaussian average along the tail evens the switch from vest to
     arm, and the result is blended in from the knot's weights by the distance from the knot."""
     from mathutils.kdtree import KDTree
-    V = sl.world_verts(obj)
+    V, V1 = sl.world_verts(obj), REST1[obj.name]
     vest = Union([vest_name])
     tail = region_verts(obj, {BOW_TAIL_REGION})
     knot = sorted(region_verts(obj, {BOW_KNOT_REGION}))
-    kd = KDTree(len(knot))
+    kd = KDTree(len(knot))                     # distances from the knot along the tail: Body Type 1's
     for j, i in enumerate(knot):
-        kd.insert(V[i], j)
+        kd.insert(V1[i], j)
     kd.balance()
     # The knot and loops move as one: the vest's weights under the knot's centre. Per-vertex copies bent the
     # knot round the shoulder in arms-up-100 and its slit closed on the tails (12-44 crossings).
@@ -246,9 +325,9 @@ def bow_weights(obj, vest_name):
     # knot with exactly the knot's weights (smoothing after the blend pulled arm weights into the knot's
     # slit, and the knot and tails crossed in arms-up-100).
     tail = sorted(tail)
-    smoothed = sl.spatial_smooth([V[i] for i in tail], [surface[i] for i in tail], TAIL_SIGMA)
+    smoothed = sl.spatial_smooth([V1[i] for i in tail], [surface[i] for i in tail], TAIL_SIGMA)
     for i, ws in zip(tail, smoothed):
-        t = sl.smooth((kd.find(V[i])[2] - TAIL_FROM_KNOT[0]) / (TAIL_FROM_KNOT[1] - TAIL_FROM_KNOT[0]))
+        t = sl.smooth((kd.find(V1[i])[2] - TAIL_FROM_KNOT[0]) / (TAIL_FROM_KNOT[1] - TAIL_FROM_KNOT[0]))
         out[i] = sl.finish(sl.add(sl.add({}, out[i], 1.0 - t), ws, t))
     print(f"OUT DOR_VestBows tails: {on_arm} of {len(tail)} vertices nearer the arm than the vest")
     return out
@@ -278,6 +357,8 @@ if bpy.context.object and bpy.context.object.mode != "OBJECT":
     bpy.ops.object.mode_set(mode="OBJECT")
 results = {}
 for name, (kind, src) in PIECES.items():
+    if ONLY is not None and name not in ONLY:
+        continue
     obj = bpy.data.objects[name]
     V = sl.world_verts(obj)
     if kind == "body":
@@ -291,9 +372,14 @@ for name, (kind, src) in PIECES.items():
         w = [sl.finish(u.nearest(p)[1]) for p in V]
     elif kind == "frill":
         u = Union([src])
+        so = bpy.data.objects[src]                 # the blend's distance off the shorts: Body Type 1's
+        so.data.calc_loop_triangles()
+        tree1 = BVHTree.FromPolygons(REST1[src], [tuple(t.vertices) for t in so.data.loop_triangles],
+                                     all_triangles=True)
         w = []
-        for p in V:
-            d, ws = u.nearest(p)
+        for p, p1 in zip(V, REST1[name]):
+            ws = u.nearest(p)[1]
+            d = tree1.find_nearest(p1)[3]
             t = sl.smooth((d - FRILL_BLEND[0]) / (FRILL_BLEND[1] - FRILL_BLEND[0]))
             w.append(sl.finish(sl.add(sl.add({}, ws, 1.0 - t), body_weights(p, "leg"), t) if t > 0 else ws))
     elif kind == "bow":

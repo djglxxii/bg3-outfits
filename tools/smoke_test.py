@@ -37,11 +37,13 @@ def main():
             "colors": {"Cloth_Secondary": [1, 0.1, 0.2]}, "mask_slots": ["Thighs", "Underwear_Bra"]}))
         pak = build(project)
         paths = verify_pak(pak, manifest)
-        assert len(paths) == 19, paths
+        # Both bodies read art/textures/*.png, so they share one DDS set named after HUM_F.
+        assert len(paths) == 15, paths
         for body in ("HUM_F", "HUM_M"):
             assert f"Public/ToolchainSmoke/Assets/{body}_ARM_ToolchainSmoke_Body.GR2" in paths
-            for kind in ("BM", "NM", "PM", "MSK"):
-                assert f"Public/ToolchainSmoke/Assets/{body}_{kind}.DDS" in paths
+        for kind in ("BM", "NM", "PM", "MSK"):
+            assert f"Public/ToolchainSmoke/Assets/HUM_F_{kind}.DDS" in paths
+            assert f"Public/ToolchainSmoke/Assets/HUM_M_{kind}.DDS" not in paths
         for bank in ("Visuals", "Materials", "Textures"):
             internal = f"Public/ToolchainSmoke/Content/[PAK]_ToolchainSmoke/{bank}.lsf"
             assert internal in paths
@@ -52,6 +54,12 @@ def main():
             assert tree.findall(f"./region[@id='{bank[:-1]}Bank']/node/children/node")
             if bank == "Materials":
                 assert tree.find("./region[@id='MaterialPresetBank']") is not None
+                used = [sorted(p.find("attribute[@id='ID']").get("value") for p in m.iter("node")
+                               if p.get("id") == "Texture2DParameters")
+                        for m in tree.findall("./region[@id='MaterialBank']/node/children/node")]
+                assert len(used) == 2 and used[0] == used[1] and len(used[0]) == 4, used
+            if bank == "Textures":
+                assert len(tree.findall("./region[@id='TextureBank']/node/children/node")) == 4
             if bank == "Visuals":
                 assert tree.find(".//node[@id='VertexColorMaskSlots']/attribute[@value='Thighs']") is not None
         internal = f'Public/ToolchainSmoke/RootTemplates/{manifest["template_uuid"]}.lsf'

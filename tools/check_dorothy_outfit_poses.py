@@ -1,14 +1,21 @@
 """Pose tests for the skinned Dorothy clothes (stage 4). Never saves.
 
   blender.cmd --background reference/game/workbench/dorothy.blend --python-exit-code 1
-      --python tools/check_dorothy_outfit_poses.py -- json=<path> [poses=a,b,...]
+      --python tools/check_dorothy_outfit_poses.py -- json=<path> [poses=a,b,...] [body=HUM_FS]
+
+body=HUM_FS checks the Body Type 2 workbench (dorothy-fs.blend, tools/refit_to_body.py): its body, and the
+stocking-fold heights raised by 9.4 mm, the difference in where the visible leg starts (95.4 vs 104.8 mm).
 
 - check_garment on the fifteen v2 pieces joined (structure, weights, rest fit), no poses;
 - per pose: vertices > 1.5 mm inside the visible body (the body minus the knees/shins masks, doubles
   merged; faces on its cut edges excluded), surface crossings with it, crossings between pieces and
   within each piece, each with its depth in mm and up to three rest positions;
 - footless stockings (2026-11-17): the feet show, so per pose also how far the stocking's lower fold
-  reaches below the hidden shins' lower edge along each shin (seam_cover_mm; negative = a gap).
+  reaches below the hidden shins' lower edge along each shin (seam_cover_mm; negative = a gap);
+- the visible body's own self-crossings per pose (body_self), to tell the body's residue from the clothes'.
+
+anim=<LSLib DAE> times=t1,t2,... [anim_tag=run] adds poses sampled from a vanilla animation (tools/anim_poses.py),
+named <anim_tag>-<time>, e.g. the run loop's swing (Body Type 2 plan §17, 2026-11-20).
 The v1 results (14 pieces, 2026-11-15) are in git history of projects/dorothy-outfit/review/
 outfit-stage4-check.json. Moved from a session scratchpad into tools/ for the redo (2026-11-18)."""
 import json
@@ -28,7 +35,9 @@ PIECES = ["DOR_Stockings", "DOR_StockingBows", "DOR_Garters", "DOR_GarterHardwar
           "DOR_CorsetLace", "DOR_Vest", "DOR_VestBows", "DOR_Studs"]
 MASKED = (15, 36)                 # knees, shins (the footless stockings leave the feet shown)
 rig = bpy.data.objects["Armature"]
-body = bpy.data.objects["HUM_F_NKD_Body_A_Mesh"]
+BODY_TYPE = opts.get("body", "HUM_F")
+body = bpy.data.objects[f"{BODY_TYPE}_NKD_Body_A_Mesh"]
+FOLD_Z, SEAM_Z = {"HUM_F": (0.0875, 0.13), "HUM_FS": (0.0969, 0.1394)}[BODY_TYPE]
 sc = bpy.context.scene.collection
 
 
@@ -102,14 +111,21 @@ POSES.update({
 })
 if "poses" in opts:
     POSES = {k: v for k, v in POSES.items() if k in opts["poses"].split(",") or k == "rest"}
+if "anim" in opts:
+    from pathlib import Path
+    sys.path.insert(0, str(Path(r"C:\src\Outfits") / "tools"))
+    import anim_poses
+    _skel, _anim = anim_poses.Skeleton(BODY_TYPE), anim_poses.Animation(Path(opts["anim"]))
+    for _t in map(float, opts["times"].split(",")):
+        POSES[f"{opts.get('anim_tag', 'anim')}-{_t:.2f}"] = anim_poses.world_deltas(_skel, _anim, _t)
 
 KEYS = {n: [(round(v.co.x, 6), round(v.co.y, 6), round(v.co.z, 6)) for v in bpy.data.objects[n].data.vertices]
         for n in PIECES}
 REST = {n: [bpy.data.objects[n].matrix_world @ v.co for v in bpy.data.objects[n].data.vertices] for n in PIECES}
 REST_VIS = [vis.matrix_world @ v.co for v in vis.data.vertices]
 SEAM = sorted({v for p in vis.data.polygons for ek in p.edge_keys if cnt[ek] == 1 for v in ek
-               if REST_VIS[v].z < 0.13})
-FOLD = [i for i, p in enumerate(REST["DOR_Stockings"]) if p.z < 0.0875]
+               if REST_VIS[v].z < SEAM_Z})
+FOLD = [i for i, p in enumerate(REST["DOR_Stockings"]) if p.z < FOLD_Z]
 ANKLE_X = (rig.matrix_world @ b["Ankle_L"].head_local).x
 print(f"OUT seam verts {len(SEAM)} (z {min(REST_VIS[i].z for i in SEAM):.4f}-{max(REST_VIS[i].z for i in SEAM):.4f}),"
       f" stocking fold verts {len(FOLD)}; Ankle_L at x {ANKLE_X:.3f}")
@@ -152,8 +168,15 @@ try:
             pb.rotation_quaternion = Quaternion((1, 0, 0, 0))
             pb.location = Vector()
             pb.scale = Vector((1, 1, 1))
-        for bone, axis, deg in moves:
-            ns["_rotate"](rig, bone, axis, deg)
+        if isinstance(moves, dict):                  # sampled from a game animation
+            anim_poses.apply(rig, moves)
+            pb = rig.pose.bones
+            res_knee = {s: round(math.degrees((pb["Knee_" + s].head - pb["Hip_" + s].head).angle(
+                pb["Ankle_" + s].head - pb["Knee_" + s].head)), 1) for s in "LR"}
+            print(f"OUT {name}: knee bend L {res_knee['L']}, R {res_knee['R']}")
+        else:
+            for bone, axis, deg in moves:
+                ns["_rotate"](rig, bone, axis, deg)
         bpy.context.view_layer.update()
         dg = bpy.context.evaluated_depsgraph_get()
         BV, BT = evaluated(vis, dg)
@@ -166,6 +189,16 @@ try:
         M = {n: evaluated(bpy.data.objects[n], dg) for n in PIECES}
         T = {n: BVHTree.FromPolygons(V, F, all_triangles=True) for n, (V, F) in M.items()}
         res = {"inside": {}, "body_x": {}, "pieces_x": {}, "self_x": {}, "seam_cover_mm": {}}
+        # The visible body's own self-crossings (Body Type 2 plan, stage D, 2026-11-20): the residue a garment
+        # on its skin can't avoid. Count, then the 5 cm cells (rest positions) with the most pairs.
+        bset = [set(t) for t in BT]
+        bself = [(i, j) for i, j in btree.overlap(btree) if i < j and not (bset[i] & bset[j])]
+        cells = {}
+        for i, _ in bself:
+            c = tuple(round(x / 0.05) * 0.05 for x in sum((REST_VIS[k] for k in BT[i]), Vector()) / 3)
+            cells[c] = cells.get(c, 0) + 1
+        res["body_self"] = (len(bself), [(tuple(round(x, 2) for x in c), k)
+                                         for c, k in sorted(cells.items(), key=lambda e: -e[1])[:4]])
         for s in (1, -1):
             sfx = "_L" if ANKLE_X * s > 0 else "_R"
             pb = rig.pose.bones
@@ -214,7 +247,7 @@ try:
                             deepest(M[m][0], M[m][1], [j for _, j in pairs], T[n]))
                     res["pieces_x"][f"{n[4:]} x {m[4:]}"] = (len(pairs), d, where(n, [i for i, _ in pairs], M))
         results[name] = res
-        print(f"OUT {name}: seam cover {res['seam_cover_mm']} | inside {res['inside']} | body x {res['body_x']} | pieces x {res['pieces_x']} | self {res['self_x']}")
+        print(f"OUT {name}: seam cover {res['seam_cover_mm']} | inside {res['inside']} | body x {res['body_x']} | pieces x {res['pieces_x']} | self {res['self_x']} | body self {res['body_self']}")
 finally:
     for pb in rig.pose.bones:
         mode, q, loc, scl = saved[pb.name]

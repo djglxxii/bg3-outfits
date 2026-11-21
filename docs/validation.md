@@ -208,6 +208,78 @@ The last complete run (12:53) gave these results:
 The sneakers still need remodelling, and dye swaps and MSK channels other than
 `Cloth_Secondary` remain untested in game.
 
+## Derethee Body Type 2, 1.1.0.0, synced 2026-11-20
+
+The user: "go ahead with stage G" (`projects/dorothy/review/body-type-2-plan.md` §5 G, §16).
+
+- **Build:** `bundle.json` 1.1.0.0 (Version64 36169534507319296), above the Toolkit's
+  1.0.0.30. 64 files, 59.2 MB. Each item has a HUM_F and a HUM_FS visual; the two bodies
+  share one texture set.
+- **Sync:** applied once, with BG3 and the Toolkit closed.
+  - New: the three `HUM_FS_ARM_*_Body.GR2` meshes. Changed: `GUI/metadata.lsf` and the
+    usual 17 LSF files. The other 43 files match, the textures among them. Nothing removed.
+  - `meta.lsx` takes Version64 1.1.0.0 from the build.
+  - Backup: `projects/dorothy/toolkit-backup/20261120-215314/`.
+- **Publish Local 1.1.0.1** (the user, 21:56): 63 files, ours minus the top-level `.loca`.
+  It is the only Derethee pak in the Mods folder.
+  - Only `GUI/metadata.lsf` and `meta.lsx` differ. `meta.lsx` has Version64 1.1.0.1
+    (36169534507319297), MD5 `9019ae9c…`, `PublishHandle` 6541643 and the two `Script`
+    entries.
+  - The six meshes are there, HUM_F and HUM_FS for each item. The logo is byte-identical
+    to the items image. The tooltips still name Body Type 1 only (stage H).
+  - The profile entry was raised from 1.0.0.31 to 1.1.0.1, with the meta's MD5, and BG3
+    and the Toolkit closed. 38 entries; the other 37 and every byte outside ours are
+    unchanged. Backup: `projects/dorothy/dist/deployment-backups/20261120-215734/`.
+- **In game, 1.1.0.1:** the user: "That's almost perfect. The only problem I'm seeing is,
+  when the character runs, the stockings are clipping inside the popliteal region", "very
+  slight clipping. I almost didn't notice it."
+- **Fix, 1.1.0.2** (`projects/dorothy/review/body-type-2-plan.md` §17): the stockings'
+  smoothing behind the knee on Body Type 2 goes from 12 passes to 4. In the game's own run
+  frames the exposed skin halves, to within Body Type 1's range. Only the Body Type 2 clothes
+  mesh changed. Synced to the Toolkit with BG3 and the Toolkit closed; backup
+  `projects/dorothy/toolkit-backup/20261120-221920/`. The 1.1.0.1 pak is backed up in
+  `projects/dorothy/dist/deployment-backups/20261120-221919-publish-local-1.1.0.1/`.
+- **Publish Local 1.1.0.3** (the user, 22:21): 63 files; only `GUI/metadata.lsf` and
+  `meta.lsx` differ from ours (Version64 1.1.0.3, MD5 `936621dd…`, `PublishHandle` 6541643,
+  two `Script` entries). The Body Type 2 clothes GR2 differs from 1.1.0.1's, as intended.
+  - Profile entry raised from 1.1.0.1 to 1.1.0.3, with BG3 and the Toolkit closed.
+    Backup: `projects/dorothy/dist/deployment-backups/20261120-222224/`.
+  - The game had rewritten the profile at 22:01, during the 1.1.0.1 test, down to 6 entries
+    from 38: GustavX, Bounty Board, Derethee, More Hirelings 2 and its Companion Pack, and
+    Tutorial Chest: Camped Out. The other 32 mods' paks are still installed. The user had
+    trimmed it on purpose for a new test character. Left as found; the 38-entry profile is in
+    `deployment-backups/20261120-215734/`.
+- **In game, 1.1.0.3** (a new test character): the user: "I don't see anything wrong with it
+  now. Even body type 1, I checked it and if there's any clipping it's not noticeable."
+  Body Type 2's knee fix holds when running, and Body Type 1 is unchanged.
+- **Races, 1.1.0.3** (the user):
+  - Karlach looks fine. That confirms she reaches the Human Strong Female visual in game
+    (Tiefling Karlach → Tiefling Female Strong → Human Strong Female).
+  - A Body Type 2 drow looks fine.
+  - Lae'zel shows the standard camp clothes: githyanki keep the parent's vanilla visual, as
+    planned (out of scope).
+  - A female half-orc shows severe clipping. She gets the Human Strong Female mesh through
+    `DefaultParent`, but her body doesn't match it. The user isn't concerned; the listing
+    leaves half-orcs out.
+- **Not yet:** stage H's text (the tooltips and description still name Body Type 1 only),
+  and the mod.io update, which waits for the user's request.
+
+## Derethee on mod.io, 1.0.0.31, published 2026-11-20
+
+Found at the stage G sync: the user had pressed Publish after the 1.0.0.30 audit.
+
+- The Toolkit's `meta.lsx` had Version64 1.0.0.31 and `PublishHandle` 6541643 (the mod.io
+  ID). The Mods-folder pak is dated 15:00 and carries the same: 60 files, MD5
+  `55c717f7…`, the same as 1.0.0.30's.
+- **Audit:** every one of its 60 files is byte-identical to the Toolkit workspace as it stood
+  before the 1.1.0.0 sync (the unchanged files in place, the replaced ones from the sync's
+  backup). So the upload is the audited 1.0.0.30 content with the publish's `meta.lsx`. This
+  is the local copy the Toolkit wrote; the file mod.io serves wasn't downloaded.
+- The profile already named 1.0.0.31 with the handle (the game rewrote `modsettings.lsx`
+  at 15:51).
+- Backup of that pak and the profile, before Publish Local replaces the pak:
+  `projects/dorothy/dist/deployment-backups/20261120-215437-modio-1.0.0.31/`.
+
 ## Derethee items thumbnail, 1.0.0.29, built 2026-11-20
 
 The user: "I think I'd rather have `Derethee-items-explained-1920x1080.png` as the
