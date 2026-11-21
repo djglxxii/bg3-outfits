@@ -43,6 +43,17 @@ links to them:
 
 ## Entries
 
+### 2026-11-21 · Tooling · The public blender-skills set adds nothing for BG3 outfits
+`arjun988/blender-skills` (MIT, 95 skills, commit 904f095) holds short guides for any game engine (Unreal,
+Unity, Godot), written for driving a live Blender through MCP. Ours already cover what applies to clothing,
+with measured BG3 rules. Several of its defaults are wrong here: OpenGL normals and ORM packing (BG3 has its own
+NM and PM packing), soft pin falloff (the game's `COLOR_0` cloth pins are 0 or 1), AgX for material review (our
+review renders use Standard). Its broad triggers (texture, UV, cloth, garment) would also compete with
+`bg3-outfit-blender` in this repo. Not worth importing [mine].
+- Evidence: read 2026-11-21: cloth-sim, uv-workflow, texture-workflow, rigging, character-artist, qa-review and
+  `references/reference-image-match.md` in full, the rest skimmed
+- Status: open
+
 ### 2026-11-20 · Toolkit and release · The mod.io status call can hang; read the release from the Toolkit
 `bg3_modio` status for Derethee sent no response for 30 minutes and was aborted, which blocked the session. The
 mod.io ID and uploaded version are in the Toolkit workspace's `meta.lsx` (`PublishHandle`, Version64) and the
