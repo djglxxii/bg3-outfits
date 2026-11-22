@@ -208,6 +208,38 @@ The last complete run (12:53) gave these results:
 The sneakers still need remodelling, and dye swaps and MSK channels other than
 `Cloth_Secondary` remain untested in game.
 
+## Derethee halfling text, 1.1.0.11, synced 2026-11-22
+
+Stage H (`projects/dorothy/review/halfling-plan.md` §17). The user: "Proceed to stage h".
+
+- **Tooltips**, under their existing handles: the corset, both boots and the bag now end "fitted for
+  Body Types 1 and 2 (humans, elves, half-elves, drow and tieflings) and for female gnomes and
+  halflings". `english.xml` keeps its 8 handles; only these four texts changed.
+- **Mod Manager description** (`bundle.json`, 247 characters), also the mod.io summary: "…satin
+  corset, studded denim, stockings and two pairs of boots. For Body Types 1 and 2 (humans, elves,
+  half-elves, drow, tieflings), female gnomes and halflings. In the Tutorial Chest." It drops "a" and
+  "ribboned" to make room, the cut drafted in the listing's review question 11 [mine].
+- **Listing** (`projects/dorothy/publishing/modio-listing.md`, HTML regenerated): the Halfling tag
+  (read on mod.io's BG3 filter list 2026-11-22, beside Gnome), "female gnomes and halflings" in
+  "Good to know" and the 1.1 update note, and the halfling in-game pass under review question 1.
+- **Build:** `bundle.json` 1.1.0.11 (Version64 36169534507319307), above the Toolkit's 1.1.0.10.
+  70 files. 70 unit tests pass. Only text changed.
+- **Sync:** dry run, then applied once with BG3 and the Toolkit closed. Changed: `english.xml`,
+  `GUI/metadata.lsf` and the usual 17 LSF files; 51 match, every mesh and texture among them. A
+  second dry run: 69 match. Backup: `projects/dorothy/toolkit-backup/20261122-145924/`.
+- **Publish Local 1.1.0.12** (the user, 15:01): 69 files, ours minus the top-level `.loca`.
+  - Only `GUI/metadata.lsf` and `meta.lsx` differ. `meta.lsx` has Version64 1.1.0.12
+    (36169534507319308), MD5 `2aacf728…`, `PublishHandle` 6541643, the two `Script` entries and
+    the new description, identical to `bundle.json`'s. Its `FileSize` (61,186,840) is still 1.1.0.8's
+    (this pak: 63,820,053).
+  - The four tooltips carry the new text. The logo is byte-identical to `art/modio`.
+  - Profile entry raised from 1.1.0.10 to 1.1.0.12, with the meta's MD5, and BG3 and the Toolkit
+    closed. 9 entries: the profile had been rewritten after 14:37 (38 entries then; the 14:37 backup
+    keeps them). The other 8 and every byte outside ours are unchanged. Backup:
+    `projects/dorothy/dist/deployment-backups/20261122-150225/`.
+- **Not yet:** a look at a tooltip in game, and the mod.io release of Body Type 2, gnomes and
+  halflings, which the user publishes.
+
 ## Derethee halfling female, 1.1.0.9, synced 2026-11-22
 
 Stage G (`projects/dorothy/review/halfling-plan.md` §15-16). The user: "I'll create a new one. Just get it

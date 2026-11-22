@@ -932,3 +932,26 @@ You said "I'll create a new one. Just get it everything in place for a publish l
 **Next: stage H, text**, on request: halflings in the tooltips, the Mod Manager description (247 of 250
 characters now, so it needs rewording again) and the listing. Then the release of Body Type 2, the gnome and the
 halfling together on mod.io, which you publish.
+
+## 17. Stage H: text (2026-11-22)
+
+You said "Proceed to stage h". Details are in `docs/validation.md`, "Derethee halfling text, 1.1.0.11".
+
+- Tooltips (corset, both boots, bag): "…fitted for Body Types 1 and 2 (humans, elves, half-elves, drow and
+  tieflings) and for female gnomes and halflings."
+- Mod Manager description and mod.io summary, 247 of 250 characters: "Derethee's camp outfit from The Wizard of
+  Odd's YouTube shorts: satin corset, studded denim, stockings and two pairs of boots. For Body Types 1 and 2
+  (humans, elves, half-elves, drow, tieflings), female gnomes and halflings. In the Tutorial Chest." [mine: the
+  cut drafted in the listing's review question 11, dropping "a" and "ribboned"].
+- Listing: the Halfling tag (on mod.io's BG3 race filter, read 2026-11-22), "female gnomes and halflings" on the
+  page and in the 1.1 update note, and your in-game pass under review question 1. A further race would need
+  another cut to the summary.
+- Build 1.1.0.11, synced to the Toolkit: `english.xml`, the metadata and the usual 17 LSF files changed; every
+  mesh and texture already matched.
+
+- Your Publish Local, 1.1.0.12: the pak matches our build except the Toolkit's own `GUI/metadata.lsf` and
+  `meta.lsx`, and it has no top-level `.loca`. Its description and tooltips are the new text. The profile entry
+  was raised to 1.1.0.12.
+
+**Next:** the release of Body Type 2, gnomes and halflings on mod.io, which you publish (the steps are in
+`docs/windows-workflow.md#release-on-modio`).
