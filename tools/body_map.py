@@ -25,13 +25,15 @@ Output (derived from the local Larian extracts, so it stays in the ignored refer
   python tools/body_map.py HUM_F HUM_FS
   python tools/body_map.py HUM_F GNO_F --bone-scale
 
+It takes exactly two body names, both extracted to reference/game/bodies/, and --bone-scale; anything else
+stops with the usage before any file is written (--help prints it).
+
 --bone-scale stretches the skeleton warp along each bone (skeleton_warp), for a body whose limbs are a different
 length. Without it the gnome map anchored 81.6% and turned 446 triangles over; with it, 93.0% and 24
 (projects/dorothy/review/gnome-plan.md §8). HUM_FS is mapped without it, as released.
 """
 import heapq
 import json
-import sys
 from pathlib import Path
 
 import numpy as np
@@ -389,6 +391,36 @@ def closest_on_triangle(p, a, b, c):
     return a + ab * (vb * denom) + ac * (vc * denom)
 
 
+def parse_args(argv=None):
+    """Exactly two body names and --bone-scale. Anything else (a typo, a missing name, --help) stops
+    here, before any file is written: the old loose parsing rebuilt the default HUM_F -> HUM_FS map
+    over the local copy for any arguments it didn't read (docs/developer-handbook.md, 2026-11-22)."""
+    import argparse
+    p = argparse.ArgumentParser(
+        prog="tools/body_map.py", allow_abbrev=False, description=__doc__.split("\n")[0],
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+        epilog="examples:\n  python tools/body_map.py HUM_F HUM_FS\n  python tools/body_map.py HUM_F GNO_F --bone-scale\n"
+               "Writes reference/game/bodies/map_<SOURCE>_<TARGET>.npz.")
+    p.add_argument("source", help="the body the outfit is fitted to, e.g. HUM_F")
+    p.add_argument("target", help="the body to map it onto, e.g. HUM_FS or GNO_F")
+    p.add_argument("--bone-scale", action="store_true",
+                   help="stretch the skeleton warp along each bone, for a body whose limbs are a different "
+                        "length (the gnome and halfling); HUM_FS is mapped without it, as released")
+    args = p.parse_args(argv)
+    if args.source == args.target:
+        p.error("the source and target must be different bodies")
+    for name in (args.source, args.target):
+        path = BODIES / name / f"{name}_NKD_Body_A.gltf"
+        if not path.is_file():
+            p.error(f"no reference body {name}: {path} is missing "
+                    f"(extract it with: python outfit.py reference --bodies {name})")
+    return args
+
+
+def main(argv=None):
+    args = parse_args(argv)
+    build(args.source, args.target, bone_scale=args.bone_scale)
+
+
 if __name__ == "__main__":
-    args = [x for x in sys.argv[1:] if not x.startswith("--")]
-    build(*(args[:2] if len(args) >= 2 else ("HUM_F", "HUM_FS")), bone_scale="--bone-scale" in sys.argv)
+    main()

@@ -220,8 +220,9 @@ python outfit.py reference --bodies HUM_F HUM_M HUM_FS HUM_MS --blend
 python outfit.py blender reference/game/bodies/HUM_F/HUM_F_reference.blend
 ```
 
-Name every body you need in one call: `--bodies` rewrites `reference/game/bodies/manifest.json`
-with only the bodies named (`--bodies GNO_F` left one record; the other bodies' extracts stay).
+`reference/game/bodies/manifest.json` records each extracted body's pak path and SHA-256.
+`--bodies` replaces the records of the bodies named and keeps the others while their GR2 is still
+there, so bodies can be extracted one at a time.
 Bodies of other races are fitted by refitting a finished outfit (the skill's
 `references/other-bodies.md`); their measurements are in `docs/outfit-art-workflow.md` §1,
 "Bodies fitted so far".

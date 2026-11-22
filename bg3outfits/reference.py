@@ -55,28 +55,66 @@ def extract(package: str, internal: str, destination: Path) -> Path:
     return dest
 
 
+def body_file(body: str) -> str:
+    return body + "_NKD_Body_A.GR2"
+
+
+def vanilla_body(listing, body: str) -> str:
+    """The one vanilla naked body of `body` in Models.pak's listing (creature bodies excluded)."""
+    matches = [p for p in listing if PurePosixPath(p).name == body_file(body)
+               and "/_Models/" in p and "/_Creatures/" not in p]
+    if len(matches) != 1:
+        raise ValueError(f"Expected one vanilla body for {body}; found {matches}")
+    return matches[0]
+
+
+def body_record(body: str, internal: str, dest: Path) -> dict:
+    return {"body": body, "pak": "Models.pak", "path": internal,
+            "sha256": hashlib.sha256(dest.read_bytes()).hexdigest()}
+
+
+def read_body_records(folder: Path) -> list[dict]:
+    manifest = folder / "manifest.json"
+    if not manifest.is_file():
+        return []
+    try:
+        records = json.loads(manifest.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as error:
+        raise ValueError(f"Can't read {manifest} ({error}); fix or delete it, then extract again") from None
+    if not isinstance(records, list) or not all(isinstance(r, dict) and r.get("body") for r in records):
+        raise ValueError(f"{manifest} isn't a list of body records; fix or delete it, then extract again")
+    return records
+
+
+def merge_body_records(previous: list[dict], extracted: list[dict], folder: Path) -> list[dict]:
+    """The manifest after an extraction: the bodies just extracted, plus each earlier record whose GR2 is
+    still in the folder, sorted by body. Writing only the bodies named dropped the others' records
+    (`--bodies GNO_F` left one; docs/developer-handbook.md, 2026-11-21)."""
+    named = {r["body"] for r in extracted}
+    kept = [r for r in previous
+            if r["body"] not in named and (folder / r["body"] / body_file(r["body"])).is_file()]
+    return sorted(kept + extracted, key=lambda r: r["body"])
+
+
 def bodies(prefixes: list[str], *, convert=True) -> list[Path]:
     listing = index("Models")
     folder = ROOT / "reference/game/bodies"
+    previous = read_body_records(folder)
     records = []
     files = []
     for body in prefixes:
         if body not in RACES:
             raise ValueError(f"Unsupported body prefix: {body}")
-        filename = body + "_NKD_Body_A.GR2"
-        matches = [p for p in listing if PurePosixPath(p).name == filename
-                   and "/_Models/" in p and "/_Creatures/" not in p]
-        if len(matches) != 1:
-            raise ValueError(f"Expected one vanilla body for {body}; found {matches}")
-        dest = extract("Models", matches[0], folder / body / filename)
+        internal = vanilla_body(listing, body)
+        dest = extract("Models", internal, folder / body / body_file(body))
         if convert:
             divine("-a", "convert-model", "-s", dest.resolve(), "-d", dest.with_suffix(".gltf").resolve(),
                    "-i", "gr2", "-o", "gltf", "-e", "flip-uvs")
-        records.append({"body": body, "pak": "Models.pak", "path": matches[0],
-                        "sha256": hashlib.sha256(dest.read_bytes()).hexdigest()})
+        records.append(body_record(body, internal, dest))
         files.append(dest)
     folder.mkdir(parents=True, exist_ok=True)
-    (folder / "manifest.json").write_text(json.dumps(records, indent=2) + "\n", encoding="utf-8")
+    merged = merge_body_records(previous, records, folder)
+    (folder / "manifest.json").write_text(json.dumps(merged, indent=2) + "\n", encoding="utf-8")
     return files
 
 

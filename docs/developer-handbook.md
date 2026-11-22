@@ -223,7 +223,9 @@ UV positions shared with Body Type 1, but the body map still anchored 93.5% with
 Any arguments it doesn't parse fall back to the default HUM_F to HUM_FS map, which it rebuilds and
 writes over the local copy. Read its docstring instead. The rebuilt copy gave the released numbers.
 - Evidence: `projects/dorothy/review/halfling-plan.md` §8
-- Status: folded into the skill's references/other-bodies.md (Tools); a code fix is proposed (2026-11-22)
+- Status: folded into the skill's references/other-bodies.md (Tools) (2026-11-22); fixed 2026-11-22:
+  `body_map.py` now takes exactly two extracted bodies and `--bone-scale`, and stops on anything else
+  before writing (`tests/test_outfits.py`, `BodyReferenceToolTests`)
 
 ### 2026-11-22 · Working with the user · Say "female", not "women", for the bodies
 The user's wording for the bodies an item fits: "female gnomes", "female half-orcs", not "gnome
@@ -529,7 +531,9 @@ torso keep 0.9–1.1 of their size, and 30–39 mm details on the trouser legs s
 the HUM_F record went. The extracts themselves stay. Name every body you need in one call, or treat the manifest
 as the last call's record.
 - Evidence: [measured] the manifest before and after, 2026-11-21
-- Status: folded into docs/windows-workflow.md ("Fit and skin original art"); a code fix is proposed (2026-11-22)
+- Status: folded into docs/windows-workflow.md ("Fit and skin original art") (2026-11-22); fixed 2026-11-22:
+  `--bodies` now merges into the manifest (`bg3outfits/reference.py`, `merge_body_records`); the local
+  manifest was rebuilt from the six extracted bodies
 
 ### 2026-11-20 · Toolkit and release · The mod.io status call can hang; read the release from the Toolkit
 `bg3_modio` status for Derethee sent no response for 30 minutes and was aborted, which blocked the session. The

@@ -1,4 +1,7 @@
+import contextlib
 import copy
+import hashlib
+import io
 import json
 import struct
 import tempfile
@@ -18,6 +21,7 @@ from bg3outfits.generate import (write_generated, root_template, race_entries, l
                                  gustav_dependency)
 from bg3outfits.model import new_manifest, validate, version64, create_project, load as load_manifest, RACES
 from bg3outfits.reference import race_map, ZERO
+import bg3outfits.reference as reference_module
 from bg3outfits.icons import (icon_source, icon_files, icon_name, load_icon, scaled, sheet_index, sheet_bank,
                                build_icon, LOOSE, container_icon_source, container_icon_name, icon_cells)
 from bg3outfits.xmlio import attributes
@@ -1155,6 +1159,76 @@ class OutfitTests(unittest.TestCase):
         self.assertNotIn("<a", listing_html.inline("[x](javascript:alert(1))"))
         with self.assertRaisesRegex(ValueError, "no"):
             listing_html.description("# Listing\n\n## Short summary\n\nText.\n")
+
+
+class BodyReferenceToolTests(unittest.TestCase):
+    """The body tools must not overwrite local reference data on a mistyped or partial command."""
+
+    @staticmethod
+    def body_map():
+        spec = importlib.util.spec_from_file_location("body_map", Path(__file__).resolve().parents[1] / "tools/body_map.py")
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        return module
+
+    @unittest.skipUnless(importlib.util.find_spec("numpy"), "tools/body_map.py needs numpy")
+    def test_body_map_stops_on_arguments_it_does_not_take_before_building(self):
+        body_map = self.body_map()
+        with tempfile.TemporaryDirectory() as tmp:
+            bodies = Path(tmp)
+            for name in ("HUM_F", "GNO_F"):
+                (bodies / name).mkdir()
+                (bodies / name / f"{name}_NKD_Body_A.gltf").write_text("{}", encoding="utf-8")
+            with patch.object(body_map, "BODIES", bodies), patch.object(body_map, "build") as build:
+                # The old parsing rebuilt the default HUM_F -> HUM_FS map for every one of these.
+                for argv in ([], ["--help"], ["HUM_F"], ["HUM_F", "GNO_F", "--bonescale"], ["HUM_F", "GNO_F", "--bone"],
+                             ["HUM_F", "GNO_F", "HUM_FS"], ["HUM_F", "HUM_F"], ["HUM_F", "HFL_F"]):
+                    with self.subTest(argv=argv), contextlib.redirect_stdout(io.StringIO()), \
+                            contextlib.redirect_stderr(io.StringIO()), self.assertRaises(SystemExit):
+                        body_map.main(argv)
+                build.assert_not_called()
+                body_map.main(["HUM_F", "GNO_F", "--bone-scale"])
+                build.assert_called_once_with("HUM_F", "GNO_F", bone_scale=True)
+                build.reset_mock()
+                body_map.main(["HUM_F", "GNO_F"])
+                build.assert_called_once_with("HUM_F", "GNO_F", bone_scale=False)
+
+    def test_reference_bodies_keeps_the_records_of_bodies_not_named(self):
+        gnome = "Generated/Public/Shared/Assets/Characters/_Models/Gnomes/_Female/Resources/GNO_F_NKD_Body_A.GR2"
+        listing = {gnome: 5, "Generated/Public/Shared/Assets/Characters/_Models/_Creatures/X/GNO_F_NKD_Body_A.GR2": 5}
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            folder = root / "reference/game/bodies"
+            (folder / "HUM_F").mkdir(parents=True)
+            (folder / "HUM_F/HUM_F_NKD_Body_A.GR2").write_bytes(b"human")
+            old = [{"body": "HUM_M", "pak": "Models.pak", "path": "gone", "sha256": "0"},
+                   {"body": "HUM_F", "pak": "Models.pak", "path": "kept", "sha256": "1"},
+                   {"body": "GNO_F", "pak": "Models.pak", "path": "stale", "sha256": "2"}]
+            (folder / "manifest.json").write_text(json.dumps(old), encoding="utf-8")
+
+            def fake_extract(package, internal, dest):
+                dest.parent.mkdir(parents=True, exist_ok=True)
+                dest.write_bytes(b"gnome")
+                return dest
+
+            with patch.object(reference_module, "ROOT", root), \
+                    patch.object(reference_module, "index", return_value=listing), \
+                    patch.object(reference_module, "extract", side_effect=fake_extract):
+                files = reference_module.bodies(["GNO_F"], convert=False)
+            self.assertEqual(files, [folder / "GNO_F/GNO_F_NKD_Body_A.GR2"])
+            records = json.loads((folder / "manifest.json").read_text(encoding="utf-8"))
+            # GNO_F is replaced, HUM_F kept as it was, HUM_M dropped because its GR2 is gone.
+            self.assertEqual(records, [{"body": "GNO_F", "pak": "Models.pak", "path": gnome,
+                                        "sha256": hashlib.sha256(b"gnome").hexdigest()}, old[1]])
+
+            # A manifest it can't read stops the run before anything is extracted.
+            (folder / "manifest.json").write_text("not json", encoding="utf-8")
+            with patch.object(reference_module, "ROOT", root), \
+                    patch.object(reference_module, "index", return_value=listing), \
+                    patch.object(reference_module, "extract") as extract:
+                with self.assertRaisesRegex(ValueError, "fix or delete it"):
+                    reference_module.bodies(["GNO_F"], convert=False)
+                extract.assert_not_called()
 
 
 if __name__ == "__main__":

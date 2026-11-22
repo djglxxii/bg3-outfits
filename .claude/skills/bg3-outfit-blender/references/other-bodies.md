@@ -21,8 +21,8 @@ body · 8. Export and build · 9. In game
 
 Tools (body-independent unless named after an outfit):
 - `tools/body_map.py <SOURCE> <TARGET> [--bone-scale]`: a vertex-for-vertex map between two bodies that
-  share a base mesh. It reads no other flags. With fewer than two body names (`--help` included) it
-  rebuilds the default HUM_F to HUM_FS map over the local copy, so read its docstring instead.
+  share a base mesh, both extracted first (`outfit.py reference --bodies`). Any other arguments stop it
+  with the usage before a file is written; `--help` prints the usage.
 - `tools/refit_to_body.py`: carries an item's pieces through the map and saves a workbench for the
   target body. Its docstring explains each option.
 - `tools/keep_layer_clear.py`: keeps a layer's gap over a piece rebuilt after the refit (`--under=
