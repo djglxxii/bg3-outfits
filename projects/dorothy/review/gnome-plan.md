@@ -904,3 +904,21 @@ You said "I am home now. go ahead". Details are in `docs/validation.md`, "Dereth
 now, so it needs rewording) and the listing. Halflings come after (plan §1: BT2, gnome and halfling release
 together).
 
+## 16. Stage H: text (2026-11-22)
+
+You said "go ahead with stage H", then "Instead of 'women' just say 'female'". Details are in `docs/validation.md`,
+"Derethee gnome text, 1.1.0.7".
+
+- Tooltips (corset, both boots, bag): "…fitted for Body Types 1 and 2 (humans, elves, half-elves, drow and tieflings)
+  and for female gnomes."
+- Mod Manager description and mod.io summary, 247 of 250 characters: "Derethee's camp outfit from The Wizard of
+  Odd's YouTube shorts: a satin corset, studded denim, ribboned stockings and two pairs of boots. For Body Types 1
+  and 2 (humans, elves, half-elves, drow, tieflings) and female gnomes. In the Tutorial Chest." [mine: "studded
+  denim" replaces "studded denim vest and shorts" to make room].
+- Listing: the Gnome tag, "female gnomes" on the page and in the 1.1 update note, "female half-orcs". Review
+  question 11 has a 247-character summary for when halflings join.
+- Build 1.1.0.7, synced to the Toolkit. Your Publish Local, 1.1.0.8, audited: only the Toolkit's own two files differ,
+  and the tooltips and description are the new text. Profile entry raised to 1.1.0.8.
+- In game on 1.1.0.8 you re-checked the other female body types: "they all look correct."
+- Next: a look at a tooltip in game; then halflings (plan §1), and the release with Body Type 2 and gnomes together.
+

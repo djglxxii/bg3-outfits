@@ -208,6 +208,41 @@ The last complete run (12:53) gave these results:
 The sneakers still need remodelling, and dye swaps and MSK channels other than
 `Cloth_Secondary` remain untested in game.
 
+## Derethee gnome text, 1.1.0.7, synced 2026-11-22
+
+Stage H (`projects/dorothy/review/gnome-plan.md` §16). The user: "go ahead with stage H", then
+"Instead of 'women' just say 'female'".
+
+- **Tooltips**, under their existing handles: the corset, both boots and the bag say "fitted for
+  Body Types 1 and 2 (humans, elves, half-elves, drow and tieflings) and for female gnomes". The
+  module XML and the global LOCA carry the same text and handles.
+- **Mod Manager description** (`bundle.json`, 247 characters), also the mod.io summary: "…a satin
+  corset, studded denim, ribboned stockings and two pairs of boots. For Body Types 1 and 2 (humans,
+  elves, half-elves, drow, tieflings) and female gnomes. In the Tutorial Chest." It had 3
+  characters to spare, so "studded denim vest and shorts" became "studded denim" [mine].
+- **Listing** (`projects/dorothy/publishing/modio-listing.md`, HTML regenerated): the Gnome tag
+  (read on mod.io's BG3 filter list 2026-11-22), "female gnomes" in "Good to know" and the 1.1
+  update note, and "female half-orcs" for the half-orc line.
+- **Subraces:** `EquipmentRaces.lsx` has one Gnome Female race, so forest, deep and rock gnomes
+  wear the same fit [measured]. The test character's subrace wasn't recorded.
+- **Build:** `bundle.json` 1.1.0.7 (Version64 36169534507319303), above the Toolkit's 1.1.0.6.
+  70 unit tests pass. Only text changed.
+- **Sync:** dry run, then applied once with BG3 and the Toolkit closed. Changed: `english.xml`,
+  `GUI/metadata.lsf` and the usual 17 LSF files; 48 match, every mesh and texture among them. A
+  second dry run: 66 match. Backup: `projects/dorothy/toolkit-backup/20261122-114511/`.
+- **Publish Local 1.1.0.8** (the user, 11:47): 66 files, ours minus the top-level `.loca`.
+  - Only `GUI/metadata.lsf` and `meta.lsx` differ. `meta.lsx` has Version64 1.1.0.8
+    (36169534507319304), MD5 `ad450ba3…`, `PublishHandle` 6541643, the two `Script` entries and
+    the new description. Its `FileSize` (61,186,784) is again the previous pak's.
+  - The four tooltips carry the new text. The logo is byte-identical to `art/modio`.
+  - Profile entry raised from 1.1.0.6 to 1.1.0.8, with the meta's MD5, and BG3 and the Toolkit
+    closed. 8 entries; the other 7 and every byte outside ours are unchanged. Backup:
+    `projects/dorothy/dist/deployment-backups/20261122-114813/`.
+- **In game, 1.1.0.8:** the user: "I also re-checked the other female model types and they all
+  look correct." Body Types 1 and 2 are seen unchanged after the gnome was added.
+- **Not yet:** the tooltip text seen in game; the mod.io update, which waits for halflings and
+  the user's request.
+
 ## Derethee gnome female, 1.1.0.5, synced 2026-11-22
 
 Stage G (`projects/dorothy/review/gnome-plan.md` §14). The user: "I am home now. go ahead".

@@ -43,6 +43,13 @@ links to them:
 
 ## Entries
 
+### 2026-11-22 · Working with the user · Say "female", not "women", for the bodies
+The user's wording for the bodies an item fits: "female gnomes", "female half-orcs", not "gnome
+women". Body Types 1 and 2 stay numbered. With each new race, the mod.io summary (250 characters)
+needs a cut somewhere; plan the next race's wording when you write the current one.
+- Evidence: the user, 2026-11-22; `projects/dorothy/publishing/modio-listing.md`, review questions 10-11
+- Status: open
+
 ### 2026-11-22 · Toolkit and release · Read what's installed from the pak, not the profile
 The profile entry for Derethee read 1.1.0.4 while the Mods-folder pak was still 1.1.0.3's Publish
 Local: 1.1.0.4 had been synced but never published locally. Before saying which build the game
