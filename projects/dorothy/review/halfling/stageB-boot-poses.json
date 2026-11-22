@@ -1,0 +1,1799 @@
+{
+  "check": {
+    "garment": "DOR_Boots_Check",
+    "checks": [
+      {
+        "status": "ok",
+        "check": "one armature modifier",
+        "detail": "Armature"
+      },
+      {
+        "status": "ok",
+        "check": "armature visible",
+        "detail": ""
+      },
+      {
+        "status": "ok",
+        "check": "bone export order",
+        "detail": "82 bones, unique order"
+      },
+      {
+        "status": "ok",
+        "check": "no other unparented meshes on this skeleton",
+        "detail": ""
+      },
+      {
+        "status": "ok",
+        "check": "BG3 mesh properties",
+        "detail": ""
+      },
+      {
+        "status": "warn",
+        "check": "object name",
+        "detail": "DOR_Boots_Check: the docs use {PREFIX}_ARM_{Module}_Body"
+      },
+      {
+        "status": "ok",
+        "check": "one material",
+        "detail": ""
+      },
+      {
+        "status": "ok",
+        "check": "every face has UV area",
+        "detail": ""
+      },
+      {
+        "status": "warn",
+        "check": "no UV overlaps",
+        "detail": "100.00% of used texels are shared by two faces; baked detail needs unique UVs"
+      },
+      {
+        "status": "ok",
+        "check": "no folded UV triangles",
+        "detail": ""
+      },
+      {
+        "status": "ok",
+        "check": "texel density",
+        "detail": "4260 texels/m at 2048; target at least 1300"
+      },
+      {
+        "status": "ok",
+        "check": "every vertex weighted",
+        "detail": ""
+      },
+      {
+        "status": "ok",
+        "check": "at most 4 influences",
+        "detail": ""
+      },
+      {
+        "status": "ok",
+        "check": "normalised weights",
+        "detail": ""
+      },
+      {
+        "status": "ok",
+        "check": "no degenerate triangles",
+        "detail": ""
+      },
+      {
+        "status": "fail",
+        "check": "no self-intersecting faces",
+        "detail": "231 faces cross other faces of the garment (dark crumples and flicker in game)"
+      },
+      {
+        "status": "warn",
+        "check": "rest pose: outside the skin",
+        "detail": "1315 vertices are more than 1.5 mm inside the body (fine only where a mask slot hides it)"
+      },
+      {
+        "status": "warn",
+        "check": "faces point away from the body",
+        "detail": "2305 faces within 3 cm of the skin face into it; recalculate normals unless they are a deliberate inner rim or two-sided card"
+      }
+    ],
+    "metrics": {
+      "vertices": 21831,
+      "faces": 21218,
+      "bones": 82,
+      "uv_fill_percent": 57.0,
+      "uv_overlap_percent": 100.0,
+      "uv_folded_triangles": 0,
+      "uv_triangles_wound_against_their_side": 0,
+      "texels_per_metre_at_2048": 4260,
+      "triangles": 40801,
+      "edge_length_p95_mm": 10.9,
+      "edges_over_15mm_percent": 0.8,
+      "self_intersecting_faces": 231,
+      "body": "HFL_F_NKD_Body_A_Mesh",
+      "rest_offset_mm": {
+        "p5": -3.1,
+        "median": 14.1,
+        "p95": 23.9
+      },
+      "inward_facing_faces_near_body": 2305
+    },
+    "poses": {},
+    "summary": {
+      "fail": 1,
+      "warn": 4,
+      "ok": 13
+    }
+  },
+  "poses": {
+    "rest": {
+      "leg": {
+        "inside": 0,
+        "deepest_mm": 0.0,
+        "by_piece": {},
+        "crossing_pairs": {}
+      },
+      "leg+stocking": {
+        "inside": 0,
+        "deepest_mm": 0.0,
+        "by_piece": {},
+        "crossing_pairs": {}
+      },
+      "crossings": {
+        "Facings self": 1,
+        "Facings x Eyelets": [
+          59,
+          2.14
+        ],
+        "Eyelets x Laces": [
+          350,
+          0.65
+        ],
+        "Laces self": 5
+      },
+      "toe_tip_dz_mm": 0.0,
+      "heel_dz_mm": 0.0
+    },
+    "walk": {
+      "leg": {
+        "inside": 0,
+        "deepest_mm": 0.0,
+        "by_piece": {},
+        "crossing_pairs": {}
+      },
+      "leg+stocking": {
+        "inside": 0,
+        "deepest_mm": 0.0,
+        "by_piece": {},
+        "crossing_pairs": {}
+      },
+      "crossings": {
+        "Facings self": 1,
+        "Facings x Eyelets": [
+          59,
+          2.14
+        ],
+        "Eyelets x Laces": [
+          350,
+          0.65
+        ],
+        "Laces self": 5
+      },
+      "toe_tip_dz_mm": 6.2,
+      "heel_dz_mm": 48.0
+    },
+    "stride": {
+      "leg": {
+        "inside": 0,
+        "deepest_mm": 0.0,
+        "by_piece": {},
+        "crossing_pairs": {}
+      },
+      "leg+stocking": {
+        "inside": 0,
+        "deepest_mm": 0.0,
+        "by_piece": {},
+        "crossing_pairs": {}
+      },
+      "crossings": {
+        "Facings self": 1,
+        "Facings x Eyelets": [
+          59,
+          2.14
+        ],
+        "Eyelets x Laces": [
+          350,
+          0.65
+        ],
+        "Laces self": 5
+      },
+      "toe_tip_dz_mm": 54.2,
+      "heel_dz_mm": 116.4
+    },
+    "sit": {
+      "leg": {
+        "inside": 0,
+        "deepest_mm": 0.0,
+        "by_piece": {},
+        "crossing_pairs": {}
+      },
+      "leg+stocking": {
+        "inside": 0,
+        "deepest_mm": 0.0,
+        "by_piece": {},
+        "crossing_pairs": {}
+      },
+      "crossings": {
+        "Facings self": 1,
+        "Facings x Eyelets": [
+          59,
+          2.14
+        ],
+        "Eyelets x Laces": [
+          350,
+          0.65
+        ],
+        "Laces self": 5
+      },
+      "toe_tip_dz_mm": 218.2,
+      "heel_dz_mm": 239.2
+    },
+    "arms-raised": {
+      "leg": {
+        "inside": 0,
+        "deepest_mm": 0.0,
+        "by_piece": {},
+        "crossing_pairs": {}
+      },
+      "leg+stocking": {
+        "inside": 0,
+        "deepest_mm": 0.0,
+        "by_piece": {},
+        "crossing_pairs": {}
+      },
+      "crossings": {
+        "Facings self": 1,
+        "Facings x Eyelets": [
+          59,
+          2.14
+        ],
+        "Eyelets x Laces": [
+          350,
+          0.65
+        ],
+        "Laces self": 5
+      },
+      "toe_tip_dz_mm": 0.0,
+      "heel_dz_mm": 0.0
+    },
+    "arms-forward": {
+      "leg": {
+        "inside": 0,
+        "deepest_mm": 0.0,
+        "by_piece": {},
+        "crossing_pairs": {}
+      },
+      "leg+stocking": {
+        "inside": 0,
+        "deepest_mm": 0.0,
+        "by_piece": {},
+        "crossing_pairs": {}
+      },
+      "crossings": {
+        "Facings self": 1,
+        "Facings x Eyelets": [
+          59,
+          2.14
+        ],
+        "Eyelets x Laces": [
+          350,
+          0.65
+        ],
+        "Laces self": 5
+      },
+      "toe_tip_dz_mm": 0.0,
+      "heel_dz_mm": 0.0
+    },
+    "pelvis-tilt": {
+      "leg": {
+        "inside": 0,
+        "deepest_mm": 0.0,
+        "by_piece": {},
+        "crossing_pairs": {}
+      },
+      "leg+stocking": {
+        "inside": 0,
+        "deepest_mm": 0.0,
+        "by_piece": {},
+        "crossing_pairs": {}
+      },
+      "crossings": {
+        "Facings self": 1,
+        "Facings x Eyelets": [
+          59,
+          2.14
+        ],
+        "Eyelets x Laces": [
+          350,
+          0.65
+        ],
+        "Laces self": 5
+      },
+      "toe_tip_dz_mm": -2.0,
+      "heel_dz_mm": -2.0
+    },
+    "pelvis-twist": {
+      "leg": {
+        "inside": 0,
+        "deepest_mm": 0.0,
+        "by_piece": {},
+        "crossing_pairs": {}
+      },
+      "leg+stocking": {
+        "inside": 0,
+        "deepest_mm": 0.0,
+        "by_piece": {},
+        "crossing_pairs": {}
+      },
+      "crossings": {
+        "Facings self": 1,
+        "Facings x Eyelets": [
+          59,
+          2.14
+        ],
+        "Eyelets x Laces": [
+          350,
+          0.65
+        ],
+        "Laces self": 5
+      },
+      "toe_tip_dz_mm": 0.8,
+      "heel_dz_mm": 0.8
+    },
+    "contrapposto": {
+      "leg": {
+        "inside": 0,
+        "deepest_mm": 0.0,
+        "by_piece": {},
+        "crossing_pairs": {}
+      },
+      "leg+stocking": {
+        "inside": 0,
+        "deepest_mm": 0.0,
+        "by_piece": {},
+        "crossing_pairs": {}
+      },
+      "crossings": {
+        "Facings self": 1,
+        "Facings x Eyelets": [
+          59,
+          2.14
+        ],
+        "Eyelets x Laces": [
+          350,
+          0.65
+        ],
+        "Laces self": 5
+      },
+      "toe_tip_dz_mm": -12.5,
+      "heel_dz_mm": -12.5
+    },
+    "ankle-up-20": {
+      "leg": {
+        "inside": 0,
+        "deepest_mm": 0.0,
+        "by_piece": {},
+        "crossing_pairs": {}
+      },
+      "leg+stocking": {
+        "inside": 0,
+        "deepest_mm": 0.0,
+        "by_piece": {},
+        "crossing_pairs": {}
+      },
+      "crossings": {
+        "Facings self": 1,
+        "Facings x Eyelets": [
+          55,
+          2.1
+        ],
+        "Eyelets x Laces": [
+          428,
+          0.71
+        ],
+        "Laces self": 5
+      },
+      "toe_tip_dz_mm": 66.2,
+      "heel_dz_mm": -16.2
+    },
+    "ankle-down-30": {
+      "leg": {
+        "inside": 0,
+        "deepest_mm": 0.0,
+        "by_piece": {},
+        "crossing_pairs": {}
+      },
+      "leg+stocking": {
+        "inside": 0,
+        "deepest_mm": 0.0,
+        "by_piece": {},
+        "crossing_pairs": {}
+      },
+      "crossings": {
+        "Upper x Facings": [
+          26,
+          2.84
+        ],
+        "Facings self": 1,
+        "Facings x Eyelets": [
+          64,
+          2.17
+        ],
+        "Eyelets x Laces": [
+          334,
+          0.75
+        ],
+        "Laces self": 9
+      },
+      "toe_tip_dz_mm": -89.3,
+      "heel_dz_mm": 30.7
+    },
+    "toe-off": {
+      "leg": {
+        "inside": 0,
+        "deepest_mm": 0.0,
+        "by_piece": {},
+        "crossing_pairs": {}
+      },
+      "leg+stocking": {
+        "inside": 0,
+        "deepest_mm": 0.0,
+        "by_piece": {},
+        "crossing_pairs": {}
+      },
+      "crossings": {
+        "Upper x Facings": [
+          6,
+          2.87
+        ],
+        "Facings self": 1,
+        "Facings x Eyelets": [
+          64,
+          2.16
+        ],
+        "Eyelets x Laces": [
+          343,
+          0.72
+        ],
+        "Laces self": 5
+      },
+      "toe_tip_dz_mm": -10.4,
+      "heel_dz_mm": 14.8
+    },
+    "toes-up-35": {
+      "leg": {
+        "inside": 0,
+        "deepest_mm": 0.0,
+        "by_piece": {},
+        "crossing_pairs": {}
+      },
+      "leg+stocking": {
+        "inside": 0,
+        "deepest_mm": 0.0,
+        "by_piece": {},
+        "crossing_pairs": {}
+      },
+      "crossings": {
+        "Facings self": 1,
+        "Facings x Eyelets": [
+          59,
+          2.14
+        ],
+        "Eyelets x Laces": [
+          350,
+          0.65
+        ],
+        "Laces self": 5
+      },
+      "toe_tip_dz_mm": 36.2,
+      "heel_dz_mm": 0.0
+    },
+    "toes-up-40": {
+      "leg": {
+        "inside": 0,
+        "deepest_mm": 0.0,
+        "by_piece": {},
+        "crossing_pairs": {}
+      },
+      "leg+stocking": {
+        "inside": 0,
+        "deepest_mm": 0.0,
+        "by_piece": {},
+        "crossing_pairs": {}
+      },
+      "crossings": {
+        "Facings self": 1,
+        "Facings x Eyelets": [
+          59,
+          2.14
+        ],
+        "Eyelets x Laces": [
+          350,
+          0.65
+        ],
+        "Laces self": 5
+      },
+      "toe_tip_dz_mm": 39.7,
+      "heel_dz_mm": 0.0
+    },
+    "ankle-up-25": {
+      "leg": {
+        "inside": 0,
+        "deepest_mm": 0.0,
+        "by_piece": {},
+        "crossing_pairs": {}
+      },
+      "leg+stocking": {
+        "inside": 0,
+        "deepest_mm": 0.0,
+        "by_piece": {},
+        "crossing_pairs": {}
+      },
+      "crossings": {
+        "Facings self": 1,
+        "Facings x Eyelets": [
+          90,
+          2.12
+        ],
+        "Eyelets x Laces": [
+          489,
+          1.34
+        ],
+        "Laces self": 12
+      },
+      "toe_tip_dz_mm": 82.5,
+      "heel_dz_mm": -19.4
+    },
+    "ankle-roll-15": {
+      "leg": {
+        "inside": 0,
+        "deepest_mm": 0.0,
+        "by_piece": {},
+        "crossing_pairs": {}
+      },
+      "leg+stocking": {
+        "inside": 0,
+        "deepest_mm": 0.0,
+        "by_piece": {},
+        "crossing_pairs": {}
+      },
+      "crossings": {
+        "Facings self": 1,
+        "Facings x Eyelets": [
+          64,
+          2.19
+        ],
+        "Eyelets x Laces": [
+          353,
+          0.68
+        ],
+        "Laces self": 5
+      },
+      "toe_tip_dz_mm": -1.2,
+      "heel_dz_mm": 1.5
+    },
+    "ankle-roll-out-12": {
+      "leg": {
+        "inside": 0,
+        "deepest_mm": 0.0,
+        "by_piece": {},
+        "crossing_pairs": {}
+      },
+      "leg+stocking": {
+        "inside": 0,
+        "deepest_mm": 0.0,
+        "by_piece": {},
+        "crossing_pairs": {}
+      },
+      "crossings": {
+        "Facings self": 1,
+        "Facings x Eyelets": [
+          67,
+          2.09
+        ],
+        "Eyelets x Laces": [
+          341,
+          0.77
+        ],
+        "Laces self": 5
+      },
+      "toe_tip_dz_mm": 3.0,
+      "heel_dz_mm": 0.3
+    },
+    "kneel-ish": {
+      "leg": {
+        "inside": 0,
+        "deepest_mm": 0.0,
+        "by_piece": {},
+        "crossing_pairs": {}
+      },
+      "leg+stocking": {
+        "inside": 0,
+        "deepest_mm": 0.0,
+        "by_piece": {},
+        "crossing_pairs": {}
+      },
+      "crossings": {
+        "Upper x Facings": [
+          8,
+          2.86
+        ],
+        "Facings self": 1,
+        "Facings x Eyelets": [
+          68,
+          2.14
+        ],
+        "Eyelets x Laces": [
+          346,
+          0.76
+        ],
+        "Laces self": 5
+      },
+      "toe_tip_dz_mm": 180.2,
+      "heel_dz_mm": 349.8
+    },
+    "walk-0.00": {
+      "leg": {
+        "inside": 0,
+        "deepest_mm": 0.0,
+        "by_piece": {},
+        "crossing_pairs": {}
+      },
+      "leg+stocking": {
+        "inside": 0,
+        "deepest_mm": 0.0,
+        "by_piece": {},
+        "crossing_pairs": {}
+      },
+      "crossings": {
+        "Upper x Facings": [
+          2,
+          2.82
+        ],
+        "Facings self": 1,
+        "Facings x Eyelets": [
+          69,
+          2.21
+        ],
+        "Eyelets x Laces": [
+          372,
+          1.23
+        ],
+        "Laces self": 5
+      },
+      "toe_tip_dz_mm": -11.8,
+      "heel_dz_mm": -12.2
+    },
+    "walk-0.10": {
+      "leg": {
+        "inside": 0,
+        "deepest_mm": 0.0,
+        "by_piece": {},
+        "crossing_pairs": {}
+      },
+      "leg+stocking": {
+        "inside": 0,
+        "deepest_mm": 0.0,
+        "by_piece": {},
+        "crossing_pairs": {}
+      },
+      "crossings": {
+        "Facings self": 1,
+        "Facings x Eyelets": [
+          51,
+          2.2
+        ],
+        "Eyelets x Laces": [
+          385,
+          1.25
+        ],
+        "Laces self": 5
+      },
+      "toe_tip_dz_mm": 1.3,
+      "heel_dz_mm": 33.7
+    },
+    "walk-0.20": {
+      "leg": {
+        "inside": 0,
+        "deepest_mm": 0.0,
+        "by_piece": {},
+        "crossing_pairs": {}
+      },
+      "leg+stocking": {
+        "inside": 0,
+        "deepest_mm": 0.0,
+        "by_piece": {},
+        "crossing_pairs": {}
+      },
+      "crossings": {
+        "Facings self": 1,
+        "Facings x Eyelets": [
+          62,
+          2.19
+        ],
+        "Eyelets x Laces": [
+          354,
+          0.7
+        ],
+        "Laces self": 5
+      },
+      "toe_tip_dz_mm": -27.5,
+      "heel_dz_mm": 167.4
+    },
+    "walk-0.30": {
+      "leg": {
+        "inside": 0,
+        "deepest_mm": 0.0,
+        "by_piece": {},
+        "crossing_pairs": {}
+      },
+      "leg+stocking": {
+        "inside": 0,
+        "deepest_mm": 0.0,
+        "by_piece": {},
+        "crossing_pairs": {}
+      },
+      "crossings": {
+        "Facings self": 1,
+        "Facings x Eyelets": [
+          76,
+          2.17
+        ],
+        "Eyelets x Laces": [
+          373,
+          0.68
+        ],
+        "Laces self": 5
+      },
+      "toe_tip_dz_mm": -54.0,
+      "heel_dz_mm": 184.5
+    },
+    "walk-0.40": {
+      "leg": {
+        "inside": 0,
+        "deepest_mm": 0.0,
+        "by_piece": {},
+        "crossing_pairs": {}
+      },
+      "leg+stocking": {
+        "inside": 0,
+        "deepest_mm": 0.0,
+        "by_piece": {},
+        "crossing_pairs": {}
+      },
+      "crossings": {
+        "Facings self": 1,
+        "Facings x Eyelets": [
+          68,
+          2.12
+        ],
+        "Eyelets x Laces": [
+          432,
+          1.73
+        ],
+        "Laces self": 4
+      },
+      "toe_tip_dz_mm": 52.3,
+      "heel_dz_mm": 64.6
+    },
+    "walk-0.50": {
+      "leg": {
+        "inside": 0,
+        "deepest_mm": 0.0,
+        "by_piece": {},
+        "crossing_pairs": {}
+      },
+      "leg+stocking": {
+        "inside": 0,
+        "deepest_mm": 0.0,
+        "by_piece": {},
+        "crossing_pairs": {}
+      },
+      "crossings": {
+        "Upper x Facings": [
+          2,
+          2.78
+        ],
+        "Facings self": 1,
+        "Facings x Eyelets": [
+          88,
+          2.04
+        ],
+        "Eyelets self": 12,
+        "Eyelets x Laces": [
+          530,
+          1.68
+        ],
+        "Laces self": 53
+      },
+      "toe_tip_dz_mm": 147.8,
+      "heel_dz_mm": 11.9
+    },
+    "walk-0.60": {
+      "leg": {
+        "inside": 0,
+        "deepest_mm": 0.0,
+        "by_piece": {},
+        "crossing_pairs": {}
+      },
+      "leg+stocking": {
+        "inside": 0,
+        "deepest_mm": 0.0,
+        "by_piece": {},
+        "crossing_pairs": {}
+      },
+      "crossings": {
+        "Upper x Facings": [
+          6,
+          2.96
+        ],
+        "Facings self": 1,
+        "Facings x Eyelets": [
+          57,
+          2.21
+        ],
+        "Eyelets x Laces": [
+          349,
+          0.73
+        ],
+        "Laces self": 5
+      },
+      "toe_tip_dz_mm": -12.3,
+      "heel_dz_mm": 2.0
+    },
+    "walk-0.70": {
+      "leg": {
+        "inside": 0,
+        "deepest_mm": 0.0,
+        "by_piece": {},
+        "crossing_pairs": {}
+      },
+      "leg+stocking": {
+        "inside": 0,
+        "deepest_mm": 0.0,
+        "by_piece": {},
+        "crossing_pairs": {}
+      },
+      "crossings": {
+        "Upper x Facings": [
+          2,
+          2.95
+        ],
+        "Facings self": 1,
+        "Facings x Eyelets": [
+          65,
+          2.21
+        ],
+        "Eyelets x Laces": [
+          362,
+          1.49
+        ],
+        "Laces self": 5
+      },
+      "toe_tip_dz_mm": -0.8,
+      "heel_dz_mm": 1.7
+    },
+    "walk-0.80": {
+      "leg": {
+        "inside": 0,
+        "deepest_mm": 0.0,
+        "by_piece": {},
+        "crossing_pairs": {}
+      },
+      "leg+stocking": {
+        "inside": 0,
+        "deepest_mm": 0.0,
+        "by_piece": {},
+        "crossing_pairs": {}
+      },
+      "crossings": {
+        "Upper x Facings": [
+          2,
+          2.94
+        ],
+        "Facings self": 1,
+        "Facings x Eyelets": [
+          69,
+          2.2
+        ],
+        "Eyelets x Laces": [
+          405,
+          0.72
+        ],
+        "Laces self": 5
+      },
+      "toe_tip_dz_mm": -1.9,
+      "heel_dz_mm": 33.2
+    },
+    "walk-0.90": {
+      "leg": {
+        "inside": 0,
+        "deepest_mm": 0.0,
+        "by_piece": {},
+        "crossing_pairs": {}
+      },
+      "leg+stocking": {
+        "inside": 0,
+        "deepest_mm": 0.0,
+        "by_piece": {},
+        "crossing_pairs": {}
+      },
+      "crossings": {
+        "Upper x Facings": [
+          2,
+          2.94
+        ],
+        "Facings self": 1,
+        "Facings x Eyelets": [
+          55,
+          2.18
+        ],
+        "Eyelets x Laces": [
+          356,
+          0.7
+        ],
+        "Laces self": 5
+      },
+      "toe_tip_dz_mm": -27.7,
+      "heel_dz_mm": 159.2
+    },
+    "walk-1.00": {
+      "leg": {
+        "inside": 0,
+        "deepest_mm": 0.0,
+        "by_piece": {},
+        "crossing_pairs": {}
+      },
+      "leg+stocking": {
+        "inside": 0,
+        "deepest_mm": 0.0,
+        "by_piece": {},
+        "crossing_pairs": {}
+      },
+      "crossings": {
+        "Facings self": 1,
+        "Facings x Eyelets": [
+          70,
+          2.16
+        ],
+        "Eyelets x Laces": [
+          363,
+          0.73
+        ],
+        "Laces self": 5
+      },
+      "toe_tip_dz_mm": -11.8,
+      "heel_dz_mm": 213.7
+    },
+    "walk-1.10": {
+      "leg": {
+        "inside": 0,
+        "deepest_mm": 0.0,
+        "by_piece": {},
+        "crossing_pairs": {}
+      },
+      "leg+stocking": {
+        "inside": 0,
+        "deepest_mm": 0.0,
+        "by_piece": {},
+        "crossing_pairs": {}
+      },
+      "crossings": {
+        "Facings self": 1,
+        "Facings x Eyelets": [
+          64,
+          2.18
+        ],
+        "Eyelets x Laces": [
+          412,
+          1.38
+        ],
+        "Laces self": 5
+      },
+      "toe_tip_dz_mm": 33.8,
+      "heel_dz_mm": 34.7
+    },
+    "walk-1.20": {
+      "leg": {
+        "inside": 0,
+        "deepest_mm": 0.0,
+        "by_piece": {},
+        "crossing_pairs": {}
+      },
+      "leg+stocking": {
+        "inside": 0,
+        "deepest_mm": 0.0,
+        "by_piece": {},
+        "crossing_pairs": {}
+      },
+      "crossings": {
+        "Facings self": 1,
+        "Facings x Eyelets": [
+          74,
+          2.06
+        ],
+        "Eyelets x Laces": [
+          466,
+          0.98
+        ],
+        "Laces self": 28
+      },
+      "toe_tip_dz_mm": 127.0,
+      "heel_dz_mm": -5.4
+    },
+    "walk-1.30": {
+      "leg": {
+        "inside": 0,
+        "deepest_mm": 0.0,
+        "by_piece": {},
+        "crossing_pairs": {}
+      },
+      "leg+stocking": {
+        "inside": 0,
+        "deepest_mm": 0.0,
+        "by_piece": {},
+        "crossing_pairs": {}
+      },
+      "crossings": {
+        "Upper x Facings": [
+          12,
+          2.91
+        ],
+        "Facings self": 1,
+        "Facings x Eyelets": [
+          55,
+          2.21
+        ],
+        "Eyelets x Laces": [
+          346,
+          0.73
+        ],
+        "Laces self": 9
+      },
+      "toe_tip_dz_mm": 4.4,
+      "heel_dz_mm": 5.5
+    },
+    "walk-1.40": {
+      "leg": {
+        "inside": 0,
+        "deepest_mm": 0.0,
+        "by_piece": {},
+        "crossing_pairs": {}
+      },
+      "leg+stocking": {
+        "inside": 0,
+        "deepest_mm": 0.0,
+        "by_piece": {},
+        "crossing_pairs": {}
+      },
+      "crossings": {
+        "Facings self": 1,
+        "Facings x Eyelets": [
+          59,
+          2.21
+        ],
+        "Eyelets x Laces": [
+          377,
+          1.19
+        ],
+        "Laces self": 5
+      },
+      "toe_tip_dz_mm": -2.3,
+      "heel_dz_mm": -1.2
+    },
+    "run-0.00": {
+      "leg": {
+        "inside": 0,
+        "deepest_mm": 0.0,
+        "by_piece": {},
+        "crossing_pairs": {}
+      },
+      "leg+stocking": {
+        "inside": 0,
+        "deepest_mm": 0.0,
+        "by_piece": {},
+        "crossing_pairs": {}
+      },
+      "crossings": {
+        "Upper x Sole": [
+          2,
+          2.58
+        ],
+        "Upper x Facings": [
+          2,
+          2.96
+        ],
+        "Facings self": 1,
+        "Facings x Eyelets": [
+          60,
+          2.2
+        ],
+        "Eyelets x Laces": [
+          359,
+          1.04
+        ],
+        "Laces self": 5
+      },
+      "toe_tip_dz_mm": 11.2,
+      "heel_dz_mm": -6.8
+    },
+    "run-0.10": {
+      "leg": {
+        "inside": 0,
+        "deepest_mm": 0.0,
+        "by_piece": {},
+        "crossing_pairs": {}
+      },
+      "leg+stocking": {
+        "inside": 0,
+        "deepest_mm": 0.0,
+        "by_piece": {},
+        "crossing_pairs": {}
+      },
+      "crossings": {
+        "Upper x Facings": [
+          2,
+          2.95
+        ],
+        "Facings self": 1,
+        "Facings x Eyelets": [
+          67,
+          2.22
+        ],
+        "Eyelets x Laces": [
+          421,
+          0.82
+        ],
+        "Laces self": 5
+      },
+      "toe_tip_dz_mm": -15.7,
+      "heel_dz_mm": 63.2
+    },
+    "run-0.20": {
+      "leg": {
+        "inside": 0,
+        "deepest_mm": 0.0,
+        "by_piece": {},
+        "crossing_pairs": {}
+      },
+      "leg+stocking": {
+        "inside": 0,
+        "deepest_mm": 0.0,
+        "by_piece": {},
+        "crossing_pairs": {}
+      },
+      "crossings": {
+        "Upper x Facings": [
+          6,
+          2.88
+        ],
+        "Facings self": 1,
+        "Facings x Eyelets": [
+          78,
+          2.2
+        ],
+        "Eyelets x Laces": [
+          378,
+          0.75
+        ],
+        "Laces self": 5
+      },
+      "toe_tip_dz_mm": 23.0,
+      "heel_dz_mm": 255.9
+    },
+    "run-0.30": {
+      "leg": {
+        "inside": 0,
+        "deepest_mm": 0.0,
+        "by_piece": {},
+        "crossing_pairs": {}
+      },
+      "leg+stocking": {
+        "inside": 0,
+        "deepest_mm": 0.0,
+        "by_piece": {},
+        "crossing_pairs": {}
+      },
+      "crossings": {
+        "Facings self": 1,
+        "Facings x Eyelets": [
+          71,
+          2.11
+        ],
+        "Eyelets x Laces": [
+          375,
+          0.67
+        ],
+        "Laces self": 5
+      },
+      "toe_tip_dz_mm": 162.3,
+      "heel_dz_mm": 387.7
+    },
+    "run-0.40": {
+      "leg": {
+        "inside": 0,
+        "deepest_mm": 0.0,
+        "by_piece": {},
+        "crossing_pairs": {}
+      },
+      "leg+stocking": {
+        "inside": 0,
+        "deepest_mm": 0.0,
+        "by_piece": {},
+        "crossing_pairs": {}
+      },
+      "crossings": {
+        "Facings self": 1,
+        "Facings x Eyelets": [
+          75,
+          2.01
+        ],
+        "Eyelets self": 1,
+        "Eyelets x Laces": [
+          450,
+          1.59
+        ],
+        "Laces self": 18
+      },
+      "toe_tip_dz_mm": 114.7,
+      "heel_dz_mm": 266.5
+    },
+    "run-0.50": {
+      "leg": {
+        "inside": 0,
+        "deepest_mm": 0.0,
+        "by_piece": {},
+        "crossing_pairs": {}
+      },
+      "leg+stocking": {
+        "inside": 0,
+        "deepest_mm": 0.0,
+        "by_piece": {},
+        "crossing_pairs": {}
+      },
+      "crossings": {
+        "Upper x Facings": [
+          14,
+          2.71
+        ],
+        "Facings self": 1,
+        "Facings x Eyelets": [
+          51,
+          2.2
+        ],
+        "Eyelets x Laces": [
+          350,
+          0.98
+        ],
+        "Laces self": 9
+      },
+      "toe_tip_dz_mm": 137.2,
+      "heel_dz_mm": 63.0
+    },
+    "run-0.60": {
+      "leg": {
+        "inside": 0,
+        "deepest_mm": 0.0,
+        "by_piece": {},
+        "crossing_pairs": {}
+      },
+      "leg+stocking": {
+        "inside": 0,
+        "deepest_mm": 0.0,
+        "by_piece": {},
+        "crossing_pairs": {}
+      },
+      "crossings": {
+        "Upper x Sole": [
+          2,
+          2.58
+        ],
+        "Upper x Facings": [
+          2,
+          2.97
+        ],
+        "Facings self": 1,
+        "Facings x Eyelets": [
+          57,
+          2.19
+        ],
+        "Eyelets x Laces": [
+          366,
+          1.03
+        ],
+        "Laces self": 5
+      },
+      "toe_tip_dz_mm": 3.5,
+      "heel_dz_mm": -8.1
+    },
+    "run-0.70": {
+      "leg": {
+        "inside": 0,
+        "deepest_mm": 0.0,
+        "by_piece": {},
+        "crossing_pairs": {}
+      },
+      "leg+stocking": {
+        "inside": 0,
+        "deepest_mm": 0.0,
+        "by_piece": {},
+        "crossing_pairs": {}
+      },
+      "crossings": {
+        "Upper x Facings": [
+          2,
+          2.96
+        ],
+        "Facings self": 1,
+        "Facings x Eyelets": [
+          69,
+          2.14
+        ],
+        "Eyelets x Laces": [
+          429,
+          1.38
+        ],
+        "Laces self": 5
+      },
+      "toe_tip_dz_mm": -19.2,
+      "heel_dz_mm": 53.6
+    },
+    "run-0.80": {
+      "leg": {
+        "inside": 0,
+        "deepest_mm": 0.0,
+        "by_piece": {},
+        "crossing_pairs": {}
+      },
+      "leg+stocking": {
+        "inside": 0,
+        "deepest_mm": 0.0,
+        "by_piece": {},
+        "crossing_pairs": {}
+      },
+      "crossings": {
+        "Upper x Facings": [
+          6,
+          2.91
+        ],
+        "Facings self": 1,
+        "Facings x Eyelets": [
+          87,
+          2.14
+        ],
+        "Eyelets x Laces": [
+          361,
+          0.79
+        ],
+        "Laces self": 5
+      },
+      "toe_tip_dz_mm": 23.1,
+      "heel_dz_mm": 256.0
+    },
+    "run-0.90": {
+      "leg": {
+        "inside": 0,
+        "deepest_mm": 0.0,
+        "by_piece": {},
+        "crossing_pairs": {}
+      },
+      "leg+stocking": {
+        "inside": 0,
+        "deepest_mm": 0.0,
+        "by_piece": {},
+        "crossing_pairs": {}
+      },
+      "crossings": {
+        "Upper self": 24,
+        "Facings self": 1,
+        "Facings x Eyelets": [
+          72,
+          2.18
+        ],
+        "Eyelets x Laces": [
+          430,
+          0.72
+        ],
+        "Laces self": 4
+      },
+      "toe_tip_dz_mm": 168.7,
+      "heel_dz_mm": 392.1
+    },
+    "run-1.00": {
+      "leg": {
+        "inside": 0,
+        "deepest_mm": 0.0,
+        "by_piece": {},
+        "crossing_pairs": {}
+      },
+      "leg+stocking": {
+        "inside": 0,
+        "deepest_mm": 0.0,
+        "by_piece": {},
+        "crossing_pairs": {}
+      },
+      "crossings": {
+        "Upper self": 24,
+        "Facings self": 1,
+        "Facings x Eyelets": [
+          74,
+          2.02
+        ],
+        "Eyelets self": 1,
+        "Eyelets x Laces": [
+          478,
+          1.58
+        ],
+        "Laces self": 18
+      },
+      "toe_tip_dz_mm": 116.0,
+      "heel_dz_mm": 267.9
+    },
+    "run-1.10": {
+      "leg": {
+        "inside": 0,
+        "deepest_mm": 0.0,
+        "by_piece": {},
+        "crossing_pairs": {}
+      },
+      "leg+stocking": {
+        "inside": 0,
+        "deepest_mm": 0.0,
+        "by_piece": {},
+        "crossing_pairs": {}
+      },
+      "crossings": {
+        "Upper x Facings": [
+          8,
+          2.95
+        ],
+        "Facings self": 1,
+        "Facings x Eyelets": [
+          55,
+          2.2
+        ],
+        "Eyelets x Laces": [
+          347,
+          0.85
+        ],
+        "Laces self": 5
+      },
+      "toe_tip_dz_mm": 131.0,
+      "heel_dz_mm": 63.1
+    },
+    "sprint-0.00": {
+      "leg": {
+        "inside": 0,
+        "deepest_mm": 0.0,
+        "by_piece": {},
+        "crossing_pairs": {}
+      },
+      "leg+stocking": {
+        "inside": 0,
+        "deepest_mm": 0.0,
+        "by_piece": {},
+        "crossing_pairs": {}
+      },
+      "crossings": {
+        "Upper x Facings": [
+          10,
+          2.81
+        ],
+        "Upper x Laces": [
+          6,
+          2.3
+        ],
+        "Facings self": 3,
+        "Facings x Eyelets": [
+          91,
+          2.2
+        ],
+        "Eyelets self": 5,
+        "Eyelets x Laces": [
+          713,
+          1.59
+        ],
+        "Laces self": 343
+      },
+      "toe_tip_dz_mm": 11.5,
+      "heel_dz_mm": 10.1
+    },
+    "sprint-0.10": {
+      "leg": {
+        "inside": 0,
+        "deepest_mm": 0.0,
+        "by_piece": {},
+        "crossing_pairs": {}
+      },
+      "leg+stocking": {
+        "inside": 0,
+        "deepest_mm": 0.0,
+        "by_piece": {},
+        "crossing_pairs": {}
+      },
+      "crossings": {
+        "Facings self": 1,
+        "Facings x Eyelets": [
+          69,
+          2.2
+        ],
+        "Eyelets x Laces": [
+          354,
+          0.7
+        ],
+        "Laces self": 5
+      },
+      "toe_tip_dz_mm": 118.1,
+      "heel_dz_mm": 340.1
+    },
+    "sprint-0.20": {
+      "leg": {
+        "inside": 0,
+        "deepest_mm": 0.0,
+        "by_piece": {},
+        "crossing_pairs": {}
+      },
+      "leg+stocking": {
+        "inside": 0,
+        "deepest_mm": 0.0,
+        "by_piece": {},
+        "crossing_pairs": {}
+      },
+      "crossings": {
+        "Facings self": 1,
+        "Facings x Eyelets": [
+          77,
+          2.13
+        ],
+        "Eyelets x Laces": [
+          381,
+          0.8
+        ],
+        "Laces self": 5
+      },
+      "toe_tip_dz_mm": 193.6,
+      "heel_dz_mm": 394.3
+    },
+    "sprint-0.30": {
+      "leg": {
+        "inside": 0,
+        "deepest_mm": 0.0,
+        "by_piece": {},
+        "crossing_pairs": {}
+      },
+      "leg+stocking": {
+        "inside": 0,
+        "deepest_mm": 0.0,
+        "by_piece": {},
+        "crossing_pairs": {}
+      },
+      "crossings": {
+        "Upper self": 36,
+        "Upper x Facings": [
+          6,
+          2.69
+        ],
+        "Facings self": 1,
+        "Facings x Eyelets": [
+          50,
+          2.21
+        ],
+        "Facings x Laces": [
+          10,
+          1.07
+        ],
+        "Eyelets x Laces": [
+          401,
+          0.98
+        ],
+        "Laces self": 9
+      },
+      "toe_tip_dz_mm": 106.3,
+      "heel_dz_mm": 175.3
+    },
+    "sprint-0.40": {
+      "leg": {
+        "inside": 0,
+        "deepest_mm": 0.0,
+        "by_piece": {},
+        "crossing_pairs": {}
+      },
+      "leg+stocking": {
+        "inside": 0,
+        "deepest_mm": 0.0,
+        "by_piece": {},
+        "crossing_pairs": {}
+      },
+      "crossings": {
+        "Upper x Facings": [
+          23,
+          2.65
+        ],
+        "Facings self": 1,
+        "Facings x Eyelets": [
+          64,
+          2.19
+        ],
+        "Eyelets x Laces": [
+          330,
+          0.81
+        ],
+        "Laces self": 8
+      },
+      "toe_tip_dz_mm": 75.8,
+      "heel_dz_mm": 30.8
+    },
+    "sprint-0.50": {
+      "leg": {
+        "inside": 0,
+        "deepest_mm": 0.0,
+        "by_piece": {},
+        "crossing_pairs": {}
+      },
+      "leg+stocking": {
+        "inside": 0,
+        "deepest_mm": 0.0,
+        "by_piece": {},
+        "crossing_pairs": {}
+      },
+      "crossings": {
+        "Upper x Facings": [
+          10,
+          2.84
+        ],
+        "Upper x Laces": [
+          6,
+          2.88
+        ],
+        "Facings self": 3,
+        "Facings x Eyelets": [
+          86,
+          2.21
+        ],
+        "Eyelets self": 5,
+        "Eyelets x Laces": [
+          678,
+          1.83
+        ],
+        "Laces self": 295
+      },
+      "toe_tip_dz_mm": 6.6,
+      "heel_dz_mm": 10.3
+    },
+    "sprint-0.60": {
+      "leg": {
+        "inside": 0,
+        "deepest_mm": 0.0,
+        "by_piece": {},
+        "crossing_pairs": {}
+      },
+      "leg+stocking": {
+        "inside": 0,
+        "deepest_mm": 0.0,
+        "by_piece": {},
+        "crossing_pairs": {}
+      },
+      "crossings": {
+        "Upper x Facings": [
+          6,
+          2.76
+        ],
+        "Facings self": 1,
+        "Facings x Eyelets": [
+          72,
+          2.19
+        ],
+        "Eyelets x Laces": [
+          361,
+          0.69
+        ],
+        "Laces self": 5
+      },
+      "toe_tip_dz_mm": 125.9,
+      "heel_dz_mm": 343.2
+    },
+    "sprint-0.70": {
+      "leg": {
+        "inside": 0,
+        "deepest_mm": 0.0,
+        "by_piece": {},
+        "crossing_pairs": {}
+      },
+      "leg+stocking": {
+        "inside": 0,
+        "deepest_mm": 0.0,
+        "by_piece": {},
+        "crossing_pairs": {}
+      },
+      "crossings": {
+        "Facings self": 1,
+        "Facings x Eyelets": [
+          74,
+          2.13
+        ],
+        "Eyelets x Laces": [
+          421,
+          1.84
+        ],
+        "Laces self": 5
+      },
+      "toe_tip_dz_mm": 205.4,
+      "heel_dz_mm": 398.3
+    },
+    "sprint-0.80": {
+      "leg": {
+        "inside": 0,
+        "deepest_mm": 0.0,
+        "by_piece": {},
+        "crossing_pairs": {}
+      },
+      "leg+stocking": {
+        "inside": 0,
+        "deepest_mm": 0.0,
+        "by_piece": {},
+        "crossing_pairs": {}
+      },
+      "crossings": {
+        "Upper self": 36,
+        "Upper x Facings": [
+          6,
+          2.68
+        ],
+        "Facings self": 1,
+        "Facings x Eyelets": [
+          50,
+          2.21
+        ],
+        "Facings x Laces": [
+          13,
+          1.06
+        ],
+        "Eyelets x Laces": [
+          398,
+          1.24
+        ],
+        "Laces self": 5
+      },
+      "toe_tip_dz_mm": 106.9,
+      "heel_dz_mm": 175.9
+    },
+    "sprint-0.90": {
+      "leg": {
+        "inside": 0,
+        "deepest_mm": 0.0,
+        "by_piece": {},
+        "crossing_pairs": {}
+      },
+      "leg+stocking": {
+        "inside": 0,
+        "deepest_mm": 0.0,
+        "by_piece": {},
+        "crossing_pairs": {}
+      },
+      "crossings": {
+        "Upper x Facings": [
+          29,
+          2.66
+        ],
+        "Facings self": 1,
+        "Facings x Eyelets": [
+          61,
+          2.19
+        ],
+        "Eyelets x Laces": [
+          334,
+          0.81
+        ],
+        "Laces self": 8
+      },
+      "toe_tip_dz_mm": 77.6,
+      "heel_dz_mm": 29.3
+    }
+  }
+}

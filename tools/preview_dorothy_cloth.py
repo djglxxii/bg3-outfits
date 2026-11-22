@@ -40,7 +40,8 @@ on where the cloth takes it before a build.
   chest, hips and root, docs/outfit-art-workflow.md). On another body than HUM_F each shot aims at the same
   place on the bow: the nearest pinned tail root to its Body Type 1 point, read in source= (the Body Type 1
   workbench, same meshes), plus the same offset, framed as render_dorothy_poses.py does [mine]: x1.25, the
-  gnome (GNO_F, gnome plan stage E, 2026-11-21) x1.0, with her own vanilla set (GNO_F_NKD_Body_ClothCollider).
+  gnome (GNO_F, gnome plan stage E, 2026-11-21) x1.0, with her own vanilla set (GNO_F_NKD_Body_ClothCollider),
+  and the halfling (HFL_F, halfling plan stage E, 2026-11-22) x1.1, with hers (HFL_F_NKD_Body_ClothCollider).
 - anim_idle [default off] (gnome plan stage E, 2026-11-21): a static pose "gameidle" taken from a game animation
   (tools/anim_poses.py) at the given time (default 0 s), held still like "idle", with shots of both shoulders.
   The stand-in idle matches Body Type 1's standing idle (upper arm 76-78 degrees below level) and the gnome's
@@ -82,6 +83,7 @@ BODY_BANK, BODY_COLLIDER = {     # the body's own set (local game data)
     "HUM_F": (_HUMANS / "[PAK]_Female_Body/_merged.lsx", "36550e8b-4302-b290-954d-626f53ee7c91"),
     "HUM_FS": (_HUMANS / "[PAK]_FemaleStrong_Body/_merged.lsx", "3a2117ae-6a3b-3afb-1249-8d894e45f6b6"),
     "GNO_F": (_HUMANS.parent / "Gnomes/[PAK]_Female_Body/_merged.lsx", "9b7be97b-9415-ba19-1bff-08dd0aa4a3fb"),
+    "HFL_F": (_HUMANS.parent / "Halflings/[PAK]_Female_Body/_merged.lsx", "a432994f-aa4d-a5b6-a027-ac66ab0900ff"),
 }[BODY_TYPE]
 TAIL_REGION = 4
 ALL_BOWS = ("DOR_StockingBows", "DOR_VestBows")
@@ -212,7 +214,7 @@ if BODY_TYPE != "HUM_F":
                    for i in sorted(roots)]
     for o in set(bpy.data.objects) - before:
         bpy.data.objects.remove(o, do_unlink=True)
-    KC = {"GNO_F": 1.0}.get(BODY_TYPE, 1.25)
+    KC = {"GNO_F": 1.0, "HFL_F": 1.1}.get(BODY_TYPE, 1.25)
     for k, (pose, frame, target, d, scale, label) in SHOTS.items():
         t = Vector(target)
         a, b2 = min(pinned, key=lambda ab: (ab[0] - t).length)
@@ -448,7 +450,8 @@ def snap(path):
     print("OUT", path)
 
 
-OVERVIEW = {"GNO_F": (0.58, 1.33)}.get(BODY_TYPE, (0.85, 1.95))     # (centre height, frame) in m [mine]
+# (centre height, frame) in m [mine]; the halfling is 1.064 m tall, the gnome 1.074
+OVERVIEW = {"GNO_F": (0.58, 1.33), "HFL_F": (0.58, 1.33)}.get(BODY_TYPE, (0.85, 1.95))
 
 
 def overview(config):

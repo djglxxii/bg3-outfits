@@ -9,6 +9,8 @@ Run after the create_dorothy_* scripts, which rebuild their pieces and so drop t
       [--map=<map_HUM_F_HUM_FS.npz>] [--save]   (see "Other bodies" below BODY)
   blender.cmd --background reference/game/workbench/dorothy-gno.blend --python-exit-code 1
       --python tools/skin_dorothy_outfit.py -- --body=GNO_F [--save]   (the gnome: its own rules below SMOOTH)
+  blender.cmd --background reference/game/workbench/dorothy-hfl.blend --python-exit-code 1
+      --python tools/skin_dorothy_outfit.py -- --body=HFL_F [--save]   (the halfling: the gnome's rules)
 
 Method: references/skinning.md of the bg3-outfit-blender skill, on skinlib (review/stage1-redo-plan.md §6:
 "pieces on skin, pieces on other pieces, distance blends for frill and garters"). Kinds:
@@ -59,8 +61,8 @@ RIG = "Armature"
 #   position of the same vertex, from --source (the refit keeps every piece's mesh);
 # - body tests (each leg below the hips, the upper arm for the bow tails) use the Body Type 1 point of
 #   the same spot on the shared base mesh, through --map (tools/body_map.py).
-# The weights themselves are copied at this body's positions. --only=A,B skins just those pieces (their
-# sources must already be bound).
+# The weights themselves are copied at this body's positions. --only=A,B skins just those pieces; a source
+# not skinned in the same run (the shell under a trim, the vest under a bow) is read from its bound weights.
 BODY_TYPE = next((a.split("=", 1)[1] for a in ARGS if a.startswith("--body=")), "HUM_F")
 BODY = f"{BODY_TYPE}_NKD_Body_A_Mesh"
 SOURCE = next((a.split("=", 1)[1] for a in ARGS if a.startswith("--source=")),
@@ -120,7 +122,19 @@ if BODY_TYPE == "HUM_FS":
     # stocking folds. No back extension at all exposed less (2,800-3,400) but folded the stocking in walk (17
     # crossings) [mine]. Body Type 2 plan §17.
     SMOOTH["DOR_Stockings"] = (SMOOTH["DOR_Stockings"][0], 4, 0.5)
-if BODY_TYPE == "GNO_F":
+if BODY_TYPE == "HFL_F":
+    # The halfling (halfling plan stage D, 2026-11-22): her walk bends the knee 90 degrees (the gnome's 73), near the
+    # 95 of Body Type 2's run, and Body Type 2's 4 passes cut her skin showing behind the knee by about 15% (worst
+    # knee in a frame: run 4,198 -> 3,499 mm2, sprint 3,968 -> 3,313, walk 3,087 -> 2,621); the stocking's folds
+    # inside the knee rose about 10% (run 209 -> 228 pairs) [mine].
+    SMOOTH["DOR_Stockings"] = (SMOOTH["DOR_Stockings"][0], 4, 0.5)
+if any(a.startswith("--stocking-passes=") for a in ARGS):   # trials of the stockings' knee smoothing
+    SMOOTH["DOR_Stockings"] = (SMOOTH["DOR_Stockings"][0],
+                               int(next(a for a in ARGS if a.startswith("--stocking-passes=")).split("=")[1]), 0.5)
+# The halfling (halfling plan stage D, 2026-11-22) has the gnome's skeleton and a short torso too, and takes the
+# gnome's rules: this vest zone, the cord on the shell and a knot per side.
+GNOME_RULES = BODY_TYPE in ("GNO_F", "HFL_F")
+if GNOME_RULES:
     # The gnome (plan stage D, 2026-11-21): her torso is about 0.6 of Body Type 1's height, so the skin's weights
     # change from Spine1 to Chest over a short span, and the vest's lower front (Body Type 1's z 1.25-1.29 by the
     # front edge, over the corset) folded on itself in bend-forward-36 (92 pairs) and side-bend-24 (39), its
@@ -146,7 +160,8 @@ TRIM_FOLLOWS_SHELL = {
 # The gnome too (stage D, 2026-11-21): the cord crossed the cups and sides in bend-back-24 (150 pairs), side-bend-24
 # (86) and bend-forward-36 (43).
 TRIM_FOLLOWS_SHELL.update({"HUM_FS": {"DOR_Corset": ({8}, {1, 2, 3, 4, 5})},
-                           "GNO_F": {"DOR_Corset": ({8}, {1, 2, 3, 4, 5})}}.get(BODY_TYPE, {}))
+                           "GNO_F": {"DOR_Corset": ({8}, {1, 2, 3, 4, 5})},
+                           "HFL_F": {"DOR_Corset": ({8}, {1, 2, 3, 4, 5})}}.get(BODY_TYPE, {}))
 TAIL_FROM_KNOT = (0.004, 0.030)  # bow tails: the knot's (vest) weights within 4 mm of the knot, the surface's
                                  # from 30 mm (v2: the tails settled onto the surface 5-32 mm from the knot; since
                                  # 2026-11-19 they run lifted along it, 13 mm off median) [mine]
@@ -156,13 +171,21 @@ BOW_KNOT_REGION = 2
 # and 2 shipped so and passed in game. On the gnome her walk and run move the shoulder blades enough that the knots
 # and loops sank up to 30 mm into her shoulders (walk-1.00: 957 vertices), so each knot reads the vest under its own
 # centre, as the thigh bows do (gnome plan stage D, 2026-11-21).
-KNOT_PER_SIDE = BODY_TYPE == "GNO_F"
+KNOT_PER_SIDE = GNOME_RULES
 # The corset's side lace hangs from the hem; where it comes down over the belt or the shorts it takes their weights:
 # within 2 mm of them all theirs, from 12 mm all the corset's [mine]. Distances at this body's own positions: on the
 # gnome's short waist the lace drapes over the belt's top edge (1 mm off it) and crossed it in every bend (up to 156
 # pairs, 5.2 mm) on the corset's weights (gnome plan stage D, 2026-11-21). On Body Types 1 and 2 it stays 16 and
 # 20 mm clear of them, so their weights are unchanged.
 DRAPE_BLEND = (0.002, 0.012)
+# The halfling (halfling plan stage D, 2026-11-22): her sprint folds the waist until the corset's hem comes down
+# onto the belt, and the lace, on the corset's weights down to 12 mm off the belt, went into the belt and shorts in
+# every frame (up to 270 pairs, 5.7 mm) and in side-bend-24 (107). From 25 mm it rides with the belt: 0 in her
+# sprint, run and the bends. 40 mm pulled the lace into her body (77 pairs, 3.5 mm) [25 mine].
+if BODY_TYPE == "HFL_F":
+    DRAPE_BLEND = (0.002, 0.025)
+DRAPE_BLEND = next((tuple(float(x) for x in a.split("=", 1)[1].split(",")) for a in ARGS
+                    if a.startswith("--drape-blend=")), DRAPE_BLEND)   # --drape-blend=near,far (metres): trials
 
 # name: (kind, source). Order matters: a piece's source is bound before it.
 PIECES = {
@@ -258,7 +281,8 @@ class Union:
     """Nearest point over several bound pieces: their weights there, and the distance."""
 
     def __init__(self, names):
-        self.parts = [sl.SkinSource(bpy.data.objects[n], weights=results[n]) for n in names]
+        # a source skinned in this run gives its new weights; under --only, the weights it is bound with
+        self.parts = [sl.SkinSource(bpy.data.objects[n], weights=results.get(n)) for n in names]
 
     def nearest(self, p):
         best = None

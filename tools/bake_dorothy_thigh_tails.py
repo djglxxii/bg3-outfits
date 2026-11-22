@@ -25,6 +25,8 @@ body [default HUM_F]: the body in the open scene, whose sphere set is read from 
 gives the bone frames. Body Type 2 (2026-11-20): dorothy-fs.blend, body=HUM_FS, against capsules fitted to its
 own legs; its tails start from Body Type 1's settled shape carried over (tools/refit_to_body.py).
 The gnome (2026-11-21): dorothy-gno.blend, body=GNO_F, the same way; her drop moves the tails at most 11 mm.
+The halfling (2026-11-22): dorothy-hfl.blend, body=HFL_F; the drop moves them at most 11.9 mm and stretches the
+edges at the pin line up to 6.8% (0.44 mm), small enough to keep the UVs.
 collide [default capsules]: what the tails fall against. "capsules" is the fitted leg set (1.0.0.12).
 "stocking" is the stocking mesh itself in the rest pose, with the same 2 mm distance: a round capsule stands
 proud of a thigh that is flatter than a circle, up to 20 mm on Body Type 1 and 24 mm on Body Type 2, where the

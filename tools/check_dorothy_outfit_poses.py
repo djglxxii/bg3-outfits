@@ -5,7 +5,8 @@
 
 body=HUM_FS checks the Body Type 2 workbench (dorothy-fs.blend, tools/refit_to_body.py): its body, and the
 stocking-fold heights raised by 9.4 mm, the difference in where the visible leg starts (95.4 vs 104.8 mm). body=GNO_F checks the gnome workbench
-(dorothy-gno.blend): her seam threshold 0.12 m, and the stocking fold ring found by topology (below).
+(dorothy-gno.blend): her seam threshold 0.12 m, and the stocking fold ring found by topology (below). body=HFL_F
+checks the halfling workbench (dorothy-hfl.blend) the same way.
 
 - check_garment on the fifteen v2 pieces joined (structure, weights, rest fit), no poses;
 - per pose: vertices > 1.5 mm inside the visible body (the body minus the knees/shins masks, doubles
@@ -45,10 +46,13 @@ MASKED = (15, 36)                 # knees, shins (the footless stockings leave t
 rig = bpy.data.objects["Armature"]
 BODY_TYPE = opts.get("body", "HUM_F")
 body = bpy.data.objects[f"{BODY_TYPE}_NKD_Body_A_Mesh"]
-FOLD_Z, SEAM_Z = {"HUM_F": (0.0875, 0.13), "HUM_FS": (0.0969, 0.1394), "GNO_F": (None, 0.12)}[BODY_TYPE]
+FOLD_Z, SEAM_Z = {"HUM_F": (0.0875, 0.13), "HUM_FS": (0.0969, 0.1394), "GNO_F": (None, 0.12),
+                  "HFL_F": (None, 0.12)}[BODY_TYPE]
 # GNO_F: her feet region starts at 0.089 m (Body Type 1: 0.099). Her stocking's fold ring tilts over 8 mm
 # (0.073-0.081 m), so no height picks it: it is taken as the ring next to the stocking's open lower edge,
 # which on Body Type 1 is exactly the z < 0.0875 set (80 vertices).
+# HFL_F (halfling plan, C1, 2026-11-22): the gnome's skeleton and the same carried stocking; her feet region starts
+# at 0.085 m, so the gnome's settings apply.
 sc = bpy.context.scene.collection
 
 

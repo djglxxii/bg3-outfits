@@ -53,6 +53,9 @@ it takes the cord's station count and the lace's column count from them.
 The gnome (GNO_F, 2026-11-21; gnome-plan.md §11) takes the same rules, her own torso limit (XLIM) and --scale=0.90:
 under option b (§7) the trim shrinks evenly with the body round it, one scale per piece, and the map's even shrink
 under the corset is x0.90 (median square root of the area ratio, HUM_F z 1.24-1.39).
+The halfling (HFL_F, 2026-11-22; halfling-plan.md §12) the same way: her limit, and x0.97, the carried corset's own
+shrink measured as the gnome's (median square root of its faces' area ratio, HUM_F z 1.24-1.39: gnome 0.899), and
+--neck-by-breast: by the midline heights her neckline would end 6 mm over her nipple, under the cover test.
 
   blender.cmd --background reference/game/workbench/dorothy.blend --python-exit-code 1
       --python tools/create_dorothy_corset.py -- [--save] [--landmarks=<json>]
@@ -62,6 +65,9 @@ under the corset is x0.90 (median square root of the area ratio, HUM_F z 1.24-1.
   blender.cmd --background reference/game/workbench/dorothy-gno.blend --python-exit-code 1
       --python tools/create_dorothy_corset.py -- --body=GNO_F --map=reference/game/bodies/map_HUM_F_GNO_F.npz
       --keep-mesh --scale=0.90 [--save]
+  blender.cmd --background reference/game/workbench/dorothy-hfl.blend --python-exit-code 1
+      --python tools/create_dorothy_corset.py -- --body=HFL_F --map=reference/game/bodies/map_HUM_F_HFL_F.npz
+      --keep-mesh --scale=0.97 --neck-by-breast [--save]
 """
 import json
 import math
@@ -88,6 +94,11 @@ KEEP_MESH = "--keep-mesh" in ARGS
 # as the body round it, one scale per piece). The busk, the piping bead and its facing, the cup cords and the lace's
 # drop scale; offsets and gaps don't, nor the lace's gathers along the hem. Default 1: Body Types 1 and 2 unchanged.
 SCALE = float(next((a.split("=", 1)[1] for a in ARGS if a.startswith("--scale=")), 1.0))
+# --neck-by-breast: the six front neckline keys follow this body's nipple, not the midline heights: they move by its
+# height against H(1.390), HUM_F's nipple height. The gnome keeps the midline heights (25 mm over her nipple;
+# gnome-plan.md §11). On the halfling they leave the top edge 6 mm over hers, under the cover test's 8 mm, so she
+# takes this (halfling-plan.md §12) [2026-11-22].
+NECK_BY_BREAST = "--neck-by-breast" in ARGS
 MM = 0.001
 T0 = time.time()
 
@@ -136,8 +147,10 @@ else:
 # Torso sections stop short of the arms: HUM_F's inner arm x >= 0.174 below z 1.40 [v1]; HUM_FS's torso reaches
 # 0.189 and its arm starts at 0.228 at z 1.53, the corset's side top (gap 0.184-0.257 at 1.51) [2026-11-20]; GNO_F's
 # torso reaches 0.131-0.136 at z 0.885-0.910 and its arm starts at 0.196 there, 0.152 at 0.910 (H(1.41), the top of
-# the cover test) [2026-11-21].
-XLIM = {"HUM_F": 0.16, "HUM_FS": 0.205, "GNO_F": 0.145}[BODY]
+# the cover test) [2026-11-21]; HFL_F's torso reaches 0.122-0.144 at z 0.775-0.898 and its arm starts at 0.165 at
+# 0.898, 0.159 at 0.901 (torso 0.150); from 0.903 her armpit joins the section, just under H(1.41) = 0.909, so her
+# limit is the middle of that gap [2026-11-22].
+XLIM = {"HUM_F": 0.16, "HUM_FS": 0.205, "GNO_F": 0.145, "HFL_F": 0.155}[BODY]
 Z_REF = H(1.37)          # columns are spaced along the bust's section [v1]
 NH = 48                 # columns per half, front centre .. back centre
 FRONT_WEIGHT = 0.5       # columns 1.5x as dense at the front as on average, 0.5x at the back [mine]
@@ -333,6 +346,10 @@ def neck_key(frac, y):
 NECK_KEYS = [(0.0, photo_z_cup(583)), (BUSK_HALF, photo_z_cup(582)),
              neck_key(0.20, 560), neck_key(0.39, 541), neck_key(0.55, 529), neck_key(0.80, 526),
              (S_SIDE, Z_NECK_SIDE), (S_BACK, Z_NECK_BACK)]
+if NECK_BY_BREAST:   # the front keys keep their arc positions and move up or down with her nipple
+    _dz = NIPPLE.z - H(1.390)
+    print(f"OUT neckline by the breast: front keys moved {_dz / MM:+.1f} mm")
+    NECK_KEYS = [(s, z + _dz) for s, z in NECK_KEYS[:6]] + NECK_KEYS[6:]
 # The mirrored side key past the centre back makes the spline level there (pchip zeroes the slope where it
 # turns). Without it the two halves met in a 5 mm V at the spine (2026-11-18 review).
 z_top = ml.pchip(NECK_KEYS + [(2 * S_BACK - S_SIDE, Z_NECK_SIDE)])
@@ -967,6 +984,29 @@ if ml.newell(flat, probe).dot(radial_out) < 0:
 lace_left.add(flat, lf, ltags)
 n_left_lace = len(lace_left.faces)
 lace = ml.pair(lace_left)
+# Where the rows end at the belt's top edge (the halfling's front ends, 2026-11-22; none on Body Types 1 and 2 or the
+# gnome), the rays across from the torso axis miss the belt's top: a face between two rows that each clear the belt
+# can cut its rim, and a row's vertex can rest on top of it. Those vertices (a crossing face's, or one nearer than
+# LACE_UNDER_GAP to a surface facing up) move out from the torso axis 0.5 mm a round, on both halves alike, until none.
+lace_pushed = 0
+for _ in range(20):
+    if under_tree is None:
+        break
+    t_l, own_l = ml.tree_any(lace.verts, lace.faces)
+    hit = {v for i, _j in t_l.overlap(under_tree) for v in lace.faces[own_l[i]]}
+    for v, p in enumerate(lace.verts):
+        loc, nrm, _i, dist = under_tree.find_nearest(p, LACE_UNDER_GAP)
+        if loc is not None and nrm.z > 0.5:
+            hit.add(v)
+    if not hit:
+        break
+    for v in {v % len(lace_left.verts) for v in hit}:
+        p = lace_left.verts[v]
+        d = p - torso_axis(p.z)
+        d.z = 0.0
+        lace_left.verts[v] = p + d.normalized() * (0.5 * MM)
+    lace = ml.pair(lace_left)
+    lace_pushed = _ + 1
 
 
 # =============================================================================== objects and checks
@@ -1083,7 +1123,7 @@ print(f"OUT shell skin offset mm min {shell_offs.min():.2f} p5 {np.percentile(sh
 print(f"OUT lace: {waves} gathers per side, {m} columns, bottom z {min(lace_bottom):.3f}-{max(lace_bottom):.3f}; "
       f"skin offset min {lace_offs.min():.2f}; to the corset {lace_corset:.2f} mm at "
       f"{tuple(round(c, 3) for c in lat)}; to the belt {lace_belt:.1f} mm; hem point over the belt "
-      f"{hem_belt * 1000:.1f} mm")
+      f"{hem_belt * 1000:.1f} mm; pushed off what lies under it for {lace_pushed} rounds of 0.5 mm")
 print(f"OUT nipple covered: top edge {top_over_nipple * 1000:.1f} mm above it; cup surface "
       f"{(cover_hit - NIPPLE).length * 1000:.1f} mm in front")
 print(f"OUT self crossings {own}; pairs {gate_pairs or 'none'}; with the v1 vest pieces (rebuilt in 3d) "

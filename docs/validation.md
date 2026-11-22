@@ -208,6 +208,35 @@ The last complete run (12:53) gave these results:
 The sneakers still need remodelling, and dye swaps and MSK channels other than
 `Cloth_Secondary` remain untested in game.
 
+## Derethee halfling female, 1.1.0.9, synced 2026-11-22
+
+Stage G (`projects/dorothy/review/halfling-plan.md` §15-16). The user: "I'll create a new one. Just get it
+everything in place for a publish local".
+
+- **Build:** `bundle.json` 1.1.0.9 (Version64 36169534507319305), above the Toolkit's 1.1.0.8. 70 files,
+  64.5 MB. Each item has HUM_F, HUM_FS, GNO_F and HFL_F visuals; the four bodies share one texture set.
+  Halfling Female (`8f00cf38-…`) maps to our visuals. 70 unit tests pass.
+- **Subraces:** `EquipmentRaces.lsx` has one Halfling Female race, so lightfoot and strongheart halflings
+  wear the same fit [measured].
+- **Sync:** dry run, then applied once with BG3 and the Toolkit closed. New: the three
+  `HFL_F_ARM_*_Body.GR2`. Changed: `GUI/metadata.lsf` and the usual 17 LSF files; 49 match. A second dry
+  run: 69 match. Backup: `projects/dorothy/toolkit-backup/20261122-143319/`.
+- **What it will replace:** the Mods-folder pak is 1.1.0.8's Publish Local (11:47, 61,186,840 bytes).
+- **Publish Local 1.1.0.10** (the user, 14:35): 69 files, ours minus the top-level `.loca`.
+  - Only `GUI/metadata.lsf` and `meta.lsx` differ. `meta.lsx` has Version64 1.1.0.10
+    (36169534507319306), MD5 `a601bc37…`, `PublishHandle` 6541643 and the two `Script` entries. Its
+    `FileSize` (61,186,840) is again the previous pak's (this one: 63,820,049).
+  - The three halfling meshes are there. The logo is byte-identical to `art/modio`. The tooltips still
+    name Body Types 1 and 2 and female gnomes (halflings wait for stage H).
+  - Profile entry raised from 1.1.0.8 to 1.1.0.10, with the meta's MD5, and BG3 and the Toolkit closed.
+    38 entries now (the game has rewritten the profile with more mods since 11:48); the other 37 and every
+    byte outside ours are unchanged. Backup: `projects/dorothy/dist/deployment-backups/20261122-143717/`.
+- **In game, 1.1.0.10** (a new female halfling): the user: "It all looks great." This is the first
+  in-game check of the halfling fit. The user didn't say which other bodies were looked at. Body Types 1
+  and 2 and the gnome keep byte-identical meshes to 1.1.0.8, which passed on all three.
+- **Not yet:** halfling text (tooltips, description, listing: stage H), and the mod.io update, which
+  waits for the user's request.
+
 ## Derethee gnome text, 1.1.0.7, synced 2026-11-22
 
 Stage H (`projects/dorothy/review/gnome-plan.md` §16). The user: "go ahead with stage H", then

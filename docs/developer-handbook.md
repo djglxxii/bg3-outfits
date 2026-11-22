@@ -43,6 +43,173 @@ links to them:
 
 ## Entries
 
+### 2026-11-22 · Modelling · Lacing squeezed harder than its hardware crowds the hooks
+A refit that squeezes a lacing more than it scales the hooks leaves the laces no room round them. The
+halfling's lacing came out 0.57 of Body Type 1's height (61.7 against 107.7 mm), while her hooks, one scale
+per piece, came out 0.90. Her bow loops and lace ends sat down on the top hooks: 350 hook-against-lace pairs at
+rest, against the gnome's 100. Compare the hardware's scale with the lacing's in each direction after a refit,
+and expect the top hooks, under the bow, to crowd first.
+- Evidence: `projects/dorothy/review/halfling-plan.md` §15; `review/halfling/stageF-lacing.png`
+- Status: open
+
+### 2026-11-22 · Tooling · Clear a lace off a hook square to the lace, moving whole cross-sections
+Lifting every crossing lace outward fails where the lace is caught under a hook's tip, as laces are meant to
+be: it lifts the lace up into the tip. On the halfling the lace centres went from 1.6-2.6 mm above the facing
+to 4.0-5.1, and 138 faces still crossed. What cleared her lace-ups was moving the lace ring by ring (whole
+cross-sections, so the tube keeps its shape), from the centre of the hook part it crosses (post, tip or
+washer) toward the span's nearest point, square to the span, never into the upper. Work from the span, not
+the ring centres: a 6.4 mm span ran through a tip front to back while both its rings stood 2.5 mm clear.
+Dead ends: sliding the hooks (no move within 3 mm along and 3 mm out clears), pushing away from the nearest
+surface (it pointed along the span), and re-seating the laces where Body Type 1 has them (558 lace pairs).
+- Evidence: `tools/clear_dorothy_lacing.py` (step 3); `projects/dorothy/review/halfling-plan.md` §15
+- Status: open
+
+### 2026-11-22 · Tooling · Part a shell grazing itself across the plane; relaxing moves too much
+A refit can leave a shell piece grazing itself by a fraction of a millimetre. The halfling's right heel tab
+had one side-wall triangle 0.14 mm through the tab's back face. Relaxing it toward its neighbours, as for a
+folded lace, moved a vertex 1.85 mm. Moving the stray vertices just across the other face's plane cleared it
+with 3 vertices and 0.46 mm at most.
+- Evidence: `tools/clear_dorothy_lacing.py` (step 0)
+- Status: open
+
+### 2026-11-22 · Cloth · A collider sweep isn't smooth: judge the ends, and look at the resting tails
+The halfling's deltoid stands 6.6 mm out of her fitted shoulder sphere, under the 8 mm rule, and her raised arm
+took the shoulder tails 3.0 mm in (4 vertices, 5 frames). Growing the sphere did not improve things step by
+step:
+- +1.5 and +2.6 mm cleared the side raise but sent one vertex 5.3 mm into the bent arm.
+- +3.6 mm cleared every move, but the tails' ends flicked out from the arm at rest (p95 23.4 mm off the skin,
+  against 11.5).
+
+Blender's cloth jumps between sizes, so compare the clean ends of a sweep and weigh the resting look, which
+players see most, against a brief dip. Here the default is as fitted, with the grown set kept for stage G.
+- Evidence: `projects/dorothy/review/halfling-plan.md` §14; `review/halfling/stageE-shoulder-tails.png`
+- Status: open
+
+### 2026-11-22 · Cloth · A tail dropped on a fast-tapering thigh stretches its pin row; check edge lengths
+Body Types 1 and 2 kept every thigh-tail edge within 0.2% through the drop, and the gnome within 0.91%. On the
+halfling, 54 of 736 edges at the pin line changed by more than 0.2%, up to +6.8%, where the free part turns
+away from the pinned part. That is at most 0.44 mm, so the UVs stay. Compare edge lengths before and after
+every drop, as well as the stand-off. A larger stretch would need `retarget_dorothy_tail_uvs.py`.
+- Evidence: `projects/dorothy/review/halfling-plan.md` §14
+- Status: open
+
+### 2026-11-22 · Tooling · Arguments through `blender.cmd` can't hold `|`
+`tools/bin/blender.cmd` hands its arguments to `cmd`, which reads `|` as a pipe even inside quotes. An argument
+such as `sets=a|path|id` failed with "'C:' is not recognized". Use another separator (`~`) in script
+arguments that go through the wrapper.
+- Evidence: [measured] halfling stage E, a capsule-clearance script's `sets=` argument (2026-11-22)
+- Status: open
+
+### 2026-11-22 · Skinning · Size a drape's blend from the body's deepest fold, not from rest
+A trim that drapes over another piece (the corset's side lace over the belt) blends to that piece's weights
+near it. The blend's reach has to cover how close the two come in the body's own loops. On the halfling the
+sprint folds the waist until the corset's hem comes down onto the belt. With the gnome's 12 mm reach, the
+lace's front ends crossed the belt in every sprint frame (up to 270 pairs, 5.7 mm) and in side-bend (107).
+25 mm cleared both [mine]. 40 mm went too far and pulled the lace into her body (77 pairs, 3.5 mm). Try two
+or three reaches against the loops, and check the far one against the body as well as the piece below.
+- Evidence: `projects/dorothy/review/halfling-plan.md` §13; `tools/skin_dorothy_outfit.py` DRAPE_BLEND
+- Status: open
+
+### 2026-11-22 · Skinning · Pick the knee smoothing by how far the body's own loops bend the knee
+The stockings' smoothing behind the knee is tuned per body. The halfling's walk bends the knee 90° (the
+gnome's 73°), close to Body Type 2's run (95°), so she takes Body Type 2's 4 passes, not the gnome's 12. That
+cut the skin showing behind the knee by 12–14% in walk, run and sprint, left and right together. The
+stocking's folds in the crease rose about 10%, hidden there. Measure the body's deepest knee bend in each
+loop first. Then start from the body whose bend is nearest.
+- Evidence: `projects/dorothy/review/halfling-plan.md` §9 (her loops), §13; the skill's
+  `references/skinning.md` ("Smoothing tuned on one body is not tuned for another")
+- Status: open
+
+### 2026-11-22 · Tooling · Aim review close-ups at the crossing the check reports, from where it can be seen
+A front view of the halfling's sprint showed no difference between the 12 and 25 mm lace blends. The
+crossings were at the lace's front ends, under the corset's hem. A close-up aimed at the check's reported
+position, looking up from below, showed the belt cutting through the lace. Pick before | after frames by the measure for the side the camera shows. The run
+frame with the most skin showing in total bared the right knee, and the left-knee shot showed nothing.
+- Evidence: `projects/dorothy/review/halfling/stageD-changes.png`
+- Status: open
+
+### 2026-11-22 · Tooling · `skin_dorothy_outfit.py --only=` reads the sources it doesn't skin from their bound weights
+Before, `--only=` failed with a KeyError on any piece whose rule reads another piece: a trim's shell, the
+vest under a bow, the belt under the lace. Rules read sources from this run's results. Now a source missing
+from the run is read from its bound vertex groups. On the halfling, `--only` on four such pieces gives the
+full run's weights exactly, and Body Type 1's full run is unchanged.
+- Evidence: `tools/skin_dorothy_outfit.py` (`Union`); `projects/dorothy/review/halfling-plan.md` §13
+- Status: open
+
+### 2026-11-22 · Modelling · A neckline set by midline heights can miss the breast; check its cover per body
+Mapping a neckline's heights down the front midline puts it where the sternum is. A breast's height against
+the sternum differs by body. The gnome's nipple sits 10 mm lower than the midline map puts it, so her
+neckline came out 25 mm above it (Body Type 1: 14.9). The halfling's sits 7.9 mm higher, which left 6 mm, under
+the 8 mm cover test. Keying the front neckline to the body's own nipple (`create_dorothy_corset.py
+--neck-by-breast`) gave her 13.9 mm. On each new body, measure the cover margin before choosing the rule.
+- Evidence: `projects/dorothy/review/halfling-plan.md` §12; `projects/dorothy/review/gnome-plan.md` §11
+- Status: open
+
+### 2026-11-22 · Modelling · Clearance rays cast sideways miss an edge level with them
+A trim that hangs over another piece (the corset's lace over the belt) keeps its gap by rays cast sideways
+from the torso axis at each row's height. Where a row lands level with the piece's top edge, the ray grazes
+over it. On the halfling a face then cut the belt's rim (9 pairs), and a vertex rested 0.1 mm on top of it.
+Check crossings and nearest distances to surfaces facing up as well, and push out until both clear (6 rounds
+of 0.5 mm; Body Types 1 and 2 and the gnome need 0).
+- Evidence: `projects/dorothy/review/halfling-plan.md` §12
+- Status: open
+
+### 2026-11-22 · Tooling · Lift a rigid rider whole with `keep_layer_clear.py --rigid=`
+After the refit, one of the halfling's studs touched the vest (6 face pairs at 0.0 mm). `--under=DOR_Vest
+--over=DOR_Studs --rigid=DOR_Studs` moves each stud by its vertices' mean push, so its shape is kept, and
+restores the Body Type 1 gaps (smallest −0.03 → 0.15 mm, rest check FAIL cleared).
+- Evidence: `projects/dorothy/review/halfling-plan.md` §12
+- Status: open
+
+### 2026-11-22 · Modelling · Hardware that threads a ribbon takes the ribbon's scale, not the body's
+One scale per piece, from the surface under it, suits hardware that sits on cloth: buttons, studs,
+clips. A buckle threads a belt, and the refit keeps the belt's width. On a wider body the belt gets
+longer, not taller, so the body's stretch oversizes the buckle. On the halfling it came out ×1.127
+over a belt of Body Type 1's height, sank into it, and stood a third larger than her ×0.86 buttons.
+The gnome's ×1.004 only hid this. Fix: set Body Type 1's buckle on the belt in the belt's own frame,
+scaled by the belt's height ratio (`tools/layout_dorothy_fly.py --buckle-to-belt`; ×0.965, Body Type
+1's 0.29 mm gap, 0 crossings).
+- Evidence: `projects/dorothy/review/halfling-plan.md` §11
+- Status: open
+
+### 2026-11-22 · Skinning · A boot's toe box inherits the seam ring's shin weight; check it per body
+When a boot's height blend tops out below the body's feet-hide seam ring, the upper above it copies
+the nearest visible skin. At the front that is the ring at the ankle, not the foot beneath. That
+ring's shin share differs by body: gnome 0.52-0.58, halfling 0.70-0.73, while both hidden insteps are
+at most 0.13. On the halfling, the toe box took 0.65-0.73 shin weight and rode into the sole in a
+35-degree ankle flex (132 pairs); the gnome's boot in the same frame stayed clear. Scaling the copied
+share to the gnome's tested 0.53 below the ring cleared it (2 pairs).
+- How to compare: the bodies share a skeleton, so play each body's loops on the other's boots. That
+  separates an animation cause from a weight cause in one run.
+- Dead end: copying the hidden foot's own skin instead. It creases sharply under the lacing, and the
+  laces crumple (self-crossings 822; 784-1096 even after smoothing the upper 8-14 mm).
+- Evidence: `projects/dorothy/review/halfling-plan.md` §10; `tools/skin_dorothy_boots.py` `LEG_SCALE`
+- Status: open
+
+### 2026-11-22 · Tooling · In one-off scripts, mask hide regions with `skinlib.hidden_by_code`
+The body's COLOR_0 green ×255 reads 151 and 184 in Blender for the feet and thighs regions (the docs
+give 150.5 and 185), so a rounded exact match on 150 misses the feet. `color_srgb` gives other
+numbers entirely. `skinlib.hidden_by_code` already matches within ±2.5; reuse it in throwaway render
+or check scripts. A frame render that showed bare toes through the boots was this.
+- Evidence: halfling stage B frame renders (664 faces masked by exact match, 3,390 within ±2.5)
+- Status: open
+
+### 2026-11-22 · Game data · Female halflings have the gnome's skeleton, with more girth
+HFL_F's rest skeleton matches GNO_F's within 0.24 mm, joint for joint, so a fit that solved the
+gnome's short legs carries to her as tool options. Her body differs from the gnome's in girth,
+not height: hips 383 mm wide (gnome 318, Body Type 1 373), thighs 25% wider and closer together, the
+bust further out. Larian's halfling camp shirt and trousers are the gnome's mesh and UVs, moved a
+median 13-23 mm and widened 11-17%. Her mesh is only partly the shared base: 8,075 vertices, 71% of
+UV positions shared with Body Type 1, but the body map still anchored 93.5% with `--bone-scale`.
+- Evidence: `projects/dorothy/review/halfling-plan.md` §3-4
+- Status: open
+
+### 2026-11-22 · Tooling · `tools/body_map.py` has no `--help`
+Any arguments it doesn't parse fall back to the default HUM_F to HUM_FS map, which it rebuilds and
+writes over the local copy. Read its docstring instead. The rebuilt copy gave the released numbers.
+- Evidence: `projects/dorothy/review/halfling-plan.md` §8
+- Status: open
+
 ### 2026-11-22 · Working with the user · Say "female", not "women", for the bodies
 The user's wording for the bodies an item fits: "female gnomes", "female half-orcs", not "gnome
 women". Body Types 1 and 2 stay numbered. With each new race, the mod.io summary (250 characters)

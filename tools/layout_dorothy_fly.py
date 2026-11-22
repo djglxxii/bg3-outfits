@@ -24,8 +24,16 @@ So, on the refitted workbench:
   out even, as on Body Type 1. Each button is set from its Body Type 1 shape in its anchor's frame (normal, and
   down the fly) at the scale, then kept at least its Body Type 1 gap over the placket.
 
+- With --buckle-to-belt (halfling plan, C1, 2026-11-22; off unless named), the buckle is set again from its Body Type 1
+  shape the same way: its anchor (the nearest belt point to its centre) carried on the belt, which keeps its topology,
+  and its shape in the anchor's frame (the belt's normal, and up) at the belt's height ratio near the buckle (her
+  belt over Body Type 1's), then kept at least its Body Type 1 gap over the belt. A buckle threads its belt, so it
+  takes the belt's scale, not the body's: one scale per piece made her buckle x1.127 with her girth (the belt's
+  length) while the belt kept Body Type 1's height, and it sank 0.07 mm into the belt (16 crossing pairs).
+
   blender.cmd --background reference/game/workbench/dorothy-gno.blend --python-exit-code 1
-      --python tools/layout_dorothy_fly.py -- --source=reference/game/workbench/dorothy.blend --scale=0.852 [--save]
+      --python tools/layout_dorothy_fly.py -- --source=reference/game/workbench/dorothy.blend --scale=0.852
+      [--buckle-to-belt] [--save]
 """
 import shutil
 import sys
@@ -234,8 +242,40 @@ print(f"OUT buttons: centres z {[round(v * 1000, 1) for v in z]} mm; gaps along 
       f"{[round(v * 1000, 1) for v in np.diff(targets)]} mm (Body Type 1 {[round(v * 1000, 1) for v in np.diff(src_arcs)]}); "
       f"over the placket {[round(f[1] * 1000, 2) for f in floors]} mm (Body Type 1 {[round(f[0] * 1000, 2) for f in floors]})")
 
-# --- checks -----------------------------------------------------------------------------------------------------------
+# --- the buckle (--buckle-to-belt) ---------------------------------------------------------------------------------
 belt, buckle = bpy.data.objects["DOR_Belt"], bpy.data.objects["DOR_Buckle"]
+K_now = world(buckle)
+K_new = K_now
+if "--buckle-to-belt" in ARGS:
+    L_src, L_now = world(src["DOR_Belt"]), world(belt)
+    if L_src.shape != L_now.shape:
+        raise SystemExit("the belt's topology differs from Body Type 1's")
+    l_tris, _ = tris_of(belt)
+    belt_src, belt_now = rb.Surface(L_src, l_tris), rb.Surface(L_now, l_tris)
+    K_src = world(src["DOR_Buckle"])
+    k_anc, k_t, k_b, k_n = on_surface(belt_src, K_src.mean(0, keepdims=True))
+    k_tgt = at(belt_now, k_t, k_b)
+    k_loc, _, _, k_nt = on_surface(belt_now, k_tgt)
+
+    def belt_height(P, cx):
+        m = (np.abs(np.abs(P[:, 0] - cx) - 0.045) < 0.015) & (P[:, 1] > np.median(P[:, 1]))
+        return np.ptp(P[m, 2])
+    h_src, h_now = belt_height(L_src, k_anc[0, 0]), belt_height(L_now, k_loc[0, 0])
+    k_scale = h_now / h_src
+    up = np.array([[0.0, 0.0, -1.0]])
+    R = frame(k_nt, up)[0] @ frame(k_n, up)[0].T
+    K_new = k_loc[0] + k_scale * (K_src - k_anc[0]) @ R.T
+    gap_src = belt_src.signed(K_src).min()
+    gap = belt_now.signed(K_new).min()
+    k_lift = max(0.0, gap_src - gap)
+    K_new = K_new + k_nt[0] * k_lift
+    s_was = np.sqrt(((K_now - K_now.mean(0)) ** 2).sum(1).mean() / ((K_src - K_src.mean(0)) ** 2).sum(1).mean())
+    print(f"OUT buckle: belt height near it {h_src * 1000:.1f} -> {h_now * 1000:.1f} mm, so x{k_scale:.3f} (was x{s_was:.3f});"
+          f" size {np.round(np.ptp(K_now, 0) * 1000, 1)} -> {np.round(np.ptp(K_new, 0) * 1000, 1)} mm (Body Type 1"
+          f" {np.round(np.ptp(K_src, 0) * 1000, 1)}); over the belt {gap_src * 1000:.2f} mm as on Body Type 1"
+          f" (lifted {k_lift * 1000:.2f})")
+
+# --- checks -----------------------------------------------------------------------------------------------------------
 b_tris, _ = tris_of(buttons)
 checks = {
     "shorts self": (rb.self_crossings(G, tris), rb.self_crossings(new, tris)),
@@ -258,10 +298,21 @@ for o in (bpy.data.objects["DOR_ShortsLace"], bpy.data.objects["DOR_Garters"], b
     ot, _ = tris_of(o)
     checks[f"shorts x {o.name[4:]}"] = (len(rb.tree_of(G, tris).overlap(rb.tree_of(world(o), ot))),
                                         len(rb.tree_of(new, tris).overlap(rb.tree_of(world(o), ot))))
+k_tris, _ = tris_of(buckle)
+for o in (belt, lp, shorts):
+    ot, _ = tris_of(o)
+    a0_ = (G, tris) if o is shorts else (world(o), ot)
+    a1_ = (new, tris) if o is shorts else (world(o), ot)
+    checks[f"buckle x {o.name[4:]}"] = (len(rb.tree_of(K_now, k_tris).overlap(rb.tree_of(*a0_))),
+                                        len(rb.tree_of(K_new, k_tris).overlap(rb.tree_of(*a1_))))
+checks["buckle x buttons"] = (len(rb.tree_of(K_now, k_tris).overlap(rb.tree_of(B_now, b_tris))),
+                              len(rb.tree_of(K_new, k_tris).overlap(rb.tree_of(B_new, b_tris))))
+checks["buckle self"] = (rb.self_crossings(K_now, k_tris), rb.self_crossings(K_new, k_tris))
 print("OUT crossing pairs, refit -> laid out:", {k: f"{a} -> {b}" for k, (a, b) in checks.items()})
 
 put(shorts, new)
 put(buttons, B_new)
+put(buckle, K_new)
 for o in into.objects:
     bpy.data.objects.remove(o)
 if SAVE:

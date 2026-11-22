@@ -10,9 +10,14 @@ within FADE[0], none beyond FADE[1]), so the vest's shoulders don't take the pus
 
 Runs on the target workbench; reads the same pieces from the source workbench (same meshes).
 
+--rigid=<piece>,... moves each rigid part of those pieces (the over piece or a rider) by the mean of its vertices'
+push, so a stud keeps its shape. The halfling's lowest left stud touched the vest after the refit (6 face pairs at
+0.0 mm, halfling stage C2, 2026-11-22): --under=DOR_Vest --over=DOR_Studs --rigid=DOR_Studs gives the studs their
+Body Type 1 gaps over the vest.
+
   blender.cmd --background reference/game/workbench/dorothy-fs.blend --python-exit-code 1
       --python tools/keep_layer_clear.py -- --source=reference/game/workbench/dorothy.blend --under=DOR_Corset
-      --over=DOR_Vest --riders=DOR_Studs,DOR_VestBows [--sigma=0.008] [--save]
+      --over=DOR_Vest --riders=DOR_Studs,DOR_VestBows [--sigma=0.008] [--rigid=<piece>,...] [--save]
 
 --halves=<piece> keeps a mirror-symmetric piece's two halves apart instead (stage D, 2026-11-20): every vertex
 within SELF_NEAR of the other half on the source keeps its source gap to it, up to SELF_CAP. The refit carried
@@ -150,10 +155,16 @@ def main():
     _, _, dist, _ = dst_s.nearest(pts)
     fade = np.clip((FADE[1] - dist) / (FADE[1] - FADE[0]), 0.0, 1.0)
     push = np.concatenate([pp, qp]) * fade[:, None]
+    rigid = [n for n in opts.get("rigid", "").split(",") if n]
     k = 0
     for n in [over] + riders:
         o = objs[n]
-        new = cur[n][0] + push[k:k + len(cur[n][0])]
+        d = push[k:k + len(cur[n][0])]
+        if n in rigid:
+            for g in rb.rigid_groups(cur[n][0], rb.mesh_edges(o.data))[0]:
+                g = np.concatenate(g)
+                d[g] = d[g].mean(0)
+        new = cur[n][0] + d
         k += len(cur[n][0])
         inv = o.matrix_world.inverted()
         for v, p in zip(o.data.vertices, new):

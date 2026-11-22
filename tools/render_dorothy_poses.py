@@ -130,8 +130,11 @@ BOOT_TARGETS = {
     # The gnome female (gnome plan §9, 2026-11-21): the same, with the offset off the vertex x0.6 as the heights.
     "GNO_F": {"redboot": ((0.092, 0.036, 0.078), (0.103, 0.057, 0.078), (0.097, -0.054, 0.162)),
               "laceboot": ((0.096, 0.042, 0.074), (0.104, 0.065, 0.077), (0.091, -0.060, 0.116))},
+    # The halfling female (halfling plan stage D, 2026-11-22): carried the same way onto her refitted uppers.
+    "HFL_F": {"redboot": ((0.094, 0.031, 0.078), (0.104, 0.060, 0.078), (0.076, -0.060, 0.166)),
+              "laceboot": ((0.094, 0.035, 0.069), (0.104, 0.071, 0.073), (0.091, -0.064, 0.115))},
 }[BODY_TYPE]
-K = {"HUM_FS": 1.15, "GNO_F": 0.85}.get(BODY_TYPE, 1.0)    # the boot shots' frame, with the foot's length
+K = {"HUM_FS": 1.15, "GNO_F": 0.85, "HFL_F": 0.85}.get(BODY_TYPE, 1.0)    # the boot shots' frame, with the foot's length
 for kind, upper, what in (("redboot", "DOR_RedBootUpper", "red boot"), ("laceboot", "DOR_BootUpper", "lace-up")):
     side, instep, collar = BOOT_TARGETS[kind]
     for pose in ("rest", "walk", "stride", "sit", "ankle-up-25", "ankle-down-30", "toe-off", "toes-up-40",
@@ -260,9 +263,10 @@ if BODY_TYPE != "HUM_F":
     src = {n: [o.matrix_world @ v.co for v in o.data.vertices] for n, o in zip(clothes, into.objects)}
     for o in set(bpy.data.objects) - before:
         bpy.data.objects.remove(o, do_unlink=True)
-    KC = {"GNO_F": 1.0}.get(BODY_TYPE, 1.25)   # the clothes' frame and near clip, wider: Body Type 2's torso and
+    KC = {"GNO_F": 1.0, "HFL_F": 1.1}.get(BODY_TYPE, 1.25)   # the clothes' frame and near clip, wider: Body Type 2's torso and
                                  # thighs are x1.2-1.35 Body Type 1's (body-type-2-plan.md §12); the gnome's torso is
-                                 # as wide as Body Type 1's and shorter, so her frames stay [mine]
+                                 # as wide as Body Type 1's and shorter, so her frames stay; the halfling's is
+                                 # fuller (her corset's side seam 241 mm round from the front, the gnome's 211) [mine]
     for s in chosen:
         pose, follow, target, d, scale, near, label = SHOTS[s]
         if follow in src:

@@ -5,7 +5,7 @@ measurements and the pose tests behind each choice).
 Run after tools/create_dorothy_red_boots.py, which rebuilds the pieces and so drops their weights:
 
   blender.cmd --background reference/game/workbench/dorothy.blend --python-exit-code 1
-      --python tools/skin_dorothy_red_boots.py -- [--save] [--ball-half=] [--blend-top-back=] [--body=HUM_FS|GNO_F]
+      --python tools/skin_dorothy_red_boots.py -- [--save] [--ball-half=] [--blend-top-back=] [--body=HUM_FS|GNO_F|HFL_F]
 
 The same weighting as the lace-ups, which has no facings, laces or straps here to fit:
 - The shaft takes the body's weights at the nearest visible skin point (the body's lower leg is Knee_*
@@ -63,6 +63,13 @@ elif BODY_TYPE == "GNO_F":
     BALL_HALF, BALL_SHIFT = 0.030, 0.004
     BLEND, BLEND_BACK, BLEND_TOP_BACK = (0.046, 0.122), 0.043, 0.078
     Y_BACK, Y_FRONT = 0.000, 0.035
+    SKIN_TOP = 0.228
+elif BODY_TYPE == "HFL_F":
+    # Halfling female (2026-11-22): as skin_dorothy_boots.py, the values above read off the refitted upper at the
+    # same vertices [derived]; the ball blend's widths x0.889 [mine]; SKIN_TOP as the gnome's (the same shin).
+    BALL_HALF, BALL_SHIFT = 0.031, 0.004
+    BLEND, BLEND_BACK, BLEND_TOP_BACK = (0.045, 0.120), 0.043, 0.078
+    Y_BACK, Y_FRONT = -0.005, 0.033
     SKIN_TOP = 0.228
 elif BODY_TYPE != "HUM_F":
     raise SystemExit(f"no blend values for body {BODY_TYPE}")

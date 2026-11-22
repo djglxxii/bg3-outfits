@@ -4,10 +4,11 @@ vanilla boots.
 Run after tools/create_dorothy_boots.py, which rebuilds the pieces and so drops their weights:
 
   blender.cmd --background reference/game/workbench/dorothy.blend --python-exit-code 1
-      --python tools/skin_dorothy_boots.py -- [--save] [--copy-only] [--body=HUM_FS|GNO_F]
+      --python tools/skin_dorothy_boots.py -- [--save] [--copy-only] [--body=HUM_FS|GNO_F|HFL_F]
 
 (--body=HUM_FS weights the boots refitted to Body Type 2, reference/game/workbench/dorothy-fs.blend, from
-that body, and --body=GNO_F those refitted to the gnome female, dorothy-gno.blend; see BODY_TYPE below.)
+that body, --body=GNO_F those refitted to the gnome female, dorothy-gno.blend, and --body=HFL_F those refitted to the
+halfling female, dorothy-hfl.blend; see BODY_TYPE below.)
 
 (--copy-only skips the lacing fit below and copies the upper's weights, for comparison.)
 
@@ -92,6 +93,8 @@ BLEND_TOP_BACK = 0.130           # ...and ends here at the heel: the platform sq
 Y_BACK, Y_FRONT = -0.040, 0.000  # the blend's start and end move from the heel's to BLEND between these
 LACE_SMOOTH = 0.006              # lace weights averaged over 6 mm (Gaussian sigma): strands that cross move as one
 LEG_TOP = 0.30                   # visible-leg triangles below this are the upper's skin sources
+LEG_SCALE = (1.0, 0.0, 0.0)      # (k, z0, z1): the leg weights' share of the blend times k below z0, rising
+                                 # to x1 at z1 (1.0: as copied)
 EYELET_SMOOTH = 0.0              # eyelet weights averaged over this (Gaussian sigma; 0: none)
 PAIR_SMOOTH = 0.0                # eyelet parts closer than refit_to_body.RIGID_GROUP (a hook and its washer)
                                  # average their weights over this, within their group only (0: none)
@@ -127,10 +130,30 @@ elif BODY_TYPE == "GNO_F":
     PAIR_SMOOTH = 0.006          # the top hooks and their washers sit 0.4 mm apart and crossed each other in
                                  # every ankle bend (up to 211 pairs in her sprint; 18 with this) [mine]
     LEG_TOP = 0.18
+elif BODY_TYPE == "HFL_F":
+    # Halfling female (2026-11-22): the gnome's skeleton, refitted with the gnome's options (halfling plan ยง10).
+    # The blends are again Body Type 1's values read off the refitted upper at the same vertices [derived]; they
+    # land within 3 mm of the gnome's. The front blend's top, 0.059, sits below her seam ring (0.085). The ball
+    # blend's widths x0.889, her foot fit's length [mine]; LEG_TOP, LACE_SMOOTH and PAIR_SMOOTH as the gnome's
+    # (the same shin, the same x0.6 lacing).
+    BALL_HALF, BALL_SHIFT = 0.031, 0.004
+    BLEND, BLEND_BACK, BLEND_TOP_BACK = (0.045, 0.059), 0.043, 0.078
+    Y_BACK, Y_FRONT = -0.002, 0.035
+    LACE_SMOOTH = 0.006
+    PAIR_SMOOTH = 0.006
+    LEG_TOP = 0.18
+    # Above the front blend the upper copies the nearest visible skin, which at the front is her seam ring: Knee
+    # 0.70-0.73 there against the gnome's 0.52-0.58 (her own instep and forefoot, hidden, are Ankle: Knee <= 0.13).
+    # As copied, her toe box took 0.65-0.73 leg weight (gnome 0.50-0.53) and rode down into the sole in her
+    # sprint's 35-degree ankle flex (upper x sole 132 pairs, 2.9 mm; the gnome's boot in the same frame: none).
+    # x0.73 = the gnome's 0.53 over her 0.73, tested in game on the gnome [derived]; it fades out between her seam
+    # ring (0.085) and 0.110, where her front skin is all Knee (0.99) [measured]. Copying the hidden foot's skin
+    # instead crumpled the laces in that flex (self 822 pairs; smoothed over 8-14 mm, 784-1096) (plan ง10).
+    LEG_SCALE = (0.73, 0.085, 0.110)
 elif BODY_TYPE != "HUM_F":
     raise SystemExit(f"no blend values for body {BODY_TYPE}")
 BODY = f"{BODY_TYPE}_NKD_Body_A_Mesh"
-for _a in ARGS:                  # tuning overrides for pose tests: --ball-half=, --blend-top-back=, --blend-front=, --lace-smooth=
+for _a in ARGS:                  # tuning overrides for pose tests: --ball-half=, --blend-top-back=, --blend-front=, --lace-smooth=, --leg-scale=k,z0,z1
     if _a.startswith("--lace-smooth="):
         LACE_SMOOTH = float(_a.split("=", 1)[1])
     elif _a.startswith("--ball-half="):
@@ -143,6 +166,8 @@ for _a in ARGS:                  # tuning overrides for pose tests: --ball-half=
         EYELET_SMOOTH = float(_a.split("=", 1)[1])
     elif _a.startswith("--blend-front="):
         BLEND = tuple(float(v) for v in _a.split("=", 1)[1].split(","))
+    elif _a.startswith("--leg-scale="):
+        LEG_SCALE = tuple(float(v) for v in _a.split("=", 1)[1].split(","))
 
 rig = bpy.data.objects[RIG]
 body = bpy.data.objects[BODY]
@@ -178,6 +203,8 @@ def boot_weights(p):
     z0 = BLEND_BACK + (BLEND[0] - BLEND_BACK) * k
     z1 = BLEND_TOP_BACK + (BLEND[1] - BLEND_TOP_BACK) * k
     t = smooth((p.z - z0) / (z1 - z0))
+    if LEG_SCALE[0] != 1.0:
+        t *= LEG_SCALE[0] + (1.0 - LEG_SCALE[0]) * smooth((p.z - LEG_SCALE[1]) / (LEG_SCALE[2] - LEG_SCALE[1]))
     w = add({}, foot_weights(p), 1.0 - t)
     if t > 0:
         add(w, body_weights(p), t)
