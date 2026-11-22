@@ -54,13 +54,26 @@ Mods directory and modsettings.lsx were not modified.
   capsules work in game. The HUM_F body's leg capsules act on a mod's cloth as
   well (Dorothy 1.0.0.11), so Dorothy 1.0.0.12 ships its thigh tails skinned,
   which looks right in game.
-- Live deployment has been exercised for Neon campwear; see the record below.
+- Live deployment was first exercised for Neon campwear (discarded since); see the record below.
 - The reference extractor reads named base packages. It does not automatically
   overlay hotfix packages; recheck parents and references after relevant game updates.
 
 The earlier Linux guide's open questions about unknown glove/head/cloak/combat
 parents were resolved for the specific presets documented here. Other parents
 still need individual verification.
+
+## Neon campwear discarded, 2026-11-22
+
+The user wasn't happy with the Neon leotard and asked for it to be discarded
+completely. `projects/neon-leotard`, `neon-leggings` and `neon-campwear` were
+deleted, along with the four Neon scripts in `tools/` (`create_`,
+`finalize_neon_sources`, `check_`, `texture_neon_campwear.py`) and the
+workbench scene. Their build outputs, `.blend1` backups and the uninstalled
+pak backups weren't in Git and are gone. The tracked files can be recovered
+from commit 8aba284. Neon wasn't installed in the game or the Toolkit at the time.
+The reference images in `leotard.zip` (repo root) were kept for a possible
+redo. The records below are kept as history. Their lessons are already in
+[the art workflow](outfit-art-workflow.md).
 
 ## Neon campwear prototype, 2026-10-11
 
@@ -155,7 +168,7 @@ rebuilt or deployed. The installed pak is still 1.0.0.3, built from the original
 
 ### Done so far
 
-[`tools/texture_neon_campwear.py`](../tools/texture_neon_campwear.py) was
+`tools/texture_neon_campwear.py` (discarded 2026-11-22; in Git at 8aba284) was
 written and run several times. It:
 
 - relaxes folds, with garment edges sliding and the binding carried along
@@ -175,38 +188,10 @@ The last complete run (12:53) gave these results:
   The script now limits front spans to forward-facing cloth and the centre 5 cm,
   but no complete run has used that change.
 
-### Current file state
-
-- **Deployed pak** (`projects/neon-campwear/dist`, version 1.0.0.3): original art.
-  Unaffected.
-- **`neon-leggings/art/source/HUM_F.blend`:** restored original, with the original
-  UVs and geometry.
-- **`neon-leggings/art/mesh/HUM_F.glb` and `art/textures/*.png`:** from the 12:53
-  run, with relaxed geometry, new UVs and 2048 maps. They are consistent with
-  each other but not with the source blend.
-- **`neon-leotard/art/source/HUM_F.blend` and `art/mesh/HUM_F.glb`:** from the
-  interrupted 12:55 run: tagged, relaxed with the facing limit, and re-unwrapped.
-- **`neon-leotard/art/textures/*.png`:** from the 12:53 run, made with a
-  *different* unwrap. **The leotard's textures do not match its mesh.** Do not
-  build until this is resolved.
-- **`neon-leotard/review/*.png`:** renders from the 12:53 run, showing the torn
-  leotard sides.
-- **Pristine pre-pass copies** of both `art/` folders and the old review renders
-  are in this session's scratchpad (`backup-art-before-texture`). That location is
-  temporary.
-
-### To resume
-
-1. Restore both `art/` folders from the pristine copies. `tag_parts` needs the
-   original Neon UVs on its first run; the leotard blend has already lost them.
-2. Run `tools/bin/blender.cmd --background --python-exit-code 1 --python tools/texture_neon_campwear.py`.
-3. Confirm zero fold defects on both garments, intact leotard sides, and clean
-   review renders.
-4. Re-check skinning against the vanilla bind pose.
-5. Bump the bundle version, rebuild and deploy.
-
-The sneakers still need remodelling, and dye swaps and MSK channels other than
-`Cloth_Secondary` remain untested in game.
+The pass was never resumed. The art was left half-converted (the leotard's
+textures didn't match its mesh), the sneakers were never remodelled, and dye
+swaps and MSK channels other than `Cloth_Secondary` were never tested in game.
+The whole outfit was discarded on 2026-11-22 (above).
 
 ## Derethee halfling text, 1.1.0.11, synced 2026-11-22
 

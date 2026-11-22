@@ -141,17 +141,17 @@ that addition. `delivery: "container"` adds a named backpack with its own stable
 template UUID, localization handles and `items` list of stats names. Each listed
 item receives a separate guaranteed subtable so the bag contains all of them.
 Companion dependencies use `Folder`, `Name`, `UUID` and `Version64`; deployment
-checks that they are enabled at the required version. See the two Neon projects'
-`loot.json` files for a complete pair: deploy NeonLeggings before NeonLeotard.
+checks that they are enabled at the required version. The split pair this was
+built for (Neon) has been discarded, and every outfit since ships as a bundle.
 
 For a single mod containing multiple items, use a project-root `bundle.json`
 with `module`, `name`, `author`, `description`, `uuid`, `version` and a `projects`
-list of sibling authored project slugs. `python outfit.py build neon-campwear`
-merges the Neon pair into one public module, one localization bank and one metadata
+list of sibling authored project slugs. `python outfit.py build primal-furs`
+merges its two items into one public module, one localization bank and one metadata
 record. Source resource/item UUIDs are retained, internal companion dependencies
 are removed, and asset paths are rewritten to the combined module. Deploying this
 bundle backs up and retires its members' separate paks and companion enablements.
-Use this bundle for the Neon pair; the split deployment above is historical.
+Use a bundle for a multi-item outfit. The split deployment above is historical.
 
 To rename a mod, change `module` (the pak, `Mods/` and `Public/` folder name) and
 `name`, and keep `uuid`. Deploy finds the profile entry with the same UUID under
@@ -408,8 +408,8 @@ shader parameters (for example `Cloth_Secondary`). With colours present, the
 builder emits a default MaterialPresetBank and assigns the item's `02 Colour`
 group without forcing it, so dyes can replace the group. Dye-ready BM textures
 should be neutral rather than permanently pink/teal. Mask slots use exact strings
-from game data. The [Neon campwear source](../projects/neon-leotard/README.md)
-provides a complete example and records its current validation limits.
+from game data. Derethee's [material.json](../projects/dorothy-outfit/art/material.json)
+is a complete example from a released outfit.
 
 ## Build, inspect and deploy
 

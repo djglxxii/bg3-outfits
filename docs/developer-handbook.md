@@ -44,6 +44,17 @@ links to them:
 
 ## Entries
 
+### 2026-11-22 · Working with the user · A version they're unhappy with is discarded whole
+The user wasn't happy with the Neon leotard and chose to discard all of Neon (leotard, leggings, bundle,
+its four scripts and the workbench scene), build outputs and backups included, rather than archive it.
+They kept the reference images (`leotard.zip`) for a possible redo. Deleting it broke the skill's and the
+docs' pointers to Neon's scripts as worked examples (weight transfer by hand, saving a body-free source
+blend, the preview material). The method had to be written into the skill instead. Write a general
+technique into the skill or a library, and use an outfit's own script only as evidence.
+- Evidence: [validation.md, "Neon campwear discarded"](validation.md#neon-campwear-discarded-2026-11-22);
+  last Neon version in commit 8aba284
+- Status: open
+
 ### 2026-11-22 · Modelling · Lacing squeezed harder than its hardware crowds the hooks
 A refit that squeezes a lacing more than it scales the hooks leaves the laces no room round them. The
 halfling's lacing came out 0.57 of Body Type 1's height (61.7 against 107.7 mm), while her hooks, one scale

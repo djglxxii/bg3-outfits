@@ -1,9 +1,0 @@
-{
-  "module": "NeonCampwear",
-  "name": "Neon Campwear",
-  "author": "djgLXXII",
-  "description": "Dyable pink leotard and teal leggings with white sneakers for HUM_F. Find both camp-clothing pieces inside Neon Campwear Bag in the Tutorial Chest.",
-  "uuid": "db9d4c05-27f9-44b7-a783-4cff4b736f31",
-  "version": [1, 0, 0, 3],
-  "projects": ["neon-leotard", "neon-leggings"]
-}

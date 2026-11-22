@@ -3,8 +3,10 @@
 This is the checklist for authoring a new outfit's meshes and textures. It
 complements [the Windows workflow](windows-workflow.md), which covers tools,
 projects, building and deployment. Every rule here comes from a problem found in
-the [Neon campwear](../projects/neon-campwear/README.md) game test, recorded in
+an outfit's game test. The first ones came from the Neon campwear prototype
+(discarded 2026-11-22), recorded in
 [the validation log](validation.md#neon-campwear-appearance-pass-2026-10-11-paused).
+The later ones came from Derethee and Primal Furs.
 
 A pak that builds is not evidence that an outfit looks right. Each stage below
 has a check to pass before moving on.
@@ -433,10 +435,11 @@ Fit the garment on the reference body from `reference/game/bodies/`. Then check:
     collar and pull tab with v1. A new stocking must stay inside v1's surface
     below the collar to keep that.
 
-`relax_folds` and `cloth_defects` in
-[texture_neon_campwear.py](../tools/texture_neon_campwear.py) count and smooth
-out folds and bridge hollows. It is better to model the garment cleanly and use
-them only as a check: both garments should report zero.
+The skill's `scripts/check_garment.py` counts inward-facing faces near the body
+and self-intersecting faces. Model the garment cleanly so both read zero. The
+discarded Neon bake smoothed folds and bridged hollows after the fact
+(`relax_folds`, `cloth_defects`; in Git at 8aba284). That fixed the symptom,
+not the model.
 
 ### Folds where the body bends (Dorothy fold pass, 2026-11-19)
 
@@ -832,8 +835,8 @@ In rough order of impact:
 ## 5. Review in Blender before building
 
 - Preview the maps through a material that decodes BG3's conventions. The
-  `preview_material` function in `texture_neon_campwear.py` flips green and
-  emulates the dye mask.
+  `preview_material` function in `tools/render_dorothy_review.py` flips green and
+  shows the dye mix.
 - Render front, back and three-quarter views, plus close-ups of the torso, the
   back of the knees and the footwear. Check for:
   - dark crumples or jagged marks: folded geometry under the occlusion bake
@@ -1163,8 +1166,9 @@ path, and no garment constants in shared code.
 
 ### The Neon bake (older)
 
-[`tools/texture_neon_campwear.py`](../tools/texture_neon_campwear.py) is an
-experimental, Neon-specific bake pipeline. Each step can be reused:
+`tools/texture_neon_campwear.py` was an experimental, Neon-specific bake
+pipeline. It was discarded with the outfit on 2026-11-22 and is in Git at
+8aba284. Its steps were:
 
 1. body BVH
 2. fold and self-intersection checks
@@ -1175,7 +1179,7 @@ experimental, Neon-specific bake pipeline. Each step can be reused:
 7. margin dilation
 8. preview material and review renders
 
-Before it can serve other outfits, these need generalising:
+Its gaps, which the skill libraries above were built to avoid:
 
 - **Part classification** reads the Neon generator's original UV layout. A new
   outfit should tag parts with a face attribute or material when it is modelled.

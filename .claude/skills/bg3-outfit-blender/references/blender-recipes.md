@@ -66,9 +66,10 @@ lp = garment.data.ls_properties                  # needs io_scene_dos2de enabled
 lp.rigid, lp.cloth, lp.lod, lp.lod_distance, lp.export_order = False, False, 0, 0.0, 0
 ```
 
-`tools/create_neon_campwear.py:378` (`transfer_weights`) does the same thing by hand: the nearest point
-on the body triangle, barycentric weights, top four, normalized. Use it when a part needs a custom
-source, such as weights from a lower body region.
+To do the same thing by hand, take the nearest point on the body triangle, blend its three corners'
+weights by barycentric coordinates, keep the top four and normalize. Do it this way when a part needs
+a custom source, such as weights from a lower body region. `barycentric` in `tools/refit_to_body.py`
+computes the coordinates.
 
 Footwear and other parts that hang below or away from the body can pick up the wrong bones from the
 nearest face. A strap might get the arm and a skirt hem the thigh. Check these parts in the pose tests.
@@ -212,8 +213,7 @@ result = bpy.ops.export_scene.gltf(
 assert result == {"FINISHED"}, result
 ```
 
-These are the settings the repo's own generators use (`tools/create_neon_campwear.py`,
-`tests/create_smoke_art.py`). For an item of several pieces with real UVs, `tools/export_dorothy.py`
+These are the settings the repo's own generators use (`tests/create_smoke_art.py`). For an item of several pieces with real UVs, `tools/export_dorothy.py`
 adds the rest of stage 7: copy and join the pieces, check the list against the collection, split
 n-gons in UV space, refuse folded UV triangles, then read the GLB back with
 `scripts/inspect_build.py glb` (SKILL.md, stage 7). The builder runs Divine's
@@ -245,8 +245,9 @@ each, `JOINTS_0` and `WEIGHTS_0`, and one skin.
 Write both files to the scratchpad, not to the repo.
 
 The committed `art/source/<BODY>.blend` must not contain Larian geometry. Save the export scene's
-garment and armature there: `tools/finalize_neon_sources.py` shows one way. Keep the body in the
-ignored workbench.
+garment and armature there. Open the export scene, delete every other scene and every body mesh,
+assert that only the garment meshes are left, and `save_as_mainfile` to `art/source/<BODY>.blend`.
+Keep the body in the ignored workbench.
 
 ## 5. Preview in Blender
 
@@ -257,8 +258,7 @@ ignored workbench.
 - `preview_material` in `tools/render_dorothy_review.py` is the current preview to copy. It renders
   the texture script's preview albedo (the shader's dye mix already applied) and its OpenGL preview
   normal, with PM's roughness and metalness. The albedo's alpha is read channel-packed and cut at 0.5
-  for cut-out shaders. The older `preview_material` in `tools/texture_neon_campwear.py` emulates
-  the dye mask in nodes instead.
+  for cut-out shaders.
 - Give render scripts absolute paths. In background mode Blender resolves a relative image or output
   path against the drive root.
 - Render front, back and three-quarter views, plus close-ups of the areas the docs name (torso, back

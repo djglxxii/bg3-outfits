@@ -23,7 +23,7 @@ repo docs. They are the source of truth, and they are updated after each in-game
 - `AGENTS.md`: the hard rules (preserve UUIDs and handles, no Larian assets in Git, camp clothes have no AC, deploy only on request).
 - `docs/outfit-art-workflow.md`: the stage checklist, map conventions, see-through materials, the Primal Furs skinning lessons.
 - `docs/windows-workflow.md`, the "Fit and skin original art" and "Paint textures" sections: export names, settings, body prefixes, `material.json`.
-- `docs/validation.md`: what has been proven in game and what has not. Read the section for the outfit you're touching. Some art folders are left in a mixed state on purpose (Neon).
+- `docs/validation.md`: what has been proven in game and what has not. Read the section for the outfit you're touching.
 - `references/mod-patterns.md` when planning a new outfit: what six well-made mods do (shaders, dye coverage, triangle budget, rigid parts, body coverage) and which of it needs builder work. The evidence is in `docs/third-party-mod-study.md`.
 - The project's `README.md` and `outfit.json`, and any memory notes about the outfit.
 
@@ -91,7 +91,7 @@ Conventions, which later stages rely on:
 
 Do not move past a stage until its gate passes.
 
-**0. Project.** Run `python outfit.py new <slug> --name "<Name>" --kind <camp|camp-boots|leather|chainmail|plate|robe|gloves|head|cloak>`. Never write UUIDs or localization handles by hand. For several items in one mod, add a `bundle.json` (see `projects/neon-campwear`, `projects/primal-furs`).
+**0. Project.** Run `python outfit.py new <slug> --name "<Name>" --kind <camp|camp-boots|leather|chainmail|plate|robe|gloves|head|cloak>`. Never write UUIDs or localization handles by hand. For several items in one mod, add a `bundle.json` (see `projects/dorothy`, `projects/primal-furs`).
 
 **1. Plan.** Agree on these with the user:
 - the bodies to support

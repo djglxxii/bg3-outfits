@@ -33,12 +33,11 @@ Two starter projects are ready:
 Their paks are local build outputs. They have not been installed into the game.
 The starter items use vanilla visuals until you supply original meshes and textures.
 
-The first original HUM_F outfit is [Neon Campwear](projects/neon-campwear/README.md):
-a pink leotard and a separate camp-footwear item combining teal leggings and
-white sneakers. A single version 1.0.0.3 `NeonCampwear.pak` replaces the earlier
-split packages. Its in-game Mod Manager entry is **Neon Campwear**. The Tutorial
-Chest receives a **Neon Campwear Bag** containing one of each
-item. Runtime appearance and dye/body-mask behavior await a game test.
+The original outfits are [Derethee Outfit](projects/dorothy/README.md) (three
+camp items for HUM_F, HUM_FS, GNO_F and HFL_F, published on mod.io) and Primal
+Furs (`projects/primal-furs`, a bundle of `primal-furs-outfit` and
+`primal-furs-boots`). The first prototype, Neon Campwear, was discarded on
+2026-11-22; see [the validation log](docs/validation.md#neon-campwear-discarded-2026-11-22).
 
 Open a prepared body and skeleton in the isolated Blender:
 
