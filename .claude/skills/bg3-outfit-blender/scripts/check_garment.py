@@ -345,15 +345,20 @@ def _check_geometry(r: Report, garment) -> None:
             r.add("warn", "edge length", f"95% of edges are under {p95 * 1000:.1f} mm; the repo guideline is about 10 mm "
                   "at shoulders, elbows, hips and knees (elsewhere longer edges are fine)")
 
-    tree = BVHTree.FromPolygons(verts, [tuple(p.vertices) for p in mesh.polygons], all_triangles=False)
+    # The exported triangles (loop triangles, as the glTF exporter splits faces), reported as their faces. The BVH's
+    # own split of a twisted quad can differ: Derethee's shorts on the gnome (2026-11-21) crossed twice as quads
+    # where a placket wall touches the shell, and not at all as exported.
+    mesh.calc_loop_triangles()
+    ltris = mesh.loop_triangles
+    tree = BVHTree.FromPolygons(verts, [tuple(t.vertices) for t in ltris], all_triangles=True)
     # Neighbours are faces sharing a corner position, not just a vertex index:
     # GR2-imported meshes split vertices along UV seams.
     key = [(round(co.x, 5), round(co.y, 5), round(co.z, 5)) for co in verts]
-    polys = [{key[i] for i in p.vertices} for p in mesh.polygons]
+    corners = [{key[i] for i in t.vertices} for t in ltris]
     crossing = set()
     for i, j in tree.overlap(tree):
-        if i != j and not (polys[i] & polys[j]):
-            crossing.update((i, j))
+        if i != j and not (corners[i] & corners[j]):
+            crossing.update((ltris[i].polygon_index, ltris[j].polygon_index))
     r.metric("self_intersecting_faces", len(crossing))
     r.add("fail" if crossing else "ok", "no self-intersecting faces",
           f"{len(crossing)} faces cross other faces of the garment (dark crumples and flicker in game)" if crossing else "")

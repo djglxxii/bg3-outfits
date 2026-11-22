@@ -56,6 +56,14 @@ How a vertex moves (the method: .claude/skills/bg3-outfit-blender/references/oth
   and translation of each island's carried vertices, with no scaling, so a button keeps its size. Islands
   closer than RIGID_GROUP to each other share one rotation, so parts built nearly touching don't turn into
   each other. With regions, only those faces' islands (a bow's knot).
+- --rigid-scale=local (the gnome plan's option b, 2026-11-21): a body much smaller than the source makes
+  source-sized hardware look large, so each rigid group also takes the best-fit uniform scale of its carried
+  vertices (it shrinks evenly by as much as the body around it, its shape kept), and a ribbon's edges across
+  take their source length times the surface's even shrink there (the square root of its faces' area ratio).
+  --rigid-scale=piece takes one scale per piece instead, the median of those: a row of eyelets, a fly's
+  buttons, a buckle's frame and prong or a ribbon's width stay alike, as built. Local scales made the
+  lace-up's eyelets x0.73-1.24 and the shorts' buttons x0.76-1.03, and the buckle's frame (x0.94) and prong
+  (x1.07) crossed in 44 face pairs (gnome stage B, 2026-11-21).
 - Pieces lying on another piece (--carriers=child:carrier,...) follow their carrier instead of the body:
   each vertex's closest point on the carrier is carried from the carrier's old shape to its new one, the
   offset turned with the carrier's normal. The body's field is smoothed along each piece separately, so
@@ -68,6 +76,23 @@ How a vertex moves (the method: .claude/skills/bg3-outfit-blender/references/oth
   outsole stays flat on the ground and a platform or heel keeps its height; above the rim the upper's
   height over the rim grows by the foot's own height ratio. From --foot-blend's first height to its
   second (original z) a smoothstep hands over to the body's field, which carries the shaft with the leg.
+  --foot-height=k scales every height by k instead, sole and heel included, as Larian's gnome boots do
+  (about x0.6). A gnome's foot is as tall as Body Type 1's, so --foot-clear=collection:piece+piece then
+  pushes each upper out (keep_off) until it keeps its source gaps over the body and over the pieces named
+  (the stockings), held at the sole's rim; the pieces carried on the upper follow it (gnome stage B,
+  2026-11-21: the lace-up's front had sat up to 10 mm inside her stocking). Dead end: carrying them on the
+  upper's shape before the push and moving them by the same field, as the clothes' layers are, made the
+  lacing worse (eyelets x facings 386 crossing pairs, laces x eyelets 310; carried on the pushed upper 107
+  and 100): the push changes too fast over the few millimetres between the layers' nearest body points.
+- --untangle=piece,... relaxes folds a refit makes where the body map collapses (untangle): the gnome map's
+  six crotch slivers folded each of the shorts' leg panels over itself (10 crossing pairs, gnome stage C1,
+  2026-11-21). It runs before the body lift and the gap floor, which put the clearance back.
+- Halves that meet just off the centre line stay on their own sides (keep_sides): in the spine's groove the
+  clearance push, along the body's normal, carried each of the belt's halves 0.04 mm across, and they crossed.
+- A carried piece may name several carriers (--carriers=child:a+b): each vertex rides them weighted by its
+  distance to each on the source (a soft minimum over CARRY_BLEND), and is lifted off along the blended normal. The belt loops wrap the belt but their ends are sewn
+  to the waistband below it: carried on the belt alone, the ends followed the belt's edge 0.8 mm into the
+  shorts, and the lift, along the belt edge's normal, slid them along the shorts instead of off them.
 
   blender.cmd --background reference/game/workbench/dorothy.blend --python-exit-code 1
       --python tools/refit_to_body.py -- --map=reference/game/bodies/map_HUM_F_HUM_FS.npz
@@ -79,7 +104,9 @@ How a vertex moves (the method: .claude/skills/bg3-outfit-blender/references/oth
       --carriers=DOR_BootFacings:DOR_BootUpper,DOR_BootLaces:DOR_BootUpper,DOR_BootEyelets:DOR_BootFacings
       --foot=DOR_Footwear:DOR_BootSole,DOR_RedBoots:DOR_RedBootSole [--foot-blend=0.10,0.17]
       --drop=DOR_Garment_v1,DOR_Guides --out=reference/game/workbench/dorothy-fs.blend
-      [--report=<json>]
+      [--report=<json>] [--rigid-scale=local|piece] [--foot-height=0.6] [--foot-clear=DOR_Footwear:DOR_Stockings]
+      [--foot-clear-sigma=<m>] [--foot-clear-passes=<n>] [--untangle=DOR_Shorts]
+      [--carriers=...,DOR_BeltLoops:DOR_Belt+DOR_Shorts]
 """
 import json
 import shutil
@@ -109,6 +136,24 @@ WIDTH_HOLD = 1e-3               # keep_widths: weight holding each vertex at the
 GAP_FLOOR = 0.001               # a gap floor is the source's smallest gap for the pair, this at most [mine]
 FLOOR_MAX = 0.0015              # ...and a vertex or part moves out by this at most [mine]
 NEAR = 0.008                    # vertices this close over a surface on the source body count for its gap
+FOOT_HEIGHT = float(opts["foot-height"]) if "foot-height" in opts else None   # --foot-height=k: footwear
+                                # heights scale by k, sole and heel included, as Larian's gnome boots shrink
+                                # about x0.6 in height (gnome plan §9); without it the sole keeps its height
+OVER_COS = 0.9                  # keep_off: a point is over an open surface where its offset is this close to
+                                # the face's normal (its nearest point inside a face, not on the edge) [mine]
+FOOT_HOLD = (0.005, 0.025)      # --foot-clear's push: none this far over the sole's rim (original heights),
+                                # full from here [mine], so the upper stays on its sole
+CARRY_BLEND = 0.001             # several carriers: weights exp(-distance / this), so a loop's bend between
+                                # the belt and the waistband blends their motions [mine]; switched outright at
+                                # the nearest, the front loops folded there (17 pairs)
+SEAM_X = 1e-4                   # vertices this close to x = 0 on the source lie on the centre line
+PLANE_X = 1e-5                  # ... and this close lie on the mirror plane (check_garment's UV-island rule)
+UNTANGLE = set(filter(None, opts.get("untangle", "").split(",")))   # --untangle=piece,...: relax new folds
+RIGID_SCALE = opts.get("rigid-scale")   # --rigid-scale=local|piece: hardware and ribbon widths shrink
+                                # evenly with the body around them (the gnome plan's option b, 2026-11-21);
+                                # without it they keep their size, as on Body Type 2
+if RIGID_SCALE not in (None, "local", "piece"):
+    raise SystemExit(f"--rigid-scale={RIGID_SCALE}: use local or piece")
 
 
 def path_opt(key):
@@ -283,12 +328,74 @@ def poly_tree(V, P):
     return BVHTree.FromPolygons([Vector(p) for p in V], P, all_triangles=False)
 
 
-def self_crossings(V, T):
+def crossing_pairs(V, T):
     """Face pairs of one mesh that cross, not counting faces that share a vertex position."""
     key = [tuple(np.round(p, 6)) for p in V]
     sets = [{key[i] for i in t} for t in T]
     tree = tree_of(V, T)
-    return sum(1 for i, j in tree.overlap(tree) if i < j and not (sets[i] & sets[j]))
+    return {(i, j) for i, j in tree.overlap(tree) if i < j and not (sets[i] & sets[j])}
+
+
+def self_crossings(V, T):
+    return len(crossing_pairs(V, T))
+
+
+def untangle(co, moved, tris, edges, rounds=30):
+    """--untangle: where a piece's faces cross each other and didn't on the source, the vertices of those
+    faces and their neighbours move to the centroid of their mesh neighbours, round after round, until none
+    crosses (as create_dorothy_shorts.py untangles its shell). Coincident vertices move as one; vertices on
+    the centre line keep their x, so the halves stay apart. Returns the positions and the new crossing pairs
+    counted before each round."""
+    first, weld = weld_map(co)
+    nbr = [set() for _ in first]
+    for a, b in weld[edges]:
+        if a != b:
+            nbr[a].add(b)
+            nbr[b].add(a)
+    nbr = [np.array(sorted(s), int) for s in nbr]
+    centre = np.abs(co[first, 0]) < SEAM_X
+    before = crossing_pairs(co, tris)
+    w = moved[first].copy()
+    counts = []
+    for _ in range(rounds):
+        pairs = crossing_pairs(w[weld], tris) - before
+        counts.append(len(pairs))
+        if not pairs:
+            break
+        ring = {weld[i] for pair in pairs for f in pair for i in tris[f]}
+        ring |= {int(j) for i in list(ring) for j in nbr[i]}
+        new = w.copy()
+        for i in ring:
+            if len(nbr[i]):
+                new[i] = w[nbr[i]].mean(0)
+                if centre[i]:
+                    new[i, 0] = w[i, 0]
+        w = new
+    return w[weld], counts
+
+
+def keep_sides(co, moved):
+    """Vertices just off the centre line (within SEAM_X, not on it) whose mirror image is another vertex of the
+    piece, where two halves meet, stay on their own side. In a groove (the spine) the body's normals on either
+    wall point across, so the clearance push carries each side over: the belt's halves, 0.06 mm apart at the
+    back, crossed by 0.02 mm (24 pairs; gnome stage C1, 2026-11-21). A vertex that crossed takes its source x;
+    nothing else changes. Vertices on the mirror plane (within PLANE_X) keep their source x too: halves welded
+    there share mirrored UVs, and one vest vertex that drifted 0.02 mm off it joined the two UV islands across
+    the plane (check_garment: 184 folded UV triangles; gnome stage C1). Returns the positions and how many were
+    put back."""
+    moved = moved.copy()
+    plane = np.flatnonzero((np.abs(co[:, 0]) < PLANE_X) & (moved[:, 0] != co[:, 0]))
+    moved[plane, 0] = co[plane, 0]
+    near = np.flatnonzero((np.abs(co[:, 0]) < SEAM_X) & (co[:, 0] != 0) & (moved[:, 0] * co[:, 0] < 0))
+    if not len(near):
+        return moved, len(plane)
+    kd = KDTree(len(co))
+    for i, q in enumerate(co):
+        kd.insert(Vector(q), i)
+    kd.balance()
+    back = [i for i in near if any(j != i for _, j, _ in kd.find_range(Vector(co[i] * (-1, 1, 1)), 1e-6))]
+    moved[back, 0] = co[back, 0]
+    return moved, len(back) + len(plane)
 
 
 def lift_clear(moved, tris, polys, normals, obstacles, same_mesh=False, ignore=(frozenset(), frozenset())):
@@ -423,6 +530,57 @@ def keep_clearance(pool_co, pool_moved, query, src_s, dst_s, sigma, passes=12):
     return push[:n_pool], push[n_pool:], (first[0], first[1], most, float(left.max()))
 
 
+def keep_off(pool_co, pool_moved, pairs, field_s, sigma, hold, passes=12):
+    """keep_clearance for footwear (--foot-clear): a smooth push field on the target body (field_s) that
+    moves a boot upper out wherever a vertex came closer to one of `pairs`' target surfaces than it was to
+    the source surface on the source body. Pairs are (source, target, closed): the body is closed, so every
+    vertex outside it on the source keeps its gap there, up to NEAR (the x0.6 heights press the instep's
+    front into a gnome's foot, which is as tall as Body Type 1's); a piece under the boot (the stockings)
+    is open, so a vertex counts only within NEAR over it on the source, and only where its nearest point is
+    inside a face (the offset within OVER_COS of the face's normal) on both bodies: the stocking ends at
+    the ankle, and points below its edge read as deep inside it. As in keep_clearance, each pass
+    averages the deficits along the body's normal (Gaussian, sigma) onto the body's vertices and every
+    vertex takes the value at its own nearest body point, mirror-symmetric. Deficits and push are scaled
+    by `hold` (0 at the sole's rim). Returns (push, (vertices short, largest deficit, largest push,
+    deficit left))."""
+    def signed_over(s, pts):
+        loc, _, dist, fn = s.nearest(pts)
+        dot = ((pts - loc) * fn).sum(1)
+        return np.sign(dot) * dist, np.abs(dot) >= OVER_COS * np.maximum(dist, 1e-9)
+    target = []
+    for s, _, closed in pairs:
+        d1, over = signed_over(s, pool_co)
+        near = (d1 > 0) if closed else (d1 > 0) & (d1 < NEAR) & over
+        target.append(np.where(near, np.minimum(d1, NEAR), -np.inf))
+    mir = np.array([-1.0, 1.0, 1.0])
+    n = len(pool_moved)
+    loc, face, _, _ = field_s.nearest(np.concatenate([pool_moved, pool_moved * mir]))
+    t = field_s.tris[face]
+    bary = barycentric(loc, field_s.pos[t[:, 0]], field_s.pos[t[:, 1]], field_s.pos[t[:, 2]])
+    push = np.zeros((n, 3))
+    first = None
+
+    def deficits():
+        cur = pool_moved + push
+        _, _, _, fn = field_s.nearest(cur)
+        deficit = np.zeros(n)
+        for (_, dst, closed), tg in zip(pairs, target):
+            d2, over = signed_over(dst, cur)
+            deficit = np.maximum(deficit, np.where(over | closed, tg - d2, 0.0))
+        return cur, fn, deficit * hold
+    for _ in range(passes):
+        cur, fn, deficit = deficits()
+        if first is None:
+            first = (int((deficit > 5e-5).sum()), float(deficit.max()))
+        if deficit.max() < 5e-5:
+            break
+        on_body = np.nan_to_num(spatial_smooth(cur, fn * deficit[:, None], field_s.pos, sigma))
+        val = np.einsum("nk,nkj->nj", bary, on_body[t])
+        push += (val[:n] + val[n:] * mir) / 2 * hold[:, None]
+    _, _, left = deficits()
+    return push, (first[0], first[1], float(np.linalg.norm(push, axis=1).max()), float(left.max()))
+
+
 def floor_cloth(co, moved, src_s, dst_s):
     """Push vertices out along the target surface's normal wherever they came closer to it than the source's
     smallest gap (at most GAP_FLOOR), tapered in space over LIFT_RADIUS as lift_clear does."""
@@ -549,15 +707,43 @@ def rigid_rotation(p, q):
     return vt.T @ np.diag([1, 1, d]) @ u.T
 
 
-def rigid_fit(co, moved, group):
+def rigid_fit(co, moved, group, scaled=False, fixed=None):
     """Fit a group of islands: one best-fit rotation for the group (so parts built nearly touching don't
     turn into each other), each island keeping its own carried centre (so their gaps grow with the piece
-    under them, as every other gap does)."""
+    under them, as every other gap does). With scaled (--rigid-scale=local), the group also takes the best-fit
+    uniform scale of its carried vertices (Umeyama): it shrinks evenly by as much as the body around it, its
+    shape kept; `fixed` gives the scale instead (--rigid-scale=piece). Returns the moved positions and the
+    scale (1 when not scaled)."""
     whole = np.concatenate(group)
     r = rigid_rotation(co[whole], moved[whole])
+    s = 1.0
+    if scaled:
+        # Scaled, the group moves as one solid about its own centre: islands scaled each about their own
+        # centre cut into each other where they nest or interlock (a buckle's frame and prong: 44 crossing
+        # pairs; a button's layers: 21; gnome refit, 2026-11-21).
+        p, q = co[whole] - co[whole].mean(0), moved[whole] - moved[whole].mean(0)
+        s = float(np.einsum("ij,ij->", q, p @ r.T) / max(float((p * p).sum()), 1e-20)) if fixed is None else fixed
+        moved[whole] = s * p @ r.T + moved[whole].mean(0)
+        return moved, s
     for isl in group:
         moved[isl] = (co[isl] - co[isl].mean(0)) @ r.T + moved[isl].mean(0)
-    return moved
+    return moved, s
+
+
+def local_scale(co, moved, polys, n):
+    """Per vertex: the square root of the area ratio, moved against source, of the faces around it, the even
+    shrink of the surface there (--rigid-scale=local widths)."""
+    acc, cnt = np.zeros(n), np.zeros(n)
+    for q in polys:
+        q = list(q)
+        a0 = a1 = 0.0
+        for k in range(1, len(q) - 1):
+            a0 += np.linalg.norm(np.cross(co[q[k]] - co[q[0]], co[q[k + 1]] - co[q[0]]))
+            a1 += np.linalg.norm(np.cross(moved[q[k]] - moved[q[0]], moved[q[k + 1]] - moved[q[0]]))
+        if a0 > 1e-14:
+            acc[q] += np.sqrt(a1 / a0)
+            cnt[q] += 1
+    return np.where(cnt > 0, acc / np.maximum(cnt, 1), 1.0)
 
 
 def smoothstep(t):
@@ -594,6 +780,9 @@ class Foot:
     def apply(self, p, rim, keep_z=False):
         out = np.empty_like(p)
         out[:, :2] = self.xy(p)
+        if FOOT_HEIGHT is not None:            # --foot-height=k: every height, sole included, times k
+            out[:, 2] = FOOT_HEIGHT * p[:, 2]
+            return out
         r = rim(p)
         out[:, 2] = p[:, 2] if keep_z else np.where(p[:, 2] > r, r + self.kz * (p[:, 2] - r), p[:, 2])
         return out
@@ -709,12 +898,15 @@ def ribbon_across(co, polys):
     return across
 
 
-def keep_widths(co, moved, edges, across, pinned, iters=2000):
+def keep_widths(co, moved, edges, across, pinned, iters=2000, scale=None):
     """Least squares: edges across keep their source length (the field's direction), every other edge keeps
     the field's vector, and each vertex is held at the field's position by WIDTH_HOLD (pinned ones firmly).
-    Solved by conjugate gradients, x, y and z at once."""
+    With scale (per edge), the edges across take their source length times it instead. Solved by conjugate
+    gradients, x, y and z at once."""
     t = moved[edges[:, 1]] - moved[edges[:, 0]]
     l0 = np.linalg.norm(co[edges[:, 1]] - co[edges[:, 0]], axis=1)
+    if scale is not None:
+        l0 = l0 * scale
     l1 = np.linalg.norm(t, axis=1)
     t[across] *= (l0[across] / np.maximum(l1[across], 1e-12))[:, None]
     hold = np.where(pinned, 1e3, WIDTH_HOLD)[:, None]
@@ -780,8 +972,10 @@ def main():
           f"{np.percentile(gap, 99) * 1000:.2f}, largest {gap.max() * 1000:.2f} mm (quads split along "
           f"other diagonals)")
 
-    carriers = dict(item.split(":") for item in filter(None, opts.get("carriers", "").split(",")))
+    carriers = {k: v.split("+") for k, v in (item.split(":") for item in filter(None, opts.get("carriers", "").split(",")))}
     foot_soles = dict(item.split(":") for item in filter(None, opts.get("foot", "").split(",")))
+    foot_clear = {c: [p for p in v.split("+") if p] for c, _, v in
+                  (item.partition(":") for item in filter(None, opts.get("foot-clear", "").split(",")))}
     z0, z1 = (float(v) for v in opts["foot-blend"].split(",")) if "foot-blend" in opts else FOOT_BLEND
     foot = Foot(to_blender(data["pos_a"]), to_blender(data["pos_b"]), data["code"]) if foot_soles else None
     rims = {}
@@ -798,7 +992,7 @@ def main():
              if obj.type == "MESH"]
     order, placed = [], set()
     while queue:                                   # carriers before the pieces on them
-        ready = [(c, o) for c, o in queue if carriers.get(o.name) is None or carriers[o.name] in placed]
+        ready = [(c, o) for c, o in queue if all(n in placed for n in carriers.get(o.name, []))]
         if not ready:
             raise SystemExit(f"carrier missing or circular: {[o.name for _, o in queue]}")
         for item in ready:
@@ -806,7 +1000,7 @@ def main():
             placed.add(item[1].name)
             queue.remove(item)
 
-    report, done = {}, {}
+    report, done, rigid_scales = {}, {}, {}
     polys_of = {o.name: [tuple(p.vertices) for p in o.data.polygons] for _, o in order}
     field = {}
     for cname, obj in order:
@@ -890,17 +1084,27 @@ def main():
             pinned[weld[[i for i, v in enumerate(sub) if v in other]]] = True
             ratio0 = (np.linalg.norm(wmoved[e_sub[across, 1]] - wmoved[e_sub[across, 0]], axis=1)
                       / np.linalg.norm(wco[e_sub[across, 1]] - wco[e_sub[across, 0]], axis=1))
-            kept = keep_widths(wco, wmoved, e_sub, across, pinned)
+            scale = None
+            if RIGID_SCALE:                     # option (b): widths shrink evenly with the surface under them
+                vs = local_scale(wco, wmoved, sub_polys, len(wco))
+                scale = (vs[e_sub[:, 0]] + vs[e_sub[:, 1]]) / 2
+                if RIGID_SCALE == "piece":      # one width ratio along the whole ribbon
+                    scale = np.full(len(scale), float(np.median(scale[across])))
+            kept = keep_widths(wco, wmoved, e_sub, across, pinned, scale=scale)
             ratio1 = (np.linalg.norm(kept[e_sub[across, 1]] - kept[e_sub[across, 0]], axis=1)
                       / np.linalg.norm(wco[e_sub[across, 1]] - wco[e_sub[across, 0]], axis=1))
             moved = moved.copy()
             moved[sub] = kept[weld]
             widths = [float(np.median(ratio0)), float(np.median(ratio1)), float(np.percentile(ratio1, 5)),
                       float(np.percentile(ratio1, 95))]
-            how += "; widths kept"
-            print(f"OUT {obj.name:20} ribbon widths kept ({'whole' if regs is None else 'regions ' + '+'.join(map(str, regs))}"
+            how += "; widths kept" if scale is None else "; widths scaled evenly"
+            if scale is not None:
+                widths.append(float(np.median(scale[across])))
+            print(f"OUT {obj.name:20} ribbon widths {'kept' if scale is None else 'scaled evenly'} "
+                  f"({'whole' if regs is None else 'regions ' + '+'.join(map(str, regs))}"
                   f", {int(across.sum())} edges across): across-edge length x{widths[0]:.3f} -> x{widths[1]:.3f} "
-                  f"[{widths[2]:.3f}-{widths[3]:.3f}]")
+                  f"[{widths[2]:.3f}-{widths[3]:.3f}]"
+                  + (f", target x{widths[4]:.3f} (median)" if scale is not None else ""))
         if obj.name in layers:
             tris = object_tris(obj)
             lay_t, lay_p = np.isin(treg, layers[obj.name]), np.isin(preg, layers[obj.name])
@@ -922,9 +1126,15 @@ def main():
                   f"vertices ({int((side < 0).sum())} under it), lifted {(lifted > 0).sum()} by up to "
                   f"{lifted.max() * 1000:.2f} mm; crossing faces left {left}")
         if obj.name in carriers:
-            c_co, c_moved, c_tris = done[carriers[obj.name]]
-            moved, _, normals = carry(co, Surface(c_co, c_tris), Surface(c_moved, c_tris))
-            how = "on " + carriers[obj.name]
+            rides = [carry(co, Surface(done[cn][0], done[cn][2]), Surface(done[cn][1], done[cn][2]))
+                     for cn in carriers[obj.name]]
+            dists = np.array([d_ for _, d_, _ in rides])           # each vertex rides the carriers by their
+            w = np.exp(-(dists - dists.min(0)) / CARRY_BLEND)       # distance on the source, a soft minimum
+            w /= w.sum(0)
+            moved = sum(w[k][:, None] * m_ for k, (m_, _, _) in enumerate(rides))
+            normals = sum(w[k][:, None] * n_ for k, (_, _, n_) in enumerate(rides))
+            normals /= np.linalg.norm(normals, axis=1, keepdims=True)
+            how = "on " + "+".join(carriers[obj.name])
             tris = object_tris(obj)
             src_tree = tree_of(co, tris)                # pieces it already crossed on the source body don't count
             under_named = [(name, c0, m, t) for name, (c0, m, t) in done.items()
@@ -949,6 +1159,22 @@ def main():
                       f"95% {np.percentile(gapf, 95):.1f}, largest {gapf.max():.1f}")
             moved = f * (1 - w) + moved * w
             how = "sole (heights kept)" if is_sole else "foot"
+            if cname in foot_clear and not is_sole:
+                t1 = time.time()
+                pairs = [(src_body_s, real, True)] + [(Surface(done[p][0], done[p][2]),
+                                                       Surface(done[p][1], done[p][2]), False)
+                                                      for p in foot_clear[cname]]
+                hold = smoothstep((co[:, 2] - rims[cname](co) - FOOT_HOLD[0]) / (FOOT_HOLD[1] - FOOT_HOLD[0]))
+                sig = float(opts.get("foot-clear-sigma", spatial.get(cname, 0.008)))
+                push, (short, worst, most, left) = keep_off(co, moved, pairs, real, sig, hold,
+                                                            passes=int(opts.get("foot-clear-passes", 12)))
+                moved = moved + push
+                how += "; kept off " + "+".join(["the body"] + foot_clear[cname])
+                report.setdefault("_clearance", {})[obj.name] = dict(short=short, worst_mm=worst * 1000,
+                                                                     push_mm=most * 1000, left_mm=left * 1000)
+                print(f"OUT {obj.name:20} kept off the body and {'+'.join(foot_clear[cname])}: {short} vertices "
+                      f"closer than on the source, by up to {worst * 1000:.2f} mm; pushed out by up to "
+                      f"{most * 1000:.2f} mm; {left * 1000:.2f} mm left, in {time.time() - t1:.0f} s")
         if obj.name in rigid:
             regs = rigid[obj.name]
             if regs is None:
@@ -966,8 +1192,16 @@ def main():
                       f"{RIGID_GROUP * 1000:.1f} mm merged)")
             moved = moved.copy()
             groups = [[sub[i] for i in g] for g in groups]
+            scales = [rigid_fit(co, moved.copy(), g, True)[1] for g in groups] if RIGID_SCALE else []
+            fixed = float(np.median(scales)) if RIGID_SCALE == "piece" else None
             for g in groups:
-                moved = rigid_fit(co, moved, g)
+                moved, _ = rigid_fit(co, moved, g, bool(RIGID_SCALE), fixed)
+            if RIGID_SCALE:
+                rigid_scales[obj.name] = [float(np.median(scales)), float(min(scales)), float(max(scales))]
+                one = "" if fixed is None else f"; one scale x{fixed:.3f} for the piece"
+                how += f"; scaled x{np.median(scales):.3f} [{min(scales):.3f}-{max(scales):.3f}]{one}"
+                print(f"OUT {obj.name:20} rigid parts scaled evenly: x{np.median(scales):.3f} median, "
+                      f"{min(scales):.3f}-{max(scales):.3f} over {len(scales)} groups{one}")
             if regs is not None:
                 how += f"; regions {'+'.join(map(str, regs))} rigid"
             if deferred:
@@ -998,6 +1232,11 @@ def main():
                         print(f"OUT {name:20} pressed in under {obj.name}: {n_v} vertices, up to {depth * 1000:.2f} mm")
         if cname in body_clear and not (obj.name in rigid and rigid[obj.name] is None):
             tris, polys = object_tris(obj), polys_of[obj.name]
+            if obj.name in UNTANGLE:
+                moved, rounds = untangle(co, moved, tris, edges)
+                if rounds[0]:
+                    how += "; untangled"
+                    print(f"OUT {obj.name:20} untangled: new crossing pairs before each round {rounds}")
             ign = ({i for i, _ in tree_of(co, tris).overlap(tree_of(src_real[0], src_real[1]))},
                    {i for i, _ in poly_tree(co, polys).overlap(poly_tree(src_real[0], src_real[2]))})
             _, _, _, fnorm = real.nearest(moved)
@@ -1012,6 +1251,11 @@ def main():
                 how += "; gap floor"
                 print(f"OUT {obj.name:20} gap floor off the body {fl[0] * 1000:.2f} mm: smallest gap {fl[1] * 1000:.2f} "
                       f"-> {fl[2] * 1000:.2f} mm, {fl[3]} vertices pushed out up to {fl[4] * 1000:.2f} mm")
+        if not (obj.name in rigid and rigid[obj.name] is None):
+            moved, n_back = keep_sides(co, moved)
+            if n_back:
+                how += "; sides kept"
+                print(f"OUT {obj.name:20} {n_back} vertices on or beside the centre line put back on their own side")
         done[obj.name] = (co, moved, object_tris(obj))
         before = src.signed(co)
         after = real.signed(moved)
@@ -1031,6 +1275,7 @@ def main():
             "inside_after": int((after < -0.0015).sum()),
             "rigid": obj.name in rigid and rigid[obj.name] is None,
             "rigid_regions": rigid.get(obj.name),
+            "rigid_scale": rigid_scales.get(obj.name),
             "across_edge_length": widths,
             "moved_by": how,
             "own_faces_crossing": [self_crossings(co, done[obj.name][2]), self_crossings(moved, done[obj.name][2])],

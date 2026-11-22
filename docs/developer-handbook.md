@@ -43,6 +43,252 @@ links to them:
 
 ## Entries
 
+### 2026-11-22 · Toolkit and release · Read what's installed from the pak, not the profile
+The profile entry for Derethee read 1.1.0.4 while the Mods-folder pak was still 1.1.0.3's Publish
+Local: 1.1.0.4 had been synced but never published locally. Before saying which build the game
+has, read the pak's own date and size, or its `meta.lsx`. Also, Publish Local's `meta.lsx`
+`FileSize` is the previous pak's size, not the new one's.
+- Evidence: `docs/validation.md`, "Derethee gnome female, 1.1.0.5"
+- Status: open
+
+### 2026-11-21 · Export · Clear every rest crossing at the stage that makes it, not at export
+The export gate fails any face crossing another at rest (`check_garment`: "no self-intersecting faces"), even a
+crossing a stage review accepted. The gnome's boots stage counted 262 crossing pairs in the lacing at rest, up to
+1.9 mm, and judged them like the crossings Body Type 1's lacing has in motion. Stage F's export then stopped on
+149 faces. Crossings in poses may stay if they look right. A refit stage's gate should be zero at rest, measured
+on the item's pieces joined, as the exporter joins them.
+- Evidence: `projects/dorothy/review/gnome-plan.md` §9 (stage B) and §14 (stage F)
+- Status: open
+
+### 2026-11-21 · Modelling · Clearing crowded hardware and laces: move parts whole, carry, lift, relax
+The order that cleared the gnome's squeezed lacing (149 faces to 0), moving as little as it could:
+1. Rigid parts (hooks, washers) step out of the surface under them whole.
+2. Laces near a moved part move with it, tapering.
+3. Laces still crossing lift outward along the carrier's normal, tapering along the lace's edges. Measured in
+   space, the taper also lifts the strand underneath.
+4. A tube folded on itself in a tight bend is relaxed toward its neighbours' mean; lifting it only moves the
+   fold.
+5. A rigid part still piercing a slanted lace slides along its surface.
+Pushing laces off each part along that part's own normal sent them into the next part. Weights, UVs and
+topology stay; in motion every pose got better (crossing pairs 20,744 to 8,015).
+- Evidence: `tools/clear_dorothy_lacing.py`; `projects/dorothy/review/gnome-plan.md` §14;
+  `review/gnome/stageF-lacing.png`
+- Status: open
+
+### 2026-11-21 · Cloth · Preview cloth in the body's own idles, not only a stand-in
+Measure each body's idle arm angle from its game animation before trusting a stand-in pose. Body Type 1's
+standing idle holds the upper arm 76-78 degrees below level and the preview's stand-in idle gives 76; the
+gnome's neutral idle is 65-71 (the stand-in gives her 67). Her still idle holds the right hand on the hip,
+with the upper arm 15-18 degrees below level, and no symmetric stand-in shows that. Held there, her right
+shoulder tails lie along the top of the arm and the front one bunches at its end. None goes in. The
+preview now takes `anim_idle=<dae>` as a static pose with shots of both shoulders.
+- Evidence: [measured] `tools/anim_poses.py` world_pose on `*_Rig_DFLT_IDLE_Still_Peace_01` and
+  `GNO_F_Rig_DFLT_IDLE_Neutral_Peace_01_Loop`; `projects/dorothy/review/gnome-plan.md` §13;
+  `review/gnome/stageE-shoulder-tails.png`
+- Status: open
+
+### 2026-11-21 · Cloth · Vanilla collider sets don't scale with the body; re-drop skinned cloth shapes per body
+The gnome's vanilla set has the same 0.15 m chest sphere as Body Type 1's, on a body 0.68 as tall, and a
+110 mm knee capsule on a 47 mm knee. Her thigh tails sit 17-24 mm inside her vanilla leg capsules (Body Type
+1: 34-44), so tails that hug a leg still can't be cloth on her and ship skinned in the dropped shape. Drop
+them again on each body and measure first: Body Type 2's drop moved them up to 24 mm, the gnome's only
+11 mm. The UV rule held: 725 of 736 tail edges stayed within 0.2%, and the 11 others sit on the pin line,
+at most 0.05 mm longer.
+- Evidence: [measured] `GNO_F_NKD_Body_ClothCollider` (9b7be97b-...); `projects/dorothy/review/gnome-plan.md`
+  §13; Body Type 2 plan §15
+- Status: open
+
+### 2026-11-21 · Skinning · A piece that drapes over another takes that piece's weights where it touches
+A trim hung from one piece (the corset's side lace) that comes down over another (the belt) crosses it in
+every bend if it keeps its own piece's weights: they sit on different bones (corset Chest/Spine2, belt
+Spine2/Spine1). Blend by distance to what it hangs over, all theirs within 2 mm, all its own from 12 mm
+[mine]. Measure the distance at the body's own positions, so a body where it never comes close keeps its
+weights exactly. On the gnome, lace × belt in the bends went from up to 156 pairs (5.2 mm) to 0–3.
+- Evidence: `tools/skin_dorothy_outfit.py` DRAPE_BLEND; Body Types 1 and 2 weights unchanged (30 pieces,
+  0.000000); `projects/dorothy/review/gnome-plan.md` §12
+- Status: open
+
+### 2026-11-21 · Skinning · On a short torso the skin's weights change fast, so offset layers fold; smooth them
+On the gnome (torso about 0.6 of Body Type 1's height), the vest's lower front folded on itself in
+bend-forward (92 pairs) and side-bend (39), studs with it, and the corset's cup cord crossed its cups (up to
+150 pairs). A garment 4 mm off the skin turns on a wider radius than the skin, so a steep weight change
+folds it. Smoothing the vest's weights there (8 passes) and letting the cord follow the shell under it, as
+on Body Type 2, cleared both.
+- Evidence: `projects/dorothy/review/gnome-plan.md` §12
+- Status: open
+
+### 2026-11-21 · Skinning · The shoulder bows' knots read the vest at the back of the neck, not under each knot
+`bow_weights` took one centre for both knots together, which lies at the back of the neck. So every knot
+was Chest_M 0.95 while the vest under it is Scapula 0.67. That passed in game on Body Types 1 and 2. On the
+gnome, her walk and run move the shoulder blades enough that the knots and loops sank up to 30 mm into her
+shoulders. Per-side knot weights (as the thigh bows already do) are on for the gnome only, so the released
+bodies keep their weights. Check a rigid part's single weight source against where the part actually sits.
+- Evidence: `tools/skin_dorothy_outfit.py` KNOT_PER_SIDE; gnome walk-1.00 957 vertices inside before
+- Status: open
+
+### 2026-11-21 · Tooling · Test the body's own gait loops; synthetic poses miss shoulder and hip motion
+The check's synthetic poses showed nothing wrong at the shoulder knots. The gnome's own walk, run and sprint
+(`anim=`, every 0.1 s) showed knots 30 mm inside her shoulders. The pose check now also reports bare skin:
+uncovered masked shin near the ankles (`shin_holes_mm2`) and skin coming through the stockings
+(`skin_exposed_mm2`, back of the knee split out).
+- Evidence: `tools/check_dorothy_outfit_poses.py`; `projects/dorothy/review/gnome-plan.md` §12
+- Status: open
+
+### 2026-11-21 · Modelling · On a short-waisted body, pieces that keep their size crowd the space between them
+The gnome's front from the navel up is ×0.55–0.59 of Body Type 1's, but the belt (×0.96) and the
+waistband (37.6 mm) keep their size. Rebuilt by the body's own heights, the corset's hem point sits
+4.6 mm over the belt (Body Type 1: 16.9), and the side lace (its drop ×0.90) reaches past the belt's
+top edge: the space from the hem to the belt at the side went 55 → 23 mm. So the lace drapes over the
+belt there (troughs 1 mm off it). Before refitting, measure the vertical space between stacked pieces
+on the new body, not just each piece's gap to the body.
+- Evidence: [measured] `projects/dorothy/review/gnome-plan.md` §11
+- Status: open
+
+### 2026-11-21 · Modelling · A strip between two rows must clear what tops out between them; solve bottom-up
+The corset's lace places each row clear of the shorts and belt at the row's own height. On the gnome
+the belt's top edge falls between the last two rows, and the straight strip between them crossed it
+(122 face pairs). Dead end: pushing the upper row out as far as the belt reaches anywhere down to the
+next row put it 14–18 mm off the skin (Body Type 1: 2.5–8). Instead, work bottom-up and move the
+upper row only as far as the straight strip, at its troughs, needs to pass the edge: rows over the belt
+at 2.6–12.5 mm, crossings 0. Body Types 1 and 2 rebuild unchanged.
+- Evidence: [measured] `tools/create_dorothy_corset.py` (the lace rows), `gnome-plan.md` §11
+- Status: open
+
+### 2026-11-21 · Modelling · A mirrored part on a body that isn't symmetric: test the mirror image too
+The cup cords are laid on the left and mirrored (`ml.pair`), but the corset shell's right half is laid
+on the body's own right side. On the gnome the mirrored right cord cut one cup face (4 pairs; none on
+Body Types 1 and 2). The cord's lift test now checks its mirror image against the shell too and lifts
+both where either cuts: 0.90 → 1.05 mm at most.
+- Evidence: [measured] `tools/create_dorothy_corset.py` (`lay_cord`)
+- Status: open
+
+### 2026-11-21 · Modelling · A hem that covers a masked region: test the gap itself, on the new body's own boundary
+Each body's mask boundary is authored on its own, so a mapped hem doesn't keep its cover. The
+gnome's shins mask ends 10–16 mm above the ankle at the front-inner and front-outer, and the
+stocking hem covered it by 1.0 mm at rest (Body Type 1: 8.0). The check's seam cover, measured as
+height along the shin, said −6.3 mm in her run. Measured directly (masked triangles whose normal ray
+meets neither the stocking nor visible skin), the holes were at most 20 mm² in 6 of 135 frames, all
+hidden by the flexed foot in renders. A 9 mm lowering cleared half of them and stretched the knit by
+27%, so it was parked. Sample inside triangles, not just centroids: a hole along the bottom row hides
+between centroids.
+- Evidence: [measured] `projects/dorothy/review/gnome-plan.md` §10 "The stocking hem over her bare foot"
+- Status: open
+
+### 2026-11-21 · Textures · Hardware sits on its baked shadow: refit the cloth under it at one scale
+The shorts' base map has a shadow baked under each fly button. The gnome map stretches her front
+unevenly (×0.55 mid-front, about 1.0 at the bottom), so even button gaps put them 3–15 mm off their
+shadows: a dark blob showed between two buttons. Placing the buttons on their shadows over the
+map's arc gave 17–34 mm gaps. The fix is to lay the rows under the fly at one scale (each column's
+source arc mapped linearly), blended into the map's scale below the last button. Then each button
+goes to its texture anchor and the gaps come out even. Check hardware against UV spots, not just
+spacing.
+- Evidence: [measured] gnome plan §10 "The waistband and fly"; `tools/layout_dorothy_fly.py`
+- Status: open
+
+### 2026-11-21 · Modelling · On a smaller body, bands keep their size and the rows below give it back
+Larian's gnome camp clothes keep torso bands, collars and cuffs at 0.9–1.1 of human size. The body
+map shrank Derethee's waistband to 26.8 mm (Body Type 1: 44) under a belt and buckle that kept
+their height, so the waistband button no longer fitted. Laid out again at the hardware's scale
+(×0.852: 37.6 mm), with the rows below taking the difference, everything fitted. To find each
+column, walk the quad grid: the next vertex down is the neighbour that shares no face with the last
+edge. An angle-based walk missed 66 seat vertices.
+- Evidence: [measured] gnome plan §10; `tools/layout_dorothy_fly.py`
+- Status: open
+
+### 2026-11-21 · Tooling · Refit failure modes at the centre line and in the crotch
+Four new refit behaviours, from the gnome's lower clothes:
+- **The crotch folds into slivers** under the clearance push (12 pairs). `--untangle`: the
+  vertices of newly crossing faces move to their neighbours' centroid until nothing crosses.
+- **Halves cross at the spine.** In the spine's groove the body normals point across the centre
+  line, so the push carries each side over (belt, 24 pairs, 0.02 mm). `keep_sides` puts back any
+  vertex beside the centre line that changed sides.
+- **Off the mirror plane, mirrored UVs register as folds.** A vertex 0.02 mm off the plane joins the
+  mirrored UV islands across it: 184 "folded" UV triangles in the check. Plane vertices now keep
+  x = 0.
+- **A piece sewn to two others** (belt loops on belt and shorts) needs both as carriers, blended
+  softly by distance (1 mm). One carrier crossed the other piece (34 pairs); a hard switch folded the
+  loops (17–19).
+- Evidence: [measured] gnome plan §10; `tools/refit_to_body.py` (`untangle`, `keep_sides`, `CARRY_BLEND`)
+- Status: open
+
+### 2026-11-21 · Tooling · Check false positives on new bodies: quads, far faces, fixed heights
+Three check fixes from the gnome. Each leaves Body Types 1 and 2's results unchanged.
+- `check_garment.py` tested self-intersection on quads. A twisted quad's own split can cross a
+  surface the exported triangles don't, so it now tests loop triangles.
+- The outfit check's "inside the body" took the nearest visible face at any distance. On short
+  shins the foot's faces come within 5 cm of the calf, so it now requires the vertex to lie over
+  the face.
+- A fixed height can't pick out a ring that tilts on another body. The stocking's fold ring is now
+  the ring next to its open edge.
+- Evidence: [measured] gnome plan §10 "Rest check"
+- Status: open
+
+### 2026-11-21 · Skinning · A gnome's ankle flexes up to 45° in her run; test boots with her loops
+Her run flexes the ankle up 45° (33° in 0.1 s frames), her sprint 32°, against 19° in Body Type 1's
+run. The pose check's synthetic ankle bend stops at 25°. The lace-up's lacing crossed itself only
+in her 27–33° frames (up to 548 pairs, 3 mm deep). `check_dorothy_boot_poses.py anims=tag:<dae>,…`
+now poses the boots with a loop's frames.
+- Evidence: [measured] `projects/dorothy/review/gnome-plan.md` §9 "Stage B results";
+  `review/gnome/stageB-boot-poses.json`
+- Status: open
+
+### 2026-11-21 · Skinning · Parts that touch need the same weights
+The lace-up's top hooks sit 0.4 mm from their washers. The refit already moves them as one solid
+(rigid parts closer than 0.6 mm merge), but the skinning fitted each one's weights on its own. In
+every ankle bend they crossed: 211 face pairs in her sprint. Averaging the weights within each
+rigid group over 6 mm (`PAIR_SMOOTH`) brought that to 18. Global eyelet smoothing didn't help: it
+traded the crossings for facings ones.
+- Evidence: [measured] `tools/skin_dorothy_boots.py` `PAIR_SMOOTH`; gnome plan §9
+- Status: open
+
+### 2026-11-21 · Skinning · In a deep knee bend the thigh comes down onto a tall boot's collar
+In her run and sprint (knee 140°), the back of the red boot's collar (0.16–0.17 m up) sat up to 8.9 mm
+inside the back of her thigh. Her own thigh crosses her own calf in the same frames (41–43 face
+pairs), so the contact comes from the animation. A different weighting of the boot wouldn't remove
+it. Count the body's own thigh-on-calf crossing before blaming a collar's weights.
+- Evidence: [measured] gnome plan §9 "Stage B results"; `review/gnome/stageB-red-boot-poses.json`
+- Status: open
+
+### 2026-11-21 · Fitting · Shrunk boots need pushing off a foot that didn't shrink
+A gnome's foot is as tall as Body Type 1's (the body's top along the foot: 21–60 mm on both), so
+Larian's ×0.6 heights press a boot's instep and heel counter into it. Larian's gnome boots sit closer
+to the foot but never in it. The fix is the clothes' clearance push applied to the upper after the
+foot rule: keep the source gaps over the body and over the stockings, held at the sole's rim, with
+the facings, laces and eyelets riding on the upper. Dead end: an open layer (a stocking that ends at
+the ankle) reads as 30–40 mm deep below its edge. Count its gap only where a point lies over one of
+its faces (offset within 25° of the face normal). A second dead end: carrying the lacing on the
+unpushed upper and then applying the same push gave 386 and 310 lacing crossings at rest. Carried on
+the pushed upper, it gave 107 and 100.
+- Evidence: [measured] `projects/dorothy/review/gnome-plan.md` §9; `tools/refit_to_body.py`
+  `keep_off`, `--foot-clear`
+- Status: open
+
+### 2026-11-21 · Fitting · Scale a piece's hardware by one factor, not part by part
+Scaling each rigid part by the shrink of the body under it gave the lace-up's eyelets ×0.73–1.24 and
+the shorts' buttons ×0.76–1.03, and a buckle's frame (×0.94) and prong (×1.07) crossed in 44 face
+pairs. Parts built alike should stay alike: give the piece the median of its parts' scales
+(`--rigid-scale=piece`), and a ribbon one width ratio along its length.
+- Evidence: [measured] `projects/dorothy/review/gnome-plan.md` §9
+- Status: open
+
+### 2026-11-21 · Game data · Larian's gnome boots are about 0.6 as tall, soles included
+Six vanilla boots (`ARM_Footwear_Leather_C/D/E`, `_Cloth_A`, `_Metal_A/C`), UV-matched between HUM_F and GNO_F:
+every height band shrinks, near the ground (10–40 mm: ×0.5–0.8) as well as up the shaft (×0.55–0.75). The
+shaft tops keep their share of the shin (0.73–0.88 on HUM_F, 0.79–0.89 on GNO_F), and the feet get about 12%
+shorter. So the foot rule that kept Derethee's soles on Body Type 2 is wrong for gnomes. Kept at 66 mm, the
+platform dwarfed a lace-up whose shaft followed her half-length shin: a clog, with its lacing squeezed from
+90 mm to 29 mm.
+- Evidence: [measured] `reference/game/vanilla/gnome-compare/`; `projects/dorothy/review/gnome-plan.md` §9
+- Status: open
+
+### 2026-11-21 · Skinning · Gnome women run with the knee bent to 140°
+Her own loops bend the knee much further than Body Type 1's: run 140° (Body Type 1: 101°), sprint 142° (117°), walk
+73° (66°). Her bind pose already bends it 10° (Body Type 1: 2°). Behind the knee is where Body Type 2's stockings
+first showed skin, at 95°, so test a gnome fit with her run and sprint, not the human loops.
+- Evidence: [measured] `python tools/anim_poses.py reference/game/anims/GNO_F_Rig_DFLT_LOCO_<loop>.dae GNO_F`;
+  `projects/dorothy/review/gnome-plan.md` §8
+- Status: open
+
 ### 2026-11-21 · Tooling · The public blender-skills set adds nothing for BG3 outfits
 `arjun988/blender-skills` (MIT, 95 skills, commit 904f095) holds short guides for any game engine (Unreal,
 Unity, Godot), written for driving a live Blender through MCP. Ours already cover what applies to clothing,
@@ -52,6 +298,34 @@ review renders use Standard). Its broad triggers (texture, UV, cloth, garment) w
 `bg3-outfit-blender` in this repo. Not worth importing [mine].
 - Evidence: read 2026-11-21: cloth-sim, uv-workflow, texture-workflow, rigging, character-artist, qa-review and
   `references/reference-image-match.md` in full, the rest skimmed
+- Status: open
+
+### 2026-11-21 · Tooling · The body map's skeleton warp can't carry a body with shorter limbs
+`tools/body_map.py` warps one body onto the other with each bone's rest-to-rest transform, which is rigid. Between
+Body Types 1 and 2 that's close enough. Between Body Type 1 and the gnome it isn't: her shin is 48% as long, so
+shin vertices bound to the knee land below the floor. The first map anchored 81.6% (Body Type 2: 92%), turned 446
+triangles over (Body Type 2: 1), and sent Body Type 1's shin and ankle (y 0.10–0.25 m) onto the gnome's sole
+(y 0.00–0.01). Fixed with `--bone-scale`: each bone's move also stretches along its segment, so its child joint
+lands on the other body's. The gnome map then anchored 93.0% and turned 24 triangles (fingertips, toes, 6 slivers at
+the crotch); 99.8% of faces lie within 1.3 mm of her surface. Off by default, so the released HUM_FS map reproduces.
+- Evidence: [measured] `python tools/body_map.py HUM_F GNO_F [--bone-scale]`, 2026-11-21;
+  `projects/dorothy/review/gnome-plan.md` §3, §8
+- Status: open
+
+### 2026-11-21 · Game data · The gnome female body is Body Type 1's base mesh; Larian's gnome camp clothes are refits
+`GNO_F_NKD_Body_A` has Body Type 1's 8,044 welded vertices, 16,068 triangles, 82 bones and 12 hide codes, and 96%
+of its UV positions. Larian's gnome camp shirt and trousers keep the human ones' triangles, UVs (100%) and
+material, so one texture set serves both. Their small details move with the body: collars and cuffs on the
+torso keep 0.9–1.1 of their size, and 30–39 mm details on the trouser legs shrink to 0.5–0.75 in every axis.
+- Evidence: [measured] `reference/game/vanilla/gnome-compare/` (HUM_F/GNO_F_CLT_Shirt_A, _Pants_C);
+  `projects/dorothy/review/gnome-plan.md` §3
+- Status: open
+
+### 2026-11-21 · Tooling · `reference --bodies` rewrites the bodies manifest with only the bodies named
+`python outfit.py reference --bodies GNO_F` replaced `reference/game/bodies/manifest.json` with one GNO_F record;
+the HUM_F record went. The extracts themselves stay. Name every body you need in one call, or treat the manifest
+as the last call's record.
+- Evidence: [measured] the manifest before and after, 2026-11-21
 - Status: open
 
 ### 2026-11-20 · Toolkit and release · The mod.io status call can hang; read the release from the Toolkit

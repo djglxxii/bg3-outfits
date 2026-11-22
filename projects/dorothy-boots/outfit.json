@@ -3,7 +3,7 @@
   "module": "DeretheeBoots",
   "name": "Derethee Lace-Up Boots",
   "author": "djgLXXII",
-  "description": "Brown leather lace-up ankle boots with a block heel. Camp footwear fitted for Body Type 1 humans, elves, half-elves, drow and tieflings.",
+  "description": "Brown leather lace-up ankle boots with a block heel. Camp footwear fitted for Body Types 1 and 2: humans, elves, half-elves, drow and tieflings.",
   "version": [
     1,
     0,
@@ -26,6 +26,7 @@
   "treasure_table": "TUT_Chest_Potions",
   "bodies": [
     "HUM_F",
-    "HUM_FS"
+    "HUM_FS",
+    "GNO_F"
   ]
 }

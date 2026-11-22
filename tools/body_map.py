@@ -23,6 +23,11 @@ Output (derived from the local Larian extracts, so it stays in the ignored refer
   Only paired vertices are kept, and only triangles whose corners are all paired.
 
   python tools/body_map.py HUM_F HUM_FS
+  python tools/body_map.py HUM_F GNO_F --bone-scale
+
+--bone-scale stretches the skeleton warp along each bone (skeleton_warp), for a body whose limbs are a different
+length. Without it the gnome map anchored 81.6% and turned 446 triangles over; with it, 93.0% and 24
+(projects/dorothy/review/gnome-plan.md §8). HUM_FS is mapped without it, as released.
 """
 import heapq
 import json
@@ -117,17 +122,49 @@ class Body:
         return out
 
 
-def skeleton_warp(a, b):
-    """A's welded positions moved onto B by linear blend skinning with per-bone rest-to-rest transforms."""
+def segment_bone(name, parent, children):
+    """The bone whose segment (its head to its main child's head) a bone's vertices stretch along, or None
+    for a rigid bone. A twist bone lies along its limb, so it takes the nearest non-twist ancestor's segment.
+    The main child is the one that continues the limb: not a twist bone, Neck_M over the scapulae, the middle
+    finger at the wrist. A bone with no such single child (Root_M, end bones) stays rigid."""
+    while "Twist" in name:
+        name = parent[name]
+    kids = [k for k in children.get(name, []) if "Twist" not in k]
+    if len(kids) > 1:
+        kids = [k for k in kids if k.startswith(("Neck_", "MiddleFinger1_"))]
+    return (name, kids[0]) if len(kids) == 1 else None
+
+
+def skeleton_warp(a, b, bone_scale=False):
+    """A's welded positions moved onto B by linear blend skinning with per-bone rest-to-rest transforms.
+
+    The rest-to-rest transforms are rigid, so they can't carry a body with shorter limbs: the gnome's shin is
+    48% of Body Type 1's, and shin vertices bound to the knee landed below her floor. With bone_scale, each
+    bone's move also stretches along its segment so that the segment's child joint lands on B's child joint;
+    offsets across the bone are kept. Off by default, so the released HUM_F -> HUM_FS map reproduces."""
     names_a, rest_a, parent_a = a.gltf.skin()
     names_b, rest_b, _ = b.gltf.skin()
+    index_a = {n: i for i, n in enumerate(names_a)}
     index_b = {n: i for i, n in enumerate(names_b)}
+    children = {}
+    for n in names_a:
+        children.setdefault(parent_a.get(n), []).append(n)
     moves = []
     for i, name in enumerate(names_a):
         n = name
         while n not in index_b:
             n = parent_a[n]
-        moves.append(rest_b[index_b[n]] @ np.linalg.inv(rest_a[i]))
+        seg = segment_bone(name, parent_a, children) if bone_scale else None
+        if seg is None or not all(s in index_b for s in seg):
+            moves.append(rest_b[index_b[n]] @ np.linalg.inv(rest_a[i]))
+            continue
+        bone, child = seg
+        ra, rb = rest_a[index_a[bone]], rest_b[index_b[bone]]
+        ca = (np.linalg.inv(ra) @ rest_a[index_a[child]][:, 3])[:3]     # child joint in the bone's own frame
+        cb = (np.linalg.inv(rb) @ rest_b[index_b[child]][:, 3])[:3]
+        stretch = np.eye(4)
+        stretch[:3, :3] += np.outer(cb - ca, ca) / (ca @ ca)            # sends ca to cb, keeps offsets across
+        moves.append(rb @ stretch @ np.linalg.inv(ra))
     moves = np.array(moves)
     homog = np.c_[a.raw_pos, np.ones(len(a.raw_pos))]
     warped = np.zeros_like(a.raw_pos)
@@ -158,9 +195,11 @@ def flips_explained(a, b, m):
     return missing, flipped
 
 
-def build(pa, pb):
+def build(pa, pb, bone_scale=False):
     a, b = Body(pa), Body(pb)
-    warped = skeleton_warp(a, b)
+    warped = skeleton_warp(a, b, bone_scale)
+    if bone_scale:
+        print("OUT skeleton warp stretched along each bone (--bone-scale)")
     m, back = {}, {}
 
     def unique_owner(body):
@@ -351,4 +390,5 @@ def closest_on_triangle(p, a, b, c):
 
 
 if __name__ == "__main__":
-    build(*(sys.argv[1:3] if len(sys.argv) >= 3 else ("HUM_F", "HUM_FS")))
+    args = [x for x in sys.argv[1:] if not x.startswith("--")]
+    build(*(args[:2] if len(args) >= 2 else ("HUM_F", "HUM_FS")), bone_scale="--bone-scale" in sys.argv)

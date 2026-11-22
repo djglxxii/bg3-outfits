@@ -6,6 +6,7 @@
       --python tools/preview_dorothy_cloth.py -- outdir=<dir> [frames=150] [arms_down=42] [shots=<name>,...]
       [colliders=none,body,fitted,game] [collider_json=projects/dorothy-outfit/art/cloth_collider.json]
       [cloth=DOR_StockingBows,DOR_VestBows] [body=HUM_F] [source=reference/game/workbench/dorothy.blend]
+      [anim_idle=<LSLib DAE>[@seconds]]
 
 Why (ribbon revision, 2026-11-19): on 1.0.0.8 the user saw the game's cloth do what the rest shape did not
 show: the thigh tails "stick out slightly like an upside down L" and the shoulder tails "are falling inside
@@ -38,7 +39,13 @@ on where the cloth takes it before a build.
   bone frames and its own vanilla set is "body" (HUM_FS_NKD_Body_ClothCollider for Body Type 2: larger at the
   chest, hips and root, docs/outfit-art-workflow.md). On another body than HUM_F each shot aims at the same
   place on the bow: the nearest pinned tail root to its Body Type 1 point, read in source= (the Body Type 1
-  workbench, same meshes), plus the same offset, framed x1.25 as render_dorothy_poses.py does [mine].
+  workbench, same meshes), plus the same offset, framed as render_dorothy_poses.py does [mine]: x1.25, the
+  gnome (GNO_F, gnome plan stage E, 2026-11-21) x1.0, with her own vanilla set (GNO_F_NKD_Body_ClothCollider).
+- anim_idle [default off] (gnome plan stage E, 2026-11-21): a static pose "gameidle" taken from a game animation
+  (tools/anim_poses.py) at the given time (default 0 s), held still like "idle", with shots of both shoulders.
+  The stand-in idle matches Body Type 1's standing idle (upper arm 76-78 degrees below level) and the gnome's
+  neutral idle (65-71; the stand-in gives her 67), but her still idle (GNO_F_Rig_DFLT_IDLE_Still_Peace_01) holds
+  the right hand on the hip, the upper arm 15-18 degrees below level [measured].
 
 Writes <outdir>/<colliders>/<shot>.png (the colliders hidden, so they hide no tail), colliders-front.png and
 colliders-side.png (the set itself, rest pose) and <outdir>/cloth.json: per collider set, pose and tail object, how
@@ -74,6 +81,7 @@ _HUMANS = ROOT / "reference/game/vanilla/banks/Shared/Public/Shared/Content/Asse
 BODY_BANK, BODY_COLLIDER = {     # the body's own set (local game data)
     "HUM_F": (_HUMANS / "[PAK]_Female_Body/_merged.lsx", "36550e8b-4302-b290-954d-626f53ee7c91"),
     "HUM_FS": (_HUMANS / "[PAK]_FemaleStrong_Body/_merged.lsx", "3a2117ae-6a3b-3afb-1249-8d894e45f6b6"),
+    "GNO_F": (_HUMANS.parent / "Gnomes/[PAK]_Female_Body/_merged.lsx", "9b7be97b-9415-ba19-1bff-08dd0aa4a3fb"),
 }[BODY_TYPE]
 TAIL_REGION = 4
 ALL_BOWS = ("DOR_StockingBows", "DOR_VestBows")
@@ -107,6 +115,11 @@ def elbow_axis(side):   # +angle bends the forearm forward
 ARMS_DOWN = float(opts.get("arms_down", 42))
 IDLE_ARMS = [("Shoulder_L", arm_axis("L", up), -ARMS_DOWN), ("Shoulder_R", arm_axis("R", up), -ARMS_DOWN)]
 POSES = {"rest": [], "idle": IDLE_ARMS, "walk": ns["_poses"](rig)["walk"] + IDLE_ARMS}
+if "anim_idle" in opts:                 # {bone: world delta} from a game animation, posed by anim_poses.apply
+    import anim_poses
+    _dae, _, _t = opts["anim_idle"].partition("@")
+    POSES["gameidle"] = anim_poses.world_deltas(anim_poses.Skeleton(BODY_TYPE), anim_poses.Animation(Path(_dae)),
+                                                float(_t or 0))
 _arm = b["Elbow_L"].head_local - b["Shoulder_L"].head_local
 print(f"OUT {BODY_TYPE} upper arm at rest {math.degrees(math.asin(-_arm.normalized().dot(up))):.1f} degrees below level; "
       f"idle lowers it {ARMS_DOWN:g} more")
@@ -172,6 +185,14 @@ SHOTS = {
     "moves-raise-forward": ("moves", 159, SHOULDER, (1, 0, 0.08), 0.40, "arms forward, elbows bent (frame 159)"),
     "moves-end": ("moves", MOVE_FRAMES, SHOULDER, (0.15, 1, 0.08), 0.36, "settled again (frame 210)"),
 }
+if "gameidle" in POSES:
+    SHOULDER_R = (-SHOULDER[0],) + SHOULDER[1:]
+    SHOTS.update({
+        "shoulder-gameidle-front": ("gameidle", None, SHOULDER, (0.15, 1, 0.08), 0.36, "game idle: left shoulder from the front"),
+        "shoulder-gameidle-R-front": ("gameidle", None, SHOULDER_R, (-0.15, 1, 0.08), 0.36, "game idle: right shoulder from the front"),
+        "shoulder-gameidle-R-side": ("gameidle", None, SHOULDER_R, (-1, 0, 0.08), 0.36, "game idle: right shoulder from the side"),
+        "shoulder-gameidle-R-back": ("gameidle", None, SHOULDER_R, (-0.15, -1, 0.08), 0.36, "game idle: right shoulder from the back"),
+    })
 chosen = opts["shots"].split(",") if "shots" in opts else list(SHOTS)
 if BODY_TYPE != "HUM_F":
     before = set(bpy.data.objects)
@@ -191,7 +212,7 @@ if BODY_TYPE != "HUM_F":
                    for i in sorted(roots)]
     for o in set(bpy.data.objects) - before:
         bpy.data.objects.remove(o, do_unlink=True)
-    KC = 1.25
+    KC = {"GNO_F": 1.0}.get(BODY_TYPE, 1.25)
     for k, (pose, frame, target, d, scale, label) in SHOTS.items():
         t = Vector(target)
         a, b2 = min(pinned, key=lambda ab: (ab[0] - t).length)
@@ -427,6 +448,9 @@ def snap(path):
     print("OUT", path)
 
 
+OVERVIEW = {"GNO_F": (0.58, 1.33)}.get(BODY_TYPE, (0.85, 1.95))     # (centre height, frame) in m [mine]
+
+
 def overview(config):
     """The collider set itself over the body, rest pose, from the front three-quarter and the side."""
     COLL[config].hide_render = False
@@ -434,9 +458,9 @@ def overview(config):
     bpy.context.view_layer.update()
     for name, d in (("colliders-front", (0.35, 1, 0.12)), ("colliders-side", (1, 0.05, 0.08))):
         dv = Vector(d).normalized()
-        cam.location = Vector((0, 0, 0.85)) + dv * 2.0
+        cam.location = Vector((0, 0, OVERVIEW[0])) + dv * 2.0
         cam.rotation_euler = (-dv).to_track_quat("-Z", "Y").to_euler()
-        cd.ortho_scale = 1.95
+        cd.ortho_scale = OVERVIEW[1]
         cd.clip_start, cd.clip_end = 0.5, 4.0
         snap(OUTDIR / config / f"{name}.png")
     COLL[config].hide_render = True
@@ -446,12 +470,16 @@ def set_pose(rotations):
     for pb in rig.pose.bones:
         pb.rotation_mode = "QUATERNION"
         pb.rotation_quaternion = Quaternion((1, 0, 0, 0))
+        pb.location, pb.scale = (0, 0, 0), (1, 1, 1)      # a game-animation pose moves bones too
+    if isinstance(rotations, dict):
+        anim_poses.apply(rig, rotations)
+        return
     for bone, axis, deg in rotations:
         ns["_rotate"](rig, bone, axis, deg)
 
 
 REST_STATIC = {n: [s.matrix_world @ v.co for v in s.data.vertices] for n, s in statics.items()}
-saved = {pb.name: (pb.rotation_mode, pb.rotation_quaternion.copy()) for pb in rig.pose.bones}
+saved = {pb.name: (pb.rotation_mode, pb.matrix_basis.copy()) for pb in rig.pose.bones}
 pp = rig.data.pose_position
 report, done = {}, []
 poses = list(dict.fromkeys(SHOTS[s][0] for s in chosen))
@@ -532,7 +560,7 @@ finally:
     if rig.animation_data is not None:
         rig.animation_data_clear()
     for pb in rig.pose.bones:
-        pb.rotation_mode, pb.rotation_quaternion = saved[pb.name]
+        pb.rotation_mode, pb.matrix_basis = saved[pb.name]
     rig.data.pose_position = pp
     bpy.context.view_layer.update()
 (OUTDIR / "cloth.json").write_bytes(json.dumps({"shots": done, "report": report}, indent=1).encode("utf-8"))

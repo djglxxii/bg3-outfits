@@ -7,6 +7,8 @@ Run after the create_dorothy_* scripts, which rebuild their pieces and so drop t
   blender.cmd --background reference/game/workbench/dorothy-fs.blend --python-exit-code 1
       --python tools/skin_dorothy_outfit.py -- --body=HUM_FS [--source=<Body Type 1 workbench>]
       [--map=<map_HUM_F_HUM_FS.npz>] [--save]   (see "Other bodies" below BODY)
+  blender.cmd --background reference/game/workbench/dorothy-gno.blend --python-exit-code 1
+      --python tools/skin_dorothy_outfit.py -- --body=GNO_F [--save]   (the gnome: its own rules below SMOOTH)
 
 Method: references/skinning.md of the bg3-outfit-blender skill, on skinlib (review/stage1-redo-plan.md §6:
 "pieces on skin, pieces on other pieces, distance blends for frill and garters"). Kinds:
@@ -118,6 +120,13 @@ if BODY_TYPE == "HUM_FS":
     # stocking folds. No back extension at all exposed less (2,800-3,400) but folded the stocking in walk (17
     # crossings) [mine]. Body Type 2 plan §17.
     SMOOTH["DOR_Stockings"] = (SMOOTH["DOR_Stockings"][0], 4, 0.5)
+if BODY_TYPE == "GNO_F":
+    # The gnome (plan stage D, 2026-11-21): her torso is about 0.6 of Body Type 1's height, so the skin's weights
+    # change from Spine1 to Chest over a short span, and the vest's lower front (Body Type 1's z 1.25-1.29 by the
+    # front edge, over the corset) folded on itself in bend-forward-36 (92 pairs) and side-bend-24 (39), its
+    # studs with it. Smoothed there too, at Body Type 1's places [zone mine].
+    _vest_zone = SMOOTH["DOR_Vest"][0]
+    SMOOTH["DOR_Vest"] = (lambda p: _vest_zone(p) or (p.y > 0.04 and p.z < 1.33), 8, 0.5)
 
 # Trims inside a piece copy the piece's own outer shell at the nearest point instead of reading the skin:
 # piece: (trim region tags, shell region tags). Read off the skin, the shorts' turned hem facing and the
@@ -134,11 +143,26 @@ TRIM_FOLLOWS_SHELL = {
 # follows the shell under it (cup 1, centre 2, side front 3, side back 4, busk 5). Read off the skin, it crossed
 # the shell under the bust in bend-forward-36 (76 pairs) and side-bend-24 (4): under the fuller bust the cord's
 # and the shell's nearest skin points carry different weights. Body Type 1's released weights are unchanged.
-TRIM_FOLLOWS_SHELL.update({"HUM_FS": {"DOR_Corset": ({8}, {1, 2, 3, 4, 5})}}.get(BODY_TYPE, {}))
+# The gnome too (stage D, 2026-11-21): the cord crossed the cups and sides in bend-back-24 (150 pairs), side-bend-24
+# (86) and bend-forward-36 (43).
+TRIM_FOLLOWS_SHELL.update({"HUM_FS": {"DOR_Corset": ({8}, {1, 2, 3, 4, 5})},
+                           "GNO_F": {"DOR_Corset": ({8}, {1, 2, 3, 4, 5})}}.get(BODY_TYPE, {}))
 TAIL_FROM_KNOT = (0.004, 0.030)  # bow tails: the knot's (vest) weights within 4 mm of the knot, the surface's
                                  # from 30 mm (v2: the tails settled onto the surface 5-32 mm from the knot; since
                                  # 2026-11-19 they run lifted along it, 13 mm off median) [mine]
 BOW_KNOT_REGION = 2
+# The shoulder bows' knots take the vest's weights under the centre of both knots together, which lies at the back
+# of the neck: Chest_M 0.95 on Body Type 1, where the vest under each knot is Scapula 0.67, Chest 0.25. Body Types 1
+# and 2 shipped so and passed in game. On the gnome her walk and run move the shoulder blades enough that the knots
+# and loops sank up to 30 mm into her shoulders (walk-1.00: 957 vertices), so each knot reads the vest under its own
+# centre, as the thigh bows do (gnome plan stage D, 2026-11-21).
+KNOT_PER_SIDE = BODY_TYPE == "GNO_F"
+# The corset's side lace hangs from the hem; where it comes down over the belt or the shorts it takes their weights:
+# within 2 mm of them all theirs, from 12 mm all the corset's [mine]. Distances at this body's own positions: on the
+# gnome's short waist the lace drapes over the belt's top edge (1 mm off it) and crossed it in every bend (up to 156
+# pairs, 5.2 mm) on the corset's weights (gnome plan stage D, 2026-11-21). On Body Types 1 and 2 it stays 16 and
+# 20 mm clear of them, so their weights are unchanged.
+DRAPE_BLEND = (0.002, 0.012)
 
 # name: (kind, source). Order matters: a piece's source is bound before it.
 PIECES = {
@@ -154,7 +178,7 @@ PIECES = {
     "DOR_BeltLoops": ("follow", ["DOR_Shorts"]),
     "DOR_Buckle": ("follow", ["DOR_Shorts"]),
     "DOR_Buttons": ("follow", ["DOR_Shorts"]),
-    "DOR_CorsetLace": ("follow", ["DOR_Corset"]),
+    "DOR_CorsetLace": ("drape", ("DOR_Corset", ["DOR_Belt", "DOR_BeltLoops", "DOR_Shorts"])),
     "DOR_Studs": ("follow", ["DOR_Vest"]),
     "DOR_VestBows": ("bow", "DOR_Vest"),
 }
@@ -310,11 +334,21 @@ def bow_weights(obj, vest_name):
     kd.balance()
     # The knot and loops move as one: the vest's weights under the knot's centre. Per-vertex copies bent the
     # knot round the shoulder in arms-up-100 and its slit closed on the tails (12-44 crossings).
-    centre = sum((V[i] for i in knot), Vector()) / len(knot)
-    w_knot = sl.finish(vest.nearest(centre)[1])
+    if KNOT_PER_SIDE:
+        w_side = {}
+        for s in (1, -1):
+            kv = [V[i] for i in knot if V[i].x * s > 0]
+            w_side[s] = sl.finish(vest.nearest(sum(kv, Vector()) / len(kv))[1])
+            print(f"OUT DOR_VestBows knot ({'left' if s > 0 else 'right'}) on the vest's weights "
+                  f"{ {b: round(x, 3) for b, x in w_side[s].items()} }")
+        knot_w = lambda p: w_side[1 if p.x > 0 else -1]
+    else:
+        centre = sum((V[i] for i in knot), Vector()) / len(knot)   # both knots: the back of the neck (see KNOT_PER_SIDE)
+        w_knot = sl.finish(vest.nearest(centre)[1])
+        knot_w = lambda p: w_knot
     out, surface, on_arm = [], {}, 0
     for i, p in enumerate(V):
-        out.append(dict(w_knot))
+        out.append(dict(knot_w(p)))
         if i in tail:
             dv, wv = vest.nearest(p)
             arm = SOURCES["armL" if p.x > 0 else "armR"]
@@ -382,6 +416,16 @@ for name, (kind, src) in PIECES.items():
             d = tree1.find_nearest(p1)[3]
             t = sl.smooth((d - FRILL_BLEND[0]) / (FRILL_BLEND[1] - FRILL_BLEND[0]))
             w.append(sl.finish(sl.add(sl.add({}, ws, 1.0 - t), body_weights(p, "leg"), t) if t > 0 else ws))
+    elif kind == "drape":
+        top, under = Union([src[0]]), Union(src[1])
+        w, near = [], 0
+        for p in V:
+            wt = top.nearest(p)[1]
+            d, wu = under.nearest(p)
+            t = sl.smooth((d - DRAPE_BLEND[0]) / (DRAPE_BLEND[1] - DRAPE_BLEND[0]))
+            near += t < 1
+            w.append(sl.finish(sl.add(sl.add({}, wu, 1.0 - t), wt, t)) if t < 1 else sl.finish(wt))
+        print(f"OUT {name}: {near} of {len(V)} vertices within {DRAPE_BLEND[1] * 1000:.0f} mm of what it hangs over")
     elif kind == "bow":
         w = bow_weights(obj, src)
     elif kind == "thighbow":

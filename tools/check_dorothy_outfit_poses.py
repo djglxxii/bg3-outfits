@@ -4,7 +4,8 @@
       --python tools/check_dorothy_outfit_poses.py -- json=<path> [poses=a,b,...] [body=HUM_FS]
 
 body=HUM_FS checks the Body Type 2 workbench (dorothy-fs.blend, tools/refit_to_body.py): its body, and the
-stocking-fold heights raised by 9.4 mm, the difference in where the visible leg starts (95.4 vs 104.8 mm).
+stocking-fold heights raised by 9.4 mm, the difference in where the visible leg starts (95.4 vs 104.8 mm). body=GNO_F checks the gnome workbench
+(dorothy-gno.blend): her seam threshold 0.12 m, and the stocking fold ring found by topology (below).
 
 - check_garment on the fifteen v2 pieces joined (structure, weights, rest fit), no poses;
 - per pose: vertices > 1.5 mm inside the visible body (the body minus the knees/shins masks, doubles
@@ -12,7 +13,14 @@ stocking-fold heights raised by 9.4 mm, the difference in where the visible leg 
   within each piece, each with its depth in mm and up to three rest positions;
 - footless stockings (2026-11-17): the feet show, so per pose also how far the stocking's lower fold
   reaches below the hidden shins' lower edge along each shin (seam_cover_mm; negative = a gap);
-- the visible body's own self-crossings per pose (body_self), to tell the body's residue from the clothes'.
+- the visible body's own self-crossings per pose (body_self), to tell the body's residue from the clothes';
+- bare skin (gnome plan, stage D, 2026-11-21), two areas in mm2 per pose:
+  - shin_holes_mm2: masked shin within 60 mm of an ankle joint that nothing covers: a ray along the posed
+    normal (15 points per triangle) meets neither the stocking nor visible skin within 30 mm, nor the
+    stocking just behind it (skin come out through the stocking). The gnome's stocking hem (stage C1);
+  - skin_exposed_mm2: visible skin the stocking covers at rest (normal ray hits it within 25 mm) whose posed
+    normal ray misses it within 30 mm, per leg, split into the back of the knee (within 0.16 x the knee's
+    height of it: Body Type 1's 0.09 m) and elsewhere. Body Type 2's running knee (its plan §17).
 
 anim=<LSLib DAE> times=t1,t2,... [anim_tag=run] adds poses sampled from a vanilla animation (tools/anim_poses.py),
 named <anim_tag>-<time>, e.g. the run loop's swing (Body Type 2 plan §17, 2026-11-20).
@@ -37,7 +45,10 @@ MASKED = (15, 36)                 # knees, shins (the footless stockings leave t
 rig = bpy.data.objects["Armature"]
 BODY_TYPE = opts.get("body", "HUM_F")
 body = bpy.data.objects[f"{BODY_TYPE}_NKD_Body_A_Mesh"]
-FOLD_Z, SEAM_Z = {"HUM_F": (0.0875, 0.13), "HUM_FS": (0.0969, 0.1394)}[BODY_TYPE]
+FOLD_Z, SEAM_Z = {"HUM_F": (0.0875, 0.13), "HUM_FS": (0.0969, 0.1394), "GNO_F": (None, 0.12)}[BODY_TYPE]
+# GNO_F: her feet region starts at 0.089 m (Body Type 1: 0.099). Her stocking's fold ring tilts over 8 mm
+# (0.073-0.081 m), so no height picks it: it is taken as the ring next to the stocking's open lower edge,
+# which on Body Type 1 is exactly the z < 0.0875 set (80 vertices).
 sc = bpy.context.scene.collection
 
 
@@ -125,8 +136,32 @@ REST = {n: [bpy.data.objects[n].matrix_world @ v.co for v in bpy.data.objects[n]
 REST_VIS = [vis.matrix_world @ v.co for v in vis.data.vertices]
 SEAM = sorted({v for p in vis.data.polygons for ek in p.edge_keys if cnt[ek] == 1 for v in ek
                if REST_VIS[v].z < SEAM_Z})
-FOLD = [i for i, p in enumerate(REST["DOR_Stockings"]) if p.z < FOLD_Z]
+if FOLD_Z is not None:
+    FOLD = [i for i, p in enumerate(REST["DOR_Stockings"]) if p.z < FOLD_Z]
+else:
+    _st = bpy.data.objects["DOR_Stockings"].data
+    _cnt = {}
+    for _p in _st.polygons:
+        for _ek in _p.edge_keys:
+            _cnt[_ek] = _cnt.get(_ek, 0) + 1
+    _open = {v for _ek, _c in _cnt.items() if _c == 1 for v in _ek if REST["DOR_Stockings"][v].z < 0.2}
+    FOLD = sorted({b for _e in _st.edges for a, b in (tuple(_e.vertices), tuple(_e.vertices)[::-1])
+                   if a in _open and b not in _open})
 ANKLE_X = (rig.matrix_world @ b["Ankle_L"].head_local).x
+# Bare skin (gnome plan, stage D, 2026-11-21): masked triangles near the ankles on the full body, and the knee band.
+_bcol = body.data.color_attributes["Color"]
+_bmask = {p.index for p in body.data.polygons
+          if all(any(abs(_bcol.data[li].color[1] * 255 - m) < 2.5 for m in MASKED) for li in p.loop_indices)}
+body.data.calc_loop_triangles()
+_brest = [body.matrix_world @ v.co for v in body.data.vertices]
+_ankles = [rig.matrix_world @ b["Ankle_" + s].head_local for s in "LR"]
+NEAR_ANKLE = [k for k, tr in enumerate(body.data.loop_triangles) if tr.polygon_index in _bmask
+              and min((sum((_brest[i] for i in tr.vertices), Vector()) / 3 - a).length for a in _ankles) < 0.06]
+KNEE_Z = (rig.matrix_world @ b["Knee_L"].head_local).z
+KNEE_BAND = 0.16 * KNEE_Z
+BARY = [(i / 5 + 1 / 15, j / 5 + 1 / 15) for i in range(5) for j in range(5 - i)]
+EXPOSE_ZONE = None                                 # set in the rest pose: [(vis triangle, rest centroid)]
+print(f"OUT masked triangles near the ankles {len(NEAR_ANKLE)}; knee z {KNEE_Z:.3f}, back-of-knee band {KNEE_BAND:.3f}")
 print(f"OUT seam verts {len(SEAM)} (z {min(REST_VIS[i].z for i in SEAM):.4f}-{max(REST_VIS[i].z for i in SEAM):.4f}),"
       f" stocking fold verts {len(FOLD)}; Ankle_L at x {ANKLE_X:.3f}")
 
@@ -199,6 +234,45 @@ try:
             cells[c] = cells.get(c, 0) + 1
         res["body_self"] = (len(bself), [(tuple(round(x, 2) for x in c), k)
                                          for c, k in sorted(cells.items(), key=lambda e: -e[1])[:4]])
+        SVp, STp = M["DOR_Stockings"]
+        stree = T["DOR_Stockings"]
+        binfo = []
+        for tri in BT:
+            nrm = (BV[tri[1]] - BV[tri[0]]).cross(BV[tri[2]] - BV[tri[0]])
+            binfo.append(((BV[tri[0]] + BV[tri[1]] + BV[tri[2]]) / 3, nrm.normalized(), nrm.length / 2))
+        if EXPOSE_ZONE is None:                    # the rest pose comes first
+            EXPOSE_ZONE = [(k, c) for k, (c, nrm, ar) in enumerate(binfo)
+                           if ar > 0 and stree.ray_cast(c + nrm * 1e-4, nrm, 0.025)[0] is not None]
+            print(f"OUT skin the stockings cover at rest: {len(EXPOSE_ZONE)} triangles")
+        expo = {}
+        for k, c0 in EXPOSE_ZONE:
+            c, nrm, ar = binfo[k]
+            if stree.ray_cast(c + nrm * 1e-4, nrm, 0.03)[0] is None:
+                key = ("L" if c0.x > 0 else "R") + (":knee-back" if abs(c0.z - KNEE_Z) < KNEE_BAND and c0.y < 0
+                                                    else ":other")
+                e = expo.setdefault(key, [0, 0.0])
+                e[0] += 1
+                e[1] += ar * 1e6
+        res["skin_exposed_mm2"] = {k: (n, round(a, 1)) for k, (n, a) in sorted(expo.items())}
+        FV, FT = evaluated(body, dg)
+        holes, hole_at = 0.0, []
+        for k in NEAR_ANKLE:
+            pa, pb_, pc = (FV[i] for i in FT[k])
+            nrm = (pb_ - pa).cross(pc - pa)
+            ar = nrm.length / 2
+            if ar < 1e-12:
+                continue
+            nrm.normalize()
+            miss = 0
+            for wa, wb in BARY:
+                o = pa * wa + pb_ * wb + pc * (1 - wa - wb)
+                hit = (stree.ray_cast(o + nrm * 2e-4, nrm, 0.03)[0] or btree.ray_cast(o + nrm * 2e-4, nrm, 0.03)[0]
+                       or stree.ray_cast(o - nrm * 2e-4, -nrm, 0.008)[0])
+                miss += hit is None
+            if miss:
+                holes += ar * miss / len(BARY)
+                hole_at.append(tuple(round(x, 3) for x in sum((_brest[i] for i in FT[k]), Vector()) / 3))
+        res["shin_holes_mm2"] = (round(holes * 1e6, 1), sorted(hole_at)[:3])
         for s in (1, -1):
             sfx = "_L" if ANKLE_X * s > 0 else "_R"
             pb = rig.pose.bones
@@ -226,7 +300,10 @@ try:
                 q, nrm, k, _ = btree.find_nearest(co, 0.05)
                 if q is not None and bface[k] not in EDGE:
                     o = (co - q).dot(nrm)
-                    if o < -0.0015:
+                    # Behind the face and over it, not off to one side: on the gnome's short shins the masked
+                    # region leaves the foot's faces within 5 cm of the calf, and calf vertices 47 mm from them
+                    # tested 4.5 mm behind their plane (gnome plan, stage C1, 2026-11-21).
+                    if o < -0.0015 and -o > 0.5 * (co - q).length:
                         ins.append((o, i))
             if ins:
                 worst = min(ins)
@@ -247,7 +324,8 @@ try:
                             deepest(M[m][0], M[m][1], [j for _, j in pairs], T[n]))
                     res["pieces_x"][f"{n[4:]} x {m[4:]}"] = (len(pairs), d, where(n, [i for i, _ in pairs], M))
         results[name] = res
-        print(f"OUT {name}: seam cover {res['seam_cover_mm']} | inside {res['inside']} | body x {res['body_x']} | pieces x {res['pieces_x']} | self {res['self_x']} | body self {res['body_self']}")
+        print(f"OUT {name}: shin holes {res['shin_holes_mm2'][0]} mm2 | skin exposed {res['skin_exposed_mm2']} | "
+              f"seam cover {res['seam_cover_mm']} | inside {res['inside']} | body x {res['body_x']} | pieces x {res['pieces_x']} | self {res['self_x']} | body self {res['body_self']}")
 finally:
     for pb in rig.pose.bones:
         mode, q, loc, scl = saved[pb.name]

@@ -127,8 +127,11 @@ BOOT_TARGETS = {
               "laceboot": ((0.10, 0.0, 0.11), (0.11, 0.04, 0.12), (0.095, -0.11, 0.19))},
     "HUM_FS": {"redboot": ((0.115, 0.020, 0.147), (0.126, 0.051, 0.147), (0.103, -0.115, 0.304)),
                "laceboot": ((0.112, 0.019, 0.121), (0.124, 0.063, 0.130), (0.109, -0.107, 0.207))},
+    # The gnome female (gnome plan §9, 2026-11-21): the same, with the offset off the vertex x0.6 as the heights.
+    "GNO_F": {"redboot": ((0.092, 0.036, 0.078), (0.103, 0.057, 0.078), (0.097, -0.054, 0.162)),
+              "laceboot": ((0.096, 0.042, 0.074), (0.104, 0.065, 0.077), (0.091, -0.060, 0.116))},
 }[BODY_TYPE]
-K = 1.15 if BODY_TYPE == "HUM_FS" else 1.0
+K = {"HUM_FS": 1.15, "GNO_F": 0.85}.get(BODY_TYPE, 1.0)    # the boot shots' frame, with the foot's length
 for kind, upper, what in (("redboot", "DOR_RedBootUpper", "red boot"), ("laceboot", "DOR_BootUpper", "lace-up")):
     side, instep, collar = BOOT_TARGETS[kind]
     for pose in ("rest", "walk", "stride", "sit", "ankle-up-25", "ankle-down-30", "toe-off", "toes-up-40",
@@ -140,6 +143,22 @@ for kind, upper, what in (("redboot", "DOR_RedBootUpper", "red boot"), ("laceboo
     for pose in ("crouch-ankle", "kneel"):
         SHOTS[f"{kind}-{pose}-collar"] = (pose, upper, collar, (0.6, -1, 0.3), 0.30 * K, 0.25,
                                           f"{pose}: back of the left collar")
+# The stocking's hem over the bare foot (gnome plan, stage C1, 2026-11-21): the front of each ankle from the inner
+# and the outer side, where the body's own mask boundary must stay under the hem (tools/lower_stocking_hem.py).
+# A Body Type 1 point, carried to the refitted stocking on other bodies like the other clothes targets.
+HEM_TARGET = (0.10, 0.03, 0.10)
+
+
+def hem_shots(pose):
+    for s in "LR":
+        m = 1 if s == "L" else -1
+        for view, d in (("inner", (-0.8 * m, 0.9, 0.35)), ("outer", (0.8 * m, 0.9, 0.35))):
+            SHOTS[f"hem-{pose}-{view}-{s}"] = (pose, "DOR_Stockings", (HEM_TARGET[0] * m, *HEM_TARGET[1:]), d,
+                                               0.14 * K, 0.15, f"{pose}: {s} hem, {view} side")
+
+
+for _pose in ("rest", "ankle-up-25", "ankle-down-30"):
+    hem_shots(_pose)
 if "anim" in opts:
     sys.path.insert(0, str(Path(r"C:\src\Outfits") / "tools"))
     import anim_poses
@@ -150,14 +169,35 @@ if "anim" in opts:
         POSES[_pose] = anim_poses.world_deltas(_skel, _anim, _t)
         SHOTS[f"{_pose}-knee"] = (_pose, "DOR_Stockings", (0.07, -0.06, 0.58), (0.35, -1, 0.1), 0.34, 0.3,
                                   f"{_pose}: back of left knee")
+        # The gnome, stage D (2026-11-21): her own loops move the shoulder blades and swing the arms against the
+        # torso, so the shoulder bows, the vest front, the side under the arm and the crotch get shots too.
+        SHOTS[f"bow-{_pose}-front"] = (_pose, "DOR_VestBows", BOW, BOW_FRONT, 0.24, 0.30, f"{_pose}, bow front")
+        SHOTS[f"bow-{_pose}-back"] = (_pose, "DOR_VestBows", BOW, BOW_BACK, 0.24, 0.30, f"{_pose}, bow back")
+        SHOTS[f"vestfront-{_pose}"] = (_pose, "DOR_Vest", VEST, VEST_SIDE, 0.36, 0.12, f"{_pose}: left vest front")
+        SHOTS[f"{_pose}-side"] = (_pose, "DOR_Vest", (-0.15, -0.02, 1.38), (-1, 0.1, -0.25), 0.30, 0.10,
+                                  f"{_pose}: right side under the arm")
+        SHOTS[f"{_pose}-crotch"] = (_pose, "DOR_Shorts", (0.0, -0.01, 0.935), (0.0, 0.55, -1), 0.20, 0.12,
+                                    f"{_pose}: crotch from below")
         SHOTS[f"{_pose}-legs"] = (_pose, "DOR_Stockings", (0.07, -0.06, 0.58), (1, -0.25, 0.1), 1.0, 0.8,
                                   f"{_pose}: left side")
+        hem_shots(_pose)
         for _v, _d in (("back", (0, -1, 0.3)), ("inner", (-0.7, -1, 0.15)), ("outer", (1, -0.7, 0.15)),
                        ("below", (0.1, -1, -0.6))):
             SHOTS[f"{_pose}-knee-{_v}"] = (_pose, "DOR_Stockings", (0.07, -0.06, 0.58), _d, 0.20, 0.25,
                                            f"{_pose}: back of left knee, {_v}")
+        for _kind, _upper, _what in (("redboot", "DOR_RedBootUpper", "red boot"), ("laceboot", "DOR_BootUpper", "lace-up")):
+            _side, _instep, _collar = BOOT_TARGETS[_kind]       # the boots in game frames (gnome plan §9)
+            for _s in "LR":
+                _m = 1 if _s == "L" else -1
+                _p = lambda t: (t[0] * _m, t[1], t[2])
+                SHOTS[f"{_kind}-{_pose}-side-{_s}"] = (_pose, _upper, _p(_side), (_m, 0.15, 0.1), 0.42 * K, 0.25,
+                                                       f"{_pose}: {_s} {_what}")
+                SHOTS[f"{_kind}-{_pose}-instep-{_s}"] = (_pose, _upper, _p(_instep), (0.8 * _m, 0.9, 0.5), 0.16 * K, 0.15,
+                                                         f"{_pose}: {_s} instep")
+                SHOTS[f"{_kind}-{_pose}-collar-{_s}"] = (_pose, _upper, _p(_collar), (0.6 * _m, -1, 0.3), 0.30 * K, 0.25,
+                                                         f"{_pose}: back of the {_s} collar")
 chosen = opts["shots"].split(",") if "shots" in opts else [s for s in SHOTS
-                                                          if not s.startswith(("redboot-", "laceboot-"))]
+                                                          if not s.startswith(("redboot-", "laceboot-", "hem-"))]
 if any(SHOTS[s][1] in RED_BOOTS for s in chosen):
     COLOURS.update({"DOR_RedBootUpper": (0.55, 0.06, 0.07), "DOR_RedBootSole": (0.06, 0.06, 0.06)})
 if any(SHOTS[s][1] in LACE_BOOTS for s in chosen):
@@ -220,8 +260,9 @@ if BODY_TYPE != "HUM_F":
     src = {n: [o.matrix_world @ v.co for v in o.data.vertices] for n, o in zip(clothes, into.objects)}
     for o in set(bpy.data.objects) - before:
         bpy.data.objects.remove(o, do_unlink=True)
-    KC = 1.25                    # the clothes' frame and near clip, wider: Body Type 2's torso and thighs are
-                                 # x1.2-1.35 Body Type 1's (body-type-2-plan.md §12) [mine]
+    KC = {"GNO_F": 1.0}.get(BODY_TYPE, 1.25)   # the clothes' frame and near clip, wider: Body Type 2's torso and
+                                 # thighs are x1.2-1.35 Body Type 1's (body-type-2-plan.md §12); the gnome's torso is
+                                 # as wide as Body Type 1's and shorter, so her frames stay [mine]
     for s in chosen:
         pose, follow, target, d, scale, near, label = SHOTS[s]
         if follow in src:

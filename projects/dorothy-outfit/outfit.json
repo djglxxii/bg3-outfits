@@ -3,7 +3,7 @@
   "module": "DeretheeCorset",
   "name": "Derethee Corset Ensemble",
   "author": "djgLXXII",
-  "description": "A white satin corset embroidered with blue flowers, a cropped studded denim vest with satin shoulder bows, high-waisted button-fly denim shorts with a belt and lace frill, and garter-held thigh-high stockings. Camp clothing fitted for Body Type 1 humans, elves, half-elves, drow and tieflings.",
+  "description": "A white satin corset embroidered with blue flowers, a cropped studded denim vest with satin shoulder bows, high-waisted button-fly denim shorts with a belt and lace frill, and garter-held thigh-high stockings. Camp clothing fitted for Body Types 1 and 2: humans, elves, half-elves, drow and tieflings.",
   "version": [
     1,
     0,
@@ -26,6 +26,7 @@
   "treasure_table": "TUT_Chest_Potions",
   "bodies": [
     "HUM_F",
-    "HUM_FS"
+    "HUM_FS",
+    "GNO_F"
   ]
 }

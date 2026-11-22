@@ -208,6 +208,64 @@ The last complete run (12:53) gave these results:
 The sneakers still need remodelling, and dye swaps and MSK channels other than
 `Cloth_Secondary` remain untested in game.
 
+## Derethee gnome female, 1.1.0.5, synced 2026-11-22
+
+Stage G (`projects/dorothy/review/gnome-plan.md` §14). The user: "I am home now. go ahead".
+
+- **Build:** `bundle.json` 1.1.0.5 (Version64 36169534507319301). 67 files, 61.8 MB. Each item
+  has HUM_F, HUM_FS and GNO_F visuals; the three bodies share one texture set.
+- **Sync:** dry run, then applied once with BG3 and the Toolkit closed. New: the three
+  `GNO_F_ARM_*_Body.GR2`. Changed: `GUI/metadata.lsf` and the usual 17 LSF files; 46 match. A
+  second dry run: 66 match. Backup: `projects/dorothy/toolkit-backup/20261122-112534/`.
+- **What it replaced:** the Mods-folder pak was 1.1.0.3's Publish Local (20 November, 22:21,
+  58,548,140 bytes), though the profile entry read 1.1.0.4 with 1.1.0.3's MD5. 1.1.0.4's text
+  was synced but never published locally, so its Body Type 2 tooltips reach the game for the
+  first time here.
+- **Publish Local 1.1.0.6** (the user, 11:28): 66 files, ours minus the top-level `.loca`.
+  - Only `GUI/metadata.lsf` and `meta.lsx` differ. `meta.lsx` has Version64 1.1.0.6
+    (36169534507319302), MD5 `33de12a4…`, `PublishHandle` 6541643 and the two `Script` entries.
+    Its `FileSize` (58,548,140) is the previous pak's, not this one's (61,186,784).
+  - The three gnome meshes are there. The logo is identical to our build's. The four
+    tooltips say "fitted for Body Types 1 and 2" (the gnome waits for stage H).
+  - Profile entry raised from 1.1.0.4 to 1.1.0.6, with the meta's MD5, and BG3 and the Toolkit
+    closed. 8 entries: the game had rewritten the profile at 11:22, adding More Hirelings 2's
+    Githyanki and Half-Orc Pack and Gnome Pack. The other 7 and every byte outside ours are
+    unchanged. Backup: `projects/dorothy/dist/deployment-backups/20261122-112943/`.
+- **In game, 1.1.0.6** (a new gnome character): the user: "I just checked it out, I can't find
+  anything wrong with what you've created." This is the first in-game check of the gnome fit.
+  Body Types 1 and 2 weren't reported in this test. Their GR2s match the Toolkit's, which were
+  1.1.0.3's, the build that passed on both.
+- **Not yet:** gnome text (tooltips, description, listing: stage H), and the mod.io update,
+  which waits for the user's request.
+
+## Derethee Body Type 2 text, 1.1.0.4, synced 2026-11-20
+
+Stage H (`projects/dorothy/review/body-type-2-plan.md` §5 H). The user: "commit it, then go ahead
+with stage H".
+
+- **Tooltips**, under their existing handles: the corset, both boots and the bag now say
+  "fitted for Body Types 1 and 2: humans, elves, half-elves, drow and tieflings". The module XML
+  and the global LOCA carry the same text and handles.
+- **Mod Manager description** (`bundle.json`, 247 characters), also the mod.io summary: "…For
+  Body Types 1 and 2: humans, elves, half-elves, drow and tieflings. In the Tutorial Chest." The
+  credit to The Wizard of Odd stays.
+- **Listing** (`projects/dorothy/publishing/modio-listing.md`, HTML regenerated): tags add Body
+  Type 2 and no Half-Orc; "Good to know" warns that half-orc women get the Body Type 2 fit but clip;
+  an update note for 1.1; the release record gains mod.io ID 6541643 with 1.0.0.31.
+- **Which Body Type 2 races were seen:** a drow and Karlach (a tiefling), on 1.1.0.3. Body Type 2
+  humans, elves and half-elves name the same Human Strong Female body directly, as the drow does,
+  so they're inferred until seen (listing review question 8).
+- **Build:** `bundle.json` 1.1.0.4 (Version64 36169534507319300). 70 unit tests pass. Only text
+  changed, so every mesh, texture and icon matches 1.1.0.3's.
+- **Sync:** dry run, then applied once with BG3 and the Toolkit closed. Changed:
+  `Localization/English/english.xml`, `GUI/metadata.lsf` and the usual 17 LSF files; 45 files
+  match. The workspace `meta.lsx` has Version64 1.1.0.4, the new description and `PublishHandle`
+  6541643. Backup: `projects/dorothy/toolkit-backup/20261120-231008/`.
+- **mod.io status not read:** the `bg3_modio` status call sent no response for 30 minutes and was
+  aborted. The listing's live-file and visibility columns say "not read".
+- **Not yet:** Publish Local of 1.1.0.4 (the user), its audit and the profile entry; the tooltip
+  text in game; the mod.io update, which waits for the user's request.
+
 ## Derethee Body Type 2, 1.1.0.0, synced 2026-11-20
 
 The user: "go ahead with stage G" (`projects/dorothy/review/body-type-2-plan.md` §5 G, §16).
@@ -261,8 +319,8 @@ The user: "go ahead with stage G" (`projects/dorothy/review/body-type-2-plan.md`
   - A female half-orc shows severe clipping. She gets the Human Strong Female mesh through
     `DefaultParent`, but her body doesn't match it. The user isn't concerned; the listing
     leaves half-orcs out.
-- **Not yet:** stage H's text (the tooltips and description still name Body Type 1 only),
-  and the mod.io update, which waits for the user's request.
+- **Then:** stage H's text, in "Derethee Body Type 2 text, 1.1.0.4" above. The mod.io update
+  waits for the user's request.
 
 ## Derethee on mod.io, 1.0.0.31, published 2026-11-20
 

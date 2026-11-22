@@ -995,3 +995,24 @@ there's any clipping it's not noticeable." Stage G is done.
 but her body differs. "Not concerned with that"; half-orcs stay out of the listing.
 
 **Next: stage H, text and record** (§5), after your go-ahead.
+
+## 18. Stage H: text and record (2026-11-20)
+
+**Text**, under the existing handles:
+- The three tooltips and the bag now say "fitted for Body Types 1 and 2: humans, elves, half-elves, drow and
+  tieflings".
+- The Mod Manager description and mod.io summary (247 characters) say "For Body Types 1 and 2: humans, elves,
+  half-elves, drow and tieflings".
+- The listing adds the Body Type 2 tag and a 1.1 update note. It warns that half-orc women get the Body Type 2
+  fit but clip, and records the mod.io ID.
+- Body Type 2 humans, elves and half-elves are inferred: they name Human Strong Female directly, as the drow
+  you tested does. The listing's review question 8 asks which race your Body Type 2 test character was.
+
+**Skill:** the refit method is in the skill's `references/other-bodies.md`, and release.md §2 has who wears a
+Body Type 2 mesh. Both came from the "Skills" session's fold of the handbook, still uncommitted there.
+
+**Build:** 1.1.0.4, text only, synced to the Toolkit with BG3 and the Toolkit closed (`docs/validation.md`,
+"Derethee Body Type 2 text, 1.1.0.4").
+
+**Next:** you run Publish Local, then I audit the pak and raise the profile entry. Check one tooltip in game.
+Commit and the mod.io update when you ask.

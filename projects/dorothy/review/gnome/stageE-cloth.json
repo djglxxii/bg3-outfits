@@ -1,0 +1,1890 @@
+{
+ "shots": [
+  {
+   "name": "thigh-idle-side",
+   "colliders": "fitted",
+   "pose": "idle",
+   "frame": 150,
+   "label": "idle: left thigh from the side"
+  },
+  {
+   "name": "thigh-idle-front",
+   "colliders": "fitted",
+   "pose": "idle",
+   "frame": 150,
+   "label": "idle: left thigh from the front"
+  },
+  {
+   "name": "shoulder-idle-front",
+   "colliders": "fitted",
+   "pose": "idle",
+   "frame": 150,
+   "label": "idle: left shoulder from the front"
+  },
+  {
+   "name": "shoulder-idle-side",
+   "colliders": "fitted",
+   "pose": "idle",
+   "frame": 150,
+   "label": "idle: left shoulder from the side"
+  },
+  {
+   "name": "shoulder-idle-back",
+   "colliders": "fitted",
+   "pose": "idle",
+   "frame": 150,
+   "label": "idle: left shoulder from the back"
+  },
+  {
+   "name": "thigh-walk-side",
+   "colliders": "fitted",
+   "pose": "walk",
+   "frame": 150,
+   "label": "walk: left thigh forward, from the side"
+  },
+  {
+   "name": "shoulder-rest-front",
+   "colliders": "fitted",
+   "pose": "rest",
+   "frame": 150,
+   "label": "rest pose: left shoulder from the front"
+  },
+  {
+   "name": "moves-walk-back",
+   "colliders": "fitted",
+   "pose": "moves",
+   "frame": 68,
+   "label": "walking, left arm back (frame 68)"
+  },
+  {
+   "name": "moves-walk-thigh",
+   "colliders": "fitted",
+   "pose": "moves",
+   "frame": 75,
+   "label": "walking, left thigh (frame 75)"
+  },
+  {
+   "name": "moves-walk-forward",
+   "colliders": "fitted",
+   "pose": "moves",
+   "frame": 83,
+   "label": "walking, left arm forward (frame 83)"
+  },
+  {
+   "name": "moves-raise-side",
+   "colliders": "fitted",
+   "pose": "moves",
+   "frame": 111,
+   "label": "arms raised to the side (frame 111)"
+  },
+  {
+   "name": "moves-lowering",
+   "colliders": "fitted",
+   "pose": "moves",
+   "frame": 128,
+   "label": "arms coming down (frame 128)"
+  },
+  {
+   "name": "moves-raise-forward",
+   "colliders": "fitted",
+   "pose": "moves",
+   "frame": 159,
+   "label": "arms forward, elbows bent (frame 159)"
+  },
+  {
+   "name": "moves-end",
+   "colliders": "fitted",
+   "pose": "moves",
+   "frame": 210,
+   "label": "settled again (frame 210)"
+  },
+  {
+   "name": "shoulder-gameidle-front",
+   "colliders": "fitted",
+   "pose": "gameidle",
+   "frame": 150,
+   "label": "game idle: left shoulder from the front"
+  },
+  {
+   "name": "shoulder-gameidle-R-front",
+   "colliders": "fitted",
+   "pose": "gameidle",
+   "frame": 150,
+   "label": "game idle: right shoulder from the front"
+  },
+  {
+   "name": "shoulder-gameidle-R-side",
+   "colliders": "fitted",
+   "pose": "gameidle",
+   "frame": 150,
+   "label": "game idle: right shoulder from the side"
+  },
+  {
+   "name": "shoulder-gameidle-R-back",
+   "colliders": "fitted",
+   "pose": "gameidle",
+   "frame": 150,
+   "label": "game idle: right shoulder from the back"
+  },
+  {
+   "name": "thigh-idle-side",
+   "colliders": "game",
+   "pose": "idle",
+   "frame": 150,
+   "label": "idle: left thigh from the side"
+  },
+  {
+   "name": "thigh-idle-front",
+   "colliders": "game",
+   "pose": "idle",
+   "frame": 150,
+   "label": "idle: left thigh from the front"
+  },
+  {
+   "name": "shoulder-idle-front",
+   "colliders": "game",
+   "pose": "idle",
+   "frame": 150,
+   "label": "idle: left shoulder from the front"
+  },
+  {
+   "name": "shoulder-idle-side",
+   "colliders": "game",
+   "pose": "idle",
+   "frame": 150,
+   "label": "idle: left shoulder from the side"
+  },
+  {
+   "name": "shoulder-idle-back",
+   "colliders": "game",
+   "pose": "idle",
+   "frame": 150,
+   "label": "idle: left shoulder from the back"
+  },
+  {
+   "name": "thigh-walk-side",
+   "colliders": "game",
+   "pose": "walk",
+   "frame": 150,
+   "label": "walk: left thigh forward, from the side"
+  },
+  {
+   "name": "shoulder-rest-front",
+   "colliders": "game",
+   "pose": "rest",
+   "frame": 150,
+   "label": "rest pose: left shoulder from the front"
+  },
+  {
+   "name": "moves-walk-back",
+   "colliders": "game",
+   "pose": "moves",
+   "frame": 68,
+   "label": "walking, left arm back (frame 68)"
+  },
+  {
+   "name": "moves-walk-thigh",
+   "colliders": "game",
+   "pose": "moves",
+   "frame": 75,
+   "label": "walking, left thigh (frame 75)"
+  },
+  {
+   "name": "moves-walk-forward",
+   "colliders": "game",
+   "pose": "moves",
+   "frame": 83,
+   "label": "walking, left arm forward (frame 83)"
+  },
+  {
+   "name": "moves-raise-side",
+   "colliders": "game",
+   "pose": "moves",
+   "frame": 111,
+   "label": "arms raised to the side (frame 111)"
+  },
+  {
+   "name": "moves-lowering",
+   "colliders": "game",
+   "pose": "moves",
+   "frame": 128,
+   "label": "arms coming down (frame 128)"
+  },
+  {
+   "name": "moves-raise-forward",
+   "colliders": "game",
+   "pose": "moves",
+   "frame": 159,
+   "label": "arms forward, elbows bent (frame 159)"
+  },
+  {
+   "name": "moves-end",
+   "colliders": "game",
+   "pose": "moves",
+   "frame": 210,
+   "label": "settled again (frame 210)"
+  },
+  {
+   "name": "shoulder-gameidle-front",
+   "colliders": "game",
+   "pose": "gameidle",
+   "frame": 150,
+   "label": "game idle: left shoulder from the front"
+  },
+  {
+   "name": "shoulder-gameidle-R-front",
+   "colliders": "game",
+   "pose": "gameidle",
+   "frame": 150,
+   "label": "game idle: right shoulder from the front"
+  },
+  {
+   "name": "shoulder-gameidle-R-side",
+   "colliders": "game",
+   "pose": "gameidle",
+   "frame": 150,
+   "label": "game idle: right shoulder from the side"
+  },
+  {
+   "name": "shoulder-gameidle-R-back",
+   "colliders": "game",
+   "pose": "gameidle",
+   "frame": 150,
+   "label": "game idle: right shoulder from the back"
+  }
+ ],
+ "report": {
+  "fitted": {
+   "idle": {
+    "clearance": {
+     "DOR_VestBows": {
+      "inside_collider": 0,
+      "within_2mm": 4,
+      "min_mm": 1.6,
+      "p5_p50_mm": [
+       2.6,
+       10.6
+      ]
+     }
+    },
+    "DOR_VestBows": {
+     "free_vertices": 140,
+     "inside_1mm": 0,
+     "deepest_mm": 0.0,
+     "off_skin_mm": [
+      1.6,
+      6.5,
+      9.5
+     ]
+    }
+   },
+   "walk": {
+    "clearance": {
+     "DOR_VestBows": {
+      "inside_collider": 0,
+      "within_2mm": 4,
+      "min_mm": 1.6,
+      "p5_p50_mm": [
+       2.6,
+       10.6
+      ]
+     }
+    },
+    "DOR_VestBows": {
+     "free_vertices": 140,
+     "inside_1mm": 0,
+     "deepest_mm": 0.0,
+     "off_skin_mm": [
+      1.6,
+      6.5,
+      9.5
+     ]
+    }
+   },
+   "rest": {
+    "clearance": {
+     "DOR_VestBows": {
+      "inside_collider": 0,
+      "within_2mm": 8,
+      "min_mm": 0.5,
+      "p5_p50_mm": [
+       1.8,
+       11.1
+      ]
+     }
+    },
+    "DOR_VestBows": {
+     "free_vertices": 140,
+     "inside_1mm": 0,
+     "deepest_mm": 0.3,
+     "off_skin_mm": [
+      0.7,
+      5.7,
+      9.9
+     ]
+    }
+   },
+   "moves": {
+    "clearance": {
+     "DOR_VestBows": {
+      "inside_collider": 0,
+      "within_2mm": 4,
+      "min_mm": 1.6,
+      "p5_p50_mm": [
+       2.6,
+       10.6
+      ]
+     }
+    },
+    "phases": {
+     "settle": {
+      "DOR_VestBows": {
+       "worst_frame": 2,
+       "inside_1mm": 0,
+       "deepest_mm": 0.0,
+       "frames_with_any_inside": 0,
+       "frames_sampled": 15
+      }
+     },
+     "walk": {
+      "DOR_VestBows": {
+       "worst_frame": 34,
+       "inside_1mm": 0,
+       "deepest_mm": 0.3,
+       "frames_with_any_inside": 0,
+       "frames_sampled": 32
+      }
+     },
+     "raise-side": {
+      "DOR_VestBows": {
+       "worst_frame": 94,
+       "inside_1mm": 0,
+       "deepest_mm": 0.5,
+       "frames_with_any_inside": 0,
+       "frames_sampled": 26
+      }
+     },
+     "raise-forward": {
+      "DOR_VestBows": {
+       "worst_frame": 172,
+       "inside_1mm": 2,
+       "deepest_mm": 1.4,
+       "frames_with_any_inside": 2,
+       "frames_sampled": 26
+      }
+     },
+     "end": {
+      "DOR_VestBows": {
+       "worst_frame": 192,
+       "inside_1mm": 0,
+       "deepest_mm": 0.0,
+       "frames_with_any_inside": 0,
+       "frames_sampled": 10
+      }
+     }
+    },
+    "per_frame": {
+     "2": {
+      "DOR_VestBows": [
+       0,
+       0.0
+      ]
+     },
+     "4": {
+      "DOR_VestBows": [
+       0,
+       0.0
+      ]
+     },
+     "6": {
+      "DOR_VestBows": [
+       0,
+       0.0
+      ]
+     },
+     "8": {
+      "DOR_VestBows": [
+       0,
+       0.0
+      ]
+     },
+     "10": {
+      "DOR_VestBows": [
+       0,
+       0.0
+      ]
+     },
+     "12": {
+      "DOR_VestBows": [
+       0,
+       0.0
+      ]
+     },
+     "14": {
+      "DOR_VestBows": [
+       0,
+       0.0
+      ]
+     },
+     "16": {
+      "DOR_VestBows": [
+       0,
+       0.0
+      ]
+     },
+     "18": {
+      "DOR_VestBows": [
+       0,
+       0.0
+      ]
+     },
+     "20": {
+      "DOR_VestBows": [
+       0,
+       0.0
+      ]
+     },
+     "22": {
+      "DOR_VestBows": [
+       0,
+       0.0
+      ]
+     },
+     "24": {
+      "DOR_VestBows": [
+       0,
+       0.0
+      ]
+     },
+     "26": {
+      "DOR_VestBows": [
+       0,
+       0.0
+      ]
+     },
+     "28": {
+      "DOR_VestBows": [
+       0,
+       0.0
+      ]
+     },
+     "30": {
+      "DOR_VestBows": [
+       0,
+       0.0
+      ]
+     },
+     "32": {
+      "DOR_VestBows": [
+       0,
+       0.0
+      ]
+     },
+     "34": {
+      "DOR_VestBows": [
+       0,
+       0.3
+      ]
+     },
+     "36": {
+      "DOR_VestBows": [
+       0,
+       0.0
+      ]
+     },
+     "38": {
+      "DOR_VestBows": [
+       0,
+       0.0
+      ]
+     },
+     "40": {
+      "DOR_VestBows": [
+       0,
+       0.0
+      ]
+     },
+     "42": {
+      "DOR_VestBows": [
+       0,
+       0.0
+      ]
+     },
+     "44": {
+      "DOR_VestBows": [
+       0,
+       0.0
+      ]
+     },
+     "46": {
+      "DOR_VestBows": [
+       0,
+       0.0
+      ]
+     },
+     "48": {
+      "DOR_VestBows": [
+       0,
+       0.0
+      ]
+     },
+     "50": {
+      "DOR_VestBows": [
+       0,
+       0.0
+      ]
+     },
+     "52": {
+      "DOR_VestBows": [
+       0,
+       0.0
+      ]
+     },
+     "54": {
+      "DOR_VestBows": [
+       0,
+       0.0
+      ]
+     },
+     "56": {
+      "DOR_VestBows": [
+       0,
+       0.0
+      ]
+     },
+     "58": {
+      "DOR_VestBows": [
+       0,
+       0.0
+      ]
+     },
+     "60": {
+      "DOR_VestBows": [
+       0,
+       0.0
+      ]
+     },
+     "62": {
+      "DOR_VestBows": [
+       0,
+       0.0
+      ]
+     },
+     "64": {
+      "DOR_VestBows": [
+       0,
+       0.0
+      ]
+     },
+     "66": {
+      "DOR_VestBows": [
+       0,
+       0.0
+      ]
+     },
+     "68": {
+      "DOR_VestBows": [
+       0,
+       0.0
+      ]
+     },
+     "70": {
+      "DOR_VestBows": [
+       0,
+       0.0
+      ]
+     },
+     "72": {
+      "DOR_VestBows": [
+       0,
+       0.0
+      ]
+     },
+     "74": {
+      "DOR_VestBows": [
+       0,
+       0.0
+      ]
+     },
+     "75": {
+      "DOR_VestBows": [
+       0,
+       0.1
+      ]
+     },
+     "76": {
+      "DOR_VestBows": [
+       0,
+       0.0
+      ]
+     },
+     "78": {
+      "DOR_VestBows": [
+       0,
+       0.0
+      ]
+     },
+     "80": {
+      "DOR_VestBows": [
+       0,
+       0.0
+      ]
+     },
+     "82": {
+      "DOR_VestBows": [
+       0,
+       0.0
+      ]
+     },
+     "83": {
+      "DOR_VestBows": [
+       0,
+       0.0
+      ]
+     },
+     "84": {
+      "DOR_VestBows": [
+       0,
+       0.0
+      ]
+     },
+     "86": {
+      "DOR_VestBows": [
+       0,
+       0.0
+      ]
+     },
+     "88": {
+      "DOR_VestBows": [
+       0,
+       0.0
+      ]
+     },
+     "90": {
+      "DOR_VestBows": [
+       0,
+       0.0
+      ]
+     },
+     "92": {
+      "DOR_VestBows": [
+       0,
+       0.0
+      ]
+     },
+     "94": {
+      "DOR_VestBows": [
+       0,
+       0.5
+      ]
+     },
+     "96": {
+      "DOR_VestBows": [
+       0,
+       0.2
+      ]
+     },
+     "98": {
+      "DOR_VestBows": [
+       0,
+       0.0
+      ]
+     },
+     "100": {
+      "DOR_VestBows": [
+       0,
+       0.0
+      ]
+     },
+     "102": {
+      "DOR_VestBows": [
+       0,
+       0.0
+      ]
+     },
+     "104": {
+      "DOR_VestBows": [
+       0,
+       0.0
+      ]
+     },
+     "106": {
+      "DOR_VestBows": [
+       0,
+       0.0
+      ]
+     },
+     "108": {
+      "DOR_VestBows": [
+       0,
+       0.0
+      ]
+     },
+     "110": {
+      "DOR_VestBows": [
+       0,
+       0.2
+      ]
+     },
+     "111": {
+      "DOR_VestBows": [
+       0,
+       0.0
+      ]
+     },
+     "112": {
+      "DOR_VestBows": [
+       0,
+       0.0
+      ]
+     },
+     "114": {
+      "DOR_VestBows": [
+       0,
+       0.0
+      ]
+     },
+     "116": {
+      "DOR_VestBows": [
+       0,
+       0.0
+      ]
+     },
+     "118": {
+      "DOR_VestBows": [
+       0,
+       0.0
+      ]
+     },
+     "120": {
+      "DOR_VestBows": [
+       0,
+       0.0
+      ]
+     },
+     "122": {
+      "DOR_VestBows": [
+       0,
+       0.5
+      ]
+     },
+     "124": {
+      "DOR_VestBows": [
+       0,
+       0.2
+      ]
+     },
+     "126": {
+      "DOR_VestBows": [
+       0,
+       0.0
+      ]
+     },
+     "128": {
+      "DOR_VestBows": [
+       0,
+       0.0
+      ]
+     },
+     "130": {
+      "DOR_VestBows": [
+       0,
+       0.0
+      ]
+     },
+     "132": {
+      "DOR_VestBows": [
+       0,
+       0.0
+      ]
+     },
+     "134": {
+      "DOR_VestBows": [
+       0,
+       0.0
+      ]
+     },
+     "136": {
+      "DOR_VestBows": [
+       0,
+       0.0
+      ]
+     },
+     "138": {
+      "DOR_VestBows": [
+       0,
+       0.0
+      ]
+     },
+     "140": {
+      "DOR_VestBows": [
+       0,
+       0.0
+      ]
+     },
+     "142": {
+      "DOR_VestBows": [
+       0,
+       0.0
+      ]
+     },
+     "144": {
+      "DOR_VestBows": [
+       0,
+       0.0
+      ]
+     },
+     "146": {
+      "DOR_VestBows": [
+       0,
+       0.0
+      ]
+     },
+     "148": {
+      "DOR_VestBows": [
+       0,
+       0.0
+      ]
+     },
+     "150": {
+      "DOR_VestBows": [
+       0,
+       0.0
+      ]
+     },
+     "152": {
+      "DOR_VestBows": [
+       0,
+       0.0
+      ]
+     },
+     "154": {
+      "DOR_VestBows": [
+       0,
+       0.0
+      ]
+     },
+     "156": {
+      "DOR_VestBows": [
+       0,
+       0.0
+      ]
+     },
+     "158": {
+      "DOR_VestBows": [
+       0,
+       0.0
+      ]
+     },
+     "159": {
+      "DOR_VestBows": [
+       0,
+       0.0
+      ]
+     },
+     "160": {
+      "DOR_VestBows": [
+       0,
+       0.0
+      ]
+     },
+     "162": {
+      "DOR_VestBows": [
+       0,
+       0.0
+      ]
+     },
+     "164": {
+      "DOR_VestBows": [
+       0,
+       0.0
+      ]
+     },
+     "166": {
+      "DOR_VestBows": [
+       0,
+       0.0
+      ]
+     },
+     "168": {
+      "DOR_VestBows": [
+       0,
+       0.0
+      ]
+     },
+     "170": {
+      "DOR_VestBows": [
+       0,
+       0.0
+      ]
+     },
+     "172": {
+      "DOR_VestBows": [
+       2,
+       1.4,
+       {
+        "Shoulder_L_Twist_01": 2
+       }
+      ]
+     },
+     "174": {
+      "DOR_VestBows": [
+       1,
+       1.0,
+       {
+        "Shoulder_L_Twist_01": 1
+       }
+      ]
+     },
+     "176": {
+      "DOR_VestBows": [
+       0,
+       0.1
+      ]
+     },
+     "178": {
+      "DOR_VestBows": [
+       0,
+       0.0
+      ]
+     },
+     "180": {
+      "DOR_VestBows": [
+       0,
+       0.0
+      ]
+     },
+     "182": {
+      "DOR_VestBows": [
+       0,
+       0.0
+      ]
+     },
+     "184": {
+      "DOR_VestBows": [
+       0,
+       0.0
+      ]
+     },
+     "186": {
+      "DOR_VestBows": [
+       0,
+       0.0
+      ]
+     },
+     "188": {
+      "DOR_VestBows": [
+       0,
+       0.0
+      ]
+     },
+     "190": {
+      "DOR_VestBows": [
+       0,
+       0.0
+      ]
+     },
+     "192": {
+      "DOR_VestBows": [
+       0,
+       0.0
+      ]
+     },
+     "194": {
+      "DOR_VestBows": [
+       0,
+       0.0
+      ]
+     },
+     "196": {
+      "DOR_VestBows": [
+       0,
+       0.0
+      ]
+     },
+     "198": {
+      "DOR_VestBows": [
+       0,
+       0.0
+      ]
+     },
+     "200": {
+      "DOR_VestBows": [
+       0,
+       0.0
+      ]
+     },
+     "202": {
+      "DOR_VestBows": [
+       0,
+       0.0
+      ]
+     },
+     "204": {
+      "DOR_VestBows": [
+       0,
+       0.0
+      ]
+     },
+     "206": {
+      "DOR_VestBows": [
+       0,
+       0.0
+      ]
+     },
+     "208": {
+      "DOR_VestBows": [
+       0,
+       0.0
+      ]
+     },
+     "210": {
+      "DOR_VestBows": [
+       0,
+       0.0
+      ]
+     }
+    }
+   },
+   "gameidle": {
+    "clearance": {
+     "DOR_VestBows": {
+      "inside_collider": 5,
+      "within_2mm": 12,
+      "min_mm": -2.5,
+      "p5_p50_mm": [
+       0.5,
+       7.8
+      ]
+     }
+    },
+    "DOR_VestBows": {
+     "free_vertices": 140,
+     "inside_1mm": 0,
+     "deepest_mm": 0.5,
+     "off_skin_mm": [
+      1.3,
+      5.9,
+      15.1
+     ]
+    }
+   }
+  },
+  "game": {
+   "idle": {
+    "clearance": {
+     "DOR_VestBows": {
+      "inside_collider": 0,
+      "within_2mm": 4,
+      "min_mm": 1.6,
+      "p5_p50_mm": [
+       2.6,
+       10.6
+      ]
+     }
+    },
+    "DOR_VestBows": {
+     "free_vertices": 140,
+     "inside_1mm": 0,
+     "deepest_mm": 0.0,
+     "off_skin_mm": [
+      1.6,
+      6.5,
+      9.5
+     ]
+    }
+   },
+   "walk": {
+    "clearance": {
+     "DOR_VestBows": {
+      "inside_collider": 0,
+      "within_2mm": 4,
+      "min_mm": 1.6,
+      "p5_p50_mm": [
+       2.6,
+       10.6
+      ]
+     }
+    },
+    "DOR_VestBows": {
+     "free_vertices": 140,
+     "inside_1mm": 0,
+     "deepest_mm": 0.0,
+     "off_skin_mm": [
+      1.6,
+      6.5,
+      9.5
+     ]
+    }
+   },
+   "rest": {
+    "clearance": {
+     "DOR_VestBows": {
+      "inside_collider": 0,
+      "within_2mm": 8,
+      "min_mm": 0.5,
+      "p5_p50_mm": [
+       1.8,
+       11.1
+      ]
+     }
+    },
+    "DOR_VestBows": {
+     "free_vertices": 140,
+     "inside_1mm": 0,
+     "deepest_mm": 0.3,
+     "off_skin_mm": [
+      0.7,
+      5.7,
+      9.9
+     ]
+    }
+   },
+   "moves": {
+    "clearance": {
+     "DOR_VestBows": {
+      "inside_collider": 0,
+      "within_2mm": 4,
+      "min_mm": 1.6,
+      "p5_p50_mm": [
+       2.6,
+       10.6
+      ]
+     }
+    },
+    "phases": {
+     "settle": {
+      "DOR_VestBows": {
+       "worst_frame": 2,
+       "inside_1mm": 0,
+       "deepest_mm": 0.0,
+       "frames_with_any_inside": 0,
+       "frames_sampled": 15
+      }
+     },
+     "walk": {
+      "DOR_VestBows": {
+       "worst_frame": 34,
+       "inside_1mm": 0,
+       "deepest_mm": 0.3,
+       "frames_with_any_inside": 0,
+       "frames_sampled": 32
+      }
+     },
+     "raise-side": {
+      "DOR_VestBows": {
+       "worst_frame": 94,
+       "inside_1mm": 0,
+       "deepest_mm": 0.5,
+       "frames_with_any_inside": 0,
+       "frames_sampled": 26
+      }
+     },
+     "raise-forward": {
+      "DOR_VestBows": {
+       "worst_frame": 172,
+       "inside_1mm": 2,
+       "deepest_mm": 1.4,
+       "frames_with_any_inside": 2,
+       "frames_sampled": 26
+      }
+     },
+     "end": {
+      "DOR_VestBows": {
+       "worst_frame": 192,
+       "inside_1mm": 0,
+       "deepest_mm": 0.0,
+       "frames_with_any_inside": 0,
+       "frames_sampled": 10
+      }
+     }
+    },
+    "per_frame": {
+     "2": {
+      "DOR_VestBows": [
+       0,
+       0.0
+      ]
+     },
+     "4": {
+      "DOR_VestBows": [
+       0,
+       0.0
+      ]
+     },
+     "6": {
+      "DOR_VestBows": [
+       0,
+       0.0
+      ]
+     },
+     "8": {
+      "DOR_VestBows": [
+       0,
+       0.0
+      ]
+     },
+     "10": {
+      "DOR_VestBows": [
+       0,
+       0.0
+      ]
+     },
+     "12": {
+      "DOR_VestBows": [
+       0,
+       0.0
+      ]
+     },
+     "14": {
+      "DOR_VestBows": [
+       0,
+       0.0
+      ]
+     },
+     "16": {
+      "DOR_VestBows": [
+       0,
+       0.0
+      ]
+     },
+     "18": {
+      "DOR_VestBows": [
+       0,
+       0.0
+      ]
+     },
+     "20": {
+      "DOR_VestBows": [
+       0,
+       0.0
+      ]
+     },
+     "22": {
+      "DOR_VestBows": [
+       0,
+       0.0
+      ]
+     },
+     "24": {
+      "DOR_VestBows": [
+       0,
+       0.0
+      ]
+     },
+     "26": {
+      "DOR_VestBows": [
+       0,
+       0.0
+      ]
+     },
+     "28": {
+      "DOR_VestBows": [
+       0,
+       0.0
+      ]
+     },
+     "30": {
+      "DOR_VestBows": [
+       0,
+       0.0
+      ]
+     },
+     "32": {
+      "DOR_VestBows": [
+       0,
+       0.0
+      ]
+     },
+     "34": {
+      "DOR_VestBows": [
+       0,
+       0.3
+      ]
+     },
+     "36": {
+      "DOR_VestBows": [
+       0,
+       0.0
+      ]
+     },
+     "38": {
+      "DOR_VestBows": [
+       0,
+       0.0
+      ]
+     },
+     "40": {
+      "DOR_VestBows": [
+       0,
+       0.0
+      ]
+     },
+     "42": {
+      "DOR_VestBows": [
+       0,
+       0.0
+      ]
+     },
+     "44": {
+      "DOR_VestBows": [
+       0,
+       0.0
+      ]
+     },
+     "46": {
+      "DOR_VestBows": [
+       0,
+       0.0
+      ]
+     },
+     "48": {
+      "DOR_VestBows": [
+       0,
+       0.0
+      ]
+     },
+     "50": {
+      "DOR_VestBows": [
+       0,
+       0.0
+      ]
+     },
+     "52": {
+      "DOR_VestBows": [
+       0,
+       0.0
+      ]
+     },
+     "54": {
+      "DOR_VestBows": [
+       0,
+       0.0
+      ]
+     },
+     "56": {
+      "DOR_VestBows": [
+       0,
+       0.0
+      ]
+     },
+     "58": {
+      "DOR_VestBows": [
+       0,
+       0.0
+      ]
+     },
+     "60": {
+      "DOR_VestBows": [
+       0,
+       0.0
+      ]
+     },
+     "62": {
+      "DOR_VestBows": [
+       0,
+       0.0
+      ]
+     },
+     "64": {
+      "DOR_VestBows": [
+       0,
+       0.0
+      ]
+     },
+     "66": {
+      "DOR_VestBows": [
+       0,
+       0.0
+      ]
+     },
+     "68": {
+      "DOR_VestBows": [
+       0,
+       0.0
+      ]
+     },
+     "70": {
+      "DOR_VestBows": [
+       0,
+       0.0
+      ]
+     },
+     "72": {
+      "DOR_VestBows": [
+       0,
+       0.0
+      ]
+     },
+     "74": {
+      "DOR_VestBows": [
+       0,
+       0.0
+      ]
+     },
+     "75": {
+      "DOR_VestBows": [
+       0,
+       0.1
+      ]
+     },
+     "76": {
+      "DOR_VestBows": [
+       0,
+       0.0
+      ]
+     },
+     "78": {
+      "DOR_VestBows": [
+       0,
+       0.0
+      ]
+     },
+     "80": {
+      "DOR_VestBows": [
+       0,
+       0.0
+      ]
+     },
+     "82": {
+      "DOR_VestBows": [
+       0,
+       0.0
+      ]
+     },
+     "83": {
+      "DOR_VestBows": [
+       0,
+       0.0
+      ]
+     },
+     "84": {
+      "DOR_VestBows": [
+       0,
+       0.0
+      ]
+     },
+     "86": {
+      "DOR_VestBows": [
+       0,
+       0.0
+      ]
+     },
+     "88": {
+      "DOR_VestBows": [
+       0,
+       0.0
+      ]
+     },
+     "90": {
+      "DOR_VestBows": [
+       0,
+       0.0
+      ]
+     },
+     "92": {
+      "DOR_VestBows": [
+       0,
+       0.0
+      ]
+     },
+     "94": {
+      "DOR_VestBows": [
+       0,
+       0.5
+      ]
+     },
+     "96": {
+      "DOR_VestBows": [
+       0,
+       0.2
+      ]
+     },
+     "98": {
+      "DOR_VestBows": [
+       0,
+       0.0
+      ]
+     },
+     "100": {
+      "DOR_VestBows": [
+       0,
+       0.0
+      ]
+     },
+     "102": {
+      "DOR_VestBows": [
+       0,
+       0.0
+      ]
+     },
+     "104": {
+      "DOR_VestBows": [
+       0,
+       0.0
+      ]
+     },
+     "106": {
+      "DOR_VestBows": [
+       0,
+       0.0
+      ]
+     },
+     "108": {
+      "DOR_VestBows": [
+       0,
+       0.0
+      ]
+     },
+     "110": {
+      "DOR_VestBows": [
+       0,
+       0.2
+      ]
+     },
+     "111": {
+      "DOR_VestBows": [
+       0,
+       0.0
+      ]
+     },
+     "112": {
+      "DOR_VestBows": [
+       0,
+       0.0
+      ]
+     },
+     "114": {
+      "DOR_VestBows": [
+       0,
+       0.0
+      ]
+     },
+     "116": {
+      "DOR_VestBows": [
+       0,
+       0.0
+      ]
+     },
+     "118": {
+      "DOR_VestBows": [
+       0,
+       0.0
+      ]
+     },
+     "120": {
+      "DOR_VestBows": [
+       0,
+       0.0
+      ]
+     },
+     "122": {
+      "DOR_VestBows": [
+       0,
+       0.5
+      ]
+     },
+     "124": {
+      "DOR_VestBows": [
+       0,
+       0.2
+      ]
+     },
+     "126": {
+      "DOR_VestBows": [
+       0,
+       0.0
+      ]
+     },
+     "128": {
+      "DOR_VestBows": [
+       0,
+       0.0
+      ]
+     },
+     "130": {
+      "DOR_VestBows": [
+       0,
+       0.0
+      ]
+     },
+     "132": {
+      "DOR_VestBows": [
+       0,
+       0.0
+      ]
+     },
+     "134": {
+      "DOR_VestBows": [
+       0,
+       0.0
+      ]
+     },
+     "136": {
+      "DOR_VestBows": [
+       0,
+       0.0
+      ]
+     },
+     "138": {
+      "DOR_VestBows": [
+       0,
+       0.0
+      ]
+     },
+     "140": {
+      "DOR_VestBows": [
+       0,
+       0.0
+      ]
+     },
+     "142": {
+      "DOR_VestBows": [
+       0,
+       0.0
+      ]
+     },
+     "144": {
+      "DOR_VestBows": [
+       0,
+       0.0
+      ]
+     },
+     "146": {
+      "DOR_VestBows": [
+       0,
+       0.0
+      ]
+     },
+     "148": {
+      "DOR_VestBows": [
+       0,
+       0.0
+      ]
+     },
+     "150": {
+      "DOR_VestBows": [
+       0,
+       0.0
+      ]
+     },
+     "152": {
+      "DOR_VestBows": [
+       0,
+       0.0
+      ]
+     },
+     "154": {
+      "DOR_VestBows": [
+       0,
+       0.0
+      ]
+     },
+     "156": {
+      "DOR_VestBows": [
+       0,
+       0.0
+      ]
+     },
+     "158": {
+      "DOR_VestBows": [
+       0,
+       0.0
+      ]
+     },
+     "159": {
+      "DOR_VestBows": [
+       0,
+       0.0
+      ]
+     },
+     "160": {
+      "DOR_VestBows": [
+       0,
+       0.0
+      ]
+     },
+     "162": {
+      "DOR_VestBows": [
+       0,
+       0.0
+      ]
+     },
+     "164": {
+      "DOR_VestBows": [
+       0,
+       0.0
+      ]
+     },
+     "166": {
+      "DOR_VestBows": [
+       0,
+       0.0
+      ]
+     },
+     "168": {
+      "DOR_VestBows": [
+       0,
+       0.0
+      ]
+     },
+     "170": {
+      "DOR_VestBows": [
+       0,
+       0.0
+      ]
+     },
+     "172": {
+      "DOR_VestBows": [
+       2,
+       1.4,
+       {
+        "Shoulder_L_Twist_01": 2
+       }
+      ]
+     },
+     "174": {
+      "DOR_VestBows": [
+       1,
+       1.0,
+       {
+        "Shoulder_L_Twist_01": 1
+       }
+      ]
+     },
+     "176": {
+      "DOR_VestBows": [
+       0,
+       0.1
+      ]
+     },
+     "178": {
+      "DOR_VestBows": [
+       0,
+       0.0
+      ]
+     },
+     "180": {
+      "DOR_VestBows": [
+       0,
+       0.0
+      ]
+     },
+     "182": {
+      "DOR_VestBows": [
+       0,
+       0.0
+      ]
+     },
+     "184": {
+      "DOR_VestBows": [
+       0,
+       0.0
+      ]
+     },
+     "186": {
+      "DOR_VestBows": [
+       0,
+       0.0
+      ]
+     },
+     "188": {
+      "DOR_VestBows": [
+       0,
+       0.0
+      ]
+     },
+     "190": {
+      "DOR_VestBows": [
+       0,
+       0.0
+      ]
+     },
+     "192": {
+      "DOR_VestBows": [
+       0,
+       0.0
+      ]
+     },
+     "194": {
+      "DOR_VestBows": [
+       0,
+       0.0
+      ]
+     },
+     "196": {
+      "DOR_VestBows": [
+       0,
+       0.0
+      ]
+     },
+     "198": {
+      "DOR_VestBows": [
+       0,
+       0.0
+      ]
+     },
+     "200": {
+      "DOR_VestBows": [
+       0,
+       0.0
+      ]
+     },
+     "202": {
+      "DOR_VestBows": [
+       0,
+       0.0
+      ]
+     },
+     "204": {
+      "DOR_VestBows": [
+       0,
+       0.0
+      ]
+     },
+     "206": {
+      "DOR_VestBows": [
+       0,
+       0.0
+      ]
+     },
+     "208": {
+      "DOR_VestBows": [
+       0,
+       0.0
+      ]
+     },
+     "210": {
+      "DOR_VestBows": [
+       0,
+       0.0
+      ]
+     }
+    }
+   },
+   "gameidle": {
+    "clearance": {
+     "DOR_VestBows": {
+      "inside_collider": 5,
+      "within_2mm": 12,
+      "min_mm": -2.5,
+      "p5_p50_mm": [
+       0.5,
+       7.8
+      ]
+     }
+    },
+    "DOR_VestBows": {
+     "free_vertices": 140,
+     "inside_1mm": 0,
+     "deepest_mm": 0.5,
+     "off_skin_mm": [
+      1.3,
+      5.9,
+      15.1
+     ]
+    }
+   }
+  }
+ }
+}

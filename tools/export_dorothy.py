@@ -41,6 +41,8 @@ only it and the Armature (recipes §4). The workbench is never saved.
   (dorothy-fs.blend, tools/refit_to_body.py) writes art/mesh/HUM_FS.glb with HUM_FS_ARM_<Module>_Body (and
   _Ribbons), root model HUM_FS_<Module>_Rig, and its checks to review/export-check-HUM_FS.json (and
   -cloth-HUM_FS). The refit keeps every mesh and UV, so the same textures serve both bodies.
+  The gnome (gnome plan, stage F, 2026-11-21): `--body GNO_F` on dorothy-gno.blend, after
+  tools/clear_dorothy_lacing.py cleared the lace-up's lacing of its rest crossings.
 """
 import json
 import struct

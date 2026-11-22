@@ -1,6 +1,7 @@
 # Derethee Outfit
 
-One Baldur's Gate 3 mod with three camp items, fitted for HUM_F:
+One Baldur's Gate 3 mod with three camp items, fitted for HUM_F (Body Type 1) and, since
+1.1, HUM_FS (Body Type 2). The two fits share one mesh topology and one texture set:
 
 | Item | Project | Slot |
 | --- | --- | --- |

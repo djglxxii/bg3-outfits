@@ -4,10 +4,10 @@ vanilla boots.
 Run after tools/create_dorothy_boots.py, which rebuilds the pieces and so drops their weights:
 
   blender.cmd --background reference/game/workbench/dorothy.blend --python-exit-code 1
-      --python tools/skin_dorothy_boots.py -- [--save] [--copy-only] [--body=HUM_FS]
+      --python tools/skin_dorothy_boots.py -- [--save] [--copy-only] [--body=HUM_FS|GNO_F]
 
 (--body=HUM_FS weights the boots refitted to Body Type 2, reference/game/workbench/dorothy-fs.blend, from
-that body; see BODY_TYPES below.)
+that body, and --body=GNO_F those refitted to the gnome female, dorothy-gno.blend; see BODY_TYPE below.)
 
 (--copy-only skips the lacing fit below and copies the upper's weights, for comparison.)
 
@@ -91,6 +91,10 @@ BLEND_TOP_BACK = 0.130           # ...and ends here at the heel: the platform sq
                                  # and the back creased sharply under the heel strap when the foot pointed down
 Y_BACK, Y_FRONT = -0.040, 0.000  # the blend's start and end move from the heel's to BLEND between these
 LACE_SMOOTH = 0.006              # lace weights averaged over 6 mm (Gaussian sigma): strands that cross move as one
+LEG_TOP = 0.30                   # visible-leg triangles below this are the upper's skin sources
+EYELET_SMOOTH = 0.0              # eyelet weights averaged over this (Gaussian sigma; 0: none)
+PAIR_SMOOTH = 0.0                # eyelet parts closer than refit_to_body.RIGID_GROUP (a hook and its washer)
+                                 # average their weights over this, within their group only (0: none)
 BODY_TYPE = next((a.split("=", 1)[1] for a in ARGS if a.startswith("--body=")), "HUM_F")
 if BODY_TYPE == "HUM_FS":
     # Body Type 2 (2026-11-20): the boots were refitted by tools/refit_to_body.py, which keeps the sole and
@@ -105,16 +109,40 @@ if BODY_TYPE == "HUM_FS":
     Y_BACK, Y_FRONT = -0.028, 0.018
     LACE_SMOOTH = 0.007          # x1.161 with the lacing: at 6 mm one X slid through itself at a 25-degree
                                  # ankle bend (24 pairs) [mine]
+elif BODY_TYPE == "GNO_F":
+    # Gnome female (2026-11-21): refitted with Larian's x0.6 heights, sole included, and pushed off her
+    # leg and stocking (tools/refit_to_body.py --foot-height=0.6 --foot-clear; gnome plan §9). The height and
+    # length blends are the values above read off the refitted upper at the same vertices [derived]. Her
+    # foot is as tall as Body Type 1's, so the front blend's top, 0.061, sits below her seam ring (0.089):
+    # between them the upper takes the nearest visible skin's weights, as the stocking inside it does (it
+    # ends at 0.073). The ball blend is centred on her own Toes head, its widths x0.851 with the foot's
+    # length [mine]; the leg's skin sources stop at 0.18, Body Type 1's 0.30 at the same share of her shin
+    # [derived].
+    BALL_HALF, BALL_SHIFT = 0.030, 0.004
+    BLEND, BLEND_BACK, BLEND_TOP_BACK = (0.045, 0.061), 0.043, 0.078
+    Y_BACK, Y_FRONT = -0.002, 0.034
+    LACE_SMOOTH = 0.006          # Body Type 1's 6 mm. At 5 mm (her lacing is x0.6 as tall) the laces crossed
+                                 # themselves at the X's in her run's 33-45 degree ankle flex (297 pairs; 236 at
+                                 # 6 mm, with upper x laces 70; 8 mm sank them into the upper, 145) [mine]
+    PAIR_SMOOTH = 0.006          # the top hooks and their washers sit 0.4 mm apart and crossed each other in
+                                 # every ankle bend (up to 211 pairs in her sprint; 18 with this) [mine]
+    LEG_TOP = 0.18
 elif BODY_TYPE != "HUM_F":
     raise SystemExit(f"no blend values for body {BODY_TYPE}")
 BODY = f"{BODY_TYPE}_NKD_Body_A_Mesh"
-for _a in ARGS:                  # tuning overrides for pose tests: --ball-half=, --blend-top-back=, --lace-smooth=
+for _a in ARGS:                  # tuning overrides for pose tests: --ball-half=, --blend-top-back=, --blend-front=, --lace-smooth=
     if _a.startswith("--lace-smooth="):
         LACE_SMOOTH = float(_a.split("=", 1)[1])
     elif _a.startswith("--ball-half="):
         BALL_HALF = float(_a.split("=", 1)[1])
     elif _a.startswith("--blend-top-back="):
         BLEND_TOP_BACK = float(_a.split("=", 1)[1])
+    elif _a.startswith("--pair-smooth="):
+        PAIR_SMOOTH = float(_a.split("=", 1)[1])
+    elif _a.startswith("--eyelet-smooth="):
+        EYELET_SMOOTH = float(_a.split("=", 1)[1])
+    elif _a.startswith("--blend-front="):
+        BLEND = tuple(float(v) for v in _a.split("=", 1)[1].split(","))
 
 rig = bpy.data.objects[RIG]
 body = bpy.data.objects[BODY]
@@ -137,7 +165,7 @@ def foot_weights(p):
 # ------------------------------------------------------------------ the body's visible lower legs
 hidden = sl.hidden_by_code(body.data, [FEET_CODE])        # hidden by the boots' `feet` mask
 _bverts, _bweights = sl.world_verts(body), sl.vertex_weights(body)
-legs = {s: sl.SkinSource(body, lambda tri, c, s=s: not hidden(tri) and c.z < 0.30 and abs(c.x) > 0.03
+legs = {s: sl.SkinSource(body, lambda tri, c, s=s: not hidden(tri) and c.z < LEG_TOP and abs(c.x) > 0.03
                          and side_of(c) == s, weights=_bweights, verts=_bverts) for s in "LR"}
 
 
@@ -193,6 +221,24 @@ for name in (FACINGS, EYELETS, LACES):
 
 if LACE_SMOOTH > 0:
     results[LACES] = sl.spatial_smooth(sl.world_verts(bpy.data.objects[LACES]), results[LACES], LACE_SMOOTH)
+if EYELET_SMOOTH > 0:
+    results[EYELETS] = sl.spatial_smooth(sl.world_verts(bpy.data.objects[EYELETS]), results[EYELETS], EYELET_SMOOTH)
+if PAIR_SMOOTH > 0:
+    import numpy as np
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import refit_to_body as rb  # noqa: E402
+    _eo = bpy.data.objects[EYELETS]
+    _ev = sl.world_verts(_eo)
+    _groups, _ = rb.rigid_groups(np.array([tuple(v) for v in _ev]), np.array([tuple(e.vertices) for e in _eo.data.edges]))
+    _paired = 0
+    for _g in _groups:
+        if len(_g) > 1:
+            _idx = np.concatenate(_g)
+            for _i, _w in zip(_idx, sl.spatial_smooth([_ev[i] for i in _idx], [results[EYELETS][i] for i in _idx],
+                                                      PAIR_SMOOTH)):
+                results[EYELETS][_i] = _w
+            _paired += 1
+    print(f"OUT {EYELETS}: {_paired} groups of touching parts average their weights over {PAIR_SMOOTH * 1000:.1f} mm")
 for name, weights in results.items():
     obj = bpy.data.objects[name]
     sl.bind(obj, rig, weights)

@@ -50,11 +50,18 @@ piping, cords and lace lengths are the garment's own. --keep-mesh writes the pos
 already in the file (the refit's, with their UVs, tags and weights) and refuses unless the faces are the same;
 it takes the cord's station count and the lace's column count from them.
 
+The gnome (GNO_F, 2026-11-21; gnome-plan.md §11) takes the same rules, her own torso limit (XLIM) and --scale=0.90:
+under option b (§7) the trim shrinks evenly with the body round it, one scale per piece, and the map's even shrink
+under the corset is x0.90 (median square root of the area ratio, HUM_F z 1.24-1.39).
+
   blender.cmd --background reference/game/workbench/dorothy.blend --python-exit-code 1
       --python tools/create_dorothy_corset.py -- [--save] [--landmarks=<json>]
   blender.cmd --background reference/game/workbench/dorothy-fs.blend --python-exit-code 1
       --python tools/create_dorothy_corset.py -- --body=HUM_FS --map=reference/game/bodies/map_HUM_F_HUM_FS.npz
       --keep-mesh [--save]
+  blender.cmd --background reference/game/workbench/dorothy-gno.blend --python-exit-code 1
+      --python tools/create_dorothy_corset.py -- --body=GNO_F --map=reference/game/bodies/map_HUM_F_GNO_F.npz
+      --keep-mesh --scale=0.90 [--save]
 """
 import json
 import math
@@ -77,6 +84,10 @@ LANDMARKS = next((a.split("=", 1)[1] for a in ARGS if a.startswith("--landmarks=
 BODY = next((a.split("=", 1)[1] for a in ARGS if a.startswith("--body=")), "HUM_F")
 MAP = next((a.split("=", 1)[1] for a in ARGS if a.startswith("--map=")), None)
 KEEP_MESH = "--keep-mesh" in ARGS
+# --scale=<f>: the trim's sizes on another body (the gnome's option b, 2026-11-21: each part shrinks evenly by as much
+# as the body round it, one scale per piece). The busk, the piping bead and its facing, the cup cords and the lace's
+# drop scale; offsets and gaps don't, nor the lace's gathers along the hem. Default 1: Body Types 1 and 2 unchanged.
+SCALE = float(next((a.split("=", 1)[1] for a in ARGS if a.startswith("--scale=")), 1.0))
 MM = 0.001
 T0 = time.time()
 
@@ -123,12 +134,14 @@ else:
 
 # --- shell ----------------------------------------------------------------------------------------
 # Torso sections stop short of the arms: HUM_F's inner arm x >= 0.174 below z 1.40 [v1]; HUM_FS's torso reaches
-# 0.189 and its arm starts at 0.228 at z 1.53, the corset's side top (gap 0.184-0.257 at 1.51) [2026-11-20].
-XLIM = {"HUM_F": 0.16, "HUM_FS": 0.205}[BODY]
+# 0.189 and its arm starts at 0.228 at z 1.53, the corset's side top (gap 0.184-0.257 at 1.51) [2026-11-20]; GNO_F's
+# torso reaches 0.131-0.136 at z 0.885-0.910 and its arm starts at 0.196 there, 0.152 at 0.910 (H(1.41), the top of
+# the cover test) [2026-11-21].
+XLIM = {"HUM_F": 0.16, "HUM_FS": 0.205, "GNO_F": 0.145}[BODY]
 Z_REF = H(1.37)          # columns are spaced along the bust's section [v1]
 NH = 48                 # columns per half, front centre .. back centre
 FRONT_WEIGHT = 0.5       # columns 1.5x as dense at the front as on average, 0.5x at the back [mine]
-BUSK_HALF = 10 * MM      # the photo's gore edges are 22 px apart at y 600: 0.08 of the half-width [photo]
+BUSK_HALF = 10 * MM * SCALE   # the photo's gore edges are 22 px apart at y 600: 0.08 of the half-width [photo]
 ROWS_UPPER = 12          # neckline .. underbust seam row (intervals): about 6 mm on the cups
 ROWS_LOWER = 12          # underbust seam row .. hem
 OFF = 4.0 * MM           # the band [v1]
@@ -139,9 +152,9 @@ UB_OFF = 5.0 * MM        # the underbust seam, held into the fold [v1]
 UB_DROP = 6.0 * MM       # ... just under it, on the ribs [v1]
 ITERS = 900              # 1.7x v1's density per axis needs ~3x its 300 steps (the shorts' lesson)
 LAM = 0.5
-TURN_THICK, TURN_DEPTH = 1.5 * MM, 8 * MM
-BEAD_R = 1.15 * MM       # piping bead: the photo's neckline edge reads about 2 mm thick [prelim]
-CORD_R, CORD_SIDES, CORD_STEP, CORD_GAP = 0.9 * MM, 6, 4.5 * MM, 0.3 * MM   # the cups' U-seam channel
+TURN_THICK, TURN_DEPTH = 1.5 * MM, 8 * MM * SCALE
+BEAD_R = 1.15 * MM * SCALE    # piping bead: the photo's neckline edge reads about 2 mm thick [prelim]
+CORD_R, CORD_SIDES, CORD_STEP, CORD_GAP = 0.9 * MM * SCALE, 6, 4.5 * MM, 0.3 * MM   # the cups' U-seam channel
 PX = 0.556 * MM          # photo pixel -> height (see the docstring)
 
 
@@ -166,10 +179,10 @@ def photo_z_cup(y):
 
 # --- lace -----------------------------------------------------------------------------------------
 LACE_PAST_SIDE = 0.05    # the lace runs this far (arc length) past the side seam, under the vest [v1]
-LACE_LEN_SIDE = 36 * MM  # showing under the hem at the side: photo hem y 712, lace bottom y 777 [photo]
-LACE_LEN_SEAM = 12 * MM  # where it starts at the panel seam [photo, tapering in]
+LACE_LEN_SIDE = 36 * MM * SCALE   # showing under the hem at the side: photo hem y 712, lace bottom y 777 [photo]
+LACE_LEN_SEAM = 12 * MM * SCALE   # where it starts at the panel seam [photo, tapering in]
 LACE_TAPER = 12 * MM
-LACE_UP, LACE_PAST = 6 * MM, 4.5 * MM      # hidden top inside the hem; first visible ring past the bead
+LACE_UP, LACE_PAST = 6 * MM * SCALE, 4.5 * MM * SCALE   # hidden top inside the hem; first visible ring past the bead
 LACE_ROWS = (0.3, 0.6, 1.0)
 # Flutes in and out of the lace's mean surface (2026-11-19; until 1.0.0.5 an outward-only ruffle up to 2.6 mm):
 # the edge ring, then the rows. A strip gathered to ~1.3x in flutes every 18 mm has an amplitude of about
@@ -659,7 +672,7 @@ def piped(edge, columns):
         along = (verts[col[1]] - p)
         along = (along - n * along.dot(n)).normalized()
         beyond = -along
-        c0 = p + beyond * (0.55 * MM) - n * (0.35 * MM)
+        c0 = p + beyond * (0.55 * MM * SCALE) - n * (0.35 * MM * SCALE)
         pts = [c0 + (n * math.sin(math.radians(a)) + beyond * math.cos(math.radians(a))) * BEAD_R for a in BEAD_ANGLES]
         w, wn = walk(col, TURN_DEPTH)
         pts.append(w - wn * TURN_THICK)
@@ -780,6 +793,10 @@ def lay_cord(path, normals, others):
         V, F = ml.tube(sts, CORD_R, CORD_SIDES)
         t, owner = ml.tree_any(V, F)
         bad = {owner[i] for tr in others for i, _ in t.overlap(tr)}
+        # The right cord is this one mirrored (ml.pair), but the shell's right half is laid on the body's own right
+        # side: test the mirror image too, and lift both where either cuts (the gnome's right cup, 2026-11-21).
+        tm, owner_m = ml.tree_any([Vector((-p.x, p.y, p.z)) for p in V], F)
+        bad |= {owner_m[i] for tr in others for i, _ in tm.overlap(tr)}
         if not bad:
             break
         for fi in bad:
@@ -913,11 +930,23 @@ for k, (psi, s, top, edge) in enumerate(lc):
     ae = torso_axis(edge.z)
     n0 = max(LACE_MIN, Vector((edge.x - ae.x, edge.y - ae.y, 0.0)).length - skin(ae, d)[1])
     pts = [top, at_least(edge + d * (LACE_FLUTE[0] * w * taper * vary), LACE_MIN)]
-    for f, amp in zip(LACE_ROWS, LACE_FLUTE[1:]):
-        z = edge.z - (length - LACE_PAST) * f
-        hit, _ = skin(torso_axis(z), d)
-        a = amp * taper * vary
-        base = max(n0 + LACE_FLARE * f ** 1.5 * taper, floor_off(z, d) + a)
+    zs = [edge.z - (length - LACE_PAST) * f for f in LACE_ROWS]
+    hits = [skin(torso_axis(z), d) for z in zs]
+    amps = [amp * taper * vary for amp in LACE_FLUTE[1:]]
+    bases = [max(n0 + LACE_FLARE * f ** 1.5 * taper, floor_off(z, d) + a) for f, z, a in zip(LACE_ROWS, zs, amps)]
+    # The strip between two rows must clear what lies under it too, not just the rows: where the shorts or belt top
+    # out between them (the gnome's short waist puts the belt's top edge between the last two rows, 2026-11-21;
+    # nothing reaches there on Body Types 1 and 2), the upper row stands out just far enough that the straight strip
+    # down to the row below, at its troughs, passes over them. Bottom-up, radii from the torso axis.
+    for k in range(len(zs) - 2, -1, -1):
+        low = hits[k + 1][1] + bases[k + 1] - amps[k + 1]
+        for zz in np.linspace(zs[k + 1], zs[k], 7)[1:-1]:
+            fo = floor_off(zz, d)
+            if fo > LACE_MIN:
+                t = (zs[k] - zz) / (zs[k] - zs[k + 1])
+                need = (skin(torso_axis(zz), d)[1] + fo - t * low) / (1 - t)
+                bases[k] = max(bases[k], need - hits[k][1] + amps[k])
+    for (hit, _), base, a in zip(hits, bases, amps):
         pts.append(at_least(hit + d * (base + a * w), LACE_MIN))
     for ring, pt in zip(rings, pts):
         ring.append(pt)

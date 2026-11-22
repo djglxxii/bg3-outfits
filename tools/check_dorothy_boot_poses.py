@@ -6,7 +6,9 @@
   crossings between and within boot pieces; the left toe tip's height change (sign check).
 Args: json=<path> [pieces=A,B,...] (default the lace-up boots' five; the first is the upper, whose toe tip and
 heel are tracked; pieces=DOR_RedBootUpper,DOR_RedBootSole checks Dorothy's Red Boots) [body=HUM_FS] (the
-body prefix: HUM_FS on the Body Type 2 workbench, dorothy-fs.blend)
+body prefix: HUM_FS on the Body Type 2 workbench, dorothy-fs.blend) [anims=tag:<LSLib DAE>,...] [anim_step=0.1]
+(frames of the body's own loops every anim_step seconds, tools/anim_poses.py: a gnome's run flexes the ankle up
+45 degrees from bind and her sprint 32, Body Type 1's run 19, where the synthetic bends stop at 25; gnome plan §9)
   blender.cmd --background reference/game/workbench/dorothy.blend --python-exit-code 1
       --python tools/check_dorothy_boot_poses.py -- json=<path>
 Moved from a session scratchpad into tools/ for the clothes redo (2026-11-18): the redo's stage 3a gate
@@ -15,6 +17,7 @@ boot-pose-check.json holds the result with the v1 stocking)."""
 import json
 import math
 import sys
+from pathlib import Path
 
 import bpy
 import bmesh
@@ -109,6 +112,16 @@ poses.update({
     "ankle-roll-out-12": [("Ankle_L", forward, -12), ("Ankle_R", forward, 12)],
     "kneel-ish": [("Hip_L", lateral, 90), ("Knee_L", lateral, -110), ("Ankle_L", lateral, -25)],
 })
+if "anims" in opts:
+    import numpy as np
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import anim_poses
+    _skel = anim_poses.Skeleton(opts.get("body", "HUM_F"))
+    for _item in opts["anims"].split(","):
+        _tag, _path = _item.split(":", 1)
+        _anim = anim_poses.Animation(Path(_path))
+        for _t in np.arange(0, _anim.length, float(opts.get("anim_step", 0.1))):
+            poses[f"{_tag}-{_t:.2f}"] = anim_poses.world_deltas(_skel, _anim, float(_t))
 upper = bpy.data.objects[PIECES[0]]
 tip = max((i for i, v in enumerate(upper.data.vertices) if v.co.x > 0), key=lambda i: upper.data.vertices[i].co.y)
 heel = min((i for i, v in enumerate(upper.data.vertices) if v.co.x > 0), key=lambda i: upper.data.vertices[i].co.y)
@@ -170,8 +183,11 @@ try:
             pb.rotation_quaternion = Quaternion((1, 0, 0, 0))
             pb.location = Vector()
             pb.scale = Vector((1, 1, 1))
-        for bone, axis, deg in moves:
-            ns["_rotate"](rig, bone, axis, deg)
+        if isinstance(moves, dict):                 # a game-loop frame: per-bone world deltas
+            anim_poses.apply(rig, moves)
+        else:
+            for bone, axis, deg in moves:
+                ns["_rotate"](rig, bone, axis, deg)
         bpy.context.view_layer.update()
         dg = bpy.context.evaluated_depsgraph_get()
         res = {}

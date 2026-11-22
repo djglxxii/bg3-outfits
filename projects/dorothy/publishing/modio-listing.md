@@ -1,6 +1,7 @@
 # Derethee Outfit: mod.io listing
 
-**Draft, 2026-11-20, for the user's review.** The model is Bagception's listing
+**Published as 1.0.0.31 on 2026-11-20. The 1.1 update (Body Type 2) is a draft for the
+user's review.** The model is Bagception's listing
 (`C:\src\Bagception\docs\publishing\modio-description.md`) and More Hirelings 2's
 (`C:\src\MoreHirelings\docs\publishing\`). The voice is the same: a light flavour
 opener, then plain facts, "Good to know" and "Requirements".
@@ -34,19 +35,24 @@ Keep all of them in every update.
 - **Tags** (all from mod.io's BG3 tag list, read 2026-11-20):
   - Type: **Equipment**
   - Equipment: **Armor**
-  - Character Customisation: **Body Type 1**
-  - Races: **Human**, **Elf**, **Half-Elf**, **Drow**, **Tiefling**. Human, elf and
-    tiefling women were checked in game on 1.0.0.26, and a half-elf woman (Shadowheart)
-    on 1.0.0.28. Drow share the elves' equipment race.
+  - Character Customisation: **Body Type 1**, **Body Type 2** (from 1.1)
+  - Races: **Human**, **Elf**, **Half-Elf**, **Drow**, **Tiefling**.
+    - Body Type 1: human, elf and tiefling women were checked in game on 1.0.0.26, and a
+      half-elf woman (Shadowheart) on 1.0.0.28. Drow share the elves' equipment race.
+    - Body Type 2, 1.1.0.3: a drow and Karlach (a tiefling) were checked in game. Human,
+      elf and half-elf player templates name the same Human Strong Female body directly,
+      as the drow's does, so they are inferred until seen (review question 8).
+    - No **Half-Orc** tag: half-orc women get the Body Type 2 mesh, but it clips badly on
+      their body (the user, 2026-11-20).
   - Languages: **English**
   - Add the "Patch N Tested" tag only for the patch the release was tested on.
 
 ## Module metadata
 
 What the in-game Mod Manager shows, from `meta.lsx`. More Hirelings 2 keeps its
-`Description` identical to the mod.io summary. Today `bundle.json` says "fitted for
-HUM_F", which players won't understand; since 1.0.0.27 it is the summary below.
-The items' and the bag's tooltips name the same bodies.
+`Description` identical to the mod.io summary. `bundle.json`'s `description` has been
+the summary below since 1.0.0.27, and names Body Type 2 from 1.1.0.4. The items' and
+the bag's tooltips name the same bodies.
 
 | Field | Value |
 | --- | --- |
@@ -56,11 +62,12 @@ The items' and the bag's tooltips name the same bodies.
 
 ## Short summary
 
-Derethee's camp outfit from The Wizard of Odd's YouTube shorts: a satin corset, studded denim vest and shorts, ribboned stockings and two pairs of boots. Fitted for Body Type 1 humans, elves, half-elves, drow and tieflings. In the Tutorial Chest.
+Derethee's camp outfit from The Wizard of Odd's YouTube shorts: a satin corset, studded denim vest and shorts, ribboned stockings and two pairs of boots. For Body Types 1 and 2: humans, elves, half-elves, drow and tieflings. In the Tutorial Chest.
 
-(246 characters; mod.io allows 250.) It names the bodies plainly, in the game's own
+(247 characters; mod.io allows 250.) It names the bodies plainly, in the game's own
 terms, with no internal keys (the user, 2026-11-20). `bundle.json`'s `description`, the
-Mod Manager text, is the same since 1.0.0.27.
+Mod Manager text, is the same. The 1.0.0.31 summary on mod.io said "Fitted for Body
+Type 1 humans, …"; paste this one with the 1.1 update.
 
 ## Full description
 
@@ -82,7 +89,7 @@ All three come in the **Derethee Bag**, a wicker picnic basket waiting in the **
 
 - **They're camp clothes.** They go in the camp clothing and camp shoes slots and give no Armour Class.
 - **Dye them as you like.** Every piece takes the game's dyes.
-- **Fitted for Body Type 1** humans, elves, half-elves, drow and tieflings. Other body types wear the game's standard camp clothes instead.
+- **Fitted for Body Types 1 and 2** humans, elves, half-elves, drow and tieflings. Half-orc women get the Body Type 2 fit too, but it isn't shaped for them and clips. Other races and body types wear the game's standard camp clothes instead.
 - **Existing saves work.** The Derethee Bag turns up in the Tutorial Chest of a game already under way, too. For easy access to that chest once you've left the Nautiloid, try my [Tutorial Chest: Camped Out](https://mod.io/g/baldursgate3/m/tutorial-chest-camped-out), which keeps a copy of it in your camp's Traveller's Chest. Take the bag out of it, because that chest clears whatever is left inside each time you load. It's optional: the Derethee Outfit doesn't need it.
 - **Removing the mod from a campaign in progress** is at your own risk, as the game warns.
 
@@ -122,11 +129,21 @@ For the file's changelog on mod.io:
 
 > First release. Derethee's outfit from The Wizard of Odd's YouTube shorts, as three camp items fitted for Body Type 1 humans, elves, half-elves, drow and tieflings: the Derethee Corset Ensemble, the Derethee Lace-Up Boots and Derethee's Red Boots, in the Derethee Bag in the Tutorial Chest.
 
+## Update note, 1.1
+
+For the 1.1 file's changelog:
+
+> Body Type 2. The Derethee Corset Ensemble and both pairs of boots now fit Body Type 2 humans, elves, half-elves, drow and tieflings too, with the same textures and dyes. Body Type 1 is unchanged.
+
 ## Release record
 
 | mod.io ID | Version uploaded | Date | Live file | Public |
 | --- | --- | --- | --- | --- |
-| not yet | | | | |
+| 6541643 | 1.0.0.31 | 2026-11-20 | not read | not read |
+
+The 1.0.0.31 row comes from the Toolkit's `meta.lsx` and the Mods-folder pak it wrote
+(`docs/validation.md`, "Derethee on mod.io, 1.0.0.31"). The live file and visibility
+weren't read: the mod.io status call timed out on 2026-11-20.
 
 The mod.io ID is the `PublishHandle` the Toolkit writes into the workspace's `meta.lsx`
 when it publishes.
@@ -137,6 +154,10 @@ when it publishes.
    shows correct. Non compatible body types appear to default to standard camp
    clothes". Then, on 1.0.0.28: "Shadowheart wore it fine and she is a high half-elf".
    Drow share the elves' equipment race. The page and the tags name all five.
+   *Body Type 2, 1.1.0.3:* "a dark elf BT2 looks fine", "Karlach looks fine", Lae'zel
+   "nothing shows but standard camp clothes", and "A female half-orc shows some severe
+   clipping, but not concerned with that". The page names Body Type 2 for the same five
+   races and warns about half-orcs; the tags add Body Type 2 and no Half-Orc.
 2. **Dyes.** *Answered 2026-11-20:* "Dyes work correctly". The page says every piece
    takes dyes.
 3. **Existing saves.** *Answered 2026-11-20:* "existing saves had the bag in the
@@ -145,10 +166,18 @@ when it publishes.
    which bodies it's fitted for, but don't use internal keys." The summary names Body
    Type 1 humans, elves, half-elves, drow and tieflings, and it is `bundle.json`'s
    description from 1.0.0.27. The four tooltips, which said "fitted for HUM_F", name
-   the same bodies.
+   the same bodies. From 1.1.0.4 all five say "Body Types 1 and 2: humans, elves,
+   half-elves, drow and tieflings".
 5. **How the art was made.** *Answered 2026-11-20:* the page doesn't say. The user
    objects to advertising it, so no listing text, note or changelog mentions it.
 6. **Wording.** The flavour opener and the summary are mine. Change anything you like.
 7. **Image metadata.** *Answered 2026-11-20:* stripped. The cover, the items image and
    the bag icon's source lost their PNG text chunks; pixels and colour profiles are
    unchanged. The originals are in `projects/dorothy/dist/art-backups/20261120-143336/`.
+8. **Body Type 2 races.** Which race was the Body Type 2 character you tested on 1.1.0.1
+   and 1.1.0.3? A drow and Karlach are recorded. If it was a human, elf or half-elf, that
+   race is seen too; the others stay inferred, by the same direct mapping the drow uses.
+   The page names all five either way, as it did drow for Body Type 1 [mine].
+9. **The half-orc line.** "Half-orc women get the Body Type 2 fit too, but it isn't shaped
+   for them and clips" keeps the page accurate, since they don't fall back to the
+   standard camp clothes. Drop it if you'd rather not mention them [mine].
