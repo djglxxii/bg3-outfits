@@ -22,11 +22,12 @@ skill and docs that day. The `handbook-fold` skill folds entries into the skills
 ### YYYY-MM-DD · Area · Short title
 What was learned, in a sentence or three.
 - Evidence: link or measurement
-- Status: open | folded into <path> (YYYY-MM-DD)
+- Status: open | folded into <path> (YYYY-MM-DD) | nothing to fold: <why> (YYYY-MM-DD)
 ```
 
-Areas: Planning, Reference, Modelling, Skinning, UVs, Textures, Cloth, Export, Builder, Game
-data, Toolkit and release, Character renders, Tooling, Working with the user.
+Areas: Planning, Reference, Modelling, Fitting (carrying an outfit to another body), Skinning, UVs,
+Textures, Cloth, Export, Builder, Game data, Toolkit and release, Character renders (promotional
+renders and character materials too), Tooling, Working with the user.
 
 ## Where else things go
 
@@ -50,7 +51,7 @@ per piece, came out 0.90. Her bow loops and lace ends sat down on the top hooks:
 rest, against the gnome's 100. Compare the hardware's scale with the lacing's in each direction after a refit,
 and expect the top hooks, under the bow, to crowd first.
 - Evidence: `projects/dorothy/review/halfling-plan.md` §15; `review/halfling/stageF-lacing.png`
-- Status: open
+- Status: folded into the skill's references/other-bodies.md (§3, "Bands, rows and crowding") (2026-11-22)
 
 ### 2026-11-22 · Tooling · Clear a lace off a hook square to the lace, moving whole cross-sections
 Lifting every crossing lace outward fails where the lace is caught under a hook's tip, as laces are meant to
@@ -62,7 +63,8 @@ the ring centres: a 6.4 mm span ran through a tip front to back while both its r
 Dead ends: sliding the hooks (no move within 3 mm along and 3 mm out clears), pushing away from the nearest
 surface (it pointed along the span), and re-seating the laces where Body Type 1 has them (558 lace pairs).
 - Evidence: `tools/clear_dorothy_lacing.py` (step 3); `projects/dorothy/review/halfling-plan.md` §15
-- Status: open
+- Status: folded into the skill's references/other-bodies.md (§4, "Clear crowded hardware and laces") and
+  references/failure-modes.md (2026-11-22)
 
 ### 2026-11-22 · Tooling · Part a shell grazing itself across the plane; relaxing moves too much
 A refit can leave a shell piece grazing itself by a fraction of a millimetre. The halfling's right heel tab
@@ -70,7 +72,7 @@ had one side-wall triangle 0.14 mm through the tab's back face. Relaxing it towa
 folded lace, moved a vertex 1.85 mm. Moving the stray vertices just across the other face's plane cleared it
 with 3 vertices and 0.46 mm at most.
 - Evidence: `tools/clear_dorothy_lacing.py` (step 0)
-- Status: open
+- Status: folded into the skill's references/other-bodies.md (§4, "Clear crowded hardware and laces") (2026-11-22)
 
 ### 2026-11-22 · Cloth · A collider sweep isn't smooth: judge the ends, and look at the resting tails
 The halfling's deltoid stands 6.6 mm out of her fitted shoulder sphere, under the 8 mm rule, and her raised arm
@@ -83,7 +85,8 @@ step:
 Blender's cloth jumps between sizes, so compare the clean ends of a sweep and weigh the resting look, which
 players see most, against a brief dip. Here the default is as fitted, with the grown set kept for stage G.
 - Evidence: `projects/dorothy/review/halfling-plan.md` §14; `review/halfling/stageE-shoulder-tails.png`
-- Status: open
+- Status: folded into the skill's references/other-bodies.md §7, references/skinning.md ("Cloth parts") and
+  references/failure-modes.md (2026-11-22)
 
 ### 2026-11-22 · Cloth · A tail dropped on a fast-tapering thigh stretches its pin row; check edge lengths
 Body Types 1 and 2 kept every thigh-tail edge within 0.2% through the drop, and the gnome within 0.91%. On the
@@ -91,14 +94,14 @@ halfling, 54 of 736 edges at the pin line changed by more than 0.2%, up to +6.8%
 away from the pinned part. That is at most 0.44 mm, so the UVs stay. Compare edge lengths before and after
 every drop, as well as the stand-off. A larger stretch would need `retarget_dorothy_tail_uvs.py`.
 - Evidence: `projects/dorothy/review/halfling-plan.md` §14
-- Status: open
+- Status: folded into the skill's references/other-bodies.md §7 and references/skinning.md ("Cloth parts") (2026-11-22)
 
 ### 2026-11-22 · Tooling · Arguments through `blender.cmd` can't hold `|`
 `tools/bin/blender.cmd` hands its arguments to `cmd`, which reads `|` as a pipe even inside quotes. An argument
 such as `sets=a|path|id` failed with "'C:' is not recognized". Use another separator (`~`) in script
 arguments that go through the wrapper.
 - Evidence: [measured] halfling stage E, a capsule-clearance script's `sets=` argument (2026-11-22)
-- Status: open
+- Status: folded into the skill's references/failure-modes.md ("Blender") (2026-11-22)
 
 ### 2026-11-22 · Skinning · Size a drape's blend from the body's deepest fold, not from rest
 A trim that drapes over another piece (the corset's side lace over the belt) blends to that piece's weights
@@ -108,7 +111,7 @@ lace's front ends crossed the belt in every sprint frame (up to 270 pairs, 5.7 m
 25 mm cleared both [mine]. 40 mm went too far and pulled the lace into her body (77 pairs, 3.5 mm). Try two
 or three reaches against the loops, and check the far one against the body as well as the piece below.
 - Evidence: `projects/dorothy/review/halfling-plan.md` §13; `tools/skin_dorothy_outfit.py` DRAPE_BLEND
-- Status: open
+- Status: folded into the skill's references/other-bodies.md §6 and references/failure-modes.md (2026-11-22)
 
 ### 2026-11-22 · Skinning · Pick the knee smoothing by how far the body's own loops bend the knee
 The stockings' smoothing behind the knee is tuned per body. The halfling's walk bends the knee 90° (the
@@ -118,7 +121,7 @@ stocking's folds in the crease rose about 10%, hidden there. Measure the body's 
 loop first. Then start from the body whose bend is nearest.
 - Evidence: `projects/dorothy/review/halfling-plan.md` §9 (her loops), §13; the skill's
   `references/skinning.md` ("Smoothing tuned on one body is not tuned for another")
-- Status: open
+- Status: folded into the skill's references/other-bodies.md §6 ("Re-tune smoothing per body") (2026-11-22)
 
 ### 2026-11-22 · Tooling · Aim review close-ups at the crossing the check reports, from where it can be seen
 A front view of the halfling's sprint showed no difference between the 12 and 25 mm lace blends. The
@@ -126,7 +129,7 @@ crossings were at the lace's front ends, under the corset's hem. A close-up aime
 position, looking up from below, showed the belt cutting through the lace. Pick before | after frames by the measure for the side the camera shows. The run
 frame with the most skin showing in total bared the right knee, and the left-knee shot showed nothing.
 - Evidence: `projects/dorothy/review/halfling/stageD-changes.png`
-- Status: open
+- Status: folded into the skill's references/other-bodies.md §5 (2026-11-22)
 
 ### 2026-11-22 · Tooling · `skin_dorothy_outfit.py --only=` reads the sources it doesn't skin from their bound weights
 Before, `--only=` failed with a KeyError on any piece whose rule reads another piece: a trim's shell, the
@@ -134,7 +137,7 @@ vest under a bow, the belt under the lace. Rules read sources from this run's re
 from the run is read from its bound vertex groups. On the halfling, `--only` on four such pieces gives the
 full run's weights exactly, and Body Type 1's full run is unchanged.
 - Evidence: `tools/skin_dorothy_outfit.py` (`Union`); `projects/dorothy/review/halfling-plan.md` §13
-- Status: open
+- Status: nothing to fold: a tool's option, recorded in `tools/skin_dorothy_outfit.py`'s docstring (2026-11-22)
 
 ### 2026-11-22 · Modelling · A neckline set by midline heights can miss the breast; check its cover per body
 Mapping a neckline's heights down the front midline puts it where the sternum is. A breast's height against
@@ -143,7 +146,7 @@ neckline came out 25 mm above it (Body Type 1: 14.9). The halfling's sits 7.9 mm
 the 8 mm cover test. Keying the front neckline to the body's own nipple (`create_dorothy_corset.py
 --neck-by-breast`) gave her 13.9 mm. On each new body, measure the cover margin before choosing the rule.
 - Evidence: `projects/dorothy/review/halfling-plan.md` §12; `projects/dorothy/review/gnome-plan.md` §11
-- Status: open
+- Status: folded into the skill's references/other-bodies.md (§3, "Rebuilding a designed piece") (2026-11-22)
 
 ### 2026-11-22 · Modelling · Clearance rays cast sideways miss an edge level with them
 A trim that hangs over another piece (the corset's lace over the belt) keeps its gap by rays cast sideways
@@ -152,14 +155,14 @@ over it. On the halfling a face then cut the belt's rim (9 pairs), and a vertex 
 Check crossings and nearest distances to surfaces facing up as well, and push out until both clear (6 rounds
 of 0.5 mm; Body Types 1 and 2 and the gnome need 0).
 - Evidence: `projects/dorothy/review/halfling-plan.md` §12
-- Status: open
+- Status: folded into the skill's references/other-bodies.md (§4, "Test clearance in every direction") (2026-11-22)
 
 ### 2026-11-22 · Tooling · Lift a rigid rider whole with `keep_layer_clear.py --rigid=`
 After the refit, one of the halfling's studs touched the vest (6 face pairs at 0.0 mm). `--under=DOR_Vest
 --over=DOR_Studs --rigid=DOR_Studs` moves each stud by its vertices' mean push, so its shape is kept, and
 restores the Body Type 1 gaps (smallest −0.03 → 0.15 mm, rest check FAIL cleared).
 - Evidence: `projects/dorothy/review/halfling-plan.md` §12
-- Status: open
+- Status: folded into the skill's references/other-bodies.md (Tools; §4) and `tools/keep_layer_clear.py`'s docstring (2026-11-22)
 
 ### 2026-11-22 · Modelling · Hardware that threads a ribbon takes the ribbon's scale, not the body's
 One scale per piece, from the surface under it, suits hardware that sits on cloth: buttons, studs,
@@ -170,7 +173,7 @@ The gnome's ×1.004 only hid this. Fix: set Body Type 1's buckle on the belt in 
 scaled by the belt's height ratio (`tools/layout_dorothy_fly.py --buckle-to-belt`; ×0.965, Body Type
 1's 0.29 mm gap, 0 crossings).
 - Evidence: `projects/dorothy/review/halfling-plan.md` §11
-- Status: open
+- Status: folded into the skill's references/other-bodies.md (§3, "Hardware") and references/failure-modes.md (2026-11-22)
 
 ### 2026-11-22 · Skinning · A boot's toe box inherits the seam ring's shin weight; check it per body
 When a boot's height blend tops out below the body's feet-hide seam ring, the upper above it copies
@@ -184,7 +187,7 @@ share to the gnome's tested 0.53 below the ring cleared it (2 pairs).
 - Dead end: copying the hidden foot's own skin instead. It creases sharply under the lacing, and the
   laces crumple (self-crossings 822; 784-1096 even after smoothing the upper 8-14 mm).
 - Evidence: `projects/dorothy/review/halfling-plan.md` §10; `tools/skin_dorothy_boots.py` `LEG_SCALE`
-- Status: open
+- Status: folded into the skill's references/other-bodies.md §6 and references/failure-modes.md (2026-11-22)
 
 ### 2026-11-22 · Tooling · In one-off scripts, mask hide regions with `skinlib.hidden_by_code`
 The body's COLOR_0 green ×255 reads 151 and 184 in Blender for the feet and thighs regions (the docs
@@ -192,7 +195,7 @@ give 150.5 and 185), so a rounded exact match on 150 misses the feet. `color_srg
 numbers entirely. `skinlib.hidden_by_code` already matches within ±2.5; reuse it in throwaway render
 or check scripts. A frame render that showed bare toes through the boots was this.
 - Evidence: halfling stage B frame renders (664 faces masked by exact match, 3,390 within ±2.5)
-- Status: open
+- Status: folded into the skill's references/skinning.md ("Limit the source") and references/other-bodies.md §5 (2026-11-22)
 
 ### 2026-11-22 · Game data · Female halflings have the gnome's skeleton, with more girth
 HFL_F's rest skeleton matches GNO_F's within 0.24 mm, joint for joint, so a fit that solved the
@@ -202,20 +205,21 @@ bust further out. Larian's halfling camp shirt and trousers are the gnome's mesh
 median 13-23 mm and widened 11-17%. Her mesh is only partly the shared base: 8,075 vertices, 71% of
 UV positions shared with Body Type 1, but the body map still anchored 93.5% with `--bone-scale`.
 - Evidence: `projects/dorothy/review/halfling-plan.md` §3-4
-- Status: open
+- Status: folded into docs/outfit-art-workflow.md ("Bodies fitted so far", "Gnome and halfling females") and the
+  skill's references/other-bodies.md (the principles, §1) (2026-11-22)
 
 ### 2026-11-22 · Tooling · `tools/body_map.py` has no `--help`
 Any arguments it doesn't parse fall back to the default HUM_F to HUM_FS map, which it rebuilds and
 writes over the local copy. Read its docstring instead. The rebuilt copy gave the released numbers.
 - Evidence: `projects/dorothy/review/halfling-plan.md` §8
-- Status: open
+- Status: folded into the skill's references/other-bodies.md (Tools); a code fix is proposed (2026-11-22)
 
 ### 2026-11-22 · Working with the user · Say "female", not "women", for the bodies
 The user's wording for the bodies an item fits: "female gnomes", "female half-orcs", not "gnome
 women". Body Types 1 and 2 stay numbered. With each new race, the mod.io summary (250 characters)
 needs a cut somewhere; plan the next race's wording when you write the current one.
 - Evidence: the user, 2026-11-22; `projects/dorothy/publishing/modio-listing.md`, review questions 10-11
-- Status: open
+- Status: folded into the skill's references/release.md §2 (2026-11-22)
 
 ### 2026-11-22 · Toolkit and release · Read what's installed from the pak, not the profile
 The profile entry for Derethee read 1.1.0.4 while the Mods-folder pak was still 1.1.0.3's Publish
@@ -223,7 +227,7 @@ Local: 1.1.0.4 had been synced but never published locally. Before saying which 
 has, read the pak's own date and size, or its `meta.lsx`. Also, Publish Local's `meta.lsx`
 `FileSize` is the previous pak's size, not the new one's.
 - Evidence: `docs/validation.md`, "Derethee gnome female, 1.1.0.5"
-- Status: open
+- Status: folded into the skill's references/release.md §3 and references/failure-modes.md (2026-11-22)
 
 ### 2026-11-21 · Export · Clear every rest crossing at the stage that makes it, not at export
 The export gate fails any face crossing another at rest (`check_garment`: "no self-intersecting faces"), even a
@@ -232,7 +236,8 @@ crossing a stage review accepted. The gnome's boots stage counted 262 crossing p
 149 faces. Crossings in poses may stay if they look right. A refit stage's gate should be zero at rest, measured
 on the item's pieces joined, as the exporter joins them.
 - Evidence: `projects/dorothy/review/gnome-plan.md` §9 (stage B) and §14 (stage F)
-- Status: open
+- Status: folded into the skill's SKILL.md ("Lessons that hold on every outfit"), references/other-bodies.md §5
+  and references/failure-modes.md (2026-11-22)
 
 ### 2026-11-21 · Modelling · Clearing crowded hardware and laces: move parts whole, carry, lift, relax
 The order that cleared the gnome's squeezed lacing (149 faces to 0), moving as little as it could:
@@ -247,7 +252,7 @@ Pushing laces off each part along that part's own normal sent them into the next
 topology stay; in motion every pose got better (crossing pairs 20,744 to 8,015).
 - Evidence: `tools/clear_dorothy_lacing.py`; `projects/dorothy/review/gnome-plan.md` §14;
   `review/gnome/stageF-lacing.png`
-- Status: open
+- Status: folded into the skill's references/other-bodies.md (§4, "Clear crowded hardware and laces") (2026-11-22)
 
 ### 2026-11-21 · Cloth · Preview cloth in the body's own idles, not only a stand-in
 Measure each body's idle arm angle from its game animation before trusting a stand-in pose. Body Type 1's
@@ -259,7 +264,8 @@ preview now takes `anim_idle=<dae>` as a static pose with shots of both shoulder
 - Evidence: [measured] `tools/anim_poses.py` world_pose on `*_Rig_DFLT_IDLE_Still_Peace_01` and
   `GNO_F_Rig_DFLT_IDLE_Neutral_Peace_01_Loop`; `projects/dorothy/review/gnome-plan.md` §13;
   `review/gnome/stageE-shoulder-tails.png`
-- Status: open
+- Status: folded into the skill's references/other-bodies.md §7, references/skinning.md ("Cloth parts") and
+  docs/outfit-art-workflow.md ("Gnome and halfling females") (2026-11-22)
 
 ### 2026-11-21 · Cloth · Vanilla collider sets don't scale with the body; re-drop skinned cloth shapes per body
 The gnome's vanilla set has the same 0.15 m chest sphere as Body Type 1's, on a body 0.68 as tall, and a
@@ -270,7 +276,8 @@ them again on each body and measure first: Body Type 2's drop moved them up to 2
 at most 0.05 mm longer.
 - Evidence: [measured] `GNO_F_NKD_Body_ClothCollider` (9b7be97b-...); `projects/dorothy/review/gnome-plan.md`
   §13; Body Type 2 plan §15
-- Status: open
+- Status: folded into the skill's references/other-bodies.md §7 and docs/outfit-art-workflow.md ("Gnome and halfling
+  females") (2026-11-22)
 
 ### 2026-11-21 · Skinning · A piece that drapes over another takes that piece's weights where it touches
 A trim hung from one piece (the corset's side lace) that comes down over another (the belt) crosses it in
@@ -280,7 +287,7 @@ Spine2/Spine1). Blend by distance to what it hangs over, all theirs within 2 mm,
 weights exactly. On the gnome, lace × belt in the bends went from up to 156 pairs (5.2 mm) to 0–3.
 - Evidence: `tools/skin_dorothy_outfit.py` DRAPE_BLEND; Body Types 1 and 2 weights unchanged (30 pieces,
   0.000000); `projects/dorothy/review/gnome-plan.md` §12
-- Status: open
+- Status: folded into the skill's references/skinning.md ("Blend between kinds by distance") (2026-11-22)
 
 ### 2026-11-21 · Skinning · On a short torso the skin's weights change fast, so offset layers fold; smooth them
 On the gnome (torso about 0.6 of Body Type 1's height), the vest's lower front folded on itself in
@@ -289,7 +296,7 @@ bend-forward (92 pairs) and side-bend (39), studs with it, and the corset's cup 
 folds it. Smoothing the vest's weights there (8 passes) and letting the cord follow the shell under it, as
 on Body Type 2, cleared both.
 - Evidence: `projects/dorothy/review/gnome-plan.md` §12
-- Status: open
+- Status: folded into the skill's references/other-bodies.md §6 (2026-11-22)
 
 ### 2026-11-21 · Skinning · The shoulder bows' knots read the vest at the back of the neck, not under each knot
 `bow_weights` took one centre for both knots together, which lies at the back of the neck. So every knot
@@ -298,7 +305,8 @@ gnome, her walk and run move the shoulder blades enough that the knots and loops
 shoulders. Per-side knot weights (as the thigh bows already do) are on for the gnome only, so the released
 bodies keep their weights. Check a rigid part's single weight source against where the part actually sits.
 - Evidence: `tools/skin_dorothy_outfit.py` KNOT_PER_SIDE; gnome walk-1.00 957 vertices inside before
-- Status: open
+- Status: folded into the skill's references/skinning.md ("Give one weight function to parts that meet") and
+  references/failure-modes.md (2026-11-22)
 
 ### 2026-11-21 · Tooling · Test the body's own gait loops; synthetic poses miss shoulder and hip motion
 The check's synthetic poses showed nothing wrong at the shoulder knots. The gnome's own walk, run and sprint
@@ -306,7 +314,7 @@ The check's synthetic poses showed nothing wrong at the shoulder knots. The gnom
 uncovered masked shin near the ankles (`shin_holes_mm2`) and skin coming through the stockings
 (`skin_exposed_mm2`, back of the knee split out).
 - Evidence: `tools/check_dorothy_outfit_poses.py`; `projects/dorothy/review/gnome-plan.md` §12
-- Status: open
+- Status: folded into the skill's references/skinning.md ("Test in poses") and references/other-bodies.md §6 (2026-11-22)
 
 ### 2026-11-21 · Modelling · On a short-waisted body, pieces that keep their size crowd the space between them
 The gnome's front from the navel up is ×0.55–0.59 of Body Type 1's, but the belt (×0.96) and the
@@ -316,7 +324,7 @@ top edge: the space from the hem to the belt at the side went 55 → 23 mm. So t
 belt there (troughs 1 mm off it). Before refitting, measure the vertical space between stacked pieces
 on the new body, not just each piece's gap to the body.
 - Evidence: [measured] `projects/dorothy/review/gnome-plan.md` §11
-- Status: open
+- Status: folded into the skill's references/other-bodies.md (§3, "Bands, rows and crowding") (2026-11-22)
 
 ### 2026-11-21 · Modelling · A strip between two rows must clear what tops out between them; solve bottom-up
 The corset's lace places each row clear of the shorts and belt at the row's own height. On the gnome
@@ -326,7 +334,8 @@ next row put it 14–18 mm off the skin (Body Type 1: 2.5–8). Instead, work bo
 upper row only as far as the straight strip, at its troughs, needs to pass the edge: rows over the belt
 at 2.6–12.5 mm, crossings 0. Body Types 1 and 2 rebuild unchanged.
 - Evidence: [measured] `tools/create_dorothy_corset.py` (the lace rows), `gnome-plan.md` §11
-- Status: open
+- Status: folded into the skill's references/other-bodies.md (§3, "Bands, rows and crowding") and
+  references/failure-modes.md (2026-11-22)
 
 ### 2026-11-21 · Modelling · A mirrored part on a body that isn't symmetric: test the mirror image too
 The cup cords are laid on the left and mirrored (`ml.pair`), but the corset shell's right half is laid
@@ -334,7 +343,8 @@ on the body's own right side. On the gnome the mirrored right cord cut one cup f
 Body Types 1 and 2). The cord's lift test now checks its mirror image against the shell too and lifts
 both where either cuts: 0.90 → 1.05 mm at most.
 - Evidence: [measured] `tools/create_dorothy_corset.py` (`lay_cord`)
-- Status: open
+- Status: folded into the skill's references/other-bodies.md (§3, "Cover and symmetry on the new body") and
+  references/failure-modes.md (2026-11-22)
 
 ### 2026-11-21 · Modelling · A hem that covers a masked region: test the gap itself, on the new body's own boundary
 Each body's mask boundary is authored on its own, so a mapped hem doesn't keep its cover. The
@@ -346,7 +356,8 @@ hidden by the flexed foot in renders. A 9 mm lowering cleared half of them and s
 27%, so it was parked. Sample inside triangles, not just centroids: a hole along the bottom row hides
 between centroids.
 - Evidence: [measured] `projects/dorothy/review/gnome-plan.md` §10 "The stocking hem over her bare foot"
-- Status: open
+- Status: folded into the skill's references/other-bodies.md (§3, "Cover and symmetry on the new body") and references/skinning.md
+  ("Test in poses") (2026-11-22)
 
 ### 2026-11-21 · Textures · Hardware sits on its baked shadow: refit the cloth under it at one scale
 The shorts' base map has a shadow baked under each fly button. The gnome map stretches her front
@@ -357,7 +368,8 @@ source arc mapped linearly), blended into the map's scale below the last button.
 goes to its texture anchor and the gaps come out even. Check hardware against UV spots, not just
 spacing.
 - Evidence: [measured] gnome plan §10 "The waistband and fly"; `tools/layout_dorothy_fly.py`
-- Status: open
+- Status: folded into the skill's references/other-bodies.md (§3, "Bands, rows and crowding") and
+  references/failure-modes.md (2026-11-22)
 
 ### 2026-11-21 · Modelling · On a smaller body, bands keep their size and the rows below give it back
 Larian's gnome camp clothes keep torso bands, collars and cuffs at 0.9–1.1 of human size. The body
@@ -367,7 +379,8 @@ their height, so the waistband button no longer fitted. Laid out again at the ha
 column, walk the quad grid: the next vertex down is the neighbour that shares no face with the last
 edge. An angle-based walk missed 66 seat vertices.
 - Evidence: [measured] gnome plan §10; `tools/layout_dorothy_fly.py`
-- Status: open
+- Status: folded into the skill's references/other-bodies.md (§3, "Bands, rows and crowding") and
+  references/failure-modes.md (2026-11-22)
 
 ### 2026-11-21 · Tooling · Refit failure modes at the centre line and in the crotch
 Four new refit behaviours, from the gnome's lower clothes:
@@ -383,7 +396,7 @@ Four new refit behaviours, from the gnome's lower clothes:
   softly by distance (1 mm). One carrier crossed the other piece (34 pairs); a hard switch folded the
   loops (17–19).
 - Evidence: [measured] gnome plan §10; `tools/refit_to_body.py` (`untangle`, `keep_sides`, `CARRY_BLEND`)
-- Status: open
+- Status: folded into the skill's references/other-bodies.md §4 and references/failure-modes.md (2026-11-22)
 
 ### 2026-11-21 · Tooling · Check false positives on new bodies: quads, far faces, fixed heights
 Three check fixes from the gnome. Each leaves Body Types 1 and 2's results unchanged.
@@ -395,7 +408,7 @@ Three check fixes from the gnome. Each leaves Body Types 1 and 2's results uncha
 - A fixed height can't pick out a ring that tilts on another body. The stocking's fold ring is now
   the ring next to its open edge.
 - Evidence: [measured] gnome plan §10 "Rest check"
-- Status: open
+- Status: folded into the skill's references/other-bodies.md §5 and references/failure-modes.md (2026-11-22)
 
 ### 2026-11-21 · Skinning · A gnome's ankle flexes up to 45° in her run; test boots with her loops
 Her run flexes the ankle up 45° (33° in 0.1 s frames), her sprint 32°, against 19° in Body Type 1's
@@ -404,7 +417,8 @@ in her 27–33° frames (up to 548 pairs, 3 mm deep). `check_dorothy_boot_poses.
 now poses the boots with a loop's frames.
 - Evidence: [measured] `projects/dorothy/review/gnome-plan.md` §9 "Stage B results";
   `review/gnome/stageB-boot-poses.json`
-- Status: open
+- Status: folded into the skill's references/skinning.md ("Test in poses") and docs/outfit-art-workflow.md ("Bodies
+  fitted so far") (2026-11-22)
 
 ### 2026-11-21 · Skinning · Parts that touch need the same weights
 The lace-up's top hooks sit 0.4 mm from their washers. The refit already moves them as one solid
@@ -413,7 +427,7 @@ every ankle bend they crossed: 211 face pairs in her sprint. Averaging the weigh
 rigid group over 6 mm (`PAIR_SMOOTH`) brought that to 18. Global eyelet smoothing didn't help: it
 traded the crossings for facings ones.
 - Evidence: [measured] `tools/skin_dorothy_boots.py` `PAIR_SMOOTH`; gnome plan §9
-- Status: open
+- Status: folded into the skill's references/skinning.md ("Give one weight function to parts that meet") (2026-11-22)
 
 ### 2026-11-21 · Skinning · In a deep knee bend the thigh comes down onto a tall boot's collar
 In her run and sprint (knee 140°), the back of the red boot's collar (0.16–0.17 m up) sat up to 8.9 mm
@@ -421,7 +435,7 @@ inside the back of her thigh. Her own thigh crosses her own calf in the same fra
 pairs), so the contact comes from the animation. A different weighting of the boot wouldn't remove
 it. Count the body's own thigh-on-calf crossing before blaming a collar's weights.
 - Evidence: [measured] gnome plan §9 "Stage B results"; `review/gnome/stageB-red-boot-poses.json`
-- Status: open
+- Status: folded into the skill's references/other-bodies.md §6 ("Count the new body's own self-crossings") (2026-11-22)
 
 ### 2026-11-21 · Fitting · Shrunk boots need pushing off a foot that didn't shrink
 A gnome's foot is as tall as Body Type 1's (the body's top along the foot: 21–60 mm on both), so
@@ -435,7 +449,7 @@ unpushed upper and then applying the same push gave 386 and 310 lacing crossings
 the pushed upper, it gave 107 and 100.
 - Evidence: [measured] `projects/dorothy/review/gnome-plan.md` §9; `tools/refit_to_body.py`
   `keep_off`, `--foot-clear`
-- Status: open
+- Status: folded into the skill's references/other-bodies.md (§3, "Footwear") and references/failure-modes.md (2026-11-22)
 
 ### 2026-11-21 · Fitting · Scale a piece's hardware by one factor, not part by part
 Scaling each rigid part by the shrink of the body under it gave the lace-up's eyelets ×0.73–1.24 and
@@ -443,7 +457,8 @@ the shorts' buttons ×0.76–1.03, and a buckle's frame (×0.94) and prong (×1.
 pairs. Parts built alike should stay alike: give the piece the median of its parts' scales
 (`--rigid-scale=piece`), and a ribbon one width ratio along its length.
 - Evidence: [measured] `projects/dorothy/review/gnome-plan.md` §9
-- Status: open
+- Status: folded into the skill's references/other-bodies.md (§3, "Hardware"), SKILL.md ("Lessons that hold on every
+  outfit") and references/failure-modes.md (2026-11-22)
 
 ### 2026-11-21 · Game data · Larian's gnome boots are about 0.6 as tall, soles included
 Six vanilla boots (`ARM_Footwear_Leather_C/D/E`, `_Cloth_A`, `_Metal_A/C`), UV-matched between HUM_F and GNO_F:
@@ -453,7 +468,8 @@ shorter. So the foot rule that kept Derethee's soles on Body Type 2 is wrong for
 platform dwarfed a lace-up whose shaft followed her half-length shin: a clog, with its lacing squeezed from
 90 mm to 29 mm.
 - Evidence: [measured] `reference/game/vanilla/gnome-compare/`; `projects/dorothy/review/gnome-plan.md` §9
-- Status: open
+- Status: folded into docs/outfit-art-workflow.md ("Gnome and halfling females"), the skill's
+  references/other-bodies.md (§3, "Footwear") and SKILL.md ("Lessons that hold on every outfit") (2026-11-22)
 
 ### 2026-11-21 · Skinning · Gnome women run with the knee bent to 140°
 Her own loops bend the knee much further than Body Type 1's: run 140° (Body Type 1: 101°), sprint 142° (117°), walk
@@ -461,7 +477,8 @@ Her own loops bend the knee much further than Body Type 1's: run 140° (Body Typ
 first showed skin, at 95°, so test a gnome fit with her run and sprint, not the human loops.
 - Evidence: [measured] `python tools/anim_poses.py reference/game/anims/GNO_F_Rig_DFLT_LOCO_<loop>.dae GNO_F`;
   `projects/dorothy/review/gnome-plan.md` §8
-- Status: open
+- Status: folded into the skill's references/skinning.md ("Test in poses"), SKILL.md ("Lessons that hold on every
+  outfit") and docs/outfit-art-workflow.md ("Bodies fitted so far") (2026-11-22)
 
 ### 2026-11-21 · Tooling · The public blender-skills set adds nothing for BG3 outfits
 `arjun988/blender-skills` (MIT, 95 skills, commit 904f095) holds short guides for any game engine (Unreal,
@@ -472,7 +489,7 @@ review renders use Standard). Its broad triggers (texture, UV, cloth, garment) w
 `bg3-outfit-blender` in this repo. Not worth importing [mine].
 - Evidence: read 2026-11-21: cloth-sim, uv-workflow, texture-workflow, rigging, character-artist, qa-review and
   `references/reference-image-match.md` in full, the rest skimmed
-- Status: open
+- Status: nothing to fold: the set has nothing to import; this entry is the record (2026-11-22)
 
 ### 2026-11-21 · Tooling · The body map's skeleton warp can't carry a body with shorter limbs
 `tools/body_map.py` warps one body onto the other with each bone's rest-to-rest transform, which is rigid. Between
@@ -484,7 +501,7 @@ lands on the other body's. The gnome map then anchored 93.0% and turned 24 trian
 the crotch); 99.8% of faces lie within 1.3 mm of her surface. Off by default, so the released HUM_FS map reproduces.
 - Evidence: [measured] `python tools/body_map.py HUM_F GNO_F [--bone-scale]`, 2026-11-21;
   `projects/dorothy/review/gnome-plan.md` §3, §8
-- Status: open
+- Status: folded into the skill's references/other-bodies.md §2 and references/failure-modes.md (2026-11-22)
 
 ### 2026-11-21 · Game data · The gnome female body is Body Type 1's base mesh; Larian's gnome camp clothes are refits
 `GNO_F_NKD_Body_A` has Body Type 1's 8,044 welded vertices, 16,068 triangles, 82 bones and 12 hide codes, and 96%
@@ -493,14 +510,15 @@ material, so one texture set serves both. Their small details move with the body
 torso keep 0.9–1.1 of their size, and 30–39 mm details on the trouser legs shrink to 0.5–0.75 in every axis.
 - Evidence: [measured] `reference/game/vanilla/gnome-compare/` (HUM_F/GNO_F_CLT_Shirt_A, _Pants_C);
   `projects/dorothy/review/gnome-plan.md` §3
-- Status: open
+- Status: folded into docs/outfit-art-workflow.md ("Bodies fitted so far", "Gnome and halfling females") and the
+  skill's references/other-bodies.md §1 (2026-11-22)
 
 ### 2026-11-21 · Tooling · `reference --bodies` rewrites the bodies manifest with only the bodies named
 `python outfit.py reference --bodies GNO_F` replaced `reference/game/bodies/manifest.json` with one GNO_F record;
 the HUM_F record went. The extracts themselves stay. Name every body you need in one call, or treat the manifest
 as the last call's record.
 - Evidence: [measured] the manifest before and after, 2026-11-21
-- Status: open
+- Status: folded into docs/windows-workflow.md ("Fit and skin original art"); a code fix is proposed (2026-11-22)
 
 ### 2026-11-20 · Toolkit and release · The mod.io status call can hang; read the release from the Toolkit
 `bg3_modio` status for Derethee sent no response for 30 minutes and was aborted, which blocked the session. The
@@ -508,7 +526,7 @@ mod.io ID and uploaded version are in the Toolkit workspace's `meta.lsx` (`Publi
 Mods-folder pak that Publish wrote, so take the release record from those. Leave the live file and visibility
 as "not read" until the call works or the user checks the page.
 - Evidence: `docs/validation.md`, "Derethee Body Type 2 text, 1.1.0.4"
-- Status: open
+- Status: folded into the skill's references/release.md §3 and references/failure-modes.md (2026-11-22)
 
 ### 2026-11-20 · Skinning · Test with the game's own run: the gait poses bend the knee too little
 The pose check's walk and stride bend the knee 35° and 60°. BG3's female run loops bend it 95° (Body Type 2)
@@ -921,7 +939,8 @@ Models.pak under SharedDev. Divine exports their sampled local joint matrices to
 an animation-only Collada file, whose visual scene is empty. Apply these through
 the original model joint hierarchy rather than expecting an imported skeleton.
 - Evidence: ignored `reference/game/companion-promo/anims/`, `pose.py`, `extracted.json`
-- Status: local rendering research; no game test implied
+- Status: folded into the bg3-character-render skill (SKILL.md stage 2, references/character-data.md §1)
+  (2026-11-22); local rendering research, no game test implied
 
 ### 2026-11-20 · Tooling · Extract individual game virtual textures with LSLib
 A virtual-texture resource gives `GTexFileName`, a hash. Its first hexadecimal
@@ -934,14 +953,16 @@ For accessories the layers are albedo, normal and physical; skin uses CLEA,
 normal and HMVY. PowerShell can call the .NET API
 directly; VTexTool.exe itself is a builder, not an extraction command.
 - Evidence: ignored `reference/game/companion-promo/read_vt.ps1`, `vt/textures.json`
-- Status: extracted Shadowheart/Karlach hair accessories and Karlach body maps
+- Status: folded into the bg3-character-render skill (references/character-data.md §2) (2026-11-22); extracted
+  Shadowheart/Karlach hair accessories and Karlach body maps
 
 ### 2026-11-20 · Character materials · Body tattoo atlas has five rows
 `Skin_Atlas_Body_UNI_Tattoo_A_MSK1` is 4096 × 5120: four columns and five rows.
 The head makeup atlas has four rows. Reusing its 0.25 UV scale on the body atlas
 selects the wrong markings. Karlach uses BodyTattooIndex 4 and intensity 0.8.
 - Evidence: extracted texture dimensions; `reference/game/companion-promo/render.py`
-- Status: used for local companion renders
+- Status: folded into the bg3-character-render skill (SKILL.md stage 3, references/character-data.md §5)
+  (2026-11-22); used for local companion renders
 
 ### 2026-11-20 · Promotional renders · Pose matrices must use updated parent transforms
 Setting every pose bone matrix in sequence without a dependency update can use
@@ -950,7 +971,8 @@ desired global matrices first, then derive each matrix_basis using the desired
 parent, its rest matrix and the bone rest matrix. This keeps hierarchy updates
 independent of evaluation timing.
 - Evidence: ignored `reference/game/companion-promo/pose.py`; successful companion idle renders
-- Status: used in local rendering helper; the rule folded into the skill's `references/blender-recipes.md` §3a (2026-11-20)
+- Status: folded into the skill's references/blender-recipes.md §3a (2026-11-20) and the bg3-character-render
+  skill (SKILL.md stage 4) (2026-11-22); used in the local rendering helper
 
 ### 2026-11-20 · Character renders · Use the actual head shader, including its atlas
 The first companion renders used flat skin colours and the universal makeup atlas.
@@ -960,7 +982,8 @@ roughness; evaluating it with the actual material/origin presets recovers freckl
 lips and makeup directly. Do not substitute flat tinting for this calculation.
 - Evidence: ignored `reference/game/companion-promo/shaders/CHAR_Skin_Head_v3_1.asm`,
   `bake_face_shader.py`, `Shadowheart-shader.json`, `baked-faces/`
-- Status: incorporated in the revised companion renders; user likeness review pending
+- Status: folded into the bg3-character-render skill (SKILL.md stage 3, references/character-data.md §4)
+  (2026-11-22); incorporated in the revised companion renders; the user's likeness review is still pending
 
 ### 2026-11-20 · Character renders · Native eye masks and encoded normal blue matter
 Karlach's actual eye material binds cat-eye region/parts/iris-normal maps. The first
@@ -971,4 +994,6 @@ decodes it with `2*B-1`. The earlier extra `0.5+0.5*B` remap caused bright artif
 on Karlach's face. Native neutral face poses replace the manual jaw closure.
 - Evidence: ignored `reference/game/companion-promo/shaders/CHAR_Eye_Parallax*_1.asm`,
   `bake_face_shader.py`, `render.py`, `renders/*-face-native-B.png`
-- Status: incorporated into companion render correction; shader lighting remains a Blender approximation
+- Status: folded into the bg3-character-render skill (SKILL.md stage 3, references/character-data.md §4–§5)
+  (2026-11-22); incorporated into the companion render correction; shader lighting remains a Blender
+  approximation

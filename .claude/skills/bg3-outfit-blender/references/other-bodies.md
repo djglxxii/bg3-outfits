@@ -1,83 +1,149 @@
 # Adding a body: carry a finished outfit to another body
 
-How this repo fits a finished outfit to a second vanilla body, keeping its topology and UVs so one
-texture set serves both. Derethee's Body Type 2 fit (HUM_F to HUM_FS, 2026-11-20) is the worked
-example: `projects/dorothy/review/body-type-2-plan.md` records every stage, from plan to in game
-(§9–§17). The measured differences between the two bodies are in `docs/outfit-art-workflow.md`,
-"Body Type 2 (HUM_FS) against HUM_F". This file is the method.
+How this repo fits a finished outfit to another vanilla body, keeping its topology and UVs so one
+texture set serves every body. This file is the method, for any body. The measured facts about each
+body are in `docs/outfit-art-workflow.md` §1, "Bodies fitted so far". Derethee's three fits are the
+worked examples, each recorded stage by stage from plan to in game:
+
+| Body | What made it hard | Plan |
+| --- | --- | --- |
+| Body Type 2 (HUM_FS) | The same size class, fuller and about 12% taller; no shoulder twist bones | `projects/dorothy/review/body-type-2-plan.md` |
+| Gnome female (GNO_F) | 32% shorter, unevenly: shins half as long, feet as tall as Body Type 1's | `projects/dorothy/review/gnome-plan.md` |
+| Halfling female (HFL_F) | The gnome's skeleton with more girth; only 71% of her UVs match Body Type 1's | `projects/dorothy/review/halfling-plan.md` |
+
+All three passed in game (Derethee 1.1.0.3, 1.1.0.6 and 1.1.0.10, `docs/validation.md`). The user plans
+dwarf, githyanki and half-orc females next (2026-11-22). Sort each new body against the finished ones
+with §1's questions before anything moves.
+
+Contents: the principles · 1. Plan and classify the body · 2. Map the bodies · 3. A rule for each piece
+· 4. The field and its corrections · 5. Check and review · 6. Skin on the new body · 7. Cloth on the new
+body · 8. Export and build · 9. In game
 
 Tools (body-independent unless named after an outfit):
-- `tools/body_map.py`: a vertex-for-vertex map between two bodies that share a base mesh.
+- `tools/body_map.py <SOURCE> <TARGET> [--bone-scale]`: a vertex-for-vertex map between two bodies that
+  share a base mesh. It reads no other flags. With fewer than two body names (`--help` included) it
+  rebuilds the default HUM_F to HUM_FS map over the local copy, so read its docstring instead.
 - `tools/refit_to_body.py`: carries an item's pieces through the map and saves a workbench for the
   target body. Its docstring explains each option.
-- `tools/keep_layer_clear.py`: keeps a layer's gap over a piece rebuilt after the refit, or a
-  piece's two halves apart.
+- `tools/keep_layer_clear.py`: keeps a layer's gap over a piece rebuilt after the refit (`--under=
+  --over=`), a piece's two halves apart (`--halves=`), and moves rigid riders whole (`--rigid=`).
 - `tools/anim_poses.py`: poses the rig from a vanilla animation (`skinning.md`, "Test in poses").
-- Per outfit: the create, skin and export scripts take `--body=<BODY>`. So do `fit_<outfit>_colliders.py`
-  and `bake_<outfit>_thigh_tails.py`, as `body=`.
+- Per outfit: the create, skin and export scripts take `--body=<BODY>`; `fit_<outfit>_colliders.py`,
+  `bake_<outfit>_thigh_tails.py` and `preview_<outfit>_cloth.py` take `body=`. Derethee adds
+  `layout_dorothy_fly.py` (bands and hardware rows at one scale, §3), `clear_dorothy_lacing.py`
+  (crowded hardware and laces, §4), and pose checks that run a body's own loops
+  (`check_dorothy_outfit_poses.py anim=`, `check_dorothy_boot_poses.py anims=`).
 
 ## The principles
 
-These held at every stage of the Body Type 2 fit. Read them before choosing how to move a piece.
+These held at every stage of all three fits. Read them before choosing how to move a piece.
 
-- **Move a piece by what it is.** Fitted cloth follows the body. Things with their own size keep it:
-  hardware, strap widths, soles, platform heights, cords and lace lengths. A piece built by rules is
-  rebuilt by those rules.
+- **Start from the nearest finished body.** Refit from the body the outfit was designed on, with the
+  options of the finished fit nearest the new body: the same skeleton, the same size class, similar
+  loops. Every check then compares with the source body's tested numbers. The halfling has the
+  gnome's skeleton, so she was carried from Body Type 1 with the gnome's options and few tool changes
+  [agreed: halfling plan §7]. Carrying her from the finished gnome fit would have added her residue to
+  the gnome's.
+- **A body isn't a scaled copy of another.** Its regions change by different amounts. The gnome is
+  32% shorter, but her shins are 52% shorter and her torso 15%, while her feet keep their height and
+  her bust its width. Measure each region, and look at how Larian moved its own clothes to that body
+  before deciding what keeps its size.
+- **Move a piece by what it is.** Fitted cloth follows the body. A piece built by rules is rebuilt by
+  those rules. Things with their own size (hardware, strap widths, soles, platform heights, cords and
+  lace lengths) keep it on a body of about the same size. On a much smaller body they scale together,
+  one factor per piece (§3).
 - **Everything follows what it sits on.** Hardware, trims and facings follow their carrier piece,
   not the body. Skinning has the same rule ("on another piece").
 - **Measure against the source body, not against zero.** Each gap, crossing count and weight zone
   is compared with the same place on the source body. The target body's own folds and stretch are
   its residue, and they get named, not fixed.
 - **Count crossings after every geometric step**, per piece and between the pieces of an item, and
-  on every triangulation of each face. Clearance and stretch checks don't see folds.
+  on every triangulation of each face. Clearance and stretch checks don't see folds. Clear the rest
+  crossings before the next stage (§5).
 - **Smoothing has biases.** A smoothed field undershoots bulges, and smoothing along each piece
   separately moves stacked layers by different amounts. Correct the first; avoid the second.
+- **Leave the released bodies alone.** A rule added for a new body is off for the bodies already
+  released, or does nothing where it never applies, and their weights and meshes rerun byte for byte.
+  Prove it each time (the gnome's drape blend: Body Types 1 and 2 unchanged over 30 pieces, 0.000000).
 
-## 1. Plan
+## 1. Plan and classify the body
 
 Agree on these with the user, as for a new outfit (SKILL.md, stage 1):
 - **Who wears the new body's mesh.** Read the equipment races and the parent's race map
   (`docs/windows-workflow.md`, "Race map"). A body reached through `DefaultParent` isn't always that
   body: a female half-orc wears the Human Strong Female mesh and clips badly, because her own body
-  differs (Derethee 1.1.0.3, `docs/validation.md`). List the characters the user will test with.
-- **What changes between the bodies.** Measure before planning:
-  - the bone set (HUM_FS has no `Shoulder_Twist_L/R`)
-  - the joints and landmarks the create and skin scripts use
-  - the hide regions. Body Type 2's `knees` mask ends 36 mm below the knee joint, against 21 mm on
-    Body Type 1, so more visible thigh skin lies in the band that folds.
-  - the body's cloth collider set
-  - where proportions change unevenly. Body Type 2's shoulder joints sit 41% further out, its feet
-    are 30% longer, and the body is 12% taller.
+  differs (Derethee 1.1.0.3, `docs/validation.md`). Subraces may share one equipment race: forest,
+  deep and rock gnomes wear one fit, and lightfoot and strongheart halflings another. List the
+  characters the user will test with.
+- **The design calls.** On a body of another size, ask how hardware and ribbons scale before the
+  first piece moves. For the gnome the options were: keep the source sizes; scale each part evenly by
+  how much the body shrinks around it, shape kept; or squash with the body, as Larian's gnome camp
+  clothes do. The user chose the second, then one scale per piece (gnome plan §7, §9).
 - **The route.** Refit (one topology, one texture set) or rebuild per body (new UVs and textures).
-  The refit costs texel density: Derethee's dropped 11–14% on every piece, still above the 1,300
-  floor.
+  A refit changes texel density: Body Type 2's dropped 11–14% on every piece, still above the 1,300
+  floor. On a smaller body it rises.
+
+**Classify the body.** Answer these before planning the stages. Each answer picks a tool option or
+names a stage's risk. Record the measurements in `docs/outfit-art-workflow.md` §1, so the next body
+can be compared with every finished one.
+
+| Question | Measure | Decides | So far |
+| --- | --- | --- | --- |
+| Is it the source's base mesh? | welded vertices, triangles, hide codes, shared UV positions | whether `body_map.py` pairs it (§2) | Body Type 2 and the gnome: Body Type 1's counts. The halfling: 31 more vertices and 71% of the UVs, still 93.5% anchored |
+| Does it share a finished body's skeleton? | every joint against each fitted body's | whose options to start from | the halfling's joints lie within 0.24 mm of the gnome's |
+| How does each region's length change? | joint heights; thigh, shin, torso, arm and foot | `--bone-scale` (§2); hardware and sole scale, bands and crowding (§3) | gnome: shin −52%, thigh −40%, torso −15%, foot height the same |
+| How does its girth change? | hips, waist, thighs and the gap between them, the bust point and depth | the halves (§4), the cups' form check (§5), drapes between pieces (§6) | halfling: hips 383 mm (Body Type 1: 373) on the gnome's height; thighs 48 mm apart (62) |
+| Where do its hide regions end? | each code's boundary against its joint | hem cover (§3), skin through legwear (§6) | the `knees` mask ends 21, 36, 24 and 7 mm below the knee joint (Body Types 1 and 2, gnome, halfling) |
+| How far do its own loops bend? | knee, ankle and thigh swing in walk, run and sprint; the idle's arm angle | the poses to test and the tunings to start from (§6, §7) | knee in the run: 101°, 95°, 142°, 138° |
+| What is its vanilla collider set? | spheres and radii | whether cloth tails stay cloth (§7) | the gnome's chest sphere is Body Type 1's 0.15 m on a body 0.68 as tall |
+| What did Larian change on its own clothes? | vanilla camp clothes and boots on both bodies, matched by UV | what keeps its size (§3) | gnome boots about 0.6 as tall, soles included; torso bands 0.9–1.1; small leg details 0.5–0.75 |
 
 ## 2. Map the bodies
 
 Two bodies that share a base mesh can be paired vertex for vertex. HUM_F and HUM_FS do: the same
 vertex and triangle counts and the same 12 hide codes, but a different vertex order and about 2,100
 quads split along the other diagonal. HUM_M and HUM_MS share 95% of their UV positions, so they
-probably map too. HUM_F and HUM_M share 34%; a map between them would need another method.
+probably map too. HUM_F and HUM_M share 34%; a map between them would need another method. A body
+with only part of the base mesh can still map: the halfling's feet have 742 vertices whose UVs
+neither Body Type 1 nor the gnome has, and the map filled them instead of anchoring them.
 
 Connectivity alone can't pair them: growing across shared edges paired 40% with 4,400 conflicts.
 `tools/body_map.py HUM_F HUM_FS` seeds with UV-unique vertices checked against a skeleton warp,
 grows best first, anchors only pairs whose neighbours land within the partner's two-ring, and fills
 the rest harmonically onto the target surface.
 
-Gate: report the share paired and anchored, and how far the mapped faces lie from the target
-surface. HUM_F to HUM_FS: 92% anchored, one turned triangle, 99% of faces within 1.3 mm.
+**Bones of other lengths need `--bone-scale`.** The skeleton warp moves each vertex rigidly with its
+bone, which can't shorten a shin to half. The first gnome map anchored 81.6%, turned 446 triangles
+over, and put Body Type 1's shin and ankle on her sole. With `--bone-scale` each bone's move also
+stretches along its segment, so its child joint lands on the other body's (gnome plan §8). It is off
+by default, so the released Body Type 2 map reproduces.
 
-## 3. Choose a rule for each piece
+Gate: report the share paired and anchored, the triangles turned over, and how far the mapped faces
+lie from the target surface. The gnome's gate: at least 90% anchored, a handful turned, 99% of faces
+within about 1.5 mm [mine, from Body Type 2's numbers].
+
+| Map from HUM_F | Anchored | Turned over | Faces within 1.3 mm |
+| --- | --- | --- | --- |
+| HUM_FS | 92% | 1 | 99% |
+| GNO_F, `--bone-scale` | 93.0% | 24 | 99.76% |
+| HFL_F, `--bone-scale` | 93.5% | 6 | 99.79% |
+
+The turned triangles so far lie on fingertips, under the toes (the boots take the foot rule there),
+and as slivers at the front of the crotch. Check the crotch seam when the lower clothes are carried
+(§4, "Untangle the crotch").
+
+## 3. A rule for each piece
 
 | Piece | Rule | Option |
 | --- | --- | --- |
 | Fitted cloth on the skin | Carried through the map, then one field smoothed in space across the whole item (§4) | `--spatial=<collection>:<sigma>`, `--body-clear` |
-| A piece laid out by design rules (a corset's cup seams, panel lines) | Rebuilt on the new body by its own rules, with the mesh kept | the create script's `--body= --keep-mesh` |
+| A piece laid out by design rules (a corset's cup seams, panel lines, neckline) | Rebuilt on the new body by its own rules, with the mesh kept | the create script's `--body= --keep-mesh` |
 | A layer lying on its own piece (placket, cords, facings) | Rides the rest of its piece | `--layers=<piece>:<regions>` |
-| A piece on another piece (facings, laces, eyelets on facings) | Carried by its carrier's motion | `--carriers=<child>:<carrier>` |
-| Hardware (buttons, studs, clips, eyelets, bow knots) | Rigid islands with their size kept. Islands that touch move as one solid | `--rigid=<collection>[:<regions>]` |
-| Straps and ribbons threaded through hardware | Keep their width; their length follows the body | `--ribbons=<piece>[:<regions>]` |
-| Footwear | The foot rule: a straight-line fit for the foot, the sole kept | `--foot=<collection>:<sole>` |
+| A piece on another piece (facings, laces, eyelets on facings) | Carried by its carrier's motion. Sewn to two pieces, by both, blended by distance | `--carriers=<child>:<carrier>[+<carrier>]` |
+| Hardware (buttons, studs, clips, eyelets, bow knots) | Rigid islands, shape kept. Islands that touch move as one solid. Size kept on a body of about the same size; one scale per piece on a smaller one | `--rigid=<collection>[:<regions>]`, `--rigid-scale=piece` |
+| Straps and ribbons threaded through hardware | Width kept, or one width ratio along the ribbon on a smaller body; length follows the body | `--ribbons=<piece>[:<regions>]` |
+| Bands under hardware (waistband, fly) | Laid out at the hardware's scale; the rows below take the difference | `layout_dorothy_fly.py --scale= [--buckle-to-belt]` |
+| Footwear | The foot rule. On a much shorter body, Larian's heights, then the upper pushed off the foot | `--foot=<collection>:<sole>`, `--foot-height=`, `--foot-clear=` |
 
 **Rebuilding a designed piece.** Carried, a piece laid out by rules is bent by the body's
 reshaping. Larian's Body Type 2 moves the inner breast outward: a line 60 mm out on Body Type 1 lands
@@ -91,6 +157,12 @@ breast. Rebuild it instead:
 First prove the source piece still rebuilds exactly from its script (Dorothy's corset: 0.0000 mm).
 After the rebuild, push the layers above clear of it with `keep_layer_clear.py --under= --over=`.
 
+Key each rule to the new body's own landmark, and measure its margin. A neckline whose heights are
+mapped down the front midline lands where the sternum is, but the breast's height against the
+sternum differs by body. The gnome's neckline came out 25 mm above her nipple (Body Type 1: 14.9);
+the halfling's only 6 mm, under the 8 mm cover test. Keyed to her own nipple
+(`create_dorothy_corset.py --neck-by-breast`), 13.9 mm (halfling plan §12).
+
 **Hardware.** Lift it off what's under it *after* the rigid fit, each part as a solid; lifted
 before, a garter clip went back into the stocking. Lift along the normal of the nearest surface
 under the part, turned to the part's side. The mean of a closed part's own normals is close to
@@ -98,6 +170,19 @@ zero, so it is noise: a clip plate went 1 mm into its own button. Take floors on
 above that surface: a vertex beside a strap's edge reads as "under" it. Islands closer than 0.6 mm
 [mine] share one rotation but keep their own centre. Fitted as one solid, a top eyelet and hook
 0.43 mm apart touched in ankle bends; fitted separately, they touched at rest.
+
+- **On a smaller body, scale hardware by one factor per piece.** Scaled by the shrink of the body
+  under each part, the gnome's eyelets came out ×0.73–1.24 and her buttons ×0.76–1.03, and a buckle's
+  frame (×0.94) and prong (×1.07) crossed in 44 face pairs. Parts built alike stay alike: each piece
+  takes the median of its parts' scales (`--rigid-scale=piece`: eyelets ×0.93, buttons ×0.85, studs
+  ×0.89, garter clips ×0.81). A ribbon takes one width ratio along its length (garters ×0.78)
+  (gnome plan §9).
+- **Hardware that threads a ribbon takes the ribbon's scale.** A buckle threads a belt, and the
+  refit keeps the belt's width, so a wider body makes the belt longer, not taller. Scaled by the
+  body's stretch, the halfling's buckle came out ×1.127, sank into the belt and stood a third larger
+  than her ×0.86 buttons; the gnome's ×1.004 only hid it. Set the source's buckle on the belt in the
+  belt's own frame, scaled by the belt's height ratio (`layout_dorothy_fly.py --buckle-to-belt`:
+  ×0.965, the source's 0.29 mm gap, no crossings; halfling plan §11).
 
 **Straps.** `--ribbons` finds the edges across a strap from its quad grid: walk across a quad's
 opposite edges again and again, and the pair whose walk is longer in metres lies across. Those
@@ -112,10 +197,70 @@ below the ground and grew 30% longer. The foot rule:
 - everything at or below the sole's rim keeps its height, so the outsole stays flat and the
   platform keeps its height
 - above the rim, height over the rim grows by the feet's own height ratio
-- a smoothstep by height (0.10 to 0.17 m [mine]) hands over to the body's field for the shaft
+- a smoothstep by height (0.10 to 0.17 m on Body Type 2 [mine]) hands over to the body's field for the
+  shaft
+
+On a much shorter body:
+- **Follow Larian's heights, soles included.** Larian's gnome boots are about 0.6 as tall: ×0.5–0.8
+  within 40 mm of the ground, ×0.55–0.75 up the shaft. Their shaft tops keep their share of the shin,
+  and the feet get about 12% shorter (six vanilla boots matched by UV, gnome plan §9). Kept at 66 mm,
+  Derethee's platform turned the lace-up into a clog and squeezed its lacing from 90 to 29 mm.
+  `--foot-height=0.6` applies Larian's ratio, with the handover higher up (0.16–0.26 m on the gnome).
+- **Then push the upper off a foot that didn't shrink.** The gnome's foot is as tall as Body Type 1's,
+  so ×0.6 heights pressed the instep and heel counter into it (102 vertices, up to 5.4 mm inside her
+  leg). `--foot-clear=<boots>:<stockings>` pushes each upper out until it keeps its source gaps over
+  the body and over the stockings, smoothed on the body and held at the sole's rim. The facings,
+  laces and eyelets ride on the pushed upper. Two dead ends: an open layer (a stocking that ends at
+  the ankle) reads as 30–40 mm deep below its edge, so count its gap only where a point lies over one
+  of its faces; and carrying the lacing on the unpushed upper, then pushing it the same way, left 386
+  and 310 lacing crossings at rest, against 107 and 100.
 
 Gate for footwear: lowest point at z 0, the same contact points as the source, the same platform and
-heel heights, and no boot point inside the visible leg.
+heel heights (or Larian's ratio of them), and no boot point inside the visible leg.
+
+**Bands, rows and crowding.** Where a body's regions shrink by different amounts, pieces that keep
+their size crowd the ones that don't.
+- **Bands keep their size; the rows beside them give it back.** Larian's gnome clothes keep torso
+  bands, collars and cuffs at 0.9–1.1 of human size. The gnome map shrank Derethee's waistband to
+  26.8 mm (Body Type 1: 44) under a belt and buckle that kept their height, so its button no longer
+  fitted. Laid out again at the hardware's scale (×0.852: 37.6 mm), with the rows below taking the
+  difference, everything fitted (`layout_dorothy_fly.py --scale=`; gnome plan §10). To find each
+  column, walk the quad grid: the next vertex down is the neighbour that shares no face with the last
+  edge. An angle-based walk missed 66 seat vertices.
+- **Measure the room between stacked pieces, not only each piece's gap to the body.** The gnome's
+  front from the navel up is ×0.55–0.59 of Body Type 1's, but the belt (×0.96) and the waistband kept
+  their size. The space from the corset's hem to the belt at the side went from 55 to 23 mm, and the
+  side lace came to drape over the belt (gnome plan §11). Its skin then needs the drape rule (§6).
+- **Compare neighbours' scales in each direction.** The halfling's lacing came out 0.57 of Body Type
+  1's height while her hooks scaled 0.90, so the bow loops and lace ends sat down on the top hooks:
+  350 hook-against-lace pairs at rest, against the gnome's 100 (halfling plan §15). Expect the top
+  hooks, under the bow, to crowd first, and clear them as in §4.
+- **A strip between two rows must clear what tops out between them: solve bottom-up.** The corset's
+  lace places each row clear of the shorts and belt at the row's own height. On the gnome the belt's
+  top edge fell between the last two rows, and the straight strip between them crossed it (122 face
+  pairs). Moving each upper row only as far as the strip, at its troughs, needs to pass the edge gave
+  rows 2.6–12.5 mm over the belt and no crossings. Dead end: pushing the upper row out as far as the
+  belt reaches anywhere down to the next row put it 14–18 mm off the skin (Body Type 1: 2.5–8; gnome
+  plan §11).
+- **Hardware sits on its baked shadow.** The texture keeps the source's layout. The gnome map
+  stretches her front unevenly (×0.55 mid-front, about 1.0 at the bottom), so evenly spaced fly
+  buttons sat 3–15 mm off their shadows, and a dark blob showed between two. Lay the rows under the
+  hardware at one scale, blended into the map's scale beyond the last part, and put each part on its
+  texture anchor (gnome plan §10). Check hardware against its UV spots, not only its spacing.
+
+**Cover and symmetry on the new body.**
+- **A hem over a masked region: test the gap itself, on the new body's own boundary.** Each body's
+  mask boundary is authored on its own, so a carried hem doesn't keep its cover. The gnome's shins
+  mask ends 10–16 mm above the ankle at the front, and the stocking hem covered it by 1.0 mm at rest
+  (Body Type 1: 8.0). Measure the holes: masked triangles whose normal ray meets neither the garment
+  nor visible skin, sampled inside each triangle, not only at centroids (`shin_holes_mm2`). On her,
+  holes up to 20 mm² in 6 of 135 frames, all hidden by the flexed foot in renders. A 9 mm lowering
+  cleared half and stretched the knit by 27%, so it was parked (gnome plan §10).
+- **A mirrored part on a body that isn't symmetric: test its mirror image too.** Derethee's cup cords
+  are laid on the left and mirrored, but the shell's right half is laid on the body's own right side.
+  On the gnome the mirrored right cord cut a cup face (4 pairs; none on Body Types 1 and 2). The
+  cord's lift test now checks its mirror image against the shell and lifts both where either cuts
+  (`create_dorothy_corset.py`, `lay_cord`).
 
 ## 4. The field and its corrections
 
@@ -130,7 +275,8 @@ clearance moved 1–2 mm at most. 6 mm left the corset at 40; 10 mm moved the fr
 **Keep mirrored halves mirrored.** Make the field mirror-symmetric (average each point with its
 mirror point's value, mirrored). Otherwise seam vertices drift off x = 0, the checker joins the
 halves into one UV island and reports thousands of folded triangles (8,024 on Derethee). Weld within
-1 µm, not 0.1 µm: the belt's halves meet at copies 0.26 µm apart.
+1 µm, not 0.1 µm: the belt's halves meet at copies 0.26 µm apart. Vertices on the mirror plane keep
+x = 0 through every later step: one 0.02 mm off it gave the gnome 184 "folded" UV triangles.
 
 **Push back out where smoothing pulled in.** A mean undershoots a peak. On Body Type 2's trapezius,
 deltoid and breast side, the cups, vest shoulder and shoulder tails came to 1 mm off the skin, where
@@ -141,11 +287,29 @@ own nearest body point, over a few passes, outward only. Layers over one spot th
 Two dead ends: pushing each point along its own nearest normal (the normals part in the crotch, and
 the shorts folded, 92 pairs), and a mean taken at each point itself (close layers drifted apart).
 
+**Untangle the crotch.** The clearance push can fold the crotch into slivers (the gnome's shorts, 12
+new pairs). `--untangle=<piece>` moves the vertices of newly crossing faces, and their neighbours, to
+their neighbours' centroid until nothing crosses (2 rounds on the gnome; gnome plan §10).
+
+**Keep each half on its side at the spine.** In the spine's groove the body normals point across the
+centre line, so the push carries each half over (the gnome's belt, 24 pairs, 0.02 mm). The refit
+puts back any vertex beside the centre line that changed sides (`keep_sides`).
+
+**A piece sewn to two others takes both as carriers,** blended softly by distance (1 mm,
+`CARRY_BLEND`). With one carrier, the gnome's belt loops crossed the other piece (34 pairs); a hard
+switch between the two folded the loops (17–19).
+
 **Put back the smallest gaps.** Each piece keeps at least its smallest source gap off the body, and
 each rigid part over its piece (1 mm at most [mine]). Smoothing had brought a stocking to 0.08 mm
 off the ankle (0.72 on the source). A part threaded through or wrapped by a piece takes no floor
 from it: measured against the strap folded over its bar, a garter clip asked for 7.6 mm. Where a part
 can't move out, press the cloth in under it, as cloth gives under a clip.
+
+**Test clearance in every direction.** A trim that hangs over another piece (the corset's lace over
+the belt) keeps its gap by rays cast out from the torso axis at each row's height. Where a row lands
+level with the lower piece's top edge, the ray grazes over it: on the halfling a face cut the belt's
+rim (9 pairs) and a vertex rested 0.1 mm on top of it. Check crossings and the nearest distance to
+surfaces facing up as well, and push out until both clear (6 rounds of 0.5 mm; halfling plan §12).
 
 **Lift a layer off another with a taper in space**, about 8 mm [mine]. Lifting only the crossing
 faces' vertices folded the facings into themselves (32 pairs). Tapering over mesh neighbours was
@@ -155,6 +319,36 @@ worse (285 pairs): a separate keeper loop over the strap stayed put.
 bridging seam. Body Type 2's thighs pinched the shorts' leg panels beside the crotch seam from a
 4.17 mm gap to 0.30, and they crossed in pelvis twists. `keep_layer_clear.py --halves=<piece>` pushes
 the halves back to their source gap, along x, up to 4 mm [mine].
+
+**Clear crowded hardware and laces by moving as little as possible.** Squeezed lacing crowds its
+hardware. This order cleared the gnome's lace-ups from 149 crossing faces to 0, and every pose got
+better (crossing pairs 20,744 to 8,015; `tools/clear_dorothy_lacing.py`, gnome plan §14):
+1. Rigid parts (hooks, washers) step out of the surface under them, whole.
+2. Laces near a moved part move with it, tapering.
+3. Laces still crossing lift outward along the carrier's normal, tapering along the lace's edges.
+   Measured in space, the taper lifts the strand underneath too.
+4. A tube folded on itself in a tight bend relaxes toward its neighbours' mean; lifting it only moves
+   the fold.
+5. A rigid part still piercing a slanted lace slides along its surface.
+
+Weights, UVs and topology stay. Pushing laces off each part along that part's own normal sent them
+into the next part. Three refinements from the halfling (halfling plan §15):
+- **A lace caught under a hook's tip moves square to its span,** never outward. Laces are meant to
+  sit under the tip, and lifting them pushed them up into it: lace centres went from 1.6–2.6 mm above
+  the facing to 4.0–5.1, and 138 faces still crossed. Move the lace ring by ring (whole
+  cross-sections, so the tube keeps its shape), from the centre of the hook part it crosses (post, tip
+  or washer) toward the span's nearest point, never into the upper. Work from the span, not the ring
+  centres: a 6.4 mm span ran through a tip while both its rings stood 2.5 mm clear. Dead ends: sliding
+  the hooks (no move within 3 mm along and 3 mm out cleared them), pushing away from the nearest
+  surface (it pointed along the span), and re-seating the laces where Body Type 1 has them (558 lace
+  pairs).
+- **Part a sub-millimetre graze across the plane.** The halfling's right heel tab had one side-wall
+  triangle 0.14 mm through its own back face. Relaxing it toward its neighbours moved a vertex
+  1.85 mm; moving the stray vertices just across the other face's plane cleared it with 3 vertices
+  and 0.46 mm at most.
+- **Lift a rigid rider whole.** `keep_layer_clear.py --under=<piece> --over=<rider> --rigid=<rider>`
+  moves each part by its vertices' mean push, so its shape is kept (a halfling stud on the vest: the
+  smallest gap went from −0.03 to 0.15 mm; halfling plan §12).
 
 ## 5. Check and review
 
@@ -169,11 +363,36 @@ After every refit run, print and compare with the source body:
   part: in the first refit, before hardware followed its carrier, 15 of 26 studs sank into the vest)
 - soles flat on the ground
 
+**Each stage ends at zero crossings at rest.** The export gate (`check_garment.py`, "no
+self-intersecting faces") fails any face crossing another at rest, even one a stage review accepted.
+The gnome's boots stage judged 262 lacing pairs at rest (up to 1.9 mm) like the crossings Body Type
+1's lacing has in motion, and her export then stopped on 149 faces (gnome plan §9, §14). Count on the
+item's pieces joined, as the exporter joins them. Crossings in poses may stay if they look right.
+
+**When a check fails only on the new body, test the check first.** Three false alarms on the gnome,
+each fixed without changing Body Types 1 and 2's results (gnome plan §10):
+- Self-intersection tested on quads: a twisted quad's own split can cross a surface the exported
+  triangles don't. `check_garment.py` now tests loop triangles.
+- "Inside the body" from the nearest visible face at any distance: on short shins the foot's faces
+  come within 5 cm of the calf. The vertex must now lie over the face.
+- A ring picked by a fixed height: it tilts on another body. The stocking's fold ring is now the ring
+  next to its open edge.
+
+In one-off render and check scripts, mask hide regions with `skinlib.hidden_by_code` (within ±2.5).
+Blender reads the feet and thighs codes as 151 and 184 (the docs give 150.5 and 185), so an exact
+match on 150 misses the feet: a frame render showed bare toes through the boots.
+
 Review against the form the garment should show, not only against defects. The user judges a
 garment by the body under it ("this is where the breasts are, so that area needs to show that
 form"). Slices and a dip map found no hollow in the first Body Type 2 cups, yet they bridged the
 breast at 7–17 mm instead of following it at the cups' 5 mm. Measure what the cloth does over the
 body part beneath it, at its design offset. Render each stage beside the source body.
+
+**Aim close-ups at what the check reports, from where it can be seen.** A front view of the
+halfling's sprint showed no difference between two lace blends. A close-up aimed at the check's
+reported crossing, looking up from below the corset's hem, showed the belt through the lace. Pick
+before-and-after frames by the measure for the side the camera shows: the run frame with the most
+skin showing in total bared the right knee, and the left-knee shot showed nothing (halfling plan §13).
 
 ## 6. Skin on the new body
 
@@ -193,26 +412,75 @@ Rerun the skin scripts with `--body=<BODY>` against the new body and its own arm
 - **A cord or trim over a steep weight change follows its shell.** Under Body Type 2's fuller bust,
   the cup-seam cord's nearest skin points and the shell's carry different weights. Copying the skin,
   it crossed the shell in a forward bend (76 pairs); following the shell, 4 pairs, 0.48 mm deep.
-- **Re-tune smoothing per body.** Twelve smoothing passes behind the knee kept Body Type 1's stocking
-  clean in walk; on Body Type 2 they pulled the stocking off the skin it should follow, and thigh
-  skin showed through when running. Four passes kept walk clean and halved the skin showing (the
-  plan's §17).
+- **Where the body is short, its weights change fast: smooth the layers offset from it.** On the
+  gnome (torso about 0.6 of Body Type 1's height) the vest's lower front folded on itself in
+  bend-forward (92 pairs) and side-bend (39), and the corset's cup cord crossed its cups (up to 150
+  pairs). A garment 4 mm off the skin turns on a wider radius than the skin. Smoothing the vest's
+  weights there (8 passes) and letting the cord follow its shell cleared both (gnome plan §12).
+- **Size a drape's blend from the body's deepest fold.** A trim that drapes over another piece takes
+  that piece's weights where it touches (`skinning.md`, "Blend between kinds by distance"). How far
+  the blend reaches depends on how close the two come in this body's own loops. The halfling's sprint
+  folds her waist until the corset's hem comes down onto the belt: with the gnome's 12 mm reach the
+  lace crossed the belt in every sprint frame (up to 270 pairs, 5.7 mm). 25 mm cleared it [mine];
+  40 mm pulled the lace into her body (77 pairs). Try two or three reaches against the loops, and
+  check the far one against the body as well as the piece below (halfling plan §13).
+- **Copied weights carry the shares of the skin they copy.** When a boot's height blend tops out below
+  the body's feet seam ring, the upper above it copies the nearest visible skin, which at the front is
+  the ring at the ankle, not the foot. That ring's shin share differs by body (gnome 0.52–0.58,
+  halfling 0.70–0.73), and the halfling's toe box rode into the sole in a 35° ankle flex (132 pairs).
+  Scaling the copied share to the gnome's tested 0.53 below the ring cleared it (2 pairs;
+  `skin_dorothy_boots.py` `LEG_SCALE`, halfling plan §10). Dead end: copying the hidden foot's own
+  skin, which creased under the lacing (self-crossings 822).
+- **Bodies with one skeleton can play each other's loops.** Running each body's loops on the other's
+  boots separates an animation cause from a weight cause in one run.
+- **Re-tune smoothing per body, starting from the body whose loops bend nearest.** Twelve smoothing
+  passes behind the knee kept Body Type 1's stocking clean in walk; on Body Type 2 they pulled the
+  stocking off the skin it should follow, and thigh skin showed through when running. Four passes kept
+  walk clean and halved the skin showing (Body Type 2 plan §17). The halfling's walk bends the knee
+  90° (the gnome's 73°), close to Body Type 2's run, so she took Body Type 2's 4 passes, not the
+  gnome's 12: 12–14% less skin behind the knee in walk, run and sprint (halfling plan §13).
 - **Count the new body's own self-crossings** in each pose, to separate "the clothes got worse" from
   "this body folds more". Body Type 2's toes cross at rest, its fingers in arms-forward-90, and its
-  hip crease in sit (158 pairs against Body Type 1's 96).
+  hip crease in sit (158 pairs against Body Type 1's 96). In the gnome's run and sprint (knee 140°),
+  a tall boot's back collar sat up to 8.9 mm inside her thigh, and her own thigh crosses her calf in
+  the same frames (41–43 pairs), so that contact comes from the animation (gnome plan §9).
 
-Gate: as stage 4, plus the game's run and sprint loops (`skinning.md`, "Test in poses"), with every
-pose compared with the source body's numbers.
+Gate: as stage 4, plus the body's own walk, run and sprint every 0.1 s, for the clothes and the boots
+(`skinning.md`, "Test in poses"), with every pose compared with the source body's numbers. The
+synthetic poses miss what a body's own gait does: the gnome's walk and run moved her shoulder blades
+far enough to sink the bow knots 30 mm into her shoulders, which no synthetic pose showed (gnome plan
+§12).
 
 ## 7. Cloth on the new body
 
 - **Refit the colliders to the new body** (`fit_<outfit>_colliders.py body=<BODY>`) and size them from
   the moving limb (`skinning.md`, "Cloth parts").
+- **A size sweep isn't smooth: judge its ends and the resting look.** The halfling's deltoid stands
+  6.6 mm out of her fitted shoulder sphere, under the 8 mm rule, yet her raised arm took the shoulder
+  tails 3.0 mm in (4 vertices, 5 frames). +1.5 and +2.6 mm cleared the side raise but sent one vertex
+  5.3 mm into the bent arm. +3.6 mm cleared every move, but the tails' ends flicked out from the arm at
+  rest (p95 23.4 mm off the skin, against 11.5). Weigh the resting look, which players see most,
+  against a brief dip. She shipped as fitted (halfling plan §14).
+- **The body's vanilla collider set doesn't scale with it.** The gnome's has Body Type 1's 0.15 m chest
+  sphere on a body 0.68 as tall. Her thigh tails sit 17–24 mm inside her vanilla leg capsules (Body
+  Type 1: 34–44), so tails that hug a leg can't be cloth on her either and ship skinned in the dropped
+  shape (gnome plan §13). Read each body's set before deciding.
 - **Drop baked shapes again on the new body.** A free tail near the leg hangs by its pin and gravity;
   the leg capsules sat 4–17 mm inside the stocking, and no tail vertex came within 4 mm of one. A
   body that tapers more below the pin hangs the tails further off the leg (Body Type 2: 25.7 mm
-  median off the stocking, against 16.8). The drop keeps edge lengths within 0.2%, so the UVs need no
-  re-spacing.
+  median off the stocking, against 16.8). Body Type 2's drop moved the tails up to 24 mm, the
+  gnome's 11 mm.
+- **Compare edge lengths before and after every drop.** Body Types 1 and 2 kept every tail edge within
+  0.2%, and the gnome within 0.91%. On the halfling's fast-tapering thigh, 54 of 736 edges at the pin
+  line changed by more than 0.2%, up to +6.8% (0.44 mm), where the free part turns away from the
+  pinned part. That small a change keeps the UVs; a larger one needs
+  `retarget_dorothy_tail_uvs.py` (halfling plan §14).
+- **Preview the cloth in the body's own idles.** Measure each body's idle arm angle from its game
+  animation before trusting a stand-in pose. Body Type 1's standing idle holds the upper arm 76–78°
+  below level, and the preview's stand-in gives 76. The gnome's still idle holds her right hand on the
+  hip, with the upper arm 15–18° below level, which no symmetric stand-in shows; held there, her right
+  shoulder tails lie along the top of the arm. `preview_<outfit>_cloth.py anim_idle=<dae>` holds an
+  idle as a static pose, with shots of both shoulders (gnome plan §13).
 - **Check the drop reproduces.** Rerunning it on the source body's pre-drop file gave the released
   numbers exactly, and 300 frames settled the same as 150.
 
@@ -226,12 +494,13 @@ pose compared with the source body's numbers.
 - **Leave the source body's files alone.** A re-export of an unchanged mesh differs only in tangents
   (1e-4, solver noise). Keep the committed GLB, so the release stays what was tested.
 - Add the body to `bodies` in each `outfit.json`, and its collider set to `art/cloth_collider.json`.
-  Bodies that read one texture file share one DDS and one TextureBank entry, so the second body costs
-  only its GR2s (Derethee: 110 MB before the builder fix, 59.2 MB after).
+  Bodies that read one texture file share one DDS and one TextureBank entry, so each further body
+  costs only its GR2s (Derethee: 110 MB before the builder fix, 59.2 MB after, with two bodies).
 - Raise the version before any sync or deploy (SKILL.md, stage 8).
 
 ## 9. In game
 
-Test each body with the characters named in the plan, plus one source-body character, to show
-nothing changed for her. Ask about running as well as walking: the back of the knee is where a
-second body shows what the gait poses miss.
+Test each body with the characters named in the plan; one character per equipment race is enough,
+since subraces share one (§1). Then look at a character of each body already released, to show nothing
+changed for them. Ask about running as well as walking: the back of the knee is where a second body
+shows what the gait poses miss.

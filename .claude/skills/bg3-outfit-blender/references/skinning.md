@@ -43,14 +43,33 @@ Library: `scripts/skinlib.py` (`import skinlib as sl`). Worked examples:
 **Limit the source.** `keep(tri, centre)` decides which body triangles a piece may read: each leg
 piece its own leg (by side), nothing below the neck the arms or hands, nothing the skin a mask hides
 (`sl.hidden_by_code(body.data, codes)`). Without limits the nearest skin can be the other thigh or a
-hand.
+hand. `hidden_by_code` matches each code within ±2.5: Blender reads the feet and thighs codes as 151
+and 184 (the docs give 150.5 and 185), so an exact match misses them. Reuse it in one-off scripts too.
 
 **Blend between kinds by distance.** A frill hanging off shorts takes the shorts' weights within
 2 mm and the thigh's from 12 mm, smoothstep between (`sl.add` and `sl.finish` on the dicts).
+- **A trim that drapes over another piece takes that piece's weights where it touches.** The
+  corset's side lace hangs from the corset (Chest and Spine2) and comes down over the belt (Spine2 and
+  Spine1). On its own weights it crossed the belt in every bend. Blended to the belt's within 2 mm and
+  its own from 12 mm [mine], the gnome's lace × belt in bends went from up to 156 pairs (5.2 mm) to 0–3
+  (`DRAPE_BLEND` in `tools/skin_dorothy_outfit.py`). Measure the distance at the body's own positions,
+  so a body where the two never come close keeps its weights exactly. The reach depends on the body's
+  deepest fold (`other-bodies.md` §6).
 
 **Give one weight function to parts that meet.** Dorothy's sole and upper share one function of
 position, so the welt seam moves as one and the heel block comes out Ankle-only (rigid) without a
 special case.
+- **Rigid parts that touch need the same weights too.** The lace-up's top hooks sit 0.4 mm from their
+  washers. The refit moves them as one solid, but weighted each on its own they crossed in every
+  ankle bend (211 pairs in the gnome's sprint). Averaging the weights within each rigid group over
+  6 mm (`PAIR_SMOOTH` in `tools/skin_dorothy_boots.py`) brought that to 18. Smoothing every eyelet
+  instead traded those crossings for crossings with the facings.
+- **Read a rigid part's weights where it sits.** One copy point for several parts can lie somewhere
+  else. Both shoulder bows' knots took one centre, at the back of the neck, so every knot was Chest_M
+  0.95 while the vest under each is Scapula 0.67. That passed in game on Body Types 1 and 2, but the
+  gnome's walk and run move the shoulder blades enough to sink the knots up to 30 mm into her
+  shoulders. Per-side knots (`KNOT_PER_SIDE`, as the thigh bows already had) fixed it; the rule is on
+  for the new bodies only, so the released ones keep their weights.
 
 ## The fit to a bending surface
 
@@ -95,7 +114,10 @@ example. They were tried in game from 1.0.0.8 to 1.0.0.12, and `docs/validation.
   move but lifts the resting tails off the arm, so sweep the size and look at both. `bulge_mm=` grows
   a joint sphere until no skin in its capsule's end tenth stands out more than that. Body Type 1's
   set already meets 6 mm as fitted. On Body Type 2, 8 mm grew the shoulder sphere 3.6 mm and brought
-  the raise to 0.9 mm, with the idle tails 11 mm off the skin (median) against 7.4 before.
+  the raise to 0.9 mm, with the idle tails 11 mm off the skin (median) against 7.4 before. Meeting the
+  rule isn't proof, and a sweep isn't smooth: the halfling met 8 mm as fitted and still dipped 3 mm,
+  and some larger sizes made it worse. Compare the sweep's clean ends and the resting tails
+  (`other-bodies.md` §7).
 - **Fit circles robustly.** A slice that holds only part of a limb's ring fits a wider circle (one
   forearm slice of 67 mm among 49–53). The fitter drops slices more than 4 mm and 3× the median off
   the radius line [mine].
@@ -108,7 +130,10 @@ example. They were tried in game from 1.0.0.8 to 1.0.0.12, and `docs/validation.
   drop's shape is set by where the pin ends, and a leg that tapers more below it hangs the tail
   further off. Settle against capsules: dropped against the stocking mesh itself, the tails were held
   6–9 mm off it even beside the pin, a solver artefact (`collide=stocking` keeps the option; don't
-  ship it). The drop keeps edge lengths within 0.2%, so the UVs need no re-spacing.
+  ship it). Compare edge lengths before and after every drop: Body Types 1 and 2 kept them within
+  0.2%, but a fast-tapering thigh stretched the halfling's pin row up to 6.8% (`other-bodies.md` §7).
+- **Preview the drop in the body's own idle,** not only a stand-in pose (`preview_dorothy_cloth.py
+  anim_idle=<dae>`): the gnome's still idle holds a hand on the hip.
 
 ## Bind
 
@@ -132,24 +157,31 @@ summaries and fit misfits as `OUT` lines.
    - Remove hidden regions from the body before counting (keep only triangles not in the mask's
      codes). The remaining body has open ends: limit any inside test to about 1 cm, or a sole below a
      shin's open end counts as "inside".
-   - **Add the game's own motion.** The synthetic gait poses bend the knee far less than the game
+   - **Add the body's own motion.** The synthetic poses bend the joints far less than the game
      does, so a garment that passes them can still clip in game. Derethee passed stride on Body Type
-     2, and the user then saw skin through the stockings behind the knee when running.
+     2, and the user then saw skin through the stockings behind the knee when running. Each body has
+     its own loops, and they differ more between bodies than any synthetic pose covers. Measure the
+     new body's first (`other-bodies.md` §1); the numbers per body are in `docs/outfit-art-workflow.md`
+     §1, "Bodies fitted so far".
 
-     | Pose or animation | Knee bend, max |
-     | --- | --- |
-     | `standard_poses` walk / stride | 35° / 60° |
-     | vanilla female walk loop | 66° |
-     | vanilla female run loops (Body Type 2 / 1) | 95° / 101° |
-     | vanilla female combat sprint | 117° |
+     | Pose or loop | Knee bend, max | Ankle flexed up, max |
+     | --- | --- | --- |
+     | `standard_poses` walk / stride; `foot_poses` | 35° / 60° | 25° |
+     | walk loops (Body Type 2, gnome, halfling) | 66°, 73°, 90° | 15° (gnome), 27° (halfling) |
+     | run loops (Body Types 2 and 1, halfling, gnome) | 95°, 101°, 138°, 142° | 22° (Body Type 1), 40–45° (halfling, gnome) |
+     | sprint loops (Body Type 2, gnome, halfling) | 117°, 142°, 145° | 32–35° |
 
      `tools/anim_poses.py` samples a vanilla animation and poses the workbench rig with it; the
-     outfit pose check and renders take `anim=<dae>` and `times=` (recipes §3a). Run the run and sprint
-     loops' deepest frames for anything worn on the legs.
+     outfit pose check and renders take `anim=<dae>` and `times=` (recipes §3a), and the boot check
+     `anims=tag:<dae>,…`. Run each body's walk, run and sprint every 0.1 s for anything worn on the
+     legs, and its walk and run for anything on the shoulders: the gnome's moved her shoulder blades
+     enough to sink bow knots 30 mm into her shoulders, which no synthetic pose showed.
    - **For tight legwear, measure the skin that shows, not just crossings.** Count the visible body
      triangles the garment covers at rest whose posed normal no longer meets it within 30 mm, per
-     frame, in mm² (Derethee's stage G, `body-type-2-plan.md` §17). Crossing counts in the knee fold
-     grew while the exposed area halved.
+     frame, in mm² (Derethee's stage G, `body-type-2-plan.md` §17; `skin_exposed_mm2`, with the back of
+     the knee split out). Crossing counts in the knee fold grew while the exposed area halved. Over a
+     hem that should cover a masked region, count the holes the same way (`shin_holes_mm2`,
+     `other-bodies.md` §3).
 3. Compare every pose with rest. Count the body's own self-crossings in the same poses
    (`check_dorothy_outfit_poses.py` reports them as `body self`): HUM_F crosses itself behind the
    knee, at the front hip crease and arm into chest, and a garment on the skin there follows it. That

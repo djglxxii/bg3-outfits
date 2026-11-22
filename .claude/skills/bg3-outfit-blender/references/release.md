@@ -53,18 +53,26 @@ brief: what to deliver, what to attach, a shared prompt, and the checks after ge
 ## 2. Player-facing text
 
 - **Name bodies the way the game does.** Write "Body Type 1 humans, elves, half-elves, drow and
-  tieflings", never internal keys like `HUM_F`. That goes for tooltips (the `description` in
-  `outfit.json` and `loot.json`, changed under the existing handles), the Mod Manager text and
-  the listing.
+  tieflings", never internal keys like `HUM_F`. Say "female gnomes" and "female halflings", not
+  "gnome women" (the user, 2026-11-22); Body Types 1 and 2 stay numbered. That goes for tooltips (the
+  `description` in `outfit.json` and `loot.json`, changed under the existing handles), the Mod Manager
+  text and the listing.
+- **Plan the summary's room for the next body.** Each new body needs a cut somewhere in the
+  250-character summary: Derethee's reached 247 with Body Type 2 and has been reworded for each body
+  since. Write the next body's wording when you write the current one.
 - **Which bodies wear a HUM_F mesh.** The builder copies the parent's race map, so these bodies
   reach the HUM_F mesh through `DefaultParent` Human Female:
   - Elf and drow females share one equipment race.
   - Half-elf and tiefling females.
 
-  Human, elf, tiefling and half-elf women (Shadowheart) were seen wearing Derethee. Every other
-  body shows the parent's vanilla look: males; Human Strong Female and with it half-orc,
-  dragonborn and strong-tiefling females; githyanki, dwarf, halfling and gnome females. Name
-  only bodies seen in game. Say plainly when one is inferred, until someone looks.
+  Human, elf, tiefling and half-elf women (Shadowheart) were seen wearing Derethee. Name only bodies
+  seen in game. Say plainly when one is inferred, until someone looks.
+- **Bodies with their own mesh.** A body with its own equipment race shows the parent's vanilla look
+  until the outfit has a mesh fitted for it. Then that mesh replaces its entry in the race map.
+  Subraces share one race: forest, deep and rock gnomes wear `GNO_F`; lightfoot and strongheart
+  halflings wear `HFL_F`. Derethee's were seen in game on 1.1.0.6 and 1.1.0.10 (`docs/validation.md`).
+  Still vanilla on Derethee: males, and dragonborn, githyanki and dwarf females. The user plans dwarf,
+  githyanki and half-orc females next (2026-11-22).
 - **Which bodies wear a HUM_FS mesh** (Body Type 2). Camp items' race maps name Human Strong
   Female directly, so a fitted `HUM_FS` replaces that entry.
   - Body Type 2 humans, elves, drow and half-elves name it directly (player templates
@@ -119,7 +127,10 @@ mod.io takes mods only from Larian's Toolkit. Once a mod has a Toolkit project:
      was there.
    - The only allowed differences: no top-level `.loca`, a re-saved `GUI/metadata.lsf`, and
      `meta.lsx`. `meta.lsx` gains the next build number, the pak's MD5, two `Script` entries and
-     `PublishHandle`.
+     `PublishHandle`. Its `FileSize` is the previous pak's size, not this one's.
+   - Read what's installed from the Mods-folder pak itself (its date and size, or its `meta.lsx`),
+     not from the profile. The profile once read 1.1.0.4 while the pak was still 1.1.0.3's Publish
+     Local: 1.1.0.4 had been synced but never published locally.
    - Check the logo is byte-identical to `art/modio`, and read the tooltip text.
 4. **Raise the profile entry.** In `modsettings.lsx`, set the module's `ModuleShortDesc` to the
    pak's `Version64` and the meta's `MD5`, with BG3 and the Toolkit closed.
@@ -134,7 +145,9 @@ mod.io takes mods only from Larian's Toolkit. Once a mod has a Toolkit project:
    `meta.lsx`. The next sync keeps the handle and takes the version from the build. Then:
    - audit the uploaded pak the same way
    - back up that pak, since the next Publish Local replaces it
-   - record the `PublishHandle`, read from the workspace's `meta.lsx`
+   - record the `PublishHandle`, read from the workspace's `meta.lsx`. Don't wait on mod.io's status
+     call (`bg3_modio` status once hung for 30 minutes): take the release record from `meta.lsx` and
+     the pak, and leave the live file and visibility as "not read" until the user checks the page
    - finish the page with the workflow's steps 8–11
 
 `Version64` is `major << 55 | minor << 47 | revision << 31 | build`; 1.0.0.28 is

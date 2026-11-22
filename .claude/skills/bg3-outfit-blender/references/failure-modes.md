@@ -84,6 +84,9 @@ Where each fact comes from:
 | A dark halo round an icon, or magenta blocks in it | Resizing on straight alpha, or Pillow's DXT5 writer | The builder resizes on premultiplied alpha, refills clear pixels and compresses with texconv (`docs/windows-workflow.md`, "Custom inventory icons") | Bagception |
 | The Mod Manager card lacks the cover or the full description | Both appear only once the mod is on mod.io; locally the card shows `mod_publish_logo.png` and the summary | Expected before release (More Hirelings 2) | MoreHirelings |
 | The mod.io page keeps the old image after a new upload | The page's logo is stored on mod.io, apart from the pak's `mod_publish_logo.png` | Upload the new image on the website too | Bagception |
+| The profile names a build the game doesn't have | The profile entry was raised for a build that was synced but never published locally (Derethee 1.1.0.4) | Read what's installed from the Mods-folder pak itself: its date and size, or its `meta.lsx` | tested |
+| A Publish Local's `meta.lsx` `FileSize` doesn't match its pak | The Toolkit writes the previous pak's size there | Expected; don't use it to identify the pak (every Publish Local since 1.1.0.6) | tested |
+| `bg3_modio` status never answers | The mod.io status call can hang (30 minutes once) | Take the release record from the workspace's `meta.lsx` and the uploaded pak; leave the live file and visibility "not read" until the user checks the page | tested |
 
 ## Blender
 
@@ -124,18 +127,39 @@ Where each fact comes from:
 | Objects loaded from another blend can't be found by name afterwards, with no error | `bpy.data.libraries.load` replaced the names in the list given to `into.objects` with the objects | Pass a copy: `into.objects = list(names)` (recipes §6) | tested |
 | Numbers read from a Divine glTF are nonsense (UVs, positions) | The attributes are interleaved in one buffer view with a 72-byte stride, and the reader ignored `byteStride` | Read with the stride, or load the file in Blender (recipes §6) | tested |
 | A game animation poses the rig stretched or twisted | Pose matrices set without updated parent transforms, or the DAE expected to carry its own skeleton (it holds only bone tracks) | Pose parents first with an update after each, taking the hierarchy and bind pose from the body's glTF (`tools/anim_poses.py`, recipes §3a) | tested |
+| A script argument passed through `tools/bin/blender.cmd` fails with "'C:' is not recognized" | `cmd` reads a pipe character (`\|`) as a pipe, even inside quotes | Use another separator in script arguments (`~`) | tested |
 
 ## Refit to another body
 
-Method: `other-bodies.md`. Evidence: `projects/dorothy/review/body-type-2-plan.md`, cited by section.
+Method: `other-bodies.md`. Evidence: the plans in `projects/dorothy/review/`, cited by section:
+`body-type-2-plan.md` (BT2), `gnome-plan.md` (gnome) and `halfling-plan.md` (halfling).
 
 | Symptom | Cause | Fix | Source |
 |---|---|---|---|
-| Soles end below the ground and grow longer | The body's field carried the sole with the longer foot (Derethee: 7 mm under, 287 → 325 mm) | The foot rule: an affine foot fit with everything at or below the sole's rim keeping its height (`--foot`, §10) | tested |
+| Soles end below the ground and grow longer | The body's field carried the sole with the longer foot (Derethee: 7 mm under, 287 → 325 mm) | The foot rule: an affine foot fit with everything at or below the sole's rim keeping its height (`--foot`, BT2 §10) | tested |
 | Studs and eyelets sink into the piece they sit on | Hardware moved with the body's field while its carrier piece, smoothed along its own mesh, moved differently (15 of 26 studs, 26 of 52 eyelets) | Carry hardware and trims by their carrier's motion (`--carriers`, `--rigid`) | tested |
-| Layers fold through each other after the refit (a shell and its facing) | Exact offsets off the skin where the body's closest point jumps (crotch, under the bust); Blender's Surface Deform does the same | One displacement field smoothed in space across the item's pieces (`--spatial=<collection>:0.008`, §11) | tested |
-| Thousands of "folded" UV triangles in the check after a refit | Seam vertices drifted off x = 0, so the checker joined the halves into one UV island | A mirror-symmetric field, and welds within 1 µm (§11) | tested |
-| Cloth comes to 1 mm off the skin over a bulging muscle or the breast | A smoothed field undershoots peaks | Push back out to each vertex's source gap, defined on the body (`--body-clear`, §12) | tested |
-| A designed panel line bends into an arch, or a panel covers the form it should show | The body's reshaping carried the layout (the inner breast moves outward on Body Type 2) | Rebuild the piece by its own rules on the new body with its mesh kept (`--body= --keep-mesh`, §13) | tested |
-| A piece's two halves cross beside a bridging seam | The fuller new body squeezed them toward the midline | `keep_layer_clear.py --halves=<piece>` (§14) | tested |
+| Layers fold through each other after the refit (a shell and its facing) | Exact offsets off the skin where the body's closest point jumps (crotch, under the bust); Blender's Surface Deform does the same | One displacement field smoothed in space across the item's pieces (`--spatial=<collection>:0.008`, BT2 §11) | tested |
+| Thousands of "folded" UV triangles in the check after a refit | Seam vertices drifted off x = 0, so the checker joined the halves into one UV island | A mirror-symmetric field, and welds within 1 µm (BT2 §11) | tested |
+| Cloth comes to 1 mm off the skin over a bulging muscle or the breast | A smoothed field undershoots peaks | Push back out to each vertex's source gap, defined on the body (`--body-clear`, BT2 §12) | tested |
+| A designed panel line bends into an arch, or a panel covers the form it should show | The body's reshaping carried the layout (the inner breast moves outward on Body Type 2) | Rebuild the piece by its own rules on the new body with its mesh kept (`--body= --keep-mesh`, BT2 §13) | tested |
+| A piece's two halves cross beside a bridging seam | The fuller new body squeezed them toward the midline | `keep_layer_clear.py --halves=<piece>` (BT2 §14) | tested |
 | A strap's end cap or keeper is left behind when the strap is narrowed | The cap is its own island, sharing positions but not vertices | Weld coincident vertices for the width solve | tested |
+| The body map puts the shin on the sole and turns hundreds of triangles over | The skeleton warp moves each vertex rigidly with its bone, and the target's bones are shorter (gnome: 81.6% anchored, 446 turned) | `body_map.py --bone-scale` (gnome §8) | tested |
+| A boot reads as a clog on a short body, its lacing squeezed to a third | The foot rule kept the sole and platform heights on a shin half as long | Larian's heights, soles included (`--foot-height=0.6`, gnome §9) | tested |
+| A shrunk boot's instep and heel sit inside the foot | The foot didn't shrink in height | `--foot-clear`, counting an open layer's gap only over its faces (gnome §9) | tested |
+| A piece's hardware comes out in mixed sizes; a buckle's frame and prong cross | Each part scaled by the body under it | One scale per piece (`--rigid-scale=piece`, gnome §9) | tested |
+| A buckle comes out oversized and sunk into its belt | It took the body's stretch, which lengthens the belt instead of widening it | Set it on the belt at the belt's height ratio (`layout_dorothy_fly.py --buckle-to-belt`, halfling §11) | tested |
+| A waistband button no longer fits its band | The map shrank the band under hardware that kept its size | Lay the band out at the hardware's scale, the rows below taking the difference (`layout_dorothy_fly.py --scale=`, gnome §10) | tested |
+| A dark blob shows between buttons | The buttons moved off their baked shadows | Lay the rows under them at one scale and put each part on its texture anchor (gnome §10) | tested |
+| A lace strip crosses a belt between two of its rows | Each row was placed clear at its own height only | Solve the rows bottom-up, each as far as the strip needs (gnome §11) | tested |
+| A mirrored part cuts the shell on one side only | The body isn't symmetric, and the shell's right half follows the body | Test the mirror image too, and lift both (gnome §11) | tested |
+| The crotch folds into slivers after the clearance push | The push packs vertices between the legs | `--untangle=<piece>` (gnome §10) | tested |
+| A piece's halves cross at the spine by a hair | The body's normals in the spine's groove point across the centre line | `keep_sides` in the refit (gnome §10) | tested |
+| Belt loops cross one of the two pieces they're sewn to | They were carried by one piece only | Both carriers, blended over 1 mm (`--carriers=<loops>:<a>+<b>`, gnome §10) | tested |
+| The export stops on crossings at rest that a stage review accepted | The stage was gated like a pose, not at zero at rest | Clear rest crossings at the stage that makes them, on the joined pieces (gnome §14) | tested |
+| A lace lifted off a hook ends up inside the hook's tip | Laces sit under the tip by design, and the lift pushed them up into it | Move the lace ring by ring, square to its span, never into the upper (halfling §15) | tested |
+| "Inside the body" or folds reported only on a new body | The check itself: quads, the nearest face at any distance, or a ring at a fixed height | Test the check first (other-bodies.md §5; gnome §10) | tested |
+| Bow knots sink into the shoulders in a short body's walk | Both knots read one weight source at the back of the neck | Per-side knot weights (`KNOT_PER_SIDE`, gnome §12) | tested |
+| A boot's toe box rides into its sole in an ankle flex | The upper copied the ankle ring's skin, whose shin share is higher on this body | Scale the copied share to a tested body's (`LEG_SCALE`, halfling §10) | tested |
+| A draping trim crosses the piece below in the body's sprint | Its blend's reach was sized for another body's folds | Try two or three reaches against the body's own loops (`DRAPE_BLEND`, halfling §13) | tested |
+| A larger shoulder collider makes the resting tails flick out | A size sweep isn't smooth | Compare the sweep's clean ends and weigh the resting look; the halfling shipped as fitted (halfling §14) | tested |

@@ -220,6 +220,12 @@ python outfit.py reference --bodies HUM_F HUM_M HUM_FS HUM_MS --blend
 python outfit.py blender reference/game/bodies/HUM_F/HUM_F_reference.blend
 ```
 
+Name every body you need in one call: `--bodies` rewrites `reference/game/bodies/manifest.json`
+with only the bodies named (`--bodies GNO_F` left one record; the other bodies' extracts stay).
+Bodies of other races are fitted by refitting a finished outfit (the skill's
+`references/other-bodies.md`); their measurements are in `docs/outfit-art-workflow.md` §1,
+"Bodies fitted so far".
+
 Save your own work under the project's `art/source/`, and keep vanilla geometry
 as a local fitting reference. Model the garment on the matching body; transfer
 weights from the high-detail body and use its armature. Preserve bone names,

@@ -38,7 +38,7 @@ animation, and which techniques work, whatever the garment. An outfit's numbers 
 python .claude/skills/handbook-fold/scripts/handbook.py list
 ```
 
-It prints the entries whose status isn't "folded into ...", grouped by area, with line numbers
+It prints the entries whose status isn't "folded into ..." or "nothing to fold: ...", grouped by area, with line numbers
 (`--all` adds the folded ones). Read every open entry in full, and the evidence it links: a plan
 section, a `docs/validation.md` section, a script's docstring. The entry is a pointer; the evidence
 holds the detail you need to state the rule correctly.
@@ -128,12 +128,14 @@ python .claude/skills/handbook-fold/scripts/handbook.py mark <statuses.json>
 python .claude/skills/handbook-fold/scripts/handbook.py list
 ```
 
-`mark` changes only the status blocks and keeps the file's line endings (the handbook uses CRLF). It
+`mark` changes only the status blocks and keeps the file's line endings, CRLF or LF. It
 refuses a key that matches no title or several. Run `list` afterwards: if another session appended
 entries meanwhile, they must still be there.
 
 Status forms: `folded into the skill's references/skinning.md ("Cloth parts") and references/failure-modes.md (2026-11-20)`;
 `folded into docs/outfit-art-workflow.md ("Body Type 2 (HUM_FS) against HUM_F") (2026-11-20)`.
+An entry with no general rule in it (a tool's option already in its docstring, a dead end with nothing
+to import) closes as `nothing to fold: <why> (2026-11-22)`, which `list` also counts as done.
 
 ## 7. Report
 

@@ -1,7 +1,8 @@
 """Read and mark the developer handbook's entries. Plain Python, no dependencies.
 
   python .claude/skills/handbook-fold/scripts/handbook.py list [--all] [--handbook docs/developer-handbook.md]
-      Prints the entries whose Status isn't "folded into ...", grouped by area, with line numbers.
+      Prints the entries whose Status isn't "folded into ..." or "nothing to fold: ...", grouped by area,
+      with line numbers.
       --all prints every entry with its status.
 
   python .claude/skills/handbook-fold/scripts/handbook.py mark <statuses.json> [--handbook ...] [--dry-run]
@@ -52,7 +53,9 @@ def entries(text: str) -> list[dict]:
 
 
 def is_folded(status: str) -> bool:
-    return status.startswith("folded into") or ("folded into" in status and "confirmed" in status)
+    """Done: folded somewhere, or closed as "nothing to fold: <why>" (a record with no general rule)."""
+    return (status.startswith(("folded into", "nothing to fold"))
+            or ("folded into" in status and "confirmed" in status))
 
 
 def cmd_list(args) -> int:

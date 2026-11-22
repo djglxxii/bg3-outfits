@@ -109,6 +109,37 @@ proportions and the body's sizes. The method, from Dorothy's boots, is in
 solved from matching landmarks, then renders from that camera compared with the
 photo.
 
+### Bodies fitted so far
+
+The bodies Derethee is fitted to, side by side, so a new body can be classified against them before
+its plan (the skill's `references/other-bodies.md` §1). HUM_F, GNO_F and HFL_F were measured the same
+way (`projects/dorothy/review/halfling-plan.md` §3, §9); HUM_FS's figures come from its own section
+below and `body-type-2-plan.md`. "—" is not measured.
+
+| | HUM_F (Body Type 1) | HUM_FS (Body Type 2) | GNO_F | HFL_F |
+| --- | --- | --- | --- | --- |
+| Welded vertices, triangles | 8,044, 16,068 | 8,044, 16,068 | 8,044, 16,068 | 8,075, 16,130 |
+| UV positions shared with HUM_F | | — | 96% | 71% |
+| Bones | 82 | 80 (no `Shoulder_Twist_L/R`) | 82 | 82, the gnome's skeleton within 0.24 mm |
+| Body mesh height | 1.573 m | about 12% taller | 1.074 m | 1.064 m |
+| Knee joint height | 0.563 m | 0.597 m | 0.307 m | the gnome's |
+| Thigh, shin (joint to joint) | 453, 492 mm | — | 269, 238 mm | the gnome's |
+| Hips, widest | 373 mm | — | 318 mm | 383 mm |
+| Gap between the thighs, at the stocking bows | 62 mm | — | 62 mm | 48 mm |
+| Bust point, out from the centre | 65 mm | — | 69 mm | 87 mm |
+| `knees` mask ends below the knee joint | 21 mm | 36 mm | 24 mm | 7 mm |
+| Top of the `feet` mask | 0.099 m | 0.107 m | 0.089 m | 0.085 m |
+| Knee bend, most: walk / run / sprint | — / 101° / — | 66° / 95° / 117° | 73° / 142° / 142° | 90° / 138° / 145° |
+| Ankle flexed up in the run, most | 22° | — | 45° | 40° |
+| Vanilla cloth collider | 14 spheres, no arms | 14, larger hip, root and chest | 13 (no `Spine1_M`), Body Type 1's 0.15 m chest | 13, knee 0.072 m |
+| Body map from HUM_F: anchored, turned | | 92%, 1 | 93.0%, 24 (`--bone-scale`) | 93.5%, 6 (`--bone-scale`) |
+| First in game on Derethee | 1.0 | 1.1.0.3 | 1.1.0.6 | 1.1.0.10 |
+
+Loops sampled every 1/30 s; the gnome plan's own sampling gave her run 140°. Next, the user plans
+dwarf, githyanki and half-orc females (2026-11-22): add a column for each and fill every row before
+its plan. A female half-orc reaches the HUM_FS mesh through `DefaultParent` today and clips badly,
+because her body isn't Human Strong Female's (Derethee 1.1.0.3, `docs/validation.md`).
+
 ### Body Type 2 (HUM_FS) against HUM_F
 
 Measured 2026-11-20 for the Body Type 2 Derethee
@@ -159,6 +190,81 @@ from COLOR_0 green 15 on each `*_NKD_Body_A.gltf` and the bind pose's `Knee_L`.
 
 How to carry a finished outfit between these bodies: the skill's
 `references/other-bodies.md`.
+
+### Gnome and halfling females (GNO_F, HFL_F) against HUM_F
+
+Measured 2026-11-21 and 22 for Derethee's gnome and halfling fits
+(`projects/dorothy/review/gnome-plan.md` §3, §8–§9; `halfling-plan.md` §3, §9).
+
+**The base mesh.** `GNO_F_NKD_Body_A` has Body Type 1's 8,044 welded vertices, 16,068 triangles,
+82 bones (with the shoulder twist bones Body Type 2 lacks) and 12 hide codes, and 96% of its UV
+positions. HFL_F has 31 more vertices and 71% of the UV positions; 742 of her foot vertices have UVs
+that neither Body Type 1 nor the gnome has. Both map from HUM_F with `tools/body_map.py --bone-scale`.
+
+**The gnome against Body Type 1, by region** (gnome plan §3; a few rows differ by a millimetre or two
+from "Bodies fitted so far", which measures them as the halfling plan does):
+
+| | HUM_F | GNO_F | Change |
+| --- | --- | --- | --- |
+| Hip, knee joint height | 1.015, 0.563 m | 0.576, 0.307 m | −43%, −45% |
+| Ankle joint height | 0.073 m | 0.071 m | the same |
+| Thigh, shin | 452, 490 mm | 269, 236 mm | −40%, −52% |
+| Torso, hip to neck joint | 546 mm | 463 mm | −15% |
+| Arm, shoulder to wrist joint | 502 mm | 387 mm | −23% |
+| Foot, heel to toe × width | 24.8 × 8.9 cm | 21.2 × 9.2 cm | −15%, +3% |
+| Calf, mid-thigh (width) | 115, 141 mm | 85, 126 mm | −26%, −11% |
+| Hips, waist, bust width | 371, 308, 238 mm | 317, 283, 244 mm | −15%, −8%, +3% |
+
+Her foot is as tall as Body Type 1's, only shorter: the body's top along the foot runs 21–60 mm on
+both. The halfling has the gnome's skeleton with more girth: hips 383 mm (gnome 318), thighs 25%
+wider and 48 mm apart (62), waist 9% wider, the bust 87 mm out (69) and 267 mm deep (227).
+
+**Larian's own refits** [measured: `reference/game/vanilla/gnome-compare/`, `halfling-compare/`]:
+- The gnome camp shirt and trousers keep the human ones' triangles, all their UVs and their
+  material. Collars and cuffs on the torso keep 0.9–1.1 of their size; 30–39 mm details on the trouser
+  legs shrink to 0.5–0.75 in every axis.
+- The halfling's are the gnome's mesh and UVs, moved a median 13 mm (trousers) and 23 mm (shirt) and
+  widened 11–17%.
+- Six vanilla boots (`ARM_Footwear_Leather_C/D/E`, `_Cloth_A`, `_Metal_A/C`), matched by UV between
+  HUM_F and GNO_F: every height shrinks to about 0.6, soles included (×0.5–0.8 within 40 mm of the
+  ground, ×0.55–0.75 up the shaft). Shaft tops keep their share of the shin (0.73–0.88 on HUM_F,
+  0.79–0.89 on GNO_F), and the feet get about 12% shorter. They sit closer to the foot than the human
+  ones but never in it.
+
+**Vanilla cloth colliders** (radii in metres; `GNO_F_NKD_Body_ClothCollider`
+`9b7be97b-9415-ba19-1bff-08dd0aa4a3fb`, `HFL_F_NKD_Body_ClothCollider`
+`a432994f-aa4d-a5b6-a027-ac66ab0900ff`). Both have 13 spheres, no `Spine1_M` and no arms:
+
+| Sphere | HUM_F | GNO_F | HFL_F |
+| --- | --- | --- | --- |
+| Ankle | 0.100 | 0.080 | 0.070 |
+| Knee | 0.125 | 0.110 | 0.072 |
+| Hip twist 2 (lower thigh) | 0.120 | 0.085 | 0.080 |
+| Hip twist 1 (upper thigh) | 0.100 | 0.090 | 0.110 |
+| Hip | 0.130 | 0.120 | 0.130 |
+| Root | 0.140 | 0.120 | 0.150 |
+| Spine 2 | 0.120 | 0.145 | 0.140 |
+| Chest | 0.150 | 0.150 | 0.150 |
+
+The gnome's thigh tails sit 17–24 mm inside her leg capsules (Body Type 1: 34–44), so tails that hug
+a leg ship skinned on her as on Body Type 1.
+
+**Their loops** (`reference/game/anims/GNO_F_Rig_DFLT_*`, `HFL_F_Rig_DFLT_*`, from Models.pak), sampled
+every 1/30 s:
+
+| Loop | Knee bend, most | Ankle flexed up | Ankle pointed down | Thigh swing off the pelvis axis |
+| --- | --- | --- | --- | --- |
+| Gnome walk / run / sprint | 73° / 142° / 142° | 15° / 45° / 33° | 35° / 41° / 53° | 55° / 78° / 108° |
+| Halfling walk / run / sprint | 90° / 138° / 145° | 27° / 40° / 35° | 24° / 39° / 47° | 44° / 55° / 88° |
+| Body Type 1 run | 101° | 22° | 39° | 49° |
+
+Both bodies' bind pose bends the knee 10° (Body Type 1: 2°). Idles: Body Type 1's standing idle holds
+the upper arm 76–78° below level; the gnome's neutral idle 65–71°, and her still idle holds the right
+hand on the hip, upper arm 15–18° below level. The halfling's still idle stands with the knees at 26°
+and 14°.
+
+**Equipment races.** One Gnome Female race covers forest, deep and rock gnomes; lightfoot and
+strongheart halflings share one race (`docs/validation.md`, the gnome and halfling records).
 
 ## 2. Model
 
@@ -1002,6 +1108,13 @@ The pose check's synthetic gait bends the knee less than the game's own loops
 | `HUM_FS_Rig_DFLT_LOCO_Run_F_Peace_01` (SharedDev) | 95° |
 | `HUM_F_Rig_DFLT_LOCO_Run_F_Peace_01` (Shared) | 101° |
 | `HUM_FS_Rig_DFLT_LOCO_Sprint_F_Combat_01` | 117° |
+| `GNO_F_Rig_DFLT_LOCO_Walk_F_Peace_01`, `_Run_F_Peace_01`, `_Sprint_F_Combat_01` | 73°, 142°, 142° |
+| `HFL_F_Rig_DFLT_LOCO_Walk_F_Peace_01`, `_Run_F_Peace_01`, `_Sprint_F_Combat_01` | 90°, 138°, 145° |
+
+Each body has its own loops and idles under the same names (`<BODY>_Rig_DFLT_LOCO_…`,
+`<BODY>_Rig_DFLT_IDLE_Still_Peace_01`; the gnome's neutral idle is
+`GNO_F_Rig_DFLT_IDLE_Neutral_Peace_01_Loop`). Measure a new body's before its plan: the gnome's and
+halfling's ankle and thigh swing are in "Gnome and halfling females" (§1).
 
 - Extracts go in `reference/game/anims/`. Divine's `convert-model -i gr2 -o dae`
   writes only the bone tracks: row-major local matrices relative to the parent, with
