@@ -44,6 +44,582 @@ links to them:
 
 ## Entries
 
+### 2026-11-23 · Textures · To ship a dye the user likes in game, copy its preset's values
+The user preferred the Heartwarder dye from the Faerun Colors mod to our solved neon pink. A
+dye's MaterialPreset and the item's default preset (`bg3outfits/material.py` `default_preset`)
+hold the same Vector3Parameters. So the dye's own Cloth_Primary and Cloth_Secondary values, set as
+the item's default colours, make the undyed item look exactly as it did with the dye on. No
+re-solve to a swatch is needed, and the maps stay byte-identical. Find the dye from its display name:
+the English LOCA handle, then the root template with that DisplayName, then its `ColorPreset`
+GUID, then that preset's resource under `Content/[PAK]_*`.
+- Evidence: `tools/texture_aerobics_leotard.py` `DYE_FIXED`; extract in
+  `reference/game/mods/faerun-colors/` (template 74940b8c, preset 2fed1fa7); 1.0.0.10 built
+  2026-11-23
+- Status: open
+
+### 2026-11-23 · Modelling · A thicker turned edge has to grow inward or outward; inward eats the lining's skin clearance
+The user asked for 2 mm edges on the leotard (rim radius 0.5 → 1.0 mm). With the outer cloth kept
+where it is, the roll grows toward the body: the lining's closest approach to the skin fell from
+1.9 to 0.91 mm [measured], at the back leg openings, the top of the shoulder, the back armhole and
+the front neckline, all places that move. Lifting the outer cloth 1 mm within 10 mm of each edge
+(`--edge-off=4.5`) keeps 1.9 mm at the rim and 1.4 mm under the front neckline [measured], and
+makes the step from skin to cloth at the opening 1 mm taller too. Decide where the extra
+thickness goes before saving, and pose-check the lining when it goes inward. For a section that
+shows an edge's profile, aim the render at points the generator reports (its closest lining
+points); sections aimed by guess showed only skin.
+The user chose the outward option. Outward still failed between the thighs: the gusset is 16–21 mm
+wide there, and its two thicker, lifted edges gave the run's thighs more to press through
+(body crossings 6 → 36 and 22 → 50 in two run frames, 1.3–1.5 mm deep against 0.1–0.5 mm; new
+ones in contrapposto and the sideways leg lift) [measured]. Keeping 1.0.0.8's 1 mm edge and
+3.5 mm offset on the leg line below z 0.98 m, eased to the new edge by z 1.02 m
+(`THIN_Z` [mine]), put every pose back at 1.0.0.8's counts or better (the kneel's thigh-crease
+residue 14 → 16, 4.6 → 4.7 mm). A garment edge nobody sees can keep its old size. Any texture
+step that mirrors the edge's size must take the same rule: with 2 mm assumed everywhere, the
+gusset's band read 1.2 mm shallower (`FACING_THIN` in the texture script).
+- Evidence: `tools/create_aerobics_leotard.py` `--turn-r`, `--edge-off` and the report fields
+  `rim_skin_offset_min_mm`, `facing_under_1_5mm_at`, `edge_mm`; `projects/aerobics/review/edge-sections-2mm.png`;
+  `projects/aerobics/review/stage4-leotard-poses.json` against `stage4-leotard-poses-1.0.0.8.json`;
+  1.0.0.9 deployed 2026-11-23; the user in game: "I think this looks good"
+- Status: open
+
+### 2026-11-23 · Textures · A seam drawn along a UV seam needs smoothing over at least half the triangle zigzag's period
+In game the leotard showed "a slight zigzag seam running down both sides underneath the arms". A layer split
+(maps without the seam layer, without the fine detail, mesh only) showed only the drawn seam groove made it. The
+knit crossed the UV seam without a line, and the exported normals don't split there. The groove follows the UV
+seam's edge path, which zigzags over 8 mm triangle edges: its corners sit up to 4 mm off a smooth line, a period
+of about 16 mm. A Gaussian of sigma s keeps exp(−2π²s²/λ²) of a wobble of wavelength λ: 3 mm keeps about half of
+16 mm, while 10 mm keeps under 1%. After smoothing, press the line back onto the outer cloth (BVH on the shell and
+band, not the facing 1 mm under it), or the groove fades where the line cuts inside the curve. Lesson: smooth a
+line traced from mesh edges over at least the edge length, and judge it in a grey close-up render.
+- Evidence: `projects/aerobics/review/side-seam-diagnosis.png` (layer split), `side-seam-fix.png` (3 mm, 10 mm,
+  none); `texture-report.json` lines.seam_chains `edge_path_off_line_mm` (1.37 at 3 mm, 4.02 at 10 mm)
+- The user chose the 10 mm line over no seam; shipped in Aerobics 1.0.0.8 (2026-11-23). In game: "The seam looks
+  clean in game now".
+- Status: open
+
+### 2026-11-23 · Textures · A fabric scan at its real size leaves the cloth looking like plastic; scale it up to a model mod's tilt
+The 2026-11-22 entry "at game density its knit is below a texel anyway" concluded that roughness alone sets the
+look of fine stretch cloth. In game the user disagreed: the leotard read as plastic and they asked for fabric
+texturing. Its weave was 0.19° of tilt after filtering, against the Dolphin Shorts' knit at 5.8° and the SLGerie
+camisole's satin weave at 26° [measured, third-party-mod-study.md]. Mods scale their fabric past real size so it
+reads. Poly Haven `cotton_jersey`'s loop rows are 0.69 mm apart [measured, FFT of its disp map], about 2.5 texels
+at 3,600 texels/m. Scaled ×2/×3/×4 (loops 1.4/2.1/2.8 mm) at 6° tilt, the shell measures 5.5/6.1/6.4° (wrinkles
+included). The far view barely changes; the knit shows from the mid view in.
+- Evidence: `projects/aerobics/review/knit-candidates.png` (`texture_aerobics_leotard.py --weave=jersey
+  --weave-scale=<x> --weave-tilt=6 --weave-tone=0.02 --weave-rough=0.05`, `render_aerobics_review.py --panels=knit`)
+- The user picked ×3 ("Let's go with x3"); it shipped as the default in Aerobics 1.0.0.7 (2026-11-23). In-game
+  look pending.
+- Status: open
+
+### 2026-11-23 · Textures · Fade every raised field out before the region that doesn't carry it
+The leotard's binding rise (0.18 mm over the facing) stopped dead at the fold, and the rim beyond carries no band
+field. Texels on either side are 0.22 mm apart in 3D, so it was a 0.8 slope: just under the step check's 1.0, and
+invisible. The ×3 knit added its own slope and tipped 9 texels over, at the neckline and front armhole where the
+band and rim are adjacent in UV. I wrongly blamed the ease first, then the facing depth's 2 mm bins; neither moved
+the steps. `texture_aerobics_leotard.py --debug-steps` dumps each step texel's neighbours with their heights,
+regions and band fields, and showed band → rim at fd ≈ 0.1 mm. The fix is the one the seams already had: fade the
+rise over the last 1.5 mm to the fold. Lesson: give every height layer a fade at the edge of the texels it covers,
+even when the check passes; a later layer adds slope. Debug a step by its neighbours, not by guessing.
+- Evidence: `projects/aerobics/review/texture-report.json` (1.0.0.7: height_steps {}); the `rise` line in
+  `tools/texture_aerobics_leotard.py`
+- Status: open
+
+### 2026-11-23 · Textures · Shiny cloth at roughness 0.45 reads wet in game; offer a gloss row before the first build
+The aerobics leotard shipped at 0.45 (plan Q7), picked from an offline gloss test. In game the user found it too
+shiny ("I want it less shiny"), as Neon's 0.44 had looked wet (plan Q7 note). Rendered side by side at 0.45, 0.57
+(Shadowheart's leggings [measured]), 0.65 and 0.75 (near Phantom's matte parts, 0.76 [measured]), the user picked
+0.65. It's a PM-only change: the BM, NM and MSK came out byte-identical, so nothing upstream reruns. For shiny cloth,
+show a gloss row like this at stage 6 and start near 0.6, not 0.45. In game on 1.0.0.5 the user: "That looks better".
+- Evidence: `projects/aerobics/review/gloss-candidates.png` (`render_aerobics_review.py --panels=gloss`,
+  `texture_aerobics_leotard.py --cloth-rough=<v> --out=<dir>`); Aerobics 1.0.0.5 deployed and seen in game 2026-11-23
+- Status: open
+
+### 2026-11-22 · Modelling · Skin-tight cloth at a fixed offset copies the body's facets and small forms; rest it on an envelope
+On Aerobics 1.0.0.3, in game, the lower belly showed soft blobs either side of the centre: "below the belt I don't
+understand what we're seeing" (the user). Above the belt the same kind of shading reads as the ribcage, which the
+user likes.
+- **The cause is the mesh.** The blobs show with no maps, and the bare body in the same grey gloss is smooth. HUM_F's
+  lower belly is faceted: its flat faces sit 4° off its smooth normals on average, up to 10° [measured]. The shell,
+  held OFF (3 mm) off the faces, took half of that: 2.2° mean and 7° max off the smooth normals [measured]. It also
+  hugged two slight lobes and bridged the groove between them, which left a 0.3 mm poke bump [measured].
+- **A rounder skin wasn't enough.** Phong tessellation through the body's own normals only softened the blobs.
+- **The fix: rest the cloth on a smooth envelope**, the method crotch_fit uses over the vulva (`belly_fit`). It runs
+  on a grid of rays from one point inside the belly, and only inside the leg opening: past the leg line the rays
+  reach the thigh and the distance jumps.
+- **Smooth with a local quadratic fit, not a blur.** A plain Gaussian blur rode 0.7 mm over the belly's curve. At the
+  region's edge, where the ray length climbs steeply, it rode up to 7 mm. A local quadratic fit in the same window
+  (2D Savitzky-Golay, `local_quadratic`) is exact for slopes and curves, also at the edges.
+- **The blur width.** At 15 mm the cloth still showed the lobes; at 25 mm it shows one broad highlight [mine].
+- **The cost:** the cloth moves out by 1.1 mm median and 2.6 mm max below the belt; above it, ≤ 0.3 mm.
+- **Lessons:** judge a garment's shading against the bare body in the same gloss and light (`render_aerobics_review.py
+  --panels=lower-front --light=front --body-cloth=1`; `--plain` renders an unsaved generator result). A whole-garment
+  offset copies whatever the body's mesh has, facets included. Choose per region what the cloth should follow.
+- **Other mods get smoothness from density.** Their close-fitting cloth has about the body's own density over the
+  belly: 19–40 vertices in a 12 × 12 cm box, edges 15–27 mm. Too coarse to trace the facets. The leotard had 262
+  vertices (8 mm edges) at a fixed 3 mm. Where a garment needs dense mesh for detail elsewhere, keep the dense
+  parts off the facets: rest them on an envelope, or keep them as coarse as the body (third-party-mod-study.md,
+  "Close-fitting cloth over the belly"; `projects/aerobics/review/belly-vs-mods.png`).
+- Shipped in Aerobics 1.0.0.4 (2026-11-22), with the belt-edge gathers softened at the user's request (CINCH depth
+  0.45 → 0.2 mm, reach 14 → 9 mm: at full depth they read as streaks along both edges). Pose checks matched 1.0.0.3.
+  In game (2026-11-23, the user): "The belly looks smooth in game now". Before/after:
+  `projects/aerobics/review/lower-front-1.0.0.4.png`. The same check found a faint zigzag seam down both sides
+  under the arms (the side seam), not yet diagnosed.
+- Evidence: `projects/aerobics/review/lower-front-diagnosis.png` (layer split), `lower-front-fix.png`;
+  `tools/create_aerobics_leotard.py` BELLY_* and belly_fit
+- Status: open
+
+### 2026-11-22 · Textures · On shared mirrored UVs, a pattern with a slope across x = 0 draws a centre line
+On Aerobics 1.0.0.2, in game, the seat showed "a line running vertically" down its centre, and the groin
+showed "odd patterns" (the user, dark test dye). Both came from one layer, the crotch drag fan. With it
+removed, the mesh alone and the remaining maps render smooth. The halves share texels, so a height field from
+3D position that slopes across x = 0 meets its own mirror image in a V-shaped crease. The fan's `abs(x)` made
+7–9° creases on the seat's centre line at y 1.09–1.12 [measured: the NM's tangent-x beside the mirror line,
+crease ≈ 2·asin|x|]. The wrinkles left 3° and the belt gathers 9° [measured]. The GLB's midline vertices were
+split correctly (± tangent handedness, equal normals) and the mesh had no crease there, so the map alone drew it.
+Fix:
+- New `texlib.mirror_safe(p, band)`: |x| eased to zero slope over `band` mm. Feed it to every pattern computed
+  from position (wrinkles, fans, gathers).
+- Result: visible creases on the centre line ≤ 1.1°. The gusset's 9° at y 0.94 is under the crotch, between the
+  thighs.
+- The fan is dropped, because spandex pulled taut over the groin is smooth on the sheet.
+- Method: `render_aerobics_review.py --panels=groin-seat --grey=0.5` reproduced both in-game marks before any
+  change. A grey dye like the user's shows relief that hot pink hides.
+- Evidence: `projects/aerobics/review/groin-seat-diagnosis.png` (layer split), `groin-seat-fix.png`;
+  `docs/outfit-art-workflow.md` already noted Dorothy's "centre line … in the texture" without a cause.
+- Status: open
+
+### 2026-11-22 · Textures · Match a model mod's folds where its folds are, not over the whole garment
+Aerobics 1.0.0.1 in game: "extreme lumpiness in the abdominal area" (the user). I had tuned the leotard's NM
+to Shadowheart's leggings' fold tilt (3.87°): front 3.72°, using 2.6 mm wrinkles stretched round the body
+(120 × 55 mm) plus a 4.5 mm crotch fan. Her folds are on her legs, where the body bends. Spandex stretched
+over a torso stays nearly smooth, and at roughness 0.45 every undulation shows, so the torso read as
+horizontal lumps. A Cycles sheet showed the cause before any change: the mesh alone, the 1.0.0.1 maps, and
+the maps without the wrinkle layer. Only the wrinkles drew the lumps. The fix for 1.0.0.2 is wrinkles at
+0.5 mm (100 × 70 mm) and the fan at 2.0 mm. Shell fold tilt is 0.7°, heights ±0.25 mm. Lessons:
+- Compare like with like: a reference's leg folds set a target for legs, not for a torso.
+- On glossy cloth, a whole-garment wrinkle layer should be faint (≤ 0.5 mm here). Shiny cloth needs less
+  relief than matt cloth to read.
+- `render_aerobics_review.py --panels=shading` gives the three-way split (mesh, maps, maps minus a layer)
+  under a game-like key light.
+- Evidence: `projects/aerobics/review/abdomen-diagnosis.png`, `abdomen-fix.png`; `tools/texture_aerobics_leotard.py` WRINKLES/DRAG comments
+- Status: open
+
+### 2026-11-22 · Textures · Measure a model mod's wrinkles over the same body region with nm_region.py
+The user asked what level of wrinkle other mods use. `scripts/nm_region.py` (new) answers it per body region:
+it picks the faces in a HUM_F region on the mod's own mesh, masks their UVs and runs `nm_bands.py` there. On
+torsos, plain open cloth in the studied mods is nearly flat (camisole 1.4–2.1°, ±0.3 mm). The big numbers
+(Tifa's bustier 13.6°, Shadowheart's top 4–7°) are seams, stitching and boning. So measure the region you're
+texturing, and check its preview before you trust its number. A whole-garment or leg number doesn't transfer.
+Broad bands spaced like the body's contours (55–60 mm) read as body lumps under gloss even at 2°.
+- Evidence: `docs/third-party-mod-study.md`, "Torso wrinkles"; `projects/aerobics/review/torso-wrinkles-mods.png`
+- Status: open
+
+### 2026-11-22 · Tooling · texlib.chains walked through seam junctions; use split_junctions=True for crossing lines
+After the Aerobics leg-line rework, the stage-6 report showed a "side" seam 420 mm long at z 1.172–1.205. The
+waist UV cut (not drawn) had been chained onto the lower side seam where the two cross, so a groove would have
+been drawn round the waist. `texlib.chains` keeps walking through a vertex where three or more edges meet. On a
+test cross it also dropped the two edges at the junction. `chains(edges, split_junctions=True)` (new) ends every
+polyline at a junction. The seams then come out as 33 + 168 mm of side seam and the waist cut is left undrawn.
+Check the seam table (lengths, z ranges) after every remesh: it changed with the vertex layout, not with any seam rule.
+- Evidence: `projects/aerobics/review/texture-report.json` (lines.seam_chains) against `texture-report-1.0.0.2pre.json`
+- Status: open
+
+### 2026-11-22 · Modelling · A spline through keys read off 5 mm sheet rows puts corners in an edge; measure its curvature
+The user circled a corner on the Aerobics leg opening at the front of the hip (three-quarter view): "openings are
+smooth arcs". The leg line was a Catmull-Rom spline through keys from the sheet's side and front views, whose
+pixel rows are 5 mm apart on HUM_F. One side key sat about 4 mm above a smooth arc through its neighbours. A
+spline that passes through every key turns sharply there. Along the line on chart P (psi × SP, z), the turning
+angle over 10 mm peaked at 21°/cm at the front of the hip and 31°/cm at the back, against 3–5°/cm elsewhere.
+Replacing the three keys on each side with a Hermite arc fixed it, level at the apex and meeting the next keys
+along their own lines (the ARM_ARC method): at most 7°/cm, front-view widths within 1–4 mm of the sheet. Check
+every outline's curvature profile for spikes before a review. Don't route a smooth edge through every key read
+off a low-resolution sheet.
+- Evidence: `projects/aerobics/review/hip-arc-closeup.png`, `hip-arc-renders.png`; `tools/create_aerobics_leotard.py` HIP_ARC
+- Status: open
+
+### 2026-11-22 · Modelling · Keying a leg line to a few sheet rows and then to the body's crease loses the drawing's arc
+The user, on Aerobics 1.0.0.1: the leg openings should be "a smooth arc" that "tapers cleanly to the groin".
+Measured per sheet row (pink edge, sub-pixel) against the exported mesh's front-view outline: from 9 cm above
+the crotch up to the hip, ours is within about 1 mm of the sheet. In the bottom 7 cm it is 6–9 mm wider per side:
+34 mm across at the tip against the sheet's 19, and 65 against 47 two centimetres up [measured]. (On a first look at
+the overlay I also saw a corner at the hip; the row widths don't show one.) The cause is the edge held 2.5 mm
+inside HUM_F's groin crease for coverage (the user's earlier request). The sheet's line sits 6–7 mm inside that
+crease all the way down. The drawn figure's crotch is narrower than HUM_F's, so the drawing can't be matched
+there without uncovering skin. The front panel also shades like a pouch, because the cloth bridges the hollows.
+Measure the outline row by row before describing a difference; an overlay at a glance misled me.
+- Evidence: `projects/aerobics/review/groin-vs-sheet.png`, `groin-options.png`; `tools/create_aerobics_leotard.py`
+  LEG_KEYS comment; `projects/aerobics/review/stage3a-leotard.json` (groin_crease)
+- Status: open
+
+### 2026-11-22 · Textures · Never scale a relief by a face tag; fade it by a distance field
+The Aerobics leotard's first compose stepped on 6,662 texels (`tl.height_steps`), with no stitching in
+it. Bisecting with `--off=` found three causes:
+- **Wrinkles** (5,321): their share was set per region tag (shell 1.0, binding band 0.35). The band is "shell
+  triangles within 8 mm of the edge", so the tag boundary zigzags along the triangles, and a 2.6 mm wrinkle
+  dropped by 0.65× in one texel there. A share eased by the distance to the edge's fold line steps nowhere.
+- **A traced fold on the mirror line** (309): its only curve ran down the seat's centre, paired with its own
+  mirror (folds.md §5 lists the trap).
+- **Seam grooves stopping dead at the rim** (18), the one region the seam field didn't cover. Fading them out
+  over the last 1.5 mm to the fold cleared the rest.
+
+Region tags are fine for material (tone, roughness, dye), which may change at a hard line. Height may not
+change there unless the geometry does.
+- Evidence: `tools/texture_aerobics_leotard.py` (WRINKLES, FOLDS, SEAM comments); `projects/aerobics/review/texture-report.json` (`height_steps` 0)
+- Status: open
+
+### 2026-11-22 · Textures · A high-cut leotard sits where the body barely bends: its field folds only the crotch
+Before tracing folds for the Aerobics leotard I sampled `foldlib.body_field` at its shell (left half, 2,524
+vertices). Compression: median 0.005, p90 0.073, p99 0.188 [measured]. Everything from the waist up is under
+0.02. Only the groin front (z 1.00–1.10, median 0.02, p90 0.08), the seat (back z 1.00–1.18, median 0.02–0.07)
+and the crotch (z < 1.0, median 0.14–0.17) compress. The high-cut leg line leaves the hip crease itself bare.
+So the field gives no underbust or waist folds, though the stage-1 plan listed them. Following folds.md ("don't
+invent folds where the field has none"), the whole-garment look comes from wrinkles tuned to the model mod,
+with traced folds and a drag fan only low on the front and seat; the belt's cinch is a pull, so it gets its
+own small gathers. For comparison, Shadowheart's camp top (`Leather_Primary`, 1,490 texels/m) measures 8.7°
+mean fold tilt, p90 21.5°, −2.8/+3.7 mm, 68 mm wavelength. Its NM carries panel seams and welts, so it's not a
+clean fold number. Her leggings' whole main region gives 3.87° / 7.2° / −1.6..+1.5 mm / 63 mm, matching the
+3.9–4.0° measured on their front and back panels.
+- Evidence: scratchpad `probe_field.py` (2026-11-22); `scripts/nm_bands.py` on `reference/game/vanilla/shadowheart-camp/png/Shar_{Body,Pants}_1.png` with their MSK channel as the mask (local)
+- Status: open
+
+### 2026-11-22 · UVs · A one-piece garment: split the strap-to-crotch panels where a trim hides it
+Stage 5 of the Aerobics leotard (`tools/uv_aerobics_leotard.py`, 2048 atlas, halves mirrored).
+- **Sewn panels alone packed badly.** Cut as a leotard is sewn (side, shoulder and gusset seams, centre
+  front and back on the mirror line), each half has a front and a back panel about 0.6 m long, strap to
+  crotch. Unrotated, they filled 22% of the map: 2,588 texels/m on the cloth [measured]. A waist seam round
+  the shell at the belt's mid-height, which the belt hides (within 5 mm of the belt's middle, under a band
+  12.5 mm either side), split them into four. That doubled the fill to 43% and gave 3,640 texels/m
+  [measured]. Before cutting extra seams, look for a trim that covers one.
+- **Seams on a Poisson triangle mesh zigzag** by up to about half a triangle, from D_IN 6 mm [estimate],
+  because a path must follow the edges. Since stage 6 bakes from 3D, the break doesn't show. Draw the seam's
+  stitch row along a smoothed curve through the path, not along the edges.
+- **Seams through turned edges:** run each seam from facing free edge to facing free edge through the rims,
+  so the facings come out as strips. Keep the shell, band and rim as one surface, with no seam at the band's
+  stitch line or at the fold. Cut the facing off along the rim at 0.3 density.
+- **check_garment's "UV winding by side" sorts triangles by their polygon's centre**, not their own. So the
+  expected count is the unique parts' triangles whose polygon centre is at x <= 0: 306 = buckle 198 + slider
+  108 [measured]. Counted by triangle centroid it is 348.
+- Evidence: `projects/aerobics/review/stage5-uv.json`, `stage5-uv-layout.png`, `stage5-uv-checker.png`
+  (`render_aerobics_review.py --checker=64 --panels=uv`).
+- Status: open
+
+### 2026-11-22 · Skinning · Posed review renders lie about shading: draw them with the game's skinned normals
+The user saw "odd lumpiness in the abdominal area" on the Aerobics leotard's run-0.80 review render, then asked me
+not to change anything that wouldn't show in game: "I can't tell what is a mistake with your rendering versus
+what's in the actual game model."
+- **Blender recomputes posed normals; the game skins them.** A posed render takes each normal from the bent faces,
+  so every change in the weights' slope shows as a facet, and Workbench cavity makes it louder. The game turns the
+  exported rest normal by the vertex's blended bone rotations. Over the front panel in run-0.80 the two differ by
+  p95 10 deg, max 33 deg [measured]. Per edge, the change in angle between neighbouring normals is rms 1.5 deg in
+  Blender's normals and 0.4 deg in skinned ones.
+- **The vanilla body shows the same facets** in the same pose with Blender's normals, and shades smoothly with
+  skinned ones. If the naked body looks lumpy in a posed render, the render is wrong, not the weights.
+- **The real geometry moved less than 1 mm** (high-pass of posed minus rest: p95 0.9 mm, max 1.6 mm) at 3 mm off
+  the skin. That is too small to see in the silhouette.
+- **Dead end:** a Gaussian smoothing of the front panel's weights (12, 20, 30 mm) cut the measured lumps by 12% at
+  best, and 30 mm made them worse.
+- **What was real:** two faint dimples under the belt (x +-20 mm, z 1.14). They are in the rest shell too: the
+  cloth follows HUM_F's upper abdomen, two slight bulges either side of a 1.1 mm midline groove (skin y 117.6 vs
+  116.5 mm), with the cloth's groove 0.9 mm. The soft ripples over the lower ribs in bend-forward-36 look the
+  same with either kind of normal, so they also come from the rest shape. Look at rest before blaming the weights.
+- **Fix:** `tools/render_aerobics_poses.py` now draws posed shots with the game's normals (`normals=game`, the
+  default). Each drawn mesh becomes a posed copy whose custom normals are its rest corner normals turned by the
+  blended bone rotations. Copy this into every outfit's `render_<outfit>_poses.py`; `render_dorothy_poses.py`
+  still uses Blender's normals.
+- Evidence: `reference/game/workbench/build-aerobics-stage4-gamenormals/` (`game-normals.json`, `close-*.png`,
+  `full-*.png`, `rest-*.png`); comparison sheet `projects/aerobics/review/stage4-game-normals.png`.
+- Status: open
+
+### 2026-11-22 · Skinning · A high-cut leotard: smooth the seat over the back gusset, never the gusset's thigh edges
+Stage 4 of the Aerobics leotard (`tools/skin_aerobics_leotard.py`, checks `tools/check_aerobics_leotard_poses.py`,
+HUM_F run loop every 0.1 s plus the synthetic poses).
+- **Copied body weights fold the seat.** The back V bridging the seat cleft folded on itself in pelvis-twist,
+  leg-back and the run (up to 48 pairs). Smoothing there fixes it, but the zone has to reach forward over the back
+  gusset to where its edges leave the thigh crease (y -0.012 on HUM_F): ended at y -0.03 the gusset folded
+  where the zone stopped (up to 35 pairs).
+- **Don't smooth the gusset's edges at the groin crease.** Dorothy's shorts zones (crotch |x| < 0.04, groin)
+  pulled the high-cut edges off the inner thigh, which then came through in stride (60 pairs, 0.7 mm) and the run
+  (72, 1.3 mm). Unsmoothed, the edges touch the thigh by 0.1-0.5 mm at most.
+- **Rigid hardware: a buckle yes, a keeper no.** Following the belt vertex by vertex, the buckle's frame and its
+  panel (0.38 mm apart) crossed in bends; rigid on the belt's weights at its centre, with the belt under it
+  blended to the same weights over 12-22 mm, they don't. The back slider made rigid the same way crossed the
+  leotard its ends rest on (58 pairs, 0.8 mm in bend-back); following the nearest of belt and leotard, only
+  0.0 mm touches remain.
+- **Read where the body crosses itself before calling residue.** HUM_F's 400-460 self-crossings per run frame
+  are its fists (x +-0.7), not the hips; the hip-crease residue is in sit, crouch and kneel (146-190).
+- **The turned edge's facing crosses the band** at the front gusset in three run frames (6-27 pairs): a 1 mm
+  layer inside the edge; check region pairs (the check now reports them) before chasing it.
+- Evidence: `projects/aerobics/review/stage4-leotard-poses.json`, `stage4-leotard-poses.png`.
+- Status: open
+
+### 2026-11-22 · Modelling · A belt on a flaring waist: gap along the normal; a drawn buckle from its detail panel
+Stage 3b of the Aerobics leotard (`tools/create_aerobics_belt.py`, Dorothy's taut-hull belt reused).
+- **Gap along the ring is not the offset.** The belt's edge rings stand BELT_GAP out along horizontal
+  rays, but the leotard at z 1.19-1.215 flares about 30 deg toward the hips, so 1.1 mm along the ring
+  was 0.95 mm along the normal [measured], under the 1 mm gate. Dorothy's 1.1 passed only because her
+  waistband is near vertical. Set the ring gap to gate / cos(tilt) (here 1.25) or measure along the normal.
+- **The cinch belongs to the garment underneath.** The plan's 1 mm cinch is a final step in the leotard's
+  own generator, keyed to the belt's band (BELT_Z), after the pokes so nothing pushes it back out, easing
+  back over 6 mm [mine] and never closer than 1.5 mm to the skin. Under the band the leotard is 2.0 mm
+  off the skin [measured]. The belt is built on the cinched leotard, so rerun them in that order.
+- **Read hardware from the sheet's detail panel, place it by how it works.** The worn views (5 mm/px)
+  put the buckle's lower edge 2 px under the band (z 1.178); the detail panel shows a frame 1.2x the
+  band's height centred on it, which a frame the belt runs through must be. The three views gave
+  width/height 0.64, 0.77 and 0.87 for the frame; the build uses 22 x 31.5 mm. The back slider is a
+  strip wrapped round the band's section, so its drawn height (about 32 mm) gave its thickness:
+  band + 2 x (gap + thickness). The user chose the centred buckle over the plan's z 1.178 ("keep it
+  centred"), 2026-11-22; stage 3b saved.
+- Evidence: `projects/aerobics/review/stage3b-belt.json`, `stage3b-belt.png`; the sheet's belt detail
+  panel at x 708-790, y 752-882.
+- Status: open
+
+### 2026-11-22 · Modelling · A crotch that reads female: steady V outline, one smooth surface over the vulva
+The leotard's crotch over HUM_F read as "an odd bulge. Makes it look like a male is wearing it"
+(the user). The user pointed at Primrose Lace's panties (slgerie,
+`HUM_F_SLG_Primrose_Body_Queen_Squished_Ribbed`, object `Body.Panties`) as the structure to copy.
+Two things made the male look, and both had to change:
+- **The front outline was a pouch.** It ran nearly parallel for 4 cm and then rounded into the
+  bottom: 41–44 mm half-width from 30 to 65 mm above the bottom. Primrose keeps widening above its
+  bottom: 44.7 → 52 → 56 mm at 33, 48 and 58 mm [measured, front renders]. The cause was the sheet's
+  lowest front leg-line row (43.6 mm at z 1.027), only 4.6 mm outside HUM_F's groin crease at z 0.988.
+  Without that key the line widens steadily from the crease to the hip.
+- **The cloth showed the labia.** At OFF over the skin, the vulva came through as two lobes, a
+  dimple and a ridge across where the mound turns under. A smoothed fit body fixes it, as the nipple's
+  dome did. On a grid of the crotch chart's rays, blur the skin's distance (11 mm, inside the leg line
+  only), lift it by the local excess of skin over blur so it clears everything, and fade back to the
+  skin within 2–8 mm of the leg line, so the elastic edge still sits in the crease
+  (`crotch_fit` in `tools/create_aerobics_leotard.py`). The envelope stands 2–3 mm off the mound's
+  front and underside [measured].
+- **Dead end: putting the edge on the thigh wall.** Primrose's frontal sections are shallow arcs
+  (edge 0.19–0.26 of the half-span above the arc's lowest point), and ours were 0.45 at y 0.06–0.07.
+  So I put the edge on the thigh at Primrose's rise, 6–12 mm below the crease. The bottom corners
+  then flared wider than the leg line above, a stronger bulb. The outline and the surface are what
+  read; the section's depth didn't.
+- **Check what the reference sits on.** Primrose's own body is cut open under the panel (the mod
+  ships genitals separately), so its smooth panel is the cloth's own shape, not skin. Its body is also
+  ~10 mm fuller than HUM_F at the pelvis [measured]. Compare a reference's shape with its own body
+  before copying it onto ours.
+- **Its name wasn't where the user said.** The user named the qmdrss pak, but Primrose is in slgerie.
+  `grep -a -c` over the paks in `temp/` found it.
+- The user on the result: "that looks much more natural" (2026-11-22, stage 3a approved and saved).
+- Evidence: `projects/aerobics/review/stage3a-crotch.png` (Primrose / before / now);
+  `stage3a-leotard.json`, `crotch_fit` profile
+- Status: open
+
+### 2026-11-22 · Modelling · A gusset that covers the vulva: its edge goes to the groin crease
+HUM_F's crotch has a flat underside about 19 mm wide, and the vulva reaches past it to the crease
+with the thigh [measured, frontal slices]. The crease sits 12.5 mm from the midline at y −0.015,
+15 at 0, 18.6 at 0.015, 23.5 at 0.03, 30 at 0.045 and 39 at 0.06. The first gusset, on the flat
+underside and the sheet's narrow front, left the labia showing either side of it in the front view.
+The user asked to widen it "just enough to cover the vulva" and keep the back's narrow V. The edge
+now runs 2.5 mm inside the crease from y −0.015 forward [mine]; behind that it's unchanged.
+- **Find the crease in frontal slices.** Cast rays in the slice from inside the pelvis, turning out
+  from straight down. The crease is the last skin point before the rays pass over it into the thigh.
+  The occlusion test found it everywhere. A "nearest the origin" fold test fired on the midline
+  groove and on the labia.
+- **Limit the chart's rays at the crease.** A ray from the crotch chart's centre that passes the
+  crease lands on the thigh, as far down as the knee. Clamp the outline's projection to the crease
+  keys' chart angle, interpolated between keys.
+- **The thigh's wall across the crease** broke two solver steps:
+  - Clearance pushes along a ray that points toward the wall (U·n < 0.3) ran the gusset away down
+    between the legs. Skip those.
+  - The check that pushes cloth out over body points read the thigh's wall as skin under the cloth
+    and pushed the gusset into it. Only skin facing out along the ray (n·d ≥ 0.2) counts.
+- Evidence: `tools/create_aerobics_leotard.py` (`crease_point`, `on_crotch`, `constrain`, probes); `stage3a-leotard.json`
+  "groin_crease"; `projects/aerobics/review/stage3a-gusset.png`
+- Status: open
+
+### 2026-11-22 · Reference · Depth fractions off a drawn side view follow the body's bust: draw cuts as curves
+The leotard's armhole front was keyed as fractions of the torso's depth read off the sheet's side
+view. On HUM_F the depth peaks at the nipple, so the edge jumped 2 cm forward at z 1.394 and back.
+The user circled it: it "shouldn't dip in like that, should be a smooth rounded area". A cut the
+eye reads as one line (armholes, necklines, leg lines) should be one smooth curve in absolute
+coordinates. Here that's a Hermite arc in the side view (y, z) that leaves the armhole's bottom
+forward and arrives along the strap, then projected on the skin. Take only its ends and
+tangents from the sheet.
+- Evidence: `tools/create_aerobics_leotard.py` (`ARM_ARC`, `arm_front_arc`); `stage3a-leotard.json` keys "arm_front_arc"
+- Status: open
+
+### 2026-11-22 · Modelling · Nipples under skin-tight cloth: a dome on a fit body, not smoothing
+The user asked for "some slight nipple formation but nothing overt". HUM_F's nipple stands 3.9 mm
+over a 5 mm blur of the breast and is about 8 mm wide [measured], and the body stays drawn under a
+camp body (only `Nipple Covers` is masked). So the cloth must clear the real tip, and the least
+rise over the breast is relief + clearance − offset (3.95 + 0.4 − 3.0 = 1.35 mm). What worked:
+- Fit the cloth to a **fit body**: round the tip, the skin's distance along rays is blurred (5 mm),
+  plus a Gaussian dome (12 mm) just tall enough to clear the tip. Body points move along the rays.
+- Use **one fixed origin** for those rays. Chart P's per-mm torso-axis origins jump up to 2 mm
+  between rows at the bust, and they rippled the blur.
+- To go below the least rise, **lift the cloth's offset** broadly round the nipple (+0.7 mm,
+  Gaussian 25 mm wide). The dome drops by as much, to 0.75 mm [mine].
+- Sample the cloth finer over the tip (3 mm against 6), with a vertex on the apex. The pushes that
+  keep body points under the cloth must ask for the same clearance the dome was built for.
+
+Dead ends: Taubin smoothing of the body moved the underbust fold 8.8 mm, and smoothing the cloth
+slid HUM_F's dense nipple vertices sideways. The forward-most point isn't the nipple. A radial
+press-in left a cone.
+- Evidence: `tools/create_aerobics_leotard.py` (`fit_body`, `NIP_*`); `projects/aerobics/review/stage3a-leotard.json`
+  ("nipple", "nipple_cloth_rise_mm_every_4mm"); sheet `stage3a-leotard.png`
+- Status: open
+
+### 2026-11-22 · Modelling · Relaxing cloth along fixed rays: step along the cloth's normal
+A membrane step that moves each vertex along its ray by the umbrella offset's component *along the
+ray* lets the offset's tangential part through wherever the ray is slanted to the cloth. On the
+nipple (24°) that held the apex 0.4 mm over its constraint. Elsewhere it inflated the bridging.
+Project the offset on the cloth's vertex normal and divide by the ray's cosine (floored at 0.7).
+The leotard's p95 offset went 10.9 → 9.5 mm and the max 24.3 → 21.7 mm. Related fixes in the same
+generator:
+- Push-outs from the clearance check spread over 6 mm, so they don't stand one face up.
+- The back weighs vertical edges 0.35 of horizontal ones, so the cloth follows the small of the back
+  instead of bridging it (7–11 mm).
+- Elastic edges keep their least offset and take no membrane step. Free, the V's point stood 18 mm
+  off the sternum and the scoop's bottom 14.5 mm off the spine.
+
+Bridging the spine groove itself is right: Shadowheart's camp top bridges it about 13 mm [measured,
+18–24 mm at the midline against 5–11 mm at 60 mm out]. The leotard bridges about 9.5 mm.
+- Evidence: `tools/create_aerobics_leotard.py` (relaxation, `POKE_SPREAD`, `V_BACK`, `free`); probe `scratchpad/probe_shar_back.py` (session)
+- Status: open
+
+### 2026-11-22 · Modelling · Evening out a graded patch pushes its fine vertices apart
+Laplacian evening-out passes after a Poisson sampling with a finer spacing in one patch pulled the
+patch's vertices out toward the coarse side. Only 3 vertices were left within 4 mm of the nipple's
+tip against about 10 expected. Leave the fine patch out of the evening-out (Poisson spacing is even
+enough there), and seed a vertex where the shape peaks.
+- Evidence: `tools/create_aerobics_leotard.py` (`spacing`, the evening-out loop)
+- Status: open
+
+### 2026-11-22 · Modelling · A one-piece over the crotch: two charts, a gusset on HUM_F's ridge
+No single chart covers a leotard from shoulders to crotch. Chart P (horizontal rays from the torso
+axis, with a fan over the shoulders) holds the torso. Chart R (rays from the axis at z 1.06, swept
+under the crotch) holds the strip below. They share a junction row at z 1.06, and each is
+triangulated with a constrained Delaunay in its own coordinates. HUM_F's crotch is a narrow ridge
+[measured, where the skin falls 6 mm below the midline]: its half-width is 9.5 mm from y −0.03 to 0,
+21 mm at y 0.03 and 28.5 mm at y 0.045, and the thighs come within 10 mm of the midline at z 0.90.
+The gusset follows that ridge 1.5 mm inside it: 16 mm wide under the crotch, narrowing to 6 mm where
+it enters the seat cleft at y −0.06 [mine]. A wider one would hang over the thigh creases.
+- Evidence: `tools/create_aerobics_leotard.py` (charts, `ridge_point`, `LEG_KEYS`); `stage3a-leotard.json` "gusset_ridge"
+- Status: open
+
+### 2026-11-22 · Reference · Scale a drawn sheet's widths by the body's at each height
+The drawn figure isn't HUM_F: on the torso scale it is 16–21% wider at the top of the torso, 13% at
+z 1.30 and 7% at the waist [measured: k 0.83–0.86, 0.88, and 0.112 against 0.105 m]. Cut lines read in sheet metres would land off the body. Scale each
+width by k(z) = HUM_F's half-width ÷ the sheet's silhouette half-width at that height (front and
+back tables), and keep heights on the torso scale. The comparison then matches the sheet's V, scoop,
+leg line and gusset at their heights, with the figure's extra width showing outside them.
+- Evidence: `tools/create_aerobics_leotard.py` (`SIL_FRONT`, `SIL_BACK`, `k_of`); `projects/aerobics/review/stage3a-compare.png`
+- Status: open
+
+### 2026-11-22 · Modelling · Turned edges: a facing of two segments follows curved cloth
+A facing modelled as one straight step from the rim to its depth (8 mm) crossed the shell where the
+cloth curves fast across the edge: 4 crossings at the groin (x 0.032–0.036, z 1.01). Placing two
+facing points, at half and full depth, each a fixed thickness under the shell's nearest point,
+cleared them.
+- Evidence: `tools/create_aerobics_leotard.py` (`TURN_*`, the facing loop); crossings 4 → 0
+- Status: open
+
+### 2026-11-22 · Tooling · A comparison outline must let the body hide the garment
+Rendering a garment's mask with the body hidden counted the inside of the leotard's front, seen
+through the open back, as outline. Render the mask with the body black and the garment white, flat
+lit, and threshold it.
+- Evidence: `tools/compare_aerobics_turnaround.py`
+- Status: open
+
+### 2026-11-22 · Reference · Read a drawn turnaround's cut lines from pixel colours, scale per region
+On the aerobics sheet, per-row runs of garment colour (pink, purple) and of foreground against the
+white background gave the cut lines to about 1 px (5 mm): V bottom, strap edges, armhole, scoop,
+belt band and leg line. Eye-read 25 px grids gave 1–3 cm errors in the stage-1 [prelim] values.
+Scale each view by two landmarks in its own region (natural waist and crotch for a torso garment),
+then check against a third: here the strap tops landed on HUM_F's shoulder top within 1 cm. The
+sheet's legs are drawn longer than HUM_F's (soles at z 0.10 on the torso scale), so a drawn sheet
+can't be scaled as a whole. Also check the shapes: the measured seat coverage was much narrower
+than the eye-read plan said.
+- Evidence: `projects/aerobics-leotard/art/source/reference/turnaround-landmarks.json`; plan, "Measured from the sheet"
+- Status: open
+
+### 2026-11-22 · Textures · A vanilla garment as a gloss-test stand-in: low-pass its NM first
+To test leotard gloss before any mesh existed, I rendered Shadowheart's camp clothes pink with
+`bi_stretch` at roughness 0.35, 0.45 and 0.55, keeping her NM for the folds. Her NM also carries
+her leather grain, which covered every row, so the rows didn't show our material. A Gaussian
+low-pass of 5 mm in UV space (from the item's UV density) kept her folds and dropped the grain:
+her leggings' mean NM tilt went 10.2° → 4.4°, close to the 3.9–4.0° measured for her folds. The
+renders without AO or fine wrinkles look smoother and more plastic than a finished BM/NM would.
+- Evidence: `reference/game/vanilla/shadowheart-camp/review/gloss-test-bi-stretch.png` and
+  `gloss-test-with-her-grain.png`; scripts in `reference/game/vanilla/shadowheart-camp/scripts/` (all git-ignored)
+- Status: open
+
+### 2026-11-22 · Textures · No CC0 scan of nylon or spandex; at game density its knit is below a texel anyway
+The user pointed out that leotards are usually nylon (with spandex). Neither Poly Haven nor ambientCG
+tags anything nylon, lycra or spandex. Their polyester assets don't fit: ambientCG Fabric046–049 are
+quilted puffer vests, and Poly Haven `terlenka` and `bi_stretch` are matte wovens. `scuba_suede`
+says "low sheen" in its own description, so it's wrong for a shiny leotard. Tricot is roughly 11–16
+wales per cm [mine, typical gauge], a loop pitch of about 0.6–0.9 mm. That is about one texel at
+2048 on a body-sized garment, so a scan's weave wouldn't read. The look of shiny stretch nylon comes
+from roughness and soft folds; a fine procedural knit or `crepe_satin`'s faint grain is enough
+under that. ShareTextures and cgbookcase (also CC0) give their fabrics generic names, and neither
+labels any nylon, satin or silk. In close-ups of Poly Haven's renders, `bi_stretch` has the most
+even surface (a faint vertical grain), `terlenka` shows a twill diagonal, `crepe_satin` a pebble,
+and `scuba_suede` a nap. The user and I picked `bi_stretch`, with our own roughness. Measured: its
+height scaled to a 1.2° mean slope at scan resolution (0.129 mm/px) falls to 0.19° once box-filtered
+to 2,700 texels/m (0.37 mm, my estimate of the leotard's density). Its roughness and tone deviations
+keep about 35% of their spread. So a fine scan's look at game density is set by the roughness value
+you pick, not by the scan.
+- Evidence: Poly Haven API tags and descriptions, ambientCG API v2 (searched 2026-11-22); contact sheet in the session scratchpad
+- Status: open
+
+### 2026-11-22 · Textures · Poliigon textures can't go in a mod, even baked or free ones
+The user made a Poliigon account and asked whether its textures beat the CC0 picks. Poliigon has
+the closest matches (a pink ribbed knit for leg warmers, several terry cloths for sweatbands,
+pebbled white leathers), but its licence page answers "game mods, game maps or game add-ons" with
+not allowed. Its rule against redistribution counts baked textures, and it covers every licence,
+the free one included. Use only CC0 sources (Poly Haven, ambientCG) for anything that ends up in a
+pak. Poliigon previews are fine for looking at.
+- Evidence: Poliigon Help Center, "Asset Use & Licensing" (help.poliigon.com, article 8749749), read 2026-11-22
+- Status: open
+
+### 2026-11-22 · Reference · Shadowheart's camp clothes as a model for skin-tight, shiny cloth
+The user named them as the material model for the aerobics leotard. For Body Type 1 they're two visuals:
+- **Top:** `HUM_F_CLT_Camp_Shar_Body`, 2,846 triangles, `CHAR_BASE_VT`. It masks only `Underwear_Bra` and
+  `Nipple Covers`.
+- **Leggings:** `HUM_F_ARM_Robe_Shar_Pants_A`, 1,616 triangles, `CHAR_BASE_VertCut_VT`. They mask
+  `Thighs`, `knees`, `shins` and the underwear set.
+
+Both are leather-look cloth on the leather dye channels, each with a 1024 virtual-texture set
+(875 texels/m on the leggings, about 1,490 on the top) [measured]:
+- **Gloss:** the leggings' main region (`Leather_Secondary`, 69% of texels) has roughness 0.57 ± 0.02.
+  The top's main leather (`Leather_Primary`) is 0.46 ± 0.07. Its default dye is near-black (linear 0.12),
+  and a dark colour shows highlights more.
+- **Folds** (`nm_bands.py`, 3 mm band):
+  - leggings front: 3.9° mean, 6.9° at p90, heights ±1.5 mm, 72 mm apart
+  - leggings back: 4.0° mean, 9.0° at p90, −2.3/+2.1 mm, 88 mm apart
+
+  That's about half the Dolphin Shorts' front (8.3° / 15.9°). The weave band holds a 4.8° leather grain.
+- **Fit:** the leggings sit 2.9 mm off the skin (median) at the hips and seat, and 5 mm on the thighs and
+  shins, with the body masked under them.
+- Evidence: renders and the comparison in `reference/game/vanilla/shadowheart-camp/review/` (local);
+  extraction method below
+- Status: open
+
+### 2026-11-22 · Tooling · Extracting a vanilla garment's virtual textures; reading the body's hide codes
+- **Page files.** A VT material's `GTexFileName` hash names both its tile set
+  (`Albedo_Normal_Physical_<first hex>.gts`) and its page file
+  (`Albedo_Normal_Physical_<first hex>_<hash>.gtp` in VirtualTextures.pak). Extract those two files.
+- **Layers.** The companion-promo `read_vt.ps1` method then writes layers 0–2: BM, `bg3-ag` NM, and PM
+  (R metal, G roughness).
+- **The dye mask** is an ordinary DDS in Textures.pak.
+- **Hide codes in Blender.** `color_attributes[0].data[i].color[1] * 255` on the imported HUM_F body
+  didn't give its hide codes: it matched only 664 of the 2,321 faces it should have. Reading `COLOR_0`
+  from the body's glTF and matching vertices by position did.
+- Evidence: `reference/game/vanilla/shadowheart-camp/read_vt.ps1` (local)
+- Status: open
+
+### 2026-11-22 · Reference · Work from the original file, composited on white
+An image pasted into the chat can arrive downscaled: the aerobics sheet came through at 1125 × 633, and
+its original is 1672 × 941. Ask for the original file before measuring anything. That sheet is also
+RGBA with junk colour under its transparent pixels, so crops read as noise until they're composited
+onto white first. Check the PNG's text chunks while you have it open, since generator metadata must not
+ship (this one has none).
+- Evidence: `projects/aerobics/review/stage1-plan.md` §1; original kept in `temp/aerobics/`
+- Status: open
+
 ### 2026-11-22 · Working with the user · A version they're unhappy with is discarded whole
 The user wasn't happy with the Neon leotard and chose to discard all of Neon (leotard, leggings, bundle,
 its four scripts and the workbench scene), build outputs and backups included, rather than archive it.

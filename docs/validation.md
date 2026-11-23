@@ -72,7 +72,9 @@ workbench scene. Their build outputs, `.blend1` backups and the uninstalled
 pak backups weren't in Git and are gone. The tracked files can be recovered
 from commit 8aba284. Neon wasn't installed in the game or the Toolkit at the time.
 The reference images in `leotard.zip` (repo root) were kept for a possible
-redo. The records below are kept as history. Their lessons are already in
+redo. On the same day the user said that `leotard.zip` is the old experiment and
+must not be used: the new aerobics outfit works from its own turnaround sheet
+(`projects/aerobics/review/stage1-plan.md`). The records below are kept as history. Their lessons are already in
 [the art workflow](outfit-art-workflow.md).
 
 ## Neon campwear prototype, 2026-10-11

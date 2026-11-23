@@ -1,0 +1,131 @@
+{
+ "size": 2048,
+ "margin_px": 8,
+ "density_relative": {
+  "cloth": 1.0,
+  "vinyl": 1.0,
+  "hidden": 0.3
+ },
+ "pieces": {
+  "AER_Leotard": {
+   "split": 6654,
+   "region_seams": 441,
+   "side_seam": {
+    "edges": 34,
+    "underarm": [
+     0.1264,
+     -0.0149,
+     1.3366
+    ],
+    "hip": [
+     0.1276,
+     0.0297,
+     1.1788
+    ],
+    "azimuth_deg": [
+     112.1,
+     90.5
+    ]
+   },
+   "shoulder_seam": {
+    "edges": 13,
+    "at_y": -0.0335,
+    "top": [
+     0.0933,
+     -0.0335,
+     1.5453
+    ]
+   },
+   "gusset_seam": {
+    "edges": 6,
+    "at_y": -0.0605,
+    "half_width_mm": 3.2
+   },
+   "waist_seam": {
+    "edges": 40,
+    "belt_mid_z": 1.2027,
+    "z_range_mm": [
+     -5.0,
+     4.1
+    ]
+   },
+   "cut_edges": 0,
+   "closed_parts_smart": 0,
+   "oriented": {
+    "rotated": 10,
+    "kept": 0
+   },
+   "islands": 10,
+   "smart_faces": 0,
+   "right_interpolated_faces": 0
+  },
+  "AER_Belt": {
+   "split": 384,
+   "region_seams": 98,
+   "cut_edges": 0,
+   "closed_parts_smart": 0,
+   "oriented": {
+    "rotated": 2,
+    "kept": 0
+   },
+   "islands": 2,
+   "smart_faces": 0,
+   "right_interpolated_faces": 0
+  },
+  "AER_Buckle": {
+   "split": [
+    0,
+    0
+   ],
+   "region_seams": 0,
+   "oriented": {
+    "rotated": 0,
+    "kept": 0
+   },
+   "islands": 36,
+   "smart_faces": 210
+  },
+  "AER_Slider": {
+   "split": [
+    0,
+    0
+   ],
+   "region_seams": 0,
+   "oriented": {
+    "rotated": 0,
+    "kept": 0
+   },
+   "islands": 22,
+   "smart_faces": 130
+  }
+ },
+ "groups": {
+  "cloth": {
+   "area_cm2": 1218.8,
+   "texels_per_m": 3640,
+   "face_density_p5": 0.94,
+   "face_density_p95": 1.04
+  },
+  "hidden": {
+   "area_cm2": 246.1,
+   "texels_per_m": 1092,
+   "face_density_p5": 0.99,
+   "face_density_p95": 1.01
+  },
+  "vinyl": {
+   "area_cm2": 126.6,
+   "texels_per_m": 3640,
+   "face_density_p5": 0.99,
+   "face_density_p95": 1.01
+  }
+ },
+ "fill_percent": 43.2,
+ "left_overlap_cells": 0,
+ "zero_area_faces": 0,
+ "flipped_faces_left": 0,
+ "flipped_triangles_left": 0,
+ "flipped_right": 0,
+ "loops_outside_0_1": 0,
+ "overlap_pairs": [],
+ "stretched_islands": []
+}

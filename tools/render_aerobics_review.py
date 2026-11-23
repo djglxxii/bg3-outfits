@@ -1,0 +1,470 @@
+"""Review sheet for the Aerobics Instructor Outfit's pieces in the workbench (Workbench engine, never saves).
+
+    python tools/render_aerobics_review.py --out=<sheet.png> --pieces=AER_Leotard[,AER_Belt,...] [--panels=leotard|belt]
+        [--before=tools/create_aerobics_leotard.py[,more.py]] [--heat=AER_Leotard]
+        [--region-tint=AER_Leotard:1=r,g,b/2=r,g,b] [--blend=reference/game/workbench/aerobics.blend]
+        [--checker=<cells> --panels=uv] [--textured=<dir> --pm=<PM.png> [--samples=48] [--grey=<f>]
+        [--light=front] [--body-cloth=1] [--plain=<r>] --panels=textured|shading|groin-seat|lower-front]
+
+Runs the portable Blender itself (the scripts in --before run first in the same session, so a generator's
+unsaved result can be reviewed), renders each panel, then composes the sheet with Pillow and labels each panel.
+--heat colours that piece by its offset off the skin: 1 mm red, 2.5 yellow, 4 green, 5.5 cyan, 7 blue.
+Panels from one sheet row share a height. A seventh view value cuts the scene with the camera's near clip at that
+distance in front of the target (the A-pose arm beside the torso).
+--textured=<dir> renders the pieces in Cycles with three area lights and a preview material: preview_albedo.png (the
+dye-mixed colour) and preview_normal.png (OpenGL) from <dir>, roughness and metalness from --pm=<PM.png>
+(tools/texture_aerobics_leotard.py writes all three; render_dorothy_review.py's method). Near-cut views are skipped
+there: Cycles draws a near-clip section as the inside of a closed solid. --grey=<f> swaps the dye colour for a grey:
+the albedo's luminance times f (0.5 is about the user's dark test dye), so folds and lines show as they do in game.
+--light=front swaps the three-light rig for a small key just above the camera (the in-game character panel);
+--body-cloth gives the bare body the cloth's grey gloss (pass --pieces without the garment to see its shape).
+--plain=<roughness> draws the pieces with no maps at all (a generator's unsaved result has no UVs yet).
+"""
+import json
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+REGION_DEFAULT = {"AER_Leotard": {1: (0.86, 0.24, 0.52), 2: (0.72, 0.18, 0.44), 3: (0.97, 0.78, 0.88),
+                                  4: (0.25, 0.35, 0.9)},
+                  "AER_Belt": {1: (0.42, 0.22, 0.78)},
+                  "AER_Buckle": {1: (0.56, 0.36, 0.92), 2: (0.36, 0.18, 0.70)},
+                  "AER_Slider": {1: (0.56, 0.36, 0.92)}}
+
+# name: (direction from target to camera, target, ortho scale, resolution, colour mode[, near cut])
+PANEL_SETS = {
+    "leotard": [
+        ("front", (0, 1, 0), (0, 0, 1.22), 0.72, (400, 620), "MATERIAL"),
+        ("side", (1, 0, 0), (0, 0, 1.22), 0.72, (400, 620), "MATERIAL"),
+        ("back", (0, -1, 0), (0, 0, 1.22), 0.72, (400, 620), "MATERIAL"),
+        ("three-quarter", (0.7, 0.7, 0.12), (0, 0, 1.22), 0.72, (400, 620), "MATERIAL"),
+        ("back three-quarter", (0.7, -0.7, 0.12), (0, 0, 1.22), 0.72, (400, 620), "MATERIAL"),
+        ("offset front", (0, 1, 0), (0, 0, 1.22), 0.72, (400, 620), "VERTEX"),
+        ("offset back", (0, -1, 0), (0, 0, 1.22), 0.72, (400, 620), "VERTEX"),
+        ("neckline", (0.15, 1, 0.35), (0, 0.08, 1.42), 0.26, (380, 380), "MATERIAL"),
+        ("armhole, arm cut", (1, 0.1, 0.05), (0.12, 0.0, 1.40), 0.28, (380, 380), "MATERIAL", 0.05),
+        ("shoulder from above", (0.2, 0.05, 1), (0.1, -0.02, 1.50), 0.24, (380, 380), "MATERIAL"),
+        ("scoop", (0.15, -1, 0.2), (0, -0.07, 1.36), 0.30, (380, 380), "MATERIAL"),
+        ("hip and leg line", (1, 0.25, 0.05), (0.13, 0.0, 1.10), 0.30, (380, 380), "MATERIAL"),
+        ("groin", (0.35, 1, -0.1), (0.04, 0.06, 1.02), 0.20, (380, 380), "MATERIAL"),
+        ("crotch from below", (0, 0.45, -0.89), (0, 0.0, 0.96), 0.18, (380, 380), "MATERIAL"),
+        ("seat", (0.25, -1, -0.05), (0.03, -0.08, 1.03), 0.26, (380, 380), "MATERIAL"),
+        ("cleft from below", (0.1, -0.7, -0.7), (0, -0.06, 0.98), 0.14, (380, 380), "MATERIAL"),
+        ("section x 0 (side)", (1, 0, 0), (0, 0, 1.18), 0.62, (380, 380), "MATERIAL", 0.0),
+    ],
+    # The leg-opening rework (2026-11-22): the groin and hip close up, front to side.
+    "groin": [
+        ("front", (0, 1, 0), (0, 0, 1.04), 0.30, (380, 380), "MATERIAL"),
+        ("front, from below", (0, 1, -0.35), (0, 0.02, 1.00), 0.24, (380, 380), "MATERIAL"),
+        ("three-quarter", (0.7, 0.7, 0.05), (0.03, 0.0, 1.05), 0.32, (380, 380), "MATERIAL"),
+        ("groin", (0.35, 1, -0.1), (0.04, 0.06, 1.02), 0.20, (380, 380), "MATERIAL"),
+        ("side, hip", (1, 0.12, 0.03), (0.10, 0.0, 1.07), 0.32, (380, 380), "MATERIAL"),
+        ("back three-quarter", (0.7, -0.7, 0.05), (0.03, 0.0, 1.07), 0.34, (380, 380), "MATERIAL"),
+        ("crotch from below", (0, 0.45, -0.89), (0, 0.0, 0.96), 0.18, (380, 380), "MATERIAL"),
+    ],
+    # Stage 3b. "{FY}" and "{BY}": the belt's front and back centre y, read from stage3b-belt.json.
+    "belt": [
+        ("front", (0, 1, 0), (0, 0, 1.20), 0.40, (400, 400), "MATERIAL"),
+        ("side", (1, 0, 0), (0, 0, 1.20), 0.40, (400, 400), "MATERIAL"),
+        ("back", (0, -1, 0), (0, 0, 1.20), 0.40, (400, 400), "MATERIAL"),
+        ("three-quarter", (0.7, 0.7, 0.12), (0, 0, 1.20), 0.40, (400, 400), "MATERIAL"),
+        ("back three-quarter", (0.7, -0.7, 0.12), (0, 0, 1.20), 0.40, (400, 400), "MATERIAL"),
+        ("buckle", (0, 1, 0.04), (0, "{FY}", 1.2025), 0.075, (380, 380), "MATERIAL"),
+        ("buckle from above", (0.55, 0.65, 0.55), (0, "{FY}", 1.2025), 0.075, (380, 380), "MATERIAL"),
+        ("buckle from below", (0.35, 0.75, -0.55), (0, "{FY}", 1.2025), 0.075, (380, 380), "MATERIAL"),
+        ("section x 0, front", (1, 0, 0), (0, "{FY}", 1.2025), 0.06, (380, 380), "MATERIAL", 0.0),
+        ("slider", (0, -1, 0.04), (0, "{BY}", 1.2025), 0.075, (380, 380), "MATERIAL"),
+        ("slider from the side", (0.75, -0.6, 0.25), (0, "{BY}", 1.2025), 0.075, (380, 380), "MATERIAL"),
+        ("section x 0, back", (1, 0, 0), (0, "{BY}", 1.2025), 0.06, (380, 380), "MATERIAL", 0.0),
+        ("belt edge at the side", (1, 0.15, -0.45), (0.115, 0.0, 1.20), 0.10, (380, 380), "MATERIAL"),
+    ],
+    # Stage 5, with --checker=<cells>: the seams and the texel density on the garment.
+    "uv": [
+        ("front", (0, 1, 0), (0, 0, 1.22), 0.72, (400, 620), "TEXTURE"),
+        ("side", (1, 0, 0), (0, 0, 1.22), 0.72, (400, 620), "TEXTURE"),
+        ("back", (0, -1, 0), (0, 0, 1.22), 0.72, (400, 620), "TEXTURE"),
+        ("three-quarter", (0.7, 0.7, 0.12), (0, 0, 1.22), 0.72, (400, 620), "TEXTURE"),
+        ("back three-quarter", (0.7, -0.7, 0.12), (0, 0, 1.22), 0.72, (400, 620), "TEXTURE"),
+        ("side seam, arm cut", (1, 0.05, 0.05), (0.12, 0.0, 1.27), 0.26, (380, 380), "TEXTURE", 0.05),
+        ("shoulder seam from above", (0.2, 0.05, 1), (0.1, -0.02, 1.50), 0.20, (380, 380), "TEXTURE"),
+        ("neckline", (0.15, 1, 0.35), (0, 0.08, 1.40), 0.24, (380, 380), "TEXTURE"),
+        ("crotch from below", (0, 0.45, -0.89), (0, 0.0, 0.96), 0.18, (380, 380), "TEXTURE"),
+        ("seat and gusset seam", (0.1, -0.7, -0.7), (0, -0.06, 0.98), 0.16, (380, 380), "TEXTURE"),
+        ("buckle", (0, 1, 0.04), (0, "{FY}", 1.2025), 0.075, (380, 380), "TEXTURE"),
+        ("slider", (0, -1, 0.04), (0, "{BY}", 1.2025), 0.075, (380, 380), "TEXTURE"),
+    ],
+    # With --textured: the torso's shading up close, lit like the game's character light (key high on the left
+    # front), to tell the mesh's own shading from the NM's (2026-11-22, the in-game abdomen banding).
+    "shading": [
+        ("torso front", (0.0, 1, 0.05), (0, 0.06, 1.24), 0.36, (420, 520), "MATERIAL"),
+        ("torso three-quarter", (0.55, 0.8, 0.1), (0.02, 0.06, 1.24), 0.36, (420, 520), "MATERIAL"),
+        ("torso side, grazing", (1, 0.25, 0.05), (0.02, 0.04, 1.22), 0.40, (420, 520), "MATERIAL"),
+        ("lower front", (0.15, 1, -0.05), (0, 0.07, 1.08), 0.30, (420, 520), "MATERIAL"),
+    ],
+    # With --textured (and --grey for the user's dark test dye): the groin and seat up close, for the in-game
+    # patterns there (2026-11-22, 1.0.0.2: blotches over the groin, a line down the seat's centre).
+    "groin-seat": [
+        ("groin, front", (0, 1, -0.05), (0, 0.07, 1.04), 0.26, (420, 420), "MATERIAL"),
+        ("groin, three-quarter", (0.55, 1, -0.05), (0.02, 0.06, 1.04), 0.26, (420, 420), "MATERIAL"),
+        ("seat, back", (0, -1, 0.08), (0, -0.09, 1.07), 0.28, (420, 420), "MATERIAL"),
+        ("seat, back three-quarter", (-0.45, -1, 0.1), (0, -0.09, 1.07), 0.28, (420, 420), "MATERIAL"),
+    ],
+    # With --textured --grey --light=front: the abdomen below the bust to the groin, as the in-game character panel
+    # shows it (2026-11-22, 1.0.0.3: "below the belt I don't understand what we're seeing").
+    "lower-front": [
+        ("lower front", (0.12, 1, 0.06), (0, 0.08, 1.15), 0.36, (420, 520), "MATERIAL"),
+        ("three-quarter, +x side", (0.55, 1, 0.06), (0.02, 0.07, 1.15), 0.36, (420, 520), "MATERIAL"),
+        ("three-quarter, -x side", (-0.45, 1, 0.06), (-0.02, 0.07, 1.15), 0.36, (420, 520), "MATERIAL"),
+    ],
+    # With --textured: the leotard's gloss, whole and up close, one row per roughness candidate (2026-11-23, the
+    # user: "I want it less shiny").
+    "gloss": [
+        ("front", (0, 1, 0), (0, 0, 1.22), 0.72, (400, 620), "MATERIAL"),
+        ("three-quarter", (0.7, 0.7, 0.12), (0, 0, 1.22), 0.72, (400, 620), "MATERIAL"),
+        ("back three-quarter", (0.7, -0.7, 0.12), (0, 0, 1.22), 0.72, (400, 620), "MATERIAL"),
+        ("torso three-quarter", (0.55, 0.8, 0.1), (0.02, 0.06, 1.24), 0.36, (420, 620), "MATERIAL"),
+    ],
+    # With --textured: the belt's gloss (2026-11-23, the user: "Perhaps make the belt shinier").
+    "belt-gloss": [
+        ("front", (0, 1, 0), (0, 0, 1.22), 0.72, (400, 620), "MATERIAL"),
+        ("belt, three-quarter", (0.7, 0.7, 0.12), (0.02, 0.0, 1.20), 0.36, (420, 620), "MATERIAL"),
+        ("belt and buckle", (0.25, 1, 0.1), (0.02, "{FY}", 1.2025), 0.12, (420, 420), "MATERIAL"),
+        ("slider", (0.3, -1, 0.15), (0, "{BY}", 1.2025), 0.09, (420, 420), "MATERIAL"),
+    ],
+    # With --textured: the leotard's fabric texture from far to texel-sized close-ups (2026-11-23, the user: "add
+    # some texturing to the leotard so it doesn't look like plastic"). The close-ups are about 0.29 mm a pixel.
+    "knit": [
+        ("front", (0, 1, 0), (0, 0, 1.22), 0.72, (400, 620), "MATERIAL"),
+        ("torso three-quarter", (0.55, 0.8, 0.1), (0.02, 0.06, 1.24), 0.36, (420, 620), "MATERIAL"),
+        ("hip close-up", (0.6, 0.8, 0.05), (0.09, 0.05, 1.12), 0.12, (420, 420), "MATERIAL"),
+        ("under the arm, side seam", (1, 0.05, 0.05), (0.12, 0.0, 1.30), 0.14, (420, 420), "MATERIAL"),
+    ],
+    # With --textured (and --grey): the side seam from the armhole to the leg line (2026-11-23, in game: "a slight
+    # zigzag seam running down both sides underneath the arms").
+    "side-seam": [
+        ("under the arm, side", (1, 0.05, 0.05), (0.12, 0.0, 1.30), 0.14, (420, 420), "MATERIAL"),
+        ("side, from the front", (0.8, 0.6, 0.05), (0.11, 0.02, 1.28), 0.16, (420, 420), "MATERIAL"),
+        ("side, from the back", (0.8, -0.6, 0.05), (0.11, -0.02, 1.28), 0.16, (420, 420), "MATERIAL"),
+        ("below the belt, side", (1, 0.05, 0.0), (0.13, 0.0, 1.17), 0.10, (420, 420), "MATERIAL"),
+    ],
+    # With --textured (or --plain on a generator's unsaved result): the turned edges close up, looking along the cloth
+    # so the rim's thickness shows (2026-11-23, the user: try 2 mm edges instead of 1 mm).
+    "edges": [
+        ("neckline", (0.25, 1, 0.55), (0.05, 0.14, 1.395), 0.07, (420, 420), "MATERIAL"),
+        ("front armhole", (0.75, 0.75, -0.1), (0.12, 0.07, 1.39), 0.07, (420, 420), "MATERIAL"),
+        ("leg opening at the hip", (0.75, 0.6, -0.2), (0.12, 0.05, 1.12), 0.08, (420, 420), "MATERIAL"),
+        ("leg opening at the seat", (0.55, -1, -0.25), (0.06, -0.11, 1.06), 0.08, (420, 420), "MATERIAL"),
+    ],
+    # Workbench sections through the turned edges (region tints: shell pink, band deeper pink, rim pale, facing blue),
+    # 40 mm across, so a 1 mm rim is about 10 px (2026-11-23, the 2 mm edge trial).
+    "edge-sections": [
+        ("section across the front neckline", (0.72, 0.1, 0.69), (0.048, 0.149, 1.392), 0.04, (420, 420), "MATERIAL", 0.0),
+        ("section across the seat leg line", (0.7, 0.0, 0.7), (0.058, -0.113, 1.066), 0.04, (420, 420), "MATERIAL", 0.0),
+        ("section across the back armhole", (0.0, -0.3, 1.0), (0.112, -0.084, 1.374), 0.04, (420, 420), "MATERIAL", 0.0),
+        ("the strap end-on, from the front", (0.0, 1.0, 0.0), (0.099, -0.034, 1.539), 0.04, (420, 420), "MATERIAL", 0.0),
+    ],
+    # Stage 6, with --textured=<dir> --pm=<PM.png>: the maps on the garment.
+    "textured": [
+        ("front", (0, 1, 0), (0, 0, 1.22), 0.72, (400, 620), "MATERIAL"),
+        ("side", (1, 0, 0), (0, 0, 1.22), 0.72, (400, 620), "MATERIAL"),
+        ("back", (0, -1, 0), (0, 0, 1.22), 0.72, (400, 620), "MATERIAL"),
+        ("three-quarter", (0.7, 0.7, 0.12), (0, 0, 1.22), 0.72, (400, 620), "MATERIAL"),
+        ("back three-quarter", (0.7, -0.7, 0.12), (0, 0, 1.22), 0.72, (400, 620), "MATERIAL"),
+        ("neckline binding", (0.15, 1, 0.35), (0.03, 0.08, 1.40), 0.16, (380, 380), "MATERIAL"),
+        ("strap and shoulder seam", (0.35, 0.1, 1), (0.1, -0.02, 1.50), 0.14, (380, 380), "MATERIAL"),
+        ("side seam", (1, 0.05, 0.05), (0.12, 0.0, 1.27), 0.20, (380, 380), "MATERIAL"),
+        ("hip and leg line", (1, 0.25, 0.05), (0.13, 0.0, 1.10), 0.24, (380, 380), "MATERIAL"),
+        ("groin and drag", (0.35, 1, -0.1), (0.04, 0.06, 1.03), 0.20, (380, 380), "MATERIAL"),
+        ("crotch from below", (0, 0.45, -0.89), (0, 0.0, 0.96), 0.16, (380, 380), "MATERIAL"),
+        ("seat", (0.25, -1, -0.05), (0.03, -0.08, 1.05), 0.24, (380, 380), "MATERIAL"),
+        ("belt and buckle", (0.25, 1, 0.1), (0.02, "{FY}", 1.2025), 0.12, (380, 380), "MATERIAL"),
+        ("slider", (0.3, -1, 0.15), (0, "{BY}", 1.2025), 0.09, (380, 380), "MATERIAL"),
+        ("scoop", (0.15, -1, 0.2), (0, -0.07, 1.33), 0.22, (380, 380), "MATERIAL"),
+    ],
+}
+
+
+def opts(argv):
+    return dict(a[2:].split("=", 1) for a in argv if a.startswith("--") and "=" in a)
+
+
+# ----------------------------------------------------------------------------------------- Blender side
+def render_in_blender(o):
+    import bpy
+    import numpy as np
+    from mathutils import Vector
+    from mathutils.bvhtree import BVHTree
+
+    out_dir = Path(o["render-to"])
+    out_dir.mkdir(parents=True, exist_ok=True)
+    pieces = [bpy.data.objects[n] for n in o["pieces"].split(",")]
+    views = PANEL_SETS[o.get("panels", "leotard")]
+    belt_json = ROOT / "projects/aerobics/review/stage3b-belt.json"
+    if belt_json.exists():
+        b = json.loads(belt_json.read_text(encoding="utf-8"))["belt"]
+        fy, by = b.get("front_centre_y", 0.07), b.get("back_centre_y", -0.09)
+    else:
+        fy, by = 0.07, -0.09
+
+    def resolve(c):
+        return fy if c == "{FY}" else by if c == "{BY}" else c
+
+    views = [(v[0], v[1], tuple(resolve(c) for c in v[2])) + tuple(v[3:]) for v in views]
+    scene = bpy.context.scene
+    body = bpy.data.objects["HUM_F_NKD_Body_A_Mesh"]
+    for ob in scene.objects:
+        ob.hide_render = ob.type == "MESH" and ob is not body and ob not in pieces
+    scene.render.engine = "BLENDER_WORKBENCH"
+    sh = scene.display.shading
+    sh.light = "STUDIO"
+    sh.show_cavity = True
+    sh.cavity_type = "BOTH"
+    sh.show_shadows = False
+    types = [i.identifier for i in sh.bl_rna.properties["color_type"].enum_items]
+    vertex_mode = "ATTRIBUTE" if "ATTRIBUTE" in types else "VERTEX"
+    if scene.world is None:
+        scene.world = bpy.data.worlds.new("World")
+    scene.world.color = (0.045, 0.045, 0.05)
+    scene.render.film_transparent = False
+    scene.render.image_settings.file_format = "PNG"
+    scene.render.image_settings.color_mode = "RGBA"
+    try:
+        scene.view_settings.view_transform = "Standard"
+    except TypeError:
+        pass
+    skin = (0.72, 0.55, 0.47, 1.0)
+    for slot in body.material_slots:
+        if slot.material:
+            slot.material.diffuse_color = skin
+
+    checker_cells = int(o.get("checker", 0))
+    if checker_cells:
+        # every piece gets a checker of <cells> squares across the map, its squares tinted by which eighth of the
+        # map they lie in (render_dorothy_review.py): even squares mean even density, squares that don't line up
+        # mark a UV seam
+        n = 2048
+        yy, xx = np.mgrid[0:n, 0:n]
+        odd = ((xx * checker_cells // n + yy * checker_cells // n) % 2).astype(np.float32)
+        h = ((xx * 8 // n) + (yy * 8 // n) * 3) % 8 / 8.0
+        rgb = np.stack([0.55 + 0.4 * np.cos(2 * np.pi * (h + k / 3)) for k in range(3)], axis=-1)
+        rgba = np.concatenate([rgb * (0.45 + 0.55 * odd)[..., None], np.ones((n, n, 1))], axis=-1)
+        img = bpy.data.images.new("AER_ReviewChecker", n, n, alpha=False)
+        img.colorspace_settings.name = "sRGB"
+        img.pixels.foreach_set(rgba.astype(np.float32).ravel())
+        checker = bpy.data.materials.new("AER_ReviewChecker")
+        checker.use_nodes = True
+        node = checker.node_tree.nodes.new("ShaderNodeTexImage")
+        node.image = img
+        node.interpolation = "Closest"
+        checker.node_tree.nodes.active = node
+        for ob in pieces:
+            for slot in ob.material_slots:
+                slot.material = checker
+        plain = bpy.data.materials.new("AER_ReviewSkin")   # texture mode would draw the body's own images
+        plain.diffuse_color = skin
+        for slot in body.material_slots:
+            slot.material = plain
+
+    textured = o.get("textured")
+    if textured:
+        mat = bpy.data.materials.new("AER_ReviewTextured")
+        mat.use_nodes = True
+        nt = mat.node_tree
+        bsdf = next(n for n in nt.nodes if n.type == "BSDF_PRINCIPLED")
+
+        def tex(path, colorspace):
+            node = nt.nodes.new("ShaderNodeTexImage")
+            node.image = bpy.data.images.load(str(Path(path).resolve()))
+            node.image.colorspace_settings.name = colorspace
+            return node
+        albedo = tex(Path(textured) / "preview_albedo.png", "sRGB")
+        if "plain" in o:
+            # the mesh alone, no maps (works on a generator's unsaved result, which has no UVs yet): a flat grey at
+            # --grey times 0.95 (the BM's cloth tone), roughness --plain, no normal map
+            bsdf.inputs["Base Color"].default_value = (float(o.get("grey", 0.5)) * 0.95 * 0.3,) * 3 + (1.0,)
+            bsdf.inputs["Roughness"].default_value = float(o["plain"])
+        elif "grey" in o:
+            # a grey dye: the albedo's luminance (the BM's tone and AO) times --grey, as the user's dark test dye
+            bw = nt.nodes.new("ShaderNodeRGBToBW")
+            mul = nt.nodes.new("ShaderNodeMath")
+            mul.operation = "MULTIPLY"
+            mul.inputs[1].default_value = float(o["grey"])
+            nt.links.new(albedo.outputs["Color"], bw.inputs["Color"])
+            nt.links.new(bw.outputs["Val"], mul.inputs[0])
+            nt.links.new(mul.outputs["Value"], bsdf.inputs["Base Color"])
+        else:
+            nt.links.new(albedo.outputs["Color"], bsdf.inputs["Base Color"])
+        if "plain" not in o:
+            split = nt.nodes.new("ShaderNodeSeparateColor")
+            nt.links.new(tex(o["pm"], "Non-Color").outputs["Color"], split.inputs["Color"])
+            nt.links.new(split.outputs[0], bsdf.inputs["Metallic"])
+            nt.links.new(split.outputs[1], bsdf.inputs["Roughness"])
+            nmap = nt.nodes.new("ShaderNodeNormalMap")
+            nt.links.new(tex(Path(textured) / "preview_normal.png", "Non-Color").outputs["Color"], nmap.inputs["Color"])
+            nt.links.new(nmap.outputs["Normal"], bsdf.inputs["Normal"])
+        for ob in pieces:
+            for slot in ob.material_slots:
+                slot.material = mat
+        sk = bpy.data.materials.new("AER_ReviewSkinCycles")
+        sk.use_nodes = True
+        b = next(n for n in sk.node_tree.nodes if n.type == "BSDF_PRINCIPLED")
+        b.inputs["Base Color"].default_value = skin
+        b.inputs["Roughness"].default_value = 0.6
+        if "body-cloth" in o:
+            # the bare body in the cloth's grey gloss (roughness 0.45), to show which highlights its own shape makes
+            b.inputs["Base Color"].default_value = (0.1, 0.1, 0.1, 1.0)
+            b.inputs["Roughness"].default_value = 0.45
+        for slot in body.material_slots:
+            slot.material = sk
+        scene.render.engine = "CYCLES"
+        scene.cycles.device = "CPU"
+        scene.cycles.samples = int(o.get("samples", 48))
+        scene.cycles.use_denoising = True
+        scene.world.color = (0.16, 0.16, 0.17)
+        rig = (("key", (0.9, 0.9, 1.6), 40.0, 0.8), ("fill", (-1.0, 0.6, 1.0), 12.0, 0.8),
+               ("rim", (0.2, -1.2, 1.4), 25.0, 0.8))
+        if o.get("light") == "front":
+            # the in-game character panel: a small key just above the camera, highlights on the front of the torso
+            rig = (("key", (0.15, 1.5, 1.45), 30.0, 0.35), ("fill", (-1.0, 0.8, 1.2), 6.0, 0.8),
+                   ("rim", (0.2, -1.2, 1.4), 15.0, 0.8))
+        for name, loc, power, size in rig:
+            light = bpy.data.lights.new("AER_Review_" + name, "AREA")
+            light.energy, light.size = power, size
+            lo = bpy.data.objects.new("AER_Review_" + name, light)
+            lo.location = loc
+            lo.rotation_euler = (Vector((0, 0, 1.2)) - Vector(loc)).to_track_quat("-Z", "Y").to_euler()
+            scene.collection.objects.link(lo)
+        views = [v for v in views if len(v) < 7]
+
+    tints = {} if checker_cells or textured else dict(REGION_DEFAULT)
+    for spec in filter(None, o.get("region-tint", "").split(";")):
+        piece, regions = spec.split(":", 1)
+        tints[piece] = {int(k): tuple(float(c) for c in rgb.split(",")) for k, rgb in
+                        (r.split("=") for r in regions.split("/"))}
+    for ob in pieces:
+        attr = ob.data.attributes.get("AER_Region")
+        colours = tints.get(ob.name)
+        if attr is None or colours is None:
+            continue
+        base = len(ob.data.materials)
+        for k, rgb in colours.items():
+            m = bpy.data.materials.new(f"AER_Review_{ob.name}_{k}")
+            m.diffuse_color = rgb + (1.0,)
+            ob.data.materials.append(m)
+        for poly, d in zip(ob.data.polygons, attr.data):
+            if d.value in colours:
+                poly.material_index = base + list(colours).index(d.value)
+
+    heat_name = o.get("heat", pieces[0].name)
+    heat = bpy.data.objects[heat_name]
+    body.data.calc_loop_triangles()
+    bv = [body.matrix_world @ v.co for v in body.data.vertices]
+    bvh = BVHTree.FromPolygons(bv, [tuple(t.vertices) for t in body.data.loop_triangles], all_triangles=True)
+    stops = [(0.0, (0.85, 0.05, 0.05)), (0.25, (0.95, 0.85, 0.1)), (0.5, (0.15, 0.8, 0.2)),
+             (0.75, (0.1, 0.75, 0.85)), (1.0, (0.15, 0.25, 0.95))]
+    cols = []
+    for v in heat.data.vertices:
+        co = heat.matrix_world @ v.co
+        p, n, _, _ = bvh.find_nearest(co)
+        t = min(1.0, max(0.0, ((co - p).dot(n) * 1000 - 1.0) / 6.0))
+        for (t0, c0), (t1, c1) in zip(stops, stops[1:]):
+            if t <= t1:
+                f = (t - t0) / (t1 - t0)
+                cols.append(tuple(a + (b - a) * f for a, b in zip(c0, c1)) + (1.0,))
+                break
+    attr = heat.data.color_attributes.new("AER_Heat", "FLOAT_COLOR", "POINT")
+    attr.data.foreach_set("color", np.array(cols, np.float32).ravel())
+    heat.data.color_attributes.active_color_name = attr.name
+    grey = body.data.color_attributes.new("AER_Grey", "FLOAT_COLOR", "POINT")
+    grey.data.foreach_set("color", np.tile(np.array(skin, np.float32), len(body.data.vertices)))
+    body.data.color_attributes.active_color_name = grey.name
+
+    cam_data = bpy.data.cameras.new("AER_ReviewCam")
+    cam_data.type = "ORTHO"
+    cam = bpy.data.objects.new("AER_ReviewCam", cam_data)
+    scene.collection.objects.link(cam)
+    scene.camera = cam
+    listing = []
+    for i, view in enumerate(views):
+        name, direction, target, scale, (rx, ry), mode = view[:6]
+        d = Vector(direction).normalized()
+        scene.render.resolution_x, scene.render.resolution_y = rx, ry
+        cam_data.ortho_scale = scale
+        cam_data.clip_start = 4 - view[6] if len(view) > 6 else 0.1
+        cam.location = Vector(target) + d * 4
+        cam.rotation_euler = (-d).to_track_quat("-Z", "Y").to_euler()
+        if not textured:
+            sh.color_type = vertex_mode if mode == "VERTEX" else mode
+        path = out_dir / f"{i:02d}.png"
+        scene.render.filepath = str(path)
+        bpy.ops.render.render(write_still=True)
+        listing.append({"name": name, "file": path.name, "height": ry})
+    (out_dir / "views.json").write_text(json.dumps(listing), encoding="utf-8")
+    print("OUT rendered", len(listing), "panels to", out_dir)
+
+
+# ----------------------------------------------------------------------------------------- compose
+def compose(o, render_dir):
+    from PIL import Image, ImageDraw
+
+    listing = json.loads((render_dir / "views.json").read_text(encoding="utf-8"))
+    heights = list(dict.fromkeys(v["height"] for v in listing))
+    gap, bg = 8, (31, 31, 33)
+    rows = []
+    for h in heights:
+        panels = []
+        for v in [v for v in listing if v["height"] == h]:
+            im = Image.open(render_dir / v["file"]).convert("RGB")
+            ImageDraw.Draw(im).text((8, 6), v["name"], fill=(235, 235, 235))
+            panels.append(im)
+        w = sum(p.width for p in panels) + gap * (len(panels) - 1)
+        row = Image.new("RGB", (w, h), bg)
+        x = 0
+        for p in panels:
+            row.paste(p, (x, 0))
+            x += p.width + gap
+        rows.append(row)
+    width = max(r.width for r in rows)
+    sheet = Image.new("RGB", (width, sum(r.height for r in rows) + gap * (len(rows) - 1)), bg)
+    y = 0
+    for r in rows:
+        sheet.paste(r, (0, y))
+        y += r.height + gap
+    out = Path(o["out"]).resolve()
+    out.parent.mkdir(parents=True, exist_ok=True)
+    sheet.save(out)
+    print("OUT sheet", out, sheet.size)
+
+
+def main():
+    try:
+        import bpy  # noqa: F401
+        in_blender = True
+    except ImportError:
+        in_blender = False
+    if in_blender:
+        o = opts(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else [])
+        render_in_blender(o)
+        return
+    o = opts(sys.argv[1:])
+    out = Path(o["out"]).resolve()
+    render_dir = ROOT / "reference/game/workbench" / f"build-aerobics-{out.stem}-panels"   # ignored by Git
+    blend = ROOT / o.get("blend", "reference/game/workbench/aerobics.blend")
+    cmd = [str(ROOT / "tools/bin/blender.cmd"), "--background", str(blend), "--python-exit-code", "1"]
+    for script in filter(None, o.get("before", "").split(",")):
+        cmd += ["--python", str(ROOT / script)]
+    cmd += ["--python", str(Path(__file__).resolve()), "--", f"--render-to={render_dir}"]
+    cmd += [f"--{k}={v}" for k, v in o.items() if k not in ("out", "blend", "before")]
+    res = subprocess.run(cmd, capture_output=True, text=True)
+    for line in res.stdout.splitlines():
+        if line.startswith("OUT"):
+            print(line)
+    if res.returncode != 0:
+        print(res.stdout[-4000:], res.stderr[-4000:])
+        sys.exit(res.returncode)
+    compose(o, render_dir)
+
+
+if __name__ == "__main__":
+    main()

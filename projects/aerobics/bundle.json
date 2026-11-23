@@ -1,0 +1,17 @@
+{
+  "module": "AerobicsInstructorOutfit",
+  "name": "Aerobics Instructor Outfit",
+  "author": "djgLXXII",
+  "description": "A 1980s aerobics instructor's camp outfit: a glossy hot-pink high-cut leotard with a purple belt, and white high-tops with pink leg warmers. For Body Type 1 (humans, elves, half-elves, drow and tieflings). In the Tutorial Chest.",
+  "uuid": "d85bb5d2-ab12-4513-8894-7ec36184e39e",
+  "version": [
+    1,
+    0,
+    0,
+   10
+  ],
+  "projects": [
+    "aerobics-leotard",
+    "aerobics-footwear"
+  ]
+}

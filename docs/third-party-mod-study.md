@@ -438,6 +438,65 @@ maps to PNG under `reference/game/mods/study-png/`.
   as worn"). Fraying was left out: Dorothy's hems are finished with lace, and the
   vest's edges are bound.
 
+## Torso wrinkles
+
+Measured on 2026-11-22, after the Aerobics leotard's abdomen showed lumps in game. The skill's
+`scripts/nm_region.py` picks the faces in a HUM_F body region on each mod's own mesh, rasterises their UVs
+into a mask at the NM's size and runs `nm_bands.py` on it (folds are features wider than 3 mm). The regions are
+fixed HUM_F heights [mine]: upper abdomen 1.225–1.31 m, lower abdomen 1.06–1.18, back 1.225–1.36, bust 1.33–1.42.
+Meshes were converted from each pak's GR2s. Maid Dress, Phantom of Ruins' body and Serenity's dress failed to
+convert to glTF (unsupported vertex formats), so they're missing.
+
+| Item | Region | Fold tilt mean / p90 | Heights p5–p95 | Wavelength |
+|---|---|---|---|---|
+| SLGerie camisole (satin, hangs 9–21 mm off) | upper abdomen, lower abdomen, back | 1.4–2.1° / 3.3–3.9° | ±0.15–0.3 mm | 22–27 mm |
+| Witching Hour body | bust / back | 1.7° / 3.6° | −0.4..+0.2 / −0.7..+0.3 mm | 25 / 33 mm |
+| Shadowheart camp top (vanilla) | upper abdomen / back / bust | 4.3° / 6.6° / 5.9° | up to ±1.7 mm | 31 mm |
+| Tifa Bunny Bustier | upper abdomen / back | 13.6° / 8.6° | −1.7..+1.4 mm | 31–40 mm |
+| Aerobics 1.0.0.1 (lumps in game) | upper abdomen / lower abdomen | 2.0° / 5.0° (p90 8.1°) | −0.4..+0.8 / −1.8..+0.9 mm | 55 / 59 mm |
+| Aerobics 1.0.0.2 | upper abdomen / lower abdomen | 0.5° / 1.3° | ±0.15 / −0.7..+0.2 mm | 45 / 42 mm |
+
+- **What the numbers hold.** Shadowheart's top and Tifa's bustier carry seams, stitch rows, trims and
+  boning in these regions, so their tilts are construction, not wrinkles (the previews show it). Where a
+  mod's torso cloth is open and plain (the camisole, Witching Hour's bust) it is nearly flat: under ±0.3 mm,
+  with any texture in the weave band (the camisole's satin weave is 26°).
+- **What made 1.0.0.1 lumpy** wasn't its tilt alone (the upper abdomen's 2.0° is near the camisole's). It was
+  the shape: broad horizontal bands 55–60 mm apart, a spacing like the body's own contours. Under roughness
+  0.45 they read as abs or rolls. The lower abdomen added the drag fan (−1.8 mm).
+- Evidence: `projects/aerobics/review/torso-wrinkles-mods.png` (2 px/mm previews); per-region JSON in
+  `reference/game/workbench/build-wrinkle-study/` (local)
+
+## Close-fitting cloth over the belly: mesh density
+
+Measured on 2026-11-22, after Aerobics 1.0.0.3 showed soft blobs below the belt in game. Each mesh's own vertex
+normals were rasterised front-on over HUM_F's lower abdomen, with no maps. The box is |x| < 60 mm, 1.06–1.18 m,
+the wrinkle study's heights [mine]. "Ripple" is the angle between the shading normal smoothed at 3 mm and at 15 mm.
+That band covers shading changes from fingertip to palm size, the size of the blobs [mine].
+
+| Mesh | Vertices in the box | Edge (median) | Off the skin | Ripple median / p95 |
+|---|---|---|---|---|
+| HUM_F body, smooth normals | 25 | 28 mm | — | 0.89° / 1.8° |
+| HUM_F body, flat facets | 25 | 28 mm | — | 2.13° / 5.8° |
+| Cursed Apron body | 40 | 27 mm | 8.3 mm | 0.75° / 2.6° |
+| Dolphin Shorts (waistband; covers 36% of the box) | 29 | 15 mm | 3.2 mm | 1.09° / 2.1° |
+| Vanilla Adventurer body (p95 includes its crotch seam) | 36 | 24 mm | 4.8 mm | 1.13° / 4.2° |
+| Vanilla Shar pants (waist; covers 51%) | 19 | 27 mm | 1.5 mm | 1.44° / 3.0° |
+| Aerobics 1.0.0.3 | 262 | 8 mm | 3.0 mm | 1.70° / 4.0° |
+| Aerobics belly-envelope trial (unsaved) | 258 | 8 mm | 4.2 mm | 0.62° / 1.9° |
+
+- **Others get smoothness from density.** Close-fitting cloth in the mods and in vanilla has about the body's own
+  density over the belly: 19–40 vertices in the box, with edges of 15–27 mm. A triangle that size can't follow
+  anything smaller than itself. It shades as a smooth surface whatever the faceted body under it does.
+- **None copies the body's mesh.** Their vertices sit about 9 mm (along the skin) from the nearest body vertex.
+  Their vertex normals are their own geometric normals (median ≤ 1.2° apart), not transferred ones.
+- **The leotard is ten times denser** in the same box, and it held a fixed 3 mm off the faceted body. So it traced
+  the facets: twice the bare body's ripple, near the flat-faceted body. Resting it on a smooth envelope
+  (`belly_fit`) takes it below the bare body. It keeps the density that the crotch, nipples and armholes need.
+- **Left out:** the qmdrss belt (26 mm off, part of a dress), Witching Hour (21 mm off), Tifa (boning), the
+  Primrose garter (straps and edges in the box) and Ribbon Requiem (bandage strips). Their ripple is construction.
+- Evidence: `projects/aerobics/review/belly-vs-mods.png`. The top row is mesh normals only, under one light. The
+  bottom row is the wireframe.
+
 ## What this means for the builder
 
 Already the same as these mods:

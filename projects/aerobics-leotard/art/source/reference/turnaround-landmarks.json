@@ -1,0 +1,43 @@
+{
+  "image": [1672, 941],
+  "source": "aerobics-turnaround.png, measured 2026-11-22 from pixel colours (pink, purple, foreground per row) and checked on 5x crops",
+  "notes": [
+    "Pixels in the image's own coordinates. Front view midline x 146, back view midline x 952; 'R' is the figure's right.",
+    "Torso scale per view, two landmarks each: the natural waist (narrowest silhouette row) to z 1.23 and the gusset bottom to z 0.95, HUM_F's crotch seen from the front (docs/outfit-art-workflow.md). Front 4.956 mm/px, back 5.283 mm/px.",
+    "Checks of that scale: the strap tops (front y 125-127, back y 132) map to z 1.52-1.54, and HUM_F's shoulder top at |x| 0.11 is 1.534. The sheet's waist half-width maps to 0.112 against HUM_F's 0.105, and its hip at y 225-243 to 0.178 against 0.178-0.184.",
+    "The legs are drawn longer than HUM_F's: on the torso scale the soles land at z 0.10. Scale the legs separately (knee and sole) for the footwear.",
+    "Leg-line half-widths are front- or back-view projections from the midline, in metres on that view's scale."
+  ],
+  "views": {
+    "front": {
+      "midline_x": 146,
+      "mm_per_px": 4.956,
+      "body": {"waist_narrowest_y": 187, "gusset_bottom_y": 243.5},
+      "straps": {"top_y": [125, 127], "centre_x": [123.75, 168.25], "half_spacing_m": 0.110, "width_px": [4, 5], "width_m": [0.020, 0.025]},
+      "neckline_v": {"bottom_y": 160.5, "bottom_z": 1.361,
+                     "edge_half_width_m_at_z": [[0.091, 1.458], [0.059, 1.413], [0.025, 1.374], [0.0, 1.361]]},
+      "armhole": {"outer_edge_half_width_m_at_z": [[0.119, 1.507], [0.139, 1.423]], "side_meets_silhouette_y": [163, 165], "side_bottom_z": [1.340, 1.349]},
+      "belt": {"band_y": [190.5, 195.5], "band_z": [1.215, 1.190], "width_m": [0.025, 0.030], "buckle_bottom_y": 197.5, "buckle_bottom_z": 1.178},
+      "leg_line": {"apex_y": 199.5, "apex_z": 1.168,
+                   "half_width_m_at_z": [[0.126, 1.166], [0.089, 1.116], [0.064, 1.066], [0.042, 1.017], [0.017, 0.967], [0.007, 0.950]],
+                   "gusset_width_m": 0.035}
+    },
+    "back": {
+      "midline_x": 952,
+      "mm_per_px": 5.283,
+      "body": {"waist_narrowest_y": 187.5, "gusset_bottom_y": 240.5},
+      "straps": {"top_y": 132, "top_z": 1.523, "half_spacing_m": 0.129},
+      "scoop": {"bottom_y": 178.5, "bottom_z": 1.278,
+                "edge_half_width_m_at_z": [[0.106, 1.375], [0.085, 1.322], [0.053, 1.296], [0.0, 1.278]]},
+      "belt": {"band_y": [190, 195], "slider": "centre back, on the band"},
+      "leg_line": {"apex_y": 200, "apex_z": 1.164,
+                   "half_width_m_at_z": [[0.111, 1.138], [0.095, 1.111], [0.066, 1.058], [0.034, 1.005], [0.0, 0.953]],
+                   "look": "a narrowing V into the seat cleft: the buttocks are mostly bare (135 and 180 degree views)"}
+    },
+    "side_90": {
+      "notes": "Front of the body toward image right. Above y 163 the pink covers only the front (bust) and the back strap: the ribcage side is bare under a deep armhole. Below the belt the hip side is bare from y 199.",
+      "waist_depth_px": 37,
+      "leg_line_apex_y": 199
+    }
+  }
+}

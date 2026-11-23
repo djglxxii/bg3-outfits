@@ -1,0 +1,62 @@
+{
+ "triangles": {
+  "AER_Belt": 1536,
+  "AER_Buckle": 428,
+  "AER_Slider": 268,
+  "total": 2232
+ },
+ "self_crossings": {
+  "AER_Belt": 0,
+  "AER_Buckle": 0,
+  "AER_Slider": 0
+ },
+ "crossing_pairs": {},
+ "clearance_mm": {
+  "belt_leotard": 1.11,
+  "buckle_frame_belt": 0.47,
+  "buckle_panel_belt": 0.39,
+  "buckle_leotard": 3.07,
+  "slider_belt": 0.29,
+  "slider_leotard": 0.34
+ },
+ "belt": {
+  "half_length_mm": 329.6,
+  "station_spacing_mm": 6.9,
+  "pushed_samples": 3,
+  "push_max_mm": 0.09,
+  "front_centre_z": [
+   1.19,
+   1.215
+  ],
+  "front_centre_y": 0.1231,
+  "back_centre_y": -0.0531,
+  "width_mm": 25.0,
+  "skin_offset_mm": {
+   "min": 3.05,
+   "median": 5.11
+  }
+ },
+ "buckle": {
+  "frame_mm": [
+   22.0,
+   31.5
+  ],
+  "frame_z": [
+   1.1866,
+   1.2181
+  ],
+  "panel_stations": 7
+ },
+ "slider": {
+  "z": [
+   1.1877,
+   1.2175
+  ],
+  "height_mm": 29.8,
+  "width_mm": 20.0,
+  "end_shift_mm": [
+   0.38,
+   0.31
+  ]
+ }
+}

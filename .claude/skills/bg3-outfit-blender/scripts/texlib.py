@@ -174,13 +174,44 @@ def face_islands(m, faces):
     return isl, by_edge
 
 
-def chains(edges):
+def _chains_split(adj):
+    """chains() that stops at every vertex whose degree isn't 2."""
+    used, out = set(), []
+
+    def walk(s, first, stop_at_junction):
+        path, prev, cur = [s, first], s, first
+        used.add(frozenset((s, first)))
+        while len(adj[cur]) == 2 or not stop_at_junction:
+            if len(adj[cur]) != 2:
+                break
+            nxt = adj[cur][0] if adj[cur][1] == prev else adj[cur][1]
+            e = frozenset((cur, nxt))
+            if e in used:
+                break
+            used.add(e)
+            path.append(nxt)
+            prev, cur = cur, nxt
+        return path
+
+    for s in [v for v in adj if len(adj[v]) != 2] + list(adj):
+        for first in adj[s]:
+            if frozenset((s, first)) not in used:
+                out.append(walk(s, first, True))
+    return out
+
+
+def chains(edges, split_junctions=False):
     """Vertex pairs linked into polylines (open or closed): lists of vertex indices. A closed one
-    repeats its first vertex at the end."""
+    repeats its first vertex at the end. By default a walk runs on through a vertex where three or more
+    edges meet; split_junctions=True ends every polyline there instead, so lines that only cross (a side
+    seam and a waist cut) come out as separate pieces (Aerobics 2026-11-22: the waist cut was chained onto
+    the side seam and drawn as a seam)."""
     adj = {}
     for a, b in edges:
         adj.setdefault(a, []).append(b)
         adj.setdefault(b, []).append(a)
+    if split_junctions:
+        return _chains_split(adj)
     seen, out = set(), []
     starts = [v for v in adj if len(adj[v]) != 2] + list(adj)
     for s in starts:
@@ -462,6 +493,19 @@ def fbm(p, scale, octaves=3, seed=0):
         norm += amp
         amp *= 0.5
     return total / norm
+
+
+def mirror_safe(p, band=12.0):
+    """Points (mm, x across the mirror line) for a height pattern on halves that share UVs: x becomes |x|, eased
+    to zero slope over `band` mm from x = 0 (x^2 / 2band inside, |x| - band/2 beyond). The mirrored half reuses
+    the left half's texels, so a height field with any slope across x = 0 meets its own mirror image there in a
+    V-shaped crease, which the game draws as a line down the centre. Feed every pattern computed from 3D
+    position (wrinkles, fans, gathers) these points instead. Aerobics 1.0.0.2: the crotch fan's abs(x) and the
+    wrinkles left 3-9 deg creases on the mirror line, seen in game as a line down the seat (handbook 2026-11-22)."""
+    p = np.array(p, np.float32, copy=True)
+    a = np.abs(p[:, 0])
+    p[:, 0] = np.where(a < band, a * a / (2 * band), a - band / 2)
+    return p
 
 
 def drape_wrinkles(p, amp, along=90.0, across=28.0, warp=30.0, warp_scale=150.0, seed=0):

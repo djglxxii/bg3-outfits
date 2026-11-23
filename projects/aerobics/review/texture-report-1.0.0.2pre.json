@@ -1,0 +1,250 @@
+{
+  "off": [],
+  "weave": {
+    "amplitude_mm_per_sd": 0.0036,
+    "texels": 1633803
+  },
+  "sparkle_texels": 40352,
+  "facing_depth_mm": {
+    "p5": 7.57,
+    "median": 7.92
+  },
+  "seams": {
+    "side": 13908,
+    "shoulder": 1730,
+    "gusset": 282
+  },
+  "folds": {
+    "curves": 2,
+    "length_mm": 368,
+    "texels_near": 496088
+  },
+  "drag": {
+    "texels": 382542,
+    "height_mm_p5_p95": [
+      -0.5,
+      0.01
+    ]
+  },
+  "wrinkles": {
+    "texels": 1614675,
+    "height_mm_p5_p95": [
+      -0.45,
+      0.38
+    ]
+  },
+  "cinch": {
+    "texels": 228841,
+    "waist_centre_y_mm": 34.3
+  },
+  "vinyl": {
+    "texels": 178216,
+    "inside": 10212
+  },
+  "height_steps_without_stitching": {},
+  "stitch_texels": 13790,
+  "height_steps": {},
+  "height_steps_where": [],
+  "nm_tilt_deg": {
+    "shell": 1.77,
+    "shell_front": 1.73,
+    "shell_back": 1.81,
+    "band": 2.81,
+    "facing": 0.19,
+    "belt": 4.32,
+    "buckle": 5.03,
+    "slider": 4.83
+  },
+  "layer_height_mm_p5_p95": {
+    "weave": [
+      -0.005,
+      0.005
+    ],
+    "band": [
+      0.0,
+      0.18
+    ],
+    "seams": [
+      0.0,
+      0.0
+    ],
+    "drag": [
+      -0.502,
+      0.01
+    ],
+    "wrinkles": [
+      -0.446,
+      0.382
+    ],
+    "cinch": [
+      -0.219,
+      0.218
+    ],
+    "pebble": [
+      -0.034,
+      0.035
+    ]
+  },
+  "regions": {
+    "Cloth_Primary": {
+      "texels": 1633803,
+      "bm_mean_srgb": 0.937,
+      "roughness_mean": 0.449,
+      "dye_unclipped": [
+        0.8952,
+        0.0197,
+        0.2632
+      ],
+      "clipped": false
+    },
+    "Cloth_Secondary": {
+      "texels": 178216,
+      "bm_mean_srgb": 0.815,
+      "roughness_mean": 0.467,
+      "dye_unclipped": [
+        0.2581,
+        0.0408,
+        0.4233
+      ],
+      "clipped": false
+    }
+  },
+  "colours_linear": {
+    "Cloth_Primary": [
+      0.8952,
+      0.0197,
+      0.2632
+    ],
+    "Cloth_Secondary": [
+      0.2581,
+      0.0408,
+      0.4233
+    ]
+  },
+  "targets_srgb": {
+    "Cloth_Primary": [
+      0.886,
+      0.137,
+      0.51
+    ],
+    "Cloth_Secondary": [
+      0.443,
+      0.176,
+      0.557
+    ]
+  },
+  "undyed_texels": 0,
+  "clear_block_px": {
+    "x": 1088,
+    "y_from_bottom": 1856,
+    "size": 160
+  },
+  "lines": {
+    "split": {
+      "AER_Leotard": 6654,
+      "AER_Belt": 384,
+      "AER_Buckle": [
+        0,
+        0
+      ],
+      "AER_Slider": [
+        0,
+        0
+      ]
+    },
+    "lines": {
+      "fold_edges": 882,
+      "raw_edges": 882,
+      "seam_edges": 136
+    },
+    "fold_chains": [
+      1358.3,
+      774.0,
+      580.2,
+      774.0,
+      580.2
+    ],
+    "raw_chains": [
+      1386.0,
+      607.6,
+      782.4,
+      607.6,
+      782.4
+    ],
+    "seam_chains": [
+      {
+        "kind": "waist (not drawn)",
+        "edges": 80,
+        "length_mm": 686.3,
+        "z_mm": [
+          1197.7,
+          1206.8
+        ]
+      },
+      {
+        "kind": "shoulder",
+        "edges": 3,
+        "length_mm": 23.7,
+        "z_mm": [
+          1536.5,
+          1545.3
+        ]
+      },
+      {
+        "kind": "side",
+        "edges": 18,
+        "length_mm": 153.7,
+        "z_mm": [
+          1214.9,
+          1344.0
+        ]
+      },
+      {
+        "kind": "side",
+        "edges": 4,
+        "length_mm": 33.7,
+        "z_mm": [
+          1172.0,
+          1199.2
+        ]
+      },
+      {
+        "kind": "gusset",
+        "edges": 2,
+        "length_mm": 8.6,
+        "z_mm": [
+          950.3,
+          950.9
+        ]
+      },
+      {
+        "kind": "side",
+        "edges": 18,
+        "length_mm": 153.7,
+        "z_mm": [
+          1214.9,
+          1344.0
+        ]
+      },
+      {
+        "kind": "shoulder",
+        "edges": 3,
+        "length_mm": 23.7,
+        "z_mm": [
+          1536.5,
+          1545.3
+        ]
+      },
+      {
+        "kind": "side",
+        "edges": 4,
+        "length_mm": 33.7,
+        "z_mm": [
+          1172.0,
+          1199.2
+        ]
+      }
+    ],
+    "belt_edge_chains": 9
+  }
+}

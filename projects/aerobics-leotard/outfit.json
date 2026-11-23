@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "module": "AerobicsLeotard",
+  "name": "Aerobics Leotard",
+  "author": "djgLXXII",
+  "description": "A glossy hot-pink 1980s aerobics leotard, high-cut at the hips with a deep V front, a scooped back and a purple belt. Camp clothing fitted for Body Type 1 (humans, elves, half-elves, drow and tieflings).",
+  "version": [
+    1,
+    0,
+    0,
+    0
+  ],
+  "uuid": "40e5e88b-e42b-451e-ad93-845af8d811c2",
+  "template_uuid": "be4be35f-4c07-4e0f-b404-febebfc4b1f8",
+  "display_handle": "h1b9bf043g2af6g4bc3g992cg63d6bea5a393",
+  "description_handle": "h9c8d3d05gdfdbg4f06g9bd5ge018a7833e2b",
+  "kind": "camp",
+  "slot": "body",
+  "using": "ARM_Camp_Body",
+  "parent_template": "f369f4fa-2da7-4693-a147-16cfaf02bca5",
+  "rarity": "Uncommon",
+  "value": 1,
+  "weight": 1,
+  "armor_class": null,
+  "icon": "Item_ARM_Leather_3",
+  "treasure_table": "TUT_Chest_Potions",
+  "bodies": [
+    "HUM_F"
+  ]
+}
