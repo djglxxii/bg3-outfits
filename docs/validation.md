@@ -97,6 +97,11 @@ the leotard and belt (camp body, since 1.0.0.1), and the high-tops and leg warme
     `keep_parent_visuals`, so Body Type 1 draws only the bands (plan §21). The user: "The line is gone and the
     bands look good". So the leg line came from the vanilla underwear's visual (`HUM_F_CLT_Humans_Underwear_A`),
     and an Underwear-slot accessory can draw alone; wearing it alone leaves the body bare.
+- **1.0.0.17, deployed 2026-11-23: the icons.** Each item has its own icon from `art/icon`, and the bag has the gym
+  bag from `art/container-icon` (the second cell of the leotard's 128 × 64 sheet; plan §22). The user: "everything
+  checks out fine in-game". Controller icons weren't reported separately.
+- **1.0.0.18, deployed 2026-11-23: the text** (plan §23). The bundle, leotard, bands and bag descriptions were
+  rewritten under their existing handles. The user: "The text looks right in game".
 
 ## Neon campwear discarded, 2026-11-22
 

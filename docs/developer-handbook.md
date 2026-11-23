@@ -44,6 +44,37 @@ links to them:
 
 ## Entries
 
+### 2026-11-23 · Release · Reread every tooltip against the final defaults
+Descriptions are written when a project is made, from the plan, and the look changes after that. The Aerobics
+leotard's tooltip still said "glossy hot-pink ... purple belt", from the turnaround sheet, seven builds after the
+default became pale Heartwarder pink (1.0.0.10), the cloth matte jersey (1.0.0.7) and the belt white (1.0.0.12).
+The bundle's text left out the third item, and the bag called all its contents camp clothing after an
+Underwear-slot item joined them. At the text stage, check each description against the item as it ships: the
+default dye's colour, the material as the last in-game fix left it, each piece's colour, the item's slot, and the
+list of items in the bundle and the bag. Change the text under the existing handles.
+- Evidence: plan §23 (`projects/aerobics/review/stage1-plan.md`); build 1.0.0.18
+- Status: open
+
+### 2026-11-23 · Tooling · Validate image-generator dimensions and faint alpha
+The built-in generator returned 1254 × 1254 RGBA images despite a 1024 × 1024 request [measured].
+A first leotard also had corner alpha 14 and 5; a targeted background-only edit cleared the corners.
+Check actual pixels rather than trusting the prompt, clear alpha below 16 as the icon builder does,
+and resize on premultiplied alpha for the requested delivery size.
+- Evidence: [Aerobics icon brief](../projects/aerobics/icon-brief.md); `bg3outfits/icons.py`; icon delivery measurements in `projects/aerobics/review/icon-validation.md`
+- Status: open
+
+### 2026-11-23 · Release · Icon references for a set whose pieces sit apart on the body
+An icon reference renders the item alone in the place it's worn. That works for one garment or a pair of shoes,
+but a headband and two wristbands sit 1.2 m apart: the render is mostly empty space and reads as dots at 64 px.
+Arrange such a set as it would be shown for sale. Copy the rest-pose meshes, move and turn each piece whole (never
+reshape it), and view from higher. For the Aerobics bands: the headband levelled (its forehead line rises 12°) and
+the wristbands upright in front. When an item set is all one colour (the Aerobics items are all pale pink and
+white), the icons must differ by silhouette, and the container icon by colour: the brief puts the bag in pink's
+complement. `tools/render_aerobics_icon_refs.py` is the second copy of Derethee's renderer: move it into a
+library before a third.
+- Evidence: `projects/aerobics/icon-brief.md`, `projects/aerobics-sweatbands/review/icon-reference.png`; plan §22
+- Status: open
+
 ### 2026-11-23 · Items · An Underwear-slot accessory should draw only itself
 Putting an accessory in the Underwear slot takes the character's underwear off. To keep the body covered I listed
 the vanilla underwear's visual after the bands (`keep_parent_visuals`). In game it showed the vanilla underwear

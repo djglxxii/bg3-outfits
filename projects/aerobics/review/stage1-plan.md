@@ -1025,3 +1025,67 @@ remove this entirely? The model would effectively be naked if they just wore the
   leotard.
 - **In game (the user, 2026-11-23):** "The line is gone and the bands look good, commit it". The leg line was the
   vanilla underwear's. Wording and icon are left for the text stage.
+
+## 22. Icons (2026-11-23)
+
+The user: "Next we need to create icons for the 3 items and bag ... for the bag icon let's go with a gym bag." The
+brief is `projects/aerobics/icon-brief.md`, written on Derethee's model.
+
+- **Reference renders:** `tools/render_aerobics_icon_refs.py` uses Derethee's camera, lights and preview material.
+  It writes each project's `review/icon-reference.png` and a 64 px copy. The corners are clear and the subject
+  fills 92%.
+  - The headband and wristbands sit far apart on the body, so they are arranged as a set: the headband levelled
+    (turned whole by the 12° its forehead line rises) and the wristbands upright in front of it.
+- **Colours** [measured]: the mid-tones are the BM tone times the default dye, from the texture reports.
+  - leotard `#EFB3C2`, warmers `#C4929E`, bands `#CE99A7` (all Heartwarder);
+  - belt and uppers `#D8D8D8`;
+  - buckle, slider and soles `#DCD7CD`;
+  - eyelets `#B0B0B0`.
+- **Bag** [mine, apart from the gym bag]: a 1980s turquoise (`#1E9C9C`) nylon barrel duffel with white piping and
+  black handles, the outfit spilling from its open zip. Turquoise sets it apart from the all-pink-and-white item
+  icons; purple (`#5E3A8C`) is the alternative.
+- **Files:**
+  - `art/icon/AerobicsLeotard.png`, `HighTopsAndLegWarmers.png`, `HeadbandAndWristbands.png`;
+  - the bag: `projects/aerobics-leotard/art/container-icon/AerobicsInstructorBag.png`
+    (`Item_LOOT_AerobicsLeotard_Bag`).
+- **The user's icons arrived (2026-11-23):** four 1024 × 1024 RGBA PNGs, with no metadata to strip.
+  - Every corner is at alpha 0; the objects are at alpha 250–253, as Derethee's are. They fill 92–94% of the
+    square along the longer side.
+  - Checked against the items: the pale pink leotard has its white belt and buckle; the white high-tops have
+    plain tags, laces, off-white soles and rolled warmers; the terry ring stands with two tapered bands; the
+    turquoise duffel has the leotard, a high-top with its warmer and the headband spilling out. No logos or
+    lettering.
+  - At 64 px the four read apart: a body shape, white shoes under pink, a pink ring and tubes, a turquoise bag.
+- **Build 1.0.0.17** (Version64 36028797018963985): each template names its own icon (`Item_ARM_AerobicsLeotard`,
+  `Item_ARM_AerobicsFootwear`, `Item_ARM_AerobicsSweatbands`, the bag `Item_LOOT_AerobicsLeotard_Bag`). The sheets
+  are 64 × 64 DXT5, and the leotard's is 128 × 64 with the bag's cell second. The tooltips are 380 px DXT5 and the
+  controller icons 144 px BC7, with their low-res copies. Deployed 2026-11-23 (installed pak matches the build,
+  one profile entry at 1.0.0.17, 38 other mods kept).
+- **In game (the user, 2026-11-23):** "everything checks out fine in-game": the item icons, the tooltips and the bag
+  in the Tutorial Chest.
+
+## 23. Text (2026-11-23)
+
+The user: "correct any out of place text". Four descriptions were written before the look changed. Each is now
+changed under its existing handle, with the same text in the module XML and the global LOCA (checked in the
+build's `src`). The item names and the footwear's description were already right and stay.
+
+- **Bundle** (the Mod Manager text, 246 of 250 characters). Old: "glossy hot-pink ... with a purple belt", and the
+  bands weren't named. New: "A 1980s aerobics instructor's outfit: a pale pink high-cut leotard with a white belt,
+  white high-tops with pink leg warmers, and a terry headband and wristbands. For Body Type 1 (humans, elves,
+  half-elves, drow, tieflings). In the Tutorial Chest."
+  - It has 4 characters to spare, so the next body needs a cut, as Derethee's did: "1980s aerobics outfit" for
+    "1980s aerobics instructor's outfit" frees 13.
+- **Aerobics Leotard.** Old: "A glossy hot-pink ... and a purple belt". New: "A pale pink 1980s aerobics leotard in
+  cotton jersey, cut high at the hips with a deep V front and a scooped back, worn with a glossy white belt. Camp
+  clothing fitted for Body Type 1 (...)". The cloth is matte jersey since 1.0.0.7 and the belt glossy (roughness
+  0.25) since 1.0.0.6.
+- **Headband and Wristbands.** Old (provisional, §21): "A pink terry ... so wear them under camp clothes". New: "A
+  pale pink terry headband and wristbands. They go in the Underwear slot in place of underwear, so wear them under
+  camp clothes such as the Aerobics Leotard. Fitted for Body Type 1 (...)". Since 1.0.0.16 they replace the
+  underwear (§21).
+- **Aerobics Instructor Bag.** Old: "... Camp clothing fitted for Body Type 1"; the bands aren't camp clothing. New:
+  "... Clothing fitted for Body Type 1 (...)". Its name stays: Derethee's basket is also just "Derethee Bag".
+- **Build 1.0.0.18** (Version64 36028797018963986). Deployed 2026-11-23 (installed pak matches the build, one
+  mod-list entry at 1.0.0.18, 38 others kept).
+- **In game (the user, 2026-11-23):** "The text looks right in game, commit it".
