@@ -29,6 +29,9 @@ differ.
   her soft folds and her fit, but not her leather grain: `bi_stretch`'s fine weave goes in its place.
   The evidence is in `docs/developer-handbook.md`, 2026-11-22 entries.
 - **Q10 atlases:** 2048 for both items (default).
+- **§12 footwear revision (2026-11-23):** approved ("yes, start with the sneakers"): collar 0.18
+  at the back, tongue 0.20, warmers bulky with modelled rolls, `leather_white` upper, `Rubber004`
+  soles, Fabric031 knit decided on a stage-6 sheet.
 - **Texture sources:** CC0 only. Leotard `bi_stretch`; sneaker upper Poly Haven `leather_white`
   (300 mm tile); soles ambientCG `Rubber004`; leg warmers `cotton_jersey` with ribs from our own
   scripts. All are in `reference/cc0/`. Poliigon's licence forbids game mods, so none of its
@@ -183,8 +186,7 @@ the whole set to match.
 | `Cloth_Primary` | leotard | leg warmers |
 | `Cloth_Secondary` | belt, buckle, slider (§10 Q6) | laces |
 | `Leather_Primary` | — | sneaker upper, tongue, collar |
-| `Leather_Secondary` | — | cupsole, outsole |
-| `Cloth_Tertiary` | — | tongue tag |
+| `Leather_Secondary` | — | cupsole, outsole, tongue tag (2026-11-23: off-white like the soles, your pick; it was pink on `Cloth_Tertiary`) |
 
 The defaults are solved per region from the palette swatches and lit patches. A white upper needs
 a near-white BM, which the dye solve handles as it did Derethee's whites [doc].
@@ -336,3 +338,323 @@ What I checked today, so the later plan starts from facts:
    copy the reference in.
 2. Stage 2: the workbench with HUM_F.
 3. Grid crops, landmark heights, then stage 3a, the leotard shell, with its review sheet.
+
+## 12. Footwear revision (2026-11-23)
+
+The leotard is done (1.0.0.10, committed b1f8523). Your brief for the footwear: the leg warmers
+"nice and bulky", the shoe "an obvious high top sneaker", and the warmer will overlap the top part
+of the shoe. This section updates §4–§5 for the footwear; where it differs, it replaces them.
+
+### 12.1 Measured from the sheet
+
+The torso scale of §"Measured from the sheet" puts the soles 9 cm above the floor, so the sheet's
+legs aren't HUM_F's proportions. The lower leg is scaled on its own: the knee joint (sheet y 305,
+front and side views) is HUM_F's knee, z 0.563, and the floor (y 417) is z 0. That is 5.0 mm/px,
+about ±2.5 cm. The crops are in `footwear-sheet-heights.png`.
+
+| Feature | Sheet [measured] |
+|---|---|
+| Warmer top | z 0.35 (raised to 0.37–0.40 by Q5, so `shins` can be masked) |
+| Flat cuff band | the top 4 cm, then 5–6 scrunched rolls |
+| Warmer bottom | z 0.19 at the front, 0.16 at the back and sides |
+| Shoe top | the tongue shows to z 0.20 at the front; at the back the collar is under the warmer |
+| Warmer width | about the calf's width at its top; about twice the ankle's at its bottom (front view 26 px against 12–13 px) |
+| HUM_F | ankle joint z 0.073, knee joint 0.563 [measured, armature] |
+
+So the warmer covers the top few centimetres of the shoe, and the shoe shows from the sole to
+about 0.16–0.19 m. That is 9–12 cm above the ankle joint: it reads as a high-top even with the
+warmer over its collar.
+
+### 12.2 Proposals [mine]
+
+- **Shoe height:** collar top z 0.18 at the back, tongue top 0.20. **Warmer bottom:** 0.16 at the
+  back, 0.18 at the front. About 2 cm of the shoe's top is under the warmer all round; below it
+  the toe, vamp, the lower eyelets, the side overlay and the heel counter show.
+- **Bulk:** the warmer is a loose knit tube, about the calf's girth plus 1 cm at the top, hanging
+  round the narrower ankle, the slack taken up by 5–6 rolls 8–12 mm deep in the mesh. The rolls
+  change the outline, so they are modelled; the ribs and stitches go in the NM.
+- **Warmer knit:** ambientCG [`Fabric031`](https://ambientcg.com/view?id=Fabric031) (CC0,
+  downloaded 2026-11-23 to `reference/cc0/ambientcg_Fabric031/`, 2K). It is a stocking-stitch
+  wool knit made from one photo ("Approximation"); no real size is given. Its stitches are
+  small: about 300 rows across the tile, 5 × 7 px each [measured, FFT]. Scaled up to a bulky
+  yarn they'd be magnified about 5× and soft. Stage 6 shows a candidates sheet, as for the
+  leotard's knit: the scan at a fine-knit size (the bulk then comes from the rolls), procedural
+  bulky stitches with the scan's irregularity on top, or the 4K maps (118 MB, needs your OK).
+  Broad vertical ribs, as the sheet shows, are procedural.
+- **Sneaker leather:** Poly Haven `leather_white` (CC0, 300 mm tile, already on disk) rather
+  than Derethee's `leather_red_03`. Both are fine, even grains and either would work, since the
+  colour comes from the dye. `leather_white` has the small, even pores of sneaker leather;
+  `leather_red_03` is smoother and more polished, a boot finish.
+- **Soles:** ambientCG `Rubber004` (CC0, on disk): a white cupsole with its groove line, a light
+  grey outsole with the dotted tread of the sheet's bottom view.
+- **Default colours:** warmers `Cloth_Primary` = the leotard's Heartwarder pink (1, 0.52, 0.62),
+  so they match it; sneaker upper `Leather_Primary` white; soles `Leather_Secondary` off-white.
+  The upper's white is checked against a vanilla white item so it isn't glaring in game.
+- **Tongue tag:** a plain fabric tag, no logo or lettering (§4), off-white like the soles (2026-11-23, your
+  pick: it was pink).
+- **Triangle budget:** about 2 × 12,000 for the sneakers and 2 × 8,000–10,000 for the bulkier
+  warmers, 40,000–44,000 in all, under the cap of Phantom's boots, 61,544 [doc].
+
+### 12.3 Order and risks
+
+1. 3c, the sneakers, with a review sheet against the sheet's crops. Then freeze the collar's
+   shape to a data file (§5.9).
+2. 3d, the warmers, generated over the frozen collar.
+3. Stage 4 with the 17-pose foot check and the game's run loop. The risk is the overlap: the
+   warmer's bottom and the shoe's collar both bend at the ankle and must not cross each other.
+4. Stages 5–8, then the look in game.
+
+### 12.4 Stage 3c, the sneakers (2026-11-23, approved and saved)
+
+`tools/create_aerobics_sneakers.py` builds the left shoe and mirrors it (the HUM_F legs mirror to
+0.0001 mm median [measured]). The method is the Dorothy boots': a solid upper (the bare leg's
+sections + a foot box) sampled in rings and cut at the cupsole's top line, a cupsole swept round
+its footprint, and eyestays, eyelets and laces settled on it. Review sheets:
+`stage3c-sneakers.png` (12 views), `stage3c-vs-sheet.png` (beside the sheet's crops at the leg
+scale) and `stage3c-sneakers-elevated.png` (seen from 18° above, as the sheet's camera sees the
+feet). Numbers in `stage3c-sneakers.json`.
+
+| Part | Built [mine unless marked] |
+|---|---|
+| Upper | collar 0.180 at the back, tongue top 0.200 (§12.2); toe box 7.2 cm high at y 0.14, vamp 9.7 cm at the first eyelet; shaft 5–8 mm off the leg's convex section, its front filled 6 mm below the collar so the lacing line inclines |
+| Overlay panel | one 1.5 mm raised panel with its own step wall: toe cap (edge y 0.092 on top, 0.070 at the sides), a 13 mm mudguard band, and a quarter overlay round the heel whose edge runs diagonally from mid-foot to the collar, as the sheet's breakdown panel shows |
+| Cupsole | heel 41 mm, ball 30.5 mm, toe 28 mm with a 1.5 cm toe spring; lip 4 mm out from the upper, a groove 10 mm above the ground, a grey outsole band 4 mm up the side; underside flat at z 0 (tread in the NM/BM) |
+| Size | 28.2 cm long (toe 1.6 cm and heel 1.7 cm past the bare foot), 11.1 cm across the ball |
+| Lacing | 14 mm eyestays, 7 eyelets a side (z 0.102–0.171), flat laces 4.4 × 1.4 mm criss-crossed, a knot under the tongue tag; no bow (hidden under the warmer, §4) |
+| Tag | plain, 20 × 10 mm, z 0.188–0.198 on the tongue |
+
+Checks: 0 crossings within and between the five pieces; lowest point z 0.0000; the hidden bare
+foot is inside the shoe (0 of 769 vertices outside; 184 under the sole's underside, masked);
+30,656 triangles for the pair (upper 11,268, sole 10,164, laces 5,760, eyelets 2,352, eyestays and
+tag 1,112), under the 61,544 cap with room for the warmers. `check_garment.py`: the only fail is
+the missing armature (stage 4); the warnings are the closed parts' inner faces, the collar lining,
+and the sole inside the masked foot.
+
+The sheet's side views are perspective from about chest height, so they show the top of the shoe
+and raise its outline: the ortho side view looked lower at the vamp than the sheet, the 18° view
+matches it. A toe raised further and made blunter read as a box, so it was rounded back.
+
+Approved ("yes, save it and start the leg warmers", 2026-11-23) and saved into the workbench (backup
+`aerobics-pre-3c-save.blend`); the saved run matches the review. The shoe's top is frozen for the warmers
+(§5.9): `projects/aerobics-footwear/art/source/sneaker-under-warmers.json`, the left shoe's upper, facings,
+laces and eyelets above z 0.125 (3,999 triangles).
+
+### 12.5 Stage 3d, the leg warmers (2026-11-23, approved and saved)
+
+`tools/create_aerobics_legwarmers.py` builds the left warmer over the frozen shoe and mirrors it. It is one
+surface: a radial field round the leg's smoothed axis. Each column runs up a turned-in lining, over the
+rolled top edge, down the cuff, through the rolls and under the bottom edge to a short lining inside. Review
+sheets: `stage3d-warmers.png` (14 views, the whole figure first), `stage3d-vs-sheet.png` (from 18° above,
+beside the sheet's leg crops) and `stage3d-roll-depth-choice.png` (A: the rolls as built, B: 0.6× as deep).
+Numbers in `stage3d-warmers.json`.
+
+| Part | Built [mine unless marked] |
+|---|---|
+| Top | z 0.395, 2.4–3.1 cm above the `shins` region's top edge (0.364–0.371 [measured]); Q5 |
+| Cuff | 4 cm band (the sheet's [measured]), 7 mm off the calf's smoothed convex section (5.3–7.1 mm off the skin [measured]); top edge rolled over at 4 mm, a 2 cm lining inside (1.8–3.1 mm off the skin) |
+| Rolls | 6 (the sheet: 5–6), 8–12 mm deep (§12.2), heights varying ±12%; each crest low with a gentle upper slope and a round turn-under; the creases wave round the leg and fill in over part of it, so rolls merge and part |
+| Bulk | the valleys keep to a loose tube, 0.83 of the cuff's section, never closer than 6 mm to the leg or 6 mm to the shoe: the crests make 12.8–13.6 cm across all the way down (the sheet's 13 cm [measured]) |
+| Bottom | 0.16 at the back, 0.18 at the front (§12.2), a hem roll turned under at 4 mm with a 12 mm lining; 7.2 mm clear of the shoe at its nearest |
+
+Checks: 0 crossings with itself, the shoes (live) and the visible skin; all 109 `shins` vertices are
+covered by the warmer or the shoe seen from outside; 22,080 triangles for the pair, so the footwear item
+is 52,736, under the 61,544 cap (§12.2 estimated 40–44k: the sneakers came out at 30.7k).
+`check_garment.py`: the only fail is the missing armature (stage 4); its warning, 1,586 faces facing the
+skin, is the turned-in linings. The §7 gate's 17-pose foot check and run loop need weights: stage 4.
+
+The first build had even, round rolls: they read as stacked tyres. The sheet's product shot does look like
+that, but on her legs the folds are irregular and hang over each other; the waving, filling creases and the
+hanging profile came from those views.
+
+**The tongue in front of the warmer (2026-11-23, approved and saved).** You asked for the shoe's tongue to
+overlap the warmer's bottom at the front, as the sheet's 0 and 90 views show. Tucking the warmer behind the
+shell's own tongue, which is joined to the collar, meant squeezing the 65 mm rolls into the 50 mm collar. It
+read as a pinch in all five trials (`stage3d-tongue-trial.png`). What's built instead:
+
+| Part | Built [mine unless marked] |
+|---|---|
+| Sneaker shell | as approved in §12.4 (regenerated, it matches the approved freeze to 0.0 mm) |
+| Tongue's padded top | new piece `AER_SneakerTongue` (region 17, its tag region 10): 50 mm wide, 6 mm thick, round edges; it stands on the collar's front at z 0.1855, flares 12 mm forward by 0.196 and rises to 0.222, a rounded-rectangle top; the tag moves onto it (z 0.204–0.214), off the shell's hidden tongue |
+| Warmer | rolls unchanged; behind the padded top it keeps 1.5 mm inside the top's back face (a smooth minimum, widening 0.8 mm per degree round the leg and 0.5 mm per mm up); the hem lifts only where that leaves no room over the shoe: up to 19.8 mm at the front, behind the top |
+
+Checks: 0 crossings within and between all seven pieces and with the visible skin; the warmer comes 1.2 mm
+from the padded top at its nearest and 4.0 mm from the shoe; all 109 `shins` vertices covered. Triangles:
+the sneakers 33,296 (the padded top adds 2,824; the old tag's 184 go), the warmers 23,040 (80 columns), so the
+footwear item is 56,336, under the 61,544 cap. For stage 4: the padded top should take the shin's weights,
+as the warmer's hem behind it does, so the two move together when the ankle bends.
+
+Approved 2026-11-23 ("go with A, save it and start stage 4"): rolls A (8–12 mm), the padded tongue top
+with its off-white tag. Backed up to `aerobics-pre-3d-save.blend`, then saved: the sneakers (report
+`stage3c-sneakers.json`, now with the padded top) and the warmers (`stage3d-warmers.json`), the shoe frozen
+again with the padded top under `"flap"`. `check_garment.py`: the armature fail is stage 4's; the padded
+top's 35 folded UV triangles are the provisional unwrap, which stage 5 replaces; the inward-facing warnings
+are the closed pieces' inner faces and the warmers' linings.
+
+
+### 12.6 Stage 4, footwear skin (2026-11-23, approved and saved)
+
+`tools/skin_aerobics_footwear.py` weights the seven pieces; `tools/check_aerobics_footwear_poses.py` is the gate
+(rest, the seven standard poses, the eight foot bends, crouch, kneel, leg out and back, and the game's HUM_F walk,
+run and sprint every 0.1 s: 21, 14 and 13 frames, 68 poses). Review sheet `stage4-footwear-poses.png`; numbers in
+`stage4-footwear-skin.json` and `stage4-footwear-poses.json`. The game's loops reach ankle 19° up (run), 40°
+pointed (sprint), toes 32° up (sprint) and knee 135° (sprint) [measured]; the walk and sprint were extracted for
+this (Models.pak, `reference/game/anims/`).
+
+| Part | Weights [mine unless marked] |
+|---|---|
+| Upper, sole, padded top, warmer | one function of position: Knee's share by the angle round the ankle joint (side view) from the shin's axis, 1 up to 10° in front and 20° behind, 0 from 85° in front and 110° behind; within 3 cm of the joint's axis it eases to 0.5. The rest is Ankle, with Toes by the angle round the Toes head (Toes to 45° from forward, Ankle from 135°), faded out 10–14 cm from it |
+| Result | the warmer's cuff over the visible calf, the collar and the padded top: Knee only or nearly (the warmer 0.85–1.0, the cuff above z 0.36 1.0); cupsole, heel counter, toe box: foot only; the shin's skin under it all is Knee 1.0 [measured] |
+| Tag | copies the padded top's weights |
+| Eyestays, laces | fitted to the upper over Dorothy's eight foot bends; laces averaged over 6 mm |
+| Eyelets | fitted to the eyestays they sit on |
+
+Trials (crossings over the 68 poses):
+1. The first angle field (25–70° in front, 30–85° behind) with Dorothy's toe blend: the instep's eyelets and laces
+   bunched at 25° up (443 and 596 pairs); the overlay panel folded at the inner ankle in rolls and in the run's
+   38–40° pointed foot; the toe box folded at a 40° toe bend.
+2. Wider spans (10–85°, 22–95°) and a polar toe blend: the lacing and toe box cleared; the tag slid through the
+   padded top in bends (1% Toes weight up there), and the inner ankle still folded past 33° pointed.
+3. Behind 20–110°, a constant core, the tag copying the top, a narrower toe fan: all those cleared, but the
+   upper grazed the cupsole lip at the ball in toe bends (up to 28 pairs, 2.4 mm).
+4. The wider toe fan with a reach falloff: the sole cleared; the eyelets touched the eyestays in toe bends.
+5. The eyelets fitted to the eyestays: cleared (the sheet's weights). A front blend from 15° instead of 10°
+   spread the eyestay contact below to 31 poses, so 10° stays.
+
+What's left, none of it at rest (rest: 0 crossings within, between and with the visible body):
+
+| Crossing | Poses | Depth | Why it stays |
+|---|---|---|---|
+| Warmer cuff × back of the thigh | sprint, knee 130–135° (4 frames) | 3–7 mm | the vanilla body's own thigh passes 39–45 mm through its calf there [measured]; the cuff sits 2–7 mm off the calf |
+| Right shoe × left warmer | run-0.70 (one frame) | 3.1 mm | the swing foot clears the bare shin by 51 mm; the warmer stands 33 mm off it there and the shoe adds about 2 cm: the bulk the plan chose |
+| Eyestay tops × upper | pointed foot 27–40° (8 poses) | 0.4–0.9 mm | the eyestay's top corner rests 0.2 mm off the collar; both are 99% Knee, and a 1% difference moves 0.7 mm at 30°. Just below the padded top |
+| Neighbouring eyelets at the instep | 25° up (synthetic, crouch) | touching (0.0 mm) | past the game's 19° |
+| Upper × cupsole lip, eyelets × laces | toes 40° up (synthetic) | ≤ 1.3 mm | past the game's 32° |
+
+`check_garment.py` on the joined item: the armature and weight checks pass; the one fail is the padded top's 35
+folded UV triangles (provisional unwrap, stage 5).
+
+Approved 2026-11-23 ("yes, save it and start stage 5"). Backed up to `aerobics-pre-4f-save.blend`, then saved
+(report `stage4-footwear-skin.json`); the pose check re-run on the saved file matches the review's in every pose.
+
+### 12.7 Stage 5, footwear UVs (2026-11-23, approved and saved)
+
+`tools/uv_aerobics_footwear.py` lays out the seven pieces in one 2048 set (§5.6): each piece's left half is
+unwrapped and packed, and the right shoe and warmer copy those UVs. Review: `stage5-footwear-uv-layout.png` (the
+islands coloured by group) and `stage5-footwear-uv-checker.png` (64 squares across the map: the same size
+everywhere means even density, squares that don't line up mark a seam). Numbers: `stage5-footwear-uv.json`.
+
+| Piece | Seams [mine unless marked] |
+|---|---|
+| Upper | the collar apart from the quarters and vamp (a separate padded piece on a sneaker); a centre-back seam through the upper, the collar and the overlay panel; the overlay also cut across its 13 mm mudguard band on each side, where a toe overlay meets a heel counter (y 21 mm outside, 53 mm inside: the upper's ring stations cross the foot at a slant). The panel's 141 step-wall quads have their own vertices (the step's hard edge), so each is an island |
+| Sole | cupsole and groove one island, apart from the glued-on outsole; the outsole's 4 mm side band apart from its tread; the footbed on its own; the sidewall and side band cut at the heel's back and the toe's tip (Dorothy's sole) |
+| Eyestays, eyelets | as they are (walls and tops apart); each eyelet one island |
+| Laces | each segment opened along its underside, toward the tongue |
+| Padded top | front and back sheets apart at the rim, as a padded tongue is sewn; the tag as it is |
+| Warmer | one grid column at the back (0.9 mm from the cuff's back centre [measured]); the turned-in linings apart just inside each fold (1.3 mm inside the top crest, about 1 mm above the hem's bottom), so the visible folds stay whole |
+
+| Group | Density | Texels/m [measured] | Area, one side |
+|---|---|---|---|
+| Leather (upper, overlay, eyestays, padded top's front, tag), sole sides, laces, warmer's outside | 1.0 | 3,623 | 2,133 cm² |
+| Tread | 0.5 | 1,812 | 258 cm² |
+| Eyelets | 0.6 | 2,174 | 3 cm² |
+| Hidden: the collar under the warmer, the padded top's back, the warmer's linings | 0.3 | 1,087 | 189 cm² |
+| Footbed, inside the shoe | 0.1 | 362 | 218 cm² |
+
+3,623 texels/m is 0.28 mm a texel, about the leotard's 3,640 [measured]. §5.6 guessed 4,600 before the warmers
+grew bulky: their outside alone is 1,060 cm², half the visible area. The floor is 1,300.
+
+Gate: 0 overlapping cells, 0 zero-area faces, 0 flipped faces or triangles on either side, every loop inside 0–1,
+69.4% fill; per group the faces sit within 0.93–1.07 of its density (5th–95th percentile of area).
+`check_garment.py` on the joined item: 0 fails (folded UV triangles 0; stage 4's fail was the provisional unwrap);
+its warnings are the shared mirrored texels, the masked feet and shins, and the linings and closed pieces' inner
+faces. One island leaves 0.6–1.6: the padded top's front sheet, 0.92–1.73. Its rounded rim curls 90° to meet the
+back sheet, and no flat layout keeps that even; 0.7% of its area is off 0.8–1.25, all at the rim (z 197–202 mm),
+seen edge-on, and it gets more texels there, not fewer. An angle-based unwrap only moved the stretch to the back.
+
+Trials:
+1. The overlay whole, cut only at the back, opened into a bow tie with the toe cap in the middle: 49% fill, 3,044
+   texels/m. Smart-projected eyelets came out as 86 fragments with two faces folded over each other; one right-side
+   face flipped: its left twin exported clean, but the mirrored quad split on the other diagonal.
+2. Side cuts on the overlay, eyelets unwrapped, quads unflipped on both diagonals (new uvlib option): 69.5% fill,
+   3,625 texels/m, the gate clean.
+3–5. The side cuts' place (the band's lowest run, y 5–65 mm on both sides), the warmer's column moved from 9–13 mm
+   inside the cuff's centre to 0.9 mm, and a 3-face pocket the bottom lining enclosed joined to it.
+
+Approved 2026-11-23 ("yes, save it and start stage 6"). Backed up to `aerobics-pre-5f-save.blend`; the reviewed
+preview copy (`build-aerobics-footwear-uv-preview.blend`) copied over the workbench. `--check` on the saved file
+gives the same gate in every number.
+
+
+### 12.8 Stage 6, footwear textures (2026-11-23, approved and saved)
+
+`tools/texture_aerobics_footwear.py` bakes the left halves' texels (position, normal, piece, group, region,
+the part's own coordinates, stitch-line distances, Cycles AO at 2048 with 4 cm rays) and composes BM, NM, PM and
+MSK at 2048. Review: `stage6-knit-candidates.png` (the warmers' knit, three ways, beside the sheet's tiles) and
+`stage6-footwear-textured.png` (everything with knit B, 128 samples, rendered from the saved maps). Numbers:
+`stage6-footwear-texture-report.json`; the candidates' reports are in the cache folder.
+
+| Part | Recipe [mine unless marked] |
+|---|---|
+| Upper, eyestays, padded top | Poly Haven `leather_white` at its 300 mm tile, 2.4° of grain (Derethee's boots wear 3.0); BM 0.97, roughness 0.55 [§5.1]; four faint flex creases across the vamp and toe cap at the ball; the overlay's edge rounded over its painted step wall (BM 0.90, roughness 0.45), a double stitch row 1.5 and 3.3 mm in, 3 mm pitch; one row 1.6 mm in along the eyestays; the padded top's rim seam with a row 2.5 mm in |
+| Tag | woven, off-white (`Leather_Secondary`, your pick), a border row 1.2 mm in; no logo or lettering |
+| Cupsole and outsole | `Rubber004` micro-relief and speckle at its 75 mm tile; cupsole BM 0.96, roughness 0.86 [§5.1]; the groove darker (0.80); the grey outsole band and tread BM 0.80, roughness 0.88. The tread: round nubs 2.3 mm across on a 3.4 mm hex grid, a smooth 6 mm border with a groove inside it, fine ribs across the arch (the sheet's bottom view: dots, heel and forefoot zones) |
+| Laces | flat cotton: a herringbone of strands at ±45° every 1.6 mm, the edges rolling under; BM 0.96, roughness 0.75 [§5.1] |
+| Eyelets | plated metal, `Metal_Primary` silver (Derethee's), roughness 0.32 |
+| Warmers | a 1×1 rib knit drawn on the mesh's own grid: the wales follow its 80 columns (a knitted tube keeps its stitch count round the leg, so the ribs stay straight through the rolls) and the rows its arc length down each column; a flat-sewn seam at the back column; BM 0.95 (the leotard's cloth tone) times the knit's shading; roughness 0.73 [§5.1] |
+
+Default colours (MSK channels as §5.4): the warmers wear the leotard's Heartwarder pink, fixed, so the two match.
+The whites are solved against Derethee's cream whites, which look right in game; the upper's and the laces' clip at
+a pure white dye (1, 1, 1), so their brightness is the BM's (the upper averages 0.85 with its AO). The soles'
+off-white is solved on the cupsole and tag. `material.json`: `CHAR_BASE_AlphaTest_2S`, bg3-ag, masks `feet` and
+`shins` (§5.5). A 128 px see-through block (0.39%; the builder wants 0.1%) sits in free space at x 1920, y 1808.
+
+Checks: 0 height steps (knit B); NM tilt leather 2.4°, cupsole 1.8°, tread 10.3°, laces 6.0°, tag 6.4°, knit B 11.1°.
+
+Found on the way:
+- No 160 px see-through block was found: `Atlas.clear_block` reads what lies beyond the gutter fill, and the
+  fill reaches much further than its 24 steps (1.0% of this map against 7.8% that is over 24 texels from an island).
+  New `texlib.free_block` measures the real distance (handbook 2026-11-23).
+- A round (sqrt) profile for the yarn's legs rises vertically at its rim: 196 height steps. A (1 − q)² profile
+  eases out: 0.
+- The heel counter showed grey smudges: the leather's 25 mm mottling at 1.5% plus Cycles' denoiser at 48 samples.
+  Mottling cut to 0.6%, review renders at 128 samples.
+- Each stitch's random yarn thickness first went with the texel's cell and stepped where a neighbouring row's leg
+  reached in; it now goes with each leg's own stitch. Chunky's last 3 step texels are the hem's tight under-fold
+  (geometry, unseen).
+
+Approved 2026-11-23 ("go with B, save it and start stage 7"): knit B, the worsted rib. Written without `--out`:
+`projects/aerobics-footwear/art/textures/{BM,NM,PM,MSK}.png` and `art/material.json`; 0 height steps. The candidates
+stay in `reference/game/workbench/build-aerobics-footwear-tex/knit-*`.
+
+### 12.9 Stage 7, footwear export (2026-11-23)
+
+`tools/export_aerobics.py --item footwear` joins the seven pieces (the export list matches `AER_Footwear`) into
+`HUM_F_ARM_AerobicsFootwear_Body` and writes `projects/aerobics-footwear/art/mesh/HUM_F.glb`. Every part is a
+mirrored pair, so triangles wound against their side are refused, as for Dorothy's boots. The upper's 90 n-gons
+are split in UV space.
+
+Gate: 0 folded UV triangles, 0 wound against their side; `check_garment.py` in the export scene, 0 FAIL
+(`projects/aerobics-footwear/review/export-check.json`). Its three WARNs are stage 5's: the mirrored halves share
+texels; 503 vertices inside the body, all in the masked feet and shins (the same 503); 3,565 faces facing the skin,
+the warmers' linings and the closed pieces' inner faces (3,573 before the n-gon split). The GLB reads back at
+35,740 vertices for 56,336 triangles (0.63 a triangle, 16-bit indices), under 65,535.
+
+### 12.10 Stage 8 and 9, build and deploy 1.0.0.11 (2026-11-23)
+
+The bundle (`projects/aerobics/bundle.json`) went from 1.0.0.10 to 1.0.0.11 and builds both items into
+`dist/AerobicsInstructorOutfit.pak` (13.9 MB). Checks on the build:
+
+- the pak holds the footwear's GR2 (`HUM_F_ARM_AerobicsFootwear_Body`), its four maps and its Materials,
+  Textures and Visuals banks beside the leotard's;
+- footwear maps at 2048 with 12 mips: BM BC3 sRGB, NM DXT5, PM and MSK DXT1 (`inspect_build.py dds`);
+- the Materials bank names `CHAR_BASE_AlphaTest_2S`, binds MSKColor and holds stage 6's dye defaults
+  (Leather_Primary, Cloth_Secondary and Metal_Primary 1,1,1; Leather_Secondary 0.9579, 0.9095, 0.817;
+  Cloth_Primary Heartwarder 1.0, 0.5205, 0.6246);
+- `meta.lsx`: module d85bb5d2-… at 1.0.0.11 (Version64 36028797018963979);
+- template UUIDs unchanged: footwear 8e694c4d-…, leotard be4be35f-… (the manifests are untouched since b1f8523).
+
+Deployed with `python outfit.py deploy projects/aerobics`, BG3 closed. `inspect_build.py deployed`: the installed
+pak matches the build, one mod-list entry at 1.0.0.11, 21 other entries kept.
+
+**In game (the user, 2026-11-23):** "I checked out the outfit in-game and I think it looks pretty darn good."
+The footwear passed on its first build. Not reported separately: each dye channel, sitting and running.

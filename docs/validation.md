@@ -62,6 +62,20 @@ The earlier Linux guide's open questions about unknown glove/head/cloak/combat
 parents were resolved for the specific presets documented here. Other parents
 still need individual verification.
 
+## Aerobics Instructor Outfit in game, 1.0.0.11, deployed 2026-11-23
+
+Two camp items on HUM_F, built from the outfit's own turnaround sheet (`projects/aerobics/review/stage1-plan.md`):
+the leotard and belt (camp body, since 1.0.0.1), and the high-tops and leg warmers (camp shoes, new in 1.0.0.11).
+
+- **Footwear:** seven pieces in one mesh, 56,336 triangles, one 2048 set, `CHAR_BASE_AlphaTest_2S`, masking `feet`
+  and `shins`. The warmers' worsted rib is drawn on the mesh grid, not the UVs (plan §12.8).
+- **Build and deploy:** the checks in plan §12.10; installed pak matches the build, one mod-list entry, 21 others kept.
+- **In game (the user, 2026-11-23):** "I checked out the outfit in-game and I think it looks pretty darn good."
+  It was the footwear's first build, with no fixes between export and the pass.
+- **Not reported separately:** each dye channel, sitting and running, and the bodies reached through
+  `DefaultParent` (elf, drow, half-elf and tiefling females wear the HUM_F fit; other bodies show the parent's
+  vanilla look).
+
 ## Neon campwear discarded, 2026-11-22
 
 The user wasn't happy with the Neon leotard and asked for it to be discarded

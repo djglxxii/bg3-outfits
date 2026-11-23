@@ -1,8 +1,15 @@
-"""Posed review renders of the skinned Aerobics leotard item (stage 4). Never saves.
+"""Posed review renders of the skinned Aerobics items (stage 4). Never saves.
 
   blender.cmd --background reference/game/workbench/aerobics.blend --python-exit-code 1
       [--python tools/skin_aerobics_leotard.py] --python tools/render_aerobics_poses.py -- outdir=<dir>
       [shots=<name>,...] [anim=<LSLib DAE> times=t1,... anim_tag=run]
+  ... [--python tools/skin_aerobics_footwear.py] --python tools/render_aerobics_poses.py -- item=footwear
+      outdir=<dir> fshots=@<file> [shots=...] [anims=tag:<LSLib DAE>,...]
+
+item=footwear draws the footwear item's seven pieces on the body without the regions it masks (feet, shins), in
+the poses of tools/check_aerobics_footwear_poses.py; a shot's pose may be a game frame <tag>-<t> of one of the
+anims= loops. Its shots come from fshots: one per line, pose|piece|x,y,z (rest target)|dx,dy,dz (to the camera)|
+ortho scale|near|label.
 
 Then compose: python tools/render_aerobics_poses.py --compose <dir> <sheet.png>
 
@@ -52,11 +59,34 @@ exec(open(ROOT / ".claude/skills/bg3-outfit-blender/scripts/check_garment.py").r
 opts = dict(a.split("=", 1) for a in sys.argv[sys.argv.index("--") + 1:] if "=" in a and not a.startswith("--"))
 OUTDIR = Path(opts["outdir"]).resolve()
 OUTDIR.mkdir(parents=True, exist_ok=True)
+ITEM = opts.get("item", "leotard")
 COLOURS = {"AER_Leotard": (0.86, 0.24, 0.52), "AER_Belt": (0.42, 0.22, 0.78), "AER_Buckle": (0.60, 0.42, 0.95),
            "AER_Slider": (0.60, 0.42, 0.95)}
+if ITEM == "footwear":                     # review colours: distinct per piece, near the planned ones
+    COLOURS = {"AER_SneakerUpper": (0.88, 0.88, 0.90), "AER_SneakerSole": (0.80, 0.76, 0.66),
+               "AER_SneakerFacings": (0.62, 0.74, 0.92), "AER_SneakerEyelets": (0.35, 0.35, 0.40),
+               "AER_SneakerLaces": (0.95, 0.86, 0.45), "AER_SneakerTongue": (0.70, 0.88, 0.72),
+               "AER_LegWarmer": (0.95, 0.50, 0.62)}
 SKIN = (0.72, 0.55, 0.47)
 rig = bpy.data.objects["Armature"]
 body = bpy.data.objects["HUM_F_NKD_Body_A_Mesh"]
+if ITEM == "footwear":                     # the body without the faces the item masks (feet 150, shins 36)
+    import bmesh
+    _src = body
+    body = _src.copy()
+    body.data = _src.data.copy()
+    body.name = "AER_RenderBody"
+    bpy.context.scene.collection.objects.link(body)
+    _col = body.data.color_attributes["Color"]
+    _gone = {p.index for p in body.data.polygons
+             if any(all(abs(_col.data[li].color[1] * 255 - c) < 2.5 for li in p.loop_indices) for c in (150, 36))}
+    _bm = bmesh.new()
+    _bm.from_mesh(body.data)
+    _bm.faces.ensure_lookup_table()
+    bmesh.ops.delete(_bm, geom=[f for f in _bm.faces if f.index in _gone], context="FACES")
+    _bm.to_mesh(body.data)
+    _bm.free()
+    _src.hide_render = True
 up, forward, lateral = ns["_axes"](rig)
 b = rig.data.bones
 
@@ -79,12 +109,32 @@ POSES.update({
     "leg-side-35": [("Hip_L", forward, -35)],
     "leg-back-25": [("Hip_L", lateral, -25), ("Knee_L", lateral, -30)],
 })
+if ITEM == "footwear":
+    sys.path.insert(0, str(ROOT / ".claude/skills/bg3-outfit-blender/scripts"))
+    import skinlib as sl
+    POSES = {"rest": []}
+    POSES.update(sl.standard_poses(rig))
+    POSES.update(sl.foot_poses(rig))
+    POSES.update({k: v for k, v in sl.body_poses(rig).items() if k in ("crouch", "kneel", "leg-side-30", "leg-back-20")})
 if "anim" in opts:
     sys.path.insert(0, str(ROOT / "tools"))
     import anim_poses
     _skel, _anim = anim_poses.Skeleton("HUM_F"), anim_poses.Animation(Path(opts["anim"]))
     for _t in map(float, opts["times"].split(",")):
         POSES[f"{opts.get('anim_tag', 'anim')}-{_t:.2f}"] = anim_poses.world_deltas(_skel, _anim, _t)
+ANIMS = {}
+if "anims" in opts:                        # game frames named <tag>-<t>, read when a shot asks for one
+    sys.path.insert(0, str(ROOT / "tools"))
+    import anim_poses
+    _skel = anim_poses.Skeleton("HUM_F")
+    ANIMS = {k: anim_poses.Animation(Path(v)) for k, v in (a.split(":", 1) for a in opts["anims"].split(","))}
+
+
+def pose_moves(pose):
+    if pose not in POSES and pose.rsplit("-", 1)[0] in ANIMS:
+        tag, t = pose.rsplit("-", 1)
+        POSES[pose] = anim_poses.world_deltas(_skel, ANIMS[tag], float(t))
+    return POSES[pose]
 
 L = "AER_Leotard"
 CROTCH, CROTCH_D = (0.0, 0.0, 0.95), (0.0, 0.45, -1)             # from below and in front
@@ -112,7 +162,20 @@ SHOTS.update({
     "slider-bend-back-24": ("bend-back-24", "AER_Belt", (0.0, -0.05, 1.20), (0.5, -1, 0.3), 0.20, 0.2,
                             "bend-back-24: slider"),
 })
-chosen = opts["shots"].split(",") if "shots" in opts else [s for s in SHOTS if SHOTS[s][0] in POSES]
+if ITEM == "footwear":
+    SHOTS = {}
+    _fs = opts.get("fshots", "")
+    if _fs.startswith("@"):                # a file of shot specs, one per line (cmd mangles | in arguments)
+        _fs = ";".join(ln.strip() for ln in Path(_fs[1:]).read_text(encoding="utf-8").splitlines()
+                       if ln.strip() and not ln.startswith("#"))
+    for spec in _fs.split(";"):
+        if spec:                           # pose|piece|x,y,z|dx,dy,dz|scale|near|label
+            pose, piece, tgt, d, scale, near, label = spec.split("|")
+            SHOTS[f"{pose}-{label.replace(' ', '_')}"] = (pose, piece, tuple(map(float, tgt.split(","))),
+                                                          tuple(map(float, d.split(","))), float(scale),
+                                                          float(near), f"{pose}: {label}")
+chosen = opts["shots"].split(",") if "shots" in opts else [s for s in SHOTS if SHOTS[s][0] in POSES
+                                                            or SHOTS[s][0].rsplit("-", 1)[0] in ANIMS]
 GAME_NORMALS = opts.get("normals", "game") == "game"
 DRAWN = [n for n in COLOURS] + [body.name]
 
@@ -194,10 +257,11 @@ try:
             pb.rotation_mode = "QUATERNION"
             pb.rotation_quaternion = Quaternion((1, 0, 0, 0))
             pb.location = Vector()
-        if isinstance(POSES[pose], dict):
-            anim_poses.apply(rig, POSES[pose])
+        moves = pose_moves(pose)
+        if isinstance(moves, dict):
+            anim_poses.apply(rig, moves)
         else:
-            for bone, axis, deg in POSES[pose]:
+            for bone, axis, deg in moves:
                 ns["_rotate"](rig, bone, axis, deg)
         bpy.context.view_layer.update()
         o = bpy.data.objects[follow]

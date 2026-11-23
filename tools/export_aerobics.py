@@ -6,16 +6,17 @@ textured path without the placeholder art or the cloth mesh (no part of this out
 never saved.
 
 - The piece list must match the item's collection (COLLECTIONS), or the export refuses.
-- The items keep their real UVs (tools/uv_aerobics_leotard.py; maps from tools/texture_aerobics_leotard.py, not
-  touched here). The buckle's and slider's two 8-gons are split in UV space (uvlib.uv_ear_clip). The export refuses
+- The items keep their real UVs (tools/uv_aerobics_leotard.py and tools/uv_aerobics_footwear.py; maps from
+  tools/texture_aerobics_leotard.py and tools/texture_aerobics_footwear.py, not touched here). The buckle's and slider's two 8-gons are split in UV space (uvlib.uv_ear_clip). The export refuses
   UV triangles folded within their island. The leotard item has unique parts across x = 0 (the buckle and the
-  slider), so triangles wound against their side of the body are reported, not refused (export_dorothy.py SIDED).
-- No hide codes and no vertex colours: the body regions the leotard covers are masked by the material's mask_slots
-  (art/material.json).
+  slider), so triangles wound against their side of the body are reported, not refused (export_dorothy.py SIDED);
+  the footwear's every part is a mirrored pair, so there they are refused.
+- No hide codes and no vertex colours: the body regions each item covers are masked by its material's mask_slots
+  (art/material.json; the footwear: feet and shins).
 - check_garment runs in the export scene (no FAIL allowed); its report goes to projects/<slug>/review/export-check.json.
 
   blender.cmd --background reference/game/workbench/aerobics.blend --python-exit-code 1
-      --python tools/export_aerobics.py -- [--item leotard]
+      --python tools/export_aerobics.py -- [--item leotard|footwear]
 """
 import json
 import sys
@@ -37,8 +38,11 @@ assert f"{BODY}_NKD_Body_A_Mesh" in bpy.data.objects, f"{BODY}: not this workben
 ITEMS = {
     "leotard": ("aerobics-leotard", "AerobicsLeotard", "AER_Leotard",
                 ["AER_Leotard", "AER_Belt", "AER_Buckle", "AER_Slider"]),
+    "footwear": ("aerobics-footwear", "AerobicsFootwear", "AER_Footwear",
+                 ["AER_SneakerUpper", "AER_SneakerSole", "AER_SneakerFacings", "AER_SneakerEyelets",
+                  "AER_SneakerLaces", "AER_SneakerTongue", "AER_LegWarmer"]),
 }
-SIDED = set()            # items whose every part is a mirrored pair: none yet (the footwear will be)
+SIDED = {"footwear"}     # items whose every part is a mirrored pair (the shoes and warmers, as Dorothy's boots)
 main = bpy.context.window.scene
 rig = bpy.data.objects["Armature"]
 ns = {"__name__": "bg3_check_garment"}

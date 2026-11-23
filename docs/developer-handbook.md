@@ -44,6 +44,211 @@ links to them:
 
 ## Entries
 
+### 2026-11-23 · Tooling · meta.lsx's first Version64 is the game's, not the mod's
+Reading a built `meta.lsx` for the mod's version, the first `Version64` in the file belongs to the GustavX
+dependency (it decoded to 4.8.400.x). The mod's own is under `ModuleInfo` (and `PublishVersion`). Read the value
+inside that node.
+- Evidence: the Aerobics 1.0.0.11 build check (`projects/aerobics/review/stage1-plan.md` §12.10)
+- Status: open
+
+### 2026-11-23 · Textures · Draw a knitted tube's stitches on its mesh grid, not its UVs
+A knitted tube keeps its stitch count all the way round, so its ribs run straight even where the cloth bunches.
+UVs can't show that: an unwrap of rolled cloth has to stretch one way or the other. The Aerobics warmers are a
+grid of 80 columns × 73 rows, so the knit reads the column index (interpolated across each face) for the wales
+and the arc length down each column for the rows. The ribs stay straight through all six rolls, and the back
+column (the UV seam) is the knit's own seam. A sweep or grid generator gives this for free; record its vertex
+layout (`create_aerobics_legwarmers.py`: vertex `j * NR + i`, column 0 at the back) and spot-check it in the bake.
+- Evidence: `tools/texture_aerobics_footwear.py` (`warmer_corners`, `knit_relief`);
+  `projects/aerobics/review/stage6-knit-candidates.png`. The user picked B, the procedural worsted rib
+  (2026-11-23). In game on 1.0.0.11 the user found the outfit "pretty darn good" (`docs/validation.md`).
+- Status: open
+
+### 2026-11-23 · Textures · Give procedural bumps a profile that eases out at the rim
+A knit stitch drawn as a round dome, sqrt(1 − q), rises vertically at its rim: 196 height-step texels on the
+warmers at 11° mean tilt. (1 − q)² over the same ellipse eases out and gave 0. A random factor per stitch must go
+with each leg's own stitch, not the texel's cell, or it steps where a neighbouring row's leg reaches in. The 3
+steps left on the chunky candidate were real geometry: the hem's tight under-fold, where texels 0.26 mm apart in
+3D lie 0.6 mm apart along the cloth (`--debug-steps`).
+- Evidence: `tools/texture_aerobics_footwear.py` (`v_stitches`; `--debug-steps`)
+- Status: open
+
+### 2026-11-23 · Review · Cycles' denoiser smudges fine relief on white at low samples
+At 48 samples, the denoised render of the white sneaker leather showed grey blotches over the heel. At 512 samples
+without the denoiser they were fainter: part was my 1.5% tone mottling, which reads as smudging on white (cut to
+0.6%), and part was the denoiser. Review white or pale materials at 128 samples or more, and check a suspect
+patch with `render_aerobics_review.py --select=<panel> --samples=512 --denoise=0` before changing the maps.
+- Evidence: `projects/aerobics/review/stage6-footwear-textured.png` (128 samples)
+- Status: open
+
+### 2026-11-23 · Textures · A densely packed atlas can leave `clear_block` no room; search by real distance
+The cut-out shader needs a see-through block (the builder wants 0.1%, a 65 px square at 2048).
+`Atlas.clear_block` searches `Atlas.far()`, what lies beyond the gutter fill's reach. The fill updates in place
+and wraps round the edges, so its 24 steps reach much further than 24 texels. On the Aerobics footwear's atlas
+(69% fill, 8 px margins) only 1.0% of the map was beyond the fill, though 7.8% was over 24 texels from an island,
+and no block of even 72 px was found. `texlib.free_block` searches by true chessboard distance (wrapping) and
+found a 128 px block. The footwear script falls back to it only when `clear_block` finds none, so earlier maps
+don't change.
+- Evidence: `tools/texture_aerobics_footwear.py` (the clear block), `texlib.free_block`;
+  `projects/aerobics/review/stage6-footwear-texture-report.json` `clear_block_px`
+- Status: open
+
+### 2026-11-23 · UVs · Unflip both diagonals on mirrored pieces
+`uvlib.unflip` moved a quad's corner only when its own loop triangles flipped. The mirrored twin has its vertex
+order reversed and can split on the other diagonal, so a slightly concave UV quad that exports clean on the left
+flipped on the right (the Aerobics footwear: 1 face). `unflip(o, nl, both_diagonals=True)` also moves the reflex
+corner of any concave laid-out quad; with it the right side came out clean. The default is off, so Dorothy's
+scripts give the same output.
+- Evidence: plan §12.7 trials 1–2; `reference/game/workbench/build-stage5-footwear/uv-v1.json` (flipped_right 1),
+  `uv-v2.json` (0)
+- Status: open (candidate: make it the default for mirrored pieces in `uv-layout.md` step 7)
+
+### 2026-11-23 · UVs · Cut a wrap-around overlay where a real shoe joins it, or it packs badly
+A sneaker's overlay panel (toe cap, mudguard band, heel counter as one ring) cut only at the back unrolled into a
+bow tie with the toe cap in the middle, and the packer left half the 2048 atlas empty around it: 49% fill, 3,044
+texels/m. Cut across the mudguard on each side, where a high-top's toe overlay meets its heel counter, it packed
+to 69% and 3,625 texels/m. Look at the layout picture before tuning densities: one badly shaped island costs more
+than every density choice. Also: seam paths follow the mesh's own rings, which may cross the foot at a slant, so
+"the same y on both sides" may not exist (21 mm outside, 53 mm inside); a hard 4 mm pull to a target y capped out
+on both rings and each side took its shorter path.
+- Evidence: plan §12.7; `projects/aerobics/review/stage5-footwear-uv-layout.png`
+- Status: open
+
+### 2026-11-23 · UVs · Linings grown by normals leave pockets; join them
+Growing a turned-in lining from its open edge across faces whose normals face the leg (normal . radial < -0.5)
+went round 3 faces whose normals tilted just past the threshold, and they became a knit island of their own inside
+the lining. Join every non-lining patch other than the largest to the lining. Smart projection on small rounded
+hardware (eyelets) gave 86 fragments and two faces folded over each other; a plain unwrap gave one island each.
+- Evidence: plan §12.7 trials 1 and 5; `tools/uv_aerobics_footwear.py` (warmer_layout, eyelets)
+- Status: open
+
+### 2026-11-23 · Skinning · Weight footwear by the angle round the joint, not by height
+A sneaker much taller than the bare foot (vamp 9.7 cm high, collar 18 cm) under a bulky warmer. Weight it by
+the angle round the ankle joint in the side view, measured from the shin's axis. The ankle is a hinge, so points
+at one angle keep their places relative to each other at any distance from it. The warmer, the collar under it
+and the tongue's padded top in front of it then move as one with no special cases. A height blend would put the
+tall vamp on the shin.
+- **Span.** A smoothstep over s degrees is steepest at 1.5/s, so the cloth in it folds once the joint turns past
+  s/1.5. 45° spans bunched the instep's eyelets and laces at 25° up (443 and 596 pairs); 75° in front and 90°
+  behind cleared them and hold past the game's 19° up and 40° pointed.
+- **Core.** The angle turns full circle within millimetres of the joint's axis, which on a shoe is the
+  malleoli, on the side walls. A roll moves the side walls up and down about a centimetre, and the overlay panel
+  folded there. Ease the field to a constant within 3 cm.
+- **Toes.** The same works round the Toes head for a tall toe box: Dorothy's y-only blend folded at 40°. Fade the
+  toe share out with distance from the joint (10–14 cm); otherwise the shaft and the padded top carry about 1%
+  Toes, and a tag lying 0.8 mm on the top slid through it. A narrower fan instead made the upper graze the cupsole
+  lip at the ball.
+- **Hardware.** Fit hardware to the piece it sits on: eyelets fitted to the upper touched the eyestays in 9
+  poses, fitted to the eyestays in none.
+- **Weight floor.** skinlib drops weights under 0.01, a step of 0.01 that moves a point about 0.7 mm at 30° and
+  11 cm from the joint. Layers resting 0.2 mm apart in a blend's tail cross by that much: name it as residue.
+- Evidence: `tools/skin_aerobics_footwear.py`; `projects/aerobics/review/stage1-plan.md` §12.6 (five trials);
+  `stage4-footwear-poses.json`, `stage4-footwear-poses.png`
+- Status: open
+
+### 2026-11-23 · Skinning · Body Type 1's thigh passes 4 cm through its calf in the sprint
+In the HUM_F sprint's deepest frames (knee 130–135°), the back of the vanilla thigh passes 39–45 mm through its
+own calf skin [measured]. Anything worn on the calf near the knee is crossed there: the leg warmer's cuff, 2–7 mm
+off the calf, by 3–7 mm in 4 frames. That is the body's residue, not the garment's; name it. The run (knee 101°)
+doesn't reach it.
+- Evidence: scratchpad probe in the 2026-11-23 session; `projects/aerobics/review/stage4-footwear-poses.json`
+  (`sprint-0.00`, `-0.40`, `-0.70`, `-1.00`)
+- Status: open
+
+### 2026-11-23 · Tooling · cmd mangles `|` in a Blender argument; pass shot specs in a file
+`cmd //c "blender.cmd ... fshots=a|b|c"` treated the `|` as a pipe even inside quotes; the renderer got no shots
+and wrote an empty sheet without failing. `tools/render_aerobics_poses.py` now takes `fshots=@<file>`, one shot
+per line.
+- Evidence: `tools/render_aerobics_poses.py` (`item=footwear`)
+- Status: open
+
+### 2026-11-23 · Skinning · Body Type 1's walk and sprint loops: knee to 66° and 135°
+Body Type 1 (HUM_F) had only its run loop in `reference/game/anims/`. Its walk and sprint are
+`Public/Shared/Assets/Characters/_Anims/Humans/_Female/HUM_F_Rig/HUM_F_Rig_DFLT_LOCO_Walk_F_Peace_01.GR2` and
+`…_Sprint_F_Combat_01.GR2` in Models.pak, now extracted and converted to DAE. Knee bend through the loops
+[measured, `tools/anim_poses.py`]: walk 66°, run 101°, sprint 135°. Ankle and toes over all three
+[measured, `tools/check_aerobics_footwear_poses.py`]: ankle up to 19° (run), pointed to 40° (sprint), toes up to
+32° (sprint), down to 8° (walk). The sprint is 18° past Body Type 2's 117°, so
+anything on Body Type 1's lower leg or knee needs the sprint too, not only the run. The skinning guide's loop table
+lacks Body Type 1's walk and sprint.
+- Evidence: `python tools/anim_poses.py reference/game/anims/HUM_F_Rig_DFLT_LOCO_Sprint_F_Combat_01.dae HUM_F`
+- Status: open
+
+### 2026-11-23 · Modelling · To put a shoe's tongue in front of a bulky warmer, give the tongue a top of its own
+The user asked for the sneaker's tongue to stand in front of the leg warmer's bottom, as the reference shows.
+Tucking the warmer behind the shell's own tongue failed. The tongue was fused to the collar, so the warmer had to
+lift over the collar beside it, press in and drop again, column by column. Ramps two columns wide read as steps,
+and squeezing 65 mm rolls into a 50 mm collar read as a pinch whatever the ramps, the taper height or the tongue's
+size and lean (five trials). What worked: keep the approved shell and add the tongue's padded top as its own
+piece. It stands on the collar's front, flares 12 mm forward and rises 2.6 cm in front of the warmer. The warmer
+gets an allowed radius from rays out to the top's back face, widened as a cone (0.8 mm per degree round the leg,
+0.5 mm per mm up), with a smooth minimum on it. Its hem lifts only where that leaves no room over the shoe
+(19.8 mm, hidden behind the top). The rolls stay whole: 0 crossings, 1.2 mm off the top. When one piece must show
+in front of a bulkier one, move the thin piece out; don't squeeze the bulky one in.
+- Evidence: `tools/create_aerobics_sneakers.py` `build_flap`; `tools/create_aerobics_legwarmers.py` `ALLOW`, `HEM`;
+  `projects/aerobics/review/stage3d-tongue-trial.png` (the squeeze), `stage3d-warmers.png` (the padded top)
+- Status: open
+
+### 2026-11-23 · Modelling · Scrunched knit rolls: hang each roll over the next, and let the creases wander and fill
+Six even, round rolls round a leg warmer read as stacked tyres. Three changes made them read as scrunched
+knit, as the reference's on-leg views show: each roll's crest sits low (a third of the way up) with a long
+gentle upper slope and a round turn-under, so it hangs over the crease below; the creases wave round the leg
+(once, twice and three times round, keeping 40% of a roll between neighbours); and each crease's floor rises
+over part of the leg, to 0.72 of the shallower roll beside it, so rolls merge and part. Put a row on every
+crease (rows in each roll's own 0–1 coordinate) or the creases alias between rows. A tube built as a radial
+field over (angle, height) can't cross itself.
+- Evidence: `tools/create_aerobics_legwarmers.py` `creases`, `floor`, `bump`;
+  `projects/aerobics/review/stage3d-warmers.png`
+- Status: open
+
+### 2026-11-23 · Modelling · Smoothing a convex section's radius dips under its bulges
+A snug cuff built off the calf's convex hull showed the hull's long straight edges as facets. Averaging the
+radius round the leg (±8°) removed them but took the cuff's lining from 2.4 to 1.1 mm off the skin. Raise the
+smoothed radius back to the hull wherever it fell short, then smooth again lightly (±4°): 1.8 mm.
+- Evidence: `tools/create_aerobics_legwarmers.py` `_smooth`; stage-3d reports, 2026-11-23
+- Status: open
+
+### 2026-11-23 · Tooling · Blender fits the ortho scale to the longer side of the frame
+`render_aerobics_review.py`'s ortho scale spans the panel's longer side. Landscape panels span the width,
+portrait panels the height. A composite that scaled a portrait panel by its width put the floor about 8 cm off
+against the sheet. Use scale / max(width, height). A near clip tilted with the camera can't cut away one
+leg without cutting the other from 18° above; compare with both legs, as the sheet's side views show them.
+- Evidence: `projects/aerobics/review/stage3d-vs-sheet.png`
+- Status: open
+
+### 2026-11-23 · Modelling · Overlay panels with a real step: cut the shell along a field and raise the inside
+A sneaker's toe cap, mudguard and quarter overlay are leather laid on leather, with a step at the
+edge. Model them on the upper itself. Define the panel as a scalar field on the surface (negative
+inside; a smooth minimum joins a toe cap, a mudguard band and a heel counter into one panel with
+rounded corners). Cut every face along its zero line, moving a crossing within 12% of an edge's end
+onto that vertex so no slivers form. Then offset the inside faces along the vertex normals and add
+a wall of its own vertices along the edge, so both sides of the step render hard. Only the walls
+cost extra triangles (146 quads a shoe), and the panel can't cross the shell it sits on. Keep the
+raised vertices on an open bottom edge on that edge's line: a normal tilted down at the toe would
+take them under the sole.
+- Evidence: `tools/create_aerobics_sneakers.py` `g_overlay`, `split_field`, `raise_panel`;
+  `projects/aerobics/review/stage3c-sneakers.png`. A candidate for `meshlib`
+- Status: open
+
+### 2026-11-23 · Reference · A turnaround's side views see the feet from above: compare footwear from the same angle
+The sheet's body views are perspective renders from about chest height. At the feet they look down
+about 18°, so the top of the shoe shows and its outline stands higher than a true side view. Our
+sneaker's vamp looked about 2 cm too low in an ortho side view against the sheet's 90° and 270°
+views. Rendered from 18° above (`--panels=sneakers-sheet`), it matched. A toe raised further to
+match the ortho comparison read as a box and was rounded back. Measure lengths from the sheet's
+side views; judge heights on top of a shoe from the same elevation. A detail panel such as the
+sheet's breakdown gives the proportions within one shoe (sole to toe box, sole to back height).
+- Evidence: `projects/aerobics/review/stage3c-vs-sheet.png`, `stage3c-sneakers-elevated.png`
+- Status: open
+
+### 2026-11-23 · Modelling · A swept sole's profile points take their height at their own position
+The cupsole's top line rises 0.3 mm per mm at the toe (toe spring). With each profile point's
+height taken at its station's y, the footbed's inner edge, 2.5 mm under the upper, stood 0.4 mm
+above the line there and crossed the upper's bottom edge (2 crossings at the toe's inner side).
+Evaluate every profile height at the point's own (x, y), as the Dorothy boots' `sole_profile`
+does with height functions. Offsets that vary slowly (the sidewall's flare) can stay per station.
+- Evidence: `tools/create_aerobics_sneakers.py` `sole_profile`; crossings 2 → 0, 2026-11-23
+- Status: open
+
 ### 2026-11-23 · Textures · To ship a dye the user likes in game, copy its preset's values
 The user preferred the Heartwarder dye from the Faerun Colors mod to our solved neon pink. A
 dye's MaterialPreset and the item's default preset (`bg3outfits/material.py` `default_preset`)

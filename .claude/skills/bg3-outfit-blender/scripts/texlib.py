@@ -729,6 +729,30 @@ class Atlas:
         return None
 
 
+def free_block(size, idx, block, gutter=24, step=16):
+    """(x, y) of a block x block square at least `gutter` texels (chessboard, wrapping as a tiling sampler does)
+    from every covered texel, searched from the top-right corner like Atlas.clear_block; None if there is none.
+    Atlas.clear_block reads Atlas.far(), what lies beyond the gutter fill's reach, and the fill reaches several
+    texels a step (it updates in place) and wraps round the edges: on the Aerobics footwear's densely packed atlas
+    (69% fill, 8 px margins) 1.0% of the map was beyond a 24-step fill but 7.8% was over 24 texels from an island,
+    and clear_block found no block at all (2026-11-23). Use this when clear_block returns None."""
+    cov = np.zeros(size * size, bool)
+    cov[idx] = True
+    near = cov.reshape(size, size)
+    for _ in range(gutter):
+        prev = near.copy()
+        for dy, dx in ((0, 1), (0, -1), (1, 0), (-1, 0), (1, 1), (1, -1), (-1, 1), (-1, -1)):
+            near |= np.roll(prev, (dy, dx), axis=(0, 1))
+    far = ~near
+    integral = np.pad(far.astype(np.int32).cumsum(0).cumsum(1), ((1, 0), (1, 0)))
+    B = block
+    for y0 in list(range(size - B, -1, -step)) + [0]:
+        for x0 in list(range(size - B, -1, -step)) + [0]:
+            if integral[y0 + B, x0 + B] - integral[y0, x0 + B] - integral[y0 + B, x0] + integral[y0, x0] == B * B:
+                return x0, y0
+    return None
+
+
 def encode_maps(atlas, tone, nrm, rough, metal, dye, clear=None, fallback_dye="Leather_Secondary", block=160,
                 alpha=None):
     """The four maps the builder reads, as float32 (size, size, 4) arrays, rows from V = 0:

@@ -1,0 +1,3884 @@
+{
+  "check": {
+    "garment": "AER_Footwear_Check",
+    "checks": [
+      {
+        "status": "ok",
+        "check": "one armature modifier",
+        "detail": "Armature"
+      },
+      {
+        "status": "ok",
+        "check": "armature visible",
+        "detail": ""
+      },
+      {
+        "status": "ok",
+        "check": "bone export order",
+        "detail": "82 bones, unique order"
+      },
+      {
+        "status": "ok",
+        "check": "no other unparented meshes on this skeleton",
+        "detail": ""
+      },
+      {
+        "status": "ok",
+        "check": "BG3 mesh properties",
+        "detail": ""
+      },
+      {
+        "status": "warn",
+        "check": "object name",
+        "detail": "AER_Footwear_Check: the docs use {PREFIX}_ARM_{Module}_Body"
+      },
+      {
+        "status": "ok",
+        "check": "one material",
+        "detail": ""
+      },
+      {
+        "status": "ok",
+        "check": "every face has UV area",
+        "detail": ""
+      },
+      {
+        "status": "warn",
+        "check": "no UV overlaps",
+        "detail": "78.03% of used texels are shared by two faces; baked detail needs unique UVs"
+      },
+      {
+        "status": "fail",
+        "check": "no folded UV triangles",
+        "detail": "35 exported triangles are wound against the rest of their UV island: they sample the texture mirrored. Re-unwrap them, or split n-gons in UV space (uvlib.uv_ear_clip)"
+      },
+      {
+        "status": "ok",
+        "check": "texel density",
+        "detail": "4074 texels/m at 2048; target at least 1300"
+      },
+      {
+        "status": "ok",
+        "check": "every vertex weighted",
+        "detail": ""
+      },
+      {
+        "status": "ok",
+        "check": "at most 4 influences",
+        "detail": ""
+      },
+      {
+        "status": "ok",
+        "check": "normalised weights",
+        "detail": ""
+      },
+      {
+        "status": "ok",
+        "check": "no degenerate triangles",
+        "detail": ""
+      },
+      {
+        "status": "ok",
+        "check": "no self-intersecting faces",
+        "detail": ""
+      },
+      {
+        "status": "warn",
+        "check": "rest pose: outside the skin",
+        "detail": "503 vertices are more than 1.5 mm inside the body (fine only where a mask slot hides it)"
+      },
+      {
+        "status": "warn",
+        "check": "faces point away from the body",
+        "detail": "3573 faces within 3 cm of the skin face into it; recalculate normals unless they are a deliberate inner rim or two-sided card"
+      }
+    ],
+    "metrics": {
+      "vertices": 30380,
+      "faces": 28880,
+      "bones": 82,
+      "uv_fill_percent": 89.6,
+      "uv_overlap_percent": 78.03,
+      "uv_folded_triangles": 35,
+      "uv_triangles_wound_against_their_side": 35,
+      "texels_per_metre_at_2048": 4074,
+      "triangles": 56336,
+      "edge_length_p95_mm": 10.6,
+      "edges_over_15mm_percent": 1.1,
+      "self_intersecting_faces": 0,
+      "body": "HUM_F_NKD_Body_A_Mesh",
+      "rest_offset_mm": {
+        "p5": 3.5,
+        "median": 16.2,
+        "p95": 41.9
+      },
+      "inward_facing_faces_near_body": 3573
+    },
+    "poses": {},
+    "summary": {
+      "fail": 1,
+      "warn": 4,
+      "ok": 13
+    }
+  },
+  "poses": {
+    "rest": {
+      "inside": {},
+      "body_x": {},
+      "pieces_x": {},
+      "self_x": {},
+      "body_self": [
+        0,
+        []
+      ],
+      "body_self_legs": [
+        0,
+        0.0
+      ],
+      "knee_bend": {
+        "L": 2.1,
+        "R": 2.1
+      },
+      "ankle_flex": {
+        "L": 0.0,
+        "R": 0.0
+      },
+      "toe_bend": {
+        "L": 0.0,
+        "R": 0.0
+      }
+    },
+    "walk": {
+      "inside": {},
+      "body_x": {},
+      "pieces_x": {},
+      "self_x": {},
+      "body_self": [
+        14,
+        [
+          [
+            [
+              0.1,
+              -0.05,
+              0.55
+            ],
+            8
+          ],
+          [
+            [
+              0.05,
+              -0.05,
+              0.55
+            ],
+            3
+          ],
+          [
+            [
+              0.1,
+              -0.05,
+              0.6
+            ],
+            3
+          ]
+        ]
+      ],
+      "body_self_legs": [
+        14,
+        0.0
+      ],
+      "knee_bend": {
+        "L": 37.1,
+        "R": 14.1
+      },
+      "ankle_flex": {
+        "L": 0.0,
+        "R": -0.0
+      },
+      "toe_bend": {
+        "L": -0.0,
+        "R": 0.0
+      }
+    },
+    "stride": {
+      "inside": {},
+      "body_x": {},
+      "pieces_x": {},
+      "self_x": {},
+      "body_self": [
+        28,
+        [
+          [
+            [
+              0.05,
+              -0.05,
+              0.55
+            ],
+            12
+          ],
+          [
+            [
+              0.1,
+              -0.1,
+              0.55
+            ],
+            6
+          ],
+          [
+            [
+              0.15,
+              -0.05,
+              0.6
+            ],
+            3
+          ],
+          [
+            [
+              0.1,
+              -0.05,
+              0.6
+            ],
+            3
+          ]
+        ]
+      ],
+      "body_self_legs": [
+        28,
+        0.0
+      ],
+      "knee_bend": {
+        "L": 62.1,
+        "R": 2.1
+      },
+      "ankle_flex": {
+        "L": 0.0,
+        "R": -0.0
+      },
+      "toe_bend": {
+        "L": 0.0,
+        "R": 0.0
+      }
+    },
+    "sit": {
+      "inside": {},
+      "body_x": {},
+      "pieces_x": {},
+      "self_x": {},
+      "body_self": [
+        154,
+        [
+          [
+            [
+              0.1,
+              0.1,
+              0.95
+            ],
+            19
+          ],
+          [
+            [
+              -0.1,
+              0.1,
+              1.05
+            ],
+            13
+          ],
+          [
+            [
+              0.1,
+              0.1,
+              1.0
+            ],
+            10
+          ],
+          [
+            [
+              0.05,
+              0.05,
+              1.0
+            ],
+            9
+          ]
+        ]
+      ],
+      "body_self_legs": [
+        68,
+        0.0
+      ],
+      "knee_bend": {
+        "L": 87.1,
+        "R": 87.1
+      },
+      "ankle_flex": {
+        "L": 0.0,
+        "R": -0.0
+      },
+      "toe_bend": {
+        "L": 0.0,
+        "R": 0.0
+      }
+    },
+    "arms-raised": {
+      "inside": {},
+      "body_x": {},
+      "pieces_x": {},
+      "self_x": {},
+      "body_self": [
+        0,
+        []
+      ],
+      "body_self_legs": [
+        0,
+        0.0
+      ],
+      "knee_bend": {
+        "L": 2.1,
+        "R": 2.1
+      },
+      "ankle_flex": {
+        "L": 0.0,
+        "R": 0.0
+      },
+      "toe_bend": {
+        "L": 0.0,
+        "R": 0.0
+      }
+    },
+    "arms-forward": {
+      "inside": {},
+      "body_x": {},
+      "pieces_x": {},
+      "self_x": {},
+      "body_self": [
+        0,
+        []
+      ],
+      "body_self_legs": [
+        0,
+        0.0
+      ],
+      "knee_bend": {
+        "L": 2.1,
+        "R": 2.1
+      },
+      "ankle_flex": {
+        "L": 0.0,
+        "R": 0.0
+      },
+      "toe_bend": {
+        "L": 0.0,
+        "R": 0.0
+      }
+    },
+    "pelvis-tilt": {
+      "inside": {},
+      "body_x": {},
+      "pieces_x": {},
+      "self_x": {},
+      "body_self": [
+        0,
+        []
+      ],
+      "body_self_legs": [
+        0,
+        0.0
+      ],
+      "knee_bend": {
+        "L": 2.1,
+        "R": 2.1
+      },
+      "ankle_flex": {
+        "L": 0.0,
+        "R": -0.0
+      },
+      "toe_bend": {
+        "L": -0.0,
+        "R": -0.0
+      }
+    },
+    "pelvis-twist": {
+      "inside": {},
+      "body_x": {},
+      "pieces_x": {},
+      "self_x": {},
+      "body_self": [
+        0,
+        []
+      ],
+      "body_self_legs": [
+        0,
+        0.0
+      ],
+      "knee_bend": {
+        "L": 2.1,
+        "R": 2.1
+      },
+      "ankle_flex": {
+        "L": 0.0,
+        "R": 0.0
+      },
+      "toe_bend": {
+        "L": 0.0,
+        "R": 0.0
+      }
+    },
+    "contrapposto": {
+      "inside": {},
+      "body_x": {},
+      "pieces_x": {},
+      "self_x": {},
+      "body_self": [
+        0,
+        []
+      ],
+      "body_self_legs": [
+        0,
+        0.0
+      ],
+      "knee_bend": {
+        "L": 2.1,
+        "R": 2.1
+      },
+      "ankle_flex": {
+        "L": 0.0,
+        "R": 0.0
+      },
+      "toe_bend": {
+        "L": 0.0,
+        "R": -0.0
+      }
+    },
+    "ankle-up-20": {
+      "inside": {},
+      "body_x": {},
+      "pieces_x": {},
+      "self_x": {},
+      "body_self": [
+        0,
+        []
+      ],
+      "body_self_legs": [
+        0,
+        0.0
+      ],
+      "knee_bend": {
+        "L": 2.1,
+        "R": 2.1
+      },
+      "ankle_flex": {
+        "L": 20.0,
+        "R": 20.0
+      },
+      "toe_bend": {
+        "L": -0.0,
+        "R": 0.0
+      }
+    },
+    "ankle-up-25": {
+      "inside": {},
+      "body_x": {},
+      "pieces_x": {},
+      "self_x": {
+        "Eyelets": [
+          8,
+          [
+            [
+              [
+                0.1,
+                0.0,
+                0.12
+              ],
+              7
+            ],
+            [
+              [
+                -0.08,
+                0.0,
+                0.12
+              ],
+              1
+            ]
+          ],
+          {
+            "11-11": 8
+          }
+        ]
+      },
+      "body_self": [
+        0,
+        []
+      ],
+      "body_self_legs": [
+        0,
+        0.0
+      ],
+      "knee_bend": {
+        "L": 2.1,
+        "R": 2.1
+      },
+      "ankle_flex": {
+        "L": 25.0,
+        "R": 25.0
+      },
+      "toe_bend": {
+        "L": 0.0,
+        "R": -0.0
+      }
+    },
+    "ankle-down-30": {
+      "inside": {},
+      "body_x": {},
+      "pieces_x": {
+        "Upper x Facings": [
+          10,
+          0.7,
+          [
+            [
+              [
+                0.08,
+                -0.02,
+                0.18
+              ],
+              6
+            ],
+            [
+              [
+                -0.08,
+                -0.02,
+                0.18
+              ],
+              4
+            ]
+          ]
+        ]
+      },
+      "self_x": {},
+      "body_self": [
+        0,
+        []
+      ],
+      "body_self_legs": [
+        0,
+        0.0
+      ],
+      "knee_bend": {
+        "L": 2.1,
+        "R": 2.1
+      },
+      "ankle_flex": {
+        "L": -30.0,
+        "R": -30.0
+      },
+      "toe_bend": {
+        "L": -0.0,
+        "R": -0.0
+      }
+    },
+    "ankle-roll-15": {
+      "inside": {},
+      "body_x": {},
+      "pieces_x": {},
+      "self_x": {},
+      "body_self": [
+        0,
+        []
+      ],
+      "body_self_legs": [
+        0,
+        0.0
+      ],
+      "knee_bend": {
+        "L": 2.1,
+        "R": 2.1
+      },
+      "ankle_flex": {
+        "L": 1.0,
+        "R": 1.0
+      },
+      "toe_bend": {
+        "L": 0.0,
+        "R": 0.0
+      }
+    },
+    "ankle-roll-out-12": {
+      "inside": {},
+      "body_x": {},
+      "pieces_x": {},
+      "self_x": {},
+      "body_self": [
+        0,
+        []
+      ],
+      "body_self_legs": [
+        0,
+        0.0
+      ],
+      "knee_bend": {
+        "L": 2.1,
+        "R": 2.1
+      },
+      "ankle_flex": {
+        "L": 0.6,
+        "R": 0.6
+      },
+      "toe_bend": {
+        "L": 0.0,
+        "R": -0.0
+      }
+    },
+    "toes-up-35": {
+      "inside": {},
+      "body_x": {},
+      "pieces_x": {},
+      "self_x": {},
+      "body_self": [
+        0,
+        []
+      ],
+      "body_self_legs": [
+        0,
+        0.0
+      ],
+      "knee_bend": {
+        "L": 2.1,
+        "R": 2.1
+      },
+      "ankle_flex": {
+        "L": 0.0,
+        "R": 0.0
+      },
+      "toe_bend": {
+        "L": 35.0,
+        "R": 35.0
+      }
+    },
+    "toes-up-40": {
+      "inside": {},
+      "body_x": {},
+      "pieces_x": {
+        "Upper x Sole": [
+          4,
+          1.3,
+          [
+            [
+              [
+                -0.16,
+                0.08,
+                0.04
+              ],
+              2
+            ],
+            [
+              [
+                0.16,
+                0.08,
+                0.04
+              ],
+              2
+            ]
+          ]
+        ],
+        "Upper x Facings": [
+          2,
+          1.1,
+          [
+            [
+              [
+                0.1,
+                0.0,
+                0.12
+              ],
+              2
+            ]
+          ]
+        ],
+        "Eyelets x Laces": [
+          26,
+          0.0,
+          [
+            [
+              [
+                -0.1,
+                0.0,
+                0.12
+              ],
+              14
+            ],
+            [
+              [
+                0.1,
+                0.0,
+                0.12
+              ],
+              12
+            ]
+          ]
+        ]
+      },
+      "self_x": {},
+      "body_self": [
+        0,
+        []
+      ],
+      "body_self_legs": [
+        0,
+        0.0
+      ],
+      "knee_bend": {
+        "L": 2.1,
+        "R": 2.1
+      },
+      "ankle_flex": {
+        "L": 0.0,
+        "R": 0.0
+      },
+      "toe_bend": {
+        "L": 40.0,
+        "R": 40.0
+      }
+    },
+    "toe-off": {
+      "inside": {},
+      "body_x": {},
+      "pieces_x": {},
+      "self_x": {},
+      "body_self": [
+        0,
+        []
+      ],
+      "body_self_legs": [
+        0,
+        0.0
+      ],
+      "knee_bend": {
+        "L": 2.1,
+        "R": 2.1
+      },
+      "ankle_flex": {
+        "L": -15.0,
+        "R": -15.0
+      },
+      "toe_bend": {
+        "L": 30.0,
+        "R": 30.0
+      }
+    },
+    "leg-side-30": {
+      "inside": {},
+      "body_x": {},
+      "pieces_x": {},
+      "self_x": {},
+      "body_self": [
+        0,
+        []
+      ],
+      "body_self_legs": [
+        0,
+        0.0
+      ],
+      "knee_bend": {
+        "L": 2.1,
+        "R": 2.1
+      },
+      "ankle_flex": {
+        "L": 0.0,
+        "R": 0.0
+      },
+      "toe_bend": {
+        "L": -0.0,
+        "R": 0.0
+      }
+    },
+    "leg-back-20": {
+      "inside": {},
+      "body_x": {},
+      "pieces_x": {},
+      "self_x": {},
+      "body_self": [
+        0,
+        []
+      ],
+      "body_self_legs": [
+        0,
+        0.0
+      ],
+      "knee_bend": {
+        "L": 2.1,
+        "R": 2.1
+      },
+      "ankle_flex": {
+        "L": -0.0,
+        "R": 0.0
+      },
+      "toe_bend": {
+        "L": -0.0,
+        "R": 0.0
+      }
+    },
+    "crouch": {
+      "inside": {},
+      "body_x": {},
+      "pieces_x": {},
+      "self_x": {
+        "Eyelets": [
+          8,
+          [
+            [
+              [
+                0.1,
+                0.0,
+                0.12
+              ],
+              7
+            ],
+            [
+              [
+                -0.08,
+                0.0,
+                0.12
+              ],
+              1
+            ]
+          ],
+          {
+            "11-11": 8
+          }
+        ]
+      },
+      "body_self": [
+        250,
+        [
+          [
+            [
+              0.05,
+              0.05,
+              0.95
+            ],
+            13
+          ],
+          [
+            [
+              -0.05,
+              0.05,
+              0.95
+            ],
+            13
+          ],
+          [
+            [
+              0.05,
+              -0.05,
+              0.55
+            ],
+            11
+          ],
+          [
+            [
+              -0.05,
+              -0.05,
+              0.55
+            ],
+            11
+          ]
+        ]
+      ],
+      "body_self_legs": [
+        132,
+        0.0
+      ],
+      "knee_bend": {
+        "L": 122.1,
+        "R": 122.1
+      },
+      "ankle_flex": {
+        "L": 25.0,
+        "R": 25.0
+      },
+      "toe_bend": {
+        "L": 0.0,
+        "R": 0.0
+      }
+    },
+    "kneel": {
+      "inside": {},
+      "body_x": {},
+      "pieces_x": {
+        "Upper x Facings": [
+          4,
+          0.4,
+          [
+            [
+              [
+                -0.08,
+                -0.02,
+                0.18
+              ],
+              4
+            ]
+          ]
+        ]
+      },
+      "self_x": {},
+      "body_self": [
+        156,
+        [
+          [
+            [
+              0.1,
+              0.1,
+              0.95
+            ],
+            17
+          ],
+          [
+            [
+              0.05,
+              0.05,
+              1.0
+            ],
+            15
+          ],
+          [
+            [
+              0.05,
+              0.05,
+              0.95
+            ],
+            13
+          ],
+          [
+            [
+              0.05,
+              -0.05,
+              0.55
+            ],
+            11
+          ]
+        ]
+      ],
+      "body_self_legs": [
+        89,
+        0.0
+      ],
+      "knee_bend": {
+        "L": 112.1,
+        "R": 92.1
+      },
+      "ankle_flex": {
+        "L": 0.0,
+        "R": -30.0
+      },
+      "toe_bend": {
+        "L": 0.0,
+        "R": -0.0
+      }
+    },
+    "walk-0.00": {
+      "inside": {},
+      "body_x": {},
+      "pieces_x": {},
+      "self_x": {},
+      "body_self": [
+        56,
+        [
+          [
+            [
+              -0.2,
+              0.0,
+              1.4
+            ],
+            13
+          ],
+          [
+            [
+              -0.15,
+              -0.05,
+              1.4
+            ],
+            9
+          ],
+          [
+            [
+              -0.05,
+              -0.05,
+              0.6
+            ],
+            7
+          ],
+          [
+            [
+              -0.1,
+              -0.1,
+              0.55
+            ],
+            5
+          ]
+        ]
+      ],
+      "body_self_legs": [
+        26,
+        0.0
+      ],
+      "knee_bend": {
+        "L": 16.0,
+        "R": 55.0
+      },
+      "ankle_flex": {
+        "L": 4.2,
+        "R": -10.9
+      },
+      "toe_bend": {
+        "L": -3.3,
+        "R": 0.8
+      }
+    },
+    "walk-0.10": {
+      "inside": {},
+      "body_x": {},
+      "pieces_x": {},
+      "self_x": {},
+      "body_self": [
+        6,
+        [
+          [
+            [
+              -0.15,
+              -0.05,
+              1.4
+            ],
+            5
+          ],
+          [
+            [
+              -0.15,
+              -0.1,
+              1.4
+            ],
+            1
+          ]
+        ]
+      ],
+      "body_self_legs": [
+        0,
+        0.0
+      ],
+      "knee_bend": {
+        "L": 10.4,
+        "R": 24.9
+      },
+      "ankle_flex": {
+        "L": 2.6,
+        "R": -5.9
+      },
+      "toe_bend": {
+        "L": 0.0,
+        "R": 0.8
+      }
+    },
+    "walk-0.20": {
+      "inside": {},
+      "body_x": {},
+      "pieces_x": {},
+      "self_x": {},
+      "body_self": [
+        9,
+        [
+          [
+            [
+              -0.15,
+              -0.05,
+              1.4
+            ],
+            8
+          ],
+          [
+            [
+              -0.15,
+              -0.1,
+              1.4
+            ],
+            1
+          ]
+        ]
+      ],
+      "body_self_legs": [
+        0,
+        0.0
+      ],
+      "knee_bend": {
+        "L": 9.7,
+        "R": 9.4
+      },
+      "ankle_flex": {
+        "L": 2.9,
+        "R": -0.7
+      },
+      "toe_bend": {
+        "L": 9.3,
+        "R": 0.8
+      }
+    },
+    "walk-0.30": {
+      "inside": {},
+      "body_x": {},
+      "pieces_x": {
+        "Upper x Facings": [
+          4,
+          0.7,
+          [
+            [
+              [
+                0.08,
+                -0.02,
+                0.18
+              ],
+              4
+            ]
+          ]
+        ]
+      },
+      "self_x": {},
+      "body_self": [
+        5,
+        [
+          [
+            [
+              -0.15,
+              -0.05,
+              1.4
+            ],
+            4
+          ],
+          [
+            [
+              -0.15,
+              -0.1,
+              1.4
+            ],
+            1
+          ]
+        ]
+      ],
+      "body_self_legs": [
+        0,
+        0.0
+      ],
+      "knee_bend": {
+        "L": 30.3,
+        "R": 26.7
+      },
+      "ankle_flex": {
+        "L": -27.4,
+        "R": -8.7
+      },
+      "toe_bend": {
+        "L": 27.2,
+        "R": -3.9
+      }
+    },
+    "walk-0.40": {
+      "inside": {},
+      "body_x": {},
+      "pieces_x": {},
+      "self_x": {},
+      "body_self": [
+        34,
+        [
+          [
+            [
+              0.05,
+              -0.05,
+              0.55
+            ],
+            12
+          ],
+          [
+            [
+              -0.1,
+              -0.05,
+              0.6
+            ],
+            6
+          ],
+          [
+            [
+              0.1,
+              -0.1,
+              0.55
+            ],
+            6
+          ],
+          [
+            [
+              0.15,
+              -0.05,
+              0.6
+            ],
+            3
+          ]
+        ]
+      ],
+      "body_self_legs": [
+        34,
+        0.0
+      ],
+      "knee_bend": {
+        "L": 62.4,
+        "R": 33.3
+      },
+      "ankle_flex": {
+        "L": -24.9,
+        "R": 3.7
+      },
+      "toe_bend": {
+        "L": 4.9,
+        "R": -5.7
+      }
+    },
+    "walk-0.50": {
+      "inside": {},
+      "body_x": {},
+      "pieces_x": {},
+      "self_x": {},
+      "body_self": [
+        60,
+        [
+          [
+            [
+              0.2,
+              -0.05,
+              1.4
+            ],
+            22
+          ],
+          [
+            [
+              0.05,
+              -0.05,
+              0.55
+            ],
+            11
+          ],
+          [
+            [
+              0.15,
+              -0.05,
+              1.4
+            ],
+            10
+          ],
+          [
+            [
+              0.1,
+              -0.1,
+              0.55
+            ],
+            7
+          ]
+        ]
+      ],
+      "body_self_legs": [
+        26,
+        0.0
+      ],
+      "knee_bend": {
+        "L": 57.0,
+        "R": 20.2
+      },
+      "ankle_flex": {
+        "L": -10.8,
+        "R": 6.1
+      },
+      "toe_bend": {
+        "L": 5.7,
+        "R": -5.7
+      }
+    },
+    "walk-0.60": {
+      "inside": {},
+      "body_x": {},
+      "pieces_x": {},
+      "self_x": {},
+      "body_self": [
+        14,
+        [
+          [
+            [
+              0.15,
+              -0.05,
+              1.4
+            ],
+            14
+          ]
+        ]
+      ],
+      "body_self_legs": [
+        0,
+        0.0
+      ],
+      "knee_bend": {
+        "L": 25.4,
+        "R": 8.5
+      },
+      "ankle_flex": {
+        "L": -2.4,
+        "R": 5.9
+      },
+      "toe_bend": {
+        "L": 5.8,
+        "R": -4.3
+      }
+    },
+    "walk-0.70": {
+      "inside": {},
+      "body_x": {},
+      "pieces_x": {},
+      "self_x": {},
+      "body_self": [
+        11,
+        [
+          [
+            [
+              0.15,
+              -0.05,
+              1.4
+            ],
+            11
+          ]
+        ]
+      ],
+      "body_self_legs": [
+        0,
+        0.0
+      ],
+      "knee_bend": {
+        "L": 11.2,
+        "R": 20.2
+      },
+      "ankle_flex": {
+        "L": 1.5,
+        "R": 7.9
+      },
+      "toe_bend": {
+        "L": 4.7,
+        "R": 8.0
+      }
+    },
+    "walk-0.80": {
+      "inside": {},
+      "body_x": {},
+      "pieces_x": {},
+      "self_x": {},
+      "body_self": [
+        36,
+        [
+          [
+            [
+              0.15,
+              -0.05,
+              1.4
+            ],
+            9
+          ],
+          [
+            [
+              -0.1,
+              -0.05,
+              0.6
+            ],
+            8
+          ],
+          [
+            [
+              0.2,
+              -0.05,
+              1.4
+            ],
+            6
+          ],
+          [
+            [
+              -0.05,
+              -0.05,
+              0.6
+            ],
+            5
+          ]
+        ]
+      ],
+      "body_self_legs": [
+        17,
+        0.0
+      ],
+      "knee_bend": {
+        "L": 28.4,
+        "R": 41.8
+      },
+      "ankle_flex": {
+        "L": -5.3,
+        "R": -21.8
+      },
+      "toe_bend": {
+        "L": 0.6,
+        "R": 19.6
+      }
+    },
+    "walk-0.90": {
+      "inside": {},
+      "body_x": {},
+      "pieces_x": {},
+      "self_x": {},
+      "body_self": [
+        56,
+        [
+          [
+            [
+              0.2,
+              -0.05,
+              1.4
+            ],
+            15
+          ],
+          [
+            [
+              -0.05,
+              -0.05,
+              0.6
+            ],
+            9
+          ],
+          [
+            [
+              0.15,
+              -0.05,
+              1.4
+            ],
+            8
+          ],
+          [
+            [
+              -0.1,
+              -0.1,
+              0.55
+            ],
+            6
+          ]
+        ]
+      ],
+      "body_self_legs": [
+        31,
+        0.0
+      ],
+      "knee_bend": {
+        "L": 32.5,
+        "R": 65.5
+      },
+      "ankle_flex": {
+        "L": 2.2,
+        "R": -21.9
+      },
+      "toe_bend": {
+        "L": -0.5,
+        "R": -1.8
+      }
+    },
+    "walk-1.00": {
+      "inside": {},
+      "body_x": {},
+      "pieces_x": {},
+      "self_x": {},
+      "body_self": [
+        74,
+        [
+          [
+            [
+              -0.15,
+              -0.05,
+              1.4
+            ],
+            20
+          ],
+          [
+            [
+              -0.2,
+              -0.05,
+              1.4
+            ],
+            13
+          ],
+          [
+            [
+              -0.2,
+              0.0,
+              1.4
+            ],
+            12
+          ],
+          [
+            [
+              -0.05,
+              -0.05,
+              0.6
+            ],
+            7
+          ]
+        ]
+      ],
+      "body_self_legs": [
+        26,
+        0.0
+      ],
+      "knee_bend": {
+        "L": 21.7,
+        "R": 53.3
+      },
+      "ankle_flex": {
+        "L": 2.7,
+        "R": -8.5
+      },
+      "toe_bend": {
+        "L": 0.4,
+        "R": -0.6
+      }
+    },
+    "walk-1.10": {
+      "inside": {},
+      "body_x": {},
+      "pieces_x": {},
+      "self_x": {},
+      "body_self": [
+        11,
+        [
+          [
+            [
+              -0.15,
+              -0.05,
+              1.4
+            ],
+            10
+          ],
+          [
+            [
+              -0.15,
+              -0.1,
+              1.4
+            ],
+            1
+          ]
+        ]
+      ],
+      "body_self_legs": [
+        0,
+        0.0
+      ],
+      "knee_bend": {
+        "L": 17.3,
+        "R": 16.8
+      },
+      "ankle_flex": {
+        "L": 2.8,
+        "R": -1.9
+      },
+      "toe_bend": {
+        "L": 1.5,
+        "R": -0.6
+      }
+    },
+    "walk-1.20": {
+      "inside": {},
+      "body_x": {},
+      "pieces_x": {},
+      "self_x": {},
+      "body_self": [
+        4,
+        [
+          [
+            [
+              -0.15,
+              -0.05,
+              1.4
+            ],
+            3
+          ],
+          [
+            [
+              -0.15,
+              -0.1,
+              1.4
+            ],
+            1
+          ]
+        ]
+      ],
+      "body_self_legs": [
+        0,
+        0.0
+      ],
+      "knee_bend": {
+        "L": 16.6,
+        "R": 9.3
+      },
+      "ankle_flex": {
+        "L": 3.0,
+        "R": 3.7
+      },
+      "toe_bend": {
+        "L": 10.7,
+        "R": -0.9
+      }
+    },
+    "walk-1.30": {
+      "inside": {},
+      "body_x": {},
+      "pieces_x": {
+        "Upper x Facings": [
+          7,
+          0.9,
+          [
+            [
+              [
+                0.08,
+                -0.02,
+                0.18
+              ],
+              7
+            ]
+          ]
+        ]
+      },
+      "self_x": {},
+      "body_self": [
+        6,
+        [
+          [
+            [
+              -0.15,
+              -0.05,
+              1.4
+            ],
+            5
+          ],
+          [
+            [
+              -0.15,
+              -0.1,
+              1.4
+            ],
+            1
+          ]
+        ]
+      ],
+      "body_self_legs": [
+        0,
+        0.0
+      ],
+      "knee_bend": {
+        "L": 29.9,
+        "R": 29.4
+      },
+      "ankle_flex": {
+        "L": -29.5,
+        "R": -1.7
+      },
+      "toe_bend": {
+        "L": 24.7,
+        "R": -6.3
+      }
+    },
+    "walk-1.40": {
+      "inside": {},
+      "body_x": {},
+      "pieces_x": {},
+      "self_x": {},
+      "body_self": [
+        55,
+        [
+          [
+            [
+              -0.15,
+              -0.05,
+              1.4
+            ],
+            17
+          ],
+          [
+            [
+              0.05,
+              -0.05,
+              0.55
+            ],
+            13
+          ],
+          [
+            [
+              0.1,
+              -0.1,
+              0.55
+            ],
+            7
+          ],
+          [
+            [
+              -0.1,
+              -0.05,
+              0.6
+            ],
+            6
+          ]
+        ]
+      ],
+      "body_self_legs": [
+        34,
+        0.0
+      ],
+      "knee_bend": {
+        "L": 58.7,
+        "R": 33.2
+      },
+      "ankle_flex": {
+        "L": -23.9,
+        "R": 8.4
+      },
+      "toe_bend": {
+        "L": 4.8,
+        "R": -8.3
+      }
+    },
+    "walk-1.50": {
+      "inside": {},
+      "body_x": {},
+      "pieces_x": {},
+      "self_x": {},
+      "body_self": [
+        63,
+        [
+          [
+            [
+              0.2,
+              -0.05,
+              1.4
+            ],
+            25
+          ],
+          [
+            [
+              0.05,
+              -0.05,
+              0.55
+            ],
+            11
+          ],
+          [
+            [
+              0.15,
+              -0.05,
+              1.4
+            ],
+            8
+          ],
+          [
+            [
+              0.1,
+              -0.1,
+              0.55
+            ],
+            6
+          ]
+        ]
+      ],
+      "body_self_legs": [
+        26,
+        0.0
+      ],
+      "knee_bend": {
+        "L": 56.1,
+        "R": 20.6
+      },
+      "ankle_flex": {
+        "L": -9.7,
+        "R": 8.9
+      },
+      "toe_bend": {
+        "L": 5.7,
+        "R": -7.3
+      }
+    },
+    "walk-1.60": {
+      "inside": {},
+      "body_x": {},
+      "pieces_x": {},
+      "self_x": {},
+      "body_self": [
+        22,
+        [
+          [
+            [
+              0.2,
+              -0.05,
+              1.4
+            ],
+            11
+          ],
+          [
+            [
+              0.15,
+              -0.05,
+              1.4
+            ],
+            10
+          ],
+          [
+            [
+              0.15,
+              -0.1,
+              1.4
+            ],
+            1
+          ]
+        ]
+      ],
+      "body_self_legs": [
+        0,
+        0.0
+      ],
+      "knee_bend": {
+        "L": 30.3,
+        "R": 10.9
+      },
+      "ankle_flex": {
+        "L": -0.0,
+        "R": 8.9
+      },
+      "toe_bend": {
+        "L": 5.8,
+        "R": -4.4
+      }
+    },
+    "walk-1.70": {
+      "inside": {},
+      "body_x": {},
+      "pieces_x": {},
+      "self_x": {},
+      "body_self": [
+        12,
+        [
+          [
+            [
+              0.15,
+              -0.05,
+              1.4
+            ],
+            12
+          ]
+        ]
+      ],
+      "body_self_legs": [
+        0,
+        0.0
+      ],
+      "knee_bend": {
+        "L": 9.9,
+        "R": 19.3
+      },
+      "ankle_flex": {
+        "L": 1.5,
+        "R": 8.3
+      },
+      "toe_bend": {
+        "L": 4.9,
+        "R": 6.4
+      }
+    },
+    "walk-1.80": {
+      "inside": {},
+      "body_x": {},
+      "pieces_x": {},
+      "self_x": {},
+      "body_self": [
+        37,
+        [
+          [
+            [
+              0.15,
+              -0.05,
+              1.4
+            ],
+            13
+          ],
+          [
+            [
+              -0.1,
+              -0.05,
+              0.6
+            ],
+            8
+          ],
+          [
+            [
+              0.2,
+              -0.05,
+              1.4
+            ],
+            8
+          ],
+          [
+            [
+              -0.05,
+              -0.05,
+              0.6
+            ],
+            3
+          ]
+        ]
+      ],
+      "body_self_legs": [
+        14,
+        0.0
+      ],
+      "knee_bend": {
+        "L": 18.4,
+        "R": 38.7
+      },
+      "ankle_flex": {
+        "L": -9.1,
+        "R": -18.7
+      },
+      "toe_bend": {
+        "L": -3.7,
+        "R": 13.4
+      }
+    },
+    "walk-1.90": {
+      "inside": {},
+      "body_x": {},
+      "pieces_x": {},
+      "self_x": {},
+      "body_self": [
+        56,
+        [
+          [
+            [
+              0.2,
+              -0.05,
+              1.4
+            ],
+            15
+          ],
+          [
+            [
+              0.15,
+              -0.05,
+              1.4
+            ],
+            11
+          ],
+          [
+            [
+              -0.05,
+              -0.05,
+              0.6
+            ],
+            9
+          ],
+          [
+            [
+              -0.1,
+              -0.1,
+              0.55
+            ],
+            6
+          ]
+        ]
+      ],
+      "body_self_legs": [
+        28,
+        0.0
+      ],
+      "knee_bend": {
+        "L": 27.0,
+        "R": 63.4
+      },
+      "ankle_flex": {
+        "L": 1.1,
+        "R": -26.9
+      },
+      "toe_bend": {
+        "L": -4.5,
+        "R": 0.2
+      }
+    },
+    "run-0.00": {
+      "inside": {},
+      "body_x": {},
+      "pieces_x": {},
+      "self_x": {},
+      "body_self": [
+        440,
+        [
+          [
+            [
+              0.7,
+              0.05,
+              1.1
+            ],
+            49
+          ],
+          [
+            [
+              -0.7,
+              0.05,
+              1.1
+            ],
+            41
+          ],
+          [
+            [
+              0.7,
+              0.0,
+              1.1
+            ],
+            39
+          ],
+          [
+            [
+              -0.7,
+              0.0,
+              1.1
+            ],
+            24
+          ]
+        ]
+      ],
+      "body_self_legs": [
+        72,
+        0.0
+      ],
+      "knee_bend": {
+        "L": 56.5,
+        "R": 98.7
+      },
+      "ankle_flex": {
+        "L": 16.3,
+        "R": -16.3
+      },
+      "toe_bend": {
+        "L": 5.0,
+        "R": 8.1
+      }
+    },
+    "run-0.10": {
+      "inside": {},
+      "body_x": {},
+      "pieces_x": {},
+      "self_x": {},
+      "body_self": [
+        404,
+        [
+          [
+            [
+              0.7,
+              0.05,
+              1.1
+            ],
+            49
+          ],
+          [
+            [
+              -0.7,
+              0.05,
+              1.1
+            ],
+            41
+          ],
+          [
+            [
+              0.7,
+              0.0,
+              1.1
+            ],
+            39
+          ],
+          [
+            [
+              -0.7,
+              0.0,
+              1.1
+            ],
+            24
+          ]
+        ]
+      ],
+      "body_self_legs": [
+        28,
+        0.0
+      ],
+      "knee_bend": {
+        "L": 29.5,
+        "R": 62.8
+      },
+      "ankle_flex": {
+        "L": -13.4,
+        "R": -5.1
+      },
+      "toe_bend": {
+        "L": 29.4,
+        "R": 5.2
+      }
+    },
+    "run-0.20": {
+      "inside": {},
+      "body_x": {},
+      "pieces_x": {
+        "Upper x Facings": [
+          2,
+          0.7,
+          [
+            [
+              [
+                0.08,
+                -0.02,
+                0.18
+              ],
+              2
+            ]
+          ]
+        ]
+      },
+      "self_x": {},
+      "body_self": [
+        407,
+        [
+          [
+            [
+              0.7,
+              0.05,
+              1.1
+            ],
+            49
+          ],
+          [
+            [
+              -0.7,
+              0.05,
+              1.1
+            ],
+            41
+          ],
+          [
+            [
+              0.7,
+              0.0,
+              1.1
+            ],
+            39
+          ],
+          [
+            [
+              -0.7,
+              0.0,
+              1.1
+            ],
+            24
+          ]
+        ]
+      ],
+      "body_self_legs": [
+        0,
+        0.0
+      ],
+      "knee_bend": {
+        "L": 21.8,
+        "R": 18.3
+      },
+      "ankle_flex": {
+        "L": -38.4,
+        "R": -8.7
+      },
+      "toe_bend": {
+        "L": 9.9,
+        "R": 1.5
+      }
+    },
+    "run-0.30": {
+      "inside": {},
+      "body_x": {},
+      "pieces_x": {},
+      "self_x": {},
+      "body_self": [
+        450,
+        [
+          [
+            [
+              0.7,
+              0.05,
+              1.1
+            ],
+            49
+          ],
+          [
+            [
+              -0.7,
+              0.05,
+              1.1
+            ],
+            41
+          ],
+          [
+            [
+              0.7,
+              0.0,
+              1.1
+            ],
+            39
+          ],
+          [
+            [
+              -0.7,
+              0.0,
+              1.1
+            ],
+            24
+          ]
+        ]
+      ],
+      "body_self_legs": [
+        51,
+        0.0
+      ],
+      "knee_bend": {
+        "L": 76.9,
+        "R": 50.9
+      },
+      "ankle_flex": {
+        "L": -23.6,
+        "R": 12.9
+      },
+      "toe_bend": {
+        "L": 7.1,
+        "R": 1.2
+      }
+    },
+    "run-0.40": {
+      "inside": {},
+      "body_x": {},
+      "pieces_x": {},
+      "self_x": {},
+      "body_self": [
+        462,
+        [
+          [
+            [
+              0.7,
+              0.05,
+              1.1
+            ],
+            49
+          ],
+          [
+            [
+              -0.7,
+              0.05,
+              1.1
+            ],
+            41
+          ],
+          [
+            [
+              0.7,
+              0.0,
+              1.1
+            ],
+            39
+          ],
+          [
+            [
+              -0.7,
+              0.0,
+              1.1
+            ],
+            24
+          ]
+        ]
+      ],
+      "body_self_legs": [
+        54,
+        0.0
+      ],
+      "knee_bend": {
+        "L": 89.8,
+        "R": 49.0
+      },
+      "ankle_flex": {
+        "L": -0.0,
+        "R": 8.4
+      },
+      "toe_bend": {
+        "L": 1.7,
+        "R": 22.6
+      }
+    },
+    "run-0.50": {
+      "inside": {},
+      "body_x": {},
+      "pieces_x": {
+        "Upper x Facings": [
+          2,
+          0.6,
+          [
+            [
+              [
+                -0.08,
+                -0.02,
+                0.18
+              ],
+              2
+            ]
+          ]
+        ]
+      },
+      "self_x": {},
+      "body_self": [
+        403,
+        [
+          [
+            [
+              0.7,
+              0.05,
+              1.1
+            ],
+            49
+          ],
+          [
+            [
+              -0.7,
+              0.05,
+              1.1
+            ],
+            41
+          ],
+          [
+            [
+              0.7,
+              0.0,
+              1.1
+            ],
+            39
+          ],
+          [
+            [
+              -0.7,
+              0.0,
+              1.1
+            ],
+            24
+          ]
+        ]
+      ],
+      "body_self_legs": [
+        0,
+        0.0
+      ],
+      "knee_bend": {
+        "L": 30.4,
+        "R": 12.6
+      },
+      "ankle_flex": {
+        "L": 3.0,
+        "R": -36.7
+      },
+      "toe_bend": {
+        "L": -2.2,
+        "R": 17.5
+      }
+    },
+    "run-0.60": {
+      "inside": {},
+      "body_x": {},
+      "pieces_x": {},
+      "self_x": {},
+      "body_self": [
+        426,
+        [
+          [
+            [
+              0.7,
+              0.05,
+              1.1
+            ],
+            49
+          ],
+          [
+            [
+              -0.7,
+              0.05,
+              1.1
+            ],
+            41
+          ],
+          [
+            [
+              0.7,
+              0.0,
+              1.1
+            ],
+            39
+          ],
+          [
+            [
+              -0.7,
+              0.0,
+              1.1
+            ],
+            24
+          ]
+        ]
+      ],
+      "body_self_legs": [
+        29,
+        0.0
+      ],
+      "knee_bend": {
+        "L": 32.1,
+        "R": 54.3
+      },
+      "ankle_flex": {
+        "L": 3.9,
+        "R": -29.9
+      },
+      "toe_bend": {
+        "L": 0.6,
+        "R": 9.4
+      }
+    },
+    "run-0.70": {
+      "inside": {},
+      "body_x": {},
+      "pieces_x": {
+        "Sole x LegWarmer": [
+          82,
+          3.1,
+          [
+            [
+              [
+                -0.04,
+                -0.06,
+                0.0
+              ],
+              21
+            ],
+            [
+              [
+                -0.04,
+                -0.04,
+                0.0
+              ],
+              19
+            ],
+            [
+              [
+                -0.04,
+                -0.06,
+                0.02
+              ],
+              14
+            ]
+          ]
+        ]
+      },
+      "self_x": {},
+      "body_self": [
+        445,
+        [
+          [
+            [
+              0.7,
+              0.05,
+              1.1
+            ],
+            49
+          ],
+          [
+            [
+              -0.7,
+              0.05,
+              1.1
+            ],
+            41
+          ],
+          [
+            [
+              0.7,
+              0.0,
+              1.1
+            ],
+            39
+          ],
+          [
+            [
+              -0.7,
+              0.0,
+              1.1
+            ],
+            24
+          ]
+        ]
+      ],
+      "body_self_legs": [
+        59,
+        0.0
+      ],
+      "knee_bend": {
+        "L": 52.1,
+        "R": 93.0
+      },
+      "ankle_flex": {
+        "L": 19.1,
+        "R": -16.2
+      },
+      "toe_bend": {
+        "L": 7.4,
+        "R": 8.9
+      }
+    },
+    "run-0.80": {
+      "inside": {},
+      "body_x": {},
+      "pieces_x": {},
+      "self_x": {},
+      "body_self": [
+        438,
+        [
+          [
+            [
+              0.7,
+              0.05,
+              1.1
+            ],
+            49
+          ],
+          [
+            [
+              -0.7,
+              0.05,
+              1.1
+            ],
+            41
+          ],
+          [
+            [
+              0.7,
+              0.0,
+              1.1
+            ],
+            39
+          ],
+          [
+            [
+              -0.7,
+              0.0,
+              1.1
+            ],
+            24
+          ]
+        ]
+      ],
+      "body_self_legs": [
+        28,
+        0.0
+      ],
+      "knee_bend": {
+        "L": 17.5,
+        "R": 58.4
+      },
+      "ankle_flex": {
+        "L": -23.7,
+        "R": -2.7
+      },
+      "toe_bend": {
+        "L": 26.9,
+        "R": 6.3
+      }
+    },
+    "run-0.90": {
+      "inside": {},
+      "body_x": {},
+      "pieces_x": {},
+      "self_x": {},
+      "body_self": [
+        428,
+        [
+          [
+            [
+              0.7,
+              0.05,
+              1.1
+            ],
+            49
+          ],
+          [
+            [
+              -0.7,
+              0.05,
+              1.1
+            ],
+            41
+          ],
+          [
+            [
+              0.7,
+              0.0,
+              1.1
+            ],
+            39
+          ],
+          [
+            [
+              -0.7,
+              0.0,
+              1.1
+            ],
+            24
+          ]
+        ]
+      ],
+      "body_self_legs": [
+        14,
+        0.0
+      ],
+      "knee_bend": {
+        "L": 38.4,
+        "R": 24.4
+      },
+      "ankle_flex": {
+        "L": -29.8,
+        "R": -1.4
+      },
+      "toe_bend": {
+        "L": 10.3,
+        "R": 1.7
+      }
+    },
+    "run-1.00": {
+      "inside": {},
+      "body_x": {},
+      "pieces_x": {},
+      "self_x": {},
+      "body_self": [
+        429,
+        [
+          [
+            [
+              0.7,
+              0.05,
+              1.1
+            ],
+            49
+          ],
+          [
+            [
+              -0.7,
+              0.05,
+              1.1
+            ],
+            41
+          ],
+          [
+            [
+              0.7,
+              0.0,
+              1.1
+            ],
+            39
+          ],
+          [
+            [
+              -0.7,
+              0.0,
+              1.1
+            ],
+            24
+          ]
+        ]
+      ],
+      "body_self_legs": [
+        52,
+        0.0
+      ],
+      "knee_bend": {
+        "L": 88.5,
+        "R": 47.7
+      },
+      "ankle_flex": {
+        "L": -21.9,
+        "R": 14.6
+      },
+      "toe_bend": {
+        "L": 9.1,
+        "R": 2.3
+      }
+    },
+    "run-1.10": {
+      "inside": {},
+      "body_x": {},
+      "pieces_x": {},
+      "self_x": {},
+      "body_self": [
+        434,
+        [
+          [
+            [
+              0.7,
+              0.05,
+              1.1
+            ],
+            49
+          ],
+          [
+            [
+              -0.7,
+              0.05,
+              1.1
+            ],
+            41
+          ],
+          [
+            [
+              0.7,
+              0.0,
+              1.1
+            ],
+            39
+          ],
+          [
+            [
+              -0.7,
+              0.0,
+              1.1
+            ],
+            24
+          ]
+        ]
+      ],
+      "body_self_legs": [
+        58,
+        0.0
+      ],
+      "knee_bend": {
+        "L": 97.8,
+        "R": 50.1
+      },
+      "ankle_flex": {
+        "L": -5.7,
+        "R": 16.6
+      },
+      "toe_bend": {
+        "L": 7.6,
+        "R": 16.6
+      }
+    },
+    "run-1.20": {
+      "inside": {},
+      "body_x": {},
+      "pieces_x": {},
+      "self_x": {},
+      "body_self": [
+        402,
+        [
+          [
+            [
+              0.7,
+              0.05,
+              1.1
+            ],
+            49
+          ],
+          [
+            [
+              -0.7,
+              0.05,
+              1.1
+            ],
+            41
+          ],
+          [
+            [
+              0.7,
+              0.0,
+              1.1
+            ],
+            39
+          ],
+          [
+            [
+              -0.7,
+              0.0,
+              1.1
+            ],
+            24
+          ]
+        ]
+      ],
+      "body_self_legs": [
+        16,
+        0.0
+      ],
+      "knee_bend": {
+        "L": 40.7,
+        "R": 16.5
+      },
+      "ankle_flex": {
+        "L": 2.1,
+        "R": -30.1
+      },
+      "toe_bend": {
+        "L": 6.1,
+        "R": 16.7
+      }
+    },
+    "run-1.30": {
+      "inside": {},
+      "body_x": {},
+      "pieces_x": {},
+      "self_x": {},
+      "body_self": [
+        404,
+        [
+          [
+            [
+              0.7,
+              0.05,
+              1.1
+            ],
+            49
+          ],
+          [
+            [
+              -0.7,
+              0.05,
+              1.1
+            ],
+            41
+          ],
+          [
+            [
+              0.7,
+              0.0,
+              1.1
+            ],
+            39
+          ],
+          [
+            [
+              -0.7,
+              0.0,
+              1.1
+            ],
+            24
+          ]
+        ]
+      ],
+      "body_self_legs": [
+        20,
+        0.0
+      ],
+      "knee_bend": {
+        "L": 26.1,
+        "R": 50.1
+      },
+      "ankle_flex": {
+        "L": -2.1,
+        "R": -34.9
+      },
+      "toe_bend": {
+        "L": 2.6,
+        "R": 9.0
+      }
+    },
+    "sprint-0.00": {
+      "inside": {
+        "LegWarmer": [
+          35,
+          7.1,
+          [
+            -0.106,
+            -0.126,
+            0.382
+          ]
+        ]
+      },
+      "body_x": {
+        "LegWarmer": [
+          92,
+          4.3,
+          [
+            [
+              [
+                -0.12,
+                -0.12,
+                0.38
+              ],
+              22
+            ],
+            [
+              [
+                -0.08,
+                -0.12,
+                0.38
+              ],
+              15
+            ],
+            [
+              [
+                -0.06,
+                -0.12,
+                0.4
+              ],
+              14
+            ]
+          ]
+        ]
+      },
+      "pieces_x": {},
+      "self_x": {},
+      "body_self": [
+        1065,
+        [
+          [
+            [
+              -0.65,
+              0.0,
+              1.15
+            ],
+            98
+          ],
+          [
+            [
+              0.65,
+              0.0,
+              1.15
+            ],
+            97
+          ],
+          [
+            [
+              0.7,
+              0.05,
+              1.1
+            ],
+            74
+          ],
+          [
+            [
+              -0.65,
+              0.05,
+              1.15
+            ],
+            66
+          ]
+        ]
+      ],
+      "body_self_legs": [
+        105,
+        0.0
+      ],
+      "knee_bend": {
+        "L": 65.4,
+        "R": 133.4
+      },
+      "ankle_flex": {
+        "L": 3.8,
+        "R": 5.7
+      },
+      "toe_bend": {
+        "L": 7.3,
+        "R": 8.1
+      }
+    },
+    "sprint-0.10": {
+      "inside": {
+        "LegWarmer": [
+          34,
+          7.0,
+          [
+            -0.09,
+            -0.128,
+            0.377
+          ]
+        ]
+      },
+      "body_x": {
+        "LegWarmer": [
+          93,
+          5.4,
+          [
+            [
+              [
+                -0.12,
+                -0.12,
+                0.38
+              ],
+              25
+            ],
+            [
+              [
+                -0.08,
+                -0.12,
+                0.38
+              ],
+              14
+            ],
+            [
+              [
+                -0.06,
+                -0.12,
+                0.4
+              ],
+              13
+            ]
+          ]
+        ]
+      },
+      "pieces_x": {},
+      "self_x": {},
+      "body_self": [
+        1074,
+        [
+          [
+            [
+              -0.65,
+              0.0,
+              1.15
+            ],
+            98
+          ],
+          [
+            [
+              0.65,
+              0.0,
+              1.15
+            ],
+            97
+          ],
+          [
+            [
+              0.7,
+              0.05,
+              1.1
+            ],
+            74
+          ],
+          [
+            [
+              -0.65,
+              0.05,
+              1.15
+            ],
+            66
+          ]
+        ]
+      ],
+      "body_self_legs": [
+        77,
+        0.0
+      ],
+      "knee_bend": {
+        "L": 24.9,
+        "R": 133.8
+      },
+      "ankle_flex": {
+        "L": -18.3,
+        "R": -1.0
+      },
+      "toe_bend": {
+        "L": 27.8,
+        "R": 4.7
+      }
+    },
+    "sprint-0.20": {
+      "inside": {},
+      "body_x": {},
+      "pieces_x": {},
+      "self_x": {},
+      "body_self": [
+        1077,
+        [
+          [
+            [
+              -0.65,
+              0.0,
+              1.15
+            ],
+            98
+          ],
+          [
+            [
+              0.65,
+              0.0,
+              1.15
+            ],
+            97
+          ],
+          [
+            [
+              0.7,
+              0.05,
+              1.1
+            ],
+            74
+          ],
+          [
+            [
+              -0.65,
+              0.05,
+              1.15
+            ],
+            65
+          ]
+        ]
+      ],
+      "body_self_legs": [
+        51,
+        0.0
+      ],
+      "knee_bend": {
+        "L": 44.4,
+        "R": 84.2
+      },
+      "ankle_flex": {
+        "L": -20.5,
+        "R": -4.0
+      },
+      "toe_bend": {
+        "L": 9.7,
+        "R": 0.7
+      }
+    },
+    "sprint-0.30": {
+      "inside": {},
+      "body_x": {},
+      "pieces_x": {},
+      "self_x": {},
+      "body_self": [
+        1029,
+        [
+          [
+            [
+              -0.65,
+              0.0,
+              1.15
+            ],
+            98
+          ],
+          [
+            [
+              0.65,
+              0.0,
+              1.15
+            ],
+            97
+          ],
+          [
+            [
+              0.7,
+              0.05,
+              1.1
+            ],
+            74
+          ],
+          [
+            [
+              -0.65,
+              0.05,
+              1.15
+            ],
+            67
+          ]
+        ]
+      ],
+      "body_self_legs": [
+        72,
+        0.0
+      ],
+      "knee_bend": {
+        "L": 104.2,
+        "R": 56.0
+      },
+      "ankle_flex": {
+        "L": -5.4,
+        "R": 9.5
+      },
+      "toe_bend": {
+        "L": 5.3,
+        "R": 5.8
+      }
+    },
+    "sprint-0.40": {
+      "inside": {
+        "LegWarmer": [
+          34,
+          7.2,
+          [
+            0.111,
+            -0.125,
+            0.377
+          ]
+        ]
+      },
+      "body_x": {
+        "LegWarmer": [
+          90,
+          5.7,
+          [
+            [
+              [
+                0.06,
+                -0.12,
+                0.38
+              ],
+              18
+            ],
+            [
+              [
+                0.12,
+                -0.12,
+                0.38
+              ],
+              16
+            ],
+            [
+              [
+                0.1,
+                -0.12,
+                0.36
+              ],
+              11
+            ]
+          ]
+        ]
+      },
+      "pieces_x": {},
+      "self_x": {},
+      "body_self": [
+        1095,
+        [
+          [
+            [
+              -0.65,
+              0.0,
+              1.15
+            ],
+            98
+          ],
+          [
+            [
+              0.65,
+              0.0,
+              1.15
+            ],
+            97
+          ],
+          [
+            [
+              0.7,
+              0.05,
+              1.1
+            ],
+            74
+          ],
+          [
+            [
+              -0.65,
+              0.05,
+              1.15
+            ],
+            65
+          ]
+        ]
+      ],
+      "body_self_legs": [
+        96,
+        0.0
+      ],
+      "knee_bend": {
+        "L": 134.8,
+        "R": 40.3
+      },
+      "ankle_flex": {
+        "L": 5.5,
+        "R": -4.9
+      },
+      "toe_bend": {
+        "L": -0.1,
+        "R": 32.1
+      }
+    },
+    "sprint-0.50": {
+      "inside": {},
+      "body_x": {},
+      "pieces_x": {},
+      "self_x": {},
+      "body_self": [
+        1079,
+        [
+          [
+            [
+              -0.65,
+              0.0,
+              1.15
+            ],
+            98
+          ],
+          [
+            [
+              0.65,
+              0.0,
+              1.15
+            ],
+            97
+          ],
+          [
+            [
+              0.7,
+              0.05,
+              1.1
+            ],
+            74
+          ],
+          [
+            [
+              -0.65,
+              0.05,
+              1.15
+            ],
+            65
+          ]
+        ]
+      ],
+      "body_self_legs": [
+        48,
+        0.0
+      ],
+      "knee_bend": {
+        "L": 79.8,
+        "R": 42.7
+      },
+      "ankle_flex": {
+        "L": -7.2,
+        "R": -18.4
+      },
+      "toe_bend": {
+        "L": -0.8,
+        "R": 8.2
+      }
+    },
+    "sprint-0.60": {
+      "inside": {},
+      "body_x": {},
+      "pieces_x": {},
+      "self_x": {},
+      "body_self": [
+        1023,
+        [
+          [
+            [
+              -0.65,
+              0.0,
+              1.15
+            ],
+            98
+          ],
+          [
+            [
+              0.65,
+              0.0,
+              1.15
+            ],
+            97
+          ],
+          [
+            [
+              0.7,
+              0.05,
+              1.1
+            ],
+            74
+          ],
+          [
+            [
+              -0.65,
+              0.05,
+              1.15
+            ],
+            65
+          ]
+        ]
+      ],
+      "body_self_legs": [
+        71,
+        0.0
+      ],
+      "knee_bend": {
+        "L": 57.3,
+        "R": 105.1
+      },
+      "ankle_flex": {
+        "L": 7.7,
+        "R": -15.4
+      },
+      "toe_bend": {
+        "L": 4.1,
+        "R": 9.3
+      }
+    },
+    "sprint-0.70": {
+      "inside": {
+        "LegWarmer": [
+          34,
+          7.1,
+          [
+            -0.125,
+            -0.12,
+            0.393
+          ]
+        ]
+      },
+      "body_x": {
+        "LegWarmer": [
+          90,
+          5.5,
+          [
+            [
+              [
+                -0.12,
+                -0.12,
+                0.38
+              ],
+              18
+            ],
+            [
+              [
+                -0.06,
+                -0.12,
+                0.38
+              ],
+              17
+            ],
+            [
+              [
+                -0.06,
+                -0.12,
+                0.4
+              ],
+              12
+            ]
+          ]
+        ]
+      },
+      "pieces_x": {},
+      "self_x": {},
+      "body_self": [
+        1055,
+        [
+          [
+            [
+              -0.65,
+              0.0,
+              1.15
+            ],
+            98
+          ],
+          [
+            [
+              0.65,
+              0.0,
+              1.15
+            ],
+            97
+          ],
+          [
+            [
+              0.7,
+              0.05,
+              1.1
+            ],
+            74
+          ],
+          [
+            [
+              -0.65,
+              0.05,
+              1.15
+            ],
+            66
+          ]
+        ]
+      ],
+      "body_self_legs": [
+        80,
+        0.0
+      ],
+      "knee_bend": {
+        "L": 31.6,
+        "R": 134.7
+      },
+      "ankle_flex": {
+        "L": -13.6,
+        "R": -7.3
+      },
+      "toe_bend": {
+        "L": 27.4,
+        "R": 7.6
+      }
+    },
+    "sprint-0.80": {
+      "inside": {},
+      "body_x": {},
+      "pieces_x": {
+        "Upper x Facings": [
+          2,
+          0.7,
+          [
+            [
+              [
+                0.08,
+                -0.02,
+                0.18
+              ],
+              2
+            ]
+          ]
+        ]
+      },
+      "self_x": {},
+      "body_self": [
+        1098,
+        [
+          [
+            [
+              -0.65,
+              0.0,
+              1.15
+            ],
+            98
+          ],
+          [
+            [
+              0.65,
+              0.0,
+              1.15
+            ],
+            97
+          ],
+          [
+            [
+              0.7,
+              0.05,
+              1.1
+            ],
+            74
+          ],
+          [
+            [
+              -0.65,
+              0.05,
+              1.15
+            ],
+            66
+          ]
+        ]
+      ],
+      "body_self_legs": [
+        81,
+        0.0
+      ],
+      "knee_bend": {
+        "L": 44.1,
+        "R": 119.8
+      },
+      "ankle_flex": {
+        "L": -40.2,
+        "R": -20.1
+      },
+      "toe_bend": {
+        "L": 10.4,
+        "R": 2.3
+      }
+    },
+    "sprint-0.90": {
+      "inside": {},
+      "body_x": {},
+      "pieces_x": {},
+      "self_x": {},
+      "body_self": [
+        996,
+        [
+          [
+            [
+              -0.65,
+              0.0,
+              1.15
+            ],
+            98
+          ],
+          [
+            [
+              0.65,
+              0.0,
+              1.15
+            ],
+            97
+          ],
+          [
+            [
+              0.7,
+              0.05,
+              1.1
+            ],
+            74
+          ],
+          [
+            [
+              -0.65,
+              0.05,
+              1.15
+            ],
+            66
+          ]
+        ]
+      ],
+      "body_self_legs": [
+        46,
+        0.0
+      ],
+      "knee_bend": {
+        "L": 91.3,
+        "R": 34.7
+      },
+      "ankle_flex": {
+        "L": -35.7,
+        "R": 0.3
+      },
+      "toe_bend": {
+        "L": 9.6,
+        "R": 1.9
+      }
+    },
+    "sprint-1.00": {
+      "inside": {
+        "LegWarmer": [
+          10,
+          3.4,
+          [
+            0.095,
+            -0.127,
+            0.394
+          ]
+        ]
+      },
+      "body_x": {
+        "LegWarmer": [
+          40,
+          2.9,
+          [
+            [
+              [
+                0.1,
+                -0.12,
+                0.4
+              ],
+              20
+            ],
+            [
+              [
+                0.08,
+                -0.12,
+                0.4
+              ],
+              11
+            ],
+            [
+              [
+                0.1,
+                -0.12,
+                0.38
+              ],
+              7
+            ]
+          ]
+        ]
+      },
+      "pieces_x": {},
+      "self_x": {},
+      "body_self": [
+        1060,
+        [
+          [
+            [
+              -0.65,
+              0.0,
+              1.15
+            ],
+            98
+          ],
+          [
+            [
+              0.65,
+              0.0,
+              1.15
+            ],
+            97
+          ],
+          [
+            [
+              0.7,
+              0.05,
+              1.1
+            ],
+            74
+          ],
+          [
+            [
+              -0.65,
+              0.05,
+              1.15
+            ],
+            66
+          ]
+        ]
+      ],
+      "body_self_legs": [
+        97,
+        0.0
+      ],
+      "knee_bend": {
+        "L": 129.5,
+        "R": 55.7
+      },
+      "ankle_flex": {
+        "L": -7.5,
+        "R": 13.0
+      },
+      "toe_bend": {
+        "L": 7.3,
+        "R": 19.5
+      }
+    },
+    "sprint-1.10": {
+      "inside": {},
+      "body_x": {},
+      "pieces_x": {},
+      "self_x": {},
+      "body_self": [
+        1095,
+        [
+          [
+            [
+              -0.65,
+              0.0,
+              1.15
+            ],
+            98
+          ],
+          [
+            [
+              0.65,
+              0.0,
+              1.15
+            ],
+            97
+          ],
+          [
+            [
+              0.7,
+              0.05,
+              1.1
+            ],
+            74
+          ],
+          [
+            [
+              -0.65,
+              0.05,
+              1.15
+            ],
+            66
+          ]
+        ]
+      ],
+      "body_self_legs": [
+        71,
+        0.0
+      ],
+      "knee_bend": {
+        "L": 123.1,
+        "R": 23.7
+      },
+      "ankle_flex": {
+        "L": -4.7,
+        "R": -33.0
+      },
+      "toe_bend": {
+        "L": 5.4,
+        "R": 11.6
+      }
+    },
+    "sprint-1.20": {
+      "inside": {},
+      "body_x": {},
+      "pieces_x": {},
+      "self_x": {},
+      "body_self": [
+        1005,
+        [
+          [
+            [
+              -0.65,
+              0.0,
+              1.15
+            ],
+            98
+          ],
+          [
+            [
+              0.65,
+              0.0,
+              1.15
+            ],
+            97
+          ],
+          [
+            [
+              0.7,
+              0.05,
+              1.1
+            ],
+            74
+          ],
+          [
+            [
+              -0.65,
+              0.05,
+              1.15
+            ],
+            66
+          ]
+        ]
+      ],
+      "body_self_legs": [
+        48,
+        0.0
+      ],
+      "knee_bend": {
+        "L": 35.6,
+        "R": 97.1
+      },
+      "ankle_flex": {
+        "L": -9.8,
+        "R": -16.8
+      },
+      "toe_bend": {
+        "L": 0.8,
+        "R": 6.8
+      }
+    }
+  }
+}

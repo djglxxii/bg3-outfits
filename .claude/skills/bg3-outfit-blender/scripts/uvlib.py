@@ -339,13 +339,17 @@ def orient_islands(isl, uvl, up=Vector((0, 0, 1)), min_strength=0.5):
     return {"rotated": rotated, "kept": kept}
 
 
-def unflip(o, nl):
+def unflip(o, nl, both_diagonals=False):
     """The unwrap solves a quad on one diagonal; the exporter may split it on the other (loop triangles),
     and a concave UV quad then gives a flipped triangle (Dorothy's sole lug grooves at the inner toe).
     Move the triangle's off-diagonal corner to the mean of its UV neighbours in that island until none
     flips; give an n-gon alone in its island its own flat shape fitted to its UVs. Works on the first
     nl faces, or the laid-out faces of a split_faces spec (object mode). Returns (corners moved, triangles
-    still flipped)."""
+    still flipped).
+    both_diagonals: also move the reflex corner of any laid-out quad that is concave in UV, whichever
+    diagonal its own loop triangles use. The mirrored twin of a left quad has its vertex order reversed and
+    may split on the other diagonal: a left quad that exports clean can flip on the right (the Aerobics
+    footwear, 2026-11-23: one right face). Use it on mirrored pieces."""
     me = o.data
     uv = me.uv_layers.active.data
     P = me.polygons
@@ -377,6 +381,18 @@ def unflip(o, nl):
                         bad.append(corner)
                     else:
                         ngons.append(pi)
+        if both_diagonals:            # concave quads: their reflex corner, whatever the loop triangles
+            for pi in laid:
+                lis = list(P[pi].loop_indices)
+                if len(lis) != 4:
+                    continue
+                pts = [tuple(uv[li].uv) for li in lis]
+                s = sarea(pts)
+                for j in range(4):
+                    a, b, c = pts[j - 1], pts[j], pts[(j + 1) % 4]
+                    turn = (b[0] - a[0]) * (c[1] - b[1]) - (b[1] - a[1]) * (c[0] - b[0])
+                    if turn * s < 0 and lis[j] not in bad:
+                        bad.append(lis[j])
         for pi in set(ngons):         # an n-gon alone in its island (a strap's end wall): its flat shape
             lis = list(P[pi].loop_indices)
             alone = all((uv[k].uv - uv[li].uv).length > 1e-7 for li in lis
@@ -422,6 +438,10 @@ def unflip(o, nl):
         s = sarea([tuple(uv[li].uv) for li in p.loop_indices])
         left += sum(1 for t in me.loop_triangles if t.polygon_index == p.index
                     and sarea([tuple(uv[k].uv) for k in t.loops]) * s < 0) if len(p.vertices) > 3 else 0
+        if both_diagonals and len(p.vertices) == 4:
+            pts = [tuple(uv[li].uv) for li in p.loop_indices]
+            left += any(((pts[j][0] - pts[j - 1][0]) * (pts[(j + 1) % 4][1] - pts[j][1])
+                         - (pts[j][1] - pts[j - 1][1]) * (pts[(j + 1) % 4][0] - pts[j][0])) * s < 0 for j in range(4))
     return moved, left
 
 

@@ -1,0 +1,91 @@
+{
+ "tris": {
+  "AER_SneakerUpper": 11268,
+  "AER_SneakerSole": 10164,
+  "AER_SneakerFacings": 928,
+  "AER_SneakerEyelets": 2352,
+  "AER_SneakerLaces": 5760,
+  "AER_SneakerTongue": 2824
+ },
+ "total_tris": 33296,
+ "crossings_self": {
+  "AER_SneakerUpper": 0,
+  "AER_SneakerSole": 0,
+  "AER_SneakerFacings": 0,
+  "AER_SneakerEyelets": 0,
+  "AER_SneakerLaces": 0,
+  "AER_SneakerTongue": 0
+ },
+ "crossings_pairs": {},
+ "lowest_z": 0.0,
+ "heights": {
+  "collar_back": 0.18,
+  "collar_front": 0.2,
+  "upper_top": 0.203
+ },
+ "upper": {
+  "spine": [
+   0.0956,
+   -0.0274
+  ],
+  "arc_r": 0.0529,
+  "arc_deg": 80.0,
+  "arc_rings": 23,
+  "foot_rings": 9,
+  "toe_rings": 8,
+  "rings": 52,
+  "arc_end_y": 0.0163,
+  "overlay": {
+   "faces": 1198,
+   "walls": 141
+  }
+ },
+ "sole": {
+  "edge_sag_mm": 0.02,
+  "stations": 43,
+  "ring": 149,
+  "toe_past_cm": 1.58,
+  "heel_past_cm": 1.68,
+  "length_cm": 28.16,
+  "ball_cm": 11.12,
+  "height_mm": {
+   "y -0.08": 41.0,
+   "y +0.00": 36.0,
+   "y +0.08": 30.5,
+   "y +0.14": 28.0
+  }
+ },
+ "lacing": {
+  "lacing_mm": 116,
+  "rows_z": [
+   0.1016,
+   0.1067,
+   0.1137,
+   0.1221,
+   0.1367,
+   0.1533,
+   0.1709
+  ],
+  "settle_mm": {}
+ },
+ "tongue_top": {
+  "centre": [
+   0.0977,
+   -0.0593
+  ],
+  "shell_at_root_mm": [
+   47.0,
+   51.2,
+   46.3
+  ],
+  "faces": 660,
+  "top": 0.222,
+  "tag_lift_mm": 0.25
+ },
+ "bare_foot": {
+  "vertices": 769,
+  "outside": 0,
+  "under_sole": 184,
+  "outside_examples": []
+ }
+}

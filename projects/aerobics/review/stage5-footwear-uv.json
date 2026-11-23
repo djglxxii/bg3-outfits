@@ -1,0 +1,256 @@
+{
+ "size": 2048,
+ "margin_px": 8,
+ "density_relative": {
+  "leather": 1.0,
+  "sole": 1.0,
+  "tread": 0.5,
+  "footbed": 0.1,
+  "metal": 0.6,
+  "laces": 1.0,
+  "knit": 1.0,
+  "hidden": 0.3
+ },
+ "pieces": {
+  "AER_SneakerUpper": {
+   "split": 2848,
+   "side_cut_outer": {
+    "edges": 3,
+    "y_mm": [
+     20.1,
+     22.3
+    ],
+    "band_mm": 12.7,
+    "lowest_stretch_y_mm": [
+     5,
+     65
+    ]
+   },
+   "side_cut_inner": {
+    "edges": 4,
+    "y_mm": [
+     52.1,
+     54.5
+    ],
+    "band_mm": 13.2,
+    "lowest_stretch_y_mm": [
+     5,
+     65
+    ]
+   },
+   "back_cut": {
+    "edges": 14,
+    "top": [
+     0.0956,
+     -0.1091,
+     0.1673
+    ]
+   },
+   "group_seam_edges": 64,
+   "back_cut_edges": 8,
+   "not_discs": 0,
+   "back_cut_x_mm": [
+    95.6,
+    95.6
+   ],
+   "seam_edges": 93,
+   "islands": 146,
+   "smart_faces": 0,
+   "unflip_moves": 2,
+   "flipped_after": 0,
+   "right_interpolated_faces": 0
+  },
+  "AER_SneakerSole": {
+   "split": 2622,
+   "ring_stations": 149,
+   "side_faces": 1788,
+   "heel_station": 134,
+   "toe_station": 61,
+   "heel_y_mm": -119.0,
+   "toe_y_mm": 160.9,
+   "extra_cuts": 0,
+   "not_discs": 0,
+   "seam_edges": 471,
+   "islands": 6,
+   "smart_faces": 0,
+   "right_interpolated_faces": 0
+  },
+  "AER_SneakerFacings": {
+   "split": 232,
+   "extra_cuts": 0,
+   "not_discs": 0,
+   "seam_edges": 0,
+   "islands": 10,
+   "smart_faces": 0,
+   "right_interpolated_faces": 0
+  },
+  "AER_SneakerEyelets": {
+   "split": 672,
+   "extra_cuts": 0,
+   "not_discs": 0,
+   "seam_edges": 0,
+   "islands": 14,
+   "smart_faces": 0,
+   "right_interpolated_faces": 0
+  },
+  "AER_SneakerLaces": {
+   "split": 1600,
+   "mode": "cut",
+   "cut_edges": 164,
+   "not_discs": 0,
+   "seam_edges": 164,
+   "islands": 16,
+   "smart_faces": 0,
+   "right_interpolated_faces": 0
+  },
+  "AER_SneakerTongue": {
+   "split": 706,
+   "front_faces": 330,
+   "back_faces": 330,
+   "parity_normal_disagree": 0,
+   "rim_edges": 74,
+   "extra_cuts": 0,
+   "not_discs": 0,
+   "seam_edges": 74,
+   "uneven_islands": [
+    {
+     "faces": 330,
+     "group": "leather",
+     "min": 0.92,
+     "max": 1.73,
+     "area_share_off_0_8_to_1_25": 0.007,
+     "off_faces_centre_mm": [
+      98,
+      -2,
+      199
+     ],
+     "off_faces_z_mm": [
+      196.9,
+      202.0
+     ]
+    }
+   ],
+   "islands": 7,
+   "smart_faces": 0,
+   "right_interpolated_faces": 0
+  },
+  "AER_LegWarmer": {
+   "split": 5760,
+   "lining_top": {
+    "faces": 320,
+    "z": [
+     0.378,
+     0.3937
+    ],
+    "area_cm2": 76.5
+   },
+   "lining_bottom": {
+    "faces": 303,
+    "z": [
+     0.1593,
+     0.2091
+    ],
+    "area_cm2": 46.3
+   },
+   "lining_pockets": [
+    3
+   ],
+   "back_column": {
+    "edges": 72,
+    "candidates": 26,
+    "x_mm": [
+     96.7,
+     101.2
+    ],
+    "cuff_centre_x_mm": 99.7,
+    "off_centre_at_cuff_mm": 0.9,
+    "z": [
+     0.158,
+     0.395
+    ]
+   },
+   "extra_cuts": 0,
+   "not_discs": 0,
+   "seam_edges": 237,
+   "oriented": {
+    "rotated": 3,
+    "kept": 0
+   },
+   "islands": 3,
+   "smart_faces": 0,
+   "right_interpolated_faces": 0
+  }
+ },
+ "groups": {
+  "hidden": {
+   "area_cm2": 189.6,
+   "texels_per_m": 1087,
+   "face_density_p5": 0.97,
+   "face_density_p95": 1.02
+  },
+  "leather": {
+   "area_cm2": 742.8,
+   "texels_per_m": 3623,
+   "face_density_p5": 0.96,
+   "face_density_p95": 1.06
+  },
+  "sole": {
+   "area_cm2": 283.0,
+   "texels_per_m": 3623,
+   "face_density_p5": 0.99,
+   "face_density_p95": 1.02
+  },
+  "footbed": {
+   "area_cm2": 217.6,
+   "texels_per_m": 362,
+   "face_density_p5": 1.0,
+   "face_density_p95": 1.0
+  },
+  "tread": {
+   "area_cm2": 258.3,
+   "texels_per_m": 1812,
+   "face_density_p5": 1.0,
+   "face_density_p95": 1.0
+  },
+  "metal": {
+   "area_cm2": 3.1,
+   "texels_per_m": 2174,
+   "face_density_p5": 0.95,
+   "face_density_p95": 1.04
+  },
+  "laces": {
+   "area_cm2": 47.0,
+   "texels_per_m": 3623,
+   "face_density_p5": 0.93,
+   "face_density_p95": 1.05
+  },
+  "knit": {
+   "area_cm2": 1059.9,
+   "texels_per_m": 3623,
+   "face_density_p5": 0.96,
+   "face_density_p95": 1.04
+  }
+ },
+ "fill_percent": 69.4,
+ "left_overlap_cells": 0,
+ "zero_area_faces": 0,
+ "flipped_faces_left": 0,
+ "flipped_triangles_left": 0,
+ "flipped_right": 0,
+ "loops_outside_0_1": 0,
+ "overlap_pairs": [],
+ "stretched_islands": [
+  {
+   "piece": "SneakerTongue",
+   "group": "leather",
+   "faces": 330,
+   "centre_mm": [
+    98,
+    3,
+    201
+   ],
+   "min": 0.92,
+   "max": 1.73
+  }
+ ]
+}

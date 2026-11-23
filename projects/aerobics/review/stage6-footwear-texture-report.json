@@ -1,0 +1,163 @@
+{
+  "grain_amplitude_mm_per_sd": 0.0153,
+  "creases": {
+    "ball_y_mm": 64.3,
+    "texels": 5522
+  },
+  "eyestay_tops": 2,
+  "stitch_texels": 9412,
+  "tread": {
+    "nub_pitch_mm": 3.4,
+    "nub_radius_mm": 1.15,
+    "heel_end_y": -34.6,
+    "fore_start_y": 15.4
+  },
+  "sole": {
+    "length_mm": 682.8,
+    "stations": 149
+  },
+  "laces": {
+    "texels": 61722,
+    "with_coordinates": 61722,
+    "note": "16 of 16 components read as laces"
+  },
+  "knit": {
+    "kind": "proc",
+    "wales": 80,
+    "row_mm": 3.4,
+    "rib_share": 0.45,
+    "tilt": 11.0,
+    "name": "worsted",
+    "height_scale_mm": 0.4151,
+    "wales_round": 80,
+    "wale_mm_at_cuff": 5.16,
+    "seam_column": 0,
+    "cuff_circumference_mm": 412.5
+  },
+  "nm_tilt_deg": {
+    "leather": 2.4,
+    "cupsole": 1.76,
+    "tread": 10.26,
+    "laces": 5.95,
+    "eyelets": 0.41,
+    "tag": 6.42,
+    "knit": 11.08
+  },
+  "height_steps": {},
+  "regions": {
+    "Leather_Primary": {
+      "texels": 978459,
+      "bm_mean_srgb": 0.849,
+      "roughness_mean": 0.549,
+      "cone_weight_bc1": 0.963
+    },
+    "Leather_Secondary": {
+      "texels": 463362,
+      "bm_mean_srgb": 0.881,
+      "roughness_mean": 0.861,
+      "cone_weight_bc1": 1.0
+    },
+    "Cloth_Secondary": {
+      "texels": 61722,
+      "bm_mean_srgb": 0.503,
+      "roughness_mean": 0.75,
+      "cone_weight_bc1": 1.0
+    },
+    "Metal_Primary": {
+      "texels": 1470,
+      "bm_mean_srgb": 0.689,
+      "roughness_mean": 0.438,
+      "cone_weight_bc1": 0.963
+    },
+    "Cloth_Primary": {
+      "texels": 1406075,
+      "bm_mean_srgb": 0.767,
+      "roughness_mean": 0.765,
+      "fixed": true
+    }
+  },
+  "colours_linear": {
+    "Leather_Primary": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "Leather_Secondary": [
+      0.9579,
+      0.9095,
+      0.817
+    ],
+    "Cloth_Secondary": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "Metal_Primary": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "Cloth_Primary": [
+      1.0,
+      0.5205047,
+      0.62460566
+    ]
+  },
+  "targets_srgb": {
+    "Leather_Primary": [
+      0.9,
+      0.895,
+      0.88
+    ],
+    "Leather_Secondary": [
+      0.88,
+      0.86,
+      0.82
+    ],
+    "Cloth_Secondary": [
+      0.9,
+      0.895,
+      0.88
+    ],
+    "Metal_Primary": [
+      0.712,
+      0.702,
+      0.712
+    ]
+  },
+  "clipped": [
+    "Leather_Primary",
+    "Cloth_Secondary",
+    "Metal_Primary"
+  ],
+  "clear_block_px": {
+    "x": 1920,
+    "y_from_bottom": 1808,
+    "size": 128,
+    "percent": 0.391
+  },
+  "meta": {
+    "sole": {
+      "length_mm": 682.8,
+      "stations": 149
+    },
+    "laces": "16 of 16 components read as laces",
+    "warmer": {
+      "rows": 73,
+      "cuff_circumference_mm": 412.5,
+      "circumference_mm": {
+        "min": 369.4,
+        "max": 440.5
+      },
+      "seam_column": 0
+    },
+    "upper": {
+      "step_top_edges": 141,
+      "step_foot_edges": 141
+    },
+    "tongue": {
+      "rim_edges": 74,
+      "tag_edges": 74
+    }
+  }
+}

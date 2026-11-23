@@ -17,8 +17,14 @@ dye-mixed colour) and preview_normal.png (OpenGL) from <dir>, roughness and meta
 there: Cycles draws a near-clip section as the inside of a closed solid. --grey=<f> swaps the dye colour for a grey:
 the albedo's luminance times f (0.5 is about the user's dark test dye), so folds and lines show as they do in game.
 --light=front swaps the three-light rig for a small key just above the camera (the in-game character panel);
+--light=feet lowers it onto the feet and lower legs, with a faint light from below for the tread (the footwear);
 --body-cloth gives the bare body the cloth's grey gloss (pass --pieces without the garment to see its shape).
 --plain=<roughness> draws the pieces with no maps at all (a generator's unsaved result has no UVs yet).
+--select=<name>[|<name>] renders only the panels whose names contain one of these; --denoise=0 turns Cycles'
+denoiser off (with more --samples, to tell a denoiser smudge from the maps).
+--cut-body=150[,36] deletes the body's faces wholly in those hide-region codes (150 feet, 36 shins), as the item's
+masks hide them in game (the sneakers: --panels=sneakers --cut-body=150; the warmers: --panels=warmers
+--cut-body=150,36).
 """
 import json
 import subprocess
@@ -30,7 +36,20 @@ REGION_DEFAULT = {"AER_Leotard": {1: (0.86, 0.24, 0.52), 2: (0.72, 0.18, 0.44), 
                                   4: (0.25, 0.35, 0.9)},
                   "AER_Belt": {1: (0.42, 0.22, 0.78)},
                   "AER_Buckle": {1: (0.56, 0.36, 0.92), 2: (0.36, 0.18, 0.70)},
-                  "AER_Slider": {1: (0.56, 0.36, 0.92)}}
+                  "AER_Slider": {1: (0.56, 0.36, 0.92)},
+                  # the sneakers: base upper, overlay panel (a cooler white), its step wall, the collar roll
+                  "AER_SneakerUpper": {1: (0.93, 0.93, 0.91), 2: (0.84, 0.88, 0.97), 3: (0.50, 0.53, 0.62),
+                                       4: (0.96, 0.89, 0.80)},
+                  "AER_SneakerSole": {5: (0.97, 0.97, 0.95), 6: (0.40, 0.40, 0.43), 7: (0.66, 0.66, 0.64),
+                                      8: (0.55, 0.45, 0.38)},
+                  "AER_SneakerFacings": {9: (0.86, 0.90, 0.98)},
+                  "AER_SneakerEyelets": {11: (0.42, 0.42, 0.48)},
+                  "AER_SneakerLaces": {12: (1.0, 1.0, 1.0)},
+                  "AER_SneakerTongue": {17: (0.95, 0.95, 0.93), 10: (0.97, 0.97, 0.95)},   # padded top, its tag
+                  # (off-white like the cupsole, the user's pick 2026-11-23)
+                  # the leg warmers: rolls, cuff (a deeper pink), the turned top edge and lining, the bottom's
+                  "AER_LegWarmer": {13: (0.93, 0.42, 0.60), 14: (0.82, 0.30, 0.50), 15: (0.98, 0.74, 0.84),
+                                    16: (0.70, 0.26, 0.46)}}
 
 # name: (direction from target to camera, target, ortho scale, resolution, colour mode[, near cut])
 PANEL_SETS = {
@@ -164,6 +183,105 @@ PANEL_SETS = {
         ("section across the back armhole", (0.0, -0.3, 1.0), (0.112, -0.084, 1.374), 0.04, (420, 420), "MATERIAL", 0.0),
         ("the strap end-on, from the front", (0.0, 1.0, 0.0), (0.099, -0.034, 1.539), 0.04, (420, 420), "MATERIAL", 0.0),
     ],
+    # Stage 3c: the sneakers (left shoe at x 0.10), with --cut-body=150. Rows: whole views, angled views, close-ups.
+    "sneakers": [
+        ("outer side", (1, 0, 0), (0.10, 0.02, 0.11), 0.34, (560, 440), "MATERIAL"),
+        ("inner side (right shoe cut away)", (-1, 0, 0), (0.10, 0.02, 0.11), 0.34, (560, 440), "MATERIAL", 0.07),
+        ("front", (0, 1, 0), (0, 0.02, 0.11), 0.36, (480, 440), "MATERIAL"),
+        ("back", (0, -1, 0), (0, 0.02, 0.11), 0.36, (480, 440), "MATERIAL"),
+        ("three-quarter", (0.7, 0.7, 0.3), (0.10, 0.02, 0.10), 0.30, (420, 420), "MATERIAL"),
+        ("back three-quarter", (0.7, -0.7, 0.3), (0.10, 0.0, 0.10), 0.30, (420, 420), "MATERIAL"),
+        ("from above", (0.0, 0.3, 1.0), (0.10, 0.02, 0.10), 0.32, (420, 420), "MATERIAL"),
+        ("from below", (0.0, 0.05, -1.0), (0, 0.02, 0.0), 0.36, (420, 420), "MATERIAL"),
+        ("lacing", (0.3, 1, 0.8), (0.10, 0.01, 0.13), 0.13, (400, 400), "MATERIAL"),
+        ("toe and cupsole", (0.75, 0.6, 0.12), (0.115, 0.12, 0.035), 0.10, (400, 400), "MATERIAL"),
+        ("heel counter", (0.55, -1, 0.15), (0.10, -0.10, 0.07), 0.12, (400, 400), "MATERIAL"),
+        ("section x 0.10 (the bare foot inside)", (1, 0, 0), (0.10, 0.02, 0.11), 0.34, (400, 400), "MATERIAL", 0.0),
+    ],
+    # Stage 3c: as the sheet's views see the feet, from about 18 degrees above (its camera is at chest height),
+    # for comparing outlines with the sheet's crops.
+    "sneakers-sheet": [
+        ("outer side, 18 deg above", (1, 0, 0.33), (0.10, 0.02, 0.11), 0.34, (560, 440), "MATERIAL"),
+        ("inner side, 18 deg above", (-1, 0, 0.33), (0.10, 0.02, 0.11), 0.34, (560, 440), "MATERIAL", 0.07),
+        ("front, 18 deg above", (0, 1, 0.33), (0, 0.02, 0.11), 0.36, (480, 440), "MATERIAL"),
+    ],
+    # Stage 3d: the leg warmers over the sneakers (left leg at x 0.10), with --cut-body=150,36. Pass the leotard's
+    # pieces too for the two whole-figure panels.
+    "warmers": [
+        ("whole figure, front", (0, 1, 0), (0, 0, 0.80), 1.70, (300, 640), "MATERIAL"),
+        ("whole figure, side", (1, 0, 0), (0, 0, 0.80), 1.70, (300, 640), "MATERIAL"),
+        ("outer side", (1, 0, 0), (0.10, 0.0, 0.21), 0.46, (440, 640), "MATERIAL"),
+        ("inner side (right leg cut away)", (-1, 0, 0), (0.10, 0.0, 0.21), 0.46, (440, 640), "MATERIAL", 0.07),
+        ("front", (0, 1, 0), (0, 0, 0.21), 0.50, (480, 640), "MATERIAL"),
+        ("back", (0, -1, 0), (0, 0, 0.21), 0.50, (480, 640), "MATERIAL"),
+        ("three-quarter", (0.7, 0.7, 0.3), (0.10, 0.0, 0.21), 0.42, (420, 520), "MATERIAL"),
+        ("back three-quarter", (0.7, -0.7, 0.3), (0.10, -0.03, 0.21), 0.42, (420, 520), "MATERIAL"),
+        ("from above, into the cuff", (0.0, 0.35, 1.0), (0.10, -0.05, 0.30), 0.26, (420, 520), "MATERIAL"),
+        ("section x 0.10, from outside", (1, 0, 0), (0.10, -0.05, 0.25), 0.30, (420, 520), "MATERIAL", 0.0),
+        ("section through the leg, front to back", (0, 1, 0), (0.10, -0.058, 0.25), 0.30, (420, 520), "MATERIAL", 0.0),
+        ("bottom edge over the laces", (0.25, 1, 0.45), (0.10, -0.01, 0.18), 0.13, (420, 420), "MATERIAL"),
+        ("bottom edge over the collar", (0.45, -1, 0.3), (0.10, -0.11, 0.17), 0.13, (420, 420), "MATERIAL"),
+        ("the rolls", (1, 0.25, 0.15), (0.15, -0.06, 0.27), 0.15, (420, 420), "MATERIAL"),
+    ],
+    # Stage 3d: the warmer tucked behind the tongue, close on the left leg.
+    "warmers-tuck": [
+        ("front", (0, 1, 0), (0, 0, 0.21), 0.50, (480, 640), "MATERIAL"),
+        ("left front", (0, 1, 0), (0.10, 0.0, 0.20), 0.20, (440, 440), "MATERIAL"),
+        ("left front, 18 deg above", (0, 1, 0.33), (0.10, 0.0, 0.20), 0.20, (440, 440), "MATERIAL"),
+        ("three-quarter", (0.7, 0.7, 0.3), (0.10, 0.0, 0.20), 0.22, (440, 440), "MATERIAL"),
+        ("outer side", (1, 0, 0), (0.10, 0.0, 0.21), 0.30, (440, 520), "MATERIAL"),
+        ("section through the tongue, from outside", (1, 0, 0), (0.096, -0.03, 0.21), 0.16, (440, 440), "MATERIAL",
+         0.0),
+    ],
+    # Stage 3d: from about 18 degrees above, as the sheet's camera sees the legs.
+    "warmers-sheet": [
+        ("outer side, 18 deg above", (1, 0, 0.33), (0.10, 0.0, 0.21), 0.46, (440, 640), "MATERIAL"),
+        ("right side (both legs), 18 deg above", (-1, 0, 0.33), (0.0, 0.0, 0.21), 0.46, (440, 640), "MATERIAL"),
+        ("front, 18 deg above", (0, 1, 0.33), (0, 0, 0.21), 0.50, (480, 640), "MATERIAL"),
+    ],
+    # Stage 5 for the footwear, with --checker=<cells> --cut-body=150,36: the seams and the texel density on the shoes
+    # and warmers (left leg at x 0.10). The overlay's side cuts sit at y 0.021 outside and 0.053 inside.
+    "footwear-uv": [
+        ("outer side", (1, 0, 0), (0.10, 0.0, 0.21), 0.46, (440, 640), "TEXTURE"),
+        ("inner side (right leg cut away)", (-1, 0, 0), (0.10, 0.0, 0.21), 0.46, (440, 640), "TEXTURE", 0.07),
+        ("front", (0, 1, 0), (0, 0, 0.21), 0.50, (480, 640), "TEXTURE"),
+        ("back", (0, -1, 0), (0, 0, 0.21), 0.50, (480, 640), "TEXTURE"),
+        ("three-quarter", (0.7, 0.7, 0.3), (0.10, 0.0, 0.21), 0.42, (420, 520), "TEXTURE"),
+        ("back three-quarter", (0.7, -0.7, 0.3), (0.10, -0.03, 0.21), 0.42, (420, 520), "TEXTURE"),
+        ("from below", (0.0, 0.05, -1.0), (0, 0.02, 0.0), 0.36, (420, 420), "TEXTURE"),
+        ("lacing and padded top", (0.3, 1, 0.6), (0.10, 0.01, 0.15), 0.16, (420, 420), "TEXTURE"),
+        ("overlay's outer side cut", (1, 0.15, 0.2), (0.14, 0.03, 0.05), 0.14, (420, 420), "TEXTURE"),
+        ("overlay's inner side cut", (-1, 0.15, 0.2), (0.06, 0.05, 0.05), 0.14, (420, 420), "TEXTURE", 0.05),
+        ("heel: back seams", (0.3, -1, 0.2), (0.10, -0.11, 0.08), 0.14, (420, 420), "TEXTURE"),
+        ("warmer's back seam", (0.15, -1, 0.1), (0.10, -0.06, 0.28), 0.24, (420, 520), "TEXTURE"),
+        ("top edge from behind, close", (0.25, -1, 0.6), (0.10, -0.065, 0.39), 0.09, (420, 420), "TEXTURE"),
+        ("toe and cupsole", (0.75, 0.6, 0.12), (0.115, 0.12, 0.035), 0.10, (420, 420), "TEXTURE"),
+    ],
+    # Stage 6 for the footwear, with --textured=<dir> --pm=<PM.png> --light=feet --cut-body=150,36 (left leg at x 0.10).
+    "footwear-textured": [
+        ("front", (0, 1, 0), (0, 0, 0.21), 0.50, (480, 620), "MATERIAL"),
+        ("outer side", (1, 0, 0), (0.10, 0.0, 0.21), 0.46, (440, 620), "MATERIAL"),
+        ("back", (0, -1, 0), (0, 0, 0.21), 0.50, (480, 620), "MATERIAL"),
+        ("three-quarter", (0.7, 0.7, 0.3), (0.10, 0.0, 0.21), 0.42, (420, 620), "MATERIAL"),
+        ("shoe, outer side", (1, 0.0, 0.12), (0.10, 0.03, 0.08), 0.26, (420, 420), "MATERIAL"),
+        ("toe and vamp", (0.45, 1, 0.55), (0.10, 0.10, 0.06), 0.13, (420, 420), "MATERIAL"),
+        ("lacing and padded top", (0.3, 1, 0.6), (0.10, 0.04, 0.16), 0.12, (420, 420), "MATERIAL"),
+        ("heel counter", (0.55, -1, 0.2), (0.10, -0.10, 0.07), 0.13, (420, 420), "MATERIAL"),
+        ("overlay stitching", (1, 0.35, 0.2), (0.145, 0.06, 0.05), 0.06, (420, 420), "MATERIAL"),
+        ("cupsole and groove", (1, 0.5, 0.05), (0.15, 0.06, 0.02), 0.07, (400, 400), "MATERIAL"),
+        ("tread, from below", (0.0, 0.05, -1.0), (0.10, 0.02, 0.0), 0.32, (400, 400), "MATERIAL"),
+        ("tag and laces", (0.25, 1, 0.35), (0.10, 0.06, 0.20), 0.06, (400, 400), "MATERIAL"),
+        ("warmer: the rolls", (1, 0.25, 0.15), (0.15, -0.06, 0.27), 0.15, (400, 400), "MATERIAL"),
+        ("warmer: knit close", (1, 0.4, 0.1), (0.16, -0.02, 0.30), 0.06, (400, 400), "MATERIAL"),
+        ("warmer: back seam and top", (0.15, -1, 0.3), (0.10, -0.065, 0.36), 0.10, (400, 400), "MATERIAL"),
+    ],
+    # Stage 6 for the footwear: the warmers' knit from the whole leg to a few stitches (the candidates sheet).
+    "footwear-knit": [
+        ("outer side", (1, 0, 0), (0.10, 0.0, 0.24), 0.40, (360, 480), "MATERIAL"),
+        ("the rolls", (1, 0.25, 0.15), (0.15, -0.06, 0.27), 0.15, (420, 480), "MATERIAL"),
+        ("cuff and top edge", (0.8, 0.6, 0.25), (0.14, 0.0, 0.37), 0.09, (420, 480), "MATERIAL"),
+        ("knit close", (1, 0.4, 0.1), (0.16, -0.02, 0.30), 0.05, (420, 480), "MATERIAL"),
+    ],
     # Stage 6, with --textured=<dir> --pm=<PM.png>: the maps on the garment.
     "textured": [
         ("front", (0, 1, 0), (0, 0, 1.22), 0.72, (400, 620), "MATERIAL"),
@@ -211,6 +329,9 @@ def render_in_blender(o):
         return fy if c == "{FY}" else by if c == "{BY}" else c
 
     views = [(v[0], v[1], tuple(resolve(c) for c in v[2])) + tuple(v[3:]) for v in views]
+    if o.get("select"):
+        # --select=<name>[|<name>...]: only the panels whose names contain one of these (a re-render to check one)
+        views = [v for v in views if any(s in v[0] for s in o["select"].split("|"))]
     scene = bpy.context.scene
     body = bpy.data.objects["HUM_F_NKD_Body_A_Mesh"]
     for ob in scene.objects:
@@ -234,6 +355,24 @@ def render_in_blender(o):
     except TypeError:
         pass
     skin = (0.72, 0.55, 0.47, 1.0)
+    cut_codes = [float(c) for c in filter(None, o.get("cut-body", "").split(","))]
+    if cut_codes:
+        import bmesh
+        col = body.data.color_attributes[0]
+        code = np.zeros(len(body.data.vertices))
+        for loop in body.data.loops:                 # BYTE_COLOR reads back ~151 for the vanilla code 150
+            code[loop.vertex_index] = col.data[loop.index].color[1] * 255
+        hide = np.zeros(len(code), bool)
+        for c in cut_codes:
+            hide |= np.abs(code - (c + 0.5)) < 2.5
+        bm = bmesh.new()
+        bm.from_mesh(body.data)
+        bm.verts.ensure_lookup_table()
+        gone = [f for f in bm.faces if all(hide[v.index] for v in f.verts)]
+        bmesh.ops.delete(bm, geom=gone, context="FACES_ONLY")
+        bm.to_mesh(body.data)
+        bm.free()
+        print("OUT cut", len(gone), "body faces in codes", cut_codes)
     for slot in body.material_slots:
         if slot.material:
             slot.material.diffuse_color = skin
@@ -320,20 +459,27 @@ def render_in_blender(o):
         scene.render.engine = "CYCLES"
         scene.cycles.device = "CPU"
         scene.cycles.samples = int(o.get("samples", 48))
-        scene.cycles.use_denoising = True
+        # --denoise=0 renders without the denoiser (it smudges fine relief on white surfaces at low sample counts)
+        scene.cycles.use_denoising = o.get("denoise", "1") != "0"
         scene.world.color = (0.16, 0.16, 0.17)
         rig = (("key", (0.9, 0.9, 1.6), 40.0, 0.8), ("fill", (-1.0, 0.6, 1.0), 12.0, 0.8),
                ("rim", (0.2, -1.2, 1.4), 25.0, 0.8))
+        aim = (0, 0, 1.2)
         if o.get("light") == "front":
             # the in-game character panel: a small key just above the camera, highlights on the front of the torso
             rig = (("key", (0.15, 1.5, 1.45), 30.0, 0.35), ("fill", (-1.0, 0.8, 1.2), 6.0, 0.8),
                    ("rim", (0.2, -1.2, 1.4), 15.0, 0.8))
+        if o.get("light") == "feet":
+            # the same three lights, lowered and aimed at the feet and lower legs (the footwear)
+            rig = (("key", (0.9, 0.9, 0.75), 30.0, 0.8), ("fill", (-1.0, 0.6, 0.45), 9.0, 0.8),
+                   ("rim", (0.2, -1.2, 0.6), 18.0, 0.8), ("under", (0.3, 0.6, -0.6), 4.0, 0.8))
+            aim = (0, 0, 0.15)
         for name, loc, power, size in rig:
             light = bpy.data.lights.new("AER_Review_" + name, "AREA")
             light.energy, light.size = power, size
             lo = bpy.data.objects.new("AER_Review_" + name, light)
             lo.location = loc
-            lo.rotation_euler = (Vector((0, 0, 1.2)) - Vector(loc)).to_track_quat("-Z", "Y").to_euler()
+            lo.rotation_euler = (Vector(aim) - Vector(loc)).to_track_quat("-Z", "Y").to_euler()
             scene.collection.objects.link(lo)
         views = [v for v in views if len(v) < 7]
 

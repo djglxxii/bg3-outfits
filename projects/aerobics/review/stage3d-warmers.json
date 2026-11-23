@@ -1,0 +1,83 @@
+{
+ "tris": 23040,
+ "rows": 73,
+ "columns": 80,
+ "crossings_self": {
+  "AER_LegWarmer": 0
+ },
+ "crossings_shoes": {},
+ "crossings_visible_skin": 0,
+ "z_range": [
+  0.158,
+  0.395
+ ],
+ "cuff_off_skin_mm": {
+  "min": 5.3,
+  "median": 7.1
+ },
+ "top_lining_off_skin_mm": {
+  "min": 1.8,
+  "median": 3.1
+ },
+ "nearest_shoe_mm": 3.98,
+ "nearest_tongue_top_mm": 1.16,
+ "shins": {
+  "vertices": 109,
+  "not_covered": 0
+ },
+ "outline": {
+  "0.170-0.200": {
+   "width_cm": 12.9,
+   "depth_cm": 12.6
+  },
+  "0.200-0.240": {
+   "width_cm": 13.3,
+   "depth_cm": 13.9
+  },
+  "0.240-0.280": {
+   "width_cm": 12.9,
+   "depth_cm": 14.2
+  },
+  "0.280-0.320": {
+   "width_cm": 12.9,
+   "depth_cm": 14.3
+  },
+  "0.320-0.355": {
+   "width_cm": 13.6,
+   "depth_cm": 14.8
+  },
+  "0.355-0.395": {
+   "width_cm": 13.0,
+   "depth_cm": 14.0
+  }
+ },
+ "z_top": 0.395,
+ "z_bottom": [
+  0.16,
+  0.18
+ ],
+ "rolls": 6,
+ "roll_depth_mm": [
+  11.0,
+  12.0,
+  11.0,
+  10.0,
+  9.0,
+  8.0
+ ],
+ "tuck": {
+  "flap_span_deg": [
+   -24.0,
+   24.0
+  ],
+  "hem_lift_mm": 19.8,
+  "columns_lifted": 19,
+  "columns_clipped": 19,
+  "allowed_front_mm": {
+   "0.200": 56.7,
+   "0.210": 60.8,
+   "0.220": 62.0
+  }
+ },
+ "frozen_shoe": "projects\\aerobics-footwear\\art\\source\\sneaker-under-warmers.json"
+}

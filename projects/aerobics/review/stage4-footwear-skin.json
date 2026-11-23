@@ -1,0 +1,231 @@
+{
+  "front_deg": [
+    10.0,
+    85.0
+  ],
+  "back_deg": [
+    20.0,
+    110.0
+  ],
+  "core_m": 0.03,
+  "core_t": 0.5,
+  "toes_deg": [
+    45.0,
+    135.0
+  ],
+  "toe_core_m": 0.01,
+  "toe_reach_m": [
+    0.1,
+    0.14
+  ],
+  "lace_smooth": 0.006,
+  "eyelets_on": "facings",
+  "shin_axis_deg": 85.01,
+  "joint_L": [
+    0.0987,
+    -0.0562,
+    0.0729
+  ],
+  "toes_L": [
+    0.0987,
+    0.0647,
+    0.0143
+  ],
+  "fit": {
+    "AER_SneakerFacings": {
+      "on": "AER_SneakerUpper",
+      "copied_mm": 1.12,
+      "fitted_mm": 1.12
+    },
+    "AER_SneakerEyelets": {
+      "on": "AER_SneakerFacings",
+      "copied_mm": 0.86,
+      "fitted_mm": 0.83
+    },
+    "AER_SneakerLaces": {
+      "on": "AER_SneakerUpper",
+      "copied_mm": 3.41,
+      "fitted_mm": 2.76
+    }
+  },
+  "knee_share_left": {
+    "AER_SneakerUpper": {
+      "min": 0.0,
+      "max": 1.0
+    },
+    "AER_SneakerSole": {
+      "min": 0.0,
+      "max": 0.0
+    },
+    "AER_SneakerTongue": {
+      "min": 0.911,
+      "max": 0.984
+    },
+    "AER_LegWarmer": {
+      "min": 0.851,
+      "max": 1.0
+    },
+    "AER_SneakerFacings": {
+      "min": 0.064,
+      "max": 1.0
+    },
+    "AER_SneakerEyelets": {
+      "min": 0.088,
+      "max": 0.976
+    },
+    "AER_SneakerLaces": {
+      "min": 0.097,
+      "max": 0.971
+    },
+    "warmer_above_0.36": {
+      "min": 1.0
+    }
+  },
+  "upper_landmarks": {
+    "0.04": {
+      "front_y": 0.1565,
+      "front_deg": -93.3,
+      "front_t": 0.0,
+      "back_y": -0.1089,
+      "back_deg": 124.6,
+      "back_t": 0.0
+    },
+    "0.05": {
+      "front_y": 0.1565,
+      "front_deg": -91.8,
+      "front_t": 0.0,
+      "back_y": -0.1145,
+      "back_deg": 118.2,
+      "back_t": 0.0
+    },
+    "0.06": {
+      "front_y": 0.1505,
+      "front_deg": -87.9,
+      "front_t": 0.0,
+      "back_y": -0.1145,
+      "back_deg": 108.4,
+      "back_t": 0.001
+    },
+    "0.07": {
+      "front_y": 0.1443,
+      "front_deg": -86.3,
+      "front_t": 0.0,
+      "back_y": -0.1145,
+      "back_deg": 98.3,
+      "back_t": 0.046
+    },
+    "0.08": {
+      "front_y": 0.122,
+      "front_deg": -83.6,
+      "front_t": 0.001,
+      "back_y": -0.1139,
+      "back_deg": 88.2,
+      "back_t": 0.148
+    },
+    "0.09": {
+      "front_y": 0.0925,
+      "front_deg": -79.5,
+      "front_t": 0.015,
+      "back_y": -0.1129,
+      "back_deg": 78.6,
+      "back_t": 0.28
+    },
+    "0.10": {
+      "front_y": 0.0535,
+      "front_deg": -71.5,
+      "front_t": 0.086,
+      "back_y": -0.1123,
+      "back_deg": 70.3,
+      "back_t": 0.413
+    },
+    "0.11": {
+      "front_y": 0.0229,
+      "front_deg": -59.8,
+      "front_t": 0.262,
+      "back_y": -0.1121,
+      "back_deg": 63.2,
+      "back_t": 0.53
+    },
+    "0.12": {
+      "front_y": 0.0068,
+      "front_deg": -49.7,
+      "front_t": 0.456,
+      "back_y": -0.1053,
+      "back_deg": 53.1,
+      "back_t": 0.693
+    },
+    "0.13": {
+      "front_y": -0.0596,
+      "front_deg": 8.4,
+      "front_t": 1.0,
+      "back_y": -0.0601,
+      "back_deg": 8.9,
+      "back_t": 1.0
+    },
+    "0.14": {
+      "front_y": -0.0682,
+      "front_deg": 15.1,
+      "front_t": 1.0,
+      "back_y": -0.1105,
+      "back_deg": 45.2,
+      "back_t": 0.808
+    },
+    "0.15": {
+      "front_y": -0.0065,
+      "front_deg": -28.3,
+      "front_t": 0.85,
+      "back_y": -0.1058,
+      "back_deg": 38.2,
+      "back_t": 0.894
+    },
+    "0.16": {
+      "front_y": -0.0091,
+      "front_deg": -23.4,
+      "front_t": 0.916,
+      "back_y": -0.1067,
+      "back_deg": 35.1,
+      "back_t": 0.925
+    },
+    "0.17": {
+      "front_y": -0.0107,
+      "front_deg": -19.7,
+      "front_t": 0.954,
+      "back_y": -0.1091,
+      "back_deg": 34.3,
+      "back_t": 0.933
+    },
+    "0.18": {
+      "front_y": -0.0109,
+      "front_deg": -17.7,
+      "front_t": 0.971,
+      "back_y": -0.1094,
+      "back_deg": 31.0,
+      "back_t": 0.959
+    },
+    "0.19": {
+      "front_y": -0.011,
+      "front_deg": -16.2,
+      "front_t": 0.98,
+      "back_y": -0.0164,
+      "back_deg": -13.8,
+      "back_t": 0.992
+    },
+    "0.20": {
+      "front_y": -0.0105,
+      "front_deg": -14.8,
+      "front_t": 0.988,
+      "back_y": -0.0168,
+      "back_deg": -12.3,
+      "back_t": 0.997
+    }
+  },
+  "summaries": {
+    "AER_SneakerUpper": "AER_SneakerUpper: 6938 verts, influences {1: 2946, 2: 3090, 3: 902}, Knee_L 0.21, Knee_R 0.21, Ankle_R 0.19, Ankle_L 0.19, Toes_L 0.10, Toes_R 0.10",
+    "AER_SneakerSole": "AER_SneakerSole: 5086 verts, influences {1: 4704, 2: 382}, Ankle_R 0.31, Ankle_L 0.31, Toes_L 0.19, Toes_R 0.19",
+    "AER_SneakerTongue": "AER_SneakerTongue: 1500 verts, influences {2: 1500}, Knee_R 0.48, Knee_L 0.48, Ankle_L 0.02, Ankle_R 0.02",
+    "AER_LegWarmer": "AER_LegWarmer: 11680 verts, influences {1: 9514, 2: 2166}, Knee_L 0.50, Knee_R 0.50, Ankle_R 0.00, Ankle_L 0.00",
+    "AER_SneakerFacings": "AER_SneakerFacings: 860 verts, influences {1: 12, 2: 440, 3: 408}, Knee_L 0.28, Knee_R 0.28, Ankle_R 0.19, Ankle_L 0.19, Toes_R 0.03, Toes_L 0.03",
+    "AER_SneakerEyelets": "AER_SneakerEyelets: 1372 verts, influences {2: 765, 3: 607}, Knee_R 0.27, Knee_L 0.27, Ankle_L 0.19, Ankle_R 0.19, Toes_L 0.03, Toes_R 0.03",
+    "AER_SneakerLaces": "AER_SneakerLaces: 2944 verts, influences {2: 1725, 3: 1219}, Knee_R 0.30, Knee_L 0.30, Ankle_L 0.17, Ankle_R 0.17, Toes_R 0.03, Toes_L 0.03"
+  }
+}
