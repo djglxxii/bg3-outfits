@@ -79,6 +79,24 @@ the leotard and belt (camp body, since 1.0.0.1), and the high-tops and leg warme
   in the soles' off-white (`Leather_Secondary`), each leotard part keyed to the channel, default and BM tone of the
   footwear part it matches (plan §12.11). Asked to check the undyed colours and one dye on both items, the user:
   "everything looks great". So two items of one outfit dye consistently when their matching parts share a channel.
+- **1.0.0.13, deployed 2026-11-23: an Underwear-slot item drawn with camp clothes.** The third item, "Headband and
+  Wristbands", as crude test bands (plan §13.6): the new `underwear` preset (`ARM_Underwear`, root
+  `Underwear_Humans_A` from SharedDev) with `keep_parent_visuals`, so HUM_F lists the bands' visual and then the
+  vanilla underwear's. The user: "the bands show with the leotard on and underwear stays". So the Underwear slot
+  draws over a camp body item, and a race entry with two visuals draws both. Some hairstyles clip the headband; the
+  user accepts it ("it's not possible to be compatible with them all. this is an optional piece"). Helmets and
+  gloves in adventure mode weren't reported.
+- **1.0.0.14–1.0.0.16, deployed 2026-11-23: the real headband and wristbands.** Rigid to `Head_M` and skinned
+  from the forearm (plan §14–§18).
+  - 1.0.0.14 wore the leg warmers' rib-knit maps almost exactly (roughness 0.765, 11° NM tilt), and the bands read
+    "like rubber" where the warmers read as knit. So the same maps can read as knit on rolled, uneven geometry and
+    as rubber on an even 5 mm band.
+  - 1.0.0.15 swapped in Poly Haven's `terry_cloth` scan (matte 0.85, 14° tilt; plan §20): "The bands look better.
+    Still kind of rubber-like but probably 'good enough'".
+  - It also showed the vanilla underwear with the bands, and a line on the leg. 1.0.0.16 dropped
+    `keep_parent_visuals`, so Body Type 1 draws only the bands (plan §21). The user: "The line is gone and the
+    bands look good". So the leg line came from the vanilla underwear's visual (`HUM_F_CLT_Humans_Underwear_A`),
+    and an Underwear-slot accessory can draw alone; wearing it alone leaves the body bare.
 
 ## Neon campwear discarded, 2026-11-22
 

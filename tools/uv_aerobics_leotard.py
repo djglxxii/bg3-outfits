@@ -43,26 +43,10 @@ GROUP_COLOURS = {"cloth": (226, 72, 140), "vinyl": (130, 80, 220), "hidden": (70
 
 
 def draw(layout_path, out):
-    """The atlas: each laid-out face filled with its group's colour, outlined darker."""
-    from PIL import Image, ImageDraw
-    layout = json.loads(Path(layout_path).read_text(encoding="utf-8"))
-    n = 2048
-    im = Image.new("RGB", (n, n), (24, 24, 26))
-    d = ImageDraw.Draw(im)
-    for f in layout:
-        pts = [(u * n, (1 - v) * n) for u, v in f["uv"]]
-        c = GROUP_COLOURS.get(f["group"], (200, 200, 200))
-        d.polygon(pts, fill=c, outline=tuple(int(x * 0.7) for x in c))
-    for k in range(1, 8):                          # eighths, to read sizes off
-        d.line([(k * n / 8, 0), (k * n / 8, n)], fill=(60, 60, 64))
-        d.line([(0, k * n / 8), (n, k * n / 8)], fill=(60, 60, 64))
-    y = 8
-    for g, c in GROUP_COLOURS.items():
-        d.rectangle((8, y, 28, y + 14), fill=c)
-        d.text((34, y + 1), g, fill=(235, 235, 235))
-        y += 20
-    im.save(out)
-    print("OUT layout", out)
+    """The atlas: each laid-out face filled with its group's colour, outlined darker (scripts/uvdraw.py)."""
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / ".claude/skills/bg3-outfit-blender/scripts"))
+    import uvdraw
+    uvdraw.draw(layout_path, out, GROUP_COLOURS)
 
 
 if "--draw" in sys.argv:

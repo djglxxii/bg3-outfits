@@ -1,0 +1,132 @@
+{
+  "headband": "Head_M 1.0, one influence (Larian's circlet and headband: the same)",
+  "wristbands": {
+    "bones": [
+      "Elbow",
+      "Elbow_Twist",
+      "Wrist"
+    ],
+    "smooth_m": 0.0,
+    "rays_missed": 0,
+    "largest_dropped_share": 0.03,
+    "mirror_match_mm": 0.0,
+    "ring_min_max_by_cm_up_from_wrist": {
+      "+7 cm": {
+        "Wrist_L": [
+          0.0,
+          0.0
+        ],
+        "Elbow_Twist_L": [
+          0.68,
+          0.751
+        ],
+        "Elbow_L": [
+          0.249,
+          0.32
+        ]
+      },
+      "+6 cm": {
+        "Wrist_L": [
+          0.0,
+          0.0
+        ],
+        "Elbow_Twist_L": [
+          0.735,
+          0.804
+        ],
+        "Elbow_L": [
+          0.196,
+          0.265
+        ]
+      },
+      "+5 cm": {
+        "Wrist_L": [
+          0.0,
+          0.018
+        ],
+        "Elbow_Twist_L": [
+          0.8,
+          0.853
+        ],
+        "Elbow_L": [
+          0.145,
+          0.2
+        ]
+      },
+      "+4 cm": {
+        "Wrist_L": [
+          0.021,
+          0.049
+        ],
+        "Elbow_Twist_L": [
+          0.825,
+          0.847
+        ],
+        "Elbow_L": [
+          0.121,
+          0.14
+        ]
+      },
+      "+3 cm": {
+        "Wrist_L": [
+          0.062,
+          0.118
+        ],
+        "Elbow_Twist_L": [
+          0.805,
+          0.831
+        ],
+        "Elbow_L": [
+          0.075,
+          0.113
+        ]
+      },
+      "+2 cm": {
+        "Wrist_L": [
+          0.165,
+          0.267
+        ],
+        "Elbow_Twist_L": [
+          0.693,
+          0.776
+        ],
+        "Elbow_L": [
+          0.039,
+          0.063
+        ]
+      },
+      "+1 cm": {
+        "Wrist_L": [
+          0.315,
+          0.497
+        ],
+        "Elbow_Twist_L": [
+          0.503,
+          0.662
+        ],
+        "Elbow_L": [
+          0.0,
+          0.026
+        ]
+      },
+      "+0 cm": {
+        "Wrist_L": [
+          0.496,
+          0.716
+        ],
+        "Elbow_Twist_L": [
+          0.284,
+          0.504
+        ],
+        "Elbow_L": [
+          0.0,
+          0.0
+        ]
+      }
+    }
+  },
+  "summaries": {
+    "AER_Headband": "AER_Headband: 2496 verts, influences {1: 2496}, Head_M 1.00",
+    "AER_Wristband": "AER_Wristband: 3264 verts, influences {2: 1988, 3: 1276}, Elbow_Twist_L 0.34, Elbow_Twist_R 0.34, Wrist_L 0.10, Wrist_R 0.10, Elbow_L 0.06, Elbow_R 0.06"
+  }
+}

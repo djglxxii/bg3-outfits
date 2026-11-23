@@ -12,9 +12,16 @@ from pathlib import Path, PurePosixPath
 from .model import RACES
 from .tools import ROOT, config, divine, decode
 
-# Shared.pak's merged root templates, converted to LSX by `outfit.py reference --root-templates`.
+# Shared.pak's merged root templates, Shared's and SharedDev's, converted to LSX by
+# `outfit.py reference --root-templates`. Some parents live only in SharedDev (Underwear_Humans_A), and their
+# chains reach back into Shared (BASE_ARMOR), so race maps read both. The game loads SharedDev after Shared, so a
+# template in both is SharedDev's.
 ROOT_TEMPLATES_INTERNAL = "Public/Shared/RootTemplates/_merged.lsf"
 ROOT_TEMPLATES = ROOT / "reference/game/RootTemplates.lsx"
+ROOT_TEMPLATES_DEV_INTERNAL = "Public/SharedDev/RootTemplates/_merged.lsf"
+ROOT_TEMPLATES_DEV = ROOT / "reference/game/RootTemplatesDev.lsx"
+ROOT_TEMPLATE_SOURCES = ((ROOT_TEMPLATES_INTERNAL, ROOT_TEMPLATES), (ROOT_TEMPLATES_DEV_INTERNAL, ROOT_TEMPLATES_DEV))
+ROOT_TEMPLATE_FILES = tuple(path for _, path in ROOT_TEMPLATE_SOURCES)
 ZERO = str(uuid.UUID(int=0))
 EXTRACT_HINT = "Run: python outfit.py reference --root-templates"
 
@@ -118,20 +125,21 @@ def bodies(prefixes: list[str], *, convert=True) -> list[Path]:
     return files
 
 
-def root_templates() -> Path:
-    """Extract Shared's merged root templates and convert them to reference/game/RootTemplates.lsx."""
-    binary = extract("Shared", ROOT_TEMPLATES_INTERNAL, ROOT_TEMPLATES.with_suffix(".lsf"))
-    converted = ROOT_TEMPLATES.with_name("RootTemplates.converting.lsx")
-    try:
-        divine("-a", "convert-resource", "-s", binary, "-d", converted, "-o", "lsx")
-        with converted.open("rb") as handle:  # closed before replace(): Windows locks open files
-            found = any(e.tag == "node" and e.get("id") == "GameObjects" for _, e in ET.iterparse(handle))
-        if not found:
-            raise ValueError(f"Converted root templates contain no GameObjects: {converted}")
-        converted.replace(ROOT_TEMPLATES)
-    finally:
-        converted.unlink(missing_ok=True)
-    return ROOT_TEMPLATES
+def root_templates() -> tuple[Path, ...]:
+    """Extract Shared's and SharedDev's merged root templates and convert them to LSX under reference/game/."""
+    for internal, path in ROOT_TEMPLATE_SOURCES:
+        binary = extract("Shared", internal, path.with_suffix(".lsf"))
+        converted = path.with_name(path.stem + ".converting.lsx")
+        try:
+            divine("-a", "convert-resource", "-s", binary, "-d", converted, "-o", "lsx")
+            with converted.open("rb") as handle:  # closed before replace(): Windows locks open files
+                found = any(e.tag == "node" and e.get("id") == "GameObjects" for _, e in ET.iterparse(handle))
+            if not found:
+                raise ValueError(f"Converted root templates contain no GameObjects: {converted}")
+            converted.replace(path)
+        finally:
+            converted.unlink(missing_ok=True)
+    return ROOT_TEMPLATE_FILES
 
 
 @dataclass(frozen=True)
@@ -175,7 +183,7 @@ def _templates(path: Path) -> dict[str, tuple]:
     return _index(str(path.resolve()), stat.st_mtime_ns, stat.st_size)
 
 
-@lru_cache(maxsize=2)
+@lru_cache(maxsize=4)
 def _index(path: str, mtime_ns: int, size: int) -> dict[str, tuple]:
     """MapKey -> (Name, ParentTemplateId, raw Visuals entries, raw ParentRace entries).
 
@@ -199,17 +207,23 @@ def _index(path: str, mtime_ns: int, size: int) -> dict[str, tuple]:
     return templates
 
 
-def race_map(parent_template: str, path: Path = ROOT_TEMPLATES) -> RaceMap:
+def race_map(parent_template: str, path: Path | tuple[Path, ...] = ROOT_TEMPLATE_FILES) -> RaceMap:
     """Find the race maps the parent template has, walking up ParentTemplateId.
 
     The Visuals map comes from the nearest template (the parent itself first) with a non-empty
-    Equipment > Visuals; ParentRace from the nearest with non-empty ParentRace entries.
+    Equipment > Visuals; ParentRace from the nearest with non-empty ParentRace entries. With several
+    files (Shared, then SharedDev), the chain may cross between them; a template in a later file
+    replaces one with the same MapKey in an earlier file, as the game's load order does.
     """
-    path = Path(path)
-    if not path.is_file():
-        raise ValueError(f"Missing {path}. Custom meshes copy the parent template's full race map "
+    paths = [Path(path)] if isinstance(path, (str, Path)) else [Path(p) for p in path]
+    missing = [str(p) for p in paths if not p.is_file()]
+    if missing:
+        raise ValueError(f"Missing {', '.join(missing)}. Custom meshes copy the parent template's full race map "
                          f"from this local extract; nothing is guessed without it. {EXTRACT_HINT}")
-    templates = _templates(path)
+    templates = {}
+    for p in paths:
+        templates.update(_templates(p))
+    path = " + ".join(p.name for p in paths)       # for the messages below
     visuals = parents = None
     chain = []
     key = _key(parent_template)

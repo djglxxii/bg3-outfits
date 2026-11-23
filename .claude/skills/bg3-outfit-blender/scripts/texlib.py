@@ -604,6 +604,62 @@ def stitch(d, s, offset, pitch, width, duty=0.62, hole_r=0.28):
     return thread.astype(np.float32), hole.astype(np.float32)
 
 
+# ------------------------------------------------------------------------------------- knits
+
+def v_stitches(w, r, wmm, rmm, plump=None):
+    """Stocking-stitch knit at wale coordinate w and row coordinate r (in stitches): the yarn's height 0..1. Each
+    stitch is two legs leaning into a V; legs of the rows above and below overlap it. Each leg's profile is
+    (1 - q)^2 over its ellipse (q the squared elliptical radius): it eases out at the rim, where a round sqrt dome
+    rises vertically and drew 196 height steps (the Aerobics leg warmers, 2026-11-23). plump(wale, row) scales each
+    leg by its own stitch's yarn thickness: scaling by the texel's cell stepped where a neighbouring row's leg
+    reaches in."""
+    fw = (w - np.floor(w) - 0.5) * wmm
+    best = np.zeros(len(w), np.float32)
+    la = 0.62 * math.hypot(0.40 * wmm, 1.2 * rmm)
+    lc = 0.21 * wmm
+    for dr in (-1.0, 0.0, 1.0):
+        y = (r - np.floor(r) - 0.5 + dr) * rmm
+        gain = 1.0 if plump is None else plump(np.floor(w), np.floor(r) - dr)
+        for side in (-1.0, 1.0):
+            ax = np.array([side * 0.40 * wmm, 1.2 * rmm])
+            ax /= np.linalg.norm(ax)
+            dx, dy = fw - side * 0.24 * wmm, y
+            along = dx * ax[0] + dy * ax[1]
+            across = -dx * ax[1] + dy * ax[0]
+            best = np.maximum(best, gain * np.clip(1 - (along / la) ** 2 - (across / lc) ** 2, 0, 1) ** 2)
+    return best
+
+
+def purl_bumps(w, r, wmm, rmm):
+    """Reverse stocking stitch: rounded bumps across each wale, half a row apart."""
+    fw = (w - np.floor(w) - 0.5) * wmm
+    best = np.zeros(len(w), np.float32)
+    for dr in (-0.5, 0.5):
+        y = (r - np.floor(r) - 0.5 + dr) * rmm
+        best = np.maximum(best, np.clip(1 - (fw / (0.48 * wmm)) ** 2 - (y / (0.32 * rmm)) ** 2, 0, 1) ** 2)
+    return best
+
+
+def rib_knit(w, r, wmm, rmm, rib_share, seed=403):
+    """A 1x1 rib at wale coordinate w and row coordinate r (in stitches; wales wmm apart, rows rmm): knit wales
+    (V stitches, w near an odd half) stand, purl wales (bumps) sink by 2 x rib_share. The yarn's thickness varies
+    stitch to stitch (seed). Returns the height (0..1 units, before the caller's scale and any fuzz) and a 0..1
+    shade (yarn tops light, valleys dark). The rib repeats every two wales: a ring closes on its seam only with an
+    even number of wales round it. The Aerobics leg warmers' worsted rib (wales 5.16 mm, rows 3.4 mm, rib_share
+    0.45, scaled to an 11 deg mean NM tilt) passed in game (1.0.0.11)."""
+    knit_w = 0.5 + 0.5 * np.cos(np.pi * (w - 0.5))                  # 1 on a knit wale's centre, 0 on a purl's
+
+    def plump(wi, ri):                                              # stitch to stitch, the yarn varies
+        cell = np.stack([wi + 0.5, ri + 0.5, np.zeros_like(wi)], 1).astype(np.float32) * 0.731
+        return 1 + 0.14 * vnoise(cell, seed)
+    legs = v_stitches(w, r, wmm, rmm, plump)
+    bumps = purl_bumps(w, r, wmm, rmm)
+    stitch = knit_w * legs + (1 - knit_w) * 0.55 * bumps
+    h = stitch + rib_share * 2.0 * (knit_w - 1)
+    shade = np.clip(0.30 + 0.70 * stitch, 0, 1) * (0.80 + 0.20 * knit_w)
+    return h, shade
+
+
 # ------------------------------------------------------------------------------------- encode
 
 def check_finite(**arrays):

@@ -325,8 +325,11 @@ With custom meshes, the generated root template carries the parent's complete
 `Equipment > Visuals` race map and its `ParentRace` entries, not just the fitted
 bodies. Vanilla templates and Toolkit-built mods do the same
 (`docs/third-party-mod-study.md`, "Body coverage"). The builder reads the map from
-the local extract `reference/game/RootTemplates.lsx`, which this command creates
-from Shared.pak's `Public/Shared/RootTemplates/_merged.lsf`:
+the local extracts `reference/game/RootTemplates.lsx` and `RootTemplatesDev.lsx`, which
+this command creates from Shared.pak's `Public/Shared/RootTemplates/_merged.lsf` and
+`Public/SharedDev/RootTemplates/_merged.lsf`. The chain may cross between them (the
+underwear parent is in SharedDev, its root `BASE_ARMOR` in Shared); a template in both is
+SharedDev's, as the game loads it later (one template, 2026-11-23):
 
 ```powershell
 python outfit.py reference --root-templates
@@ -336,7 +339,8 @@ python outfit.py reference --root-templates
   to the nearest template with a non-empty Visuals map. It copies that map in the
   parent's order. Each fitted body's entry becomes the outfit's own visual, and
   every other race keeps the parent's vanilla visuals (often 2–4 per race). A fitted
-  race the parent doesn't list is appended.
+  race the parent doesn't list is appended. With `"keep_parent_visuals": true` in
+  `outfit.json`, a fitted race lists the outfit's visual and then the parent's.
 - **ParentRace.** This is a per-template race fallback, where the zero GUID means
   "no fallback". The entries come from the nearest template that has any, copied
   unchanged, with one exception. When a fitted race has a non-zero redirect to another
@@ -360,8 +364,9 @@ Every preset's own parent carries its map:
 | gloves | ARM_Gloves_Leather | 12 | 2 |
 | head | ARM_Helmet_Leather | 15 | 6 (DGB_F → DGB_M) |
 | cloak | ARM_Cloak | 10 | 0 |
+| underwear | Underwear_Humans_A (SharedDev) | 20 | 10 (all → none) |
 
-No later module redefines these parents or their ancestors: SharedDev, Gustav,
+No later module redefines the first nine parents or their ancestors: SharedDev, Gustav,
 GustavDev, Honour and GustavX were checked, and the Patch8 HotFix9/10 paks contain
 no root templates (2026-11-15). Elves, half-elves and tieflings are absent from all
 nine maps; they reach human visuals through `DefaultParent` in EquipmentRaces.

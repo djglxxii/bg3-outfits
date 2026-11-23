@@ -1,0 +1,37 @@
+{
+  "note": "crude test bands, not the item's art (stage1-plan.md \u00a713.3)",
+  "headband": {
+    "line_z": {
+      "front": 1.768,
+      "sides": 1.755,
+      "back": 1.722
+    },
+    "front_edges_z": [
+      1.7480000000000002,
+      1.7880000000000003
+    ],
+    "width_m": 0.04,
+    "thick_m": 0.005,
+    "gap_m": 0.002,
+    "bone": "Head_M"
+  },
+  "wristbands": {
+    "length_m": 0.075,
+    "thick_m": 0.0055,
+    "gap_m": 0.0015,
+    "groups": [
+      "Elbow_L",
+      "Elbow_R",
+      "Elbow_Twist_L",
+      "Elbow_Twist_R",
+      "ThumbFinger1_L",
+      "ThumbFinger1_R",
+      "Wrist_L",
+      "Wrist_R"
+    ]
+  },
+  "triangles": {
+    "AER_Headband": 4608,
+    "AER_Wristband": 4608
+  }
+}

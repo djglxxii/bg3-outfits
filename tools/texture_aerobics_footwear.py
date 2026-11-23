@@ -383,39 +383,6 @@ def scan(name, kind):
     return a / max(float(a.std()), 1e-6)
 
 
-def v_stitches(w, r, wmm, rmm, plump=None):
-    """Stocking-stitch knit at wale coordinate w and row coordinate r (in stitches): the yarn's height 0..1. Each
-    stitch is two legs leaning into a V; legs of the rows above and below overlap it. Each leg's profile is
-    (1 - q)^2 over its ellipse (q the squared elliptical radius): it eases out at the rim, where a round sqrt dome
-    rises vertically and drew 196 height steps (first run, 2026-11-23). plump(wale, row) scales each leg by its own
-    stitch's yarn thickness: scaling by the texel's cell stepped where a neighbouring row's leg reaches in."""
-    fw = (w - np.floor(w) - 0.5) * wmm
-    best = np.zeros(len(w), np.float32)
-    la = 0.62 * math.hypot(0.40 * wmm, 1.2 * rmm)
-    lc = 0.21 * wmm
-    for dr in (-1.0, 0.0, 1.0):
-        y = (r - np.floor(r) - 0.5 + dr) * rmm
-        gain = 1.0 if plump is None else plump(np.floor(w), np.floor(r) - dr)
-        for side in (-1.0, 1.0):
-            ax = np.array([side * 0.40 * wmm, 1.2 * rmm])
-            ax /= np.linalg.norm(ax)
-            dx, dy = fw - side * 0.24 * wmm, y
-            along = dx * ax[0] + dy * ax[1]
-            across = -dx * ax[1] + dy * ax[0]
-            best = np.maximum(best, gain * np.clip(1 - (along / la) ** 2 - (across / lc) ** 2, 0, 1) ** 2)
-    return best
-
-
-def purl_bumps(w, r, wmm, rmm):
-    """Reverse stocking stitch: rounded bumps across each wale, half a row apart."""
-    fw = (w - np.floor(w) - 0.5) * wmm
-    best = np.zeros(len(w), np.float32)
-    for dr in (-0.5, 0.5):
-        y = (r - np.floor(r) - 0.5 + dr) * rmm
-        best = np.maximum(best, np.clip(1 - (fw / (0.48 * wmm)) ** 2 - (y / (0.32 * rmm)) ** 2, 0, 1) ** 2)
-    return best
-
-
 def knit_relief(col, down, Pm, c_ref, seam_col, f031):
     """The warmer's knit height (mm before the tilt scaling) and a 0..1 shade (yarn tops light, valleys dark)."""
     k = KNIT
@@ -437,17 +404,10 @@ def knit_relief(col, down, Pm, c_ref, seam_col, f031):
     wmm, rmm = c_ref / wales, k["row_mm"]
     w = col * wales / C + 0.10 * wiggle
     r = down / rmm + 0.12 * tl.fbm(Pm, 22.0, 2, 402)
-    knit_w = 0.5 + 0.5 * np.cos(np.pi * (w - 0.5))                  # 1 on a knit wale's centre, 0 on a purl's
-    def plump(wi, ri):                                              # stitch to stitch, the yarn varies
-        cell = np.stack([wi + 0.5, ri + 0.5, np.zeros_like(wi)], 1).astype(np.float32) * 0.731
-        return 1 + 0.14 * tl.vnoise(cell, 403)
-    legs = v_stitches(w, r, wmm, rmm, plump)
-    bumps = purl_bumps(w, r, wmm, rmm)
+    rib, shade = tl.rib_knit(w, r, wmm, rmm, k["rib_share"], seed=403)
     sc = tile / 470.0
     fuzz = tl.bilinear(f031, around_mm * sc, down * sc)
-    stitch = knit_w * legs + (1 - knit_w) * 0.55 * bumps
-    h = stitch + k["rib_share"] * 2.0 * (knit_w - 1) + 0.06 * fuzz
-    shade = np.clip(0.30 + 0.70 * stitch, 0, 1) * (0.80 + 0.20 * knit_w)
+    h = rib + 0.06 * fuzz
     info = dict(wales_round=wales, wale_mm_at_cuff=round(wmm, 2), row_mm=rmm)
     return h, shade, info
 

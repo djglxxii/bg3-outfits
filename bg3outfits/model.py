@@ -19,6 +19,9 @@ PRESETS = {
     "gloves": ("ARM_Gloves_Leather", "8e34fd76-8b6d-48a5-89e3-942289bec31e", "gloves", 0.5),
     "head": ("ARM_Helmet_Leather", "c58a1f91-ec1b-49c8-96ab-d94d4be4b584", "head", 0.5),
     "cloak": ("ARM_Cloak", "a1978b4d-3d93-49ec-9a8b-d19171ed35d5", "cloak", 0.5),
+    # The Underwear slot, for accessories worn with camp clothes (a headband, jewellery). ARM_Underwear's root
+    # template, Underwear_Humans_A, is in SharedDev; its stats parent _Underwear sets Slot Underwear, Weight 0.1.
+    "underwear": ("ARM_Underwear", "d40b567d-6b66-447e-8923-2bbd0d7aea00", "underwear", 0.1),
 }
 
 # EquipmentRace Guid values from Mods/Shared[Dev]/EquipmentSettings/EquipmentRaces.lsx.
@@ -38,7 +41,13 @@ RACES = {
     "DGB_F": "6d38f246-15cb-48b5-9b85-378016a7a78e",
     "DGB_M": "9a8bbeba-850c-402f-bac5-ff15696e6497",
 }
-SLOTS = {"body": "Body", "boots": "Footwear", "gloves": "Gloves", "head": "Helmet", "cloak": "Cloak"}
+SLOTS = {"body": "Body", "boots": "Footwear", "gloves": "Gloves", "head": "Helmet", "cloak": "Cloak",
+         "underwear": "Underwear"}
+# Fields an outfit.json may leave out, with what leaving them out means.
+# keep_parent_visuals: each fitted race draws the parent's own visuals beside the item's mesh (an Underwear-slot
+# accessory keeps the vanilla underwear under it); unfitted races always draw the parent's.
+OPTIONAL = {"keep_parent_visuals": False}
+NO_ARMOR_CLASS = {"camp", "camp-boots", "gloves", "head", "cloak", "underwear"}
 SLUG = re.compile(r"[a-z][a-z0-9]*(?:-[a-z0-9]+)*\Z")
 SYMBOL = re.compile(r"[A-Za-z][A-Za-z0-9_]*\Z")
 # A Toolkit project's folder: its name plus "_" and the module UUID (DeretheeOutfit_ffa3237f-...), as the
@@ -82,7 +91,7 @@ def new_manifest(slug: str, name: str, kind: str = "camp", author: str = "djgLXX
 
 def validate(m: dict) -> dict:
     known = set(new_manifest("validation", "Validation"))
-    unknown = set(m) - known
+    unknown = set(m) - known - set(OPTIONAL)
     if unknown:
         raise ValueError("Unknown outfit.json fields: " + ", ".join(sorted(unknown)))
     missing = known - set(m)
@@ -120,8 +129,10 @@ def validate(m: dict) -> dict:
         value = m[field]
         if type(value) not in (int, float) or not math.isfinite(value) or value < 0:
             raise ValueError(f"{field} must be a finite nonnegative number")
+    if type(m.get("keep_parent_visuals", False)) is not bool:
+        raise ValueError("keep_parent_visuals must be true or false")
     if m["armor_class"] is not None:
-        if m["kind"] in {"camp", "camp-boots", "gloves", "head", "cloak"}:
+        if m["kind"] in NO_ARMOR_CLASS:
             raise ValueError("armor_class overrides are supported only on combat body armour/robes")
         if type(m["armor_class"]) is not int or not 0 <= m["armor_class"] <= 100:
             raise ValueError("armor_class must be an integer from 0 to 100, or null to inherit")

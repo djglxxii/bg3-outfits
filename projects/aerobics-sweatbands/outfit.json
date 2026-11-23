@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "module": "AerobicsSweatbands",
+  "name": "Headband and Wristbands",
+  "author": "djgLXXII",
+  "description": "A pink terry headband and wristbands. They take the Underwear slot, so wear them under camp clothes. Fitted for Body Type 1 (humans, elves, half-elves, drow and tieflings).",
+  "version": [
+    1,
+    0,
+    0,
+    0
+  ],
+  "uuid": "b4086b82-b65f-4302-8800-f544bf214d3a",
+  "template_uuid": "ff69a61b-bbd2-49cd-a9d3-65facb369f20",
+  "display_handle": "ha8e24869gfc48g47c7ga80eg35f23efa0a4e",
+  "description_handle": "h8f502bf3g5dfeg43b0g8db4g1a83c7ec7f8b",
+  "kind": "underwear",
+  "slot": "underwear",
+  "using": "ARM_Underwear",
+  "parent_template": "d40b567d-6b66-447e-8923-2bbd0d7aea00",
+  "rarity": "Uncommon",
+  "value": 1,
+  "weight": 0.1,
+  "armor_class": null,
+  "icon": "Item_ARM_Leather_3",
+  "treasure_table": "TUT_Chest_Potions",
+  "bodies": [
+    "HUM_F"
+  ]
+}

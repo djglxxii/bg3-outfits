@@ -19,7 +19,7 @@ from bg3outfits.deploy import enable_profile, disable_profile, renamed_paks
 from bg3outfits.bundle import load_bundle, members, assemble, required_bundle_paths
 from bg3outfits.generate import (write_generated, root_template, race_entries, localization, metadata, stats,
                                  gustav_dependency)
-from bg3outfits.model import new_manifest, validate, version64, create_project, load as load_manifest, RACES
+from bg3outfits.model import new_manifest, validate, version64, create_project, load as load_manifest, RACES, SLOTS
 from bg3outfits.reference import race_map, ZERO
 import bg3outfits.reference as reference_module
 from bg3outfits.icons import (icon_source, icon_files, icon_name, load_icon, scaled, sheet_index, sheet_bank,
@@ -95,6 +95,10 @@ def write_root_templates(path: Path) -> Path:
         fixture_template("ARM_Fixture_Broken", fake("ARM_Fixture_Broken"), "",
                          fixture_map("Visuals", (("not-a-guid", (fake("vis:broken"),)),), many=True)),
     ]
+    return write_templates(path, templates)
+
+
+def write_templates(path: Path, templates: list[str]) -> Path:
     path.write_text('<?xml version="1.0" encoding="utf-8"?><save><version major="4" minor="0" revision="9" build="0" />'
                     '<region id="Templates"><node id="Templates"><children>' + "".join(templates) +
                     "</children></node></region></save>", encoding="utf-8")
@@ -285,6 +289,59 @@ class OutfitTests(unittest.TestCase):
         self.assertEqual(parents, [(RACES["GTY_F"], ZERO)])
         _, parents = race_entries(inherited, {"GTY_F": fake("mine:GTY_F")})
         self.assertEqual(parents, list(FIXTURE_PARENT_RACE))
+
+    def test_race_map_crosses_files_and_the_later_file_wins(self):
+        # Shared, then SharedDev: Underwear_Humans_A is in SharedDev and its chain ends in Shared's BASE_ARMOR.
+        shared = write_root_templates(self.root / "RootTemplates.lsx")
+        dev_map = ((RACES["HUM_F"], (fake("vis:dev:HUM_F"),)),)
+        dev = write_templates(self.root / "RootTemplatesDev.lsx", [
+            fixture_template("ARM_Dev_Child", fake("ARM_Dev_Child"), MAPPED,
+                             '<node id="Slot"><attribute id="Object" type="FixedString" value="Underwear" /></node>'),
+            fixture_template("ARM_Fixture_NoMap", fake("ARM_Fixture_NoMap"), fake("BASE_Fixture"),
+                             fixture_map("Visuals", dev_map, many=True))])
+        inherited = race_map(fake("ARM_Dev_Child"), (shared, dev))
+        self.assertEqual((inherited.visuals_from, inherited.visuals), ("ARM_Fixture_Map", FIXTURE_VISUALS))
+        with self.assertRaisesRegex(ValueError, "not in RootTemplates.lsx"):
+            race_map(fake("ARM_Dev_Child"), shared)
+        # A template in both files is the later file's, as the game loads SharedDev after Shared.
+        self.assertEqual(race_map(fake("ARM_Fixture_NoMap"), (shared, dev)).visuals, dev_map)
+        with self.assertRaisesRegex(ValueError, "Equipment > Visuals"):
+            race_map(fake("ARM_Fixture_NoMap"), shared)
+        with self.assertRaisesRegex(ValueError, r"Missing .*absent\.lsx.*reference --root-templates"):
+            race_map(MAPPED, (shared, self.root / "absent.lsx"))
+
+    def test_underwear_accessory_has_no_armour_and_draws_in_the_underwear_slot(self):
+        manifest = new_manifest("band", "Band", "underwear")
+        self.assertEqual((manifest["slot"], SLOTS[manifest["slot"]], manifest["weight"]), ("underwear", "Underwear", 0.1))
+        self.assertEqual(manifest["parent_template"], "d40b567d-6b66-447e-8923-2bbd0d7aea00")
+        result = stats(manifest)
+        self.assertIn('using "ARM_Underwear"', result)
+        for field in ("Slot", "ArmorType", "ArmorClass"):
+            self.assertNotIn(f'data "{field}"', result)
+        manifest["armor_class"] = 1
+        with self.assertRaisesRegex(ValueError, "combat"):
+            validate(manifest)
+
+    def test_keep_parent_visuals_lists_the_items_visual_then_the_parents(self):
+        self.assertNotIn("keep_parent_visuals", self.manifest)       # optional: older manifests stay valid
+        self.manifest.update(parent_template=MAPPED, keep_parent_visuals=True)
+        validate(self.manifest)
+        project = create_project(self.root / "coat", self.manifest)
+        mine = {"HUM_M": fake("mine:HUM_M"), "DGB_F": fake("mine:DGB_F")}
+        src = write_generated(project, self.manifest, DEP, mine,
+                              root_templates=write_root_templates(self.root / "RootTemplates.lsx"))
+        template = ET.parse(src / f'Public/AshCourtCoat/RootTemplates/{self.manifest["template_uuid"]}.lsx').getroot()
+        visuals, parents = race_maps(template)
+        # HUM_M draws its own mesh and both of the parent's; races not fitted keep the parent's; DGB_F, which the
+        # parent doesn't list, has only its own.
+        self.assertEqual(visuals, [(RACES["HUM_M"], [mine["HUM_M"], *FIXTURE_VISUALS[0][1]]),
+                                   (RACES["HUM_F"], list(FIXTURE_VISUALS[1][1])),
+                                   (RACES["GTY_F"], list(FIXTURE_VISUALS[2][1])), (RACES["DGB_F"], [mine["DGB_F"]])])
+        self.assertEqual(parents, [(RACES["GTY_F"], ZERO)])
+        for value in ("yes", 1, None):
+            self.manifest["keep_parent_visuals"] = value
+            with self.subTest(value=value), self.assertRaisesRegex(ValueError, "keep_parent_visuals"):
+                validate(self.manifest)
 
     def test_race_map_failures_name_the_problem_and_keep_src(self):
         fixture = write_root_templates(self.root / "RootTemplates.lsx")

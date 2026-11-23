@@ -8,7 +8,7 @@ from .model import validate, version64, RACES
 from .xmlio import save, node, attr, translated, write, attributes
 from .material import assign_preset, settings as material_settings
 from .loot import settings as loot_settings, container_template, container_stats, treasure_tables
-from .reference import ROOT_TEMPLATES, ZERO, RaceMap, race_map
+from .reference import ROOT_TEMPLATE_FILES, ZERO, RaceMap, race_map
 from .icons import icon_source, icon_name, container_icon_source, container_icon_name
 from .logo import logo_source, NAME as LOGO_NAME
 from .imagemeta import clean_bytes
@@ -84,17 +84,20 @@ def localization(m: dict, loot=None) -> ET.Element:
     return document
 
 
-def race_entries(inherited: RaceMap, visuals: dict[str, str]) -> tuple[list, list]:
+def race_entries(inherited: RaceMap, visuals: dict[str, str], keep_parent: bool = False) -> tuple[list, list]:
     """The parent's full race maps, with each fitted body's entry replaced by its own visual.
 
     Toolkit-built mods and vanilla templates both carry a complete map rather than only the
     races they change. Unfitted races keep the parent's visuals; fitted races missing from the
-    parent's map are appended. ParentRace entries are copied, except a non-zero fallback for a
-    fitted race: vanilla never pairs a race's own visual with a redirect to another race.
+    parent's map are appended. With keep_parent, a fitted race lists its own visual and then the
+    parent's (vanilla maps often give one race several visuals). ParentRace entries are copied,
+    except a non-zero fallback for a fitted race: vanilla never pairs a race's own visual with a
+    redirect to another race.
     """
     fitted = {RACES[body]: visual for body, visual in visuals.items()}
     listed = {race for race, _ in inherited.visuals}
-    entries = [(race, (fitted[race],) if race in fitted else values) for race, values in inherited.visuals]
+    entries = [(race, (fitted[race], *(values if keep_parent else ())) if race in fitted else values)
+               for race, values in inherited.visuals]
     entries += [(race, (visual,)) for race, visual in fitted.items() if race not in listed]
     parents = [(race, parent) for race, parent in inherited.parent_race if race not in fitted or parent == ZERO]
     return entries, parents
@@ -118,7 +121,7 @@ def root_template(m: dict, visuals: dict[str, str] | None = None, *, dye_preset=
     if visuals:
         # VisualTemplate is the dropped/world item, not the equipped garment.
         # Keep the parent's folded clothes/shoe visual and physics together.
-        entries, parents = race_entries(inherited, visuals)
+        entries, parents = race_entries(inherited, visuals, m.get("keep_parent_visuals", False))
         mappings = node(equipment, "Visuals")
         for race, values in entries:
             obj = node(mappings, "Object", key="MapKey")
@@ -144,7 +147,7 @@ def stats(m: dict) -> str:
 
 
 def write_generated(project: Path, m: dict, dep: dict, visuals: dict | None = None, *,
-                    root_templates: Path = ROOT_TEMPLATES) -> Path:
+                    root_templates: Path | tuple[Path, ...] = ROOT_TEMPLATE_FILES) -> Path:
     validate(m)
     # Look the parent map up before touching src/, so a missing extract leaves it as it was.
     inherited = race_map(m["parent_template"], root_templates) if visuals else None

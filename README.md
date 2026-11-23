@@ -19,9 +19,12 @@ python outfit.py list projects/ash-court-coat/dist/AshCourtCoat.pak
 ```
 
 Choose `--kind leather`, `chainmail`, `plate` or `robe` for combat body armour.
-Other presets are `camp-boots`, `gloves`, `head` and `cloak`. Every preset inherits
+Other presets are `camp-boots`, `gloves`, `head`, `cloak` and `underwear` (an accessory
+in the Underwear slot, such as a headband worn with camp clothes). Every preset inherits
 a stats entry and item template checked against this installation's vanilla data.
-Camp clothes inherit the vanity slot and have no armour class. Combat armour
+Camp clothes and underwear inherit their slot and have no armour class. Set
+`"keep_parent_visuals": true` in `outfit.json` to draw the parent's own visual beside the
+item's mesh on each fitted body (an Underwear accessory keeps the vanilla underwear). Combat armour
 inherits its parent's AC, proficiency and effects; `armor_class` optionally overrides
 the AC for combat body items.
 
@@ -92,8 +95,9 @@ have been left in place.
 
 With custom meshes, the generated root template copies the parent template's full
 race→visual map, replacing only the bodies you fitted. Unfitted races should then
-show the parent's vanilla look; that is not yet tested in game. The map comes from the local `reference/game/RootTemplates.lsx`
-(`python outfit.py reference --root-templates`); the build stops if it is missing.
+show the parent's vanilla look; that is not yet tested in game. The map comes from the local
+`reference/game/RootTemplates.lsx` and `RootTemplatesDev.lsx` (Shared's and SharedDev's,
+`python outfit.py reference --root-templates`); the build stops if either is missing.
 
 `build` generates LSX/localization/stats, converts supplied meshes and textures,
 compiles public LSX to LSF and localization to LOCA, then packs and checks every

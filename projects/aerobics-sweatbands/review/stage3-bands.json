@@ -1,0 +1,238 @@
+{
+  "stage": "3 (model)",
+  "headband": {
+    "line_z": {
+      "front": 1.768,
+      "sides": 1.755,
+      "back": 1.722
+    },
+    "width_mm": 40.0,
+    "thick_mm": 5.0,
+    "gap_mm": 1.5,
+    "margin_mm": 1.5,
+    "segments": 96,
+    "triangles": 4992,
+    "heads": [
+      {
+        "head": "ELF_F_NKD_Head_A",
+        "sink_mm": 0.75,
+        "under_outer_face_mm": 4.25,
+        "front_float_mm": 3.27
+      },
+      {
+        "head": "ELF_F_NKD_Head_B",
+        "sink_mm": -1.39,
+        "under_outer_face_mm": 6.39,
+        "front_float_mm": 3.84
+      },
+      {
+        "head": "ELF_F_NKD_Head_C",
+        "sink_mm": -0.94,
+        "under_outer_face_mm": 5.94,
+        "front_float_mm": 3.22
+      },
+      {
+        "head": "ELF_F_NKD_Head_D",
+        "sink_mm": -0.96,
+        "under_outer_face_mm": 5.96,
+        "front_float_mm": 3.22
+      },
+      {
+        "head": "ELF_F_NKD_Head_E",
+        "sink_mm": -0.8,
+        "under_outer_face_mm": 5.8,
+        "front_float_mm": 3.53
+      },
+      {
+        "head": "ELF_F_NKD_Head_F",
+        "sink_mm": 0.14,
+        "under_outer_face_mm": 4.86,
+        "front_float_mm": 3.87
+      },
+      {
+        "head": "ELF_F_NKD_Head_G",
+        "sink_mm": 0.42,
+        "under_outer_face_mm": 4.58,
+        "front_float_mm": 3.61
+      },
+      {
+        "head": "ELF_F_NKD_Head_H",
+        "sink_mm": -1.08,
+        "under_outer_face_mm": 6.08,
+        "front_float_mm": 3.22
+      },
+      {
+        "head": "HEL_F_NKD_Head_A",
+        "sink_mm": -0.88,
+        "under_outer_face_mm": 5.88,
+        "front_float_mm": 3.37
+      },
+      {
+        "head": "HEL_F_NKD_Head_B",
+        "sink_mm": 2.44,
+        "under_outer_face_mm": 2.56,
+        "front_float_mm": 2.78
+      },
+      {
+        "head": "HEL_F_NKD_Head_C",
+        "sink_mm": -0.79,
+        "under_outer_face_mm": 5.79,
+        "front_float_mm": 3.71
+      },
+      {
+        "head": "HEL_F_NKD_Head_D",
+        "sink_mm": -1.5,
+        "under_outer_face_mm": 6.5,
+        "front_float_mm": 4.49
+      },
+      {
+        "head": "HEL_F_NKD_Head_E",
+        "sink_mm": -0.7,
+        "under_outer_face_mm": 5.7,
+        "front_float_mm": 3.58
+      },
+      {
+        "head": "HEL_F_NKD_Head_F",
+        "sink_mm": 1.49,
+        "under_outer_face_mm": 3.51,
+        "front_float_mm": 2.68
+      },
+      {
+        "head": "HEL_F_NKD_Head_G",
+        "sink_mm": -0.66,
+        "under_outer_face_mm": 5.66,
+        "front_float_mm": 3.39
+      },
+      {
+        "head": "HUM_F_NKD_Head_B",
+        "sink_mm": -1.5,
+        "under_outer_face_mm": 6.5,
+        "front_float_mm": 3.77
+      },
+      {
+        "head": "HUM_F_NKD_Head_C",
+        "sink_mm": 0.64,
+        "under_outer_face_mm": 4.36,
+        "front_float_mm": 3.22
+      },
+      {
+        "head": "HUM_F_NKD_Head_D",
+        "sink_mm": -0.45,
+        "under_outer_face_mm": 5.45,
+        "front_float_mm": 2.93
+      },
+      {
+        "head": "HUM_F_NKD_Head_E",
+        "sink_mm": -0.51,
+        "under_outer_face_mm": 5.51,
+        "front_float_mm": 3.3
+      },
+      {
+        "head": "HUM_F_NKD_Head_F",
+        "sink_mm": -0.25,
+        "under_outer_face_mm": 5.25,
+        "front_float_mm": 3.41
+      },
+      {
+        "head": "HUM_F_NKD_Head_G",
+        "sink_mm": -0.14,
+        "under_outer_face_mm": 5.14,
+        "front_float_mm": 3.38
+      },
+      {
+        "head": "HUM_F_NKD_Head_H",
+        "sink_mm": 0.04,
+        "under_outer_face_mm": 4.96,
+        "front_float_mm": 3.28
+      },
+      {
+        "head": "HUM_F_NKD_Head_I",
+        "sink_mm": 0.6,
+        "under_outer_face_mm": 4.4,
+        "front_float_mm": 3.22
+      },
+      {
+        "head": "HUM_F_NKD_Head_J",
+        "sink_mm": 2.2,
+        "under_outer_face_mm": 2.8,
+        "front_float_mm": 3.26
+      },
+      {
+        "head": "HUM_F_NKD_Head_K",
+        "sink_mm": -1.22,
+        "under_outer_face_mm": 6.22,
+        "front_float_mm": 4.94
+      },
+      {
+        "head": "TIF_F_NKD_Head_A",
+        "sink_mm": 3.5,
+        "under_outer_face_mm": 1.5,
+        "front_float_mm": 4.31
+      },
+      {
+        "head": "TIF_F_NKD_Head_B",
+        "sink_mm": 3.49,
+        "under_outer_face_mm": 1.51,
+        "front_float_mm": 3.21
+      },
+      {
+        "head": "TIF_F_NKD_Head_C",
+        "sink_mm": 3.5,
+        "under_outer_face_mm": 1.5,
+        "front_float_mm": 3.42
+      },
+      {
+        "head": "TIF_F_NKD_Head_D",
+        "sink_mm": 3.49,
+        "under_outer_face_mm": 1.51,
+        "front_float_mm": 3.97
+      },
+      {
+        "head": "TIF_F_NKD_Head_E",
+        "sink_mm": 3.36,
+        "under_outer_face_mm": 1.64,
+        "front_float_mm": 3.78
+      },
+      {
+        "head": "TIF_F_NKD_Head_F",
+        "sink_mm": 3.38,
+        "under_outer_face_mm": 1.62,
+        "front_float_mm": 3.4
+      }
+    ],
+    "worst_sink_mm": 3.5,
+    "largest_front_float_mm": 4.94,
+    "ear_points_inside": {}
+  },
+  "wristbands": {
+    "length_mm": 75.0,
+    "thick_mm": 5.5,
+    "gap_mm": 1.5,
+    "smallest_field_gap_mm": 1.5,
+    "clearance_to_body_mm": 1.16,
+    "segments": 48,
+    "triangles": 6528
+  },
+  "crossings": {
+    "self": {
+      "AER_Headband": 0,
+      "AER_Wristband": 0
+    },
+    "between": {}
+  },
+  "texels_per_metre_2048": 3300,
+  "uv_blocks": {
+    "headband": [
+      0.02,
+      0.832310642543034,
+      0.972325214415033,
+      0.97
+    ],
+    "wristbands": [
+      0.02,
+      0.02,
+      0.3311411555672468,
+      0.27136063695266255
+    ]
+  }
+}

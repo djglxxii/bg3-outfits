@@ -18,12 +18,15 @@ there: Cycles draws a near-clip section as the inside of a closed solid. --grey=
 the albedo's luminance times f (0.5 is about the user's dark test dye), so folds and lines show as they do in game.
 --light=front swaps the three-light rig for a small key just above the camera (the in-game character panel);
 --light=feet lowers it onto the feet and lower legs, with a faint light from below for the tread (the footwear);
+--light=head raises it to the head (the sweatbands);
 --light=even lights the waist and the feet alike (two suns and a brighter world), to compare two items' colours;
 --textured2=<dir> --pm2=<PM.png> --pieces2=<a,b,...> puts a second item's maps on those pieces (--panels=belt-shoes);
 --body-cloth gives the bare body the cloth's grey gloss (pass --pieces without the garment to see its shape).
 --plain=<roughness> draws the pieces with no maps at all (a generator's unsaved result has no UVs yet).
 --select=<name>[|<name>] renders only the panels whose names contain one of these; --denoise=0 turns Cycles'
 denoiser off (with more --samples, to tell a denoiser smudge from the maps).
+--head=<stem> adds one of the heads the HUM_F fit is worn with (reference/game/workbench/build-aerobics-sweatbands/heads/
+<stem>.gltf: its face and ears), treated like the body (the sweatbands: --panels=sweatbands --head=HUM_F_NKD_Head_B).
 --cut-body=150[,36] deletes the body's faces wholly in those hide-region codes (150 feet, 36 shins), as the item's
 masks hide them in game (the sneakers: --panels=sneakers --cut-body=150; the warmers: --panels=warmers
 --cut-body=150,36).
@@ -295,6 +298,29 @@ PANEL_SETS = {
         ("shoe, outer side", (1, 0.0, 0.12), (0.10, 0.03, 0.08), 0.26, (420, 420), "MATERIAL"),
         ("lacing and padded top", (0.3, 1, 0.6), (0.10, 0.04, 0.16), 0.12, (420, 420), "MATERIAL"),
     ],
+    # The sweatbands (stage 6, with --head=HUM_F_NKD_Head_B --textured=... --light=head): the headband on the head,
+    # the left wristband in the A-pose
+    "sweatbands": [
+        ("head, front", (0, 1, 0), (0, 0.0, 1.745), 0.29, (420, 420), "MATERIAL"),
+        ("head, three-quarter", (0.75, 0.7, 0.1), (0, 0.0, 1.745), 0.29, (420, 420), "MATERIAL"),
+        ("head, back three-quarter", (0.75, -0.7, 0.1), (0, 0.0, 1.745), 0.29, (420, 420), "MATERIAL"),
+        ("headband, close", (0.2, 1, 0.1), (0.0, 0.07, 1.77), 0.09, (420, 420), "MATERIAL"),
+        ("wrist, back of hand", (0, 0.15, 1), (0.535, 0.006, 1.22), 0.17, (420, 420), "MATERIAL"),
+        ("wrist, thumb side", (0, 1, 0.15), (0.535, 0.006, 1.22), 0.17, (420, 420), "MATERIAL"),
+        ("wrist, palm side (seam)", (0, 0.15, -1), (0.535, 0.006, 1.22), 0.17, (420, 420), "MATERIAL"),
+        ("wristband, close", (0.25, 0.6, 1), (0.53, 0.01, 1.235), 0.075, (420, 420), "MATERIAL"),
+    ],
+    # The sweatbands' surface candidates, one row per material (2026-11-23, in game the knit read "like rubber"; the
+    # user: "more of a fuzzy material"): close, at the seams, and from about play distance (1.9 mm a pixel)
+    "sweatbands-compare": [
+        ("headband, three-quarter", (0.75, 0.7, 0.1), (0, 0.0, 1.745), 0.29, (360, 360), "MATERIAL"),
+        ("headband, close", (0.2, 1, 0.1), (0.0, 0.07, 1.77), 0.09, (360, 360), "MATERIAL"),
+        ("headband, back (seam)", (0, -1, 0.1), (0, -0.08, 1.735), 0.12, (360, 360), "MATERIAL"),
+        ("wrist, thumb side", (0, 1, 0.15), (0.535, 0.006, 1.22), 0.17, (360, 360), "MATERIAL"),
+        ("wristband, close", (0.25, 0.6, 1), (0.53, 0.01, 1.235), 0.075, (360, 360), "MATERIAL"),
+        ("wrist, palm side (seam)", (0, 0.15, -1), (0.535, 0.006, 1.22), 0.17, (360, 360), "MATERIAL"),
+        ("at a distance", (0.6, 1, 0.15), (0.28, 0.0, 1.47), 0.70, (360, 360), "MATERIAL"),
+    ],
     # Stage 6, with --textured=<dir> --pm=<PM.png>: the maps on the garment.
     "textured": [
         ("front", (0, 1, 0), (0, 0, 1.22), 0.72, (400, 620), "MATERIAL"),
@@ -347,8 +373,19 @@ def render_in_blender(o):
         views = [v for v in views if any(s in v[0] for s in o["select"].split("|"))]
     scene = bpy.context.scene
     body = bpy.data.objects["HUM_F_NKD_Body_A_Mesh"]
+    skins = [body]                                  # the body, and a head with --head
+    if o.get("head"):
+        before = set(bpy.data.objects)
+        bpy.ops.import_scene.gltf(filepath=str(ROOT / "reference/game/workbench/build-aerobics-sweatbands/heads"
+                                               / f"{o['head']}.gltf"))
+        keep = {f"{o['head']}_Mesh", f"{o['head']}_Ears_Mesh"}
+        for ob in [ob for ob in bpy.data.objects if ob not in before]:
+            if ob.name in keep:
+                skins.append(ob)
+            elif ob.type == "MESH":
+                bpy.data.objects.remove(ob, do_unlink=True)
     for ob in scene.objects:
-        ob.hide_render = ob.type == "MESH" and ob is not body and ob not in pieces
+        ob.hide_render = ob.type == "MESH" and ob not in skins and ob not in pieces
     scene.render.engine = "BLENDER_WORKBENCH"
     sh = scene.display.shading
     sh.light = "STUDIO"
@@ -386,7 +423,7 @@ def render_in_blender(o):
         bm.to_mesh(body.data)
         bm.free()
         print("OUT cut", len(gone), "body faces in codes", cut_codes)
-    for slot in body.material_slots:
+    for slot in (sl for ob_ in skins for sl in ob_.material_slots):
         if slot.material:
             slot.material.diffuse_color = skin
 
@@ -395,27 +432,15 @@ def render_in_blender(o):
         # every piece gets a checker of <cells> squares across the map, its squares tinted by which eighth of the
         # map they lie in (render_dorothy_review.py): even squares mean even density, squares that don't line up
         # mark a UV seam
-        n = 2048
-        yy, xx = np.mgrid[0:n, 0:n]
-        odd = ((xx * checker_cells // n + yy * checker_cells // n) % 2).astype(np.float32)
-        h = ((xx * 8 // n) + (yy * 8 // n) * 3) % 8 / 8.0
-        rgb = np.stack([0.55 + 0.4 * np.cos(2 * np.pi * (h + k / 3)) for k in range(3)], axis=-1)
-        rgba = np.concatenate([rgb * (0.45 + 0.55 * odd)[..., None], np.ones((n, n, 1))], axis=-1)
-        img = bpy.data.images.new("AER_ReviewChecker", n, n, alpha=False)
-        img.colorspace_settings.name = "sRGB"
-        img.pixels.foreach_set(rgba.astype(np.float32).ravel())
-        checker = bpy.data.materials.new("AER_ReviewChecker")
-        checker.use_nodes = True
-        node = checker.node_tree.nodes.new("ShaderNodeTexImage")
-        node.image = img
-        node.interpolation = "Closest"
-        checker.node_tree.nodes.active = node
+        sys.path.insert(0, str(ROOT / ".claude/skills/bg3-outfit-blender/scripts"))
+        import uvlib
+        checker = uvlib.checker_material("AER_ReviewChecker", checker_cells)
         for ob in pieces:
             for slot in ob.material_slots:
                 slot.material = checker
         plain = bpy.data.materials.new("AER_ReviewSkin")   # texture mode would draw the body's own images
         plain.diffuse_color = skin
-        for slot in body.material_slots:
+        for slot in (sl for ob_ in skins for sl in ob_.material_slots):
             slot.material = plain
 
     textured = o.get("textured")
@@ -477,7 +502,7 @@ def render_in_blender(o):
             # the bare body in the cloth's grey gloss (roughness 0.45), to show which highlights its own shape makes
             b.inputs["Base Color"].default_value = (0.1, 0.1, 0.1, 1.0)
             b.inputs["Roughness"].default_value = 0.45
-        for slot in body.material_slots:
+        for slot in (sl for ob_ in skins for sl in ob_.material_slots):
             slot.material = sk
         scene.render.engine = "CYCLES"
         scene.cycles.device = "CPU"
@@ -492,6 +517,11 @@ def render_in_blender(o):
             # the in-game character panel: a small key just above the camera, highlights on the front of the torso
             rig = (("key", (0.15, 1.5, 1.45), 30.0, 0.35), ("fill", (-1.0, 0.8, 1.2), 6.0, 0.8),
                    ("rim", (0.2, -1.2, 1.4), 15.0, 0.8))
+        if o.get("light") == "head":
+            # the same three lights, raised to the head (the sweatbands: headband and wrists both lit from above)
+            rig = (("key", (0.9, 0.9, 2.1), 40.0, 0.8), ("fill", (-1.0, 0.6, 1.8), 12.0, 0.8),
+                   ("rim", (0.2, -1.2, 2.0), 25.0, 0.8))
+            aim = (0, 0, 1.55)
         if o.get("light") == "feet":
             # the same three lights, lowered and aimed at the feet and lower legs (the footwear)
             rig = (("key", (0.9, 0.9, 0.75), 30.0, 0.8), ("fill", (-1.0, 0.6, 0.45), 9.0, 0.8),

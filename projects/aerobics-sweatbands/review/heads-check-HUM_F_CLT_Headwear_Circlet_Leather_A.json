@@ -1,0 +1,284 @@
+{
+  "band": "HUM_F_CLT_Headwear_Circlet_Leather_A_Mesh",
+  "heads": [
+    {
+      "head": "ELF_F_NKD_Head_A",
+      "head_m_offset_mm": 0.0,
+      "skull_crossings": 220,
+      "ear_crossings": 4,
+      "band_to_skull_mm": 0.01,
+      "ears_into_band_span_mm": 10.4,
+      "ear_top_z": 1.7539
+    },
+    {
+      "head": "ELF_F_NKD_Head_B",
+      "head_m_offset_mm": 0.0,
+      "skull_crossings": 255,
+      "ear_crossings": 61,
+      "band_to_skull_mm": 0.01,
+      "ears_into_band_span_mm": 10.6,
+      "ear_top_z": 1.7502
+    },
+    {
+      "head": "ELF_F_NKD_Head_C",
+      "head_m_offset_mm": 0.0,
+      "skull_crossings": 227,
+      "ear_crossings": 0,
+      "band_to_skull_mm": 0.01,
+      "ears_into_band_span_mm": 10.1,
+      "ear_top_z": 1.7445
+    },
+    {
+      "head": "ELF_F_NKD_Head_D",
+      "head_m_offset_mm": 0.0,
+      "skull_crossings": 296,
+      "ear_crossings": 16,
+      "band_to_skull_mm": 0.0,
+      "ears_into_band_span_mm": 10.5,
+      "ear_top_z": 1.7464
+    },
+    {
+      "head": "ELF_F_NKD_Head_E",
+      "head_m_offset_mm": 0.0,
+      "skull_crossings": 289,
+      "ear_crossings": 8,
+      "band_to_skull_mm": 0.01,
+      "ears_into_band_span_mm": 10.3,
+      "ear_top_z": 1.7453
+    },
+    {
+      "head": "ELF_F_NKD_Head_F",
+      "head_m_offset_mm": 0.0,
+      "skull_crossings": 294,
+      "ear_crossings": 24,
+      "band_to_skull_mm": 0.01,
+      "ears_into_band_span_mm": 9.2,
+      "ear_top_z": 1.7495
+    },
+    {
+      "head": "ELF_F_NKD_Head_G",
+      "head_m_offset_mm": 0.0,
+      "skull_crossings": 220,
+      "ear_crossings": 29,
+      "band_to_skull_mm": 0.03,
+      "ears_into_band_span_mm": 10.8,
+      "ear_top_z": 1.734
+    },
+    {
+      "head": "ELF_F_NKD_Head_H",
+      "head_m_offset_mm": 0.0,
+      "skull_crossings": 227,
+      "ear_crossings": 26,
+      "band_to_skull_mm": 0.01,
+      "ears_into_band_span_mm": 10.0,
+      "ear_top_z": 1.7511
+    },
+    {
+      "head": "HEL_F_NKD_Head_A",
+      "head_m_offset_mm": 0.0,
+      "skull_crossings": 205,
+      "ear_crossings": 0,
+      "band_to_skull_mm": 0.01,
+      "ears_into_band_span_mm": 10.6,
+      "ear_top_z": 1.7319
+    },
+    {
+      "head": "HEL_F_NKD_Head_B",
+      "head_m_offset_mm": 0.0,
+      "skull_crossings": 373,
+      "ear_crossings": 33,
+      "band_to_skull_mm": 0.01,
+      "ears_into_band_span_mm": 10.8,
+      "ear_top_z": 1.7315
+    },
+    {
+      "head": "HEL_F_NKD_Head_C",
+      "head_m_offset_mm": 0.0,
+      "skull_crossings": 221,
+      "ear_crossings": 0,
+      "band_to_skull_mm": 0.01,
+      "ears_into_band_span_mm": 10.3,
+      "ear_top_z": 1.7376
+    },
+    {
+      "head": "HEL_F_NKD_Head_D",
+      "head_m_offset_mm": 0.0,
+      "skull_crossings": 222,
+      "ear_crossings": 0,
+      "band_to_skull_mm": 0.01,
+      "ears_into_band_span_mm": 10.9,
+      "ear_top_z": 1.7339
+    },
+    {
+      "head": "HEL_F_NKD_Head_E",
+      "head_m_offset_mm": 0.0,
+      "skull_crossings": 221,
+      "ear_crossings": 0,
+      "band_to_skull_mm": 0.01,
+      "ears_into_band_span_mm": 10.6,
+      "ear_top_z": 1.7384
+    },
+    {
+      "head": "HEL_F_NKD_Head_F",
+      "head_m_offset_mm": 0.0,
+      "skull_crossings": 345,
+      "ear_crossings": 0,
+      "band_to_skull_mm": 0.01,
+      "ears_into_band_span_mm": 9.7,
+      "ear_top_z": 1.7328
+    },
+    {
+      "head": "HEL_F_NKD_Head_G",
+      "head_m_offset_mm": 0.0,
+      "skull_crossings": 169,
+      "ear_crossings": 0,
+      "band_to_skull_mm": 0.0,
+      "ears_into_band_span_mm": 10.9,
+      "ear_top_z": 1.7313
+    },
+    {
+      "head": "HUM_F_NKD_Head_B",
+      "head_m_offset_mm": 0.0,
+      "skull_crossings": 279,
+      "ear_crossings": 0,
+      "band_to_skull_mm": 0.01,
+      "ears_into_band_span_mm": 4.4,
+      "ear_top_z": 1.7275
+    },
+    {
+      "head": "HUM_F_NKD_Head_C",
+      "head_m_offset_mm": 0.0,
+      "skull_crossings": 231,
+      "ear_crossings": 0,
+      "band_to_skull_mm": 0.01,
+      "ears_into_band_span_mm": 1.6,
+      "ear_top_z": 1.7246
+    },
+    {
+      "head": "HUM_F_NKD_Head_D",
+      "head_m_offset_mm": 0.0,
+      "skull_crossings": 253,
+      "ear_crossings": 28,
+      "band_to_skull_mm": 0.01,
+      "ears_into_band_span_mm": 2.5,
+      "ear_top_z": 1.7269
+    },
+    {
+      "head": "HUM_F_NKD_Head_E",
+      "head_m_offset_mm": 0.0,
+      "skull_crossings": 278,
+      "ear_crossings": 39,
+      "band_to_skull_mm": 0.01,
+      "ears_into_band_span_mm": 4.2,
+      "ear_top_z": 1.7285
+    },
+    {
+      "head": "HUM_F_NKD_Head_F",
+      "head_m_offset_mm": 0.0,
+      "skull_crossings": 232,
+      "ear_crossings": 30,
+      "band_to_skull_mm": 0.01,
+      "ears_into_band_span_mm": 3.3,
+      "ear_top_z": 1.7264
+    },
+    {
+      "head": "HUM_F_NKD_Head_G",
+      "head_m_offset_mm": 0.0,
+      "skull_crossings": 237,
+      "ear_crossings": 18,
+      "band_to_skull_mm": 0.01,
+      "ears_into_band_span_mm": 5.5,
+      "ear_top_z": 1.7285
+    },
+    {
+      "head": "HUM_F_NKD_Head_H",
+      "head_m_offset_mm": 0.0,
+      "skull_crossings": 225,
+      "ear_crossings": 46,
+      "band_to_skull_mm": 0.01,
+      "ears_into_band_span_mm": 3.8,
+      "ear_top_z": 1.7284
+    },
+    {
+      "head": "HUM_F_NKD_Head_I",
+      "head_m_offset_mm": 0.0,
+      "skull_crossings": 233,
+      "ear_crossings": 27,
+      "band_to_skull_mm": 0.01,
+      "ears_into_band_span_mm": 3.3,
+      "ear_top_z": 1.7264
+    },
+    {
+      "head": "HUM_F_NKD_Head_J",
+      "head_m_offset_mm": 0.0,
+      "skull_crossings": 253,
+      "ear_crossings": 0,
+      "band_to_skull_mm": 0.01,
+      "ears_into_band_span_mm": 2.5,
+      "ear_top_z": 1.7258
+    },
+    {
+      "head": "HUM_F_NKD_Head_K",
+      "head_m_offset_mm": 0.0,
+      "skull_crossings": 284,
+      "ear_crossings": 27,
+      "band_to_skull_mm": 0.02,
+      "ears_into_band_span_mm": 2.6,
+      "ear_top_z": 1.7269
+    },
+    {
+      "head": "TIF_F_NKD_Head_A",
+      "head_m_offset_mm": 0.0,
+      "skull_crossings": 244,
+      "ear_crossings": 59,
+      "band_to_skull_mm": 0.01,
+      "ears_into_band_span_mm": 10.9,
+      "ear_top_z": 1.7425
+    },
+    {
+      "head": "TIF_F_NKD_Head_B",
+      "head_m_offset_mm": 0.0,
+      "skull_crossings": 262,
+      "ear_crossings": 55,
+      "band_to_skull_mm": 0.01,
+      "ears_into_band_span_mm": 10.8,
+      "ear_top_z": 1.7349
+    },
+    {
+      "head": "TIF_F_NKD_Head_C",
+      "head_m_offset_mm": 0.0,
+      "skull_crossings": 271,
+      "ear_crossings": 17,
+      "band_to_skull_mm": 0.01,
+      "ears_into_band_span_mm": 10.1,
+      "ear_top_z": 1.7382
+    },
+    {
+      "head": "TIF_F_NKD_Head_D",
+      "head_m_offset_mm": 0.0,
+      "skull_crossings": 277,
+      "ear_crossings": 23,
+      "band_to_skull_mm": 0.01,
+      "ears_into_band_span_mm": 10.7,
+      "ear_top_z": 1.7323
+    },
+    {
+      "head": "TIF_F_NKD_Head_E",
+      "head_m_offset_mm": 0.0,
+      "skull_crossings": 227,
+      "ear_crossings": 0,
+      "band_to_skull_mm": 0.01,
+      "ears_into_band_span_mm": 10.3,
+      "ear_top_z": 1.7407
+    },
+    {
+      "head": "TIF_F_NKD_Head_F",
+      "head_m_offset_mm": 0.0,
+      "skull_crossings": 238,
+      "ear_crossings": 19,
+      "band_to_skull_mm": 0.01,
+      "ears_into_band_span_mm": 9.9,
+      "ear_top_z": 1.733
+    }
+  ]
+}

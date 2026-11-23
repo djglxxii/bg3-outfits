@@ -1,0 +1,92 @@
+{
+ "size": 2048,
+ "margin_px": 8,
+ "density_relative": {
+  "outer": 1.0,
+  "edge": 1.0,
+  "inner": 1.0
+ },
+ "pieces": {
+  "AER_Headband": {
+   "rows": 26,
+   "row_groups": "iiiiieeeooooooooooeeeiiiii",
+   "row_vote_unanimous": 22,
+   "faces": 2496,
+   "laid": 2496,
+   "by_group": {
+    "outer": 960,
+    "edge": 576,
+    "inner": 960
+   },
+   "block_px": [
+    41.0,
+    1704.6,
+    1991.3,
+    1986.6
+   ]
+  },
+  "AER_Wristband": {
+   "rows": 34,
+   "row_groups": "iiiiiiieeeooooooooooooooeeeiiiiiii",
+   "row_vote_unanimous": 34,
+   "faces": 3264,
+   "laid": 1632,
+   "by_group": {
+    "outer": 1344,
+    "edge": 576,
+    "inner": 1344
+   },
+   "block_px": [
+    41.0,
+    41.0,
+    678.2,
+    555.7
+   ],
+   "right_copies_left_max_px": 0.0
+  }
+ },
+ "groups": {
+  "inner": {
+   "area_cm2": 331.7,
+   "texels_per_m": 3466,
+   "face_density_p5": 0.94,
+   "face_density_p95": 1.07
+  },
+  "edge": {
+   "area_cm2": 70.2,
+   "texels_per_m": 3399,
+   "face_density_p5": 0.9,
+   "face_density_p95": 1.13
+  },
+  "outer": {
+   "area_cm2": 369.8,
+   "texels_per_m": 3282,
+   "face_density_p5": 0.95,
+   "face_density_p95": 1.03
+  }
+ },
+ "fill_percent": 20.9,
+ "left_overlap_cells": 0,
+ "zero_area_faces": 0,
+ "flipped_faces_left": 0,
+ "flipped_triangles_left": 0,
+ "flipped_right": 0,
+ "loops_outside_0_1": 0,
+ "overlap_pairs": [],
+ "stretched_islands": [],
+ "gaps_px": {
+  "headband_to_map_edges": [
+   41.0,
+   1704.6,
+   56.7,
+   61.4
+  ],
+  "wristbands_to_map_edges": [
+   41.0,
+   41.0,
+   1369.8,
+   1492.3
+  ],
+  "between_blocks_vertically": 1148.9
+ }
+}

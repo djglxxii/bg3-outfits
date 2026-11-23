@@ -5,11 +5,15 @@
       [shots=<name>,...] [anim=<LSLib DAE> times=t1,... anim_tag=run]
   ... [--python tools/skin_aerobics_footwear.py] --python tools/render_aerobics_poses.py -- item=footwear
       outdir=<dir> fshots=@<file> [shots=...] [anims=tag:<LSLib DAE>,...]
+  ... [--python tools/skin_aerobics_sweatbands.py] --python tools/render_aerobics_poses.py -- item=sweatbands
+      outdir=<dir> fshots=@<file> [shots=...] [anims=tag:<LSLib DAE>,...]
 
 item=footwear draws the footwear item's seven pieces on the body without the regions it masks (feet, shins), in
 the poses of tools/check_aerobics_footwear_poses.py; a shot's pose may be a game frame <tag>-<t> of one of the
 anims= loops. Its shots come from fshots: one per line, pose|piece|x,y,z (rest target)|dx,dy,dz (to the camera)|
 ortho scale|near|label.
+item=sweatbands draws the headband and wristbands on the whole body (the item masks nothing), in the poses of
+tools/check_aerobics_sweatbands_poses.py, with fshots as above.
 
 Then compose: python tools/render_aerobics_poses.py --compose <dir> <sheet.png>
 
@@ -67,6 +71,8 @@ if ITEM == "footwear":                     # review colours: distinct per piece,
                "AER_SneakerFacings": (0.62, 0.74, 0.92), "AER_SneakerEyelets": (0.35, 0.35, 0.40),
                "AER_SneakerLaces": (0.95, 0.86, 0.45), "AER_SneakerTongue": (0.70, 0.88, 0.72),
                "AER_LegWarmer": (0.95, 0.50, 0.62)}
+if ITEM == "sweatbands":
+    COLOURS = {"AER_Headband": (0.95, 0.50, 0.62), "AER_Wristband": (0.95, 0.50, 0.62)}
 SKIN = (0.72, 0.55, 0.47)
 rig = bpy.data.objects["Armature"]
 body = bpy.data.objects["HUM_F_NKD_Body_A_Mesh"]
@@ -116,6 +122,13 @@ if ITEM == "footwear":
     POSES.update(sl.standard_poses(rig))
     POSES.update(sl.foot_poses(rig))
     POSES.update({k: v for k, v in sl.body_poses(rig).items() if k in ("crouch", "kneel", "leg-side-30", "leg-back-20")})
+if ITEM == "sweatbands":
+    sys.path.insert(0, str(ROOT / ".claude/skills/bg3-outfit-blender/scripts"))
+    import skinlib as sl
+    POSES = {"rest": []}
+    POSES.update(sl.standard_poses(rig))
+    POSES.update({k: v for k, v in sl.body_poses(rig).items() if k.startswith("arms-")})
+    POSES.update(sl.wrist_poses(rig))
 if "anim" in opts:
     sys.path.insert(0, str(ROOT / "tools"))
     import anim_poses
@@ -162,7 +175,7 @@ SHOTS.update({
     "slider-bend-back-24": ("bend-back-24", "AER_Belt", (0.0, -0.05, 1.20), (0.5, -1, 0.3), 0.20, 0.2,
                             "bend-back-24: slider"),
 })
-if ITEM == "footwear":
+if ITEM in ("footwear", "sweatbands"):
     SHOTS = {}
     _fs = opts.get("fshots", "")
     if _fs.startswith("@"):                # a file of shot specs, one per line (cmd mangles | in arguments)

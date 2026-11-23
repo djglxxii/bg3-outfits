@@ -8,10 +8,11 @@
     1,
     0,
     0,
-    12
+    16
   ],
   "projects": [
     "aerobics-leotard",
-    "aerobics-footwear"
+    "aerobics-footwear",
+    "aerobics-sweatbands"
   ]
 }

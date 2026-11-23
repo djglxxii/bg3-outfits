@@ -690,3 +690,338 @@ belt, buckle and slider were all `Cloth_Secondary`, Heartwarder's pale pink over
   others kept.
 - **In game (the user, 2026-11-23):** "everything looks great", after checking the undyed colours and one dye on
   both items.
+
+## 13. Sweatbands (plan, 2026-11-23)
+
+The user: "let's start on the sweatbands"; "These will probably use the same texture pattern as the leg warmers
+unless you disagree". The third item of the bundle: a headband and two wristbands in one Underwear-slot item
+(§2, §9).
+
+### 13.1 What the sheet shows [sheet]
+
+- **Headband:** a wide pink band across the forehead at the hairline. In the head views the big hair puffs over it at
+  the sides and hides it completely at the back (180°). Its texture panel shows a vertical rib, like the warmers'.
+- **Wristbands:** thick, padded tubes with rounded edges, about as tall as they are wide in the breakdown, with the
+  same vertical rib and a soft fold or two. On both wrists in every view.
+- Colour: the same pink as the leotard and warmers (palette rows "Headband" and "Wristband").
+
+### 13.2 What the game and other mods do [measured]
+
+- **The slot:** two studied mods put camp accessories in the Underwear slot. qmdrss ships `CAMP_QMD_Headwear`
+  (`using "ARM_Underwear"`), a headwear for camp; Sugewa ships a camp cloak and a piercing (`"Slot" "Underwear"`).
+  Neither would ship them if the slot were hidden under camp clothes, so it very likely draws there. The camp bodies'
+  masks (`Underwear_Bra`, `Underwear_Panties`...) hide the vanilla underwear's own pieces, not the slot.
+- **Vanilla underwear** (`reference/game/RootTemplatesDev.lsx`, SharedDev's): 21 templates
+  under `BASE_ARMOR_Underwear`, all with one visual slot, `Underwear`, and one visual per race. HUM_F's in
+  `Underwear_Humans_A` is `ad2ae2dd-4c29-da82-6dc9-3a55750dbbfe`.
+- **qmdrss's headwear template** is parented to the vanilla Circlet (`ARM_Circlet`), whose visual slots are
+  `Headwear` and `Hair`, like all 66 vanilla hats and circlets. Circlets show the hair, so the slot list doesn't hide
+  it.
+- **Two visuals for one race** are common in vanilla (3,151 race entries, e.g. `ARM_Camp_Rich_D_Blue`), so an item
+  can draw its own mesh and a vanilla one together.
+- **Wearing the sweatbands takes the Underwear slot**, so the character's own underwear comes off. Under the leotard
+  nothing changes; without camp clothes there would be no underwear.
+
+### 13.3 Plan, with my defaults
+
+| | Default | Source |
+|---|---|---|
+| Pieces | headband, left and right wristbands, one item | §2 [agreed] |
+| Slot | Underwear: stats `using "ARM_Underwear"`, root parent `Underwear_Humans_A` (d40b567d), visual slot `Underwear`. Bodies not fitted fall back to vanilla underwear, not to a stray circlet | [measured] / [mine] |
+| Underwear | keep it: each race lists our visual and its vanilla underwear visual (HUM_F `ad2ae2dd-…`), so taking off the leotard still shows underwear | [mine] |
+| Test first | a quick build with crude bands on the head and wrists, before modelling: does the slot draw with the leotard on, does the underwear stay, and what helmets and gloves do in adventure mode | §9 [mine] |
+| Bodies | HUM_F (elf, drow, half-elf, tiefling females through `DefaultParent`), like the other two | [agreed] |
+| Headband fit | across the forehead at the hairline as in the sheet; round the sides and back it hugs the head the way Larian's HUM_F circlet does (measured at stage 3), so full hair covers it there as in the sheet's back view, and short or tied-back hair shows it all round | [sheet] / [mine] |
+| Sizes | headband about 4 cm wide, wristbands about 7–8 cm, 5–6 mm thick with rounded edges; measured from the sheet at stage 3 | [sheet estimate] |
+| Texture | the warmers' worsted rib, same stitch size (wales 5.2 mm, rows 3.4 mm), ribs running across the band | the user / [sheet] |
+| Dye | `Cloth_Primary`, Heartwarder default, BM tone 0.95: keyed with the leotard and warmers (§12.11) | [agreed rule] |
+| Masks | none | [mine] |
+| Shader, map | `CHAR_BASE_AlphaTest_2S`; one 2048 set, the wristbands mirrored on shared UVs, about the warmers' 3,600 texels/m | [mine] |
+| Skin | headband rigid to the head; wristbands from the forearm and hand weights at the wrist; checked in raised-arm and wrist-bend poses and the game's run | skill [doc] |
+| Triangles | as the sheet needs; small items, likely well under 10k | [mine] |
+| Name | "Headband and Wristbands", beside "High-Tops and Leg Warmers" | [mine] |
+
+### 13.4 Builder work
+
+- An `underwear` preset (`bg3outfits/model.py`): stats parent `ARM_Underwear`, root parent `Underwear_Humans_A`,
+  slot `Underwear`, with unit tests.
+- Race maps from `SharedDev` too: `Underwear_Humans_A` is not in `Shared`, where `reference --root-templates` looks.
+- If the underwear is kept: an option to list the parent's visual beside ours for each race.
+- The project `aerobics-sweatbands` in the bundle and the bag.
+
+### 13.5 Risks
+
+- In adventure mode the item stays drawn under armour, so a helmet may clip the headband and gloves the wristbands.
+  The test build shows it.
+- Hairstyles vary: fitted like a circlet, the band shows at the forehead on every style and disappears into big hair.
+
+### 13.6 Test build 1.0.0.13 (2026-11-23)
+
+The user: "Proceed" (the §13.3 defaults).
+
+- **Builder:**
+  - the `underwear` preset;
+  - race maps read Shared + SharedDev (`reference/game/RootTemplatesDev.lsx`; the other nine presets resolve as
+    before);
+  - `"keep_parent_visuals": true` in `outfit.json` lists the parent's visual after ours on each fitted race;
+  - 77 tests pass, and the smoke test passes.
+- **Project** `aerobics-sweatbands` ("Headband and Wristbands", module `AerobicsSweatbands`), added to the bundle and
+  the bag (its description now names all three items).
+- **Fit references** [measured], from the game's GR2s in
+  `reference/game/workbench/build-aerobics-sweatbands/vanilla/`. Larian's HUM_F headwear bands are rigid to `Head_M`:
+  - `HUM_F_CLT_Headwear_Headband_B` runs over the crown, ear to ear;
+  - `HUM_F_CLT_Headwear_Circlet_Leather_A` rings the head: back y 1.700–1.711, sides 1.726–1.740, front 1.741–1.776
+    (eyes 1.707–1.732, ear tops 1.728). It is about 5 mm thick and within a few mm of the skull.
+- **Crude bands** (`tools/create_aerobics_sweatbands_test.py` → `aerobics-sweatbands-test.blend`; the workbench is not
+  saved). All sizes are [mine] for the test:
+  - headband: 40 mm wide and 5 mm thick, 2 mm off Head_B and its scalp, on the circlet's line raised at the sides for
+    the ears (front 1.748–1.788);
+  - wristbands: 75 mm up the forearm from `Wrist_L/R`, 5.5 mm thick, 1.5 mm off the body, weights copied from it;
+  - flat maps (512): BM tone 0.95, flat NM, roughness 0.73, `Cloth_Primary` Heartwarder;
+  - 9,216 triangles.
+  - Export: 0 FAIL. The one WARN is the tubes' inner walls facing the skin, as a closed band's do.
+  - Review sheet: `projects/aerobics-sweatbands/review/test-bands.png`.
+- **Generated item** (checked in `src/`):
+  - stats `using "ARM_Underwear"`, weight 0.1;
+  - root parent `Underwear_Humans_A`;
+  - HUM_F's visuals: the bands, then the vanilla underwear `ad2ae2dd-…`;
+  - 20 races, 10 ParentRace;
+  - the visual's slot `Underwear`.
+- **To check in game:**
+  1. Does the item draw with the leotard on?
+  2. Does the underwear stay with the leotard off?
+  3. What do helmets and gloves do in adventure mode?
+  4. How do a few hairstyles cover the headband?
+- **Deployed** 2026-11-23 (the user: "It's closed"); the profile lists 1.0.0.13 among its 39 mods.
+- **In game (the user, 2026-11-23):** "the bands show with the leotard on and underwear stays. There is some clipping
+  with some hair styles, but it's not possible to be compatible with them all. this is an optional piece so its up to
+  the player to decide to wear it. I think it looks good". The test passes: the slot and the circlet fit stand.
+  Helmets and gloves in adventure mode weren't reported.
+
+## 14. Sweatbands stage 3: model (2026-11-23)
+
+`tools/create_aerobics_sweatbands.py`. The workbench isn't saved until approval. Review sheet:
+`projects/aerobics-sweatbands/review/stage3-bands.png`; numbers in `stage3-bands.json`.
+
+- **Line and sizes:** kept from the test, which the user passed. Headband 40 × 5 mm on the circlet line; wristbands
+  75 × 5.5 mm from 3 mm past the wrist joint. The sheet's front view gives the wristband about 64 mm on the torso
+  scale [sheet], but its arms are drawn at their own scale, so the tested 75 mm stays.
+- **Heads** [measured]: 31 female heads wear the fit (human B–K, elf A–H, half-elf A–G, tiefling A–F,
+  `tools/measure_aerobics_heads.py`).
+  - All share Head_M.
+  - From 75° back to the nape their skulls are the same to 0.1 mm; over the brow and forehead they differ by a few mm.
+  - Larian's own leather circlet and headband sink into every one of them (169–461 crossings each). So a band's
+    inner face may sit inside the skull; skin must not come out through the outer face.
+- **Headband fit:**
+  - the inner face sits 1.5 mm off the median head, and further out where the largest head would come within 1.5 mm
+    of the outer face (all [mine]);
+  - the fields are ray casts against each head, smoothed with their floor re-applied each pass;
+  - result: the skull is at least 1.5 mm under the outer face on every head (tiefling and half-elf brows set it), the
+    gap is 1.5 mm off the median head, and up to 4.9 mm off the smallest forehead (the rigid-band trade-off);
+  - no ear points inside the band on any head (elf and tiefling ears stand outside it).
+- **Wristbands:** ray casts from the forearm axis out (the thumb is never hit), 1.5 mm off the skin, 1.16 mm at the
+  closest vertex.
+- **Gates:** 0 crossings within and between the pieces. Headband 4,992 triangles, wristbands 6,528.
+- **Seams, and UVs from the grid** (for stage 5): the headband's u seam is at the back, the wristbands' on the palm
+  side, the cross-section's on the inner face. 3,300 texels/m at 2048: the warmers' 3,623 would run the headband's
+  strip past the map. Wristbands mirrored onto one block.
+- **Approved and saved 2026-11-23.** The user: "Don't care about regular helms. Again this is an optional piece. I
+  approve, proceed". Helmets are dropped from the checks. Backup: `aerobics-pre-sweatbands-save.blend`.
+
+## 15. Sweatbands stage 4: skin (2026-11-23)
+
+`tools/skin_aerobics_sweatbands.py`; pose gate `tools/check_aerobics_sweatbands_poses.py`; renders
+`tools/render_aerobics_poses.py item=sweatbands`. The workbench isn't saved until approval. Review sheet:
+`projects/aerobics-sweatbands/review/stage4-poses.png`; weights in `stage4-skin.json`.
+
+- **Headband: rigid, Head_M 1.0, one influence** [measured]: Larian's HUM_F leather circlet (542 vertices) and
+  Headband_B (3,525) are weighted exactly that way. The scalp under the band is Head_M 0.996 on four heads checked.
+  The forehead under its front edge carries the brow bones (up to 0.93), so the brows move under the edge in
+  expressions, as they do under Larian's. Head and band move together, so the stage-3 fit holds on every head in
+  every pose.
+- **Wristbands: the forearm's skin under each column.**
+  - Each vertex takes the skin's weights where a ray from the forearm's axis through it meets the skin (the rays the
+    band was built on). Inner face, outer face and rounded edges of a column share one weight function, so the
+    cross-section moves as one.
+  - Only Elbow, Elbow_Twist and Wrist are read. The hand edge touches the thumb's skin (ThumbFinger1, at most 0.03,
+    dropped).
+  - The result: Wrist 0.50–0.72 at the joint, 0.17–0.27 at 2 cm, none from 5 cm; Elbow 0.25–0.32 at the top edge;
+    the rest Elbow_Twist.
+  - The right band copies the left's weights at its mirror vertex (match distance 0).
+- **Poses** [measured]: 27 synthetic poses and 163 frames of the game's HUM_F walk, run, sprint and idle (0.1 s
+  apart).
+  - The synthetic ones are check_garment's eight, the arm moves, and the new `skinlib.wrist_poses`: flexion to 80°,
+    extension to 70°, deviation 20°/30°, forearm twist ±60° and elbow bends to 130° [mine, from the usual ranges of
+    motion].
+  - The game's loops move the wrist much less: flexion −28° to +10°, deviation −22° to +9°, twist 10° at most
+    (Elbow_Twist ±3°), elbow to 109° (sprint).
+  - Result: no band vertex inside the body, no crossings with the body or the leotard item, none between or within
+    the bands, in all 190 poses.
+  - The body's own crossings near the arms are residue: forearm into upper arm at elbow 90–130° (76–122 pairs), and
+    the fingers closing into fists in the sprint (up to 962 pairs at the hands).
+- **What the renders show:** in deep synthetic flexion and extension (80°, 70°) the band's hand edge curves round
+  the bend with the skin, as a soft knit band would. The game's loops never bend the wrist that far.
+- check_garment: 0 fail. Four warnings, all expected for this item:
+  - the joined check object's name;
+  - the mirrored wristband UVs (overlap and winding), as planned;
+  - the bands' inner faces, which face the skin.
+- **Approved and saved 2026-11-23** (user: "Proceed"). Backup: `aerobics-pre-sweatbands-skin.blend`.
+
+## 16. Sweatbands stage 5: UVs (2026-11-23)
+
+`tools/uv_aerobics_sweatbands.py` (the gate; with `--save` it saves the group tags). The UVs are stage 3's, made
+from the bands' own grid, so nothing is unwrapped. Review: `projects/aerobics-sweatbands/review/stage5-uv-checker.png`
+(64-square checker on Head_B and the wrist) and `stage5-uv-layout.png` (the atlas by group); numbers in `stage5-uv.json`.
+
+- **Layout:** one 2048 set. The headband is one strip along the top (1,950 × 282 px). The wristbands share one block
+  in the bottom left (637 × 515 px): the right band's UVs are the left's, face for face (0 px apart). Margins to the
+  map's edges are 41 px and more.
+- **Seams:** the headband's ring is cut at the back of the head and the wristbands' on the palm side; each
+  cross-section is cut in the middle of its inner face, against the hair or the skin.
+- **Gate** [measured]: no overlaps among the laid-out faces, no zero-area, flipped or stretched faces, no UVs off the
+  map. Density 3,282 texels/m on the outer faces, 3,399 on the edges and 3,466 on the inner faces (each face within
+  0.90–1.13 of its group), against the 1,300 floor.
+- **Fill:** 21% of the map. The headband's length sets the scale: in one strip it can't go past about 3,300
+  texels/m, and a second cut would put a seam on the forehead or the temples. A smaller map would halve the rib's
+  sharpness next to the leg warmers (3,623), so the 2048 stays, as planned.
+- **Groups** (face attribute `AER_UVGroup`, for stage 6): outer, edge, inner, tagged by whole grid rows. Headband
+  rows: 5 inner, 3 edge, 10 outer, 3 edge, 5 inner. Wristbands: 7, 3, 14, 3, 7.
+- **For stage 6:** each ring's seam closes only if a whole number of rib wales fits round it.
+  - Headband: 0.591 m round its outer face, so 114 wales of 5.18 mm.
+  - Wristbands: 0.193 m, so 37 wales of 5.22 mm.
+  - Both are within 0.5% of the warmers' 5.2 mm.
+- **Library work:** the atlas drawing (copied in the leotard and footwear UV scripts) is now `scripts/uvdraw.py`; the
+  review checker (copied in the Dorothy and Aerobics renderers) is `uvlib.checker_material`. The leotard and
+  footwear atlases draw pixel-identical through it, and the Aerobics checker renders as before. Dorothy's renderer
+  keeps its own copy.
+- **Approved and saved 2026-11-23** (user: "Proceed"). Backup: `aerobics-pre-sweatbands-uv.blend`. The wristbands'
+  37 wales became 38 at stage 6 (§17): the rib needs an even count.
+
+## 17. Sweatbands stage 6: textures (2026-11-23)
+
+`tools/texture_aerobics_sweatbands.py` (never saves the workbench). Maps in `projects/aerobics-sweatbands/art/textures/`
+and `art/material.json`; numbers in `review/stage6-texture-report.json`; review sheet `review/stage6-textured.png`
+(Head_B and the left wrist under the head light rig, the same exposure as the footwear sheet).
+
+- **The leg warmers' worsted rib** (your call, plan §13.3), from the same code: the warmers' rib moved into
+  `texlib.rib_knit`, and `texture_aerobics_footwear.py` now calls it. Its maps came out byte-identical to the
+  shipped ones. Numbers are the warmers': wale 5.16 mm, row 3.4 mm, rib share 0.45, Fabric031's fuzz at 0.06, 11° mean
+  NM tilt, tone 0.95 with the stitch shading, roughness 0.73 + 0.06 in the valleys [doc].
+- **Direction:** the wales run across each band, and the rows run round the ring, as on the sheet's tiles. The rows go
+  on over the rounded edges onto the inside.
+- **Each ring closes on its seam** [measured]: the 1x1 rib repeats every two wales, so each band gets an even
+  number. Headband: 114 wales of 5.18 mm round 591 mm, and 25 rows of 3.42 mm round its 85.5 mm cross-section.
+  Wristbands: 38 of 5.08 mm round 193 mm, and 46 rows of 3.39 mm round 156 mm. Stage 5's 37 would have put two
+  ribs side by side at the seam.
+- **The wristbands' soft folds** [mine, after the sheet's "a soft fold or two"]: two shallow creases round the outer
+  face, 38% and 70% of the band's length from the hand edge, 1.3 and 0.75 mm deep, 2.6 mm half-width. Each wanders
+  2 mm and fades in and out round the band, and its valley is 6% darker. They are in the maps only; the shell
+  stays smooth. They read faintly in the renders, which is the intent: a worn band shows them, it doesn't pleat.
+  `--no-fold` drops them.
+- **Gate** [measured]: no height steps on either band. NM tilt 10.9° on the headband's outer face, 12.2° on the
+  wristbands' (13.3° in the folds); the warmers' is 11°. BM mean 0.85 (the warmers' 0.77 includes AO from their
+  rolls; nothing on a band shades another part of it, so there's no AO).
+- **Dye:** Cloth_Primary everywhere, fixed to the Faerun Colors Heartwarder pink [1.0, 0.521, 0.625], as on the
+  warmers and the leotard, so the three pinks match (§12.11). The cut-out shader's 128 px clear block sits at
+  x 1920, y 1504 (0.39% of the map).
+- **Approved 2026-11-23** (user: "Go ahead").
+
+## 18. Sweatbands stage 7: export (2026-11-23)
+
+`tools/export_aerobics.py --item sweatbands` joins the headband and the wristbands (the export list matches
+`AER_Sweatbands`) into `HUM_F_ARM_AerobicsSweatbands_Body` and writes `projects/aerobics-sweatbands/art/mesh/HUM_F.glb`,
+replacing the crude test band's. No n-gons to split.
+
+Gate [measured]: 0 folded UV triangles; `check_garment.py` in the export scene, 0 FAIL
+(`projects/aerobics-sweatbands/review/export-check.json`, density 3,387 texels/m). Its three WARNs are planned:
+- 37% of the texels are shared: the right wristband uses the left's UVs (stage 5).
+- 2,496 triangles wound against their side: the right half of the headband (96 × 26 quads, half of 4,992
+  triangles), against the right wristband's mirrored winding. The headband is one ring with unique UVs, so this
+  is reported, not refused.
+- 1,570 faces facing the skin: the bands' inner faces.
+
+The GLB reads back at 6,049 vertices for 11,520 triangles (16-bit indices), 82 joints, no images.
+
+## 19. Sweatbands stages 8 and 9: build and deploy 1.0.0.14 (2026-11-23)
+
+The user: "Proceed". The bundle went from 1.0.0.13 to 1.0.0.14; `dist/AerobicsInstructorOutfit.pak` is 16.1 MB. Checks on
+the build:
+- the pak holds `HUM_F_ARM_AerobicsSweatbands_Body.GR2` and its four maps (2048, 12 mips: BM BC3 sRGB, NM DXT5, PM and
+  MSK DXT1) beside the leotard's and footwear's;
+- the Materials bank names `CHAR_BASE_AlphaTest_2S`, binds MSKColor and holds Cloth_Primary Heartwarder
+  (1.0, 0.5205, 0.6246);
+- `meta.lsx` at 1.0.0.14 (Version64 36028797018963982); the sweatbands' template `ff69a61b-…` and handles are
+  unchanged (`outfit.json` untouched).
+
+Deployed with `python outfit.py deploy projects/aerobics`, BG3 closed. `inspect_build.py deployed`: the installed pak
+matches the build, one mod-list entry at 1.0.0.14, 38 other entries kept.
+
+**To check in game:** the rib and its pink beside the leg warmers; the headband's fit on a few heads and hairstyles;
+the wristbands while walking, running and in the idle; the wristbands' two soft folds (keep or drop).
+
+**In game (the user, 2026-11-23):** "The bands come off looking like rubber. ... The leg warmers look pretty accurate as
+sock-like material." Their maps are the warmers' [measured]: roughness 0.765 on both, rib height scale 0.425 mm against
+0.415, mean NM tilt 11° on both. BM 0.85 against 0.77: the warmers' AO from their rolls. What differs is the surface
+under the maps: the warmers' six irregular rolls, 8–12 mm deep (§12.5), against an even 5 mm slab with round edges,
+the same all the way round. My reading: the rib is NM-only, 0.4 mm deep on 5 mm wales, and it fades into the
+coarse mip levels at play distance; the smooth slab and its even sheen are what's left. On this outfit, the warmers'
+first, even rolls "read as stacked tyres" (§12.5).
+
+## 20. Sweatbands surface: terry (2026-11-23)
+
+The user: "I feel like the bands should be more of a fuzzy material. so maybe we should look for a different
+texture?" Real sweatbands are terry; §9 called these terry before §13.3 took the warmers' knit.
+
+- **Source** [doc]: Poly Haven `terry_cloth` (CC0; "plush looped fibers"), downloaded with the user's yes: 2k diffuse,
+  16-bit displacement, roughness and AO (md5 checked) in `reference/cc0/polyhaven_terry_cloth/`. Rejected:
+  `polar_fleece` (pilled blanket fleece) and ambientCG Fabric020/021 (tagged towel, but woven and flat).
+- **The scan** [measured]: a 367 × 363 mm tile at 0.18 mm a pixel. Loops are 0.7–1.4 mm (autocorrelation), and 95%
+  of the height lies at 1.2–10 mm wavelengths: 4–33 of the bands' texels. It tiles cleanly, and its AO follows its
+  height (correlation 0.79).
+- **Built** (`tools/texture_aerobics_sweatbands.py --material=terry|terry-rib`; `knit` still rebuilds 1.0.0.14's
+  maps byte for byte):
+  - the scan at real size round each band, each band from its own place in the tile;
+  - the tile doesn't divide the rings, so over the last 20 mm before each seam it fades into its copy one ring
+    round, contrast kept: no line at the seams on the sheet;
+  - tone 0.95 × the scan's relative colour × its AO (BM mean 0.81);
+  - roughness 0.85 + half the scan's spread [mine; the knit wears 0.765];
+  - the loops' height scaled to a 14° mean NM slope [mine; the knit 11°];
+  - `terry-rib` adds a soft, flat-topped rib on the knit's even wale counts, 6° on its own, valleys 8% darker
+    [mine]; together 15–16°.
+  - The wristbands' two soft folds stay in both.
+- **Height steps:** 17 (terry) and 141 (terry-rib). They are single steep loops (mean slope 41–44°), not lines; 1
+  and 8 of them lie within 2 mm of a seam.
+- **Review:** `projects/aerobics-sweatbands/review/stage6-surface-compare.png`. Rows: A the knit as shipped, B terry,
+  C terry over the rib. Views: close, the headband's and wristband's seams, and about play distance (1.9 mm a pixel).
+  The renders didn't show the knit's rubber look either, so the game decides.
+- **The user picked B, plain terry** ("B looks best in that example"). It is now the script's default. The item's maps
+  in `art/textures/` are B's (byte-identical to the candidate), with the report in `stage6-texture-report.json`.
+  `stage6-textured.png` still shows the knit. The mesh is unchanged, so stage 7's GLB stands.
+- **Build and deploy 1.0.0.15** (2026-11-23; the user: "It's closed, proceed"). The bundle went from 1.0.0.14 to
+  1.0.0.15 (Version64 36028797018963983). The pak is 16.6 MB, and the sweatbands' four maps were rebuilt from the
+  terry PNGs (2048, 12 mips, the same formats as before). `inspect_build.py deployed`: the installed pak matches
+  the build, one mod-list entry at 1.0.0.15, 38 others kept. To check in game: does the terry read as fuzzy cloth
+  rather than rubber, close up and at play distance?
+
+## 21. Sweatbands without the vanilla underwear, 1.0.0.16 (2026-11-23)
+
+**In game on 1.0.0.15 (the user):** "The bands look better. Still kind of rubber-like but probably 'good enough'." A
+line showed on the leg with the item on, and the vanilla underwear showed with the bands: "I am thinking we need to
+remove this entirely? The model would effectively be naked if they just wore the headband/armband item only."
+
+- **Why it was there:** §13.3's default [mine]. `keep_parent_visuals` listed Larian's HUM_F underwear
+  (`ad2ae2dd-…`, `HUM_F_CLT_Humans_Underwear_A`, from `Underwear_Humans_A`) after the bands. It is the leg line's
+  likely source: the vanilla shorts' leg edge. That is my reading, to be confirmed in game.
+- **Change:** `keep_parent_visuals` removed from `projects/aerobics-sweatbands/outfit.json`, so Body Type 1 lists only
+  the bands (`71c82e8e-…`). The template no longer names `ad2ae2dd` anywhere. Races the item isn't fitted for still
+  draw the parent's vanilla underwear (the builder's rule for unfitted bodies). The bands alone leave the body bare,
+  as the user expects.
+- **Description** (English, same handle in the module XML and the LOCA): "A pink terry headband and wristbands. They
+  take the Underwear slot, so wear them under camp clothes. Fitted for Body Type 1 (...)". It is provisional; the
+  wording is for the text stage.
+- **Build 1.0.0.16** (Version64 36028797018963984): 77 tests pass. Deployed 2026-11-23 (the user: "It's closed, deploy
+  it"); `inspect_build.py deployed`: the installed pak matches the build, one mod-list entry at 1.0.0.16, 38 others
+  kept. To check in game: the leg line gone; the bands alone leave the body bare; the bands still show under the
+  leotard.
+- **In game (the user, 2026-11-23):** "The line is gone and the bands look good, commit it". The leg line was the
+  vanilla underwear's. Wording and icon are left for the text stage.

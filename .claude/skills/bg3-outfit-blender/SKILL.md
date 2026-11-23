@@ -91,7 +91,7 @@ Conventions, which later stages rely on:
 
 Do not move past a stage until its gate passes.
 
-**0. Project.** Run `python outfit.py new <slug> --name "<Name>" --kind <camp|camp-boots|leather|chainmail|plate|robe|gloves|head|cloak>`. Never write UUIDs or localization handles by hand. For several items in one mod, add a `bundle.json` (see `projects/dorothy`, `projects/primal-furs`).
+**0. Project.** Run `python outfit.py new <slug> --name "<Name>" --kind <camp|camp-boots|leather|chainmail|plate|robe|gloves|head|cloak|underwear>`. Never write UUIDs or localization handles by hand. For several items in one mod, add a `bundle.json` (see `projects/dorothy`, `projects/primal-furs`).
 
 **1. Plan.** Agree on these with the user:
 - the bodies to support

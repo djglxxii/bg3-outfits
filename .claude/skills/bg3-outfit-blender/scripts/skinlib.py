@@ -268,6 +268,66 @@ def foot_poses(rig):
     }
 
 
+def hand_frame(rig, side):
+    """The forearm and hand axes of one side, armature space, from the rest bones: the forearm (Elbow head to
+    Wrist head), the radial direction (Pinky1 head to Index1 head, square to the forearm) and the palm normal
+    (toward the side the middle finger curls in the rest pose). Also the elbow's hinge direction: the way the
+    forearm already leans off the upper arm's line at rest."""
+    b = rig.data.bones
+    h = lambda n: b[f"{n}_{side}"].head_local
+    a = (h("Wrist") - h("Elbow")).normalized()
+    r = h("IndexFinger1") - h("PinkyFinger1")
+    r = (r - a * r.dot(a)).normalized()
+    p = a.cross(r).normalized()
+    m = (h("MiddleFinger1") - h("Wrist")).normalized()
+    c = h("MiddleFinger3") - h("MiddleFinger1")
+    if p.dot(c - m * c.dot(m)) < 0:
+        p = -p
+    u = (h("Elbow") - h("Shoulder")).normalized()
+    f = a - u * a.dot(u)
+    return {"forearm": a, "radial": r, "palm": p, "upper": u, "hinge": f.normalized()}
+
+
+def wrist_poses(rig, twist_share=0.5):
+    """Wrist, forearm and elbow moves for anything worn on the forearm or hand (wristbands, bracers, gloves):
+    flexion (+ toward the palm) and extension, radial (toward the thumb) and ulnar deviation, forearm twist
+    (pronation and supination, about the forearm's axis, with twist_share of it on Elbow_Twist), elbow bends. The
+    angles are this library's choice, from the usual ranges of motion (flexion 80, extension 70, radial 20, ulnar
+    30, twist 60); the game's own loops (tools/anim_poses.py) say what it does. Axes come from hand_frame, so the
+    two sides mirror. Pronation turns the palm toward the body's midline from the front: +angle about the
+    forearm's axis on the right side and -angle on the left (the axes mirror, the sense of turn flips)."""
+    F = {s: hand_frame(rig, s) for s in "LR"}
+    flex = lambda s: F[s]["forearm"].cross(F[s]["palm"]).normalized()        # turns the hand toward the palm
+    dev = lambda s: F[s]["forearm"].cross(F[s]["radial"]).normalized()       # turns it toward the thumb
+    hinge = lambda s: F[s]["upper"].cross(F[s]["hinge"]).normalized()        # bends the elbow
+    sign = {"L": -1.0, "R": 1.0}
+
+    def both(axis, deg):
+        return [(f"Wrist_{s}", axis(s), deg) for s in "LR"]
+
+    def twist(deg):
+        out = []
+        for s in "LR":
+            out += [(f"Wrist_{s}", F[s]["forearm"], sign[s] * deg),
+                    (f"Elbow_Twist_{s}", F[s]["forearm"], sign[s] * deg * twist_share)]
+        return out
+    return {
+        "wrist-flex-60": both(flex, 60),
+        "wrist-flex-80": both(flex, 80),
+        "wrist-extend-50": both(flex, -50),
+        "wrist-extend-70": both(flex, -70),
+        "wrist-radial-20": both(dev, 20),
+        "wrist-ulnar-30": both(dev, -30),
+        "wrist-flex-60-ulnar-20": both(flex, 60) + both(dev, -20),
+        "wrist-extend-50-radial-15": both(flex, -50) + both(dev, 15),
+        "forearm-pronate-60": twist(60),
+        "forearm-supinate-60": twist(-60),
+        "forearm-pronate-60-flex-50": twist(60) + both(flex, 50),
+        "elbow-bend-90": [(f"Elbow_{s}", hinge(s), 90) for s in "LR"],
+        "elbow-bend-130": [(f"Elbow_{s}", hinge(s), 130) for s in "LR"],
+    }
+
+
 def body_poses(rig):
     """Wider torso, arm and leg poses for clothes: the arm, spine and leg moves the Dorothy clothes were
     checked in (docs/outfit-art-workflow.md, "Skinning layered clothes"), plus crouch and kneel. The

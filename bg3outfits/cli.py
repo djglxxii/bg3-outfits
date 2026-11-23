@@ -8,7 +8,7 @@ from pathlib import Path
 
 from .model import PRESETS, RACES, new_manifest, create_project, project_path, load
 from .tools import ROOT, BLENDER, DIVINE, TEXCONV, config, divine, run, blender_env, package_paths
-from .reference import ROOT_TEMPLATES
+from .reference import ROOT_TEMPLATE_FILES
 
 
 def _pillow() -> tuple[bool, str]:
@@ -28,8 +28,9 @@ def doctor(execute: bool) -> int:
               ("texconv", TEXCONV.is_file(), str(TEXCONV)),
               ("BG3 install", (Path(settings["game_dir"]) / "Data/Shared.pak").is_file(), settings["game_dir"]),
               ("Profile", (Path(settings["profile_dir"]) / "modsettings.lsx").is_file(), settings["profile_dir"]),
-              ("Root templates", ROOT_TEMPLATES.is_file(), str(ROOT_TEMPLATES) if ROOT_TEMPLATES.is_file()
-               else f"{ROOT_TEMPLATES} (custom meshes need it; run: python outfit.py reference --root-templates)"),
+              *(("Root templates", path.is_file(), str(path) if path.is_file()
+                 else f"{path} (custom meshes need it; run: python outfit.py reference --root-templates)")
+                for path in ROOT_TEMPLATE_FILES),
               ("Pillow", *_pillow())]
     failures = 0
     for name, okay, detail in checks:
@@ -144,7 +145,8 @@ def main(argv=None) -> int:
             if args.root_templates:
                 if args.refresh:
                     index("Shared", refresh=True)
-                print(root_templates())
+                for path in root_templates():
+                    print(path)
             if args.bodies:
                 if args.refresh:
                     index("Models", refresh=True)

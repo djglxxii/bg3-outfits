@@ -44,6 +44,112 @@ links to them:
 
 ## Entries
 
+### 2026-11-23 · Items · An Underwear-slot accessory should draw only itself
+Putting an accessory in the Underwear slot takes the character's underwear off. To keep the body covered I listed
+the vanilla underwear's visual after the bands (`keep_parent_visuals`). In game it showed the vanilla underwear
+with the bands, and a line on the leg (likely the vanilla shorts' edge). The user wants the accessory alone: wearing
+only the bands leaves the character bare, and camp clothes go over them. Don't keep the parent's visuals on an
+Underwear-slot accessory unless the user asks. The builder option stays, off by default. Confirmed in game
+on 1.0.0.16: "The line is gone and the bands look good".
+- Evidence: plan §21 (`projects/aerobics/review/stage1-plan.md`), `projects/aerobics-sweatbands/outfit.json`,
+  `docs/validation.md` (Aerobics, 1.0.0.14–1.0.0.16)
+- Status: open
+
+### 2026-11-23 · Textures · A CC0 terry scan exists; wrap a scan round a ring by fading into its copy
+Poly Haven has `terry_cloth` (CC0, a 367 mm tile, loops 0.7–1.4 mm), the sweatband and towel material that
+Poliigon has but can't be used. Earlier searches for fuzzy cloth missed it. At about 3,300 texels/m its loop
+clusters (1–10 mm) resolve, and its AO follows its height (r 0.79), so it can darken the BM between the loops.
+A scan's tile rarely divides a ring's circumference, so the seam shows a cut. Over the last 20 mm before the
+seam, fade the sample into the one a whole ring round (u − circumference), and do the same round the
+cross-section. Divide by √((1−s)² + s²) so the fade keeps the scan's contrast. The seam then matches exactly
+and nothing shows. Fit it to any tiling scan on a closed band, cuff or sleeve.
+- Evidence: `tools/texture_aerobics_sweatbands.py` (`terry_sample`), `projects/aerobics-sweatbands/review/stage6-surface-compare.png`; plan §20
+- Status: open
+
+### 2026-11-23 · Materials · The same knit maps read as rubber on an even, smooth band
+The Aerobics wristbands and headband wear the leg warmers' maps almost exactly: same roughness (0.765), same rib
+depth (0.42 mm) and same NM tilt (11°). In game the warmers read as knit and the bands "like rubber". The maps
+don't differ; the surface under them does. The warmers have six irregular rolls 8–12 mm deep, and the bands are
+an even 5 mm slab with round edges, which is a silicone band's shape. A rib that lives only in the NM, 0.4 mm deep
+on 5 mm wales, likely fades in the coarse mips at play distance, leaving the shape and its even sheen. That is
+my reading, still unconfirmed: the user chose a different material instead of the shape fix. When a knit item
+is small, or smooth and even in shape, put the knit's large structure (ribs, ridges) in the mesh's outline, and
+keep the stitches in the NM. Outcome: a matte terry scan on the same shape (roughness 0.85, 14° tilt; 1.0.0.15)
+read "better. Still kind of rubber-like but probably 'good enough'". The material helped, and the shape likely
+explains what is left.
+- Evidence: plan §19 (`projects/aerobics/review/stage1-plan.md`), `projects/aerobics-sweatbands/review/stage6-texture-report.json`,
+  `projects/aerobics/review/stage6-footwear-texture-report.json`
+- Status: open
+
+### 2026-11-23 · Texturing · A rib knit round a ring needs an even wale count; the rib is a library function now
+A 1x1 rib repeats every two wales, so a knit that goes all the way round a ring (a wristband, headband, cuff or
+sock top) closes on its seam only with an even number of wales: round(circumference / wale / 2) × 2. An odd
+count puts two ribs, or two valleys, side by side at the seam. Rows round a cross-section need a whole number
+too. The Aerobics wristbands' 37 wales (5.22 mm) became 38 (5.08 mm). The rib itself moved from the leg warmers'
+script into `texlib.rib_knit(w, r, wale_mm, row_mm, rib_share)`, which returns height and stitch shade. The
+warmers' maps rebuilt through it came out byte-identical. A knit reused on a second item now starts from the same
+numbers. Soft folds on close-fitting knit stay in the NM: 1 mm deep and 2–3 mm wide reads faintly in a render,
+which is what a worn band looks like.
+- Evidence: `tools/texture_aerobics_sweatbands.py`, `tools/texture_aerobics_footwear.py`,
+  `projects/aerobics-sweatbands/review/stage6-texture-report.json`; plan §17
+- Status: open
+
+### 2026-11-23 · Tooling · Atlas drawing and the review checker are library functions now
+Stage 5's atlas drawing had been copied into two UV scripts, and the review checker material into two review
+renderers. The sweatbands needed both a third time, so they moved: `scripts/uvdraw.py` (`draw(layout, out,
+colours)`, plain Python with PIL) and `uvlib.checker_material(name, cells)`. The Aerobics leotard and footwear
+atlases draw pixel-identical through `uvdraw`, and the Aerobics checker renders as before. Dorothy's renderer
+still has its own copy. A new outfit's UV script needs only its group colours.
+- Evidence: `tools/uv_aerobics_sweatbands.py`, `tools/render_aerobics_sweatbands_review.py --checker 64`; plan §16
+- Status: open
+
+### 2026-11-23 · Skinning · Weight a band round a limb by rays from the limb's axis; test the wrist in its own poses
+A band round a limb (wristband, armband, cuff) is "on the skin", but copying the nearest skin to each vertex gives
+the inner and outer faces of one cross-section different weights, so its thickness shears in bends. Cast the ray the
+band was built on, from the limb's axis out through the vertex, and copy the skin's weights where it lands: every
+vertex of a column shares one weight function, and the band moves as one ring that hugs the skin. Limit the bones
+to the limb's own (the wristband's hand edge touches the thumb's skin). Mirror the other side by vertex. The
+Aerobics wristbands came out clean in all 190 poses, including flexion to 80°. `skinlib.wrist_poses` holds the
+wrist, forearm-twist and elbow moves, with axes taken from the bones (`hand_frame`), so they mirror between sides.
+What the game does is smaller: HUM_F's walk, run, sprint and idle loops flex the wrist −28° to +10°, deviate it −22°
+to +9°, twist it 10° at most (`Elbow_Twist` ±3°) and bend the elbow to 109° in the sprint. Headwear is rigid:
+Larian's HUM_F circlet and headband are `Head_M` only, one influence on every vertex. The forehead under a band's
+front edge carries the brow bones (up to 0.93), so brows move under it in expressions.
+- Evidence: `tools/skin_aerobics_sweatbands.py`, `tools/check_aerobics_sweatbands_poses.py`,
+  `projects/aerobics-sweatbands/review/stage4-skin.json` and `stage4-poses.png`; plan §15
+- Status: open
+
+### 2026-11-23 · Modelling · Fit headwear to every head that wears it, judged by the outer face
+A band rigid to `Head_M` is worn by every head of the races its fit reaches: for HUM_F, 31 female heads (human,
+elf, half-elf, tiefling), all on the same `Head_M`. Their skulls are identical from the temples back and differ by a
+few mm over the brow and forehead; ears differ most (elf ears rise 25 mm higher). Larian's own HUM_F circlet and
+headband sink into every one of them, so a band's inner face may sit inside the skull. What must not happen is
+skin coming out through the outer face. Fit the inner face a little off the median head, push it out only where the
+largest head would come near the outer face, and accept a few mm of gap on the smallest. Sample each head by ray
+casts against its surface: the largest vertex in a small window is noisy where vertices are sparse (the forehead),
+and smoothing a noisy floor bridges into gaps of 4–8 mm. Smooth with the floor re-applied each pass, or the
+smoothing pulls the band into bulges (the first test band came within 0.08 mm of the head it was fitted to).
+- Evidence: `tools/measure_aerobics_heads.py`, `tools/create_aerobics_sweatbands.py`,
+  `projects/aerobics-sweatbands/review/heads-check*.json` and `stage3-bands.json`; plan §14
+- Status: open
+
+### 2026-11-23 · Builder · Camp accessories go in the Underwear slot; its parent is in SharedDev
+For an accessory worn with camp clothes (a headband, wristbands, jewellery), use the Underwear slot: qmdrss and
+Sugewa ship camp accessories there. The `underwear` preset inherits `ARM_Underwear` (stats `_Underwear`: Slot
+Underwear, Weight 0.1) and the root template `Underwear_Humans_A` (d40b567d), whose visuals use the visual slot
+`Underwear`. That template is in SharedDev, not Shared, and its chain ends in Shared's `BASE_ARMOR`, so the race map
+reads both extracts (`reference/game/RootTemplates.lsx` + `RootTemplatesDev.lsx`); the other nine presets resolve
+exactly as before. Wearing the item takes the slot from the character's underwear, so `"keep_parent_visuals": true`
+lists the vanilla underwear visual after the item's own on each fitted race. Vanilla often gives one race several
+visuals (3,151 entries). The vanilla HUM_F underwear visual masks `Private_Parts`, `ModestyLeaf`, `Nipple Covers`.
+- Evidence: `bg3outfits/model.py` (PRESETS, OPTIONAL), `bg3outfits/reference.py` (race_map),
+  `projects/aerobics/review/stage1-plan.md` §13.2; tests `test_race_map_crosses_files_and_the_later_file_wins`,
+  `test_keep_parent_visuals_lists_the_items_visual_then_the_parents`
+- In game (1.0.0.13, crude test bands): "the bands show with the leotard on and underwear stays"
+  (`docs/validation.md`, Aerobics section). Some hairstyles clip a circlet-fit headband; the user accepts that for an
+  optional piece.
+- Status: open
+
 ### 2026-11-23 · Dyes · Key matching parts of an outfit's items to the same channel
 A dye colours each item on its own, by channel. Parts of different items meant to look alike stay alike under every
 dye only if they share the channel, the default colour and the BM tone. Same colour alone isn't enough: a white

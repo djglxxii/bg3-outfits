@@ -669,6 +669,31 @@ def uv_report(objs, left, face_group, size, margin_px, density, info=None, label
     return report, layout
 
 
+
+def checker_material(name, cells, n=2048):
+    """A review material for stage 5: a checker of `cells` squares across an n x n map, its squares tinted by which
+    eighth of the map they lie in, so neighbouring eighths differ in hue. Even squares on the garment mean even
+    texel density; squares that don't line up mark a UV seam. Drawn unfiltered (Closest), in Workbench's TEXTURE
+    colour mode (render_dorothy_review.py, render_aerobics_review.py)."""
+    import bpy
+    import numpy as np
+    yy, xx = np.mgrid[0:n, 0:n]
+    odd = ((xx * cells // n + yy * cells // n) % 2).astype(np.float32)
+    h = ((xx * 8 // n) + (yy * 8 // n) * 3) % 8 / 8.0
+    rgb = np.stack([0.55 + 0.4 * np.cos(2 * np.pi * (h + k / 3)) for k in range(3)], axis=-1)
+    rgba = np.concatenate([rgb * (0.45 + 0.55 * odd)[..., None], np.ones((n, n, 1))], axis=-1)
+    img = bpy.data.images.new(name, n, n, alpha=False)
+    img.colorspace_settings.name = "sRGB"
+    img.pixels.foreach_set(rgba.astype(np.float32).ravel())
+    mat = bpy.data.materials.new(name)
+    mat.use_nodes = True
+    node = mat.node_tree.nodes.new("ShaderNodeTexImage")
+    node.image = img
+    node.interpolation = "Closest"
+    mat.node_tree.nodes.active = node
+    return mat
+
+
 # ------------------------------------------------------------------------------------- export
 
 def uv_ear_clip(bm, faces):
