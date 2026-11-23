@@ -25,6 +25,14 @@ Camp clothes inherit the vanity slot and have no armour class. Combat armour
 inherits its parent's AC, proficiency and effects; `armor_class` optionally overrides
 the AC for combat body items.
 
+Strip metadata from every image you add (generated art carries C2PA or its prompt,
+Blender renders the `.blend` path); pixels stay identical:
+
+```powershell
+python outfit.py strip-metadata projects/ash-court-coat/art
+python outfit.py strip-metadata --check projects docs
+```
+
 Two starter projects are ready:
 
 - [workshop-camp](projects/workshop-camp/outfit.json): camp clothes using vanilla visuals.

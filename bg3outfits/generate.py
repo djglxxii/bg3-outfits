@@ -11,6 +11,7 @@ from .loot import settings as loot_settings, container_template, container_stats
 from .reference import ROOT_TEMPLATES, ZERO, RaceMap, race_map
 from .icons import icon_source, icon_name, container_icon_source, container_icon_name
 from .logo import logo_source, NAME as LOGO_NAME
+from .imagemeta import clean_bytes
 
 
 def gustav_dependency(profile_dir: str) -> dict:
@@ -167,7 +168,7 @@ def write_generated(project: Path, m: dict, dep: dict, visuals: dict | None = No
     write(mods / "meta.lsx", metadata(m, dep, loot["dependencies"]))
     logo = logo_source(project)
     if logo:
-        shutil.copy2(logo, mods / LOGO_NAME)
+        (mods / LOGO_NAME).write_bytes(clean_bytes(logo))     # the pak never carries the art's metadata
     write(mods / "Localization/English/english.xml", localization(m, loot))
     write(src / f"Localization/English/{module}.xml", localization(m, loot))
     write(public / f'RootTemplates/{m["template_uuid"]}.lsx',

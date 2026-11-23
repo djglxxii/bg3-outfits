@@ -77,6 +77,10 @@ def parser() -> argparse.ArgumentParser:
     toolkit = sub.add_parser("toolkit", help="Copy a verified build into its Larian Toolkit project (dry run without --apply)")
     toolkit.add_argument("project")
     toolkit.add_argument("--apply", action="store_true", help="Write into the game's Data folder")
+    meta = sub.add_parser("strip-metadata", help="Strip metadata (C2PA, generator text, EXIF, XMP) from PNG/JPEG "
+                                                 "files or folders in place; pixels stay identical")
+    meta.add_argument("paths", nargs="+", type=Path)
+    meta.add_argument("--check", action="store_true", help="Only report; exit 1 if any file carries metadata")
     listing = sub.add_parser("list", help="List the paths in a pak")
     listing.add_argument("pak", type=Path)
     blender = sub.add_parser("blender", help="Launch portable Blender with repo-local configuration")
@@ -117,6 +121,17 @@ def main(argv=None) -> int:
         elif args.command == "toolkit":
             from .toolkit import sync
             print(sync(project_path(args.project), apply=args.apply))
+        elif args.command == "strip-metadata":
+            from .imagemeta import images, strip_file
+            found = 0
+            for path in images(args.paths):
+                dropped = strip_file(path, check=args.check)
+                if dropped:
+                    found += 1
+                    what = ", ".join(f"{name} {size:,} B" for name, size in dropped)
+                    print(f"{'has' if args.check else 'stripped'}: {path} ({what})")
+            print(f"{found} file(s) {'carry' if args.check else 'stripped of'} metadata")
+            return 1 if args.check and found else 0
         elif args.command == "list":
             print("\n".join(sorted(package_paths(args.pak))))
         elif args.command == "blender":

@@ -40,12 +40,13 @@ brief: what to deliver, what to attach, a shared prompt, and the checks after ge
   buttons, the stocking bows, the boot soles). An image of a different outfit misleads the
   people who download it. Keep only the final PNG in the repo; drafts go in the untracked
   `art/promo/`.
-- **Hidden text.** Image-model PNGs can carry their prompt in a text chunk. Derethee's cover,
-  gallery image and bag-icon source each held a `Generation` chunk. The `art/modio` PNG ships
-  byte for byte in the pak and is uploaded to mod.io, and so are gallery images. Check them for
-  `tEXt`, `iTXt` and `zTXt` chunks, and offer to strip them. Strip at chunk level: keep `IHDR`,
-  `iCCP`, `IDAT` and `IEND`, so pixels and colour profile stay identical. Back up the originals
-  first. Icons are converted to DDS, so their PNG chunks don't ship.
+- **Hidden text.** Image-model PNGs can carry their prompt in a text chunk or content credentials
+  (C2PA, a `caBX` chunk). Derethee's cover, gallery image and bag-icon source each held a
+  `Generation` chunk; three turnaround sheets held C2PA. Strip every image as it arrives, without
+  asking (`AGENTS.md`): `python outfit.py strip-metadata <files or folders>` keeps the pixels and
+  colour profile byte for byte and checks them. The builder strips the `art/modio` PNG as it
+  copies it into the pak, but gallery images and anything uploaded by hand go as they are, so
+  strip them first. Icons are converted to DDS, so their PNG chunks don't ship.
 - **Never say in public text that art was AI-generated**, and don't propose a disclosure line.
   The user objects to advertising it. Leave it out of listings, release notes, credits and Mod
   Manager text.

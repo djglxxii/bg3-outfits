@@ -10,6 +10,13 @@ setting-up-a-repo.md describes Linux; its Wine/Proton advice does not apply here
   Preserve module UUIDs, template UUIDs and localization handles across updates.
 - `tools/external/`, `dirs.json`, paks and `reference/game/` are ignored. Keep
   Larian assets, third-party extracted mods and downloaded binaries out of Git.
+- Always strip metadata from images, without asking: every PNG or JPEG that
+  enters the repo or ships (reference sheets, review renders, icons, logos,
+  gallery images, scans). Run `python outfit.py strip-metadata <files or folders>`.
+  It drops C2PA, generator records, EXIF, XMP and text chunks and keeps the
+  pixels and colour profile byte for byte. Before a commit, `python outfit.py
+  strip-metadata --check projects docs` must report 0. The builder strips the
+  publish logo as it copies it into the pak.
 - Start with `python outfit.py doctor --run`. For Python/build changes, run
   `python -m unittest tests.test_outfits -v`. For changes involving conversion or
   package formats, run `python tools/smoke_test.py` too.

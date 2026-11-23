@@ -11,6 +11,7 @@ from pathlib import Path
 from .assets import content_dir
 from .icons import icon_cells, icon_files, gui_metadata
 from .logo import logo_source, NAME as LOGO_NAME
+from .imagemeta import clean_bytes
 from .model import load, SLUG, FOLDER, version64
 from .generate import metadata, installed_dependency
 from .tools import config
@@ -164,7 +165,7 @@ def assemble(project: Path, m: dict, dep: dict) -> Path:
     write(src / f"Mods/{module}/meta.lsx", metadata(m, dep, dependencies.values()))
     logo = logo_source(project)     # the bundle's own; member logos stay with their members
     if logo:
-        shutil.copy2(logo, src / f"Mods/{module}/{LOGO_NAME}")
+        (src / f"Mods/{module}/{LOGO_NAME}").write_bytes(clean_bytes(logo))     # without the art's metadata
     write(src / f"Mods/{module}/Localization/English/english.xml", localization)
     write(src / f"Localization/English/{module}.xml", localization)
     return src

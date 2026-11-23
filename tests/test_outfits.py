@@ -31,6 +31,7 @@ from bg3outfits.loot import (settings as loot_settings, bag_entry, bag_table, tr
                               BACKPACK_ICON)
 from bg3outfits.toolkit import workspace, merged_meta, plan
 from bg3outfits.logo import logo_source, logo_path
+from bg3outfits.imagemeta import strip, strip_file, images
 
 import importlib.util
 _spec = importlib.util.spec_from_file_location("build_listing_html",
@@ -107,6 +108,21 @@ def race_maps(template: ET.Element) -> tuple[list, list]:
     parents = [(attributes(o)["MapKey"], attributes(o)["MapValue"])
                for o in equipment.findall("children/node[@id='ParentRace']/children/node[@id='Object']")]
     return visuals, parents
+
+
+def png_with_metadata(path: Path) -> Path:
+    """Add a generator record, C2PA, EXIF and a timestamp to a PNG, plus an ICC profile and a resolution to keep."""
+    import zlib
+
+    def chunk(kind: bytes, body: bytes) -> bytes:
+        return struct.pack(">I", len(body)) + kind + body + struct.pack(">I", zlib.crc32(kind + body))
+    data = path.read_bytes()
+    end = 33                                          # after the signature and IHDR
+    extra = (chunk(b"iCCP", b"sRGB\0\0" + zlib.compress(b"profile")) + chunk(b"pHYs", bytes(9))
+             + chunk(b"tEXt", b"Generation\0{\"prompt\": \"a coat\"}") + chunk(b"iTXt", b"XML:com.adobe.xmp\0\0\0\0\0<x/>")
+             + chunk(b"caBX", b"jumbc2pa") + chunk(b"eXIf", b"MM\0*") + chunk(b"tIME", bytes(7)))
+    path.write_bytes(data[:end] + extra + data[end:])
+    return path
 
 
 def icon_png(path: Path, size=(512, 512), *, corner=0, haze=0, mode="RGBA") -> Path:
@@ -451,6 +467,12 @@ class OutfitTests(unittest.TestCase):
         logo = icon_png(project / "art/modio/Coat-logo.png", (640, 360), mode="RGB")
         src = write_generated(project, self.manifest, DEP)
         self.assertEqual((src / "Mods/AshCourtCoat/mod_publish_logo.png").read_bytes(), logo.read_bytes())
+        clean = logo.read_bytes()
+        png_with_metadata(logo)                       # the pak never carries the art's metadata
+        src = write_generated(project, self.manifest, DEP)
+        self.assertEqual((src / "Mods/AshCourtCoat/mod_publish_logo.png").read_bytes()[:33], clean[:33])
+        self.assertNotIn(b"Generation", (src / "Mods/AshCourtCoat/mod_publish_logo.png").read_bytes())
+        icon_png(logo, (640, 360), mode="RGB")
         self.assertEqual(logo_path(self.manifest), "Mods/AshCourtCoat/mod_publish_logo.png")
         paths = required_paths(self.manifest, loot_settings(project))
         with patch("bg3outfits.build.package_paths", return_value=paths), self.assertRaisesRegex(ValueError, "mod_publish_logo"):
@@ -471,6 +493,49 @@ class OutfitTests(unittest.TestCase):
         self.assertEqual([p.relative_to(src).as_posix() for p in src.rglob("mod_publish_logo.png")],
                          ["Mods/Pair/mod_publish_logo.png"])
         self.assertEqual((src / "Mods/Pair/mod_publish_logo.png").read_bytes(), logo.read_bytes())
+        png_with_metadata(logo)
+        src = assemble(bundle, load_bundle(bundle), DEP)
+        self.assertNotIn(b"caBX", (src / "Mods/Pair/mod_publish_logo.png").read_bytes())
+
+    def test_strip_metadata_drops_records_and_keeps_pixels_and_colour(self):
+        from PIL import Image
+        path = png_with_metadata(icon_png(self.root / "art/sheet.png", (64, 48)))
+        before = path.read_bytes()
+        dropped = strip_file(path, check=True)
+        self.assertEqual([name for name, _ in dropped], ["tEXt", "iTXt", "caBX", "eXIf", "tIME"])
+        self.assertEqual(path.read_bytes(), before)    # check only reports
+        self.assertEqual(strip_file(path), dropped)
+        data = path.read_bytes()
+        for kept in (b"IHDR", b"iCCP", b"pHYs", b"IDAT", b"IEND"):
+            self.assertIn(kept, data)
+        for gone in (b"Generation", b"caBX", b"eXIf", b"tIME", b"xmp"):
+            self.assertNotIn(gone, data)
+        with Image.open(path) as image:
+            self.assertEqual(image.size, (64, 48))
+        self.assertEqual(strip_file(path), [])         # a clean file is left byte for byte
+        self.assertEqual(path.read_bytes(), data)
+        self.assertEqual(images([self.root / "art"]), [path])
+
+    def test_strip_metadata_on_jpeg_keeps_icc_and_refuses_a_turned_image(self):
+        from PIL import Image
+        image = Image.new("RGB", (32, 16), (200, 30, 40))
+        exif = Image.Exif()
+        exif[0x0131] = "Some Generator 2.0"
+        out = io.BytesIO()
+        image.save(out, "JPEG", exif=exif, icc_profile=b"\0" * 128, comment=b"made by a tool")
+        data = out.getvalue()
+        clean, dropped = strip(data, ".jpg")
+        self.assertEqual(sorted(name for name, _ in dropped), ["APP1 Exif", "COM"])
+        self.assertIn(b"ICC_PROFILE", clean)
+        self.assertNotIn(b"Some Generator", clean)
+        self.assertNotIn(b"made by a tool", clean)
+        with Image.open(io.BytesIO(clean)) as a, Image.open(io.BytesIO(data)) as b:
+            self.assertEqual(a.tobytes(), b.tobytes())
+        exif[0x0112] = 6
+        out = io.BytesIO()
+        image.save(out, "JPEG", exif=exif)
+        with self.assertRaisesRegex(ValueError, "orientation"):
+            strip(out.getvalue(), ".jpg")
 
     def test_toolkit_plan_gives_the_project_the_logo_as_its_thumbnail(self):
         m, data, places = self.toolkit_fixture()

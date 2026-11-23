@@ -44,6 +44,15 @@ links to them:
 
 ## Entries
 
+### 2026-11-23 · Workflow · Strip metadata from every image, without asking
+The user made it a standing rule. A scan found 148 of the repo's 301 images carrying metadata: Blender render
+stamps on the older review sheets (with the `.blend` path), resolution EXIF on PIL-written textures, XMP and EXIF
+on CC0 scans, and C2PA on three turnaround sheets. Old copies of the Derethee art in ignored backups held the image
+generator's full prompt (`Generation`). `python outfit.py strip-metadata` (`bg3outfits/imagemeta.py`) strips at
+chunk or segment level and checks the pixels; the builder strips the publish logo itself.
+- Evidence: `--check projects docs` reports 0 after the pass; four blobs with metadata remain in git history.
+- Status: folded into `AGENTS.md`, `release.md` §1 and `failure-modes.md` (2026-11-23)
+
 ### 2026-11-23 · Tooling · meta.lsx's first Version64 is the game's, not the mod's
 Reading a built `meta.lsx` for the mod's version, the first `Version64` in the file belongs to the GustavX
 dependency (it decoded to 4.8.400.x). The mod's own is under `ModuleInfo` (and `PublishVersion`). Read the value
