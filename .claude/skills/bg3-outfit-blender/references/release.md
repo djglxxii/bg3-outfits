@@ -26,9 +26,13 @@ brief: what to deliver, what to attach, a shared prompt, and the checks after ge
 - **Thumbnail format, every outfit** (the user, 2026-11-20). Show an example character wearing
   the outfit, beside each item shown on its own and labelled with its in-game name, under the
   mod's title. The model is `projects/dorothy/art/modio/Derethee-items-explained-1920x1080.png`.
-  A painted scene can go in the gallery instead. Deliver a 1920 × 1080 PNG. mod.io takes JPG or
-  PNG, at most 8 MB and at least 512 × 288, preferably 16:9. Look at it at 320 × 180, mod.io's
-  smallest copy.
+  Write each outfit's brief from `docs/modio-thumbnail-template.md` (the user, 2026-11-23: "This
+  will be our standard mod.io thumbnail style"). It has the measured layout, colours and lettering,
+  and the panel layouts for one to six items. The image model takes the outfit from the item
+  icons. The brief names their paths and the output path, so nothing is attached.
+  `projects/aerobics/thumbnail-brief.md` is a filled copy. A painted scene can go in the gallery
+  instead. Deliver a 1920 × 1080 PNG. mod.io takes JPG or PNG, at most 8 MB and at least
+  512 × 288, preferably 16:9. Look at it at 320 × 180, mod.io's smallest copy.
 - **A rendered character instead.** The example character can be a Blender render of a companion
   or the user's own character wearing the actual outfit (the `bg3-character-render` skill; Derethee's
   Shadowheart, Karlach and Serelith in the untracked `projects/dorothy/art/promo/`). It shows the

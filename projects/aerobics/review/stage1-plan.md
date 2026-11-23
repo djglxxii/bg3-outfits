@@ -1089,3 +1089,31 @@ build's `src`). The item names and the footwear's description were already right
 - **Build 1.0.0.18** (Version64 36028797018963986). Deployed 2026-11-23 (installed pak matches the build, one
   mod-list entry at 1.0.0.18, 38 others kept).
 - **In game (the user, 2026-11-23):** "The text looks right in game, commit it".
+
+## 24. mod.io thumbnail brief (2026-11-23)
+
+The user: "look at this `Derethee-items-explained-1920x1080.png` image. This will be our standard mod.io thumbnail
+style. I want you to create a base instruction guide template that I can hand to an image AI model".
+
+- **Template:** `docs/modio-thumbnail-template.md`. Part 1 is for whoever fills it in: the fields, panel layouts
+  for one to six items, what to attach, and the checks. Part 2 is the brief for the image model.
+- **Measured from the Derethee image** [measured]:
+  - **Frame:** the gold border sits 6 px in from each edge.
+  - **Title:** y 15–105, gold #E19F4B–#FEE7B3, over a crimson glow #230505.
+  - **Tagline:** y 115–155, in #F3E6BA, with gems #C6131C either side.
+  - **Rule:** at y 180.
+  - **Panels:** y 205–1020. The tall panel runs x 645–1133; the two on the right x 1195–1810, at y 204–580 and
+    591–1019.
+  - **Labels:** #F8E9C5, about 40 px tall. The inside of a panel is #1A1008.
+- **Filled copy:** `projects/aerobics/thumbnail-brief.md`. It uses Derethee's three-item layout: the leotard tall
+  on the left, the high-tops and the bands stacked on the right. Mine: the tagline "Leotard. High-tops.
+  Sweatbands.", the leader line from the buckle, and the file name.
+- **The icons are the outfit's reference** (the user: "The image model will reference the icons to generate the
+  thumbnail"). The model gets the Derethee image for style and the three icons, with no screenshots. So the
+  character is described in words. Mine: an original slim, athletic woman with a high ponytail that keeps the
+  headband clear. Each brief also says where each item sits on her (`{{WORN}}`).
+- **The brief names the files** (the user: "you'll point the image model instructions to where the location of the
+  icons exist for that particular outfit"). Nothing is attached. Part 2 lists the style reference's path and each
+  item's icon path (`{{ICON_FILES}}`), relative to `C:\src\Outfits`. It ends with a Delivery section: the output
+  path (`{{OUTPUT_FILE}}`), drafts in the ignored `temp/<bundle>/thumbnail/`, the spelling and 320 × 180 checks,
+  and the metadata strip.

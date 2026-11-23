@@ -537,7 +537,8 @@ description as HTML for mod.io's description field (`--check` reports a stale co
    `description`, which the in-game Mod Manager shows, in step with it.
    - **Thumbnail format, every outfit** (the user, 2026-11-20): an example character
      wearing the outfit, beside each item shown on its own and named with its in-game
-     name, under the mod's title. `projects/dorothy/art/modio/` is the model. A scene
+     name, under the mod's title. `projects/dorothy/art/modio/` is the model, and
+     `docs/modio-thumbnail-template.md` is the brief to fill in for each outfit. A scene
      can still go in the gallery. mod.io takes a JPG or PNG of at most 8 MB and at
      least 512 × 288, preferably 16:9; ship 1920 × 1080 PNG and check it at 320 × 180.
 2. Test the exact content in game first: the Toolkit's last Publish Local pak, with
