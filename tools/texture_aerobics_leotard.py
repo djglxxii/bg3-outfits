@@ -25,9 +25,11 @@ The look (stage-1 plan §5.1, §5.8, Q7, Q9; projects/aerobics/review/stage1-pla
 - the belt's cinch: small gathers just above and below the belt (CINCH) and its AO
 - the belt, buckle and slider: pebbled vinyl as the sheet's belt detail panel shows (PEBBLE), roughness 0.25
   [agreed 2026-11-23; 0.45 through 1.0.0.5]
-- dye: Cloth_Primary the leotard, Cloth_Secondary the belt, buckle and slider (plan §5.4, Q6); the defaults are the
-  Faerun Colors mod's Heartwarder dye (DYE_FIXED, the user's pick 2026-11-23; 1.0.0.1-1.0.0.9 solved them from the
-  sheet's palette swatches, TARGET)
+- dye: Cloth_Primary the leotard; until 1.0.0.11 Cloth_Secondary the belt, buckle and slider (plan §5.4, Q6). The
+  leotard's default is the Faerun Colors mod's Heartwarder dye (DYE_FIXED, the user's pick 2026-11-23; 1.0.0.1-1.0.0.9
+  solved it from the sheet's palette swatches, TARGET). Since 1.0.0.12 each part shares its channel with the footwear part it
+  matches, so one dye colours both items alike: the belt is Leather_Primary in the uppers' white (BELT), the buckle's
+  frame and the slider Leather_Secondary in the soles' off-white (HARDWARE)
 
 1. Bake, cached in reference/game/workbench/build-aerobics-tex/bake.npz (redone when the workbench is newer, or with
    --rebake): texels, AO (mirrored halves occluding), and per leotard texel the distance and arc to the turned edge's
@@ -95,6 +97,31 @@ DYE_FIXED = {"heartwarder": {"Cloth_Primary": [1.0, 0.5205047, 0.62460566],
 # BM tones: near white for the hot pink, so its red doesn't clip in the dye solve (texturing.md); the vinyl lighter
 # than its target so its dye stays under 1 [mine].
 CLOTH_TONE, FACING_TONE, VINYL_TONE = 0.95, 0.93, 0.86
+# The belt, buckle and slider in the shoes' white (the user, 2026-11-23: "change the color of the belt to match the
+# same color as the shoes"): the high-tops' upper, Leather_Primary 1, 1, 1 (projects/aerobics-footwear/art/
+# material.json) over its BM tone 0.97 (texture_aerobics_footwear.py, TONE["leather"]). The vinyl keeps its own
+# gloss and pebble grain. It is keyed to the upper's channel, Leather_Primary, so a dye colours the belt and the
+# shoes alike (the user: "make sure these components are keyed the same so that if a user dyes the top and then the
+# bottom they are consistent"). --belt=heartwarder ships 1.0.0.10-1.0.0.11's pale pink belt in Cloth_Secondary
+# (Heartwarder's over tone 0.86) instead.
+BELT = OPTS.get("belt", "shoes")
+SHOE_WHITE = dict(dye=[1.0, 1.0, 1.0], tone=0.97)
+BELT_CHANNEL = "Leather_Primary" if BELT == "shoes" else "Cloth_Secondary"
+if BELT == "shoes":
+    VINYL_TONE = SHOE_WHITE["tone"]
+elif BELT != "heartwarder":
+    raise SystemExit(f"--belt={BELT}: expected shoes or heartwarder")
+# The buckle's frame and the slider in the soles' off-white (the user, 2026-11-23: "color the belt buckle outer ring
+# and the slider the same white as the shoe sole"): their own channel, Leather_Secondary, the soles' channel, so a
+# dye that recolours the soles recolours them too. The soles' default dye is read from the footwear's material.json
+# (0.9579, 0.9095, 0.817 since stage 6) over the cupsole's BM tone 0.96 (texture_aerobics_footwear.py,
+# TONE["cupsole"]). The buckle's panel (region 2, the belt's face in its opening) stays with the belt.
+# --hardware=belt keeps them in the belt's channel and colour.
+HARDWARE = OPTS.get("hardware", "sole")
+if HARDWARE not in ("sole", "belt"):
+    raise SystemExit(f"--hardware={HARDWARE}: expected sole or belt")
+SOLE = dict(tone=0.96, dye=json.loads((ROOT / "projects/aerobics-footwear/art/material.json")
+                                      .read_text(encoding="utf-8"))["colors"]["Leather_Secondary"])
 # Cloth 0.65: the user, 2026-11-23 ("I want it less shiny"; picked from review/gloss-candidates.png: 0.45, 0.57,
 # 0.65, 0.75). 1.0.0.1-1.0.0.4 had 0.45 (Q7), facing 0.62, thread 0.60. The facing (the cloth's matt back) and the
 # stitch thread keep their step above the cloth (+0.17, +0.15), so neither is glossier than it [mine].
@@ -758,8 +785,13 @@ def compose(d, meta):
 
     # ================================================================= belt, buckle, slider: pebbled vinyl
     V = np.concatenate([on("AER_Belt"), on("AER_Buckle"), on("AER_Slider")])
-    dye[V] = "Cloth_Secondary"
+    dye[V] = BELT_CHANNEL
     tone[V] = VINYL_TONE
+    if HARDWARE == "sole":
+        hw = np.concatenate([on("AER_Buckle", 1), on("AER_Slider")])   # the buckle's frame and the slider
+        dye[hw] = "Leather_Secondary"
+        tone[hw] = SOLE["tone"]
+        rep["hardware"] = dict(look="sole", texels=len(hw), tone=SOLE["tone"], dye=SOLE["dye"])
     rough[V] = ROUGH["vinyl"]
     f1, f2 = worley(Pm[V], PEBBLE["cell"], 361)
     edge = (f2 - f1) / PEBBLE["cell"]
@@ -826,12 +858,18 @@ def compose(d, meta):
     log(f"  normals {time.time() - t0:.0f} s, tilt {rep['nm_tilt_deg']}")
 
     seen = (group != G["hidden"]) & (ao > 0.3)
-    colours, stats = tl.solve_dye_colours(tone, dye, seen, TARGET)
+    targets = {k_: v_ for k_, v_ in TARGET.items() if ((dye == k_) & seen).any()}   # Cloth_Secondary is unused now
+    colours, stats = tl.solve_dye_colours(tone, dye, seen, targets)
     rep["colours_solved_from_targets"] = colours
     if DYE_FIXED:
         colours = {name_: list(DYE_FIXED[name_]) for name_ in colours}
+    if BELT == "shoes":
+        colours[BELT_CHANNEL] = list(SHOE_WHITE["dye"])
+    if HARDWARE == "sole":
+        colours["Leather_Secondary"] = list(SOLE["dye"])
+    rep["belt"] = dict(look=BELT, channel=BELT_CHANNEL, tone=VINYL_TONE, dye=colours[BELT_CHANNEL])
     raw = {}
-    for name_, target in TARGET.items():
+    for name_, target in targets.items():
         m_ = (dye == name_) & seen
         raw[name_] = [round(float(c), 4) for c in tl.lin(target) / (float(tl.lin(tone[m_]).mean()) * tl.cone_weight(tl.CONES[name_]))]
     rep["regions"] = {name_: dict(texels=s_["texels"], bm_mean_srgb=s_["bm_mean_srgb"],
@@ -839,7 +877,8 @@ def compose(d, meta):
                                   dye_unclipped=raw[name_], clipped=bool(max(raw[name_]) > 1.0))
                       for name_, s_ in stats.items()}
     rep["colours_linear"] = colours
-    rep["targets_srgb"] = TARGET
+    rep["targets_srgb"] = targets
+    rep["channels"] = {k_: int((dye == k_).sum()) for k_ in tl.CONES if (dye == k_).any()}
     rep["undyed_texels"] = int((~np.isin(dye, list(tl.CONES))).sum())
 
     atlas = tl.Atlas(SIZE, idx, 24)

@@ -44,6 +44,19 @@ links to them:
 
 ## Entries
 
+### 2026-11-23 · Dyes · Key matching parts of an outfit's items to the same channel
+A dye colours each item on its own, by channel. Parts of different items meant to look alike stay alike under every
+dye only if they share the channel, the default colour and the BM tone. Same colour alone isn't enough: a white
+belt in `Cloth_Secondary` beside white shoes in `Leather_Primary` follows the laces under a dye, not the shoes. The
+Aerobics pairs since 1.0.0.12: leotard and warmers `Cloth_Primary` (Heartwarder, tone 0.95); belt and uppers
+`Leather_Primary` (white, tone 0.97); buckle frame and slider with the soles `Leather_Secondary` (off-white, tone
+0.96, the leotard script reads the soles' default from the footwear's `material.json`). The user asked for it: "make
+sure these components are keyed the same". Check it across the items: the same MSK colour for each channel and
+equal defaults wherever two items share one.
+- Evidence: `tools/texture_aerobics_leotard.py` (BELT, HARDWARE); `projects/aerobics/review/stage1-plan.md` §12.11;
+  in game on 1.0.0.12, undyed and with one dye on both items: "everything looks great" (`docs/validation.md`)
+- Status: open
+
 ### 2026-11-23 · Workflow · Strip metadata from every image, without asking
 The user made it a standing rule. A scan found 148 of the repo's 301 images carrying metadata: Blender render
 stamps on the older review sheets (with the `.blend` path), resolution EXIF on PIL-written textures, XMP and EXIF

@@ -36,6 +36,16 @@
     "texels": 175070,
     "waist_centre_y_mm": 34.3
   },
+  "hardware": {
+    "look": "sole",
+    "texels": 28597,
+    "tone": 0.96,
+    "dye": [
+      0.9579,
+      0.9095,
+      0.817
+    ]
+  },
   "vinyl": {
     "texels": 167031,
     "inside": 9603
@@ -85,11 +95,16 @@
       0.8923,
       0.0197,
       0.2623
-    ],
-    "Cloth_Secondary": [
-      0.258,
-      0.0408,
-      0.4231
+    ]
+  },
+  "belt": {
+    "look": "shoes",
+    "channel": "Leather_Primary",
+    "tone": 0.97,
+    "dye": [
+      1.0,
+      1.0,
+      1.0
     ]
   },
   "regions": {
@@ -103,17 +118,6 @@
         0.2623
       ],
       "clipped": false
-    },
-    "Cloth_Secondary": {
-      "texels": 167031,
-      "bm_mean_srgb": 0.816,
-      "roughness_mean": 0.267,
-      "dye_unclipped": [
-        0.258,
-        0.0408,
-        0.4231
-      ],
-      "clipped": false
     }
   },
   "colours_linear": {
@@ -122,10 +126,15 @@
       0.5205047,
       0.62460566
     ],
-    "Cloth_Secondary": [
+    "Leather_Primary": [
       1.0,
-      0.7387771,
-      0.7387771
+      1.0,
+      1.0
+    ],
+    "Leather_Secondary": [
+      0.9579,
+      0.9095,
+      0.817
     ]
   },
   "targets_srgb": {
@@ -133,12 +142,12 @@
       0.886,
       0.137,
       0.51
-    ],
-    "Cloth_Secondary": [
-      0.443,
-      0.176,
-      0.557
     ]
+  },
+  "channels": {
+    "Cloth_Primary": 1564730,
+    "Leather_Primary": 138434,
+    "Leather_Secondary": 28597
   },
   "undyed_texels": 0,
   "clear_block_px": {

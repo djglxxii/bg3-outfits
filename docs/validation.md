@@ -75,6 +75,10 @@ the leotard and belt (camp body, since 1.0.0.1), and the high-tops and leg warme
 - **Not reported separately:** each dye channel, sitting and running, and the bodies reached through
   `DefaultParent` (elf, drow, half-elf and tiefling females wear the HUM_F fit; other bodies show the parent's
   vanilla look).
+- **1.0.0.12, deployed 2026-11-23:** the belt in the uppers' white (`Leather_Primary`), the buckle frame and slider
+  in the soles' off-white (`Leather_Secondary`), each leotard part keyed to the channel, default and BM tone of the
+  footwear part it matches (plan §12.11). Asked to check the undyed colours and one dye on both items, the user:
+  "everything looks great". So two items of one outfit dye consistently when their matching parts share a channel.
 
 ## Neon campwear discarded, 2026-11-22
 

@@ -658,3 +658,35 @@ pak matches the build, one mod-list entry at 1.0.0.11, 21 other entries kept.
 
 **In game (the user, 2026-11-23):** "I checked out the outfit in-game and I think it looks pretty darn good."
 The footwear passed on its first build. Not reported separately: each dye channel, sitting and running.
+
+### 12.11 Belt colours keyed to the shoes, 1.0.0.12 (2026-11-23)
+
+The user, after the in-game pass: "change the color of the belt to match the same color as the shoes"; then "color
+the belt buckle outer ring and the slider the same white as the shoe sole"; then "make sure these components are
+keyed the same so that if a user dyes the top and then the bottom they are consistent in which colors apply".
+
+Each leotard part now shares its dye channel, default colour and BM tone with the footwear part it matches, so one
+dye colours both items alike (`tools/texture_aerobics_leotard.py`, BELT and HARDWARE):
+
+| Leotard item | Footwear item | Channel | Default | BM tone |
+|---|---|---|---|---|
+| leotard | warmers | `Cloth_Primary` | Heartwarder 1.0, 0.5205, 0.6246 | 0.95 |
+| belt, and the belt's face in the buckle's opening | upper, eyestays, padded top | `Leather_Primary` | 1, 1, 1 | 0.97 |
+| buckle frame, slider | cupsole, tag | `Leather_Secondary` | 0.9579, 0.9095, 0.817 (read from the footwear's `material.json`) | 0.96 |
+
+The laces (`Cloth_Secondary`) and eyelets (`Metal_Primary`) have no partner in the leotard item. Through 1.0.0.11 the
+belt, buckle and slider were all `Cloth_Secondary`, Heartwarder's pale pink over tone 0.86; `--belt=heartwarder
+--hardware=belt` still makes that. The vinyl keeps its gloss (0.25) and pebble grain.
+
+- Maps: only the belt region's BM and MSK changed (646,348 texels with padding); NM and PM are identical to 1.0.0.11.
+  1.0.0.11's maps are in `reference/game/workbench/build-aerobics-tex-1.0.0.11/`, its report in
+  `texture-report-1.0.0.11.json`. Height steps 0.
+- Check across the items: the same MSK colour for each shared channel, and equal defaults in both Materials banks.
+- Review: `belt-shoes-colour.png`, rendered with the footwear's maps on the shoes (`render_aerobics_review.py
+  --textured2/--pm2/--pieces2`) under `--light=even` (two suns), so the waist and the feet get the same light.
+- Build 1.0.0.12: leotard DDS BC3 sRGB / DXT5 / DXT1 / DXT1, `CHAR_BASE_AlphaTest_2S`, MSKColor bound, module
+  version 1.0.0.12, template UUIDs unchanged.
+- Deployed 2026-11-23 with BG3 closed: the installed pak matches the build, one mod-list entry at 1.0.0.12, 21
+  others kept.
+- **In game (the user, 2026-11-23):** "everything looks great", after checking the undyed colours and one dye on
+  both items.

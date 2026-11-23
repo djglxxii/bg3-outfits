@@ -805,3 +805,26 @@ def write_png(path, array):
     image.file_format = "PNG"
     image.save()
     bpy.data.images.remove(image)
+    strip_png_metadata(path)
+
+
+PNG_DRAWING_CHUNKS = {b"gAMA", b"cHRM", b"sRGB", b"iCCP", b"sBIT", b"tRNS", b"bKGD", b"pHYs"}
+
+
+def strip_png_metadata(path):
+    """Drop a PNG's metadata chunks in place (Blender writes eXIf and oFFs into every PNG it saves): the repo strips
+    metadata from every image (AGENTS.md). Keeps the critical chunks and those that change how it draws, so the
+    pixels are byte for byte the same. Plain Python, for Blender, which has no Pillow; outside Blender use
+    `python outfit.py strip-metadata`, which also checks the pixels."""
+    import struct
+    from pathlib import Path
+    data = Path(path).read_bytes()
+    out, i = [data[:8]], 8
+    while i < len(data):
+        size, kind = struct.unpack(">I", data[i:i + 4])[0], data[i + 4:i + 8]
+        if kind[0:1].isupper() or kind in PNG_DRAWING_CHUNKS:
+            out.append(data[i:i + 12 + size])
+        i += 12 + size
+    clean = b"".join(out)
+    if clean != data:
+        Path(path).write_bytes(clean)

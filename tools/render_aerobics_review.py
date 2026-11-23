@@ -18,6 +18,8 @@ there: Cycles draws a near-clip section as the inside of a closed solid. --grey=
 the albedo's luminance times f (0.5 is about the user's dark test dye), so folds and lines show as they do in game.
 --light=front swaps the three-light rig for a small key just above the camera (the in-game character panel);
 --light=feet lowers it onto the feet and lower legs, with a faint light from below for the tread (the footwear);
+--light=even lights the waist and the feet alike (two suns and a brighter world), to compare two items' colours;
+--textured2=<dir> --pm2=<PM.png> --pieces2=<a,b,...> puts a second item's maps on those pieces (--panels=belt-shoes);
 --body-cloth gives the bare body the cloth's grey gloss (pass --pieces without the garment to see its shape).
 --plain=<roughness> draws the pieces with no maps at all (a generator's unsaved result has no UVs yet).
 --select=<name>[|<name>] renders only the panels whose names contain one of these; --denoise=0 turns Cycles'
@@ -282,6 +284,17 @@ PANEL_SETS = {
         ("cuff and top edge", (0.8, 0.6, 0.25), (0.14, 0.0, 0.37), 0.09, (420, 480), "MATERIAL"),
         ("knit close", (1, 0.4, 0.1), (0.16, -0.02, 0.30), 0.05, (420, 480), "MATERIAL"),
     ],
+    # With --textured (the leotard) --textured2/--pm2/--pieces2 (the footwear) --light=even: the belt beside the shoes
+    # (2026-11-23, the user: "change the color of the belt to match the same color as the shoes").
+    "belt-shoes": [
+        ("front", (0, 1, 0), (0, 0, 0.86), 1.80, (420, 900), "MATERIAL"),
+        ("three-quarter", (0.7, 0.7, 0.12), (0, 0, 0.86), 1.80, (420, 900), "MATERIAL"),
+        ("side", (1, 0, 0), (0, 0, 0.86), 1.80, (420, 900), "MATERIAL"),
+        ("belt and buckle", (0.25, 1, 0.1), (0.02, "{FY}", 1.2025), 0.12, (420, 420), "MATERIAL"),
+        ("slider", (0.3, -1, 0.15), (0, "{BY}", 1.2025), 0.09, (420, 420), "MATERIAL"),
+        ("shoe, outer side", (1, 0.0, 0.12), (0.10, 0.03, 0.08), 0.26, (420, 420), "MATERIAL"),
+        ("lacing and padded top", (0.3, 1, 0.6), (0.10, 0.04, 0.16), 0.12, (420, 420), "MATERIAL"),
+    ],
     # Stage 6, with --textured=<dir> --pm=<PM.png>: the maps on the garment.
     "textured": [
         ("front", (0, 1, 0), (0, 0, 1.22), 0.72, (400, 620), "MATERIAL"),
@@ -406,8 +419,9 @@ def render_in_blender(o):
             slot.material = plain
 
     textured = o.get("textured")
-    if textured:
-        mat = bpy.data.materials.new("AER_ReviewTextured")
+
+    def textured_material(name, folder, pm):
+        mat = bpy.data.materials.new(name)
         mat.use_nodes = True
         nt = mat.node_tree
         bsdf = next(n for n in nt.nodes if n.type == "BSDF_PRINCIPLED")
@@ -417,7 +431,7 @@ def render_in_blender(o):
             node.image = bpy.data.images.load(str(Path(path).resolve()))
             node.image.colorspace_settings.name = colorspace
             return node
-        albedo = tex(Path(textured) / "preview_albedo.png", "sRGB")
+        albedo = tex(Path(folder) / "preview_albedo.png", "sRGB")
         if "plain" in o:
             # the mesh alone, no maps (works on a generator's unsaved result, which has no UVs yet): a flat grey at
             # --grey times 0.95 (the BM's cloth tone), roughness --plain, no normal map
@@ -436,15 +450,24 @@ def render_in_blender(o):
             nt.links.new(albedo.outputs["Color"], bsdf.inputs["Base Color"])
         if "plain" not in o:
             split = nt.nodes.new("ShaderNodeSeparateColor")
-            nt.links.new(tex(o["pm"], "Non-Color").outputs["Color"], split.inputs["Color"])
+            nt.links.new(tex(pm, "Non-Color").outputs["Color"], split.inputs["Color"])
             nt.links.new(split.outputs[0], bsdf.inputs["Metallic"])
             nt.links.new(split.outputs[1], bsdf.inputs["Roughness"])
             nmap = nt.nodes.new("ShaderNodeNormalMap")
-            nt.links.new(tex(Path(textured) / "preview_normal.png", "Non-Color").outputs["Color"], nmap.inputs["Color"])
+            nt.links.new(tex(Path(folder) / "preview_normal.png", "Non-Color").outputs["Color"], nmap.inputs["Color"])
             nt.links.new(nmap.outputs["Normal"], bsdf.inputs["Normal"])
+        return mat
+
+    if textured:
+        # --textured2=<dir> --pm2=<PM.png> --pieces2=<a,b,...>: a second item's maps on those of the pieces (each
+        # item has its own atlas), to show two items side by side under the same light
+        second = set(filter(None, o.get("pieces2", "").split(",")))
+        mats = [textured_material("AER_ReviewTextured", textured, o.get("pm"))]
+        if second:
+            mats.append(textured_material("AER_ReviewTextured2", o["textured2"], o["pm2"]))
         for ob in pieces:
             for slot in ob.material_slots:
-                slot.material = mat
+                slot.material = mats[-1] if ob.name in second else mats[0]
         sk = bpy.data.materials.new("AER_ReviewSkinCycles")
         sk.use_nodes = True
         b = next(n for n in sk.node_tree.nodes if n.type == "BSDF_PRINCIPLED")
@@ -474,6 +497,17 @@ def render_in_blender(o):
             rig = (("key", (0.9, 0.9, 0.75), 30.0, 0.8), ("fill", (-1.0, 0.6, 0.45), 9.0, 0.8),
                    ("rim", (0.2, -1.2, 0.6), 18.0, 0.8), ("under", (0.3, 0.6, -0.6), 4.0, 0.8))
             aim = (0, 0, 0.15)
+        if o.get("light") == "even":
+            # the same light from the waist to the floor, to compare colours on two items at different heights: a
+            # sun (the same irradiance everywhere) as the key, a weak opposite sun as the fill and a brighter world
+            rig = ()
+            scene.world.color = (0.30, 0.30, 0.31)
+            for name, source, power in (("sun key", (-0.6, 1.0, 0.9), 3.0), ("sun fill", (0.9, 0.7, 0.2), 0.8)):
+                sun = bpy.data.lights.new("AER_Review_" + name, "SUN")
+                sun.energy, sun.angle = power, 0.2
+                so = bpy.data.objects.new("AER_Review_" + name, sun)
+                so.rotation_euler = Vector(source).to_track_quat("Z", "Y").to_euler()   # it shines along its -Z
+                scene.collection.objects.link(so)
         for name, loc, power, size in rig:
             light = bpy.data.lights.new("AER_Review_" + name, "AREA")
             light.energy, light.size = power, size
