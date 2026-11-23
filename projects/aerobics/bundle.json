@@ -1,14 +1,14 @@
 {
-  "module": "AerobicsInstructorOutfit",
+  "module": "AerobicsInstructorOutfit_0349b8c4-e561-6a37-99c4-800ad3af9ee5",
   "name": "Aerobics Instructor Outfit",
   "author": "djgLXXII",
   "description": "A 1980s aerobics instructor's outfit: a pale pink high-cut leotard with a white belt, white high-tops with pink leg warmers, and a terry headband and wristbands. For Body Type 1 (humans, elves, half-elves, drow, tieflings). In the Tutorial Chest.",
-  "uuid": "d85bb5d2-ab12-4513-8894-7ec36184e39e",
+  "uuid": "0349b8c4-e561-6a37-99c4-800ad3af9ee5",
   "version": [
     1,
     0,
     0,
-    18
+    21
   ],
   "projects": [
     "aerobics-leotard",

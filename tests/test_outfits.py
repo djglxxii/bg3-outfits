@@ -19,8 +19,9 @@ from bg3outfits.deploy import enable_profile, disable_profile, renamed_paks
 from bg3outfits.bundle import load_bundle, members, assemble, required_bundle_paths
 from bg3outfits.generate import (write_generated, root_template, race_entries, localization, metadata, stats,
                                  gustav_dependency)
-from bg3outfits.model import new_manifest, validate, version64, create_project, load as load_manifest, RACES, SLOTS
-from bg3outfits.reference import race_map, ZERO
+from bg3outfits.model import (new_manifest, validate, version64, create_project, load as load_manifest, RACES, SLOTS,
+                              SAME_BODY)
+from bg3outfits.reference import race_map, RaceMap, ZERO
 import bg3outfits.reference as reference_module
 from bg3outfits.icons import (icon_source, icon_files, icon_name, load_icon, scaled, sheet_index, sheet_bank,
                                build_icon, LOOSE, container_icon_source, container_icon_name, icon_cells)
@@ -289,6 +290,25 @@ class OutfitTests(unittest.TestCase):
         self.assertEqual(parents, [(RACES["GTY_F"], ZERO)])
         _, parents = race_entries(inherited, {"GTY_F": fake("mine:GTY_F")})
         self.assertEqual(parents, list(FIXTURE_PARENT_RACE))
+
+    def test_races_on_a_human_body_wear_its_fit_where_the_parent_lists_them(self):
+        # Underwear_Humans_A gives Tiefling Female her own underwear; she wears HUM_F's body, so she takes its fit.
+        tiefling_f, tiefling_fs = "cf421f4e-107b-4ae6-86aa-090419c624a5", "a5789cd3-ecd6-411b-a53a-368b659bc04a"
+        self.assertEqual((SAME_BODY[tiefling_f], SAME_BODY[tiefling_fs]), ("HUM_F", "HUM_FS"))
+        self.assertNotIn(RACES["GTY_F"], SAME_BODY)                 # githyanki fall back to humans but have own bodies
+        inherited = RaceMap("ARM_Fixture_Underwear",
+                            ((RACES["HUM_F"], (fake("vis:HUM_F"),)), (tiefling_f, (fake("vis:TIF_F"),)),
+                             (RACES["GTY_F"], (fake("vis:GTY_F"),)), (tiefling_fs, (fake("vis:TIF_FS"),))),
+                            "ARM_Fixture_Underwear", ((tiefling_f, ZERO), (RACES["GTY_F"], ZERO)))
+        mine = fake("mine:HUM_F")
+        entries, parents = race_entries(inherited, {"HUM_F": mine})
+        self.assertEqual(entries, [(RACES["HUM_F"], (mine,)), (tiefling_f, (mine,)),
+                                   (RACES["GTY_F"], (fake("vis:GTY_F"),)), (tiefling_fs, (fake("vis:TIF_FS"),))])
+        self.assertEqual(parents, list(inherited.parent_race))      # "no fallback" entries stay
+        # A camp parent doesn't list her: she reaches the fit through DefaultParent, so nothing is appended.
+        entries, _ = race_entries(race_map(MAPPED, write_root_templates(self.root / "RootTemplates.lsx")),
+                                  {"HUM_F": mine})
+        self.assertNotIn(tiefling_f, [race for race, _ in entries])
 
     def test_race_map_crosses_files_and_the_later_file_wins(self):
         # Shared, then SharedDev: Underwear_Humans_A is in SharedDev and its chain ends in Shared's BASE_ARMOR.

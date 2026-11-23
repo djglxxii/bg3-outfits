@@ -341,6 +341,13 @@ python outfit.py reference --root-templates
   every other race keeps the parent's vanilla visuals (often 2–4 per race). A fitted
   race the parent doesn't list is appended. With `"keep_parent_visuals": true` in
   `outfit.json`, a fitted race lists the outfit's visual and then the parent's.
+- **Races on a human body.** Tieflings, elves and half-elves have no body of their own: they wear a human
+  body's meshes through `DefaultParent` (`SAME_BODY` in `bg3outfits/model.py`). Where the parent lists one
+  of them with its own visual, it takes the fitted human body's visual too. The underwear parent lists the
+  four tiefling races, each with its own vanilla underwear. Without the rule, tieflings drew the vanilla
+  underwear instead of the Aerobics bands (1.0.0.20, `docs/validation.md`). The camp parents list none of
+  them, so their builds are unchanged. Githyanki, dragonborn and half-orcs also fall back to a human body,
+  but they have their own bodies, so they keep the parent's visuals.
 - **ParentRace.** This is a per-template race fallback, where the zero GUID means
   "no fallback". The entries come from the nearest template that has any, copied
   unchanged, with one exception. When a fitted race has a non-zero redirect to another

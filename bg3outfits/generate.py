@@ -4,7 +4,7 @@ import shutil
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
-from .model import validate, version64, RACES
+from .model import validate, version64, RACES, SAME_BODY
 from .xmlio import save, node, attr, translated, write, attributes
 from .material import assign_preset, settings as material_settings
 from .loot import settings as loot_settings, container_template, container_stats, treasure_tables
@@ -93,9 +93,14 @@ def race_entries(inherited: RaceMap, visuals: dict[str, str], keep_parent: bool 
     parent's (vanilla maps often give one race several visuals). ParentRace entries are copied,
     except a non-zero fallback for a fitted race: vanilla never pairs a race's own visual with a
     redirect to another race.
+
+    A race with no body of its own (SAME_BODY: tieflings, elves, half-elves) wears its human body's fit
+    wherever the parent lists it with its own visual. Where the parent doesn't list it, it reaches that
+    fit through DefaultParent, so nothing is added for it.
     """
     fitted = {RACES[body]: visual for body, visual in visuals.items()}
     listed = {race for race, _ in inherited.visuals}
+    fitted.update({race: visuals[body] for race, body in SAME_BODY.items() if body in visuals and race in listed})
     entries = [(race, (fitted[race], *(values if keep_parent else ())) if race in fitted else values)
                for race, values in inherited.visuals]
     entries += [(race, (visual,)) for race, visual in fitted.items() if race not in listed]

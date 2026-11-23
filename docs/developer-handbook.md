@@ -44,6 +44,17 @@ links to them:
 
 ## Entries
 
+### 2026-11-23 · Builder · Check which races a parent lists, not only which bodies it fits
+An item's race map is its parent's, with only the fitted bodies swapped. A race the parent doesn't list falls back
+through `DefaultParent` and wears the fit; a race it lists keeps the parent's visual. The camp parents list no
+tiefling, elf or half-elf, so a HUM_F camp item reaches all of them. The underwear parent lists the four tiefling
+races with their own underwear, so the Aerobics bands vanished on tieflings in game. The builder now gives the races
+with no body of their own (`SAME_BODY`) the fitted human visual wherever the parent lists them. With a new parent,
+print its race map with the races' names before planning which bodies the item reaches.
+- Evidence: `docs/validation.md`, "Aerobics Instructor Outfit Toolkit identity" (1.0.0.20–1.0.0.21);
+  `docs/windows-workflow.md`, "Race map in the generated root template"
+- Status: open
+
 ### 2026-11-23 · Release · Reread every tooltip against the final defaults
 Descriptions are written when a project is made, from the plan, and the look changes after that. The Aerobics
 leotard's tooltip still said "glossy hot-pink ... purple belt", from the turnaround sheet, seven builds after the

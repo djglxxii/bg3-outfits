@@ -41,6 +41,23 @@ RACES = {
     "DGB_F": "6d38f246-15cb-48b5-9b85-378016a7a78e",
     "DGB_M": "9a8bbeba-850c-402f-bac5-ff15696e6497",
 }
+# Equipment races with no body of their own: they wear a human body's meshes through DefaultParent
+# (EquipmentRaces.lsx), so a fit for that body is theirs too. The camp parents don't list them, and they reach the
+# fitted visual through DefaultParent. The underwear parent, Underwear_Humans_A, lists the tieflings with their own
+# vanilla underwear, so the builder must give them the fitted visual by name (Aerobics 1.0.0.20: tieflings drew the
+# vanilla underwear instead of the bands). Githyanki, dragonborn and half-orcs also fall back to a human body, but
+# have bodies of their own, so they are left out.
+SAME_BODY = {
+    "cf421f4e-107b-4ae6-86aa-090419c624a5": "HUM_F",   # Tiefling Female
+    "6503c830-9200-409a-bd26-895738587a4a": "HUM_M",   # Tiefling Male
+    "a5789cd3-ecd6-411b-a53a-368b659bc04a": "HUM_FS",  # Tiefling Female Strong
+    "f625476d-29ec-4a6d-9086-42209af0cf6f": "HUM_MS",  # Tiefling Male Strong
+    "6326d417-315c-4605-964e-d0fad73d719b": "HUM_FS",  # Tiefling Karlach, through Tiefling Female Strong
+    "ad21d837-2db5-4e46-8393-7d875dd71287": "HUM_F",   # Elf/Drow Female
+    "7dd0aa66-5177-4f65-b7d7-187c02531b0b": "HUM_M",   # Elf/Drow Male
+    "541473b3-0bf3-4e68-b1ab-d85894d96d3e": "HUM_F",   # Half-Elf Female
+    "a0737289-ca84-4fde-bd52-25bae4fe8dea": "HUM_M",   # Half-Elf Male
+}
 SLOTS = {"body": "Body", "boots": "Footwear", "gloves": "Gloves", "head": "Helmet", "cloak": "Cloak",
          "underwear": "Underwear"}
 # Fields an outfit.json may leave out, with what leaving them out means.

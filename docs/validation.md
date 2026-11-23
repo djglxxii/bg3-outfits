@@ -62,6 +62,73 @@ The earlier Linux guide's open questions about unknown glove/head/cloak/combat
 parents were resolved for the specific presets documented here. Other parents
 still need individual verification.
 
+## Aerobics Instructor Outfit Toolkit identity, 1.0.0.19, synced 2026-11-23
+
+The user created the Toolkit project `AerobicsInstructorOutfit` on 2026-11-23. The Toolkit named the module folder
+`AerobicsInstructorOutfit_0349b8c4-e561-6a37-99c4-800ad3af9ee5` and gave it module UUID
+`0349b8c4-e561-6a37-99c4-800ad3af9ee5` (project UUID `28916765-4e55-288d-10d2-49c31ebe3ebf`). The bundle adopted
+both, as Derethee's did. The earlier UUID, `d85bb5d2-ab12-4513-8894-7ec36184e39e`, is retired; never reuse it.
+
+- **Build 1.0.0.19:**
+  - The pak is `AerobicsInstructorOutfit_0349b8c4-e561-6a37-99c4-800ad3af9ee5.pak`, with 61 files.
+  - The resource banks are in `Content/[PAK]_AerobicsInstructorOutfit`, the folder the Toolkit created.
+  - No generated file names the old folder or UUID, and 77 unit tests pass.
+  - The old 1.0.0.18 pak was moved to `projects/aerobics/dist/retired/`.
+- **Toolkit sync:**
+  - The dry run listed 59 new files, `Projects/<Folder>/thumbnail.png` among them, plus the merged `meta.lsx`.
+  - Applied with BG3 and the Toolkit closed. The Toolkit's original `meta.lsx` is in
+    `projects/aerobics/toolkit-backup/20261123-180726/`.
+  - A second dry run finds all 60 files matching. The workspace's `meta.lsx` has the name "Aerobics Instructor
+    Outfit", the author, the summary as its description, and Version64 1.0.0.19. The Toolkit's PublishVersion and
+    GustavX MD5 are kept.
+- **Stats editor copy:** not written, as for Derethee.
+- **Publish Local, 1.0.0.20 (the user, 2026-11-23):** it wrote
+  `AerobicsInstructorOutfit_0349b8c4-e561-6a37-99c4-800ad3af9ee5.pak` (19,285,697 bytes) to the Mods folder.
+  - **Listing:** 60 files, ours less the top-level `.loca`.
+  - **Contents:** 58 files are byte-identical to ours, the logo among them (also identical to `art/modio`).
+  - **`GUI/metadata.lsf`:** re-saved, with the same entries.
+  - **`meta.lsx`:** Version64 1.0.0.20 (36028797018963988) and MD5 `69c67b8a8645dc39298b966f72dcbfb1`. It has the
+    two `Script` entries (`1953f77d-…`, `0d6510f5-…`), the Toolkit's PublishVersion, PublishHandle 0, and no
+    `TargetModes` node.
+  - These are the differences Derethee's Publish Local showed.
+- **Installed for testing** (2026-11-23, BG3 and the Toolkit closed). The backups are in
+  `projects/aerobics/dist/deployment-backups/20261123-181220/`.
+  - The old `AerobicsInstructorOutfit.pak` (1.0.0.18, `d85bb5d2`) and deploy's `.pak.pre-outfits` copy were moved
+    there, not deleted.
+  - In `modsettings.lsx`, the old entry was replaced in place: Aerobics Instructor Outfit `0349b8c4-…`, 1.0.0.20,
+    with the pak's MD5. The other 38 entries are unchanged and in order (39 in total), and the file parses.
+  - The Mods folder now holds one Aerobics pak, the Toolkit's.
+  - Test saves holding the old module's items will show them missing.
+- **In game on 1.0.0.20 (the user):** "the underwear headband/wristbands do not appear on tieflings. it reverts
+  to reguar camp clothes".
+  - **Cause:** the bands' parent, `Underwear_Humans_A`, lists Tiefling Female (`cf421f4e-…`) with her own vanilla
+    underwear. The builder replaced only the Human Female entry, so tieflings kept the vanilla underwear.
+  - **Why the other items worked:** the camp parents don't list tieflings, so they reach the HUM_F fit through
+    `DefaultParent`.
+  - **Not affected:** elves, half-elves and drow, which the underwear parent doesn't list.
+- **Fix, 1.0.0.21:**
+  - **The rule:** a race with no body of its own (tieflings, elves, half-elves: `SAME_BODY`) wears the fitted
+    human body's visual wherever the parent lists it. The workflow's race-map section records it.
+  - **Result:** the bands' template now gives Tiefling Female the bands' visual (`71c82e8e-…`). Tiefling Female
+    Strong keeps the vanilla underwear, since Body Type 2 isn't fitted.
+  - **Other projects:** the rule changes nothing in any other project, because no other parent lists these races
+    for a fitted body. A new unit test covers it; 78 tests pass.
+  - **The headband on tieflings:** it was fitted to tiefling heads A–F at stage 3 (plan §14).
+  - **Synced** to the workspace with BG3 and the Toolkit closed. The backup is
+    `projects/aerobics/toolkit-backup/20261123-182423/`, and a second dry run finds all 60 files matching.
+- **Publish Local 1.0.0.22 (the user, 2026-11-23), audited:**
+  - **Identical files:** 58 of the build's 61 files are byte-identical. The differences are the expected three:
+    no top-level `.loca`, a re-saved `GUI/metadata.lsf`, and `meta.lsx`. The meta has Version64 1.0.0.22
+    (36028797018963990), MD5 `905b4360da153b7254cfb5544d94e556`, the two `Script` entries, the Toolkit's
+    PublishVersion and no TargetModes.
+  - **The fix is in the pak:** the bands' template (`ff69a61b-…`) maps Tiefling Female to the bands' visual
+    (`71c82e8e-…`).
+  - **Profile:** the entry was raised in place to 1.0.0.22 with the meta's MD5. BG3 and the Toolkit were closed.
+    The other entries are unchanged and in order (40 in total), and the file parses. The profile backup is in
+    `projects/aerobics/dist/deployment-backups/20261123-182906/`.
+- **In game on 1.0.0.22 (the user, 2026-11-23):** "The bands show on tieflings now".
+- **Still to do:** Publish, on the user's request.
+
 ## Aerobics Instructor Outfit in game, 1.0.0.11, deployed 2026-11-23
 
 Two camp items on HUM_F, built from the outfit's own turnaround sheet (`projects/aerobics/review/stage1-plan.md`):

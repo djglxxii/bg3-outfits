@@ -1,0 +1,132 @@
+# Aerobics Instructor Outfit: mod.io listing
+
+**Draft for the user's review, 2026-11-23. Not published.** The model is Derethee's listing
+(`projects/dorothy/publishing/modio-listing.md`), in the same voice: a light flavour opener, then
+plain facts, "Good to know" and "Requirements".
+
+This file is the source of the copy. Run `python tools/build_listing_html.py
+projects/aerobics/publishing/modio-listing.md` to write the full description as HTML for mod.io's
+description field, in [`modio-description.html`](modio-description.html). Rerun it after any change
+below; `--check` fails when the HTML is stale. The steps are in
+[the workflow](../../../docs/windows-workflow.md#release-on-modio), and this listing's open
+decisions are under "Review questions" at the end.
+
+## Settings
+
+- **Creator:** `djgLXXII`, as for Derethee, Bagception and More Hirelings.
+- **Name:** Aerobics Instructor Outfit
+- **Platform:** Windows PC. Claim nothing else until it is tested.
+- **Dependencies:** none. The description suggests the creator's own
+  [Tutorial Chest: Camped Out](https://mod.io/g/baldursgate3/m/tutorial-chest-camped-out)
+  (mod.io ID `6413186`) for reaching the Tutorial Chest in games already in progress, as Derethee's
+  does. It is optional, so it is not a mod.io dependency. Its warning that the camp copy is cleared
+  on every load is repeated here.
+- **Tags** (from mod.io's BG3 tag list, as Derethee's):
+  - Type: **Equipment**
+  - Equipment: **Armor**
+  - Character Customisation: **Body Type 1**
+  - Races: only those seen wearing it in game (review question 1). The fit reaches female humans,
+    elves, half-elves, drow and tieflings, the same five as Derethee's Body Type 1 fit, by the
+    same race map.
+  - Languages: **English**
+  - Add the "Patch N Tested" tag only for the patch the release was tested on.
+
+## Module metadata
+
+What the in-game Mod Manager shows, from `meta.lsx`. `bundle.json`'s `description` is the summary
+below, word for word, since 1.0.0.18 (plan §23).
+
+| Field | Value |
+| --- | --- |
+| `Name` | Aerobics Instructor Outfit |
+| `Author` | djgLXXII |
+| `Description` | the short summary below, word for word |
+
+## Short summary
+
+A 1980s aerobics instructor's outfit: a pale pink high-cut leotard with a white belt, white high-tops with pink leg warmers, and a terry headband and wristbands. For Body Type 1 (humans, elves, half-elves, drow, tieflings). In the Tutorial Chest.
+
+(246 characters; mod.io allows 250.) It names the bodies in the game's own terms. Another body would
+need a cut: "1980s aerobics outfit" for "1980s aerobics instructor's outfit" frees 13 characters.
+
+## Full description
+
+### Feel the burn
+
+Every adventuring party needs someone to lead the morning warm-up. Now your character can do it in style, in a high-cut leotard, scrunched leg warmers, white high-tops and a matching terry headband and wristbands, straight out of a 1980s workout tape.
+
+### What's in the bag
+
+- **Aerobics Leotard** (camp clothes): a pale pink cotton-jersey leotard, cut high at the hips, with a deep V front, a scooped back and a glossy white belt.
+- **High-Tops and Leg Warmers** (camp shoes): white leather high-top sneakers on chunky soles, with pale pink rib-knit leg warmers scrunched over them.
+- **Headband and Wristbands** (Underwear slot): a pale pink terry headband and a wristband for each wrist.
+
+All three come in the **Aerobics Instructor Bag**, a gym bag waiting in the **Tutorial Chest**.
+
+### Good to know
+
+- **The leotard and high-tops are camp clothes.** They go in the camp clothing and camp shoes slots and give no Armour Class.
+- **The headband and wristbands take the Underwear slot,** in place of underwear, so they show with camp clothes on. Worn without camp clothes, they're all your character has on.
+- **Dye them as you like.** Every piece takes the game's dyes, and one dye colours the whole outfit alike: all the pinks change together, and the belt matches the shoes.
+- **Fitted for Body Type 1** humans, elves, half-elves, drow and tieflings. Other races and body types wear the game's standard camp clothes and underwear instead.
+- **Some long hairstyles poke through the headband.** Hair varies too much to fit every style.
+- **Existing saves work.** The Aerobics Instructor Bag turns up in the Tutorial Chest of a game already under way, too. For easy access to that chest once you've left the Nautiloid, try my [Tutorial Chest: Camped Out](https://mod.io/g/baldursgate3/m/tutorial-chest-camped-out), which keeps a copy of it in your camp's Traveller's Chest. Take the bag out of it, because that chest clears whatever is left inside each time you load. It's optional: the Aerobics Instructor Outfit doesn't need it.
+- **Removing the mod from a campaign in progress** is at your own risk, as the game warns.
+
+### Credits
+
+The fabric and leather textures are built from CC0 scans by [Poly Haven](https://polyhaven.com) and [ambientCG](https://ambientcg.com).
+
+### Requirements
+
+None. The Aerobics Instructor Outfit uses Larian's own mod system and nothing else: **no Script Extender and no other mods required.**
+
+## Images
+
+Each image has two copies, and changing one does not change the other (Bagception and More
+Hirelings 2 found this):
+
+- **Mod Manager card:** `Mods/<Folder>/mod_publish_logo.png`, packed into the pak, and the Toolkit's
+  `Projects/<Folder>/thumbnail.png`. Both are
+  `projects/aerobics/art/modio/AerobicsInstructorOutfit-items-1920x1080.png` (the user's, 2026-11-23,
+  from `projects/aerobics/thumbnail-brief.md`). It reads at 320 × 180, and it carries no metadata.
+- **mod.io page logo:** uploaded on the website and stored there. A new package does not change it.
+  Upload the same image.
+- **Gallery:** none yet. In-game screenshots would show what the thumbnail can't prove: the outfit
+  at camp from the front and back, and the bag open in the inventory. Strip each one's metadata
+  before uploading it.
+
+## First release note
+
+For the file's changelog on mod.io:
+
+> First release. A 1980s aerobics instructor's outfit as three items fitted for Body Type 1 humans, elves, half-elves, drow and tieflings: the Aerobics Leotard, the High-Tops and Leg Warmers, and the Headband and Wristbands, in the Aerobics Instructor Bag in the Tutorial Chest.
+
+## Release record
+
+| mod.io ID | Version uploaded | Date | Live file | Public |
+| --- | --- | --- | --- | --- |
+| — | — | — | — | — |
+
+The mod.io ID is the `PublishHandle` the Toolkit writes into the workspace's `meta.lsx` when it
+publishes.
+
+## Review questions
+
+1. **Races seen in game.** Which characters wore the outfit in your tests: human, elf, half-elf,
+   drow, tiefling? The tags claim only races seen. The page names all five, as Derethee's does: the
+   builder gives them the same Body Type 1 fit by the same race map, and Derethee's was seen on
+   humans, elves, tieflings and a half-elf [mine].
+2. **Existing saves.** Did the bag turn up in the Tutorial Chest of a save made before the mod was
+   installed? Derethee's did, from the same treasure table, so the page says existing saves work.
+   That is inferred until you see it.
+3. **The Underwear-slot line.** "Worn without camp clothes, they're all your character has on" is
+   there so nobody is surprised. Reword or drop it if you like [mine].
+4. **Credits.** No one else's design is reproduced, so the only credit is a courtesy line for the
+   CC0 texture scans, which the licence doesn't require [mine]. The default pink copies the values
+   of Faerun Colors' Heartwarder dye preset (`projects/aerobics/review/stage1-plan.md` §12). That is
+   a colour, not an asset, so the page doesn't name it [mine]. Add it if you'd like to.
+5. **Wording.** The flavour opener, the summary and the release note are mine. Change anything you
+   like.
+6. **How the art was made.** Settled (Derethee's question 5): no listing text, note or changelog
+   mentions it.

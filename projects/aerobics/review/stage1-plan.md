@@ -1117,3 +1117,42 @@ style. I want you to create a base instruction guide template that I can hand to
   item's icon path (`{{ICON_FILES}}`), relative to `C:\src\Outfits`. It ends with a Delivery section: the output
   path (`{{OUTPUT_FILE}}`), drafts in the ignored `temp/<bundle>/thumbnail/`, the spelling and 320 × 180 checks,
   and the metadata strip.
+- **The thumbnail arrived (2026-11-23):** `projects/aerobics/art/modio/AerobicsInstructorOutfit-items-1920x1080.png`,
+  1920 × 1080 RGB PNG, 2.38 MB, no metadata, the only file in `art/modio/`.
+  - **Text:** the title, the tagline and the three labels are spelled exactly.
+  - **The character:** she wears each item in its place (headband on the forehead, a band on each wrist, the
+    warmers over the high-tops, the belt at the waist) and nothing else. Her hands have five fingers each.
+  - **At 320 × 180:** the title reads, and the character and all three items are recognisable.
+  - **Small differences, at full size only:**
+    - The bands' terry is drawn as an embossed maze pattern, not the icon's fine loops.
+    - The panel's buckle has a brass tint; the game's is off-white `#DCD7CD`.
+    - The pinks are a little warmer than the icons' (leotard panel median `#DF8898`, icon `#D893A8`).
+
+## 25. mod.io release (2026-11-23)
+
+The user: "now let's create a toolkit mod and package this all together to publish to mod.io". The steps are the
+skill's `references/release.md` §3 and `docs/windows-workflow.md`, "Publish through the Larian Toolkit".
+
+- **Toolkit project:** none yet. The `Data/Projects` and `Data/Mods` folders hold no Aerobics folder.
+- **Toolkit project created** by the user (2026-11-23): `AerobicsInstructorOutfit_0349b8c4-e561-6a37-99c4-800ad3af9ee5`.
+  - The bundle adopted the folder and UUID. Build 1.0.0.19 was synced to the workspace (all 60 files match).
+  - The old dist pak moved to `dist/retired/`.
+  - Details are in `docs/validation.md`, "Aerobics Instructor Outfit Toolkit identity, 1.0.0.19".
+- **Publish Local 1.0.0.20 audited** (2026-11-23):
+  - Only the expected differences: no top-level `.loca`, a re-saved `metadata.lsf`, and the Toolkit's `meta.lsx`.
+  - The old pak and its profile entry are retired, with backups; the new module is enabled at 1.0.0.20.
+  - Next, the in-game test.
+- **In game on 1.0.0.20 (the user):** the headband and wristbands don't show on tieflings; the vanilla underwear
+  does.
+  - **Cause:** the underwear parent lists Tiefling Female with her own underwear.
+  - **Fix:** the builder's `SAME_BODY` rule (`docs/windows-workflow.md`, race map) gives her the bands. Built as
+    1.0.0.21 and synced; nothing else changes.
+  - **Publish Local 1.0.0.22:** audited 2026-11-23 (58 of 61 files identical, plus the expected three; the
+    tiefling mapping is in the pak). The profile entry was raised, with a backup (`docs/validation.md`).
+  - **In game on 1.0.0.22 (the user, 2026-11-23):** "The bands show on tieflings now".
+- **Listing:** `projects/aerobics/publishing/modio-listing.md` (draft), with `modio-description.html` built from
+  it. The summary is `bundle.json`'s description, 246 characters. Six review questions.
+- **Next:**
+  1. The listing's review questions (the user).
+  2. Publish from the Toolkit, on the user's request. Then audit the uploaded pak, back it up, and record the
+     mod.io ID (`docs/windows-workflow.md`, "Release on mod.io", steps 7–11).
