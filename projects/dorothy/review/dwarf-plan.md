@@ -1127,3 +1127,31 @@ halflings and dwarves go out in one mod.io update after her in-game test and sta
 **Next: stage H, text**, after your go-ahead: dwarves in the tooltips and the Mod Manager description (247 of 250
 characters now, so it needs another cut), then the listing and the mod.io update for Body Type 2, gnomes,
 halflings and dwarves together, which you publish.
+
+## 19. Stage H: text (2026-11-23)
+
+You said "commit and go ahead with stage H" (stages F and G are a0abaab). Details are in `docs/validation.md`,
+"Derethee dwarf text, 1.1.0.16".
+
+- **Tooltips** (corset, both boots, bag): "…fitted for Body Types 1 and 2 (humans, elves, half-elves, drow and
+  tieflings) and for female gnomes, halflings and dwarves."
+- **Mod Manager description and mod.io summary**, 248 of 250 characters: "Derethee's camp outfit from The Wizard of
+  Odd's YouTube shorts: satin corset, denim, stockings and two pairs of boots. For Body Types 1 and 2 (humans,
+  elves, half-elves, drow, tieflings), female gnomes, halflings and dwarves. In the Tutorial Chest." [mine: it
+  drops "studded", as the earlier cuts dropped detail words and kept the credit whole. The other cut keeps
+  "studded" and drops "YouTube", also 248; listing review question 12.]
+- **Listing:** the Dwarf tag (read on mod.io's BG3 race filter, 2026-11-23), "female gnomes, halflings and
+  dwarves" on the page ("gold, shield and duergar dwarves alike") and in the 1.1 update note, and your in-game
+  pass under review question 1. `EquipmentRaces.lsx` has one Dwarf Female race and no duergar one [measured],
+  so every dwarf subrace wears the same fit; each is inferred until seen.
+- **README:** names DWR_F; five fits share one topology and one texture set.
+- **Build 1.1.0.16**, synced to the Toolkit: `english.xml`, the metadata and the usual LSF files changed; every
+  mesh and texture already matched. Backup: `projects/dorothy/toolkit-backup/20261123-204735/`.
+
+- **Your Publish Local, 1.1.0.17:** the pak matches our build except the Toolkit's own `GUI/metadata.lsf` and
+  `meta.lsx`, and it has no top-level `.loca`. Its description and tooltips are the new text, and the logo is
+  byte-identical. The profile entry was raised from 1.1.0.15 to 1.1.0.17, with BG3 and the Toolkit closed.
+
+**Next:** not the release yet. You said "I will not publish public yet. I forgot we still need to do githyanki
+and also look at half-orc". The mod.io update waits for a githyanki female fit and a look at female half-orcs;
+1.1.0.17 stays the local build until then.

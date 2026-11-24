@@ -324,6 +324,41 @@ textures didn't match its mesh), the sneakers were never remodelled, and dye
 swaps and MSK channels other than `Cloth_Secondary` were never tested in game.
 The whole outfit was discarded on 2026-11-22 (above).
 
+## Derethee dwarf text, 1.1.0.16, synced 2026-11-23
+
+Stage H (`projects/dorothy/review/dwarf-plan.md` §19). The user: "commit and go ahead with stage H".
+
+- **Tooltips**, under their existing handles: the corset, both boots and the bag now end "fitted for
+  Body Types 1 and 2 (humans, elves, half-elves, drow and tieflings) and for female gnomes, halflings and
+  dwarves". `english.xml` keeps its 8 handles, each with the same text in the module XML and the global
+  LOCA; only these four texts changed.
+- **Mod Manager description** (`bundle.json`, 248 characters), also the mod.io summary: "…satin corset,
+  denim, stockings and two pairs of boots. For Body Types 1 and 2 (humans, elves, half-elves, drow,
+  tieflings), female gnomes, halflings and dwarves. In the Tutorial Chest." It drops "studded" to make
+  room (listing review question 12) [mine].
+- **Listing** (`projects/dorothy/publishing/modio-listing.md`, HTML regenerated): the Dwarf tag (on
+  mod.io's BG3 race filter beside Gnome and Halfling, read 2026-11-23), "female gnomes, halflings and
+  dwarves" in "Good to know" and the 1.1 update note, and the dwarf in-game pass under review question 1.
+  `EquipmentRaces.lsx` has one Dwarf Female race and no duergar one, so gold, shield and duergar dwarves
+  wear the same fit [measured; each subrace inferred until seen].
+- **Build:** `bundle.json` 1.1.0.16 (Version64 36169534507319312), above the Toolkit's 1.1.0.15. 73 files.
+  78 unit tests pass. Only text changed.
+- **Sync:** dry run, then applied once with BG3 and the Toolkit closed. Changed: `english.xml`,
+  `GUI/metadata.lsf` and the usual 16 other LSF files; 54 match, every mesh and texture among them. A
+  second dry run: 72 match. Backup: `projects/dorothy/toolkit-backup/20261123-204735/`.
+- **Publish Local 1.1.0.17** (the user, 20:50; 66,454,802 bytes, the same size as 1.1.0.15's): 72 files,
+  ours minus the top-level `.loca`.
+  - Only `GUI/metadata.lsf` and `meta.lsx` differ. `meta.lsx` has Version64 1.1.0.17 (36169534507319313),
+    MD5 `d95b151d…`, `PublishHandle` 6541643, the two `Script` entries and the new description, identical
+    to `bundle.json`'s.
+  - The four tooltips carry the new text. The logo is byte-identical to `art/modio`.
+  - Profile entry raised from 1.1.0.15 to 1.1.0.17, with the meta's MD5, and BG3 and the Toolkit closed.
+    39 entries; the other 38 and every byte outside ours are unchanged. Backup:
+    `projects/dorothy/dist/deployment-backups/20261123-205106/`.
+- **Not yet:** a look at a tooltip in game, and the mod.io update with Body Type 2, gnomes, halflings and
+  dwarves. The user (2026-11-23): "I will not publish public yet. I forgot we still need to do githyanki and
+  also look at half-orc."
+
 ## Derethee dwarf female, 1.1.0.14, synced 2026-11-23
 
 Stage G (`projects/dorothy/review/dwarf-plan.md` §17-18). The user: "go ahead with stage G". The Body Type 2,
