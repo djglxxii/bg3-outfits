@@ -1,0 +1,2283 @@
+{
+  "check": {
+    "garment": "DOR_Outfit_Check",
+    "checks": [
+      {
+        "status": "ok",
+        "check": "one armature modifier",
+        "detail": "Armature"
+      },
+      {
+        "status": "ok",
+        "check": "armature visible",
+        "detail": ""
+      },
+      {
+        "status": "ok",
+        "check": "bone export order",
+        "detail": "80 bones, unique order"
+      },
+      {
+        "status": "ok",
+        "check": "no other unparented meshes on this skeleton",
+        "detail": ""
+      },
+      {
+        "status": "ok",
+        "check": "BG3 mesh properties",
+        "detail": ""
+      },
+      {
+        "status": "warn",
+        "check": "object name",
+        "detail": "DOR_Outfit_Check: the docs use {PREFIX}_ARM_{Module}_Body"
+      },
+      {
+        "status": "ok",
+        "check": "one material",
+        "detail": ""
+      },
+      {
+        "status": "ok",
+        "check": "every face has UV area",
+        "detail": ""
+      },
+      {
+        "status": "warn",
+        "check": "no UV overlaps",
+        "detail": "97.14% of used texels are shared by two faces; baked detail needs unique UVs"
+      },
+      {
+        "status": "ok",
+        "check": "no folded UV triangles",
+        "detail": ""
+      },
+      {
+        "status": "warn",
+        "check": "UV winding by side",
+        "detail": "2048 triangles are wound against the majority on their side of the body: fine for islands mirrored on purpose, a bug for a stray face"
+      },
+      {
+        "status": "ok",
+        "check": "texel density",
+        "detail": "1681 texels/m at 2048; target at least 1300"
+      },
+      {
+        "status": "ok",
+        "check": "every vertex weighted",
+        "detail": ""
+      },
+      {
+        "status": "ok",
+        "check": "at most 4 influences",
+        "detail": ""
+      },
+      {
+        "status": "ok",
+        "check": "normalised weights",
+        "detail": ""
+      },
+      {
+        "status": "ok",
+        "check": "no degenerate triangles",
+        "detail": ""
+      },
+      {
+        "status": "warn",
+        "check": "edge length",
+        "detail": "95% of edges are under 15.1 mm; the repo guideline is about 10 mm at shoulders, elbows, hips and knees (elsewhere longer edges are fine)"
+      },
+      {
+        "status": "ok",
+        "check": "no self-intersecting faces",
+        "detail": ""
+      },
+      {
+        "status": "ok",
+        "check": "rest pose: outside the skin",
+        "detail": ""
+      },
+      {
+        "status": "warn",
+        "check": "faces point away from the body",
+        "detail": "2571 faces within 3 cm of the skin face into it; recalculate normals unless they are a deliberate inner rim or two-sided card"
+      }
+    ],
+    "metrics": {
+      "vertices": 29980,
+      "faces": 27430,
+      "bones": 80,
+      "uv_fill_percent": 58.2,
+      "uv_overlap_percent": 97.14,
+      "uv_folded_triangles": 0,
+      "uv_triangles_wound_against_their_side": 2048,
+      "texels_per_metre_at_2048": 1681,
+      "triangles": 54388,
+      "edge_length_p95_mm": 15.1,
+      "edges_over_15mm_percent": 5.1,
+      "self_intersecting_faces": 0,
+      "body": "HUM_FS_NKD_Body_A_Mesh",
+      "rest_offset_mm": {
+        "p5": 3.4,
+        "median": 6.3,
+        "p95": 26.4
+      },
+      "inward_facing_faces_near_body": 2571
+    },
+    "poses": {},
+    "summary": {
+      "fail": 0,
+      "warn": 5,
+      "ok": 15
+    }
+  },
+  "poses": {
+    "rest": {
+      "inside": {},
+      "body_x": {},
+      "pieces_x": {},
+      "self_x": {},
+      "seam_cover_mm": {
+        "+x": 7.1,
+        "-x": 7.1
+      },
+      "body_self": [
+        54,
+        [
+          [
+            [
+              0.15,
+              0.15,
+              0.0
+            ],
+            16
+          ],
+          [
+            [
+              0.1,
+              0.2,
+              0.0
+            ],
+            11
+          ],
+          [
+            [
+              -0.15,
+              0.15,
+              0.0
+            ],
+            11
+          ],
+          [
+            [
+              -0.1,
+              0.2,
+              0.0
+            ],
+            8
+          ]
+        ]
+      ],
+      "skin_exposed_mm2": {},
+      "skin_exposed_other_at": [],
+      "shin_holes_mm2": [
+        0.0,
+        []
+      ]
+    },
+    "walk": {
+      "inside": {},
+      "body_x": {
+        "Stockings": [
+          6,
+          0.0,
+          [
+            [
+              0.1,
+              -0.07,
+              0.6
+            ],
+            [
+              0.1,
+              -0.07,
+              0.61
+            ],
+            [
+              0.1,
+              -0.07,
+              0.62
+            ]
+          ]
+        ]
+      },
+      "pieces_x": {},
+      "self_x": {},
+      "seam_cover_mm": {
+        "+x": 7.1,
+        "-x": 7.1
+      },
+      "body_self": [
+        54,
+        [
+          [
+            [
+              0.15,
+              0.15,
+              0.0
+            ],
+            16
+          ],
+          [
+            [
+              -0.15,
+              0.15,
+              0.0
+            ],
+            11
+          ],
+          [
+            [
+              0.1,
+              0.2,
+              0.0
+            ],
+            11
+          ],
+          [
+            [
+              -0.1,
+              0.2,
+              0.0
+            ],
+            8
+          ]
+        ]
+      ],
+      "skin_exposed_mm2": {
+        "L:knee-back": [
+          4,
+          190.3
+        ]
+      },
+      "skin_exposed_other_at": [],
+      "shin_holes_mm2": [
+        0.0,
+        []
+      ]
+    },
+    "stride": {
+      "inside": {
+        "Stockings": [
+          6,
+          2.4,
+          [
+            0.05,
+            -0.06,
+            0.61
+          ]
+        ]
+      },
+      "body_x": {
+        "Stockings": [
+          174,
+          2.4,
+          [
+            [
+              0.04,
+              -0.05,
+              0.6
+            ],
+            [
+              0.04,
+              -0.05,
+              0.61
+            ],
+            [
+              0.04,
+              -0.05,
+              0.62
+            ]
+          ]
+        ]
+      },
+      "pieces_x": {},
+      "self_x": {
+        "Stockings": [
+          49,
+          [
+            [
+              0.06,
+              -0.06,
+              0.61
+            ],
+            [
+              0.06,
+              -0.06,
+              0.62
+            ],
+            [
+              0.07,
+              -0.07,
+              0.61
+            ]
+          ]
+        ],
+        "Shorts": [
+          5,
+          [
+            [
+              0.02,
+              0.12,
+              1.07
+            ],
+            [
+              0.02,
+              0.12,
+              1.09
+            ]
+          ]
+        ]
+      },
+      "seam_cover_mm": {
+        "+x": 7.1,
+        "-x": 7.1
+      },
+      "body_self": [
+        71,
+        [
+          [
+            [
+              0.15,
+              0.15,
+              0.0
+            ],
+            16
+          ],
+          [
+            [
+              -0.15,
+              0.15,
+              0.0
+            ],
+            11
+          ],
+          [
+            [
+              0.1,
+              0.2,
+              0.0
+            ],
+            11
+          ],
+          [
+            [
+              -0.1,
+              0.2,
+              0.0
+            ],
+            8
+          ]
+        ]
+      ],
+      "skin_exposed_mm2": {
+        "L:knee-back": [
+          17,
+          3138.0
+        ]
+      },
+      "skin_exposed_other_at": [],
+      "shin_holes_mm2": [
+        0.0,
+        []
+      ]
+    },
+    "sit": {
+      "inside": {
+        "Stockings": [
+          48,
+          12.1,
+          [
+            0.09,
+            -0.08,
+            0.55
+          ]
+        ],
+        "Shorts": [
+          54,
+          7.9,
+          [
+            -0.05,
+            0.1,
+            1.0
+          ]
+        ]
+      },
+      "body_x": {
+        "Stockings": [
+          540,
+          5.4,
+          [
+            [
+              -0.16,
+              -0.04,
+              0.6
+            ],
+            [
+              -0.15,
+              -0.06,
+              0.57
+            ],
+            [
+              -0.15,
+              -0.05,
+              0.58
+            ]
+          ]
+        ],
+        "Shorts": [
+          446,
+          4.8,
+          [
+            [
+              -0.16,
+              0.09,
+              1.11
+            ],
+            [
+              -0.16,
+              0.09,
+              1.12
+            ],
+            [
+              -0.16,
+              0.09,
+              1.14
+            ]
+          ]
+        ]
+      },
+      "pieces_x": {
+        "Shorts x ShortsLace": [
+          3,
+          0.3,
+          [
+            [
+              0.15,
+              0.12,
+              1.0
+            ]
+          ]
+        ]
+      },
+      "self_x": {
+        "Stockings": [
+          195,
+          [
+            [
+              -0.16,
+              -0.04,
+              0.6
+            ],
+            [
+              -0.16,
+              -0.04,
+              0.62
+            ],
+            [
+              -0.15,
+              -0.05,
+              0.62
+            ]
+          ]
+        ],
+        "Shorts": [
+          277,
+          [
+            [
+              -0.16,
+              0.09,
+              1.12
+            ],
+            [
+              -0.16,
+              0.09,
+              1.14
+            ],
+            [
+              -0.15,
+              0.09,
+              1.12
+            ]
+          ]
+        ]
+      },
+      "seam_cover_mm": {
+        "+x": 7.1,
+        "-x": 7.1
+      },
+      "body_self": [
+        158,
+        [
+          [
+            [
+              0.15,
+              0.15,
+              0.0
+            ],
+            16
+          ],
+          [
+            [
+              0.05,
+              0.1,
+              1.0
+            ],
+            11
+          ],
+          [
+            [
+              -0.05,
+              0.1,
+              1.0
+            ],
+            11
+          ],
+          [
+            [
+              -0.15,
+              0.15,
+              0.0
+            ],
+            11
+          ]
+        ]
+      ],
+      "skin_exposed_mm2": {
+        "L:knee-back": [
+          18,
+          4281.5
+        ],
+        "R:knee-back": [
+          17,
+          4015.2
+        ]
+      },
+      "skin_exposed_other_at": [],
+      "shin_holes_mm2": [
+        0.0,
+        []
+      ]
+    },
+    "arms-raised": {
+      "inside": {},
+      "body_x": {},
+      "pieces_x": {},
+      "self_x": {},
+      "seam_cover_mm": {
+        "+x": 7.1,
+        "-x": 7.1
+      },
+      "body_self": [
+        54,
+        [
+          [
+            [
+              0.15,
+              0.15,
+              0.0
+            ],
+            16
+          ],
+          [
+            [
+              0.1,
+              0.2,
+              0.0
+            ],
+            11
+          ],
+          [
+            [
+              -0.15,
+              0.15,
+              0.0
+            ],
+            11
+          ],
+          [
+            [
+              -0.1,
+              0.2,
+              0.0
+            ],
+            8
+          ]
+        ]
+      ],
+      "skin_exposed_mm2": {},
+      "skin_exposed_other_at": [],
+      "shin_holes_mm2": [
+        0.0,
+        []
+      ]
+    },
+    "arms-forward": {
+      "inside": {},
+      "body_x": {},
+      "pieces_x": {},
+      "self_x": {},
+      "seam_cover_mm": {
+        "+x": 7.1,
+        "-x": 7.1
+      },
+      "body_self": [
+        54,
+        [
+          [
+            [
+              0.15,
+              0.15,
+              0.0
+            ],
+            16
+          ],
+          [
+            [
+              0.1,
+              0.2,
+              0.0
+            ],
+            11
+          ],
+          [
+            [
+              -0.15,
+              0.15,
+              0.0
+            ],
+            11
+          ],
+          [
+            [
+              -0.1,
+              0.2,
+              0.0
+            ],
+            8
+          ]
+        ]
+      ],
+      "skin_exposed_mm2": {},
+      "skin_exposed_other_at": [],
+      "shin_holes_mm2": [
+        0.0,
+        []
+      ]
+    },
+    "pelvis-tilt": {
+      "inside": {},
+      "body_x": {},
+      "pieces_x": {},
+      "self_x": {
+        "Shorts": [
+          3,
+          [
+            [
+              -0.01,
+              0.13,
+              1.12
+            ]
+          ]
+        ]
+      },
+      "seam_cover_mm": {
+        "+x": 7.1,
+        "-x": 7.1
+      },
+      "body_self": [
+        54,
+        [
+          [
+            [
+              0.15,
+              0.15,
+              0.0
+            ],
+            16
+          ],
+          [
+            [
+              0.1,
+              0.2,
+              0.0
+            ],
+            11
+          ],
+          [
+            [
+              -0.15,
+              0.15,
+              0.0
+            ],
+            11
+          ],
+          [
+            [
+              -0.1,
+              0.2,
+              0.0
+            ],
+            8
+          ]
+        ]
+      ],
+      "skin_exposed_mm2": {},
+      "skin_exposed_other_at": [],
+      "shin_holes_mm2": [
+        0.0,
+        []
+      ]
+    },
+    "pelvis-twist": {
+      "inside": {},
+      "body_x": {},
+      "pieces_x": {},
+      "self_x": {
+        "Shorts": [
+          51,
+          [
+            [
+              -0.01,
+              0.13,
+              1.1
+            ],
+            [
+              0.0,
+              -0.04,
+              0.95
+            ],
+            [
+              0.0,
+              -0.04,
+              0.96
+            ]
+          ]
+        ]
+      },
+      "seam_cover_mm": {
+        "+x": 7.1,
+        "-x": 7.1
+      },
+      "body_self": [
+        54,
+        [
+          [
+            [
+              0.15,
+              0.15,
+              0.0
+            ],
+            16
+          ],
+          [
+            [
+              0.1,
+              0.2,
+              0.0
+            ],
+            11
+          ],
+          [
+            [
+              -0.15,
+              0.15,
+              0.0
+            ],
+            11
+          ],
+          [
+            [
+              -0.1,
+              0.2,
+              0.0
+            ],
+            8
+          ]
+        ]
+      ],
+      "skin_exposed_mm2": {},
+      "skin_exposed_other_at": [],
+      "shin_holes_mm2": [
+        0.0,
+        []
+      ]
+    },
+    "contrapposto": {
+      "inside": {},
+      "body_x": {},
+      "pieces_x": {
+        "Shorts x ShortsLace": [
+          11,
+          0.4,
+          [
+            [
+              0.0,
+              -0.01,
+              0.96
+            ],
+            [
+              0.0,
+              -0.0,
+              0.95
+            ],
+            [
+              0.0,
+              -0.0,
+              0.96
+            ]
+          ]
+        ]
+      },
+      "self_x": {
+        "Shorts": [
+          27,
+          [
+            [
+              -0.0,
+              -0.02,
+              0.98
+            ],
+            [
+              -0.0,
+              -0.01,
+              0.98
+            ],
+            [
+              -0.0,
+              0.0,
+              0.98
+            ]
+          ]
+        ]
+      },
+      "seam_cover_mm": {
+        "+x": 7.1,
+        "-x": 7.1
+      },
+      "body_self": [
+        55,
+        [
+          [
+            [
+              0.15,
+              0.15,
+              0.0
+            ],
+            16
+          ],
+          [
+            [
+              -0.15,
+              0.15,
+              0.0
+            ],
+            11
+          ],
+          [
+            [
+              0.1,
+              0.2,
+              0.0
+            ],
+            11
+          ],
+          [
+            [
+              -0.1,
+              0.2,
+              0.0
+            ],
+            8
+          ]
+        ]
+      ],
+      "skin_exposed_mm2": {},
+      "skin_exposed_other_at": [],
+      "shin_holes_mm2": [
+        0.0,
+        []
+      ]
+    },
+    "arms-up-100": {
+      "inside": {},
+      "body_x": {},
+      "pieces_x": {},
+      "self_x": {},
+      "seam_cover_mm": {
+        "+x": 7.1,
+        "-x": 7.1
+      },
+      "body_self": [
+        54,
+        [
+          [
+            [
+              0.15,
+              0.15,
+              0.0
+            ],
+            16
+          ],
+          [
+            [
+              0.1,
+              0.2,
+              0.0
+            ],
+            11
+          ],
+          [
+            [
+              -0.15,
+              0.15,
+              0.0
+            ],
+            11
+          ],
+          [
+            [
+              -0.1,
+              0.2,
+              0.0
+            ],
+            8
+          ]
+        ]
+      ],
+      "skin_exposed_mm2": {},
+      "skin_exposed_other_at": [],
+      "shin_holes_mm2": [
+        0.0,
+        []
+      ]
+    },
+    "arms-forward-90": {
+      "inside": {
+        "Vest": [
+          39,
+          7.1,
+          [
+            0.15,
+            0.1,
+            1.61
+          ]
+        ]
+      },
+      "body_x": {
+        "Vest": [
+          170,
+          5.9,
+          [
+            [
+              -0.17,
+              0.07,
+              1.63
+            ],
+            [
+              -0.17,
+              0.07,
+              1.64
+            ],
+            [
+              -0.17,
+              0.07,
+              1.65
+            ]
+          ]
+        ]
+      },
+      "pieces_x": {},
+      "self_x": {},
+      "seam_cover_mm": {
+        "+x": 7.1,
+        "-x": 7.1
+      },
+      "body_self": [
+        307,
+        [
+          [
+            [
+              -0.75,
+              0.2,
+              1.2
+            ],
+            73
+          ],
+          [
+            [
+              0.75,
+              0.2,
+              1.2
+            ],
+            66
+          ],
+          [
+            [
+              0.15,
+              0.15,
+              0.0
+            ],
+            16
+          ],
+          [
+            [
+              0.25,
+              0.05,
+              1.55
+            ],
+            13
+          ]
+        ]
+      ],
+      "skin_exposed_mm2": {},
+      "skin_exposed_other_at": [],
+      "shin_holes_mm2": [
+        0.0,
+        []
+      ]
+    },
+    "arms-back-35": {
+      "inside": {},
+      "body_x": {},
+      "pieces_x": {},
+      "self_x": {},
+      "seam_cover_mm": {
+        "+x": 7.1,
+        "-x": 7.1
+      },
+      "body_self": [
+        54,
+        [
+          [
+            [
+              0.15,
+              0.15,
+              0.0
+            ],
+            16
+          ],
+          [
+            [
+              0.1,
+              0.2,
+              0.0
+            ],
+            11
+          ],
+          [
+            [
+              -0.15,
+              0.15,
+              0.0
+            ],
+            11
+          ],
+          [
+            [
+              -0.1,
+              0.2,
+              0.0
+            ],
+            8
+          ]
+        ]
+      ],
+      "skin_exposed_mm2": {},
+      "skin_exposed_other_at": [],
+      "shin_holes_mm2": [
+        0.0,
+        []
+      ]
+    },
+    "arms-down-20": {
+      "inside": {},
+      "body_x": {},
+      "pieces_x": {},
+      "self_x": {},
+      "seam_cover_mm": {
+        "+x": 7.1,
+        "-x": 7.1
+      },
+      "body_self": [
+        54,
+        [
+          [
+            [
+              0.15,
+              0.15,
+              0.0
+            ],
+            16
+          ],
+          [
+            [
+              0.1,
+              0.2,
+              0.0
+            ],
+            11
+          ],
+          [
+            [
+              -0.15,
+              0.15,
+              0.0
+            ],
+            11
+          ],
+          [
+            [
+              -0.1,
+              0.2,
+              0.0
+            ],
+            8
+          ]
+        ]
+      ],
+      "skin_exposed_mm2": {},
+      "skin_exposed_other_at": [],
+      "shin_holes_mm2": [
+        0.0,
+        []
+      ]
+    },
+    "bend-forward-36": {
+      "inside": {},
+      "body_x": {},
+      "pieces_x": {},
+      "self_x": {
+        "Shorts": [
+          3,
+          [
+            [
+              -0.01,
+              0.14,
+              1.27
+            ]
+          ]
+        ],
+        "Corset": [
+          4,
+          [
+            [
+              -0.04,
+              0.17,
+              1.45
+            ]
+          ]
+        ]
+      },
+      "seam_cover_mm": {
+        "+x": 7.1,
+        "-x": 7.1
+      },
+      "body_self": [
+        54,
+        [
+          [
+            [
+              0.15,
+              0.15,
+              0.0
+            ],
+            16
+          ],
+          [
+            [
+              -0.15,
+              0.15,
+              0.0
+            ],
+            11
+          ],
+          [
+            [
+              0.1,
+              0.2,
+              0.0
+            ],
+            11
+          ],
+          [
+            [
+              -0.1,
+              0.2,
+              0.0
+            ],
+            8
+          ]
+        ]
+      ],
+      "skin_exposed_mm2": {},
+      "skin_exposed_other_at": [],
+      "shin_holes_mm2": [
+        0.0,
+        []
+      ]
+    },
+    "bend-back-24": {
+      "inside": {},
+      "body_x": {},
+      "pieces_x": {},
+      "self_x": {},
+      "seam_cover_mm": {
+        "+x": 7.1,
+        "-x": 7.1
+      },
+      "body_self": [
+        54,
+        [
+          [
+            [
+              0.15,
+              0.15,
+              0.0
+            ],
+            16
+          ],
+          [
+            [
+              -0.15,
+              0.15,
+              0.0
+            ],
+            11
+          ],
+          [
+            [
+              0.1,
+              0.2,
+              0.0
+            ],
+            11
+          ],
+          [
+            [
+              -0.1,
+              0.2,
+              0.0
+            ],
+            8
+          ]
+        ]
+      ],
+      "skin_exposed_mm2": {},
+      "skin_exposed_other_at": [],
+      "shin_holes_mm2": [
+        0.0,
+        []
+      ]
+    },
+    "twist-36": {
+      "inside": {},
+      "body_x": {},
+      "pieces_x": {},
+      "self_x": {},
+      "seam_cover_mm": {
+        "+x": 7.1,
+        "-x": 7.1
+      },
+      "body_self": [
+        54,
+        [
+          [
+            [
+              0.15,
+              0.15,
+              0.0
+            ],
+            16
+          ],
+          [
+            [
+              0.1,
+              0.2,
+              0.0
+            ],
+            11
+          ],
+          [
+            [
+              -0.15,
+              0.15,
+              0.0
+            ],
+            11
+          ],
+          [
+            [
+              -0.1,
+              0.2,
+              0.0
+            ],
+            8
+          ]
+        ]
+      ],
+      "skin_exposed_mm2": {},
+      "skin_exposed_other_at": [],
+      "shin_holes_mm2": [
+        0.0,
+        []
+      ]
+    },
+    "side-bend-24": {
+      "inside": {},
+      "body_x": {},
+      "pieces_x": {},
+      "self_x": {},
+      "seam_cover_mm": {
+        "+x": 7.1,
+        "-x": 7.1
+      },
+      "body_self": [
+        54,
+        [
+          [
+            [
+              0.15,
+              0.15,
+              0.0
+            ],
+            16
+          ],
+          [
+            [
+              0.1,
+              0.2,
+              0.0
+            ],
+            11
+          ],
+          [
+            [
+              -0.15,
+              0.15,
+              0.0
+            ],
+            11
+          ],
+          [
+            [
+              -0.1,
+              0.2,
+              0.0
+            ],
+            8
+          ]
+        ]
+      ],
+      "skin_exposed_mm2": {},
+      "skin_exposed_other_at": [],
+      "shin_holes_mm2": [
+        0.0,
+        []
+      ]
+    },
+    "crouch": {
+      "inside": {
+        "Stockings": [
+          161,
+          34.1,
+          [
+            -0.1,
+            -0.1,
+            0.52
+          ]
+        ],
+        "Shorts": [
+          53,
+          6.8,
+          [
+            -0.09,
+            0.12,
+            1.03
+          ]
+        ]
+      },
+      "body_x": {
+        "Stockings": [
+          610,
+          5.9,
+          [
+            [
+              -0.16,
+              -0.05,
+              0.56
+            ],
+            [
+              -0.16,
+              -0.04,
+              0.56
+            ],
+            [
+              -0.16,
+              -0.04,
+              0.57
+            ]
+          ]
+        ],
+        "Shorts": [
+          344,
+          5.4,
+          [
+            [
+              -0.16,
+              0.1,
+              1.1
+            ],
+            [
+              -0.16,
+              0.1,
+              1.11
+            ],
+            [
+              -0.15,
+              0.09,
+              1.12
+            ]
+          ]
+        ]
+      },
+      "pieces_x": {
+        "Stockings x StockingBows": [
+          12,
+          0.2,
+          [
+            [
+              -0.11,
+              -0.11,
+              0.47
+            ],
+            [
+              -0.1,
+              -0.12,
+              0.46
+            ],
+            [
+              -0.1,
+              -0.11,
+              0.46
+            ]
+          ]
+        ],
+        "Shorts x ShortsLace": [
+          3,
+          0.2,
+          [
+            [
+              0.15,
+              0.12,
+              1.0
+            ]
+          ]
+        ]
+      },
+      "self_x": {
+        "Stockings": [
+          299,
+          [
+            [
+              -0.16,
+              -0.05,
+              0.68
+            ],
+            [
+              -0.16,
+              -0.05,
+              0.69
+            ],
+            [
+              -0.16,
+              -0.04,
+              0.62
+            ]
+          ]
+        ],
+        "Shorts": [
+          242,
+          [
+            [
+              -0.15,
+              0.09,
+              1.12
+            ],
+            [
+              -0.15,
+              0.09,
+              1.13
+            ],
+            [
+              -0.15,
+              0.09,
+              1.14
+            ]
+          ]
+        ]
+      },
+      "seam_cover_mm": {
+        "+x": 7.1,
+        "-x": 7.1
+      },
+      "body_self": [
+        138,
+        [
+          [
+            [
+              0.15,
+              0.15,
+              0.0
+            ],
+            16
+          ],
+          [
+            [
+              -0.05,
+              0.1,
+              1.0
+            ],
+            11
+          ],
+          [
+            [
+              -0.15,
+              0.15,
+              0.0
+            ],
+            11
+          ],
+          [
+            [
+              0.05,
+              0.1,
+              1.0
+            ],
+            11
+          ]
+        ]
+      ],
+      "skin_exposed_mm2": {
+        "L:knee-back": [
+          15,
+          4008.4
+        ],
+        "R:knee-back": [
+          13,
+          3417.6
+        ]
+      },
+      "skin_exposed_other_at": [],
+      "shin_holes_mm2": [
+        0.0,
+        []
+      ]
+    },
+    "kneel": {
+      "inside": {
+        "Stockings": [
+          190,
+          49.8,
+          [
+            0.09,
+            -0.11,
+            0.49
+          ]
+        ],
+        "Shorts": [
+          72,
+          6.5,
+          [
+            0.1,
+            0.12,
+            1.2
+          ]
+        ],
+        "ShortsLace": [
+          4,
+          3.9,
+          [
+            0.09,
+            0.12,
+            0.98
+          ]
+        ]
+      },
+      "body_x": {
+        "Stockings": [
+          626,
+          5.9,
+          [
+            [
+              -0.16,
+              -0.04,
+              0.58
+            ],
+            [
+              -0.16,
+              -0.04,
+              0.59
+            ],
+            [
+              -0.16,
+              -0.04,
+              0.6
+            ]
+          ]
+        ],
+        "Garters": [
+          9,
+          0.2,
+          [
+            [
+              0.13,
+              0.12,
+              1.0
+            ],
+            [
+              0.13,
+              0.12,
+              1.01
+            ],
+            [
+              0.14,
+              0.12,
+              1.0
+            ]
+          ]
+        ],
+        "Shorts": [
+          419,
+          5.8,
+          [
+            [
+              0.0,
+              -0.01,
+              0.98
+            ],
+            [
+              0.0,
+              0.0,
+              0.98
+            ],
+            [
+              0.0,
+              0.01,
+              0.98
+            ]
+          ]
+        ],
+        "ShortsLace": [
+          59,
+          3.9,
+          [
+            [
+              0.02,
+              0.07,
+              0.96
+            ],
+            [
+              0.03,
+              0.07,
+              0.96
+            ],
+            [
+              0.03,
+              0.08,
+              0.96
+            ]
+          ]
+        ]
+      },
+      "pieces_x": {
+        "Stockings x StockingBows": [
+          23,
+          3.9,
+          [
+            [
+              0.05,
+              -0.09,
+              0.45
+            ],
+            [
+              0.05,
+              -0.08,
+              0.46
+            ],
+            [
+              0.15,
+              -0.1,
+              0.45
+            ]
+          ]
+        ],
+        "Garters x Shorts": [
+          18,
+          5.6,
+          [
+            [
+              0.13,
+              0.12,
+              0.99
+            ],
+            [
+              0.13,
+              0.12,
+              1.0
+            ],
+            [
+              0.13,
+              0.12,
+              1.01
+            ]
+          ]
+        ],
+        "Shorts x ShortsLace": [
+          133,
+          5.9,
+          [
+            [
+              0.01,
+              0.14,
+              1.14
+            ],
+            [
+              0.02,
+              0.14,
+              1.13
+            ],
+            [
+              0.02,
+              0.14,
+              1.14
+            ]
+          ]
+        ],
+        "Shorts x Buttons": [
+          29,
+          1.5,
+          [
+            [
+              0.0,
+              0.03,
+              0.97
+            ],
+            [
+              0.0,
+              0.04,
+              0.98
+            ],
+            [
+              0.01,
+              0.03,
+              0.97
+            ]
+          ]
+        ]
+      },
+      "self_x": {
+        "Stockings": [
+          309,
+          [
+            [
+              -0.16,
+              -0.04,
+              0.62
+            ],
+            [
+              -0.16,
+              -0.04,
+              0.63
+            ],
+            [
+              -0.16,
+              -0.03,
+              0.61
+            ]
+          ]
+        ],
+        "Shorts": [
+          269,
+          [
+            [
+              0.0,
+              0.0,
+              0.98
+            ],
+            [
+              0.0,
+              0.01,
+              0.98
+            ],
+            [
+              0.0,
+              0.02,
+              0.98
+            ]
+          ]
+        ]
+      },
+      "seam_cover_mm": {
+        "+x": 7.1,
+        "-x": 7.1
+      },
+      "body_self": [
+        136,
+        [
+          [
+            [
+              0.15,
+              0.15,
+              0.0
+            ],
+            16
+          ],
+          [
+            [
+              -0.15,
+              0.15,
+              0.0
+            ],
+            11
+          ],
+          [
+            [
+              0.1,
+              0.2,
+              0.0
+            ],
+            11
+          ],
+          [
+            [
+              0.05,
+              0.05,
+              1.0
+            ],
+            9
+          ]
+        ]
+      ],
+      "skin_exposed_mm2": {
+        "L:knee-back": [
+          10,
+          3009.0
+        ],
+        "R:knee-back": [
+          16,
+          3766.7
+        ]
+      },
+      "skin_exposed_other_at": [],
+      "shin_holes_mm2": [
+        0.0,
+        []
+      ]
+    },
+    "leg-side-35": {
+      "inside": {},
+      "body_x": {},
+      "pieces_x": {},
+      "self_x": {},
+      "seam_cover_mm": {
+        "+x": 7.1,
+        "-x": 7.1
+      },
+      "body_self": [
+        54,
+        [
+          [
+            [
+              0.15,
+              0.15,
+              0.0
+            ],
+            16
+          ],
+          [
+            [
+              0.1,
+              0.2,
+              0.0
+            ],
+            11
+          ],
+          [
+            [
+              -0.15,
+              0.15,
+              0.0
+            ],
+            11
+          ],
+          [
+            [
+              -0.1,
+              0.2,
+              0.0
+            ],
+            8
+          ]
+        ]
+      ],
+      "skin_exposed_mm2": {},
+      "skin_exposed_other_at": [],
+      "shin_holes_mm2": [
+        0.0,
+        []
+      ]
+    },
+    "leg-back-25": {
+      "inside": {},
+      "body_x": {},
+      "pieces_x": {},
+      "self_x": {},
+      "seam_cover_mm": {
+        "+x": 7.1,
+        "-x": 7.1
+      },
+      "body_self": [
+        54,
+        [
+          [
+            [
+              0.15,
+              0.15,
+              0.0
+            ],
+            16
+          ],
+          [
+            [
+              0.1,
+              0.2,
+              0.0
+            ],
+            11
+          ],
+          [
+            [
+              -0.15,
+              0.15,
+              0.0
+            ],
+            11
+          ],
+          [
+            [
+              -0.1,
+              0.2,
+              0.0
+            ],
+            8
+          ]
+        ]
+      ],
+      "skin_exposed_mm2": {},
+      "skin_exposed_other_at": [],
+      "shin_holes_mm2": [
+        0.0,
+        []
+      ]
+    },
+    "ankle-up-25": {
+      "inside": {},
+      "body_x": {
+        "Stockings": [
+          10,
+          0.0,
+          [
+            [
+              -0.09,
+              0.01,
+              0.1
+            ],
+            [
+              -0.08,
+              0.01,
+              0.1
+            ],
+            [
+              0.08,
+              0.01,
+              0.1
+            ]
+          ]
+        ]
+      },
+      "pieces_x": {},
+      "self_x": {},
+      "seam_cover_mm": {
+        "+x": 2.0,
+        "-x": 2.0
+      },
+      "body_self": [
+        54,
+        [
+          [
+            [
+              0.15,
+              0.15,
+              0.0
+            ],
+            16
+          ],
+          [
+            [
+              0.1,
+              0.2,
+              0.0
+            ],
+            11
+          ],
+          [
+            [
+              -0.15,
+              0.15,
+              0.0
+            ],
+            11
+          ],
+          [
+            [
+              -0.1,
+              0.2,
+              0.0
+            ],
+            8
+          ]
+        ]
+      ],
+      "skin_exposed_mm2": {},
+      "skin_exposed_other_at": [],
+      "shin_holes_mm2": [
+        0.0,
+        []
+      ]
+    },
+    "ankle-down-30": {
+      "inside": {},
+      "body_x": {
+        "Stockings": [
+          10,
+          0.0,
+          [
+            [
+              -0.12,
+              -0.09,
+              0.1
+            ],
+            [
+              -0.1,
+              -0.09,
+              0.1
+            ],
+            [
+              0.1,
+              -0.09,
+              0.1
+            ]
+          ]
+        ]
+      },
+      "pieces_x": {},
+      "self_x": {},
+      "seam_cover_mm": {
+        "+x": 6.6,
+        "-x": 6.6
+      },
+      "body_self": [
+        54,
+        [
+          [
+            [
+              0.15,
+              0.15,
+              0.0
+            ],
+            16
+          ],
+          [
+            [
+              -0.15,
+              0.15,
+              0.0
+            ],
+            11
+          ],
+          [
+            [
+              0.1,
+              0.2,
+              0.0
+            ],
+            11
+          ],
+          [
+            [
+              -0.1,
+              0.2,
+              0.0
+            ],
+            8
+          ]
+        ]
+      ],
+      "skin_exposed_mm2": {},
+      "skin_exposed_other_at": [],
+      "shin_holes_mm2": [
+        150.2,
+        [
+          [
+            -0.121,
+            -0.081,
+            0.131
+          ],
+          [
+            -0.112,
+            -0.087,
+            0.132
+          ],
+          [
+            -0.098,
+            -0.087,
+            0.132
+          ]
+        ]
+      ]
+    },
+    "ankle-roll-15": {
+      "inside": {},
+      "body_x": {
+        "Stockings": [
+          4,
+          0.0,
+          [
+            [
+              -0.1,
+              -0.09,
+              0.1
+            ],
+            [
+              0.1,
+              -0.09,
+              0.1
+            ]
+          ]
+        ]
+      },
+      "pieces_x": {},
+      "self_x": {},
+      "seam_cover_mm": {
+        "+x": 7.7,
+        "-x": 7.7
+      },
+      "body_self": [
+        54,
+        [
+          [
+            [
+              0.15,
+              0.15,
+              0.0
+            ],
+            16
+          ],
+          [
+            [
+              0.1,
+              0.2,
+              0.0
+            ],
+            11
+          ],
+          [
+            [
+              -0.15,
+              0.15,
+              0.0
+            ],
+            11
+          ],
+          [
+            [
+              -0.1,
+              0.2,
+              0.0
+            ],
+            8
+          ]
+        ]
+      ],
+      "skin_exposed_mm2": {},
+      "skin_exposed_other_at": [],
+      "shin_holes_mm2": [
+        0.0,
+        []
+      ]
+    },
+    "ankle-roll-out-12": {
+      "inside": {},
+      "body_x": {},
+      "pieces_x": {},
+      "self_x": {},
+      "seam_cover_mm": {
+        "+x": 6.1,
+        "-x": 6.1
+      },
+      "body_self": [
+        54,
+        [
+          [
+            [
+              0.15,
+              0.15,
+              0.0
+            ],
+            16
+          ],
+          [
+            [
+              0.1,
+              0.2,
+              0.0
+            ],
+            11
+          ],
+          [
+            [
+              -0.15,
+              0.15,
+              0.0
+            ],
+            11
+          ],
+          [
+            [
+              -0.1,
+              0.2,
+              0.0
+            ],
+            8
+          ]
+        ]
+      ],
+      "skin_exposed_mm2": {},
+      "skin_exposed_other_at": [],
+      "shin_holes_mm2": [
+        0.0,
+        []
+      ]
+    }
+  }
+}

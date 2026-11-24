@@ -20,7 +20,7 @@ from bg3outfits.bundle import load_bundle, members, assemble, required_bundle_pa
 from bg3outfits.generate import (write_generated, root_template, race_entries, localization, metadata, stats,
                                  gustav_dependency)
 from bg3outfits.model import (new_manifest, validate, version64, create_project, load as load_manifest, RACES, SLOTS,
-                              SAME_BODY)
+                              SAME_BODY, DEFAULT_PARENT_RACES)
 from bg3outfits.reference import race_map, RaceMap, ZERO
 import bg3outfits.reference as reference_module
 from bg3outfits.icons import (icon_source, icon_files, icon_name, load_icon, scaled, sheet_index, sheet_bank,
@@ -281,15 +281,31 @@ class OutfitTests(unittest.TestCase):
         self.assertEqual(inherited.visuals, FIXTURE_VISUALS)
         self.assertEqual(inherited.parent_race, FIXTURE_PARENT_RACE)
 
-    def test_fitted_race_missing_from_parent_is_appended_without_its_redirect(self):
+    def test_fitted_race_missing_from_parent_is_appended_with_no_parent(self):
         inherited = race_map(MAPPED, write_root_templates(self.root / "RootTemplates.lsx"))
         entries, parents = race_entries(inherited, {"HUM_F": fake("mine:HUM_F"), "DGB_F": fake("mine:DGB_F")})
         self.assertEqual([race for race, _ in entries], [RACES[b] for b in ("HUM_M", "HUM_F", "GTY_F", "DGB_F")])
         self.assertEqual(entries[-1], (RACES["DGB_F"], (fake("mine:DGB_F"),)))
-        # DGB_F now has its own visual, so its redirect to DGB_M goes; GTY_F's "no fallback" stays.
-        self.assertEqual(parents, [(RACES["GTY_F"], ZERO)])
+        # DGB_F now has its own visual, so its redirect to DGB_M becomes "no parent"; GTY_F's stays.
+        self.assertEqual(parents, [(RACES["GTY_F"], ZERO), (RACES["DGB_F"], ZERO)])
         _, parents = race_entries(inherited, {"GTY_F": fake("mine:GTY_F")})
         self.assertEqual(parents, list(FIXTURE_PARENT_RACE))
+
+    def test_half_orc_female_fit_is_appended_where_the_parent_has_no_entry(self):
+        # Half-Orc Female falls back to Human Strong Female but has a body of her own, so she isn't a SAME_BODY
+        # race; ARM_Camp_Body lists no half-orc, so her fitted visual is appended like any missing fitted race.
+        self.assertEqual(RACES["HRC_F"], "eb81b1de-985e-4e3a-8573-5717dc1fa15c")
+        self.assertNotIn(RACES["HRC_F"], SAME_BODY)
+        inherited = race_map(MAPPED, write_root_templates(self.root / "RootTemplates.lsx"))
+        entries, parents = race_entries(inherited, {"HUM_F": fake("mine:HUM_F"), "HRC_F": fake("mine:HRC_F")})
+        self.assertEqual(entries[-1], (RACES["HRC_F"], (fake("mine:HRC_F"),)))
+        self.assertEqual([race for race, _ in entries[:-1]], [race for race, _ in FIXTURE_VISUALS])
+        # She has a DefaultParent (Human Strong Female): without a "no parent" entry the game follows it and
+        # never reads her own visual (Derethee 1.1.0.19 showed Body Type 2's mesh on her in game).
+        self.assertIn(RACES["HRC_F"], DEFAULT_PARENT_RACES)
+        self.assertEqual(parents, [*FIXTURE_PARENT_RACE, (RACES["HRC_F"], ZERO)])
+        # A fitted race without a DefaultParent (Body Type 1) gets no ParentRace entry.
+        self.assertNotIn(RACES["HUM_F"], DEFAULT_PARENT_RACES)
 
     def test_races_on_a_human_body_wear_its_fit_where_the_parent_lists_them(self):
         # Underwear_Humans_A gives Tiefling Female her own underwear; she wears HUM_F's body, so she takes its fit.
@@ -357,7 +373,8 @@ class OutfitTests(unittest.TestCase):
         self.assertEqual(visuals, [(RACES["HUM_M"], [mine["HUM_M"], *FIXTURE_VISUALS[0][1]]),
                                    (RACES["HUM_F"], list(FIXTURE_VISUALS[1][1])),
                                    (RACES["GTY_F"], list(FIXTURE_VISUALS[2][1])), (RACES["DGB_F"], [mine["DGB_F"]])])
-        self.assertEqual(parents, [(RACES["GTY_F"], ZERO)])
+        # DGB_F's redirect to DGB_M becomes "no parent", so the game reads her own visual.
+        self.assertEqual(parents, [(RACES["GTY_F"], ZERO), (RACES["DGB_F"], ZERO)])
         for value in ("yes", 1, None):
             self.manifest["keep_parent_visuals"] = value
             with self.subTest(value=value), self.assertRaisesRegex(ValueError, "keep_parent_visuals"):

@@ -79,6 +79,11 @@ SHOTS = {}
 for pose in ("rest", "arms-raised", "arms-up-100", "arms-forward-90", "arms-back-35", "arms-down-20"):
     SHOTS[f"bow-{pose}-front"] = (pose, "DOR_VestBows", BOW, BOW_FRONT, 0.24, 0.30, f"{pose}, front")
     SHOTS[f"bow-{pose}-back"] = (pose, "DOR_VestBows", BOW, BOW_BACK, 0.24, 0.30, f"{pose}, back")
+    # The half-orc, stage E (2026-11-23): her right shoulder tails, skinned, touch each other with the arms up.
+    # The right bow, mirrored; rendered only when named in shots=.
+    _m = lambda v: (-v[0],) + tuple(v[1:])
+    SHOTS[f"bowR-{pose}-front"] = (pose, "DOR_VestBows", _m(BOW), _m(BOW_FRONT), 0.24, 0.30, f"{pose}, right bow front")
+    SHOTS[f"bowR-{pose}-back"] = (pose, "DOR_VestBows", _m(BOW), _m(BOW_BACK), 0.24, 0.30, f"{pose}, right bow back")
 # ribbon revision (2026-11-19): the left thigh bow's hanging tails from the front-outer side, followed at the knot
 THIGH, THIGH_SIDE = (0.108, 0.042, 0.70), (1, 0.7, 0.15)
 for pose in ("rest", "walk", "stride", "sit", "crouch", "kneel"):
@@ -93,7 +98,8 @@ VEST_CORNER = (0.121, 0.125, 1.27)
 for pose in ("rest", "bend-forward-36", "twist-36", "side-bend-24"):
     SHOTS[f"vestcorner-{pose}"] = (pose, "DOR_Vest", VEST_CORNER, (0.7, 1, -0.15), 0.16, 0.10,
                                    f"{pose}: left vest corner and studs")
-for pose in ("rest", "arms-back-35", "arms-down-20"):
+# The half-orc, stage D (2026-11-23): arms-raised too, where her vest folds at the back of the right armhole.
+for pose in ("rest", "arms-back-35", "arms-down-20", "arms-raised"):
     SHOTS[f"{pose}-armpit-back"] = (pose, "DOR_Vest", (-0.146, -0.04, 1.379), (-0.25, -1, 0.05), 0.30, 0.40,
                                     f"{pose}: right armpit from behind")
 for pose in ("rest", "twist-36", "bend-forward-36"):
@@ -147,8 +153,8 @@ BOOT_TARGETS = {
     # The dwarf female (dwarf plan stage D, 2026-11-23): carried the same way, with the offset's height x0.72 as hers.
     "DWR_F": {"redboot": ((0.118, 0.019, 0.111), (0.136, 0.044, 0.114), (0.110, -0.106, 0.208)),
               "laceboot": ((0.121, 0.016, 0.100), (0.140, 0.049, 0.109), (0.112, -0.106, 0.148))},
-}[BODY_TYPE]
-K = {"HUM_FS": 1.15, "GNO_F": 0.85, "HFL_F": 0.85, "DWR_F": 1.1}.get(BODY_TYPE, 1.0)    # the boot shots' frame, with the foot's length
+}["HUM_FS" if BODY_TYPE == "HRC_F" else BODY_TYPE]   # the half-orc wears Body Type 2's boots (half-orc plan, answer 2)
+K = {"HUM_FS": 1.15, "HRC_F": 1.15, "GNO_F": 0.85, "HFL_F": 0.85, "DWR_F": 1.1}.get(BODY_TYPE, 1.0)    # the boot shots' frame, with the foot's length
 for kind, upper, what in (("redboot", "DOR_RedBootUpper", "red boot"), ("laceboot", "DOR_BootUpper", "lace-up")):
     side, instep, collar = BOOT_TARGETS[kind]
     for pose in ("rest", "walk", "stride", "sit", "ankle-up-25", "ankle-down-30", "toe-off", "toes-up-40",
@@ -223,7 +229,7 @@ if "anim" in opts:
                 SHOTS[f"{_kind}-{_pose}-collar-{_s}"] = (_pose, _upper, _p(_collar), (0.6 * _m, -1, 0.3), 0.30 * K, 0.25,
                                                          f"{_pose}: back of the {_s} collar")
 chosen = opts["shots"].split(",") if "shots" in opts else [s for s in SHOTS
-                                                          if not s.startswith(("redboot-", "laceboot-", "hem-"))]
+                                                          if not s.startswith(("redboot-", "laceboot-", "hem-", "bowR-"))]
 if any(SHOTS[s][1] in RED_BOOTS for s in chosen):
     COLOURS.update({"DOR_RedBootUpper": (0.55, 0.06, 0.07), "DOR_RedBootSole": (0.06, 0.06, 0.06)})
 if any(SHOTS[s][1] in LACE_BOOTS for s in chosen):

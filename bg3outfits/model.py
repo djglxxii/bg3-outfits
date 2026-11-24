@@ -40,6 +40,9 @@ RACES = {
     "GNO_M": "5640e766-aa53-428d-815b-6a0b4ef95aca",
     "DGB_F": "6d38f246-15cb-48b5-9b85-378016a7a78e",
     "DGB_M": "9a8bbeba-850c-402f-bac5-ff15696e6497",
+    # Half-Orc Female, in SharedDev's EquipmentRacesDev.lsx (DefaultParent Human Strong Female). Her skeleton is
+    # Human Strong Female's and her body is that body reshaped (projects/dorothy/review/halforc/look.png).
+    "HRC_F": "eb81b1de-985e-4e3a-8573-5717dc1fa15c",
 }
 # Equipment races with no body of their own: they wear a human body's meshes through DefaultParent
 # (EquipmentRaces.lsx), so a fit for that body is theirs too. The camp parents don't list them, and they reach the
@@ -57,6 +60,15 @@ SAME_BODY = {
     "7dd0aa66-5177-4f65-b7d7-187c02531b0b": "HUM_M",   # Elf/Drow Male
     "541473b3-0bf3-4e68-b1ab-d85894d96d3e": "HUM_F",   # Half-Elf Female
     "a0737289-ca84-4fde-bd52-25bae4fe8dea": "HUM_M",   # Half-Elf Male
+}
+# Equipment races with a DefaultParent (EquipmentRaces.lsx and SharedDev's EquipmentRacesDev.lsx, measured
+# 2026-11-24): the SAME_BODY races above, plus the githyanki, dragonborn and half-orcs. Such a race draws its own
+# entry in an item's Visuals only when the item's ParentRace lists it with no parent (the zero GUID); otherwise the
+# game follows DefaultParent. All 514 vanilla templates with a race map pair them so (Derethee 1.1.0.19: the
+# half-orc fit, appended without that entry, showed Body Type 2's mesh on her in game).
+DEFAULT_PARENT_RACES = frozenset(SAME_BODY) | {
+    RACES["GTY_F"], RACES["GTY_M"], RACES["DGB_F"], RACES["DGB_M"], RACES["HRC_F"],
+    "6dd3db4f-e2db-4097-b82e-12f379f94c2e",  # Half-Orc Male
 }
 SLOTS = {"body": "Body", "boots": "Footwear", "gloves": "Gloves", "head": "Helmet", "cloak": "Cloak",
          "underwear": "Underwear"}

@@ -6,7 +6,7 @@
       --python tools/preview_dorothy_cloth.py -- outdir=<dir> [frames=150] [arms_down=42] [shots=<name>,...]
       [colliders=none,body,fitted,game] [collider_json=projects/dorothy-outfit/art/cloth_collider.json]
       [cloth=DOR_StockingBows,DOR_VestBows] [body=HUM_F] [source=reference/game/workbench/dorothy.blend]
-      [anim_idle=<LSLib DAE>[@seconds]]
+      [anim_idle=<LSLib DAE>[@seconds]] [skinned=DOR_VestBows]
 
 Why (ribbon revision, 2026-11-19): on 1.0.0.8 the user saw the game's cloth do what the rest shape did not
 show: the thigh tails "stick out slightly like an upside down L" and the shoulder tails "are falling inside
@@ -35,6 +35,10 @@ on where the cloth takes it before a build.
   yet known.
 - cloth [default both bows]: whose tails drop as cloth. Since 1.0.0.12 the thigh tails ship skinned, so
   `cloth=DOR_VestBows` previews what ships: the stocking bows stay whole and move with their skin.
+- skinned [default none] (half-orc plan, stage E, 2026-11-23): bows of `cloth` whose tails are split off and
+  measured as cloth tails are, but get no cloth: they move with their skin, as tails baked by
+  tools/bake_dorothy_thigh_tails.py ship. Run it with colliders=none; the shots and numbers then compare with
+  another body's cloth run.
 - body [default HUM_F] (Body Type 2 plan, stage E, 2026-11-20): the body in the open scene; its glTF gives the
   bone frames and its own vanilla set is "body" (HUM_FS_NKD_Body_ClothCollider for Body Type 2: larger at the
   chest, hips and root, docs/outfit-art-workflow.md). On another body than HUM_F each shot aims at the same
@@ -44,6 +48,9 @@ on where the cloth takes it before a build.
   and the halfling (HFL_F, halfling plan stage E, 2026-11-22) x1.1, with hers (HFL_F_NKD_Body_ClothCollider).
   The dwarf (DWR_F, dwarf plan stage E, 2026-11-23) takes Body Type 2's x1.25 (her torso is as wide), with her
   own set (DWR_F_NKD_Body_ClothCollider).
+  The half-orc (HRC_F, half-orc plan stage E, 2026-11-23) takes Body Type 2's x1.25, with her own set
+  (HRC_F_NKD_Body_ClothCollider, in SharedDev), whose shoulder spheres (117 mm) are the first arm spheres in a
+  vanilla set.
 - anim_idle [default off] (gnome plan stage E, 2026-11-21): a static pose "gameidle" taken from a game animation
   (tools/anim_poses.py) at the given time (default 0 s), held still like "idle", with shots of both shoulders.
   The stand-in idle matches Body Type 1's standing idle (upper arm 76-78 degrees below level) and the gnome's
@@ -87,11 +94,16 @@ BODY_BANK, BODY_COLLIDER = {     # the body's own set (local game data)
     "GNO_F": (_HUMANS.parent / "Gnomes/[PAK]_Female_Body/_merged.lsx", "9b7be97b-9415-ba19-1bff-08dd0aa4a3fb"),
     "HFL_F": (_HUMANS.parent / "Halflings/[PAK]_Female_Body/_merged.lsx", "a432994f-aa4d-a5b6-a027-ac66ab0900ff"),
     "DWR_F": (_HUMANS.parent / "Dwarves/[PAK]_Female_Body/_merged.lsx", "11e45752-2461-7620-717d-75c527e448f0"),
+    # the half-orc female's set is in SharedDev, and it is the first with arm spheres: 117 mm at each shoulder
+    "HRC_F": (ROOT / "reference/game/vanilla/banks/Shared/Public/SharedDev/Content/Assets/Characters/HalfOrcs"
+              "/[PAK]_Female_Body/_merged.lsx", "4510b02c-e7b6-7be0-b2f3-f8552a7d7f9e"),
 }[BODY_TYPE]
 TAIL_REGION = 4
 ALL_BOWS = ("DOR_StockingBows", "DOR_VestBows")
 BOWS = tuple(opts["cloth"].split(",")) if "cloth" in opts else ALL_BOWS
 assert set(BOWS) <= set(ALL_BOWS) and BOWS, BOWS
+SKINNED = set(opts["skinned"].split(",")) if "skinned" in opts else set()
+assert SKINNED <= set(BOWS), SKINNED
 MASKED = (15, 36)
 COLOURS = {
     "DOR_Stockings": (0.82, 0.82, 0.86), "DOR_Garters": (0.12, 0.12, 0.14), "DOR_GarterHardware": (0.85, 0.72, 0.30),
@@ -239,10 +251,12 @@ def split(obj, keep_tails, name):
     return part
 
 
-def add_cloth(obj, colliders, frames):
+def add_cloth(obj, colliders, frames, cloth=True):
     me = obj.data
     free = np.empty(len(me.vertices), np.float32)
     me.attributes["DOR_ClothFree"].data.foreach_get("value", free)
+    if not cloth:          # skinned: measured over the same vertices, moved only by the skin
+        return free > 0.5
     vg = obj.vertex_groups.new(name="DOR_Pin")
     for i, f in enumerate(free):
         vg.add([i], 1.0 - float(f), "REPLACE")
@@ -285,8 +299,12 @@ if {"body", "game"} & set(CONFIGS):
 if {"fitted", "game"} & set(CONFIGS):
     SETS["fitted"] = json.loads(COLLIDER_JSON.read_text(encoding="utf-8"))["bodies"][BODY_TYPE]["spheres"]
 if "game" in CONFIGS:
-    assert not {s["name"] for s in SETS["body"]} & {s["name"] for s in SETS["fitted"]}
-    SETS["game"] = SETS["body"] + SETS["fitted"]
+    # The two sets are separate resources in game (the body's and the visual's), so a capsule never links across
+    # them. The half-orc's vanilla set has shoulder spheres named as Dorothy's are: its names are prefixed here.
+    _vanilla = [dict(s, name="vanilla:" + s["name"], links=["vanilla:" + n for n in s.get("links", [])])
+                for s in SETS["body"]]
+    assert not {s["name"] for s in _vanilla} & {s["name"] for s in SETS["fitted"]}
+    SETS["game"] = _vanilla + SETS["fitted"]
 
 _ico = bmesh.new()
 bmesh.ops.create_icosphere(_ico, subdivisions=3, radius=1.0)
@@ -513,7 +531,7 @@ try:
             else:
                 set_pose(POSES[pose])
             tails = {n: split(bpy.data.objects[n], True, n + "_Tails") for n in BOWS}
-            free = {n: add_cloth(t, COLL[config], frames) for n, t in tails.items()}
+            free = {n: add_cloth(t, COLL[config], frames, n not in SKINNED) for n, t in tails.items()}
             for t in tails.values():
                 t.hide_render = False
                 t.color = TAIL_COLOUR + (1.0,)

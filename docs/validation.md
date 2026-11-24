@@ -324,6 +324,83 @@ textures didn't match its mesh), the sneakers were never remodelled, and dye
 swaps and MSK channels other than `Cloth_Secondary` were never tested in game.
 The whole outfit was discarded on 2026-11-22 (above).
 
+## Derethee half-orc neckline, 1.1.0.22, synced 2026-11-24; passed in game as 1.1.0.23
+
+Stage G (`projects/dorothy/review/halforc-plan.md` §19). In game on 1.1.0.21 she wore her own fit ("this fits now"),
+but a little of each nipple showed at the outer top of both cups. The user: "Go ahead" (the 12 mm default).
+
+- **Cause [measured]:** her body mask (`HRC_F_NKD_Body_A_MSK`, blue channel, also green) paints an areola disc
+  about 40 mm across (peak 123/255) that Body Type 2's mask lacks. The cup edge cleared her nipple by 15 mm or
+  more, but the disc's top rose up to 11 mm above it from the front and 24 mm from above and to the side.
+- **Fix:** `tools/raise_dorothy_neckline.py --body=HRC_F --clear=DOR_Vest:2.9 --riders=DOR_Studs,DOR_VestBows
+  --rigid=DOR_Studs` raised the outer half of each cup 12 mm [mine] (shell columns 12-20, fading by 6 and 27);
+  piping, facing and cords ride along, cords keep at least 0.3 mm. The vest moved out by up to 1.13 mm to keep
+  2.9 mm. Re-skinned with `skin_dorothy_outfit.py --body=HRC_F`; only the corset's weights changed. The disc is
+  covered from the front and 20 degrees above in rest, both idles and the walk; from steeper angles only its pale
+  rim shows (at most 0.11%). Pose check: 0 FAIL, the same 5 WARN as stage E.
+- **Workbench:** `dorothy-hrc.blend` is now the candidate; the previous one is
+  `dorothy-hrc-20261124-preneck.blend`.
+- **Export:** `HRC_F.glb` 29,980 vertices / 54,388 triangles, 80 bones, 0 FAIL, the stage F warnings unchanged.
+  Against 1.1.0.21's GLB: UVs and triangles identical; weights differ on 1,084 exported vertices (at most 0.045).
+  In the workbench only three pieces moved: the corset (1,128 vertices, up to 17.3 mm), the vest (92, up to
+  1.13 mm) and the studs (610, up to 0.73 mm).
+- **Build:** `bundle.json` 1.1.0.22 (Version64 36169534507319318), above the Toolkit's 1.1.0.21. 74 files,
+  68.3 MB. 79 unit tests pass. No builder code changed.
+- **Sync:** dry run, then applied with BG3 and the Toolkit closed. Changed: her clothes' GR2, `GUI/metadata.lsf`
+  and the usual 16 other LSF files; 55 match. A second dry run: 73 match. Backup:
+  `projects/dorothy/toolkit-backup/20261124-085929/`.
+- **Publish Local 1.1.0.23** (the user, 09:19; 67,691,492 bytes): 73 files, ours minus the top-level `.loca`;
+  only `GUI/metadata.lsf` and `meta.lsx` differ. `meta.lsx` has Version64 36169534507319319, MD5 `b136dd1c…`,
+  `PublishHandle` 6541643 and the two `Script` entries; its `FileSize` (67,691,493) is the previous pak's. Her
+  clothes' GR2 is byte-identical to our build's.
+- **Profile:** Derethee's entry raised from 1.1.0.21 to 1.1.0.23 with the meta's MD5, BG3 and the Toolkit closed.
+  40 entries; every byte outside ours unchanged. Backup: `projects/dorothy/dist/deployment-backups/20261124-092053/`.
+- **In game, 1.1.0.23** (the user, 2026-11-24): "that looks perfect now". The cups cover her areola. With
+  1.1.0.21's "this fits now", the female half-orc passes stage G; no other problem has been reported.
+
+## Derethee half-orc female, 1.1.0.18, synced 2026-11-23
+
+Stage G (`projects/dorothy/review/halforc-plan.md` §17-18). The user: "Go ahead" (after stage F). The release still
+waits: Body Type 2, gnomes, halflings, dwarves and now half-orcs go out together after a githyanki female fit.
+
+- **Build:** `bundle.json` 1.1.0.18 (Version64 36169534507319314). 74 files, 68.3 MB. The clothes have HUM_F,
+  HUM_FS, GNO_F, HFL_F, DWR_F and HRC_F visuals on one texture set; the boots have the first five. Half-Orc Female
+  (`eb81b1de-…`, DefaultParent Human Strong Female) is added to the clothes' race map, pointing to the HRC_F
+  visual; the boots have no entry for her, so she wears the Body Type 2 boots through DefaultParent. Her clothes
+  have no cloth: the shoulder bows' tails are skinned into the one mesh, because her vanilla collider's 117 mm
+  shoulder spheres threw them out in the cloth preview (plan §16). So her visual has no ClothProxyMapping and no
+  collider. 79 unit tests pass.
+- **Version:** the Toolkit's `meta.lsx` read 1.1.0.17 (the 20:50 Publish Local), so the build skipped to 1.1.0.18.
+- **Sync:** dry run, then applied with BG3 and the Toolkit closed. New: `HRC_F_ARM_DeretheeCorset_Body.GR2`.
+  Changed: `GUI/metadata.lsf` and 16 other LSF files. A second dry run: 73 match. Backup:
+  `projects/dorothy/toolkit-backup/20261123-224531/`.
+- **Publish Local 1.1.0.19** (the user, 2026-11-24 05:08; 67,691,431 bytes): 73 files, ours minus the top-level
+  `.loca`. Only `GUI/metadata.lsf` and `meta.lsx` differ. `meta.lsx` has Version64 1.1.0.19 (36169534507319315),
+  MD5 `d3d631ce…`, `PublishHandle` 6541643 and the two `Script` entries. Its `FileSize` (66,454,802) is again the
+  previous pak's. Her clothes' GR2 is there, and the logo matches our build.
+- **Profile:** not raised. At 05:06, two minutes before the Publish Local, something outside this workshop rewrote
+  `modsettings.lsx`: 39 entries -> 32. Derethee (last in the order) and six other mods are gone; the other 32 keep
+  their order and versions. The raise script found no Derethee entry and wrote nothing. The user: "I'll do it in
+  game" (enable Derethee in the game's Mod Manager), so the profile is left as it is.
+- **In game, 1.1.0.19** (a new female half-orc, the user's screenshot, 2026-11-24): she wore Body Type 2's
+  clothes, clipping at the abs and knees, "no different from the unfitted version". Cause: her race has
+  `DefaultParent` Human Strong Female, and the game reads a DefaultParent race's own `Visuals` entry only when the
+  item's `ParentRace` lists it with the zero GUID. The builder had appended her visual without that entry. Every
+  vanilla template pairs them (514 with a race map checked). The player half-orc female template
+  (`HalfOrcs_Female_Player`, `cf7809c0-…`) has `EquipmentRace eb81b1de`, so the key itself was right.
+- **Fix, 1.1.0.20:** `bg3outfits/generate.py` `race_entries` gives each fitted race with a DefaultParent
+  (`DEFAULT_PARENT_RACES`, `bg3outfits/model.py`) a zero `ParentRace` entry. The clothes' template now lists
+  `eb81b1de` there beside the githyanki and dragonborn; the boots' maps are unchanged. 79 unit tests and the smoke
+  test pass. Synced with BG3 and the Toolkit closed: the clothes' root template and the usual LSF churn changed,
+  every mesh and texture matched; a second dry run: 73 match. Backup: `projects/dorothy/toolkit-backup/
+  20261124-052710/`.
+- **Publish Local 1.1.0.21** (the user, 05:30; 67,691,493 bytes): ours minus the top-level `.loca`; only
+  `GUI/metadata.lsf` and `meta.lsx` differ (Version64 36169534507319317, MD5 `109be707…`, handle 6541643, two
+  `Script` entries). The published clothes template, converted back to LSX, lists `eb81b1de` in `ParentRace` with the
+  zero GUID. The user had re-enabled Derethee in the game (05:16, 40 entries); its profile entry was raised from
+  1.1.0.19 to 1.1.0.21 with BG3 and the Toolkit closed, every byte outside it unchanged. Backup:
+  `projects/dorothy/dist/deployment-backups/20261124-053132/`. Next: the in-game test again.
+
 ## Derethee dwarf text, 1.1.0.16, synced 2026-11-23
 
 Stage H (`projects/dorothy/review/dwarf-plan.md` §19). The user: "commit and go ahead with stage H".

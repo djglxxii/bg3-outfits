@@ -14,8 +14,11 @@ Run after the create_dorothy_* scripts, which rebuild their pieces and so drop t
   blender.cmd --background reference/game/workbench/dorothy-dwr.blend --python-exit-code 1
       --python tools/skin_dorothy_outfit.py -- --body=DWR_F [--save]   (the dwarf: the halfling's settings,
       and the buckle on one weight set)
+  blender.cmd --background reference/game/workbench/dorothy-hrc.blend --python-exit-code 1
+      --python tools/skin_dorothy_outfit.py -- --body=HRC_F [--save]   (the half-orc: Body Type 2's settings,
+      a knot per side and 1 stocking pass)
   Trials (any body): --stocking-passes=N, --vest-passes=N, --drape-blend=near,far, --one-weight=A,B,
-  --one-weight-each=A,B; without --save they change nothing.
+  --one-weight-each=A,B, --knot-per-side; without --save they change nothing.
 
 Method: references/skinning.md of the bg3-outfit-blender skill, on skinlib (review/stage1-redo-plan.md §6:
 "pieces on skin, pieces on other pieces, distance blends for frill and garters"). Kinds:
@@ -117,7 +120,9 @@ SMOOTH = {
     # The back armhole's facing crossed the shell in arms-raised (4) [mine].
     "DOR_Vest": (lambda p: abs(p.x) > 0.10 and 1.30 < p.z < 1.50, 8, 0.5),
 }
-if BODY_TYPE == "HUM_FS":
+# The half-orc (half-orc plan stage D, 2026-11-23) is Body Type 2's skeleton and mesh reshaped, and her clothes
+# were carried from Body Type 2's, so she starts from Body Type 2's settings [mine].
+if BODY_TYPE in ("HUM_FS", "HRC_F"):
     SMOOTH["DOR_Shorts"] = (_shorts_smooth_fs, 10, 0.5)
     # Body Type 2 in game, 1.1.0.1 (2026-11-20): when running, thigh skin showed through the stockings behind
     # the knee. Its knees mask ends 36 mm below the knee joint (Body Type 1: 21), so more visible skin folds
@@ -127,6 +132,14 @@ if BODY_TYPE == "HUM_FS":
     # stocking folds. No back extension at all exposed less (2,800-3,400) but folded the stocking in walk (17
     # crossings) [mine]. Body Type 2 plan §17.
     SMOOTH["DOR_Stockings"] = (SMOOTH["DOR_Stockings"][0], 4, 0.5)
+if BODY_TYPE == "HRC_F":
+    # The half-orc (half-orc plan stage D, 2026-11-23): her sprint bends the knee 135 degrees (Body Type 2's 116), and
+    # with Body Type 2's 4 passes more skin showed behind her knee than behind Body Type 2's in its own loops (most in
+    # a frame, both knees: walk 4,937 / 3,428 mm2, run 7,446 / 5,830, sprint 9,228 / 5,482). With 1 pass: walk 3,180,
+    # run 4,338, sprint 5,579; the stocking's folds in the loops rose 3-12% (sprint 283 -> 291 pairs), and the walk and
+    # leg-back test poses stay free of them. 2 passes: sprint 6,556; 0 passes folded the stocking in the walk pose
+    # (21 pairs), as v1 did [mine].
+    SMOOTH["DOR_Stockings"] = (SMOOTH["DOR_Stockings"][0], 1, 0.5)
 if BODY_TYPE == "HFL_F":
     # The halfling (halfling plan stage D, 2026-11-22): her walk bends the knee 90 degrees (the gnome's 73), near the
     # 95 of Body Type 2's run, and Body Type 2's 4 passes cut her skin showing behind the knee by about 15% (worst
@@ -175,7 +188,8 @@ TRIM_FOLLOWS_SHELL = {
 TRIM_FOLLOWS_SHELL.update({"HUM_FS": {"DOR_Corset": ({8}, {1, 2, 3, 4, 5})},
                            "GNO_F": {"DOR_Corset": ({8}, {1, 2, 3, 4, 5})},
                            "HFL_F": {"DOR_Corset": ({8}, {1, 2, 3, 4, 5})},
-                           "DWR_F": {"DOR_Corset": ({8}, {1, 2, 3, 4, 5})}}.get(BODY_TYPE, {}))
+                           "DWR_F": {"DOR_Corset": ({8}, {1, 2, 3, 4, 5})},
+                           "HRC_F": {"DOR_Corset": ({8}, {1, 2, 3, 4, 5})}}.get(BODY_TYPE, {}))
 TAIL_FROM_KNOT = (0.004, 0.030)  # bow tails: the knot's (vest) weights within 4 mm of the knot, the surface's
                                  # from 30 mm (v2: the tails settled onto the surface 5-32 mm from the knot; since
                                  # 2026-11-19 they run lifted along it, 13 mm off median) [mine]
@@ -185,7 +199,11 @@ BOW_KNOT_REGION = 2
 # and 2 shipped so and passed in game. On the gnome her walk and run move the shoulder blades enough that the knots
 # and loops sank up to 30 mm into her shoulders (walk-1.00: 957 vertices), so each knot reads the vest under its own
 # centre, as the thigh bows do (gnome plan stage D, 2026-11-21).
-KNOT_PER_SIDE = GNOME_RULES
+# The half-orc too (half-orc plan stage D, 2026-11-23): on the shared centre (Chest_M 0.82, Neck_M 0.18 on her)
+# her bigger shoulders took the knots and loops in, in her walk (up to 255 bow vertices, 11.8 mm) and sprint (628,
+# 20.7 mm); Body Type 2's own walk 38, 4.9 mm. Per side (Scapula 0.47, Chest 0.42, Neck 0.10): walk 1, run 0, sprint 7
+# (4.0 mm), and her test poses unchanged. --knot-per-side for trials on other bodies.
+KNOT_PER_SIDE = GNOME_RULES or BODY_TYPE == "HRC_F" or "--knot-per-side" in ARGS
 # The corset's side lace hangs from the hem; where it comes down over the belt or the shorts it takes their weights:
 # within 2 mm of them all theirs, from 12 mm all the corset's [mine]. Distances at this body's own positions: on the
 # gnome's short waist the lace drapes over the belt's top edge (1 mm off it) and crossed it in every bend (up to 156

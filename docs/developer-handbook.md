@@ -44,6 +44,188 @@ links to them:
 
 ## Entries
 
+### 2026-11-24 · Fit · Check a body's painted areola, not just its nipple, before setting a neckline
+Derethee's corset, carried from Body Type 2 to the female half-orc, cleared her nipple by 15-33 mm in every pose,
+yet in game a little of each nipple showed at the outer top of both cups. The nipple shape is not what shows: her
+body mask (`HRC_F_NKD_Body_A_MSK`, blue channel, also in green) paints an areola disc about 40 mm across, peaking at
+123/255, which Body Type 2's mask does not have. Its top rose 11 mm above the cup edge from the front and up to
+24 mm seen from above and to the side.
+- Measure cover against the body's own mask, not the mesh: sample the mask blob on the body (by UV), pose it, and
+  cast rays toward the camera from front, above and the sides. Report how far the edge must rise at a third, a
+  half and three quarters of the blob's peak.
+- Bodies differ here; compare each new body's MSK (and CLEA) with the one the garment was fitted to before
+  carrying a neckline over.
+- Raise only the part that needs it: `tools/raise_dorothy_neckline.py` lifts the outer cups 12 mm by column with
+  smoothstep fades and keeps the skin distance, layers and cord gaps; the rule rebuild had stretched the
+  embroidery 2.2x on this body.
+- Evidence: `projects/dorothy/review/halforc-plan.md` §19, `review/halforc/stageG-neckline.png`; the user's
+  screenshot, 2026-11-24
+- Status: open (for the skill's references/other-bodies.md). The 12 mm lift passed in game as 1.1.0.23.
+
+### 2026-11-24 · Builder · A race with a DefaultParent draws its own visual only if ParentRace says "no parent"
+Derethee 1.1.0.19 gave the female half-orc her own clothes visual in the item's `Visuals` map, but in game she
+wore Body Type 2's mesh, clipping at the abs and knees. Her equipment race (`eb81b1de`, the player template's
+`EquipmentRace`) has `DefaultParent` Human Strong Female. The game follows DefaultParent unless the item's
+`ParentRace` map lists the race with the zero GUID. All 514 vanilla templates with a race map pair them: each
+DefaultParent race in `Visuals` has a `ParentRace` entry (513 exactly, the other with an extra redirect). The
+builder had copied only the parent's `ParentRace` entries, so a race it appended (the first: her) had none.
+- Fix: `race_entries` gives every fitted race with a DefaultParent (`DEFAULT_PARENT_RACES`: githyanki,
+  dragonborn, half-orcs, and the tieflings, elves and half-elves) a zero `ParentRace` entry. A parent's non-zero
+  redirect for a fitted race becomes zero, not dropped.
+- A unit test of the race map proved the entry was appended but not that the game would read it. Check a new
+  kind of race-map change against vanilla's pattern, not only our own rule.
+- Evidence: `projects/dorothy/review/halforc-plan.md` §18, `docs/validation.md` "Derethee half-orc female,
+  1.1.0.18"; the user's screenshot, 2026-11-24
+- Status: open (for the skill's references/other-bodies.md and failure-modes.md)
+
+### 2026-11-23 · Builder · One item can have cloth on some bodies and not on others
+The builder decides cloth per body, from what that body's GLB holds. A body whose mesh has no Cloth part gets a
+visual with one object, no ClothProxyMapping and no collider. Derethee's clothes ship cloth shoulder tails on five
+bodies and skinned ones on the female half-orc, all in one item and one texture set. The builder refuses two cases
+only (`bg3outfits/assets.py`): every mesh of a body is cloth, or `art/cloth_collider.json` has spheres for a body
+whose mesh has no cloth. So leave that body out of the collider file. The export chooses per body
+(`tools/export_dorothy.py`, `CLOTH`).
+- Evidence: `projects/dorothy/review/halforc-plan.md` §17 (build 1.1.0.18)
+- Status: open (for the skill's references/other-bodies.md)
+
+### 2026-11-23 · Cloth · Check each new body's vanilla collider set for arm spheres
+The half-orc female's vanilla set (`HRC_F_NKD_Body_ClothCollider`, in SharedDev, not Shared) is the first with arm
+spheres. It has 117 mm at each shoulder, linked into one capsule across the back, and a 265 mm chest sphere. The
+other five bodies' sets cover the torso and legs only. A body's vanilla set acts on a mod's cloth (1.0.0.11, the
+thigh tails' upside-down L). In the preview, 138 of the 140 free shoulder-tail vertices start inside her set, and it
+throws a tail out and crumples it: off the skin at the median, 27.1 mm against 6.9 with Dorothy's arm colliders
+alone. So on her the shoulder tails can't be cloth.
+- At stage A, list each sphere of the new body's set by bone, and measure every cloth part's clearance to it at rest.
+  A free vertex that starts inside a vanilla sphere is the warning.
+- The preview joins the body's set and the mod's set into one list, so equal sphere names clash. Her `Shoulder_L/R`
+  matched Dorothy's, and the preview now prefixes the vanilla names.
+- Evidence: `projects/dorothy/review/halforc-plan.md` §16, `review/halforc/stageE-shoulder-tails.png`
+- Status: open (for the skill's references/other-bodies.md)
+
+### 2026-11-23 · Cloth · A skinned ribbon on the shoulder: lay it along the skin, don't hang it
+When cloth can't ship, a tail can ship skinned in the shape cloth would hang it, as the thigh tails do. That works on
+the thigh, where the skin under the tail barely changes. On the shoulder it doesn't. The skin over the top of the
+shoulder stretches about 20% between the rest pose and the idle, and compresses again as the arm comes forward. A
+tail settled hanging in the idle followed that skin into folds at its ends in the rest pose and with the arms forward,
+at every bending stiffness tried (0.5, 5, 20). The carried shape, which lies along the skin, followed it smoothly.
+Blender's cloth quirks found on the way:
+- Cloth takes its spring lengths from its first frame, after the Armature modifier. Settle a posed shape by starting
+  at rest and animating into the pose (`bake_dorothy_thigh_tails.py anim_idle=`). Starting in the pose keeps the
+  skin's stretch.
+- `rest_shape_key` doesn't help: Blender deforms the key through the Armature modifier too.
+- To carry a posed shape back to rest, invert each vertex's blended bone matrix. The pinned vertices come back exactly.
+  Its weights then change with its place, so repeat the bake and the re-skin until the re-skin moves the shape about
+  1 mm (three rounds).
+- Blender's default bending (0.5) is softer than a satin ribbon. At 20 the ends fold least.
+- Evidence: `projects/dorothy/review/halforc-plan.md` §16, `review/halforc/stageE-shoulder-closeups.png`
+- Status: open (for the skill's references/other-bodies.md and blender-recipes.md)
+
+### 2026-11-23 · Skinning · Read the vest under each shoulder knot; the shared centre sinks the knot when shoulders move
+The shoulder bows' knots took the vest's weights under the centre of both knots together, at the back of the neck
+(Chest_M and Neck_M only). Wherever the shoulder moves under the knot, the knot and loops sink into it. It happened
+on the gnome (up to 30 mm in her walk; the halfling and the dwarf took her rule with her other settings) and now on
+the half-orc female: in her sprint, 628 bow vertices went up to 20.7 mm in. Reading the vest under each knot's own centre (Scapula 0.47, Chest 0.42, Neck 0.10 on her)
+left 7 tail vertices, 4.0 mm, and no knot or loop, and her test poses didn't change. Measured the same way, Body Type
+2's shipped knots sink 19.6 mm in its own run (1.4 s); it passed in game, so it stays.
+- For a new body, start with the knot per side (`KNOT_PER_SIDE`, `--knot-per-side`) and measure the shared centre
+  only if per side fails. Body Type 1's shared centre is the old default, not a finding.
+- Compare a new body's loops with a fitted body's own loops, sampled the same way (every 0.1 s). The test poses alone
+  showed nothing here: the knot sinks only when the arms swing.
+- Evidence: `projects/dorothy/review/halforc-plan.md` §15, `review/halforc/stageD-changes.png`
+- Status: open (for the skill's references/skinning.md)
+
+### 2026-11-23 · Skinning · Fewer knee smoothing passes for a deeper knee bend; 0 folds the walk
+The stockings' knee band is smoothed so the stocking doesn't fold behind the knee. Each pass also pulls it off the
+skin that folds into view when the knee bends. Body Type 2 (run knee 95°) passed in game at 4 passes. The half-orc
+female's sprint bends 135°, and at 4 passes her bare skin behind the knees reached 1.7 times Body Type 2's worst
+frame. At 1 pass it matched Body Type 2's (sprint 5,579 against 5,482 mm²), with 3-12% more folds inside the crease.
+At 0 passes the walk test pose folded (21 pairs), the v1 lesson.
+- Tune the pass count per body against a body that passed in game. Measure the bare skin behind both knees in every
+  loop frame. Stop at the fewest passes that keep the walk and leg-back test poses free of stocking folds.
+- Evidence: `projects/dorothy/review/halforc-plan.md` §15 (the passes table)
+- Status: open (for the skill's references/skinning.md)
+
+### 2026-11-23 · Fitting · Carry a rolled edge's facing on its shell; don't untangle it
+A refit moves each vertex by the body's field, so a facing tucked 2-3 mm behind its shell can drift through it where
+the body changes fast. On the half-orc female the corset's neckline facing crossed the cup shell at the outer cups'
+top (8 pairs). `--untangle=DOR_Corset` cleared it by averaging, but it moved 63 vertices by up to 4.9 mm and sank the
+cup's top edge to 2.6 mm over the skin (5 mm elsewhere): it squashes the roll. `--layers=DOR_Corset:7+8` (facings
+and cords carried on the rest of the piece, as the vest's facings already were) cleared it with 192 facing vertices
+moved 0.15 mm on median, 0.94 at most, and nothing else changed.
+- Give `--layers` every region that lies on its piece: facings, plackets, cords. Keep `--untangle` for folds the map
+  makes in a single layer.
+- Evidence: `projects/dorothy/review/halforc-plan.md` §14
+- Status: open (for the skill's references/other-bodies.md)
+
+### 2026-11-23 · Fitting · On a near twin of a fitted body, carry from the twin; a rule rebuild can misfire
+The corset's rules (`create_dorothy_corset.py`) hold the cups' lower seam in the fold under each breast. The
+half-orc female's fold is filled in by up to 19.5 mm, so the rebuild stretched the rows under her inner cups to
+2.2x Body Type 2's and the cups' outer sides to 1.6x: the embroidery visibly lengthens. Carried from Body Type 2,
+whose mesh her body reshapes, the corset keeps every edge within 1.12x of Body Type 2's, and the cups' standoff (5.0 / 6.0 / 12.5 mm
+at p5 / median / p95; Body Type 2: 4.9 / 5.6 / 12.5).
+- When a new body is another fitted body reshaped, carry from that body and judge the carry first. Rebuild by the
+  rules only where the carry fails, and check the rebuild's texture stretch against Body Type 1 before using it.
+- Evidence: `projects/dorothy/review/halforc-plan.md` §14, `review/halforc/stageC2-rebuild.png` (busk close-up)
+- Status: open (for the skill's references/other-bodies.md)
+
+### 2026-11-23 · Fitting · A reshaped body carries almost exactly, but seat the rigid parts anyway
+When a body is another's mesh reshaped (same skeleton, same vertex count), the map carry keeps nearly every layer's gap:
+on the half-orc female, carried from Body Type 2, no piece came closer to the one under it by more than 0.2 mm,
+except the buttons. They sank 0.12 mm into the shorts (12 crossing pairs): a rigid part moves by its
+vertices' average, the shell under it by the body's field, and the two drift apart by a fraction of a millimetre.
+`seat_rigid_parts.py` then `keep_layer_clear.py --rigid` cleared it (0.17 mm gap; Body Type 2: 0.25).
+- After every carry, seat each rigid part on its piece and check its gap, even when the bodies are near twins.
+- Re-check the trim's size after the carry: her back belt loop came out 1.4 mm narrower (7.7 against 9.1 mm).
+- Evidence: `projects/dorothy/review/halforc-plan.md` §13, `review/halforc/stageC1-measures.json`
+- Status: open (for the skill's references/other-bodies.md)
+
+### 2026-11-23 · Cloth · The half-orc female's vanilla collider has shoulder spheres
+`HRC_F_NKD_Body_ClothCollider` (`4510b02c-e7b6-7be0-b2f3-f8552a7d7f9e`, SharedDev's half-orc female bank) has a
+sphere of radius 0.117 m on each `Shoulder` bone. No body fitted so far has arm spheres in its vanilla set; Body
+Type 2's has none, and our fitted shoulder spheres for it are 74.7 mm with the pad. A body's vanilla set acts on our
+cloth as well as our own colliders (1.0.0.11, the thigh tails), so on her the shoulder tails meet a sphere that
+reaches about 40 mm past her deltoid [derived]. Her torso spheres are also larger (chest 0.265, spine 2 0.220, hip
+0.200), and her thigh is one capsule from hip to knee.
+- Before planning cloth for a new body, list her vanilla collider's spheres by bone, not only their sizes.
+- Evidence: `projects/dorothy/review/halforc-plan.md` §11, `review/halforc/stageA-colliders.png`
+- Status: open (for the skill's references/other-bodies.md §7)
+
+### 2026-11-23 · Bodies · Check the items a body keeps unfitted against her own loops
+A body whose feet match a fitted body's can keep that body's boots through `DefaultParent`, but her animations
+are her own. The half-orc female's feet are Body Type 2's within 0.9 mm, yet her sprint flexes the ankle up 51°
+(Body Type 2's: 16°). In it, Body Type 2's red boots fold up to 9.8 mm into the stocking in 10 of 37 frames, and the
+lace-up's lacing crumples (1,330 crossing pairs; Body Type 2's own sprint: 172). Her walk and run are clean. Run
+the unfitted item's pose check on her body with her walk, run and sprint before deciding it needs no mesh of her
+own.
+- Evidence: `projects/dorothy/review/halforc-plan.md` §11, "Body Type 2's boots on her body"
+- Status: open (for the skill's references/other-bodies.md §1 or §5)
+
+### 2026-11-23 · Game data · Female half-orcs are Body Type 2's skeleton with a muscular body
+The half-orc female has her own equipment race (`eb81b1de-985e-4e3a-8573-5717dc1fa15c`, SharedDev
+`EquipmentRacesDev.lsx`, `DefaultParent` Human Strong Female), her own body (`HRC_F_NKD_Body_A`, SharedDev
+`_Models/HalfOrcs/_Female`) and her own skeleton file (`HRC_F_Base`). But the skeleton is Body Type 2's: the same
+80 bones at the same rest positions, every bone within 0.04°; only `HeadEnd_M_endBone` sits 8 mm lower. Her body
+is Body Type 2's mesh reshaped: `tools/body_map.py HUM_FS HRC_F` pairs 99.6% of vertices with no triangle turned.
+Against Body Type 2's surface she stands out on the abs and obliques (up to 19.5 mm), the upper back, deltoids
+and upper chest (up to 18 mm) and the thighs above the knee (up to 8 mm). Her feet match within 0.9 mm, and her
+masked knees and shins within 4 mm. Her weights match Body Type 2's except in the upper-chest and shoulder band
+(up to 0.21 of a vertex's weight on other bones).
+- Her clipping in Body Type 2's fit is shape, not posture. Her own animations do hunch: in the still idle her head
+  is 70 mm in front of her pelvis where Body Type 2's is 71 mm behind it, and her shoulders roll about 50 mm
+  forward. The clothes ride the same bones, though. With her idle and walk on Body Type 2's body, the outfit's
+  clipped vertices barely change, except the skinned shoulder tails in her walk, which are cloth in game. On her
+  body at rest, 3,345 outfit vertices are more than 1.5 mm inside the visible skin, up to 15 mm deep (on Body
+  Type 2: none).
+- Larian gives her her own visual in 82 camp templates. `ARM_Camp_Body` lists none, so she wears our `HUM_FS`
+  fit through `DefaultParent`. The builder appends a fitted race that the parent doesn't list (`race_entries`),
+  and `vanilla_body` finds her body, so a fit needs only a `RACES` entry on the builder side.
+- A user's guess to keep in mind: half-orcs look hunched in game, and that is their animations, not their bind
+  pose.
+- Evidence: `projects/dorothy/review/halforc/look.png` (2026-11-23); measured from `reference/game/halforc-look/`,
+  `reference/game/bodies/HRC_F/`, `reference/game/anims/HRC_F_Rig_DFLT_*`; pose checks with
+  `tools/check_dorothy_outfit_poses.py body=HUM_FS` on a workbench copy with her body
+- Status: open (for the skill's body notes: a body with Body Type 2's skeleton refits like HUM_F -> HUM_FS)
+
 ### 2026-11-23 · Tooling · Check a built race map with the builder's own reader
 At stage F each new body's race map is checked against the vanilla parent's: our visual at each fitted race,
 the parent's visuals everywhere else, its `ParentRace` entries kept. A regex over `reference/game/RootTemplates.lsx`

@@ -47,6 +47,12 @@ only it and the Armature (recipes §4). The workbench is never saved.
   (its step 3 rewritten for her top hooks) cleared her lace-ups.
   The dwarf (dwarf plan, stage F, 2026-11-23): `--body DWR_F` on dorothy-dwr.blend; her lace-ups were cleared at
   stage B, and the tool finds nothing more to do.
+  The half-orc (half-orc plan, stage F, 2026-11-23): `--item outfit --body HRC_F` on dorothy-hrc.blend; she wears
+  Body Type 2's boots (plan answer 2 (a)), so only the clothes have an HRC_F mesh. Her clothes have no Cloth mesh:
+  the shoulder bows' tails stay in the joined mesh, skinned, as the thigh tails do. Her own vanilla collider set
+  (HRC_F_NKD_Body_ClothCollider) has 117 mm spheres at the shoulders, which the game applies to a mod's cloth, and
+  in the cloth preview they threw the tails out (plan stage E). Her corset's outer cups were raised 12 mm at stage G
+  (tools/raise_dorothy_neckline.py, plan §19) to cover the larger areola her body texture paints.
 """
 import json
 import struct
@@ -106,7 +112,8 @@ SIDED = {"boots", "redboots"}
 COLLECTIONS = {"outfit": "DOR_Garment", "boots": "DOR_Footwear", "redboots": "DOR_RedBoots"}
 # piece: DOR_Region tag of the faces exported as the Cloth mesh (create_dorothy_vest.py BOW_REGION["tail"]).
 # DOR_StockingBows (region 4) left the list in 1.0.0.12: its tails ship skinned (docstring).
-CLOTH = {"outfit": {"DOR_VestBows": 4}}
+# The half-orc's shoulder tails ship skinned too (docstring), so her clothes have no Cloth mesh.
+CLOTH = {} if BODY == "HRC_F" else {"outfit": {"DOR_VestBows": 4}}
 main = bpy.context.window.scene
 rig = bpy.data.objects["Armature"]
 ns = {"__name__": "bg3_check_garment"}

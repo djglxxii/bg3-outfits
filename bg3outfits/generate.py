@@ -4,7 +4,7 @@ import shutil
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
-from .model import validate, version64, RACES, SAME_BODY
+from .model import validate, version64, RACES, SAME_BODY, DEFAULT_PARENT_RACES
 from .xmlio import save, node, attr, translated, write, attributes
 from .material import assign_preset, settings as material_settings
 from .loot import settings as loot_settings, container_template, container_stats, treasure_tables
@@ -90,9 +90,11 @@ def race_entries(inherited: RaceMap, visuals: dict[str, str], keep_parent: bool 
     Toolkit-built mods and vanilla templates both carry a complete map rather than only the
     races they change. Unfitted races keep the parent's visuals; fitted races missing from the
     parent's map are appended. With keep_parent, a fitted race lists its own visual and then the
-    parent's (vanilla maps often give one race several visuals). ParentRace entries are copied,
-    except a non-zero fallback for a fitted race: vanilla never pairs a race's own visual with a
-    redirect to another race.
+    parent's (vanilla maps often give one race several visuals). ParentRace entries are copied, except
+    that a fitted race's entry says "no parent" (the zero GUID): vanilla never pairs a race's own visual
+    with a redirect to another race. A fitted race with a DefaultParent (DEFAULT_PARENT_RACES) that the
+    parent's ParentRace doesn't list gets that entry too, after the parent's: without it the game
+    follows DefaultParent and never reads the race's own visual (Derethee 1.1.0.19, the half-orc).
 
     A race with no body of its own (SAME_BODY: tieflings, elves, half-elves) wears its human body's fit
     wherever the parent lists it with its own visual. Where the parent doesn't list it, it reaches that
@@ -104,7 +106,10 @@ def race_entries(inherited: RaceMap, visuals: dict[str, str], keep_parent: bool 
     entries = [(race, (fitted[race], *(values if keep_parent else ())) if race in fitted else values)
                for race, values in inherited.visuals]
     entries += [(race, (visual,)) for race, visual in fitted.items() if race not in listed]
-    parents = [(race, parent) for race, parent in inherited.parent_race if race not in fitted or parent == ZERO]
+    parents = [(race, ZERO if race in fitted else parent) for race, parent in inherited.parent_race]
+    redirected = {race for race, _ in parents}
+    parents += [(race, ZERO) for race, _ in entries
+                if race in fitted and race in DEFAULT_PARENT_RACES and race not in redirected]
     return entries, parents
 
 

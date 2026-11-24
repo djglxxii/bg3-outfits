@@ -1,8 +1,9 @@
 # Derethee Outfit
 
 One Baldur's Gate 3 mod with three camp items, fitted for HUM_F (Body Type 1) and, since
-1.1, HUM_FS (Body Type 2), GNO_F (female gnomes), HFL_F (female halflings) and DWR_F
-(female dwarves). The five fits share one mesh topology and one texture set:
+1.1, HUM_FS (Body Type 2), GNO_F (female gnomes), HFL_F (female halflings), DWR_F
+(female dwarves) and HRC_F (female half-orcs: the clothes only; she wears the Body Type 2
+boots through her race's DefaultParent). The six fits share one mesh topology and one texture set:
 
 | Item | Project | Slot |
 | --- | --- | --- |
