@@ -4,7 +4,8 @@ How this repo builds garment meshes: as Python generator scripts that rebuild ea
 constants, on the vanilla body, in the workbench. It is how the Dorothy boots reached a photo match and
 40,801 triangles with no crossings, and how the Dorothy clothes were built. Facts learned per garment
 (offsets that worked, what folded and why) are in `docs/outfit-art-workflow.md` §2; this file is the
-method. When the user gives a reference image, `reference-matching.md` runs alongside it.
+method. When the user gives a reference image, `reference-matching.md` runs alongside it. Skin-tight
+garments (leotards, leggings, swimwear, tight tops) have a guide of their own, `close-fitting.md`.
 
 Library: `scripts/meshlib.py` (`import meshlib as ml`). Worked examples:
 - `tools/create_dorothy_boots.py`: an SDF solid sampled in rings, a clipped shell, a swept sole with
@@ -16,6 +17,9 @@ Library: `scripts/meshlib.py` (`import meshlib as ml`). Worked examples:
 - `tools/create_dorothy_vest.py`: a panel laid out on a skin chart and filled with Coons patches.
 - `tools/create_dorothy_hardware.py`, `create_dorothy_stocking_bows.py`: belts, loops, domes and
   ribbon bows on cloth.
+- `tools/create_aerobics_leotard.py`: skin-tight cloth on two charts, rested on smooth envelopes.
+- `tools/create_aerobics_sneakers.py`, `create_aerobics_legwarmers.py`, `create_aerobics_sweatbands.py`:
+  raised overlay panels and a swept cupsole, scrunched knit rolls, headwear fitted to many heads.
 
 ## Why generators
 
@@ -56,7 +60,23 @@ body (`ml.BodySections(body).section(z, xlim)`), find an axis (`axis(z)`: the ce
 section), and cast rays from it at angles `ml.pdir(psi)` (0 back, 90° left, 180° front). End each ray
 at the section's convex hull (`hull(z)` with `ml.ray_poly`) for taut cloth that bridges grooves, or at
 the section itself for fitted cloth, then add the offset. Join rings into quads, columns at equal arc
-length round the outline rather than equal angles (equal angles bunch on a flat side).
+length round the outline rather than equal angles (equal angles bunch on a flat side). A hull's long
+straight edges show as facets on a snug cuff. Averaging the radius round the limb (±8°) removes them but
+dips under the bulges (lining 2.4 → 1.1 mm off the skin): raise it back to the hull wherever it fell short,
+then smooth lightly (±4°; 1.8 mm).
+
+**Scrunched rolls** (leg warmers, slouch socks, pushed-up sleeves). Even, round rolls read as stacked tyres.
+Three changes make them read as scrunched knit (`tools/create_aerobics_legwarmers.py`, `creases`, `floor`,
+`bump`):
+- each crest sits low, a third of the way up, with a long gentle upper slope and a round turn-under, so it
+  hangs over the crease below;
+- the creases wave round the limb (once, twice and three times round, keeping 40% of a roll between
+  neighbours);
+- each crease's floor rises over part of the limb, to 0.72 of the shallower roll beside it, so rolls merge
+  and part.
+
+Put a row of vertices on every crease (rows in each roll's own 0–1 coordinate), or creases alias between
+rows. A tube built as a radial field over (angle, height) can't cross itself.
 
 **Shells relaxed along fixed rays** (shorts with legs, anything that must bridge a cleft and a crotch).
 Keep each vertex on its own ray and relax only its distance along it (an umbrella step on the
@@ -91,7 +111,17 @@ onto it). Close ends by fanning ring planes about a hinge, not with a pole.
 **Profile sweeps** (soles, welts, waistbands, belts, piping). Sweep a 2D profile along an outline
 offset with mitred corners. Tag each span of the profile (`Part.add(..., tags=...)`, written as an INT
 face attribute) so the UV and texture stages can find a band: Dorothy's sole has welt, rope, stripe
-and outsole tags.
+and outsole tags. Evaluate every profile height at the point's own (x, y), not its station's: where the
+top line rises fast (toe spring, 0.3 mm per mm), a footbed edge 2.5 mm under the upper stood 0.4 mm over
+the line and crossed it. Offsets that vary slowly (a sidewall's flare) can stay per station.
+
+**Overlay panels with a real step** (leather laid on leather: a toe cap, mudguard, quarter, yoke or patch).
+Model them on the shell itself. Define the panel as a scalar field on the surface, negative inside; a smooth
+minimum joins several shapes into one panel with rounded corners. Cut every face along its zero line, moving
+a crossing within 12% of an edge's end onto that vertex so no slivers form. Offset the inside faces along
+the vertex normals, and add a wall of its own vertices along the edge, so both sides render hard. Only the
+walls cost triangles (146 quads a shoe), and the panel can't cross its shell. Keep raised vertices on an
+open bottom edge on that edge's line (`split_field`, `raise_panel` in `tools/create_aerobics_sneakers.py`).
 
 **Turned edges.** A hem, collar or armhole turns inward: a rounded edge ring, then an inset facing a
 little way back inside. Build the facing as an inset copy of the shell faces along the edge, winding
@@ -116,6 +146,24 @@ first) and test each against everything laid before it.
 
 **Bows and ribbons.** Lay the ribbon's width along the loop's sides so it reads as a flat band; stack
 layers along the strap; start tails inside the knot (docs §2, "Ribbon bows").
+
+**A thin part that shows in front of a bulkier one: move the thin part out.** A shoe's tongue had to stand in
+front of a leg warmer's bottom. Squeezing the warmer behind the tongue read as a pinch in five trials,
+whatever the ramps or the lean. A padded top of the tongue's own, standing on the collar and flaring
+12 mm forward, needed no squeeze: the warmer gets an allowed radius from rays out to the top's back face,
+widened as a cone, with a smooth minimum on it, and its rolls stay whole (0 crossings;
+`tools/create_aerobics_sneakers.py` `build_flap`).
+
+**Headwear** (headbands, circlets, hats). A rigid piece on `Head_M` is worn by every head of the races its
+fit reaches: for HUM_F, 31 female heads (human, elf, half-elf, tiefling), whose skulls match from the
+temples back and differ by a few mm over the brow. Larian's own circlet and headband sink into every one of
+them, so the inner face may sit inside the skull; what must not happen is skin coming out through the outer
+face. Fit the inner face a little off the median head, push it out only where the largest head comes near
+the outer face, and accept a few mm of gap on the smallest. Sample heads by ray casts against their
+surface: the largest vertex in a window is noisy where vertices are sparse. Smooth with the floor
+re-applied each pass, or the smoothing pulls the band into bulges (`tools/measure_aerobics_heads.py`,
+`create_aerobics_sweatbands.py`; aerobics plan §14). Some hair clips through it; the user accepts that on
+an optional piece.
 
 **Panels that hang off the body** (open vest or jacket fronts falling off the bust, a skirt over the
 hips). A membrane relaxed onto the body follows its contour; real cloth bridges from the high point

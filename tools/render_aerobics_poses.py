@@ -26,8 +26,8 @@ Shading is the game's (normals=game, the default): each posed mesh is drawn with
 the vertex's blended bone rotations, as the game's skinning does, instead of Blender's normals recomputed from the
 bent faces. Recomputed normals pick up every change in the weights' slope as a facet, and cavity shading makes it
 louder: in run-0.80 the leotard's front panel looked lumpy (the user, 2026-11-22) while its game normals and the
-vanilla body's both shade smoothly (docs/developer-handbook.md, 2026-11-22, Skinning). normals=blender gives the
-old look.
+vanilla body's both shade smoothly (.claude/skills/bg3-outfit-blender/references/skinning.md,
+"Test in poses"). normals=blender gives the old look.
 """
 import json
 import sys

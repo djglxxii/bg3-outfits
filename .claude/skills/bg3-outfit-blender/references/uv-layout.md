@@ -6,9 +6,13 @@ halves sharing UVs, and a gate measured on the exporter's own triangles. Measure
 footwear's mirrored UVs, the boots' densities and seams) are in `docs/outfit-art-workflow.md` §3;
 this file is the method.
 
-Library: `scripts/uvlib.py` (`import uvlib as ul`). Worked examples: `tools/uv_dorothy_boots.py`
-(five pieces, one 4096 atlas, the right boot sharing the left's UVs) and `tools/uv_dorothy_outfit.py`
-(fifteen layered clothes pieces: welded mirror halves, unique tails, tubes, coverage-hidden faces).
+Libraries: `scripts/uvlib.py` (`import uvlib as ul`) and `scripts/uvdraw.py` (`draw(layout, out, colours)`,
+the atlas picture, outside Blender); `ul.checker_material(name, cells)` is the review checker. A new
+outfit's UV script needs only its own group colours. Worked examples: `tools/uv_dorothy_boots.py`
+(five pieces, one 4096 atlas, the right boot sharing the left's UVs), `tools/uv_dorothy_outfit.py`
+(fifteen layered clothes pieces: welded mirror halves, unique tails, tubes, coverage-hidden faces),
+`tools/uv_aerobics_leotard.py` (a one-piece on a 2048) and `tools/uv_aerobics_footwear.py` (shoes with
+wrap-around overlays and rolled tubes).
 
 ## Decide first (in the stage-1 plan)
 
@@ -46,13 +50,31 @@ each face's group (Dorothy: `DOR_UVGroup`), nothing else.
    faces facing the axis). But a region boundary that is only a construction line (where a pelvis tube
    meets a leg annulus) is no seam: join those regions. Hide seams under trims where you can (Dorothy's
    tongue seams run under the lace facings, median gap 1.5–1.9 mm).
+   - **Before cutting an extra seam, look for a trim that covers one.** A one-piece cut only where it's sewn
+     leaves panels 0.6 m long, strap to crotch. Unrotated, they filled 22% of the map (2,588 texels/m). A
+     waist seam under the belt's middle split them into four: 43% and 3,640 texels/m.
+   - **Cut a wrap-around overlay where the real thing joins.** A sneaker's toe cap, mudguard and heel counter
+     as one ring, cut only at the back, unrolled into a bow tie: 49% fill, 3,044 texels/m. Cut across the
+     mudguard on each side, where a toe overlay meets its heel counter, it packed to 69% and 3,625.
+   - **Look at the layout picture before tuning densities.** One badly shaped island costs more than every
+     density choice.
+   - **Through a turned edge, run each seam from facing free edge to facing free edge**, so the facings come
+     out as strips. Keep shell, band and rim as one surface, and cut the facing off along the rim.
+   - **A seam on a triangle mesh zigzags** by up to half a triangle, since its path follows the edges. The
+     break doesn't show when stage 6 bakes from 3D, but draw the seam's groove and stitches along a smoothed
+     curve (`texturing.md` §2).
+   - **A path follows the mesh's own rings**, which may cross a foot at a slant: "the same y on both sides"
+     may not exist (21 mm outside, 53 mm inside), and a hard pull toward one caps out.
+   - **Linings grown by normals leave pockets.** Three faces tilted just past the threshold became a knit
+     island inside the lining. Join every non-lining patch but the largest to the lining.
 3. **Discs.** `ul.disc_cuts(faces, seams, cost)` opens every component that still isn't a disc (a tube,
    a ring, a closed cord) along the cheapest path between its boundary loops, or between its two
    farthest points when it has none; give it the cost of where a cut hides (the back of a stocking, an
    inseam, under a knot). What it can't open comes back as `odd`: smart-project those.
 4. **Unwrap.** `bpy.ops.uv.unwrap(method="MINIMUM_STRETCH", fill_holes=False, correct_aspect=True,
    margin=0, iterations=20, no_flip=True)` for panels; `smart_project` (45°) for parts a few texels
-   across (eyelets, rivets, studs). Then `ul.islands(bm, faces, uvl)` and `ul.folded_islands(islands,
+   across (eyelets, rivets, studs). On small rounded hardware smart projection can fragment (eyelets: 86
+   pieces, two folded faces); a plain unwrap gave one island each. Then `ul.islands(bm, faces, uvl)` and `ul.folded_islands(islands,
    uvl)`: re-unwrap islands that fold over themselves, angle-based first, then smart. Don't re-project
    on uneven density alone (`stretch_outliers`): a ribbon tail gathered into a knot has tiny faces at
    its start, and re-projecting it broke the tail into slivers.
@@ -69,7 +91,10 @@ each face's group (Dorothy: `DOR_UVGroup`), nothing else.
    grainless leather (the boots).
 7. **Unflip.** `ul.unflip(obj, nl)`: the exporter splits quads along `loop_triangles`; a concave UV
    quad split on the other diagonal folds a triangle over. It moves the off-diagonal corner until no
-   exported triangle flips.
+   exported triangle flips. On mirrored pieces pass `both_diagonals=True`: the right twin's reversed vertex
+   order can split a slightly concave quad the other way, so a piece that exports clean on the left flips
+   on the right (Aerobics' footwear: 1 face, then 0). The default is off only so Dorothy's scripts
+   reproduce.
 8. **Mirror.** `ul.mirror_uvs(obj, nl, face_group)` copies left face i's UVs to right face nl + i.
    Where the two sides' faces differ (a clip that cut one face differently), corners take the UV of the
    nearest point on the left faces around the match, inside its island. Then write the group attribute
@@ -91,7 +116,8 @@ From `check_garment.py` on the joined item: `no folded UV triangles` OK. A mirro
 100 % `uv_overlap_percent` there, since the halves share texels; that's expected, and the left-only
 overlap above is the real gate. Its islands don't join across mirror-plane edges, so welded halves
 pass. Its "UV winding by side" warning counts unique parts on the right side (x < 0); check the count
-equals those parts' triangles there (Dorothy's clothes: 2,032, exactly).
+equals those parts' triangles there (Dorothy's clothes: 2,032, exactly). It sorts triangles by their
+polygon's centre, not their own: the leotard's count is 306 by polygon, 348 by triangle.
 
 Show the user `review/uv-layout-*.png` (the islands coloured by group) and a checker render
 (`render_<outfit>_review.py --checker=64`: same-size squares everywhere mean even density; squares that

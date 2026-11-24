@@ -96,7 +96,7 @@ def read_body_records(folder: Path) -> list[dict]:
 def merge_body_records(previous: list[dict], extracted: list[dict], folder: Path) -> list[dict]:
     """The manifest after an extraction: the bodies just extracted, plus each earlier record whose GR2 is
     still in the folder, sorted by body. Writing only the bodies named dropped the others' records
-    (`--bodies GNO_F` left one; docs/developer-handbook.md, 2026-11-21)."""
+    (`--bodies GNO_F` left one; docs/windows-workflow.md, "Fit and skin original art")."""
     named = {r["body"] for r in extracted}
     kept = [r for r in previous
             if r["body"] not in named and (folder / r["body"] / body_file(r["body"])).is_file()]

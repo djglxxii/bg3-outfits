@@ -19,7 +19,9 @@ Dolphin Shorts (`docs/third-party-mod-study.md`, "Soft cloth folds"), and read f
 - [ ] **Faint wrinkles everywhere.** Real cloth is never pressed flat, even where nothing bends. The
   Dolphin Shorts carry long faint wrinkles over every panel: ±0.7 mm on the back, ±0.5–1 mm on the
   waistband, 30–35 mm apart. `texlib.drape_wrinkles` makes them in 3D, so they cross UV seams. Before v4,
-  Dorothy's shorts were dead smooth above the hip crease.
+  Dorothy's shorts were dead smooth above the hip crease. **Glossy or skin-tight cloth over a torso needs
+  far less** (±0.25 mm, 0.7° tilt on the Aerobics leotard; ±0.3 mm on the studied mods): 2.6 mm read as
+  lumps in game (`folds.md` §5, "Close-fitting cloth").
 - [ ] **Broad, soft folds where the body bends,** few and irregular (`folds.md` §5).
   - The Dolphin front has drag folds sweeping from the crotch toward the hips, about 48 mm apart and
     −2.4 to +2.1 mm high. Its fold tilt is 8.3° mean and 15.9° at p90, and 44% of the panel is over 8°.
@@ -37,11 +39,16 @@ Dolphin Shorts (`docs/third-party-mod-study.md`, "Soft cloth folds"), and read f
 - [ ] **Fabric weave or knit visible in the NM:** tilt from features under 3 mm, about 6° on the Dolphin's
   knit and 2.8° on Dorothy's denim twill (1.0.0.5, no folds). 1.0.0.6's 5.7° "weave" was its sharp
   crease valleys, not cloth. Features must span at least 6–8 texels to survive mipmaps
-  (`docs/outfit-art-workflow.md`, "What makes fabric read in game").
+  (`docs/outfit-art-workflow.md`, "What makes fabric read in game"). A fine knit at its real size is below a
+  texel and reads as plastic: scale the scan (cotton jersey ×3 on the Aerobics leotard, the user's pick)
+  to the model mod's tilt (`texturing.md` §2).
 - [ ] **BM nearly flat where dye applies.** Greyscale, carrying only shading: AO, faint fold shading
   (valleys −5 to −8%, ridges +2 to +3% for Dorothy) and seam lines. The Dolphin BM is almost white.
 - [ ] **Roughness by material.** About 0.73 for rib knit, 0.62 for jersey, 0.55 for leather, 0.86 for
-  rubber, 0.32 for metal. Spandex at 0.44 looked wet.
+  rubber, 0.32 for metal. Spandex at 0.44 looked wet and a leotard at 0.45 too shiny in game; 0.65 was
+  right. Show the user a gloss row before the first build (`texturing.md`, Targets).
+- [ ] **Matching parts across items share a dye channel, default and tone,** so one dye keeps them alike
+  (`texturing.md`, Targets).
 
 ## 2. Seams, edges and hems
 
@@ -73,6 +80,8 @@ Dolphin Shorts (`docs/third-party-mod-study.md`, "Soft cloth folds"), and read f
 
 - [ ] **Buttons on a placket,** with the placket edge raised (0.5–1.2 mm) and a stitch row along it.
   Buttonholes or a fly line in the NM.
+- [ ] **A knit's ribs or rolls in the outline** where the piece is small or smooth. NM-only ribs on an even
+  band read as rubber (Aerobics wristbands; `texturing.md` §2).
 - [ ] **Belts** with loops folded over the top edge, a buckle with a prong, and the tip passing through.
   Studs and rivets on base rings 0.25 mm off the cloth.
 - [ ] **Metal at roughness about 0.32 and metalness 1,** with its own dye channel (Metal_Primary).

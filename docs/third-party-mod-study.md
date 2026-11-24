@@ -438,6 +438,30 @@ maps to PNG under `reference/game/mods/study-png/`.
   as worn"). Fraying was left out: Dorothy's hems are finished with lace, and the
   vest's edges are bound.
 
+## Skin-tight, shiny cloth: Shadowheart's camp clothes (vanilla)
+
+The user named them on 2026-11-22 as the material model for the Aerobics leotard. For Body Type 1 they are
+two visuals [measured]:
+- **Top:** `HUM_F_CLT_Camp_Shar_Body`, 2,846 triangles, `CHAR_BASE_VT`. It masks only `Underwear_Bra` and
+  `Nipple Covers`.
+- **Leggings:** `HUM_F_ARM_Robe_Shar_Pants_A`, 1,616 triangles, `CHAR_BASE_VertCut_VT`. They mask `Thighs`,
+  `knees`, `shins` and the underwear set.
+
+Both are leather-look cloth on the leather dye channels, each with a 1024 virtual-texture set (875 texels/m
+on the leggings, about 1,490 on the top).
+- **Gloss.** The leggings' main region (`Leather_Secondary`, 69% of texels) has roughness 0.57 ± 0.02. The
+  top's main leather (`Leather_Primary`) is 0.46 ± 0.07, on a near-black default dye, and a dark colour
+  shows highlights more.
+- **Folds** (`nm_bands.py`, 3 mm band): leggings front 3.9° mean, 6.9° at p90, heights ±1.5 mm, 72 mm apart;
+  back 4.0° / 9.0°, −2.3 to +2.1 mm, 88 mm apart. That's about half the Dolphin Shorts' front (8.3° /
+  15.9°). The weave band holds a 4.8° leather grain. The top reads 8.7° mean, but its NM carries panel seams
+  and welts, so it isn't a clean fold number.
+- **Fit.** The leggings sit 2.9 mm off the skin (median) at the hips and seat and 5 mm on the thighs and
+  shins, with the body masked under them. The top bridges the spine groove about 13 mm.
+- Evidence: renders in `reference/game/vanilla/shadowheart-camp/review/` (local); the extraction is in
+  `docs/outfit-art-workflow.md` §4, "A vanilla garment's virtual textures". Her leg folds are a target for
+  legs, not for a torso (the skill's `references/folds.md` §1).
+
 ## Torso wrinkles
 
 Measured on 2026-11-22, after the Aerobics leotard's abdomen showed lumps in game. The skill's

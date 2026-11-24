@@ -2,7 +2,8 @@
 
 Body Type 1 and 2 have the same vertex and triangle counts and the same hide regions, but a different
 vertex order, partly different UVs and some flipped diagonals: their vertex valences differ, so
-connectivity alone can't carry a match across the whole body (docs/developer-handbook.md, 2026-11-20).
+connectivity alone can't carry a match across the whole body
+(.claude/skills/bg3-outfit-blender/references/other-bodies.md §2).
 This recovers the correspondence from geometry and connectivity together:
 1. Weld each body's glTF vertices by position (UV seams split them).
 2. Warp A onto B with the skeletons: each A vertex moves by its own skin weights and, per bone, the
@@ -394,7 +395,8 @@ def closest_on_triangle(p, a, b, c):
 def parse_args(argv=None):
     """Exactly two body names and --bone-scale. Anything else (a typo, a missing name, --help) stops
     here, before any file is written: the old loose parsing rebuilt the default HUM_F -> HUM_FS map
-    over the local copy for any arguments it didn't read (docs/developer-handbook.md, 2026-11-22)."""
+    over the local copy for any arguments it didn't read (2026-11-22;
+    .claude/skills/bg3-outfit-blender/references/other-bodies.md, Tools)."""
     import argparse
     p = argparse.ArgumentParser(
         prog="tools/body_map.py", allow_abbrev=False, description=__doc__.split("\n")[0],

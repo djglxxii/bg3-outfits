@@ -23,7 +23,7 @@ a reference (§5). `garment-details.md` has the rest of the small details.
 **The recipe**, as it worked on Dorothy v4's shorts:
 1. **Get a model mod from the user** for the cloth's look, of the same kind of garment (fitted shorts for
    fitted shorts), and study it (`reference-matching.md` §8): its triangle count and edge length, and
-   `scripts/nm_bands.py` on its NM per panel. A photo or turnaround shows where folds fall, not how deep
+   `scripts/nm_bands.py` on its NM per panel, or `scripts/nm_region.py` per body region. A photo or turnaround shows where folds fall, not how deep
    they are at game scale.
 2. **Keep a fitted garment's mesh plain** (§2). Model only what changes the outline: gathers, pulled
    edges, loose drape.
@@ -88,7 +88,12 @@ stretch's direction, weighted by compression. Fold ridges run across the compres
   - Vest: p95 0.013, p99 0.019, about 10 times weaker. Folds seed at 0.008.
 - **Don't invent folds where the field has none.** Waistband buckling and boot-collar bunching were left
   out of Dorothy for that reason, and the user was told why. If the user wants them as a style choice,
-  that is their call.
+  that is their call. A high-cut leotard sits where the body barely bends: everything from the waist up is
+  under 0.02, and only the groin, seat and crotch compress, so the plan's underbust and waist folds had no
+  source.
+- **Match folds where they are, not over the whole garment.** Compare like with like: a reference's leg
+  folds set a target for legs. Tuned to Shadowheart's leggings (3.9°) over the whole torso, the leotard
+  read as "extreme lumpiness in the abdominal area" in game (next: §5, "Close-fitting cloth").
 
 ## 2. Mesh or normal map
 
@@ -241,7 +246,8 @@ Dorothy v4's shorts carry three layers, all in the NM, measured against the Dolp
 
    Noise stretched along the fan instead of cosine ridges came out as broad blobs, not folds.
 4. **Wrinkles everywhere** (`tl.drape_wrinkles`, `SHORTS_WRINKLES`): ±0.7 mm (95% under), 90 mm round the
-   body by 28 mm up, warped so they wander into diagonals. Half that on the waistband and placket.
+   body by 28 mm up, warped so they wander into diagonals. Half that on the waistband and placket. Close
+   cloth on a torso takes far less (below).
 5. **Tune against the reference, not by eye or tilt alone.** Run `scripts/nm_bands.py` on the reference's
    NM and yours, per panel (masks of the front and back from the bake: piece, region, side). Compare:
    - fold tilt (mean, p90, share over 8°);
@@ -285,6 +291,20 @@ Dorothy v4's shorts carry three layers, all in the NM, measured against the Dolp
 - On open net, ridges barely show. Stretch the net's holes instead, along the rays: `1 + strain` long and
   `1 - strain / 2` wide, with strain 0.8 at the clip fading over 8–50 mm and 40–65°.
 
+**Close-fitting cloth over a torso is nearly flat.** Stretch cloth pulled over a body that barely bends
+stays smooth, and gloss shows every undulation. In the studied mods plain torso cloth has 1.4–2.1° of fold
+tilt and ±0.3 mm of height; the bigger numbers (a bustier's 13.6°) are seams, boning and trims
+(`docs/third-party-mod-study.md`, "Torso wrinkles").
+- The leotard's 2.6 mm wrinkles at roughness 0.45 read as horizontal lumps. At 0.5 mm (100 × 70 mm), with
+  shell tilt 0.7° and heights ±0.25 mm, they didn't. Shiny cloth needs less relief than matte.
+- **The shape matters more than the tilt.** Bands spaced like the body's own contours (55–60 mm) read as abs
+  or rolls even at 2°.
+- Show the cause with a three-way split before changing anything: the mesh alone, the maps, and the maps
+  minus one layer, under a game-like key light (`render_aerobics_review.py --panels=shading`).
+- A cinch or a tie is a pull, so it gets its own small gathers.
+- On taut cloth over the groin, no drag fan: on mirrored texels it drew a centre line (`texturing.md` §2,
+  "level across x = 0"), and the sheet shows it smooth.
+
 ## 6. What to show and the gate
 
 - **Stage 3:** a before/after sheet per piece against the reference crops (`compare_sheet.py`), for
@@ -308,7 +328,8 @@ Dorothy v4's shorts carry three layers, all in the NM, measured against the Dolp
   in game. Measure coverage (share over 8°) and wavelength as well as tilt, against a model the user
   chose.
 - **Smooth cloth beside folded cloth.** Where the field is zero the cloth isn't pressed flat. Give the
-  whole garment faint wrinkles (`tl.drape_wrinkles`).
+  whole garment faint wrinkles (`tl.drape_wrinkles`), at a depth measured for that kind of cloth and place
+  (§5, "Close-fitting cloth").
 - **Mirrored UVs.** Only the left half's texels exist. Anything per side, such as the right leg's clip
   frame, finds no texels. Skip an empty side rather than taking `argmax` of nothing.
 - **Changing the trace settings without re-tracing.** The texture cache must key on them. Spacing, seed,

@@ -1,0 +1,188 @@
+# Close-fitting cloth: what a second skin should follow
+
+For garments that lie on the skin with nothing between: leotards, bodysuits, leggings, swimwear, tight
+tops, briefs. A loose garment hides the body. A close one shows every decision about which of the body's
+forms it follows, so this guide goes stage by stage through what to follow, what to smooth away and how the
+edges run. It adds to the stage guides (`modelling.md`, `skinning.md`, `uv-layout.md`, `texturing.md`).
+
+The worked example is the Aerobics leotard (`tools/create_aerobics_leotard.py`, plan and review sheets under
+`projects/aerobics/review/`), taken from 1.0.0.1 to 1.0.0.23 through the user's in-game notes. Where a rule
+was seen in game, it says so. The HUM_F measurements are in `docs/outfit-art-workflow.md` §1, "Body
+landmarks (HUM_F)". On another body, measure them again.
+
+Contents: 1. What the cloth follows · 2. The bust · 3. The crotch · 4. Outlines and cuts · 5. Edges ·
+6. A belt or trim over it · 7. Solver notes · 8. Skin, UVs and textures · 9. Check and show
+
+## 1. Choose per region what the cloth follows
+
+**A fixed offset copies whatever the body's mesh has, facets and small forms included.** Choose per region:
+the skin itself at the elastic edges, a smoothed *fit body* over small forms (nipples), and a smooth
+envelope over broad, soft areas (the belly, the mound).
+
+**Rest broad areas on an envelope.** On Aerobics 1.0.0.3 the lower belly showed soft blobs in game. HUM_F's
+belly is faceted: its flat faces sit 4° off its smooth normals on average, up to 10°. The shell, held 3 mm
+off those faces, kept half of that and hugged two slight lobes. The blobs showed with no maps, and the bare
+body in the same grey gloss was smooth, so the cause was the mesh [measured]. Phong tessellation of the body
+only softened them. What worked (`belly_fit`; the user in game on 1.0.0.4: "The belly looks smooth in game
+now"):
+- Cast a grid of rays from one point inside, and work on the skin's distance along them. Stay inside the
+  leg opening: past it the rays reach the thigh and the distance jumps.
+- **Smooth with a local quadratic fit, not a blur** (`local_quadratic`, a 2D Savitzky–Golay fit). A
+  Gaussian blur rides over a curve (0.7 mm on the belly) and up at a region's edge (7 mm). The quadratic
+  fit is exact for slopes and curves, edges included.
+- A 25 mm window gives one broad highlight; at 15 mm the lobes still showed [mine]. The cost is 1.1 mm of
+  offset (median), 2.6 mm at most.
+
+**Other mods get smoothness from density.** Their close-fitting cloth has about the body's own density over
+the belly (19–40 vertices in a 12 × 12 cm box, edges 15–27 mm), too coarse to trace the facets. The leotard
+had 262 at 8 mm (`docs/third-party-mod-study.md`, "Close-fitting cloth over the belly"). Where a garment
+needs dense mesh for detail elsewhere, rest the dense parts on an envelope or keep them as coarse as the
+body.
+
+**Bridging a groove is right.** Cloth spans the spine, the cleavage and the seat cleft. Shadowheart's camp
+top bridges the spine about 13 mm; the leotard about 9.5.
+
+## 2. The bust
+
+**Nipples under tight cloth are a dome on a fit body, not smoothing.** The body stays drawn under a camp
+body, so the cloth must clear the real tip. HUM_F's stands 3.9 mm over a 5 mm blur of the breast and is
+about 8 mm wide. The user asked for "some slight nipple formation but nothing overt".
+- Round the tip, blur the skin's distance along rays (5 mm) and add a Gaussian dome (12 mm) just tall
+  enough to clear the tip (`fit_body`, `NIP_*`). The least rise is relief + clearance − offset.
+- Cast those rays from one fixed origin. Per-row origins jump up to 2 mm between rows and ripple the blur.
+- To go below the least rise, lift the cloth's offset broadly round it (+0.7 mm, 25 mm wide); the dome drops
+  by as much, to 0.75 mm [mine].
+- Sample the cloth finer over the tip (3 mm against 6), with a vertex on the apex. Any push that keeps body
+  points under the cloth must ask for the same clearance the dome was built for.
+
+Dead ends: Taubin smoothing of the body moved the underbust fold 8.8 mm; smoothing the cloth slid the dense
+nipple vertices sideways; a radial press-in left a cone. The forward-most point isn't the nipple.
+
+**The drawing's depth follows its own bust.** A cut keyed as fractions of the torso's depth jumps where the
+body's depth peaks (the nipple). Draw it as a curve in absolute coordinates (§4).
+
+## 3. The crotch
+
+The user looks here first, and two versions failed review before one "looks much more natural".
+
+**Three things make it read female.**
+- **A steady V outline from the front.** A line that runs parallel for 4 cm and then rounds in reads as a
+  pouch ("makes it look like a male is wearing it"). Keep widening from the crease to the hip. The reference
+  mod's panties go 44.7 → 52 → 56 mm half-width at 33, 48 and 58 mm above the bottom; the pouch stayed at
+  41–44 mm from 30 to 65 mm. One low key from the sheet caused it.
+- **One smooth surface over the vulva.** At the cloth's offset the labia came through as two lobes, a dimple
+  and a ridge. Blur the skin's distance on the crotch chart's rays (11 mm, inside the leg line only), lift
+  it by the local excess of skin over blur so it clears everything, and fade back to the skin within
+  2–8 mm of the leg line, so the elastic edge still sits in the crease (`crotch_fit`). The envelope stands
+  2–3 mm off the mound.
+- **A gusset that covers to the groin crease**, the crease between crotch and thigh. On HUM_F's flat
+  underside (about 19 mm wide) the vulva reaches past it. The edge runs 2.5 mm inside the crease from
+  y −0.015 forward [mine], and keeps the sheet's narrow V behind.
+
+The outline and the surface are what read; the section's depth didn't. Putting the edge down on the thigh
+wall, at the reference's rise, flared the bottom corners into a stronger bulb. **Compare a reference's shape
+with its own body first:** that mod cuts its body open under the panel and is about 10 mm fuller at the
+pelvis.
+
+**Finding the crease.** In frontal slices, cast rays from inside the pelvis, turning out from straight down.
+The crease is the last skin point before the rays pass over it into the thigh (`crease_point`). A
+"nearest the origin" test fired on the midline groove and the labia.
+- Limit the chart's rays at the crease, or one lands on the thigh as far down as the knee.
+- Skip clearance pushes whose ray points toward the thigh's wall (U·n < 0.3): they ran the gusset down
+  between the legs. A check that pushes cloth out over body points must count only skin facing out along
+  its ray (n·d ≥ 0.2), or it reads the thigh as skin under the cloth.
+
+**A one-piece needs two charts.** Horizontal rays from the torso axis, with a fan over the shoulders, hold
+the torso. Rays from an axis at the crotch, swept under it, hold the strip below. They share one junction
+row, and each is triangulated with a constrained Delaunay in its own coordinates. HUM_F's crotch is a narrow
+ridge, so the gusset follows it 1.5 mm inside: 16 mm wide under the crotch, narrowing to 6 mm into the seat
+cleft [mine]. A wider one hangs over the thigh creases.
+
+## 4. Outlines and cuts
+
+**Draw what the eye reads as one line as one smooth curve** (armholes, necklines, leg lines), in absolute
+coordinates, then project it on the skin. Take only its ends and tangents from the sheet: a Hermite arc in
+the side view, from the armhole's bottom forward to along the strap (`ARM_ARC`), in place of depth fractions
+that dipped 2 cm. "Should be a smooth rounded area" (the user).
+
+**Measure an outline's curvature before a review.** A spline through every key read off a low-resolution
+sheet turns sharply at each misread one. On rows 5 mm apart, one key 4 mm off its neighbours put a corner at
+the hip: the turning angle over 10 mm peaked at 21°/cm in front and 31°/cm behind, against 3–5°/cm elsewhere.
+One Hermite arc over the keys (`HIP_ARC`) brought it to 7°/cm, within 1–4 mm of the sheet. Look for spikes.
+
+**Coverage and the drawn arc can conflict; measure rows before describing it.** The drawn figure's crotch is
+narrower than the body's, so matching the sheet's line there would uncover skin. Holding the edge inside the
+crease for cover made the bottom 7 cm 6–9 mm wider per side than the drawing and lost its arc. Read the
+outline row by row against the sheet (sub-pixel, the exported mesh's front view), and show the user the
+options with their cover: they chose one (`projects/aerobics/review/groin-options.png`). An overlay at a
+glance misled.
+
+## 5. Edges
+
+- **A turned edge's facing takes two segments.** One straight step from rim to depth (8 mm) crossed the shell
+  where the cloth curves fast across the edge (4 pairs at the groin). Two facing points, at half and full
+  depth, each a fixed thickness under the shell's nearest point, cleared them (`TURN_*`).
+- **A thicker edge grows inward or outward; decide before saving.** The user asked for 2 mm edges (rim
+  radius 0.5 → 1.0 mm). With the outer cloth held, the lining's closest approach to the skin fell from 1.9
+  to 0.91 mm, at the places that move. Lifting the outer cloth 1 mm within 10 mm of the edge
+  (`--edge-off=4.5`) kept 1.9 mm, and the user chose it (in game on 1.0.0.9: "I think this looks good").
+- **An edge nobody sees can keep its old size.** Between the thighs the gusset is 16–21 mm wide, and two
+  thicker, lifted edges gave the run's thighs more to press through (body crossings 6 → 36 in one frame, 22
+  → 50 in another). Keeping the thin edge on the leg line below z 0.98 m (`THIN_Z` [mine]) put every pose
+  back. Any texture step that mirrors the edge's size must take the same rule (`FACING_THIN` in
+  `tools/texture_aerobics_leotard.py`).
+- Aim a section render at points the generator reports (its closest lining points). Sections aimed by guess
+  showed only skin.
+
+## 6. A belt or trim over it
+
+- **Measure the gap along the normal, not along the ring.** A belt's rings stand out along horizontal rays,
+  but cloth flaring 30° toward the hips turns 1.1 mm along the ring into 0.95 mm along the normal, under the
+  1 mm gate. Set the ring gap to gate ÷ cos(tilt).
+- **A cinch belongs to the garment beneath.** Make it the last step of that garment's own generator, keyed
+  to the belt's band, after the pushes that would undo it, easing back over 6 mm [mine] and never closer
+  than 1.5 mm to the skin. Build the belt on the cinched garment, and rerun them in that order. Gathers at
+  a belt's edge read as streaks at 0.45 mm deep, and the user asked for softer (0.2 mm).
+- **Read hardware from the sheet's detail panel, place it by how it works.** The worn views put the buckle's
+  lower edge under the band; the detail panel shows a frame 1.2× the band's height centred on it, which a
+  frame the belt runs through must be. The user chose centred. A slider wrapped round the band gets its
+  thickness from its drawn height: band + 2 × (gap + thickness).
+
+## 7. Solver notes
+
+- **Relax along the cloth's normal.** A membrane step that moves each vertex along its ray by the umbrella
+  offset's component *along the ray* lets the tangential part through where the ray is slanted (24° at the
+  nipple held the apex 0.4 mm too high and inflated the bridging). Project the offset on the cloth's vertex
+  normal and divide by the ray's cosine, floored at 0.7. The p95 offset went from 10.9 to 9.5 mm.
+- Spread clearance push-outs over 6 mm (`POKE_SPREAD`), so they don't stand one face up.
+- Weigh the back's vertical edges 0.35 of its horizontal ones (`V_BACK`), so the cloth follows the small of
+  the back instead of bridging it.
+- **Elastic edges keep their least offset and take no membrane step.** Free, a V's point stood 18 mm off the
+  sternum and a scoop's bottom 14.5 mm off the spine.
+- **Don't even out a graded patch.** Laplacian passes pull a finer patch out toward the coarse side: 3
+  vertices were left within 4 mm of the nipple's tip, of about 10. Leave the patch out of the evening-out
+  (Poisson spacing is even enough there), and seed a vertex where the shape peaks.
+
+## 8. Skin, UVs and textures
+
+- **Skin:** smooth the seat over the back gusset, never the gusset's thigh edges; a rigid buckle yes, a
+  keeper no (`skinning.md`, "Test in poses" and "Give one weight function").
+- **UVs:** split a one-piece's strap-to-crotch panels where a trim hides the cut (`uv-layout.md`, Method step 2).
+- **Folds:** close cloth over a torso that barely bends is nearly flat. Broad body-field bands read as lumps
+  or abs in game (`folds.md` §5, "Close-fitting cloth").
+- **Gloss and fabric:** start roughness near 0.6 and scale a fabric scan to a model mod's tilt
+  (`texturing.md`, "Before you start" and §2).
+- **Mirrored maps:** keep a centre-line pattern level across x = 0 (`tl.mirror_safe`).
+
+## 9. Check and show
+
+- Judge the shading against the bare body in the same gloss and light (`render_aerobics_review.py
+  --panels=lower-front --light=front --body-cloth=1`; `--plain` renders an unsaved generator result). Split
+  the layers: mesh only, body only, maps only. If the bare body is smooth and the plain mesh isn't, the mesh
+  is the cause.
+- Render posed shots with the game's normals (`skinning.md`, "Test in poses"), or Blender's facets read as
+  lumps.
+- Compare the outline with the sheet row by row, and its curvature with itself.
+- Assert cover over the nipple and the vulva with rays, at rest and in the loops.
+- Show the user the front, three-quarter and crotch close-ups beside the reference mod, and the options where
+  cover and the drawing conflict.

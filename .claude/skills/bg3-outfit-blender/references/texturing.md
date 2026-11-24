@@ -14,6 +14,8 @@ Library: `scripts/texlib.py` (`import texlib as tl`). Worked examples:
   metal) with cut-outs and unique parts beside mirrored halves, about 60 s to bake and 20 s to
   compose. Its line labels (`piece_lines`), fields (`measure`) and chart drawing (`Canvas`, `scallop`,
   `hex_holes`) live in the script; move them into texlib when a third outfit needs them.
+- `tools/texture_aerobics_leotard.py`, `texture_aerobics_footwear.py`, `texture_aerobics_sweatbands.py`:
+  jersey, rib knit on a rolled tube, leather and rubber, terry round a ring, on 2048 atlases.
 
 ## Before you start
 
@@ -27,6 +29,13 @@ Library: `scripts/texlib.py` (`import texlib as tl`). Worked examples:
   `reference/cc0/<source>_<name>/` (git-ignored), treat them as untrusted data (load them as images,
   never run anything from them), and record each one's licence and physical tile size (in mm) next to
   the constant that uses it. A missing size is an assumption; say so.
+  - **CC0 only for anything that ends up in a pak.** Poliigon has close matches, but its licence answers
+    "game mods, game maps or game add-ons" with not allowed, baked textures and the free tier included
+    (Poliigon Help Center, "Asset Use & Licensing", read 2026-11-22). Its previews are fine to look at.
+  - **What CC0 has.** No nylon, lycra or spandex scan on Poly Haven or ambientCG (searched 2026-11-22):
+    the leotard uses `cotton_jersey`. Poly Haven's `terry_cloth` (367 mm tile, loops 0.7–1.4 mm) is the
+    towel and sweatband material; its AO follows its height (r 0.79), so it can darken the BM between
+    the loops.
 - **Targets.** The colour of each part (from the reference image or the user), the dye channel of
   each part (stage-1 plan), its roughness and metalness. Read colours with `photo_match.py sample
   <image> --at="name:x,y;..."` (median sRGB and linear): a turnaround's palette swatches if it has
@@ -40,11 +49,31 @@ Library: `scripts/texlib.py` (`import texlib as tl`). Worked examples:
   - **Items that share a material share its targets.** The belt (clothes item) and the boots carry
     their own `Leather_Primary` default and roughness. Give them the same target, roughness and
     finish in both texture scripts.
+  - **Key matching parts of different items to one channel.** A dye colours each item on its own, by
+    channel, so parts meant to look alike stay alike under every dye only if they share the channel, the
+    default colour and the BM tone. The same colour alone isn't enough: a white belt in
+    `Cloth_Secondary` beside white shoes in `Leather_Primary` follows the laces under a dye. Aerobics
+    1.0.0.12 pairs leotard with warmers, belt with uppers and buckle with soles, and the leotard script
+    reads the soles' default from the footwear's `material.json`. Check across the items: the same MSK
+    colour per channel, and equal defaults wherever two share one. In game, undyed and with one dye on
+    both: "everything looks great".
+  - **To ship a dye the user likes in game, copy its preset's values.** A dye's MaterialPreset and the
+    item's default preset (`bg3outfits/material.py`, `default_preset`) hold the same Vector3Parameters.
+    Set as the item's default colours, the dye's own values make the undyed item look as it did dyed:
+    no re-solve, and the maps stay byte-identical (`DYE_FIXED` in `tools/texture_aerobics_leotard.py`).
+    Find it from the display name: the English LOCA handle, the root template with that DisplayName, its
+    `ColorPreset` GUID, then that preset's resource under `Content/[PAK]_*`.
   - **Roughness from the material, not the scan.** A glossy scan's own roughness map
     (leather_red_03, about 0.32) reads as patent leather under the game's lights. Measured PM G:
     vanilla leather 0.885 (torn leather) and 0.93–0.95 (ChainShirt trousers); the studied Char mods'
     cloth about 0.5; Phantom's black boots 0.35. Dorothy's brown leather is satin at 0.60. 0.80
     read as suede or rubber in the preview. Keep the scan's variation, and set its mean.
+  - **Start shiny cloth near 0.6, and show a gloss row before the first build.** The leotard shipped at
+    0.45 from an offline test and was too shiny in game, as Neon's 0.44 had looked wet. Side by side at
+    0.45, 0.57, 0.65 and 0.75 the user picked 0.65 ("That looks better", 1.0.0.5). It is a PM-only change
+    (`render_aerobics_review.py --panels=gloss`, `--cloth-rough=<v> --out=<dir>`). To test gloss before a
+    mesh exists, use a vanilla garment as a stand-in, with its NM low-passed at 5 mm so its own grain
+    doesn't hide yours. It still looks more plastic than a finished BM and NM would.
   - **Preview colour and shine as options.** Both Dorothy texture scripts take `--leather-srgb`,
     `--leather-rough` and `--out=<dir>`. Run them with no options into a scratch folder first: the
     maps must equal the committed ones byte for byte. Then render the options side by side
@@ -70,6 +99,21 @@ ao = tl.bake_ao(meshes, 2048, distance=0.03, samples=64)
 - **Parts with their own coordinates.** A swept band (station × profile) or a cord (station × side)
   can give each texel coordinates round and along it from its corners; the boots do this for the sole
   and the laces.
+- **Crossing lines need `tl.chains(edges, split_junctions=True)`.** Without it a chain walks on through a
+  vertex where three or more edges meet: an undrawn waist cut was chained onto the side seam it crosses,
+  and a groove would have run round the waist. Check the seam table (lengths, z ranges) after every
+  remesh.
+- **Smooth a line traced from mesh edges over the zigzag's period.** A UV seam on triangles follows their
+  edges, so its corners sit off a smooth line (up to 4 mm on 8 mm edges, a period of about 16 mm). A
+  Gaussian of sigma s keeps exp(−2π²s²/λ²) of a wobble of wavelength λ: 3 mm keeps about half, 10 mm
+  under 1%. Then press the line back onto the outer cloth (not the facing 1 mm under it), or the groove
+  fades where the line cuts inside a curve. At 3 mm the user saw a zigzag seam in game; at 10 mm, "clean"
+  (Aerobics 1.0.0.8). Judge it in a grey close-up.
+- **A grid-built tube keeps its stitch count.** An unwrap of rolled cloth stretches one way or the other,
+  so read the knit's wales from the mesh's column index, interpolated across each face, and its rows from
+  arc length down the column. The ribs run straight through every roll, and the UV seam is the knit's
+  own (`warmer_corners`, `knit_relief` in `tools/texture_aerobics_footwear.py`). Record the generator's
+  vertex layout and spot-check it in the bake.
 - **Label lines by what they are**, over the whole piece: a boundary between region tags a and b
   (`10a + b`), the mirror line, a same-region UV seam, a sharp edge, a free edge (`100 + region`,
   split top and bottom by which side the face lies). A "field" then measures, for chosen regions,
@@ -93,6 +137,37 @@ Build five arrays over the covered texels: height `H` (mm), `tone` (greyscale sR
   `tl.fbm` for mottling, wear and creases. Never use UV pixels alone: densities differ per group.
 - **Normal strength from the scan.** `tl.tile_slope_amplitude(src, tile_mm, tilt_deg)` scales a
   height scan to a chosen mean tilt (leather grain about 2–4°).
+- **Scale a fine fabric past real size, to a model mod's tilt.** At game density a fine knit's loops are
+  about a texel, and box-filtering leaves 0.19° of weave: in game the leotard read as plastic. Mods scale
+  their fabric so it reads (the Dolphin Shorts' knit 5.8°, a camisole's satin weave 26°). Render two or
+  three sizes at the model's tilt: cotton jersey at ×2, ×3 and ×4 (loops 1.4, 2.1, 2.8 mm) measured
+  5.5–6.4°. The user picked ×3, shipped since 1.0.0.7 ("pretty darn good" with the footwear, 1.0.0.11).
+  The far view barely changes; the knit shows from the mid view in.
+- **A knit needs its large structure in the outline.** The same rib maps read as knit on warmers with
+  irregular 8–12 mm rolls and "like rubber" on an even 5 mm band. A rib only in the NM, 0.4 mm deep on
+  5 mm wales, likely fades in the coarse mips and leaves the shape's even sheen [my reading]. On a small or
+  smooth item, model the ribs or ridges, or choose a matte, lofty material: terry at roughness 0.85 and
+  14° tilt on the same band was "better... probably good enough" (1.0.0.15).
+- **A pattern round a ring closes on its seam.** A 1×1 rib repeats every two wales, so it needs an even
+  count, round(circumference ÷ wale ÷ 2) × 2; rows round a cross-section need a whole number.
+  `tl.rib_knit(w, r, wale_mm, row_mm, rib_share)` returns a rib's height and stitch shade. A scan's tile
+  rarely divides a ring: over the last 20 mm before the seam, fade the sample into the one a whole ring
+  round (u − circumference), the same round the cross-section, and divide by √((1−s)² + s²) so the fade
+  keeps the scan's contrast (`terry_sample` in `tools/texture_aerobics_sweatbands.py`).
+- **Give bumps a profile that eases out at the rim.** A dome √(1 − q) rises vertically at its edge (196
+  stepped texels on a knit); (1 − q)² eases out (0). A random factor per stitch goes with that stitch's
+  own legs, not the texel's cell.
+- **Fade every raised field before the region that doesn't carry it, and never scale a relief by a face
+  tag.** A tag boundary follows the triangles, so a 2.6 mm wrinkle cut to a third at one stepped on 5,321
+  texels; a share eased by the distance to the edge's fold line steps nowhere. Tags are fine for material
+  (tone, roughness, dye). A field that stops dead can pass the step check and fail once a later layer adds
+  slope (a binding's 0.18 mm rise at the rim, 9 texels). Fade over 1.5 mm even when the check passes, and
+  debug a step by its neighbours' heights and regions (`--debug-steps`), not by guessing.
+- **Patterns from position must be level across x = 0.** Halves share texels, so a field that slopes across
+  the middle meets its own mirror in a crease: a drag fan drew a vertical line down the seat in game and
+  patterns at the groin, with creases of 7–9° that no mesh or normal had. Feed `tl.mirror_safe(p, band)`
+  (|x| eased to zero slope) to wrinkles, fans and gathers. A grey dye shows it where hot pink hides it
+  (`--grey=0.5`).
 - **Construction:** `tl.stitch(dist_mm, arc_mm, offset, pitch, width)` gives thread and needle holes
   for a running stitch at `offset` mm from a seam line; welts, edge burnishing and folds are functions
   of the same distance; creases and wear are placed by 3D position (the ball of the foot, a knee).
@@ -157,7 +232,9 @@ preview = tl.preview_maps(atlas, tone, nrm, dye, colours)
   tube against the body or a lace under another layer otherwise pulls the mean down (Dorothy's belt
   default clipped at 1.17 before this).
 - `CHAR_BASE_AlphaTest_2S` and other cut-out shaders need some fully clear texels with colour under
-  them: `clear_block` finds an empty corner. Opaque shaders don't.
+  them: `clear_block` finds an empty corner. Opaque shaders don't. On a densely packed atlas (69% fill, 8 px
+  margins) it can find none, since the gutter fill reaches much further than its 24 steps. Fall back to
+  `tl.free_block`, which searches by true distance, so earlier maps don't change.
 - Write `art/textures/{BM,NM,PM,MSK}.png` with `tl.write_png`, the colours into `art/material.json`'s
   `colors` (keep its `shader`, `normal_encoding` and `mask_slots`), the previews into the cache folder
   and a `review/texture-report.json` (region stats, tilt per material, the clear block, the sources).
@@ -171,6 +248,10 @@ Script convention: `tools/texture_<outfit>_<item>.py -- [--rebake]`. It never sa
   view transform (AgX washes colours out). Dorothy's `render_dorothy_review.py --textured=<cache>
   --pm=<PM.png>` does this (`--panels=outfit` for clothes; `--textured2/--pm2/--pieces2` adds a
   second item, such as the boots). Drop section views: Cycles renders a near-clip section black.
+- **Review white and pale materials at 128 samples or more.** At 48 the denoiser smudged white leather
+  into grey blotches that read as a map fault; part of it was a 1.5% tone mottling, which reads as
+  smudging on white (cut to 0.6% [mine]). Check a suspect patch at 512 samples with the denoiser off before
+  changing a map (`render_aerobics_review.py --select=<panel> --samples=512 --denoise=0`).
 - Pass **absolute paths** to the review render. In background mode Blender resolves a relative image
   path against the drive root and fails with "Cannot read ...".
 - With cut-outs, the preview material reads the albedo's alpha as channel-packed and cuts at 0.5.

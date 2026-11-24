@@ -14,6 +14,8 @@ Library: `scripts/skinlib.py` (`import skinlib as sl`). Worked examples:
   `tools/render_dorothy_poses.py`.
 - `tools/skin_dorothy_boots.py`: closed boots: copies from the visible leg, a position function for
   the foot, the fit to a bending surface for facings, eyelets and laces, smoothing for laces.
+- `tools/skin_aerobics_leotard.py`, `skin_aerobics_footwear.py`, `skin_aerobics_sweatbands.py`: a
+  skin-tight one-piece, tall shoes by the angle round the joint, bands round a limb.
 
 ## Before you start
 
@@ -46,6 +48,18 @@ piece its own leg (by side), nothing below the neck the arms or hands, nothing t
 hand. `hidden_by_code` matches each code within ±2.5: Blender reads the feet and thighs codes as 151
 and 184 (the docs give 150.5 and 185), so an exact match misses them. Reuse it in one-off scripts too.
 
+**A band round a limb moves as one ring** (a wristband, armband or cuff). Copying the nearest skin to
+each vertex gives the inner and outer faces of one cross-section different weights, so its thickness
+shears in bends. Cast the ray the band was built on, from the limb's axis out through the vertex, and
+copy the skin's weights where it lands. Limit the bones to the limb's own (a wristband's hand edge
+touches the thumb's skin), and mirror the other side by vertex. Aerobics' wristbands came out clean in
+all 190 poses, flexion to 80° included. Test the wrist in its own poses (`sl.wrist_poses`: flexion,
+deviation, forearm twist and elbow, with axes from `sl.hand_frame`). The game asks less: HUM_F's loops
+flex the wrist −28° to +10°, deviate it −22° to +9°, twist it 10° at most and bend the elbow to 109°
+[measured]. Headwear is rigid: Larian's HUM_F circlet and headband are `Head_M` only, one influence per
+vertex. The brow bones (up to 0.93) still move the forehead under a headband's front edge in
+expressions (`projects/aerobics/review/stage1-plan.md` §15).
+
 **Blend between kinds by distance.** A frill hanging off shorts takes the shorts' weights within
 2 mm and the thigh's from 12 mm, smoothstep between (`sl.add` and `sl.finish` on the dicts).
 - **A trim that drapes over another piece takes that piece's weights where it touches.** The
@@ -68,8 +82,25 @@ special case.
   else. Both shoulder bows' knots took one centre, at the back of the neck, so every knot was Chest_M
   0.95 while the vest under each is Scapula 0.67. That passed in game on Body Types 1 and 2, but the
   gnome's walk and run move the shoulder blades enough to sink the knots up to 30 mm into her
-  shoulders. Per-side knots (`KNOT_PER_SIDE`, as the thigh bows already had) fixed it; the rule is on
-  for the new bodies only, so the released ones keep their weights.
+  shoulders, and the half-orc's sprint 20.7 mm (628 vertices; per side, 7 vertices, 4.0 mm, and no knot
+  or loop). Per-side knots (`KNOT_PER_SIDE`, `--knot-per-side`, as the thigh bows already had) fixed it.
+  Start a new body per side; measure the shared centre only if per side fails. The rule is off for Body
+  Types 1 and 2, so they keep their weights: Body Type 2's shipped knots sink 19.6 mm in its own run and
+  passed in game (half-orc plan §15).
+- **One weight set for a rigid part that can meet itself.** A buckle's frame and bar, weighted vertex by
+  vertex from a panel that folds, crossed each other in every loop on the dwarf (walk 13 pairs, sprint
+  30), and the buckle flattened into a parallelogram. One copy of the panel's weights under its centre
+  (`ONE_WEIGHT` in `tools/skin_dorothy_outfit.py`) took all of them to 0. Aerobics' belt buckle did the
+  same (frame and panel 0.38 mm apart); there the belt under it is blended to the buckle's weights over
+  12–22 mm. It suits a part with pieces of its own that can meet, or one that spans a fold.
+- **Small parts and keepers on a bending surface keep the surface's weights.** A stud riveted to a panel
+  can't bend along if it is rigid: one set per stud crossed the vest in every walk and run frame (up to
+  37 and 59 pairs, against 2; `--one-weight-each`). A belt slider whose ends rest on the garment, made
+  rigid, crossed it (58 pairs, 0.8 mm); following the nearer of belt and garment, only touches remain.
+  Two other levers moved the problem instead: a wider drape blend moved a lace off the belt and into the
+  body, and more smoothing moved the fold (dwarf plan §15).
+- **Fit small hardware to the piece it sits on.** Eyelets fitted to a shoe's upper touched the eyestays
+  in 9 poses; fitted to the eyestays, in none.
 
 ## The fit to a bending surface
 
@@ -87,6 +118,38 @@ weights, before_mm, after_mm = sl.fit_to_surface(sl.world_verts(part), surf_vert
 Report `before_mm` and `after_mm` (largest misfit with copied weights, then fitted). It can't fix a
 surface that bulges between its own vertices: put an edge loop on the surface where the part ends,
 so the steep part of a weight ramp lies off it (a stage-3 change; Dorothy's `LACE_RING_AHEAD`).
+
+## Closed footwear
+
+A boot's foot lies over a masked region, so its weights are a position function. Two rules came from
+footwear that a height blend can't serve.
+
+**Weight tall footwear by the angle round the joint, not by height.** The ankle is a hinge: points at
+one angle from it, measured from the shin's axis in the side view, keep their places relative to each
+other at any distance. A vamp 9.7 cm high, a collar under a bulky leg warmer and a padded tongue in
+front of it then move as one, with no special cases; a height blend would put the tall vamp on the shin
+(`tools/skin_aerobics_footwear.py`; aerobics plan §12.6, five trials).
+- **Span.** A smoothstep over s degrees is steepest at 1.5/s, so cloth in it folds once the joint turns
+  past s/1.5. 45° bunched the instep's eyelets and laces at 25° up (443 and 596 pairs). 75° in front and
+  90° behind cleared them, and hold past the game's 19° up and 40° pointed.
+- **Core.** The angle turns full circle within millimetres of the joint's axis, which on a shoe is the
+  malleoli on the side walls. A roll moves those walls about a centimetre, and an overlay panel folded
+  there. Ease the field to a constant within 3 cm [mine].
+- **Toes.** The same works round the `Toes` head for a tall toe box; a y-only blend folded at 40°. Fade
+  the toe share out with distance from the joint (10–14 cm), or the shaft carries about 1% Toes and a tag
+  0.8 mm over it slides through. A narrower fan made the upper graze the sole's lip at the ball.
+
+**Average copied weights where the leg's turn steeply under a boot's lacing.** Above its foot blend an
+upper copies the nearest visible leg skin. On the dwarf that skin's Knee share climbs from 0.48 to 0.96
+within 17 mm, in the band where her squeezed lacing sits, and every ankle flex of 25° or more folded the
+lacing there (10,902 crossing pairs over 54 poses). Averaging the upper's copied weights over 10 mm in
+that band and the laces' over 8 mm cut it to 3,961, most of them in one 49° sprint frame, and no new
+frame lets the leg through (`--upper-smooth=sigma,z0,z1` in both `skin_dorothy_boots.py` and
+`skin_dorothy_red_boots.py`; dwarf plan §12). The red boot, with no lacing, went from 913 to 265.
+- To find it, read the crossing faces' rest heights and Knee share in the worst frame: one band with a
+  steep step is the cause.
+- Dead ends: wider averaging (12–16 mm) moves crossings into every other frame; averaging only the upper
+  leaves 1,006 in one frame.
 
 ## Cloth parts
 
@@ -167,9 +230,9 @@ summaries and fit misfits as `OUT` lines.
      | Pose or loop | Knee bend, max | Ankle flexed up, max |
      | --- | --- | --- |
      | `standard_poses` walk / stride; `foot_poses` | 35° / 60° | 25° |
-     | walk loops (Body Type 2, gnome, halfling) | 66°, 73°, 90° | 15° (gnome), 27° (halfling) |
-     | run loops (Body Types 2 and 1, halfling, gnome) | 95°, 101°, 138°, 142° | 22° (Body Type 1), 40–45° (halfling, gnome) |
-     | sprint loops (Body Type 2, gnome, halfling) | 117°, 142°, 145° | 32–35° |
+     | walk loops (Body Types 1 and 2, half-orc, gnome, dwarf, halfling) | 66°, 66°, 73°, 73°, 89°, 90° | 12–15° (Body Type 2, half-orc, gnome), 21° (dwarf), 27° (halfling) |
+     | run loops (Body Types 2 and 1, dwarf, half-orc, halfling, gnome) | 95°, 101°, 101°, 102°, 138°, 142° | 22° (Body Type 1), 28–33° (dwarf, half-orc, Body Type 2), 40–45° (halfling, gnome) |
+     | sprint loops (Body Type 2, dwarf, Body Type 1, half-orc, gnome, halfling) | 117°, 132°, 135°, 135°, 142°, 145° | 16° (Body Type 2), 33–35° (gnome, halfling), 49–51° (dwarf, half-orc) |
 
      `tools/anim_poses.py` samples a vanilla animation and poses the workbench rig with it; the
      outfit pose check and renders take `anim=<dae>` and `times=` (recipes §3a), and the boot check
@@ -187,8 +250,34 @@ summaries and fit misfits as `OUT` lines.
    knee, at the front hip crease and arm into chest, and a garment on the skin there follows it. That
    residue isn't fixable by weights; name it to the user. It also separates "the clothes got worse"
    from "this body folds more" when comparing bodies.
+   - Read *where* the body crosses itself before calling anything residue. HUM_F's 400–460 pairs per run
+     frame are its fists; the hip crease's are in sit, crouch and kneel (146–190).
+   - **Judge an animation's extreme frame against the body and Larian's own item first.** In HUM_F's
+     sprint the back of the vanilla thigh passes 39–45 mm through its own calf (knee 130–135°), so anything
+     on the calf near the knee is crossed there, 3–7 mm in 4 frames. In the dwarf's first sprint frame
+     Larian's boots sink 13–30 mm into her leg. Frames like these aren't yours to fix.
+   - Compare a new body's loops with a fitted body's own loops, sampled the same way (every 0.1 s). The
+     test poses show nothing that only moves when the arms swing.
+   - `skinlib` drops weights under 0.01, a step that moves a point about 0.7 mm at 30° and 11 cm from the
+     joint. Layers 0.2 mm apart in a blend's tail cross by that much: name it.
 4. Render the worst poses (pose the rig with `_rotate`, render the review panels, restore the pose)
    and close-ups of any crossing.
+   - **Draw posed shots with the game's skinned normals, not Blender's.** Blender recomputes a posed
+     mesh's normals from the bent faces, so every change in the weights' slope shows as a facet, and
+     Workbench cavity makes it louder. The game turns the exported rest normal by the vertex's blended
+     bone rotations. Over a leotard's front panel in one run frame the two differ by 10° (p95), 33° at
+     most, and the geometry itself had moved less than 1 mm. The user saw lumps on the abdomen in that
+     render that would never show in game. `tools/render_aerobics_poses.py` (`normals=game`, its default)
+     draws each mesh as a posed copy with its rest corner normals turned that way. Copy it into every
+     outfit's pose renders; `render_dorothy_poses.py` still uses Blender's normals.
+   - **If the naked body looks lumpy in the same render, the render is wrong, not the weights.** Look at
+     rest too before blaming weights: two faint dimples under the belt were in the rest shell, which
+     followed the body's own midline groove. Dead end: smoothing the front panel's weights (12–30 mm) cut
+     the "lumps" by 12% at best.
+   - **In a loop that leans, turn the camera with the spine.** A fixed world direction works for walk and
+     run. The dwarf's sprint pitches her torso far forward, so a front view of the buckle looked down onto
+     her chest. `render_dorothy_poses.py turn=<bone>` turns the view with a bone from rest to the pose
+     (Spine1_M). Check a sprint close-up for this before reading a fold off it.
 
 Typical fixes: a jump in one pose means weights from the wrong bone (a skirt on the spine let the
 seat through); a fold at a joint means a blend that's too narrow (widen it to the body's own width);
@@ -201,7 +290,11 @@ From the Dorothy clothes' v2 redo (54.4k triangles, 15 pieces; numbers in docs �
 - **Smooth a fitted shell only where it bridges a crease.** Shorts spanning the hollow under the
   buttock, the crotch and the groin folded on themselves with the body's narrow blend there.
   Laplacian smoothing confined to those spans cleared them; the outer hip crease keeps the body's
-  weights.
+  weights. On a high-cut one-piece the seat's zone has to reach forward over the back gusset to where its
+  edges leave the thigh crease (y −0.012 on HUM_F); ended at y −0.03, the gusset folded where the zone
+  stopped (35 pairs). Never smooth the gusset's own thigh edges at the groin: pulled off the inner thigh,
+  they let it through in stride and the run (60 and 72 pairs, 1.3 mm); unsmoothed, they touch it by 0.5 mm
+  at most (`tools/skin_aerobics_leotard.py`).
 - **Smooth legwear only where the body under it is hidden**, or the visible skin comes through
   (the inner knee sank 4 mm in stride). A wider band at the back only, behind the knee, was the
   exception that helped.

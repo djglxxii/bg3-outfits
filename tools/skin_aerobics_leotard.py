@@ -66,7 +66,7 @@ SMOOTH = {"AER_Leotard": (_leotard_smooth, 10, 0.5)}
 # (2026-11-22). It was Blender's shading: the render recomputed the posed normals from the bent faces, and those
 # differed from the game's skinned normals by up to 33 deg (p95 10). Drawn with the game's normals, the panel and the
 # vanilla body both shade smoothly. A Gaussian smoothing of the front's weights (12-30 mm) reduced the lumps by 12%
-# at best. Evidence: docs/developer-handbook.md, 2026-11-22, Skinning.
+# at best. Evidence: .claude/skills/bg3-outfit-blender/references/skinning.md, "Test in poses".
 # Trims copy the piece's own shell: piece: (trim region tags, shell region tags) (create_aerobics_leotard.py REGION).
 TRIM_FOLLOWS_SHELL = {"AER_Leotard": ({3, 4}, {1, 2})}
 

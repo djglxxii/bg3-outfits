@@ -24,6 +24,7 @@ Z is up and the body faces +Y.
    - 2a. Bind rigid parts to one bone
 3. Pose the garment
    - 3a. Pose from a game animation
+   - 3b. Settling cloth in a posed shape
 4. Set up the export scene and export a GLB
 5. Preview in Blender
 6. Pitfalls
@@ -181,6 +182,26 @@ What the module handles, and what to watch if you write your own:
   the bone's rest. Setting them in any order without an update reads stale parent matrices and
   stretches the pose.
 
+### 3b. Settling cloth in a posed shape
+
+To shape a part that ships skinned (a thigh tail, a ribbon) as cloth would hang it in a game pose, settle it
+with Blender's cloth in that pose and carry the result back to rest. Worked example:
+`tools/bake_dorothy_thigh_tails.py` (`anim_idle=<dae>[@s]`, `bending=`, `start_from=`); evidence:
+`projects/dorothy/review/halforc-plan.md` §16.
+
+- **Start at rest and animate into the pose.** Blender cloth takes its spring lengths from its first frame,
+  after the Armature modifier. A run that starts in the pose keeps the skin's stretch. `rest_shape_key` doesn't
+  help: Blender deforms the key through the Armature modifier too.
+- **Carry the result back to rest** by inverting each vertex's blended bone matrix (the weighted sum of its
+  bones' pose matrices). Pinned vertices come back exactly where they were.
+- **Repeat until the re-skin stops moving it.** A vertex's weights change with its place, so settle, carry back,
+  re-skin, and go again until the re-skin moves the shape about 1 mm (three rounds on the half-orc female).
+- **Bending stiffness.** Blender's default (0.5) is softer than a satin ribbon. At 20 the ends fold least.
+- **Self-collision at 1 mm**, so a ribbon's layers don't pass through each other.
+- **Where it works.** On skin that barely changes shape between rest and the pose: a thigh. On the shoulder the
+  skin stretches about 20% between rest and the idle, and a tail settled there folded at its ends at rest and
+  with the arms forward at every stiffness. Lay that one along the skin instead (`other-bodies.md` §7).
+
 ## 4. Set up the export scene and export a GLB
 
 Export from a scene that holds only the garment and its armature. The workbench usually also holds the
@@ -261,6 +282,10 @@ Keep the body in the ignored workbench.
   for cut-out shaders.
 - Give render scripts absolute paths. In background mode Blender resolves a relative image or output
   path against the drive root.
+- Draw posed shots with the game's normals. Blender recomputes them from the bent faces and shows facets that
+  the game doesn't (`skinning.md`, "Test in poses"; `normals=game` in `tools/render_aerobics_poses.py`).
+- Pass lists of shots in a file (`fshots=@<file>`): `cmd` reads `|` in an argument as a pipe, and the renderer
+  then wrote an empty sheet without failing.
 - Render front, back and three-quarter views, plus close-ups of the areas the docs name (torso, back
   of the knees, footwear, hems). Save them to `projects/<slug>/review/` and show them to the user.
 

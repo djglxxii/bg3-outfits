@@ -98,11 +98,18 @@ shorts. Metres, z above the soles, +x the body's left, +y its front:
 | Buttock, furthest back | y −0.129 at z 1.0 |
 | Inner thigh | x 0.010–0.016 at z 0.86–0.94: the thighs almost touch |
 | Breast, most forward point | (±0.065, 0.159, 1.369); the front is nearly flat (y 0.155–0.159) from z 1.35 to 1.39 |
-| Nipple | a 2.7 mm bump at (±0.089, 0.157, 1.390), found 2026-11-18. Not the most forward point: key cups and coverage to it |
+| Nipple | a 2.7 mm bump at (±0.089, 0.157, 1.390), found 2026-11-18. Not the most forward point: key cups and coverage to it. Over a 5 mm blur of the breast it stands 3.9 mm and is about 8 mm wide (2026-11-22) |
 | Underbust fold | z 1.32 under the apex, curving up to 1.335 at the breast's inner and outer edges |
 | Cleavage | 3.6 cm deep at the apex height (sternum y 0.123) |
+| Crotch, flat underside | about 19 mm wide; the skin falls 6 mm below the midline at a half-width of 9.5 mm from y −0.03 to 0, 21 mm at y 0.03 and 28.5 mm at y 0.045. The thighs come within 10 mm of the midline at z 0.90 |
+| Groin crease, from the midline | 12.5 mm at y −0.015, 15 at 0, 18.6 at 0.015, 23.5 at 0.03, 30 at 0.045, 39 at 0.06: the vulva reaches past the flat underside to it |
+| Lower belly | faceted: flat faces 4° off the smooth normals on average, up to 10°. Two slight lobes either side of a shallow midline groove (1.1 mm at z 1.14) |
 | Armpit | z 1.405; below 1.40 the A-pose arm is at least 3 cm from the torso side |
 | `Chest_M`, `Neck_M`, `Shoulder_L` | z 1.286, 1.561; (0.152, −0.033, 1.476) |
+
+The crotch, crease and belly rows were measured on 2026-11-22 for the Aerobics leotard
+(`projects/aerobics/review/stage3a-leotard.json`; the method is the skill's
+`references/close-fitting.md`).
 
 Fit to these rather than to a reference image. The Dorothy turnaround's
 proportions differ from HUM_F's. To replicate an image closely, take its
@@ -114,34 +121,35 @@ photo.
 ### Bodies fitted so far
 
 The bodies Derethee is fitted to, side by side, so a new body can be classified against them before
-its plan (the skill's `references/other-bodies.md` §1). HUM_F, GNO_F and HFL_F were measured the same
-way (`projects/dorothy/review/halfling-plan.md` §3, §9); HUM_FS's figures come from its own section
-below and `body-type-2-plan.md`. "—" is not measured.
+its plan (the skill's `references/other-bodies.md` §1). HUM_F, GNO_F, HFL_F and DWR_F were measured the
+same way (`projects/dorothy/review/halfling-plan.md` §3, §9 and `dwarf-plan.md` §3); HUM_FS's figures come
+from `dwarf-plan.md` §3, its own section below and `body-type-2-plan.md`; HRC_F's from `halforc-plan.md`
+§3 and §11. "—" is not measured.
 
-| | HUM_F (Body Type 1) | HUM_FS (Body Type 2) | GNO_F | HFL_F | DWR_F (planned) |
-| --- | --- | --- | --- | --- | --- |
-| Welded vertices, triangles | 8,044, 16,068 | 8,044, 16,068 | 8,044, 16,068 | 8,075, 16,130 | 8,044, 16,068 |
-| UV positions shared with HUM_F | | — | 96% | 71% | 70% (GNO_F's: 73%) |
-| Bones | 82 | 80 (no `Shoulder_Twist_L/R`) | 82 | 82, the gnome's skeleton within 0.24 mm | 82, her own skeleton |
-| Body mesh height | 1.573 m | about 12% taller | 1.074 m | 1.064 m | 1.225 m |
-| Knee joint height | 0.563 m | 0.597 m | 0.307 m | the gnome's | 0.372 m |
-| Thigh, shin (joint to joint) | 453, 492 mm | — | 269, 238 mm | the gnome's | 301, 304 mm; torso hip–neck 531 (HUM_F 546) |
-| Hips, widest | 373 mm | — | 318 mm | 383 mm | 428 mm (waist 281: HUM_FS's 276) |
-| Gap between the thighs, at the stocking bows | 62 mm | — | 62 mm | 48 mm | 64 mm |
-| Bust point, out from the centre | 65 mm | — | 69 mm | 87 mm | 119 mm |
-| `knees` mask ends below the knee joint | 21 mm | 36 mm | 24 mm | 7 mm | 29 mm |
-| Top of the `feet` mask | 0.099 m | 0.107 m | 0.089 m | 0.085 m | 0.108 m; feet 274 × 114 mm (HUM_F 248 × 89) |
-| Knee bend, most: walk / run / sprint | — / 101° / — | 66° / 95° / 117° | 73° / 142° / 142° | 90° / 138° / 145° | 89° / 101° / 132° |
-| Ankle flexed up in the run, most | 22° | — | 45° | 40° | 28° |
-| Vanilla cloth collider | 14 spheres, no arms | 14, larger hip, root and chest | 13 (no `Spine1_M`), Body Type 1's 0.15 m chest | 13, knee 0.072 m | 13, chest 0.20 m, hip 0.158, knee 0.10 (`11e45752-…`) |
-| Body map from HUM_F: anchored, turned | | 92%, 1 | 93.0%, 24 (`--bone-scale`) | 93.5%, 6 (`--bone-scale`) | 88.7%, 16 (`--bone-scale`); from GNO_F 94.2%, 0 |
-| First in game on Derethee | 1.0 | 1.1.0.3 | 1.1.0.6 | 1.1.0.10 | — |
+| | HUM_F (Body Type 1) | HUM_FS (Body Type 2) | GNO_F | HFL_F | DWR_F | HRC_F (half-orc) |
+| --- | --- | --- | --- | --- | --- | --- |
+| Welded vertices, triangles | 8,044, 16,068 | 8,044, 16,068 | 8,044, 16,068 | 8,075, 16,130 | 8,044, 16,068 | 9,359 raw (Body Type 2's), 16,068 |
+| UV positions shared with HUM_F | | 87% | 96% | 71% | 70% (GNO_F's: 73%) | Body Type 2's index and UV on 86% of vertices |
+| Bones | 82 | 80 (no `Shoulder_Twist_L/R`) | 82 | 82, the gnome's skeleton within 0.24 mm | 82, her own skeleton | 80, Body Type 2's skeleton (within 0.04°) |
+| Body mesh height | 1.573 m | 1.763 m | 1.074 m | 1.064 m | 1.225 m | Body Type 2's joint heights |
+| Knee joint height | 0.563 m | 0.597 m | 0.307 m | the gnome's | 0.372 m | Body Type 2's |
+| Thigh, shin (joint to joint) | 453, 492 mm | 498, 512 mm | 269, 238 mm | the gnome's | 301, 304 mm; torso hip–neck 531 (HUM_F 546) | Body Type 2's |
+| Hips, widest | 373 mm | 438 mm | 318 mm | 383 mm | 428 mm (waist 281: HUM_FS's 276) | Body Type 2's, a little slimmer (sides −3.7 mm) |
+| Gap between the thighs, at the stocking bows | 62 mm | 37 mm | 62 mm | 48 mm | 64 mm | — |
+| Bust point, out from the centre | 65 mm | 92 mm | 69 mm | 87 mm | 119 mm | Body Type 2's breasts, the fold under them filled in (14–19 mm) |
+| `knees` mask ends below the knee joint | 21 mm | 36 mm | 24 mm | 7 mm | 29 mm | 36 mm (Body Type 2's) |
+| Top of the `feet` mask | 0.099 m | 0.107 m | 0.089 m | 0.085 m | 0.108 m; feet 274 × 114 mm (HUM_F 248 × 89) | Body Type 2's |
+| Knee bend, most: walk / run / sprint | 66° / 101° / 135° | 66° / 95° / 117° | 73° / 142° / 142° | 90° / 138° / 145° | 89° / 101° / 132° | 73° / 102° / 135° |
+| Ankle flexed up in the run, most | 22° | 33° | 45° | 40° | 28° | 29° (sprint 51°) |
+| Vanilla cloth collider | 14 spheres, no arms | 14, larger hip, root and chest | 13 (no `Spine1_M`), Body Type 1's 0.15 m chest | 13, knee 0.072 m | 13, chest 0.20 m, hip 0.158, knee 0.10 (`11e45752-2461-7620-717d-75c527e448f0`) | 13, chest 0.265, hip and root 0.20, **shoulders 0.117** (`4510b02c-e7b6-7be0-b2f3-f8552a7d7f9e`, SharedDev) |
+| Body map: anchored, turned | | from HUM_F 92%, 1 | from HUM_F 93.0%, 24 (`--bone-scale`) | from HUM_F 93.5%, 6 (`--bone-scale`) | from HUM_F 88.7%, 16 (`--bone-scale`); from GNO_F 94.2%, 0 | from HUM_FS 99.6%, 0 |
+| Own painted areola in the body's MSK | — | none | — | — | — | yes, 40 mm across |
+| First in game on Derethee | 1.0 | 1.1.0.3 | 1.1.0.6 | 1.1.0.10 | 1.1.0.15 | 1.1.0.23 (fits from 1.1.0.21) |
 
 Loops sampled every 1/30 s; the gnome plan's own sampling gave her run 140°. Next, the user plans
-dwarf, githyanki and half-orc females (2026-11-22): add a column for each and fill every row before
-its plan. DWR_F was measured for `projects/dorothy/review/dwarf-plan.md` §3 and §5 (2026-11-23): Body
-Type 1's torso length with Body Type 2's girth, legs about two-thirds of Body Type 1's, feet larger. A female half-orc reaches the HUM_FS mesh through `DefaultParent` today and clips badly,
-because her body isn't Human Strong Female's (Derethee 1.1.0.3, `docs/validation.md`).
+githyanki females (2026-11-24): add a column and fill every row before the plan. A body whose equipment race has
+a `DefaultParent` is drawn with its own mesh only after a zero `ParentRace` entry (`docs/windows-workflow.md`,
+"Race map"); check that in game.
 
 ### Body Type 2 (HUM_FS) against HUM_F
 
@@ -268,6 +276,34 @@ and 14°.
 
 **Equipment races.** One Gnome Female race covers forest, deep and rock gnomes; lightfoot and
 strongheart halflings share one race (`docs/validation.md`, the gnome and halfling records).
+
+### Dwarf and half-orc females (DWR_F, HRC_F)
+
+Measured 2026-11-23 and 24 (`projects/dorothy/review/dwarf-plan.md` §3, §11; `halforc-plan.md` §3, §11).
+
+**The dwarf is a new kind of body**: Body Type 1's torso length (×0.97) with Body Type 2's girth, legs about
+two-thirds of Body Type 1's (thigh ×0.66, shin ×0.62), feet ×1.10 long and ×1.28 wide. Her joints lie a
+median 139 mm from the gnome's and halfling's. Larian's own boots are ×0.72 tall on her, and its torso
+clothes widen ×1.0–1.2 and deepen ×1.2–1.3. Her waist is nearly straight (281 mm against hips of 428; Body
+Type 1: 208 against 373), and her bust sits 30 mm lower against her hip joint, with a deeper fold under it.
+Her loops: walk ankle up 21°, down 10°, thigh 41°; run 28°, 22°, 52°; sprint 49°, 37°, 88°. Her vanilla cloth
+collider: ankle 0.080, knee 0.100, hip twist 2 0.110, hip twist 1 0.122, hip 0.158, root 0.160, spine 2 0.180,
+chest 0.200; 13 spheres, no arms.
+
+**The half-orc is Body Type 2's mesh reshaped, on Body Type 2's skeleton.** Her map from HUM_FS pairs 99.6% of
+vertices with no triangle turned over. Where she stands out of Body Type 2, in mm: ribs under the bust median
+14, most 19.5; abs to 14.7; upper back 11.3; deltoids 17.1; thighs just above the knee about 7; feet 0.9. Her
+hips are a little slimmer. Weights differ only in a band across the upper chest and shoulders (249 of 384
+vertices by more than 0.05, at most 0.21). Her race is `eb81b1de-985e-4e3a-8573-5717dc1fa15c` (SharedDev),
+`DefaultParent` Human Strong Female, and Larian gives her her own visual in 272 templates (82 camp clothes).
+- **Her animations hunch**: in the still idle her head is 70 mm ahead of her pelvis (Body Type 2: 71 mm behind).
+  It isn't what clipped: the clipping was shape. Her loops: ankle up 14° / 29° / 51° (walk, run, sprint), thigh
+  swing 47° / 64° / 99°. Her arms swing higher in the run and sprint.
+- **She is the first body whose vanilla collider has arm spheres** (shoulder 0.117 m; also ankle 0.100, knee
+  0.120, hip 0.200, root 0.200, spine 2 0.220, chest 0.265, toes 0.090; no thigh twists, no `Spine1_M`). It acts
+  on a mod's cloth, so a shoulder tail there ships skinned (the skill's `references/other-bodies.md` §7).
+- **Her body's own MSK paints an areola disc** 40 mm across, which Body Type 2's doesn't: compare a new body's
+  MSK before carrying a neckline over.
 
 ## 2. Model
 
@@ -826,12 +862,30 @@ In rough order of impact:
    pants' ~15° tilt in their band and still looked like contour lines in game.
    The v4 shorts take soft folds 48 mm apart, drag folds from the crotch and
    wrinkles everywhere, measured against a mod the user chose (§2, "Folds where
-   the body bends"). Either way, keep them irregular and broken up, and follow
+   the body bends"). Skin-tight cloth over a torso is nearly flat: the Aerobics
+   leotard's 2.6 mm wrinkles read as lumps in game, and ±0.25 mm passed. Either way, keep them irregular and broken up, and follow
    the body's compression rather than placing rings. Evenly spaced rings look
    like an accordion.
 5. **Roughness by material:** about 0.73 for rib knit, 0.62 for stretch jersey,
    0.55 for leather, 0.86 for rubber, and 0.32 for metal (with metalness 1).
-   Spandex at 0.44 looked wet.
+   Spandex at 0.44 looked wet. The Aerobics leotard's cloth at 0.45 was too
+   shiny in game, and 0.65 looked right (1.0.0.5).
+
+### A vanilla garment's virtual textures
+
+To measure a vanilla garment as a model (2026-11-22, Shadowheart's camp clothes):
+- A VT material's `GTexFileName` hash names its tile set
+  (`Albedo_Normal_Physical_<first hex>.gts`) and its page file
+  (`Albedo_Normal_Physical_<first hex>_<hash>.gtp`), both in VirtualTextures.pak.
+  Extract those two.
+- Layers 0–2 come out as BM, the `bg3-ag` NM, and PM (R metal, G roughness). The
+  extraction is in the `bg3-character-render` skill.
+- The dye mask is an ordinary DDS in Textures.pak.
+- The body's hide codes read correctly through Blender's mesh API, by corner
+  (loop) index and within ±2.5: three of the codes come back 1 off, as 109, 151
+  and 184 for the glTF's 110, 150 and 185 (checked 2026-11-24 against the
+  extracted HUM_F glTF: the same triangle counts per code). Indexed by vertex,
+  or matched exactly, most faces go missing. `skinlib.hidden_by_code` does it.
 
 ## 5. Review in Blender before building
 
@@ -1110,10 +1164,20 @@ The pose check's synthetic gait bends the knee less than the game's own loops
 | check's walk / stride | 35° / 60° |
 | `HUM_FS_Rig_DFLT_LOCO_Walk_F_Peace_01` | 66° |
 | `HUM_FS_Rig_DFLT_LOCO_Run_F_Peace_01` (SharedDev) | 95° |
+| `HUM_F_Rig_DFLT_LOCO_Walk_F_Peace_01` | 66° |
 | `HUM_F_Rig_DFLT_LOCO_Run_F_Peace_01` (Shared) | 101° |
+| `HUM_F_Rig_DFLT_LOCO_Sprint_F_Combat_01` | 135° |
 | `HUM_FS_Rig_DFLT_LOCO_Sprint_F_Combat_01` | 117° |
 | `GNO_F_Rig_DFLT_LOCO_Walk_F_Peace_01`, `_Run_F_Peace_01`, `_Sprint_F_Combat_01` | 73°, 142°, 142° |
 | `HFL_F_Rig_DFLT_LOCO_Walk_F_Peace_01`, `_Run_F_Peace_01`, `_Sprint_F_Combat_01` | 90°, 138°, 145° |
+| `DWR_F_Rig_DFLT_LOCO_Walk_F_Peace_01`, `_Run_F_Peace_01`, `_Sprint_F_Combat_01` | 89°, 101°, 132° |
+| `HRC_F_Rig_DFLT_LOCO_Walk_F_Peace_01`, `_Run_F_Peace_01`, `_Sprint_F_Combat_01` | 73°, 102°, 135° |
+
+Body Type 1's loops are in Models.pak under `Public/Shared/Assets/Characters/_Anims/Humans/_Female/HUM_F_Rig/`
+(2026-11-23): ankle up to 19° (run) and pointed to 40° (sprint), toes up to 32° and down to 8°. In the sprint's
+deepest frames (130–135°) the back of the vanilla thigh passes 39–45 mm through its own calf, which crosses
+anything worn on the calf near the knee. That is the body's residue; name it, don't tune the garment to it
+(`.claude/skills/bg3-outfit-blender/references/skinning.md`, "Test in poses").
 
 Each body has its own loops and idles under the same names (`<BODY>_Rig_DFLT_LOCO_…`,
 `<BODY>_Rig_DFLT_IDLE_Still_Peace_01`; the gnome's neutral idle is

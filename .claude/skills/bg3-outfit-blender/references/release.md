@@ -20,7 +20,16 @@ brief: what to deliver, what to attach, a shared prompt, and the checks after ge
 - **Item icons.** One PNG per item in `art/icon/`: 1024 × 1024 RGBA, every corner at alpha 0,
   the item filling 90–95% of the square, the same camera and light across the set. No text,
   frame, slot square, floor, shadow or body. Look at each one at 64 px: the items of a set must
-  differ by silhouette and colour alone.
+  differ by silhouette and colour alone. A set that is all one colour differs by silhouette, and the
+  container by colour: the Aerobics items are all pale pink and white, so the brief gave the bag
+  pink's complement.
+- **Pieces that sit apart on the body.** An icon reference renders the item in the place it's worn,
+  which works for one garment or a pair of shoes. A headband and two wristbands sit 1.2 m apart: the
+  render is mostly empty and reads as dots at 64 px. Arrange such a set as it would be shown for
+  sale. Copy the rest-pose meshes, move and turn each piece whole (never reshape it), and view from
+  higher: the headband levelled (its forehead line rises 12°), the wristbands upright in front
+  (`tools/render_aerobics_icon_refs.py`, the second copy of Derethee's renderer: move it into a
+  library before a third; `projects/aerobics/icon-brief.md`).
 - **Container icon.** A `loot.json` container can have its own icon in `art/container-icon/`,
   with the same rules. Derethee's is a wicker picnic basket with the outfit draped over it.
 - **Thumbnail format, every outfit** (the user, 2026-11-20). Show an example character wearing
@@ -40,9 +49,11 @@ brief: what to deliver, what to attach, a shared prompt, and the checks after ge
   can; still check the dyes are the defaults the listing describes. It shows Larian characters: use
   it as the image, never as an attachment to an image-model brief. Credit any other author's head or
   hair mod it shows.
-- **After generating.** Check every piece against the real outfit, counts included (six
-  buttons, the stocking bows, the boot soles). An image of a different outfit misleads the
-  people who download it. Keep only the final PNG in the repo; drafts go in the untracked
+- **After generating.** Check the pixels, not the prompt: the generator returned 1254 × 1254 RGBA
+  for a 1024 request, and one icon's corners came back at alpha 14 and 5. Clear alpha below 16, as the
+  icon builder does, and resize on premultiplied alpha. Then check every piece against the real
+  outfit, counts included (six buttons, the stocking bows, the boot soles). An image of a different
+  outfit misleads the people who download it. Keep only the final PNG in the repo; drafts go in the untracked
   `art/promo/`.
 - **Hidden text.** Image-model PNGs can carry their prompt in a text chunk or content credentials
   (C2PA, a `caBX` chunk). Derethee's cover, gallery image and bag-icon source each held a
@@ -62,6 +73,13 @@ brief: what to deliver, what to attach, a shared prompt, and the checks after ge
   "gnome women" (the user, 2026-11-22); Body Types 1 and 2 stay numbered. That goes for tooltips (the
   `description` in `outfit.json` and `loot.json`, changed under the existing handles), the Mod Manager
   text and the listing.
+- **Reread every description against the item as it ships.** Descriptions are written from the plan, and
+  the look changes after that: the Aerobics leotard's tooltip still said "glossy hot-pink … purple belt"
+  seven builds after the default became pale pink, the cloth matte and the belt white. At the text
+  stage check, for each item: the default dye's colour, the material as the last in-game fix left it,
+  each piece's colour, the slot, and the list of items in the bundle and the bag. The bag called all
+  its contents camp clothing after an Underwear-slot item joined them, and the bundle's text left one
+  item out. Change the text under the existing handles.
 - **Plan the summary's room for the next body.** Each new body needs a cut somewhere in the
   250-character summary: Derethee's reached 247 with Body Type 2 and has been reworded for each body
   since. Write the next body's wording when you write the current one.
@@ -70,26 +88,32 @@ brief: what to deliver, what to attach, a shared prompt, and the checks after ge
   - Elf and drow females share one equipment race.
   - Half-elf and tiefling females.
 
-  Human, elf, tiefling and half-elf women (Shadowheart) were seen wearing Derethee. Name only bodies
-  seen in game. Say plainly when one is inferred, until someone looks.
+  Human, elf, tiefling and half-elf women (Shadowheart) were seen wearing Derethee. An Underwear-slot
+  item is different: its parent lists the tieflings, and the builder has to give them the fit by name
+  (`docs/windows-workflow.md`, "Which races a parent lists"). Name only bodies seen in game. Say
+  plainly when one is inferred, until someone looks.
 - **Bodies with their own mesh.** A body with its own equipment race shows the parent's vanilla look
   until the outfit has a mesh fitted for it. Then that mesh replaces its entry in the race map.
   Subraces share one race: forest, deep and rock gnomes wear `GNO_F`; lightfoot and strongheart
-  halflings wear `HFL_F`. Derethee's were seen in game on 1.1.0.6 and 1.1.0.10 (`docs/validation.md`).
-  Still vanilla on Derethee: males, and dragonborn, githyanki and dwarf females. The user plans dwarf,
-  githyanki and half-orc females next (2026-11-22).
+  halflings wear `HFL_F`; dwarves wear `DWR_F`. A half-orc's race has a `DefaultParent`, so its own mesh needs
+  a zero `ParentRace` entry, which the builder writes (`docs/windows-workflow.md`, "Race map"). Derethee's
+  were seen in game on 1.1.0.6, 1.1.0.10, 1.1.0.15 and 1.1.0.23 (`docs/validation.md`). Still vanilla
+  on Derethee: males, and dragonborn and githyanki females. Githyanki is planned next (2026-11-24). The
+  summary names the exceptions: "every race except githyanki and dragonborn" (1.1.0.24).
 - **Which bodies wear a HUM_FS mesh** (Body Type 2). Camp items' race maps name Human Strong
   Female directly, so a fitted `HUM_FS` replaces that entry.
   - Body Type 2 humans, elves, drow and half-elves name it directly (player templates
     `*_Player_Strong`).
-  - Through `DefaultParent`: Tiefling Female Strong, Half-Orc Female, and Karlach in two steps.
+  - Through `DefaultParent`: Tiefling Female Strong, Half-Orc Female (until she has her own mesh), and
+    Karlach in two steps.
   - Dragonborn women don't get it: the camp maps give Dragonborn Female its own vanilla visual
     and a `ParentRace` of none.
 
-  In game (Derethee 1.1.0.3), Karlach and a Body Type 2 drow wore it well. A female half-orc gets
-  it too but clips badly, because her body isn't Human Strong Female's: leave half-orcs out of
-  the listing and tags unless her body is fitted. Lae'zel (githyanki) keeps the vanilla camp
-  clothes. Lookup tip: in `EquipmentRaces.lsx` a race's id attribute is `Guid`, not `UUID`, and
+  In game (Derethee 1.1.0.3), Karlach and a Body Type 2 drow wore it well. A female half-orc reaches
+  it through `DefaultParent` too, and it clips badly, because her body isn't Human Strong Female's: leave
+  half-orcs out of the listing and tags unless she has her own mesh (Derethee's does, 1.1.0.23). Lae'zel
+  (githyanki) keeps the vanilla camp clothes. Lookup tip: in `EquipmentRaces.lsx` a race's id
+  attribute is `Guid`, not `UUID`, and
   player root templates carry the `EquipmentRace` they use.
 - **Credit the design's creator** in four places: the summary, the description's opening
   paragraph, a Credits section with a link, and the Mod Manager text. Keep the credit in every
@@ -156,7 +180,8 @@ mod.io takes mods only from Larian's Toolkit. Once a mod has a Toolkit project:
    - finish the page with the workflow's steps 8–11
 
 `Version64` is `major << 55 | minor << 47 | revision << 31 | build`; 1.0.0.28 is
-36028797018963996.
+36028797018963996. In a built `meta.lsx` the mod's is under `ModuleInfo`: the first one in the file is
+GustavX's and decodes to 4.8.x.
 
 ## 4. Who does what
 

@@ -123,12 +123,20 @@ handles identify its name and description. Do not reuse another mod's identity.
 | gloves | ARM_Gloves_Leather | 8e34fd76-8b6d-48a5-89e3-942289bec31e | Gloves |
 | head | ARM_Helmet_Leather | c58a1f91-ec1b-49c8-96ab-d94d4be4b584 | Helmet; inherits leather helmet proficiency and Dexterity save bonus |
 | cloak | ARM_Cloak | a1978b4d-3d93-49ec-9a8b-d19171ed35d5 | Cloak |
+| underwear | ARM_Underwear | d40b567d-6b66-447e-8923-2bbd0d7aea00 | Underwear; no AC, weight 0.1. For accessories worn with camp clothes |
 
 These names/IDs were checked in this installation's Shared.pak Armor.txt and
-RootTemplates. The generic `ARM_Camp_Shoes` root differs from the Linux guide's
+RootTemplates (the underwear root, `Underwear_Humans_A`, is in SharedDev). The generic `ARM_Camp_Shoes` root differs from the Linux guide's
 example. Gloves/head/cloak now use real item entries, rather than unverified
 underscored stats parents. Inheritance includes the parent's effects and costs;
 check those before choosing a different `using`/`parent_template` pair.
+
+An accessory worn with camp clothes (a headband, wristbands, jewellery) goes in the Underwear slot: studied
+mods (qmdrss, Sugewa) ship camp accessories there. Wearing it takes the character's underwear off, and it
+draws only itself. `"keep_parent_visuals": true` would also draw the vanilla underwear on each fitted race
+(3,151 vanilla entries list several visuals for one race, so it is allowed), but in game it showed that
+underwear with the bands, and a line on the leg. Leave it off unless the user asks (Aerobics 1.0.0.16: "The
+line is gone and the bands look good"; `docs/validation.md`).
 
 `value`, `rarity`, `weight`, `description` and `name` are editable. Combat body
 items can override `armor_class`; leave it `null` to inherit. Camp items reject AC
@@ -163,7 +171,8 @@ names, so renaming them breaks items already in saves.
 
 Module metadata includes the standard empty level fields, MD5, FileSize,
 NumPlayers and PublishHandle fields. PublishVersion is a child of ModuleInfo;
-dependency UUIDs are typed `guid`. A local mod uses PublishHandle 0 and is not a
+dependency UUIDs are typed `guid`. When reading a built `meta.lsx`, the mod's version is the `Version64` under
+`ModuleInfo`: the first one in the file is GustavX's (it decodes to 4.8.x). A local mod uses PublishHandle 0 and is not a
 published mod.io catalogue entry. Its metadata follows the installed vanilla and
 Tutorial Chest modules and the
 [BG3ModManager author's template](https://github.com/LaughingLeader/BG3ModdingTools/blob/master/.vscode/BaldursGate3.code-snippets).
@@ -305,7 +314,7 @@ collider in `ClothColliderResourceID`.
   game.
 
 Default `bodies` requires HUM_F and HUM_M once any custom mesh is present. Available
-body prefixes are HUM_F/M/FS/MS, GTY_F/M, DWR_F/M, HFL_F/M, GNO_F/M and DGB_F/M.
+body prefixes are HUM_F/M/FS/MS, GTY_F/M, DWR_F/M, HFL_F/M, GNO_F/M, DGB_F/M and HRC_F.
 Additional supported prefixes are picked up when their files exist. Elves, drow,
 half-elves and tieflings inherit human equipment mappings. Strong bodies can
 provide half-orc/dragonborn fallbacks, but fit still needs checking. Githyanki,
@@ -350,9 +359,22 @@ python outfit.py reference --root-templates
   but they have their own bodies, so they keep the parent's visuals.
 - **ParentRace.** This is a per-template race fallback, where the zero GUID means
   "no fallback". The entries come from the nearest template that has any, copied
-  unchanged, with one exception. When a fitted race has a non-zero redirect to another
-  race, the redirect is dropped. Of the 511 vanilla templates with ParentRace, none
-  gives a race its own visual and a redirect at the same time.
+  unchanged, with two exceptions for a fitted race (2026-11-24):
+  - a redirect to another race becomes zero, not dropped;
+  - a race with a `DefaultParent` that the parent's `ParentRace` doesn't list gets a zero entry
+    (`DEFAULT_PARENT_RACES` in `bg3outfits/model.py`: githyanki, dragonborn, half-orcs, and the races on a
+    human body above). Without it the game follows `DefaultParent` and never reads the race's own visual:
+    Derethee 1.1.0.19's half-orc clothes drew Body Type 2's mesh in game.
+
+  Of the 511 vanilla templates with ParentRace, none gives a race its own visual and a redirect at the same
+  time, and all 514 with a race map pair a `DefaultParent` race's own visual with a ParentRace entry. Check a
+  new kind of race-map change against vanilla's pattern, not only against a unit test of our own rule, and compare
+  the built map with the parent's as the builder reads it (`reference.race_map`), parsing every `Object` under
+  each race key of our template. A regex over the LSX gave false differences twice on the dwarf's build.
+- **Which races a parent lists.** A race the parent doesn't list reaches the fit through `DefaultParent`, so it
+  wears a HUM_F or HUM_FS item as it stands. A race it lists keeps the parent's visual. The camp parents list
+  no tiefling, elf or half-elf; the underwear parent lists the four tiefling races. With a new parent, print
+  its map with the races' names before deciding who the item reaches.
 - **Failures.** A build with custom meshes stops with an error in three cases: the
   extract is missing, the parent or an ancestor isn't in it, or no ancestor has a
   map. Nothing is guessed. Re-extract after a game update. Builds without custom

@@ -26,8 +26,12 @@ What was learned, in a sentence or three.
 ```
 
 Areas: Planning, Reference, Modelling, Fitting (carrying an outfit to another body), Skinning, UVs,
-Textures, Cloth, Export, Builder, Game data, Toolkit and release, Character renders (promotional
-renders and character materials too), Tooling, Working with the user.
+Textures, Cloth, Review (renders, posed shots and what they show), Export, Builder, Game data, Toolkit
+and release, Character renders (promotional renders, character materials and save references too),
+Tooling, Working with the user. Use one of these instead of inventing one: Bodies, Fit and Refit are
+Fitting; Items is Planning or Builder; Materials, Dyes and Texturing are Textures; Release and Thumbnails
+are Toolkit and release; Promotional images, Promotional references and Save references are Character
+renders; Workflow is Tooling or Working with the user.
 
 ## Where else things go
 
@@ -60,7 +64,7 @@ body mask (`HRC_F_NKD_Body_A_MSK`, blue channel, also in green) paints an areola
   embroidery 2.2x on this body.
 - Evidence: `projects/dorothy/review/halforc-plan.md` §19, `review/halforc/stageG-neckline.png`; the user's
   screenshot, 2026-11-24
-- Status: open (for the skill's references/other-bodies.md). The 12 mm lift passed in game as 1.1.0.23.
+- Status: folded into the skill's references/other-bodies.md (§1 "What does its skin paint?", §3 neckline); the skill's references/failure-modes.md (2026-11-24); the 12 mm lift passed in game as 1.1.0.23
 
 ### 2026-11-24 · Builder · A race with a DefaultParent draws its own visual only if ParentRace says "no parent"
 Derethee 1.1.0.19 gave the female half-orc her own clothes visual in the item's `Visuals` map, but in game she
@@ -76,7 +80,7 @@ builder had copied only the parent's `ParentRace` entries, so a race it appended
   kind of race-map change against vanilla's pattern, not only our own rule.
 - Evidence: `projects/dorothy/review/halforc-plan.md` §18, `docs/validation.md` "Derethee half-orc female,
   1.1.0.18"; the user's screenshot, 2026-11-24
-- Status: open (for the skill's references/other-bodies.md and failure-modes.md)
+- Status: folded into the skill's references/other-bodies.md §8; docs/windows-workflow.md ("Race map in the generated root template"); the skill's references/failure-modes.md (2026-11-24)
 
 ### 2026-11-23 · Builder · One item can have cloth on some bodies and not on others
 The builder decides cloth per body, from what that body's GLB holds. A body whose mesh has no Cloth part gets a
@@ -86,7 +90,7 @@ only (`bg3outfits/assets.py`): every mesh of a body is cloth, or `art/cloth_coll
 whose mesh has no cloth. So leave that body out of the collider file. The export chooses per body
 (`tools/export_dorothy.py`, `CLOTH`).
 - Evidence: `projects/dorothy/review/halforc-plan.md` §17 (build 1.1.0.18)
-- Status: open (for the skill's references/other-bodies.md)
+- Status: folded into the skill's references/other-bodies.md §7; the skill's SKILL.md ("Limits of this pipeline") (2026-11-24)
 
 ### 2026-11-23 · Cloth · Check each new body's vanilla collider set for arm spheres
 The half-orc female's vanilla set (`HRC_F_NKD_Body_ClothCollider`, in SharedDev, not Shared) is the first with arm
@@ -100,7 +104,7 @@ alone. So on her the shoulder tails can't be cloth.
 - The preview joins the body's set and the mod's set into one list, so equal sphere names clash. Her `Shoulder_L/R`
   matched Dorothy's, and the preview now prefixes the vanilla names.
 - Evidence: `projects/dorothy/review/halforc-plan.md` §16, `review/halforc/stageE-shoulder-tails.png`
-- Status: open (for the skill's references/other-bodies.md)
+- Status: folded into the skill's references/other-bodies.md §1 and §7; the skill's references/failure-modes.md (2026-11-24)
 
 ### 2026-11-23 · Cloth · A skinned ribbon on the shoulder: lay it along the skin, don't hang it
 When cloth can't ship, a tail can ship skinned in the shape cloth would hang it, as the thigh tails do. That works on
@@ -118,7 +122,7 @@ Blender's cloth quirks found on the way:
   1 mm (three rounds).
 - Blender's default bending (0.5) is softer than a satin ribbon. At 20 the ends fold least.
 - Evidence: `projects/dorothy/review/halforc-plan.md` §16, `review/halforc/stageE-shoulder-closeups.png`
-- Status: open (for the skill's references/other-bodies.md and blender-recipes.md)
+- Status: folded into the skill's references/other-bodies.md §7; the skill's references/blender-recipes.md ("Settling cloth in a posed shape"); the skill's references/failure-modes.md (2026-11-24)
 
 ### 2026-11-23 · Skinning · Read the vest under each shoulder knot; the shared centre sinks the knot when shoulders move
 The shoulder bows' knots took the vest's weights under the centre of both knots together, at the back of the neck
@@ -132,7 +136,7 @@ left 7 tail vertices, 4.0 mm, and no knot or loop, and her test poses didn't cha
 - Compare a new body's loops with a fitted body's own loops, sampled the same way (every 0.1 s). The test poses alone
   showed nothing here: the knot sinks only when the arms swing.
 - Evidence: `projects/dorothy/review/halforc-plan.md` §15, `review/halforc/stageD-changes.png`
-- Status: open (for the skill's references/skinning.md)
+- Status: folded into the skill's references/skinning.md ("Sort every piece into one kind"); the skill's references/other-bodies.md §6; the skill's references/failure-modes.md (2026-11-24)
 
 ### 2026-11-23 · Skinning · Fewer knee smoothing passes for a deeper knee bend; 0 folds the walk
 The stockings' knee band is smoothed so the stocking doesn't fold behind the knee. Each pass also pulls it off the
@@ -143,7 +147,7 @@ At 0 passes the walk test pose folded (21 pairs), the v1 lesson.
 - Tune the pass count per body against a body that passed in game. Measure the bare skin behind both knees in every
   loop frame. Stop at the fewest passes that keep the walk and leg-back test poses free of stocking folds.
 - Evidence: `projects/dorothy/review/halforc-plan.md` §15 (the passes table)
-- Status: open (for the skill's references/skinning.md)
+- Status: folded into the skill's references/other-bodies.md §6 (2026-11-24)
 
 ### 2026-11-23 · Fitting · Carry a rolled edge's facing on its shell; don't untangle it
 A refit moves each vertex by the body's field, so a facing tucked 2-3 mm behind its shell can drift through it where
@@ -155,7 +159,7 @@ moved 0.15 mm on median, 0.94 at most, and nothing else changed.
 - Give `--layers` every region that lies on its piece: facings, plackets, cords. Keep `--untangle` for folds the map
   makes in a single layer.
 - Evidence: `projects/dorothy/review/halforc-plan.md` §14
-- Status: open (for the skill's references/other-bodies.md)
+- Status: folded into the skill's references/other-bodies.md ("The principles"); the skill's references/failure-modes.md (2026-11-24)
 
 ### 2026-11-23 · Fitting · On a near twin of a fitted body, carry from the twin; a rule rebuild can misfire
 The corset's rules (`create_dorothy_corset.py`) hold the cups' lower seam in the fold under each breast. The
@@ -166,7 +170,7 @@ at p5 / median / p95; Body Type 2: 4.9 / 5.6 / 12.5).
 - When a new body is another fitted body reshaped, carry from that body and judge the carry first. Rebuild by the
   rules only where the carry fails, and check the rebuild's texture stretch against Body Type 1 before using it.
 - Evidence: `projects/dorothy/review/halforc-plan.md` §14, `review/halforc/stageC2-rebuild.png` (busk close-up)
-- Status: open (for the skill's references/other-bodies.md)
+- Status: folded into the skill's references/other-bodies.md ("The principles"); the skill's references/failure-modes.md (2026-11-24)
 
 ### 2026-11-23 · Fitting · A reshaped body carries almost exactly, but seat the rigid parts anyway
 When a body is another's mesh reshaped (same skeleton, same vertex count), the map carry keeps nearly every layer's gap:
@@ -177,7 +181,7 @@ vertices' average, the shell under it by the body's field, and the two drift apa
 - After every carry, seat each rigid part on its piece and check its gap, even when the bodies are near twins.
 - Re-check the trim's size after the carry: her back belt loop came out 1.4 mm narrower (7.7 against 9.1 mm).
 - Evidence: `projects/dorothy/review/halforc-plan.md` §13, `review/halforc/stageC1-measures.json`
-- Status: open (for the skill's references/other-bodies.md)
+- Status: folded into the skill's references/other-bodies.md ("The principles", §3 "Hardware") (2026-11-24)
 
 ### 2026-11-23 · Cloth · The half-orc female's vanilla collider has shoulder spheres
 `HRC_F_NKD_Body_ClothCollider` (`4510b02c-e7b6-7be0-b2f3-f8552a7d7f9e`, SharedDev's half-orc female bank) has a
@@ -188,7 +192,7 @@ reaches about 40 mm past her deltoid [derived]. Her torso spheres are also large
 0.200), and her thigh is one capsule from hip to knee.
 - Before planning cloth for a new body, list her vanilla collider's spheres by bone, not only their sizes.
 - Evidence: `projects/dorothy/review/halforc-plan.md` §11, `review/halforc/stageA-colliders.png`
-- Status: open (for the skill's references/other-bodies.md §7)
+- Status: folded into the skill's references/other-bodies.md §7; docs/outfit-art-workflow.md ("Dwarf and half-orc females") (2026-11-24)
 
 ### 2026-11-23 · Bodies · Check the items a body keeps unfitted against her own loops
 A body whose feet match a fitted body's can keep that body's boots through `DefaultParent`, but her animations
@@ -198,7 +202,7 @@ lace-up's lacing crumples (1,330 crossing pairs; Body Type 2's own sprint: 172).
 the unfitted item's pose check on her body with her walk, run and sprint before deciding it needs no mesh of her
 own.
 - Evidence: `projects/dorothy/review/halforc-plan.md` §11, "Body Type 2's boots on her body"
-- Status: open (for the skill's references/other-bodies.md §1 or §5)
+- Status: folded into the skill's references/other-bodies.md §1 (2026-11-24)
 
 ### 2026-11-23 · Game data · Female half-orcs are Body Type 2's skeleton with a muscular body
 The half-orc female has her own equipment race (`eb81b1de-985e-4e3a-8573-5717dc1fa15c`, SharedDev
@@ -224,7 +228,7 @@ masked knees and shins within 4 mm. Her weights match Body Type 2's except in th
 - Evidence: `projects/dorothy/review/halforc/look.png` (2026-11-23); measured from `reference/game/halforc-look/`,
   `reference/game/bodies/HRC_F/`, `reference/game/anims/HRC_F_Rig_DFLT_*`; pose checks with
   `tools/check_dorothy_outfit_poses.py body=HUM_FS` on a workbench copy with her body
-- Status: open (for the skill's body notes: a body with Body Type 2's skeleton refits like HUM_F -> HUM_FS)
+- Status: folded into docs/outfit-art-workflow.md ("Bodies fitted so far" and "Dwarf and half-orc females") (2026-11-24)
 
 ### 2026-11-23 · Tooling · Check a built race map with the builder's own reader
 At stage F each new body's race map is checked against the vanilla parent's: our visual at each fitted race,
@@ -236,7 +240,7 @@ builder does (`visuals` as race -> visuals, `parent_race`), and an XML parse of 
 `Object` under each race key then differs only at the fitted races.
 - A fitted race lists our one visual even where the parent gave it two (`keep_parent` off), as on every body.
 - Evidence: `projects/dorothy/review/dwarf-plan.md` §17, "Race map"
-- Status: open (for the skill's references/release.md or the stage 8 build check)
+- Status: folded into the skill's references/other-bodies.md §8; docs/windows-workflow.md ("Race map in the generated root template") (2026-11-24)
 
 ### 2026-11-23 · Cloth · How far the deltoid stands out of the shoulder sphere predicts the raised-arm dip
 The arm colliders are fitted as tapered capsules, and the rule (`fit_dorothy_colliders.py bulge_mm=8`) grows a
@@ -251,7 +255,7 @@ than its capsule, and the cloth needs the grown set.
   Body Type 2 shipped grown and passed in game.
 - Evidence: `projects/dorothy/review/dwarf-plan.md` §16 (shoulder-tail table); halfling plan §14; Body Type 2
   plan stage E; `review/dwarf/stageE-shoulder-tails.png`
-- Status: open (for the skill's cloth notes, docs/windows-workflow.md "Cloth colliders")
+- Status: folded into the skill's references/other-bodies.md §7 (2026-11-24)
 
 ### 2026-11-23 · Skinning · Put a buckle on one weight set; leave studs on the panel's weights
 The belt buckle follows the shorts and took their weights vertex by vertex. On the female dwarf her waist folds
@@ -267,7 +271,7 @@ riveted to a panel that bends under it can't bend along, so the studs crossed th
   body in walk.
 - The released bodies keep their weights: the rule is on for the dwarf only (all four re-skin to 0.000000).
 - Evidence: `projects/dorothy/review/dwarf-plan.md` §15 (trial tables); `review/dwarf/stageD-changes.png`
-- Status: open (for the skill's references/skinning.md, rigid parts)
+- Status: folded into the skill's references/skinning.md ("Sort every piece into one kind"); the skill's references/other-bodies.md §6; the skill's references/failure-modes.md (2026-11-24)
 
 ### 2026-11-23 · Review · In a loop that leans, turn the close-up camera with the spine
 The pose renders aim a fixed world direction at a point carried with the garment. That works for walk and run.
@@ -276,7 +280,7 @@ and a view of the vest's corner ended up behind her fist. `tools/render_dorothy_
 view with a bone from rest to the pose (Spine1_M here), and the same shots then match the halfling's. Check a
 sprint close-up for this before reading a fold off it.
 - Evidence: `projects/dorothy/review/dwarf-plan.md` §15 ("Renders"); `review/dwarf/stageD-gait.png`
-- Status: open (for the skill's review notes)
+- Status: folded into the skill's references/skinning.md ("Test in poses") (2026-11-24)
 
 ### 2026-11-23 · Refit · A rigid part a ribbon wraps: seat it on what it sits on, and let the ribbon's end ride along
 The refit moves a rigid part by its vertices' average motion and a ribbon by the body's field, separately. Where
@@ -295,7 +299,7 @@ Type 1: 0.35).
   because a stud sat tilted to the refitted vest. Seating them in the vest's frame first cleared all 50; the
   mean push then topped the closest gap up from 0.02 to 0.14 mm.
 - Evidence: `projects/dorothy/review/dwarf-plan.md` §13 ("The garter clips"), §14 ("The studs"); `tools/seat_rigid_parts.py`
-- Status: open (for the skill's refit notes, rigid parts)
+- Status: folded into the skill's references/other-bodies.md §3 ("Hardware"); the skill's references/failure-modes.md (2026-11-24)
 
 ### 2026-11-23 · Refit · Belt loops keep their own width on a wider waist
 The refit carries belt loops on the belt and the shorts, so on a wider waist they widen with it: on the female
@@ -305,7 +309,7 @@ the waist and leave its height and gap as carried. Loop area went to ×0.96–0.
 crossings. The belt itself still grows with her girth (×1.30–1.34), as a belt should.
 - Evidence: `projects/dorothy/review/dwarf-plan.md` §13 ("The belt loops"); `--loop-widths` in
   `tools/layout_dorothy_fly.py`
-- Status: open (for the skill's refit notes, with buttons and buckles: what keeps its size)
+- Status: folded into the skill's references/other-bodies.md §3; the skill's references/failure-modes.md (2026-11-24)
 
 ### 2026-11-23 · Builder · Check which races a parent lists, not only which bodies it fits
 An item's race map is its parent's, with only the fitted bodies swapped. A race the parent doesn't list falls back
@@ -316,7 +320,7 @@ with no body of their own (`SAME_BODY`) the fitted human visual wherever the par
 print its race map with the races' names before planning which bodies the item reaches.
 - Evidence: `docs/validation.md`, "Aerobics Instructor Outfit Toolkit identity" (1.0.0.20–1.0.0.21);
   `docs/windows-workflow.md`, "Race map in the generated root template"
-- Status: open
+- Status: folded into docs/windows-workflow.md ("Race map in the generated root template"); the skill's SKILL.md (stage 1); the skill's references/release.md §2; the skill's references/failure-modes.md (2026-11-24)
 
 ### 2026-11-23 · Skinning · Where the leg's weights turn steeply under a boot's lacing, average the upper's weights
 A boot upper above its foot blend copies the nearest visible leg skin. On the female dwarf that skin's Knee
@@ -334,7 +338,7 @@ sprint's first frame they sink 13–30 mm into her leg, so that frame isn't ours
   leaves 1,006 at sprint 0.5 s.
 - Evidence: `projects/dorothy/review/dwarf-plan.md` §12 (stage B results); `review/dwarf/stageB-boots-frames.png`;
   `--upper-smooth` in `tools/skin_dorothy_boots.py` and `tools/skin_dorothy_red_boots.py`
-- Status: open (for the skill's `references/skinning.md`, closed boots)
+- Status: folded into the skill's references/skinning.md ("Closed footwear"); the skill's references/other-bodies.md §6; the skill's references/failure-modes.md (2026-11-24)
 
 ### 2026-11-23 · Fitting · A boot is stiff: give its shaft one smooth height map, and scale only the sole
 The female dwarf's foot is ×1.11 as tall as Body Type 1's and her shin ×0.62 as long, and three things went
@@ -356,7 +360,7 @@ wrong refitting the boots to her.
 Dead ends: wider bands (0.09–0.24 m: more crossings, eyelets ×1.15); scaling under the rim only and blending
 above it (the upper turned over in 10–133 edges).
 - Evidence: `projects/dorothy/review/dwarf-plan.md` §12; `review/dwarf/stageB-boots-choice-lace.png`, `-red.png`
-- Status: open (for the skill's `references/other-bodies.md` and the foot rule in `docs/outfit-art-workflow.md`)
+- Status: folded into the skill's references/other-bodies.md §3 (2026-11-24)
 
 ### 2026-11-23 · Fitting · Score a body map along the bones, not only on the surface
 The female dwarf's mesh pairs best with the gnome's (GNO_F → DWR_F 94.2% anchored, 0 turned), not with
@@ -368,7 +372,7 @@ a map, also measure each vertex's place along and around its bone, and check the
 Score the surface fit off the feet when boots take the foot rule: the direct map's worst faces (6.7 mm)
 were all on the feet; off them, 99% lay within 1.31 mm.
 - Evidence: `projects/dorothy/review/dwarf-plan.md` §5
-- Status: open
+- Status: folded into the skill's references/other-bodies.md §2 (2026-11-24)
 
 ### 2026-11-23 · Release · Reread every tooltip against the final defaults
 Descriptions are written when a project is made, from the plan, and the look changes after that. The Aerobics
@@ -379,7 +383,7 @@ Underwear-slot item joined them. At the text stage, check each description again
 default dye's colour, the material as the last in-game fix left it, each piece's colour, the item's slot, and the
 list of items in the bundle and the bag. Change the text under the existing handles.
 - Evidence: plan §23 (`projects/aerobics/review/stage1-plan.md`); build 1.0.0.18
-- Status: open
+- Status: folded into the skill's references/release.md §2; the skill's references/failure-modes.md (2026-11-24)
 
 ### 2026-11-23 · Tooling · Validate image-generator dimensions and faint alpha
 The built-in generator returned 1254 × 1254 RGBA images despite a 1024 × 1024 request [measured].
@@ -387,7 +391,7 @@ A first leotard also had corner alpha 14 and 5; a targeted background-only edit 
 Check actual pixels rather than trusting the prompt, clear alpha below 16 as the icon builder does,
 and resize on premultiplied alpha for the requested delivery size.
 - Evidence: [Aerobics icon brief](../projects/aerobics/icon-brief.md); `bg3outfits/icons.py`; icon delivery measurements in `projects/aerobics/review/icon-validation.md`
-- Status: open
+- Status: folded into the skill's references/release.md §1; the skill's references/failure-modes.md (2026-11-24)
 
 ### 2026-11-23 · Release · Icon references for a set whose pieces sit apart on the body
 An icon reference renders the item alone in the place it's worn. That works for one garment or a pair of shoes,
@@ -399,7 +403,7 @@ white), the icons must differ by silhouette, and the container icon by colour: t
 complement. `tools/render_aerobics_icon_refs.py` is the second copy of Derethee's renderer: move it into a
 library before a third.
 - Evidence: `projects/aerobics/icon-brief.md`, `projects/aerobics-sweatbands/review/icon-reference.png`; plan §22
-- Status: open
+- Status: folded into the skill's references/release.md §1 (2026-11-24); follow-up: the icon-reference renderer into a library before a third copy
 
 ### 2026-11-23 · Items · An Underwear-slot accessory should draw only itself
 Putting an accessory in the Underwear slot takes the character's underwear off. To keep the body covered I listed
@@ -410,7 +414,7 @@ Underwear-slot accessory unless the user asks. The builder option stays, off by 
 on 1.0.0.16: "The line is gone and the bands look good".
 - Evidence: plan §21 (`projects/aerobics/review/stage1-plan.md`), `projects/aerobics-sweatbands/outfit.json`,
   `docs/validation.md` (Aerobics, 1.0.0.14–1.0.0.16)
-- Status: open
+- Status: folded into the skill's SKILL.md (stage 1, Slot); docs/windows-workflow.md ("Create a project"); the skill's references/failure-modes.md (2026-11-24)
 
 ### 2026-11-23 · Textures · A CC0 terry scan exists; wrap a scan round a ring by fading into its copy
 Poly Haven has `terry_cloth` (CC0, a 367 mm tile, loops 0.7–1.4 mm), the sweatband and towel material that
@@ -421,7 +425,7 @@ seam, fade the sample into the one a whole ring round (u − circumference), and
 cross-section. Divide by √((1−s)² + s²) so the fade keeps the scan's contrast. The seam then matches exactly
 and nothing shows. Fit it to any tiling scan on a closed band, cuff or sleeve.
 - Evidence: `tools/texture_aerobics_sweatbands.py` (`terry_sample`), `projects/aerobics-sweatbands/review/stage6-surface-compare.png`; plan §20
-- Status: open
+- Status: folded into the skill's references/texturing.md ("Sources" and §2) (2026-11-24)
 
 ### 2026-11-23 · Materials · The same knit maps read as rubber on an even, smooth band
 The Aerobics wristbands and headband wear the leg warmers' maps almost exactly: same roughness (0.765), same rib
@@ -436,7 +440,7 @@ read "better. Still kind of rubber-like but probably 'good enough'". The materia
 explains what is left.
 - Evidence: plan §19 (`projects/aerobics/review/stage1-plan.md`), `projects/aerobics-sweatbands/review/stage6-texture-report.json`,
   `projects/aerobics/review/stage6-footwear-texture-report.json`
-- Status: open
+- Status: folded into the skill's references/texturing.md §2; the skill's references/failure-modes.md (2026-11-24)
 
 ### 2026-11-23 · Texturing · A rib knit round a ring needs an even wale count; the rib is a library function now
 A 1x1 rib repeats every two wales, so a knit that goes all the way round a ring (a wristband, headband, cuff or
@@ -449,7 +453,7 @@ numbers. Soft folds on close-fitting knit stay in the NM: 1 mm deep and 2–3 mm
 which is what a worn band looks like.
 - Evidence: `tools/texture_aerobics_sweatbands.py`, `tools/texture_aerobics_footwear.py`,
   `projects/aerobics-sweatbands/review/stage6-texture-report.json`; plan §17
-- Status: open
+- Status: folded into the skill's references/texturing.md §2 (2026-11-24)
 
 ### 2026-11-23 · Tooling · Atlas drawing and the review checker are library functions now
 Stage 5's atlas drawing had been copied into two UV scripts, and the review checker material into two review
@@ -458,7 +462,7 @@ colours)`, plain Python with PIL) and `uvlib.checker_material(name, cells)`. The
 atlases draw pixel-identical through `uvdraw`, and the Aerobics checker renders as before. Dorothy's renderer
 still has its own copy. A new outfit's UV script needs only its group colours.
 - Evidence: `tools/uv_aerobics_sweatbands.py`, `tools/render_aerobics_sweatbands_review.py --checker 64`; plan §16
-- Status: open
+- Status: folded into the skill's references/uv-layout.md (Libraries); the skill's SKILL.md (library table) (2026-11-24)
 
 ### 2026-11-23 · Skinning · Weight a band round a limb by rays from the limb's axis; test the wrist in its own poses
 A band round a limb (wristband, armband, cuff) is "on the skin", but copying the nearest skin to each vertex gives
@@ -474,7 +478,7 @@ Larian's HUM_F circlet and headband are `Head_M` only, one influence on every ve
 front edge carries the brow bones (up to 0.93), so brows move under it in expressions.
 - Evidence: `tools/skin_aerobics_sweatbands.py`, `tools/check_aerobics_sweatbands_poses.py`,
   `projects/aerobics-sweatbands/review/stage4-skin.json` and `stage4-poses.png`; plan §15
-- Status: open
+- Status: folded into the skill's references/skinning.md ("Sort every piece into one kind") (2026-11-24)
 
 ### 2026-11-23 · Modelling · Fit headwear to every head that wears it, judged by the outer face
 A band rigid to `Head_M` is worn by every head of the races its fit reaches: for HUM_F, 31 female heads (human,
@@ -488,7 +492,7 @@ and smoothing a noisy floor bridges into gaps of 4–8 mm. Smooth with the floor
 smoothing pulls the band into bulges (the first test band came within 0.08 mm of the head it was fitted to).
 - Evidence: `tools/measure_aerobics_heads.py`, `tools/create_aerobics_sweatbands.py`,
   `projects/aerobics-sweatbands/review/heads-check*.json` and `stage3-bands.json`; plan §14
-- Status: open
+- Status: folded into the skill's references/modelling.md ("Building blocks") (2026-11-24)
 
 ### 2026-11-23 · Builder · Camp accessories go in the Underwear slot; its parent is in SharedDev
 For an accessory worn with camp clothes (a headband, wristbands, jewellery), use the Underwear slot: qmdrss and
@@ -505,7 +509,7 @@ visuals (3,151 entries). The vanilla HUM_F underwear visual masks `Private_Parts
 - In game (1.0.0.13, crude test bands): "the bands show with the leotard on and underwear stays"
   (`docs/validation.md`, Aerobics section). Some hairstyles clip a circlet-fit headband; the user accepts that for an
   optional piece.
-- Status: open
+- Status: folded into the skill's SKILL.md (stage 1, Slot); docs/windows-workflow.md ("Create a project") (2026-11-24)
 
 ### 2026-11-23 · Dyes · Key matching parts of an outfit's items to the same channel
 A dye colours each item on its own, by channel. Parts of different items meant to look alike stay alike under every
@@ -518,7 +522,7 @@ sure these components are keyed the same". Check it across the items: the same M
 equal defaults wherever two items share one.
 - Evidence: `tools/texture_aerobics_leotard.py` (BELT, HARDWARE); `projects/aerobics/review/stage1-plan.md` §12.11;
   in game on 1.0.0.12, undyed and with one dye on both items: "everything looks great" (`docs/validation.md`)
-- Status: open
+- Status: folded into the skill's references/texturing.md ("Before you start") (2026-11-24)
 
 ### 2026-11-23 · Workflow · Strip metadata from every image, without asking
 The user made it a standing rule. A scan found 148 of the repo's 301 images carrying metadata: Blender render
@@ -534,7 +538,7 @@ Reading a built `meta.lsx` for the mod's version, the first `Version64` in the f
 dependency (it decoded to 4.8.400.x). The mod's own is under `ModuleInfo` (and `PublishVersion`). Read the value
 inside that node.
 - Evidence: the Aerobics 1.0.0.11 build check (`projects/aerobics/review/stage1-plan.md` §12.10)
-- Status: open
+- Status: folded into docs/windows-workflow.md ("Create a project"); the skill's references/release.md §3; the skill's references/failure-modes.md (2026-11-24)
 
 ### 2026-11-23 · Textures · Draw a knitted tube's stitches on its mesh grid, not its UVs
 A knitted tube keeps its stitch count all the way round, so its ribs run straight even where the cloth bunches.
@@ -546,7 +550,7 @@ layout (`create_aerobics_legwarmers.py`: vertex `j * NR + i`, column 0 at the ba
 - Evidence: `tools/texture_aerobics_footwear.py` (`warmer_corners`, `knit_relief`);
   `projects/aerobics/review/stage6-knit-candidates.png`. The user picked B, the procedural worsted rib
   (2026-11-23). In game on 1.0.0.11 the user found the outfit "pretty darn good" (`docs/validation.md`).
-- Status: open
+- Status: folded into the skill's references/texturing.md §2 (2026-11-24)
 
 ### 2026-11-23 · Textures · Give procedural bumps a profile that eases out at the rim
 A knit stitch drawn as a round dome, sqrt(1 − q), rises vertically at its rim: 196 height-step texels on the
@@ -555,7 +559,7 @@ with each leg's own stitch, not the texel's cell, or it steps where a neighbouri
 steps left on the chunky candidate were real geometry: the hem's tight under-fold, where texels 0.26 mm apart in
 3D lie 0.6 mm apart along the cloth (`--debug-steps`).
 - Evidence: `tools/texture_aerobics_footwear.py` (`v_stitches`; `--debug-steps`)
-- Status: open
+- Status: folded into the skill's references/texturing.md §2 (2026-11-24)
 
 ### 2026-11-23 · Review · Cycles' denoiser smudges fine relief on white at low samples
 At 48 samples, the denoised render of the white sneaker leather showed grey blotches over the heel. At 512 samples
@@ -563,7 +567,7 @@ without the denoiser they were fainter: part was my 1.5% tone mottling, which re
 0.6%), and part was the denoiser. Review white or pale materials at 128 samples or more, and check a suspect
 patch with `render_aerobics_review.py --select=<panel> --samples=512 --denoise=0` before changing the maps.
 - Evidence: `projects/aerobics/review/stage6-footwear-textured.png` (128 samples)
-- Status: open
+- Status: folded into the skill's references/texturing.md §4; the skill's references/failure-modes.md (2026-11-24)
 
 ### 2026-11-23 · Textures · A densely packed atlas can leave `clear_block` no room; search by real distance
 The cut-out shader needs a see-through block (the builder wants 0.1%, a 65 px square at 2048).
@@ -575,7 +579,7 @@ found a 128 px block. The footwear script falls back to it only when `clear_bloc
 don't change.
 - Evidence: `tools/texture_aerobics_footwear.py` (the clear block), `texlib.free_block`;
   `projects/aerobics/review/stage6-footwear-texture-report.json` `clear_block_px`
-- Status: open
+- Status: folded into the skill's references/texturing.md ("Pitfalls"); the skill's references/failure-modes.md (2026-11-24)
 
 ### 2026-11-23 · UVs · Unflip both diagonals on mirrored pieces
 `uvlib.unflip` moved a quad's corner only when its own loop triangles flipped. The mirrored twin has its vertex
@@ -585,7 +589,7 @@ corner of any concave laid-out quad; with it the right side came out clean. The 
 scripts give the same output.
 - Evidence: plan §12.7 trials 1–2; `reference/game/workbench/build-stage5-footwear/uv-v1.json` (flipped_right 1),
   `uv-v2.json` (0)
-- Status: open (candidate: make it the default for mirrored pieces in `uv-layout.md` step 7)
+- Status: folded into the skill's references/uv-layout.md ("Method", step 7); the skill's references/failure-modes.md (2026-11-24); follow-up: make it the default for mirrored pieces
 
 ### 2026-11-23 · UVs · Cut a wrap-around overlay where a real shoe joins it, or it packs badly
 A sneaker's overlay panel (toe cap, mudguard band, heel counter as one ring) cut only at the back unrolled into a
@@ -596,7 +600,7 @@ than every density choice. Also: seam paths follow the mesh's own rings, which m
 "the same y on both sides" may not exist (21 mm outside, 53 mm inside); a hard 4 mm pull to a target y capped out
 on both rings and each side took its shorter path.
 - Evidence: plan §12.7; `projects/aerobics/review/stage5-footwear-uv-layout.png`
-- Status: open
+- Status: folded into the skill's references/uv-layout.md ("Method", step 2) (2026-11-24)
 
 ### 2026-11-23 · UVs · Linings grown by normals leave pockets; join them
 Growing a turned-in lining from its open edge across faces whose normals face the leg (normal . radial < -0.5)
@@ -604,7 +608,7 @@ went round 3 faces whose normals tilted just past the threshold, and they became
 the lining. Join every non-lining patch other than the largest to the lining. Smart projection on small rounded
 hardware (eyelets) gave 86 fragments and two faces folded over each other; a plain unwrap gave one island each.
 - Evidence: plan §12.7 trials 1 and 5; `tools/uv_aerobics_footwear.py` (warmer_layout, eyelets)
-- Status: open
+- Status: folded into the skill's references/uv-layout.md ("Method", step 2) (2026-11-24)
 
 ### 2026-11-23 · Skinning · Weight footwear by the angle round the joint, not by height
 A sneaker much taller than the bare foot (vamp 9.7 cm high, collar 18 cm) under a bulky warmer. Weight it by
@@ -628,7 +632,7 @@ tall vamp on the shin.
   11 cm from the joint. Layers resting 0.2 mm apart in a blend's tail cross by that much: name it as residue.
 - Evidence: `tools/skin_aerobics_footwear.py`; `projects/aerobics/review/stage1-plan.md` §12.6 (five trials);
   `stage4-footwear-poses.json`, `stage4-footwear-poses.png`
-- Status: open
+- Status: folded into the skill's references/skinning.md ("Closed footwear") (2026-11-24)
 
 ### 2026-11-23 · Skinning · Body Type 1's thigh passes 4 cm through its calf in the sprint
 In the HUM_F sprint's deepest frames (knee 130–135°), the back of the vanilla thigh passes 39–45 mm through its
@@ -637,14 +641,14 @@ off the calf, by 3–7 mm in 4 frames. That is the body's residue, not the garme
 doesn't reach it.
 - Evidence: scratchpad probe in the 2026-11-23 session; `projects/aerobics/review/stage4-footwear-poses.json`
   (`sprint-0.00`, `-0.40`, `-0.70`, `-1.00`)
-- Status: open
+- Status: folded into the skill's references/skinning.md ("Test in poses"); docs/outfit-art-workflow.md ("Game animations for pose tests") (2026-11-24)
 
 ### 2026-11-23 · Tooling · cmd mangles `|` in a Blender argument; pass shot specs in a file
 `cmd //c "blender.cmd ... fshots=a|b|c"` treated the `|` as a pipe even inside quotes; the renderer got no shots
 and wrote an empty sheet without failing. `tools/render_aerobics_poses.py` now takes `fshots=@<file>`, one shot
 per line.
 - Evidence: `tools/render_aerobics_poses.py` (`item=footwear`)
-- Status: open
+- Status: folded into the skill's references/blender-recipes.md §5; the skill's references/failure-modes.md (2026-11-24)
 
 ### 2026-11-23 · Skinning · Body Type 1's walk and sprint loops: knee to 66° and 135°
 Body Type 1 (HUM_F) had only its run loop in `reference/game/anims/`. Its walk and sprint are
@@ -656,7 +660,7 @@ Body Type 1 (HUM_F) had only its run loop in `reference/game/anims/`. Its walk a
 anything on Body Type 1's lower leg or knee needs the sprint too, not only the run. The skinning guide's loop table
 lacks Body Type 1's walk and sprint.
 - Evidence: `python tools/anim_poses.py reference/game/anims/HUM_F_Rig_DFLT_LOCO_Sprint_F_Combat_01.dae HUM_F`
-- Status: open
+- Status: folded into the skill's references/skinning.md ("Test in poses", loop table); docs/outfit-art-workflow.md ("Game animations for pose tests") (2026-11-24)
 
 ### 2026-11-23 · Modelling · To put a shoe's tongue in front of a bulky warmer, give the tongue a top of its own
 The user asked for the sneaker's tongue to stand in front of the leg warmer's bottom, as the reference shows.
@@ -671,7 +675,7 @@ gets an allowed radius from rays out to the top's back face, widened as a cone (
 in front of a bulkier one, move the thin piece out; don't squeeze the bulky one in.
 - Evidence: `tools/create_aerobics_sneakers.py` `build_flap`; `tools/create_aerobics_legwarmers.py` `ALLOW`, `HEM`;
   `projects/aerobics/review/stage3d-tongue-trial.png` (the squeeze), `stage3d-warmers.png` (the padded top)
-- Status: open
+- Status: folded into the skill's references/modelling.md ("Building blocks") (2026-11-24)
 
 ### 2026-11-23 · Modelling · Scrunched knit rolls: hang each roll over the next, and let the creases wander and fill
 Six even, round rolls round a leg warmer read as stacked tyres. Three changes made them read as scrunched
@@ -683,14 +687,14 @@ crease (rows in each roll's own 0–1 coordinate) or the creases alias between r
 field over (angle, height) can't cross itself.
 - Evidence: `tools/create_aerobics_legwarmers.py` `creases`, `floor`, `bump`;
   `projects/aerobics/review/stage3d-warmers.png`
-- Status: open
+- Status: folded into the skill's references/modelling.md ("Building blocks") (2026-11-24)
 
 ### 2026-11-23 · Modelling · Smoothing a convex section's radius dips under its bulges
 A snug cuff built off the calf's convex hull showed the hull's long straight edges as facets. Averaging the
 radius round the leg (±8°) removed them but took the cuff's lining from 2.4 to 1.1 mm off the skin. Raise the
 smoothed radius back to the hull wherever it fell short, then smooth again lightly (±4°): 1.8 mm.
 - Evidence: `tools/create_aerobics_legwarmers.py` `_smooth`; stage-3d reports, 2026-11-23
-- Status: open
+- Status: folded into the skill's references/modelling.md ("Building blocks") (2026-11-24)
 
 ### 2026-11-23 · Tooling · Blender fits the ortho scale to the longer side of the frame
 `render_aerobics_review.py`'s ortho scale spans the panel's longer side. Landscape panels span the width,
@@ -698,7 +702,7 @@ portrait panels the height. A composite that scaled a portrait panel by its widt
 against the sheet. Use scale / max(width, height). A near clip tilted with the camera can't cut away one
 leg without cutting the other from 18° above; compare with both legs, as the sheet's side views show them.
 - Evidence: `projects/aerobics/review/stage3d-vs-sheet.png`
-- Status: open
+- Status: folded into the skill's references/reference-matching.md ("Reading a drawn sheet") (2026-11-24)
 
 ### 2026-11-23 · Modelling · Overlay panels with a real step: cut the shell along a field and raise the inside
 A sneaker's toe cap, mudguard and quarter overlay are leather laid on leather, with a step at the
@@ -712,7 +716,7 @@ raised vertices on an open bottom edge on that edge's line: a normal tilted down
 take them under the sole.
 - Evidence: `tools/create_aerobics_sneakers.py` `g_overlay`, `split_field`, `raise_panel`;
   `projects/aerobics/review/stage3c-sneakers.png`. A candidate for `meshlib`
-- Status: open
+- Status: folded into the skill's references/modelling.md ("Building blocks") (2026-11-24); follow-up: `split_field` and `raise_panel` into meshlib
 
 ### 2026-11-23 · Reference · A turnaround's side views see the feet from above: compare footwear from the same angle
 The sheet's body views are perspective renders from about chest height. At the feet they look down
@@ -723,7 +727,7 @@ match the ortho comparison read as a box and was rounded back. Measure lengths f
 side views; judge heights on top of a shoe from the same elevation. A detail panel such as the
 sheet's breakdown gives the proportions within one shoe (sole to toe box, sole to back height).
 - Evidence: `projects/aerobics/review/stage3c-vs-sheet.png`, `stage3c-sneakers-elevated.png`
-- Status: open
+- Status: folded into the skill's references/reference-matching.md ("Reading a drawn sheet") (2026-11-24)
 
 ### 2026-11-23 · Modelling · A swept sole's profile points take their height at their own position
 The cupsole's top line rises 0.3 mm per mm at the toe (toe spring). With each profile point's
@@ -732,7 +736,7 @@ above the line there and crossed the upper's bottom edge (2 crossings at the toe
 Evaluate every profile height at the point's own (x, y), as the Dorothy boots' `sole_profile`
 does with height functions. Offsets that vary slowly (the sidewall's flare) can stay per station.
 - Evidence: `tools/create_aerobics_sneakers.py` `sole_profile`; crossings 2 → 0, 2026-11-23
-- Status: open
+- Status: folded into the skill's references/modelling.md ("Building blocks") (2026-11-24)
 
 ### 2026-11-23 · Textures · To ship a dye the user likes in game, copy its preset's values
 The user preferred the Heartwarder dye from the Faerun Colors mod to our solved neon pink. A
@@ -745,7 +749,7 @@ GUID, then that preset's resource under `Content/[PAK]_*`.
 - Evidence: `tools/texture_aerobics_leotard.py` `DYE_FIXED`; extract in
   `reference/game/mods/faerun-colors/` (template 74940b8c, preset 2fed1fa7); 1.0.0.10 built
   2026-11-23
-- Status: open
+- Status: folded into the skill's references/texturing.md ("Before you start") (2026-11-24)
 
 ### 2026-11-23 · Modelling · A thicker turned edge has to grow inward or outward; inward eats the lining's skin clearance
 The user asked for 2 mm edges on the leotard (rim radius 0.5 → 1.0 mm). With the outer cloth kept
@@ -770,7 +774,7 @@ gusset's band read 1.2 mm shallower (`FACING_THIN` in the texture script).
   `rim_skin_offset_min_mm`, `facing_under_1_5mm_at`, `edge_mm`; `projects/aerobics/review/edge-sections-2mm.png`;
   `projects/aerobics/review/stage4-leotard-poses.json` against `stage4-leotard-poses-1.0.0.8.json`;
   1.0.0.9 deployed 2026-11-23; the user in game: "I think this looks good"
-- Status: open
+- Status: folded into the skill's references/close-fitting.md §5 (2026-11-24)
 
 ### 2026-11-23 · Textures · A seam drawn along a UV seam needs smoothing over at least half the triangle zigzag's period
 In game the leotard showed "a slight zigzag seam running down both sides underneath the arms". A layer split
@@ -785,7 +789,7 @@ line traced from mesh edges over at least the edge length, and judge it in a gre
   none); `texture-report.json` lines.seam_chains `edge_path_off_line_mm` (1.37 at 3 mm, 4.02 at 10 mm)
 - The user chose the 10 mm line over no seam; shipped in Aerobics 1.0.0.8 (2026-11-23). In game: "The seam looks
   clean in game now".
-- Status: open
+- Status: folded into the skill's references/texturing.md §1 and §2; the skill's references/failure-modes.md (2026-11-24)
 
 ### 2026-11-23 · Textures · A fabric scan at its real size leaves the cloth looking like plastic; scale it up to a model mod's tilt
 The 2026-11-22 entry "at game density its knit is below a texel anyway" concluded that roughness alone sets the
@@ -799,7 +803,7 @@ included). The far view barely changes; the knit shows from the mid view in.
   --weave-scale=<x> --weave-tilt=6 --weave-tone=0.02 --weave-rough=0.05`, `render_aerobics_review.py --panels=knit`)
 - The user picked ×3 ("Let's go with x3"); it shipped as the default in Aerobics 1.0.0.7 (2026-11-23). In-game
   look pending.
-- Status: open
+- Status: folded into the skill's references/texturing.md §2; the skill's references/failure-modes.md (2026-11-24); ×3 passed in game as part of 1.0.0.11
 
 ### 2026-11-23 · Textures · Fade every raised field out before the region that doesn't carry it
 The leotard's binding rise (0.18 mm over the facing) stopped dead at the fold, and the rim beyond carries no band
@@ -812,7 +816,7 @@ rise over the last 1.5 mm to the fold. Lesson: give every height layer a fade at
 even when the check passes; a later layer adds slope. Debug a step by its neighbours, not by guessing.
 - Evidence: `projects/aerobics/review/texture-report.json` (1.0.0.7: height_steps {}); the `rise` line in
   `tools/texture_aerobics_leotard.py`
-- Status: open
+- Status: folded into the skill's references/texturing.md §2 (2026-11-24)
 
 ### 2026-11-23 · Textures · Shiny cloth at roughness 0.45 reads wet in game; offer a gloss row before the first build
 The aerobics leotard shipped at 0.45 (plan Q7), picked from an offline gloss test. In game the user found it too
@@ -822,7 +826,7 @@ shiny ("I want it less shiny"), as Neon's 0.44 had looked wet (plan Q7 note). Re
 show a gloss row like this at stage 6 and start near 0.6, not 0.45. In game on 1.0.0.5 the user: "That looks better".
 - Evidence: `projects/aerobics/review/gloss-candidates.png` (`render_aerobics_review.py --panels=gloss`,
   `texture_aerobics_leotard.py --cloth-rough=<v> --out=<dir>`); Aerobics 1.0.0.5 deployed and seen in game 2026-11-23
-- Status: open
+- Status: folded into the skill's references/texturing.md ("Before you start"); docs/outfit-art-workflow.md §4; the skill's references/failure-modes.md (2026-11-24)
 
 ### 2026-11-22 · Modelling · Skin-tight cloth at a fixed offset copies the body's facets and small forms; rest it on an envelope
 On Aerobics 1.0.0.3, in game, the lower belly showed soft blobs either side of the centre: "below the belt I don't
@@ -856,7 +860,7 @@ user likes.
   under the arms (the side seam), not yet diagnosed.
 - Evidence: `projects/aerobics/review/lower-front-diagnosis.png` (layer split), `lower-front-fix.png`;
   `tools/create_aerobics_leotard.py` BELLY_* and belly_fit
-- Status: open
+- Status: folded into the skill's references/close-fitting.md §1; the skill's references/failure-modes.md (2026-11-24)
 
 ### 2026-11-22 · Textures · On shared mirrored UVs, a pattern with a slope across x = 0 draws a centre line
 On Aerobics 1.0.0.2, in game, the seat showed "a line running vertically" down its centre, and the groin
@@ -876,7 +880,7 @@ Fix:
   change. A grey dye like the user's shows relief that hot pink hides.
 - Evidence: `projects/aerobics/review/groin-seat-diagnosis.png` (layer split), `groin-seat-fix.png`;
   `docs/outfit-art-workflow.md` already noted Dorothy's "centre line … in the texture" without a cause.
-- Status: open
+- Status: folded into the skill's references/texturing.md §2; the skill's references/failure-modes.md (2026-11-24)
 
 ### 2026-11-22 · Textures · Match a model mod's folds where its folds are, not over the whole garment
 Aerobics 1.0.0.1 in game: "extreme lumpiness in the abdominal area" (the user). I had tuned the leotard's NM
@@ -892,7 +896,7 @@ the maps without the wrinkle layer. Only the wrinkles drew the lumps. The fix fo
 - `render_aerobics_review.py --panels=shading` gives the three-way split (mesh, maps, maps minus a layer)
   under a game-like key light.
 - Evidence: `projects/aerobics/review/abdomen-diagnosis.png`, `abdomen-fix.png`; `tools/texture_aerobics_leotard.py` WRINKLES/DRAG comments
-- Status: open
+- Status: folded into the skill's references/folds.md §5 (2026-11-24)
 
 ### 2026-11-22 · Textures · Measure a model mod's wrinkles over the same body region with nm_region.py
 The user asked what level of wrinkle other mods use. `scripts/nm_region.py` (new) answers it per body region:
@@ -902,7 +906,7 @@ torsos, plain open cloth in the studied mods is nearly flat (camisole 1.4–2.1�
 texturing, and check its preview before you trust its number. A whole-garment or leg number doesn't transfer.
 Broad bands spaced like the body's contours (55–60 mm) read as body lumps under gloss even at 2°.
 - Evidence: `docs/third-party-mod-study.md`, "Torso wrinkles"; `projects/aerobics/review/torso-wrinkles-mods.png`
-- Status: open
+- Status: folded into the skill's references/folds.md §1 and §5; the skill's references/reference-matching.md §8; the skill's SKILL.md (stage 1, References) (2026-11-24)
 
 ### 2026-11-22 · Tooling · texlib.chains walked through seam junctions; use split_junctions=True for crossing lines
 After the Aerobics leg-line rework, the stage-6 report showed a "side" seam 420 mm long at z 1.172–1.205. The
@@ -912,7 +916,7 @@ test cross it also dropped the two edges at the junction. `chains(edges, split_j
 polyline at a junction. The seams then come out as 33 + 168 mm of side seam and the waist cut is left undrawn.
 Check the seam table (lengths, z ranges) after every remesh: it changed with the vertex layout, not with any seam rule.
 - Evidence: `projects/aerobics/review/texture-report.json` (lines.seam_chains) against `texture-report-1.0.0.2pre.json`
-- Status: open
+- Status: folded into the skill's references/texturing.md §1 (2026-11-24)
 
 ### 2026-11-22 · Modelling · A spline through keys read off 5 mm sheet rows puts corners in an edge; measure its curvature
 The user circled a corner on the Aerobics leg opening at the front of the hip (three-quarter view): "openings are
@@ -925,7 +929,7 @@ along their own lines (the ARM_ARC method): at most 7°/cm, front-view widths wi
 every outline's curvature profile for spikes before a review. Don't route a smooth edge through every key read
 off a low-resolution sheet.
 - Evidence: `projects/aerobics/review/hip-arc-closeup.png`, `hip-arc-renders.png`; `tools/create_aerobics_leotard.py` HIP_ARC
-- Status: open
+- Status: folded into the skill's references/close-fitting.md §4 (2026-11-24)
 
 ### 2026-11-22 · Modelling · Keying a leg line to a few sheet rows and then to the body's crease loses the drawing's arc
 The user, on Aerobics 1.0.0.1: the leg openings should be "a smooth arc" that "tapers cleanly to the groin".
@@ -939,7 +943,7 @@ there without uncovering skin. The front panel also shades like a pouch, because
 Measure the outline row by row before describing a difference; an overlay at a glance misled me.
 - Evidence: `projects/aerobics/review/groin-vs-sheet.png`, `groin-options.png`; `tools/create_aerobics_leotard.py`
   LEG_KEYS comment; `projects/aerobics/review/stage3a-leotard.json` (groin_crease)
-- Status: open
+- Status: folded into the skill's references/close-fitting.md §4 (2026-11-24)
 
 ### 2026-11-22 · Textures · Never scale a relief by a face tag; fade it by a distance field
 The Aerobics leotard's first compose stepped on 6,662 texels (`tl.height_steps`), with no stitching in
@@ -955,7 +959,7 @@ it. Bisecting with `--off=` found three causes:
 Region tags are fine for material (tone, roughness, dye), which may change at a hard line. Height may not
 change there unless the geometry does.
 - Evidence: `tools/texture_aerobics_leotard.py` (WRINKLES, FOLDS, SEAM comments); `projects/aerobics/review/texture-report.json` (`height_steps` 0)
-- Status: open
+- Status: folded into the skill's references/texturing.md §2 (2026-11-24)
 
 ### 2026-11-22 · Textures · A high-cut leotard sits where the body barely bends: its field folds only the crotch
 Before tracing folds for the Aerobics leotard I sampled `foldlib.body_field` at its shell (left half, 2,524
@@ -970,7 +974,7 @@ mean fold tilt, p90 21.5°, −2.8/+3.7 mm, 68 mm wavelength. Its NM carries pan
 clean fold number. Her leggings' whole main region gives 3.87° / 7.2° / −1.6..+1.5 mm / 63 mm, matching the
 3.9–4.0° measured on their front and back panels.
 - Evidence: scratchpad `probe_field.py` (2026-11-22); `scripts/nm_bands.py` on `reference/game/vanilla/shadowheart-camp/png/Shar_{Body,Pants}_1.png` with their MSK channel as the mask (local)
-- Status: open
+- Status: folded into the skill's references/folds.md §5 ("Close-fitting cloth over a torso is nearly flat"); the skill's references/close-fitting.md §8 (2026-11-24)
 
 ### 2026-11-22 · UVs · A one-piece garment: split the strap-to-crotch panels where a trim hides it
 Stage 5 of the Aerobics leotard (`tools/uv_aerobics_leotard.py`, 2048 atlas, halves mirrored).
@@ -991,7 +995,7 @@ Stage 5 of the Aerobics leotard (`tools/uv_aerobics_leotard.py`, 2048 atlas, hal
   108 [measured]. Counted by triangle centroid it is 348.
 - Evidence: `projects/aerobics/review/stage5-uv.json`, `stage5-uv-layout.png`, `stage5-uv-checker.png`
   (`render_aerobics_review.py --checker=64 --panels=uv`).
-- Status: open
+- Status: folded into the skill's references/uv-layout.md ("Method", step 2); the skill's references/close-fitting.md §8 (2026-11-24)
 
 ### 2026-11-22 · Skinning · Posed review renders lie about shading: draw them with the game's skinned normals
 The user saw "odd lumpiness in the abdominal area" on the Aerobics leotard's run-0.80 review render, then asked me
@@ -1018,7 +1022,7 @@ what's in the actual game model."
   still uses Blender's normals.
 - Evidence: `reference/game/workbench/build-aerobics-stage4-gamenormals/` (`game-normals.json`, `close-*.png`,
   `full-*.png`, `rest-*.png`); comparison sheet `projects/aerobics/review/stage4-game-normals.png`.
-- Status: open
+- Status: folded into the skill's references/skinning.md ("Test in poses"); the skill's references/blender-recipes.md §5; the skill's SKILL.md ("Lessons that hold on every outfit"); the skill's references/failure-modes.md (2026-11-24)
 
 ### 2026-11-22 · Skinning · A high-cut leotard: smooth the seat over the back gusset, never the gusset's thigh edges
 Stage 4 of the Aerobics leotard (`tools/skin_aerobics_leotard.py`, checks `tools/check_aerobics_leotard_poses.py`,
@@ -1040,7 +1044,7 @@ HUM_F run loop every 0.1 s plus the synthetic poses).
 - **The turned edge's facing crosses the band** at the front gusset in three run frames (6-27 pairs): a 1 mm
   layer inside the edge; check region pairs (the check now reports them) before chasing it.
 - Evidence: `projects/aerobics/review/stage4-leotard-poses.json`, `stage4-leotard-poses.png`.
-- Status: open
+- Status: folded into the skill's references/skinning.md ("Test in poses"); the skill's references/close-fitting.md §8 (2026-11-24)
 
 ### 2026-11-22 · Modelling · A belt on a flaring waist: gap along the normal; a drawn buckle from its detail panel
 Stage 3b of the Aerobics leotard (`tools/create_aerobics_belt.py`, Dorothy's taut-hull belt reused).
@@ -1061,7 +1065,7 @@ Stage 3b of the Aerobics leotard (`tools/create_aerobics_belt.py`, Dorothy's tau
   centred"), 2026-11-22; stage 3b saved.
 - Evidence: `projects/aerobics/review/stage3b-belt.json`, `stage3b-belt.png`; the sheet's belt detail
   panel at x 708-790, y 752-882.
-- Status: open
+- Status: folded into the skill's references/close-fitting.md §6 (2026-11-24)
 
 ### 2026-11-22 · Modelling · A crotch that reads female: steady V outline, one smooth surface over the vulva
 The leotard's crotch over HUM_F read as "an odd bulge. Makes it look like a male is wearing it"
@@ -1094,7 +1098,7 @@ Two things made the male look, and both had to change:
 - The user on the result: "that looks much more natural" (2026-11-22, stage 3a approved and saved).
 - Evidence: `projects/aerobics/review/stage3a-crotch.png` (Primrose / before / now);
   `stage3a-leotard.json`, `crotch_fit` profile
-- Status: open
+- Status: folded into the skill's references/close-fitting.md §3; the skill's references/failure-modes.md (2026-11-24)
 
 ### 2026-11-22 · Modelling · A gusset that covers the vulva: its edge goes to the groin crease
 HUM_F's crotch has a flat underside about 19 mm wide, and the vulva reaches past it to the crease
@@ -1117,7 +1121,7 @@ now runs 2.5 mm inside the crease from y −0.015 forward [mine]; behind that it
     and pushed the gusset into it. Only skin facing out along the ray (n·d ≥ 0.2) counts.
 - Evidence: `tools/create_aerobics_leotard.py` (`crease_point`, `on_crotch`, `constrain`, probes); `stage3a-leotard.json`
   "groin_crease"; `projects/aerobics/review/stage3a-gusset.png`
-- Status: open
+- Status: folded into the skill's references/close-fitting.md §3 (2026-11-24)
 
 ### 2026-11-22 · Reference · Depth fractions off a drawn side view follow the body's bust: draw cuts as curves
 The leotard's armhole front was keyed as fractions of the torso's depth read off the sheet's side
@@ -1128,7 +1132,7 @@ coordinates. Here that's a Hermite arc in the side view (y, z) that leaves the a
 forward and arrives along the strap, then projected on the skin. Take only its ends and
 tangents from the sheet.
 - Evidence: `tools/create_aerobics_leotard.py` (`ARM_ARC`, `arm_front_arc`); `stage3a-leotard.json` keys "arm_front_arc"
-- Status: open
+- Status: folded into the skill's references/close-fitting.md §2 and §4 (2026-11-24)
 
 ### 2026-11-22 · Modelling · Nipples under skin-tight cloth: a dome on a fit body, not smoothing
 The user asked for "some slight nipple formation but nothing overt". HUM_F's nipple stands 3.9 mm
@@ -1149,7 +1153,7 @@ slid HUM_F's dense nipple vertices sideways. The forward-most point isn't the ni
 press-in left a cone.
 - Evidence: `tools/create_aerobics_leotard.py` (`fit_body`, `NIP_*`); `projects/aerobics/review/stage3a-leotard.json`
   ("nipple", "nipple_cloth_rise_mm_every_4mm"); sheet `stage3a-leotard.png`
-- Status: open
+- Status: folded into the skill's references/close-fitting.md §2 (2026-11-24)
 
 ### 2026-11-22 · Modelling · Relaxing cloth along fixed rays: step along the cloth's normal
 A membrane step that moves each vertex along its ray by the umbrella offset's component *along the
@@ -1167,7 +1171,7 @@ generator:
 Bridging the spine groove itself is right: Shadowheart's camp top bridges it about 13 mm [measured,
 18–24 mm at the midline against 5–11 mm at 60 mm out]. The leotard bridges about 9.5 mm.
 - Evidence: `tools/create_aerobics_leotard.py` (relaxation, `POKE_SPREAD`, `V_BACK`, `free`); probe `scratchpad/probe_shar_back.py` (session)
-- Status: open
+- Status: folded into the skill's references/close-fitting.md §7 (2026-11-24)
 
 ### 2026-11-22 · Modelling · Evening out a graded patch pushes its fine vertices apart
 Laplacian evening-out passes after a Poisson sampling with a finer spacing in one patch pulled the
@@ -1175,7 +1179,7 @@ patch's vertices out toward the coarse side. Only 3 vertices were left within 4 
 tip against about 10 expected. Leave the fine patch out of the evening-out (Poisson spacing is even
 enough there), and seed a vertex where the shape peaks.
 - Evidence: `tools/create_aerobics_leotard.py` (`spacing`, the evening-out loop)
-- Status: open
+- Status: folded into the skill's references/close-fitting.md §7 (2026-11-24)
 
 ### 2026-11-22 · Modelling · A one-piece over the crotch: two charts, a gusset on HUM_F's ridge
 No single chart covers a leotard from shoulders to crotch. Chart P (horizontal rays from the torso
@@ -1187,7 +1191,7 @@ triangulated with a constrained Delaunay in its own coordinates. HUM_F's crotch 
 The gusset follows that ridge 1.5 mm inside it: 16 mm wide under the crotch, narrowing to 6 mm where
 it enters the seat cleft at y −0.06 [mine]. A wider one would hang over the thigh creases.
 - Evidence: `tools/create_aerobics_leotard.py` (charts, `ridge_point`, `LEG_KEYS`); `stage3a-leotard.json` "gusset_ridge"
-- Status: open
+- Status: folded into the skill's references/close-fitting.md §3 (2026-11-24)
 
 ### 2026-11-22 · Reference · Scale a drawn sheet's widths by the body's at each height
 The drawn figure isn't HUM_F: on the torso scale it is 16–21% wider at the top of the torso, 13% at
@@ -1196,7 +1200,7 @@ width by k(z) = HUM_F's half-width ÷ the sheet's silhouette half-width at that 
 back tables), and keep heights on the torso scale. The comparison then matches the sheet's V, scoop,
 leg line and gusset at their heights, with the figure's extra width showing outside them.
 - Evidence: `tools/create_aerobics_leotard.py` (`SIL_FRONT`, `SIL_BACK`, `k_of`); `projects/aerobics/review/stage3a-compare.png`
-- Status: open
+- Status: folded into the skill's references/reference-matching.md ("Reading a drawn sheet") (2026-11-24)
 
 ### 2026-11-22 · Modelling · Turned edges: a facing of two segments follows curved cloth
 A facing modelled as one straight step from the rim to its depth (8 mm) crossed the shell where the
@@ -1204,14 +1208,14 @@ cloth curves fast across the edge: 4 crossings at the groin (x 0.032–0.036, z 
 facing points, at half and full depth, each a fixed thickness under the shell's nearest point,
 cleared them.
 - Evidence: `tools/create_aerobics_leotard.py` (`TURN_*`, the facing loop); crossings 4 → 0
-- Status: open
+- Status: folded into the skill's references/close-fitting.md §5 (2026-11-24)
 
 ### 2026-11-22 · Tooling · A comparison outline must let the body hide the garment
 Rendering a garment's mask with the body hidden counted the inside of the leotard's front, seen
 through the open back, as outline. Render the mask with the body black and the garment white, flat
 lit, and threshold it.
 - Evidence: `tools/compare_aerobics_turnaround.py`
-- Status: open
+- Status: folded into the skill's references/reference-matching.md ("Reading a drawn sheet") (2026-11-24)
 
 ### 2026-11-22 · Reference · Read a drawn turnaround's cut lines from pixel colours, scale per region
 On the aerobics sheet, per-row runs of garment colour (pink, purple) and of foreground against the
@@ -1223,7 +1227,7 @@ sheet's legs are drawn longer than HUM_F's (soles at z 0.10 on the torso scale),
 can't be scaled as a whole. Also check the shapes: the measured seat coverage was much narrower
 than the eye-read plan said.
 - Evidence: `projects/aerobics-leotard/art/source/reference/turnaround-landmarks.json`; plan, "Measured from the sheet"
-- Status: open
+- Status: folded into the skill's references/reference-matching.md ("Reading a drawn sheet") (2026-11-24)
 
 ### 2026-11-22 · Textures · A vanilla garment as a gloss-test stand-in: low-pass its NM first
 To test leotard gloss before any mesh existed, I rendered Shadowheart's camp clothes pink with
@@ -1234,7 +1238,7 @@ her leggings' mean NM tilt went 10.2° → 4.4°, close to the 3.9–4.0° measu
 renders without AO or fine wrinkles look smoother and more plastic than a finished BM/NM would.
 - Evidence: `reference/game/vanilla/shadowheart-camp/review/gloss-test-bi-stretch.png` and
   `gloss-test-with-her-grain.png`; scripts in `reference/game/vanilla/shadowheart-camp/scripts/` (all git-ignored)
-- Status: open
+- Status: folded into the skill's references/texturing.md ("Before you start") (2026-11-24)
 
 ### 2026-11-22 · Textures · No CC0 scan of nylon or spandex; at game density its knit is below a texel anyway
 The user pointed out that leotards are usually nylon (with spandex). Neither Poly Haven nor ambientCG
@@ -1253,7 +1257,7 @@ to 2,700 texels/m (0.37 mm, my estimate of the leotard's density). Its roughness
 keep about 35% of their spread. So a fine scan's look at game density is set by the roughness value
 you pick, not by the scan.
 - Evidence: Poly Haven API tags and descriptions, ambientCG API v2 (searched 2026-11-22); contact sheet in the session scratchpad
-- Status: open
+- Status: folded into the skill's references/texturing.md ("Sources") (2026-11-24); its conclusion that roughness alone sets the look is superseded by the fabric-scan entry of 2026-11-23
 
 ### 2026-11-22 · Textures · Poliigon textures can't go in a mod, even baked or free ones
 The user made a Poliigon account and asked whether its textures beat the CC0 picks. Poliigon has
@@ -1263,7 +1267,7 @@ not allowed. Its rule against redistribution counts baked textures, and it cover
 the free one included. Use only CC0 sources (Poly Haven, ambientCG) for anything that ends up in a
 pak. Poliigon previews are fine for looking at.
 - Evidence: Poliigon Help Center, "Asset Use & Licensing" (help.poliigon.com, article 8749749), read 2026-11-22
-- Status: open
+- Status: folded into the skill's references/texturing.md ("Sources") (2026-11-24)
 
 ### 2026-11-22 · Reference · Shadowheart's camp clothes as a model for skin-tight, shiny cloth
 The user named them as the material model for the aerobics leotard. For Body Type 1 they're two visuals:
@@ -1286,7 +1290,7 @@ Both are leather-look cloth on the leather dye channels, each with a 1024 virtua
   shins, with the body masked under them.
 - Evidence: renders and the comparison in `reference/game/vanilla/shadowheart-camp/review/` (local);
   extraction method below
-- Status: open
+- Status: folded into docs/third-party-mod-study.md ("Skin-tight, shiny cloth") (2026-11-24)
 
 ### 2026-11-22 · Tooling · Extracting a vanilla garment's virtual textures; reading the body's hide codes
 - **Page files.** A VT material's `GTexFileName` hash names both its tile set
@@ -1299,7 +1303,7 @@ Both are leather-look cloth on the leather dye channels, each with a 1024 virtua
   didn't give its hide codes: it matched only 664 of the 2,321 faces it should have. Reading `COLOR_0`
   from the body's glTF and matching vertices by position did.
 - Evidence: `reference/game/vanilla/shadowheart-camp/read_vt.ps1` (local)
-- Status: open
+- Status: folded into docs/outfit-art-workflow.md §4 ("A vanilla garment's virtual textures"); the skill's references/failure-modes.md (2026-11-24); the hide-code note is corrected there: the codes read correctly by corner index within ±2.5 (checked 2026-11-24)
 
 ### 2026-11-22 · Reference · Work from the original file, composited on white
 An image pasted into the chat can arrive downscaled: the aerobics sheet came through at 1125 × 633, and
@@ -1308,7 +1312,7 @@ RGBA with junk colour under its transparent pixels, so crops read as noise until
 onto white first. Check the PNG's text chunks while you have it open, since generator metadata must not
 ship (this one has none).
 - Evidence: `projects/aerobics/review/stage1-plan.md` §1; original kept in `temp/aerobics/`
-- Status: open
+- Status: folded into the skill's references/reference-matching.md §1 (2026-11-24)
 
 ### 2026-11-22 · Working with the user · A version they're unhappy with is discarded whole
 The user wasn't happy with the Neon leotard and chose to discard all of Neon (leotard, leggings, bundle,
@@ -1319,7 +1323,7 @@ blend, the preview material). The method had to be written into the skill instea
 technique into the skill or a library, and use an outfit's own script only as evidence.
 - Evidence: [validation.md, "Neon campwear discarded"](validation.md#neon-campwear-discarded-2026-11-22);
   last Neon version in commit 8aba284
-- Status: open
+- Status: folded into the skill's SKILL.md ("Working with the user") (2026-11-24)
 
 ### 2026-11-22 · Modelling · Lacing squeezed harder than its hardware crowds the hooks
 A refit that squeezes a lacing more than it scales the hooks leaves the laces no room round them. The
@@ -2287,8 +2291,7 @@ saved prompt records the reference order and the actual 1983 × 793 output, desp
 requesting 3840 × 1536. Preserve this distinction when reusing the process; no
 save-file character identity is established by the prompt.
 - Evidence: [original generation record](../projects/dorothy/art/promo/Derethee-360-Tpose-prompt.txt)
-- Status: documented in [the reusable workflow](screenshot-turnaround-workflow.md);
-  no skill changes
+- Status: folded into docs/screenshot-turnaround-workflow.md (2026-11-24); no skill changes
 
 ### 2026-11-23 · Save references · Recheck appearance and component owners in the latest save
 In the latest `Campsite - 8h 53m` save (SaveTime 1795473148), Serelith keeps
@@ -2300,7 +2303,8 @@ portrait order alone establish identity.
 - Evidence: ignored `reference/game/aerobics-promo/save-latest/appearance-owners.json`,
   `owner-131-portrait.webp`, `meta.lsx`; original comparison in
   [Serelith's capture notes](serelith-capture.md)
-- Status: user selected Serelith's latest saved appearance; used in the
+- Status: nothing to fold: its rule (identify a character by owner, not by row number) is already in the
+  bg3-character-render skill's references/character-data.md §3 (2026-11-24); user selected Serelith's latest saved appearance; used in the
   [aerobics turnaround](../projects/aerobics/art/promo/README.md)
 
 ### 2026-11-23 · Promotional references · Current Serelith hair and image input limit
@@ -2312,7 +2316,9 @@ current item renders into one labelled technical sheet left room for the saved
 portrait, layout reference and hairstyle sheet.
 - Evidence: [generation record](../projects/aerobics/art/promo/Aerobics-Serelith-360-Tpose-prompt.md),
   ignored `reference/game/aerobics-promo/EF_Pony4.gltf` and `render_hair_reference.py`
-- Status: generated master and 1080p copy saved; user likeness review pending
+- Status: nothing to fold: it records one character's hair and one image tool's limit, kept in
+  [projects/aerobics/art/promo/README.md](../projects/aerobics/art/promo/README.md) (2026-11-24);
+  generated master and 1080p copy saved; user likeness review pending
 
 ### 2026-11-23 · Thumbnails · Use the character and references named by the brief
 The aerobics thumbnail brief specifies an original instructor and the three item
@@ -2322,4 +2328,5 @@ Keep those separate assets separate: the cover follows its brief. Its generated
 at 320 × 180. A targeted edit moved the gold leader dot onto the belt buckle.
 - Evidence: [thumbnail brief](../projects/aerobics/thumbnail-brief.md),
   [validated output and prompt record](../projects/aerobics/review/thumbnail-validation.md)
-- Status: final saved as the sole bundle `art/modio/` PNG; no publication or build
+- Status: nothing to fold: docs/modio-thumbnail-template.md already has the brief name the character and the files to
+  read (2026-11-24); final saved as the sole bundle `art/modio/` PNG; no publication or build

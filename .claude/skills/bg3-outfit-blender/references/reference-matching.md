@@ -36,7 +36,39 @@ own centre, not the image's: the Dorothy sheet stands with its legs 1.7 cm wider
 Read sizes and angles from the photo too, where it shows the same part. On Dorothy the photo settled
 what the sheet's views disagreed on (the bows' angle and loops, 2026-11-18).
 
+**Reading a drawn sheet.** These came from the Aerobics turnaround
+(`projects/aerobics/review/stage1-plan.md`, "Measured from the sheet"):
+- **Read cut lines from pixel colours, not by eye.** Per-row runs of each garment colour, and of
+  foreground against the white, gave the cut lines to about 1 px (5 mm); eye-read 25 px grids gave
+  1–3 cm errors. Check shapes as well as positions: the measured seat coverage was much narrower than
+  the eye-read plan said.
+- **Scale each region by two landmarks of its own**, then check against a third (natural waist and crotch
+  for a torso; the strap tops then landed on HUM_F's shoulder top within 1 cm). A drawn sheet can't be
+  scaled as a whole: that one's legs are longer than HUM_F's.
+- **Scale widths by the body's at each height.** The drawn figure isn't the body: on the torso's scale it
+  was 16–21% wider at the top of the torso and 7% at the waist. Multiply each width by k(z) = the body's
+  half-width ÷ the sheet's silhouette half-width there (front and back apart), and keep heights on the
+  region's scale (`k_of` in `tools/create_aerobics_leotard.py`).
+- **Read cut lines at 5 mm steps, then fit one curve** (`close-fitting.md`, "Outlines").
+- **Compare footwear from the sheet's own elevation.** A turnaround's body views are drawn from about
+  chest height, so at the feet they look down about 18°: the top of the shoe shows, and its outline
+  stands higher than in a true side view. In an ortho side view a sneaker's vamp looked 2 cm too low; from
+  18° above it matched, and a toe raised to match the ortho view read as a box. Take lengths from the
+  side views, heights on top of a shoe from the same elevation, and proportions within one shoe from a
+  detail panel (`render_aerobics_review.py --panels=sneakers-sheet`).
+- **The comparison outline must let the body hide the garment.** A mask rendered with the body hidden
+  counted the inside of a leotard's front, seen through its open back, as outline. Render the body black
+  and the garment white, flat lit, and threshold (`tools/compare_aerobics_turnaround.py`).
+- **Blender's ortho scale spans the longer side of the frame:** the width of a landscape panel, the height
+  of a portrait one. Use scale ÷ max(width, height) when compositing. A portrait panel scaled by its
+  width put the floor 8 cm off.
+
 ## 1. Inventory the image
+
+**Work from the original file, composited on white.** An image pasted into a chat can arrive downscaled
+(1125 × 633 for an original of 1672 × 941), so ask for the original before measuring. A transparent PNG
+can hold junk colour under its clear pixels, which reads as noise until it is composited onto white.
+Strip its metadata as it enters the repo (`AGENTS.md`).
 
 Read the image at full resolution in grid crops (`photo_match.py grid --box=... --scale=2`, then 4× for
 detail) and list every feature before modelling:
@@ -216,6 +248,12 @@ natural than before" (1.0.0.7; `folds.md` has the method).
      weave, grain, mottle and wash bands. The "robust" figure is the cloth; the std and p99 add the
      seams and stitching. This is what showed Dorothy's denim grain at 2–3× the model's (felt-like),
      and that the model's look came from construction, not from the cloth's texture.
+   - **Per body region** with `scripts/nm_region.py`, which picks a HUM_F body region's faces on the
+     mod's own mesh, masks their UVs and runs `nm_bands.py` on them. Compare like with like: cloth that
+     hangs takes other folds than cloth that clings, and a region crossed by seams, boning or trims
+     measures construction, not wrinkles (`folds.md` §1).
+   - **A vanilla garment** keeps its maps in virtual textures. The extraction is in
+     `docs/outfit-art-workflow.md` §4, "A vanilla garment's virtual textures".
 4. **Render both in neutral grey** on the same body, with the same lights and cameras, NM only. Also
    compare the heights as grey: a single light hides folds that run parallel to it.
 5. **Record the facts** in `docs/third-party-mod-study.md`: the counts, the numbers, and what the user
