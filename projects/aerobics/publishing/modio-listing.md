@@ -1,6 +1,6 @@
 # Aerobics Instructor Outfit: mod.io listing
 
-**Draft for the user's review, 2026-11-23. Not published.** The model is Derethee's listing
+**Approved by the user, 2026-11-23 ("your defaults are good"). Published from the Toolkit the same day as 1.0.0.23 (mod.io ID 6549683).** The model is Derethee's listing
 (`projects/dorothy/publishing/modio-listing.md`), in the same voice: a light flavour opener, then
 plain facts, "Good to know" and "Requirements".
 
@@ -25,9 +25,12 @@ decisions are under "Review questions" at the end.
   - Type: **Equipment**
   - Equipment: **Armor**
   - Character Customisation: **Body Type 1**
-  - Races: only those seen wearing it in game (review question 1). The fit reaches female humans,
-    elves, half-elves, drow and tieflings, the same five as Derethee's Body Type 1 fit, by the
-    same race map.
+  - Races: **Human**, **Elf**, **Half-Elf**, **Drow**, **Tiefling**
+    - Body Type 1, 1.0.0.22: female humans, elves, half-elves and tieflings were checked in game
+      (the user, 2026-11-23), all three items. Drow share the elves' equipment race (Elf/Drow
+      Female, `ad21d837-…`), so they wear the same fit, as Derethee's tags have it.
+    - The tieflings' bands needed the builder's `SAME_BODY` rule; they show from 1.0.0.21
+      (`docs/validation.md`).
   - Languages: **English**
   - Add the "Patch N Tested" tag only for the patch the release was tested on.
 
@@ -106,27 +109,27 @@ For the file's changelog on mod.io:
 
 | mod.io ID | Version uploaded | Date | Live file | Public |
 | --- | --- | --- | --- | --- |
-| — | — | — | — | — |
+| 6549683 | 1.0.0.23 | 2026-11-23 | yes (the user) | yes (the user) |
 
 The mod.io ID is the `PublishHandle` the Toolkit writes into the workspace's `meta.lsx` when it
-publishes.
+publishes. The 1.0.0.23 row comes from that file and the Mods-folder pak the Toolkit wrote
+(`docs/validation.md`, "Aerobics Instructor Outfit on mod.io, 1.0.0.23"). The live file and the
+visibility were set on mod.io afterwards by the user, who reported "The mod.io page is done"
+(2026-11-23); they weren't read from mod.io here.
 
 ## Review questions
 
-1. **Races seen in game.** Which characters wore the outfit in your tests: human, elf, half-elf,
-   drow, tiefling? The tags claim only races seen. The page names all five, as Derethee's does: the
-   builder gives them the same Body Type 1 fit by the same race map, and Derethee's was seen on
-   humans, elves, tieflings and a half-elf [mine].
-2. **Existing saves.** Did the bag turn up in the Tutorial Chest of a save made before the mod was
-   installed? Derethee's did, from the same treasure table, so the page says existing saves work.
-   That is inferred until you see it.
-3. **The Underwear-slot line.** "Worn without camp clothes, they're all your character has on" is
-   there so nobody is surprised. Reword or drop it if you like [mine].
+1. **Races seen in game.** Settled (the user, 2026-11-23): "Ive examined human females, elves and
+   half-elves and tieflings and they all look correct". The tags name those four and drow, which
+   share the elves' equipment race.
+2. **Existing saves.** Settled: the user kept the default. The page says existing saves work, because
+   Derethee's bag turned up in an existing save's Tutorial Chest from the same treasure table. That is
+   inferred for this mod, not seen.
+3. **The Underwear-slot line.** Settled: kept as written.
 4. **Credits.** No one else's design is reproduced, so the only credit is a courtesy line for the
    CC0 texture scans, which the licence doesn't require [mine]. The default pink copies the values
    of Faerun Colors' Heartwarder dye preset (`projects/aerobics/review/stage1-plan.md` §12). That is
-   a colour, not an asset, so the page doesn't name it [mine]. Add it if you'd like to.
-5. **Wording.** The flavour opener, the summary and the release note are mine. Change anything you
-   like.
+   a colour, not an asset, so the page doesn't name it. Settled: kept as written.
+5. **Wording.** Settled: the opener, the summary and the release note are kept as drafted.
 6. **How the art was made.** Settled (Derethee's question 5): no listing text, note or changelog
    mentions it.

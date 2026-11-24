@@ -1150,9 +1150,12 @@ skill's `references/release.md` §3 and `docs/windows-workflow.md`, "Publish thr
   - **Publish Local 1.0.0.22:** audited 2026-11-23 (58 of 61 files identical, plus the expected three; the
     tiefling mapping is in the pak). The profile entry was raised, with a backup (`docs/validation.md`).
   - **In game on 1.0.0.22 (the user, 2026-11-23):** "The bands show on tieflings now".
+  - Then: female humans, elves, half-elves and tieflings "all look correct". The listing's race tags are set
+    (review question 1 settled).
 - **Listing:** `projects/aerobics/publishing/modio-listing.md` (draft), with `modio-description.html` built from
   it. The summary is `bundle.json`'s description, 246 characters. Six review questions.
 - **Next:**
-  1. The listing's review questions (the user).
-  2. Publish from the Toolkit, on the user's request. Then audit the uploaded pak, back it up, and record the
-     mod.io ID (`docs/windows-workflow.md`, "Release on mod.io", steps 7–11).
+  1. ~~The listing's review questions~~: all settled 2026-11-23 ("your defaults are good").
+  2. ~~Publish~~: published by the user 2026-11-23 as 1.0.0.23, mod.io ID 6549683. The uploaded pak was
+     audited (the tested 1.0.0.22 content), backed up, and the profile entry raised (`docs/validation.md`).
+  3. ~~The page on mod.io~~: done by the user 2026-11-23 ("The mod.io page is done"). The release is complete.

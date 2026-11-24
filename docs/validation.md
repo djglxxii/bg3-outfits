@@ -62,6 +62,25 @@ The earlier Linux guide's open questions about unknown glove/head/cloak/combat
 parents were resolved for the specific presets documented here. Other parents
 still need individual verification.
 
+## Aerobics Instructor Outfit on mod.io, 1.0.0.23, published 2026-11-23
+
+The user: "Published and the Toolkit is closed".
+
+- **The Toolkit's `meta.lsx`:** Version64 1.0.0.23 (36028797018963991) and `PublishHandle` 6549683, the mod.io ID. The
+  Mods-folder pak, dated 18:43, carries the same `meta.lsx`, byte for byte.
+- **Audit:** 58 of the build's 61 files are byte-identical, as on Publish Local 1.0.0.22. The differences are the
+  expected three: no top-level `.loca`, a re-saved `GUI/metadata.lsf`, and `meta.lsx`. The bands' template maps
+  Tiefling Female to the bands. So the upload is the 1.0.0.22 content tested in game, with the publish's
+  `meta.lsx`. This is the local copy the Toolkit wrote; the file mod.io serves wasn't downloaded.
+- **Profile:** the entry was raised in place to 1.0.0.23, with the handle and the meta's MD5. BG3 and the Toolkit
+  were closed. The other 38 entries are unchanged and in order.
+  - Between 18:29 and 18:47, `MoreHirelingsTieflings` left the profile; it had joined between 18:12 and 18:29.
+    This tool didn't touch it; it was most likely the in-game Mod Manager during the tiefling test.
+- **Backup** of the published pak and the profile, before a Publish Local replaces the pak:
+  `projects/aerobics/dist/deployment-backups/20261123-184756-modio-1.0.0.23/`.
+- **The page on mod.io** (steps 8–10): done by the user, 2026-11-23 ("The mod.io page is done"). Not read from
+  mod.io here.
+
 ## Aerobics Instructor Outfit Toolkit identity, 1.0.0.19, synced 2026-11-23
 
 The user created the Toolkit project `AerobicsInstructorOutfit` on 2026-11-23. The Toolkit named the module folder
@@ -126,8 +145,10 @@ both, as Derethee's did. The earlier UUID, `d85bb5d2-ab12-4513-8894-7ec36184e39e
   - **Profile:** the entry was raised in place to 1.0.0.22 with the meta's MD5. BG3 and the Toolkit were closed.
     The other entries are unchanged and in order (40 in total), and the file parses. The profile backup is in
     `projects/aerobics/dist/deployment-backups/20261123-182906/`.
-- **In game on 1.0.0.22 (the user, 2026-11-23):** "The bands show on tieflings now".
-- **Still to do:** Publish, on the user's request.
+- **In game on 1.0.0.22 (the user, 2026-11-23):** "The bands show on tieflings now". Then: "Ive examined
+  human females, elves and half-elves and tieflings and they all look correct". Drow share the elves' equipment
+  race, so the listing's tags name all five Body Type 1 races.
+- **Published** as 1.0.0.23 (see "Aerobics Instructor Outfit on mod.io, 1.0.0.23").
 
 ## Aerobics Instructor Outfit in game, 1.0.0.11, deployed 2026-11-23
 
