@@ -11,6 +11,11 @@ Run after the create_dorothy_* scripts, which rebuild their pieces and so drop t
       --python tools/skin_dorothy_outfit.py -- --body=GNO_F [--save]   (the gnome: its own rules below SMOOTH)
   blender.cmd --background reference/game/workbench/dorothy-hfl.blend --python-exit-code 1
       --python tools/skin_dorothy_outfit.py -- --body=HFL_F [--save]   (the halfling: the gnome's rules)
+  blender.cmd --background reference/game/workbench/dorothy-dwr.blend --python-exit-code 1
+      --python tools/skin_dorothy_outfit.py -- --body=DWR_F [--save]   (the dwarf: the halfling's settings,
+      and the buckle on one weight set)
+  Trials (any body): --stocking-passes=N, --vest-passes=N, --drape-blend=near,far, --one-weight=A,B,
+  --one-weight-each=A,B; without --save they change nothing.
 
 Method: references/skinning.md of the bg3-outfit-blender skill, on skinlib (review/stage1-redo-plan.md §6:
 "pieces on skin, pieces on other pieces, distance blends for frill and garters"). Kinds:
@@ -128,12 +133,17 @@ if BODY_TYPE == "HFL_F":
     # knee in a frame: run 4,198 -> 3,499 mm2, sprint 3,968 -> 3,313, walk 3,087 -> 2,621); the stocking's folds
     # inside the knee rose about 10% (run 209 -> 228 pairs) [mine].
     SMOOTH["DOR_Stockings"] = (SMOOTH["DOR_Stockings"][0], 4, 0.5)
+if BODY_TYPE == "DWR_F":
+    # The dwarf (dwarf plan stage D, 2026-11-23) starts from the halfling's tunings: her walk bends the knee as far
+    # as the halfling's (dwarf plan stage A) [mine].
+    SMOOTH["DOR_Stockings"] = (SMOOTH["DOR_Stockings"][0], 4, 0.5)
 if any(a.startswith("--stocking-passes=") for a in ARGS):   # trials of the stockings' knee smoothing
     SMOOTH["DOR_Stockings"] = (SMOOTH["DOR_Stockings"][0],
                                int(next(a for a in ARGS if a.startswith("--stocking-passes=")).split("=")[1]), 0.5)
 # The halfling (halfling plan stage D, 2026-11-22) has the gnome's skeleton and a short torso too, and takes the
 # gnome's rules: this vest zone, the cord on the shell and a knot per side.
-GNOME_RULES = BODY_TYPE in ("GNO_F", "HFL_F")
+# The dwarf (dwarf plan stage D, 2026-11-23) starts from them too: her corset is x0.77 of Body Type 1's height.
+GNOME_RULES = BODY_TYPE in ("GNO_F", "HFL_F", "DWR_F")
 if GNOME_RULES:
     # The gnome (plan stage D, 2026-11-21): her torso is about 0.6 of Body Type 1's height, so the skin's weights
     # change from Spine1 to Chest over a short span, and the vest's lower front (Body Type 1's z 1.25-1.29 by the
@@ -141,6 +151,9 @@ if GNOME_RULES:
     # studs with it. Smoothed there too, at Body Type 1's places [zone mine].
     _vest_zone = SMOOTH["DOR_Vest"][0]
     SMOOTH["DOR_Vest"] = (lambda p: _vest_zone(p) or (p.y > 0.04 and p.z < 1.33), 8, 0.5)
+if any(a.startswith("--vest-passes=") for a in ARGS):   # trials of the vest's smoothing (dwarf plan stage D)
+    SMOOTH["DOR_Vest"] = (SMOOTH["DOR_Vest"][0], int(next(a for a in ARGS if a.startswith("--vest-passes=")).split("=")[1]),
+                          0.5)
 
 # Trims inside a piece copy the piece's own outer shell at the nearest point instead of reading the skin:
 # piece: (trim region tags, shell region tags). Read off the skin, the shorts' turned hem facing and the
@@ -161,7 +174,8 @@ TRIM_FOLLOWS_SHELL = {
 # (86) and bend-forward-36 (43).
 TRIM_FOLLOWS_SHELL.update({"HUM_FS": {"DOR_Corset": ({8}, {1, 2, 3, 4, 5})},
                            "GNO_F": {"DOR_Corset": ({8}, {1, 2, 3, 4, 5})},
-                           "HFL_F": {"DOR_Corset": ({8}, {1, 2, 3, 4, 5})}}.get(BODY_TYPE, {}))
+                           "HFL_F": {"DOR_Corset": ({8}, {1, 2, 3, 4, 5})},
+                           "DWR_F": {"DOR_Corset": ({8}, {1, 2, 3, 4, 5})}}.get(BODY_TYPE, {}))
 TAIL_FROM_KNOT = (0.004, 0.030)  # bow tails: the knot's (vest) weights within 4 mm of the knot, the surface's
                                  # from 30 mm (v2: the tails settled onto the surface 5-32 mm from the knot; since
                                  # 2026-11-19 they run lifted along it, 13 mm off median) [mine]
@@ -182,10 +196,44 @@ DRAPE_BLEND = (0.002, 0.012)
 # onto the belt, and the lace, on the corset's weights down to 12 mm off the belt, went into the belt and shorts in
 # every frame (up to 270 pairs, 5.7 mm) and in side-bend-24 (107). From 25 mm it rides with the belt: 0 in her
 # sprint, run and the bends. 40 mm pulled the lace into her body (77 pairs, 3.5 mm) [25 mine].
-if BODY_TYPE == "HFL_F":
+if BODY_TYPE in ("HFL_F", "DWR_F"):   # the dwarf starts from the halfling's (dwarf plan stage D)
     DRAPE_BLEND = (0.002, 0.025)
 DRAPE_BLEND = next((tuple(float(x) for x in a.split("=", 1)[1].split(",")) for a in ARGS
                     if a.startswith("--drape-blend=")), DRAPE_BLEND)   # --drape-blend=near,far (metres): trials
+# Follow pieces that move as one rigid part: every vertex takes the source's weights under the piece's centre,
+# so the part can't bend (the skill's rule for stiff parts). --one-weight=A,B for trials (dwarf plan stage D).
+# The dwarf (dwarf plan stage D, 2026-11-23): her buckle, on the shorts' weights vertex by vertex, crossed itself
+# in every loop frame where her waist folds (walk 13 pairs, run 15, sprint 30, twist-36 21), its frame against its
+# bar. On one weight set it can't: 0 in all of them; it still touches the belt at 0.0-0.1 mm in the sprint and the
+# bends, as before. Body Types 1 and 2, the gnome and the halfling keep their released weights.
+ONE_WEIGHT = {"DOR_Buckle"} if BODY_TYPE == "DWR_F" else set()
+ONE_WEIGHT |= next((set(a.split("=", 1)[1].split(",")) for a in ARGS if a.startswith("--one-weight=")), set())
+# The same for a piece of many small rigid parts (studs): each loose part takes the source's weights under its own
+# centre. --one-weight-each=A,B for trials (dwarf plan stage D). Tried on the dwarf's studs, where the vest's lower
+# front corner folds in her sprint: the studs stopped folding (sprint 39 self-crossing pairs -> 0, depth into the
+# vest 5.4 -> 2.3 mm), but the vest bends under a rigid stud, so they crossed it in every walk and run frame (up to
+# 37 and 59 pairs, against 2) and in twist-36 (57) and side-bend-24 (31). Not used.
+ONE_WEIGHT_EACH = set()
+ONE_WEIGHT_EACH |= next((set(a.split("=", 1)[1].split(",")) for a in ARGS if a.startswith("--one-weight-each=")), set())
+
+
+def loose_parts(obj):
+    """Vertex index lists of the mesh's loose parts (connected by edges)."""
+    parent = list(range(len(obj.data.vertices)))
+
+    def find(x):
+        while parent[x] != x:
+            parent[x] = parent[parent[x]]
+            x = parent[x]
+        return x
+    for e in obj.data.edges:
+        a, b = find(e.vertices[0]), find(e.vertices[1])
+        if a != b:
+            parent[a] = b
+    parts = {}
+    for i in range(len(parent)):
+        parts.setdefault(find(i), []).append(i)
+    return list(parts.values())
 
 # name: (kind, source). Order matters: a piece's source is bound before it.
 PIECES = {
@@ -427,7 +475,20 @@ for name, (kind, src) in PIECES.items():
             w = trim_follows_shell(obj, w, *TRIM_FOLLOWS_SHELL[name])
     elif kind == "follow":
         u = Union(src)
-        w = [sl.finish(u.nearest(p)[1]) for p in V]
+        if name in ONE_WEIGHT:
+            c = sum(V, Vector()) / len(V)
+            w = [sl.finish(u.nearest(c)[1]) for _ in V]
+            print(f"OUT {name}: one weight set, the source's under its centre {dict(sorted(w[0].items()))}")
+        elif name in ONE_WEIGHT_EACH:
+            parts = loose_parts(obj)
+            w = [None] * len(V)
+            for part in parts:
+                ws = sl.finish(u.nearest(sum((V[i] for i in part), Vector()) / len(part))[1])
+                for i in part:
+                    w[i] = dict(ws)
+            print(f"OUT {name}: {len(parts)} loose parts, each on the source's weights under its centre")
+        else:
+            w = [sl.finish(u.nearest(p)[1]) for p in V]
     elif kind == "frill":
         u = Union([src])
         so = bpy.data.objects[src]                 # the blend's distance off the shorts: Body Type 1's

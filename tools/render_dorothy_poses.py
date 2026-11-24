@@ -87,6 +87,17 @@ for pose in ("rest", "walk", "stride", "sit", "crouch", "kneel"):
 VEST, VEST_SIDE = (0.11, 0.12, 1.30), (1, 0.85, 0.1)
 for pose in ("rest", "walk", "sit", "arms-down-20", "arms-forward-90", "bend-forward-36", "twist-36", "side-bend-24"):
     SHOTS[f"vestfront-{pose}"] = (pose, "DOR_Vest", VEST, VEST_SIDE, 0.36, 0.12, f"{pose}: left vest front")
+# The dwarf, stage D (2026-11-23): the vest's lower front corner with its studs, where her sprint and the bends fold
+# it, and the back of the right armhole, which her arm presses when it hangs or swings back.
+VEST_CORNER = (0.121, 0.125, 1.27)
+for pose in ("rest", "bend-forward-36", "twist-36", "side-bend-24"):
+    SHOTS[f"vestcorner-{pose}"] = (pose, "DOR_Vest", VEST_CORNER, (0.7, 1, -0.15), 0.16, 0.10,
+                                   f"{pose}: left vest corner and studs")
+for pose in ("rest", "arms-back-35", "arms-down-20"):
+    SHOTS[f"{pose}-armpit-back"] = (pose, "DOR_Vest", (-0.146, -0.04, 1.379), (-0.25, -1, 0.05), 0.30, 0.40,
+                                    f"{pose}: right armpit from behind")
+for pose in ("rest", "twist-36", "bend-forward-36"):
+    SHOTS[f"{pose}-buckle"] = (pose, "DOR_Buckle", (0.0, 0.132, 1.215), (0.0, 1, 0.1), 0.12, 0.10, f"{pose}: buckle")
 SHOTS.update({
     "sit-hip":("sit", "DOR_Shorts", (-0.13, 0.08, 1.02), (-0.55, 1, 0.45), 0.42, 0.5, "sit: right hip crease"),
     "crouch-hip": ("crouch", "DOR_Shorts", (-0.13, 0.08, 1.02), (-0.55, 1, 0.45), 0.42, 0.5,
@@ -133,8 +144,11 @@ BOOT_TARGETS = {
     # The halfling female (halfling plan stage D, 2026-11-22): carried the same way onto her refitted uppers.
     "HFL_F": {"redboot": ((0.094, 0.031, 0.078), (0.104, 0.060, 0.078), (0.076, -0.060, 0.166)),
               "laceboot": ((0.094, 0.035, 0.069), (0.104, 0.071, 0.073), (0.091, -0.064, 0.115))},
+    # The dwarf female (dwarf plan stage D, 2026-11-23): carried the same way, with the offset's height x0.72 as hers.
+    "DWR_F": {"redboot": ((0.118, 0.019, 0.111), (0.136, 0.044, 0.114), (0.110, -0.106, 0.208)),
+              "laceboot": ((0.121, 0.016, 0.100), (0.140, 0.049, 0.109), (0.112, -0.106, 0.148))},
 }[BODY_TYPE]
-K = {"HUM_FS": 1.15, "GNO_F": 0.85, "HFL_F": 0.85}.get(BODY_TYPE, 1.0)    # the boot shots' frame, with the foot's length
+K = {"HUM_FS": 1.15, "GNO_F": 0.85, "HFL_F": 0.85, "DWR_F": 1.1}.get(BODY_TYPE, 1.0)    # the boot shots' frame, with the foot's length
 for kind, upper, what in (("redboot", "DOR_RedBootUpper", "red boot"), ("laceboot", "DOR_BootUpper", "lace-up")):
     side, instep, collar = BOOT_TARGETS[kind]
     for pose in ("rest", "walk", "stride", "sit", "ankle-up-25", "ankle-down-30", "toe-off", "toes-up-40",
@@ -181,6 +195,15 @@ if "anim" in opts:
                                   f"{_pose}: right side under the arm")
         SHOTS[f"{_pose}-crotch"] = (_pose, "DOR_Shorts", (0.0, -0.01, 0.935), (0.0, 0.55, -1), 0.20, 0.12,
                                     f"{_pose}: crotch from below")
+        # The dwarf, stage D (2026-11-23): her hanging arm presses the vest's back armhole, and the buckle.
+        SHOTS[f"{_pose}-armpit-back"] = (_pose, "DOR_Vest", (-0.146, -0.04, 1.379), (-0.25, -1, 0.05), 0.30, 0.40,
+                                         f"{_pose}: right armpit from behind")
+        SHOTS[f"{_pose}-buckle"] = (_pose, "DOR_Buckle", (0.0, 0.132, 1.215), (0.0, 1, 0.1), 0.12, 0.10,
+                                    f"{_pose}: buckle")
+        SHOTS[f"vestcorner-{_pose}"] = (_pose, "DOR_Vest", VEST_CORNER, (0.7, 1, -0.15), 0.16, 0.10,
+                                        f"{_pose}: left vest corner and studs")
+        SHOTS[f"vestcornerside-{_pose}"] = (_pose, "DOR_Vest", VEST_CORNER, (1, 0.25, -0.35), 0.16, 0.10,
+                                            f"{_pose}: left vest corner from the side, below the arm")
         SHOTS[f"{_pose}-legs"] = (_pose, "DOR_Stockings", (0.07, -0.06, 0.58), (1, -0.25, 0.1), 1.0, 0.8,
                                   f"{_pose}: left side")
         hem_shots(_pose)
@@ -263,6 +286,7 @@ if BODY_TYPE != "HUM_F":
     src = {n: [o.matrix_world @ v.co for v in o.data.vertices] for n, o in zip(clothes, into.objects)}
     for o in set(bpy.data.objects) - before:
         bpy.data.objects.remove(o, do_unlink=True)
+    # The dwarf takes Body Type 2's 1.25: her corset's side seam is 285 mm round from the front (Body Type 2: 283).
     KC = {"GNO_F": 1.0, "HFL_F": 1.1}.get(BODY_TYPE, 1.25)   # the clothes' frame and near clip, wider: Body Type 2's torso and
                                  # thighs are x1.2-1.35 Body Type 1's (body-type-2-plan.md §12); the gnome's torso is
                                  # as wide as Body Type 1's and shorter, so her frames stay; the halfling's is
@@ -302,6 +326,12 @@ try:
         idx = [i for i, p in enumerate(REST[follow]) if (p - tgt).length < 0.03]
         shift = sum((posed[i] - REST[follow][i] for i in idx), Vector()) / max(1, len(idx))
         dv = Vector(d).normalized()
+        if "turn" in opts:
+            # turn=<bone>: the view turns with that bone from rest to the pose. The dwarf's sprint pitches her torso
+            # far forward (dwarf plan stage D, 2026-11-23), and a fixed front view then looks down onto her chest.
+            pb = rig.pose.bones[opts["turn"]]
+            dv = ((rig.matrix_world @ pb.matrix).to_quaternion()
+                  @ (rig.matrix_world @ pb.bone.matrix_local).to_quaternion().inverted()) @ dv
         cam.location = tgt + shift + dv * 2.0
         cam.rotation_euler = (-dv).to_track_quat("-Z", "Y").to_euler()
         cd.ortho_scale = scale

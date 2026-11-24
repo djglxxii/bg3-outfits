@@ -118,28 +118,29 @@ its plan (the skill's `references/other-bodies.md` §1). HUM_F, GNO_F and HFL_F 
 way (`projects/dorothy/review/halfling-plan.md` §3, §9); HUM_FS's figures come from its own section
 below and `body-type-2-plan.md`. "—" is not measured.
 
-| | HUM_F (Body Type 1) | HUM_FS (Body Type 2) | GNO_F | HFL_F |
-| --- | --- | --- | --- | --- |
-| Welded vertices, triangles | 8,044, 16,068 | 8,044, 16,068 | 8,044, 16,068 | 8,075, 16,130 |
-| UV positions shared with HUM_F | | — | 96% | 71% |
-| Bones | 82 | 80 (no `Shoulder_Twist_L/R`) | 82 | 82, the gnome's skeleton within 0.24 mm |
-| Body mesh height | 1.573 m | about 12% taller | 1.074 m | 1.064 m |
-| Knee joint height | 0.563 m | 0.597 m | 0.307 m | the gnome's |
-| Thigh, shin (joint to joint) | 453, 492 mm | — | 269, 238 mm | the gnome's |
-| Hips, widest | 373 mm | — | 318 mm | 383 mm |
-| Gap between the thighs, at the stocking bows | 62 mm | — | 62 mm | 48 mm |
-| Bust point, out from the centre | 65 mm | — | 69 mm | 87 mm |
-| `knees` mask ends below the knee joint | 21 mm | 36 mm | 24 mm | 7 mm |
-| Top of the `feet` mask | 0.099 m | 0.107 m | 0.089 m | 0.085 m |
-| Knee bend, most: walk / run / sprint | — / 101° / — | 66° / 95° / 117° | 73° / 142° / 142° | 90° / 138° / 145° |
-| Ankle flexed up in the run, most | 22° | — | 45° | 40° |
-| Vanilla cloth collider | 14 spheres, no arms | 14, larger hip, root and chest | 13 (no `Spine1_M`), Body Type 1's 0.15 m chest | 13, knee 0.072 m |
-| Body map from HUM_F: anchored, turned | | 92%, 1 | 93.0%, 24 (`--bone-scale`) | 93.5%, 6 (`--bone-scale`) |
-| First in game on Derethee | 1.0 | 1.1.0.3 | 1.1.0.6 | 1.1.0.10 |
+| | HUM_F (Body Type 1) | HUM_FS (Body Type 2) | GNO_F | HFL_F | DWR_F (planned) |
+| --- | --- | --- | --- | --- | --- |
+| Welded vertices, triangles | 8,044, 16,068 | 8,044, 16,068 | 8,044, 16,068 | 8,075, 16,130 | 8,044, 16,068 |
+| UV positions shared with HUM_F | | — | 96% | 71% | 70% (GNO_F's: 73%) |
+| Bones | 82 | 80 (no `Shoulder_Twist_L/R`) | 82 | 82, the gnome's skeleton within 0.24 mm | 82, her own skeleton |
+| Body mesh height | 1.573 m | about 12% taller | 1.074 m | 1.064 m | 1.225 m |
+| Knee joint height | 0.563 m | 0.597 m | 0.307 m | the gnome's | 0.372 m |
+| Thigh, shin (joint to joint) | 453, 492 mm | — | 269, 238 mm | the gnome's | 301, 304 mm; torso hip–neck 531 (HUM_F 546) |
+| Hips, widest | 373 mm | — | 318 mm | 383 mm | 428 mm (waist 281: HUM_FS's 276) |
+| Gap between the thighs, at the stocking bows | 62 mm | — | 62 mm | 48 mm | 64 mm |
+| Bust point, out from the centre | 65 mm | — | 69 mm | 87 mm | 119 mm |
+| `knees` mask ends below the knee joint | 21 mm | 36 mm | 24 mm | 7 mm | 29 mm |
+| Top of the `feet` mask | 0.099 m | 0.107 m | 0.089 m | 0.085 m | 0.108 m; feet 274 × 114 mm (HUM_F 248 × 89) |
+| Knee bend, most: walk / run / sprint | — / 101° / — | 66° / 95° / 117° | 73° / 142° / 142° | 90° / 138° / 145° | 89° / 101° / 132° |
+| Ankle flexed up in the run, most | 22° | — | 45° | 40° | 28° |
+| Vanilla cloth collider | 14 spheres, no arms | 14, larger hip, root and chest | 13 (no `Spine1_M`), Body Type 1's 0.15 m chest | 13, knee 0.072 m | 13, chest 0.20 m, hip 0.158, knee 0.10 (`11e45752-…`) |
+| Body map from HUM_F: anchored, turned | | 92%, 1 | 93.0%, 24 (`--bone-scale`) | 93.5%, 6 (`--bone-scale`) | 88.7%, 16 (`--bone-scale`); from GNO_F 94.2%, 0 |
+| First in game on Derethee | 1.0 | 1.1.0.3 | 1.1.0.6 | 1.1.0.10 | — |
 
 Loops sampled every 1/30 s; the gnome plan's own sampling gave her run 140°. Next, the user plans
 dwarf, githyanki and half-orc females (2026-11-22): add a column for each and fill every row before
-its plan. A female half-orc reaches the HUM_FS mesh through `DefaultParent` today and clips badly,
+its plan. DWR_F was measured for `projects/dorothy/review/dwarf-plan.md` §3 and §5 (2026-11-23): Body
+Type 1's torso length with Body Type 2's girth, legs about two-thirds of Body Type 1's, feet larger. A female half-orc reaches the HUM_FS mesh through `DefaultParent` today and clips badly,
 because her body isn't Human Strong Female's (Derethee 1.1.0.3, `docs/validation.md`).
 
 ### Body Type 2 (HUM_FS) against HUM_F

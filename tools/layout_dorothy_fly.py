@@ -31,9 +31,15 @@ So, on the refitted workbench:
   takes the belt's scale, not the body's: one scale per piece made her buckle x1.127 with her girth (the belt's
   length) while the belt kept Body Type 1's height, and it sank 0.07 mm into the belt (16 crossing pairs).
 
+- With --loop-widths (dwarf plan, C1, 2026-11-23; off unless named), each belt loop goes back to its Body Type 1 width
+  across the belt: scaled about its own centre along the belt's horizontal tangent there. The refit stretches the loops
+  round the waist with the body: on the female dwarf (waist 281 mm wide; Body Type 1 208) the front loops came out
+  15.4 mm across against 12.1 (halfling 13.3, Body Type 2 12.2). Belt loops are sewn trim, so they keep their size, as
+  the hardware does. Over 12-15 mm of belt the narrowing moves no point off the belt by more than its curve's sagitta.
+
   blender.cmd --background reference/game/workbench/dorothy-gno.blend --python-exit-code 1
       --python tools/layout_dorothy_fly.py -- --source=reference/game/workbench/dorothy.blend --scale=0.852
-      [--buckle-to-belt] [--save]
+      [--buckle-to-belt] [--loop-widths] [--save]
 """
 import shutil
 import sys
@@ -78,7 +84,7 @@ def tris_of(o):
 
 src_path = Path(opts["source"])
 src_path = src_path if src_path.is_absolute() else ROOT / src_path
-names = ["DOR_Shorts", "DOR_Buttons", "DOR_Belt", "DOR_Buckle"]
+names = ["DOR_Shorts", "DOR_Buttons", "DOR_Belt", "DOR_Buckle", "DOR_BeltLoops"]
 with bpy.data.libraries.load(str(src_path), link=False) as (lib, into):
     into.objects = list(names)
 src = dict(zip(names, into.objects))
@@ -275,6 +281,35 @@ if "--buckle-to-belt" in ARGS:
           f" {np.round(np.ptp(K_src, 0) * 1000, 1)}); over the belt {gap_src * 1000:.2f} mm as on Body Type 1"
           f" (lifted {k_lift * 1000:.2f})")
 
+# --- the belt loops (--loop-widths) ---------------------------------------------------------------------------------
+lp = bpy.data.objects["DOR_BeltLoops"]
+LP_now = world(lp)
+LP_new = LP_now
+if "--loop-widths" in ARGS:
+    LP_src = world(src["DOR_BeltLoops"])
+    if LP_src.shape != LP_now.shape:
+        raise SystemExit("the belt loops' topology differs from Body Type 1's")
+    l_tris_, _ = tris_of(belt)
+    b_now_, b_src_ = rb.Surface(world(belt), l_tris_), rb.Surface(world(src["DOR_Belt"]), l_tris_)
+
+    def across(surf, c):
+        _, _, _, fn = surf.nearest(c[None])
+        t = np.cross([0.0, 0.0, 1.0], fn[0])
+        return t / np.linalg.norm(t)
+    LP_new = LP_now.copy()
+    l_groups, _ = rb.rigid_groups(LP_now, np.array([tuple(e.vertices) for e in lp.data.edges]))
+    widths = []
+    for g in l_groups:
+        idx = np.concatenate(g) if isinstance(g, list) else np.asarray(g)
+        c, c0 = LP_now[idx].mean(0), LP_src[idx].mean(0)
+        t, t0 = across(b_now_, c), across(b_src_, c0)
+        a = (LP_now[idx] - c) @ t
+        w, w0 = np.ptp(a), np.ptp((LP_src[idx] - c0) @ t0)
+        LP_new[idx] = LP_now[idx] - (1.0 - w0 / w) * a[:, None] * t[None]
+        widths.append((round(float(np.degrees(np.arctan2(c[0], c[1])))), round(w * 1000, 1), round(w0 * 1000, 1)))
+    print("OUT belt loops across the belt (angle round the waist, mm -> Body Type 1's):",
+          [f"{a:+d} deg {w} -> {w0}" for a, w, w0 in sorted(widths)])
+
 # --- checks -----------------------------------------------------------------------------------------------------------
 b_tris, _ = tris_of(buttons)
 checks = {
@@ -290,10 +325,12 @@ for name, o in (("shorts", None), ("belt", belt), ("buckle", buckle)):
     n0 = len(rb.tree_of(B_now, b_tris).overlap(rb.tree_of(*a0_)))
     n1 = len(rb.tree_of(B_new, b_tris).overlap(rb.tree_of(*a1_)))
     checks[f"buttons x {name}"] = (n0, n1)
-lp = bpy.data.objects["DOR_BeltLoops"]
 lt_, _ = tris_of(lp)
-checks["shorts x loops"] = (len(rb.tree_of(G, tris).overlap(rb.tree_of(world(lp), lt_))),
-                            len(rb.tree_of(new, tris).overlap(rb.tree_of(world(lp), lt_))))
+checks["shorts x loops"] = (len(rb.tree_of(G, tris).overlap(rb.tree_of(LP_now, lt_))),
+                            len(rb.tree_of(new, tris).overlap(rb.tree_of(LP_new, lt_))))
+checks["loops x belt"] = (len(rb.tree_of(LP_now, lt_).overlap(rb.tree_of(world(belt), tris_of(belt)[0]))),
+                          len(rb.tree_of(LP_new, lt_).overlap(rb.tree_of(world(belt), tris_of(belt)[0]))))
+checks["loops self"] = (rb.self_crossings(LP_now, lt_), rb.self_crossings(LP_new, lt_))
 for o in (bpy.data.objects["DOR_ShortsLace"], bpy.data.objects["DOR_Garters"], belt):
     ot, _ = tris_of(o)
     checks[f"shorts x {o.name[4:]}"] = (len(rb.tree_of(G, tris).overlap(rb.tree_of(world(o), ot))),
@@ -301,8 +338,8 @@ for o in (bpy.data.objects["DOR_ShortsLace"], bpy.data.objects["DOR_Garters"], b
 k_tris, _ = tris_of(buckle)
 for o in (belt, lp, shorts):
     ot, _ = tris_of(o)
-    a0_ = (G, tris) if o is shorts else (world(o), ot)
-    a1_ = (new, tris) if o is shorts else (world(o), ot)
+    a0_ = (G, tris) if o is shorts else (LP_now, ot) if o is lp else (world(o), ot)
+    a1_ = (new, tris) if o is shorts else (LP_new, ot) if o is lp else (world(o), ot)
     checks[f"buckle x {o.name[4:]}"] = (len(rb.tree_of(K_now, k_tris).overlap(rb.tree_of(*a0_))),
                                         len(rb.tree_of(K_new, k_tris).overlap(rb.tree_of(*a1_))))
 checks["buckle x buttons"] = (len(rb.tree_of(K_now, k_tris).overlap(rb.tree_of(B_now, b_tris))),
@@ -313,6 +350,7 @@ print("OUT crossing pairs, refit -> laid out:", {k: f"{a} -> {b}" for k, (a, b) 
 put(shorts, new)
 put(buttons, B_new)
 put(buckle, K_new)
+put(lp, LP_new)
 for o in into.objects:
     bpy.data.objects.remove(o)
 if SAVE:

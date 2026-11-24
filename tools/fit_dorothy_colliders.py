@@ -29,7 +29,8 @@ the leg spheres, kept the L: the body's set adds to the visual's.)
 - body [default HUM_F]: the body in the open scene (`<body>_NKD_Body_A_Mesh`), whose glTF under
   reference/game/bodies/ gives the game's bone frames. Body Type 2 (2026-11-20) runs on dorothy-fs.blend with
   body=HUM_FS; its skeleton has no Shoulder_Twist bones, which the upper arm's skin owners then just lack.
-  The gnome (GNO_F, 2026-11-21) runs on dorothy-gno.blend, the halfling (HFL_F, 2026-11-22) on dorothy-hfl.blend.
+  The gnome (GNO_F, 2026-11-21) runs on dorothy-gno.blend, the halfling (HFL_F, 2026-11-22) on dorothy-hfl.blend,
+  the dwarf (DWR_F, 2026-11-23) on dorothy-dwr.blend.
 - bulge_mm [default off]: grow a sphere until no skin in the end tenth of a capsule it ends stands further
   out of the capsule than this. Body Type 2's deltoid stood 11.6 mm out of its fitted shoulder sphere (Body
   Type 1's 5.5), and in the cloth preview the raised arm took the shoulder tails 4.7 mm in (stage E,
@@ -39,6 +40,9 @@ the leg spheres, kept the L: the body's set adds to the visual's.)
   gnome plan stage E). The halfling's stands 6.6 mm out and meets it as fitted too. In the preview her raised arm
   then takes the shoulder tails 3.0 mm in (4 vertices); bulge_mm=3 (+3.6 mm) clears it but flares the tails'
   ends at rest (halfling plan stage E).
+  The dwarf's deltoid stands about 11.6 / 11.9 mm out, as Body Type 2's, so the rule grows her shoulder spheres
+  3.6 / 3.9 mm (71.4 -> 75.0 mm). As fitted, her raised arm takes the tails 3.8 mm in (25 vertices); grown, it
+  clears (dwarf plan stage E).
 - out: written as the builder reads it, {"bodies": {body: {"spheres": [...]}}}. An existing file keeps its
   other bodies, so one file serves every body; its pad and limbs must then match.
 Writes the spheres in the game's bone frames (tools/cloth_colliders.py), for the builder.

@@ -4,11 +4,12 @@ vanilla boots.
 Run after tools/create_dorothy_boots.py, which rebuilds the pieces and so drops their weights:
 
   blender.cmd --background reference/game/workbench/dorothy.blend --python-exit-code 1
-      --python tools/skin_dorothy_boots.py -- [--save] [--copy-only] [--body=HUM_FS|GNO_F|HFL_F]
+      --python tools/skin_dorothy_boots.py -- [--save] [--copy-only] [--body=HUM_FS|GNO_F|HFL_F|DWR_F]
 
 (--body=HUM_FS weights the boots refitted to Body Type 2, reference/game/workbench/dorothy-fs.blend, from
 that body, --body=GNO_F those refitted to the gnome female, dorothy-gno.blend, and --body=HFL_F those refitted to the
-halfling female, dorothy-hfl.blend; see BODY_TYPE below.)
+halfling female, dorothy-hfl.blend, and --body=DWR_F those refitted to the dwarf female, dorothy-dwr.blend; see
+BODY_TYPE below.)
 
 (--copy-only skips the lacing fit below and copies the upper's weights, for comparison.)
 
@@ -98,6 +99,8 @@ LEG_SCALE = (1.0, 0.0, 0.0)      # (k, z0, z1): the leg weights' share of the bl
 EYELET_SMOOTH = 0.0              # eyelet weights averaged over this (Gaussian sigma; 0: none)
 PAIR_SMOOTH = 0.0                # eyelet parts closer than refit_to_body.RIGID_GROUP (a hook and its washer)
                                  # average their weights over this, within their group only (0: none)
+UPPER_SMOOTH = (0.0, 0.0, 0.0)   # (sigma, z0, z1): the upper's weights averaged over sigma between z0 and z1,
+                                 # faded over 10 mm outside (0: as copied)
 BODY_TYPE = next((a.split("=", 1)[1] for a in ARGS if a.startswith("--body=")), "HUM_F")
 if BODY_TYPE == "HUM_FS":
     # Body Type 2 (2026-11-20): the boots were refitted by tools/refit_to_body.py, which keeps the sole and
@@ -150,10 +153,32 @@ elif BODY_TYPE == "HFL_F":
     # ring (0.085) and 0.110, where her front skin is all Knee (0.99) [measured]. Copying the hidden foot's skin
     # instead crumpled the laces in that flex (self 822 pairs; smoothed over 8-14 mm, 784-1096) (plan §10).
     LEG_SCALE = (0.73, 0.085, 0.110)
+elif BODY_TYPE == "DWR_F":
+    # Dwarf female (2026-11-23): refitted with Larian's sole x0.72, the upper brought down with it, and the shaft on
+    # her own leg heights smoothed over 50 mm (refit_to_body.py --foot-height=0.72:sole --shaft-heights=leg:0.05;
+    # dwarf plan section 12). The blends are again Body Type 1's values read off the refitted upper at the same
+    # vertices [derived]; the back ones sit lower with her 48 mm platform. The front blend's top, 0.093, sits below
+    # her seam ring (0.108). The ball blend's widths x1.09, her foot fit's length [mine]. LEG_TOP is Body Type 1's
+    # 0.30 at the same share of her shin [derived]. PAIR_SMOOTH as the gnome's, for her hooks x0.95 [mine].
+    BALL_HALF, BALL_SHIFT = 0.038, 0.005
+    BLEND, BLEND_BACK, BLEND_TOP_BACK = (0.068, 0.093), 0.055, 0.113
+    Y_BACK, Y_FRONT = -0.040, 0.002
+    PAIR_SMOOTH = 0.006
+    LEG_TOP = 0.21
+    # Above the front blend the upper copies her leg, whose Knee share climbs from 0.48 at her seam ring (0.108) to
+    # 0.96 by 0.125. With her lacing squeezed into that band (x0.59), the bend folded the lacing on itself in every
+    # ankle flex of 25 degrees or more: 1,748 crossing pairs at ankle-up-25, 1,995 in her sprint at 0.2 s, 10,902 over
+    # the 54 poses, all at rest heights 104-126 mm [measured]. Averaged over 10 mm there, and the laces over 8 mm:
+    # 163 and 185, 3,961 over the poses, 1,819 of them in her sprint's first frame, whose 49-degree flex pushes
+    # Larian's own dwarf boots 13-30 mm into her leg (dwarf plan section 12) [measured]. 8 mm on the upper alone
+    # left 1,006 at 0.5 s; 12-16 mm added crossings in every other frame [measured].
+    UPPER_SMOOTH = (0.010, 0.095, 0.140)
+    LACE_SMOOTH = 0.008
 elif BODY_TYPE != "HUM_F":
     raise SystemExit(f"no blend values for body {BODY_TYPE}")
 BODY = f"{BODY_TYPE}_NKD_Body_A_Mesh"
-for _a in ARGS:                  # tuning overrides for pose tests: --ball-half=, --blend-top-back=, --blend-front=, --lace-smooth=, --leg-scale=k,z0,z1
+for _a in ARGS:                  # tuning overrides for pose tests: --ball-half=, --blend-top-back=, --blend-front=, --lace-smooth=, --leg-scale=k,z0,z1,
+                                 # --upper-smooth=sigma,z0,z1
     if _a.startswith("--lace-smooth="):
         LACE_SMOOTH = float(_a.split("=", 1)[1])
     elif _a.startswith("--ball-half="):
@@ -168,6 +193,8 @@ for _a in ARGS:                  # tuning overrides for pose tests: --ball-half=
         BLEND = tuple(float(v) for v in _a.split("=", 1)[1].split(","))
     elif _a.startswith("--leg-scale="):
         LEG_SCALE = tuple(float(v) for v in _a.split("=", 1)[1].split(","))
+    elif _a.startswith("--upper-smooth="):
+        UPPER_SMOOTH = tuple(float(v) for v in _a.split("=", 1)[1].split(","))
 
 rig = bpy.data.objects[RIG]
 body = bpy.data.objects[BODY]
@@ -215,6 +242,16 @@ def boot_weights(p):
 upper = bpy.data.objects[UPPER]
 uv = sl.world_verts(upper)
 uw = [boot_weights(p) for p in uv]
+if UPPER_SMOOTH[0] > 0:          # the upper's weights averaged over sigma between z0 and z1, faded over 10 mm outside
+    _sm = sl.spatial_smooth(uv, uw, UPPER_SMOOTH[0])
+    _n = 0
+    for _i, _p in enumerate(uv):
+        _f = smooth((_p.z - UPPER_SMOOTH[1] + 0.01) / 0.01) * (1.0 - smooth((_p.z - UPPER_SMOOTH[2]) / 0.01))
+        if _f > 0:
+            uw[_i] = finish(add(add({}, uw[_i], 1.0 - _f), _sm[_i], _f))
+            _n += 1
+    print(f"OUT {UPPER}: {_n} vertices take weights averaged over {UPPER_SMOOTH[0] * 1000:.0f} mm "
+          f"between {UPPER_SMOOTH[1]:.3f} and {UPPER_SMOOTH[2]:.3f} m")
 upper.data.calc_loop_triangles()
 utris = [tuple(t.vertices) for t in upper.data.loop_triangles]
 

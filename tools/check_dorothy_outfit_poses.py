@@ -6,7 +6,8 @@
 body=HUM_FS checks the Body Type 2 workbench (dorothy-fs.blend, tools/refit_to_body.py): its body, and the
 stocking-fold heights raised by 9.4 mm, the difference in where the visible leg starts (95.4 vs 104.8 mm). body=GNO_F checks the gnome workbench
 (dorothy-gno.blend): her seam threshold 0.12 m, and the stocking fold ring found by topology (below). body=HFL_F
-checks the halfling workbench (dorothy-hfl.blend) the same way.
+checks the halfling workbench (dorothy-hfl.blend) the same way, body=DWR_F the dwarf's (dorothy-dwr.blend) with
+a seam threshold of 0.14 m.
 
 - check_garment on the fifteen v2 pieces joined (structure, weights, rest fit), no poses;
 - per pose: vertices > 1.5 mm inside the visible body (the body minus the knees/shins masks, doubles
@@ -47,12 +48,14 @@ rig = bpy.data.objects["Armature"]
 BODY_TYPE = opts.get("body", "HUM_F")
 body = bpy.data.objects[f"{BODY_TYPE}_NKD_Body_A_Mesh"]
 FOLD_Z, SEAM_Z = {"HUM_F": (0.0875, 0.13), "HUM_FS": (0.0969, 0.1394), "GNO_F": (None, 0.12),
-                  "HFL_F": (None, 0.12)}[BODY_TYPE]
+                  "HFL_F": (None, 0.12), "DWR_F": (None, 0.14)}[BODY_TYPE]
 # GNO_F: her feet region starts at 0.089 m (Body Type 1: 0.099). Her stocking's fold ring tilts over 8 mm
 # (0.073-0.081 m), so no height picks it: it is taken as the ring next to the stocking's open lower edge,
 # which on Body Type 1 is exactly the z < 0.0875 set (80 vertices).
 # HFL_F (halfling plan, C1, 2026-11-22): the gnome's skeleton and the same carried stocking; her feet region starts
 # at 0.085 m, so the gnome's settings apply.
+# DWR_F (dwarf plan, C1, 2026-11-23): her shins mask ends at 90-110 mm over the ankle (Body Type 1: 90-100 mm, under its
+# 0.13), so her seam threshold is 0.14; the stocking's fold ring is found by topology, as on the gnome.
 sc = bpy.context.scene.collection
 
 
@@ -248,7 +251,7 @@ try:
             EXPOSE_ZONE = [(k, c) for k, (c, nrm, ar) in enumerate(binfo)
                            if ar > 0 and stree.ray_cast(c + nrm * 1e-4, nrm, 0.025)[0] is not None]
             print(f"OUT skin the stockings cover at rest: {len(EXPOSE_ZONE)} triangles")
-        expo = {}
+        expo, other_at = {}, []
         for k, c0 in EXPOSE_ZONE:
             c, nrm, ar = binfo[k]
             if stree.ray_cast(c + nrm * 1e-4, nrm, 0.03)[0] is None:
@@ -257,7 +260,10 @@ try:
                 e = expo.setdefault(key, [0, 0.0])
                 e[0] += 1
                 e[1] += ar * 1e6
+                if key.endswith(":other"):
+                    other_at.append(tuple(round(x, 3) for x in c0))
         res["skin_exposed_mm2"] = {k: (n, round(a, 1)) for k, (n, a) in sorted(expo.items())}
+        res["skin_exposed_other_at"] = other_at[:8]    # rest places outside the knee band (dwarf plan stage D)
         FV, FT = evaluated(body, dg)
         holes, hole_at = 0.0, []
         for k in NEAR_ANKLE:

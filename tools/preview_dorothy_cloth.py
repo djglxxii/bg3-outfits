@@ -42,6 +42,8 @@ on where the cloth takes it before a build.
   workbench, same meshes), plus the same offset, framed as render_dorothy_poses.py does [mine]: x1.25, the
   gnome (GNO_F, gnome plan stage E, 2026-11-21) x1.0, with her own vanilla set (GNO_F_NKD_Body_ClothCollider),
   and the halfling (HFL_F, halfling plan stage E, 2026-11-22) x1.1, with hers (HFL_F_NKD_Body_ClothCollider).
+  The dwarf (DWR_F, dwarf plan stage E, 2026-11-23) takes Body Type 2's x1.25 (her torso is as wide), with her
+  own set (DWR_F_NKD_Body_ClothCollider).
 - anim_idle [default off] (gnome plan stage E, 2026-11-21): a static pose "gameidle" taken from a game animation
   (tools/anim_poses.py) at the given time (default 0 s), held still like "idle", with shots of both shoulders.
   The stand-in idle matches Body Type 1's standing idle (upper arm 76-78 degrees below level) and the gnome's
@@ -84,6 +86,7 @@ BODY_BANK, BODY_COLLIDER = {     # the body's own set (local game data)
     "HUM_FS": (_HUMANS / "[PAK]_FemaleStrong_Body/_merged.lsx", "3a2117ae-6a3b-3afb-1249-8d894e45f6b6"),
     "GNO_F": (_HUMANS.parent / "Gnomes/[PAK]_Female_Body/_merged.lsx", "9b7be97b-9415-ba19-1bff-08dd0aa4a3fb"),
     "HFL_F": (_HUMANS.parent / "Halflings/[PAK]_Female_Body/_merged.lsx", "a432994f-aa4d-a5b6-a027-ac66ab0900ff"),
+    "DWR_F": (_HUMANS.parent / "Dwarves/[PAK]_Female_Body/_merged.lsx", "11e45752-2461-7620-717d-75c527e448f0"),
 }[BODY_TYPE]
 TAIL_REGION = 4
 ALL_BOWS = ("DOR_StockingBows", "DOR_VestBows")
@@ -450,8 +453,9 @@ def snap(path):
     print("OUT", path)
 
 
-# (centre height, frame) in m [mine]; the halfling is 1.064 m tall, the gnome 1.074
-OVERVIEW = {"GNO_F": (0.58, 1.33), "HFL_F": (0.58, 1.33)}.get(BODY_TYPE, (0.85, 1.95))
+# (centre height, frame) in m [mine]; the halfling is 1.064 m tall, the gnome 1.074, the dwarf 1.225 (her
+# frame is the halfling's in proportion)
+OVERVIEW = {"GNO_F": (0.58, 1.33), "HFL_F": (0.58, 1.33), "DWR_F": (0.67, 1.53)}.get(BODY_TYPE, (0.85, 1.95))
 
 
 def overview(config):

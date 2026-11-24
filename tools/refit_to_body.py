@@ -77,13 +77,17 @@ How a vertex moves (the method: .claude/skills/bg3-outfit-blender/references/oth
   height over the rim grows by the foot's own height ratio. From --foot-blend's first height to its
   second (original z) a smoothstep hands over to the body's field, which carries the shaft with the leg.
   --foot-height=k scales every height by k instead, sole and heel included, as Larian's gnome boots do
-  (about x0.6). A gnome's foot is as tall as Body Type 1's, so --foot-clear=collection:piece+piece then
+  (about x0.6); --foot-height=k:sole scales only the sole and heel, and the upper comes down with them over
+  the 5 cm above the rim (sole_drop), for a foot taller than the source's (a dwarf's, x1.11). A gnome's foot is as tall as Body Type 1's, so --foot-clear=collection:piece+piece then
   pushes each upper out (keep_off) until it keeps its source gaps over the body and over the pieces named
   (the stockings), held at the sole's rim; the pieces carried on the upper follow it (gnome stage B,
   2026-11-21: the lace-up's front had sat up to 10 mm inside her stocking). Dead end: carrying them on the
   upper's shape before the push and moving them by the same field, as the clothes' layers are, made the
   lacing worse (eyelets x facings 386 crossing pairs, laces x eyelets 310; carried on the pushed upper 107
   and 100): the push changes too fast over the few millimetres between the layers' nearest body points.
+- --shaft-heights=leg gives the footwear above the foot blend the body's own heights, ring by ring
+  (leg_heights), in place of the field's, so a shaft that bridges the ankle's crease squeezes evenly; x and y
+  still follow the field (dwarf stage B, 2026-11-23).
 - --untangle=piece,... relaxes folds a refit makes where the body map collapses (untangle): the gnome map's
   six crotch slivers folded each of the shorts' leg panels over itself (10 crossing pairs, gnome stage C1,
   2026-11-21). It runs before the body lift and the gap floor, which put the clearance back.
@@ -104,7 +108,7 @@ How a vertex moves (the method: .claude/skills/bg3-outfit-blender/references/oth
       --carriers=DOR_BootFacings:DOR_BootUpper,DOR_BootLaces:DOR_BootUpper,DOR_BootEyelets:DOR_BootFacings
       --foot=DOR_Footwear:DOR_BootSole,DOR_RedBoots:DOR_RedBootSole [--foot-blend=0.10,0.17]
       --drop=DOR_Garment_v1,DOR_Guides --out=reference/game/workbench/dorothy-fs.blend
-      [--report=<json>] [--rigid-scale=local|piece] [--foot-height=0.6] [--foot-clear=DOR_Footwear:DOR_Stockings]
+      [--report=<json>] [--rigid-scale=local|piece[:<collection>+<collection>]] [--foot-height=0.6[:sole]] [--shaft-heights=leg[:0.03]] [--foot-clear=DOR_Footwear:DOR_Stockings]
       [--foot-clear-sigma=<m>] [--foot-clear-passes=<n>] [--untangle=DOR_Shorts]
       [--carriers=...,DOR_BeltLoops:DOR_Belt+DOR_Shorts]
 """
@@ -136,9 +140,20 @@ WIDTH_HOLD = 1e-3               # keep_widths: weight holding each vertex at the
 GAP_FLOOR = 0.001               # a gap floor is the source's smallest gap for the pair, this at most [mine]
 FLOOR_MAX = 0.0015              # ...and a vertex or part moves out by this at most [mine]
 NEAR = 0.008                    # vertices this close over a surface on the source body count for its gap
-FOOT_HEIGHT = float(opts["foot-height"]) if "foot-height" in opts else None   # --foot-height=k: footwear
+_FH, _, _FH_MODE = opts.get("foot-height", "").partition(":")
+FOOT_HEIGHT = float(_FH) if _FH else None   # --foot-height=k: footwear
                                 # heights scale by k, sole and heel included, as Larian's gnome boots shrink
-                                # about x0.6 in height (gnome plan §9); without it the sole keeps its height
+                                # about x0.6 in height (gnome plan §9); without it the sole keeps its height.
+FOOT_HEIGHT_SOLE = _FH_MODE == "sole"   # --foot-height=k:sole: the boot is refitted as without the option, then
+                                # the sole and heel scale by k and the upper comes down with them by the sole's
+                                # loss at its rim, fading out over FOOT_SOLE_FADE above it (sole_drop). A dwarf's
+                                # foot is x1.11 as tall as Body Type 1's: every height x0.72 sank the lace-up's
+                                # instep 29 mm into it, and the 30 mm push spread its lacing from 23 to 58 mm
+                                # apart. Scaling only under the rim and blending to the shaft above turned the
+                                # upper over on itself in the blend (10-133 edges) (dwarf plan §12, 2026-11-23)
+FOOT_SOLE_FADE = 0.05           # --foot-height=k:sole: the upper's drop fades out over this above the rim [mine]
+if _FH_MODE not in ("", "sole"):
+    raise SystemExit(f"--foot-height={opts['foot-height']}: use k or k:sole")
 OVER_COS = 0.9                  # keep_off: a point is over an open surface where its offset is this close to
                                 # the face's normal (its nearest point inside a face, not on the edge) [mine]
 FOOT_HOLD = (0.005, 0.025)      # --foot-clear's push: none this far over the sole's rim (original heights),
@@ -149,11 +164,58 @@ CARRY_BLEND = 0.001             # several carriers: weights exp(-distance / this
 SEAM_X = 1e-4                   # vertices this close to x = 0 on the source lie on the centre line
 PLANE_X = 1e-5                  # ... and this close lie on the mirror plane (check_garment's UV-island rule)
 UNTANGLE = set(filter(None, opts.get("untangle", "").split(",")))   # --untangle=piece,...: relax new folds
-RIGID_SCALE = opts.get("rigid-scale")   # --rigid-scale=local|piece: hardware and ribbon widths shrink
-                                # evenly with the body around them (the gnome plan's option b, 2026-11-21);
-                                # without it they keep their size, as on Body Type 2
+RIGID_SCALE, _, _RS_IN = opts.get("rigid-scale", "").partition(":")   # --rigid-scale=local|piece[:coll+coll]:
+RIGID_SCALE = RIGID_SCALE or None       # hardware and ribbon widths shrink evenly with the body around them (the
+                                        # gnome plan's option b, 2026-11-21); without it they keep their size, as on
+                                        # Body Type 2. With collections named, only their pieces scale: the dwarf's
+                                        # boots scale their eyelets while her clothes keep Body Type 1's hardware
+                                        # (dwarf plan §9, 2026-11-23)
+RIGID_SCALE_IN = set(filter(None, _RS_IN.split("+")))
 if RIGID_SCALE not in (None, "local", "piece"):
     raise SystemExit(f"--rigid-scale={RIGID_SCALE}: use local or piece")
+
+
+SHAFT_HEIGHTS, _, _SH_SIGMA = opts.get("shaft-heights", "").partition(":")   # --shaft-heights=leg[:sigma]:
+SHAFT_HEIGHTS = SHAFT_HEIGHTS or None                                       # see leg_heights
+SHAFT_SIGMA = float(_SH_SIGMA) if _SH_SIGMA else 0.0
+if SHAFT_HEIGHTS not in (None, "leg"):
+    raise SystemExit(f"--shaft-heights={SHAFT_HEIGHTS}: use leg[:sigma]")
+
+
+def leg_heights(a, b, step=0.005, top=0.50, sigma=0.0):
+    """--shaft-heights=leg: one height map for the footwear above the foot blend, the body's own, ring by ring:
+    the median target height of the map's leg pairs in each `step` of source height, smoothed over three steps
+    and kept rising. The body's field, read off the nearest body point, changes abruptly where a boot stands
+    off the leg: the lace-up's front bridges the ankle's crease 20-30 mm out, and on the dwarf the field put
+    27 mm of its lacing (0.124-0.149 m) into 7 mm, so the laces crossed themselves (268 pairs). Her body's own
+    map is no better at the ankle: 0.10-0.12 m goes into 6 mm (x0.3), and the laces crossed themselves in
+    728 pairs. A boot is stiff, so with sigma the map is smoothed over that much source height (a Gaussian,
+    the ends extended in a straight line): the shaft squeezes about evenly from the foot's top to its own top
+    (dwarf plan §12, 2026-11-23). Returns (source heights, target heights) for np.interp."""
+    m = (np.abs(a[:, 0]) > 0.03) & (a[:, 2] < top)
+    zs, ws = [], []
+    for lo in np.arange(0.0, top, step):
+        k = m & (a[:, 2] >= lo) & (a[:, 2] < lo + step)
+        if k.sum() >= 5:
+            zs.append(float(np.median(a[k, 2])))
+            ws.append(float(np.median(b[k, 2])))
+    zs, ws = np.array(zs), np.array(ws)
+    ws = np.convolve(np.r_[ws[0], ws, ws[-1]], np.ones(3) / 3, "valid")
+    if sigma > 0:
+        grid = np.arange(zs[0] - 3 * sigma, zs[-1] + 3 * sigma + step / 2, step / 2)
+        lo, hi = np.polyfit(zs[:6], ws[:6], 1), np.polyfit(zs[-6:], ws[-6:], 1)
+        g = np.interp(grid, zs, ws)
+        g = np.where(grid < zs[0], np.polyval(lo, grid), np.where(grid > zs[-1], np.polyval(hi, grid), g))
+        k = np.exp(-0.5 * ((np.arange(-3 * sigma, 3 * sigma + step / 4, step / 2)) / sigma) ** 2)
+        g = np.convolve(g, k / k.sum(), "same")
+        inside = (grid >= zs[0]) & (grid <= zs[-1])
+        zs, ws = grid[inside], g[inside]
+    return zs, np.maximum.accumulate(ws)
+
+
+def rigid_scale_for(cname):
+    """The --rigid-scale mode for a piece in collection `cname`: every collection unless some are named."""
+    return RIGID_SCALE if not RIGID_SCALE_IN or cname in RIGID_SCALE_IN else None
 
 
 def path_opt(key):
@@ -780,7 +842,7 @@ class Foot:
     def apply(self, p, rim, keep_z=False):
         out = np.empty_like(p)
         out[:, :2] = self.xy(p)
-        if FOOT_HEIGHT is not None:            # --foot-height=k: every height, sole included, times k
+        if FOOT_HEIGHT is not None and not FOOT_HEIGHT_SOLE:   # --foot-height=k: every height times k
             out[:, 2] = FOOT_HEIGHT * p[:, 2]
             return out
         r = rim(p)
@@ -792,6 +854,28 @@ class Foot:
         return (f"x' = {ax:.4f} x {bx:+.4f} y {cx:+.4f}, y' = {ay:.4f} x {by:+.4f} y {cy:+.4f} (left foot; "
                 f"the right mirrored), heights over the rim x {self.kz:.3f}; {self.kept} of {self.pairs} pairs, "
                 f"residual median {self.residual_mm[0]:.2f} mm, 95% {self.residual_mm[1]:.2f} mm")
+
+
+def blend_folds(co, moved, edges, band):
+    """Edges in the foot blend's band that rise on the source by over 1 mm and fall after the refit: where the
+    foot transform and the body's field disagree in height by more than the band can take, the smoothstep
+    turns the boot over on itself (the dwarf's foot is x1.11 as tall as Body Type 1's, her shin x0.62:
+    up to 50 mm apart in a 0.10-0.17 m band, and the lace-up's laces crossed themselves in 1238 pairs)."""
+    e = edges[band[edges].all(1)]
+    up = co[e[:, 1], 2] - co[e[:, 0], 2]
+    e, up = e[np.abs(up) > 1e-3], up[np.abs(up) > 1e-3]
+    after = moved[e[:, 1], 2] - moved[e[:, 0], 2]
+    return int((np.sign(up) != np.sign(after)).sum())
+
+
+def sole_drop(co, rim, k, fade=FOOT_SOLE_FADE):
+    """--foot-height=k:sole: how far each point comes down once the boot is refitted. At or under the sole's
+    rim (original heights) a point comes down to k of its height, as the sole does; above the rim the upper
+    comes down by the rim's loss, (1 - k) times the rim, fading to nothing over `fade` (a smoothstep). The
+    drop only ever shrinks going up, so the upper stretches down to the lower sole and never turns over."""
+    r = rim(co)
+    z = co[:, 2]
+    return (1 - k) * np.minimum(z, r) * (1 - smoothstep((z - r) / fade))
 
 
 def sole_rim(co):
@@ -978,6 +1062,11 @@ def main():
                   (item.partition(":") for item in filter(None, opts.get("foot-clear", "").split(",")))}
     z0, z1 = (float(v) for v in opts["foot-blend"].split(",")) if "foot-blend" in opts else FOOT_BLEND
     foot = Foot(to_blender(data["pos_a"]), to_blender(data["pos_b"]), data["code"]) if foot_soles else None
+    leg_z = leg_heights(to_blender(data["pos_a"]), to_blender(data["pos_b"]), sigma=SHAFT_SIGMA) if SHAFT_HEIGHTS and foot else None
+    if leg_z is not None:
+        at = np.array([0.08, 0.10, 0.12, 0.15, 0.20, 0.25, 0.30, 0.40])
+        print(f"OUT shaft heights from the leg's own map (smoothed over {SHAFT_SIGMA * 1000:.0f} mm): " + ", ".join(
+            f"{z * 1000:.0f}->{h * 1000:.0f}" for z, h in zip(at, np.interp(at, *leg_z))) + " mm")
     rims = {}
     if foot:
         print("OUT foot transform:", foot.describe())
@@ -1085,10 +1174,11 @@ def main():
             ratio0 = (np.linalg.norm(wmoved[e_sub[across, 1]] - wmoved[e_sub[across, 0]], axis=1)
                       / np.linalg.norm(wco[e_sub[across, 1]] - wco[e_sub[across, 0]], axis=1))
             scale = None
-            if RIGID_SCALE:                     # option (b): widths shrink evenly with the surface under them
+            rscale = rigid_scale_for(cname)
+            if rscale:                          # option (b): widths shrink evenly with the surface under them
                 vs = local_scale(wco, wmoved, sub_polys, len(wco))
                 scale = (vs[e_sub[:, 0]] + vs[e_sub[:, 1]]) / 2
-                if RIGID_SCALE == "piece":      # one width ratio along the whole ribbon
+                if rscale == "piece":           # one width ratio along the whole ribbon
                     scale = np.full(len(scale), float(np.median(scale[across])))
             kept = keep_widths(wco, wmoved, e_sub, across, pinned, scale=scale)
             ratio1 = (np.linalg.norm(kept[e_sub[across, 1]] - kept[e_sub[across, 0]], axis=1)
@@ -1151,14 +1241,29 @@ def main():
         elif cname in rims:
             is_sole = obj.name == foot_soles[cname]
             f = foot.apply(co, rims[cname], keep_z=is_sole)
+            if leg_z is not None and not is_sole:      # --shaft-heights=leg: heights from the leg's own map
+                moved = moved.copy()
+                moved[:, 2] = np.interp(co[:, 2], *leg_z)
             w = smoothstep((co[:, 2] - z0) / (z1 - z0))[:, None]
+            if is_sole:                        # the sole stays on the foot transform, flat on the ground, even
+                w = np.zeros_like(w)           # where a low --foot-blend reaches it (the dwarf's 0.06 m)
             band = (w[:, 0] > 0) & (w[:, 0] < 1)
             if band.any():
                 gapf = np.linalg.norm(f[band] - moved[band], axis=1) * 1000
+                dz = (moved[band, 2] - f[band, 2]) * 1000
                 print(f"OUT {obj.name:20} foot vs body field in the blend: median {np.median(gapf):.1f} mm, "
-                      f"95% {np.percentile(gapf, 95):.1f}, largest {gapf.max():.1f}")
+                      f"95% {np.percentile(gapf, 95):.1f}, largest {gapf.max():.1f}; heights (field - foot) "
+                      f"{np.percentile(dz, 5):+.1f} to {np.percentile(dz, 95):+.1f} mm")
+                zn = f * (1 - w) + moved * w            # the blend must keep heights in order up the boot
+                fold = blend_folds(co, zn, mesh_edges(obj.data), band)
+                if fold:
+                    print(f"OUT {obj.name:20} WARNING the blend turns {fold} edges over in height (an edge rising "
+                          f"on the source falls after): widen --foot-blend")
             moved = f * (1 - w) + moved * w
-            how = "sole (heights kept)" if is_sole else "foot"
+            if FOOT_HEIGHT_SOLE:                   # the sole x k, the upper down with it (sole_drop)
+                moved = moved.copy()
+                moved[:, 2] -= sole_drop(co, rims[cname], FOOT_HEIGHT)
+            how = ("sole (heights kept)" if not FOOT_HEIGHT_SOLE else f"sole (heights x{FOOT_HEIGHT})") if is_sole else "foot"
             if cname in foot_clear and not is_sole:
                 t1 = time.time()
                 pairs = [(src_body_s, real, True)] + [(Surface(done[p][0], done[p][2]),
@@ -1192,11 +1297,12 @@ def main():
                       f"{RIGID_GROUP * 1000:.1f} mm merged)")
             moved = moved.copy()
             groups = [[sub[i] for i in g] for g in groups]
-            scales = [rigid_fit(co, moved.copy(), g, True)[1] for g in groups] if RIGID_SCALE else []
-            fixed = float(np.median(scales)) if RIGID_SCALE == "piece" else None
+            rscale = rigid_scale_for(cname)
+            scales = [rigid_fit(co, moved.copy(), g, True)[1] for g in groups] if rscale else []
+            fixed = float(np.median(scales)) if rscale == "piece" else None
             for g in groups:
-                moved, _ = rigid_fit(co, moved, g, bool(RIGID_SCALE), fixed)
-            if RIGID_SCALE:
+                moved, _ = rigid_fit(co, moved, g, bool(rscale), fixed)
+            if rscale:
                 rigid_scales[obj.name] = [float(np.median(scales)), float(min(scales)), float(max(scales))]
                 one = "" if fixed is None else f"; one scale x{fixed:.3f} for the piece"
                 how += f"; scaled x{np.median(scales):.3f} [{min(scales):.3f}-{max(scales):.3f}]{one}"
@@ -1331,7 +1437,7 @@ def main():
         shutil.copy2(out, backup)
         print("OUT backed up", backup.name)
     bpy.ops.wm.save_as_mainfile(filepath=str(out))
-    print("OUT saved", out.relative_to(ROOT), f"in {time.time() - t0:.0f} s")
+    print("OUT saved", out.relative_to(ROOT) if out.is_relative_to(ROOT) else out, f"in {time.time() - t0:.0f} s")
     if "report" in opts:
         path_opt("report").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
 

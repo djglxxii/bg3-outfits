@@ -56,6 +56,9 @@ under the corset is x0.90 (median square root of the area ratio, HUM_F z 1.24-1.
 The halfling (HFL_F, 2026-11-22; halfling-plan.md §12) the same way: her limit, and x0.97, the carried corset's own
 shrink measured as the gnome's (median square root of its faces' area ratio, HUM_F z 1.24-1.39: gnome 0.899), and
 --neck-by-breast: by the midline heights her neckline would end 6 mm over her nipple, under the cover test.
+The dwarf (DWR_F, 2026-11-23; dwarf-plan.md §14): her limit, the trim at Body Type 1's size (no --scale; the plan's
+answer 4, her hardware keeps its size) and --neck-by-breast, the plan's default: 16.7 mm over her nipple (by the
+midline heights, 24.0).
 
   blender.cmd --background reference/game/workbench/dorothy.blend --python-exit-code 1
       --python tools/create_dorothy_corset.py -- [--save] [--landmarks=<json>]
@@ -68,6 +71,9 @@ shrink measured as the gnome's (median square root of its faces' area ratio, HUM
   blender.cmd --background reference/game/workbench/dorothy-hfl.blend --python-exit-code 1
       --python tools/create_dorothy_corset.py -- --body=HFL_F --map=reference/game/bodies/map_HUM_F_HFL_F.npz
       --keep-mesh --scale=0.97 --neck-by-breast [--save]
+  blender.cmd --background reference/game/workbench/dorothy-dwr-c2-test.blend --python-exit-code 1
+      --python tools/create_dorothy_corset.py -- --body=DWR_F --map=reference/game/bodies/map_HUM_F_DWR_F.npz
+      --keep-mesh --neck-by-breast [--save]
 """
 import json
 import math
@@ -149,8 +155,10 @@ else:
 # torso reaches 0.131-0.136 at z 0.885-0.910 and its arm starts at 0.196 there, 0.152 at 0.910 (H(1.41), the top of
 # the cover test) [2026-11-21]; HFL_F's torso reaches 0.122-0.144 at z 0.775-0.898 and its arm starts at 0.165 at
 # 0.898, 0.159 at 0.901 (torso 0.150); from 0.903 her armpit joins the section, just under H(1.41) = 0.909, so her
-# limit is the middle of that gap [2026-11-22].
-XLIM = {"HUM_F": 0.16, "HUM_FS": 0.205, "GNO_F": 0.145, "HFL_F": 0.155}[BODY]
+# limit is the middle of that gap [2026-11-22]; DWR_F's torso reaches 0.155-0.182 at z 0.950-1.007 and her arm
+# starts at 0.289 -> 0.191 there; from 1.009 her armpit joins, under H(1.40) = 1.018: the middle of the last gap
+# [2026-11-23, dwarf-plan.md §14].
+XLIM = {"HUM_F": 0.16, "HUM_FS": 0.205, "GNO_F": 0.145, "HFL_F": 0.155, "DWR_F": 0.186}[BODY]
 Z_REF = H(1.37)          # columns are spaced along the bust's section [v1]
 NH = 48                 # columns per half, front centre .. back centre
 FRONT_WEIGHT = 0.5       # columns 1.5x as dense at the front as on average, 0.5x at the back [mine]

@@ -44,6 +44,75 @@ links to them:
 
 ## Entries
 
+### 2026-11-23 · Cloth · How far the deltoid stands out of the shoulder sphere predicts the raised-arm dip
+The arm colliders are fitted as tapered capsules, and the rule (`fit_dorothy_colliders.py bulge_mm=8`) grows a
+shoulder sphere until the deltoid stands no more than 8 mm out of it. Across five bodies, that stand-out predicted
+the cloth preview's raised arms before running it. Under 8 mm (Body Type 1 5.5, gnome 4.2, halfling 6.6), the
+shoulder tails dip at most 3.0 mm, in 4 vertices or fewer, as fitted. Over it (Body Type 2 11.6, female dwarf
+11.6-11.9), they go 3.8-4.7 mm in, about 25 vertices, with the arm raised to the side and, on the dwarf, forward and at
+rest too. Grown by the rule, both clear to at most one vertex at 1.4 mm. So run the fit with the rule on every new
+body and read the grown amount: none means the as-fitted set is enough; a few mm means the body's arm is bulkier
+than its capsule, and the cloth needs the grown set.
+- The cost of growing is the tails' rest distance off the arm: the dwarf's median in idle goes from 5.0 to 8.3 mm.
+  Body Type 2 shipped grown and passed in game.
+- Evidence: `projects/dorothy/review/dwarf-plan.md` §16 (shoulder-tail table); halfling plan §14; Body Type 2
+  plan stage E; `review/dwarf/stageE-shoulder-tails.png`
+- Status: open (for the skill's cloth notes, docs/windows-workflow.md "Cloth colliders")
+
+### 2026-11-23 · Skinning · Put a buckle on one weight set; leave studs on the panel's weights
+The belt buckle follows the shorts and took their weights vertex by vertex. On the female dwarf her waist folds
+far enough that the buckle's frame and bar crossed each other in every loop (walk 13 pairs, run 15, sprint 30;
+twist-36 21), and in the sprint it showed: the buckle flattened into a parallelogram. Giving every buckle vertex
+the shorts' weights under its centre (`ONE_WEIGHT` in `tools/skin_dorothy_outfit.py`, the skill's stiff-part rule)
+took all of them to 0, and it stays square. The same rule per stud (`--one-weight-each`) made things worse: a stud
+riveted to a panel that bends under it can't bend along, so the studs crossed the vest in every walk and run frame
+(up to 37 and 59 pairs, against 2) and in the bends. One weight set suits a part with its own pieces that can meet
+(frame and bar) or one that spans a fold. Small parts on a bending surface keep the surface's weights.
+- Two other levers moved the problem instead of fixing it. A wider lace drape (30–40 mm) moved the lace off the
+  belt and into her body. More vest smoothing (16–32 passes) moved the corner's fold, and at 32 the vest met her
+  body in walk.
+- The released bodies keep their weights: the rule is on for the dwarf only (all four re-skin to 0.000000).
+- Evidence: `projects/dorothy/review/dwarf-plan.md` §15 (trial tables); `review/dwarf/stageD-changes.png`
+- Status: open (for the skill's references/skinning.md, rigid parts)
+
+### 2026-11-23 · Review · In a loop that leans, turn the close-up camera with the spine
+The pose renders aim a fixed world direction at a point carried with the garment. That works for walk and run.
+The female dwarf's sprint pitches her torso far forward, so a front view of her buckle looked down onto her chest
+and a view of the vest's corner ended up behind her fist. `tools/render_dorothy_poses.py turn=<bone>` turns the
+view with a bone from rest to the pose (Spine1_M here), and the same shots then match the halfling's. Check a
+sprint close-up for this before reading a fold off it.
+- Evidence: `projects/dorothy/review/dwarf-plan.md` §15 ("Renders"); `review/dwarf/stageD-gait.png`
+- Status: open (for the skill's review notes)
+
+### 2026-11-23 · Refit · A rigid part a ribbon wraps: seat it on what it sits on, and let the ribbon's end ride along
+The refit moves a rigid part by its vertices' average motion and a ribbon by the body's field, separately. Where
+a ribbon wraps a part, the two can drift apart. On the female dwarf the garter clip plates sank 1.3 mm into the
+stocking's welt (24 crossing pairs), and the strap folded over each plate's top bar crossed the plate (32).
+Pushing the plates out of the welt (`keep_layer_clear.py --rigid`) drove them into the strap (75). What worked:
+set Body Type 1's part on the piece under it at the same point of the same triangle, turned with that surface;
+lift it only until no face crosses; then move the ribbon's vertices near the part on Body Type 1 with it, fading
+out over a few centimetres. All crossings went to 0, and the plates sit 0.29–0.39 mm over the stocking (Body
+Type 1: 0.35).
+- Signed distances lie near a surface's edge: the clip's top bar stands above the welt, and its nearest face is
+  the welt's rim, so it read as several mm under the stocking. Lift by real face crossings instead.
+- Dead ends: seating on the strap alone, or on the stocking without the strap riding along; one anchor taken from
+  a signed gap at the welt edge (came out lopsided); a best-fit rotation of the part (7 mm residual).
+- The same for studs on a vest (her C2): pushing each stud out by its vertices' mean push left 4 crossing pairs,
+  because a stud sat tilted to the refitted vest. Seating them in the vest's frame first cleared all 50; the
+  mean push then topped the closest gap up from 0.02 to 0.14 mm.
+- Evidence: `projects/dorothy/review/dwarf-plan.md` §13 ("The garter clips"), §14 ("The studs"); `tools/seat_rigid_parts.py`
+- Status: open (for the skill's refit notes, rigid parts)
+
+### 2026-11-23 · Refit · Belt loops keep their own width on a wider waist
+The refit carries belt loops on the belt and the shorts, so on a wider waist they widen with it: on the female
+dwarf (waist 281 mm across, Body Type 1 208) they came out 12.0–15.5 mm across against Body Type 1's 9.2–12.1.
+A loop is a strip sewn at its own width, like a button is a fixed size, so set it back about its centre along
+the waist and leave its height and gap as carried. Loop area went to ×0.96–0.97 of Body Type 1's, with no
+crossings. The belt itself still grows with her girth (×1.30–1.34), as a belt should.
+- Evidence: `projects/dorothy/review/dwarf-plan.md` §13 ("The belt loops"); `--loop-widths` in
+  `tools/layout_dorothy_fly.py`
+- Status: open (for the skill's refit notes, with buttons and buckles: what keeps its size)
+
 ### 2026-11-23 · Builder · Check which races a parent lists, not only which bodies it fits
 An item's race map is its parent's, with only the fitted bodies swapped. A race the parent doesn't list falls back
 through `DefaultParent` and wears the fit; a race it lists keeps the parent's visual. The camp parents list no
@@ -53,6 +122,58 @@ with no body of their own (`SAME_BODY`) the fitted human visual wherever the par
 print its race map with the races' names before planning which bodies the item reaches.
 - Evidence: `docs/validation.md`, "Aerobics Instructor Outfit Toolkit identity" (1.0.0.20–1.0.0.21);
   `docs/windows-workflow.md`, "Race map in the generated root template"
+- Status: open
+
+### 2026-11-23 · Skinning · Where the leg's weights turn steeply under a boot's lacing, average the upper's weights
+A boot upper above its foot blend copies the nearest visible leg skin. On the female dwarf that skin's Knee
+share climbs from 0.48 at her seam ring to 0.96 within 17 mm, and her lacing (squeezed ×0.59) sits in that
+band. Every ankle flex of 25° or more folded the lacing at that line: 1,748 crossing pairs at a 25° bend,
+10,902 over 54 poses (the gnome's worst run frame had 236). Averaging the upper's copied weights over 10 mm in
+that band, and the laces' over 8 mm, cut the total to 3,961, most of them in one 49° sprint frame. The red
+boot, with no lacing, folded the same way at the instep: 913 → 265 at 14 mm. Her leg comes through in no new
+frame: in the sprint's first frame the lace-up's intrusion got shallower (8.9 → 3.8 mm) and the red boot's
+stayed at 10 mm. Before tuning against an animation's extreme frame, check Larian's own boots in it: in her
+sprint's first frame they sink 13–30 mm into her leg, so that frame isn't ours to fix.
+- How to find it: locate the crossing faces' rest heights and Knee share in the worst frame (it showed one band,
+  104–126 mm, Knee 0.48–0.96); a steep step in the copied weights there is the cause.
+- Dead ends: wider averaging (12–16 mm) moves crossings into every other frame; averaging only the upper (8 mm)
+  leaves 1,006 at sprint 0.5 s.
+- Evidence: `projects/dorothy/review/dwarf-plan.md` §12 (stage B results); `review/dwarf/stageB-boots-frames.png`;
+  `--upper-smooth` in `tools/skin_dorothy_boots.py` and `tools/skin_dorothy_red_boots.py`
+- Status: open (for the skill's `references/skinning.md`, closed boots)
+
+### 2026-11-23 · Fitting · A boot is stiff: give its shaft one smooth height map, and scale only the sole
+The female dwarf's foot is ×1.11 as tall as Body Type 1's and her shin ×0.62 as long, and three things went
+wrong refitting the boots to her.
+- **The handover band.** Where the foot fit and the leg's field disagree in height, the smoothstep between
+  them squeezes or folds the boot, and the lacing shows it first: 1,238 lace pairs crossing at Body Type
+  1's heights. `refit_to_body.py` now prints the band's height gap and warns when an edge turns over. Hand
+  over where the two agree: on her, at the foot's top (`--foot-blend=0.06,0.11`).
+- **Following her body.** Her body maps 0.10–0.12 m into 6 mm (×0.3) at the ankle. Her own map crushed the
+  lacing (728 pairs), and so did the field off the body (268), because the lacing bridges the ankle's
+  crease 20–30 mm out. `--shaft-heights=leg:0.05` gives the footwear one height map, her body's own
+  smoothed over 50 mm, so the shaft squeezes evenly. Lace pairs: 32, 22 and 10 smoothed over 20, 30 and
+  50 mm.
+- **Scaling every height.** ×0.72 everywhere sank the instep 29 mm into her foot. The push out spread the
+  lacing from 23 mm to 58, and the piece-scaled eyelets grew ×1.11. `--foot-height=k:sole` scales only the
+  sole and heel; the upper comes down with them, fading over 5 cm, so it stretches and never folds. The
+  eyelets then come out ×0.95.
+
+Dead ends: wider bands (0.09–0.24 m: more crossings, eyelets ×1.15); scaling under the rim only and blending
+above it (the upper turned over in 10–133 edges).
+- Evidence: `projects/dorothy/review/dwarf-plan.md` §12; `review/dwarf/stageB-boots-choice-lace.png`, `-red.png`
+- Status: open (for the skill's `references/other-bodies.md` and the foot rule in `docs/outfit-art-workflow.md`)
+
+### 2026-11-23 · Fitting · Score a body map along the bones, not only on the surface
+The female dwarf's mesh pairs best with the gnome's (GNO_F → DWR_F 94.2% anchored, 0 turned), not with
+the bodies nearest her size (HUM_F 88.7%, HUM_FS 84.5%). Chaining Body Type 1's gnome map with the
+gnome-to-dwarf map fitted her surface better (99.25% of faces within 1.3 mm, against 98.55%). But it turned
+4 triangles on the breasts and moved shin vertices along the bone nearly twice as far (a median 3.7% of the
+shin's length, against 2.1%). No UV pins the legs, so the surface scores can't see that. Before choosing
+a map, also measure each vertex's place along and around its bone, and check the turned triangles' places.
+Score the surface fit off the feet when boots take the foot rule: the direct map's worst faces (6.7 mm)
+were all on the feet; off them, 99% lay within 1.31 mm.
+- Evidence: `projects/dorothy/review/dwarf-plan.md` §5
 - Status: open
 
 ### 2026-11-23 · Release · Reread every tooltip against the final defaults
@@ -1963,3 +2084,48 @@ on Karlach's face. Native neutral face poses replace the manual jaw closure.
 - Status: folded into the bg3-character-render skill (SKILL.md stage 3, references/character-data.md §4–§5)
   (2026-11-22); incorporated into the companion render correction; shader lighting remains a Blender
   approximation
+
+### 2026-11-23 · Promotional images · The four-view Derethee sheet came from screenshots
+`Derethee-360-Tpose.png` was created with the built-in image generation tool from
+four in-game screenshots, with the arms changed to a T-pose. It is separate from
+the generic Blender title render and the save-based Serelith studio render. Its
+saved prompt records the reference order and the actual 1983 × 793 output, despite
+requesting 3840 × 1536. Preserve this distinction when reusing the process; no
+save-file character identity is established by the prompt.
+- Evidence: [original generation record](../projects/dorothy/art/promo/Derethee-360-Tpose-prompt.txt)
+- Status: documented in [the reusable workflow](screenshot-turnaround-workflow.md);
+  no skill changes
+
+### 2026-11-23 · Save references · Recheck appearance and component owners in the latest save
+In the latest `Campsite - 8h 53m` save (SaveTime 1795473148), Serelith keeps
+runtime entity `ea16f301-49e6-f443-02b7-da38b67e3fdc`, but her appearance owner
+is now 131, creation row 5 and appearance row 6. Her current portrait has pale
+hair with bangs, unlike the earlier auburn pigtails. Join creation, appearance
+and custom-icon rows through their owner lists; neither old row indices nor
+portrait order alone establish identity.
+- Evidence: ignored `reference/game/aerobics-promo/save-latest/appearance-owners.json`,
+  `owner-131-portrait.webp`, `meta.lsx`; original comparison in
+  [Serelith's capture notes](serelith-capture.md)
+- Status: user selected Serelith's latest saved appearance; used in the
+  [aerobics turnaround](../projects/aerobics/art/promo/README.md)
+
+### 2026-11-23 · Promotional references · Current Serelith hair and image input limit
+Her new hair selection `a92615b1-e2f3-4da5-9e12-01fafa2a9b60` resolves to
+`EF_Pony4` in Tav's Hair Salon: high ponytail, straight bangs and jaw-length
+face-framing strands. A four-view geometry reference avoids guessing its back.
+The image tool rejects more than five reference paths; combining the three
+current item renders into one labelled technical sheet left room for the saved
+portrait, layout reference and hairstyle sheet.
+- Evidence: [generation record](../projects/aerobics/art/promo/Aerobics-Serelith-360-Tpose-prompt.md),
+  ignored `reference/game/aerobics-promo/EF_Pony4.gltf` and `render_hair_reference.py`
+- Status: generated master and 1080p copy saved; user likeness review pending
+
+### 2026-11-23 · Thumbnails · Use the character and references named by the brief
+The aerobics thumbnail brief specifies an original instructor and the three item
+icons as clothing references, even though a Serelith turnaround was just made.
+Keep those separate assets separate: the cover follows its brief. Its generated
+1672 × 941 frame was uniformly fitted to 1920 × 1080; the title remains readable
+at 320 × 180. A targeted edit moved the gold leader dot onto the belt buckle.
+- Evidence: [thumbnail brief](../projects/aerobics/thumbnail-brief.md),
+  [validated output and prompt record](../projects/aerobics/review/thumbnail-validation.md)
+- Status: final saved as the sole bundle `art/modio/` PNG; no publication or build
