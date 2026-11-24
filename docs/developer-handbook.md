@@ -44,6 +44,18 @@ links to them:
 
 ## Entries
 
+### 2026-11-23 · Tooling · Check a built race map with the builder's own reader
+At stage F each new body's race map is checked against the vanilla parent's: our visual at each fitted race,
+the parent's visuals everywhere else, its `ParentRace` entries kept. A regex over `reference/game/RootTemplates.lsx`
+gave false differences twice on the female dwarf's build: the first match of a parent's UUID was another
+template that names it, and `ARM_Camp_Body` lists two visuals for most races, so reading one `Object` per map
+entry made every race look changed. `bg3outfits.reference.race_map(<parent uuid>)` reads the parent as the
+builder does (`visuals` as race -> visuals, `parent_race`), and an XML parse of our template reading every
+`Object` under each race key then differs only at the fitted races.
+- A fitted race lists our one visual even where the parent gave it two (`keep_parent` off), as on every body.
+- Evidence: `projects/dorothy/review/dwarf-plan.md` §17, "Race map"
+- Status: open (for the skill's references/release.md or the stage 8 build check)
+
 ### 2026-11-23 · Cloth · How far the deltoid stands out of the shoulder sphere predicts the raised-arm dip
 The arm colliders are fitted as tapered capsules, and the rule (`fit_dorothy_colliders.py bulge_mm=8`) grows a
 shoulder sphere until the deltoid stands no more than 8 mm out of it. Across five bodies, that stand-out predicted

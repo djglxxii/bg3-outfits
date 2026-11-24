@@ -1018,3 +1018,112 @@ Next, after your go-ahead: **stage F, export and build**. That means `art/mesh/D
 checked as unmoved, texel density, `check_garment.py` with no FAIL in each export scene (the lace-ups were
 cleared at rest in stage B), the build, the unit tests, and the smoke test if packaging changes. Nothing goes to
 the Toolkit until you have published the Body Type 2, gnome and halfling release (§9).
+
+## 17. Stage F: export and build (2026-11-23)
+
+You said "go ahead with stage F", which kept my two stage E defaults: her shoulder spheres grown by the rule,
+and thigh tails B. Each item now has a dwarf mesh, and the bundle builds with all five bodies under version
+1.1.0.13. Nothing is synced to the Toolkit, deployed or committed.
+
+**The lace-ups needed nothing first.** `tools/clear_dorothy_lacing.py` finds 0 crossing faces at rest: her
+lacing was cleared at stage B (§12), unlike the gnome's and the halfling's, which were cleared here.
+
+**Export** (`tools/export_dorothy.py --body DWR_F`, from `dorothy-dwr.blend`):
+
+| Mesh | Vertices / triangles | Bones | Texels per metre at 2048: BT1 / BT2 / gnome / halfling / dwarf |
+| --- | --- | --- | --- |
+| Clothes | 29,560 / 53,748 | 82 | 1959 / 1678 / 2429 / 2313 / 2005 (+2%) |
+| Shoulder tails (cloth, 140 free) | 420 / 640 | 82 | 2272 / 2006 / 2488 / 2395 / 2216 (-2%) |
+| Lace-up boots | 21,831 / 40,801 | 82 | 3560 / 3123 / 4231 / 4261 / 3408 (-4%) |
+| Red boots | 10,643 / 20,903 | 82 | 3601 / 3201 / 4535 / 4468 / 3593 (0%) |
+
+- The counts match Body Type 1's, with all 82 bones. Her texel densities are close to Body Type 1's: her
+  clothes and boots are near its size, unlike the gnome's and halfling's.
+- **`check_garment.py`, each export scene: no FAIL**, and the same kinds of warning as the other bodies
+  (`review/export-check*-DWR_F.json` in each item):
+  - UV overlaps: the mirrored halves share texels.
+  - UV winding by side, on the clothes: 2,052 (Body Type 1: 2,028; halfling: 2,056). No UV is folded.
+  - Faces toward the body: clothes 2,567 (Body Type 1: 2,590), lace-ups 2,265 (1,967), red boots 1,244 (905).
+    These are the rolled rims and inner layers.
+  - Boots, vertices more than 1.5 mm inside the body at rest: lace-ups 1,146 (Body Type 1: 1,026), red boots
+    1,268 (1,437). These are the footbeds inside her hidden feet. Her boot pose check finds no boot vertex
+    inside her visible leg at rest (stage E's re-check).
+  - Edge length: 95% of edges are under 12.8 mm on the clothes and 13.1 mm on the shoulder tails (Body Type 1:
+    13.1 and 12.7, with the same warning). On the gnome and halfling the clothes' warning went away with their
+    smaller size; hers keeps it.
+  - The cloth mesh's name ends in `_Ribbons`, as on Body Type 1.
+- **No UV moved.** Each triangle's three UV corners, compared as a set with Body Type 1's files, match except
+  n-gons split along the other diagonal: 25 triangles on the clothes, 26 on the lace-ups and 8 on the red boots
+  (halfling: 14, 38, 10; gnome: 12, 60, 8). They have the same corners and the same UV area. The shoulder tails
+  match exactly. One texture set serves all five bodies.
+- **The other bodies are untouched.** All twelve `HUM_F.glb`, `HUM_FS.glb`, `GNO_F.glb` and `HFL_F.glb` files
+  are byte-for-byte unchanged.
+
+**Manifests and colliders:**
+- The three items' `outfit.json` have `"bodies": ["HUM_F", "HUM_FS", "GNO_F", "HFL_F", "DWR_F"]`. Their
+  descriptions wait for stage H.
+- `art/cloth_collider.json` gains her arm set (stage E's grown set, exactly), and its note now says the rule grew
+  her shoulders. The other four bodies' sets are unchanged.
+- `bundle.json`: version 1.1.0.11 -> 1.1.0.13 [mine]. The Toolkit's Publish Local made 1.1.0.12 from the
+  halfling's text, so the Mod Manager will show this build as new.
+
+**Build** (`python outfit.py build dorothy`): 67.1 MB, 73 files (the halfling's build: 64.5 MB, 70). The dwarf
+adds only her three GR2s.
+
+**Generated banks** (`src/`):
+- Each item has a DWR_F visual beside the other four.
+- The corset's DWR_F visual has its own collider (`DWR_F_ARM_DeretheeCorset_Body_ClothCollider`, radii 75.0 /
+  58.2 / 37.1 mm left, 75.2 / 58.1 / 37.2 right) and the Ribbons cloth mapping.
+- Every DWR_F material uses the same four textures as Body Type 1's.
+- **Race map:** each root template matches its parent's map (`ARM_Camp_Body` or `ARM_Camp_Shoes`, 14 races)
+  except at Human Female, Human Strong Female, Gnome Female, Halfling Female and Dwarf Female, which go to our
+  visuals. The parent's 4 `ParentRace` entries are kept. The Dwarf Female key is `b4a34ce7-...` [measured:
+  EquipmentRaces.lsx]. `ARM_Camp_Body` gives her two vanilla visuals; ours replaces both with one, as for the
+  other fitted races.
+
+**Tools changed** (unit tests pass, 78; no builder or packaging code changed, so no smoke test):
+- `tools/export_dorothy.py`: docstring only.
+
+**Not yet:**
+- Nothing has been seen in game. These checks are not evidence of fit there.
+- `dist/` holds this build. Stage G syncs it to the Toolkit and you run Publish Local.
+
+**Next: stage G, in game**, after your go-ahead. Two things first (§9):
+- **The release.** The Toolkit sync waits until you have published the Body Type 2, gnome and halfling release
+  (1.1.0.12) on mod.io, so the published version can't pick up the dwarf by accident.
+- **The test character:** any female dwarf, a new one or one you have.
+
+Then:
+- Toolkit dry run, then `--apply`, with BG3 and the Toolkit closed.
+- You run Publish Local. I audit the pak and raise the profile entry.
+- You test on a female dwarf, then Body Type 1, Body Type 2, a gnome and a halfling, to show nothing changed for
+  them.
+- Things to watch on her:
+  - the shoulder tails in idle, held a little further off the arm by the grown sphere, and with her arms raised
+    (stage E)
+  - the buckle and the studs at the vest's corner in her sprint (stage D)
+  - the lacing at the instep in her sprint, where Larian's own boots clip too (stage B)
+  - the stocking's ankle hem with no boots on, in the sprint's first frame (63 mm² of skin in the check, §15)
+
+## 18. Stage G: in game (2026-11-23)
+
+You said "go ahead with stage G". Only Body Type 1 (1.0.0.31) is on mod.io, so the agreed order (§9: the Body
+Type 2, gnome and halfling release first) didn't hold. You chose to skip that release: Body Type 2, gnomes,
+halflings and dwarves go out in one mod.io update after her in-game test and stage H text. Details are in
+`docs/validation.md`, "Derethee dwarf female, 1.1.0.14".
+
+- **Version 1.1.0.14, not 1.1.0.13.** The Toolkit's `meta.lsx` already read 1.1.0.13 when I synced: a Publish
+  Local at 20:28 had built it from 1.1.0.12's content. So the build was raised to 1.1.0.14 and synced again,
+  and no two builds share a number. Your Publish Local will make 1.1.0.15.
+- **Toolkit sync**, with BG3 and the Toolkit closed: the three dwarf GR2s new, `GUI/metadata.lsf` and the usual
+  17 LSF files changed. A second dry run: 72 files match. Backups: `projects/dorothy/toolkit-backup/
+  20261123-203033/` (first apply) and `20261123-203144/` (1.1.0.14).
+- **Your Publish Local, 1.1.0.15:** the pak matches our build except the Toolkit's own `GUI/metadata.lsf` and
+  `meta.lsx`, and it has no top-level `.loca`. Her three meshes are in it, and the logo is byte-identical. The
+  profile entry was raised from 1.1.0.12 to 1.1.0.15, with BG3 and the Toolkit closed.
+- **In game, 1.1.0.15:** you said "Dwarf looks great and I checked all other races to make sure nothing was
+  broken and they are fine." Stage G is done.
+
+**Next: stage H, text**, after your go-ahead: dwarves in the tooltips and the Mod Manager description (247 of 250
+characters now, so it needs another cut), then the listing and the mod.io update for Body Type 2, gnomes,
+halflings and dwarves together, which you publish.

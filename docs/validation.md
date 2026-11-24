@@ -324,6 +324,36 @@ textures didn't match its mesh), the sneakers were never remodelled, and dye
 swaps and MSK channels other than `Cloth_Secondary` were never tested in game.
 The whole outfit was discarded on 2026-11-22 (above).
 
+## Derethee dwarf female, 1.1.0.14, synced 2026-11-23
+
+Stage G (`projects/dorothy/review/dwarf-plan.md` §17-18). The user: "go ahead with stage G". The Body Type 2,
+gnome and halfling update was not published on mod.io (only Body Type 1, 1.0.0.31, is), and the user chose to
+release it together with the dwarf after her stage H.
+
+- **Build:** `bundle.json` 1.1.0.14 (Version64 36169534507319310). 73 files, 67.1 MB. Each item has HUM_F,
+  HUM_FS, GNO_F, HFL_F and DWR_F visuals; the five bodies share one texture set. Dwarf Female (`b4a34ce7-…`)
+  maps to our visuals. 78 unit tests pass.
+- **Version:** the stage F build was 1.1.0.13, but the Toolkit's `meta.lsx` already read 1.1.0.13: a Publish
+  Local at 20:28 built it from 1.1.0.12's content (the Mods-folder pak, 63,820,053 bytes). The first sync
+  (20:30, backup `toolkit-backup/20261123-203033/`) carried our 1.1.0.13; the build was then raised to
+  1.1.0.14 and synced again, so no two builds share a number.
+- **Sync:** dry run, then applied with BG3 and the Toolkit closed. New: the three `DWR_F_ARM_*_Body.GR2`.
+  Changed: `GUI/metadata.lsf` and the usual 17 LSF files. A second dry run: 72 match. Backup of the last
+  apply: `projects/dorothy/toolkit-backup/20261123-203144/`.
+- **Publish Local 1.1.0.15** (the user, 20:36; 66,454,802 bytes): 72 files, ours minus the top-level `.loca`.
+  - Only `GUI/metadata.lsf` and `meta.lsx` differ. `meta.lsx` has Version64 1.1.0.15 (36169534507319311), MD5
+    `35b0e4c5…`, `PublishHandle` 6541643 and the two `Script` entries. Its `FileSize` (63,820,053) is again the
+    previous pak's.
+  - The three dwarf meshes are there. The logo is byte-identical to `art/modio`. The description and tooltips
+    still name Body Types 1 and 2, female gnomes and halflings (dwarves wait for stage H).
+  - Profile entry raised from 1.1.0.12 to 1.1.0.15, with the meta's MD5, and BG3 and the Toolkit closed. 39
+    entries; the other 38 and every byte outside ours are unchanged. Backup:
+    `projects/dorothy/dist/deployment-backups/20261123-203710/`.
+- **In game, 1.1.0.15** (a female dwarf): the user: "Dwarf looks great and I checked all other races to make
+  sure nothing was broken and they are fine." This is the first in-game check of the dwarf fit, and a re-check
+  of Body Types 1 and 2, the gnome and the halfling on this build, whose meshes are byte-identical to 1.1.0.12.
+- **Not yet:** her text (stage H), and the mod.io update with Body Type 2, gnomes, halflings and dwarves.
+
 ## Derethee halfling text, 1.1.0.11, synced 2026-11-22
 
 Stage H (`projects/dorothy/review/halfling-plan.md` §17). The user: "Proceed to stage h".

@@ -45,6 +45,8 @@ only it and the Armature (recipes §4). The workbench is never saved.
   tools/clear_dorothy_lacing.py cleared the lace-up's lacing of its rest crossings.
   The halfling (halfling plan, stage F, 2026-11-22): `--body HFL_F` on dorothy-hfl.blend, after the same tool
   (its step 3 rewritten for her top hooks) cleared her lace-ups.
+  The dwarf (dwarf plan, stage F, 2026-11-23): `--body DWR_F` on dorothy-dwr.blend; her lace-ups were cleared at
+  stage B, and the tool finds nothing more to do.
 """
 import json
 import struct
