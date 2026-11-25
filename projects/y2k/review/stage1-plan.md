@@ -1007,3 +1007,34 @@ The user's download, ambientCG Fabric 060 (4K JPG, unpacked to `reference/cc0/am
 - **The user:** "go ahead and take care of the Aerobics Instructor and Derethee rarity highlighting issues.  I want these all to be consistent with the new Y2K Outfit".
 - **Done:** Derethee 1.1.0.25 and Aerobics 1.0.0.24 built and synced: items Common, the bags with the handbag's frame `#CE84A2` (my reading of "consistent": the same colour on all three; an own colour per bag was drawn beside it, `temp/y2k/frames/bags-sheet.png`), tooltips trimmed. Record: `docs/validation.md`.
 - **Publish Local** 1.1.0.26 and 1.0.0.25 by the user, audited, profile raised (2026-11-25); in game: "all icons look right in game". mod.io: only on the user's word (Derethee's update waits for githyanki).
+
+## 44. The Toolkit project's identity, 1.0.0.17 (2026-11-25, passed in game as 1.0.0.20)
+
+- **The user:** "now we need to create a Toolkit project for the Y2K outfit", then "Toolkit project is created, Toolkit and BG3 are closed".
+- **Adopted:** module `Y2KStreetOutfit_44f8fd07-4883-d39c-5fd3-44f6b93a9ab1` and UUID `44f8fd07-4883-d39c-5fd3-44f6b93a9ab1` (project UUID `d1316f4e-94d4-a294-4c75-21278f2ba14a`). The test builds' UUID `7176ccbc-04b7-4256-81b7-f9ced1fb0b32` is retired; never reuse it. Items, handbag, templates and handles keep theirs.
+- **Mod description:** "A Y2K streetwear outfit" became "A Y2K street outfit". It was 251 characters, one over the mod.io summary's 250; now 247 (my wording).
+- **Pak against the installed 1.0.0.16:** 63 files, the same apart from the name, the ID, the description and the version. No file names the old identity. 85 tests pass.
+- **Synced:** 61 files and the merged `meta.lsx`; a second dry run finds all 61 matching. Record: `docs/validation.md`.
+- **Publish Local 1.0.0.18** by the user, audited; the old test pak retired and its profile entry replaced (backup `projects/y2k/dist/deployment-backups/20261125-091430`). In-game check pending, on fresh Tutorial Chest items.
+- **Next build** must be above 1.0.0.18, and goes through `outfit.py toolkit`, not `deploy`.
+
+## 45. Distance versions, 1.0.0.19 (2026-11-25, Publish Local 1.0.0.20 passed in game)
+
+- **The user:** "go ahead with the triangle count work", on my recommendation to keep the close-up meshes and add distance versions (§19.1: "Maybe keep the triangle count and create reduced versions for distance or whatever").
+- **Close up stays:** 198,484 (jeans, sneakers) + 39,520 (tee) + 25,396 (glasses, chain) = 263,400 triangles, up to 6 m from the camera.
+- **Versions**, whole outfit [measured]:
+
+| from | triangles | of the close-up | strays by, 99% of the surface | at 4K, 30° lens |
+| --- | --- | --- | --- | --- |
+| 6 m | 71,067 | 27% | 0.54-0.62 mm | 0.36-0.42 px |
+| 12 m | 35,312 | 13% | 1.1-1.5 mm | 0.37-0.50 px |
+| 25 m | 22,092 | 8% | 1.2-2.2 mm | 0.20-0.36 px |
+
+- **Where the distances come from:** 6 m is where Larian's HUM_F body switches; its clothes switch at 6-15 m and halve. 12 and 25 m, and half a pixel as the limit, are mine.
+- **Checks:** at rest, walking and sprinting (phases the versions were not made with) the pictures differ from the close-up mesh by 1.0-2.4 of 255 on average at the real distance; skin crossings are fewer than the close-up mesh's own in every pose. Small flaws show only from far nearer than a version is drawn: the chain breaks into dashes and the lenses turn many-sided at the 12 m and 25 m versions, a dark fleck on the back pocket in a sprint at the 25 m version.
+- **Cost:** the three GR2s grow from 6.3 to 9.8 million bytes (9.3 MB), next to 133 MB of textures in the pak, unpacked (67 MB was the jeans item alone); no texture is added.
+- **Sheets:** `lods_true_size.png` (real pixels at each distance, close-up mesh beside each version) and `lods_magnifier.png` (all versions from 2.2 m). Tools: `tools/make_lods.py`, `tools/render_lods.py`, `art/lods.json` per item; builder: `assets.check_lods`.
+- **The user:** "yes, go ahead and build it, Toolkit and BG3 are closed". Written with `make_lods write=1`: byte for byte the GLBs of the sheets, and the close-up meshes' data equal to before. Built as 1.0.0.19 (50.6 MB, was 47.9) and synced: 61 files match, backup `toolkit-backup/20261125-102645`. Against the last build only the three GR2s, the three visual banks and the version differ.
+- **Publish Local 1.0.0.20** by the user, audited, profile entry raised (backup `projects/y2k/dist/deployment-backups/20261125-102925`).
+- **In game:** "everything looks right in game" (the user, 2026-11-25), in answer to the list of the switches, the close-up look, and the handbag, icons and tooltips on fresh items. Whether the game really switches is not shown by it: versions that blend well and versions that are ignored look the same. A build with each version in its own colour would tell; not asked for.
+- **Next build** must be above 1.0.0.20.

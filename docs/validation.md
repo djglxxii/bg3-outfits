@@ -44,8 +44,9 @@ Mods directory and modsettings.lsx were not modified.
   and other bodies showed the vanilla camp clothes (the 1.0.0.26 record below).
   Camp-body race overrides can disable expected fallback for some races.
   The other races' default parents still need checking for each parent template.
-- Vertex-color cutting, multiple materials and LOD authoring are not implemented
-  or validated by the simple one-material pipeline. Dye channels from the MSK work
+- Vertex-color cutting and multiple materials are not implemented
+  or validated by the simple one-material pipeline. LOD meshes are built since 2026-11-25
+  (`windows-workflow.md`, "Distance versions"); the Y2K items' look right in game (1.0.0.20). Dye channels from the MSK work
   in game on Derethee 1.0.0.26 (the user, 2026-11-20). Custom inventory icons are built since Derethee 1.0.0.19
   (2026-11-20), and item and container icons look right in game since 1.0.0.26. Cloth meshes (further skinned meshes on
   the same material, flagged Cloth) are built since 2026-11-19. Dorothy 1.0.0.8's
@@ -2174,3 +2175,30 @@ Plan section 42. The four tooltip texts lose body types and slots (the user's ru
 
 - Deployed 2026-11-25 with BG3 closed: the installed pak matches the build, one `modsettings.lsx` entry at 1.0.0.16, 39 other entries.
 - To check in game: the four tooltips.
+
+## Y2K Street Outfit: distance versions, 1.0.0.19 (2026-11-25, Publish Local 1.0.0.20 passed in game)
+
+- **What:** each item's GR2 holds its close-up meshes as before and three further levels from 6, 12 and 25 m, in the vanilla form (`windows-workflow.md`, "Distance versions"). Whole outfit: 263,400, 71,067, 35,312 and 22,092 triangles.
+- **Read back from the pak:** all 20 `Objects` entries with the right level and material, the lens levels on the glass material; LOD, LODDistance (6, 12, 25, 0) and mesh order kept by Divine. Against the last build only the three GR2s, the three visual banks and the version differ; every other file has the same content.
+- **In game:** "everything looks right in game" (the user, 2026-11-25), checked against the switches at 6, 12 and 25 m standing and running, the close-up look, and the handbag, icons and tooltips on fresh Tutorial Chest items. So a visual with LOD meshes, glass ones included, loads, draws at every distance and shows no jump.
+- **Not proven:** that the game switches levels on a mod's visual, and where with its own camera. Versions that blend well and versions that are ignored look the same; a build with each version in its own colour would tell.
+- **Publish Local 1.0.0.20** by the user 2026-11-25 (50,030,049 bytes, MD5 58ef974184966e54234b722c2cbd5ae9), audited against the build: 62 files, ours less the top-level `.loca`; `GUI/metadata.lsf` re-saved with the same 32 entries, and `meta.lsx`; the other 60 the same. The meta has the two `Script` entries and no TargetModes.
+- **Profile entry raised** (MD5 and Version64 of the one Y2K entry) with BG3 and the Toolkit closed; the other 39 unchanged. Backup: `projects/y2k/dist/deployment-backups/20261125-102925`.
+- 87 unit tests and the smoke test pass. Record: `projects/y2k/review/stage1-plan.md` §45.
+
+## Y2K Street Outfit: Toolkit identity, 1.0.0.17 (2026-11-25, passed in game as 1.0.0.20)
+
+Plan section 44. The user created the Toolkit project `Y2KStreetOutfit` on 2026-11-25. The Toolkit named the module folder
+`Y2KStreetOutfit_44f8fd07-4883-d39c-5fd3-44f6b93a9ab1` and gave it module UUID `44f8fd07-4883-d39c-5fd3-44f6b93a9ab1` (project UUID
+`d1316f4e-94d4-a294-4c75-21278f2ba14a`). The bundle adopted both, as the other outfits did. The earlier UUID,
+`7176ccbc-04b7-4256-81b7-f9ced1fb0b32`, is retired; never reuse it.
+
+- **Build 1.0.0.17:** 63 files, the banks in `Content/[PAK]_Y2KStreetOutfit`. With the name and the ID normalised, 62 files equal the installed 1.0.0.16's and `meta.lsx` differs in the version and the description. No file names the old folder or UUID. 85 unit tests pass.
+- **Description:** 251 characters, over the mod.io summary's 250, found during the sync. "streetwear" became "street" (247), and the build was repeated at 1.0.0.17, which was never installed or published.
+- **Retired:** the 1.0.0.16 pak is in `projects/y2k/dist/retired/`.
+- **Toolkit sync:** 61 new files and the merged `meta.lsx`, applied with BG3 and the Toolkit closed, then again for the description (17 re-encoded LSF files and `meta.lsx`). A last dry run finds all 61 matching. Against the Toolkit's own `meta.lsx` only the name, author, description and Version64 changed; its PublishVersion and GustavX MD5 are kept. Backups: `projects/y2k/toolkit-backup/20261125-091103` (the Toolkit's original) and `20261125-091152`.
+- **Publish Local 1.0.0.18** by the user 2026-11-25 (47,290,271 bytes, MD5 843aa351e6b01b12c1b3f15c6e976bd5), audited against the build: 62 files, ours less the top-level `.loca`; a re-saved `GUI/metadata.lsf` and `meta.lsx`; the other 60 the same. The meta has the two `Script` entries and no TargetModes.
+- **Installed for testing** with BG3 and the Toolkit closed. `Y2KStreetOutfit.pak` (1.0.0.16) and its `.pak.pre-outfits` copy were moved, not deleted, to `projects/y2k/dist/deployment-backups/20261125-091430/`, with the profile as it was. In `modsettings.lsx` the old entry was replaced in place (folder, UUID, MD5, version); the other 40 are unchanged, 41 in total, and the file parses. The Mods folder holds one Y2K pak. Saves holding the old module's items will show them missing.
+- **To check in game,** with fresh items from the Tutorial Chest: the mod loads, the handbag and all three items work as before, the see-through lenses, the icons and the tooltips.
+- **No thumbnail yet:** `projects/y2k/art/modio/` is empty. Publish Local doesn't need one; Publish does.
+- **Stats editor copy:** not written, as for the others.

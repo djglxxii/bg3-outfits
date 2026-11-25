@@ -12,7 +12,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 from bg3outfits.assets import (meshes, texture_source, content_dir, alpha_coverage, vertex_color_mask, asset_uuid,
-                               visual_meshes, check_bound, add_objects, cloth_colliders, check_collider, add_cloth_collider,
+                               visual_meshes, check_bound, add_objects, glass_objects, cloth_colliders, check_collider, add_cloth_collider,
                                build_assets)
 from bg3outfits.build import required_paths, verify_pak, source_hash
 from bg3outfits.deploy import enable_profile, disable_profile, renamed_paks
@@ -1043,8 +1043,10 @@ class OutfitTests(unittest.TestCase):
             "no skin": (self.readback(body, skins=False), "no skin"),
             "unskinned mesh": (self.readback(("Body", (), {}, [0, 0, 0], [1, 1, 1])), "no skin"),
             "two materials": (two, "several primitives"),
-            "lod": (self.readback(("Body", self.SKINNED, {"LOD": 1}, [0, 0, 0], [1, 1, 1])), "LOD"),
-            "lod distance": (self.readback(("Body", self.SKINNED, {"LODDistance": 8}, [0, 0, 0], [1, 1, 1])), "LOD"),
+            "lod without its close-up mesh": (self.readback(("Body", self.SKINNED, {"LOD": 1}, [0, 0, 0], [1, 1, 1])),
+                                              "repeat every LOD 0 mesh"),
+            "lod distance": (self.readback(("Body", self.SKINNED, {"LODDistance": 8}, [0, 0, 0], [1, 1, 1])),
+                             "no LOD 1"),
             "unpainted cloth": (self.readback(body, ("R", self.SKINNED, {"Cloth": True}, [0, 0, 0], [1, 1, 1])),
                                 "COLOR_0"),
             "only cloth": (self.readback(("R", self.SKINNED + ("COLOR_0",), {"Cloth": True}, [0, 0, 0], [1, 1, 1])),
@@ -1053,6 +1055,50 @@ class OutfitTests(unittest.TestCase):
         for name, (gltf, message) in cases.items():
             with self.subTest(name), self.assertRaisesRegex(ValueError, message):
                 visual_meshes(gltf, "G", "HUM_F")
+
+    def lod_set(self, *rows):
+        """A read-back GR2 of plain meshes: (name, LOD, LODDistance)."""
+        return self.readback(*((name, self.SKINNED, {"LOD": lod, "LODDistance": far}, [0, 0, 0], [1, 1, 1])
+                               for name, lod, far in rows))
+
+    LENSES = (("Frame", 0, 6), ("Lens", 0, 6), ("Frame_LOD1", 1, 12), ("Lens_LOD1", 1, 12), ("Frame_LOD2", 2, 0),
+              ("Lens_LOD2", 2, 0))
+
+    def test_distance_versions_follow_the_close_up_meshes_like_vanilla(self):
+        found = visual_meshes(self.lod_set(*self.LENSES), "G", "HUM_F")
+        self.assertEqual(found["lods"], [0, 0, 1, 1, 2, 2])
+        self.assertEqual([o for o, _ in found["objects"]],
+                         ["G.Frame.0", "G.Lens.1", "G.Frame_LOD1.2", "G.Lens_LOD1.3", "G.Frame_LOD2.4", "G.Lens_LOD2.5"])
+        glass = glass_objects(found, "Lens", "HUM_F")
+        self.assertEqual(glass, {"G.Lens.1", "G.Lens_LOD1.3", "G.Lens_LOD2.5"})
+        visual = ET.Element("node", id="Resource")
+        add_objects(visual, found["objects"], "mat", {o: "glass" for o in glass}, found["lods"])
+        objects = [attributes(n) for n in visual.findall("children/node")]
+        self.assertEqual([o["LOD"] for o in objects], ["0", "0", "1", "1", "2", "2"])
+        self.assertEqual([o["MaterialID"] for o in objects], ["mat", "glass"] * 3)
+        self.assertEqual(visual_meshes(self.lod_set(("Body", 0, 0)), "G", "HUM_F")["lods"], [0])
+
+    def test_distance_versions_the_game_would_not_follow_are_refused(self):
+        rows = list(self.LENSES)
+        cases = {
+            "a missing mesh": (rows[:5], "repeat every LOD 0 mesh"),
+            "another name": (rows[:2] + [("Rim_LOD1", 1, 12)] + rows[3:], "repeat every LOD 0 mesh"),
+            "out of order": (rows[:2] + rows[4:] + rows[2:4], "repeat every LOD 0 mesh"),
+            "a skipped level": (rows[:2] + rows[4:], "repeat every LOD 0 mesh"),
+            "distances within a level": (rows[:3] + [("Lens_LOD1", 1, 14)] + rows[4:], "LOD 1 have different"),
+            "a last level that ends": (rows[:4] + [("Frame_LOD2", 2, 25), ("Lens_LOD2", 2, 25)], "0 at the last"),
+            "a falling distance": ([("A", 0, 12), ("A_LOD1", 1, 6), ("A_LOD2", 2, 0)], "must rise"),
+            "no distance": ([("A", 0, 0), ("A_LOD1", 1, 0)], "must rise"),
+        }
+        for name, (meshes, message) in cases.items():
+            with self.subTest(name), self.assertRaisesRegex(ValueError, message):
+                visual_meshes(self.lod_set(*meshes), "G", "HUM_F")
+        cloth = self.readback(("A", self.SKINNED, {"LODDistance": 6}, [0, 0, 0], [1, 1, 1]),
+                              ("R", self.SKINNED + ("COLOR_0",), {"Cloth": True, "LODDistance": 6}, [0, 0, 0], [1, 1, 1]),
+                              ("A_LOD1", self.SKINNED, {"LOD": 1}, [0, 0, 0], [1, 1, 1]),
+                              ("R_LOD1", self.SKINNED + ("COLOR_0",), {"Cloth": True, "LOD": 1}, [0, 0, 0], [1, 1, 1]))
+        with self.assertRaisesRegex(ValueError, "not been tested"):
+            visual_meshes(cloth, "G", "HUM_F")
 
     def bound(self, *meshes):
         """A converted glTF and its folder: meshes as (name, joints per vertex, weights per vertex, profile)."""

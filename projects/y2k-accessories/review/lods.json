@@ -1,0 +1,336 @@
+{
+ "body": "HUM_F",
+ "settings": {
+  "levels": [
+   {
+    "from": 6,
+    "tolerance_mm": 0.75
+   },
+   {
+    "from": 12,
+    "tolerance_mm": 1.75
+   },
+   {
+    "from": 25,
+    "tolerance_mm": 3
+   }
+  ],
+  "unseen_border_mm": 8
+ },
+ "close_up": {
+  "HUM_F_ARM_Y2KAccessories_Body": 24388,
+  "HUM_F_ARM_Y2KAccessories_Lens": 1008
+ },
+ "seen": {
+  "HUM_F_ARM_Y2KAccessories_Body": 23894,
+  "HUM_F_ARM_Y2KAccessories_Lens": 1008
+ },
+ "kept": {
+  "HUM_F_ARM_Y2KAccessories_Body": 24388,
+  "HUM_F_ARM_Y2KAccessories_Lens": 1008
+ },
+ "levels": [
+  {
+   "from": 6,
+   "tolerance_mm": 0.75,
+   "meshes": {
+    "HUM_F_ARM_Y2KAccessories_Body": {
+     "triangles": 5972,
+     "vertices": 4205,
+     "surface_mm": [
+      0.15,
+      0.62,
+      1.03
+     ],
+     "texture_mm": [
+      0.14,
+      0.52,
+      0.79
+     ],
+     "posed_mm": {
+      "walk-a": [
+       0.62,
+       1.03
+      ],
+      "walk-b": [
+       0.62,
+       1.03
+      ],
+      "sprint-a": [
+       0.62,
+       1.03
+      ],
+      "sprint-b": [
+       0.62,
+       1.03
+      ]
+     },
+     "pixels_99": 0.42,
+     "bones": 5
+    },
+    "HUM_F_ARM_Y2KAccessories_Lens": {
+     "triangles": 171,
+     "vertices": 152,
+     "surface_mm": [
+      0.17,
+      0.53,
+      0.6
+     ],
+     "texture_mm": [
+      0.03,
+      0.1,
+      0.12
+     ],
+     "posed_mm": {
+      "walk-a": [
+       0.53,
+       0.6
+      ],
+      "walk-b": [
+       0.53,
+       0.6
+      ],
+      "sprint-a": [
+       0.53,
+       0.6
+      ],
+      "sprint-b": [
+       0.53,
+       0.6
+      ]
+     },
+     "pixels_99": 0.36,
+     "bones": 2
+    }
+   },
+   "triangles": 6143,
+   "come_through": {
+    "rest": 11,
+    "walk-a": 13,
+    "walk-b": 13,
+    "sprint-a": 13,
+    "sprint-b": 13
+   },
+   "skin_crossings": {
+    "rest": 0,
+    "walk-a": 0,
+    "walk-b": 0,
+    "sprint-a": 0,
+    "sprint-b": 0
+   },
+   "skin_crossings_close_up_mesh": {
+    "rest": 0,
+    "walk-a": 0,
+    "walk-b": 0,
+    "sprint-a": 0,
+    "sprint-b": 0
+   }
+  },
+  {
+   "from": 12,
+   "tolerance_mm": 1.75,
+   "meshes": {
+    "HUM_F_ARM_Y2KAccessories_Body": {
+     "triangles": 2572,
+     "vertices": 2047,
+     "surface_mm": [
+      0.27,
+      1.09,
+      1.56
+     ],
+     "texture_mm": [
+      0.29,
+      4.29,
+      21.75
+     ],
+     "posed_mm": {
+      "walk-a": [
+       1.09,
+       1.56
+      ],
+      "walk-b": [
+       1.09,
+       1.56
+      ],
+      "sprint-a": [
+       1.09,
+       1.56
+      ],
+      "sprint-b": [
+       1.09,
+       1.56
+      ]
+     },
+     "pixels_99": 0.37,
+     "bones": 5
+    },
+    "HUM_F_ARM_Y2KAccessories_Lens": {
+     "triangles": 96,
+     "vertices": 94,
+     "surface_mm": [
+      0.29,
+      1.17,
+      1.27
+     ],
+     "texture_mm": [
+      0.1,
+      19.63,
+      30.99
+     ],
+     "posed_mm": {
+      "walk-a": [
+       1.17,
+       1.27
+      ],
+      "walk-b": [
+       1.17,
+       1.27
+      ],
+      "sprint-a": [
+       1.17,
+       1.27
+      ],
+      "sprint-b": [
+       1.17,
+       1.27
+      ]
+     },
+     "pixels_99": 0.39,
+     "bones": 2
+    }
+   },
+   "triangles": 2668,
+   "come_through": {
+    "rest": 207,
+    "walk-a": 207,
+    "walk-b": 208,
+    "sprint-a": 203,
+    "sprint-b": 203
+   },
+   "skin_crossings": {
+    "rest": 0,
+    "walk-a": 0,
+    "walk-b": 0,
+    "sprint-a": 0,
+    "sprint-b": 0
+   },
+   "skin_crossings_close_up_mesh": {
+    "rest": 0,
+    "walk-a": 0,
+    "walk-b": 0,
+    "sprint-a": 0,
+    "sprint-b": 0
+   }
+  },
+  {
+   "from": 25,
+   "tolerance_mm": 3,
+   "meshes": {
+    "HUM_F_ARM_Y2KAccessories_Body": {
+     "triangles": 1912,
+     "vertices": 1580,
+     "surface_mm": [
+      0.33,
+      1.27,
+      1.59
+     ],
+     "texture_mm": [
+      0.37,
+      6.95,
+      22.96
+     ],
+     "posed_mm": {
+      "walk-a": [
+       1.27,
+       1.59
+      ],
+      "walk-b": [
+       1.27,
+       1.59
+      ],
+      "sprint-a": [
+       1.27,
+       1.59
+      ],
+      "sprint-b": [
+       1.27,
+       1.59
+      ]
+     },
+     "pixels_99": 0.21,
+     "bones": 5
+    },
+    "HUM_F_ARM_Y2KAccessories_Lens": {
+     "triangles": 46,
+     "vertices": 52,
+     "surface_mm": [
+      0.35,
+      1.22,
+      1.29
+     ],
+     "texture_mm": [
+      0.29,
+      29.21,
+      39.98
+     ],
+     "posed_mm": {
+      "walk-a": [
+       1.22,
+       1.29
+      ],
+      "walk-b": [
+       1.22,
+       1.29
+      ],
+      "sprint-a": [
+       1.22,
+       1.29
+      ],
+      "sprint-b": [
+       1.22,
+       1.29
+      ]
+     },
+     "pixels_99": 0.2,
+     "bones": 2
+    }
+   },
+   "triangles": 1958,
+   "come_through": {
+    "rest": 394,
+    "walk-a": 331,
+    "walk-b": 323,
+    "sprint-a": 358,
+    "sprint-b": 415
+   },
+   "skin_crossings": {
+    "rest": 0,
+    "walk-a": 0,
+    "walk-b": 0,
+    "sprint-a": 0,
+    "sprint-b": 0
+   },
+   "skin_crossings_close_up_mesh": {
+    "rest": 0,
+    "walk-a": 0,
+    "walk-b": 0,
+    "sprint-a": 0,
+    "sprint-b": 0
+   }
+  }
+ ],
+ "skin_crossings_close_up": {
+  "rest": 0,
+  "walk-a": 0,
+  "walk-b": 0,
+  "sprint-a": 0,
+  "sprint-b": 0
+ },
+ "patch_spots": {
+  "rest": 4578,
+  "walk-a": 4578,
+  "walk-b": 4578,
+  "sprint-a": 4578,
+  "sprint-b": 4578
+ }
+}

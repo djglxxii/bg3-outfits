@@ -1,14 +1,14 @@
 {
-  "module": "Y2KStreetOutfit",
+  "module": "Y2KStreetOutfit_44f8fd07-4883-d39c-5fd3-44f6b93a9ab1",
   "name": "Y2K Street Outfit",
   "author": "djgLXXII",
-  "description": "A Y2K streetwear outfit: a fitted white cropped tee, baggy grey cargo jeans stacked over chunky sneakers, and oval sunglasses with a gold waist chain. For Body Type 1 (humans, elves, half-elves, drow and tieflings). In a handbag in the Tutorial Chest.",
-  "uuid": "7176ccbc-04b7-4256-81b7-f9ced1fb0b32",
+  "description": "A Y2K street outfit: a fitted white cropped tee, baggy grey cargo jeans stacked over chunky sneakers, and oval sunglasses with a gold waist chain. For Body Type 1 (humans, elves, half-elves, drow and tieflings). In a handbag in the Tutorial Chest.",
+  "uuid": "44f8fd07-4883-d39c-5fd3-44f6b93a9ab1",
   "version": [
     1,
     0,
     0,
-    16
+    19
   ],
   "projects": [
     "y2k-tee",

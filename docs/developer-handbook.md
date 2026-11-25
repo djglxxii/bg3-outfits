@@ -48,12 +48,74 @@ links to them:
 
 ## Entries
 
+### 2026-11-25 · Review · Y2K replacement references change the character
+The user rejected the Shadowheart sheets and supplied four screenshots of an
+elf with a bun and neck tattoo. Use those pixels as the new authority, without
+carrying Shadowheart's identity or hair into the sheet. Their `right.png` faces
+left and `left.png` faces right; order by visible direction, preserving asymmetry.
+- Evidence: [reference mapping and invariants](../projects/y2k/review/reference-turnaround.md)
+- Status: open
+
+### 2026-11-25 · Export · Distance versions from the dense mesh, with seams and weights kept
+Simplify by moving vertices onto existing neighbours only, so every vertex keeps its own UV, normal and weights, and let a vertex
+on a UV or normal seam slide along its seam only. Drop what no ray gets out from, but keep a ring and 8 mm of it: with 4 mm and one
+test spot per triangle, black teeth showed along the pocket rims. Cap the error beside another layer at half the gap, or the
+waistband comes through its tab. Weigh normals less on thin forms, or a chain hardly simplifies. The Y2K items go from 263,400
+triangles to 71,067 from 6 m, 35,312 from 12 m and 22,092 from 25 m, with 99% of the surface within half a pixel at 4K.
+- Evidence: `tools/make_lods.py`, `.claude/skills/bg3-outfit-blender/scripts/lodlib.py`; `docs/windows-workflow.md`, "Distance versions"
+- Status: open
+
+### 2026-11-25 · Export · Fit distance versions to the sprint, not only the run
+With run, raised arms and a bent spine in the error, the jeans' seat lost 3 mm in the sprint and another wall showed through the
+back pocket as dark flecks, though rest and walk were clean. Two sprint phases in the fit (other phases than the ones checked)
+removed them at the 6 m and 12 m levels for 9% more triangles. Sinking the covered layer did not: inner walls sink outward.
+- Evidence: `tools/make_lods.py` (FIT, TEST); `projects/y2k/review/stage1-plan.md` §45
+- Status: open
+
+### 2026-11-25 · Review · Each mesh of an LSLib glTF has its own bone list
+LSLib's glTF gives every mesh a skin of its own, with its own joint order. Posing the HUM_F body's LOD 1 by the LOD 0 skin's names
+exploded it, and my check had counted 2,300 skin crossings in a walk that were really 81. Read the joints of the node's own skin
+(`lodlib.joint_names`), and look at one posed picture before believing a posed count.
+- Evidence: `tools/render_lods.py` before and after, `temp/y2k/lod/r2` against `r3`
+- Status: open
+
+### 2026-11-25 · Character renders · Supplied screenshot supersedes portrait fringe
+The user supplied `shadowheart-head.png` to correct the Y2K turnaround likeness.
+It shows a swept fringe exposing the forehead, unlike the blunt bangs in the
+saved portrait and native render. Use that newer screenshot as the visual
+authority for this revision; record the image edit separately from native renders.
+- Evidence: [face reference](../projects/y2k/review/shadowheart-head.png)
+- Status: open
+
+### 2026-11-25 · Character renders · Echo Shadowheart has saved colour presets
+The latest save resolves Echo Shadowheart to HUM Pallid -1 skin, Black Neutral
+hair and Elf Green A eyes, rather than the origin companion's colour presets
+[saved, resolved against local banks]. Reuse the native head/hair meshes but
+rebake their materials with the saved selections.
+- Evidence: [Shadowheart source check](../projects/y2k/review/Shadowheart-capture.md), ignored `reference/game/y2k-promo/installed-companion/presets.json`
+- Status: open
+
+### 2026-11-25 · Working with the user · Turnarounds can use native game data
+For the Y2K Shadowheart sheet the user expected us to create the views from game
+data, then explicitly chose that approach. The screenshot workflow's four-view
+layout can be kept while Blender renders native meshes and saved colours; record
+that method so the result is not described as screenshot reconstruction.
+- Evidence: [native render record](../projects/y2k/art/promo/Y2K-Shadowheart-360-Tpose-render.md)
+- Status: open
+
 ### 2026-11-25 · Reference · Latest party Shadowheart is the More Hirelings echo
 The newest save's active-party Shadowheart is named Echo Shadowheart, entity
 `a05d08b0-6fbe-fd6b-5562-06ea8ad00ab8`, owner 133 [saved]. Her creation, appearance
 and portrait rows are 7, 8 and 7; her saved portrait shows black hair. Match this
 save's identity before reusing older companion art or assuming origin appearance.
 - Evidence: [Shadowheart source check](../projects/y2k/review/Shadowheart-capture.md#latest-save-and-identity)
+- Status: open
+
+### 2026-11-25 · Release · Count the mod description before the first sync
+
+The Y2K description was 251 characters, one over mod.io's summary limit, and nothing said so: the rule is in `references/release.md` §3 and the workflow, but no tool checks it. It was found by counting after the first sync, so the build and the sync were done twice. Count it when the bundle is written; `outfit.py build` or `toolkit` could warn above 250.
+
+- Evidence: plan §44 of `projects/y2k/review/stage1-plan.md`
 - Status: open
 
 ### 2026-11-25 · Tooling · The Bash tool halves backslashes, even in a quoted heredoc
@@ -425,9 +487,9 @@ is reviewed, not at the export.
 ### 2026-11-24 · Export · Vanilla clothes nearly all have LODs; ours have none
 Of the vanilla clothes and bodies measured, all but one (`ARM_Barbarian_A_Pants`) carry 1 to 4 further LODs, most halving from 6-15 m. Vanilla
 trousers are 3,700-4,200 triangles and boots 2,500-6,400 close up; hair is the exception (42,484 and 53,424). Our items and most
-studied mods draw the close-up mesh at every distance. The builder refuses LOD meshes (`assets.visual_meshes`); adding them means exporting
-the LOD meshes with `ls_properties.lod` and `lod_distance`, and an `Objects` entry per LOD in the visual bank.
-- Evidence: `temp/y2k/lods.py` (worth keeping as `inspect_build.py lods`)
+studied mods draw the close-up mesh at every distance. The builder refused LOD meshes until 2026-11-25; it takes them now
+(`assets.check_lods`), and `tools/make_lods.py` makes them.
+- Evidence: `temp/y2k/lods.py` (worth keeping as `inspect_build.py lods`); `docs/windows-workflow.md`, "Distance versions"
 - Status: open
 
 ### 2026-11-24 · Export · The GR2 stores UVs as half floats

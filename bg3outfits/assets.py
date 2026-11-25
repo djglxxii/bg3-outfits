@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 import math
+import re
 import struct
 import uuid
 import xml.etree.ElementTree as ET
@@ -100,18 +101,19 @@ def vertex_color_mask(authored: dict, primitive: dict, body: str) -> str:
 def visual_meshes(gltf: dict, stem: str, body: str) -> dict:
     """The meshes of a converted GR2, read from LSLib's glTF export of it.
 
-    Returns {"objects": [(ObjectID, cloth), ...], "primitives": [...], "names": [mesh, ...], "bounds": (min, max)}. ObjectIDs are
-    `<GR2 stem>.<mesh>.<index>`, the index being the mesh's place in the GR2 (a vanilla-built multi-mesh
-    visual, Tasha's Cauldron's Deathstalker, ends its IDs .0 to .9 in mesh order). A mesh is cloth when its
-    per-mesh EXT_lslib_profile says Cloth (the Blender addon's ls_properties.cloth); it must carry COLOR_0,
-    whose red is the paint (1 free, 0 pinned). Every mesh is one skinned primitive at LOD 0, and the meshes
-    share the visual's one material."""
+    Returns {"objects": [(ObjectID, cloth), ...], "lods": [level, ...], "primitives": [...], "names": [mesh, ...],
+    "bounds": (min, max)}. ObjectIDs are `<GR2 stem>.<mesh>.<index>`, the index being the mesh's place in the GR2 (a
+    vanilla-built multi-mesh visual, Tasha's Cauldron's Deathstalker, ends its IDs .0 to .9 in mesh order). A mesh is
+    cloth when its per-mesh EXT_lslib_profile says Cloth (the Blender addon's ls_properties.cloth); it must carry
+    COLOR_0, whose red is the paint (1 free, 0 pinned). Every mesh is one skinned primitive, and the meshes share the
+    visual's one material. Distance versions (tools/make_lods.py) follow the close-up meshes; check_lods has the rules."""
     mesh_list = gltf.get("meshes", [])
     if not mesh_list:
         raise ValueError(f"{body}: the GR2 has no mesh")
     if not gltf.get("skins"):
         raise ValueError(f"{body}: mesh has no skin; transfer weights from the matching vanilla body")
-    objects, primitives, names, lo, hi = [], [], [], [math.inf] * 3, [-math.inf] * 3
+    objects, lods, distances, primitives, names = [], [], [], [], []
+    lo, hi = [math.inf] * 3, [-math.inf] * 3
     for index, mesh in enumerate(mesh_list):
         name = mesh.get("name")
         if not name:
@@ -123,8 +125,8 @@ def visual_meshes(gltf: dict, stem: str, body: str) -> dict:
         if not {"JOINTS_0", "WEIGHTS_0"}.issubset(attributes):
             raise ValueError(f"{body}: {name} has no skin; transfer weights from the matching vanilla body")
         profile = mesh.get("extensions", {}).get("EXT_lslib_profile", {})
-        if profile.get("LOD", 0) or profile.get("LODDistance", 0):
-            raise ValueError(f"{body}: {name} is a LOD mesh; export LOD 0 only, at distance 0")
+        lods.append(int(profile.get("LOD", 0)))
+        distances.append(float(profile.get("LODDistance", 0)))
         cloth = bool(profile.get("Cloth"))
         if cloth and "COLOR_0" not in attributes:
             raise ValueError(f"{body}: cloth mesh {name} has no COLOR_0; its red paints free (1) and pinned (0)")
@@ -136,7 +138,37 @@ def visual_meshes(gltf: dict, stem: str, body: str) -> dict:
         names.append(name)
     if all(cloth for _, cloth in objects):
         raise ValueError(f"{body}: every mesh is cloth; the garment itself must be a skinned, non-cloth mesh")
-    return {"objects": objects, "primitives": primitives, "names": names, "bounds": (lo, hi)}
+    check_lods(names, lods, distances, [cloth for _, cloth in objects], body)
+    return {"objects": objects, "lods": lods, "primitives": primitives, "names": names, "bounds": (lo, hi)}
+
+
+def check_lods(names: list[str], lods: list[int], distances: list[float], cloth: list[bool], body: str) -> None:
+    """The vanilla form of distance versions (478 visuals of HumanArmor.lsx, 2026-11-25): the GR2 holds the close-up
+    meshes first, then every level whole and in order, each mesh named `<close-up mesh>_LODn`; a level's meshes share
+    one LODDistance, the metres from the camera where the next level takes over, and the last level's is 0."""
+    levels = max(lods) + 1
+    if levels == 1:
+        if any(distances):
+            raise ValueError(f"{body}: a LOD 0 mesh has a LODDistance but there is no LOD 1 to take over there")
+        return
+    if any(cloth):
+        raise ValueError(f"{body}: cloth meshes with LOD meshes have not been tested; leave the LODs out")
+    close_up = [name for name, level in zip(names, lods) if level == 0]
+    expected = [name + (f"_LOD{level}" if level else "") for level in range(levels) for name in close_up]
+    if not close_up or names != expected or lods != sorted(lods):
+        raise ValueError(f"{body}: the LOD meshes must repeat every LOD 0 mesh, level by level, named <mesh>_LODn; "
+                         f"expected {', '.join(expected) or 'a LOD 0 mesh'}; got "
+                         + ", ".join(f"{name} (LOD {level})" for name, level in zip(names, lods)))
+    until = []
+    for level in range(levels):
+        here = {d for d, at in zip(distances, lods) if at == level}
+        if len(here) != 1:
+            raise ValueError(f"{body}: the meshes of LOD {level} have different LODDistances: "
+                             + ", ".join(map(str, sorted(here))))
+        until.append(here.pop())
+    if until[-1] or until[0] <= 0 or any(a >= b for a, b in zip(until, until[1:-1])):
+        raise ValueError(f"{body}: LODDistance must rise from level to level and be 0 at the last LOD; got "
+                         + ", ".join(map(str, until)))
 
 
 def accessor(gltf: dict, binary: bytes, index: int) -> list[tuple]:
@@ -170,12 +202,12 @@ def check_bound(gltf: dict, folder: Path, body: str) -> None:
 
 
 def glass_objects(found_meshes: dict, suffix: str | None, body: str) -> set[str]:
-    """The ObjectIDs of the glass meshes: those whose mesh names end in the item's glass_suffix. At least one, and
-    never all of them: the frame must be an ordinary mesh."""
+    """The ObjectIDs of the glass meshes: those whose mesh names end in the item's glass_suffix, and their LODs. At
+    least one, and never all of them: the frame must be an ordinary mesh."""
     if not suffix:
         return set()
     glass = {object_id for (object_id, _), name in zip(found_meshes["objects"], found_meshes["names"])
-             if name.endswith(suffix)}
+             if re.sub(r"_LOD\d+$", "", name).endswith(suffix)}
     if not glass:
         raise ValueError(f"{body}: glass_suffix is {suffix} but no mesh name ends in it: "
                          + ", ".join(found_meshes["names"]))
@@ -187,15 +219,15 @@ def glass_objects(found_meshes: dict, suffix: str | None, body: str) -> set[str]
 
 
 def add_objects(visual: ET.Element, objects: list[tuple[str, bool]], material_id: str,
-                glass: dict[str, str] | None = None) -> None:
+                glass: dict[str, str] | None = None, lods: list[int] | None = None) -> None:
     """One Objects entry per mesh, on the visual's material or, for a glass mesh, on its own (`glass` maps its
-    ObjectID to that MaterialID), then a ClothProxyMapping entry naming each cloth mesh by its own ObjectID, with
-    no proxy mesh: the Deathstalker's form."""
-    for object_id, _ in objects:
+    ObjectID to that MaterialID), at its level of `lods` (0 when left out), then a ClothProxyMapping entry naming each
+    cloth mesh by its own ObjectID, with no proxy mesh: the Deathstalker's form."""
+    for (object_id, _), level in zip(objects, lods or [0] * len(objects)):
         obj = node(visual, "Objects")
         attr(obj, "ObjectID", object_id)
         attr(obj, "MaterialID", (glass or {}).get(object_id, material_id))
-        attr(obj, "LOD", 0, "uint8")
+        attr(obj, "LOD", level, "uint8")
     for object_id, cloth in objects:
         if cloth:
             attr(node(node(visual, "ClothProxyMapping"), "Object"), "MapKey", object_id)
@@ -392,7 +424,8 @@ def build_assets(project: Path, m: dict, src: Path, scratch: Path, found: dict) 
             attr(v, "ClothColliderResourceID", collider_id)
         glass = glass_objects(found_meshes, authored["glass_suffix"], body)
         glass_id = asset_uuid(m, "glass-material:" + body)
-        add_objects(v, found_meshes["objects"], mat_id, {object_id: glass_id for object_id in glass})
+        add_objects(v, found_meshes["objects"], mat_id, {object_id: glass_id for object_id in glass},
+                    found_meshes["lods"])
         for slot in authored["mask_slots"]:
             attr(node(v, "VertexColorMaskSlots"), "Object", slot)
         material = node(material_bank, "Resource")

@@ -280,6 +280,35 @@ and GR2 Y-up conversion is on. Save a GLB if you want the builder to run Divine'
 conversion, or export a GR2 directly with the addon. Do not keep both formats for
 the same prefix in `art/mesh/`.
 
+**Distance versions (LODs).** The game draws a close-up mesh up to its `LODDistance` (metres from the
+camera), then the next level up to its own, and the last level at every distance beyond. Measured on
+vanilla (`HumanArmor.lsx`, 478 visuals, and the GR2s they name, 2026-11-25):
+- The GR2 holds all LOD 0 meshes first, then all of LOD 1, and so on. A level's mesh is named
+  `<LOD 0 mesh>_LODn`, and nearly always every mesh is there at every level.
+- The meshes of one level share one `LODDistance` in their per-mesh profile. The last level's is 0.
+- The visual lists every mesh in `Objects` as `<GR2>.<mesh>.<place in the GR2>`, with its level in
+  `LOD` and the same material as its close-up mesh.
+- Clothes switch at 6-15 m and halve at each level. The HUM_F body goes from 16,068 triangles to 8,032 at 6 m.
+
+The builder accepts that form from any mesh file and refuses a set it would not follow (`assets.check_lods`:
+names, order, distances, no cloth; a cloth mesh with LODs is untested). No LODs at all is fine too: the
+close-up mesh is then drawn at every distance. Divine's GLB to GR2 conversion keeps `LOD`, `LODDistance`
+and the mesh order (read back, 2026-11-25).
+
+`tools/make_lods.py` makes them, from `art/lods.json`, as copies of the exported GLB's meshes:
+
+```powershell
+tools\bin\blender.cmd --background --python-exit-code 1 --python tools/make_lods.py -- project=<slug> out=temp/lods
+tools\bin\blender.cmd --background --python-exit-code 1 --python tools/render_lods.py -- items=<slug>:<previews>:temp/lods/<slug>-HUM_F.glb outdir=temp/lods/r poses=rest,sprint-0.3 views=fl,bl levels=1,2,3 near=1
+tools\bin\blender.cmd --background --python-exit-code 1 --python tools/make_lods.py -- project=<slug> write=1
+```
+
+The first command measures and writes to a scratch folder, the second shows each level beside the close-up
+mesh at the distance where the level starts and at 2.2 m, and the third writes the GLB and
+`review/lods.json`. Run it after every export, which writes the close-up meshes only. The method is in
+`scripts/lodlib.py`'s docstring, its settings in `make_lods.py`'s. The levels' tolerances are in
+millimetres; half a pixel at 4K (2160 lines, 30° lens) is 0.75 mm at 6 m, 1.5 mm at 12 m and 3 mm at 25 m [mine].
+
 **Cloth colliders** (read from the local game's character banks on 2026-11-19;
 tested in game with Dorothy since 1.0.0.10). A `ClothColliderBank` resource lists `Spheres`, each on a
 bone (`AttachedName`) with a bone-local `Position` and a `Radius`. A sphere's
