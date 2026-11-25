@@ -113,7 +113,7 @@ def new_manifest(slug: str, name: str, kind: str = "camp", author: str = "djgLXX
             "uuid": str(uuid.uuid4()), "template_uuid": str(uuid.uuid4()),
             "display_handle": handle(), "description_handle": handle(),
             "kind": kind, "slot": slot, "using": using, "parent_template": parent,
-            "rarity": "Uncommon", "value": 1, "weight": weight,
+            "rarity": "Common", "value": 1, "weight": weight,
             "armor_class": None, "icon": "Item_ARM_Leather_3",
             "treasure_table": "TUT_Chest_Potions", "bodies": ["HUM_F", "HUM_M"]}
 

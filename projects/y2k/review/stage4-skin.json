@@ -1,0 +1,114 @@
+{
+ "knee_front": [
+  50.0,
+  130.0
+ ],
+ "knee_back": [
+  15.0,
+  165.0
+ ],
+ "knee_core": 0.04,
+ "knee_reach": [
+  0.18,
+  0.32
+ ],
+ "ankle_front": [
+  10.0,
+  85.0
+ ],
+ "ankle_back": [
+  20.0,
+  110.0
+ ],
+ "ankle_z": [
+  0.24,
+  0.38
+ ],
+ "toes": [
+  45.0,
+  135.0
+ ],
+ "toe_reach": [
+  0.1,
+  0.14
+ ],
+ "hip_z": [
+  0.92,
+  1.03
+ ],
+ "hip_front": [
+  0.86,
+  0.94
+ ],
+ "groin": [
+  30.0,
+  115.0
+ ],
+ "groin_y": [
+  0.0,
+  0.03
+ ],
+ "groin_x": [
+  0.08,
+  0.13
+ ],
+ "hip_smooth": 0.012,
+ "lr_z": [
+  0.74,
+  0.95
+ ],
+ "lr": [
+  0.004,
+  0.06
+ ],
+ "smooth_z": [
+  0.78,
+  1.07
+ ],
+ "smooth_n": 16,
+ "lace_smooth": 0.0,
+ "laces_fit": {
+  "copied_mm": 3.6,
+  "fitted_mm": 2.9
+ },
+ "trim_fit": {
+  "Y2K_Fly": {
+   "copied_mm": 2.39,
+   "fitted_mm": 2.35
+  },
+  "Y2K_BackPockets": {
+   "copied_mm": 2.79,
+   "fitted_mm": 2.79
+  },
+  "Y2K_FrontLoops": {
+   "copied_mm": 1.62,
+   "fitted_mm": 2.06
+  },
+  "Y2K_SideLoops": {
+   "copied_mm": 1.3,
+   "fitted_mm": 1.3
+  },
+  "Y2K_BackLoop": {
+   "copied_mm": 2.59,
+   "fitted_mm": 2.4
+  }
+ },
+ "summaries": {
+  "Y2K_Jeans": "Y2K_Jeans: 34491 verts, influences {1: 6374, 2: 19750, 3: 6705, 4: 1662}, Knee_L 0.29, Knee_R 0.29, Ankle_R 0.12, Ankle_L 0.12, Hip_R_Twist_01 0.04, Hip_L_Twist_01 0.04, Root_M 0.03, Hip_L_Twist_02 0.02, Hip_R_Twist_02 0.02, Hip_R 0.01, Hip_L 0.01, Toes_L 0.01, Toes_R 0.01, Spine1_M 0.01, Spine2_M 0.00",
+  "Y2K_CargoPockets": "Y2K_CargoPockets: 13510 verts, influences {2: 3208, 3: 8664, 4: 1638}, Hip_R 0.24, Hip_L 0.24, Hip_L_Twist_02 0.14, Hip_R_Twist_02 0.14, Knee_R 0.08, Knee_L 0.08, Hip_R_Twist_01 0.05, Hip_L_Twist_01 0.05",
+  "Y2K_CargoFlaps": "Y2K_CargoFlaps: 8710 verts, influences {3: 7930, 4: 780}, Hip_L_Twist_02 0.24, Hip_R_Twist_02 0.24, Hip_R_Twist_01 0.21, Hip_L_Twist_01 0.21, Hip_R 0.05, Hip_L 0.05, Knee_L 0.00, Knee_R 0.00",
+  "Y2K_Fly": "Y2K_Fly: 478 verts, influences {2: 40, 3: 242, 4: 196}, Root_M 0.58, Hip_L_Twist_01 0.21, Hip_R_Twist_01 0.12, Spine1_M 0.09",
+  "Y2K_BackPockets": "Y2K_BackPockets: 1500 verts, influences {2: 791, 3: 630, 4: 79}, Root_M 0.34, Hip_R_Twist_01 0.33, Hip_L_Twist_01 0.33, Hip_R_Twist_02 0.00, Hip_L_Twist_02 0.00",
+  "Y2K_FrontLoops": "Y2K_FrontLoops: 544 verts, influences {2: 251, 3: 293}, Root_M 0.58, Spine1_M 0.40, Spine2_M 0.01, Hip_L_Twist_01 0.00, Hip_R_Twist_01 0.00",
+  "Y2K_SideLoops": "Y2K_SideLoops: 544 verts, influences {3: 56, 4: 488}, Root_M 0.50, Spine1_M 0.40, Hip_R_Twist_01 0.04, Hip_L_Twist_01 0.04, Spine2_M 0.03",
+  "Y2K_BackLoop": "Y2K_BackLoop: 272 verts, influences {2: 8, 3: 248, 4: 16}, Spine1_M 0.51, Root_M 0.45, Spine2_M 0.03, Hip_R_Twist_01 0.00, Hip_L_Twist_01 0.00",
+  "Y2K_Waistband": "Y2K_Waistband: 1344 verts, influences {2: 107, 3: 591, 4: 646}, Root_M 0.48, Spine1_M 0.47, Spine2_M 0.03, Hip_R_Twist_01 0.01, Hip_L_Twist_01 0.01",
+  "Y2K_WaistTab": "Y2K_WaistTab: 194 verts, influences {2: 43, 3: 151}, Root_M 0.51, Spine1_M 0.47, Spine2_M 0.02",
+  "Y2K_Patch": "Y2K_Patch: 80 verts, influences {3: 11, 4: 69}, Root_M 0.46, Spine1_M 0.46, Hip_R_Twist_01 0.04, Spine2_M 0.04",
+  "Y2K_Button": "Y2K_Button: 441 verts, influences {3: 441}, Root_M 0.53, Spine1_M 0.46, Spine2_M 0.02",
+  "Y2K_Rivets": "Y2K_Rivets: 1736 verts, influences {2: 912, 3: 824}, Root_M 0.53, Hip_R_Twist_01 0.21, Hip_L_Twist_01 0.21, Spine1_M 0.05",
+  "Y2K_SneakerUpper": "Y2K_SneakerUpper: 15480 verts, influences {1: 3510, 2: 7706, 3: 4264}, Ankle_R 0.20, Ankle_L 0.20, Toes_L 0.18, Toes_R 0.18, Knee_L 0.12, Knee_R 0.12",
+  "Y2K_SneakerSole": "Y2K_SneakerSole: 20412 verts, influences {1: 16128, 2: 4284}, Ankle_R 0.31, Ankle_L 0.31, Toes_L 0.18, Toes_R 0.18, Knee_L 0.00, Knee_R 0.00",
+  "Y2K_SneakerLaces": "Y2K_SneakerLaces: 3456 verts, influences {2: 36, 3: 3420}, Toes_L 0.28, Toes_R 0.28, Ankle_R 0.17, Ankle_L 0.17, Knee_L 0.05, Knee_R 0.05"
+ }
+}

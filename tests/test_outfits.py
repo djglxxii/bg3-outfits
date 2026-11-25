@@ -12,7 +12,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 from bg3outfits.assets import (meshes, texture_source, content_dir, alpha_coverage, vertex_color_mask, asset_uuid,
-                               visual_meshes, add_objects, cloth_colliders, check_collider, add_cloth_collider,
+                               visual_meshes, check_bound, add_objects, cloth_colliders, check_collider, add_cloth_collider,
                                build_assets)
 from bg3outfits.build import required_paths, verify_pak, source_hash
 from bg3outfits.deploy import enable_profile, disable_profile, renamed_paks
@@ -29,7 +29,7 @@ from bg3outfits.xmlio import attributes
 from bg3outfits.tools import decode
 from bg3outfits.material import settings as material_settings, preset_uuid, shader_file
 from bg3outfits.loot import (settings as loot_settings, bag_entry, bag_table, treasure_tables, container_template,
-                              BACKPACK_ICON)
+                              container_stats, BACKPACK_ICON)
 from bg3outfits.toolkit import workspace, merged_meta, plan
 from bg3outfits.logo import logo_source, logo_path
 from bg3outfits.imagemeta import strip, strip_file, images
@@ -809,8 +809,9 @@ class OutfitTests(unittest.TestCase):
 
         src, scratch = self.root / "src", self.root / "scratch"
         scratch.mkdir()
-        with patch("bg3outfits.assets.divine", side_effect=divine), patch("bg3outfits.assets.run", side_effect=texconv):
+        with patch("bg3outfits.assets.divine", side_effect=divine), patch("bg3outfits.assets.run", side_effect=texconv),                 patch("bg3outfits.assets.check_bound") as bound:
             build_assets(project, self.manifest, src, scratch, meshes(project, self.manifest))
+        self.assertEqual([c.args[2] for c in bound.call_args_list], ["HUM_F", "HUM_FS"])
         module = self.manifest["module"]
         self.assertEqual(sorted(p.name for p in (src / f"Public/{module}/Assets").glob("*.DDS")),
                          ["HUM_FS_PM.DDS", "HUM_F_BM.DDS", "HUM_F_NM.DDS", "HUM_F_PM.DDS"])
@@ -826,6 +827,108 @@ class OutfitTests(unittest.TestCase):
         shared = {"basecolor": textures["HUM_F_BM"], "normalmap": textures["HUM_F_NM"]}
         self.assertEqual(used, {f"HUM_F_ARM_{module}_Body_Material": {**shared, "physicalmap": textures["HUM_F_PM"]},
                                 f"HUM_FS_ARM_{module}_Body_Material": {**shared, "physicalmap": textures["HUM_FS_PM"]}})
+
+    def build_glass(self, lens_alpha=160, textures=("BM", "NM", "PM", "Glass_BM", "Glass_NM", "Glass_PM"),
+                    names=("Frame", "Glasses_Lens"), settings=None, cloth=()):
+        """Build a two-mesh item (a frame and a see-through lens) with stand-ins for Divine and texconv."""
+        from PIL import Image
+        self.manifest["bodies"] = ["HUM_F"]
+        project = self.root / "coat"
+        if not project.exists():
+            create_project(project, self.manifest)
+        for old in (project / "art/textures").glob("*.png"):
+            old.unlink()
+        for name in textures:
+            alpha = lens_alpha if name.endswith("Glass_BM") else 255
+            Image.new("RGBA", (8, 8), (120, 90, 60, alpha)).save(project / f"art/textures/{name}.png")
+        (project / "art/mesh/HUM_F.glb").write_bytes(b"glb")
+        (project / "art/material.json").write_text(json.dumps(
+            {"glass_suffix": "_Lens"} if settings is None else settings), encoding="utf-8")
+
+        def divine(*args):
+            target = Path(args[args.index("-d") + 1])
+            if args[args.index("-o") + 1] == "gr2":
+                target.write_bytes(b"gr2")
+                return
+            profile = {name: {"Cloth": name in cloth} for name in names}
+            gltf = self.readback(*[(name, self.SKINNED + (("COLOR_0",) if name in cloth else ()), profile[name],
+                                    [0, 0, 0], [1, 1, 1]) for name in names])
+            gltf["scenes"] = [{"extensions": {"EXT_lslib_profile": {"ModelName": "Rig"}}}]
+            gltf["nodes"] = []
+            target.write_text(json.dumps(gltf), encoding="utf-8")
+
+        def texconv(command):
+            texture = Path(command[-1])
+            with Image.open(texture) as image:
+                target = Path(command[command.index("-o") + 1]) / (texture.stem + ".DDS")
+                fake_dds(image, target, None, None)
+                if command[command.index("-f") + 1] == "R8G8B8A8_UNORM":
+                    target.write_bytes(target.read_bytes() + image.convert("RGBA").tobytes())
+
+        scratch = Path(tempfile.mkdtemp(dir=self.root))
+        src = scratch / "src"
+        with patch("bg3outfits.assets.divine", side_effect=divine), patch("bg3outfits.assets.run", side_effect=texconv),                 patch("bg3outfits.assets.check_bound"):
+            build_assets(project, self.manifest, src, scratch, meshes(project, self.manifest))
+        content = src / content_dir(self.manifest["module"])
+
+        def resources(bank):
+            return [r for r in ET.parse(content / f"{bank}.lsx").iter("node") if r.get("id") == "Resource"]
+        return src, resources
+
+    def test_a_lens_draws_on_its_own_glass_material(self):
+        """A mesh named for the glass takes the vanilla monocle's material with its own textures; the frame stays on
+        the item's material, whose IDs don't move."""
+        src, resources = self.build_glass()
+        module = self.manifest["module"]
+        self.assertEqual(sorted(p.name for p in (src / f"Public/{module}/Assets").glob("*.DDS")),
+                         ["HUM_F_BM.DDS", "HUM_F_Glass_BM.DDS", "HUM_F_Glass_NM.DDS", "HUM_F_Glass_PM.DDS",
+                          "HUM_F_NM.DDS", "HUM_F_PM.DDS"])
+        textures = {attributes(r)["Name"]: attributes(r) for r in resources("Textures")}
+        self.assertEqual({name: t["ID"] for name, t in textures.items()},
+                         {f"HUM_F_{kind}": asset_uuid(self.manifest, f"texture:HUM_F:{kind}")
+                          for kind in ("BM", "NM", "PM", "Glass_BM", "Glass_NM", "Glass_PM")})
+        self.assertEqual({name for name, t in textures.items() if t["SRGB"] == "True"}, {"HUM_F_BM", "HUM_F_Glass_BM"})
+        materials = {attributes(r)["ID"]: r for r in resources("Materials")}
+        main, glass = (asset_uuid(self.manifest, key + ":HUM_F") for key in ("material", "glass-material"))
+        self.assertEqual(set(materials), {main, glass})
+        self.assertEqual([attributes(materials[i])["MaterialType"] for i in (main, glass)], ["4", "27"])
+        self.assertEqual(attributes(materials[glass])["SourceFile"],
+                         "Public/Shared/Assets/Materials/Base/Base_Glass_Simple.lsf")
+        for material, prefix in ((main, ""), (glass, "Glass_")):
+            self.assertEqual({attributes(t)["GroupName"] for t in materials[material].findall(
+                "children/node[@id='Texture2DParameters']")}, {"Texture Map" if prefix else "01 Texture Map"})
+            bound = {attributes(t)["ParameterName"]: attributes(t)["ID"]
+                     for t in materials[material].findall("children/node[@id='Texture2DParameters']")}
+            self.assertEqual(bound, {parameter: textures[f"HUM_F_{prefix}{kind}"]["ID"] for parameter, kind in
+                                     (("basecolor", "BM"), ("normalmap", "NM"), ("physicalmap", "PM"))})
+        visual = next(r for r in resources("Visuals") if attributes(r).get("Template"))
+        self.assertEqual([attributes(o)["MaterialID"] for o in visual.findall("children/node[@id='Objects']")],
+                         [main, glass])
+
+    def test_glass_needs_its_setting_its_textures_and_a_see_through_lens(self):
+        for name, options, message in (
+                ("textures without the setting", {"settings": {}}, "no glass_suffix"),
+                ("setting without textures", {"textures": ("BM", "NM", "PM")}, "Glass_BM"),
+                ("no lens mesh", {"names": ("Frame", "Temple")}, "no mesh name ends in it"),
+                ("only lens meshes", {"names": ("Left_Lens", "Right_Lens")}, "every mesh is glass"),
+                ("cloth lens", {"cloth": ("Glasses_Lens",)}, "cannot be cloth"),
+                ("opaque lens", {"lens_alpha": 255}, "see-through"),
+                ("invisible lens", {"lens_alpha": 0}, "see-through")):
+            with self.subTest(name), self.assertRaisesRegex(ValueError, message):
+                self.build_glass(**options)
+        _, resources = self.build_glass(settings={}, textures=("BM", "NM", "PM"), names=("Frame", "Glasses_Lens"))
+        self.assertEqual(len(resources("Materials")), 1)
+
+    def test_glass_suffix_is_an_underscore_and_a_word(self):
+        project = create_project(self.root / "coat", self.manifest)
+        self.assertIsNone(material_settings(project)["glass_suffix"])
+        path = project / "art/material.json"
+        path.write_text(json.dumps({"glass_suffix": "_Lens"}))
+        self.assertEqual(material_settings(project)["glass_suffix"], "_Lens")
+        for invalid in ("Lens", "", "_", "_Le ns", 3, True, "_Lens\n"):
+            with self.subTest(invalid=invalid), self.assertRaises(ValueError):
+                path.write_text(json.dumps({"glass_suffix": invalid}))
+                material_settings(project)
 
     def test_pak_requires_compiled_files(self):
         paths = required_paths(self.manifest)
@@ -950,6 +1053,31 @@ class OutfitTests(unittest.TestCase):
         for name, (gltf, message) in cases.items():
             with self.subTest(name), self.assertRaisesRegex(ValueError, message):
                 visual_meshes(gltf, "G", "HUM_F")
+
+    def bound(self, *meshes):
+        """A converted glTF and its folder: meshes as (name, joints per vertex, weights per vertex, profile)."""
+        binary, gltf = b"", {"meshes": [], "accessors": [], "bufferViews": [], "buffers": [{"uri": "mesh.bin"}]}
+        for name, joints, weights, profile in meshes:
+            attributes = {}
+            for key, rows, code, kind in (("JOINTS_0", joints, "4H", 5123), ("WEIGHTS_0", weights, "4f", 5126)):
+                data = b"".join(struct.pack("<" + code, *row) for row in rows)
+                gltf["bufferViews"].append({"byteOffset": len(binary), "byteLength": len(data)})
+                gltf["accessors"].append({"bufferView": len(gltf["bufferViews"]) - 1, "componentType": kind,
+                                          "type": "VEC4", "count": len(rows)})
+                attributes[key] = len(gltf["accessors"]) - 1
+                binary += data
+            gltf["meshes"].append({"name": name, "primitives": [{"attributes": attributes}],
+                                   "extensions": {"EXT_lslib_profile": profile}})
+        (self.root / "mesh.bin").write_bytes(binary)
+        return gltf, self.root
+
+    def test_a_mesh_on_one_bone_is_refused_as_the_game_would_leave_it_at_rest(self):
+        one = ("Lens", [(7, 0, 0, 0)] * 3, [(1, 0, 0, 0)] * 3, {"Rigid": False})
+        two = ("Frame", [(7, 3, 0, 0)] * 3, [(1, 0, 0, 0)] * 2 + [(.99, .01, 0, 0)], {"Rigid": False})
+        check_bound(*self.bound(two), "HUM_F")
+        check_bound(*self.bound(("Monocle",) + one[1:3] + ({"Rigid": True},)), "HUM_F")
+        with self.assertRaisesRegex(ValueError, "HUM_F: every vertex of Lens follows the same bone"):
+            check_bound(*self.bound(two, one), "HUM_F")
 
     def test_cloth_proxy_mapping_names_each_cloth_mesh_like_the_deathstalker(self):
         visual = ET.Element("node", id="Resource")
@@ -1240,6 +1368,47 @@ class OutfitTests(unittest.TestCase):
         item = icon_png(project / "art/icon/Coat.png")
         self.assertEqual(icon_cells(project, self.manifest),
                          [("Item_ARM_AshCourtCoat", item), ("Item_LOOT_AshCourtCoat_Bag", art)])
+
+    def test_new_items_and_containers_have_no_rarity(self):
+        # An Uncommon slot is framed in green in game.
+        self.assertEqual(new_manifest("coat", "Coat")["rarity"], "Common")
+        self.assertIn('data "Rarity" "Common"', stats(new_manifest("coat", "Coat")))
+        self.assertNotIn("Rarity", container_stats(self.manifest, self.container_config()))
+
+    def test_container_frame_is_drawn_into_the_slot_icons(self):
+        project = create_project(self.root / "coat", self.manifest)
+        loot = self.container_config()
+        loot["icon_frame"] = "#CE84A2"
+        (project / "loot.json").write_text(json.dumps(loot))
+        with self.assertRaisesRegex(ValueError, "no icon to draw it in"):
+            icon_cells(project, self.manifest)
+        icon_png(project / "art/icon/Coat.png")
+        icon_png(project / "art/container-icon/Bag.png")
+        images = {}
+
+        def keep(image, target, fmt, work):
+            images[target.relative_to(project / "src").as_posix()] = image
+            fake_dds(image, target, fmt, work)
+        write_generated(project, self.manifest, DEP)
+        scratch = self.root / "scratch"
+        scratch.mkdir()
+        with patch("bg3outfits.icons.write_dds", side_effect=keep):
+            build_icon(project, self.manifest, project / "src", scratch)
+        sheet = next(i for p, i in images.items() if p.endswith("_Icons.dds"))
+        self.assertEqual(sheet.getpixel((0, 32))[3], 0)            # the item's cell has no frame
+        self.assertEqual(sheet.getpixel((64, 32)), (0xCE, 0x84, 0xA2, 191))
+        self.assertEqual(sheet.getpixel((127, 63)), (0xCE, 0x84, 0xA2, 191))
+        for path, image in images.items():
+            if "Bag" in path:
+                self.assertEqual(image.getpixel((0, image.height // 2))[3], 191 if "Controller" in path else 0)
+        for bad in ("pink", "#CE84A", 5):
+            loot["icon_frame"] = bad
+            (project / "loot.json").write_text(json.dumps(loot))
+            with self.assertRaisesRegex(ValueError, "icon_frame"):
+                loot_settings(project)
+        (project / "loot.json").write_text(json.dumps({"delivery": "none", "icon_frame": "#CE84A2"}))
+        with self.assertRaisesRegex(ValueError, "icon_frame"):
+            loot_settings(project)
 
     def test_sheet_index_gives_each_icon_its_own_cell(self):
         names = [icon_name(self.manifest), container_icon_name(self.manifest)]

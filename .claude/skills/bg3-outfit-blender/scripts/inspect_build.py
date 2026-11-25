@@ -4,7 +4,7 @@ with numpy (not Blender). Read-only: it never writes into the project, the game 
   glb         <file.glb> [...]
               Per primitive: vertices and triangles as exported (the glTF exporter splits vertices at UV seams
               and hard normals, so Blender's count is lower), vertices per triangle, attributes, index type.
-              Flags more than 65,535 vertices: 32-bit indices are untested in this pipeline.
+              Flags more than 65,535 vertices without 32-bit indices (5125); with them Divine keeps the mesh.
   glb-compare <a.glb> <b.glb>
               Same content? With the same vertex order, compares each attribute within a tolerance (1 um for
               positions and UVs, 1e-3 for normals and tangents) and prints the largest differences; otherwise
@@ -75,7 +75,7 @@ def glb(args):
         print(path)
         for name, attrs, idx, kind in prims:
             v, t = len(attrs["POSITION"]), len(idx) // 3
-            flag = "  OVER 65,535 VERTICES" if v > 65535 else ""
+            flag = "  OVER 65,535 VERTICES WITHOUT 32-BIT INDICES" if v > 65535 and kind != 5125 else ""
             print(f"  {name}: {v} vertices, {t} triangles ({v / max(t, 1):.2f} per triangle), "
                   f"{'16' if kind == 5123 else '32' if kind == 5125 else '8'}-bit indices, "
                   f"attributes {sorted(attrs)}{flag}")

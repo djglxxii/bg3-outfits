@@ -48,6 +48,726 @@ links to them:
 
 ## Entries
 
+### 2026-11-25 · Reference · Latest party Shadowheart is the More Hirelings echo
+The newest save's active-party Shadowheart is named Echo Shadowheart, entity
+`a05d08b0-6fbe-fd6b-5562-06ea8ad00ab8`, owner 133 [saved]. Her creation, appearance
+and portrait rows are 7, 8 and 7; her saved portrait shows black hair. Match this
+save's identity before reusing older companion art or assuming origin appearance.
+- Evidence: [Shadowheart source check](../projects/y2k/review/Shadowheart-capture.md#latest-save-and-identity)
+- Status: open
+
+### 2026-11-25 · Tooling · The Bash tool halves backslashes, even in a quoted heredoc
+
+A script written by a quoted heredoc came out with `"\\"` as `"\"`, so a `\\?\` long-path prefix broke silently (0 files compared). Write scripts that need backslashes with the Write tool, or use `chr(92)`; check a comparison's file counts before trusting "no differences".
+
+- Evidence: `temp/y2k/pakdiff2.py`; the same with a render loop on 2026-11-24
+- Status: open
+
+### 2026-11-25 · Working with the user · A tooltip says only what the item is
+
+The user: "keep the description to just what the item is. don't mention body type or which slot it fits in." Body types and slots belong in the Mod Manager text and the mod.io listing, which must then carry what the tooltip no longer says (an Underwear-slot item comes in place of underwear). This replaces the tooltip part of `references/release.md` §2 ("That goes for tooltips") and its "the slot" in the text check. Derethee's and the Aerobics tooltips are cut the same way in source, for their next update.
+
+- Evidence: plan §42 of `projects/y2k/review/stage1-plan.md`
+- Status: open
+
+### 2026-11-25 · Icons · A coloured outline on an icon can be the game's rarity frame
+
+The user asked for "the green outline" to go from a bag's icon. The PNG held 15 greenish pixels; the inventory draws a frame image per rarity (`rarityFrame_uncommon_*` in Game.pak), and the builder made every container Uncommon. Extracting the frames and `DataTemplates.xaml` and compositing the built icon in the real slot (80 of 92 px, the sheet sampled half a texel in) showed the answer and the alternatives in one picture. A container without a rarity has no coloured frame, so a frame in any colour can be drawn into its slot icon. The user then wanted no rarity on any outfit's items: new projects start at Common and containers have none (2026-11-25). Derethee and Aerobics were then rebuilt with the same bag frame for one look across the mods; a pak diff by file showed that the Y2K builder changes had left their meshes, textures and banks identical.
+
+- Evidence: `docs/windows-workflow.md` "Container frame", `framed` in `bg3outfits/icons.py`, plan §40 of `projects/y2k/review/stage1-plan.md`
+- Status: open
+
+### 2026-11-25 · Modelling · A finished garment can be slimmed by a warp; nothing after the mesh is redone
+
+The user found baggy jeans inflated after icons and deployment. Instead of a new cloth drop, every point moves toward the leg by a distance that depends only on its height, less near the leg and the shoe. Heights and the order outward stay, so layers can't pass each other, and UVs, weights and textures stay. The distance is solved from a target girth per height, smoothed, and drawn as a curve on a 1 mm grid: straight segments of 20 mm show in the outline. Fade it out where the cloth meets another item (the shoe, the waist). From the backup to the built pak took about ten minutes with the pose gates (file times); three mock-ups let the user pick first.
+
+- Evidence: `tools/slim_y2k_jeans.py`, Y2K plan §38-39, `projects/y2k/review/jeans-slim-built.png`
+- Status: open
+
+### 2026-11-25 · Modelling · Measure the girth along the leg before judging "baggy"
+
+"Inflated" was a number: the leg's girth grew 141 mm from thigh to calf and closed at the hem. A wide leg that stays the same width down to the stack reads as wide; one that grows reads as a balloon. Print the girth every 100 mm at the model stage, beside the body's.
+
+- Evidence: Y2K plan §38, §39
+- Status: open
+
+### 2026-11-25 · Working method · Render drivers for several jobs are written in Python
+
+A bash loop that calls `cmd //c` lost its backslashes twice (paths, then `$s`), and the failure left a "done" file that made the next wait pass at once. A Python driver with argument lists has neither problem (AGENTS.md already says argument lists).
+
+- Evidence: `temp/y2k/slim/render_pair.py`
+- Status: open
+
+### 2026-11-24 · Review · Measure generated icon files before delivery
+The Y2K image calls requested 1024 × 1024, but all four outputs were
+1254 × 1254 [measured]. Check actual dimensions, alpha and framing before saving;
+resize on premultiplied alpha to meet the brief.
+- Evidence: [Y2K icon delivery checks](../projects/y2k/review/icon-validation.md#delivery-checks)
+- Status: open
+
+### 2026-11-24 · Icons · The icon-reference renderer is a library now
+
+`iconref.py` (skill scripts) holds what Derethee's and Aerobics' icon-reference scripts each copied: camera, lights, preview material. It adds a pose for one item (a tee's sleeves hang with `arms-down-20`), see-through lenses, a world light for polished metal, the flip for the mirror-handed workbench with the key light still upper left, and metadata stripping. The two old scripts still carry their copies; move them when they are next touched.
+
+- Evidence: `tools/render_y2k_icon_refs.py`, `projects/y2k/icon-brief.md`
+- Status: open
+
+### 2026-11-24 · Icons · A long thin piece is coiled for its icon reference
+
+A waist chain's worn ring (246 mm) beside 156 mm sunglasses makes the glasses a third of the picture and the chain one pixel wide at 64 px. The chain's rings of vertices were laid along a double loop of the same length (links keep their size); the brief still asks for a chain and wire drawn about twice as thick.
+
+- Evidence: `coil` in `tools/render_y2k_icon_refs.py`
+- Status: open
+
+### 2026-11-24 · Working with the user · Sketch a container icon before writing its brief
+
+The user names an object or sends a photo. A five-minute layout sketch drawn from shapes, with the 64 px copy under each variant, settled colour, emblem and how much white the fur takes in one exchange, and then served as the attachment in place of the photo (which showed a brand's character).
+
+- Evidence: `projects/y2k/review/purse-sketch.png`, `tools/draw_y2k_purse.py`
+- Status: open
+
+### 2026-11-24 · Textures · A cotton scan's uneven yarn reads as leather grain
+
+The Poly Haven jersey's slubs (1.3-2.6 mm long at real size, 2-4 mm as drawn) stood out along the shadow's edge as worm-like pebbles: leather. Enlarging the scan enlarged them, so every step the weave was made "more visible" made the tee worse ("rough", "leathery", "too rough"). On a smooth plain cloth draw the knit instead, every stitch alike, or keep only the scan's periodic part. Dense cloths with their own texture (denim, terry, worsted rib) don't have this problem.
+
+- Evidence: `projects/y2k/review/stage1-plan.md` §34, `temp/y2k/f060/term.py` and the layer pictures; the drawn knit in game (1.0.0.9): "A looks good"
+- Status: open
+
+### 2026-11-24 · Review · Judge cloth at the edge of a shadow, at the game's pixel size
+
+Soft even light and Blender's denoiser hid what the game showed at once: grain shows where the light grazes. Render the piece under one hard light whose shadow edge crosses it, at about 0.45 mm a pixel (the user's inventory view on a 4K screen), no denoiser, and turn layers off one by one until the fault goes. Do it on the user's own screenshot's view before changing anything; three rounds were spent on guesses (crumple, then knit size, then weave against folds) that this would have settled.
+
+- Evidence: plan §25, §33, §34
+- Status: open
+
+### 2026-11-24 · Textures · Folds read off a picture carry the picture's noise
+
+Shape-from-shading turned the sheet's own grain into 3-8 mm bumps (half of that band's tilt). Blur the recovered height by about the narrowest real fold (1.6 mm sigma here [mine]) before it goes into the map.
+
+- Evidence: plan §34, `temp/y2k/f060/layers.py`
+- Status: open
+
+### 2026-11-24 · Textures · Compare weave with folds at the game's pixel size before changing the scan
+
+**Wrong in game, see the entry on the cotton scan above: the measure is real, the conclusion drawn from it was not.** A cloth that reads leathery or plastic has folds and no weave left at the camera's distance. Box-filter the normal map to the game's pixel (about 0.76 mm at 2 m on a 4K screen [mine]) and measure the tilt below and above 3 mm: the tee 1.27 against 2.7, another scan at real size 1.38 against 2.7, the same scan's loops doubled and the folds cut by a fifth 2.57 against 2.62. A new scan at real size changes next to nothing; its size and tilt do.
+
+- Evidence: `temp/y2k/f060/mips.py`, `projects/y2k/review/tee-fabric060.png`, plan §33; in game "too rough looking" (2026-11-24)
+- Status: nothing to fold: the conclusion failed in game (2026-11-24)
+
+### 2026-11-24 · Export · A mesh on one bone loses its weights and hangs at the rest pose
+
+Divine's glTF import writes a mesh whose vertices all follow a single bone without weights and with flags 0 (not Skinned, not Rigid). In the game it stays where it lies at rest, so it looks right in the workbench and "off the face" in game. Join such a piece to a mesh that follows other bones, or give one hidden vertex 2/255 of a second bone; the builder now refuses it.
+At the next fold: `blender-recipes.md` §2a and `skinning.md`'s "Rigid" row ("one bone, one influence") need the caution that this is per vertex, never for a whole mesh.
+
+- Evidence: `bg3outfits/assets.py` check_bound, `projects/y2k/review/stage1-plan.md` §32, LSLib flags 0 / 16 / 40 for ours, mods' and Larian's monocle [measured]
+- Status: open
+
+### 2026-11-24 · Review · "Off the body" in game is a binding question first
+
+The crude glasses were "off the face" and I took it for the crude shape, fitted the real model against 31 heads, and the same fault came back. A piece that fits in the workbench and floats in game isn't a fit problem until it is shown to move with its bone. Ask whether it moves, or read the GR2's weights, before touching the mesh. And write in validation.md only what the user said: "the glasses follow the head" was my own inference.
+
+- Evidence: `projects/y2k/review/stage1-plan.md` §32, validation.md 1.0.0.6
+- Status: open
+
+### 2026-11-24 · Export · Read the GR2's own weights; the trip back through glTF hides missing ones
+
+The export check compared positions, normals, weights and UVs vertex by vertex through GR2 to glTF, and the one-bone meshes passed, because the way back fills in weights the GR2 doesn't have. Read the GR2 with LSLib: BoneBindings, HasBoneWeights and UserMeshProperties.Flags (16 is skinned).
+
+- Evidence: plan §31 (passed) against §32 (read with LSLib)
+- Status: open
+
+### 2026-11-24 · Export · Crossings by design go through the gate by exact number
+
+Wires that run into each other and a lens in its groove cross on purpose, so "no crossings" can't be the gate. Let the model script count them and the export compare with that count, per mesh and per pair: any other number refuses. A threshold would hide a new fault among the old joints.
+
+- Evidence: `tools/export_y2k.py` JOINTS, `projects/y2k-accessories/review/stage3-model.json`, plan §31
+- Status: open
+
+### 2026-11-24 · Modelling · Choose the diagonal of a twisted tube's quads
+
+A quad is drawn as two triangles, split from its first corner to its third. On a tube whose rings turn (a rope, a twisted cord) one diagonal lies on the surface and the other cuts into it: 0.02 against 0.23 mm on a 3.2 mm rope with 8 rings a twist. Blender's own renders of the quads hide it in the normals; the silhouette and
+baked AO show it (AO 0.82 on a convex crown). Work it out from the section (the middle of each diagonal against the true surface) and start each face at the corner that gives the good one: same vertices, weights, UVs and count.
+
+- Evidence: `tools/create_y2k_accessories.py` (chain.faces), `temp/y2k/acc_diag.py`, plan §30.1
+- Status: open
+
+### 2026-11-24 · Modelling · Seat a lens inside its rim
+
+A lens that stops 0.05 mm short of the wire, to keep the crossing count at zero, shows a light line of skin all round. Let its edge end inside the wire, count those crossings, and give the export gate that number. A zero crossing count isn't a goal where one part really sits in another.
+
+- Evidence: plan §30.1, `temp/y2k/acc_t1/zoom.png`
+- Status: open
+
+### 2026-11-24 · Review · Metal needs something to reflect
+
+Chrome, gold and gunmetal look flat or black under a plain grey world. Blender ships world lights (datafiles/studiolights/world: interior, studio, city...): `render_y2k_poses.py env=interior.exr`. Judge the maps under at least two, and judge the cloth's colours under the neutral grey, since the interior light is warm.
+
+- Evidence: `tools/render_y2k_poses.py`, `projects/y2k-accessories/review/stage6-texture.png`
+- Status: open
+
+### 2026-11-24 · UVs · Pipes and ropes: lay the UVs out from the grid, and let a rope repeat
+
+A part built as rings by sides needs no unwrapping: its strip is known exactly (length along u, circumference along v), in one island, with even density. A rope's strip is one whole number of twists, every other twist shares it, and then everything on its maps has to be a function that repeats: AO averaged by place across the
+strand, links drawn at a pitch that divides the strip, gutters wrapped at its ends.
+
+- Evidence: `tools/uv_y2k_accessories.py`, `tools/texture_y2k_accessories.py`, plan §29-30
+- Status: open
+
+### 2026-11-24 · Textures · Match a tinted lens by the ratio to the skin beside it
+
+Glass over skin is tint plus what shows through, so copying the picture's colour as the tint makes it too light. Measure lens over neighbouring skin in the reference (linear), take off the share that shows through (1 - alpha), and solve the tint from the rest. Draw the review lens without a shadow, or the skin behind it goes
+black and the see-through share disappears.
+
+- Evidence: plan §30.2
+- Status: open
+
+### 2026-11-24 · Game data · How Larian's glass shader draws, read from its compiled code
+
+`Base_Glass_Simple` is blended, not dithered (BlendStateID 0, as on `CHAR_BASE_AlphaBlend_2S`): opacity = BM alpha + 2 x (1 - N.V)^GlassFresnel, discarded under 0.001 in the forward pass and under 0.5 in the depth pass; colour = BM x ColorMultiplier, lit. RasterizerState 1 culls back faces, so a
+lens is a front and a back sheet. The compiled shader is the authority when a vanilla material's parameters don't explain themselves.
+
+- Evidence: `reference/game/glasses/*.asm` (ignored), `temp/y2k/glass_asm.py`; `docs/windows-workflow.md`
+- Status: open
+
+### 2026-11-24 · Review · A test build's A/B has to be visible at play distance
+
+The crude glasses gave the two lenses different alpha (0.65 flat; 0.90 to 0.30) to learn how the glass draws. In game the user "could not see a difference": the difference doesn't read at camera distance, so the look taught nothing about the tint. Make the variants extreme (0.2 against 0.9), or put one question a part and say where to stand.
+
+- Evidence: plan §26.6, `docs/validation.md` (1.0.0.6)
+- Status: open
+
+### 2026-11-24 · Fitting · Glasses: fit one rigid pair on depth maps of every head that wears it
+
+Measure the heads, not one head: cache front and side depth maps of all 31 heads (skin, lashes, ears, eyes), then report each part's clearance as min, 10%, 25% and median. The numbers say what moving a part costs on which head. Pads press in 1 mm, as real pads do. A test build's fixed offset from the eye stood the glasses off the face: 16 mm against 13 mm for a fitted pair; arms that end before the ear look as wrong as the gap.
+
+- Evidence: `tools/measure_y2k_heads.py`, `tools/create_y2k_accessories.py`, plan §27
+- Status: open
+
+### 2026-11-24 · Modelling · A chain's line must be smooth before its weights are
+
+A chain that copies the body's outline shows its facets as kinks, and weights copied vertex by vertex bend it again in poses. Take the height as a few harmonics of the angle from the front, make the plan view convex (a taut chain bridges the spine), and smooth it over about its own thickness times five. Then weight it one set a ring, smoothed along the length. A rope is geometry: 8 sides a ring read as beads, 12 as twisted strands.
+
+- Evidence: plan §27.3, `temp/y2k/acc_rope.png`; the user's 1.0.0.6 report
+- Status: open
+
+### 2026-11-24 · Tooling · Glass needs a second material: the builder now has one
+
+An item could have only one material. `glass_suffix` in material.json puts the meshes whose names end in it (`_Lens`) on a copy of the vanilla monocle's material, with their own Glass_BM/NM/PM. Copy a vanilla resource whole, off switches and group names too, instead of writing the
+few parameters that seem to matter: the game's shader reads what the resource says, and nobody can see from outside which fields count. A test build first, with the two lenses different on purpose (one sheet against two, flat alpha against a gradient), answers several questions for one look in game.
+
+- Evidence: `bg3outfits/assets.py` `glass_objects`, `tools/create_y2k_accessories_test.py`, plan §26.6
+- Status: open
+
+### 2026-11-24 · Game data · Real see-through glass on a character: Larian's monocle
+
+The vanilla monocle (HUM_M, HUM_MS, DWR_M, GTY_M) draws its lens as a separate 49-vertex mesh, rigid to Head_M, on `Public/Shared/Assets/Materials/Base/Base_Glass_Simple.lsf` (MaterialType 27, `IsDiscardingPixels`, no dye channel,
+only `ColorMultiplier`, `GlassFresnel`, `Reflectance`). Base colour carries graded alpha (about 112/255, 51-192); the file says `IsDiscardingPixels`, so blended or dithered is for a test build to show. So tinted see-through lenses look possible on an equipped item, as a second material in the visual: the builder allows
+one material per item today (bg3outfits/material.py), so it needs work and a test build. `CHAR_BASE_AlphaBlend_2S` also exists in Shared's materials [not looked at].
+
+- Evidence: `reference/game/glasses/` (extracted, ignored), plan §26.2
+- Status: open
+
+### 2026-11-24 · Planning · One rigid face item fits 31 heads to a few mm
+
+The 31 female heads that wear HUM_F's fit differ by up to 9 mm at the nose bridge and brow and 8 mm at the temples, but the eyes' height only by 6.8 mm. Measure the spread (`temp/y2k/heads_glasses.py`) before deciding the fit of
+anything on the face: the fit is one per body, so choose the plane the farthest feature clears and say where the others stand off.
+
+- Evidence: plan §26.2
+- Status: open
+
+### 2026-11-24 · Textures · "Rough" in game is the 3-20 mm relief, not the scan
+
+The user first passed the white tee, then found it "a little on the rough side" and asked if it was a setting or the texture. Compare the normal map's tilt by width (knit under 3 mm, crumple 3-20 mm)
+against an outfit the user liked: the knit was no coarser than the leotard's, the crumple was 1.6 (3-8 mm) and 4.7 times (8-20 mm) as strong. Turn down the fold gain, fine crinkle and knit tilt together, on one sheet of
+options (a light garment shows every bump, so judge at game light too). The setting beats a new scan: no download, same UVs, and only three maps change.
+
+- Evidence: `projects/y2k/review/tee-smoothness.png`, plan §25, `temp/y2k/bands.py`
+- Status: open
+
+### 2026-11-24 · Textures · Read a garment's folds off the reference sheet's own pictures
+
+The tee's folds come from shape-from-shading on the sheet, not from drawn fans. Lay each view on the model by landmarks (a linear map plus a thin
+plate), fit the picture's light as a smooth function of the model's normals, divide it out, and integrate what remains along the vertical light to a height (gain
+0.41-0.44, fitted from the pictures' own contrast). Project the heights back to the texels, weighting each view by its own normals.
+What made it work: smooth the normals 7 mm before weighting (a seam's one-millimetre normal turn switches a view off and steps the height); fill hair, seams and
+highlights from the cloth beside them instead of zeroing them (a zeroed mask edge draws a line along the light); high-pass and soft-limit the heights (tanh); fade the folds to
+nothing at stitched lines; and cover what the sheet doesn't show with a fine invented crinkle. The check is the height-step count without stitching: 0 at 4096 and at 2048. Mind the mask
+threshold too: a pale garment on a pale background needs the background's brightness read, not a fixed "white".
+
+- Evidence: `tools/relief_y2k_tee.py`, `projects/y2k/review/stage6-tee.png`, plan §23; seen in game 2026-11-24 (1.0.0.4): the user first approved it, then found the tee's surface "a little on the rough side" (`docs/validation.md`)
+- Status: open
+
+### 2026-11-24 · Tooling · A knit scan has a direction, and long heredocs fail
+
+The jersey scan's wales run along x: turn it a quarter so they run up the garment. The side-view seam read 12 px off until it was moved against the picture; puckers then
+landed on the seam instead of showing as dents behind it. Long `python - <<'E'` heredocs with many quotes fail in Git Bash ("unexpected EOF"), and so does
+`cat > file <<'PYEOF'` when the body holds an unmatched quote: write such scripts with the Write tool.
+
+- Evidence: `tools/texture_y2k_tee.py` (KNIT)
+- Status: open
+
+### 2026-11-24 · UVs · Lay out a plain, pale garment whole
+Mirrored halves suit denim and leather, where the weave and wear carry the surface. A white tee is nearly all folds, the sheet's folds differ left to right, and the mirror line would run
+down the chest. Laid out whole it costs about 30% of the density: 5,243 texels/m at 4096 (2,622 at 2048), against about 7,400 as halves [estimate]. Settle it in the plan by asking what the eye has to look at.
+- Evidence: y2k stage1-plan.md section 22, `tools/uv_y2k_tee.py`
+- Status: open
+
+### 2026-11-24 · UVs · Sleeves orient by the arm, and long trims go straight
+`ul.orient_islands` with its default up vector turns a sleeve 45 degrees off its own wales, because the rest pose's arm hangs at 34-45 degrees. Give it the shoulder-to-elbow direction.
+A neckband or rolled hem is a grid: walk its quads and lay it as a rectangle from the rows' and columns' mean lengths (`straighten()`); it keeps stitches and ribs square and packs as a thin strip.
+Cut a tube or a ring along the grid column that starts where the regions meet (`column()`): one vertex in, the edge across at each vertex, out at the facing's free edge.
+- Evidence: `tools/uv_y2k_tee.py`
+- Status: open
+
+### 2026-11-24 · Modelling · A replaced grid leaves its vertices behind
+Dropping a part's faces from the lists and building a better version (the tee's neckband) kept the old vertices in the mesh: 672 loose ones, weighted and saved, found by `check_garment` only
+at stage 5. Keep only vertices a face uses before the mesh is made.
+- Evidence: `tools/create_y2k_tee.py` (`used`)
+- Status: open
+
+### 2026-11-24 · Skinning · A close tee wants the body's weights almost unsmoothed
+The tee's weights were first averaged 6 times everywhere and 60 times in the armpits, for soft folds. Her torso then came through the panels (1,997 crossings over 96 poses, to 5.7 mm)
+and showed at the shoulder tips with the arms overhead: 4 mm off the skin there is no room for cloth that moves unlike it. With 2 passes and 4 in the armpit: 42, and only with the arms straight forward.
+The panel and sleeve sources' limits (which skin each may read) matter only near the armpit; let both read any skin above it.
+- Evidence: `tools/skin_y2k_tee.py` (`SMOOTH_N`, `PIT_N`, `FREE_Z`), y2k stage1-plan.md section 21
+- Status: open
+
+### 2026-11-24 · Skinning · Sort a sleeved top's pose crossings by which part meets which cloth
+A crossing count for a top with sleeves is mostly the arm hanging against the side: in the Y2K tee's idle 600 pairs, up to "14 mm of skin", all of it arm skin
+counted against the torso panel. Split into her torso through the panels and her arm through the sleeve (faults) against the arm into the panel and her side into the sleeve
+(the pose, like the body's own 78 crossings there). The total moved by a tenth between settings; the sorted torso count by 47 times, which is how the entry above was found.
+- Evidence: `tools/check_y2k_tee_poses.py` (`torso`/`sleeve`/`arm`/`side`), y2k stage1-plan.md section 21
+- Status: open
+
+### 2026-11-24 · Review · Draw the covered skin as a red light to see whether a crossing shows
+It also found the one spot that showed, at the shoulder tips with the arms overhead, where the counts gave no hint. `tools/render_y2k_poses.py leak=1` paints the skin the tee covers at rest with a red emission and counts red pixels: 133 pictures (19 poses, 7 sides) in 2.5 minutes answer
+"does any of it show" for the whole item, which counts and depths can't. Leave out the skin within 25 mm of an opening: it shows past the edge anyway. Pairs with
+the rule to change only what shows.
+- Evidence: y2k stage1-plan.md section 21
+- Status: open
+
+### 2026-11-24 · Review · Head B's face bones are not in the body's rig
+Head B drawn in a pose sent its face to the origin as long streaks: its face bones (and their vertices' weights) don't exist in the body's armature. Vertices whose weights
+all miss the rig go to `Head_M`. The pose checks need the same or the neck's crossings are read off a torn mesh.
+- Evidence: `tools/render_y2k_poses.py`, `prepare()`; `tools/check_y2k_tee_poses.py`, `load()`
+- Status: open
+
+### 2026-11-24 · Modelling · A loose-fitted top: one shell relaxed over a smooth body
+The Y2K tee was cut like the garment (front, back, sleeve grids sharing their seam vertices), started on the body, then
+relaxed in numpy as a membrane with the body as an obstacle and a weak pull toward it. One number sets the fit: the bridging
+length L (pull = step/4 x (edge/L)^2 for a grid of quads). 30 mm follows the body, 75 mm spans cleavage and armpits like a
+tee, 90 mm hangs straight from bust to hem. Seam vertices keep to planes (armhole, side, shoulder), so the cuts stay where
+the pattern put them. Heavier edge weights near a spot draw the grid closer there without new topology. 8,340 vertices x
+900 passes take 40 s. First full-resolution run: 0 crossings. The body needs smoothing first: PN triangles (shared normals
+over the region splits), or its facets show in white cloth.
+- Evidence: `tools/create_y2k_tee.py`, `projects/y2k/review/stage3e-tee.png`, plan §20 (worth moving into meshlib)
+- Status: open
+
+### 2026-11-24 · Modelling · HUM_F's nipple isn't the most forward point, and the breast has a corner there
+Most forward vertex: (±.065, .159, 1.369). Nipple: (±.0885, .158, 1.3895), found as the vertex standing farthest out of the
+ring 8-14 mm round it; it stands 4.8 mm out of a cubic fitted round it. The profile is straight above and round below, so
+cloth at an even offset looks pointed. Blurring 12 mm and adding back the blurred loss (24 mm) rounds only the corner; a
+plain blur sinks the whole tip (6.5 mm) and lifting that back with a narrow bump makes a new cone.
+- Evidence: `tools/create_y2k_tee.py` (ROUND, `blur`); plan §20
+- Status: open
+
+### 2026-11-24 · Working with the user · A faint nipple outline in close tops
+Asked for on the Y2K tee ("a very ever so slight outside of the nipple in the top"): a rise of a millimetre or two that shows
+only in raking light. The leotard had one too. Offer it, small, on close-fitting tops.
+- Evidence: plan §20; `references/close-fitting.md` (nipple dome)
+- Status: open
+
+### 2026-11-24 · Texture, build · BM.png's values reach the game as linear, not sRGB
+texconv takes a PNG without an sRGB chunk as linear, so `-f BC3_UNORM_SRGB` encodes it: PNG 100 is stored as 167 and decoded by the game to linear 100/255. All
+built outfits are so. Our previews used `lin(tone)`, darker and with more contrast than the game: one reason a look "read flat" or pale in game. Fix for
+new work: `texlib.preview_maps(..., as_built=True)`, and choose tones as linear ratios (0.155 of the leather for burned letters). Don't change the builder without
+the user: it would darken every approved outfit. A builder fix is texconv's `-srgbi`, or an sRGB chunk in the PNG.
+- Evidence: `projects/y2k/review/stage1-plan.md` §19.4, `game-brightness.png`; bg3outfits/assets.py (the texconv call)
+- Status: open (the user's answer on which picture matches the game is pending)
+
+### 2026-11-24 · User · The maker's badge goes on every outfit that has room for it
+The user chose "5 natural 20" for the Y2K jeans' rear patch and wants it on all outfits from now on, where there is an area for it. So the
+plan stage looks for one (waistband patch, belt end, boot tongue, hem label) and gives it unshared UVs at about 10 texels per mm. Masks, sizes
+and the recipe: `shared/badge/README.md`; `tools/draw_badge.py`; `texlib.arc_frame` and `texlib.decal`.
+- Evidence: `projects/y2k/review/badge-natural20.png`, plan §19.2
+- Status: open (for the skill: a line in stage 1's plan list and one in texturing.md)
+
+### 2026-11-24 · UV, texture · Adding lettering to a finished item without touching the rest
+One island can be moved to free room at its own density after the pack: turn and scale it only, give it its own UV group (appended at the end
+of both scripts' lists, so old numbers hold), re-run the gate, and prove the rest by hashing each piece's UVs and vertices before and after. Then compare
+the maps on covered texels only: gutters change where an island leaves or arrives. Free room: rasterise the other islands at a quarter size.
+- Evidence: `tools/uv_y2k_jeans.py --badge`; `temp/y2k/uvhash.py`, `badge_cmp.py`
+- Status: open
+
+### 2026-11-24 · Texture · Lettering follows the part's middle line, not the map's axes
+A straight strip round a curved hip unwraps bowed (radius 270 mm, 1.5 mm of sag over 57). Letters set along the map's axes would sit crooked on the
+patch. Coordinates along and off the middle line, with signs taken from a baked grid (column = reading direction, row = up), put them straight
+and settle the mirror-handed workbench at the same time: no sign is assumed.
+- Evidence: `texlib.arc_frame`; plan §19.2
+- Status: open
+
+### 2026-11-24 · Mesh · Measuring a simplified copy by distance alone misses the seams
+99.5% of the surface within 0.2 mm looked like "two thirds of the triangles do nothing". Rendered with its textures, the same copy had torn stitch lines
+at UV seams and wrong highlights where hard edges were merged: Blender's collapse keeps neither. Judge a reduced mesh textured, close up,
+before quoting its count; protect UV seams and sharp edges, or generate the coarse version from the same curves.
+- Evidence: `projects/y2k/review/triangles-compare.png`, plan §19.3; corrects the 2026-11-24 entry '"No cap" isn't "no care"'
+- Status: open
+
+### 2026-11-24 · User · "No cap" isn't "no care": measure which triangles show
+The user lifted the triangle cap, then asked what 198,484 triangles would do to other players. The honest answer was that two thirds
+of them do nothing: collapsing each piece until 99.5% of its surface had moved 0.2 mm left 62,072. Evenly subdivided generators spend
+triangles on flat cloth, hidden walls and rivets (408 each). So with no cap: after the model is approved, measure each piece against
+its own simplified copies, keep what shows, and carry the dense model's normals over. Say the cost for weak PCs when a stage
+is reviewed, not at the export.
+- Evidence: `projects/y2k/review/stage1-plan.md` §19.1; `temp/y2k/decim.py`
+- Status: open
+
+### 2026-11-24 · Export · Vanilla clothes nearly all have LODs; ours have none
+Of the vanilla clothes and bodies measured, all but one (`ARM_Barbarian_A_Pants`) carry 1 to 4 further LODs, most halving from 6-15 m. Vanilla
+trousers are 3,700-4,200 triangles and boots 2,500-6,400 close up; hair is the exception (42,484 and 53,424). Our items and most
+studied mods draw the close-up mesh at every distance. The builder refuses LOD meshes (`assets.visual_meshes`); adding them means exporting
+the LOD meshes with `ls_properties.lod` and `lod_distance`, and an `Objects` entry per LOD in the visual bank.
+- Evidence: `temp/y2k/lods.py` (worth keeping as `inspect_build.py lods`)
+- Status: open
+
+### 2026-11-24 · Export · The GR2 stores UVs as half floats
+LSLib rounds UVs to half floats (both ways read back equal to numpy's `float16`). Between 0.5 and 1 the step is 1/2048, so at 4096 a
+vertex can sit 1 texel off; below 0.25 it is within a quarter. A dense mesh (4-5 mm cells, 15 texels) gets about 5% local jitter.
+Renders with rounded UVs show no difference at the stitching. It means two things: don't rely on sub-texel UV alignment across seams
+(margins cover it), and 8192 maps would have 2-texel errors. LSLib also reads tangents back turned by 90 degrees with the other
+handedness, on Derethee's boots too, so that isn't a fault of a new export; compare those two meshes' numbers instead.
+- Evidence: `temp/y2k/gr2cmp2.py` on both items; plan §18; `tools/render_y2k_poses.py` (`halfuv=1`)
+- Status: open
+
+### 2026-11-24 · Export · Split a large item in meshes by pieces, under 65,536 exported vertices each
+Splitting the item into two meshes (both in one GR2, one material) keeps 16-bit indices, which all our meshes in game have had. Count the
+GLB's vertices, not Blender's: the jeans were 63,844 in Blender and 66,044 exported, so the button and rivets moved to the other mesh.
+The exporter reads the GLB back and refuses a mesh over the limit. Check crossings between the meshes too: check_garment looks
+at one at a time.
+- Evidence: `tools/export_y2k.py`; plan §18
+- Status: open
+
+### 2026-11-24 · User · Keep the loop short
+The user asked why the texture stage had become so slow, and whether triangles or the CPU were to blame. Neither was the main cause:
+of a 4.6-minute run about 10 s depended on triangles. The fix was in the tools (next two entries); an ordinary rerun is now about
+a minute. When a stage's run passes two minutes, profile it before the next change rather than after the tenth, and say what is slow.
+- Evidence: log times, `projects/y2k/review/stage1-plan.md` §17
+- Status: open
+
+### 2026-11-24 · Tooling · Cycles runs on the graphics card headless, with the same AO
+`texlib.cycles_device(scene)` turns on the GPU (HIP here) for one run without saving preferences. A 2048 AO bake at 128 samples went
+from 26 s to 4 s with the same values (mean difference 0.0000, largest 0.013); five review renders from about 27 s to 16 s.
+`bake_ao` and `render_y2k_poses.py` use it; the older render scripts don't yet.
+- Evidence: `texlib.cycles_device`, RX 9070 XT, Blender 4.5
+- Status: open
+
+### 2026-11-24 · Tooling · Noise on every core; cache the shadow apart from the lines
+A 4096 garment has 11 million texels, and noise over them was three quarters of the compose, on one core. `texlib.by_chunks` runs
+`fbm`/`vnoise` in chunks on all cores: the wash step went from 121 s to 30 s, and BM came out identical. Adding a seam line
+redid the AO each time; AO depends only on the mesh, so it has its own cache now (`--rebake` lines 40 s, `--reshadow` AO 12 s).
+- Evidence: `texlib.by_chunks`, `tools/texture_y2k_jeans.py` (`bake_shadow`)
+- Status: open
+
+### 2026-11-24 · Textures · A one-sided part prints its AO on the half that shares the texels
+The fly and the waistband's tab lie on the left only. Baked with them, the shell under them is black, and the right half reuses
+those texels: a black rectangle beside the fly. Bake AO for the shared pieces without the one-sided ones, and take the one-sided
+pieces' own AO from a bake with everything. Trousers have the same problem in motion: the other leg's shadow stays on the
+inner thigh when the legs part, so below the crotch leave the other half out (blend over 60 mm).
+- Evidence: `tools/texture_y2k_jeans.py` (`ONE_SIDED`, `bake_shadow`), `bake_ao(occlude_mirrored=)`
+- Status: open
+
+### 2026-11-24 · Textures · One field per soft line, added up
+Fold lines kept in one nearest-line field step where the nearest line changes: 530 height steps, and a thin curved crease drawn
+on the shin. Give each soft line its own field with its own fade at the reach, and add the reliefs. Fade seams out at their ends
+too (`ended`), and smooth a line laid by rays (6 mm): the mesh's facets kink it.
+- Evidence: `drag0`..`drag6` in `tools/texture_y2k_jeans.py`; steps 530 to 68
+- Status: open
+
+### 2026-11-24 · Textures · Chase the last few height steps
+Fifty steps were left in one spot. They were a real fault: the yoke seam stopped 9 mm before the side seam, because stage 5 had given
+some pocket-bag faces to the back panel's UV group and left their region tag alone, and the seam's field picks by region. Print
+where steps are (position range and 25 mm cells), and crop the NM there. After a change to UV groups, make regions agree.
+- Evidence: `height_steps_without_stitching` {} in `stage6-jeans-texture-report.json`
+- Status: open
+
+### 2026-11-24 · Textures · Washed denim: measure hue by lightness, and contrast by band
+The sheet's denim isn't one hue: red/blue runs from 0.93 in the dark cloth to 1.04 in the fade. A single dye colour over a grey BM
+reads grey-green beside it. `encode_maps(cast=)` tints BM by the wash (4.5% here). For the amount of detail, scale the render to
+the reference's pixels and compare the standard deviation of difference-of-Gaussian bands per body region; it showed the 4-8 mm
+band too weak by a third on hips, knee and seat while the weave was too sharp, which the eye had read as "flat".
+- Evidence: plan §17; `temp/y2k/sidecmp.py` (worth keeping as a tool)
+- Status: open
+
+### 2026-11-24 · Textures · Lines from a panel with loose walls
+Pocket, fly and patch panels carry loose wall quads round them, so their free edges gave dozens of tiny chains. Take edges from the
+panel's largest connected part only (`largest_part`). `texlib.kd_sided` gives the signed distance (positive to the left of the line,
+seen from outside), so a seam can have its welt and rows on one side.
+- Evidence: `tools/texture_y2k_jeans.py` (`largest_part`, `PANELS`), `texlib.kd_sided`
+- Status: open
+
+### 2026-11-24 · UVs · Pack dense islands by their outlines
+Blender's concave packer takes every face: the Y2K item's 34,000 faces (two 8,000-face leg panels) weren't done after four
+minutes. Packing each island's triangulated outline and moving the island with it takes 6 seconds and gives the same kind
+of layout, so densities and seams can be tuned by looking at the picture. `uvlib.pack_outlines` does it; a callback pins the
+angle of islands with a grain and lets thin strips turn.
+- Evidence: `uvlib.pack_outlines`, `tools/uv_y2k_jeans.py` (232 islands, 8,455 outline triangles)
+- Status: open
+
+### 2026-11-24 · UVs · A trouser leg's length sets the map's scale; spend the free space elsewhere
+A leg panel is 1.2 m long and can't turn or be cut without a seam the reference lacks, so it fills a 4096 map's height at
+about 3,280 texels/m whatever else is packed. The rest of the map is then free up to the width: raise the shoes' and small
+parts' densities until the scale starts to drop. Cutting off the strip under the waistband (hidden, low density) also
+shortens the panel.
+- Evidence: `projects/y2k/review/stage1-plan.md` §16; scale 0.8006 before and 0.8000 after the raise
+- Status: open
+
+### 2026-11-24 · UVs · A region tagged by a chart line is a stepped seam
+The pocket bag's side edge was tagged where a chart coordinate passed a value, per face, so its border crosses the mesh in
+13 mm steps. A UV seam on it breaks the weave in steps on the hip. Walk one grid column from the pocket's end instead, and
+give the faces behind it to the back panel; draw the seam itself (groove, stitches) on its own straight line in stage 6.
+- Evidence: `tools/uv_y2k_jeans.py` (`shell_layout`), the layout picture before and after
+- Status: open
+
+### 2026-11-24 · Tooling · Quadratic loops hide in libraries until a dense item arrives
+`uvlib.unflip` counted the triangles left over by scanning all loop triangles for every face: fine at 5,000 faces, hours at
+17,000. It now indexes them by face; the whole stage-5 run takes 32 s. When a step that was instant on one outfit hangs on a
+denser one, look for a full scan inside a per-face loop before changing the method. Print with `flush=True` in headless
+scripts: Blender buffers stdout into a file, so a hung run shows nothing.
+- Evidence: `uvlib.unflip`
+- Status: open
+
+### 2026-11-24 · Tooling · Blender takes a relative render path from the drive's root
+`scene.render.filepath = "temp/x.png"` wrote to `C:\temp\x.png`, not the project. Resolve output paths to absolute
+before giving them to Blender.
+- Evidence: `tools/render_y2k_poses.py`
+- Status: open
+
+### 2026-11-24 · Skinning · Wide trouser legs: weight by the angle round the joint, not the nearest skin
+A leg 270 mm deep folds over itself behind the knee with the body's own blend (80 mm tall). Give each leg one function of
+place instead: the shin's share by the side-view angle round the knee from the thigh's axis, 15-165 degrees behind and
+50-130 in front, eased to a half at the axis; the thigh's twist mix by height; hem and shoe on one ankle fan, so they move
+together. The legs bend cleanly to the sprint's 120 degrees, and cargo pockets take the same function at their own place.
+- Evidence: `tools/skin_y2k_jeans.py`; `projects/y2k/review/stage1-plan.md` §15
+- Status: open
+
+### 2026-11-24 · Skinning · Cloth folds over where the weight changes faster than 1 over the bend
+A weight that goes from 0 to 1 over fewer degrees round a joint than the joint bends turns the cloth inside out there.
+In front of the hip the body's own share goes 0.2 to 0.8 in 30 degrees and the run bends 50-70: use a straight ramp over
+85 degrees where the cloth stands off the body. Noise counts too: ±0.05 of share 85 mm from the joint is 4 mm of travel,
+more than the 2 mm left between rows. Averaging on the mesh (16 passes) kept the body's facets as noise, because dense
+rows get less smoothing; a 12 mm Gaussian in space removed it. Folds at the pocket mouths in the run: 117 pairs, then 1.
+- Evidence: `tools/skin_y2k_jeans.py` (GROIN, HIP_SMOOTH); plan §15
+- Status: open
+
+### 2026-11-24 · Skinning · Small hardware and laces: per-vertex weights from the surface right under
+One rigid set per rivet (8 mm) and button (17 mm) left them 1-2 mm in or off the bending cloth in 40-50 of 66 poses. Taking
+each vertex's weights from the surface right under it cleared them, with no bending to see at that size. Averaging fitted
+lace weights over 3-6 mm sank the strands up to 1.1 mm into the upper: leave the fit alone (791 crossing pairs to 11).
+- Evidence: plan §15; `tools/skin_y2k_jeans.py`
+- Status: open
+
+### 2026-11-24 · Tooling · Pose dense items in numpy
+Posing a 200,000-triangle item through Blender's modifiers takes seconds per move. `skinlib.bone_mats`, `game_mats`,
+`deform` and `deform_normals` do the game's linear blend skinning on arrays: 95 poses with all crossing checks in about
+80 s, and the posed renders use the same arrays with normals turned as the game turns them.
+- Evidence: `.claude/skills/bg3-outfit-blender/scripts/skinlib.py`; `tools/check_y2k_jeans_poses.py`
+- Status: open
+
+### 2026-11-24 · Modelling · Run check_garment on the joined item at the end of stage 3
+The sneaker generator left 9,266 unused vertices and 12 zero-area triangles (points welded by position but not by index).
+The crossing gates don't see them, and the exporter refuses them at stage 7. `meshlib.tidy(part)` before `make_object`
+takes both out without opening an edge.
+- Evidence: `.claude/skills/bg3-outfit-blender/scripts/meshlib.py` (`tidy`); plan §15
+- Status: open
+
+### 2026-11-24 · Reference · Solve a detail tile's camera, with roll, before judging form
+A close-up tile on a reference sheet has its own camera. With yaw and pitch guessed (62°, 11°), the Y2K sneaker's toe
+looked 10 mm too tall and nearly got cut down. A search over yaw, pitch, roll, field of view and shift, scored on outline
+landmarks, gave 65.7°, 9.0° and 4.3° of roll, and the outlines then agreed. After that, trace the tile's lines by
+casting rays onto the model and reading them in an unrolled space (wall: length round the shoe and height; upper: girth
+and length). The generator then draws them as curves in millimetres.
+- Evidence: `projects/y2k/review/stage1-plan.md` §14; `tools/create_y2k_sneakers.py` (docstring, `LINES`, `MUD`, `EYE`)
+- Status: open
+
+### 2026-11-24 · Modelling · Drawn ridges: triangulate round them, with a band beside each edge
+Ridges on a sole's wall went through three versions. A height field on the grid gave stair-steps wherever a ridge ran
+across the rows. Splitting grid faces along the lines left nicks (unsplit faces, slid vertices). A constrained Delaunay
+triangulation of the unrolled wall, with each ridge's foot and crest as edges, put the edges right, but the shading
+beside them was still toothed: smooth normals fade over the first triangle beside the crest, and its width followed the
+grid's stagger. A third and fourth line 1.5 mm outside the foot and crest (left out where another ridge's edges run)
+makes that width even. `shoelib.mesh_strip`.
+Also: thin the grid's columns where stations crowd (`col_gap`), keep grid points out of the ramp (`clear`), and don't
+mark edges on the wall sharp: an angle threshold near the ramp's own angle (50°) marks them here and there.
+- Evidence: `projects/y2k/review/stage3d-sneakers.png`; `shoelib.mesh_strip`, `Line2`; `tools/create_y2k_sneakers.py`
+- Status: open
+
+### 2026-11-24 · Modelling · Panels cut into a shell, and strips laid on it
+- Panels with two parallel thin edges (shoe straps, piping) come out ragged when cut into the upper. Lay them as strips
+  on it, and let each edge of the strip run to the sole line on its own, so the cut end hides behind the sole's lip.
+- Where two panels' outlines meet in a corner, cut each outline alone before the panels are raised; the corner then has
+  a vertex. `split_field` snaps a crossing within 12% of a vertex without moving it, so call `pull_to_line` first, or the
+  edge jogs by up to 0.8 mm.
+- What a sole's lip must clear (panel heights under it) has to be a smoothed function round the outline. Read station by
+  station it steps, and the lip shows the step.
+- A lug notch's inset should go along one axis: along the outline's normals, narrow stations cross where it turns.
+- A fillet between two solids that starts at a plane needs fading in (`FILLET_FADE`), or it bumps the corners there.
+- Laces: one strand from eyelet to eyelet, narrowing to rounded tips, laid over what is already there. Blunt ends on
+  top of the eyestay read as stumps.
+- Evidence: `tools/create_y2k_sneakers.py` (`lay_strip`, `THICK`, `add_lace`); `shoelib.terrace`
+- Status: open
+
+### 2026-11-24 · Tooling · Delete old renders before a run
+A preview script that failed left the last run's pictures in place, and the composite looked like a result. The wrapper
+now deletes its outputs first.
+- Evidence: `temp/y2k/shoe.sh` (2026-11-24)
+- Status: open
+
+### 2026-11-24 · Triangle budget · No cap without a technical reason
+The user: "don't cap yourself with triangle use, unless there is a technical reason to do so", and only be careful where
+it would cause a rendering problem on low-end PCs. This replaces "cap at the largest comparable example mod". The Y2K
+jeans lost detail to that cap (a saw-toothed hem, a flat cargo pocket) before the user lifted it. The limits that are
+real: no 65,535-vertex limit in Divine (32-bit indices, tested below); no LODs are built, so every triangle is drawn at
+every distance. Spend on outlines and modelled forms.
+- Evidence: `projects/y2k/review/stage1-plan.md` §5.6; [docs/third-party-mod-study.md](third-party-mod-study.md)
+  "Vertices in one mesh"
+- Status: folded into the skill's SKILL.md (stage 1 "Triangles", stages 3 and 7), references/modelling.md,
+  reference-matching.md and mod-patterns.md, and scripts/inspect_build.py's flag (2026-11-24, user's OK)
+
+### 2026-11-24 · Tooling · Divine's GR2 keeps more than 65,535 vertices
+A 110,664-vertex, 166,326-triangle skinned GLB went through Divine to GR2 and back with the same positions and faces and
+32-bit indices. An item that big hasn't been in game yet.
+- Evidence: 2026-11-24 test, recorded in [docs/third-party-mod-study.md](third-party-mod-study.md)
+- Status: folded into the skill's SKILL.md (stages 1 and 7) and scripts/inspect_build.py (2026-11-24)
+
+### 2026-11-24 · Modelling · Smooth a cloth drop by subdivision, not by simulating it again
+A dropped hem on 9 mm cells had corners of up to 1.45 mm on its rolls. Settling it again as cloth at 4.5 mm crumpled it
+(a finer cloth buckles at a finer scale and loses the approved shape). 4-point subdivision both ways passes through the
+drop's own points; six Taubin passes (0.5 / -0.53) fading in from the plain leg remove the corners. The shape is the one
+the user approved.
+- Evidence: `finer()` in `tools/create_y2k_jeans.py`; plan §13
+- Status: open
+
+### 2026-11-24 · Modelling · Drawn folds must be wider than the grid that carries them
+Gathers 2.8-3.6 mm wide (Gaussian width) on a 4.5 mm grid came out as saw-teeth on the outline and creases that shade
+wrong. At 4.6-5.6 mm wide on a 2.7-3.4 mm grid they read as cloth. Equal, long, parallel gathers read as knitted ribbing;
+short ones of uneven length, leaning outwards at the corners, read as a gathered pocket. A step in the layer below (the
+pleat's edge) prints through a flap as a dent: stop it before it goes under, and take the highest point over a few mm.
+- Evidence: cargo pockets and flaps in `tools/create_y2k_trims.py`
+- Status: open
+
+### 2026-11-24 · Modelling · Patch pockets, flies and raised pocket mouths cut out of the shell's own faces
+Sewn-on panels that must follow a curved shell are easiest as copies of its faces, cut to shape and laid on top:
+- Copy the faces (subdivided once), cut with `shoelib.split_field` along signed-distance fields in an (arc, height) chart,
+  lift along the shell's smooth normals by 0.25 mm plus the thickness, and close with walls that have their own vertices.
+- **Cut one field after another, not one combined polygon:** where two fields meet, the corner stays sharp. One polygon's
+  corner is chamfered by a grid cell. Let the polygon run past the edge the other field makes.
+- **Put the cut's vertices back on the line afterwards** (a step along the field's gradient on the surface). split_field
+  snaps near-crossings onto existing vertices, and the outline wobbles by up to 12% of a cell.
+- **Draw curves through Chaikin corner cutting.** A resampled polyline keeps its control points as kinks, and a clay
+  render shows them.
+- A raised edge (a pocket mouth) is the same cut left in the shell: raise the outer side along the cut, fading away over
+  15-20 mm, and fade it to nothing before it goes under another piece or ends. Run the curve past its visible end, so
+  the corner's chamfer lies where the height is already 0.
+- Split what split_field leaves with more than four corners, so the mirrored copy triangulates the same way.
+- Evidence: tools/create_y2k_trims.py `panel`, `onto`; tools/create_y2k_jeans.py `bag_g`, `mouth_h`;
+  projects/y2k/review/stage3c-trims.png
+- Status: open
+
+### 2026-11-24 · Modelling · Weld a mirrored piece at the middle by vertex pairs, not by distance
+Merging by distance at x = 0 also merged the copies that a wall's edge keeps for its hard corner, and the shared normal
+showed as a dark spot beside the overlap. Weld each centre vertex to its own mirror image only (index + half).
+- Evidence: tools/create_y2k_trims.py `make`
+- Status: open
+
+### 2026-11-24 · Review · Compare asymmetric pieces with the render mirrored, and judge relief in a lit clay render
+The fly, patch and button sit on one side, and the workbench is mirror-handed: flip the renders before setting them beside
+the sheet (its 45-degree view then pairs with the model's 315). Workbench's flat matte light hid the 1-2 mm steps; a
+Cycles clay with one key light at the upper left showed every step and gap in 1-2 minutes.
+- Evidence: projects/y2k/review/stage3c-trims.png
+- Status: open
+
+### 2026-11-24 · Cloth · Stack baggy trouser legs on the shoes with a cloth drop
+A long leg tube with its top pinned and its last row pinned too (led by a shape key to the hem's designed place on the
+shoe) folds into the sheet's stacked rolls by itself: cut it 13-18 cm too long, start it raised, lower the top over 100
+frames. What mattered:
+- **Pin the hem where the sheet draws it.** A free hem slides off the sole.
+- **Fold size is bending against weight.** Angular bending 22 with mass 0.3 and gravity 4 gave 3-5 cm rolls; bending 2
+  crumpled at 2 cm, 80 and over shook (30 mm between frames). Print the movement between frames: under 8 mm is settled.
+- **The collider must be solid.** A shoe remeshed as a shell let the hem inside it, and nearest-normal tests then called
+  the hollow "outside". A height field with the collar closed (max then min filter) is solid, quick and enough.
+- A wall at the middle plane keeps the rolls off the other leg. Its thickness adds 3 mm, so keep the pinned leg outside
+  it, or the first free row steps.
+- Stiffen the turned hem (bending weight on its last 34 mm), smooth the creases afterwards (Taubin, 6 passes: saw-teeth
+  from 10 mm quads), and check crossings on the mirrored mesh.
+- A 40-90 s run: try four settings at once and choose by eye against the sheet. Freeze the result as data.
+- Evidence: tools/drop_y2k_jeans.py; projects/y2k/review/stage1-plan.md §12.2, stage3b-jeans.png
+- Status: open
+
+### 2026-11-24 · Reference · Scale a drawn sheet by the body under it before reading a garment as baggy
+The Y2K sheet's jeans looked 25-40 mm off HUM_F's hips when overlaid at true height. The sheet's own body is bigger:
+its waistband is 344 mm wide and 243 mm deep where HUM_F is 306 and 203 (1.13-1.19 times). Divided by that, the jeans
+stand 2-10 mm off the hips and about 10 mm off the seat, and the bagginess starts under the seat. The block-out had
+skipped the step, and the user read its seat as "super baggy". Measure the sheet's body at a landmark both show (the
+waistband on bare skin) and scale the garment's outline by it, per region, before choosing offsets.
+- Evidence: projects/y2k/review/stage1-plan.md §12; tools/create_y2k_jeans.py (docstring)
+- Status: open
+
+### 2026-11-24 · Modelling · Trousers: build the hip from the body's hull, not from width and depth keys
+Setting each section by its half width, front and back left a ridge across the hip at z 1.02, where the body's hull
+changes shape (round belly above, squarer thighs below) while its extents hardly change. Taking the hull's radius by
+angle instead, adding the ease, letting it fall nearly plumb under each bulge, and smoothing the whole (z, angle) grid
+removed the ridge and gave the seat for free: 4.7-39 mm off the skin, median 6.8. The centre valleys (cleft, crotch
+front) go on after the smoothing.
+- The hands hang beside the hips inside the same z range: use only the faces joined to the trunk for hull rays.
+- A U-shaped crotch seam on x = 0 (front, under, back) makes a real crotch; a flat box end is what looks baggy.
+- Evidence: tools/create_y2k_jeans.py (`hip_grid`, `TRUNK_F`, `CROTCH`)
+- Status: open
+
+### 2026-11-24 · Fitting · Slim the outer thigh where the hands hang, not the whole leg
+The wide-jeans block-out sank the hands up to 27 mm into an outer thigh at x 0.222 in HUM_F's idle (23 of 48 hand-frames). Slimming
+only the z 0.75-0.92 band to x 0.200 cut it to 3 of 48 (4 mm); the walk went 8 to 5. The legs' overlap when passing (21 mm walk, 37 mm
+run) didn't change: that is set at the inseam.
+- Evidence: projects/y2k/review/stage1-plan.md §11 [measured]
+- Status: open
+
+### 2026-11-24 · Skinning · A wide trouser leg takes the body's mean weights at its height
+For a tube that isn't near the skin, the nearest-skin copy splits a ring between bones. Averaging the body's weights per 10 mm of leg
+height (one side at a time, Gaussian 40 mm) lets each ring bend as one and picks up the body's own Hip_Twist bones; blend to the
+nearest-skin copy over the hip (z 0.92-1.03).
+- Evidence: tools/create_y2k_jeans_test.py, 0 crossings at rest; walk and run loops checked in renders
+- Status: open
+
+### 2026-11-24 · Tooling · Nearest-normal "inside" tests lie near open edges
+With nearest-face normals, a hand in the run loop read 55 mm inside open-topped jeans and the legs read 60 mm (the search radius). A
+ray-parity test in two or three horizontal directions gave 0 and 37 mm, agreeing with the block-out. Use parity for inside/outside
+on an open garment.
+- Evidence: the test-build hand check, 2026-11-24
+- Status: open
+
+### 2026-11-24 · Planning · Wide trousers on HUM_F: hands, footwear, hem and masks, from a block-out in the game's loops
+Before planning the Y2K baggy jeans I skinned a crude block-out (legs 210-220 mm wide, 270 mm deep, scaled from the
+sheet) by height along the leg bones and posed it in HUM_F's idle, walk, run and sprint. A throwaway block-out in
+the real loops finds a wide garment's limits before any modelling.
+- **Hands set the outer thigh.** In idle and walk the hands hang at z 0.83-0.86, against the thigh. With the outer
+  line at x 0.222 they sat up to 27 mm (idle) and 30 mm (walk) inside the cloth, in 23 and 8 of 48 hand-frames; run
+  and sprint were clear. A T-pose sheet can't show this. Keep the thigh slim and pockets flat at hand height, full
+  from the knee down.
+- **The legs' passing frames overlap**, inner seam into inner seam, 21 mm in the walk and 37 mm in the run, for a
+  frame or two. The game's idle stands wider than the bind pose (knees 224-235 mm apart, bind 198), and the walk's
+  ankles come to 81 mm. Keep about 10 mm a side clear of the midline at rest.
+- **Any boot fits under a wide leg.** Six vanilla leather boots, the Deva camp shoes, the Aerobics high-tops with
+  warmers and Derethee's boots all stay within x 19-178 and y -154..26 from z 0.13 up, and x 37-159, y back to -125
+  below; toe boxes reach y 180 at the ground and 159 at z 0.05-0.09, so the hem's front edge must rise over the instep.
+- **Masks.** The `Thighs` region tops out at z 1.089 in front, 1.135 at the sides and 1.129 at the back: a low-rise
+  waistband at the sheet's height lands on its edge. Raise it 10-15 mm [mine] and `Thighs` can go. Don't mask `shins`
+  under an open hem: the foot region ends at z 0.095-0.099, so a lifted hem would show a hollow ankle.
+- **Trousers may go in the shoes slot.** Vanilla's `HUM_F_ARM_Druid_A_1_Pants_Footwear` (visual slot `Footwear`) masks
+  `Thighs`, `knees`, `shins`, `feet`, `Underwear_Panties`, `Private_Parts` and `ModestyLeaf`. The builder needs no
+  change. None of vanilla's 20 hide codes covers footwear, so a *body* item with shoes can't hide the shoes slot.
+- Evidence: `projects/y2k/review/stage1-plan.md`, `stage1-blockout-vs-sheet.png`, `stage1-blockout-loops.png`;
+  scripts in `temp/y2k/` (git-ignored)
+- Status: open (nothing checked in game yet)
+
 ### 2026-11-24 · Fit · Check a body's painted areola, not just its nipple, before setting a neckline
 Derethee's corset, carried from Body Type 2 to the female half-orc, cleared her nipple by 15-33 mm in every pose,
 yet in game a little of each nipple showed at the outer top of both cups. The nipple shape is not what shows: her

@@ -1,0 +1,124 @@
+{
+ "frame_and_chain": {
+  "size": 1024,
+  "margin_px": 6,
+  "density_relative": {
+   "rim": 1.0,
+   "bridge": 1.0,
+   "end": 1.0,
+   "arm": 1.0,
+   "padarm": 0.7,
+   "pad": 1.0,
+   "cap": 0.5,
+   "chain": 1.0
+  },
+  "pieces": {
+   "Y2K_GlassesFrame": {
+    "left_faces": 2032
+   },
+   "Y2K_WaistChain": {
+    "unit_faces": 192,
+    "repeats": 43
+   }
+  },
+  "groups": {
+   "rim": {
+    "area_cm2": 7.0,
+    "texels_per_m": 14004,
+    "face_density_p5": 0.97,
+    "face_density_p95": 1.03
+   },
+   "bridge": {
+    "area_cm2": 0.8,
+    "texels_per_m": 13954,
+    "face_density_p5": 0.98,
+    "face_density_p95": 1.01
+   },
+   "cap": {
+    "area_cm2": 0.2,
+    "texels_per_m": 7324,
+    "face_density_p5": 1.0,
+    "face_density_p95": 1.0
+   },
+   "end": {
+    "area_cm2": 0.9,
+    "texels_per_m": 13503,
+    "face_density_p5": 0.85,
+    "face_density_p95": 1.04
+   },
+   "arm": {
+    "area_cm2": 6.6,
+    "texels_per_m": 13998,
+    "face_density_p5": 0.98,
+    "face_density_p95": 1.02
+   },
+   "padarm": {
+    "area_cm2": 0.1,
+    "texels_per_m": 9821,
+    "face_density_p5": 0.78,
+    "face_density_p95": 1.1
+   },
+   "pad": {
+    "area_cm2": 0.7,
+    "texels_per_m": 13309,
+    "face_density_p5": 0.9,
+    "face_density_p95": 1.05
+   },
+   "chain": {
+    "area_cm2": 1.4,
+    "texels_per_m": 13891,
+    "face_density_p5": 0.88,
+    "face_density_p95": 1.13
+   }
+  },
+  "fill_percent": 32.4,
+  "left_overlap_cells": 0,
+  "zero_area_faces": 0,
+  "flipped_faces_left": 0,
+  "flipped_triangles_left": 0,
+  "flipped_right": 0,
+  "loops_outside_0_1": 0,
+  "overlap_pairs": [],
+  "stretched_islands": [
+   {
+    "piece": "frame",
+    "group": "padarm",
+    "faces": 104,
+    "centre_mm": [
+     11,
+     97,
+     1707
+    ],
+    "min": 0.75,
+    "max": 2.07
+   }
+  ]
+ },
+ "lens": {
+  "size": 512,
+  "margin_px": 8,
+  "density_relative": {
+   "lens": 1.0
+  },
+  "pieces": {
+   "Y2K_GlassesLenses": {}
+  },
+  "groups": {
+   "lens": {
+    "area_cm2": 13.1,
+    "texels_per_m": 9764,
+    "face_density_p5": 0.97,
+    "face_density_p95": 1.02
+   }
+  },
+  "fill_percent": 47.6,
+  "left_overlap_cells": 0,
+  "zero_area_faces": 0,
+  "flipped_faces_left": 0,
+  "flipped_triangles_left": 0,
+  "flipped_right": 252,
+  "loops_outside_0_1": 0,
+  "overlap_pairs": [],
+  "stretched_islands": []
+ }
+}

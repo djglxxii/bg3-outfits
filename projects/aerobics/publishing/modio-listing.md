@@ -117,6 +117,10 @@ publishes. The 1.0.0.23 row comes from that file and the Mods-folder pak the Too
 visibility were set on mod.io afterwards by the user, who reported "The mod.io page is done"
 (2026-11-23); they weren't read from mod.io here.
 
+From the 1.0.0.24 build the items and the bag have no rarity and the bag has a dusty pink frame (2026-11-25): no green frame, no
+"Uncommon" in the tooltip. Add it to that update's note. Its tooltips say only what each item is (the user,
+2026-11-25: no body types or slots); the page keeps both.
+
 ## Review questions
 
 1. **Races seen in game.** Settled (the user, 2026-11-23): "Ive examined human females, elves and

@@ -1,0 +1,137 @@
+{
+ "size": 4096,
+ "margin_px": 16,
+ "density_relative": {
+  "front": 1.0,
+  "back": 1.0,
+  "sleeve": 1.0,
+  "band": 1.0,
+  "bead": 1.0
+ },
+ "pieces": {
+  "Y2K_Tee": {
+   "region_seam_edges": 564,
+   "underarm_seams": [
+    [
+     0.15,
+     -0.028,
+     1.396,
+     22
+    ],
+    [
+     -0.15,
+     -0.028,
+     1.396,
+     22
+    ]
+   ],
+   "band_join": [
+    0.085,
+    -0.034,
+    1.549,
+    13
+   ],
+   "bead_cuts": [
+    [
+     0.112,
+     0.02,
+     1.243,
+     9
+    ],
+    [
+     -0.113,
+     0.019,
+     1.246,
+     9
+    ]
+   ],
+   "folded_after_unwrap": 0,
+   "strips": [
+    {
+     "group": "band",
+     "rows": 13,
+     "columns": 112,
+     "length_mm": 479,
+     "width_mm": 24.8
+    },
+    {
+     "group": "bead",
+     "rows": 9,
+     "columns": 108,
+     "length_mm": 437,
+     "width_mm": 7.1
+    },
+    {
+     "group": "bead",
+     "rows": 9,
+     "columns": 100,
+     "length_mm": 334,
+     "width_mm": 7.1
+    }
+   ],
+   "oriented": {
+    "rotated": 2,
+    "kept": 0
+   },
+   "oriented_L": {
+    "rotated": 1,
+    "kept": 0
+   },
+   "oriented_R": {
+    "rotated": 1,
+    "kept": 0
+   },
+   "islands": 7,
+   "pack": {
+    "islands": 7,
+    "outline_triangles": 1716,
+    "scale": 1.2801,
+    "scale_spread": 0.0,
+    "seconds": 1.2
+   },
+   "unflip_moves": 0,
+   "flipped_after": 0
+  }
+ },
+ "groups": {
+  "front": {
+   "area_cm2": 1331.0,
+   "texels_per_m": 5243,
+   "face_density_p5": 0.86,
+   "face_density_p95": 1.08
+  },
+  "back": {
+   "area_cm2": 1059.1,
+   "texels_per_m": 5243,
+   "face_density_p5": 0.98,
+   "face_density_p95": 1.01
+  },
+  "sleeve": {
+   "area_cm2": 594.9,
+   "texels_per_m": 5243,
+   "face_density_p5": 0.97,
+   "face_density_p95": 1.03
+  },
+  "band": {
+   "area_cm2": 119.8,
+   "texels_per_m": 5243,
+   "face_density_p5": 0.91,
+   "face_density_p95": 1.09
+  },
+  "bead": {
+   "area_cm2": 54.4,
+   "texels_per_m": 5243,
+   "face_density_p5": 0.96,
+   "face_density_p95": 1.05
+  }
+ },
+ "fill_percent": 51.8,
+ "left_overlap_cells": 0,
+ "zero_area_faces": 0,
+ "flipped_faces_left": 0,
+ "flipped_triangles_left": 0,
+ "flipped_right": 0,
+ "loops_outside_0_1": 0,
+ "overlap_pairs": [],
+ "stretched_islands": []
+}

@@ -3,7 +3,7 @@
   "module": "AerobicsFootwear",
   "name": "High-Tops and Leg Warmers",
   "author": "djgLXXII",
-  "description": "White leather high-top sneakers with scrunched pink rib-knit leg warmers. Camp shoes fitted for Body Type 1 (humans, elves, half-elves, drow and tieflings).",
+  "description": "White leather high-top sneakers with scrunched pink rib-knit leg warmers.",
   "version": [
     1,
     0,
@@ -18,7 +18,7 @@
   "slot": "boots",
   "using": "ARM_Camp_Shoes",
   "parent_template": "6bb7a595-7646-48a9-9c44-d39f16c1c5cb",
-  "rarity": "Uncommon",
+  "rarity": "Common",
   "value": 1,
   "weight": 1,
   "armor_class": null,

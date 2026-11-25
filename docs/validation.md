@@ -324,6 +324,29 @@ textures didn't match its mesh), the sneakers were never remodelled, and dye
 swaps and MSK channels other than `Cloth_Secondary` were never tested in game.
 The whole outfit was discarded on 2026-11-22 (above).
 
+## Derethee half-orc text, 1.1.0.24, synced 2026-11-24
+
+Stage H (`projects/dorothy/review/halforc-plan.md` §20). The user: "commit and go ahead with stage H", then "The
+mod.io summary will eventually have to fit githyanki".
+
+- **Tooltips**, under their existing handles: the corset, both boots and the bag now end "female gnomes,
+  halflings, dwarves and half-orcs". `english.xml` keeps its 8 handles, each with the same text in the module XML
+  and the global LOCA; only these four texts changed.
+- **Mod Manager description** (`bundle.json`, 238 characters), also the mod.io summary: "…satin corset, studded
+  denim, stockings and two pairs of boots. For female characters of every race except githyanki and dragonborn,
+  Body Types 1 and 2. In the Tutorial Chest." Listing half-orcs took the old form to 259; naming the two races
+  not fitted leaves room for githyanki ("except dragonborn", 224) [mine]. "YouTube" and "studded" come back.
+- **Listing** (`projects/dorothy/publishing/modio-listing.md`, HTML regenerated): the Half-Orc tag (on mod.io's
+  BG3 race filter, read 2026-11-24), "female gnomes, halflings, dwarves and half-orcs" in "Good to know" and the
+  1.1 update note, the warning that half-orcs clip removed, and review question 13.
+- **Build:** `bundle.json` 1.1.0.24 (Version64 36169534507319320), above the Toolkit's 1.1.0.23. 74 files.
+  79 unit tests pass. Only text changed.
+- **Sync:** dry run, then applied once with BG3 and the Toolkit closed. Changed: `english.xml`,
+  `GUI/metadata.lsf` and the usual 16 other LSF files; 55 match, every mesh and texture among them. A second dry
+  run: 73 match. Backup: `projects/dorothy/toolkit-backup/20261124-095030/`.
+- **Not published locally:** the user will wait until the githyanki fit (2026-11-24), and the summary will then
+  say "fitted for every female race". The Toolkit's `meta.lsx` reads 1.1.0.24, so the next build goes above it.
+
 ## Derethee half-orc neckline, 1.1.0.22, synced 2026-11-24; passed in game as 1.1.0.23
 
 Stage G (`projects/dorothy/review/halforc-plan.md` §19). In game on 1.1.0.21 she wore her own fit ("this fits now"),
@@ -2030,3 +2053,124 @@ Nothing was deployed and the game profile was not touched. Still to check in gam
 an unfitted race wearing a HUM_F-only outfit should show the parent's vanilla look,
 not nothing. Try a dwarf, a human male (HUM_M), and a githyanki in camp clothes,
 whose ParentRace disables the human fallback.
+
+## Y2K Street Outfit: cargo jeans and sneakers 1.0.0.2 (2026-11-24)
+
+Camp shoes item (`ARM_Camp_Shoes`), HUM_F: jeans and sneakers as two skinned meshes in one GR2 (63,483 and 45,807 vertices, 16-bit
+indices; 198,484 triangles, no LODs), one 4096 set on `CHAR_BASE_AlphaTest_2S`. Deployed with BG3 closed; the pak matched the build.
+
+- The user, in game: "dude, that looks freaking AMAZING" and "what you have generated looks absolutely perfect".
+- So a non-cloth second mesh draws in game as Derethee's cloth mesh does, and an item of 198,484 triangles draws.
+- Not confirmed one by one: run, sprint, sit and crouch; each dye channel; skin at the hem; other races.
+- Earlier, test build 1.0.0.1: trousers draw from the camp shoes slot, and the slot's masks hide the legs.
+
+## Y2K Street Outfit: the tee, and the badge, 1.0.0.4 (2026-11-24)
+
+The cropped tee joins the bundle: camp body item (`ARM_Camp_Body`), HUM_F, one skinned mesh of 20,632 vertices (39,520 triangles, no LODs), one 4096 set,
+whole, unmirrored UVs, `CHAR_BASE_AlphaTest_2S`, one dye channel (`Cloth_Secondary`, the sneakers' soles' channel), masks Underwear_Bra and Nipple Covers. The build also
+carries the Natural 20 badge on the jeans (1.0.0.3, never deployed on its own). Deployed with BG3 closed; the installed pak matches the build.
+
+- The user, in game, given the list below: "I don't see a damn thing wrong with any of it. Looks great." Then, retracted the same day: "I think the tee's texture looks a little on the rough side." The tee's surface is open again; the jeans, sneakers and badge stand.
+- The list: the tee's fit and movement, skin or underwear showing, close-up in a dialogue; the dye on tee and soles together; the badge's reading direction; which of `game-brightness.png` A or B their game matches.
+- Not answered separately: the brightness A/B (so `texconv`'s linear BM stays as it is), single poses, other races.
+- So folds read off a reference sheet by shape-from-shading (plan §23) hold up in game, and an unmirrored top with a whole-garment normal map has no visible seam.
+
+## Y2K Street Outfit: sunglasses and chain test build 1.0.0.6 (2026-11-24)
+
+A crude Underwear-slot item (`--kind underwear`, HUM_F) of frame, chain and lenses, the lenses on a second material copied from the
+vanilla monocle's (`glass_suffix`). Deployed with BG3 closed.
+
+- The user, in game: "I honsetly could not see a difference between the two lens. The glasses, structurally, look good. but they are sitting off the character's face", and of the chain "it looks good, but I can see some kinks".
+- So an item with two materials loads and draws, and an Underwear item shows with the camp body and camp shoes items. (This line also said the glasses follow the head. That was an inference, and wrong: see 1.0.0.7.)
+- Asked again: "The lenses were transparent, but dark". So `glass_suffix` draws see-through glass in game. The painted difference between the two lenses (0.65 flat, 0.90 to 0.30) does not show at normal camera distance.
+
+## Y2K Street Outfit: the real sunglasses and chain, 1.0.0.7 (2026-11-24, deployed: chain passed, glasses not attached)
+
+Plan `projects/y2k/review/stage1-plan.md` sections 27-31. One Underwear-slot item, HUM_F, three meshes (frame, chain, lenses), 25,396 triangles; lenses on the glass material at alpha 0.80.
+The installed pak matches the build; one entry for the module, at 1.0.0.7; 39 other entries kept.
+
+- To check: the lens colour and the eyes through it, a shadow of the lens on the face, the fit on the nose and ears, the chain in motion (kinks, skin contact), the metals, one dye on the item, the item alone and with the tee and jeans.
+
+- The user, in game: "the chain looks great though. no problems there". So the rope chain, with weights averaged along its line, moves without kinks, and the three-mesh GR2 draws.
+- The glasses: "they are floating and do not move with animations". A mesh on one bone came out of Divine without weights and without the Rigid flag, so the game left it at the rest pose. Fixed in build 1.0.0.8 (below).
+
+## Y2K Street Outfit: 1.0.0.8, glasses bound to the head, the tee's jersey larger (2026-11-24, deployed: glasses and chain passed, tee too rough)
+
+Plan sections 32-33. Frame and chain are one mesh; the lenses have a second bone on one hidden vertex, so both meshes are skinned (flags 16, read with LSLib). The tee: jersey at three times the scan, flatter folds, no fine crinkle, roughness 0.92.
+The installed pak matches the build; one entry for the module, at 1.0.0.8; 39 other entries kept.
+
+- To check: the glasses follow the head and sit on the nose and ears; the lens colour and the eyes through it, a shadow of the lens on the face; the metals; one dye on the item; the tee's surface at normal distance and close up.
+
+- The user, in game: "The glasses and chain are perfect. Well done. I'm still not liking the tee texture. It's too rough looking".
+- So a frame and chain as one skinned mesh and a lens mesh with one hidden second-bone vertex follow the head, and the see-through lenses, the metals and the fit pass. Single items of the list (the dye, the lens's shadow, a dialogue) were not answered one by one.
+- The tee's grain is the cotton scan's uneven yarn (plan section 34).
+
+## Y2K Street Outfit: 1.0.0.9, the tee's knit drawn instead of scanned (2026-11-24, deployed, passed in game)
+
+Plan section 34, option A: a drawn jersey (wales 1.3 mm, tilt 3.5 degrees, every stitch alike), folds blurred by 1.6 mm, no scan. Only the tee's BM, NM, PM and default colour changed.
+The installed pak matches the build; one entry for the module, at 1.0.0.9; 39 other entries kept.
+
+- The user, in game: "I think A looks good. If we could add just a touch of roughness that might be perfect but this is good enough if you don't think it's worth tweaking further".
+- So a knit drawn with every stitch alike reads as cloth where the scan read as leather, at roughness 0.92, and folds recovered from a picture are kept after a 1.6 mm blur.
+
+## Y2K Street Outfit: 1.0.0.10 and 1.0.0.11, the tee's knit a touch stronger (2026-11-24, 1.0.0.11 passed in game)
+
+Plan section 35, A+: wales 1.6 mm at 4.0 degrees (1.0.0.9: 1.3 mm at 3.5). Only the tee's BM and NM changed. The installed pak matches the build; one entry for the module, at 1.0.0.10; 39 other entries kept.
+
+- 1.0.0.11, A++: wales 1.6 mm at 5.0 degrees, on the user's "Let's try A++". Only the tee's NM changed. The installed pak matches the build; one entry for the module, at 1.0.0.11; 39 other entries kept.
+
+- The user, in game: "keep A++ and move on to the release work" (1.0.0.11). Nothing was said about 1.0.0.10. The outfit's look is accepted on the user's HUM_F character; other races and dyes were not answered one by one.
+
+## Y2K Street Outfit: 1.0.0.12, icons and the purse (2026-11-24, deployed, passed in game)
+
+Plan section 37. Four custom icons and a container, "Y2K Street Purse", which replaces the three loose items in the Tutorial Chest. Meshes, materials and textures are unchanged from 1.0.0.11.
+
+- In game 2026-11-25 (in 1.0.0.14 and 1.0.0.16): "yes that looks perfect" (the handbag), "all icons look right in game".
+- Asked to check: the four icons in the inventory, tooltip and controller views; the purse's name and text; opening it gives the three items.
+- The installed pak matches the build; one entry for the module, at 1.0.0.12; 39 other entries kept.
+
+## Y2K Street Outfit: 1.0.0.13, slimmer jeans (2026-11-25, deployed, passed in game)
+
+Plan section 39. The jeans' legs are warped slimmer (one leg 826 to 644 mm round the calf, straight from the thigh down) on the user's pick, mock-up B. Topology, UVs, weights and textures unchanged; against 1.0.0.12 the pak differs in the jeans' mesh, its bounds and the version.
+
+- Deployed 2026-11-25 with BG3 closed: the installed pak matches the build, one `modsettings.lsx` entry at 1.0.0.13, 39 other entries.
+- In game 2026-11-25 (seen in 1.0.0.14): "yes that looks perfect, the jean revision too".
+- Asked to check: the outline standing and walking, the hem's stack over the sneakers, the cargo pockets at the back of the knee when she runs, the weave on the calf.
+
+## Y2K Street Outfit: 1.0.0.14, "Y2K Street Handbag" and its own slot frame (2026-11-25, deployed, passed in game)
+
+Plan section 40. The container's name and text, and a dusty pink frame in place of the game's green one: the bag has no rarity now, and the builder draws the frame into its slot icons (`loot.json` `icon_frame`). Meshes, materials and textures unchanged.
+
+- Deployed 2026-11-25 with BG3 closed: the installed pak matches the build, one `modsettings.lsx` entry at 1.0.0.14, 39 other entries.
+- In game 2026-11-25: "yes that looks perfect".
+- Asked to check: the bag's name and text, the pink frame in the inventory and in the Tutorial Chest, the tooltip without a frame, a bag already in a save.
+
+## Y2K Street Outfit: 1.0.0.15, no rarity on the items (2026-11-25, deployed, passed in game)
+
+Plan section 41. The tee, jeans and accessories go from Uncommon to Common (`rarity` in each `outfit.json`), so their slots have no green frame. Against 1.0.0.14 the pak differs in those three lines of `Armor.txt` and the version.
+
+- Deployed 2026-11-25 with BG3 closed: the installed pak matches the build, one `modsettings.lsx` entry at 1.0.0.15, 39 other entries.
+- In game 2026-11-25: "all icons look right in game".
+- Asked to check: no coloured frame on the three icons (inventory, equipment slots, the open handbag), names in the plain colour with no "Uncommon".
+
+## Derethee 1.1.0.25 and Aerobics 1.0.0.24: no rarity, pink bag frame, trimmed tooltips (2026-11-25, Publish Local 1.1.0.26 and 1.0.0.25, icons passed in game)
+
+The six items' `outfit.json` say Common, and the builder gives no container a rarity, so both outfits' icons lose the green frame at their next update. Checked: the generated stats (85 tests pass). The user then asked for it now: "take care of the Aerobics Instructor and Derethee rarity highlighting issues. I want these all to be consistent with the new Y2K Outfit".
+
+- **Bags:** the handbag's dusty pink frame (`icon_frame` `#CE84A2`) on the Derethee Bag and the Aerobics Instructor Bag.
+- **Built** 1.1.0.25 and 1.0.0.24 with the builder as the Y2K work left it. Against the installed Publish Local paks (1.1.0.23, 1.0.0.23) only these differ: four texts, three lines of `Armor.txt`, one of `Object.txt`, the bag's sheet cell and two controller icons, the version, and what Publish Local always changes. Every GR2, texture, bank, template and race map is the same.
+- **Synced** 2026-11-25 with BG3 and the Toolkit closed; a second dry run finds nothing to change; mod.io handles 6541643 and 6549683 kept; `Data/Editor/Mods` holds no stats copy of either. Backups `projects/aerobics/toolkit-backup/20261125-085649`, `projects/dorothy/toolkit-backup/20261125-085650`.
+
+Their eight tooltip texts (six items, two bags) are cut to what the item is, under the same handles.
+
+- **Publish Local** by the user 2026-11-25: Derethee 1.1.0.26 (MD5 1e77f9ad…) and Aerobics 1.0.0.25 (MD5 c06328c6…), audited against the builds: no top-level `.loca`, a re-saved `GUI/metadata.lsf` and `meta.lsx`; the other 71 and 58 files the same.
+- **Profile** raised for both with BG3 and the Toolkit closed (four lines; 41 entries as before). Backups `projects/dorothy/dist/deployment-backups/20261125-090335`, `projects/aerobics/dist/deployment-backups/20261125-090335`.
+- In game 2026-11-25: "all icons look right in game". The tooltip texts weren't mentioned.
+- Asked to check: the tooltips; no coloured frame on the items, the pink frame on the bags; names in the plain colour with no "Uncommon".
+
+## Y2K Street Outfit: 1.0.0.16, tooltips say only what the item is (2026-11-25, deployed; icons passed in game, tooltip texts not mentioned)
+
+Plan section 42. The four tooltip texts lose body types and slots (the user's rule). Against 1.0.0.15 the pak differs in those texts and the version.
+
+- Deployed 2026-11-25 with BG3 closed: the installed pak matches the build, one `modsettings.lsx` entry at 1.0.0.16, 39 other entries.
+- To check in game: the four tooltips.

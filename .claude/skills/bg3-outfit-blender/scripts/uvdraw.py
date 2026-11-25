@@ -8,8 +8,9 @@ import json
 from pathlib import Path
 
 
-def draw(layout_path, out, colours, n=2048):
-    """Draw the layout at layout_path to out (PNG, n x n); colours: {group: (r, g, b)}."""
+def draw(layout_path, out, colours, n=2048, key=True):
+    """Draw the layout at layout_path to out (PNG, n x n); colours: {group: (r, g, b)}. key=False leaves out the key, which
+    covers whatever is packed in the top left."""
     from PIL import Image, ImageDraw
     layout = json.loads(Path(layout_path).read_text(encoding="utf-8"))
     im = Image.new("RGB", (n, n), (24, 24, 26))
@@ -22,7 +23,7 @@ def draw(layout_path, out, colours, n=2048):
         d.line([(k * n / 8, 0), (k * n / 8, n)], fill=(60, 60, 64))
         d.line([(0, k * n / 8), (n, k * n / 8)], fill=(60, 60, 64))
     y = 8
-    for g, c in colours.items():
+    for g, c in colours.items() if key else ():
         d.rectangle((8, y, 28, y + 14), fill=c)
         d.text((34, y + 1), g, fill=(235, 235, 235))
         y += 20

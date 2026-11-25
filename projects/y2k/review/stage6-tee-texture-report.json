@@ -1,0 +1,84 @@
+{
+ "off": [],
+ "size": 4096,
+ "folds": {
+  "shown_share": 0.811,
+  "height_mm_p1_p99": [
+   -0.56,
+   0.58
+  ]
+ },
+ "knit": {
+  "wale": 1.6,
+  "row": 1.2800000000000002,
+  "tilt": 5.0,
+  "tone": 0.006,
+  "rough": 0.0,
+  "texels_per_wale": 8.4,
+  "amp_mm_per_sd": 0.0177
+ },
+ "vee": {
+  "top_z_mm": 1529.4,
+  "apex_z_mm": 1502.4
+ },
+ "height_steps_without_stitching": {},
+ "nm_tilt_deg": {
+  "front": 5.69,
+  "back": 5.67,
+  "sleeve": 6.0,
+  "band": 10.72,
+  "band_in": 10.06,
+  "sleeve_in": 5.05,
+  "bead": 7.43
+ },
+ "layer_height_mm_p5_p95": {
+  "folds": [
+   -0.307,
+   0.297
+  ],
+  "crinkle": [
+   -0.167,
+   0.04
+  ],
+  "knit": [
+   -0.021,
+   0.033
+  ],
+  "rib": [
+   -0.083,
+   0.083
+  ],
+  "band": [
+   -0.0,
+   -0.0
+  ],
+  "seams": [
+   -0.042,
+   0.164
+  ],
+  "cuff": [
+   -0.02,
+   0.194
+  ],
+  "hem": [
+   -0.046,
+   0.038
+  ]
+ },
+ "colours_linear": {
+  "Cloth_Secondary": [
+   0.8613,
+   0.8528,
+   0.8869
+  ]
+ },
+ "tone_mean": 0.919,
+ "roughness_mean": 0.916,
+ "undyed_texels": 0,
+ "clear_block_px": {
+  "x": 3936,
+  "y_from_bottom": 3936,
+  "size": 160,
+  "percent": 0.153
+ }
+}

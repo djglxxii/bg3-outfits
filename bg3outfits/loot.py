@@ -10,6 +10,7 @@ from .xmlio import save, node, attr, translated
 # Verified local Shared root: LOOT_GEN_Backpack_D_Posed_A -> movable/pickable container.
 BACKPACK_PARENT = "0238abf9-d0c5-44c8-87fa-7a72f0826065"
 BACKPACK_ICON = "Item_LOOT_GEN_Backpack_C_Posed_A"
+COLOUR = re.compile(r"#[0-9A-Fa-f]{6}\Z")
 HANDLE = re.compile(r"h[0-9a-f]{8}g[0-9a-f]{4}g[0-9a-f]{4}g[0-9a-f]{4}g[0-9a-f]{12}\Z")
 
 
@@ -19,10 +20,14 @@ def settings(project: Path) -> dict:
         return {"delivery": "direct", "dependencies": []}
     data = json.loads(path.read_text(encoding="utf-8-sig"))
     if not isinstance(data, dict) or set(data) - {"delivery", "name", "description", "template_uuid",
-                                                "display_handle", "description_handle", "items", "dependencies"}:
+                                                "display_handle", "description_handle", "items", "dependencies",
+                                                "icon_frame"}:
         raise ValueError("Unknown loot.json fields")
     if data.get("delivery") not in {"direct", "none", "container"}:
         raise ValueError("loot delivery must be direct, none or container")
+    if "icon_frame" in data and (data["delivery"] != "container" or not isinstance(data["icon_frame"], str)
+                                 or not COLOUR.fullmatch(data["icon_frame"])):
+        raise ValueError("loot icon_frame is a container's #RRGGBB colour")
     data.setdefault("dependencies", [])
     if not isinstance(data["dependencies"], list):
         raise ValueError("loot dependencies must be a list")
@@ -77,9 +82,11 @@ def container_template(m: dict, loot: dict, icon: str | None = None):
 
 
 def container_stats(m: dict, loot: dict) -> str:
+    """The container's stats. It has no rarity, as vanilla's bags: the game frames an Uncommon slot in green (the
+    user, 2026-11-25: no green outlines). `icon_frame` draws a frame of its own into the icon (icons.py)."""
     return (f'new entry "{bag_entry(m)}"\ntype "Object"\nusing "OBJ_Backpack"\n'
             f'data "RootTemplate" "{loot["template_uuid"]}"\n'
-            'data "ValueOverride" "1"\ndata "Weight" "0.1"\ndata "Rarity" "Uncommon"\n')
+            'data "ValueOverride" "1"\ndata "Weight" "0.1"\n')
 
 
 def treasure_tables(m: dict, loot: dict) -> str:

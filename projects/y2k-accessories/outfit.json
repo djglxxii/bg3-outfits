@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "module": "Y2KAccessories",
+  "name": "Sunglasses and Waist Chain",
+  "author": "djgLXXII",
+  "description": "Oval sunglasses with brown see-through lenses and a thin gold waist chain.",
+  "version": [
+    1,
+    0,
+    0,
+    16
+  ],
+  "uuid": "84b554fb-f87c-47d0-99b1-9330f0333670",
+  "template_uuid": "244f4496-3692-45d5-9ca0-65cb3e4c9576",
+  "display_handle": "h152718cbg38cdg4da4g904fg0829fc8b01ba",
+  "description_handle": "hee1d32f6g5be4g44c4gbddagb8966f08c7dc",
+  "kind": "underwear",
+  "slot": "underwear",
+  "using": "ARM_Underwear",
+  "parent_template": "d40b567d-6b66-447e-8923-2bbd0d7aea00",
+  "rarity": "Common",
+  "value": 1,
+  "weight": 0.1,
+  "armor_class": null,
+  "icon": "Item_ARM_Leather_3",
+  "treasure_table": "TUT_Chest_Potions",
+  "bodies": [
+    "HUM_F"
+  ]
+}

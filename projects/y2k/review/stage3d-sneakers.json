@@ -1,0 +1,47 @@
+{
+ "tris": {
+  "Y2K_SneakerUpper": 28626,
+  "Y2K_SneakerSole": 40814,
+  "Y2K_SneakerLaces": 6840
+ },
+ "crossings_self": {
+  "Y2K_SneakerUpper": 0,
+  "Y2K_SneakerSole": 0,
+  "Y2K_SneakerLaces": 0
+ },
+ "crossings_pairs": {},
+ "sole": {
+  "edge_sag_mm": 0.04,
+  "stations": 85,
+  "ring": 244,
+  "toe_past_cm": 2.16,
+  "heel_past_cm": 1.64,
+  "length_cm": 28.7,
+  "ball_cm": 11.21,
+  "height_mm": {
+   "y -0.08": 52.6,
+   "y +0.00": 42.2,
+   "y +0.08": 39.0,
+   "y +0.14": 33.6
+  }
+ },
+ "lowest_z": 0.0,
+ "bare_foot": {
+  "vertices": 769,
+  "outside": 0
+ },
+ "jeans": {
+  "Y2K_SneakerUpper": {
+   "crossings": 0,
+   "nearest_mm": 3.3
+  },
+  "Y2K_SneakerSole": {
+   "crossings": 0,
+   "nearest_mm": 10.51
+  },
+  "Y2K_SneakerLaces": {
+   "crossings": 0,
+   "nearest_mm": 1.55
+  }
+ }
+}

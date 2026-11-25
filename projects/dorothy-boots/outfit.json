@@ -3,7 +3,7 @@
   "module": "DeretheeBoots",
   "name": "Derethee Lace-Up Boots",
   "author": "djgLXXII",
-  "description": "Brown leather lace-up ankle boots with a block heel. Camp footwear fitted for Body Types 1 and 2 (humans, elves, half-elves, drow and tieflings) and for female gnomes, halflings and dwarves.",
+  "description": "Brown leather lace-up ankle boots with a block heel.",
   "version": [
     1,
     0,
@@ -18,7 +18,7 @@
   "slot": "boots",
   "using": "ARM_Camp_Shoes",
   "parent_template": "6bb7a595-7646-48a9-9c44-d39f16c1c5cb",
-  "rarity": "Uncommon",
+  "rarity": "Common",
   "value": 1,
   "weight": 1,
   "armor_class": null,

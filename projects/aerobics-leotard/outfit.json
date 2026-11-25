@@ -3,7 +3,7 @@
   "module": "AerobicsLeotard",
   "name": "Aerobics Leotard",
   "author": "djgLXXII",
-  "description": "A pale pink 1980s aerobics leotard in cotton jersey, cut high at the hips with a deep V front and a scooped back, worn with a glossy white belt. Camp clothing fitted for Body Type 1 (humans, elves, half-elves, drow and tieflings).",
+  "description": "A pale pink 1980s aerobics leotard in cotton jersey, cut high at the hips with a deep V front and a scooped back, worn with a glossy white belt.",
   "version": [
     1,
     0,
@@ -18,7 +18,7 @@
   "slot": "body",
   "using": "ARM_Camp_Body",
   "parent_template": "f369f4fa-2da7-4693-a147-16cfaf02bca5",
-  "rarity": "Uncommon",
+  "rarity": "Common",
   "value": 1,
   "weight": 1,
   "armor_class": null,

@@ -245,6 +245,67 @@ def fit_to_surface(points, surf_verts, surf_tris, surf_weights, samples, mu=0.00
     return weights, round(before * 1000, 2), round(after * 1000, 2)
 
 
+# ------------------------------------------------------------------------------------- skinning in numpy
+# Posing many dense pieces through Blender's modifiers is slow (anim_poses.apply updates the scene once per bone).
+# These deform the rest positions directly: the same linear blend skinning as the game's.
+
+def weight_matrix(weights, bones):
+    """Weight dicts as an array (vertices, bones)."""
+    ix = {b: k for k, b in enumerate(bones)}
+    W = np.zeros((len(weights), len(bones)))
+    for i, w in enumerate(weights):
+        for b, x in w.items():
+            W[i, ix[b]] = x
+    return W
+
+
+def bone_mats(rig, moves, bones):
+    """Per bone its world deform matrix (bones, 4, 4) for a list of (bone, axis, degrees) moves. Hide or unbind the dense
+    meshes first (modifier show_viewport = False): every move updates the scene. Restores the rig."""
+    saved = {pb.name: (pb.rotation_mode, pb.rotation_quaternion.copy(), pb.location.copy(), pb.scale.copy()) for pb in rig.pose.bones}
+    pp = rig.data.pose_position
+    ns = check_garment()
+    try:
+        rig.data.pose_position = "POSE"
+        _reset_pose(rig)
+        for bone, axis, deg in moves:
+            ns["_rotate"](rig, bone, axis, deg)
+        bpy.context.view_layer.update()
+        Wm = rig.matrix_world
+        out = np.array([np.array(Wm @ rig.pose.bones[b].matrix @ rig.pose.bones[b].bone.matrix_local.inverted() @ Wm.inverted())
+                        for b in bones])
+    finally:
+        for pb in rig.pose.bones:
+            mode, q, loc, sc = saved[pb.name]
+            pb.rotation_quaternion, pb.location, pb.scale, pb.rotation_mode = q, loc, sc, mode
+        rig.data.pose_position = pp
+        bpy.context.view_layer.update()
+    return out
+
+
+def game_mats(deltas, bones):
+    """The same from tools/anim_poses.py's world_deltas (glTF space) of a game animation's frame."""
+    C = np.array([[1, 0, 0, 0], [0, 0, -1, 0], [0, 1, 0, 0], [0, 0, 0, 1]], float)
+    Ci = np.linalg.inv(C)
+    return np.array([C @ deltas[b] @ Ci if b in deltas else np.eye(4) for b in bones])
+
+
+def deform(P, W, M):
+    """Rest positions (n, 3), weights (n, bones), matrices (bones, 4, 4) -> posed positions."""
+    out = np.zeros((len(P), 3))
+    for k in np.flatnonzero(W.any(0)):
+        out += W[:, k:k + 1] * (P @ M[k, :3, :3].T + M[k, :3, 3])
+    return out
+
+
+def deform_normals(N, W, M):
+    """Rest normals turned by the blended bone rotations, as the game shades."""
+    out = np.zeros((len(N), 3))
+    for k in np.flatnonzero(W.any(0)):
+        out += W[:, k:k + 1] * (N @ M[k, :3, :3].T)
+    return out / np.maximum(np.linalg.norm(out, axis=1, keepdims=True), 1e-9)
+
+
 # ------------------------------------------------------------------------------------- pose tests
 
 def standard_poses(rig):
@@ -355,6 +416,21 @@ def body_poses(rig):
         "kneel": [("Hip_L", lateral, 90), ("Knee_L", lateral, -110), ("Hip_R", lateral, -10), ("Knee_R", lateral, -90),
                   ("Ankle_R", lateral, -30)],
     }
+
+
+def upper_poses(rig):
+    """More arm and neck poses for tops with sleeves and a neckline (first used on the Y2K tee, 2026-11-24): the arms raised
+    half way forward and to the side, a T pose taken partly by the shoulder blades, the neck turned and bowed. Angles chosen here."""
+    up, forward, lateral = check_garment()["_axes"](rig)
+    b = rig.data.bones
+
+    def arm(side, toward):
+        return (b["Elbow_" + side].head_local - b["Shoulder_" + side].head_local).normalized().cross(toward).normalized()
+    out = {f"raise-{n}-{d}": [(f"Shoulder_{s}", arm(s, tw), d) for s in "LR"] for n, tw, degs in (("fwd", forward, (45,)), ("side", up, (33, 60, 80))) for d in degs}
+    out["tpose-scap"] = [(f"Scapula_{s}", arm(s, up), 12) for s in "LR"] + [(f"Shoulder_{s}", arm(s, up), 22) for s in "LR"]
+    out["neck-turn-40"] = [("Neck_M", up, 20), ("Head_M", up, 20)]
+    out["neck-down-25"] = [("Neck_M", lateral, 15), ("Head_M", lateral, 10)]
+    return out
 
 
 def _reset_pose(rig):

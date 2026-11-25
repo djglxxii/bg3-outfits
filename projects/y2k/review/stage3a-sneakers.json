@@ -1,0 +1,31 @@
+{
+ "tris": {
+  "Y2K_SneakerUpper": 8334,
+  "Y2K_SneakerSole": 10928
+ },
+ "crossings_self": {
+  "Y2K_SneakerUpper": 0,
+  "Y2K_SneakerSole": 0
+ },
+ "crossings_pairs": {},
+ "sole": {
+  "edge_sag_mm": 0.16,
+  "stations": 44,
+  "ring": 151,
+  "toe_past_cm": 2.16,
+  "heel_past_cm": 1.92,
+  "length_cm": 28.98,
+  "ball_cm": 11.18,
+  "height_mm": {
+   "y -0.08": 52.6,
+   "y +0.00": 41.5,
+   "y +0.08": 39.0,
+   "y +0.14": 33.4
+  }
+ },
+ "lowest_z": 0.0,
+ "bare_foot": {
+  "vertices": 769,
+  "outside": 0
+ }
+}

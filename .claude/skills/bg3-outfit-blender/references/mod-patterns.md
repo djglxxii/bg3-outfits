@@ -31,11 +31,11 @@ the in-game result in `docs/validation.md`.
 
 ### Model
 
-- **Triangle budget.** Char's pieces use 3,000–9,000 triangles each: Apron body 5.5k, Witching
+- **Triangles.** Char's pieces use 3,000–9,000 triangles each: Apron body 5.5k, Witching
   Hour body 7.6k, hat 8.6k, shoes 3.2k. The qmdrss dress uses about 44k in total, including an
   18k belt. Phantom's camp-body item uses 68,968 (body, belt and panties), and its boots 61,544.
-  This repo's garments run at 22k–46k, and Dorothy's boots at 40,801. More triangles don't make
-  cloth read better.
+  Ribbon Requiem's body is one mesh of 79,574 vertices. These are what the mods do, not caps
+  (SKILL.md stage 1). More triangles don't make plain cloth read better.
   The normal map does. Spend geometry on the silhouette, hems, folds that change the outline and
   hard trim. Bake fine wrinkles, seams and weave into NM. `check_garment.py` reports `vertices`
   and `triangles` among its metrics.

@@ -930,3 +930,26 @@ one is `dorothy-hrc-20261124-preneck.blend`).
   to 1.1.0.23.
 - **In game, 1.1.0.23:** you said "that looks perfect now". With "this fits now" on 1.1.0.21, stage G is done.
   Next: stage H, the text.
+
+## 20. Stage H: the text (2026-11-24)
+
+You said "commit and go ahead with stage H" (the half-orc fit is a1d655f), then "The mod.io summary will
+eventually have to fit githyanki".
+
+- **Tooltips** (corset, both boots, bag): "…and for female gnomes, halflings, dwarves and half-orcs". The boots say
+  it too: she wears the Body Type 2 boots, seen on her in game. Handles unchanged; module XML = global LOCA.
+- **Summary / Mod Manager description**, 238 of 250 characters [mine]:
+  > Derethee's camp outfit from The Wizard of Odd's YouTube shorts: satin corset, studded denim, stockings and two
+  > pairs of boots. For female characters of every race except githyanki and dragonborn, Body Types 1 and 2. In
+  > the Tutorial Chest.
+
+  Listing each race ran out of room (with half-orcs 259; githyanki needs about 11 more). Every female race but
+  githyanki and dragonborn is fitted now, so it names those two. After the githyanki fit: "except dragonborn"
+  (224). "YouTube" and "studded", cut for gnomes and dwarves, come back.
+- **Listing:** Half-Orc tag (mod.io's BG3 race filter, read 2026-11-24), "Good to know" and the 1.1 update note name
+  female half-orcs, the warning that they clip is gone, review question 13 records the summary's new form.
+- **Build 1.1.0.24**, 79 unit tests; synced with BG3 and the Toolkit closed (`english.xml`, metadata, 16 LSF;
+  second dry run 73 match; backup `toolkit-backup/20261124-095030/`).
+- You said: "don't worry about it for now. eventually we'll say fitted for every female race instead of naming each
+  one. I will wait to publish until githyanki is done." So 1.1.0.24 stays synced, with no Publish Local for now;
+  the next build (githyanki) must go above 1.1.0.24, the version in the Toolkit's `meta.lsx`.

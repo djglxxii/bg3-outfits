@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "module": "Y2KJeans",
+  "name": "Cargo Jeans and Sneakers",
+  "author": "djgLXXII",
+  "description": "Baggy washed grey denim cargo jeans stacked over chunky white and taupe sneakers.",
+  "version": [
+    1,
+    0,
+    0,
+    16
+  ],
+  "uuid": "1f15eb0c-7193-4311-b1fa-c3735c07d78b",
+  "template_uuid": "7f819bde-b832-4860-8060-20ede5aecec6",
+  "display_handle": "h52bab705g493dg4b11gb326g4c667cce810d",
+  "description_handle": "h05a16fa9g2ebcg47f7g855fg6aaffd9db058",
+  "kind": "camp-boots",
+  "slot": "boots",
+  "using": "ARM_Camp_Shoes",
+  "parent_template": "6bb7a595-7646-48a9-9c44-d39f16c1c5cb",
+  "rarity": "Common",
+  "value": 1,
+  "weight": 1,
+  "armor_class": null,
+  "icon": "Item_ARM_Leather_3",
+  "treasure_table": "TUT_Chest_Potions",
+  "bodies": [
+    "HUM_F"
+  ]
+}

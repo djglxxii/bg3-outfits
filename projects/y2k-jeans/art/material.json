@@ -1,0 +1,50 @@
+{
+  "shader": "CHAR_BASE_AlphaTest_2S",
+  "normal_encoding": "bg3-ag",
+  "mask_slots": [
+    "Thighs",
+    "knees",
+    "feet",
+    "Underwear_Panties",
+    "Underwear_Panties_Tail",
+    "Private_Parts",
+    "ModestyLeaf"
+  ],
+  "colors": {
+    "Cloth_Primary": [
+      0.3062,
+      0.3199,
+      0.3363
+    ],
+    "Cloth_Tertiary": [
+      0.4416,
+      0.3718,
+      0.2866
+    ],
+    "Leather_Tertiary": [
+      0.5309,
+      0.4194,
+      0.3276
+    ],
+    "Metal_Primary": [
+      0.4624,
+      0.4341,
+      0.3961
+    ],
+    "Leather_Primary": [
+      0.8382,
+      0.8464,
+      0.8546
+    ],
+    "Leather_Secondary": [
+      0.552,
+      0.4621,
+      0.4125
+    ],
+    "Cloth_Secondary": [
+      0.7991,
+      0.7682,
+      0.7157
+    ]
+  }
+}

@@ -112,8 +112,9 @@ A generator script with named constants (an SDF solid, rings or profiles swept a
 loop below cheap. Each mismatch becomes a change to a constant and a rebuild. Hand modelling works too:
 place `LM` empties on the features and use `landmarks_from_empties.py`.
 
-Spend triangles on the silhouette and hard trims. The user's rule is no self-imposed limit, but cap
-at the example mods: Phantom's boots are 61,544 triangles, Dorothy's 38,217.
+Spend triangles on the silhouette, modelled forms and hard trims, as many as the reference needs. There
+is no cap (SKILL.md stage 1). For scale: Phantom's boots are 61,544 triangles, Dorothy's 38,217, the Y2K
+jeans without textures 122,204.
 
 After every rebuild, check:
 - self and mutual crossings with a triangle overlap test
@@ -205,7 +206,7 @@ or against a body limit. Then show the user:
 - the review sheet
 - the side-by-side and overlay from the solved camera
 - what still differs and why: what the body limits, what waits for texture, numbers that are yours
-- the triangle count against the example mod
+- the triangle count, as information
 
 Dorothy's known residual differences:
 - The tongue leans back less than the photo's; the leg inside allows 2 mm at 3 mm clearance.

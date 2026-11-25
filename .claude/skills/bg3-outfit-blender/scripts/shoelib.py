@@ -1,0 +1,1047 @@
+"""Shoes as a solid sampled in rings: the method of tools/create_aerobics_sneakers.py (and Dorothy's boots before it),
+with its constants turned into settings. The Aerobics script keeps its own copy, as shipped; a new shoe imports this.
+
+The upper is a signed field: a shaft from the bare leg's convex sections, and a foot box (a rounded box in each upright
+section), in a smooth union. It is sampled in rings perpendicular to a spine (upright shaft, an arc through the ankle,
+the foot line, a toe fan) and cut at the sole's top line z_i(y). The sole is a profile swept round the upper's
+footprint, closed by a footbed and an underside. Overlay panels are cut out of the upper along a scalar field's zero
+line and raised with a wall of their own: one panel (split_field, raise_panel), or several at different heights with
+rounded edges (terrace). Chart gives a place on the upper as (length along its top centre line from the toe, girth from
+that line), which panels are drawn in. Flat laces settle on the surface (lace_path, lace_stations, flat_tube).
+
+  import shoelib as sl
+  sl.configure(REGIONS=..., ZI_CTRL=..., ...)      # every name in SETTINGS; those with a default may be left out
+  solid = sl.Solid(leg_tree)                       # a BVH of one bare leg (x > 0)
+  uv, uf, ut, rows, spine, info = sl.build_upper(solid)
+  sole, outline, info, landmarks = sl.build_sole(solid, uv, uf, profile, bands, edge_out)
+
+Only the left shoe is built; meshlib.pair mirrors it. Faces +y, x > 0 is the body's left, metres.
+"""
+import math
+
+import numpy as np
+from mathutils import Vector, geometry
+from mathutils.bvhtree import BVHTree
+
+import meshlib as ml
+
+MM = ml.MM
+# name: default (None = must be given). What each means is commented in tools/create_aerobics_sneakers.py.
+SETTINGS = dict(
+    REGIONS=None, ZI_CTRL=None, ZB_CTRL=None, XC_CTRL=None, A_CTRL=None, ZT_CTRL=None,
+    Y_FOOT_BACK=None, Y_HC=None, Y_TC=None, Y_TIP=None, PT=0.62, PT_H=0.40, HW=4 * MM, HB=8 * MM, NT=2.0, NB=4.0,
+    K_FILLET=0.020, DROP=0.012, SHAFT_OFF=None, Z_TUBE=0.150, K_TUBE=0.006, BULGE_BACK=8 * MM, BULGE_SIDE=2 * MM,
+    FRONT_FULL=6 * MM, SPINE_FRONT_GAP=0.028, COLS=64, NR=256, RING_STEP_SHAFT=0.012, RING_STEP_FOOT=0.010,
+    RING_STEP_ARC_OUT=0.010, TOE_AXIS_DROP=0.015, TOE_STEP=0.008, COLLAR_BACK=None, COLLAR_FRONT=None, TONGUE=0.0,
+    TONGUE_W=0.42, TONGUE_P=4.0, TONGUE_LEAN=0.0, COLLAR_FACING=0.008, COLLAR_T=4 * MM, COLLAR_PAD=3 * MM,
+    ROLL=((0.4 * MM, 1.8 * MM), (-2.0 * MM, 3.0 * MM), (-4.0 * MM, 1.8 * MM)), N_COLLAR_MID=2, Z_SPINE_TOP=None,
+    FILLET_FADE=0.0, Z_ARC=None, LACE_Y0=0.052, LACE_RING_AHEAD=1.5 * MM, OVER_T=1.5 * MM, SOLE_GAP=0.3 * MM, SOLE_STEP=5 * MM,
+    ARC_STEP=3.5 * MM, TOE_ARC=0.030, HEEL_ARC=0.030, ACROSS=8, SHAFT_Z0=0.100, SHAFT_N=24, FOOT_TOE_Y=0.146,
+    FOOT_HEEL_Y=-0.103, LACE_W=2.2 * MM, LACE_T=0.7 * MM, LACE_END_W=0.6, LACE_CLEAR=0.3 * MM,
+    SECTION=((1.0, 0.0), (1.0, 0.55), (0.55, 1.0), (-0.55, 1.0), (-1.0, 0.55), (-1.0, 0.0), (-1.0, -0.55),
+             (-0.55, -1.0), (0.55, -1.0), (1.0, -0.55)))
+
+
+def configure(**given):
+    """Set every SETTINGS name as a module global and build the derived curves."""
+    unknown = set(given) - set(SETTINGS)
+    assert not unknown, f"unknown settings {sorted(unknown)}"
+    vals = {**SETTINGS, **given}
+    missing = [k for k, v in vals.items() if v is None]
+    assert not missing, f"settings without a value: {missing}"
+    g = globals()
+    g.update(vals)
+    g["z_i"], g["z_b"] = ml.pchip(vals["ZI_CTRL"]), ml.pchip(vals["ZB_CTRL"])
+    g["XC"], g["AW"], g["ZT"] = (ml.pchip(vals[k]) for k in ("XC_CTRL", "A_CTRL", "ZT_CTRL"))
+    g["FOOT_TOP"] = max(z for _, z in vals["ZT_CTRL"])
+    g["SHAFT_Z"] = [round(vals["SHAFT_Z0"] + 0.005 * i, 3) for i in range(vals["SHAFT_N"])]
+    g["shaft_off"] = vals["SHAFT_OFF"]
+    g["LACE_SIDES"] = len(vals["SECTION"])
+
+
+def smin(a, b, k):
+    h = max(k - abs(a - b), 0.0) / k
+    return min(a, b) - h * h * k / 4
+
+
+# =============================================================================== the solid
+ANG = 360
+
+
+class Solid:
+    """The upper as a signed field: the shaft from the bare leg's convex sections, the foot box, their smooth
+    union, open below the cupsole line."""
+
+    def __init__(self, leg_tree):
+        LEG = leg_tree
+        self.c, self.r = [], []
+        for z in SHAFT_Z:
+            o = (0.096, -0.056)
+            for _ in range(2):
+                pts = []
+                for k in range(ANG):
+                    a = math.tau * k / ANG
+                    hit, _, _, _ = LEG.ray_cast(Vector((o[0], o[1], z)), Vector((math.cos(a), math.sin(a), 0.0)), 0.2)
+                    if hit is not None:
+                        pts.append((round(hit.x, 6), round(hit.y, 6)))
+                hull = ml.hull2d(pts)
+                o = ml.poly_centroid(hull)
+            self.c.append(o)
+            self.r.append([ml.ray_poly(o, (math.cos(math.tau * k / ANG), math.sin(math.tau * k / ANG)), hull,
+                                       far=False) for k in range(ANG)])
+
+    def section(self, x, y, z):
+        zc = min(max(z, SHAFT_Z[0]), SHAFT_Z[-1])
+        f = (zc - SHAFT_Z[0]) / 0.005
+        i = min(int(f), len(SHAFT_Z) - 2)
+        w = f - i
+        cx = self.c[i][0] * (1 - w) + self.c[i + 1][0] * w
+        cy = self.c[i][1] * (1 - w) + self.c[i + 1][1] * w
+        dx, dy = x - cx, y - cy
+        r = math.hypot(dx, dy)
+        th = math.atan2(dy, dx) % math.tau
+        fk = th / math.tau * ANG
+        k = int(fk) % ANG
+        k1 = (k + 1) % ANG
+        u = fk - int(fk)
+        R0 = self.r[i][k] * (1 - u) + self.r[i][k1] * u
+        R1 = self.r[i + 1][k] * (1 - u) + self.r[i + 1][k1] * u
+        return r, th, dy, R0 * (1 - w) + R1 * w
+
+    def f_leg(self, x, y, z):
+        r, th, dy, R = self.section(x, y, z)
+        R += shaft_off(z)
+        cb = max(0.0, -dy / r) if r > 1e-9 else 0.0          # cos of the angle from straight back
+        R += (1 - ml.smoothstep(0.07, 0.11, z)) * (BULGE_BACK * cb ** 3 + BULGE_SIDE * cb)
+        cf = max(0.0, dy / r) if r > 1e-9 else 0.0           # cos of the angle from straight ahead
+        R += FRONT_FULL * cf ** 3 * ml.smoothstep(COLLAR_FRONT - 0.005, COLLAR_FRONT - 0.050, z)
+        pad = COLLAR_PAD * ml.smoothstep(COLLAR_BACK - 0.024, COLLAR_BACK - 0.010, z)
+        lean = TONGUE_LEAN * ml.smoothstep(COLLAR_FRONT - 0.010, COLLAR_FRONT + TONGUE, z)
+        if pad > 0 or lean != 0:
+            front = math.exp(-(((th - math.pi / 2 + math.pi) % math.tau - math.pi) / 0.6) ** 4)
+            R += pad * (1 - front) - lean * front     # no padding on the tongue (front, +y); it leans
+        return r - R
+
+    def f_shaft(self, x, y, z):
+        f = self.f_leg(x, y, z)
+        if z < Z_TUBE:
+            r, _, _, R = self.section(x, y, Z_TUBE)
+            t = r - R - shaft_off(Z_TUBE)
+            k = K_TUBE * ml.smoothstep(Z_TUBE, Z_TUBE - 0.015, z)
+            h = max(k - abs(f - t), 0.0) / k if k > 0 else 0.0
+            f = min(f, t) - h * h * k / 4
+        return f
+
+    @staticmethod
+    def f_foot(x, y, z):
+        if y <= Y_FOOT_BACK or y >= Y_TIP:
+            return max(Y_FOOT_BACK - y, y - Y_TIP, z - FOOT_TOP) + 0.001
+        zb = z_i(y)
+        zt, a, hb = ZT(y), AW(y), HB
+        if y > Y_TC:
+            s = math.sqrt(max(0.0, 1 - ((y - Y_TC) / (Y_TIP - Y_TC)) ** 2))
+            if s < 1e-4:
+                return 0.001
+            a *= s ** PT
+            zt = zb + (zt - zb) * s ** PT_H
+        elif y < Y_HC:
+            s = math.sqrt(max(0.0, 1 - ((Y_HC - y) / (Y_HC - Y_FOOT_BACK)) ** 2))
+            if s < 1e-4:
+                return 0.001
+            a *= s ** 0.5
+        zw = zb + min(HW, 0.4 * (zt - zb))
+        u = abs(x - XC(y)) / a
+        if z >= zw:
+            v = (z - zw) / (zt - zw)
+            rho = (u ** NT + v ** NT) ** (1 / NT)
+            return (rho - 1) * min(a, zt - zw)
+        v = (zw - z) / hb
+        rho = (u ** NB + v ** NB) ** (1 / NB)
+        return (rho - 1) * min(a, hb)
+
+    def f(self, p):
+        x, y, z = p
+        a, b = self.f_shaft(x, y, z), self.f_foot(x, y, z)
+        k = K_FILLET                                     # fading out where the foot box ends, or it bumps the heel's corners
+        if FILLET_FADE:
+            k *= ml.smoothstep(Y_FOOT_BACK + 0.002, Y_FOOT_BACK + FILLET_FADE, y)
+        u = min(a, b)
+        if k > 1e-6:
+            h = max(k - abs(a - b), 0.0) / k
+            u -= h * h * k / 4
+        return max(u, z_i(y) - DROP - z)
+
+    def march(self, S, d, tmax=0.30, step=0.002):
+        assert self.f(S) < 0, f"spine point {tuple(round(c, 4) for c in S)} lies outside the shoe"
+        t0, t = 0.0, step
+        while t < tmax:
+            if self.f(S + d * t) > 0:
+                lo, hi = t0, t
+                for _ in range(22):
+                    mid = (lo + hi) / 2
+                    if self.f(S + d * mid) > 0:
+                        hi = mid
+                    else:
+                        lo = mid
+                return S + d * hi
+            t0, t = t, t + step
+        raise RuntimeError(f"ray from {tuple(S)} along {tuple(d)} never left the shoe")
+
+
+# =============================================================================== upper
+def frame(T):
+    T = T.normalized()
+    return T, Vector((0.0, T.z, -T.y)).normalized(), Vector((1.0, 0.0, 0.0))
+
+
+def resample_ring(S, Bk, Xs, hits):
+    """COLS points spaced evenly by length on each half (outer 0..pi, inner pi..2pi), and their angles."""
+    out, angs = [], []
+    half = NR // 2
+    for lo in (0, half):
+        seg = hits[lo:lo + half + 1] if lo == 0 else hits[half:] + hits[:1]
+        cum = [0.0]
+        for p, q in zip(seg, seg[1:]):
+            cum.append(cum[-1] + (q - p).length)
+        for j in range(COLS // 2):
+            s = cum[-1] * j / (COLS // 2)
+            k = max(0, min(len(seg) - 2, int(np.searchsorted(cum, s, side="right")) - 1))
+            w = (s - cum[k]) / max(cum[k + 1] - cum[k], 1e-12)
+            p = seg[k].lerp(seg[k + 1], w)
+            out.append(p)
+            q = p - S
+            angs.append(math.atan2(q.dot(Xs), q.dot(Bk)) % math.tau)
+    return out, angs
+
+
+def ring_at(solid, S, T):
+    T, Bk, Xs = frame(T)
+    hits = [solid.march(S, Bk * math.cos(math.tau * k / NR) + Xs * math.sin(math.tau * k / NR)) for k in range(NR)]
+    pts, angs = resample_ring(S, Bk, Xs, hits)
+    return dict(S=S, T=T, Bk=Bk, Xs=Xs, pts=pts, angs=angs)
+
+
+def collar_h(phi):
+    """The collar line by ring angle (0 back, pi front), and the tongue standing above it at the front."""
+    dphi = (phi % math.tau) - math.pi
+    return (COLLAR_BACK + (COLLAR_FRONT - COLLAR_BACK) * (1 - math.cos(phi)) / 2
+            + TONGUE * math.exp(-abs(dphi / TONGUE_W) ** TONGUE_P))
+
+
+def clip_upper(vs, fs, tags, snap=0.4 * MM):
+    """Keep the shell above the cupsole line (z >= z_i(y)), cut exactly on it; tags follow their faces."""
+    g_of = lambda p: p.z - z_i(p.y)
+    vs = [v.copy() for v in vs]
+    g = [g_of(v) for v in vs]
+    for i, v in enumerate(vs):
+        if abs(g[i]) < snap:
+            v.z -= g[i]
+            g[i] = 0.0
+    cut = {}
+
+    def on_edge(a, b):
+        key = (min(a, b), max(a, b))
+        if key not in cut:
+            pa, pb, ga = vs[a], vs[b], g[a]
+            lo, hi = 0.0, 1.0
+            for _ in range(30):
+                mid = (lo + hi) / 2
+                if (g_of(pa.lerp(pb, mid)) > 0) == (ga > 0):
+                    lo = mid
+                else:
+                    hi = mid
+            p = pa.lerp(pb, (lo + hi) / 2)
+            p.z -= g_of(p)
+            cut[key] = len(vs)
+            vs.append(p)
+            g.append(0.0)
+        return cut[key]
+    out, out_t = [], []
+    for f, tg in zip(fs, tags):
+        poly = []
+        for k in range(len(f)):
+            a, b = f[k], f[(k + 1) % len(f)]
+            if g[a] >= 0:
+                poly.append(a)
+            if g[a] * g[b] < 0:
+                poly.append(on_edge(a, b))
+        poly = [p for k, p in enumerate(poly) if p != poly[k - 1]]
+        if len(set(poly)) >= 3 and any(g[p] > 0 for p in poly):
+            out.append(tuple(poly))
+            out_t.append(tg)
+    used = sorted({i for f in out for i in f})
+    remap = {old: new for new, old in enumerate(used)}
+    return [vs[i] for i in used], [tuple(remap[i] for i in f) for f in out], out_t
+
+
+def build_upper(solid):
+    c = solid.c[SHAFT_Z.index(Z_ARC)]
+    front = solid.march(Vector((c[0], c[1], Z_ARC)), Vector((0, 1, 0)))
+    xs, ys = c[0], front.y - SPINE_FRONT_GAP
+    rings = []
+    down = Vector((0, 0, -1))
+    n_sh = max(1, math.ceil((Z_SPINE_TOP - Z_ARC) / RING_STEP_SHAFT))
+    for k in range(n_sh):
+        rings.append(ring_at(solid, Vector((xs, ys, Z_SPINE_TOP - (Z_SPINE_TOP - Z_ARC) * k / n_sh)), down))
+    # the foot line through the sections' mid-heights; an arc tangent to the spine and to it
+    ya, yb = 0.03, 0.115
+    za, zb = (z_i(ya) + ZT(ya)) / 2, (z_i(yb) + ZT(yb)) / 2
+    k = (zb - za) / (yb - ya)
+    z0 = za - k * ya
+    A = Vector((xs, ys, Z_ARC))
+    r = (A.z - z0 - k * A.y) / (math.sqrt(1 + k * k) + k)
+    assert r > SPINE_FRONT_GAP * 1.5, f"ankle arc radius {r:.4f} too small: raise Z_ARC"
+    cy, cz = A.y + r, A.z
+    th_end = math.acos(-k / math.sqrt(1 + k * k))
+    B_y = cy - r * math.cos(th_end)
+    n_arc = max(8, math.ceil((r + 0.10) * th_end / RING_STEP_ARC_OUT))
+    for i in range(n_arc + 1):
+        th = th_end * i / n_arc
+        y = cy - r * math.cos(th)
+        S = Vector((xs + (XC(y) - xs) * i / n_arc, y, cz - r * math.sin(th)))
+        rings.append(ring_at(solid, S, Vector((0, math.sin(th), -math.cos(th)))))
+    T_foot = Vector((0, 1, k)).normalized()
+    foot_ring = lambda y: ring_at(solid, Vector((XC(y), y, z0 + k * y)), T_foot)
+    # one foot ring crosses the vamp at the lacing's lower end, the rest evenly either side of it
+    y_al = LACE_Y0 + LACE_RING_AHEAD
+    for _ in range(6):
+        y_al += LACE_Y0 + LACE_RING_AHEAD - foot_ring(y_al)["pts"][COLS // 2].y
+    n1 = round((y_al - B_y) / RING_STEP_FOOT)
+    if n1 >= 1 and Y_TC - y_al > RING_STEP_FOOT / 2:
+        n2 = max(1, round((Y_TC - y_al) / RING_STEP_FOOT))
+        ys_foot = ([B_y + (y_al - B_y) * i / n1 for i in range(1, n1 + 1)]
+                   + [y_al + (Y_TC - y_al) * i / n2 for i in range(1, n2 + 1)])
+    else:
+        n_foot = max(2, round((Y_TC - B_y) / RING_STEP_FOOT))
+        ys_foot = [B_y + (Y_TC - B_y) * i / n_foot for i in range(1, n_foot + 1)]
+    for y in ys_foot:
+        rings.append(foot_ring(y))
+    # toe: ring planes fan forward about a lateral axis under the toe, until one lies wholly under the line
+    last = rings[-1]
+    A = last["S"] + last["Bk"] * ((last["S"].z - (z_i(Y_TC) - TOE_AXIS_DROP)) / -last["Bk"].z)
+    phi = math.atan2(-last["T"].z, last["T"].y)
+    toe = []
+    halve = 0
+    while True:
+        reach = max((p - A).length for p in (toe[-1] if toe else last)["pts"])
+        step = TOE_STEP / reach / 2 ** halve
+        phi += step
+        T = Vector((0, math.cos(phi), -math.sin(phi)))
+        U = Vector((0, math.sin(phi), math.cos(phi)))
+        t, t_in = 0.0, None
+        while t < 0.2:
+            p = A + U * t
+            p.x = XC(p.y)
+            if solid.f(p) < 0:
+                t_in = t if t_in is None else t_in
+            elif t_in is not None:
+                break
+            t += 0.001
+        S = A + U * ((t_in + t) / 2) if t_in is not None else A
+        S.x = XC(S.y)
+        if t_in is None or solid.f(S) >= 0:
+            assert toe, "no toe rings"
+            phi -= step
+            halve += 1
+            if halve > 6:
+                break
+            continue
+        toe.append(ring_at(solid, S, T))
+        if all(p.z < z_i(p.y) + 0.0003 for p in toe[-1]["pts"]):
+            break
+    apex = toe[-1]["S"]
+    caps = [rg["pts"] for rg in toe]
+
+    # collar: rows from the top shaft ring to the collar line, a rolled padded top, a turned-in facing
+    top = rings[0]
+    top_pts, inner = [], []
+    rims = [[] for _ in ROLL]
+    mids = [[] for _ in range(N_COLLAR_MID)]
+    up = Vector((0, 0, 1))
+    for p, a in zip(top["pts"], top["angs"]):
+        zc = collar_h(a)
+        d = Vector((p.x - xs, p.y - ys, 0.0)).normalized()
+        q = solid.march(Vector((xs, ys, zc)), d)
+        top_pts.append(q)
+        for m in range(N_COLLAR_MID):
+            t = (m + 1) / (N_COLLAR_MID + 1)
+            mids[m].append(solid.march(Vector((xs, ys, Z_SPINE_TOP + (zc - Z_SPINE_TOP) * t)), d))
+        for m, (o, h) in enumerate(ROLL):
+            rims[m].append(q + d * o + up * h)
+        inner.append(solid.march(Vector((xs, ys, zc - COLLAR_FACING)), d) - d * COLLAR_T)
+
+    rows = ([inner] + list(reversed(rims)) + [top_pts] + list(reversed(mids))
+            + [rg["pts"] for rg in rings] + caps)
+    n_head = 1 + len(ROLL) + 1 + N_COLLAR_MID
+    vs = [v for row in rows for v in row] + [apex]
+    fs, tags = [], []
+    for a in range(len(rows) - 1):
+        for j in range(COLS):
+            j1 = (j + 1) % COLS
+            fs.append((a * COLS + j, a * COLS + j1, (a + 1) * COLS + j1, (a + 1) * COLS + j))
+            tags.append(REGIONS["collar"] if a < 1 + len(ROLL) else REGIONS["upper"])
+    ap = len(vs) - 1
+    base = (len(rows) - 1) * COLS
+    for j in range(COLS):
+        fs.append((base + j, base + (j + 1) % COLS, ap))
+        tags.append(REGIONS["upper"])
+    probe = fs[n_head * COLS + COLS // 4]
+    cen = sum((vs[i] for i in probe), Vector()) / 4
+    if ml.newell(vs, list(probe)).dot(Vector((cen.x - xs, cen.y - ys, 0))) < 0:
+        fs = [tuple(reversed(f)) for f in fs]
+    vs, fs, tags = clip_upper(vs, fs, tags)
+    info = dict(spine=(round(xs, 4), round(ys, 4)), arc_r=round(r, 4), arc_deg=round(math.degrees(th_end), 1),
+                arc_rings=n_arc + 1, foot_rings=len(ys_foot), toe_rings=len(toe), rings=len(rows) + 1,
+                arc_end_y=round(B_y, 4))
+    return vs, fs, tags, rows, (xs, ys), info
+
+
+# =============================================================================== overlay panels
+def split_field(vs, fs, tags, gfun):
+    """Cut the faces along gfun = 0. A crossing within 12% of an edge's end moves to that end (no slivers).
+    Returns vertices, faces, tags and per face whether it lies inside (g <= 0)."""
+    vs = [v.copy() for v in vs]
+    g = [gfun(v) for v in vs]
+    for f in fs:                                  # snap near-crossings onto the nearer vertex
+        for a, b in zip(f, f[1:] + f[:1]):
+            if g[a] * g[b] < 0:
+                t = g[a] / (g[a] - g[b])
+                if t < 0.12:
+                    g[a] = 0.0
+                elif t > 0.88:
+                    g[b] = 0.0
+    cut = {}
+
+    def on_edge(a, b):
+        key = (min(a, b), max(a, b))
+        if key not in cut:
+            pa, pb, ga = vs[a], vs[b], g[a]
+            lo, hi = 0.0, 1.0
+            for _ in range(30):
+                mid = (lo + hi) / 2
+                if (gfun(pa.lerp(pb, mid)) > 0) == (ga > 0):
+                    lo = mid
+                else:
+                    hi = mid
+            cut[key] = len(vs)
+            vs.append(pa.lerp(pb, (lo + hi) / 2))
+            g.append(0.0)
+        return cut[key]
+
+    def split(f):
+        pin, pout = [], []
+        n = len(f)
+        for k in range(n):
+            a, b = f[k], f[(k + 1) % n]
+            if g[a] <= 0:
+                pin.append(a)
+            if g[a] >= 0:
+                pout.append(a)
+            if g[a] * g[b] < 0:
+                c = on_edge(a, b)
+                pin.append(c)
+                pout.append(c)
+        return [(p, ins) for p, ins in ((pin, True), (pout, False)) if len(set(p)) >= 3]
+    out_f, out_t, inside = [], [], []
+    for f, tg in zip(fs, tags):
+        gs = [g[i] for i in f]
+        if all(x >= 0 for x in gs) or all(x <= 0 for x in gs):
+            out_f.append(tuple(f))
+            out_t.append(tg)
+            inside.append(all(x <= 0 for x in gs) and any(x < 0 for x in gs))
+            continue
+        changes = sum(1 for k in range(len(f)) if gs[k] * gs[(k + 1) % len(f)] < 0
+                      or (gs[k] == 0 and gs[k - 1] * gs[(k + 1) % len(f)] < 0))
+        pieces = [f] if changes <= 2 else [(f[0], f[k], f[k + 1]) for k in range(1, len(f) - 1)]
+        for piece in pieces:
+            gp = [g[i] for i in piece]
+            if all(x >= 0 for x in gp) or all(x <= 0 for x in gp):
+                out_f.append(tuple(piece))
+                out_t.append(tg)
+                inside.append(all(x <= 0 for x in gp) and any(x < 0 for x in gp))
+                continue
+            for poly, ins in split(piece):
+                out_f.append(tuple(poly))
+                out_t.append(tg)
+                inside.append(ins)
+    return vs, out_f, out_t, inside
+
+
+def raise_panel(vs, fs, tags, inside):
+    """Offset the inside faces OVER_T along the vertex normals, with a wall of its own vertices (hard edges)
+    along the panel's edge. Vertices on the open bottom edge stay on the cupsole line."""
+    nrm = [Vector() for _ in vs]
+    for f in fs:
+        n = ml.newell(vs, f)
+        for i in f:
+            nrm[i] += n
+    nrm = [n.normalized() for n in nrm]
+    on_line = [abs(v.z - z_i(v.y)) < 1e-5 for v in vs]
+
+    def lifted(i):
+        p = vs[i] + nrm[i] * OVER_T
+        if on_line[i] or p.z < z_i(p.y):          # a normal tilted down near the toe must not take it under
+            p.z = z_i(p.y)
+        return p
+    in_v = {i for f, ins in zip(fs, inside) if ins for i in f}
+    out_v = {i for f, ins in zip(fs, inside) if not ins for i in f}
+    V = [v.copy() for v in vs]
+    up = {}
+    for i in in_v:
+        if i in out_v:
+            up[i] = len(V)
+            V.append(lifted(i))
+        else:
+            V[i] = lifted(i)
+            up[i] = i
+    F, T = [], []
+    for f, tg, ins in zip(fs, tags, inside):
+        if ins:
+            F.append(tuple(up[i] for i in f))
+            T.append(REGIONS["overlay"])
+        else:
+            F.append(tuple(f))
+            T.append(tg)
+    edges = {}
+    for fi, f in enumerate(fs):
+        for a, b in zip(f, f[1:] + f[:1]):
+            edges.setdefault((min(a, b), max(a, b)), []).append(fi)
+    walls = 0
+    for (a, b), fl in edges.items():
+        if len(fl) != 2 or inside[fl[0]] == inside[fl[1]]:
+            continue
+        fo = fl[0] if not inside[fl[0]] else fl[1]
+        base = len(V)
+        V += [vs[a].copy(), vs[b].copy(), V[up[b]].copy(), V[up[a]].copy()]
+        cen = sum((vs[i] for i in fs[fo]), Vector()) / len(fs[fo])
+        F.append(ml.orient(V, (base, base + 1, base + 2, base + 3), cen - (vs[a] + vs[b]) / 2))
+        T.append(REGIONS["step"])
+        walls += 1
+    return V, F, T, walls
+
+
+def spline(pts, step):
+    """A Catmull-Rom curve through 2D points, resampled about every `step`."""
+    P = np.array(pts, float)
+    Q = np.vstack([2 * P[0] - P[1], P, 2 * P[-1] - P[-2]])
+    out = []
+    for i in range(1, len(Q) - 2):
+        a, b, c, d = Q[i - 1], Q[i], Q[i + 1], Q[i + 2]
+        n = max(1, int(round(np.linalg.norm(c - b) / step)))
+        for k in range(n):
+            u = k / n
+            out.append(0.5 * (2 * b + (c - a) * u + (2 * a - 5 * b + 4 * c - d) * u * u + (3 * b - a - 3 * c + d) * u ** 3))
+    return np.array(out + [P[-1]])
+
+
+class Line2:
+    """A drawn line in two coordinates; at(x, y) gives (signed distance, + on its left; length along it; inside its ends)."""
+
+    def __init__(self, pts, step=1.5):
+        self.P = spline(pts, step)
+        self.d = self.P[1:] - self.P[:-1]
+        self.l = np.linalg.norm(self.d, axis=1)
+        self.cum = np.concatenate([[0], np.cumsum(self.l)])
+        self.L = self.cum[-1]
+
+    def at(self, x, y):
+        w = np.array([x, y]) - self.P[:-1]
+        u_raw = (w * self.d).sum(1) / self.l ** 2
+        u = np.clip(u_raw, 0, 1)
+        off = w - self.d * u[:, None]
+        dd = (off ** 2).sum(1)
+        k = int(dd.argmin())
+        s = self.d[k, 0] * w[k, 1] - self.d[k, 1] * w[k, 0]
+        inside = not ((k == 0 and u_raw[0] < 0) or (k == len(u) - 1 and u_raw[-1] > 1))
+        return math.copysign(math.sqrt(dd[k]), s), self.cum[k] + u[k] * self.l[k], inside
+
+
+def mesh_strip(cols, rows, height, lines, clear=1.6, step=2.4, col_gap=2.2):
+    """Triangulate a closed strip (a sole's wall, unrolled) so that drawn lines are edges of the mesh and stay crisp, whatever
+    the grid: a constrained Delaunay triangulation of the grid's points and the lines'. cols: the columns' places round the
+    strip in mm (the last one is the first again); rows: how many; height: the strip's height in mm, for the triangulation
+    only; lines: polylines [(u, w)], w in 0..height. Grid points nearer than `clear` to a line give way to it, and columns
+    nearer than `col_gap` to the last one keep only their ends.
+    Returns the points (u, w) and, where a point is a grid point on the strip's edge or its seam, its (column, row); and the
+    triangles."""
+    n, L = len(cols), cols[-1]
+    ws = [height * k / (rows - 1) for k in range(rows)]
+    segs, P, ref, E = [], [], [], []
+    for ln in lines:
+        pts = np.array(ln, float)
+        cum = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(pts, axis=0), axis=1))])
+        m = max(2, int(round(cum[-1] / step)))
+        s = np.linspace(0, cum[-1], m + 1)
+        q = np.stack([np.interp(s, cum, pts[:, 0]), np.interp(s, cum, pts[:, 1])], 1)
+        segs.append(q)
+    A = np.concatenate([q[:-1] for q in segs]) if segs else np.zeros((0, 2))
+    D = np.concatenate([q[1:] - q[:-1] for q in segs]) if segs else np.zeros((0, 2))
+    DD = np.maximum((D ** 2).sum(1), 1e-12)
+
+    def near(x, y):
+        if not len(A):
+            return 1e9
+        w = np.array([x, y]) - A
+        k = np.clip((w * D).sum(1) / DD, 0, 1)
+        return math.sqrt((((w - D * k[:, None]) ** 2).sum(1)).min())
+    idx, last = {}, -1e9
+    for j, u in enumerate(cols):
+        full = u - last >= col_gap
+        if full:
+            last = u
+        for k, w in enumerate(ws):
+            edge = k in (0, rows - 1) or j in (0, n - 1)
+            if edge or (full and near(u, w) > clear):
+                idx[(j, k)] = len(P)
+                P.append((u, w))
+                ref.append((j % (n - 1), k) if edge else None)
+    for k in (0, rows - 1):
+        E += [(idx[(j, k)], idx[(j + 1, k)]) for j in range(n - 1)]
+    for j in (0, n - 1):
+        E += [(idx[(j, k)], idx[(j, k + 1)]) for k in range(rows - 1)]
+    for q in segs:
+        base = len(P)
+        for u, w in q:
+            P.append((float(u), float(w)))
+            ref.append(None)
+        E += [(base + k, base + k + 1) for k in range(len(q) - 1)]
+    vo, _, fo, ov, _, _ = geometry.delaunay_2d_cdt([Vector(x) for x in P], E, [], 0, 1e-4, True)
+    r_o = [next((ref[i_] for i_ in o if ref[i_] is not None), None) for o in ov]
+    return [(v.x, v.y) for v in vo], r_o, [tuple(f) for f in fo]
+
+
+def surface_normal(solid, p, e=0.0015):
+    """The outward normal of the solid's field at p."""
+    g = Vector([solid.f(p + Vector([e if k == c else 0.0 for k in range(3)])) - solid.f(p - Vector([e if k == c else 0.0 for k in range(3)]))
+                for c in range(3)])
+    return g.normalized()
+
+
+class Chart:
+    """Places on the upper as (l, c) in metres: l along the top centre line from the toe's sole line, c the girth from
+    that line (+ on the body's outer side). Built on the full rings, before anything is clipped."""
+
+    def __init__(self, rows):
+        R = rows[1 + len(ROLL) + N_COLLAR_MID:]
+        self.rows, h = R, COLS // 2
+        cen = [r[h] for r in R]
+        ln = [0.0]
+        for p, q in zip(reversed(cen[1:]), reversed(cen[:-1])):
+            ln.append(ln[-1] + (p - q).length)
+        ln.reverse()
+        k = max(i for i, p in enumerate(cen) if p.z > z_i(p.y))
+        ga, gb = cen[k].z - z_i(cen[k].y), cen[k + 1].z - z_i(cen[k + 1].y)
+        l0 = ln[k] + (ln[k + 1] - ln[k]) * ga / (ga - gb)
+        self.l = [x - l0 for x in ln]
+        self.c = []
+        outer = 1 if R[len(R) // 2][h - 8].x > cen[len(R) // 2].x else -1          # columns under h lie on this side
+        for r in R:
+            c = [0.0] * (COLS + 1)
+            for j in range(h + 1, COLS + 1):
+                c[j] = c[j - 1] - outer * (r[j % COLS] - r[j - 1]).length
+            for j in range(h - 1, -1, -1):
+                c[j] = c[j + 1] + outer * (r[j] - r[j + 1]).length
+            self.c.append(c)
+        V, F, uv = [], [], []
+        for i, r in enumerate(R):
+            for j in range(COLS + 1):
+                V.append(r[j % COLS])
+                uv.append(Vector((self.l[i], self.c[i][j], 0.0)))
+        for i in range(len(R) - 1):
+            for j in range(COLS):
+                a, b = i * (COLS + 1) + j, (i + 1) * (COLS + 1) + j
+                F += [(a, a + 1, b + 1), (a, b + 1, b)]
+        self.V, self.F, self.uv = V, F, uv
+        self.tree = BVHTree.FromPolygons(V, F, all_triangles=True)
+
+    def at(self, p):
+        q, _, f, _ = self.tree.find_nearest(p)
+        a, b, c = self.F[f]
+        w = geometry.barycentric_transform(q, self.V[a], self.V[b], self.V[c], self.uv[a], self.uv[b], self.uv[c])
+        return w.x, w.y
+
+    def point(self, l, c):
+        i = next((k for k in range(len(self.l) - 1) if self.l[k] >= l >= self.l[k + 1]), None)
+        assert i is not None, f"l {l} is off the upper"
+        w = (self.l[i] - l) / max(self.l[i] - self.l[i + 1], 1e-9)
+        out = []
+        for k in (i, i + 1):
+            cs, r = self.c[k], self.rows[k]
+            xs = cs if cs[-1] > cs[0] else cs[::-1]
+            pts = [r[j % COLS] for j in range(COLS + 1)]
+            pts = pts if cs[-1] > cs[0] else pts[::-1]
+            j = max(0, min(COLS - 1, int(np.searchsorted(xs, c, side="right")) - 1))
+            out.append(pts[j].lerp(pts[j + 1], (c - xs[j]) / max(xs[j + 1] - xs[j], 1e-9)))
+        return out[0].lerp(out[1], w)
+
+
+def sd_polygon(u, v, poly):
+    """Signed distance to a closed polygon, negative inside."""
+    d, s, n = 1e9, 1.0, len(poly)
+    for i in range(n):
+        (x0, y0), (x1, y1) = poly[i], poly[(i + 1) % n]
+        ex, ey, wx, wy = x1 - x0, y1 - y0, u - x0, v - y0
+        k = max(0.0, min(1.0, (wx * ex + wy * ey) / max(ex * ex + ey * ey, 1e-18)))
+        d = min(d, (wx - ex * k) ** 2 + (wy - ey * k) ** 2)
+        if (y0 > v) != (y1 > v) and u < x0 + (x1 - x0) * (v - y0) / (y1 - y0):
+            s = -s
+    return s * math.sqrt(d)
+
+
+def rounded(poly, passes=3):
+    """A closed polygon with its corners cut (Chaikin)."""
+    for _ in range(passes):
+        out = []
+        for (x0, y0), (x1, y1) in zip(poly, poly[1:] + poly[:1]):
+            out += [(0.75 * x0 + 0.25 * x1, 0.75 * y0 + 0.25 * y1), (0.25 * x0 + 0.75 * x1, 0.25 * y0 + 0.75 * y1)]
+        poly = out
+    return poly
+
+
+def pull_to_line(vs, fs, g, normal, locked, near=0.2):
+    """Move the vertices close to g = 0 (within `near` of an edge's length) onto it along the surface, so the cut that
+    follows has neither slivers nor a jagged line. Vertices in `locked` (on earlier lines) stay; the moved ones join."""
+    gv = [g(v) for v in vs]
+    todo = set()
+    for f in fs:
+        for a, b in zip(f, f[1:] + f[:1]):
+            if gv[a] * gv[b] < 0:
+                k = gv[a] / (gv[a] - gv[b])
+                i = a if k < near else b if k > 1 - near else None
+                if i is not None and i not in locked:
+                    todo.add(i)
+    e = 0.2 * MM
+    for i in todo:
+        n = normal(vs[i])
+        u = n.orthogonal().normalized()
+        w = n.cross(u)
+        p = vs[i].copy()
+        for _ in range(3):
+            g0 = g(p)
+            gu, gw = (g(p + u * e) - g0) / e, (g(p + w * e) - g0) / e
+            m = gu * gu + gw * gw
+            if m < 1e-3:
+                break
+            p -= (u * gu + w * gw) * (g0 / m)
+        if (p - vs[i]).length < 2.5 * MM and abs(g(p)) < 0.05 * MM:
+            if abs(vs[i].z - z_i(vs[i].y)) < 1e-5:                 # on the sole line: stay on it
+                p.z = z_i(p.y)
+            vs[i] = p
+            locked.add(i)
+
+
+def terrace(vs, fs, tags, fields, normal, base_tag, step_tag, bevel=0.9 * MM, drop=0.35 * MM):
+    """Raise several panels off the upper at their own heights. fields: [(tag, height, g)], the first one wins where they
+    overlap; g is negative inside, in metres. Each panel's edge is cut exactly, with a strip `bevel` wide that falls by
+    `drop` to the edge, and a wall down to what lies beside it; the wall shares its upper vertices with the strip, so the
+    edge shades round. base_tag(face centre) names the rest. Vertices on the sole line stay on it.
+    Returns V, F, T, the face's height, and {(vertex, height): new vertex}."""
+    vs, locked = [v.copy() for v in vs], set()
+    for _, _, g in fields:
+        for off in (0.0, bevel):
+            pull_to_line(vs, fs, lambda p: g(p) + off, normal, locked)
+            k = len(vs)
+            vs, fs, tags, _ = split_field(vs, fs, tags, lambda p: g(p) + off)
+            locked |= set(range(k, len(vs)))
+    n = len(fs)
+    H, T = [], []
+    for f in fs:
+        c = sum((vs[i] for i in f), Vector()) / len(f)
+        r = next(((tg, h) for tg, h, g in fields if g(c) < 0), None)
+        T.append(r[0] if r else base_tag(c))
+        H.append(r[1] if r else 0.0)
+    touch = {}
+    for fi, f in enumerate(fs):
+        for i in f:
+            touch.setdefault(i, set()).add((H[fi]))
+    nrm = {}
+    V, at = [], {}
+
+    def vert(i, h):
+        key = (i, h)
+        if key not in at:
+            p = vs[i]
+            if h > 0:
+                lower = min(touch[i]) < h
+                if i not in nrm:
+                    nrm[i] = normal(p)
+                q = p + nrm[i] * (h - (min(drop, h * 0.4) if lower else 0.0))
+                if abs(p.z - z_i(p.y)) < 1e-5 or q.z < z_i(q.y):
+                    q.z = z_i(q.y)
+                p = q
+            at[key] = len(V)
+            V.append(p.copy())
+        return at[key]
+    F = [tuple(vert(i, H[fi]) for i in f) for fi, f in enumerate(fs)]
+    edges = {}
+    for fi, f in enumerate(fs):
+        for a, b in zip(f, f[1:] + f[:1]):
+            edges.setdefault((min(a, b), max(a, b)), []).append((fi, a, b))
+    foot = {}
+    for fl in edges.values():
+        if len(fl) != 2 or H[fl[0][0]] == H[fl[1][0]]:
+            continue
+        hi, lo = (fl[0], fl[1]) if H[fl[0][0]] > H[fl[1][0]] else (fl[1], fl[0])
+        fi, a, b = hi
+        h1, h0 = H[fi], H[lo[0]]
+        for i in (a, b):
+            if (i, h0) not in foot:                              # the wall's foot has its own vertices: a crisp line there
+                foot[(i, h0)] = len(V)
+                V.append(V[at[(i, h0)]].copy())
+        # the panel's face runs a -> b, so its neighbour, the wall, runs b -> a along that edge
+        F.append((at[(b, h1)], at[(a, h1)], foot[(a, h0)], foot[(b, h0)]))
+        T.append(step_tag)
+        H.append(h1)
+    return V, F, T, H, at
+
+
+# =============================================================================== sole
+def footprint(solid, grow, n=360):
+    """The upper's outline just above the cupsole line, counter-clockwise in plan, grown by `grow` (the panel
+    raised on it)."""
+    cx, cy = XC(0.02), 0.02
+    g = lambda x, y: solid.f(Vector((x, y, z_i(y) + 0.0002)))
+    assert g(cx, cy) < 0
+    pts = []
+    for k in range(n):
+        a = math.tau * k / n
+        dx, dy = math.cos(a), math.sin(a)
+        t0, t = 0.0, 0.002
+        while g(cx + dx * t, cy + dy * t) < 0:
+            t0, t = t, t + 0.002
+        for _ in range(24):
+            mid = (t0 + t) / 2
+            if g(cx + dx * mid, cy + dy * mid) < 0:
+                t0 = mid
+            else:
+                t = mid
+        pts.append((cx + dx * (t + grow), cy + dy * (t + grow)))
+    return pts
+
+
+def smooth_closed(pts, passes):
+    for _ in range(passes):
+        n = len(pts)
+        pts = [((pts[i - 1][0] + 2 * pts[i][0] + pts[(i + 1) % n][0]) / 4,
+                (pts[i - 1][1] + 2 * pts[i][1] + pts[(i + 1) % n][1]) / 4) for i in range(n)]
+    return pts
+
+
+class Outline:
+    """A closed counter-clockwise plan outline resampled every `step`: points, outward normals, arc length."""
+
+    def __init__(self, pts, step=0.001):
+        loop = pts + pts[:1]
+        cum = [0.0]
+        for a, b in zip(loop, loop[1:]):
+            cum.append(cum[-1] + math.hypot(b[0] - a[0], b[1] - a[1]))
+        self.L = cum[-1]
+        self.n = max(16, round(self.L / step))
+        self.ds = self.L / self.n
+        self.p = []
+        k = 0
+        for i in range(self.n):
+            s = self.ds * i
+            while cum[k + 1] < s:
+                k += 1
+            w = (s - cum[k]) / max(cum[k + 1] - cum[k], 1e-12)
+            a, b = loop[k], loop[k + 1]
+            self.p.append((a[0] + (b[0] - a[0]) * w, a[1] + (b[1] - a[1]) * w))
+        self.nrm = []
+        for i in range(self.n):
+            a, b = self.p[i - 3], self.p[(i + 3) % self.n]
+            tx, ty = b[0] - a[0], b[1] - a[1]
+            ln = math.hypot(tx, ty)
+            self.nrm.append((ty / ln, -tx / ln))
+
+    def at(self, s):
+        f = (s % self.L) / self.ds
+        i = int(f) % self.n
+        j = (i + 1) % self.n
+        w = f - int(f)
+        p = tuple(self.p[i][c] * (1 - w) + self.p[j][c] * w for c in (0, 1))
+        nx, ny = (self.nrm[i][c] * (1 - w) + self.nrm[j][c] * w for c in (0, 1))
+        ln = math.hypot(nx, ny)
+        return p, (nx / ln, ny / ln)
+
+    def cross(self, y, side):
+        best = None
+        for i in range(self.n):
+            a, b = self.p[i], self.p[(i + 1) % self.n]
+            if (a[1] - y) * (b[1] - y) <= 0 and a[1] != b[1]:
+                t = (y - a[1]) / (b[1] - a[1])
+                x = a[0] + (b[0] - a[0]) * t
+                if best is None or (x - best[0]) * side > 0:
+                    best = (x, (i + t) * self.ds)
+        return best[1]
+
+
+def edge_sag(V, F):
+    """How far the upper's open bottom edge, as meshed, dips under the cupsole line between its vertices."""
+    count = {}
+    for f in F:
+        for a, b in zip(f, f[1:] + f[:1]):
+            k = (min(a, b), max(a, b))
+            count[k] = count.get(k, 0) + 1
+    on = lambda p: abs(p.z - z_i(p.y)) < 1e-5
+    sag = 0.0
+    for (a, b), n in count.items():
+        p, q = V[a], V[b]
+        if n == 1 and on(p) and on(q):
+            for t in (0.25, 0.5, 0.75):
+                r = p.lerp(q, t)
+                sag = max(sag, z_i(r.y) - r.z)
+    return sag
+
+
+def build_sole(solid, upper_v, upper_f, sole_profile, bands, EDGE_OUT, extra_y=(), ref_span=4):
+    """Sweep sole_profile(px, py, nx, ny, top, s, L) -> points, round the upper's footprint; `bands` names the region of
+    each span, EDGE_OUT is the index of the profile's outermost point. extra_y adds stations along the straight sides (for
+    notches), ref_span is a span of the sidewall, whose outward side sets the winding."""
+    ol = Outline(smooth_closed(footprint(solid, OVER_T), 2))
+    sag = edge_sag(upper_v, upper_f)
+    top = lambda y: z_i(y) - SOLE_GAP - sag
+    ys = [p[1] for p in ol.p]
+    y_h, y_t = min(ys) + HEEL_ARC, max(ys) - TOE_ARC
+    n = max(2, round((y_t - y_h) / SOLE_STEP)) + 1
+    st = [y_h + (y_t - y_h) * i / (n - 1) for i in range(n)]
+    if extra_y:
+        ex = sorted(y for y in extra_y if y_h < y < y_t)
+        st = sorted([y for i, y in enumerate(st) if i in (0, n - 1) or min(abs(y - e) for e in ex) > 0.35 * (st[1] - st[0])] + ex)
+        n = len(st)
+    sA = [ol.cross(y, 1) for y in st]
+    sB = [ol.cross(y, -1) for y in st]
+
+    def arc(s0, s1):
+        D = (s1 - s0) % ol.L
+        m = max(2, round(D / ARC_STEP))
+        return [(s0 + D * i / m) % ol.L for i in range(1, m)]
+    toe, heel = arc(sA[-1], sB[-1]), arc(sB[0], sA[0])
+    ring = sA + toe + list(reversed(sB)) + heel
+    iA = list(range(n))
+    iB = [n + len(toe) + (n - 1 - i) for i in range(n)]
+    i_toe = list(range(n, n + len(toe)))
+    i_heel = list(range(2 * n + len(toe), len(ring)))
+    V = []
+    for s in ring:
+        (px, py), (nx, ny) = ol.at(s)
+        V += sole_profile(px, py, nx, ny, top, s, ol.L)
+    K = len(V) // len(ring)
+    R = len(ring)
+    assert K - 1 == len(bands), "bands does not match sole_profile"
+    side = [(j * K + k, j * K + k + 1, ((j + 1) % R) * K + k + 1, ((j + 1) % R) * K + k)
+            for j in range(R) for k in range(K - 1)]
+    j_ref = iA[n // 2]
+    f_ref = side[j_ref * (K - 1) + ref_span]                 # the sidewall on the outer side
+    (px, py), (nx, ny) = ol.at(ring[j_ref])
+    if ml.newell(V, list(f_ref)).dot(Vector((nx, ny, 0))) < 0:
+        side = [tuple(reversed(f)) for f in side]
+
+    def cap(level, z_fn, down):
+        rows = []
+        for i in range(n):
+            a, b = iA[i] * K + level, iB[i] * K + level
+            row = [a]
+            for j in range(1, ACROSS):
+                p = V[a].lerp(V[b], j / ACROSS)
+                p.z = z_fn(p.y)
+                row.append(len(V))
+                V.append(p)
+            rows.append(row + [b])
+        quads = [(rows[i][j], rows[i][j + 1], rows[i + 1][j + 1], rows[i + 1][j])
+                 for i in range(n - 1) for j in range(ACROSS)]
+
+        def fan(loop):
+            cx = sum(V[k].x for k in loop) / len(loop)
+            cy = sum(V[k].y for k in loop) / len(loop)
+            c = len(V)
+            V.append(Vector((cx, cy, z_fn(cy))))
+            return [(c, loop[j], loop[(j + 1) % len(loop)]) for j in range(len(loop))]
+        toe_loop = [rows[-1][0]] + [j * K + level for j in i_toe] + [rows[-1][-1]] + rows[-1][-2:0:-1]
+        heel_loop = [rows[0][-1]] + [j * K + level for j in i_heel] + [rows[0][0]] + rows[0][1:-1]
+        tris = fan(toe_loop) + fan(heel_loop)
+        faces = quads + tris
+        ref = Vector((0, 0, -1 if down else 1))
+        return [ml.orient(V, f, ref) for f in faces]
+    tags = [REGIONS[bands[k]] for j in range(R) for k in range(K - 1)]
+    footbed = cap(0, top, False)
+    under = cap(K - 1, z_b, True)
+    F = side + footbed + under
+    tags += [REGIONS["footbed"]] * len(footbed) + [REGIONS["outsole"]] * len(under)
+    sole = ml.Part()
+    sole.add(V, F, tags)
+    ys_v = [v.y for v in V]
+    ball = 0.0
+    for y in np.arange(0.045, 0.106, 0.005):
+        xs_b = [v.x for v in V if abs(v.y - y) < 0.004]
+        if xs_b:
+            ball = max(ball, max(xs_b) - min(xs_b))
+    outline = [(V[j * K + EDGE_OUT].x, V[j * K + EDGE_OUT].y) for j in range(R)]
+    info = dict(edge_sag_mm=round(sag / MM, 2), stations=n, ring=R,
+                toe_past_cm=round((max(ys_v) - FOOT_TOE_Y) * 100, 2),
+                heel_past_cm=round((FOOT_HEEL_Y - min(ys_v)) * 100, 2), length_cm=round((max(ys_v) - min(ys_v)) * 100, 2),
+                ball_cm=round(ball * 100, 2),
+                height_mm={f"y {y:+.2f}": round((z_i(y) - z_b(y)) / MM, 1) for y in (-0.08, 0.0, 0.08, 0.14)})
+    lip = [V[j * K + EDGE_OUT] for j in range(R)]
+    lm = {"toe lip": max(lip, key=lambda v: v.y), "heel lip": min(lip, key=lambda v: v.y)}
+    return sole, outline, info, lm
+
+
+# =============================================================================== laces
+def lace_path(trees, up_tree, pts, w, n_dense=24):
+    """A dense path along the polyline pts: per sample the surface point and normal under it, the direction,
+    the side, and the highest surface across the lace's width (5 samples)."""
+    dense = []
+    total = sum((b - a).length for a, b in zip(pts, pts[1:]))
+    cum = [0.0]
+    for a, b in zip(pts, pts[1:]):
+        cum.append(cum[-1] + (b - a).length)
+    for i in range(n_dense + 1):
+        s = total * i / n_dense
+        k = max(0, min(len(pts) - 2, int(np.searchsorted(cum, s, side="right")) - 1))
+        f = (s - cum[k]) / max(cum[k + 1] - cum[k], 1e-12)
+        dense.append(pts[k].lerp(pts[k + 1], f))
+    out = []
+    for i, p in enumerate(dense):
+        q, n, _, _ = up_tree.find_nearest(p)
+        a = dense[min(i + 1, n_dense)] - dense[max(i - 1, 0)]
+        side = a.cross(n).normalized()
+        h = max(ml.top_of(trees, q + side * s, n) for s in (-w, -w / 2, 0.0, w / 2, w))
+        out.append((q, n, a.normalized(), side, h, total * i / n_dense))
+    return out, total
+
+
+def lace_stations(path, total, idx, extra, taper):
+    sts = []
+    for j, i in enumerate(idx):
+        lo = idx[j - 1] if j > 0 else i
+        hi = idx[j + 1] if j + 1 < len(idx) else i
+        h = max(p[4] for p in path[lo:hi + 1]) + extra[j]
+        q, n, along, side, _, s = path[i]
+        end = min(s, total - s)
+        w = LACE_W * (LACE_END_W + (1 - LACE_END_W) * ml.smoothstep(0.0, 0.006, end)) if taper else LACE_W
+        sts.append(dict(c=q + n * (h + LACE_CLEAR + LACE_T), out=n, side=side, along=along, w=w))
+    return sts
+
+
+def flat_tube(sts):
+    """A flat lace along stations: SECTION scaled by LACE_T (out) and the station's half-width (side), ends
+    capped. Faces: (len - 1) * LACE_SIDES quads, then 2 * LACE_SIDES cap triangles."""
+    V, F = [], []
+    n = len(sts)
+    for st in sts:
+        V += [st["c"] + st["out"] * (o * LACE_T) + st["side"] * (s * st["w"]) for o, s in SECTION]
+    for s in range(n - 1):
+        mid = (sts[s]["c"] + sts[s + 1]["c"]) / 2
+        for k in range(LACE_SIDES):
+            k1 = (k + 1) % LACE_SIDES
+            q = [s * LACE_SIDES + k, s * LACE_SIDES + k1, (s + 1) * LACE_SIDES + k1, (s + 1) * LACE_SIDES + k]
+            cen = sum((V[i] for i in q), Vector()) / 4
+            F.append(ml.orient(V, q, cen - mid))
+    for s, sign in ((0, -1), (n - 1, 1)):
+        apex = len(V)
+        V.append(sts[s]["c"] + sts[s]["along"] * (sign * LACE_T * 0.8))
+        for k in range(LACE_SIDES):
+            F.append(ml.orient(V, (s * LACE_SIDES + k, s * LACE_SIDES + (k + 1) % LACE_SIDES, apex),
+                               sts[s]["along"] * sign))
+    return V, F

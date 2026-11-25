@@ -3,7 +3,7 @@
   "module": "AerobicsSweatbands",
   "name": "Headband and Wristbands",
   "author": "djgLXXII",
-  "description": "A pale pink terry headband and wristbands. They go in the Underwear slot in place of underwear, so wear them under camp clothes such as the Aerobics Leotard. Fitted for Body Type 1 (humans, elves, half-elves, drow and tieflings).",
+  "description": "A pale pink terry headband and wristbands.",
   "version": [
     1,
     0,
@@ -18,7 +18,7 @@
   "slot": "underwear",
   "using": "ARM_Underwear",
   "parent_template": "d40b567d-6b66-447e-8923-2bbd0d7aea00",
-  "rarity": "Uncommon",
+  "rarity": "Common",
   "value": 1,
   "weight": 0.1,
   "armor_class": null,

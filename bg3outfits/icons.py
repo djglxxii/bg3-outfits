@@ -36,6 +36,8 @@ MIN_SIZE = 512
 # near-invisible pixels across the background (14,000-20,000 in the Derethee icons). They are
 # cleared so they cannot speckle the sheet. The threshold is mine (2026-11-20), not a game rule.
 HAZE = 16
+# A container's own slot frame (loot.json icon_frame): line and inward glow, in px of the 64 px cell.
+FRAME_LINE, FRAME_GLOW = 1.9, 12
 ITEM_FOLDER = "art/icon"
 CONTAINER_FOLDER = "art/container-icon"
 DXT5 = ["-f", "BC3_UNORM", "-dx9"]     # legacy DDS header, as Bagception's verified icons
@@ -68,6 +70,8 @@ def container_icon_source(project: Path) -> Path | None:
     if source is not None:
         if loot_settings(project)["delivery"] != "container":
             raise ValueError(f"{CONTAINER_FOLDER}/ holds an icon, but loot.json delivers no container")
+    elif loot_settings(project).get("icon_frame"):
+        raise ValueError(f"loot.json has an icon_frame, but {CONTAINER_FOLDER}/ holds no icon to draw it in")
     return source
 
 
@@ -160,6 +164,24 @@ def scaled(image, size: int):
     """Resize on premultiplied alpha, so transparent pixels' colour cannot bleed inward, then refill."""
     from PIL import Image
     return bleed(image.convert("RGBa").resize((size, size), Image.LANCZOS).convert("RGBA"))
+
+
+def framed(image, colour: str):
+    """The scaled icon over a slot frame in `colour`, where the inventory draws its rarity frames: the game stretches
+    the icon and the frame over the same square (Game.pak, DataTemplates.xaml). The line's width, the glow's reach and
+    both alphas are mine (2026-11-25), thinner and softer than the game's (about 3 of 80 px, opaque)."""
+    from PIL import Image
+    size = image.width
+    line, reach = FRAME_LINE * size / CELL, FRAME_GLOW * size / CELL
+    alpha = bytearray()
+    for y in range(size):
+        for x in range(size):
+            d = min(x, y, size - 1 - x, size - 1 - y) + .5
+            glow = .38 * max(0.0, 1 - d / reach) ** 2
+            alpha.append(round(255 * max(.75 * min(1.0, max(0.0, line - d + .5)), glow)))
+    frame = Image.new("RGB", image.size, colour).convert("RGBA")
+    frame.putalpha(Image.frombytes("L", image.size, bytes(alpha)))
+    return bleed(Image.alpha_composite(frame, image))
 
 
 def write_dds(image, target: Path, fmt: list[str], work: Path) -> None:
@@ -257,15 +279,22 @@ def build_icon(project: Path, m: dict, src: Path, scratch: Path) -> list[str]:
     work = scratch / "icons"
     work.mkdir()
     names = [name for name, _ in cells]
+    colour = loot_settings(project).get("icon_frame")
+
+    def drawn(name, image, size, slot=True):
+        """The icon at `size`; a container's frame goes into the slots' icons, not the tooltip's."""
+        icon = scaled(image, size)
+        return framed(icon, colour) if slot and colour and name == container_icon_name(m) else icon
+
     sheet = Image.new("RGBA", (CELL * len(cells), CELL), (0, 0, 0, 0))
-    for index, (_, image) in enumerate(cells):
-        sheet.paste(scaled(image, CELL), (index * CELL, 0))
+    for index, (name, image) in enumerate(cells):
+        sheet.paste(drawn(name, image, CELL), (index * CELL, 0))
     write_dds(sheet, public / SHEET_FOLDER / f"{sheet_name(m)}.dds", DXT5, work)
     write(public / "GUI" / f"{sheet_name(m)}.lsx", sheet_index(m, sheet_id, names))
     write(public / UI_BANK / "Icons.lsx", sheet_bank(m, sheet_id))
     gui = src / "Mods" / module / "GUI"
     for name, image in cells:
         for folder, size, fmt in LOOSE:
-            write_dds(scaled(image, size), gui / folder / f"{name}.DDS", fmt, work)
+            write_dds(drawn(name, image, size, "Tooltips" not in folder), gui / folder / f"{name}.DDS", fmt, work)
     write(gui / "metadata.lsx", gui_metadata(gui))
     return names

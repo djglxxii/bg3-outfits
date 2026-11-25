@@ -263,6 +263,85 @@ def pair(left):
     return both
 
 
+def tidy(part, area=2e-10, weld=1e-6):
+    """Weld vertices at one place (within `weld` of each other along an edge), drop vertices no face uses, and take out
+    zero-area triangles: three points in a line, where a vertex lies on a neighbour's edge. The exporter refuses them.
+    The neighbour takes the vertex into its edge instead, so nothing opens. Run it on a finished part before
+    make_object. Returns (vertices dropped, flat triangles taken out)."""
+    V = part.verts
+    root = list(range(len(V)))
+
+    def find(i):
+        while root[i] != i:
+            root[i] = root[root[i]]
+            i = root[i]
+        return i
+    for f in part.faces:
+        for a, b in zip(f, f[1:] + f[:1]):
+            if (V[a] - V[b]).length < weld:
+                root[find(a)] = find(b)
+    merged = []
+    for f, tag in zip(part.faces, part.tags):
+        g = [find(i) for i in f]
+        g = tuple(v for k, v in enumerate(g) if v != g[k - 1])
+        if len(set(g)) >= 3:
+            merged.append((g, tag))
+    part.faces, part.tags = [f for f, _ in merged], [x for _, x in merged]
+    size = lambda f: (V[f[1]] - V[f[0]]).cross(V[f[2]] - V[f[0]]).length / 2
+    faces, tags = [], []
+    flat = 0
+    for f, tag in zip(part.faces, part.tags):           # a quad with a straight corner: split it from that corner
+        n = len(f)
+        k = next((k for k in range(n) if n == 4 and size((f[k - 1], f[k], f[(k + 1) % n])) < area), None)
+        if k is None:
+            faces.append(f)
+            tags.append(tag)
+        else:
+            f = f[k:] + f[:k]
+            faces += [(f[0], f[1], f[2]), (f[0], f[2], f[3])]
+            tags += [tag, tag]
+            flat += 1
+    for _ in range(8):
+        edge = {}
+        for i, f in enumerate(faces):
+            for a, b in zip(f, f[1:] + f[:1]):
+                edge[a, b] = i
+        done, gone, new = set(), set(), []
+        for i, f in enumerate(faces):
+            if len(f) != 3 or i in done or size(f) >= area:
+                continue
+            k = max(range(3), key=lambda k: (V[f[(k + 1) % 3]] - V[f[k]]).length)
+            a, c, b = f[k], f[(k + 1) % 3], f[(k + 2) % 3]      # the long edge a-c, and b on it
+            j = edge.get((c, a))
+            if j is None:                                       # an open edge: the triangle just goes
+                gone.add(i)
+                done.add(i)
+                flat += 1
+                continue
+            if j in done:
+                continue
+            g = faces[j]
+            m = g.index(c)
+            g = g[m:] + g[:m]                                   # c, a, rest...
+            rest = g[2:]
+            ring = [a] + list(rest) + [c]                       # fan from b
+            new += [((b, u, v), tags[j]) for u, v in zip(ring, ring[1:])]
+            gone |= {i, j}
+            done |= {i, j}
+            flat += 1
+        if not gone:
+            break
+        faces, tags = ([x for i, x in enumerate(y) if i not in gone] for y in (faces, tags))
+        faces, tags = faces + [f for f, _ in new], tags + [x for _, x in new]
+    used = sorted({v for f in faces for v in f})
+    ix = {v: k for k, v in enumerate(used)}
+    dropped = len(V) - len(used)
+    part.verts = [V[v] for v in used]
+    part.faces = [tuple(ix[v] for v in f) for f in faces]
+    part.tags = tags
+    return dropped, flat
+
+
 # ------------------------------------------------------------------------------------- surfaces
 
 def world_mesh(obj, triangles=False):

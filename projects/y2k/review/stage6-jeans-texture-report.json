@@ -1,0 +1,957 @@
+{
+ "wear": 1.4,
+ "buttonhole_mm": {
+  "x": 15.3,
+  "z": 1087.6
+ },
+ "denim": {
+  "amplitude_mm_per_sd": 0.0277,
+  "texels": 9764399,
+  "wash_percentiles": {
+   "5": -0.42,
+   "25": 0.09,
+   "50": 0.36,
+   "75": 0.6,
+   "95": 1.16
+  }
+ },
+ "badge": {
+  "texels": 162514,
+  "burned_percent": 14.1,
+  "px_per_mm": 11.01,
+  "arc_radius_mm": 274.2,
+  "length_mm": 57.4,
+  "y_mm": [
+   -12.0,
+   11.9
+  ]
+ },
+ "laces": {
+  "half_width_mm": 4.2,
+  "strands": 18
+ },
+ "tread": {
+  "rim_lugs": 47,
+  "outline_mm": 681.1
+ },
+ "height_steps_without_stitching": {},
+ "stitch_texels": 128350,
+ "nm_tilt_deg": {
+  "denim": 5.42,
+  "bag": 4.62,
+  "hem_inside": 3.97,
+  "band_inside": 1.63,
+  "flap_inside": 1.55,
+  "patch": 4.92,
+  "metal": 0.72,
+  "suede": 4.03,
+  "white": 3.8,
+  "mesh": 15.54,
+  "tongue": 16.23,
+  "collar": 5.2,
+  "under": 0.71,
+  "covered": 3.13,
+  "midsole": 1.58,
+  "outsole_side": 0.48,
+  "outsole": 11.72,
+  "footbed": 0.08,
+  "inside": 0.1,
+  "laces": 6.77,
+  "badge": 10.14
+ },
+ "height_steps": {
+  "Jeans": 11,
+  "WaistTab": 2,
+  "BackPockets": 12,
+  "CargoPockets": 6,
+  "CargoFlaps": 25,
+  "FrontLoops": 28,
+  "SideLoops": 33,
+  "BackLoop": 10,
+  "Patch": 1475,
+  "SneakerUpper": 279
+ },
+ "colours_linear": {
+  "Cloth_Primary": [
+   0.3062,
+   0.3199,
+   0.3363
+  ],
+  "Cloth_Tertiary": [
+   0.4416,
+   0.3718,
+   0.2866
+  ],
+  "Leather_Tertiary": [
+   0.5309,
+   0.4194,
+   0.3276
+  ],
+  "Metal_Primary": [
+   0.4624,
+   0.4341,
+   0.3961
+  ],
+  "Leather_Primary": [
+   0.8382,
+   0.8464,
+   0.8546
+  ],
+  "Leather_Secondary": [
+   0.552,
+   0.4621,
+   0.4125
+  ],
+  "Cloth_Secondary": [
+   0.7991,
+   0.7682,
+   0.7157
+  ]
+ },
+ "colours_at_tone_1_srgb": {
+  "Cloth_Primary": [
+   149,
+   152,
+   155.5
+  ],
+  "Cloth_Tertiary": [
+   174,
+   161,
+   143
+  ],
+  "Leather_Tertiary": [
+   189,
+   170,
+   152
+  ],
+  "Metal_Primary": [
+   178,
+   173,
+   166
+  ],
+  "Leather_Primary": [
+   232,
+   233,
+   234
+  ],
+  "Leather_Secondary": [
+   196,
+   181,
+   172
+  ],
+  "Cloth_Secondary": [
+   231,
+   227,
+   220
+  ]
+ },
+ "regions": {
+  "Cloth_Primary": {
+   "texels": 9660418,
+   "bm_mean_srgb": 0.609,
+   "lit_mean_srgb": [
+    94,
+    96,
+    98
+   ],
+   "roughness_mean": 0.846
+  },
+  "Cloth_Tertiary": {
+   "texels": 111688,
+   "bm_mean_srgb": 0.814,
+   "lit_mean_srgb": [
+    145,
+    134,
+    119
+   ],
+   "roughness_mean": 0.739
+  },
+  "Leather_Tertiary": {
+   "texels": 157064,
+   "bm_mean_srgb": 0.712,
+   "lit_mean_srgb": [
+    141,
+    127,
+    113
+   ],
+   "roughness_mean": 0.62
+  },
+  "Metal_Primary": {
+   "texels": 6834,
+   "bm_mean_srgb": 0.85,
+   "lit_mean_srgb": [
+    151,
+    147,
+    141
+   ],
+   "roughness_mean": 0.379
+  },
+  "Leather_Primary": {
+   "texels": 114398,
+   "bm_mean_srgb": 0.866,
+   "lit_mean_srgb": [
+    204,
+    205,
+    206
+   ],
+   "roughness_mean": 0.55
+  },
+  "Leather_Secondary": {
+   "texels": 250730,
+   "bm_mean_srgb": 0.573,
+   "lit_mean_srgb": [
+    122,
+    112,
+    107
+   ],
+   "roughness_mean": 0.897
+  },
+  "Cloth_Secondary": {
+   "texels": 871441,
+   "bm_mean_srgb": 0.664,
+   "lit_mean_srgb": [
+    163,
+    160,
+    155
+   ],
+   "roughness_mean": 0.826
+  }
+ },
+ "undyed_texels": 0,
+ "bm_cast": {
+  "mean_saturation_denim": 0.0322,
+  "most": 0.27
+ },
+ "clear_block_px": {
+  "x": 3616,
+  "y_from_bottom": 3872,
+  "size": 160,
+  "percent": 0.153
+ },
+ "chains": {
+  "outseam": [
+   {
+    "length_mm": 387.0,
+    "start_mm": [
+     147.2,
+     14.5,
+     1135.0
+    ],
+    "end_mm": [
+     211.0,
+     4.2,
+     755.2
+    ],
+    "points": 378
+   },
+   {
+    "length_mm": 631.1,
+    "start_mm": [
+     234.7,
+     1.6,
+     577.0
+    ],
+    "end_mm": [
+     180.4,
+     -9.1,
+     70.3
+    ],
+    "points": 635
+   }
+  ],
+  "inseam": [
+   {
+    "length_mm": 903.0,
+    "start_mm": [
+     0.0,
+     -5.0,
+     850.7
+    ],
+    "end_mm": [
+     28.0,
+     -24.5,
+     65.6
+    ],
+    "points": 908
+   }
+  ],
+  "rise": [
+   {
+    "length_mm": 701.8,
+    "start_mm": [
+     0.0,
+     121.3,
+     1104.0
+    ],
+    "end_mm": [
+     0.0,
+     -68.4,
+     1158.0
+    ],
+    "points": 65
+   }
+  ],
+  "hem": [
+   {
+    "length_mm": 616.3,
+    "start_mm": [
+     68.0,
+     71.3,
+     115.2
+    ],
+    "end_mm": [
+     68.0,
+     71.3,
+     115.2
+    ],
+    "points": 153
+   }
+  ],
+  "mouth": [
+   {
+    "length_mm": 179.4,
+    "start_mm": [
+     90.5,
+     98.3,
+     1079.0
+    ],
+    "end_mm": [
+     181.5,
+     11.4,
+     1011.5
+    ],
+    "points": 20
+   }
+  ],
+  "yoke": [
+   {
+    "length_mm": 224.5,
+    "start_mm": [
+     0.0,
+     -110.8,
+     1072.0
+    ],
+    "end_mm": [
+     158.2,
+     9.4,
+     1094.5
+    ],
+    "points": 224
+   }
+  ],
+  "knee_top": [
+   {
+    "length_mm": 377.3,
+    "start_mm": [
+     15.8,
+     -6.5,
+     498.5
+    ],
+    "end_mm": [
+     240.9,
+     -6.4,
+     488.0
+    ],
+    "points": 377
+   }
+  ],
+  "knee_low": [
+   {
+    "length_mm": 200.7,
+    "start_mm": [
+     243.0,
+     -13.8,
+     404.0
+    ],
+    "end_mm": [
+     124.5,
+     111.2,
+     370.0
+    ],
+    "points": 201
+   }
+  ],
+  "knee_back": [
+   {
+    "length_mm": 398.8,
+    "start_mm": [
+     242.2,
+     -27.7,
+     459.0
+    ],
+    "end_mm": [
+     16.7,
+     -38.8,
+     467.0
+    ],
+    "points": 399
+   }
+  ],
+  "drag0": [
+   {
+    "length_mm": 238.9,
+    "start_mm": [
+     242.1,
+     2.3,
+     400.0
+    ],
+    "end_mm": [
+     91.2,
+     92.0,
+     296.0
+    ],
+    "points": 239
+   }
+  ],
+  "drag1": [
+   {
+    "length_mm": 204.6,
+    "start_mm": [
+     242.5,
+     -28.2,
+     446.0
+    ],
+    "end_mm": [
+     187.5,
+     -156.9,
+     306.0
+    ],
+    "points": 204
+   }
+  ],
+  "drag2": [
+   {
+    "length_mm": 149.5,
+    "start_mm": [
+     227.5,
+     48.9,
+     548.0
+    ],
+    "end_mm": [
+     242.7,
+     -9.4,
+     412.0
+    ],
+    "points": 149
+   }
+  ],
+  "drag3": [
+   {
+    "length_mm": 187.1,
+    "start_mm": [
+     59.1,
+     94.5,
+     470.0
+    ],
+    "end_mm": [
+     197.8,
+     90.5,
+     360.0
+    ],
+    "points": 187
+   }
+  ],
+  "drag4": [
+   {
+    "length_mm": 402.7,
+    "start_mm": [
+     134.5,
+     -113.4,
+     880.0
+    ],
+    "end_mm": [
+     62.4,
+     -143.1,
+     490.0
+    ],
+    "points": 402
+   }
+  ],
+  "drag5": [
+   {
+    "length_mm": 350.8,
+    "start_mm": [
+     184.5,
+     -84.3,
+     810.0
+    ],
+    "end_mm": [
+     165.8,
+     -158.4,
+     470.0
+    ],
+    "points": 350
+   }
+  ],
+  "drag6": [
+   {
+    "length_mm": 360.0,
+    "start_mm": [
+     38.8,
+     79.9,
+     800.0
+    ],
+    "end_mm": [
+     132.2,
+     116.3,
+     460.0
+    ],
+    "points": 360
+   }
+  ],
+  "band_top": [
+   {
+    "length_mm": 399.0,
+    "start_mm": [
+     0.0,
+     122.8,
+     1103.3
+    ],
+    "end_mm": [
+     0.0,
+     -70.0,
+     1158.0
+    ],
+    "points": 49
+   }
+  ],
+  "band_low": [
+   {
+    "length_mm": 425.6,
+    "start_mm": [
+     0.0,
+     119.8,
+     1070.5
+    ],
+    "end_mm": [
+     0.0,
+     -83.4,
+     1128.1
+    ],
+    "points": 49
+   }
+  ],
+  "tab_low": [
+   {
+    "length_mm": 73.9,
+    "start_mm": [
+     0.0,
+     121.3,
+     1070.3
+    ],
+    "end_mm": [
+     70.9,
+     107.4,
+     1081.5
+    ],
+    "points": 10
+   }
+  ],
+  "fly_j": [
+   {
+    "length_mm": 154.1,
+    "start_mm": [
+     33.2,
+     116.5,
+     1072.5
+    ],
+    "end_mm": [
+     0.0,
+     101.3,
+     935.7
+    ],
+    "points": 32
+   }
+  ],
+  "fly_edge": [
+   {
+    "length_mm": 135.5,
+    "start_mm": [
+     0.0,
+     119.5,
+     1069.9
+    ],
+    "end_mm": [
+     0.0,
+     101.3,
+     935.7
+    ],
+    "points": 29
+   }
+  ],
+  "pk_mouth": [
+   {
+    "length_mm": 113.0,
+    "start_mm": [
+     147.1,
+     -73.5,
+     1047.7
+    ],
+    "end_mm": [
+     54.6,
+     -125.2,
+     1055.5
+    ],
+    "points": 24
+   }
+  ],
+  "pk_edge": [
+   {
+    "length_mm": 320.5,
+    "start_mm": [
+     147.1,
+     -73.5,
+     1047.7
+    ],
+    "end_mm": [
+     54.6,
+     -125.2,
+     1055.5
+    ],
+    "points": 56
+   }
+  ],
+  "seat_pk": [
+   {
+    "length_mm": 320.5,
+    "start_mm": [
+     147.1,
+     -73.5,
+     1047.7
+    ],
+    "end_mm": [
+     54.6,
+     -125.2,
+     1055.5
+    ],
+    "points": 56
+   }
+  ],
+  "cargo_edge": [
+   {
+    "length_mm": 634.8,
+    "start_mm": [
+     197.9,
+     -76.8,
+     790.7
+    ],
+    "end_mm": [
+     175.7,
+     81.9,
+     790.7
+    ],
+    "points": 201
+   }
+  ],
+  "cargo_seam": [
+   {
+    "length_mm": 637.3,
+    "start_mm": [
+     192.4,
+     -80.2,
+     790.0
+    ],
+    "end_mm": [
+     169.2,
+     83.1,
+     790.0
+    ],
+    "points": 201
+   }
+  ],
+  "leg_cargo": [
+   {
+    "length_mm": 637.3,
+    "start_mm": [
+     192.4,
+     -80.2,
+     790.0
+    ],
+    "end_mm": [
+     169.2,
+     83.1,
+     790.0
+    ],
+    "points": 201
+   }
+  ],
+  "leg_flap": [
+   {
+    "length_mm": 191.0,
+    "start_mm": [
+     186.3,
+     -86.4,
+     802.2
+    ],
+    "end_mm": [
+     161.0,
+     87.4,
+     802.1
+    ],
+    "points": 77
+   }
+  ],
+  "flap_edge": [
+   {
+    "length_mm": 370.1,
+    "start_mm": [
+     186.3,
+     -86.4,
+     802.2
+    ],
+    "end_mm": [
+     161.0,
+     87.4,
+     802.1
+    ],
+    "points": 135
+   }
+  ],
+  "patch": [
+   {
+    "length_mm": 161.6,
+    "start_mm": [
+     -60.5,
+     -80.1,
+     1132.7
+    ],
+    "end_mm": [
+     -60.5,
+     -80.1,
+     1132.7
+    ],
+    "points": 21
+   }
+  ],
+  "suede": [
+   {
+    "length_mm": 677.3,
+    "start_mm": [
+     143.3,
+     39.6,
+     103.0
+    ],
+    "end_mm": [
+     143.3,
+     39.6,
+     103.0
+    ],
+    "points": 209
+   },
+   {
+    "length_mm": 350.5,
+    "start_mm": [
+     153.8,
+     87.1,
+     62.6
+    ],
+    "end_mm": [
+     153.8,
+     87.1,
+     62.6
+    ],
+    "points": 111
+   }
+  ],
+  "toe": [
+   {
+    "length_mm": 345.6,
+    "start_mm": [
+     152.9,
+     87.0,
+     62.5
+    ],
+    "end_mm": [
+     152.9,
+     87.0,
+     62.5
+    ],
+    "points": 111
+   }
+  ],
+  "strap": [
+   {
+    "length_mm": 128.3,
+    "start_mm": [
+     151.9,
+     71.7,
+     81.1
+    ],
+    "end_mm": [
+     151.9,
+     71.7,
+     81.1
+    ],
+    "points": 73
+   },
+   {
+    "length_mm": 154.9,
+    "start_mm": [
+     149.0,
+     58.7,
+     91.7
+    ],
+    "end_mm": [
+     149.0,
+     58.7,
+     91.7
+    ],
+    "points": 81
+   },
+   {
+    "length_mm": 126.5,
+    "start_mm": [
+     59.4,
+     70.4,
+     83.3
+    ],
+    "end_mm": [
+     59.4,
+     70.4,
+     83.3
+    ],
+    "points": 73
+   },
+   {
+    "length_mm": 152.4,
+    "start_mm": [
+     61.5,
+     57.9,
+     93.4
+    ],
+    "end_mm": [
+     61.5,
+     57.9,
+     93.4
+    ],
+    "points": 81
+   }
+  ],
+  "stub": [
+   {
+    "length_mm": 39.1,
+    "start_mm": [
+     149.3,
+     88.7,
+     81.8
+    ],
+    "end_mm": [
+     149.3,
+     88.7,
+     81.8
+    ],
+    "points": 51
+   },
+   {
+    "length_mm": 39.0,
+    "start_mm": [
+     61.8,
+     88.1,
+     83.3
+    ],
+    "end_mm": [
+     61.8,
+     88.1,
+     83.3
+    ],
+    "points": 51
+   }
+  ],
+  "tongue": [
+   {
+    "length_mm": 346.3,
+    "start_mm": [
+     101.7,
+     -7.2,
+     161.4
+    ],
+    "end_mm": [
+     101.7,
+     -7.2,
+     161.4
+    ],
+    "points": 129
+   }
+  ],
+  "collar": [
+   {
+    "length_mm": 345.2,
+    "start_mm": [
+     101.7,
+     -7.2,
+     161.4
+    ],
+    "end_mm": [
+     101.7,
+     -7.2,
+     161.4
+    ],
+    "points": 127
+   }
+  ],
+  "mesh": [
+   {
+    "length_mm": 946.5,
+    "start_mm": [
+     118.3,
+     -5.6,
+     145.7
+    ],
+    "end_mm": [
+     118.3,
+     -5.6,
+     145.7
+    ],
+    "points": 302
+   }
+  ],
+  "mid_top": [
+   {
+    "length_mm": 697.1,
+    "start_mm": [
+     137.4,
+     -80.6,
+     55.1
+    ],
+    "end_mm": [
+     137.4,
+     -80.6,
+     55.1
+    ],
+    "points": 245
+   }
+  ],
+  "mid_low": [
+   {
+    "length_mm": 713.6,
+    "start_mm": [
+     142.6,
+     -84.7,
+     7.1
+    ],
+    "end_mm": [
+     142.6,
+     -84.7,
+     7.1
+    ],
+    "points": 245
+   }
+  ],
+  "tread": [
+   {
+    "length_mm": 681.1,
+    "start_mm": [
+     145.7,
+     -4.3,
+     7.7
+    ],
+    "end_mm": [
+     145.7,
+     -4.3,
+     7.7
+    ],
+    "points": 819
+   }
+  ]
+ }
+}

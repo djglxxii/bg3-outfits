@@ -10,7 +10,8 @@ from pathlib import Path
 from .model import RACES, SLOTS
 from .tools import TEXCONV, divine, run
 from .xmlio import save, node, attr, write
-from .material import settings as material_settings, default_preset, SHADERS, shader_file
+from .material import (settings as material_settings, default_preset, SHADERS, shader_file,
+                       GLASS_SHADER, GLASS_MATERIAL_TYPE)
 
 FORMATS = {"BM": "BC3_UNORM_SRGB", "NM": "BC5_UNORM", "PM": "BC1_UNORM", "MSK": "BC1_UNORM"}
 PARAMETERS = {"BM": "basecolor", "NM": "normalmap", "PM": "physicalmap", "MSK": "MSKColor"}
@@ -25,8 +26,8 @@ def content_dir(module: str) -> str:
     return f"Public/{module}/Content/[PAK]_{folder['name'] if folder else module}"
 
 
-def alpha_coverage(dds: bytes) -> dict:
-    """Clear/solid fractions of an uncompressed R8G8B8A8 DDS, and the colour under clear texels."""
+def dds_pixels(dds: bytes) -> bytes:
+    """The RGBA bytes of an uncompressed R8G8B8A8 DDS's first level."""
     if dds[:4] != b"DDS ":
         raise ValueError("Not a DDS file")
     height, width = struct.unpack_from("<II", dds, 12)
@@ -34,6 +35,22 @@ def alpha_coverage(dds: bytes) -> dict:
     pixels = dds[offset:offset + width * height * 4]
     if len(pixels) != width * height * 4:
         raise ValueError("DDS is not uncompressed 8-bit RGBA")
+    return pixels
+
+
+def rgba8(texture: Path, scratch: Path) -> bytes:
+    """The texture as an uncompressed R8G8B8A8 DDS."""
+    scratch.mkdir()
+    run([TEXCONV, "-nologo", "-y", "-m", "1", "-f", "R8G8B8A8_UNORM", "-o", scratch, texture.resolve()])
+    converted = next(scratch.glob("*.[dD][dD][sS]"), None)
+    if converted is None:
+        raise ValueError(f"texconv produced no DDS for {texture}")
+    return converted.read_bytes()
+
+
+def alpha_coverage(dds: bytes) -> dict:
+    """Clear/solid fractions of an uncompressed R8G8B8A8 DDS, and the colour under clear texels."""
+    pixels = dds_pixels(dds)
     alpha = pixels[3::4]
     mask = alpha.translate(bytes(1 if a < 128 else 0 for a in range(256)))
     clear = mask.count(1)
@@ -50,12 +67,7 @@ def alpha_coverage(dds: bytes) -> dict:
 
 def check_cutout(texture: Path, scratch: Path) -> dict:
     """An alpha-tested material needs real transparency, with colour filled in beneath it."""
-    scratch.mkdir()
-    run([TEXCONV, "-nologo", "-y", "-m", "1", "-f", "R8G8B8A8_UNORM", "-o", scratch, texture.resolve()])
-    converted = next(scratch.glob("*.[dD][dD][sS]"), None)
-    if converted is None:
-        raise ValueError(f"texconv produced no DDS for {texture}")
-    coverage = alpha_coverage(converted.read_bytes())
+    coverage = alpha_coverage(rgba8(texture, scratch))
     if coverage["clear"] < 0.001 or coverage["solid"] < 0.001:
         raise ValueError(f"{texture.name}: an alpha-tested shader needs both see-through (alpha < 0.5) "
                          f"and solid areas in the base colour alpha; found {coverage['clear']:.1%} see-through")
@@ -63,6 +75,15 @@ def check_cutout(texture: Path, scratch: Path) -> dict:
         raise ValueError(f"{texture.name}: colour under the see-through areas is black; fill it with the "
                          "neighbouring fibre colour or the edges turn dark at a distance")
     return coverage
+
+
+def check_tint(texture: Path, scratch: Path) -> float:
+    """A glass lens needs a see-through base colour; returns its mean alpha (0-1)."""
+    alpha = dds_pixels(rgba8(texture, scratch))[3::4]
+    mean = sum(alpha) / len(alpha) / 255
+    if not 0.02 < mean < 0.98:
+        raise ValueError(f"{texture.name}: a glass lens needs a see-through base colour alpha; its mean is {mean:.2f}")
+    return mean
 
 
 def vertex_color_mask(authored: dict, primitive: dict, body: str) -> str:
@@ -79,7 +100,7 @@ def vertex_color_mask(authored: dict, primitive: dict, body: str) -> str:
 def visual_meshes(gltf: dict, stem: str, body: str) -> dict:
     """The meshes of a converted GR2, read from LSLib's glTF export of it.
 
-    Returns {"objects": [(ObjectID, cloth), ...], "primitives": [...], "bounds": (min, max)}. ObjectIDs are
+    Returns {"objects": [(ObjectID, cloth), ...], "primitives": [...], "names": [mesh, ...], "bounds": (min, max)}. ObjectIDs are
     `<GR2 stem>.<mesh>.<index>`, the index being the mesh's place in the GR2 (a vanilla-built multi-mesh
     visual, Tasha's Cauldron's Deathstalker, ends its IDs .0 to .9 in mesh order). A mesh is cloth when its
     per-mesh EXT_lslib_profile says Cloth (the Blender addon's ls_properties.cloth); it must carry COLOR_0,
@@ -90,7 +111,7 @@ def visual_meshes(gltf: dict, stem: str, body: str) -> dict:
         raise ValueError(f"{body}: the GR2 has no mesh")
     if not gltf.get("skins"):
         raise ValueError(f"{body}: mesh has no skin; transfer weights from the matching vanilla body")
-    objects, primitives, lo, hi = [], [], [math.inf] * 3, [-math.inf] * 3
+    objects, primitives, names, lo, hi = [], [], [], [math.inf] * 3, [-math.inf] * 3
     for index, mesh in enumerate(mesh_list):
         name = mesh.get("name")
         if not name:
@@ -112,18 +133,68 @@ def visual_meshes(gltf: dict, stem: str, body: str) -> dict:
         hi = [max(a, b) for a, b in zip(hi, bounds["max"])]
         objects.append((f"{stem}.{name}.{index}", cloth))
         primitives.append(primitive)
+        names.append(name)
     if all(cloth for _, cloth in objects):
         raise ValueError(f"{body}: every mesh is cloth; the garment itself must be a skinned, non-cloth mesh")
-    return {"objects": objects, "primitives": primitives, "bounds": (lo, hi)}
+    return {"objects": objects, "primitives": primitives, "names": names, "bounds": (lo, hi)}
 
 
-def add_objects(visual: ET.Element, objects: list[tuple[str, bool]], material_id: str) -> None:
-    """One Objects entry per mesh, all on the visual's material, then a ClothProxyMapping entry naming each
-    cloth mesh by its own ObjectID, with no proxy mesh: the Deathstalker's form."""
+def accessor(gltf: dict, binary: bytes, index: int) -> list[tuple]:
+    """A glTF accessor's elements, read from the (single) binary buffer."""
+    a = gltf["accessors"][index]
+    view = gltf["bufferViews"][a["bufferView"]]
+    element = "<" + {"SCALAR": 1, "VEC2": 2, "VEC3": 3, "VEC4": 4}[a["type"]] * {
+        5120: "b", 5121: "B", 5122: "h", 5123: "H", 5125: "I", 5126: "f"}[a["componentType"]]
+    size = struct.calcsize(element)
+    start = view.get("byteOffset", 0) + a.get("byteOffset", 0)
+    stride = view.get("byteStride", size)
+    return [struct.unpack_from(element, binary, start + i * stride) for i in range(a["count"])]
+
+
+def check_bound(gltf: dict, folder: Path, body: str) -> None:
+    """Refuse a converted mesh that follows a single bone. Divine's glTF import writes such a mesh without bone weights,
+    and unless its Rigid property is set the game draws it where it lies at rest: the Y2K glasses, all Head_M, hung in
+    the air beside the moving head (1.0.0.6 and 1.0.0.7, in game 2026-11-24). Larian's one-bone meshes are Rigid."""
+    binary = (folder / gltf["buffers"][0]["uri"]).read_bytes()
+    for mesh in gltf.get("meshes", []):
+        if mesh.get("extensions", {}).get("EXT_lslib_profile", {}).get("Rigid"):
+            continue
+        attributes = mesh["primitives"][0]["attributes"]
+        joints = accessor(gltf, binary, attributes["JOINTS_0"])
+        weights = accessor(gltf, binary, attributes["WEIGHTS_0"])
+        bones = {j for js, ws in zip(joints, weights) for j, w in zip(js, ws) if w > 0}
+        if len(bones) < 2:
+            raise ValueError(f"{body}: every vertex of {mesh.get('name')} follows the same bone, so Divine drops its weights "
+                             "and the game leaves it at the rest pose. Join it to a mesh that follows other bones, or give "
+                             "one hidden vertex a little weight of a second bone")
+
+
+def glass_objects(found_meshes: dict, suffix: str | None, body: str) -> set[str]:
+    """The ObjectIDs of the glass meshes: those whose mesh names end in the item's glass_suffix. At least one, and
+    never all of them: the frame must be an ordinary mesh."""
+    if not suffix:
+        return set()
+    glass = {object_id for (object_id, _), name in zip(found_meshes["objects"], found_meshes["names"])
+             if name.endswith(suffix)}
+    if not glass:
+        raise ValueError(f"{body}: glass_suffix is {suffix} but no mesh name ends in it: "
+                         + ", ".join(found_meshes["names"]))
+    if any(cloth for object_id, cloth in found_meshes["objects"] if object_id in glass):
+        raise ValueError(f"{body}: a glass mesh cannot be cloth")
+    if len(glass) == len(found_meshes["objects"]):
+        raise ValueError(f"{body}: every mesh is glass; the item needs an ordinary mesh too")
+    return glass
+
+
+def add_objects(visual: ET.Element, objects: list[tuple[str, bool]], material_id: str,
+                glass: dict[str, str] | None = None) -> None:
+    """One Objects entry per mesh, on the visual's material or, for a glass mesh, on its own (`glass` maps its
+    ObjectID to that MaterialID), then a ClothProxyMapping entry naming each cloth mesh by its own ObjectID, with
+    no proxy mesh: the Deathstalker's form."""
     for object_id, _ in objects:
         obj = node(visual, "Objects")
         attr(obj, "ObjectID", object_id)
-        attr(obj, "MaterialID", material_id)
+        attr(obj, "MaterialID", (glass or {}).get(object_id, material_id))
         attr(obj, "LOD", 0, "uint8")
     for object_id, cloth in objects:
         if cloth:
@@ -193,13 +264,13 @@ def add_cloth_collider(bank: ET.Element, resource_id: str, name: str, spheres: l
             attr(node(sphere, "Links"), "Link", link)
 
 
-def add_texture_parameter(material: ET.Element, kind: str, texture_id: str) -> None:
+def add_texture_parameter(material: ET.Element, kind: str, texture_id: str, group: str = "01 Texture Map") -> None:
     param = node(material, "Texture2DParameters")
     attr(param, "ParameterName", PARAMETERS[kind])
     attr(param, "ID", texture_id)
     attr(param, "Enabled", "True", "bool")
     attr(param, "ExportAsPreset", "True", "bool")
-    attr(param, "GroupName", "01 Texture Map")
+    attr(param, "GroupName", group)
 
 
 def asset_uuid(m: dict, key: str) -> str:
@@ -242,10 +313,18 @@ def texture_source(project: Path, body: str, kind: str) -> Path | None:
 def build_assets(project: Path, m: dict, src: Path, scratch: Path, found: dict) -> None:
     if not found:
         return
+    authored = material_settings(project)
     for body in found:
         for kind in ("BM", "NM", "PM"):
             if texture_source(project, body, kind) is None:
                 raise ValueError(f"{body} needs {kind}.png/.tga (or a shared {kind}.png/.tga)")
+            if authored["glass_suffix"] and texture_source(project, body, "Glass_" + kind) is None:
+                raise ValueError(f"{body} has glass meshes ({authored['glass_suffix']}) and needs "
+                                 f"Glass_{kind}.png/.tga (or a shared one)")
+    if not authored["glass_suffix"]:
+        stray = [p.name for p in (project / "art/textures").glob("*Glass_*") if p.suffix.lower() in {".png", ".tga"}]
+        if stray:
+            raise ValueError("Glass textures are present but material.json has no glass_suffix: " + ", ".join(stray))
     module = m["module"]
     relative = f"Public/{module}/Assets"
     assets = src / relative
@@ -253,7 +332,6 @@ def build_assets(project: Path, m: dict, src: Path, scratch: Path, found: dict) 
     visual_doc, visual_bank = save("VisualBank")
     material_doc, material_bank = save("MaterialBank")
     texture_doc, texture_bank = save("TextureBank")
-    authored = material_settings(project)
     colliders = cloth_colliders(project)
     if set(colliders) - set(found):
         raise ValueError("art/cloth_collider.json has spheres for bodies without a mesh: "
@@ -283,6 +361,8 @@ def build_assets(project: Path, m: dict, src: Path, scratch: Path, found: dict) 
         divine("-a", "convert-model", "-s", gr2.resolve(), "-d", info.resolve(), "-i", "gr2", "-o", "gltf")
         gltf = json.loads(info.read_text(encoding="utf-8"))
         found_meshes = visual_meshes(gltf, gr2.stem, body)
+        if source.suffix.lower() != ".gr2":
+            check_bound(gltf, info.parent, body)
         scene = gltf["scenes"][gltf.get("scene", 0)]
         model_name = scene.get("extensions", {}).get("EXT_lslib_profile", {}).get("ModelName")
         if not model_name:
@@ -310,7 +390,9 @@ def build_assets(project: Path, m: dict, src: Path, scratch: Path, found: dict) 
             collider_id = asset_uuid(m, "cloth-collider:" + body)
             add_cloth_collider(collider_bank, collider_id, label + "_ClothCollider", colliders[body])
             attr(v, "ClothColliderResourceID", collider_id)
-        add_objects(v, found_meshes["objects"], mat_id)
+        glass = glass_objects(found_meshes, authored["glass_suffix"], body)
+        glass_id = asset_uuid(m, "glass-material:" + body)
+        add_objects(v, found_meshes["objects"], mat_id, {object_id: glass_id for object_id in glass})
         for slot in authored["mask_slots"]:
             attr(node(v, "VertexColorMaskSlots"), "Object", slot)
         material = node(material_bank, "Resource")
@@ -327,17 +409,22 @@ def build_assets(project: Path, m: dict, src: Path, scratch: Path, found: dict) 
             attr(param, "ExportAsPreset", "True", "bool")
             attr(param, "IsColor", "True", "bool")
             attr(param, "GroupName", "02 Colour")
-        for kind, fmt in FORMATS.items():
-            texture = texture_source(project, body, kind)
+        def add_texture(target: ET.Element, prefix: str, kind: str, fmt: str) -> None:
+            """One map of the main ("") or glass ("Glass_") set: its DDS and bank entry, and the material's parameter."""
+            texture = texture_source(project, body, prefix + kind)
             if texture is None:
-                continue
-            key = (texture.resolve(), kind)
+                return
+            key = (texture.resolve(), prefix + kind)
+            group = "Texture Map" if prefix else "01 Texture Map"       # each shader's own group name
             if key in shared_textures:
-                add_texture_parameter(material, kind, shared_textures[key])
-                continue
-            if kind == "BM" and SHADERS[authored["shader"]]:
-                check_cutout(texture, scratch / f"{body}_BM_alpha")
-            output = scratch / f"{body}_{kind}"
+                add_texture_parameter(target, kind, shared_textures[key], group)
+                return
+            if kind == "BM":
+                if prefix:
+                    check_tint(texture, scratch / f"{body}_Glass_BM_alpha")
+                elif SHADERS[authored["shader"]]:
+                    check_cutout(texture, scratch / f"{body}_BM_alpha")
+            output = scratch / f"{body}_{prefix}{kind}"
             output.mkdir()
             if kind == "NM" and authored["normal_encoding"] == "bg3-ag":
                 fmt = "BC3_UNORM"
@@ -345,14 +432,14 @@ def build_assets(project: Path, m: dict, src: Path, scratch: Path, found: dict) 
             converted = next(output.glob("*.[dD][dD][sS]"), None)
             if converted is None:
                 raise ValueError(f"texconv produced no DDS for {texture}")
-            name = body + "_" + kind + ".DDS"
+            name = f"{body}_{prefix}{kind}.DDS"
             dds = assets / name
             dds.write_bytes(converted.read_bytes())
             header = dds.read_bytes()[:128]
             if header[:4] != b"DDS ":
                 raise ValueError(f"Invalid DDS: {dds}")
             height, width = struct.unpack_from("<II", header, 12)
-            tex_id = asset_uuid(m, "texture:" + body + ":" + kind)
+            tex_id = asset_uuid(m, "texture:" + body + ":" + prefix + kind)
             entry = node(texture_bank, "Resource")
             for field, value, typ in (("ID", tex_id, "FixedString"), ("Name", dds.stem, "LSString"),
                                       ("SourceFile", relative + "/" + name, "LSString"),
@@ -362,6 +449,32 @@ def build_assets(project: Path, m: dict, src: Path, scratch: Path, found: dict) 
                                       ("Width", width, "int32"), ("Height", height, "int32"), ("Depth", 1, "int32")):
                 attr(entry, field, value, typ)
             shared_textures[key] = tex_id
-            add_texture_parameter(material, kind, tex_id)
+            add_texture_parameter(target, kind, tex_id, group)
+        for kind, fmt in FORMATS.items():
+            add_texture(material, "", kind, fmt)
+        if glass:
+            glass_material = node(material_bank, "Resource")
+            attr(glass_material, "ID", glass_id)
+            attr(glass_material, "Name", label + "_Glass_Material", "LSString")
+            attr(glass_material, "MaterialType", GLASS_MATERIAL_TYPE, "uint8")
+            attr(glass_material, "SourceFile", GLASS_SHADER, "LSString")
+            for parameter, value in (("GlassFresnel", 3.0), ("Reflectance", 0.5)):     # off, as on the vanilla monocle: the shader's own defaults
+                param = node(glass_material, "ScalarParameters")
+                attr(param, "ParameterName", parameter)
+                attr(param, "Value", value, "float")
+                attr(param, "BaseValue", value, "float")
+                attr(param, "Enabled", "False", "bool")
+                attr(param, "ExportAsPreset", "True", "bool")
+                attr(param, "GroupName", "")
+            for kind in ("NM", "BM", "PM"):
+                add_texture(glass_material, "Glass_", kind, FORMATS[kind])
+            param = node(glass_material, "Vector3Parameters")
+            attr(param, "ParameterName", "ColorMultiplier")
+            attr(param, "Value", "1 1 1", "fvec3")
+            attr(param, "BaseValue", "1 1 1", "fvec3")
+            attr(param, "Enabled", "False", "bool")
+            attr(param, "ExportAsPreset", "True", "bool")
+            attr(param, "IsColor", "True", "bool")
+            attr(param, "GroupName", "")
     for name, doc in (("Visuals", visual_doc), ("Materials", material_doc), ("Textures", texture_doc)):
         write(src / content_dir(module) / f"{name}.lsx", doc)

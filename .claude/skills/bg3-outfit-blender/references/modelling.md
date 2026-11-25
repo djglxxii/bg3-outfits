@@ -214,11 +214,10 @@ Print these from the generator itself, and fix them before showing anything:
   feature. The Dorothy corset checks HUM_F's nipple (docs §1 body landmarks), which a review once
   showed above a neckline keyed to the breast's most forward point.
 - **Footwear:** the lowest point at z 0 (the ground).
-- **Triangles:** report per piece and in total. No self-imposed limit: match the reference, and cap at
-  the largest comparable item in `docs/third-party-mod-study.md` (Phantom's camp-body item 68,968;
-  Phantom's boots 61,544; the qmdrss dress about 43,600 for all its HUM_F pieces). Say which example
-  you capped at. Watch the exported vertex count too: the item is one mesh, and above 65,535 vertices it
-  needs 32-bit indices, which this pipeline hasn't tested.
+- **Triangles:** report per piece and in total, as information. There is no cap, not even the example
+  mods' counts (SKILL.md stage 1): match the reference. If a detail comes out faceted or flat, give it
+  more triangles where it is modelled. Y2K's first cargo pockets and hem were drawn flat and saw-toothed
+  to stay under a cap (2,552 triangles; 26,432 once the cap was lifted).
 - **Landmarks** when matching a photo: `--landmarks=<json>` writes named model points for
   `photo_match.py solve` (reference-matching.md §5).
 

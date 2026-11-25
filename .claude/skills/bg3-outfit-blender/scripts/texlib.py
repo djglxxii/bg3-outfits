@@ -22,6 +22,8 @@ worked example):
 Every function that needs Blender says so; the rest is plain numpy.
 """
 import math
+import os
+from concurrent.futures import ThreadPoolExecutor
 
 import numpy as np
 
@@ -257,11 +259,10 @@ def merge_samples(*samples):
     return tuple(np.concatenate(x) for x in zip(*samples))
 
 
-def kd_query(samples, pts):
-    """Nearest sample per point: distance (m), arc length refined along the tangent (m), label.
-    Needs Blender (mathutils.kdtree)."""
+def kd_index(samples, pts):
+    """Nearest sample per point: its index into the samples and the distance (m). Needs Blender (mathutils.kdtree)."""
     from mathutils.kdtree import KDTree
-    P, S, T, L, _ = samples
+    P = samples[0]
     kd = KDTree(len(P))
     for i, p in enumerate(P):
         kd.insert(p, i)
@@ -276,8 +277,28 @@ def kd_query(samples, pts):
             js.append(j)
             ds.append(d)
         idx[a:a + len(js)], dist[a:a + len(ds)] = js, ds
+    return idx, dist
+
+
+def kd_query(samples, pts):
+    """Nearest sample per point: distance (m), arc length refined along the tangent (m), label.
+    Needs Blender (mathutils.kdtree)."""
+    P, S, T, L, _ = samples
+    idx, dist = kd_index(samples, pts)
     s = S[idx] + np.einsum("ij,ij->i", pts - P[idx], T[idx])
     return dist, s, L[idx]
+
+
+def kd_sided(samples, pts, nrm):
+    """kd_query with a signed distance: positive on the line's left, looking along it with the surface normal `nrm`
+    (n, 3) toward the viewer, so one side of a seam can carry what the other doesn't (a felled seam's rows, a
+    pocket's inside). Returns distance (m, signed), arc length (m), label."""
+    P, S, T, L, _ = samples
+    idx, dist = kd_index(samples, pts)
+    v = pts - P[idx]
+    s = S[idx] + np.einsum("ij,ij->i", v, T[idx])
+    side = np.einsum("ij,ij->i", np.cross(T[idx], v), nrm)
+    return np.where(side >= 0, dist, -dist), s, L[idx]
 
 
 def raster(tri_uv, size):
@@ -340,6 +361,27 @@ def bake_texels(meshes, size):
     return dict(idx=idx, piece=piece, tri=local, bary=b, face=face, P=P, N=N)
 
 
+def cycles_device(scene):
+    """Put Cycles on the graphics card when Blender can drive it (HIP, OptiX, CUDA or oneAPI), for this run only: the
+    preferences aren't saved. Needs Blender. An RX 9070 XT (HIP) bakes a 2048 AO map of the Y2K item in 4 s, the CPU in 26 s,
+    with the same values (mean difference 0.0000, largest 0.013; 2026-11-24)."""
+    import bpy
+    prefs = bpy.context.preferences.addons["cycles"].preferences
+    for kind in ("OPTIX", "HIP", "CUDA", "ONEAPI"):
+        try:
+            found = [d for d in prefs.get_devices_for_type(kind) if d.type == kind]
+        except (TypeError, ValueError):
+            continue
+        if found:
+            prefs.compute_device_type = kind
+            for d in prefs.devices:
+                d.use = d.type == kind
+            scene.cycles.device = "GPU"
+            return found[0].name
+    scene.cycles.device = "CPU"
+    return "CPU"
+
+
 def bake_ao(meshes, size, distance, samples, name="TexBake", occlude_mirrored=False):
     """Cycles ambient occlusion of the baked faces of all meshes together, at size x size. Needs
     Blender. Builds a temporary joined mesh, hides everything else from render, restores it afterwards.
@@ -386,7 +428,7 @@ def bake_ao(meshes, size, distance, samples, name="TexBake", occlude_mirrored=Fa
     mat.node_tree.nodes.active = node
     obj.data.materials.append(mat)
     scene.render.engine = "CYCLES"
-    scene.cycles.device = "CPU"
+    cycles_device(scene)
     scene.cycles.samples = samples
     if scene.world is None:
         scene.world = bpy.data.worlds.new("World")
@@ -455,6 +497,50 @@ def bilinear(img, x, y, wrap=True):
     return (img[y0, x0] * (1 - fx) + img[y0, x1] * fx) * (1 - fy) + (img[y1, x0] * (1 - fx) + img[y1, x1] * fx) * fy
 
 
+def arc_frame(u, v, mid, read, up):
+    """Coordinates for lettering on a part that may lie turned, bowed or mirrored in the map: X along its middle line from the line's
+    middle, in the reading direction, and Y off it, upwards. u, v: each texel's place in the map, mm; mid: which texels lie on the
+    middle line; read, up: any numbers that grow along the reading direction and upwards (a grid's column and row). A line bowed
+    by less than 0.02 mm counts as straight. Returns (X, Y, info)."""
+    u, v, read, up = (np.asarray(q, np.float64) for q in (u, v, read, up))
+    c = np.array([u[mid].mean(), v[mid].mean()])
+    D = np.column_stack([u[mid], v[mid]]) - c
+    ax = np.linalg.svd(D, full_matrices=False)[2][0]
+    a, b = (u - c[0]) * ax[0] + (v - c[1]) * ax[1], (v - c[1]) * ax[0] - (u - c[0]) * ax[1]
+    c2, c1, c0 = np.polyfit(a[mid], b[mid], 2)
+    a0 = 0.5 * (a[mid].min() + a[mid].max())
+    k = 2 * c2
+    if abs(k) * np.ptp(a[mid]) ** 2 / 8 < 0.02:
+        X, Y, radius = a - a0, b - (c0 + c1 * a), None
+    else:
+        R = 1 / k                                                     # the arc's lowest point and its centre
+        am, bm = -c1 / (2 * c2), c0 - c1 * c1 / (4 * c2)
+        s = np.sign(R)
+        ang = np.arctan2(a - am, s * (R + bm - b))
+        ang -= 0.5 * (ang[mid].min() + ang[mid].max())
+        X, Y, radius = abs(R) * ang, s * (abs(R) - np.hypot(a - am, b - bm - R)), round(abs(R), 1)
+    sx, sy = np.corrcoef(X, read)[0, 1], np.corrcoef(Y, up)[0, 1]
+    if min(abs(sx), abs(sy)) < 0.9:
+        raise ValueError(f"lettering frame: X follows the reading direction by {sx:.2f}, Y the upward one by {sy:.2f}")
+    X, Y = X * np.sign(sx), Y * np.sign(sy)
+    return X, Y, dict(arc_radius_mm=radius, length_mm=round(float(np.ptp(X[mid])), 1), y_mm=[round(float(Y.min()), 1), round(float(Y.max()), 1)])
+
+
+def decal(path, px_per_mm, X, Y, softness=(0.04, 0.13, 0.45), scale=1.0):
+    """A drawn mask (one channel, as it is read) at coordinates X, Y in mm from its middle: one 0..1 layer per softness (mm), e.g. crisp
+    letters for the tone, soft-edged ones for a pressed relief and a wide one for the scorch round them. scale: drawn larger."""
+    art = load_png(path)[..., 0]
+    h, w = art.shape
+    pad = int(max(softness) * px_per_mm / scale * 2) + 4
+    art = np.pad(art, pad)
+    out = []
+    for mm in softness:
+        r = max(1, round(mm * px_per_mm / scale))
+        img = box_blur(box_blur(art, r), r)
+        out.append(np.clip(bilinear(img, X / scale * px_per_mm + w / 2 + pad - 0.5, Y / scale * px_per_mm + h / 2 + pad - 0.5, wrap=False), 0, 1))
+    return out
+
+
 def tile_slope_amplitude(src, tile_mm, tilt_deg):
     """Scale for a normalised height source (unit standard deviation, one tile = tile_mm) so that its
     mean surface slope is tilt_deg. Measure a real material's tilt first; leather_red_03 is 2.1 deg."""
@@ -463,8 +549,7 @@ def tile_slope_amplitude(src, tile_mm, tilt_deg):
     return math.tan(math.radians(tilt_deg)) / float(np.hypot(gx, gy).mean() / px_mm)
 
 
-def vnoise(p, seed=0):
-    """Smooth value noise in [-1, 1] at points p (n, 3), one lattice cell per unit."""
+def _vnoise(p, seed):
     i = np.floor(p).astype(np.int64)
     f = (p - i).astype(np.float32)
     u = f * f * (3 - 2 * f)
@@ -485,14 +570,35 @@ def vnoise(p, seed=0):
     return out
 
 
-def fbm(p, scale, octaves=3, seed=0):
-    """Fractal value noise at 3D points p (use mm), features about `scale` across."""
+def _fbm(p, scale, octaves, seed):
     total, amp, norm = 0, 1.0, 0.0
     for o in range(octaves):
-        total = total + amp * vnoise(p / scale * (2 ** o), seed + o)
+        total = total + amp * _vnoise(p / scale * (2 ** o), seed + o)
         norm += amp
         amp *= 0.5
     return total / norm
+
+
+NOISE_CHUNK = 1 << 17                                                # points a thread takes at a time: small enough for its cache
+
+
+def by_chunks(f, p):
+    """f over the rows of p, in chunks on all cores (numpy frees the interpreter lock inside its loops). f must
+    work point by point; the result is the same as f(p)."""
+    if len(p) <= 2 * NOISE_CHUNK:
+        return f(p)
+    with ThreadPoolExecutor(os.cpu_count()) as pool:
+        return np.concatenate(list(pool.map(lambda a: f(p[a:a + NOISE_CHUNK]), range(0, len(p), NOISE_CHUNK))))
+
+
+def vnoise(p, seed=0):
+    """Smooth value noise in [-1, 1] at points p (n, 3), one lattice cell per unit."""
+    return by_chunks(lambda q: _vnoise(q, seed), p)
+
+
+def fbm(p, scale, octaves=3, seed=0):
+    """Fractal value noise at 3D points p (use mm), features about `scale` across."""
+    return by_chunks(lambda q: _fbm(q, scale, octaves, seed), p)
 
 
 def mirror_safe(p, band=12.0):
@@ -810,16 +916,19 @@ def free_block(size, idx, block, gutter=24, step=16):
 
 
 def encode_maps(atlas, tone, nrm, rough, metal, dye, clear=None, fallback_dye="Leather_Secondary", block=160,
-                alpha=None):
+                alpha=None, cast=None):
     """The four maps the builder reads, as float32 (size, size, 4) arrays, rows from V = 0:
     BM (greyscale tone, alpha 1 or the per-texel `alpha` of a cut-out shader, 0 in the clear block), NM
     (bg3-ag: R 0, G = 0.5 - 0.5 y with DirectX green, B = z, A = 0.5 + 0.5 x), PM (R metal, G roughness,
     B and A 1), MSK (the dye cones). dye: per-texel parameter names (CONES keys). Gutters copy the nearest
-    island texel, alpha included, so a hole at an island's edge stays open in the mips."""
+    island texel, alpha included, so a hole at an island's edge stays open in the mips. cast (n, 3) multiplies the
+    base colour: a slight warm or cool shift inside one dye region (a wash that browns as it fades). Keep it within
+    a few percent, so any dye still reads as itself; None keeps BM greyscale."""
     n = len(atlas.idx)
     one = np.ones(n, np.float32)
     a = one if alpha is None else np.clip(np.asarray(alpha, np.float32), 0, 1)
-    bm = atlas.full(np.stack([tone, tone, tone, a], 1), (0.5, 0.5, 0.5, 1.0))
+    rgb = np.stack([tone] * 3, 1) if cast is None else np.clip(tone[:, None] * cast, 0, 1)
+    bm = atlas.full(np.concatenate([rgb, a[:, None]], 1), (0.5, 0.5, 0.5, 1.0))
     if clear is not None:
         x0, y0 = clear
         bm[y0:y0 + block, x0:x0 + block, 3] = 0.0
@@ -831,10 +940,12 @@ def encode_maps(atlas, tone, nrm, rough, metal, dye, clear=None, fallback_dye="L
     return {"BM": bm, "NM": nm, "PM": pm, "MSK": msk}
 
 
-def preview_maps(atlas, tone, nrm, dye, colours, alpha=None):
+def preview_maps(atlas, tone, nrm, dye, colours, alpha=None, cast=None, as_built=False):
     """Review textures for Blender: albedo = linear BM x the shader's cone-weighted dye sum (unlisted
     parameters 0.5 grey, as an undyed default), stored as sRGB with BM's alpha; and the normal in OpenGL
-    convention."""
+    convention. as_built: the builder's texconv takes BM.png's values as linear and encodes them to sRGB (measured on
+    every built outfit, 2026-11-24: PNG 100 is stored as 167), so the game shows tone itself as the linear value, lighter and
+    with less contrast than lin(tone), which is what these previews showed until then."""
     n = len(atlas.idx)
     one = np.ones(n, np.float32)
     a = one if alpha is None else np.clip(np.asarray(alpha, np.float32), 0, 1)
@@ -843,7 +954,8 @@ def preview_maps(atlas, tone, nrm, dye, colours, alpha=None):
     value = np.array([colours.get(k, [1, 1, 1]) if k in colours else [0.5, 0.5, 0.5] for k in CONES], np.float32)
     mq = q565(cones).astype(np.float32)
     wts = np.clip(1 - 4 * np.linalg.norm(mq[:, None, :] - cone_list[None], axis=2) / math.sqrt(3), 0, None)
-    albedo = lin(tone)[:, None] * (wts @ value)
+    bm = tone[:, None] if cast is None else np.clip(tone[:, None] * cast, 0, 1)
+    albedo = (bm if as_built else lin(bm)) * (wts @ value)
     return {"albedo": atlas.full(np.concatenate([srgb(albedo), a[:, None]], 1).astype(np.float32), (0.5, 0.5, 0.5, 1)),
             "normal": atlas.full(np.stack([0.5 + 0.5 * nrm[:, 0], 0.5 + 0.5 * nrm[:, 1], 0.5 + 0.5 * nrm[:, 2], one], 1),
                                  (0.5, 0.5, 1.0, 1.0))}

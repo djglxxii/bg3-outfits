@@ -1,0 +1,18 @@
+{
+  "shader": "CHAR_BASE",
+  "normal_encoding": "bg3-ag",
+  "mask_slots": [],
+  "glass_suffix": "_Lens",
+  "colors": {
+    "Metal_Primary": [
+      0.443,
+      0.391,
+      0.3666
+    ],
+    "Metal_Secondary": [
+      0.9348,
+      0.6739,
+      0.3261
+    ]
+  }
+}

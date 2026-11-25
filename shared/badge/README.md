@@ -1,0 +1,36 @@
+# The maker's badge
+
+A badge for every outfit that has room for it (the user, 2026-11-24). Design "5 natural 20", the user's pick of six: a d20, "djgLXXII",
+"LIMITED EDITION", "NATURAL 20 FIT".
+
+| File | What | Size |
+|---|---|---|
+| `badge-natural20.png` | the whole badge's lettering | 57 x 23.5 mm, 40 px per mm; the letters reach 47 x 14.8 mm |
+| `badge-d20.png` | the die alone, for places too small for the words | 18 x 18 mm, 40 px per mm; the die is 12.8 x 14.8 mm |
+
+White is burned, stamped or printed; black stays as it is. Drawn as it is read, by `tools/draw_badge.py` (change the script, not the PNGs).
+Lettered in Inter Black (SIL Open Font License 1.1, the copy in the portable Blender); only drawn letters ship, no font file.
+No metadata: check with `python outfit.py strip-metadata --check shared`.
+
+## Putting it on a part
+
+1. **Where.** A flat or gently curved part of its own with unshared UVs, or the letters repeat or print mirrored on the other half: a
+   waistband patch, a belt's end, a boot's tongue, a hem label. Leave 3.5 to 4 mm round it for a stitch row and a groove.
+2. **Texels.** About 10 per mm for the badge at its full size. The jeans' badge has 11 (651 x 274 px of a 4096 map); at the denim's 3.3
+   the small line would be 6 texels tall. Give its face a density group of its own in the UV script (`move_badge` in
+   `tools/uv_y2k_jeans.py` does it after the packing, with every other island left alone).
+3. **Coordinates.** Bake two numbers per texel that grow along the reading direction and upwards (a grid's column and row). Then
+   `texlib.arc_frame` gives mm along and off the part's middle line, whichever way the island is turned, bowed or mirrored.
+   The workbench is mirror-handed, so the letters look mirrored in the texture file and read correctly in a flipped render.
+4. **Finish.** `texlib.decal` gives the letters crisp (tone), soft-edged (relief) and wide (scorch). Burned into leather, as on the jeans
+   (`hardware` in `tools/texture_y2k_jeans.py`): 0.155 of the leather's tone as the game reads the map (0.13 on 0.85; BM.png's values are
+   linear in game, see the handbook), a warm cast, pressed 0.17 mm, roughness +0.14, a faint scorch; the dye
+   channel stays the part's own, so it is darker than the part in any dye.
+5. **Check** the close-up flipped as in game (`render_y2k_poses.py`, view `badge`), that only the badge's texels changed, and the reading
+   direction in game.
+
+## Where it is used
+
+| Outfit | Part | Version | In game |
+|---|---|---|---|
+| Y2K Street Outfit | rear leather patch of the jeans | 1.0.0.3 | not checked yet |

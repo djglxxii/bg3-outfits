@@ -15,6 +15,8 @@ layouts are the boots' own; everything here is not).
   `stretch_outliers` also flags uneven density, which is no fold), `scale_islands` (each island to its group's relative texel density, before packing),
   `orient_islands` (the garment's vertical up the map on every island, so weave and knit keep their grain; then
   pack with rotate=False).
+- `pack_outlines`: packs the islands by their triangulated outlines (seconds on dense cloth, where Blender's pack of the
+  faces takes minutes); a callback pins the angle of islands with a grain.
 - `unflip`: the exporter splits quads along loop_triangles; a concave UV quad split on the other
   diagonal folds one triangle over. Moves the off-diagonal corner until no exported triangle flips.
 - Mirrored garments: build the right side as the left mirrored with its vertex order reversed, faces in
@@ -43,11 +45,16 @@ def mirror_x(p):
 
 # ------------------------------------------------------------------------------------- seams
 
+def edge_key(e):
+    """A stable sort key, so ties in a path are cut the same way on every run."""
+    return tuple(sorted(v.index for v in e.verts))
+
+
 def edge_graph(faces, keep=None):
     """Vertex adjacency over the faces' edges ({vertex: [(neighbour, edge)]}), optionally restricted to
     vertex indices in keep."""
     adj = defaultdict(list)
-    for e in {e for f in faces for e in f.edges}:
+    for e in sorted({e for f in faces for e in f.edges}, key=edge_key):
         a, b = (v.index for v in e.verts)
         if keep is None or (a in keep and b in keep):
             adj[a].append((b, e))
@@ -168,13 +175,13 @@ def disc_cuts(faces, seams, cost, rounds=64):
             if not closed and (chi >= 1 or len(loops) < 2):
                 continue
             adj = defaultdict(list)
-            for e in {e for f in comp for e in f.edges} - seams - cut:
+            for e in sorted({e for f in comp for e in f.edges} - seams - cut, key=edge_key):
                 a, b = (v.index for v in e.verts)
                 adj[a].append((b, e))
                 adj[b].append((a, e))
             if closed:
                 # a capped tube or a bead: one cut between its two farthest points opens it into a disc
-                vs = list({v for f in comp for v in f.verts})
+                vs = sorted({v for f in comp for v in f.verts}, key=lambda v: v.index)   # the same cut on every run
                 a = max(vs, key=lambda v: (v.co - vs[0].co).length)
                 b = max(vs, key=lambda v: (v.co - a.co).length)
                 src, dst = {a.index}, {b.index}
@@ -296,6 +303,117 @@ def scale_islands(isl, uvl, groups, density):
         for f in faces:
             for l in f.loops:
                 l[uvl].uv = c + (l[uvl].uv - c) * s
+
+
+def outline_loops(faces, uvl, digits=7):
+    """The closed outlines of one UV island (outer edge and holes) as lists of (u, v): face edges whose reverse no other
+    face of the island has."""
+    half = {}
+    for f in faces:
+        pts = [(round(lp[uvl].uv.x, digits), round(lp[uvl].uv.y, digits)) for lp in f.loops]
+        if uv_area(f, uvl, True) < 0:
+            pts.reverse()
+        for a, b in zip(pts, pts[1:] + pts[:1]):
+            if a != b:
+                half[(a, b)] = half.get((a, b), 0) + 1
+    nxt = defaultdict(list)
+    for a, b in half:
+        if (b, a) not in half:
+            nxt[a].append(b)
+    loops = []
+    while nxt:
+        a0 = next(iter(nxt))
+        loop, a = [], a0
+        while a in nxt:
+            b = nxt[a].pop()
+            if not nxt[a]:
+                del nxt[a]
+            loop.append(a)
+            a = b
+            if a == a0:
+                break
+        if len(loop) >= 3:
+            loops.append(loop)
+    return loops
+
+
+def pack_outlines(objs, laid, pinned, margin, rotate_method="ANY", name="uv_outlines"):
+    """Pack the laid-out islands of several objects into one square through a light stand-in: each island's outline,
+    triangulated, is packed by Blender (concave, scaled), and the island follows its outline. Blender's own pack of the
+    faces takes minutes per run on dense cloth (the Y2K jeans' two 8,000-face panels: not done after four minutes).
+    Object mode. laid: {object name: face indices}; pinned(object, faces) -> True keeps the island's angle (cloth with
+    a grain). Returns dict(islands, outline_triangles, scale, scale_spread, seconds)."""
+    import time
+    import bmesh
+    import bpy
+    from mathutils.geometry import tessellate_polygon
+    t0 = time.time()
+    V, F, keep, pin = [], [], [], []
+    for o in objs:
+        bm = bmesh.new()
+        bm.from_mesh(o.data)
+        bm.faces.ensure_lookup_table()
+        uvl = bm.loops.layers.uv.active
+        for faces in islands(bm, [bm.faces[i] for i in laid[o.name]], uvl):
+            loops = outline_loops(faces, uvl)
+            base = len(V)
+            pts = [p for lp in loops for p in lp]
+            V += pts
+            tris = tessellate_polygon([[Vector((x, y, 0.0)) for x, y in lp] for lp in loops]) if loops else []
+            tris = [tuple(base + i for i in tr) for tr in tris if len({pts[i] for i in tr}) == 3]
+            assert tris, f"{o.name}: an island of {len(faces)} faces has no outline"
+            used = sorted({i for tr in tris for i in tr})
+            # two far points of the outline, to read the island's move back from
+            far = lambda j: max(used, key=lambda i: (V[i][0] - V[j][0]) ** 2 + (V[i][1] - V[j][1]) ** 2)
+            a = far(used[0])
+            keep.append((o.name, [f.index for f in faces], a, far(a)))
+            pin += [bool(pinned(o, faces))] * len(tris)
+            F += tris
+        bm.free()
+    me = bpy.data.meshes.new(name)
+    me.from_pydata([(x, y, 0.0) for x, y in V], [], F)
+    assert len(me.polygons) == len(F)
+    uv = me.uv_layers.new(name="UVMap")
+    for lp in me.loops:
+        uv.data[lp.index].uv = V[lp.vertex_index]
+    tmp = bpy.data.objects.new(name, me)
+    bpy.context.scene.collection.objects.link(tmp)
+    for o in bpy.context.view_layer.objects:
+        o.select_set(False)
+    tmp.select_set(True)
+    bpy.context.view_layer.objects.active = tmp
+    bpy.ops.object.mode_set(mode="EDIT")
+    bm = bmesh.from_edit_mesh(me)
+    bm.faces.ensure_lookup_table()
+    uvl = bm.loops.layers.uv.active
+    for f, p in zip(bm.faces, pin):
+        f.select_set(True)
+        for lp in f.loops:
+            lp[uvl].pin_uv = p
+    bmesh.update_edit_mesh(me)
+    bpy.ops.uv.pack_islands(udim_source="CLOSEST_UDIM", rotate=True, rotate_method=rotate_method, scale=True, merge_overlap=False,
+                            margin_method="FRACTION", margin=margin, pin=True, pin_method="ROTATION", shape_method="CONCAVE")
+    bpy.ops.object.mode_set(mode="OBJECT")
+    uv = tmp.data.uv_layers.active.data
+    new = {lp.vertex_index: complex(*uv[lp.index].uv) for lp in tmp.data.loops}
+    moves, scales = defaultdict(list), []
+    for n, faces, a, b in keep:
+        za, zb = complex(*V[a]), complex(*V[b])
+        k = (new[b] - new[a]) / (zb - za)
+        moves[n].append((faces, za, new[a], k))
+        scales.append(abs(k))
+    for o in objs:
+        me_o, uvd = o.data, o.data.uv_layers.active.data
+        for faces, za, wa, k in moves[o.name]:
+            for fi in faces:
+                for li in me_o.polygons[fi].loop_indices:
+                    w = wa + (complex(*uvd[li].uv) - za) * k
+                    uvd[li].uv = (w.real, w.imag)
+    bpy.data.objects.remove(tmp)
+    bpy.data.meshes.remove(me)
+    mid = sorted(scales)[len(scales) // 2]
+    return dict(islands=len(keep), outline_triangles=len(F), scale=mid, scale_spread=round(max(scales) / min(scales) - 1, 5),
+                seconds=round(time.time() - t0, 1))
 
 
 # ------------------------------------------------------------------------------------- flips
@@ -433,11 +551,12 @@ def unflip(o, nl, both_diagonals=False):
                 uv[k].uv = new
             moved += 1
     me.calc_loop_triangles()
-    left = 0
+    left, tris_of = 0, defaultdict(list)
+    for t in me.loop_triangles:
+        tris_of[t.polygon_index].append(tuple(t.loops))
     for p in (P[i] for i in laid):
         s = sarea([tuple(uv[li].uv) for li in p.loop_indices])
-        left += sum(1 for t in me.loop_triangles if t.polygon_index == p.index
-                    and sarea([tuple(uv[k].uv) for k in t.loops]) * s < 0) if len(p.vertices) > 3 else 0
+        left += sum(1 for ls in tris_of[p.index] if sarea([tuple(uv[k].uv) for k in ls]) * s < 0) if len(p.vertices) > 3 else 0
         if both_diagonals and len(p.vertices) == 4:
             pts = [tuple(uv[li].uv) for li in p.loop_indices]
             left += any(((pts[j][0] - pts[j - 1][0]) * (pts[(j + 1) % 4][1] - pts[j][1])

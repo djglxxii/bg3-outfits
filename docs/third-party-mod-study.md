@@ -116,8 +116,10 @@ triangles (Phantom's body and belt have five each).
 vertices on 32-bit indices, read back from its GR2. So the game accepts one
 skinned mesh above 65,535 vertices. This repo's builder exports each item as one
 mesh. Dorothy's boots have 32,374 vertices after UV splits for 40,801 triangles
-(0.79 a triangle), on 16-bit indices. Whether Divine writes 32-bit indices from a
-glTF above 65,535 vertices hasn't been tested here.
+(0.79 a triangle), on 16-bit indices. Divine writes 32-bit indices from a glTF
+above 65,535 vertices: a 110,664-vertex, 166,326-triangle test mesh came back from
+its GR2 unchanged (index type 5125, 0.0 mm difference; tested 2026-11-24). No item
+of ours above 65,535 vertices has been in game yet.
 
 ## Skin weights
 

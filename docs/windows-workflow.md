@@ -138,7 +138,8 @@ draws only itself. `"keep_parent_visuals": true` would also draw the vanilla und
 underwear with the bands, and a line on the leg. Leave it off unless the user asks (Aerobics 1.0.0.16: "The
 line is gone and the bands look good"; `docs/validation.md`).
 
-`value`, `rarity`, `weight`, `description` and `name` are editable. Combat body
+`value`, `rarity`, `weight`, `description` and `name` are editable. A new item's `rarity` is
+Common, so its slot has no coloured frame (Uncommon is green). Combat body
 items can override `armor_class`; leave it `null` to inherit. Camp items reject AC
 overrides. `version` is `[major, minor, revision, build]` and becomes BG3 Version64.
 `treasure_table` defaults to `TUT_Chest_Potions`.
@@ -216,6 +217,12 @@ container's root template then names it. Without a PNG the container keeps the
 vanilla backpack's icon. A PNG there without a container is an error. Bagception's
 icons show that several cells in one sheet work in game (20 cells on a 512 × 256 sheet).
 Only the icon changes: on the ground the container is still the vanilla backpack model.
+
+**Container frame.** The inventory frames a slot by its item's rarity (`rarityFrame_*`, Game.pak): Uncommon green, Rare
+blue, VeryRare crimson, Legendary gold. A container has no rarity, as vanilla's bags, so it has no frame, and its tooltip
+shows the name in the plain title colour. (Until 2026-11-25 the builder made items and containers Uncommon.)
+`"icon_frame": "#RRGGBB"` in `loot.json` draws a thin soft frame in any colour into the sheet's cell and the controller
+icons, not the tooltip's. Y2K's handbag proved both in game (1.0.0.14).
 
 ## Fit and skin original art
 
@@ -427,7 +434,7 @@ parameters `basecolor`, `normalmap`, `physicalmap` and optional `MSKColor`.
 The shader and parameter names were confirmed from `Materials.pak`.
 
 An optional `art/material.json` configures `shader`, `normal_encoding`, `colors`,
-`mask_slots` and `vertex_color_mask`. `vertex_color_mask: true` writes
+`mask_slots`, `vertex_color_mask` and `glass_suffix`. `vertex_color_mask: true` writes
 `SupportsVertexColorMask` True. Set it when the mesh carries COLOR_0 hide codes for
 other items to act on, such as G = 20 under the boot line for footwear's `Pants` slot
 ([garment hide regions](outfit-art-workflow.md#garment-hide-regions-pants)). The build
@@ -445,6 +452,30 @@ group without forcing it, so dyes can replace the group. Dye-ready BM textures
 should be neutral rather than permanently pink/teal. Mask slots use exact strings
 from game data. Derethee's [material.json](../projects/dorothy-outfit/art/material.json)
 is a complete example from a released outfit.
+
+A mesh must follow at least two bones. Divine writes a mesh whose vertices all follow one
+bone without bone weights, and unless its Rigid property is set the game draws it at the rest
+pose: glasses bound to `Head_M` alone hung in the air while the head moved (Y2K 1.0.0.6 and
+1.0.0.7). The builder refuses such a mesh. Join it to a mesh that follows other bones, or give
+one hidden vertex a little weight (2/255) of a second bone. Larian's one-bone meshes are Rigid;
+that route is untested here.
+
+`glass_suffix` gives an item see-through glass, such as a lens in a frame. With
+`"glass_suffix": "_Lens"`, every mesh in the GLB whose name ends in `_Lens` draws on a
+second material, the one Larian's monocles use
+(`Public/Shared/Assets/Materials/Base/Base_Glass_Simple.lsf`, MaterialType 27), and the
+other meshes stay on the item's own. The glass has its own textures,
+`Glass_BM.png`, `Glass_NM.png` and `Glass_PM.png` (or `HUM_F_Glass_BM.png`...): the BM's
+alpha is how solid the glass is (the monocle's is 0.44 on average, 0.20 to 0.75), the
+PM's red is metallic and its green roughness (0 and 0.5 there). Glass takes no dye. The build
+refuses a glass set without the setting, the setting without the textures or a matching
+mesh, an item that is all glass, a lens that is cloth, and a BM whose mean alpha is
+under 0.02 or over 0.98. `tests/test_outfits.py` covers it. In game the item loads and
+draws see-through (Y2K 1.0.0.6, `docs/validation.md`). The vanilla shader's compiled code
+says how the lens draws [read from the `Base_Glass_Simple` DXBC]: it is blended, opacity is
+BM alpha plus 2 x (1 - N.V)^GlassFresnel (3), so it thickens toward grazing angles; what
+is under 0.5 solid leaves no depth. Back faces are culled, so a lens needs a front and a
+back sheet.
 
 ## Build, inspect and deploy
 

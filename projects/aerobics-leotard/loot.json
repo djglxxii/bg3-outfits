@@ -1,7 +1,7 @@
 {
   "delivery": "container",
   "name": "Aerobics Instructor Bag",
-  "description": "Open this bag to find the Aerobics Leotard, the High-Tops and Leg Warmers, and the Headband and Wristbands. Clothing fitted for Body Type 1 (humans, elves, half-elves, drow and tieflings).",
+  "description": "Open this bag to find the Aerobics Leotard, the High-Tops and Leg Warmers, and the Headband and Wristbands.",
   "template_uuid": "792f7f0b-7a2c-4deb-a26f-fcd764a7b81c",
   "display_handle": "h6e88e0aagcbf8g472eg8742g3e530c2733a9",
   "description_handle": "h9d5d8d81g3775g4379gb533g0632b01862be",
@@ -9,5 +9,6 @@
     "ARM_AerobicsLeotard",
     "ARM_AerobicsFootwear",
     "ARM_AerobicsSweatbands"
-  ]
+  ],
+  "icon_frame": "#CE84A2"
 }

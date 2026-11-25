@@ -1,6 +1,7 @@
 """Authored dye defaults and body-hiding tags, shared by banks and templates."""
 import json
 import math
+import re
 import uuid
 from pathlib import Path
 from .xmlio import node, attr
@@ -17,21 +18,30 @@ MASK_SLOTS = {"Torso", "Shoulders", "upperarm", "Thighs", "knees", "shins", "fee
 # Shared Materials.pak. The value says whether the shader discards pixels by basecolor alpha
 # (IsDiscardingPixels). AlphaTest_2S differs from AlphaTest only by RasterizerStateID 0.
 SHADERS = {"CHAR_BASE": False, "CHAR_BASE_AlphaTest": True, "CHAR_BASE_AlphaTest_2S": True}
+# The tinted glass of the vanilla monocles (HUM_M_CLT_Headwear_Monocle_Glass, GTY_F_CLT_Headwear_Monocle_A_Glass): a
+# see-through lens is its own mesh on its own material, with alpha in the base colour and no dye channel.
+GLASS_SHADER = "Public/Shared/Assets/Materials/Base/Base_Glass_Simple.lsf"
+GLASS_MATERIAL_TYPE = 27
 
 
 def settings(project: Path) -> dict:
     path = project / "art/material.json"
     if not path.is_file():
         return {"normal_encoding": "rg", "colors": {}, "mask_slots": [], "shader": "CHAR_BASE",
-                "vertex_color_mask": False}
+                "vertex_color_mask": False, "glass_suffix": None}
     data = json.loads(path.read_text(encoding="utf-8-sig"))
-    if set(data) - {"normal_encoding", "colors", "mask_slots", "shader", "vertex_color_mask"}:
+    if set(data) - {"normal_encoding", "colors", "mask_slots", "shader", "vertex_color_mask", "glass_suffix"}:
         raise ValueError("Unknown art/material.json fields")
     # True: the mesh carries COLOR_0 hide codes that other items' mask slots act on, as vanilla
     # trousers paint G = 20 under the boot line for footwear's Pants slot.
     data.setdefault("vertex_color_mask", False)
     if type(data["vertex_color_mask"]) is not bool:
         raise ValueError("vertex_color_mask must be true or false")
+    # "glass_suffix": "_Lens": the meshes whose names end in it are glass, on their own Glass_BM/NM/PM textures.
+    data.setdefault("glass_suffix", None)
+    if data["glass_suffix"] is not None and (
+            not isinstance(data["glass_suffix"], str) or not re.fullmatch(r"_[A-Za-z0-9]+", data["glass_suffix"])):
+        raise ValueError("glass_suffix must be an underscore and letters or digits, like _Lens")
     data.setdefault("shader", "CHAR_BASE")
     if data["shader"] not in SHADERS:
         raise ValueError("shader must be one of: " + ", ".join(SHADERS))

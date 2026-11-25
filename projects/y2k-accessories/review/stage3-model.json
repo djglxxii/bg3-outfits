@@ -1,0 +1,102 @@
+{
+  "triangles": {
+    "Y2K_GlassesFrame": 7876,
+    "Y2K_GlassesLenses": 1008,
+    "Y2K_WaistChain": 16512
+  },
+  "chain": {
+    "length_mm": 689.2,
+    "turns": 86,
+    "rings": 688,
+    "gap_mm": [
+      0.13,
+      1.09,
+      4.55
+    ],
+    "bend_deg_per_mm": 1.078
+  },
+  "crossings": {
+    "own": {
+      "Y2K_GlassesFrame": 668,
+      "Y2K_GlassesLenses": 0,
+      "Y2K_WaistChain": 0
+    },
+    "between": {
+      "Y2K_GlassesFrame-Y2K_GlassesLenses": 926
+    },
+    "joints": {
+      "rim-bridge": 66,
+      "rim-joint": 40,
+      "rim-end": 64,
+      "rim-padarm": 28,
+      "bridge-joint": 100,
+      "end-arm": 34
+    }
+  },
+  "heads": {
+    "rim over skin": [
+      -0.78,
+      -0.01,
+      1.58,
+      3.13,
+      4.38,
+      9.64
+    ],
+    "rim over lashes": [
+      -0.79,
+      0.38,
+      2.41,
+      4.1,
+      5.83,
+      7.62
+    ],
+    "lens over skin": [
+      -0.16,
+      0.88,
+      2.33,
+      3.79,
+      5.43,
+      10.7
+    ],
+    "lens over lashes": [
+      -0.19,
+      0.85,
+      2.21,
+      4.91,
+      5.89,
+      8.31
+    ],
+    "bridge middle over ridge": [
+      -2.48,
+      0.08,
+      1.48,
+      2.35,
+      3.02,
+      5.48
+    ],
+    "pad's inner face over skin (along its normal)": [
+      -3.29,
+      -2.29,
+      -1.54,
+      -1.04,
+      0.04,
+      2.22
+    ],
+    "arm over the head's side (y < 70 mm)": [
+      -1.65,
+      -1.04,
+      -0.04,
+      0.73,
+      1.11,
+      1.71
+    ],
+    "ear's inner side outside the arm": [
+      -2.78,
+      -1.3,
+      -0.47,
+      3.66,
+      7.08,
+      18.53
+    ]
+  }
+}

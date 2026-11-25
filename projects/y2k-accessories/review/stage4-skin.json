@@ -1,0 +1,11 @@
+{
+ "sigma_mm": 20.0,
+ "bones": [
+  "Chest_M",
+  "Root_M",
+  "Spine1_M",
+  "Spine2_M"
+ ],
+ "largest_step": 0.0045,
+ "rings": 688
+}

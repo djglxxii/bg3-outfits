@@ -1,0 +1,20 @@
+{
+ "tris": {
+  "Y2K_Waistband": 2304,
+  "Y2K_WaistTab": 256,
+  "Y2K_Fly": 492,
+  "Y2K_BackPockets": 1904,
+  "Y2K_CargoPockets": 26432,
+  "Y2K_CargoFlaps": 15736,
+  "Y2K_FrontLoops": 1080,
+  "Y2K_SideLoops": 1080,
+  "Y2K_BackLoop": 540,
+  "Y2K_Patch": 82,
+  "Y2K_Button": 840,
+  "Y2K_Rivets": 3264,
+  "Y2K_Jeans": 68194
+ },
+ "total": 122204,
+ "crossings_self": {},
+ "crossings_between": {}
+}

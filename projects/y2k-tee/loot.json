@@ -1,0 +1,14 @@
+{
+  "delivery": "container",
+  "name": "Y2K Street Handbag",
+  "description": "Open this handbag to find the Cropped Lettuce-Hem Tee, the Cargo Jeans and Sneakers, and the Sunglasses and Waist Chain.",
+  "template_uuid": "d849ec29-5309-4057-8e7e-39f191be4695",
+  "display_handle": "hd89702b5gb94ag40bfga7dage1b47f59193c",
+  "description_handle": "he841287cg59f4g4605g967cgcadc4f1cd629",
+  "items": [
+    "ARM_Y2KTee",
+    "ARM_Y2KJeans",
+    "ARM_Y2KAccessories"
+  ],
+  "icon_frame": "#CE84A2"
+}

@@ -1,0 +1,1315 @@
+{
+ "size": 4096,
+ "margin_px": 12,
+ "density_relative": {
+  "denim": 1.0,
+  "bag": 1.0,
+  "hem_inside": 0.6,
+  "band_inside": 0.5,
+  "flap_inside": 0.4,
+  "patch": 1.2,
+  "metal": 1.0,
+  "suede": 1.2,
+  "white": 1.2,
+  "mesh": 0.85,
+  "tongue": 0.85,
+  "collar": 0.75,
+  "step": 0.8,
+  "under": 0.3,
+  "covered": 0.25,
+  "midsole": 1.0,
+  "outsole_side": 0.9,
+  "outsole": 0.45,
+  "footbed": 0.15,
+  "inside": 0.15,
+  "laces": 1.0,
+  "badge": 3.36
+ },
+ "pieces": {
+  "Y2K_BackLoop": {
+   "split": [
+    0,
+    0
+   ],
+   "extra_cuts": 23,
+   "not_discs": 0,
+   "seam_edges": 23,
+   "oriented": {
+    "rotated": 1,
+    "kept": 0
+   },
+   "uneven_islands": [
+    {
+     "faces": 284,
+     "group": "denim",
+     "min": 0.6,
+     "max": 1.97,
+     "area_share_off_0_8_to_1_25": 0.02,
+     "off_faces_centre_mm": [
+      0,
+      -74,
+      1153
+     ],
+     "off_faces_z_mm": [
+      1117.3,
+      1159.2
+     ]
+    }
+   ],
+   "islands": 1,
+   "smart_faces": 0,
+   "largest_islands_mm": [
+    [
+     284,
+     27,
+     52
+    ]
+   ]
+  },
+  "Y2K_BackPockets": {
+   "split": 486,
+   "extra_cuts": 0,
+   "not_discs": 0,
+   "seam_edges": 0,
+   "oriented": {
+    "rotated": 79,
+    "kept": 0
+   },
+   "islands": 79,
+   "smart_faces": 0,
+   "largest_islands_mm": [
+    [
+     408,
+     125,
+     127
+    ],
+    [
+     1,
+     6,
+     3
+    ],
+    [
+     1,
+     5,
+     3
+    ],
+    [
+     1,
+     5,
+     3
+    ]
+   ],
+   "right_interpolated_faces": 0
+  },
+  "Y2K_Button": {
+   "split": [
+    0,
+    0
+   ],
+   "extra_cuts": 0,
+   "not_discs": 0,
+   "seam_edges": 0,
+   "islands": 1,
+   "smart_faces": 0,
+   "largest_islands_mm": [
+    [
+     440,
+     20,
+     21
+    ]
+   ]
+  },
+  "Y2K_CargoFlaps": {
+   "split": 3934,
+   "extra_cuts": 0,
+   "not_discs": 0,
+   "seam_edges": 0,
+   "oriented": {
+    "rotated": 6,
+    "kept": 0
+   },
+   "islands": 6,
+   "smart_faces": 0,
+   "largest_islands_mm": [
+    [
+     2204,
+     214,
+     88
+    ],
+    [
+     1520,
+     210,
+     63
+    ],
+    [
+     76,
+     200,
+     8
+    ],
+    [
+     29,
+     31,
+     79
+    ]
+   ],
+   "right_interpolated_faces": 0
+  },
+  "Y2K_CargoPockets": {
+   "split": 6608,
+   "extra_cuts": 0,
+   "not_discs": 0,
+   "seam_edges": 200,
+   "oriented": {
+    "rotated": 1,
+    "kept": 1
+   },
+   "islands": 2,
+   "smart_faces": 0,
+   "largest_islands_mm": [
+    [
+     4608,
+     199,
+     243
+    ],
+    [
+     2000,
+     19,
+     635
+    ]
+   ],
+   "right_interpolated_faces": 0
+  },
+  "Y2K_Fly": {
+   "split": [
+    0,
+    0
+   ],
+   "extra_cuts": 0,
+   "not_discs": 0,
+   "seam_edges": 0,
+   "oriented": {
+    "rotated": 67,
+    "kept": 0
+   },
+   "islands": 67,
+   "smart_faces": 0,
+   "largest_islands_mm": [
+    [
+     183,
+     34,
+     139
+    ],
+    [
+     1,
+     6,
+     5
+    ],
+    [
+     1,
+     2,
+     6
+    ],
+    [
+     1,
+     2,
+     6
+    ]
+   ]
+  },
+  "Y2K_FrontLoops": {
+   "split": 284,
+   "extra_cuts": 25,
+   "not_discs": 0,
+   "seam_edges": 25,
+   "oriented": {
+    "rotated": 1,
+    "kept": 0
+   },
+   "uneven_islands": [
+    {
+     "faces": 284,
+     "group": "denim",
+     "min": 0.6,
+     "max": 1.82,
+     "area_share_off_0_8_to_1_25": 0.022,
+     "off_faces_centre_mm": [
+      68,
+      112,
+      1107
+     ],
+     "off_faces_z_mm": [
+      1069.3,
+      1115.6
+     ]
+    }
+   ],
+   "islands": 1,
+   "smart_faces": 0,
+   "largest_islands_mm": [
+    [
+     284,
+     27,
+     53
+    ]
+   ],
+   "right_interpolated_faces": 0
+  },
+  "Y2K_Jeans": {
+   "split": 17177,
+   "under_band_faces": 97,
+   "under_band_cm2": 82.5,
+   "seam_to_uncovered_mm": [
+    13.9,
+    24.7
+   ],
+   "bag": {
+    "faces": 135,
+    "to_back_panel": 32,
+    "column_y": [
+     11.4,
+     37.8
+    ]
+   },
+   "outseam_upper": {
+    "edges": 22,
+    "start": [
+     0.1815,
+     0.0114,
+     1.0115
+    ],
+    "x": [
+     181.5,
+     211.0
+    ],
+    "y": [
+     4.2,
+     11.4
+    ],
+    "z": [
+     755.2,
+     1011.5
+    ]
+   },
+   "outseam_lower": {
+    "edges": 101,
+    "start": [
+     0.2347,
+     0.0016,
+     0.577
+    ],
+    "x": [
+     150.0,
+     242.9
+    ],
+    "y": [
+     -26.5,
+     2.2
+    ],
+    "z": [
+     70.3,
+     577.0
+    ]
+   },
+   "inseam": {
+    "edges": 128,
+    "start": [
+     -0.0,
+     -0.005,
+     0.8507
+    ],
+    "x": [
+     -0.0,
+     57.1
+    ],
+    "y": [
+     -41.5,
+     -5.0
+    ],
+    "z": [
+     65.6,
+     850.7
+    ]
+   },
+   "extra_cuts": 8,
+   "not_discs": 0,
+   "panels": [
+    8321,
+    7415,
+    1216,
+    111,
+    97,
+    1
+   ],
+   "seam_edges": 478,
+   "oriented": {
+    "rotated": 22,
+    "kept": 0
+   },
+   "islands": 22,
+   "smart_faces": 0,
+   "largest_islands_mm": [
+    [
+     8321,
+     434,
+     1242
+    ],
+    [
+     7415,
+     391,
+     1166
+    ],
+    [
+     1216,
+     600,
+     41
+    ],
+    [
+     111,
+     136,
+     115
+    ]
+   ],
+   "right_interpolated_faces": 0
+  },
+  "Y2K_Patch": {
+   "split": [
+    0,
+    0
+   ],
+   "extra_cuts": 0,
+   "not_discs": 0,
+   "seam_edges": 0,
+   "islands": 5,
+   "smart_faces": 0,
+   "largest_islands_mm": [
+    [
+     21,
+     25,
+     59
+    ],
+    [
+     7,
+     2,
+     58
+    ],
+    [
+     7,
+     2,
+     56
+    ],
+    [
+     3,
+     1,
+     24
+    ]
+   ]
+  },
+  "Y2K_Rivets": {
+   "split": 864,
+   "extra_cuts": 0,
+   "not_discs": 0,
+   "seam_edges": 0,
+   "islands": 4,
+   "smart_faces": 0,
+   "largest_islands_mm": [
+    [
+     216,
+     10,
+     10
+    ],
+    [
+     216,
+     10,
+     10
+    ],
+    [
+     216,
+     10,
+     10
+    ],
+    [
+     216,
+     10,
+     10
+    ]
+   ],
+   "right_interpolated_faces": 0
+  },
+  "Y2K_SideLoops": {
+   "split": 284,
+   "extra_cuts": 22,
+   "not_discs": 0,
+   "seam_edges": 22,
+   "oriented": {
+    "rotated": 1,
+    "kept": 0
+   },
+   "uneven_islands": [
+    {
+     "faces": 284,
+     "group": "denim",
+     "min": 0.63,
+     "max": 1.83,
+     "area_share_off_0_8_to_1_25": 0.014,
+     "off_faces_centre_mm": [
+      133,
+      -28,
+      1147
+     ],
+     "off_faces_z_mm": [
+      1110.1,
+      1153.1
+     ]
+    }
+   ],
+   "islands": 1,
+   "smart_faces": 0,
+   "largest_islands_mm": [
+    [
+     284,
+     26,
+     53
+    ]
+   ],
+   "right_interpolated_faces": 0
+  },
+  "Y2K_SneakerLaces": {
+   "split": 1800,
+   "extra_cuts": 195,
+   "not_discs": 0,
+   "seam_edges": 195,
+   "islands": 9,
+   "smart_faces": 0,
+   "largest_islands_mm": [
+    [
+     200,
+     18,
+     100
+    ],
+    [
+     200,
+     18,
+     98
+    ],
+    [
+     200,
+     18,
+     96
+    ],
+    [
+     200,
+     18,
+     95
+    ]
+   ],
+   "right_interpolated_faces": 0
+  },
+  "Y2K_SneakerSole": {
+   "split": 15647,
+   "midsole_edges": [
+    244,
+    244
+   ],
+   "midsole_cut_heel": {
+    "edges": 24,
+    "x": [
+     101.1,
+     104.3
+    ],
+    "y": [
+     -120.6,
+     -110.5
+    ],
+    "z": [
+     16.2,
+     56.1
+    ]
+   },
+   "midsole_cut_toe": {
+    "edges": 24,
+    "x": [
+     94.5,
+     94.6
+    ],
+    "y": [
+     161.2,
+     167.6
+    ],
+    "z": [
+     19.9,
+     50.0
+    ]
+   },
+   "outsole_side": {
+    "faces": 1220,
+    "cm2": 69.6,
+    "loose_parts": 0
+   },
+   "extra_cuts": 20,
+   "not_discs": 0,
+   "seam_edges": 1044,
+   "uneven_islands": [
+    {
+     "faces": 5797,
+     "group": "midsole",
+     "min": 0.91,
+     "max": 9.82,
+     "area_share_off_0_8_to_1_25": 0.0,
+     "off_faces_centre_mm": [
+      155,
+      74,
+      34
+     ],
+     "off_faces_z_mm": [
+      32.7,
+      35.4
+     ]
+    },
+    {
+     "faces": 5882,
+     "group": "midsole",
+     "min": 0.86,
+     "max": 1.84,
+     "area_share_off_0_8_to_1_25": 0.0,
+     "off_faces_centre_mm": [
+      50,
+      133,
+      34
+     ],
+     "off_faces_z_mm": [
+      34.1,
+      34.5
+     ]
+    }
+   ],
+   "islands": 6,
+   "smart_faces": 0,
+   "largest_islands_mm": [
+    [
+     764,
+     107,
+     288
+    ],
+    [
+     1008,
+     101,
+     273
+    ],
+    [
+     5882,
+     61,
+     358
+    ],
+    [
+     5797,
+     75,
+     352
+    ]
+   ],
+   "right_interpolated_faces": 0
+  },
+  "Y2K_SneakerUpper": {
+   "split": 7289,
+   "group_seam_edges": 623,
+   "suede_cut_outer": {
+    "edges": 11,
+    "x": [
+     153.1,
+     155.1
+    ],
+    "y": [
+     85.1,
+     91.2
+    ],
+    "z": [
+     38.7,
+     58.2
+    ]
+   },
+   "suede_cut_inner": {
+    "edges": 11,
+    "x": [
+     55.2,
+     57.3
+    ],
+    "y": [
+     89.8,
+     93.1
+    ],
+    "z": [
+     38.4,
+     58.2
+    ]
+   },
+   "extra_cuts": 5,
+   "extra_cut_x": [
+    96.7,
+    96.9
+   ],
+   "extra_cut_y": [
+    -107.8,
+    -103.0
+   ],
+   "not_discs": 0,
+   "seam_edges": 440,
+   "uneven_islands": [
+    {
+     "faces": 92,
+     "group": "under",
+     "min": 0.97,
+     "max": 3.33,
+     "area_share_off_0_8_to_1_25": 0.0,
+     "off_faces_centre_mm": [
+      152,
+      72,
+      80
+     ],
+     "off_faces_z_mm": [
+      78.7,
+      81.1
+     ]
+    },
+    {
+     "faces": 150,
+     "group": "white",
+     "min": 0.96,
+     "max": 1.78,
+     "area_share_off_0_8_to_1_25": 0.0,
+     "off_faces_centre_mm": [
+      152,
+      71,
+      82
+     ],
+     "off_faces_z_mm": [
+      81.4,
+      83.2
+     ]
+    },
+    {
+     "faces": 92,
+     "group": "under",
+     "min": 0.97,
+     "max": 3.29,
+     "area_share_off_0_8_to_1_25": 0.008,
+     "off_faces_centre_mm": [
+      150,
+      51,
+      72
+     ],
+     "off_faces_z_mm": [
+      53.3,
+      84.9
+     ]
+    },
+    {
+     "faces": 108,
+     "group": "under",
+     "min": 0.97,
+     "max": 3.38,
+     "area_share_off_0_8_to_1_25": 0.003,
+     "off_faces_centre_mm": [
+      150,
+      53,
+      86
+     ],
+     "off_faces_z_mm": [
+      70.3,
+      91.7
+     ]
+    },
+    {
+     "faces": 174,
+     "group": "white",
+     "min": 0.95,
+     "max": 1.8,
+     "area_share_off_0_8_to_1_25": 0.0,
+     "off_faces_centre_mm": [
+      149,
+      58,
+      93
+     ],
+     "off_faces_z_mm": [
+      91.9,
+      93.7
+     ]
+    },
+    {
+     "faces": 108,
+     "group": "under",
+     "min": 0.97,
+     "max": 3.36,
+     "area_share_off_0_8_to_1_25": 0.007,
+     "off_faces_centre_mm": [
+      147,
+      36,
+      85
+     ],
+     "off_faces_z_mm": [
+      70.1,
+      95.5
+     ]
+    },
+    {
+     "faces": 92,
+     "group": "under",
+     "min": 0.97,
+     "max": 3.34,
+     "area_share_off_0_8_to_1_25": 0.008,
+     "off_faces_centre_mm": [
+      59,
+      51,
+      71
+     ],
+     "off_faces_z_mm": [
+      50.7,
+      84.7
+     ]
+    },
+    {
+     "faces": 150,
+     "group": "white",
+     "min": 0.96,
+     "max": 1.7,
+     "area_share_off_0_8_to_1_25": 0.0,
+     "off_faces_centre_mm": [
+      59,
+      71,
+      82
+     ],
+     "off_faces_z_mm": [
+      81.3,
+      83.1
+     ]
+    },
+    {
+     "faces": 92,
+     "group": "under",
+     "min": 0.97,
+     "max": 3.37,
+     "area_share_off_0_8_to_1_25": 0.0,
+     "off_faces_centre_mm": [
+      58,
+      72,
+      80
+     ],
+     "off_faces_z_mm": [
+      78.6,
+      81.0
+     ]
+    },
+    {
+     "faces": 108,
+     "group": "under",
+     "min": 0.97,
+     "max": 3.38,
+     "area_share_off_0_8_to_1_25": 0.004,
+     "off_faces_centre_mm": [
+      61,
+      47,
+      92
+     ],
+     "off_faces_z_mm": [
+      87.0,
+      94.9
+     ]
+    },
+    {
+     "faces": 174,
+     "group": "white",
+     "min": 0.95,
+     "max": 1.73,
+     "area_share_off_0_8_to_1_25": 0.0,
+     "off_faces_centre_mm": [
+      61,
+      58,
+      92
+     ],
+     "off_faces_z_mm": [
+      91.4,
+      93.2
+     ]
+    },
+    {
+     "faces": 108,
+     "group": "under",
+     "min": 0.97,
+     "max": 3.35,
+     "area_share_off_0_8_to_1_25": 0.0,
+     "off_faces_centre_mm": [
+      60,
+      59,
+      90
+     ],
+     "off_faces_z_mm": [
+      89.2,
+      91.3
+     ]
+    }
+   ],
+   "islands": 20,
+   "smart_faces": 0,
+   "largest_islands_mm": [
+    [
+     1902,
+     118,
+     369
+    ],
+    [
+     1031,
+     103,
+     234
+    ],
+    [
+     824,
+     52,
+     143
+    ],
+    [
+     806,
+     41,
+     205
+    ]
+   ],
+   "right_interpolated_faces": 0
+  },
+  "Y2K_WaistTab": {
+   "split": [
+    0,
+    0
+   ],
+   "extra_cuts": 0,
+   "not_discs": 0,
+   "seam_edges": 0,
+   "oriented": {
+    "rotated": 3,
+    "kept": 2
+   },
+   "uneven_islands": [
+    {
+     "faces": 10,
+     "group": "denim",
+     "min": 0.57,
+     "max": 1.09,
+     "area_share_off_0_8_to_1_25": 0.116,
+     "off_faces_centre_mm": [
+      66,
+      111,
+      1115
+     ],
+     "off_faces_z_mm": [
+      1112.9,
+      1115.8
+     ]
+    }
+   ],
+   "islands": 5,
+   "smart_faces": 0,
+   "largest_islands_mm": [
+    [
+     90,
+     52,
+     73
+    ],
+    [
+     9,
+     54,
+     51
+    ],
+    [
+     10,
+     3,
+     49
+    ],
+    [
+     9,
+     50,
+     48
+    ]
+   ]
+  },
+  "Y2K_Waistband": {
+   "split": 576,
+   "extra_cuts": 0,
+   "not_discs": 0,
+   "seam_edges": 48,
+   "oriented": {
+    "rotated": 3,
+    "kept": 0
+   },
+   "islands": 3,
+   "smart_faces": 0,
+   "largest_islands_mm": [
+    [
+     432,
+     408,
+     106
+    ],
+    [
+     96,
+     396,
+     78
+    ],
+    [
+     48,
+     312,
+     288
+    ]
+   ],
+   "right_interpolated_faces": 0
+  }
+ },
+ "groups": {
+  "denim": {
+   "area_cm2": 8880.0,
+   "texels_per_m": 3277,
+   "face_density_p5": 0.97,
+   "face_density_p95": 1.02
+  },
+  "metal": {
+   "area_cm2": 6.4,
+   "texels_per_m": 3277,
+   "face_density_p5": 0.97,
+   "face_density_p95": 1.07
+  },
+  "flap_inside": {
+   "area_cm2": 116.5,
+   "texels_per_m": 1311,
+   "face_density_p5": 0.99,
+   "face_density_p95": 1.01
+  },
+  "covered": {
+   "area_cm2": 82.5,
+   "texels_per_m": 819,
+   "face_density_p5": 0.99,
+   "face_density_p95": 1.01
+  },
+  "bag": {
+   "area_cm2": 113.4,
+   "texels_per_m": 3277,
+   "face_density_p5": 1.0,
+   "face_density_p95": 1.0
+  },
+  "hem_inside": {
+   "area_cm2": 151.7,
+   "texels_per_m": 1966,
+   "face_density_p5": 0.98,
+   "face_density_p95": 1.01
+  },
+  "badge": {
+   "area_cm2": 13.4,
+   "texels_per_m": 11011,
+   "face_density_p5": 1.0,
+   "face_density_p95": 1.0
+  },
+  "patch": {
+   "area_cm2": 1.4,
+   "texels_per_m": 3932,
+   "face_density_p5": 1.0,
+   "face_density_p95": 1.0
+  },
+  "laces": {
+   "area_cm2": 101.8,
+   "texels_per_m": 3277,
+   "face_density_p5": 0.95,
+   "face_density_p95": 1.03
+  },
+  "footbed": {
+   "area_cm2": 236.7,
+   "texels_per_m": 492,
+   "face_density_p5": 1.0,
+   "face_density_p95": 1.0
+  },
+  "inside": {
+   "area_cm2": 44.1,
+   "texels_per_m": 492,
+   "face_density_p5": 0.99,
+   "face_density_p95": 1.01
+  },
+  "midsole": {
+   "area_cm2": 330.3,
+   "texels_per_m": 3277,
+   "face_density_p5": 0.98,
+   "face_density_p95": 1.02
+  },
+  "outsole_side": {
+   "area_cm2": 69.6,
+   "texels_per_m": 2949,
+   "face_density_p5": 0.93,
+   "face_density_p95": 1.09
+  },
+  "outsole": {
+   "area_cm2": 261.8,
+   "texels_per_m": 1475,
+   "face_density_p5": 1.0,
+   "face_density_p95": 1.0
+  },
+  "tongue": {
+   "area_cm2": 62.4,
+   "texels_per_m": 2785,
+   "face_density_p5": 0.99,
+   "face_density_p95": 1.02
+  },
+  "mesh": {
+   "area_cm2": 260.3,
+   "texels_per_m": 2785,
+   "face_density_p5": 0.96,
+   "face_density_p95": 1.05
+  },
+  "suede": {
+   "area_cm2": 161.5,
+   "texels_per_m": 3932,
+   "face_density_p5": 0.98,
+   "face_density_p95": 1.03
+  },
+  "white": {
+   "area_cm2": 74.0,
+   "texels_per_m": 3932,
+   "face_density_p5": 0.98,
+   "face_density_p95": 1.03
+  },
+  "collar": {
+   "area_cm2": 54.5,
+   "texels_per_m": 2458,
+   "face_density_p5": 0.97,
+   "face_density_p95": 1.03
+  },
+  "under": {
+   "area_cm2": 10.5,
+   "texels_per_m": 983,
+   "face_density_p5": 0.99,
+   "face_density_p95": 1.01
+  },
+  "band_inside": {
+   "area_cm2": 85.9,
+   "texels_per_m": 1638,
+   "face_density_p5": 0.99,
+   "face_density_p95": 1.01
+  }
+ },
+ "fill_percent": 66.6,
+ "left_overlap_cells": 0,
+ "zero_area_faces": 0,
+ "flipped_faces_left": 0,
+ "flipped_triangles_left": 0,
+ "flipped_right": 0,
+ "loops_outside_0_1": 0,
+ "overlap_pairs": [],
+ "stretched_islands": [
+  {
+   "piece": "BackLoop",
+   "group": "denim",
+   "faces": 284,
+   "centre_mm": [
+    0,
+    -80,
+    1140
+   ],
+   "min": 0.6,
+   "max": 1.97
+  },
+  {
+   "piece": "FrontLoops",
+   "group": "denim",
+   "faces": 284,
+   "centre_mm": [
+    70,
+    110,
+    1094
+   ],
+   "min": 0.6,
+   "max": 1.82
+  },
+  {
+   "piece": "SideLoops",
+   "group": "denim",
+   "faces": 284,
+   "centre_mm": [
+    137,
+    -31,
+    1133
+   ],
+   "min": 0.63,
+   "max": 1.83
+  },
+  {
+   "piece": "SneakerSole",
+   "group": "midsole",
+   "faces": 5797,
+   "centre_mm": [
+    145,
+    30,
+    33
+   ],
+   "min": 0.91,
+   "max": 9.82
+  },
+  {
+   "piece": "SneakerSole",
+   "group": "midsole",
+   "faces": 5882,
+   "centre_mm": [
+    56,
+    23,
+    34
+   ],
+   "min": 0.86,
+   "max": 1.84
+  },
+  {
+   "piece": "SneakerUpper",
+   "group": "under",
+   "faces": 92,
+   "centre_mm": [
+    153,
+    60,
+    65
+   ],
+   "min": 0.97,
+   "max": 3.32
+  },
+  {
+   "piece": "SneakerUpper",
+   "group": "white",
+   "faces": 150,
+   "centre_mm": [
+    152,
+    57,
+    71
+   ],
+   "min": 0.96,
+   "max": 1.78
+  },
+  {
+   "piece": "SneakerUpper",
+   "group": "under",
+   "faces": 92,
+   "centre_mm": [
+    150,
+    52,
+    75
+   ],
+   "min": 0.97,
+   "max": 3.29
+  },
+  {
+   "piece": "SneakerUpper",
+   "group": "under",
+   "faces": 108,
+   "centre_mm": [
+    148,
+    40,
+    74
+   ],
+   "min": 0.97,
+   "max": 3.38
+  },
+  {
+   "piece": "SneakerUpper",
+   "group": "white",
+   "faces": 174,
+   "centre_mm": [
+    148,
+    38,
+    80
+   ],
+   "min": 0.95,
+   "max": 1.8
+  },
+  {
+   "piece": "SneakerUpper",
+   "group": "under",
+   "faces": 108,
+   "centre_mm": [
+    146,
+    32,
+    83
+   ],
+   "min": 0.97,
+   "max": 3.36
+  },
+  {
+   "piece": "SneakerUpper",
+   "group": "under",
+   "faces": 92,
+   "centre_mm": [
+    59,
+    52,
+    75
+   ],
+   "min": 0.97,
+   "max": 3.34
+  },
+  {
+   "piece": "SneakerUpper",
+   "group": "white",
+   "faces": 150,
+   "centre_mm": [
+    57,
+    57,
+    71
+   ],
+   "min": 0.96,
+   "max": 1.7
+  },
+  {
+   "piece": "SneakerUpper",
+   "group": "under",
+   "faces": 92,
+   "centre_mm": [
+    57,
+    60,
+    65
+   ],
+   "min": 0.97,
+   "max": 3.37
+  },
+  {
+   "piece": "SneakerUpper",
+   "group": "under",
+   "faces": 108,
+   "centre_mm": [
+    61,
+    33,
+    83
+   ],
+   "min": 0.97,
+   "max": 3.39
+  },
+  {
+   "piece": "SneakerUpper",
+   "group": "white",
+   "faces": 174,
+   "centre_mm": [
+    60,
+    38,
+    79
+   ],
+   "min": 0.95,
+   "max": 1.73
+  },
+  {
+   "piece": "SneakerUpper",
+   "group": "under",
+   "faces": 108,
+   "centre_mm": [
+    60,
+    40,
+    74
+   ],
+   "min": 0.97,
+   "max": 3.35
+  },
+  {
+   "piece": "WaistTab",
+   "group": "denim",
+   "faces": 10,
+   "centre_mm": [
+    67,
+    110,
+    1107
+   ],
+   "min": 0.57,
+   "max": 1.09
+  }
+ ]
+}

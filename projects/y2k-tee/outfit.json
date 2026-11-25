@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "module": "Y2KTee",
+  "name": "Cropped Lettuce-Hem Tee",
+  "author": "djgLXXII",
+  "description": "A fitted white cropped tee with a lettuce hem.",
+  "version": [
+    1,
+    0,
+    0,
+    16
+  ],
+  "uuid": "39f60181-c7f0-4155-b3ec-d169f20bff03",
+  "template_uuid": "6b2684de-4007-4754-84c5-533566e9681a",
+  "display_handle": "h678ca08cgcf60g4e51g8e2cg5f58726033c8",
+  "description_handle": "haa35c90fg07c7g49e0gbefcgae0d6a6ab150",
+  "kind": "camp",
+  "slot": "body",
+  "using": "ARM_Camp_Body",
+  "parent_template": "f369f4fa-2da7-4693-a147-16cfaf02bca5",
+  "rarity": "Common",
+  "value": 1,
+  "weight": 1,
+  "armor_class": null,
+  "icon": "Item_ARM_Leather_3",
+  "treasure_table": "TUT_Chest_Potions",
+  "bodies": [
+    "HUM_F"
+  ]
+}
