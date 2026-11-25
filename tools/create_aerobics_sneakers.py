@@ -22,6 +22,7 @@ shaft (the bare leg's convex sections, offset) and a foot box (a rounded box in 
 sampled in rings perpendicular to a spine (upright shaft, an arc through the ankle, the foot line, a toe fan)
 and cut at the cupsole's top line. The cupsole is a profile swept round the upper's footprint, closed by a
 footbed and an underside. Eyestays, eyelets and laces settle on the upper until nothing crosses.
+The overlay panel is cut and raised by scripts/shoelib.py (split_field, raise_panel), which came from this script.
 
 The feet and shins are masked (plan §5.5, Q5), so the body inside is hidden. The shoe is shaped as a sneaker
 round a foot raised on its sole, as a real foot is, not wrapped round the game's foot at z 0. The report counts
@@ -58,6 +59,7 @@ from mathutils.bvhtree import BVHTree
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / ".claude/skills/bg3-outfit-blender/scripts"))
 import meshlib as ml  # noqa: E402
+import shoelib  # noqa: E402
 
 ARGS = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
 OPT = dict(a[2:].split("=", 1) for a in ARGS if a.startswith("--") and "=" in a)
@@ -539,129 +541,6 @@ def g_overlay(p):
     g_cap = CAP_Y_SIDE + (CAP_Y_TOP - CAP_Y_SIDE) * ml.smoothstep(0.0, math.pi / 2, psi) - p.y
     g_heel = p.y - HEEL_Y(p.z)
     return smin(smin(g_mud, g_cap, OVER_K), g_heel, OVER_K)
-
-
-def split_field(vs, fs, tags, gfun):
-    """Cut the faces along gfun = 0. A crossing within 12% of an edge's end moves to that end (no slivers).
-    Returns vertices, faces, tags and per face whether it lies inside (g <= 0)."""
-    vs = [v.copy() for v in vs]
-    g = [gfun(v) for v in vs]
-    for f in fs:                                  # snap near-crossings onto the nearer vertex
-        for a, b in zip(f, f[1:] + f[:1]):
-            if g[a] * g[b] < 0:
-                t = g[a] / (g[a] - g[b])
-                if t < 0.12:
-                    g[a] = 0.0
-                elif t > 0.88:
-                    g[b] = 0.0
-    cut = {}
-
-    def on_edge(a, b):
-        key = (min(a, b), max(a, b))
-        if key not in cut:
-            pa, pb, ga = vs[a], vs[b], g[a]
-            lo, hi = 0.0, 1.0
-            for _ in range(30):
-                mid = (lo + hi) / 2
-                if (gfun(pa.lerp(pb, mid)) > 0) == (ga > 0):
-                    lo = mid
-                else:
-                    hi = mid
-            cut[key] = len(vs)
-            vs.append(pa.lerp(pb, (lo + hi) / 2))
-            g.append(0.0)
-        return cut[key]
-
-    def split(f):
-        pin, pout = [], []
-        n = len(f)
-        for k in range(n):
-            a, b = f[k], f[(k + 1) % n]
-            if g[a] <= 0:
-                pin.append(a)
-            if g[a] >= 0:
-                pout.append(a)
-            if g[a] * g[b] < 0:
-                c = on_edge(a, b)
-                pin.append(c)
-                pout.append(c)
-        return [(p, ins) for p, ins in ((pin, True), (pout, False)) if len(set(p)) >= 3]
-    out_f, out_t, inside = [], [], []
-    for f, tg in zip(fs, tags):
-        gs = [g[i] for i in f]
-        if all(x >= 0 for x in gs) or all(x <= 0 for x in gs):
-            out_f.append(tuple(f))
-            out_t.append(tg)
-            inside.append(all(x <= 0 for x in gs) and any(x < 0 for x in gs))
-            continue
-        changes = sum(1 for k in range(len(f)) if gs[k] * gs[(k + 1) % len(f)] < 0
-                      or (gs[k] == 0 and gs[k - 1] * gs[(k + 1) % len(f)] < 0))
-        pieces = [f] if changes <= 2 else [(f[0], f[k], f[k + 1]) for k in range(1, len(f) - 1)]
-        for piece in pieces:
-            gp = [g[i] for i in piece]
-            if all(x >= 0 for x in gp) or all(x <= 0 for x in gp):
-                out_f.append(tuple(piece))
-                out_t.append(tg)
-                inside.append(all(x <= 0 for x in gp) and any(x < 0 for x in gp))
-                continue
-            for poly, ins in split(piece):
-                out_f.append(tuple(poly))
-                out_t.append(tg)
-                inside.append(ins)
-    return vs, out_f, out_t, inside
-
-
-def raise_panel(vs, fs, tags, inside):
-    """Offset the inside faces OVER_T along the vertex normals, with a wall of its own vertices (hard edges)
-    along the panel's edge. Vertices on the open bottom edge stay on the cupsole line."""
-    nrm = [Vector() for _ in vs]
-    for f in fs:
-        n = ml.newell(vs, f)
-        for i in f:
-            nrm[i] += n
-    nrm = [n.normalized() for n in nrm]
-    on_line = [abs(v.z - z_i(v.y)) < 1e-5 for v in vs]
-
-    def lifted(i):
-        p = vs[i] + nrm[i] * OVER_T
-        if on_line[i] or p.z < z_i(p.y):          # a normal tilted down near the toe must not take it under
-            p.z = z_i(p.y)
-        return p
-    in_v = {i for f, ins in zip(fs, inside) if ins for i in f}
-    out_v = {i for f, ins in zip(fs, inside) if not ins for i in f}
-    V = [v.copy() for v in vs]
-    up = {}
-    for i in in_v:
-        if i in out_v:
-            up[i] = len(V)
-            V.append(lifted(i))
-        else:
-            V[i] = lifted(i)
-            up[i] = i
-    F, T = [], []
-    for f, tg, ins in zip(fs, tags, inside):
-        if ins:
-            F.append(tuple(up[i] for i in f))
-            T.append(REGIONS["overlay"])
-        else:
-            F.append(tuple(f))
-            T.append(tg)
-    edges = {}
-    for fi, f in enumerate(fs):
-        for a, b in zip(f, f[1:] + f[:1]):
-            edges.setdefault((min(a, b), max(a, b)), []).append(fi)
-    walls = 0
-    for (a, b), fl in edges.items():
-        if len(fl) != 2 or inside[fl[0]] == inside[fl[1]]:
-            continue
-        fo = fl[0] if not inside[fl[0]] else fl[1]
-        base = len(V)
-        V += [vs[a].copy(), vs[b].copy(), V[up[b]].copy(), V[up[a]].copy()]
-        cen = sum((vs[i] for i in fs[fo]), Vector()) / len(fs[fo])
-        F.append(ml.orient(V, (base, base + 1, base + 2, base + 3), cen - (vs[a] + vs[b]) / 2))
-        T.append(REGIONS["step"])
-        walls += 1
-    return V, F, T, walls
 
 
 # =============================================================================== sole
@@ -1153,8 +1032,12 @@ def build_flap(solid, trees):
 # =============================================================================== assemble
 solid = Solid()
 uv, uf, ut, rows, spine, info_u = build_upper(solid)
-uv, uf, ut, inside = split_field(uv, uf, ut, g_overlay)
-uv, uf, ut, n_walls = raise_panel(uv, uf, ut, inside)
+shoelib.configure(REGIONS=REGIONS, ZI_CTRL=ZI_CTRL, ZB_CTRL=ZB_CTRL, XC_CTRL=XC_CTRL, A_CTRL=A_CTRL, ZT_CTRL=ZT_CTRL,
+                  Y_FOOT_BACK=Y_FOOT_BACK, Y_HC=Y_HC, Y_TC=Y_TC, Y_TIP=Y_TIP, SHAFT_OFF=shaft_off,
+                  COLLAR_BACK=COLLAR_BACK, COLLAR_FRONT=COLLAR_FRONT, Z_SPINE_TOP=Z_SPINE_TOP, Z_ARC=Z_ARC,
+                  OVER_T=OVER_T)                  # raise_panel uses REGIONS, OVER_T and ZI_CTRL's line; the rest must be given
+uv, uf, ut, inside = shoelib.split_field(uv, uf, ut, g_overlay)
+uv, uf, ut, n_walls = shoelib.raise_panel(uv, uf, ut, inside)
 upper = ml.Part()
 upper.add(uv, uf, ut)
 info_u["overlay"] = dict(faces=sum(1 for t in ut if t == REGIONS["overlay"]), walls=n_walls)

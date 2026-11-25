@@ -4,7 +4,7 @@
 Run headless on the workbench. It never saves the .blend:
   tools\\bin\\blender.cmd --background reference\\game\\workbench\\aerobics.blend --python-exit-code 1 \\
       --python tools\\texture_aerobics_leotard.py -- [--rebake] [--refold] [--bake-only] [--off=<layer,...>] \\
-      [--out=<dir>]
+      [--as-built] [--out=<dir>]
 
 Method: the skill's texlib (references/texturing.md) and foldlib (references/folds.md); tools/texture_dorothy_outfit.py
 is the worked example this one follows (its line fields, fold tracing and compose order).
@@ -40,7 +40,9 @@ The look (stage-1 plan §5.1, §5.8, Q7, Q9; projects/aerobics/review/stage1-pla
    (weave, sparkle, wrinkles, folds, drag, cinch, band, twin, seams, pebble) to find what draws a line.
 4. Write projects/aerobics-leotard/art/textures/{BM,NM,PM,MSK}.png, art/material.json and
    projects/aerobics/review/texture-report.json; the preview albedo and normal and the nm_bands masks go to the cache
-   folder. With --out=<dir> all of it goes to <dir> instead, for a preview.
+   folder. With --out=<dir> all of it goes to <dir> instead, for a preview. --as-built draws the preview albedo, and
+   nothing else, as the built DDS reaches the game (texlib.preview_maps); without --out it replaces the cached preview,
+   which the icon references and review renders read.
 """
 import json
 import math
@@ -887,7 +889,7 @@ def compose(d, meta):
         raise RuntimeError("no free 160 px block for the cut-out shader's required see-through area")
     rep["clear_block_px"] = dict(x=clear[0], y_from_bottom=clear[1], size=160)
     maps = tl.encode_maps(atlas, tone, nrm, rough, metal, dye, clear, "Cloth_Primary", 160)
-    preview = tl.preview_maps(atlas, tone, nrm, dye, colours)
+    preview = tl.preview_maps(atlas, tone, nrm, dye, colours, as_built="as-built" in OPTS)
     masks = {}
     for k_ in ("shell_front", "shell_back"):
         a_ = np.zeros((SIZE * SIZE, 4), np.float32)

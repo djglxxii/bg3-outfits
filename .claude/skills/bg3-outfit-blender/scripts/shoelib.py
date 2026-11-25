@@ -1,5 +1,6 @@
 """Shoes as a solid sampled in rings: the method of tools/create_aerobics_sneakers.py (and Dorothy's boots before it),
-with its constants turned into settings. The Aerobics script keeps its own copy, as shipped; a new shoe imports this.
+with its constants turned into settings. The Aerobics script cuts and raises its overlay panel with these and keeps its
+own copy of the rest, as shipped; a new shoe imports all of it.
 
 The upper is a signed field: a shaft from the bare leg's convex sections, and a foot box (a rounded box in each upright
 section), in a smooth union. It is sampled in rings perpendicular to a spine (upright shaft, an arc through the ankle,

@@ -2,19 +2,20 @@
 
 The steps and file facts are in `docs/windows-workflow.md`: "Custom inventory icons", "Publish
 through the Larian Toolkit" and "Release on mod.io". This guide adds what Derethee's release
-taught (2026-11-20), the judgment calls and the user's standing rules. The worked examples are
+and the two after it taught, the judgment calls and the user's standing rules. The worked examples are
 `projects/dorothy/icon-brief.md`, `projects/dorothy/thumbnail-brief.md` and
-`projects/dorothy/publishing/modio-listing.md`.
+`projects/dorothy/publishing/modio-listing.md`; the Y2K files of the same names are the latest.
 
 ## 1. Art the user generates from a brief
 
 The user makes icons and the mod.io thumbnail with their own image model. Your part is the
 brief: what to deliver, what to attach, a shared prompt, and the checks after generating.
 
-- **What to attach.** Renders of the actual in-game models (`tools/render_dorothy_icon_refs.py`
-  writes each project's `review/icon-reference.png`), or a character sheet rebuilt from in-game
-  screenshots (`projects/dorothy/art/promo/Derethee-360-Tpose.png`, local and untracked). Never attach the source's photos
-  or video frames: they show a real person and are someone else's work. Never attach Larian art.
+- **What to attach.** Renders of the actual in-game models (`tools/render_dorothy_icon_refs.py` writes each
+  project's `review/icon-reference.png`, with the shared `scripts/iconref.py`), or a character sheet rebuilt
+  from in-game screenshots (`projects/dorothy/art/promo/Derethee-360-Tpose.png`, local and untracked). Never
+  attach the source's photos or video frames: they show a real person and are someone else's work. Never attach
+  Larian art.
 - **Characters from the source.** Paint them as originals. Derethee's thumbnail brief kept its
   witch clear of the 1939 film's and *Wicked*'s designs, and named neither in the prompt.
 - **Item icons.** One PNG per item in `art/icon/`: 1024 × 1024 RGBA, every corner at alpha 0,
@@ -28,10 +29,26 @@ brief: what to deliver, what to attach, a shared prompt, and the checks after ge
   render is mostly empty and reads as dots at 64 px. Arrange such a set as it would be shown for
   sale. Copy the rest-pose meshes, move and turn each piece whole (never reshape it), and view from
   higher: the headband levelled (its forehead line rises 12°), the wristbands upright in front
-  (`tools/render_aerobics_icon_refs.py`, the second copy of Derethee's renderer: move it into a
-  library before a third; `projects/aerobics/icon-brief.md`).
+  (`tools/render_aerobics_icon_refs.py`; `projects/aerobics/icon-brief.md`).
+- **A long thin piece is coiled.** A waist chain's worn ring (246 mm) beside 156 mm sunglasses makes the
+  glasses a third of the picture and the chain one pixel wide at 64 px. Lay its rings of vertices along a
+  double loop of the same length, so the links keep their size (`coil` in `tools/render_y2k_icon_refs.py`).
+  The brief still asks for the chain and the wire drawn about twice as thick.
+- **`scripts/iconref.py`** has the camera, lights and preview material, and what the last outfits needed:
+  one item posed (a tee's sleeves hang with `arms-down-20`), see-through lenses, a world light for polished
+  metal, the flip for the mirror-handed workbench with the key light still upper left, part of a tall
+  subject (`zrange`), and the metadata strip with a 64 px copy. A new outfit's script is arrangement only.
 - **Container icon.** A `loot.json` container can have its own icon in `art/container-icon/`,
   with the same rules. Derethee's is a wicker picnic basket with the outfit draped over it.
+  **Sketch it before writing its brief.** The user names an object or sends a photo. A five-minute layout
+  drawn from shapes, with the 64 px copy under each variant, settled the Y2K purse's colour, emblem and fur in
+  one exchange. The sketch then served as the attachment instead of the photo, which showed a brand's
+  character (`projects/y2k/review/purse-sketch.png`).
+- **A coloured outline round an icon can be the game's rarity frame.** Look in the PNG before editing it: the
+  Y2K bag's "green outline" was `rarityFrame_uncommon`, drawn by the inventory. Items and containers are Common
+  on every outfit (the user, 2026-11-25; the builder's default), and a container's frame is drawn into its slot
+  icon (`docs/windows-workflow.md`, "Container frame"). To show the user choices, composite the built icon in
+  the game's own slot frame.
 - **Thumbnail format, every outfit** (the user, 2026-11-20). Show an example character wearing
   the outfit, beside each item shown on its own and labelled with its in-game name, under the
   mod's title. The model is `projects/dorothy/art/modio/Derethee-items-explained-1920x1080.png`.
@@ -42,6 +59,20 @@ brief: what to deliver, what to attach, a shared prompt, and the checks after ge
   `projects/aerobics/thumbnail-brief.md` is a filled copy. A painted scene can go in the gallery
   instead. Deliver a 1920 × 1080 PNG. mod.io takes JPG or PNG, at most 8 MB and at least
   512 × 288, preferably 16:9. Look at it at 320 × 180, mod.io's smallest copy.
+- **Compare each icon with the current model before a thumbnail brief names it.** The thumbnail takes the outfit
+  from the icons, so it inherits whatever they still show. The Y2K jeans were slimmed after their icon was drawn
+  (826 to 644 mm round the calf), and in a large panel the two cuts would not have matched. Where the
+  model has moved on, name a fresh render from the icon's camera (`tools/render_y2k_icon_refs.py --item=jeans
+  --out=...`, 6 seconds) and leave the icon alone.
+- **A particular character is one reference file.** The image tool takes five reference paths at most, and a
+  three-item thumbnail already names four. Put the user's four screenshots side by side with the face and
+  neck enlarged, the game's button prompts covered and the originals untouched
+  (`projects/y2k/review/thumbnail-character.png`). Use the screenshots, not a redrawn turnaround sheet: Y2K's sheet
+  lost the chain's twist, drew the round button as a diamond and dropped most of the stitching.
+- **Check the lettering letter by letter.** Zoom in on every wrapped label and on the title beside its border:
+  Y2K's spelling was right, and a "g" ran into the capital on the next line and the title's "f" into the
+  border. Such a flaw doesn't need a new image. Move the line over a clean plate of its background, in a copy
+  outside `art/modio/`, and let the user choose (`projects/y2k/review/thumbnail-validation.md`).
 - **A rendered character instead.** The example character can be a Blender render of a companion
   or the user's own character wearing the actual outfit (the `bg3-character-render` skill; Derethee's
   Shadowheart, Karlach and Serelith in the untracked `projects/dorothy/art/promo/`). It shows the
@@ -49,12 +80,11 @@ brief: what to deliver, what to attach, a shared prompt, and the checks after ge
   can; still check the dyes are the defaults the listing describes. It shows Larian characters: use
   it as the image, never as an attachment to an image-model brief. Credit any other author's head or
   hair mod it shows.
-- **After generating.** Check the pixels, not the prompt: the generator returned 1254 × 1254 RGBA
-  for a 1024 request, and one icon's corners came back at alpha 14 and 5. Clear alpha below 16, as the
-  icon builder does, and resize on premultiplied alpha. Then check every piece against the real
-  outfit, counts included (six buttons, the stocking bows, the boot soles). An image of a different
-  outfit misleads the people who download it. Keep only the final PNG in the repo; drafts go in the untracked
-  `art/promo/`.
+- **After generating.** Check the pixels, not the prompt: the generator returned 1254 × 1254 RGBA for a 1024
+  request (Y2K's four icons again), and one icon's corners came back at alpha 14 and 5. Clear alpha below 16, as
+  the icon builder does, and resize on premultiplied alpha. Then check every piece against the real outfit,
+  counts included (six buttons, the stocking bows, the boot soles). An image of a different outfit misleads the
+  people who download it. Keep only the final PNG in the repo; drafts go in the untracked `art/promo/`.
 - **Hidden text.** Image-model PNGs can carry their prompt in a text chunk or content credentials
   (C2PA, a `caBX` chunk). Derethee's cover, gallery image and bag-icon source each held a
   `Generation` chunk; three turnaround sheets held C2PA. Strip every image as it arrives, without
@@ -70,14 +100,22 @@ brief: what to deliver, what to attach, a shared prompt, and the checks after ge
 
 - **Name bodies the way the game does.** Write "Body Type 1 humans, elves, half-elves, drow and
   tieflings", never internal keys like `HUM_F`. Say "female gnomes" and "female halflings", not
-  "gnome women" (the user, 2026-11-22); Body Types 1 and 2 stay numbered. That goes for tooltips (the
-  `description` in `outfit.json` and `loot.json`, changed under the existing handles), the Mod Manager
+  "gnome women" (the user, 2026-11-22); Body Types 1 and 2 stay numbered. That goes for the Mod Manager
   text and the listing.
+- **A tooltip says only what the item is:** what it looks like and is made of, briefly. The bodies that can wear
+  it and the slot it takes go in the Mod Manager text and the listing. The user, 2026-11-25: "keep the
+  description to just what the item is. don't mention body type or which slot it fits in." Derethee's and the
+  Aerobics tooltips are cut the same way in source, for their next update. A tooltip is the `description` in
+  `outfit.json` or `loot.json`, changed under the existing handles. What it no longer says (an Underwear-slot
+  item comes in place of underwear) must be in the listing.
+- **Don't explain a joke the art makes.** The user had the line about the mind flayer on the Y2K handbag taken out:
+  "keep the joke silent". Name what the item is and leave the rest for players to find.
 - **Reread every description against the item as it ships.** Descriptions are written from the plan, and
   the look changes after that: the Aerobics leotard's tooltip still said "glossy hot-pink … purple belt"
   seven builds after the default became pale pink, the cloth matte and the belt white. At the text
   stage check, for each item: the default dye's colour, the material as the last in-game fix left it,
-  each piece's colour, the slot, and the list of items in the bundle and the bag. The bag called all
+  each piece's colour, and, in the Mod Manager text and the listing, the slot and the list of items in the
+  bundle and the bag. The bag called all
   its contents camp clothing after an Underwear-slot item joined them, and the bundle's text left one
   item out. Change the text under the existing handles.
 - **Plan the summary's room for the next body.** Each new body needs a cut somewhere in the
@@ -119,12 +157,20 @@ brief: what to deliver, what to attach, a shared prompt, and the checks after ge
   paragraph, a Credits section with a link, and the Mod Manager text. Keep the credit in every
   update.
 - **The Mod Manager description** is the manifest's `description` (`bundle.json` for a bundle).
-  Make it the mod.io summary word for word, at most 250 characters.
+  Make it the mod.io summary word for word, at most 250 characters. Count it when you write it. Y2K's had
+  251, which showed only after the first sync, so the build and the sync were done twice. A bundle's build
+  and sync warn about it since 2026-11-25 (`bundle_warnings` in `bg3outfits/bundle.py`).
+- **Ask players for other bodies.** Every description says that players who want another body type can comment in
+  the page's Discussion area, with the body type and race they play, and that it will be considered if enough are
+  interested (the user, 2026-11-25: "let's always put this in our mod outfit descriptions. It's too much work to
+  support all body types out of the box"). A first release fits one body, and demand decides the next. Y2K's section
+  is the wording (`docs/windows-workflow.md`, "Release on mod.io", step 1).
 - **Companion mods.** A helpful optional mod is mentioned in the text, not listed as a mod.io
   dependency. Derethee points to the user's own Tutorial Chest: Camped Out for games already in
   progress. Repeat that mod's caveats: its chest clears what's left inside on every load.
 - **Tags** claim only what was tested: races seen, and "Patch N Tested" only for the patch the
-  release was tested on.
+  release was tested on. The user's live pages carry Equipment **Other**, not Armor, and no "Patch 8 Tested"
+  (read 2026-11-25): propose those.
 - **The listing file.** Copy Derethee's layout: Credit, Settings, Module metadata, Short
   summary, Full description, Images, First release note, Release record and Review questions.
   `python tools/build_listing_html.py <listing.md>` writes the description HTML, and `--check`

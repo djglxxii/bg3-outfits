@@ -4,7 +4,7 @@
 Run headless on the workbench. It never saves the .blend:
   tools\\bin\\blender.cmd --background reference\\game\\workbench\\aerobics.blend --python-exit-code 1 \\
       --python tools\\texture_aerobics_footwear.py -- [--rebake] [--knit=fine|worsted|chunky] [--knit-tilt=<deg>] \\
-      [--out=<dir>]
+      [--as-built] [--out=<dir>]
 
 The garment-independent steps are texlib's (.claude/skills/bg3-outfit-blender/scripts/texlib.py, walk-through in
 references/texturing.md); tools/texture_dorothy_boots.py is the model for the shoe. What is here is what only this
@@ -25,7 +25,9 @@ loose step wall, the tongue's rim and tag) and the material recipes.
    normal from 3D distances between neighbouring texels.
 3. Write projects/aerobics-footwear/art/textures/{BM,NM,PM,MSK}.png, art/material.json (shader, normal encoding,
    masks, default colours) and projects/aerobics/review/stage6-footwear-texture-report.json; the preview albedo and
-   normal go to the cache folder. --out=<dir> writes all of it to <dir> instead (candidates).
+   normal go to the cache folder. --out=<dir> writes all of it to <dir> instead (candidates). --as-built draws the
+   preview albedo, and nothing else, as the built DDS reaches the game (texlib.preview_maps); without --out it replaces
+   the cached preview, which the icon references and review renders read.
 
 Dye channels (plan §5.4): Cloth_Primary the warmers (the leotard's Heartwarder pink, fixed, so they match it);
 Cloth_Secondary the laces; Leather_Primary the upper, eyestays and padded tongue; Leather_Secondary the cupsole,
@@ -682,7 +684,7 @@ def compose(d):
     rep["clear_block_px"] = dict(x=clear[0], y_from_bottom=clear[1], size=block,
                                  percent=round(100 * block * block / SIZE ** 2, 3))
     maps = tl.encode_maps(atlas, tone, nrm, rough, metal, dye, clear, "Leather_Secondary", block)
-    preview = tl.preview_maps(atlas, tone, nrm, dye, colours)
+    preview = tl.preview_maps(atlas, tone, nrm, dye, colours, as_built="as-built" in OPTS)
     log(f"  maps {time.time() - t0:.0f} s")
     return maps, preview, colours, rep
 

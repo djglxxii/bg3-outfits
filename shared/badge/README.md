@@ -24,7 +24,7 @@ No metadata: check with `python outfit.py strip-metadata --check shared`.
    The workbench is mirror-handed, so the letters look mirrored in the texture file and read correctly in a flipped render.
 4. **Finish.** `texlib.decal` gives the letters crisp (tone), soft-edged (relief) and wide (scorch). Burned into leather, as on the jeans
    (`hardware` in `tools/texture_y2k_jeans.py`): 0.155 of the leather's tone as the game reads the map (0.13 on 0.85; BM.png's values are
-   linear in game, see the handbook), a warm cast, pressed 0.17 mm, roughness +0.14, a faint scorch; the dye
+   linear in game: the outfit skill's `references/texturing.md` §3), a warm cast, pressed 0.17 mm, roughness +0.14, a faint scorch; the dye
    channel stays the part's own, so it is darker than the part in any dye.
 5. **Check** the close-up flipped as in game (`render_y2k_poses.py`, view `badge`), that only the badge's texels changed, and the reading
    direction in game.
@@ -33,4 +33,4 @@ No metadata: check with `python outfit.py strip-metadata --check shared`.
 
 | Outfit | Part | Version | In game |
 |---|---|---|---|
-| Y2K Street Outfit | rear leather patch of the jeans | 1.0.0.3 | not checked yet |
+| Y2K Street Outfit | rear leather patch of the jeans | 1.0.0.3 | passed in 1.0.0.4, its reading direction on the list (`docs/validation.md`) |

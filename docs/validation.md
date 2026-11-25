@@ -63,6 +63,22 @@ The earlier Linux guide's open questions about unknown glove/head/cloak/combat
 parents were resolved for the specific presets documented here. Other parents
 still need individual verification.
 
+## Y2K Street Outfit on mod.io, 1.0.0.23, published 2026-11-25
+
+The user: "I have published it live".
+
+- **The Toolkit's `meta.lsx`:** Version64 1.0.0.23 (36028797018963991) and `PublishHandle` 6552733, the mod.io ID. The
+  Mods-folder pak (11:21:50, 52,407,942 bytes, MD5 `54cebdc7…`) carries the same `meta.lsx`, byte for byte.
+- **Audit:** 61 of the 1.0.0.21 build's 64 files are byte-identical, the thumbnail among them. The rest is the expected
+  three: no top-level `.loca`, a re-saved `GUI/metadata.lsf` (same content, only LSLib's own marker differs) and
+  `meta.lsx`. All 63 files of the pak are byte-identical to the Toolkit workspace. So the upload is the 1.0.0.22 content
+  the user looked at on five races, with the publish's `meta.lsx`. This is the local copy the Toolkit wrote; the file
+  mod.io serves wasn't downloaded.
+- **Profile:** with BG3 and the Toolkit closed, the Y2K entry's Version64 and PublishHandle were raised to 1.0.0.23 and
+  6552733 (the MD5 is the same as 1.0.0.22's); the other 40 entries are unchanged.
+- **Backup** of the published pak and the profile: `projects/y2k/dist/deployment-backups/20261125-112847-modio-1.0.0.23/`.
+- **The page** (text, tags, visibility): the user's; not read from mod.io.
+
 ## Aerobics Instructor Outfit on mod.io, 1.0.0.23, published 2026-11-23
 
 The user: "Published and the Toolkit is closed".

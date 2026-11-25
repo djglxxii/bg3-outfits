@@ -1,6 +1,6 @@
 # Y2K Street Outfit: mod.io listing
 
-**Draft for the user's review, 2026-11-25. Not published.** The model is Aerobics' listing
+**Published from the Toolkit by the user, 2026-11-25, as 1.0.0.23 (mod.io ID 6552733).** The model is Aerobics' listing
 (`projects/aerobics/publishing/modio-listing.md`), in the same voice: a light flavour opener, then
 plain facts, "Good to know" and "Requirements".
 
@@ -23,7 +23,8 @@ decisions are under "Review questions" at the end.
   cleared on every load is repeated here.
 - **Tags** (from mod.io's BG3 tag list, as Aerobics'):
   - Type: **Equipment**
-  - Equipment: **Armor**
+  - Equipment: **Armor** (proposed here; the live Derethee and Aerobics pages, read 2026-11-25, have **Other**
+    instead, and Aerobics **For Fun** as a second type)
   - Character Customisation: **Body Type 1**
   - Races: **Human**, **Elf**, **Half-Elf**, **Drow**, **Tiefling**
     - Read from the 1.0.0.22 pak's race maps (2026-11-25): all three items give their own fit to
@@ -62,7 +63,7 @@ In 1999 people half expected the world to end at midnight, and they met it in ba
 - **Cargo Jeans and Sneakers** (camp shoes): baggy washed grey denim cargo jeans, with a flap pocket on each thigh, stacked over chunky white and taupe sneakers. The badge on the back of the waistband is a natural 20, naturally.
 - **Sunglasses and Waist Chain** (Underwear slot): oval sunglasses with brown see-through lenses in a thin wire frame, and a thin gold rope chain.
 
-All three come in the **Y2K Street Handbag**, a fuzzy pink-and-white handbag waiting in the **Tutorial Chest**. Yes, that's a mind flayer on the front.
+All three come in the **Y2K Street Handbag**, a fuzzy pink-and-white handbag waiting in the **Tutorial Chest**.
 
 ### Good to know
 
@@ -113,11 +114,12 @@ For the file's changelog on mod.io:
 
 | mod.io ID | Version uploaded | Date | Live file | Public |
 | --- | --- | --- | --- | --- |
-| none yet | | | | |
+| 6552733 | 1.0.0.23 | 2026-11-25 | yes (the user) | not read |
 
 The mod.io ID is the `PublishHandle` the Toolkit writes into the workspace's `meta.lsx` when it
-publishes. The last Publish Local is 1.0.0.22 (2026-11-25, `docs/validation.md`); Publish stamps its
-own build above it.
+publishes. The row comes from that file and the Mods-folder pak the Toolkit wrote (`docs/validation.md`,
+"Y2K Street Outfit on mod.io, 1.0.0.23"). "I have published it live" is the user's report (2026-11-25);
+the page, its text and its tags weren't read from mod.io here. The next build must be above 1.0.0.23.
 
 ## Review questions
 
@@ -131,7 +133,8 @@ own build above it.
 4. **Credit for the character.** Partly answered (the user, 2026-11-25): "the tattoo and jewerly is
    Vanilla assets", so neither needs a credit. The hair wasn't named. If it comes from another mod,
    that mod's name and author go under Credits; the page can take the line at any time.
-5. **Wording.** The opener, the badge and mind flayer lines, the note on the sunglasses' fit and the
+5. **Wording.** The line about the mind flayer on the handbag is out (the user, 2026-11-25: "keep the
+   joke silent"). The opener, the badge line, the note on the sunglasses' fit and the
    "made to be worn together" point are mine. Change anything you like.
 6. **Other body types.** The section is the user's request (2026-11-25), and the rule for every outfit's
    page from now on. The wording is mine, and so is asking for the race as well: a dwarf or a gnome

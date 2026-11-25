@@ -107,7 +107,9 @@ Heels, soles, hat brims, circlets, buckles and armour plates should move without
 studied mods give them one influence per vertex: hats and circlets on one bone, shoes on two bones
 (`docs/third-party-mod-study.md`). Transferred body weights blend several bones and make these parts
 flex. Run this before joining the part into the garment. The check script's limit of 4 and its
-normalization still pass afterwards.
+normalization still pass afterwards. A mesh in which **every** vertex follows the same bone loses its weights in
+Divine and hangs at the rest pose in game (Y2K's glasses on `Head_M`), and the builder refuses it. Join the part
+to a garment mesh, or give one hidden vertex 2/255 of a second bone (`skinning.md`, "Rigid items").
 
 Tested on the HUM_F reference scene: a part bound to `Head_M` followed a 34° head turn by 128 mm. Its
 edge lengths changed by less than 1e-7 m, and every vertex had exactly one influence.
@@ -253,6 +255,31 @@ per body in `art/mesh/`.
 
 `tools/export_dorothy.py` (`split_off`, `paint_cloth`) is the worked example.
 
+**Several meshes.** Split a large item by whole pieces, each mesh under 65,536 exported vertices; they share one
+GR2 and one material (`tools/export_y2k.py`).
+- **Count the GLB's vertices, not Blender's.** The Y2K jeans had 63,844 in Blender and 66,044 exported, so the
+  button and rivets moved to the other mesh. The exporter reads the GLB back and refuses a mesh over the limit.
+- Check crossings **between** the meshes too: `check_garment.py` looks at one at a time.
+- Crossings that are there by design (a lens in its rim, wires run into each other) pass by their exact number, as the
+  model script counted them (`JOINTS`), never by raising a limit.
+
+**Distance versions (LODs).** The export writes the close-up meshes only. Run `tools/make_lods.py` after every export
+(`docs/windows-workflow.md`, "Distance versions (LODs)"), and look at each level with `tools/render_lods.py` before
+`write=1`. Settings: `projects/<slug>/art/lods.json`; the method is in `scripts/lodlib.py`. What made them hold up:
+- Vertices move only onto existing neighbours, so each keeps its own UV, normal and weights. One on a UV or
+  normal seam slides along its seam only.
+- What no ray gets out from is dropped, with 8 mm of it kept round what shows. With 4 mm, black teeth showed
+  along rims.
+- Beside another layer the error is capped at half the gap, so a waistband doesn't come through its tab.
+- Normals weigh less on thin forms, or a chain hardly simplifies.
+- **Two sprint phases in the fit,** and other phases in the check: with the run alone the jeans' seat lost 3 mm
+  in the sprint (9% more triangles at the first two levels).
+
+Y2K's items go from 263,400 triangles to 71,067 from 6 m, 35,312 from 12 m and 22,092 from 25 m, with 99% of the
+surface within half a pixel at 4K. Vanilla's clothes have one to four further levels, most halving from 6–15 m
+(trousers start at 3,700–4,200 triangles, boots at 2,500–6,400). In game the items look right (1.0.0.20); that
+the game switches between the levels hasn't been seen.
+
 To check an export before building, run the builder's own conversion and read the result back:
 
 ```powershell
@@ -261,9 +288,10 @@ $div = "tools\external\lslib\Packed\Tools\Divine.exe"
 & $div -g bg3 -a convert-model -s <out.GR2> -d <back.gltf> -i gr2 -o gltf
 ```
 
-Then confirm that `back.gltf` has one mesh per exported mesh (two with a cloth part), one primitive
-each, `JOINTS_0` and `WEIGHTS_0`, and one skin.
-Write both files to the scratchpad, not to the repo.
+Then confirm that `back.gltf` has one mesh per exported mesh (two with a cloth part), one primitive each,
+`JOINTS_0` and `WEIGHTS_0`, and one skin. The trip back hides one fault: a mesh on a single bone has lost its
+weights in the GR2, and the glTF shows them again. Read the GR2's own (`HasBoneWeights`; `skinning.md`, "Rigid
+items"). Write both files to the scratchpad, not to the repo.
 
 The committed `art/source/<BODY>.blend` must not contain Larian geometry. Save the export scene's
 garment and armature there. Open the export scene, delete every other scene and every body mesh,
@@ -282,6 +310,14 @@ Keep the body in the ignored workbench.
   for cut-out shaders.
 - Give render scripts absolute paths. In background mode Blender resolves a relative image or output
   path against the drive root.
+- Render on the graphics card: `tl.cycles_device(scene)` turns it on for the run without saving preferences
+  (five review renders went from 27 s to 16 s; `bake_ao` uses it too).
+- `tools/render_y2k_poses.py` is the fullest pose renderer to copy. It poses in numpy with the game's normals,
+  and draws the items with their maps, the head with its eyes and hair, see-through lenses, one of Blender's
+  world lights for metal to reflect (`env=interior.exr`), a plain grey albedo to judge relief (`grey=`), the
+  covered skin as a red light (`leak=1`) and UVs rounded as the GR2 stores them (`halfuv=1`).
+- Judge metal under at least two world lights, and cloth colours under the neutral grey one: the interior light
+  is warm.
 - Draw posed shots with the game's normals. Blender recomputes them from the bent faces and shows facets that
   the game doesn't (`skinning.md`, "Test in poses"; `normals=game` in `tools/render_aerobics_poses.py`).
 - Pass lists of shots in a file (`fshots=@<file>`): `cmd` reads `|` in an argument as a pipe, and the renderer

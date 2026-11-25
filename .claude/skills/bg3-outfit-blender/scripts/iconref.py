@@ -1,6 +1,6 @@
-"""Item-alone reference renders for inventory icon art (release.md section 1): the camera, lights and material that
-tools/render_dorothy_icon_refs.py and tools/render_aerobics_icon_refs.py each carry a copy of, plus posing, see-through
-parts and pieces arranged as a set (first used for the Y2K outfit, 2026-11-24). Needs Blender. Never saves the workbench.
+"""Item-alone reference renders for inventory icon art (release.md section 1): the camera, lights and material of the
+Derethee and Aerobics references, plus posing, see-through parts and pieces arranged as a set (first used for the Y2K
+outfit, 2026-11-24). Every tools/render_<outfit>_icon_refs.py uses it. Needs Blender. Never saves the workbench.
 
     import iconref as ir
     cam = ir.setup(size=1024, samples=128)
@@ -167,15 +167,18 @@ def _light(name, loc, power, size, colour):
     return obj
 
 
-def render(objs, cam, direction, out, flip=True, fill=FILL, exposure=0.0):
+def render(objs, cam, direction, out, flip=True, fill=FILL, exposure=0.0, zrange=None):
     """Frame objs from direction (from the subject to the camera), light and render them to out (a PNG path), with a
-    64 px copy beside it, and strip both PNGs' metadata. Removes its lights; objs stay."""
+    64 px copy beside it, and strip both PNGs' metadata. zrange: frame only what lies between these world heights (m);
+    the rest of the subject runs out of the picture. Removes its lights; objs stay."""
     sc = bpy.context.scene
     for o in sc.objects:
         if o.type in ("MESH", "CURVE", "LIGHT"):
             o.hide_render = o not in objs
     sc.view_settings.exposure = exposure
     pts = points(objs)
+    if zrange:
+        pts = pts[(pts[:, 2] >= zrange[0]) & (pts[:, 2] <= zrange[1])]
     centre = (pts.min(axis=0) + pts.max(axis=0)) / 2
     d = Vector(direction).normalized()
     rot = (-d).to_track_quat("-Z", "Y")

@@ -56,7 +56,20 @@ about 8 mm wide. The user asked for "some slight nipple formation but nothing ov
   points under the cloth must ask for the same clearance the dome was built for.
 
 Dead ends: Taubin smoothing of the body moved the underbust fold 8.8 mm; smoothing the cloth slid the dense
-nipple vertices sideways; a radial press-in left a cone. The forward-most point isn't the nipple.
+nipple vertices sideways; a radial press-in left a cone.
+
+**The forward-most point isn't the nipple.** HUM_F's most forward vertex is (±0.065, 0.159, 1.369); the nipple
+is (±0.0885, 0.158, 1.3895), the vertex standing farthest out of the ring 8–14 mm round it, 4.8 mm out of a
+cubic fitted there [measured].
+
+**The breast has a corner at the nipple.** Its profile is straight above and round below, so cloth at an even
+offset looks pointed. Blur 12 mm and add back the loss blurred by 24 mm: only the corner is rounded. A plain
+blur sinks the whole tip by 6.5 mm, and lifting that back with a narrow bump makes a new cone (`ROUND`, `blur`
+in `tools/create_y2k_tee.py`).
+
+**Offer a faint outline on a close top, small.** The user asked for one on the tee ("a very ever so slight
+outside of the nipple in the top") and on the leotard. The tee's rises 1.6 mm over 8 mm across [mine] and shows
+only in raking light. It's their call: ask.
 
 **The drawing's depth follows its own bust.** A cut keyed as fractions of the torso's depth jumps where the
 body's depth peaks (the nipple). Draw it as a curve in absolute coordinates (§4).
@@ -166,12 +179,13 @@ glance misled.
 ## 8. Skin, UVs and textures
 
 - **Skin:** smooth the seat over the back gusset, never the gusset's thigh edges; a rigid buckle yes, a
-  keeper no (`skinning.md`, "Test in poses" and "Give one weight function").
+  keeper no (`skinning.md`, "Test in poses" and "Give one weight function"). A close top with sleeves takes the body's
+  weights almost unsmoothed (`skinning.md`, "Sleeved tops").
 - **UVs:** split a one-piece's strap-to-crotch panels where a trim hides the cut (`uv-layout.md`, Method step 2).
 - **Folds:** close cloth over a torso that barely bends is nearly flat. Broad body-field bands read as lumps
   or abs in game (`folds.md` §5, "Close-fitting cloth").
-- **Gloss and fabric:** start roughness near 0.6 and scale a fabric scan to a model mod's tilt
-  (`texturing.md`, "Before you start" and §2).
+- **Gloss and fabric:** start roughness near 0.6 and bring the weave to a model mod's tilt
+  (`texturing.md`, "Before you start" and §2). On smooth, plain, pale cloth draw the knit instead of scaling a scan.
 - **Mirrored maps:** keep a centre-line pattern level across x = 0 (`tl.mirror_safe`).
 
 ## 9. Check and show

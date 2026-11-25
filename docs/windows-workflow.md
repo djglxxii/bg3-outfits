@@ -446,7 +446,7 @@ Save PNG or TGA files under `art/textures/`:
 
 | Name | Meaning | DDS format |
 | --- | --- | --- |
-| BM.png | Base color, sRGB | BC3_UNORM_SRGB |
+| BM.png | Base color; the values are taken as linear (below) | BC3_UNORM_SRGB |
 | NM.png | Linear normal; BG3 uses DirectX-style green (invert Blender's) | BC5_UNORM, or BC3 with `bg3-ag` |
 | PM.png | R metallic, G roughness, B white (vanilla about 1.0; purpose unverified) | BC1_UNORM |
 | MSK.png | Optional dye mask | BC1_UNORM |
@@ -461,6 +461,13 @@ require BM/NM/PM; the build refuses partial art rather than producing an item wi
 missing texture references. Materials use vanilla `CHAR_BASE.lsf` and bind the
 parameters `basecolor`, `normalmap`, `physicalmap` and optional `MSKColor`.
 The shader and parameter names were confirmed from `Materials.pak`.
+
+**BM.png's values reach the game as linear, not sRGB.** texconv takes a PNG without an sRGB chunk as
+linear, so writing `BC3_UNORM_SRGB` encodes it: the PNG values 60, 100, 130, 150, 180 and 200 are stored
+as 133, 168, 189, 203, 220 and 230, and the game decodes them back to PNG / 255 as a linear value
+[measured on the built DDS of three outfits, 2026-11-24 and 2026-11-25]. So a BM is lighter in game, with less
+contrast, than a preview that decodes the PNG as sRGB. Every approved outfit was made this way. Don't change the
+builder: it would darken all of them. The user's comparison of the two previews with the game is still open.
 
 An optional `art/material.json` configures `shader`, `normal_encoding`, `colors`,
 `mask_slots`, `vertex_color_mask` and `glass_suffix`. `vertex_color_mask: true` writes

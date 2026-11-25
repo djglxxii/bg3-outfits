@@ -50,7 +50,15 @@ matches the original prompt rather than their filename order:
 For another project, keep its captures in `temp/<slug>/screenshots/` or a local
 reference directory. Keep extracted game assets under ignored `reference/game/`.
 Use descriptive filenames such as `front.png`, `left.png`, `back.png`, `right.png`
-to make the reference order obvious.
+to make the reference order obvious. Then check each picture's visible direction and
+order by that: Y2K's `right.png` faces left and `left.png` faces right. Never mirror a
+side to match its name, because the character isn't symmetric (a tattoo, a parting).
+
+The newest pictures the user supplies are the authority on who the character is. They
+replace a save's portrait, a native render and any earlier sheet, whole: for Y2K a
+screenshot's swept fringe replaced the portrait's blunt bangs, and later four
+screenshots of a different character replaced Shadowheart. Carry nothing of the old
+identity over (`projects/y2k/review/reference-turnaround.md`).
 
 Strip PNG/JPEG metadata whenever images enter this workshop:
 

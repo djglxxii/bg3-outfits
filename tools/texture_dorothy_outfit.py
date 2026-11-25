@@ -3,7 +3,7 @@
 Run headless on the workbench. It never saves the .blend:
   tools\\bin\\blender.cmd --background reference\\game\\workbench\\dorothy.blend --python-exit-code 1 \\
       --python tools\\texture_dorothy_outfit.py -- [--rebake] [--bake-only] [--refold] [--wear=x] \\
-      [--leather-srgb=r,g,b] [--leather-rough=x] [--out=<dir>]
+      [--leather-srgb=r,g,b] [--leather-rough=x] [--as-built] [--out=<dir>]
 
 Method: the skill's texlib (references/texturing.md); tools/texture_dorothy_boots.py is the first worked
 example. This one adds what layered clothes need:
@@ -29,6 +29,9 @@ example. This one adds what layered clothes need:
    art/material.json and review/texture-report.json; preview albedo and normal go to the cache folder.
    With --out=<dir> all of it goes to <dir> instead, for a preview. --wear, --leather-srgb (the belt's
    Leather_Primary target) and --leather-rough (the belt's base roughness) override the defaults.
+   --as-built draws the preview albedo, and nothing else, as the built DDS reaches the game
+   (texlib.preview_maps); without --out it replaces the cached preview, which the icon references and
+   review renders read.
 
 Dye channels (stage-1 plan §4.4): Cloth_Primary denim; Cloth_Secondary the whites; Accent_Color the thigh
 ribbons and the embroidery (darker by tone); Leather_Primary the belt; Metal_Primary the hardware. Colour
@@ -1338,7 +1341,7 @@ def compose(d, meta):
     rep["clear_block_px"] = dict(x=clear[0], y_from_bottom=clear[1], size=160)
     maps = tl.encode_maps(atlas, tone, nrm, rough, metal, dye, clear, "Cloth_Secondary", 160, alpha=alpha)
     log(f"  maps filled {time.time() - t0:.0f} s")
-    preview = tl.preview_maps(atlas, tone, nrm, dye, colours, alpha=alpha)
+    preview = tl.preview_maps(atlas, tone, nrm, dye, colours, alpha=alpha, as_built="as-built" in OPTS)
     return maps, preview, colours, rep
 
 

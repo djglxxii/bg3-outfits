@@ -83,7 +83,7 @@ Then ask of each lesson:
 
 | Kind of lesson | Destination |
 | --- | --- |
-| The method for a stage | the outfit skill's `references/<stage>.md` (modelling, skinning, uv-layout, texturing, folds, close-fitting, other-bodies, release, reference-matching) |
+| The method for a stage | the outfit skill's `references/<stage>.md` (modelling, skinning, uv-layout, texturing, folds, other-bodies, release, reference-matching), or by kind of garment: close-fitting, trousers, accessories |
 | A general rule across stages | the outfit skill's SKILL.md, "Lessons that hold on every outfit", plus the stage guide |
 | How the user likes to work | the outfit skill's SKILL.md, "Working with the user" (and memory, if it isn't repo-specific) |
 | A symptom with its cause and fix | the outfit skill's `references/failure-modes.md`, one row, with its source tag |

@@ -6,13 +6,14 @@ halves sharing UVs, and a gate measured on the exporter's own triangles. Measure
 footwear's mirrored UVs, the boots' densities and seams) are in `docs/outfit-art-workflow.md` §3;
 this file is the method.
 
-Libraries: `scripts/uvlib.py` (`import uvlib as ul`) and `scripts/uvdraw.py` (`draw(layout, out, colours)`,
-the atlas picture, outside Blender); `ul.checker_material(name, cells)` is the review checker. A new
-outfit's UV script needs only its own group colours. Worked examples: `tools/uv_dorothy_boots.py`
-(five pieces, one 4096 atlas, the right boot sharing the left's UVs), `tools/uv_dorothy_outfit.py`
-(fifteen layered clothes pieces: welded mirror halves, unique tails, tubes, coverage-hidden faces),
-`tools/uv_aerobics_leotard.py` (a one-piece on a 2048) and `tools/uv_aerobics_footwear.py` (shoes with
-wrap-around overlays and rolled tubes).
+Libraries: `scripts/uvlib.py` (`import uvlib as ul`) and `scripts/uvdraw.py` (`draw(layout, out, colours)`, the
+atlas picture, outside Blender); `ul.checker_material(name, cells)` is the review checker. A new outfit's UV
+script needs only its own group colours. Worked examples: `tools/uv_dorothy_boots.py` (five pieces, one 4096
+atlas, the right boot sharing the left's UVs), `tools/uv_dorothy_outfit.py` (fifteen layered clothes pieces:
+welded mirror halves, unique tails, tubes, coverage-hidden faces), `tools/uv_aerobics_leotard.py` (a one-piece
+on a 2048) and `tools/uv_aerobics_footwear.py` (shoes with wrap-around overlays and rolled tubes),
+`tools/uv_y2k_jeans.py` (a dense item packed by outlines), `uv_y2k_tee.py` (a plain garment laid out whole) and
+`uv_y2k_accessories.py` (pipes and a repeating rope, straight from their grids).
 
 ## Decide first (in the stage-1 plan)
 
@@ -22,6 +23,10 @@ wrap-around overlays and rolled tubes).
   share UVs) doubles density and halves the bake, but every baked mark shows on both sides. Unique
   halves cost half the density. For clothes with asymmetric detail (a fly, a buckle on one side), lay
   out the asymmetric parts on their own.
+  - **Lay out a plain, pale garment whole.** Halves suit denim and leather, where weave and wear carry the
+    surface. A white tee is nearly all folds, its folds differ left to right, and the mirror line would run down
+    the chest. Whole, it cost about 30% of the density (5,243 texels/m at 4096 against about 7,400 [estimate]).
+    Settle it in the plan by asking what the eye has to look at.
 - **Groups and relative density.** Split faces into groups by what shows and how close the camera
   gets, and give each a density relative to the visible cloth: Dorothy's boots used 1.0 for visible
   leather, band and facings; 0.5 for lining and tread; 0.6 for metal and laces; 0.25 for strap
@@ -50,6 +55,13 @@ each face's group (Dorothy: `DOR_UVGroup`), nothing else.
    faces facing the axis). But a region boundary that is only a construction line (where a pelvis tube
    meets a leg annulus) is no seam: join those regions. Hide seams under trims where you can (Dorothy's
    tongue seams run under the lace facings, median gap 1.5–1.9 mm).
+   - **A region tagged per face by a chart coordinate is a stepped seam.** A pocket bag's edge, tagged where the
+     coordinate passed a value, crossed the mesh in 13 mm steps, and a UV seam on it would break the weave. Walk
+     one grid column from the pocket's end instead, give the faces behind it to the back panel, and draw the
+     seam itself on its own straight line in stage 6. When faces change UV group, make their region tags agree,
+     or the seam's field stops short (`shell_layout` in `tools/uv_y2k_jeans.py`).
+   - **Cut a tube or ring along the grid column that starts where the regions meet:** one vertex in, the edge
+     across at each vertex, out at the facing's free edge (`column()` in `tools/uv_y2k_tee.py`).
    - **Before cutting an extra seam, look for a trim that covers one.** A one-piece cut only where it's sewn
      leaves panels 0.6 m long, strap to crotch. Unrotated, they filled 22% of the map (2,588 texels/m). A
      waist seam under the belt's middle split them into four: 43% and 3,640 texels/m.
@@ -82,13 +94,25 @@ each face's group (Dorothy: `DOR_UVGroup`), nothing else.
    mean normal faces the surface it sits on) to the low-density group. A layer under another (a corset
    under a vest) is hidden face by face: a ray outward from the body hits the outer layer within a few
    cm. Give back one ring of faces along the outer layer's edge, where the inner one peeks out.
-6. **Orient, density, then pack.** For weave, knit or anything with a grain, `ul.orient_islands(islands,
-   uvl)` turns each island so the garment's vertical runs up the map (skip metal). `ul.scale_islands
-   (islands, uvl, groups, density)` scales each island to its group's density; then select every
-   piece's left faces and pack them in one call: `bpy.ops.uv.pack_islands(rotate=False, scale=True,
-   margin_method="FRACTION", margin=MARGIN_PX / SIZE, shape_method="CONCAVE")` (12 px at 4096). Free
-   rotation (`rotate=True, rotate_method="ANY"` or `"AXIS_ALIGNED"`) fills a few % more and is fine for
-   grainless leather (the boots).
+6. **Orient, density, then pack.** For weave, knit or anything with a grain, `ul.orient_islands(islands, uvl)`
+   turns each island so the garment's vertical runs up the map (skip metal; a sleeve takes the shoulder-to-elbow
+   direction, or it turns 45° off its own wales, since the rest pose's arm hangs at 34–45°).
+   `ul.scale_islands(islands, uvl, groups, density)` scales each island to its group's density; then select
+   every piece's left faces and pack them in one call:
+   `bpy.ops.uv.pack_islands(rotate=False, scale=True, margin_method="FRACTION", margin=MARGIN_PX / SIZE, shape_method="CONCAVE")`
+   (12 px at 4096). Free rotation (`rotate=True, rotate_method="ANY"` or `"AXIS_ALIGNED"`) fills a few % more
+   and is fine for grainless leather (the boots).
+   - **Pack dense islands by their outlines** (`ul.pack_outlines`). Blender's concave packer takes every face:
+     34,000 faces, two of the islands 8,000, weren't done after four minutes. Packing each island's triangulated
+     outline takes 6 s and gives the same kind of layout, so densities and seams can be tuned by looking at the
+     picture. Its callback pins the angle of islands with a grain and lets thin strips turn.
+   - **The longest panel sets the map's scale.** One that can't turn or be cut (a trouser leg, 1.2 m) fills the
+     map's height whatever else is packed. Raise the smaller parts' densities until the scale starts to drop
+     (`trousers.md` §8).
+   - **Straighten long trims.** A neckband or rolled hem is a grid: walk its quads and lay it as a rectangle
+     from the rows' and columns' mean lengths (`straighten()` in `tools/uv_y2k_tee.py`). Stitches and ribs stay
+     square, and it packs as a thin strip.
+   - **Pipes, wires and ropes need no unwrapping:** lay their strips from the grid (`accessories.md` §6).
 7. **Unflip.** `ul.unflip(obj, nl)`: the exporter splits quads along `loop_triangles`; a concave UV
    quad split on the other diagonal folds a triangle over. It moves the off-diagonal corner until no
    exported triangle flips. On mirrored pieces pass `both_diagonals=True`: the right twin's reversed vertex
@@ -151,6 +175,23 @@ differently for each body, so comparing UV arrays index by index reports moves t
 Compare each triangle's three UV corners as a set. Derethee's Body Type 2 meshes matched Body Type
 1's except 6 triangles per mesh: n-gons split along the other diagonal, with the same corners and
 area (`other-bodies.md` §8).
+
+**The GR2 stores UVs as half floats.** Between 0.5 and 1 the step is 1/2048: at 4096 a vertex can sit 1 texel
+off, below 0.25 it is within a quarter. A dense mesh (4–5 mm cells, 15 texels) gets about 5% local jitter, and
+renders with rounded UVs (`tools/render_y2k_poses.py halfuv=1`) showed no difference at the stitching. Don't
+rely on sub-texel alignment across seams; an 8192 map would be 2 texels off. LSLib also reads tangents back
+turned by 90°, on every one of our items, so that isn't a fault of a new export: compare the numbers with a
+shipped item's.
+
+## Adding a part to a finished item
+
+Lettering or a badge on an item whose maps are approved can go in without touching the rest
+(`uv_y2k_jeans.py --badge`):
+- Move one island to free room at its own density, after the pack: turn and scale it only, and give it its own
+  UV group, appended at the end of both scripts' lists so old numbers hold. Find the room by rasterising the
+  other islands at a quarter size.
+- Re-run the gate. Prove the rest by hashing each piece's UVs and vertices before and after.
+- Compare the maps on covered texels only: gutters change where an island leaves or arrives.
 
 ## Pitfalls
 

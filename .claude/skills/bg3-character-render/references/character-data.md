@@ -51,6 +51,11 @@ was read for Serelith: `SaveInfo.json`, `Globals.lsf` (and `.lsx`), `NewAge.lsmf
   appearance owner in the NewAge component data. Serelith's creation-name row was 3 and her appearance
   row 4, sharing owner 129: the appearance arrays hold a separate Guardian entry, so row numbers can't be
   assumed to match.
+- **A companion in the party may not be the origin companion.** In the newest save of 2026-11-25 the active
+  Shadowheart is More Hirelings' echo of her (named Echo Shadowheart, owner 133; creation, appearance and portrait
+  rows 7, 8 and 7), with her own saved colours: HUM Pallid -1 skin, Black Neutral hair, Elf Green A eyes. Reuse the
+  native head and hair meshes, and bake their materials again with the saved selections. Read the save before
+  reusing older companion art or the origin's presets (`projects/y2k/review/Shadowheart-capture.md`).
 - **Record the appearance**: race and body type, head, hair, hair and eye colours, skin, makeup,
   tattoos and piercings, as visual and material IDs. Resolve each against the vanilla banks and the
   installed mods' paks; a player's head or hair often comes from a mod (extract its listing and files to

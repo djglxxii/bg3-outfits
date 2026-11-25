@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import json
 import shutil
+import sys
 import tempfile
 import uuid
 import xml.etree.ElementTree as ET
@@ -16,6 +17,8 @@ from .model import load, SLUG, FOLDER, version64
 from .generate import metadata, installed_dependency
 from .tools import config
 from .xmlio import write
+
+SUMMARY_LIMIT = 250     # characters in mod.io's summary, which the description repeats (docs/windows-workflow.md)
 
 
 def load_bundle(project: Path) -> dict:
@@ -41,6 +44,15 @@ def load_bundle(project: Path) -> dict:
     if len(set(names)) != len(names) or project.name in names:
         raise ValueError("Duplicate or recursive bundle projects")
     return data
+
+
+def bundle_warnings(m: dict) -> list[str]:
+    """What a build or a Toolkit sync should say without refusing: a description too long for mod.io's summary."""
+    count = len(m["description"])
+    if count <= SUMMARY_LIMIT:
+        return []
+    return [f"The bundle's description (the Mod Manager text) is {count} characters; the mod.io summary it should "
+            f"match allows {SUMMARY_LIMIT}"]
 
 
 def members(project: Path) -> list[Path]:
@@ -174,6 +186,8 @@ def assemble(project: Path, m: dict, dep: dict) -> Path:
 def build_bundle(project: Path, *, source_only=False, settings=None) -> Path:
     from .build import build, pack_sources
     m = load_bundle(project)
+    for warning in bundle_warnings(m):
+        print(f"Warning: {warning}", file=sys.stderr)
     settings = settings or config()
     dep = installed_dependency(settings)
     for member in members(project):

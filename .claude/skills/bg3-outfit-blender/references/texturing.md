@@ -16,6 +16,9 @@ Library: `scripts/texlib.py` (`import texlib as tl`). Worked examples:
   `hex_holes`) live in the script; move them into texlib when a third outfit needs them.
 - `tools/texture_aerobics_leotard.py`, `texture_aerobics_footwear.py`, `texture_aerobics_sweatbands.py`:
   jersey, rib knit on a rolled tube, leather and rubber, terry round a ring, on 2048 atlases.
+- `tools/texture_y2k_jeans.py`, `texture_y2k_tee.py`, `texture_y2k_accessories.py`: washed denim and suede with
+  separate AO bakes and burned-in lettering, a drawn jersey with folds read off the reference, metal and glass
+  (`accessories.md` §7).
 
 ## Before you start
 
@@ -125,24 +128,47 @@ ao = tl.bake_ao(meshes, 2048, distance=0.03, samples=64)
   (`tl.sample_ao` resamples it). With mirrored halves, pass `occlude_mirrored=True`: the mirrored
   faces join as an occluder that rays hit but that isn't baked. Baking both halves into shared UVs
   prints a one-sided shadow (a belt tip's) onto both halves.
+- **Leave one-sided parts out of the shared pieces' AO.** A fly and a tab lie on the left only. Baked with them,
+  the shell under them is black, and the right half reuses those texels: a black rectangle beside the fly. Bake
+  the shared pieces without the one-sided ones, and the one-sided ones with everything. **Trousers have it in
+  motion too:** the other leg's shadow stays on the inner thigh when the legs part. Below the crotch leave the
+  other half out, blended over 60 mm (`ONE_SIDED`, `bake_shadow` in `texture_y2k_jeans.py`).
+- **Lines from a panel with loose walls:** pocket, fly and patch panels carry wall quads whose free edges give
+  dozens of tiny chains. Take edges from the panel's largest connected part only (`largest_part`). `tl.kd_sided`
+  gives a signed distance (positive to the left of the line, seen from outside), so a seam can have its welt and
+  rows on one side.
+- **Speed.** Call `tl.cycles_device(scene)` before any Cycles bake or render: a 2048 AO bake went from 26 s to 4
+  s on the graphics card with the same values. Run noise through `tl.by_chunks` on all cores (a wash step, 121 s
+  to 30; same result). AO depends only on the mesh, so give it its own cache (`--reshadow`) beside the lines'
+  (`--rebake`).
 - Cache everything in `reference/game/workbench/build-<outfit>-tex/bake.npz` and redo it when the
   workbench is newer or on `--rebake`. Compose runs many times; the bake shouldn't.
 
 ## 2. Compose, per texel
 
-Build five arrays over the covered texels: height `H` (mm), `tone` (greyscale sRGB BM value),
-`rough`, `metal`, and `dye` (the dye parameter name per texel, `tl.CONES` keys). Then, per material:
+Build five arrays over the covered texels: height `H` (mm), `tone` (greyscale BM value, which the game reads as
+linear: §3), `rough`, `metal`, and `dye` (the dye parameter name per texel, `tl.CONES` keys). Then, per
+material:
 - **Real-world scale.** Texel coordinates in mm (`col / texels_per_mm`, `row / texels_per_mm` of the
   texel's group) drive `tl.bilinear` over a scan at its physical tile size; position in 3D (mm) drives
   `tl.fbm` for mottling, wear and creases. Never use UV pixels alone: densities differ per group.
 - **Normal strength from the scan.** `tl.tile_slope_amplitude(src, tile_mm, tilt_deg)` scales a
   height scan to a chosen mean tilt (leather grain about 2–4°).
-- **Scale a fine fabric past real size, to a model mod's tilt.** At game density a fine knit's loops are
+- **Bring a fine fabric to a model mod's tilt, larger than life.** At game density a fine knit's loops are
   about a texel, and box-filtering leaves 0.19° of weave: in game the leotard read as plastic. Mods scale
-  their fabric so it reads (the Dolphin Shorts' knit 5.8°, a camisole's satin weave 26°). Render two or
-  three sizes at the model's tilt: cotton jersey at ×2, ×3 and ×4 (loops 1.4, 2.1, 2.8 mm) measured
-  5.5–6.4°. The user picked ×3, shipped since 1.0.0.7 ("pretty darn good" with the footwear, 1.0.0.11).
-  The far view barely changes; the knit shows from the mid view in.
+  their fabric so it reads (the Dolphin Shorts' knit 5.8°, a camisole's satin weave 26°). The far view barely changes;
+  the knit shows from the mid view in. Two ways:
+  - **Draw it, every stitch alike** (`tl.v_stitches`). It is the safe way on smooth, plain, pale cloth. The Y2K
+    tee: wale 1.6 mm at 5.0° tilt, roughness 0.92 ("keep A++", 1.0.0.11), shown to the user as steps on one
+    sheet.
+  - **Enlarge a scan,** when its own unevenness belongs to the cloth. Cotton jersey at ×2, ×3 and ×4 (loops 1.4,
+    2.1, 2.8 mm) measured 5.5–6.4° on the pink leotard, and the user picked ×3 ("pretty darn good" with the
+    footwear, Aerobics 1.0.0.11). **The same scan failed on the white tee at every size:** "a little on the
+    rough side" (×2), "leathery" (×1.5), "too rough" (×3). Its yarn's slubs, 1.3–2.6 mm long at real size, stood
+    out along a shadow's edge as worm-like pebbles, and enlarging the scan enlarged them. Why one garment took
+    it and the other didn't wasn't measured. Dense cloth with a texture of its own (denim, terry, worsted rib)
+    doesn't have the problem.
+  - A scan has a direction. The jersey's wales run along x: turn it a quarter so they run up the garment.
 - **A knit needs its large structure in the outline.** The same rib maps read as knit on warmers with
   irregular 8–12 mm rolls and "like rubber" on an even 5 mm band. A rib only in the NM, 0.4 mm deep on
   5 mm wales, likely fades in the coarse mips and leaves the shape's even sheen [my reading]. On a small or
@@ -168,6 +194,13 @@ Build five arrays over the covered texels: height `H` (mm), `tone` (greyscale sR
   patterns at the groin, with creases of 7–9° that no mesh or normal had. Feed `tl.mirror_safe(p, band)`
   (|x| eased to zero slope) to wrinkles, fans and gathers. A grey dye shows it where hot pink hides it
   (`--grey=0.5`).
+- **One field per soft line, added up.** Fold lines kept in one nearest-line field step where the nearest line
+  changes: 530 height steps and a thin curved crease on a shin. Give each soft line its own field with its own
+  fade at the reach, and add the reliefs. Fade seams out at their ends too, and smooth a line laid by rays by 6
+  mm, because the mesh's facets kink it (68 steps left).
+- **Chase the last steps.** Fifty in one spot were a real fault: a yoke seam that stopped 9 mm short, because
+  some faces had changed UV group without their region tag. Print where the steps are (a position range, 25 mm
+  cells) and crop the NM there.
 - **Construction:** `tl.stitch(dist_mm, arc_mm, offset, pitch, width)` gives thread and needle holes
   for a running stitch at `offset` mm from a seam line; welts, edge burnishing and folds are functions
   of the same distance; creases and wear are placed by 3D position (the ball of the foot, a knee).
@@ -176,6 +209,15 @@ Build five arrays over the covered texels: height `H` (mm), `tone` (greyscale sR
   repeat to its length (`L / round(L / P)`), or the pattern jumps where it meets itself. Check the
   size convention of each shape: Dorothy's flowers came out twice as large when diameters were
   passed as radii.
+- **Lettering and badges follow the part's middle line, not the map's axes.** A straight strip round a curved
+  hip unwraps bowed (1.5 mm of sag over 57). Bake two numbers per texel that grow along the reading direction
+  and upwards (a grid's column and row), and `tl.arc_frame` gives millimetres along and off the middle line,
+  with the signs and the mirror-handed workbench settled by the data. `tl.decal` draws the mask crisp, soft and
+  wide. The part needs unshared UVs at about 10 texels per mm.
+- **The maker's badge goes on every outfit with room for it** (the user, 2026-11-24: waistband patch, belt end,
+  boot tongue, hem label). Plan the place at stage 1; the masks, sizes and finish are in
+  `shared/badge/README.md`. Offer it, and the user can say no (the tee: "no badge on the tee"). Check the
+  reading direction in game.
 - **Cut-outs** (alpha-tested shaders): compose an alpha per texel (lace eyelets, scallop edges, a net)
   and pass it to `encode_maps`/`preview_maps` (`alpha=`). Report the clear share per piece.
 - **Tone stays greyscale where dye applies.** The dye supplies the colour, so BM carries shading and
@@ -203,6 +245,16 @@ had strong per-texel grain: 2–3% luminance spread at 0.5–2.5 mm, against 0.8
 - **One wear scale** multiplies the tone effects: wash, fade, welts, roping and edges. Render previews at
   two levels and let the user pick: they chose 1.8 over 1.0.
 
+The Y2K jeans (2026-11-24, "absolutely perfect" in game) added:
+- **The wash isn't one hue.** A washed denim's red over blue runs from 0.93 in the dark cloth to 1.04 in the
+  fade, and a single dye over a grey BM read grey-green beside it. `encode_maps(cast=)` tints the BM by the
+  wash, 4.5% here [mine]; keep it within a few percent so any dye still reads as itself.
+- **Measure contrast by band.** Scale the render to the reference's pixels and compare the standard deviation of
+  difference-of-Gaussian bands per body region. The eye read "flat": the 4–8 mm band was a third too weak on
+  hip, knee and seat, while the weave was too sharp.
+- **Stitching larger than life:** 1.4 mm wide at a 4.6 mm pitch (real topstitching is about 3 mm) shows at the
+  game's camera [mine].
+
 **Fade by zone where the nearest line changes kind.** A welt drawn from the distance to a seam steps where
 the nearest line becomes a hem fold (on the bisector between them). Smooth the indicator "the nearest line
 is a seam" in 3D (`tl.smooth3d`, sigma about 3 mm) to f. Scale seam features by clip(2f − 1) and fold-edge
@@ -215,12 +267,23 @@ are meant to be steep.
 ```python
 tl.check_finite(height=H, tone=tone, roughness=rough)
 nrm = tl.height_to_normal(SIZE, bake["idx"], H, bake["P"], texel_m)   # 3D run between texels
-colours, stats = tl.solve_dye_colours(tone, dye, seen, TARGETS)     # default dye per region
+colours, stats = tl.solve_dye_colours(tone, dye, seen, TARGETS)     # default dye per region (reads tone as sRGB, below)
 atlas = tl.Atlas(SIZE, bake["idx"], 24)                             # gutter fill
 clear = atlas.clear_block(160)                                      # alpha-tested shaders only
 maps = tl.encode_maps(atlas, tone, nrm, rough, metal, dye, clear, "<fallback dye>", 160)
-preview = tl.preview_maps(atlas, tone, nrm, dye, colours)
+preview = tl.preview_maps(atlas, tone, nrm, dye, colours, as_built=True)      # as the game draws it
 ```
+
+- **BM.png's values reach the game as linear, not sRGB** (`docs/windows-workflow.md`, "Paint textures"): PNG 100
+  is stored as 167 and drawn as a linear 100/255. A preview that decodes the tone as sRGB (`preview_maps`
+  without `as_built=True`) is darker and has more contrast than the game: one reason a look "read flat" or pale
+  in game. For new work preview `as_built=True` (the Dorothy and Aerobics scripts take
+  `--as-built`), and choose tones as linear ratios (0.155 of the leather for
+  burned letters). **Don't change the builder without the user:** every approved outfit was judged as built, and
+  a fix would darken them all. Their comparison of both previews with the game is still open.
+- `solve_dye_colours` decodes the tone as sRGB, so a default solved with it comes out lighter in game than its
+  target [follows from the two lines above]. The Y2K scripts solve from the linear mean instead
+  (`colours_linear` in their reports). Derethee's and the Aerobics defaults were approved in game as they are.
 
 - `height_to_normal` uses the 3D distance between neighbouring texels as the run, so island borders
   and density changes don't create false slopes. Report `tl.tilt_degrees(nrm)` per material: 2–4°
@@ -243,6 +306,12 @@ Script convention: `tools/texture_<outfit>_<item>.py -- [--rebake]`. It never sa
 
 ## 4. Review and gate
 
+- **Judge cloth at the edge of a shadow, at the game's pixel size.** Soft, even light and the denoiser hid what
+  the game showed at once: grain shows where light grazes. Render the piece under one hard light whose shadow
+  edge crosses it, at about 0.45 mm a pixel (the user's inventory view on a 4K screen), with no denoiser, and
+  turn the layers off one by one until the fault goes. **Do it on the user's own screenshot's view before
+  changing anything.** Three rounds went on guesses that this would have settled
+  (`projects/y2k/review/stage1-plan.md` §25, §33, §34).
 - Render the textured pieces in Cycles with the preview albedo (the shader's dye mix), the OpenGL
   preview normal and PM's roughness and metalness: front, back, three-quarter and close-ups, Standard
   view transform (AgX washes colours out). Dorothy's `render_dorothy_review.py --textured=<cache>

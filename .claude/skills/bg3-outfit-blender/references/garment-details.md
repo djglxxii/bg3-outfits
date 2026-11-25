@@ -40,8 +40,9 @@ Dolphin Shorts (`docs/third-party-mod-study.md`, "Soft cloth folds"), and read f
   knit and 2.8° on Dorothy's denim twill (1.0.0.5, no folds). 1.0.0.6's 5.7° "weave" was its sharp
   crease valleys, not cloth. Features must span at least 6–8 texels to survive mipmaps
   (`docs/outfit-art-workflow.md`, "What makes fabric read in game"). A fine knit at its real size is below a
-  texel and reads as plastic: scale the scan (cotton jersey ×3 on the Aerobics leotard, the user's pick)
-  to the model mod's tilt (`texturing.md` §2).
+  texel and reads as plastic: bring it to the model mod's tilt. On smooth, plain, pale cloth draw the knit (the
+  Y2K tee); a scan enlarged there reads as leather grain. Elsewhere scale the scan (cotton jersey ×3 on the
+  Aerobics leotard, the user's pick; `texturing.md` §2).
 - [ ] **BM nearly flat where dye applies.** Greyscale, carrying only shading: AO, faint fold shading
   (valleys −5 to −8%, ridges +2 to +3% for Dorothy) and seam lines. The Dolphin BM is almost white.
 - [ ] **Roughness by material.** About 0.73 for rib knit, 0.62 for jersey, 0.55 for leather, 0.86 for
@@ -57,6 +58,8 @@ Dolphin Shorts (`docs/third-party-mod-study.md`, "Soft cloth folds"), and read f
   panel edge helps: the Dolphin BM outlines every panel in grey.
 - [ ] **Turned or bound edges, not raw ones.** A rounded edge ring plus an inset facing (`modelling.md`).
   Hems and armholes get a bead or binding with stitching beside it.
+- [ ] **A place for the maker's badge** (`shared/badge/README.md`), with unshared UVs: a waistband patch, a belt
+  end, a boot tongue, a hem label. Every outfit with room for one, unless the user says no.
 - [ ] **Edges on stiff parts stay flat.** Waistbands, plackets, bound edges and facings are doubled cloth.
   Fade folds and wrinkles to about half or less there (Dorothy: 12 mm margins, waistband and placket
   at 0.5×).

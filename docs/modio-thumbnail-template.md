@@ -70,10 +70,16 @@ It takes the outfit from the item icons, for both the panels and the character.
 - **The icons** are each item project's one PNG in `art/icon/`. List the folders to find the file names. If an
   item has no icon yet, make its icon first (the project's icon brief). The icons carry each item's design and
   colours, and the item lines repeat them in words.
+- **Compare each icon with the model as it ships** before naming it. The thumbnail inherits what the icon shows, and a
+  garment may have changed since (Y2K's jeans were slimmed after their icon). Name a fresh render from the icon's
+  camera instead where they differ, and leave the icon alone.
+- **Five paths at most:** the image tool refuses more. The style reference and three items are four.
 
 Derethee's character was a particular one, and her face came from a four-view sheet made from in-game screenshots
 (`docs/screenshot-turnaround-workflow.md`). Use that route only when the thumbnail must show a particular
-character.
+character. Give the character one file, so that the brief stays within five: the four screenshots side by side, with
+the face and neck enlarged and the game's button prompts covered (`projects/y2k/review/thumbnail-character.png`). A
+redrawn turnaround sheet loses detail the screenshots have.
 
 Never point the model at Larian art, a Blender render of a Larian companion, or someone else's photos. A companion
 render (the `bg3-character-render` skill) can be the example character, but it must be composited by hand, not

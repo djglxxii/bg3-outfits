@@ -17,6 +17,7 @@ import xml.etree.ElementTree as ET
 from datetime import datetime
 from pathlib import Path
 
+from .bundle import bundle_warnings
 from .logo import logo_path, TOOLKIT_THUMBNAIL
 from .model import FOLDER
 from .tools import config, decode, divine
@@ -147,6 +148,8 @@ def sync(project: Path, *, apply: bool = False) -> str:
         version = attributes(meta.find(".//node[@id='ModuleInfo']"))["Version64"]
         lines.append(f"  meta     Mods/{m['module']}/meta.lsx: Toolkit's file, with name, author, "
                      f"description and Version64 {version} from the build")
+        if (project / "bundle.json").is_file():
+            lines += [f"  WARNING  {warning}" for warning in bundle_warnings(m)]
         for extra in extras:
             lines.append(f"  EXTRA    {extra.relative_to(data).as_posix()} (not in the pak, but Publish Local would pack it)")
         if not apply:

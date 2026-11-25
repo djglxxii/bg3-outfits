@@ -3,7 +3,7 @@
 Run headless on the workbench. It never saves the .blend:
   tools\\bin\\blender.cmd --background reference\\game\\workbench\\dorothy.blend --python-exit-code 1 \\
       --python tools\\texture_dorothy_red_boots.py -- [--rebake | --keep-bake] [--patent-srgb=r,g,b] \\
-      [--patent-rough=x] [--out=<dir>]
+      [--patent-rough=x] [--as-built] [--out=<dir>]
 
 The same steps as the lace-ups (tools/texture_dorothy_boots.py, the worked example; the shared steps are
 in the skill's texlib, walk-through in references/texturing.md). What is particular to these boots:
@@ -19,7 +19,9 @@ in the skill's texlib, walk-through in references/texturing.md). What is particu
 2. Compose height, tone, roughness and dye region per texel, then the tangent-space normal from height.
 3. Write projects/dorothy-red-boots/art/textures/{BM,NM,PM,MSK}.png, the default dye colours into
    art/material.json and review/texture-report.json; the preview albedo and normal go to the cache.
-   --out=<dir> sends all of it to <dir> instead, for a preview.
+   --out=<dir> sends all of it to <dir> instead, for a preview. --as-built draws the preview albedo, and
+   nothing else, as the built DDS reaches the game (texlib.preview_maps); without --out it replaces the
+   cached preview, which the icon references and review renders read.
 
 The material (agreed in the stage-1 plan, 2026-11-20): glossy patent leather on the upper, the block heel
 cover and the sole edge behind the heel breast, dyed Leather_Primary; a black sole edge, outsole and
@@ -329,7 +331,7 @@ def compose(d):
     rep["clear_block_px"] = dict(x=clear[0], y_from_bottom=clear[1], size=CLEAR_PX)
     maps = tl.encode_maps(atlas, tone, nrm, rough, metal, dye, clear, "Leather_Secondary", CLEAR_PX)
     log(f"  maps filled {time.time() - t0:.0f} s")
-    preview = tl.preview_maps(atlas, tone, nrm, dye, colours)
+    preview = tl.preview_maps(atlas, tone, nrm, dye, colours, as_built="as-built" in OPTS)
     return maps, preview, colours, rep
 
 

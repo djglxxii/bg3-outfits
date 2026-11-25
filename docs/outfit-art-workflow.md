@@ -755,7 +755,7 @@ garment GR2s.
 
 | Map | Channels | Notes |
 | --- | --- | --- |
-| BM | RGB base colour (sRGB) | Dyed areas need a neutral, light base: dye supplies the colour. Bake ambient occlusion into it. Vanilla cloth has mean luminance about 0.65 with a spread of about 0.2; the original Neon BM was a flat 0.88. |
+| BM | RGB base colour. The game's DDS is sRGB; our PNG's values are taken as linear (windows-workflow, "Paint textures") | Dyed areas need a neutral, light base: dye supplies the colour. Bake ambient occlusion into it. Vanilla cloth has mean luminance about 0.65 with a spread of about 0.2; the original Neon BM was a flat 0.88. |
 | NM (`bg3-ag`) | R = 0, G = Y, B = Z, A = X | Green is DirectX-style: **invert Blender's green**. Blue holds the normal's Z (about 1.0 on flat cloth). The original Neon maps wrote 0 there. |
 | PM | R metalness, G roughness, B white | Vanilla blue averages 0.99; its purpose is unverified, so keep it at 1.0. |
 | MSK | Dye region per texel | One colour per dye parameter, read from the game's shader (see [Dye masks](#dye-masks) below). Every texel needs one: black renders black. |

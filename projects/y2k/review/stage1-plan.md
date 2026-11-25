@@ -1048,4 +1048,5 @@ The user's download, ambientCG Fabric 060 (4K JPG, unpacked to `reference/cc0/am
 - **Synced:** the logo and `Projects/<Folder>/thumbnail.png` are new; a second dry run finds all 63 files matching. Backup `toolkit-backup/20261125-105418`.
 - **Publish Local 1.0.0.22** by the user, audited, profile entry raised (backup `projects/y2k/dist/deployment-backups/20261125-110046`). The next build must be above 1.0.0.22.
 - **Races in game (2026-11-25):** elf, half-elf, drow, tiefling and human, all fine (the user; `docs/validation.md`). That closes the plan's worry about tieflings' tails.
-- **Listing:** drafted in `projects/y2k/publishing/` with the user's body-type message, 2026-11-25; not published. Dyes confirmed by the user the same day. The character's tattoo and jewelry are vanilla (the user); the hair wasn't named.
+- **Published** by the user 2026-11-25 as 1.0.0.23 (mod.io ID 6552733), audited (`docs/validation.md`). The next build must be above 1.0.0.23.
+- **Listing:** in `projects/y2k/publishing/` with the user's body-type message, 2026-11-25. Dyes confirmed by the user the same day. The character's tattoo and jewelry are vanilla (the user); the hair wasn't named.

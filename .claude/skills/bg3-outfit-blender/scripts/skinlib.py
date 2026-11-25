@@ -19,10 +19,13 @@ heights and ball position are the boots' own choices; everything here is not).
   the bent surface over a set of test poses.
 - `spatial_smooth`: Gaussian-average weights over neighbours so strands that touch or cross (laces,
   fringes) move as one. Don't use it on parts that must hug a surface: they need its weights.
+- `GameNormals`: posed renders with the normals the game draws (rest normals turned by the blended bone
+  rotations), for any scene whose meshes the rig deforms.
 - `pose_crossings` with `standard_poses`, `foot_poses`, `body_poses`: the stage-4 gate beyond
   check_garment's inside counts: triangle crossings between pieces and with the visible body in each
   pose, on the exporter's triangles.
 """
+from contextlib import contextmanager
 from pathlib import Path
 
 import bpy
@@ -259,6 +262,13 @@ def weight_matrix(weights, bones):
     return W
 
 
+def posed_mats(rig, bones):
+    """Per bone its world deform matrix (bones, 4, 4) in the pose the rig is in now."""
+    Wm, Wi = rig.matrix_world, rig.matrix_world.inverted()
+    return np.array([np.array(Wm @ rig.pose.bones[b].matrix @ rig.pose.bones[b].bone.matrix_local.inverted() @ Wi)
+                     for b in bones])
+
+
 def bone_mats(rig, moves, bones):
     """Per bone its world deform matrix (bones, 4, 4) for a list of (bone, axis, degrees) moves. Hide or unbind the dense
     meshes first (modifier show_viewport = False): every move updates the scene. Restores the rig."""
@@ -271,9 +281,7 @@ def bone_mats(rig, moves, bones):
         for bone, axis, deg in moves:
             ns["_rotate"](rig, bone, axis, deg)
         bpy.context.view_layer.update()
-        Wm = rig.matrix_world
-        out = np.array([np.array(Wm @ rig.pose.bones[b].matrix @ rig.pose.bones[b].bone.matrix_local.inverted() @ Wm.inverted())
-                        for b in bones])
+        out = posed_mats(rig, bones)
     finally:
         for pb in rig.pose.bones:
             mode, q, loc, sc = saved[pb.name]
@@ -304,6 +312,71 @@ def deform_normals(N, W, M):
     for k in np.flatnonzero(W.any(0)):
         out += W[:, k:k + 1] * (N @ M[k, :3, :3].T)
     return out / np.maximum(np.linalg.norm(out, axis=1, keepdims=True), 1e-9)
+
+
+class GameNormals:
+    """Draws meshes the rig deforms with the game's normals: the rest corner normals turned by each vertex's blended bone
+    rotations, where Blender's own are recomputed from the bent faces and show every change in the weights' slope as a
+    facet (references/skinning.md, "Test in poses"). Set the pose, then render inside `with`:
+
+        shading = sl.GameNormals(rig)
+        with shading.shown(objs):
+            bpy.ops.render.render(write_still=True)
+
+    shown() hides objs from the render, puts posed copies in their place and takes them away again afterwards. What a
+    mesh's normals and weights are at rest is read once, the first time it is shown. Groups that aren't bones of the
+    rig are left out; a vertex with no weight keeps Blender's normal."""
+
+    def __init__(self, rig):
+        self.rig, self.bones, self.rest = rig, [b.name for b in rig.data.bones], {}
+
+    def _rest(self, o):
+        if o.name not in self.rest:
+            known = set(self.bones)
+            W = weight_matrix([{b: x for b, x in w.items() if b in known} for w in vertex_weights(o)], self.bones)
+            W /= np.maximum(W.sum(1, keepdims=True), 1e-9)
+            me, M = o.data, np.array(o.matrix_world.to_3x3().inverted().transposed())
+            N, corner = np.empty(len(me.loops) * 3), np.empty(len(me.loops), np.int32)
+            me.corner_normals.foreach_get("vector", N)
+            me.loops.foreach_get("vertex_index", corner)
+            N = N.reshape(-1, 3) @ M.T
+            self.rest[o.name] = N / np.maximum(np.linalg.norm(N, axis=1, keepdims=True), 1e-9), corner, W
+        return self.rest[o.name]
+
+    def copies(self, objs):
+        """Posed copies of objs, linked to the scene, in the rig's present pose. The caller removes them."""
+        X = posed_mats(self.rig, self.bones)
+        dg = bpy.context.evaluated_depsgraph_get()
+        out = []
+        for o in objs:
+            N, corner, W = self._rest(o)
+            me = bpy.data.meshes.new_from_object(o.evaluated_get(dg))
+            me.transform(o.matrix_world)
+            assert len(me.loops) == len(corner), f"{o.name}: a modifier changes its faces"
+            me.polygons.foreach_set("use_smooth", [True] * len(me.polygons))
+            me.normals_split_custom_set(deform_normals(N, W[corner], X).tolist())
+            c = bpy.data.objects.new(o.name + "_game", me)
+            c.color = o.color
+            bpy.context.scene.collection.objects.link(c)
+            out.append(c)
+        return out
+
+    @contextmanager
+    def shown(self, objs):
+        objs = list(objs)
+        hidden = [o.hide_render for o in objs]
+        made = self.copies(objs)
+        for o in objs:
+            o.hide_render = True
+        try:
+            yield made
+        finally:
+            for c in made:
+                me = c.data
+                bpy.data.objects.remove(c)
+                bpy.data.meshes.remove(me)
+            for o, h in zip(objs, hidden):
+                o.hide_render = h
 
 
 # ------------------------------------------------------------------------------------- pose tests

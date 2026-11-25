@@ -16,6 +16,8 @@ Library: `scripts/skinlib.py` (`import skinlib as sl`). Worked examples:
   the foot, the fit to a bending surface for facings, eyelets and laces, smoothing for laces.
 - `tools/skin_aerobics_leotard.py`, `skin_aerobics_footwear.py`, `skin_aerobics_sweatbands.py`: a
   skin-tight one-piece, tall shoes by the angle round the joint, bands round a limb.
+- `tools/skin_y2k_jeans.py`, `skin_y2k_tee.py`, `skin_y2k_accessories.py`: wide legs as one function of place
+  (`trousers.md` §7), a close tee with sleeves, a chain and rigid glasses (`accessories.md`).
 
 ## Before you start
 
@@ -39,7 +41,7 @@ Library: `scripts/skinlib.py` (`import skinlib as sl`). Worked examples:
 | Strands that touch | laces, fringe, tassels | Fitted or copied, then `sl.spatial_smooth` |
 | Hanging | skirts, flaps, coat tails | The body's, then smoothed across the panel (recipes §2) |
 | Cloth | ribbon tails and loose parts that should swing | Skinned like what they hang from, in their own mesh flagged Cloth, with pin paint (below) |
-| Rigid | soles, heels, hat brims, buckles, plates | One bone, one influence (recipes §2a), or a position function that comes out single-bone there |
+| Rigid | soles, heels, hat brims, buckles, plates | One bone, one influence per vertex (recipes §2a), or a position function that comes out single-bone there. Never a whole mesh on one bone ("Rigid items", below) |
 | Over a masked region | a boot's foot, a glove's hand | A position function by bone heads and measured blends; nearest-face copies hit the wrong part |
 
 **Limit the source.** `keep(tri, centre)` decides which body triangles a piece may read: each leg
@@ -101,6 +103,24 @@ special case.
   body, and more smoothing moved the fold (dwarf plan §15).
 - **Fit small hardware to the piece it sits on.** Eyelets fitted to a shoe's upper touched the eyestays
   in 9 poses; fitted to the eyestays, in none.
+- **Small hardware takes its weights vertex by vertex from the surface right under.** One rigid set per rivet (8
+  mm) and button (17 mm) left them 1–2 mm in or off the bending cloth in 40–50 of 66 poses. Per vertex they were
+  clear, and no bending shows at that size.
+- **Leave a lace's fit alone when it lies on the upper.** Averaging the fitted weights over 3–6 mm sank the
+  sneakers' strands up to 1.1 mm into the upper; unaveraged, the crossings went from 791 pairs to 11. Smoothing
+  suits strands that touch each other across a gap (Dorothy's hook lacing). Measure both.
+
+## Rigid items
+
+**A mesh must follow at least two bones.** Divine writes a mesh whose vertices all follow one bone without
+weights and with flags 0, and the game leaves it at its rest pose: glasses on `Head_M` hung in the air while the
+head moved (Y2K 1.0.0.6 and 1.0.0.7). The builder refuses such a mesh now. Join it to a mesh that follows other
+bones, or give one hidden vertex 2/255 of a second bone. Worked example and dead end: `accessories.md` §5;
+facts: `docs/windows-workflow.md`, "A mesh must follow at least two bones".
+
+**Read the GR2's own weights.** The trip back through glTF fills in weights the GR2 doesn't have, so a
+vertex-by-vertex comparison passed the broken meshes. Read the GR2 with LSLib: `BoneBindings`, `HasBoneWeights`
+and `UserMeshProperties.Flags` (16 is skinned, 40 is Larian's rigid monocle, 0 is neither).
 
 ## The fit to a bending surface
 
@@ -150,6 +170,33 @@ frame lets the leg through (`--upper-smooth=sigma,z0,z1` in both `skin_dorothy_b
   steep step is the cause.
 - Dead ends: wider averaging (12–16 mm) moves crossings into every other frame; averaging only the upper
   leaves 1,006 in one frame.
+
+## Weight ramps at a joint
+
+**A ramp must be wider than the bend.** Cloth turns inside out where a weight goes from 0 to 1 over fewer
+degrees round a joint than the joint bends. In front of the hip the body's own share goes from 0.2 to 0.8 in
+30°, and the run bends 50–70°: where cloth stands off the body, use a straight ramp over 85° (30–115° round the
+joint). It is the footwear rule above ("Span") for any joint, and it was the cause of a torn patch at the jeans'
+pocket mouths.
+
+**Noise counts as a ramp.** ±0.05 of share 85 mm from a joint is 4 mm of travel, more than the gap between two
+rows. Averaging over mesh neighbours (16 passes) kept the body's facets, because dense rows get less smoothing;
+a 12 mm Gaussian in space (`sl.spatial_smooth`) removed them. Folds in the run: 117 pairs, then 1.
+
+## Sleeved tops
+
+- **Close cloth wants the body's weights almost unsmoothed.** 4 mm off the skin there's no room for cloth that
+  moves unlike it. Averaged 6 times, and 60 in the armpits, her torso came through the tee's panels (1,997
+  crossings over 96 poses, up to 5.7 mm) and showed at the shoulder tips with the arms overhead. With 2 passes
+  and 4 in the armpit: 42, only with the arms straight forward (`SMOOTH_N`, `PIT_N` in `tools/skin_y2k_tee.py`).
+  Limit which skin each panel may read only near the armpit (below z 1.43); let both read any skin above it.
+- **Sort the pose crossings by which part meets which cloth.** The idle's 600 pairs, up to "14 mm of skin", were
+  the arm hanging against the side. Split them into her torso through the panels and her arm through the sleeve
+  (faults), against the arm into the panel and her side into the sleeve (the pose: the body crosses itself 78
+  times there). The total moved by a tenth between settings; the sorted torso count moved 47 times, and that
+  found the smoothing (`tools/check_y2k_tee_poses.py`).
+- Pose the arms and neck too: `sl.upper_poses` (raised forward and to the side, a T pose through the shoulder
+  blades, the neck turned and bowed), beside `sl.standard_poses`.
 
 ## Cloth parts
 
@@ -220,6 +267,12 @@ summaries and fit misfits as `OUT` lines.
    - Remove hidden regions from the body before counting (keep only triangles not in the mask's
      codes). The remaining body has open ends: limit any inside test to about 1 cm, or a sole below a
      shin's open end counts as "inside".
+   - **On an open garment, test inside by ray parity,** in two or three horizontal directions. The nearest
+     face's normal lies near open edges: a hand in the run loop read 55 mm inside an open-topped pair of jeans,
+     and 0 by parity.
+   - **Pose dense items in numpy.** Through Blender's modifiers a 200,000-triangle item takes seconds per move.
+     `sl.weight_matrix`, `sl.bone_mats` or `sl.game_mats`, `sl.deform` and `sl.deform_normals` do the game's
+     blending on arrays: 95 poses with every crossing check in about 80 s (`tools/check_y2k_jeans_poses.py`).
    - **Add the body's own motion.** The synthetic poses bend the joints far less than the game
      does, so a garment that passes them can still clip in game. Derethee passed stride on Body Type
      2, and the user then saw skin through the stockings behind the knee when running. Each body has
@@ -262,14 +315,25 @@ summaries and fit misfits as `OUT` lines.
      joint. Layers 0.2 mm apart in a blend's tail cross by that much: name it.
 4. Render the worst poses (pose the rig with `_rotate`, render the review panels, restore the pose)
    and close-ups of any crossing.
-   - **Draw posed shots with the game's skinned normals, not Blender's.** Blender recomputes a posed
-     mesh's normals from the bent faces, so every change in the weights' slope shows as a facet, and
-     Workbench cavity makes it louder. The game turns the exported rest normal by the vertex's blended
-     bone rotations. Over a leotard's front panel in one run frame the two differ by 10° (p95), 33° at
-     most, and the geometry itself had moved less than 1 mm. The user saw lumps on the abdomen in that
-     render that would never show in game. `tools/render_aerobics_poses.py` (`normals=game`, its default)
-     draws each mesh as a posed copy with its rest corner normals turned that way. Copy it into every
-     outfit's pose renders; `render_dorothy_poses.py` still uses Blender's normals.
+   - **Draw posed shots with the game's skinned normals, not Blender's.** Blender recomputes a posed mesh's
+     normals from the bent faces, so every change in the weights' slope shows as a facet, and Workbench cavity
+     makes it louder. The game turns the exported rest normal by the vertex's blended bone rotations. Over a
+     leotard's front panel in one run frame the two differ by 10° (p95), 33° at most, and the geometry itself
+     had moved less than 1 mm. The user saw lumps on the abdomen in that render that would never show in game.
+     `tools/render_aerobics_poses.py` (`normals=game`, its default) draws each mesh as a posed copy with its
+     rest corner normals turned that way. `sl.GameNormals` does it for any scene and `sl.deform_normals` on
+     arrays (`tools/render_y2k_poses.py`); `render_dorothy_poses.py` needs `normals=game`.
+   - **Draw the covered skin as a red light to see whether a crossing shows.** Counts and depths can't say.
+     `tools/render_y2k_poses.py leak=1` paints the skin the garment covers at rest with a red emission and
+     counts red pixels: 133 pictures (19 poses, 7 sides) in 2.5 minutes answered it for the whole tee, and found
+     the one spot that showed, where the counts gave no hint. Leave out skin within 25 mm of an opening. It
+     serves the rule to change only what shows.
+   - **Head B's face bones aren't in the body's rig.** Drawn in a pose, its face goes to the origin as long
+     streaks, and neck crossings are read off a torn mesh. Give vertices whose weights all miss the rig to
+     `Head_M` (`prepare()` in `render_y2k_poses.py`).
+   - **Each mesh of an LSLib glTF has its own bone list.** Posing the body's LOD 1 by another mesh's joint names
+     exploded it and counted 2,300 skin crossings that were 81. Read the joints of the node's own skin
+     (`lodlib.joint_names`), and look at one posed picture before believing a posed count.
    - **If the naked body looks lumpy in the same render, the render is wrong, not the weights.** Look at
      rest too before blaming weights: two faint dimples under the belt were in the rest shell, which
      followed the body's own midline groove. Dead end: smoothing the front panel's weights (12–30 mm) cut

@@ -103,6 +103,11 @@ perspective, or leave them until the camera solve.
 - **Anchor one or two sizes to an example mod of the same kind**, measured from its mesh
   (`docs/third-party-mod-study.md`). Dorothy used Phantom of Ruins' boots: length past the toe, shaft
   top, ball width.
+- **Scale a drawn sheet by the body under it, per region,** before choosing offsets or reading a garment as
+  baggy. Measure the drawn body at a landmark both show (the waistband on bare skin) and divide the garment's
+  outline by it. The Y2K sheet's hips are 1.13–1.19 times HUM_F's: its jeans looked 25–40 mm off her hips when
+  laid over at true height, and are 2–10 mm off once scaled. The block-out skipped the step, and the user read
+  its seat as "super baggy".
 - **Fill in the rest from the ratios.**
 - **Label every number as yours until the user confirms it**, and say where it came from.
 
@@ -145,6 +150,13 @@ phantom SDF wall).
    Exclude an ambiguous point with `--exclude` and see whether the rest agree.
 
 Dorothy's RMS went 23.5 → 17.9 → 11.5 px as the collar, welt, vamp and straps were corrected.
+
+**Solve a detail tile's own camera, roll included, before judging its form.** A close-up tile on a sheet has a
+camera of its own. With yaw and pitch guessed (62°, 11°), a sneaker's toe looked 10 mm too tall and nearly got
+cut down; a search over yaw, pitch, roll, field of view and shift, scored on outline landmarks, gave 65.7°, 9.0°
+and 4.3° of roll, and the outlines agreed. Then trace the tile's lines by casting rays onto the model and
+reading them in an unrolled space (wall: length round the shoe and height; upper: girth and length). The
+generator draws them as curves in millimetres (`LINES`, `MUD`, `EYE` in `tools/create_y2k_sneakers.py`).
 
 **The workbench body is mirror-handed.** HUM_F's toes point to +y and its `_L` bones sit at +x, so a
 front camera shows `_L` on the image left, where a photo shows the wearer's left on the image right. No
@@ -197,6 +209,10 @@ Then:
   produced a false 35 px error.
 - **Project the model's own points** through the camera when a difference looks large; it is exact,
   where reading the render is not.
+- **Asymmetric pieces:** a fly, patch or button sits on one side, and the workbench is mirror-handed. Flip the
+  renders before setting them beside the sheet (its 45° view then pairs with the model's 315°).
+- **Judge relief in a lit clay.** Workbench's flat matte light hid 1–2 mm steps. A Cycles clay with one key
+  light at the upper left showed every step and gap in 1–2 minutes.
 
 ## 7. Iterate, then show the user
 
@@ -248,7 +264,9 @@ natural than before" (1.0.0.7; `folds.md` has the method).
    - **Measure the BM too** with `scripts/bm_bands.py`: the luminance spread, relative to the mean, in
      weave, grain, mottle and wash bands. The "robust" figure is the cloth; the std and p99 add the
      seams and stitching. This is what showed Dorothy's denim grain at 2–3× the model's (felt-like),
-     and that the model's look came from construction, not from the cloth's texture.
+     and that the model's look came from construction, not from the cloth's texture. **Read both from the
+     built DDS.** Our PNG's values are linear in game and a mod's DDS holds sRGB values, so the same cloth
+     read from our PNG shows about 2.2 times the relative spread [derived from the sRGB curve, not remeasured].
    - **Per body region** with `scripts/nm_region.py`, which picks a HUM_F body region's faces on the
      mod's own mesh, masks their UVs and runs `nm_bands.py` on them. Compare like with like: cloth that
      hangs takes other folds than cloth that clings, and a region crossed by seams, boning or trims

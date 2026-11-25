@@ -16,7 +16,8 @@ from bg3outfits.assets import (meshes, texture_source, content_dir, alpha_covera
                                build_assets)
 from bg3outfits.build import required_paths, verify_pak, source_hash
 from bg3outfits.deploy import enable_profile, disable_profile, renamed_paks
-from bg3outfits.bundle import load_bundle, members, assemble, required_bundle_paths
+from bg3outfits.bundle import (load_bundle, members, assemble, required_bundle_paths, bundle_warnings, build_bundle,
+                               SUMMARY_LIMIT)
 from bg3outfits.generate import (write_generated, root_template, race_entries, localization, metadata, stats,
                                  gustav_dependency)
 from bg3outfits.model import (new_manifest, validate, version64, create_project, load as load_manifest, RACES, SLOTS,
@@ -30,7 +31,7 @@ from bg3outfits.tools import decode
 from bg3outfits.material import settings as material_settings, preset_uuid, shader_file
 from bg3outfits.loot import (settings as loot_settings, bag_entry, bag_table, treasure_tables, container_template,
                               container_stats, BACKPACK_ICON)
-from bg3outfits.toolkit import workspace, merged_meta, plan
+from bg3outfits.toolkit import workspace, merged_meta, plan, sync
 from bg3outfits.logo import logo_source, logo_path
 from bg3outfits.imagemeta import strip, strip_file, images
 
@@ -663,6 +664,31 @@ class OutfitTests(unittest.TestCase):
 
     def test_resource_banks_live_in_a_pak_folder_the_game_loads(self):
         self.assertEqual(content_dir("AshCourtCoat"), "Public/AshCourtCoat/Content/[PAK]_AshCourtCoat")
+
+    def test_bundle_build_and_sync_warn_when_the_description_outgrows_the_modio_summary(self):
+        bundle, first, second, data = self.bundle_fixture()
+        self.assertEqual(SUMMARY_LIMIT, 250)
+        toolkit = f"Pair_{data['uuid']}"
+        for count, warned in ((SUMMARY_LIMIT, False), (SUMMARY_LIMIT + 1, True)):
+            with self.subTest(count):
+                # Characters, not bytes: the accented letter counts once.
+                data = dict(data, module=toolkit, description=chr(0xE9) + "x" * (count - 1))
+                (bundle / "bundle.json").write_text(json.dumps(data), encoding="utf-8")
+                self.assertEqual(len(bundle_warnings(load_bundle(bundle))), int(warned))
+                # The build says so on stderr and goes on.
+                errors = io.StringIO()
+                with (patch("bg3outfits.bundle.installed_dependency", return_value=DEP),
+                      patch("bg3outfits.build.build"), contextlib.redirect_stderr(errors)):
+                    src = build_bundle(bundle, source_only=True, settings={})
+                self.assertTrue((src / f"Mods/{toolkit}/meta.lsx").is_file())
+                self.assertEqual("251 characters" in errors.getvalue(), warned)
+                if not warned:
+                    self.assertEqual(errors.getvalue(), "")
+                # So does the Toolkit sync, in its list.
+                with (patch("bg3outfits.deploy.verified_build", return_value=(data, bundle / "pair.pak")),
+                      patch("bg3outfits.toolkit.config", return_value={"game_dir": str(self.root)}),
+                      patch("bg3outfits.toolkit.plan", return_value=([], [], metadata(data, DEP)))):
+                    self.assertEqual("251 characters" in sync(bundle), warned)
 
     def test_bundle_hash_detects_member_changes_and_rejects_escape(self):
         bundle, first, second, data = self.bundle_fixture()

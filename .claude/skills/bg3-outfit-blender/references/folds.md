@@ -305,6 +305,32 @@ tilt and ±0.3 mm of height; the bigger numbers (a bustier's 13.6°) are seams, 
 - On taut cloth over the groin, no drag fan: on mirrored texels it drew a centre line (`texturing.md` §2,
   "level across x = 0"), and the sheet shows it smooth.
 
+**Folds read off the reference's own pictures.** When the sheet draws the folds that matter (a loose top),
+recover their relief from the shading instead of drawing fans (`tools/relief_y2k_tee.py`, Y2K plan §23; in game
+the tee's folds read right once its knit was fixed):
+1. Lay each view on the model by landmarks: a linear map, bent by a thin plate where the sheet's pose or body differs.
+2. Fit the picture's light as a smooth function of the model's normals and divide it out. What the body's own
+   form explains drops out.
+3. Integrate what remains along the light's vertical direction to a height (gain 0.41–0.44, fitted from the
+   pictures' own contrast). Project the heights back to the texels, each view weighted by how squarely they face
+   it.
+
+What made it work:
+- Smooth the normals 7 mm before weighting the views: a seam's one-millimetre turn switches a view off and steps
+  the height.
+- Fill hair, seams and highlights from the cloth beside them. A mask zeroed at its edge draws a line along the light.
+- High-pass and soft-limit the heights (tanh), and fade the folds to nothing at stitched lines.
+- **Blur the height by about the narrowest real fold** (1.6 mm sigma [mine]). The picture's own grain came out
+  as 3–8 mm bumps, half of that band's tilt.
+- Read the background's brightness for a pale garment on a pale ground, not a fixed "white".
+- Add nothing of your own: a fine crinkle invented on top was taken out again (off from Y2K 1.0.0.8).
+- The check is the height-step count without stitching: 0 at 4096 and 2048.
+
+Match folds **by width** against an outfit the user likes before touching the weave. The white tee that read
+"rough" had a knit no coarser than the leotard's, and its 3–8 mm and 8–20 mm crumple was 1.6 and 4.7 times as
+strong (`projects/y2k/review/tee-smoothness.png`). Turn fold gain, fine crinkle and knit tilt together on one
+sheet of options. That settled only part of it: the scan's yarn was the rest (`texturing.md` §2).
+
 ## 6. What to show and the gate
 
 - **Stage 3:** a before/after sheet per piece against the reference crops (`compare_sheet.py`), for

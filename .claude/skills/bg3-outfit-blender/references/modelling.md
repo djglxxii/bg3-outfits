@@ -5,9 +5,11 @@ constants, on the vanilla body, in the workbench. It is how the Dorothy boots re
 40,801 triangles with no crossings, and how the Dorothy clothes were built. Facts learned per garment
 (offsets that worked, what folded and why) are in `docs/outfit-art-workflow.md` §2; this file is the
 method. When the user gives a reference image, `reference-matching.md` runs alongside it. Skin-tight
-garments (leotards, leggings, swimwear, tight tops) have a guide of their own, `close-fitting.md`.
+garments (leotards, leggings, swimwear, tight tops) have a guide of their own, `close-fitting.md`; so do
+trousers and wide legs (`trousers.md`) and glasses, chains and other accessories (`accessories.md`).
 
-Library: `scripts/meshlib.py` (`import meshlib as ml`). Worked examples:
+Libraries: `scripts/meshlib.py` (`import meshlib as ml`), and for shoes and panels `scripts/shoelib.py`
+(`import shoelib as sl`). Worked examples:
 - `tools/create_dorothy_boots.py`: an SDF solid sampled in rings, a clipped shell, a swept sole with
   tagged bands, straps and hardware settled onto it, laces laid over everything, landmarks for the
   photo solve.
@@ -20,6 +22,8 @@ Library: `scripts/meshlib.py` (`import meshlib as ml`). Worked examples:
 - `tools/create_aerobics_leotard.py`: skin-tight cloth on two charts, rested on smooth envelopes.
 - `tools/create_aerobics_sneakers.py`, `create_aerobics_legwarmers.py`, `create_aerobics_sweatbands.py`:
   raised overlay panels and a swept cupsole, scrunched knit rolls, headwear fitted to many heads.
+- `tools/create_y2k_sneakers.py`, `create_y2k_trims.py`, `create_y2k_tee.py`: stepped overlays and drawn sole ridges
+  on `shoelib`, patch pockets and a fly cut from the shell, a tee relaxed over the body.
 
 ## Why generators
 
@@ -96,6 +100,19 @@ from it (2026-11-18):
   depth plus 2 mm), then blend to the body offset. A layer worn outside the hem (a frill) otherwise
   ends up within a millimetre of the facing.
 
+**A fitted top that bridges** (a tee, a blouse, a jersey dress). Cut one connected shell like the garment, front,
+back and sleeve grids sharing their seam vertices. Start it on the body, then relax it in numpy as a membrane with
+the body as an obstacle and a weak pull toward it (`tools/create_y2k_tee.py`: 8,340 vertices and 900 passes in 40 s, 0
+crossings on the first full run; the approved tee). It could move into meshlib for the next top.
+- **One number sets the fit: the bridging length L** (pull = step/4 × (edge/L)², for a grid of quads). 30 mm
+  follows the body, 75 mm spans the cleavage and armpits like a tee, 90 mm hangs straight from bust to hem
+  [mine].
+- Seam vertices keep to planes (armhole, side, shoulder), so the cuts stay where the pattern put them.
+- Heavier edge weights near a spot draw the grid closer there without new topology.
+- **Smooth the body first** with PN triangles (normals shared across the region splits), or its facets show in
+  pale cloth.
+- The bust's corner and the nipple: `close-fitting.md` §2. Weights: `skinning.md`, "Sleeved tops".
+
 **Panels on a skin chart** (open garments: a vest, a bolero, a skirt panel). Key the outline on 3D
 body points where the edges must land, not on guessed angles. Map them to a chart (angle round an
 axis, height; above the shoulder, fan the rays up from a point on the axis instead), run a spline
@@ -121,7 +138,43 @@ minimum joins several shapes into one panel with rounded corners. Cut every face
 a crossing within 12% of an edge's end onto that vertex so no slivers form. Offset the inside faces along
 the vertex normals, and add a wall of its own vertices along the edge, so both sides render hard. Only the
 walls cost triangles (146 quads a shoe), and the panel can't cross its shell. Keep raised vertices on an
-open bottom edge on that edge's line (`split_field`, `raise_panel` in `tools/create_aerobics_sneakers.py`).
+open bottom edge on that edge's line (`sl.split_field`, `sl.raise_panel`; several heights with rounded edges,
+`sl.terrace`). They came from `tools/create_aerobics_sneakers.py`; a new shoe imports the library.
+- **Pull the outline straight before cutting.** The 12% snap moves the cut, not the vertex, so an edge jogs by
+  up to 0.8 mm. Call `sl.pull_to_line` first, and cut two outlines that meet in a corner one at a time, before
+  anything is raised: the corner then has a vertex.
+- **Lay a panel with two parallel thin edges on the shell as a strip** (a shoe strap, piping): cut in, it comes
+  out ragged. Let each edge run to the sole line on its own, so the cut end hides behind the sole's lip
+  (`lay_strip` in `create_y2k_sneakers.py`).
+- What a lip must clear is a smoothed function round the outline. Read station by station it steps, and the lip
+  shows it.
+- A notch's inset goes along one axis: along the outline's normals, narrow stations cross where it turns. Fade
+  in a fillet that starts at a plane (`FILLET_FADE`), or it bumps the corners there.
+
+**Panels cut from the shell** (patch pockets, a fly, flaps, badges on a curved garment). They are easiest as
+copies of the shell's own faces (`panel`, `onto` in `tools/create_y2k_trims.py`):
+- Copy the faces, subdivided once; cut with `sl.split_field` along signed-distance fields in an (arc, height)
+  chart; lift along the shell's smooth normals by 0.25 mm plus the thickness; close with walls that have their
+  own vertices.
+- **Cut one field after another, not one combined polygon.** Where two fields meet, the corner stays sharp; one
+  polygon's corner is chamfered by a grid cell. Let the polygon run past the edge the other field makes.
+- **Put the cut's vertices back on the line afterwards,** a step along the field's gradient on the surface: the
+  snap wobbles the outline by up to 12% of a cell.
+- Draw curves through Chaikin corner cutting. A resampled polyline keeps its control points as kinks, and a clay
+  render shows them.
+- **A raised edge** (a pocket mouth) is the same cut left in the shell: raise the outer side along it, fading
+  away over 15–20 mm, and to nothing before it goes under another piece or ends. Run the curve past its visible
+  end (`bag_g`, `mouth_h` in `create_y2k_jeans.py`).
+- Split what the cut leaves with more than four corners, so the mirrored copy triangulates the same way.
+
+**Drawn ridges** (a sole's wall, ribs, piping lines). Triangulate round them (`sl.mesh_strip`): a constrained
+Delaunay of the unrolled wall, with each ridge's foot and crest as edges. A height field on the grid
+stair-steps, and split grid faces leave nicks.
+- Add a third and fourth line 1.5 mm outside the foot and the crest (left out where another ridge's edges run).
+  Smooth normals fade over the first triangle beside the crest, and without the band its width follows the
+  grid's stagger and the shading comes out toothed.
+- Thin the columns where stations crowd (`col_gap`), keep grid points out of the ramp (`clear`), and don't mark
+  edges on the wall sharp: an angle threshold near the ramp's own (50°) marks them here and there.
 
 **Turned edges.** A hem, collar or armhole turns inward: a rounded edge ring, then an inset facing a
 little way back inside. Build the facing as an inset copy of the shell faces along the edge, winding
@@ -139,10 +192,12 @@ what they sit on. `dome(settle_axis=True)` takes its axis from the surface's mea
 it stands upright on a curved panel. Never sink hardware into cloth: the export joins everything into
 one mesh and sunk parts count as self-intersections.
 
-**Cords** (laces, drawstrings, piping, ribbon edges). `ml.tube` along stations on a path over the
-surface: sample the surface densely, put each station on the highest surface under it plus clearance,
-then settle segments that still cut something. Lay cords in the order they cross (lower strands
-first) and test each against everything laid before it.
+**Cords** (laces, drawstrings, piping, ribbon edges). `ml.tube` along stations on a path over the surface:
+sample the surface densely, put each station on the highest surface under it plus clearance, then settle
+segments that still cut something. Lay cords in the order they cross (lower strands first) and test each against
+everything laid before it. A shoe's laces run one strand from eyelet to eyelet, narrowing to rounded tips
+(`add_lace` in `create_y2k_sneakers.py`): blunt ends on the eyestay read as stumps. Chains and ropes, and which
+way to split a twisted tube's quads: `accessories.md` §4.
 
 **Bows and ribbons.** Lay the ribbon's width along the loop's sides so it reads as a flat band; stack
 layers along the strap; start tails inside the knot (docs §2, "Ribbon bows").
@@ -191,6 +246,9 @@ their order kept and their winding reversed. Stage 5 copies UVs face by face fro
 (legs aren't exactly mirrored), build each side in a side-local frame (x mirrored for the right) and
 mirror the result back, keeping the face order, as `create_dorothy_boots.py` does.
 
+**Weld a mirrored piece at the middle by vertex pairs, not by distance** (index and index + half). Merging by
+distance at x = 0 also merges the copies a wall keeps for its hard corner, and the shared normal shows as a dark spot.
+
 The right side splits its quads along the other diagonal: always place and test against
 `ml.tree_any` (every fan of every face), never one split.
 
@@ -214,6 +272,11 @@ Print these from the generator itself, and fix them before showing anything:
   feature. The Dorothy corset checks HUM_F's nipple (docs §1 body landmarks), which a review once
   showed above a neckline keyed to the breast's most forward point.
 - **Footwear:** the lowest point at z 0 (the ground).
+- **Two legs:** the girth of one leg every 100 mm beside the body's (`trousers.md` §4).
+- **Loose vertices and zero-area faces:** keep only vertices a face uses (replacing a part's faces leaves its
+  old vertices behind: 672 weighted, saved ones on the tee), and run `ml.tidy(part)` before `ml.make_object`
+  (the sneakers had 9,266 unused vertices and 12 zero-area triangles, which the exporter refuses). The crossing
+  gates don't see either, so run `check_garment.py` on the joined item at the end of stage 3, not at stage 7.
 - **Triangles:** report per piece and in total, as information. There is no cap, not even the example
   mods' counts (SKILL.md stage 1): match the reference. If a detail comes out faceted or flat, give it
   more triangles where it is modelled. Y2K's first cargo pockets and hem were drawn flat and saw-toothed
@@ -223,6 +286,20 @@ Print these from the generator itself, and fix them before showing anything:
 
 Then run `scripts/check_garment.py` on each piece for faces turned toward the body (deliberate inner
 rims excepted) and degenerate faces.
+
+### Which triangles show
+
+There is no cap, and evenly subdivided generators still spend triangles where nothing shows: flat cloth, hidden
+walls, rivets at 408 each. Once a model is approved, measure each piece against simplified copies of itself and
+tell the user what it costs other players while the stage is being reviewed, not at the export (the user asked
+what 198,484 triangles would do to other players, a stage late).
+- **Distance alone misleads.** Collapsed until 99.5% of its surface had moved 0.2 mm, that item kept 62,072
+  triangles, which read as "two thirds do nothing". Rendered with its textures, the same copy had torn stitch
+  lines at the UV seams and wrong highlights where hard edges were merged: Blender's collapse keeps neither
+  (`projects/y2k/review/triangles-compare.png`).
+- Judge a reduced mesh textured and close up before quoting its count. To cut the close-up mesh, generate it
+  coarser from the same curves.
+- For the distance, make distance versions: `tools/make_lods.py` keeps seams, normals and weights (SKILL.md stage 7).
 
 ## Review and gate
 
@@ -244,6 +321,8 @@ and before skinning.
 - Mesh chords cross where curves don't: check at the mesh's own vertices and chords, against every
   split, and ray-cast the body's section where a ring passes a long body edge.
 - Raising resolution can expose sampling faults a coarse mesh stepped over (failure-modes.md).
+- Detail drawn narrower than the grid comes out saw-toothed, and a step in the layer below prints through the
+  one above (`trousers.md` §6).
 - Don't cap a strap or slab end with one n-gon across several points: Blender triangulates it into
   zero-area slivers along the straight edge (`check_garment` FAIL, and folded provisional UVs). Use a
   row of quads, one per gap, as `ml.strap_n` now does.

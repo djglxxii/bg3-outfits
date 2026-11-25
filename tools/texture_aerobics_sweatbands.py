@@ -4,6 +4,7 @@ UVs (tools/uv_aerobics_sweatbands.py). Plan: projects/aerobics/review/stage1-pla
 Run headless on the workbench. It never saves the .blend:
   tools\\bin\\blender.cmd --background reference\\game\\workbench\\aerobics.blend --python-exit-code 1 \\
       --python tools\\texture_aerobics_sweatbands.py -- [--out=<dir>] [--no-fold] [--material=knit|terry|terry-rib]
+      [--as-built]
 
 --material picks the surface (plan §19-20):
 - terry (the default; the user picked it from the candidates sheet, "B looks best"): Poly Haven's terry_cloth scan (CC0, reference/cc0/polyhaven_terry_cloth/, a 367 mm tile), its height,
@@ -35,7 +36,9 @@ warmers are, so the three pinks match (plan §12.11). Every amplitude here is th
 
 Writes projects/aerobics-sweatbands/art/textures/{BM,NM,PM,MSK}.png, art/material.json and
 projects/aerobics-sweatbands/review/stage6-texture-report.json; the preview albedo and normal go to
-reference/game/workbench/build-aerobics-sweatbands-tex/. --out=<dir> writes all of it to <dir> instead.
+reference/game/workbench/build-aerobics-sweatbands-tex/. --out=<dir> writes all of it to <dir> instead. --as-built
+draws the preview albedo, and nothing else, as the built DDS reaches the game (texlib.preview_maps); without --out it
+replaces the cached preview, which the icon references and review renders read.
 """
 import json
 import math
@@ -296,7 +299,7 @@ def main():
     rep["clear_block_px"] = dict(x=clear[0], y_from_bottom=clear[1], size=size,
                                  percent=round(100 * size * size / SIZE ** 2, 3))
     maps = tl.encode_maps(atlas, tone, nrm, rough, metal, dye, clear, "Cloth_Primary", size)
-    preview = tl.preview_maps(atlas, tone, nrm, dye, DYE_FIXED)
+    preview = tl.preview_maps(atlas, tone, nrm, dye, DYE_FIXED, as_built="as-built" in OPTS)
     folder = OUT or PROJECT / "art/textures"
     folder.mkdir(parents=True, exist_ok=True)
     for kind, arr in maps.items():

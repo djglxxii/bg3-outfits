@@ -467,7 +467,12 @@ def unflip(o, nl, both_diagonals=False):
     both_diagonals: also move the reflex corner of any laid-out quad that is concave in UV, whichever
     diagonal its own loop triangles use. The mirrored twin of a left quad has its vertex order reversed and
     may split on the other diagonal: a left quad that exports clean can flip on the right (the Aerobics
-    footwear, 2026-11-23: one right face). Use it on mirrored pieces."""
+    footwear, 2026-11-23: one right face). Use it on mirrored pieces.
+    Off by default because it would move a released UV. Run from every UV script that leaves it off, on the
+    saved workbenches (2026-11-25), it changes Dorothy's clothes and nothing else: one corner of the vest
+    moves 17 px at 4096. That quad (left face 623 and its twin 3057) is concave in UV but exports clean on
+    both halves, so the released maps fit as they are. The boots, red boots, leotard, the Y2K pieces and tee
+    come out the same either way. A new outfit's script should pass it."""
     me = o.data
     uv = me.uv_layers.active.data
     P = me.polygons

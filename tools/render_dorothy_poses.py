@@ -2,7 +2,7 @@
 
   blender.cmd --background reference/game/workbench/dorothy.blend --python-exit-code 1
       --python tools/skin_dorothy_outfit.py --python tools/render_dorothy_poses.py -- outdir=<dir>
-      [shots=<name>,...]
+      [shots=<name>,...] [normals=game]
 
 Workbench, one flat colour per piece, on the visible body (the knees and shins masks removed, as in
 tools/check_dorothy_outfit_poses.py, whose poses these are). Each shot's camera follows a rest point on a
@@ -13,16 +13,26 @@ Writes <outdir>/<shot>.png and <outdir>/shots.json (name, pose, label) for a she
 render only when named in shots=. body=HUM_FS renders the Body Type 2 workbench (dorothy-fs.blend): the boot
 shots then aim at the same places on the refitted boots and frame 15% wider (the foot is 16% longer).
 
+normals=game draws the meshes with the normals the game shades with (skinlib.GameNormals: rest normals turned by the
+blended bone rotations) instead of Blender's, which are recomputed from the bent faces and show slopes in the weights as
+lumps the game doesn't draw (references/skinning.md, "Test in poses"). Off by default, so that a sheet can be compared
+with Derethee's earlier ones, which were all drawn with Blender's; judge lumps in the cloth with it on.
+
 anim=<LSLib DAE> times=t1,... [anim_tag=run] adds poses sampled from a vanilla animation (tools/anim_poses.py) and,
 for each, <tag>-<time>-knee (the back of the left knee, as stride-knee) and <tag>-<time>-legs (Body Type 2 plan
 §17, 2026-11-20)."""
 import json
 import sys
+from contextlib import nullcontext
 from pathlib import Path
 
 import bmesh
 import bpy
 from mathutils import Quaternion, Vector
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / ".claude/skills/bg3-outfit-blender/scripts"))
+import skinlib as sl  # noqa: E402
 
 ns = {"__name__": "bg3_check_garment"}
 exec(open(r"C:\src\Outfits\.claude\skills\bg3-outfit-blender\scripts\check_garment.py").read(), ns)
@@ -303,6 +313,8 @@ if BODY_TYPE != "HUM_F":
             t = Vector(target)
             i = min(range(len(src[follow])), key=lambda k: (src[follow][k] - t).length)
             SHOTS[s] = (pose, follow, tuple(REST[follow][i] + (t - src[follow][i])), d, scale * KC, near * KC, label)
+GAME_NORMALS = opts.get("normals", "blender") == "game"
+shading = sl.GameNormals(rig)
 saved = {pb.name: (pb.rotation_mode, pb.rotation_quaternion.copy(), pb.location.copy()) for pb in rig.pose.bones}
 pp = rig.data.pose_position
 done = []
@@ -343,7 +355,9 @@ try:
         cd.ortho_scale = scale
         cd.clip_start, cd.clip_end = 2.0 - near, 4.0
         scene.render.filepath = str(OUTDIR / f"{name}.png")
-        bpy.ops.render.render(write_still=True)
+        drawn = [o for o in scene.objects if o.type == "MESH" and not o.hide_render]
+        with shading.shown(drawn) if GAME_NORMALS else nullcontext():
+            bpy.ops.render.render(write_still=True)
         done.append({"name": name, "pose": pose, "label": label})
         print("OUT", scene.render.filepath, f"target {tuple(round(c, 3) for c in tgt)}, {len(idx)} vertices near it, "
               f"shift {tuple(round(c, 3) for c in shift)}")

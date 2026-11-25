@@ -22,15 +22,16 @@ tools/check_aerobics_leotard_poses.py's. Each shot's camera follows a rest point
 plus the mean posed displacement of the piece's vertices within 3 cm of it, and clips everything more than `near`
 metres in front of it. Adapted from tools/render_dorothy_poses.py. Writes <outdir>/<shot>.png and shots.json.
 
-Shading is the game's (normals=game, the default): each posed mesh is drawn with its rest corner normals turned by
-the vertex's blended bone rotations, as the game's skinning does, instead of Blender's normals recomputed from the
-bent faces. Recomputed normals pick up every change in the weights' slope as a facet, and cavity shading makes it
-louder: in run-0.80 the leotard's front panel looked lumpy (the user, 2026-11-22) while its game normals and the
-vanilla body's both shade smoothly (.claude/skills/bg3-outfit-blender/references/skinning.md,
+Shading is the game's (normals=game, the default; skinlib.GameNormals): each posed mesh is drawn with its rest corner
+normals turned by the vertex's blended bone rotations, as the game's skinning does, instead of Blender's normals
+recomputed from the bent faces. Recomputed normals pick up every change in the weights' slope as a facet, and cavity
+shading makes it louder: in run-0.80 the leotard's front panel looked lumpy (the user, 2026-11-22) while its game
+normals and the vanilla body's both shade smoothly (.claude/skills/bg3-outfit-blender/references/skinning.md,
 "Test in poses"). normals=blender gives the old look.
 """
 import json
 import sys
+from contextlib import nullcontext
 from pathlib import Path
 
 
@@ -58,6 +59,9 @@ import bpy  # noqa: E402
 from mathutils import Quaternion, Vector  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / ".claude/skills/bg3-outfit-blender/scripts"))
+import skinlib as sl  # noqa: E402
+
 ns = {"__name__": "bg3_check_garment"}
 exec(open(ROOT / ".claude/skills/bg3-outfit-blender/scripts/check_garment.py").read(), ns)
 opts = dict(a.split("=", 1) for a in sys.argv[sys.argv.index("--") + 1:] if "=" in a and not a.startswith("--"))
@@ -116,15 +120,11 @@ POSES.update({
     "leg-back-25": [("Hip_L", lateral, -25), ("Knee_L", lateral, -30)],
 })
 if ITEM == "footwear":
-    sys.path.insert(0, str(ROOT / ".claude/skills/bg3-outfit-blender/scripts"))
-    import skinlib as sl
     POSES = {"rest": []}
     POSES.update(sl.standard_poses(rig))
     POSES.update(sl.foot_poses(rig))
     POSES.update({k: v for k, v in sl.body_poses(rig).items() if k in ("crouch", "kneel", "leg-side-30", "leg-back-20")})
 if ITEM == "sweatbands":
-    sys.path.insert(0, str(ROOT / ".claude/skills/bg3-outfit-blender/scripts"))
-    import skinlib as sl
     POSES = {"rest": []}
     POSES.update(sl.standard_poses(rig))
     POSES.update({k: v for k, v in sl.body_poses(rig).items() if k.startswith("arms-")})
@@ -191,48 +191,7 @@ chosen = opts["shots"].split(",") if "shots" in opts else [s for s in SHOTS if S
                                                             or SHOTS[s][0].rsplit("-", 1)[0] in ANIMS]
 GAME_NORMALS = opts.get("normals", "game") == "game"
 DRAWN = [n for n in COLOURS] + [body.name]
-
-
-def _rest_skin(o):
-    """Per corner: the rest normal (world) and the vertex's normalized weights, read once."""
-    names = {g.index: g.name for g in o.vertex_groups}
-    W = []
-    for v in o.data.vertices:
-        ws = [(names[g.group], g.weight) for g in v.groups if g.weight > 0]
-        tot = sum(x for _, x in ws) or 1.0
-        W.append([(b, x / tot) for b, x in ws])
-    M = o.matrix_world.to_3x3().inverted().transposed()
-    me = o.data
-    return [(M @ c.vector).normalized() for c in me.corner_normals], [lp.vertex_index for lp in me.loops], W
-
-
-REST_SKIN = {}
-
-
-def game_normal_copies():
-    """Posed copies of the drawn meshes with the game's skinned normals; the originals hidden from the render."""
-    Wm, Wi = rig.matrix_world, rig.matrix_world.inverted()
-    R = {pb.name: (Wm @ pb.matrix @ pb.bone.matrix_local.inverted() @ Wi).to_3x3() for pb in rig.pose.bones}
-    dg = bpy.context.evaluated_depsgraph_get()
-    out = []
-    for n in DRAWN:
-        o = bpy.data.objects[n]
-        if n not in REST_SKIN:
-            REST_SKIN[n] = _rest_skin(o)
-        cn, lv, W = REST_SKIN[n]
-        me = bpy.data.meshes.new_from_object(o.evaluated_get(dg))
-        me.transform(o.matrix_world)
-        for p in me.polygons:
-            p.use_smooth = True
-        me.normals_split_custom_set([tuple(sum((R[b] @ cn[k] * x for b, x in W[lv[k]]), Vector()).normalized())
-                                     for k in range(len(cn))])
-        c = bpy.data.objects.new(n + "_game", me)
-        scene.collection.objects.link(c)
-        c.color = o.color
-        o.hide_render = True
-        out.append(c)
-    return out
-
+shading = sl.GameNormals(rig)
 scene = bpy.context.scene
 for o in scene.objects:
     if o.type == "MESH":
@@ -291,14 +250,8 @@ try:
         cd.ortho_scale = scale
         cd.clip_start, cd.clip_end = 2.0 - near, 4.0
         scene.render.filepath = str(OUTDIR / f"{name}.png")
-        copies = game_normal_copies() if GAME_NORMALS else []
-        bpy.ops.render.render(write_still=True)
-        for c in copies:
-            me = c.data
-            bpy.data.objects.remove(c)
-            bpy.data.meshes.remove(me)
-        for n in DRAWN:
-            bpy.data.objects[n].hide_render = False
+        with shading.shown([bpy.data.objects[n] for n in DRAWN]) if GAME_NORMALS else nullcontext():
+            bpy.ops.render.render(write_still=True)
         done.append({"name": name, "pose": pose, "label": label})
         print("OUT", name, f"{len(idx)} vertices near the target")
 finally:

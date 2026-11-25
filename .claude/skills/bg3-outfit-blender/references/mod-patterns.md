@@ -49,7 +49,8 @@ the in-game result in `docs/validation.md`.
 - **Rigid parts get one influence.** Studied shoes use one influence per vertex across two bones,
   and hats and circlets one bone. Body-transferred weights blend several bones, which bends
   things that should stay stiff: a heel, a sole, a hat brim, a circlet, a buckle, a breastplate
-  plate. Bind them rigidly: recipe in `blender-recipes.md` §2a. Typical bones:
+  plate. Bind them rigidly: recipe in `blender-recipes.md` §2a. One influence is per vertex: a whole mesh
+  on one bone hangs at the rest pose (`skinning.md`, "Rigid items"). Typical bones:
 
   | Part | Bone |
   |---|---|
@@ -65,8 +66,9 @@ the in-game result in `docs/validation.md`.
 
 - **BM is greyscale where dyes apply.** All the studied BMs are essentially grey, with saturation
   0.01–0.02, and the dyes supply every colour. Char's cloth sits around 0.73 stored (sRGB); the
-  darker Queen dress around 0.35. Put shading, AO, wear and material detail in the grey values.
-  Keep hue out.
+  darker Queen dress around 0.35. Those are the DDS's values. Ours are written from a PNG the
+  builder takes as linear, so a PNG value isn't the stored one: compare built DDS with DDS
+  (`texturing.md` §3). Put shading, AO, wear and material detail in the grey values. Keep hue out.
 - **NM and PM.** The NM layout matches this repo's `bg3-ag`: R 0, G = Y in DirectX convention,
   A = X, B = Z. PM blue stays at 1.0, and metal (R) is 0 on cloth and 1 on metal parts. Char's
   cloth roughness (G) averages about 0.5, with a spread of only 0.01–0.06. The repo's in-game
@@ -88,8 +90,9 @@ builder regenerates it.
 | Pattern | What the mods do | What the builder would need |
 |---|---|---|
 | Race map for bodies you didn't fit | Copy the parent template's whole `Equipment > Visuals` map (and `ParentRace`), replacing only the fitted races | Built: the builder reads the parent's map from `reference/game/RootTemplates.lsx` and writes it with the fitted entries swapped (merged 2026-11-20). Working in game since Derethee 1.0.0.26: elf, tiefling and half-elf females wear the HUM_F mesh through `DefaultParent`, other bodies the vanilla camp clothes |
-| Several meshes per item | One GR2, several meshes, each with its own material and texture set (body + pants, shoe + skin piece). Serenity instead lists several visual resources per race in the root template, each one GR2 with one mesh | Built 2026-11-19 for meshes sharing one material: one `Objects` entry each, `<gr2>.<mesh>.<index>`. Still needed: a material and texture set per mesh, or one visual per piece listed per race |
-| Hiding another garment under boots | Vanilla trousers paint `COLOR_0` G = 20 under the boot line and set `SupportsVertexColorMask` True; footwear masks `Pants` (art workflow, garment hide regions) Built on 2026-11-16: `"vertex_color_mask": true` in `art/material.json`, plus an export with `COLOR_0` (`tools/export_dorothy.py`). The in-game result is in `docs/validation.md` (Dorothy mask test) |
+| Several meshes per item | One GR2, several meshes, each with its own material and texture set (body + pants, shoe + skin piece). Serenity instead lists several visual resources per race in the root template, each one GR2 with one mesh | Built 2026-11-19 for meshes sharing one material: one `Objects` entry each, `<gr2>.<mesh>.<index>`. Built 2026-11-24 for one second material, see-through glass, on the meshes named by `glass_suffix` (Y2K's lenses, working in game since 1.0.0.6). Still needed: any other material and texture set per mesh, or one visual per piece listed per race |
+| Distance versions (LODs) | Nearly all vanilla clothes: 1–4 further levels, most halving from 6–15 m. The studied mods ship none, or copies (§3) | Built 2026-11-25: the builder takes a mesh file with LOD meshes in the vanilla form, and `tools/make_lods.py` makes them (`docs/windows-workflow.md`, "Distance versions (LODs)"). Right in game on Y2K 1.0.0.20; whether the game switches levels on a mod's visual isn't proven |
+| Hiding another garment under boots | Vanilla trousers paint `COLOR_0` G = 20 under the boot line and set `SupportsVertexColorMask` True; footwear masks `Pants` (art workflow, garment hide regions) | Built on 2026-11-16: `"vertex_color_mask": true` in `art/material.json`, plus an export with `COLOR_0` (`tools/export_dorothy.py`). The in-game result is in `docs/validation.md` (Dorothy mask test) |
 | Skin pieces under footwear and gloves | Mask `feet`/`shins`/`knees` (or `hands`/`wrists`) and draw a trimmed copy of the vanilla limb with the vanilla skin material (HUM_F `5e46e917-0c94-44ae-a41e-96428aa5ea32`; Larian's `BarbarianMagical_B_Gloves` does the same) | Cut the piece at build time from the local body extract. It is Larian geometry, so it must never be committed. Look up the skin material for each body in `reference/game/` |
 | Forced dye preset | `MaterialPresets "02 Colour"` with `ForcePresetValues=True`, plus `Custom=True` overrides | A switch in `material.py:assign_preset`. Neon's colours show with `False` today |
 | Custom inventory icons | Tooltip and controller icon DDS, a 512 BC3 atlas, `GUI/<atlas>.lsx`, `GUI/metadata.lsf` | Built 2026-11-20 from one PNG in `art/icon/`, in Bagception's layout with a 64 px sheet per item (a second cell for its container's icon, from `art/container-icon/`) and the `metadata.lsf` above (`docs/windows-workflow.md`, "Custom inventory icons"). Working in game since Derethee 1.0.0.26 |
@@ -98,8 +101,8 @@ builder regenerates it.
 
 ## 3. Don't copy
 
-- **LOD copies.** One mod ships LOD1/LOD2 identical to LOD0. That only costs memory. A single LOD
-  at distance 0 is what the others ship and what the builder writes.
+- **LOD copies.** One mod ships LOD1/LOD2 identical to LOD0. That only costs memory. The others ship
+  a single LOD at distance 0. Make real ones instead, as Larian does (§2).
 - **Assets.** These mods' meshes, textures, icons and UUIDs belong to their authors. Learn the
   structure from `reference/game/mods*/` locally, and never copy their files, UUIDs or texture
   content into a project.

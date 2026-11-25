@@ -3,7 +3,7 @@
 Run headless on the workbench. It never saves the .blend:
   tools\\bin\\blender.cmd --background reference\\game\\workbench\\dorothy.blend --python-exit-code 1 \\
       --python tools\\texture_dorothy_boots.py -- [--rebake | --keep-bake] [--leather-srgb=r,g,b] \\
-      [--leather-rough=x] [--out=<dir>]
+      [--leather-rough=x] [--as-built] [--out=<dir>]
 
 The garment-independent steps are in the skill's texlib (.claude/skills/bg3-outfit-blender/scripts/
 texlib.py, walk-through in references/texturing.md). This script is the worked example: what is left
@@ -24,7 +24,9 @@ roles) and the material recipes.
 3. Write projects/dorothy-boots/art/textures/{BM,NM,PM,MSK}.png and the default dye colours in
    art/material.json. The preview albedo and normal maps go to the cache folder. With --out=<dir> all of
    it (maps, previews, material.json, texture-report.json) goes to <dir> instead, for a preview;
-   --leather-srgb and --leather-rough change the leather's colour target and roughness.
+   --leather-srgb and --leather-rough change the leather's colour target and roughness. --as-built draws
+   the preview albedo, and nothing else, as the built DDS reaches the game (texlib.preview_maps); without
+   --out it replaces the cached preview, which the icon references and review renders read.
 
 Dye regions come from the game's own decode, read from CHAR_BASE_AlphaTest_2S's compiled pixel shader
 (docs/outfit-art-workflow.md, "Dye masks"). The amplitudes, pitches and tones below are my choices,
@@ -552,7 +554,7 @@ def compose(d):
     rep["clear_block_px"] = dict(x=clear[0], y_from_bottom=clear[1], size=160)
     maps = tl.encode_maps(atlas, tone, nrm, rough, metal, dye, clear, "Leather_Secondary", 160)
     log(f"  maps filled {time.time() - t0:.0f} s")
-    preview = tl.preview_maps(atlas, tone, nrm, dye, colours)
+    preview = tl.preview_maps(atlas, tone, nrm, dye, colours, as_built="as-built" in OPTS)
     return maps, preview, colours, rep
 
 
