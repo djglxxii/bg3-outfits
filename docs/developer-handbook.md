@@ -48,6 +48,16 @@ links to them:
 
 ## Entries
 
+### 2026-11-25 · Toolkit and release · Every listing asks players which body types they want
+The user: "place a message in there that if players want other body types supported please post a comment in the
+"Discussion" area. If enough interest is shown I'll consider adding support for that body type. Going forwrd, let's always
+put this in our mod outfit descriptions. It's too much work to support all body types out of the box". So a first release
+fits one body, and demand decides the next ones; the plan stage need not propose a long list. Goes into
+`references/release.md` §2 (the listing) and stage 1's "Other bodies". The message also asks for the race [mine], since a
+race with its own body needs its own fit.
+- Evidence: `docs/windows-workflow.md`, "Release on mod.io" step 1; `projects/y2k/publishing/modio-listing.md`
+- Status: open
+
 ### 2026-11-25 · Review · Y2K thumbnail uses original captures and current jeans
 The thumbnail brief explicitly uses the screenshot collage rather than the
 approved overview turnaround, and the current jeans render rather than the

@@ -630,6 +630,12 @@ description as HTML for mod.io's description field (`--check` reports a stale co
      `docs/modio-thumbnail-template.md` is the brief to fill in for each outfit. A scene
      can still go in the gallery. mod.io takes a JPG or PNG of at most 8 MB and at
      least 512 × 288, preferably 16:9; ship 1920 × 1080 PNG and check it at 320 × 180.
+   - **Other body types, every outfit** (the user, 2026-11-25): the full description has a
+     short section asking players who want another body type to post a comment in the
+     page's Discussion area, and saying it will be considered if enough are interested.
+     Fitting every body before the first release is too much work. Promise nothing more.
+     `projects/y2k/publishing/modio-listing.md` ("Want another body type?") has the wording;
+     change the bodies it names to the outfit's own.
 2. Test the exact content in game first: the Toolkit's last Publish Local pak, with
    no second pak of the module in the Mods folder.
 3. If the manifest changed, raise its version above the workspace's, rebuild, and

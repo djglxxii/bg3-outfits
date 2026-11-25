@@ -123,6 +123,10 @@ All three come in the **Derethee Bag**, a wicker picnic basket waiting in the **
 - **Existing saves work.** The Derethee Bag turns up in the Tutorial Chest of a game already under way, too. For easy access to that chest once you've left the Nautiloid, try my [Tutorial Chest: Camped Out](https://mod.io/g/baldursgate3/m/tutorial-chest-camped-out), which keeps a copy of it in your camp's Traveller's Chest. Take the bag out of it, because that chest clears whatever is left inside each time you load. It's optional: the Derethee Outfit doesn't need it.
 - **Removing the mod from a campaign in progress** is at your own risk, as the game warns.
 
+### Want another body type?
+
+Every body type needs its own fitting, and doing them all up front is too much work, so this outfit fits the ones listed above. If you'd like another one supported, please post a comment in the **Discussion** area and say which body type and race you play. If enough people are interested, I'll consider adding it.
+
 ### Credits
 
 Derethee and her outfit were created by **The Wizard of Odd**: watch the shorts at [youtube.com/@wizzardofodd](https://www.youtube.com/@wizzardofodd). This mod recreates the outfit for Baldur's Gate 3 from those shorts, and all credit for the design goes to them.
@@ -181,6 +185,9 @@ when it publishes.
 From the 1.1.0.25 build the items and the bag have no rarity and the bag has a dusty pink frame (2026-11-25): no green frame, no
 "Uncommon" in the tooltip. Add it to that update's note. Its tooltips say only what each item is (the user,
 2026-11-25: no body types or slots); the page keeps both.
+
+The description's "Want another body type?" section is new (2026-11-25, the user's rule for every outfit's page). It isn't on
+the live page yet: it goes up with the 1.1 update. It names no bodies, so the githyanki fit needs no change there.
 
 ## Review questions
 
@@ -248,3 +255,5 @@ From the 1.1.0.25 build the items and the bag have no rarity and the bag has a d
     "of every race except dragonborn" (224).
     *The user, 2026-11-24:* "eventually we'll say fitted for every female race instead of naming
     each one"; the release waits for the githyanki fit, so this form stands until then.
+14. **Other body types.** The section is the user's request (2026-11-25: "yes, add the message to
+    Derethee's and Aerobics' listings"). The wording is mine, as on Y2K's page.

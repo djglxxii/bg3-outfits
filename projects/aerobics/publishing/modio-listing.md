@@ -76,6 +76,10 @@ All three come in the **Aerobics Instructor Bag**, a gym bag waiting in the **Tu
 - **Existing saves work.** The Aerobics Instructor Bag turns up in the Tutorial Chest of a game already under way, too. For easy access to that chest once you've left the Nautiloid, try my [Tutorial Chest: Camped Out](https://mod.io/g/baldursgate3/m/tutorial-chest-camped-out), which keeps a copy of it in your camp's Traveller's Chest. Take the bag out of it, because that chest clears whatever is left inside each time you load. It's optional: the Aerobics Instructor Outfit doesn't need it.
 - **Removing the mod from a campaign in progress** is at your own risk, as the game warns.
 
+### Want another body type?
+
+Every body type needs its own fitting, and doing them all up front is too much work, so this outfit starts with Body Type 1. If you'd like another one supported, please post a comment in the **Discussion** area and say which body type and race you play. If enough people are interested, I'll consider adding it.
+
 ### Credits
 
 The fabric and leather textures are built from CC0 scans by [Poly Haven](https://polyhaven.com) and [ambientCG](https://ambientcg.com).
@@ -121,6 +125,9 @@ From the 1.0.0.24 build the items and the bag have no rarity and the bag has a d
 "Uncommon" in the tooltip. Add it to that update's note. Its tooltips say only what each item is (the user,
 2026-11-25: no body types or slots); the page keeps both.
 
+The description's "Want another body type?" section is new (2026-11-25, the user's rule for every outfit's page). It is the
+only change to the description since the release, and it isn't on the live page yet: paste the HTML with the next update.
+
 ## Review questions
 
 1. **Races seen in game.** Settled (the user, 2026-11-23): "Ive examined human females, elves and
@@ -137,3 +144,5 @@ From the 1.0.0.24 build the items and the bag have no rarity and the bag has a d
 5. **Wording.** Settled: the opener, the summary and the release note are kept as drafted.
 6. **How the art was made.** Settled (Derethee's question 5): no listing text, note or changelog
    mentions it.
+7. **Other body types.** The section is the user's request (2026-11-25: "yes, add the message to
+   Derethee's and Aerobics' listings"). The wording is mine, as on Y2K's page.

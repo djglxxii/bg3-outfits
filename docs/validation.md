@@ -2183,6 +2183,8 @@ Plan section 42. The four tooltip texts lose body types and slots (the user's ru
 - **Synced** with BG3 and the Toolkit closed: 63 files match on the second dry run, backup `projects/y2k/toolkit-backup/20261125-105418`.
 - **Publish Local 1.0.0.22** by the user 2026-11-25 (52,407,942 bytes, MD5 7b1871d34f82832558f83e89f007916f), audited against the build: 63 files, ours less the top-level `.loca`; `GUI/metadata.lsf` re-saved with the same content, and `meta.lsx`; the other 61 the same, the logo among them. The meta has the two `Script` entries, `PublishHandle` 0 and the previous pak's `FileSize` (50,030,049), as always.
 - **Profile entry raised** (MD5 and Version64 of the one Y2K entry) with BG3 and the Toolkit closed; the other 39 unchanged. Backup: `projects/y2k/dist/deployment-backups/20261125-110046`.
+- **Races:** the user looked at elf, half-elf, drow, tiefling and human females in game: "I have looked at elf, half-elf, and drow. I need to check tiefling", then "tieflig and human check out find for Y2k" (2026-11-25; 1.0.0.22 is the installed build). The tiefling was asked to be checked for the tail with the jeans, the glasses beside the horns, and the Underwear-slot item showing; the answer covers them together, without naming each.
+- **Dyes:** every piece takes dyes except the lenses: "yes what you stated about the dyes is correct" (the user, 2026-11-25, asked whether they had been tried in game).
 - **Not seen yet:** the image on mod.io and in the Mod Manager; the user has not said how it looks in the Toolkit. Record: `projects/y2k/review/stage1-plan.md` §46.
 
 ## Y2K Street Outfit: distance versions, 1.0.0.19 (2026-11-25, Publish Local 1.0.0.20 passed in game)

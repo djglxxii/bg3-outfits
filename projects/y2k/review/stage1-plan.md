@@ -237,7 +237,7 @@ Jeans first, because they carry the risk.
   the same pose checks as Derethee's.
 - **The drop may not match the sheet's stack.** §6 step 4 is the fallback.
 - **Hem against shoe in the run.** The ankle flexes 22° or more; the hem follows it partly.
-- **Tieflings' tails** come through any trousers fitted to HUM_F. To be looked at in game.
+- **Tieflings' tails** come through any trousers fitted to HUM_F. To be looked at in game. (2026-11-25: "tieflig and human check out find", the user; §46.)
 - **White cotton can read plastic**, as the first leotard did. The larger knit (3×) and roughness 0.65 fixed
   that one [doc]; the tee starts from there.
 
@@ -1047,4 +1047,5 @@ The user's download, ambientCG Fabric 060 (4K JPG, unpacked to `reference/cc0/am
 - **Build 1.0.0.21** (53.0 MB; was 50.6 as 1.0.0.19): against 1.0.0.19 only `mod_publish_logo.png` (new, the same bytes as `art/modio/`) and the version differ. 87 tests pass.
 - **Synced:** the logo and `Projects/<Folder>/thumbnail.png` are new; a second dry run finds all 63 files matching. Backup `toolkit-backup/20261125-105418`.
 - **Publish Local 1.0.0.22** by the user, audited, profile entry raised (backup `projects/y2k/dist/deployment-backups/20261125-110046`). The next build must be above 1.0.0.22.
-- **Next:** the listing, with credit for the character's hair or other mods if any show (asked).
+- **Races in game (2026-11-25):** elf, half-elf, drow, tiefling and human, all fine (the user; `docs/validation.md`). That closes the plan's worry about tieflings' tails.
+- **Listing:** drafted in `projects/y2k/publishing/` with the user's body-type message, 2026-11-25; not published. Dyes confirmed by the user the same day. The character's tattoo and jewelry are vanilla (the user); the hair wasn't named.
