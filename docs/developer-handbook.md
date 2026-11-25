@@ -48,6 +48,45 @@ links to them:
 
 ## Entries
 
+### 2026-11-25 · Review · Y2K thumbnail uses original captures and current jeans
+The thumbnail brief explicitly uses the screenshot collage rather than the
+approved overview turnaround, and the current jeans render rather than the
+earlier icon. The captures preserve the fine rope chain, round button and tan
+stitching; the new render shows the reduced calf circumference, 644 mm versus
+the earlier 826 mm [brief]. Follow these reference roles when reusing the art.
+- Evidence: [thumbnail brief](../projects/y2k/thumbnail-brief.md), [validation](../projects/y2k/review/thumbnail-validation.md)
+- Status: open
+
+### 2026-11-25 · Thumbnails · Look at wrapped labels and the title's edges letter by letter
+The spelling was right, and two words still touched something. The template's line spacing let the "g" of a wrapped label
+run into the capital below, which Derethee's label has no descender to show. The title's "f" ran into the top border (the
+other two thumbnails clear it by a few pixels). Zoom in on every wrapped label and on the title beside the border. Such a
+flaw doesn't need a new image: move the line over a clean plate of its background (inpainted, then the letters' difference
+from it put back), in a copy outside `art/modio/`, and let the user choose between the two.
+- Evidence: `projects/y2k/review/thumbnail-validation.md`, "Second check and retouch"
+- Status: open
+
+### 2026-11-25 · Thumbnails · Compare each icon with the current model before a brief names it
+The thumbnail template takes the outfit from the icons, so a thumbnail inherits whatever the icons still show. The Y2K
+jeans were slimmed after their icon was drawn (826 to 644 mm round the calf), and the icon was left as "close enough" for
+its slot. In a large panel beside a character in the new cut, the two would not match. Put the icon beside an in-game
+picture when filling in the brief. Where the model has moved on, name a fresh render from the icon's camera instead
+(`tools/render_y2k_icon_refs.py --item=jeans --out=...`, 6 seconds) and leave the icon alone.
+- Evidence: [Y2K thumbnail brief](../projects/y2k/thumbnail-brief.md), `projects/y2k/review/stage1-plan.md` §39 and §41,
+  `projects/y2k-jeans/review/icon-reference.png` against `thumbnail-reference.png`
+- Status: open
+
+### 2026-11-25 · Thumbnails · A brief with a particular character must still fit five reference files
+The image tool rejects more than five reference paths (2026-11-23 entry). A three-item thumbnail already names four: the
+style reference and three items. So a particular character gets one file: the user's four screenshots side by side, plus
+the face and neck enlarged, with the game's button prompts covered and the originals untouched. A redrawn turnaround
+sheet is a poorer source than the screenshots it came from. Y2K's lost the chain's twist, drew the round button as a
+diamond and dropped most of the stitching.
+- Evidence: `projects/y2k/review/thumbnail-character.png` (made by the ignored
+  `temp/y2k/thumbnail/make_character_sheet.py`), `projects/y2k/art/promo/Y2K-Street-360-Tpose.png` compared with
+  `projects/y2k/reference/front.png`
+- Status: open
+
 ### 2026-11-25 · Review · Y2K replacement references change the character
 The user rejected the Shadowheart sheets and supplied four screenshots of an
 elf with a bun and neck tattoo. Use those pixels as the new authority, without

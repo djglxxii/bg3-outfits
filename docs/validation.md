@@ -2176,6 +2176,15 @@ Plan section 42. The four tooltip texts lose body types and slots (the user's ru
 - Deployed 2026-11-25 with BG3 closed: the installed pak matches the build, one `modsettings.lsx` entry at 1.0.0.16, 39 other entries.
 - To check in game: the four tooltips.
 
+## Y2K Street Outfit: thumbnail, 1.0.0.21 (2026-11-25, Publish Local 1.0.0.22 installed)
+
+- **What:** `art/modio/Y2KStreetOutfit-items-1920x1080.png` (1920 x 1080, 2,368,827 bytes, MD5 50f7dad7ab9cf90c1a6e6467bb3da6b9, sRGB, no metadata), the standard format (example character beside each named item), ships as `Mods/<Folder>/mod_publish_logo.png` and goes to `Projects/<Folder>/thumbnail.png`.
+- **Read back from the pak:** the logo is byte for byte the source; against 1.0.0.19 the other 63 files have the same content, apart from the version. 87 unit tests pass.
+- **Synced** with BG3 and the Toolkit closed: 63 files match on the second dry run, backup `projects/y2k/toolkit-backup/20261125-105418`.
+- **Publish Local 1.0.0.22** by the user 2026-11-25 (52,407,942 bytes, MD5 7b1871d34f82832558f83e89f007916f), audited against the build: 63 files, ours less the top-level `.loca`; `GUI/metadata.lsf` re-saved with the same content, and `meta.lsx`; the other 61 the same, the logo among them. The meta has the two `Script` entries, `PublishHandle` 0 and the previous pak's `FileSize` (50,030,049), as always.
+- **Profile entry raised** (MD5 and Version64 of the one Y2K entry) with BG3 and the Toolkit closed; the other 39 unchanged. Backup: `projects/y2k/dist/deployment-backups/20261125-110046`.
+- **Not seen yet:** the image on mod.io and in the Mod Manager; the user has not said how it looks in the Toolkit. Record: `projects/y2k/review/stage1-plan.md` §46.
+
 ## Y2K Street Outfit: distance versions, 1.0.0.19 (2026-11-25, Publish Local 1.0.0.20 passed in game)
 
 - **What:** each item's GR2 holds its close-up meshes as before and three further levels from 6, 12 and 25 m, in the vanilla form (`windows-workflow.md`, "Distance versions"). Whole outfit: 263,400, 71,067, 35,312 and 22,092 triangles.

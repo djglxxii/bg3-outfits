@@ -1038,3 +1038,13 @@ The user's download, ambientCG Fabric 060 (4K JPG, unpacked to `reference/cc0/am
 - **Publish Local 1.0.0.20** by the user, audited, profile entry raised (backup `projects/y2k/dist/deployment-backups/20261125-102925`).
 - **In game:** "everything looks right in game" (the user, 2026-11-25), in answer to the list of the switches, the close-up look, and the handbag, icons and tooltips on fresh items. Whether the game really switches is not shown by it: versions that blend well and versions that are ignored look the same. A build with each version in its own colour would tell; not asked for.
 - **Next build** must be above 1.0.0.20.
+
+## 46. Thumbnail, 1.0.0.21 (2026-11-25, Publish Local 1.0.0.22 installed)
+
+- **Brief:** `projects/y2k/thumbnail-brief.md`, from `docs/modio-thumbnail-template.md`. The character is the one in the user's screenshots, and the jeans panel is drawn from a fresh render of the slim jeans.
+- **Image:** made by another session from the brief (`thumbnail-prompt.md`, `thumbnail-validation.md`), checked against the screenshots, the render, the icons, the manifests' names and at 320 x 180. Passed, with three small flaws.
+- **Retouched:** the jeans label's second line down 9 px (its "g" touched the "S"), the title down 5 px (its "f" ran into the gold border), a faint 3 px mark on the tee smoothed. The user: "use the retouched one, Toolkit and BG3 are closed".
+- **Build 1.0.0.21** (53.0 MB; was 50.6 as 1.0.0.19): against 1.0.0.19 only `mod_publish_logo.png` (new, the same bytes as `art/modio/`) and the version differ. 87 tests pass.
+- **Synced:** the logo and `Projects/<Folder>/thumbnail.png` are new; a second dry run finds all 63 files matching. Backup `toolkit-backup/20261125-105418`.
+- **Publish Local 1.0.0.22** by the user, audited, profile entry raised (backup `projects/y2k/dist/deployment-backups/20261125-110046`). The next build must be above 1.0.0.22.
+- **Next:** the listing, with credit for the character's hair or other mods if any show (asked).
