@@ -1,0 +1,16 @@
+{
+ "tris": {
+  "top": 11568,
+  "collar": 10560
+ },
+ "crossings_self": {
+  "SH_Top": 0,
+  "SH_Collar": 0
+ },
+ "crossings_between": {},
+ "crossings_body": {
+  "SH_Top": 0,
+  "SH_Collar": 0
+ },
+ "collar_to_top_mm": 0.8
+}

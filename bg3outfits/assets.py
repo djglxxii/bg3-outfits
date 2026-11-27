@@ -12,7 +12,8 @@ from .model import RACES, SLOTS
 from .tools import TEXCONV, divine, run
 from .xmlio import save, node, attr, write
 from .material import (settings as material_settings, default_preset, SHADERS, shader_file,
-                       GLASS_SHADER, GLASS_MATERIAL_TYPE)
+                       GLASS_SHADER, GLASS_MATERIAL_TYPE, SKIN_MATERIALS)
+from .cloth import settings as cloth_settings, proxies, closest_vertices, add_cloth
 
 FORMATS = {"BM": "BC3_UNORM_SRGB", "NM": "BC5_UNORM", "PM": "BC1_UNORM", "MSK": "BC1_UNORM"}
 PARAMETERS = {"BM": "basecolor", "NM": "normalmap", "PM": "physicalmap", "MSK": "MSKColor"}
@@ -102,9 +103,9 @@ def visual_meshes(gltf: dict, stem: str, body: str) -> dict:
     """The meshes of a converted GR2, read from LSLib's glTF export of it.
 
     Returns {"objects": [(ObjectID, cloth), ...], "lods": [level, ...], "primitives": [...], "names": [mesh, ...],
-    "bounds": (min, max)}. ObjectIDs are `<GR2 stem>.<mesh>.<index>`, the index being the mesh's place in the GR2 (a
-    vanilla-built multi-mesh visual, Tasha's Cauldron's Deathstalker, ends its IDs .0 to .9 in mesh order). A mesh is
-    cloth when its per-mesh EXT_lslib_profile says Cloth (the Blender addon's ls_properties.cloth); it must carry
+    "proxies": {cloth mesh's place: its proxy's place}, "bounds": (min, max)}. ObjectIDs are
+    `<GR2 stem>.<mesh>.<index>`, the index being the mesh's place in the GR2 (a vanilla-built multi-mesh visual,
+    Tasha's Cauldron's Deathstalker, ends its IDs .0 to .9 in mesh order). A mesh is cloth when its per-mesh EXT_lslib_profile says Cloth (the Blender addon's ls_properties.cloth); it must carry
     COLOR_0, whose red is the paint (1 free, 0 pinned). Every mesh is one skinned primitive, and the meshes share the
     visual's one material. Distance versions (tools/make_lods.py) follow the close-up meshes; check_lods has the rules."""
     mesh_list = gltf.get("meshes", [])
@@ -112,7 +113,7 @@ def visual_meshes(gltf: dict, stem: str, body: str) -> dict:
         raise ValueError(f"{body}: the GR2 has no mesh")
     if not gltf.get("skins"):
         raise ValueError(f"{body}: mesh has no skin; transfer weights from the matching vanilla body")
-    objects, lods, distances, primitives, names = [], [], [], [], []
+    objects, lods, distances, primitives, names, physics = [], [], [], [], [], []
     lo, hi = [math.inf] * 3, [-math.inf] * 3
     for index, mesh in enumerate(mesh_list):
         name = mesh.get("name")
@@ -136,10 +137,12 @@ def visual_meshes(gltf: dict, stem: str, body: str) -> dict:
         objects.append((f"{stem}.{name}.{index}", cloth))
         primitives.append(primitive)
         names.append(name)
+        physics.append(bool(profile.get("ClothPhysics")))
     if all(cloth for _, cloth in objects):
         raise ValueError(f"{body}: every mesh is cloth; the garment itself must be a skinned, non-cloth mesh")
     check_lods(names, lods, distances, [cloth for _, cloth in objects], body)
-    return {"objects": objects, "lods": lods, "primitives": primitives, "names": names, "bounds": (lo, hi)}
+    return {"objects": objects, "lods": lods, "primitives": primitives, "names": names,
+            "proxies": proxies(names, [cloth for _, cloth in objects], physics, body), "bounds": (lo, hi)}
 
 
 def check_lods(names: list[str], lods: list[int], distances: list[float], cloth: list[bool], body: str) -> None:
@@ -218,19 +221,61 @@ def glass_objects(found_meshes: dict, suffix: str | None, body: str) -> set[str]
     return glass
 
 
+def skin_objects(found_meshes: dict, suffix: str | None, body: str) -> dict[str, str]:
+    """{ObjectID: MaterialID} of the bare-skin meshes: those whose mesh names end in the item's skin_suffix, and their
+    LODs, on the material of the body they are worn on, so they take the character's own skin."""
+    if not suffix:
+        return {}
+    if body not in SKIN_MATERIALS:
+        raise ValueError(f"{body}: the skin material of this body is not recorded (bg3outfits/material.py)")
+    skin = {object_id: SKIN_MATERIALS[body] for (object_id, _), name in zip(found_meshes["objects"], found_meshes["names"])
+            if re.sub(r"_LOD\d+$", "", name).endswith(suffix)}
+    if not skin:
+        raise ValueError(f"{body}: skin_suffix is {suffix} but no mesh name ends in it: "
+                         + ", ".join(found_meshes["names"]))
+    if any(cloth for object_id, cloth in found_meshes["objects"] if object_id in skin):
+        raise ValueError(f"{body}: a skin mesh cannot be cloth")
+    if len(skin) == len(found_meshes["objects"]):
+        raise ValueError(f"{body}: every mesh is skin; the item needs an ordinary mesh too")
+    return skin
+
+
 def add_objects(visual: ET.Element, objects: list[tuple[str, bool]], material_id: str,
-                glass: dict[str, str] | None = None, lods: list[int] | None = None) -> None:
-    """One Objects entry per mesh, on the visual's material or, for a glass mesh, on its own (`glass` maps its
-    ObjectID to that MaterialID), at its level of `lods` (0 when left out), then a ClothProxyMapping entry naming each
-    cloth mesh by its own ObjectID, with no proxy mesh: the Deathstalker's form."""
+                materials: dict[str, str] | None = None, lods: list[int] | None = None,
+                hidden: set[str] | None = None) -> None:
+    """One Objects entry per drawn mesh, on the visual's material or on its own (`materials` maps a glass or skin mesh's
+    ObjectID to its MaterialID), at its level of `lods` (0 when left out). A cloth proxy (`hidden`) has none: Toolkit-made
+    mods (Queen's Garments) leave it out."""
     for (object_id, _), level in zip(objects, lods or [0] * len(objects)):
+        if object_id in (hidden or ()):
+            continue
         obj = node(visual, "Objects")
         attr(obj, "ObjectID", object_id)
-        attr(obj, "MaterialID", (glass or {}).get(object_id, material_id))
+        attr(obj, "MaterialID", (materials or {}).get(object_id, material_id))
         attr(obj, "LOD", level, "uint8")
-    for object_id, cloth in objects:
-        if cloth:
-            attr(node(node(visual, "ClothProxyMapping"), "Object"), "MapKey", object_id)
+
+
+def cloth_tables(gltf: dict, folder: Path, found_meshes: dict, body: str) -> dict[int, list[int]]:
+    """The ClosestVertices table of each cloth mesh that a proxy moves, by the mesh's place."""
+    if not found_meshes["proxies"]:
+        return {}
+    binary = (folder / gltf["buffers"][0]["uri"]).read_bytes()
+
+    def read(index: int) -> tuple:
+        primitive = gltf["meshes"][index]["primitives"][0]
+        points = accessor(gltf, binary, primitive["attributes"]["POSITION"])
+        red = [c[0] > 0 for c in accessor(gltf, binary, primitive["attributes"]["COLOR_0"])]
+        flat = [i for (i,) in accessor(gltf, binary, primitive["indices"])]
+        return points, red, [tuple(flat[i:i + 3]) for i in range(0, len(flat), 3)]
+
+    out = {}
+    for visible, proxy in found_meshes["proxies"].items():
+        cloth, coarse = read(visible), read(proxy)
+        for index, (_, red, _) in ((visible, cloth), (proxy, coarse)):
+            if not any(red) or all(red):
+                raise ValueError(f"{body}: {found_meshes['names'][index]} needs both free (red) and pinned vertices")
+        out[visible] = closest_vertices(cloth, coarse)
+    return out
 
 
 def cloth_colliders(project: Path) -> dict[str, list[dict]]:
@@ -365,6 +410,7 @@ def build_assets(project: Path, m: dict, src: Path, scratch: Path, found: dict) 
     material_doc, material_bank = save("MaterialBank")
     texture_doc, texture_bank = save("TextureBank")
     colliders = cloth_colliders(project)
+    cloth_params = cloth_settings(project)
     if set(colliders) - set(found):
         raise ValueError("art/cloth_collider.json has spheres for bodies without a mesh: "
                          + ", ".join(sorted(set(colliders) - set(found))))
@@ -424,8 +470,11 @@ def build_assets(project: Path, m: dict, src: Path, scratch: Path, found: dict) 
             attr(v, "ClothColliderResourceID", collider_id)
         glass = glass_objects(found_meshes, authored["glass_suffix"], body)
         glass_id = asset_uuid(m, "glass-material:" + body)
-        add_objects(v, found_meshes["objects"], mat_id, {object_id: glass_id for object_id in glass},
-                    found_meshes["lods"])
+        own = {object_id: glass_id for object_id in glass} | skin_objects(found_meshes, authored["skin_suffix"], body)
+        add_objects(v, found_meshes["objects"], mat_id, own, found_meshes["lods"],
+                    {found_meshes["objects"][i][0] for i in found_meshes["proxies"].values()})
+        add_cloth(v, found_meshes["objects"], found_meshes["proxies"], cloth_tables(gltf, info.parent, found_meshes, body),
+                  found_meshes["names"], cloth_params, body)
         for slot in authored["mask_slots"]:
             attr(node(v, "VertexColorMaskSlots"), "Object", slot)
         material = node(material_bank, "Resource")

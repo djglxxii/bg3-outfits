@@ -1,0 +1,339 @@
+{
+ "body": "HUM_F",
+ "settings": {
+  "levels": [
+   {
+    "from": 6,
+    "tolerance_mm": 0.75
+   },
+   {
+    "from": 12,
+    "tolerance_mm": 1.75
+   },
+   {
+    "from": 25,
+    "tolerance_mm": 3
+   }
+  ],
+  "unseen_border_mm": 8,
+  "keep": [
+   "Skin"
+  ]
+ },
+ "close_up": {
+  "HUM_F_ARM_SockHopShoes_Body": 56774,
+  "HUM_F_ARM_SockHopShoes_Skin": 2604
+ },
+ "seen": {
+  "HUM_F_ARM_SockHopShoes_Body": 51993,
+  "HUM_F_ARM_SockHopShoes_Skin": 2604
+ },
+ "kept": {
+  "HUM_F_ARM_SockHopShoes_Body": 55981,
+  "HUM_F_ARM_SockHopShoes_Skin": 2604
+ },
+ "levels": [
+  {
+   "from": 6,
+   "tolerance_mm": 0.75,
+   "meshes": {
+    "HUM_F_ARM_SockHopShoes_Body": {
+     "triangles": 10914,
+     "vertices": 7654,
+     "surface_mm": [
+      0.09,
+      0.55,
+      0.96
+     ],
+     "texture_mm": [
+      0.07,
+      0.4,
+      0.71
+     ],
+     "posed_mm": {
+      "walk-a": [
+       0.55,
+       0.96
+      ],
+      "walk-b": [
+       0.55,
+       0.96
+      ],
+      "sprint-a": [
+       0.55,
+       0.96
+      ],
+      "sprint-b": [
+       0.55,
+       0.96
+      ]
+     },
+     "pixels_99": 0.37,
+     "bones": 4
+    },
+    "HUM_F_ARM_SockHopShoes_Skin": {
+     "triangles": 2604,
+     "vertices": 1436,
+     "surface_mm": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "texture_mm": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "posed_mm": {
+      "walk-a": [
+       0.0,
+       0.0
+      ],
+      "walk-b": [
+       0.0,
+       0.0
+      ],
+      "sprint-a": [
+       0.0,
+       0.0
+      ],
+      "sprint-b": [
+       0.0,
+       0.0
+      ]
+     },
+     "pixels_99": 0.0,
+     "bones": 4
+    }
+   },
+   "triangles": 13518,
+   "come_through": {
+    "rest": 2,
+    "walk-a": 3,
+    "walk-b": 3,
+    "sprint-a": 2,
+    "sprint-b": 3
+   },
+   "skin_crossings": {
+    "rest": 3,
+    "walk-a": 2,
+    "walk-b": 3,
+    "sprint-a": 85,
+    "sprint-b": 76
+   },
+   "skin_crossings_close_up_mesh": {
+    "rest": 3,
+    "walk-a": 2,
+    "walk-b": 3,
+    "sprint-a": 85,
+    "sprint-b": 76
+   }
+  },
+  {
+   "from": 12,
+   "tolerance_mm": 1.75,
+   "meshes": {
+    "HUM_F_ARM_SockHopShoes_Body": {
+     "triangles": 6187,
+     "vertices": 4747,
+     "surface_mm": [
+      0.21,
+      1.24,
+      2.34
+     ],
+     "texture_mm": [
+      0.14,
+      0.82,
+      1.76
+     ],
+     "posed_mm": {
+      "walk-a": [
+       1.24,
+       2.33
+      ],
+      "walk-b": [
+       1.24,
+       2.33
+      ],
+      "sprint-a": [
+       1.24,
+       2.33
+      ],
+      "sprint-b": [
+       1.24,
+       2.33
+      ]
+     },
+     "pixels_99": 0.42,
+     "bones": 4
+    },
+    "HUM_F_ARM_SockHopShoes_Skin": {
+     "triangles": 2604,
+     "vertices": 1436,
+     "surface_mm": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "texture_mm": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "posed_mm": {
+      "walk-a": [
+       0.0,
+       0.0
+      ],
+      "walk-b": [
+       0.0,
+       0.0
+      ],
+      "sprint-a": [
+       0.0,
+       0.0
+      ],
+      "sprint-b": [
+       0.0,
+       0.0
+      ]
+     },
+     "pixels_99": 0.0,
+     "bones": 4
+    }
+   },
+   "triangles": 8791,
+   "come_through": {
+    "rest": 4,
+    "walk-a": 5,
+    "walk-b": 5,
+    "sprint-a": 4,
+    "sprint-b": 4
+   },
+   "skin_crossings": {
+    "rest": 3,
+    "walk-a": 2,
+    "walk-b": 3,
+    "sprint-a": 85,
+    "sprint-b": 76
+   },
+   "skin_crossings_close_up_mesh": {
+    "rest": 3,
+    "walk-a": 2,
+    "walk-b": 3,
+    "sprint-a": 85,
+    "sprint-b": 76
+   }
+  },
+  {
+   "from": 25,
+   "tolerance_mm": 3,
+   "meshes": {
+    "HUM_F_ARM_SockHopShoes_Body": {
+     "triangles": 4515,
+     "vertices": 3640,
+     "surface_mm": [
+      0.34,
+      2.08,
+      3.64
+     ],
+     "texture_mm": [
+      0.2,
+      1.41,
+      78.19
+     ],
+     "posed_mm": {
+      "walk-a": [
+       2.07,
+       3.63
+      ],
+      "walk-b": [
+       2.07,
+       3.61
+      ],
+      "sprint-a": [
+       2.07,
+       3.64
+      ],
+      "sprint-b": [
+       2.07,
+       3.63
+      ]
+     },
+     "pixels_99": 0.33,
+     "bones": 4
+    },
+    "HUM_F_ARM_SockHopShoes_Skin": {
+     "triangles": 2604,
+     "vertices": 1436,
+     "surface_mm": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "texture_mm": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "posed_mm": {
+      "walk-a": [
+       0.0,
+       0.0
+      ],
+      "walk-b": [
+       0.0,
+       0.0
+      ],
+      "sprint-a": [
+       0.0,
+       0.0
+      ],
+      "sprint-b": [
+       0.0,
+       0.0
+      ]
+     },
+     "pixels_99": 0.0,
+     "bones": 4
+    }
+   },
+   "triangles": 7119,
+   "come_through": {
+    "rest": 14,
+    "walk-a": 14,
+    "walk-b": 14,
+    "sprint-a": 14,
+    "sprint-b": 14
+   },
+   "skin_crossings": {
+    "rest": 3,
+    "walk-a": 2,
+    "walk-b": 3,
+    "sprint-a": 85,
+    "sprint-b": 76
+   },
+   "skin_crossings_close_up_mesh": {
+    "rest": 3,
+    "walk-a": 2,
+    "walk-b": 3,
+    "sprint-a": 85,
+    "sprint-b": 76
+   }
+  }
+ ],
+ "skin_crossings_close_up": {
+  "rest": 0,
+  "walk-a": 0,
+  "walk-b": 0,
+  "sprint-a": 78,
+  "sprint-b": 72
+ },
+ "patch_spots": {
+  "rest": 11506,
+  "walk-a": 11507,
+  "walk-b": 11506,
+  "sprint-a": 11505,
+  "sprint-b": 11507
+ }
+}

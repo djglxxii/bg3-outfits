@@ -614,6 +614,83 @@ def mirror_safe(p, band=12.0):
     return p
 
 
+def closing_dots(px, edge_a, edge_b, tpm, spacing, diameter, apex=None, soft=0.6, symmetry=90.0):
+    """Polka dots that close round a flared piece cut at one seam (a circle skirt, a flared sleeve, a cone hat), whole and in
+    step across the seam. Laid flat, such a piece is a slice of a ring, and one straight lattice meets itself across the seam
+    turned by the slice's angle: unless that is a multiple of the lattice's own symmetry (90 degrees for a square one), the dots
+    there come out cut or doubled (Sock Hop's 166-degree skirt, handbook 2026-11-25). So the lattice is laid in bent
+    coordinates: round the apex the angle is stretched by one constant factor until the slice is a multiple of `symmetry`, and
+    the two edges, each measured at every radius, become the slice's two straight sides. A square lattice turned 45 degrees
+    to the slice's middle line, with a point at the apex, then maps onto itself by the turn that carries one edge onto the
+    other. Each dot is drawn round on the map from its centre taken back through the bend, so only the spacing round the
+    piece changes, by the factor (8 % on Sock Hop), and the mean spacing stays `spacing`.
+    px (n, 2): map positions (px). edge_a, edge_b (m, 2): the seam's matched points, the same places on the cloth seen from
+    each edge (px), from waist to hem. tpm: texels a mm. spacing, diameter: mm. apex: the slice's centre (px), by default the
+    centre of the turn that best carries edge a onto edge b. (Where the edges' best lines cross is no good: they meet at about
+    17 degrees, so their few-mm bows put that point 32 px off the pattern's mirror line, and the edges' radii 26 mm apart.)
+    Returns the dots' coverage (n,) and info."""
+    ea, eb = np.asarray(edge_a, np.float64), np.asarray(edge_b, np.float64)
+    if apex is None:                                            # the best turn's centre (Kabsch in 2D, a proper turn)
+        ca, cb = ea.mean(0), eb.mean(0)
+        u_, _, vt = np.linalg.svd((ea - ca).T @ (eb - cb))
+        rot = vt.T @ np.diag([1.0, np.sign(np.linalg.det(vt.T @ u_.T))]) @ u_.T
+        apex = np.linalg.solve(np.eye(2) - rot, cb - rot @ ca)
+    apex = np.asarray(apex, np.float64)
+    ma, mb = ea.mean(0) - apex, eb.mean(0) - apex
+    mid = math.atan2(*(ma / np.linalg.norm(ma) + mb / np.linalg.norm(mb))[::-1])     # the slice's middle direction
+
+    def polar(p):
+        q = (np.asarray(p, np.float64) - apex) / tpm
+        th = np.arctan2(q[:, 1], q[:, 0]) - mid
+        return np.hypot(q[:, 0], q[:, 1]), (th + np.pi) % (2 * np.pi) - np.pi
+    ra, ta = polar(ea)
+    rb, tb = polar(eb)
+    if ta.mean() > tb.mean():                                   # a on the negative side
+        ra, ta, rb, tb = rb, tb, ra, ta
+    rm = (ra + rb) / 2
+    o = np.argsort(rm)
+    rm, ta, tb, dr = rm[o], ta[o], tb[o], (rb - ra)[o]
+
+    def A(r):
+        return np.interp(r, rm, ta)
+
+    def S(r):
+        return np.interp(r, rm, tb - ta)
+
+    def D(r):
+        return np.interp(r, rm, dr)
+    span = float((tb - ta).mean())
+    alpha = math.radians(symmetry) * max(1, round(math.degrees(span) / symmetry))
+    k = span / alpha                                            # map arc per bent arc, round the piece
+    a = spacing / math.sqrt((k * k + 1) / 2)                    # the lattice's step in bent mm: the mean spacing on the cloth is `spacing`
+
+    r, th = polar(px)
+    s = (th - A(r)) / S(r)                                      # 0 on edge a, 1 on edge b
+    rho = r - (s - 0.5) * D(r)                                  # the two edges' radii, which differ by the mirror fit's error, made one
+    phi = alpha * (s - 0.5)
+    q0, q1 = rho * np.cos(phi), rho * np.sin(phi)               # bent coordinates: q0 out along the middle line, q1 round
+    u, v = (q0 + q1) / (a * math.sqrt(2)), (q0 - q1) / (a * math.sqrt(2))
+    best = np.full(len(r), np.inf)
+    x, y = r * np.cos(th), r * np.sin(th)
+    for du in (0, 1):
+        for dv in (0, 1):
+            uc, vc = np.floor(u) + du, np.floor(v) + dv
+            c0, c1 = a * (uc + vc) / math.sqrt(2), a * (uc - vc) / math.sqrt(2)
+            pc, fc = np.hypot(c0, c1), np.arctan2(c1, c0)
+            sc = fc / alpha + 0.5
+            rc = pc.copy()
+            for _ in range(3):
+                rc = pc + (sc - 0.5) * D(rc)
+            tc = A(rc) + sc * S(rc)
+            best = np.minimum(best, np.hypot(x - rc * np.cos(tc), y - rc * np.sin(tc)))
+    cover = np.clip((diameter / 2 - best) / soft + 0.5, 0, 1)
+    info = dict(apex_px=[round(float(c), 1) for c in apex], slice_deg=round(math.degrees(span), 2), bent_to_deg=round(math.degrees(alpha), 1),
+                stretch_round_percent=round(100 * (1 / k - 1), 2), step_mm=round(a, 2), pairs=len(ea),
+                edge_radius_mismatch_mm=round(float(np.abs(dr).max()), 2),
+                edge_angle_deg=[round(float(np.degrees(ta.min())), 2), round(float(np.degrees(tb.max())), 2)])
+    return cover.astype(np.float32), info
+
+
 def drape_wrinkles(p, amp, along=90.0, across=28.0, warp=30.0, warp_scale=150.0, seed=0):
     """Faint, long wrinkles over a whole garment: height (mm) at 3D points p (mm), so they run on across UV
     seams and islands. Value-noise fbm stretched `along` mm round the body (x and y) and `across` mm up it (z),
@@ -764,6 +841,120 @@ def rib_knit(w, r, wmm, rmm, rib_share, seed=403):
     h = stitch + rib_share * 2.0 * (knit_w - 1)
     shade = np.clip(0.30 + 0.70 * stitch, 0, 1) * (0.80 + 0.20 * knit_w)
     return h, shade
+
+
+# ------------------------------------------------------------------------------------- pile and fuzz
+
+def hash01(seed, *keys):
+    """Uniform floats in [0, 1) from integer keys (arrays broadcast), the same on every machine: a splitmix64 mix."""
+    shape = np.broadcast(*[np.asarray(k) for k in keys]).shape if keys else ()
+    with np.errstate(over="ignore"):
+        h = np.full(shape, np.uint64(seed) * np.uint64(0x9E3779B97F4A7C15) + np.uint64(1), np.uint64)
+        for k in keys:
+            h = h ^ (np.asarray(k).astype(np.int64).astype(np.uint64) + np.uint64(0x9E3779B97F4A7C15)
+                     + (h << np.uint64(6)) + (h >> np.uint64(2)))
+            h = (h ^ (h >> np.uint64(30))) * np.uint64(0xBF58476D1CE4E5B9)
+            h = (h ^ (h >> np.uint64(27))) * np.uint64(0x94D049BB133111EB)
+            h = h ^ (h >> np.uint64(31))
+    return (h >> np.uint64(11)).astype(np.float64) / float(1 << 53)
+
+
+def fur_tufts(x, a, period, across=2.6, along=4.2, length=(8.0, 12.0), width=(1.3, 1.9), bend=1.0, rise=0.04,
+              dome=0.18, fibres=3.0, ramp=1.0, root=0.12, turn=18.0, clump=9.0, jitter=6.0, seed=0):
+    """Long-pile fur (faux-fur trims, collars, cuffs) as overlapping tufts lying along +a, the pile's direction, with x
+    across it (both mm of cloth). Each tuft roots on a jittered lattice (`across` x `along` mm, alternate columns half a
+    step apart), runs `length` mm, tapers from `width` mm (half width) at its root to a point, bends sideways by up to
+    `bend` mm at its tip and rises from the base at `rise` mm a mm, so a tuft rooted further back lies over those it
+    reaches, as fur shingles. Its sides ease down over `ramp` of its half width and its root over `root` of its length,
+    so the height is continuous (a tuft that started at full height drew a step at every root, and 0.45 of the width
+    with rise 0.2 gave a 41 deg mean NM tilt, Sock Hop collar). Tufts lean off the pile's line by up to `turn` degrees,
+    together over about `clump` mm (a smooth field), plus `jitter` degrees each: straight tufts read as a brush. x repeats
+    every `period` mm (a closed ring takes a whole number of columns; pass a large period for an open piece). Returns,
+    per point: height (mm, 0 on the bare base between tufts), v (the top tuft's 0 root .. 1 tip, -1 on bare base),
+    cover (0..1, the top tuft's own body, soft at its sides) and streaks (-1..1, its fibres, which run together at its
+    tip). Sock Hop collar, 2026-11-25: the curly teddy scan read in game as plaster."""
+    x = np.asarray(x, np.float64)
+    a = np.asarray(a, np.float64)
+    n = len(x)
+    ncol = max(1, int(round(period / across)))
+    cs = period / ncol
+    R = period / (2 * math.pi)
+    top = np.zeros(n, np.float64)
+    V = np.full(n, -1.0)
+    C = np.zeros(n)
+    S = np.zeros(n)
+    p0 = np.floor(x / cs).astype(np.int64)
+    reach = int(math.ceil(length[1] / along)) + 1
+    lean = math.sin(math.radians(min(turn + jitter, 89.0)))
+    side = int(math.ceil((width[1] + bend + length[1] * lean) / cs)) + 1
+    for dp in range(-side, side + 1):
+        p = p0 + dp
+        pk = np.mod(p, ncol)
+        shift = (pk % 2) * 0.5 * along
+        q0 = np.floor((a - shift) / along).astype(np.int64)
+        for dq in range(reach + 1):
+            q = q0 - dq
+
+            def r(k):
+                return hash01(seed, pk, q, k)
+            xr = (p + 0.5 + 0.6 * (r(0) - 0.5)) * cs
+            ar = (q + 0.5 + 0.5 * (r(1) - 0.5)) * along + shift
+            L = length[0] + (length[1] - length[0]) * r(2)
+            # cheap reject: a tuft can't reach a point further than its length from its root
+            near = (np.abs(a - ar) < L + width[1]) & (np.abs(x - xr) < L * lean + width[1] + bend)
+            if not near.any():
+                continue
+            phi = 2 * math.pi * xr / period
+            field = vnoise(np.stack([R * np.cos(phi), R * np.sin(phi), ar], 1) / clump, seed + 7)
+            th = np.radians(turn * field + jitter * (2 * r(6) - 1))
+            ct, st = np.cos(th), np.sin(th)
+            da, dx = a - ar, x - xr
+            al = da * ct + dx * st                          # along the tuft
+            v = al / L
+            inside = near & (v >= 0) & (v < 1)
+            if not inside.any():
+                continue
+            vc = np.clip(v, 0, 1)
+            w0 = width[0] + (width[1] - width[0]) * r(3)
+            lat = -da * st + dx * ct - bend * (2 * r(4) - 1) * vc ** 2
+            w = w0 * (1 - vc ** 1.5) ** 0.7
+            u = lat / np.maximum(w, 1e-4)
+            e = np.clip((1 - np.abs(u)) / ramp, 0, 1)
+            e = e * e * (3 - 2 * e) * inside
+            sr = np.clip(vc / root, 0, 1)
+            e = e * sr * sr * (3 - 2 * sr)
+            h = e * (rise * al + dome * w0)
+            win = h > top
+            top = np.where(win, h, top)
+            V = np.where(win, vc, V)
+            C = np.where(win, e, C)
+            S = np.where(win, np.cos(np.pi * fibres * u + 2 * np.pi * r(5)), S)
+    return top.astype(np.float32), V.astype(np.float32), C.astype(np.float32), S.astype(np.float32)
+
+
+def fibre_haze(u, v, cell=2.5, per_cell=2, length=(1.5, 4.5), width=0.30, seed=0):
+    """Stray fibres lying on a fuzzy knit (angora, mohair): short straight hairs at random angles, `per_cell` in each
+    `cell` mm square, as 0..1 coverage at points (u, v), mm on the map. Keep `width` at least half a texel, or the hairs
+    break into dots. The longest hair must be under twice `cell`."""
+    u = np.asarray(u, np.float64)
+    v = np.asarray(v, np.float64)
+    out = np.zeros(len(u))
+    i0, j0 = np.floor(u / cell).astype(np.int64), np.floor(v / cell).astype(np.int64)
+    for di in (-1, 0, 1):
+        for dj in (-1, 0, 1):
+            ci, cj = i0 + di, j0 + dj
+            for k in range(per_cell):
+                cx = (ci + hash01(seed, ci, cj, 4 * k)) * cell
+                cy = (cj + hash01(seed, ci, cj, 4 * k + 1)) * cell
+                th = 2 * np.pi * hash01(seed, ci, cj, 4 * k + 2)
+                half = 0.5 * (length[0] + (length[1] - length[0]) * hash01(seed, ci, cj, 4 * k + 3))
+                dx, dy = u - cx, v - cy
+                c, s = np.cos(th), np.sin(th)
+                t = np.clip(dx * c + dy * s, -half, half)
+                d = np.hypot(dx - t * c, dy - t * s)
+                taper = np.sqrt(np.clip(1 - (t / half) ** 2, 0, 1))
+                out = np.maximum(out, np.exp(-(d / width) ** 2) * taper)
+    return out.astype(np.float32)
 
 
 # ------------------------------------------------------------------------------------- encode

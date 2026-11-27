@@ -1,18 +1,22 @@
+import base64
 import contextlib
 import copy
 import hashlib
 import io
+import itertools
 import json
 import struct
 import tempfile
 import unittest
 import uuid
 import xml.etree.ElementTree as ET
+import zlib
 from pathlib import Path
 from unittest.mock import patch
 
+from bg3outfits.cloth import settings as cloth_settings, add_cloth, closest_vertices, particles, slots
 from bg3outfits.assets import (meshes, texture_source, content_dir, alpha_coverage, vertex_color_mask, asset_uuid,
-                               visual_meshes, check_bound, add_objects, glass_objects, cloth_colliders, check_collider, add_cloth_collider,
+                               visual_meshes, check_bound, add_objects, glass_objects, skin_objects, cloth_colliders, check_collider, add_cloth_collider,
                                build_assets)
 from bg3outfits.build import required_paths, verify_pak, source_hash
 from bg3outfits.deploy import enable_profile, disable_profile, renamed_paks
@@ -1153,7 +1157,9 @@ class OutfitTests(unittest.TestCase):
 
     def test_cloth_proxy_mapping_names_each_cloth_mesh_like_the_deathstalker(self):
         visual = ET.Element("node", id="Resource")
-        add_objects(visual, [("G.Body.0", False), ("G.Ribbons.1", True)], "mat")
+        objects = [("G.Body.0", False), ("G.Ribbons.1", True)]
+        add_objects(visual, objects, "mat")
+        add_cloth(visual, objects, {}, {}, ["Body", "Ribbons"], {}, "HUM_F")
         children = list(visual.find("children"))
         self.assertEqual([n.get("id") for n in children], ["Objects", "Objects", "ClothProxyMapping"])
         objects = [attributes(n) for n in children[:2]]
@@ -1163,7 +1169,127 @@ class OutfitTests(unittest.TestCase):
         self.assertEqual([(n.get("id"), attributes(n)) for n in mapped], [("Object", {"MapKey": "G.Ribbons.1"})])
         plain = ET.Element("node", id="Resource")
         add_objects(plain, [("G.Body.0", False)], "mat")
+        add_cloth(plain, [("G.Body.0", False)], {}, {}, ["Body"], {}, "HUM_F")
         self.assertEqual([n.get("id") for n in plain.find("children")], ["Objects"])
+
+    CLOTH = {"Cloth": True, "ClothPhysics": False}
+    PROXY = {"Cloth": True, "ClothPhysics": True}
+
+    def skirt(self, visible=None, proxy=None, name="Skirt_Proxy"):
+        painted = self.SKINNED + ("COLOR_0",)
+        return self.readback(("Belt", self.SKINNED, {}, [0, 0, 0], [1, 1, 1]),
+                             ("Skirt", painted, visible or self.CLOTH, [0, 0, 0], [1, 1, 1]),
+                             (name, painted, proxy or self.PROXY, [0, 0, 0], [1, 1, 1]))
+
+    def test_a_proxy_moves_the_mesh_it_is_named_for_and_is_not_drawn(self):
+        found = visual_meshes(self.skirt(), "G", "HUM_F")
+        self.assertEqual(found["proxies"], {1: 2})
+        visual = ET.Element("node", id="Resource")
+        add_objects(visual, found["objects"], "mat", {}, found["lods"], {"G.Skirt_Proxy.2"})
+        add_cloth(visual, found["objects"], found["proxies"], {1: [0, 4, 65535]}, found["names"],
+                  {"Skirt": {"AnimDriveSpringForce": 225, "Damping": [.1, .1, .1]}}, "HUM_F")
+        children = list(visual.find("children"))
+        self.assertEqual([n.get("id") for n in children], ["Objects", "Objects", "ClothParams", "ClothProxyMapping"])
+        self.assertEqual([attributes(n)["ObjectID"] for n in children[:2]], ["G.Belt.0", "G.Skirt.1"])
+        params = attributes(children[2])
+        self.assertEqual((params["UUID"], params["AnimDriveSpringForce"], params["Damping"], params["StretchLimit"]),
+                         ("G.Skirt_Proxy.2", "225", "0.1 0.1 0.1", "1.2"))
+        self.assertEqual(len(params), 38)
+        mapped = children[3].find("children/node")
+        self.assertEqual(attributes(mapped), {"MapKey": "G.Skirt_Proxy.2"})
+        moved = mapped.find("children/node[@id='MapValue']/children/node")
+        self.assertEqual((attributes(moved)["Name"], attributes(moved)["NbClosestVertices"]), ("G.Skirt.1", "3"))
+        table = zlib.decompress(base64.b64decode(attributes(moved)["ClosestVertices"]))
+        self.assertEqual(struct.unpack("<3H", table), (0, 4, 65535))
+        self.assertEqual({a.get("id"): a.get("type") for a in moved.findall("attribute")},
+                         {"ClosestVertices": "ScratchBuffer", "Name": "FixedString", "NbClosestVertices": "int32"})
+
+    def test_proxies_the_game_would_not_use_are_refused(self):
+        cases = {"not flagged": (self.skirt(proxy=self.CLOTH), "both or neither"),
+                 "not named": (self.skirt(name="Coarse"), "both or neither"),
+                 "moves nothing": (self.skirt(name="Dress_Proxy"), "must both be flagged Cloth"),
+                 "moves a skinned mesh": (self.skirt(visible={"Cloth": False}), "must both be flagged Cloth"),
+                 "not simulated": (self.skirt(proxy={"Cloth": False, "ClothPhysics": True}), "must both be flagged Cloth")}
+        painted = self.SKINNED + ("COLOR_0",)
+        cases["drawn after it"] = (self.readback(("Belt", self.SKINNED, {}, [0, 0, 0], [1, 1, 1]),
+                                                 ("Skirt", painted, self.CLOTH, [0, 0, 0], [1, 1, 1]),
+                                                 ("Skirt_Proxy", painted, self.PROXY, [0, 0, 0], [1, 1, 1]),
+                                                 ("Skin", self.SKINNED, {}, [0, 0, 0], [1, 1, 1])),
+                                   "Skin come after a cloth proxy")
+        for name, (gltf, message) in cases.items():
+            with self.subTest(name), self.assertRaisesRegex(ValueError, message):
+                visual_meshes(gltf, "G", "HUM_F")
+        with self.assertRaisesRegex(ValueError, "not cloth here: Cape"):
+            add_cloth(ET.Element("node", id="Resource"), [("G.Skirt.0", True)], {}, {}, ["Skirt"], {"Cape": {}}, "HUM_F")
+
+    def test_cloth_settings_take_only_the_games_parameters(self):
+        project = create_project(self.root / "coat", self.manifest)
+        self.assertEqual(cloth_settings(project), {})
+        path = project / "art/cloth.json"
+        sets = {"Skirt": {"AnimDriveSpringForce": 225, "EnableCCD": True, "Damping": [.1, .1, .1]}, "Cape": {}}
+        path.write_text(json.dumps({"comment": "tested", "meshes": sets}))
+        self.assertEqual(cloth_settings(project), sets)
+        for label, data in {"unknown": {"meshes": {"Skirt": {"Spring": 2}}}, "text": {"meshes": {"Skirt": {"Friction": "1"}}},
+                            "number for a switch": {"meshes": {"Skirt": {"EnableCCD": 1}}},
+                            "two numbers": {"meshes": {"Skirt": {"Damping": [1, 1]}}}, "none": {"meshes": {}},
+                            "nan": {"meshes": {"Skirt": {"Friction": float("nan")}}}, "list": [], "extra": {"meshes": sets, "x": 1},
+                            "no set": {"meshes": {"Skirt": 3}}}.items():
+            with self.subTest(label), self.assertRaises(ValueError):
+                path.write_text(json.dumps(data))
+                cloth_settings(project)
+
+    def test_closest_vertices_follow_the_games_numbering(self):
+        """A strip of five squares, its last two rows free: the particles stop two rings above the free ones, number by
+        first appearance in the triangle list, and split vertices at a seam are one particle."""
+        rows = 8
+        points = [(x, float(z), 0.0) for z in range(rows) for x in (0.0, 1.0)]
+        red = [False] * 2 * (rows - 2) + [True] * 4
+        triangles = [t for z in range(rows - 1) for a in [2 * z] for t in ((a + 2, a, a + 1), (a + 2, a + 1, a + 3))]
+        sim = particles(points, red, triangles)
+        self.assertEqual(sim[:3], [(0.0, 5.0, 0.0), (0.0, 4.0, 0.0), (1.0, 4.0, 0.0)])
+        self.assertEqual(len(sim), 8)                                  # rows 4 to 7: two rings above row 6
+        seam = points + [points[-1]]
+        split = triangles[:-1] + [(triangles[-1][0], triangles[-1][1], len(points))]
+        self.assertEqual(len(particles(seam, red + [True], split)), 8)
+        on, near, between, far = (1.0, 7.0, 0.0), (0.1, 6.0, 0.0), (0.45, 6.5, 0.0), (0.0, 0.0, 0.0)
+        visible = ([on, near, between, far], [True, True, True, False], [(0, 1, 2)])
+        table = closest_vertices(visible, (points, red, triangles))
+        self.assertEqual(len(table), 9)                                # far is in no triangle with a free vertex
+        self.assertEqual([sim[table[0]], table[1:3]], [on, [65535, 65535]])
+        self.assertEqual([sim[table[3]], table[4:6]], [(0.0, 6.0, 0.0), [65535, 65535]])
+        self.assertEqual([sim[n][0] for n in table[6:9]], [0.0, 0.0, 1.0])
+
+    def test_closest_vertices_rows_follow_the_simulated_slots(self):
+        """The game moves the simulated vertices to the front: a slot whose vertex isn't simulated takes the next one behind."""
+        self.assertEqual(slots([True, True, True, False]), [0, 1, 2])
+        self.assertEqual(slots([False, False, True, True, True]), [3, 4, 2])
+        self.assertEqual(slots([False, True, False, False, True, False, True]), [4, 1, 6])
+        self.assertEqual(slots([False, False]), [])
+        for n in range(1, 7):
+            for flags in itertools.product([False, True], repeat=n):
+                self.assertEqual(sorted(slots(list(flags))), [i for i, f in enumerate(flags) if f])
+        line = [(float(i), 0.0, 0.0) for i in range(3)]                # a proxy of one triangle, free
+        proxy = (line, [True] * 3, [(0, 1, 2)])
+        pinned_first = [(9.0, 9.0, 9.0)] + line[::-1]                  # its own ring is free, the far vertex is in no triangle
+        table = closest_vertices((pinned_first, [False] + [True] * 3, [(1, 2, 3)]), proxy)
+        sim = particles(*proxy)
+        self.assertEqual([sim[n] for n in table[::3]], [line[0], line[2], line[1]])   # slot 0 is vertex 3, then 1 and 2
+
+    def test_bare_skin_meshes_take_the_bodys_own_material(self):
+        found = visual_meshes(self.lod_set(("Shoe", 0, 0), ("Leg_Skin", 0, 0)), "G", "HUM_F")
+        skin = skin_objects(found, "_Skin", "HUM_F")
+        self.assertEqual(skin, {"G.Leg_Skin.1": "5e46e917-0c94-44ae-a41e-96428aa5ea32"})
+        visual = ET.Element("node", id="Resource")
+        add_objects(visual, found["objects"], "mat", skin, found["lods"])
+        self.assertEqual([attributes(n)["MaterialID"] for n in visual.findall("children/node")],
+                         ["mat", "5e46e917-0c94-44ae-a41e-96428aa5ea32"])
+        self.assertEqual(skin_objects(found, None, "GNO_F"), {})
+        for label, (suffix, body, message) in {"another ending": ("_Leg", "HUM_F", "no mesh name ends in it"),
+                                               "unrecorded body": ("_Skin", "GNO_F", "not recorded")}.items():
+            with self.subTest(label), self.assertRaisesRegex(ValueError, message):
+                skin_objects(found, suffix, body)
+        with self.assertRaisesRegex(ValueError, "every mesh is skin"):
+            skin_objects(visual_meshes(self.lod_set(("Leg_Skin", 0, 0)), "G", "HUM_F"), "_Skin", "HUM_F")
 
     ARM = [{"name": "Shoulder_L", "bone": "Shoulder_L", "position": [0.0, 0.004, -0.002], "radius": 0.054},
            {"name": "Elbow_L", "bone": "Elbow_L", "position": [0.001, 0.0, 0.003], "radius": 0.0396,

@@ -2229,3 +2229,274 @@ Plan section 44. The user created the Toolkit project `Y2KStreetOutfit` on 2026-
 - **To check in game,** with fresh items from the Tutorial Chest: the mod loads, the handbag and all three items work as before, the see-through lenses, the icons and the tooltips.
 - **No thumbnail yet:** `projects/y2k/art/modio/` is empty. Publish Local doesn't need one; Publish does.
 - **Stats editor copy:** not written, as for the others.
+
+## Sock Hop rough test: 1.0.0.1 (2026-11-25; skirt B1 and the lower leg passed), 1.0.0.2 (more clipping, B4 distorted), 1.0.0.3 (yellow passed but for its rear), 1.0.0.4 (a bustle), 1.0.0.5 (passed: "everything looks great right now") 1.0.0.6 (damping force 5 and 15: barely a difference seen) 1.0.0.7 (blue at 50: no difference seen) 1.0.0.8 (blue at the game's stiffest pair: stiffer, picked) 1.0.0.9 (blue 500 / 500) and 1.0.0.10 (blue's damping .10: "B9 Blue is it")
+
+Block-outs, not art (`tools/create_sock_hop_test.py`): how a full flared skirt should move, and how a heeled shoe with a new lower leg
+looks. 1.0.0.1 held five skirts (A and C skinned, B1 simulated directly, B2 and B3 dense on a coarse proxy) and a pair of heels.
+
+- **Deployed 2026-11-25** with BG3 closed: the installed pak matches the build, 40 to 41 mods, the old entries and their order unchanged. 93
+  unit tests and the smoke test pass. Not committed.
+- **In game (the user, on an elf):** "I like Test B1 the most. Movement looks perfect and natural. I noticed when kneelig there is some
+  clipping of the leg through the side. Lower leg looks great."
+  - So `ClothParams` on a directly simulated mesh (spring 100, stiffness frequency 100, damping 0.015, linear stiffness 5) and a
+    `skin_suffix` mesh work in game. A, B2, B3 and C, the heels' walk, the hands and sitting weren't mentioned, so they haven't passed.
+- **The clipping:** the screenshot is the sneak pose, and the patch is the raised leg's outer buttock. The vanilla cloth colliders leave it
+  8 mm bare there, and more in deeper crouches (handbook, 2026-11-25). Rendered beside the screenshot, the bare skin is in the same place.
+- **1.0.0.2** (702,946 bytes, MD5 a4b4698c5788262b56af6b001f118361) adds one capsule a side, fitted to cover the hips by 3 mm or more
+  in all 17 animations tried (the tool and its data are deleted since). It keeps B1 with that fix and adds B4, a
+  dense skirt (5,289 vertices, 10,240 triangles) moved by B1's own mesh and settings. The other four skirts are gone. Read back from the
+  built GR2s: B1 969 vertices and 896 particles; B4's table has 4,773 rows on 896 particles.
+- **1.0.0.2 deployed 2026-11-25** on the user's word with BG3 closed: the installed pak matches the build; 41 mods before and after, and in
+  `modsettings.lsx` only the Sock Hop entry's version changed.
+- **1.0.0.2 in game (the user, with a screenshot of the green skirt):** "The physics of the yellow dress look perfect, but there is now more
+  clipping when running and sneak walking. When regular running the model's thigh and butt cheeks are clipping through occasionally. The
+  green dress is distorted looking".
+  - The clipping: the cause isn't known. The calibrated solver doesn't reproduce it (handbook, 2026-11-25); the added capsules are out.
+  - The green skirt: the table's rows were in vertex order; the game reads them by its own order (handbook, 2026-11-25).
+- **The user's suggestion** after the first 1.0.0.3 build: "You can look at other dresses in the eternal queen mod or even the wavemother dress in
+  Vanilla as a reference? These have flowing movements." Found: the skin's own weights, graded paint, no colliders of their own (handbook, 2026-11-25). D and E follow them.
+- **1.0.0.3 built 2026-11-25** (`dist/SockHopOutfit.pak`, 1,583,856 bytes, SHA-256 1f6f449ed66813e7...). Yellow B1 and green B4 keep their weights, paint and settings. Blue D
+  and red E are dense skirts (5,289 vertices) on a proxy of 969, 784 particles, with the skin's weights and paint graded z 1.10-0.86: D has Robe_D's settings (spring 50, stiffness
+  frequency 200, damping 0.04), E the Wavemother's (25, 200, 0.025). The capsules are gone: 10 spheres, arms and hands. All four skirts hide `Thighs` and bring a thigh skin piece (414 vertices, 648 triangles) and white bloomers (779
+  vertices, 1,222 triangles) whose weights lean on the thigh. Under the game's colliders over 17 animations: the thigh piece 18 mm or more; the bloomers 7 mm
+  or more at z 0.74-1.06 except in the ground sit (-3 mm at a few vertices in front), and 5 mm or more at the waist. B4's table is in the game's order.
+- **Read back from the 1.0.0.3 pak:** Version64 is 1.0.0.3; every row's first particle is the nearest one to the vertex the row is for
+  (4,773 rows and 896 particles on B4; 3,612 and 784 on D and E); the `_Skin` meshes carry the body's skin material; the skirts' mask is `Thighs`. 94 unit tests and the smoke
+  test pass. Posed renders (rest, run, sneak, jump, ground sit) show the bloomers whole and no skin through them.
+- **1.0.0.3 deployed 2026-11-25** on the user's word with BG3 closed: the installed pak matches the build; 41 mods before and after, and in
+  `modsettings.lsx` only the Sock Hop entry's version changed.
+- **1.0.0.3 in game (the user, with a screenshot of yellow's rear ringed):** "all show clipping to some degree except for Yellow. Yellow looks about
+  right, although it looks a bit raised/sticking out in the rear. But Yellow I can see no noticable clipping". Not mentioned: where the others clip,
+  green's smoothness, the thigh skin's colour and joins, the heels, the hands.
+  - The rear: the skirt is free from z 1.16, where its own shape lies up to 65 mm inside the body set's 16 cm ball at `Spine1_M` (handbook, 2026-11-25).
+    The solver's standing render has the same shelf in the same place, 59 mm out.
+- **1.0.0.4 built 2026-11-25** (`dist/SockHopOutfit.pak`, 838,860 bytes, SHA-256 699ddf07a694f783...). Yellow B1 with the rear pinned
+  down to z 1.048 (65 particles); the pinned part and the belt take the skin's weights, and the pinned part stands 9 mm off the skin. Green B5 (84 columns, 1,445
+  vertices) and blue B6 (112, 1,921) are the same skirt at finer meshes, simulated as drawn too, without proxies. B4, D and E are gone
+  (project `sock-hop-test-e` deleted; `sock-hop-dress` and `sock-hop-test-d` keep their UUIDs and carry B5 and B6).
+- **Checked before the game:** skinned over 17 animations, no skin through the pinned part and no skirt through the belt (1.0.0.3's weights: 4 mm in the
+  sneak, and six skirt vertices through the belt). In the solver the rear's push-out is 10 mm standing and 15 or less in the loops but the sneak walk (21), from 59-62; yellow's
+  hem swings 54 mm in the walk and 90 in the run, from 49 and 90. Read back from the pak: Version64 1.0.0.4, 10 spheres on each skirt, mask `Thighs`, spring
+  100, the `_Skin` meshes on the body's skin material, no proxy tables. 94 unit tests and the smoke test pass; no image metadata.
+- **1.0.0.4 deployed 2026-11-25** on the user's word with BG3 closed: the installed pak matches the build; 41 mods before and after, and in
+  `modsettings.lsx` only the Sock Hop entry's version changed.
+- **1.0.0.4 in game (the user, with a level side screenshot of yellow):** "I can't tell much of a difference between the 3. but they all have the same problem. see the
+  clip above, it's jutting out sharply. the dress should flow smoothly down from the waste [waist]. the way it looks it makes it appear as if the character is
+  wearing a bustle or something". Not mentioned: clipping, the thigh skin, the heels, the hands; so not passed.
+  - Cause: the game moves two rings of vertices beyond the paint and its colliders push them (handbook, 2026-11-25). Matched to the screenshot: the cloth leaves the body at
+    z 1.122 at the rear, two rows above the paint.
+- **1.0.0.5 built 2026-11-25** (`dist/SockHopOutfit.pak`, 682,912 bytes, SHA-256 569211ec1675dd80...). Two skirts, each 84 columns, 1,932 vertices: held by
+  skinning to z 1.002 at the rear, 1.087 in front, 1.147 at the sides, with folds from the belt. Yellow B1: red at once. Green B7: red growing over 25 cm (136 values read back from the
+  GR2). Blue (`sock-hop-test-d`) is out of the bundle and moved out of the repo.
+- **Checked before the game:** in the solver the cloth stands straight from the belt in the idle, the walk, the run and the sneak; the rings are pushed 0 mm in the idle, walk and run (1.0.0.4: 22), hem swing 55 mm walk and 85
+  run (54 and 89). No skin through the held part and no skirt through the belt in 17 animations. Crumple: edges bent over 60 degrees in the run 5.1% (1.0.0.4's yellow 4.5%, blue 6.4%). The sneak
+  walk still folds under the held part's rear edge. Read back: Version64 1.0.0.5, 10 spheres on each skirt, mask `Thighs`, spring 100, no proxies. 94 unit tests and the smoke test pass.
+- **1.0.0.5 deployed 2026-11-25** on the user's word with BG3 closed: the installed pak matches the build; 41 mods before and after, and in
+  `modsettings.lsx` only the Sock Hop entry's version changed.
+- **1.0.0.5 in game (the user):** "it's difficult to see a difference. everything looks great right now. the only critique I might add, and I could be wrong, but
+  these types of dresses are made of a bit heavier material I thought and probably shouldn't be so fluid, perhaps a bit stiffer? If that's a single setting then let's try it
+  but I woudln't spend a lot of time on it. what we have now looks pretty good"; then "heavier probably wasn't the right word. more like stiffer material". So the shape, the movement and the clipping
+  passed in general; not mentioned one by one: the thigh skin, the knee and bloomer joins, the heels, the hands.
+- **1.0.0.6 built and deployed 2026-11-25** ("let's try it", BG3 closed; `dist/SockHopOutfit.pak`, 913,160 bytes, SHA-256 a8984fe9be50eb93...): the same skirt three times, yellow as in 1.0.0.5 and two
+  stiffer, differing only in `AnimDriveDampingForce`: yellow 0, green 5, blue 15 (`sock-hop-test-d` back in the bundle). Read back; 94 unit tests pass; the installed pak matches
+  the build; in `modsettings.lsx` only the Sock Hop entry's version changed (41 mods).
+- **1.0.0.6 in game (the user):** "once again I barely see any difference or any at all. set blue to '50' so I can see if this is doing anything at all".
+- **1.0.0.7 built and deployed 2026-11-25** on that word with BG3 closed (`dist/SockHopOutfit.pak`, 913,157 bytes, SHA-256 e9ec3b84cd4ff4e1...): blue at 50, nothing else changed (yellow 0, green 5);
+  read back from the pak; the installed pak matches the build; in `modsettings.lsx` only the Sock Hop entry's version changed (41 mods).
+- **1.0.0.7 in game (the user):** "even at 50 there's no noticeable difference. what is the range of values this accepts?" (handbook, 2026-11-25).
+- **1.0.0.8 built and deployed 2026-11-25** ("yes, build and install it, the game is closed"; `dist/SockHopOutfit.pak`, 913,096 bytes, SHA-256 02063385e7db8955...): blue at `AnimDriveSpringForce` 500 and
+  `AnimDriveDampingForce` 200 (the Flaming Fist robe's), nothing else changed (yellow 100 / 0, green 100 / 5); read back; the installed pak matches the build; in `modsettings.lsx` only the Sock Hop
+  entry's version changed (41 mods). To see: whether blue is nearly rigid, so whether the game uses our `ClothParams` at all.
+- **1.0.0.8 in game (the user):** "Yeah blue is definitely stiffer and more like how I'm imagining in my head. but it still has a little too much "wiggle". so not sure if there are one other property for this? However, I say
+  let's go with blue and move on. we'll return to this later if I want to perfect it"; then "tell you what can you set the damping to 500 too?". So blue is the cloth, and it passed as it stands.
+- **1.0.0.9 built and deployed 2026-11-25** on that word with BG3 closed (`dist/SockHopOutfit.pak`, 913,093 bytes, SHA-256 7c25b3a8ab28ae4b...): blue at spring 500 and damping force 500, nothing else changed; read back; the
+  installed pak matches the build; in `modsettings.lsx` only the Sock Hop entry's version changed (41 mods).
+- **1.0.0.9:** the user asked for the other damping instead of reporting on it: "yeah lets try that other damping setting. maybe try .10 so the effect is notcieable?"
+- **1.0.0.10 built and deployed 2026-11-25** on that word with BG3 closed (`dist/SockHopOutfit.pak`, 913,158 bytes, SHA-256 e007d3eae51085bb...): blue's `Damping` .10 (from .015; the game's garments 0.015-0.04, one at 0.15), spring and damping
+  force 500 / 500, nothing else changed; read back; the installed pak matches the build; in `modsettings.lsx` only the Sock Hop entry's version changed (41 mods).
+- **1.0.0.10 in game (the user):** "yup, B9 Blue is it. that's what I'm thinking in my  head". So the skirt's cloth is spring 500, damping force 500, damping .10 on B1's shape (held to where it clears
+  the colliders, folds from the belt). Still not reported one by one: the thigh skin's colour, the joins at the knee and the bloomers, the heels, the hands.
+- **Skin pieces in game (the user, 2026-11-25):** "the skin color matches. the only thing weird I've seen is there was a magical effect painted the character's body and it was noticeably
+  absent from the new leg part. not sure if that's a setting or just the way it is". Which effect isn't known yet. The statuses that tint a character (WET, CHILLED, FROZEN, SHOCKED,
+  STUNNED, PETRIFIED, INVISIBLE, DEACTIVATED) set `MaterialApplyBody` and `MaterialApplyArmor` both Yes, so they should reach an item's skin piece; an effect drawn on the body alone wouldn't.
+- **1.0.0.5's checks in game:** the side and rear standing, walking, running and sneaking; whether yellow is still clean and moves as it did; whether green differs at all; the line where the
+  held part ends; the sneak walk; the thigh skin's colour and the joins at the knee and the bloomers' leg edge; the heels standing and walking; the hands against the skirt.
+
+## Sock Hop dress: 1.0.0.11 and 1.0.0.12 in game, 1.0.0.13 built (2026-11-25)
+
+The real dress (top, collar, belt, skirt with the petticoat inside, bloomers, thigh skin piece) with the rough test's heels, and the
+same dress at softer springs as test items. Handbook entries of 2026-11-25 under Cloth and Skin pieces hold the reasoning.
+- **1.0.0.11 in game (the user):** "Overall it looks pretty good. but there is some odd artifacting with the dress now. Plus her hand is
+  now clipping inside the dress when standing still. Comparison dress is doing the same but I dont recall it doing that before. You can
+  also see some artifacting in the upper legs too." The screenshots: faceted dark streaks over the skirt's swinging part, polygon
+  patches on the thighs.
+- **1.0.0.12** (petticoat's swinging part 3 mm inside; skin pieces lifted 1 mm; test dresses at springs 300 and 200) **in game (the
+  user):** "The '200' setting is better, but the hands still clip inside it. I suspect if we want to fix this we will have to not have
+  the dress be so wide? [...] Also the dress has a noticeable circle (I highlighted in red) running along the top. And the legs still
+  have that visual distortion." The streaks were gone; the ring runs round the skirt at the held edge.
+- **Read back from 1.0.0.12's GR2:** the thigh piece's UVs lay a median 0.65 from the body's (a provisional projection), the heels'
+  leg piece's matched; the last held row of the skirt still shared its places with the petticoat's.
+- **1.0.0.13 built 2026-11-25, deployed on the user's "Yes install" with BG3 closed** (`projects/sock-hop/dist/SockHopOutfit.pak`, 59,375,016 bytes, SHA-256 374eaeb2f94beb0a...):
+  the thigh piece carries the body's UVs (read back: same UV at every vertex, tangents within 0.6 degrees at p90, handedness equal);
+  the lift is gone from both skin pieces (the heels' GLB is the rough test's again); the petticoat lies 3 mm inside the skirt
+  everywhere out from under the belt (read back: the two layers share places only at y 1.2025-1.248, none beside a swinging vertex);
+  wrist colliders 23.7 -> 30 mm and finger colliders 20 -> 28 mm on all three dresses; test dresses at springs 100 and 200 beside the
+  dress at 500. Export: 0 FAIL, 0 crossings.
+  The installed pak matches the build; in `modsettings.lsx` only the Sock Hop entry's version changed (41 mods).
+- **1.0.0.13 in game (the user):** "Ring is gone and leg texture is fixed. I think setting the spring to 100 is about as good as it's
+  going to get and we'll just leave it there for now. One thing I'm noticing is that I think the petticoat is ever so slightly
+  clipping through the dress when running. You can see a vertical line of white popping in and out as the character run".
+- **1.0.0.14 built 2026-11-25, deployed on the user's "Yes" with BG3 closed** (`projects/sock-hop/dist/SockHopOutfit.pak`, 39,732,462 bytes, SHA-256 1ecdb7fa8eb10d95...):
+  the dress at spring 100; a proxy, `Skirt_Proxy` (the skirt's outside, 1,260 particles), moves the drawn skirt and petticoat
+  (read back: ClothParams and the mapping on the proxy, the proxy left out of Objects, 2,550 rows of one particle each, every
+  petticoat vertex on the same particle as the skirt's 3 mm outside it). The bag: the dress, "Test dress, as 1.0.0.13" (sock-hop-test-d,
+  unchanged art, to compare) and the heels; the spring-200 dress is out of the bundle.
+  The installed pak matches the build; in `modsettings.lsx` only the Sock Hop entry's version changed (41 mods).
+- **1.0.0.14 in game (the user, with a screenshot):** "That looks better. you can still see some clipping under harsh movements like
+  jumping. but this is good enough unless you're confident this is an easy fix. But, the leg texture issue is back but in a different
+  form. looks like a white grid now". The thigh skin's data equals 1.0.0.13's byte for byte; only its place moved (2 -> 3) behind
+  the proxy, which the visual leaves out of Objects. The thighs drew gray with white lines, most likely the dress's material on the
+  body's UVs.
+- **1.0.0.15 built 2026-11-25, deployed on the user's "Go ahead" with BG3 closed** (`projects/sock-hop/dist/SockHopOutfit.pak`, 39,732,459 bytes, SHA-256 dd8b62a66ac37801...):
+  the proxy last (Body .0, Skirt .1, Skin .2 on the skin material, Skirt_Proxy .3), its table unchanged (2,550 rows, one particle
+  each). The builder refuses a drawn mesh after a proxy; 94 unit tests pass.
+  The installed pak matches the build; in `modsettings.lsx` only the Sock Hop entry's version changed (41 mods).
+- **1.0.0.15 in game (the user, 2026-11-25):** "I think you got it. everything looks good as far as what we've been working on. dyes work too by the way." So the thigh skin (the body's UVs, before
+  the proxy), the petticoat moved by the skirt's proxy and the dye channels passed on the user's HUM_F character, with the skirt at
+  spring 100. The clipping in jumps stays, accepted ("good enough", 1.0.0.14). Not reported one by one: other bodies, the hands in
+  the walk, the test heels (to be replaced by the real shoes).
+
+## Sock Hop dress: a fur collar and an angora top, 1.0.0.16 built (2026-11-26)
+
+- **Asked (the user on 1.0.0.15, 2026-11-25):** "I think the collar texture looks like plaster and the main shirt is probbaly too
+  smooth. Is there a way to a make them look 'fuzzy'?" They took the recommendation (long-pile fur and fur cards on the collar,
+  angora on the top) and, from two rendered sets of cards, "let's try lighter fur" (2026-11-26).
+- **Textures** (`tools/texture_sock_hop_dress.py`): the collar's teddy scan gives way to drawn long-pile tufts lying round the
+  roll (`FUR`, `texlib.fur_tufts`; NM tilt 17.3 deg); the top's jersey to a 2.3 mm knit under stray hairs (`ANGORA`,
+  `texlib.fibre_haze`; 4.1 deg). Rendered only; the game's view not yet seen.
+- **Fur cards** (`tools/create_sock_hop_collar_fur.py`, review/collar-fur.json): 1,439 tent-shaped tufts on the collar, 14,390
+  triangles and vertices, their own mesh `_Fur`, the dress's material (CHAR_BASE_AlphaTest), strands cut out of a 128 px sprite
+  block at the atlas's top right. 337 of 1,776 tufts were left out where they crossed the top (281), the collar (25), the body
+  (2), came within 0.5 mm of the top (24) or crossed another (5). No crossings at rest; check_garment: no FAIL on any mesh. In the
+  GLB the cards keep the collar's normals (median 2.5 deg off the nearest collar vertex's, 27 deg off their own faces). Drawn
+  triangles: 58,300 (43,900 in 1.0.0.15), at every distance: an item with a cloth mesh gets no distance versions.
+- **Build** (`projects/sock-hop/dist/SockHopOutfit.pak`, 42,751,366 bytes, SHA-256 ac573a592174ed2e...): the visual's Objects
+  are Body .0, Skirt .1, Skin .2 (the skin material), Fur .3, then Skirt_Proxy .4 (ClothParams and ClothProxyMapping, 2,550 rows,
+  one particle each, unchanged). 94 unit tests pass. Deployed 2026-11-26 on the user's "install it" with BG3 closed:
+  the installed pak matches the build; in `modsettings.lsx` only the Sock Hop entry's version changed (41 mods).
+- **1.0.0.16 in game (the user, 2026-11-26):** "yes that looks perfect now. good job", after the questions on the collar's outline, the collar at a distance,
+  the top and the white dye. So the fur collar (texture and cards) and the angora top passed on the user's HUM_F character. Not
+  reported one by one: other bodies, the fur cards in motion.
+- **1.0.0.16 in the run (the user, 2026-11-26):** "the only thing that slightly bugs me is when running you can clearly see where the
+  dress is stationary and where it transitions to being fluid", which they placed where 1.0.0.12's ring was. That is the held edge
+  (`tools/create_sock_hop_skirt.py`: held to z 1.087 in front, 1.002 at the rear, 1.147 at the sides, red from 20 mm under it): the
+  skirt is skinned to the pelvis above it and simulated below it, and its paint goes from 0 to 1 in one row. The user on the held
+  part: "I also suspect this structure is necessary for the dress to fan out like it does otherwise it would drop". Not changed yet.
+- **1.0.0.17 built 2026-11-26** on the user's "yes do that" (`dist/SockHopOutfit.pak`, 45,846,889 bytes, SHA-256 c8bb87842bdad6a3...), an
+  A/B in the bag: the dress (A) as 1.0.0.16, and "Test dress B" (`sock-hop-test-d`, in place of the 1.0.0.13 dress, its UUIDs and handles
+  kept), the same dress with only its proxy's red graded (`tools/export_sock_hop.py --graded=sock-hop-test-d:12`): 0.25 at the first free
+  row, 1 at 12 cm under it [mine], so half at about z 0.97 and wholly from 0.85 (the game's skirt proxies: free from 1.08, half at 1.0,
+  wholly from 0.87). The drawn skirts keep 0 or 1. Read back from the GR2s: B's proxy carries 80 values, the lowest 0.247, A's 0 or 1;
+  both have 1,260 particles and the same 2,550-row table. check_garment warns, not fails, on graded paint on a proxy now. 94 unit
+  tests pass. Deployed 2026-11-26 on the user's "install it" with BG3 closed: the installed pak matches the build; in
+  `modsettings.lsx` only the Sock Hop entry's version changed (41 mods).
+- **1.0.0.17 in game (the user, 2026-11-26):** "yes Test Dress B is much better. its less noticeable." So the graded proxy softens the line at the held edge in the run; "less
+  noticeable", not gone. The dress takes B's paint (`tools/export_sock_hop.py` `GRADE`, the proxy's paint byte for byte B's);
+  not rebuilt yet. Not mentioned: stiffness of B's upper skirt, other moves.
+- **1.0.0.18 built 2026-11-26** on the user's "let's try that another comparison" (a longer fade; `dist/SockHopOutfit.pak`,
+  68,661,807 bytes, SHA-256 ebccfcc64ac1bfcd...): the dress at 12 cm (1.0.0.17's B), "Test dress B" (`sock-hop-test-d`) at 20 cm (about
+  the game's skirts' length) and "Test dress C" (`sock-hop-test-b1`, back in the bag, its UUIDs and handles kept) at 30 cm (to about the
+  rear hem, as the Wavemother's and the Queen's) [mine]: `--graded=sock-hop-test-d:20,sock-hop-test-b1:30`. Free vertices under 1 on
+  the proxy: 435, 707 and 971 of 1,092. Read back from the GR2s: 80, 98 and 107 paint values, each from 0.247; the same 1,260 particles
+  and 2,550-row table on all three. 94 unit tests pass. Deployed 2026-11-26 with BG3 closed (the user: "stop asking for
+  permission to install. just install it after you're done."): the installed pak matches the build; in `modsettings.lsx` only the
+  Sock Hop entry's version changed (41 mods).
+- **1.0.0.18 in game (the user, 2026-11-26):** "let's go with C and move on": the 30 cm fade. Not compared in words: the line, the hem's swing.
+- **1.0.0.19 built and deployed 2026-11-26** (`dist/SockHopOutfit.pak`, 23,032,751 bytes, SHA-256 a82f28c6f66799e5...): the dress
+  with C's paint (`GRADE` 0.30; its proxy's COLOR_0 byte for byte C's; read back: 107 values from 0.247, 1,260 particles, the
+  same table) and the test heels; the test dresses B and C are out of the bag and the bundle (their projects kept). 94 unit tests
+  pass. Deployed with BG3 closed: the installed pak matches the build; in `modsettings.lsx` only the Sock Hop entry's version changed.
+
+## Sock Hop shoes: the real Mary Janes and socks, 1.0.0.20 built and deployed (2026-11-27)
+
+The rough test's heels (1.0.0.1-1.0.0.19) give way to the modelled shoes and socks, one stage at a time on the user's word:
+r14 kept over r15's higher platform ("I think I like r14 a bit more"), then "proceed" at the weights, the UVs and the textures.
+
+- **Model** (`tools/create_sock_hop_shoes.py`, `review/stage3-shoes.json`): a black patent Mary Jane on a 2.8 cm platform with a
+  block heel, one strap buckled on the outer side, over a white ankle sock with a ribbed fold-down cuff and a lace ruffle, on
+  the rough test's reshaped lower leg. 53,870 triangles both feet, the leg 2,604 more. No crossings at rest.
+- **Weights** (`tools/skin_sock_hop_shoes.py`, `review/stage4-poses.json`): every piece on the leg piece's weights below z .25
+  (Knee 0.8, Ankle 0.2), so nothing on one foot crosses anything else on it in 566 poses; the sole meets the floor within 0.3 cm
+  of the test heels' in every loop.
+- **UVs** (`tools/uv_sock_hop_shoes.py`, `review/stage5-uv.json`): one 2048 atlas, the feet sharing it; patent, sole and knit
+  3,553 texels/m, lace 5,329 (area-based; the gathered ruffle's own is about 4,470 along its hem); gate all 0.
+- **Textures** (`tools/texture_sock_hop_shoes.py`, `review/stage6-texture-report.json`): patent BM 0.45, roughness 0.10 (Dorothy's
+  red boots'), mean NM tilt 0.32 deg; a satin sole (0.28-0.32); the buckle's pale gold from the close-up's highlights; a jersey
+  sock, a 1x1 rib cuff (102 wales, the close-up's 4.7 mm ribs) and an eyelet lace ruffle (30 scallops, its holes cut out, 10.6%
+  of its texels). No height steps. Dyes: Leather_Primary (patent, the dress belt's default) and Cloth_Tertiary (sock and lace,
+  the dress's white) shared with the dress; Leather_Secondary the sole, Metal_Primary the buckle [channels mine].
+- **Export** (`tools/export_sock_hop_shoes.py`): Body (31,826 vertices) and Skin (the leg, 1,436, COLOR_0 black, identical to the
+  test heels' leg); check_garment no FAIL on either; no crossings at rest. Distance versions (`tools/make_lods.py`,
+  `art/lods.json` as the Y2K jeans', the leg kept whole at every level [mine]): 10,498, 5,922 and 4,285 body triangles from 6,
+  12 and 25 m; at 25 m 1% of the texture slides up to 53 mm (0.3 px there). The shoes' item is now "Sock Hop Mary Janes".
+- **Build** (`dist/SockHopOutfit.pak`, 27,221,559 bytes, SHA-256 7a98cb81caa5af82...): the dress as 1.0.0.19 and the shoes; the
+  shoes' BM is BC3 (alpha for the lace). 94 unit tests pass. Deployed 2026-11-27 with BG3 closed: the installed pak matches the
+  build; in `modsettings.lsx` only the Sock Hop entry's version changed (41 mods).
+- **In game** (user, 2026-11-27): "Visually it looks great, but I feel the toe area should extend out a bit more. It kind of
+  looks like she has the feet of a child." Measured: the sole ended 3.4 cm short of the bare foot's toe (next section).
+
+## Sock Hop shoes: the toe 35 mm longer, 1.0.0.21 built and deployed (2026-11-27)
+
+The game's bare HUM_F foot, standing flat, ends at y +146 mm in the shoe's frame; 1.0.0.20's sole ended at +112 (upper +108),
+2 cm shorter than r10's because r12 moved the back forward and kept the tip (handbook, 2026-11-27). `create_sock_hop_shoes.py
+--toe=<mm>` stretches the forefoot from y 0 to the tip; +15, +25 and +35 were shown, and the user: "the `+35 mm` looks the most
+natural to me" (the sole's tip at the bare foot's). Then "go ahead and I'll check if I notice anything odd looking".
+
+- **Model**: sole 27.25 cm long (23.75 before), the throat 1.65 cm forward; heel, arch, strap and buckle unchanged. 56,774
+  triangles both feet (+2,904). No crossings at rest.
+- **Weights and poses** (`review/stage4-poses.json`): as before, nothing on one foot crosses anything else on it; crossings with
+  the body unchanged (+17 pairs of 115,000). The one cost: the shoe is rigid on the shin, so the longer toe goes deeper into
+  the ground where a loop leans the shin forward. Deepest sink in frames where the bare foot stands, before / now: sneak 47 / 64
+  mm, run 32 / 48, sprint 27 / 43, jump 71 / 99, walk 15 / 23 (the bare foot 11, 11, 21, 45, 22). Told to the user before the
+  build; to look at in game.
+- **UVs** (`review/stage5-uv.json`): the same layout on the longer shoe; patent, sole and knit 3,424 texels/m (-3.6%), lace
+  5,136; gate all 0; the strap's two end caps stretched as before.
+- **Textures** (`review/stage6-texture-report.json`): the same maps on the new layout. The lace draws 2 height steps (0 before):
+  two single texels at the mesh band's height (up 16.6 mm), where the gathered ruffle is squeezed most in 3D. Kept: 0.2 mm each.
+- **Export**: Body 33,458 vertices, 56,774 triangles; Skin unchanged (1,436); check_garment no FAIL. Distance versions 10,914,
+  6,187 and 4,515 body triangles from 6, 12 and 25 m; at 25 m 1% of the texture slides up to 78 mm.
+- **Build** (`projects/sock-hop/dist/SockHopOutfit.pak`, 27,338,165 bytes, SHA-256 82f2928911e95c33...): the dress as 1.0.0.20.
+  94 unit tests pass; image metadata 0. Deployed 2026-11-27 with BG3 closed: the installed pak matches the build; only the Sock
+  Hop entry's version changed (41 mods).
+- **In game** (user, 2026-11-27): "The shoes look great and I approve them." The shoes pass on HUM_F.
+
+## Sock Hop dress: the leg through the skirt in the sneak, A/B/C in 1.0.0.23 (2026-11-27)
+
+The user on 1.0.0.21, with a screenshot of the sneak (a white patch through the skirt's front, about mid-thigh): "a returning
+problem while sneaking the leg is clipping through the dress ... I think our prior adjustments to the dress affected this".
+Sneak wasn't reported on 1.0.0.11-1.0.0.19. What fits [measured, the cause not proven]: in the sneak the bloomers stand up to
+14 mm through the front of the skirt's skinned shape, z .84-.91 at rest (stage 4: sneak 13.7, sprint 22.1, pick up 25.5, assist
+23.7 mm; the rough test's approved yellow had 27-47). Below the held edge the game simulates the skirt, so on 1.0.0.16 (paint
+at once) that cloth was wholly free; the 30 cm grade picked on 1.0.0.18 leaves the proxy's red there at 0.66-0.87. The grade
+made the held edge less noticeable in the run, so it does hold the cloth nearer its skinned shape, which the thigh passes.
+
+- **1.0.0.23** (built and deployed 2026-11-27; 1.0.0.22 the same without the test dresses in the bag): the bag holds the
+  dress (unchanged: re-exported, every attribute of its GR2 the same as 1.0.0.21's but normals within 1.3e-4), the shoes,
+  "Test dress B" (`sock-hop-test-d`, the proxy graded over 12 cm in front and 30 behind, by each column's angle from straight
+  ahead: 12 to 60 deg, 30 from 120 [mine]; red 1.00 at the clip) and "Test dress C" (`sock-hop-test-b1`, paint at once as
+  1.0.0.16). `tools/export_sock_hop.py --graded=sock-hop-test-d:12/30,sock-hop-test-b1:0`. Read back from the GR2s: 107, 107
+  and 2 proxy red values, the lowest above 0 0.247, 0.247 and 1.0. 94 unit tests pass; image metadata 0.
+  `projects/sock-hop/dist/SockHopOutfit.pak`, 72,967,086 bytes, SHA-256 1854951c1a257e8c...; deployed with BG3 closed, the
+  installed pak matches the build, only the Sock Hop entry's version changed (41 mods).
+- How to read it: B clean and the dress not, the grade is the cause and B keeps the run's softer edge behind; only C clean,
+  the front wants paint at once; all three clip, the cause is elsewhere (the proxy, 1.0.0.14, or the skirt's weights).
+- **In game** (user, 2026-11-27): "Let's go with `Test Dress B`. There is still some slight clipping but its good enouhg.
+  regular running movement looks natural. so we'll have to accept this". So the shorter front grade reduces the sneak's clip
+  without bringing back the run's edge; some clipping stays, accepted.
+- **1.0.0.24** (built and deployed 2026-11-27): the dress takes B's paint (`tools/export_sock_hop.py` `GRADE = (0.12, 0.30)`);
+  read back from the GR2, its proxy's COLOR_0 and positions equal Test dress B's, and every other mesh equals 1.0.0.23's dress
+  (within 2e-4). The bag holds the dress and the shoes again (`loot.json`, `bundle.json`); the test dress projects stay on
+  disk, unbuilt, until release. `projects/sock-hop/dist/SockHopOutfit.pak`, 27,338,098 bytes, SHA-256 17e606eaae95efe7...;
+  94 unit tests pass; image metadata 0. Deployed with BG3 closed: the installed pak matches the build; only the Sock Hop
+  entry's version changed (41 mods).

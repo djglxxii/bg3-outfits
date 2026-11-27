@@ -1,0 +1,50 @@
+{
+ "block": [
+  3968,
+  3968
+ ],
+ "size": 128,
+ "variants": 4,
+ "cell": [
+  32,
+  128
+ ],
+ "margin": 1,
+ "tufts": 1439,
+ "built": 1776,
+ "left_out": {
+  "SH_Top": 281,
+  "SH_Collar": 25,
+  "HUM_F_NKD_Body_A_Mesh": 2,
+  "near the top": 24,
+  "one another": 5
+ },
+ "vertices": 14390,
+ "triangles": 14390,
+ "rows": 188,
+ "settings": {
+  "ROW": 5.5,
+  "ALONG": 6.0,
+  "LENGTH": [
+   7.0,
+   15.0
+  ],
+  "WIDTH": [
+   1.2,
+   1.7
+  ],
+  "CAP": 0.42,
+  "LIFT": 0.5,
+  "TILT": [
+   0.2,
+   0.32
+  ],
+  "SKIP": 0.3,
+  "RIDGE": 0.5,
+  "K": 3,
+  "F_FROM": 1.5,
+  "F_TO": 21.0,
+  "CLEAR": 0.5,
+  "flow": 1
+ }
+}

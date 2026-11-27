@@ -1,0 +1,134 @@
+{
+  "garment": "HUM_F_ARM_SockHopDress_Skirt_Proxy",
+  "checks": [
+    {
+      "status": "ok",
+      "check": "one armature modifier",
+      "detail": "Armature"
+    },
+    {
+      "status": "ok",
+      "check": "armature visible",
+      "detail": ""
+    },
+    {
+      "status": "ok",
+      "check": "bone export order",
+      "detail": "82 bones, unique order"
+    },
+    {
+      "status": "ok",
+      "check": "no other unparented meshes on this skeleton",
+      "detail": ""
+    },
+    {
+      "status": "ok",
+      "check": "BG3 mesh properties",
+      "detail": ""
+    },
+    {
+      "status": "warn",
+      "check": "cloth paint grade",
+      "detail": "723 vertices painted between 0 and 1 on a proxy, as vanilla's skirt proxies are (what the grade does in the engine isn't known; docs/windows-workflow.md)"
+    },
+    {
+      "status": "ok",
+      "check": "cloth paint",
+      "detail": "808 free, 1712 pinned, 1 parts all pinned somewhere"
+    },
+    {
+      "status": "warn",
+      "check": "object name",
+      "detail": "HUM_F_ARM_SockHopDress_Skirt_Proxy: the docs use {PREFIX}_ARM_{Module}_Body"
+    },
+    {
+      "status": "ok",
+      "check": "one material",
+      "detail": ""
+    },
+    {
+      "status": "ok",
+      "check": "every face has UV area",
+      "detail": ""
+    },
+    {
+      "status": "ok",
+      "check": "no UV overlaps",
+      "detail": ""
+    },
+    {
+      "status": "ok",
+      "check": "no folded UV triangles",
+      "detail": ""
+    },
+    {
+      "status": "warn",
+      "check": "texel density",
+      "detail": "1249 texels/m at 2048; target at least 1300"
+    },
+    {
+      "status": "ok",
+      "check": "every vertex weighted",
+      "detail": ""
+    },
+    {
+      "status": "ok",
+      "check": "at most 4 influences",
+      "detail": ""
+    },
+    {
+      "status": "ok",
+      "check": "normalised weights",
+      "detail": ""
+    },
+    {
+      "status": "ok",
+      "check": "no degenerate triangles",
+      "detail": ""
+    },
+    {
+      "status": "warn",
+      "check": "edge length",
+      "detail": "95% of edges are under 34.0 mm; the repo guideline is about 10 mm at shoulders, elbows, hips and knees (elsewhere longer edges are fine)"
+    },
+    {
+      "status": "ok",
+      "check": "no self-intersecting faces",
+      "detail": ""
+    },
+    {
+      "status": "ok",
+      "check": "rest pose: outside the skin",
+      "detail": ""
+    }
+  ],
+  "metrics": {
+    "vertices": 2520,
+    "faces": 2436,
+    "bones": 82,
+    "cloth_free_vertices": 808,
+    "cloth_pinned_vertices": 1712,
+    "uv_fill_percent": 30.9,
+    "uv_overlap_percent": 0.0,
+    "uv_folded_triangles": 0,
+    "uv_triangles_wound_against_their_side": 0,
+    "texels_per_metre_at_2048": 1249,
+    "triangles": 4872,
+    "edge_length_p95_mm": 34.0,
+    "edges_over_15mm_percent": 52.1,
+    "self_intersecting_faces": 0,
+    "body": "HUM_F_NKD_Body_A_Mesh",
+    "rest_offset_mm": {
+      "p5": 6.0,
+      "median": 33.5,
+      "p95": 183.4
+    },
+    "inward_facing_faces_near_body": 0
+  },
+  "poses": {},
+  "summary": {
+    "fail": 0,
+    "warn": 4,
+    "ok": 16
+  }
+}

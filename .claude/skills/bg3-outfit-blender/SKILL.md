@@ -227,7 +227,7 @@ Public text names bodies in the game's terms, credits the design's creator, and 
 `scripts/check_garment.py` is read-only. It restores the pose and never saves.
 
 It checks:
-- **Structure:** one Armature modifier, the armature visible, unique bone export order, no other unparented meshes on the same skeleton in the scene, and `ls_properties` set to LOD 0, distance 0, not rigid, no cloth. With `--cloth` (`check(..., cloth=True)`), the mesh must be flagged Cloth, and its active colour attribute is checked as cloth paint: red 0 or 1 only, every connected part pinned somewhere.
+- **Structure:** one Armature modifier, the armature visible, unique bone export order, no other unparented meshes on the same skeleton in the scene, and `ls_properties` set to LOD 0, distance 0, not rigid, no cloth. With `--cloth` (`check(..., cloth=True)`), the mesh must be flagged Cloth, and its active colour attribute is checked as cloth paint: red 0 or 1 only (a proxy, flagged ClothPhysics, may be graded: a warning), every connected part pinned somewhere.
 - **Material and UVs:** one material, UV area on every face, overlaps, texel density, and folded UV triangles. A folded triangle is an exported triangle wound against the rest of its UV island; it samples the texture mirrored, so it FAILs. Triangles wound against the majority on their side of the body give a WARN, which is fine for islands mirrored on purpose.
 - **Weights:** every vertex weighted, at most 4 influences, normalized.
 - **Geometry:** degenerate and self-intersecting faces. Vertex and triangle counts are reported as metrics.

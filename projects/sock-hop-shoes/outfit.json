@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "module": "SockHopShoes",
+  "name": "Sock Hop Mary Janes",
+  "author": "djgLXXII",
+  "description": "Black patent Mary Jane heels with a gold-buckled strap, over white ankle socks with a ribbed cuff and a lace ruffle.",
+  "version": [
+    1,
+    0,
+    0,
+    24
+  ],
+  "uuid": "f9ab0401-b373-4b74-b68d-e5260def936a",
+  "template_uuid": "f9fc3bd7-a650-4e8f-9f56-92b3cd1db1a1",
+  "display_handle": "h0a960529g0c8cg4eecgb084gd720658fee53",
+  "description_handle": "hb7ca45e0gf8ecg4c31g8f06g8242d60abf62",
+  "kind": "camp-boots",
+  "slot": "boots",
+  "using": "ARM_Camp_Shoes",
+  "parent_template": "6bb7a595-7646-48a9-9c44-d39f16c1c5cb",
+  "rarity": "Common",
+  "value": 1,
+  "weight": 1,
+  "armor_class": null,
+  "icon": "Item_ARM_Leather_3",
+  "treasure_table": "TUT_Chest_Potions",
+  "bodies": [
+    "HUM_F"
+  ]
+}

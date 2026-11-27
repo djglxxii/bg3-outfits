@@ -1,0 +1,35 @@
+{
+ "tris": {
+  "bloomers": 2788,
+  "thigh_skin": 648
+ },
+ "leg_openings": [
+  {
+   "vertices": 54,
+   "girth_mm": 513.3
+  },
+  {
+   "vertices": 54,
+   "girth_mm": 513.3
+  }
+ ],
+ "crossings_self": {
+  "SH_Bloomers": 0,
+  "SH_Thigh_Skin": 0,
+  "SH_Skirt": 0
+ },
+ "crossings_between": {},
+ "crossings_drawn_body": 0,
+ "off_skin_mm": {
+  "min": -4.49,
+  "max": 7.74
+ },
+ "colliders_standing_mm": {
+  "0.79-0.86": 12.0,
+  "0.86-0.91": 10.2,
+  "0.91-0.96": 7.6,
+  "0.96-1.01": 7.3,
+  "1.01-1.06": 9.4,
+  "1.06-1.14": 7.2
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "tris": 9744,
+ "verts": 5040,
+ "columns": 84,
+ "rows": 30,
+ "painted_places": 1092,
+ "inside": "every face again, wound inward, on its own vertices at the same places (the petticoat)",
+ "held_edge": {
+  "front": 1.087,
+  "rear": 1.002,
+  "min": 0.99,
+  "max": 1.147
+ },
+ "crossings_self": {
+  "SH_Skirt": 0,
+  "SH_Belt": 0,
+  "SH_Buckle": 0,
+  "SH_Top": 0,
+  "SH_Collar": 0
+ },
+ "crossings_between": {},
+ "crossings_body": 0,
+ "waistband_mm": {
+  "to_top": 1.39,
+  "to_belt": 1.39,
+  "skin_min": 5.09
+ }
+}

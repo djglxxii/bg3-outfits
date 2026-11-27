@@ -1,0 +1,265 @@
+{
+ "size": 2048,
+ "margin_px": 8,
+ "density_relative": {
+  "patent": 1.0,
+  "lining": 0.5,
+  "sole": 1.0,
+  "tread": 0.4,
+  "metal": 0.6,
+  "knit": 1.0,
+  "lace": 1.5,
+  "hidden": 0.1
+ },
+ "pieces": {
+  "SH_ShoeUpper": {
+   "split": 3571,
+   "rim_edges": 165,
+   "back_cut_edges": 16,
+   "back_cut_x_mm": [
+    95.2,
+    100.2
+   ],
+   "not_discs": 0,
+   "seam_edges": 181,
+   "straightened": [
+    {
+     "region": 92,
+     "rows": 2,
+     "columns": 165,
+     "length_mm": 517,
+     "width_mm": 8.9,
+     "along_ratio": [
+      0.989,
+      1.037
+     ]
+    }
+   ],
+   "islands": 2,
+   "smart_faces": 0,
+   "right_interpolated_faces": 0
+  },
+  "SH_ShoeSole": {
+   "split": 3874,
+   "ring_stations": 210,
+   "side_faces": 1890,
+   "heel_station": 193,
+   "toe_station": 88,
+   "heel_y_mm": -127.0,
+   "toe_y_mm": 148.7,
+   "sole_extra_cuts": 0,
+   "heel_breast_cut_edges": 5,
+   "heel_breast_cut_x_mm": [
+    127.8,
+    130.8
+   ],
+   "not_discs": 0,
+   "seam_edges": 635,
+   "islands": 8,
+   "smart_faces": 0,
+   "right_interpolated_faces": 0
+  },
+  "SH_ShoeStrap": {
+   "split": 890,
+   "components": 5,
+   "seam_edges": 0,
+   "straightened": [
+    {
+     "region": 98,
+     "rows": 147,
+     "columns": 4,
+     "length_mm": 225,
+     "width_mm": 17.5,
+     "along_ratio": [
+      0.94,
+      1.03
+     ]
+    },
+    {
+     "region": 98,
+     "rows": 147,
+     "columns": 1,
+     "length_mm": 234,
+     "width_mm": 1.6,
+     "along_ratio": [
+      1.011,
+      1.011
+     ]
+    },
+    {
+     "region": 98,
+     "rows": 147,
+     "columns": 1,
+     "length_mm": 209,
+     "width_mm": 1.6,
+     "along_ratio": [
+      1.013,
+      1.013
+     ]
+    }
+   ],
+   "uneven_islands": [
+    {
+     "faces": 147,
+     "group": "patent",
+     "min": 0.95,
+     "max": 1.87,
+     "area_share_off_0_8_to_1_25": 0.01,
+     "off_faces_centre_mm": [
+      109,
+      -26,
+      121
+     ]
+    },
+    {
+     "faces": 147,
+     "group": "patent",
+     "min": 0.93,
+     "max": 2.07,
+     "area_share_off_0_8_to_1_25": 0.012,
+     "off_faces_centre_mm": [
+      109,
+      -33,
+      135
+     ]
+    }
+   ],
+   "islands": 5,
+   "smart_faces": 0,
+   "right_interpolated_faces": 0
+  },
+  "SH_ShoeBuckle": {
+   "split": 50,
+   "seam_edges": 0,
+   "islands": 13,
+   "smart_faces": 50,
+   "right_interpolated_faces": 0
+  },
+  "SH_Sock": {
+   "split": 5996,
+   "back_cut_edges": 33,
+   "back_cut_x_mm": [
+    97.3,
+    100.1
+   ],
+   "not_discs": 0,
+   "seam_edges": 33,
+   "straightened": [
+    {
+     "region": 101,
+     "rows": 11,
+     "columns": 97,
+     "length_mm": 240,
+     "width_mm": 39.0,
+     "along_ratio": [
+      0.929,
+      1.021
+     ]
+    },
+    {
+     "region": 102,
+     "rows": 5,
+     "columns": 220,
+     "length_mm": 418,
+     "width_mm": 25.0,
+     "along_ratio": [
+      0.768,
+      1.36
+     ],
+     "fit_longest_scale": 1.36
+    }
+   ],
+   "oriented": {
+    "rotated": 3,
+    "kept": 0
+   },
+   "islands": 3,
+   "smart_faces": 0,
+   "right_interpolated_faces": 0
+  }
+ },
+ "groups": {
+  "patent": {
+   "area_cm2": 389.0,
+   "texels_per_m": 3424,
+   "face_density_p5": 0.93,
+   "face_density_p95": 1.08
+  },
+  "lining": {
+   "area_cm2": 46.3,
+   "texels_per_m": 1712,
+   "face_density_p5": 0.97,
+   "face_density_p95": 1.02
+  },
+  "sole": {
+   "area_cm2": 367.6,
+   "texels_per_m": 3424,
+   "face_density_p5": 0.98,
+   "face_density_p95": 1.02
+  },
+  "hidden": {
+   "area_cm2": 261.0,
+   "texels_per_m": 342,
+   "face_density_p5": 1.0,
+   "face_density_p95": 1.0
+  },
+  "tread": {
+   "area_cm2": 281.1,
+   "texels_per_m": 1370,
+   "face_density_p5": 1.0,
+   "face_density_p95": 1.0
+  },
+  "metal": {
+   "area_cm2": 7.0,
+   "texels_per_m": 2055,
+   "face_density_p5": 1.0,
+   "face_density_p95": 1.0
+  },
+  "knit": {
+   "area_cm2": 465.6,
+   "texels_per_m": 3424,
+   "face_density_p5": 0.94,
+   "face_density_p95": 1.1
+  },
+  "lace": {
+   "area_cm2": 73.0,
+   "texels_per_m": 5136,
+   "face_density_p5": 0.83,
+   "face_density_p95": 1.23
+  }
+ },
+ "fill_percent": 40.5,
+ "left_overlap_cells": 0,
+ "zero_area_faces": 0,
+ "flipped_faces_left": 0,
+ "flipped_triangles_left": 0,
+ "flipped_right": 0,
+ "loops_outside_0_1": 0,
+ "overlap_pairs": [],
+ "stretched_islands": [
+  {
+   "piece": "ShoeStrap",
+   "group": "patent",
+   "faces": 147,
+   "centre_mm": [
+    101,
+    -13,
+    126
+   ],
+   "min": 0.95,
+   "max": 1.87
+  },
+  {
+   "piece": "ShoeStrap",
+   "group": "patent",
+   "faces": 147,
+   "centre_mm": [
+    100,
+    -24,
+    138
+   ],
+   "min": 0.93,
+   "max": 2.07
+  }
+ ]
+}

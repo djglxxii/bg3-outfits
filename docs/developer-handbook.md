@@ -49,6 +49,788 @@ links to them:
 
 ## Entries
 
+### 2026-11-27 · Cloth · A graded proxy follows its skinned shape more, so whatever passes that shape can show
+The Sock Hop dress's 30 cm grade under the held edge (1.0.0.18, picked for the run) leaves the proxy's red at 0.66-0.87 in
+front at mid-thigh. In the sneak the bloomers stand up to 14 mm through the skirt's skinned shape there (stage 4), and on
+1.0.0.21 the user saw "the leg is clipping through the dress" in that place. Paint at once (1.0.0.16) left that cloth wholly
+free for the colliders to push out. So before grading a skirt's proxy, measure what passes its skinned shape in the crouches
+(sneak, pick up, assist, sprint) and keep the grade short over the thighs; a grade can differ by side (`export_sock_hop.py
+--graded=<slug>:<front>/<rear>`). What red < 1 does in the engine is still not known: this is the reading that fits, and
+1.0.0.23's A/B/C is the test.
+- Evidence: `docs/validation.md`, "Sock Hop dress: the leg through the skirt in the sneak"; `projects/sock-hop-dress/review/stage4-poses.json` (`through_skirt_front_mm`)
+- Status: open; 1.0.0.23's A/B/C: the user took 12 cm in front with 30 behind ("There is still some slight clipping but its
+  good enouhg. regular running movement looks natural", 2026-11-27): shorter over the thighs helps, and doesn't clear it all
+
+### 2026-11-27 · Footwear · Check a shoe's heel-to-toe length against the bare foot after every change at either end
+The Sock Hop Mary Janes (1.0.0.20) looked right in every review, but in game the user said the toe "should extend out a
+bit more. It kind of looks like she has the feet of a child." Measured in the shoe's frame [measured]: the game's bare
+HUM_F foot, standing flat, runs from y -105 to +146 mm; our sole ended at +112 (upper +108), 3.4 cm short. The cause was
+two edits that each looked fine alone. At r10 the shoe ran 250 mm; r12 moved the back 2 cm forward (the hump fix) and kept
+the tip, where the user had said the toe was "a bit too projected but I wouldn't make it as short as the reference". The
+shoe came out 2 cm shorter overall and nobody measured it. Two things to take from it:
+- A side review at the drawing's scale judges shape, not size. Put the bare foot's toe tip on the review renders (a line)
+  and print the shoe's length beside the foot's after any change to the toe or the back.
+- A well-liked mod is no proof of size: Queen's Garments' Primrose pump ends at +109, as short as ours was.
+- `tools/create_sock_hop_shoes.py --toe=<mm>` stretches the forefoot from y 0 (the arch's end) to the tip. The tables
+  stretch with it, so the throat moves 0.41 mm per mm; the heel, arch and strap stay put. 0 rebuilds 1.0.0.20 exactly.
+- A longer toe costs one thing in motion: the shoe is bound rigidly (80% shin, 20% foot), so when a loop leans the shin
+  forward the whole shoe tips and the toe goes into the ground, deeper the longer it is. The deepest sink in frames where
+  the bare foot stands, now / +25 / +35 mm [measured]: sneak 47/55/64 mm, run 32/43/48, jump 71/91/99; the bare foot 11, 11
+  and 45. Most of it comes from lengthening at all; +25 to +35 adds 2-10 mm. Crossings within a foot stay 0, and against
+  the body they don't change. Bending the front at the ball would cure it, but the pieces would no longer move as one.
+- Evidence: scratchpad `toe/toe_variants.png` (sent to the user); `--toe` 0/15/25/35 give a sole of 23.8/25.2/26.2/27.2 cm
+  with no crossings; pose check of 0/25/35 (`tools/check_sock_hop_shoes_poses.py`, this session's scratchpad `poses/`)
+- Status: open
+
+### 2026-11-26 · Reference · HUM_F's rest pose and tape measurements, for briefing an image model
+The user's image model now gets a brief that fits the outfit to Body Type 1 and a sheet of HUM_F in its rest pose
+(`docs/outfit-reference-brief.md`). Measured on the mesh and its bind matrices [measured]: 183.3 cm from the bare sole
+(0.68 cm below the origin) to the crown, chin about 160 (7.9 heads); arms 33.8° (upper) and 33.6° (forearm) below
+horizontal, not 45°, with the forearm 19° forward and the fingertips at 110 cm; legs plumb from hip joints 19.8 cm apart.
+A section's cut outline overstates a girth where it runs into a hollow: 94.6 against a tape's 91.3 at the breasts' most
+forward point, 101.2 against 97.7 at the seat. Size by the tape (the section's convex outline); the bust is 94.5 at the
+nipples (139.7 cm).
+- Evidence: `docs/outfit-reference-brief.md` ("The body's numbers"); the sheet is ignored, `reference/game/brief/HUM_F-rest-pose-sheet.png`
+- Status: open
+
+### 2026-11-26 · Texture · Take a metal's colour from its highlights; give every relief feature a smooth distance
+Two finds texturing the Sock Hop shoes (`tools/texture_sock_hop_shoes.py`):
+- The buckle's default solved from the median of the close-up's gold pixels (0.62 0.54 0.47) rendered dark bronze: a
+  metal's lit pixels are mostly reflected surroundings, and its base colour is what the highlights show. The brightest
+  quarter (0.80 0.72 0.64) reads as the photo's pale gold. Cloth and leather still take the median.
+- The lace drew 1,522 height steps (`tl.height_steps`) where a feature switched on inside a band (the mesh holes from
+  h 13 mm: distance 9 outside, real inside) and at the scallops' cusps (distance measured straight up to a curve that is
+  near vertical there). Each feature now has a Euclidean distance everywhere (the scallop as a circular arc, the nearest of
+  three staggered mesh rows), and the relief takes the max of their rings: 0 steps. A relief built from `min` over
+  features, or from a distance only valid inside a band, steps where the winner changes.
+- Evidence: `projects/sock-hop-shoes/review/stage6-texture-report.json` once written; scratchpad tex1, tex1r (renders)
+- Status: open
+
+### 2026-11-26 · UV · Lay a gathered ruffle at its hem's length; cut a climbing strip at its own rearmost point
+Two finds laying out the Sock Hop shoes (`tools/uv_sock_hop_shoes.py`):
+- A lace ruffle is a straight strip gathered along one edge. `uvlib.straighten` lays rows at their mean length, so the
+  ruffle's hem (1.36 x the mean, with its folds) would stretch its scallops 36% and the gathered top (0.76 x) squeeze
+  them. `straighten(..., fit="longest")` lays the strip at its longest line: the free edge stays square and the
+  compression lands where the real lace is drawn in. It made the strip 309 -> 419 mm and the fill 46 -> 41%.
+- A tube's back cut follows "the rearmost vertex at each height". A strip that climbs as it goes round (the facing
+  under the bound edge, from the counter's top down to the throat) has its own side as the rearmost at most heights,
+  so its 2-edge cut is free to land anywhere: trial 1 put it on the inner side (x 58 mm). Penalise distance from the
+  component's own rearmost point instead (`point_pen`): x 95-100 mm, the back.
+- The upper, cut only at its back seam, unrolls into one S-shaped band the map's height (46% fill). At 2048 the patent
+  still gets 3,553 texels/m (the dress: 2,499 at 4096), so no side seam was cut to pack it tighter.
+- Evidence: `projects/sock-hop-shoes/review/stage5-uv.json`; scratchpad shoes/uv1, uv2, uv3 (layouts, checker sheet)
+- Status: open
+
+### 2026-11-26 · Skinning · A shoe on the leg piece's weights can't cross it; measure its floor against the shipped test heels
+The Sock Hop shoes, strap, buckle and sock all take the leg piece's weights below z .25 (Knee 0.8, Ankle 0.2 per side;
+`tools/skin_sock_hop_shoes.py` refuses if the leg differs or a piece reaches z .25). One blend of two bones for the whole
+foot is one transform, so in 566 poses (synthetic, foot and twelve game loops) nothing on one foot crossed anything else on it
+(`tools/check_sock_hop_shoes_poses.py`). What remains is the pose's: the legs crossing each other sitting on the ground (the
+bare legs cross there too), and the leg piece at the knee seam (unchanged since 1.0.0.1, passed in game). The floor is the
+cost of following the shin: where the vanilla foot stands, the sole's lowest point goes 1.4 cm under the floor idling, 1.5
+walking, 3.2 running, 4.7 sneaking, 7.2 sneak-walking and 8.9 kneeling (the vanilla foot 1.0-2.5 cm; kneeling +0.2). The test
+heels shipped in 1.0.0.19 measure the same within 0.3 cm in every loop (scratch floor_vs_test.py, loading their GLB), so a new
+heel on the same weights changes nothing the user hasn't seen in game. Load the last shipped GLB as the baseline before
+judging a floor number. `tools/render_sock_hop_poses.py` draws the shoes with item=SH_ShoesItem mask=150,36,15 and views
+feet, footl, footr, footfl.
+- Evidence: `projects/sock-hop-shoes/review/stage4-poses.json`; scratchpad shoes/skin1/poses_sheet.png
+- Status: open
+
+### 2026-11-26 · Reference · A platform reads by the toe box over it; the user kept the thinner sole
+On the Sock Hop Mary Jane the side photo's platform top stands at z .037-.040 under the forefoot, ours at .028, but its toe
+box's top is where ours is (.070 at y .078) [measured, `temp/poodle/shoe-side.webp` read against the leg]. So its toe box
+stands 3.2 cm over the sole and ours stood 4.3 cm: a thin sole under a tall box. r15 raised only the insole line (`ZI_CTRL`
++1 cm under the forefoot, blended out by mid-arch to the photo's waist line); the upper's cut, the sole, the heel's top and
+the sock all follow z_i, so one table changed. 0 crossings; the upper-sock gap fell from 1.28 to 0.9 mm. The user, shown r14
+and r15 beside the photo: "I think I like r14 a bit more", so the drawn 2.8 cm stays (script restored to r14; r15 kept as a
+scratch copy). A photo's proportions are evidence, not the target: show the change beside the last version before adopting
+it. Read a platform's top at its welt line along several columns: a single column near the arch includes the upper's
+shadowed foot and reads high (a first read here said 2.9 cm).
+- Evidence: scratchpad shoes/r15/compare_photo.png
+- Status: open
+
+### 2026-11-26 · Reference · Custom feet: study a mod's posed heel foot before shaping any heeled shoe
+The user's advice when our first heel looked "like a malformed foot": "look at other mod examples, like some of the queen footwear
+that have high heels to understand the structure of the foot". Heel mods replace the vanilla foot with their own foot posed in the
+shoe. Where to find them (extracted, ignored): Queen's Garments' shared `HUM_F_NKD_Feet_Heels` and the legs that Pillar, Scarlet,
+Primrose and Loveless carry (`reference/game/mods-dae/eqlngerie/*.dae`); Sugewa's `HUM_F_CLT_SUGEWA_Heel` (`reference/game/mods/
+AYU_BDO_Sugewa`). What `HUM_F_NKD_Feet_Heels` shows [measured, in our drawn frame]:
+- the front of the shin runs on almost plumb into the top of the foot (within 1 cm from z 0.29 down to 0.06): no step at the ankle;
+- the toes turn forward at the ground and end 5 cm behind the vanilla foot's;
+- the heel's skin is 8-8.6 cm over the ball (entry "How Queen's Garments makes heels", 2026-11-25);
+- Primrose's pump runs about 7 cm of toe box past those toes, so the vamp covers a toe box, not the toes' shape.
+How: render each piece from the side at one scale beside ours and the vanilla foot (`temp/poodle/heel_refs.py`), then ray-cast the
+front and top profiles along the centre line in our frame (`temp/poodle/foot_profile.py`). Do this at the plan, before modelling:
+the foot a shoe implies (its instep, where the toes end, how high the heel stands) shows through the opening and decides the box.
+- Evidence: scratchpad heels/side_sheet.png; entry "On a high heel the instep runs on from the shin" (above)
+- Status: open
+
+### 2026-11-26 · Modelling · On a high heel the instep runs on from the shin; a flat foot box under a plumb ankle looks broken
+With the back fixed, the user found the Sock Hop shoe's front "terrible. like a malformed foot" and pointed at the Queen's heels.
+Queen's Garments' bare heel foot (`HUM_F_NKD_Feet_Heels`) has its front within 1 cm of plumb from z 0.29 down to 0.06, the toes
+turned forward at the ground: the shin's front carries on into the instep [measured, ray casts in the drawn frame]. Our foot box
+kept a sneaker's instep (z 0.07-0.08 for 5 cm) under the ankle's tube, which drops plumb to it: a right angle at the ankle's front,
+seen through the opening as the sock. Raising the box's top over the instep to the side photo's sock line ((+.005, .157) to the
+vamp's edge at (+.058, .082)) made it read as a foot. For any heel: draw the box's top as the instep, from the shin's front down to
+the vamp, and check the sock's front profile in side view against the photo's before rendering.
+- Evidence: `tools/create_sock_hop_shoes.py` (`ZT_CTRL`'s comment); scratchpad heels/side_sheet.png, foot_profile2.py
+- Status: open; the user on the result (render r14): "yeah that looks much better" (2026-11-26)
+
+### 2026-11-26 · Modelling · Split the normals where a bound edge folds over a cut
+The upper's bead shared its rim vertices with the upper, so its upward normals bled into the row of faces under the cut; where the
+cut slopes across the rings that row is a sawtooth, and it rendered as a light sawtooth band 8 mm deep (no holes, faces within 6
+deg of the surface [measured]). `meshlib.make_object(sharp_tags=[(upper, collar)])` marks the edges between two tagged regions
+sharp; the band went and the edge reads as a crisp bead.
+- Evidence: `.claude/skills/bg3-outfit-blender/scripts/meshlib.py` (`make_object`); scratchpad shoes/r13 and r14 backtop.png
+- Status: open
+
+### 2026-11-26 · Reference · Read a shoe photo against the leg, not the shoe; a cup far behind the leg reads as a hump
+The user on the Sock Hop shoes' first model: "The heel area looks awkward... there shouldn't be a hump like that", with a side
+photo. Scaled by the heel's height and by the leg's depth (both 0.365 mm a pixel [measured]) and placed by the leg's back, the
+photo's cuff top landed 0.5 mm from ours: the leg is the one thing that can't move, so read the photo in the leg's frame. There,
+our heel cup stood 5.3 cm behind the leg's back against the photo's 2.4, and the top line dipped at the waist and climbed steeply
+to a plateau over the leg, with 9 mm of the ankle's tube showing between the cup's rounded top and the edge: the hump. Fixed by
+the photo: the back 2 cm forward (the heel block and arch with it, the block now under the leg), the top line a straight rise from
+the throat to the leg's back, the box's top 4 mm over the top line beside the leg (so the edge is cut from the box's wall) and
+1-3 mm under it behind (so the cup stays closed). The user also found the toe "a bit too projected" but not to be "as short as
+the reference": with the toe tips level in the leg's frame, what differs is the vamp (throat to tip, 7.8 cm against 4.9), so
+the throat moved half way. Raising the edge at the back put it under the ruffle's hem (39 crossings): check what hangs over an edge
+you move.
+- Evidence: `tools/create_sock_hop_shoes.py` (the profile's comment), scratchpad shoes/r12/compare.png
+- Status: open
+
+### 2026-11-26 · Modelling · A smooth union bulges where two walls run close and parallel: end the leg's column above the arch
+`shoelib.Solid` joins the leg's tube to the foot's box with a smooth union (K_FILLET 20 mm). On a heel, the ankle stands over the
+arch, so the tube ran down the waist 1.5 mm inside the box's wall, and the union swelled both by up to k/4 (5 mm): the Sock Hop
+shoe's footprint bumped out about 1 cm at the inner arch [measured, scratchpad tube_vs_box.py]. The new `TUBE_LOW` setting (off by
+default) ends the tube at that height; 0.100 removed the bump. It must stay under the ankle arc's spine: 0.115 left a spine point
+outside the shoe (`Solid` asserts it). Recentre the foot's width curves (XC, A) on the measured tube afterwards.
+- Evidence: `.claude/skills/bg3-outfit-blender/scripts/shoelib.py` (`TUBE_LOW`), `tools/create_sock_hop_shoes.py` (`SHOE`)
+- Status: open
+
+### 2026-11-26 · Modelling · On a heel, the ankle arc must end before the toe begins
+`build_upper` sweeps an arc of rings from the ankle to the foot, then foot rings to Y_TC. A heel lifts the ankle, so the arc grows:
+at Z_ARC 0.170 it ended at y past Y_TC (0.072) and the foot rings ran backwards (5,080 upper self-crossings and a dotted line
+across the toe in the render). Z_ARC 0.150 ends it at y 0.0644. Print `arc_end_y` and check it is short of Y_TC.
+- Evidence: `tools/create_sock_hop_shoes.py` ("OUT upper rings")
+- Status: open
+
+### 2026-11-26 · Modelling · A sole profile: pick the points to change by index, not by side
+The platform's profile (ledge, top round, bulge, groove, bottom round) is swept round the outline. On a steep footbed the ledge's
+inner point, sitting at its outline point's height, crossed the upper, so it must take the top's height at its own y. Applying that
+to every point folded the toe spring; keying it on "inside the outline" (d < 0) also caught the last point, because a bottom round
+wider than the ledge (r2 3 mm, SOLE_OUT 2.5 mm) ends inside the outline, and the underside's edge was lifted to the top (1,600 to
+1,900 crossings). Only point 0 takes it now.
+- Evidence: `tools/create_sock_hop_shoes.py` (`sole_profile`)
+- Status: open
+
+### 2026-11-26 · Modelling · Seat a block heel on the sole as built, clear of its bottom round
+A heel whose top took z_b of its own y crossed the sole at the back corners (158 crossings): grown outward at the back, its points
+sit at a lower y than the sole's station, where the seat is higher. Each heel top point now takes the sole's underside straight above
+it (a ray from below). Its edge 0.3 mm inside the sole's outermost line still crossed (68): that is up in the sole's 3 mm bottom
+round, and the chord between two heel points runs inward, where the round is lower. At 1.5 mm in it clears (20 left), and the hidden
+top cap needs rings close enough to follow a curved seat (0.85, 0.66, 0.33 dropped 0.5, 1 and 2 mm [mine]; 0 left). Cost: the heel
+is 2.4 mm narrower (6.62 cm at the top).
+- Evidence: `tools/create_sock_hop_shoes.py` (`build_heel`), `projects/sock-hop-shoes/review/stage3-shoes.json`
+- Status: open
+
+### 2026-11-26 · Modelling · A turned-in facing must stop short of where the shell turns in
+The bound edge's facing runs 8 mm down the inside of the upper, 1.25 mm under the surface, along a straight line. At a Mary Jane's
+waist, where the top line drops toward the sole, the upper turns in under it and the facing came out through the shell (19
+crossings). Each point now casts a ray along the facing's line and stops 1.5 mm short of the shell, the lengths kept smooth without
+growing (26 of 158 points shortened, to 5.1 mm at the least).
+- Evidence: `tools/create_sock_hop_shoes.py` (`rolled_edge`)
+- Status: open
+
+### 2026-11-26 · Modelling · Shoes, sock and strap: three ways of building that worked
+- **Build in the drawn frame.** The shoe is drawn with the foot 3 deg toe-up from the game's rest pose. Turn the leg piece -3 deg
+  about the ankle joint, build every part against it, and turn them all back +3 deg at the end.
+- **A strap across a rim.** Lay it by ray casts in a tilted plane onto the outermost of the upper and the sock, then bridge the
+  rim, where the surface steps, by limiting the slope: dist'_i = min_j(dist_j + 0.5 |s_i - s_j|). `ml.lay_strap` then settles it.
+- **A fold-down cuff is a hairpin.** Its two layers must have their own vertices: a vertex shared at the fold cannot face out on both.
+- Also: `clip_field`'s snap to the cut is now a Newton step on any field (a numeric z-derivative), not only on the top line.
+- Evidence: `tools/create_sock_hop_shoes.py` (`tilt`, the strap and the cuff)
+- Status: open
+
+### 2026-11-26 · Working with the user · Install each test build once it's checked, without asking
+The user: "stop asking for permission to install. just install it after you're done." This is a standing request to deploy. The
+safety steps stay: the game closed, `modsettings.lsx` backed up, and the installed pak and the mod list checked afterwards. Publishing (mod.io) still
+needs the user's word.
+- Evidence: `docs/validation.md`, Sock Hop 1.0.0.18
+- Status: open
+
+### 2026-11-26 · Cloth · Paint that turns on in one row shows as a hinge in the run
+On the finished Sock Hop dress (1.0.0.16) the user saw the line between the held and the simulated skirt in the run: "you can clearly see
+where the dress is stationary and where it transitions to being fluid". The held part can't end higher (it ends where the skirt clears the
+body's colliders: entry "The game also moves two rings", 2026-11-25), so the line can only be softened. On the rough test the at-once and
+the graded paint looked alike to the user (1.0.0.5), but they weren't judging this line then; Larian grades the paint on every skirt proxy.
+Grading the proxy's red (0.25 at the first free row to 1 at 12 cm under it [mine], the drawn mesh still 0 or 1) against the same dress
+at once, in one bag: "yes Test Dress B is much better. its less noticeable." (1.0.0.17). So on a proxy the grade does something in the engine, and it is the way to end a held part.
+`check_garment` now warns, not fails, on graded paint on a proxy; `tools/export_sock_hop.py` (`GRADE`, `--graded`).
+- Evidence: `docs/validation.md`, "Sock Hop dress: a fur collar and an angora top", the run and 1.0.0.17
+Of 12, 20 and 30 cm in one bag (1.0.0.18) the user took 30 ("let's go with C and move on"): red reaching 1 only near the rear hem, as the
+Wavemother's and the Queen's run to about theirs. So start a full skirt's proxy grade at a quarter under the held edge and run
+it to about the hem.
+- Status: open; passed in game on 1.0.0.17 (the user, 2026-11-26); 30 cm picked on 1.0.0.18
+
+### 2026-11-26 · Textures · A scanned curly pile reads as plaster in game; draw fur as tufts lying along the pile
+Sock Hop 1.0.0.15's collar used the Poly Haven curly teddy scan at its own size (12 deg tilt): "the collar texture looks like
+plaster" (the user, 2026-11-25). Lumps without direction read as a cast surface. `texlib.fur_tufts` draws long-pile fur as
+tufts in the pile's direction: rooted on a staggered lattice, tapering to a point, each rooted further back lying over the
+next (shingles), leaning together over a smooth field, with fibre streaks running to the tip. Keep its height continuous: a
+tuft starting at full height stepped at every root, and steep sides (0.45 of the width, 0.2 mm/mm rise) gave a 41 deg mean NM
+tilt [measured]; easing roots and sides and a 0.04 mm/mm rise gave 17 deg [measured]. Straight tufts read as a brush; a 30 deg
+lean field (12 mm) made it read as pelt. A 80 x 60 mm flat patch scored in numpy (scratchpad fur_patch.py) answers each
+change in a second, against 110 s for the whole dress. The pattern needs coordinates along and round the roll:
+`meshlib.tube_grid` reads the create script's grid back and `meshlib.roll_frame` gives mm along the ring and round the section
+(the pile runs from the neck edge over the top), its seam under the roll.
+- Evidence: `tools/texture_sock_hop_dress.py` (`FUR`, `collar_coords`); `reference/game/workbench/build-sock-hop-tex/fuzz4`
+- Status: open; passed in game on 1.0.0.16 ("yes that looks perfect now. good job", the user, 2026-11-26)
+
+### 2026-11-26 · Modelling · Fur cards that never cross: tents shingled in rows, the rest pruned
+For a fuzzy outline the collar takes alpha-cut tuft cards (`tools/create_sock_hop_collar_fur.py`). The export gate refuses
+crossings, so the cards are built not to cross: each tuft a tent (two one-sided faces meeting at a ridge, both looking away
+from the collar), lying along the pile, lifted 0.5 mm and rising toward its tip; tufts in rows round the roll, a row's tufts
+under CAP of the rows' spacing wide, and along a row each tuft above the next by ALONG x the row's rise, more than the next
+tuft's ridge. Any tuft that still crosses the top, the collar, the body or another is dropped (616 of 3,156, most where the
+roll meets the top). Each vertex takes the collar's normal and weights at the point under it, so the cards shade and move as the
+pile. They map a sprite block that no island uses (found on a quarter-size raster of the atlas); the texture script draws the
+strands there and appends the block as one more island. Full rows read as a brush; a quarter left out at random, a rise per row
+and 7-15 mm lengths fixed that in renders. Cost: 25,400 triangles (or 14,400 lighter) on a dress drawing 43,900, and an item
+with a cloth mesh has no distance versions, so they draw at every distance. Shown both, the user picked "let's try lighter fur"
+(1.0.0.16).
+- Evidence: `review/collar-fur.json`; renders in scratchpad fuzz/ (sock-hop-fuzz-closeups.png)
+- Status: open; passed in game on 1.0.0.16 ("yes that looks perfect now. good job", the user, 2026-11-26)
+
+### 2026-11-26 · Textures · Angora: a looser knit with its stitches shaded, under a haze of stray hairs
+The user found the Sock Hop top "probbaly too smooth" (1.0.0.15, the Y2K tee's 1.6 mm jersey, 0.6 % tone). The fuzzy top
+is a 2.3 mm knit [mine] shaded 8 % per stitch, under `texlib.fibre_haze`: straight hairs 1.5-4.5 mm at random angles, two
+in every 2.5 mm square, 0.3 mm wide (at least half a texel, or they break into dots), 20 % lighter.
+- Evidence: `tools/texture_sock_hop_dress.py` (`ANGORA`)
+- Status: open; passed in game on 1.0.0.16 ("yes that looks perfect now. good job", the user, 2026-11-26)
+
+### 2026-11-26 · Review · Cycles' denoiser smooths a fine knit or pile away: judge textures with it off
+At 64 samples, denoised, the angora top looked as smooth as the jersey; at 256 samples without the denoiser its haze and
+stitches showed. `tools/render_sock_hop_poses.py denoise=0`.
+- Evidence: scratchpad fuzz/after (denoised) and fuzz/after2 (not)
+- Status: open
+
+### 2026-11-26 · Modelling · pair() winds the mirror's faces the other way: read a grid back per half
+`meshlib.pair` reverses each mirrored face so it faces out, so the same face of the two halves lists its corners in opposite
+orders (Sock Hop collar: left [24, 25, 1, 0], right [0, 1, 2665, 2664]). Code that reads a built grid back must find each
+half's corner order; `meshlib.tube_grid` does.
+- Evidence: scratchpad collar_grid.py
+- Status: open
+
+### 2026-11-25 · Cloth · A lining that swings: let the outer layer's proxy move it, don't simulate it
+On Sock Hop 1.0.0.13 the ring was gone ("Ring is gone"), but with the skirt and the petticoat 3 mm apart and simulated
+separately, "a vertical line of white" petticoat popped through the skirt in the run (the user, 2026-11-25). Nothing keeps two
+separate cloth sheets apart. Queen's Garments has the answer: its dress's Inner layer, 0.3 mm inside the Outer, is not
+simulated; the outer's proxy moves both (`ClothProxyMapping`, `reference/game/mods-lsx/qmdrss`, measured with scratchpad
+qm_layers.py). 1.0.0.14 does the same: `Skirt_Proxy` is the skirt's outside alone; the drawn skirt, both layers, is moved by
+it. Read back, every one of the 2,550 rows has one particle, the skirt's vertex on it and the petticoat's 3 mm away
+(scratchpad check_proxy.py). Keep the 3 mm, so the drawn layers never weld. In game: "That looks better. you can still see
+some clipping under harsh movements like jumping. but this is good enough" (1.0.0.14). But the thigh skin, the mesh after the
+proxy, drew with the dress's material ("the leg texture issue is back [...] looks like a white grid now"): the visual leaves the
+proxy out of Objects, and the game gives Objects to the meshes in turn. Put a proxy after every drawn mesh, as Queen's
+Garments does; 1.0.0.15 does, and the builder now refuses a drawn mesh after a proxy (`bg3outfits/cloth.py`, `proxies`).
+- Evidence: the user's reports on 1.0.0.13 and 1.0.0.14; `tools/export_sock_hop.py` (`PROXY`, `make_proxy`); `docs/windows-workflow.md`, "Cloth settings and proxies"
+- Status: open; passed in game on 1.0.0.15 ("I think you got it. everything looks good as far as what we've been working on. dyes work too by the way.", 2026-11-25)
+
+### 2026-11-25 · Cloth · A lining exactly on a cloth mesh shades in facets where it swings: keep it a few mm inside
+Sock Hop 1.0.0.11 had the petticoat on the skirt's own places (entry "A lining on simulated cloth" below). In game the skirt's
+swinging part showed faceted dark and glossy streaks; its held part, where both layers follow the same weights, drew cleanly.
+The game welds a cloth mesh's vertices by position (the GLB splits them at UV seams and the cloth doesn't tear), so the two layers
+most likely shared particles whose normals summed to nothing; separate particles exactly on each other would also swap in front.
+1.0.0.12 moved the lining's swinging vertices 3 mm inside [mine]: the streaks went, but a ring of dark dents (glints from
+behind) ran round the skirt exactly at the held edge ("a noticeable circle", the user). There the last held row's two layers
+still shared their places, most likely one particle beside the swinging ones. 1.0.0.13 insets the lining everywhere out from
+under the belt (`INSET_BELOW_Z`), so no swinging particle touches a shared one. Keep a cloth mesh's layers apart wherever any
+of them reaches the swinging part, held rows included; only rows far from it (under a belt) may share places.
+- Evidence: the user's screenshots of 1.0.0.11 and 1.0.0.12 (2026-11-25); `tools/export_sock_hop.py` (PETTICOAT_INSET, INSET_BELOW_Z)
+- Status: open; passed in game on 1.0.0.13 ("Ring is gone", the user, 2026-11-25)
+
+### 2026-11-25 · Skin pieces · A skin piece needs the body's own UVs: check them in the built GR2
+Sock Hop 1.0.0.11 and 1.0.0.12 showed hard-edged lighter and darker patches on the thighs, down to the top of the knee. The
+likely cause is the thigh piece's UVs: it was cut from the body as positions and faces only (`ml.Part`), so `ml.make_object`
+gave it a provisional smart projection, and the skin material drew random pieces of the body's maps on it. Read back from the
+built GR2, its UVs lay a median 0.65 (UV units) from the body's at the same vertices; the heels' leg piece, which kept the
+body's UVs, matched to 0.000. The patches I first put on the heels' knees are the thigh piece's lower end (it reaches down to
+the knee region's top, z 0.52). My first guess, a 1 mm lift off the hidden body (1.0.0.12), changed nothing and is gone.
+1.0.0.13 copies the body's UVs onto the piece corner by corner at the export (`body_uvs`). Carry a skin piece's UVs from the
+body face by face, and compare them with the body's in the GR2 before a build goes in game.
+- Evidence: scratchpad skin_vs_body.py on the 1.0.0.12 GR2s (2026-11-25); `tools/export_sock_hop.py` (`body_uvs`);
+  `tools/create_sock_hop_bloomers.py` (`to_part`, `make_object`)
+- Status: open; passed in game on 1.0.0.13 ("leg texture is fixed") and 1.0.0.15 (the user, 2026-11-25)
+
+### 2026-11-25 · Cloth · A stiff anim drive holds a wide skirt's drawn shape through the hands
+In the game's idle loop the hands hang 9-14 cm inside the Sock Hop skirt's drawn width (left 124-142 mm, right 64-88 mm, every
+frame). At AnimDriveSpringForce 100 the hands pushed the cloth aside; at 500 (the user's pick for stiffness) the hands sink into
+the skirt standing still ("I don't recall it doing that before"). Stiffness and give at the hands trade against each other.
+On 1.0.0.12 the user found 200 better than 300 and 500, "but the hands still clip inside it". To clear the idle fingertips
+(z 0.81) the skirt would have to come in about 14 cm a side there (from about 74 to 48 cm across): a different skirt. An item
+can't move the arms; the idle belongs to the body. 1.0.0.13 carries springs 100 and 200 beside 500, and wider wrist (30 mm)
+and finger (28 mm) colliders [mine], since particles 25-33 mm apart let a 20 mm finger sphere through between them. Measure a
+wide skirt against the idle hands before picking a stiff drive.
+- Evidence: scratchpad hands_vs_skirt.py and hands_width.py (2026-11-25); the user's screenshots of 1.0.0.11 and 1.0.0.12
+- Status: open
+
+### 2026-11-25 · UVs · A badge patch cut out of a straight band: scale and move only, and record the move
+The Sock Hop belt has 2.5 texels a mm, the badge needs 10. `uv_sock_hop_dress.py --badge` takes the 64 band faces round the back
+middle (38 x 69 mm), scales their UVs x4 about their middle and moves them to free room found on a quarter-size raster of the
+other islands, without turning them. Every other UV hashes the same before and after, the gate stays clean (fill 59 -> 60%), and
+the move goes into the UV report. The texture maps each patch texel back through it onto the straight belt, so the leather grain
+and the frame for the letters run on unbroken; only the belt's texels and their gutters changed in the maps.
+- Evidence: projects/sock-hop-dress/review/stage5-uv.json ("badge"); `tools/texture_sock_hop_dress.py` (the belt's `patch`);
+  temp/poodle/review/sock-hop-textures-v2.png
+- Status: open
+
+### 2026-11-25 · Texture · A dot print closes round a flared piece if the lattice is bent to a multiple of its symmetry
+One straight lattice over a circle skirt's flat pattern meets itself at the seam turned by the slice's angle (Sock Hop: 166
+degrees), so the dots there come out cut or doubled. Cutting them at a sewn seam (v2) was rejected: "I'm not crazy about the back
+looking like this... make the dots uniform across the entire dress" (user). What works: `texlib.closing_dots` stretches the angle
+round the slice's centre by one factor until the slice is a multiple of the lattice's symmetry (166 -> 180 degrees: 8.5 % closer
+round than down, not visible), with each edge measured at every radius, so the turn that carries one edge onto the other carries
+the lattice onto itself; dots are drawn round from their centres taken back through the bend. Take the slice's centre from the
+best turn between the edges (Kabsch), not where the edges' lines cross: at 17 degrees apart their few-mm bows put that point 32 px
+off the mirror line and the edges' radii 26 mm apart. The same holds for any print with a symmetry (hex: 60 degrees) on any piece
+cut once round (flared sleeves, cone hats).
+- Evidence: temp/poodle/review/sock-hop-textures-v3.png (before and after); design info "dots" in
+  reference/game/workbench/build-sock-hop-tex/v3/texture-report.json
+- Status: open
+
+### 2026-11-25 · Texture · A lining made of the same faces wound inward needs its own AO bake
+The Sock Hop petticoat is the skirt's faces again, wound inward on the same places. Baked together, each side shaded the other at
+random: the skirt's black, the poodle's pile and the white lace came out with lighter and darker rectangles with straight edges
+(Cycles' bake tiles). Bake twice, the outside without the lining and the lining without the outside (`laid` on the piece's
+`mesh_arrays`), and take each side's texels from its own bake: the blocks went, 5 s for both.
+- Evidence: `tools/texture_sock_hop_dress.py` (`bake_extra`); temp/poodle/review/tex1 (rest_poodle before and after)
+- Status: open
+
+### 2026-11-25 · Texture · A motif on a flared skirt takes its "up" from the front view, and a cord to it never crosses it
+Placed with the cloth's own frame (up = toward the waist along the cloth), the Sock Hop poodle leaned with the flare, about
+as far as the skirt's side slopes. Taking up as the cloth's normal crossed with x (`front_upright`) stands it upright in the
+front view, as the sheet draws it. A cord drawn under an appliqué stops at its outline, so a leash rising straight from the
+collar looked as if it went into the mouth. Leave the collar sideways toward the far end first (the Bezier's middle point at
+the collar's height under the end), and it clears the snout by 18 mm or more [measured on the drawing]. The workbench's
+renders are mirror-handed: flip them before setting them beside the sheet (reference-matching.md).
+- Evidence: `tools/texture_sock_hop_dress.py` (`Skirt.frame`, the leash's `p1`), temp/poodle/review/sock-hop-poodle-v1.png
+- Status: open
+
+### 2026-11-25 · UVs · A closed ring cut across still needs its lengthwise cut chosen by hand
+A rolled collar or a belt is a torus. Cut across at one place, it has two boundary loops made of the same vertices, so
+`uvlib.disc_cuts` finds nothing to join and leaves it closed. Cut it lengthwise along one grid loop instead (`ul.grid_loop`):
+try the loop through each vertex of the cross cut and keep the one nearest what the ring lies on. The Sock Hop collar's loop
+ran 1.4 mm from the top on average (2.1 mm at most), and the belt's ran 1.6 mm from the skirt, along the inside face's lower
+edge [measured]. It's a straight row of the grid, not a path that steps across columns.
+- Evidence: `tools/uv_sock_hop_dress.py` (`lengthwise`), projects/sock-hop-dress/review/stage5-uv.json
+- Status: open
+
+### 2026-11-25 · UVs · A circle skirt sets the atlas's scale; don't straighten a rolled collar
+Cut once at the centre back, the Sock Hop skirt opens to a 198° sector 1.36 m across. On one 4096 atlas with the rest of the
+dress, visible cloth gets 2,499 texels/m at 59% fill [measured], the lowest of our outfits so far (Y2K jeans 3,277, Dorothy's
+clothes 4,544). At 2048 it would be 1,249, under the 1,300 floor, so a dress with a full skirt needs 4096. Laying the collar
+roll out straight (1.04 m by 109 mm) gained only 2%: its rows came out between 11% short and 9% long, against the curved
+unwrap's face density p95 of 1.08 (straight: 1.21). Straighten a band whose two edges are nearly the same length (the belt,
+-3% to +4%); unwrap a roll that curves round the neck.
+- Evidence: projects/sock-hop-dress/review/stage5-uv.json; `--collar_strip=1` in `tools/uv_sock_hop_dress.py`; uvlib `straighten(spread=True)`
+- Status: open
+
+### 2026-11-25 · Review · Render a lining on the same places as the game does: one-sided, and left out from outside
+The Sock Hop petticoat is the skirt's faces again, wound inward on vertices at the same places. Cycles draws both sides of every
+face, so a posed render showed the two z-fighting in white patches. With one-sided clay (Geometry Backfacing mixed to Transparent,
+as the game culls) the patches turned black: the shadowed inside seen through the coincident faces. Moving the lining 0.5 mm in
+along its normals for the render left black specks where the folds under the belt poked it through. The mesh is watertight, and no
+outside face points inward, so the specks were the render's. What works: outside views leave the lining out, since the game culls
+it from there, and only views from below draw it (`tools/render_sock_hop_poses.py` petticoat=1).
+- Evidence: temp/poodle/stage4/ab/a, b, c (belt on, belt off, lining off), scratchpad `skirt_open.py`, `skirt_back.py`
+- Status: open
+
+### 2026-11-25 · Skinning · A rigid buckle needs a wide hand-over to the waist, or the belt's edge stretches beside it
+The Sock Hop buckle (48 mm frame) is rigid on the weights at its centre, and the belt, waistband and top under it blend to the
+waist's own weights. With the Aerobics rule's short hand-over (rigid to 26 mm, the waist's own from 40 mm), a few belt edges beside
+the frame stretched 1.87 times in the sprint; p99 was only 1.2, so the whole strain sat in that 14 mm band. Ending the hand-over at
+60 mm gave 1.41, and at 80 mm 1.24, with no new crossings between belt, buckle, top, skirt and body in the sprint, run, crouch and
+spine poses [measured]. 80 mm is the default now. Look at the maximum stretch and where it is, not only p99.
+- Evidence: temp/poodle/stage4/buckle0.060.json, buckle0.080.json against check3.json; `tools/skin_sock_hop_dress.py` BUCKLE_BLEND
+- Status: open
+
+### 2026-11-25 · Skinning · A layer on the thigh comes out through a skirt's skinned front: compare with the approved test
+The Sock Hop skirt's held part follows the pelvis; the thighs' share goes to Root_M, as in the rough test, so it doesn't bulge
+with the buttock. The bloomers under it follow the thigh. When the hip folds, the front of the thigh (bloomers at rest height
+0.84-0.91 m) comes out through the bottom of the held front: by 14 mm in the game's sneak, 22 in the sprint, 26 in the pick-up,
+24 in the assist, and 0.7 at the rear in the run. The rough test that passed in game came out further with the same skirt
+weights: 35, 47, 30, 34 and 12 mm. So this isn't a new fault, and the approved skirt stays as it is. The synthetic crouch
+overstates it (19 mm for the thigh piece too, 0 in every game animation). Test the game's own loops (`loops=sneak,...` in the
+check). If it shows in game, try in this order: the bloomers' front above the crease follows the pelvis as the skirt does (the
+Thighs region under it is hidden), then some thigh share in the held front's lowest rows.
+- Evidence: temp/poodle/stage4/through-test.json and through-now.json (scratchpad `skirt_through.py`); `tools/create_sock_hop_test.py` `hang`
+- Status: open
+
+### 2026-11-25 · Skinning · A trim past the garment's edge follows the skin it lies on, not the garment's edge
+"Everything follows what it sits on" means each part of a trim, not the trim as a whole. The Sock Hop collar copied the top's
+weights at the nearest point, but 2,187 of its 5,280 vertices lie past the off-shoulder neckline, 3-9 mm off bare skin, so
+there it carried the neckline edge's weights. With the arms raised her shoulder came up through it. Now each collar vertex
+takes the skin's weights where the skin is nearer than the top, and the top's elsewhere. The share between them is averaged
+over the same 8 mm as the weights, so the 12 mm roll stays whole. Crossings with the arms up 100° went from 294 pairs to 0,
+side 80° from 88 to 0, and the collar's worst stretch from 1.63 to 1.29 [measured].
+- Evidence: `tools/skin_sock_hop_dress.py` (the collar block), temp/poodle/stage4/check2.json against check3.json
+- Status: open
+
+### 2026-11-25 · Skinning · Measure a body-copy piece and a tee against their own baselines before tuning
+Two baselines settled most of the Sock Hop dress's first pose check. The thigh skin piece is a copy of body vertices with the
+body's weights. Its 14-20 mm crossings behind the knee in the run and sprint match the hidden Thighs region posed on its own,
+pair for pair and to the tenth of a mm, so they are the body's. The check now poses that region as `bare_thighs`. The top's
+armpit crossings at idle (her arm into the side panel 14.6 mm, her side into the sleeve 14.3 mm, 180 folds) are no worse than
+the Y2K tee's (14.5 mm, 13.9 mm, 310 folds), which passed in game. To compare like with like, split body crossings as the
+tee's check does: torso, sleeve, arm, side.
+- Evidence: `tools/check_sock_hop_dress_poses.py`, temp/poodle/stage4/check2.json, temp/poodle/stage4/y2k-tee-base.json
+- Status: open
+
+### 2026-11-25 · Modelling · Cloth over the body's modelled mound: a ray-chart envelope, not smoothing the surface
+The Sock Hop bloomers are the body's own Thighs faces just off the skin, so they copied its modelled mound: a lump 13 mm proud of the groin
+creases beside it, with a sharp rim (folds to 99 degrees) that read as a pouch from the front. Three surface methods failed:
+- **Lifting toward the neighbours, outward only** bridged the seat cleft (14 mm), which is closed at both ends, but filled the creases by 4 mm:
+  each crease drains into the gap between the legs, and the lump itself is convex, so nothing lowers it.
+- **Letting it give inward too** (a third as strong) sank the lump into a hollow with a ledge above it; the creases still didn't fill.
+- **A membrane over the front, keeping 40% of the rise** let go into the gap: the whole front sank, and the lump kept its shape, only lower.
+What worked is the Aerobics leotard's crotch envelope (`close-fitting.md` section 3), reused because the region is hidden:
+- Rays from one point inside the pelvis (0, -.01, .99), 1 degree apart, give the front a 2D chart: the creases can't drain anywhere.
+- Fit with `ml.local_quadratic` (now in meshlib with `conv_sep` and `blur_masked`), window 30 mm, wider than the mound (about 60 mm),
+  or the fit follows it (18 mm left it 4 mm proud). Keep 40% of the positive excess, blurred at half the window, to round the rim [mine].
+- Chart only hits that run continuously: above z .93 and within 12 cm. Below that, rays run inside the thigh and leave it far off (at 44
+  degrees down, 24 out, the distance jumps from 50 to 134 mm), and any fit smears across the jump (46-77 mm moves, 26-68 self crossings).
+- Taper the vertices' weight inside the chart, so its edges move nothing (a step on the thigh otherwise). Fading the move by the chart's
+  own mask instead faded the mound too, since its rim lies near the chart's edge.
+- Vertices the rays can't reach (the turn under the mound) take the envelope's move spread from their neighbours (a harmonic fill): the
+  rim's fold went from 116 to 102 degrees.
+- The leotard's lift (max filter, then blur divided by the blurred mask) overshot here: 45-87 mm where the region is narrow against the
+  window. Blur only the masked excess, normalised by the mask (`ml.blur_masked`).
+Result: creases out up to 12.7 mm, mound in up to 19.3 mm, 0 crossings, colliders unchanged (7.2 mm least, standing).
+- Also learned on the bloomers: weld a body copy's split seams first (`remove_doubles`; the leg loops were found twice), and lay a turned
+  edge's facing on the skin at its offset (a straight facing went into the thigh: 49 crossings).
+- Evidence: `tools/create_sock_hop_bloomers.py` (stage 3e); temp/poodle/review/sock-hop-bloomers-v1.png, bloom_front_ab.png
+- Status: open (shown to the user, not in game)
+
+### 2026-11-25 · Cloth · A lining on simulated cloth: the same faces wound inward on vertices at the same places, and a one-sided shader
+The Sock Hop petticoat is the skirt's white inside. A second cloth inside the skirt would cut through it (the rough test's dense skirts on proxies all
+clipped), and a skinned one would be crossed as the skirt swings. So every skirt face is repeated, wound inward, on vertices of its own at exactly the
+skirt's positions (0.0 m apart): the game simulates a cloth mesh's vertices welded by position (proxies, docs/windows-workflow.md), so the inside should
+ride on the skirt's own particles. It needs a one-sided shader (`CHAR_BASE_AlphaTest`): with `_2S` the two faces at one place would fight, while
+one-sided each is culled from the other side, so even a lining that drifts a little through the skirt doesn't show from outside. 4,872 more
+triangles, no more particles if the weld holds. The whole item takes the shader, so every edge the camera can see past needs an inside of its own
+(the top's sleeves have their facings; the collar and the belt are closed).
+- To check in game: that it moves as the 1.0.0.10 skirt did. If the doubled triangles double the air drag (`DragCoefficient` .4) and the swing looks
+  slower, halve `DragCoefficient` and `LiftCoefficient` in cloth.json.
+- Evidence: `tools/create_sock_hop_skirt.py` (stage 3d); temp/poodle/review/sock-hop-petticoat-v1.png
+- Status: open. In game (1.0.0.11) the swinging part shaded in facets: see "A lining exactly on a cloth mesh shades in facets"
+  above; the export now keeps it 3 mm inside there.
+
+### 2026-11-25 · Reference · A drawn sheet has no single scale: compare each part at the scale it was fitted at
+The Sock Hop sheet's figure isn't HUM_F's shape: fitting its belt and bust heights gives 5.83 mm a pixel, while the skirt (fitted in the rough test from
+its waist down, and approved in game) is at 5.02. At the torso's scale the sheet's hem is 7 cm lower than the model's, which reads as a short skirt; at
+the skirt's own scale the outlines match. Record each part's scale with its script and compare at that scale (`compare_sock_hop_turnaround.py
+--scale=skirt`); don't refit an approved part to another part's scale.
+- Evidence: temp/poodle/review/skirt1.png (torso scale) against skirt2.png (skirt scale); `tools/create_sock_hop_skirt.py`, `create_sock_hop_top.py` (PX)
+- Status: open
+
+### 2026-11-25 · Modelling · A band laid on a body's section hull shows the hull's corners; a wide swept section needs one winding, not a centre test
+Two faults on the Sock Hop belt (a 58 mm band round the waist), both general:
+- **HUM_F's waist is coarse:** the hull of her section at z 1.206-1.265 has a corner of 10-15 degrees every 10-18 mm, and the spine's groove is
+  bridged by one 78 mm edge. A band at hull + offset (a ray from an axis plus a constant) keeps every corner: facets, and a crease across the
+  back where the bridge ends. Smooth the radius along the ring (a Gaussian over 6 degrees, about 10 mm, mirrored at the middles), held to at
+  most 0.5 mm inside the hull each pass: the corners are cut by 1.4 mm at most and the band reads as leather. A true offset (rounded corners
+  of the offset's radius) isn't enough: the facets between stay flat.
+- **Facing each quad away from its section's middle (`ml.orient` against the centre) flips quads near the edges of a wide, thin section**
+  (57 x 3 mm) wherever the band curves up and down: the test leans on the 1.5 mm half-thickness against the quad's tilt. It showed as notches
+  and ledges on the band's back. The Aerobics belt passed only because its section has no rows across its faces. Sweep every section in the
+  same order and set one winding for all quads from one quad whose outward direction is known.
+- Evidence: `tools/create_sock_hop_belt.py` (`gauss_ring`, the winding); temp/poodle/review/belt1_views.png against belt3_views.png
+- Status: open
+
+### 2026-11-25 · Modelling · A fitted knit top spans the cleavage only if each horizontal section over the bust lies on the body's hull
+The Sock Hop top relaxed as the Y2K tee's membrane (bridging 75 mm, 90 mm under the bust) sank 22 mm between the breasts at z 1.38-1.40 and creased
+down the middle below them; the sheet's front is one smooth form. A bridging length of 200 mm there changed nothing (21.5 mm), and edges across weighted 6 times the
+edges down changed nothing either (22.3 mm): the neckline is fixed far behind the bust (y .078 against the apex's .165), so the pull down the front wins.
+What a stretched knit tube does is lie on the hull of each horizontal section. With every vertex in front between the breasts (z 1.29-1.455, |x| < .11, faded at the
+edges) pushed out to the fit body's section hull plus 4 mm, the valley is 0-1.4 mm. The tee (approved) has the valley; for a 1950s top it shows.
+- Evidence: `tools/create_sock_hop_top.py` (`hull_push`, `cleavage`); run logs temp/poodle/top3.log, top4.log
+- Status: open
+
+### 2026-11-25 · Modelling · A roll along a curved edge: smooth its two edges along the edge, lay it over grooves, mirror the curve's control points
+Three faults on the Sock Hop collar (a plush roll on an off-shoulder neckline), each with a general cure:
+- **Sections walked out square to a curve loop on the inside of a bend** (129 crossings where the neckline turns from the chest onto the shoulder). Walk out once to find
+  the two edges, smooth each edge along the curve and lay it back on the body, then build every section between the middle and the two smoothed edges: 0.
+- **A roll laid on the skin dips into the spine's groove** and looks pointed at the back's middle. Lift each row along the curve toward its neighbours' middle, never in
+  (a hull along the row, 80 passes): a U, as on the sheet.
+- **A monotone cubic (`ml.pchip`) ends with a slope**, so a curve given from the front middle to the back middle and mirrored meets the middle at an angle (a V).
+  Mirror the control points past both ends before fitting; the slope there is then 0.
+- **`ml.pair` doesn't join the halves, and `ml.tidy` welds only along an edge**: the middle vertices stay doubled, each half shades on its own and a line shows down the
+  middle (seen on the Sock Hop top's front and the collar's back). Map the mirror's middle vertices to the left's before `tidy`, as `create_y2k_accessories.py` does for
+  the glasses' bridge: `ml.pair_welded` does it (the halves' middle vertices, by default those on x = 0). Earlier outfits still use `pair`; check their middles.
+- Evidence: `tools/create_sock_hop_top.py` (the collar; `ml.pair_welded`); temp/poodle/review/top4_back.png against top10_back.png
+- Status: open
+
+### 2026-11-25 · Cloth · Stiffer cloth: spring 500, damping force 500 and damping .10 (the user's pick); a damping force alone showed nothing
+The user found the Sock Hop skirt (1.0.0.5) "pretty good" but maybe too fluid: "stiffer material", not heavier. Read from 7,997 game visuals with `ClothParams`:
+`BendingStiffness` is 1 on all but one, `LinearStiffness` 1 on all but four and `StiffnessMultiplier` 1 on all, so those aren't what the game stiffens with. It uses
+`AnimDriveDampingForce`: 0 on 91%, and 25-200 on its stiff robes and dresses (the Desire Dress spring 100 / force 100, `Robe_A` 225 / 75, the cult robes 200 / 150), so it
+holds the cloth to the drawn shape's motion. In the solver, with that force working on the speed relative to the animation, our skirt's hem swing (walk / run, mm) goes 55 / 85 at 0,
+27 / 58 at 5, 20 / 43 at 10, 14 / 26 at 25 [not the game]. A higher spring alone makes the hem faster and no calmer (spring 300: 53 / 94); `Damping` .04-.08 makes it slow
+and heavy, which is something else. `StiffnessFrequency` scales `Damping` as well (per 1/frequency s). 1.0.0.6 tested 5 and 15 beside 0.
+**In game (1.0.0.6): "once again I barely see any difference or any at all".** So the solver's drop (half the swing at 5) isn't what the game does; its model of this force
+is mine and unproven. 1.0.0.7 set blue to 50 at the user's request: "even at 50 there's no noticeable difference". The value is in the pak, keyed by the mesh's own `ObjectID` as the game's
+39 and the Maid mod's directly simulated meshes have it, so either the force does little or the game ignores our set. The range: a float, any finite number passes the builder; the game uses 0-200
+(spring 5-500), the studied mods up to 500 (spring 1000); no limit is documented.
+What is known about the spring: in the user's 1.0.0.4 side screenshot the skirt's depth at z .85 / .80 / .76 / .72 is 420 / 462 / 480 / 542 mm. The solver has 396 / 417 / 427 / 446 without a spring, 432 / 462 / 486 / 517
+at 50, 441 / 476 / 510 / 539 at 75 and 448 / 485 / 519 / 545 at 100, so some pull is at work, nearer 50-75 than our 100 (Robe_D's 50 is the builder's fallback; whether the game has one like it isn't known). A setting nobody has seen
+act isn't proven: "settings on a directly simulated mesh work in game" below only means they do no harm. Our set differs from the Maid's in one thing: ours lists the mesh in
+`ClothProxyMapping`, hers leaves it empty.
+**1.0.0.8, spring 500 and damping force 200 (the Flaming Fist robe's): "blue is definitely stiffer and more like how I'm imagining in my head. but it still has a little too much 'wiggle'".** So the game uses our
+`ClothParams` on a directly simulated mesh, and a stiff look needs the pair: damping force 5, 15 and 50 at spring 100 showed nothing, while spring and force went up together here, so which of the two did it
+isn't separated. The user takes the stiff one; 1.0.0.9 has 500 / 500 at their request. Against the "wiggle" the plain `Damping` went from .015 to .10 (1.0.0.10; the game's garments use
+.015-.04 and one .15): "yup, B9 Blue is it. that's what I'm thinking in my head". So for a stiff full skirt simulated as drawn: spring 500, damping force 500, damping .10, the rest the Maid's
+(stiffness frequency 100, linear stiffness 5). What each of the three did alone isn't separated.
+Why, in the user's words: "the other settings made it look like very light thin silk like movement. which I imagine typical poodle dresses of the era were not made of that kind
+of material". So pick the cloth settings for the fabric the garment is made of, not for a pleasing swing: the Maid's set (spring 100, damping .015) reads as thin silk. To test whether a setting acts, try the game's extreme first, not small steps.
+Blue paint isn't the key: it is on 4 of 5 proxies with a damping force and on 10 of 10 with spring 100-225, but the skirt with none is still pulled.
+- Evidence: `tools/create_sock_hop_test.py` (`CLOTH`); `docs/validation.md`, "Sock Hop rough test"
+- Status: open
+
+### 2026-11-25 · Cloth · The game also moves two rings of vertices beyond the red, so end the held part where the shape clears the colliders
+Sock Hop 1.0.0.4 had the rear pinned 8 mm into the body's colliders, and in game it "jutt[ed] out sharply ... as if the character is wearing a bustle"
+on all three skirts. The user's level screenshot, laid over the idle pose (955 px/m), shows the cloth leaving the body at z 1.122 at the rear, two
+rows **above** the paint, with its corner at 1.083; in front it stands 16-19 mm before the belt, where nothing was red either. Only one reading of the
+solver fits: the red vertices plus two triangle rings are simulated (the same two rings the proxy tables list), and the rings are reset to their
+skinned place each step but still pushed by the colliders. Zero or one ring doesn't fit. 1.0.0.3's hidden rear belt fits too.
+So everything within two rings of a red vertex must lie outside the body's own colliders at rest. For HUM_F a full skirt from z 1.24 clears them only below z 1.00-1.01 at
+the rear (`Spine1_M` 16 cm, `Root_M` 14 cm), 1.09-1.10 in front and 1.13-1.15 at the sides; the Wavemother and the Queen skirts also start at 1.01. `full_skirt` finds that
+edge per column, runs its rows along it and makes the two rings 10 mm each, so the held part ends where it must and no higher.
+- **The held part takes no thigh weights** (theirs go to the pelvis). With them it bulges with the buttock in a crouch and the free cloth breaks at its edge.
+- **Model the folds from the belt down.** A smooth held part over folded free cloth reads as a yoke with a seam; with the folds running through both the line nearly goes.
+- Swelling the shape 10-15 mm to clear the colliders higher up puts back part of the bustle: not done.
+- Open: in the sneak walk the free cloth still drops off the edge of the held part [solver]. Whether red that grows over 25 cm, as the game's skirts have
+  it, softens that was the A/B in 1.0.0.5 (yellow at once, green graded): in game "it's difficult to see a difference. everything looks great right now". So the held part passed,
+  and paint stays 0 or 1. (2026-11-26: on a proxy, graded paint did soften the edge in the run: entry "Paint that turns on in one row".) The sneak walk's bunching wasn't mentioned.
+- Evidence: `tools/create_sock_hop_test.py` (`full_skirt`, `hang`, `paint`); `docs/validation.md`, "Sock Hop rough test"
+- Status: open
+
+### 2026-11-25 · Tooling · Overlay the user's screenshot on the posed model before explaining a fault
+The rear shelf was first explained from the mesh and the colliders alone, and the fix missed, because it assumed the paint is where the cloth starts. Matching the
+second screenshot to the idle pose (scale from the floor and the belt) gave heights to a centimetre, and those picked between four readings of the engine. A picture from
+a level side view is worth asking for.
+- Evidence: the entry above
+- Status: open
+
+### 2026-11-25 · Cloth · Pin a skirt where its own shape lies inside the body's colliders, and bind that part to the skin
+In game the yellow Sock Hop skirt (1.0.0.3) looked "a bit raised/sticking out in the rear": a shelf under the belt. The HUM_F set's
+ball at `Spine1_M` has a radius of 16 cm and stands 7 cm off the small of the back, and the skirt was free from z 1.16, where its drawn
+shape lies 5-65 mm inside that ball, so the game pushed it out. Before a build, measure the depth of the skirt's rest shape in the
+body's own set (bind pose; standing, walking, running and sneaking differ by a few mm) and pin what is deeper than 8 mm [mine]. At the rear
+that is down to z 1.048, 65 of 784 free particles. In the solver the push-out falls from 59 mm to 10 and the hem's swing changes
+by 10% or less. The front lies 12 mm in, the sides outside: not touched, nobody saw a fault there.
+A pinned part no longer rides on the colliders, so it must follow what it covers: bound to the pelvis it let 4 mm of back skin through in
+the sneak, and the belt let the skirt through. Both now take the skin's weights by distance (Gaussian, sigma 20 mm), not by smoothing over
+their own mesh, so a coarse and a dense mesh bend alike, and the pinned part stands 9 mm off the skin [mine]: none through in 17 animations.
+**In game it failed** (1.0.0.4: still a shelf, sharper): the 8 mm rule and "pin what is deeper" are wrong, see the entry on the two rings above. The weights and
+the 9 mm stand.
+- Evidence: `tools/create_sock_hop_test.py` (`in_colliders`, `near`, `paint`); `docs/validation.md`, "Sock Hop rough test"
+- Status: open
+
+### 2026-11-25 · Cloth · In game the directly simulated skirt didn't clip and every skirt on a proxy did
+Sock Hop 1.0.0.3 in game: "all show clipping to some degree except for Yellow". Yellow is the 56 x 16 mesh simulated as drawn. Green is moved by that very
+mesh with the same settings, so there the drawn mesh differs from the simulated one only by the proxy table; blue and red
+have proxies too. Where each of them clipped wasn't said, and why isn't known. So make a full skirt's cloth the drawn mesh itself. Nearly all of the game's
+cloth uses a table (2,626 of 2,662 visuals with `ClothParams`), on tight or open skirts; mods simulate up to 1,605 particles in a dress. A drawn mesh that is simulated needs its
+roundness in its own columns: 56 show as corners at the hem in the user's screenshot. Two finer ones (84 and 112 columns) were in 1.0.0.4; the solver
+says they move alike but crumple more in the run. The user: "I can't tell much of a difference between the 3".
+- Evidence: `docs/validation.md`, "Sock Hop rough test"
+- Status: open
+
+### 2026-11-25 · Tooling · The numpy cloth solver predicts shape and push-out, not which skirt clips
+It drew 1.0.0.3's rear shelf as the user's screenshot shows it (59 mm, same place), so trust it for where colliders push cloth and for how a pin
+changes that. It ranked the clipping backwards: yellow showing in 53% of sneak frames and blue in 0-3%, where the game showed none on yellow and
+some on blue. Don't choose between skirts by its clipping counts.
+- Evidence: ignored `temp/poodle/nvsim.py`, `flow_under.py`
+- Status: open
+
+### 2026-11-25 · Cloth · A skirt's skinned shape must follow the thighs (the solver's advice; the game didn't bear it out)
+**In game (1.0.0.3) blue and red, built this way on a proxy, clipped, and yellow, which stays with the pelvis, didn't** (entries above). What follows is
+how the game's skirts are made; whether it helps a directly simulated skirt isn't tested.
+The spring (`AnimDriveSpringForce`) pulls each particle to where skinning puts it. The Sock Hop skirt's weights stayed with the pelvis
+(thigh share 0.12 at z 0.92, 0.29 at the hem), so a lifted thigh came through the shape the cloth was being pulled to, and the colliders had to fight it. The game's closed
+skirts don't: the skin's own weights, 0.6 thigh at the sides by z 1.02, 0.8-0.9 by 0.95, all thigh below 0.87 (Robe_D, Robe_A, Desire Dress); the Wavemother's Robe
+and the Eternal Queen dress the same way down to their panels. Copy the skin's weights to a skirt, averaged a little wider than the nearest
+point (sigma 50 mm, so left and right blend across the middle). With the bloomers under it, frames that show something go from 53% to 0-3% in the sneak,
+68% to 0% on the ground and 80% to 13-20% in the crouch's start [numpy solver, not the game]. With spring 100 the same weights fly the hem up
+(31 cm at the 99th percentile of the run against 11); with 50 and damping 0.04 the lift is B1's. The user suggested the references: "look at other dresses in the
+eternal queen mod or even the wavemother dress in Vanilla as a reference".
+- Evidence: ignored `temp/poodle/flow_w.py`, `flow_opt.py`, `flow_under.py`
+- Status: open
+
+### 2026-11-25 · Cloth · How the game and the studied mods paint and set a skirt (102 proxies)
+Every hip-hung proxy of the HUM_F garments at hand, 75 of them closed all round. **Paint:** 95% are graded; a closed skirt is free from z 1.08, half at about 1.0, wholly from about 0.87
+[medians]; the Wavemother's goes from 0 at 1.01 to 1 at 0.71 and the Eternal Queen's from 1.01 to 0.72. The drawn mesh is painted 0 or 1 only, and starts where the proxy's
+red is about 0.25 (quartiles 0.02 and 0.40, 89 meshes). **Settings:** spring 25-100 (Robes 50, Wavemother 25, Queen 25), stiffness frequency 200-300, damping 0.015-0.04.
+**Gap** to the skin at z 0.9-1.0: 20-50 mm. **Colliders:** none of their own, on either. What the Queen dress does under its panels is what we do: it hides `Thighs` (and `Torso`) and draws
+its own body piece on the game's skin material, some 10 mm bigger at the hips. Ours, at 760 mm, is far fuller than any of them (widest closed one 560 mm at
+z 0.8), and both named references are narrow panels that leave the sides open, so they prove the recipe, not the width. What the red grade does in the engine isn't known (bg3.wiki says
+only that red paint turns physics on); both readings tried in the solver, a smaller mass and a limited distance, agree on the outcome.
+- Evidence: ignored `temp/poodle/flow_all.py`, `flow_paint.py`, `flow_vis.py`, `flow_body.py`
+- Status: open
+
+### 2026-11-25 · Tooling · Calibrate a simulator against a reported fault before quoting it
+The numpy solver's first count called 46-52% of run and sneak-walk frames bad, with or without a fault, because it counted rays up to 60 mm deep, which hit the far side of the
+cloth. Counting 3-50 mm instead, 1.0.0.1 is clean in the walk and run and shows skin in the sneak, in the place of the user's screenshot. I took that to mean it can rank designs; 1.0.0.3 showed it can't (entry above). It still does
+**not** reproduce 1.0.0.2's run and sneak-walk clipping, at 60, 30 or 20 steps a second, so it can't be used to explain that, and I had already
+told the user that it did.
+- Evidence: ignored `temp/poodle/nvsim.py`, `flow_sim.py`, `flow_dt.py`
+- Status: open
+
+### 2026-11-25 · Cloth · Added hip colliders made the run clip more; the cause isn't known
+To cover the buttock that stands out of the game's own colliders in a crouch, Sock Hop 1.0.0.2 added one capsule a side, fitted to 17
+animations. On paper it covered every one by 3 mm; in game there was "more clipping when running and sneak walking", and none in the run had been
+reported before. NvCloth averages the pushes of the shapes a particle is in, so a shallow new capsule could weaken the body's deep one beside it, but the calibrated
+solver doesn't show that fault (entry above), so this is a guess. Without them and over the bloomers (next entry), yellow shows no clipping
+in game (1.0.0.3). Don't add colliders beside the body's.
+- Evidence: `docs/validation.md`, "Sock Hop rough test"
+- Status: open
+
+### 2026-11-25 · Cloth · Keep what is under a skirt inside the game's colliders: lean its weights on the thigh
+A simulated skirt rests on the colliders, so what stands outside them shows through it. The vanilla HUM_F set covers the thighs by 13 mm
+or more in all 17 animations tried and the hips by 7 mm in walk, run and sprint, but the outer buttock (z 0.91-1.06) swells past it when
+the hip folds: 8 mm in the sneak pose, 13 at its end, 12 in the jump's crouch, 17 inspecting a corpse, 28 sitting on the ground
+[measured]. That swelling comes from the blend of the body's weights there. The same surface with half the weight moved to the thigh bone
+(z 0.87-1.06, outer and rear) stays 7 mm or more inside in every pose but the ground sit (3 mm out at a few vertices in front). So
+hide the `Thighs` region and bring the thighs as a skin piece and the hips as bloomers with those weights. Where the skin piece runs under the bloomers
+it needs the bloomers' weights, or it comes through them in the crouches. **In game (1.0.0.3), under yellow: "I can see no noticable clipping".**
+- Evidence: `tools/cloth_cover.py` (the measure, for skin or any GLB mesh); `tools/create_sock_hop_test.py` (`toward_thigh`, `thigh_piece`, `bloomers`)
+- Status: open
+
+### 2026-11-25 · Review · Check a skirt in the crouches, which the loops we use don't have
+Walk, run, sprint and idle passed every check and the sneak pose showed skin. The poses that fold a hip deepest are
+`STAT_Sneak_Combat_01_Loop`, `LOCO_Sneak_F_Combat_01_End`, `CMBT_Skill_JumpFlight_01_Cast`, `CUST_InspectingCorpse_01` and
+`CUST_SittingGround_01`. To choose poses instead of guessing, extract every `HUM_F_Rig_DFLT_*` animation (1,175; 934 convert to DAE) and sort
+them by how far the hip bends. Elves play the HUM_F animations too, so the user's elf is a fair test of them.
+- Evidence: ignored `reference/game/anims-bulk/`, `temp/poodle/{scan,lowposes,margins}.py`
+- Status: open
+
+### 2026-11-25 · Review · Place colliders through the bones' skin matrices, not `world_pose`
+`ap.world_pose` includes the animation's root motion, which the posed body in Blender doesn't, and put the colliders 6 cm off the
+body. Use `ap.world_deltas(skel, an, t)[bone] @ skel.bind[bone]`, as the skin does, or the rig's own pose bones.
+- Evidence: `tools/cloth_cover.py`, ignored `temp/poodle/sneak.py`
+- Status: open
+
+### 2026-11-25 · Modelling · A skin piece must not split its outer edge
+The Sock Hop leg piece is the body's own shins and knees, split once for a smoother calf. Splitting the top edge too would put a midpoint
+on each edge that the thigh doesn't have: straight at rest, but off the thigh's edge once the knee bends, because its skinned place
+isn't the middle of its ends' when their weights differ. Leave the outer edges whole, keep the body's stored normals there (turn the
+rest by what the reshaping turned), and measure the join: the weights are equal and the gap is 0.002 mm at most over run, sprint and
+idle [measured on the built GR2]. The crease behind a bent knee and the dark notch at the kneecap in the sprint are the body's
+own: render the bare body in the same poses before blaming the piece.
+- Evidence: `tools/create_sock_hop_test.py` (`leg_piece`)
+- Status: open
+
+### 2026-11-25 · Cloth · The Sock Hop rough test: five skirts in one bag
+To learn in game what a full flared skirt needs, one build carries the same drawn outline five ways: skinned (A), coarse cloth on spring
+100 (B1), dense cloth on a 520-particle proxy at 225/75 (B2) and 1000/500 (B3), and a skinned one with 500 mm sides at the fingers (C),
+each its own colour so a screenshot names it. In two walk and two run frames the skinned ones
+keep their form. In the one sprint frame rendered, C's thigh comes through the front (a hem share of 0.60 of the thighs), A's doesn't
+(0.50) [renders, not the game]. **The game's answer** (the user, 1.0.0.1): "I like Test B1 the most. Movement looks perfect and
+natural." So a full skirt moves well as a directly simulated coarse mesh (56 x 16, 1,792 triangles) on spring 100, stiffness frequency 100,
+damping 0.015 and linear stiffness 5. `ClothParams` and `skin_suffix` both load in game, and the leg piece passed ("Lower leg looks
+great"). The proxy skirts drew no comment (1.0.0.3's clipped). B4, a dense skirt moved by B1's own mesh, was distorted in 1.0.0.2 ("The green dress is distorted
+looking"): the builder's table had its rows in the wrong order (next entry), so B2 and B3 said nothing about proxies either.
+- Evidence: `tools/create_sock_hop_test.py`, ignored `temp/poodle/rough-test.png`; `projects/sock-hop*`; `docs/validation.md`, "Sock Hop rough test"
+- Status: open
+
+### 2026-11-25 · Cloth · How a coarse mesh drives a dense one: the ClosestVertices format
+`ClosestVertices` is base64 of zlib of little-endian uint16, three per row; `NbClosestVertices` counts the uint16s. **Rows:** N of them, N
+being the visible vertices within two triangle rings (neighbours by position) of one painted red. **Which vertex a row is for:** the
+game moves those N to the front, so row i is for vertex i when it is one of them, and otherwise for the next one behind place N, in order.
+Where the mesh starts with pinned vertices the rows are therefore not in vertex order. **How particles are numbered:** the proxy's
+vertices welded by position, keeping triangles wholly within two rings of a red vertex, numbered by first appearance in that index list.
+**Each row:** the three nearest particles, nearest first; weights are the inverse squared distances, normalised, and one under 0.1 is
+dropped and written 65535.
+- Proof: the row count is right on 419 of 420 stored tables (the game's and mods'); with this order the first particle is the nearest on 99.8%
+  of the rows of 104 Toolkit-made tables (93% of them on every row) and 97.6% of 315 vanilla ones, whose misses looked at are multi-layer
+  garments; the builder's own function repeats 25,106 of 25,114 rows of 29 mod tables.
+- 1.0.0.2 wrote the rows in vertex order. Each vertex then took the entry four rows lower and the hem took the waist's: a flung hem ring and
+  a notch under the belt, in game. Read in slot order, 1.0.0.3's packed table gives every row the nearest particle first (13 mm, at
+  most 26); read in vertex order the same table would be up to 496 mm off.
+- Skirbie's Toolkit-made visuals don't list the proxy in `Objects` (its index follows theirs); vanilla's list it.
+- Evidence: `bg3outfits/cloth.py` (`slots`, `closest_vertices`); `test_closest_vertices_rows_follow_the_simulated_slots`; ignored `temp/poodle/cloth_*.py`, `table_check.py`
+- Status: open
+
+### 2026-11-25 · Tooling · Decode a format on every sample there is, not on two
+The first table rule was read from two garments, Robe_D and Padded_A_1. The robe's rows fit vertex order, and that rule breaks on any
+mesh whose pinned vertices come first, as ours do. The padded one's 85-98% was a miss to explain, not a rounding error. Extract all the samples in
+the game and in the mods at hand (420 here) and count the exact matches; a rule under 100% on its own sample is still wrong. Then look
+at the shapes the samples don't cover.
+- Evidence: the entry above
+- Status: open
+
+### 2026-11-25 · Tooling · Read a GR2 as stored through LSLib.dll
+Divine's glTF keeps the GR2's vertex and triangle order (957 of 957 meshes compared), so a table can be checked on the glTF. To be
+sure, LSLib.dll reads the GR2 itself from pwsh (`Add-Type` with C# on `LSLib.Granny.GR2Utils.LoadModel`): load LSLibNative.dll and
+granny2.dll first with `NativeLibrary.Load`, set the current directory and `APP_CONTEXT_BASE_DIRECTORY` to
+`tools/external/lslib/Packed/Tools`, and pass `-nowarn:CS1701,CS1702`. Mesh names repeat within a file: choose by the index in the
+`ObjectID` (`<GR2>.<mesh>.<index>`).
+- Evidence: ignored `temp/poodle/gr2dump.ps1`, `order_check.py`
+- Status: open
+
+### 2026-11-25 · Cloth · Mods raise the spring to keep whole bodies in shape
+In the 78 studied visuals with `ClothParams`, plain skirts and cloaks use spring 25-30 (vanilla's) or 100, dresses that must keep a
+form use 225 with damping 75 (Scarlet, Loveless), 500/200, and simulated *naked bodies and bodices* use 1000 with damping 500,
+stiffness frequency 1 and `AnimInfluenceMultiplier` 0.1-0.5. A body only keeps its form if the spring pulls each vertex to its
+skinned place, so the earlier inference looks right; our own in-game test comes with the Sock Hop skirt. The Maid skirt uses spring
+100 directly on the visible mesh, with no proxy.
+- Evidence: `reference/game/mods-lsx/{eqlngerie,qmdrss,CHAR_MaidDress}`
+- Status: open
+
+### 2026-11-25 · Reference · How Queen's Garments makes heels: a reshaped lower leg on the shin bone
+Skirbie's "Queen's Garments" (`EQLngerie`, installed; extracted to the ignored `reference/game/mods/eqlngerie`) redraws the leg from
+the knee down. One shared piece, `HUM_F_NKD_Feet_Heels` (3,392 triangles, vanilla skin material `5e46e917`, every vertex on
+`Knee_L`/`Knee_R` alone), is listed beside the shoe for the Cyber Bunny, Seductress, Crimson Wings and Bifrost footwear. Pillar,
+Scarlet, Primrose and Loveless carry their own. All mask `feet`, `shins` and `knees`. The heel's skin is lifted 8.0-8.6 cm over the
+ball, the slimmest point moves up from z 0.13 to 0.22-0.24 (Loveless 0.17), the calf above it slims (z 0.28: vanilla 91 x 105 mm,
+shared piece 66 x 84, Scarlet 63 x 81, Loveless 87 x 101), and from about z 0.40 up it is the vanilla leg. Tieflings get a copy with
+their own skin material (`b3b205a0`). The Greco-Roman sandals need this; a shoe with a sock doesn't, unless the calf above the sock
+has to slim: the poodle sheet's is about 75 x 93 mm at z 0.28 (5 mm a pixel), halfway between vanilla's and Scarlet's.
+- Evidence: ignored `temp/poodle/heels.py`, `cmp2.py`, `leg-options.png`; `reference/game/mods-lsx/eqlngerie`
+- Status: open
+
+### 2026-11-25 · Planning · A heeled shoe over a sock needs no skin piece, only a choice of what the shoe follows
+The skeleton's ankle joint stays 7.3 cm up, so a heel can't raise the character. A drawn 10 cm heel on a 2.8 cm platform still fits
+HUM_F as drawn (scaled to a 25 cm shoe): the leg's skin above the `feet` region (z 0.10 up) lies inside the drawn sock and shoe in
+side view, and the raised ankle falls where her leg is narrowest (54 x 77 mm at z 0.14). Only a bare, open shoe needs the posed-leg
+skin piece of Serenity and the Queen heels. The cost is motion, because the joint sits in the shoe's shank, 8 cm below the drawn
+ankle. Worst point under the ground, in the game's loops with the foot down, bare foot / sole on the foot / 80% shin and tilted
+3 degrees / all on the shin: idle -3 / -2 / -5 / -16 mm, walk -17 / -18 / -24 / -22, run -14 / -11 / -33 / -47, sprint
+-20 / -24 / -40 / -52. With the sole on the foot the heel cup squashes to x0.44 at push-off and the shoe loses its shape. At 80%
+it keeps it, and the cup slides 3 mm on the leg in idle, 16 at most in the walk [measured in the side plane, not in game].
+- Evidence: ignored `temp/poodle/heel.py`, `tilt.py`, `fig.py`, `heel-fit.png`; `docs/third-party-mod-study.md`, "A heeled shoe"
+- Status: open
+
+### 2026-11-25 · Planning · A full flared skirt swallows the idle hands; measure it before the plan
+In HUM_F's standing idle the fingers hang at x 0.257–0.287, z 0.84, and the wrists at x 0.24–0.26, z 0.97 [measured]. The poodle
+skirt sheet, scaled to the body from waist to knee (5.0 mm a pixel), is 690 mm wide and 431 deep at finger height and 567 mm wide at
+the wrists. Read as an ellipse, its edge lies 36–78 mm outside the right hand's fingers, and between 55 mm outside and 12 mm inside
+the left hand's, which hangs further forward [measured]. The idle doesn't limit the depth. In the sprint a knee comes 0.45 m
+forward, twice the drawn skirt's half depth (0.23). The one flared skirt measured in the studied mods, the Maid Dress's, stops at z 0.87,
+above the fingers. As with wide trousers, start such a skirt with a block-out in the game's loops.
+- Evidence: `tools/anim_poses.py` on `reference/game/anims/HUM_F_*`; the sheet "Retro Poodle Girl"; `HUM_F_ARM_Maid_Skirt.GR2`
+- Status: open
+
+### 2026-11-25 · Cloth · Vanilla swings a dense garment with a coarse mesh, and a spring setting may hold its shape
+Robe_D's body (2,262 vertices) has a 373-vertex proxy, and Padded_A_1's (8,400) one of 318. `ClothProxyMapping` has the proxy
+as `MapKey` with a `MapValue` node under it, per LOD, so vanilla cloth has LODs. Each proxy has a `ClothParams` node, named by its
+ObjectID. The 452 in `HumanArmor.lsx` differ mainly in `AnimDriveSpringForce` (20–200, most 25 or 50), stiffness frequency,
+damping and inertia; linear and bending stiffness are 1 on all. By its name the spring pulls the cloth to its skinned shape,
+so it could hold a skirt's flare [inference, untested]. Our builder writes no `ClothParams` and no proxy.
+- Evidence: `reference/game/HumanArmor.lsx`; `reference/game/vanilla/cloth/`; `bg3outfits/assets.py` (`ClothProxyMapping`)
+- Status: open
+
 ### 2026-11-25 · Game data · The strong female body is Body Type 3 in the game's creator, not 2
 The character creator's buttons read 1 Female, 2 Male, 3 FemaleStrong, 4 MaleStrong: `BodyTypeTemplate` in `CCLib_k.xaml` gives
 each button its body as `CommandParameter` and its number as `Tag`, and `ChoiceButtonTemplate` draws the Tag as the button's

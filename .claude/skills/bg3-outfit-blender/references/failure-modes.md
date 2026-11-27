@@ -33,7 +33,6 @@ Where each fact comes from:
 | Dark crumples, slits or flicker | Inward-facing or self-intersecting faces. Layers less than about 1 mm apart. Cloth sunk into a hollow | Run `check_garment.py`. Remodel cleanly, keep layer gaps, bridge hollows (cleavage, seat cleft, underbust) | repo |
 | Torn sides after bridging | A bridging span grabbed side-facing cloth | Limit spans to forward-facing cloth near the centre line | repo |
 | Seat or legs come through a skirt in the idle stance | Skirt weighted to the spine at waistband height | Weights from the body beneath, smoothed across the panel. Test the pelvis-tilt, twist and contrapposto poses | repo |
-| Front panel clips into the lap when sitting | Rigid panel weights across the hip crease | Partly accepted on Primal Furs. Blend thigh influence near the hips, test the `sit` pose | repo |
 | Bare skin shows between garments (an ankle gap) | Mesh gap, or a mask hiding body the mesh doesn't cover | Close the gap. Mask only the regions the mesh covers | repo, UM |
 | Body hidden but nothing drawn there | `mask_slots` lists a region the garment doesn't cover | Drop that slot | UM |
 | Spiky or exploding vertices when animated | More than 4 influences (Divine drops the extras), or weights not normalized | Limit Total 4, then Normalize All. The check script fails on both | UM, wiki |

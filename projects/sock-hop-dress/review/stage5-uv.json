@@ -1,0 +1,219 @@
+{
+ "size": 4096,
+ "margin_px": 16,
+ "density_relative": {
+  "top": 1.0,
+  "collar": 1.0,
+  "belt": 1.0,
+  "buckle": 0.6,
+  "skirt": 1.0,
+  "petticoat": 0.5,
+  "bloomers": 0.5,
+  "badge": 4.0
+ },
+ "pieces": {
+  "SH_Top": {
+   "region_seams": 100,
+   "underarm_seams": [
+    [
+     0.15,
+     -0.028,
+     1.396,
+     15
+    ],
+    [
+     -0.15,
+     -0.028,
+     1.396,
+     15
+    ]
+   ],
+   "oriented": {
+    "rotated": 2,
+    "kept": 0
+   },
+   "oriented_L": {
+    "rotated": 1,
+    "kept": 0
+   },
+   "oriented_R": {
+    "rotated": 1,
+    "kept": 0
+   },
+   "islands": 4,
+   "unflip_moves": 0,
+   "flipped_after": 0
+  },
+  "SH_Collar": {
+   "region_seams": 0,
+   "lengthwise": {
+    "edges": 220,
+    "mean_mm": 1.4,
+    "max_mm": 2.1,
+    "at": [
+     0.0,
+     -0.109,
+     1.44
+    ]
+   },
+   "oriented": {
+    "rotated": 0,
+    "kept": 1
+   },
+   "islands": 1,
+   "unflip_moves": 0,
+   "flipped_after": 0
+  },
+  "SH_Belt": {
+   "region_seams": 0,
+   "lengthwise": {
+    "edges": 160,
+    "mean_mm": 1.6,
+    "max_mm": 2.3,
+    "at": [
+     0.0,
+     0.13,
+     1.206
+    ]
+   },
+   "strip": {
+    "rows": 160,
+    "columns": 20,
+    "length_mm": 692,
+    "width_mm": 126.5,
+    "along_ratio": [
+     0.968,
+     1.038
+    ]
+   },
+   "oriented": {
+    "rotated": 5,
+    "kept": 1
+   },
+   "islands": 6,
+   "unflip_moves": 0,
+   "flipped_after": 0
+  },
+  "SH_Buckle": {
+   "region_seams": 0,
+   "islands": 51,
+   "unflip_moves": 0,
+   "flipped_after": 0
+  },
+  "SH_Skirt": {
+   "region_seams": 0,
+   "centre_back_79": 29,
+   "centre_back_80": 29,
+   "oriented": {
+    "rotated": 2,
+    "kept": 0
+   },
+   "islands": 2,
+   "unflip_moves": 0,
+   "flipped_after": 0
+  },
+  "SH_Bloomers": {
+   "region_seams": 108,
+   "cut_edges": 46,
+   "oriented": {
+    "rotated": 3,
+    "kept": 0
+   },
+   "islands": 3,
+   "unflip_moves": 14,
+   "flipped_after": 0
+  }
+ },
+ "groups": {
+  "top": {
+   "area_cm2": 2485.4,
+   "texels_per_m": 2499,
+   "face_density_p5": 0.89,
+   "face_density_p95": 1.07
+  },
+  "collar": {
+   "area_cm2": 1125.7,
+   "texels_per_m": 2499,
+   "face_density_p5": 0.94,
+   "face_density_p95": 1.08
+  },
+  "belt": {
+   "area_cm2": 891.9,
+   "texels_per_m": 2498,
+   "face_density_p5": 0.97,
+   "face_density_p95": 1.02
+  },
+  "badge": {
+   "area_cm2": 26.3,
+   "texels_per_m": 10012,
+   "face_density_p5": 0.99,
+   "face_density_p95": 1.01
+  },
+  "buckle": {
+   "area_cm2": 40.6,
+   "texels_per_m": 1499,
+   "face_density_p5": 0.92,
+   "face_density_p95": 1.07
+  },
+  "skirt": {
+   "area_cm2": 8307.0,
+   "texels_per_m": 2499,
+   "face_density_p5": 0.98,
+   "face_density_p95": 1.05
+  },
+  "petticoat": {
+   "area_cm2": 8307.0,
+   "texels_per_m": 1249,
+   "face_density_p5": 0.98,
+   "face_density_p95": 1.05
+  },
+  "bloomers": {
+   "area_cm2": 3534.2,
+   "texels_per_m": 1249,
+   "face_density_p5": 0.94,
+   "face_density_p95": 1.1
+  }
+ },
+ "fill_percent": 60.3,
+ "left_overlap_cells": 0,
+ "zero_area_faces": 0,
+ "flipped_faces_left": 0,
+ "flipped_triangles_left": 0,
+ "flipped_right": 0,
+ "loops_outside_0_1": 0,
+ "overlap_pairs": [],
+ "stretched_islands": [],
+ "pack": {
+  "islands": 67,
+  "outline_triangles": 4048,
+  "scale": 0.61,
+  "scale_spread": 0.0001,
+  "seconds": 4.1
+ },
+ "badge": {
+  "faces": 64,
+  "scale": 4.0,
+  "from_centre_px": [
+   3688.266,
+   3142.357
+  ],
+  "to_centre_px": [
+   3660.392,
+   370.833
+  ],
+  "size_px": [
+   384.8,
+   685.7
+  ],
+  "centres_x_mm": [
+   -32.4,
+   32.4
+  ],
+  "centres_z_mm": [
+   1220.9,
+   1249.6
+  ],
+  "middle_z_mm": 1235.3,
+  "rest_unchanged": true
+ }
+}

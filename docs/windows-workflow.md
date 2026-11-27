@@ -270,7 +270,7 @@ tried it:
   cape's over about 65 cm. Their visible LOD0 meshes are painted 0 or 255 only. The builder then lists each
 mesh in the visual's `Objects` as `<GR2>.<mesh>.<index>` and names each cloth
 mesh in a `ClothProxyMapping`, as Tasha's Cauldron's Deathstalker does
-(`third-party-mod-study.md`). `tools/export_dorothy.py` is the worked example,
+(`third-party-mod-study.md`; stiffer cloth and coarse meshes are under "Cloth settings and proxies" below). `tools/export_dorothy.py` is the worked example,
 and `check_garment.py --cloth` checks the paint. Put the
 export in `art/mesh/HUM_F.glb` or `HUM_F.gr2`. `.gltf` with its `.bin` buffers and
 `.dae` are also accepted by the builder. For GLB, use Blender's glTF exporter with
@@ -308,6 +308,52 @@ mesh at the distance where the level starts and at 2.2 m, and the third writes t
 `review/lods.json`. Run it after every export, which writes the close-up meshes only. The method is in
 `scripts/lodlib.py`'s docstring, its settings in `make_lods.py`'s. The levels' tolerances are in
 millimetres; half a pixel at 4K (2160 lines, 30° lens) is 0.75 mm at 6 m, 1.5 mm at 12 m and 3 mm at 25 m [mine].
+
+**Cloth settings and proxies** (read from the local game's `HumanArmor.lsx`, its GR2s and the studied mods,
+2026-11-25). Settings on a directly simulated mesh work in game (Sock Hop tests 1.0.0.1-1.0.0.3, skirt B1). Proxies from this
+builder work in game, but the three skirts on them clipped where B1, simulated as drawn, didn't (1.0.0.3); why isn't known. A cloth mesh needs neither: Dorothy's tails have
+none, and the game simulates the drawn mesh with its own defaults.
+- `art/cloth.json` sets a mesh's `ClothParams`: `{"meshes": {"Skirt": {"AnimDriveSpringForce": 225,
+  "AnimDriveDampingForce": 75}}}` is for the cloth mesh whose name ends in `_Skirt`. The builder writes all 38
+  parameters, Robe_D's values with those changed (`bg3outfits/cloth.py` `DEFAULTS`), and refuses an unknown name,
+  a wrong type or a mesh that isn't cloth.
+- `AnimDriveSpringForce` pulls each particle back to where skinning puts it, which is what keeps a form. Robe_D has
+  50. Studied mods use 25-30 for plain skirts and cloaks, 100 for the Maid's skirt, 225 with damping force 75 and
+  stiffness frequency 350 for dresses that keep a shape, and 500/200 or 1000/500 for whole simulated bodies. For the
+  full Sock Hop skirt the user first picked 100 with stiffness frequency 100, damping 0.015 and linear stiffness 5 on a
+  coarse mesh ("Movement looks perfect and natural", 1.0.0.1), and later a stiffer cloth (below), its weights on the pelvis with some thigh at the hem. `AnimDriveDampingForce` is
+  0 on most garments and 25-200 on the game's stiff robes and dresses, but 5, 15 and 50 at spring 100 looked the same as 0 in game
+  (1.0.0.6, 1.0.0.7). Spring 500 with force 200 is visibly stiffer (1.0.0.8). The user's pick for the Sock Hop
+  skirt: spring 500, damping force 500, `Damping` .10 (1.0.0.10, "B9 Blue is it"; handbook, 2026-11-25).
+- The game simulates the red vertices and two triangle rings round them, and the body's colliders push all of those out to their surface. Whatever lies within two rings of
+  a red vertex must be outside the colliders at rest: HUM_F's ball at `Spine1_M` stands 7 cm off the small of the back (the rear shelf of Sock Hop 1.0.0.3 and 1.0.0.4). Measure the
+  skirt's rest shape against the body's set and hold it down to where it clears; the held part takes the skin's weights but not the thighs' (handbook, 2026-11-25).
+- Paint of the game's skirts (102 proxies read): graded, free from z 1.08, half at 1.0, wholly from 0.87; the drawn mesh is
+  0 or 1 and starts where the proxy's red is about a quarter. Blue paint is 0.5 in a third of them; its use isn't known here.
+- A **proxy** is a coarse mesh that the game simulates and doesn't draw, and that moves a dense one. Put it in the
+  same GLB, after every drawn mesh, named `<visible mesh>_Proxy`, skinned and painted like it (graded paint is
+  usual on a proxy; the visible mesh is 0 or 1; on the Sock Hop dress a proxy graded over 12 cm under the held edge made the edge
+  "less noticeable" in the run than paint at once, 1.0.0.17, and of 12, 20 and 30 cm the user took 30, which reaches 1 only
+  near the rear hem, 1.0.0.18), and set both `ls_properties.cloth` and `ls_properties.cloth_physics`.
+  Queen's Garments puts its proxy last. The game gives the visual's Objects to the GR2's meshes in turn, and the
+  proxy has none: Sock Hop 1.0.0.14's thigh skin, after the proxy, drew with the dress's material. The builder refuses
+  a drawn mesh after a proxy.
+  A proxy can also move a lining with its outer layer: Queen's Garments' dress lining (0.3 mm inside) and the Sock Hop
+  petticoat (3 mm inside, the proxy being the skirt's outside alone) follow the outer layer's particles and can't come
+  through it, as two simulated sheets did (handbook, 2026-11-25).
+  The visible mesh is flagged Cloth only. `cloth.json` names the visible mesh's ending either way.
+- The builder leaves the proxy out of `Objects` (as Toolkit-made mods do; vanilla lists it), keys `ClothProxyMapping` by
+  the proxy and lists the visible mesh under it with a `ClosestVertices` table: base64 of zlib of little-endian
+  uint16s, three a row, `NbClosestVertices` of them in all.
+  - A row for each visible vertex within two triangle rings (neighbours by position) of a red one, N in all. The game
+    moves those vertices to the front: row i is for vertex i when it is one of them, and otherwise for the next one
+    behind place N (`slots`). Plain vertex order is wrong on a mesh that starts with pinned vertices: Sock Hop
+    1.0.0.2's hem was flung out in game. Right on 419 of 420 stored tables (handbook, 2026-11-25).
+  - Particles are the proxy's vertices welded by position, over the triangles wholly within two rings of a red
+    vertex, numbered as they first appear in its triangle list. Their numbers are 16 bits.
+  - Each row is the three nearest particles, nearest first; by inverse squared distance a share under 0.1 is dropped
+    and written 65535. The builder repeats 25,106 of 25,114 rows of 29 Toolkit-made tables.
+- Not supported: distance versions of a cloth mesh, or several drawn meshes on one proxy.
 
 **Cloth colliders** (read from the local game's character banks on 2026-11-19;
 tested in game with Dorothy since 1.0.0.10). A `ClothColliderBank` resource lists `Spheres`, each on a
@@ -348,6 +394,12 @@ collider in `ClothColliderResourceID`.
   `tools/preview_dorothy_cloth.py colliders=fitted` previews it. Since
   Dorothy 1.0.0.10 its arm capsules keep the shoulder tails out of the arms in
   game.
+- The body set leaves the outer buttock bare in a deep crouch (8 mm in the sneak
+  pose, 28 sitting on the ground, measured over 17 animations), and a simulated
+  skirt shows that skin (Sock Hop 1.0.0.1). Don't add capsules there: 1.0.0.2's made
+  the run and the sneak walk clip more in game (cause not known). Put under the skirt a
+  layer that stays inside the body's set, its weights leaning on the thigh (`tools/cloth_cover.py`
+  measures it; in game, no clipping over it on the skirt simulated as drawn, 1.0.0.3).
 
 Default `bodies` requires HUM_F and HUM_M once any custom mesh is present. Available
 body prefixes are HUM_F/M/FS/MS, GTY_F/M, DWR_F/M, HFL_F/M, GNO_F/M, DGB_F/M and HRC_F.
@@ -470,7 +522,7 @@ contrast, than a preview that decodes the PNG as sRGB. Every approved outfit was
 builder: it would darken all of them. The user's comparison of the two previews with the game is still open.
 
 An optional `art/material.json` configures `shader`, `normal_encoding`, `colors`,
-`mask_slots`, `vertex_color_mask` and `glass_suffix`. `vertex_color_mask: true` writes
+`mask_slots`, `vertex_color_mask`, `glass_suffix` and `skin_suffix`. `vertex_color_mask: true` writes
 `SupportsVertexColorMask` True. Set it when the mesh carries COLOR_0 hide codes for
 other items to act on, such as G = 20 under the boot line for footwear's `Pants` slot
 ([garment hide regions](outfit-art-workflow.md#garment-hide-regions-pants)). The build
@@ -512,6 +564,19 @@ says how the lens draws [read from the `Base_Glass_Simple` DXBC]: it is blended,
 BM alpha plus 2 x (1 - N.V)^GlassFresnel (3), so it thickens toward grazing angles; what
 is under 0.5 solid leaves no depth. Back faces are culled, so a lens needs a front and a
 back sheet.
+
+`skin_suffix` gives an item a piece of bare skin, such as a reshaped lower leg above a
+heeled shoe. With `"skin_suffix": "_Skin"`, every mesh in the GLB whose name ends in `_Skin`
+draws on the material of the body it's worn on, so it should take the character's own skin,
+as the shared leg piece of Queen's Garments does; mask the region it replaces. Make it from
+the local body's own triangles with the body's UVs, and cut it where the hide regions end:
+on HUM_F every triangle belongs to exactly one region (`feet` 150, `shins` 36, `knees` 15,
+`thighs` 185 in COLOR_0's green), so the cut is clean. Keep the outer edge's vertices, weights
+and normals, and don't split its edges: a midpoint there leaves the thigh's edge once the knee
+bends. Such a mesh is derived from Larian's, so its GLB stays out of Git. The builder knows
+HUM_F's material only (`SKIN_MATERIALS` in `bg3outfits/material.py`); it refuses another body,
+a suffix no mesh ends in, cloth skin and an item that is all skin. In game the Sock Hop test's
+lower leg "looks great" (the user, 1.0.0.1, on an elf); other bodies that use a HUM_F fit are unseen.
 
 ## Build, inspect and deploy
 

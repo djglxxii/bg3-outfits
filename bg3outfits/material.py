@@ -22,15 +22,19 @@ SHADERS = {"CHAR_BASE": False, "CHAR_BASE_AlphaTest": True, "CHAR_BASE_AlphaTest
 # see-through lens is its own mesh on its own material, with alpha in the base colour and no dye channel.
 GLASS_SHADER = "Public/Shared/Assets/Materials/Base/Base_Glass_Simple.lsf"
 GLASS_MATERIAL_TYPE = 27
+# The vanilla material a naked body is drawn on, by body (HUM_F_NKD_Body_A's, read from the local VisualBank). A bare-skin
+# mesh of an item (a reshaped leg under a shoe) uses it, so it takes the character's own skin.
+SKIN_MATERIALS = {"HUM_F": "5e46e917-0c94-44ae-a41e-96428aa5ea32"}
 
 
 def settings(project: Path) -> dict:
     path = project / "art/material.json"
     if not path.is_file():
         return {"normal_encoding": "rg", "colors": {}, "mask_slots": [], "shader": "CHAR_BASE",
-                "vertex_color_mask": False, "glass_suffix": None}
+                "vertex_color_mask": False, "glass_suffix": None, "skin_suffix": None}
     data = json.loads(path.read_text(encoding="utf-8-sig"))
-    if set(data) - {"normal_encoding", "colors", "mask_slots", "shader", "vertex_color_mask", "glass_suffix"}:
+    if set(data) - {"normal_encoding", "colors", "mask_slots", "shader", "vertex_color_mask", "glass_suffix",
+                  "skin_suffix"}:
         raise ValueError("Unknown art/material.json fields")
     # True: the mesh carries COLOR_0 hide codes that other items' mask slots act on, as vanilla
     # trousers paint G = 20 under the boot line for footwear's Pants slot.
@@ -38,10 +42,14 @@ def settings(project: Path) -> dict:
     if type(data["vertex_color_mask"]) is not bool:
         raise ValueError("vertex_color_mask must be true or false")
     # "glass_suffix": "_Lens": the meshes whose names end in it are glass, on their own Glass_BM/NM/PM textures.
-    data.setdefault("glass_suffix", None)
-    if data["glass_suffix"] is not None and (
-            not isinstance(data["glass_suffix"], str) or not re.fullmatch(r"_[A-Za-z0-9]+", data["glass_suffix"])):
-        raise ValueError("glass_suffix must be an underscore and letters or digits, like _Lens")
+    # "skin_suffix": "_Skin": the meshes whose names end in it are bare skin, on the body's own material.
+    for field, example in (("glass_suffix", "_Lens"), ("skin_suffix", "_Skin")):
+        data.setdefault(field, None)
+        if data[field] is not None and (
+                not isinstance(data[field], str) or not re.fullmatch(r"_[A-Za-z0-9]+", data[field])):
+            raise ValueError(f"{field} must be an underscore and letters or digits, like {example}")
+    if data["glass_suffix"] and data["glass_suffix"] == data["skin_suffix"]:
+        raise ValueError("glass_suffix and skin_suffix must differ")
     data.setdefault("shader", "CHAR_BASE")
     if data["shader"] not in SHADERS:
         raise ValueError("shader must be one of: " + ", ".join(SHADERS))

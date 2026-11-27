@@ -1,0 +1,462 @@
+{
+ "note": "Stage 4 pose check of the Sock Hop dress (tools/check_sock_hop_dress_poses.py), 2026-11-25; worst per piece over 99 poses, against rest",
+ "worst": {
+  "arms SH_Skirt": {
+   "pairs": 140,
+   "mm": null,
+   "pose": "run-0.10"
+  },
+  "baseline bare_thighs/body": {
+   "pairs": 119,
+   "mm": 19.8,
+   "pose": "crouch"
+  },
+  "between SH_Skirt/SH_Bloomers": {
+   "pairs": 120,
+   "mm": 18.8,
+   "pose": "crouch"
+  },
+  "between SH_Skirt/SH_Thigh_Skin": {
+   "pairs": 15,
+   "mm": 18.1,
+   "pose": "crouch"
+  },
+  "between SH_Top/SH_Collar": {
+   "pairs": 541,
+   "mm": null,
+   "pose": "arms-forward-90"
+  },
+  "body SH_Bloomers": {
+   "pairs": 15,
+   "mm": 14.8,
+   "pose": "sprint-0.80"
+  },
+  "body SH_Collar:arm": {
+   "pairs": 230,
+   "mm": 17.2,
+   "pose": "arms-forward-90"
+  },
+  "body SH_Thigh_Skin": {
+   "pairs": 109,
+   "mm": 19.8,
+   "pose": "crouch"
+  },
+  "body SH_Top:arm": {
+   "pairs": 112,
+   "mm": 14.4,
+   "pose": "idle-5.00"
+  },
+  "body SH_Top:side": {
+   "pairs": 262,
+   "mm": 11.8,
+   "pose": "arms-forward-90"
+  },
+  "body SH_Top:sleeve": {
+   "pairs": 136,
+   "mm": 2.2,
+   "pose": "arms-forward-90"
+  },
+  "body SH_Top:torso": {
+   "pairs": 12,
+   "mm": 0.0,
+   "pose": "arms-forward-90"
+  },
+  "self SH_Bloomers": {
+   "pairs": 113,
+   "mm": null,
+   "pose": "sit"
+  },
+  "self SH_Collar": {
+   "pairs": 184,
+   "mm": null,
+   "pose": "arms-forward-90"
+  },
+  "self SH_Thigh_Skin": {
+   "pairs": 39,
+   "mm": null,
+   "pose": "sprint-0.40"
+  },
+  "self SH_Top": {
+   "pairs": 271,
+   "mm": null,
+   "pose": "arms-forward-90"
+  }
+ },
+ "stretch": {
+  "SH_Top": {
+   "p1": 0.66,
+   "p99": 1.95,
+   "max": 4.86,
+   "pose": "arms-up-100"
+  },
+  "SH_Collar": {
+   "p1": 0.55,
+   "p99": 1.69,
+   "max": 1.85,
+   "pose": "arms-forward-90"
+  },
+  "SH_Belt": {
+   "p1": 0.81,
+   "p99": 1.18,
+   "max": 1.24,
+   "pose": "sprint-1.10"
+  },
+  "SH_Buckle": {
+   "p1": 1.0,
+   "p99": 1.0,
+   "max": 1.0,
+   "pose": "rest"
+  },
+  "SH_Skirt": {
+   "p1": 0.8,
+   "p99": 1.22,
+   "max": 1.5,
+   "pose": "spine-forward-25"
+  },
+  "SH_Bloomers": {
+   "p1": 0.51,
+   "p99": 2.18,
+   "max": 7.14,
+   "pose": "sprint-1.10"
+  },
+  "SH_Thigh_Skin": {
+   "p1": 0.63,
+   "p99": 1.75,
+   "max": 3.31,
+   "pose": "sprint-0.40"
+  },
+  "bare_thighs": {
+   "p1": 0.56,
+   "p99": 1.73,
+   "max": 3.31,
+   "pose": "sprint-0.40"
+  }
+ },
+ "inside_colliders_least_mm": {
+  "SH_Bloomers": {
+   "0.79-0.86": {
+    "mm": 11.9,
+    "anim": "sneak_end"
+   },
+   "0.86-0.91": {
+    "mm": 10.2,
+    "anim": "walk"
+   },
+   "0.91-0.96": {
+    "mm": -3.7,
+    "anim": "sit_ground"
+   },
+   "0.96-1.01": {
+    "mm": 6.6,
+    "anim": "walk"
+   },
+   "1.01-1.06": {
+    "mm": 9.4,
+    "anim": "walk"
+   },
+   "1.06-1.14": {
+    "mm": 4.8,
+    "anim": "pick_up"
+   }
+  },
+  "SH_Thigh_Skin": {
+   "0.79-0.86": {
+    "mm": 18.3,
+    "anim": "flowers"
+   },
+   "0.86-0.91": {
+    "mm": 26.0,
+    "anim": "inspect"
+   }
+  },
+  "body": {
+   "0.79-0.86": {
+    "mm": 14.2,
+    "anim": "inspect"
+   },
+   "0.86-0.91": {
+    "mm": -0.7,
+    "anim": "sit_ground"
+   },
+   "0.91-0.96": {
+    "mm": -25.5,
+    "anim": "sit_ground"
+   },
+   "0.96-1.01": {
+    "mm": -28.4,
+    "anim": "sit_ground"
+   },
+   "1.01-1.06": {
+    "mm": -21.4,
+    "anim": "sit_ground"
+   },
+   "1.06-1.14": {
+    "mm": -2.0,
+    "anim": "inspect"
+   }
+  }
+ },
+ "through_skirt_front_mm": {
+  "now": {
+   "sneak": {
+    "SH_Bloomers": [
+     13.7,
+     27,
+     "0.0",
+     [
+      -0.087,
+      0.087,
+      0.875
+     ]
+    ],
+    "SH_Thigh_Skin": [
+     0.0,
+     0,
+     null
+    ]
+   },
+   "sneak_start": {
+    "SH_Bloomers": [
+     8.1,
+     12,
+     "0.4",
+     [
+      -0.132,
+      0.088,
+      0.906
+     ]
+    ],
+    "SH_Thigh_Skin": [
+     0.0,
+     0,
+     null
+    ]
+   },
+   "sneak_walk": {
+    "SH_Bloomers": [
+     0.0,
+     0,
+     null
+    ],
+    "SH_Thigh_Skin": [
+     0.0,
+     0,
+     null
+    ]
+   },
+   "sprint": {
+    "SH_Bloomers": [
+     22.1,
+     9,
+     "0.2",
+     [
+      -0.085,
+      0.085,
+      0.843
+     ]
+    ],
+    "SH_Thigh_Skin": [
+     0.0,
+     0,
+     null
+    ]
+   },
+   "run": {
+    "SH_Bloomers": [
+     0.7,
+     16,
+     "0.8",
+     [
+      0.106,
+      -0.113,
+      1.037
+     ]
+    ],
+    "SH_Thigh_Skin": [
+     0.0,
+     0,
+     null
+    ]
+   },
+   "walk": {
+    "SH_Bloomers": [
+     0.0,
+     0,
+     null
+    ],
+    "SH_Thigh_Skin": [
+     0.0,
+     0,
+     null
+    ]
+   },
+   "pick_up": {
+    "SH_Bloomers": [
+     25.5,
+     36,
+     "0.0",
+     [
+      0.053,
+      0.062,
+      0.847
+     ]
+    ],
+    "SH_Thigh_Skin": [
+     0.0,
+     0,
+     null
+    ]
+   },
+   "assist": {
+    "SH_Bloomers": [
+     23.7,
+     38,
+     "0.6",
+     [
+      0.181,
+      0.03,
+      0.875
+     ]
+    ],
+    "SH_Thigh_Skin": [
+     0.0,
+     0,
+     null
+    ]
+   }
+  },
+  "rough_test_approved": {
+   "sneak": {
+    "SH_Bloomers": [
+     35.3,
+     25,
+     "0.0",
+     [
+      -0.093,
+      0.086,
+      0.934
+     ]
+    ],
+    "SH_Thigh": [
+     0.0,
+     0,
+     null
+    ]
+   },
+   "sneak_start": {
+    "SH_Bloomers": [
+     27.5,
+     12,
+     "0.4",
+     [
+      -0.093,
+      0.086,
+      0.934
+     ]
+    ],
+    "SH_Thigh": [
+     0.0,
+     0,
+     null
+    ]
+   },
+   "sneak_walk": {
+    "SH_Bloomers": [
+     0.0,
+     0,
+     null
+    ],
+    "SH_Thigh": [
+     0.0,
+     0,
+     null
+    ]
+   },
+   "sprint": {
+    "SH_Bloomers": [
+     47.2,
+     9,
+     "0.2",
+     [
+      -0.056,
+      0.069,
+      0.908
+     ]
+    ],
+    "SH_Thigh": [
+     0.0,
+     0,
+     null
+    ]
+   },
+   "run": {
+    "SH_Bloomers": [
+     12.3,
+     16,
+     "0.8",
+     [
+      0.119,
+      -0.091,
+      1.053
+     ]
+    ],
+    "SH_Thigh": [
+     0.0,
+     0,
+     null
+    ]
+   },
+   "walk": {
+    "SH_Bloomers": [
+     0.0,
+     0,
+     null
+    ],
+    "SH_Thigh": [
+     0.0,
+     0,
+     null
+    ]
+   },
+   "pick_up": {
+    "SH_Bloomers": [
+     30.0,
+     34,
+     "0.0",
+     [
+      0.056,
+      0.069,
+      0.908
+     ]
+    ],
+    "SH_Thigh": [
+     0.0,
+     0,
+     null
+    ]
+   },
+   "assist": {
+    "SH_Bloomers": [
+     34.4,
+     36,
+     "0.6",
+     [
+      0.056,
+      0.069,
+      0.908
+     ]
+    ],
+    "SH_Thigh": [
+     0.0,
+     0,
+     null
+    ]
+   }
+  }
+ },
+ "y2k_tee_idle_mm": {
+  "sleeve": 5.3,
+  "arm": 15.1,
+  "side": 14.1
+ }
+}

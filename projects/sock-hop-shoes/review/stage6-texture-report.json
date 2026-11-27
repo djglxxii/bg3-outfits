@@ -1,0 +1,162 @@
+{
+ "strap_wall_texels": 11046,
+ "back_seam": {
+  "texels": 9481,
+  "stitch_texels": 447
+ },
+ "jersey": {
+  "wale": 1.6,
+  "row": 1.28,
+  "tilt": 5.0,
+  "tone": 0.05,
+  "amp_mm_per_sd": 0.0137
+ },
+ "cuff": {
+  "wales": 102,
+  "row": 1.9,
+  "rib_share": 0.45,
+  "tilt": 9.0,
+  "shade": 0.15,
+  "wale_mm": 2.353,
+  "amp_mm_per_sd": 0.0735,
+  "box_aspect": 6.15,
+  "band_aspect": 6.15
+ },
+ "lace": {
+  "pitch": 14.0,
+  "depth": 3.0,
+  "eye_at": 6.0,
+  "eye_r": 1.5,
+  "eye2_at": 10.5,
+  "eye2_r": 1.0,
+  "mesh_from": 13.5,
+  "mesh_to": 18.5,
+  "mesh": 3.2,
+  "mesh_r": 0.65,
+  "heading": 19.5,
+  "ring": 0.35,
+  "cord": 0.7,
+  "lobes": 30,
+  "pitch_mm": 13.933,
+  "hem_mm": 418,
+  "band_mm": 25.0,
+  "upright": 0.963,
+  "box_aspect": 16.7,
+  "band_aspect": 16.72,
+  "clear_share": 0.1103
+ },
+ "nm_tilt_deg": {
+  "patent": 0.31,
+  "strap_top": 0.26,
+  "lining": 0.75,
+  "sole": 0.12,
+  "tread": 1.0,
+  "buckle": 0.14,
+  "sock": 2.57,
+  "cuff": 7.11,
+  "lace": 12.09
+ },
+ "height_steps": {
+  "patent": 0,
+  "strap_top": 0,
+  "lining": 0,
+  "sole": 0,
+  "tread": 0,
+  "buckle": 0,
+  "sock": 0,
+  "cuff": 0,
+  "lace": 2
+ },
+ "dye": {
+  "Cloth_Tertiary": {
+   "texels": 739575,
+   "tone_mean": 0.832,
+   "target_srgb": null,
+   "source": "the dress's default"
+  },
+  "Leather_Primary": {
+   "texels": 470287,
+   "tone_mean": 0.443,
+   "target_srgb": null,
+   "source": "the dress's default"
+  },
+  "Leather_Secondary": {
+   "texels": 486712,
+   "tone_mean": 0.441,
+   "target_srgb": [
+    0.1,
+    0.1,
+    0.1
+   ],
+   "source": "solved"
+  },
+  "Metal_Primary": {
+   "texels": 3074,
+   "tone_mean": 0.81,
+   "target_srgb": [
+    0.8,
+    0.72,
+    0.64
+   ],
+   "source": "solved"
+  }
+ },
+ "colours_linear": {
+  "Cloth_Tertiary": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "Leather_Primary": [
+   0.0234,
+   0.0234,
+   0.0234
+  ],
+  "Leather_Secondary": [
+   0.0227,
+   0.0227,
+   0.0227
+  ],
+  "Metal_Primary": [
+   0.7747,
+   0.612,
+   0.4712
+  ]
+ },
+ "clear_block_px": {
+  "x": 1888,
+  "y_from_bottom": 1952,
+  "size": 96
+ },
+ "meta": {
+  "back_seam_chains": 1,
+  "back_seam_x_mm": [
+   97.8,
+   100.2
+  ],
+  "back_seam_z_mm": [
+   103.5,
+   164.1
+  ],
+  "boxes": {
+   "sock": [
+    0.20673559606075287,
+    0.004485740326344967,
+    0.631669282913208,
+    0.38750478625297546
+   ],
+   "cuff": [
+    0.1278839409351349,
+    0.8416343927383423,
+    0.5247713327407837,
+    0.9062024354934692
+   ],
+   "lace": [
+    0.11994658410549164,
+    0.7760029435157776,
+    0.9960938096046448,
+    0.8284585475921631
+   ]
+  }
+ }
+}

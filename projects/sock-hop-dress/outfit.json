@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "module": "SockHopDress",
+  "name": "Sock Hop Dress",
+  "author": "djgLXXII",
+  "description": "A pink off-shoulder top with a fluffy white collar, a wide black belt and a black polka-dot circle skirt with a pink poodle.",
+  "version": [
+    1,
+    0,
+    0,
+    24
+  ],
+  "uuid": "fa1d9713-cf75-4ffd-9435-01606a56a2bc",
+  "template_uuid": "bbae86a9-272a-4b2e-9c9b-25c413f51aa1",
+  "display_handle": "ha2c3f98fgfef2g45beg9a88g7f0fbbfe4009",
+  "description_handle": "h55f26e9fg77cbg4070g83f7g754c4604c7f7",
+  "kind": "camp",
+  "slot": "body",
+  "using": "ARM_Camp_Body",
+  "parent_template": "f369f4fa-2da7-4693-a147-16cfaf02bca5",
+  "rarity": "Common",
+  "value": 1,
+  "weight": 1,
+  "armor_class": null,
+  "icon": "Item_ARM_Leather_3",
+  "treasure_table": "TUT_Chest_Potions",
+  "bodies": [
+    "HUM_F"
+  ]
+}

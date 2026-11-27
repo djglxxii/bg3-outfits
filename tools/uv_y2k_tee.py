@@ -81,19 +81,8 @@ def regions(e):
 
 
 def column(v, want):
-    """The grid column starting at v whose edges lie inside the regions `want`: at each vertex the edge across."""
-    start = [e for e in v.link_edges if len(e.link_faces) == 2 and regions(e) <= want]
-    assert len(start) == 1, f"{len(start)} columns start at {tuple(round(c, 4) for c in v.co)}"
-    e, path = start[0], []
-    while True:
-        path.append(e)
-        v = e.other_vert(v)
-        fe = set(e.link_faces)
-        across = [x for x in v.link_edges if x is not e and len(x.link_faces) == 2 and regions(x) <= want and not (set(x.link_faces) & fe)]
-        if not across:
-            return path, v
-        assert len(across) == 1 and len(path) < 400
-        e = across[0]
+    """The grid column starting at v whose edges lie inside the regions `want` (uvlib.grid_column)."""
+    return ul.grid_column(v, lambda e: regions(e) <= want)
 
 
 seams = {e for e in bm.edges if len(e.link_faces) == 2 and groups[e.link_faces[0].index] != groups[e.link_faces[1].index]}
@@ -142,62 +131,12 @@ bm.faces.ensure_lookup_table()
 uvl = bm.loops.layers.uv.active
 
 
-def straighten(isl):
-    """A grid of quads (a strip with long rows) laid out as a rectangle: each column and each row gets its mean length."""
-    fs = set(isl)
-    idx = {isl[0]: (0, 0)}                       # face -> (row, column); corner order per face kept in `turn`
-    turn = {isl[0]: 0}
-    todo = [isl[0]]
-    while todo:
-        f = todo.pop()
-        r, c = idx[f]
-        ls = list(f.loops)
-        for k in range(4):
-            l = ls[(turn[f] + k) % 4]            # k 0: bottom, 1: right, 2: top, 3: left
-            e = l.edge
-            if e.seam:
-                continue
-            for g in e.link_faces:
-                if g is f or g not in fs or g in idx:
-                    continue
-                d = [(-1, 0), (0, 1), (1, 0), (0, -1)][k]
-                idx[g] = (r + d[0], c + d[1])
-                gl = list(g.loops)
-                j = next(i for i, x in enumerate(gl) if x.edge is e)
-                turn[g] = (j - (k + 2)) % 4      # that edge is the neighbour's opposite side
-                todo.append(g)
-    assert len(idx) == len(fs) and len(set(idx.values())) == len(fs), "not a grid"
-    rows = [r for r, _ in idx.values()]
-    cols = [c for _, c in idx.values()]
-    r0, c0 = min(rows), min(cols)
-    nr, nc = max(rows) - r0 + 1, max(cols) - c0 + 1
-    h = [[] for _ in range(nr)]
-    w = [[] for _ in range(nc)]
-    for f, (r, c) in idx.items():
-        ls = list(f.loops)
-        L = [ls[(turn[f] + k) % 4].edge.calc_length() for k in range(4)]
-        w[c - c0] += [L[0], L[2]]
-        h[r - r0] += [L[1], L[3]]
-    H, W = [0.0], [0.0]
-    for x in h:
-        H.append(H[-1] + sum(x) / len(x))
-    for x in w:
-        W.append(W[-1] + sum(x) / len(x))
-    for f, (r, c) in idx.items():
-        r, c = r - r0, c - c0
-        ls = list(f.loops)
-        for k, (u, v) in enumerate(((W[c], H[r]), (W[c + 1], H[r]), (W[c + 1], H[r + 1]), (W[c], H[r + 1]))):
-            ls[(turn[f] + k) % 4][uvl].uv = Vector((u, v))
-    return dict(rows=nr, columns=nc, length_mm=round(W[-1] * 1000) if W[-1] > H[-1] else round(H[-1] * 1000),
-                width_mm=round(min(W[-1], H[-1]) * 1000, 1))
-
-
 isl = ul.islands(bm, list(bm.faces), uvl)
 info["folded_after_unwrap"] = len(ul.folded_islands(isl, uvl))
 if STRIPS:
     for i in isl:
         if groups[i[0].index] in ("band", "bead"):
-            info.setdefault("strips", []).append(dict(group=groups[i[0].index], **straighten(i)))
+            info.setdefault("strips", []).append(dict(group=groups[i[0].index], **ul.straighten(i, uvl)))
     isl = ul.islands(bm, list(bm.faces), uvl)
 info["oriented"] = ul.orient_islands([i for i in isl if groups[i[0].index] in ("front", "back")], uvl)
 bones = bpy.data.objects["Armature"].data.bones

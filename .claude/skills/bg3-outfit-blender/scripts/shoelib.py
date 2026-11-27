@@ -31,7 +31,7 @@ MM = ml.MM
 SETTINGS = dict(
     REGIONS=None, ZI_CTRL=None, ZB_CTRL=None, XC_CTRL=None, A_CTRL=None, ZT_CTRL=None,
     Y_FOOT_BACK=None, Y_HC=None, Y_TC=None, Y_TIP=None, PT=0.62, PT_H=0.40, HW=4 * MM, HB=8 * MM, NT=2.0, NB=4.0,
-    K_FILLET=0.020, DROP=0.012, SHAFT_OFF=None, Z_TUBE=0.150, K_TUBE=0.006, BULGE_BACK=8 * MM, BULGE_SIDE=2 * MM,
+    K_FILLET=0.020, DROP=0.012, SHAFT_OFF=None, Z_TUBE=0.150, K_TUBE=0.006, TUBE_LOW=0.0, BULGE_BACK=8 * MM, BULGE_SIDE=2 * MM,
     FRONT_FULL=6 * MM, SPINE_FRONT_GAP=0.028, COLS=64, NR=256, RING_STEP_SHAFT=0.012, RING_STEP_FOOT=0.010,
     RING_STEP_ARC_OUT=0.010, TOE_AXIS_DROP=0.015, TOE_STEP=0.008, COLLAR_BACK=None, COLLAR_FRONT=None, TONGUE=0.0,
     TONGUE_W=0.42, TONGUE_P=4.0, TONGUE_LEAN=0.0, COLLAR_FACING=0.008, COLLAR_T=4 * MM, COLLAR_PAD=3 * MM,
@@ -131,6 +131,11 @@ class Solid:
             k = K_TUBE * ml.smoothstep(Z_TUBE, Z_TUBE - 0.015, z)
             h = max(k - abs(f - t), 0.0) / k if k > 0 else 0.0
             f = min(f, t) - h * h * k / 4
+        if TUBE_LOW:
+            # The shaft ends at TUBE_LOW instead of running down to the sole. A heel's ankle stands over the arch: its
+            # column ran down the waist 1.5 mm inside the box's wall, and the fillet blew the two up by 5 mm into a bump
+            # the sole could not sweep round (Sock Hop shoes, 2026-11-26).
+            f = max(f, TUBE_LOW - z)
         return f
 
     @staticmethod

@@ -1,0 +1,12 @@
+{
+  "delivery": "container",
+  "name": "Sock Hop Test Bag",
+  "description": "Open this bag to find the dress and the shoes.",
+  "template_uuid": "6e76fae0-10af-40ff-8657-5ef60f08f74c",
+  "display_handle": "h1143c1d1ga64dg493bgaa71ga1270a3882f6",
+  "description_handle": "h651abb30gaa8cg4c91g8365g8032103f61f6",
+  "items": [
+    "ARM_SockHopDress",
+    "ARM_SockHopShoes"
+  ]
+}

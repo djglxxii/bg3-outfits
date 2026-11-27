@@ -11,6 +11,9 @@ layouts are the boots' own; everything here is not).
   discs along such a cost (`cut_topology` counts a part's boundary loops and Euler characteristic).
 - Unique parts of a mirrored garment (a placket, a buckle): `split_faces` specs (nl, tail); `unflip`,
   `mirror_uvs` and `uv_report` take them.
+- Grids: `grid_column` walks one column of a quad grid (a tube's cut where regions meet, a sleeve's underarm),
+  `grid_loop` one closed loop (the lengthwise cut of a ring already cut across);
+  `straighten` lays a strip of quads out as a rectangle (a neckband, a belt).
 - After unwrapping: `islands`, `folded_islands` (islands that fold over themselves: re-unwrap those;
   `stretch_outliers` also flags uneven density, which is no fold), `scale_islands` (each island to its group's relative texel density, before packing),
   `orient_islands` (the garment's vertical up the map on every island, so weave and knit keep their grain; then
@@ -207,6 +210,45 @@ def disc_cuts(faces, seams, cost, rounds=64):
     return cut, odd
 
 
+def grid_column(v, inside):
+    """The column of a quad grid that starts at vertex v: at each vertex the edge across, never one sharing a face with the
+    edge before. inside(edge) -> True for edges the column may use (both faces in the regions it runs through). Returns
+    (edges, the last vertex); assert that vertex is on the boundary where the cut must reach a free edge. Cut a tube or
+    ring this way, not with a shortest path: a path that tracks a drifting line crosses columns in steps
+    (tools/uv_y2k_tee.py, the sleeves' underarm seams and the neckband's join)."""
+    start = [e for e in v.link_edges if len(e.link_faces) == 2 and inside(e)]
+    assert len(start) == 1, f"{len(start)} columns start at {tuple(round(c, 4) for c in v.co)}"
+    e, path = start[0], []
+    while True:
+        path.append(e)
+        v = e.other_vert(v)
+        fe = set(e.link_faces)
+        across = [x for x in v.link_edges if x is not e and len(x.link_faces) == 2 and inside(x) and not (set(x.link_faces) & fe)]
+        if not across:
+            return path, v
+        assert len(across) == 1 and len(path) < 4000
+        e = across[0]
+
+
+def grid_loop(v, e):
+    """The edge loop of a quad grid from vertex v along edge e: at each vertex the edge across, until it comes back to v or
+    reaches a boundary. Returns the edges. A closed ring (a rolled collar, a belt) cut across at one place still can't be
+    opened by disc_cuts, since both sides of that cut are the same vertices: cut it lengthwise along one of these loops,
+    the one that lies where the cut hides (tools/uv_sock_hop_dress.py: nearest what the ring sits on)."""
+    start, path = v, [e]
+    while True:
+        v = e.other_vert(v)
+        if v is start:
+            return path
+        fe = set(e.link_faces)
+        across = [x for x in v.link_edges if x is not e and not (set(x.link_faces) & fe)]
+        if len(across) != 1:
+            return path
+        e = across[0]
+        path.append(e)
+        assert len(path) < 100000
+
+
 def split_faces(n, spec):
     """(faces laid out, faces mirrored) of a piece with n faces. spec is nl (faces 0..nl-1 laid out, the
     rest their mirrors) or (nl, tail): faces 0..nl-1 and tail..n-1 laid out, nl..tail-1 mirrored. The tail
@@ -243,6 +285,87 @@ def islands(bm, faces, uvl):
     for f in faces:
         out[find(f.index)].append(f)
     return list(out.values())
+
+
+def straighten(isl, uvl, spread=False, fit="mean"):
+    """A UV island that is a grid of quads (a strip with long rows: a neckband, a rolled hem, a belt) laid out as a
+    rectangle: each column and each row gets its mean 3D length. Stitches and ribs stay square and the strip packs
+    thin. Walks the grid from the first face across edges that aren't seams; asserts it is a grid. Returns dict(rows,
+    columns, length_mm, width_mm). The rows of a strip whose edges differ in length (a cone) take their mean, so its
+    long edges are off by half the difference: spread=True adds each row's own length over the laid length along the
+    strip (min, max), so measure it (tools/uv_sock_hop_dress.py's belt and collar).
+    fit="longest" lays the strip at its longest line's length instead: a gathered strip (a lace ruffle, a frill), which is
+    straight cloth drawn in along one edge, keeps its pattern square along that free edge and shows the gathering as
+    compression along the other (the Sock Hop ruffle: its hem 1.36 x the mean, its gathered edge 0.76 x)."""
+    fs = set(isl)
+    idx = {isl[0]: (0, 0)}                       # face -> (row, column); corner order per face kept in `turn`
+    turn = {isl[0]: 0}
+    todo = [isl[0]]
+    while todo:
+        f = todo.pop()
+        r, c = idx[f]
+        ls = list(f.loops)
+        for k in range(4):
+            l = ls[(turn[f] + k) % 4]            # k 0: bottom, 1: right, 2: top, 3: left
+            e = l.edge
+            if e.seam:
+                continue
+            for g in e.link_faces:
+                if g is f or g not in fs or g in idx:
+                    continue
+                d = [(-1, 0), (0, 1), (1, 0), (0, -1)][k]
+                idx[g] = (r + d[0], c + d[1])
+                gl = list(g.loops)
+                j = next(i for i, x in enumerate(gl) if x.edge is e)
+                turn[g] = (j - (k + 2)) % 4      # that edge is the neighbour's opposite side
+                todo.append(g)
+    assert len(idx) == len(fs) and len(set(idx.values())) == len(fs), "not a grid"
+    rows = [r for r, _ in idx.values()]
+    cols = [c for _, c in idx.values()]
+    r0, c0 = min(rows), min(cols)
+    nr, nc = max(rows) - r0 + 1, max(cols) - c0 + 1
+    h = [[] for _ in range(nr)]
+    w = [[] for _ in range(nc)]
+    for f, (r, c) in idx.items():
+        ls = list(f.loops)
+        L = [ls[(turn[f] + k) % 4].edge.calc_length() for k in range(4)]
+        w[c - c0] += [L[0], L[2]]
+        h[r - r0] += [L[1], L[3]]
+    H, W = [0.0], [0.0]
+    for x in h:
+        H.append(H[-1] + sum(x) / len(x))
+    for x in w:
+        W.append(W[-1] + sum(x) / len(x))
+    for f, (r, c) in idx.items():
+        r, c = r - r0, c - c0
+        ls = list(f.loops)
+        for k, (u, v) in enumerate(((W[c], H[r]), (W[c + 1], H[r]), (W[c + 1], H[r + 1]), (W[c], H[r + 1]))):
+            ls[(turn[f] + k) % 4][uvl].uv = Vector((u, v))
+    out = dict(rows=nr, columns=nc, length_mm=round(W[-1] * 1000) if W[-1] > H[-1] else round(H[-1] * 1000),
+               width_mm=round(min(W[-1], H[-1]) * 1000, 1))
+    if spread or fit == "longest":               # each line along the strip: its own 3D length over the laid one
+        along = defaultdict(float)
+        for f, (r, c) in idx.items():
+            ls = list(f.loops)
+            if W[-1] > H[-1]:
+                along[("r", r)] += ls[turn[f] % 4].edge.calc_length()
+            else:
+                along[("c", c)] += ls[(turn[f] + 1) % 4].edge.calc_length()
+        laid = max(W[-1], H[-1])
+        out["along_ratio"] = [round(min(along.values()) / laid, 3), round(max(along.values()) / laid, 3)]
+        if fit == "longest":                     # stretch the laid strip along its length to its longest line's
+            k = max(along.values()) / laid
+            axis = 0 if W[-1] > H[-1] else 1
+            for f in idx:
+                for lp in f.loops:
+                    uv = lp[uvl].uv.copy()
+                    uv[axis] *= k
+                    lp[uvl].uv = uv
+            out["fit_longest_scale"] = round(k, 3)
+            out["length_mm"] = round(laid * k * 1000)
+    elif fit != "mean":
+        raise ValueError(f"fit {fit!r}: mean or longest")
+    return out
 
 
 def uv_area(f, uvl, signed=False):

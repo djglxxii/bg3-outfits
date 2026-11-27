@@ -1,0 +1,28 @@
+{
+ "summaries": {
+  "SH_Skirt": "SH_Skirt: 5040 verts, influences {1: 274, 2: 1486, 3: 2250, 4: 1030}, Root_M 0.51, Spine1_M 0.22, Spine2_M 0.18, Hip_R 0.04, Hip_L 0.04, Chest_M 0.02",
+  "SH_Belt": "SH_Belt: 3558 verts, influences {3: 2187, 4: 1371}, Spine2_M 0.59, Spine1_M 0.26, Chest_M 0.14, Root_M 0.01",
+  "SH_Buckle": "SH_Buckle: 860 verts, influences {3: 860}, Spine2_M 0.64, Spine1_M 0.25, Chest_M 0.11",
+  "SH_Top": "SH_Top: 5994 verts, influences {2: 774, 3: 4767, 4: 453}, Chest_M 0.34, Spine2_M 0.18, Shoulder_R_Twist_01 0.14, Shoulder_L_Twist_01 0.14, Scapula_R 0.08, Scapula_L 0.08, Spine1_M 0.02, Shoulder_L_Twist_02 0.01, Shoulder_R_Twist_02 0.01",
+  "SH_Collar": "SH_Collar: 5280 verts, influences {1: 7, 2: 2122, 3: 3101, 4: 50}, Chest_M 0.35, Scapula_R 0.20, Scapula_L 0.20, Shoulder_L_Twist_01 0.12, Shoulder_R_Twist_01 0.12, Shoulder_R_Twist_02 0.00, Shoulder_L_Twist_02 0.00",
+  "SH_Thigh_Skin": "SH_Thigh_Skin: 414 verts, influences {1: 58, 2: 180, 3: 176}, Hip_L 0.17, Hip_R 0.17, Hip_R_Twist_01 0.14, Hip_L_Twist_01 0.14, Hip_L_Twist_02 0.13, Hip_R_Twist_02 0.13, Knee_R 0.07, Knee_L 0.07",
+  "SH_Bloomers": "SH_Bloomers: 1464 verts, influences {2: 158, 3: 1134, 4: 172}, Hip_L_Twist_01 0.28, Hip_R_Twist_01 0.28, Root_M 0.14, Hip_L_Twist_02 0.11, Hip_R_Twist_02 0.11, Hip_L 0.03, Hip_R 0.03, Spine1_M 0.02, Spine2_M 0.00"
+ },
+ "buckle": {
+  "Chest_M": 0.11258927842492639,
+  "Spine1_M": 0.25212588032817707,
+  "Spine2_M": 0.6352848412468967
+ },
+ "unexpected_bones": {
+  "SH_Skirt": [],
+  "SH_Belt": [],
+  "SH_Buckle": [],
+  "SH_Top": [],
+  "SH_Collar": [],
+  "SH_Thigh_Skin": [
+   "Knee_L",
+   "Knee_R"
+  ],
+  "SH_Bloomers": []
+ }
+}

@@ -19,7 +19,7 @@ the in-game result in `docs/validation.md`.
 
 - **Dyes cover the whole garment.** In every mod studied, each MSK texel belongs to a dye region,
   and none is left black (undyed). Plan a channel for every part, including trims and stitching,
-  unless the user wants a part to keep a fixed colour. Primal Furs' fur is one such case.
+  unless the user wants a part to keep a fixed colour.
 - **Shader choice.** The best mods use a two-sided alpha-test shader even for opaque cloth. A skirt,
   sleeve, collar or hood whose inside the camera can see should use `CHAR_BASE_AlphaTest_2S` in
   `art/material.json`, which the builder already supports. Then keep BM alpha solid wherever

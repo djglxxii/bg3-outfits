@@ -1,0 +1,63 @@
+{
+ "tris": {
+  "SH_ShoeUpper": 14178,
+  "SH_ShoeSole": 14888,
+  "SH_ShoeStrap": 3560,
+  "SH_ShoeBuckle": 200,
+  "SH_Sock": 23948
+ },
+ "total_tris": 56774,
+ "crossings_self": {
+  "SH_ShoeUpper": 0,
+  "SH_ShoeSole": 0,
+  "SH_ShoeStrap": 0,
+  "SH_ShoeBuckle": 0,
+  "SH_Sock": 0,
+  "SH_Leg_Skin": 0
+ },
+ "crossings_pairs": {},
+ "gaps": {
+  "sock_leg_mm": 1.99,
+  "upper_sock_mm": 1.62
+ },
+ "sole": {
+  "edge_sag_mm": 0.08,
+  "stations": 70,
+  "ring": 210,
+  "toe_past_cm": 0.07,
+  "heel_past_cm": 2.29,
+  "length_cm": 27.25,
+  "ball_cm": 10.05,
+  "height_mm": {
+   "y -0.08": 10.7,
+   "y +0.00": 35.7,
+   "y +0.08": 28.0,
+   "y +0.14": 20.0
+  }
+ },
+ "heel": {
+  "len_cm": 6.02,
+  "top_w_cm": 7.6,
+  "bottom_w_cm": 6.84,
+  "back_h_cm": 10.06,
+  "breast_h_cm": 6.88
+ },
+ "upper": {
+  "spine": [
+   0.0951,
+   -0.0113
+  ],
+  "arc_r": 0.0784,
+  "arc_deg": 69.8,
+  "arc_rings": 38,
+  "foot_rings": 10,
+  "toe_rings": 15,
+  "rings": 81,
+  "arc_end_y": 0.04
+ },
+ "strap": {
+  "lift_mm": 0.25,
+  "buckle_lift_mm": 4.9
+ },
+ "lowest_z": -0.00342
+}

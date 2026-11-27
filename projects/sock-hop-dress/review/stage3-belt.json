@@ -1,0 +1,54 @@
+{
+ "tris": {
+  "belt": 6888,
+  "buckle": 1712
+ },
+ "crossings_self": {
+  "SH_Belt": 0,
+  "SH_Buckle": 0,
+  "SH_Top": 0,
+  "SH_Collar": 0
+ },
+ "crossings_between": {},
+ "crossings_body": {
+  "SH_Belt": 0,
+  "SH_Buckle": 0
+ },
+ "band": {
+  "z": [
+   1.2063,
+   1.2646
+  ],
+  "half_length_mm": 345.2,
+  "station_mm": 4.32,
+  "face_mm": 57.5,
+  "rows_over_the_top": [
+   4,
+   5,
+   6
+  ],
+  "ring_cut_mm": 1.4,
+  "front_y": 0.1378,
+  "back_y": -0.0613,
+  "skin_mm": {
+   "min": 6.11,
+   "median": 10.03
+  }
+ },
+ "buckle_mm": {
+  "width": 48.0,
+  "height": 68.1,
+  "depth": 4.0,
+  "out_of_band": 7.1
+ },
+ "tip_mm": {
+  "past_frame": 26.0,
+  "thick": 2.5
+ },
+ "clearance_mm": {
+  "band_top": 2.45,
+  "tip_band": 0.3,
+  "buckle_belt": 0.3,
+  "prong_belt": 1.07
+ }
+}

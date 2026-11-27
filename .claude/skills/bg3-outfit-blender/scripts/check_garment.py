@@ -501,7 +501,8 @@ def _check_poses(r: Report, garment, rig, body) -> None:
 def _check_cloth_paint(r: Report, garment) -> None:
     """A cloth mesh's COLOR_0 red is its paint: 1 free, 0 pinned to the skin, nothing between (the
     Deathstalker's cloth and Dorothy's, the only paint this pipeline has tried in game; qmdrss and vanilla's
-    cloth proxies grade it, docs/windows-workflow.md). Every connected part needs a pinned vertex, or the
+    cloth proxies grade it, docs/windows-workflow.md). A proxy (flagged ClothPhysics) may be graded: a warning,
+    not a failure. Every connected part needs a pinned vertex, or the
     simulation lets it fall away from the body."""
     me = garment.data
     ca = me.color_attributes.active_color
@@ -537,7 +538,11 @@ def _check_cloth_paint(r: Report, garment) -> None:
     r.metric("cloth_free_vertices", free)
     r.metric("cloth_pinned_vertices", len(red) - free)
     problems = []
-    if between:
+    proxy = bool(getattr(getattr(me, "ls_properties", None), "cloth_physics", False))
+    if between and proxy:       # a proxy (Cloth and ClothPhysics): vanilla grades 95% of its skirt proxies
+        r.add("warn", "cloth paint grade", f"{between} vertices painted between 0 and 1 on a proxy, as vanilla's skirt proxies are "
+              "(what the grade does in the engine isn't known; docs/windows-workflow.md)")
+    elif between:
         problems.append(f"{between} vertices painted between 0 and 1 (this pipeline has only tried 0 or 1 in game; qmdrss and vanilla's cloth proxies grade it)")
     if loose:
         problems.append(f"{loose} of {len(parts)} parts have no pinned vertex and would fall away")

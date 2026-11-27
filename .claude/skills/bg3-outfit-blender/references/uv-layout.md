@@ -61,7 +61,7 @@ each face's group (Dorothy: `DOR_UVGroup`), nothing else.
      seam itself on its own straight line in stage 6. When faces change UV group, make their region tags agree,
      or the seam's field stops short (`shell_layout` in `tools/uv_y2k_jeans.py`).
    - **Cut a tube or ring along the grid column that starts where the regions meet:** one vertex in, the edge
-     across at each vertex, out at the facing's free edge (`column()` in `tools/uv_y2k_tee.py`).
+     across at each vertex, out at the facing's free edge (`ul.grid_column`, used by `tools/uv_y2k_tee.py`).
    - **Before cutting an extra seam, look for a trim that covers one.** A one-piece cut only where it's sewn
      leaves panels 0.6 m long, strap to crotch. Unrotated, they filled 22% of the map (2,588 texels/m). A
      waist seam under the belt's middle split them into four: 43% and 3,640 texels/m.
@@ -110,7 +110,7 @@ each face's group (Dorothy: `DOR_UVGroup`), nothing else.
      map's height whatever else is packed. Raise the smaller parts' densities until the scale starts to drop
      (`trousers.md` §8).
    - **Straighten long trims.** A neckband or rolled hem is a grid: walk its quads and lay it as a rectangle
-     from the rows' and columns' mean lengths (`straighten()` in `tools/uv_y2k_tee.py`). Stitches and ribs stay
+     from the rows' and columns' mean lengths (`ul.straighten`; `spread=True` measures how far its long edges are off). Stitches and ribs stay
      square, and it packs as a thin strip.
    - **Pipes, wires and ropes need no unwrapping:** lay their strips from the grid (`accessories.md` §6).
 7. **Unflip.** `ul.unflip(obj, nl)`: the exporter splits quads along `loop_triangles`; a concave UV

@@ -263,6 +263,19 @@ def pair(left):
     return both
 
 
+def pair_welded(left, middle=None):
+    """pair() with the halves joined along the middle: the mirror's copies of the left's `middle` vertices (default: those on
+    x = 0) are the left's own. Without it each half keeps its own vertices and normals there, and a line shows down the
+    middle (Sock Hop top and collar, 2026-11-25); `tidy` welds only along an edge. Returns (part, tidy's counts)."""
+    both = pair(left)
+    n = len(left.verts)
+    if middle is None:
+        middle = [i for i, v in enumerate(left.verts) if abs(v.x) < 1e-9]
+    same = {n + i: i for i in middle}
+    both.faces = [tuple(same.get(i, i) for i in f) for f in both.faces]
+    return both, tidy(both)
+
+
 def tidy(part, area=2e-10, weld=1e-6):
     """Weld vertices at one place (within `weld` of each other along an edge), drop vertices no face uses, and take out
     zero-area triangles: three points in a line, where a vertex lies on a neighbour's edge. The exporter refuses them.
@@ -395,6 +408,61 @@ def from_outside(t, a, d, maxd=0.45):
     if loc is None:
         return None, None
     return loc, (nrm if nrm.dot(d) > 0 else -nrm)
+
+
+def body_region_codes(obj, code=185):
+    """Per vertex, the body's region code: the green of its colour attribute 0 as 0-255 (the `Thighs` region is 185). Read both
+    as stored and as sRGB-encoded, whichever finds more vertices within 2 of `code` (Sock Hop, 2026-11-25)."""
+    col = obj.data.color_attributes[0]
+    g = np.zeros(len(obj.data.vertices))
+    if col.domain == "POINT":
+        for i, d in enumerate(col.data):
+            g[i] = d.color[1]
+    else:
+        for li, lo in enumerate(obj.data.loops):
+            g[lo.vertex_index] = col.data[li].color[1]
+    reads = [np.round(g * 255), np.round(np.where(g <= .0031308, 12.92 * g, 1.055 * np.maximum(g, 1e-9) ** (1 / 2.4) - .055) * 255)]
+    return max(reads, key=lambda c: (np.abs(c - code) <= 2).sum())
+
+
+def conv_sep(a, k0, k1):
+    """Separable convolution: kernel k0 along axis 0, k1 along axis 1 (odd lengths, zero padding)."""
+    p0, p1 = len(k0) // 2, len(k1) // 2
+    ap = np.pad(a, ((p0, p0), (0, 0)))
+    b = sum(k0[i] * ap[i:i + a.shape[0]] for i in range(len(k0)))
+    bp = np.pad(b, ((0, 0), (p1, p1)))
+    return sum(k1[j] * bp[:, j:j + a.shape[1]] for j in range(len(k1)))
+
+
+def blur_masked(vals, mask, sig):
+    """Gaussian blur (sig cells) of the masked cells only, normalised by the mask's own blur; 0 off the mask."""
+    r = int(3 * sig) + 1
+    g = np.exp(-0.5 * (np.arange(-r, r + 1) / sig) ** 2)
+    m = np.asarray(mask, float)
+    return np.where(m > 0, conv_sep(vals * m, g, g) / np.maximum(conv_sep(m, g, g), 1e-9), 0.0)
+
+
+def local_quadratic(vals, mask, sig):
+    """Value at each cell of a quadratic fitted by weighted least squares to the masked cells round it (Gaussian
+    weights, sig cells): a smoother that keeps slopes and curvature, also at the mask's edge (Savitzky-Golay in 2D).
+    A blur rides over a curve and up a slope at the region's edge (close-fitting.md section 1). From the Aerobics
+    leotard's belly fit; the Sock Hop bloomers' front uses it on a grid of rays (2026-11-25)."""
+    mask = np.asarray(mask, float)
+    r = int(3 * sig) + 1
+    d = np.arange(-r, r + 1) / sig
+    g = np.exp(-0.5 * d * d)
+    pw = [(0, 0), (1, 0), (0, 1), (2, 0), (1, 1), (0, 2)]          # du^p dv^q, u along axis 0
+    mom = {}
+    for p_ in range(5):
+        for q_ in range(5 - p_):
+            mom[(p_, q_)] = conv_sep(mask, g * (-d) ** p_, g * (-d) ** q_)
+    rhs = np.stack([conv_sep(vals * mask, g * (-d) ** p_, g * (-d) ** q_) for p_, q_ in pw], -1)
+    A = np.stack([np.stack([mom[(p_ + s_, q_ + t_)] for s_, t_ in pw], -1) for p_, q_ in pw], -2)
+    A = A + np.eye(6) * 1e-9
+    ok = mask > 0
+    out = np.zeros(vals.shape)
+    out[ok] = np.linalg.solve(A[ok], rhs[ok][..., None])[..., 0, 0]
+    return out
 
 
 class BodySections:
@@ -646,6 +714,60 @@ def tube(sts, r, sides, tip=0.6):
     return V, F
 
 
+def tube_grid(ls, lt, lv, nv, nc, nx):
+    """Read back a closed roll built as nc rows of nx quads round, its left half then pair()'s mirror (faces in rows: face
+    i * nx + j joins section i to i + 1 and point j to j + 1; Sock Hop's collar). ls, lt, lv: the mesh's polygon loop
+    starts, totals and loop vertices (texlib.mesh_arrays' arrays), nv its vertex count. Returns vid (2, nc + 1, nx), the
+    vertex at each section and point on each half (the welded middle sections are shared), and corner (2, 4, 2): each
+    half's (section, point) step at a face's four corners, as pair() winds the mirror the other way. Raises when the
+    faces don't follow such a grid (a rebuilt or tidied piece)."""
+    nf = len(ls)
+    if nf != 2 * nc * nx or not (np.asarray(lt) == 4).all():
+        raise RuntimeError(f"{nf} faces, not a {nc} x {nx} grid of quads twice")
+    f = np.arange(nf)
+    half, g = f // (nc * nx), f % (nc * nx)
+    fi, fj = g // nx, g % nx
+    verts = np.asarray(lv)[np.asarray(ls)[:, None] + np.arange(4)]
+    vid = np.full((2, nc + 1, nx), -1)
+    corner = []
+    for h in (0, 1):
+        s = half == h
+        for order in ([(1, 0), (1, 1), (0, 1), (0, 0)], [(0, 0), (0, 1), (1, 1), (1, 0)]):
+            grid = np.full((nc + 1, nx), -1)
+            ok = True
+            for c, (di, dj) in enumerate(order):
+                ii, jj = fi[s] + di, (fj[s] + dj) % nx
+                have = grid[ii, jj]
+                ok &= bool(((have < 0) | (have == verts[s, c])).all())
+                grid[ii, jj] = verts[s, c]
+            if ok and (grid >= 0).all() and len(np.unique(grid)) == grid.size:
+                vid[h], _ = grid, corner.append(order)
+                break
+        else:
+            raise RuntimeError(f"half {h}: its faces don't follow a {nc} x {nx} grid")
+    if nv != len(np.unique(vid)):
+        raise RuntimeError(f"{nv} vertices, the grid uses {len(np.unique(vid))}")
+    return vid, np.array(corner)
+
+
+def roll_frame(grid, under):
+    """Coordinates on a roll (tube_grid's left half, positions grid (nc + 1, nx, 3) in m), for a pile or anything that
+    runs round it: flow (+1 or -1), the way point numbers run from the edge nearer the roll's middle (a collar's neck
+    edge) over the top to the other edge; A (nc + 1, nx + 2), mm round each section from point `under` (the middle of
+    the side that lies on the body) in that direction, at steps F = -1 .. nx (point (under + flow * F) % nx); X (nc + 1,
+    nx), mm along the ring at each point, each row of points spread over the centre line's length; and that length (mm).
+    A pattern in (X, A) has its seam under the roll; X repeats every 2 x the length round a ring and its mirror."""
+    nc1, nx = grid.shape[:2]
+    centre = grid.reshape(-1, 3).mean(0)
+    edge = [float(np.linalg.norm(grid[:, j] - centre, axis=1).mean()) for j in (0, nx // 2)]
+    flow = -1 if edge[0] > edge[1] else 1
+    ring = grid[:, (under + flow * np.arange(-1, nx + 1)) % nx]
+    arc = np.concatenate([np.zeros((nc1, 1)), np.cumsum(np.linalg.norm(np.diff(ring, axis=1), axis=2), 1)], 1) * 1000
+    along = np.concatenate([np.zeros((1, nx)), np.cumsum(np.linalg.norm(np.diff(grid, axis=0), axis=2), 0)], 0)
+    length = float(np.linalg.norm(np.diff(grid.mean(1), axis=0), axis=1).sum()) * 1000
+    return flow, arc - arc[:, 1:2], along / along[-1] * length, length
+
+
 # ------------------------------------------------------------------------------------- checks
 
 def keyed(V, F):
@@ -692,11 +814,16 @@ def skin_offsets(V, body_tree):
 
 # ------------------------------------------------------------------------------------- objects
 
-def make_object(name, part, collection, material, tag_attr=None, sharp_angle=None, provisional_uv=True):
+def make_object(name, part, collection, material, tag_attr=None, sharp_angle=None, provisional_uv=True, sharp_tags=()):
     """Replace object `name` with the part: smooth shading, the face tags in INT face attribute `tag_attr`
     (when any is non-zero), sharp edges above `sharp_angle` degrees (hard trims and soles; leave curved
-    cloth smooth), one material, and a provisional smart-projected UV map (stage 5 lays out the real
-    one). Returns (object, exported triangle count)."""
+    cloth smooth), sharp edges between faces whose tags make one of the pairs in `sharp_tags`, one material,
+    and a provisional smart-projected UV map (stage 5 lays out the real one). Returns (object, exported
+    triangle count).
+
+    `sharp_tags` splits the normals where a surface meets a trim folded over its cut edge: smooth across it,
+    the trim's normals bled into the row of faces under the cut, and a cut sloping across the rings showed
+    that row as a light sawtooth band (Sock Hop shoes' bound edge, 2026-11-26)."""
     old = bpy.data.objects.get(name)
     if old is not None:
         bpy.data.objects.remove(old, do_unlink=True)
@@ -710,6 +837,20 @@ def make_object(name, part, collection, material, tag_attr=None, sharp_angle=Non
         poly.use_smooth = True
     if sharp_angle is not None:
         mesh.set_sharp_from_angle(angle=math.radians(sharp_angle))
+    if sharp_tags:
+        pairs = {tuple(sorted(pq)) for pq in sharp_tags}
+        faces_of = {}
+        for poly in mesh.polygons:
+            for k in poly.edge_keys:
+                faces_of.setdefault(k, []).append(poly.index)
+        sharp = mesh.attributes.get("sharp_edge") or mesh.attributes.new("sharp_edge", "BOOLEAN", "EDGE")
+        flags = [False] * len(mesh.edges)
+        sharp.data.foreach_get("value", flags)
+        for e in mesh.edges:
+            fs = faces_of.get(e.key, ())
+            if len(fs) == 2 and tuple(sorted((part.tags[fs[0]], part.tags[fs[1]]))) in pairs:
+                flags[e.index] = True
+        sharp.data.foreach_set("value", flags)
     obj = bpy.data.objects.new(name, mesh)
     coll = bpy.data.collections.get(collection)
     if coll is None:

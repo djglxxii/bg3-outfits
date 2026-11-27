@@ -1,0 +1,17 @@
+{
+  "module": "SockHopOutfit",
+  "name": "Sock Hop Outfit",
+  "author": "djgLXXII",
+  "description": "Test build: the dress and the shoes. For Body Type 1. In a bag in the Tutorial Chest.",
+  "uuid": "ad3e1e82-224a-4507-8d5c-feac3528c84e",
+  "version": [
+    1,
+    0,
+    0,
+    24
+  ],
+  "projects": [
+    "sock-hop-dress",
+    "sock-hop-shoes"
+  ]
+}
