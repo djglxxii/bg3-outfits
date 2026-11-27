@@ -1,6 +1,6 @@
 """Vertex-for-vertex map between two vanilla bodies that share one base mesh (HUM_F and HUM_FS).
 
-Body Type 1 and 2 have the same vertex and triangle counts and the same hide regions, but a different
+Body Types 1 and 3 have the same vertex and triangle counts and the same hide regions, but a different
 vertex order, partly different UVs and some flipped diagonals: their vertex valences differ, so
 connectivity alone can't carry a match across the whole body
 (.claude/skills/bg3-outfit-blender/references/other-bodies.md §2).

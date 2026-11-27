@@ -306,7 +306,7 @@ class OutfitTests(unittest.TestCase):
         self.assertEqual(entries[-1], (RACES["HRC_F"], (fake("mine:HRC_F"),)))
         self.assertEqual([race for race, _ in entries[:-1]], [race for race, _ in FIXTURE_VISUALS])
         # She has a DefaultParent (Human Strong Female): without a "no parent" entry the game follows it and
-        # never reads her own visual (Derethee 1.1.0.19 showed Body Type 2's mesh on her in game).
+        # never reads her own visual (Derethee 1.1.0.19 showed Body Type 3's mesh on her in game).
         self.assertIn(RACES["HRC_F"], DEFAULT_PARENT_RACES)
         self.assertEqual(parents, [*FIXTURE_PARENT_RACE, (RACES["HRC_F"], ZERO)])
         # A fitted race without a DefaultParent (Body Type 1) gets no ParentRace entry.
@@ -812,7 +812,7 @@ class OutfitTests(unittest.TestCase):
             texture_source(project, "HUM_F", "BM")
 
     def test_bodies_that_read_one_texture_share_its_dds_and_resource(self):
-        """A body refitted on the same UV layout (Derethee's Body Type 2) adds no texture to the pak: one DDS and
+        """A body refitted on the same UV layout (Derethee's Body Type 3) adds no texture to the pak: one DDS and
         one TextureBank resource per texture file, named after the first body; a body's own map stays its own."""
         from PIL import Image
         self.manifest["bodies"] = ["HUM_F", "HUM_FS"]

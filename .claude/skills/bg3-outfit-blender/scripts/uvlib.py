@@ -287,7 +287,7 @@ def islands(bm, faces, uvl):
     return list(out.values())
 
 
-def straighten(isl, uvl, spread=False, fit="mean"):
+def straighten(isl, uvl, spread=False, fit="mean", across="mean"):
     """A UV island that is a grid of quads (a strip with long rows: a neckband, a rolled hem, a belt) laid out as a
     rectangle: each column and each row gets its mean 3D length. Stitches and ribs stay square and the strip packs
     thin. Walks the grid from the first face across edges that aren't seams; asserts it is a grid. Returns dict(rows,
@@ -296,7 +296,11 @@ def straighten(isl, uvl, spread=False, fit="mean"):
     strip (min, max), so measure it (tools/uv_sock_hop_dress.py's belt and collar).
     fit="longest" lays the strip at its longest line's length instead: a gathered strip (a lace ruffle, a frill), which is
     straight cloth drawn in along one edge, keeps its pattern square along that free edge and shows the gathering as
-    compression along the other (the Sock Hop ruffle: its hem 1.36 x the mean, its gathered edge 0.76 x)."""
+    compression along the other (the Sock Hop ruffle: its hem 1.36 x the mean, its gathered edge 0.76 x).
+    across="widest" does the same across the strip: it is laid at its widest cross line, the cloth's open width, so a band
+    that narrows where it is gathered (a neckerchief drawn into its knot) keeps its pattern round where it lies open and
+    shows the gathering as the pattern crowding together (the Sock Hop scarf's band: widest 1.28 x the mean, at the back
+    sides; narrowest at the knot)."""
     fs = set(isl)
     idx = {isl[0]: (0, 0)}                       # face -> (row, column); corner order per face kept in `turn`
     turn = {isl[0]: 0}
@@ -365,6 +369,27 @@ def straighten(isl, uvl, spread=False, fit="mean"):
             out["length_mm"] = round(laid * k * 1000)
     elif fit != "mean":
         raise ValueError(f"fit {fit!r}: mean or longest")
+    if across == "widest":                       # each line across the strip: its own 3D length; lay the widest
+        cross = defaultdict(float)
+        for f, (r, c) in idx.items():
+            ls = list(f.loops)
+            L = [ls[(turn[f] + k) % 4].edge.calc_length() for k in range(4)]
+            if W[-1] > H[-1]:
+                cross[("c", c)] += (L[1] + L[3]) / 2
+            else:
+                cross[("r", r)] += (L[0] + L[2]) / 2
+        laid = min(W[-1], H[-1])
+        k = max(cross.values()) / laid
+        axis = 1 if W[-1] > H[-1] else 0
+        for f in idx:
+            for lp in f.loops:
+                uv = lp[uvl].uv.copy()
+                uv[axis] *= k
+                lp[uvl].uv = uv
+        out["across_ratio"] = [round(min(cross.values()) / laid, 3), round(k, 3)]
+        out["width_mm"] = round(laid * k * 1000, 1)
+    elif across != "mean":
+        raise ValueError(f"across {across!r}: mean or widest")
     return out
 
 

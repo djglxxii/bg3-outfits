@@ -113,9 +113,10 @@ TOPLINE_PTS = ((-0.160, 0.1655), (-0.100, 0.1655), (-0.095, 0.1615), (-0.090, 0.
 # "the toe area should extend out a bit more. It kind of looks like she has the feet of a child". The back moved 2 cm forward to
 # the side photo at r12 and the tip stayed, so the shoe got 2 cm shorter: 238 mm heel to toe against the game's bare foot's 248.
 # Shown +15, +25 and +35 (the sole's tip at the bare flat foot's); the user: "the `+35 mm` looks the most natural to me", the
-# default since 1.0.0.21. --toe=0 rebuilds 1.0.0.20's shoe.
+# default in 1.0.0.21-1.0.0.27. Then, the shoes approved, the user went back to +25 (2026-11-27): "I would like to go back on
+# the shoe decison and go from the 35mm to 25mm", the default since 1.0.0.28. --toe=0 rebuilds 1.0.0.20's shoe.
 TOE_FROM = 0.0
-TOE_ADD = float(OPT.get("toe", 35)) * MM
+TOE_ADD = float(OPT.get("toe", 25)) * MM
 _K = (Y_TIP + TOE_ADD - TOE_FROM) / (Y_TIP - TOE_FROM)
 
 

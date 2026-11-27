@@ -10,7 +10,7 @@ preview_normal.png, PM.png per item). The body's `feet` region (hide code 150) i
       --python tools/render_body_compare.py -- --source=reference/game/workbench/dorothy.blend
       --out=projects/dorothy/review/body-type-2/stageA-first-look.png [--samples=24]
       [--rows=full,close,boots-lace,boots-red,shorts,legs,upper,vest,busk]
-      [--source-body=HUM_F]   (the source file's body: HUM_FS to compare two Body Type 2 variants)   (default full,close)
+      [--source-body=HUM_F]   (the source file's body: HUM_FS to compare two Body Type 3 variants)   (default full,close)
 """
 import sys
 from pathlib import Path
@@ -35,7 +35,7 @@ scene = bpy.context.scene
 target_body = next(o for o in scene.objects if o.type == "MESH" and o.name.endswith("_NKD_Body_A_Mesh"))
 sets = {"BT2": {"body": target_body, **{c: list(bpy.data.collections[c].objects) for c in ITEMS}}}
 
-SOURCE_BODY = opts.get("source-body", "HUM_F") + "_NKD_Body_A_Mesh"   # another Body Type 2 file to compare a variant
+SOURCE_BODY = opts.get("source-body", "HUM_F") + "_NKD_Body_A_Mesh"   # another Body Type 3 file to compare a variant
 with bpy.data.libraries.load(str(ROOT / opts["source"]), link=False) as (lib, into):
     wanted = [n for n in lib.objects if n.startswith("DOR_") and not n.startswith("DOR_Guide") or n == SOURCE_BODY]
     into.objects = list(wanted)                  # Blender fills this list with the objects in place

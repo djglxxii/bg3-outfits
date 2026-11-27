@@ -100,8 +100,13 @@ brief: what to deliver, what to attach, a shared prompt, and the checks after ge
 
 - **Name bodies the way the game does.** Write "Body Type 1 humans, elves, half-elves, drow and
   tieflings", never internal keys like `HUM_F`. Say "female gnomes" and "female halflings", not
-  "gnome women" (the user, 2026-11-22); Body Types 1 and 2 stay numbered. That goes for the Mod Manager
+  "gnome women" (the user, 2026-11-22); Body Types 1 and 3 stay numbered. That goes for the Mod Manager
   text and the listing.
+- **Number the bodies as the character creator does:** 1 feminine (`HUM_F`), 2 masculine (`HUM_M`), 3 strong
+  feminine (`HUM_FS`, Karlach's), 4 strong masculine (`HUM_MS`). The creator's `BodyTypeTemplate` buttons carry those
+  numbers (`CCLib_k.xaml`), and mod makers don't agree on one: the user, 2026-11-27: "let's refer to the body type as
+  the game does". Texts here called `HUM_FS` "Body Type 2" until then and were renumbered; file names and JSON keys
+  kept the old 2 (`body-type-2-plan.md`, `review/body-type-2/`, `bt2`), and so do Derethee's paks up to 1.1.0.26.
 - **A tooltip says only what the item is:** what it looks like and is made of, briefly. The bodies that can wear
   it and the slot it takes go in the Mod Manager text and the listing. The user, 2026-11-25: "keep the
   description to just what the item is. don't mention body type or which slot it fits in." Derethee's and the
@@ -119,7 +124,7 @@ brief: what to deliver, what to attach, a shared prompt, and the checks after ge
   its contents camp clothing after an Underwear-slot item joined them, and the bundle's text left one
   item out. Change the text under the existing handles.
 - **Plan the summary's room for the next body.** Each new body needs a cut somewhere in the
-  250-character summary: Derethee's reached 247 with Body Type 2 and has been reworded for each body
+  250-character summary: Derethee's reached 247 with Body Type 3 and has been reworded for each body
   since. Write the next body's wording when you write the current one.
 - **Which bodies wear a HUM_F mesh.** The builder copies the parent's race map, so these bodies
   reach the HUM_F mesh through `DefaultParent` Human Female:
@@ -138,16 +143,16 @@ brief: what to deliver, what to attach, a shared prompt, and the checks after ge
   were seen in game on 1.1.0.6, 1.1.0.10, 1.1.0.15 and 1.1.0.23 (`docs/validation.md`). Still vanilla
   on Derethee: males, and dragonborn and githyanki females. Githyanki is planned next (2026-11-24). The
   summary names the exceptions: "every race except githyanki and dragonborn" (1.1.0.24).
-- **Which bodies wear a HUM_FS mesh** (Body Type 2). Camp items' race maps name Human Strong
+- **Which bodies wear a HUM_FS mesh** (Body Type 3). Camp items' race maps name Human Strong
   Female directly, so a fitted `HUM_FS` replaces that entry.
-  - Body Type 2 humans, elves, drow and half-elves name it directly (player templates
+  - Body Type 3 humans, elves, drow and half-elves name it directly (player templates
     `*_Player_Strong`).
   - Through `DefaultParent`: Tiefling Female Strong, Half-Orc Female (until she has her own mesh), and
     Karlach in two steps.
   - Dragonborn women don't get it: the camp maps give Dragonborn Female its own vanilla visual
     and a `ParentRace` of none.
 
-  In game (Derethee 1.1.0.3), Karlach and a Body Type 2 drow wore it well. A female half-orc reaches
+  In game (Derethee 1.1.0.3), Karlach and a Body Type 3 drow wore it well. A female half-orc reaches
   it through `DefaultParent` too, and it clips badly, because her body isn't Human Strong Female's: leave
   half-orcs out of the listing and tags unless she has her own mesh (Derethee's does, 1.1.0.23). Lae'zel
   (githyanki) keeps the vanilla camp clothes. Lookup tip: in `EquipmentRaces.lsx` a race's id

@@ -16,7 +16,7 @@ All three Derethee items get a fourth fitted body, the halfling female (prefix `
 - Derethee Lace-Up Boots
 - Derethee's Red Boots
 
-Body Types 1 and 2 and the gnome fit stay exactly as they are.
+Body Types 1 and 3 and the gnome fit stay exactly as they are.
 
 **What stays [agreed]:**
 - The modules, item UUIDs, templates, localization handles, the bag and the Toolkit identity.
@@ -24,7 +24,7 @@ Body Types 1 and 2 and the gnome fit stay exactly as they are.
 - The design and the piece counts (six buttons, 13 studs a front, the bows).
 - The materials, dyes, masks and textures.
 - Ribbon tails: shoulder tails as cloth, thigh tails skinned.
-- The release: Body Type 2, gnomes and halflings go out together ("My plan is to wait to release
+- The release: Body Type 3, gnomes and halflings go out together ("My plan is to wait to release
   BT2, gnome, and then halfling together", 2026-11-21).
 
 ## 2. Who the halfling mesh reaches
@@ -94,7 +94,7 @@ What this means:
 **The map already passes the gnome's gate** (`tools/body_map.py HUM_F HFL_F --bone-scale`, written to
 the local `reference/game/bodies/map_HUM_F_HFL_F.npz`, no tool changes) [measured]:
 
-| | Halfling | Gnome, final [doc] | Body Type 2 [doc] |
+| | Halfling | Gnome, final [doc] | Body Type 3 [doc] |
 | --- | --- | --- | --- |
 | Vertices paired | 96.82% | 97.10% | 98% |
 | Anchored | 93.49% | 93.01% | 92% |
@@ -142,7 +142,7 @@ waits for your go-ahead. The workbench will be `reference/game/workbench/dorothy
 - **E. Cloth.** Arm colliders fitted to her, thigh tails dropped again, shoulder tails checked.
 - **F. Export and build.** `HFL_F.glb` for each item, `HFL_F` added to `bodies`, her collider set,
   the version raised above the workspace's 1.1.0.8.
-- **G. In game**, on a female halfling, then a quick look at a Body Type 1, a Body Type 2 and a gnome
+- **G. In game**, on a female halfling, then a quick look at a Body Type 1, a Body Type 3 and a gnome
   character to show nothing changed for them.
 - **H. Text.** Tooltips, the Mod Manager description and the listing name halflings. A 247-character
   summary is ready in the listing's question 11.
@@ -150,10 +150,10 @@ waits for your go-ahead. The workbench will be `reference/game/workbench/dorothy
 ## 6. Risks
 
 - **The thighs.** They're the widest any fit here has had on half the leg, and closer together (48 mm
-  apart, against 62). The shorts' leg panels may squeeze beside the crotch seam, as on Body Type 2
+  apart, against 62). The shorts' leg panels may squeeze beside the crotch seam, as on Body Type 3
   (`keep_layer_clear.py --halves`). The stocking tops, garters and thigh bows sit there.
 - **The bust.** It stands further out and deeper than on either earlier body, so the corset's cups
-  need the form check from Body Type 2: they should follow the breast at their 5 mm, not bridge it.
+  need the form check from Body Type 3: they should follow the breast at their 5 mm, not bridge it.
   The vest goes over it.
 - **The hips and waist.** These are wider than Body Type 1's on the gnome's height. On the gnome, the
   corset's hem already came down to the belt and the lace draped over it. On her it may sit differently.
@@ -188,9 +188,9 @@ waits for your go-ahead. The workbench will be `reference/game/workbench/dorothy
 
 - Extracted locally: her body and Blender scene (`reference/game/bodies/HFL_F/`), the two maps, and her
   vanilla camp shirt and trousers (`reference/game/vanilla/halfling-compare/`).
-- `tools/body_map.py` has no `--help`: run with it, it built the default Body Type 1 to Body Type 2 map
+- `tools/body_map.py` has no `--help`: run with it, it built the default Body Type 1 to Body Type 3 map
   and overwrote the local copy. The new copy gives the released numbers (98.07% paired, 91.93% anchored,
-  1 turned) [measured], and the released Body Type 2 meshes don't depend on it.
+  1 turned) [measured], and the released Body Type 3 meshes don't depend on it.
 
 ## 9. Stage A results (2026-11-22)
 
@@ -458,7 +458,7 @@ Nothing is weighted or exported.
 - The fix: a vertex of a crossing face, or one nearer than the lace's 1 mm gap to a surface facing up, moves
   out from the torso axis by 0.5 mm per round.
 - It took 6 rounds, at the two front ends. Then there were 0 crossings, and the lace sits 1.0 mm off the belt.
-- Body Types 1 and 2 and the gnome take 0 rounds and are unchanged.
+- Body Types 1 and 3 and the gnome take 0 rounds and are unchanged.
 
 **The vest over the corset** (`tools/keep_layer_clear.py`, run twice; the studs and shoulder bows move with
 the vest):
@@ -558,12 +558,12 @@ stage D. Nothing is exported.
   sprint frame (up to 270 pairs, 5.7 mm), into the shorts and loops, and into the belt in side-bend-24 (107).
   From 25 mm, all of these are 0. 271 of the lace's 430 vertices are now in the blend (12 mm: 94). 40 mm went
   too far: it pulled the lace into her body (77 pairs, 3.5 mm).
-- **The stockings' knee smoothing is 4 passes** (the gnome: 12), as on Body Type 2. Her walk bends the knee
-  90° (the gnome's 73°), near the 95° of Body Type 2's run. Skin showing behind the knee, left and right
+- **The stockings' knee smoothing is 4 passes** (the gnome: 12), as on Body Type 3. Her walk bends the knee
+  90° (the gnome's 73°), near the 95° of Body Type 3's run. Skin showing behind the knee, left and right
   together, at the worst frame: walk 3,857 → 3,391 mm², run 4,286 → 3,696, sprint 6,492 → 5,628. The
   stocking's folds inside the knee rose about 10% (run 209 → 228 pairs), hidden in the crease.
 
-Body Types 1 and 2 and the gnome weigh exactly as before (22 pieces each, largest difference 0.000000).
+Body Types 1 and 3 and the gnome weigh exactly as before (22 pieces each, largest difference 0.000000).
 
 **Test poses, Body Type 1 / gnome / halfling** (`review/gnome/stageD-poses-bt1.json`,
 `review/gnome/stageD-poses.json`, `review/halfling/stageD-poses.json`). Inside: vertices more than 1.5 mm
@@ -687,14 +687,14 @@ Nothing is exported or built. Her arm set goes into `art/cloth_collider.json` at
 settings, written to `reference/game/workbench/build-dorothy-hfl-arms-colliders.json`). Radii in mm, pad
 included, left / right:
 
-| Sphere | Body Type 1 (shipped) | Body Type 2 (shipped) | Gnome | Halfling |
+| Sphere | Body Type 1 (shipped) | Body Type 3 (shipped) | Gnome | Halfling |
 | --- | --- | --- | --- | --- |
 | Shoulder | 53.9 | 74.7 | 50.5 | 56.3 / 56.6 |
 | Elbow | 39.6 | 59.1 | 41.8 | 43.4 / 42.6 |
 | Wrist | 23.7 | 33.1 | 26.9 | 28.2 / 29.3 |
 
 - Her upper arm is as long as the gnome's (0.20 m; Body Type 1: 0.27) and a little thicker.
-- **The deltoid.** Hers stands 6.6 / 6.3 mm out of the fitted shoulder sphere (Body Type 1: 5.5, Body Type 2:
+- **The deltoid.** Hers stands 6.6 / 6.3 mm out of the fitted shoulder sphere (Body Type 1: 5.5, Body Type 3:
   11.6, gnome: 4.2). That is under the 8 mm rule, so her set comes out as fitted, as Body Type 1's and the
   gnome's do. The preview below asks whether that is enough.
 
@@ -711,12 +711,12 @@ below the knot, then over the whole tail.
 | --- | --- | --- | --- | --- | --- |
 | Body Type 1, shipped | 3.1 | 8.6 | 14.4 | 21.4 | 16.8 / 31.3 / 39.7 |
 | Gnome, shipped (dropped) | 5.2 | 12.6 | 18.3 | 27.2 | 15.9 / 29.8 / 39.3 |
-| Body Type 2, shipped (dropped) | 4.1 | 12.0 | 22.7 | 36.4 | 25.7 / 52.5 / 62.1 |
+| Body Type 3, shipped (dropped) | 4.1 | 12.0 | 22.7 | 36.4 | 25.7 / 52.5 / 62.1 |
 | Halfling, A: carried, not dropped | 5.1 | 14.1 | 20.6 | 30.2 | 17.0 / 32.3 / 41.2 |
 | **Halfling, B: dropped again (saved)** | 7.8 | 18.8 | 28.1 | 39.3 | **22.6 / 40.5 / 47.9** |
 
-- **The drop moves them out, as it did on Body Type 2.** It moves them at most 11.9 mm, and B hangs straighter
-  from the pin. B lies between Body Type 1 and Body Type 2, both of which passed in game. In the renders, A and
+- **The drop moves them out, as it did on Body Type 3.** It moves them at most 11.9 mm, and B hangs straighter
+  from the pin. B lies between Body Type 1 and Body Type 3, both of which passed in game. In the renders, A and
   B are hard to tell apart. I saved B, by the plan's rule, and kept A in a backup.
 - **Why.** The capsules don't touch the hanging tails: the nearest tail vertex is 6.6 mm off them (A 3.5, Body
   Type 1 8.5). The shape comes from the pin and gravity. Her thigh tapers fast below the bow (fitted radius 81
@@ -755,7 +755,7 @@ arm set). Body Type 1 and the gnome are from the gnome's stage E. Free vertices 
 | Arms forward, elbows bent | none; 1.0 | 2 vertices, 1.4 mm, 2 frames | none; 0.0 |
 
 With the arms raised to the side, her tails lie along the top of the arm and dip into it near the shoulder.
-Body Type 2 had the same thing, worse (24 vertices, 4.7 mm), and grew its shoulder sphere 3.6 mm. The sizes I
+Body Type 3 had the same thing, worse (24 vertices, 4.7 mm), and grew its shoulder sphere 3.6 mm. The sizes I
 tried on her (`bulge_mm` 8, 5, 4, 3):
 
 | Shoulder sphere | Off the skin in idle, p5 / median / p95 mm | Arms raised to the side | Arms forward, elbows bent |
@@ -764,14 +764,14 @@ tried on her (`bulge_mm` 8, 5, 4, 3):
 | +1.5 mm | 6.4 / 8.6 / 18.8 | 1 vertex, 1.3 mm, 2 frames | 1 vertex, 5.3 mm, 2 frames |
 | +2.6 mm | 7.7 / 9.8 / 22.1 | none | 1 vertex, 5.3 mm, 2 frames |
 | +3.6 mm (60.0) | 8.9 / 10.9 / 23.4 | none | none |
-| Body Type 2: as fitted / +3.6 (shipped) | 1.9 / 7.4 / 11.1 → 6.4 / 11.0 / 21.5 | 24 vertices, 4.7 mm → none | none |
+| Body Type 3: as fitted / +3.6 (shipped) | 1.9 / 7.4 / 11.1 → 6.4 / 11.0 / 21.5 | 24 vertices, 4.7 mm → none | none |
 
 - +1.5 and +2.6 mm swap the side dip for one vertex 5.3 mm into the bent arm. Blender's solver jumps between
   sizes, so only the two ends of the table are clean choices.
 - **+3.6 mm** clears every move. But the tails rest further off the arm, and in the sheet their ends flick out
   from it in idle and in her still idle. Idle is where she is seen most.
 - **As fitted** keeps the tails lying along the arm in idle, still idle and walking. The dip is only with the
-  arms raised to the side, and is between Body Type 1's (shipped, passed in game) and Body Type 2's before its
+  arms raised to the side, and is between Body Type 1's (shipped, passed in game) and Body Type 3's before its
   fix.
 
 **Tools changed** (unit tests pass, 70):
@@ -831,7 +831,7 @@ is synced to the Toolkit, deployed or committed.
   and topology are unchanged. In the sheet, before and after look the same apart from the red.
 - **The tool still works on the others.** Run on the gnome's workbench from before its fix, it clears that to 0
   too (laces up to 3.18 mm, eyelets 1.0 mm, as the shipped fix moved them). The gnome's shipped boots come from
-  the earlier version and are unchanged. On Body Types 1 and 2 and the shipped gnome it finds nothing to do.
+  the earlier version and are unchanged. On Body Types 1 and 3 and the shipped gnome it finds nothing to do.
 - Backup: `dorothy-hfl-20261122-pre-lacing.blend`, the workbench before the fix.
 
 **Her lace-ups in motion got better, not worse** (`review/halfling/stageF-boot-poses.json`, the same 55 poses and
@@ -848,7 +848,7 @@ frames as stage D):
 
 **Export** (`tools/export_dorothy.py --body HFL_F`, from `dorothy-hfl.blend`):
 
-| Mesh | Vertices / triangles | Bones | Texels per metre at 2048: BT1 / BT2 / gnome / halfling |
+| Mesh | Vertices / triangles | Bones | Texels per metre at 2048: BT1 / BT3 / gnome / halfling |
 | --- | --- | --- | --- |
 | Clothes | 29,560 / 53,748 | 82 | 1959 / 1678 / 2429 / 2313 (+18%) |
 | Shoulder tails (cloth, 140 free) | 420 / 640 | 82 | 2272 / 2006 / 2488 / 2395 (+5%) |
@@ -927,20 +927,20 @@ You said "I'll create a new one. Just get it everything in place for a publish l
   `meta.lsx`, and it has no top-level `.loca`. The profile entry was raised to 1.1.0.10.
 - In game, on a new female halfling, you said: "It all looks great."
 - Lightfoot and strongheart share one equipment race, so one test covers both.
-- Body Types 1 and 2 and the gnome keep byte-identical meshes to 1.1.0.8, which passed on all three.
+- Body Types 1 and 3 and the gnome keep byte-identical meshes to 1.1.0.8, which passed on all three.
 
 **Next: stage H, text**, on request: halflings in the tooltips, the Mod Manager description (247 of 250
-characters now, so it needs rewording again) and the listing. Then the release of Body Type 2, the gnome and the
+characters now, so it needs rewording again) and the listing. Then the release of Body Type 3, the gnome and the
 halfling together on mod.io, which you publish.
 
 ## 17. Stage H: text (2026-11-22)
 
 You said "Proceed to stage h". Details are in `docs/validation.md`, "Derethee halfling text, 1.1.0.11".
 
-- Tooltips (corset, both boots, bag): "…fitted for Body Types 1 and 2 (humans, elves, half-elves, drow and
+- Tooltips (corset, both boots, bag): "…fitted for Body Types 1 and 3 (humans, elves, half-elves, drow and
   tieflings) and for female gnomes and halflings."
 - Mod Manager description and mod.io summary, 247 of 250 characters: "Derethee's camp outfit from The Wizard of
-  Odd's YouTube shorts: satin corset, studded denim, stockings and two pairs of boots. For Body Types 1 and 2
+  Odd's YouTube shorts: satin corset, studded denim, stockings and two pairs of boots. For Body Types 1 and 3
   (humans, elves, half-elves, drow, tieflings), female gnomes and halflings. In the Tutorial Chest." [mine: the
   cut drafted in the listing's review question 11, dropping "a" and "ribboned"].
 - Listing: the Halfling tag (on mod.io's BG3 race filter, read 2026-11-22), "female gnomes and halflings" on the
@@ -953,5 +953,5 @@ You said "Proceed to stage h". Details are in `docs/validation.md`, "Derethee ha
   `meta.lsx`, and it has no top-level `.loca`. Its description and tooltips are the new text. The profile entry
   was raised to 1.1.0.12.
 
-**Next:** the release of Body Type 2, gnomes and halflings on mod.io, which you publish (the steps are in
+**Next:** the release of Body Type 3, gnomes and halflings on mod.io, which you publish (the steps are in
 `docs/windows-workflow.md#release-on-modio`).

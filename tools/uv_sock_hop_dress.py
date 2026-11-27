@@ -42,7 +42,8 @@ from pathlib import Path
 
 GROUPS = ["top", "collar", "belt", "buckle", "skirt", "petticoat", "bloomers"]
 GROUP_COLOURS = {"top": (222, 96, 120), "collar": (235, 190, 80), "belt": (96, 140, 210), "buckle": (170, 120, 210),
-                 "skirt": (110, 180, 130), "petticoat": (190, 190, 196), "bloomers": (230, 140, 70)}
+                 "skirt": (110, 180, 130), "petticoat": (190, 190, 196), "bloomers": (230, 140, 70),
+                 "badge": (240, 240, 90), "scarf": (60, 60, 70)}     # badge and scarf: their own modes, appended to GROUPS below
 
 
 def draw(layout_path, out):
@@ -71,7 +72,8 @@ OPT = dict(a[2:].split("=", 1) for a in ARGS if a.startswith("--") and "=" in a)
 SAVE = "--save" in ARGS
 SIZE, MARGIN_PX = int(OPT.get("size", 4096)), int(OPT.get("margin", 16))   # 16 at 4096, as the Y2K tee [mine]
 DENSITY = dict(top=1.0, collar=1.0, belt=1.0, buckle=0.6, skirt=1.0, petticoat=0.5, bloomers=0.5)   # [mine]
-REPORT = Path(OPT.get("report", ROOT / "projects/sock-hop-dress/review/stage5-uv.json"))
+STAGE5 = ROOT / "projects/sock-hop-dress/review/stage5-uv.json"      # the layout's gate report; --badge and --scarf add to it
+REPORT = Path(OPT.get("report", STAGE5))
 ROTATE = OPT.get("rotate", "ANY")
 STRIPS = OPT.get("strips", "1") == "1"
 STRIP_OF = {"SH_Belt": 75, "SH_Collar": 74} if OPT.get("collar_strip", "0") == "1" else {"SH_Belt": 75}   # the collar straight: +2 % density, its rows off by -11 to +9 %, face density p95 1.21 [measured]
@@ -90,7 +92,9 @@ scene = bpy.context.scene
 scene.tool_settings.use_uv_select_sync = True
 if bpy.context.object and bpy.context.object.mode != "OBJECT":
     bpy.ops.object.mode_set(mode="OBJECT")
-assert {x.name for x in bpy.data.collections["SH_DressItem"].objects} - {"SH_CollarFur"} == set(PIECES) | {SKIN}, \n    "the piece list and SH_DressItem differ"     # the collar's fur cards lay out their own UVs (create_sock_hop_collar_fur.py)
+SCARF = ["SH_ScarfBand", "SH_ScarfKnot", "SH_ScarfEnds"]      # laid out by --scarf, into the room the layout left
+assert {x.name for x in bpy.data.collections["SH_DressItem"].objects} - {"SH_CollarFur"} == set(PIECES) | {SKIN} | set(SCARF), \
+    "the piece list and SH_DressItem differ"     # the collar's fur cards lay out their own UVs (create_sock_hop_collar_fur.py)
 objs = [bpy.data.objects[n] for n in PIECES]
 for o in objs:
     assert o.matrix_world == o.matrix_world.Identity(4), f"{o.name}: the script reads local coordinates as world"
@@ -108,6 +112,8 @@ BADGE = dict(width=69.0, height=40.0)          # mm round the back middle: the b
 GROUPS.append("badge")
 GROUP_COLOURS["badge"] = (240, 240, 90)
 DENSITY["badge"] = 4.0                          # 4 x the belt's 2,499 texels/m: 10 a mm [README]
+GROUPS.append("scarf")                          # after the badge, so the old numbers hold (--scarf)
+DENSITY["scarf"] = 1.0                          # visible cloth, as the top and collar [mine]
 
 
 def badge_faces(o):
@@ -129,12 +135,13 @@ def badge_faces(o):
                       middle_z_mm=round(zmid * 1000, 1))
 
 
-def free_room(w_px, h_px, skip, margin=24, q=4):
-    """The lower left corner (px) of a w x h box clear of every other island by `margin` px, searched on a 1/q map."""
+def free_room(w_px, h_px, skip, margin=24, q=4, extra=(), also=()):
+    """The lower left corner (px) of a w x h box clear of every other island by `margin` px, searched on a 1/q map.
+    extra: more UV triangles (3 x 2 arrays) to keep clear; also: more objects whose islands count (all their faces)."""
     import texlib as tl
     n = SIZE // q
-    tris = []
-    for o in objs:
+    tris = list(extra)
+    for o in list(objs) + list(also):
         me = o.data
         uv = np.zeros(len(me.loops) * 2, np.float32)
         me.uv_layers.active.data.foreach_get("uv", uv)
@@ -229,6 +236,197 @@ if "--badge" in ARGS:                           # one patch moved, the rest as p
     keys = ("fill_percent", "left_overlap_cells", "zero_area_faces", "flipped_faces_left", "flipped_triangles_left", "flipped_right",
             "loops_outside_0_1", "stretched_islands")
     print("OUT badge gate", json.dumps({k: report[k] for k in keys}), json.dumps({g: v["texels_per_m"] for g, v in report["groups"].items()}))
+    if "preview" in OPT:
+        bpy.ops.wm.save_as_mainfile(filepath=str((ROOT / OPT["preview"]).resolve()), copy=True)
+        print("OUT preview saved", OPT["preview"])
+    if SAVE or "report" in OPT:
+        REPORT.write_text(json.dumps(report, indent=1) + "\n", encoding="utf-8")
+    if "layout" in OPT:
+        Path(OPT["layout"]).write_text(json.dumps(layout), encoding="utf-8")
+    if SAVE:
+        bpy.ops.wm.save_mainfile()
+        print("OUT saved", bpy.data.filepath)
+    sys.exit(0)
+
+
+# ------------------------------------------------------------------------------------------------ the scarf (--scarf)
+# The scarf (tools/create_sock_hop_scarf.py) joined the dress after its maps were approved, so it goes into the room the
+# layout left, as the badge did (uv-layout.md, "Adding a part to a finished item"): every other UV stays as it was, proved
+# by a hash. Each end is a closed piece open at its top inside the knot: cut down its back face's middle (SH_Cut). The band
+# is a tube open at the knot: cut lengthwise along the grid loop on its inner face, against the neck,
+# and laid straight at its widest cross line (uvlib.straighten across="widest": the cloth's open width, so the dots stay
+# round where the band lies open and crowd together where it gathers into the knot, as printed silk does), in rows. The knot and the two ends are discs already. Each
+# island gets the dress's absolute density (the belt's texels a metre x DENSITY["scarf"]) and goes, largest first, into
+# the lowest free box that fits, turned 90 degrees if that fits lower; the collar's fur cards and their sprite block are
+# kept clear. Run it after a full layout, --badge and the fur script (create_sock_hop_collar_fur.py), in that order.
+def place_islands(o, isl_faces, placed, fur_tris, margin=24):
+    """Move each island of o (lists of face indices) into free room; returns what moved where."""
+    me, uvs = o.data, o.data.uv_layers.active.data
+    out = []
+    for faces in sorted(isl_faces, key=lambda fs: -sum(me.polygons[f].area for f in fs)):
+        loops = [l for f in faces for l in me.polygons[f].loop_indices]
+        uv = np.array([tuple(uvs[l].uv) for l in loops])
+        lo, hi = uv.min(0), uv.max(0)
+        c = (lo + hi) / 2
+        best = None
+        for turn in (0, 90):
+            w, h = (hi - lo) * SIZE if turn == 0 else (hi - lo)[::-1] * SIZE
+            corner = free_room(w, h, set(), margin=margin, extra=fur_tris + placed, also=())
+            if corner is not None and (best is None or corner[1] < best[1][1]):
+                best = (turn, corner, (w, h))
+        assert best is not None, f"{o.name}: no free room for an island of {len(faces)} faces"
+        turn, corner, (w, h) = best
+        to = (np.array(corner, float) + np.array([w, h]) / 2) / SIZE
+        d = uv - c
+        if turn:
+            d = np.stack([-d[:, 1], d[:, 0]], 1)
+        new = d + to
+        for l, p in zip(loops, new):
+            uvs[l].uv = tuple(p)
+        me.calc_loop_triangles()
+        fs = set(faces)
+        placed.extend(np.array([tuple(uvs[l].uv) for l in t.loops]) for t in me.loop_triangles if t.polygon_index in fs)
+        out.append(dict(faces=len(faces), turn=turn, corner_px=list(corner), size_px=[round(float(w), 1), round(float(h), 1)]))
+    return out
+
+
+def scarf_layout():
+    tpm = json.loads(STAGE5.read_text(encoding="utf-8"))["groups"]["belt"]["texels_per_m"] / DENSITY["belt"]
+    info, isl_of = {}, {}
+    for name in SCARF:
+        o = bpy.data.objects[name]
+        assert o.matrix_world == o.matrix_world.Identity(4), f"{name}: the script reads local coordinates as world"
+        inf = info.setdefault(name, {})
+        bpy.context.view_layer.objects.active = o
+        o.select_set(True)
+        bpy.ops.object.mode_set(mode="EDIT")
+        me = o.data
+        bm = bmesh.from_edit_mesh(me)
+        bm.faces.ensure_lookup_table()
+        bm.verts.ensure_lookup_table()
+        bm.normal_update()
+        tag = bm.faces.layers.int["SH_Region"]
+        faces = list(bm.faces)
+        seams = {e for e in bm.edges if len(e.link_faces) == 2 and e.link_faces[0][tag] != e.link_faces[1][tag]}
+        if name == "SH_ScarfBand":              # lengthwise along the inner face: the grid loop whose normals face the neck most
+            cy = sum(v.co.y for v in bm.verts) / len(bm.verts)
+
+            def inward(v):
+                r = Vector((v.co.x, v.co.y - cy, 0.0))
+                return -v.normal.dot(r.normalized()) if r.length > 1e-9 else 0.0
+            best = None
+            for v in {v for e in bm.edges if e.is_boundary for v in e.verts}:
+                e = next(x for x in v.link_edges if not x.is_boundary)
+                path = ul.grid_loop(v, e)
+                s = sum(inward(x.verts[0]) + inward(x.verts[1]) for x in path) / (2 * len(path))
+                if best is None or s > best[0]:
+                    best = (s, path, v)
+            s, path, v = best
+            assert all(x.verts[0].is_boundary or x.verts[1].is_boundary for x in (path[-1],)), "the inner cut doesn't reach the other end"
+            seams |= set(path)
+            inf["inner_cut"] = dict(edges=len(path), facing_neck=round(s, 3), at=[round(c, 4) for c in v.co])
+        if name == "SH_ScarfEnds":              # each end, a closed piece open at its top in the knot: down its back face's middle
+            cut = bm.verts.layers.int["SH_Cut"]         # to its tip (create_sock_hop_scarf.py), against her
+            back = {e for e in bm.edges if e.verts[0][cut] and e.verts[1][cut]}
+            seams |= back
+            inf["back_cut_edges"] = len(back)
+        for comp in ul.components(faces, seams):
+            chi, loops = ul.cut_topology(comp, seams)
+            assert chi == 1 and len(loops) == 1, f"{name}: a part of {len(comp)} faces is not a disc: {chi}, {len(loops)}"
+        for e in bm.edges:
+            e.seam = e in seams
+        for f in bm.faces:
+            f.select_set(True)
+        bmesh.update_edit_mesh(me)
+        method = "ANGLE_BASED" if name == "SH_ScarfEnds" else "MINIMUM_STRETCH"   # the closed ends: minimum stretch flipped
+        bpy.ops.uv.unwrap(method=method, fill_holes=False, correct_aspect=True, margin=0.0, iterations=40, no_flip=True)
+        bm = bmesh.from_edit_mesh(me)
+        bm.faces.ensure_lookup_table()
+        uvl = bm.loops.layers.uv.active
+        isl = ul.islands(bm, list(bm.faces), uvl)
+        folded = ul.folded_islands(isl, uvl)
+        if folded:
+            for f in bm.faces:
+                f.select_set(f.index in set(folded))
+            bmesh.update_edit_mesh(me)
+            bpy.ops.uv.unwrap(method="ANGLE_BASED", fill_holes=False, correct_aspect=True, margin=0.0, no_flip=True)
+            bm = bmesh.from_edit_mesh(me)
+            bm.faces.ensure_lookup_table()
+            uvl = bm.loops.layers.uv.active
+            isl = ul.islands(bm, list(bm.faces), uvl)
+            inf["reunwrapped_angle_based"] = len(folded)
+            assert not ul.folded_islands(isl, uvl), f"{name}: an island still folds over itself"
+        if name == "SH_ScarfBand":
+            assert len(isl) == 1, len(isl)
+            inf["strip"] = ul.straighten(isl[0], uvl, spread=True, across="widest")   # its open width: the dots crowd only where it gathers
+            isl = ul.islands(bm, list(bm.faces), uvl)
+        else:                                    # the ends hang: their length up the map, as the knot's
+            inf["oriented"] = ul.orient_islands(isl, uvl)
+        if name == "SH_ScarfBand":              # straighten laid it in metres: scale it whole, so its widest line keeps the density
+            k = DENSITY["scarf"] * tpm / SIZE
+            for f in bm.faces:
+                for lp in f.loops:
+                    lp[uvl].uv = lp[uvl].uv * k
+        else:
+            ul.scale_islands(isl, uvl, {f.index: "scarf" for f in bm.faces}, {"scarf": DENSITY["scarf"] * tpm / SIZE})
+        inf["islands"] = len(isl)
+        isl_of[name] = [[f.index for f in i] for i in isl]
+        bmesh.update_edit_mesh(me)
+        bpy.ops.object.mode_set(mode="OBJECT")
+        o.select_set(False)
+    fur = bpy.data.objects["SH_CollarFur"]      # its cards, and the whole sprite block they sample
+    fme = fur.data
+    fuv = np.zeros(len(fme.loops) * 2, np.float32)
+    fme.uv_layers.active.data.foreach_get("uv", fuv)
+    fuv = fuv.reshape(-1, 2)
+    fme.calc_loop_triangles()
+    fur_tris = [fuv[list(t.loops)] for t in fme.loop_triangles]
+    blk = json.loads((ROOT / "projects/sock-hop-dress/review/collar-fur.json").read_text(encoding="utf-8"))
+    bx, by = blk["block"]
+    bs = 128
+    sq = np.array([[bx, by], [bx + bs, by], [bx + bs, by + bs], [bx, by + bs]], float) / SIZE
+    fur_tris += [sq[[0, 1, 2]], sq[[0, 2, 3]]]
+    placed = []
+    for name in sorted(SCARF, key=lambda n: -sum(p.area for p in bpy.data.objects[n].data.polygons)):
+        info[name]["placed"] = place_islands(bpy.data.objects[name], isl_of[name], placed, fur_tris)
+    for name in SCARF:
+        o = bpy.data.objects[name]
+        me = o.data
+        moved, left = ul.unflip(o, len(me.polygons), both_diagonals=True)
+        info[name].update(unflip_moves=moved, flipped_after=left)
+        attr = me.attributes.get("SH_UVGroup") or me.attributes.new("SH_UVGroup", "INT", "FACE")
+        attr.data.foreach_set("value", [GROUPS.index("scarf")] * len(me.polygons))
+        print(f"OUT {name}: {len(me.polygons)} faces", json.dumps(info[name]))
+    return info, tpm
+
+
+if "--scarf" in ARGS:
+    import numpy as np
+    before = uv_hash({})
+    info, tpm = scarf_layout()
+    after = uv_hash({})
+    print("OUT scarf: the dress's other UVs unchanged:", before == after)
+    assert before == after, "a UV outside the scarf changed"
+    every = objs + [bpy.data.objects[n] for n in SCARF]
+    face_group = {}
+    for o in every:
+        vals = [0] * len(o.data.polygons)
+        o.data.attributes["SH_UVGroup"].data.foreach_get("value", vals)
+        face_group[o.name] = {i: GROUPS[v] for i, v in enumerate(vals)}
+    report, layout = ul.uv_report(every, {o.name: len(o.data.polygons) for o in every}, face_group, SIZE, MARGIN_PX, DENSITY,
+                                  info, label=lambda name: name[3:])
+    old = json.loads(STAGE5.read_text(encoding="utf-8"))
+    report["pieces"] = {**old["pieces"], **{n: report["pieces"][n] for n in SCARF if n in report["pieces"]}}
+    report["pack"], report["badge"] = old.get("pack"), old.get("badge")
+    report["scarf"] = dict(texels_per_m_target=round(DENSITY["scarf"] * tpm), rest_unchanged=before == after,
+                           islands={n: info[n]["placed"] for n in SCARF},
+                           note="the band is laid at its widest line, the open cloth; it is denser toward the knot, where it gathers "
+                                "(its stretched_islands entry, by design). The ends are closed pieces unwrapped angle-based "
+                                "(minimum stretch flipped 4 triangles by the cut); their extremes are small faces: the inner rim "
+                                "just under the knot (to 3.3x) and the last 2 mm of each tip (0.37x)")
+    keys = ("fill_percent", "left_overlap_cells", "zero_area_faces", "flipped_faces_left", "flipped_triangles_left", "flipped_right",
+            "loops_outside_0_1", "stretched_islands")
+    print("OUT scarf gate", json.dumps({k: report[k] for k in keys}), json.dumps({g: v["texels_per_m"] for g, v in report["groups"].items()}))
     if "preview" in OPT:
         bpy.ops.wm.save_as_mainfile(filepath=str((ROOT / OPT["preview"]).resolve()), copy=True)
         print("OUT preview saved", OPT["preview"])

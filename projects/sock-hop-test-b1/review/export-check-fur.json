@@ -1,0 +1,122 @@
+{
+  "garment": "HUM_F_ARM_SockHopTestB1_Fur",
+  "checks": [
+    {
+      "status": "ok",
+      "check": "one armature modifier",
+      "detail": "Armature"
+    },
+    {
+      "status": "ok",
+      "check": "armature visible",
+      "detail": ""
+    },
+    {
+      "status": "ok",
+      "check": "bone export order",
+      "detail": "82 bones, unique order"
+    },
+    {
+      "status": "ok",
+      "check": "no other unparented meshes on this skeleton",
+      "detail": ""
+    },
+    {
+      "status": "ok",
+      "check": "BG3 mesh properties",
+      "detail": ""
+    },
+    {
+      "status": "warn",
+      "check": "object name",
+      "detail": "HUM_F_ARM_SockHopTestB1_Fur: the docs use {PREFIX}_ARM_{Module}_Body"
+    },
+    {
+      "status": "ok",
+      "check": "one material",
+      "detail": ""
+    },
+    {
+      "status": "ok",
+      "check": "every face has UV area",
+      "detail": ""
+    },
+    {
+      "status": "warn",
+      "check": "no UV overlaps",
+      "detail": "100.00% of used texels are shared by two faces; baked detail needs unique UVs"
+    },
+    {
+      "status": "ok",
+      "check": "no folded UV triangles",
+      "detail": ""
+    },
+    {
+      "status": "ok",
+      "check": "texel density",
+      "detail": "4866 texels/m at 2048; target at least 1300"
+    },
+    {
+      "status": "ok",
+      "check": "every vertex weighted",
+      "detail": ""
+    },
+    {
+      "status": "ok",
+      "check": "at most 4 influences",
+      "detail": ""
+    },
+    {
+      "status": "ok",
+      "check": "normalised weights",
+      "detail": ""
+    },
+    {
+      "status": "ok",
+      "check": "no degenerate triangles",
+      "detail": ""
+    },
+    {
+      "status": "ok",
+      "check": "no self-intersecting faces",
+      "detail": ""
+    },
+    {
+      "status": "ok",
+      "check": "rest pose: outside the skin",
+      "detail": ""
+    },
+    {
+      "status": "warn",
+      "check": "faces point away from the body",
+      "detail": "1429 faces within 3 cm of the skin face into it; recalculate normals unless they are a deliberate inner rim or two-sided card"
+    }
+  ],
+  "metrics": {
+    "vertices": 14390,
+    "faces": 8634,
+    "bones": 82,
+    "uv_fill_percent": 0.1,
+    "uv_overlap_percent": 100.0,
+    "uv_folded_triangles": 0,
+    "uv_triangles_wound_against_their_side": 0,
+    "texels_per_metre_at_2048": 4866,
+    "triangles": 14390,
+    "edge_length_p95_mm": 5.7,
+    "edges_over_15mm_percent": 0.0,
+    "self_intersecting_faces": 0,
+    "body": "HUM_F_NKD_Body_A_Mesh",
+    "rest_offset_mm": {
+      "p5": 2.3,
+      "median": 17.1,
+      "p95": 21.0
+    },
+    "inward_facing_faces_near_body": 1429
+  },
+  "poses": {},
+  "summary": {
+    "fail": 0,
+    "warn": 3,
+    "ok": 15
+  }
+}

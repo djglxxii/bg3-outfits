@@ -16,7 +16,7 @@ All three Derethee items get a third fitted body, the gnome female (prefix `GNO_
 - Derethee Lace-Up Boots
 - Derethee's Red Boots
 
-Body Types 1 and 2 stay exactly as they are.
+Body Types 1 and 3 stay exactly as they are.
 
 **What stays [agreed]:**
 - The modules, item UUIDs, templates, localization handles, the bag and the Toolkit identity.
@@ -35,7 +35,7 @@ gnome women get it:
 | --- | --- | --- |
 | Forest, deep and rock gnome women | `Gnomes_Female_Forest_Player`, `_Deep_Player`, `_Regular_Player` all descend from `BASE_Gnomes_Female`, which names the Gnome Female equipment race [measured] | Expected |
 
-The game has one gnome female body, with no Body Type 2 equivalent [measured: EquipmentRaces.lsx].
+The game has one gnome female body, with no Body Type 3 equivalent [measured: EquipmentRaces.lsx].
 No companion is a gnome woman, so the test needs a new player character. Everyone else is
 unchanged.
 
@@ -66,8 +66,8 @@ From the vanilla bodies and skeletons [measured]:
 
 What this means:
 - **She's Body Type 1's base mesh.** The same 8,044 welded vertices, 16,068 triangles, 82 bones
-  (with the shoulder twist bones Body Type 2 lacks) and 12 hide codes, and 96% of the UV positions.
-  So a vertex-for-vertex map should work, as it did for Body Type 2.
+  (with the shoulder twist bones Body Type 3 lacks) and 12 hide codes, and 96% of the UV positions.
+  So a vertex-for-vertex map should work, as it did for Body Type 3.
 - **Larian refits its own camp clothes for her.** The vanilla gnome camp shirt and trousers keep
   the human ones' triangle counts, all of their UVs and the same material, so one texture set serves
   both. Our route is the same: one topology, one texture set, no new textures.
@@ -80,13 +80,13 @@ What this means:
   in every axis [measured: `reference/game/vanilla/gnome-compare/`]. Question 1 is whether ours
   should too.
 - **The body map needs work first.** A first run of `tools/body_map.py HUM_F GNO_F` anchored 81.6% of
-  vertices (Body Type 2: 92%) and turned 446 triangles over (Body Type 2: 1). It sent Body Type 1's
+  vertices (Body Type 3: 92%) and turned 446 triangles over (Body Type 3: 1). It sent Body Type 1's
   shin and ankle onto the gnome's sole. The cause: the map's skeleton warp moves each vertex rigidly
   with its bone, which can't shorten a shin to half. It needs scale along each bone.
 
 ## 4. Method
 
-Refit, as for Body Type 2 (the skill's `references/other-bodies.md`). Each piece moves by what it is:
+Refit, as for Body Type 3 (the skill's `references/other-bodies.md`). Each piece moves by what it is:
 
 | Piece | Rule |
 | --- | --- |
@@ -110,7 +110,7 @@ Each stage ends with renders beside Body Type 1 and the numbers, and waits for y
 
 - **A. Body map.** Give the skeleton warp scale along each bone, rerun the map, and check it.
   Gate: at least 90% anchored, a handful of turned triangles, 99% of faces within about 1.5 mm of her
-  surface [mine, from Body Type 2's 92%, 1 and 1.3 mm]. Also measure her hide regions against her
+  surface [mine, from Body Type 3's 92%, 1 and 1.3 mm]. Also measure her hide regions against her
   joints, her cloth colliders and her run and walk loops (`GNO_F_Rig_DFLT_LOCO_Run_F_Peace_01`,
   `_Walk_F_Peace_01`, in Models.pak).
 - **B. Boots.** Both pairs by the foot rule.
@@ -120,7 +120,7 @@ Each stage ends with renders beside Body Type 1 and the numbers, and waits for y
 - **E. Cloth.** Colliders refit to her, thigh tails dropped again, shoulder tails checked.
 - **F. Export and build.** `GNO_F.glb` for each item, `GNO_F` added to `bodies`, her collider set,
   the version raised.
-- **G. In game**, on a gnome woman, then a Body Type 1 and a Body Type 2 character to show nothing
+- **G. In game**, on a gnome woman, then a Body Type 1 and a Body Type 3 character to show nothing
   changed for them.
 - **H. Text.** Tooltips, the Mod Manager description and the listing name gnomes. The summary is at
   247 of 250 characters, so it needs rewording.
@@ -130,35 +130,35 @@ Each stage ends with renders beside Body Type 1 and the numbers, and waits for y
 - **The legs.** Halving the leg length while keeping most of its girth is the biggest change any
   refit here has made. The stocking ribbons, garters and thigh tails sit there.
 - **The corset.** Her bust is as wide as Body Type 1's on a torso 15% shorter, so the cups' rules
-  may need retuning, as on Body Type 2.
+  may need retuning, as on Body Type 3.
 - **Her gait.** Short legs and her own run loop may bend the knee and hip differently. Stage D tests
   them.
 
 ## 7. Questions
 
-1. **Hardware and ribbon size.** On Body Type 2 these kept their size. On her shorter legs a thigh
+1. **Hardware and ribbon size.** On Body Type 3 these kept their size. On her shorter legs a thigh
    bow or garter clip at Body Type 1 size would look about one and a half to two times larger against
    the leg.
-   - (a) Keep Body Type 1 sizes, as on Body Type 2.
+   - (a) Keep Body Type 1 sizes, as on Body Type 3.
    - (b) Scale each part evenly by how much her body shrinks around it, keeping its shape: about
      0.9 on the torso, 0.75–0.8 on the thighs [mine]. Ribbon widths the same way.
    - (c) Let them squash with the body, as Larian's gnome camp clothes do. Round studs and bows go
      oval.
 
    Default: (b).
-2. **Release.** Body Type 2 (1.1.0.4) is built and synced but not yet on mod.io.
+2. **Release.** Body Type 3 (1.1.0.4) is built and synced but not yet on mod.io.
    - (a) Release 1.1 now and bring gnomes in 1.2.
-   - (b) Hold 1.1 and release Body Type 2 and gnomes together.
+   - (b) Hold 1.1 and release Body Type 3 and gnomes together.
 
-   Default: (a), since Body Type 2 has passed in game.
+   Default: (a), since Body Type 3 has passed in game.
 3. **Test character.** A new forest, deep or rock gnome woman. All three wear the same body, so one
    is enough. Default: whichever you like.
 
 **Answers (2026-11-21) [agreed]:**
 1. (b): "go with b". Each rigid part scales evenly by how much her body shrinks around it, shape kept;
    ribbon widths the same way.
-2. Neither: "My plan is to wait to release BT2, gnome, and then halfling together." Body Type 2,
-   gnomes and halflings go out in one release. Body Type 2 stays unreleased until then.
+2. Neither: "My plan is to wait to release BT2, gnome, and then halfling together." Body Type 3,
+   gnomes and halflings go out in one release. Body Type 3 stays unreleased until then.
 3. Not answered yet; ask at stage G.
 
 ## 8. Stage A results: the body map (2026-11-21)
@@ -167,12 +167,12 @@ Each stage ends with renders beside Body Type 1 and the numbers, and waits for y
 transform, which is rigid. With `--bone-scale` each bone's move also stretches along its segment
 (its head to the head of the child that continues the limb), so that child joint lands on hers;
 offsets across the bone are kept. Twist bones take their limb's segment; `Root_M` and end bones
-stay rigid. The option is off by default, so the released Body Type 2 map reproduces. Unit tests:
+stay rigid. The option is off by default, so the released Body Type 3 map reproduces. Unit tests:
 70 pass.
 
 **The map** (`reference/game/bodies/map_HUM_F_GNO_F.npz`, local) [measured]:
 
-| | Rigid warp | `--bone-scale` | Body Type 2 [doc] |
+| | Rigid warp | `--bone-scale` | Body Type 3 [doc] |
 | --- | --- | --- | --- |
 | Vertices paired | 91.75% | 97.10% | 98% |
 | Anchored | 81.55% | 93.01% | 92% |
@@ -194,7 +194,7 @@ joint at 0.307; before, the shin and ankle landed on her sole.
 The gate (§5: at least 90% anchored, a handful turned, 99% within about 1.5 mm) passes.
 
 **Hide regions against her joints** [measured: COLOR_0 green on each body]: the `knees` region
-ends 23 mm below her knee joint (Body Type 1: 21 mm, Body Type 2: 36 mm). The `feet` region's top is
+ends 23 mm below her knee joint (Body Type 1: 21 mm, Body Type 3: 36 mm). The `feet` region's top is
 at 0.089 m (Body Type 1: 0.099), with her ankle joint at the same height as Body Type 1's.
 
 **Her cloth colliders** (`GNO_F_NKD_Body_ClothCollider`, `9b7be97b-9415-ba19-1bff-08dd0aa4a3fb`):
@@ -211,7 +211,7 @@ at 0.089 m (Body Type 1: 0.099), with her ankle joint at the same height as Body
 | Sprint (`Sprint_F_Combat_01`) | 142° | 117° [doc] |
 | Bind pose | 10° | 2° |
 
-She bends the knee much further. Behind the knee is where Body Type 2's stockings first showed
+She bends the knee much further. Behind the knee is where Body Type 3's stockings first showed
 skin (at 95°), so stages D and G test her run and sprint.
 
 **Next: stage B, the boots.**
@@ -221,7 +221,7 @@ skin (at 95°), so stages D and G test her run and sprint.
 You said "go ahead with stage B". The refit tool gained option (b) (`--rigid-scale=local`) and
 both boots were carried to her. Nothing is weighted yet: the first pass raised a design question.
 
-**Option (b) in `tools/refit_to_body.py`** (`--rigid-scale=local`; off by default, so Body Type 2
+**Option (b) in `tools/refit_to_body.py`** (`--rigid-scale=local`; off by default, so Body Type 3
 reruns the same):
 - Hardware: each rigid group takes the best-fit uniform scale of its carried vertices, so it
   shrinks evenly by as much as the body around it, shape kept. Touching parts scale together as one
@@ -236,7 +236,7 @@ reruns the same):
 Body Type 1 left of each pair):
 - The foot fit: lengths ×0.851, widths ×1.018, heights over the sole's rim ×0.982; residual 2.1 mm
   median, 4.7 at 95% [measured].
-- With Body Type 2's handover (0.10–0.17 m) the foot rule and her leg's motion part by up to 55 mm,
+- With Body Type 3's handover (0.10–0.17 m) the foot rule and her leg's motion part by up to 55 mm,
   because her shin above the ankle is half as long, and the uppers fold (1,460 crossing pairs).
   Handing over at her ankle (0.07–0.10 m) and smoothing the shafts' motion over 8 mm, as the clothes
   are, leaves both uppers and the red boots clean.
@@ -319,7 +319,7 @@ These are Body Type 1's rules, with these changes:
   themselves (297 crossing pairs in her run; 236 at 6 mm; 8 mm sank them into the upper) [mine].
 - New: parts that touch average their weights together (`PAIR_SMOOTH`, 6 mm, within each rigid
   group). The top hooks sit 0.4 mm from their washers, and with separate weights they crossed in every
-  ankle bend: 211 pairs in her sprint, 18 now [mine]. Off for Body Types 1 and 2, which rerun the
+  ankle bend: 211 pairs in her sprint, 18 now [mine]. Off for Body Types 1 and 3, which rerun the
   same.
 
 **Her ankle bends further than Body Type 1's** [measured from the loops, shin-to-foot angle change
@@ -441,7 +441,7 @@ The bows as a whole are ×0.853 (stocking bows) and ×0.912 (vest bows).
   check mesh's name.
 - No crossings with the body, between pieces, or within a piece.
 
-Three check fixes on the way. Body Types 1 and 2 still show 0 FAIL and the same results:
+Three check fixes on the way. Body Types 1 and 3 still show 0 FAIL and the same results:
 - `check_garment.py` tests self-intersection on the exported triangles. As quads, a shell quad by
   the fly crossed the placket wall that touches it by design. The quad is 0.48 mm out of plane (the
   panel's 95th percentile is 0.40 mm, Body Type 1's 0.47), and Body Type 1's wall also sits only
@@ -483,7 +483,7 @@ You said "Start C2". C1 is adopted: `dorothy-gno.blend` is the C1 workbench (sta
 `dorothy-gno-20261121-112350-pre-c1.blend`). C2 is in the test workbench `dorothy-gno-c2-test.blend`.
 
 **The corset, laid out again on her** (`tools/create_dorothy_corset.py --body=GNO_F
---map=reference/game/bodies/map_HUM_F_GNO_F.npz --keep-mesh --scale=0.90`), by Body Type 2's rules (§13 of
+--map=reference/game/bodies/map_HUM_F_GNO_F.npz --keep-mesh --scale=0.90`), by Body Type 3's rules (§13 of
 `body-type-2-plan.md`): heights through the front midline's height map, widths as fractions of her own
 section, the same mesh, UVs and tags, the cup cords where Body Type 1 has them on the shell. New for her:
 - **Her torso limit** for the sections: 0.145 m. Her torso reaches 0.131–0.136 m at the corset's top, and
@@ -492,7 +492,7 @@ section, the same mesh, UVs and tags, the cup cords where Body Type 1 has them o
   of the area ratio, Body Type 1 z 1.24–1.39) [measured]; the carried corset gave ×0.906. It applies to
   the busk (20 → 18 mm), the piping bead and facing, the cup cords and the lace's drop. Offsets and gaps
   stay, and so do the lace's 8 gathers along the hem, whose length didn't change (142 mm both).
-- **Body Types 1 and 2 rebuild unchanged** (0.0000 mm, with and without `--keep-mesh`).
+- **Body Types 1 and 3 rebuild unchanged** (0.0000 mm, with and without `--keep-mesh`).
 
 **Two crossings fixed on the way** [measured]:
 - The right cup cord cut one cup face (4 pairs). It is the left cord mirrored, but the shell's right half
@@ -582,26 +582,26 @@ follows the midline heights. The test workbench is adopted as `dorothy-gno.blend
 ## 12. Stage D: weights and poses (2026-11-21)
 
 All fifteen clothing pieces are weighted from her own body (`tools/skin_dorothy_outfit.py --body=GNO_F`), by
-Body Type 2's method: garment rules at Body Type 1's places, body rules through the map, weights copied from
+Body Type 3's method: garment rules at Body Type 1's places, body rules through the map, weights copied from
 her skin. They are checked in the 26 test poses and in her own loops every 0.1 s (`GNO_F_Rig_DFLT_LOCO_*`:
 walk 16 frames, run 14, sprint 10), against Body Type 1's test poses and its run. Nothing is exported.
 
-**Four rules for her** (Body Types 1 and 2 weigh exactly as before: 30 pieces, largest difference 0.000000):
+**Four rules for her** (Body Types 1 and 3 weigh exactly as before: 30 pieces, largest difference 0.000000):
 1. **Shoulder bow knots, each on its own shoulder.** The tool read the vest at the centre of both knots
    together, at the back of the neck (Chest_M 0.95 on Body Type 1, 0.92 on her), where the vest under each
-   knot is Scapula about 0.6. Body Types 1 and 2 shipped so and passed in game. Her walk and run move the
+   knot is Scapula about 0.6. Body Types 1 and 3 shipped so and passed in game. Her walk and run move the
    shoulder blades, and the knots and loops sank into her shoulders: up to 957 vertices, 30.4 mm, in walk
    [measured]. Now each knot reads the vest under its own centre (Scapula 0.59, Chest 0.33): at most 28
    vertices, 5.1 mm. This also cleared the tails against the vest's binding with the arms down 20 degrees
    (22 pairs to 0) and forward 90 (24 to 0).
-2. **The side lace over the belt** (a general rule, inert on Body Types 1 and 2): within 2 mm of the belt or
+2. **The side lace over the belt** (a general rule, inert on Body Types 1 and 3): within 2 mm of the belt or
    shorts it takes their weights, from 12 mm the corset's [mine], measured at her own positions. Their lace
    stays 16 and 20 mm clear. Lace against the belt in the bends: up to 156 pairs, 5.2 mm, now 0-3.
 3. **The vest's lower front smoothed** (Body Type 1's places: y > 0.04, z < 1.33 m, 8 passes) [mine]. On her
    short torso the skin's weights change fast there; the vest folded on itself in bend-forward (92 pairs)
    and side-bend (39), its studs with it. Now 0.
-4. **The cup cord follows the corset under it**, as on Body Type 2: it crossed the cups in bend-back (150),
-   side-bend (86) and bend-forward (43). Now 4 pairs in bend-forward only (Body Type 2: 4).
+4. **The cup cord follows the corset under it**, as on Body Type 3: it crossed the cups in bend-back (150),
+   side-bend (86) and bend-forward (43). Now 4 pairs in bend-forward only (Body Type 3: 4).
 
 **Test poses, Body Type 1 / gnome** (`review/gnome/stageD-poses-bt1.json`, `stageD-poses.json`). Inside:
 vertices more than 1.5 mm inside the visible body (deepest mm); crossings with the body, between pieces and
@@ -625,14 +625,14 @@ within one; the body's own crossings. Poses not listed are clean on both.
 - **Arms up 100 degrees: the shoulder.** Her own skin crosses itself on the shoulder cap there (59 pairs at
   (+-0.15, 0, 1.0); Body Type 1: 0), where the bow tails lie. A ribbon 2 mm over a fold that passes through
   itself can't stay out. Past the pin the tails are cloth in game.
-- **Arms down 45 degrees and more: tail against the binding beside the knot.** Body Types 1 and 2 do the
+- **Arms down 45 degrees and more: tail against the binding beside the knot.** Body Types 1 and 3 do the
   same (16 and 52 triangles at 45, released and passed in game); on her it is 45.
 - **Her walk, run and sprint: the side under the arm.** The vest and corset go up to 15.5 mm in where her
   upper arm passes through her own torso (her body crosses itself at (+-0.15 to 0.2, 0, 0.9) in those
   frames): the arm into the torso, as Body Type 1's arm into the chest at 90 degrees forward.
 - **The crotch and front hip crease** (stride, sit, crouch, kneel, and 7-8 mm at the crotch in her loops).
   Her thighs are short and full, and her own body crosses itself at the crotch in her walk (16-18 pairs).
-  The shorts' halves aren't squeezed (tightest gap 3.1 mm, Body Type 1 4.2; Body Type 2's fix was for 0.3).
+  The shorts' halves aren't squeezed (tightest gap 3.1 mm, Body Type 1 4.2; Body Type 3's fix was for 0.3).
   Body Type 1's sit, crouch and kneel residue is accepted for the same crease. Most of it is between the
   legs or under the frill.
 - **arms-back-35** (vest back against its armhole facing, 16 pairs) and **leg-back-25** (the lowest fly
@@ -688,14 +688,14 @@ Type 1 run the same way beside her. Nothing is exported or built. Her arm set go
 settings, written to `reference/game/workbench/build-dorothy-gno-arms-colliders.json`). Radii in mm, pad
 included:
 
-| Sphere | Body Type 1 (shipped) | Body Type 2 (shipped) | Gnome |
+| Sphere | Body Type 1 (shipped) | Body Type 3 (shipped) | Gnome |
 | --- | --- | --- | --- |
 | Shoulder | 53.9 | 74.7 | 50.5 |
 | Elbow | 39.6 | 59.1 | 41.8 |
 | Wrist | 23.7 | 33.1 | 26.9 |
 
 - Her arms are about as thick as Body Type 1's, on an upper arm 0.74 as long (0.201 m against 0.273).
-- **The deltoid.** Hers stands 4.2 mm out of the fitted shoulder sphere (Body Type 1: 5.5, Body Type 2:
+- **The deltoid.** Hers stands 4.2 mm out of the fitted shoulder sphere (Body Type 1: 5.5, Body Type 3:
   11.6), so the bulge rule grows nothing. Her set comes out as fitted, as Body Type 1's does.
 
 **Her vanilla set** (`GNO_F_NKD_Body_ClothCollider`, the one her body's visual names): 13 spheres on the
@@ -713,7 +713,7 @@ hanging part stands off the stocking, in mm (median by distance below the knot, 
 | Gnome, A: carried, not dropped | 5.5 | 14.0 | 18.0 | 28.7 | 16.2 / 32.9 / 41.7 |
 | **Gnome, B: dropped again (saved)** | 5.2 | 12.6 | 18.3 | 27.2 | **15.9 / 29.8 / 39.3** |
 
-- **The drop barely moves them.** It moves them at most 10.9 mm (Body Type 2: 24), and B hangs a little
+- **The drop barely moves them.** It moves them at most 10.9 mm (Body Type 3: 24), and B hangs a little
   straighter than A. In the renders the two are hard to tell apart. I saved B, by the plan's rule, and kept
   A in a backup.
 - **Her tails are shorter.** They reach 156 mm below the knot (Body Type 1: 195), with a median of 78
@@ -793,7 +793,7 @@ to the Toolkit or committed.
 **One fix first: the lace-up's lacing at rest.**
 - The first export stopped on the lace-up boots: `check_garment` failed them, with 149 faces crossing other
   faces at rest. Stage B had counted these crossings and left them in, up to 1.9 mm deep. The export gate
-  allows none, and Body Types 1 and 2 have none.
+  allows none, and Body Types 1 and 3 have none.
 - There were three places on each boot (`review/gnome/stageF-lacing.png`, before | after, crossing faces red):
   - the top hook and its washer, 0.4-0.9 mm into the facing (107 triangle pairs)
   - two hooks against the lace round them (100)
@@ -828,14 +828,14 @@ to the Toolkit or committed.
 
 **Export** (`tools/export_dorothy.py --body GNO_F`, from `dorothy-gno.blend`):
 
-| Mesh | Vertices / triangles | Bones | Texels per metre at 2048: BT1 / BT2 / gnome |
+| Mesh | Vertices / triangles | Bones | Texels per metre at 2048: BT1 / BT3 / gnome |
 | --- | --- | --- | --- |
 | Clothes | 29,560 / 53,748 | 82 | 1959 / 1678 / 2429 (+24%) |
 | Shoulder tails (cloth, 140 free) | 420 / 640 | 82 | 2272 / 2006 / 2488 (+10%) |
 | Lace-up boots | 21,831 / 40,801 | 82 | 3560 / 3123 / 4231 (+19%) |
 | Red boots | 10,643 / 20,903 | 82 | 3601 / 3201 / 4535 (+26%) |
 
-- The counts match Body Type 1's, with all 82 bones (she has the shoulder twist bones Body Type 2 lacks).
+- The counts match Body Type 1's, with all 82 bones (she has the shoulder twist bones Body Type 3 lacks).
 - The garments shrink but the textures don't, so density rises, as §4 expected.
 - **`check_garment.py`, each export scene: no FAIL**, and the same kinds of warning as Body Type 1
   (`review/export-check*-GNO_F.json` in each item):
@@ -851,16 +851,16 @@ to the Toolkit or committed.
   matches except n-gons split along the other diagonal: 12 triangles on the clothes, 60 on the lace-ups and
   8 on the red boots. They have the same corners and the same UV area. The shoulder tails match exactly. One
   texture set serves all three bodies.
-- **Body Types 1 and 2 are untouched.** Their `HUM_F.glb` and `HUM_FS.glb` files are unchanged, and their
+- **Body Types 1 and 3 are untouched.** Their `HUM_F.glb` and `HUM_FS.glb` files are unchanged, and their
   workbenches weren't opened for writing. Run on Body Type 1, the lacing tool finds nothing to do.
 
 **Manifests and colliders:**
 - The three items' `outfit.json` have `"bodies": ["HUM_F", "HUM_FS", "GNO_F"]`. Their descriptions wait for
   stage H.
-- `art/cloth_collider.json` gains her arm set (stage E's, exactly). Body Types 1 and 2's sets are unchanged.
+- `art/cloth_collider.json` gains her arm set (stage E's, exactly). Body Types 1 and 3's sets are unchanged.
 - `bundle.json`: version 1.1.0.4 -> 1.1.0.5 [mine], so the Mod Manager shows the gnome build.
 
-**Build** (`python outfit.py build dorothy`): 61.8 MB, 67 files (Body Type 2's build: 59.2 MB, 64). The gnome
+**Build** (`python outfit.py build dorothy`): 61.8 MB, 67 files (Body Type 3's build: 59.2 MB, 64). The gnome
 adds only its three GR2s.
 
 **Generated banks** (`src/`):
@@ -897,11 +897,11 @@ You said "I am home now. go ahead". Details are in `docs/validation.md`, "Dereth
 - Your Publish Local, 1.1.0.6: the pak matches our build except the Toolkit's own `GUI/metadata.lsf` and
   `meta.lsx`, and it has no top-level `.loca`. The profile entry was raised to 1.1.0.6.
 - In game, on a new gnome character, you said: "I can't find anything wrong with what you've created."
-- Body Types 1 and 2 weren't reported this time. Their meshes are byte-identical to 1.1.0.3's, which passed on
+- Body Types 1 and 3 weren't reported this time. Their meshes are byte-identical to 1.1.0.3's, which passed on
   both.
 
 **Next: stage H, text**, on request: gnomes in the tooltips, the Mod Manager description (247 of 250 characters
-now, so it needs rewording) and the listing. Halflings come after (plan §1: BT2, gnome and halfling release
+now, so it needs rewording) and the listing. Halflings come after (plan §1: BT3, gnome and halfling release
 together).
 
 ## 16. Stage H: text (2026-11-22)
@@ -909,7 +909,7 @@ together).
 You said "go ahead with stage H", then "Instead of 'women' just say 'female'". Details are in `docs/validation.md`,
 "Derethee gnome text, 1.1.0.7".
 
-- Tooltips (corset, both boots, bag): "…fitted for Body Types 1 and 2 (humans, elves, half-elves, drow and tieflings)
+- Tooltips (corset, both boots, bag): "…fitted for Body Types 1 and 3 (humans, elves, half-elves, drow and tieflings)
   and for female gnomes."
 - Mod Manager description and mod.io summary, 247 of 250 characters: "Derethee's camp outfit from The Wizard of
   Odd's YouTube shorts: a satin corset, studded denim, ribboned stockings and two pairs of boots. For Body Types 1
@@ -920,5 +920,5 @@ You said "go ahead with stage H", then "Instead of 'women' just say 'female'". D
 - Build 1.1.0.7, synced to the Toolkit. Your Publish Local, 1.1.0.8, audited: only the Toolkit's own two files differ,
   and the tooltips and description are the new text. Profile entry raised to 1.1.0.8.
 - In game on 1.1.0.8 you re-checked the other female body types: "they all look correct."
-- Next: a look at a tooltip in game; then halflings (plan §1), and the release with Body Type 2 and gnomes together.
+- Next: a look at a tooltip in game; then halflings (plan §1), and the release with Body Type 3 and gnomes together.
 

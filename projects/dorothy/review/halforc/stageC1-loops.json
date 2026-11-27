@@ -1,5 +1,5 @@
 {
- "note": "tools/check_dorothy_outfit_poses.py on dorothy-fs.blend (Body Type 2, its own loops; fs-*) and dorothy-hrc.blend (half-orc, her loops; hrc-*), 8 frames per loop; the clothes still carry Body Type 2's weights (stage D re-derives them from her body)",
+ "note": "tools/check_dorothy_outfit_poses.py on dorothy-fs.blend (Body Type 3, its own loops; fs-*) and dorothy-hrc.blend (half-orc, her loops; hrc-*), 8 frames per loop; the clothes still carry Body Type 3's weights (stage D re-derives them from her body)",
  "loops": {
   "fs-walk": {
    "frames": 8,

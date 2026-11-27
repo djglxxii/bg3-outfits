@@ -53,8 +53,8 @@ UPPER_SMOOTH = (0.0, 0.0, 0.0)   # (sigma, z0, z1): the upper's weights averaged
                                  # faded over 10 mm outside (0: as copied)
 BODY_TYPE = next((a.split("=", 1)[1] for a in ARGS if a.startswith("--body=")), "HUM_F")
 if BODY_TYPE == "HUM_FS":
-    # Body Type 2 (2026-11-20): as skin_dorothy_boots.py, the values above read off the refitted upper at the
-    # same vertices [derived]; the ball blend centred on Body Type 2's own Toes head, widths x1.161 [mine].
+    # Body Type 3 (2026-11-20): as skin_dorothy_boots.py, the values above read off the refitted upper at the
+    # same vertices [derived]; the ball blend centred on Body Type 3's own Toes head, widths x1.161 [mine].
     BALL_HALF, BALL_SHIFT = 0.041, 0.006
     BLEND, BLEND_BACK, BLEND_TOP_BACK = (0.080, 0.220), 0.073, 0.142
     Y_BACK, Y_FRONT = -0.028, 0.018

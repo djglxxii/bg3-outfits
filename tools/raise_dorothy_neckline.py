@@ -1,8 +1,8 @@
 """Raise the corset's neckline over the outer cups on one body, keeping its mesh (half-orc plan, stage G, 2026-11-24).
 
 In game (1.1.0.21) the female half-orc's areola showed above the outer top of each cup. Her nipple sits where Body
-Type 2's does, and the edge clears it by 15-21 mm (Body Type 2: 11.9), but her body's MSK (blue channel) paints a
-much larger areola than Body Type 2's: about 40 mm across. Its soft rim reaches up to 7 mm over the edge at rest,
+Type 2's does, and the edge clears it by 15-21 mm (Body Type 3: 11.9), but her body's MSK (blue channel) paints a
+much larger areola than Body Type 3's: about 40 mm across. Its soft rim reaches up to 7 mm over the edge at rest,
 11 mm in her idles and walk, and more seen from above (the half-orc plan, §19). Her corset was carried from Body Type
 2's (stage C2), and the rule rebuild that would key it to her breast stretched the embroidery 2.2x under her filled
 underbust, so this lifts the carried mesh in place instead.

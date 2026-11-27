@@ -6,7 +6,7 @@
   crossings between and within boot pieces; the left toe tip's height change (sign check).
 Args: json=<path> [pieces=A,B,...] (default the lace-up boots' five; the first is the upper, whose toe tip and
 heel are tracked; pieces=DOR_RedBootUpper,DOR_RedBootSole checks Dorothy's Red Boots) [body=HUM_FS] (the
-body prefix: HUM_FS on the Body Type 2 workbench, dorothy-fs.blend) [anims=tag:<LSLib DAE>,...] [anim_step=0.1]
+body prefix: HUM_FS on the Body Type 3 workbench, dorothy-fs.blend) [anims=tag:<LSLib DAE>,...] [anim_step=0.1]
 (frames of the body's own loops every anim_step seconds, tools/anim_poses.py: a gnome's run flexes the ankle up
 45 degrees from bind and her sprint 32, Body Type 1's run 19, where the synthetic bends stop at 25; gnome plan §9)
   blender.cmd --background reference/game/workbench/dorothy.blend --python-exit-code 1

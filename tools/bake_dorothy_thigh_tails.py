@@ -23,7 +23,7 @@ rest position; UVs, weights and topology are kept. A free vertex closer than cle
 is pushed out to it. Run tools/retarget_dorothy_tail_uvs.py afterwards, so the UV spacing follows the new
 3D spacing. The cloth paint stays on the mesh for this bake; the export no longer makes these tails cloth.
 body [default HUM_F]: the body in the open scene, whose sphere set is read from collider_json and whose glTF
-gives the bone frames. Body Type 2 (2026-11-20): dorothy-fs.blend, body=HUM_FS, against capsules fitted to its
+gives the bone frames. Body Type 3 (2026-11-20): dorothy-fs.blend, body=HUM_FS, against capsules fitted to its
 own legs; its tails start from Body Type 1's settled shape carried over (tools/refit_to_body.py).
 The gnome (2026-11-21): dorothy-gno.blend, body=GNO_F, the same way; her drop moves the tails at most 11 mm.
 The halfling (2026-11-22): dorothy-hfl.blend, body=HFL_F; the drop moves them at most 11.9 mm and stretches the
@@ -32,7 +32,7 @@ The dwarf (2026-11-23): dorothy-dwr.blend, body=DWR_F; the drop moves them at mo
 edge more than 0.77% (0.05 mm).
 collide [default capsules]: what the tails fall against. "capsules" is the fitted leg set (1.0.0.12).
 "stocking" is the stocking mesh itself in the rest pose, with the same 2 mm distance: a round capsule stands
-proud of a thigh that is flatter than a circle, up to 20 mm on Body Type 1 and 24 mm on Body Type 2, where the
+proud of a thigh that is flatter than a circle, up to 20 mm on Body Type 1 and 24 mm on Body Type 3, where the
 tails hang (stage E). collider_json is then not needed.
 tails [default thigh] (half-orc plan, stage E, 2026-11-23): "shoulder" bakes the shoulder bows' tails
 (DOR_VestBows region 4) instead, against the arm capsules in collider_json (tools/fit_dorothy_colliders.py

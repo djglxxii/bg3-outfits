@@ -84,6 +84,8 @@ Every body type needs its own fitting, and doing them all up front is too much w
 
 The denim, leather, suede and rubber textures are built from CC0 scans by [Poly Haven](https://polyhaven.com) and [ambientCG](https://ambientcg.com).
 
+The character in the pictures has a head from [Elven Head Pack](https://mod.io/g/baldursgate3/m/elven-head-pack) by ManuliParoni and hair from [Tav's Hair Salon](https://mod.io/g/baldursgate3/m/tavs-hair-salon) by Toarie. Neither is needed for the outfit.
+
 ### Requirements
 
 None. The Y2K Street Outfit uses Larian's own mod system and nothing else: **no Script Extender and no other mods required.**
@@ -130,9 +132,11 @@ the page, its text and its tags weren't read from mod.io here. The next build mu
 3. **Existing saves.** The page says existing saves work, as the other two do, because Derethee's bag
    turned up in an existing save's Tutorial Chest from the same treasure table. That is inferred for
    this mod, not seen.
-4. **Credit for the character.** Partly answered (the user, 2026-11-25): "the tattoo and jewerly is
-   Vanilla assets", so neither needs a credit. The hair wasn't named. If it comes from another mod,
-   that mod's name and author go under Credits; the page can take the line at any time.
+4. **Credit for the character.** Answered. The tattoo and jewellery are vanilla (the user, 2026-11-25:
+   "the tattoo and jewerly is Vanilla assets"). The head and hair come from two mods, credited under
+   Credits on every outfit's page (the user, 2026-11-27: "we should give credit to `elven-head-pack,
+   tav's hair salon` mods which I use for the promotional images. Discretely credit these in the
+   mod.io public descriptions somewhere"). Authors from each mod's `meta.lsx` and mod.io page.
 5. **Wording.** The line about the mind flayer on the handbag is out (the user, 2026-11-25: "keep the
    joke silent"). The opener, the badge line, the note on the sunglasses' fit and the
    "made to be worn together" point are mine. Change anything you like.

@@ -1,0 +1,15 @@
+{
+  "meshes": {
+    "Skirt": {
+      "AnimDriveSpringForce": 100,
+      "StiffnessFrequency": 100,
+      "Damping": [
+        0.1,
+        0.1,
+        0.1
+      ],
+      "LinearStiffness": 5,
+      "AnimDriveDampingForce": 500
+    }
+  }
+}

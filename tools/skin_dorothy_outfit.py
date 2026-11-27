@@ -15,7 +15,7 @@ Run after the create_dorothy_* scripts, which rebuild their pieces and so drop t
       --python tools/skin_dorothy_outfit.py -- --body=DWR_F [--save]   (the dwarf: the halfling's settings,
       and the buckle on one weight set)
   blender.cmd --background reference/game/workbench/dorothy-hrc.blend --python-exit-code 1
-      --python tools/skin_dorothy_outfit.py -- --body=HRC_F [--save]   (the half-orc: Body Type 2's settings,
+      --python tools/skin_dorothy_outfit.py -- --body=HRC_F [--save]   (the half-orc: Body Type 3's settings,
       a knot per side and 1 stocking pass)
   Trials (any body): --stocking-passes=N, --vest-passes=N, --drape-blend=near,far, --one-weight=A,B,
   --one-weight-each=A,B, --knot-per-side; without --save they change nothing.
@@ -61,7 +61,7 @@ ARGS = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
 SAVE = "--save" in ARGS
 
 RIG = "Armature"
-# Other bodies (Body Type 2 plan, stage D, 2026-11-20): --body=HUM_FS weights the pieces refitted to that body
+# Other bodies (Body Type 3 plan, stage D, 2026-11-20): --body=HUM_FS weights the pieces refitted to that body
 # (reference/game/workbench/dorothy-fs.blend, tools/refit_to_body.py) from its own skin. Every rule below
 # stays Body Type 1's and is read at the same place on the garment or the body, not at the same height:
 # - garment tests (the smoothing zones) and garment distances along a piece (the bow tails' blend from
@@ -101,7 +101,7 @@ def _shorts_smooth(p):
 
 
 def _shorts_smooth_fs(p):
-    """Body Type 2 (stage D, 2026-11-20): also the centre back seam up the seat, within 4 cm of it (Body Type 1
+    """Body Type 3 (stage D, 2026-11-20): also the centre back seam up the seat, within 4 cm of it (Body Type 1
     places). With Body Type 1's zones the seat pinched into a vertical groove beside the seam in walk and
     stride, and the seam crossed itself in stride (9 pairs; 5 with this). 6 cm looked the same [mine]."""
     return _shorts_smooth(p) or (abs(p.x) < 0.04 and p.y < -0.05 and p.z < 1.10)
@@ -120,21 +120,21 @@ SMOOTH = {
     # The back armhole's facing crossed the shell in arms-raised (4) [mine].
     "DOR_Vest": (lambda p: abs(p.x) > 0.10 and 1.30 < p.z < 1.50, 8, 0.5),
 }
-# The half-orc (half-orc plan stage D, 2026-11-23) is Body Type 2's skeleton and mesh reshaped, and her clothes
-# were carried from Body Type 2's, so she starts from Body Type 2's settings [mine].
+# The half-orc (half-orc plan stage D, 2026-11-23) is Body Type 3's skeleton and mesh reshaped, and her clothes
+# were carried from Body Type 3's, so she starts from Body Type 3's settings [mine].
 if BODY_TYPE in ("HUM_FS", "HRC_F"):
     SMOOTH["DOR_Shorts"] = (_shorts_smooth_fs, 10, 0.5)
-    # Body Type 2 in game, 1.1.0.1 (2026-11-20): when running, thigh skin showed through the stockings behind
+    # Body Type 3 in game, 1.1.0.1 (2026-11-20): when running, thigh skin showed through the stockings behind
     # the knee. Its knees mask ends 36 mm below the knee joint (Body Type 1: 21), so more visible skin folds
     # there, and the game's run bends the knee 95 degrees (tools/anim_poses.py). The same zone smoothed 4
     # times instead of 12 lets the stocking follow that skin: exposed skin in the run's swing frames
     # 7,400-9,500 -> 3,700-5,100 mm2 (Body Type 1 as shipped: 2,700-6,200), walk and leg-back still free of
     # stocking folds. No back extension at all exposed less (2,800-3,400) but folded the stocking in walk (17
-    # crossings) [mine]. Body Type 2 plan §17.
+    # crossings) [mine]. Body Type 3 plan §17.
     SMOOTH["DOR_Stockings"] = (SMOOTH["DOR_Stockings"][0], 4, 0.5)
 if BODY_TYPE == "HRC_F":
-    # The half-orc (half-orc plan stage D, 2026-11-23): her sprint bends the knee 135 degrees (Body Type 2's 116), and
-    # with Body Type 2's 4 passes more skin showed behind her knee than behind Body Type 2's in its own loops (most in
+    # The half-orc (half-orc plan stage D, 2026-11-23): her sprint bends the knee 135 degrees (Body Type 3's 116), and
+    # with Body Type 3's 4 passes more skin showed behind her knee than behind Body Type 3's in its own loops (most in
     # a frame, both knees: walk 4,937 / 3,428 mm2, run 7,446 / 5,830, sprint 9,228 / 5,482). With 1 pass: walk 3,180,
     # run 4,338, sprint 5,579; the stocking's folds in the loops rose 3-12% (sprint 283 -> 291 pairs), and the walk and
     # leg-back test poses stay free of them. 2 passes: sprint 6,556; 0 passes folded the stocking in the walk pose
@@ -142,7 +142,7 @@ if BODY_TYPE == "HRC_F":
     SMOOTH["DOR_Stockings"] = (SMOOTH["DOR_Stockings"][0], 1, 0.5)
 if BODY_TYPE == "HFL_F":
     # The halfling (halfling plan stage D, 2026-11-22): her walk bends the knee 90 degrees (the gnome's 73), near the
-    # 95 of Body Type 2's run, and Body Type 2's 4 passes cut her skin showing behind the knee by about 15% (worst
+    # 95 of Body Type 3's run, and Body Type 3's 4 passes cut her skin showing behind the knee by about 15% (worst
     # knee in a frame: run 4,198 -> 3,499 mm2, sprint 3,968 -> 3,313, walk 3,087 -> 2,621); the stocking's folds
     # inside the knee rose about 10% (run 209 -> 228 pairs) [mine].
     SMOOTH["DOR_Stockings"] = (SMOOTH["DOR_Stockings"][0], 4, 0.5)
@@ -179,7 +179,7 @@ TRIM_FOLLOWS_SHELL = {
     "DOR_Shorts": ({4, 5, 6}, {1, 2, 3}),
     "DOR_Vest": ({4, 5, 6}, {1, 2, 3}),
 }
-# Body Type 2 only (stage D, 2026-11-20): the corset's cup-seam cord (create_dorothy_corset.py REGION cord 8)
+# Body Type 3 only (stage D, 2026-11-20): the corset's cup-seam cord (create_dorothy_corset.py REGION cord 8)
 # follows the shell under it (cup 1, centre 2, side front 3, side back 4, busk 5). Read off the skin, it crossed
 # the shell under the bust in bend-forward-36 (76 pairs) and side-bend-24 (4): under the fuller bust the cord's
 # and the shell's nearest skin points carry different weights. Body Type 1's released weights are unchanged.
@@ -201,13 +201,13 @@ BOW_KNOT_REGION = 2
 # centre, as the thigh bows do (gnome plan stage D, 2026-11-21).
 # The half-orc too (half-orc plan stage D, 2026-11-23): on the shared centre (Chest_M 0.82, Neck_M 0.18 on her)
 # her bigger shoulders took the knots and loops in, in her walk (up to 255 bow vertices, 11.8 mm) and sprint (628,
-# 20.7 mm); Body Type 2's own walk 38, 4.9 mm. Per side (Scapula 0.47, Chest 0.42, Neck 0.10): walk 1, run 0, sprint 7
+# 20.7 mm); Body Type 3's own walk 38, 4.9 mm. Per side (Scapula 0.47, Chest 0.42, Neck 0.10): walk 1, run 0, sprint 7
 # (4.0 mm), and her test poses unchanged. --knot-per-side for trials on other bodies.
 KNOT_PER_SIDE = GNOME_RULES or BODY_TYPE == "HRC_F" or "--knot-per-side" in ARGS
 # The corset's side lace hangs from the hem; where it comes down over the belt or the shorts it takes their weights:
 # within 2 mm of them all theirs, from 12 mm all the corset's [mine]. Distances at this body's own positions: on the
 # gnome's short waist the lace drapes over the belt's top edge (1 mm off it) and crossed it in every bend (up to 156
-# pairs, 5.2 mm) on the corset's weights (gnome plan stage D, 2026-11-21). On Body Types 1 and 2 it stays 16 and
+# pairs, 5.2 mm) on the corset's weights (gnome plan stage D, 2026-11-21). On Body Types 1 and 3 it stays 16 and
 # 20 mm clear of them, so their weights are unchanged.
 DRAPE_BLEND = (0.002, 0.012)
 # The halfling (halfling plan stage D, 2026-11-22): her sprint folds the waist until the corset's hem comes down
@@ -223,7 +223,7 @@ DRAPE_BLEND = next((tuple(float(x) for x in a.split("=", 1)[1].split(",")) for a
 # The dwarf (dwarf plan stage D, 2026-11-23): her buckle, on the shorts' weights vertex by vertex, crossed itself
 # in every loop frame where her waist folds (walk 13 pairs, run 15, sprint 30, twist-36 21), its frame against its
 # bar. On one weight set it can't: 0 in all of them; it still touches the belt at 0.0-0.1 mm in the sprint and the
-# bends, as before. Body Types 1 and 2, the gnome and the halfling keep their released weights.
+# bends, as before. Body Types 1 and 3, the gnome and the halfling keep their released weights.
 ONE_WEIGHT = {"DOR_Buckle"} if BODY_TYPE == "DWR_F" else set()
 ONE_WEIGHT |= next((set(a.split("=", 1)[1].split(",")) for a in ARGS if a.startswith("--one-weight=")), set())
 # The same for a piece of many small rigid parts (studs): each loose part takes the source's weights under its own

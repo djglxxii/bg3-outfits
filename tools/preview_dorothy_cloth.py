@@ -39,16 +39,16 @@ on where the cloth takes it before a build.
   measured as cloth tails are, but get no cloth: they move with their skin, as tails baked by
   tools/bake_dorothy_thigh_tails.py ship. Run it with colliders=none; the shots and numbers then compare with
   another body's cloth run.
-- body [default HUM_F] (Body Type 2 plan, stage E, 2026-11-20): the body in the open scene; its glTF gives the
-  bone frames and its own vanilla set is "body" (HUM_FS_NKD_Body_ClothCollider for Body Type 2: larger at the
+- body [default HUM_F] (Body Type 3 plan, stage E, 2026-11-20): the body in the open scene; its glTF gives the
+  bone frames and its own vanilla set is "body" (HUM_FS_NKD_Body_ClothCollider for Body Type 3: larger at the
   chest, hips and root, docs/outfit-art-workflow.md). On another body than HUM_F each shot aims at the same
   place on the bow: the nearest pinned tail root to its Body Type 1 point, read in source= (the Body Type 1
   workbench, same meshes), plus the same offset, framed as render_dorothy_poses.py does [mine]: x1.25, the
   gnome (GNO_F, gnome plan stage E, 2026-11-21) x1.0, with her own vanilla set (GNO_F_NKD_Body_ClothCollider),
   and the halfling (HFL_F, halfling plan stage E, 2026-11-22) x1.1, with hers (HFL_F_NKD_Body_ClothCollider).
-  The dwarf (DWR_F, dwarf plan stage E, 2026-11-23) takes Body Type 2's x1.25 (her torso is as wide), with her
+  The dwarf (DWR_F, dwarf plan stage E, 2026-11-23) takes Body Type 3's x1.25 (her torso is as wide), with her
   own set (DWR_F_NKD_Body_ClothCollider).
-  The half-orc (HRC_F, half-orc plan stage E, 2026-11-23) takes Body Type 2's x1.25, with her own set
+  The half-orc (HRC_F, half-orc plan stage E, 2026-11-23) takes Body Type 3's x1.25, with her own set
   (HRC_F_NKD_Body_ClothCollider, in SharedDev), whose shoulder spheres (117 mm) are the first arm spheres in a
   vanilla set.
 - anim_idle [default off] (gnome plan stage E, 2026-11-21): a static pose "gameidle" taken from a game animation

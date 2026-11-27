@@ -1,0 +1,35 @@
+{
+  "shader": "CHAR_BASE_AlphaTest",
+  "normal_encoding": "bg3-ag",
+  "mask_slots": [
+    "Thighs"
+  ],
+  "colors": {
+    "Cloth_Primary": [
+      0.9955,
+      0.444,
+      0.5539
+    ],
+    "Cloth_Secondary": [
+      0.0281,
+      0.0246,
+      0.0281
+    ],
+    "Cloth_Tertiary": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "Leather_Primary": [
+      0.0234,
+      0.0234,
+      0.0234
+    ],
+    "Metal_Primary": [
+      0.0367,
+      0.0367,
+      0.0419
+    ]
+  },
+  "skin_suffix": "_Skin"
+}

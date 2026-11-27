@@ -1,0 +1,33 @@
+Sock Hop Outfit four-view turnaround
+Generated with the built-in ImageGen tool.
+
+References in attachment order
+
+1. projects/sock-hop/reference/front.png
+   The same pixels as the supplied C:/T/sock-hop-pose.png. This is the only
+   in-game screenshot and supplies Serelith's identity and worn fit.
+2. temp/sock-hop/turnaround/mesh-left-facing.png
+   Finished clothing only, profile with the nose facing left.
+3. temp/sock-hop/turnaround/mesh-back.png
+   Finished clothing only, rear construction.
+4. temp/sock-hop/turnaround/mesh-right-facing.png
+   Finished clothing only, profile with the nose facing right.
+
+The three construction references came from reference/game/workbench/sock-hop.blend
+using temp/sock-hop/turnaround/render-references.py, the dress and shoe workbench
+collections, and the default-dye stage-6 maps. The render helper flips the
+mirror-handed scene to match the game. The profile and rear likeness were
+reconstructed from the front screenshot, with clothing supported by these renders.
+
+Native master 1983 × 793, RGB PNG.
+The 1080p copy uses a 1920 × 768 sheet centered on black.
+
+Final generation prompt
+
+Create ONE wide four-view Sock Hop Outfit promotional T-pose turnaround. Wide landscape around 2.5:1, ideally 3840 × 1536. Realistic high-quality in-game character rendering, neutral orthographic-style camera, warm-neutral balanced soft studio lighting, one continuous dark charcoal-grey background with a very subtle gradient and minimal contact shadows. Four complete bodies with same scale, crown height and sole baseline, no clipping or overlap. From left to right exactly FRONT, LEFT, BACK, RIGHT, with small clean labels underneath. In LEFT the nose faces left, in RIGHT it faces right. Front and back need wider spaces for the full arm spans, with generous clear gutters; profiles need narrower spaces. No title, props, fancy framing, watermark or other text.
+
+Inputs in order. Image 1 is the user's actual front screenshot and the authority on identity, hair, facial likeness, skin, figure and how the outfit sits on her. Image 2 is a true-left-facing construction render of the finished clothing meshes, image 3 is the back construction render, and image 4 is the true-right-facing construction render. Images 2–4 are garment-only so that real asymmetry, rear details and shoes are clear. Use them for clothing and footwear shapes, colors and orientation, and reconstruct the same person from image 1 in every view. On the front, follow the screenshot's worn proportions and fit. Do not display any screenshot UI or any garment floating alone.
+
+Same adult elf woman as image 1, Serelith: her exact face, slim build, lightly freckled fair skin, blue eyes, small teal drop earrings, neutral forward gaze, platinum-blonde hair in two high tousled loose curly pigtails, with wisps and longer loose front strands. Preserve both pigtails from the back. Keep the ear appearance consistent with the front photograph, most of the ears tucked under the hair. One character rotated, no alternate faces or hairstyle. Repose her to a straight symmetrical T-pose: arms horizontal directly outward at shoulder height, elbows straight, natural open hands palms down, legs straight and feet naturally separated. In true side profiles the arms project directly toward and away from the orthographic camera, foreshortened into the shoulder, with no arms visibly stretching sideways or downward. Front and back shoulders, elbows and hands read as a clear T.
+
+Outfit shown exactly as referenced. A matte pink fitted angora off-shoulder top with short cap sleeves, bare collarbones and the plush white rolled faux-fur collar running all the way around the neckline. Above it the snug separate black neck scarf with smaller pink dots, one front centered square knot and exactly two short pointed hanging ends. From the back only the snug scarf band is visible against the neck; the front knot and tails do not migrate there. Wide black leather waist belt with a single simple black rectangular buckle centered at the front and smooth belt at the back. Black flared felt circle skirt with pink polka dots, above the knee as on the photographed wearer, with narrow white lace visible only at the hem. In FRONT one pink felt poodle on the viewer's right (her left), facing inward toward the center and connected by one thin pink leash to the waist. In the LEFT profile use image 2 for the poodle's foreshortened partial visibility on the front edge of the skirt. In BACK and RIGHT, the skirt only shows its pink dots and hem lace; no poodle or leash on those faces. No other ornament, layered exposed petticoat, tights or additional accessories. White cotton ankle socks with a ribbed fold and one white eyelet lace ruffle each. Glossy black patent Mary Janes, low platforms, smoothly rounded toes, chunky block heels, one narrow strap across each instep and a small brass buckle on the outer side of each shoe. Keep both shoes and both cuffs in front and back, true projective overlap in profiles. Keep the black footwear and skirt separated from the background. Inspect all four views for consistent torso, skirt length, feet, and hair.

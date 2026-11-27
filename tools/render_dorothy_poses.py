@@ -10,7 +10,7 @@ piece: it aims at that point plus the mean posed displacement of the piece's ver
 and clips everything more than `near` metres in front of it, so a raised arm does not hide the shot.
 Writes <outdir>/<shot>.png and <outdir>/shots.json (name, pose, label) for a sheet. The redboot-* shots
 (Dorothy's Red Boots, run after tools/skin_dorothy_red_boots.py) and laceboot-* shots (the lace-up boots)
-render only when named in shots=. body=HUM_FS renders the Body Type 2 workbench (dorothy-fs.blend): the boot
+render only when named in shots=. body=HUM_FS renders the Body Type 3 workbench (dorothy-fs.blend): the boot
 shots then aim at the same places on the refitted boots and frame 15% wider (the foot is 16% longer).
 
 normals=game draws the meshes with the normals the game shades with (skinlib.GameNormals: rest normals turned by the
@@ -19,7 +19,7 @@ lumps the game doesn't draw (references/skinning.md, "Test in poses"). Off by de
 with Derethee's earlier ones, which were all drawn with Blender's; judge lumps in the cloth with it on.
 
 anim=<LSLib DAE> times=t1,... [anim_tag=run] adds poses sampled from a vanilla animation (tools/anim_poses.py) and,
-for each, <tag>-<time>-knee (the back of the left knee, as stride-knee) and <tag>-<time>-legs (Body Type 2 plan
+for each, <tag>-<time>-knee (the back of the left knee, as stride-knee) and <tag>-<time>-legs (Body Type 3 plan
 §17, 2026-11-20)."""
 import json
 import sys
@@ -129,8 +129,8 @@ SHOTS.update({
     "stride-seat": ("stride", "DOR_Shorts", (-0.05, -0.08, 0.95), (-0.35, -1, -0.15), 0.34, 0.4,
                     "stride: under the right seat"),
     "stride-hip": ("stride", "DOR_Shorts", (0.08, 0.09, 1.0), (0.5, 1, 0.3), 0.34, 0.4, "stride: left hip crease"),
-    # Body Type 2, stage D (2026-11-20): the crotch, from in front and below, where the leg panels cross in the
-    # pelvis poses on Body Type 2, and the cleavage, where the cup-seam cord crossed the panel in bend-forward.
+    # Body Type 3, stage D (2026-11-20): the crotch, from in front and below, where the leg panels cross in the
+    # pelvis poses on Body Type 3, and the cleavage, where the cup-seam cord crossed the panel in bend-forward.
     "pelvis-twist-crotch": ("pelvis-twist", "DOR_Shorts", (0.0, -0.01, 0.935), (0.0, 0.55, -1), 0.20, 0.12,
                             "pelvis-twist: crotch from below"),
     "contrapposto-crotch": ("contrapposto", "DOR_Shorts", (0.0, -0.01, 0.935), (0.0, 0.55, -1), 0.20, 0.12,
@@ -144,10 +144,10 @@ for _pose in ("rest", "walk"):           # stride-seat's view in the poses aroun
 # Dorothy's Red Boots (2026-11-20): the left boot from the outer side, its instep from the front, and the back
 # of its collar where a deep knee bend brings the calf and thigh down onto it. They render only when asked
 # for (shots=redboot-...), with the boots shown and the body's feet masked as the boots mask them.
-# The lace-up boots (Body Type 2, 2026-11-20): the same three views.
+# The lace-up boots (Body Type 3, 2026-11-20): the same three views.
 RED_BOOTS = ("DOR_RedBootUpper", "DOR_RedBootSole")
 LACE_BOOTS = ("DOR_BootUpper", "DOR_BootSole", "DOR_BootFacings", "DOR_BootEyelets", "DOR_BootLaces")
-# Rest targets (side, instep, collar) per body. Body Type 2's are Body Type 1's carried by the refit
+# Rest targets (side, instep, collar) per body. Body Type 3's are Body Type 1's carried by the refit
 # (tools/refit_to_body.py), read off the refitted uppers' nearest vertices.
 BOOT_TARGETS = {
     "HUM_F": {"redboot": ((0.10, 0.0, 0.13), (0.11, 0.03, 0.13), (0.095, -0.12, 0.29)),
@@ -163,7 +163,7 @@ BOOT_TARGETS = {
     # The dwarf female (dwarf plan stage D, 2026-11-23): carried the same way, with the offset's height x0.72 as hers.
     "DWR_F": {"redboot": ((0.118, 0.019, 0.111), (0.136, 0.044, 0.114), (0.110, -0.106, 0.208)),
               "laceboot": ((0.121, 0.016, 0.100), (0.140, 0.049, 0.109), (0.112, -0.106, 0.148))},
-}["HUM_FS" if BODY_TYPE == "HRC_F" else BODY_TYPE]   # the half-orc wears Body Type 2's boots (half-orc plan, answer 2)
+}["HUM_FS" if BODY_TYPE == "HRC_F" else BODY_TYPE]   # the half-orc wears Body Type 3's boots (half-orc plan, answer 2)
 K = {"HUM_FS": 1.15, "HRC_F": 1.15, "GNO_F": 0.85, "HFL_F": 0.85, "DWR_F": 1.1}.get(BODY_TYPE, 1.0)    # the boot shots' frame, with the foot's length
 for kind, upper, what in (("redboot", "DOR_RedBootUpper", "red boot"), ("laceboot", "DOR_BootUpper", "lace-up")):
     side, instep, collar = BOOT_TARGETS[kind]
@@ -291,7 +291,7 @@ scene.camera = cam
 REST = {n: [bpy.data.objects[n].matrix_world @ v.co for v in bpy.data.objects[n].data.vertices]
         for n in {s[1] for s in SHOTS.values()} if n in bpy.data.objects}
 if BODY_TYPE != "HUM_F":
-    # Body Type 2 plan, stage D (2026-11-20): the clothes' rest targets are Body Type 1 points. Each is carried
+    # Body Type 3 plan, stage D (2026-11-20): the clothes' rest targets are Body Type 1 points. Each is carried
     # to the same place on the refitted piece: its nearest vertex on the piece in the Body Type 1 workbench
     # (source=, the same mesh), that vertex here, plus the same offset.
     clothes = sorted({SHOTS[s][1] for s in chosen} - set(RED_BOOTS + LACE_BOOTS))
@@ -302,8 +302,8 @@ if BODY_TYPE != "HUM_F":
     src = {n: [o.matrix_world @ v.co for v in o.data.vertices] for n, o in zip(clothes, into.objects)}
     for o in set(bpy.data.objects) - before:
         bpy.data.objects.remove(o, do_unlink=True)
-    # The dwarf takes Body Type 2's 1.25: her corset's side seam is 285 mm round from the front (Body Type 2: 283).
-    KC = {"GNO_F": 1.0, "HFL_F": 1.1}.get(BODY_TYPE, 1.25)   # the clothes' frame and near clip, wider: Body Type 2's torso and
+    # The dwarf takes Body Type 3's 1.25: her corset's side seam is 285 mm round from the front (Body Type 3: 283).
+    KC = {"GNO_F": 1.0, "HFL_F": 1.1}.get(BODY_TYPE, 1.25)   # the clothes' frame and near clip, wider: Body Type 3's torso and
                                  # thighs are x1.2-1.35 Body Type 1's (body-type-2-plan.md §12); the gnome's torso is
                                  # as wide as Body Type 1's and shorter, so her frames stay; the halfling's is
                                  # fuller (her corset's side seam 241 mm round from the front, the gnome's 211) [mine]

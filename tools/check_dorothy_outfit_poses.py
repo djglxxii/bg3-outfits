@@ -3,11 +3,11 @@
   blender.cmd --background reference/game/workbench/dorothy.blend --python-exit-code 1
       --python tools/check_dorothy_outfit_poses.py -- json=<path> [poses=a,b,...] [body=HUM_FS]
 
-body=HUM_FS checks the Body Type 2 workbench (dorothy-fs.blend, tools/refit_to_body.py): its body, and the
+body=HUM_FS checks the Body Type 3 workbench (dorothy-fs.blend, tools/refit_to_body.py): its body, and the
 stocking-fold heights raised by 9.4 mm, the difference in where the visible leg starts (95.4 vs 104.8 mm). body=GNO_F checks the gnome workbench
 (dorothy-gno.blend): her seam threshold 0.12 m, and the stocking fold ring found by topology (below). body=HFL_F
 checks the halfling workbench (dorothy-hfl.blend) the same way, body=DWR_F the dwarf's (dorothy-dwr.blend) with
-a seam threshold of 0.14 m, and body=HRC_F the half-orc's (dorothy-hrc.blend) with Body Type 2's heights.
+a seam threshold of 0.14 m, and body=HRC_F the half-orc's (dorothy-hrc.blend) with Body Type 3's heights.
 
 - check_garment on the fifteen v2 pieces joined (structure, weights, rest fit), no poses;
 - per pose: vertices > 1.5 mm inside the visible body (the body minus the knees/shins masks, doubles
@@ -22,10 +22,10 @@ a seam threshold of 0.14 m, and body=HRC_F the half-orc's (dorothy-hrc.blend) wi
     stocking just behind it (skin come out through the stocking). The gnome's stocking hem (stage C1);
   - skin_exposed_mm2: visible skin the stocking covers at rest (normal ray hits it within 25 mm) whose posed
     normal ray misses it within 30 mm, per leg, split into the back of the knee (within 0.16 x the knee's
-    height of it: Body Type 1's 0.09 m) and elsewhere. Body Type 2's running knee (its plan §17).
+    height of it: Body Type 1's 0.09 m) and elsewhere. Body Type 3's running knee (its plan §17).
 
 anim=<LSLib DAE> times=t1,t2,... [anim_tag=run] adds poses sampled from a vanilla animation (tools/anim_poses.py),
-named <anim_tag>-<time>, e.g. the run loop's swing (Body Type 2 plan §17, 2026-11-20).
+named <anim_tag>-<time>, e.g. the run loop's swing (Body Type 3 plan §17, 2026-11-20).
 The v1 results (14 pieces, 2026-11-15) are in git history of projects/dorothy-outfit/review/
 outfit-stage4-check.json. Moved from a session scratchpad into tools/ for the redo (2026-11-18)."""
 import json
@@ -57,8 +57,8 @@ FOLD_Z, SEAM_Z = {"HUM_F": (0.0875, 0.13), "HUM_FS": (0.0969, 0.1394), "GNO_F": 
 # at 0.085 m, so the gnome's settings apply.
 # DWR_F (dwarf plan, C1, 2026-11-23): her shins mask ends at 90-110 mm over the ankle (Body Type 1: 90-100 mm, under its
 # 0.13), so her seam threshold is 0.14; the stocking's fold ring is found by topology, as on the gnome.
-# HRC_F (half-orc plan, C1, 2026-11-23): Body Type 2's skeleton, legs and feet (her shins within 3.5 mm of its), and
-# Body Type 2's carried stocking, so Body Type 2's heights apply.
+# HRC_F (half-orc plan, C1, 2026-11-23): Body Type 3's skeleton, legs and feet (her shins within 3.5 mm of its), and
+# Body Type 3's carried stocking, so Body Type 3's heights apply.
 sc = bpy.context.scene.collection
 
 
@@ -234,7 +234,7 @@ try:
         M = {n: evaluated(bpy.data.objects[n], dg) for n in PIECES}
         T = {n: BVHTree.FromPolygons(V, F, all_triangles=True) for n, (V, F) in M.items()}
         res = {"inside": {}, "body_x": {}, "pieces_x": {}, "self_x": {}, "seam_cover_mm": {}}
-        # The visible body's own self-crossings (Body Type 2 plan, stage D, 2026-11-20): the residue a garment
+        # The visible body's own self-crossings (Body Type 3 plan, stage D, 2026-11-20): the residue a garment
         # on its skin can't avoid. Count, then the 5 cm cells (rest positions) with the most pairs.
         bset = [set(t) for t in BT]
         bself = [(i, j) for i, j in btree.overlap(btree) if i < j and not (bset[i] & bset[j])]

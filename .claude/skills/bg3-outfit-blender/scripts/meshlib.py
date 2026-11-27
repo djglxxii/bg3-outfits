@@ -143,6 +143,20 @@ def _slerp(a, b, t):
     return ((a * math.sin((1 - t) * om) + b * math.sin(t * om)) / math.sin(om)).normalized()
 
 
+def stadium(width, thick, rows, arc=4):
+    """A stadium cross-section for a flat band (a headband, a folded scarf): (d off the inner surface, h across the band)
+    pairs round it, starting at the middle of the inner face (a seam against the skin), down it, round the bottom, up the
+    outer face and over the top; closed (the first point follows the last). From create_aerobics_sweatbands.py `profile`,
+    used again by create_sock_hop_scarf.py."""
+    half, rr = width / 2 - thick / 2, thick / 2
+    pts = [(0.0, h) for h in np.linspace(0, -half, rows // 2 + 1)]
+    pts += [(rr - rr * math.cos(a), -half - rr * math.sin(a)) for a in np.linspace(0, math.pi, arc + 2)[1:-1]]
+    pts += [(thick, h) for h in np.linspace(-half, half, rows + 1)]
+    pts += [(rr + rr * math.cos(a), half + rr * math.sin(a)) for a in np.linspace(0, math.pi, arc + 2)[1:-1]]
+    pts += [(0.0, h) for h in np.linspace(half, 0, rows // 2 + 1)[:-1]]
+    return pts
+
+
 def hang_ribbon(p0, d0, w0, out, hang, length, kick, bend, lean=0.0, twist=0.0, sway=(0.0, 0.1),
                 step=0.25 * MM):
     """A ribbon tail that leaves a knot and hangs free of the body, as a centreline with a width direction.

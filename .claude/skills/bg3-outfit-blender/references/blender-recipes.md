@@ -338,7 +338,7 @@ Keep the body in the ignored workbench.
   `obj.data` loses the vertex groups. Replace the object instead.
 - `bpy.data.libraries.load` fills the list you hand it: `into.objects = names` replaces the elements
   of `names` in place with the loaded objects, so a later lookup by those names finds nothing,
-  silently. Pass a copy: `into.objects = list(names)`. Dorothy's Body Type 2 pose renders aimed at
+  silently. Pass a copy: `into.objects = list(names)`. Dorothy's Body Type 3 pose renders aimed at
   Body Type 1's points until this was fixed.
 - Divine's glTF interleaves each mesh's attributes in one buffer view with a 72-byte stride
   (position, normal, tangent, colour, UV, joints, weights). Reading an accessor as a packed array

@@ -452,7 +452,7 @@ python outfit.py reference --root-templates
   - a race with a `DefaultParent` that the parent's `ParentRace` doesn't list gets a zero entry
     (`DEFAULT_PARENT_RACES` in `bg3outfits/model.py`: githyanki, dragonborn, half-orcs, and the races on a
     human body above). Without it the game follows `DefaultParent` and never reads the race's own visual:
-    Derethee 1.1.0.19's half-orc clothes drew Body Type 2's mesh in game.
+    Derethee 1.1.0.19's half-orc clothes drew Body Type 3's mesh in game.
 
   Of the 511 vanilla templates with ParentRace, none gives a race its own visual and a redirect at the same
   time, and all 514 with a race map pair a `DefaultParent` race's own visual with a ParentRace entry. Check a

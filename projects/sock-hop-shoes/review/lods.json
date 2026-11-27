@@ -21,15 +21,15 @@
   ]
  },
  "close_up": {
-  "HUM_F_ARM_SockHopShoes_Body": 56774,
+  "HUM_F_ARM_SockHopShoes_Body": 55980,
   "HUM_F_ARM_SockHopShoes_Skin": 2604
  },
  "seen": {
-  "HUM_F_ARM_SockHopShoes_Body": 51993,
+  "HUM_F_ARM_SockHopShoes_Body": 51319,
   "HUM_F_ARM_SockHopShoes_Skin": 2604
  },
  "kept": {
-  "HUM_F_ARM_SockHopShoes_Body": 55981,
+  "HUM_F_ARM_SockHopShoes_Body": 55266,
   "HUM_F_ARM_SockHopShoes_Skin": 2604
  },
  "levels": [
@@ -38,37 +38,37 @@
    "tolerance_mm": 0.75,
    "meshes": {
     "HUM_F_ARM_SockHopShoes_Body": {
-     "triangles": 10914,
-     "vertices": 7654,
+     "triangles": 10852,
+     "vertices": 7577,
      "surface_mm": [
       0.09,
-      0.55,
-      0.96
+      0.61,
+      1.03
      ],
      "texture_mm": [
       0.07,
-      0.4,
-      0.71
+      0.39,
+      0.67
      ],
      "posed_mm": {
       "walk-a": [
-       0.55,
-       0.96
+       0.61,
+       1.03
       ],
       "walk-b": [
-       0.55,
-       0.96
+       0.61,
+       1.03
       ],
       "sprint-a": [
-       0.55,
-       0.96
+       0.61,
+       1.03
       ],
       "sprint-b": [
-       0.55,
-       0.96
+       0.61,
+       1.03
       ]
      },
-     "pixels_99": 0.37,
+     "pixels_99": 0.41,
      "bones": 4
     },
     "HUM_F_ARM_SockHopShoes_Skin": {
@@ -106,13 +106,13 @@
      "bones": 4
     }
    },
-   "triangles": 13518,
+   "triangles": 13456,
    "come_through": {
     "rest": 2,
-    "walk-a": 3,
-    "walk-b": 3,
+    "walk-a": 2,
+    "walk-b": 2,
     "sprint-a": 2,
-    "sprint-b": 3
+    "sprint-b": 2
    },
    "skin_crossings": {
     "rest": 3,
@@ -134,37 +134,37 @@
    "tolerance_mm": 1.75,
    "meshes": {
     "HUM_F_ARM_SockHopShoes_Body": {
-     "triangles": 6187,
-     "vertices": 4747,
+     "triangles": 6181,
+     "vertices": 4735,
      "surface_mm": [
       0.21,
-      1.24,
-      2.34
+      1.35,
+      2.02
      ],
      "texture_mm": [
       0.14,
-      0.82,
-      1.76
+      0.78,
+      1.5
      ],
      "posed_mm": {
       "walk-a": [
-       1.24,
-       2.33
+       1.35,
+       2.02
       ],
       "walk-b": [
-       1.24,
-       2.33
+       1.35,
+       2.02
       ],
       "sprint-a": [
-       1.24,
-       2.33
+       1.35,
+       2.02
       ],
       "sprint-b": [
-       1.24,
-       2.33
+       1.34,
+       2.01
       ]
      },
-     "pixels_99": 0.42,
+     "pixels_99": 0.45,
      "bones": 4
     },
     "HUM_F_ARM_SockHopShoes_Skin": {
@@ -202,13 +202,13 @@
      "bones": 4
     }
    },
-   "triangles": 8791,
+   "triangles": 8785,
    "come_through": {
-    "rest": 4,
-    "walk-a": 5,
-    "walk-b": 5,
-    "sprint-a": 4,
-    "sprint-b": 4
+    "rest": 3,
+    "walk-a": 3,
+    "walk-b": 3,
+    "sprint-a": 3,
+    "sprint-b": 3
    },
    "skin_crossings": {
     "rest": 3,
@@ -230,37 +230,37 @@
    "tolerance_mm": 3,
    "meshes": {
     "HUM_F_ARM_SockHopShoes_Body": {
-     "triangles": 4515,
-     "vertices": 3640,
+     "triangles": 4425,
+     "vertices": 3557,
      "surface_mm": [
       0.34,
-      2.08,
-      3.64
+      2.36,
+      3.16
      ],
      "texture_mm": [
-      0.2,
-      1.41,
-      78.19
+      0.22,
+      1.35,
+      118.96
      ],
      "posed_mm": {
       "walk-a": [
-       2.07,
-       3.63
+       2.35,
+       3.16
       ],
       "walk-b": [
-       2.07,
-       3.61
+       2.35,
+       3.16
       ],
       "sprint-a": [
-       2.07,
-       3.64
+       2.36,
+       3.15
       ],
       "sprint-b": [
-       2.07,
-       3.63
+       2.35,
+       3.16
       ]
      },
-     "pixels_99": 0.33,
+     "pixels_99": 0.38,
      "bones": 4
     },
     "HUM_F_ARM_SockHopShoes_Skin": {
@@ -298,13 +298,13 @@
      "bones": 4
     }
    },
-   "triangles": 7119,
+   "triangles": 7029,
    "come_through": {
-    "rest": 14,
-    "walk-a": 14,
-    "walk-b": 14,
-    "sprint-a": 14,
-    "sprint-b": 14
+    "rest": 18,
+    "walk-a": 18,
+    "walk-b": 18,
+    "sprint-a": 18,
+    "sprint-b": 17
    },
    "skin_crossings": {
     "rest": 3,
@@ -330,10 +330,10 @@
   "sprint-b": 72
  },
  "patch_spots": {
-  "rest": 11506,
-  "walk-a": 11507,
-  "walk-b": 11506,
-  "sprint-a": 11505,
-  "sprint-b": 11507
+  "rest": 11323,
+  "walk-a": 11322,
+  "walk-b": 11321,
+  "sprint-a": 11323,
+  "sprint-b": 11322
  }
 }

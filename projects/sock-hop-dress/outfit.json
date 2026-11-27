@@ -3,12 +3,12 @@
   "module": "SockHopDress",
   "name": "Sock Hop Dress",
   "author": "djgLXXII",
-  "description": "A pink off-shoulder top with a fluffy white collar, a wide black belt and a black polka-dot circle skirt with a pink poodle.",
+  "description": "A 1950s dress: a pink angora off-shoulder top with a fluffy white fur collar and a polka-dot satin neck scarf, a wide black belt, and a black polka-dot felt circle skirt with a pink poodle.",
   "version": [
     1,
     0,
     0,
-    24
+    30
   ],
   "uuid": "fa1d9713-cf75-4ffd-9435-01606a56a2bc",
   "template_uuid": "bbae86a9-272a-4b2e-9c9b-25c413f51aa1",

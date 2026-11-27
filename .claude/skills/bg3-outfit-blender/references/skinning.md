@@ -82,12 +82,12 @@ special case.
   instead traded those crossings for crossings with the facings.
 - **Read a rigid part's weights where it sits.** One copy point for several parts can lie somewhere
   else. Both shoulder bows' knots took one centre, at the back of the neck, so every knot was Chest_M
-  0.95 while the vest under each is Scapula 0.67. That passed in game on Body Types 1 and 2, but the
+  0.95 while the vest under each is Scapula 0.67. That passed in game on Body Types 1 and 3, but the
   gnome's walk and run move the shoulder blades enough to sink the knots up to 30 mm into her
   shoulders, and the half-orc's sprint 20.7 mm (628 vertices; per side, 7 vertices, 4.0 mm, and no knot
   or loop). Per-side knots (`KNOT_PER_SIDE`, `--knot-per-side`, as the thigh bows already had) fixed it.
   Start a new body per side; measure the shared centre only if per side fails. The rule is off for Body
-  Types 1 and 2, so they keep their weights: Body Type 2's shipped knots sink 19.6 mm in its own run and
+  Types 1 and 2, so they keep their weights: Body Type 3's shipped knots sink 19.6 mm in its own run and
   passed in game (half-orc plan §15).
 - **One weight set for a rigid part that can meet itself.** A buckle's frame and bar, weighted vertex by
   vertex from a panel that folds, crossed each other in every loop on the dwarf (walk 13 pairs, sprint
@@ -223,7 +223,7 @@ example. They were tried in game from 1.0.0.8 to 1.0.0.12, and `docs/validation.
   arms raised to the side the shoulder tails went 4.7 mm into the arm. Growing the sphere fixes the
   move but lifts the resting tails off the arm, so sweep the size and look at both. `bulge_mm=` grows
   a joint sphere until no skin in its capsule's end tenth stands out more than that. Body Type 1's
-  set already meets 6 mm as fitted. On Body Type 2, 8 mm grew the shoulder sphere 3.6 mm and brought
+  set already meets 6 mm as fitted. On Body Type 3, 8 mm grew the shoulder sphere 3.6 mm and brought
   the raise to 0.9 mm, with the idle tails 11 mm off the skin (median) against 7.4 before. Meeting the
   rule isn't proof, and a sweep isn't smooth: the halfling met 8 mm as fitted and still dipped 3 mm,
   and some larger sizes made it worse. Compare the sweep's clean ends and the resting tails
@@ -240,7 +240,7 @@ example. They were tried in game from 1.0.0.8 to 1.0.0.12, and `docs/validation.
   drop's shape is set by where the pin ends, and a leg that tapers more below it hangs the tail
   further off. Settle against capsules: dropped against the stocking mesh itself, the tails were held
   6–9 mm off it even beside the pin, a solver artefact (`collide=stocking` keeps the option; don't
-  ship it). Compare edge lengths before and after every drop: Body Types 1 and 2 kept them within
+  ship it). Compare edge lengths before and after every drop: Body Types 1 and 3 kept them within
   0.2%, but a fast-tapering thigh stretched the halfling's pin row up to 6.8% (`other-bodies.md` §7).
 - **Preview the drop in the body's own idle,** not only a stand-in pose (`preview_dorothy_cloth.py
   anim_idle=<dae>`): the gnome's still idle holds a hand on the hip.
@@ -283,9 +283,9 @@ summaries and fit misfits as `OUT` lines.
      | Pose or loop | Knee bend, max | Ankle flexed up, max |
      | --- | --- | --- |
      | `standard_poses` walk / stride; `foot_poses` | 35° / 60° | 25° |
-     | walk loops (Body Types 1 and 2, half-orc, gnome, dwarf, halfling) | 66°, 66°, 73°, 73°, 89°, 90° | 12–15° (Body Type 2, half-orc, gnome), 21° (dwarf), 27° (halfling) |
-     | run loops (Body Types 2 and 1, dwarf, half-orc, halfling, gnome) | 95°, 101°, 101°, 102°, 138°, 142° | 22° (Body Type 1), 28–33° (dwarf, half-orc, Body Type 2), 40–45° (halfling, gnome) |
-     | sprint loops (Body Type 2, dwarf, Body Type 1, half-orc, gnome, halfling) | 117°, 132°, 135°, 135°, 142°, 145° | 16° (Body Type 2), 33–35° (gnome, halfling), 49–51° (dwarf, half-orc) |
+     | walk loops (Body Types 1 and 3, half-orc, gnome, dwarf, halfling) | 66°, 66°, 73°, 73°, 89°, 90° | 12–15° (Body Type 3, half-orc, gnome), 21° (dwarf), 27° (halfling) |
+     | run loops (Body Types 3 and 1, dwarf, half-orc, halfling, gnome) | 95°, 101°, 101°, 102°, 138°, 142° | 22° (Body Type 1), 28–33° (dwarf, half-orc, Body Type 3), 40–45° (halfling, gnome) |
+     | sprint loops (Body Type 3, dwarf, Body Type 1, half-orc, gnome, halfling) | 117°, 132°, 135°, 135°, 142°, 145° | 16° (Body Type 3), 33–35° (gnome, halfling), 49–51° (dwarf, half-orc) |
 
      `tools/anim_poses.py` samples a vanilla animation and poses the workbench rig with it; the
      outfit pose check and renders take `anim=<dae>` and `times=` (recipes §3a), and the boot check
@@ -364,11 +364,11 @@ From the Dorothy clothes' v2 redo (54.4k triangles, 15 pieces; numbers in docs �
   exception that helped.
 - **Trims copy their own shell, not the skin**: facings, plackets, bindings and cords. Read off the
   skin, they slide against the shell (up to 121 crossings at a back hem in walk). It matters most over
-  a steep weight change: the corset's cup-seam cord, copying the skin under Body Type 2's fuller bust,
+  a steep weight change: the corset's cup-seam cord, copying the skin under Body Type 3's fuller bust,
   crossed the shell in a forward bend (76 pairs); following the shell, 4 pairs (`TRIM_FOLLOWS_SHELL`
   in `tools/skin_dorothy_outfit.py`).
 - **Smoothing tuned on one body is not tuned for another.** Twelve passes behind the knee kept Body
-  Type 1's stocking from folding in walk; on Body Type 2 they pulled it off the skin it should follow,
+  Type 1's stocking from folding in walk; on Body Type 3 they pulled it off the skin it should follow,
   and skin showed when running. Re-tune per body against the run loops (`other-bodies.md` §6).
 - **A standing bow moves as one.** A rigid knot and loops (one copy of the piece under the knot's
   centre). Weight tails to what they lie on (vest, then upper arm), smoothed along the tail and

@@ -26,6 +26,8 @@ Run headless on the workbench; it never saves the .blend:
    collar long-pile fur (FUR: tufts lying round the roll, texlib.fur_tufts), both since the user on 1.0.0.15 (2026-11-25):
    "the collar texture looks like plaster and the main shirt is probbaly too smooth". The collar's fur cards
    (tools/create_sock_hop_collar_fur.py) take their strands from a sprite block drawn here (fur_sprites).
+   The neck scarf (uv_sock_hop_dress.py --scarf) is black crepe satin printed with the sheet's pink dots, smaller and closer
+   than the skirt's, with soft folds fanning from its knot (SCARF) and creases along its band (SATIN).
 
 Colours are the sheet's (median sRGB of its parts, temp/poodle colour sample 2026-11-25): top pink (0.94, 0.78, 0.73), skirt
 black (0.13, 0.12, 0.13), dots (0.91, 0.63, 0.73), poodle (0.96, 0.67, 0.74), belt (0.10, 0.10, 0.10). Every size here is read off
@@ -55,12 +57,14 @@ CACHE = ROOT / "reference/game/workbench/build-sock-hop-tex"
 WORKBENCH = Path(bpy.data.filepath)
 OUT = Path(OPTS["out"]).resolve() if "out" in OPTS else None
 SIZE = int(OPTS.get("size", 4096))
-PIECES = ["SH_Top", "SH_Collar", "SH_Belt", "SH_Buckle", "SH_Skirt", "SH_Bloomers"]          # uv_sock_hop_dress.py
-GROUPS = ["top", "collar", "belt", "buckle", "skirt", "petticoat", "bloomers", "badge"]      # badge: uv_sock_hop_dress.py --badge
+PIECES = ["SH_Top", "SH_Collar", "SH_Belt", "SH_Buckle", "SH_Skirt", "SH_Bloomers",
+          "SH_ScarfBand", "SH_ScarfKnot", "SH_ScarfEnds"]                                    # uv_sock_hop_dress.py (the scarf: --scarf)
+GROUPS = ["top", "collar", "belt", "buckle", "skirt", "petticoat", "bloomers", "badge", "scarf"]   # badge, scarf: uv_sock_hop_dress.py --badge, --scarf
 R = dict(front=70, back=71, sleeve=72, sleeve_in=73, collar=74, band=75, tip=76, frame=77, prong=78, skirt=79, petticoat=80,
-         bloomers=81, bloomers_edge=82)                                                       # SH_Region, the create scripts
+         bloomers=81, bloomers_edge=82, scarf_band=120, scarf_knot=121, scarf_end_r=122, scarf_end_l=123)   # SH_Region, the create scripts
 UV = json.loads((REVIEW / "stage5-uv.json").read_text(encoding="utf-8"))
 TPM = {g: UV["groups"][g]["texels_per_m"] / 1000 * SIZE / UV["size"] for g in GROUPS}         # texels a mm, per group
+TPM["scarf"] = UV["scarf"]["texels_per_m_target"] / 1000 * SIZE / UV["size"]   # as laid out: the band's mean is higher, where it gathers
 
 SRGB = dict(top=(0.94, 0.78, 0.73), black=(0.13, 0.12, 0.13), dots=(0.91, 0.63, 0.73), poodle=(0.96, 0.67, 0.74),
             belt=(0.10, 0.10, 0.10), white=(0.93, 0.93, 0.92), collar_black=(0.05, 0.05, 0.05))
@@ -455,7 +459,8 @@ def preview_design(d, ds):
     reg = d["region"]
     flat = {R["front"]: "top", R["back"]: "top", R["sleeve"]: "top", R["sleeve_in"]: "top", R["collar"]: "white",
             R["band"]: "belt", R["tip"]: "belt", R["frame"]: "collar_black", R["prong"]: "collar_black", R["petticoat"]: "white",
-            R["bloomers"]: "white", R["bloomers_edge"]: "white", R["skirt"]: "black"}
+            R["bloomers"]: "white", R["bloomers_edge"]: "white", R["skirt"]: "black", R["scarf_band"]: "black",
+            R["scarf_knot"]: "black", R["scarf_end_r"]: "black", R["scarf_end_l"]: "black"}
     for r, k in flat.items():
         col[reg == r] = lin[k]
     sk = reg == R["skirt"]
@@ -560,6 +565,22 @@ APPLIQUE = dict(felt=1.2, edge=1.6, rim=0.35, rim_mm=1.4)       # felt 1.2 mm th
 BADGE_ART, BADGE_PX = ROOT / "shared/badge/badge-natural20.png", 40.0      # 57 x 23.5 mm at 40 px a mm
 BADGE_ = dict(press=0.17, rough=0.14, darker=0.20)            # the jeans' pressed depth and matte letters; darker [mine]
 LACE_ = dict(pitch=12.0, depth=4.0, eyelet_at=9.0, eyelet_r=1.4, ring=0.35, cord_at=25.5, net=1.3, felt_over=0.4)
+# The scarf (tools/create_sock_hop_scarf.py): black silk printed with pink dots, the sheet's close-up read at 0.97 mm a pixel
+# (24 dots: flat-on ones 7.3-8 px across their pink, about 8.5 mm with the rim; nearest neighbours 15.3-16.6 px, median 15.8)
+# [measured]; the dots on a square lattice turned 45 degrees to the cloth, as the skirt's. Silk is smoother and glossier than the
+# felt (rough 0.55) and drapes in soft folds fanning from the knot (fan_folds round the knot, fading out 50-85 mm from it):
+# depth, spacing and gloss are mine. Its black is the felt's tone, so the dye solve doesn't move.
+SCARF = dict(dot_d=8.5, spacing=15.5, soft=0.35, rough=0.55, fold_depth=0.7, fold_spacing=9.0, fold_r0=21 * 9.0 / (2 * math.pi),
+             fold_len=60.0, fold_start=(4.0, 14.0), fold_reach=(85.0, 50.0),       # r0: 21 whole folds round the knot
+             seed=int(OPTS.get("scarf_seed", 661)))
+# 1.0.0.26 had none of that but the folds, and the user in game: "the material itself is too smooth". Since 1.0.0.27 the
+# scarf is crepe satin (Poly Haven crepe_satin, CC0, 263.2 mm a tile; Derethee's corset and ribbons): its pebble is 0.47 mm
+# across [measured, the scan's spectrum], little more than the scarf's 0.37 mm texel, and box-filtered to it keeps a quarter
+# of its slope; drawn at twice its size it keeps 70 %, so tile x2 [mine]. Tilt, roughness and tone spread from its maps,
+# and soft creases along the band (texlib.drape_wrinkles: long round the neck, close across it), fading where the knot's
+# folds take over: all mine.
+SATIN = dict(stem="polyhaven_crepe_satin/crepe_satin", tile=263.2 * 2, tilt=float(OPTS.get("satin_tilt", 2.5)),
+             rough=0.07, tone=0.03, crease=float(OPTS.get("crease", 0.5)), crease_along=45.0, crease_across=9.0, seed=671)
 # Tones are BM values, which the game reads as linear (references/texturing.md section 3). Pink is one channel: the poodle's felt
 # sets it, the dots and the top differ by tone only (the dots darker, the top lighter as the sheet's; the top tops out at 0.98).
 TONE = dict(felt_black=0.55, pink_poodle=0.95, white=0.90, leather=0.45, metal=0.40, stud=0.85, highlight=0.95)
@@ -924,6 +945,47 @@ def compose(d, ds, ex, hem_mm):
     camp2 = tl.tile_slope_amplitude(ch, COTTON["tile"], COTTON["tilt"])
     H[bm] += camp2 * at(ch, COTTON["tile"], umm[bm], vmm[bm])
     tone[bm], rough[bm], dye[bm] = TONE["white"] * (1 + 0.01 * tl.fbm(Pm[bm], 30.0, 2, 651)), ROUGH["cotton"], "Cloth_Tertiary"
+
+    # ================================================================= the scarf: black silk, pink dots, soft folds from the knot
+    sc = np.flatnonzero(on("scarf_band", "scarf_knot", "scarf_end_r", "scarf_end_l"))
+    if len(sc):
+        sp, rad = SCARF["spacing"], SCARF["dot_d"] / 2
+        a_ = (umm[sc] + vmm[sc]) / math.sqrt(2)              # the lattice turned 45 degrees, in mm of the laid-out cloth
+        b_ = (umm[sc] - vmm[sc]) / math.sqrt(2)
+        dd = np.hypot(a_ - sp * np.round(a_ / sp), b_ - sp * np.round(b_ / sp))
+        sdots = tl.smoothstep(rad + SCARF["soft"], rad - SCARF["soft"], dd).astype(np.float32)
+        knot = Pm[on("scarf_knot")].mean(0)
+        rel = Pm[sc] - knot                                  # turned a quarter about y: fan_folds' angle wraps along -x, which
+        turned = np.stack([-rel[:, 2], rel[:, 1], rel[:, 0]], 1) + knot   # would run along her right band; turned, it points up
+        fold = tl.fan_folds(turned, knot, (0.0, 1.0, 0.0), SCARF["fold_depth"], spacing=SCARF["fold_spacing"], r0=SCARF["fold_r0"],
+                            bend=0.0, length=SCARF["fold_len"], start=SCARF["fold_start"], warp=2.0, seed=SCARF["seed"])
+        reach = tl.smoothstep(*SCARF["fold_reach"], np.linalg.norm(Pm[sc] - knot, axis=1)).astype(np.float32)
+        fold = fold * reach
+        bd = region[sc] == R["scarf_band"]                   # creases along the band, where the knot's folds fade
+        crease = np.zeros(len(sc), np.float32)
+        crease[bd] = tl.drape_wrinkles(Pm[sc[bd]], SATIN["crease"], along=SATIN["crease_along"], across=SATIN["crease_across"],
+                                       warp=12.0, warp_scale=60.0, seed=SATIN["seed"]) * (1 - reach[bd])
+        sat_h = scan(SATIN["stem"], "disp", blur=0)
+        sat_r = scan(SATIN["stem"], "rough", blur=0)
+        sat_c = scan(SATIN["stem"], "diff", blur=0)
+        sat_amp = tl.tile_slope_amplitude(sat_h, SATIN["tile"], SATIN["tilt"])
+        grain = sat_amp * at(sat_h, SATIN["tile"], umm[sc], vmm[sc])
+        H[sc] += fold + crease + grain
+        base = TONE["felt_black"] * (1 - sdots) + t_dots * sdots
+        tone[sc] = (base * (1 + 0.02 * tl.fbm(Pm[sc], 20.0, 2, 662)) * (1 + 0.10 * (fold + crease) / SCARF["fold_depth"])
+                    * (1 + SATIN["tone"] * np.clip(at(sat_c, SATIN["tile"], umm[sc], vmm[sc]), -2.5, 2.5)))
+        rough[sc] = (SCARF["rough"] + 0.03 * tl.fbm(Pm[sc], 15.0, 2, 663)
+                     + SATIN["rough"] * np.clip(at(sat_r, SATIN["tile"], umm[sc], vmm[sc]), -2.5, 2.5))
+        del sat_h, sat_r, sat_c
+        dye[sc] = np.where(sdots > 0.5, "Cloth_Primary", "Cloth_Secondary")
+        rep["scarf"] = dict(SCARF, knot_mm=[round(float(c), 1) for c in knot], texels=len(sc), dot_share=round(float((sdots > 0.5).mean()), 3),
+                            fold_mm=[round(float(fold.min()), 2), round(float(fold.max()), 2)], px_per_mm=round(float(TPM["scarf"]), 3),
+                            fold_rms_mm={k: round(float(np.sqrt((fold[region[sc] == R[k]] ** 2).mean())), 3)
+                                         for k in ("scarf_band", "scarf_knot", "scarf_end_r", "scarf_end_l")},
+                            satin=dict(SATIN, amplitude_mm_per_sd=round(float(sat_amp), 4),
+                                       grain_rms_mm=round(float(np.sqrt((grain ** 2).mean())), 4),
+                                       crease_rms_mm_band=round(float(np.sqrt((crease[bd] ** 2).mean())), 3),
+                                       rough_p5_p95=[round(float(np.percentile(rough[sc], q)), 3) for q in (5, 95)]))
 
     # ================================================================= shadow, normals, dyes, maps
     st = tl.height_steps(SIZE, idx, H, P)

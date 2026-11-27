@@ -126,19 +126,19 @@ same way (`projects/dorothy/review/halfling-plan.md` §3, §9 and `dwarf-plan.md
 from `dwarf-plan.md` §3, its own section below and `body-type-2-plan.md`; HRC_F's from `halforc-plan.md`
 §3 and §11. "—" is not measured.
 
-| | HUM_F (Body Type 1) | HUM_FS (Body Type 2) | GNO_F | HFL_F | DWR_F | HRC_F (half-orc) |
+| | HUM_F (Body Type 1) | HUM_FS (Body Type 3) | GNO_F | HFL_F | DWR_F | HRC_F (half-orc) |
 | --- | --- | --- | --- | --- | --- | --- |
-| Welded vertices, triangles | 8,044, 16,068 | 8,044, 16,068 | 8,044, 16,068 | 8,075, 16,130 | 8,044, 16,068 | 9,359 raw (Body Type 2's), 16,068 |
-| UV positions shared with HUM_F | | 87% | 96% | 71% | 70% (GNO_F's: 73%) | Body Type 2's index and UV on 86% of vertices |
-| Bones | 82 | 80 (no `Shoulder_Twist_L/R`) | 82 | 82, the gnome's skeleton within 0.24 mm | 82, her own skeleton | 80, Body Type 2's skeleton (within 0.04°) |
-| Body mesh height | 1.573 m | 1.763 m | 1.074 m | 1.064 m | 1.225 m | Body Type 2's joint heights |
-| Knee joint height | 0.563 m | 0.597 m | 0.307 m | the gnome's | 0.372 m | Body Type 2's |
-| Thigh, shin (joint to joint) | 453, 492 mm | 498, 512 mm | 269, 238 mm | the gnome's | 301, 304 mm; torso hip–neck 531 (HUM_F 546) | Body Type 2's |
-| Hips, widest | 373 mm | 438 mm | 318 mm | 383 mm | 428 mm (waist 281: HUM_FS's 276) | Body Type 2's, a little slimmer (sides −3.7 mm) |
+| Welded vertices, triangles | 8,044, 16,068 | 8,044, 16,068 | 8,044, 16,068 | 8,075, 16,130 | 8,044, 16,068 | 9,359 raw (Body Type 3's), 16,068 |
+| UV positions shared with HUM_F | | 87% | 96% | 71% | 70% (GNO_F's: 73%) | Body Type 3's index and UV on 86% of vertices |
+| Bones | 82 | 80 (no `Shoulder_Twist_L/R`) | 82 | 82, the gnome's skeleton within 0.24 mm | 82, her own skeleton | 80, Body Type 3's skeleton (within 0.04°) |
+| Body mesh height | 1.573 m | 1.763 m | 1.074 m | 1.064 m | 1.225 m | Body Type 3's joint heights |
+| Knee joint height | 0.563 m | 0.597 m | 0.307 m | the gnome's | 0.372 m | Body Type 3's |
+| Thigh, shin (joint to joint) | 453, 492 mm | 498, 512 mm | 269, 238 mm | the gnome's | 301, 304 mm; torso hip–neck 531 (HUM_F 546) | Body Type 3's |
+| Hips, widest | 373 mm | 438 mm | 318 mm | 383 mm | 428 mm (waist 281: HUM_FS's 276) | Body Type 3's, a little slimmer (sides −3.7 mm) |
 | Gap between the thighs, at the stocking bows | 62 mm | 37 mm | 62 mm | 48 mm | 64 mm | — |
-| Bust point, out from the centre | 65 mm | 92 mm | 69 mm | 87 mm | 119 mm | Body Type 2's breasts, the fold under them filled in (14–19 mm) |
-| `knees` mask ends below the knee joint | 21 mm | 36 mm | 24 mm | 7 mm | 29 mm | 36 mm (Body Type 2's) |
-| Top of the `feet` mask | 0.099 m | 0.107 m | 0.089 m | 0.085 m | 0.108 m; feet 274 × 114 mm (HUM_F 248 × 89) | Body Type 2's |
+| Bust point, out from the centre | 65 mm | 92 mm | 69 mm | 87 mm | 119 mm | Body Type 3's breasts, the fold under them filled in (14–19 mm) |
+| `knees` mask ends below the knee joint | 21 mm | 36 mm | 24 mm | 7 mm | 29 mm | 36 mm (Body Type 3's) |
+| Top of the `feet` mask | 0.099 m | 0.107 m | 0.089 m | 0.085 m | 0.108 m; feet 274 × 114 mm (HUM_F 248 × 89) | Body Type 3's |
 | Knee bend, most: walk / run / sprint | 66° / 101° / 135° | 66° / 95° / 117° | 73° / 142° / 142° | 90° / 138° / 145° | 89° / 101° / 132° | 73° / 102° / 135° |
 | Ankle flexed up in the run, most | 22° | 33° | 45° | 40° | 28° | 29° (sprint 51°) |
 | Vanilla cloth collider | 14 spheres, no arms | 14, larger hip, root and chest | 13 (no `Spine1_M`), Body Type 1's 0.15 m chest | 13, knee 0.072 m | 13, chest 0.20 m, hip 0.158, knee 0.10 (`11e45752-2461-7620-717d-75c527e448f0`) | 13, chest 0.265, hip and root 0.20, **shoulders 0.117** (`4510b02c-e7b6-7be0-b2f3-f8552a7d7f9e`, SharedDev) |
@@ -151,9 +151,9 @@ githyanki females (2026-11-24): add a column and fill every row before the plan.
 a `DefaultParent` is drawn with its own mesh only after a zero `ParentRace` entry (`docs/windows-workflow.md`,
 "Race map"); check that in game.
 
-### Body Type 2 (HUM_FS) against HUM_F
+### Body Type 3 (HUM_FS) against HUM_F
 
-Measured 2026-11-20 for the Body Type 2 Derethee
+Measured 2026-11-20 for the Body Type 3 Derethee
 (`projects/dorothy/review/body-type-2-plan.md`).
 
 **One base mesh.**
@@ -208,7 +208,7 @@ Measured 2026-11-21 and 22 for Derethee's gnome and halfling fits
 (`projects/dorothy/review/gnome-plan.md` §3, §8–§9; `halfling-plan.md` §3, §9).
 
 **The base mesh.** `GNO_F_NKD_Body_A` has Body Type 1's 8,044 welded vertices, 16,068 triangles,
-82 bones (with the shoulder twist bones Body Type 2 lacks) and 12 hide codes, and 96% of its UV
+82 bones (with the shoulder twist bones Body Type 3 lacks) and 12 hide codes, and 96% of its UV
 positions. HFL_F has 31 more vertices and 71% of the UV positions; 742 of her foot vertices have UVs
 that neither Body Type 1 nor the gnome has. Both map from HUM_F with `tools/body_map.py --bone-scale`.
 
@@ -281,7 +281,7 @@ strongheart halflings share one race (`docs/validation.md`, the gnome and halfli
 
 Measured 2026-11-23 and 24 (`projects/dorothy/review/dwarf-plan.md` §3, §11; `halforc-plan.md` §3, §11).
 
-**The dwarf is a new kind of body**: Body Type 1's torso length (×0.97) with Body Type 2's girth, legs about
+**The dwarf is a new kind of body**: Body Type 1's torso length (×0.97) with Body Type 3's girth, legs about
 two-thirds of Body Type 1's (thigh ×0.66, shin ×0.62), feet ×1.10 long and ×1.28 wide. Her joints lie a
 median 139 mm from the gnome's and halfling's. Larian's own boots are ×0.72 tall on her, and its torso
 clothes widen ×1.0–1.2 and deepen ×1.2–1.3. Her waist is nearly straight (281 mm against hips of 428; Body
@@ -290,19 +290,19 @@ Her loops: walk ankle up 21°, down 10°, thigh 41°; run 28°, 22°, 52°; spri
 collider: ankle 0.080, knee 0.100, hip twist 2 0.110, hip twist 1 0.122, hip 0.158, root 0.160, spine 2 0.180,
 chest 0.200; 13 spheres, no arms.
 
-**The half-orc is Body Type 2's mesh reshaped, on Body Type 2's skeleton.** Her map from HUM_FS pairs 99.6% of
-vertices with no triangle turned over. Where she stands out of Body Type 2, in mm: ribs under the bust median
+**The half-orc is Body Type 3's mesh reshaped, on Body Type 3's skeleton.** Her map from HUM_FS pairs 99.6% of
+vertices with no triangle turned over. Where she stands out of Body Type 3, in mm: ribs under the bust median
 14, most 19.5; abs to 14.7; upper back 11.3; deltoids 17.1; thighs just above the knee about 7; feet 0.9. Her
 hips are a little slimmer. Weights differ only in a band across the upper chest and shoulders (249 of 384
 vertices by more than 0.05, at most 0.21). Her race is `eb81b1de-985e-4e3a-8573-5717dc1fa15c` (SharedDev),
 `DefaultParent` Human Strong Female, and Larian gives her her own visual in 272 templates (82 camp clothes).
-- **Her animations hunch**: in the still idle her head is 70 mm ahead of her pelvis (Body Type 2: 71 mm behind).
+- **Her animations hunch**: in the still idle her head is 70 mm ahead of her pelvis (Body Type 3: 71 mm behind).
   It isn't what clipped: the clipping was shape. Her loops: ankle up 14° / 29° / 51° (walk, run, sprint), thigh
   swing 47° / 64° / 99°. Her arms swing higher in the run and sprint.
 - **She is the first body whose vanilla collider has arm spheres** (shoulder 0.117 m; also ankle 0.100, knee
   0.120, hip 0.200, root 0.200, spine 2 0.220, chest 0.265, toes 0.090; no thigh twists, no `Spine1_M`). It acts
   on a mod's cloth, so a shoulder tail there ships skinned (the skill's `references/other-bodies.md` §7).
-- **Her body's own MSK paints an areola disc** 40 mm across, which Body Type 2's doesn't: compare a new body's
+- **Her body's own MSK paints an areola disc** 40 mm across, which Body Type 3's doesn't: compare a new body's
   MSK before carrying a neckline over.
 
 ## 2. Model
@@ -1154,7 +1154,7 @@ The folds added rows and depth, so the skin was re-run and every pose compared w
   0.4 mm of the body more often: 29 points became 65. The clip now rides 9.9 mm higher, on the pulled
   welt. The fly placket crosses 5 times in leg-back and leg-side. The user accepted these.
 
-### Game animations for pose tests (Derethee Body Type 2, 2026-11-20)
+### Game animations for pose tests (Derethee Body Type 3, 2026-11-20)
 
 The pose check's synthetic gait bends the knee less than the game's own loops
 (measured with `python tools/anim_poses.py <dae> <BODY>`; the plan's §17):

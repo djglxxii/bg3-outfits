@@ -41,7 +41,7 @@ Objects (DOR_Garment): DOR_Corset (Cloth_Secondary; embroidery Accent_Color at s
 (Cloth_Secondary). DOR_Region: corset cups 1, centre panel 2, side-front panel 3, side and back 4, busk 5,
 piping 6, facings 7, cup cords 8; lace hidden top 1, lace 2.
 
-Other bodies (Body Type 2, 2026-11-20): the design is keyed to HUM_F, so on another body it is laid out again by
+Other bodies (Body Type 3, 2026-11-20): the design is keyed to HUM_F, so on another body it is laid out again by
 the same rules rather than carried by the vertex map, which moves the breast's inner half out from under the cups
 (body-type-2-plan.md §13). Widths are already fractions of the target's own section (x_max); every HUM_F height
 goes through H, read off the vertex map (tools/body_map.py) down the front midline; the point landmarks (the
@@ -59,7 +59,7 @@ shrink measured as the gnome's (median square root of its faces' area ratio, HUM
 The dwarf (DWR_F, 2026-11-23; dwarf-plan.md §14): her limit, the trim at Body Type 1's size (no --scale; the plan's
 answer 4, her hardware keeps its size) and --neck-by-breast, the plan's default: 16.7 mm over her nipple (by the
 midline heights, 24.0).
-The half-orc (HRC_F, 2026-11-23; halforc-plan.md §14): Body Type 2's mesh reshaped, so Body Type 2's settings (no
+The half-orc (HRC_F, 2026-11-23; halforc-plan.md §14): Body Type 3's mesh reshaped, so Body Type 3's settings (no
 --scale, midline neckline) and her limit; the map is HUM_F -> HRC_F, as for every body.
 
   blender.cmd --background reference/game/workbench/dorothy.blend --python-exit-code 1
@@ -103,7 +103,7 @@ MAP = next((a.split("=", 1)[1] for a in ARGS if a.startswith("--map=")), None)
 KEEP_MESH = "--keep-mesh" in ARGS
 # --scale=<f>: the trim's sizes on another body (the gnome's option b, 2026-11-21: each part shrinks evenly by as much
 # as the body round it, one scale per piece). The busk, the piping bead and its facing, the cup cords and the lace's
-# drop scale; offsets and gaps don't, nor the lace's gathers along the hem. Default 1: Body Types 1 and 2 unchanged.
+# drop scale; offsets and gaps don't, nor the lace's gathers along the hem. Default 1: Body Types 1 and 3 unchanged.
 SCALE = float(next((a.split("=", 1)[1] for a in ARGS if a.startswith("--scale=")), 1.0))
 # --neck-by-breast: the six front neckline keys follow this body's nipple, not the midline heights: they move by its
 # height against H(1.390), HUM_F's nipple height. The gnome keeps the midline heights (25 mm over her nipple;
@@ -757,7 +757,7 @@ for k, ring in enumerate(hem_rings):
         left_tags.append(REGION["piping"] if k < len(BEAD_ANGLES) else REGION["facing"])
     prev = ring
 # A facing that cuts the shell: where the edge dips into a hollow by more than TURN_THICK within TURN_DEPTH
-# (Body Type 2's back neckline into the spine, 2026-11-20; none on HUM_F), its inner ring goes further in,
+# (Body Type 3's back neckline into the spine, 2026-11-20; none on HUM_F), its inner ring goes further in,
 # toward the body, both halves alike.
 facing_ring = set(top_rings[-1]) | set(hem_rings[-1])
 facing_pushed = 0
@@ -967,7 +967,7 @@ for k, (psi, s, top, edge) in enumerate(lc):
     bases = [max(n0 + LACE_FLARE * f ** 1.5 * taper, floor_off(z, d) + a) for f, z, a in zip(LACE_ROWS, zs, amps)]
     # The strip between two rows must clear what lies under it too, not just the rows: where the shorts or belt top
     # out between them (the gnome's short waist puts the belt's top edge between the last two rows, 2026-11-21;
-    # nothing reaches there on Body Types 1 and 2), the upper row stands out just far enough that the straight strip
+    # nothing reaches there on Body Types 1 and 3), the upper row stands out just far enough that the straight strip
     # down to the row below, at its troughs, passes over them. Bottom-up, radii from the torso axis.
     for k in range(len(zs) - 2, -1, -1):
         low = hits[k + 1][1] + bases[k + 1] - amps[k + 1]
@@ -998,7 +998,7 @@ if ml.newell(flat, probe).dot(radial_out) < 0:
 lace_left.add(flat, lf, ltags)
 n_left_lace = len(lace_left.faces)
 lace = ml.pair(lace_left)
-# Where the rows end at the belt's top edge (the halfling's front ends, 2026-11-22; none on Body Types 1 and 2 or the
+# Where the rows end at the belt's top edge (the halfling's front ends, 2026-11-22; none on Body Types 1 and 3 or the
 # gnome), the rays across from the torso axis miss the belt's top: a face between two rows that each clear the belt
 # can cut its rim, and a row's vertex can rest on top of it. Those vertices (a crossing face's, or one nearer than
 # LACE_UNDER_GAP to a surface facing up) move out from the torso axis 0.5 mm a round, on both halves alike, until none.

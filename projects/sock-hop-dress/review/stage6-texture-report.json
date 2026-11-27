@@ -108,6 +108,61 @@
   ],
   "length_mm": 689.8
  },
+ "scarf": {
+  "dot_d": 8.5,
+  "spacing": 15.5,
+  "soft": 0.35,
+  "rough": 0.55,
+  "fold_depth": 0.7,
+  "fold_spacing": 9.0,
+  "fold_r0": 30.08028424436822,
+  "fold_len": 60.0,
+  "fold_start": [
+   4.0,
+   14.0
+  ],
+  "fold_reach": [
+   85.0,
+   50.0
+  ],
+  "seed": 661,
+  "knot_mm": [
+   -0.0,
+   44.8,
+   1546.8
+  ],
+  "texels": 280372,
+  "dot_share": 0.233,
+  "fold_mm": [
+   -0.35,
+   0.35
+  ],
+  "px_per_mm": 2.498,
+  "fold_rms_mm": {
+   "scarf_band": 0.028,
+   "scarf_knot": 0.099,
+   "scarf_end_r": 0.151,
+   "scarf_end_l": 0.133
+  },
+  "satin": {
+   "stem": "polyhaven_crepe_satin/crepe_satin",
+   "tile": 526.4,
+   "tilt": 2.5,
+   "rough": 0.07,
+   "tone": 0.03,
+   "crease": 0.5,
+   "crease_along": 45.0,
+   "crease_across": 9.0,
+   "seed": 671,
+   "amplitude_mm_per_sd": 0.0139,
+   "grain_rms_mm": 0.0119,
+   "crease_rms_mm_band": 0.215,
+   "rough_p5_p95": [
+    0.476,
+    0.637
+   ]
+  }
+ },
  "height_steps": {
   "collar": 28664,
   "skirt": 11752
@@ -126,11 +181,15 @@
   "petticoat": 4.13,
   "bloomers": 1.06,
   "bloomers_edge": 1.13,
+  "scarf_band": 3.4,
+  "scarf_knot": 6.13,
+  "scarf_end_r": 3.92,
+  "scarf_end_l": 3.53,
   "poodle_pile": 20.2
  },
  "dye_solve": {
   "Cloth_Primary": {
-   "texels": 2546300,
+   "texels": 2611734,
    "tone_mean": 0.933,
    "target_srgb": [
     0.96,
@@ -139,8 +198,8 @@
    ]
   },
   "Cloth_Secondary": {
-   "texels": 3792296,
-   "tone_mean": 0.545,
+   "texels": 4007234,
+   "tone_mean": 0.544,
    "target_srgb": [
     0.13,
     0.12,
@@ -182,9 +241,9 @@
    0.5539
   ],
   "Cloth_Secondary": [
-   0.0281,
+   0.0282,
    0.0246,
-   0.0281
+   0.0282
   ],
   "Cloth_Tertiary": [
    1.0,
@@ -215,7 +274,11 @@
   "skirt": 0.0037,
   "petticoat": 0.0037,
   "bloomers": 0.0,
-  "bloomers_edge": 0.0
+  "bloomers_edge": 0.0,
+  "scarf_band": 0.0,
+  "scarf_knot": 0.0,
+  "scarf_end_r": 0.0,
+  "scarf_end_l": 0.0
  },
  "fur_sprites": {
   "block": [
@@ -226,7 +289,7 @@
   "covered": 0.431
  },
  "clear_block_px": {
-  "x": 2368,
+  "x": 2240,
   "y_from_bottom": 3936,
   "size": 160
  },

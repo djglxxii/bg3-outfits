@@ -34,7 +34,7 @@ So, on the refitted workbench:
 - With --loop-widths (dwarf plan, C1, 2026-11-23; off unless named), each belt loop goes back to its Body Type 1 width
   across the belt: scaled about its own centre along the belt's horizontal tangent there. The refit stretches the loops
   round the waist with the body: on the female dwarf (waist 281 mm wide; Body Type 1 208) the front loops came out
-  15.4 mm across against 12.1 (halfling 13.3, Body Type 2 12.2). Belt loops are sewn trim, so they keep their size, as
+  15.4 mm across against 12.1 (halfling 13.3, Body Type 3 12.2). Belt loops are sewn trim, so they keep their size, as
   the hardware does. Over 12-15 mm of belt the narrowing moves no point off the belt by more than its curve's sagitta.
 
   blender.cmd --background reference/game/workbench/dorothy-gno.blend --python-exit-code 1

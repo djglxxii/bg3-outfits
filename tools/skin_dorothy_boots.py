@@ -6,7 +6,7 @@ Run after tools/create_dorothy_boots.py, which rebuilds the pieces and so drops 
   blender.cmd --background reference/game/workbench/dorothy.blend --python-exit-code 1
       --python tools/skin_dorothy_boots.py -- [--save] [--copy-only] [--body=HUM_FS|GNO_F|HFL_F|DWR_F]
 
-(--body=HUM_FS weights the boots refitted to Body Type 2, reference/game/workbench/dorothy-fs.blend, from
+(--body=HUM_FS weights the boots refitted to Body Type 3, reference/game/workbench/dorothy-fs.blend, from
 that body, --body=GNO_F those refitted to the gnome female, dorothy-gno.blend, and --body=HFL_F those refitted to the
 halfling female, dorothy-hfl.blend, and --body=DWR_F those refitted to the dwarf female, dorothy-dwr.blend; see
 BODY_TYPE below.)
@@ -103,10 +103,10 @@ UPPER_SMOOTH = (0.0, 0.0, 0.0)   # (sigma, z0, z1): the upper's weights averaged
                                  # faded over 10 mm outside (0: as copied)
 BODY_TYPE = next((a.split("=", 1)[1] for a in ARGS if a.startswith("--body=")), "HUM_F")
 if BODY_TYPE == "HUM_FS":
-    # Body Type 2 (2026-11-20): the boots were refitted by tools/refit_to_body.py, which keeps the sole and
+    # Body Type 3 (2026-11-20): the boots were refitted by tools/refit_to_body.py, which keeps the sole and
     # grows lengths x1.161 and heights over the sole's rim x1.174, the shaft following the leg. The height
     # and length blends below are the values above read off the refitted upper at the same vertices, so
-    # they sit at the same places on the boot [derived]. The ball blend is centred on Body Type 2's own
+    # they sit at the same places on the boot [derived]. The ball blend is centred on Body Type 3's own
     # Toes head (y 0.108, 14 mm ahead of where the foot fit puts Body Type 1's), with its widths scaled by
     # the foot's length ratio [mine]. The front blend's top, 0.104, is again the body's seam ring (Body
     # Type 2's visible leg starts at 0.105) [measured].

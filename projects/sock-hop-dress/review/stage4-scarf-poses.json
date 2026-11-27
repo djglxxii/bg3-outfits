@@ -1,0 +1,10862 @@
+{
+ "summary": {
+  "stretch_max": {
+   "SH_ScarfBand": [
+    1.82,
+    "pick_up-0.80"
+   ],
+   "SH_ScarfKnot": [
+    1.0,
+    "pelvis-tilt"
+   ],
+   "SH_ScarfEnds": [
+    2.62,
+    "sneak-4.40"
+   ]
+  },
+  "squash_min_inv": {
+   "SH_ScarfBand": [
+    2.06,
+    "pick_up-0.00"
+   ],
+   "SH_ScarfKnot": [
+    1.08,
+    "sneak-6.74"
+   ],
+   "SH_ScarfEnds": [
+    2.26,
+    "sneak-4.40"
+   ]
+  },
+  "head_body_mm": {
+   "body through head": [
+    16.6,
+    "sneak-4.98"
+   ]
+  },
+  "self": {
+   "SH_ScarfEnds": [
+    7,
+    "sneak-0.00"
+   ]
+  },
+  "between_mm": {
+   "SH_ScarfEnds/SH_CollarFur": [
+    7.5,
+    "corpse-2.14"
+   ],
+   "SH_ScarfEnds/SH_Collar": [
+    4.1,
+    "corpse-6.71"
+   ]
+  },
+  "body_mm": {
+   "SH_ScarfBand": [
+    12.7,
+    "pick_up-0.00"
+   ]
+  }
+ },
+ "poses_with": {
+  "head_body": 195,
+  "self": 81,
+  "between": 73,
+  "body": 1
+ },
+ "n_poses": 310,
+ "results": {
+  "rest": {
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfKnot": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "walk": {
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfKnot": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "stride": {
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfKnot": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "sit": {
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfKnot": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "arms-raised": {
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfKnot": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "arms-forward": {
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfKnot": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "pelvis-tilt": {
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfKnot": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "pelvis-twist": {
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfKnot": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "contrapposto": {
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfKnot": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "arms-forward-75": {
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfKnot": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "arms-forward-90": {
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfKnot": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "arms-up-100": {
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfKnot": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "arms-back-30": {
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfKnot": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "arms-down-20": {
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfKnot": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "spine-forward-25": {
+   "head_body": {
+    "pairs": 1,
+    "mm": 0.0,
+    "at": [
+     "R x0.01 y-0.06 z1.57: 1"
+    ]
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfKnot": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "spine-back-15": {
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfKnot": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "spine-side-15": {
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfKnot": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "spine-twist-20": {
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfKnot": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "leg-side-30": {
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfKnot": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "leg-back-20": {
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfKnot": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "crouch": {
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfKnot": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "kneel": {
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfKnot": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "raise-fwd-45": {
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfKnot": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "raise-side-33": {
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfKnot": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "raise-side-60": {
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfKnot": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "raise-side-80": {
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfKnot": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "tpose-scap": {
+   "self": {
+    "SH_ScarfEnds": {
+     "pairs": 2,
+     "at": [
+      "L x0.01 y0.05 z1.53: 2"
+     ]
+    }
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.83,
+     1.0,
+     1.01
+    ],
+    "SH_ScarfKnot": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.98,
+     1.02,
+     1.05
+    ]
+   },
+   "stretch_at": {
+    "SH_ScarfBand": [
+     "R x0.06 y-0.03 z1.56: 2",
+     "L x0.06 y-0.03 z1.56: 2"
+    ]
+   }
+  },
+  "neck-turn-40": {
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.75,
+     1.26,
+     1.35
+    ],
+    "SH_ScarfKnot": [
+     0.98,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.85,
+     1.21,
+     1.59
+    ]
+   },
+   "stretch_at": {
+    "SH_ScarfBand": [
+     "R x0.07 y-0.01 z1.56: 5",
+     "R x0.06 y-0.01 z1.56: 3"
+    ],
+    "SH_ScarfEnds": [
+     "L x0.05 y0.08 z1.50: 4",
+     "R x0.05 y0.08 z1.49: 3"
+    ]
+   }
+  },
+  "neck-down-25": {
+   "self": {
+    "SH_ScarfEnds": {
+     "pairs": 1,
+     "at": [
+      "R x0.05 y0.08 z1.49: 1"
+     ]
+    }
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.81,
+     1.18,
+     1.24
+    ],
+    "SH_ScarfKnot": [
+     0.99,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.95,
+     1.18,
+     1.3
+    ]
+   }
+  },
+  "idle-0.00": {
+   "head_body": {
+    "pairs": 1,
+    "mm": 0.0,
+    "at": [
+     "R x0.01 y-0.06 z1.57: 1"
+    ]
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.94,
+     1.11,
+     1.16
+    ],
+    "SH_ScarfKnot": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.95,
+     1.09,
+     1.2
+    ]
+   }
+  },
+  "idle-0.29": {
+   "self": {
+    "SH_ScarfEnds": {
+     "pairs": 2,
+     "at": [
+      "L x0.01 y0.05 z1.53: 2"
+     ]
+    }
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.93,
+     1.11,
+     1.14
+    ],
+    "SH_ScarfKnot": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.95,
+     1.08,
+     1.21
+    ]
+   }
+  },
+  "idle-0.57": {
+   "self": {
+    "SH_ScarfEnds": {
+     "pairs": 2,
+     "at": [
+      "L x0.01 y0.05 z1.53: 2"
+     ]
+    }
+   },
+   "head_body": {
+    "pairs": 1,
+    "mm": 0.0,
+    "at": [
+     "R x0.01 y-0.06 z1.57: 1"
+    ]
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.92,
+     1.1,
+     1.14
+    ],
+    "SH_ScarfKnot": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.95,
+     1.08,
+     1.21
+    ]
+   }
+  },
+  "idle-0.86": {
+   "self": {
+    "SH_ScarfEnds": {
+     "pairs": 2,
+     "at": [
+      "L x0.01 y0.05 z1.53: 2"
+     ]
+    }
+   },
+   "head_body": {
+    "pairs": 1,
+    "mm": 0.0,
+    "at": [
+     "R x0.01 y-0.06 z1.57: 1"
+    ]
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.91,
+     1.1,
+     1.15
+    ],
+    "SH_ScarfKnot": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.95,
+     1.07,
+     1.21
+    ]
+   }
+  },
+  "idle-1.15": {
+   "self": {
+    "SH_ScarfEnds": {
+     "pairs": 2,
+     "at": [
+      "L x0.01 y0.05 z1.53: 2"
+     ]
+    }
+   },
+   "head_body": {
+    "pairs": 1,
+    "mm": 0.0,
+    "at": [
+     "R x0.01 y-0.06 z1.57: 1"
+    ]
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.9,
+     1.1,
+     1.16
+    ],
+    "SH_ScarfKnot": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.94,
+     1.07,
+     1.22
+    ]
+   },
+   "stretch_at": {
+    "SH_ScarfEnds": [
+     "L x0.05 y0.08 z1.49: 3",
+     "R x0.03 y0.07 z1.49: 2"
+    ]
+   }
+  },
+  "idle-1.44": {
+   "self": {
+    "SH_ScarfEnds": {
+     "pairs": 2,
+     "at": [
+      "L x0.01 y0.05 z1.53: 2"
+     ]
+    }
+   },
+   "head_body": {
+    "pairs": 1,
+    "mm": 0.0,
+    "at": [
+     "R x0.01 y-0.06 z1.57: 1"
+    ]
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.89,
+     1.1,
+     1.16
+    ],
+    "SH_ScarfKnot": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.94,
+     1.07,
+     1.22
+    ]
+   },
+   "stretch_at": {
+    "SH_ScarfEnds": [
+     "L x0.04 y0.08 z1.49: 3",
+     "L x0.05 y0.08 z1.49: 3"
+    ]
+   }
+  },
+  "idle-1.72": {
+   "self": {
+    "SH_ScarfEnds": {
+     "pairs": 2,
+     "at": [
+      "L x0.01 y0.05 z1.53: 2"
+     ]
+    }
+   },
+   "head_body": {
+    "pairs": 1,
+    "mm": 0.0,
+    "at": [
+     "R x0.01 y-0.06 z1.57: 1"
+    ]
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.89,
+     1.1,
+     1.16
+    ],
+    "SH_ScarfKnot": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.93,
+     1.07,
+     1.22
+    ]
+   },
+   "stretch_at": {
+    "SH_ScarfEnds": [
+     "L x0.05 y0.08 z1.49: 4",
+     "L x0.04 y0.08 z1.49: 3"
+    ]
+   }
+  },
+  "idle-2.01": {
+   "self": {
+    "SH_ScarfEnds": {
+     "pairs": 2,
+     "at": [
+      "L x0.01 y0.05 z1.53: 2"
+     ]
+    }
+   },
+   "head_body": {
+    "pairs": 1,
+    "mm": 0.0,
+    "at": [
+     "R x0.01 y-0.06 z1.57: 1"
+    ]
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.9,
+     1.1,
+     1.16
+    ],
+    "SH_ScarfKnot": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.94,
+     1.07,
+     1.22
+    ]
+   },
+   "stretch_at": {
+    "SH_ScarfEnds": [
+     "L x0.05 y0.08 z1.49: 4",
+     "R x0.03 y0.07 z1.49: 2"
+    ]
+   }
+  },
+  "idle-2.30": {
+   "self": {
+    "SH_ScarfEnds": {
+     "pairs": 1,
+     "at": [
+      "L x0.01 y0.05 z1.53: 1"
+     ]
+    }
+   },
+   "head_body": {
+    "pairs": 1,
+    "mm": 0.0,
+    "at": [
+     "R x0.01 y-0.06 z1.57: 1"
+    ]
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.9,
+     1.1,
+     1.16
+    ],
+    "SH_ScarfKnot": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.94,
+     1.07,
+     1.22
+    ]
+   },
+   "stretch_at": {
+    "SH_ScarfEnds": [
+     "L x0.05 y0.08 z1.49: 3",
+     "R x0.03 y0.07 z1.49: 2"
+    ]
+   }
+  },
+  "idle-2.58": {
+   "head_body": {
+    "pairs": 1,
+    "mm": 0.0,
+    "at": [
+     "R x0.01 y-0.06 z1.57: 1"
+    ]
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.91,
+     1.11,
+     1.15
+    ],
+    "SH_ScarfKnot": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.94,
+     1.08,
+     1.21
+    ]
+   },
+   "stretch_at": {
+    "SH_ScarfEnds": [
+     "L x0.05 y0.08 z1.49: 4",
+     "L x0.06 y0.08 z1.49: 4"
+    ]
+   }
+  },
+  "idle-2.87": {
+   "head_body": {
+    "pairs": 1,
+    "mm": 0.0,
+    "at": [
+     "R x0.01 y-0.06 z1.57: 1"
+    ]
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.92,
+     1.11,
+     1.16
+    ],
+    "SH_ScarfKnot": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.95,
+     1.08,
+     1.22
+    ]
+   },
+   "stretch_at": {
+    "SH_ScarfEnds": [
+     "L x0.06 y0.08 z1.49: 5",
+     "L x0.05 y0.08 z1.49: 4"
+    ]
+   }
+  },
+  "idle-3.16": {
+   "head_body": {
+    "pairs": 1,
+    "mm": 0.0,
+    "at": [
+     "R x0.01 y-0.06 z1.57: 1"
+    ]
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.93,
+     1.11,
+     1.16
+    ],
+    "SH_ScarfKnot": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.95,
+     1.09,
+     1.21
+    ]
+   }
+  },
+  "idle-3.44": {
+   "head_body": {
+    "pairs": 1,
+    "mm": 0.0,
+    "at": [
+     "R x0.01 y-0.06 z1.57: 1"
+    ]
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.93,
+     1.12,
+     1.16
+    ],
+    "SH_ScarfKnot": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.95,
+     1.09,
+     1.21
+    ]
+   }
+  },
+  "idle-3.73": {
+   "head_body": {
+    "pairs": 1,
+    "mm": 0.0,
+    "at": [
+     "R x0.01 y-0.06 z1.57: 1"
+    ]
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.94,
+     1.12,
+     1.16
+    ],
+    "SH_ScarfKnot": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.95,
+     1.09,
+     1.2
+    ]
+   }
+  },
+  "idle-4.02": {
+   "head_body": {
+    "pairs": 1,
+    "mm": 0.0,
+    "at": [
+     "R x0.01 y-0.06 z1.57: 1"
+    ]
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.94,
+     1.11,
+     1.15
+    ],
+    "SH_ScarfKnot": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.95,
+     1.09,
+     1.2
+    ]
+   }
+  },
+  "idle-4.31": {
+   "self": {
+    "SH_ScarfEnds": {
+     "pairs": 2,
+     "at": [
+      "L x0.01 y0.05 z1.53: 2"
+     ]
+    }
+   },
+   "head_body": {
+    "pairs": 1,
+    "mm": 0.0,
+    "at": [
+     "R x0.01 y-0.06 z1.57: 1"
+    ]
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.92,
+     1.1,
+     1.15
+    ],
+    "SH_ScarfKnot": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.95,
+     1.08,
+     1.22
+    ]
+   }
+  },
+  "idle-4.59": {
+   "self": {
+    "SH_ScarfEnds": {
+     "pairs": 2,
+     "at": [
+      "L x0.01 y0.05 z1.53: 2"
+     ]
+    }
+   },
+   "head_body": {
+    "pairs": 1,
+    "mm": 0.0,
+    "at": [
+     "R x0.01 y-0.06 z1.57: 1"
+    ]
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.91,
+     1.1,
+     1.16
+    ],
+    "SH_ScarfKnot": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.94,
+     1.08,
+     1.23
+    ]
+   },
+   "stretch_at": {
+    "SH_ScarfEnds": [
+     "L x0.05 y0.08 z1.49: 3",
+     "L x0.06 y0.08 z1.49: 3"
+    ]
+   }
+  },
+  "idle-4.88": {
+   "self": {
+    "SH_ScarfEnds": {
+     "pairs": 2,
+     "at": [
+      "L x0.01 y0.05 z1.53: 2"
+     ]
+    }
+   },
+   "head_body": {
+    "pairs": 1,
+    "mm": 0.0,
+    "at": [
+     "R x0.01 y-0.06 z1.57: 1"
+    ]
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.9,
+     1.1,
+     1.16
+    ],
+    "SH_ScarfKnot": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.94,
+     1.08,
+     1.23
+    ]
+   },
+   "stretch_at": {
+    "SH_ScarfEnds": [
+     "R x0.03 y0.07 z1.49: 3",
+     "L x0.05 y0.08 z1.49: 3"
+    ]
+   }
+  },
+  "idle-5.17": {
+   "self": {
+    "SH_ScarfEnds": {
+     "pairs": 2,
+     "at": [
+      "L x0.01 y0.05 z1.53: 2"
+     ]
+    }
+   },
+   "head_body": {
+    "pairs": 1,
+    "mm": 0.0,
+    "at": [
+     "R x0.01 y-0.06 z1.57: 1"
+    ]
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.89,
+     1.1,
+     1.16
+    ],
+    "SH_ScarfKnot": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.93,
+     1.07,
+     1.22
+    ]
+   },
+   "stretch_at": {
+    "SH_ScarfEnds": [
+     "L x0.04 y0.08 z1.49: 3",
+     "L x0.05 y0.08 z1.49: 3"
+    ]
+   }
+  },
+  "idle-5.45": {
+   "self": {
+    "SH_ScarfEnds": {
+     "pairs": 2,
+     "at": [
+      "L x0.01 y0.05 z1.53: 2"
+     ]
+    }
+   },
+   "head_body": {
+    "pairs": 2,
+    "mm": 0.0,
+    "at": [
+     "L x0.06 y-0.03 z1.56: 1",
+     "R x0.01 y-0.06 z1.57: 1"
+    ]
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.89,
+     1.1,
+     1.16
+    ],
+    "SH_ScarfKnot": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.93,
+     1.07,
+     1.22
+    ]
+   },
+   "stretch_at": {
+    "SH_ScarfEnds": [
+     "L x0.05 y0.08 z1.49: 4",
+     "L x0.04 y0.08 z1.49: 3"
+    ]
+   }
+  },
+  "idle-5.74": {
+   "self": {
+    "SH_ScarfEnds": {
+     "pairs": 2,
+     "at": [
+      "L x0.01 y0.05 z1.53: 2"
+     ]
+    }
+   },
+   "head_body": {
+    "pairs": 1,
+    "mm": 0.0,
+    "at": [
+     "R x0.01 y-0.06 z1.57: 1"
+    ]
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.89,
+     1.1,
+     1.15
+    ],
+    "SH_ScarfKnot": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.93,
+     1.07,
+     1.21
+    ]
+   },
+   "stretch_at": {
+    "SH_ScarfEnds": [
+     "L x0.05 y0.08 z1.49: 4",
+     "R x0.03 y0.07 z1.49: 2"
+    ]
+   }
+  },
+  "idle-6.03": {
+   "self": {
+    "SH_ScarfEnds": {
+     "pairs": 2,
+     "at": [
+      "L x0.01 y0.05 z1.53: 2"
+     ]
+    }
+   },
+   "head_body": {
+    "pairs": 1,
+    "mm": 0.0,
+    "at": [
+     "R x0.01 y-0.06 z1.57: 1"
+    ]
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.89,
+     1.1,
+     1.16
+    ],
+    "SH_ScarfKnot": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.94,
+     1.08,
+     1.23
+    ]
+   },
+   "stretch_at": {
+    "SH_ScarfEnds": [
+     "L x0.04 y0.08 z1.49: 3",
+     "L x0.05 y0.08 z1.49: 3"
+    ]
+   }
+  },
+  "idle-6.31": {
+   "self": {
+    "SH_ScarfEnds": {
+     "pairs": 2,
+     "at": [
+      "L x0.01 y0.05 z1.53: 2"
+     ]
+    }
+   },
+   "head_body": {
+    "pairs": 1,
+    "mm": 0.0,
+    "at": [
+     "R x0.01 y-0.06 z1.57: 1"
+    ]
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.9,
+     1.1,
+     1.15
+    ],
+    "SH_ScarfKnot": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.94,
+     1.08,
+     1.22
+    ]
+   },
+   "stretch_at": {
+    "SH_ScarfEnds": [
+     "L x0.05 y0.08 z1.49: 3",
+     "R x0.03 y0.07 z1.49: 2"
+    ]
+   }
+  },
+  "idle-6.60": {
+   "self": {
+    "SH_ScarfEnds": {
+     "pairs": 1,
+     "at": [
+      "L x0.01 y0.05 z1.53: 1"
+     ]
+    }
+   },
+   "head_body": {
+    "pairs": 1,
+    "mm": 0.0,
+    "at": [
+     "R x0.01 y-0.06 z1.57: 1"
+    ]
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.91,
+     1.11,
+     1.15
+    ],
+    "SH_ScarfKnot": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.94,
+     1.08,
+     1.21
+    ]
+   }
+  },
+  "idle-6.89": {
+   "head_body": {
+    "pairs": 1,
+    "mm": 0.0,
+    "at": [
+     "R x0.01 y-0.06 z1.57: 1"
+    ]
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.93,
+     1.11,
+     1.15
+    ],
+    "SH_ScarfKnot": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.95,
+     1.08,
+     1.21
+    ]
+   }
+  },
+  "idle-7.18": {
+   "self": {
+    "SH_ScarfEnds": {
+     "pairs": 2,
+     "at": [
+      "L x0.01 y0.05 z1.53: 2"
+     ]
+    }
+   },
+   "head_body": {
+    "pairs": 1,
+    "mm": 0.0,
+    "at": [
+     "R x0.01 y-0.06 z1.57: 1"
+    ]
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.93,
+     1.12,
+     1.16
+    ],
+    "SH_ScarfKnot": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.95,
+     1.09,
+     1.21
+    ]
+   }
+  },
+  "idle-7.46": {
+   "self": {
+    "SH_ScarfEnds": {
+     "pairs": 2,
+     "at": [
+      "L x0.01 y0.05 z1.53: 2"
+     ]
+    }
+   },
+   "head_body": {
+    "pairs": 1,
+    "mm": 0.0,
+    "at": [
+     "R x0.01 y-0.06 z1.57: 1"
+    ]
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.94,
+     1.12,
+     1.16
+    ],
+    "SH_ScarfKnot": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.95,
+     1.09,
+     1.2
+    ]
+   }
+  },
+  "idle-7.75": {
+   "self": {
+    "SH_ScarfEnds": {
+     "pairs": 2,
+     "at": [
+      "L x0.01 y0.05 z1.53: 2"
+     ]
+    }
+   },
+   "head_body": {
+    "pairs": 1,
+    "mm": 0.0,
+    "at": [
+     "R x0.01 y-0.06 z1.57: 1"
+    ]
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.94,
+     1.11,
+     1.15
+    ],
+    "SH_ScarfKnot": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.95,
+     1.09,
+     1.19
+    ]
+   }
+  },
+  "idle-8.04": {
+   "self": {
+    "SH_ScarfEnds": {
+     "pairs": 2,
+     "at": [
+      "L x0.01 y0.05 z1.53: 2"
+     ]
+    }
+   },
+   "head_body": {
+    "pairs": 1,
+    "mm": 0.0,
+    "at": [
+     "R x0.01 y-0.06 z1.57: 1"
+    ]
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.93,
+     1.1,
+     1.14
+    ],
+    "SH_ScarfKnot": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.96,
+     1.08,
+     1.19
+    ]
+   }
+  },
+  "idle-8.32": {
+   "self": {
+    "SH_ScarfEnds": {
+     "pairs": 1,
+     "at": [
+      "L x0.01 y0.05 z1.53: 1"
+     ]
+    }
+   },
+   "head_body": {
+    "pairs": 1,
+    "mm": 0.0,
+    "at": [
+     "R x0.01 y-0.06 z1.57: 1"
+    ]
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.93,
+     1.1,
+     1.14
+    ],
+    "SH_ScarfKnot": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.95,
+     1.07,
+     1.2
+    ]
+   }
+  },
+  "idle-8.61": {
+   "self": {
+    "SH_ScarfEnds": {
+     "pairs": 2,
+     "at": [
+      "L x0.01 y0.05 z1.53: 2"
+     ]
+    }
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.92,
+     1.1,
+     1.14
+    ],
+    "SH_ScarfKnot": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.95,
+     1.07,
+     1.2
+    ]
+   }
+  },
+  "idle-8.90": {
+   "self": {
+    "SH_ScarfEnds": {
+     "pairs": 2,
+     "at": [
+      "L x0.01 y0.05 z1.53: 2"
+     ]
+    }
+   },
+   "head_body": {
+    "pairs": 1,
+    "mm": 0.0,
+    "at": [
+     "R x0.01 y-0.06 z1.57: 1"
+    ]
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.9,
+     1.1,
+     1.15
+    ],
+    "SH_ScarfKnot": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.94,
+     1.07,
+     1.21
+    ]
+   }
+  },
+  "idle-9.18": {
+   "self": {
+    "SH_ScarfEnds": {
+     "pairs": 2,
+     "at": [
+      "L x0.01 y0.05 z1.53: 2"
+     ]
+    }
+   },
+   "head_body": {
+    "pairs": 1,
+    "mm": 0.0,
+    "at": [
+     "R x0.01 y-0.06 z1.57: 1"
+    ]
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.9,
+     1.1,
+     1.16
+    ],
+    "SH_ScarfKnot": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.94,
+     1.07,
+     1.21
+    ]
+   },
+   "stretch_at": {
+    "SH_ScarfEnds": [
+     "L x0.04 y0.08 z1.49: 3",
+     "L x0.05 y0.08 z1.49: 3"
+    ]
+   }
+  },
+  "idle-9.47": {
+   "self": {
+    "SH_ScarfEnds": {
+     "pairs": 1,
+     "at": [
+      "L x0.01 y0.05 z1.53: 1"
+     ]
+    }
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.9,
+     1.1,
+     1.16
+    ],
+    "SH_ScarfKnot": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.94,
+     1.07,
+     1.21
+    ]
+   },
+   "stretch_at": {
+    "SH_ScarfEnds": [
+     "L x0.04 y0.08 z1.49: 3",
+     "L x0.05 y0.08 z1.49: 3"
+    ]
+   }
+  },
+  "idle-9.76": {
+   "self": {
+    "SH_ScarfEnds": {
+     "pairs": 1,
+     "at": [
+      "L x0.01 y0.05 z1.53: 1"
+     ]
+    }
+   },
+   "head_body": {
+    "pairs": 1,
+    "mm": 0.0,
+    "at": [
+     "R x0.01 y-0.06 z1.57: 1"
+    ]
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.9,
+     1.1,
+     1.16
+    ],
+    "SH_ScarfKnot": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.94,
+     1.07,
+     1.21
+    ]
+   },
+   "stretch_at": {
+    "SH_ScarfEnds": [
+     "L x0.05 y0.08 z1.49: 3",
+     "R x0.03 y0.07 z1.49: 2"
+    ]
+   }
+  },
+  "idle-10.05": {
+   "head_body": {
+    "pairs": 1,
+    "mm": 0.0,
+    "at": [
+     "R x0.01 y-0.06 z1.57: 1"
+    ]
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.91,
+     1.1,
+     1.16
+    ],
+    "SH_ScarfKnot": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.94,
+     1.07,
+     1.21
+    ]
+   },
+   "stretch_at": {
+    "SH_ScarfEnds": [
+     "L x0.05 y0.08 z1.49: 3",
+     "R x0.03 y0.07 z1.49: 2"
+    ]
+   }
+  },
+  "idle-10.33": {
+   "head_body": {
+    "pairs": 1,
+    "mm": 0.0,
+    "at": [
+     "R x0.01 y-0.06 z1.57: 1"
+    ]
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.92,
+     1.11,
+     1.17
+    ],
+    "SH_ScarfKnot": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.94,
+     1.08,
+     1.22
+    ]
+   },
+   "stretch_at": {
+    "SH_ScarfEnds": [
+     "L x0.05 y0.08 z1.49: 3",
+     "L x0.06 y0.08 z1.49: 3"
+    ]
+   }
+  },
+  "idle-10.62": {
+   "head_body": {
+    "pairs": 1,
+    "mm": 0.0,
+    "at": [
+     "R x0.01 y-0.06 z1.57: 1"
+    ]
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.93,
+     1.11,
+     1.16
+    ],
+    "SH_ScarfKnot": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.95,
+     1.08,
+     1.21
+    ]
+   }
+  },
+  "idle-10.91": {
+   "head_body": {
+    "pairs": 1,
+    "mm": 0.0,
+    "at": [
+     "R x0.01 y-0.06 z1.57: 1"
+    ]
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.93,
+     1.11,
+     1.16
+    ],
+    "SH_ScarfKnot": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.95,
+     1.09,
+     1.21
+    ]
+   }
+  },
+  "idle-11.19": {
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.94,
+     1.12,
+     1.16
+    ],
+    "SH_ScarfKnot": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.95,
+     1.09,
+     1.21
+    ]
+   }
+  },
+  "walk-0.00": {
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.95,
+     1.08,
+     1.14
+    ],
+    "SH_ScarfKnot": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.96,
+     1.02,
+     1.2
+    ]
+   },
+   "stretch_at": {
+    "SH_ScarfEnds": [
+     "L x0.04 y0.07 z1.49: 5",
+     "L x0.04 y0.08 z1.49: 5"
+    ]
+   }
+  },
+  "walk-0.10": {
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.92,
+     1.07,
+     1.11
+    ],
+    "SH_ScarfKnot": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.96,
+     1.01,
+     1.25
+    ]
+   },
+   "stretch_at": {
+    "SH_ScarfEnds": [
+     "L x0.04 y0.07 z1.49: 5",
+     "L x0.04 y0.08 z1.49: 5"
+    ]
+   }
+  },
+  "walk-0.20": {
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.92,
+     1.09,
+     1.15
+    ],
+    "SH_ScarfKnot": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.96,
+     1.01,
+     1.26
+    ]
+   },
+   "stretch_at": {
+    "SH_ScarfEnds": [
+     "L x0.04 y0.07 z1.49: 5",
+     "L x0.04 y0.08 z1.49: 5"
+    ]
+   }
+  },
+  "walk-0.30": {
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.94,
+     1.07,
+     1.11
+    ],
+    "SH_ScarfKnot": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.97,
+     1.01,
+     1.24
+    ]
+   },
+   "stretch_at": {
+    "SH_ScarfEnds": [
+     "L x0.04 y0.07 z1.49: 5",
+     "L x0.04 y0.08 z1.49: 4"
+    ]
+   }
+  },
+  "walk-0.40": {
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.94,
+     1.08,
+     1.15
+    ],
+    "SH_ScarfKnot": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.96,
+     1.01,
+     1.12
+    ]
+   }
+  },
+  "walk-0.50": {
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.93,
+     1.05,
+     1.09
+    ],
+    "SH_ScarfKnot": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.95,
+     1.01,
+     1.11
+    ]
+   }
+  },
+  "walk-0.60": {
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.93,
+     1.06,
+     1.12
+    ],
+    "SH_ScarfKnot": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.95,
+     1.02,
+     1.11
+    ]
+   }
+  },
+  "walk-0.70": {
+   "head_body": {
+    "pairs": 1,
+    "mm": 0.0,
+    "at": [
+     "R x0.01 y-0.06 z1.57: 1"
+    ]
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.94,
+     1.06,
+     1.13
+    ],
+    "SH_ScarfKnot": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.95,
+     1.01,
+     1.1
+    ]
+   }
+  },
+  "walk-0.80": {
+   "head_body": {
+    "pairs": 1,
+    "mm": 0.0,
+    "at": [
+     "R x0.01 y-0.06 z1.57: 1"
+    ]
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.93,
+     1.06,
+     1.12
+    ],
+    "SH_ScarfKnot": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.96,
+     1.01,
+     1.11
+    ]
+   }
+  },
+  "walk-0.90": {
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.95,
+     1.06,
+     1.1
+    ],
+    "SH_ScarfKnot": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.96,
+     1.01,
+     1.07
+    ]
+   }
+  },
+  "walk-1.00": {
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.95,
+     1.06,
+     1.11
+    ],
+    "SH_ScarfKnot": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.96,
+     1.01,
+     1.21
+    ]
+   },
+   "stretch_at": {
+    "SH_ScarfEnds": [
+     "L x0.04 y0.07 z1.49: 4",
+     "L x0.04 y0.08 z1.49: 4"
+    ]
+   }
+  },
+  "walk-1.10": {
+   "head_body": {
+    "pairs": 1,
+    "mm": 0.0,
+    "at": [
+     "R x0.01 y-0.06 z1.57: 1"
+    ]
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.93,
+     1.07,
+     1.12
+    ],
+    "SH_ScarfKnot": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.96,
+     1.01,
+     1.23
+    ]
+   },
+   "stretch_at": {
+    "SH_ScarfEnds": [
+     "L x0.04 y0.08 z1.49: 4",
+     "L x0.04 y0.07 z1.49: 3"
+    ]
+   }
+  },
+  "walk-1.20": {
+   "head_body": {
+    "pairs": 1,
+    "mm": 0.0,
+    "at": [
+     "R x0.01 y-0.06 z1.57: 1"
+    ]
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.92,
+     1.07,
+     1.12
+    ],
+    "SH_ScarfKnot": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.96,
+     1.01,
+     1.22
+    ]
+   },
+   "stretch_at": {
+    "SH_ScarfEnds": [
+     "L x0.04 y0.08 z1.49: 4",
+     "L x0.04 y0.07 z1.49: 3"
+    ]
+   }
+  },
+  "walk-1.30": {
+   "head_body": {
+    "pairs": 1,
+    "mm": 0.0,
+    "at": [
+     "R x0.06 y-0.03 z1.56: 1"
+    ]
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.93,
+     1.06,
+     1.11
+    ],
+    "SH_ScarfKnot": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.97,
+     1.01,
+     1.22
+    ]
+   },
+   "stretch_at": {
+    "SH_ScarfEnds": [
+     "L x0.04 y0.07 z1.49: 5",
+     "L x0.04 y0.08 z1.49: 4"
+    ]
+   }
+  },
+  "walk-1.40": {
+   "head_body": {
+    "pairs": 1,
+    "mm": 0.0,
+    "at": [
+     "R x0.01 y-0.06 z1.57: 1"
+    ]
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.94,
+     1.06,
+     1.1
+    ],
+    "SH_ScarfKnot": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.97,
+     1.01,
+     1.1
+    ]
+   }
+  },
+  "walk-1.50": {
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.95,
+     1.05,
+     1.08
+    ],
+    "SH_ScarfKnot": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.97,
+     1.01,
+     1.06
+    ]
+   }
+  },
+  "walk-1.60": {
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.96,
+     1.04,
+     1.08
+    ],
+    "SH_ScarfKnot": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.96,
+     1.01,
+     1.07
+    ]
+   }
+  },
+  "walk-1.70": {
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.96,
+     1.04,
+     1.09
+    ],
+    "SH_ScarfKnot": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.96,
+     1.01,
+     1.07
+    ]
+   }
+  },
+  "walk-1.80": {
+   "head_body": {
+    "pairs": 1,
+    "mm": 0.0,
+    "at": [
+     "R x0.01 y-0.06 z1.57: 1"
+    ]
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.94,
+     1.07,
+     1.1
+    ],
+    "SH_ScarfKnot": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.96,
+     1.01,
+     1.1
+    ]
+   }
+  },
+  "walk-1.90": {
+   "head_body": {
+    "pairs": 1,
+    "mm": 0.0,
+    "at": [
+     "R x0.01 y-0.06 z1.57: 1"
+    ]
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.96,
+     1.08,
+     1.16
+    ],
+    "SH_ScarfKnot": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.96,
+     1.01,
+     1.09
+    ]
+   }
+  },
+  "run-0.00": {
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.94,
+     1.18,
+     1.32
+    ],
+    "SH_ScarfKnot": [
+     0.99,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.95,
+     1.07,
+     1.28
+    ]
+   },
+   "stretch_at": {
+    "SH_ScarfBand": [
+     "L x0.07 y-0.03 z1.57: 4",
+     "L x0.06 y-0.03 z1.56: 2"
+    ],
+    "SH_ScarfEnds": [
+     "L x0.04 y0.08 z1.49: 6",
+     "L x0.05 y0.08 z1.49: 4"
+    ]
+   }
+  },
+  "run-0.10": {
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.93,
+     1.12,
+     1.19
+    ],
+    "SH_ScarfKnot": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.96,
+     1.06,
+     1.24
+    ]
+   }
+  },
+  "run-0.20": {
+   "head_body": {
+    "pairs": 1,
+    "mm": 0.0,
+    "at": [
+     "R x0.01 y-0.06 z1.57: 1"
+    ]
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.93,
+     1.11,
+     1.2
+    ],
+    "SH_ScarfKnot": [
+     0.99,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.96,
+     1.07,
+     1.34
+    ]
+   },
+   "stretch_at": {
+    "SH_ScarfEnds": [
+     "R x0.03 y0.07 z1.49: 5",
+     "L x0.04 y0.08 z1.49: 4"
+    ]
+   }
+  },
+  "run-0.30": {
+   "head_body": {
+    "pairs": 1,
+    "mm": 12.5,
+    "at": [
+     "L x0.06 y-0.04 z1.56: 1"
+    ]
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.94,
+     1.12,
+     1.21
+    ],
+    "SH_ScarfKnot": [
+     0.99,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.96,
+     1.06,
+     1.29
+    ]
+   }
+  },
+  "run-0.40": {
+   "head_body": {
+    "pairs": 1,
+    "mm": 0.0,
+    "at": [
+     "R x0.01 y-0.06 z1.57: 1"
+    ]
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.94,
+     1.1,
+     1.15
+    ],
+    "SH_ScarfKnot": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.97,
+     1.05,
+     1.23
+    ]
+   }
+  },
+  "run-0.50": {
+   "head_body": {
+    "pairs": 1,
+    "mm": 0.0,
+    "at": [
+     "R x0.01 y-0.06 z1.57: 1"
+    ]
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.89,
+     1.09,
+     1.16
+    ],
+    "SH_ScarfKnot": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.94,
+     1.03,
+     1.19
+    ]
+   }
+  },
+  "run-0.60": {
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.9,
+     1.13,
+     1.22
+    ],
+    "SH_ScarfKnot": [
+     0.99,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.94,
+     1.04,
+     1.21
+    ]
+   },
+   "stretch_at": {
+    "SH_ScarfEnds": [
+     "L x0.04 y0.08 z1.49: 7",
+     "L x0.05 y0.08 z1.50: 5"
+    ]
+   }
+  },
+  "run-0.70": {
+   "head_body": {
+    "pairs": 1,
+    "mm": 0.0,
+    "at": [
+     "R x0.01 y-0.06 z1.57: 1"
+    ]
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.9,
+     1.17,
+     1.33
+    ],
+    "SH_ScarfKnot": [
+     0.99,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.95,
+     1.08,
+     1.24
+    ]
+   },
+   "stretch_at": {
+    "SH_ScarfBand": [
+     "L x0.07 y-0.03 z1.57: 4",
+     "L x0.06 y-0.03 z1.56: 2"
+    ]
+   }
+  },
+  "run-0.80": {
+   "head_body": {
+    "pairs": 1,
+    "mm": 14.1,
+    "at": [
+     "L x0.06 y-0.04 z1.56: 1"
+    ]
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.88,
+     1.1,
+     1.16
+    ],
+    "SH_ScarfKnot": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.96,
+     1.05,
+     1.2
+    ]
+   }
+  },
+  "run-0.90": {
+   "head_body": {
+    "pairs": 1,
+    "mm": 0.0,
+    "at": [
+     "R x0.01 y-0.06 z1.57: 1"
+    ]
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.91,
+     1.09,
+     1.15
+    ],
+    "SH_ScarfKnot": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.95,
+     1.04,
+     1.26
+    ]
+   },
+   "stretch_at": {
+    "SH_ScarfEnds": [
+     "L x0.04 y0.08 z1.49: 4",
+     "R x0.03 y0.07 z1.49: 3"
+    ]
+   }
+  },
+  "run-1.00": {
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.94,
+     1.12,
+     1.2
+    ],
+    "SH_ScarfKnot": [
+     0.99,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.96,
+     1.05,
+     1.28
+    ]
+   }
+  },
+  "run-1.10": {
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.93,
+     1.12,
+     1.2
+    ],
+    "SH_ScarfKnot": [
+     0.99,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.96,
+     1.08,
+     1.3
+    ]
+   },
+   "stretch_at": {
+    "SH_ScarfEnds": [
+     "L x0.04 y0.08 z1.49: 6",
+     "L x0.05 y0.08 z1.49: 4"
+    ]
+   }
+  },
+  "run-1.20": {
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.9,
+     1.12,
+     1.22
+    ],
+    "SH_ScarfKnot": [
+     0.99,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.94,
+     1.07,
+     1.33
+    ]
+   },
+   "stretch_at": {
+    "SH_ScarfEnds": [
+     "L x0.04 y0.08 z1.49: 6",
+     "L x0.05 y0.08 z1.49: 4"
+    ]
+   }
+  },
+  "run-1.30": {
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.92,
+     1.13,
+     1.25
+    ],
+    "SH_ScarfKnot": [
+     0.99,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.93,
+     1.07,
+     1.34
+    ]
+   },
+   "stretch_at": {
+    "SH_ScarfEnds": [
+     "L x0.04 y0.08 z1.49: 6",
+     "L x0.05 y0.08 z1.49: 4"
+    ]
+   }
+  },
+  "sprint-0.00": {
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.92,
+     1.23,
+     1.36
+    ],
+    "SH_ScarfKnot": [
+     0.98,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.93,
+     1.14,
+     1.55
+    ]
+   },
+   "stretch_at": {
+    "SH_ScarfBand": [
+     "L x0.07 y-0.03 z1.57: 4",
+     "L x0.06 y-0.01 z1.56: 3"
+    ],
+    "SH_ScarfEnds": [
+     "L x0.04 y0.08 z1.49: 7",
+     "L x0.05 y0.08 z1.49: 4"
+    ]
+   }
+  },
+  "sprint-0.10": {
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.92,
+     1.16,
+     1.26
+    ],
+    "SH_ScarfKnot": [
+     0.99,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.95,
+     1.13,
+     1.71
+    ]
+   },
+   "stretch_at": {
+    "SH_ScarfEnds": [
+     "R x0.03 y0.07 z1.49: 5",
+     "L x0.04 y0.08 z1.49: 4"
+    ]
+   }
+  },
+  "sprint-0.20": {
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.93,
+     1.19,
+     1.35
+    ],
+    "SH_ScarfKnot": [
+     0.98,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.93,
+     1.16,
+     1.87
+    ]
+   },
+   "stretch_at": {
+    "SH_ScarfBand": [
+     "R x0.04 y0.03 z1.56: 5",
+     "R x0.06 y-0.01 z1.56: 3"
+    ],
+    "SH_ScarfEnds": [
+     "R x0.03 y0.07 z1.49: 7",
+     "L x0.04 y0.08 z1.49: 3"
+    ]
+   }
+  },
+  "sprint-0.30": {
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.93,
+     1.18,
+     1.31
+    ],
+    "SH_ScarfKnot": [
+     0.99,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.94,
+     1.13,
+     1.6
+    ]
+   },
+   "stretch_at": {
+    "SH_ScarfBand": [
+     "R x0.06 y-0.01 z1.56: 3",
+     "R x0.04 y0.03 z1.56: 3"
+    ],
+    "SH_ScarfEnds": [
+     "R x0.03 y0.07 z1.49: 4",
+     "L x0.04 y0.08 z1.49: 3"
+    ]
+   }
+  },
+  "sprint-0.40": {
+   "head_body": {
+    "pairs": 1,
+    "mm": 0.0,
+    "at": [
+     "R x0.01 y-0.06 z1.57: 1"
+    ]
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.91,
+     1.18,
+     1.3
+    ],
+    "SH_ScarfKnot": [
+     0.99,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.95,
+     1.11,
+     1.6
+    ]
+   },
+   "stretch_at": {
+    "SH_ScarfBand": [
+     "L x0.04 y0.03 z1.56: 5",
+     "L x0.03 y0.03 z1.56: 3"
+    ],
+    "SH_ScarfEnds": [
+     "L x0.04 y0.08 z1.49: 7",
+     "L x0.05 y0.08 z1.49: 4"
+    ]
+   }
+  },
+  "sprint-0.50": {
+   "head_body": {
+    "pairs": 1,
+    "mm": 0.0,
+    "at": [
+     "R x0.01 y-0.06 z1.57: 1"
+    ]
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.88,
+     1.2,
+     1.37
+    ],
+    "SH_ScarfKnot": [
+     0.98,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.91,
+     1.1,
+     1.66
+    ]
+   },
+   "stretch_at": {
+    "SH_ScarfBand": [
+     "L x0.04 y0.03 z1.56: 5",
+     "L x0.06 y-0.01 z1.56: 3"
+    ],
+    "SH_ScarfEnds": [
+     "L x0.04 y0.08 z1.49: 6",
+     "L x0.05 y0.08 z1.49: 4"
+    ]
+   }
+  },
+  "sprint-0.60": {
+   "head_body": {
+    "pairs": 1,
+    "mm": 0.0,
+    "at": [
+     "R x0.01 y-0.06 z1.57: 1"
+    ]
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.9,
+     1.25,
+     1.4
+    ],
+    "SH_ScarfKnot": [
+     0.98,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.92,
+     1.16,
+     1.65
+    ]
+   },
+   "stretch_at": {
+    "SH_ScarfBand": [
+     "L x0.07 y-0.03 z1.57: 4",
+     "L x0.06 y-0.01 z1.56: 3"
+    ],
+    "SH_ScarfEnds": [
+     "L x0.04 y0.08 z1.49: 7",
+     "L x0.05 y0.08 z1.49: 4"
+    ]
+   }
+  },
+  "sprint-0.70": {
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.87,
+     1.19,
+     1.3
+    ],
+    "SH_ScarfKnot": [
+     0.99,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.95,
+     1.15,
+     1.61
+    ]
+   },
+   "stretch_at": {
+    "SH_ScarfEnds": [
+     "L x0.06 y0.08 z1.49: 4",
+     "L x0.04 y0.08 z1.49: 3"
+    ]
+   }
+  },
+  "sprint-0.80": {
+   "head_body": {
+    "pairs": 2,
+    "mm": 0.0,
+    "at": [
+     "R x0.06 y-0.03 z1.56: 1",
+     "R x0.01 y-0.06 z1.57: 1"
+    ]
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.9,
+     1.18,
+     1.31
+    ],
+    "SH_ScarfKnot": [
+     0.98,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.94,
+     1.14,
+     1.86
+    ]
+   },
+   "stretch_at": {
+    "SH_ScarfBand": [
+     "R x0.04 y0.03 z1.56: 5",
+     "R x0.06 y-0.01 z1.56: 3"
+    ],
+    "SH_ScarfEnds": [
+     "R x0.03 y0.07 z1.49: 6",
+     "L x0.04 y0.08 z1.49: 4"
+    ]
+   }
+  },
+  "sprint-0.90": {
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.94,
+     1.2,
+     1.34
+    ],
+    "SH_ScarfKnot": [
+     0.99,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.94,
+     1.14,
+     1.75
+    ]
+   },
+   "stretch_at": {
+    "SH_ScarfBand": [
+     "R x0.04 y0.03 z1.56: 5",
+     "R x0.06 y-0.01 z1.56: 3"
+    ],
+    "SH_ScarfEnds": [
+     "R x0.03 y0.07 z1.49: 5",
+     "L x0.04 y0.08 z1.49: 4"
+    ]
+   }
+  },
+  "sprint-1.00": {
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.93,
+     1.2,
+     1.33
+    ],
+    "SH_ScarfKnot": [
+     0.99,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.95,
+     1.14,
+     1.54
+    ]
+   },
+   "stretch_at": {
+    "SH_ScarfBand": [
+     "L x0.03 y0.03 z1.56: 5",
+     "L x0.04 y0.03 z1.56: 5"
+    ],
+    "SH_ScarfEnds": [
+     "L x0.04 y0.08 z1.49: 6",
+     "L x0.05 y0.08 z1.50: 3"
+    ]
+   }
+  },
+  "sprint-1.10": {
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.89,
+     1.2,
+     1.34
+    ],
+    "SH_ScarfKnot": [
+     0.98,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.92,
+     1.12,
+     1.68
+    ]
+   },
+   "stretch_at": {
+    "SH_ScarfBand": [
+     "L x0.04 y0.03 z1.56: 5",
+     "L x0.06 y-0.01 z1.56: 3"
+    ],
+    "SH_ScarfEnds": [
+     "L x0.04 y0.08 z1.49: 6",
+     "L x0.05 y0.08 z1.49: 4"
+    ]
+   }
+  },
+  "sprint-1.20": {
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.91,
+     1.21,
+     1.38
+    ],
+    "SH_ScarfKnot": [
+     0.98,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.91,
+     1.13,
+     1.64
+    ]
+   },
+   "stretch_at": {
+    "SH_ScarfBand": [
+     "L x0.04 y0.03 z1.56: 4",
+     "L x0.06 y-0.01 z1.56: 3"
+    ],
+    "SH_ScarfEnds": [
+     "L x0.04 y0.08 z1.49: 7",
+     "L x0.05 y0.08 z1.49: 4"
+    ]
+   }
+  },
+  "sneak-0.00": {
+   "self": {
+    "SH_ScarfEnds": {
+     "pairs": 7,
+     "at": [
+      "R x0.05 y0.08 z1.49: 6",
+      "R x0.04 y0.08 z1.49: 1"
+     ]
+    }
+   },
+   "head_body": {
+    "pairs": 3,
+    "mm": 16.4,
+    "at": [
+     "R x0.07 y-0.02 z1.55: 1",
+     "R x0.06 y-0.03 z1.56: 1"
+    ]
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.7,
+     1.5,
+     1.65
+    ],
+    "SH_ScarfKnot": [
+     0.94,
+     0.99,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.85,
+     1.6,
+     2.48
+    ]
+   },
+   "stretch_at": {
+    "SH_ScarfBand": [
+     "L x0.02 y0.04 z1.56: 9",
+     "L x0.07 y-0.02 z1.56: 3"
+    ],
+    "SH_ScarfEnds": [
+     "L x0.06 y0.08 z1.49: 4",
+     "R x0.03 y0.07 z1.49: 3"
+    ]
+   }
+  },
+  "sneak-0.29": {
+   "self": {
+    "SH_ScarfEnds": {
+     "pairs": 7,
+     "at": [
+      "R x0.05 y0.08 z1.49: 6",
+      "R x0.04 y0.08 z1.49: 1"
+     ]
+    }
+   },
+   "head_body": {
+    "pairs": 4,
+    "mm": 15.8,
+    "at": [
+     "R x0.07 y-0.02 z1.55: 1",
+     "R x0.06 y-0.03 z1.56: 1"
+    ]
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.69,
+     1.49,
+     1.65
+    ],
+    "SH_ScarfKnot": [
+     0.94,
+     0.99,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.85,
+     1.59,
+     2.49
+    ]
+   },
+   "stretch_at": {
+    "SH_ScarfBand": [
+     "L x0.02 y0.04 z1.56: 9",
+     "L x0.07 y-0.02 z1.56: 3"
+    ],
+    "SH_ScarfEnds": [
+     "L x0.06 y0.08 z1.49: 4",
+     "R x0.03 y0.07 z1.49: 3"
+    ]
+   }
+  },
+  "sneak-0.59": {
+   "self": {
+    "SH_ScarfEnds": {
+     "pairs": 7,
+     "at": [
+      "R x0.05 y0.08 z1.49: 6",
+      "R x0.04 y0.08 z1.49: 1"
+     ]
+    }
+   },
+   "head_body": {
+    "pairs": 4,
+    "mm": 16.0,
+    "at": [
+     "R x0.07 y-0.02 z1.55: 1",
+     "R x0.06 y-0.03 z1.56: 1"
+    ]
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.7,
+     1.49,
+     1.65
+    ],
+    "SH_ScarfKnot": [
+     0.94,
+     0.99,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.85,
+     1.59,
+     2.48
+    ]
+   },
+   "stretch_at": {
+    "SH_ScarfBand": [
+     "L x0.02 y0.04 z1.56: 9",
+     "L x0.07 y-0.01 z1.56: 4"
+    ],
+    "SH_ScarfEnds": [
+     "L x0.06 y0.08 z1.49: 4",
+     "R x0.03 y0.07 z1.49: 3"
+    ]
+   }
+  },
+  "sneak-0.88": {
+   "self": {
+    "SH_ScarfEnds": {
+     "pairs": 7,
+     "at": [
+      "R x0.05 y0.08 z1.49: 6",
+      "R x0.04 y0.08 z1.49: 1"
+     ]
+    }
+   },
+   "head_body": {
+    "pairs": 5,
+    "mm": 16.5,
+    "at": [
+     "R x0.07 y-0.02 z1.55: 1",
+     "R x0.06 y-0.03 z1.56: 1"
+    ]
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.7,
+     1.5,
+     1.66
+    ],
+    "SH_ScarfKnot": [
+     0.93,
+     0.99,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.85,
+     1.61,
+     2.52
+    ]
+   },
+   "stretch_at": {
+    "SH_ScarfBand": [
+     "L x0.02 y0.04 z1.56: 9",
+     "L x0.07 y-0.02 z1.56: 3"
+    ],
+    "SH_ScarfEnds": [
+     "L x0.06 y0.08 z1.49: 4",
+     "R x0.03 y0.07 z1.49: 3"
+    ]
+   }
+  },
+  "sneak-1.17": {
+   "self": {
+    "SH_ScarfEnds": {
+     "pairs": 7,
+     "at": [
+      "R x0.05 y0.08 z1.49: 6",
+      "R x0.04 y0.08 z1.49: 1"
+     ]
+    }
+   },
+   "head_body": {
+    "pairs": 2,
+    "mm": 0.0,
+    "at": [
+     "R x0.07 y-0.02 z1.55: 1",
+     "R x0.06 y-0.03 z1.56: 1"
+    ]
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.7,
+     1.49,
+     1.64
+    ],
+    "SH_ScarfKnot": [
+     0.94,
+     0.99,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.85,
+     1.59,
+     2.47
+    ]
+   },
+   "stretch_at": {
+    "SH_ScarfBand": [
+     "L x0.02 y0.04 z1.56: 9",
+     "L x0.07 y-0.02 z1.56: 3"
+    ],
+    "SH_ScarfEnds": [
+     "L x0.06 y0.08 z1.49: 4",
+     "R x0.03 y0.07 z1.49: 3"
+    ]
+   }
+  },
+  "sneak-1.47": {
+   "self": {
+    "SH_ScarfEnds": {
+     "pairs": 7,
+     "at": [
+      "R x0.05 y0.08 z1.49: 6",
+      "R x0.04 y0.08 z1.49: 1"
+     ]
+    }
+   },
+   "head_body": {
+    "pairs": 2,
+    "mm": 0.0,
+    "at": [
+     "R x0.07 y-0.02 z1.55: 1",
+     "R x0.06 y-0.03 z1.56: 1"
+    ]
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.7,
+     1.5,
+     1.65
+    ],
+    "SH_ScarfKnot": [
+     0.93,
+     0.99,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.85,
+     1.63,
+     2.51
+    ]
+   },
+   "stretch_at": {
+    "SH_ScarfBand": [
+     "L x0.02 y0.04 z1.56: 8",
+     "L x0.07 y-0.01 z1.56: 4"
+    ],
+    "SH_ScarfEnds": [
+     "L x0.06 y0.08 z1.49: 4",
+     "R x0.04 y0.07 z1.49: 3"
+    ]
+   }
+  },
+  "sneak-1.76": {
+   "self": {
+    "SH_ScarfEnds": {
+     "pairs": 7,
+     "at": [
+      "R x0.05 y0.08 z1.49: 6",
+      "R x0.04 y0.08 z1.49: 1"
+     ]
+    }
+   },
+   "head_body": {
+    "pairs": 3,
+    "mm": 16.3,
+    "at": [
+     "R x0.07 y-0.02 z1.55: 1",
+     "R x0.06 y-0.03 z1.56: 1"
+    ]
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.68,
+     1.51,
+     1.67
+    ],
+    "SH_ScarfKnot": [
+     0.93,
+     0.99,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.84,
+     1.65,
+     2.56
+    ]
+   },
+   "stretch_at": {
+    "SH_ScarfBand": [
+     "L x0.02 y0.04 z1.56: 6",
+     "L x0.07 y-0.01 z1.56: 5"
+    ],
+    "SH_ScarfEnds": [
+     "L x0.06 y0.08 z1.49: 4",
+     "R x0.03 y0.07 z1.49: 3"
+    ]
+   }
+  },
+  "sneak-2.05": {
+   "self": {
+    "SH_ScarfEnds": {
+     "pairs": 7,
+     "at": [
+      "R x0.05 y0.08 z1.49: 6",
+      "R x0.04 y0.08 z1.49: 1"
+     ]
+    }
+   },
+   "head_body": {
+    "pairs": 3,
+    "mm": 16.1,
+    "at": [
+     "R x0.07 y-0.02 z1.55: 1",
+     "R x0.06 y-0.03 z1.56: 1"
+    ]
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.69,
+     1.51,
+     1.68
+    ],
+    "SH_ScarfKnot": [
+     0.93,
+     0.99,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.84,
+     1.65,
+     2.6
+    ]
+   },
+   "stretch_at": {
+    "SH_ScarfBand": [
+     "L x0.02 y0.04 z1.56: 6",
+     "L x0.07 y-0.02 z1.56: 4"
+    ],
+    "SH_ScarfEnds": [
+     "L x0.06 y0.08 z1.49: 4",
+     "R x0.03 y0.07 z1.49: 3"
+    ]
+   }
+  },
+  "sneak-2.34": {
+   "self": {
+    "SH_ScarfEnds": {
+     "pairs": 7,
+     "at": [
+      "R x0.05 y0.08 z1.49: 6",
+      "R x0.04 y0.08 z1.49: 1"
+     ]
+    }
+   },
+   "head_body": {
+    "pairs": 5,
+    "mm": 15.9,
+    "at": [
+     "R x0.07 y-0.02 z1.55: 1",
+     "R x0.06 y-0.03 z1.56: 1"
+    ]
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.7,
+     1.5,
+     1.66
+    ],
+    "SH_ScarfKnot": [
+     0.94,
+     0.99,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.85,
+     1.62,
+     2.55
+    ]
+   },
+   "stretch_at": {
+    "SH_ScarfBand": [
+     "L x0.02 y0.04 z1.56: 7",
+     "L x0.07 y-0.02 z1.56: 4"
+    ],
+    "SH_ScarfEnds": [
+     "L x0.06 y0.08 z1.49: 4",
+     "R x0.03 y0.07 z1.49: 3"
+    ]
+   }
+  },
+  "sneak-2.64": {
+   "self": {
+    "SH_ScarfEnds": {
+     "pairs": 7,
+     "at": [
+      "R x0.05 y0.08 z1.49: 6",
+      "R x0.04 y0.08 z1.49: 1"
+     ]
+    }
+   },
+   "head_body": {
+    "pairs": 3,
+    "mm": 15.8,
+    "at": [
+     "R x0.07 y-0.02 z1.55: 1",
+     "R x0.06 y-0.03 z1.56: 1"
+    ]
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.7,
+     1.48,
+     1.64
+    ],
+    "SH_ScarfKnot": [
+     0.94,
+     0.99,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.85,
+     1.59,
+     2.49
+    ]
+   },
+   "stretch_at": {
+    "SH_ScarfBand": [
+     "L x0.02 y0.04 z1.56: 7",
+     "L x0.07 y-0.01 z1.56: 4"
+    ],
+    "SH_ScarfEnds": [
+     "L x0.06 y0.08 z1.49: 4",
+     "R x0.03 y0.07 z1.49: 3"
+    ]
+   }
+  },
+  "sneak-2.93": {
+   "self": {
+    "SH_ScarfEnds": {
+     "pairs": 7,
+     "at": [
+      "R x0.05 y0.08 z1.49: 6",
+      "R x0.04 y0.08 z1.49: 1"
+     ]
+    }
+   },
+   "head_body": {
+    "pairs": 3,
+    "mm": 15.7,
+    "at": [
+     "R x0.07 y-0.02 z1.55: 1",
+     "R x0.06 y-0.03 z1.56: 1"
+    ]
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.72,
+     1.48,
+     1.65
+    ],
+    "SH_ScarfKnot": [
+     0.94,
+     0.99,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.85,
+     1.59,
+     2.52
+    ]
+   },
+   "stretch_at": {
+    "SH_ScarfBand": [
+     "L x0.02 y0.04 z1.56: 7",
+     "L x0.07 y-0.02 z1.56: 3"
+    ],
+    "SH_ScarfEnds": [
+     "L x0.06 y0.08 z1.49: 4",
+     "R x0.03 y0.07 z1.49: 3"
+    ]
+   }
+  },
+  "sneak-3.22": {
+   "self": {
+    "SH_ScarfEnds": {
+     "pairs": 7,
+     "at": [
+      "R x0.05 y0.08 z1.49: 6",
+      "R x0.04 y0.08 z1.49: 1"
+     ]
+    }
+   },
+   "head_body": {
+    "pairs": 2,
+    "mm": 0.0,
+    "at": [
+     "R x0.07 y-0.02 z1.55: 1",
+     "R x0.06 y-0.03 z1.56: 1"
+    ]
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.73,
+     1.49,
+     1.65
+    ],
+    "SH_ScarfKnot": [
+     0.94,
+     0.99,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.85,
+     1.59,
+     2.54
+    ]
+   },
+   "stretch_at": {
+    "SH_ScarfBand": [
+     "L x0.02 y0.04 z1.56: 9",
+     "R x0.03 y0.03 z1.56: 2"
+    ],
+    "SH_ScarfEnds": [
+     "L x0.06 y0.08 z1.49: 4",
+     "R x0.03 y0.07 z1.49: 3"
+    ]
+   }
+  },
+  "sneak-3.52": {
+   "self": {
+    "SH_ScarfEnds": {
+     "pairs": 7,
+     "at": [
+      "R x0.05 y0.08 z1.49: 6",
+      "R x0.04 y0.08 z1.49: 1"
+     ]
+    }
+   },
+   "head_body": {
+    "pairs": 2,
+    "mm": 0.0,
+    "at": [
+     "R x0.07 y-0.02 z1.55: 1",
+     "R x0.06 y-0.03 z1.56: 1"
+    ]
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.74,
+     1.48,
+     1.63
+    ],
+    "SH_ScarfKnot": [
+     0.94,
+     0.99,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.85,
+     1.57,
+     2.51
+    ]
+   },
+   "stretch_at": {
+    "SH_ScarfBand": [
+     "L x0.02 y0.04 z1.56: 9",
+     "R x0.03 y0.03 z1.56: 2"
+    ],
+    "SH_ScarfEnds": [
+     "L x0.06 y0.08 z1.49: 4",
+     "R x0.03 y0.07 z1.49: 3"
+    ]
+   }
+  },
+  "sneak-3.81": {
+   "self": {
+    "SH_ScarfEnds": {
+     "pairs": 7,
+     "at": [
+      "R x0.05 y0.08 z1.49: 6",
+      "R x0.04 y0.08 z1.49: 1"
+     ]
+    }
+   },
+   "head_body": {
+    "pairs": 2,
+    "mm": 0.0,
+    "at": [
+     "R x0.07 y-0.02 z1.55: 1",
+     "R x0.06 y-0.03 z1.56: 1"
+    ]
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.73,
+     1.49,
+     1.64
+    ],
+    "SH_ScarfKnot": [
+     0.94,
+     0.99,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.85,
+     1.6,
+     2.56
+    ]
+   },
+   "stretch_at": {
+    "SH_ScarfBand": [
+     "L x0.02 y0.04 z1.56: 6",
+     "L x0.07 y-0.02 z1.56: 4"
+    ],
+    "SH_ScarfEnds": [
+     "L x0.06 y0.08 z1.49: 4",
+     "R x0.03 y0.07 z1.49: 3"
+    ]
+   }
+  },
+  "sneak-4.10": {
+   "self": {
+    "SH_ScarfEnds": {
+     "pairs": 7,
+     "at": [
+      "R x0.05 y0.08 z1.49: 6",
+      "R x0.04 y0.08 z1.49: 1"
+     ]
+    }
+   },
+   "head_body": {
+    "pairs": 3,
+    "mm": 15.8,
+    "at": [
+     "R x0.07 y-0.02 z1.55: 1",
+     "R x0.06 y-0.03 z1.56: 1"
+    ]
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.71,
+     1.5,
+     1.67
+    ],
+    "SH_ScarfKnot": [
+     0.94,
+     0.99,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.84,
+     1.63,
+     2.6
+    ]
+   },
+   "stretch_at": {
+    "SH_ScarfBand": [
+     "L x0.02 y0.04 z1.56: 6",
+     "L x0.07 y-0.02 z1.56: 4"
+    ],
+    "SH_ScarfEnds": [
+     "L x0.06 y0.08 z1.49: 4",
+     "R x0.03 y0.07 z1.49: 3"
+    ]
+   }
+  },
+  "sneak-4.40": {
+   "self": {
+    "SH_ScarfEnds": {
+     "pairs": 7,
+     "at": [
+      "R x0.05 y0.08 z1.49: 6",
+      "R x0.04 y0.08 z1.49: 1"
+     ]
+    }
+   },
+   "head_body": {
+    "pairs": 4,
+    "mm": 15.8,
+    "at": [
+     "R x0.07 y-0.02 z1.55: 1",
+     "R x0.06 y-0.03 z1.56: 1"
+    ]
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.71,
+     1.51,
+     1.68
+    ],
+    "SH_ScarfKnot": [
+     0.93,
+     0.99,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.84,
+     1.64,
+     2.62
+    ]
+   },
+   "stretch_at": {
+    "SH_ScarfBand": [
+     "L x0.02 y0.04 z1.56: 6",
+     "L x0.07 y-0.01 z1.56: 5"
+    ],
+    "SH_ScarfEnds": [
+     "L x0.06 y0.08 z1.49: 4",
+     "R x0.03 y0.07 z1.49: 3"
+    ]
+   }
+  },
+  "sneak-4.69": {
+   "self": {
+    "SH_ScarfEnds": {
+     "pairs": 7,
+     "at": [
+      "R x0.05 y0.08 z1.49: 6",
+      "R x0.04 y0.08 z1.49: 1"
+     ]
+    }
+   },
+   "head_body": {
+    "pairs": 5,
+    "mm": 15.9,
+    "at": [
+     "R x0.07 y-0.02 z1.55: 1",
+     "R x0.06 y-0.03 z1.56: 1"
+    ]
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.7,
+     1.49,
+     1.66
+    ],
+    "SH_ScarfKnot": [
+     0.94,
+     0.99,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.85,
+     1.61,
+     2.53
+    ]
+   },
+   "stretch_at": {
+    "SH_ScarfBand": [
+     "L x0.02 y0.04 z1.56: 8",
+     "L x0.07 y-0.02 z1.56: 3"
+    ],
+    "SH_ScarfEnds": [
+     "L x0.06 y0.08 z1.49: 4",
+     "R x0.03 y0.07 z1.49: 3"
+    ]
+   }
+  },
+  "sneak-4.98": {
+   "self": {
+    "SH_ScarfEnds": {
+     "pairs": 3,
+     "at": [
+      "R x0.05 y0.08 z1.49: 2",
+      "R x0.04 y0.08 z1.49: 1"
+     ]
+    }
+   },
+   "head_body": {
+    "pairs": 3,
+    "mm": 16.6,
+    "at": [
+     "R x0.07 y-0.02 z1.55: 1",
+     "R x0.06 y-0.03 z1.56: 1"
+    ]
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.69,
+     1.43,
+     1.59
+    ],
+    "SH_ScarfKnot": [
+     0.95,
+     0.99,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.89,
+     1.54,
+     2.22
+    ]
+   },
+   "stretch_at": {
+    "SH_ScarfBand": [
+     "L x0.02 y-0.07 z1.58: 5",
+     "L x0.03 y-0.07 z1.58: 3"
+    ],
+    "SH_ScarfEnds": [
+     "L x0.06 y0.08 z1.49: 4",
+     "R x0.04 y0.07 z1.49: 3"
+    ]
+   }
+  },
+  "sneak-5.28": {
+   "self": {
+    "SH_ScarfEnds": {
+     "pairs": 5,
+     "at": [
+      "R x0.05 y0.08 z1.49: 4",
+      "R x0.04 y0.08 z1.49: 1"
+     ]
+    }
+   },
+   "head_body": {
+    "pairs": 1,
+    "mm": 0.0,
+    "at": [
+     "R x0.06 y-0.03 z1.56: 1"
+    ]
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.69,
+     1.42,
+     1.6
+    ],
+    "SH_ScarfKnot": [
+     0.95,
+     0.99,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.89,
+     1.53,
+     2.16
+    ]
+   },
+   "stretch_at": {
+    "SH_ScarfBand": [
+     "L x0.02 y-0.07 z1.58: 6",
+     "L x0.03 y-0.07 z1.58: 3"
+    ],
+    "SH_ScarfEnds": [
+     "L x0.06 y0.08 z1.49: 4",
+     "R x0.04 y0.07 z1.49: 3"
+    ]
+   }
+  },
+  "sneak-5.57": {
+   "self": {
+    "SH_ScarfEnds": {
+     "pairs": 5,
+     "at": [
+      "R x0.05 y0.08 z1.49: 4",
+      "R x0.04 y0.08 z1.49: 1"
+     ]
+    }
+   },
+   "head_body": {
+    "pairs": 2,
+    "mm": 0.0,
+    "at": [
+     "R x0.07 y-0.02 z1.55: 1",
+     "R x0.06 y-0.03 z1.56: 1"
+    ]
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.68,
+     1.43,
+     1.6
+    ],
+    "SH_ScarfKnot": [
+     0.95,
+     0.99,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.89,
+     1.55,
+     2.19
+    ]
+   },
+   "stretch_at": {
+    "SH_ScarfBand": [
+     "L x0.02 y-0.07 z1.58: 6",
+     "L x0.03 y-0.07 z1.58: 3"
+    ],
+    "SH_ScarfEnds": [
+     "L x0.06 y0.08 z1.49: 4",
+     "R x0.04 y0.07 z1.49: 3"
+    ]
+   }
+  },
+  "sneak-5.86": {
+   "self": {
+    "SH_ScarfEnds": {
+     "pairs": 7,
+     "at": [
+      "R x0.05 y0.08 z1.49: 6",
+      "R x0.04 y0.08 z1.49: 1"
+     ]
+    }
+   },
+   "head_body": {
+    "pairs": 2,
+    "mm": 0.0,
+    "at": [
+     "R x0.07 y-0.02 z1.55: 1",
+     "R x0.06 y-0.03 z1.56: 1"
+    ]
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.69,
+     1.46,
+     1.62
+    ],
+    "SH_ScarfKnot": [
+     0.94,
+     0.99,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.87,
+     1.57,
+     2.35
+    ]
+   },
+   "stretch_at": {
+    "SH_ScarfBand": [
+     "L x0.02 y0.04 z1.56: 6",
+     "L x0.02 y-0.07 z1.58: 4"
+    ],
+    "SH_ScarfEnds": [
+     "L x0.06 y0.08 z1.49: 4",
+     "R x0.04 y0.07 z1.49: 3"
+    ]
+   }
+  },
+  "sneak-6.16": {
+   "self": {
+    "SH_ScarfEnds": {
+     "pairs": 7,
+     "at": [
+      "R x0.05 y0.08 z1.49: 6",
+      "R x0.04 y0.08 z1.49: 1"
+     ]
+    }
+   },
+   "head_body": {
+    "pairs": 3,
+    "mm": 15.9,
+    "at": [
+     "R x0.07 y-0.02 z1.55: 1",
+     "R x0.06 y-0.03 z1.56: 1"
+    ]
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.7,
+     1.51,
+     1.66
+    ],
+    "SH_ScarfKnot": [
+     0.93,
+     0.99,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.84,
+     1.64,
+     2.55
+    ]
+   },
+   "stretch_at": {
+    "SH_ScarfBand": [
+     "L x0.02 y0.04 z1.56: 6",
+     "L x0.07 y-0.02 z1.56: 5"
+    ],
+    "SH_ScarfEnds": [
+     "R x0.03 y0.07 z1.49: 3",
+     "R x0.04 y0.07 z1.49: 3"
+    ]
+   }
+  },
+  "sneak-6.45": {
+   "self": {
+    "SH_ScarfEnds": {
+     "pairs": 7,
+     "at": [
+      "R x0.05 y0.08 z1.49: 6",
+      "R x0.04 y0.08 z1.49: 1"
+     ]
+    }
+   },
+   "head_body": {
+    "pairs": 5,
+    "mm": 15.7,
+    "at": [
+     "R x0.07 y-0.02 z1.55: 1",
+     "R x0.06 y-0.03 z1.56: 1"
+    ]
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.7,
+     1.52,
+     1.67
+    ],
+    "SH_ScarfKnot": [
+     0.93,
+     0.99,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.84,
+     1.67,
+     2.6
+    ]
+   },
+   "stretch_at": {
+    "SH_ScarfBand": [
+     "L x0.07 y-0.02 z1.56: 8",
+     "L x0.07 y-0.01 z1.56: 7"
+    ],
+    "SH_ScarfEnds": [
+     "R x0.03 y0.07 z1.49: 4",
+     "R x0.04 y0.07 z1.49: 3"
+    ]
+   }
+  },
+  "sneak-6.74": {
+   "self": {
+    "SH_ScarfEnds": {
+     "pairs": 7,
+     "at": [
+      "R x0.05 y0.08 z1.49: 6",
+      "R x0.04 y0.08 z1.49: 1"
+     ]
+    }
+   },
+   "head_body": {
+    "pairs": 3,
+    "mm": 15.8,
+    "at": [
+     "R x0.07 y-0.02 z1.55: 1",
+     "R x0.06 y-0.03 z1.56: 1"
+    ]
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.7,
+     1.52,
+     1.68
+    ],
+    "SH_ScarfKnot": [
+     0.93,
+     0.99,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.84,
+     1.67,
+     2.61
+    ]
+   },
+   "stretch_at": {
+    "SH_ScarfBand": [
+     "L x0.07 y-0.02 z1.56: 8",
+     "L x0.07 y-0.01 z1.56: 7"
+    ],
+    "SH_ScarfEnds": [
+     "R x0.03 y0.07 z1.49: 4",
+     "R x0.04 y0.07 z1.49: 3"
+    ]
+   }
+  },
+  "sneak-7.03": {
+   "self": {
+    "SH_ScarfEnds": {
+     "pairs": 7,
+     "at": [
+      "R x0.05 y0.08 z1.49: 6",
+      "R x0.04 y0.08 z1.49: 1"
+     ]
+    }
+   },
+   "head_body": {
+    "pairs": 2,
+    "mm": 0.0,
+    "at": [
+     "R x0.07 y-0.02 z1.55: 1",
+     "R x0.06 y-0.03 z1.56: 1"
+    ]
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.7,
+     1.52,
+     1.68
+    ],
+    "SH_ScarfKnot": [
+     0.93,
+     0.99,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.84,
+     1.68,
+     2.6
+    ]
+   },
+   "stretch_at": {
+    "SH_ScarfBand": [
+     "L x0.07 y-0.02 z1.56: 6",
+     "L x0.07 y-0.01 z1.56: 6"
+    ],
+    "SH_ScarfEnds": [
+     "L x0.06 y0.08 z1.49: 4",
+     "R x0.03 y0.07 z1.49: 3"
+    ]
+   }
+  },
+  "sneak-7.33": {
+   "self": {
+    "SH_ScarfEnds": {
+     "pairs": 7,
+     "at": [
+      "R x0.05 y0.08 z1.49: 6",
+      "R x0.04 y0.08 z1.49: 1"
+     ]
+    }
+   },
+   "head_body": {
+    "pairs": 5,
+    "mm": 16.2,
+    "at": [
+     "R x0.07 y-0.02 z1.55: 1",
+     "R x0.06 y-0.03 z1.56: 1"
+    ]
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.7,
+     1.5,
+     1.65
+    ],
+    "SH_ScarfKnot": [
+     0.93,
+     0.99,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.84,
+     1.64,
+     2.52
+    ]
+   },
+   "stretch_at": {
+    "SH_ScarfBand": [
+     "L x0.02 y0.04 z1.56: 6",
+     "L x0.07 y-0.02 z1.56: 5"
+    ],
+    "SH_ScarfEnds": [
+     "L x0.06 y0.08 z1.49: 4",
+     "R x0.04 y0.07 z1.49: 3"
+    ]
+   }
+  },
+  "sneak-7.62": {
+   "self": {
+    "SH_ScarfEnds": {
+     "pairs": 7,
+     "at": [
+      "R x0.05 y0.08 z1.49: 6",
+      "R x0.04 y0.08 z1.49: 1"
+     ]
+    }
+   },
+   "head_body": {
+    "pairs": 3,
+    "mm": 16.4,
+    "at": [
+     "R x0.07 y-0.02 z1.55: 1",
+     "R x0.06 y-0.03 z1.56: 1"
+    ]
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.68,
+     1.51,
+     1.66
+    ],
+    "SH_ScarfKnot": [
+     0.93,
+     0.99,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.84,
+     1.64,
+     2.55
+    ]
+   },
+   "stretch_at": {
+    "SH_ScarfBand": [
+     "L x0.02 y0.04 z1.56: 6",
+     "L x0.07 y-0.02 z1.56: 5"
+    ],
+    "SH_ScarfEnds": [
+     "L x0.06 y0.08 z1.49: 4",
+     "R x0.03 y0.07 z1.49: 3"
+    ]
+   }
+  },
+  "sneak-7.91": {
+   "self": {
+    "SH_ScarfEnds": {
+     "pairs": 7,
+     "at": [
+      "R x0.05 y0.08 z1.49: 6",
+      "R x0.04 y0.08 z1.49: 1"
+     ]
+    }
+   },
+   "head_body": {
+    "pairs": 3,
+    "mm": 16.2,
+    "at": [
+     "R x0.07 y-0.02 z1.55: 1",
+     "R x0.06 y-0.03 z1.56: 1"
+    ]
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.69,
+     1.51,
+     1.68
+    ],
+    "SH_ScarfKnot": [
+     0.93,
+     0.99,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.84,
+     1.65,
+     2.58
+    ]
+   },
+   "stretch_at": {
+    "SH_ScarfBand": [
+     "L x0.02 y0.04 z1.56: 6",
+     "L x0.07 y-0.01 z1.56: 5"
+    ],
+    "SH_ScarfEnds": [
+     "L x0.06 y0.08 z1.49: 4",
+     "R x0.03 y0.07 z1.49: 3"
+    ]
+   }
+  },
+  "sneak-8.21": {
+   "self": {
+    "SH_ScarfEnds": {
+     "pairs": 7,
+     "at": [
+      "R x0.05 y0.08 z1.49: 6",
+      "R x0.04 y0.08 z1.49: 1"
+     ]
+    }
+   },
+   "head_body": {
+    "pairs": 4,
+    "mm": 16.1,
+    "at": [
+     "R x0.07 y-0.02 z1.55: 1",
+     "R x0.06 y-0.03 z1.56: 1"
+    ]
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.7,
+     1.51,
+     1.67
+    ],
+    "SH_ScarfKnot": [
+     0.93,
+     0.99,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.84,
+     1.64,
+     2.58
+    ]
+   },
+   "stretch_at": {
+    "SH_ScarfBand": [
+     "L x0.07 y-0.01 z1.56: 5",
+     "L x0.02 y0.04 z1.56: 5"
+    ],
+    "SH_ScarfEnds": [
+     "L x0.06 y0.08 z1.49: 4",
+     "R x0.03 y0.07 z1.49: 3"
+    ]
+   }
+  },
+  "sneak-8.50": {
+   "self": {
+    "SH_ScarfEnds": {
+     "pairs": 7,
+     "at": [
+      "R x0.05 y0.08 z1.49: 6",
+      "R x0.04 y0.08 z1.49: 1"
+     ]
+    }
+   },
+   "head_body": {
+    "pairs": 3,
+    "mm": 15.9,
+    "at": [
+     "R x0.07 y-0.02 z1.55: 1",
+     "R x0.06 y-0.03 z1.56: 1"
+    ]
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.7,
+     1.49,
+     1.65
+    ],
+    "SH_ScarfKnot": [
+     0.94,
+     0.99,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.85,
+     1.6,
+     2.51
+    ]
+   },
+   "stretch_at": {
+    "SH_ScarfBand": [
+     "L x0.02 y0.04 z1.56: 8",
+     "L x0.07 y-0.01 z1.56: 4"
+    ],
+    "SH_ScarfEnds": [
+     "L x0.06 y0.08 z1.49: 4",
+     "R x0.03 y0.07 z1.49: 3"
+    ]
+   }
+  },
+  "sneak-8.79": {
+   "self": {
+    "SH_ScarfEnds": {
+     "pairs": 7,
+     "at": [
+      "R x0.05 y0.08 z1.49: 6",
+      "R x0.04 y0.08 z1.49: 1"
+     ]
+    }
+   },
+   "head_body": {
+    "pairs": 3,
+    "mm": 15.6,
+    "at": [
+     "R x0.07 y-0.02 z1.55: 1",
+     "R x0.06 y-0.03 z1.56: 1"
+    ]
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.71,
+     1.49,
+     1.65
+    ],
+    "SH_ScarfKnot": [
+     0.94,
+     0.99,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.85,
+     1.59,
+     2.5
+    ]
+   },
+   "stretch_at": {
+    "SH_ScarfBand": [
+     "L x0.02 y0.04 z1.56: 7",
+     "L x0.07 y-0.01 z1.56: 3"
+    ],
+    "SH_ScarfEnds": [
+     "L x0.06 y0.08 z1.49: 4",
+     "R x0.03 y0.07 z1.49: 3"
+    ]
+   }
+  },
+  "sneak-9.09": {
+   "self": {
+    "SH_ScarfEnds": {
+     "pairs": 7,
+     "at": [
+      "R x0.05 y0.08 z1.49: 6",
+      "R x0.04 y0.08 z1.49: 1"
+     ]
+    }
+   },
+   "head_body": {
+    "pairs": 2,
+    "mm": 0.0,
+    "at": [
+     "R x0.07 y-0.02 z1.55: 1",
+     "R x0.06 y-0.03 z1.56: 1"
+    ]
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.72,
+     1.49,
+     1.66
+    ],
+    "SH_ScarfKnot": [
+     0.94,
+     0.99,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.85,
+     1.6,
+     2.55
+    ]
+   },
+   "stretch_at": {
+    "SH_ScarfBand": [
+     "L x0.02 y0.04 z1.56: 7",
+     "L x0.07 y-0.02 z1.56: 3"
+    ],
+    "SH_ScarfEnds": [
+     "L x0.06 y0.08 z1.49: 4",
+     "R x0.03 y0.07 z1.49: 3"
+    ]
+   }
+  },
+  "sneak-9.38": {
+   "self": {
+    "SH_ScarfEnds": {
+     "pairs": 7,
+     "at": [
+      "R x0.05 y0.08 z1.49: 6",
+      "R x0.04 y0.08 z1.49: 1"
+     ]
+    }
+   },
+   "head_body": {
+    "pairs": 3,
+    "mm": 15.7,
+    "at": [
+     "R x0.07 y-0.02 z1.55: 1",
+     "R x0.06 y-0.03 z1.56: 1"
+    ]
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.73,
+     1.49,
+     1.64
+    ],
+    "SH_ScarfKnot": [
+     0.94,
+     0.99,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.85,
+     1.58,
+     2.52
+    ]
+   },
+   "stretch_at": {
+    "SH_ScarfBand": [
+     "L x0.02 y0.04 z1.56: 9",
+     "R x0.03 y0.03 z1.56: 2"
+    ],
+    "SH_ScarfEnds": [
+     "L x0.06 y0.08 z1.49: 4",
+     "R x0.03 y0.07 z1.49: 3"
+    ]
+   }
+  },
+  "sneak-9.67": {
+   "self": {
+    "SH_ScarfEnds": {
+     "pairs": 7,
+     "at": [
+      "R x0.05 y0.08 z1.49: 6",
+      "R x0.04 y0.08 z1.49: 1"
+     ]
+    }
+   },
+   "head_body": {
+    "pairs": 3,
+    "mm": 15.6,
+    "at": [
+     "R x0.07 y-0.02 z1.55: 1",
+     "R x0.06 y-0.03 z1.56: 1"
+    ]
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.74,
+     1.48,
+     1.63
+    ],
+    "SH_ScarfKnot": [
+     0.94,
+     0.99,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.85,
+     1.58,
+     2.53
+    ]
+   },
+   "stretch_at": {
+    "SH_ScarfBand": [
+     "L x0.02 y0.04 z1.56: 8",
+     "L x0.07 y-0.01 z1.56: 3"
+    ],
+    "SH_ScarfEnds": [
+     "L x0.06 y0.08 z1.49: 4",
+     "R x0.03 y0.07 z1.49: 3"
+    ]
+   }
+  },
+  "sneak-9.97": {
+   "self": {
+    "SH_ScarfEnds": {
+     "pairs": 7,
+     "at": [
+      "R x0.05 y0.08 z1.49: 6",
+      "R x0.04 y0.08 z1.49: 1"
+     ]
+    }
+   },
+   "head_body": {
+    "pairs": 3,
+    "mm": 15.7,
+    "at": [
+     "R x0.07 y-0.02 z1.55: 1",
+     "R x0.06 y-0.03 z1.56: 1"
+    ]
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.72,
+     1.5,
+     1.65
+    ],
+    "SH_ScarfKnot": [
+     0.94,
+     0.99,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.85,
+     1.61,
+     2.58
+    ]
+   },
+   "stretch_at": {
+    "SH_ScarfBand": [
+     "L x0.02 y0.04 z1.56: 6",
+     "L x0.07 y-0.02 z1.56: 4"
+    ],
+    "SH_ScarfEnds": [
+     "L x0.06 y0.08 z1.49: 4",
+     "R x0.03 y0.07 z1.49: 3"
+    ]
+   }
+  },
+  "sneak-10.26": {
+   "self": {
+    "SH_ScarfEnds": {
+     "pairs": 7,
+     "at": [
+      "R x0.05 y0.08 z1.49: 6",
+      "R x0.04 y0.08 z1.49: 1"
+     ]
+    }
+   },
+   "head_body": {
+    "pairs": 4,
+    "mm": 15.9,
+    "at": [
+     "R x0.07 y-0.02 z1.55: 1",
+     "R x0.06 y-0.03 z1.56: 1"
+    ]
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.71,
+     1.51,
+     1.68
+    ],
+    "SH_ScarfKnot": [
+     0.93,
+     0.99,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.84,
+     1.64,
+     2.62
+    ]
+   },
+   "stretch_at": {
+    "SH_ScarfBand": [
+     "L x0.02 y0.04 z1.56: 6",
+     "L x0.07 y-0.01 z1.56: 5"
+    ],
+    "SH_ScarfEnds": [
+     "L x0.06 y0.08 z1.49: 4",
+     "R x0.03 y0.07 z1.49: 3"
+    ]
+   }
+  },
+  "sneak-10.55": {
+   "self": {
+    "SH_ScarfEnds": {
+     "pairs": 7,
+     "at": [
+      "R x0.05 y0.08 z1.49: 6",
+      "R x0.04 y0.08 z1.49: 1"
+     ]
+    }
+   },
+   "head_body": {
+    "pairs": 3,
+    "mm": 15.7,
+    "at": [
+     "R x0.07 y-0.02 z1.55: 1",
+     "R x0.06 y-0.03 z1.56: 1"
+    ]
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.71,
+     1.5,
+     1.67
+    ],
+    "SH_ScarfKnot": [
+     0.93,
+     0.99,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.85,
+     1.63,
+     2.59
+    ]
+   },
+   "stretch_at": {
+    "SH_ScarfBand": [
+     "L x0.02 y0.04 z1.56: 6",
+     "L x0.07 y-0.02 z1.56: 4"
+    ],
+    "SH_ScarfEnds": [
+     "L x0.06 y0.08 z1.49: 4",
+     "R x0.03 y0.07 z1.49: 3"
+    ]
+   }
+  },
+  "sneak-10.84": {
+   "self": {
+    "SH_ScarfEnds": {
+     "pairs": 7,
+     "at": [
+      "R x0.05 y0.08 z1.49: 6",
+      "R x0.04 y0.08 z1.49: 1"
+     ]
+    }
+   },
+   "head_body": {
+    "pairs": 3,
+    "mm": 15.9,
+    "at": [
+     "R x0.07 y-0.02 z1.55: 1",
+     "R x0.06 y-0.03 z1.56: 1"
+    ]
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.7,
+     1.49,
+     1.66
+    ],
+    "SH_ScarfKnot": [
+     0.94,
+     0.99,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.85,
+     1.6,
+     2.51
+    ]
+   },
+   "stretch_at": {
+    "SH_ScarfBand": [
+     "L x0.02 y0.04 z1.56: 9",
+     "L x0.07 y-0.01 z1.56: 4"
+    ],
+    "SH_ScarfEnds": [
+     "L x0.06 y0.08 z1.49: 4",
+     "R x0.03 y0.07 z1.49: 3"
+    ]
+   }
+  },
+  "sneak-11.14": {
+   "self": {
+    "SH_ScarfEnds": {
+     "pairs": 7,
+     "at": [
+      "R x0.05 y0.08 z1.49: 6",
+      "R x0.04 y0.08 z1.49: 1"
+     ]
+    }
+   },
+   "head_body": {
+    "pairs": 4,
+    "mm": 16.0,
+    "at": [
+     "R x0.07 y-0.02 z1.55: 1",
+     "R x0.06 y-0.03 z1.56: 1"
+    ]
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.7,
+     1.49,
+     1.65
+    ],
+    "SH_ScarfKnot": [
+     0.94,
+     0.99,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.85,
+     1.59,
+     2.49
+    ]
+   },
+   "stretch_at": {
+    "SH_ScarfBand": [
+     "L x0.02 y0.04 z1.56: 8",
+     "L x0.07 y-0.01 z1.56: 4"
+    ],
+    "SH_ScarfEnds": [
+     "R x0.03 y0.07 z1.49: 4",
+     "R x0.04 y0.07 z1.49: 3"
+    ]
+   }
+  },
+  "sneak-11.43": {
+   "self": {
+    "SH_ScarfEnds": {
+     "pairs": 7,
+     "at": [
+      "R x0.05 y0.08 z1.49: 6",
+      "R x0.04 y0.08 z1.49: 1"
+     ]
+    }
+   },
+   "head_body": {
+    "pairs": 6,
+    "mm": 16.4,
+    "at": [
+     "R x0.07 y-0.02 z1.55: 1",
+     "R x0.06 y-0.03 z1.56: 1"
+    ]
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.7,
+     1.49,
+     1.66
+    ],
+    "SH_ScarfKnot": [
+     0.94,
+     0.99,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.85,
+     1.61,
+     2.51
+    ]
+   },
+   "stretch_at": {
+    "SH_ScarfBand": [
+     "L x0.02 y0.04 z1.56: 9",
+     "L x0.07 y-0.02 z1.56: 3"
+    ],
+    "SH_ScarfEnds": [
+     "L x0.06 y0.08 z1.49: 4",
+     "R x0.03 y0.07 z1.49: 3"
+    ]
+   }
+  },
+  "jump-0.00": {
+   "self": {
+    "SH_ScarfEnds": {
+     "pairs": 2,
+     "at": [
+      "L x0.01 y0.05 z1.53: 2"
+     ]
+    }
+   },
+   "between": {
+    "SH_ScarfEnds/SH_CollarFur": {
+     "pairs": 16,
+     "mm": 1.3,
+     "at": [
+      "L x0.06 y0.07 z1.50: 7",
+      "L x0.05 y0.07 z1.50: 6"
+     ]
+    }
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.84,
+     1.19,
+     1.32
+    ],
+    "SH_ScarfKnot": [
+     0.99,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.91,
+     1.1,
+     1.25
+    ]
+   },
+   "stretch_at": {
+    "SH_ScarfBand": [
+     "L x0.07 y-0.02 z1.56: 7",
+     "L x0.07 y-0.01 z1.56: 6"
+    ]
+   }
+  },
+  "jump-0.10": {
+   "between": {
+    "SH_ScarfEnds/SH_CollarFur": {
+     "pairs": 4,
+     "mm": 1.7,
+     "at": [
+      "L x0.05 y0.07 z1.50: 4"
+     ]
+    }
+   },
+   "head_body": {
+    "pairs": 1,
+    "mm": 0.0,
+    "at": [
+     "R x0.01 y-0.06 z1.57: 1"
+    ]
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.83,
+     1.15,
+     1.21
+    ],
+    "SH_ScarfKnot": [
+     0.99,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.88,
+     1.07,
+     1.23
+    ]
+   },
+   "stretch_at": {
+    "SH_ScarfBand": [
+     "R x0.07 y-0.03 z1.57: 4",
+     "R x0.06 y-0.04 z1.57: 3"
+    ]
+   }
+  },
+  "jump-0.20": {
+   "head_body": {
+    "pairs": 1,
+    "mm": 0.0,
+    "at": [
+     "R x0.01 y-0.06 z1.57: 1"
+    ]
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.86,
+     1.2,
+     1.29
+    ],
+    "SH_ScarfKnot": [
+     0.98,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.92,
+     1.09,
+     1.62
+    ]
+   },
+   "stretch_at": {
+    "SH_ScarfBand": [
+     "R x0.07 y-0.03 z1.57: 2",
+     "R x0.06 y-0.01 z1.56: 2"
+    ],
+    "SH_ScarfEnds": [
+     "L x0.04 y0.08 z1.49: 4",
+     "R x0.05 y0.07 z1.50: 3"
+    ]
+   }
+  },
+  "jump-0.30": {
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.93,
+     1.22,
+     1.33
+    ],
+    "SH_ScarfKnot": [
+     0.98,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.94,
+     1.08,
+     1.78
+    ]
+   },
+   "stretch_at": {
+    "SH_ScarfBand": [
+     "R x0.04 y0.03 z1.56: 3",
+     "R x0.06 y-0.01 z1.56: 2"
+    ],
+    "SH_ScarfEnds": [
+     "R x0.03 y0.07 z1.49: 5",
+     "L x0.04 y0.08 z1.49: 4"
+    ]
+   }
+  },
+  "jump-0.40": {
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.93,
+     1.47,
+     1.75
+    ],
+    "SH_ScarfKnot": [
+     0.99,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.93,
+     1.08,
+     1.38
+    ]
+   },
+   "stretch_at": {
+    "SH_ScarfBand": [
+     "R x0.07 y-0.03 z1.57: 2",
+     "L x0.06 y-0.03 z1.56: 2"
+    ],
+    "SH_ScarfEnds": [
+     "L x0.04 y0.08 z1.49: 5",
+     "L x0.05 y0.08 z1.50: 3"
+    ]
+   }
+  },
+  "jump-0.50": {
+   "head_body": {
+    "pairs": 1,
+    "mm": 16.0,
+    "at": [
+     "L x0.06 y-0.04 z1.56: 1"
+    ]
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.84,
+     1.2,
+     1.31
+    ],
+    "SH_ScarfKnot": [
+     0.99,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.89,
+     1.08,
+     1.28
+    ]
+   },
+   "stretch_at": {
+    "SH_ScarfBand": [
+     "R x0.07 y-0.02 z1.56: 6",
+     "R x0.07 y-0.01 z1.56: 6"
+    ]
+   }
+  },
+  "landing-0.00": {
+   "between": {
+    "SH_ScarfEnds/SH_CollarFur": {
+     "pairs": 3,
+     "mm": 1.3,
+     "at": [
+      "L x0.05 y0.07 z1.50: 3"
+     ]
+    }
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.83,
+     1.25,
+     1.41
+    ],
+    "SH_ScarfKnot": [
+     0.98,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.9,
+     1.09,
+     1.39
+    ]
+   },
+   "stretch_at": {
+    "SH_ScarfBand": [
+     "L x0.06 y-0.05 z1.57: 2",
+     "L x0.06 y-0.04 z1.56: 2"
+    ],
+    "SH_ScarfEnds": [
+     "L x0.04 y0.08 z1.49: 5",
+     "L x0.04 y0.07 z1.49: 4"
+    ]
+   }
+  },
+  "landing-0.10": {
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.88,
+     1.36,
+     1.59
+    ],
+    "SH_ScarfKnot": [
+     0.98,
+     0.99,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.91,
+     1.09,
+     1.79
+    ]
+   },
+   "stretch_at": {
+    "SH_ScarfBand": [
+     "R x0.07 y-0.03 z1.57: 4",
+     "R x0.06 y-0.04 z1.57: 4"
+    ],
+    "SH_ScarfEnds": [
+     "L x0.04 y0.08 z1.49: 4",
+     "R x0.03 y0.07 z1.49: 4"
+    ]
+   }
+  },
+  "landing-0.20": {
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.92,
+     1.24,
+     1.34
+    ],
+    "SH_ScarfKnot": [
+     0.98,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.92,
+     1.08,
+     1.59
+    ]
+   },
+   "stretch_at": {
+    "SH_ScarfBand": [
+     "R x0.04 y0.03 z1.56: 5",
+     "R x0.03 y0.03 z1.56: 2"
+    ],
+    "SH_ScarfEnds": [
+     "R x0.03 y0.07 z1.49: 5",
+     "L x0.04 y0.08 z1.49: 4"
+    ]
+   }
+  },
+  "landing-0.30": {
+   "between": {
+    "SH_ScarfEnds/SH_CollarFur": {
+     "pairs": 2,
+     "mm": 2.5,
+     "at": [
+      "L x0.05 y0.07 z1.50: 2"
+     ]
+    }
+   },
+   "head_body": {
+    "pairs": 1,
+    "mm": 16.2,
+    "at": [
+     "L x0.06 y-0.04 z1.56: 1"
+    ]
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.89,
+     1.19,
+     1.27
+    ],
+    "SH_ScarfKnot": [
+     0.99,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.9,
+     1.08,
+     1.56
+    ]
+   },
+   "stretch_at": {
+    "SH_ScarfEnds": [
+     "L x0.04 y0.08 z1.49: 7",
+     "L x0.04 y0.07 z1.49: 5"
+    ]
+   }
+  },
+  "landing-0.40": {
+   "between": {
+    "SH_ScarfEnds/SH_CollarFur": {
+     "pairs": 2,
+     "mm": 2.2,
+     "at": [
+      "L x0.05 y0.07 z1.50: 2"
+     ]
+    }
+   },
+   "head_body": {
+    "pairs": 2,
+    "mm": 14.7,
+    "at": [
+     "L x0.06 y-0.04 z1.56: 1",
+     "R x0.01 y-0.06 z1.57: 1"
+    ]
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.88,
+     1.14,
+     1.24
+    ],
+    "SH_ScarfKnot": [
+     0.99,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.91,
+     1.08,
+     1.47
+    ]
+   },
+   "stretch_at": {
+    "SH_ScarfEnds": [
+     "L x0.04 y0.08 z1.49: 5",
+     "L x0.04 y0.07 z1.49: 4"
+    ]
+   }
+  },
+  "landing-0.50": {
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.9,
+     1.15,
+     1.22
+    ],
+    "SH_ScarfKnot": [
+     0.99,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.92,
+     1.08,
+     1.39
+    ]
+   },
+   "stretch_at": {
+    "SH_ScarfEnds": [
+     "L x0.04 y0.08 z1.49: 4",
+     "L x0.04 y0.07 z1.49: 4"
+    ]
+   }
+  },
+  "landing-0.60": {
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.91,
+     1.15,
+     1.23
+    ],
+    "SH_ScarfKnot": [
+     0.99,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.92,
+     1.08,
+     1.34
+    ]
+   },
+   "stretch_at": {
+    "SH_ScarfEnds": [
+     "L x0.04 y0.08 z1.49: 5",
+     "L x0.04 y0.07 z1.49: 4"
+    ]
+   }
+  },
+  "landing-0.70": {
+   "between": {
+    "SH_ScarfEnds/SH_CollarFur": {
+     "pairs": 3,
+     "mm": 1.7,
+     "at": [
+      "L x0.05 y0.07 z1.50: 3"
+     ]
+    }
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.88,
+     1.13,
+     1.2
+    ],
+    "SH_ScarfKnot": [
+     0.99,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.92,
+     1.06,
+     1.28
+    ]
+   },
+   "stretch_at": {
+    "SH_ScarfEnds": [
+     "L x0.04 y0.08 z1.49: 5",
+     "L x0.04 y0.07 z1.49: 4"
+    ]
+   }
+  },
+  "landing-0.80": {
+   "between": {
+    "SH_ScarfEnds/SH_CollarFur": {
+     "pairs": 21,
+     "mm": 5.0,
+     "at": [
+      "L x0.06 y0.07 z1.50: 12",
+      "L x0.05 y0.07 z1.50: 9"
+     ]
+    }
+   },
+   "head_body": {
+    "pairs": 3,
+    "mm": 12.8,
+    "at": [
+     "L x0.06 y-0.04 z1.56: 1",
+     "R x0.01 y-0.06 z1.57: 1"
+    ]
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.85,
+     1.11,
+     1.18
+    ],
+    "SH_ScarfKnot": [
+     0.99,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.92,
+     1.07,
+     1.22
+    ]
+   },
+   "stretch_at": {
+    "SH_ScarfEnds": [
+     "L x0.05 y0.08 z1.49: 3",
+     "R x0.05 y0.07 z1.50: 3"
+    ]
+   }
+  },
+  "landing-0.90": {
+   "self": {
+    "SH_ScarfEnds": {
+     "pairs": 1,
+     "at": [
+      "L x0.01 y0.05 z1.53: 1"
+     ]
+    }
+   },
+   "between": {
+    "SH_ScarfEnds/SH_CollarFur": {
+     "pairs": 2,
+     "mm": 0.9,
+     "at": [
+      "L x0.05 y0.07 z1.50: 2"
+     ]
+    }
+   },
+   "head_body": {
+    "pairs": 1,
+    "mm": 12.2,
+    "at": [
+     "L x0.06 y-0.04 z1.56: 1"
+    ]
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.87,
+     1.1,
+     1.17
+    ],
+    "SH_ScarfKnot": [
+     0.99,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.93,
+     1.06,
+     1.18
+    ]
+   }
+  },
+  "landing-1.00": {
+   "between": {
+    "SH_ScarfEnds/SH_CollarFur": {
+     "pairs": 3,
+     "mm": 2.2,
+     "at": [
+      "L x0.06 y0.07 z1.50: 3"
+     ]
+    }
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.9,
+     1.11,
+     1.15
+    ],
+    "SH_ScarfKnot": [
+     0.99,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.94,
+     1.06,
+     1.15
+    ]
+   }
+  },
+  "landing-1.10": {
+   "head_body": {
+    "pairs": 1,
+    "mm": 0.0,
+    "at": [
+     "R x0.01 y-0.06 z1.57: 1"
+    ]
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.9,
+     1.13,
+     1.18
+    ],
+    "SH_ScarfKnot": [
+     0.99,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.94,
+     1.07,
+     1.21
+    ]
+   },
+   "stretch_at": {
+    "SH_ScarfEnds": [
+     "L x0.04 y0.08 z1.49: 3",
+     "R x0.03 y0.07 z1.49: 2"
+    ]
+   }
+  },
+  "landing-1.20": {
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.9,
+     1.18,
+     1.27
+    ],
+    "SH_ScarfKnot": [
+     0.99,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.93,
+     1.1,
+     1.35
+    ]
+   },
+   "stretch_at": {
+    "SH_ScarfEnds": [
+     "R x0.03 y0.07 z1.49: 5",
+     "L x0.04 y0.08 z1.49: 3"
+    ]
+   }
+  },
+  "landing-1.30": {
+   "head_body": {
+    "pairs": 1,
+    "mm": 0.0,
+    "at": [
+     "R x0.01 y-0.06 z1.57: 1"
+    ]
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.89,
+     1.22,
+     1.4
+    ],
+    "SH_ScarfKnot": [
+     0.99,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.93,
+     1.11,
+     1.37
+    ]
+   },
+   "stretch_at": {
+    "SH_ScarfBand": [
+     "R x0.07 y-0.03 z1.57: 4",
+     "R x0.06 y-0.04 z1.57: 3"
+    ],
+    "SH_ScarfEnds": [
+     "R x0.03 y0.07 z1.49: 4",
+     "L x0.04 y0.08 z1.49: 3"
+    ]
+   }
+  },
+  "landing-1.40": {
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.91,
+     1.2,
+     1.38
+    ],
+    "SH_ScarfKnot": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.93,
+     1.11,
+     1.36
+    ]
+   },
+   "stretch_at": {
+    "SH_ScarfBand": [
+     "R x0.06 y-0.04 z1.57: 3",
+     "R x0.07 y-0.03 z1.57: 2"
+    ],
+    "SH_ScarfEnds": [
+     "R x0.03 y0.07 z1.49: 3",
+     "L x0.04 y0.08 z1.49: 3"
+    ]
+   }
+  },
+  "landing-1.50": {
+   "head_body": {
+    "pairs": 2,
+    "mm": 12.4,
+    "at": [
+     "L x0.06 y-0.04 z1.56: 1",
+     "R x0.01 y-0.06 z1.57: 1"
+    ]
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.9,
+     1.17,
+     1.32
+    ],
+    "SH_ScarfKnot": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.93,
+     1.1,
+     1.31
+    ]
+   },
+   "stretch_at": {
+    "SH_ScarfBand": [
+     "R x0.06 y-0.04 z1.57: 3",
+     "R x0.07 y-0.03 z1.57: 2"
+    ],
+    "SH_ScarfEnds": [
+     "L x0.04 y0.08 z1.49: 3",
+     "L x0.05 y0.08 z1.49: 3"
+    ]
+   }
+  },
+  "landing-1.60": {
+   "head_body": {
+    "pairs": 1,
+    "mm": 0.0,
+    "at": [
+     "R x0.01 y-0.06 z1.57: 1"
+    ]
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.89,
+     1.14,
+     1.23
+    ],
+    "SH_ScarfKnot": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.93,
+     1.1,
+     1.27
+    ]
+   },
+   "stretch_at": {
+    "SH_ScarfEnds": [
+     "L x0.05 y0.08 z1.49: 4",
+     "L x0.06 y0.08 z1.49: 4"
+    ]
+   }
+  },
+  "landing-1.70": {
+   "self": {
+    "SH_ScarfEnds": {
+     "pairs": 1,
+     "at": [
+      "L x0.01 y0.05 z1.53: 1"
+     ]
+    }
+   },
+   "head_body": {
+    "pairs": 1,
+    "mm": 0.0,
+    "at": [
+     "R x0.01 y-0.06 z1.57: 1"
+    ]
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.9,
+     1.12,
+     1.16
+    ],
+    "SH_ScarfKnot": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.93,
+     1.1,
+     1.25
+    ]
+   },
+   "stretch_at": {
+    "SH_ScarfEnds": [
+     "L x0.06 y0.08 z1.49: 5",
+     "L x0.05 y0.08 z1.49: 4"
+    ]
+   }
+  },
+  "landing-1.80": {
+   "head_body": {
+    "pairs": 1,
+    "mm": 0.0,
+    "at": [
+     "R x0.01 y-0.06 z1.57: 1"
+    ]
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.94,
+     1.11,
+     1.16
+    ],
+    "SH_ScarfKnot": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.95,
+     1.08,
+     1.19
+    ]
+   }
+  },
+  "pick_up-0.00": {
+   "body": {
+    "SH_ScarfBand": {
+     "pairs": 12,
+     "mm": 12.7,
+     "at": [
+      "L x0.08 y-0.03 z1.55: 1",
+      "L x0.08 y-0.04 z1.55: 1"
+     ]
+    }
+   },
+   "head_body": {
+    "pairs": 2,
+    "mm": 10.6,
+    "at": [
+     "L x0.06 y-0.04 z1.56: 1",
+     "L x0.05 y-0.04 z1.56: 1"
+    ]
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.72,
+     1.27,
+     1.39
+    ],
+    "SH_ScarfKnot": [
+     0.98,
+     0.99,
+     0.99
+    ],
+    "SH_ScarfEnds": [
+     0.85,
+     1.13,
+     1.55
+    ]
+   },
+   "stretch_at": {
+    "SH_ScarfBand": [
+     "L x0.06 y-0.04 z1.57: 4",
+     "L x0.06 y-0.05 z1.57: 3"
+    ],
+    "SH_ScarfEnds": [
+     "L x0.04 y0.08 z1.49: 4",
+     "L x0.04 y0.08 z1.50: 4"
+    ]
+   }
+  },
+  "pick_up-0.10": {
+   "head_body": {
+    "pairs": 1,
+    "mm": 11.8,
+    "at": [
+     "L x0.06 y-0.04 z1.56: 1"
+    ]
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.76,
+     1.25,
+     1.38
+    ],
+    "SH_ScarfKnot": [
+     0.98,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.85,
+     1.14,
+     1.57
+    ]
+   },
+   "stretch_at": {
+    "SH_ScarfBand": [
+     "L x0.06 y-0.04 z1.57: 4",
+     "L x0.07 y-0.02 z1.57: 3"
+    ],
+    "SH_ScarfEnds": [
+     "L x0.04 y0.08 z1.49: 4",
+     "L x0.04 y0.08 z1.50: 3"
+    ]
+   }
+  },
+  "pick_up-0.20": {
+   "head_body": {
+    "pairs": 1,
+    "mm": 13.0,
+    "at": [
+     "L x0.06 y-0.04 z1.56: 1"
+    ]
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.75,
+     1.32,
+     1.51
+    ],
+    "SH_ScarfKnot": [
+     0.98,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.86,
+     1.18,
+     1.6
+    ]
+   },
+   "stretch_at": {
+    "SH_ScarfBand": [
+     "L x0.06 y-0.04 z1.57: 2",
+     "L x0.07 y-0.03 z1.57: 2"
+    ],
+    "SH_ScarfEnds": [
+     "L x0.04 y0.08 z1.49: 4",
+     "L x0.04 y0.08 z1.50: 2"
+    ]
+   }
+  },
+  "pick_up-0.30": {
+   "head_body": {
+    "pairs": 1,
+    "mm": 13.6,
+    "at": [
+     "L x0.06 y-0.04 z1.56: 1"
+    ]
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.77,
+     1.36,
+     1.61
+    ],
+    "SH_ScarfKnot": [
+     0.97,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.87,
+     1.2,
+     1.76
+    ]
+   },
+   "stretch_at": {
+    "SH_ScarfBand": [
+     "R x0.07 y-0.03 z1.57: 2",
+     "R x0.06 y-0.03 z1.56: 2"
+    ],
+    "SH_ScarfEnds": [
+     "L x0.04 y0.08 z1.49: 4",
+     "R x0.03 y0.07 z1.49: 2"
+    ]
+   }
+  },
+  "pick_up-0.40": {
+   "head_body": {
+    "pairs": 1,
+    "mm": 14.4,
+    "at": [
+     "L x0.06 y-0.04 z1.56: 1"
+    ]
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.81,
+     1.41,
+     1.77
+    ],
+    "SH_ScarfKnot": [
+     0.97,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.89,
+     1.21,
+     1.79
+    ]
+   },
+   "stretch_at": {
+    "SH_ScarfBand": [
+     "R x0.07 y-0.03 z1.57: 4",
+     "R x0.06 y-0.03 z1.56: 2"
+    ],
+    "SH_ScarfEnds": [
+     "L x0.04 y0.08 z1.49: 4",
+     "L x0.06 y0.08 z1.49: 3"
+    ]
+   }
+  },
+  "pick_up-0.50": {
+   "self": {
+    "SH_ScarfEnds": {
+     "pairs": 1,
+     "at": [
+      "R x0.05 y0.08 z1.49: 1"
+     ]
+    }
+   },
+   "head_body": {
+    "pairs": 1,
+    "mm": 14.1,
+    "at": [
+     "L x0.06 y-0.04 z1.56: 1"
+    ]
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.79,
+     1.39,
+     1.75
+    ],
+    "SH_ScarfKnot": [
+     0.98,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.89,
+     1.2,
+     1.57
+    ]
+   },
+   "stretch_at": {
+    "SH_ScarfBand": [
+     "R x0.07 y-0.03 z1.57: 4",
+     "R x0.06 y-0.03 z1.56: 2"
+    ],
+    "SH_ScarfEnds": [
+     "L x0.04 y0.08 z1.49: 4",
+     "R x0.04 y0.08 z1.50: 2"
+    ]
+   }
+  },
+  "pick_up-0.60": {
+   "self": {
+    "SH_ScarfEnds": {
+     "pairs": 1,
+     "at": [
+      "R x0.05 y0.08 z1.49: 1"
+     ]
+    }
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.77,
+     1.36,
+     1.69
+    ],
+    "SH_ScarfKnot": [
+     0.98,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.9,
+     1.12,
+     1.28
+    ]
+   },
+   "stretch_at": {
+    "SH_ScarfBand": [
+     "R x0.07 y-0.03 z1.57: 4",
+     "R x0.06 y-0.04 z1.57: 3"
+    ],
+    "SH_ScarfEnds": [
+     "L x0.04 y0.08 z1.49: 4",
+     "R x0.05 y0.08 z1.49: 3"
+    ]
+   }
+  },
+  "pick_up-0.70": {
+   "between": {
+    "SH_ScarfEnds/SH_CollarFur": {
+     "pairs": 3,
+     "mm": 1.7,
+     "at": [
+      "L x0.05 y0.07 z1.50: 3"
+     ]
+    }
+   },
+   "head_body": {
+    "pairs": 3,
+    "mm": 13.5,
+    "at": [
+     "L x0.06 y-0.04 z1.56: 1",
+     "L x0.05 y-0.04 z1.56: 1"
+    ]
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.75,
+     1.37,
+     1.69
+    ],
+    "SH_ScarfKnot": [
+     0.98,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.91,
+     1.07,
+     1.19
+    ]
+   },
+   "stretch_at": {
+    "SH_ScarfBand": [
+     "R x0.07 y-0.03 z1.57: 4",
+     "R x0.06 y-0.04 z1.57: 3"
+    ]
+   }
+  },
+  "pick_up-0.80": {
+   "between": {
+    "SH_ScarfEnds/SH_CollarFur": {
+     "pairs": 9,
+     "mm": 1.4,
+     "at": [
+      "L x0.06 y0.07 z1.50: 7",
+      "L x0.05 y0.07 z1.50: 2"
+     ]
+    }
+   },
+   "head_body": {
+    "pairs": 8,
+    "mm": 13.3,
+    "at": [
+     "R x0.06 y-0.03 z1.56: 1",
+     "L x0.06 y-0.04 z1.56: 1"
+    ]
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.74,
+     1.43,
+     1.82
+    ],
+    "SH_ScarfKnot": [
+     0.97,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.91,
+     1.07,
+     1.21
+    ]
+   },
+   "stretch_at": {
+    "SH_ScarfBand": [
+     "R x0.07 y-0.03 z1.57: 4",
+     "R x0.06 y-0.04 z1.57: 3"
+    ]
+   }
+  },
+  "praying-0.00": {
+   "between": {
+    "SH_ScarfEnds/SH_Collar": {
+     "pairs": 68,
+     "mm": 3.5,
+     "at": [
+      "L x0.05 y0.07 z1.50: 25",
+      "L x0.06 y0.07 z1.50: 12"
+     ]
+    },
+    "SH_ScarfEnds/SH_CollarFur": {
+     "pairs": 147,
+     "mm": 5.5,
+     "at": [
+      "L x0.05 y0.07 z1.50: 39",
+      "R x0.05 y0.07 z1.50: 21"
+     ]
+    }
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.74,
+     1.39,
+     1.54
+    ],
+    "SH_ScarfKnot": [
+     0.96,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.86,
+     1.43,
+     1.86
+    ]
+   },
+   "stretch_at": {
+    "SH_ScarfBand": [
+     "mid x0.00 y-0.08 z1.58: 9",
+     "R x0.03 y0.03 z1.56: 2"
+    ],
+    "SH_ScarfEnds": [
+     "L x0.06 y0.08 z1.49: 4",
+     "L x0.05 y0.08 z1.49: 3"
+    ]
+   }
+  },
+  "praying-0.27": {
+   "between": {
+    "SH_ScarfEnds/SH_Collar": {
+     "pairs": 68,
+     "mm": 3.3,
+     "at": [
+      "L x0.05 y0.07 z1.50: 25",
+      "L x0.06 y0.07 z1.50: 12"
+     ]
+    },
+    "SH_ScarfEnds/SH_CollarFur": {
+     "pairs": 151,
+     "mm": 5.6,
+     "at": [
+      "L x0.05 y0.07 z1.50: 40",
+      "R x0.05 y0.07 z1.50: 19"
+     ]
+    }
+   },
+   "head_body": {
+    "pairs": 2,
+    "mm": 13.6,
+    "at": [
+     "R x0.01 y-0.06 z1.57: 1",
+     "R x0.06 y-0.04 z1.56: 1"
+    ]
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.75,
+     1.38,
+     1.54
+    ],
+    "SH_ScarfKnot": [
+     0.96,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.86,
+     1.42,
+     1.87
+    ]
+   },
+   "stretch_at": {
+    "SH_ScarfBand": [
+     "mid x0.00 y-0.08 z1.58: 11",
+     "R x0.03 y0.03 z1.56: 2"
+    ],
+    "SH_ScarfEnds": [
+     "L x0.06 y0.08 z1.49: 4",
+     "L x0.05 y0.08 z1.49: 3"
+    ]
+   }
+  },
+  "praying-0.53": {
+   "between": {
+    "SH_ScarfEnds/SH_Collar": {
+     "pairs": 68,
+     "mm": 3.3,
+     "at": [
+      "L x0.05 y0.07 z1.50: 25",
+      "L x0.06 y0.07 z1.50: 12"
+     ]
+    },
+    "SH_ScarfEnds/SH_CollarFur": {
+     "pairs": 149,
+     "mm": 5.6,
+     "at": [
+      "L x0.05 y0.07 z1.50: 40",
+      "R x0.05 y0.07 z1.50: 19"
+     ]
+    }
+   },
+   "head_body": {
+    "pairs": 2,
+    "mm": 13.5,
+    "at": [
+     "R x0.01 y-0.06 z1.57: 1",
+     "R x0.06 y-0.04 z1.56: 1"
+    ]
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.75,
+     1.38,
+     1.54
+    ],
+    "SH_ScarfKnot": [
+     0.96,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.86,
+     1.43,
+     1.88
+    ]
+   },
+   "stretch_at": {
+    "SH_ScarfBand": [
+     "mid x0.00 y-0.08 z1.58: 13",
+     "L x0.01 y-0.08 z1.58: 2"
+    ],
+    "SH_ScarfEnds": [
+     "L x0.06 y0.08 z1.49: 4",
+     "L x0.05 y0.08 z1.49: 3"
+    ]
+   }
+  },
+  "praying-0.80": {
+   "between": {
+    "SH_ScarfEnds/SH_Collar": {
+     "pairs": 72,
+     "mm": 3.5,
+     "at": [
+      "L x0.05 y0.07 z1.50: 25",
+      "L x0.06 y0.07 z1.50: 12"
+     ]
+    },
+    "SH_ScarfEnds/SH_CollarFur": {
+     "pairs": 154,
+     "mm": 5.5,
+     "at": [
+      "L x0.05 y0.07 z1.50: 40",
+      "R x0.05 y0.07 z1.50: 22"
+     ]
+    }
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.75,
+     1.39,
+     1.55
+    ],
+    "SH_ScarfKnot": [
+     0.96,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.86,
+     1.44,
+     1.9
+    ]
+   },
+   "stretch_at": {
+    "SH_ScarfBand": [
+     "mid x0.00 y-0.08 z1.58: 13",
+     "L x0.01 y-0.08 z1.58: 2"
+    ],
+    "SH_ScarfEnds": [
+     "L x0.06 y0.08 z1.49: 4",
+     "L x0.05 y0.08 z1.49: 3"
+    ]
+   }
+  },
+  "praying-1.07": {
+   "between": {
+    "SH_ScarfEnds/SH_Collar": {
+     "pairs": 76,
+     "mm": 3.4,
+     "at": [
+      "L x0.05 y0.07 z1.50: 26",
+      "L x0.06 y0.07 z1.50: 13"
+     ]
+    },
+    "SH_ScarfEnds/SH_CollarFur": {
+     "pairs": 158,
+     "mm": 5.5,
+     "at": [
+      "L x0.05 y0.07 z1.50: 42",
+      "R x0.05 y0.07 z1.50: 24"
+     ]
+    }
+   },
+   "head_body": {
+    "pairs": 1,
+    "mm": 13.5,
+    "at": [
+     "R x0.06 y-0.04 z1.56: 1"
+    ]
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.75,
+     1.39,
+     1.55
+    ],
+    "SH_ScarfKnot": [
+     0.96,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.86,
+     1.44,
+     1.9
+    ]
+   },
+   "stretch_at": {
+    "SH_ScarfBand": [
+     "mid x0.00 y-0.08 z1.58: 13",
+     "L x0.01 y-0.08 z1.58: 2"
+    ],
+    "SH_ScarfEnds": [
+     "L x0.06 y0.08 z1.49: 4",
+     "L x0.05 y0.08 z1.49: 3"
+    ]
+   }
+  },
+  "praying-1.34": {
+   "between": {
+    "SH_ScarfEnds/SH_Collar": {
+     "pairs": 72,
+     "mm": 3.4,
+     "at": [
+      "L x0.05 y0.07 z1.50: 25",
+      "L x0.06 y0.07 z1.50: 13"
+     ]
+    },
+    "SH_ScarfEnds/SH_CollarFur": {
+     "pairs": 157,
+     "mm": 5.4,
+     "at": [
+      "L x0.05 y0.07 z1.50: 41",
+      "R x0.05 y0.07 z1.50: 24"
+     ]
+    }
+   },
+   "head_body": {
+    "pairs": 2,
+    "mm": 13.5,
+    "at": [
+     "R x0.01 y-0.06 z1.57: 1",
+     "R x0.06 y-0.04 z1.56: 1"
+    ]
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.75,
+     1.39,
+     1.55
+    ],
+    "SH_ScarfKnot": [
+     0.96,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.86,
+     1.44,
+     1.9
+    ]
+   },
+   "stretch_at": {
+    "SH_ScarfBand": [
+     "mid x0.00 y-0.08 z1.58: 13",
+     "L x0.01 y-0.08 z1.58: 2"
+    ],
+    "SH_ScarfEnds": [
+     "L x0.06 y0.08 z1.49: 4",
+     "L x0.05 y0.08 z1.49: 3"
+    ]
+   }
+  },
+  "praying-1.60": {
+   "between": {
+    "SH_ScarfEnds/SH_Collar": {
+     "pairs": 80,
+     "mm": 3.3,
+     "at": [
+      "L x0.05 y0.07 z1.50: 28",
+      "L x0.06 y0.07 z1.50: 14"
+     ]
+    },
+    "SH_ScarfEnds/SH_CollarFur": {
+     "pairs": 156,
+     "mm": 5.4,
+     "at": [
+      "L x0.05 y0.07 z1.50: 43",
+      "R x0.05 y0.07 z1.50: 26"
+     ]
+    }
+   },
+   "head_body": {
+    "pairs": 1,
+    "mm": 0.0,
+    "at": [
+     "R x0.01 y-0.06 z1.57: 1"
+    ]
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.74,
+     1.4,
+     1.56
+    ],
+    "SH_ScarfKnot": [
+     0.96,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.86,
+     1.45,
+     1.91
+    ]
+   },
+   "stretch_at": {
+    "SH_ScarfBand": [
+     "mid x0.00 y-0.08 z1.58: 12",
+     "R x0.03 y0.03 z1.56: 2"
+    ],
+    "SH_ScarfEnds": [
+     "L x0.06 y0.08 z1.49: 4",
+     "L x0.05 y0.08 z1.49: 3"
+    ]
+   }
+  },
+  "praying-1.87": {
+   "between": {
+    "SH_ScarfEnds/SH_Collar": {
+     "pairs": 80,
+     "mm": 3.2,
+     "at": [
+      "L x0.05 y0.07 z1.50: 28",
+      "L x0.06 y0.07 z1.50: 14"
+     ]
+    },
+    "SH_ScarfEnds/SH_CollarFur": {
+     "pairs": 162,
+     "mm": 5.3,
+     "at": [
+      "L x0.05 y0.07 z1.50: 44",
+      "R x0.05 y0.07 z1.50: 27"
+     ]
+    }
+   },
+   "head_body": {
+    "pairs": 1,
+    "mm": 0.0,
+    "at": [
+     "R x0.01 y-0.06 z1.57: 1"
+    ]
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.73,
+     1.4,
+     1.56
+    ],
+    "SH_ScarfKnot": [
+     0.96,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.86,
+     1.44,
+     1.9
+    ]
+   },
+   "stretch_at": {
+    "SH_ScarfBand": [
+     "mid x0.00 y-0.08 z1.58: 10",
+     "R x0.03 y0.03 z1.56: 2"
+    ],
+    "SH_ScarfEnds": [
+     "L x0.06 y0.08 z1.49: 4",
+     "L x0.05 y0.08 z1.49: 3"
+    ]
+   }
+  },
+  "praying-2.14": {
+   "between": {
+    "SH_ScarfEnds/SH_Collar": {
+     "pairs": 82,
+     "mm": 3.2,
+     "at": [
+      "L x0.05 y0.07 z1.50: 27",
+      "L x0.06 y0.07 z1.50: 14"
+     ]
+    },
+    "SH_ScarfEnds/SH_CollarFur": {
+     "pairs": 164,
+     "mm": 5.2,
+     "at": [
+      "L x0.05 y0.07 z1.50: 43",
+      "R x0.05 y0.07 z1.50: 27"
+     ]
+    }
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.73,
+     1.4,
+     1.56
+    ],
+    "SH_ScarfKnot": [
+     0.96,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.85,
+     1.45,
+     1.89
+    ]
+   },
+   "stretch_at": {
+    "SH_ScarfBand": [
+     "mid x0.00 y-0.08 z1.58: 10",
+     "R x0.03 y0.04 z1.55: 2"
+    ],
+    "SH_ScarfEnds": [
+     "L x0.06 y0.08 z1.49: 4",
+     "L x0.05 y0.08 z1.49: 3"
+    ]
+   }
+  },
+  "praying-2.40": {
+   "between": {
+    "SH_ScarfEnds/SH_Collar": {
+     "pairs": 80,
+     "mm": 3.3,
+     "at": [
+      "L x0.05 y0.07 z1.50: 25",
+      "L x0.05 y0.07 z1.49: 13"
+     ]
+    },
+    "SH_ScarfEnds/SH_CollarFur": {
+     "pairs": 162,
+     "mm": 5.2,
+     "at": [
+      "L x0.05 y0.07 z1.50: 44",
+      "R x0.05 y0.07 z1.50: 26"
+     ]
+    }
+   },
+   "head_body": {
+    "pairs": 1,
+    "mm": 0.0,
+    "at": [
+     "R x0.01 y-0.06 z1.57: 1"
+    ]
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.73,
+     1.4,
+     1.56
+    ],
+    "SH_ScarfKnot": [
+     0.96,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.85,
+     1.44,
+     1.88
+    ]
+   },
+   "stretch_at": {
+    "SH_ScarfBand": [
+     "mid x0.00 y-0.08 z1.58: 10",
+     "R x0.03 y0.04 z1.55: 2"
+    ],
+    "SH_ScarfEnds": [
+     "L x0.06 y0.08 z1.49: 4",
+     "L x0.05 y0.08 z1.49: 3"
+    ]
+   }
+  },
+  "praying-2.67": {
+   "between": {
+    "SH_ScarfEnds/SH_Collar": {
+     "pairs": 82,
+     "mm": 3.3,
+     "at": [
+      "L x0.05 y0.07 z1.50: 27",
+      "L x0.06 y0.07 z1.50: 14"
+     ]
+    },
+    "SH_ScarfEnds/SH_CollarFur": {
+     "pairs": 164,
+     "mm": 5.2,
+     "at": [
+      "L x0.05 y0.07 z1.50: 45",
+      "R x0.05 y0.07 z1.50: 26"
+     ]
+    }
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.72,
+     1.4,
+     1.56
+    ],
+    "SH_ScarfKnot": [
+     0.96,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.85,
+     1.45,
+     1.88
+    ]
+   },
+   "stretch_at": {
+    "SH_ScarfBand": [
+     "mid x0.00 y-0.08 z1.58: 8",
+     "R x0.03 y0.04 z1.55: 2"
+    ],
+    "SH_ScarfEnds": [
+     "L x0.06 y0.08 z1.49: 4",
+     "L x0.05 y0.08 z1.49: 3"
+    ]
+   }
+  },
+  "praying-2.94": {
+   "between": {
+    "SH_ScarfEnds/SH_Collar": {
+     "pairs": 82,
+     "mm": 3.3,
+     "at": [
+      "L x0.05 y0.07 z1.50: 27",
+      "L x0.06 y0.07 z1.50: 14"
+     ]
+    },
+    "SH_ScarfEnds/SH_CollarFur": {
+     "pairs": 162,
+     "mm": 5.2,
+     "at": [
+      "L x0.05 y0.07 z1.50: 45",
+      "R x0.05 y0.07 z1.50: 26"
+     ]
+    }
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.73,
+     1.4,
+     1.56
+    ],
+    "SH_ScarfKnot": [
+     0.96,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.85,
+     1.45,
+     1.88
+    ]
+   },
+   "stretch_at": {
+    "SH_ScarfBand": [
+     "mid x0.00 y-0.08 z1.58: 8",
+     "R x0.03 y0.04 z1.55: 2"
+    ],
+    "SH_ScarfEnds": [
+     "L x0.06 y0.08 z1.49: 4",
+     "L x0.05 y0.08 z1.49: 3"
+    ]
+   }
+  },
+  "praying-3.20": {
+   "between": {
+    "SH_ScarfEnds/SH_Collar": {
+     "pairs": 82,
+     "mm": 3.3,
+     "at": [
+      "L x0.05 y0.07 z1.50: 27",
+      "L x0.06 y0.07 z1.50: 14"
+     ]
+    },
+    "SH_ScarfEnds/SH_CollarFur": {
+     "pairs": 162,
+     "mm": 5.2,
+     "at": [
+      "L x0.05 y0.07 z1.50: 45",
+      "R x0.05 y0.07 z1.50: 26"
+     ]
+    }
+   },
+   "head_body": {
+    "pairs": 1,
+    "mm": 0.0,
+    "at": [
+     "R x0.01 y-0.06 z1.57: 1"
+    ]
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.73,
+     1.4,
+     1.56
+    ],
+    "SH_ScarfKnot": [
+     0.96,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.85,
+     1.45,
+     1.89
+    ]
+   },
+   "stretch_at": {
+    "SH_ScarfBand": [
+     "mid x0.00 y-0.08 z1.58: 10",
+     "R x0.03 y0.04 z1.55: 2"
+    ],
+    "SH_ScarfEnds": [
+     "L x0.06 y0.08 z1.49: 4",
+     "L x0.05 y0.08 z1.49: 3"
+    ]
+   }
+  },
+  "praying-3.47": {
+   "between": {
+    "SH_ScarfEnds/SH_Collar": {
+     "pairs": 82,
+     "mm": 3.1,
+     "at": [
+      "L x0.05 y0.07 z1.50: 28",
+      "L x0.06 y0.07 z1.50: 17"
+     ]
+    },
+    "SH_ScarfEnds/SH_CollarFur": {
+     "pairs": 181,
+     "mm": 5.2,
+     "at": [
+      "L x0.05 y0.07 z1.50: 44",
+      "R x0.05 y0.07 z1.50: 31"
+     ]
+    }
+   },
+   "head_body": {
+    "pairs": 2,
+    "mm": 13.6,
+    "at": [
+     "R x0.01 y-0.06 z1.57: 1",
+     "R x0.06 y-0.04 z1.56: 1"
+    ]
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.73,
+     1.4,
+     1.57
+    ],
+    "SH_ScarfKnot": [
+     0.96,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.85,
+     1.45,
+     1.9
+    ]
+   },
+   "stretch_at": {
+    "SH_ScarfBand": [
+     "mid x0.00 y-0.08 z1.58: 11",
+     "R x0.03 y0.03 z1.56: 2"
+    ],
+    "SH_ScarfEnds": [
+     "L x0.06 y0.08 z1.49: 4",
+     "L x0.05 y0.08 z1.49: 3"
+    ]
+   }
+  },
+  "praying-3.74": {
+   "between": {
+    "SH_ScarfEnds/SH_Collar": {
+     "pairs": 82,
+     "mm": 3.1,
+     "at": [
+      "L x0.05 y0.07 z1.50: 27",
+      "L x0.06 y0.07 z1.50: 17"
+     ]
+    },
+    "SH_ScarfEnds/SH_CollarFur": {
+     "pairs": 180,
+     "mm": 5.2,
+     "at": [
+      "L x0.05 y0.07 z1.50: 43",
+      "R x0.05 y0.07 z1.50: 31"
+     ]
+    }
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.73,
+     1.41,
+     1.57
+    ],
+    "SH_ScarfKnot": [
+     0.96,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.85,
+     1.46,
+     1.92
+    ]
+   },
+   "stretch_at": {
+    "SH_ScarfBand": [
+     "mid x0.00 y-0.08 z1.58: 11",
+     "R x0.03 y0.03 z1.56: 2"
+    ],
+    "SH_ScarfEnds": [
+     "L x0.06 y0.08 z1.49: 4",
+     "L x0.05 y0.08 z1.49: 3"
+    ]
+   }
+  },
+  "praying-4.01": {
+   "between": {
+    "SH_ScarfEnds/SH_Collar": {
+     "pairs": 82,
+     "mm": 3.1,
+     "at": [
+      "L x0.05 y0.07 z1.50: 27",
+      "L x0.06 y0.07 z1.50: 17"
+     ]
+    },
+    "SH_ScarfEnds/SH_CollarFur": {
+     "pairs": 176,
+     "mm": 5.2,
+     "at": [
+      "L x0.05 y0.07 z1.50: 44",
+      "R x0.05 y0.07 z1.50: 34"
+     ]
+    }
+   },
+   "head_body": {
+    "pairs": 1,
+    "mm": 13.4,
+    "at": [
+     "R x0.06 y-0.04 z1.56: 1"
+    ]
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.74,
+     1.41,
+     1.57
+    ],
+    "SH_ScarfKnot": [
+     0.96,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.85,
+     1.46,
+     1.93
+    ]
+   },
+   "stretch_at": {
+    "SH_ScarfBand": [
+     "mid x0.00 y-0.08 z1.58: 13",
+     "L x0.01 y-0.08 z1.58: 2"
+    ],
+    "SH_ScarfEnds": [
+     "L x0.06 y0.08 z1.49: 4",
+     "L x0.05 y0.08 z1.49: 3"
+    ]
+   }
+  },
+  "praying-4.27": {
+   "between": {
+    "SH_ScarfEnds/SH_Collar": {
+     "pairs": 82,
+     "mm": 3.0,
+     "at": [
+      "L x0.05 y0.07 z1.50: 27",
+      "L x0.06 y0.07 z1.50: 16"
+     ]
+    },
+    "SH_ScarfEnds/SH_CollarFur": {
+     "pairs": 178,
+     "mm": 5.2,
+     "at": [
+      "L x0.05 y0.07 z1.50: 44",
+      "R x0.05 y0.07 z1.50: 34"
+     ]
+    }
+   },
+   "head_body": {
+    "pairs": 2,
+    "mm": 13.4,
+    "at": [
+     "R x0.01 y-0.06 z1.57: 1",
+     "R x0.06 y-0.04 z1.56: 1"
+    ]
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.74,
+     1.41,
+     1.57
+    ],
+    "SH_ScarfKnot": [
+     0.96,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.85,
+     1.46,
+     1.94
+    ]
+   },
+   "stretch_at": {
+    "SH_ScarfBand": [
+     "mid x0.00 y-0.08 z1.58: 14",
+     "L x0.01 y-0.08 z1.58: 2"
+    ],
+    "SH_ScarfEnds": [
+     "L x0.06 y0.08 z1.49: 4",
+     "L x0.05 y0.08 z1.49: 3"
+    ]
+   }
+  },
+  "praying-4.54": {
+   "between": {
+    "SH_ScarfEnds/SH_Collar": {
+     "pairs": 82,
+     "mm": 3.0,
+     "at": [
+      "L x0.05 y0.07 z1.50: 27",
+      "L x0.06 y0.07 z1.50: 16"
+     ]
+    },
+    "SH_ScarfEnds/SH_CollarFur": {
+     "pairs": 176,
+     "mm": 5.2,
+     "at": [
+      "L x0.05 y0.07 z1.50: 44",
+      "R x0.05 y0.07 z1.50: 33"
+     ]
+    }
+   },
+   "head_body": {
+    "pairs": 1,
+    "mm": 13.4,
+    "at": [
+     "R x0.06 y-0.04 z1.56: 1"
+    ]
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.74,
+     1.41,
+     1.58
+    ],
+    "SH_ScarfKnot": [
+     0.96,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.85,
+     1.46,
+     1.95
+    ]
+   },
+   "stretch_at": {
+    "SH_ScarfBand": [
+     "mid x0.00 y-0.08 z1.58: 14",
+     "L x0.01 y-0.08 z1.58: 2"
+    ],
+    "SH_ScarfEnds": [
+     "L x0.06 y0.08 z1.49: 4",
+     "L x0.05 y0.08 z1.49: 3"
+    ]
+   }
+  },
+  "praying-4.81": {
+   "between": {
+    "SH_ScarfEnds/SH_Collar": {
+     "pairs": 82,
+     "mm": 3.0,
+     "at": [
+      "L x0.05 y0.07 z1.50: 27",
+      "L x0.06 y0.07 z1.50: 16"
+     ]
+    },
+    "SH_ScarfEnds/SH_CollarFur": {
+     "pairs": 174,
+     "mm": 5.2,
+     "at": [
+      "L x0.05 y0.07 z1.50: 44",
+      "R x0.05 y0.07 z1.50: 34"
+     ]
+    }
+   },
+   "head_body": {
+    "pairs": 2,
+    "mm": 13.3,
+    "at": [
+     "R x0.01 y-0.06 z1.57: 1",
+     "R x0.06 y-0.04 z1.56: 1"
+    ]
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.74,
+     1.41,
+     1.57
+    ],
+    "SH_ScarfKnot": [
+     0.96,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.86,
+     1.46,
+     1.94
+    ]
+   },
+   "stretch_at": {
+    "SH_ScarfBand": [
+     "mid x0.00 y-0.08 z1.58: 14",
+     "L x0.01 y-0.08 z1.58: 2"
+    ],
+    "SH_ScarfEnds": [
+     "L x0.06 y0.08 z1.49: 4",
+     "L x0.05 y0.08 z1.49: 3"
+    ]
+   }
+  },
+  "praying-5.07": {
+   "between": {
+    "SH_ScarfEnds/SH_Collar": {
+     "pairs": 82,
+     "mm": 3.1,
+     "at": [
+      "L x0.05 y0.07 z1.50: 27",
+      "L x0.06 y0.07 z1.50: 16"
+     ]
+    },
+    "SH_ScarfEnds/SH_CollarFur": {
+     "pairs": 170,
+     "mm": 5.3,
+     "at": [
+      "L x0.05 y0.07 z1.50: 43",
+      "R x0.05 y0.07 z1.50: 34"
+     ]
+    }
+   },
+   "head_body": {
+    "pairs": 1,
+    "mm": 0.0,
+    "at": [
+     "R x0.01 y-0.06 z1.57: 1"
+    ]
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.74,
+     1.41,
+     1.57
+    ],
+    "SH_ScarfKnot": [
+     0.96,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.86,
+     1.46,
+     1.93
+    ]
+   },
+   "stretch_at": {
+    "SH_ScarfBand": [
+     "mid x0.00 y-0.08 z1.58: 13",
+     "L x0.01 y-0.08 z1.58: 2"
+    ],
+    "SH_ScarfEnds": [
+     "L x0.06 y0.08 z1.49: 4",
+     "L x0.05 y0.08 z1.49: 3"
+    ]
+   }
+  },
+  "praying-5.34": {
+   "between": {
+    "SH_ScarfEnds/SH_Collar": {
+     "pairs": 76,
+     "mm": 3.2,
+     "at": [
+      "L x0.05 y0.07 z1.50: 27",
+      "L x0.06 y0.07 z1.50: 14"
+     ]
+    },
+    "SH_ScarfEnds/SH_CollarFur": {
+     "pairs": 153,
+     "mm": 5.3,
+     "at": [
+      "L x0.05 y0.07 z1.50: 44",
+      "R x0.05 y0.07 z1.50: 20"
+     ]
+    }
+   },
+   "head_body": {
+    "pairs": 1,
+    "mm": 0.0,
+    "at": [
+     "R x0.01 y-0.06 z1.57: 1"
+    ]
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.74,
+     1.4,
+     1.56
+    ],
+    "SH_ScarfKnot": [
+     0.96,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.86,
+     1.45,
+     1.91
+    ]
+   },
+   "stretch_at": {
+    "SH_ScarfBand": [
+     "mid x0.00 y-0.08 z1.58: 11",
+     "R x0.03 y0.03 z1.56: 2"
+    ],
+    "SH_ScarfEnds": [
+     "L x0.06 y0.08 z1.49: 4",
+     "L x0.05 y0.08 z1.49: 3"
+    ]
+   }
+  },
+  "praying-5.61": {
+   "between": {
+    "SH_ScarfEnds/SH_Collar": {
+     "pairs": 78,
+     "mm": 3.3,
+     "at": [
+      "L x0.05 y0.07 z1.50: 25",
+      "L x0.06 y0.07 z1.50: 13"
+     ]
+    },
+    "SH_ScarfEnds/SH_CollarFur": {
+     "pairs": 165,
+     "mm": 5.2,
+     "at": [
+      "L x0.05 y0.07 z1.50: 45",
+      "R x0.05 y0.07 z1.50: 26"
+     ]
+    }
+   },
+   "head_body": {
+    "pairs": 1,
+    "mm": 0.0,
+    "at": [
+     "R x0.01 y-0.06 z1.57: 1"
+    ]
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.72,
+     1.4,
+     1.56
+    ],
+    "SH_ScarfKnot": [
+     0.96,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.85,
+     1.45,
+     1.86
+    ]
+   },
+   "stretch_at": {
+    "SH_ScarfBand": [
+     "mid x0.00 y-0.08 z1.58: 5",
+     "R x0.03 y0.04 z1.55: 3"
+    ],
+    "SH_ScarfEnds": [
+     "L x0.06 y0.08 z1.49: 4",
+     "L x0.05 y0.08 z1.49: 3"
+    ]
+   }
+  },
+  "praying-5.87": {
+   "between": {
+    "SH_ScarfEnds/SH_Collar": {
+     "pairs": 80,
+     "mm": 3.4,
+     "at": [
+      "L x0.05 y0.07 z1.50: 24",
+      "L x0.05 y0.07 z1.49: 13"
+     ]
+    },
+    "SH_ScarfEnds/SH_CollarFur": {
+     "pairs": 166,
+     "mm": 5.2,
+     "at": [
+      "L x0.05 y0.07 z1.50: 44",
+      "R x0.05 y0.07 z1.50: 27"
+     ]
+    }
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.72,
+     1.4,
+     1.56
+    ],
+    "SH_ScarfKnot": [
+     0.96,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.85,
+     1.45,
+     1.86
+    ]
+   },
+   "stretch_at": {
+    "SH_ScarfBand": [
+     "mid x0.00 y-0.08 z1.58: 5",
+     "R x0.03 y0.04 z1.55: 3"
+    ],
+    "SH_ScarfEnds": [
+     "L x0.06 y0.08 z1.49: 4",
+     "L x0.05 y0.08 z1.49: 3"
+    ]
+   }
+  },
+  "praying-6.14": {
+   "between": {
+    "SH_ScarfEnds/SH_Collar": {
+     "pairs": 86,
+     "mm": 3.4,
+     "at": [
+      "L x0.05 y0.07 z1.50: 24",
+      "L x0.06 y0.07 z1.50: 14"
+     ]
+    },
+    "SH_ScarfEnds/SH_CollarFur": {
+     "pairs": 174,
+     "mm": 5.1,
+     "at": [
+      "L x0.05 y0.07 z1.50: 44",
+      "R x0.05 y0.07 z1.50: 27"
+     ]
+    }
+   },
+   "head_body": {
+    "pairs": 1,
+    "mm": 0.0,
+    "at": [
+     "R x0.01 y-0.06 z1.57: 1"
+    ]
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.72,
+     1.4,
+     1.56
+    ],
+    "SH_ScarfKnot": [
+     0.96,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.85,
+     1.45,
+     1.86
+    ]
+   },
+   "stretch_at": {
+    "SH_ScarfBand": [
+     "mid x0.00 y-0.08 z1.58: 4",
+     "R x0.03 y0.04 z1.55: 3"
+    ],
+    "SH_ScarfEnds": [
+     "L x0.06 y0.08 z1.49: 5",
+     "L x0.05 y0.08 z1.49: 3"
+    ]
+   }
+  },
+  "praying-6.41": {
+   "between": {
+    "SH_ScarfEnds/SH_Collar": {
+     "pairs": 88,
+     "mm": 3.3,
+     "at": [
+      "L x0.05 y0.07 z1.50: 27",
+      "L x0.06 y0.07 z1.50: 15"
+     ]
+    },
+    "SH_ScarfEnds/SH_CollarFur": {
+     "pairs": 180,
+     "mm": 5.1,
+     "at": [
+      "L x0.05 y0.07 z1.50: 45",
+      "R x0.05 y0.07 z1.50: 29"
+     ]
+    }
+   },
+   "head_body": {
+    "pairs": 1,
+    "mm": 0.0,
+    "at": [
+     "R x0.01 y-0.06 z1.57: 1"
+    ]
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.71,
+     1.4,
+     1.56
+    ],
+    "SH_ScarfKnot": [
+     0.96,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.85,
+     1.45,
+     1.87
+    ]
+   },
+   "stretch_at": {
+    "SH_ScarfBand": [
+     "mid x0.00 y-0.08 z1.58: 4",
+     "R x0.03 y0.04 z1.55: 3"
+    ],
+    "SH_ScarfEnds": [
+     "L x0.06 y0.08 z1.49: 5",
+     "L x0.05 y0.08 z1.49: 3"
+    ]
+   }
+  },
+  "praying-6.68": {
+   "between": {
+    "SH_ScarfEnds/SH_Collar": {
+     "pairs": 86,
+     "mm": 3.4,
+     "at": [
+      "L x0.05 y0.07 z1.50: 27",
+      "L x0.06 y0.07 z1.50: 15"
+     ]
+    },
+    "SH_ScarfEnds/SH_CollarFur": {
+     "pairs": 178,
+     "mm": 5.1,
+     "at": [
+      "L x0.05 y0.07 z1.50: 44",
+      "R x0.05 y0.07 z1.50: 32"
+     ]
+    }
+   },
+   "head_body": {
+    "pairs": 1,
+    "mm": 0.0,
+    "at": [
+     "R x0.01 y-0.06 z1.57: 1"
+    ]
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.72,
+     1.4,
+     1.56
+    ],
+    "SH_ScarfKnot": [
+     0.96,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.85,
+     1.45,
+     1.87
+    ]
+   },
+   "stretch_at": {
+    "SH_ScarfBand": [
+     "mid x0.00 y-0.08 z1.58: 5",
+     "R x0.03 y0.04 z1.55: 3"
+    ],
+    "SH_ScarfEnds": [
+     "L x0.06 y0.08 z1.49: 5",
+     "L x0.05 y0.08 z1.49: 3"
+    ]
+   }
+  },
+  "praying-6.94": {
+   "between": {
+    "SH_ScarfEnds/SH_Collar": {
+     "pairs": 82,
+     "mm": 3.3,
+     "at": [
+      "L x0.05 y0.07 z1.50: 26",
+      "L x0.06 y0.07 z1.50: 15"
+     ]
+    },
+    "SH_ScarfEnds/SH_CollarFur": {
+     "pairs": 181,
+     "mm": 5.1,
+     "at": [
+      "L x0.05 y0.07 z1.50: 45",
+      "R x0.05 y0.07 z1.50: 32"
+     ]
+    }
+   },
+   "head_body": {
+    "pairs": 1,
+    "mm": 0.0,
+    "at": [
+     "R x0.01 y-0.06 z1.57: 1"
+    ]
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.72,
+     1.4,
+     1.56
+    ],
+    "SH_ScarfKnot": [
+     0.96,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.85,
+     1.46,
+     1.88
+    ]
+   },
+   "stretch_at": {
+    "SH_ScarfBand": [
+     "mid x0.00 y-0.08 z1.58: 7",
+     "R x0.03 y0.04 z1.55: 2"
+    ],
+    "SH_ScarfEnds": [
+     "L x0.06 y0.08 z1.49: 4",
+     "L x0.05 y0.08 z1.49: 3"
+    ]
+   }
+  },
+  "praying-7.21": {
+   "between": {
+    "SH_ScarfEnds/SH_Collar": {
+     "pairs": 86,
+     "mm": 3.2,
+     "at": [
+      "L x0.05 y0.07 z1.50: 26",
+      "L x0.06 y0.07 z1.50: 14"
+     ]
+    },
+    "SH_ScarfEnds/SH_CollarFur": {
+     "pairs": 170,
+     "mm": 5.2,
+     "at": [
+      "L x0.05 y0.07 z1.50: 44",
+      "R x0.05 y0.07 z1.50: 32"
+     ]
+    }
+   },
+   "head_body": {
+    "pairs": 2,
+    "mm": 13.6,
+    "at": [
+     "R x0.01 y-0.06 z1.57: 1",
+     "R x0.06 y-0.04 z1.56: 1"
+    ]
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.73,
+     1.4,
+     1.56
+    ],
+    "SH_ScarfKnot": [
+     0.96,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.85,
+     1.45,
+     1.89
+    ]
+   },
+   "stretch_at": {
+    "SH_ScarfBand": [
+     "mid x0.00 y-0.08 z1.58: 9",
+     "R x0.03 y0.04 z1.55: 2"
+    ],
+    "SH_ScarfEnds": [
+     "L x0.06 y0.08 z1.49: 4",
+     "L x0.05 y0.08 z1.49: 3"
+    ]
+   }
+  },
+  "praying-7.48": {
+   "between": {
+    "SH_ScarfEnds/SH_Collar": {
+     "pairs": 78,
+     "mm": 3.4,
+     "at": [
+      "L x0.05 y0.07 z1.50: 25",
+      "L x0.06 y0.07 z1.50: 12"
+     ]
+    },
+    "SH_ScarfEnds/SH_CollarFur": {
+     "pairs": 157,
+     "mm": 5.5,
+     "at": [
+      "L x0.05 y0.07 z1.50: 41",
+      "R x0.05 y0.07 z1.50: 27"
+     ]
+    }
+   },
+   "head_body": {
+    "pairs": 1,
+    "mm": 0.0,
+    "at": [
+     "R x0.01 y-0.06 z1.57: 1"
+    ]
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.74,
+     1.39,
+     1.55
+    ],
+    "SH_ScarfKnot": [
+     0.96,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.86,
+     1.42,
+     1.88
+    ]
+   },
+   "stretch_at": {
+    "SH_ScarfBand": [
+     "mid x0.00 y-0.08 z1.58: 11",
+     "R x0.03 y0.03 z1.56: 2"
+    ],
+    "SH_ScarfEnds": [
+     "L x0.06 y0.08 z1.49: 4",
+     "L x0.05 y0.08 z1.49: 3"
+    ]
+   }
+  },
+  "praying-7.74": {
+   "between": {
+    "SH_ScarfEnds/SH_Collar": {
+     "pairs": 78,
+     "mm": 3.4,
+     "at": [
+      "L x0.05 y0.07 z1.50: 25",
+      "L x0.06 y0.07 z1.50: 13"
+     ]
+    },
+    "SH_ScarfEnds/SH_CollarFur": {
+     "pairs": 158,
+     "mm": 5.5,
+     "at": [
+      "L x0.05 y0.07 z1.50: 42",
+      "R x0.05 y0.07 z1.50: 26"
+     ]
+    }
+   },
+   "head_body": {
+    "pairs": 1,
+    "mm": 13.5,
+    "at": [
+     "R x0.06 y-0.04 z1.56: 1"
+    ]
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.74,
+     1.39,
+     1.55
+    ],
+    "SH_ScarfKnot": [
+     0.96,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.86,
+     1.43,
+     1.89
+    ]
+   },
+   "stretch_at": {
+    "SH_ScarfBand": [
+     "mid x0.00 y-0.08 z1.58: 11",
+     "L x0.01 y-0.08 z1.58: 2"
+    ],
+    "SH_ScarfEnds": [
+     "L x0.06 y0.08 z1.49: 4",
+     "L x0.05 y0.08 z1.49: 3"
+    ]
+   }
+  },
+  "praying-8.01": {
+   "between": {
+    "SH_ScarfEnds/SH_Collar": {
+     "pairs": 78,
+     "mm": 3.4,
+     "at": [
+      "L x0.05 y0.07 z1.50: 25",
+      "L x0.06 y0.07 z1.50: 13"
+     ]
+    },
+    "SH_ScarfEnds/SH_CollarFur": {
+     "pairs": 156,
+     "mm": 5.4,
+     "at": [
+      "L x0.05 y0.07 z1.50: 40",
+      "R x0.05 y0.07 z1.50: 26"
+     ]
+    }
+   },
+   "head_body": {
+    "pairs": 2,
+    "mm": 13.5,
+    "at": [
+     "R x0.01 y-0.06 z1.57: 1",
+     "R x0.06 y-0.04 z1.56: 1"
+    ]
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.74,
+     1.39,
+     1.55
+    ],
+    "SH_ScarfKnot": [
+     0.96,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.86,
+     1.43,
+     1.89
+    ]
+   },
+   "stretch_at": {
+    "SH_ScarfBand": [
+     "mid x0.00 y-0.08 z1.58: 12",
+     "L x0.01 y-0.08 z1.58: 2"
+    ],
+    "SH_ScarfEnds": [
+     "L x0.06 y0.08 z1.49: 4",
+     "L x0.05 y0.08 z1.49: 3"
+    ]
+   }
+  },
+  "praying-8.28": {
+   "between": {
+    "SH_ScarfEnds/SH_Collar": {
+     "pairs": 76,
+     "mm": 3.4,
+     "at": [
+      "L x0.05 y0.07 z1.50: 26",
+      "L x0.06 y0.07 z1.50: 13"
+     ]
+    },
+    "SH_ScarfEnds/SH_CollarFur": {
+     "pairs": 158,
+     "mm": 5.5,
+     "at": [
+      "L x0.05 y0.07 z1.50: 41",
+      "R x0.05 y0.07 z1.50: 27"
+     ]
+    }
+   },
+   "head_body": {
+    "pairs": 1,
+    "mm": 0.0,
+    "at": [
+     "R x0.01 y-0.06 z1.57: 1"
+    ]
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.75,
+     1.39,
+     1.55
+    ],
+    "SH_ScarfKnot": [
+     0.96,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.86,
+     1.45,
+     1.92
+    ]
+   },
+   "stretch_at": {
+    "SH_ScarfBand": [
+     "mid x0.00 y-0.08 z1.58: 13",
+     "L x0.01 y-0.08 z1.58: 2"
+    ],
+    "SH_ScarfEnds": [
+     "L x0.06 y0.08 z1.49: 4",
+     "L x0.05 y0.08 z1.49: 3"
+    ]
+   }
+  },
+  "praying-8.54": {
+   "between": {
+    "SH_ScarfEnds/SH_Collar": {
+     "pairs": 78,
+     "mm": 3.3,
+     "at": [
+      "L x0.05 y0.07 z1.50: 26",
+      "L x0.06 y0.07 z1.50: 14"
+     ]
+    },
+    "SH_ScarfEnds/SH_CollarFur": {
+     "pairs": 164,
+     "mm": 5.4,
+     "at": [
+      "L x0.05 y0.07 z1.50: 43",
+      "R x0.05 y0.07 z1.50: 31"
+     ]
+    }
+   },
+   "head_body": {
+    "pairs": 2,
+    "mm": 13.5,
+    "at": [
+     "R x0.01 y-0.06 z1.57: 1",
+     "R x0.06 y-0.04 z1.56: 1"
+    ]
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.74,
+     1.4,
+     1.56
+    ],
+    "SH_ScarfKnot": [
+     0.96,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.86,
+     1.45,
+     1.91
+    ]
+   },
+   "stretch_at": {
+    "SH_ScarfBand": [
+     "mid x0.00 y-0.08 z1.58: 13",
+     "L x0.01 y-0.08 z1.58: 2"
+    ],
+    "SH_ScarfEnds": [
+     "L x0.06 y0.08 z1.49: 4",
+     "L x0.05 y0.08 z1.49: 3"
+    ]
+   }
+  },
+  "praying-8.81": {
+   "between": {
+    "SH_ScarfEnds/SH_Collar": {
+     "pairs": 80,
+     "mm": 3.3,
+     "at": [
+      "L x0.05 y0.07 z1.50: 28",
+      "L x0.06 y0.07 z1.50: 14"
+     ]
+    },
+    "SH_ScarfEnds/SH_CollarFur": {
+     "pairs": 162,
+     "mm": 5.3,
+     "at": [
+      "L x0.05 y0.07 z1.50: 43",
+      "R x0.05 y0.07 z1.50: 27"
+     ]
+    }
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.73,
+     1.4,
+     1.56
+    ],
+    "SH_ScarfKnot": [
+     0.96,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.85,
+     1.44,
+     1.91
+    ]
+   },
+   "stretch_at": {
+    "SH_ScarfBand": [
+     "mid x0.00 y-0.08 z1.58: 11",
+     "R x0.03 y0.03 z1.56: 2"
+    ],
+    "SH_ScarfEnds": [
+     "L x0.06 y0.08 z1.49: 4",
+     "L x0.05 y0.08 z1.49: 3"
+    ]
+   }
+  },
+  "praying-9.08": {
+   "between": {
+    "SH_ScarfEnds/SH_Collar": {
+     "pairs": 84,
+     "mm": 3.4,
+     "at": [
+      "L x0.05 y0.07 z1.50: 26",
+      "L x0.06 y0.07 z1.50: 13"
+     ]
+    },
+    "SH_ScarfEnds/SH_CollarFur": {
+     "pairs": 159,
+     "mm": 5.3,
+     "at": [
+      "L x0.05 y0.07 z1.50: 41",
+      "R x0.05 y0.07 z1.50: 29"
+     ]
+    }
+   },
+   "head_body": {
+    "pairs": 1,
+    "mm": 0.0,
+    "at": [
+     "R x0.01 y-0.06 z1.57: 1"
+    ]
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.73,
+     1.4,
+     1.57
+    ],
+    "SH_ScarfKnot": [
+     0.96,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.85,
+     1.44,
+     1.9
+    ]
+   },
+   "stretch_at": {
+    "SH_ScarfBand": [
+     "mid x0.00 y-0.08 z1.58: 6",
+     "R x0.03 y0.04 z1.55: 2"
+    ],
+    "SH_ScarfEnds": [
+     "L x0.06 y0.08 z1.49: 4",
+     "L x0.05 y0.08 z1.49: 3"
+    ]
+   }
+  },
+  "praying-9.35": {
+   "between": {
+    "SH_ScarfEnds/SH_Collar": {
+     "pairs": 78,
+     "mm": 3.4,
+     "at": [
+      "L x0.05 y0.07 z1.50: 26",
+      "L x0.06 y0.07 z1.50: 13"
+     ]
+    },
+    "SH_ScarfEnds/SH_CollarFur": {
+     "pairs": 158,
+     "mm": 5.3,
+     "at": [
+      "L x0.05 y0.07 z1.50: 42",
+      "R x0.05 y0.07 z1.50: 29"
+     ]
+    }
+   },
+   "head_body": {
+    "pairs": 1,
+    "mm": 0.0,
+    "at": [
+     "R x0.01 y-0.06 z1.57: 1"
+    ]
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.73,
+     1.41,
+     1.57
+    ],
+    "SH_ScarfKnot": [
+     0.96,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.85,
+     1.45,
+     1.91
+    ]
+   },
+   "stretch_at": {
+    "SH_ScarfBand": [
+     "mid x0.00 y-0.08 z1.58: 9",
+     "R x0.03 y0.04 z1.55: 2"
+    ],
+    "SH_ScarfEnds": [
+     "L x0.05 y0.08 z1.49: 4",
+     "L x0.06 y0.08 z1.49: 4"
+    ]
+   }
+  },
+  "praying-9.61": {
+   "between": {
+    "SH_ScarfEnds/SH_Collar": {
+     "pairs": 78,
+     "mm": 3.3,
+     "at": [
+      "L x0.05 y0.07 z1.50: 26",
+      "L x0.06 y0.07 z1.50: 13"
+     ]
+    },
+    "SH_ScarfEnds/SH_CollarFur": {
+     "pairs": 158,
+     "mm": 5.3,
+     "at": [
+      "L x0.05 y0.07 z1.50: 43",
+      "R x0.05 y0.07 z1.50: 27"
+     ]
+    }
+   },
+   "head_body": {
+    "pairs": 1,
+    "mm": 13.6,
+    "at": [
+     "R x0.06 y-0.04 z1.56: 1"
+    ]
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.73,
+     1.4,
+     1.56
+    ],
+    "SH_ScarfKnot": [
+     0.96,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.85,
+     1.45,
+     1.89
+    ]
+   },
+   "stretch_at": {
+    "SH_ScarfBand": [
+     "mid x0.00 y-0.08 z1.58: 9",
+     "R x0.03 y0.04 z1.55: 2"
+    ],
+    "SH_ScarfEnds": [
+     "L x0.05 y0.08 z1.49: 4",
+     "L x0.06 y0.08 z1.49: 4"
+    ]
+   }
+  },
+  "praying-9.88": {
+   "between": {
+    "SH_ScarfEnds/SH_Collar": {
+     "pairs": 74,
+     "mm": 3.4,
+     "at": [
+      "L x0.05 y0.07 z1.50: 25",
+      "L x0.06 y0.07 z1.50: 13"
+     ]
+    },
+    "SH_ScarfEnds/SH_CollarFur": {
+     "pairs": 149,
+     "mm": 5.3,
+     "at": [
+      "L x0.05 y0.07 z1.50: 41",
+      "R x0.05 y0.07 z1.50: 21"
+     ]
+    }
+   },
+   "head_body": {
+    "pairs": 1,
+    "mm": 0.0,
+    "at": [
+     "R x0.01 y-0.06 z1.57: 1"
+    ]
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.73,
+     1.38,
+     1.54
+    ],
+    "SH_ScarfKnot": [
+     0.96,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.85,
+     1.43,
+     1.83
+    ]
+   },
+   "stretch_at": {
+    "SH_ScarfBand": [
+     "mid x0.00 y-0.08 z1.58: 7",
+     "R x0.03 y0.04 z1.55: 2"
+    ],
+    "SH_ScarfEnds": [
+     "L x0.05 y0.08 z1.49: 4",
+     "L x0.06 y0.08 z1.49: 4"
+    ]
+   }
+  },
+  "praying-10.15": {
+   "between": {
+    "SH_ScarfEnds/SH_Collar": {
+     "pairs": 70,
+     "mm": 3.5,
+     "at": [
+      "L x0.05 y0.07 z1.50: 25",
+      "L x0.06 y0.07 z1.50: 12"
+     ]
+    },
+    "SH_ScarfEnds/SH_CollarFur": {
+     "pairs": 146,
+     "mm": 5.4,
+     "at": [
+      "L x0.05 y0.07 z1.50: 40",
+      "R x0.05 y0.07 z1.50: 21"
+     ]
+    }
+   },
+   "head_body": {
+    "pairs": 1,
+    "mm": 0.0,
+    "at": [
+     "R x0.01 y-0.06 z1.57: 1"
+    ]
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.73,
+     1.38,
+     1.54
+    ],
+    "SH_ScarfKnot": [
+     0.96,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.85,
+     1.43,
+     1.84
+    ]
+   },
+   "stretch_at": {
+    "SH_ScarfBand": [
+     "mid x0.00 y-0.08 z1.58: 8",
+     "R x0.03 y0.04 z1.55: 2"
+    ],
+    "SH_ScarfEnds": [
+     "L x0.05 y0.08 z1.49: 4",
+     "L x0.06 y0.08 z1.49: 4"
+    ]
+   }
+  },
+  "praying-10.41": {
+   "between": {
+    "SH_ScarfEnds/SH_Collar": {
+     "pairs": 68,
+     "mm": 3.5,
+     "at": [
+      "L x0.05 y0.07 z1.50: 25",
+      "L x0.06 y0.07 z1.50: 12"
+     ]
+    },
+    "SH_ScarfEnds/SH_CollarFur": {
+     "pairs": 145,
+     "mm": 5.4,
+     "at": [
+      "L x0.05 y0.07 z1.50: 40",
+      "R x0.05 y0.07 z1.50: 21"
+     ]
+    }
+   },
+   "head_body": {
+    "pairs": 1,
+    "mm": 0.0,
+    "at": [
+     "R x0.01 y-0.06 z1.57: 1"
+    ]
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.74,
+     1.38,
+     1.54
+    ],
+    "SH_ScarfKnot": [
+     0.96,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.86,
+     1.43,
+     1.85
+    ]
+   },
+   "stretch_at": {
+    "SH_ScarfBand": [
+     "mid x0.00 y-0.08 z1.58: 9",
+     "R x0.03 y0.03 z1.56: 2"
+    ],
+    "SH_ScarfEnds": [
+     "L x0.05 y0.08 z1.49: 4",
+     "L x0.06 y0.08 z1.49: 4"
+    ]
+   }
+  },
+  "sit_ground-0.00": {
+   "head_body": {
+    "pairs": 1,
+    "mm": 0.0,
+    "at": [
+     "R x0.01 y-0.06 z1.57: 1"
+    ]
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.91,
+     1.15,
+     1.2
+    ],
+    "SH_ScarfKnot": [
+     0.99,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.94,
+     1.09,
+     1.26
+    ]
+   },
+   "stretch_at": {
+    "SH_ScarfEnds": [
+     "L x0.04 y0.08 z1.49: 4",
+     "L x0.06 y0.08 z1.49: 4"
+    ]
+   }
+  },
+  "sit_ground-0.23": {
+   "head_body": {
+    "pairs": 1,
+    "mm": 0.0,
+    "at": [
+     "R x0.01 y-0.06 z1.57: 1"
+    ]
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.91,
+     1.15,
+     1.2
+    ],
+    "SH_ScarfKnot": [
+     0.99,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.94,
+     1.09,
+     1.26
+    ]
+   },
+   "stretch_at": {
+    "SH_ScarfEnds": [
+     "L x0.04 y0.08 z1.49: 4",
+     "L x0.06 y0.08 z1.49: 4"
+    ]
+   }
+  },
+  "sit_ground-0.47": {
+   "head_body": {
+    "pairs": 1,
+    "mm": 0.0,
+    "at": [
+     "R x0.01 y-0.06 z1.57: 1"
+    ]
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.91,
+     1.14,
+     1.21
+    ],
+    "SH_ScarfKnot": [
+     0.99,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.94,
+     1.09,
+     1.25
+    ]
+   },
+   "stretch_at": {
+    "SH_ScarfEnds": [
+     "L x0.04 y0.08 z1.49: 4",
+     "L x0.06 y0.08 z1.49: 4"
+    ]
+   }
+  },
+  "sit_ground-0.70": {
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.9,
+     1.14,
+     1.21
+    ],
+    "SH_ScarfKnot": [
+     0.99,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.94,
+     1.09,
+     1.23
+    ]
+   },
+   "stretch_at": {
+    "SH_ScarfEnds": [
+     "mid x0.00 y0.05 z1.53: 5",
+     "L x0.04 y0.08 z1.49: 4"
+    ]
+   }
+  },
+  "sit_ground-0.93": {
+   "head_body": {
+    "pairs": 1,
+    "mm": 0.0,
+    "at": [
+     "R x0.01 y-0.06 z1.57: 1"
+    ]
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.9,
+     1.14,
+     1.2
+    ],
+    "SH_ScarfKnot": [
+     0.99,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.94,
+     1.09,
+     1.21
+    ]
+   }
+  },
+  "sit_ground-1.17": {
+   "head_body": {
+    "pairs": 1,
+    "mm": 0.0,
+    "at": [
+     "R x0.01 y-0.06 z1.57: 1"
+    ]
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.9,
+     1.14,
+     1.2
+    ],
+    "SH_ScarfKnot": [
+     0.99,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.94,
+     1.09,
+     1.19
+    ]
+   }
+  },
+  "sit_ground-1.40": {
+   "head_body": {
+    "pairs": 1,
+    "mm": 0.0,
+    "at": [
+     "R x0.01 y-0.06 z1.57: 1"
+    ]
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.9,
+     1.14,
+     1.2
+    ],
+    "SH_ScarfKnot": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.94,
+     1.08,
+     1.18
+    ]
+   }
+  },
+  "sit_ground-1.63": {
+   "head_body": {
+    "pairs": 1,
+    "mm": 0.0,
+    "at": [
+     "R x0.01 y-0.06 z1.57: 1"
+    ]
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.9,
+     1.14,
+     1.2
+    ],
+    "SH_ScarfKnot": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.94,
+     1.08,
+     1.18
+    ]
+   }
+  },
+  "sit_ground-1.87": {
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.9,
+     1.14,
+     1.19
+    ],
+    "SH_ScarfKnot": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.94,
+     1.08,
+     1.17
+    ]
+   }
+  },
+  "sit_ground-2.10": {
+   "head_body": {
+    "pairs": 1,
+    "mm": 0.0,
+    "at": [
+     "R x0.01 y-0.06 z1.57: 1"
+    ]
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.9,
+     1.14,
+     1.2
+    ],
+    "SH_ScarfKnot": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.94,
+     1.08,
+     1.17
+    ]
+   }
+  },
+  "sit_ground-2.33": {
+   "head_body": {
+    "pairs": 1,
+    "mm": 0.0,
+    "at": [
+     "R x0.01 y-0.06 z1.57: 1"
+    ]
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.91,
+     1.14,
+     1.2
+    ],
+    "SH_ScarfKnot": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.94,
+     1.08,
+     1.16
+    ]
+   }
+  },
+  "sit_ground-2.57": {
+   "head_body": {
+    "pairs": 1,
+    "mm": 0.0,
+    "at": [
+     "R x0.01 y-0.06 z1.57: 1"
+    ]
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.91,
+     1.14,
+     1.19
+    ],
+    "SH_ScarfKnot": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.94,
+     1.08,
+     1.18
+    ]
+   }
+  },
+  "sit_ground-2.80": {
+   "head_body": {
+    "pairs": 1,
+    "mm": 14.7,
+    "at": [
+     "R x0.06 y-0.04 z1.56: 1"
+    ]
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.91,
+     1.14,
+     1.19
+    ],
+    "SH_ScarfKnot": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.94,
+     1.08,
+     1.21
+    ]
+   }
+  },
+  "sit_ground-3.03": {
+   "head_body": {
+    "pairs": 1,
+    "mm": 0.0,
+    "at": [
+     "R x0.01 y-0.06 z1.57: 1"
+    ]
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.91,
+     1.14,
+     1.2
+    ],
+    "SH_ScarfKnot": [
+     0.99,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.94,
+     1.09,
+     1.24
+    ]
+   }
+  },
+  "sit_ground-3.27": {
+   "head_body": {
+    "pairs": 1,
+    "mm": 0.0,
+    "at": [
+     "R x0.01 y-0.06 z1.57: 1"
+    ]
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.91,
+     1.14,
+     1.21
+    ],
+    "SH_ScarfKnot": [
+     0.99,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.94,
+     1.08,
+     1.25
+    ]
+   }
+  },
+  "sit_ground-3.50": {
+   "head_body": {
+    "pairs": 1,
+    "mm": 0.0,
+    "at": [
+     "R x0.01 y-0.06 z1.57: 1"
+    ]
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.92,
+     1.15,
+     1.21
+    ],
+    "SH_ScarfKnot": [
+     0.99,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.94,
+     1.08,
+     1.24
+    ]
+   }
+  },
+  "sit_ground-3.73": {
+   "head_body": {
+    "pairs": 1,
+    "mm": 0.0,
+    "at": [
+     "R x0.01 y-0.06 z1.57: 1"
+    ]
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.92,
+     1.14,
+     1.21
+    ],
+    "SH_ScarfKnot": [
+     0.99,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.94,
+     1.07,
+     1.24
+    ]
+   }
+  },
+  "sit_ground-3.97": {
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.92,
+     1.15,
+     1.22
+    ],
+    "SH_ScarfKnot": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.94,
+     1.07,
+     1.23
+    ]
+   }
+  },
+  "sit_ground-4.20": {
+   "head_body": {
+    "pairs": 1,
+    "mm": 0.0,
+    "at": [
+     "R x0.01 y-0.06 z1.57: 1"
+    ]
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.92,
+     1.15,
+     1.21
+    ],
+    "SH_ScarfKnot": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.94,
+     1.06,
+     1.2
+    ]
+   }
+  },
+  "sit_ground-4.43": {
+   "head_body": {
+    "pairs": 1,
+    "mm": 0.0,
+    "at": [
+     "R x0.01 y-0.06 z1.57: 1"
+    ]
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.92,
+     1.15,
+     1.22
+    ],
+    "SH_ScarfKnot": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.94,
+     1.06,
+     1.2
+    ]
+   }
+  },
+  "sit_ground-4.67": {
+   "head_body": {
+    "pairs": 1,
+    "mm": 0.0,
+    "at": [
+     "R x0.01 y-0.06 z1.57: 1"
+    ]
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.92,
+     1.15,
+     1.22
+    ],
+    "SH_ScarfKnot": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.94,
+     1.07,
+     1.2
+    ]
+   }
+  },
+  "sit_ground-4.90": {
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.92,
+     1.14,
+     1.22
+    ],
+    "SH_ScarfKnot": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.94,
+     1.07,
+     1.2
+    ]
+   }
+  },
+  "sit_ground-5.13": {
+   "head_body": {
+    "pairs": 1,
+    "mm": 0.0,
+    "at": [
+     "R x0.01 y-0.06 z1.57: 1"
+    ]
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.92,
+     1.14,
+     1.21
+    ],
+    "SH_ScarfKnot": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.94,
+     1.07,
+     1.19
+    ]
+   }
+  },
+  "sit_ground-5.37": {
+   "head_body": {
+    "pairs": 1,
+    "mm": 14.8,
+    "at": [
+     "R x0.06 y-0.04 z1.56: 1"
+    ]
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.91,
+     1.14,
+     1.2
+    ],
+    "SH_ScarfKnot": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.94,
+     1.07,
+     1.19
+    ]
+   }
+  },
+  "sit_ground-5.60": {
+   "head_body": {
+    "pairs": 1,
+    "mm": 14.8,
+    "at": [
+     "R x0.06 y-0.04 z1.56: 1"
+    ]
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.9,
+     1.14,
+     1.2
+    ],
+    "SH_ScarfKnot": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.94,
+     1.08,
+     1.19
+    ]
+   }
+  },
+  "sit_ground-5.83": {
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.89,
+     1.14,
+     1.2
+    ],
+    "SH_ScarfKnot": [
+     0.99,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.94,
+     1.09,
+     1.19
+    ]
+   }
+  },
+  "sit_ground-6.07": {
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.89,
+     1.14,
+     1.2
+    ],
+    "SH_ScarfKnot": [
+     0.99,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.94,
+     1.1,
+     1.18
+    ]
+   }
+  },
+  "sit_ground-6.30": {
+   "head_body": {
+    "pairs": 1,
+    "mm": 0.0,
+    "at": [
+     "R x0.01 y-0.06 z1.57: 1"
+    ]
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.88,
+     1.14,
+     1.2
+    ],
+    "SH_ScarfKnot": [
+     0.99,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.94,
+     1.1,
+     1.18
+    ]
+   }
+  },
+  "sit_ground-6.53": {
+   "head_body": {
+    "pairs": 1,
+    "mm": 0.0,
+    "at": [
+     "R x0.01 y-0.06 z1.57: 1"
+    ]
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.88,
+     1.14,
+     1.2
+    ],
+    "SH_ScarfKnot": [
+     0.99,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.94,
+     1.1,
+     1.18
+    ]
+   }
+  },
+  "sit_ground-6.77": {
+   "head_body": {
+    "pairs": 1,
+    "mm": 0.0,
+    "at": [
+     "R x0.01 y-0.06 z1.57: 1"
+    ]
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.88,
+     1.14,
+     1.2
+    ],
+    "SH_ScarfKnot": [
+     0.99,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.94,
+     1.1,
+     1.19
+    ]
+   }
+  },
+  "sit_ground-7.00": {
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.88,
+     1.14,
+     1.2
+    ],
+    "SH_ScarfKnot": [
+     0.99,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.94,
+     1.1,
+     1.18
+    ]
+   }
+  },
+  "sit_ground-7.23": {
+   "head_body": {
+    "pairs": 1,
+    "mm": 0.0,
+    "at": [
+     "R x0.01 y-0.06 z1.57: 1"
+    ]
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.88,
+     1.14,
+     1.2
+    ],
+    "SH_ScarfKnot": [
+     0.99,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.94,
+     1.1,
+     1.18
+    ]
+   }
+  },
+  "sit_ground-7.47": {
+   "head_body": {
+    "pairs": 2,
+    "mm": 14.9,
+    "at": [
+     "R x0.01 y-0.06 z1.57: 1",
+     "R x0.06 y-0.04 z1.56: 1"
+    ]
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.89,
+     1.14,
+     1.2
+    ],
+    "SH_ScarfKnot": [
+     0.99,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.94,
+     1.09,
+     1.19
+    ]
+   }
+  },
+  "sit_ground-7.70": {
+   "head_body": {
+    "pairs": 1,
+    "mm": 14.8,
+    "at": [
+     "R x0.06 y-0.04 z1.56: 1"
+    ]
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.89,
+     1.14,
+     1.2
+    ],
+    "SH_ScarfKnot": [
+     0.99,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.94,
+     1.09,
+     1.19
+    ]
+   }
+  },
+  "sit_ground-7.93": {
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.9,
+     1.14,
+     1.2
+    ],
+    "SH_ScarfKnot": [
+     0.99,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.94,
+     1.09,
+     1.2
+    ]
+   }
+  },
+  "sit_ground-8.17": {
+   "head_body": {
+    "pairs": 1,
+    "mm": 0.0,
+    "at": [
+     "R x0.01 y-0.06 z1.57: 1"
+    ]
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.9,
+     1.14,
+     1.21
+    ],
+    "SH_ScarfKnot": [
+     0.99,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.94,
+     1.08,
+     1.21
+    ]
+   }
+  },
+  "sit_ground-8.40": {
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.91,
+     1.14,
+     1.2
+    ],
+    "SH_ScarfKnot": [
+     0.99,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.94,
+     1.08,
+     1.23
+    ]
+   },
+   "stretch_at": {
+    "SH_ScarfEnds": [
+     "L x0.04 y0.08 z1.49: 4",
+     "mid x0.00 y0.05 z1.53: 3"
+    ]
+   }
+  },
+  "sit_ground-8.63": {
+   "head_body": {
+    "pairs": 1,
+    "mm": 0.0,
+    "at": [
+     "R x0.01 y-0.06 z1.57: 1"
+    ]
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.91,
+     1.14,
+     1.2
+    ],
+    "SH_ScarfKnot": [
+     0.99,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.94,
+     1.09,
+     1.24
+    ]
+   },
+   "stretch_at": {
+    "SH_ScarfEnds": [
+     "L x0.04 y0.08 z1.49: 4",
+     "L x0.06 y0.08 z1.49: 3"
+    ]
+   }
+  },
+  "sit_ground-8.87": {
+   "head_body": {
+    "pairs": 1,
+    "mm": 0.0,
+    "at": [
+     "R x0.01 y-0.06 z1.57: 1"
+    ]
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.91,
+     1.14,
+     1.2
+    ],
+    "SH_ScarfKnot": [
+     0.99,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.94,
+     1.09,
+     1.25
+    ]
+   },
+   "stretch_at": {
+    "SH_ScarfEnds": [
+     "L x0.04 y0.08 z1.49: 4",
+     "L x0.06 y0.08 z1.49: 3"
+    ]
+   }
+  },
+  "sit_ground-9.10": {
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.91,
+     1.14,
+     1.2
+    ],
+    "SH_ScarfKnot": [
+     0.99,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.94,
+     1.09,
+     1.26
+    ]
+   },
+   "stretch_at": {
+    "SH_ScarfEnds": [
+     "L x0.04 y0.08 z1.49: 4",
+     "L x0.06 y0.08 z1.49: 4"
+    ]
+   }
+  },
+  "corpse-0.00": {
+   "head_body": {
+    "pairs": 1,
+    "mm": 0.0,
+    "at": [
+     "R x0.01 y-0.06 z1.57: 1"
+    ]
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.89,
+     1.13,
+     1.19
+    ],
+    "SH_ScarfKnot": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.93,
+     1.02,
+     1.23
+    ]
+   }
+  },
+  "corpse-0.31": {
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.94,
+     1.14,
+     1.19
+    ],
+    "SH_ScarfKnot": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.94,
+     1.02,
+     1.1
+    ]
+   }
+  },
+  "corpse-0.61": {
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.93,
+     1.14,
+     1.19
+    ],
+    "SH_ScarfKnot": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.94,
+     1.02,
+     1.09
+    ]
+   }
+  },
+  "corpse-0.92": {
+   "between": {
+    "SH_ScarfEnds/SH_CollarFur": {
+     "pairs": 6,
+     "mm": 1.6,
+     "at": [
+      "L x0.06 y0.07 z1.50: 6"
+     ]
+    }
+   },
+   "head_body": {
+    "pairs": 1,
+    "mm": 0.0,
+    "at": [
+     "R x0.01 y-0.06 z1.57: 1"
+    ]
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.89,
+     1.15,
+     1.23
+    ],
+    "SH_ScarfKnot": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.93,
+     1.03,
+     1.26
+    ]
+   }
+  },
+  "corpse-1.22": {
+   "between": {
+    "SH_ScarfEnds/SH_CollarFur": {
+     "pairs": 75,
+     "mm": 5.6,
+     "at": [
+      "L x0.06 y0.07 z1.50: 20",
+      "L x0.05 y0.07 z1.50: 16"
+     ]
+    }
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.86,
+     1.17,
+     1.23
+    ],
+    "SH_ScarfKnot": [
+     0.99,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.91,
+     1.13,
+     1.43
+    ]
+   },
+   "stretch_at": {
+    "SH_ScarfEnds": [
+     "R x0.05 y0.08 z1.49: 3",
+     "R x0.05 y0.07 z1.50: 3"
+    ]
+   }
+  },
+  "corpse-1.53": {
+   "between": {
+    "SH_ScarfEnds/SH_Collar": {
+     "pairs": 36,
+     "mm": 2.7,
+     "at": [
+      "L x0.06 y0.07 z1.50: 18",
+      "L x0.05 y0.07 z1.50: 13"
+     ]
+    },
+    "SH_ScarfEnds/SH_CollarFur": {
+     "pairs": 77,
+     "mm": 4.8,
+     "at": [
+      "L x0.05 y0.07 z1.50: 21",
+      "L x0.06 y0.07 z1.50: 11"
+     ]
+    }
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.83,
+     1.24,
+     1.33
+    ],
+    "SH_ScarfKnot": [
+     0.99,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.9,
+     1.23,
+     1.55
+    ]
+   },
+   "stretch_at": {
+    "SH_ScarfBand": [
+     "mid x0.00 y-0.08 z1.58: 4",
+     "R x0.02 y-0.07 z1.58: 3"
+    ],
+    "SH_ScarfEnds": [
+     "L x0.06 y0.08 z1.49: 5",
+     "L x0.05 y0.08 z1.49: 3"
+    ]
+   }
+  },
+  "corpse-1.83": {
+   "between": {
+    "SH_ScarfEnds/SH_Collar": {
+     "pairs": 36,
+     "mm": 2.1,
+     "at": [
+      "L x0.06 y0.07 z1.50: 16",
+      "L x0.05 y0.07 z1.50: 14"
+     ]
+    },
+    "SH_ScarfEnds/SH_CollarFur": {
+     "pairs": 117,
+     "mm": 7.2,
+     "at": [
+      "L x0.05 y0.07 z1.50: 30",
+      "R x0.05 y0.07 z1.50: 19"
+     ]
+    }
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.81,
+     1.26,
+     1.36
+    ],
+    "SH_ScarfKnot": [
+     0.98,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.88,
+     1.25,
+     1.67
+    ]
+   },
+   "stretch_at": {
+    "SH_ScarfBand": [
+     "mid x0.00 y-0.08 z1.58: 6",
+     "R x0.02 y-0.07 z1.58: 3"
+    ],
+    "SH_ScarfEnds": [
+     "L x0.04 y0.08 z1.49: 4",
+     "R x0.05 y0.07 z1.50: 3"
+    ]
+   }
+  },
+  "corpse-2.14": {
+   "between": {
+    "SH_ScarfEnds/SH_Collar": {
+     "pairs": 36,
+     "mm": 2.7,
+     "at": [
+      "L x0.06 y0.07 z1.50: 16",
+      "L x0.05 y0.07 z1.50: 13"
+     ]
+    },
+    "SH_ScarfEnds/SH_CollarFur": {
+     "pairs": 103,
+     "mm": 7.5,
+     "at": [
+      "L x0.05 y0.07 z1.50: 22",
+      "R x0.05 y0.07 z1.49: 14"
+     ]
+    }
+   },
+   "head_body": {
+    "pairs": 1,
+    "mm": 0.0,
+    "at": [
+     "R x0.01 y-0.06 z1.57: 1"
+    ]
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.82,
+     1.26,
+     1.35
+    ],
+    "SH_ScarfKnot": [
+     0.98,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.89,
+     1.25,
+     1.62
+    ]
+   },
+   "stretch_at": {
+    "SH_ScarfBand": [
+     "mid x0.00 y-0.08 z1.58: 11",
+     "L x0.03 y0.03 z1.56: 2"
+    ],
+    "SH_ScarfEnds": [
+     "R x0.05 y0.07 z1.50: 3",
+     "L x0.05 y0.08 z1.49: 3"
+    ]
+   }
+  },
+  "corpse-2.44": {
+   "between": {
+    "SH_ScarfEnds/SH_Collar": {
+     "pairs": 16,
+     "mm": 2.2,
+     "at": [
+      "L x0.06 y0.07 z1.50: 16"
+     ]
+    },
+    "SH_ScarfEnds/SH_CollarFur": {
+     "pairs": 77,
+     "mm": 4.9,
+     "at": [
+      "L x0.05 y0.07 z1.50: 25",
+      "R x0.05 y0.07 z1.49: 10"
+     ]
+    }
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.84,
+     1.18,
+     1.25
+    ],
+    "SH_ScarfKnot": [
+     0.99,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.9,
+     1.14,
+     1.38
+    ]
+   },
+   "stretch_at": {
+    "SH_ScarfEnds": [
+     "L x0.05 y0.08 z1.49: 6",
+     "mid x0.00 y0.05 z1.53: 6"
+    ]
+   }
+  },
+  "corpse-2.75": {
+   "between": {
+    "SH_ScarfEnds/SH_CollarFur": {
+     "pairs": 2,
+     "mm": 1.8,
+     "at": [
+      "L x0.05 y0.07 z1.50: 2"
+     ]
+    }
+   },
+   "head_body": {
+    "pairs": 1,
+    "mm": 0.0,
+    "at": [
+     "R x0.01 y-0.06 z1.57: 1"
+    ]
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.91,
+     1.13,
+     1.21
+    ],
+    "SH_ScarfKnot": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.93,
+     1.04,
+     1.14
+    ]
+   }
+  },
+  "corpse-3.05": {
+   "head_body": {
+    "pairs": 1,
+    "mm": 0.0,
+    "at": [
+     "R x0.01 y-0.06 z1.57: 1"
+    ]
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.91,
+     1.2,
+     1.37
+    ],
+    "SH_ScarfKnot": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.93,
+     1.07,
+     1.12
+    ]
+   },
+   "stretch_at": {
+    "SH_ScarfBand": [
+     "L x0.06 y-0.04 z1.57: 3",
+     "L x0.06 y-0.03 z1.56: 2"
+    ]
+   }
+  },
+  "corpse-3.36": {
+   "head_body": {
+    "pairs": 1,
+    "mm": 0.0,
+    "at": [
+     "R x0.01 y-0.06 z1.57: 1"
+    ]
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.84,
+     1.22,
+     1.38
+    ],
+    "SH_ScarfKnot": [
+     0.99,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.92,
+     1.15,
+     1.27
+    ]
+   },
+   "stretch_at": {
+    "SH_ScarfBand": [
+     "R x0.02 y-0.07 z1.58: 3",
+     "L x0.06 y-0.03 z1.56: 2"
+    ],
+    "SH_ScarfEnds": [
+     "mid x0.00 y0.05 z1.53: 6",
+     "L x0.06 y0.08 z1.49: 4"
+    ]
+   }
+  },
+  "corpse-3.66": {
+   "self": {
+    "SH_ScarfEnds": {
+     "pairs": 1,
+     "at": [
+      "R x0.05 y0.08 z1.49: 1"
+     ]
+    }
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.77,
+     1.25,
+     1.35
+    ],
+    "SH_ScarfKnot": [
+     0.98,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.91,
+     1.26,
+     1.47
+    ]
+   },
+   "stretch_at": {
+    "SH_ScarfBand": [
+     "mid x0.00 y-0.08 z1.58: 11",
+     "R x0.01 y-0.08 z1.58: 3"
+    ],
+    "SH_ScarfEnds": [
+     "mid x0.00 y0.05 z1.53: 5",
+     "L x0.06 y0.08 z1.49: 4"
+    ]
+   }
+  },
+  "corpse-3.97": {
+   "self": {
+    "SH_ScarfEnds": {
+     "pairs": 1,
+     "at": [
+      "R x0.05 y0.08 z1.49: 1"
+     ]
+    }
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.68,
+     1.34,
+     1.44
+    ],
+    "SH_ScarfKnot": [
+     0.96,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.89,
+     1.37,
+     1.65
+    ]
+   },
+   "stretch_at": {
+    "SH_ScarfBand": [
+     "mid x0.00 y-0.08 z1.58: 11",
+     "L x0.02 y-0.07 z1.58: 3"
+    ],
+    "SH_ScarfEnds": [
+     "L x0.06 y0.08 z1.49: 4",
+     "mid x0.00 y0.05 z1.53: 4"
+    ]
+   }
+  },
+  "corpse-4.27": {
+   "self": {
+    "SH_ScarfEnds": {
+     "pairs": 2,
+     "at": [
+      "R x0.05 y0.08 z1.49: 2"
+     ]
+    }
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.63,
+     1.39,
+     1.48
+    ],
+    "SH_ScarfKnot": [
+     0.96,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.89,
+     1.44,
+     1.73
+    ]
+   },
+   "stretch_at": {
+    "SH_ScarfBand": [
+     "mid x0.00 y-0.08 z1.58: 11",
+     "L x0.02 y-0.07 z1.58: 3"
+    ],
+    "SH_ScarfEnds": [
+     "L x0.06 y0.08 z1.49: 4",
+     "mid x0.00 y0.05 z1.53: 4"
+    ]
+   }
+  },
+  "corpse-4.58": {
+   "self": {
+    "SH_ScarfEnds": {
+     "pairs": 1,
+     "at": [
+      "R x0.05 y0.08 z1.49: 1"
+     ]
+    }
+   },
+   "head_body": {
+    "pairs": 1,
+    "mm": 0.0,
+    "at": [
+     "R x0.01 y-0.06 z1.57: 1"
+    ]
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.71,
+     1.31,
+     1.4
+    ],
+    "SH_ScarfKnot": [
+     0.97,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.9,
+     1.33,
+     1.55
+    ]
+   },
+   "stretch_at": {
+    "SH_ScarfBand": [
+     "mid x0.00 y-0.08 z1.58: 11",
+     "L x0.02 y-0.07 z1.58: 3"
+    ],
+    "SH_ScarfEnds": [
+     "L x0.06 y0.08 z1.49: 4",
+     "mid x0.00 y0.05 z1.53: 4"
+    ]
+   }
+  },
+  "corpse-4.88": {
+   "self": {
+    "SH_ScarfEnds": {
+     "pairs": 1,
+     "at": [
+      "R x0.05 y0.08 z1.49: 1"
+     ]
+    }
+   },
+   "head_body": {
+    "pairs": 1,
+    "mm": 0.0,
+    "at": [
+     "R x0.01 y-0.06 z1.57: 1"
+    ]
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.81,
+     1.21,
+     1.29
+    ],
+    "SH_ScarfKnot": [
+     0.99,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.91,
+     1.2,
+     1.33
+    ]
+   },
+   "stretch_at": {
+    "SH_ScarfEnds": [
+     "mid x0.00 y0.05 z1.53: 6",
+     "L x0.06 y0.08 z1.49: 4"
+    ]
+   }
+  },
+  "corpse-5.19": {
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.91,
+     1.12,
+     1.17
+    ],
+    "SH_ScarfKnot": [
+     0.99,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.93,
+     1.07,
+     1.25
+    ]
+   },
+   "stretch_at": {
+    "SH_ScarfEnds": [
+     "L x0.04 y0.08 z1.49: 4",
+     "mid x0.00 y0.05 z1.53: 4"
+    ]
+   }
+  },
+  "corpse-5.49": {
+   "self": {
+    "SH_ScarfEnds": {
+     "pairs": 2,
+     "at": [
+      "L x0.01 y0.05 z1.53: 2"
+     ]
+    }
+   },
+   "between": {
+    "SH_ScarfEnds/SH_CollarFur": {
+     "pairs": 17,
+     "mm": 5.2,
+     "at": [
+      "L x0.06 y0.07 z1.50: 11",
+      "L x0.05 y0.07 z1.50: 6"
+     ]
+    }
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.89,
+     1.09,
+     1.13
+    ],
+    "SH_ScarfKnot": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.94,
+     1.05,
+     1.17
+    ]
+   }
+  },
+  "corpse-5.80": {
+   "between": {
+    "SH_ScarfEnds/SH_Collar": {
+     "pairs": 38,
+     "mm": 2.4,
+     "at": [
+      "L x0.06 y0.07 z1.50: 16",
+      "L x0.05 y0.07 z1.50: 13"
+     ]
+    },
+    "SH_ScarfEnds/SH_CollarFur": {
+     "pairs": 99,
+     "mm": 4.4,
+     "at": [
+      "L x0.05 y0.07 z1.50: 23",
+      "L x0.05 y0.06 z1.50: 13"
+     ]
+    }
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.8,
+     1.21,
+     1.3
+    ],
+    "SH_ScarfKnot": [
+     0.99,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.88,
+     1.16,
+     1.44
+    ]
+   },
+   "stretch_at": {
+    "SH_ScarfBand": [
+     "R x0.02 y0.04 z1.56: 8",
+     "R x0.02 y0.03 z1.56: 2"
+    ],
+    "SH_ScarfEnds": [
+     "L x0.05 y0.08 z1.49: 8",
+     "mid x0.00 y0.05 z1.53: 6"
+    ]
+   }
+  },
+  "corpse-6.10": {
+   "between": {
+    "SH_ScarfEnds/SH_Collar": {
+     "pairs": 50,
+     "mm": 2.6,
+     "at": [
+      "L x0.06 y0.07 z1.50: 17",
+      "L x0.05 y0.07 z1.50: 15"
+     ]
+    },
+    "SH_ScarfEnds/SH_CollarFur": {
+     "pairs": 139,
+     "mm": 6.5,
+     "at": [
+      "L x0.05 y0.07 z1.50: 31",
+      "L x0.04 y0.07 z1.49: 19"
+     ]
+    }
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.76,
+     1.25,
+     1.36
+    ],
+    "SH_ScarfKnot": [
+     0.98,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.87,
+     1.22,
+     1.52
+    ]
+   },
+   "stretch_at": {
+    "SH_ScarfBand": [
+     "R x0.02 y0.04 z1.56: 7",
+     "L x0.03 y0.04 z1.55: 3"
+    ],
+    "SH_ScarfEnds": [
+     "L x0.05 y0.08 z1.49: 8",
+     "mid x0.00 y0.05 z1.53: 4"
+    ]
+   }
+  },
+  "corpse-6.41": {
+   "between": {
+    "SH_ScarfEnds/SH_Collar": {
+     "pairs": 50,
+     "mm": 2.7,
+     "at": [
+      "L x0.06 y0.07 z1.50: 18",
+      "L x0.05 y0.07 z1.50: 15"
+     ]
+    },
+    "SH_ScarfEnds/SH_CollarFur": {
+     "pairs": 136,
+     "mm": 6.7,
+     "at": [
+      "L x0.05 y0.07 z1.50: 30",
+      "L x0.04 y0.07 z1.49: 17"
+     ]
+    }
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.77,
+     1.25,
+     1.35
+    ],
+    "SH_ScarfKnot": [
+     0.98,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.88,
+     1.21,
+     1.51
+    ]
+   },
+   "stretch_at": {
+    "SH_ScarfBand": [
+     "R x0.02 y0.04 z1.56: 8",
+     "L x0.03 y0.03 z1.56: 2"
+    ],
+    "SH_ScarfEnds": [
+     "L x0.05 y0.08 z1.49: 9",
+     "mid x0.00 y0.05 z1.53: 3"
+    ]
+   }
+  },
+  "corpse-6.71": {
+   "between": {
+    "SH_ScarfEnds/SH_Collar": {
+     "pairs": 54,
+     "mm": 4.1,
+     "at": [
+      "L x0.05 y0.07 z1.50: 15",
+      "L x0.06 y0.07 z1.50: 15"
+     ]
+    },
+    "SH_ScarfEnds/SH_CollarFur": {
+     "pairs": 138,
+     "mm": 6.5,
+     "at": [
+      "L x0.05 y0.07 z1.50: 35",
+      "L x0.06 y0.08 z1.49: 17"
+     ]
+    }
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.76,
+     1.26,
+     1.37
+    ],
+    "SH_ScarfKnot": [
+     0.98,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.88,
+     1.24,
+     1.52
+    ]
+   },
+   "stretch_at": {
+    "SH_ScarfBand": [
+     "R x0.02 y0.04 z1.56: 7",
+     "L x0.03 y0.03 z1.56: 2"
+    ],
+    "SH_ScarfEnds": [
+     "L x0.05 y0.08 z1.49: 8",
+     "L x0.06 y0.08 z1.49: 4"
+    ]
+   }
+  },
+  "corpse-7.02": {
+   "between": {
+    "SH_ScarfEnds/SH_Collar": {
+     "pairs": 50,
+     "mm": 2.7,
+     "at": [
+      "L x0.06 y0.07 z1.50: 17",
+      "L x0.05 y0.07 z1.50: 14"
+     ]
+    },
+    "SH_ScarfEnds/SH_CollarFur": {
+     "pairs": 130,
+     "mm": 6.9,
+     "at": [
+      "L x0.05 y0.07 z1.50: 32",
+      "L x0.04 y0.07 z1.49: 16"
+     ]
+    }
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.78,
+     1.24,
+     1.34
+    ],
+    "SH_ScarfKnot": [
+     0.98,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.88,
+     1.21,
+     1.48
+    ]
+   },
+   "stretch_at": {
+    "SH_ScarfBand": [
+     "R x0.02 y0.04 z1.56: 8",
+     "L x0.03 y0.03 z1.56: 2"
+    ],
+    "SH_ScarfEnds": [
+     "L x0.05 y0.08 z1.49: 8",
+     "L x0.06 y0.08 z1.49: 3"
+    ]
+   }
+  },
+  "corpse-7.32": {
+   "between": {
+    "SH_ScarfEnds/SH_Collar": {
+     "pairs": 50,
+     "mm": 2.6,
+     "at": [
+      "L x0.06 y0.07 z1.50: 17",
+      "L x0.05 y0.07 z1.50: 15"
+     ]
+    },
+    "SH_ScarfEnds/SH_CollarFur": {
+     "pairs": 135,
+     "mm": 6.4,
+     "at": [
+      "L x0.05 y0.07 z1.50: 32",
+      "L x0.04 y0.07 z1.49: 17"
+     ]
+    }
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.77,
+     1.27,
+     1.37
+    ],
+    "SH_ScarfKnot": [
+     0.98,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.88,
+     1.25,
+     1.51
+    ]
+   },
+   "stretch_at": {
+    "SH_ScarfBand": [
+     "mid x0.00 y-0.08 z1.58: 6",
+     "R x0.01 y-0.08 z1.58: 3"
+    ],
+    "SH_ScarfEnds": [
+     "L x0.05 y0.08 z1.49: 7",
+     "L x0.06 y0.08 z1.49: 5"
+    ]
+   }
+  },
+  "corpse-7.63": {
+   "between": {
+    "SH_ScarfEnds/SH_Collar": {
+     "pairs": 52,
+     "mm": 3.5,
+     "at": [
+      "L x0.06 y0.07 z1.50: 18",
+      "L x0.05 y0.07 z1.50: 15"
+     ]
+    },
+    "SH_ScarfEnds/SH_CollarFur": {
+     "pairs": 139,
+     "mm": 6.4,
+     "at": [
+      "L x0.05 y0.07 z1.50: 34",
+      "L x0.04 y0.07 z1.49: 17"
+     ]
+    }
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.77,
+     1.28,
+     1.39
+    ],
+    "SH_ScarfKnot": [
+     0.98,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.88,
+     1.28,
+     1.52
+    ]
+   },
+   "stretch_at": {
+    "SH_ScarfBand": [
+     "mid x0.00 y-0.08 z1.58: 6",
+     "R x0.02 y-0.07 z1.58: 3"
+    ],
+    "SH_ScarfEnds": [
+     "L x0.05 y0.08 z1.49: 6",
+     "L x0.06 y0.08 z1.49: 5"
+    ]
+   }
+  },
+  "corpse-7.93": {
+   "between": {
+    "SH_ScarfEnds/SH_Collar": {
+     "pairs": 36,
+     "mm": 2.5,
+     "at": [
+      "L x0.06 y0.07 z1.50: 16",
+      "L x0.05 y0.07 z1.50: 14"
+     ]
+    },
+    "SH_ScarfEnds/SH_CollarFur": {
+     "pairs": 117,
+     "mm": 7.4,
+     "at": [
+      "L x0.05 y0.07 z1.50: 26",
+      "R x0.05 y0.07 z1.50: 19"
+     ]
+    }
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.8,
+     1.23,
+     1.35
+    ],
+    "SH_ScarfKnot": [
+     0.99,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.87,
+     1.16,
+     1.47
+    ]
+   },
+   "stretch_at": {
+    "SH_ScarfBand": [
+     "L x0.03 y0.03 z1.56: 3",
+     "L x0.04 y0.03 z1.56: 3"
+    ],
+    "SH_ScarfEnds": [
+     "mid x0.00 y0.05 z1.53: 7",
+     "R x0.05 y0.08 z1.49: 3"
+    ]
+   }
+  },
+  "corpse-8.24": {
+   "between": {
+    "SH_ScarfEnds/SH_CollarFur": {
+     "pairs": 58,
+     "mm": 2.5,
+     "at": [
+      "L x0.06 y0.07 z1.50: 25",
+      "L x0.05 y0.07 z1.50: 16"
+     ]
+    }
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.83,
+     1.19,
+     1.31
+    ],
+    "SH_ScarfKnot": [
+     0.99,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.89,
+     1.08,
+     1.35
+    ]
+   },
+   "stretch_at": {
+    "SH_ScarfBand": [
+     "L x0.07 y-0.02 z1.57: 4",
+     "L x0.07 y-0.01 z1.57: 2"
+    ],
+    "SH_ScarfEnds": [
+     "mid x0.00 y0.05 z1.53: 4",
+     "L x0.05 y0.08 z1.49: 3"
+    ]
+   }
+  },
+  "corpse-8.54": {
+   "between": {
+    "SH_ScarfEnds/SH_CollarFur": {
+     "pairs": 48,
+     "mm": 3.9,
+     "at": [
+      "L x0.06 y0.07 z1.50: 20",
+      "L x0.05 y0.07 z1.50: 12"
+     ]
+    }
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.88,
+     1.15,
+     1.22
+    ],
+    "SH_ScarfKnot": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.92,
+     1.05,
+     1.22
+    ]
+   }
+  },
+  "corpse-8.85": {
+   "self": {
+    "SH_ScarfEnds": {
+     "pairs": 3,
+     "at": [
+      "L x0.02 y0.05 z1.53: 2",
+      "L x0.01 y0.05 z1.53: 1"
+     ]
+    }
+   },
+   "between": {
+    "SH_ScarfEnds/SH_CollarFur": {
+     "pairs": 2,
+     "mm": 0.8,
+     "at": [
+      "L x0.05 y0.07 z1.50: 2"
+     ]
+    }
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.91,
+     1.13,
+     1.19
+    ],
+    "SH_ScarfKnot": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.93,
+     1.04,
+     1.22
+    ]
+   }
+  },
+  "corpse-9.15": {
+   "between": {
+    "SH_ScarfEnds/SH_CollarFur": {
+     "pairs": 3,
+     "mm": 2.0,
+     "at": [
+      "L x0.05 y0.07 z1.50: 2",
+      "L x0.06 y0.07 z1.50: 1"
+     ]
+    }
+   },
+   "head_body": {
+    "pairs": 1,
+    "mm": 0.0,
+    "at": [
+     "R x0.01 y-0.06 z1.57: 1"
+    ]
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.92,
+     1.14,
+     1.19
+    ],
+    "SH_ScarfKnot": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.93,
+     1.03,
+     1.14
+    ]
+   }
+  },
+  "corpse-9.46": {
+   "between": {
+    "SH_ScarfEnds/SH_CollarFur": {
+     "pairs": 2,
+     "mm": 2.5,
+     "at": [
+      "L x0.06 y0.07 z1.50: 2"
+     ]
+    }
+   },
+   "head_body": {
+    "pairs": 1,
+    "mm": 0.0,
+    "at": [
+     "R x0.01 y-0.06 z1.57: 1"
+    ]
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.93,
+     1.14,
+     1.2
+    ],
+    "SH_ScarfKnot": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.94,
+     1.03,
+     1.11
+    ]
+   }
+  },
+  "corpse-9.76": {
+   "between": {
+    "SH_ScarfEnds/SH_CollarFur": {
+     "pairs": 2,
+     "mm": 2.6,
+     "at": [
+      "L x0.06 y0.07 z1.50: 2"
+     ]
+    }
+   },
+   "head_body": {
+    "pairs": 1,
+    "mm": 0.0,
+    "at": [
+     "R x0.01 y-0.06 z1.57: 1"
+    ]
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.93,
+     1.14,
+     1.2
+    ],
+    "SH_ScarfKnot": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.93,
+     1.03,
+     1.11
+    ]
+   }
+  },
+  "corpse-10.07": {
+   "head_body": {
+    "pairs": 1,
+    "mm": 0.0,
+    "at": [
+     "R x0.01 y-0.06 z1.57: 1"
+    ]
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.93,
+     1.14,
+     1.2
+    ],
+    "SH_ScarfKnot": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.94,
+     1.03,
+     1.1
+    ]
+   }
+  },
+  "corpse-10.37": {
+   "head_body": {
+    "pairs": 1,
+    "mm": 0.0,
+    "at": [
+     "R x0.01 y-0.06 z1.57: 1"
+    ]
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.93,
+     1.14,
+     1.2
+    ],
+    "SH_ScarfKnot": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.94,
+     1.03,
+     1.09
+    ]
+   }
+  },
+  "corpse-10.68": {
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.92,
+     1.12,
+     1.18
+    ],
+    "SH_ScarfKnot": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.93,
+     1.03,
+     1.11
+    ]
+   }
+  },
+  "corpse-10.98": {
+   "head_body": {
+    "pairs": 1,
+    "mm": 0.0,
+    "at": [
+     "R x0.01 y-0.06 z1.57: 1"
+    ]
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.92,
+     1.14,
+     1.19
+    ],
+    "SH_ScarfKnot": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.93,
+     1.02,
+     1.09
+    ]
+   }
+  },
+  "corpse-11.29": {
+   "head_body": {
+    "pairs": 1,
+    "mm": 0.0,
+    "at": [
+     "R x0.01 y-0.06 z1.57: 1"
+    ]
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.92,
+     1.15,
+     1.21
+    ],
+    "SH_ScarfKnot": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.93,
+     1.03,
+     1.08
+    ]
+   }
+  },
+  "corpse-11.59": {
+   "head_body": {
+    "pairs": 1,
+    "mm": 0.0,
+    "at": [
+     "R x0.01 y-0.06 z1.57: 1"
+    ]
+   },
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.94,
+     1.15,
+     1.21
+    ],
+    "SH_ScarfKnot": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.94,
+     1.02,
+     1.09
+    ]
+   }
+  },
+  "corpse-11.90": {
+   "stretch_p1_p99_max": {
+    "SH_ScarfBand": [
+     0.94,
+     1.14,
+     1.21
+    ],
+    "SH_ScarfKnot": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "SH_ScarfEnds": [
+     0.94,
+     1.02,
+     1.13
+    ]
+   }
+  }
+ }
+}

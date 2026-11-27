@@ -58,7 +58,7 @@ Go one stage at a time and show the result.
 **1. Character.** Decide whose body the outfit sits on:
 - A human-shaped origin on Body Type 1 (Shadowheart, a half-elf) uses the HUM_F reference body and
   the outfit's `HUM_F.glb`.
-- Karlach uses her own tiefling Body Type 2 body (`TIF_FS_NKD_Body_A`), tail and body metalwork, with
+- Karlach uses her own tiefling Body Type 3 body (`TIF_FS_NKD_Body_A`), tail and body metalwork, with
   the outfit's `HUM_FS.glb`.
 - The user's own character: read the save (stage 2) for race, body type, head, hair, colours and
   makeup.

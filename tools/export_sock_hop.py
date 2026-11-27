@@ -4,8 +4,8 @@ Copied from tools/export_y2k.py; the cloth mesh as tools/export_dorothy.py flags
 joined with one material and exported from a scene holding only the item's meshes and the Armature (references/blender-recipes.md
 section 4). The workbench is never saved.
 
-- **Five meshes**, Body, Skirt, Skin, Fur, then Skirt_Proxy (the visual's ObjectIDs end in that order; a proxy goes after
-  every drawn mesh, or the game gives the drawn meshes after it the wrong material, as 1.0.0.14's thigh skin showed):
+- **Six meshes**, Body, Skirt, Skin, Fur, Scarf, then Skirt_Proxy (the visual's ObjectIDs end in that order; a proxy goes
+  after every drawn mesh, or the game gives the drawn meshes after it the wrong material, as 1.0.0.14's thigh skin showed):
   - Body: the top, the collar, the belt, the buckle and the bloomers, skinned (tools/skin_sock_hop_dress.py);
   - Skirt: the skirt and its inside, the petticoat (stage 3d, wound inward), flagged Cloth, its colour attribute Col as COLOR_0
     (red 1 where the game simulates, 0 held, as B1 was painted; tools/create_sock_hop_skirt.py). Its settings, art/cloth.json,
@@ -20,7 +20,11 @@ section 4). The workbench is never saved.
   - Skin: the body's own thighs below the bloomers' edge, drawn with the character's skin (art/material.json skin_suffix);
   - Fur: the collar's fur cards (tools/create_sock_hop_collar_fur.py), with their own custom normals (the collar's under each
     vertex), apart from Body so joining doesn't touch the other pieces' normals. They share one sprite's UVs, each tent laid
-    out whole, so the UV gate holds for them too.
+    out whole, so the UV gate holds for them too;
+  - Scarf: the neck scarf's band, knot and ends (tools/create_sock_hop_scarf.py, skin_sock_hop_scarf.py; uv_sock_hop_dress.py
+    --scarf). Every part of it is closed, with its own thickness (the band 7 mm, the ends up to 7 mm), so the dress's one-sided
+    shader draws it from every side. In 1.0.0.25 each end was one sheet and got a back here (BACK, add_back: the same faces
+    wound the other way, on the same places, added after the UV winding gate); the user found it "a thin piece of paper".
 - The piece lists together must match the item's collection, SH_DressItem, or the export refuses.
 - Every piece but the thigh skin is laid out whole (tools/uv_sock_hop_dress.py), so no exported triangle may be folded in its UV island or wound
   against its side. The thigh skin takes the body's own UVs here, face by face from the body's faces at the same places: the
@@ -85,7 +89,11 @@ PETTICOAT_INSET = 0.003         # m [mine]: well past a weld tolerance, small be
 INSET_BELOW_Z = 1.198           # m: the skirt's first row out from under the belt (OUT_Z 1.197, tools/create_sock_hop_skirt.py)
                                 # and every row below it; the waistband rows above it lie between the top and the belt
 MESHES = [("Body", ["SH_Top", "SH_Collar", "SH_Belt", "SH_Buckle", "SH_Bloomers"]), ("Skirt", ["SH_Skirt"]), ("Skin", ["SH_Thigh_Skin"]),
-          ("Fur", ["SH_CollarFur"])]
+          ("Fur", ["SH_CollarFur"]), ("Scarf", ["SH_ScarfBand", "SH_ScarfKnot", "SH_ScarfEnds"])]
+BACK = {}                       # {mesh: SH_Region of one-sheet faces that get a back}. The scarf's ends had one (122, 123) in
+                                # 1.0.0.25; since 1.0.0.26 they are closed pieces with their own thickness, and need none
+BACK_INSET = 0.0                # m: on the front's places. 0.2 mm behind crossed the front at each end's landing crease (12
+                                # triangle pairs); faces sharing their places draw cleanly in game (the petticoat under the belt)
 CLOTH = {"Skirt"}
 FIRST_FREE = 0.020              # m: the first free row lies this far under each column's held edge (SH_Held; create_sock_hop_skirt.py)
 GRADE_START = 0.25              # the proxy's red at the first free row: where the game's drawn meshes start
@@ -213,10 +221,34 @@ def build(module, suffix, pieces, material, ramp=None):
         print(f"OUT {joined.name}: the body's UV layout, not gated")
     elif folded or against_side:
         raise RuntimeError(f"{joined.name}: {folded} UV triangles folded, {against_side} wound against their side; every piece is laid out whole")
+    if suffix in BACK:
+        add_back(joined, BACK[suffix])
     built = [(suffix, joined)]
     if suffix in PROXY:
         built.append((suffix + "_Proxy", make_proxy(joined, PROXY[suffix], ramp)))
     return built
+
+
+def add_back(obj, tags):
+    """Give the faces tagged `tags` a back: a copy wound the other way, BACK_INSET behind along the front's vertex normals,
+    with the front's weights, UVs and tags (bmesh duplicate keeps every layer)."""
+    me = obj.data
+    bm = bmesh.new()
+    bm.from_mesh(me)
+    bm.normal_update()
+    layer = bm.faces.layers.int["SH_Region"]
+    front = [f for f in bm.faces if f[layer] in tags]
+    normal = {v: v.normal.copy() for f in front for v in f.verts}
+    dup = bmesh.ops.duplicate(bm, geom=front)
+    vmap = dup["vert_map"]
+    for v, n in normal.items():
+        vmap[v].co -= n * BACK_INSET
+    faces = [g for g in dup["geom"] if isinstance(g, bmesh.types.BMFace)]
+    bmesh.ops.reverse_faces(bm, faces=faces, flip_multires=False)
+    bm.to_mesh(me)
+    bm.free()
+    me.update()
+    print(f"OUT {obj.name}: {len(faces)} back faces on SH_Region {sorted(tags)}, {1000 * BACK_INSET:.1f} mm behind")
 
 
 def make_proxy(visible, tag, ramp=None):

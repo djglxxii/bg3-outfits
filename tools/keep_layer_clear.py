@@ -1,5 +1,5 @@
 """Keep a layer's clearance over a piece that was rebuilt after the refit: the vest over a corset laid out again
-on Body Type 2 (create_dorothy_corset.py --body --keep-mesh; body-type-2-plan.md §13).
+on Body Type 3 (create_dorothy_corset.py --body --keep-mesh; body-type-2-plan.md §13).
 
 The plan's rule: each layer keeps its Body Type 1 gap over the one below. This is the refit's own clearance
 push (refit_to_body.keep_clearance) with the rebuilt piece as the surface below: every layer vertex within NEAR
@@ -21,7 +21,7 @@ Body Type 1 gaps over the vest.
 
 --halves=<piece> keeps a mirror-symmetric piece's two halves apart instead (stage D, 2026-11-20): every vertex
 within SELF_NEAR of the other half on the source keeps its source gap to it, up to SELF_CAP. The refit carried
-the shorts' crotch onto Body Type 2's fuller thighs, which squeezed the leg panels beside the crotch seam
+the shorts' crotch onto Body Type 3's fuller thighs, which squeezed the leg panels beside the crotch seam
 toward the midline: the closest gap between the halves went from 4.17 mm to 0.88, and the panels crossed each
 other there in pelvis-twist and contrapposto. The push is along x, away from the midline: each half takes half
 of the deficit, as a Gaussian mean (sigma) over the piece symmetric in x, and in passes. Seam vertices (on the

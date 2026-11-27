@@ -9,7 +9,8 @@
   "skirt": 1.0,
   "petticoat": 0.5,
   "bloomers": 0.5,
-  "badge": 4.0
+  "badge": 4.0,
+  "scarf": 1.0
  },
  "pieces": {
   "SH_Top": {
@@ -122,6 +123,107 @@
    "islands": 3,
    "unflip_moves": 14,
    "flipped_after": 0
+  },
+  "SH_ScarfBand": {
+   "inner_cut": {
+    "edges": 128,
+    "facing_neck": 0.97,
+    "at": [
+     0.0077,
+     0.0413,
+     1.5505
+    ]
+   },
+   "strip": {
+    "rows": 128,
+    "columns": 22,
+    "length_mm": 384,
+    "width_mm": 89.9,
+    "along_ratio": [
+     0.905,
+     1.117
+    ],
+    "across_ratio": [
+     0.554,
+     1.256
+    ]
+   },
+   "islands": 1,
+   "placed": [
+    {
+     "faces": 2816,
+     "turn": 0,
+     "corner_px": [
+      364,
+      2196
+     ],
+     "size_px": [
+      224.6,
+      959.7
+     ]
+    }
+   ],
+   "unflip_moves": 0,
+   "flipped_after": 0
+  },
+  "SH_ScarfKnot": {
+   "oriented": {
+    "rotated": 0,
+    "kept": 1
+   },
+   "islands": 1,
+   "placed": [
+    {
+     "faces": 264,
+     "turn": 0,
+     "corner_px": [
+      2476,
+      28
+     ],
+     "size_px": [
+      74.5,
+      149.4
+     ]
+    }
+   ],
+   "unflip_moves": 0,
+   "flipped_after": 0
+  },
+  "SH_ScarfEnds": {
+   "back_cut_edges": 65,
+   "oriented": {
+    "rotated": 2,
+    "kept": 0
+   },
+   "islands": 2,
+   "placed": [
+    {
+     "faces": 792,
+     "turn": 0,
+     "corner_px": [
+      3880,
+      28
+     ],
+     "size_px": [
+      179.6,
+      250.1
+     ]
+    },
+    {
+     "faces": 768,
+     "turn": 0,
+     "corner_px": [
+      3880,
+      304
+     ],
+     "size_px": [
+      186.8,
+      204.7
+     ]
+    }
+   ],
+   "unflip_moves": 3,
+   "flipped_after": 0
   }
  },
  "groups": {
@@ -172,9 +274,15 @@
    "texels_per_m": 1249,
    "face_density_p5": 0.94,
    "face_density_p95": 1.1
+  },
+  "scarf": {
+   "area_cm2": 378.0,
+   "texels_per_m": 2721,
+   "face_density_p5": 0.68,
+   "face_density_p95": 1.32
   }
  },
- "fill_percent": 60.3,
+ "fill_percent": 62.0,
  "left_overlap_cells": 0,
  "zero_area_faces": 0,
  "flipped_faces_left": 0,
@@ -182,7 +290,44 @@
  "flipped_right": 0,
  "loops_outside_0_1": 0,
  "overlap_pairs": [],
- "stretched_islands": [],
+ "stretched_islands": [
+  {
+   "piece": "ScarfBand",
+   "group": "scarf",
+   "faces": 2816,
+   "centre_mm": [
+    0,
+    -20,
+    1565
+   ],
+   "min": 0.81,
+   "max": 1.83
+  },
+  {
+   "piece": "ScarfEnds",
+   "group": "scarf",
+   "faces": 768,
+   "centre_mm": [
+    -26,
+    61,
+    1512
+   ],
+   "min": 0.37,
+   "max": 1.57
+  },
+  {
+   "piece": "ScarfEnds",
+   "group": "scarf",
+   "faces": 792,
+   "centre_mm": [
+    35,
+    63,
+    1511
+   ],
+   "min": 0.34,
+   "max": 3.02
+  }
+ ],
  "pack": {
   "islands": 67,
   "outline_triangles": 4048,
@@ -215,5 +360,66 @@
   ],
   "middle_z_mm": 1235.3,
   "rest_unchanged": true
+ },
+ "scarf": {
+  "texels_per_m_target": 2498,
+  "rest_unchanged": true,
+  "islands": {
+   "SH_ScarfBand": [
+    {
+     "faces": 2816,
+     "turn": 0,
+     "corner_px": [
+      364,
+      2196
+     ],
+     "size_px": [
+      224.6,
+      959.7
+     ]
+    }
+   ],
+   "SH_ScarfKnot": [
+    {
+     "faces": 264,
+     "turn": 0,
+     "corner_px": [
+      2476,
+      28
+     ],
+     "size_px": [
+      74.5,
+      149.4
+     ]
+    }
+   ],
+   "SH_ScarfEnds": [
+    {
+     "faces": 792,
+     "turn": 0,
+     "corner_px": [
+      3880,
+      28
+     ],
+     "size_px": [
+      179.6,
+      250.1
+     ]
+    },
+    {
+     "faces": 768,
+     "turn": 0,
+     "corner_px": [
+      3880,
+      304
+     ],
+     "size_px": [
+      186.8,
+      204.7
+     ]
+    }
+   ]
+  },
+  "note": "the band is laid at its widest line, the open cloth; it is denser toward the knot, where it gathers (its stretched_islands entry, by design). The ends are closed pieces unwrapped angle-based (minimum stretch flipped 4 triangles by the cut); their extremes are small faces: the inner rim just under the knot (to 3.3x) and the last 2 mm of each tip (0.37x)"
  }
 }

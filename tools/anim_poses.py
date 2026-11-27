@@ -1,4 +1,4 @@
-"""Test poses from the game's own animations (Derethee Body Type 2, 2026-11-20).
+"""Test poses from the game's own animations (Derethee Body Type 3, 2026-11-20).
 
 The synthetic gait poses in check_garment.py bend the knee 35° (walk) and 60° (stride). BG3's run loops bend it
 95-101° and the sprint 117°, so a garment that passes them can still clip in game. This module samples a vanilla

@@ -37,7 +37,7 @@ only it and the Armature (recipes §4). The workbench is never saved.
   blender.cmd --background reference/game/workbench/dorothy.blend --python-exit-code 1
       --python tools/export_dorothy.py -- [--item outfit|boots|redboots] [--body HUM_F]
 
-- Other bodies (Body Type 2 plan, stage F, 2026-11-20): `--body HUM_FS` on the Body Type 2 workbench
+- Other bodies (Body Type 3 plan, stage F, 2026-11-20): `--body HUM_FS` on the Body Type 3 workbench
   (dorothy-fs.blend, tools/refit_to_body.py) writes art/mesh/HUM_FS.glb with HUM_FS_ARM_<Module>_Body (and
   _Ribbons), root model HUM_FS_<Module>_Rig, and its checks to review/export-check-HUM_FS.json (and
   -cloth-HUM_FS). The refit keeps every mesh and UV, so the same textures serve both bodies.
@@ -48,7 +48,7 @@ only it and the Armature (recipes §4). The workbench is never saved.
   The dwarf (dwarf plan, stage F, 2026-11-23): `--body DWR_F` on dorothy-dwr.blend; her lace-ups were cleared at
   stage B, and the tool finds nothing more to do.
   The half-orc (half-orc plan, stage F, 2026-11-23): `--item outfit --body HRC_F` on dorothy-hrc.blend; she wears
-  Body Type 2's boots (plan answer 2 (a)), so only the clothes have an HRC_F mesh. Her clothes have no Cloth mesh:
+  Body Type 3's boots (plan answer 2 (a)), so only the clothes have an HRC_F mesh. Her clothes have no Cloth mesh:
   the shoulder bows' tails stay in the joined mesh, skinned, as the thigh tails do. Her own vanilla collider set
   (HRC_F_NKD_Body_ClothCollider) has 117 mm spheres at the shoulders, which the game applies to a mod's cloth, and
   in the cloth preview they threw the tails out (plan stage E). Her corset's outer cups were raised 12 mm at stage G

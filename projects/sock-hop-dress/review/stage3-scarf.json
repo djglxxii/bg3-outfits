@@ -1,0 +1,129 @@
+{
+ "ends": "midfur",
+ "triangles": {
+  "band": 5632,
+  "knot": 528,
+  "ends": 3072
+ },
+ "triangles_total": 9232,
+ "tidy": {
+  "band": [
+   22,
+   0
+  ],
+  "knot": [
+   23,
+   0
+  ],
+  "ends": [
+   0,
+   0
+  ]
+ },
+ "self_crossings": {
+  "SH_ScarfBand": 0,
+  "SH_ScarfKnot": 0,
+  "SH_ScarfEnds": 0
+ },
+ "pair_crossings": {},
+ "crossings_with_body_and_dress": {},
+ "min_offset_mm_band_knot_per_head": {
+  "ELF_F_A": 1.36,
+  "ELF_F_B": 1.36,
+  "ELF_F_C": 1.36,
+  "ELF_F_D": 1.36,
+  "ELF_F_E": 1.36,
+  "ELF_F_F": 1.36,
+  "ELF_F_G": 1.36,
+  "ELF_F_H": 1.36,
+  "HEL_F_A": 1.36,
+  "HEL_F_B": 1.36,
+  "HEL_F_C": 1.36,
+  "HEL_F_D": 1.36,
+  "HEL_F_E": 1.36,
+  "HEL_F_F": 1.36,
+  "HEL_F_G": 1.36,
+  "HUM_F_B": 1.36,
+  "HUM_F_C": 1.36,
+  "HUM_F_D": 1.36,
+  "HUM_F_E": 1.36,
+  "HUM_F_F": 1.36,
+  "HUM_F_G": 1.36,
+  "HUM_F_H": 1.36,
+  "HUM_F_I": 1.36,
+  "HUM_F_J": 1.36,
+  "HUM_F_K": 1.36,
+  "TIF_F_A": 1.36,
+  "TIF_F_B": 1.36,
+  "TIF_F_C": 1.36,
+  "TIF_F_D": 1.36,
+  "TIF_F_E": 1.36,
+  "TIF_F_F": 1.36
+ },
+ "ends_min_distance_to_fur_mm": 0.68,
+ "knot": {
+  "centre_y": 0.0448,
+  "centre_z": 1.546,
+  "width_mm": 24.0,
+  "height_mm": 22.7,
+  "depth_mm": 20.0
+ },
+ "band": {
+  "z_back": [
+   1.5522,
+   1.5898
+  ],
+  "a_knot_deg": 9.5,
+  "a_in_deg": 6.3
+ },
+ "end_info": {
+  "end_r": {
+   "tip": [
+    -50.4,
+    1.4869
+   ],
+   "scale": 0.707,
+   "widest_mm": 36.9,
+   "drop_mm": 47.6,
+   "rows": 32,
+   "span_deg": [
+    39.3,
+    39.2,
+    39.2
+   ],
+   "lands_z": [
+    1.4885,
+    1.4875,
+    1.4875
+   ],
+   "thick_mm": {
+    "mid": 7.0,
+    "edge": 3.5
+   }
+  },
+  "end_l": {
+   "tip": [
+    53.3,
+    1.4841
+   ],
+   "scale": 0.748,
+   "widest_mm": 38.2,
+   "drop_mm": 50.4,
+   "rows": 33,
+   "span_deg": [
+    39.9,
+    40.3,
+    39.9
+   ],
+   "lands_z": [
+    1.485,
+    1.488,
+    1.485
+   ],
+   "thick_mm": {
+    "mid": 7.0,
+    "edge": 3.5
+   }
+  }
+ }
+}

@@ -417,7 +417,7 @@ def build_assets(project: Path, m: dict, src: Path, scratch: Path, found: dict) 
     collider_bank = None
     # Bodies that read the same texture file share one DDS and one texture resource, named after the first
     # body to use it (RACES order), so a body refitted on one UV layout adds no texture weight to the pak and
-    # the first body's names and IDs stay as a one-body build makes them (Derethee Body Type 2, 2026-11-20).
+    # the first body's names and IDs stay as a one-body build makes them (Derethee Body Type 3, 2026-11-20).
     shared_textures: dict[tuple[Path, str], str] = {}
     if authored["colors"]:
         region = ET.SubElement(material_doc, "region", id="MaterialPresetBank")

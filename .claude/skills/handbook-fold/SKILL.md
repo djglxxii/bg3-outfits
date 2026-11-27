@@ -63,7 +63,7 @@ the numbers, the link. Leave outfit names and body names out of the rule itself.
 
 | Handbook entry (as found) | Rule as folded |
 | --- | --- |
-| "Body Type 2's deltoid stood 11.6 mm out of its fitted shoulder sphere…" | Size a collider from the moving limb, not the resting one. |
+| "Body Type 3's deltoid stood 11.6 mm out of its fitted shoulder sphere…" | Size a collider from the moving limb, not the resting one. |
 | "The pose check's walk and stride bend the knee 35° and 60°. BG3's run loops bend it 95–101°…" | Test with the game's own motion; the synthetic poses under-bend joints. |
 | "Copying Body Type 1's tested garment weights into the crotch zone…" | Weights come from the body wearing the piece. |
 | "The user judges a garment by the form it should show…" | Review a garment against the form it should show, not only against defects. |
@@ -133,7 +133,7 @@ refuses a key that matches no title or several. Run `list` afterwards: if anothe
 entries meanwhile, they must still be there.
 
 Status forms: `folded into the skill's references/skinning.md ("Cloth parts") and references/failure-modes.md (2026-11-20)`;
-`folded into docs/outfit-art-workflow.md ("Body Type 2 (HUM_FS) against HUM_F") (2026-11-20)`.
+`folded into docs/outfit-art-workflow.md ("Body Type 3 (HUM_FS) against HUM_F") (2026-11-20)`.
 An entry with no general rule in it (a tool's option already in its docstring, a dead end with nothing
 to import) closes as `nothing to fold: <why> (2026-11-22)`, which `list` also counts as done.
 

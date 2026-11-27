@@ -101,10 +101,10 @@ slot too (§10 Q1). Out of scope: hair, makeup and the hoop earrings.
 
 - **First:** HUM_F (Body Type 1), with a fitted mesh. Through the parent's race map it's also worn by
   female elves, half-elves, drow and tieflings [doc, Derethee 1.0.0.26–28].
-- **Later, on request:** Body Type 2, gnome and halfling females, each refitted from the HUM_F
+- **Later, on request:** Body Type 3, gnome and halfling females, each refitted from the HUM_F
   topology so one texture set serves all, as Derethee did (`other-bodies.md`). The sheet's figure is
-  very muscular, nearer Body Type 2 than Body Type 1. The cut lines read the same on either body.
-- **Unfitted bodies** show the parent's vanilla camp clothes. A female half-orc would get Body Type 2's
+  very muscular, nearer Body Type 3 than Body Type 1. The cut lines read the same on either body.
+- **Unfitted bodies** show the parent's vanilla camp clothes. A female half-orc would get Body Type 3's
   mesh once it exists, and that is known to clip [doc].
 
 ## 4. What the sheet shows
@@ -304,7 +304,7 @@ What I checked today, so the later plan starts from facts:
 
 1. **Camp clothes.** *Default:* camp body and camp shoes, no AC, like Derethee.
    - Alternative: armour, with a verified combat parent.
-2. **Bodies.** *Default:* HUM_F now; Body Type 2, gnome and halfling later on request.
+2. **Bodies.** *Default:* HUM_F now; Body Type 3, gnome and halfling later on request.
 3. **Order.** *Default:* the leotard through build and an in-game look, then the footwear. Spandex is
    the riskiest look, and that's where Neon failed.
    - Alternative: both items through each stage together.

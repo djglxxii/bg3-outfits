@@ -1,6 +1,6 @@
 # Derethee Outfit: mod.io listing
 
-**Published as 1.0.0.31 on 2026-11-20. The 1.1 update (Body Type 2, female gnomes, halflings,
+**Published as 1.0.0.31 on 2026-11-20. The 1.1 update (Body Type 3, female gnomes, halflings,
 dwarves and half-orcs) is a draft for the user's review; it waits for githyanki (the user,
 2026-11-23).** The model is Bagception's listing
 (`C:\src\Bagception\docs\publishing\modio-description.md`) and More Hirelings 2's
@@ -37,12 +37,12 @@ Keep all of them in every update.
   read there 2026-11-22, **Dwarf** 2026-11-23, **Half-Orc** on the race filter 2026-11-24):
   - Type: **Equipment**
   - Equipment: **Armor**
-  - Character Customisation: **Body Type 1**, **Body Type 2** (from 1.1)
+  - Character Customisation: **Body Type 1**, **Body Type 3** (from 1.1)
   - Races: **Human**, **Elf**, **Half-Elf**, **Drow**, **Tiefling**, **Gnome**, **Halfling**,
     **Dwarf**, **Half-Orc** (the last four from 1.1).
     - Female half-orcs, 1.1.0.23: a new female half-orc was checked in game (2026-11-24) after
       two fixes (the race map, 1.1.0.20; the neckline over her painted areola, 1.1.0.22).
-      `Half-Orc Female` is one equipment race. She wears the clothes' own fit and the Body Type 2
+      `Half-Orc Female` is one equipment race. She wears the clothes' own fit and the Body Type 3
       boots. Male half-orcs wear the game's standard camp clothes.
     - Female dwarves, 1.1.0.15: a female dwarf was checked in game (2026-11-23), with every
       other fitted race re-checked on the same build. `EquipmentRaces.lsx` has one Dwarf Female
@@ -58,7 +58,7 @@ Keep all of them in every update.
       game's standard camp clothes.
     - Body Type 1: female humans, elves and tieflings were checked in game on 1.0.0.26, and a
       female half-elf (Shadowheart) on 1.0.0.28. Drow share the elves' equipment race.
-    - Body Type 2, 1.1.0.3: a drow and Karlach (a tiefling) were checked in game. Human,
+    - Body Type 3, 1.1.0.3: a drow and Karlach (a tiefling) were checked in game. Human,
       elf and half-elf player templates name the same Human Strong Female body directly,
       as the drow's does, so they are inferred until seen (review question 8).
   - Languages: **English**
@@ -68,7 +68,7 @@ Keep all of them in every update.
 
 What the in-game Mod Manager shows, from `meta.lsx`. More Hirelings 2 keeps its
 `Description` identical to the mod.io summary. `bundle.json`'s `description` has been
-the summary below since 1.0.0.27, names Body Type 2 from 1.1.0.4, female gnomes from
+the summary below since 1.0.0.27, names Body Type 3 from 1.1.0.4, female gnomes from
 1.1.0.7, female halflings from 1.1.0.11 and female dwarves from 1.1.0.16. From 1.1.0.24 it
 names the races it doesn't fit instead. The items' and the bag's tooltips list every fitted
 body up to 1.1.0.24, and none from 1.1.0.25 (2026-11-25).
@@ -81,7 +81,7 @@ body up to 1.1.0.24, and none from 1.1.0.25 (2026-11-25).
 
 ## Short summary
 
-Derethee's camp outfit from The Wizard of Odd's YouTube shorts: satin corset, studded denim, stockings and two pairs of boots. For female characters of every race except githyanki and dragonborn, Body Types 1 and 2. In the Tutorial Chest.
+Derethee's camp outfit from The Wizard of Odd's YouTube shorts: satin corset, studded denim, stockings and two pairs of boots. For female characters of every race except githyanki and dragonborn, Body Types 1 and 3. In the Tutorial Chest.
 
 (238 characters; mod.io allows 250.) It names the bodies plainly, in the game's own
 terms, with no internal keys (the user, 2026-11-20). `bundle.json`'s `description`, the
@@ -97,7 +97,7 @@ From 1.1.0.24 it names the exceptions instead (review question 13) [mine]. Listi
 took it to 259 characters, and the summary must still fit githyanki (the user, 2026-11-24).
 Every female race but githyanki and dragonborn is fitted now, so naming those two is
 shorter, and "YouTube" and "studded" come back. After the githyanki fit it ends "of every
-race except dragonborn, Body Types 1 and 2" (224 characters).
+race except dragonborn, Body Types 1 and 3" (224 characters).
 
 ## Full description
 
@@ -119,7 +119,7 @@ All three come in the **Derethee Bag**, a wicker picnic basket waiting in the **
 
 - **They're camp clothes.** They go in the camp clothing and camp shoes slots and give no Armour Class.
 - **Dye them as you like.** Every piece takes the game's dyes.
-- **Fitted for Body Types 1 and 2** humans, elves, half-elves, drow and tieflings, **and for female gnomes, halflings, dwarves and half-orcs**: forest, deep and rock gnomes, lightfoot and strongheart halflings, and gold, shield and duergar dwarves alike. Other races and body types wear the game's standard camp clothes instead.
+- **Fitted for Body Types 1 and 3** humans, elves, half-elves, drow and tieflings, **and for female gnomes, halflings, dwarves and half-orcs**: forest, deep and rock gnomes, lightfoot and strongheart halflings, and gold, shield and duergar dwarves alike. Other races and body types wear the game's standard camp clothes instead.
 - **Existing saves work.** The Derethee Bag turns up in the Tutorial Chest of a game already under way, too. For easy access to that chest once you've left the Nautiloid, try my [Tutorial Chest: Camped Out](https://mod.io/g/baldursgate3/m/tutorial-chest-camped-out), which keeps a copy of it in your camp's Traveller's Chest. Take the bag out of it, because that chest clears whatever is left inside each time you load. It's optional: the Derethee Outfit doesn't need it.
 - **Removing the mod from a campaign in progress** is at your own risk, as the game warns.
 
@@ -130,6 +130,8 @@ Every body type needs its own fitting, and doing them all up front is too much w
 ### Credits
 
 Derethee and her outfit were created by **The Wizard of Odd**: watch the shorts at [youtube.com/@wizzardofodd](https://www.youtube.com/@wizzardofodd). This mod recreates the outfit for Baldur's Gate 3 from those shorts, and all credit for the design goes to them.
+
+The character in the pictures has a head from [Elven Head Pack](https://mod.io/g/baldursgate3/m/elven-head-pack) by ManuliParoni and hair from [Tav's Hair Salon](https://mod.io/g/baldursgate3/m/tavs-hair-salon) by Toarie. Neither is needed for the outfit.
 
 ### Requirements
 
@@ -167,7 +169,7 @@ For the file's changelog on mod.io:
 
 For the 1.1 file's changelog:
 
-> Body Type 2, gnomes, halflings, dwarves and half-orcs. The Derethee Corset Ensemble and both pairs of boots now fit Body Type 2 humans, elves, half-elves, drow and tieflings, and female gnomes, halflings, dwarves and half-orcs, with the same textures and dyes. Body Type 1 is unchanged.
+> Body Type 3, gnomes, halflings, dwarves and half-orcs. The Derethee Corset Ensemble and both pairs of boots now fit Body Type 3 humans, elves, half-elves, drow and tieflings, and female gnomes, halflings, dwarves and half-orcs, with the same textures and dyes. Body Type 1 is unchanged.
 
 ## Release record
 
@@ -195,10 +197,10 @@ the live page yet: it goes up with the 1.1 update. It names no bodies, so the gi
    shows correct. Non compatible body types appear to default to standard camp
    clothes". Then, on 1.0.0.28: "Shadowheart wore it fine and she is a high half-elf".
    Drow share the elves' equipment race. The page and the tags name all five.
-   *Body Type 2, 1.1.0.3:* "a dark elf BT2 looks fine", "Karlach looks fine", Lae'zel
+   *Body Type 3, 1.1.0.3:* "a dark elf BT2 looks fine", "Karlach looks fine", Lae'zel
    "nothing shows but standard camp clothes", and "A female half-orc shows some severe
-   clipping, but not concerned with that". The page names Body Type 2 for the same five
-   races and warns about half-orcs; the tags add Body Type 2 and no Half-Orc.
+   clipping, but not concerned with that". The page names Body Type 3 for the same five
+   races and warns about half-orcs; the tags add Body Type 3 and no Half-Orc.
    *Female gnomes, 1.1.0.6 (2026-11-22):* on a new gnome character, "I can't find anything
    wrong with what you've created." The page names female gnomes and the tags add Gnome.
    *Female halflings, 1.1.0.10 (2026-11-22):* on a new female halfling, "It all looks
@@ -217,10 +219,10 @@ the live page yet: it goes up with the 1.1 update. It names no bodies, so the gi
    which bodies it's fitted for, but don't use internal keys." The summary names Body
    Type 1 humans, elves, half-elves, drow and tieflings, and it is `bundle.json`'s
    description from 1.0.0.27. The four tooltips, which said "fitted for HUM_F", name
-   the same bodies. From 1.1.0.4 all five say "Body Types 1 and 2: humans, elves,
+   the same bodies. From 1.1.0.4 all five say "Body Types 1 and 3: humans, elves,
    half-elves, drow and tieflings". From 1.1.0.7 the tooltips say "fitted for Body Types
    1 and 2 (humans, elves, half-elves, drow and tieflings) and for female gnomes", and the
-   summary "For Body Types 1 and 2 (humans, elves, half-elves, drow, tieflings) and female
+   summary "For Body Types 1 and 3 (humans, elves, half-elves, drow, tieflings) and female
    gnomes". From 1.1.0.11 both end "female gnomes and halflings", and from 1.1.0.16
    "female gnomes, halflings and dwarves". From 1.1.0.24 the tooltips end "female gnomes,
    halflings, dwarves and half-orcs", and the summary names the races it doesn't fit
@@ -231,7 +233,7 @@ the live page yet: it goes up with the 1.1 update. It names no bodies, so the gi
 7. **Image metadata.** *Answered 2026-11-20:* stripped. The cover, the items image and
    the bag icon's source lost their PNG text chunks; pixels and colour profiles are
    unchanged. The originals are in `projects/dorothy/dist/art-backups/20261120-143336/`.
-8. **Body Type 2 races.** Which race was the Body Type 2 character you tested on 1.1.0.1
+8. **Body Type 3 races.** Which race was the Body Type 3 character you tested on 1.1.0.1
    and 1.1.0.3? A drow and Karlach are recorded. If it was a human, elf or half-elf, that
    race is seen too; the others stay inferred, by the same direct mapping the drow uses.
    The page names all five either way, as it did drow for Body Type 1 [mine].
@@ -248,7 +250,7 @@ the live page yet: it goes up with the 1.1 update. It names no bodies, so the gi
     studded denim. The other cut I'd consider keeps "studded" and drops "YouTube" ("The
     Wizard of Odd's shorts", 248), but the credit reads better with it.
 13. **The summary names the exceptions.** Applied in 1.1.0.24 [mine], 238 characters: "For
-    female characters of every race except githyanki and dragonborn, Body Types 1 and 2."
+    female characters of every race except githyanki and dragonborn, Body Types 1 and 3."
     Listing each race no longer fits: half-orcs took the listed form to 259, and it must still
     take githyanki (the user, 2026-11-24). "Female" stays the user's word. "YouTube" and
     "studded" come back. The tooltips still listed every fitted body then. After the githyanki fit:

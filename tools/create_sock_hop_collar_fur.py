@@ -52,7 +52,8 @@ COLL, MAT, ATTR, NAME = "SH_DressItem", "SH_Dress", "SH_Region", "SH_CollarFur"
 TAG = 83                                     # SH_Region: the fur cards (the create scripts use 70-82)
 NC, NX = 110, 24                             # tools/create_sock_hop_top.py: the collar's sections, and points round each
 UNDER = 3 * NX // 4                          # the point in the middle of the roll's underside
-PIECES = ["SH_Top", "SH_Collar", "SH_Belt", "SH_Buckle", "SH_Skirt", "SH_Bloomers"]    # the atlas's islands (uv_sock_hop_dress.py)
+PIECES = ["SH_Top", "SH_Collar", "SH_Belt", "SH_Buckle", "SH_Skirt", "SH_Bloomers",    # the atlas's islands (uv_sock_hop_dress.py)
+          "SH_ScarfBand", "SH_ScarfKnot", "SH_ScarfEnds"]                         # the scarf (--scarf): a rerun keeps clear of it
 SIZE = 4096
 ROW = float(OPTS.get("row", 5.5))            # mm between rows, on the roll's centre line
 ALONG = float(OPTS.get("along", 6.0))        # mm between roots along a row

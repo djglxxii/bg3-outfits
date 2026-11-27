@@ -20,7 +20,7 @@ How a vertex moves (the method: .claude/skills/bg3-outfit-blender/references/oth
   Dorothy's welded corset, vest and shorts as 8,024 folded triangles. Kept exactly, the offset off the skin forces layers through each other wherever
   the body's closest point jumps (the crotch, under the bust): shorts 119 crossing pairs, corset 203,
   vest 138 (stage C, 2026-11-20). Smoothed at 8 mm, clearance changes by 1-2 mm at most.
-- Smoothing pulls a field in on a bulge, as a mean undershoots a peak: on Body Type 2's trapezius, deltoid
+- Smoothing pulls a field in on a bulge, as a mean undershoots a peak: on Body Type 3's trapezius, deltoid
   and the side of the breast the vest and corset came to 1 mm off the skin where Body Type 1 has 5. For a
   collection also given to --body-clear, the field is then pushed back out (keep_clearance): every cloth
   vertex within NEAR of the source body that came closer to the target body than its own source gap marks
@@ -167,7 +167,7 @@ UNTANGLE = set(filter(None, opts.get("untangle", "").split(",")))   # --untangle
 RIGID_SCALE, _, _RS_IN = opts.get("rigid-scale", "").partition(":")   # --rigid-scale=local|piece[:coll+coll]:
 RIGID_SCALE = RIGID_SCALE or None       # hardware and ribbon widths shrink evenly with the body around them (the
                                         # gnome plan's option b, 2026-11-21); without it they keep their size, as on
-                                        # Body Type 2. With collections named, only their pieces scale: the dwarf's
+                                        # Body Type 3. With collections named, only their pieces scale: the dwarf's
                                         # boots scale their eyelets while her clothes keep Body Type 1's hardware
                                         # (dwarf plan §9, 2026-11-23)
 RIGID_SCALE_IN = set(filter(None, _RS_IN.split("+")))

@@ -14,7 +14,7 @@ The look that started this: `review/halforc/look.png` (and `-phone`).
 
 ## 1. Goal
 
-The Derethee Corset Ensemble gets a sixth fitted body, the half-orc female (prefix `HRC_F`). Body Types 1 and 2,
+The Derethee Corset Ensemble gets a sixth fitted body, the half-orc female (prefix `HRC_F`). Body Types 1 and 3,
 the gnome, the halfling and the dwarf stay exactly as they are.
 
 **What stays [agreed]:**
@@ -29,25 +29,25 @@ the gnome, the halfling and the dwarf stay exactly as they are.
 
 Half-Orc Female is an equipment race of its own (`eb81b1de-985e-4e3a-8573-5717dc1fa15c`, SharedDev
 `EquipmentRacesDev.lsx`), with `DefaultParent` Human Strong Female [measured]. Neither camp race map
-(`ARM_Camp_Body`, `ARM_Camp_Shoes`) lists her, so today she falls back to our Body Type 2 meshes [measured].
+(`ARM_Camp_Body`, `ARM_Camp_Shoes`) lists her, so today she falls back to our Body Type 3 meshes [measured].
 - **The clothes:** a fitted `HRC_F` is appended to the item's race map, so every female half-orc wears it. The
   builder already appends a fitted race its parent lacks (`race_entries`); it only needed her in `RACES` (§11).
-- **The boots:** with no `HRC_F` mesh she keeps wearing Body Type 2's, as now (question 2).
+- **The boots:** with no `HRC_F` mesh she keeps wearing Body Type 3's, as now (question 2).
 - Male half-orcs (`6dd3db4f…`, `DefaultParent` Human Strong Male) are not touched.
 - No companion is a female half-orc, so the test needs a new player character.
 
-## 3. Her body against Body Type 2's
+## 3. Her body against Body Type 3's
 
-**Her skeleton is Body Type 2's.** Her skeleton has the same 80 bones at the same rest positions, every bone
+**Her skeleton is Body Type 3's.** Her skeleton has the same 80 bones at the same rest positions, every bone
 within 0.04°; only the end bone above the head sits 8 mm lower [measured: both bodies' glTF bind matrices,
-`HRC_F_Base.GR2`]. Her joint heights, limb lengths and hide-region heights are therefore Body Type 2's.
+`HRC_F_Base.GR2`]. Her joint heights, limb lengths and hide-region heights are therefore Body Type 3's.
 
-**Her body is Body Type 2's mesh reshaped.** Both have 9,359 vertices and 16,068 triangles. 86% of the vertices
+**Her body is Body Type 3's mesh reshaped.** Both have 9,359 vertices and 16,068 triangles. 86% of the vertices
 keep their index and UV, and `tools/body_map.py HUM_FS HRC_F` pairs 99.59% of them with no triangle turned over
-(per-triangle stretch 0.82–1.21 at the 1st and 99th percentiles) [measured]. Only Body Type 1 to Body Type 2
+(per-triangle stretch 0.82–1.21 at the 1st and 99th percentiles) [measured]. Only Body Type 1 to Body Type 3
 came close (98% paired); the dwarf's map anchored 88.7% with 16 turned [doc].
 
-**Where she differs**, measured along Body Type 2's skin normal at each paired vertex, in mm (+ = she stands out)
+**Where she differs**, measured along Body Type 3's skin normal at each paired vertex, in mm (+ = she stands out)
 [measured]:
 
 | Region | Median | 95% | Most |
@@ -69,34 +69,34 @@ came close (98% paired); the dwarf's map anchored 88.7% with 16 turned [doc].
 | Upper arms | 3.3 | 6.6 | 8.9 |
 
 What this means:
-- **She is a muscular Body Type 2.** Her breasts are Body Type 2's, but the fold under them is filled in by up to
+- **She is a muscular Body Type 3.** Her breasts are Body Type 3's, but the fold under them is filled in by up to
   19.5 mm of ribcage and muscle. Her abs, upper back and deltoids stand out 11–17 mm. Her hips are a little
-  slimmer, and her seat, shins and feet are Body Type 2's.
+  slimmer, and her seat, shins and feet are Body Type 3's.
 - **The worst spot is under the bust**, exactly where the corset's lower cup seam and the panel below it sit.
-- **Her weights** are Body Type 2's except in the band across the upper chest and shoulders: 249 of 384 vertices
+- **Her weights** are Body Type 3's except in the band across the upper chest and shoulders: 249 of 384 vertices
   there differ by more than 0.05, at most 0.21 of a vertex's weight [measured].
 
 ## 4. What Larian does on her
 
 Larian gives her her own visual in 272 templates, 82 of them camp clothes (Shadowheart's, Minthara's, Karlach's,
-the Patriars' and Refugee sets…) [measured: RootTemplates.lsx and RootTemplatesDev.lsx]. A few share Body Type 2's
+the Patriars' and Refugee sets…) [measured: RootTemplates.lsx and RootTemplatesDev.lsx]. A few share Body Type 3's
 visual for one of their parts (`ARM_Camp_Drow`, `ARM_Camp_Rich_G`), but most pieces have a half-orc mesh of their
 own.
 
 ## 5. The route
 
-**From Body Type 2**, through `map_HUM_FS_HRC_F.npz`, with `tools/refit_to_body.py` running on the finished Body
-Type 2 workbench (`dorothy-fs.blend`) [mine]. Her skeleton, joint heights and hide regions are Body Type 2's, so
-every check compares her with Body Type 2's tested numbers, and almost every per-body setting carries over
-(stocking fold and seam heights, the knee band, Body Type 2's 4 smoothing passes behind the knee).
+**From Body Type 3**, through `map_HUM_FS_HRC_F.npz`, with `tools/refit_to_body.py` running on the finished Body
+Type 2 workbench (`dorothy-fs.blend`) [mine]. Her skeleton, joint heights and hide regions are Body Type 3's, so
+every check compares her with Body Type 3's tested numbers, and almost every per-body setting carries over
+(stocking fold and seam heights, the knee band, Body Type 3's 4 smoothing passes behind the knee).
 
 ## 6. A rule for each piece
 
 | Piece | Rule |
 | --- | --- |
-| Shorts, stockings, garters, frill, belt, belt loops, fly | Carried through the map, the field smoothed in space (8 mm as on Body Type 2), gaps put back (`--body-clear`), halves kept apart |
+| Shorts, stockings, garters, frill, belt, belt loops, fly | Carried through the map, the field smoothed in space (8 mm as on Body Type 3), gaps put back (`--body-clear`), halves kept apart |
 | Placket, cords, facings, lace | Ride their piece |
-| Buttons, studs, buckle, garter clips, bow knots | Rigid, Body Type 2's size: the skeleton is the same and her torso is the same length |
+| Buttons, studs, buckle, garter clips, bow knots | Rigid, Body Type 3's size: the skeleton is the same and her torso is the same length |
 | Garters, ribbons through hardware | Keep their width (`--ribbons`); length follows her body |
 | Corset | Question 3: carried first; rebuilt by its own rules if the carry follows her abs or crowds the cups |
 | Vest | Carried, then pushed clear of the corset and her back and deltoids |
@@ -104,14 +104,14 @@ every check compares her with Body Type 2's tested numbers, and almost every per
 
 ## 7. Stages and review points
 
-Each stage ends with renders beside Body Type 2 and the numbers, and waits for your go-ahead. The workbench will
+Each stage ends with renders beside Body Type 3 and the numbers, and waits for your go-ahead. The workbench will
 be `reference/game/workbench/dorothy-hrc.blend`.
 
 - **A. Body, map, colliders, loops.** Done (§11).
 - **B. Boots.** Nothing to build (answer 2 (a)); done (§12).
 - **C. Clothes.** C1 the lower clothes (done, §13); C2 the corset and the vest (done, §14).
 - **D. Weights and poses**, from her own body (her shoulder band differs) and her own walk, run and sprint,
-  starting from Body Type 2's settings. Done (§15).
+  starting from Body Type 3's settings. Done (§15).
 - **E. Cloth.** Arm colliders fitted to her by the bulge rule; her vanilla shoulder spheres measured against the
   shoulder tails (§8); thigh tails dropped again on her legs. Done (§16): her shoulder tails ship skinned.
 - **F. Export and build.** `HRC_F.glb` for the clothes only, `HRC_F` in the clothes' `bodies`, her collider set,
@@ -124,50 +124,50 @@ be `reference/game/workbench/dorothy-hrc.blend`.
 
 ## 8. Risks
 
-- **Her shoulder spheres.** Her vanilla collider has shoulder spheres of radius 117 mm (§11), which Body Type 2's
+- **Her shoulder spheres.** Her vanilla collider has shoulder spheres of radius 117 mm (§11), which Body Type 3's
   lacks. A body's vanilla set acts on our cloth as well as our own colliders (1.0.0.11, the thigh tails), so
   her spheres may hold the shoulder tails out off her arm. If they do, the tails can ship skinned in their settled
   shape on her, as the thigh tails do on every body. Stage E measures it.
 - **Under the bust.** The fold under her breasts is filled in by up to 19.5 mm, where the cups' lower seam runs.
-- **Her sprint** flexes the ankle up 51° (Body Type 2: 16°) and leans the trunk 39° forward (20°) (§11). It is the
+- **Her sprint** flexes the ankle up 51° (Body Type 3: 16°) and leans the trunk 39° forward (20°) (§11). It is the
   hardest loop on the boots of any body so far, and it bends the waist the most.
 - **Smoothing over her abs.** A mean pulls cloth in on a bulge (the refit's note); the clearance push puts it back.
   The shorts' waistband and the corset's lower edge sit on her abs.
 
 ## 9. Questions
 
-1. **Route.** From Body Type 2 through `map_HUM_FS_HRC_F.npz` (§5). Default: yes.
+1. **Route.** From Body Type 3 through `map_HUM_FS_HRC_F.npz` (§5). Default: yes.
 2. **Boots.**
-   - (a) No half-orc boots: she keeps Body Type 2's, as now. Her feet and shins are Body Type 2's within 0.9
-     and 3.5 mm, and in her walk and run neither pair goes into her leg, with lacing crossings like Body Type 2's. Her sprint doesn't:
+   - (a) No half-orc boots: she keeps Body Type 3's, as now. Her feet and shins are Body Type 3's within 0.9
+     and 3.5 mm, and in her walk and run neither pair goes into her leg, with lacing crossings like Body Type 3's. Her sprint doesn't:
      the red boots fold into the stocking's front by up to 9.8 mm in 10 of 37 frames, and the lace-up's lacing
-     crumples (up to 1,330 crossing pairs, none deeper than 3 mm; Body Type 2's sprint: 172) [measured, §11]. You check
+     crumples (up to 1,330 crossing pairs, none deeper than 3 mm; Body Type 3's sprint: 172) [measured, §11]. You check
      her sprint in game at G, and I fix it only if it shows.
-   - (b) Half-orc boots now: Body Type 2's boots, shape unchanged, re-skinned for her sprint with the dwarf's
+   - (b) Half-orc boots now: Body Type 3's boots, shape unchanged, re-skinned for her sprint with the dwarf's
      instep averaging (`--upper-smooth`). That adds an `HRC_F.glb` to both boot items.
 
    Default: (a) [mine], by your rule to change a model only for what shows in game. A sprint lasts a moment, in
    combat, with the camera far away.
-3. **The corset.** Her breasts match Body Type 2's, so carry it through the map first, with the cups kept as they
+3. **The corset.** Her breasts match Body Type 3's, so carry it through the map first, with the cups kept as they
    are. If the carried corset follows her abs or crowds the cups' lower seam, rebuild it by its own rules on her
    (`create_dorothy_corset.py --body=HRC_F --keep-mesh`), as on the dwarf. Default: carry first, and I'll show you
    both if C2 needs the rebuild [mine].
 4. **Shoulder tails.** Measured at E against her 117 mm shoulder spheres. If they hold the tails off her arm, ship
    the tails skinned on her in their settled shape. Default: decide at E with the renders [mine].
-5. **Release.** Half-orcs join the combined update you planned (Body Type 2, gnomes, halflings, dwarves), and the
+5. **Release.** Half-orcs join the combined update you planned (Body Type 3, gnomes, halflings, dwarves), and the
    githyanki fit comes next. Default: yes. You publish, only when you ask.
 6. **Test character.** A new female half-orc. Default: any.
 
-**Answers (2026-11-23)** [agreed]: "Your defaults are good". So: the route from Body Type 2; boots (a), no
+**Answers (2026-11-23)** [agreed]: "Your defaults are good". So: the route from Body Type 3; boots (a), no
 half-orc boots, her sprint fixed only if it shows in game; the corset carried first; the shoulder tails decided at
 E; half-orcs join the combined release, githyanki next, and you publish; any new female half-orc to test.
 
 ## 10. Notes from preparing this plan
 
 - Extracted locally (ignored): her body and Blender scene (`reference/game/bodies/HRC_F/`), her skeleton and
-  Body Type 2's (`reference/game/halforc-look/`), her walk, run, sprint and two idles and Body Type 2's two idles
+  Body Type 3's (`reference/game/halforc-look/`), her walk, run, sprint and two idles and Body Type 3's two idles
   (`reference/game/anims/`), and the map `map_HUM_FS_HRC_F.npz`.
-- The look's test workbench, `reference/game/workbench/build-dorothy-hrc-look.blend`, is Body Type 2's workbench
+- The look's test workbench, `reference/game/workbench/build-dorothy-hrc-look.blend`, is Body Type 3's workbench
   with her body swapped in (named `HUM_FS_NKD_Body_A_Mesh` so the check scripts run on it). It is only for checks;
   it isn't the stage C workbench.
 
@@ -181,9 +181,9 @@ manifest lists all eight bodies.
 **The map**: §3, rebuilt from the standard extract with the same result (99.59% anchored, 0 turned).
 
 **Her cloth collider** (`HRC_F_NKD_Body_ClothCollider`, `4510b02c-e7b6-7be0-b2f3-f8552a7d7f9e`, in SharedDev's
-half-orc female bank) against Body Type 2's (`3a2117ae…`) [measured]. 13 spheres against 14. Radii in metres:
+half-orc female bank) against Body Type 3's (`3a2117ae…`) [measured]. 13 spheres against 14. Radii in metres:
 
-| Sphere | Body Type 2 | Half-orc |
+| Sphere | Body Type 3 | Half-orc |
 | --- | --- | --- |
 | Ankle | 0.115 | 0.100 |
 | Knee | 0.120 | 0.120, placed 183 mm away on the same bone |
@@ -197,8 +197,8 @@ half-orc female bank) against Body Type 2's (`3a2117ae…`) [measured]. 13 spher
 | **Shoulder** | none | **0.117** |
 
 - **She is the first body whose vanilla set has arm spheres.** Each shoulder sphere has a radius of 117 mm,
-  centred near the shoulder joint; our fitted shoulder spheres for Body Type 2 have 74.7 mm. §8 and question 4.
-- Her torso spheres are larger, and her thigh is one capsule from hip to knee rather than Body Type 2's three
+  centred near the shoulder joint; our fitted shoulder spheres for Body Type 3 have 74.7 mm. §8 and question 4.
+- Her torso spheres are larger, and her thigh is one capsule from hip to knee rather than Body Type 3's three
   spheres. The thigh tails ship skinned, so the leg capsules don't touch them in game.
 - Sheet: `review/halforc/stageA-colliders.png`.
 
@@ -206,63 +206,63 @@ half-orc female bank) against Body Type 2's (`3a2117ae…`) [measured]. 13 spher
 
 | Loop | Knee bend, most | Ankle up, most | Ankle down, most | Thigh swing, most | Trunk forward, mean | Neck forward, mean | Shoulders ahead of the chest, mean |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Body Type 2 walk | 66° | 12° | 35° | 33° | −6° | 17° | −51 mm |
+| Body Type 3 walk | 66° | 12° | 35° | 33° | −6° | 17° | −51 mm |
 | Half-orc walk | 73° | 14° | 32° | 47° | 3° | 54° | 28 mm |
-| Body Type 2 run | 94° | 33° | 24° | 52° | 6° | 25° | 46 mm |
+| Body Type 3 run | 94° | 33° | 24° | 52° | 6° | 25° | 46 mm |
 | Half-orc run | 102° | 29° | 36° | 64° | 21° | 59° | 102 mm |
-| Body Type 2 sprint | 116° | 16° | 60° | 86° | 20° | 41° | 74 mm |
+| Body Type 3 sprint | 116° | 16° | 60° | 86° | 20° | 41° | 74 mm |
 | Half-orc sprint | 135° | 51° | 41° | 99° | 39° | 75° | 197 mm |
-| Body Type 2 still idle | 23° | 6° | — | 23° | −9° | 12° | −47 mm |
+| Body Type 3 still idle | 23° | 6° | — | 23° | −9° | 12° | −47 mm |
 | Half-orc still idle | 19° | 10° | 6° | 18° | 1° | 32° | 6 mm |
 
 - **The hunch is real, in her animations.** Every loop holds her head and shoulders further forward than Body
-  Type 2's: in the still idle her head is 70 mm in front of her pelvis (Body Type 2: 71 mm behind), and in the
+  Type 2's: in the still idle her head is 70 mm in front of her pelvis (Body Type 3: 71 mm behind), and in the
   sprint her shoulders run 197 mm ahead of her chest bone.
-- **It isn't what clipped.** On Body Type 2's body, her idle and walk change the outfit's clipping very little
+- **It isn't what clipped.** On Body Type 3's body, her idle and walk change the outfit's clipping very little
   (the look, `review/halforc/look.png`). The pose checks at D run her own loops.
-- **Her sprint is the hardest yet on the boots**: 51° of ankle flex (the dwarf's 49°, Body Type 2's 16°).
-- Her arms swing higher in the run and sprint (upper arm 0–55° below level; Body Type 2: 11–76°), and her still
-  idle holds them 66–77° below level (Body Type 2: 78–81°). The shoulder tails meet both at E.
+- **Her sprint is the hardest yet on the boots**: 51° of ankle flex (the dwarf's 49°, Body Type 3's 16°).
+- Her arms swing higher in the run and sprint (upper arm 0–55° below level; Body Type 3: 11–76°), and her still
+  idle holds them 66–77° below level (Body Type 3: 78–81°). The shoulder tails meet both at E.
 
-**Body Type 2's boots on her body** (`tools/check_dorothy_boot_poses.py`, her loops on the look workbench, Body
+**Body Type 3's boots on her body** (`tools/check_dorothy_boot_poses.py`, her loops on the look workbench, Body
 Type 2's on its own, every 1/30 s) [measured]. Vertices more than 1.5 mm inside her visible leg and stocking, the
 deepest, and the most crossing pairs between and within boot pieces in any frame:
 
 | | Synthetic poses | Walk | Run | Sprint |
 | --- | --- | --- | --- | --- |
-| Lace-ups, Body Type 2's loops on its body (shipped) | 0; 56 pairs | 0; 37 | 0; 99 | 22 at 4.9 mm in 3 frames; 172 |
+| Lace-ups, Body Type 3's loops on its body (shipped) | 0; 56 pairs | 0; 37 | 0; 99 | 22 at 4.9 mm in 3 frames; 172 |
 | Lace-ups, her loops on her body | 0; 56 | 0; 67 | 0; 52 | 0; 1,330 (the lacing, none deeper than 3 mm) |
-| Red boots, Body Type 2's (shipped) | 0; 0 | 0; 0 | 0; 7 | 4 at 2.5 mm in 2 frames; 46 |
+| Red boots, Body Type 3's (shipped) | 0; 0 | 0; 0 | 0; 7 | 4 at 2.5 mm in 2 frames; 46 |
 | Red boots, hers | 0; 0 | 0; 0 | 0; 0 | 122 at 9.8 mm in 10 of 37 frames; 236 (the upper folding on itself) |
 
-Her walk and run are as clean as Body Type 2's own. Her sprint is not: question 2.
+Her walk and run are as clean as Body Type 3's own. Her sprint is not: question 2.
 
 Next, after your answers: **stage B** (nothing to build with default (a)), then **C1, the lower clothes**.
 
 ## 12. Stage B: boots (2026-11-23)
 
-Nothing built, by answer 2 (a). She keeps Body Type 2's lace-ups and red boots through DefaultParent, unchanged.
-`dorothy-hrc.blend` carries both pairs, rebound to her armature (Body Type 2's weights), for the renders and the
+Nothing built, by answer 2 (a). She keeps Body Type 3's lace-ups and red boots through DefaultParent, unchanged.
+`dorothy-hrc.blend` carries both pairs, rebound to her armature (Body Type 3's weights), for the renders and the
 pose checks. Her sprint in them (§11) is for G.
 
 ## 13. Stage C1: the lower clothes (2026-11-23)
 
-**The carry** (`tools/refit_to_body.py`, Body Type 2's workbench through `map_HUM_FS_HRC_F.npz`, Body Type 2's
+**The carry** (`tools/refit_to_body.py`, Body Type 3's workbench through `map_HUM_FS_HRC_F.npz`, Body Type 3's
 settings: field 8 mm, `--body-clear`, layers, ribbons, rigid parts, carriers; report `review/halforc/stageC-refit.json`)
 into `reference/game/workbench/dorothy-hrc.blend`. The boots, which the refit doesn't carry, were rebound to her
 armature.
 
 **The buttons were the only fix.** As carried, three button vertices came 0.12 mm under the shorts, with 12 crossing
 pairs. Every other layer kept its gap.
-1. `tools/seat_rigid_parts.py --parts=DOR_Buttons --on=DOR_Shorts --save`: each button set from Body Type 2's at the
+1. `tools/seat_rigid_parts.py --parts=DOR_Buttons --on=DOR_Shorts --save`: each button set from Body Type 3's at the
    same point of the same shorts triangle and lifted until no face crosses. Crossings 12 → 0.
 2. `tools/keep_layer_clear.py --under=DOR_Shorts --over=DOR_Buttons --rigid=DOR_Buttons --save`: 450 vertices sat
-   closer to the shorts than on Body Type 2, by up to 0.38 mm; pushed out by up to 0.35 mm. Smallest gap 0.02 → 0.17
-   mm (Body Type 2: 0.25).
+   closer to the shorts than on Body Type 3, by up to 0.38 mm; pushed out by up to 0.35 mm. Smallest gap 0.02 → 0.17
+   mm (Body Type 3: 0.25).
 - Backup before the seating: `dorothy-hrc-20261123-212747.blend`.
 
-**Against Body Type 2** (`review/halforc/stageC1-measures.json`; the gnome's measuring scripts, whose `bt1`/`bt2`
-keys here mean Body Type 2 / half-orc) [measured]. The gap of each piece over the one under it, in mm, Body Type 2 →
+**Against Body Type 3** (`review/halforc/stageC1-measures.json`; the gnome's measuring scripts, whose `bt1`/`bt2`
+keys here mean Body Type 3 / half-orc) [measured]. The gap of each piece over the one under it, in mm, Body Type 3 →
 half-orc:
 
 | Piece over | min | 5th percentile |
@@ -283,7 +283,7 @@ half-orc:
     depends on which face is nearest; the rest check finds no crossing.
   - One garter vertex reads as newly under the stocking: the strap's end above the welt, where the nearest face is
     the welt's edge, as on the dwarf.
-- **Her abs don't pull the shorts in** (§8): the shorts stand 2.16 mm off her body at the closest (Body Type 2:
+- **Her abs don't pull the shorts in** (§8): the shorts stand 2.16 mm off her body at the closest (Body Type 3:
   2.15), and their 5th percentile moves out 0.4 mm.
 - **Ribbons keep their width; the length follows her** [measured, area ratios]: belt ×1.09 and ×1.03 (her girth),
   garters ×0.995, stocking bows ×1.00–1.02, vest bows ×0.93–1.08. The bow knots don't change (0.0001 mm).
@@ -295,19 +295,19 @@ half-orc:
     model only for what shows in game. If you want it, I'd give the tool a loops-only switch.
 
 **Rest check** (`review/halforc/stageC1-rest-check.json`; `check_dorothy_outfit_poses.py body=HRC_F`, with Body Type
-2's fold and seam heights, since her legs and feet are Body Type 2's):
+2's fold and seam heights, since her legs and feet are Body Type 3's):
 - **Lower clothes:** nothing inside her body, no crossings with it or between pieces, no shin holes, no skin
-  exposed. The stocking's fold reaches 7.0 mm below the hidden shins' edge (Body Type 2: 7.1).
+  exposed. The stocking's fold reaches 7.0 mm below the hidden shins' edge (Body Type 3: 7.1).
 - **What's left is C2's:** the corset crosses itself in 8 pairs (the one FAIL), and the vest crosses the studs in 3
   pairs, by 1.6 mm, at her upper chest.
 - **Her own body** crosses itself in 50 pairs at rest, all in her toes [measured; the vanilla mesh]. The clothes
   don't reach the feet.
 
-**Her loops, with Body Type 2's weights still on the clothes** (`review/halforc/stageC1-loops.json`; 8 frames each of
-her walk, run and sprint on her body, and of Body Type 2's on its own) [measured]. This is for D, which takes the
+**Her loops, with Body Type 3's weights still on the clothes** (`review/halforc/stageC1-loops.json`; 8 frames each of
+her walk, run and sprint on her body, and of Body Type 3's on its own) [measured]. This is for D, which takes the
 weights from her body; nothing here was fixed at C1.
 
-| Body Type 2 / her | Walk | Run | Sprint |
+| Body Type 3 / her | Walk | Run | Sprint |
 | --- | --- | --- | --- |
 | Stocking inside the body: most vertices; deepest | 8; 3.3 / 7; 3.4 mm | 38; 15.8 / 52; 23.1 | 66; 30.7 / 167; 49.9 |
 | Stocking's fold below the shin mask, least | 4.9 / 4.1 mm | 0.0 / 0.9 | 3.8 / −2.6 |
@@ -315,25 +315,25 @@ weights from her body; nothing here was fixed at C1.
 | Shorts inside the body: most vertices; deepest | 0 / 0 | 70; 8.4 / 0 | 83; 15.7 / 36; 9.0 |
 | Garter straps crossing the shorts, pairs | 0 / 0 | 0 / 0 | 0 / 18 |
 
-- **Her walk is like Body Type 2's.**
+- **Her walk is like Body Type 3's.**
 - **Her run and sprint push the stocking further into the back of her thigh.**
   - The deepest vertices are on the calf just below the back of the knee, at her sprint's 135° knee bend (Body Type
     2: 116°), where calf and thigh press together.
-  - Body Type 2's own sprint does the same, to 30.7 mm, and it passed in game after the knee fix (smoothing 12 → 4
-    passes, the Body Type 2 plan §17). Stage D starts from that setting.
+  - Body Type 3's own sprint does the same, to 30.7 mm, and it passed in game after the knee fix (smoothing 12 → 4
+    passes, the Body Type 3 plan §17). Stage D starts from that setting.
 - **The hem.** In her sprint the stocking's fold comes 2.6 mm above the shin mask's edge on one leg in two frames,
-  but no skin shows in those frames. The most bare shin in any frame is 82 mm² (Body Type 2's sprint: 234).
+  but no skin shows in those frames. The most bare shin in any frame is 82 mm² (Body Type 3's sprint: 234).
 - **The garters.** In three of her sprint frames the garter straps cross the shorts' leg hem (up to 18 pairs, up to
-  4.5 mm deep). Her thigh swings 99° (Body Type 2: 86°). Stage D.
+  4.5 mm deep). Her thigh swings 99° (Body Type 3: 86°). Stage D.
 
 **Review images** (`review/halforc/`):
-- `stageC1-lower-refit.png`, and its phone layout `stageC1-lower-refit-phone.png`. Each pair is Body Type 2 (left)
+- `stageC1-lower-refit.png`, and its phone layout `stageC1-lower-refit-phone.png`. Each pair is Body Type 3 (left)
   and her (right), at one camera scale per pair.
 - The views: front, three-quarter, side and back; the shorts front, back and side; the inseam from below; the thigh
   bow, garter clip, buckle and belt back.
 - The corset and vest are shown as carried (C2).
 
-**Tools changed:** `check_dorothy_outfit_poses.py` knows her body (`body=HRC_F`, Body Type 2's heights). Nothing
+**Tools changed:** `check_dorothy_outfit_poses.py` knows her body (`body=HRC_F`, Body Type 3's heights). Nothing
 else.
 
 Next, after your go-ahead: **C2, the corset and the vest.**
@@ -347,12 +347,12 @@ Next, after your go-ahead: **C2, the corset and the vest.**
 You said "Go ahead". The candidate workbench is `reference/game/workbench/dorothy-hrc-c2-facings.blend`.
 `dorothy-hrc.blend` stays at C1 until you approve. Nothing is weighted or exported.
 
-**The corset as carried (answer 3)** passes the plan's two tests [measured, against Body Type 2]:
-- **It doesn't follow her abs.** Over the front panels it stands 4.75 mm off her skin on median (Body Type 2: 4.22),
-  with the same spread (5th to 95th percentile 4.05–9.10 mm; Body Type 2: 4.00–9.09). It bridges a little further
+**The corset as carried (answer 3)** passes the plan's two tests [measured, against Body Type 3]:
+- **It doesn't follow her abs.** Over the front panels it stands 4.75 mm off her skin on median (Body Type 3: 4.22),
+  with the same spread (5th to 95th percentile 4.05–9.10 mm; Body Type 3: 4.00–9.09). It bridges a little further
   out over her abs rather than taking their shape.
-- **It doesn't crowd the cups' lower seam.** The cup cords stand at least 4.48 mm off her skin (Body Type 2: 4.06).
-  Over the lower breast the cups stand 5.0 / 6.0 / 12.5 mm at the 5th percentile / median / 95th (Body Type 2: 4.9 /
+- **It doesn't crowd the cups' lower seam.** The cup cords stand at least 4.48 mm off her skin (Body Type 3: 4.06).
+  Over the lower breast the cups stand 5.0 / 6.0 / 12.5 mm at the 5th percentile / median / 95th (Body Type 3: 4.9 /
   5.6 / 12.5).
 
 But the neckline's facing crossed the cup shell at the top of each outer cup, near her armpit (8 pairs, at x ±0.12 m,
@@ -367,15 +367,15 @@ and her upper chest changes fast there, so the two drifted through each other.
 | Corset crossings | 0 | 0 | 0 |
 | Corset vertices moved from C1 | 63, up to 4.9 mm | 192 (the facings), median 0.15 mm, 0.94 at most | all 3,928, median 6.9 mm, up to 26 |
 | Cups over her skin, least | 2.6 mm, at the top edge | 3.93 mm (at their side), as at C1 | 4.0 mm |
-| Longest edges under the cups against Body Type 2's | ×1.12 | ×1.12 | ×2.21 (centre panel), ×1.64 (cups' sides) |
+| Longest edges under the cups against Body Type 3's | ×1.12 | ×1.12 | ×2.21 (centre panel), ×1.64 (cups' sides) |
 
 - **The untangle** averages the crossing faces with their neighbours until none cross. It squashed the piped roll:
   the top of the cup sank from 5 mm to 2.6 mm over her skin.
-- **The rebuild** lays Body Type 2's corset out again by its own rules on her. It needed a Body Type 1 → half-orc map
-  (`map_HUM_F_HRC_F.npz`: 96.6% anchored, 1 triangle turned; Body Type 2's was 92% anchored) and her torso limit,
+- **The rebuild** lays Body Type 3's corset out again by its own rules on her. It needed a Body Type 1 → half-orc map
+  (`map_HUM_F_HRC_F.npz`: 96.6% anchored, 1 triangle turned; Body Type 3's was 92% anchored) and her torso limit,
   0.215 m (her torso reaches 0.197 and her arm starts at 0.234 at z 1.53; from 1.54 her armpit joins). Its neckline
-  sits 12.8 mm over her nipple (Body Type 2: 11.9). It is clean, but its rule holds the cups' lower seam in the fold
-  under each breast, and hers is filled in (§3). So the rows under her inner cups stretch to 2.2× Body Type 2's, and
+  sits 12.8 mm over her nipple (Body Type 3: 11.9). It is clean, but its rule holds the cups' lower seam in the fold
+  under each breast, and hers is filled in (§3). So the rows under her inner cups stretch to 2.2× Body Type 3's, and
   the embroidery stretches with them: see the busk close-up in `stageC2-rebuild.png`.
 - **Facings riding the shell** [mine]. The refit already carries the vest's facings on the vest. Given the corset's
   facings too, they keep their place behind the shell. Nothing else in the corset changed.
@@ -386,18 +386,18 @@ and her upper chest changes fast there, so the two drifted through each other.
    topped up.
 2. The vest pushed clear of the corset, then of its lace (`tools/keep_layer_clear.py`, as on the dwarf). The studs and
    shoulder bows ride with it.
-   - Over the corset, 405 vertices sat up to 0.68 mm closer than on Body Type 2. They moved out by up to 0.59 mm.
+   - Over the corset, 405 vertices sat up to 0.68 mm closer than on Body Type 3. They moved out by up to 0.59 mm.
    - Over the lace, 8 vertices moved 0.10 mm.
-3. The studs seated on the vest (`tools/seat_rigid_parts.py`; crossings 9 → 0), then topped up to Body Type 2's gap
-   (`keep_layer_clear.py --rigid=DOR_Studs`): the closest stud vertex 0.12 → 0.20 mm (Body Type 2: 0.19).
+3. The studs seated on the vest (`tools/seat_rigid_parts.py`; crossings 9 → 0), then topped up to Body Type 3's gap
+   (`keep_layer_clear.py --rigid=DOR_Studs`): the closest stud vertex 0.12 → 0.20 mm (Body Type 3: 0.19).
 
 Backups: `dorothy-hrc-c2-facings-20261123-214620.blend` (the refit, before C1's steps) and
 `dorothy-hrc-c2-facings-20261123-214650.blend` (before the studs).
 
-**Against Body Type 2** (`review/halforc/stageC2-measures.json`; its `bt1`/`bt2` keys mean Body Type 2 / half-orc)
+**Against Body Type 3** (`review/halforc/stageC2-measures.json`; its `bt1`/`bt2` keys mean Body Type 3 / half-orc)
 [measured]. Smallest gap in mm:
 
-| Layer over | Body Type 2 | Half-orc |
+| Layer over | Body Type 3 | Half-orc |
 | --- | --- | --- |
 | Cups over the skin | 5.00 | 4.98 |
 | Centre panel over the skin | 4.00 | 3.89 |
@@ -421,7 +421,7 @@ Backups: `dorothy-hrc-c2-facings-20261123-214620.blend` (the refit, before C1's 
 
 - **Nothing has gone under the layer beneath it, and nothing crosses**: within or between the upper pieces, with the
   belt, loops and shorts, or with her body.
-- The corset's sides come to 3.38 mm off her skin under the arm at the back (Body Type 2: 4.00), where her back
+- The corset's sides come to 3.38 mm off her skin under the arm at the back (Body Type 3: 4.00), where her back
   widens toward the armpit. It's the band's 4 mm less 0.6.
 - **Rest check** (`review/halforc/stageC2-rest-check.json`): 0 FAIL. C1's corset FAIL and the vest-and-stud crossings
   are cleared. The 5 WARNs are C1's.
@@ -429,23 +429,23 @@ Backups: `dorothy-hrc-c2-facings-20261123-214620.blend` (the refit, before C1's 
   diagonal).
 
 **The back tab narrowed, like the back belt loop (§13)** [measured]:
-- It is 60.6 mm wide against Body Type 2's 69.0, at the same height (14.2 mm against 13.8).
-- Her back isn't narrower there: the arc across it between x ±0.05 m is 113 mm (Body Type 2: 108). Her spine groove
+- It is 60.6 mm wide against Body Type 3's 69.0, at the same height (14.2 mm against 13.8).
+- Her back isn't narrower there: the arc across it between x ±0.05 m is 113 mm (Body Type 3: 108). Her spine groove
   is deeper, 25 mm against 17, and the map packs the surface toward it. So the trim centred on her spine narrows:
   the tab ×0.88, the loop ×0.85.
 
 **Renders** (`review/halforc/`):
-- `stageC2-upper-refit.png` and its phone layout `stageC2-upper-refit-phone.png`: Body Type 2 (left) and her (right)
+- `stageC2-upper-refit.png` and its phone layout `stageC2-upper-refit-phone.png`: Body Type 3 (left) and her (right)
   in each pair. The whole figure; the corset, its side, the side lace and the studs; the vest back, the back tab, the
   shoulder bow and the shoulder from behind; the corset front, the busk close-up and three-quarter. The phone layout
-  ends with the busk close-up and the corset front as Body Type 2, carried and rebuilt.
-- `stageC2-rebuild.png`: the rebuild beside Body Type 2, for the record.
+  ends with the busk close-up and the corset front as Body Type 3, carried and rebuilt.
+- `stageC2-rebuild.png`: the rebuild beside Body Type 3, for the record.
 
 **Two calls, each with my default** [mine]:
 - **The corset:** carried, with its facings riding the shell. The alternative is the rebuild, which stretches the
   embroidery under her cups.
 - **The back tab and back belt loop:** leave them as carried, by your rule to change a model only for what shows in
-  game: 8 mm and 1.4 mm narrower, centred on her back. The alternative is to put both back to Body Type 2's widths,
+  game: 8 mm and 1.4 mm narrower, centred on her back. The alternative is to put both back to Body Type 3's widths,
   which needs a small switch in a tool for each.
 
 **Tools changed:** `create_dorothy_corset.py` knows her torso limit (`HRC_F` 0.215), for the rebuild. Nothing else;
@@ -455,7 +455,7 @@ the facings fix uses the refit's existing `--layers` option.
 (untangled) and `dorothy-hrc-c2-rebuild.blend`, kept until you decide. New map `reference/game/bodies/map_HUM_F_HRC_F.npz`.
 
 Next, after your go-ahead: copy the candidate over `dorothy-hrc.blend` (after a backup), then **stage D**: weights
-from her body (her shoulder band differs) and her walk, run and sprint, starting from Body Type 2's settings. D also
+from her body (her shoulder band differs) and her walk, run and sprint, starting from Body Type 3's settings. D also
 takes C1's loop findings: the stocking at the back of her knee in the run and sprint, and the garters against the
 shorts' hem in her sprint.
 
@@ -463,24 +463,24 @@ shorts' hem in her sprint.
 
 You said "Go ahead with stage D". C2 is adopted: `dorothy-hrc-c2-facings.blend` is copied over `dorothy-hrc.blend`,
 after a backup (`dorothy-hrc-20261123-preC2.blend`). All fifteen clothing pieces are weighted from her own body
-(`tools/skin_dorothy_outfit.py --body=HRC_F`), by Body Type 2's method: garment rules at Body Type 1's places, body
+(`tools/skin_dorothy_outfit.py --body=HRC_F`), by Body Type 3's method: garment rules at Body Type 1's places, body
 rules through the map (`map_HUM_F_HRC_F.npz`), and weights copied from her skin. They are checked in the test poses
 and in her own loops every 0.1 s (`HRC_F_Rig_DFLT_LOCO_*`: walk 23 frames, run 17, sprint 13), with both pairs of
-boots. The comparison is Body Type 2 with its shipped weights, in the same test poses and in its own loops every
+boots. The comparison is Body Type 3 with its shipped weights, in the same test poses and in its own loops every
 0.1 s (walk 21, run 16, sprint 13). Nothing is exported.
 
-**Body Type 2's settings, as the plan said**: the shorts' centre back seam smoothed (`_shorts_smooth_fs`), the cup
+**Body Type 3's settings, as the plan said**: the shorts' centre back seam smoothed (`_shorts_smooth_fs`), the cup
 cord on the corset under it (568 trim vertices), and the default lace drape (none of her 430 lace vertices comes
-within 12 mm of the belt at rest, as on Body Type 2).
+within 12 mm of the belt at rest, as on Body Type 3).
 
 **Two changes for her** [measured; mine]. Each was tried on a copy of the workbench, with the test poses and all
 three loops.
 
 1. **Each shoulder-bow knot takes the vest's weights under its own centre** (the gnome's rule, also used by the
-   halfling and the dwarf). On Body Type 2's shared centre (Chest_M 0.82, Neck_M 0.18 on her), her bigger shoulders
+   halfling and the dwarf). On Body Type 3's shared centre (Chest_M 0.82, Neck_M 0.18 on her), her bigger shoulders
    took the knots and loops in when her arms swung. Per side: Scapula 0.47, Chest 0.42, Neck 0.10.
 
-   | Shoulder bows | Body Type 2 (shipped) | Her, shared knot | **Her, knot per side** |
+   | Shoulder bows | Body Type 3 (shipped) | Her, shared knot | **Her, knot per side** |
    | --- | --- | --- | --- |
    | Inside her body, walk: most vertices; deepest | 38; 4.9 mm | 255; 11.8 | **1; 1.7** |
    | Run | 802; 26.0 | 117; 8.8 | **none** |
@@ -491,38 +491,38 @@ three loops.
    The test poses don't change, arms-up-100 included: each knot still moves as one piece.
    - What is left is the tails: in her sprint, 7 tail vertices up to 4.0 mm in, and no knot or loop. The tails are
      cloth past the pin in game (stage E).
-   - **Body Type 2 does this too, in its own run.** At 1.4 s its knot and loops go into the left shoulder: 193 knot
+   - **Body Type 3 does this too, in its own run.** At 1.4 s its knot and loops go into the left shoulder: 193 knot
      and 429 loop vertices, up to 19.6 mm. Its sprint reaches 8.2 mm. It passed in game ("almost perfect"; the one
-     thing you saw was the stocking behind the knee), so I'd leave Body Type 2 as shipped [mine]. The same rule would
+     thing you saw was the stocking behind the knee), so I'd leave Body Type 3 as shipped [mine]. The same rule would
      clear it if you ever see the knot sink in its run.
    - In `stageD-changes.png` the knot sinks into her shoulder in the sprint with the shared weights. On its own
      side's weights it rides on top.
    - Seen from behind in the sprint, her raised deltoid hides most of the knot (`stageD-gait.png`). The view from the
      front shows all of it.
 
-2. **The stockings' knee is smoothed 1 pass instead of Body Type 2's 4.** Her sprint bends the knee 135° (Body Type
-   2's: 116°). With 4 passes, more skin showed behind her knee than behind Body Type 2's in its own loops. The table
+2. **The stockings' knee is smoothed 1 pass instead of Body Type 3's 4.** Her sprint bends the knee 135° (Body Type
+   2's: 116°). With 4 passes, more skin showed behind her knee than behind Body Type 3's in its own loops. The table
    gives the bare skin behind the knees, in mm², both knees together: the most in any frame, then the mean.
 
    | Passes | Walk | Run | Sprint | Stocking self-crossings in the loops (walk / run / sprint, most) | Walk test pose |
    | --- | --- | --- | --- | --- | --- |
-   | Body Type 2, 4 (shipped, passed in game) | 3,428; 1,244 | 5,830; 3,062 | 5,482; 4,136 | 55 / 126 / 187 | clean |
+   | Body Type 3, 4 (shipped, passed in game) | 3,428; 1,244 | 5,830; 3,062 | 5,482; 4,136 | 55 / 126 / 187 | clean |
    | Her, 4 | 4,937; 1,711 | 7,446; 4,221 | 9,228; 6,334 | 65 / 166 / 283 | clean |
    | Her, 2 | 3,987; 1,336 | 4,606; 3,002 | 6,556; 4,404 | 71 / 174 / 290 | clean |
    | **Her, 1** | **3,180; 1,158** | **4,338; 2,585** | **5,579; 3,701** | **73 / 179 / 291** | **clean** |
    | Her, 0 | 3,180; 1,124 | 4,074; 2,480 | 5,337; 3,251 | 88 / 186 / 293 | 21 pairs |
 
-   - With 1 pass she shows about what Body Type 2 does, which passed in game after its knee fix (the Body Type 2
-     plan §17). With 4 her sprint showed 1.7 times Body Type 2's worst frame, and her run 1.3 times.
+   - With 1 pass she shows about what Body Type 3 does, which passed in game after its knee fix (the Body Type 3
+     plan §17). With 4 her sprint showed 1.7 times Body Type 3's worst frame, and her run 1.3 times.
    - The cost is a few more folds inside the knee crease, 3–12%, as on the halfling.
    - With 0 passes the stocking folds above the back of the knee in the walk test pose (21 pairs), the v1 lesson.
      So 1 pass is the least that keeps the walk clean. In the stride test pose the pieces cross themselves in 62
-     pairs (Body Type 2: 54); leg-back stays clean.
+     pairs (Body Type 3: 54); leg-back stays clean.
 
-The other bodies weigh exactly as before. Body Types 1 and 2, the gnome, the halfling and the dwarf were each
+The other bodies weigh exactly as before. Body Types 1 and 3, the gnome, the halfling and the dwarf were each
 re-skinned with today's script on a copy: 22 pieces each, largest difference 0.000000.
 
-**Test poses, Body Type 2 / half-orc** (`review/halforc/stageD-poses-bt2.json`, `stageD-poses.json`). Inside means
+**Test poses, Body Type 3 / half-orc** (`review/halforc/stageD-poses-bt2.json`, `stageD-poses.json`). Inside means
 vertices more than 1.5 mm inside the visible body (deepest mm). Then come crossings with the body, between pieces and
 within one piece, and the body's own crossings. Poses not listed are clean on both.
 
@@ -543,16 +543,16 @@ within one piece, and the body's own crossings. Poses not listed are clean on bo
 | ankle-up-25 / ankle-down-30 | 0 / 0 | 10 / 10 | 0 / 0 | 0 / 0 | 54 / 50 |
 | ankle-roll-15 | 0 / 0 | 4 / 2 | 0 / 0 | 0 / 0 | 54 / 50 |
 
-- Her test poses are Body Type 2's, within a few pairs.
+- Her test poses are Body Type 3's, within a few pairs.
 - In arms-raised her vest folds on itself at the back of the right armhole (16 pairs; arms-up-100: 4). It is the
-  place where the dwarf's vest folds when her arm presses it. The render looks like Body Type 2's.
+  place where the dwarf's vest folds when her arm presses it. The render looks like Body Type 3's.
 - In sit, crouch and kneel the extra pairs are the frill against the shorts at the front of the leg hem, up to
   0.8 mm deep.
 
-**Her loops against Body Type 2's** (`review/halforc/stageD-walk.json`, `-run.json`, `-sprint.json`;
-Body Type 2's are `stageD-bt2-*.json`) [measured]:
+**Her loops against Body Type 3's** (`review/halforc/stageD-walk.json`, `-run.json`, `-sprint.json`;
+Body Type 3's are `stageD-bt2-*.json`) [measured]:
 
-| Body Type 2 / her | Walk | Run | Sprint |
+| Body Type 3 / her | Walk | Run | Sprint |
 | --- | --- | --- | --- |
 | Bare skin behind the knees, most in a frame (mm²) | 3,428 / 3,180 | 5,830 / 4,338 | 5,482 / 5,579 |
 | Shoulder bows inside the body: most; deepest | 38; 4.9 / 1; 1.7 | 802; 26.0 / none | 342; 9.3 / 7; 4.0 |
@@ -566,24 +566,24 @@ Body Type 2's are `stageD-bt2-*.json`) [measured]:
 
 **What is left, and why I'd leave it** [mine]:
 - **The vest and corset at the side under the arm.** Her hanging arm presses into the side of the vest and corset
-  in every walk frame (x ±0.19, z 1.47–1.50 at rest), as Body Type 2's does: up to 85 vertices, 17.7 mm (Body Type
-  2: 101, 16.8). It is under her arm, and Body Type 2 passed in game with it.
+  in every walk frame (x ±0.19, z 1.47–1.50 at rest), as Body Type 3's does: up to 85 vertices, 17.7 mm (Body Type
+  2: 101, 16.8). It is under her arm, and Body Type 3 passed in game with it.
 - **The cup cord at the cleavage.** It rests on the corset by design, 0.06 mm off it at rest on both bodies. In her
-  loops it comes to 0.01 mm (Body Type 2: 0.04), and the check counts the touching faces as crossings: up to 22
+  loops it comes to 0.01 mm (Body Type 3: 0.04), and the check counts the touching faces as crossings: up to 22
   pairs in the sprint, at the inner top of the right cup. Nothing that thin can show.
 - **The studs at the upper vest front.** In the run and sprint (up to 11 pairs, 2.5 mm), near her shoulder (x −0.13,
   z 1.56 at rest), where the vest bends as her arm swings. The halfling's were 35 pairs, 2.5 mm, and passed in
   game; the dwarf's 92, 5.4 mm.
 - **The garters at the shorts' leg hem in the sprint.** 4 of 13 frames, up to 18 pairs, 6.0 mm, at the front of each
-  thigh, where the strap runs up under the hem and frill (Body Type 2: 1 frame, 12 pairs, 4.1 mm; the dwarf: 58
-  pairs, 4.7 mm). Her thigh swings 99° (Body Type 2: 86°). The strap goes under the frill there
+  thigh, where the strap runs up under the hem and frill (Body Type 3: 1 frame, 12 pairs, 4.1 mm; the dwarf: 58
+  pairs, 4.7 mm). Her thigh swings 99° (Body Type 3: 86°). The strap goes under the frill there
   (`stageD-gait.png`, legs).
 - **The stocking in the knee crease** goes into the crease as on every body: sprint 154 vertices, up to 49.9 mm
-  (Body Type 2: 99, 40.4; the dwarf: 167, 45.2). The crease is closed in those frames.
+  (Body Type 3: 99, 40.4; the dwarf: 167, 45.2). The crease is closed in those frames.
 - **The stocking hem at the ankle** (C1's item). In three sprint frames the hem comes up to 2.6 mm above the shin
   mask's edge on one leg, but no skin shows in those frames. The worst gap in any frame is 66 mm², at the back of
-  the ankle (Body Type 2's sprint: 145). Both pairs of boots cover the ankle.
-- **Her body crosses itself** 224–262 times in the loops (Body Type 2: 215–1,174), in her hands and toes.
+  the ankle (Body Type 3's sprint: 145). Both pairs of boots cover the ankle.
+- **Her body crosses itself** 224–262 times in the loops (Body Type 3: 215–1,174), in her hands and toes.
 
 **Boots:** her loops in both pairs give exactly stage A's picture, and the stockings' new weights change no boot
 number (`review/halforc/stageD-boot-poses.json`, `stageD-red-boot-poses.json`):
@@ -596,28 +596,28 @@ number (`review/halforc/stageD-boot-poses.json`, `stageD-red-boot-poses.json`):
 **Rest check:** 0 FAIL, the same 5 WARN (in `stageD-poses.json`).
 
 **Renders** (`review/halforc/`, each with a `-phone` layout):
-- `stageD-poses-worst.png`: Body Type 2 | half-orc in the test poses. The views are the armhole from behind with the
+- `stageD-poses-worst.png`: Body Type 3 | half-orc in the test poses. The views are the armhole from behind with the
   arms raised, the armpit, the shoulder bow with the arms raised and up, the knee and hip crease in stride, the hip
   crease in sit and crouch, kneel, the crotch in contrapposto, the cleavage bent forward, and the buckle twisted.
-- `stageD-gait.png`: Body Type 2 | half-orc at the same point in each loop (her loops are longer, so the times are
+- `stageD-gait.png`: Body Type 3 | half-orc at the same point in each loop (her loops are longer, so the times are
   scaled), except the knees, which show each body's worst frame for the left knee. The views are the shoulder bow
   in the walk and sprint, the back of the knee in the walk, run and sprint, the legs in the sprint, and the waist in
   the sprint, front and side. The waist views turn with her spine.
-- `stageD-changes.png`: Body Type 2's settings | hers on her: the shoulder bow in the walk and sprint, and the back of
+- `stageD-changes.png`: Body Type 3's settings | hers on her: the shoulder bow in the walk and sprint, and the back of
   the knee in the walk, run and sprint.
 
 **Tools changed** (unit tests pass, 79):
 - `skin_dorothy_outfit.py`:
-  - `--body=HRC_F` takes Body Type 2's settings, a knot per side and 1 stocking pass.
+  - `--body=HRC_F` takes Body Type 3's settings, a knot per side and 1 stocking pass.
   - New trial option `--knot-per-side`.
   - The other bodies' weights are unchanged.
-- `render_dorothy_poses.py`: her boots are Body Type 2's (targets and frame), and the right armhole from behind
+- `render_dorothy_poses.py`: her boots are Body Type 3's (targets and frame), and the right armhole from behind
   with the arms raised.
 
 **Backups:**
 - `dorothy-hrc-20261123-preC2.blend`: C1
 - `dorothy-hrc-20261123-pre-skin.blend`: C2 adopted, before any weights
-- `dorothy-hrc-20261123-d1.blend`: Body Type 2's settings
+- `dorothy-hrc-20261123-d1.blend`: Body Type 3's settings
 
 The trial workbenches are deleted. The C2 alternatives (`dorothy-hrc-c2-carry.blend`, `dorothy-hrc-c2-rebuild.blend`)
 are kept until the half-orc ships.
@@ -640,7 +640,7 @@ Nothing is exported or built.
 
 **Review images** (`review/halforc/`, each with a `-phone` layout):
 - `stageE-shoulder-tails.png`: the shoulder tails in the cloth preview. The columns are:
-  1. Body Type 2 as shipped (cloth)
+  1. Body Type 3 as shipped (cloth)
   2. the half-orc as cloth, with her vanilla set
   3. hers skinned in the carried shape (my default)
   4. hers skinned in the shape baked in her idle (the alternative)
@@ -650,13 +650,13 @@ Nothing is exported or built.
   arms forward with the elbows bent.
 - `stageE-shoulder-closeups.png`: the two skinned shapes up close: carried | baked. The views are the left bow in
   her still idle (front, back), and the right bow at rest, with the arms up 100° and forward 90°.
-- `stageE-thigh-tails.png`: the thigh tails. The columns are Body Type 2 as shipped, hers as carried (A) and hers
+- `stageE-thigh-tails.png`: the thigh tails. The columns are Body Type 3 as shipped, hers as carried (A) and hers
   dropped again (B, saved).
-- `stageE-colliders.png`: Body Type 2 and the half-orc at rest, each with its own vanilla set and Dorothy's arm
+- `stageE-colliders.png`: Body Type 3 and the half-orc at rest, each with its own vanilla set and Dorothy's arm
   colliders.
 - `stageE-cloth*.json`: the preview's numbers:
   - `stageE-cloth.json`: hers as cloth, three sets
-  - `stageE-cloth-bt2.json`: Body Type 2
+  - `stageE-cloth-bt2.json`: Body Type 3
   - `stageE-cloth-carried.json` and `stageE-cloth-baked.json`: the two skinned shapes
 - `stageE-poses.json`, `-walk`, `-run`, `-sprint`, `-boot-poses`, `-red-boot-poses`: the checks after the drop
   (the carried shape).
@@ -665,7 +665,7 @@ Nothing is exported or built.
 **Colliders** (`tools/fit_dorothy_colliders.py body=HRC_F pad=3 bulge_mm=8`). Radii in mm, pad included, both
 sides alike:
 
-| Sphere | Body Type 2 (shipped) | Dwarf | Half-orc |
+| Sphere | Body Type 3 (shipped) | Dwarf | Half-orc |
 | --- | --- | --- | --- |
 | Shoulder | 74.7 | 75.0 / 75.2 | **76.5** (as fitted 76.1) |
 | Elbow | 59.1 | 58.2 / 58.1 | 58.1 |
@@ -673,7 +673,7 @@ sides alike:
 | Hip / knee / ankle (legs, for the drop only) | - | - | 116.7 / 72.9 / 44.1 |
 
 - The bulge rule grows her shoulder only 0.4 mm (76.1 to 76.5): her deltoid stands just past the rule's 8 mm
-  out of the fitted sphere, where Body Type 2's and the dwarf's stand about 11.6 mm out (the tool's notes).
+  out of the fitted sphere, where Body Type 3's and the dwarf's stand about 11.6 mm out (the tool's notes).
 - With the carried default (below), her arm set isn't shipped: she has no cloth, and the builder refuses a
   collider set for a body without cloth. It served the preview and the baked alternative.
 
@@ -682,7 +682,7 @@ shoulder, linked into one capsule across the back (`stageE-colliders.png`), with
 - The game applies a body's set to a mod's cloth (1.0.0.11, the thigh tails' upside-down L). It can't be turned
   off from the mod.
 - In the stand-in idle, before the cloth moves, 138 of the 140 free shoulder tail vertices lie inside it, up to
-  50.6 mm deep (46.6 at rest). Body Type 2's set stays 66.8 mm clear of them.
+  50.6 mm deep (46.6 at rest). Body Type 3's set stays 66.8 mm clear of them.
 - In the preview it throws a tail out and crumples it in every pose (column 2): off the skin at the median, 27.1 mm
   in the stand-in idle and 30.1 in her still idle (p95 up to 75 mm), against 6.9 and 6.3 with her arm set
   alone.
@@ -692,7 +692,7 @@ shoulder, linked into one capsule across the back (`stageE-colliders.png`), with
 so they move with their skin). Free vertices more than 1 mm inside the body, and how far they stand off the skin,
 p5 / median / p95 in mm:
 
-| | Body Type 2, shipped (cloth) | Hers as cloth, her arms only | Hers as cloth, with her vanilla set | **Hers skinned, carried (default)** | Hers skinned, baked |
+| | Body Type 3, shipped (cloth) | Hers as cloth, her arms only | Hers as cloth, with her vanilla set | **Hers skinned, carried (default)** | Hers skinned, baked |
 | --- | --- | --- | --- | --- | --- |
 | Off the skin, stand-in idle | 6.4 / 11.0 / 21.5 | 3.2 / 6.9 / 24.0 | 5.8 / 27.1 / 70.4 | **7.9 / 11.7 / 24.5** | 3.1 / 6.2 / 19.8 |
 | Off the skin, still idle | 6.1 / 9.2 / 20.6 | 3.1 / 6.3 / 23.6 | 4.2 / 30.1 / 75.1 | **7.9 / 11.7 / 24.4** | 3.0 / 6.2 / 20.2 |
@@ -701,7 +701,7 @@ p5 / median / p95 in mm:
 The two skinned shapes:
 - **Carried (default).** The shape the tails have on every body's mesh, carried to her at C2, with the weights
   from stage D. It lies along the skin, so it follows the skin smoothly in every pose. In her idle it sits as far
-  off the skin as Body Type 2's cloth does in the preview (median 11.7 against 11.0 mm). Nothing changes: every
+  off the skin as Body Type 3's cloth does in the preview (median 11.7 against 11.0 mm). Nothing changes: every
   test pose, every loop frame and both boots give exactly stage D's numbers.
   - The cost: the skin over the top of her shoulder stretches about 20% from the rest pose to her idle, and the
     tails stretch with it (p95 19.5%). In game, cloth keeps the hanging ends at their own length, so on her they
@@ -726,11 +726,11 @@ stocking, in mm: the median in each band below the knot, then over the whole tai
 
 | | 0-4 cm | 4-8 cm | 8-12 cm | 12-20 cm | All: median / p95 / max |
 | --- | --- | --- | --- | --- | --- |
-| Body Type 2, shipped (dropped) | 4.1 | 12.0 | 22.7 | 36.4 | 25.7 / 52.5 / 62.1 |
+| Body Type 3, shipped (dropped) | 4.1 | 12.0 | 22.7 | 36.4 | 25.7 / 52.5 / 62.1 |
 | Half-orc, A: carried | 4.1 | 11.8 | 21.8 | 35.3 | 25.1 / 51.9 / 61.7 |
 | **Half-orc, B: dropped again (saved)** | 4.4 | 11.3 | 20.4 | 33.1 | **23.4 / 49.0 / 57.2** |
 
-- **The drop changes them little.** No vertex moves more than 7.2 mm, and B sits just inside Body Type 2's
+- **The drop changes them little.** No vertex moves more than 7.2 mm, and B sits just inside Body Type 3's
   shipped tails. In the renders, A and B are hard to tell apart. I saved B, by the plan's rule, and kept A in a
   backup.
 - **It is settled.** 300 frames gives the same numbers as 150, within 0.1 mm.
@@ -780,26 +780,26 @@ shape, and thigh tails B. The clothes now have a half-orc mesh, and the bundle b
 Nothing is synced to the Toolkit, deployed or committed.
 
 **Export** (`tools/export_dorothy.py --item outfit --body HRC_F`, from `dorothy-hrc.blend`). The boots have no
-half-orc mesh (answer 2 (a)): she wears Body Type 2's through DefaultParent.
+half-orc mesh (answer 2 (a)): she wears Body Type 3's through DefaultParent.
 
 | Mesh | Vertices / triangles | Bones | Texels per metre at 2048 |
 | --- | --- | --- | --- |
-| Clothes, shoulder tails included | 29,980 / 54,388 | 80 | 1675 (Body Type 2: 1678) |
-| Body Type 2: clothes + shoulder tails (cloth) | 29,560 + 420 / 53,748 + 640 | 80 | 1678 / 2006 |
+| Clothes, shoulder tails included | 29,980 / 54,388 | 80 | 1675 (Body Type 3: 1678) |
+| Body Type 3: clothes + shoulder tails (cloth) | 29,560 + 420 / 53,748 + 640 | 80 | 1678 / 2006 |
 
 - **One mesh, no cloth.** Her shoulder tails stay in the joined mesh, skinned, as the thigh tails do, so her counts
-  are exactly Body Type 2's two meshes together. The mesh has no vertex colour (only a Cloth mesh carries one).
-- **80 bones**, as Body Type 2's: her skeleton is Body Type 2's, which has no Shoulder_Twist bones.
-- **`check_garment.py`, export scene: no FAIL**, and the same kinds of warning as Body Type 2
+  are exactly Body Type 3's two meshes together. The mesh has no vertex colour (only a Cloth mesh carries one).
+- **80 bones**, as Body Type 3's: her skeleton is Body Type 3's, which has no Shoulder_Twist bones.
+- **`check_garment.py`, export scene: no FAIL**, and the same kinds of warning as Body Type 3
   (`dorothy-outfit/review/export-check-HRC_F.json`):
   - UV overlaps: the mirrored halves share texels.
-  - UV winding by side: 2,058 (Body Type 2: 2,048). No UV is folded.
-  - Faces toward the body: 2,613 (Body Type 2: 2,576 on its clothes, with the tails a separate mesh). These are
+  - UV winding by side: 2,058 (Body Type 3: 2,048). No UV is folded.
+  - Faces toward the body: 2,613 (Body Type 3: 2,576 on its clothes, with the tails a separate mesh). These are
     the rolled rims and inner layers.
-  - Edge length: 95% of edges under 15.1 mm (Body Type 2: 15.0).
+  - Edge length: 95% of edges under 15.1 mm (Body Type 3: 15.0).
 - **No UV moved.** Each triangle's three UV corners, compared as a set with Body Type 1's two meshes together,
   match except n-gons split along the other diagonal: 14 triangles, with the same corners and the same UV area
-  (against Body Type 2: 8). One texture set serves all six bodies.
+  (against Body Type 3: 8). One texture set serves all six bodies.
 - **The other bodies are untouched.** All fifteen other `.glb` files are byte-for-byte unchanged.
 
 **Manifests and colliders:**
@@ -820,7 +820,7 @@ half-orc mesh (answer 2 (a)): she wears Body Type 2's through DefaultParent.
 - **Race map:** the clothes' root template keeps its parent's map (`ARM_Camp_Body`, 14 races) with our visuals
   at the five fitted races, and adds Half-Orc Female (`eb81b1de-...`), which the parent lacks, pointing to her
   visual. The parent's 4 `ParentRace` entries are kept. The two boots' maps are as before, with no half-orc entry,
-  so she keeps Body Type 2's boots.
+  so she keeps Body Type 3's boots.
 - **Toolkit dry run** (nothing written): her GR2 new; `GUI/metadata.lsf` and 16 other LSF files changed; 55 files
   match, every other mesh and texture among them. The meta's version reads 1.1.0.18.
 
@@ -839,7 +839,7 @@ half-orc mesh (answer 2 (a)): she wears Body Type 2's through DefaultParent.
   - the shoulder tails, skinned for the first time. In her idle they reach a little further down the arm than
     the cloth tails on the other bodies (stage E). Also watch them with the arms raised and in the sprint.
   - the bows' knots and loops in the sprint, now with a knot per side (stage D)
-  - the back of the stocking at the thigh and the knee in the sprint (stage D: about what Body Type 2 shows)
+  - the back of the stocking at the thigh and the knee in the sprint (stage D: about what Body Type 3 shows)
   - both boots in her sprint: the lace-ups' lacing and the red boots' upper against the stocking (stages A and D,
     answer 2 (a): fixed only if it shows)
   - the corset over her abs, and the narrower back belt loop and tab (stages C1 and C2)
@@ -855,7 +855,7 @@ You said "Go ahead". Details are in `docs/validation.md`, "Derethee half-orc fem
 - **The profile:** at 05:06 it lost Derethee and six other mods (39 entries -> 32), from outside this workshop.
   The raise found no entry to raise and wrote nothing. You said "I'll do it in game": you enable Derethee in the
   game's Mod Manager, and I leave the profile alone.
-- **In game, 1.1.0.19** (your screenshot, 2026-11-24): she wore Body Type 2's clothes, clipping at the abs and
+- **In game, 1.1.0.19** (your screenshot, 2026-11-24): she wore Body Type 3's clothes, clipping at the abs and
   knees. The game never read her mesh. Her race falls back to Human Strong Female (`DefaultParent`) unless the
   item's `ParentRace` map lists her with no parent, and every vanilla template that dresses her does. The builder
   had added her visual but not that entry.
@@ -870,9 +870,9 @@ You said "Go ahead". Details are in `docs/validation.md`, "Derethee half-orc fem
 **In game, 1.1.0.21** (your screenshot): her clothes fit now. The corset sat too low and showed a little of each
 nipple at the outer top of both cups.
 
-**Cause [measured].** Her nipple is covered: the cup edge sits 15-33 mm above it in these poses (Body Type 2's
+**Cause [measured].** Her nipple is covered: the cup edge sits 15-33 mm above it in these poses (Body Type 3's
 11.9 mm, §14). What shows is the areola painted on her body. Her body mask (`HRC_F_NKD_Body_A_MSK`, blue channel, also in
-green) paints a soft disc about 40 mm across, peaking at 123/255. Body Type 2's mask has no such disc; its green
+green) paints a soft disc about 40 mm across, peaking at 123/255. Body Type 3's mask has no such disc; its green
 shows only a small nipple. Extracts are in `reference/game/vanilla-tex/bodies/` (ignored).
 
 How far the cup edge would have to rise to hide it, worst of rest, both idles and the walk, at a third / half /
@@ -937,10 +937,10 @@ You said "commit and go ahead with stage H" (the half-orc fit is a1d655f), then 
 eventually have to fit githyanki".
 
 - **Tooltips** (corset, both boots, bag): "…and for female gnomes, halflings, dwarves and half-orcs". The boots say
-  it too: she wears the Body Type 2 boots, seen on her in game. Handles unchanged; module XML = global LOCA.
+  it too: she wears the Body Type 3 boots, seen on her in game. Handles unchanged; module XML = global LOCA.
 - **Summary / Mod Manager description**, 238 of 250 characters [mine]:
   > Derethee's camp outfit from The Wizard of Odd's YouTube shorts: satin corset, studded denim, stockings and two
-  > pairs of boots. For female characters of every race except githyanki and dragonborn, Body Types 1 and 2. In
+  > pairs of boots. For female characters of every race except githyanki and dragonborn, Body Types 1 and 3. In
   > the Tutorial Chest.
 
   Listing each race ran out of room (with half-orcs 259; githyanki needs about 11 more). Every female race but

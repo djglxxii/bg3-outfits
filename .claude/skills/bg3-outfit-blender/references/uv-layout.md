@@ -172,7 +172,7 @@ tile and skip this, but they still fail the folded-triangle check if their UVs f
 
 **Comparing UVs between exports** (another body, a re-export): the glTF exporter orders vertices
 differently for each body, so comparing UV arrays index by index reports moves that aren't there.
-Compare each triangle's three UV corners as a set. Derethee's Body Type 2 meshes matched Body Type
+Compare each triangle's three UV corners as a set. Derethee's Body Type 3 meshes matched Body Type
 1's except 6 triangles per mesh: n-gons split along the other diagonal, with the same corners and
 area (`other-bodies.md` §8).
 

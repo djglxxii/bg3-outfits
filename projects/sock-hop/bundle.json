@@ -1,14 +1,14 @@
 {
-  "module": "SockHopOutfit",
+  "module": "SockHopOutfit_63b941e6-13a6-107c-8507-9b6b92e5cce0",
   "name": "Sock Hop Outfit",
   "author": "djgLXXII",
-  "description": "Test build: the dress and the shoes. For Body Type 1. In a bag in the Tutorial Chest.",
-  "uuid": "ad3e1e82-224a-4507-8d5c-feac3528c84e",
+  "description": "A sock hop outfit: a pink off-shoulder top with a fur collar and a polka-dot scarf, a black poodle skirt, and black Mary Janes over frilly socks. For Body Type 1 (humans, elves, half-elves, drow and tieflings). In a purse in the Tutorial Chest.",
+  "uuid": "63b941e6-13a6-107c-8507-9b6b92e5cce0",
   "version": [
     1,
     0,
     0,
-    24
+    31
   ],
   "projects": [
     "sock-hop-dress",

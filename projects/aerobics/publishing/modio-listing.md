@@ -84,6 +84,8 @@ Every body type needs its own fitting, and doing them all up front is too much w
 
 The fabric and leather textures are built from CC0 scans by [Poly Haven](https://polyhaven.com) and [ambientCG](https://ambientcg.com).
 
+The character in the pictures has a head from [Elven Head Pack](https://mod.io/g/baldursgate3/m/elven-head-pack) by ManuliParoni and hair from [Tav's Hair Salon](https://mod.io/g/baldursgate3/m/tavs-hair-salon) by Toarie. Neither is needed for the outfit.
+
 ### Requirements
 
 None. The Aerobics Instructor Outfit uses Larian's own mod system and nothing else: **no Script Extender and no other mods required.**

@@ -1,5 +1,5 @@
 """Posed review renders of the skinned Sock Hop dress, or with item=SH_ShoesItem mask=150,36,15 the shoes and socks
-(stage 4). Never saves.
+(stage 4); the dress's views include its scarf (neck, neckl, neckfl, neckbl, neckback, neckbelow, ends). Never saves.
 
   blender.cmd --background reference/game/workbench/sock-hop.blend --python-exit-code 1
       [--python tools/skin_sock_hop_dress.py] --python tools/render_sock_hop_poses.py
@@ -50,13 +50,14 @@ LOOPS = dict(idle="IDLE_Still_Peace_01", walk="LOCO_Walk_F_Peace_01", run="LOCO_
 COLOUR = {"SH_Top": (.80, .45, .55), "SH_Collar": (.85, .85, .86), "SH_CollarFur": (.90, .90, .91), "SH_Belt": (.07, .07, .075), "SH_Buckle": (.20, .20, .21),
           "SH_Skirt": (.10, .09, .11), "SH_Bloomers": (.82, .82, .84), "SH_Thigh_Skin": (.62, .46, .38),
           "SH_ShoeUpper": (.035, .035, .04), "SH_ShoeSole": (.09, .09, .10), "SH_ShoeStrap": (.03, .03, .035),
-          "SH_ShoeBuckle": (.75, .62, .38), "SH_Sock": (.88, .88, .90), "SH_Leg_Skin": (.62, .46, .38)}
+          "SH_ShoeBuckle": (.75, .62, .38), "SH_Sock": (.88, .88, .90), "SH_Leg_Skin": (.62, .46, .38),
+          "SH_ScarfBand": (.20, .18, .21), "SH_ScarfKnot": (.26, .22, .26), "SH_ScarfEnds": (.20, .18, .21)}
 PETTICOAT, SKIN, HEADSKIN = (.70, .70, .72), (.62, .46, .38), (.62, .46, .38)
 CHECKER = int(opts.get("checker", 0))          # stage 5: cells across the atlas
 ALBEDO = opts.get("albedo")                     # stage 6: a colour atlas (absolute path)
 TEXTURED = Path(opts["textured"]).resolve() if "textured" in opts else None    # stage 6: the composed maps' previews
 TWO_SIDED = opts.get("two_sided", "0") == "1"   # the 2S shader's back faces
-ATLAS = {"SH_Top", "SH_Collar", "SH_CollarFur", "SH_Belt", "SH_Buckle", "SH_Skirt", "SH_Bloomers",      # the thigh skin keeps the body's UVs
+ATLAS = {"SH_Top", "SH_Collar", "SH_CollarFur", "SH_Belt", "SH_Buckle", "SH_Skirt", "SH_Bloomers", "SH_ScarfBand", "SH_ScarfKnot", "SH_ScarfEnds",      # the thigh skin keeps the body's UVs
          "SH_ShoeUpper", "SH_ShoeSole", "SH_ShoeStrap", "SH_ShoeBuckle", "SH_Sock"}                    # the shoes' atlas; the leg skin the body's
 rig = bpy.data.objects["Armature"]
 body = bpy.data.objects["HUM_F_NKD_Body_A_Mesh"]
@@ -262,7 +263,12 @@ VIEWS = dict(full=((.4, .9, .1), ("Root_M",), (0, 0, .15), 1.75), fullback=((.5,
              badge=((.02, -1, .04), ("Root_M",), (0, -.12, .19), .12),
              feet=((.35, .9, .12), ("Ankle_L", "Ankle_R"), (0, 0, .06), .55), feetback=((.35, -.9, .12), ("Ankle_L", "Ankle_R"), (0, 0, .06), .55),
              footl=((1, 0, .05), ("Ankle_L",), (0, .01, .05), .36), footr=((-1, 0, .05), ("Ankle_R",), (0, .01, .05), .36),
-             footfl=((.75, .65, .2), ("Ankle_L",), (0, .02, .05), .36), sock=((.8, .55, .12), ("Ankle_L",), (0, 0, .085), .15))
+             footfl=((.75, .65, .2), ("Ankle_L",), (0, .02, .05), .36), sock=((.8, .55, .12), ("Ankle_L",), (0, 0, .085), .15),
+             # the scarf: round the neck, from the knot's height
+             neck=((0, 1, .1), ("Neck_M",), (0, .03, .03), .20), neckl=((1, .05, .1), ("Neck_M",), (0, 0, .03), .20),
+             neckfl=((.7, .7, .15), ("Neck_M",), (0, .02, .03), .20), neckbl=((.7, -.7, .15), ("Neck_M",), (0, -.01, .03), .20),
+             neckback=((0, -1, .1), ("Neck_M",), (0, -.02, .03), .20), neckbelow=((.25, .8, -.55), ("Neck_M",), (0, .03, .01), .18),
+             ends=((1, .2, .05), ("Neck_M",), (0, .06, -.035), .16))     # the knot and ends in profile: their thickness
 for shot in opts["shots"].split(","):
     pose, view = shot.split(":")
     X = mats(pose)

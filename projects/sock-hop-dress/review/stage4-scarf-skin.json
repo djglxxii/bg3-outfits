@@ -1,0 +1,24 @@
+{
+ "summaries": {
+  "SH_ScarfKnot": "SH_ScarfKnot: 299 verts, influences {3: 299}, Chest_M 0.49, Neck_M 0.43, Head_M 0.08",
+  "SH_ScarfBand": "SH_ScarfBand: 2838 verts, influences {2: 380, 3: 2382, 4: 76}, Chest_M 0.47, Neck_M 0.46, Head_M 0.05, Scapula_R 0.01, Scapula_L 0.01",
+  "SH_ScarfEnds": "SH_ScarfEnds: 1562 verts, influences {2: 112, 3: 425, 4: 1025}, Chest_M 0.63, Neck_M 0.22, Scapula_L 0.06, Scapula_R 0.05, Head_M 0.04"
+ },
+ "knot": {
+  "Chest_M": 0.4948,
+  "Neck_M": 0.4268,
+  "Head_M": 0.0784
+ },
+ "unexpected_bones": {
+  "SH_ScarfKnot": [],
+  "SH_ScarfBand": [],
+  "SH_ScarfEnds": []
+ },
+ "settings": {
+  "band_sigma": 0.006,
+  "end_sigma": 0.003,
+  "knot_chest": 0.3,
+  "a_lift": 26.0,
+  "a_k": 9.7
+ }
+}

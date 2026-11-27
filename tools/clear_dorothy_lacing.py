@@ -10,7 +10,7 @@ Why (gnome plan, stage F, 2026-11-21): the foot rule squeezed the gnome's lacing
   - two hooks against the lace that runs round them (100)
   - the lowest lace, folded on itself in a tight bend (55). The crossing faces lie 1-13 mm apart along the
     same lace, so it is one tube collapsing, not two strands crossing.
-Body Types 1 and 2 have none, and this changes nothing there.
+Body Types 1 and 3 have none, and this changes nothing there.
 
 The halfling (halfling plan, stage F, 2026-11-22): 231 faces crossed, most of them her top hooks against the
 laces round them (350 pairs). Her lacing is squeezed to 0.57 of Body Type 1's height but her hooks only to

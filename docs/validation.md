@@ -146,7 +146,7 @@ both, as Derethee's did. The earlier UUID, `d85bb5d2-ab12-4513-8894-7ec36184e39e
   - **The rule:** a race with no body of its own (tieflings, elves, half-elves: `SAME_BODY`) wears the fitted
     human body's visual wherever the parent lists it. The workflow's race-map section records it.
   - **Result:** the bands' template now gives Tiefling Female the bands' visual (`71c82e8e-…`). Tiefling Female
-    Strong keeps the vanilla underwear, since Body Type 2 isn't fitted.
+    Strong keeps the vanilla underwear, since Body Type 3 isn't fitted.
   - **Other projects:** the rule changes nothing in any other project, because no other parent lists these races
     for a fitted body. A new unit test covers it; 78 tests pass.
   - **The headband on tieflings:** it was fitted to tiefling heads A–F at stage 3 (plan §14).
@@ -351,7 +351,7 @@ mod.io summary will eventually have to fit githyanki".
   and the global LOCA; only these four texts changed.
 - **Mod Manager description** (`bundle.json`, 238 characters), also the mod.io summary: "…satin corset, studded
   denim, stockings and two pairs of boots. For female characters of every race except githyanki and dragonborn,
-  Body Types 1 and 2. In the Tutorial Chest." Listing half-orcs took the old form to 259; naming the two races
+  Body Types 1 and 3. In the Tutorial Chest." Listing half-orcs took the old form to 259; naming the two races
   not fitted leaves room for githyanki ("except dragonborn", 224) [mine]. "YouTube" and "studded" come back.
 - **Listing** (`projects/dorothy/publishing/modio-listing.md`, HTML regenerated): the Half-Orc tag (on mod.io's
   BG3 race filter, read 2026-11-24), "female gnomes, halflings, dwarves and half-orcs" in "Good to know" and the
@@ -370,7 +370,7 @@ Stage G (`projects/dorothy/review/halforc-plan.md` §19). In game on 1.1.0.21 sh
 but a little of each nipple showed at the outer top of both cups. The user: "Go ahead" (the 12 mm default).
 
 - **Cause [measured]:** her body mask (`HRC_F_NKD_Body_A_MSK`, blue channel, also green) paints an areola disc
-  about 40 mm across (peak 123/255) that Body Type 2's mask lacks. The cup edge cleared her nipple by 15 mm or
+  about 40 mm across (peak 123/255) that Body Type 3's mask lacks. The cup edge cleared her nipple by 15 mm or
   more, but the disc's top rose up to 11 mm above it from the front and 24 mm from above and to the side.
 - **Fix:** `tools/raise_dorothy_neckline.py --body=HRC_F --clear=DOR_Vest:2.9 --riders=DOR_Studs,DOR_VestBows
   --rigid=DOR_Studs` raised the outer half of each cup 12 mm [mine] (shell columns 12-20, fading by 6 and 27);
@@ -401,12 +401,12 @@ but a little of each nipple showed at the outer top of both cups. The user: "Go 
 ## Derethee half-orc female, 1.1.0.18, synced 2026-11-23
 
 Stage G (`projects/dorothy/review/halforc-plan.md` §17-18). The user: "Go ahead" (after stage F). The release still
-waits: Body Type 2, gnomes, halflings, dwarves and now half-orcs go out together after a githyanki female fit.
+waits: Body Type 3, gnomes, halflings, dwarves and now half-orcs go out together after a githyanki female fit.
 
 - **Build:** `bundle.json` 1.1.0.18 (Version64 36169534507319314). 74 files, 68.3 MB. The clothes have HUM_F,
   HUM_FS, GNO_F, HFL_F, DWR_F and HRC_F visuals on one texture set; the boots have the first five. Half-Orc Female
   (`eb81b1de-…`, DefaultParent Human Strong Female) is added to the clothes' race map, pointing to the HRC_F
-  visual; the boots have no entry for her, so she wears the Body Type 2 boots through DefaultParent. Her clothes
+  visual; the boots have no entry for her, so she wears the Body Type 3 boots through DefaultParent. Her clothes
   have no cloth: the shoulder bows' tails are skinned into the one mesh, because her vanilla collider's 117 mm
   shoulder spheres threw them out in the cloth preview (plan §16). So her visual has no ClothProxyMapping and no
   collider. 79 unit tests pass.
@@ -422,7 +422,7 @@ waits: Body Type 2, gnomes, halflings, dwarves and now half-orcs go out together
   `modsettings.lsx`: 39 entries -> 32. Derethee (last in the order) and six other mods are gone; the other 32 keep
   their order and versions. The raise script found no Derethee entry and wrote nothing. The user: "I'll do it in
   game" (enable Derethee in the game's Mod Manager), so the profile is left as it is.
-- **In game, 1.1.0.19** (a new female half-orc, the user's screenshot, 2026-11-24): she wore Body Type 2's
+- **In game, 1.1.0.19** (a new female half-orc, the user's screenshot, 2026-11-24): she wore Body Type 3's
   clothes, clipping at the abs and knees, "no different from the unfitted version". Cause: her race has
   `DefaultParent` Human Strong Female, and the game reads a DefaultParent race's own `Visuals` entry only when the
   item's `ParentRace` lists it with the zero GUID. The builder had appended her visual without that entry. Every
@@ -446,11 +446,11 @@ waits: Body Type 2, gnomes, halflings, dwarves and now half-orcs go out together
 Stage H (`projects/dorothy/review/dwarf-plan.md` §19). The user: "commit and go ahead with stage H".
 
 - **Tooltips**, under their existing handles: the corset, both boots and the bag now end "fitted for
-  Body Types 1 and 2 (humans, elves, half-elves, drow and tieflings) and for female gnomes, halflings and
+  Body Types 1 and 3 (humans, elves, half-elves, drow and tieflings) and for female gnomes, halflings and
   dwarves". `english.xml` keeps its 8 handles, each with the same text in the module XML and the global
   LOCA; only these four texts changed.
 - **Mod Manager description** (`bundle.json`, 248 characters), also the mod.io summary: "…satin corset,
-  denim, stockings and two pairs of boots. For Body Types 1 and 2 (humans, elves, half-elves, drow,
+  denim, stockings and two pairs of boots. For Body Types 1 and 3 (humans, elves, half-elves, drow,
   tieflings), female gnomes, halflings and dwarves. In the Tutorial Chest." It drops "studded" to make
   room (listing review question 12) [mine].
 - **Listing** (`projects/dorothy/publishing/modio-listing.md`, HTML regenerated): the Dwarf tag (on
@@ -472,13 +472,13 @@ Stage H (`projects/dorothy/review/dwarf-plan.md` §19). The user: "commit and go
   - Profile entry raised from 1.1.0.15 to 1.1.0.17, with the meta's MD5, and BG3 and the Toolkit closed.
     39 entries; the other 38 and every byte outside ours are unchanged. Backup:
     `projects/dorothy/dist/deployment-backups/20261123-205106/`.
-- **Not yet:** a look at a tooltip in game, and the mod.io update with Body Type 2, gnomes, halflings and
+- **Not yet:** a look at a tooltip in game, and the mod.io update with Body Type 3, gnomes, halflings and
   dwarves. The user (2026-11-23): "I will not publish public yet. I forgot we still need to do githyanki and
   also look at half-orc."
 
 ## Derethee dwarf female, 1.1.0.14, synced 2026-11-23
 
-Stage G (`projects/dorothy/review/dwarf-plan.md` §17-18). The user: "go ahead with stage G". The Body Type 2,
+Stage G (`projects/dorothy/review/dwarf-plan.md` §17-18). The user: "go ahead with stage G". The Body Type 3,
 gnome and halfling update was not published on mod.io (only Body Type 1, 1.0.0.31, is), and the user chose to
 release it together with the dwarf after her stage H.
 
@@ -497,24 +497,24 @@ release it together with the dwarf after her stage H.
     `35b0e4c5…`, `PublishHandle` 6541643 and the two `Script` entries. Its `FileSize` (63,820,053) is again the
     previous pak's.
   - The three dwarf meshes are there. The logo is byte-identical to `art/modio`. The description and tooltips
-    still name Body Types 1 and 2, female gnomes and halflings (dwarves wait for stage H).
+    still name Body Types 1 and 3, female gnomes and halflings (dwarves wait for stage H).
   - Profile entry raised from 1.1.0.12 to 1.1.0.15, with the meta's MD5, and BG3 and the Toolkit closed. 39
     entries; the other 38 and every byte outside ours are unchanged. Backup:
     `projects/dorothy/dist/deployment-backups/20261123-203710/`.
 - **In game, 1.1.0.15** (a female dwarf): the user: "Dwarf looks great and I checked all other races to make
   sure nothing was broken and they are fine." This is the first in-game check of the dwarf fit, and a re-check
-  of Body Types 1 and 2, the gnome and the halfling on this build, whose meshes are byte-identical to 1.1.0.12.
-- **Not yet:** her text (stage H), and the mod.io update with Body Type 2, gnomes, halflings and dwarves.
+  of Body Types 1 and 3, the gnome and the halfling on this build, whose meshes are byte-identical to 1.1.0.12.
+- **Not yet:** her text (stage H), and the mod.io update with Body Type 3, gnomes, halflings and dwarves.
 
 ## Derethee halfling text, 1.1.0.11, synced 2026-11-22
 
 Stage H (`projects/dorothy/review/halfling-plan.md` §17). The user: "Proceed to stage h".
 
 - **Tooltips**, under their existing handles: the corset, both boots and the bag now end "fitted for
-  Body Types 1 and 2 (humans, elves, half-elves, drow and tieflings) and for female gnomes and
+  Body Types 1 and 3 (humans, elves, half-elves, drow and tieflings) and for female gnomes and
   halflings". `english.xml` keeps its 8 handles; only these four texts changed.
 - **Mod Manager description** (`bundle.json`, 247 characters), also the mod.io summary: "…satin
-  corset, studded denim, stockings and two pairs of boots. For Body Types 1 and 2 (humans, elves,
+  corset, studded denim, stockings and two pairs of boots. For Body Types 1 and 3 (humans, elves,
   half-elves, drow, tieflings), female gnomes and halflings. In the Tutorial Chest." It drops "a" and
   "ribboned" to make room, the cut drafted in the listing's review question 11 [mine].
 - **Listing** (`projects/dorothy/publishing/modio-listing.md`, HTML regenerated): the Halfling tag
@@ -535,7 +535,7 @@ Stage H (`projects/dorothy/review/halfling-plan.md` §17). The user: "Proceed to
     closed. 9 entries: the profile had been rewritten after 14:37 (38 entries then; the 14:37 backup
     keeps them). The other 8 and every byte outside ours are unchanged. Backup:
     `projects/dorothy/dist/deployment-backups/20261122-150225/`.
-- **Not yet:** a look at a tooltip in game, and the mod.io release of Body Type 2, gnomes and
+- **Not yet:** a look at a tooltip in game, and the mod.io release of Body Type 3, gnomes and
   halflings, which the user publishes.
 
 ## Derethee halfling female, 1.1.0.9, synced 2026-11-22
@@ -557,7 +557,7 @@ everything in place for a publish local".
     (36169534507319306), MD5 `a601bc37…`, `PublishHandle` 6541643 and the two `Script` entries. Its
     `FileSize` (61,186,840) is again the previous pak's (this one: 63,820,049).
   - The three halfling meshes are there. The logo is byte-identical to `art/modio`. The tooltips still
-    name Body Types 1 and 2 and female gnomes (halflings wait for stage H).
+    name Body Types 1 and 3 and female gnomes (halflings wait for stage H).
   - Profile entry raised from 1.1.0.8 to 1.1.0.10, with the meta's MD5, and BG3 and the Toolkit closed.
     38 entries now (the game has rewritten the profile with more mods since 11:48); the other 37 and every
     byte outside ours are unchanged. Backup: `projects/dorothy/dist/deployment-backups/20261122-143717/`.
@@ -573,10 +573,10 @@ Stage H (`projects/dorothy/review/gnome-plan.md` §16). The user: "go ahead with
 "Instead of 'women' just say 'female'".
 
 - **Tooltips**, under their existing handles: the corset, both boots and the bag say "fitted for
-  Body Types 1 and 2 (humans, elves, half-elves, drow and tieflings) and for female gnomes". The
+  Body Types 1 and 3 (humans, elves, half-elves, drow and tieflings) and for female gnomes". The
   module XML and the global LOCA carry the same text and handles.
 - **Mod Manager description** (`bundle.json`, 247 characters), also the mod.io summary: "…a satin
-  corset, studded denim, ribboned stockings and two pairs of boots. For Body Types 1 and 2 (humans,
+  corset, studded denim, ribboned stockings and two pairs of boots. For Body Types 1 and 3 (humans,
   elves, half-elves, drow, tieflings) and female gnomes. In the Tutorial Chest." It had 3
   characters to spare, so "studded denim vest and shorts" became "studded denim" [mine].
 - **Listing** (`projects/dorothy/publishing/modio-listing.md`, HTML regenerated): the Gnome tag
@@ -598,7 +598,7 @@ Stage H (`projects/dorothy/review/gnome-plan.md` §16). The user: "go ahead with
     closed. 8 entries; the other 7 and every byte outside ours are unchanged. Backup:
     `projects/dorothy/dist/deployment-backups/20261122-114813/`.
 - **In game, 1.1.0.8:** the user: "I also re-checked the other female model types and they all
-  look correct." Body Types 1 and 2 are seen unchanged after the gnome was added.
+  look correct." Body Types 1 and 3 are seen unchanged after the gnome was added.
 - **Not yet:** the tooltip text seen in game; the mod.io update, which waits for halflings and
   the user's request.
 
@@ -613,40 +613,43 @@ Stage G (`projects/dorothy/review/gnome-plan.md` §14). The user: "I am home now
   second dry run: 66 match. Backup: `projects/dorothy/toolkit-backup/20261122-112534/`.
 - **What it replaced:** the Mods-folder pak was 1.1.0.3's Publish Local (20 November, 22:21,
   58,548,140 bytes), though the profile entry read 1.1.0.4 with 1.1.0.3's MD5. 1.1.0.4's text
-  was synced but never published locally, so its Body Type 2 tooltips reach the game for the
+  was synced but never published locally, so its Body Type 3 tooltips reach the game for the
   first time here.
 - **Publish Local 1.1.0.6** (the user, 11:28): 66 files, ours minus the top-level `.loca`.
   - Only `GUI/metadata.lsf` and `meta.lsx` differ. `meta.lsx` has Version64 1.1.0.6
     (36169534507319302), MD5 `33de12a4…`, `PublishHandle` 6541643 and the two `Script` entries.
     Its `FileSize` (58,548,140) is the previous pak's, not this one's (61,186,784).
   - The three gnome meshes are there. The logo is identical to our build's. The four
-    tooltips say "fitted for Body Types 1 and 2" (the gnome waits for stage H).
+    tooltips say "fitted for Body Types 1 and 3" (the gnome waits for stage H).
   - Profile entry raised from 1.1.0.4 to 1.1.0.6, with the meta's MD5, and BG3 and the Toolkit
     closed. 8 entries: the game had rewritten the profile at 11:22, adding More Hirelings 2's
     Githyanki and Half-Orc Pack and Gnome Pack. The other 7 and every byte outside ours are
     unchanged. Backup: `projects/dorothy/dist/deployment-backups/20261122-112943/`.
 - **In game, 1.1.0.6** (a new gnome character): the user: "I just checked it out, I can't find
   anything wrong with what you've created." This is the first in-game check of the gnome fit.
-  Body Types 1 and 2 weren't reported in this test. Their GR2s match the Toolkit's, which were
+  Body Types 1 and 3 weren't reported in this test. Their GR2s match the Toolkit's, which were
   1.1.0.3's, the build that passed on both.
 - **Not yet:** gnome text (tooltips, description, listing: stage H), and the mod.io update,
   which waits for the user's request.
 
-## Derethee Body Type 2 text, 1.1.0.4, synced 2026-11-20
+## Derethee Body Type 3 text, 1.1.0.4, synced 2026-11-20
+
+(Renumbered 2026-11-27 to the game's body numbers: the texts quoted here say "Body Types 1 and 2" in
+the paks up to 1.1.0.26. `docs/developer-handbook.md`, 2026-11-25 Game data entry.)
 
 Stage H (`projects/dorothy/review/body-type-2-plan.md` §5 H). The user: "commit it, then go ahead
 with stage H".
 
 - **Tooltips**, under their existing handles: the corset, both boots and the bag now say
-  "fitted for Body Types 1 and 2: humans, elves, half-elves, drow and tieflings". The module XML
+  "fitted for Body Types 1 and 3: humans, elves, half-elves, drow and tieflings". The module XML
   and the global LOCA carry the same text and handles.
 - **Mod Manager description** (`bundle.json`, 247 characters), also the mod.io summary: "…For
-  Body Types 1 and 2: humans, elves, half-elves, drow and tieflings. In the Tutorial Chest." The
+  Body Types 1 and 3: humans, elves, half-elves, drow and tieflings. In the Tutorial Chest." The
   credit to The Wizard of Odd stays.
 - **Listing** (`projects/dorothy/publishing/modio-listing.md`, HTML regenerated): tags add Body
-  Type 2 and no Half-Orc; "Good to know" warns that half-orc women get the Body Type 2 fit but clip;
+  Type 2 and no Half-Orc; "Good to know" warns that half-orc women get the Body Type 3 fit but clip;
   an update note for 1.1; the release record gains mod.io ID 6541643 with 1.0.0.31.
-- **Which Body Type 2 races were seen:** a drow and Karlach (a tiefling), on 1.1.0.3. Body Type 2
+- **Which Body Type 3 races were seen:** a drow and Karlach (a tiefling), on 1.1.0.3. Body Type 3
   humans, elves and half-elves name the same Human Strong Female body directly, as the drow does,
   so they're inferred until seen (listing review question 8).
 - **Build:** `bundle.json` 1.1.0.4 (Version64 36169534507319300). 70 unit tests pass. Only text
@@ -660,7 +663,7 @@ with stage H".
 - **Not yet:** Publish Local of 1.1.0.4 (the user), its audit and the profile entry; the tooltip
   text in game; the mod.io update, which waits for the user's request.
 
-## Derethee Body Type 2, 1.1.0.0, synced 2026-11-20
+## Derethee Body Type 3, 1.1.0.0, synced 2026-11-20
 
 The user: "go ahead with stage G" (`projects/dorothy/review/body-type-2-plan.md` §5 G, §16).
 
@@ -686,14 +689,14 @@ The user: "go ahead with stage G" (`projects/dorothy/review/body-type-2-plan.md`
   when the character runs, the stockings are clipping inside the popliteal region", "very
   slight clipping. I almost didn't notice it."
 - **Fix, 1.1.0.2** (`projects/dorothy/review/body-type-2-plan.md` §17): the stockings'
-  smoothing behind the knee on Body Type 2 goes from 12 passes to 4. In the game's own run
-  frames the exposed skin halves, to within Body Type 1's range. Only the Body Type 2 clothes
+  smoothing behind the knee on Body Type 3 goes from 12 passes to 4. In the game's own run
+  frames the exposed skin halves, to within Body Type 1's range. Only the Body Type 3 clothes
   mesh changed. Synced to the Toolkit with BG3 and the Toolkit closed; backup
   `projects/dorothy/toolkit-backup/20261120-221920/`. The 1.1.0.1 pak is backed up in
   `projects/dorothy/dist/deployment-backups/20261120-221919-publish-local-1.1.0.1/`.
 - **Publish Local 1.1.0.3** (the user, 22:21): 63 files; only `GUI/metadata.lsf` and
   `meta.lsx` differ from ours (Version64 1.1.0.3, MD5 `936621dd…`, `PublishHandle` 6541643,
-  two `Script` entries). The Body Type 2 clothes GR2 differs from 1.1.0.1's, as intended.
+  two `Script` entries). The Body Type 3 clothes GR2 differs from 1.1.0.1's, as intended.
   - Profile entry raised from 1.1.0.1 to 1.1.0.3, with BG3 and the Toolkit closed.
     Backup: `projects/dorothy/dist/deployment-backups/20261120-222224/`.
   - The game had rewritten the profile at 22:01, during the 1.1.0.1 test, down to 6 entries
@@ -703,17 +706,17 @@ The user: "go ahead with stage G" (`projects/dorothy/review/body-type-2-plan.md`
     `deployment-backups/20261120-215734/`.
 - **In game, 1.1.0.3** (a new test character): the user: "I don't see anything wrong with it
   now. Even body type 1, I checked it and if there's any clipping it's not noticeable."
-  Body Type 2's knee fix holds when running, and Body Type 1 is unchanged.
+  Body Type 3's knee fix holds when running, and Body Type 1 is unchanged.
 - **Races, 1.1.0.3** (the user):
   - Karlach looks fine. That confirms she reaches the Human Strong Female visual in game
     (Tiefling Karlach → Tiefling Female Strong → Human Strong Female).
-  - A Body Type 2 drow looks fine.
+  - A Body Type 3 drow looks fine.
   - Lae'zel shows the standard camp clothes: githyanki keep the parent's vanilla visual, as
     planned (out of scope).
   - A female half-orc shows severe clipping. She gets the Human Strong Female mesh through
     `DefaultParent`, but her body doesn't match it. The user isn't concerned; the listing
     leaves half-orcs out.
-- **Then:** stage H's text, in "Derethee Body Type 2 text, 1.1.0.4" above. The mod.io update
+- **Then:** stage H's text, in "Derethee Body Type 3 text, 1.1.0.4" above. The mod.io update
   waits for the user's request.
 
 ## Derethee on mod.io, 1.0.0.31, published 2026-11-20
@@ -2500,3 +2503,74 @@ made the held edge less noticeable in the run, so it does hold the cloth nearer 
   disk, unbuilt, until release. `projects/sock-hop/dist/SockHopOutfit.pak`, 27,338,098 bytes, SHA-256 17e606eaae95efe7...;
   94 unit tests pass; image metadata 0. Deployed with BG3 closed: the installed pak matches the build; only the Sock Hop
   entry's version changed (41 mods).
+
+## Sock Hop dress: the neck scarf, 1.0.0.25 to 1.0.0.27; passed in game (2026-11-27)
+
+The scarf is part of the dress (SH_DressItem; handbook 2026-11-27). Its own mesh in the dress's GR2, Scarf, after Fur.
+
+- **1.0.0.25** (built and deployed): each ribbon end one sheet, with a back on the same places at export (the dress's shader
+  is one-sided). **In game** (user): "The scarf looks like a thin piece of paper here. It needs to have thickness and volume
+  ... The scarf needs to have some bulk to it", and the earlier "lying flat against the neck" was the same fault.
+- **1.0.0.26** (built and deployed): the band 7 mm thick (3 before) with a 1.5 mm bulge, the knot 20 mm deep, each end a
+  closed piece 7 mm across its middle, 3 at its edges, 3.5 through the slit, 2 at the tip [mine]; no backs at export. No
+  crossings at rest; ends unwrapped angle-based, UV gate all 0; scarf 9,232 triangles (dress drawn about 67,500). Bending
+  poses: the ends sink into the fur up to 7.5 mm (corpse), 5.6 (praying), 5.0 (landing); the collar 4.1 (corpse). **In
+  game** (user): "I think the scarf thickness looks good now, but the material itself is too smooth".
+- **1.0.0.27** (built and deployed): Poly Haven `crepe_satin` at twice its size, tilt 2.5 deg, roughness 0.48-0.64 from its
+  map, creases along the band (0.5 mm) [mine]; the band's mean NM tilt 0.47 -> 3.4 deg, the ends 3.5-3.9; no height steps
+  (`review/stage6-texture-report.json` "scarf"; `review/stage6-scarf-v3-band-before-after.png`). **In game** (user): "Yes I
+  think that looks good. I approve of the scarf." The scarf passes on HUM_F.
+
+## Sock Hop shoes: the toe back to +25 mm, 1.0.0.28 built and deployed (2026-11-27)
+
+The shoes had passed at +35 (1.0.0.21). The user then: "I would like to go back on the shoe decison and go from the 35mm to
+25mm". `tools/create_sock_hop_shoes.py` defaults to `--toe=25` and every stage was rerun on it.
+
+- **Model**: sole 26.25 cm (27.25 at +35), 55,980 triangles both feet; no crossings at rest. Weights as before (80% shin,
+  20% foot). The sink into the ground where a loop leans the shin, measured at +25 when the options were shown (handbook
+  2026-11-27): sneak 55 mm, run 43, jump 91 (at +35: 64, 48, 99).
+- **UVs** gate all 0, patent, sole and knit 3,424 texels/m, lace 5,136; the strap's end caps stretched as before.
+  **Textures**: no height steps. **Export**: Body 32,998 vertices, 55,980 triangles; Skin unchanged; check_garment no FAIL; no
+  crossings. Distance versions 10,852, 6,181 and 4,425 body triangles from 6, 12 and 25 m; at 25 m 1% of the texture slides
+  up to 119 mm (about 0.7 px there).
+- **Build** (`projects/sock-hop/dist/SockHopOutfit.pak`, 28,293,490 bytes, SHA-256 dcfb3a6681d4ea24...): the dress as
+  1.0.0.27. 94 unit tests pass; image metadata 0. Deployed with BG3 closed: the installed pak matches the build; only the Sock
+  Hop entry's version changed (41 mods). Awaiting the in-game check.
+
+## Sock Hop Outfit: Toolkit identity, 1.0.0.31 built and synced (2026-11-27)
+
+The user created the Toolkit project `SockHopOutfit` on 2026-11-27. The Toolkit named the module folder
+`SockHopOutfit_63b941e6-13a6-107c-8507-9b6b92e5cce0` and gave it module UUID `63b941e6-13a6-107c-8507-9b6b92e5cce0`. The bundle
+adopted both, as the other outfits did. The earlier UUID, `ad3e1e82-224a-4507-8d5c-feac3528c84e`, is retired; never reuse it.
+
+- **Build 1.0.0.31** (`projects/sock-hop/dist/SockHopOutfit_63b941e6-13a6-107c-8507-9b6b92e5cce0.pak`, 28,638,315 bytes,
+  SHA-256 243b08d7912049b8...): 44 files, the banks in `Content/[PAK]_SockHopOutfit`; `meta.lsx` names the new folder and
+  "Sock Hop Outfit". No file in `src/` or the build record names the old folder or UUID. The description is 244 characters.
+  Content as 1.0.0.30 (no Python changed).
+- **Retired:** the 1.0.0.30 build pak is in `projects/sock-hop/dist/retired/`. The installed `SockHopOutfit.pak` and its
+  `.pak.pre-outfits` copy were moved, not deleted, with BG3 and the Toolkit closed, to
+  `projects/sock-hop/dist/deployment-backups/20261127-153746/`, with the profile as it was. The Mods folder holds no Sock Hop
+  pak until Publish Local. The profile still lists the old entry; it is replaced in place once the Publish Local pak exists.
+- **Toolkit sync:** 42 new files and the Toolkit's `meta.lsx` with the build's name, author, description and Version64
+  (36028797018963999, 1.0.0.31), applied with BG3 and the Toolkit closed. A second dry run finds all 42 matching. Backup:
+  `projects/sock-hop/toolkit-backup/20261127-153752`.
+- **Thumbnail:** generated by the user from `projects/sock-hop/thumbnail-brief.md` and checked
+  (`projects/sock-hop/review/thumbnail-validation.md`). 1.0.0.31 was rebuilt with it before Publish Local, since it had never
+  been installed or published: 45 files, 31,032,910 bytes, SHA-256 c331bfb6649b60b9...; `mod_publish_logo.png` is
+  byte-identical to `art/modio`. Synced again with BG3 and the Toolkit closed: 12 re-encoded LSF files and the logo, then a dry
+  run finds all 44 matching; the project's `thumbnail.png` is byte-identical to the image. Backup
+  `projects/sock-hop/toolkit-backup/20261127-155200`.
+- **Publish Local 1.0.0.32** by the user 2026-11-27 (`SockHopOutfit_63b941e6-13a6-107c-8507-9b6b92e5cce0.pak` in the Mods
+  folder, 30,689,011 bytes, file MD5 2f506e34c0310c71..., meta MD5 c5a0daa0e1ddadbfdf921cb5178ee446), audited against the
+  build by SHA-256 of every extracted file: 44 files, ours less the top-level `.loca`; a re-saved `GUI/metadata.lsf` and
+  `meta.lsx`; the other 42 the same, `mod_publish_logo.png` included. The meta has Version64 36028797018964000 (1.0.0.32),
+  the two `Script` entries, no TargetModes, FileSize 0 and PublishHandle 0. The six strings in `english.xml` are the final
+  text of 1.0.0.30.
+- **Profile raised** with BG3 and the Toolkit closed: the retired entry was replaced in place (folder, UUID, Version64, MD5);
+  the other 40 entries are byte-identical, 41 in total, the file parses and keeps its CRLF. Backup:
+  `projects/sock-hop/dist/deployment-backups/20261127-155542/`. The Mods folder holds one Sock Hop pak. Saves holding the old
+  module's items will show them missing.
+- **To check in game,** with fresh items from the Tutorial Chest: the mod loads, the purse and both items work as in 1.0.0.30,
+  the icons, the tooltips and the Mod Manager card with its logo.
+- **1.0.0.32 in game (the user, 2026-11-27):** "everything checks out". The races and dyes the page names are review
+  questions 1 and 2 of `projects/sock-hop/publishing/modio-listing.md`; the listing is drafted there, not published.
