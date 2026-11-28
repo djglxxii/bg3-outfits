@@ -50,8 +50,7 @@ scale beside yours and the vanilla foot, then ray-cast its front and top profile
 - **Turnaround sheets look down on the feet** (`reference-matching.md`, "Compare footwear from the sheet's own
   elevation").
 - **Build in the drawn frame.** The Sock Hop shoe is drawn with the foot 3° toe-up from the rest pose. Turn the leg
-  piece −3° about the ankle joint, build every part against it, and turn them all back +3° at the end (`tilt` in
-  `tools/create_sock_hop_shoes.py`).
+  piece −3° about the ankle joint, build every part against it, and turn them all back +3° at the end (`sl.tilt`).
 
 ## 3. Model
 
@@ -68,11 +67,11 @@ The method is `modelling.md`'s "Solids sampled in rings" on `shoelib` (`sl.Solid
   bump; keep it under the ankle arc's spine (`Solid` asserts it). Recentre the foot's width curves (`XC_CTRL`,
   `A_CTRL`) on the measured tube afterwards.
 - **End the ankle arc before the toe rings.** A heel lifts the ankle, so the arc grows. At `Z_ARC` 0.170 it ended past
-  `Y_TC` and the foot rings ran backwards: 5,080 self-crossings and a dotted line across the toe. Check
-  `info["arc_end_y"]` from `build_upper` against `Y_TC` (0.150 gave 0.0644 against 0.072).
-- **Seat a block heel on the sole as built** (`build_heel`; `modelling.md`, "Profile sweeps").
-- **A sole profile's points change by index** (`sole_profile`; `modelling.md`, "Profile sweeps").
-- **A facing stops short of the shell** where a low waist turns the upper in (`rolled_edge`; `modelling.md`, "Turned
+  `Y_TC` and the foot rings ran backwards: 5,080 self-crossings and a dotted line across the toe. `sl.build_upper`
+  asserts the arc ends before `Y_TC` and reports where in `info["arc_end_y"]` (0.150 gave 0.0644 against 0.072).
+- **Seat a block heel on the sole as built** (`sl.build_heel`; `modelling.md`, "Profile sweeps").
+- **A sole profile's points change by index** (`sl.platform_profile`; `modelling.md`, "Profile sweeps").
+- **A facing stops short of the shell** where a low waist turns the upper in (`sl.rolled_edge`; `modelling.md`, "Turned
   edges"). Split the normals at a bound edge, and give a fold-down cuff its own vertices per layer (same section).
 - **A strap across the rim** onto the sock: `modelling.md`, "Straps on a surface".
 - **Keep a switch for a size the user may revisit.** `--toe=<mm>` stretches the forefoot from the arch's end to the

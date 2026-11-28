@@ -27,7 +27,7 @@ PIECES = ["SH_ShoeUpper", "SH_ShoeSole", "SH_ShoeStrap", "SH_ShoeBuckle", "SH_So
 COLL = "SH_ShoesItem"
 LEG = "SH_Leg_Skin"
 SHIN, FOOT = 0.8, 0.2           # the rough test's, passed in game
-RIGID_BELOW = 0.25              # the leg piece is rigid below this height (create_sock_hop_shoes.py `leg_piece`)
+RIGID_BELOW = 0.25              # the leg piece is rigid below this height (create_sock_hop_shoes.py: `ml.skin_piece` with `ml.rigid_blend`)
 
 rig = bpy.data.objects["Armature"]
 coll = bpy.data.collections[COLL]

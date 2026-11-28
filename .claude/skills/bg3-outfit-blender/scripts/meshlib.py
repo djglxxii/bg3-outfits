@@ -17,9 +17,12 @@ edges, belts and domes on cloth).
   part placed against one split can still cross the other (Dorothy's right-hand studs did).
 - Rigid hardware (`dome`, `lathe`, `slab`) stands LIFT off the highest surface under it; straps and
   laces settle: any station whose faces still cut something is lifted a little and the strap rebuilt.
+- Skin pieces (`skin_piece`, `rigid_blend`): bare body an item draws in place of a masked region, cut from the
+  body's own triangles by hide code and reshaped (references/modelling.md, "Skin pieces").
 """
 import math
 
+import bmesh
 import bpy
 import numpy as np
 from mathutils import Vector
@@ -437,6 +440,193 @@ def body_region_codes(obj, code=185):
             g[lo.vertex_index] = col.data[li].color[1]
     reads = [np.round(g * 255), np.round(np.where(g <= .0031308, 12.92 * g, 1.055 * np.maximum(g, 1e-9) ** (1 / 2.4) - .055) * 255)]
     return max(reads, key=lambda c: (np.abs(c - code) <= 2).sum())
+
+
+# ------------------------------------------------------------------------------------- skin pieces
+
+def smoothstep_array(e0, e1, x):
+    """smoothstep on arrays (`smoothstep` takes scalars); e0 > e1 runs it downhill."""
+    t = np.clip((np.asarray(x, float) - e0) / (e1 - e0), 0, 1)
+    return t * t * (3 - 2 * t)
+
+
+def rigid_blend(P0, W, left, right, z0, z1):
+    """Weights for a skin piece inside a rigid item: `left` where x > 0 and `right` elsewhere (rows over the body's vertex
+    groups) up to z0, blending smoothly into W, the body's own, by z1, so the piece's top edge moves as the body beside it.
+    P0: the piece's places before any reshaping (n, 3); W (n, groups). The Sock Hop leg piece, inside a heel weighted as
+    the shoe is: knee 80% and ankle 20% to z 0.25, the body's own by 0.40 (the user on 1.0.0.1: "Lower leg looks great")."""
+    L = (P0[:, 0] > 0)[:, None]
+    rigid = L * left + (1 - L) * right
+    t = smoothstep_array(z0, z1, P0[:, 2])[:, None]
+    return (1 - t) * rigid + t * W
+
+
+def skin_piece(body, name, regions, bind, reshape=None, weights=None, collection=None, codes=None, tol=2, alpha=0.75):
+    """A skin piece: bare body an item draws in place of a masked region (the lower leg above a heel, a thigh under a
+    skirt), from the body's own triangles, so it keeps the body's UVs per corner and is drawn on its material.
+
+    - body: the body object (HUM_F_NKD_Body_A_Mesh); `name` replaces any object of that name, linked to the scene's
+      collection or to `collection` (made and linked when missing).
+    - regions: the hide codes whose triangles it takes (`body_region_codes`, or pass them as `codes`), each within `tol`:
+      feet 150, shins 36, knees 15, thighs 185 on HUM_F. A face with any corner outside them is left out.
+    - It is Phong-tessellated once on the body's stored normals (each inner edge halved, the midpoint moved `alpha` of
+      the way to the average of its ends' tangent planes), so the reshaped curve stays round. The outer edges stay
+      whole: a midpoint on an edge the neighbouring region doesn't have opens a gap once the joint bends, since its
+      skinned place isn't the middle of its ends' when their weights differ.
+    - reshape(P) -> P', world places (n, 3) in and out, or None to keep them; the normals are the body's stored ones
+      turned as the reshaping turned the surface, so they are unchanged where it moved nothing.
+    - weights(P0, W) -> the weights (n, groups) over the body's vertex groups, from the places before reshaping and the
+      body's own normalised weights W (default: W; `rigid_blend` is the heel's). bind(obj, weights) writes them, parents
+      the piece to the rig and adds its Armature modifier (the script's own, as for its garments).
+    - COLOR_0 black: no region code, so no mask slot hides it.
+
+    Returns (object, P0, P1, info): the places before and after reshaping, and info with the counts (vertices,
+    triangles, `rounded` midpoints) and the join: `join` per loop of the outer edge (its places, z range, how far the
+    reshaping moved it in mm, how far its weights are from the body's own and its normals from the body's stored ones,
+    in degrees), `join_verts` the piece's vertices on it. Where the join moved 0 with the body's weights and normals,
+    it meets the body's next region in every pose. Proven on the Sock Hop leg piece (shins and knees under the heels,
+    1.0.0.1-1.0.0.36): its join stayed within 0.002 mm of the thighs over the run, sprint and idle, measured on the
+    built GR2."""
+    old = bpy.data.objects.get(name)
+    if old is not None:
+        bpy.data.objects.remove(old, do_unlink=True)
+    codes = body_region_codes(body) if codes is None else codes
+    scene = bpy.context.scene
+    o = body.copy()
+    o.data = body.data.copy()
+    o.name = o.data.name = name
+    o.modifiers.clear()
+    if collection is None:
+        scene.collection.objects.link(o)
+    else:
+        coll = bpy.data.collections.get(collection) or bpy.data.collections.new(collection)
+        if coll.name not in scene.collection.children:
+            scene.collection.children.link(coll)
+        coll.objects.link(o)
+    bm = bmesh.new()
+    bm.from_mesh(o.data)
+    keep = {i for i in range(len(body.data.vertices)) if any(abs(codes[i] - c) <= tol for c in regions)}
+    bmesh.ops.delete(bm, geom=[f for f in bm.faces if not all(v.index in keep for v in f.verts)], context="FACES")
+    bmesh.ops.delete(bm, geom=[v for v in bm.verts if not v.link_faces], context="VERTS")
+    bm.to_mesh(o.data)
+    bm.free()
+    o.data.color_attributes.remove(o.data.color_attributes[0])
+    # Phong-tessellate once with the body's stored normals; the outer edges are not split, so that the next region's
+    # edge and this one still meet when the joint bends
+    me = o.data
+    key = {}
+    for p in body.data.polygons:
+        for li in p.loop_indices:
+            vi = body.data.loops[li].vertex_index
+            key.setdefault(tuple(np.round(tuple(body.data.vertices[vi].co), 5)), []).append(np.array(body.data.corner_normals[li].vector))
+    N = {k: sum(v) / np.linalg.norm(sum(v)) for k, v in key.items()}
+    bm = bmesh.new()
+    bm.from_mesh(me)
+    lay = bm.verts.layers.float_vector.new("stored")
+    for v in bm.verts:
+        v[lay] = Vector(N[tuple(np.round(tuple(v.co), 5))])
+    pos_border = {}
+    for e in bm.edges:
+        ek = frozenset(tuple(np.round(tuple(v.co), 5)) for v in e.verts)
+        pos_border[ek] = pos_border.get(ek, 0) + len(e.link_faces)
+    before = len(bm.verts)
+    old_co = {v.index: tuple(v.co) for v in bm.verts}
+    inner = [e for e in bm.edges if pos_border[frozenset(tuple(np.round(tuple(v.co), 5)) for v in e.verts)] > 1]
+    bmesh.ops.subdivide_edges(bm, edges=inner, cuts=1, use_grid_fill=True)
+    bm.verts.ensure_lookup_table()
+    moved = 0
+    for v in bm.verts:
+        if v.index < before and v.index in old_co and tuple(v.co) == old_co[v.index]:
+            continue
+        # a new midpoint: its two original ends are the collinear neighbours it halves
+        p = np.array(v.co)
+        best = None
+        for e in v.link_edges:
+            q = np.array(e.other_vert(v).co)
+            m = 2 * p - q
+            for f in v.link_edges:
+                w = np.array(f.other_vert(v).co)
+                if np.linalg.norm(w - m) < 1e-7:
+                    best = (q, w)
+        if best is None:
+            continue
+        ka, kb = (tuple(np.round(x, 5)) for x in best)
+        if pos_border.get(frozenset((ka, kb)), 2) < 2 or ka not in N or kb not in N:
+            continue                                             # an outer edge, or not an original edge
+        pa = p - np.dot(p - best[0], N[ka]) * N[ka]
+        pb_ = p - np.dot(p - best[1], N[kb]) * N[kb]
+        v.co = Vector(p + alpha * ((pa + pb_) / 2 - p))
+        moved += 1
+    bmesh.ops.triangulate(bm, faces=bm.faces)
+    bm.to_mesh(me)
+    bm.free()
+    MW = np.array(body.matrix_world)
+    P0 = np.array([tuple(body.matrix_world @ v.co) for v in me.vertices])
+    P1 = P0.copy() if reshape is None else reshape(P0)
+    me.vertices.foreach_set("co", P1.astype(np.float32).ravel())
+    o.matrix_world.identity()
+    W = np.zeros((len(P0), len(body.vertex_groups)))             # the groups came with the copy
+    for v in me.vertices:
+        for g in v.groups:
+            W[v.index, g.group] = g.weight
+    W /= np.maximum(W.sum(1, keepdims=True), 1e-9)
+    o.vertex_groups.clear()
+    Wp = W if weights is None else weights(P0, W)
+    bind(o, Wp)
+    # normals: the body's stored ones, turned as the reshaping turned the surface; unchanged where it moved nothing
+    me.calc_loop_triangles()
+    T_ = np.array([t_.vertices[:] for t_ in me.loop_triangles])
+    ids = {}
+    weld = np.array([ids.setdefault(tuple(np.round(p, 5)), len(ids)) for p in P0])
+
+    def surface(P):
+        n = np.cross(P[T_[:, 1]] - P[T_[:, 0]], P[T_[:, 2]] - P[T_[:, 0]])
+        acc = np.zeros((len(ids), 3))
+        for j in range(3):
+            np.add.at(acc, weld[T_[:, j]], n)
+        return (acc / np.linalg.norm(acc, axis=1, keepdims=True))[weld]
+    stored = np.array([tuple(d.vector) for d in me.attributes["stored"].data]) @ MW[:3, :3].T
+    stored /= np.linalg.norm(stored, axis=1, keepdims=True)
+    nor = stored + surface(P1) - surface(P0)
+    nor /= np.linalg.norm(nor, axis=1, keepdims=True)
+    me.attributes.remove(me.attributes["stored"])
+    me.normals_split_custom_set_from_vertices([tuple(map(float, n)) for n in nor])
+    ca = me.color_attributes.new("Col", "BYTE_COLOR", "CORNER")   # black: no region code, so no mask slot hides it
+    ca.data.foreach_set("color", np.tile((0, 0, 0, 1), len(me.loops)).astype(np.float32))
+    me.color_attributes.active_color = ca
+    # the join: edges with one triangle by place (a UV seam's two copies count together), in loops
+    count = {}
+    for t_ in T_:
+        for a, b in ((t_[0], t_[1]), (t_[1], t_[2]), (t_[2], t_[0])):
+            k = (min(weld[a], weld[b]), max(weld[a], weld[b]))
+            count[k] = count.get(k, 0) + 1
+    root = list(range(len(ids)))
+
+    def find(i):
+        while root[i] != i:
+            root[i] = root[root[i]]
+            i = root[i]
+        return i
+    edge_ids = set()
+    for (a, b), c in count.items():
+        if c == 1:
+            root[find(a)] = find(b)
+            edge_ids |= {a, b}
+    loops = {}
+    for i in edge_ids:
+        loops.setdefault(find(i), set()).add(i)
+    join, join_verts = [], []
+    turned = np.degrees(np.arccos(np.clip((nor * stored).sum(1), -1, 1)))
+    for ring in sorted(loops.values(), key=lambda r: -float(np.mean([P0[weld == i][0, 2] for i in r]))):
+        vi = np.flatnonzero(np.isin(weld, list(ring)))
+        join_verts += vi.tolist()
+        join.append(dict(places=len(ring), z=(round(float(P0[vi, 2].min()), 4), round(float(P0[vi, 2].max()), 4)),
+                         moved_mm=round(float(np.linalg.norm(P1[vi] - P0[vi], axis=1).max()) / MM, 4),
+                         weights_off=round(float(np.abs(Wp[vi] - W[vi]).max()), 6),
+                         normals_deg=round(float(turned[vi].max()), 4)))
+    info = dict(vertices=len(me.vertices), triangles=len(me.loop_triangles), rounded=moved, join=join,
+                join_verts=sorted(join_verts))
+    return o, P0, P1, info
 
 
 def conv_sep(a, k0, k1):

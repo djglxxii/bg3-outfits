@@ -643,15 +643,28 @@ come from the generated DDS headers.
 **Read a GR2 as stored.** Divine's glTF keeps the GR2's vertex and triangle order
 (957 of 957 meshes compared, 2026-11-25 [measured]), so an order or a table can be
 checked on the glTF. What the glTF fills in, such as the weights of a one-bone mesh,
-needs the GR2 itself. LSLib.dll reads it from PowerShell 7: load `LSLibNative.dll`
+needs the GR2 itself. `tools/dump_gr2.ps1` reads it through LSLib.dll:
+
+```powershell
+pwsh -NoProfile -File tools/dump_gr2.ps1 -Out <folder> <file.GR2 | folder>... [-List <paths.txt>]
+```
+
+Folders are searched for `*.GR2`; `-List` is a text file of paths, one a line. For
+each mesh it writes `<stem>@<index>@<mesh>.bin`, little-endian: an int32 vertex
+count n, n × float32 (x, y, z, `Color0` red), an int32 index count, the int32
+triangle indices, then n × float32 (`Color0` green, blue, alpha). For each GR2 it
+writes `<stem>.json`: each mesh's index, name, vertex and triangle counts, colour
+maps, `HasBoneWeights`, `NumBoneInfluences`, `UserMeshProperties.Flags` and bound
+bones. Mesh names repeat within a file: pick a mesh by the index in its `ObjectID`
+(`<GR2>.<mesh>.<index>`), which the file name carries. Vanilla cloth uses more than
+red: Robe_C_3's skirt carries blue up to 0.62 and FlamingFist_Scalemail green up to
+0.04 (2026-11-27 [measured]); a mesh with no colour map reads 0 in all four. To call
+LSLib.dll elsewhere, do as the script does, in PowerShell 7: load `LSLibNative.dll`
 and `granny2.dll` with `[System.Runtime.InteropServices.NativeLibrary]::Load`, set
 the current directory and `APP_CONTEXT_BASE_DIRECTORY` to
 `tools/external/lslib/Packed/Tools`, then `Add-Type` C# that calls
 `LSLib.Granny.GR2Utils.LoadModel`, referencing `LSLib.dll` and
-`OpenTK.Mathematics.dll` and passing `-nowarn:CS1701,CS1702`. Mesh names repeat
-within a file: pick a mesh by the index in its `ObjectID` (`<GR2>.<mesh>.<index>`).
-The worked script writes each mesh's positions, `Color0` red and indices (the
-ignored `temp/poodle/gr2dump.ps1`, local until it moves into `tools/`).
+`OpenTK.Mathematics.dll` and passing `-nowarn:CS1701,CS1702`.
 
 Visual, material and texture banks are written to
 `Public/<Module>/Content/[PAK]_<Module>/`. Every vanilla bank listed from the

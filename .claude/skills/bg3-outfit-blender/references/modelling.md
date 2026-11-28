@@ -161,12 +161,12 @@ top line rises fast (toe spring, 0.3 mm per mm), a footbed edge 2.5 mm under the
 the line and crossed it. Offsets that vary slowly (a sidewall's flare) can stay per station.
 - **Change a profile's points by their index, not by a test of side.** A rule meant for the ledge's inner point, keyed
   on "inside the outline", also caught the last point of a bottom round wider than the ledge and lifted the underside's
-  edge to the top (1,600–1,900 crossings; `sole_profile` in `tools/create_sock_hop_shoes.py`).
+  edge to the top (1,600–1,900 crossings; `sl.platform_profile`).
 - **Seat a part on its support as built.** Take each point's height from a ray to the support's mesh straight above or
   below it, not from the curve that built the support: a block heel keyed on the sole's curve crossed it at the back
   corners (158 crossings). Keep its edge inside the support's rounds by more than the chord between two of its points
   sags (0.3 mm in from a 3 mm round still crossed 68 times, 1.5 mm in 20), and give a hidden cap rings close enough to
-  follow a curved seat [mine] (0 left; `build_heel`).
+  follow a curved seat [mine] (0 left; `sl.build_heel`).
 - **Wind every quad from one quad whose outward side is known.** Facing each quad away from its section's middle
   (`ml.orient` against the centre) flips quads near the edges of a wide, thin section wherever it curves up and down: a
   57 × 3 mm belt showed notches and ledges on its back. Sweep every section in the same order and set one winding for all.
@@ -221,8 +221,8 @@ reversed, split on the same diagonal as the shell quad above it. Offset it along
 normal, not the body's.
 - **Stop a turned-in facing short of where the shell turns in.** Laid along a straight line, a bound edge's facing came
   out through a Mary Jane's waist, where the upper turns in under the top line (19 crossings). Cast a ray from each
-  facing point along its line and stop 1.5 mm short of the shell, the lengths kept smooth without growing (`rolled_edge`
-  in `tools/create_sock_hop_shoes.py`).
+  facing point along its line and stop 1.5 mm short of the shell, the lengths kept smooth without growing
+  (`sl.rolled_edge`).
 - **A fold-back is a hairpin.** A fold-down cuff or a rolled hem needs its own vertices on each layer: one shared at the
   fold can't face out on both.
 - **Split the normals where a bound edge folds over the cut.** Shared rim vertices bleed the bead's normals into the row of
@@ -316,8 +316,8 @@ build it from the local extract and keep its GLB out of Git.
 - **Leave its outer edges whole.** A midpoint on an edge the neighbouring region doesn't have leaves that region's edge
   once the joint bends, because its skinned place isn't the middle of its ends' when their weights differ. Keep the
   body's stored normals on the edge and turn the rest by what the reshaping turned. The Sock Hop leg piece's join stayed
-  within 0.002 mm over the run, sprint and idle [measured on the built GR2] (`leg_piece` in
-  `tools/create_sock_hop_shoes.py`).
+  within 0.002 mm over the run, sprint and idle [measured on the built GR2] (`ml.skin_piece`, which reports the
+  join).
 - **Carry the body's UVs face by face, and compare them with the body's in the built GR2** before a build goes in game.
   A thigh piece cut as positions and faces got a provisional smart projection and drew random pieces of the body's maps:
   hard-edged patches down to the knee (Sock Hop 1.0.0.11, a median 0.65 UV units off the body's). Copied corner by

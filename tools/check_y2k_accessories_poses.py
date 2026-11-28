@@ -9,7 +9,7 @@ Deformed in numpy (the game's linear blend skinning). Per pose, for the chain:
   less its radius): least, median, largest, and how many of its rings have their centre under the skin;
 - kink: how fast the line turns, degrees a mm over windows of 8 mm, largest and 99% (rest's is the baseline), and the bump:
   how far the line departs from its own average over 30 mm, mm;
-- stretch: segment lengths against rest, least and largest;
+- stretch: segment lengths against rest, least and largest (skinlib.edge_stretch on the centre line);
 - crossings with the jeans and the tee, with the arms and hands, and with itself (rest's taken off).
 For the glasses: rigid by construction; the check is that every vertex carries Head_M 1.0 (but one of the lenses', hidden in the
 wire, 0.992: tools/skin_y2k_accessories.py); stray is how far that takes any vertex from where the head alone would (mm).
@@ -115,6 +115,8 @@ def line_stats(L):
 
 
 cset = [frozenset(x) for x in C["place"][C["T"]].tolist()]
+ix = np.arange(len(C["P"]) // SIDES)
+SEG = np.c_[np.roll(ix, -1), ix]                     # the centre line's segments, ring i + 1 to ring i
 rest_self = set()
 results = {}
 for name, v in POSES.items():
@@ -137,9 +139,9 @@ for name, v in POSES.items():
     res["kink_deg_mm"] = [round(float(np.percentile(turn, 50)), 2), round(float(np.percentile(turn, 99)), 2), round(float(turn.max()), 2)]
     res["bump_mm"] = [round(float(np.percentile(bump, 99)), 3), round(float(bump.max()), 3)]
     if name == "rest":
-        seg0 = np.linalg.norm(np.roll(ring, -1, 0) - ring, axis=1)
-    r = np.linalg.norm(np.roll(ring, -1, 0) - ring, axis=1) / seg0
-    res["stretch"] = [round(float(r.min()), 3), round(float(r.max()), 3)]
+        ring0 = ring
+    sr = sl.edge_stretch(ring0, ring, SEG, min_len=None, digits=3)
+    res["stretch"] = [sr["min"], sr["max"]]
     t = tree(Vc, C["T"])
     f = {(i, j) for i, j in t.overlap(t) if i < j and not (cset[i] & cset[j])}
     if name == "rest":

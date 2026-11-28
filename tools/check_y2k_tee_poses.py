@@ -13,7 +13,7 @@ Deformed in numpy (the game's linear blend skinning). Per pose:
   neck: the same for head B's neck;
 - arms: crossings with the forearms and hands reaching into the tee (the pose's doing, not the weights');
 - body_self: the body's own new crossings above z 1.2, the baseline for the armpits;
-- stretch: edge lengths against rest.
+- stretch: edge lengths against rest (skinlib.edge_stretch).
 Poses: rest, check_garment's eight, skinlib's body poses, the arms raised forward and sideways, the neck turned, then the
 game's HUM_F loops every `step` seconds.
 """
@@ -128,8 +128,6 @@ def out_of(points, t, reach=0.02):
 sets = [frozenset(x) for x in M["place"][M["T"]].tolist()]
 bsets = [frozenset(x) for x in B["place"][BT].tolist()]
 E = np.array([e.vertices[:] for e in tee.data.edges])
-len0 = np.linalg.norm(M["P"][E[:, 0]] - M["P"][E[:, 1]], axis=1)
-E, len0 = E[len0 > 0.0015], len0[len0 > 0.0015]
 reg = np.zeros(len(tee.data.polygons), int)
 tee.data.attributes["Y2K_Region"].data.foreach_get("value", reg)
 of_poly = np.array([t.polygon_index for t in tee.data.loop_triangles])
@@ -175,8 +173,8 @@ for name, v in POSES.items():
     bs = [q for q in bs if q not in rest_body]
     if bs:
         res["body_self"] = dict(pairs=len(bs), at=where(BC, [i for i, _ in bs], 2))
-    r = np.linalg.norm(Vt[E[:, 0]] - Vt[E[:, 1]], axis=1) / len0
-    res["stretch"] = dict(p01=round(float(np.percentile(r, 1)), 2), p99=round(float(np.percentile(r, 99)), 2), min=round(float(r.min()), 2), max=round(float(r.max()), 2))
+    sr = sl.edge_stretch(M["P"], Vt, E)
+    res["stretch"] = dict(p01=sr["p1"], p99=sr["p99"], min=sr["min"], max=sr["max"])
     results[name] = res
     print("OUT", name, json.dumps(res))
 if "json" in opts:

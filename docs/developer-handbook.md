@@ -50,6 +50,22 @@ links to them:
 
 ## Entries
 
+### 2026-11-27 · Tooling · uvlib's cut search can differ from run to run
+`uvlib.disc_cuts` and `cut_topology` walk Python sets of mesh elements, whose order changes between Blender runs. On the
+Sock Hop dress the bloomers' cut came out as 45 or 46 edges, and that changed the whole pack: 10 runs of the plain layout
+(5 before the code moves, 5 after) gave only those two results, each from both versions [measured]. So a rerun of a UV
+script is not proof of a change; compare against the committed layout, and run badge and scarf placement in one session
+after a full layout (`--badge` finds "no free room" on the saved workbench, where the badge is already placed).
+- Evidence: the 2026-11-27 code moves (`ul.free_room`, `ul.place_islands`, `ul.uv_hash`, `ul.ring_cut`); the chained
+  layout, badge and scarf run, where both versions cut 45, was byte-identical
+- Status: open (code: sort the sets so the cut is the same every run, then check which of the two layouts it gives
+  against `projects/sock-hop-dress/review/stage5-uv.json`)
+
+### 2026-11-27 · Toolkit and release · Check the canvas size after a thumbnail retouch
+The user prefers as few image edits as possible because detail degrades across passes. The Sock Hop redraw needed one pass to shorten the leader line. The tool returned 1671 × 941 [measured] for that pass, so the selected image was resized once to 1920 × 1080 before checking the 320 × 180 preview.
+- Evidence: [Sock Hop thumbnail validation](../projects/sock-hop/review/thumbnail-validation.md#refreshed-shadowheart-cover-2026-11-27)
+- Status: open
+
 ### 2026-11-27 · Working with the user · The Sock Hop page is the listing format; it doesn't list caveats
 The mod.io description is a general description of the outfit. Leave out minor flaws and fit limits that were accepted
 in game: a leg brushing through the skirt in a crouch, trousers from other clothes that may clip with the shoes, where
@@ -234,7 +250,7 @@ Two things from the Sock Hop icon references (`tools/render_sock_hop_icon_refs.p
   (the bake's AO is in the albedo). The wrapper monkeypatches `iconref.preview_material` and runs the outfit's script
   unchanged (this session's scratchpad `icons/flat.py`); worth moving into `iconref.py` if a third outfit needs it.
 - Evidence: `projects/sock-hop-dress/review/icon-reference.png`, `projects/sock-hop/icon-brief.md` (subject lines)
-- Status: folded into the skill's references/release.md §1 (iconref, "Colours in a brief"), references/failure-modes.md (Blender) and SKILL.md ("Check the render before the model") (2026-11-27). Code follow-up: a flat-colour mode in iconref.py
+- Status: folded into the skill's references/release.md §1 (iconref, "Colours in a brief"), references/failure-modes.md (Blender) and SKILL.md ("Check the render before the model") (2026-11-27). The flat mode is in iconref.py since 2026-11-27 (`--flat`, `--flat-parts`); it gives the dress brief's colours within 3 levels
 
 ### 2026-11-27 · Textures · A fine scan's grain at game density: measure its wavelength against the texel, then scale it
 The Sock Hop scarf had a flat procedural surface (one roughness, folds only near the knot), and the user on 1.0.0.26: "the
@@ -502,7 +518,7 @@ outside the shoe (`Solid` asserts it). Recentre the foot's width curves (XC, A) 
 at Z_ARC 0.170 it ended at y past Y_TC (0.072) and the foot rings ran backwards (5,080 upper self-crossings and a dotted line
 across the toe in the render). Z_ARC 0.150 ends it at y 0.0644. Print `arc_end_y` and check it is short of Y_TC.
 - Evidence: `tools/create_sock_hop_shoes.py` ("OUT upper rings")
-- Status: folded into the skill's references/footwear.md §3 and references/failure-modes.md (2026-11-27); assert proposed as code work
+- Status: folded into the skill's references/footwear.md §3 and references/failure-modes.md (2026-11-27); `shoelib.build_upper` asserts it since 2026-11-27
 
 ### 2026-11-26 · Modelling · A sole profile: pick the points to change by index, not by side
 The platform's profile (ledge, top round, bulge, groove, bottom round) is swept round the outline. On a steep footbed the ledge's
@@ -712,7 +728,7 @@ A rolled collar or a belt is a torus. Cut across at one place, it has two bounda
 try the loop through each vertex of the cross cut and keep the one nearest what the ring lies on. The Sock Hop collar's loop
 ran 1.4 mm from the top on average (2.1 mm at most), and the belt's ran 1.6 mm from the skirt, along the inside face's lower
 edge [measured]. It's a straight row of the grid, not a path that steps across columns.
-- Evidence: `tools/uv_sock_hop_dress.py` (`lengthwise`), projects/sock-hop-dress/review/stage5-uv.json
+- Evidence: `tools/uv_sock_hop_dress.py` (`lengthwise`, now `ul.ring_cut`), projects/sock-hop-dress/review/stage5-uv.json
 - Status: folded into the skill's references/uv-layout.md (step 3) (2026-11-27)
 
 ### 2026-11-25 · UVs · A circle skirt sets the atlas's scale; don't straighten a rolled collar
@@ -1065,7 +1081,7 @@ granny2.dll first with `NativeLibrary.Load`, set the current directory and `APP_
 `tools/external/lslib/Packed/Tools`, and pass `-nowarn:CS1701,CS1702`. Mesh names repeat within a file: choose by the index in the
 `ObjectID` (`<GR2>.<mesh>.<index>`).
 - Evidence: ignored `temp/poodle/gr2dump.ps1`, `order_check.py`
-- Status: folded into docs/windows-workflow.md ("Read a GR2 as stored") and the skill's references/skinning.md ("Rigid items") (2026-11-27). Code follow-up: gr2dump.ps1 into tools/
+- Status: folded into docs/windows-workflow.md ("Read a GR2 as stored") and the skill's references/skinning.md ("Rigid items") (2026-11-27). The reader is `tools/dump_gr2.ps1` since 2026-11-27, matching the old output byte for byte and writing all of Color0
 
 ### 2026-11-25 · Cloth · Mods raise the spring to keep whole bodies in shape
 In the 78 studied visuals with `ClothParams`, plain skirts and cloaks use spring 25-30 (vanilla's) or 100, dresses that must keep a

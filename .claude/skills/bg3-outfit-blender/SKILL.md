@@ -80,13 +80,13 @@ The Dorothy scripts are the worked examples. That outfit shipped as Derethee, an
 
 | Stage | Library | Guide |
 |---|---|---|
-| 3 Model | `meshlib.py`: body sections, Coons patches, parts and mirroring, straps, hardware, cords, `tidy`, crossing and clearance checks; `shoelib.py`: sneaker soles and uppers, panels cut and raised, ridges drawn into a wall | `modelling.md` |
-| 4 Skin | `skinlib.py`: copying from a skinned surface, binding, the fit to a bending surface, smoothing, pose crossings, posing dense items in numpy, the game's normals | `skinning.md` |
-| 5 UV | `uvlib.py`: seam paths, island density, packing by outlines, unflip, mirrored UVs, rings cut lengthwise, strips laid at their open size, the checker, the gate report, the UV-safe export split; `uvdraw.py`: the atlas picture | `uv-layout.md` |
+| 3 Model | `meshlib.py`: body sections, Coons patches, parts and mirroring, straps, hardware, cords, `tidy`, crossing and clearance checks, skin pieces cut from the body (`skin_piece`, `rigid_blend`); `shoelib.py`: sneaker soles and uppers, panels cut and raised, ridges drawn into a wall, heels (`tilt`, `rolled_edge`, `platform_profile`, `build_heel`) | `modelling.md` |
+| 4 Skin | `skinlib.py`: copying from a skinned surface, binding, the fit to a bending surface, smoothing, pose crossings, posing dense items in numpy, edge stretch against rest (`edge_stretch`), the game's normals | `skinning.md` |
+| 5 UV | `uvlib.py`: seam paths, island density, packing by outlines, unflip, mirrored UVs, rings cut lengthwise (`ring_cut`), strips laid at their open size, late parts placed in the free room (`free_room`, `place_islands`), a layout's hash (`uv_hash`), the checker, the gate report, the UV-safe export split; `uvdraw.py`: the atlas picture | `uv-layout.md` |
 | 6 Texture | `texlib.py`: texel bake, seam distance fields, AO, scans at real size, stitches, drawn and scanned knits, fur tufts and stray fibres, prints that close round a flared piece, lettering and decals, wrinkles and drag-fold fans, mirror-safe patterns, 3D smoothing, height-step check, height to normal, dye solve, map encoding, the graphics card and all cores | `texturing.md` |
 | 3 and 6 Folds | `foldlib.py`: the body's compression field over a pose set, evenly spaced fold curves, fold relief, fold heights (soft or creased) from the two nearest curves | `folds.md` |
 | 7 Export | `lodlib.py`, used by `tools/make_lods.py`: distance versions from the close-up mesh | `blender-recipes.md` §4 |
-| 11 Release | `iconref.py`: the item-alone renders that icon briefs attach | `release.md` §1 |
+| 11 Release | `iconref.py`: the item-alone renders that icon briefs attach, and flat renders whose per-part medians give a brief's colours (`--flat`, `--flat-parts`) | `release.md` §1 |
 
 Conventions, which later stages rely on:
 - Run with `tools\bin\blender.cmd --background reference\game\workbench\<outfit>.blend --python-exit-code 1 --python <script> -- [args]`. Always pass `--`; scripts read their arguments after it.

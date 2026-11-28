@@ -11,7 +11,7 @@ triangles. Per pose:
 - pieces: crossings between pieces with their depth (mm) and place; self: the other pieces' own;
 - body: crossings with the skin that shows (the body without the item's masked regions), split into hands and arms, torso
   and shins; hands: how many of a hand's vertices are inside the cloth and how deep;
-- stretch: the shell's edge lengths against rest, 99th percentile and largest.
+- stretch: the shell's edge lengths against rest, 99th percentile and largest (skinlib.edge_stretch).
 Poses: rest, check_garment's eight, skinlib's foot poses and the leg poses of body_poses, then the game's HUM_F loops
 every `step` seconds (tools/anim_poses.py), named <loop>-<t>.
 """
@@ -132,8 +132,6 @@ def where(C, ids, top=3):
 
 s0 = M[SHELL]
 E = np.array([e.vertices[:] for e in bpy.data.objects[SHELL].data.edges])
-len0 = np.linalg.norm(s0["P"][E[:, 0]] - s0["P"][E[:, 1]], axis=1)
-E, len0 = E[len0 > 0.0015], len0[len0 > 0.0015]
 rest_self = set()
 results = {}
 for name, v in POSES.items():
@@ -212,8 +210,8 @@ for name, v in POSES.items():
         if ins:
             res["hands"][s] = dict(verts=len(ins), of=len(hand[s]), mm=round(max(tr.find_nearest(Vector(BVp[i]))[3] for i in ins) * 1000, 1),
                                    z=[round(float(min(BVp[i][2] for i in ins)), 2), round(float(max(BVp[i][2] for i in ins)), 2)])
-    r = np.linalg.norm(V[SHELL][E[:, 0]] - V[SHELL][E[:, 1]], axis=1) / len0
-    res["stretch"] = dict(p01=round(float(np.percentile(r, 1)), 2), p99=round(float(np.percentile(r, 99)), 2), max=round(float(r.max()), 2))
+    sr = sl.edge_stretch(s0["P"], V[SHELL], E)
+    res["stretch"] = dict(p01=sr["p1"], p99=sr["p99"], max=sr["max"])
     results[name] = res
     print("OUT", name, json.dumps({k: x for k, x in res.items() if x}))
 if "json" in opts:

@@ -46,10 +46,15 @@ brief: what to deliver, what to attach, a shared prompt, and the checks after ge
   inward: Cycles draws both sides, and the first Sock Hop dress reference showed its skirt in white blocks
   (`drop_petticoat` in `tools/render_sock_hop_icon_refs.py`; the pose renders leave it out the same way unless given
   `petticoat=1`, `tools/render_sock_hop_poses.py`). Check every one-sided shader trick before an icon render.
-- **Colours in a brief are the maps' at the default dye.** Read them off the item in the icon's own view: the albedo
-  through an emission shader, no lights, exposure 0. Take the median of each part over its light areas only, since the
-  AO is baked into the albedo. The Sock Hop subject lines came from such a render (`projects/sock-hop/icon-brief.md`,
-  "Subject lines"); highlights will paint lighter. The thumbnail brief takes its colours from the icon brief.
+- **Colours in a brief are the maps' at the default dye.** Read them off the item in the icon's own view with
+  `iconref.py`'s flat mode: add `--flat --flat-parts=SH_Region --out=<scratchpad>` after the outfit's icon-reference
+  script's `--`. It renders the albedo through an emission shader, with no lights and exposure 0, to
+  `icon-<item>-flat.png`, and prints each part's median over its light pixels: the darkest quarter is left out [mine],
+  since the AO is baked into the albedo. `--flat-key=<image>` splits a part by an image with the albedo's layout: the item's
+  `MSK.png` (its path) parted the Sock Hop skirt's dots from its felt, while its `preview_design.png` was older than the
+  albedo and put the dots on black felt. The Sock Hop subject lines came from such a render
+  (`projects/sock-hop/icon-brief.md`, "Subject lines"; the flat mode gives the dress's within 3 levels); highlights
+  will paint lighter. The thumbnail brief takes its colours from the icon brief.
 - **Container icon.** A `loot.json` container can have its own icon in `art/container-icon/`,
   with the same rules. Derethee's is a wicker picnic basket with the outfit draped over it.
   **Sketch it before writing its brief.** The user names an object or sends a photo. A five-minute layout

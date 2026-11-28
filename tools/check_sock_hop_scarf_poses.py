@@ -17,7 +17,8 @@ does. Per pose, each against rest:
 - head_body: the baseline, the bare body through head B's neck in the same pose (mm out of the head): where the two
   meshes part on their own, a scarf on either cannot do better;
 - arms: crossings with the forearms and hands (the pose's doing, not the weights');
-- stretch: per scarf piece, edge lengths against rest (p1, p99, max), and where the 20 longest are.
+- stretch: per scarf piece, edge lengths against rest (p1, p99, max), and where the 20 furthest from rest are, longer or
+  shorter (skinlib.edge_stretch).
 Loops are the game's HUM_F idle, walk, run and sprint, and tools/cloth_cover.py's animations (sneak, jump, praying...):
 long ones are sampled at most 40 times.
 """
@@ -137,14 +138,7 @@ def out_of(points, t, reach=0.02):
     return round(worst * 1000, 1)
 
 
-def edges(n):
-    o = bpy.data.objects[n]
-    E = np.array([e.vertices[:] for e in o.data.edges])
-    L = np.linalg.norm(M[n]["P"][E[:, 0]] - M[n]["P"][E[:, 1]], axis=1)
-    return E[L > 0.0003], L[L > 0.0003]
-
-
-EDGES = {n: edges(n) for n in SCARF}
+EDGES = {n: np.array([e.vertices[:] for e in bpy.data.objects[n].data.edges]) for n in SCARF}
 rest, results = {}, {}
 worst = {}
 
@@ -227,15 +221,13 @@ for name, v in POSES.items():
             note("arms", n, c)
     st, sat = {}, {}
     for n in SCARF:
-        E, L0 = EDGES[n]
-        r = np.linalg.norm(Vp[n][E[:, 0]] - Vp[n][E[:, 1]], axis=1) / L0
-        st[n] = [round(float(np.percentile(r, 1)), 2), round(float(np.percentile(r, 99)), 2), round(float(r.max()), 2)]
+        sr = sl.edge_stretch(M[n]["P"], Vp[n], EDGES[n], min_len=0.0003, over=1.3, under=0.75)
+        r = sr["ratio"]
+        st[n] = [sr["p1"], sr["p99"], sr["max"]]
         note("stretch_max", n, float(r.max()))
         note("squash_min_inv", n, float(1 / max(r.min(), 1e-6)))
-        if r.max() > 1.3 or r.min() < 0.75:
-            kk = np.argsort(-np.abs(np.log(r)))[:20]
-            P0 = M[n]["P"]
-            sat[n] = where((P0[E[kk, 0]] + P0[E[kk, 1]]) / 2, range(len(kk)), 2)
+        if "worst" in sr:                                     # where the 20 furthest from rest are, either way
+            sat[n] = where(sr["worst"], range(len(sr["worst"])), 2)
     res["stretch_p1_p99_max"] = st
     if sat:
         res["stretch_at"] = sat

@@ -76,3 +76,20 @@ to `-3.png`, `shadowheart-edit-prompt.txt`).
 
 Not checked here: the panels piece by piece against the icons (the Serelith section's checks weren't repeated), the
 title's clearance from the border, and how the drafts were judged when they were made.
+
+## Refreshed Shadowheart cover (2026-11-27)
+
+The [replacement PNG](../art/modio/SockHopOutfit-items-1920x1080.png) is 1920 × 1080, RGB with an sRGB chunk, and
+2,507,311 bytes [measured]. The final needed one targeted ImageGen retouch to end the leader line at the dress panel
+border. The tool's 1671 × 941 retouch was resized directly to the delivery dimensions. The draft, retouch, prompts
+and 320 × 180 preview are in the ignored `temp/sock-hop/thumbnail/` under `sock-hop-cover-*`.
+
+- At full size, `Sock Hop Outfit`, `Two pieces. One poodle.`, `Sock Hop Dress` and `Sock Hop Mary Janes` match the brief.
+  The title is readable at 320 × 180, and the character, dress and shoes are recognisable.
+- Shadowheart's braid, ornament, picture-right gaze, closed mouth and raised hand follow the screenshot. The render
+  softens some facial detail. The worn scarf has one front knot and two short ends. Both depictions of the dress show
+  one leashed poodle and lace at the hem. The shoe panel matches the icon's pair, hollow ribbed cuffs, eyelet ruffles,
+  single buckled straps and block heels. The leader starts at the worn poodle and ends at the dress panel border.
+- The repo PNG, packed logo and Toolkit thumbnail match by SHA-256. The metadata check across `projects` and `docs`
+  reports zero files. The Toolkit was synced locally at 1.0.0.37 with PublishHandle 6558386, and the post-sync dry run
+  found all 44 copied files matched.

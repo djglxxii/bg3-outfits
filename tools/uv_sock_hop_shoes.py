@@ -173,7 +173,7 @@ def upper_layout(bm, laid, co, tag):
 
 def sole_layout(bm, laid, co, tag):
     """The sweep's side first, station by station (SOLE_BANDS per station), then the footbed and the underside caps, then
-    the block heel (create_sock_hop_shoes.build_heel: its side rings, its top cap, the top-lift's fan)."""
+    the block heel (shoelib.build_heel, as create_sock_hop_shoes.py calls it: its side rings, its top cap, the top-lift's fan)."""
     spans = len(SOLE_BANDS)
     ring = sum(1 for f in laid if f[tag] == REGIONS["welt"]) // SOLE_BANDS.count("welt")
     for j in range(ring):

@@ -16,7 +16,8 @@ by skinning (its red 0 faces): below that the game simulates it, driven toward t
 - arms: crossings with the forearms and hands reaching into the dress (the pose's doing, not the weights');
 - neck: head B's neck through the collar or the top;
 - body_self: the body's own new crossings, the baseline;
-- stretch: per piece and the bare Thighs region, edge lengths against rest (p1, p99, max), and where the 20 longest are.
+- stretch: per piece and the bare Thighs region, edge lengths against rest (p1, p99, max), and where the 20 longest are
+  (skinlib.edge_stretch).
 Then, unless cover=0, how far the bloomers and the thigh skin stay inside the game's cloth colliders over the animations that
 fold a hip (tools/cloth_cover.py), by height, beside the body's own Thighs region: the rough test's aim is 7 mm.
 """
@@ -169,18 +170,9 @@ def out_of(points, t, reach=0.02):
     return round(worst * 1000, 1)
 
 
-def edges(n):
-    o = bpy.data.objects[n]
-    E = np.array([e.vertices[:] for e in o.data.edges])
-    L = np.linalg.norm(M[n]["P"][E[:, 0]] - M[n]["P"][E[:, 1]], axis=1)
-    return E[L > 0.0015], L[L > 0.0015]
-
-
-EDGES = {n: edges(n) for n in PIECES}
+EDGES = {n: np.array([e.vertices[:] for e in bpy.data.objects[n].data.edges]) for n in PIECES}
 _E = np.array([e.vertices[:] for e in body.data.edges])
-_E = _E[THIGH_V[_E[:, 0]] & THIGH_V[_E[:, 1]]]
-_L = np.linalg.norm(B["P"][_E[:, 0]] - B["P"][_E[:, 1]], axis=1)
-EDGES["bare_thighs"] = (_E[_L > 0.0015], _L[_L > 0.0015])
+EDGES["bare_thighs"] = _E[THIGH_V[_E[:, 0]] & THIGH_V[_E[:, 1]]]
 rest = {}
 results = {}
 for name, v in POSES.items():
@@ -283,14 +275,13 @@ for name, v in POSES.items():
             res["body_self"] = dict(pairs=len(bs), at=where(BC, [i for i, _ in bs], 2))
     st, sat = {}, {}
     for n in PIECES + ["bare_thighs"]:
-        E, L0 = EDGES[n]
-        V_ = Vb if n == "bare_thighs" else Vp[n]
-        P0 = B["P"] if n == "bare_thighs" else M[n]["P"]
-        r = np.linalg.norm(V_[E[:, 0]] - V_[E[:, 1]], axis=1) / L0
-        st[n] = [round(float(np.percentile(r, 1)), 2), round(float(np.percentile(r, 99)), 2), round(float(r.max()), 2)]
-        if r.max() > 1.5:
-            k = np.argsort(-r)[:20]
-            sat[n] = where((P0[E[k, 0]] + P0[E[k, 1]]) / 2, range(len(k)), 2)
+        if n == "bare_thighs":
+            sr = sl.edge_stretch(B["P"], Vb, EDGES[n], over=1.5)
+        else:
+            sr = sl.edge_stretch(M[n]["P"], Vp[n], EDGES[n], over=1.5)
+        st[n] = [sr["p1"], sr["p99"], sr["max"]]
+        if "worst" in sr:                                     # where the 20 longest are
+            sat[n] = where(sr["worst"], range(len(sr["worst"])), 2)
     res["stretch_p1_p99_max"] = st
     if sat:
         res["stretch_at"] = sat

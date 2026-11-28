@@ -17,9 +17,10 @@ Seams, where the dress is sewn or hidden:
   column of the sleeve's grid from the underarm point through the turned hem's facing (73, one island with the sleeve over
   the fold). The front and back are welded at the middle, so each is one panel.
 - the collar, a closed roll: across at the centre back (the ring of vertices at x = 0), then along the side that lies on the
-  top (uvlib.disc_cuts, its cost the distance to the top).
-- the belt's band, a closed band: across at the front middle, under the buckle, then along its inside face (the cost: the
-  distance to the skirt's outside), and laid out straight (uvlib.straighten). The tip's five faces-sets are discs already.
+  top (uvlib.ring_cut: the grid loop nearest the top).
+- the belt's band, a closed band: across at the front middle, under the buckle, then along its inside face (uvlib.ring_cut:
+  the grid loop nearest the skirt's outside), and laid out straight (uvlib.straighten). The tip's five faces-sets are discs
+  already.
 - the skirt and the petticoat: each at the centre back, the grid column at x = 0 (a circle skirt's flat pattern is a ring
   with one cut; this one opens to about 198 degrees).
 - the bloomers: the leg's facings cut off along their rim (82), each opened at the inseam, and the shell opened from the
@@ -135,41 +136,6 @@ def badge_faces(o):
                       middle_z_mm=round(zmid * 1000, 1))
 
 
-def free_room(w_px, h_px, skip, margin=24, q=4, extra=(), also=()):
-    """The lower left corner (px) of a w x h box clear of every other island by `margin` px, searched on a 1/q map.
-    extra: more UV triangles (3 x 2 arrays) to keep clear; also: more objects whose islands count (all their faces)."""
-    import texlib as tl
-    n = SIZE // q
-    tris = list(extra)
-    for o in list(objs) + list(also):
-        me = o.data
-        uv = np.zeros(len(me.loops) * 2, np.float32)
-        me.uv_layers.active.data.foreach_get("uv", uv)
-        uv = uv.reshape(-1, 2)
-        me.calc_loop_triangles()
-        for t in me.loop_triangles:
-            if (o.name, t.polygon_index) not in skip:
-                tris.append(uv[list(t.loops)])
-    tri, _ = tl.raster(np.array(tris), n)
-    occ = (tri >= 0).reshape(n, n)
-    r = math.ceil(margin / q) + 1
-    grow = occ.copy()
-    for dy in range(-r, r + 1):
-        for dx in range(-r, r + 1):
-            grow |= np.roll(np.roll(occ, dy, 0), dx, 1)
-    grow[:r], grow[-r:], grow[:, :r], grow[:, -r:] = True, True, True, True
-    sat = np.pad(grow.astype(np.int32).cumsum(0).cumsum(1), ((1, 0), (1, 0)))
-    bw, bh = math.ceil(w_px / q), math.ceil(h_px / q)
-    best = None
-    for y in range(0, n - bh):
-        row = sat[y + bh, bw:] - sat[y, bw:] - sat[y + bh, :n + 1 - bw] + sat[y, :n + 1 - bw]
-        free = np.flatnonzero(row == 0)
-        if len(free):
-            best = (int(free[0]) * q, y * q)
-            break
-    return best
-
-
 def move_badge(o, faces):
     me, uvs = o.data, o.data.uv_layers.active.data
     loops = [l for f in faces for l in me.polygons[f].loop_indices]
@@ -182,7 +148,7 @@ def move_badge(o, faces):
     hi = Vector([max(w[j] for w in at.values()) for j in (0, 1)])
     c = (lo + hi) / 2
     size = (hi - lo) * k * SIZE
-    corner = free_room(size.x, size.y, {(o.name, f) for f in faces})
+    corner = ul.free_room(objs, size.x, size.y, SIZE, {(o.name, f) for f in faces})
     assert corner is not None, f"no free room for a {size.x:.0f} x {size.y:.0f} px patch"
     to = (Vector(corner) + size / 2) / SIZE
     for l in loops:
@@ -196,31 +162,12 @@ def move_badge(o, faces):
                 to_centre_px=[round(to.x * SIZE, 3), round(to.y * SIZE, 3)], size_px=[round(size.x, 1), round(size.y, 1)])
 
 
-def uv_hash(skip):
-    import hashlib
-    h = hashlib.md5()
-    for o in objs:
-        me = o.data
-        uv = np.zeros(len(me.loops) * 2, np.float32)
-        me.uv_layers.active.data.foreach_get("uv", uv)
-        uv = uv.reshape(-1, 2)
-        keep = np.ones(len(me.loops), bool)
-        for f in skip.get(o.name, ()):
-            keep[list(me.polygons[f].loop_indices)] = False
-        h.update(uv[keep].tobytes())
-        co = np.zeros(len(me.vertices) * 3, np.float32)
-        me.vertices.foreach_get("co", co)
-        h.update(co.tobytes())
-    return h.hexdigest()
-
-
 if "--badge" in ARGS:                           # one patch moved, the rest as packed (uv-layout.md, "Adding a part to a finished item")
-    import numpy as np
     belt = bpy.data.objects["SH_Belt"]
     faces, where = badge_faces(belt)
-    before = uv_hash({"SH_Belt": faces})
+    before = ul.uv_hash(objs, {"SH_Belt": faces})
     moved = move_badge(belt, faces)
-    after = uv_hash({"SH_Belt": faces})
+    after = ul.uv_hash(objs, {"SH_Belt": faces})
     moved.update(where, rest_unchanged=before == after)
     print("OUT badge", json.dumps(moved))
     assert before == after, "a UV outside the patch changed"
@@ -257,39 +204,9 @@ if "--badge" in ARGS:                           # one patch moved, the rest as p
 # and laid straight at its widest cross line (uvlib.straighten across="widest": the cloth's open width, so the dots stay
 # round where the band lies open and crowd together where it gathers into the knot, as printed silk does), in rows. The knot and the two ends are discs already. Each
 # island gets the dress's absolute density (the belt's texels a metre x DENSITY["scarf"]) and goes, largest first, into
-# the lowest free box that fits, turned 90 degrees if that fits lower; the collar's fur cards and their sprite block are
-# kept clear. Run it after a full layout, --badge and the fur script (create_sock_hop_collar_fur.py), in that order.
-def place_islands(o, isl_faces, placed, fur_tris, margin=24):
-    """Move each island of o (lists of face indices) into free room; returns what moved where."""
-    me, uvs = o.data, o.data.uv_layers.active.data
-    out = []
-    for faces in sorted(isl_faces, key=lambda fs: -sum(me.polygons[f].area for f in fs)):
-        loops = [l for f in faces for l in me.polygons[f].loop_indices]
-        uv = np.array([tuple(uvs[l].uv) for l in loops])
-        lo, hi = uv.min(0), uv.max(0)
-        c = (lo + hi) / 2
-        best = None
-        for turn in (0, 90):
-            w, h = (hi - lo) * SIZE if turn == 0 else (hi - lo)[::-1] * SIZE
-            corner = free_room(w, h, set(), margin=margin, extra=fur_tris + placed, also=())
-            if corner is not None and (best is None or corner[1] < best[1][1]):
-                best = (turn, corner, (w, h))
-        assert best is not None, f"{o.name}: no free room for an island of {len(faces)} faces"
-        turn, corner, (w, h) = best
-        to = (np.array(corner, float) + np.array([w, h]) / 2) / SIZE
-        d = uv - c
-        if turn:
-            d = np.stack([-d[:, 1], d[:, 0]], 1)
-        new = d + to
-        for l, p in zip(loops, new):
-            uvs[l].uv = tuple(p)
-        me.calc_loop_triangles()
-        fs = set(faces)
-        placed.extend(np.array([tuple(uvs[l].uv) for l in t.loops]) for t in me.loop_triangles if t.polygon_index in fs)
-        out.append(dict(faces=len(faces), turn=turn, corner_px=list(corner), size_px=[round(float(w), 1), round(float(h), 1)]))
-    return out
-
-
+# the lowest free box that fits, turned 90 degrees if that fits lower (uvlib.place_islands); the collar's fur cards and their
+# sprite block are kept clear. Run it after a full layout, --badge and the fur script (create_sock_hop_collar_fur.py), in that
+# order.
 def scarf_layout():
     tpm = json.loads(STAGE5.read_text(encoding="utf-8"))["groups"]["belt"]["texels_per_m"] / DENSITY["belt"]
     info, isl_of = {}, {}
@@ -388,7 +305,7 @@ def scarf_layout():
     fur_tris += [sq[[0, 1, 2]], sq[[0, 2, 3]]]
     placed = []
     for name in sorted(SCARF, key=lambda n: -sum(p.area for p in bpy.data.objects[n].data.polygons)):
-        info[name]["placed"] = place_islands(bpy.data.objects[name], isl_of[name], placed, fur_tris)
+        info[name]["placed"] = ul.place_islands(bpy.data.objects[name], isl_of[name], objs, SIZE, placed, fur_tris)
     for name in SCARF:
         o = bpy.data.objects[name]
         me = o.data
@@ -402,9 +319,9 @@ def scarf_layout():
 
 if "--scarf" in ARGS:
     import numpy as np
-    before = uv_hash({})
+    before = ul.uv_hash(objs)
     info, tpm = scarf_layout()
-    after = uv_hash({})
+    after = ul.uv_hash(objs)
     print("OUT scarf: the dress's other UVs unchanged:", before == after)
     assert before == after, "a UV outside the scarf changed"
     every = objs + [bpy.data.objects[n] for n in SCARF]
@@ -464,24 +381,6 @@ def z_centres(points, step=0.005):
     return lambda z: cen.get(int(math.floor(z / step))) if int(math.floor(z / step)) in cen else cen[min(keys, key=lambda j: abs(j - z / step))]
 
 
-def lengthwise(ring, dist):
-    """The lengthwise cut of a closed ring already cut across at `ring`: the grid loop through one of the ring's vertices
-    that lies nearest, on average, to what the ring sits on (dist(point) -> m). Leaves the edges in info."""
-    best = None
-    for v in {v for e in ring for v in e.verts}:
-        e = next(x for x in v.link_edges if x not in ring)
-        path = ul.grid_loop(v, e)
-        d = sum(dist(x.verts[0].co) for x in path) / len(path)
-        if best is None or d < best[0]:
-            best = (d, path, v)
-    d, path, v = best
-    info["lengthwise_edges"] = path
-    ds = [dist(x.verts[0].co) for x in path]
-    assert v in path[-1].verts, "the lengthwise loop doesn't close"
-    return dict(edges=len(path), mean_mm=round(d * 1000, 1),
-                max_mm=round(max(ds) * 1000, 1), at=[round(c, 3) for c in v.co])
-
-
 FACE_GROUP, INFO = {}, {}
 top_tree = tree_of("SH_Top")
 skirt_tree = tree_of("SH_Skirt", lambda t: t == 79)
@@ -521,15 +420,15 @@ for o in objs:
         ring = ring_at_x0(bm, faces, front=False)
         assert len(ring) == 24, len(ring)
         seams |= ring
-        info["lengthwise"] = lengthwise(ring, lambda p: top_tree.find_nearest(p)[3])
-        seams |= set(info.pop("lengthwise_edges"))
+        lw, info["lengthwise"] = ul.ring_cut(ring, lambda p: top_tree.find_nearest(p)[3])
+        seams |= set(lw)
     elif o.name == "SH_Belt":                   # across under the buckle, then along the inside face
         band = [f for f in faces if f[tag] == 75]
         ring = ring_at_x0(bm, band, front=True)
         assert len(ring) == 20, len(ring)
         seams |= ring
-        info["lengthwise"] = lengthwise(ring, lambda p: skirt_tree.find_nearest(p)[3])
-        seams |= set(info.pop("lengthwise_edges"))
+        lw, info["lengthwise"] = ul.ring_cut(ring, lambda p: skirt_tree.find_nearest(p)[3])
+        seams |= set(lw)
     elif o.name == "SH_Skirt":                  # the centre back, the grid column at x = 0, outside and inside
         for t in (79, 80):
             col = ring_at_x0(bm, [f for f in faces if f[tag] == t], front=False)

@@ -12,8 +12,8 @@ layouts are the boots' own; everything here is not).
 - Unique parts of a mirrored garment (a placket, a buckle): `split_faces` specs (nl, tail); `unflip`,
   `mirror_uvs` and `uv_report` take them.
 - Grids: `grid_column` walks one column of a quad grid (a tube's cut where regions meet, a sleeve's underarm),
-  `grid_loop` one closed loop (the lengthwise cut of a ring already cut across);
-  `straighten` lays a strip of quads out as a rectangle (a neckband, a belt).
+  `grid_loop` one closed loop; `ring_cut` picks the loop that cuts a ring already cut across lengthwise, the one
+  nearest what the ring lies on; `straighten` lays a strip of quads out as a rectangle (a neckband, a belt).
 - After unwrapping: `islands`, `folded_islands` (islands that fold over themselves: re-unwrap those;
   `stretch_outliers` also flags uneven density, which is no fold), `scale_islands` (each island to its group's relative texel density, before packing),
   `orient_islands` (the garment's vertical up the map on every island, so weave and knit keep their grain; then
@@ -27,6 +27,9 @@ layouts are the boots' own; everything here is not).
   two sides' faces differ.
 - `uv_report`: the gate numbers (overlap, flips on exporter triangles on both sides, zero-area faces,
   density per group, stretched islands).
+- A part added to a finished layout (a badge patch, a late piece): `free_room` finds a clear box by rasterising the
+  other islands, `place_islands` moves islands into such boxes, largest first, and `uv_hash` proves that no other UV
+  or vertex moved.
 - Export: `uv_ear_clip` triangulates n-gons in UV space; `uv_winding` counts exported triangles wound
   against their side. Blender's own splits work in 3D and a mirrored n-gon can split differently.
 """
@@ -168,7 +171,7 @@ def disc_cuts(faces, seams, cost, rounds=64):
     dijkstra) from one loop to the others; a closed one (a capped cord) is cut between its two farthest
     points. Use a cost that keeps cuts where they hide (the back of a stocking, an inseam, under a knot, the
     side of a cord facing what it lies on). Returns (cut edges, components still not discs). A closed ring cut
-    across (a rolled collar, a belt) is one: cut it lengthwise along one grid loop (grid_loop), and smart-project
+    across (a rolled collar, a belt) is one: cut it lengthwise along one grid loop (ring_cut), and smart-project
     only what is still odd after that."""
     cut = set()
     for _ in range(rounds):
@@ -235,7 +238,7 @@ def grid_loop(v, e):
     """The edge loop of a quad grid from vertex v along edge e: at each vertex the edge across, until it comes back to v or
     reaches a boundary. Returns the edges. A closed ring (a rolled collar, a belt) cut across at one place still can't be
     opened by disc_cuts, since both sides of that cut are the same vertices: cut it lengthwise along one of these loops,
-    the one that lies where the cut hides (tools/uv_sock_hop_dress.py: nearest what the ring sits on)."""
+    the one that lies where the cut hides (ring_cut: nearest what the ring sits on)."""
     start, path = v, [e]
     while True:
         v = e.other_vert(v)
@@ -248,6 +251,29 @@ def grid_loop(v, e):
         e = across[0]
         path.append(e)
         assert len(path) < 100000
+
+
+def ring_cut(ring, dist):
+    """The lengthwise cut of a closed ring of quads (a rolled collar, a belt) already cut across along the edges `ring`:
+    of the grid loops (grid_loop) through each vertex of the cross cut, the one lying nearest, on average, to what the ring
+    sits on. dist(point) -> m is the distance to that surface, e.g. a BVH tree of the garment under it:
+    lambda p: tree.find_nearest(p)[3]. The cut is one straight row of the grid, not a path stepping across columns, and it
+    lies against what hides it. Returns (edges, dict(edges, mean_mm, max_mm, at)): the loop, its length in edges, its mean
+    and largest distance (at each edge's first vertex) and the cross-cut vertex it starts from. The Sock Hop collar's loop
+    runs 1.4 mm from the top on average (2.1 at most), the belt's 1.6 mm from the skirt's outside (2.3)
+    (tools/uv_sock_hop_dress.py; projects/sock-hop-dress/review/stage5-uv.json, "lengthwise")."""
+    best = None
+    for v in {v for e in ring for v in e.verts}:
+        e = next(x for x in v.link_edges if x not in ring)
+        path = grid_loop(v, e)
+        d = sum(dist(x.verts[0].co) for x in path) / len(path)
+        if best is None or d < best[0]:
+            best = (d, path, v)
+    d, path, v = best
+    ds = [dist(x.verts[0].co) for x in path]
+    assert v in path[-1].verts, "the lengthwise loop doesn't close"
+    return path, dict(edges=len(path), mean_mm=round(d * 1000, 1), max_mm=round(max(ds) * 1000, 1),
+                      at=[round(c, 3) for c in v.co])
 
 
 def split_faces(n, spec):
@@ -965,6 +991,112 @@ def checker_material(name, cells, n=2048):
     node.interpolation = "Closest"
     mat.node_tree.nodes.active = node
     return mat
+
+
+# ------------------------------------------------------------------------------------- adding a part to a finished item
+# references/uv-layout.md, "Adding a part to a finished item": move or add islands after the pack, prove the rest by a hash.
+
+def free_room(objs, w_px, h_px, size, skip=(), margin=24, q=4, extra=()):
+    """The lower left corner (px) of a free w x h px box on the size x size map, or None: clear of every island of objs
+    (the loop triangles of their active UV map, but the (object name, face index) pairs in skip) and of the UV triangles
+    in extra (3 x 2 arrays: islands placed already, a reserved block) by about `margin` px, and of the map's edge by as
+    much. Searched on a 1/q map, row by row from the bottom and then from the left, so it is the lowest box that fits and
+    late parts stack upward. Object mode. The Sock Hop dress's badge patch (385 x 686 px) and the scarf's four islands
+    went in this way at 4096, margin 24 and q 4 [mine] (tools/uv_sock_hop_dress.py --badge, --scarf)."""
+    import numpy as np
+    import texlib as tl
+    n = size // q
+    tris = list(extra)
+    for o in objs:
+        me = o.data
+        uv = np.zeros(len(me.loops) * 2, np.float32)
+        me.uv_layers.active.data.foreach_get("uv", uv)
+        uv = uv.reshape(-1, 2)
+        me.calc_loop_triangles()
+        for t in me.loop_triangles:
+            if (o.name, t.polygon_index) not in skip:
+                tris.append(uv[list(t.loops)])
+    tri, _ = tl.raster(np.array(tris), n)
+    occ = (tri >= 0).reshape(n, n)
+    r = math.ceil(margin / q) + 1
+    grow = occ.copy()
+    for dy in range(-r, r + 1):
+        for dx in range(-r, r + 1):
+            grow |= np.roll(np.roll(occ, dy, 0), dx, 1)
+    grow[:r], grow[-r:], grow[:, :r], grow[:, -r:] = True, True, True, True
+    sat = np.pad(grow.astype(np.int32).cumsum(0).cumsum(1), ((1, 0), (1, 0)))
+    bw, bh = math.ceil(w_px / q), math.ceil(h_px / q)
+    best = None
+    for y in range(0, n - bh):
+        row = sat[y + bh, bw:] - sat[y, bw:] - sat[y + bh, :n + 1 - bw] + sat[y, :n + 1 - bw]
+        free = np.flatnonzero(row == 0)
+        if len(free):
+            best = (int(free[0]) * q, y * q)
+            break
+    return best
+
+
+def place_islands(o, isl_faces, objs, size, placed, keep_clear=(), margin=24):
+    """Move each UV island of o (lists of face indices), largest in 3D first, into free room on the size x size map
+    (free_room): clear of the islands of objs (the finished item's pieces, not o), of keep_clear (UV triangles, 3 x 2: a
+    reserved block such as a fur-card sprite) and of `placed`, upright or turned 90 degrees, whichever box lies lower
+    (upright on a tie). It only moves: lay each island out at the item's density first. placed collects the UV triangles
+    of every island placed; pass the same list for each object of the part, so they clear each other. Object mode.
+    Returns per island dict(faces, turn, corner_px, size_px). The Sock Hop scarf (band, knot and two ends) went into the
+    room the dress's layout left, round the collar's fur block (tools/uv_sock_hop_dress.py --scarf; stage5-uv.json,
+    "scarf")."""
+    import numpy as np
+    me, uvs = o.data, o.data.uv_layers.active.data
+    out = []
+    for faces in sorted(isl_faces, key=lambda fs: -sum(me.polygons[f].area for f in fs)):
+        loops = [l for f in faces for l in me.polygons[f].loop_indices]
+        uv = np.array([tuple(uvs[l].uv) for l in loops])
+        lo, hi = uv.min(0), uv.max(0)
+        c = (lo + hi) / 2
+        best = None
+        for turn in (0, 90):
+            w, h = (hi - lo) * size if turn == 0 else (hi - lo)[::-1] * size
+            corner = free_room(objs, w, h, size, margin=margin, extra=list(keep_clear) + placed)
+            if corner is not None and (best is None or corner[1] < best[1][1]):
+                best = (turn, corner, (w, h))
+        assert best is not None, f"{o.name}: no free room for an island of {len(faces)} faces"
+        turn, corner, (w, h) = best
+        to = (np.array(corner, float) + np.array([w, h]) / 2) / size
+        d = uv - c
+        if turn:
+            d = np.stack([-d[:, 1], d[:, 0]], 1)
+        new = d + to
+        for l, p in zip(loops, new):
+            uvs[l].uv = tuple(p)
+        me.calc_loop_triangles()
+        fs = set(faces)
+        placed.extend(np.array([tuple(uvs[l].uv) for l in t.loops]) for t in me.loop_triangles if t.polygon_index in fs)
+        out.append(dict(faces=len(faces), turn=turn, corner_px=list(corner), size_px=[round(float(w), 1), round(float(h), 1)]))
+    return out
+
+
+def uv_hash(objs, skip=None):
+    """An md5 hex digest over objs' UVs (the active map per loop, float32, but the loops of the faces in skip[object
+    name]) and their vertex positions (float32), object by object in objs' order. Take it before and after adding a part:
+    equal digests mean no other UV and no vertex moved. The Sock Hop dress's --badge and --scarf report it as
+    rest_unchanged (tools/uv_sock_hop_dress.py; stage5-uv.json)."""
+    import hashlib
+    import numpy as np
+    skip = skip or {}
+    h = hashlib.md5()
+    for o in objs:
+        me = o.data
+        uv = np.zeros(len(me.loops) * 2, np.float32)
+        me.uv_layers.active.data.foreach_get("uv", uv)
+        uv = uv.reshape(-1, 2)
+        keep = np.ones(len(me.loops), bool)
+        for f in skip.get(o.name, ()):
+            keep[list(me.polygons[f].loop_indices)] = False
+        h.update(uv[keep].tobytes())
+        co = np.zeros(len(me.vertices) * 3, np.float32)
+        me.vertices.foreach_get("co", co)
+        h.update(co.tobytes())
+    return h.hexdigest()
 
 
 # ------------------------------------------------------------------------------------- export

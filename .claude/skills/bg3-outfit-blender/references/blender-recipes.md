@@ -293,8 +293,9 @@ $div = "tools\external\lslib\Packed\Tools\Divine.exe"
 
 Then confirm that `back.gltf` has one mesh per exported mesh (two with a cloth part), one primitive each,
 `JOINTS_0` and `WEIGHTS_0`, and one skin. The trip back hides one fault: a mesh on a single bone has lost its
-weights in the GR2, and the glTF shows them again. Read the GR2's own (`HasBoneWeights`; `skinning.md`, "Rigid
-items"). Write both files to the scratchpad, not to the repo.
+weights in the GR2, and the glTF shows them again. Read the GR2's own: `tools/dump_gr2.ps1` writes each mesh's
+`HasBoneWeights` and flags to `<stem>.json` (`skinning.md`, "Rigid items"; `docs/windows-workflow.md`, "Read a GR2
+as stored"). Write both files to the scratchpad, not to the repo.
 
 The committed `art/source/<BODY>.blend` must not contain Larian geometry. Save the export scene's
 garment and armature there. Open the export scene, delete every other scene and every body mesh,

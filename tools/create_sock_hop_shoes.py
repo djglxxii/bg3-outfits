@@ -32,7 +32,6 @@ import math
 import sys
 from pathlib import Path
 
-import bmesh
 import bpy
 import numpy as np
 from mathutils import Vector
@@ -49,14 +48,7 @@ OPT = dict(a[2:].split("=", 1) for a in ARGS if a.startswith("--") and "=" in a)
 SAVE = "--save" in ARGS
 REPORT = Path(OPT.get("report", ROOT / "projects/sock-hop-shoes/review/stage3-shoes.json"))
 MM = ml.MM
-
-
-def ss(e0, e1, x):
-    """smoothstep on arrays (meshlib's takes scalars)."""
-    t_ = np.clip((np.asarray(x, float) - e0) / (e1 - e0), 0, 1)
-    return t_ * t_ * (3 - 2 * t_)
-
-
+ss = ml.smoothstep_array
 COLL, MAT, ATTR = "SH_ShoesItem", "SH_Shoes", "SH_Region"
 REGIONS = dict(none=0, upper=90, collar=91, facing=92, edge=93, footbed=94, outsole=95, heel=96, toplift=97, strap=98,
                buckle=99, sock=100, cuff=101, lace=102, welt=103, keeper=104, sidewall=105)
@@ -143,7 +135,6 @@ if bpy.context.object and bpy.context.object.mode != "OBJECT":
     bpy.ops.object.mode_set(mode="OBJECT")
 body = bpy.data.objects["HUM_F_NKD_Body_A_Mesh"]
 rig = bpy.data.objects["Armature"]
-MW = np.array(body.matrix_world)
 BV = np.array([tuple(body.matrix_world @ v.co) for v in body.data.vertices])
 GROUPS = [g.name for g in body.vertex_groups]
 GI = {n: i for i, n in enumerate(GROUPS)}
@@ -174,20 +165,7 @@ def weight(o, W):
     o.modifiers.new("Armature", "ARMATURE").object = rig
 
 
-def region_codes():
-    col = body.data.color_attributes[0]
-    g = np.zeros(len(BV))
-    if col.domain == "POINT":
-        for i, d in enumerate(col.data):
-            g[i] = d.color[1]
-    else:
-        for li, lp in enumerate(body.data.loops):
-            g[lp.vertex_index] = col.data[li].color[1]
-    reads = [np.round(g * 255), np.round(np.where(g <= .0031308, 12.92 * g, 1.055 * np.maximum(g, 1e-9) ** (1 / 2.4) - .055) * 255)]
-    return max(reads, key=lambda c: (np.abs(c - 185) <= 2).sum())
-
-
-CODE = region_codes()
+CODE = ml.body_region_codes(body)
 
 
 # =============================================================================== the reshaped lower leg (the rough test's, unchanged)
@@ -233,134 +211,26 @@ def pump(P, k=K):
     return P
 
 
-def leg_piece(name):
-    """The body's shins and knees, Phong-tessellated once on the body's stored normals, reshaped by `pump`, on the knee 80%
-    and ankle 20% below z .25 blending to the body's own weights by .40; its normals the body's, turned as the reshaping
-    turned the surface; COLOR_0 black. As the rough test built it (1.0.0.1, the user: "Lower leg looks great")."""
-    old = bpy.data.objects.get(name)
-    if old is not None:
-        bpy.data.objects.remove(old, do_unlink=True)
-    o = body.copy()
-    o.data = body.data.copy()
-    o.name = o.data.name = name
-    o.modifiers.clear()
-    coll = bpy.data.collections.get(COLL) or bpy.data.collections.new(COLL)
-    if coll.name not in scene.collection.children:
-        scene.collection.children.link(coll)
-    coll.objects.link(o)
-    bm = bmesh.new()
-    bm.from_mesh(o.data)
-    keep = {i for i in range(len(BV)) if abs(CODE[i] - 36) <= 2 or abs(CODE[i] - 15) <= 2}
-    bmesh.ops.delete(bm, geom=[f for f in bm.faces if not all(v.index in keep for v in f.verts)], context="FACES")
-    bmesh.ops.delete(bm, geom=[v for v in bm.verts if not v.link_faces], context="VERTS")
-    bm.to_mesh(o.data)
-    bm.free()
-    o.data.color_attributes.remove(o.data.color_attributes[0])
-    me = o.data
-    key = {}
-    for p in body.data.polygons:
-        for li in p.loop_indices:
-            vi = body.data.loops[li].vertex_index
-            key.setdefault(tuple(np.round(tuple(body.data.vertices[vi].co), 5)), []).append(np.array(body.data.corner_normals[li].vector))
-    N = {k: sum(v) / np.linalg.norm(sum(v)) for k, v in key.items()}
-    bm = bmesh.new()
-    bm.from_mesh(me)
-    lay = bm.verts.layers.float_vector.new("stored")
-    for v in bm.verts:
-        v[lay] = Vector(N[tuple(np.round(tuple(v.co), 5))])
-    pos_border = {}
-    for e in bm.edges:
-        ek = frozenset(tuple(np.round(tuple(v.co), 5)) for v in e.verts)
-        pos_border[ek] = pos_border.get(ek, 0) + len(e.link_faces)
-    before = len(bm.verts)
-    old_co = {v.index: tuple(v.co) for v in bm.verts}
-    inner = [e for e in bm.edges if pos_border[frozenset(tuple(np.round(tuple(v.co), 5)) for v in e.verts)] > 1]
-    bmesh.ops.subdivide_edges(bm, edges=inner, cuts=1, use_grid_fill=True)
-    bm.verts.ensure_lookup_table()
-    moved = 0
-    for v in bm.verts:
-        if v.index < before and v.index in old_co and tuple(v.co) == old_co[v.index]:
-            continue
-        p = np.array(v.co)
-        best = None
-        for e in v.link_edges:
-            q = np.array(e.other_vert(v).co)
-            m = 2 * p - q
-            for f in v.link_edges:
-                w = np.array(f.other_vert(v).co)
-                if np.linalg.norm(w - m) < 1e-7:
-                    best = (q, w)
-        if best is None:
-            continue
-        ka, kb = (tuple(np.round(x, 5)) for x in best)
-        if pos_border.get(frozenset((ka, kb)), 2) < 2 or ka not in N or kb not in N:
-            continue
-        pa = p - np.dot(p - best[0], N[ka]) * N[ka]
-        pb_ = p - np.dot(p - best[1], N[kb]) * N[kb]
-        v.co = Vector(p + .75 * ((pa + pb_) / 2 - p))
-        moved += 1
-    bmesh.ops.triangulate(bm, faces=bm.faces)
-    bm.to_mesh(me)
-    bm.free()
-    P0 = np.array([tuple(body.matrix_world @ v.co) for v in me.vertices])
-    P1 = pump(P0)
-    me.vertices.foreach_set("co", P1.astype(np.float32).ravel())
-    o.matrix_world.identity()
-    W = np.zeros((len(P0), len(GROUPS)))
-    for v in me.vertices:
-        for g in v.groups:
-            W[v.index, g.group] = g.weight
-    W /= np.maximum(W.sum(1, keepdims=True), 1e-9)
-    o.vertex_groups.clear()
-    L = (P0[:, 0] > 0)[:, None]
-    rigid = L * row(Knee_L=.8, Ankle_L=.2) + (1 - L) * row(Knee_R=.8, Ankle_R=.2)
-    t = ss(.25, .40, P0[:, 2])[:, None]
-    weight(o, (1 - t) * rigid + t * W)
-    me.calc_loop_triangles()
-    T_ = np.array([t_.vertices[:] for t_ in me.loop_triangles])
-    ids = {}
-    weld = np.array([ids.setdefault(tuple(np.round(p, 5)), len(ids)) for p in P0])
-
-    def surface(P):
-        n = np.cross(P[T_[:, 1]] - P[T_[:, 0]], P[T_[:, 2]] - P[T_[:, 0]])
-        acc = np.zeros((len(ids), 3))
-        for j in range(3):
-            np.add.at(acc, weld[T_[:, j]], n)
-        return (acc / np.linalg.norm(acc, axis=1, keepdims=True))[weld]
-    stored = np.array([tuple(d.vector) for d in me.attributes["stored"].data]) @ MW[:3, :3].T
-    stored /= np.linalg.norm(stored, axis=1, keepdims=True)
-    nor = stored + surface(P1) - surface(P0)
-    nor /= np.linalg.norm(nor, axis=1, keepdims=True)
-    me.attributes.remove(me.attributes["stored"])
-    me.normals_split_custom_set_from_vertices([tuple(map(float, n)) for n in nor])
-    ca = me.color_attributes.new("Col", "BYTE_COLOR", "CORNER")   # black: no region code, so no mask slot hides it
-    ca.data.foreach_set("color", np.tile((0, 0, 0, 1), len(me.loops)).astype(np.float32))
-    me.color_attributes.active_color = ca
-    print(f"OUT leg piece: {len(me.vertices)} vertices, {len(me.loop_triangles)} triangles, {moved} midpoints rounded, "
-          f"z {P1[:, 2].min():.3f}..{P1[:, 2].max():.3f}")
-    return o, P1
-
-
-LEG_OBJ, LEG_P = leg_piece("SH_Leg_Skin")
+# The body's shins and knees as a skin piece (meshlib.skin_piece: the body's UVs, its outer edges whole), reshaped by
+# `pump`, on the knee 80% and ankle 20% below z .25 blending to the body's own weights by .40, as the shoe is weighted.
+# As the rough test built it (1.0.0.1, the user: "Lower leg looks great").
+LEG_REGIONS = (36, 15)          # shins, knees: the regions the shoes mask over the leg
+LEG_OBJ, _, LEG_P, LEG_INFO = ml.skin_piece(
+    body, "SH_Leg_Skin", LEG_REGIONS, weight, reshape=pump, collection=COLL, codes=CODE,
+    weights=lambda P0, W: ml.rigid_blend(P0, W, row(Knee_L=.8, Ankle_L=.2), row(Knee_R=.8, Ankle_R=.2), .25, .40))
+print(f"OUT leg piece: {LEG_INFO['vertices']} vertices, {LEG_INFO['triangles']} triangles, {LEG_INFO['rounded']} midpoints "
+      f"rounded, z {LEG_P[:, 2].min():.3f}..{LEG_P[:, 2].max():.3f}")
+print("OUT leg piece's join", LEG_INFO["join"])
 LV, LT = ml.world_mesh(LEG_OBJ, triangles=True)
 _left = LEG_P[LEG_P[:, 0] > 0]
 print(f"OUT leg piece's lowest point (left): z {_left[:, 2].min():.4f}; at the back {_left[_left[:, 1] < -0.04][:, 2].min():.4f}")
 
 
 # =============================================================================== the drawn frame
-def tilt(vs, ang):
-    """(y, z) turned by ang about the ankle joint TILT_AT; +TILT lifts the toe."""
-    c, s = math.cos(ang), math.sin(ang)
-    out = []
-    for v in vs:
-        y, z = v.y - TILT_AT[0], v.z - TILT_AT[1]
-        out.append(Vector((v.x, TILT_AT[0] + y * c - z * s, TILT_AT[1] + y * s + z * c)))
-    return out
-
-
 # Everything is built in the drawn frame, where the profile tables hold: the leg turned 3 degrees toe-down about the ankle
-# joint. Turned back at the end, the shoe and sock fit the leg and the profile is tilted toe-up, as the rough test shipped.
-LVD = tilt(LV, -TILT)
+# joint (sl.tilt, about TILT_AT; +TILT lifts the toe). Turned back at the end, the shoe and sock fit the leg and the profile
+# is tilted toe-up, as the rough test shipped.
+LVD = sl.tilt(LV, -TILT, TILT_AT)
 LEFT_T = [t for t in LT if all(LVD[i].x > 0.02 for i in t)]
 LEG_TREE = BVHTree.FromPolygons(LVD, [t for t in LEFT_T if all(LVD[i].z < 0.40 for i in t)], all_triangles=True)
 LEG_ALL = BVHTree.FromPolygons(LVD, LEFT_T, all_triangles=True)
@@ -390,133 +260,17 @@ def g_open(p):
     return TOPLINE(p.y) - p.z
 
 
-def clip_field(vs, fs, tags, g_of, snap=0.5 * MM):
-    """Keep the shell where g_of >= 0, cut exactly on g_of = 0 (vertices within `snap` move onto it along z); tags follow
-    their faces. Returns vertices, faces, tags and the set of vertices on the cut."""
-    vs = [v.copy() for v in vs]
-    g = [g_of(v) for v in vs]
-    for i, v in enumerate(vs):
-        if abs(g[i]) < snap:
-            for _ in range(3):
-                dg = (g_of(v + Vector((0.0, 0.0, 1e-5))) - g_of(v)) / 1e-5
-                v.z -= g_of(v) / dg
-            g[i] = 0.0
-    cut = {}
-
-    def on_edge(a, b):
-        key = (min(a, b), max(a, b))
-        if key not in cut:
-            lo, hi = 0.0, 1.0
-            for _ in range(30):
-                mid = (lo + hi) / 2
-                if (g_of(vs[a].lerp(vs[b], mid)) > 0) == (g[a] > 0):
-                    lo = mid
-                else:
-                    hi = mid
-            cut[key] = len(vs)
-            vs.append(vs[a].lerp(vs[b], (lo + hi) / 2))
-            g.append(0.0)
-        return cut[key]
-    out, out_t = [], []
-    for f, tg in zip(fs, tags):
-        poly = []
-        for k in range(len(f)):
-            a, b = f[k], f[(k + 1) % len(f)]
-            if g[a] >= 0:
-                poly.append(a)
-            if g[a] * g[b] < 0:
-                poly.append(on_edge(a, b))
-        poly = [p for k, p in enumerate(poly) if p != poly[k - 1]]
-        if len(set(poly)) >= 3 and any(g[p] > 0 for p in poly):
-            out.append(tuple(poly))
-            out_t.append(tg)
-    used = sorted({i for f in out for i in f})
-    remap = {o: n for n, o in enumerate(used)}
-    return ([vs[i] for i in used], [tuple(remap[i] for i in f) for f in out], out_t,
-            {remap[i] for i in used if g[i] == 0.0})
-
-
-def rim_loop(V, F, on_rim):
-    """The boundary loop through the vertices on the cut, in the order the shell's faces run along it."""
-    edge = {}
-    for f in F:
-        for a, b in zip(f, f[1:] + f[:1]):
-            edge[(a, b)] = True
-    nxt = {b: a for (a, b) in edge if (b, a) not in edge and a in on_rim and b in on_rim}
-    start = next(iter(nxt))
-    loop = [start]
-    while nxt[loop[-1]] != start:
-        loop.append(nxt[loop[-1]])
-    assert len(loop) > 24 and len(loop) == len(nxt), f"rim loop of {len(loop)} of {len(nxt)} vertices"
-    loop.reverse()
-    return loop
-
-
-def rolled_edge(V, F, T, loop, g_of, profile, tags):
-    """Rows along the rim loop at `profile` [(off along the outward normal, off away from the shell along the surface)], each
-    joined to the last; the frames smoothed along the loop. Returns the part's vertices, faces, tags."""
-    nrm = [Vector() for _ in V]
-    for f in F:
-        n = ml.newell(V, f)
-        for i in f:
-            nrm[i] += n
-    pts = [V[i] for i in loop]
-    n_l = len(pts)
-    ns, bs = [], []
-    for k, i in enumerate(loop):
-        t = (pts[(k + 1) % n_l] - pts[k - 1]).normalized()
-        n = nrm[i].normalized()
-        n = (n - t * n.dot(t)).normalized()
-        b = n.cross(t).normalized()
-        if g_of(pts[k] + b * 0.5 * MM) > g_of(pts[k]):
-            b = -b
-        ns.append(n)
-        bs.append(b)
-    for _ in range(4):
-        ns = [(ns[k - 1] + ns[k] * 2 + ns[(k + 1) % n_l]).normalized() for k in range(n_l)]
-        bs = [(bs[k - 1] + bs[k] * 2 + bs[(k + 1) % n_l]).normalized() for k in range(n_l)]
-    # The last row (the facing's lower edge) runs straight down the surface 1.25 mm inside it; where the shell turns in
-    # under it (the waist, near the sole) it came out through the shell. Shorten it there to stop 1.5 mm short of the
-    # shell along its line, then keep the lengths smooth along the loop without growing past the limit [mine].
-    shell, _ = ml.tree_any(V, F)
-    o_l, h_l = profile[-1]
-    lim = []
-    for k in range(n_l):
-        start = pts[k] + ns[k] * o_l
-        d = (bs[k] if h_l > 0 else -bs[k])
-        hit = shell.ray_cast(start + d * 0.2 * MM, d, abs(h_l))
-        lim.append(abs(h_l) if hit[0] is None else max(2.0 * MM, (hit[0] - start).length - 1.5 * MM))
-    for _ in range(6):
-        lim = [min(lim[k], (lim[k - 1] + lim[k] + lim[(k + 1) % n_l]) / 3) for k in range(n_l)]
-    short = sum(1 for v in lim if v < abs(h_l) - 1e-6)
-    print(f"OUT rolled edge: last row shortened at {short} of {n_l} points, to {min(lim) / MM:.1f} mm at the least")
-    V, F, T = list(V), list(F), list(T)
-    prev = list(loop)
-    first = len(F)
-    for r, ((o, h), tg) in enumerate(zip(profile, tags)):
-        cur = []
-        for k in range(n_l):
-            cur.append(len(V))
-            hh = math.copysign(lim[k], h) if r == len(profile) - 1 else h
-            V.append(pts[k] + ns[k] * o + bs[k] * hh)
-        for k in range(n_l):
-            k1 = (k + 1) % n_l
-            F.append((prev[k], prev[k1], cur[k1], cur[k]))
-            T.append(tg)
-        prev = cur
-    probe = F[first]                                  # the first row continues the shell outward
-    if ml.newell(V, list(probe)).dot(ns[0]) < 0:
-        F[first:] = [tuple(reversed(f)) for f in F[first:]]
-    return V, F, T
-
-
-uv, uf, ut, rim = clip_field(uv, uf, ut, g_open)
-RIM = rim_loop(uv, uf, rim)
+uv, uf, ut, rim = sl.clip_field(uv, uf, ut, g_open)
+RIM = sl.rim_loop(uv, uf, rim)
 # a bound edge: a 1.3 mm bead over the cut, then a facing turned in 1.25 mm under the surface, down 8 mm [mine]
 EDGE_PROFILE = ((0.35 * MM, 0.55 * MM), (0.15 * MM, 1.15 * MM), (-0.55 * MM, 1.35 * MM), (-1.10 * MM, 0.85 * MM),
                 (-1.25 * MM, 0.0), (-1.25 * MM, -8.0 * MM))
 EDGE_TAGS = [REGIONS["collar"]] * 4 + [REGIONS["facing"]] * 2
-uv, uf, ut = rolled_edge(uv, uf, ut, RIM, g_open, EDGE_PROFILE, EDGE_TAGS)
+# the facing's lower edge stops 1.5 mm short of the shell where the waist turns in under it, and is 2 mm long at the
+# least [mine]
+uv, uf, ut, info_e = sl.rolled_edge(uv, uf, ut, RIM, g_open, EDGE_PROFILE, EDGE_TAGS, short_of=1.5 * MM, at_least=2.0 * MM)
+print(f"OUT rolled edge: last row shortened at {info_e['shortened']} of {info_e['points']} points, to "
+      f"{info_e['least_mm']:.1f} mm at the least")
 upper = ml.Part()
 upper.add(uv, uf, ut)
 _rim = [uv[i] for i in RIM]
@@ -526,30 +280,11 @@ print(f"OUT upper: {len(uv)} vertices, {len(uf)} faces; rim of {len(RIM)} from y
 
 # =============================================================================== the platform sole
 SOLE_OUT, SOLE_INNER = 2.5 * MM, 2.0 * MM   # the platform's edge past the upper (shoe8.png: 3-4 mm at the toe) [mine]
-C45 = math.cos(math.radians(45))
 SOLE_BANDS = ["welt"] * 3 + ["sidewall"] * 6
-
-
-def sole_profile(px, py, nx, ny, top, s, L):
-    """From the footbed's edge under the upper out over a ledge and a rounded top edge, down a wall that bulges a little, a
-    groove at 38% of the height (shoe8.png's line round the platform) and a rounded bottom edge [mine]. Radii and groove
-    shrink with the height, so the same profile runs round the 6 mm sole under the heel seat."""
-    zt, zb = top(py), sl.z_b(py)
-    h = zt - zb
-    r1, r2 = min(1.5 * MM, 0.25 * h), min(3.0 * MM, 0.2 * h)
-    zg, g = zb + 0.38 * h, min(1.2 * MM, 0.15 * h)
-    bul = 0.6 * MM * min(1.0, h / 0.02)
-    prof = ((-SOLE_INNER, zt), (SOLE_OUT - r1, zt), (SOLE_OUT - r1 * (1 - C45), zt - r1 * (1 - C45)), (SOLE_OUT, zt - r1),
-            (SOLE_OUT + bul, zg + g), (SOLE_OUT - 0.5 * MM, zg), (SOLE_OUT + 0.8 * bul, zg - g),
-            (SOLE_OUT, zb + r2), (SOLE_OUT - r2 * (1 - C45), zb + r2 * (1 - C45)), (SOLE_OUT - r2, zb))
-    out = []
-    for i, (d, z) in enumerate(prof):     # the ledge's inner point at its own y's height: the arch's line falls 0.8 per unit
-        y = py + ny * d
-        out.append(Vector((px + nx * d, y, top(y) if i == 0 else z)))
-    return out
-
-
-sole, sole_outline, info_s, lm_s = sl.build_sole(shoe, uv, uf, sole_profile, SOLE_BANDS, 4, ref_span=3)
+# sl.platform_profile: a ledge, a rounded top edge, a wall that bulges a little, a groove at 38% of the height (shoe8.png's
+# line round the platform) and a rounded bottom edge [mine]
+sole, sole_outline, info_s, lm_s = sl.build_sole(shoe, uv, uf, sl.platform_profile(SOLE_OUT, SOLE_INNER), SOLE_BANDS, 4,
+                                                 ref_span=3)
 print("OUT sole", info_s)
 
 # =============================================================================== the block heel
@@ -559,119 +294,13 @@ print("OUT sole", info_s)
 HEEL_BREAST, HEEL_TAPER_X, HEEL_GAP = -0.064, 0.90, 0.25 * MM
 TOPLIFT_H, HEEL_BEV, HEEL_N = 6 * MM, 1.0 * MM, 64
 HEEL_LEVELS = (1.0, 0.75, 0.5, 0.25)
-
-
-def clip_half(poly, y_max):
-    """The part of a closed polygon with y <= y_max (Sutherland-Hodgman)."""
-    out = []
-    for i in range(len(poly)):
-        a, b = poly[i - 1], poly[i]
-        ina, inb = a[1] <= y_max, b[1] <= y_max
-        if ina != inb:
-            t = (y_max - a[1]) / (b[1] - a[1])
-            out.append((a[0] + (b[0] - a[0]) * t, y_max))
-        if inb:
-            out.append(b)
-    return out
-
-
-def resample_closed(poly, count, start):
-    """count points at equal arc length round a closed polygon, from the point nearest `start`."""
-    k0 = min(range(len(poly)), key=lambda i: (poly[i][0] - start[0]) ** 2 + (poly[i][1] - start[1]) ** 2)
-    poly = poly[k0:] + poly[:k0]
-    loop = poly + poly[:1]
-    cum = [0.0]
-    for a, b in zip(loop, loop[1:]):
-        cum.append(cum[-1] + math.hypot(b[0] - a[0], b[1] - a[1]))
-    out, k = [], 0
-    for i in range(count):
-        s = cum[-1] * i / count
-        while cum[k + 1] < s:
-            k += 1
-        w = (s - cum[k]) / max(cum[k + 1] - cum[k], 1e-12)
-        a, b = loop[k], loop[k + 1]
-        out.append((a[0] + (b[0] - a[0]) * w, a[1] + (b[1] - a[1]) * w))
-    return out
-
-
-def build_heel():
-    ol = sl.Outline(sl.smooth_closed(sl.footprint(shoe, SHOE["OVER_T"]), 2))
-    grow = SOLE_OUT - 1.5 * MM   # 0.3 mm left the top edge up in the sole's bottom round, and its chords crossed it [mine]
-    poly = clip_half([(p[0] + n[0] * grow, p[1] + n[1] * grow) for p, n in zip(ol.p, ol.nrm)], HEEL_BREAST)
-    fine = sl.smooth_closed(resample_closed(poly, 400, (sl.XC(-0.2), -1.0)), 6)
-    top = resample_closed(fine, HEEL_N, (sl.XC(-0.2), -1.0))
-    cx = sum(p[0] for p in top) / len(top)
-    cy = sum(p[1] for p in top) / len(top)
-    bottom = [(cx + (x - cx) * HEEL_TAPER_X, y) for x, y in top]
-    sole_tree, _ = ml.tree_any(sole.verts, sole.faces)
-
-    def under_sole(x, y):
-        """The sole's underside over (x, y), from below: its bottom edge rounds up, and over a sloping seat a point off the
-        outline's normal is lower than z_b of the station (the heel's back corners crossed it)."""
-        hit = sole_tree.ray_cast(Vector((x, y, sl.z_b(y) - 0.02)), Vector((0, 0, 1)), 0.04)
-        return min(hit[0].z, sl.z_b(y)) if hit[0] is not None else sl.z_b(y)
-    ztop = [under_sole(x, y) - HEEL_GAP for x, y in top]
-
-    def ring(z_of, shrink=0.0):
-        pts = []
-        for (x0, y0), (x1, y1), zt in zip(top, bottom, ztop):
-            z = z_of(zt)
-            t = (zt - z) / zt
-            x, y = x0 + (x1 - x0) * t, y0 + (y1 - y0) * t
-            if shrink:
-                d = math.hypot(x - cx, y - cy)
-                x, y = x - (x - cx) / d * shrink, y - (y - cy) / d * shrink
-            pts.append(Vector((x, y, z)))
-        return pts
-    rows = [ring(lambda zt, f=f: TOPLIFT_H + f * (zt - TOPLIFT_H)) for f in HEEL_LEVELS]
-    row_tags = [REGIONS["heel"]] * len(HEEL_LEVELS) + [REGIONS["toplift"]] * 2
-    rows += [ring(lambda zt: TOPLIFT_H), ring(lambda zt: HEEL_BEV), ring(lambda zt: 0.0, shrink=HEEL_BEV)]
-    V = [v for row in rows for v in row]
-    F, T = [], []
-    m = HEEL_N
-    for a in range(len(rows) - 1):
-        for j in range(m):
-            j1 = (j + 1) % m
-            F.append((a * m + j, (a + 1) * m + j, (a + 1) * m + j1, a * m + j1))
-            T.append(row_tags[a])
-    # the top cap under the sole's curved underside: three inner rings and a centre, each a little lower [mine]
-    cap = [list(range(m))]
-    for f, drop in ((0.85, 0.5 * MM), (0.66, 1.0 * MM), (0.33, 2.0 * MM)):
-        base = len(V)
-        for j in range(m):
-            x, y = cx + (V[j].x - cx) * f, cy + (V[j].y - cy) * f
-            V.append(Vector((x, y, under_sole(x, y) - HEEL_GAP - drop)))
-        cap.append(list(range(base, base + m)))
-    for a, b in zip(cap, cap[1:]):
-        for j in range(m):
-            F.append((a[j], a[(j + 1) % m], b[(j + 1) % m], b[j]))
-            T.append(REGIONS["heel"])
-    c = len(V)
-    V.append(Vector((cx, cy, under_sole(cx, cy) - HEEL_GAP - 3.0 * MM)))
-    for j in range(m):
-        F.append((c, cap[-1][j], cap[-1][(j + 1) % m]))
-        T.append(REGIONS["heel"])
-    row_i = len(rows) - 1
-    c = len(V)
-    V.append(sum((V[row_i * m + j] for j in range(m)), Vector()) / m)
-    for j in range(m):
-        F.append((c, row_i * m + j, row_i * m + (j + 1) % m))
-        T.append(REGIONS["toplift"])
-    out = []
-    for f in F:
-        cen = sum((V[i] for i in f), Vector()) / len(f)
-        top_cap = T[len(out)] == REGIONS["heel"] and all(i >= len(rows) * m or i < m for i in f) and cen.z > 0.03
-        ref = Vector((0, 0, 1 if cen.z > 0.03 else -1)) if len(f) == 3 or top_cap else Vector((cen.x - cx, cen.y - cy, 0))
-        out.append(ml.orient(V, f, ref))
-    heel = ml.Part()
-    heel.add(V, out, T)
-    ys_t, xs_t, xs_b = [p[1] for p in top], [p[0] for p in top], [p[0] for p in bottom]
-    return heel, dict(len_cm=round((max(ys_t) - min(ys_t)) * 100, 2), top_w_cm=round((max(xs_t) - min(xs_t)) * 100, 2),
-                      bottom_w_cm=round((max(xs_b) - min(xs_b)) * 100, 2), back_h_cm=round(max(ztop) * 100, 2),
-                      breast_h_cm=round(min(ztop) * 100, 2))
-
-
-heel, info_h = build_heel()
+# Its outline 1.5 mm inside the sole's wall (SOLE_OUT - 1.5 mm off the footprint): 0.3 mm left the top edge up in the
+# sole's bottom round, and its chords crossed it. The top cap under the sole's curved underside: three inner rings and a
+# centre, each a little lower [mine].
+HEEL_CAP, HEEL_CAP_CENTRE = ((0.85, 0.5 * MM), (0.66, 1.0 * MM), (0.33, 2.0 * MM)), 3.0 * MM
+heel, info_h = sl.build_heel(shoe, sole, breast=HEEL_BREAST, grow=SOLE_OUT - 1.5 * MM, taper_x=HEEL_TAPER_X, gap=HEEL_GAP,
+                             toplift_h=TOPLIFT_H, bevel=HEEL_BEV, sides=HEEL_N, levels=HEEL_LEVELS, cap=HEEL_CAP,
+                             centre_drop=HEEL_CAP_CENTRE)
 print("OUT heel", info_h)
 sole.extend(heel)
 
@@ -700,7 +329,7 @@ sv, sf, st, srows, sspine, info_k = sl.build_upper(sock_solid)
 top_pts = [p.copy() for p in srows[1 + len(sl.ROLL)]]
 keep = [i for i, t in enumerate(st) if t != REGIONS["collar"]]
 sf, st = [sf[i] for i in keep], [REGIONS["sock"]] * len(keep)
-sv, sf, st, _ = clip_field(sv, sf, st, lambda p: p.z - TOPLINE(p.y) + SOCK_HIDE)
+sv, sf, st, _ = sl.clip_field(sv, sf, st, lambda p: p.z - TOPLINE(p.y) + SOCK_HIDE)
 _push = []
 for v in sv:
     if v.z < 0.18:
@@ -912,7 +541,7 @@ COLOURS = {"SH_ShoeUpper": (0.05, 0.05, 0.06), "SH_ShoeSole": (0.13, 0.13, 0.14)
 SHARP_TAGS = {"SH_ShoeUpper": [(REGIONS["upper"], REGIONS["collar"])]}
 tris = {}
 for name, (part, sharp) in PIECES.items():
-    part.verts = tilt(part.verts, TILT)                 # back to the leg: the profile toe-up by 3 degrees
+    part.verts = sl.tilt(part.verts, TILT, TILT_AT)     # back to the leg: the profile toe-up by 3 degrees
     print("OUT tidy", name, "unused vertices, flat triangles:", ml.tidy(part))
     _, tris[name] = ml.make_object(name, ml.pair(part), COLL, MAT, tag_attr=ATTR, sharp_angle=sharp,
                                    provisional_uv="render" not in OPT, sharp_tags=SHARP_TAGS.get(name, ()))

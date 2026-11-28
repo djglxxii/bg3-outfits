@@ -138,7 +138,7 @@ facts: `docs/windows-workflow.md`, "A mesh must follow at least two bones".
 **Read the GR2's own weights.** The trip back through glTF fills in weights the GR2 doesn't have, so a
 vertex-by-vertex comparison passed the broken meshes. Read the GR2 with LSLib: `BoneBindings`, `HasBoneWeights`
 and `UserMeshProperties.Flags` (16 is skinned, 40 is Larian's rigid monocle, 0 is neither). How to read it:
-`docs/windows-workflow.md`, "Build, inspect and deploy" ("Read a GR2 as stored").
+`tools/dump_gr2.ps1` and `docs/windows-workflow.md`, "Build, inspect and deploy" ("Read a GR2 as stored").
 
 ## The fit to a bending surface
 
@@ -296,8 +296,9 @@ summaries and fit misfits as `OUT` lines.
    - **Measure a new garment against one that passed in game,** in the same poses and sorted the same way
      ("Sleeved tops"). The Sock Hop top's idle armpit (her arm into the side panel 14.6 mm, her side into the
      sleeve 14.3 mm, 180 folds) was no worse than the Y2K tee's (14.5, 13.9, 310) [measured]; it passed in game.
-   - **Measure stretch as edge length against rest:** p1, p99, the largest, and where the 20 longest are. One
-     narrow band can hold the whole strain, which p99 hides (the buckle in "Sort every piece into one kind").
+   - **Measure stretch as edge length against rest:** p1, p99, the largest, and where the 20 longest are
+     (`sl.edge_stretch`). One narrow band can hold the whole strain, which p99 hides (the buckle in "Sort every
+     piece into one kind").
    - **Judge an animation's extreme frame against the body and Larian's own item first.** In HUM_F's
      sprint the back of the vanilla thigh passes 39–45 mm through its own calf (knee 130–135°), so anything
      on the calf near the knee is crossed there, 3–7 mm in 4 frames. In the dwarf's first sprint frame

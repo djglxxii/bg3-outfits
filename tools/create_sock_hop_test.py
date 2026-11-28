@@ -50,6 +50,8 @@ from mathutils.bvhtree import BVHTree
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 sys.path.insert(0, str(ROOT / ".claude/skills/bg3-outfit-blender/scripts"))
+import meshlib as ml  # noqa: E402
+
 ARGS = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
 POSES = Path(ARGS[ARGS.index("--poses") + 1]) if "--poses" in ARGS else None
 OUT_BLEND = ROOT / "reference/game/workbench/sock-hop-test.blend"
@@ -80,9 +82,7 @@ for v in body.data.vertices:
 BW /= np.maximum(BW.sum(1, keepdims=True), 1e-9)
 
 
-def ss(e0, e1, x):
-    t = np.clip((np.asarray(x, float) - e0) / (e1 - e0), 0, 1)
-    return t * t * (3 - 2 * t)
+ss = ml.smoothstep_array
 
 
 def row(**w):
@@ -318,20 +318,7 @@ def flat_uv(o, block):
 
 
 # --- the leg piece: the body's own shins and knees, reshaped ---------------------------------------------------------
-def region_codes():
-    col = body.data.color_attributes[0]
-    g = np.zeros(len(BV))
-    if col.domain == "POINT":
-        for i, d in enumerate(col.data):
-            g[i] = d.color[1]
-    else:
-        for li, l in enumerate(body.data.loops):
-            g[l.vertex_index] = col.data[li].color[1]
-    reads = [np.round(g * 255), np.round(np.where(g <= .0031308, 12.92 * g, 1.055 * np.maximum(g, 1e-9) ** (1 / 2.4) - .055) * 255)]
-    return max(reads, key=lambda c: (np.abs(c - 185) <= 2).sum())
-
-
-CODE = region_codes()
+CODE = ml.body_region_codes(body)
 
 
 def leg_sections(sign):
@@ -374,110 +361,6 @@ def pump(P, k=K):
         P[m, 1] = cy + r2 * np.sin(a)
         P[m, 2] = z + .085 * k * (1 - ss(.16, .46, z))
     return P
-
-
-def leg_piece(name):
-    o = body.copy()
-    o.data = body.data.copy()
-    o.name = o.data.name = name
-    o.modifiers.clear()
-    scene.collection.objects.link(o)
-    bm = bmesh.new()
-    bm.from_mesh(o.data)
-    keep = {i for i in range(len(BV)) if abs(CODE[i] - 36) <= 2 or abs(CODE[i] - 15) <= 2}
-    bmesh.ops.delete(bm, geom=[f for f in bm.faces if not all(v.index in keep for v in f.verts)], context="FACES")
-    bmesh.ops.delete(bm, geom=[v for v in bm.verts if not v.link_faces], context="VERTS")
-    bm.to_mesh(o.data)
-    bm.free()
-    o.data.color_attributes.remove(o.data.color_attributes[0])
-    # Phong-tessellate once with the body's stored normals; the outer edges are not split, so that the thigh's edge and
-    # this one still meet when the knee bends
-    me = o.data
-    key = {}
-    for p in body.data.polygons:
-        for li in p.loop_indices:
-            vi = body.data.loops[li].vertex_index
-            key.setdefault(tuple(np.round(tuple(body.data.vertices[vi].co), 5)), []).append(np.array(body.data.corner_normals[li].vector))
-    N = {k: sum(v) / np.linalg.norm(sum(v)) for k, v in key.items()}
-    bm = bmesh.new()
-    bm.from_mesh(me)
-    lay = bm.verts.layers.float_vector.new("stored")
-    for v in bm.verts:
-        v[lay] = Vector(N[tuple(np.round(tuple(v.co), 5))])
-    pos_border = {}
-    for e in bm.edges:
-        ek = frozenset(tuple(np.round(tuple(v.co), 5)) for v in e.verts)
-        pos_border[ek] = pos_border.get(ek, 0) + len(e.link_faces)
-    before = len(bm.verts)
-    old = {v.index: tuple(v.co) for v in bm.verts}
-    inner = [e for e in bm.edges if pos_border[frozenset(tuple(np.round(tuple(v.co), 5)) for v in e.verts)] > 1]
-    bmesh.ops.subdivide_edges(bm, edges=inner, cuts=1, use_grid_fill=True)
-    bm.verts.ensure_lookup_table()
-    moved = 0
-    for v in bm.verts:
-        if v.index < before and v.index in old and tuple(v.co) == old[v.index]:
-            continue
-        # a new midpoint: its two original ends are the collinear neighbours it halves
-        p = np.array(v.co)
-        best = None
-        for e in v.link_edges:
-            q = np.array(e.other_vert(v).co)
-            m = 2 * p - q
-            for f in v.link_edges:
-                w = np.array(f.other_vert(v).co)
-                if np.linalg.norm(w - m) < 1e-7:
-                    best = (q, w)
-        if best is None:
-            continue
-        ka, kb = (tuple(np.round(x, 5)) for x in best)
-        if pos_border.get(frozenset((ka, kb)), 2) < 2 or ka not in N or kb not in N:
-            continue                                             # an outer edge, or not an original edge
-        pa = p - np.dot(p - best[0], N[ka]) * N[ka]
-        pb_ = p - np.dot(p - best[1], N[kb]) * N[kb]
-        v.co = Vector(p + .75 * ((pa + pb_) / 2 - p))
-        moved += 1
-    bmesh.ops.triangulate(bm, faces=bm.faces)
-    bm.to_mesh(me)
-    bm.free()
-    P0 = np.array([tuple(body.matrix_world @ v.co) for v in me.vertices])
-    P1 = pump(P0)
-    me.vertices.foreach_set("co", P1.astype(np.float32).ravel())
-    o.matrix_world.identity()
-    W = np.zeros((len(P0), len(GROUPS)))                         # the groups came with the copy
-    for v in me.vertices:
-        for g in v.groups:
-            W[v.index, g.group] = g.weight
-    W /= np.maximum(W.sum(1, keepdims=True), 1e-9)
-    o.vertex_groups.clear()
-    L = (P0[:, 0] > 0)[:, None]
-    rigid = L * row(Knee_L=.8, Ankle_L=.2) + (1 - L) * row(Knee_R=.8, Ankle_R=.2)
-    t = ss(.25, .40, P0[:, 2])[:, None]
-    weight(o, (1 - t) * rigid + t * W)
-    # normals: the body's stored ones, turned as the reshaping turned the surface; unchanged where it moved nothing
-    me.calc_loop_triangles()
-    T_ = np.array([t_.vertices[:] for t_ in me.loop_triangles])
-    ids = {}
-    weld = np.array([ids.setdefault(tuple(np.round(p, 5)), len(ids)) for p in P0])
-
-    def surface(P):
-        n = np.cross(P[T_[:, 1]] - P[T_[:, 0]], P[T_[:, 2]] - P[T_[:, 0]])
-        acc = np.zeros((len(ids), 3))
-        for j in range(3):
-            np.add.at(acc, weld[T_[:, j]], n)
-        return (acc / np.linalg.norm(acc, axis=1, keepdims=True))[weld]
-    stored = np.array([tuple(d.vector) for d in me.attributes["stored"].data]) @ MW[:3, :3].T
-    stored /= np.linalg.norm(stored, axis=1, keepdims=True)
-    nor = stored + surface(P1) - surface(P0)
-    nor /= np.linalg.norm(nor, axis=1, keepdims=True)
-    me.attributes.remove(me.attributes["stored"])
-    me.normals_split_custom_set_from_vertices([tuple(map(float, n)) for n in nor])
-    ca = me.color_attributes.new("Col", "BYTE_COLOR", "CORNER")   # black: no region code, so no mask slot hides it
-    ca.data.foreach_set("color", np.tile((0, 0, 0, 1), len(me.loops)).astype(np.float32))
-    me.color_attributes.active_color = ca
-    o["part"] = "skin"
-    print(f"OUT leg piece: {len(me.vertices)} vertices, {len(me.loop_triangles)} triangles, {moved} midpoints rounded, "
-          f"z {P1[:, 2].min():.3f}..{P1[:, 2].max():.3f}")
-    return o, P0, P1
 
 
 # --- under the skirt: the body's thighs as a skin piece, and bloomers over the hips ------------------------------------
@@ -693,7 +576,15 @@ B1 = full_skirt("SH_SkirtB1", 84)
 for o, l in ((A, "A"), (C, "C")):
     hang(o, LEGS[l])
 BELT = belt("SH_Belt")
-LEG, P0, P1 = leg_piece("SH_Leg")
+# the leg piece (meshlib.skin_piece): the body's shins and knees, reshaped by `pump`, on the knee 80% and ankle 20% below
+# z .25 blending to the body's own weights by .40, as the shoe is weighted
+LEG, P0, P1, LEG_INFO = ml.skin_piece(
+    body, "SH_Leg", (36, 15), weight, reshape=pump, codes=CODE,
+    weights=lambda P0, W: ml.rigid_blend(P0, W, row(Knee_L=.8, Ankle_L=.2), row(Knee_R=.8, Ankle_R=.2), .25, .40))
+LEG["part"] = "skin"
+print(f"OUT leg piece: {LEG_INFO['vertices']} vertices, {LEG_INFO['triangles']} triangles, {LEG_INFO['rounded']} midpoints "
+      f"rounded, z {P1[:, 2].min():.3f}..{P1[:, 2].max():.3f}")
+print("OUT leg piece's join", LEG_INFO["join"])
 THIGH, BLOOM = thigh_piece("SH_Thigh"), bloomers("SH_Bloomers")
 FOOT = footwear(P0, P1)
 for o in (A, C, B1, BELT, LEG, THIGH, BLOOM, *FOOT):

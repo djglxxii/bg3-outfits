@@ -23,7 +23,8 @@ heights and ball position are the boots' own choices; everything here is not).
   rotations), for any scene whose meshes the rig deforms.
 - `pose_crossings` with `standard_poses`, `foot_poses`, `body_poses`: the stage-4 gate beyond
   check_garment's inside counts: triangle crossings between pieces and with the visible body in each
-  pose, on the exporter's triangles.
+  pose, on the exporter's triangles. `edge_stretch`: edge lengths in a pose against rest (p1, p99, the
+  largest, and where the worst edges are).
 """
 from contextlib import contextmanager
 from pathlib import Path
@@ -574,6 +575,30 @@ def pose_crossings(rig, pieces, poses, against=(), keep=None):
             pb.location, pb.scale, pb.rotation_mode = loc, sc, mode
         rig.data.pose_position = pp
         bpy.context.view_layer.update()
+    return out
+
+
+def edge_stretch(P0, V, E, min_len=0.0015, digits=2, over=None, under=None, worst=20):
+    """Edge lengths in a pose against rest, the stretch part of a pose test: P0 the rest positions and V the posed ones
+    (n x 3, e.g. from deform), E the edges as vertex index pairs (m x 2: a mesh's edges, or a line's segments). Edges no
+    longer than min_len at rest are left out (1.5 mm in the Y2K and Sock Hop dress checks, 0.3 mm on the scarf's small faces;
+    None keeps them all). Returns dict(ratio, p1, p99, min, max): each edge's posed length over its rest length, unrounded,
+    and the 1st and 99th percentiles and the extremes of those, rounded to `digits`. When an edge is longer than `over` x
+    its rest length, or shorter than `under` x, "worst" holds the rest midpoints of the `worst` edges furthest off: the
+    longest, or the furthest either way (|log ratio|) when under is given. Read the largest and where it is, not just p99:
+    one narrow band can hold the whole strain. The Sock Hop belt beside its buckle's frame stretched 1.87 times in the sprint
+    while p99 was 1.2 (references/skinning.md; tools/check_sock_hop_dress_poses.py, check_sock_hop_scarf_poses.py,
+    check_y2k_tee_poses.py, check_y2k_jeans_poses.py, check_y2k_accessories_poses.py)."""
+    E = np.asarray(E)
+    L0 = np.linalg.norm(P0[E[:, 0]] - P0[E[:, 1]], axis=1)
+    if min_len is not None:
+        E, L0 = E[L0 > min_len], L0[L0 > min_len]
+    r = np.linalg.norm(V[E[:, 0]] - V[E[:, 1]], axis=1) / L0
+    out = dict(ratio=r, p1=round(float(np.percentile(r, 1)), digits), p99=round(float(np.percentile(r, 99)), digits),
+               min=round(float(r.min()), digits), max=round(float(r.max()), digits))
+    if (over is not None and r.max() > over) or (under is not None and r.min() < under):
+        k = np.argsort(-np.abs(np.log(r)) if under is not None else -r)[:worst]
+        out["worst"] = (P0[E[k, 0]] + P0[E[k, 1]]) / 2
     return out
 
 

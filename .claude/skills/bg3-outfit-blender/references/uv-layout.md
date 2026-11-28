@@ -94,10 +94,10 @@ each face's group (Dorothy: `DOR_UVGroup`), nothing else.
    farthest points when it has none; give it the cost of where a cut hides (the back of a stocking, an
    inseam, under a knot). What it can't open comes back as `odd`. A closed ring (a rolled collar, a belt) cut
    across is one: both sides of the cross cut are the same vertices, so `disc_cuts` can't open it. Cut it
-   lengthwise along one grid loop (`ul.grid_loop`): try the loop through each vertex of the cross cut and keep the
-   one nearest what the ring lies on. It is a straight row of the grid, not a path that steps across columns. The
-   Sock Hop collar's loop runs 1.4 mm from the top on average (2.1 at most), the belt's 1.6 mm from the skirt
-   [measured] (`lengthwise` in `tools/uv_sock_hop_dress.py`). Smart-project only what is still odd after that.
+   lengthwise along one grid loop: `ul.ring_cut(ring, dist)` tries the loop (`ul.grid_loop`) through each vertex of
+   the cross cut and keeps the one nearest what the ring lies on. It is a straight row of the grid, not a path that
+   steps across columns. The Sock Hop collar's loop runs 1.4 mm from the top on average (2.1 at most), the belt's
+   1.6 mm from the skirt [measured] (`tools/uv_sock_hop_dress.py`). Smart-project only what is still odd after that.
 4. **Unwrap.** `bpy.ops.uv.unwrap(method="MINIMUM_STRETCH", fill_holes=False, correct_aspect=True,
    margin=0, iterations=20, no_flip=True)` for panels; `smart_project` (45°) for parts a few texels
    across (eyelets, rivets, studs). On small rounded hardware smart projection can fragment (eyelets: 86
@@ -235,8 +235,8 @@ Lettering or a badge on an item whose maps are approved can go in without touchi
 (`uv_y2k_jeans.py --badge`):
 - Move one island to free room at its own density, after the pack: turn and scale it only, and give it its own
   UV group, appended at the end of both scripts' lists so old numbers hold. Find the room by rasterising the
-  other islands at a quarter size.
-- Re-run the gate. Prove the rest by hashing each piece's UVs and vertices before and after.
+  other islands at a quarter size (`ul.free_room`).
+- Re-run the gate. Prove the rest by hashing each piece's UVs and vertices before and after (`ul.uv_hash`).
 - Compare the maps on covered texels only: gutters change where an island leaves or arrives.
 - **A patch cut out of a band** (a badge on a belt): take the band's faces round the place, scale their UVs about
   their middle, move them to free room without turning them, and record the move (scale, from and to centres) in
@@ -246,8 +246,9 @@ Lettering or a badge on an item whose maps are approved can go in without touchi
   `patch` in `tools/texture_sock_hop_dress.py`; `projects/sock-hop-dress/review/stage5-uv.json`, "badge").
 - **A part added late** (a piece joining an approved item): lay each of its islands at the item's absolute
   density, largest first, into the lowest free box, turned 90° if that box is lower, and keep reserved blocks
-  clear (a fur-card sprite block). The Sock Hop scarf took the fill from 60.3 to 61.7 % (`--scarf`,
-  `place_islands`; the same report, "scarf"). Both report `rest_unchanged` from the hashes.
+  clear (a fur-card sprite block). The Sock Hop scarf took the fill from 60.3 to 61.7 % (`ul.place_islands`;
+  `--scarf` in `tools/uv_sock_hop_dress.py`; the same report, "scarf"). Both report `rest_unchanged` from the
+  hashes.
 
 ## Pitfalls
 
