@@ -6,7 +6,7 @@ import shutil
 import tempfile
 from pathlib import Path
 
-from .assets import meshes, asset_uuid, build_assets
+from .assets import meshes, asset_uuid, build_assets, skin_twins
 from .icons import build_icon, icon_cells, icon_files
 from .logo import logo_source, logo_path, FOLDER as LOGO_FOLDER
 from .generate import installed_dependency, write_generated
@@ -78,7 +78,7 @@ def build(project: Path, *, source_only=False, settings: dict | None = None) -> 
     settings = settings or config()
     dep = installed_dependency(settings)
     found = meshes(project, m)
-    visuals = {body: asset_uuid(m, "visual:" + body) for body in found}
+    visuals = {body: asset_uuid(m, "visual:" + body) for body in [*found, *skin_twins(project, found)]}
     src = write_generated(project, m, dep, visuals)
     # LSLib excludes files if any ancestor directory starts with a dot.
     with tempfile.TemporaryDirectory(prefix="build-", dir=project) as temporary:

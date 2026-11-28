@@ -63,6 +63,22 @@ The earlier Linux guide's open questions about unknown glove/head/cloak/combat
 parents were resolved for the specific presets documented here. Other parents
 still need individual verification.
 
+## Sock Hop Outfit on mod.io, 1.0.0.36, published 2026-11-27
+
+The user: "okay I have published live."
+
+- **The Toolkit's `meta.lsx`:** Version64 1.0.0.36 (36028797018964004) and `PublishHandle` 6558386, the mod.io ID. The
+  Mods-folder pak (19:46:48, 30,801,204 bytes, MD5 `f91d64468fa3609a…`) carries the same `meta.lsx`, byte for byte.
+- **Audit:** 42 of the 1.0.0.34 build's 45 files are byte-identical, the tiefling visuals and the Shadowheart thumbnail
+  among them. The rest is the expected three: no top-level `.loca`, a re-saved `GUI/metadata.lsf` and `meta.lsx`. All 44
+  files of the pak are byte-identical to the Toolkit workspace. So the upload is the content of Publish Local 1.0.0.35,
+  which the user looked at in game (elf, half-elf, tiefling), with the publish's `meta.lsx`. This is the local copy the
+  Toolkit wrote; the file mod.io serves wasn't downloaded.
+- **Backup** of the published pak: `projects/sock-hop/dist/deployment-backups/20261127-195124-modio-1.0.0.36/`.
+- **Profile:** once the Toolkit was closed, the Sock Hop entry's Version64 and PublishHandle were raised to 1.0.0.36 and
+  6558386 (the MD5 is 1.0.0.35's); the other 20 entries are unchanged. The profile's backup is in the same folder.
+- **The page** (text, tags, visibility): the user's; not read from mod.io.
+
 ## Y2K Street Outfit on mod.io, 1.0.0.23, published 2026-11-25
 
 The user: "I have published it live".
@@ -2572,5 +2588,230 @@ adopted both, as the other outfits did. The earlier UUID, `ad3e1e82-224a-4507-8d
   module's items will show them missing.
 - **To check in game,** with fresh items from the Tutorial Chest: the mod loads, the purse and both items work as in 1.0.0.30,
   the icons, the tooltips and the Mod Manager card with its logo.
+
 - **1.0.0.32 in game (the user, 2026-11-27):** "everything checks out". The races and dyes the page names are review
   questions 1 and 2 of `projects/sock-hop/publishing/modio-listing.md`; the listing is drafted there, not published.
+
+## Sock Hop dress: hands on humans and half-elves, test dresses B and C (2026-11-27)
+
+The user on 1.0.0.32, on Shadowheart (a half-elf): "a tiny bit of clipping of that inner skirt lining (I think) from the rear
+when she runs ... I am not noticing this on pure elf models"; then on a regular half-elf: "a regular half-elf experieces the
+same. and their hands are noticeably clipping inside the dress, so we're back to that issue". And: "is there any option to
+flip on that tells the game to hide underwear when wearing camp clothes items? Some underwear is clipping through".
+
+- **Why only now:** half-elves and humans move with `HUM_F_Rig`'s loops, elves with their own; every earlier check was on the
+  user's elf (`docs/developer-handbook.md`, 2026-11-27, Skinning). Rear-left, against rest [measured]: run human 24 mm, elf 10;
+  walk human 41, elf 1.
+- **Hands** [measured, `temp/sh/hands.py`]: the human run brings the hand colliders 38-41 mm into the skirt's shape in 30-33%
+  of frames, at up to 62-75 mm a frame; the elf's barely touches (0-4%, 20-33 mm a frame). The human walk enters at 88-95 mm
+  a frame, the elf's at 50-67. Idle hands sit 55-110 mm inside on both, entering at 3-6 mm a frame, and the user's
+  screenshot (`projects/sock-hop/reference/front.png`) shows them outside the skirt. So speed, not depth, sets the human loops
+  apart; the cause in game is not proven.
+- **Underwear:** the dress masked only `Thighs`. `projects/sock-hop-dress/art/material.json` now also lists `Underwear_Bra`,
+  `Nipple Covers`, `Underwear_Panties`, `Underwear_Panties_Tail`, `Private_Parts` and `ModestyLeaf`, as the other outfits do.
+  The installed 1.0.0.32 doesn't have it yet; both test dresses do.
+- **Test dresses** (each its own mod, straight into the Tutorial Chest, beside the installed 1.0.0.32; `loot.json` "direct";
+  the mesh re-exported from the workbench with `--variants=sock-hop-test-d:100,sock-hop-test-b1:100`, the dress's paint,
+  maps and cloth settings):
+  - **Test dress B: bigger hands** (`sock-hop-test-d`, 1.0.0.33): wrist 30 -> 40, hand 34 -> 46, fingers 28 -> 36 mm [mine].
+    `SockHopTestD.pak`, 23,840,127 bytes, SHA-256 74e7c34ad699d575...
+  - **Test dress C: fast collision** (`sock-hop-test-b1`, 1.0.0.33): the dress's colliders, `EnableCCD` True (Larian's 452
+    cloth sets all have False, so it is unproven). `SockHopTestB1.pak`, 23,840,259 bytes, SHA-256
+    df512eaaab7b7b0a...
+  - Read back from the built visuals: both list the seven masks; B's radii 0.04/0.046/0.036, C's 0.03/0.034/0.028; `EnableCCD`
+    False on B, True on C. 94 unit tests pass; image metadata 0. Deployed with BG3 and the Toolkit closed; both installed
+    paks match their builds; the profile gained the two entries.
+- How to read it, on a half-elf or human, running then standing: B clean, the colliders were too small for the human
+  hands; C clean, the hands tunnelled through the cloth; both clean, take whichever looks better at rest; neither, narrow the
+  skirt at the hands' height (the user's earlier idea) or soften its drive. Underwear hidden on both, the masks work. The
+  rear-left lining is judged on both too: CCD also acts on the body's leg colliders.
+- **In game on B and C (the user, 2026-11-27):** "The "bigger hands" version is an improvement. still not perfect. but I
+  wonder how "big" can you make them?"; "the rear clipping is still there ... both versions are the same for this"; and "if
+  the hand push far enough into the dress then it gets pushed out ... the dress gets pushed out because the hand is now inside
+  of that area". So bigger spheres help, continuous collision shows nothing, and neither touches the rear.
+- **Why the hand flips the dress:** a collider pushes each cloth particle out of itself the shortest way, and nothing pushes
+  back on the hand. Once the hand's centre passes the cloth, the shortest way is the far side, and the cloth jumps over the
+  hand. None of the cloth parameters makes the cloth a one-sided wall.
+- **Room for the hand spheres** [measured, `temp/sh/room.py`]: each sphere centre's least distance outside the body's own
+  `HUM_F_NKD_Body_ClothCollider` capsules (hips 0.13, thighs 0.10-0.12 m) over the idle, walk and run, human and elf: wrist
+  56 mm, hand 66 mm, fingers 15-23 mm (median 35-38). A sphere bigger than that overlaps the leg capsule and pinches the
+  cloth between them; B's fingers (36 mm) already do at rest.
+- **Where the hands meet the skirt** [measured, `temp/sh/hands.py`]: in the human run only on its sides, 0.98-1.09 m up,
+  where the proxy is mostly held: red median 0.13 for the right hand, 0.66 for the left (the held band at the sides reaches
+  down to 0.99-1.13 m). In the walk 0.65-0.89, standing 0.91-1.00. Held cloth can't move out of the hand's way.
+- **The rear:** nothing of the dress comes out through the skirt's skinned shape at the rear in the human run (rear-left
+  -1.6 mm, rear-right +2.4 mm at belt height, held), and the hands never reach the rear in the run. So the rear-left mark
+  comes from the simulation, not from the skinning; it needs a picture of it in game.
+- **Test dresses B2 and C2** (1.0.0.34 each, installed 2026-11-27; the mesh re-exported):
+  - **B2: bigger hands** (`sock-hop-test-d`): wrist 48, hand 58, fingers 36 mm [mine], inside the room above but for the
+    fingers, kept at B's. The dress's grade. `SockHopTestD.pak`, SHA-256 5a43086472d51d8d...
+  - **C2: bigger hands, freer sides** (`sock-hop-test-b1`): B2's colliders and the front's 12 cm grade carried round to
+    110 deg, the rear's 30 cm from 150 (`--graded=sock-hop-test-b1:12/30@110/150`, new; [mine]). Proxy red median 0.914
+    against the dress's 0.765. Where the run's left hand meets the skirt, red goes from 0.66 to 0.89; the right hand's
+    stays 0.15, in the fitted hip part, which is skinned like a tight garment. `SockHopTestB1.pak`, SHA-256
+    096d44de284723e6...
+  - Read back: radii 0.048/0.058/0.036 on both, `EnableCCD` False, the seven masks. 94 unit tests pass; image metadata 0.
+    Deployed with BG3 and the Toolkit closed; both installed paks match their builds.
+- How to read it: B2 better than B, size was the limit; C2 better than B2, the hold at the sides was; C2's sides showing a
+  crease at the held edge in the run, the hold was doing its job there (1.0.0.17-1.0.0.18).
+- **B2 picked (the user, 2026-11-27):** "Let's go with B2. it isn't perfect but evetually the dress kind of "snaps" into the
+  correct form. It's good enough". `projects/sock-hop-dress/art/cloth_collider.json` now has B2's wrist 48, hand 58, fingers
+  36 mm; with the underwear masks, the bundle was raised to 1.0.0.33 and built
+  (`SockHopOutfit_63b941e6-13a6-107c-8507-9b6b92e5cce0.pak`, 31,033,037 bytes, SHA-256 1aad18878a77369f...; the built
+  visual reads back the radii, the seven masks and `EnableCCD` False). Not synced to the Toolkit: held for test dress D,
+  below, so one Publish Local covers both.
+- **The rear-left mark on video** (the user's capture of Shadowheart running, 2026-11-27, 2560 x 1440 at 27.9 fps; the user
+  circled it in a still): a white patch about 10 x 20 px on her left at the back, a third of the way down from the belt,
+  for two or three frames at a time (frames 90-91, 128-130, 149-150: 3.23, 4.59, 5.34 s). White is the petticoat's colour.
+- **Cause, as far as measured** [`temp/sh/rearband.py`]: the body's own thigh capsules against the rear's simulated cloth
+  (proxy red 0.25-0.66 there: the 30 cm rear grade), deepest past the skirt's skinned shape over each loop, her left, by
+  height 0.74-0.82 / 0.82-0.90 / 0.90-0.98 m: human run -10 / -6 / +13 mm, elf run -30 / -13 / +7; human walk +4 / +4 /
+  +19, elf walk -38 / -20 / +4. In the human loops the left thigh's capsule pushes the held rear out where the hold pulls it
+  back, at the mark's height. Not proven in game.
+- **Test dress D: bigger hands, fuller back** (`sock-hop-test-b1`, 1.0.0.35, installed 2026-11-27 beside B2): B2 with the
+  skirt's back eased out 15 mm [mine] below the seat, both layers and the proxy together, horizontally from the skirt's
+  axis, whole within 45 deg of straight behind and gone by 90, fading in from z 1.03 to 0.95 m (`tools/export_sock_hop.py
+  --eased=sock-hop-test-b1:15`, new; 1,250 vertices; no crossings at rest). Same bands, her left: human run -22 / -20 / +1,
+  human walk -8 / -8 / +7; every human band now at least as clear as the elf's were. `SockHopTestB1.pak`, SHA-256
+  0555c4eeaceceab4...; 94 unit tests pass; image metadata 0; the installed pak matches the build.
+- How to read it: D without the flash and the back looking right, take D into the dress; D flashing too, the cause is
+  elsewhere and the rear stays as B2; D's back looking bulky (as 1.0.0.4's "bustle"), a smaller ease.
+- **D in game (the user, 2026-11-27):** "Aesthestically, I kinda like D with the fuller back, but it doesn't solve the
+  issue. that white flash still appears. I checked elf and they look fine". So the thigh capsules aren't the cause (or not
+  the whole of it). The user asked whether we could supply our own rump, as the shoes supply the lower legs: the dress
+  already masks `Thighs` and draws its own bloomers and thigh skin there, the flash is white rather than skin, and the
+  body's capsules can't be replaced.
+- **Next reading:** the skirt and its petticoat are drawn one-sided (`CHAR_BASE_AlphaTest`), the petticoat wound inward.
+  White can show from outside only where a petticoat triangle faces the camera with no skirt triangle in front of it:
+  where a bit of the simulated cloth flips for a frame, the skirt's face turns away and is culled, and its petticoat twin,
+  moved by the same particles, turns towards the camera. A square-ish flash fits one flipped quad. Why it flips on the
+  human loops only is not known.
+- **Builder:** `art/material.json` `two_sided_suffix` (new; `docs/windows-workflow.md`): the meshes whose names end in it
+  draw on a copy of the item's material on `CHAR_BASE_AlphaTest_2S`. Two unit tests (96 pass); `tools/smoke_test.py` passes.
+- **Test dress E: two-sided skirt, fuller back** (`sock-hop-test-b1`, 1.0.0.36, installed 2026-11-27 in place of D): D
+  with `"two_sided_suffix": "_Skirt"`. Read back: Skirt on `..._Body_TwoSided_Material` (`CHAR_BASE_AlphaTest_2S`), the
+  same nine parameters and maps as the item's material; Body, Fur and Scarf on the item's material; Skin on the body's.
+  `SockHopTestB1.pak`, SHA-256 50e77463bc0ca29d...; image metadata 0; the installed pak matches the build.
+- How to read it: E without the flash, the flip was it, and the skirt goes two-sided in the dress (with the fuller back or
+  without, the user's choice); E flashing too, the white isn't the petticoat seen through a flip. Also look at E's dyes on
+  the skirt: its copy of the material must take them as the rest of the dress does.
+- **E in game (the user, 2026-11-27):** "That actually made it worse and the effect is showing up everywhere. Look, I think
+  the problem is the petticoat itself. because you're effectively trying to render two fabrics almost on top of each
+  other, correct?" Yes: two-sided, the Skirt mesh's petticoat faces (in the same mesh) drew outward too, 1.5-8.3 mm (median
+  3.0) behind the skirt's, and the depth buffer can't keep two surfaces that close apart at a distance (z-fighting). The
+  first flash is most likely the same thing in a small place: where the human run bends the cloth hardest, a few petticoat
+  triangles turn outward and fight the skirt for a frame. The petticoat's lace is not the hem seen from outside: the skirt's
+  own outside carries the lace for its last 28 mm (`tools/texture_sock_hop_dress.py`, LACE), so the hem looks the same
+  without the petticoat.
+- **The user's plan (2026-11-27):** "add the tiny white stripe along the bottom of the skirt to simulate the existence of the
+  petticoat, and give her some bikini white underwear copied from the standard game so she has some undergarments." The
+  stripe is the outside's lace band, already there; drawn two-sided, it shows inside the hem too. The underwear: the dress
+  already has white bloomers to mid-thigh (stage 3); asked whether to keep them or swap them for the game's bikini cut.
+- **Test dresses F and G** (installed 2026-11-27): `tools/export_sock_hop.py --unlined=sock-hop-test-b1,sock-hop-test-d:15`
+  (new) leaves the petticoat out (its 2,436 faces and 2,520 vertices; the skirt keeps 2,520, 2,550 in the GLB, 4,872
+  triangles) and adds `"two_sided_suffix": "_Skirt"` to the variant's material.json; `:15` also eases the back out 15 mm,
+  as D (624 vertices). No crossings at rest; check_garment no FAIL. Built: Skirt on `CHAR_BASE_AlphaTest_2S`, the rest on
+  the item's material.
+  - F, "Test dress F: no petticoat" (`sock-hop-test-b1`, 1.0.0.37): `SockHopTestB1.pak`, SHA-256 1afc43b586b251ad...
+  - G, "Test dress G: no petticoat, fuller back" (`sock-hop-test-d`, 1.0.0.35): `SockHopTestD.pak`, SHA-256
+    d974986b5d8cc990...
+  - The installed paks match the builds; the profile holds each once (Version64 36028797018964005 and ...003).
+- How to read them: no flash on F, the petticoat was it, and the dress drops it (G's back is then only a matter of taste);
+  look up under the hem for the lace inside, and dye the skirt to see that its material copy takes the dyes.
+- **F and G in game (the user, 2026-11-27):** "The removal of the petticoat made no difference. In fact I think it's the
+  white bloomers that are the problem." Measured [`temp/sh/seat.py`, linear skinning of the GLB over the game's loops]: in
+  the human run the bloomers come up to 2.4 mm through the skirt's held shape (proxy red 0) at her left buttock (rest
+  (+0.108, 1.016, +0.118) m, 42 deg from straight behind), in 14% of the frames, 3 vertices at once: the square-ish flash.
+  The elf run keeps them 1.8 mm inside; the human walk +0.3 mm (2%), the sneak +1.0 (her right). The earlier rear check
+  (`temp/sh/room.py`) had found the same +2.4 mm but labelled +x her right (+x is her left) and passed it as belt height.
+  The bloomers stand 0.5 mm off the skin there (`tools/create_sock_hop_bloomers.py`), so pulling them in would bring her skin
+  through; their weights lean half on the thigh over z .87-1.06 (stage 4), which carries them back in the human run's
+  longer hip swing. D's and G's ease started at z 1.03 and moved this spot only about 1 mm.
+- **Test dresses H and I** (installed 2026-11-27): the skirt's back eased out 6 mm [mine] from z 1.15 down, whole from 1.07
+  (`--eased=sock-hop-test-d:6@1.15/1.07`, `--unlined=sock-hop-test-b1:6@1.15/1.07`; `@<top>/<full>` new); no crossings at
+  rest, check_garment no FAIL. In every HUM_F loop on hand (22) no bloomer vertex in the held seat comes nearer the skirt
+  than 1 mm; the run's worst spot is now -2.7 mm (was +2.4), walk -5.6, sprint -5.0, sneak -4.0. The large pokes left are
+  low on the sides (z .80-.91, red .43-.85, free cloth the leg colliders hold out), the same on the dress as on H.
+  - H, "Test dress H: roomier seat" (`sock-hop-test-d`, 1.0.0.36): the dress with its petticoat. `SockHopTestD.pak`,
+    SHA-256 1539bb103410f9df...
+  - I, "Test dress I: roomier seat, no petticoat" (`sock-hop-test-b1`, 1.0.0.38): F's skirt, eased. `SockHopTestB1.pak`,
+    SHA-256 844894aad23c4c87...
+  - The installed paks match the builds; the profile holds each once (Version64 ...004 and ...006).
+- How to read them: no flash on H, the seat's room was it, and the dress takes the ease; I shows the skirt without its
+  petticoat, for the look inside.
+- **H and I in game (the user, 2026-11-27):** "the roomier seat fixed the problem. The petticoat isn't an issue so keep
+  it." The ease (6 mm from z 1.15, whole from 1.07) is now the dress's own in `tools/export_sock_hop.py` (REAR_EASE,
+  EASE_TOP, EASE_FULL); not yet built into the dress.
+- **The crouch clip** (the user's screenshot, a crouch, 2026-11-27): white at her upper thigh and hip, through the skirt's
+  side: the bloomers. The user asked to swap them for a skimpy bikini. Measured [`temp/sh/front.py`; the body's own skin and
+  weights from the workbench, `temp/sh/dump_body.py`]: the bare skin under the bloomers comes through the skirt's skinned
+  shape by about as much, in the same places: sneak, her left side z .80-.88, bloomers +56 mm, skin +55; pick-up +92 / +87;
+  inspecting a corpse +92 / +86. Most of that is free cloth (red 1), where the thigh colliders decide. In partly held cloth
+  the skin with its own weights comes through further than the bloomers: inspecting a corpse, her left rear z .88-.96,
+  bloomers +11 mm, skin +35; side +10 / +41. So a bikini over bare skin turns the white skin-coloured, no smaller, and
+  worse behind in crouches. The bloomers are on `Cloth_Tertiary` with the lace (`tools/texture_sock_hop_dress.py`); on the
+  skirt's `Cloth_Secondary` a poke would take the skirt's colour, dyes included. Asked the user which: "Black bloomers".
+- **Black bloomers** (2026-11-27): `tools/texture_sock_hop_dress.py` gives them the felt's tone (0.55) on `Cloth_Secondary`,
+  cotton's height and roughness kept; the dress's maps rerun (133 s; BM and MSK change, NM and PM don't; the solved black
+  0.0246 -> 0.0247 in material.json). Read back from the maps at the bloomers' UVs: MSK as the skirt's black, BM 0.52.
+  Metadata stripped.
+- **Test dress J: black bloomers** (`sock-hop-test-b1`, 1.0.0.39, installed 2026-11-27 in place of I): the dress as it now
+  stands, with its petticoat, the seat ease and black bloomers (`--variants=sock-hop-test-b1:100`). No crossings at rest.
+  `SockHopTestB1.pak`, SHA-256 2d5308d958209889...; matches the installed pak; the profile holds it once (Version64
+  36028797018964007). H (white bloomers, same seat) stays installed beside it, to compare in the same crouch.
+- **Matte scarf** (the user, 2026-11-27, before J was judged): "can you make the scarf less shiny? I feel like it should not
+  be reflecting light like it does." Its roughness was mine, 0.55 (0.48-0.64 with the crepe satin's spread); now 0.85
+  [mine], near the bloomers' cotton (0.88): 0.78-0.94 (`tools/texture_sock_hop_dress.py`, SCARF rough, `--scarf_rough`;
+  clipped at 0.98). Maps rerun (110 s; PM changes).
+- **Test dress K: black bloomers, matte scarf** (`sock-hop-test-b1`, 1.0.0.40, installed 2026-11-27 in place of J): J with
+  the matte scarf. `SockHopTestB1.pak`, SHA-256 caf7a501c5afde9b...; matches the installed pak; the profile holds it once
+  (Version64 36028797018964008).
+- **K in game (the user, 2026-11-27):** "scarf is perfect now. The black bloomers helped but there is still something white
+  occasionally popping through" (a screenshot: a small white patch with a dark mark at her side, just under the belt, in a
+  crouch). Not the badge (on the belt's back) and not a fold: in linear skinning no outer skirt triangle turns against its
+  normals in the sneak, the pick-up, inspecting a corpse or either run (`temp/sh/fold.py`), so it is unexplained (the
+  simulation, most likely). The user: "Its not consistent. Let's move on. I don't want to waste any more time on this."
+  Accepted as it stands.
+- **Release build 1.0.0.34** (`projects/sock-hop/bundle.json`, 2026-11-27): B2's hands, the underwear masks, the 6 mm seat,
+  black bloomers, the matte scarf, the petticoat kept. Against 1.0.0.33 (both extracted): the dress's GR2 and its BM, MSK
+  and PM change; its materials only by the solved black (0.0246 -> 0.0247); the shoes', icons' and root templates' LSF
+  files differ in bytes only (identical as LSX); 28 files match. The dress's skirt, body and proxy are H's to the bit.
+  Toolkit dry run lists the same files, meta Version64 36028797018964002; not applied (the game was running).
+- **Dyes on K (the user, 2026-11-27):** "Dyes work too": the skirt with its black bloomers and the scarf.
+
+## Sock Hop Outfit: tieflings' bare legs, 1.0.0.34 rebuilt and deployed (2026-11-27)
+
+- **Report (the user, 2026-11-27):** "tieflings are a problem because their legs are different."
+- **Cause, measured:** Tiefling Female reaches the HUM_F fit (DefaultParent; neither parent lists her), so the dress's thigh
+  piece and the shoes' lower legs drew her legs with the human body's skin material (`5e46e917`). Her body,
+  `TIF_F_NKD_Body_A`, has its own (`b3b205a0-3570-c06c-65a9-df9b95afc435`, CHAR_Skin_Body, its own virtual texture). Her legs
+  aren't the cause: LOD0 against HUM_F's, within 1-5 mm on the leg (median 0.2-1.0 mm by band), the same hide regions
+  triangle for triangle, and the same UVs at the thigh piece's vertices. Feet (toes up to 22.6 mm longer) and seat (tail)
+  differ, both covered. Evidence: `docs/developer-handbook.md`, "A bare-skin piece needs the tiefling body's own material".
+- **The Queen set (the user pointed at it):** each item with bare skin has a TIF_F visual: the same meshes, the skin on the
+  tiefling material; its gloves and headwear leave tieflings on the human fit.
+- **Fix:** the builder's skin twin (`SKIN_TWINS`, `docs/windows-workflow.md`, "skin_suffix"); unit tests 98 OK. Release
+  1.0.0.34 rebuilt: `TIF_F_ARM_SockHopDress_Body` and `TIF_F_ARM_SockHopShoes_Body` on the HUM_F GR2s, skin objects on the
+  tiefling material (every LOD of the shoes), everything else as HUM_F's; both root templates map Tiefling Female to them
+  with a zero ParentRace entry. Against the earlier 1.0.0.34: visuals and root templates change; materials, textures,
+  icons and GUI metadata differ in bytes only (identical as LSX); the logo is the new Shadowheart thumbnail
+  (`projects/sock-hop/art/modio/SockHopOutfit-items-1920x1080.png`, already free of metadata).
+- **Deployed:** `SockHopOutfit_63b941e6-13a6-107c-8507-9b6b92e5cce0.pak`, SHA-256 222852fd874f240d...; matches the
+  installed pak; profile Version64 36028797018964002.
+- **In game (the user, 2026-11-27):** "tiefling legs look good now, go ahead with the sync." Passed.
+- **Toolkit sync applied** (2026-11-27 19:37): 12 files changed (the visuals, materials, textures, icons, root templates
+  and GUI metadata), 32 already matched, meta Version64 36028797018964002; a fresh dry run then matched all 44. An earlier
+  apply at 19:16 had carried the first 1.0.0.34 with the new thumbnail but no tiefling visuals; nothing was published from
+  it. Backups in `projects/sock-hop/toolkit-backup/`.
+- **Test dresses removed:** SockHopTestB1 (K) and SockHopTestD (H) left the profile (16 lines, the rest byte for byte,
+  backup `modsettings.lsx.before-test-removal-20261127-193758`) and their paks moved to each project's
+  `dist/retired/20261127-193758/`.
+- **Publish Local 1.0.0.35** by the user 2026-11-27 (`SockHopOutfit_63b941e6-13a6-107c-8507-9b6b92e5cce0.pak`, 30,801,204
+  bytes, written 19:42, file MD5 8f812d5de41747c4..., meta MD5 ab4220510bf8f97d1708da6251aeb6ba), audited against the build
+  by SHA-256 of every extracted file: 44 files, ours less the top-level `.loca`; a re-saved `GUI/metadata.lsf` and
+  `meta.lsx`; the other 42 the same, the tiefling visuals and `mod_publish_logo.png` (byte-identical to `art/modio`, the
+  Shadowheart thumbnail) included. The meta has Version64 36028797018964003 (1.0.0.35), two `Script` entries, no
+  TargetModes, FileSize 30689011 (the previous pak's) and PublishHandle 0. The six English strings are the final text.
+- **Profile raised** with BG3 and the Toolkit closed: Version64 36028797018964002 -> 36028797018964003, MD5 set; the other 20
+  entries byte-identical, the file parses and keeps its CRLF. Backup `projects/sock-hop/dist/deployment-backups/20261127-194450/`.
+  The Mods folder holds one Sock Hop pak (and deploy's older `.pre-outfits` copy).

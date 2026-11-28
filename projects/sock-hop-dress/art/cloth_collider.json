@@ -1,5 +1,5 @@
 {
-  "comment": "Rough test: Dorothy's fitted arms plus the hands. 1.0.0.13: wrists 23.7 -> 30 mm and fingers 20 -> 28 mm [mine], so the skirt's particles (25-33 mm apart where the hands hang) can't let the hand through between them",
+  "comment": "Dorothy's fitted arms plus the hands. 1.0.0.13: wrists 23.7 -> 30, fingers 20 -> 28 mm. 1.0.0.33: test dress B2 (the user, 2026-11-27: \"Let's go with B2 ... It's good enough\"): wrist 48, hand 58, fingers 36 mm, inside the room the body's own leg capsules leave at rest (wrist 56, hand 66 mm); the human run's hands enter the skirt 2-3x as fast as the elf's",
   "bodies": {
     "HUM_F": {
       "spheres": [
@@ -35,7 +35,7 @@
             0.001081,
             0.007219
           ],
-          "radius": 0.03,
+          "radius": 0.048,
           "links": [
             "Elbow_L"
           ]
@@ -72,7 +72,7 @@
             -0.001082,
             -0.007185
           ],
-          "radius": 0.03,
+          "radius": 0.048,
           "links": [
             "Elbow_R"
           ]
@@ -85,7 +85,7 @@
             0,
             0
           ],
-          "radius": 0.034,
+          "radius": 0.058,
           "links": [
             "Wrist_L"
           ]
@@ -98,7 +98,7 @@
             0,
             0
           ],
-          "radius": 0.028,
+          "radius": 0.036,
           "links": [
             "Hand_L"
           ]
@@ -111,7 +111,7 @@
             0,
             0
           ],
-          "radius": 0.034,
+          "radius": 0.058,
           "links": [
             "Wrist_R"
           ]
@@ -124,7 +124,7 @@
             0,
             0
           ],
-          "radius": 0.028,
+          "radius": 0.036,
           "links": [
             "Hand_R"
           ]

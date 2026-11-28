@@ -61,6 +61,19 @@ SAME_BODY = {
     "541473b3-0bf3-4e68-b1ab-d85894d96d3e": "HUM_F",   # Half-Elf Female
     "a0737289-ca84-4fde-bd52-25bae4fe8dea": "HUM_M",   # Half-Elf Male
 }
+# Bodies drawn on another body's meshes but with a skin of their own: twin body -> (base body, equipment race). A fit
+# for the base body with bare-skin pieces (material.json skin_suffix) gives each its own visual, the same GR2 with the
+# skin pieces on the twin's skin material (material.py SKIN_MATERIALS), mapped to its race. Without one, the pieces draw
+# the base body's skin: a tiefling's bare legs in the Sock Hop dress and shoes had human skin (2026-11-27). The Queen
+# set (qmdrss) gives tieflings such visuals; vanilla's TIF_F_CLT_Elves_Underwear_A and its _Twitch share one GR2 so.
+SKIN_TWINS = {"TIF_F": ("HUM_F", "cf421f4e-107b-4ae6-86aa-090419c624a5")}    # Tiefling Female on Body Type 1's meshes
+
+
+def race_of(body: str) -> str:
+    """The equipment race a fitted body, or a skin twin, is mapped to."""
+    return RACES[body] if body in RACES else SKIN_TWINS[body][1]
+
+
 # Equipment races with a DefaultParent (EquipmentRaces.lsx and SharedDev's EquipmentRacesDev.lsx, measured
 # 2026-11-24): the SAME_BODY races above, plus the githyanki, dragonborn and half-orcs. Such a race draws its own
 # entry in an item's Visuals only when the item's ParentRace lists it with no parent (the zero GUID); otherwise the

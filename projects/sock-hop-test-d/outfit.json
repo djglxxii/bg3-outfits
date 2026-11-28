@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "module": "SockHopTestD",
-  "name": "Test dress B",
+  "name": "Test dress H: roomier seat",
   "author": "djgLXXII",
-  "description": "Test item. The Sock Hop dress with its skirt's movement faded in over 12 cm below the hips in front and 30 cm behind, to compare.",
+  "description": "Test item. The dress with its skirt eased out 6 mm over the seat, clear of the bloomers, to compare.",
   "version": [
     1,
     0,
     0,
-    23
+    36
   ],
   "uuid": "a4a94e27-6cf1-46bd-aba9-bbfe8174f0a5",
   "template_uuid": "1d818ab9-6545-4d53-911f-1ad891df7ec9",

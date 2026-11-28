@@ -8,35 +8,45 @@ items image.
 - **Nothing to attach.** The brief names the four files the model reads and where to save the result. The image tool takes
   five at most.
 - **Where it differs from the standard brief:**
-  - **The character is the one in your screenshot,** from the pose image you supplied (`C:\T\sock-hop-pose.png`, copied
-    unchanged to `projects/sock-hop/reference/front.png`, its metadata stripped).
-    `projects/sock-hop/review/thumbnail-character.png` is that screenshot with the game's button prompts and a menu glyph
-    painted over in the backdrop's colour (none of it touched her), and beside it her face with the scarf and the shoes,
-    enlarged. It was made by the ignored `temp/sock-hop/thumbnail/make_character_sheet.py`. She is Serelith (Elven Head
-    Pack's Seria head, Tav's Hair Salon's curly pigtails), so the page credits both mods.
-  - **Her pose is your screenshot's,** not the template's turned stance.
+  - **The character is Shadowheart,** from your revised pose image (`C:\T\sock-hop-pose.png`, saved 2026-11-27 17:03,
+    copied unchanged to `projects/sock-hop/reference/front.png` in place of the earlier one of Serelith, its metadata
+    stripped). `projects/sock-hop/review/thumbnail-character.png` is that screenshot with two of the game's button glyphs
+    at the bottom edge painted over in the backdrop's colour (neither touched her), and beside it her face with the scarf
+    and collar, and her shoes and socks, enlarged. It was made by the ignored
+    `temp/sock-hop/thumbnail/make_character_sheet.py`.
+  - **Her pose and expression are your screenshot's, unchanged.** You asked for exactly that (2026-11-27: "Don't suggest
+    any alterations to her demeanor. just keep the same pose and face expression"), so the brief describes them as they
+    are and asks the model to keep them. The earlier brief's slight smile is gone.
+  - **She is named** in the brief, and told apart from her dark-haired look, so the model keeps her silver hair and the
+    screenshot's face.
   - **Two items, two tall panels,** the template's two-item layout. The Mary Janes are low and wide, so the brief asks for
     them large and centred in their panel, not small at its top.
   - **Black on near-black.** The skirt, belt and shoes are black and the template's canvas is near-black brown, so the brief
     asks for a warm rim light on them and a lighter backdrop behind her skirt. Y2K's grey jeans needed the same care.
-- **The icons match the outfit as it ships.** Both were drawn from renders of the final models (the scarf of 1.0.0.27, the
-  +25 mm toe of 1.0.0.28); only text changed after them. The icon has no legs to show where the hem falls, and the icon
+- **The icons match the outfit as it ships,** but for the scarf's sheen. Both were drawn from renders of the models (the
+  scarf of 1.0.0.27, the +25 mm toe of 1.0.0.28). The scarf is matte since 1.0.0.34, so the brief asks for it matte. The
+  bloomers turned black in 1.0.0.34 too; neither the icon nor the thumbnail shows them. The icon has no legs to show where the hem falls, and the icon
   brief's "to below the knee" was wrong. On her the brief takes the length from the screenshot: a hand's width above the
   knee.
 - **Choices that are mine:**
   - **The tagline:** "Two pieces. One poodle."
   - **The leader line:** from the poodle's collar to the dress panel.
-  - **Her face:** a slight smile in place of the screenshot's neutral look.
   - **The backdrop:** the standard camp at night, for a series that matches. A lantern-lit dance floor would also suit the
     name; say so if you want it.
   - **The file name** below.
 
   The colours are the in-game mid-tones from the icon brief, each measured at the default dye. The screenshot looks warmer
   because of the game's light.
-- **After generating:** the template's checks apply (Part 1, "After generating"). On her, check the scarf (one knot at the
-  front, two short ends), the single poodle on the picture's right, the lace at the hem only, and the socks' ruffles.
+- **After generating:** the template's checks apply (Part 1, "After generating"). On her, check that she is the
+  screenshot's Shadowheart: silver hair with the braid and the hair ornament, her face, her calm look off to the left, and
+  her raised left hand. Then check the scarf (one knot at the front, two short ends), the single poodle on the picture's
+  right, the lace at the hem only, and the socks' ruffles.
+- **Credits.** Shadowheart wears no appearance mods, so this page has no credit line for Elven Head Pack and Tav's Hair
+  Salon (the user, 2026-11-27: "drop the credit line for this page").
 - **Once the image is in:** strip it, then rebuild and sync. The build packs it as the Mod Manager logo and the Toolkit sync
-  copies it to the project's `thumbnail.png`. Publish Local doesn't need it; Publish does.
+  copies it to the project's `thumbnail.png`. Publish Local doesn't need it; Publish does. It replaces the Serelith
+  thumbnail at the same path. Release 1.0.0.34 is built and its Toolkit sync is waiting for the game to close: if the new
+  image is in by then, rebuild 1.0.0.34 with it first, so one sync carries both.
 
 ## The brief (send this part)
 
@@ -52,9 +62,9 @@ items image.
 >   a finished thumbnail for a different outfit. Copy its layout, gold frame, panels, lettering, colours and
 >   lighting. Copy none of its content: not its character, clothes, items, words or backdrop.
 > - **The character, wearing the outfit:** `projects/sock-hop/review/thumbnail-character.png`. On the left is a
->   full-length screenshot of her from the front; on the right, her face with the neck scarf and her shoes and socks,
->   enlarged. Take from it her identity, her pose, and how each piece fits and sits on her. Ignore the black
->   background and the dim light.
+>   full-length screenshot of her from the front; on the right, her face with the neck scarf and collar, and her shoes
+>   and socks, enlarged. Take from it her identity, her pose, her expression, and how each piece fits and sits on her.
+>   Ignore the black background and the dim light.
 > - **This outfit's items,** one icon per item, in the order listed under "The items":
 >
 >   1. Sock Hop Dress: `projects/sock-hop-dress/art/icon/SockHopDress.png`
@@ -70,10 +80,11 @@ items image.
 >
 > **Left: the example character** (the left third, about 0–640 px across)
 >
-> - The adult elf woman in the character image, recognisably the same person: her face, her slim build, her fair skin
->   with light freckles across her nose and cheeks, and her blue eyes. Her platinum blonde hair is in two big, loose,
->   curly pigtails high at the sides of her head, with fine loose strands and a few long strands falling beside her face.
->   Her ears are under her hair; only the lobes show, each with a small teal drop earring.
+> - Shadowheart, the adult half-elf woman in the character image, exactly as she appears there and recognisably the
+>   same person: her face, her slim build, her fair skin, her green eyes and her dark, defined eyebrows. This is her
+>   silver-haired look, not her dark-haired one. Her silver-white hair is swept back from her face into a high knot at the
+>   crown, held by an ornate silver hair ornament; a long, thick braid falls behind her right shoulder, and loose strands
+>   frame her face on both sides. Her pointed half-elf ears show through her hair.
 > - She wears the complete outfit and no other clothing, every piece exactly as in the screenshot:
 >   - the fitted pink angora top, off the shoulder, with short cap sleeves; her shoulders and collarbones are bare above
 >     it;
@@ -88,9 +99,12 @@ items image.
 >   - the glossy black patent Mary Janes, with round toes, block heels, low platforms, and one strap over each instep.
 > - Full length, from the top of her hair about 25 px below the image's top edge to her soles about 40 px above
 >   the bottom edge. She fills about 95% of the image height, centred about 370 px from the left edge.
-> - Her pose is the screenshot's: standing straight and facing the viewer, feet a little apart, arms hanging a little
->   away from her body with her hands relaxed beside the skirt, so the front and sides of the outfit read clearly. A
->   slight smile, looking at the viewer.
+> - Her pose and her expression are exactly the screenshot's; keep both as they are. She stands facing the viewer,
+>   turned very slightly toward the left of the picture, her feet close together with the toes forward. Her right arm (on
+>   the picture's left) hangs straight down beside the skirt, the hand relaxed. Her left arm (on the picture's right) is
+>   bent at the elbow, the forearm raised in front of her waist just beside the belt, the hand loosely curled. Her head
+>   is turned slightly toward the left of the picture, and she looks off to that side, past the viewer. Her face is calm
+>   and composed, lips closed, as in the screenshot.
 > - Semi-realistic, like a high-quality in-game character render: natural skin, real fabric, accurate materials.
 > - Behind her: a camp at night, in soft focus. It has a tent of deep red and gold fabric, warm hanging lanterns,
 >   a wooden chest, ferns and leafy branches, and a patterned rug over flagstones. Keep it in soft focus and low,
@@ -133,8 +147,8 @@ items image.
 >      Matte, not shiny.
 >    - **Collar:** a wide, plush rolled collar of long-pile white faux fur (#E6E5E5) all round the off-shoulder neckline.
 >    - **Neck scarf:** a small black (#211F21) crepe-satin neck scarf with little pink dots (#E7A1B2), floating above the
->      collar where the neck would be, tied at the front in a small square knot with two short pointed ends. It has soft
->      volume, a little sheen and fine creases. Its dots are smaller and closer than the skirt's.
+>      collar where the neck would be, tied at the front in a small square knot with two short pointed ends. It is matte,
+>      not shiny, with soft volume and fine creases. Its dots are smaller and closer than the skirt's.
 >    - **Belt:** a wide black leather belt (#1A1A1A) with a plain black rectangular buckle at the front.
 >    - **Skirt:** a full black (#211F21) felt circle skirt with pink polka dots (#E7A1B2) in a diagonal grid. On its front,
 >      to one side, one pink felt poodle appliqué (#F4AABC) in profile: curly pom-pom fur, a black collar with little
@@ -161,9 +175,11 @@ items image.
 > - UI buttons, prices and any text that isn't listed above;
 > - extra items, extra people, and any change to an item's design, colour or count;
 > - a second poodle, a poodle on the back or on both sides, or the leash missing;
+> - any change to her pose, her expression, her hair or her face from the screenshot, including a smile or a look at the
+>   viewer;
 > - clothing or accessories on the character beyond the items and her description, such as a cardigan, gloves,
 >   stockings or tights, glasses, a necklace, a bag, or ribbons or bows in her hair;
-> - the scarf tied at the side, or with long trailing ends;
+> - the scarf tied at the side, with long trailing ends, or with a satin shine;
 > - saddle shoes, laces, or bows on the shoes;
 > - a petticoat showing below the hem beyond the narrow lace edge;
 > - the screenshot's black background;

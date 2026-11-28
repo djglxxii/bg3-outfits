@@ -27,9 +27,14 @@
       "detail": ""
     },
     {
+      "status": "warn",
+      "check": "cloth paint grade",
+      "detail": "722 vertices painted between 0 and 1 on a proxy, as vanilla's skirt proxies are (what the grade does in the engine isn't known; docs/windows-workflow.md)"
+    },
+    {
       "status": "ok",
       "check": "cloth paint",
-      "detail": "1092 free, 1428 pinned, 1 parts all pinned somewhere"
+      "detail": "808 free, 1712 pinned, 1 parts all pinned somewhere"
     },
     {
       "status": "warn",
@@ -59,7 +64,7 @@
     {
       "status": "warn",
       "check": "texel density",
-      "detail": "1249 texels/m at 2048; target at least 1300"
+      "detail": "1245 texels/m at 2048; target at least 1300"
     },
     {
       "status": "ok",
@@ -101,29 +106,29 @@
     "vertices": 2520,
     "faces": 2436,
     "bones": 82,
-    "cloth_free_vertices": 1092,
-    "cloth_pinned_vertices": 1428,
+    "cloth_free_vertices": 808,
+    "cloth_pinned_vertices": 1712,
     "uv_fill_percent": 30.9,
     "uv_overlap_percent": 0.0,
     "uv_folded_triangles": 0,
     "uv_triangles_wound_against_their_side": 0,
-    "texels_per_metre_at_2048": 1249,
+    "texels_per_metre_at_2048": 1245,
     "triangles": 4872,
     "edge_length_p95_mm": 34.0,
-    "edges_over_15mm_percent": 52.1,
+    "edges_over_15mm_percent": 52.2,
     "self_intersecting_faces": 0,
     "body": "HUM_F_NKD_Body_A_Mesh",
     "rest_offset_mm": {
       "p5": 6.0,
-      "median": 33.5,
-      "p95": 183.4
+      "median": 35.7,
+      "p95": 186.3
     },
     "inward_facing_faces_near_body": 0
   },
   "poses": {},
   "summary": {
     "fail": 0,
-    "warn": 3,
+    "warn": 4,
     "ok": 16
   }
 }

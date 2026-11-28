@@ -459,7 +459,7 @@ def preview_design(d, ds):
     reg = d["region"]
     flat = {R["front"]: "top", R["back"]: "top", R["sleeve"]: "top", R["sleeve_in"]: "top", R["collar"]: "white",
             R["band"]: "belt", R["tip"]: "belt", R["frame"]: "collar_black", R["prong"]: "collar_black", R["petticoat"]: "white",
-            R["bloomers"]: "white", R["bloomers_edge"]: "white", R["skirt"]: "black", R["scarf_band"]: "black",
+            R["bloomers"]: "black", R["bloomers_edge"]: "black", R["skirt"]: "black", R["scarf_band"]: "black",
             R["scarf_knot"]: "black", R["scarf_end_r"]: "black", R["scarf_end_l"]: "black"}
     for r, k in flat.items():
         col[reg == r] = lin[k]
@@ -569,8 +569,10 @@ LACE_ = dict(pitch=12.0, depth=4.0, eyelet_at=9.0, eyelet_r=1.4, ring=0.35, cord
 # (24 dots: flat-on ones 7.3-8 px across their pink, about 8.5 mm with the rim; nearest neighbours 15.3-16.6 px, median 15.8)
 # [measured]; the dots on a square lattice turned 45 degrees to the cloth, as the skirt's. Silk is smoother and glossier than the
 # felt (rough 0.55) and drapes in soft folds fanning from the knot (fan_folds round the knot, fading out 50-85 mm from it):
-# depth, spacing and gloss are mine. Its black is the felt's tone, so the dye solve doesn't move.
-SCARF = dict(dot_d=8.5, spacing=15.5, soft=0.35, rough=0.55, fold_depth=0.7, fold_spacing=9.0, fold_r0=21 * 9.0 / (2 * math.pi),
+# depth, spacing and gloss are mine. Its black is the felt's tone, so the dye solve doesn't move. Rough 0.55 (0.48-0.64 with the
+# satin's spread) until 2026-11-27, when the user found it too shiny ("it should not be reflecting light like it does"): 0.85
+# [mine], near the bloomers' cotton (0.88); --scarf_rough=<r> to try others.
+SCARF = dict(dot_d=8.5, spacing=15.5, soft=0.35, rough=float(OPTS.get("scarf_rough", 0.85)), fold_depth=0.7, fold_spacing=9.0, fold_r0=21 * 9.0 / (2 * math.pi),
              fold_len=60.0, fold_start=(4.0, 14.0), fold_reach=(85.0, 50.0),       # r0: 21 whole folds round the knot
              seed=int(OPTS.get("scarf_seed", 661)))
 # 1.0.0.26 had none of that but the folds, and the user in game: "the material itself is too smooth". Since 1.0.0.27 the
@@ -939,12 +941,14 @@ def compose(d, ds, ex, hem_mm):
     tone[bk] = TONE["metal"] * (1 + 0.05 * tl.fbm(Pm[bk], 6.0, 2, 641))
     rough[bk], metal[bk], dye[bk] = ROUGH["metal"] + 0.04 * tl.fbm(Pm[bk], 3.0, 2, 642), 0.7, "Metal_Primary"
 
-    # ================================================================= the bloomers: white cotton
+    # ================================================================= the bloomers: black cotton, the skirt's dye
+    # White (Cloth_Tertiary, with the lace) until 2026-11-27: in crouches they come through the skirt (the user's screenshot),
+    # and the bare thigh under them by as much, so the user picked "Black bloomers": a poke takes the skirt's colour and dye.
     bm = np.flatnonzero(on("bloomers", "bloomers_edge"))
     ch = scan(COTTON["stem"], "disp", blur=1)
     camp2 = tl.tile_slope_amplitude(ch, COTTON["tile"], COTTON["tilt"])
     H[bm] += camp2 * at(ch, COTTON["tile"], umm[bm], vmm[bm])
-    tone[bm], rough[bm], dye[bm] = TONE["white"] * (1 + 0.01 * tl.fbm(Pm[bm], 30.0, 2, 651)), ROUGH["cotton"], "Cloth_Tertiary"
+    tone[bm], rough[bm], dye[bm] = TONE["felt_black"] * (1 + 0.01 * tl.fbm(Pm[bm], 30.0, 2, 651)), ROUGH["cotton"], "Cloth_Secondary"
 
     # ================================================================= the scarf: black silk, pink dots, soft folds from the knot
     sc = np.flatnonzero(on("scarf_band", "scarf_knot", "scarf_end_r", "scarf_end_l"))
@@ -974,8 +978,8 @@ def compose(d, ds, ex, hem_mm):
         base = TONE["felt_black"] * (1 - sdots) + t_dots * sdots
         tone[sc] = (base * (1 + 0.02 * tl.fbm(Pm[sc], 20.0, 2, 662)) * (1 + 0.10 * (fold + crease) / SCARF["fold_depth"])
                     * (1 + SATIN["tone"] * np.clip(at(sat_c, SATIN["tile"], umm[sc], vmm[sc]), -2.5, 2.5)))
-        rough[sc] = (SCARF["rough"] + 0.03 * tl.fbm(Pm[sc], 15.0, 2, 663)
-                     + SATIN["rough"] * np.clip(at(sat_r, SATIN["tile"], umm[sc], vmm[sc]), -2.5, 2.5))
+        rough[sc] = np.clip(SCARF["rough"] + 0.03 * tl.fbm(Pm[sc], 15.0, 2, 663)
+                            + SATIN["rough"] * np.clip(at(sat_r, SATIN["tile"], umm[sc], vmm[sc]), -2.5, 2.5), 0.0, 0.98)
         del sat_h, sat_r, sat_c
         dye[sc] = np.where(sdots > 0.5, "Cloth_Primary", "Cloth_Secondary")
         rep["scarf"] = dict(SCARF, knot_mm=[round(float(c), 1) for c in knot], texels=len(sc), dot_share=round(float((sdots > 0.5).mean()), 3),

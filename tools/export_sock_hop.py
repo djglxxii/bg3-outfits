@@ -62,6 +62,16 @@ section 4). The workbench is never saved.
 
   blender.cmd --background reference/game/workbench/sock-hop.blend --python-exit-code 1 --python tools/export_sock_hop.py
       -- [--variants=sock-hop-test-b1:200,sock-hop-test-d:300] [--graded=sock-hop-test-d:12/30,sock-hop-test-b1:0]
+      --graded=<slug>:<front>/<rear>@<front deg>/<rear deg> also moves where the front's length ends and the rear's starts
+      (FRONT_DEG, REAR_DEG); 12/30@110/150 frees the sides as the front, where the human run's hands meet the skirt.
+      --eased=<slug>:<mm>[@<top>/<full>] eases the skirt's back out <mm> (REAR_EASE; the dress's own 6) from <top> m down,
+      whole from <full> m (the dress's 1.15/1.07, over the seat); 15@1.03/0.95 (test dress D) cleared the body's own thigh
+      capsules, which the human loops push into the held rear (the white flash on Shadowheart, 2026-11-27).
+      The flash was the bloomers: in the human run they come 2.4 mm through the held skirt at her left buttock (z 1.016)
+      in 14% of the frames (temp/sh/seat.py); @1.15/1.07 eases the seat itself, where the skirt is held.
+      --unlined=<slug>[:<mm>] leaves the petticoat out and draws the skirt on both sides (two_sided_suffix _Skirt in
+      the variant's material.json); <mm> also eases its back out. Test F (2026-11-27) showed the flash wasn't the
+      petticoat; with the skirt two-sided and the petticoat kept (test E), the two layers fought everywhere.
 """
 import math
 import shutil
@@ -71,6 +81,7 @@ from pathlib import Path
 
 import bmesh
 import bpy
+from mathutils import Vector
 from mathutils.kdtree import KDTree
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -85,6 +96,13 @@ assert f"{BODY}_NKD_Body_A_Mesh" in bpy.data.objects, f"{BODY}: not this workben
 SLUG = "sock-hop-dress"
 PROJECT = ROOT / "projects" / SLUG
 COLLECTION = "SH_DressItem"
+REAR_EASE = 0.006              # m: the skirt's back eased out over the seat [mine]; --eased sets a variant's
+EASE_TOP, EASE_FULL = 1.15, 1.07   # m: the ease starts under the belt and is whole from here to the hem. In the human run the
+                                   # bloomers came 2.4 mm through the held seat at her left buttock (z 1.016): the white flash
+                                   # on Shadowheart; test dress H (this ease) fixed it: "the roomier seat fixed the problem"
+                                   # (the user, 2026-11-27)
+EASE_DEG = (45, 90)            # deg from straight behind: whole to the first, gone by the second [mine]
+LINED = True                   # False (--unlined): the skirt without its petticoat, drawn on both sides
 PETTICOAT_INSET = 0.003         # m [mine]: well past a weld tolerance, small beside the layers' 33 mm median off the body
 INSET_BELOW_Z = 1.198           # m: the skirt's first row out from under the belt (OUT_Z 1.197, tools/create_sock_hop_skirt.py)
                                 # and every row below it; the waistband rows above it lie between the top and the belt
@@ -144,6 +162,17 @@ def prepare(name, material, cloth):
         me.color_attributes.render_color_index = me.color_attributes.find(paint.name)
     me.materials.clear()
     me.materials.append(material)
+    if name == "SH_Skirt" and not LINED:   # the petticoat's faces (SH_Region 80) and their vertices out
+        bm = bmesh.new()
+        bm.from_mesh(me)
+        region = bm.faces.layers.int["SH_Region"]
+        gone = [f for f in bm.faces if f[region] == 80]
+        bmesh.ops.delete(bm, geom=gone, context="FACES_ONLY")
+        loose = [v for v in bm.verts if not v.link_faces]
+        bmesh.ops.delete(bm, geom=loose, context="VERTS")
+        bm.to_mesh(me)
+        bm.free()
+        print(f"OUT {name}: unlined: the petticoat's {len(gone)} faces and {len(loose)} vertices out; {len(me.vertices)} left")
     if name == "SH_Skirt":         # the petticoat out from under the belt, inward along its own (inward) normals
         tags = me.attributes["SH_Region"]
         inner = {v for p in me.polygons if tags.data[p.index].value == 80 for v in p.vertices}
@@ -152,6 +181,22 @@ def prepare(name, material, cloth):
         for v in moved:
             me.vertices[v].co += normals[v] * PETTICOAT_INSET
         print(f"OUT {name}: {len(moved)} of the petticoat's {len(inner)} vertices moved {1000 * PETTICOAT_INSET:.1f} mm inside the skirt")
+        if REAR_EASE:              # both layers out together, horizontally from the skirt's axis
+            world = [obj.matrix_world @ v.co for v in me.vertices]
+            cx, cy = sum(w.x for w in world) / len(world), sum(w.y for w in world) / len(world)
+            inv = obj.matrix_world.inverted().to_3x3()
+            smooth = lambda k: k * k * (3 - 2 * k)
+            eased = 0
+            for v, w in zip(me.vertices, world):
+                dx, dy = w.x - cx, w.y - cy
+                behind = math.degrees(math.atan2(abs(dx), -dy))           # 0 straight behind (-y)
+                wa = 1 - smooth(min(1.0, max(0.0, (behind - EASE_DEG[0]) / (EASE_DEG[1] - EASE_DEG[0]))))
+                wz = smooth(min(1.0, max(0.0, (EASE_TOP - w.z) / (EASE_TOP - EASE_FULL))))
+                r = math.hypot(dx, dy)
+                if wa * wz and r:
+                    v.co += inv @ Vector((dx / r, dy / r, 0.0)) * (REAR_EASE * wa * wz)
+                    eased += 1
+            print(f"OUT {name}: {eased} vertices eased up to {1000 * REAR_EASE:.0f} mm out behind, below z {EASE_TOP}")
     if name == "SH_Thigh_Skin":    # the body's UVs; black COLOR_0, as the rough test's skin pieces had
         body_uvs(obj)
         ca = me.color_attributes.new("Col", "BYTE_COLOR", "CORNER")   # black: no region code, so no mask slot hides it
@@ -371,6 +416,11 @@ def export(slug=SLUG, spring=None, ramp=GRADE):
     if slug != SLUG:                                 # a variant: the dress's own maps, material and colliders
         for f in ["textures/BM.png", "textures/NM.png", "textures/PM.png", "textures/MSK.png", "material.json", "cloth_collider.json"]:
             shutil.copyfile(PROJECT / "art" / f, project / "art" / f)
+        if not LINED:                                # the skirt alone, so it draws both its sides
+            path = project / "art/material.json"
+            data = json.loads(path.read_text(encoding="utf-8"))
+            data["two_sided_suffix"] = "_Skirt"
+            path.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
     (project / "art/cloth.json").write_text(json.dumps({"meshes": {s: settings for s in CLOTH}}, indent=2) + "\n", encoding="utf-8")
     print(f"OUT exported {output}; cloth.json {settings}")
     bpy.context.window.scene = main
@@ -380,7 +430,38 @@ export()
 for v in filter(None, OPTS.get("variants", "").split(",")):
     slug, spring = v.split(":")
     export(slug, int(spring))
+
+
+DRESS_EASE = REAR_EASE, EASE_TOP, EASE_FULL
+
+
+def ease(spec):
+    """<mm>[@<top>/<full>]: REAR_EASE, and where it starts and is whole (m up); without @, the dress's EASE_TOP, EASE_FULL."""
+    if not spec:
+        return DRESS_EASE
+    mm, _, at = spec.partition("@")
+    top, full = (float(x) for x in at.split("/")) if at else DRESS_EASE[1:]
+    return float(mm or 0) / 1000, top, full
+
+
+for v in filter(None, OPTS.get("eased", "").split(",")):
+    slug, spec = v.split(":", 1)
+    REAR_EASE, EASE_TOP, EASE_FULL = ease(spec)
+    export(slug)
+    REAR_EASE, EASE_TOP, EASE_FULL = DRESS_EASE
+for v in filter(None, OPTS.get("unlined", "").split(",")):
+    slug, _, spec = v.partition(":")                 # <slug>[:<mm>[@<top>/<full>]]: also eased out behind, as --eased
+    LINED = False
+    REAR_EASE, EASE_TOP, EASE_FULL = ease(spec)
+    export(slug)
+    LINED = True
+    REAR_EASE, EASE_TOP, EASE_FULL = DRESS_EASE
 for v in filter(None, OPTS.get("graded", "").split(",")):
     slug, cm = v.split(":")
+    cm, _, degs = cm.partition("@")                  # @<front deg>/<rear deg>: where the front's length ends and the rear's starts
     front, _, rear = cm.partition("/")
+    saved = FRONT_DEG, REAR_DEG
+    if degs:
+        FRONT_DEG, REAR_DEG = (float(x) for x in degs.split("/"))
     export(slug, ramp=(float(front) / 100, float(rear or front) / 100) if float(front) or float(rear or 0) else 0.0)
+    FRONT_DEG, REAR_DEG = saved

@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "module": "SockHopTestB1",
-  "name": "Test dress C",
+  "name": "Test dress K: black bloomers, matte scarf",
   "author": "djgLXXII",
-  "description": "Test item. The Sock Hop dress with its skirt moving freely from just below the hips, as before the fade, to compare.",
+  "description": "Test item. Test dress J with a matte scarf, to compare.",
   "version": [
     1,
     0,
     0,
-    23
+    40
   ],
   "uuid": "a41c1303-2b46-4b90-b5b1-37d1f5660223",
   "template_uuid": "83b06871-b67a-4801-8e03-a25bf02aaa0b",

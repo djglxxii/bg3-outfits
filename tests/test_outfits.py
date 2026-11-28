@@ -16,7 +16,7 @@ from unittest.mock import patch
 
 from bg3outfits.cloth import settings as cloth_settings, add_cloth, closest_vertices, particles, slots
 from bg3outfits.assets import (meshes, texture_source, content_dir, alpha_coverage, vertex_color_mask, asset_uuid,
-                               visual_meshes, check_bound, add_objects, glass_objects, skin_objects, cloth_colliders, check_collider, add_cloth_collider,
+                               visual_meshes, check_bound, add_objects, glass_objects, skin_objects, skin_twin, skin_twins, cloth_colliders, check_collider, add_cloth_collider,
                                build_assets)
 from bg3outfits.build import required_paths, verify_pak, source_hash
 from bg3outfits.deploy import enable_profile, disable_profile, renamed_paks
@@ -25,14 +25,14 @@ from bg3outfits.bundle import (load_bundle, members, assemble, required_bundle_p
 from bg3outfits.generate import (write_generated, root_template, race_entries, localization, metadata, stats,
                                  gustav_dependency)
 from bg3outfits.model import (new_manifest, validate, version64, create_project, load as load_manifest, RACES, SLOTS,
-                              SAME_BODY, DEFAULT_PARENT_RACES)
+                              SAME_BODY, SKIN_TWINS, DEFAULT_PARENT_RACES)
 from bg3outfits.reference import race_map, RaceMap, ZERO
 import bg3outfits.reference as reference_module
 from bg3outfits.icons import (icon_source, icon_files, icon_name, load_icon, scaled, sheet_index, sheet_bank,
                                build_icon, LOOSE, container_icon_source, container_icon_name, icon_cells)
-from bg3outfits.xmlio import attributes
+from bg3outfits.xmlio import attributes, attr
 from bg3outfits.tools import decode
-from bg3outfits.material import settings as material_settings, preset_uuid, shader_file
+from bg3outfits.material import settings as material_settings, preset_uuid, shader_file, SKIN_MATERIALS
 from bg3outfits.loot import (settings as loot_settings, bag_entry, bag_table, treasure_tables, container_template,
                               container_stats, BACKPACK_ICON)
 from bg3outfits.toolkit import workspace, merged_meta, plan, sync
@@ -949,6 +949,50 @@ class OutfitTests(unittest.TestCase):
         _, resources = self.build_glass(settings={}, textures=("BM", "NM", "PM"), names=("Frame", "Glasses_Lens"))
         self.assertEqual(len(resources("Materials")), 1)
 
+    def test_a_two_sided_mesh_draws_on_the_items_material_with_the_two_sided_shader(self):
+        """A mesh named for two_sided_suffix takes a copy of the item's material (its colours and maps) on
+        CHAR_BASE_AlphaTest_2S; the others keep the item's material, whose IDs don't move."""
+        settings = {"shader": "CHAR_BASE_AlphaTest", "two_sided_suffix": "_Skirt",
+                    "colors": {"Cloth_Primary": [0.5, 0.2, 0.3]}}
+        cutout = patch("bg3outfits.assets.check_cutout")              # the stand-in maps are solid; covered elsewhere
+        cutout.start()
+        self.addCleanup(cutout.stop)
+        _, resources = self.build_glass(settings=settings, textures=("BM", "NM", "PM"), names=("Body", "Dress_Skirt"),
+                                        cloth=("Dress_Skirt",))
+        materials = {attributes(r)["ID"]: r for r in resources("Materials") if attributes(r)["ID"] != preset_uuid(self.manifest)}
+        main, two = (asset_uuid(self.manifest, key + ":HUM_F") for key in ("material", "two-sided-material"))
+        self.assertEqual(set(materials), {main, two})
+        self.assertEqual([attributes(materials[i])["SourceFile"] for i in (main, two)],
+                         [shader_file("CHAR_BASE_AlphaTest"), shader_file("CHAR_BASE_AlphaTest_2S")])
+
+        def body(r):
+            return [(n.get("id"), sorted(attributes(n).items())) for n in r.findall("children/node")]
+        self.assertEqual(body(materials[main]), body(materials[two]))
+        self.assertEqual(len(body(materials[main])), 4)                # one colour and three maps
+        visual = next(r for r in resources("Visuals") if attributes(r).get("Template"))
+        self.assertEqual([attributes(o)["MaterialID"] for o in visual.findall("children/node[@id='Objects']")],
+                         [main, two])
+        for name, options, message in (
+                ("no such mesh", {"names": ("Body", "Hem")}, "no mesh name ends in it"),
+                ("every mesh", {"names": ("Dress_Skirt",)}, "every mesh is two-sided")):
+            with self.subTest(name), self.assertRaisesRegex(ValueError, message):
+                self.build_glass(settings=settings, textures=("BM", "NM", "PM"), **options)
+
+    def test_two_sided_suffix_needs_the_alpha_test_shader_and_its_own_ending(self):
+        project = create_project(self.root / "coat", self.manifest)
+        self.assertIsNone(material_settings(project)["two_sided_suffix"])
+        path = project / "art/material.json"
+        path.write_text(json.dumps({"shader": "CHAR_BASE_AlphaTest", "two_sided_suffix": "_Skirt"}))
+        self.assertEqual(material_settings(project)["two_sided_suffix"], "_Skirt")
+        for label, data in {"opaque shader": {"two_sided_suffix": "_Skirt"},
+                            "already two-sided": {"shader": "CHAR_BASE_AlphaTest_2S", "two_sided_suffix": "_Skirt"},
+                            "skin's ending": {"shader": "CHAR_BASE_AlphaTest", "two_sided_suffix": "_Skin",
+                                              "skin_suffix": "_Skin"},
+                            "not a word": {"shader": "CHAR_BASE_AlphaTest", "two_sided_suffix": "Skirt"}}.items():
+            with self.subTest(label), self.assertRaises(ValueError):
+                path.write_text(json.dumps(data))
+                material_settings(project)
+
     def test_glass_suffix_is_an_underscore_and_a_word(self):
         project = create_project(self.root / "coat", self.manifest)
         self.assertIsNone(material_settings(project)["glass_suffix"])
@@ -1290,6 +1334,42 @@ class OutfitTests(unittest.TestCase):
                 skin_objects(found, suffix, body)
         with self.assertRaisesRegex(ValueError, "every mesh is skin"):
             skin_objects(visual_meshes(self.lod_set(("Leg_Skin", 0, 0)), "G", "HUM_F"), "_Skin", "HUM_F")
+
+    def test_a_skin_twin_shares_the_mesh_and_draws_its_own_skin(self):
+        # Tiefling Female wears Body Type 1's meshes with her own skin: her visual is a copy on the same GR2.
+        found = visual_meshes(self.lod_set(("Shoe", 0, 0), ("Leg_Skin", 0, 0)), "G", "HUM_F")
+        skin = skin_objects(found, "_Skin", "HUM_F")
+        visual = ET.Element("node", id="Resource")
+        for field, value in (("ID", "vis-hum"), ("Name", "HUM_F_ARM_Coat_Body"), ("SourceFile", "Assets/HUM_F.GR2")):
+            attr(visual, field, value)
+        add_objects(visual, found["objects"], "mat", skin, found["lods"])
+        twin = skin_twin(visual, "vis-tif", "TIF_F_ARM_Coat_Body", skin, "TIF_F")
+        self.assertEqual(attributes(twin), {"ID": "vis-tif", "Name": "TIF_F_ARM_Coat_Body", "SourceFile": "Assets/HUM_F.GR2"})
+        self.assertEqual([attributes(n)["MaterialID"] for n in twin.findall("children/node")],
+                         ["mat", "b3b205a0-3570-c06c-65a9-df9b95afc435"])
+        self.assertEqual(attributes(visual)["ID"], "vis-hum")                        # the original is untouched
+        self.assertEqual(attributes(visual.findall("children/node")[1])["MaterialID"], SKIN_MATERIALS["HUM_F"])
+        project = create_project(self.root / "coat", self.manifest)
+        self.assertEqual(skin_twins(project, {"HUM_F": None}), {})                   # no bare skin, no twin
+        (project / "art/material.json").write_text(json.dumps({"skin_suffix": "_Skin"}))
+        self.assertEqual(skin_twins(project, {"HUM_F": None}), {"TIF_F": "HUM_F"})
+        self.assertEqual(skin_twins(project, {"GNO_F": None}), {})
+
+    def test_a_skin_twin_takes_its_race_from_the_human_fit(self):
+        tiefling_f = "cf421f4e-107b-4ae6-86aa-090419c624a5"
+        self.assertEqual(SKIN_TWINS["TIF_F"], ("HUM_F", tiefling_f))
+        mine, twin = fake("mine:HUM_F"), fake("mine:TIF_F")
+        # A camp parent doesn't list her: her visual is appended, with "no parent" so the game skips DefaultParent.
+        entries, parents = race_entries(race_map(MAPPED, write_root_templates(self.root / "RootTemplates.lsx")),
+                                        {"HUM_F": mine, "TIF_F": twin})
+        self.assertEqual(entries[-1], (tiefling_f, (twin,)))
+        self.assertIn((tiefling_f, ZERO), parents)
+        # The underwear parent lists her: her own visual replaces the human fit there.
+        inherited = RaceMap("ARM_Fixture_Underwear", ((RACES["HUM_F"], (fake("vis:HUM_F"),)), (tiefling_f, (fake("vis:TIF_F"),))),
+                            "ARM_Fixture_Underwear", ((tiefling_f, ZERO),))
+        entries, parents = race_entries(inherited, {"HUM_F": mine, "TIF_F": twin})
+        self.assertEqual(entries, [(RACES["HUM_F"], (mine,)), (tiefling_f, (twin,))])
+        self.assertEqual(parents, [(tiefling_f, ZERO)])
 
     ARM = [{"name": "Shoulder_L", "bone": "Shoulder_L", "position": [0.0, 0.004, -0.002], "radius": 0.054},
            {"name": "Elbow_L", "bone": "Elbow_L", "position": [0.001, 0.0, 0.003], "radius": 0.0396,

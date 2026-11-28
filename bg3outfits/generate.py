@@ -4,7 +4,7 @@ import shutil
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
-from .model import validate, version64, RACES, SAME_BODY, DEFAULT_PARENT_RACES
+from .model import validate, version64, race_of, SAME_BODY, DEFAULT_PARENT_RACES
 from .xmlio import save, node, attr, translated, write, attributes
 from .material import assign_preset, settings as material_settings
 from .loot import settings as loot_settings, container_template, container_stats, treasure_tables
@@ -98,11 +98,12 @@ def race_entries(inherited: RaceMap, visuals: dict[str, str], keep_parent: bool 
 
     A race with no body of its own (SAME_BODY: tieflings, elves, half-elves) wears its human body's fit
     wherever the parent lists it with its own visual. Where the parent doesn't list it, it reaches that
-    fit through DefaultParent, so nothing is added for it.
+    fit through DefaultParent, so nothing is added for it. A skin twin (model.SKIN_TWINS, such as TIF_F) is
+    a fitted body of its own here: its visual replaces the human one and gets its "no parent" entry.
     """
-    fitted = {RACES[body]: visual for body, visual in visuals.items()}
     listed = {race for race, _ in inherited.visuals}
-    fitted.update({race: visuals[body] for race, body in SAME_BODY.items() if body in visuals and race in listed})
+    fitted = {race: visuals[body] for race, body in SAME_BODY.items() if body in visuals and race in listed}
+    fitted.update({race_of(body): visual for body, visual in visuals.items()})
     entries = [(race, (fitted[race], *(values if keep_parent else ())) if race in fitted else values)
                for race, values in inherited.visuals]
     entries += [(race, (visual,)) for race, visual in fitted.items() if race not in listed]

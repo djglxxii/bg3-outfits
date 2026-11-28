@@ -112,7 +112,7 @@
   "dot_d": 8.5,
   "spacing": 15.5,
   "soft": 0.35,
-  "rough": 0.55,
+  "rough": 0.85,
   "fold_depth": 0.7,
   "fold_spacing": 9.0,
   "fold_r0": 30.08028424436822,
@@ -158,8 +158,8 @@
    "grain_rms_mm": 0.0119,
    "crease_rms_mm_band": 0.215,
    "rough_p5_p95": [
-    0.476,
-    0.637
+    0.776,
+    0.937
    ]
   }
  },
@@ -198,7 +198,7 @@
    ]
   },
   "Cloth_Secondary": {
-   "texels": 4007234,
+   "texels": 4558572,
    "tone_mean": 0.544,
    "target_srgb": [
     0.13,
@@ -207,8 +207,8 @@
    ]
   },
   "Cloth_Tertiary": {
-   "texels": 2946312,
-   "tone_mean": 0.843,
+   "texels": 2394974,
+   "tone_mean": 0.821,
    "target_srgb": [
     0.93,
     0.93,
@@ -242,7 +242,7 @@
   ],
   "Cloth_Secondary": [
    0.0282,
-   0.0246,
+   0.0247,
    0.0282
   ],
   "Cloth_Tertiary": [

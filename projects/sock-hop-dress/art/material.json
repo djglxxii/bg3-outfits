@@ -2,7 +2,13 @@
   "shader": "CHAR_BASE_AlphaTest",
   "normal_encoding": "bg3-ag",
   "mask_slots": [
-    "Thighs"
+    "Thighs",
+    "Underwear_Bra",
+    "Nipple Covers",
+    "Underwear_Panties",
+    "Underwear_Panties_Tail",
+    "Private_Parts",
+    "ModestyLeaf"
   ],
   "colors": {
     "Cloth_Primary": [
@@ -12,7 +18,7 @@
     ],
     "Cloth_Secondary": [
       0.0282,
-      0.0246,
+      0.0247,
       0.0282
     ],
     "Cloth_Tertiary": [

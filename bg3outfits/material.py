@@ -22,19 +22,20 @@ SHADERS = {"CHAR_BASE": False, "CHAR_BASE_AlphaTest": True, "CHAR_BASE_AlphaTest
 # see-through lens is its own mesh on its own material, with alpha in the base colour and no dye channel.
 GLASS_SHADER = "Public/Shared/Assets/Materials/Base/Base_Glass_Simple.lsf"
 GLASS_MATERIAL_TYPE = 27
-# The vanilla material a naked body is drawn on, by body (HUM_F_NKD_Body_A's, read from the local VisualBank). A bare-skin
-# mesh of an item (a reshaped leg under a shoe) uses it, so it takes the character's own skin.
-SKIN_MATERIALS = {"HUM_F": "5e46e917-0c94-44ae-a41e-96428aa5ea32"}
+# The vanilla material a naked body is drawn on, by body (HUM_F_NKD_Body_A's and TIF_F_NKD_Body_A's, read from the
+# Shared [PAK]_Female_Body banks: CHAR_Skin_Body, each with its own virtual texture). A bare-skin mesh of an item (a
+# reshaped leg under a shoe) uses it, so it takes the character's own skin. TIF_F is a skin twin (model.SKIN_TWINS).
+SKIN_MATERIALS = {"HUM_F": "5e46e917-0c94-44ae-a41e-96428aa5ea32", "TIF_F": "b3b205a0-3570-c06c-65a9-df9b95afc435"}
 
 
 def settings(project: Path) -> dict:
     path = project / "art/material.json"
     if not path.is_file():
         return {"normal_encoding": "rg", "colors": {}, "mask_slots": [], "shader": "CHAR_BASE",
-                "vertex_color_mask": False, "glass_suffix": None, "skin_suffix": None}
+                "vertex_color_mask": False, "glass_suffix": None, "skin_suffix": None, "two_sided_suffix": None}
     data = json.loads(path.read_text(encoding="utf-8-sig"))
     if set(data) - {"normal_encoding", "colors", "mask_slots", "shader", "vertex_color_mask", "glass_suffix",
-                  "skin_suffix"}:
+                  "skin_suffix", "two_sided_suffix"}:
         raise ValueError("Unknown art/material.json fields")
     # True: the mesh carries COLOR_0 hide codes that other items' mask slots act on, as vanilla
     # trousers paint G = 20 under the boot line for footwear's Pants slot.
@@ -43,16 +44,23 @@ def settings(project: Path) -> dict:
         raise ValueError("vertex_color_mask must be true or false")
     # "glass_suffix": "_Lens": the meshes whose names end in it are glass, on their own Glass_BM/NM/PM textures.
     # "skin_suffix": "_Skin": the meshes whose names end in it are bare skin, on the body's own material.
-    for field, example in (("glass_suffix", "_Lens"), ("skin_suffix", "_Skin")):
+    # "two_sided_suffix": "_Skirt": the meshes whose names end in it draw both sides: the item's own material on
+    # CHAR_BASE_AlphaTest_2S: a single cloth layer whose inside can show. Not a mesh with its own lining a few mm inside:
+    # that draws outward too and fights the layer (the Sock Hop skirt and petticoat, test dress E, 2026-11-27).
+    for field, example in (("glass_suffix", "_Lens"), ("skin_suffix", "_Skin"), ("two_sided_suffix", "_Skirt")):
         data.setdefault(field, None)
         if data[field] is not None and (
                 not isinstance(data[field], str) or not re.fullmatch(r"_[A-Za-z0-9]+", data[field])):
             raise ValueError(f"{field} must be an underscore and letters or digits, like {example}")
-    if data["glass_suffix"] and data["glass_suffix"] == data["skin_suffix"]:
-        raise ValueError("glass_suffix and skin_suffix must differ")
+    suffixes = [data[f] for f in ("glass_suffix", "skin_suffix", "two_sided_suffix") if data[f]]
+    if len(set(suffixes)) != len(suffixes):
+        raise ValueError("glass_suffix, skin_suffix and two_sided_suffix must differ")
     data.setdefault("shader", "CHAR_BASE")
     if data["shader"] not in SHADERS:
         raise ValueError("shader must be one of: " + ", ".join(SHADERS))
+    if data["two_sided_suffix"] and data["shader"] != "CHAR_BASE_AlphaTest":
+        raise ValueError("two_sided_suffix needs shader CHAR_BASE_AlphaTest: its meshes take that material on its two-sided "
+                         "shader, CHAR_BASE_AlphaTest_2S, which discards the same pixels")
     data.setdefault("normal_encoding", "rg")
     data.setdefault("colors", {})
     data.setdefault("mask_slots", [])

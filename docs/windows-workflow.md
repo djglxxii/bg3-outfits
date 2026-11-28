@@ -522,7 +522,7 @@ contrast, than a preview that decodes the PNG as sRGB. Every approved outfit was
 builder: it would darken all of them. The user's comparison of the two previews with the game is still open.
 
 An optional `art/material.json` configures `shader`, `normal_encoding`, `colors`,
-`mask_slots`, `vertex_color_mask`, `glass_suffix` and `skin_suffix`. `vertex_color_mask: true` writes
+`mask_slots`, `vertex_color_mask`, `glass_suffix`, `skin_suffix` and `two_sided_suffix`. `vertex_color_mask: true` writes
 `SupportsVertexColorMask` True. Set it when the mesh carries COLOR_0 hide codes for
 other items to act on, such as G = 20 under the boot line for footwear's `Pants` slot
 ([garment hide regions](outfit-art-workflow.md#garment-hide-regions-pants)). The build
@@ -574,9 +574,27 @@ on HUM_F every triangle belongs to exactly one region (`feet` 150, `shins` 36, `
 `thighs` 185 in COLOR_0's green), so the cut is clean. Keep the outer edge's vertices, weights
 and normals, and don't split its edges: a midpoint there leaves the thigh's edge once the knee
 bends. Such a mesh is derived from Larian's, so its GLB stays out of Git. The builder knows
-HUM_F's material only (`SKIN_MATERIALS` in `bg3outfits/material.py`); it refuses another body,
+HUM_F's and TIF_F's materials (`SKIN_MATERIALS` in `bg3outfits/material.py`); it refuses another body,
 a suffix no mesh ends in, cloth skin and an item that is all skin. In game the Sock Hop test's
-lower leg "looks great" (the user, 1.0.0.1, on an elf); other bodies that use a HUM_F fit are unseen.
+lower leg "looks great" (the user, 1.0.0.1, on an elf).
+
+Tiefling Female wears the HUM_F fit but has a skin of her own, so a HUM_F fit with skin pieces
+also gets a tiefling visual (`SKIN_TWINS` in `bg3outfits/model.py`): the same GR2, meshes, cloth
+and masks, with the skin pieces on the tiefling body's material (`b3b205a0-...`), mapped to her
+race with a "no parent" entry. Without it her bare legs drew human skin (Sock Hop, reported by the
+user 2026-11-27). Her legs are within 1-5 mm of HUM_F's and carry the same hide regions, so the
+pieces aren't refitted. The Queen set (`qmdrss`) does the same; vanilla's tiefling underwear and
+its `_Twitch` variant share one GR2 so. Elves and half-elves draw the HUM_F body itself and need
+no twin.
+
+`two_sided_suffix` draws some meshes on both sides. With `"two_sided_suffix": "_Skirt"`, every mesh whose name ends in
+`_Skirt` draws on a copy of the item's material (its colours and maps) on `CHAR_BASE_AlphaTest_2S`; the item's own shader
+must be `CHAR_BASE_AlphaTest`, and the rest keep it. Use it on a single cloth layer whose inside can show (a skirt), when
+the item's other meshes stay one-sided. Never on a mesh that holds its own lining a few millimetres inside: the lining then
+draws outward too and fights the layer everywhere (the Sock Hop skirt with its petticoat, test dress E, 2026-11-27); drop
+the lining and paint what it showed onto the layer. The builder refuses a suffix no mesh ends in and an item whose meshes
+all end in it (give the item the two-sided shader instead). Whether the game's dyes reach the copy is checked in game
+(`docs/validation.md`, test dresses F and G).
 
 ## Build, inspect and deploy
 
@@ -689,7 +707,9 @@ Directions from Bagception's and More Hirelings' releases
 `C:\src\MoreHirelings\docs\publishing\modio-publishing-2.md`) and Larian's
 [publishing guide](https://docs.baldursgate3.game/Getting_Started%3A_Publishing_a_Mod).
 The listing copy lives with the project: `projects/dorothy/publishing/modio-listing.md`
-is a worked one. `python tools/build_listing_html.py <listing.md>` writes its full
+is a worked one. A new listing starts from `docs/modio-listing-template.md`: the Sock Hop
+page's format and voice, a general description with no caveats unless glaring (the user,
+2026-11-27). `projects/sock-hop/publishing/modio-listing.md` is the template filled in. `python tools/build_listing_html.py <listing.md>` writes its full
 description as HTML for mod.io's description field (`--check` reports a stale copy).
 
 **Before the Toolkit**

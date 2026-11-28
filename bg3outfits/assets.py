@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import copy
 import json
 import math
 import re
@@ -8,7 +9,7 @@ import uuid
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
-from .model import RACES, SLOTS
+from .model import RACES, SLOTS, SKIN_TWINS
 from .tools import TEXCONV, divine, run
 from .xmlio import save, node, attr, write
 from .material import (settings as material_settings, default_preset, SHADERS, shader_file,
@@ -238,6 +239,42 @@ def skin_objects(found_meshes: dict, suffix: str | None, body: str) -> dict[str,
     if len(skin) == len(found_meshes["objects"]):
         raise ValueError(f"{body}: every mesh is skin; the item needs an ordinary mesh too")
     return skin
+
+
+def skin_twins(project: Path, found: dict) -> dict[str, str]:
+    """{twin body: base body} of the skin twins (model.SKIN_TWINS) whose base body has a mesh, when the item has
+    bare-skin pieces: each gets its own visual (skin_twin)."""
+    if not material_settings(project)["skin_suffix"]:
+        return {}
+    return {twin: base for twin, (base, _) in SKIN_TWINS.items() if base in found and twin not in found}
+
+
+def skin_twin(visual: ET.Element, visual_id: str, name: str, skin: dict[str, str], twin: str) -> ET.Element:
+    """A copy of a fitted body's visual for a skin twin: the same GR2, meshes, cloth and masks, with its bare-skin meshes
+    (`skin`, ObjectID -> material) on the twin body's own skin material, as the Queen set gives tieflings."""
+    out = copy.deepcopy(visual)
+    for a in out.findall("attribute"):
+        a.set("value", {"ID": visual_id, "Name": name}.get(a.get("id"), a.get("value")))
+    for obj in out.findall("children/node[@id='Objects']"):
+        if obj.find("attribute[@id='ObjectID']").get("value") in skin:
+            obj.find("attribute[@id='MaterialID']").set("value", SKIN_MATERIALS[twin])
+    return out
+
+
+def two_sided_objects(found_meshes: dict, suffix: str | None, body: str) -> set[str]:
+    """The ObjectIDs of the meshes drawn on both sides: those whose mesh names end in the item's two_sided_suffix, and
+    their LODs. At least one, and never all of them (then the item's own shader would be the two-sided one). Cloth may be
+    two-sided; a proxy (named <mesh>_Proxy) is never drawn."""
+    if not suffix:
+        return set()
+    two = {object_id for (object_id, _), name in zip(found_meshes["objects"], found_meshes["names"])
+           if re.sub(r"_LOD\d+$", "", name).endswith(suffix)}
+    if not two:
+        raise ValueError(f"{body}: two_sided_suffix is {suffix} but no mesh name ends in it: "
+                         + ", ".join(found_meshes["names"]))
+    if len(two) == len(found_meshes["objects"]):
+        raise ValueError(f"{body}: every mesh is two-sided; give the item shader CHAR_BASE_AlphaTest_2S instead")
+    return two
 
 
 def add_objects(visual: ET.Element, objects: list[tuple[str, bool]], material_id: str,
@@ -470,13 +507,19 @@ def build_assets(project: Path, m: dict, src: Path, scratch: Path, found: dict) 
             attr(v, "ClothColliderResourceID", collider_id)
         glass = glass_objects(found_meshes, authored["glass_suffix"], body)
         glass_id = asset_uuid(m, "glass-material:" + body)
-        own = {object_id: glass_id for object_id in glass} | skin_objects(found_meshes, authored["skin_suffix"], body)
+        two_sided = two_sided_objects(found_meshes, authored["two_sided_suffix"], body)
+        two_sided_id = asset_uuid(m, "two-sided-material:" + body)
+        skin = skin_objects(found_meshes, authored["skin_suffix"], body)
+        own = {object_id: glass_id for object_id in glass} | {object_id: two_sided_id for object_id in two_sided} | skin
         add_objects(v, found_meshes["objects"], mat_id, own, found_meshes["lods"],
                     {found_meshes["objects"][i][0] for i in found_meshes["proxies"].values()})
         add_cloth(v, found_meshes["objects"], found_meshes["proxies"], cloth_tables(gltf, info.parent, found_meshes, body),
                   found_meshes["names"], cloth_params, body)
         for slot in authored["mask_slots"]:
             attr(node(v, "VertexColorMaskSlots"), "Object", slot)
+        for twin in [t for t, base in skin_twins(project, found).items() if base == body]:
+            visual_bank.find("children").append(
+                skin_twin(v, asset_uuid(m, "visual:" + twin), f"{twin}_ARM_{module}_Body", skin, twin))
         material = node(material_bank, "Resource")
         attr(material, "ID", mat_id)
         attr(material, "Name", label + "_Material", "LSString")
@@ -534,6 +577,12 @@ def build_assets(project: Path, m: dict, src: Path, scratch: Path, found: dict) 
             add_texture_parameter(target, kind, tex_id, group)
         for kind, fmt in FORMATS.items():
             add_texture(material, "", kind, fmt)
+        if two_sided:                  # the item's material, parameters and maps alike, on the two-sided shader
+            twin = copy.deepcopy(material)
+            for a in twin.findall("attribute"):
+                a.set("value", {"ID": two_sided_id, "Name": label + "_TwoSided_Material",
+                                "SourceFile": shader_file("CHAR_BASE_AlphaTest_2S")}.get(a.get("id"), a.get("value")))
+            material_bank.find("children").append(twin)
         if glass:
             glass_material = node(material_bank, "Resource")
             attr(glass_material, "ID", glass_id)

@@ -4,7 +4,8 @@ The steps and file facts are in `docs/windows-workflow.md`: "Custom inventory ic
 through the Larian Toolkit" and "Release on mod.io". This guide adds what Derethee's release
 and the two after it taught, the judgment calls and the user's standing rules. The worked examples are
 `projects/dorothy/icon-brief.md`, `projects/dorothy/thumbnail-brief.md` and
-`projects/dorothy/publishing/modio-listing.md`; the Y2K files of the same names are the latest.
+`projects/dorothy/publishing/modio-listing.md`; the Y2K files of the same names are the latest. A listing
+starts from `docs/modio-listing-template.md`; `projects/sock-hop/publishing/modio-listing.md` is it filled in (§2).
 
 ## 1. Art the user generates from a brief
 
@@ -176,8 +177,18 @@ brief: what to deliver, what to attach, a shared prompt, and the checks after ge
 - **Tags** claim only what was tested: races seen, and "Patch N Tested" only for the patch the
   release was tested on. The user's live pages carry Equipment **Other**, not Armor, and no "Patch 8 Tested"
   (read 2026-11-25): propose those.
-- **The listing file.** Copy Derethee's layout: Credit, Settings, Module metadata, Short
-  summary, Full description, Images, First release note, Release record and Review questions.
+- **Fill in the listing template,** `docs/modio-listing-template.md`. It has the Sock Hop page's format and voice
+  (the user, 2026-11-27: "make a note to keep descriptions to this format and style"; "change the voice to the Sock
+  Hop page"; "alternatively you can create a template"): a flavour heading and paragraph; "What's in the
+  <container>", one bullet per item; where the items come; "Good to know"; "Want another body type?"; Credits;
+  Requirements. Part 1 has the fields with Sock Hop's values and the rules for the voice.
+- **Describe; don't list caveats.** Leave out minor flaws and fit limits accepted in game: a leg brushing through
+  a skirt in a crouch, other clothes that may clip with the shoes, where one piece ends and the next begins. The
+  user, 2026-11-27: "Just give a general description and don't call out flaws unless they are glaring issues (which
+  we would have probably addressed before releasing)".
+- **The listing file.** The template's Part 2 is the whole file: Settings, Module metadata, Short summary, Full
+  description, Images, First release note, Release record and Review questions (Derethee's layout, less the Credit
+  section for an outfit with no design credit).
   `python tools/build_listing_html.py <listing.md>` writes the description HTML, and `--check`
   reports a stale copy. Put open decisions under Review questions, then record the user's answer
   quoted and dated.

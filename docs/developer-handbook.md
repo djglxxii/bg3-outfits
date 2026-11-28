@@ -49,6 +49,139 @@ links to them:
 
 ## Entries
 
+### 2026-11-27 · Working with the user · The Sock Hop page is the listing format; it doesn't list caveats
+The mod.io description is a general description of the outfit. Leave out minor flaws and fit limits that were accepted
+in game: a leg brushing through the skirt in a crouch, trousers from other clothes that may clip with the shoes, where
+one piece ends and the next begins. The user: "Just give a general description and don't call out flaws unless they are
+glaring issues (which we would have probably addressed before releasing)". Keep what a player needs to know: the slot and
+Armour Class, dyes, the fitted bodies and what the others wear, existing saves, a companion mod's own warning, the removal
+risk, and the request for other body types.
+Every outfit's description now follows the Sock Hop page's format and style (the user: "make a note to keep descriptions
+to this format and style"): a flavour heading and paragraph; "What's in the <container>" with one bullet per item (name,
+slot, a concrete description, the badge); where the items come; "Good to know" in short bold-led bullets; "Want another
+body type?"; Credits; Requirements.
+- Evidence: `projects/sock-hop/publishing/modio-listing.md`, "Full description", "Good to know" and review questions 4 and 5
+- Status: folded into `docs/modio-listing-template.md` (the user: "alternatively you can create a template"), the skill's
+  references/release.md §2 ("Fill in the listing template", "Describe; don't list caveats") and docs/windows-workflow.md,
+  "Release on mod.io" (2026-11-27)
+
+### 2026-11-27 · Bodies · A bare-skin piece needs the tiefling body's own material
+The game sends Tiefling Female to the Human Female fit (DefaultParent), so a HUM_F item's `_Skin` pieces reach tieflings
+drawn on the human body's material (`5e46e917`). The tiefling body has its own: `TIF_F_NKD_Body_A`, material
+`b3b205a0-3570-c06c-65a9-df9b95afc435`, the same `CHAR_Skin_Body` shader with its own virtual texture and its own
+`BaseColor_NonSkin`. The user reported the Sock Hop legs as "a problem" on tieflings. Her legs aren't the cause: on LOD0
+they are within 1-5 mm of HUM_F's (median about 1 mm), carry the same hide regions triangle for triangle (feet, shins, knees,
+Thighs), and the dress's thigh piece finds the same UVs on the tiefling body. Her feet differ (toe tips up to 22.6 mm past
+HUM_F's, 150 more triangles) and so does the seat (the tail). The Queen set (`qmdrss`) gives every item with a bare-skin
+piece a TIF_F visual of its own: the same garment meshes, the skin piece on the tiefling material, moved up to 1.7 mm
+(dress) or recut from the tiefling body where the foot shows (open heels). Items without skin (its gloves, headwear) leave
+tieflings on the human fit.
+- Evidence: `reference/game/banks/TieflingFemaleBody.lsx` and `HumanFemaleBody.lsx` (extracted from Shared,
+  `Characters/<Race>/[PAK]_Female_Body/_merged.lsf`); `reference/game/mods/qmdrss-lsx/` and `qmdrss-gltf/` (ignored);
+  `temp/sh/tif_legs.py`, `tif_codes.py`, `tif_skin_uv.py`, `qmd_tif.py` and `qmd_tif_mesh2.py` (ignored)
+- Status: open. The builder gives such fits a tiefling skin twin since 2026-11-27 (`SKIN_TWINS`, docs/windows-workflow.md);
+  Sock Hop 1.0.0.34 carries it and passed in game ("tiefling legs look good now")
+
+### 2026-11-27 · Materials · Under a skirt, colour what can poke through like the skirt
+What lies under a simulated skirt comes through it in crouches wherever the cloth is held near its skinned shape or the
+garment stands outside the leg colliders. Shrinking the garment doesn't help much: the skin under it comes through by about
+as much (Sock Hop: bloomers and bare thigh within a few mm of each other in the sneak, the pick-up and inspecting a corpse),
+and bare skin with the body's own weights comes through further behind. What a player sees is the colour. A white garment
+under a black skirt shows every poke; one on the skirt's own dye channel hides it, dyes included. Plan under-skirt layers
+in the skirt's colour unless the design needs otherwise, and measure skin and garment both before promising a fix.
+- Evidence: `docs/validation.md`, "Sock Hop dress: hands on humans and half-elves, test dresses B and C" (the crouch clip);
+  `temp/sh/front.py` (ignored)
+- Status: open. The user picked black bloomers; in game they "helped", and a rarer white patch at the side remains,
+  unexplained and accepted (K)
+
+### 2026-11-27 · Skinning · A white garment under held cloth needs room for every body's hip swing
+The Sock Hop skirt's brief white flash at the rear, on humans and half-elves only, was the bloomers coming 2.4 mm through
+the skirt's held (skinned, red 0) back at her left buttock in the human run. The bloomers sit 0.5 mm off the skin there and
+lean half on the thigh, and the human run swings the hip further than the elf's (which keeps 1.8 mm of room). Easing the
+held skirt out 6 mm over the seat (z 1.15 down, whole from 1.07) left 2.7 mm. Before blaming the cloth, measure every
+skinned piece under held cloth against the cloth's skinned shape in each body's own loops (`temp/sh/seat.py`). Check the
+left/right label against a bone (+x is her left in our GLBs); a mislabelled side hid this for a day. Removing the petticoat
+(test F) and easing below the seat (D, G) changed nothing: a test that moves the wrong place proves little.
+- Evidence: `docs/validation.md`, "Sock Hop dress: hands on humans and half-elves, test dresses B and C" (F and G in game,
+  H and I)
+- Status: open. H passed in game ("the roomier seat fixed the problem")
+
+### 2026-11-27 · Cloth · Don't draw a lining a few millimetres under a cloth layer
+Two surfaces a few millimetres apart fight at a distance (z-fighting): the depth buffer can't tell which is in front. The
+Sock Hop skirt carries its white petticoat in the same cloth mesh, wound inward and 1.5-8 mm under the black (median 3).
+One-sided, that draws cleanly (the flash turned out to be the bloomers). Made two-sided (test E), the petticoat drew outward
+too and white showed all over. So a mesh that holds its own lining stays one-sided; use `two_sided_suffix` only on a single
+layer, and paint what a lining would show onto the layer itself (the skirt's own lace band). The user saw it first
+("you're effectively trying to render two fabrics almost on top of each other").
+- Evidence: `docs/validation.md`, "Sock Hop dress: hands on humans and half-elves, test dresses B and C" (E, F and G)
+- Status: open
+
+### 2026-11-27 · Cloth · Held cloth must stand clear of the body's own capsules in every body's loops
+A partly held skirt (proxy red 0.25-0.66) that a body capsule reaches past is pushed out by the capsule and pulled back by
+the hold, and a fold of it can show its inside for a frame or two: a white flash of the Sock Hop petticoat at Shadowheart's
+rear-left, a third of the way down from the belt, in the human run only. The human loops push the left thigh's capsule up
+to 13 mm (run) and 19 mm (walk) past the rear's skinned shape there; the elf loops 7 and 4. Easing the skirt's back out
+15 mm below the seat brings the human loops to 1 and 7 mm. Measure the held and graded cloth against the body's capsules
+in each body's own loops, not only the free cloth, and give it the elf-like margin before grading the hold. Find a brief
+flash in the user's video by cropping the garment frame by frame into sheets and zooming in on what stands out; a
+pixel-difference search drowns in the camera's motion and the swinging lace.
+- Evidence: `docs/validation.md`, "Sock Hop dress: hands on humans and half-elves, test dresses B and C" (the video and
+  test dress D); `temp/sh/rearband.py` (ignored)
+- Status: open. D cleared the capsules but not the flash: the cause was the bloomers under the held seat (see "A white
+  garment under held cloth needs room for every body's hip swing"). Keep the capsule measurement for free cloth.
+
+### 2026-11-27 · Cloth · A collider pushes cloth one way; size it by the room to the body's capsules
+A cloth collider pushes each particle out of itself the shortest way, and the cloth never pushes back. Once a hand's
+centre passes the cloth, the shortest way is the far side: the cloth jumps over the hand, and the hand is inside the dress
+(the user saw exactly this on the Sock Hop dress). No cloth parameter makes the cloth a one-sided wall; `EnableCCD` showed
+nothing (test dress C). Two levers remain. A bigger sphere makes the hand go deeper before its centre crosses, but only up
+to the room the body's own capsules leave: HUM_F's leg capsules stand far enough out that a hanging hand's fingertip
+sphere has 15-23 mm at rest (wrist 56, hand 66), and a sphere past that pinches the cloth against the leg. And the cloth
+must be free where the hands hit it: held or graded cloth can't get out of the way at any size. Measure where each body's
+loops bring the hands into the cloth, and how free the cloth is there, before sizing the hands or grading the hold.
+- Evidence: `docs/validation.md`, "Sock Hop dress: hands on humans and half-elves, test dresses B and C"; `temp/sh/room.py`,
+  `temp/sh/hands.py` (ignored)
+- Status: open (B2/C2 in game)
+
+### 2026-11-27 · Cloth · The human loops bring the hands into a wide skirt faster than the elf's
+After the human run showed hands inside the Sock Hop skirt on a half-elf ("we're back to that issue"), the hand colliders
+were measured against the skinned skirt proxy in each loop: the deepest reach into the skirt's shape, the share of frames
+touching, and the most the sphere moves into it in one 1/30 s frame [measured]. Run: human 41/38 mm, 30-33%, 62-75 mm a
+frame; elf 2 mm/none, 0-4%, 20-33. Walk: human 113/125 mm, 31%, 88-95 mm a frame; elf 95/127 mm, 54-64%, 50-67. Idle: both
+55-110 mm deep in every frame, at 3-6 mm a frame. Depth alone isn't the fault: the elf's walk and both idles reach deeper and
+passed in game, and the user's screenshot shows the resting hands outside the skirt, which bends in around them. What only
+the human loops have is speed: their hands come in 1.5-3x as fast, two to three sphere radii a frame. A capsule moving that
+far between solver steps can pass particles through to the inside, and the idle then holds the hands in there. Measure
+entry speed, not only depth, on every body's own loops. Larian's 452 cloth sets never turn on `EnableCCD` (continuous
+collision) and use `SolverFrequency` 30 (four 40), so neither is proven in game.
+- Evidence: `temp/sh/hands.py` (ignored); `reference/game/HumanArmor.lsx`; the A/B in `docs/validation.md`, "Sock Hop
+  dress: hands on humans and half-elves, test dresses B and C"
+- Status: open (in game: which of B or C, if either, keeps the hands out)
+
+### 2026-11-27 · Items · Every body garment hides the underwear set; the Sock Hop dress missed it
+The user saw underwear clipping through the Sock Hop dress and asked whether clothing can hide it. It can: a visual's
+`VertexColorMaskSlots` hide those regions of the underwear and body, as vanilla does (Shadowheart's camp top masks
+`Underwear_Bra` and `Nipple Covers`; her leggings the underwear set). Derethee, Aerobics, Y2K's tee and jeans and Primal
+Furs list them in `art/material.json` `mask_slots`; the dress kept the rough test's `Thighs` alone. It now lists `Thighs` and
+the six: `Underwear_Bra`, `Nipple Covers`, `Underwear_Panties`, `Underwear_Panties_Tail`, `Private_Parts`, `ModestyLeaf`.
+Mask each region the garment covers, at stage 1, and check the list again when a rough test becomes the real item.
+- Evidence: `projects/*/art/material.json`; `docs/third-party-mod-study.md` (mask slots seen; Shadowheart's camp clothes)
+- Status: open (in game on test dresses B and C)
+
+### 2026-11-27 · Skinning · Half-elves and humans move with the human animations; elves have their own
+On Body Type 1 every race wears the same HUM_F body and the same item mesh, but not the same animations. Elves have their
+own locomotion set (81 `ELF_F_Rig_*_LOCO_*` files, `ELF_F_Rig_DFLT_LOCO_Run_F_Peace_01` among them); half-elves have none
+(no locomotion file on a half-elf rig) and move with `HUM_F_Rig`'s, as humans do. Shadowheart is a half-elf, so she runs
+with the human run. Posing the HUM_F body in both sets and measuring its rear-left buttock and upper thigh in the pelvis's
+frame, against rest [measured]: run, human 24 mm further back on the left and 19 on the right, elf 10 and 9; walk, human
+41 and 19, elf 1 and 0.5; sprint, elf 29 on the left, human none. Thigh extension in the run: human 22° left, 20° right;
+elf 18° and 17°. The user's test character is an elf, so in-game checks on her never saw the human run, which pushes the
+skirt's rear-left harder; the Sock Hop skirt's lining showed a small clip there on Shadowheart (2026-11-27). The offline
+pose checks use HUM_F's loops. Check in game on an elf and on a human or half-elf.
+- Evidence: `reference/game/Models.listing.txt` (the rigs' LOCO files); `reference/game/anims/ELF_F_Rig_DFLT_LOCO_*`
+  extracted 2026-11-27; the numbers from `tools/anim_poses.py` with linear skinning of `HUM_F_NKD_Body_A.gltf`
+- Status: open
+
 ### 2026-11-27 · Character renders · Use garment renders when a turnaround has one screenshot
 
 Sock Hop had one front screenshot of Serelith. Three orthographic renders of the dressed workbench
@@ -63,6 +196,14 @@ The first Sock Hop cover borrowed Derethee's tent, lantern and chest placement a
 A pass confined to the campsite gave Sock Hop its own arrangement. A later retouch of the leader line
 duplicated its gold pin on the standalone dress, so check both depictions after editing a detail on one.
 - Evidence: [Sock Hop thumbnail brief](../projects/sock-hop/thumbnail-brief.md#the-brief-send-this-part), [final cover](../projects/sock-hop/art/modio/SockHopOutfit-items-1920x1080.png)
+- Status: open
+
+### 2026-11-27 · Toolkit and release · Let the pose screenshot resolve directional wording
+
+The revised Sock Hop brief says Shadowheart looks toward the left of the picture. In the supplied screenshot she turns
+toward the picture's right, with her bent arm also on that side. The user asked to keep her pose and expression, so the
+image prompt follows the screenshot's orientation and keeps her unmirrored.
+- Evidence: [Shadowheart screenshot sheet](../projects/sock-hop/review/thumbnail-character.png), [pose brief](../projects/sock-hop/thumbnail-brief.md#the-brief-send-this-part)
 - Status: open
 
 ### 2026-11-27 · Toolkit and release · Credit appearance mods from the files, not from memory
