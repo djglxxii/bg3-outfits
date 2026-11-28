@@ -4,8 +4,8 @@ The evidence is in `docs/third-party-mod-study.md`: six Toolkit-built paks the u
 measured on 2026-11-15. This file turns those findings into practice. Part 1 works with today's
 builder. Part 2 needs builder work first: don't promise it, but use it when planning.
 
-None of this has been tested in game by this repo yet. Treat it as the starting choice, and record
-the in-game result in `docs/validation.md`.
+Parts of it have since been tested in game here, and those lines say so. Treat the rest as the
+starting choice, and record the in-game result in `docs/validation.md`.
 
 ## Contents
 
@@ -23,7 +23,8 @@ the in-game result in `docs/validation.md`.
 - **Shader choice.** The best mods use a two-sided alpha-test shader even for opaque cloth. A skirt,
   sleeve, collar or hood whose inside the camera can see should use `CHAR_BASE_AlphaTest_2S` in
   `art/material.json`, which the builder already supports. Then keep BM alpha solid wherever
-  the cloth is opaque. Single-sided `CHAR_BASE` suits only closed, skin-tight garments.
+  the cloth is opaque. Single-sided `CHAR_BASE` suits only closed, skin-tight garments. A mesh that holds
+  its own lining a few millimetres inside is the exception: it stays one-sided (`cloth.md` §5).
 - **Bodies.** A garment for several bodies works best as one topology, refitted to each body with
   its UVs intact. That is how qmdrss fits 12 bodies. One shared `art/textures/BM.png` (and NM, PM,
   MSK) then serves every body. This repo's method for it is `other-bodies.md` (Derethee, Body Type 1
@@ -60,6 +61,9 @@ the in-game result in `docs/validation.md`.
   | Buckle or plate on the chest | `Chest_M` |
   | Buckle or plate on the belly | `Spine1_M` |
 
+  A heel on a reshaped lower leg is the exception: Serenity and Queen's Garments bind shoe and leg to
+  `Knee_*` alone, and the Sock Hop Mary Janes take their leg piece's 80% shin and 20% foot (`footwear.md` §4).
+
   Cloth around a rigid part still blends, so the seam between the two needs smoothing.
 
 ### Textures
@@ -90,13 +94,13 @@ builder regenerates it.
 | Pattern | What the mods do | What the builder would need |
 |---|---|---|
 | Race map for bodies you didn't fit | Copy the parent template's whole `Equipment > Visuals` map (and `ParentRace`), replacing only the fitted races | Built: the builder reads the parent's map from `reference/game/RootTemplates.lsx` and writes it with the fitted entries swapped (merged 2026-11-20). Working in game since Derethee 1.0.0.26: elf, tiefling and half-elf females wear the HUM_F mesh through `DefaultParent`, other bodies the vanilla camp clothes |
-| Several meshes per item | One GR2, several meshes, each with its own material and texture set (body + pants, shoe + skin piece). Serenity instead lists several visual resources per race in the root template, each one GR2 with one mesh | Built 2026-11-19 for meshes sharing one material: one `Objects` entry each, `<gr2>.<mesh>.<index>`. Built 2026-11-24 for one second material, see-through glass, on the meshes named by `glass_suffix` (Y2K's lenses, working in game since 1.0.0.6). Still needed: any other material and texture set per mesh, or one visual per piece listed per race |
+| Several meshes per item | One GR2, several meshes, each with its own material and texture set (body + pants, shoe + skin piece). Serenity instead lists several visual resources per race in the root template, each one GR2 with one mesh | Built 2026-11-19 for meshes sharing one material: one `Objects` entry each, `<gr2>.<mesh>.<index>`. Built 2026-11-24 for one second material, see-through glass, on the meshes named by `glass_suffix` (Y2K's lenses, working in game since 1.0.0.6). Built 2026-11-25 for bare skin on the body's own material (`skin_suffix`). Still needed: any other material and texture set per mesh, or one visual per piece listed per race |
 | Distance versions (LODs) | Nearly all vanilla clothes: 1–4 further levels, most halving from 6–15 m. The studied mods ship none, or copies (§3) | Built 2026-11-25: the builder takes a mesh file with LOD meshes in the vanilla form, and `tools/make_lods.py` makes them (`docs/windows-workflow.md`, "Distance versions (LODs)"). Right in game on Y2K 1.0.0.20; whether the game switches levels on a mod's visual isn't proven |
 | Hiding another garment under boots | Vanilla trousers paint `COLOR_0` G = 20 under the boot line and set `SupportsVertexColorMask` True; footwear masks `Pants` (art workflow, garment hide regions) | Built on 2026-11-16: `"vertex_color_mask": true` in `art/material.json`, plus an export with `COLOR_0` (`tools/export_dorothy.py`). The in-game result is in `docs/validation.md` (Dorothy mask test) |
-| Skin pieces under footwear and gloves | Mask `feet`/`shins`/`knees` (or `hands`/`wrists`) and draw a trimmed copy of the vanilla limb with the vanilla skin material (HUM_F `5e46e917-0c94-44ae-a41e-96428aa5ea32`; Larian's `BarbarianMagical_B_Gloves` does the same) | Cut the piece at build time from the local body extract. It is Larian geometry, so it must never be committed. Look up the skin material for each body in `reference/game/` |
+| Skin pieces under footwear and gloves | Mask `feet`/`shins`/`knees` (or `hands`/`wrists`) and draw a trimmed copy of the vanilla limb with the vanilla skin material (HUM_F `5e46e917-0c94-44ae-a41e-96428aa5ea32`; Larian's `BarbarianMagical_B_Gloves` does the same) | Built 2026-11-25: meshes named by `skin_suffix` draw on the body's own skin material, cut at build time from the local extract (`docs/windows-workflow.md`, "skin_suffix"); a tiefling skin twin since 2026-11-27. Working in game: Sock Hop's lower legs (1.0.0.1), thigh (1.0.0.13) and tieflings' legs (1.0.0.34). Gloves untested |
 | Forced dye preset | `MaterialPresets "02 Colour"` with `ForcePresetValues=True`, plus `Custom=True` overrides | A switch in `material.py:assign_preset`. Neon's colours show with `False` today |
 | Custom inventory icons | Tooltip and controller icon DDS, a 512 BC3 atlas, `GUI/<atlas>.lsx`, `GUI/metadata.lsf` | Built 2026-11-20 from one PNG in `art/icon/`, in Bagception's layout with a 64 px sheet per item (a second cell for its container's icon, from `art/container-icon/`) and the `metadata.lsf` above (`docs/windows-workflow.md`, "Custom inventory icons"). Working in game since Derethee 1.0.0.26 |
-| Cloth physics | `Cloth` flag, `COLOR_0` red as cloth weight (0 pinned, 255 free; qmdrss grades it down the skirt, the Deathstalker paints 0 or 255 only), `<mesh>_1` proxies and `ClothProxyMapping` `<gr2>.<mesh>.<index>` (qmdrss); or no proxy, the mapping naming the cloth mesh itself, the physics template inherited from `ARM_Camp_Body` (Deathstalker) | Built 2026-11-19 in the Deathstalker's form; swings in game (Dorothy 1.0.0.8, `docs/validation.md`). Own cloth colliders (`art/cloth_collider.json`) since Dorothy 1.0.0.10: the arm capsules work in game. The HUM_F body's leg capsules act on a mod's cloth too (1.0.0.11), so thigh-hugging parts ship skinned (1.0.0.12). None of the studied mods ships any colliders. The universal-modder note's mapping form disagrees with what qmdrss ships |
+| Cloth physics | `Cloth` flag, `COLOR_0` red as cloth weight (0 pinned, 255 free; qmdrss grades it down the skirt, the Deathstalker paints 0 or 255 only), `<mesh>_1` proxies and `ClothProxyMapping` `<gr2>.<mesh>.<index>` (qmdrss); or no proxy, the mapping naming the cloth mesh itself, the physics template inherited from `ARM_Camp_Body` (Deathstalker) | Built 2026-11-19 in the Deathstalker's form, swinging in game (Dorothy 1.0.0.8, `docs/validation.md`); `ClothParams` (`art/cloth.json`) and proxies with their `ClosestVertices` tables since 2026-11-25 (Sock Hop 1.0.0.1, 1.0.0.15; `cloth.md`). Own cloth colliders (`art/cloth_collider.json`) since Dorothy 1.0.0.10: the arm capsules work in game. The HUM_F body's leg capsules act on a mod's cloth too (1.0.0.11), so thigh-hugging parts ship skinned (1.0.0.12). None of the studied mods ships any colliders. The universal-modder note's mapping form disagrees with what qmdrss ships |
 | Dropped-item look | Its own `VisualTemplate` and `PhysicsTemplate` (qmdrss) | The builder keeps the parent's folded-clothes visual on purpose (`generate.py:96`) |
 
 ## 3. Don't copy

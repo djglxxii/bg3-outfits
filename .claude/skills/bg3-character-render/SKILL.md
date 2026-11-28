@@ -46,7 +46,8 @@ record, and don't present it as a screenshot.
   ignored `reference/game/` (`companion-promo/`, `serelith/`, `save-inspection/`). Nothing extracted
   goes into Git; finished images go to `projects/<slug>/art/promo/`.
 - **Other authors' assets.** A player character often wears mod heads or hair (Serelith: Elven Head
-  Pack, Tav's Hair Salon). Before an image with them is published, tell the user and credit those mods.
+  Pack, Tav's Hair Salon). Before an image with them is published, tell the user and credit those mods, by the
+  name and author in each mod's own files (the outfit skill's `references/release.md` §2).
 - **Record provenance.** Write `provenance.json` beside the scene: source paths and hashes for the
   outfit files, the extracted assets and their packages, the pose and its time, the renderer and
   samples, the limitations, and what was checked.

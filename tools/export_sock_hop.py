@@ -44,8 +44,8 @@ section 4). The workbench is never saved.
   AnimDriveSpringForce changed, so the stiffness can be weighed in game against the hands (in the game's idle they hang 9-14 cm
   inside the skirt's drawn width, and spring 500 holds it there; scratchpad hands_vs_skirt.py, 2026-11-25).
 - **The proxy's paint is graded** (the drawn skirt keeps 0 or 1): red grows from GRADE_START at the first free row to 1 GRADE
-  below it, as the game's skirt proxies are painted (free from z 1.08, half at 1.0, wholly
-  from 0.87; the drawn mesh starts where the proxy's red is about a quarter: docs/developer-handbook.md, "102 proxies"). The drawn
+  below it, as the game's skirt proxies are painted (free from z 1.08, half at 1.0, wholly from 0.87; the drawn mesh starts
+  where the proxy's red is about a quarter: .claude/skills/bg3-outfit-blender/references/cloth.md §4). The drawn
   skirt keeps 0 or 1. On 1.0.0.16 the user saw the held edge in the run ("you can clearly see where the dress is stationary and
   where it transitions to being fluid", 2026-11-26); the held part can't end higher, so this fades the simulation in under it.
   The A/B in 1.0.0.17 (the user: "Test Dress B is much better. its less noticeable") made it the dress's own; of 12, 20 and 30 cm
@@ -121,7 +121,8 @@ GRADE = (0.12, 0.30)            # m, in front and behind: the proxy's red reache
                                 # There is still some slight clipping but its good enouhg. regular running movement looks natural"
 FRONT_DEG, REAR_DEG = 60, 120  # a front/rear grade: the front's length to 60 degrees from straight ahead, the rear's from 120 [mine]
 PROXY = {"Skirt": 79}           # a drawn cloth mesh's suffix: the SH_Region of the faces its proxy keeps (the skirt's outside)
-# B9 blue (tools/create_sock_hop_test.py CLOTH["sock-hop-test-d"], 1.0.0.10): picked in game
+# B9 blue's settings (tools/create_sock_hop_test.py CLOTH["sock-hop-test-d"], picked in game on 1.0.0.10), with the spring
+# at 100 since 1.0.0.13: at 500 the drawn shape held through the idle hands (references/cloth.md, "Settings")
 CLOTH_SETTINGS = {"AnimDriveSpringForce": 100, "StiffnessFrequency": 100, "Damping": [0.10] * 3, "LinearStiffness": 5,
                   "AnimDriveDampingForce": 500}
 main = bpy.context.window.scene

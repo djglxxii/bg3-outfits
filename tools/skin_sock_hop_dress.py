@@ -9,8 +9,9 @@ Method: references/skinning.md of the bg3-outfit-blender skill, on skinlib. What
 was (tools/create_sock_hop_test.py; docs/validation.md, Sock Hop 1.0.0.1-1.0.0.10):
 - SH_Skirt (and its inside, the petticoat, on the same places) hangs as B1 did (`hang`): the skin's weights, blurred over 2 cm
   (`near`, the thighs' share given to the pelvis), over the held part and the waistband; under the held edge they blend over
-  8 cm to the pelvis, with 30% of the thighs by the hem. With AnimDriveSpringForce 500 the cloth is driven toward this shape,
-  so it is the skirt the user picked ("B9 Blue is it").
+  8 cm to the pelvis, with 30% of the thighs by the hem. The anim drive pulls the cloth toward this shape, so it is the skirt
+  the user picked: B1's, at AnimDriveSpringForce 500 in the rough test ("B9 Blue is it"), and 100 on the dress, where at 500
+  the idle hands sank into the skirt (1.0.0.11-1.0.0.13; projects/sock-hop-dress/art/cloth.json).
 - SH_Belt takes `near` too, so it bends as the waistband under it does (the test's belt). SH_Buckle (frame, bar and prong) is
   rigid on those weights at its centre, and what lies under it at the waist (the belt, the waistband and the top's hem) blends
   to them within BUCKLE_BLEND of its centre (the Aerobics buckle's rule).

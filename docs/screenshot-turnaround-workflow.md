@@ -37,6 +37,20 @@ For a new outfit, use these capture guidelines:
 - Capture extra close-ups if important construction is too small to read. Explain
   which view each close-up supplements, keeping the four main references first.
 
+**Only one screenshot.** When the user supplies a single view (Sock Hop had one
+front screenshot), give the generator the missing sides from the real garment:
+orthographic renders of the finished pieces from the workbench, without the body,
+from the left, the back and the right, at the default dyes. They carried what the
+screenshot couldn't: the rear neckline, the heel's shape and where the appliqué
+leaves view. The workbench is mirror-handed, so flip the renders (`render`'s `flip`
+in the outfit skill's `scripts/iconref.py`) before naming their direction, or the
+appliqué lands in the wrong profile. In the prompt, the screenshot is the authority
+on the person and the fit, the renders on the garment's shape and sides, and no
+garment floats alone in the sheet. Her profiles and back are then reconstructed;
+say so in the saved prompt
+(`projects/sock-hop/art/promo/SockHopOutfit-360-Tpose-prompt.txt`; the render
+script is the ignored `temp/sock-hop/turnaround/render-references.py`).
+
 The original four files are 3840 × 2160 PNGs. Supply them in this order, which
 matches the original prompt rather than their filename order:
 

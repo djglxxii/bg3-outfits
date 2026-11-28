@@ -24,7 +24,10 @@ brief: what to deliver, what to attach, a shared prompt, and the checks after ge
   frame, slot square, floor, shadow or body. Look at each one at 64 px: the items of a set must
   differ by silhouette and colour alone. A set that is all one colour differs by silhouette, and the
   container by colour: the Aerobics items are all pale pink and white, so the brief gave the bag
-  pink's complement.
+  pink's complement. Measure the 90–95% fill on the pixels the build keeps, alpha 16 and up (`HAZE` in
+  `bg3outfits/icons.py`). Generated art leaves faint haze toward the canvas edge (about 4,000 pixels of alpha 1–15
+  in each Sock Hop icon [measured]), so bounds taken above alpha 0 read as a full square. The Sock Hop finals fill
+  92–94% (`projects/sock-hop/review/icon-validation.md`).
 - **Pieces that sit apart on the body.** An icon reference renders the item in the place it's worn,
   which works for one garment or a pair of shoes. A headband and two wristbands sit 1.2 m apart: the
   render is mostly empty and reads as dots at 64 px. Arrange such a set as it would be shown for
@@ -39,6 +42,14 @@ brief: what to deliver, what to attach, a shared prompt, and the checks after ge
   one item posed (a tee's sleeves hang with `arms-down-20`), see-through lenses, a world light for polished
   metal, the flip for the mirror-handed workbench with the key light still upper left, part of a tall
   subject (`zrange`), and the metadata strip with a 64 px copy. A new outfit's script is arrangement only.
+  Before rendering, drop the faces the game culls from outside, such as a lining made of the skirt's faces wound
+  inward: Cycles draws both sides, and the first Sock Hop dress reference showed its skirt in white blocks
+  (`drop_petticoat` in `tools/render_sock_hop_icon_refs.py`; the pose renders leave it out the same way unless given
+  `petticoat=1`, `tools/render_sock_hop_poses.py`). Check every one-sided shader trick before an icon render.
+- **Colours in a brief are the maps' at the default dye.** Read them off the item in the icon's own view: the albedo
+  through an emission shader, no lights, exposure 0. Take the median of each part over its light areas only, since the
+  AO is baked into the albedo. The Sock Hop subject lines came from such a render (`projects/sock-hop/icon-brief.md`,
+  "Subject lines"); highlights will paint lighter. The thumbnail brief takes its colours from the icon brief.
 - **Container icon.** A `loot.json` container can have its own icon in `art/container-icon/`,
   with the same rules. Derethee's is a wicker picnic basket with the outfit draped over it.
   **Sketch it before writing its brief.** The user names an object or sends a photo. A five-minute layout
@@ -70,6 +81,11 @@ brief: what to deliver, what to attach, a shared prompt, and the checks after ge
   neck enlarged, the game's button prompts covered and the originals untouched
   (`projects/y2k/review/thumbnail-character.png`). Use the screenshots, not a redrawn turnaround sheet: Y2K's sheet
   lost the chain's twist, drew the round button as a diamond and dropped most of the stitching.
+  Describe her pose from that file, never from memory: name each direction in the picture's frame and check it
+  against the pixels. When the user wants the pose kept, the file decides and the words only point at it, and the
+  brief proposes no change to her look (the user, 2026-11-27: "just keep the same pose and face expression"). The
+  Sock Hop brief said she looks to the picture's left; the screenshot shows the right, and the prompt followed the
+  screenshot (`projects/sock-hop/review/thumbnail-character.png`; the brief is corrected).
 - **Check the lettering letter by letter.** Zoom in on every wrapped label and on the title beside its border:
   Y2K's spelling was right, and a "g" ran into the capital on the next line and the title's "f" into the
   border. Such a flaw doesn't need a new image. Move the line over a clean plate of its background, in a copy
@@ -80,12 +96,18 @@ brief: what to deliver, what to attach, a shared prompt, and the checks after ge
   real meshes and the texture script's dye mix, so it can't invent pieces the way a generated image
   can; still check the dyes are the defaults the listing describes. It shows Larian characters: use
   it as the image, never as an attachment to an image-model brief. Credit any other author's head or
-  hair mod it shows.
+  hair mod it shows, by the name and author in that mod's own files (§2).
+- **What a thumbnail borrows.** Set the image beside the style reference. The reference gives the frame, panels and
+  lettering; anything else in the same place is copied. Sock Hop's first cover took Derethee's tent, lantern and chest
+  where Derethee has them, and a second pass confined to the backdrop gave it its own. After any retouch, check every
+  depiction of that item: a retouch of the leader line on the character put a second gold pin on the dress panel.
 - **After generating.** Check the pixels, not the prompt: the generator returned 1254 × 1254 RGBA for a 1024
-  request (Y2K's four icons again), and one icon's corners came back at alpha 14 and 5. Clear alpha below 16, as
-  the icon builder does, and resize on premultiplied alpha. Then check every piece against the real outfit,
-  counts included (six buttons, the stocking bows, the boot soles). An image of a different outfit misleads the
-  people who download it. Keep only the final PNG in the repo; drafts go in the untracked `art/promo/`.
+  request (Y2K's four icons again, and Sock Hop's dress and shoes), and one icon's corners came back at alpha 14
+  and 5. Clear alpha below 16, as the icon builder does, and resize on premultiplied alpha. Measure the framing at
+  that cutoff, and save the 1024 master as the brief asks (8-bit RGBA, sRGB; the build reads the bytes as sRGB
+  either way). Then check every piece against the real outfit, counts included (six buttons, the stocking bows, the
+  boot soles). An image of a different outfit misleads the people who download it. Keep only the final PNG in the
+  repo; drafts go in the untracked `art/promo/`.
 - **Hidden text.** Image-model PNGs can carry their prompt in a text chunk or content credentials
   (C2PA, a `caBX` chunk). Derethee's cover, gallery image and bag-icon source each held a
   `Generation` chunk; three turnaround sheets held C2PA. Strip every image as it arrives, without
@@ -153,7 +175,9 @@ brief: what to deliver, what to attach, a shared prompt, and the checks after ge
   - Dragonborn women don't get it: the camp maps give Dragonborn Female its own vanilla visual
     and a `ParentRace` of none.
 
-  In game (Derethee 1.1.0.3), Karlach and a Body Type 3 drow wore it well. A female half-orc reaches
+  In game (Derethee 1.1.0.3), Karlach and a drow wore it well. The user called the drow "a dark elf BT2", this
+  repo's name for the strong body at the time, so she was most likely Body Type 3 [mine]; that isn't confirmed
+  (`projects/dorothy/publishing/modio-listing.md`, review question 1). A female half-orc reaches
   it through `DefaultParent` too, and it clips badly, because her body isn't Human Strong Female's: leave
   half-orcs out of the listing and tags unless she has her own mesh (Derethee's does, 1.1.0.23). Lae'zel
   (githyanki) keeps the vanilla camp clothes. Lookup tip: in `EquipmentRaces.lsx` a race's id
@@ -162,6 +186,14 @@ brief: what to deliver, what to attach, a shared prompt, and the checks after ge
 - **Credit the design's creator** in four places: the summary, the description's opening
   paragraph, a Credits section with a link, and the Mod Manager text. Keep the credit in every
   update.
+- **Credit other authors' mods from their own files.** When the pictures show another author's head or hair (the
+  user's own character), take each mod's name, author and link from the installed mod: the profile's
+  `ModuleShortDesc` gives the folder and the mod.io ID (`PublishHandle`), and the pak's own `meta.lsx` gives `Author`
+  (`Divine.exe -g bg3 -a extract-package -s <pak> -d <dir> -x "*/meta.lsx"` extracts that file alone). A web search
+  found one of Serelith's two mods. mod.io builds its lists by script, so a plain fetch can't read them; the built-in
+  browser's search found the other. One line under Credits names both and says neither is needed
+  (`projects/y2k/publishing/modio-listing.md`, "Credits" and review question 4). Leave it out when the pictures show
+  no such mod: Sock Hop's Shadowheart (the user, 2026-11-27: "drop the credit line for this page").
 - **The Mod Manager description** is the manifest's `description` (`bundle.json` for a bundle).
   Make it the mod.io summary word for word, at most 250 characters. Count it when you write it. Y2K's had
   251, which showed only after the first sync, so the build and the sync were done twice. A bundle's build

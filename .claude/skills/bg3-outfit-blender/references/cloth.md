@@ -1,0 +1,243 @@
+# Cloth: parts the game simulates
+
+How to plan, build and test a garment part that the game's cloth simulation moves: ribbon tails, loose panels and full
+skirts. Read it at stage 1 for anything that should swing, and again at stages 4, 7 and 9. The facts (the Cloth flag,
+`COLOR_0` paint, `ClothParams`, proxies and their tables, the colliders) are in `docs/windows-workflow.md`, "Fit and
+skin original art", "Cloth settings and proxies" and "Cloth colliders". What each build did in game is in
+`docs/validation.md`. A version number without an outfit's name is the Sock Hop Outfit's.
+
+Worked examples:
+- Dorothy's bow tails (tails on the shoulders and thighs; Derethee 1.0.0.8–1.0.0.12): `tools/export_dorothy.py`,
+  `tools/fit_dorothy_colliders.py`, `tools/preview_dorothy_cloth.py`, `tools/bake_dorothy_thigh_tails.py`.
+- The Sock Hop skirt (a full skirt with a lining, on a proxy; Sock Hop 1.0.0.1–1.0.0.34): the rough test
+  `tools/create_sock_hop_test.py` (`full_skirt`, `hang`, `toward_thigh`), `tools/create_sock_hop_skirt.py`,
+  `tools/skin_sock_hop_dress.py`, `tools/export_sock_hop.py` (`GRADE`, `PROXY`, `PETTICOAT_INSET`, `REAR_EASE`),
+  `tools/cloth_cover.py` and `tools/cloth_colliders.py`.
+
+Contents: 1. What swings · 2. Planning a full skirt · 3. The held part · 4. Paint · 5. Proxies and linings · 6. Settings ·
+7. Colliders · 8. What lies under the cloth · 9. Checks before a build · 10. Offline previews · 11. In game · 12. Tails
+and ribbons
+
+## 1. What swings
+
+- **A part can be cloth only where its free part rests outside the body's own colliders.** The body's set acts on a
+  mod's cloth whatever the visual ships, and the game pushes every simulated vertex out to its surface.
+- Narrow parts that hang within a few centimetres of the thigh ship skinned, in the shape a cloth drop gives them (§12).
+  HUM_F's leg capsules stand 4–6 cm off the thigh and threw Dorothy's tails out into an L (Derethee 1.0.0.10–1.0.0.11).
+- A full skirt that stands off the legs all round can be cloth. The Sock Hop skirt, simulated, moved "perfect and
+  natural" (the user, 1.0.0.1) and shipped so.
+- Whether a body has cloth is its own choice (`other-bodies.md` §7).
+- An item with a cloth mesh gets no distance versions: the builder refuses them, so its triangles draw at every
+  distance. Count that in the plan.
+
+## 2. Planning a full skirt
+
+- **Measure it against the idle hands and the sprint knee before the plan,** with a block-out posed in the game's loops,
+  as for wide trousers (`trousers.md` §1). In HUM_F's standing idle the fingers hang at x 0.257–0.287, z 0.84 [measured].
+  The Sock Hop sheet's skirt is 690 mm wide there: its edge runs from 78 mm outside one hand to 12 mm inside the other,
+  and in game the idle hands sat inside it (1.0.0.11, 1.0.0.32). The hands decide how wide a skirt can be and how stiff
+  its cloth (§6). In the sprint a knee comes 0.45 m forward [measured].
+- **Simulate the skirt at its drawn resolution.** Give its roundness enough columns: 56 showed as corners at the hem
+  (1.0.0.3); 84 shipped. Three dense skirts moved by a coarse proxy clipped where the skirt simulated as drawn didn't
+  (1.0.0.3), and why isn't known. The Sock Hop skirt ships on a proxy made of its own outside, one particle per drawn row
+  (§5).
+- **Settle a new kind of cloth with a rough test first:** one block-out drawn several ways in one bag, each its own
+  colour, so a screenshot names it (§11). Sock Hop 1.0.0.1's five skirts answered which motion the user wanted in one
+  look.
+
+## 3. The held part
+
+- **End the held part where the skirt's own shape clears the body's colliders, and no higher.** The game simulates the
+  red vertices and two triangle rings round them, and its colliders push all of them out. So every vertex within two
+  rings of a red one must lie outside the colliders at rest, or the cloth juts out under the waist: a shelf on Sock Hop
+  1.0.0.3, a "bustle" on 1.0.0.4. Find the edge per column. On HUM_F a full skirt from the waist clears them only below
+  z 1.00–1.01 at the rear, 1.09–1.10 in front and 1.13–1.15 at the sides [measured]. `full_skirt` finds the edge, runs
+  the rows along it and makes the two rings 10 mm each; held so, 1.0.0.5 passed ("everything looks great right now").
+- **Weight the held part from the skin under it, by distance in space.** Smoothing over its own mesh bends a coarse and a
+  dense mesh differently. Move the thighs' share to the pelvis: with it the held part bulges with the buttock in a crouch,
+  and the free cloth breaks at its edge [solver]. Under the held edge blend to the pelvis, with a small thigh share at
+  the hem. Sock Hop: a 20 mm Gaussian, an 8 cm blend, 30% of the thighs by the hem (B1's, passed in game), the held part
+  9 mm off the skin [mine] (`tools/skin_sock_hop_dress.py`).
+- **Model the folds from the waist down through the held part.** A smooth held part over folded free cloth reads as a
+  yoke with a seam.
+- Don't swell the shape to clear the colliders higher up: that brings back the bustle [reasoning]. A small ease where
+  something under the skirt needs room is fine (§8).
+- Dead ends: pinning only what lies deeper than 8 mm [mine] inside the colliders made the shelf sharper (1.0.0.4).
+  Vanilla's way, the skin's weights with the thighs' share and a coarse proxy (Robe_D, Robe_A, the Desire Dress, the
+  Wavemother), clipped when built for this skirt (1.0.0.3). Use the game's skirts as evidence, not as the recipe.
+
+## 4. Paint
+
+- **The drawn cloth mesh is red 0 or 1.** `check_garment.py --cloth` fails anything between.
+- **On its proxy, grade the red.** Paint that turns on in one row shows as a hinge in the run (1.0.0.16: "you can
+  clearly see where the dress is stationary"). Start at about 0.25 at the first free row, where the game's drawn meshes
+  start (quartiles 0.02–0.40 on 89 meshes [doc]), and reach 1 lower down: 12 cm was "much better" (1.0.0.17), and of 12,
+  20 and 30 cm the user took 30 (1.0.0.18). The game's skirt proxies are free from z 1.08, half at 1.0 and wholly from
+  0.87 [medians, doc]. `check_garment.py --cloth` warns on a graded proxy.
+- **A grade holds the cloth nearer its skinned shape, so whatever passes that shape shows there.** Keep the grade short
+  where the body passes the skirt's skinned shape in crouches, in front over the thighs, and long where nothing does,
+  behind. The Sock Hop skirt grades 12 cm in front and 30 behind, by each column's angle (60° and 120° [mine];
+  `export_sock_hop.py --graded=<slug>:<front>/<rear>`): "There is still some slight clipping but its good enouhg.
+  regular running movement looks natural" (1.0.0.23). What red under 1 does in the engine isn't known; this is the
+  reading that fits.
+
+## 5. Proxies and linings
+
+- A proxy is a mesh the game simulates and doesn't draw, and it moves a drawn cloth mesh (`docs/windows-workflow.md`,
+  "Cloth settings and proxies"). **Put it after every drawn mesh in the GLB.** The game hands the visual's Objects to
+  the GR2's meshes in turn and the proxy has none, so a mesh after it draws with the wrong material (1.0.0.14's thigh
+  skin, a white grid). The builder refuses that order.
+- **Carry a lining in the outer layer's own cloth mesh,** the same faces wound inward, **and let a proxy made of the
+  outer layer alone move both.** Each lining vertex then follows the particle outside it. Two sheets simulated apart
+  pass through each other: "a vertical line of white popping in and out" (1.0.0.13). One proxy: "I think you got it"
+  (1.0.0.15). Queen's Garments does the same with a lining 0.3 mm inside [doc].
+- **Keep the lining a few millimetres inside wherever any of it reaches swinging cloth,** the held rows beside it
+  included. The game welds a cloth mesh's vertices by position, so layers on the same places share particles. On Sock
+  Hop that showed as faceted streaks where the skirt swings (1.0.0.11), then as a ring at the held edge when only the
+  swinging part was inset (1.0.0.12). Only rows far from the swinging part, under a belt, may share places. 3 mm
+  [mine] passed (1.0.0.13: "Ring is gone"; `PETTICOAT_INSET`, `INSET_BELOW_Z`).
+- **Draw a mesh that holds its own lining one-sided** (`CHAR_BASE_AlphaTest`): each face is culled from the other side.
+  Two-sided, the lining draws outward too, and two surfaces a few millimetres apart fight in the depth buffer: test dress
+  E "made it worse and the effect is showing up everywhere". Use `two_sided_suffix` only on a single layer, and paint
+  what a lining would show onto the layer itself (the skirt's own lace band). Every edge the camera sees past then needs
+  an inside of its own: facings, closed bands.
+
+## 6. Settings
+
+- **Choose the settings for the fabric the garment is made of,** not for a pleasing swing. The Maid's set (spring 100,
+  `Damping` .015) read to the user as "very light thin silk"; a felt skirt needed stiffer cloth.
+- **Stiffness takes the spring and the damping force together.** At spring 100, `AnimDriveDampingForce` 5, 15 and 50
+  showed nothing (1.0.0.6, 1.0.0.7). Spring 500 with force 200 was "definitely stiffer" (1.0.0.8), and `Damping` .10
+  took out the "wiggle" (1.0.0.10). Which of the three did what isn't separated.
+- **A stiff drive holds the drawn shape through whatever moves into it.** At spring 500 the idle hands sank into the
+  skirt standing still (1.0.0.11); 200 was better (1.0.0.12); the user settled on 100 (1.0.0.13). The Sock Hop skirt
+  ships spring 100, damping force 500, `Damping` .10, stiffness frequency 100, linear stiffness 5 [agreed]
+  (`projects/sock-hop-dress/art/cloth.json`). Measure the skirt against the idle hands before choosing a stiff drive
+  (§2).
+- Test a setting at the game's extreme first (§11). The ranges the game and the studied mods use are in
+  `docs/windows-workflow.md`, "Cloth settings and proxies".
+
+## 7. Colliders
+
+- **The body's own set always acts.** Don't add colliders beside it to cover skin it leaves bare: Sock Hop 1.0.0.2's
+  hip capsules made the run and the sneak walk clip more, cause unknown. Cover that skin with an under-layer instead (§8).
+- **Arms need the garment's own colliders.** HUM_F's body set has no arm capsules, so the cloth passes into a moving
+  arm. Fit a snug set into `art/cloth_collider.json` with `tools/fit_dorothy_colliders.py`. It works in game from
+  Derethee 1.0.0.10. The Sock Hop set is that fit plus the hands (below).
+- **Size a collider from the moving limb, not the resting one.** A capsule is round. Where a muscle bulges out of the
+  fitted circle, it moves through cloth resting on it as the limb moves. Body Type 3's deltoid stood 11.6 mm out of its
+  fitted shoulder sphere (Body Type 1's: 5.5), and with the arms raised to the side the shoulder tails went 4.7 mm into
+  the arm. Growing the sphere fixes the move but lifts the resting tails off the arm, so sweep the size and look at
+  both. `bulge_mm=` grows a joint sphere until no skin in its capsule's end tenth stands out more than that. Body Type
+  1's set already meets 6 mm as fitted. On Body Type 3, 8 mm grew the shoulder sphere 3.6 mm and brought the raise to
+  0.9 mm, with the idle tails 11 mm off the skin (median) against 7.4 before. Meeting the rule isn't proof, and a sweep
+  isn't smooth: the halfling met 8 mm as fitted and still dipped 3 mm, and some larger sizes made it worse. Compare the
+  sweep's clean ends and the resting tails (`other-bodies.md` §7).
+- **Fit circles robustly.** A slice that holds only part of a limb's ring fits a wider circle (one forearm slice of
+  67 mm among 49–53). The fitter drops slices more than 4 mm and 3× the median off the radius line [mine].
+- **A collider pushes each particle out of itself the shortest way, and nothing pushes back.** Once a hand's centre
+  passes the cloth, the shortest way is the far side: the cloth jumps over the hand, and the hand is inside (the user on
+  the Sock Hop dress: "if the hand push far enough into the dress then it gets pushed out"). No cloth setting makes a
+  one-sided wall; `EnableCCD` showed nothing (test dress C).
+- **Size the hands' spheres to the room the body's own capsules leave.** A bigger sphere lets a hand go deeper before
+  its centre crosses, but past the room the leg and hip capsules leave, it pinches the cloth against the leg. On HUM_F,
+  over the idle, walk and run of humans and elves, each sphere's centre stays at least 56 mm (wrist), 66 (hand) and
+  15–23 (fingertips; median 35–38) outside them [measured]. The dress ships 48, 58 and 36 mm: "it isn't perfect ... It's
+  good enough" [agreed] (`projects/sock-hop-dress/art/cloth_collider.json`). Spheres smaller than the particle spacing
+  slip between particles: 20 mm fingers through rows 25–33 mm apart.
+- **Measure where, how deep and how fast each body's loops bring the hands into the cloth.** Depth alone isn't the
+  fault: the elf's walk and both idles reach deeper and passed. In the human run the hands came in at 62–75 mm a frame
+  (1/30 s), two to three sphere radii, against the elf's 20–33 [measured]; why that lets them in isn't proven in game.
+- **Place colliders in a game pose through the bones' skin matrices,** `ap.world_deltas(skel, an, t)[bone] @
+  skel.bind[bone]` as the skin does, not `ap.world_pose`, which keeps the root motion (6 cm off; `blender-recipes.md`
+  §3a).
+- Each body has its own vanilla set: `other-bodies.md` §7.
+
+## 8. What lies under the cloth
+
+- **Keep what lies under a simulated skirt inside the body's colliders.** A simulated skirt rests on them, so what stands
+  outside shows through. HUM_F's set covers the thighs by 13 mm or more in 17 animations and the hips by 7 mm in walk,
+  run and sprint, but the outer buttock swells past it when the hip folds: 8 mm in the sneak, 17 inspecting a corpse, 28
+  sitting on the ground [measured]. Hide `Thighs`, bring the thighs back as a skin piece and the hips as an under-layer
+  whose weights lean half on the thigh bone (z 0.87–1.06, outer and rear), and give the skin piece the under-layer's
+  weights where it runs under it. `tools/cloth_cover.py` measures any mesh against the set. Over such bloomers nothing
+  showed (1.0.0.3).
+- **Under held or graded cloth, give every skinned piece room against the cloth's skinned shape in every body's own
+  loops.** Held cloth can't move out of the way. The Sock Hop skirt's brief white flash at the rear, on humans and
+  half-elves only, was the bloomers 2.4 mm through the held seat in the human run; the elf's run kept 1.8 mm of room
+  [measured]. Easing the held back out 6 mm from z 1.15, whole from 1.07 [mine], fixed it ("the roomier seat fixed the
+  problem"). Three test dresses changed the wrong place first, so measure every piece under held cloth before changing
+  the cloth, and check each side's label against a bone (+x is the body's left).
+- **Colour what can poke through like the cloth over it.** Put an under-layer on the outer layer's dye channel unless the
+  design needs otherwise: a poke then takes the skirt's colour, dyes included. Shrinking the under-layer doesn't help:
+  the skin under it comes through by about as much (sneak +56 / +55 mm), and further behind [measured]. Measure skin and
+  garment both before promising a fix. Black bloomers "helped" (test dress K); a rarer white patch stayed, unexplained
+  and accepted.
+- Mask what the garment covers, the underwear set included (SKILL.md, stage 1).
+
+## 9. Checks before a build
+
+Over every body's own loops, each animation set that wears the mesh (§11) and the crouches:
+1. Every vertex within two rings of red, at rest, outside the body's colliders (§3).
+2. Everything skinned under held or graded cloth against the cloth's skinned shape (§8). Compare the numbers with the
+   build that passed in game before calling one a fault: the Sock Hop bloomers come through the held front by 14 mm in
+   the sneak, the approved rough test by 35 with the same skirt weights, and the synthetic crouch overstates it (19 mm
+   against 0 in every game animation for the thigh piece) [measured].
+3. Under-layers against the body's colliders (`tools/cloth_cover.py`).
+4. Free and graded cloth against the body's capsules: how far a capsule reaches past the cloth's skinned shape, by
+   height and side.
+5. The hands against the cloth: depth, share of frames, millimetres a frame against each sphere's radius, and the
+   spheres' room (§7).
+6. After the build, read back the GR2: paint values, particle count and the table's rows (`docs/windows-workflow.md`).
+
+## 10. Offline previews
+
+- Preview tails with Blender's cloth (`tools/preview_dorothy_cloth.py`; traps in `blender-recipes.md` §3b).
+- **An offline solver is a stand-in: calibrate it on a fault the user reported before quoting it.** The numpy solver
+  used on Sock Hop drew 1.0.0.3's rear shelf where the user's screenshot has it (59 mm), but ranked clipping backwards
+  (one skirt showing in 53% of sneak frames and another in 0–3%; the game showed the reverse) and never reproduced
+  1.0.0.2's run clip. Use such a solver for where colliders push cloth and how a hold changes that, not to choose
+  between designs. Count only rays 3–50 mm deep: its first count reached 60 mm, the cloth's far side.
+- **Render a lining as the game draws it:** one-sided, and left out of views from outside. Cycles draws both sides of
+  every face, so a posed render shows the layers fighting. `tools/render_sock_hop_poses.py` leaves the petticoat out
+  unless `petticoat=1`, for views from below.
+
+## 11. In game
+
+- **Test on every animation set that wears the mesh.** On Body Type 1 elves have their own locomotion; half-elves and
+  humans move with `HUM_F_Rig`'s, which swings the hip further and brings the hands into a wide skirt faster
+  (`docs/outfit-art-workflow.md`, "Game animations for pose tests"). The Sock Hop rear flash and hands showed on humans
+  and half-elves only. Ask for an elf and a human or half-elf.
+- **Test the crouches:** the sneak and its end, the jump, picking something up, inspecting a corpse, sitting on the
+  ground. Walk, run and sprint don't fold the hip far.
+- **Make an A/B decide something.** Put the variants side by side in one bag, each its own item and name, write how to
+  read each outcome before the user looks, and try the game's extreme first: damping force at 5, 15 and 50 showed
+  nothing, while spring 500 with force 200 answered in one look.
+- **Find a brief flash in the user's video** by cropping the garment frame by frame into contact sheets and zooming in on
+  what stands out. A pixel-difference search drowns in the camera's motion and the swinging trim.
+- Record what the user accepts: the Sock Hop skirt shipped with slight clipping in jumps and the sneak ("good enough").
+
+## 12. Tails and ribbons
+
+Dorothy's bow tails were tried in game from Derethee 1.0.0.8 to 1.0.0.12; `docs/validation.md` has each step.
+
+- **A cloth part is still skinned.** Give it the weights of what it hangs from, and put it in its own mesh with
+  `ls_properties.cloth` set.
+- **Paint `COLOR_0` red 0 where the part is pinned and 1 where it is free**, with nothing in between on a drawn mesh, as
+  the Deathstalker does (a proxy is graded, §4). Pin every connected part somewhere. `check_garment.py --cloth` checks
+  both.
+- **Pin what should rest on the body.** End the pin where a plumb drop clears the body, lifted a few mm there, and leave
+  no outward kick where the pin ends. In game, the free part drops from where the pin ends: a tail pinned on top of the
+  shoulder fell into the arm, and one kicked out of its knot hung like an upside-down L. Preview the drop with
+  `tools/preview_dorothy_cloth.py` before a build.
+- **Near the thigh, ship the part skinned.** The body's leg capsules push a free tail there out into an L (§1). Shape
+  such parts with a Blender cloth drop (`tools/bake_dorothy_thigh_tails.py`; traps in `blender-recipes.md` §3b) and ship
+  them skinned in the settled shape. They look right in game from Derethee 1.0.0.12.
+- **A dropped tail's shape is its pin and gravity.** Under Dorothy's hanging thigh tails the fitted leg capsules sit
+  4–17 mm inside the stocking, and no tail vertex comes within 4 mm of one. So the drop's shape is set by where the pin
+  ends, and a leg that tapers more below it hangs the tail further off. Settle against capsules: dropped against the
+  stocking mesh itself, the tails were held 6–9 mm off it even beside the pin, a solver artefact (`collide=stocking`
+  keeps the option; don't ship it). Compare edge lengths before and after every drop: Body Types 1 and 3 kept them
+  within 0.2%, but a fast-tapering thigh stretched the halfling's pin row up to 6.8% (`other-bodies.md` §7).
+- **Preview the drop in the body's own idle,** not only a stand-in pose (`preview_dorothy_cloth.py anim_idle=<dae>`):
+  the gnome's still idle holds a hand on the hip.

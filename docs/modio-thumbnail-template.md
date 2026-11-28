@@ -35,7 +35,8 @@ This file has two parts:
 | `{{BUNDLE}}` | The bundle's folder name, for the drafts folder. | `dorothy` |
 
 **The standard backdrop:** a camp at night in soft focus. It has a tent of deep red and gold fabric, warm hanging
-lanterns, a wooden chest, ferns and leafy branches, and a patterned rug over flagstones.
+lanterns, a wooden chest, ferns and leafy branches, and a patterned rug over flagstones. Arrange it the outfit's own
+way, not as in the style reference [mine].
 
 **Item descriptions.** Take them from the project's icon brief, which already lists each piece's cut, material,
 counts and mid-tone hex colours (`projects/<bundle>/icon-brief.md`, the subject lines). Name the things a model
@@ -79,7 +80,9 @@ Derethee's character was a particular one, and her face came from a four-view sh
 (`docs/screenshot-turnaround-workflow.md`). Use that route only when the thumbnail must show a particular
 character. Give the character one file, so that the brief stays within five: the four screenshots side by side, with
 the face and neck enlarged and the game's button prompts covered (`projects/y2k/review/thumbnail-character.png`). A
-redrawn turnaround sheet loses detail the screenshots have.
+redrawn turnaround sheet loses detail the screenshots have. Describe her pose from that file, each direction in the
+picture's frame, and check every "left" and "right" against it before sending. When the user wants the pose kept,
+the file decides (Sock Hop's brief said the picture's left; the screenshot shows the right).
 
 Never point the model at Larian art, a Blender render of a Larian companion, or someone else's photos. A companion
 render (the `bg3-character-render` skill) can be the example character, but it must be composited by hand, not
@@ -90,6 +93,11 @@ sent to the image model (`.claude/skills/bg3-outfit-blender/references/release.m
 - **Check every piece against the icons and the game:** the outfit on the character as well as each panel's item,
   counts included. The character is drawn from the icons, so check that she wears each item where it belongs and
   wears nothing else. An image of a different outfit misleads the people who download the mod.
+- **Check what it borrowed from the style reference.** Set them side by side. The brief copies the frame, panels and
+  lettering; anything else in the same place is borrowed. Sock Hop's first cover took Derethee's tent, lantern and
+  chest where Derethee has them; a second pass confined to the backdrop gave it its own.
+- **After any retouch, check every depiction of the item.** The character and the panel show the same piece. A retouch
+  of Sock Hop's leader line put a second gold pin on the dress panel.
 - **Check the text letter by letter:** the title, the tagline and every label. If the model can't spell them,
   generate the image with the text left out, keeping the title area, the tagline line and each panel's label
   plate empty. Then set the words in an image editor, in a gilded old-style serif for the title and a cream serif

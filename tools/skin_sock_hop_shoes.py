@@ -10,7 +10,7 @@ buckle and the sock sit on the reshaped lower leg (SH_Leg_Skin, built by the cre
 the shin (Knee_*) and 20% to the foot (Ankle_*), blending to the body's own weights by z .40. The sock's top is at z .2235, so
 every piece takes exactly the leg's weights there: one blend of two bones for the whole foot, so in any pose the pieces and the
 leg under them move by the same transform and cannot cross one another. The rough test shipped the same weights on its shoe and
-sock (tools/create_sock_hop_test.py `footwear`, 1.0.0.1-1.0.0.19; handbook 2026-11-25, "A heeled shoe over a sock"): the shoe
+sock (tools/create_sock_hop_test.py `footwear`, 1.0.0.1-1.0.0.19; the skill's references/footwear.md §1 and §4): the shoe
 follows the shin, tilted 3 degrees toe-up, and the vanilla foot is masked. Each side by the sign of x.
 """
 import sys

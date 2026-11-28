@@ -310,9 +310,12 @@ mesh at the distance where the level starts and at 2.2 m, and the third writes t
 millimetres; half a pixel at 4K (2160 lines, 30° lens) is 0.75 mm at 6 m, 1.5 mm at 12 m and 3 mm at 25 m [mine].
 
 **Cloth settings and proxies** (read from the local game's `HumanArmor.lsx`, its GR2s and the studied mods,
-2026-11-25). Settings on a directly simulated mesh work in game (Sock Hop tests 1.0.0.1-1.0.0.3, skirt B1). Proxies from this
-builder work in game, but the three skirts on them clipped where B1, simulated as drawn, didn't (1.0.0.3); why isn't known. A cloth mesh needs neither: Dorothy's tails have
-none, and the game simulates the drawn mesh with its own defaults.
+2026-11-25). Settings on a directly simulated mesh work in game (Sock Hop tests 1.0.0.1-1.0.0.3, skirt B1). Proxies from
+this builder work in game: the Sock Hop dress ships on one, made of the skirt's own outside, so each drawn vertex follows
+a single particle (1.0.0.15). Three dense skirts on coarser proxies clipped where B1, simulated as drawn, didn't
+(1.0.0.3), and why isn't known; two of them also carried the skin's thigh weights. A cloth mesh needs neither: Dorothy's
+tails have none, and the game simulates the drawn mesh with its own defaults. The method is in the outfit skill's
+`references/cloth.md`.
 - `art/cloth.json` sets a mesh's `ClothParams`: `{"meshes": {"Skirt": {"AnimDriveSpringForce": 225,
   "AnimDriveDampingForce": 75}}}` is for the cloth mesh whose name ends in `_Skirt`. The builder writes all 38
   parameters, Robe_D's values with those changed (`bg3outfits/cloth.py` `DEFAULTS`), and refuses an unknown name,
@@ -323,18 +326,28 @@ none, and the game simulates the drawn mesh with its own defaults.
   full Sock Hop skirt the user first picked 100 with stiffness frequency 100, damping 0.015 and linear stiffness 5 on a
   coarse mesh ("Movement looks perfect and natural", 1.0.0.1), and later a stiffer cloth (below), its weights on the pelvis with some thigh at the hem. `AnimDriveDampingForce` is
   0 on most garments and 25-200 on the game's stiff robes and dresses, but 5, 15 and 50 at spring 100 looked the same as 0 in game
-  (1.0.0.6, 1.0.0.7). Spring 500 with force 200 is visibly stiffer (1.0.0.8). The user's pick for the Sock Hop
-  skirt: spring 500, damping force 500, `Damping` .10 (1.0.0.10, "B9 Blue is it"; handbook, 2026-11-25).
+  (1.0.0.6, 1.0.0.7). Spring 500 with force 200 is visibly stiffer (1.0.0.8). The rough test's pick (1.0.0.10, "B9 Blue
+  is it"): spring 500, damping force 500, `Damping` .10. On the real dress the idle hands then sank into the skirt
+  (1.0.0.11), and the user settled on spring 100 (1.0.0.13): the dress ships spring 100, damping force 500, `Damping`
+  .10, stiffness frequency 100 and linear stiffness 5 (`projects/sock-hop-dress/art/cloth.json`).
+- The game stiffens cloth with the drive: `BendingStiffness`, `LinearStiffness` and `StiffnessMultiplier` are 1 on
+  nearly all of its 7,997 visuals with `ClothParams`. All 452 sets in `HumanArmor.lsx` have `EnableCCD` False and
+  `SolverFrequency` 30 (four have 40). `EnableCCD` True changed nothing on the Sock Hop hands (test dress C).
 - The game simulates the red vertices and two triangle rings round them, and the body's colliders push all of those out to their surface. Whatever lies within two rings of
   a red vertex must be outside the colliders at rest: HUM_F's ball at `Spine1_M` stands 7 cm off the small of the back (the rear shelf of Sock Hop 1.0.0.3 and 1.0.0.4). Measure the
   skirt's rest shape against the body's set and hold it down to where it clears; the held part takes the skin's weights but not the thighs' (handbook, 2026-11-25).
 - Paint of the game's skirts (102 proxies read): graded, free from z 1.08, half at 1.0, wholly from 0.87; the drawn mesh is
   0 or 1 and starts where the proxy's red is about a quarter. Blue paint is 0.5 in a third of them; its use isn't known here.
+  Those skirts stand 20-50 mm off the skin at z 0.9-1.0 and ship no colliders of their own. The Sock Hop skirt, 760 mm
+  across, is far fuller than any (the widest closed one is 560 mm at z 0.8).
 - A **proxy** is a coarse mesh that the game simulates and doesn't draw, and that moves a dense one. Put it in the
   same GLB, after every drawn mesh, named `<visible mesh>_Proxy`, skinned and painted like it (graded paint is
   usual on a proxy; the visible mesh is 0 or 1; on the Sock Hop dress a proxy graded over 12 cm under the held edge made the edge
   "less noticeable" in the run than paint at once, 1.0.0.17, and of 12, 20 and 30 cm the user took 30, which reaches 1 only
-  near the rear hem, 1.0.0.18), and set both `ls_properties.cloth` and `ls_properties.cloth_physics`.
+  near the rear hem, 1.0.0.18; in the sneak the leg then came through the front, where, on the reading that fits, that
+  grade held the cloth near its skinned shape, and 12 cm in front with 30 behind (`--graded=<slug>:<front>/<rear>` in
+  `tools/export_sock_hop.py`) passed with slight clipping, 1.0.0.23), and set both `ls_properties.cloth` and
+  `ls_properties.cloth_physics`.
   Queen's Garments puts its proxy last. The game gives the visual's Objects to the GR2's meshes in turn, and the
   proxy has none: Sock Hop 1.0.0.14's thigh skin, after the proxy, drew with the dress's material. The builder refuses
   a drawn mesh after a proxy.
@@ -353,7 +366,8 @@ none, and the game simulates the drawn mesh with its own defaults.
     vertex, numbered as they first appear in its triangle list. Their numbers are 16 bits.
   - Each row is the three nearest particles, nearest first; by inverse squared distance a share under 0.1 is dropped
     and written 65535. The builder repeats 25,106 of 25,114 rows of 29 Toolkit-made tables.
-- Not supported: distance versions of a cloth mesh, or several drawn meshes on one proxy.
+- Not supported: distance versions of a cloth mesh (vanilla has them: Robe_D's `ClothProxyMapping` has a `MapKey` per
+  proxy with a `MapValue` for each LOD), or several drawn meshes on one proxy.
 
 **Cloth colliders** (read from the local game's character banks on 2026-11-19;
 tested in game with Dorothy since 1.0.0.10). A `ClothColliderBank` resource lists `Spheres`, each on a
@@ -385,6 +399,16 @@ collider in `ClothColliderResourceID`.
     centimetres of the thigh can't be cloth: ship it skinned. Dorothy 1.0.0.12
     shapes its thigh tails with a Blender cloth drop and ships them skinned
     (`tools/bake_dorothy_thigh_tails.py`), which looks right in game.
+- A collider pushes each particle out of itself the shortest way, and nothing
+  pushes back. Once a hand sphere's centre passes the cloth, the cloth jumps to
+  its far side and the hand is inside (the Sock Hop dress; `docs/validation.md`,
+  "Sock Hop dress: hands on humans and half-elves, test dresses B and C"). A hand
+  sphere bigger than the room the body's leg and hip capsules leave pinches the
+  cloth between them. On HUM_F, over the idle, walk and run of humans and elves,
+  the hand colliders' centres stay at least 56 mm (wrist), 66 (hand) and 15-23
+  (fingertips; median 35-38) outside those capsules [measured]. The dress ships
+  48, 58 and 36 mm, the fingers past their room
+  (`projects/sock-hop-dress/art/cloth_collider.json`).
 - The builder writes a garment's own set from `art/cloth_collider.json`:
   `{"bodies": {"HUM_F": {"spheres": [{"name", "bone", "position", "radius",
   "links"}]}}}`, with positions in the bone's frame and sizes in metres. It becomes
@@ -571,7 +595,9 @@ draws on the material of the body it's worn on, so it should take the character'
 as the shared leg piece of Queen's Garments does; mask the region it replaces. Make it from
 the local body's own triangles with the body's UVs, and cut it where the hide regions end:
 on HUM_F every triangle belongs to exactly one region (`feet` 150, `shins` 36, `knees` 15,
-`thighs` 185 in COLOR_0's green), so the cut is clean. Keep the outer edge's vertices, weights
+`thighs` 185 in COLOR_0's green), so the cut is clean. Compare its UVs with the body's in the
+built GR2 before a build goes in game: cut as positions only, a thigh piece got a provisional
+projection and drew patches (Sock Hop 1.0.0.11 and 1.0.0.12). Keep the outer edge's vertices, weights
 and normals, and don't split its edges: a midpoint there leaves the thigh's edge once the knee
 bends. Such a mesh is derived from Larian's, so its GLB stays out of Git. The builder knows
 HUM_F's and TIF_F's materials (`SKIN_MATERIALS` in `bg3outfits/material.py`); it refuses another body,
@@ -613,6 +639,19 @@ Mesh bank templates/object IDs are obtained by reading the converted GR2 back
 through LSLib. Resource UUIDs are deterministically derived from mod UUID and body,
 so repeated builds retain visual/material/texture identities. Texture dimensions
 come from the generated DDS headers.
+
+**Read a GR2 as stored.** Divine's glTF keeps the GR2's vertex and triangle order
+(957 of 957 meshes compared, 2026-11-25 [measured]), so an order or a table can be
+checked on the glTF. What the glTF fills in, such as the weights of a one-bone mesh,
+needs the GR2 itself. LSLib.dll reads it from PowerShell 7: load `LSLibNative.dll`
+and `granny2.dll` with `[System.Runtime.InteropServices.NativeLibrary]::Load`, set
+the current directory and `APP_CONTEXT_BASE_DIRECTORY` to
+`tools/external/lslib/Packed/Tools`, then `Add-Type` C# that calls
+`LSLib.Granny.GR2Utils.LoadModel`, referencing `LSLib.dll` and
+`OpenTK.Mathematics.dll` and passing `-nowarn:CS1701,CS1702`. Mesh names repeat
+within a file: pick a mesh by the index in its `ObjectID` (`<GR2>.<mesh>.<index>`).
+The worked script writes each mesh's positions, `Color0` red and indices (the
+ignored `temp/poodle/gr2dump.ps1`, local until it moves into `tools/`).
 
 Visual, material and texture banks are written to
 `Public/<Module>/Content/[PAK]_<Module>/`. Every vanilla bank listed from the

@@ -2,7 +2,9 @@
 Stages 3c (the skirt) and 3d (the petticoat).
 
 The rough test settled the skirt (docs/validation.md, Sock Hop 1.0.0.1-1.0.0.10): B1's shape and mesh, simulated as it is drawn,
-with blue's cloth (spring 500, damping force 500, damping .10; the user: "B9 Blue is it", 2026-11-25). This is B1 again
+with blue's cloth (spring 500, damping force 500, damping .10; the user: "B9 Blue is it", 2026-11-25), its spring since
+lowered to 100: at 500 the idle hands sank into the skirt (1.0.0.11-1.0.0.13; projects/sock-hop-dress/art/cloth.json,
+.claude/skills/bg3-outfit-blender/references/cloth.md §6). This is B1 again
 (`full_skirt` in tools/create_sock_hop_test.py), with only its top changed: B1 tucked under the test's belt, this one
 under the finished belt (tools/create_sock_hop_belt.py, z 1.206-1.265).
 - Below the belt: the sheet's outline (5.02 mm a pixel from its waist at z 1.24, front and back views averaged for the
@@ -20,6 +22,8 @@ vertices of its own at exactly the skirt's positions. A second cloth would cut t
 skirts on proxies all clipped), and the game simulates a cloth mesh's vertices welded by position (docs/windows-workflow.md,
 "Cloth settings and proxies"), so the inside should move as the skirt does, on the same particles. It needs a one-sided shader
 (CHAR_BASE_AlphaTest, which also cuts the lace's scallops): with the two-sided one, the two faces at one place would fight.
+The export then moves it PETTICOAT_INSET inside wherever it is out from under the belt (tools/export_sock_hop.py): exactly
+on the skirt it shaded in facets where it swings (1.0.0.11; .claude/skills/bg3-outfit-blender/references/cloth.md §5).
 From outside the inside's faces turn away and aren't drawn, and from inside the skirt's. The inside is white tulle with the
 lace at its foot; the skirt's outside has the same lace for its last 28 mm (textures, stage 6).
 

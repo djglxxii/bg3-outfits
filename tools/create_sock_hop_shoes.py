@@ -3,7 +3,7 @@
 The plan (agreed 2026-11-25, docs/validation.md "Sock Hop"): black patent Mary Jane heels over white lace-trimmed ankle socks,
 the drawn 10 cm heel on a 2.8 cm platform (the user: "I would prefer we match the reference image as close as possible"), over
 the reshaped lower leg the user picked ("Your "a" (light) example looks the most natural"); the shoe follows the shin 80% and
-the foot 20%, tilted 3 degrees toe-up (handbook 2026-11-25, "A heeled shoe over a sock"). The rough test's shoe (1.0.0.1-1.0.0.19,
+the foot 20%, tilted 3 degrees toe-up (the skill's references/footwear.md §1 and §4). The rough test's shoe (1.0.0.1-1.0.0.19,
 tools/create_sock_hop_test.py) settled the fit; this is the real one.
 
 Reference: the sheet's close-ups (sock-hop-turnaround.png, "Shoes" and "Socks") and temp/poodle/shoe8.png (the shoe close-up

@@ -167,8 +167,9 @@ def disc_cuts(faces, seams, cost, rounds=64):
     component has two or more boundary loops, cut the cheapest path (cost(v, u) on vertex indices, as for
     dijkstra) from one loop to the others; a closed one (a capped cord) is cut between its two farthest
     points. Use a cost that keeps cuts where they hide (the back of a stocking, an inseam, under a knot, the
-    side of a cord facing what it lies on). Returns (cut edges, components still not discs, such as a closed
-    ring: smart-project those)."""
+    side of a cord facing what it lies on). Returns (cut edges, components still not discs). A closed ring cut
+    across (a rolled collar, a belt) is one: cut it lengthwise along one grid loop (grid_loop), and smart-project
+    only what is still odd after that."""
     cut = set()
     for _ in range(rounds):
         progress = False

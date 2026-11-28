@@ -6,7 +6,8 @@ constants, on the vanilla body, in the workbench. It is how the Dorothy boots re
 (offsets that worked, what folded and why) are in `docs/outfit-art-workflow.md` §2; this file is the
 method. When the user gives a reference image, `reference-matching.md` runs alongside it. Skin-tight
 garments (leotards, leggings, swimwear, tight tops) have a guide of their own, `close-fitting.md`; so do
-trousers and wide legs (`trousers.md`) and glasses, chains and other accessories (`accessories.md`).
+trousers and wide legs (`trousers.md`), shoes, boots and heels (`footwear.md`), and glasses, chains and other
+accessories (`accessories.md`).
 
 Libraries: `scripts/meshlib.py` (`import meshlib as ml`), and for shoes and panels `scripts/shoelib.py`
 (`import shoelib as sl`). Worked examples:
@@ -69,6 +70,12 @@ straight edges show as facets on a snug cuff. Averaging the radius round the lim
 dips under the bulges (lining 2.4 → 1.1 mm off the skin): raise it back to the hull wherever it fell short,
 then smooth lightly (±4°; 1.8 mm).
 
+A band laid on a hull keeps the hull's corners the same way. HUM_F's waist hull has a corner of 10–15° every 10–18 mm,
+and one 78 mm edge bridges the spine [measured]. Smooth the band's radius along the ring (a Gaussian over about 10 mm,
+mirrored at the middles), held to at most 0.5 mm inside the hull each pass: the corners are cut by 1.4 mm at most and the
+band reads as leather (`gauss_ring` in `tools/create_sock_hop_belt.py`). A true offset rounds the corners and leaves the
+facets between them flat.
+
 **Scrunched rolls** (leg warmers, slouch socks, pushed-up sleeves). Even, round rolls read as stacked tyres.
 Three changes make them read as scrunched knit (`tools/create_aerobics_legwarmers.py`, `creases`, `floor`,
 `bump`):
@@ -81,6 +88,17 @@ Three changes make them read as scrunched knit (`tools/create_aerobics_legwarmer
 
 Put a row of vertices on every crease (rows in each roll's own 0–1 coordinate), or creases alias between
 rows. A tube built as a radial field over (angle, height) can't cross itself.
+
+**A roll along a curved edge** (a collar on a neckline, piping on a curve). Three cures from the Sock Hop collar
+(`tools/create_sock_hop_top.py`):
+- **Smooth the edges first.** Walk out once to find the roll's two edges, smooth each along the curve and lay it back on
+  the body, then build every section between the middle and the two edges. Sections walked out square to the curve
+  crossed on the inside of a bend (129 crossings where the neckline turns from the chest onto the shoulder; 0 after).
+- **Lift it over a groove.** Lift each row toward its neighbours' middle along the curve, never in (a hull along the row).
+  Laid on the skin, the roll dipped into the spine's groove and looked pointed at the back.
+- **Mirror the control points past both ends.** A monotone cubic (`ml.pchip`) ends with a slope, so a curve from the front
+  middle to the back middle, mirrored, meets the middle at an angle. Mirrored keys make the slope there 0 (the corset's
+  neckline had the same V: `docs/outfit-art-workflow.md` §2, "Corsets").
 
 **Shells relaxed along fixed rays** (shorts with legs, anything that must bridge a cleft and a crotch).
 Keep each vertex on its own ray and relax only its distance along it (an umbrella step on the
@@ -111,6 +129,12 @@ crossings on the first full run; the approved tee). It could move into meshlib f
 - Heavier edge weights near a spot draw the grid closer there without new topology.
 - **Smooth the body first** with PN triangles (normals shared across the region splits), or its facets show in
   pale cloth.
+- **Spanning the cleavage.** The bridging length can't span it when the neckline is fixed far behind the bust: the pull
+  down the front wins. At L = 200 mm, and with edges across weighted six times, the Sock Hop top still sank 21–22 mm
+  between the breasts [measured]. A stretched knit lies on the hull of each horizontal section: push every vertex in front
+  between the breasts out to the fit body's section hull plus the offset, faded at the edges (`hull_push` in
+  `tools/create_sock_hop_top.py`; valley 0–1.4 mm). Ask which the design wants: the approved tee shows the valley; a 1950s
+  knit top spans it.
 - The bust's corner and the nipple: `close-fitting.md` §2. Weights: `skinning.md`, "Sleeved tops".
 
 **Panels on a skin chart** (open garments: a vest, a bolero, a skirt panel). Key the outline on 3D
@@ -125,12 +149,27 @@ signed distance (blended profiles, a toe box, a heel) with bounds on every axis,
 spine to its surface, and clip the shell exactly at a cut line (vertices within a snap distance moved
 onto it). Close ends by fanning ring planes about a hinge, not with a pole.
 
+A smooth union of radius k swells two walls that run side by side within k of each other by up to k/4. On a heel the
+leg's tube ran down the waist 1.5 mm inside the foot box's wall, and the 20 mm fillet bumped the footprint out about 1 cm
+at the inner arch [measured]. End one shape before they run together (`TUBE_LOW` in `shoelib`; `footwear.md` §3).
+
 **Profile sweeps** (soles, welts, waistbands, belts, piping). Sweep a 2D profile along an outline
 offset with mitred corners. Tag each span of the profile (`Part.add(..., tags=...)`, written as an INT
 face attribute) so the UV and texture stages can find a band: Dorothy's sole has welt, rope, stripe
 and outsole tags. Evaluate every profile height at the point's own (x, y), not its station's: where the
 top line rises fast (toe spring, 0.3 mm per mm), a footbed edge 2.5 mm under the upper stood 0.4 mm over
 the line and crossed it. Offsets that vary slowly (a sidewall's flare) can stay per station.
+- **Change a profile's points by their index, not by a test of side.** A rule meant for the ledge's inner point, keyed
+  on "inside the outline", also caught the last point of a bottom round wider than the ledge and lifted the underside's
+  edge to the top (1,600–1,900 crossings; `sole_profile` in `tools/create_sock_hop_shoes.py`).
+- **Seat a part on its support as built.** Take each point's height from a ray to the support's mesh straight above or
+  below it, not from the curve that built the support: a block heel keyed on the sole's curve crossed it at the back
+  corners (158 crossings). Keep its edge inside the support's rounds by more than the chord between two of its points
+  sags (0.3 mm in from a 3 mm round still crossed 68 times, 1.5 mm in 20), and give a hidden cap rings close enough to
+  follow a curved seat [mine] (0 left; `build_heel`).
+- **Wind every quad from one quad whose outward side is known.** Facing each quad away from its section's middle
+  (`ml.orient` against the centre) flips quads near the edges of a wide, thin section wherever it curves up and down: a
+  57 × 3 mm belt showed notches and ledges on its back. Sweep every section in the same order and set one winding for all.
 
 **Overlay panels with a real step** (leather laid on leather: a toe cap, mudguard, quarter, yoke or patch).
 Model them on the shell itself. Define the panel as a scalar field on the surface, negative inside; a smooth
@@ -180,11 +219,24 @@ stair-steps, and split grid faces leave nicks.
 little way back inside. Build the facing as an inset copy of the shell faces along the edge, winding
 reversed, split on the same diagonal as the shell quad above it. Offset it along the garment's own
 normal, not the body's.
+- **Stop a turned-in facing short of where the shell turns in.** Laid along a straight line, a bound edge's facing came
+  out through a Mary Jane's waist, where the upper turns in under the top line (19 crossings). Cast a ray from each
+  facing point along its line and stop 1.5 mm short of the shell, the lengths kept smooth without growing (`rolled_edge`
+  in `tools/create_sock_hop_shoes.py`).
+- **A fold-back is a hairpin.** A fold-down cuff or a rolled hem needs its own vertices on each layer: one shared at the
+  fold can't face out on both.
+- **Split the normals where a bound edge folds over the cut.** Shared rim vertices bleed the bead's normals into the row of
+  faces under the cut, and where the cut slopes across the rings that row shows as a light sawtooth band (8 mm deep on a
+  shoe). `ml.make_object(sharp_tags=[(upper, collar)])` marks the edges between two tagged regions sharp.
 
 **Straps on a surface** (facings, belts over cloth, boot straps). Give each section three points across
 (an 11 mm chord across a curved vamp dips 0.4 mm into it), then `ml.lay_strap(secs, trees, thick)`:
 stations whose faces still cut something are lifted and the strap rebuilt. A large settle lift means
 the path is wrong, not the strap. Free straps (a pull tab, a buckle prong) use `ml.box_strap`.
+
+A strap across a rim, where the surface steps (a shoe's edge onto the sock): lay it by ray casts in a tilted plane onto
+the outermost surface, then limit its slope along the strap, dist'_i = min_j(dist_j + 0.5 |s_i − s_j|), and settle it
+with `ml.lay_strap` (the strap in `tools/create_sock_hop_shoes.py`).
 
 **Rigid hardware** (buttons, studs, eyelets, rivets, hooks, plates). `ml.dome`, `ml.lathe` and
 `ml.slab` stand `LIFT` (0.25 mm) above the highest surface under them, found against `ml.tree_any` of
@@ -201,6 +253,24 @@ way to split a twisted tube's quads: `accessories.md` §4.
 
 **Bows and ribbons.** Lay the ribbon's width along the loop's sides so it reads as a flat band; stack
 layers along the strap; start tails inside the knot (docs §2, "Ribbon bows").
+
+**Scarves, sashes and ribbons with bulk.** Silk and satin have bulk where they fold, roll and knot, and a single sheet
+reads as paper from the side whatever the shader. The Sock Hop scarf's ends, one sheet each, were "a thin piece of paper"
+in game (1.0.0.25); closed, 7 mm across their middle and 3 at their edges [mine], "the scarf thickness looks good now"
+(1.0.0.26). How to build it without folds (`tools/create_sock_hop_scarf.py`):
+- **Hang it first.** An end leaves its knot as cloth does: a straight span with a slight sag to where the line that
+  clears everything below first touches, then it lies on what it reaches (`end_part`). Read the sheet's side view for
+  anything that hangs.
+- **Grow the thickness outward from the fitted back face.** Offset both ways from a mid-surface, the inside of each
+  convex bend folded (84 crossings where an end wraps the fur collar's top).
+- **Ease out of sharp concave turns, and spread thickness changes over 14–16 mm**, not 8: a thick piece turning tightly
+  crosses itself (89 crossings).
+- **At a pointed tip, copy the normals and edge directions from the row above** and give the point row one depth
+  (23 crossings to 0).
+- A flat band with rounded edges is `ml.stadium`. Mark the line the UV stage opens a closed piece along (a point
+  attribute down its back, the tip included; `uv-layout.md`).
+- The cost: thick ends touch what is under them more in bending poses (7.5 mm into the fur in the corpse pose). Look in
+  game.
 
 **A thin part that shows in front of a bulkier one: move the thin part out.** A shoe's tongue had to stand in
 front of a leg warmer's bottom. Squeezing the warmer behind the tongue read as a pinch in five trials,
@@ -238,16 +308,57 @@ point inward throws the cloth through. Check each envelope face against the outw
 the body axis and flip it if most face in. Afterwards check: determinism (two runs agree), no folded
 faces, no crossings, and that the switch off rebuilds the old mesh exactly.
 
+**Skin pieces** (a reshaped lower leg above a heel, a thigh under a skirt). Bare body an item draws in place of a masked
+region, on the body's own material (`skin_suffix`; `docs/windows-workflow.md`, "skin_suffix"). It is Larian's geometry:
+build it from the local extract and keep its GLB out of Git.
+- **Cut it from the body's own triangles by hide region.** On HUM_F every triangle is in one region (`feet` 150, `shins`
+  36, `knees` 15, `thighs` 185 in COLOR_0's green [doc]); match the code within ±2.5 (`skinlib.hidden_by_code`).
+- **Leave its outer edges whole.** A midpoint on an edge the neighbouring region doesn't have leaves that region's edge
+  once the joint bends, because its skinned place isn't the middle of its ends' when their weights differ. Keep the
+  body's stored normals on the edge and turn the rest by what the reshaping turned. The Sock Hop leg piece's join stayed
+  within 0.002 mm over the run, sprint and idle [measured on the built GR2] (`leg_piece` in
+  `tools/create_sock_hop_shoes.py`).
+- **Carry the body's UVs face by face, and compare them with the body's in the built GR2** before a build goes in game.
+  A thigh piece cut as positions and faces got a provisional smart projection and drew random pieces of the body's maps:
+  hard-edged patches down to the knee (Sock Hop 1.0.0.11, a median 0.65 UV units off the body's). Copied corner by
+  corner (`body_uvs` in `tools/export_sock_hop.py`): "leg texture is fixed" (1.0.0.13).
+- **The body's marks aren't the piece's.** The crease behind a bent knee and the kneecap's notch in the sprint are the
+  body's own: render the bare body in the same poses before blaming the piece.
+- **A race that reaches the fit with a skin of its own needs its own visual.** Tiefling Female wears HUM_F's fit through
+  `DefaultParent` but has her own skin material, and her legs drew human skin until the builder gave her a skin twin
+  (`SKIN_TWINS`, Sock Hop 1.0.0.34). It is automatic for HUM_F; for another body, check `SKIN_MATERIALS` in
+  `bg3outfits/material.py` lists it.
+
+**Fur cards** (a fuzzy outline: a plush collar, a pompom). Alpha-cut tuft cards, built so they never cross: the export
+gate refuses crossings (`tools/create_sock_hop_collar_fur.py`; Sock Hop 1.0.0.16 in game: "yes that looks perfect now").
+- Each tuft is a tent: two one-sided faces meeting at a ridge, both facing away from the surface, lying along the pile,
+  lifted 0.5 mm and rising toward the tip.
+- Tufts go in rows round the roll, each tuft's half width at most `CAP` of the rows' spacing; along a row each lies over
+  the next, higher by `ALONG` times the row's rise, more than the next tuft's ridge can rise. Drop any tuft that still
+  crosses anything (616 of 3,156, most where the roll meets the top).
+- Each vertex takes the surface's normal and weights at the point under it, so the cards shade and move as the pile.
+- Full rows read as a brush. About a third left out at random (30% in the set the user picked), a rise per row and
+  7–15 mm lengths [mine] read as fur.
+- The cards map a sprite block no island uses; the texture stage draws the strands there and adds it as one more island.
+- Cost: 14,400 triangles (25,400 for full fur) on a dress drawing 43,900, at every distance, since an item with a cloth
+  mesh has no distance versions. Tell the user ("Which triangles show"). Anything laid over the cards must see them
+  (Pitfalls: rays miss parts seen edge-on).
+
 ## Symmetry: left first
 
 Build the left half (x > 0), then `ml.pair(left)`: all left faces, then the same faces mirrored with
-their order kept and their winding reversed. Stage 5 copies UVs face by face from left to right
-(`uvlib.mirror_uvs`), and stage 6 bakes the left half only. When the two sides of the body differ
-(legs aren't exactly mirrored), build each side in a side-local frame (x mirrored for the right) and
-mirror the result back, keeping the face order, as `create_dorothy_boots.py` does.
+their order kept and their winding reversed. So the same face of the two halves lists its corners in
+opposite orders: code that reads a built grid back finds each half's order (`ml.tube_grid`). Stage 5
+copies UVs face by face from left to right (`uvlib.mirror_uvs`), and stage 6 bakes the left half only.
+When the two sides of the body differ (legs aren't exactly mirrored), build each side in a side-local
+frame (x mirrored for the right) and mirror the result back, keeping the face order, as
+`create_dorothy_boots.py` does.
 
-**Weld a mirrored piece at the middle by vertex pairs, not by distance** (index and index + half). Merging by
-distance at x = 0 also merges the copies a wall keeps for its hard corner, and the shared normal shows as a dark spot.
+**Weld a mirrored piece at the middle by vertex pairs, not by distance** (index and index + half): `ml.pair_welded` does
+it. `ml.pair` leaves each half its own middle vertices and `ml.tidy` welds only along an edge, so each half shades on its
+own and a line shows down the middle (the Sock Hop top's front and collar's back). Merging by distance at x = 0 also merges
+the copies a wall keeps for its hard corner, and the shared normal shows as a dark spot. Earlier outfits built with `pair`
+may have the line: check their middles.
 
 The right side splits its quads along the other diagonal: always place and test against
 `ml.tree_any` (every fan of every face), never one split.
@@ -300,6 +411,8 @@ what 198,484 triangles would do to other players, a stage late).
 - Judge a reduced mesh textured and close up before quoting its count. To cut the close-up mesh, generate it
   coarser from the same curves.
 - For the distance, make distance versions: `tools/make_lods.py` keeps seams, normals and weights (SKILL.md stage 7).
+- **An item with a cloth mesh has no distance versions** (the builder refuses cloth with LODs), so everything in it draws
+  its full count at every distance. Quote the cost of detail added to it that way (the fur cards in "Fur cards").
 
 ## Review and gate
 
@@ -317,6 +430,9 @@ and before skinning.
 - Projecting every vertex to its nearest skin point folds fabric into hollows. Bridge them.
 - Measure clearance from an under-layer along the vertex's own ray (outermost hit plus the gap), not
   to the nearest point: that misses a layer seen edge-on.
+- **A field sampled by rays misses thin parts seen edge-on.** A scarf laid on a front ray field (rays every millimetre)
+  still crossed a fur collar's cards 107 times. Add the thin parts' vertices to the field, spread over neighbouring
+  cells: 0 crossings, 0.9–1.3 mm to the nearest card (`front_field` in `tools/create_sock_hop_scarf.py`).
 - Don't Laplacian-smooth a grid inside a concave outline; respace at equal arc length instead.
 - Mesh chords cross where curves don't: check at the mesh's own vertices and chords, against every
   split, and ray-cast the body's section where a ring passes a long body edge.
@@ -339,3 +455,4 @@ and before skinning.
   its shaft from `DOR_Stockings`. Rebuild the stocking and the next boot run gives different boots, with
   new face order, weights, UVs and textures. Once the reading piece is finished, save the input it
   reads to a data file. Point its generator at that file, and prove it rebuilds the same mesh.
+- Check what hangs over an edge you move. Raising a shoe's edge at the back put it under the sock's ruffle (39 crossings).

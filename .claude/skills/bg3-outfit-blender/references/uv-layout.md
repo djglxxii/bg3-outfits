@@ -12,13 +12,16 @@ script needs only its own group colours. Worked examples: `tools/uv_dorothy_boot
 atlas, the right boot sharing the left's UVs), `tools/uv_dorothy_outfit.py` (fifteen layered clothes pieces:
 welded mirror halves, unique tails, tubes, coverage-hidden faces), `tools/uv_aerobics_leotard.py` (a one-piece
 on a 2048) and `tools/uv_aerobics_footwear.py` (shoes with wrap-around overlays and rolled tubes),
-`tools/uv_y2k_jeans.py` (a dense item packed by outlines), `uv_y2k_tee.py` (a plain garment laid out whole) and
-`uv_y2k_accessories.py` (pipes and a repeating rope, straight from their grids).
+`tools/uv_y2k_jeans.py` (a dense item packed by outlines), `uv_y2k_tee.py` (a plain garment laid out whole),
+`uv_y2k_accessories.py` (pipes and a repeating rope, straight from their grids), `tools/uv_sock_hop_dress.py` (a
+circle skirt on a 4096 with the rest of a dress, closed rings cut lengthwise, a patch and a late part added to an
+approved atlas) and `uv_sock_hop_shoes.py` (a gathered ruffle, a climbing facing).
 
 ## Decide first (in the stage-1 plan)
 
 - **Map size.** 2048 for body pieces is the repo default; the user chose 4096 for Dorothy's boots
   (2026-11-18). The builder takes either. Decide per item: one item is one material is one atlas.
+  A full skirt decides it: its unwrap sets the scale (step 6, "The longest panel sets the map's scale").
 - **Mirrored halves share UVs or not.** Sharing (vanilla footwear does: 63–100 % of mirrored vertices
   share UVs) doubles density and halves the bake, but every baked mark shows on both sides. Unique
   halves cost half the density. For clothes with asymmetric detail (a fly, a buckle on one side), lay
@@ -65,6 +68,9 @@ each face's group (Dorothy: `DOR_UVGroup`), nothing else.
    - **Before cutting an extra seam, look for a trim that covers one.** A one-piece cut only where it's sewn
      leaves panels 0.6 m long, strap to crotch. Unrotated, they filled 22% of the map (2,588 texels/m). A
      waist seam under the belt's middle split them into four: 43% and 3,640 texels/m.
+     Cut one only where the density needs it: the Sock Hop shoes' upper, cut at its back seam alone, unrolls into
+     one S-shaped band, and the shoes still get 3,424 texels/m at 2048 (39.7 % fill) [measured]
+     (`projects/sock-hop-shoes/review/stage5-uv.json`), so it has no side seam.
    - **Cut a wrap-around overlay where the real thing joins.** A sneaker's toe cap, mudguard and heel counter
      as one ring, cut only at the back, unrolled into a bow tie: 49% fill, 3,044 texels/m. Cut across the
      mudguard on each side, where a toe overlay meets its heel counter, it packed to 69% and 3,625.
@@ -77,12 +83,21 @@ each face's group (Dorothy: `DOR_UVGroup`), nothing else.
      curve (`texturing.md` §2).
    - **A path follows the mesh's own rings**, which may cross a foot at a slant: "the same y on both sides"
      may not exist (21 mm outside, 53 mm inside), and a hard pull toward one caps out.
+   - **A strip that climbs as it goes round has no back at each height.** The facing under a shoe's bound edge
+     runs from the counter's top down to the throat, so at most heights its own side is the rearmost vertex, and a
+     cut by that cost landed on the inner side (x 58 mm). Penalise distance from the component's own rearmost
+     point instead: x 95–100 mm, the back [measured] (`point_pen` in `tools/uv_sock_hop_shoes.py`).
    - **Linings grown by normals leave pockets.** Three faces tilted just past the threshold became a knit
      island inside the lining. Join every non-lining patch but the largest to the lining.
 3. **Discs.** `ul.disc_cuts(faces, seams, cost)` opens every component that still isn't a disc (a tube,
    a ring, a closed cord) along the cheapest path between its boundary loops, or between its two
    farthest points when it has none; give it the cost of where a cut hides (the back of a stocking, an
-   inseam, under a knot). What it can't open comes back as `odd`: smart-project those.
+   inseam, under a knot). What it can't open comes back as `odd`. A closed ring (a rolled collar, a belt) cut
+   across is one: both sides of the cross cut are the same vertices, so `disc_cuts` can't open it. Cut it
+   lengthwise along one grid loop (`ul.grid_loop`): try the loop through each vertex of the cross cut and keep the
+   one nearest what the ring lies on. It is a straight row of the grid, not a path that steps across columns. The
+   Sock Hop collar's loop runs 1.4 mm from the top on average (2.1 at most), the belt's 1.6 mm from the skirt
+   [measured] (`lengthwise` in `tools/uv_sock_hop_dress.py`). Smart-project only what is still odd after that.
 4. **Unwrap.** `bpy.ops.uv.unwrap(method="MINIMUM_STRETCH", fill_holes=False, correct_aspect=True,
    margin=0, iterations=20, no_flip=True)` for panels; `smart_project` (45°) for parts a few texels
    across (eyelets, rivets, studs). On small rounded hardware smart projection can fragment (eyelets: 86
@@ -90,13 +105,17 @@ each face's group (Dorothy: `DOR_UVGroup`), nothing else.
    uvl)`: re-unwrap islands that fold over themselves, angle-based first, then smart. Don't re-project
    on uneven density alone (`stretch_outliers`): a ribbon tail gathered into a knot has tiny faces at
    its start, and re-projecting it broke the tail into slivers.
+   A closed piece opened down its back (a thick scarf end, cut along a point attribute its create script writes,
+   `SH_Cut`) unwraps cleanly angle-based; minimum stretch flipped 4 triangles beside the cut (`--scarf` in
+   `tools/uv_sock_hop_dress.py`; `projects/sock-hop-dress/review/stage5-uv.json`, "scarf").
 5. **Hidden faces.** Re-group islands nobody sees (undersides lying on a surface: an island whose
    mean normal faces the surface it sits on) to the low-density group. A layer under another (a corset
    under a vest) is hidden face by face: a ray outward from the body hits the outer layer within a few
    cm. Give back one ring of faces along the outer layer's edge, where the inner one peeks out.
 6. **Orient, density, then pack.** For weave, knit or anything with a grain, `ul.orient_islands(islands, uvl)`
    turns each island so the garment's vertical runs up the map (skip metal; a sleeve takes the shoulder-to-elbow
-   direction, or it turns 45° off its own wales, since the rest pose's arm hangs at 34–45°).
+   direction, or it turns 45° off its own wales, since HUM_F's rest pose holds the upper arm 33.8° and the
+   forearm 33.6° below horizontal [measured]: `docs/outfit-reference-brief.md`, "The body's numbers").
    `ul.scale_islands(islands, uvl, groups, density)` scales each island to its group's density; then select
    every piece's left faces and pack them in one call:
    `bpy.ops.uv.pack_islands(rotate=False, scale=True, margin_method="FRACTION", margin=MARGIN_PX / SIZE, shape_method="CONCAVE")`
@@ -109,9 +128,27 @@ each face's group (Dorothy: `DOR_UVGroup`), nothing else.
    - **The longest panel sets the map's scale.** One that can't turn or be cut (a trouser leg, 1.2 m) fills the
      map's height whatever else is packed. Raise the smaller parts' densities until the scale starts to drop
      (`trousers.md` §8).
+     A circle skirt is the extreme. Cut once at the centre back, the Sock Hop skirt opens to a 198° sector 1.36 m
+     across; on one 4096 with the rest of the dress, visible cloth gets 2,499 texels/m at 59 % fill as laid out
+     [measured] (the Y2K jeans 3,277, Dorothy's clothes 4,544). At 2048 it would be 1,249, under the gate's
+     1,300, so a dress with a full skirt needs 4096. It passed in game (1.0.0.15).
    - **Straighten long trims.** A neckband or rolled hem is a grid: walk its quads and lay it as a rectangle
      from the rows' and columns' mean lengths (`ul.straighten`; `spread=True` measures how far its long edges are off). Stitches and ribs stay
      square, and it packs as a thin strip.
+     Straighten a band only when its two edges are nearly the same length (`spread=True` reports each row's
+     length over the laid one): the Sock Hop belt ran −3 % to +4 % and straightened well. Its collar roll, which
+     curves round the neck, ran −11 % to +9 %; laid straight, its face density p95 was 1.21 against the curved
+     unwrap's 1.08, for 2 % more density [measured] (`--collar_strip` in `tools/uv_sock_hop_dress.py`). Unwrap a
+     band that curves.
+     - **Lay a gathered strip at its open size.** A ruffle or a gathered band is straight cloth drawn in along one
+       edge or into a knot. At the mean, its open part stretches the pattern and its gathered part squeezes it.
+       `fit="longest"` lays it at its longest line, so the free edge's scallops stay round (the Sock Hop ruffle's
+       hem is 1.36 × the mean); `across="widest"` lays it at its widest cross line, so printed dots stay round
+       where it lies open and crowd where it gathers (the scarf's band, 1.28 × the mean). `ul.scale_islands`
+       then sets the island's mean density, so the open line comes out under the group's; to keep the group's
+       density there, scale the island by one factor yourself, as the scarf's band does
+       (`tools/uv_sock_hop_dress.py`). Its `stretched_islands` entry is then by design; say so in the report. The
+       ruffle cost 5 % of fill (46 to 41 %) [measured].
    - **Pipes, wires and ropes need no unwrapping:** lay their strips from the grid (`accessories.md` §6).
 7. **Unflip.** `ul.unflip(obj, nl)`: the exporter splits quads along `loop_triangles`; a concave UV
    quad split on the other diagonal folds a triangle over. It moves the off-diagonal corner until no
@@ -170,6 +207,15 @@ can split differently from its twin and fold a UV triangle. For textured items:
 `tools/export_dorothy.py` does all three (`TEXTURED`). Placeholder items squeeze each piece into a flat
 tile and skip this, but they still fail the folded-triangle check if their UVs fold.
 
+**A one-sheet part on a one-sided shader needs a back.** The whole item takes one shader, so check every part that
+joins an item against it. Give such faces a back at the export: duplicated, wound the other way, on the same places,
+with the same weights and UVs, after the UV winding gate (which would count them as wound against their side). Don't
+move it behind: 0.2 mm behind crossed the front at a crease (12 triangle pairs) [measured], while faces on the same
+places wound apart draw cleanly in game (the Sock Hop petticoat's rows under the belt; on swinging cloth keep a lining
+inset, `cloth.md` §5). A thin part may read as paper with or without a back; then model it closed and drop the back
+(the scarf's ends since 1.0.0.26; `add_back` and `BACK`, now empty, in `tools/export_sock_hop.py`; `modelling.md`,
+"Scarves, sashes and ribbons with bulk").
+
 **Comparing UVs between exports** (another body, a re-export): the glTF exporter orders vertices
 differently for each body, so comparing UV arrays index by index reports moves that aren't there.
 Compare each triangle's three UV corners as a set. Derethee's Body Type 3 meshes matched Body Type
@@ -192,6 +238,16 @@ Lettering or a badge on an item whose maps are approved can go in without touchi
   other islands at a quarter size.
 - Re-run the gate. Prove the rest by hashing each piece's UVs and vertices before and after.
 - Compare the maps on covered texels only: gutters change where an island leaves or arrives.
+- **A patch cut out of a band** (a badge on a belt): take the band's faces round the place, scale their UVs about
+  their middle, move them to free room without turning them, and record the move (scale, from and to centres) in
+  the UV report. The texture maps each patch texel back through the move onto the band, so the band's grain and
+  the letters' frame run on unbroken; only the patch's texels and their gutters change. Sock Hop's belt: 64 faces,
+  38 × 69 mm, scaled ×4 to the badge's 10 texels a mm (`--badge` in `tools/uv_sock_hop_dress.py`; the belt's
+  `patch` in `tools/texture_sock_hop_dress.py`; `projects/sock-hop-dress/review/stage5-uv.json`, "badge").
+- **A part added late** (a piece joining an approved item): lay each of its islands at the item's absolute
+  density, largest first, into the lowest free box, turned 90° if that box is lower, and keep reserved blocks
+  clear (a fur-card sprite block). The Sock Hop scarf took the fill from 60.3 to 61.7 % (`--scarf`,
+  `place_islands`; the same report, "scarf"). Both report `rest_unchanged` from the hashes.
 
 ## Pitfalls
 

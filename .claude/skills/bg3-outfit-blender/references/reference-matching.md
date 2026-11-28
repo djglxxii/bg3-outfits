@@ -45,6 +45,19 @@ what the sheet's views disagreed on (the bows' angle and loops, 2026-11-18).
 - **Scale each region by two landmarks of its own**, then check against a third (natural waist and crotch
   for a torso; the strap tops then landed on HUM_F's shoulder top within 1 cm). A drawn sheet can't be
   scaled as a whole: that one's legs are longer than HUM_F's.
+- **Each part, and each close-up, has its own scale.** The Sock Hop sheet's torso is 5.83 mm a pixel by its belt
+  and bust, its skirt 5.02 by its waist down, its head views about 2.1 and its scarf close-up 0.97 [measured]. Read
+  each from two landmarks on the body under that part (the close-up: the chin and the fur collar's top), check it
+  with a third (the band's outer edges land on the neck's width), and write it beside the part's constants (`PX`
+  in `tools/create_sock_hop_top.py`, `create_sock_hop_skirt.py`, `create_sock_hop_scarf.py`). Compare each part
+  at its own scale (`tools/compare_sock_hop_turnaround.py --scale=skirt`): at the torso's scale the sheet's hem
+  looked 7 cm lower than the model's, at the skirt's the outlines match. Don't refit an approved part to another
+  part's scale.
+- **Where two landmarks disagree, build both and let the user pick.** The sheet's other garments aren't ours: its
+  collar rises toward the shoulders far less than the dress's, so ends drawn reaching 20 mm into the fur covered
+  the whole roll at their sides. The scarf went to the user as A, A2 and B (stage 3); A2 passed in game. Check
+  that a plan's numbers can all hold before building: "about 10 cm long, stopping above the fur collar" couldn't,
+  since the collar's top is 44 mm under the knot.
 - **Scale widths by the body's at each height.** The drawn figure isn't the body: on the torso's scale it
   was 16–21% wider at the top of the torso and 7% at the waist. Multiply each width by k(z) = the body's
   half-width ÷ the sheet's silhouette half-width there (front and back apart), and keep heights on the
@@ -87,13 +100,20 @@ bead's twist and gloss go in the normal map and BM at stage 6, not the mesh.
 
 A photo has no scale and has perspective, so measure ratios between features at about the same depth:
 - the platform's height against the shaft above it, at the heel
-- the toe box's height against the platform at the toe
+- the toe box's height against the platform at the toe, the platform's top read at its welt line along
+  several columns (`footwear.md` §2)
 - band heights within the sole (welt, bead, stripe, outsole)
 - the spacing of lug slots and eyelets against the platform
 
 Write each ratio in a comment next to the constant it sets, with the pixels it came from
 (`create_dorothy_boots.py` does this). Correct ratios between features at different depths by the
 perspective, or leave them until the camera solve.
+
+- **Read a photo in the frame of the body part it shows.** The body can't move. Scale by two lengths that agree and place
+  by a body edge: read against the leg, the Sock Hop shoe photo's cuff top landed 0.5 mm from ours, and the hump the user
+  saw was a heel cup 5.3 cm behind the leg against the photo's 2.4 (`footwear.md` §2).
+- **The photo's proportions are evidence, not the target.** Show a change beside the approved version before adopting
+  it: the photo's taller platform lost to the approved one ("I think I like r14 a bit more").
 
 ## 3. Scale to the body
 
@@ -102,12 +122,18 @@ perspective, or leave them until the camera solve.
   platform was capped at 0.066 so the foot stays inside the boot. Garments sit 4–7 mm off the body.
 - **Anchor one or two sizes to an example mod of the same kind**, measured from its mesh
   (`docs/third-party-mod-study.md`). Dorothy used Phantom of Ruins' boots: length past the toe, shaft
-  top, ball width.
+  top, ball width. Check the mod's size against the bare body as well: a liked mod can be off. Queen's Garments'
+  Primrose pump ends 37 mm short of HUM_F's bare toe (`footwear.md` §5).
 - **Scale a drawn sheet by the body under it, per region,** before choosing offsets or reading a garment as
   baggy. Measure the drawn body at a landmark both show (the waistband on bare skin) and divide the garment's
   outline by it. The Y2K sheet's hips are 1.13–1.19 times HUM_F's: its jeans looked 25–40 mm off her hips when
   laid over at true height, and are 2–10 mm off once scaled. The block-out skipped the step, and the user read
   its seat as "super baggy".
+- **Briefing an image model.** When the user makes the reference with an image model, give it
+  `docs/outfit-reference-brief.md` and the HUM_F rest-pose sheet (`reference/game/brief/`, ignored). Its "The
+  body's numbers" section holds HUM_F's heights, girths and rest pose, measured on the mesh and its bind matrices.
+  Size a girth by tape, the section's convex outline: the cut outline runs into the hollows (94.6 against 91.3 cm
+  at the breasts' most forward point, 101.2 against 97.7 at the seat) [measured].
 - **Fill in the rest from the ratios.**
 - **Label every number as yours until the user confirms it**, and say where it came from.
 
@@ -116,6 +142,9 @@ perspective, or leave them until the camera solve.
 A generator script with named constants (an SDF solid, rings or profiles swept along outlines) makes the
 loop below cheap. Each mismatch becomes a change to a constant and a rebuild. Hand modelling works too:
 place `LM` empties on the features and use `landmarks_from_empties.py`.
+
+When the drawing shows a body part turned from the rest pose (a foot 3° toe-up), turn the body part to the drawn pose
+about its joint, build there, and turn everything back (`footwear.md` §2).
 
 Spend triangles on the silhouette, modelled forms and hard trims, as many as the reference needs. There
 is no cap (SKILL.md stage 1). For scale: Phantom's boots are 61,544 triangles, Dorothy's 38,217, the Y2K

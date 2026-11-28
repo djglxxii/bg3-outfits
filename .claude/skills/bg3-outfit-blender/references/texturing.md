@@ -19,6 +19,9 @@ Library: `scripts/texlib.py` (`import texlib as tl`). Worked examples:
 - `tools/texture_y2k_jeans.py`, `texture_y2k_tee.py`, `texture_y2k_accessories.py`: washed denim and suede with
   separate AO bakes and burned-in lettering, a drawn jersey with folds read off the reference, metal and glass
   (`accessories.md` §7).
+- `tools/texture_sock_hop_dress.py`, `texture_sock_hop_shoes.py`: felt with a print that closes round a circle
+  skirt, an appliqué, angora, long-pile fur, crepe satin at twice its size and a lining baked apart; patent
+  leather, lace with a relief from several features, and a metal's colour from its highlights.
 
 ## Before you start
 
@@ -49,6 +52,10 @@ Library: `scripts/texlib.py` (`import texlib as tl`). Worked examples:
     0.239) was not the belt (0.28, 0.20, 0.18 over 8 views), and a target taken from placeholder
     tiles left the boots twice as bright as the sheet's boots (0.27, 0.165, 0.13). The user found
     both too light in game (1.0.0.15).
+  - **Take a metal's colour from its highlights.** A metal's lit pixels are mostly reflected surroundings, so
+    their median renders dark. The Sock Hop buckle's median gold (0.62, 0.54, 0.47) rendered as dark bronze; the
+    brightest quarter of its 7,585 pixels (0.80, 0.72, 0.64) [measured] renders as the photo's pale gold (`gold`
+    in `tools/texture_sock_hop_shoes.py`). Cloth and leather still take the median.
   - **Items that share a material share its targets.** The belt (clothes item) and the boots carry
     their own `Leather_Primary` default and roughness. Give them the same target, roughness and
     finish in both texture scripts.
@@ -133,6 +140,12 @@ ao = tl.bake_ao(meshes, 2048, distance=0.03, samples=64)
   the shared pieces without the one-sided ones, and the one-sided ones with everything. **Trousers have it in
   motion too:** the other leg's shadow stays on the inner thigh when the legs part. Below the crotch leave the
   other half out, blended over 60 mm (`ONE_SIDED`, `bake_shadow` in `texture_y2k_jeans.py`).
+- **Bake faces that share their places apart.** Baked together, two layers on the same places shade each other at
+  random: lighter and darker rectangles with straight edges (Cycles' bake tiles). A lining made of the outside's
+  faces wound inward is the usual case. Bake the outside without the lining and the lining without the outside
+  (set the piece's `laid` faces in its `mesh_arrays` dict for each bake), and take each side's texels from its own
+  bake. On the Sock Hop skirt the blocks went, 5 s for both bakes (`bake_extra` in
+  `tools/texture_sock_hop_dress.py`).
 - **Lines from a panel with loose walls:** pocket, fly and patch panels carry wall quads whose free edges give
   dozens of tiny chains. Take edges from the panel's largest connected part only (`largest_part`). `tl.kd_sided`
   gives a signed distance (positive to the left of the line, seen from outside), so a seam can have its welt and
@@ -168,18 +181,59 @@ material:
     out along a shadow's edge as worm-like pebbles, and enlarging the scan enlarged them. Why one garment took
     it and the other didn't wasn't measured. Dense cloth with a texture of its own (denim, terry, worsted rib)
     doesn't have the problem.
+  - **Choose the scale by what survives the texel.** Measure the scan's grain first: the peak of its height
+    map's radial power spectrum is its dominant wavelength, and box-filtering it to the item's texel shows how
+    much slope is left. Crepe satin's pebble is 0.47 mm and the Sock Hop scarf's texel 0.37 mm: at real size it
+    kept 25 % of its slope, at ×1.5 44 %, ×2 70 %, ×3 all [measured]. The user found the scarf "too smooth" in
+    game (1.0.0.26); at ×2 and 2.5° [mine], with soft creases along its band (`tl.drape_wrinkles`), they
+    approved it (1.0.0.27; `SATIN` in `tools/texture_sock_hop_dress.py`; `docs/validation.md`, "Sock Hop dress:
+    the neck scarf"). A ×2 pebble is still under the 6–8 texels that survive the mips
+    (`docs/outfit-art-workflow.md`, "What makes fabric read in game"), so it shows from the mid view in. Set the
+    gloss apart from the scan: too shiny to the user at 0.55, the scarf ships at roughness 0.85 [mine], "perfect"
+    in game (`SCARF`; `docs/validation.md`, test dress K).
   - A scan has a direction. The jersey's wales run along x: turn it a quarter so they run up the garment.
 - **A knit needs its large structure in the outline.** The same rib maps read as knit on warmers with
   irregular 8–12 mm rolls and "like rubber" on an even 5 mm band. A rib only in the NM, 0.4 mm deep on
   5 mm wales, likely fades in the coarse mips and leaves the shape's even sheen [my reading]. On a small or
   smooth item, model the ribs or ridges, or choose a matte, lofty material: terry at roughness 0.85 and
   14° tilt on the same band was "better... probably good enough" (1.0.0.15).
+- **Pile, fur and fuzz need a direction.** Lumps with no direction read as a cast surface: a scanned curly pile
+  at its own size read as plaster in game (Sock Hop 1.0.0.15). Draw long pile as tufts lying along the pile
+  (`tl.fur_tufts`): rooted on a staggered lattice, tapering to a point, each lying over the next like shingles,
+  leaning together over a smooth field. Straight tufts read as a brush; a 30° lean over 12 mm read as pelt
+  [mine]. Ease each tuft's root and sides: starting at full height with steep sides they gave a 41° mean tilt,
+  eased and with a 0.04 mm/mm rise 17° [measured]. A fuzzy knit is a looser stitch shaded per stitch under a
+  haze of stray fibres (`tl.fibre_haze`; the Sock Hop top: a 2.3 mm stitch shaded 8 %, hairs 1.5–4.5 mm, two
+  per 2.5 mm square, all [mine]). Keep a fibre at least half a texel wide, or it breaks into dots. Both passed
+  in game ("yes that looks perfect now", 1.0.0.16; `FUR` and `ANGORA` in `tools/texture_sock_hop_dress.py`).
+  - Judge pile by its tilt and in game, not by the step count: the collar still counts thousands of height
+    steps (`height_steps` in `projects/sock-hop-dress/review/stage6-texture-report.json`), not explained.
+  - Pile round a roll needs coordinates along and round it: `meshlib.tube_grid` reads the create script's grid
+    back, and `meshlib.roll_frame` gives mm along the ring and round the section (`collar_coords` in
+    `tools/texture_sock_hop_dress.py`).
+  - Tune a drawn surface on a flat patch first: an 80 × 60 mm patch in numpy answers a change in about a
+    second, the whole dress in 110 s [measured].
 - **A pattern round a ring closes on its seam.** A 1×1 rib repeats every two wales, so it needs an even
   count, round(circumference ÷ wale ÷ 2) × 2; rows round a cross-section need a whole number.
   `tl.rib_knit(w, r, wale_mm, row_mm, rib_share)` returns a rib's height and stitch shade. A scan's tile
   rarely divides a ring: over the last 20 mm before the seam, fade the sample into the one a whole ring
   round (u − circumference), the same round the cross-section, and divide by √((1−s)² + s²) so the fade
   keeps the scan's contrast (`terry_sample` in `tools/texture_aerobics_sweatbands.py`).
+- **A print on a piece cut once round closes only at a multiple of its symmetry.** Laid flat, a circle skirt
+  (or a flared sleeve, a cone hat) is a slice of a ring, and one straight lattice meets itself across the seam
+  turned by the slice's angle: the dots there come out cut or doubled. Cutting them at the seam was rejected
+  ("make the dots uniform across the entire dress", the user). `tl.closing_dots` stretches the angle round the
+  slice's centre by one factor until the slice is a multiple of the lattice's symmetry (90° square, 60° hex), so
+  the turn that carries one edge onto the other carries the lattice onto itself. Sock Hop's skirt: 166° to
+  180°, 8.5 % closer round than down [measured], which doesn't show. Take the centre from the best turn between
+  the edges (Kabsch), not where their lines cross: at 17° apart their few-mm bows put that point 32 px off. In
+  game since 1.0.0.11; the dress passed (1.0.0.15).
+- **Stand a motif upright in the view it was drawn in.** Placed in the cloth's own frame, up along the cloth,
+  the Sock Hop poodle leaned with the flare. Taking up as the cloth's normal crossed with x stands it upright in
+  the front view, as the sheet draws it (`Skirt.frame(front_upright=True)` in `tools/texture_sock_hop_dress.py`).
+  A cord drawn under an appliqué stops at its outline, so one that crosses the outline seems to go into it.
+  Route it round: the leash leaves the collar sideways toward its far end first, and clears the snout by 18 mm
+  or more [measured on the drawing].
 - **Give bumps a profile that eases out at the rim.** A dome √(1 − q) rises vertically at its edge (196
   stepped texels on a knit); (1 − q)² eases out (0). A random factor per stitch goes with that stitch's
   own legs, not the texel's cell.
@@ -198,6 +252,12 @@ material:
   changes: 530 height steps and a thin curved crease on a shin. Give each soft line its own field with its own
   fade at the reach, and add the reliefs. Fade seams out at their ends too, and smooth a line laid by rays by 6
   mm, because the mesh's facets kink it (68 steps left).
+  The same holds for any relief built from several features: give each its own distance, valid everywhere, and
+  take the max of their reliefs. A relief from `min` over features, or from a distance valid only inside a band,
+  steps where the winner changes. The Sock Hop lace drew 1,522 steps where its mesh holes switched on inside a
+  band and at the scallops' cusps (a distance measured straight up to a near-vertical curve); with an arc for
+  each scallop and the nearest of three staggered hole rows, 0 [measured] (`tools/texture_sock_hop_shoes.py`,
+  `projects/sock-hop-shoes/review/stage6-texture-report.json`).
 - **Chase the last steps.** Fifty in one spot were a real fault: a yoke seam that stopped 9 mm short, because
   some faces had changed UV group without their region tag. Print where the steps are (a position range, 25 mm
   cells) and crop the NM there.
@@ -317,6 +377,10 @@ Script convention: `tools/texture_<outfit>_<item>.py -- [--rebake]`. It never sa
   view transform (AgX washes colours out). Dorothy's `render_dorothy_review.py --textured=<cache>
   --pm=<PM.png>` does this (`--panels=outfit` for clothes; `--textured2/--pm2/--pieces2` adds a
   second item, such as the boots). Drop section views: Cycles renders a near-clip section black.
+- **The denoiser misleads both ways.** It smudges white into grey blotches (below), and it smooths a fine knit,
+  pile or haze away: at 64 samples, denoised, the Sock Hop angora looked as smooth as the jersey it replaced; at
+  256 without the denoiser its stitches and haze showed (`denoise=0` in `tools/render_sock_hop_poses.py`). Judge
+  any change to fine texture with the denoiser off.
 - **Review white and pale materials at 128 samples or more.** At 48 the denoiser smudged white leather
   into grey blotches that read as a map fault; part of it was a 1.5% tone mottling, which reads as
   smudging on white (cut to 0.6% [mine]). Check a suspect patch at 512 samples with the denoiser off before

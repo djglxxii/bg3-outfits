@@ -1,0 +1,108 @@
+# Footwear: shoes, boots and heels
+
+For anything worn on the foot: closed boots and shoes over the masked foot, sneakers, and heels. It adds to the stage
+guides and links the footwear method that already lives in them. Worked examples: Dorothy's boots (a lace-up and a
+pull-on, on platforms), the Aerobics and Y2K sneakers (`shoelib`, overlay panels, drawn ridges), and the Sock Hop Mary
+Janes (a heel over a sock, on a reshaped lower leg; `tools/*_sock_hop_shoes*`). Facts per shoe are in
+`docs/outfit-art-workflow.md` §2, "Closed boots over a masked foot", and §5, "Skinning closed boots". Read it at stage 1
+for any footwear.
+
+Contents: 1. Plan · 2. Reference · 3. Model · 4. Skin · 5. Check and show
+
+## 1. Plan: what the shoe follows
+
+**A heel can't lift the character.** The skeleton's ankle stays where it is (HUM_F's `Ankle_L` head at z 0.073 [doc],
+8.0 cm over the bare sole, which sits 0.68 cm under z 0 [measured]), so a heel is built round the leg and the joint ends
+up in its shank. The choice is what the shoe follows. On the Sock Hop heels (10 cm on a 2.8 cm platform) bound to the
+foot, the heel cup squashed ×0.44 at push-off; 80% shin and 20% foot, tilted 3° toe-up, it kept its shape and slid 3 mm
+on the leg in the idle, 16 mm at most in the walk [measured in the side plane]. Those weights passed in game (Sock Hop
+1.0.0.21). The cost is the floor (§4).
+
+**Which kind decides the pieces:**
+
+| Kind | Masks | Pieces | Example |
+| --- | --- | --- | --- |
+| Closed boot or shoe over the masked foot | `feet` (vanilla footwear lists `feet`, `shins`, `Pants`) | the shoe; legwear ends inside the shaft | Dorothy's boots |
+| Heel over a sock | `feet`; `shins` and `knees` too if the calf changes | shoe and sock; a reshaped lower leg only if the leg above the sock should change shape | Sock Hop Mary Janes (calf slimmed lightly: the user's "a") |
+| Bare open heel or sandal | `feet`, `shins`, `knees` | shoe and a posed-leg skin piece (`modelling.md`, "Skin pieces") | Serenity, Queen's Garments; Greco-Roman's sandals next |
+
+Over a sock, HUM_F's leg above `feet` (z 0.10 up) lies inside a drawn 10 cm heel's sock and shoe in side view, and the
+raised ankle falls where the leg is narrowest (54 × 77 mm at z 0.14) [measured]. An open shoe shows the foot, so the foot
+must be posed (`docs/third-party-mod-study.md`, "A heeled shoe").
+
+**Study a heel mod's posed foot before shaping any heeled shoe.** The foot a shoe implies (its instep, where the toes
+end, how high the heel stands) shows through the opening and decides the box. The user's advice, after a first heel
+looked "like a malformed foot": "look at other mod examples". Where they are and what they show:
+`docs/third-party-mod-study.md`, "Heels on a reshaped leg: Queen's Garments". Render each piece from the side at one
+scale beside yours and the vanilla foot, then ray-cast its front and top profiles along the centre line.
+
+## 2. Reference
+
+- **Read a shoe photo in the leg's frame.** The leg is the one thing that can't move. Scale by two lengths that agree
+  and place by the leg's back (`reference-matching.md` §2). On the Sock Hop photo the heel's height and the leg's depth
+  both gave 0.365 mm a pixel [measured], and the photo's cuff top then landed 0.5 mm from ours. There the hump the user
+  saw was a heel cup 5.3 cm behind the leg's back, against the photo's 2.4.
+- **A platform reads by the toe box over it.** Compare the box's height over the sole (the photo 3.2 cm, ours 4.3
+  [measured]), not the sole alone. Read a platform's top at its welt line along several columns: one column near the
+  arch takes in the upper's shadowed foot and reads high.
+- **The photo is evidence, not the target.** Show a change beside the approved version. The photo's taller platform
+  (r15) lost to r14: "I think I like r14 a bit more".
+- **Turnaround sheets look down on the feet** (`reference-matching.md`, "Compare footwear from the sheet's own
+  elevation").
+- **Build in the drawn frame.** The Sock Hop shoe is drawn with the foot 3° toe-up from the rest pose. Turn the leg
+  piece −3° about the ankle joint, build every part against it, and turn them all back +3° at the end (`tilt` in
+  `tools/create_sock_hop_shoes.py`).
+
+## 3. Model
+
+The method is `modelling.md`'s "Solids sampled in rings" on `shoelib` (`sl.Solid`, `sl.build_upper`,
+`sl.build_sole`); sneakers add overlay panels and drawn ridges there. For a heel:
+- **The instep runs on from the shin.** On a heel the foot stands steep. Draw the box's top (`ZT_CTRL`) as the instep,
+  from the shin's front down to the vamp, with no step at the ankle. Queen's Garments' posed foot has its front within
+  1 cm of plumb from z 0.29 down to 0.06 [measured]. A flat, sneaker-like instep (z 0.07–0.08 for 5 cm) under a plumb
+  ankle read as "a malformed foot"; raised to the photo's sock line, "yeah that looks much better" (r14). A boot has
+  the same rule: its vamp runs straight back into the shaft (`failure-modes.md`, the instep hump). Check the front profile (the sock's, or
+  the posed foot's in an open shoe) in side view against the photo's before rendering.
+- **End the leg's column above the arch** (`TUBE_LOW`). A heel's ankle stands over the arch, and the smooth union with
+  the foot box swells both where they run together (`modelling.md`, "Solids sampled in rings"). 0.100 removed a 1 cm
+  bump; keep it under the ankle arc's spine (`Solid` asserts it). Recentre the foot's width curves (`XC_CTRL`,
+  `A_CTRL`) on the measured tube afterwards.
+- **End the ankle arc before the toe rings.** A heel lifts the ankle, so the arc grows. At `Z_ARC` 0.170 it ended past
+  `Y_TC` and the foot rings ran backwards: 5,080 self-crossings and a dotted line across the toe. Check
+  `info["arc_end_y"]` from `build_upper` against `Y_TC` (0.150 gave 0.0644 against 0.072).
+- **Seat a block heel on the sole as built** (`build_heel`; `modelling.md`, "Profile sweeps").
+- **A sole profile's points change by index** (`sole_profile`; `modelling.md`, "Profile sweeps").
+- **A facing stops short of the shell** where a low waist turns the upper in (`rolled_edge`; `modelling.md`, "Turned
+  edges"). Split the normals at a bound edge, and give a fold-down cuff its own vertices per layer (same section).
+- **A strap across the rim** onto the sock: `modelling.md`, "Straps on a surface".
+- **Keep a switch for a size the user may revisit.** `--toe=<mm>` stretches the forefoot from the arch's end to the
+  tip; the heel, arch and strap stay, and 0 rebuilds the old shoe. The toe went +35 mm, passed in game, then back to
+  +25 on the user's word, each time one rerun of the stages.
+
+## 4. Skin
+
+- A shoe over the masked foot: `skinning.md`, "Closed footwear" (weights by the angle round the joint), and docs §5.
+- **On a reshaped leg, every piece takes the leg piece's weights exactly.** The Sock Hop shoe, strap, buckle and sock
+  copy the leg's (Knee 0.8, Ankle 0.2 below z 0.25). One blend of two bones is one transform for the whole foot, so in
+  566 poses nothing on one foot crossed anything else on it (`tools/skin_sock_hop_shoes.py`; checked by
+  `tools/check_sock_hop_shoes_poses.py`, `projects/sock-hop-shoes/review/stage4-poses.json`). This is the exception to
+  heel and sole on `Ankle_*` (`mod-patterns.md` §1): Serenity and Queen's Garments bind shoe and leg to `Knee_*` alone.
+- **The floor is the cost of following the shin.** Where the vanilla foot stands, the sole's lowest point went 1.4 cm
+  under the floor idling, 3.2 running, 4.7 sneaking and 8.9 kneeling (the vanilla foot 1.0–2.5) [measured]. Judge a
+  floor number against the last shipped shoe: load its GLB. The test heels already in game measured the same within
+  0.3 cm, so the new heel showed the user nothing new.
+- **A longer toe sinks deeper.** A rigid shoe tips with the shin, so the toe goes into the ground where a loop leans the
+  shin forward. Toe as built / +25 / +35 mm: sneak 47 / 55 / 64 mm, run 32 / 43 / 48, jump 71 / 91 / 99 [measured] (the
+  bare foot 11, 11, 45). Tell the user before the build. Bending the front at the ball would cure it but the pieces would
+  no longer move as one: not tried.
+
+## 5. Check and show
+
+- Lowest point at z 0 (`modelling.md`, "Checks after every rebuild").
+- **Length against the bare foot, after every change at either end.** A side review at the drawing's scale judges
+  shape, not size. Draw the bare foot's toe tip on the review renders and print the shoe's length beside the foot's.
+  HUM_F's bare foot, standing flat, runs y −105 to +146 mm in the shoe's frame [measured]. The Sock Hop shoe lost 2 cm
+  when its back moved forward and its tip stayed, nobody measured it, and in game "she has the feet of a child"
+  (1.0.0.20). A liked mod is no proof of size: Queen's Garments' Primrose pump ends at +109.
+- Pose checks with the foot poses and the game's loops (`skinning.md`, "Test in poses"); render the item with its masks
+  (`tools/render_sock_hop_poses.py item=SH_ShoesItem mask=150,36,15`, views feet, footl, footr, footfl).

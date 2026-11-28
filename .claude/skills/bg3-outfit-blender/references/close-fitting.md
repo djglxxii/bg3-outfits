@@ -39,6 +39,23 @@ had 262 at 8 mm (`docs/third-party-mod-study.md`, "Close-fitting cloth over the 
 needs dense mesh for detail elsewhere, rest the dense parts on an envelope or keep them as coarse as the
 body.
 
+**A garment made of the body's own faces copies its modelled forms.** The Sock Hop bloomers, the body's thigh faces just
+off the skin, kept its mound: 13 mm proud of the groin creases, a rim folding to 99°, a pouch from the front. Moving the
+surface failed three ways (lifting toward the neighbours, letting it give inward too, a membrane). The belly's envelope
+worked (`tools/create_sock_hop_bloomers.py`, stage 3e; shown to the user, not judged in game on its own):
+- a chart of rays from one point inside the pelvis, so the creases can't drain anywhere;
+- a window wider than the form (30 mm on a 60 mm mound; at 18 mm it stayed 4 mm proud), keeping 40% of the excess,
+  blurred at half the window, to round the rim [mine];
+- only the hits that run on continuously (above z 0.93, within 12 cm): below that the rays run inside the thigh and the
+  distance jumps;
+- the weight tapered inside the chart, so its edges move nothing, and the move spread to the vertices the rays can't reach
+  (a harmonic fill; the rim's fold went from 116° to 102°);
+- `ml.blur_masked` on the masked excess: the crotch's lift (§3) overshot 45–87 mm where the region is narrow against the
+  window.
+
+Weld a body copy's split seams first (`remove_doubles`), and lay a turned edge's facing on the skin at its offset (a
+straight one went into the thigh: 49 crossings).
+
 **Bridging a groove is right.** Cloth spans the spine, the cleavage and the seat cleft. Shadowheart's camp
 top bridges the spine about 13 mm; the leotard about 9.5.
 
@@ -73,6 +90,8 @@ only in raking light. It's their call: ask.
 
 **The drawing's depth follows its own bust.** A cut keyed as fractions of the torso's depth jumps where the
 body's depth peaks (the nipple). Draw it as a curve in absolute coordinates (§4).
+
+To span the cleavage instead of showing it, see `modelling.md`, "A fitted top that bridges".
 
 ## 3. The crotch
 

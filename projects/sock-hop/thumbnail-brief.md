@@ -19,6 +19,9 @@ items image.
     are and asks the model to keep them. The earlier brief's slight smile is gone.
   - **She is named** in the brief, and told apart from her dark-haired look, so the model keeps her silver hair and the
     screenshot's face.
+  - **Direction, corrected 2026-11-27.** This brief said she turns and looks toward the picture's left. The screenshot
+    has her head and her bent arm on the picture's right, so the direction words now follow it. The prompt followed
+    the screenshot too, and so does the shipped cover (1.0.0.36).
   - **Two items, two tall panels,** the template's two-item layout. The Mary Janes are low and wide, so the brief asks for
     them large and centred in their panel, not small at its top.
   - **Black on near-black.** The skirt, belt and shoes are black and the template's canvas is near-black brown, so the brief
@@ -38,9 +41,9 @@ items image.
   The colours are the in-game mid-tones from the icon brief, each measured at the default dye. The screenshot looks warmer
   because of the game's light.
 - **After generating:** the template's checks apply (Part 1, "After generating"). On her, check that she is the
-  screenshot's Shadowheart: silver hair with the braid and the hair ornament, her face, her calm look off to the left, and
-  her raised left hand. Then check the scarf (one knot at the front, two short ends), the single poodle on the picture's
-  right, the lace at the hem only, and the socks' ruffles.
+  screenshot's Shadowheart: silver hair with the braid and the hair ornament, her face, her calm look off to the
+  picture's right, and her raised left hand. Then check the scarf (one knot at the front, two short ends), the single
+  poodle on the picture's right, the lace at the hem only, and the socks' ruffles.
 - **Credits.** Shadowheart wears no appearance mods, so this page has no credit line for Elven Head Pack and Tav's Hair
   Salon (the user, 2026-11-27: "drop the credit line for this page").
 - **Once the image is in:** strip it, then rebuild and sync. The build packs it as the Mod Manager logo and the Toolkit sync
@@ -100,10 +103,10 @@ items image.
 > - Full length, from the top of her hair about 25 px below the image's top edge to her soles about 40 px above
 >   the bottom edge. She fills about 95% of the image height, centred about 370 px from the left edge.
 > - Her pose and her expression are exactly the screenshot's; keep both as they are. She stands facing the viewer,
->   turned very slightly toward the left of the picture, her feet close together with the toes forward. Her right arm (on
+>   turned very slightly toward the right of the picture, her feet close together with the toes forward. Her right arm (on
 >   the picture's left) hangs straight down beside the skirt, the hand relaxed. Her left arm (on the picture's right) is
 >   bent at the elbow, the forearm raised in front of her waist just beside the belt, the hand loosely curled. Her head
->   is turned slightly toward the left of the picture, and she looks off to that side, past the viewer. Her face is calm
+>   is turned slightly toward the right of the picture, and she looks off to that side, past the viewer. Her face is calm
 >   and composed, lips closed, as in the screenshot.
 > - Semi-realistic, like a high-quality in-game character render: natural skin, real fabric, accurate materials.
 > - Behind her: a camp at night, in soft focus. It has a tent of deep red and gold fabric, warm hanging lanterns,

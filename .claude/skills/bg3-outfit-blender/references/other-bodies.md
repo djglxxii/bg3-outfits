@@ -95,6 +95,13 @@ Agree on these with the user, as for a new outfit (SKILL.md, stage 1):
   badly, because her own body differs (Derethee 1.1.0.3, `docs/validation.md`). Subraces may share one
   equipment race: forest, deep and rock gnomes wear one fit, and lightfoot and strongheart halflings
   another. List the characters the user will test with.
+  A race that reaches a fit through `DefaultParent` wears its meshes but not its skin. An item with bare-skin pieces
+  (`skin_suffix`) then needs a visual for each skin material that reaches it: tieflings drew the Sock Hop legs on the
+  human body's skin until the builder gave them a twin (`SKIN_TWINS`; Sock Hop 1.0.0.34 in game; `docs/windows-workflow.md`,
+  `skin_suffix`). For a new body, check that `SKIN_MATERIALS` (`bg3outfits/material.py`) lists it. Measure that body
+  under each piece first. The tiefling's legs lie within 1–5 mm of HUM_F's with the same hide regions [measured], so
+  the pieces stay as they are; her toes run up to 22.6 mm longer [measured], so a piece over a bare foot would need
+  recutting from her own body, as the Queen set's open heels are [doc].
 - **Which items she keeps unfitted.** A body whose feet match a fitted body's can keep that body's boots
   through `DefaultParent`, but her animations are her own. The half-orc's feet match Body Type 3's
   within 0.9 mm, yet her sprint flexes the ankle up 51° (Body Type 3's: 16°). There the red boots fold
@@ -563,7 +570,7 @@ far enough to sink the bow knots 30 mm into her shoulders, which no synthetic po
   tails ship skinned (half-orc plan §11, §16). When two sets share sphere names, prefix one: equal names
   clash in the preview.
 - **Refit the colliders to the new body** (`fit_<outfit>_colliders.py body=<BODY>`) and size them from
-  the moving limb (`skinning.md`, "Cloth parts").
+  the moving limb (`cloth.md` §7).
 - **Run the fit with `bulge_mm=8` on every body and read the growth.** How far the deltoid stands out of
   its fitted sphere predicts the raised arm's dip before the preview runs. Under 8 mm (Body Type 1 5.5,
   gnome 4.2, halfling 6.6) the shoulder tails dip at most 3.0 mm, in 4 vertices or fewer, as fitted. Over
@@ -638,6 +645,8 @@ far enough to sink the bow knots 30 mm into her shoulders, which no synthetic po
 ## 9. In game
 
 Test each body with the characters named in the plan; one character per equipment race is enough,
-since subraces share one (§1). Then look at a character of each body already released, to show nothing
+since subraces share one (§1). Races that reach a fit through `DefaultParent` count as their own: on Body
+Type 1 elves have their own locomotion and half-elves move with the human loops, so for cloth test an elf
+and a human or half-elf (`cloth.md` §11). Then look at a character of each body already released, to show nothing
 changed for them. Ask about running as well as walking: the back of the knee is where a second body
 shows what the gait poses miss.

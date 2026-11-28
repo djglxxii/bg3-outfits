@@ -44,3 +44,35 @@ Compared with the character file and both icons [reviewed]:
 
 The logo goes into 1.0.0.31, rebuilt before Publish Local (1.0.0.31 was never installed or published), and the Toolkit sync
 copies it to the project's `thumbnail.png`.
+
+## The shipped cover: Shadowheart (2026-11-27)
+
+Everything above is the Serelith cover. A cover of Shadowheart, from the rewritten brief and her screenshot
+(`thumbnail-character.png`), replaced it at the same path and shipped in 1.0.0.36 (commit 9c1eed8). No validation was
+recorded for it at the time. The handbook entry "Check what a thumbnail borrows from its layout reference" names the two
+faults to look for, a backdrop copied from Derethee's and a second gold pin on the dress panel; the ignored drafts show both
+on the Serelith cover's drafts and similar ones on this cover's first draft. This section was written afterwards, during
+the handbook fold, from the final image and the ignored drafts in `temp/sock-hop/thumbnail/` (`shadowheart-draft-1.png`
+to `-3.png`, `shadowheart-edit-prompt.txt`).
+
+- **File** [measured]: 1920 × 1080, RGB PNG, 2,524,514 bytes; its only ancillary chunk is an ICC profile (no text). The same
+  bytes as the ignored `shadowheart-master.png`. The only file in `art/modio/`. `python outfit.py strip-metadata --check`
+  on it reports 0.
+- **Text** at full size [reviewed]: `Sock Hop Outfit`, `Two pieces. One poodle.`, `Sock Hop Dress`, `Sock Hop Mary Janes`;
+  the labels match the manifests. The first draft had a stray mark on the "k" of the right label; the final's is clean.
+- **Her, against the screenshot** [reviewed]: not mirrored. Her head is turned toward the picture's right and she looks off
+  that way; the bent left arm is on the picture's right, the hanging right arm on its left; silver hair in a high knot with
+  the ornament and the braid; a calm face, lips closed. One poodle, on the picture's right of the skirt.
+- **Backdrop against the style reference** [reviewed]: the first draft put a lantern low at the left edge with the chest
+  under it, as Derethee's cover has them. The edit pass asked for a new camp behind her. The final has a wine-red tent with
+  a gold-fringed valance at the upper left, two lanterns hanging high, the chest low at the far left behind ferns, and a
+  rug over flagstones. The chest's corner is still near Derethee's; tent, chest and rug are the standard backdrop's props.
+- **Gold pin** [reviewed]: in the first draft the leader line ran on into the dress panel and ended at a gold dot on the
+  panel's poodle too. In the final the gold dot is on the worn poodle's collar only (#FFCA22 at its centre [measured]),
+  and the line ends at the dress panel's left border. Where the panel's leash meets the collar there is a small
+  copper-brown clasp, about 10 × 12 px [measured], which the dress icon doesn't draw. It isn't the leader's gold; whether
+  it is what the removal left can't be told from the image.
+- **320 × 180** [reviewed]: the title reads; she, the dress and the shoes are recognisable.
+
+Not checked here: the panels piece by piece against the icons (the Serelith section's checks weren't repeated), the
+title's clearance from the border, and how the drafts were judged when they were made.

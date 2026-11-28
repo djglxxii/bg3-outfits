@@ -183,6 +183,9 @@ What the module handles, and what to watch if you write your own:
   global matrix first and derive each `matrix_basis` from the desired parent, the parent's rest and
   the bone's rest. Setting them in any order without an update reads stale parent matrices and
   stretches the pose.
+- Put a collider on a bone through the same matrix as the skin, `world_deltas(skel, an, t)[bone] @ skel.bind[bone]`.
+  `world_pose` keeps the animation's root motion, which the posed body in Blender doesn't: it put the colliders 6 cm
+  off the body (`tools/cloth_cover.py`; `cloth.md` §7).
 
 ### 3b. Settling cloth in a posed shape
 

@@ -1,11 +1,11 @@
 """Sock Hop Outfit: the dress's white bloomers and the thigh skin piece under them, for HUM_F (camp body item,
 projects/sock-hop-dress). Stage 3e.
 
-The rough test settled what goes under the skirt (docs/validation.md, Sock Hop 1.0.0.3; handbook, "Keep what is under a skirt
-inside the game's colliders"): the body's `Thighs` region is hidden, the thighs come back as a skin piece (the body's own
-faces below z .87) and the hips as bloomers, a copy of the same surface just off it, whose weights lean half on the thigh so
-that they stay inside the game's cloth colliders in every crouch and the skirt never shows them through it. In game nothing
-came through ("I can see no noticable clipping"). These are those bloomers, made a garment [mine]:
+The rough test settled what goes under the skirt (docs/validation.md, Sock Hop 1.0.0.3; the method:
+.claude/skills/bg3-outfit-blender/references/cloth.md §8): the body's `Thighs` region is hidden, the thighs come back as a skin
+piece (the body's own faces below z .87) and the hips as bloomers, a copy of the same surface just off it, whose weights lean
+half on the thigh so that they stay inside the game's cloth colliders in every crouch and the skirt never shows them through
+it. In game nothing came through ("I can see no noticable clipping"). These are those bloomers, made a garment [mine]:
 - the leg opening cut level at z LEG_EDGE (the test's ran along the body's triangles), turned under as an elastic edge with
   a facing inside, so it reads from below with a one-sided shader;
 - a little fullness in the leg, gathered into that edge: up to PUFF more round the thigh, none where it faces the other. The game's

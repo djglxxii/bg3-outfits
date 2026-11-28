@@ -18,6 +18,9 @@ Library: `scripts/skinlib.py` (`import skinlib as sl`). Worked examples:
   skin-tight one-piece, tall shoes by the angle round the joint, bands round a limb.
 - `tools/skin_y2k_jeans.py`, `skin_y2k_tee.py`, `skin_y2k_accessories.py`: wide legs as one function of place
   (`trousers.md` §7), a close tee with sleeves, a chain and rigid glasses (`accessories.md`).
+- `tools/skin_sock_hop_dress.py`, `skin_sock_hop_scarf.py`, `skin_sock_hop_shoes.py`: a trim that runs past its
+  garment onto skin, a rigid buckle with a wide hand-over, ribbons hanging from a knot, shoes on a leg piece. The
+  skirt's held part is in `cloth.md` §3.
 
 ## Before you start
 
@@ -40,7 +43,7 @@ Library: `scripts/skinlib.py` (`import skinlib as sl`). Worked examples:
 | On a bending surface, touching it | lace facings, straps, eyelets, appliqués | That surface's, then fitted (`sl.fit_to_surface`) |
 | Strands that touch | laces, fringe, tassels | Fitted or copied, then `sl.spatial_smooth` |
 | Hanging | skirts, flaps, coat tails | The body's, then smoothed across the panel (recipes §2) |
-| Cloth | ribbon tails and loose parts that should swing | Skinned like what they hang from, in their own mesh flagged Cloth, with pin paint (below) |
+| Cloth | ribbon tails, loose parts and full skirts that should swing | Skinned like what they hang from (a skirt's held part: the skin's, by distance, with the thighs' share on the pelvis), in their own mesh flagged Cloth, with pin paint (`cloth.md`) |
 | Rigid | soles, heels, hat brims, buckles, plates | One bone, one influence per vertex (recipes §2a), or a position function that comes out single-bone there. Never a whole mesh on one bone ("Rigid items", below) |
 | Over a masked region | a boot's foot, a glove's hand | A position function by bone heads and measured blends; nearest-face copies hit the wrong part |
 
@@ -71,6 +74,13 @@ expressions (`projects/aerobics/review/stage1-plan.md` §15).
   (`DRAPE_BLEND` in `tools/skin_dorothy_outfit.py`). Measure the distance at the body's own positions,
   so a body where the two never come close keeps its weights exactly. The reach depends on the body's
   deepest fold (`other-bodies.md` §6).
+- **A trim that runs past its garment's edge follows the skin there.** Each part of a trim follows what that part
+  lies on. The Sock Hop collar copied the top's weights at the nearest point, but 2,187 of its 5,280 vertices lie
+  past the off-shoulder neckline, 3–9 mm off bare skin, and carried the neckline edge's weights there: with the
+  arms raised her shoulder came up through it. Each vertex now takes the skin's weights where the skin is nearer
+  than the top, and the top's elsewhere, with the share averaged over the weights' own 8 mm so the 12 mm roll stays
+  whole [mine] (`COLLAR_SIGMA`, the collar block in `tools/skin_sock_hop_dress.py`). Arms up 100°: 294 crossing
+  pairs to 0; to the side 80°: 88 to 0; the worst stretch 1.63 to 1.29 [measured].
 
 **Give one weight function to parts that meet.** Dorothy's sole and upper share one function of
 position, so the welt seam moves as one and the heel block comes out Ankle-only (rigid) without a
@@ -94,7 +104,14 @@ special case.
   30), and the buckle flattened into a parallelogram. One copy of the panel's weights under its centre
   (`ONE_WEIGHT` in `tools/skin_dorothy_outfit.py`) took all of them to 0. Aerobics' belt buckle did the
   same (frame and panel 0.38 mm apart); there the belt under it is blended to the buckle's weights over
-  12–22 mm. It suits a part with pieces of its own that can meet, or one that spans a fold.
+  12–22 mm. It suits a part with pieces of its own that can meet, or one that spans a fold. That ramp is one data
+  point, not the rule: on a larger buckle it put the strain beside the frame (next bullet).
+- **Hand a rigid part over to the surface's own weights over a wide band.** A short hand-over puts all the
+  bending beside the part into it. The Sock Hop buckle (48 mm frame) with the Aerobics proportions, rigid to
+  26 mm from its centre and the waist's own from 40 mm, stretched a few belt edges beside the frame 1.87 times in
+  the sprint, while p99 was 1.2. Ending the hand-over at 60 mm gave 1.41 and at 80 mm 1.24, with no new crossings
+  among belt, buckle, top, skirt and body in the sprint, run, crouch and spine poses [measured]; 80 mm is [mine]
+  (`BUCKLE_BLEND` in `tools/skin_sock_hop_dress.py`). Sweep the end and read the largest stretch and where it is.
 - **Small parts and keepers on a bending surface keep the surface's weights.** A stud riveted to a panel
   can't bend along if it is rigid: one set per stud crossed the vest in every walk and run frame (up to
   37 and 59 pairs, against 2; `--one-weight-each`). A belt slider whose ends rest on the garment, made
@@ -120,7 +137,8 @@ facts: `docs/windows-workflow.md`, "A mesh must follow at least two bones".
 
 **Read the GR2's own weights.** The trip back through glTF fills in weights the GR2 doesn't have, so a
 vertex-by-vertex comparison passed the broken meshes. Read the GR2 with LSLib: `BoneBindings`, `HasBoneWeights`
-and `UserMeshProperties.Flags` (16 is skinned, 40 is Larian's rigid monocle, 0 is neither).
+and `UserMeshProperties.Flags` (16 is skinned, 40 is Larian's rigid monocle, 0 is neither). How to read it:
+`docs/windows-workflow.md`, "Build, inspect and deploy" ("Read a GR2 as stored").
 
 ## The fit to a bending surface
 
@@ -141,8 +159,9 @@ so the steep part of a weight ramp lies off it (a stage-3 change; Dorothy's `LAC
 
 ## Closed footwear
 
-A boot's foot lies over a masked region, so its weights are a position function. Two rules came from
-footwear that a height blend can't serve.
+A boot's foot lies over a masked region, so its weights are a position function. A heel on a reshaped
+lower leg follows the leg piece instead (`footwear.md` §4). Two rules came from footwear that a height blend
+can't serve.
 
 **Weight tall footwear by the angle round the joint, not by height.** The ankle is a hinge: points at
 one angle from it, measured from the shin's axis in the side view, keep their places relative to each
@@ -200,50 +219,8 @@ a 12 mm Gaussian in space (`sl.spatial_smooth`) removed them. Folds in the run: 
 
 ## Cloth parts
 
-The facts are in `docs/windows-workflow.md`, "Fit and skin original art": the Cloth flag, the
-`COLOR_0` pin paint, `ClothProxyMapping` and the cloth colliders. Dorothy's bow tails are the worked
-example. They were tried in game from 1.0.0.8 to 1.0.0.12, and `docs/validation.md` has each step.
-
-- **A cloth part is still skinned.** Give it the weights of what it hangs from, and put it in its
-  own mesh with `ls_properties.cloth` set.
-- **Paint `COLOR_0` red 0 where the part is pinned and 1 where it is free**, with nothing in
-  between, as the Deathstalker does. Pin every connected part somewhere.
-  `check_garment.py --cloth` checks both.
-- **Pin what should rest on the body.** End the pin where a plumb drop clears the body, lifted a few
-  mm there, and leave no outward kick where the pin ends. In game, the free part drops from where
-  the pin ends: a tail pinned on top of the shoulder fell into the arm, and one kicked out of its
-  knot hung like an upside-down L. Preview the drop with `tools/preview_dorothy_cloth.py` before a
-  build.
-- **Arms need the garment's own colliders.** HUM_F's body set has no arm capsules, so the cloth
-  passes into a moving arm. Fit a snug set into `art/cloth_collider.json` with
-  `tools/fit_dorothy_colliders.py`. It works in game from 1.0.0.10.
-- **Size a collider from the moving limb, not the resting one.** A capsule is round. Where a muscle
-  bulges out of the fitted circle, it moves through cloth resting on it as the limb moves. Body
-  Type 2's deltoid stood 11.6 mm out of its fitted shoulder sphere (Body Type 1's: 5.5), and with the
-  arms raised to the side the shoulder tails went 4.7 mm into the arm. Growing the sphere fixes the
-  move but lifts the resting tails off the arm, so sweep the size and look at both. `bulge_mm=` grows
-  a joint sphere until no skin in its capsule's end tenth stands out more than that. Body Type 1's
-  set already meets 6 mm as fitted. On Body Type 3, 8 mm grew the shoulder sphere 3.6 mm and brought
-  the raise to 0.9 mm, with the idle tails 11 mm off the skin (median) against 7.4 before. Meeting the
-  rule isn't proof, and a sweep isn't smooth: the halfling met 8 mm as fitted and still dipped 3 mm,
-  and some larger sizes made it worse. Compare the sweep's clean ends and the resting tails
-  (`other-bodies.md` §7).
-- **Fit circles robustly.** A slice that holds only part of a limb's ring fits a wider circle (one
-  forearm slice of 67 mm among 49–53). The fitter drops slices more than 4 mm and 3× the median off
-  the radius line [mine].
-- **Near the thigh, ship the part skinned.** The body's leg capsules stand 4–6 cm off the thigh and
-  act on a mod's cloth whatever its own set holds. They push the tail out into an L. Shape such
-  parts with a Blender cloth drop (`tools/bake_dorothy_thigh_tails.py`) and ship them skinned in the
-  settled shape. They look right in game from 1.0.0.12.
-- **A dropped tail's shape is its pin and gravity.** Under Dorothy's hanging thigh tails the fitted
-  leg capsules sit 4–17 mm inside the stocking, and no tail vertex comes within 4 mm of one. So the
-  drop's shape is set by where the pin ends, and a leg that tapers more below it hangs the tail
-  further off. Settle against capsules: dropped against the stocking mesh itself, the tails were held
-  6–9 mm off it even beside the pin, a solver artefact (`collide=stocking` keeps the option; don't
-  ship it). Compare edge lengths before and after every drop: Body Types 1 and 3 kept them within
-  0.2%, but a fast-tapering thigh stretched the halfling's pin row up to 6.8% (`other-bodies.md` §7).
-- **Preview the drop in the body's own idle,** not only a stand-in pose (`preview_dorothy_cloth.py
-  anim_idle=<dae>`): the gnome's still idle holds a hand on the hip.
+A cloth part is still skinned, like what it hangs from. The method for tails, panels and skirts, the colliders
+included, is in `cloth.md`; the facts are in `docs/windows-workflow.md`, "Fit and skin original art".
 
 ## Bind
 
@@ -292,6 +269,13 @@ summaries and fit misfits as `OUT` lines.
      `anims=tag:<dae>,…`. Run each body's walk, run and sprint every 0.1 s for anything worn on the
      legs, and its walk and run for anything on the shoulders: the gnome's moved her shoulder blades
      enough to sink bow knots 30 mm into her shoulders, which no synthetic pose showed.
+   - **Add the crouches for anything round the hips.** Walk, run and sprint don't fold the hip far. HUM_F's
+     `STAT_Sneak_Combat_01_Loop`, `LOCO_Sneak_F_Combat_01_End`, `CMBT_Skill_JumpFlight_01_Cast`,
+     `CUST_InspectingCorpse_01` and `CUST_SittingGround_01` fold it most: found by extracting every
+     `HUM_F_Rig_DFLT_*` animation (1,175; 934 convert to DAE) and sorting them by hip bend. `tools/cloth_cover.py`
+     lists 17 (`ANIMS`).
+   - **Pose each animation set that wears the mesh.** On Body Type 1 elves have their own locomotion; half-elves and
+     humans use `HUM_F_Rig`'s (`docs/outfit-art-workflow.md`, "Game animations for pose tests").
    - **For tight legwear, measure the skin that shows, not just crossings.** Count the visible body
      triangles the garment covers at rest whose posed normal no longer meets it within 30 mm, per
      frame, in mm² (Derethee's stage G, `body-type-2-plan.md` §17; `skin_exposed_mm2`, with the back of
@@ -305,6 +289,15 @@ summaries and fit misfits as `OUT` lines.
    from "this body folds more" when comparing bodies.
    - Read *where* the body crosses itself before calling anything residue. HUM_F's 400–460 pairs per run
      frame are its fists; the hip crease's are in sit, crouch and kneel (146–190).
+   - **Measure a body copy against the region it copies.** A skin piece made of body vertices with the body's
+     weights crosses where the body does. The Sock Hop thigh piece's 14–20 mm crossings behind the knee in the run
+     and sprint matched the hidden Thighs region posed on its own, pair for pair to a tenth of a mm [measured].
+     Pose the hidden region as the piece's baseline (`bare_thighs` in `tools/check_sock_hop_dress_poses.py`).
+   - **Measure a new garment against one that passed in game,** in the same poses and sorted the same way
+     ("Sleeved tops"). The Sock Hop top's idle armpit (her arm into the side panel 14.6 mm, her side into the
+     sleeve 14.3 mm, 180 folds) was no worse than the Y2K tee's (14.5, 13.9, 310) [measured]; it passed in game.
+   - **Measure stretch as edge length against rest:** p1, p99, the largest, and where the 20 longest are. One
+     narrow band can hold the whole strain, which p99 hides (the buckle in "Sort every piece into one kind").
    - **Judge an animation's extreme frame against the body and Larian's own item first.** In HUM_F's
      sprint the back of the vanilla thigh passes 39–45 mm through its own calf (knee 130–135°), so anything
      on the calf near the knee is crossed there, 3–7 mm in 4 frames. In the dwarf's first sprint frame
@@ -342,11 +335,24 @@ summaries and fit misfits as `OUT` lines.
      run. The dwarf's sprint pitches her torso far forward, so a front view of the buckle looked down onto
      her chest. `render_dorothy_poses.py turn=<bone>` turns the view with a bone from rest to the pose
      (Spine1_M). Check a sprint close-up for this before reading a fold off it.
+   - **Render a lining on the outer layer's places one-sided, as the game draws it,** and leave it out of views
+     from outside: Cycles draws both sides, and the layers fight (`cloth.md` §10).
+   - **Render a two-sided piece two-sided first.** Through a one-sided render material a scarf's back faces looked like
+     holes from below. A closed piece's "mm out" counts skin beside it: 18 mm at a band's side in the pick-up was nothing in
+     the render (`tools/check_sock_hop_scarf_poses.py`).
 
 Typical fixes: a jump in one pose means weights from the wrong bone (a skirt on the spine let the
 seat through); a fold at a joint means a blend that's too narrow (widen it to the body's own width);
 a part crossing the surface it lies on means it needs the fit, or the surface needs an edge loop; two
 strands crossing mean they need one smoothed weight field.
+
+**Hanging spans.** A span that hangs from a support takes the support's weights at its top and its landing's where it
+lands, blended along its length, as a cloth held at both ends moves with both. Laid on her chest, the Sock Hop scarf's
+ends had to choose between sinking 4 mm into her chest when she prays and stretching 2.8 times under the knot in the
+sneak. Hung, and blended by a share the model writes per vertex (`SH_Hang`), they crossed neither her nor the head in
+310 poses and stretched 1.9 times at most, as her own throat skin [measured]. A rigid knot on the throat alone went
+20 mm into her chest when she prays; moved 30% toward its landing's weights [mine], it crossed nothing (`KNOT_CHEST` in
+`tools/skin_sock_hop_scarf.py`). The scarf passed in game (1.0.0.27).
 
 From the Dorothy clothes' v2 redo (54.4k triangles, 15 pieces; numbers in docs §5, "The v2 redo"):
 - **Compare depths, not counts, across rebuilds.** Crossing counts grow with triangle density; the
@@ -362,17 +368,18 @@ From the Dorothy clothes' v2 redo (54.4k triangles, 15 pieces; numbers in docs �
 - **Smooth legwear only where the body under it is hidden**, or the visible skin comes through
   (the inner knee sank 4 mm in stride). A wider band at the back only, behind the knee, was the
   exception that helped.
-- **Trims copy their own shell, not the skin**: facings, plackets, bindings and cords. Read off the
-  skin, they slide against the shell (up to 121 crossings at a back hem in walk). It matters most over
-  a steep weight change: the corset's cup-seam cord, copying the skin under Body Type 3's fuller bust,
-  crossed the shell in a forward bend (76 pairs); following the shell, 4 pairs (`TRIM_FOLLOWS_SHELL`
-  in `tools/skin_dorothy_outfit.py`).
+- **Trims follow what each part lies on: their own shell, not the skin under it**: facings, plackets,
+  bindings and cords. Read off the skin, they slide against the shell (up to 121 crossings at a back hem
+  in walk). It matters most over a steep weight change: the corset's cup-seam cord, copying the skin under
+  Body Type 3's fuller bust, crossed the shell in a forward bend (76 pairs); following the shell, 4 pairs
+  (`TRIM_FOLLOWS_SHELL` in `tools/skin_dorothy_outfit.py`). Where a trim runs past the shell's edge onto
+  skin, that part follows the skin ("Blend between kinds by distance").
 - **Smoothing tuned on one body is not tuned for another.** Twelve passes behind the knee kept Body
   Type 1's stocking from folding in walk; on Body Type 3 they pulled it off the skin it should follow,
   and skin showed when running. Re-tune per body against the run loops (`other-bodies.md` §6).
 - **A standing bow moves as one.** A rigid knot and loops (one copy of the piece under the knot's
-  centre). Weight tails to what they lie on (vest, then upper arm), smoothed along the tail and
-  blended from the knot's weights.
+  centre). Weight tails that lie on something to it (vest, then upper arm), smoothed along the tail and
+  blended from the knot's weights; a tail that hangs takes a hanging span's weights (above).
 - **Frill blends get narrower when the shell is smoothed** (1 to 8 mm on Dorothy, from 2 to 12 mm).
 - **Sub-millimetre layers cross on facet differences, not weights.** The placket's edge wall,
   0.25 mm off the front panel, crosses it in bends where nobody sees it. Smoothing the fly to "fix"

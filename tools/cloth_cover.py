@@ -6,7 +6,8 @@ past it in a crouch: 8 mm in the sneak pose, 12 in the jump's crouch, 17 in Insp
 [measured]; Sock Hop 1.0.0.1 showed the first of those in game. Adding colliders there made the run and the sneak walk
 clip more in game (1.0.0.2; cause not known). What works on paper is to cover that skin with a mesh that stays inside the
 game's set: the same shape, its weights half toward the thigh bone. In game nothing showed over such bloomers on the skirt
-simulated as drawn, and some did on the skirts moved by a proxy (1.0.0.3; docs/developer-handbook.md, 2026-11-25).
+simulated as drawn, and some did on the skirts moved by a proxy (1.0.0.3; docs/validation.md, "Sock Hop rough test").
+The method: .claude/skills/bg3-outfit-blender/references/cloth.md §8.
 
   python tools/cloth_cover.py                                      the HUM_F body's thighs and hips (the `Thighs` region)
   python tools/cloth_cover.py projects/<slug>/art/mesh/HUM_F.glb <ending of a mesh's name> [least_mm=7]

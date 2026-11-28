@@ -256,6 +256,25 @@ three UV channels.
   instead: the body with `feet`, a garment with `Pants` (see the art workflow's hide
   regions).
 
+## Heels on a reshaped leg: Queen's Garments
+
+Studied on 2026-11-25 and 2026-11-26 from Skirbie's "Queen's Garments" (`EQLngerie`, installed), extracted to the ignored
+`reference/game/mods/eqlngerie` and `reference/game/mods-dae/eqlngerie`.
+
+- **One leg for many heels.** `HUM_F_NKD_Feet_Heels` (3,392 triangles, vanilla skin material `5e46e917`, every vertex on
+  `Knee_L` or `Knee_R` alone) is listed beside the Cyber Bunny, Seductress, Crimson Wings and Bifrost footwear. Pillar,
+  Scarlet, Primrose and Loveless carry their own. All mask `feet`, `shins` and `knees`. Tieflings get a copy on their
+  own skin material (`b3b205a0`).
+- **The leg** [measured]: the heel's skin 8.0–8.6 cm over the ball; the slimmest point moves up from z 0.13 to 0.22–0.24
+  (Loveless 0.17); the calf above it slims (z 0.28: vanilla 91 × 105 mm, the shared piece 66 × 84, Scarlet 63 × 81,
+  Loveless 87 × 101); from about z 0.40 up it is the vanilla leg.
+- **The foot** [measured, in the Sock Hop shoe's drawn frame]: the shin's front runs on almost plumb into the top of the
+  foot (within 1 cm from z 0.29 down to 0.06), with no step at the ankle; the toes turn forward at the ground and end
+  5 cm behind the vanilla foot's. Primrose's pump runs about 7 cm of toe box past them, so the vamp covers a toe box, not
+  the toes' shape, and ends at +109 mm, 37 mm short of the bare flat foot.
+- Sugewa's `HUM_F_CLT_SUGEWA_Heel` (`reference/game/mods/AYU_BDO_Sugewa`) is another posed foot to compare.
+- Evidence: ignored `temp/poodle/heels.py`, `heel_refs.py`, `foot_profile.py`; developer handbook 2026-11-25 and 2026-11-26.
+
 ## A lace-up boot: Phantom of Ruins
 
 Studied on 2026-11-17 from a pak the user supplied (`obsc_phantom_of_ruins`, by

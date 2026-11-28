@@ -85,7 +85,8 @@ from `reference/game/HumanArmor.lsx` and meshes extracted to
 ### Body landmarks (HUM_F)
 
 Measured on the rest-pose reference body on 2026-11-15, while fitting Dorothy's
-shorts. Metres, z above the soles, +x the body's left, +y its front:
+shorts. Metres, z in the model (the bare sole is 6.8 mm below the origin), +x the
+body's left, +y its front:
 
 | Landmark | Position |
 | --- | --- |
@@ -106,10 +107,16 @@ shorts. Metres, z above the soles, +x the body's left, +y its front:
 | Lower belly | faceted: flat faces 4° off the smooth normals on average, up to 10°. Two slight lobes either side of a shallow midline groove (1.1 mm at z 1.14) |
 | Armpit | z 1.405; below 1.40 the A-pose arm is at least 3 cm from the torso side |
 | `Chest_M`, `Neck_M`, `Shoulder_L` | z 1.286, 1.561; (0.152, −0.033, 1.476) |
+| Height, above the bare sole | crown 1.833; chin about 1.60; 7.9 heads (2026-11-26) |
+| Rest pose (bind matrices) | upper arm 33.8° and forearm 33.6° below horizontal, the forearm 19° forward; fingertips 1.10 above the bare sole; hip, knee and ankle joints on one x (0.099), so the legs hang plumb (2026-11-26) |
 
 The crotch, crease and belly rows were measured on 2026-11-22 for the Aerobics leotard
 (`projects/aerobics/review/stage3a-leotard.json`; the method is the skill's
 `references/close-fitting.md`).
+
+The height and rest-pose rows, and HUM_F's girths, limb lengths and head, are in
+`docs/outfit-reference-brief.md`, "The body's numbers" (2026-11-26). Size a girth
+by tape, the section's convex outline: the cut outline runs into the hollows.
 
 Fit to these rather than to a reference image. The Dorothy turnaround's
 proportions differ from HUM_F's. To replicate an image closely, take its
@@ -1190,6 +1197,19 @@ halfling's ankle and thigh swing are in "Gnome and halfling females" (§1).
 - Companions have their own idles under SharedDev, such as
   `HEL_F_Rig_Shadowheart_DFLT_IDLE_Still_Peace_01` and
   `TIF_FS_Rig_Karlach_DFLT_IDLE_Still_Peace_01` (`docs/companion-promotional-renders.md`).
+
+Races that wear one body mesh don't all share its loops. On Body Type 1 elves have their own locomotion (81
+`ELF_F_Rig_*_LOCO_*` files, `ELF_F_Rig_DFLT_LOCO_Run_F_Peace_01` among them); half-elves have none and move with
+`HUM_F_Rig`'s, as humans do (`reference/game/Models.listing.txt`). Posed on the HUM_F body, the rear-left buttock and
+upper thigh go 24 mm back of rest in the human run against 10 in the elf's, and 41 against 1 in the walk; the elf's
+sprint has 29 on the left, the human's none [measured, `tools/anim_poses.py`]. In the run the thigh extends 22° (human)
+against 18° (elf). Test cloth on an elf and on a human or half-elf
+(`.claude/skills/bg3-outfit-blender/references/cloth.md` §11).
+
+Walk, run and sprint don't fold the hip far. Of the 1,175 `HUM_F_Rig_DFLT_*` animations (934 convert to DAE;
+extracted to `reference/game/anims-bulk/`), sorted by hip bend, these fold it most: `STAT_Sneak_Combat_01_Loop`,
+`LOCO_Sneak_F_Combat_01_End`, `CMBT_Skill_JumpFlight_01_Cast`, `CUST_InspectingCorpse_01` and
+`CUST_SittingGround_01`. `tools/cloth_cover.py` poses 17 of them.
 
 ## 6. Build, deploy and test
 

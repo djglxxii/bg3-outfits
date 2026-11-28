@@ -55,7 +55,8 @@ This file has two parts:
 - **Read every description against the item as it ships:** the default dye's colours, the materials as the last in-game
   fix left them, the item list in the bag and the summary.
 - **Credits.** The CC0 texture sources always. Appearance mods (Elven Head Pack, Tav's Hair Salon) only when the
-  pictures show the user's own character.
+  pictures show the user's own character. Take each mod's name, author and link from its own files
+  (`.claude/skills/bg3-outfit-blender/references/release.md` §2).
 
 ## Part 2. The listing file
 

@@ -43,6 +43,9 @@ Dolphin Shorts (`docs/third-party-mod-study.md`, "Soft cloth folds"), and read f
   texel and reads as plastic: bring it to the model mod's tilt. On smooth, plain, pale cloth draw the knit (the
   Y2K tee); a scan enlarged there reads as leather grain. Elsewhere scale the scan (cotton jersey ×3 on the
   Aerobics leotard, the user's pick; `texturing.md` §2).
+- [ ] **Pile, fur and fuzz have a lay.** Draw tufts along the pile and stray fibres over a fuzzy knit; a scanned
+  pile without direction reads as plaster in game (`texturing.md` §2). Measure a fine scan's grain against the
+  texel before choosing its scale.
 - [ ] **BM nearly flat where dye applies.** Greyscale, carrying only shading: AO, faint fold shading
   (valleys −5 to −8%, ridges +2 to +3% for Dorothy) and seam lines. The Dolphin BM is almost white.
 - [ ] **Roughness by material.** About 0.73 for rib knit, 0.62 for jersey, 0.55 for leather, 0.86 for
@@ -77,7 +80,9 @@ Dolphin Shorts (`docs/third-party-mod-study.md`, "Soft cloth folds"), and read f
   - A ribbon cinches what it ties: 1 mm.
   - The cloth below a clip shows pull lines fanning from it. On open net, stretch the holes toward the
     clip instead; ridges don't show there.
-- [ ] **Bows:** loops stand or puff, tails at the reference's length, rigid knots (`skinning.md`).
+- [ ] **Bows, ties and scarf ends:** loops stand or puff, tails at the reference's length, rigid knots (`skinning.md`).
+  Ends hang from the knot to where they first land, and have bulk where they fold and knot: a single sheet reads as paper
+  (`modelling.md`, "Scarves, sashes and ribbons with bulk").
 
 ## 4. Hardware and closures
 

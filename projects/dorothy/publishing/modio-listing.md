@@ -201,6 +201,8 @@ the live page yet: it goes up with the 1.1 update. It names no bodies, so the gi
    "nothing shows but standard camp clothes", and "A female half-orc shows some severe
    clipping, but not concerned with that". The page names Body Type 3 for the same five
    races and warns about half-orcs; the tags add Body Type 3 and no Half-Orc.
+   *Still open:* whether "a dark elf BT2" (1.1.0.3) was the strong feminine body or button 2, the
+   masculine one.
    *Female gnomes, 1.1.0.6 (2026-11-22):* on a new gnome character, "I can't find anything
    wrong with what you've created." The page names female gnomes and the tags add Gnome.
    *Female halflings, 1.1.0.10 (2026-11-22):* on a new female halfling, "It all looks
