@@ -76,6 +76,19 @@ Heights and girths
 | Calf, at its fullest | 41.0 | 11.6 | 12.7 | 37.7 |
 | Ankle, at its narrowest | 13.8 | 5.3 | 7.7 | 20.3 |
 
+Top of the shoulder, seen from the front: the body's outline from the side of the neck out to the
+shoulder point. It runs a little behind the middle of the shoulder's depth and climbs steeply into the
+neck, so beside the neck it is far higher than the base of the neck at the front.
+| Out from the centre line | Height |
+| ---: | ---: |
+| 5.8 (beside the neck) | 157.0 |
+| 7.0 | 156.1 |
+| 9.0 | 155.0 |
+| 11.0 | 154.1 |
+| 13.0 | 153.5 |
+| 15.0 | 153.1 |
+| 17.0 | 152.4 |
+
 Arms, hands, feet and head
 - Arm: shoulder joint to elbow 27.3, elbow to wrist 23.6, wrist to fingertip 19.3. Around the upper
   arm at its fullest 27.8, the elbow 22.7, the forearm at its fullest 23.9, the wrist 14.2.
@@ -104,6 +117,9 @@ by the body's landmarks, not by centimetres:
   sock and boot tops.
 - Skin-tight parts take the target body's own outline exactly. (The artist adds the cloth's
   thickness.)
+- Anything that goes over the shoulder (straps, a yoke, the back of a neckline) lies on the body's
+  outline in the front and back views, never inside the grey. Beside the neck that outline is the top
+  of the shoulder from the table above, not the base of the neck at the front.
 - Loose parts keep their ease: how far they stand off the body, as a share of the body's width at that
   height in the picture. A skirt or a flare keeps its hem width as a multiple of the hip width.
 - Things that hang (straps, chains, fringe, tails, skirt length) keep their length in proportion to the
@@ -131,12 +147,16 @@ target. Every image must then agree with it.
    - Construction: every seam, panel, dart, topstitch line (with its thread colour), pocket,
      opening, hem finish (raw, rolled, lettuce, ribbed, lace-edged), and any lining or facing that
      shows.
+   - Wear: every rip, hole, frayed edge, loose thread, stain or faded patch, where it is and how big.
+     If the picture shows none, say so.
    - Trims and hardware, with exact counts: buttons, eyelets, rivets, studs, buckles, rings, zips,
      laces, bows, piping, ruffles, lace edging. Give each one's size against something next to it
-     ("the buckle is a little taller than the belt"), and in cm on the target body.
+     ("the buckle is a little taller than the belt"), and in cm on the target body. For each single
+     piece (a badge, buckle, button, ring, keeper), also give its centre on the target body: how far
+     out from the centre line, to the wearer's left or right, and its height, in cm.
    - Prints and patterns: the motif, its size, its spacing, and how many repeats run across a named
      width ("about 9 dots across the front of the skirt at the hem"). For a single motif (appliqué,
-     emblem, embroidery): where it sits and its size against the garment.
+     emblem, embroidery): its centre, given as for hardware, and its size against the garment.
    - Shoes: the heel's height, the platform's height under the toes, and the shoe's length and
      shaft height, in cm on the target body.
    - What hangs free and would swing when walking (skirt hems, tails, straps, chains, tassels), and
@@ -172,6 +192,8 @@ Rules for every image except the fit diagrams:
   same size and colours, and say so in the spec.
 - The outfit is identical in every image: the same pieces, colours, counts, positions and sides. A
   close-up shows exactly what the full views show, only larger. It never adds or changes a detail.
+  That includes wear: rips, fraying, loose threads, stains and fading appear only where the spec puts
+  them, at the size it gives.
 
 The figure: wherever the wearer appears, it is the target body, with the body sheet's proportions and
 outline: not a taller, longer-legged or curvier figure. Tie the hair up, clear of the neck and
@@ -182,7 +204,13 @@ keep the sheet's size, the grey body, the landmark lines and the labels exactly 
 nothing else. In each of the four views draw every piece's outline and edges where they sit on the
 target body: a solid line 3 pixels wide, one colour per piece, with seams and topstitching dashed in
 the same colour. Skin-tight parts follow the body's outline; loose parts show where the cloth hangs.
-Add a small key below the figures naming each colour's piece.
+- Draw only outlines, edges and seams, each as one continuous line. No fringe strokes, threads,
+  fraying, wear, texture or shading on or across them. Show fringe as one dashed line at its length.
+- Draw every small piece (each badge, pin, buckle, keeper, button, ring) as its own outline, at the
+  size and centre the spec gives it.
+- Straps and anything else over the shoulder follow the body's outline there, never the inside of
+  the grey.
+Add a small key below the figures naming each colour's piece and its hex value.
 
 Image 2. Fit diagram on the detail sheet, only if the outfit has shoes, socks, gloves, wrist or hand
 pieces, glasses, earrings, hats or anything else on the head: the same, drawn on the detail sheet.
@@ -238,9 +266,14 @@ STEP 3: CHECK
 Before you finish, compare every image with the spec, with the two sheets and with the other images.
 - Image 1 still matches the body sheet pixel for pixel wherever you didn't draw, and its edges sit at
   the heights in the spec's edge table.
+- Measure Image 1 in pixels (1 pixel = 1 mm). Every strap, band and belt width, and every badge,
+  buckle and pin's size and centre, matches the spec within 2 mm. Every piece and every piece of
+  hardware in the spec is drawn there, and nothing that isn't in the spec. No line that goes over the
+  shoulder lies inside the grey body.
 - Images 3 and 4 use the target body's proportions, pose and scale: lay their landmark heights (crown,
   chin, bust, waist, seat, crotch, knee) against the body sheet's, and their edges against Image 1's.
 - The counts, sides and colours agree everywhere; each close-up detail is present in the full views.
+  Wear in a close-up (rips, fraying, loose threads) matches the spec and the full views.
 Remake any image that disagrees. Then list what still disagrees, any check you could not make, and
 every image you made with what it shows.
 ```
@@ -260,6 +293,11 @@ sits 0.68 cm below the model's origin.
   where the arm's section joins the torso's. The eyes and ears are their own meshes.
 - The navel isn't modelled. "About 115" comes from the game's hip skin region, which ends at 114 cm, at
   "the belly below the navel" (`docs/outfit-art-workflow.md`, "Body hide regions (HUM_F)").
+- The top of the shoulder (measured 2026-11-28, body and head B) is the front view's outline: the
+  highest point of the body at each distance out from the centre line. Its ridge lies 3.4–3.9 cm behind
+  the model's origin. In mm: 1574.3 at 55 out, 1570.4 at 58, 1560.6 at 70, 1550.3 at 89, 1540.9 at 109,
+  1534.9 at 129, 1530.7 at 150, 1523.5 at 170, 1512.6 at 185. The brief's table reads these at its own
+  steps, to the nearest millimetre. The neck is 58.5 mm from the centre line at 157.0 and 53.7 at 158.0.
 - The rest pose is read from the skin's bind matrices: upper arm 33.8° and forearm 33.6° below
   horizontal, the forearm 19° forward; the hip, knee and ankle joints share one x, 9.9 cm out, so the legs
   hang plumb and the feet point forward. The nipples are at ±8.9 cm (`reference-matching.md` §5).
@@ -269,6 +307,22 @@ sits 0.68 cm below the model's origin.
 
 A section's cut outline runs into the hollows, so it overstates a girth: 94.6 against a tape's 91.3 at
 the breasts' most forward point, and 101.2 against 97.7 at the seat. Sizes here are tape measures.
+
+### Reading the body sheet and a fit diagram drawn on it
+
+The body sheet is 4306 × 2072 px, and a fit diagram drawn on it keeps that layout. For a point x mm out
+to the wearer's left, y mm forward and h mm above the bare sole (h = model z + 6.8 mm):
+
+| View | Column | Row |
+| --- | --- | --- |
+| FRONT | 980.0 + x | 1924 − h |
+| LEFT | 2028.8 − y | 1924 − h |
+| BACK | 3047.8 − x | 1924 − h |
+| RIGHT | 4066.5 + y | 1924 − h |
+
+Measured 2026-11-28: the body's outline on the Mosh Pit diagram fits these within 1–2 px, and the sheet's
+own FRONT and BACK centre lines sit at columns 980.0 and 3048.0 at the neck, waist and seat, with the
+waist 215 px wide (21.4 cm in the table). The detail sheet's layout hasn't been measured yet.
 
 ## Why the brief asks for these
 
@@ -295,3 +349,8 @@ not measurements.
 | A solid, opaque background in a colour the outfit doesn't use | Cut lines are read from pixel colours against the background. A transparent sheet held junk colour under its clear pixels (the Y2K sheet). | `reference-matching.md` ("Read cut lines from pixel colours", §1) |
 | Flat art of each print, pattern counts, swatches | The Sock Hop poodle had to be drawn flat before it could be painted, and a pattern's scale is set from its repeats. | `developer-handbook.md` 2026-11-25 ("A motif on a flared skirt") |
 | No face or head views | We rebuild the outfit, not the character; those panels took about a fifth of each sheet. | the Sock Hop and Y2K sheets |
+| The top of the shoulder, and over-the-shoulder parts on the body's outline | The table gave only the base of the neck at the front (151.5) and the shoulder point (150.5). The Mosh Pit diagram drew the crop top's straps flat at 154.0 beside the neck, inside her trapezius, which reaches 157.0 there [measured]; the straps had to be run up to 157.3. | `developer-handbook.md` 2026-11-28 ("A fit diagram can draw a strap inside the body") |
+| Image 1 measured against the spec; every small piece drawn as its own outline | The Mosh Pit diagram drew the straps 6.05 cm wide against the spec's 6.6 and left out the belt keeper the spec describes, and nothing caught either. The 2 mm tolerance is [mine]. | `developer-handbook.md` 2026-11-28 ("Brief: what the Mosh Pit reference pack gave"); `tools/create_mosh_pit_belt.py` (the keeper) |
+| Continuous edge lines; fringe as one dashed line; hex values in the key | Fringe strokes hanging off the cutoffs' hems, and pocket and bag lines crossing them, made the hems hard to trace. One misread key put a kink in the back hem, and the user spotted it. The line colours had to be sampled from the pixels. | `developer-handbook.md` 2026-11-27 ("Check hand-read outline keys against a pixel trace", "Reading a line off a fit diagram") |
+| Wear in the spec, and only there in the images | The Mosh Pit crop-top close-up (06) showed rips and heavy fraying that neither the spec nor the turnaround had. | `developer-handbook.md` 2026-11-28 ("Brief: what the Mosh Pit reference pack gave") |
+| A centre for each badge, buckle and button | The Mosh Pit spec gave its five pins' centres unasked, as distance out and height in cm. They went straight into the build, and the diagram's pins matched them. | `developer-handbook.md` 2026-11-28 ("Brief: what the Mosh Pit reference pack gave") |
