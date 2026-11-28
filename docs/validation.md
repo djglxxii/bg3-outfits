@@ -2815,3 +2815,26 @@ flip on that tells the game to hide underwear when wearing camp clothes items? S
 - **Profile raised** with BG3 and the Toolkit closed: Version64 36028797018964002 -> 36028797018964003, MD5 set; the other 20
   entries byte-identical, the file parses and keeps its CRLF. Backup `projects/sock-hop/dist/deployment-backups/20261127-194450/`.
   The Mods folder holds one Sock Hop pak (and deploy's older `.pre-outfits` copy).
+
+## Sock Hop Outfit: the thumbnail redone, Publish Local 1.0.0.38 (2026-11-27)
+
+The user redid the mod.io thumbnail ("the image model made so many edits to it that it looked like a heavily compressed
+JPEG image"); the other session's record is in `projects/sock-hop/review/thumbnail-validation.md`.
+
+- **Build and sync:** the bundle at 1.0.0.37 (Version64 36028797018964005), built and synced with BG3 and the Toolkit
+  closed (20:53; backup `projects/sock-hop/toolkit-backup/20261127-205348`). The other session had synced twice before
+  (20:49, 20:51); this sync made the workspace match the build in `dist/` again: a fresh dry run matched all 44 files.
+  The workspace's `mod_publish_logo.png` and `Projects/<Folder>/thumbnail.png` are byte-identical to
+  `art/modio/SockHopOutfit-items-1920x1080.png`.
+- **Publish Local 1.0.0.38** by the user (20:56:18, 30,783,860 bytes, file MD5 `c1b7c8213ef91a44...`, meta MD5
+  `e4e17ebd7685fe31c8f462b98bac426b`), audited against the build by SHA-256 of every extracted file: 44 files, ours less
+  the top-level `.loca`; a re-saved `GUI/metadata.lsf` and `meta.lsx`; the other 42 the same, the logo included. The
+  meta has Version64 36028797018964006 (1.0.0.38) and keeps PublishHandle 6558386.
+- **Profile raised** with BG3 and the Toolkit closed: Version64 36028797018964004 -> 36028797018964006, MD5 set,
+  PublishHandle kept; the other 41 entries unchanged. The profile had been rewritten at 20:14 with LF endings (350
+  lines, 42 entries; it was CRLF before), so the raise kept LF. Backup of the pak and profile:
+  `projects/sock-hop/dist/deployment-backups/20261127-205822-publish-local-1.0.0.38/`.
+- **mod.io page logo:** the user uploaded the new image on the website (2026-11-27: "just updated the mod.io thumbnail
+  image"); not read back from mod.io here.
+- **Live publish held** by the user ("I'm holding off publishing live"). The live file stays 1.0.0.36, with the old card
+  in its pak; Publish Local 1.0.0.38 is what the profile loads. Not yet looked at in game: the Mod Manager card.

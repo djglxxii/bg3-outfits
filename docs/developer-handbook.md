@@ -50,6 +50,13 @@ links to them:
 
 ## Entries
 
+### 2026-11-27 · Toolkit and release · The profile's line endings are the game's, not ours
+`modsettings.lsx` was CRLF at the 1.0.0.36 profile raise and LF at the next one (rewritten at 20:14, 42 entries), and the
+raise script's CRLF check refused to write. Keep whatever endings the file has: check that the raise changes only the
+one entry's three values and that the line count and endings are the same before and after, not that the file is CRLF.
+- Evidence: `docs/validation.md`, "Sock Hop Outfit: the thumbnail redone, Publish Local 1.0.0.38"
+- Status: open (the skill's references/release.md §3, the profile entry)
+
 ### 2026-11-27 · Tooling · uvlib's cut search can differ from run to run
 `uvlib.disc_cuts` and `cut_topology` walk Python sets of mesh elements, whose order changes between Blender runs. On the
 Sock Hop dress the bloomers' cut came out as 45 or 46 edges, and that changed the whole pack: 10 runs of the plain layout
