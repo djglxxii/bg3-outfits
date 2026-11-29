@@ -1,0 +1,44 @@
+{
+  "stage": "3b (right forearm strap)",
+  "forearm_mm": 236.2,
+  "axis": [
+    -0.801,
+    0.275,
+    -0.531
+  ],
+  "strap_centre_below_elbow_mm": 27.0,
+  "strap_span_along_forearm_mm": [
+    11.2,
+    42.8
+  ],
+  "strap_outer_length_cm": 27.3,
+  "gap_mm": 2.0,
+  "band_min_gap_mm": 2.0,
+  "buckle": {
+    "angle_deg": -17.0,
+    "bend_radius_mm": 80.0,
+    "back_over_band_inner_mm": 7.48,
+    "top_off_skin_mm": 15.9
+  },
+  "tail_past_frame_mm": 16.0,
+  "skin_offset_min_mm": {
+    "MP_ArmStrap": 1.62,
+    "MP_ArmBuckle": 8.88
+  },
+  "vertices_inside_skin": {
+    "MP_ArmStrap": 0,
+    "MP_ArmBuckle": 0
+  },
+  "crossings": {
+    "self": {
+      "MP_ArmStrap": 0,
+      "MP_ArmBuckle": 0
+    },
+    "between": {},
+    "with_top_and_wraps": {}
+  },
+  "triangles": {
+    "MP_ArmStrap": 4948,
+    "MP_ArmBuckle": 560
+  }
+}

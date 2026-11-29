@@ -1,0 +1,1250 @@
+{
+ "size": 4096,
+ "margin_px": 16,
+ "density_relative": {
+  "top": 1.0,
+  "top_edge": 1.0,
+  "denim": 1.0,
+  "wall": 1.0,
+  "bag": 0.8,
+  "fringe": 1.25,
+  "belt": 1.0,
+  "badge": 2.7,
+  "metal": 0.8,
+  "pin_art": 2.7,
+  "pin_wall": 0.5
+ },
+ "pieces": {
+  "MP_CropTop": {
+   "region_seam_edges": 498,
+   "neck_cut": [
+    [
+     60,
+     -36,
+     1566,
+     6
+    ]
+   ],
+   "arm_cuts": [
+    [
+     137,
+     -4,
+     1408,
+     6
+    ],
+    [
+     -137,
+     -4,
+     1408,
+     6
+    ]
+   ],
+   "hem_cuts": [
+    [
+     107,
+     20,
+     1236,
+     6
+    ],
+    [
+     -107,
+     20,
+     1236,
+     6
+    ]
+   ],
+   "not_discs": 0,
+   "seam_edges": 528,
+   "straightened": [
+    {
+     "region": 42,
+     "rows": 6,
+     "columns": 116,
+     "length_mm": 783,
+     "width_mm": 7.3,
+     "along_ratio": [
+      0.992,
+      1.011
+     ]
+    },
+    {
+     "region": 44,
+     "rows": 6,
+     "columns": 66,
+     "length_mm": 453,
+     "width_mm": 10.5,
+     "along_ratio": [
+      0.988,
+      1.015
+     ]
+    },
+    {
+     "region": 46,
+     "rows": 6,
+     "columns": 90,
+     "length_mm": 367,
+     "width_mm": 13.2,
+     "along_ratio": [
+      0.992,
+      1.008
+     ]
+    },
+    {
+     "region": 46,
+     "rows": 6,
+     "columns": 70,
+     "length_mm": 285,
+     "width_mm": 13.4,
+     "along_ratio": [
+      0.991,
+      1.01
+     ]
+    },
+    {
+     "region": 44,
+     "rows": 6,
+     "columns": 66,
+     "length_mm": 453,
+     "width_mm": 10.5,
+     "along_ratio": [
+      0.988,
+      1.036
+     ]
+    }
+   ],
+   "oriented": {
+    "rotated": 4,
+    "kept": 3
+   },
+   "islands": 7,
+   "smart_faces": 0
+  },
+  "MP_Cutoffs": {
+   "waist_seam_edges": 96,
+   "band_cut_edges": 7,
+   "crotch_mm": [
+    0,
+    -90,
+    939
+   ],
+   "front_rise": {
+    "edges": 28,
+    "x_mm": [
+     0.0,
+     0.0
+    ]
+   },
+   "back_rise": {
+    "edges": 16,
+    "x_mm": [
+     0.0,
+     0.0
+    ]
+   },
+   "left_outseam": {
+    "edges": 21,
+    "x_mm": [
+     162.7,
+     180.1
+    ]
+   },
+   "left_inseam": {
+    "edges": 10,
+    "x_mm": [
+     0.0,
+     27.6
+    ]
+   },
+   "right_outseam": {
+    "edges": 24,
+    "x_mm": [
+     -180.3,
+     -162.3
+    ]
+   },
+   "right_inseam": {
+    "edges": 11,
+    "x_mm": [
+     -27.1,
+     0.0
+    ]
+   },
+   "parts": 5,
+   "not_discs": 0,
+   "seam_edges": 213,
+   "straightened": [
+    {
+     "region": 1,
+     "rows": 7,
+     "columns": 96,
+     "length_mm": 874,
+     "width_mm": 52.4,
+     "along_ratio": [
+      0.965,
+      1.039
+     ]
+    }
+   ],
+   "oriented": {
+    "rotated": 5,
+    "kept": 0
+   },
+   "islands": 5,
+   "smart_faces": 0
+  },
+  "MP_PocketEdges": {
+   "parts": 2,
+   "cut_edges": 0,
+   "not_discs": 0,
+   "seam_edges": 0,
+   "oriented": {
+    "rotated": 2,
+    "kept": 0
+   },
+   "islands": 2,
+   "smart_faces": 0,
+   "walls": {
+    "walls": 370,
+    "chains": 2,
+    "units": 4,
+    "mirrored_units": 4,
+    "wound_wrong": 0
+   }
+  },
+  "MP_CoinPocket": {
+   "parts": 1,
+   "cut_edges": 0,
+   "not_discs": 0,
+   "seam_edges": 0,
+   "oriented": {
+    "rotated": 1,
+    "kept": 0
+   },
+   "islands": 1,
+   "smart_faces": 0,
+   "walls": {
+    "walls": 113,
+    "chains": 1,
+    "units": 2,
+    "mirrored_units": 2,
+    "wound_wrong": 0
+   }
+  },
+  "MP_Fly": {
+   "parts": 1,
+   "cut_edges": 0,
+   "not_discs": 0,
+   "seam_edges": 0,
+   "oriented": {
+    "rotated": 1,
+    "kept": 0
+   },
+   "islands": 1,
+   "smart_faces": 0,
+   "walls": {
+    "walls": 136,
+    "chains": 1,
+    "units": 2,
+    "mirrored_units": 2,
+    "wound_wrong": 0
+   }
+  },
+  "MP_Yoke": {
+   "parts": 1,
+   "cut_edges": 0,
+   "not_discs": 0,
+   "seam_edges": 0,
+   "oriented": {
+    "rotated": 1,
+    "kept": 0
+   },
+   "islands": 1,
+   "smart_faces": 0,
+   "walls": {
+    "walls": 320,
+    "chains": 1,
+    "units": 7,
+    "mirrored_units": 7,
+    "wound_wrong": 2
+   }
+  },
+  "MP_BackPockets": {
+   "parts": 2,
+   "cut_edges": 0,
+   "not_discs": 0,
+   "seam_edges": 0,
+   "oriented": {
+    "rotated": 2,
+    "kept": 0
+   },
+   "islands": 2,
+   "smart_faces": 0,
+   "walls": {
+    "walls": 329,
+    "chains": 2,
+    "units": 6,
+    "mirrored_units": 6,
+    "wound_wrong": 0
+   }
+  },
+  "MP_Loops": {
+   "loops": 5,
+   "cut_edges": 248,
+   "not_discs": 0,
+   "seam_edges": 248,
+   "oriented": {
+    "rotated": 5,
+    "kept": 0
+   },
+   "uneven_islands": [
+    {
+     "faces": 636,
+     "group": "denim",
+     "min": 0.6,
+     "max": 1.75,
+     "area_share_off_0_8_to_1_25": 0.021,
+     "off_faces_centre_mm": [
+      -96,
+      96,
+      1080
+     ]
+    },
+    {
+     "faces": 716,
+     "group": "denim",
+     "min": 0.6,
+     "max": 1.92,
+     "area_share_off_0_8_to_1_25": 0.015,
+     "off_faces_centre_mm": [
+      96,
+      95,
+      1044
+     ]
+    },
+    {
+     "faces": 684,
+     "group": "denim",
+     "min": 0.57,
+     "max": 1.91,
+     "area_share_off_0_8_to_1_25": 0.021,
+     "off_faces_centre_mm": [
+      -2,
+      -111,
+      1086
+     ]
+    },
+    {
+     "faces": 620,
+     "group": "denim",
+     "min": 0.59,
+     "max": 1.69,
+     "area_share_off_0_8_to_1_25": 0.025,
+     "off_faces_centre_mm": [
+      -134,
+      -65,
+      1095
+     ]
+    },
+    {
+     "faces": 620,
+     "group": "denim",
+     "min": 0.57,
+     "max": 1.74,
+     "area_share_off_0_8_to_1_25": 0.022,
+     "off_faces_centre_mm": [
+      133,
+      -66,
+      1097
+     ]
+    }
+   ],
+   "islands": 5,
+   "smart_faces": 0
+  },
+  "MP_PocketBags": {
+   "parts": 2,
+   "cut_edges": 0,
+   "not_discs": 0,
+   "seam_edges": 0,
+   "oriented": {
+    "rotated": 2,
+    "kept": 0
+   },
+   "islands": 2,
+   "smart_faces": 0
+  },
+  "MP_Fringe": {
+   "cuts": [
+    [
+     -60,
+     77,
+     952,
+     4
+    ],
+    [
+     67,
+     80,
+     952,
+     4
+    ]
+   ],
+   "not_discs": 0,
+   "seam_edges": 8,
+   "straightened": [
+    {
+     "region": 22,
+     "rows": 4,
+     "columns": 76,
+     "length_mm": 659,
+     "width_mm": 20.0,
+     "along_ratio": [
+      0.996,
+      1.007
+     ]
+    },
+    {
+     "region": 22,
+     "rows": 4,
+     "columns": 76,
+     "length_mm": 657,
+     "width_mm": 20.0,
+     "along_ratio": [
+      0.996,
+      1.003
+     ]
+    }
+   ],
+   "oriented": {
+    "rotated": 2,
+    "kept": 0
+   },
+   "islands": 2,
+   "smart_faces": 0
+  },
+  "MP_Belt": {
+   "sections": [
+    {
+     "x_mm": 0.0,
+     "edges": 16,
+     "perimeter_mm": 92.4
+    },
+    {
+     "x_mm": -98.6,
+     "edges": 16,
+     "perimeter_mm": 105.9
+    },
+    {
+     "x_mm": -33.7,
+     "edges": 16,
+     "perimeter_mm": 104.7
+    }
+   ],
+   "lengthwise": {
+    "edges": 182,
+    "mean_mm": 1.7,
+    "max_mm": 2.2,
+    "at": [
+     0.0,
+     0.111,
+     1.071
+    ]
+   },
+   "badge": {
+    "x_mm": -66.0,
+    "faces": 90,
+    "rows_on_face": 10,
+    "outer_half_mm": 44.3,
+    "face_height_mm": 42.0,
+    "piece_faces": 240
+   },
+   "tail_cut_edges": 58,
+   "not_discs": 0,
+   "seam_edges": 318,
+   "straightened": [
+    {
+     "region": 30,
+     "rows": 98,
+     "columns": 16,
+     "length_mm": 498,
+     "width_mm": 95.5,
+     "along_ratio": [
+      0.941,
+      1.055
+     ]
+    },
+    {
+     "region": 30,
+     "rows": 15,
+     "columns": 6,
+     "length_mm": 81,
+     "width_mm": 54.4,
+     "along_ratio": [
+      0.932,
+      1.043
+     ]
+    },
+    {
+     "region": 30,
+     "rows": 15,
+     "columns": 6,
+     "length_mm": 77,
+     "width_mm": 49.1,
+     "along_ratio": [
+      0.909,
+      1.061
+     ]
+    },
+    {
+     "region": 30,
+     "rows": 15,
+     "columns": 4,
+     "length_mm": 69,
+     "width_mm": 5.4,
+     "along_ratio": [
+      0.991,
+      1.007
+     ]
+    },
+    {
+     "region": 30,
+     "rows": 69,
+     "columns": 16,
+     "length_mm": 352,
+     "width_mm": 91.2,
+     "along_ratio": [
+      0.959,
+      1.035
+     ]
+    }
+   ],
+   "uneven_islands": [
+    {
+     "faces": 1776,
+     "group": "belt",
+     "min": 0.53,
+     "max": 1.64,
+     "area_share_off_0_8_to_1_25": 0.049,
+     "off_faces_centre_mm": [
+      22,
+      107,
+      1057
+     ]
+    }
+   ],
+   "islands": 6,
+   "smart_faces": 0
+  },
+  "MP_Buckle": {
+   "parts": 2,
+   "seam_edges": 0,
+   "islands": 16,
+   "smart_faces": 884
+  },
+  "MP_Pins": {
+   "faces_of_art": 1520,
+   "not_discs": 0,
+   "seam_edges": 392,
+   "oriented": {
+    "rotated": 45,
+    "kept": 0
+   },
+   "islands": 45,
+   "smart_faces": 872
+  }
+ },
+ "groups": {
+  "top": {
+   "area_cm2": 2309.2,
+   "texels_per_m": 3702,
+   "face_density_p5": 0.92,
+   "face_density_p95": 1.04
+  },
+  "top_edge": {
+   "area_cm2": 238.1,
+   "texels_per_m": 3702,
+   "face_density_p5": 0.97,
+   "face_density_p95": 1.03
+  },
+  "denim": {
+   "area_cm2": 1756.2,
+   "texels_per_m": 3702,
+   "face_density_p5": 0.96,
+   "face_density_p95": 1.03
+  },
+  "wall": {
+   "area_cm2": 19.8,
+   "texels_per_m": 3713,
+   "face_density_p5": 1.0,
+   "face_density_p95": 1.0
+  },
+  "bag": {
+   "area_cm2": 129.5,
+   "texels_per_m": 2961,
+   "face_density_p5": 0.99,
+   "face_density_p95": 1.01
+  },
+  "fringe": {
+   "area_cm2": 244.4,
+   "texels_per_m": 4627,
+   "face_density_p5": 0.96,
+   "face_density_p95": 1.08
+  },
+  "belt": {
+   "area_cm2": 960.8,
+   "texels_per_m": 3702,
+   "face_density_p5": 0.92,
+   "face_density_p95": 1.06
+  },
+  "badge": {
+   "area_cm2": 37.0,
+   "texels_per_m": 9995,
+   "face_density_p5": 0.96,
+   "face_density_p95": 1.05
+  },
+  "metal": {
+   "area_cm2": 46.0,
+   "texels_per_m": 2961,
+   "face_density_p5": 0.88,
+   "face_density_p95": 1.12
+  },
+  "pin_wall": {
+   "area_cm2": 11.1,
+   "texels_per_m": 1851,
+   "face_density_p5": 0.88,
+   "face_density_p95": 1.06
+  },
+  "pin_art": {
+   "area_cm2": 66.6,
+   "texels_per_m": 9995,
+   "face_density_p5": 1.0,
+   "face_density_p95": 1.01
+  }
+ },
+ "fill_percent": 53.3,
+ "left_overlap_cells": 0,
+ "zero_area_faces": 0,
+ "flipped_faces_left": 0,
+ "flipped_triangles_left": 0,
+ "flipped_right": 0,
+ "loops_outside_0_1": 0,
+ "overlap_pairs": [],
+ "stretched_islands": [
+  {
+   "piece": "Loops",
+   "group": "denim",
+   "faces": 636,
+   "centre_mm": [
+    -97,
+    99,
+    1062
+   ],
+   "min": 0.6,
+   "max": 1.75
+  },
+  {
+   "piece": "Loops",
+   "group": "denim",
+   "faces": 716,
+   "centre_mm": [
+    97,
+    102,
+    1062
+   ],
+   "min": 0.6,
+   "max": 1.92
+  },
+  {
+   "piece": "Loops",
+   "group": "denim",
+   "faces": 684,
+   "centre_mm": [
+    0,
+    -120,
+    1074
+   ],
+   "min": 0.57,
+   "max": 1.91
+  },
+  {
+   "piece": "Loops",
+   "group": "denim",
+   "faces": 620,
+   "centre_mm": [
+    -139,
+    -69,
+    1080
+   ],
+   "min": 0.59,
+   "max": 1.69
+  },
+  {
+   "piece": "Loops",
+   "group": "denim",
+   "faces": 620,
+   "centre_mm": [
+    139,
+    -70,
+    1080
+   ],
+   "min": 0.57,
+   "max": 1.74
+  },
+  {
+   "piece": "Belt",
+   "group": "belt",
+   "faces": 1776,
+   "centre_mm": [
+    46,
+    106,
+    1055
+   ],
+   "min": 0.53,
+   "max": 1.64
+  }
+ ],
+ "info": {
+  "MP_CropTop": {
+   "region_seam_edges": 498,
+   "neck_cut": [
+    [
+     60,
+     -36,
+     1566,
+     6
+    ]
+   ],
+   "arm_cuts": [
+    [
+     137,
+     -4,
+     1408,
+     6
+    ],
+    [
+     -137,
+     -4,
+     1408,
+     6
+    ]
+   ],
+   "hem_cuts": [
+    [
+     107,
+     20,
+     1236,
+     6
+    ],
+    [
+     -107,
+     20,
+     1236,
+     6
+    ]
+   ],
+   "not_discs": 0,
+   "seam_edges": 528,
+   "straightened": [
+    {
+     "region": 42,
+     "rows": 6,
+     "columns": 116,
+     "length_mm": 783,
+     "width_mm": 7.3,
+     "along_ratio": [
+      0.992,
+      1.011
+     ]
+    },
+    {
+     "region": 44,
+     "rows": 6,
+     "columns": 66,
+     "length_mm": 453,
+     "width_mm": 10.5,
+     "along_ratio": [
+      0.988,
+      1.015
+     ]
+    },
+    {
+     "region": 46,
+     "rows": 6,
+     "columns": 90,
+     "length_mm": 367,
+     "width_mm": 13.2,
+     "along_ratio": [
+      0.992,
+      1.008
+     ]
+    },
+    {
+     "region": 46,
+     "rows": 6,
+     "columns": 70,
+     "length_mm": 285,
+     "width_mm": 13.4,
+     "along_ratio": [
+      0.991,
+      1.01
+     ]
+    },
+    {
+     "region": 44,
+     "rows": 6,
+     "columns": 66,
+     "length_mm": 453,
+     "width_mm": 10.5,
+     "along_ratio": [
+      0.988,
+      1.036
+     ]
+    }
+   ],
+   "oriented": {
+    "rotated": 4,
+    "kept": 3
+   },
+   "islands": 7,
+   "smart_faces": 0
+  },
+  "MP_Cutoffs": {
+   "waist_seam_edges": 96,
+   "band_cut_edges": 7,
+   "crotch_mm": [
+    0,
+    -90,
+    939
+   ],
+   "front_rise": {
+    "edges": 28,
+    "x_mm": [
+     0.0,
+     0.0
+    ]
+   },
+   "back_rise": {
+    "edges": 16,
+    "x_mm": [
+     0.0,
+     0.0
+    ]
+   },
+   "left_outseam": {
+    "edges": 21,
+    "x_mm": [
+     162.7,
+     180.1
+    ]
+   },
+   "left_inseam": {
+    "edges": 10,
+    "x_mm": [
+     0.0,
+     27.6
+    ]
+   },
+   "right_outseam": {
+    "edges": 24,
+    "x_mm": [
+     -180.3,
+     -162.3
+    ]
+   },
+   "right_inseam": {
+    "edges": 11,
+    "x_mm": [
+     -27.1,
+     0.0
+    ]
+   },
+   "parts": 5,
+   "not_discs": 0,
+   "seam_edges": 213,
+   "straightened": [
+    {
+     "region": 1,
+     "rows": 7,
+     "columns": 96,
+     "length_mm": 874,
+     "width_mm": 52.4,
+     "along_ratio": [
+      0.965,
+      1.039
+     ]
+    }
+   ],
+   "oriented": {
+    "rotated": 5,
+    "kept": 0
+   },
+   "islands": 5,
+   "smart_faces": 0
+  },
+  "MP_PocketEdges": {
+   "parts": 2,
+   "cut_edges": 0,
+   "not_discs": 0,
+   "seam_edges": 0,
+   "oriented": {
+    "rotated": 2,
+    "kept": 0
+   },
+   "islands": 2,
+   "smart_faces": 0,
+   "walls": {
+    "walls": 370,
+    "chains": 2,
+    "units": 4,
+    "mirrored_units": 4,
+    "wound_wrong": 0
+   }
+  },
+  "MP_CoinPocket": {
+   "parts": 1,
+   "cut_edges": 0,
+   "not_discs": 0,
+   "seam_edges": 0,
+   "oriented": {
+    "rotated": 1,
+    "kept": 0
+   },
+   "islands": 1,
+   "smart_faces": 0,
+   "walls": {
+    "walls": 113,
+    "chains": 1,
+    "units": 2,
+    "mirrored_units": 2,
+    "wound_wrong": 0
+   }
+  },
+  "MP_Fly": {
+   "parts": 1,
+   "cut_edges": 0,
+   "not_discs": 0,
+   "seam_edges": 0,
+   "oriented": {
+    "rotated": 1,
+    "kept": 0
+   },
+   "islands": 1,
+   "smart_faces": 0,
+   "walls": {
+    "walls": 136,
+    "chains": 1,
+    "units": 2,
+    "mirrored_units": 2,
+    "wound_wrong": 0
+   }
+  },
+  "MP_Yoke": {
+   "parts": 1,
+   "cut_edges": 0,
+   "not_discs": 0,
+   "seam_edges": 0,
+   "oriented": {
+    "rotated": 1,
+    "kept": 0
+   },
+   "islands": 1,
+   "smart_faces": 0,
+   "walls": {
+    "walls": 320,
+    "chains": 1,
+    "units": 7,
+    "mirrored_units": 7,
+    "wound_wrong": 2
+   }
+  },
+  "MP_BackPockets": {
+   "parts": 2,
+   "cut_edges": 0,
+   "not_discs": 0,
+   "seam_edges": 0,
+   "oriented": {
+    "rotated": 2,
+    "kept": 0
+   },
+   "islands": 2,
+   "smart_faces": 0,
+   "walls": {
+    "walls": 329,
+    "chains": 2,
+    "units": 6,
+    "mirrored_units": 6,
+    "wound_wrong": 0
+   }
+  },
+  "MP_Loops": {
+   "loops": 5,
+   "cut_edges": 248,
+   "not_discs": 0,
+   "seam_edges": 248,
+   "oriented": {
+    "rotated": 5,
+    "kept": 0
+   },
+   "uneven_islands": [
+    {
+     "faces": 636,
+     "group": "denim",
+     "min": 0.6,
+     "max": 1.75,
+     "area_share_off_0_8_to_1_25": 0.021,
+     "off_faces_centre_mm": [
+      -96,
+      96,
+      1080
+     ]
+    },
+    {
+     "faces": 716,
+     "group": "denim",
+     "min": 0.6,
+     "max": 1.92,
+     "area_share_off_0_8_to_1_25": 0.015,
+     "off_faces_centre_mm": [
+      96,
+      95,
+      1044
+     ]
+    },
+    {
+     "faces": 684,
+     "group": "denim",
+     "min": 0.57,
+     "max": 1.91,
+     "area_share_off_0_8_to_1_25": 0.021,
+     "off_faces_centre_mm": [
+      -2,
+      -111,
+      1086
+     ]
+    },
+    {
+     "faces": 620,
+     "group": "denim",
+     "min": 0.59,
+     "max": 1.69,
+     "area_share_off_0_8_to_1_25": 0.025,
+     "off_faces_centre_mm": [
+      -134,
+      -65,
+      1095
+     ]
+    },
+    {
+     "faces": 620,
+     "group": "denim",
+     "min": 0.57,
+     "max": 1.74,
+     "area_share_off_0_8_to_1_25": 0.022,
+     "off_faces_centre_mm": [
+      133,
+      -66,
+      1097
+     ]
+    }
+   ],
+   "islands": 5,
+   "smart_faces": 0
+  },
+  "MP_PocketBags": {
+   "parts": 2,
+   "cut_edges": 0,
+   "not_discs": 0,
+   "seam_edges": 0,
+   "oriented": {
+    "rotated": 2,
+    "kept": 0
+   },
+   "islands": 2,
+   "smart_faces": 0
+  },
+  "MP_Fringe": {
+   "cuts": [
+    [
+     -60,
+     77,
+     952,
+     4
+    ],
+    [
+     67,
+     80,
+     952,
+     4
+    ]
+   ],
+   "not_discs": 0,
+   "seam_edges": 8,
+   "straightened": [
+    {
+     "region": 22,
+     "rows": 4,
+     "columns": 76,
+     "length_mm": 659,
+     "width_mm": 20.0,
+     "along_ratio": [
+      0.996,
+      1.007
+     ]
+    },
+    {
+     "region": 22,
+     "rows": 4,
+     "columns": 76,
+     "length_mm": 657,
+     "width_mm": 20.0,
+     "along_ratio": [
+      0.996,
+      1.003
+     ]
+    }
+   ],
+   "oriented": {
+    "rotated": 2,
+    "kept": 0
+   },
+   "islands": 2,
+   "smart_faces": 0
+  },
+  "MP_Belt": {
+   "sections": [
+    {
+     "x_mm": 0.0,
+     "edges": 16,
+     "perimeter_mm": 92.4
+    },
+    {
+     "x_mm": -98.6,
+     "edges": 16,
+     "perimeter_mm": 105.9
+    },
+    {
+     "x_mm": -33.7,
+     "edges": 16,
+     "perimeter_mm": 104.7
+    }
+   ],
+   "lengthwise": {
+    "edges": 182,
+    "mean_mm": 1.7,
+    "max_mm": 2.2,
+    "at": [
+     0.0,
+     0.111,
+     1.071
+    ]
+   },
+   "badge": {
+    "x_mm": -66.0,
+    "faces": 90,
+    "rows_on_face": 10,
+    "outer_half_mm": 44.3,
+    "face_height_mm": 42.0,
+    "piece_faces": 240
+   },
+   "tail_cut_edges": 58,
+   "not_discs": 0,
+   "seam_edges": 318,
+   "straightened": [
+    {
+     "region": 30,
+     "rows": 98,
+     "columns": 16,
+     "length_mm": 498,
+     "width_mm": 95.5,
+     "along_ratio": [
+      0.941,
+      1.055
+     ]
+    },
+    {
+     "region": 30,
+     "rows": 15,
+     "columns": 6,
+     "length_mm": 81,
+     "width_mm": 54.4,
+     "along_ratio": [
+      0.932,
+      1.043
+     ]
+    },
+    {
+     "region": 30,
+     "rows": 15,
+     "columns": 6,
+     "length_mm": 77,
+     "width_mm": 49.1,
+     "along_ratio": [
+      0.909,
+      1.061
+     ]
+    },
+    {
+     "region": 30,
+     "rows": 15,
+     "columns": 4,
+     "length_mm": 69,
+     "width_mm": 5.4,
+     "along_ratio": [
+      0.991,
+      1.007
+     ]
+    },
+    {
+     "region": 30,
+     "rows": 69,
+     "columns": 16,
+     "length_mm": 352,
+     "width_mm": 91.2,
+     "along_ratio": [
+      0.959,
+      1.035
+     ]
+    }
+   ],
+   "uneven_islands": [
+    {
+     "faces": 1776,
+     "group": "belt",
+     "min": 0.53,
+     "max": 1.64,
+     "area_share_off_0_8_to_1_25": 0.049,
+     "off_faces_centre_mm": [
+      22,
+      107,
+      1057
+     ]
+    }
+   ],
+   "islands": 6,
+   "smart_faces": 0
+  },
+  "MP_Buckle": {
+   "parts": 2,
+   "seam_edges": 0,
+   "islands": 16,
+   "smart_faces": 884
+  },
+  "MP_Pins": {
+   "faces_of_art": 1520,
+   "not_discs": 0,
+   "seam_edges": 392,
+   "oriented": {
+    "rotated": 45,
+    "kept": 0
+   },
+   "islands": 45,
+   "smart_faces": 872
+  },
+  "pack": {
+   "islands": 116,
+   "outline_triangles": 7304,
+   "scale": 0.9038,
+   "scale_spread": 0.0,
+   "seconds": 7.6
+  }
+ }
+}

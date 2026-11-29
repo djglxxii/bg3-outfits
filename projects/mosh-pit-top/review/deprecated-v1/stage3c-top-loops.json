@@ -1,0 +1,10684 @@
+{
+ "check_garment": [
+  "Garment check: MP_Top_Check  fail=0  warn=3  ok=15",
+  "  WARN object name: MP_Top_Check: the docs use {PREFIX}_ARM_{Module}_Body",
+  "  WARN no UV overlaps: 94.69% of used texels are shared by two faces; baked detail needs unique UVs",
+  "  WARN faces point away from the body: 5567 faces within 3 cm of the skin face into it; recalculate normals unless they are a deliberate inner rim or two-sided card",
+  "  OK   one armature modifier: Armature",
+  "  OK   armature visible",
+  "  OK   bone export order: 82 bones, unique order",
+  "  OK   no other unparented meshes on this skeleton",
+  "  OK   BG3 mesh properties",
+  "  OK   one material",
+  "  OK   every face has UV area",
+  "  OK   no folded UV triangles",
+  "  OK   texel density: 5977 texels/m at 2048; target at least 1300",
+  "  OK   every vertex weighted",
+  "  OK   at most 4 influences",
+  "  OK   normalised weights",
+  "  OK   no degenerate triangles",
+  "  OK   no self-intersecting faces",
+  "  OK   rest pose: outside the skin",
+  "  metrics: {\"vertices\": 41150, \"faces\": 36585, \"bones\": 82, \"uv_fill_percent\": 95.4, \"uv_overlap_percent\": 94.69, \"uv_folded_triangles\": 0, \"uv_triangles_wound_against_their_side\": 0, \"texels_per_metre_at_2048\": 5977, \"triangles\": 72004, \"edge_length_p95_mm\": 8.9, \"edges_over_15mm_percent\": 0.5, \"self_intersecting_faces\": 0, \"body\": \"HUM_F_NKD_Body_A_Mesh\", \"rest_offset_mm\": {\"p5\": 3.6, \"median\": 7.7, \"p95\": 17.2}, \"inward_facing_faces_near_body\": 5567}"
+ ],
+ "inward_faces": {
+  "Belt:30": 1073,
+  "Belt:31": 773,
+  "Buckle:33": 234,
+  "Buckle:34": 104,
+  "CoinPocket:13": 19,
+  "CropTop:42": 152,
+  "CropTop:43": 348,
+  "CropTop:44": 158,
+  "CropTop:45": 396,
+  "CropTop:46": 234,
+  "CropTop:47": 480,
+  "Cutoffs:4": 96,
+  "Cutoffs:5": 152,
+  "Loops:20": 1340,
+  "Pins:54": 1,
+  "PocketEdges:11": 1
+ },
+ "summary": {
+  "synthetic": {
+   "frames": 24,
+   "skin_frames": 0,
+   "worst_skin_mm": 0.0,
+   "worst_skin_at": null,
+   "fold_frames": 3,
+   "legs_frames": 0,
+   "piece_frames": 1,
+   "stretch_p99_max": 1.44,
+   "stretch_max": 3.32,
+   "body_self_max": 0,
+   "stretch_over2_max": 54,
+   "baseline_stretch_max": 3.08,
+   "through_by_pair": {
+    "CropTop fold": [
+     0.0,
+     "raise-side-80 L front 1.40: 4"
+    ],
+    "CropTop x Pins": [
+     7.1,
+     "tpose-scap R front 1.40: 60"
+    ]
+   },
+   "baseline_fold_max": 31,
+   "through_near_by_pair": {
+    "CropTop x Pins": [
+     8.1,
+     "tpose-scap R front 1.40: 60"
+    ]
+   }
+  },
+  "idle": {
+   "frames": 23,
+   "skin_frames": 23,
+   "worst_skin_mm": 2.3,
+   "worst_skin_at": "idle-9.00",
+   "fold_frames": 23,
+   "legs_frames": 0,
+   "piece_frames": 23,
+   "stretch_p99_max": 1.13,
+   "stretch_max": 1.28,
+   "body_self_max": 78,
+   "skin_by_piece": {
+    "CropTop": [
+     2.3,
+     "idle-9.00 R back 1.40: 44"
+    ],
+    "CropTop (arm)": [
+     15.1,
+     "idle-10.00 L back 1.40: 88"
+    ]
+   },
+   "through_by_pair": {
+    "CropTop x Pins": [
+     9.5,
+     "idle-11.00 R front 1.40: 49"
+    ],
+    "CropTop fold": [
+     2.0,
+     "idle-9.00 R back 1.40: 86"
+    ]
+   },
+   "through_near_by_pair": {
+    "CropTop x Pins": [
+     0.7,
+     "idle-11.00 R front 1.40: 49"
+    ]
+   },
+   "stretch_over2_max": 0,
+   "baseline_stretch_max": 1.26,
+   "baseline_frames": 23,
+   "baseline_worst_mm": 15.8,
+   "baseline_fold_max": 34
+  },
+  "walk": {
+   "frames": 20,
+   "skin_frames": 19,
+   "worst_skin_mm": 1.8,
+   "worst_skin_at": "walk-0.90",
+   "fold_frames": 20,
+   "legs_frames": 0,
+   "piece_frames": 20,
+   "stretch_p99_max": 1.25,
+   "stretch_max": 1.63,
+   "body_self_max": 48,
+   "skin_by_piece": {
+    "CropTop (arm)": [
+     13.5,
+     "walk-1.50 R back 1.40: 78"
+    ],
+    "CropTop": [
+     1.8,
+     "walk-0.90 L back 1.40: 30"
+    ]
+   },
+   "through_by_pair": {
+    "CropTop x Pins": [
+     9.5,
+     "walk-1.80 R front 1.40: 60"
+    ],
+    "CropTop fold": [
+     2.4,
+     "walk-1.80 L back 1.40: 58"
+    ]
+   },
+   "through_near_by_pair": {
+    "CropTop x Pins": [
+     10.2,
+     "walk-0.90 R front 1.40: 46"
+    ]
+   },
+   "stretch_over2_max": 0,
+   "baseline_stretch_max": 1.82,
+   "baseline_frames": 20,
+   "baseline_worst_mm": 13.8,
+   "baseline_fold_max": 32
+  },
+  "run": {
+   "frames": 14,
+   "skin_frames": 6,
+   "worst_skin_mm": 2.3,
+   "worst_skin_at": "run-0.10",
+   "fold_frames": 14,
+   "legs_frames": 0,
+   "piece_frames": 14,
+   "stretch_p99_max": 1.33,
+   "stretch_max": 2.15,
+   "body_self_max": 353,
+   "skin_by_piece": {
+    "CropTop (arm)": [
+     6.8,
+     "run-0.50 L back 1.40: 72"
+    ],
+    "CropTop": [
+     2.3,
+     "run-0.10 R back 1.40: 32"
+    ]
+   },
+   "through_by_pair": {
+    "CropTop x Pins": [
+     8.4,
+     "run-1.20 L front 1.40: 75"
+    ],
+    "CropTop fold": [
+     1.1,
+     "run-0.90 R back 1.40: 80"
+    ]
+   },
+   "through_near_by_pair": {
+    "CropTop x Pins": [
+     8.0,
+     "run-1.20 L front 1.40: 75"
+    ]
+   },
+   "stretch_over2_max": 3,
+   "baseline_stretch_max": 2.28,
+   "baseline_fold_max": 40,
+   "baseline_frames": 12,
+   "baseline_worst_mm": 3.2
+  },
+  "sprint": {
+   "frames": 13,
+   "skin_frames": 0,
+   "worst_skin_mm": 0.0,
+   "worst_skin_at": null,
+   "fold_frames": 9,
+   "legs_frames": 0,
+   "piece_frames": 13,
+   "stretch_p99_max": 1.33,
+   "stretch_max": 2.0,
+   "body_self_max": 794,
+   "skin_by_piece": {
+    "CropTop (arm)": [
+     2.0,
+     "sprint-0.30 L back 1.40: 44"
+    ]
+   },
+   "through_by_pair": {
+    "CropTop x Pins": [
+     8.0,
+     "sprint-1.10 R front 1.40: 91"
+    ],
+    "CropTop fold": [
+     0.5,
+     "sprint-0.30 L back 1.40: 20"
+    ]
+   },
+   "through_near_by_pair": {
+    "CropTop x Pins": [
+     7.9,
+     "sprint-1.10 R front 1.40: 91"
+    ]
+   },
+   "stretch_over2_max": 0,
+   "baseline_stretch_max": 1.89,
+   "baseline_fold_max": 43
+  },
+  "sneak": {
+   "frames": 89,
+   "skin_frames": 58,
+   "worst_skin_mm": 2.4,
+   "worst_skin_at": "sneak-3.90",
+   "fold_frames": 81,
+   "legs_frames": 0,
+   "piece_frames": 89,
+   "stretch_p99_max": 1.35,
+   "stretch_max": 2.38,
+   "body_self_max": 64,
+   "skin_by_piece": {
+    "CropTop": [
+     2.4,
+     "sneak-3.90 R back 1.40: 24"
+    ],
+    "CropTop (arm)": [
+     6.1,
+     "sneak-6.80 L back 1.40: 101"
+    ]
+   },
+   "through_by_pair": {
+    "CropTop x Pins": [
+     7.8,
+     "sneak-5.40 L front 1.45: 77"
+    ],
+    "CropTop fold": [
+     1.8,
+     "sneak-2.20 L back 1.40: 46"
+    ]
+   },
+   "through_near_by_pair": {
+    "CropTop x Pins": [
+     8.0,
+     "sneak-6.20 L front 1.45: 78"
+    ]
+   },
+   "stretch_over2_max": 4,
+   "baseline_stretch_max": 2.05,
+   "baseline_frames": 68,
+   "baseline_worst_mm": 6.6,
+   "baseline_fold_max": 53
+  },
+  "sit": {
+   "frames": 19,
+   "skin_frames": 0,
+   "worst_skin_mm": 0.0,
+   "worst_skin_at": null,
+   "fold_frames": 0,
+   "legs_frames": 0,
+   "piece_frames": 19,
+   "stretch_p99_max": 1.47,
+   "stretch_max": 1.65,
+   "body_self_max": 111,
+   "through_by_pair": {
+    "CropTop x Pins": [
+     5.5,
+     "sit-2.50 R front 1.40: 93"
+    ]
+   },
+   "through_near_by_pair": {
+    "CropTop x Pins": [
+     9.2,
+     "sit-8.50 R front 1.40: 109"
+    ]
+   },
+   "stretch_over2_max": 0,
+   "baseline_stretch_max": 1.73,
+   "baseline_fold_max": 69
+  },
+  "kneel": {
+   "frames": 25,
+   "skin_frames": 0,
+   "worst_skin_mm": 0.0,
+   "worst_skin_at": null,
+   "fold_frames": 0,
+   "legs_frames": 0,
+   "piece_frames": 25,
+   "stretch_p99_max": 1.51,
+   "stretch_max": 1.95,
+   "body_self_max": 37,
+   "through_by_pair": {
+    "CropTop x Pins": [
+     6.5,
+     "kneel-6.50 R front 1.40: 165"
+    ]
+   },
+   "through_near_by_pair": {
+    "CropTop x Pins": [
+     8.8,
+     "kneel-7.50 R front 1.40: 161"
+    ]
+   },
+   "stretch_over2_max": 0,
+   "baseline_stretch_max": 1.77,
+   "baseline_fold_max": 54
+  }
+ },
+ "poses": {
+  "rest": {
+   "skin": {},
+   "fold": {},
+   "legs": {},
+   "pieces": {},
+   "base_fold": {},
+   "rest_self": 0,
+   "stretch": {
+    "p01": 1.0,
+    "p99": 1.0,
+    "max": 1.0,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.0,
+    "baseline_max": 1.0
+   },
+   "body_self": 0
+  },
+  "walk": {
+   "skin": {},
+   "fold": {},
+   "legs": {},
+   "pieces": {},
+   "base_fold": {},
+   "stretch": {
+    "p01": 1.0,
+    "p99": 1.0,
+    "max": 1.0,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.0,
+    "baseline_max": 1.0
+   },
+   "body_self": 0
+  },
+  "stride": {
+   "skin": {},
+   "fold": {},
+   "legs": {},
+   "pieces": {},
+   "base_fold": {},
+   "stretch": {
+    "p01": 1.0,
+    "p99": 1.0,
+    "max": 1.0,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.0,
+    "baseline_max": 1.0
+   },
+   "body_self": 0
+  },
+  "sit": {
+   "skin": {},
+   "fold": {},
+   "legs": {},
+   "pieces": {},
+   "base_fold": {},
+   "stretch": {
+    "p01": 1.0,
+    "p99": 1.0,
+    "max": 1.0,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.0,
+    "baseline_max": 1.0
+   },
+   "body_self": 0
+  },
+  "arms-raised": {
+   "skin": {},
+   "fold": {
+    "pairs": 4,
+    "mm": 0.0,
+    "at": [
+     "L front 1.40: 4"
+    ]
+   },
+   "legs": {},
+   "pieces": {},
+   "base_fold": {
+    "baseline": 16
+   },
+   "stretch": {
+    "p01": 0.93,
+    "p99": 1.34,
+    "max": 2.83,
+    "over2": 37,
+    "over2_at": [
+     "R back 1.40: 19",
+     "L back 1.40: 18"
+    ],
+    "baseline_p99": 1.46,
+    "baseline_max": 2.6
+   },
+   "body_self": 0
+  },
+  "arms-forward": {
+   "skin": {},
+   "fold": {},
+   "legs": {},
+   "pieces": {},
+   "base_fold": {
+    "baseline": 17
+   },
+   "stretch": {
+    "p01": 0.83,
+    "p99": 1.41,
+    "max": 2.21,
+    "over2": 9,
+    "over2_at": [
+     "L back 1.45: 3",
+     "L back 1.40: 2",
+     "R back 1.45: 2"
+    ],
+    "baseline_p99": 1.3,
+    "baseline_max": 2.21
+   },
+   "body_self": 0
+  },
+  "pelvis-tilt": {
+   "skin": {},
+   "fold": {},
+   "legs": {},
+   "pieces": {},
+   "base_fold": {
+    "baseline": 20
+   },
+   "stretch": {
+    "p01": 1.0,
+    "p99": 1.0,
+    "max": 1.0,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.0,
+    "baseline_max": 1.0
+   },
+   "body_self": 0
+  },
+  "pelvis-twist": {
+   "skin": {},
+   "fold": {},
+   "legs": {},
+   "pieces": {},
+   "base_fold": {
+    "baseline": 2
+   },
+   "stretch": {
+    "p01": 1.0,
+    "p99": 1.0,
+    "max": 1.0,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.0,
+    "baseline_max": 1.0
+   },
+   "body_self": 0
+  },
+  "contrapposto": {
+   "skin": {},
+   "fold": {},
+   "legs": {},
+   "pieces": {},
+   "base_fold": {
+    "baseline": 13
+   },
+   "stretch": {
+    "p01": 1.0,
+    "p99": 1.0,
+    "max": 1.0,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.0,
+    "baseline_max": 1.0
+   },
+   "body_self": 0
+  },
+  "spine-forward-25": {
+   "skin": {},
+   "fold": {},
+   "legs": {},
+   "pieces": {},
+   "base_fold": {
+    "baseline": 26
+   },
+   "stretch": {
+    "p01": 0.97,
+    "p99": 1.09,
+    "max": 1.12,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.03,
+    "baseline_max": 1.08
+   },
+   "body_self": 0
+  },
+  "spine-back-15": {
+   "skin": {},
+   "fold": {},
+   "legs": {},
+   "pieces": {},
+   "base_fold": {
+    "baseline": 31
+   },
+   "stretch": {
+    "p01": 0.95,
+    "p99": 1.03,
+    "max": 1.04,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.01,
+    "baseline_max": 1.02
+   },
+   "body_self": 0
+  },
+  "spine-side-15": {
+   "skin": {},
+   "fold": {},
+   "legs": {},
+   "pieces": {},
+   "base_fold": {
+    "baseline": 24
+   },
+   "stretch": {
+    "p01": 0.96,
+    "p99": 1.04,
+    "max": 1.1,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.01,
+    "baseline_max": 1.09
+   },
+   "body_self": 0
+  },
+  "spine-twist-20": {
+   "skin": {},
+   "fold": {},
+   "legs": {},
+   "pieces": {},
+   "base_fold": {
+    "baseline": 28
+   },
+   "stretch": {
+    "p01": 0.98,
+    "p99": 1.02,
+    "max": 1.06,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.01,
+    "baseline_max": 1.06
+   },
+   "body_self": 0
+  },
+  "leg-side-30": {
+   "skin": {},
+   "fold": {},
+   "legs": {},
+   "pieces": {},
+   "base_fold": {},
+   "stretch": {
+    "p01": 1.0,
+    "p99": 1.0,
+    "max": 1.0,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.0,
+    "baseline_max": 1.0
+   },
+   "body_self": 0
+  },
+  "leg-back-20": {
+   "skin": {},
+   "fold": {},
+   "legs": {},
+   "pieces": {},
+   "base_fold": {},
+   "stretch": {
+    "p01": 1.0,
+    "p99": 1.0,
+    "max": 1.0,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.0,
+    "baseline_max": 1.0
+   },
+   "body_self": 0
+  },
+  "crouch": {
+   "skin": {},
+   "fold": {},
+   "legs": {},
+   "pieces": {},
+   "base_fold": {},
+   "stretch": {
+    "p01": 1.0,
+    "p99": 1.0,
+    "max": 1.0,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.0,
+    "baseline_max": 1.0
+   },
+   "body_self": 0
+  },
+  "kneel": {
+   "skin": {},
+   "fold": {},
+   "legs": {},
+   "pieces": {},
+   "base_fold": {},
+   "stretch": {
+    "p01": 1.0,
+    "p99": 1.0,
+    "max": 1.0,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.0,
+    "baseline_max": 1.0
+   },
+   "body_self": 0
+  },
+  "raise-fwd-45": {
+   "skin": {},
+   "fold": {},
+   "legs": {},
+   "pieces": {},
+   "base_fold": {
+    "baseline": 20
+   },
+   "stretch": {
+    "p01": 0.87,
+    "p99": 1.32,
+    "max": 1.89,
+    "over2": 1,
+    "over2_at": [
+     "R back 1.40: 1"
+    ],
+    "baseline_p99": 1.23,
+    "baseline_max": 1.93
+   },
+   "body_self": 0
+  },
+  "raise-side-33": {
+   "skin": {},
+   "fold": {},
+   "legs": {},
+   "pieces": {},
+   "base_fold": {
+    "baseline": 19
+   },
+   "stretch": {
+    "p01": 0.96,
+    "p99": 1.18,
+    "max": 2.05,
+    "over2": 3,
+    "over2_at": [
+     "R back 1.40: 2",
+     "L back 1.40: 1"
+    ],
+    "baseline_p99": 1.22,
+    "baseline_max": 1.87
+   },
+   "body_self": 0
+  },
+  "raise-side-60": {
+   "skin": {},
+   "fold": {
+    "pairs": 4,
+    "mm": 0.0,
+    "at": [
+     "L front 1.40: 4"
+    ]
+   },
+   "legs": {},
+   "pieces": {},
+   "base_fold": {
+    "baseline": 16
+   },
+   "stretch": {
+    "p01": 0.93,
+    "p99": 1.34,
+    "max": 2.83,
+    "over2": 37,
+    "over2_at": [
+     "R back 1.40: 19",
+     "L back 1.40: 18"
+    ],
+    "baseline_p99": 1.46,
+    "baseline_max": 2.6
+   },
+   "body_self": 0
+  },
+  "raise-side-80": {
+   "skin": {},
+   "fold": {
+    "pairs": 4,
+    "mm": 0.0,
+    "at": [
+     "L front 1.40: 4"
+    ]
+   },
+   "legs": {},
+   "pieces": {},
+   "base_fold": {
+    "baseline": 12
+   },
+   "stretch": {
+    "p01": 0.89,
+    "p99": 1.44,
+    "max": 3.32,
+    "over2": 54,
+    "over2_at": [
+     "R back 1.40: 29",
+     "L back 1.40: 25"
+    ],
+    "baseline_p99": 1.66,
+    "baseline_max": 3.08
+   },
+   "body_self": 0
+  },
+  "tpose-scap": {
+   "skin": {},
+   "fold": {},
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 213,
+     "mm": 7.1,
+     "near_mm": 8.1,
+     "at": [
+      "R front 1.40: 60",
+      "R front 1.45: 53",
+      "L front 1.45: 53"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 24
+   },
+   "stretch": {
+    "p01": 0.87,
+    "p99": 1.29,
+    "max": 2.13,
+    "over2": 3,
+    "over2_at": [
+     "R back 1.40: 2",
+     "L back 1.40: 1"
+    ],
+    "baseline_p99": 1.37,
+    "baseline_max": 1.99
+   },
+   "body_self": 0
+  },
+  "neck-turn-40": {
+   "skin": {},
+   "fold": {},
+   "legs": {},
+   "pieces": {},
+   "base_fold": {
+    "baseline": 3
+   },
+   "stretch": {
+    "p01": 0.94,
+    "p99": 1.08,
+    "max": 1.25,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.03,
+    "baseline_max": 1.28
+   },
+   "body_self": 0
+  },
+  "neck-down-25": {
+   "skin": {},
+   "fold": {},
+   "legs": {},
+   "pieces": {},
+   "base_fold": {
+    "baseline": 3
+   },
+   "stretch": {
+    "p01": 0.99,
+    "p99": 1.02,
+    "max": 1.07,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.0,
+    "baseline_max": 1.08
+   },
+   "body_self": 0
+  },
+  "idle-0.00": {
+   "skin": {
+    "CropTop": {
+     "pairs": 60,
+     "out_mm": 1.7,
+     "at": [
+      "R back 1.40: 38",
+      "L back 1.40: 22"
+     ]
+    },
+    "CropTop (arm)": {
+     "pairs": 242,
+     "out_mm": 5.8,
+     "at": [
+      "L back 1.40: 83",
+      "R back 1.40: 71",
+      "R back 1.35: 37"
+     ]
+    },
+    "baseline": {
+     "pairs": 83,
+     "out_mm": 14.5,
+     "at": [
+      "R back 1.40: 32",
+      "L back 1.40: 30",
+      "R back 1.35: 17"
+     ]
+    }
+   },
+   "fold": {
+    "pairs": 145,
+    "mm": 1.8,
+    "at": [
+     "R back 1.40: 91",
+     "L back 1.40: 54"
+    ]
+   },
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 101,
+     "mm": 9.5,
+     "near_mm": 0.7,
+     "at": [
+      "R front 1.40: 49",
+      "L front 1.45: 35",
+      "L front 1.40: 17"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 28
+   },
+   "stretch": {
+    "p01": 0.82,
+    "p99": 1.13,
+    "max": 1.27,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.12,
+    "baseline_max": 1.23
+   },
+   "body_self": 64
+  },
+  "idle-0.50": {
+   "skin": {
+    "CropTop": {
+     "pairs": 68,
+     "out_mm": 1.0,
+     "at": [
+      "R back 1.40: 44",
+      "L back 1.40: 24"
+     ]
+    },
+    "CropTop (arm)": {
+     "pairs": 255,
+     "out_mm": 6.3,
+     "at": [
+      "L back 1.40: 87",
+      "R back 1.40: 77",
+      "R back 1.35: 38"
+     ]
+    },
+    "baseline": {
+     "pairs": 86,
+     "out_mm": 6.2,
+     "at": [
+      "R back 1.40: 32",
+      "L back 1.40: 30",
+      "R back 1.35: 21"
+     ]
+    }
+   },
+   "fold": {
+    "pairs": 138,
+    "mm": 1.9,
+    "at": [
+     "R back 1.40: 86",
+     "L back 1.40: 52"
+    ]
+   },
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 106,
+     "mm": 9.3,
+     "near_mm": 0.4,
+     "at": [
+      "R front 1.40: 49",
+      "L front 1.45: 32",
+      "L front 1.40: 25"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 26
+   },
+   "stretch": {
+    "p01": 0.82,
+    "p99": 1.11,
+    "max": 1.25,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.11,
+    "baseline_max": 1.24
+   },
+   "body_self": 66
+  },
+  "idle-1.00": {
+   "skin": {
+    "CropTop": {
+     "pairs": 76,
+     "out_mm": 1.4,
+     "at": [
+      "R back 1.40: 50",
+      "L back 1.40: 26"
+     ]
+    },
+    "CropTop (arm)": {
+     "pairs": 262,
+     "out_mm": 5.8,
+     "at": [
+      "L back 1.40: 84",
+      "R back 1.40: 81",
+      "R back 1.35: 46"
+     ]
+    },
+    "baseline": {
+     "pairs": 96,
+     "out_mm": 6.5,
+     "at": [
+      "R back 1.40: 35",
+      "L back 1.40: 34",
+      "R back 1.35: 22"
+     ]
+    }
+   },
+   "fold": {
+    "pairs": 146,
+    "mm": 2.0,
+    "at": [
+     "R back 1.40: 84",
+     "L back 1.40: 62"
+    ]
+   },
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 98,
+     "mm": 9.3,
+     "near_mm": 0.5,
+     "at": [
+      "R front 1.40: 43",
+      "L front 1.45: 28",
+      "L front 1.40: 27"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 23
+   },
+   "stretch": {
+    "p01": 0.81,
+    "p99": 1.1,
+    "max": 1.23,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.1,
+    "baseline_max": 1.25
+   },
+   "body_self": 77
+  },
+  "idle-1.50": {
+   "skin": {
+    "CropTop": {
+     "pairs": 76,
+     "out_mm": 1.4,
+     "at": [
+      "R back 1.40: 50",
+      "L back 1.40: 26"
+     ]
+    },
+    "CropTop (arm)": {
+     "pairs": 258,
+     "out_mm": 5.7,
+     "at": [
+      "L back 1.40: 86",
+      "R back 1.40: 79",
+      "R back 1.35: 47"
+     ]
+    },
+    "baseline": {
+     "pairs": 94,
+     "out_mm": 6.7,
+     "at": [
+      "R back 1.40: 35",
+      "L back 1.40: 34",
+      "R back 1.35: 20"
+     ]
+    }
+   },
+   "fold": {
+    "pairs": 142,
+    "mm": 2.0,
+    "at": [
+     "R back 1.40: 80",
+     "L back 1.40: 62"
+    ]
+   },
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 96,
+     "mm": 9.3,
+     "near_mm": 0.4,
+     "at": [
+      "R front 1.40: 40",
+      "L front 1.40: 28",
+      "L front 1.45: 28"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 23
+   },
+   "stretch": {
+    "p01": 0.81,
+    "p99": 1.1,
+    "max": 1.23,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.1,
+    "baseline_max": 1.25
+   },
+   "body_self": 74
+  },
+  "idle-2.00": {
+   "skin": {
+    "CropTop": {
+     "pairs": 70,
+     "out_mm": 2.3,
+     "at": [
+      "R back 1.40: 44",
+      "L back 1.40: 26"
+     ]
+    },
+    "CropTop (arm)": {
+     "pairs": 264,
+     "out_mm": 11.6,
+     "at": [
+      "L back 1.40: 91",
+      "R back 1.40: 78",
+      "R back 1.35: 46"
+     ]
+    },
+    "baseline": {
+     "pairs": 93,
+     "out_mm": 6.5,
+     "at": [
+      "R back 1.40: 35",
+      "L back 1.40: 34",
+      "R back 1.35: 20"
+     ]
+    }
+   },
+   "fold": {
+    "pairs": 134,
+    "mm": 2.0,
+    "at": [
+     "R back 1.40: 80",
+     "L back 1.40: 54"
+    ]
+   },
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 98,
+     "mm": 9.2,
+     "near_mm": 0.5,
+     "at": [
+      "R front 1.40: 42",
+      "L front 1.40: 28",
+      "L front 1.45: 28"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 24
+   },
+   "stretch": {
+    "p01": 0.81,
+    "p99": 1.1,
+    "max": 1.23,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.1,
+    "baseline_max": 1.25
+   },
+   "body_self": 74
+  },
+  "idle-2.50": {
+   "skin": {
+    "CropTop": {
+     "pairs": 68,
+     "out_mm": 2.3,
+     "at": [
+      "R back 1.40: 44",
+      "L back 1.40: 24"
+     ]
+    },
+    "CropTop (arm)": {
+     "pairs": 254,
+     "out_mm": 6.2,
+     "at": [
+      "L back 1.40: 88",
+      "R back 1.40: 71",
+      "R back 1.35: 38"
+     ]
+    },
+    "baseline": {
+     "pairs": 95,
+     "out_mm": 6.0,
+     "at": [
+      "L back 1.40: 37",
+      "R back 1.40: 34",
+      "R back 1.35: 21"
+     ]
+    }
+   },
+   "fold": {
+    "pairs": 138,
+    "mm": 1.9,
+    "at": [
+     "R back 1.40: 86",
+     "L back 1.40: 52"
+    ]
+   },
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 102,
+     "mm": 9.3,
+     "near_mm": 0.5,
+     "at": [
+      "R front 1.40: 49",
+      "L front 1.45: 28",
+      "L front 1.40: 25"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 20
+   },
+   "stretch": {
+    "p01": 0.82,
+    "p99": 1.11,
+    "max": 1.24,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.1,
+    "baseline_max": 1.24
+   },
+   "body_self": 72
+  },
+  "idle-3.00": {
+   "skin": {
+    "CropTop": {
+     "pairs": 62,
+     "out_mm": 1.7,
+     "at": [
+      "R back 1.40: 38",
+      "L back 1.40: 24"
+     ]
+    },
+    "CropTop (arm)": {
+     "pairs": 238,
+     "out_mm": 5.4,
+     "at": [
+      "L back 1.40: 81",
+      "R back 1.40: 71",
+      "R back 1.35: 33"
+     ]
+    },
+    "baseline": {
+     "pairs": 84,
+     "out_mm": 5.1,
+     "at": [
+      "L back 1.40: 32",
+      "R back 1.40: 31",
+      "R back 1.35: 17"
+     ]
+    }
+   },
+   "fold": {
+    "pairs": 138,
+    "mm": 1.8,
+    "at": [
+     "R back 1.40: 86",
+     "L back 1.40: 52"
+    ]
+   },
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 103,
+     "mm": 9.4,
+     "near_mm": 0.6,
+     "at": [
+      "R front 1.40: 52",
+      "L front 1.45: 32",
+      "L front 1.40: 19"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 27
+   },
+   "stretch": {
+    "p01": 0.82,
+    "p99": 1.13,
+    "max": 1.27,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.12,
+    "baseline_max": 1.23
+   },
+   "body_self": 65
+  },
+  "idle-3.50": {
+   "skin": {
+    "CropTop": {
+     "pairs": 64,
+     "out_mm": 2.3,
+     "at": [
+      "R back 1.40: 42",
+      "L back 1.40: 22"
+     ]
+    },
+    "CropTop (arm)": {
+     "pairs": 244,
+     "out_mm": 5.9,
+     "at": [
+      "L back 1.40: 81",
+      "R back 1.40: 71",
+      "R back 1.35: 38"
+     ]
+    },
+    "baseline": {
+     "pairs": 83,
+     "out_mm": 5.6,
+     "at": [
+      "R back 1.40: 32",
+      "L back 1.40: 30",
+      "R back 1.35: 17"
+     ]
+    }
+   },
+   "fold": {
+    "pairs": 145,
+    "mm": 1.8,
+    "at": [
+     "R back 1.40: 91",
+     "L back 1.40: 54"
+    ]
+   },
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 101,
+     "mm": 9.5,
+     "near_mm": 0.7,
+     "at": [
+      "R front 1.40: 49",
+      "L front 1.45: 35",
+      "L front 1.40: 17"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 34
+   },
+   "stretch": {
+    "p01": 0.82,
+    "p99": 1.13,
+    "max": 1.28,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.12,
+    "baseline_max": 1.23
+   },
+   "body_self": 64
+  },
+  "idle-4.00": {
+   "skin": {
+    "CropTop": {
+     "pairs": 64,
+     "out_mm": 2.3,
+     "at": [
+      "R back 1.40: 42",
+      "L back 1.40: 22"
+     ]
+    },
+    "CropTop (arm)": {
+     "pairs": 250,
+     "out_mm": 6.0,
+     "at": [
+      "L back 1.40: 83",
+      "R back 1.40: 75",
+      "R back 1.35: 40"
+     ]
+    },
+    "baseline": {
+     "pairs": 84,
+     "out_mm": 14.8,
+     "at": [
+      "R back 1.40: 34",
+      "L back 1.40: 30",
+      "R back 1.35: 17"
+     ]
+    }
+   },
+   "fold": {
+    "pairs": 151,
+    "mm": 1.8,
+    "at": [
+     "R back 1.40: 93",
+     "L back 1.40: 58"
+    ]
+   },
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 101,
+     "mm": 9.5,
+     "near_mm": 0.7,
+     "at": [
+      "R front 1.40: 49",
+      "L front 1.45: 35",
+      "L front 1.40: 17"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 25
+   },
+   "stretch": {
+    "p01": 0.82,
+    "p99": 1.13,
+    "max": 1.27,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.12,
+    "baseline_max": 1.23
+   },
+   "body_self": 66
+  },
+  "idle-4.50": {
+   "skin": {
+    "CropTop": {
+     "pairs": 68,
+     "out_mm": 2.3,
+     "at": [
+      "R back 1.40: 44",
+      "L back 1.40: 24"
+     ]
+    },
+    "CropTop (arm)": {
+     "pairs": 258,
+     "out_mm": 11.6,
+     "at": [
+      "L back 1.40: 88",
+      "R back 1.40: 79",
+      "R back 1.35: 41"
+     ]
+    },
+    "baseline": {
+     "pairs": 96,
+     "out_mm": 6.4,
+     "at": [
+      "L back 1.40: 37",
+      "R back 1.40: 35",
+      "R back 1.35: 21"
+     ]
+    }
+   },
+   "fold": {
+    "pairs": 136,
+    "mm": 1.9,
+    "at": [
+     "R back 1.40: 84",
+     "L back 1.40: 52"
+    ]
+   },
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 101,
+     "mm": 9.3,
+     "near_mm": 0.5,
+     "at": [
+      "R front 1.40: 48",
+      "L front 1.45: 28",
+      "L front 1.40: 25"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 18
+   },
+   "stretch": {
+    "p01": 0.82,
+    "p99": 1.11,
+    "max": 1.25,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.11,
+    "baseline_max": 1.25
+   },
+   "body_self": 76
+  },
+  "idle-5.00": {
+   "skin": {
+    "CropTop": {
+     "pairs": 76,
+     "out_mm": 1.8,
+     "at": [
+      "R back 1.40: 50",
+      "L back 1.40: 26"
+     ]
+    },
+    "CropTop (arm)": {
+     "pairs": 262,
+     "out_mm": 14.2,
+     "at": [
+      "L back 1.40: 84",
+      "R back 1.40: 82",
+      "R back 1.35: 47"
+     ]
+    },
+    "baseline": {
+     "pairs": 93,
+     "out_mm": 15.0,
+     "at": [
+      "R back 1.40: 35",
+      "L back 1.40: 33",
+      "R back 1.35: 20"
+     ]
+    }
+   },
+   "fold": {
+    "pairs": 146,
+    "mm": 2.0,
+    "at": [
+     "R back 1.40: 84",
+     "L back 1.40: 62"
+    ]
+   },
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 97,
+     "mm": 9.3,
+     "near_mm": 0.4,
+     "at": [
+      "R front 1.40: 42",
+      "L front 1.45: 28",
+      "L front 1.40: 27"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 22
+   },
+   "stretch": {
+    "p01": 0.81,
+    "p99": 1.1,
+    "max": 1.23,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.1,
+    "baseline_max": 1.26
+   },
+   "body_self": 75
+  },
+  "idle-5.50": {
+   "skin": {
+    "CropTop": {
+     "pairs": 80,
+     "out_mm": 1.4,
+     "at": [
+      "R back 1.40: 54",
+      "L back 1.40: 26"
+     ]
+    },
+    "CropTop (arm)": {
+     "pairs": 258,
+     "out_mm": 14.5,
+     "at": [
+      "L back 1.40: 84",
+      "R back 1.40: 81",
+      "R back 1.35: 47"
+     ]
+    },
+    "baseline": {
+     "pairs": 93,
+     "out_mm": 15.4,
+     "at": [
+      "R back 1.40: 35",
+      "L back 1.40: 33",
+      "R back 1.35: 20"
+     ]
+    }
+   },
+   "fold": {
+    "pairs": 148,
+    "mm": 2.0,
+    "at": [
+     "R back 1.40: 86",
+     "L back 1.40: 62"
+    ]
+   },
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 100,
+     "mm": 9.2,
+     "near_mm": 0.5,
+     "at": [
+      "R front 1.40: 42",
+      "L front 1.40: 30",
+      "L front 1.45: 28"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 20
+   },
+   "stretch": {
+    "p01": 0.81,
+    "p99": 1.1,
+    "max": 1.22,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.09,
+    "baseline_max": 1.25
+   },
+   "body_self": 75
+  },
+  "idle-6.00": {
+   "skin": {
+    "CropTop": {
+     "pairs": 68,
+     "out_mm": 2.3,
+     "at": [
+      "R back 1.40: 44",
+      "L back 1.40: 24"
+     ]
+    },
+    "CropTop (arm)": {
+     "pairs": 258,
+     "out_mm": 6.2,
+     "at": [
+      "L back 1.40: 87",
+      "R back 1.40: 77",
+      "R back 1.35: 38"
+     ]
+    },
+    "baseline": {
+     "pairs": 94,
+     "out_mm": 6.1,
+     "at": [
+      "L back 1.40: 35",
+      "R back 1.40: 35",
+      "R back 1.35: 20"
+     ]
+    }
+   },
+   "fold": {
+    "pairs": 134,
+    "mm": 2.0,
+    "at": [
+     "R back 1.40: 80",
+     "L back 1.40: 54"
+    ]
+   },
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 103,
+     "mm": 9.2,
+     "near_mm": 0.6,
+     "at": [
+      "R front 1.40: 48",
+      "L front 1.45: 28",
+      "L front 1.40: 27"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 20
+   },
+   "stretch": {
+    "p01": 0.82,
+    "p99": 1.11,
+    "max": 1.23,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.1,
+    "baseline_max": 1.25
+   },
+   "body_self": 78
+  },
+  "idle-6.50": {
+   "skin": {
+    "CropTop": {
+     "pairs": 66,
+     "out_mm": 1.2,
+     "at": [
+      "R back 1.40: 42",
+      "L back 1.40: 24"
+     ]
+    },
+    "CropTop (arm)": {
+     "pairs": 247,
+     "out_mm": 14.4,
+     "at": [
+      "L back 1.40: 83",
+      "R back 1.40: 69",
+      "R back 1.35: 40"
+     ]
+    },
+    "baseline": {
+     "pairs": 88,
+     "out_mm": 15.0,
+     "at": [
+      "R back 1.40: 34",
+      "L back 1.40: 30",
+      "R back 1.35: 21"
+     ]
+    }
+   },
+   "fold": {
+    "pairs": 144,
+    "mm": 1.9,
+    "at": [
+     "R back 1.40: 94",
+     "L back 1.40: 50"
+    ]
+   },
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 104,
+     "mm": 9.3,
+     "near_mm": 0.4,
+     "at": [
+      "R front 1.40: 49",
+      "L front 1.45: 32",
+      "L front 1.40: 23"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 23
+   },
+   "stretch": {
+    "p01": 0.82,
+    "p99": 1.12,
+    "max": 1.25,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.11,
+    "baseline_max": 1.24
+   },
+   "body_self": 66
+  },
+  "idle-7.00": {
+   "skin": {
+    "CropTop": {
+     "pairs": 60,
+     "out_mm": 2.3,
+     "at": [
+      "R back 1.40: 38",
+      "L back 1.40: 22"
+     ]
+    },
+    "CropTop (arm)": {
+     "pairs": 241,
+     "out_mm": 14.5,
+     "at": [
+      "L back 1.40: 86",
+      "R back 1.40: 71",
+      "R back 1.35: 33"
+     ]
+    },
+    "baseline": {
+     "pairs": 82,
+     "out_mm": 14.9,
+     "at": [
+      "R back 1.40: 31",
+      "L back 1.40: 30",
+      "R back 1.35: 17"
+     ]
+    }
+   },
+   "fold": {
+    "pairs": 140,
+    "mm": 1.7,
+    "at": [
+     "R back 1.40: 86",
+     "L back 1.40: 54"
+    ]
+   },
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 100,
+     "mm": 9.4,
+     "near_mm": 0.5,
+     "at": [
+      "R front 1.40: 49",
+      "L front 1.45: 34",
+      "L front 1.40: 17"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 22
+   },
+   "stretch": {
+    "p01": 0.82,
+    "p99": 1.13,
+    "max": 1.27,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.12,
+    "baseline_max": 1.23
+   },
+   "body_self": 64
+  },
+  "idle-7.50": {
+   "skin": {
+    "CropTop": {
+     "pairs": 64,
+     "out_mm": 0.6,
+     "at": [
+      "R back 1.40: 42",
+      "L back 1.40: 22"
+     ]
+    },
+    "CropTop (arm)": {
+     "pairs": 245,
+     "out_mm": 13.9,
+     "at": [
+      "L back 1.40: 86",
+      "R back 1.40: 71",
+      "R back 1.35: 37"
+     ]
+    },
+    "baseline": {
+     "pairs": 83,
+     "out_mm": 14.4,
+     "at": [
+      "R back 1.40: 32",
+      "L back 1.40: 30",
+      "R back 1.35: 17"
+     ]
+    }
+   },
+   "fold": {
+    "pairs": 141,
+    "mm": 1.7,
+    "at": [
+     "R back 1.40: 89",
+     "L back 1.40: 52"
+    ]
+   },
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 98,
+     "mm": 9.3,
+     "near_mm": 0.5,
+     "at": [
+      "R front 1.40: 49",
+      "L front 1.45: 32",
+      "L front 1.40: 17"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 25
+   },
+   "stretch": {
+    "p01": 0.82,
+    "p99": 1.13,
+    "max": 1.27,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.12,
+    "baseline_max": 1.23
+   },
+   "body_self": 62
+  },
+  "idle-8.00": {
+   "skin": {
+    "CropTop": {
+     "pairs": 66,
+     "out_mm": 2.3,
+     "at": [
+      "R back 1.40: 42",
+      "L back 1.40: 24"
+     ]
+    },
+    "CropTop (arm)": {
+     "pairs": 246,
+     "out_mm": 14.1,
+     "at": [
+      "L back 1.40: 83",
+      "R back 1.40: 72",
+      "R back 1.35: 39"
+     ]
+    },
+    "baseline": {
+     "pairs": 84,
+     "out_mm": 14.6,
+     "at": [
+      "R back 1.40: 33",
+      "L back 1.40: 30",
+      "R back 1.35: 17"
+     ]
+    }
+   },
+   "fold": {
+    "pairs": 145,
+    "mm": 1.8,
+    "at": [
+     "R back 1.40: 93",
+     "L back 1.40: 52"
+    ]
+   },
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 95,
+     "mm": 9.2,
+     "near_mm": 0.6,
+     "at": [
+      "R front 1.40: 48",
+      "L front 1.45: 28",
+      "L front 1.40: 19"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 19
+   },
+   "stretch": {
+    "p01": 0.82,
+    "p99": 1.12,
+    "max": 1.26,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.11,
+    "baseline_max": 1.24
+   },
+   "body_self": 63
+  },
+  "idle-8.50": {
+   "skin": {
+    "CropTop": {
+     "pairs": 66,
+     "out_mm": 2.3,
+     "at": [
+      "R back 1.40: 42",
+      "L back 1.40: 24"
+     ]
+    },
+    "CropTop (arm)": {
+     "pairs": 249,
+     "out_mm": 10.0,
+     "at": [
+      "L back 1.40: 88",
+      "R back 1.40: 73",
+      "R back 1.35: 42"
+     ]
+    },
+    "baseline": {
+     "pairs": 86,
+     "out_mm": 5.7,
+     "at": [
+      "L back 1.40: 34",
+      "R back 1.40: 32",
+      "R back 1.35: 17"
+     ]
+    }
+   },
+   "fold": {
+    "pairs": 140,
+    "mm": 2.0,
+    "at": [
+     "R back 1.40: 88",
+     "L back 1.40: 52"
+    ]
+   },
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 103,
+     "mm": 9.2,
+     "near_mm": 0.6,
+     "at": [
+      "R front 1.40: 48",
+      "L front 1.45: 28",
+      "L front 1.40: 27"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 25
+   },
+   "stretch": {
+    "p01": 0.82,
+    "p99": 1.11,
+    "max": 1.24,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.11,
+    "baseline_max": 1.25
+   },
+   "body_self": 72
+  },
+  "idle-9.00": {
+   "skin": {
+    "CropTop": {
+     "pairs": 68,
+     "out_mm": 2.3,
+     "at": [
+      "R back 1.40: 44",
+      "L back 1.40: 24"
+     ]
+    },
+    "CropTop (arm)": {
+     "pairs": 258,
+     "out_mm": 6.2,
+     "at": [
+      "L back 1.40: 92",
+      "R back 1.40: 80",
+      "R back 1.35: 42"
+     ]
+    },
+    "baseline": {
+     "pairs": 86,
+     "out_mm": 6.1,
+     "at": [
+      "L back 1.40: 33",
+      "R back 1.40: 32",
+      "R back 1.35: 17"
+     ]
+    }
+   },
+   "fold": {
+    "pairs": 140,
+    "mm": 2.0,
+    "at": [
+     "R back 1.40: 86",
+     "L back 1.40: 54"
+    ]
+   },
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 97,
+     "mm": 9.2,
+     "near_mm": 0.4,
+     "at": [
+      "R front 1.40: 42",
+      "L front 1.45: 28",
+      "L front 1.40: 27"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 24
+   },
+   "stretch": {
+    "p01": 0.81,
+    "p99": 1.11,
+    "max": 1.23,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.11,
+    "baseline_max": 1.25
+   },
+   "body_self": 70
+  },
+  "idle-9.50": {
+   "skin": {
+    "CropTop": {
+     "pairs": 68,
+     "out_mm": 1.8,
+     "at": [
+      "R back 1.40: 44",
+      "L back 1.40: 24"
+     ]
+    },
+    "CropTop (arm)": {
+     "pairs": 253,
+     "out_mm": 14.6,
+     "at": [
+      "L back 1.40: 88",
+      "R back 1.40: 80",
+      "R back 1.35: 43"
+     ]
+    },
+    "baseline": {
+     "pairs": 89,
+     "out_mm": 15.5,
+     "at": [
+      "R back 1.40: 35",
+      "L back 1.40: 31",
+      "R back 1.35: 19"
+     ]
+    }
+   },
+   "fold": {
+    "pairs": 132,
+    "mm": 1.9,
+    "at": [
+     "R back 1.40: 80",
+     "L back 1.40: 52"
+    ]
+   },
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 97,
+     "mm": 9.3,
+     "near_mm": 0.4,
+     "at": [
+      "R front 1.40: 42",
+      "L front 1.45: 28",
+      "L front 1.40: 27"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 20
+   },
+   "stretch": {
+    "p01": 0.81,
+    "p99": 1.1,
+    "max": 1.23,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.1,
+    "baseline_max": 1.25
+   },
+   "body_self": 68
+  },
+  "idle-10.00": {
+   "skin": {
+    "CropTop": {
+     "pairs": 68,
+     "out_mm": 0.9,
+     "at": [
+      "R back 1.40: 44",
+      "L back 1.40: 24"
+     ]
+    },
+    "CropTop (arm)": {
+     "pairs": 254,
+     "out_mm": 15.1,
+     "at": [
+      "L back 1.40: 88",
+      "R back 1.40: 77",
+      "R back 1.35: 39"
+     ]
+    },
+    "baseline": {
+     "pairs": 90,
+     "out_mm": 15.8,
+     "at": [
+      "L back 1.40: 36",
+      "R back 1.40: 32",
+      "R back 1.35: 19"
+     ]
+    }
+   },
+   "fold": {
+    "pairs": 138,
+    "mm": 1.9,
+    "at": [
+     "R back 1.40: 86",
+     "L back 1.40: 52"
+    ]
+   },
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 102,
+     "mm": 9.3,
+     "near_mm": 0.4,
+     "at": [
+      "R front 1.40: 45",
+      "L front 1.45: 32",
+      "L front 1.40: 25"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 18
+   },
+   "stretch": {
+    "p01": 0.82,
+    "p99": 1.11,
+    "max": 1.25,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.11,
+    "baseline_max": 1.25
+   },
+   "body_self": 72
+  },
+  "idle-10.50": {
+   "skin": {
+    "CropTop": {
+     "pairs": 62,
+     "out_mm": 1.1,
+     "at": [
+      "R back 1.40: 38",
+      "L back 1.40: 24"
+     ]
+    },
+    "CropTop (arm)": {
+     "pairs": 238,
+     "out_mm": 5.4,
+     "at": [
+      "L back 1.40: 81",
+      "R back 1.40: 71",
+      "R back 1.35: 33"
+     ]
+    },
+    "baseline": {
+     "pairs": 83,
+     "out_mm": 15.1,
+     "at": [
+      "R back 1.40: 32",
+      "L back 1.40: 30",
+      "R back 1.35: 17"
+     ]
+    }
+   },
+   "fold": {
+    "pairs": 137,
+    "mm": 1.8,
+    "at": [
+     "R back 1.40: 85",
+     "L back 1.40: 52"
+    ]
+   },
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 103,
+     "mm": 9.5,
+     "near_mm": 0.7,
+     "at": [
+      "R front 1.40: 49",
+      "L front 1.45: 35",
+      "L front 1.40: 19"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 23
+   },
+   "stretch": {
+    "p01": 0.82,
+    "p99": 1.13,
+    "max": 1.28,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.12,
+    "baseline_max": 1.24
+   },
+   "body_self": 66
+  },
+  "idle-11.00": {
+   "skin": {
+    "CropTop": {
+     "pairs": 60,
+     "out_mm": 1.0,
+     "at": [
+      "R back 1.40: 38",
+      "L back 1.40: 22"
+     ]
+    },
+    "CropTop (arm)": {
+     "pairs": 242,
+     "out_mm": 5.7,
+     "at": [
+      "L back 1.40: 83",
+      "R back 1.40: 71",
+      "R back 1.35: 37"
+     ]
+    },
+    "baseline": {
+     "pairs": 83,
+     "out_mm": 14.5,
+     "at": [
+      "R back 1.40: 32",
+      "L back 1.40: 30",
+      "R back 1.35: 17"
+     ]
+    }
+   },
+   "fold": {
+    "pairs": 141,
+    "mm": 1.8,
+    "at": [
+     "R back 1.40: 87",
+     "L back 1.40: 54"
+    ]
+   },
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 101,
+     "mm": 9.5,
+     "near_mm": 0.7,
+     "at": [
+      "R front 1.40: 49",
+      "L front 1.45: 35",
+      "L front 1.40: 17"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 22
+   },
+   "stretch": {
+    "p01": 0.82,
+    "p99": 1.13,
+    "max": 1.27,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.12,
+    "baseline_max": 1.23
+   },
+   "body_self": 64
+  },
+  "walk-0.00": {
+   "skin": {
+    "CropTop (arm)": {
+     "pairs": 216,
+     "out_mm": 3.6,
+     "at": [
+      "L back 1.40: 81",
+      "R back 1.40: 67",
+      "R front 1.40: 32"
+     ]
+    },
+    "baseline": {
+     "pairs": 64,
+     "out_mm": 3.9,
+     "at": [
+      "R back 1.40: 26",
+      "L back 1.40: 24",
+      "R back 1.35: 9"
+     ]
+    }
+   },
+   "fold": {
+    "pairs": 107,
+    "mm": 0.6,
+    "at": [
+     "R back 1.40: 71",
+     "L back 1.40: 36"
+    ]
+   },
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 18,
+     "mm": 1.0,
+     "near_mm": 1.0,
+     "at": [
+      "L front 1.40: 18"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 26
+   },
+   "stretch": {
+    "p01": 0.83,
+    "p99": 1.18,
+    "max": 1.39,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.17,
+    "baseline_max": 1.4
+   },
+   "body_self": 30
+  },
+  "walk-0.10": {
+   "skin": {
+    "CropTop": {
+     "pairs": 12,
+     "out_mm": 0.0,
+     "at": [
+      "R back 1.40: 12"
+     ]
+    },
+    "CropTop (arm)": {
+     "pairs": 96,
+     "out_mm": 1.9,
+     "at": [
+      "R back 1.40: 86",
+      "R front 1.40: 10"
+     ]
+    },
+    "baseline": {
+     "pairs": 29,
+     "out_mm": 2.2,
+     "at": [
+      "R back 1.40: 29"
+     ]
+    }
+   },
+   "fold": {
+    "pairs": 65,
+    "mm": 0.5,
+    "at": [
+     "R back 1.40: 65"
+    ]
+   },
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 167,
+     "mm": 5.0,
+     "near_mm": 2.2,
+     "at": [
+      "L front 1.45: 67",
+      "L front 1.40: 58",
+      "R front 1.40: 42"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 22
+   },
+   "stretch": {
+    "p01": 0.78,
+    "p99": 1.23,
+    "max": 1.57,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.22,
+    "baseline_max": 1.75
+   },
+   "body_self": 6
+  },
+  "walk-0.20": {
+   "skin": {
+    "CropTop": {
+     "pairs": 20,
+     "out_mm": 0.1,
+     "at": [
+      "R back 1.40: 20"
+     ]
+    },
+    "CropTop (arm)": {
+     "pairs": 111,
+     "out_mm": 4.8,
+     "at": [
+      "R back 1.40: 103",
+      "R front 1.40: 8"
+     ]
+    },
+    "baseline": {
+     "pairs": 25,
+     "out_mm": 2.2,
+     "at": [
+      "R back 1.40: 25"
+     ]
+    }
+   },
+   "fold": {
+    "pairs": 66,
+    "mm": 0.5,
+    "at": [
+     "R back 1.40: 66"
+    ]
+   },
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 158,
+     "mm": 5.4,
+     "near_mm": 1.9,
+     "at": [
+      "L front 1.40: 58",
+      "L front 1.45: 52",
+      "R front 1.40: 48"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 28
+   },
+   "stretch": {
+    "p01": 0.74,
+    "p99": 1.25,
+    "max": 1.58,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.24,
+    "baseline_max": 1.78
+   },
+   "body_self": 9
+  },
+  "walk-0.30": {
+   "skin": {
+    "CropTop": {
+     "pairs": 12,
+     "out_mm": 0.1,
+     "at": [
+      "R back 1.40: 12"
+     ]
+    },
+    "CropTop (arm)": {
+     "pairs": 148,
+     "out_mm": 0.6,
+     "at": [
+      "R back 1.40: 128",
+      "L back 1.40: 20"
+     ]
+    },
+    "baseline": {
+     "pairs": 14,
+     "out_mm": 2.2,
+     "at": [
+      "R back 1.40: 14"
+     ]
+    }
+   },
+   "fold": {
+    "pairs": 65,
+    "mm": 0.4,
+    "at": [
+     "R back 1.40: 65"
+    ]
+   },
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 167,
+     "mm": 4.1,
+     "near_mm": 2.7,
+     "at": [
+      "L front 1.40: 59",
+      "R front 1.40: 57",
+      "L front 1.45: 51"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 24
+   },
+   "stretch": {
+    "p01": 0.78,
+    "p99": 1.21,
+    "max": 1.5,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.2,
+    "baseline_max": 1.69
+   },
+   "body_self": 5
+  },
+  "walk-0.40": {
+   "skin": {
+    "CropTop": {
+     "pairs": 4,
+     "out_mm": 0.0,
+     "at": [
+      "R back 1.40: 4"
+     ]
+    },
+    "CropTop (arm)": {
+     "pairs": 166,
+     "out_mm": 1.3,
+     "at": [
+      "R back 1.40: 82",
+      "L back 1.40: 60",
+      "R front 1.40: 14"
+     ]
+    },
+    "baseline": {
+     "pairs": 50,
+     "out_mm": 2.0,
+     "at": [
+      "R back 1.40: 40",
+      "L back 1.40: 9",
+      "L back 1.35: 1"
+     ]
+    }
+   },
+   "fold": {
+    "pairs": 81,
+    "mm": 2.4,
+    "at": [
+     "R back 1.40: 67",
+     "L back 1.40: 14"
+    ]
+   },
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 112,
+     "mm": 2.6,
+     "near_mm": 0.7,
+     "at": [
+      "L front 1.40: 54",
+      "L front 1.45: 38",
+      "R front 1.40: 20"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 23
+   },
+   "stretch": {
+    "p01": 0.8,
+    "p99": 1.2,
+    "max": 1.39,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.19,
+    "baseline_max": 1.44
+   },
+   "body_self": 0
+  },
+  "walk-0.50": {
+   "skin": {
+    "CropTop": {
+     "pairs": 24,
+     "out_mm": 1.1,
+     "at": [
+      "L back 1.40: 24"
+     ]
+    },
+    "CropTop (arm)": {
+     "pairs": 188,
+     "out_mm": 5.2,
+     "at": [
+      "L back 1.40: 74",
+      "R back 1.40: 52",
+      "R front 1.40: 32"
+     ]
+    },
+    "baseline": {
+     "pairs": 61,
+     "out_mm": 4.3,
+     "at": [
+      "L back 1.40: 32",
+      "R back 1.40: 16",
+      "R front 1.40: 7"
+     ]
+    }
+   },
+   "fold": {
+    "pairs": 62,
+    "mm": 0.3,
+    "at": [
+     "L back 1.40: 50",
+     "R back 1.40: 12"
+    ]
+   },
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 36,
+     "mm": 1.3,
+     "near_mm": 0.6,
+     "at": [
+      "L front 1.40: 29",
+      "L front 1.45: 5",
+      "R front 1.40: 2"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 16
+   },
+   "stretch": {
+    "p01": 0.83,
+    "p99": 1.17,
+    "max": 1.38,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.14,
+    "baseline_max": 1.45
+   },
+   "body_self": 34
+  },
+  "walk-0.60": {
+   "skin": {
+    "CropTop": {
+     "pairs": 26,
+     "out_mm": 0.0,
+     "at": [
+      "L back 1.40: 26"
+     ]
+    },
+    "CropTop (arm)": {
+     "pairs": 87,
+     "out_mm": 6.1,
+     "at": [
+      "L back 1.40: 87"
+     ]
+    },
+    "baseline": {
+     "pairs": 21,
+     "out_mm": 3.2,
+     "at": [
+      "L back 1.40: 21"
+     ]
+    }
+   },
+   "fold": {
+    "pairs": 44,
+    "mm": 0.2,
+    "at": [
+     "L back 1.40: 44"
+    ]
+   },
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 65,
+     "mm": 2.0,
+     "near_mm": 9.2,
+     "at": [
+      "L front 1.40: 34",
+      "R front 1.40: 31"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 19
+   },
+   "stretch": {
+    "p01": 0.85,
+    "p99": 1.15,
+    "max": 1.39,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.11,
+    "baseline_max": 1.48
+   },
+   "body_self": 14
+  },
+  "walk-0.70": {
+   "skin": {
+    "CropTop": {
+     "pairs": 26,
+     "out_mm": 0.0,
+     "at": [
+      "L back 1.40: 26"
+     ]
+    },
+    "CropTop (arm)": {
+     "pairs": 86,
+     "out_mm": 1.4,
+     "at": [
+      "L back 1.40: 86"
+     ]
+    },
+    "baseline": {
+     "pairs": 18,
+     "out_mm": 3.1,
+     "at": [
+      "L back 1.40: 18"
+     ]
+    }
+   },
+   "fold": {
+    "pairs": 50,
+    "mm": 0.3,
+    "at": [
+     "L back 1.40: 50"
+    ]
+   },
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 93,
+     "mm": 5.7,
+     "near_mm": 9.5,
+     "at": [
+      "R front 1.40: 54",
+      "L front 1.40: 39"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 20
+   },
+   "stretch": {
+    "p01": 0.82,
+    "p99": 1.14,
+    "max": 1.43,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.11,
+    "baseline_max": 1.48
+   },
+   "body_self": 11
+  },
+  "walk-0.80": {
+   "skin": {
+    "CropTop": {
+     "pairs": 28,
+     "out_mm": 1.2,
+     "at": [
+      "L back 1.40: 28"
+     ]
+    },
+    "CropTop (arm)": {
+     "pairs": 110,
+     "out_mm": 4.0,
+     "at": [
+      "L back 1.40: 84",
+      "R back 1.40: 23",
+      "R front 1.40: 3"
+     ]
+    },
+    "baseline": {
+     "pairs": 29,
+     "out_mm": 3.4,
+     "at": [
+      "L back 1.40: 29"
+     ]
+    }
+   },
+   "fold": {
+    "pairs": 65,
+    "mm": 0.3,
+    "at": [
+     "L back 1.40: 62",
+     "R back 1.40: 3"
+    ]
+   },
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 140,
+     "mm": 9.5,
+     "near_mm": 5.1,
+     "at": [
+      "L front 1.40: 66",
+      "R front 1.40: 60",
+      "L front 1.45: 14"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 16
+   },
+   "stretch": {
+    "p01": 0.82,
+    "p99": 1.11,
+    "max": 1.26,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.1,
+    "baseline_max": 1.45
+   },
+   "body_self": 19
+  },
+  "walk-0.90": {
+   "skin": {
+    "CropTop": {
+     "pairs": 30,
+     "out_mm": 1.8,
+     "at": [
+      "L back 1.40: 30"
+     ]
+    },
+    "CropTop (arm)": {
+     "pairs": 206,
+     "out_mm": 4.2,
+     "at": [
+      "L back 1.40: 104",
+      "R back 1.40: 70",
+      "R front 1.40: 32"
+     ]
+    },
+    "baseline": {
+     "pairs": 70,
+     "out_mm": 4.0,
+     "at": [
+      "R back 1.40: 36",
+      "L back 1.40: 31",
+      "R back 1.35: 2"
+     ]
+    }
+   },
+   "fold": {
+    "pairs": 140,
+    "mm": 2.4,
+    "at": [
+     "R back 1.40: 72",
+     "L back 1.40: 68"
+    ]
+   },
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 83,
+     "mm": 6.0,
+     "near_mm": 10.2,
+     "at": [
+      "R front 1.40: 46",
+      "L front 1.40: 37"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 19
+   },
+   "stretch": {
+    "p01": 0.83,
+    "p99": 1.13,
+    "max": 1.28,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.12,
+    "baseline_max": 1.39
+   },
+   "body_self": 25
+  },
+  "walk-1.00": {
+   "skin": {
+    "CropTop": {
+     "pairs": 12,
+     "out_mm": 0.0,
+     "at": [
+      "R back 1.40: 12"
+     ]
+    },
+    "CropTop (arm)": {
+     "pairs": 228,
+     "out_mm": 4.4,
+     "at": [
+      "L back 1.40: 87",
+      "R back 1.40: 58",
+      "R front 1.40: 35"
+     ]
+    },
+    "baseline": {
+     "pairs": 86,
+     "out_mm": 4.5,
+     "at": [
+      "L back 1.40: 42",
+      "R back 1.40: 18",
+      "R back 1.35: 13"
+     ]
+    }
+   },
+   "fold": {
+    "pairs": 105,
+    "mm": 0.5,
+    "at": [
+     "R back 1.40: 67",
+     "L back 1.40: 38"
+    ]
+   },
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 9,
+     "mm": 0.8,
+     "near_mm": 0.8,
+     "at": [
+      "L front 1.40: 9"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 20
+   },
+   "stretch": {
+    "p01": 0.82,
+    "p99": 1.17,
+    "max": 1.36,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.15,
+    "baseline_max": 1.34
+   },
+   "body_self": 48
+  },
+  "walk-1.10": {
+   "skin": {
+    "CropTop": {
+     "pairs": 12,
+     "out_mm": 0.0,
+     "at": [
+      "R back 1.40: 12"
+     ]
+    },
+    "CropTop (arm)": {
+     "pairs": 103,
+     "out_mm": 1.8,
+     "at": [
+      "R back 1.40: 93",
+      "R front 1.40: 10"
+     ]
+    },
+    "baseline": {
+     "pairs": 31,
+     "out_mm": 2.0,
+     "at": [
+      "R back 1.40: 31"
+     ]
+    }
+   },
+   "fold": {
+    "pairs": 61,
+    "mm": 0.4,
+    "at": [
+     "R back 1.40: 61"
+    ]
+   },
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 133,
+     "mm": 5.3,
+     "near_mm": 2.2,
+     "at": [
+      "L front 1.45: 63",
+      "L front 1.40: 58",
+      "R front 1.40: 12"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 32
+   },
+   "stretch": {
+    "p01": 0.78,
+    "p99": 1.22,
+    "max": 1.51,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.21,
+    "baseline_max": 1.64
+   },
+   "body_self": 11
+  },
+  "walk-1.20": {
+   "skin": {
+    "CropTop": {
+     "pairs": 4,
+     "out_mm": 0.0,
+     "at": [
+      "R back 1.40: 4"
+     ]
+    },
+    "CropTop (arm)": {
+     "pairs": 116,
+     "out_mm": 6.2,
+     "at": [
+      "R back 1.40: 116"
+     ]
+    },
+    "baseline": {
+     "pairs": 16,
+     "out_mm": 2.2,
+     "at": [
+      "R back 1.40: 16"
+     ]
+    }
+   },
+   "fold": {
+    "pairs": 66,
+    "mm": 2.4,
+    "at": [
+     "R back 1.40: 66"
+    ]
+   },
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 158,
+     "mm": 5.5,
+     "near_mm": 2.2,
+     "at": [
+      "L front 1.45: 68",
+      "L front 1.40: 58",
+      "R front 1.40: 28"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 30
+   },
+   "stretch": {
+    "p01": 0.73,
+    "p99": 1.24,
+    "max": 1.63,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.23,
+    "baseline_max": 1.82
+   },
+   "body_self": 4
+  },
+  "walk-1.30": {
+   "skin": {
+    "CropTop": {
+     "pairs": 24,
+     "out_mm": 0.0,
+     "at": [
+      "R back 1.40: 24"
+     ]
+    },
+    "CropTop (arm)": {
+     "pairs": 120,
+     "out_mm": 1.6,
+     "at": [
+      "R back 1.40: 98",
+      "L back 1.40: 22"
+     ]
+    },
+    "baseline": {
+     "pairs": 20,
+     "out_mm": 3.8,
+     "at": [
+      "R back 1.40: 20"
+     ]
+    }
+   },
+   "fold": {
+    "pairs": 70,
+    "mm": 0.5,
+    "at": [
+     "R back 1.40: 70"
+    ]
+   },
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 158,
+     "mm": 4.6,
+     "near_mm": 3.2,
+     "at": [
+      "L front 1.40: 54",
+      "L front 1.45: 50",
+      "R front 1.40: 47"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 30
+   },
+   "stretch": {
+    "p01": 0.75,
+    "p99": 1.21,
+    "max": 1.6,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.19,
+    "baseline_max": 1.78
+   },
+   "body_self": 6
+  },
+  "walk-1.40": {
+   "skin": {
+    "CropTop": {
+     "pairs": 28,
+     "out_mm": 0.0,
+     "at": [
+      "R back 1.40: 28"
+     ]
+    },
+    "CropTop (arm)": {
+     "pairs": 175,
+     "out_mm": 2.7,
+     "at": [
+      "R back 1.40: 88",
+      "L back 1.40: 62",
+      "L front 1.40: 14"
+     ]
+    },
+    "baseline": {
+     "pairs": 55,
+     "out_mm": 2.4,
+     "at": [
+      "R back 1.40: 34",
+      "L back 1.40: 20",
+      "L back 1.35: 1"
+     ]
+    }
+   },
+   "fold": {
+    "pairs": 90,
+    "mm": 0.5,
+    "at": [
+     "R back 1.40: 76",
+     "L back 1.40: 14"
+    ]
+   },
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 88,
+     "mm": 1.3,
+     "near_mm": 0.7,
+     "at": [
+      "L front 1.40: 47",
+      "L front 1.45: 26",
+      "R front 1.40: 15"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 22
+   },
+   "stretch": {
+    "p01": 0.77,
+    "p99": 1.21,
+    "max": 1.45,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.19,
+    "baseline_max": 1.62
+   },
+   "body_self": 21
+  },
+  "walk-1.50": {
+   "skin": {
+    "CropTop": {
+     "pairs": 24,
+     "out_mm": 1.2,
+     "at": [
+      "L back 1.40: 24"
+     ]
+    },
+    "CropTop (arm)": {
+     "pairs": 223,
+     "out_mm": 13.5,
+     "at": [
+      "R back 1.40: 78",
+      "L back 1.40: 55",
+      "L back 1.35: 34"
+     ]
+    },
+    "baseline": {
+     "pairs": 82,
+     "out_mm": 13.8,
+     "at": [
+      "L back 1.40: 29",
+      "R back 1.40: 26",
+      "L back 1.35: 17"
+     ]
+    }
+   },
+   "fold": {
+    "pairs": 133,
+    "mm": 2.2,
+    "at": [
+     "R back 1.40: 73",
+     "L back 1.40: 60"
+    ]
+   },
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 19,
+     "mm": 1.8,
+     "near_mm": 0.2,
+     "at": [
+      "L front 1.45: 10",
+      "L front 1.40: 7",
+      "R front 1.40: 2"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 20
+   },
+   "stretch": {
+    "p01": 0.82,
+    "p99": 1.18,
+    "max": 1.37,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.16,
+    "baseline_max": 1.4
+   },
+   "body_self": 37
+  },
+  "walk-1.60": {
+   "skin": {
+    "CropTop": {
+     "pairs": 24,
+     "out_mm": 0.0,
+     "at": [
+      "L back 1.40: 24"
+     ]
+    },
+    "CropTop (arm)": {
+     "pairs": 98,
+     "out_mm": 5.2,
+     "at": [
+      "L back 1.40: 89",
+      "L front 1.40: 9"
+     ]
+    },
+    "baseline": {
+     "pairs": 33,
+     "out_mm": 5.4,
+     "at": [
+      "L back 1.40: 31",
+      "L back 1.35: 2"
+     ]
+    }
+   },
+   "fold": {
+    "pairs": 54,
+    "mm": 0.3,
+    "at": [
+     "L back 1.40: 54"
+    ]
+   },
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 48,
+     "mm": 1.8,
+     "near_mm": 0.5,
+     "at": [
+      "L front 1.40: 42",
+      "L front 1.45: 4",
+      "R front 1.40: 2"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 29
+   },
+   "stretch": {
+    "p01": 0.85,
+    "p99": 1.15,
+    "max": 1.31,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.14,
+    "baseline_max": 1.46
+   },
+   "body_self": 22
+  },
+  "walk-1.70": {
+   "skin": {
+    "CropTop": {
+     "pairs": 24,
+     "out_mm": 1.7,
+     "at": [
+      "L back 1.40: 24"
+     ]
+    },
+    "CropTop (arm)": {
+     "pairs": 85,
+     "out_mm": 1.1,
+     "at": [
+      "L back 1.40: 85"
+     ]
+    },
+    "baseline": {
+     "pairs": 27,
+     "out_mm": 6.9,
+     "at": [
+      "L back 1.40: 27"
+     ]
+    }
+   },
+   "fold": {
+    "pairs": 58,
+    "mm": 0.3,
+    "at": [
+     "L back 1.40: 58"
+    ]
+   },
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 95,
+     "mm": 5.7,
+     "near_mm": 0.9,
+     "at": [
+      "R front 1.40: 48",
+      "L front 1.40: 47"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 24
+   },
+   "stretch": {
+    "p01": 0.82,
+    "p99": 1.14,
+    "max": 1.35,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.13,
+    "baseline_max": 1.5
+   },
+   "body_self": 12
+  },
+  "walk-1.80": {
+   "skin": {
+    "CropTop": {
+     "pairs": 30,
+     "out_mm": 1.6,
+     "at": [
+      "L back 1.40: 30"
+     ]
+    },
+    "CropTop (arm)": {
+     "pairs": 125,
+     "out_mm": 3.9,
+     "at": [
+      "L back 1.40: 95",
+      "R back 1.40: 22",
+      "R front 1.40: 8"
+     ]
+    },
+    "baseline": {
+     "pairs": 29,
+     "out_mm": 3.3,
+     "at": [
+      "L back 1.40: 29"
+     ]
+    }
+   },
+   "fold": {
+    "pairs": 59,
+    "mm": 2.4,
+    "at": [
+     "L back 1.40: 58",
+     "R back 1.40: 1"
+    ]
+   },
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 101,
+     "mm": 9.5,
+     "near_mm": 0.7,
+     "at": [
+      "R front 1.40: 60",
+      "L front 1.40: 39",
+      "L front 1.45: 2"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 21
+   },
+   "stretch": {
+    "p01": 0.83,
+    "p99": 1.12,
+    "max": 1.26,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.1,
+    "baseline_max": 1.4
+   },
+   "body_self": 23
+  },
+  "walk-1.90": {
+   "skin": {
+    "CropTop": {
+     "pairs": 24,
+     "out_mm": 1.4,
+     "at": [
+      "L back 1.40: 24"
+     ]
+    },
+    "CropTop (arm)": {
+     "pairs": 222,
+     "out_mm": 4.7,
+     "at": [
+      "L back 1.40: 93",
+      "R back 1.40: 65",
+      "R front 1.40: 34"
+     ]
+    },
+    "baseline": {
+     "pairs": 75,
+     "out_mm": 4.4,
+     "at": [
+      "L back 1.40: 35",
+      "R back 1.40: 18",
+      "R front 1.40: 9"
+     ]
+    }
+   },
+   "fold": {
+    "pairs": 138,
+    "mm": 2.1,
+    "at": [
+     "R back 1.40: 76",
+     "L back 1.40: 62"
+    ]
+   },
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 53,
+     "mm": 5.0,
+     "near_mm": 1.2,
+     "at": [
+      "R front 1.40: 30",
+      "L front 1.40: 23"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 19
+   },
+   "stretch": {
+    "p01": 0.81,
+    "p99": 1.15,
+    "max": 1.32,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.13,
+    "baseline_max": 1.3
+   },
+   "body_self": 28
+  },
+  "run-0.00": {
+   "skin": {
+    "CropTop (arm)": {
+     "pairs": 30,
+     "out_mm": 1.8,
+     "at": [
+      "R back 1.40: 30"
+     ]
+    }
+   },
+   "fold": {
+    "pairs": 61,
+    "mm": 0.2,
+    "at": [
+     "R back 1.40: 55",
+     "L back 1.40: 6"
+    ]
+   },
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 102,
+     "mm": 4.0,
+     "near_mm": 7.6,
+     "at": [
+      "R front 1.40: 47",
+      "L front 1.45: 36",
+      "L front 1.40: 19"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 36
+   },
+   "stretch": {
+    "p01": 0.8,
+    "p99": 1.16,
+    "max": 1.32,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.14,
+    "baseline_max": 1.27
+   },
+   "body_self": 304
+  },
+  "run-0.10": {
+   "skin": {
+    "CropTop": {
+     "pairs": 32,
+     "out_mm": 2.3,
+     "at": [
+      "R back 1.40: 32"
+     ]
+    },
+    "CropTop (arm)": {
+     "pairs": 93,
+     "out_mm": 2.0,
+     "at": [
+      "R back 1.40: 93"
+     ]
+    },
+    "baseline": {
+     "pairs": 21,
+     "out_mm": 2.8,
+     "at": [
+      "R back 1.40: 21"
+     ]
+    }
+   },
+   "fold": {
+    "pairs": 63,
+    "mm": 0.6,
+    "at": [
+     "R back 1.40: 63"
+    ]
+   },
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 200,
+     "mm": 4.7,
+     "near_mm": 5.0,
+     "at": [
+      "L front 1.40: 68",
+      "R front 1.40: 67",
+      "L front 1.45: 65"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 34
+   },
+   "stretch": {
+    "p01": 0.75,
+    "p99": 1.24,
+    "max": 1.53,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.24,
+    "baseline_max": 1.67
+   },
+   "body_self": 313
+  },
+  "run-0.20": {
+   "skin": {
+    "CropTop": {
+     "pairs": 34,
+     "out_mm": 2.0,
+     "at": [
+      "R back 1.40: 34"
+     ]
+    },
+    "CropTop (arm)": {
+     "pairs": 93,
+     "out_mm": 2.8,
+     "at": [
+      "R back 1.40: 81",
+      "R back 1.45: 12"
+     ]
+    },
+    "baseline": {
+     "pairs": 25,
+     "out_mm": 3.2,
+     "at": [
+      "R back 1.40: 23",
+      "R back 1.45: 2"
+     ]
+    }
+   },
+   "fold": {
+    "pairs": 73,
+    "mm": 0.5,
+    "at": [
+     "R back 1.40: 73"
+    ]
+   },
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 227,
+     "mm": 4.9,
+     "near_mm": 2.6,
+     "at": [
+      "R front 1.40: 81",
+      "L front 1.45: 75",
+      "L front 1.40: 71"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 27
+   },
+   "stretch": {
+    "p01": 0.77,
+    "p99": 1.2,
+    "max": 1.69,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.2,
+    "baseline_max": 1.81
+   },
+   "body_self": 346
+  },
+  "run-0.30": {
+   "skin": {
+    "CropTop": {
+     "pairs": 22,
+     "out_mm": 0.9,
+     "at": [
+      "R back 1.40: 22"
+     ]
+    },
+    "CropTop (arm)": {
+     "pairs": 115,
+     "out_mm": 1.6,
+     "at": [
+      "R back 1.40: 115"
+     ]
+    },
+    "baseline": {
+     "pairs": 18,
+     "out_mm": 2.3,
+     "at": [
+      "R back 1.40: 18"
+     ]
+    }
+   },
+   "fold": {
+    "pairs": 75,
+    "mm": 0.9,
+    "at": [
+     "R back 1.40: 63",
+     "L back 1.40: 12"
+    ]
+   },
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 170,
+     "mm": 4.6,
+     "near_mm": 2.3,
+     "at": [
+      "L front 1.45: 69",
+      "L front 1.40: 66",
+      "R front 1.40: 35"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 33
+   },
+   "stretch": {
+    "p01": 0.8,
+    "p99": 1.15,
+    "max": 1.32,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.15,
+    "baseline_max": 1.2
+   },
+   "body_self": 344
+  },
+  "run-0.40": {
+   "skin": {
+    "CropTop": {
+     "pairs": 26,
+     "out_mm": 1.5,
+     "at": [
+      "L back 1.40: 26"
+     ]
+    },
+    "CropTop (arm)": {
+     "pairs": 87,
+     "out_mm": 1.8,
+     "at": [
+      "L back 1.40: 87"
+     ]
+    },
+    "baseline": {
+     "pairs": 22,
+     "out_mm": 2.1,
+     "at": [
+      "L back 1.40: 22"
+     ]
+    }
+   },
+   "fold": {
+    "pairs": 48,
+    "mm": 0.3,
+    "at": [
+     "L back 1.40: 48"
+    ]
+   },
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 127,
+     "mm": 7.0,
+     "near_mm": 6.9,
+     "at": [
+      "L front 1.45: 66",
+      "L front 1.40: 38",
+      "R front 1.40: 23"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 29
+   },
+   "stretch": {
+    "p01": 0.8,
+    "p99": 1.14,
+    "max": 1.31,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.13,
+    "baseline_max": 1.54
+   },
+   "body_self": 353
+  },
+  "run-0.50": {
+   "skin": {
+    "CropTop (arm)": {
+     "pairs": 72,
+     "out_mm": 6.8,
+     "at": [
+      "L back 1.40: 72"
+     ]
+    },
+    "baseline": {
+     "pairs": 7,
+     "out_mm": 3.0,
+     "at": [
+      "L back 1.40: 7"
+     ]
+    }
+   },
+   "fold": {
+    "pairs": 34,
+    "mm": 0.2,
+    "at": [
+     "L back 1.40: 34"
+    ]
+   },
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 182,
+     "mm": 8.2,
+     "near_mm": 7.8,
+     "at": [
+      "L front 1.40: 78",
+      "R front 1.40: 71",
+      "L front 1.45: 33"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 40
+   },
+   "stretch": {
+    "p01": 0.84,
+    "p99": 1.14,
+    "max": 1.63,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.17,
+    "baseline_max": 1.83
+   },
+   "body_self": 348
+  },
+  "run-0.60": {
+   "skin": {
+    "CropTop (arm)": {
+     "pairs": 20,
+     "out_mm": 0.0,
+     "at": [
+      "L back 1.40: 20"
+     ]
+    },
+    "baseline": {
+     "pairs": 2,
+     "out_mm": 2.7,
+     "at": [
+      "L back 1.40: 2"
+     ]
+    }
+   },
+   "fold": {
+    "pairs": 32,
+    "mm": 0.3,
+    "at": [
+     "L back 1.40: 32"
+    ]
+   },
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 156,
+     "mm": 7.7,
+     "near_mm": 7.3,
+     "at": [
+      "R front 1.40: 67",
+      "L front 1.40: 46",
+      "L front 1.45: 43"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 25
+   },
+   "stretch": {
+    "p01": 0.83,
+    "p99": 1.14,
+    "max": 1.28,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.13,
+    "baseline_max": 1.41
+   },
+   "body_self": 342
+  },
+  "run-0.70": {
+   "skin": {
+    "CropTop (arm)": {
+     "pairs": 78,
+     "out_mm": 3.3,
+     "at": [
+      "R back 1.40: 78"
+     ]
+    },
+    "baseline": {
+     "pairs": 6,
+     "out_mm": 2.2,
+     "at": [
+      "R back 1.40: 6"
+     ]
+    }
+   },
+   "fold": {
+    "pairs": 61,
+    "mm": 0.4,
+    "at": [
+     "R back 1.40: 61"
+    ]
+   },
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 104,
+     "mm": 6.8,
+     "near_mm": 7.3,
+     "at": [
+      "L front 1.45: 51",
+      "R front 1.40: 36",
+      "L front 1.40: 17"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 28
+   },
+   "stretch": {
+    "p01": 0.75,
+    "p99": 1.25,
+    "max": 1.72,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.25,
+    "baseline_max": 1.88
+   },
+   "body_self": 325
+  },
+  "run-0.80": {
+   "skin": {
+    "CropTop": {
+     "pairs": 30,
+     "out_mm": 0.3,
+     "at": [
+      "R back 1.40: 30"
+     ]
+    },
+    "CropTop (arm)": {
+     "pairs": 92,
+     "out_mm": 6.6,
+     "at": [
+      "R back 1.40: 69",
+      "R back 1.45: 23"
+     ]
+    },
+    "baseline": {
+     "pairs": 23,
+     "out_mm": 3.1,
+     "at": [
+      "R back 1.40: 20",
+      "R back 1.45: 3"
+     ]
+    }
+   },
+   "fold": {
+    "pairs": 74,
+    "mm": 0.5,
+    "at": [
+     "R back 1.40: 74"
+    ]
+   },
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 224,
+     "mm": 4.6,
+     "near_mm": 4.6,
+     "at": [
+      "L front 1.45: 77",
+      "R front 1.40: 77",
+      "L front 1.40: 70"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 35
+   },
+   "stretch": {
+    "p01": 0.72,
+    "p99": 1.33,
+    "max": 2.15,
+    "over2": 3,
+    "over2_at": [
+     "R back 1.40: 3"
+    ],
+    "baseline_p99": 1.35,
+    "baseline_max": 2.28
+   },
+   "body_self": 347
+  },
+  "run-0.90": {
+   "skin": {
+    "CropTop": {
+     "pairs": 40,
+     "out_mm": 2.1,
+     "at": [
+      "R back 1.40: 40"
+     ]
+    },
+    "CropTop (arm)": {
+     "pairs": 96,
+     "out_mm": 3.5,
+     "at": [
+      "R back 1.40: 72",
+      "R back 1.45: 24"
+     ]
+    },
+    "baseline": {
+     "pairs": 23,
+     "out_mm": 2.3,
+     "at": [
+      "R back 1.40: 21",
+      "R back 1.45: 2"
+     ]
+    }
+   },
+   "fold": {
+    "pairs": 80,
+    "mm": 1.1,
+    "at": [
+     "R back 1.40: 80"
+    ]
+   },
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 227,
+     "mm": 4.7,
+     "near_mm": 2.4,
+     "at": [
+      "L front 1.40: 78",
+      "R front 1.40: 76",
+      "L front 1.45: 73"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 27
+   },
+   "stretch": {
+    "p01": 0.72,
+    "p99": 1.29,
+    "max": 1.89,
+    "over2": 1,
+    "over2_at": [
+     "R back 1.40: 1"
+    ],
+    "baseline_p99": 1.3,
+    "baseline_max": 2.02
+   },
+   "body_self": 349
+  },
+  "run-1.00": {
+   "skin": {
+    "CropTop (arm)": {
+     "pairs": 18,
+     "out_mm": 0.3,
+     "at": [
+      "R back 1.40: 18"
+     ]
+    }
+   },
+   "fold": {
+    "pairs": 59,
+    "mm": 0.4,
+    "at": [
+     "R back 1.40: 59"
+    ]
+   },
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 143,
+     "mm": 4.5,
+     "near_mm": 2.3,
+     "at": [
+      "L front 1.40: 65",
+      "L front 1.45: 61",
+      "R front 1.40: 17"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 38
+   },
+   "stretch": {
+    "p01": 0.79,
+    "p99": 1.2,
+    "max": 1.33,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.19,
+    "baseline_max": 1.26
+   },
+   "body_self": 321
+  },
+  "run-1.10": {
+   "skin": {
+    "CropTop (arm)": {
+     "pairs": 34,
+     "out_mm": 2.9,
+     "at": [
+      "L back 1.40: 34"
+     ]
+    },
+    "baseline": {
+     "pairs": 2,
+     "out_mm": 2.8,
+     "at": [
+      "L back 1.40: 2"
+     ]
+    }
+   },
+   "fold": {
+    "pairs": 22,
+    "mm": 0.0,
+    "at": [
+     "L back 1.40: 22"
+    ]
+   },
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 89,
+     "mm": 7.0,
+     "near_mm": 6.9,
+     "at": [
+      "L front 1.45: 50",
+      "R front 1.40: 22",
+      "L front 1.40: 17"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 35
+   },
+   "stretch": {
+    "p01": 0.81,
+    "p99": 1.15,
+    "max": 1.34,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.14,
+    "baseline_max": 1.32
+   },
+   "body_self": 320
+  },
+  "run-1.20": {
+   "skin": {
+    "CropTop (arm)": {
+     "pairs": 40,
+     "out_mm": 1.8,
+     "at": [
+      "L back 1.40: 40"
+     ]
+    },
+    "baseline": {
+     "pairs": 4,
+     "out_mm": 2.8,
+     "at": [
+      "L back 1.40: 4"
+     ]
+    }
+   },
+   "fold": {
+    "pairs": 26,
+    "mm": 0.2,
+    "at": [
+     "L back 1.40: 26"
+    ]
+   },
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 176,
+     "mm": 8.4,
+     "near_mm": 8.0,
+     "at": [
+      "L front 1.40: 75",
+      "R front 1.40: 72",
+      "L front 1.45: 29"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 33
+   },
+   "stretch": {
+    "p01": 0.84,
+    "p99": 1.15,
+    "max": 1.63,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.16,
+    "baseline_max": 1.83
+   },
+   "body_self": 330
+  },
+  "run-1.30": {
+   "skin": {
+    "CropTop (arm)": {
+     "pairs": 36,
+     "out_mm": 0.0,
+     "at": [
+      "L back 1.40: 36"
+     ]
+    },
+    "baseline": {
+     "pairs": 2,
+     "out_mm": 2.8,
+     "at": [
+      "L back 1.40: 2"
+     ]
+    }
+   },
+   "fold": {
+    "pairs": 38,
+    "mm": 0.2,
+    "at": [
+     "L back 1.40: 38"
+    ]
+   },
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 159,
+     "mm": 8.2,
+     "near_mm": 7.8,
+     "at": [
+      "R front 1.40: 73",
+      "L front 1.40: 57",
+      "L front 1.45: 29"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 33
+   },
+   "stretch": {
+    "p01": 0.84,
+    "p99": 1.12,
+    "max": 1.33,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.11,
+    "baseline_max": 1.55
+   },
+   "body_self": 326
+  },
+  "sprint-0.00": {
+   "skin": {
+    "CropTop (arm)": {
+     "pairs": 16,
+     "out_mm": 0.0,
+     "at": [
+      "R back 1.40: 12",
+      "L back 1.40: 4"
+     ]
+    }
+   },
+   "fold": {
+    "pairs": 42,
+    "mm": 0.1,
+    "at": [
+     "R back 1.40: 42"
+    ]
+   },
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 106,
+     "mm": 7.9,
+     "near_mm": 7.8,
+     "at": [
+      "R front 1.40: 54",
+      "L front 1.40: 29",
+      "L front 1.45: 23"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 30
+   },
+   "stretch": {
+    "p01": 0.82,
+    "p99": 1.17,
+    "max": 1.32,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.15,
+    "baseline_max": 1.28
+   },
+   "body_self": 774
+  },
+  "sprint-0.10": {
+   "skin": {},
+   "fold": {
+    "pairs": 13,
+    "mm": 0.2,
+    "at": [
+     "R back 1.40: 13"
+    ]
+   },
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 229,
+     "mm": 4.9,
+     "near_mm": 4.8,
+     "at": [
+      "R front 1.40: 85",
+      "L front 1.45: 74",
+      "L front 1.40: 70"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 32
+   },
+   "stretch": {
+    "p01": 0.77,
+    "p99": 1.25,
+    "max": 1.74,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.28,
+    "baseline_max": 1.55
+   },
+   "body_self": 770
+  },
+  "sprint-0.20": {
+   "skin": {},
+   "fold": {
+    "pairs": 31,
+    "mm": 0.1,
+    "at": [
+     "R back 1.40: 31"
+    ]
+   },
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 249,
+     "mm": 4.3,
+     "near_mm": 1.9,
+     "at": [
+      "R front 1.40: 94",
+      "L front 1.45: 80",
+      "L front 1.40: 75"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 33
+   },
+   "stretch": {
+    "p01": 0.78,
+    "p99": 1.2,
+    "max": 1.44,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.22,
+    "baseline_max": 1.44
+   },
+   "body_self": 789
+  },
+  "sprint-0.30": {
+   "skin": {
+    "CropTop (arm)": {
+     "pairs": 74,
+     "out_mm": 2.0,
+     "at": [
+      "L back 1.40: 44",
+      "R back 1.40: 30"
+     ]
+    }
+   },
+   "fold": {
+    "pairs": 23,
+    "mm": 0.5,
+    "at": [
+     "L back 1.40: 20",
+     "R back 1.40: 3"
+    ]
+   },
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 137,
+     "mm": 4.6,
+     "near_mm": 2.5,
+     "at": [
+      "L front 1.45: 67",
+      "L front 1.40: 53",
+      "R front 1.40: 17"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 17
+   },
+   "stretch": {
+    "p01": 0.82,
+    "p99": 1.14,
+    "max": 1.28,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.13,
+    "baseline_max": 1.2
+   },
+   "body_self": 787
+  },
+  "sprint-0.40": {
+   "skin": {},
+   "fold": {
+    "pairs": 10,
+    "mm": 0.0,
+    "at": [
+     "L back 1.40: 10"
+    ]
+   },
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 179,
+     "mm": 7.6,
+     "near_mm": 7.3,
+     "at": [
+      "R front 1.40: 77",
+      "L front 1.40: 70",
+      "L front 1.45: 32"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 28
+   },
+   "stretch": {
+    "p01": 0.85,
+    "p99": 1.13,
+    "max": 1.28,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.13,
+    "baseline_max": 1.27
+   },
+   "body_self": 794
+  },
+  "sprint-0.50": {
+   "skin": {},
+   "fold": {},
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 193,
+     "mm": 7.7,
+     "near_mm": 7.5,
+     "at": [
+      "R front 1.40: 92",
+      "L front 1.40: 72",
+      "L front 1.45: 29"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 38
+   },
+   "stretch": {
+    "p01": 0.85,
+    "p99": 1.13,
+    "max": 1.3,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.15,
+    "baseline_max": 1.35
+   },
+   "body_self": 791
+  },
+  "sprint-0.60": {
+   "skin": {},
+   "fold": {},
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 138,
+     "mm": 7.3,
+     "near_mm": 7.3,
+     "at": [
+      "R front 1.40: 66",
+      "L front 1.40: 40",
+      "L front 1.45: 32"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 37
+   },
+   "stretch": {
+    "p01": 0.8,
+    "p99": 1.19,
+    "max": 1.31,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.18,
+    "baseline_max": 1.28
+   },
+   "body_self": 784
+  },
+  "sprint-0.70": {
+   "skin": {},
+   "fold": {
+    "pairs": 27,
+    "mm": 0.2,
+    "at": [
+     "R back 1.40: 27"
+    ]
+   },
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 218,
+     "mm": 4.3,
+     "near_mm": 4.3,
+     "at": [
+      "R front 1.40: 78",
+      "L front 1.45: 76",
+      "L front 1.40: 64"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 38
+   },
+   "stretch": {
+    "p01": 0.74,
+    "p99": 1.33,
+    "max": 1.85,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.35,
+    "baseline_max": 1.89
+   },
+   "body_self": 788
+  },
+  "sprint-0.80": {
+   "skin": {},
+   "fold": {
+    "pairs": 27,
+    "mm": 0.2,
+    "at": [
+     "R back 1.40: 27"
+    ]
+   },
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 265,
+     "mm": 5.3,
+     "near_mm": 4.9,
+     "at": [
+      "R front 1.40: 105",
+      "L front 1.45: 80",
+      "L front 1.40: 79"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 31
+   },
+   "stretch": {
+    "p01": 0.74,
+    "p99": 1.32,
+    "max": 2.0,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.39,
+    "baseline_max": 1.77
+   },
+   "body_self": 791
+  },
+  "sprint-0.90": {
+   "skin": {},
+   "fold": {
+    "pairs": 9,
+    "mm": 0.0,
+    "at": [
+     "R back 1.40: 9"
+    ]
+   },
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 175,
+     "mm": 4.5,
+     "near_mm": 2.2,
+     "at": [
+      "L front 1.45: 67",
+      "L front 1.40: 67",
+      "R front 1.40: 41"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 31
+   },
+   "stretch": {
+    "p01": 0.79,
+    "p99": 1.2,
+    "max": 1.32,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.2,
+    "baseline_max": 1.31
+   },
+   "body_self": 782
+  },
+  "sprint-1.00": {
+   "skin": {},
+   "fold": {
+    "pairs": 4,
+    "mm": 0.0,
+    "at": [
+     "L back 1.40: 4"
+    ]
+   },
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 111,
+     "mm": 7.6,
+     "near_mm": 7.0,
+     "at": [
+      "R front 1.40: 45",
+      "L front 1.40: 36",
+      "L front 1.45: 30"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 28
+   },
+   "stretch": {
+    "p01": 0.83,
+    "p99": 1.16,
+    "max": 1.36,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.13,
+    "baseline_max": 1.36
+   },
+   "body_self": 783
+  },
+  "sprint-1.10": {
+   "skin": {},
+   "fold": {},
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 195,
+     "mm": 8.0,
+     "near_mm": 7.9,
+     "at": [
+      "R front 1.40: 91",
+      "L front 1.40: 75",
+      "L front 1.45: 29"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 43
+   },
+   "stretch": {
+    "p01": 0.84,
+    "p99": 1.16,
+    "max": 1.35,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.18,
+    "baseline_max": 1.45
+   },
+   "body_self": 793
+  },
+  "sprint-1.20": {
+   "skin": {},
+   "fold": {},
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 128,
+     "mm": 7.8,
+     "near_mm": 7.6,
+     "at": [
+      "R front 1.40: 86",
+      "L front 1.40: 42"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 33
+   },
+   "stretch": {
+    "p01": 0.86,
+    "p99": 1.12,
+    "max": 1.22,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.11,
+    "baseline_max": 1.17
+   },
+   "body_self": 789
+  },
+  "sneak-0.00": {
+   "skin": {
+    "CropTop": {
+     "pairs": 28,
+     "out_mm": 1.2,
+     "at": [
+      "L back 1.40: 28"
+     ]
+    },
+    "CropTop (arm)": {
+     "pairs": 88,
+     "out_mm": 3.4,
+     "at": [
+      "L back 1.40: 88"
+     ]
+    },
+    "baseline": {
+     "pairs": 27,
+     "out_mm": 3.8,
+     "at": [
+      "L back 1.40: 27"
+     ]
+    }
+   },
+   "fold": {
+    "pairs": 81,
+    "mm": 0.9,
+    "at": [
+     "L back 1.40: 50",
+     "R back 1.40: 31"
+    ]
+   },
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 179,
+     "mm": 7.0,
+     "near_mm": 7.0,
+     "at": [
+      "L front 1.45: 75",
+      "L front 1.40: 37",
+      "R front 1.45: 34"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 37
+   },
+   "stretch": {
+    "p01": 0.79,
+    "p99": 1.16,
+    "max": 1.43,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.14,
+    "baseline_max": 1.39
+   },
+   "body_self": 38
+  },
+  "sneak-0.10": {
+   "skin": {
+    "CropTop": {
+     "pairs": 34,
+     "out_mm": 1.6,
+     "at": [
+      "L back 1.40: 34"
+     ]
+    },
+    "CropTop (arm)": {
+     "pairs": 98,
+     "out_mm": 5.3,
+     "at": [
+      "L back 1.40: 95",
+      "L back 1.35: 3"
+     ]
+    },
+    "baseline": {
+     "pairs": 33,
+     "out_mm": 4.1,
+     "at": [
+      "L back 1.40: 33"
+     ]
+    }
+   },
+   "fold": {
+    "pairs": 101,
+    "mm": 1.4,
+    "at": [
+     "L back 1.40: 74",
+     "R back 1.40: 27"
+    ]
+   },
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 178,
+     "mm": 4.3,
+     "near_mm": 1.3,
+     "at": [
+      "L front 1.45: 78",
+      "L front 1.40: 41",
+      "R front 1.45: 34"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 40
+   },
+   "stretch": {
+    "p01": 0.78,
+    "p99": 1.16,
+    "max": 1.37,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.14,
+    "baseline_max": 1.35
+   },
+   "body_self": 55
+  },
+  "sneak-0.20": {
+   "skin": {
+    "CropTop": {
+     "pairs": 24,
+     "out_mm": 0.9,
+     "at": [
+      "L back 1.40: 24"
+     ]
+    },
+    "CropTop (arm)": {
+     "pairs": 113,
+     "out_mm": 2.7,
+     "at": [
+      "L back 1.40: 79",
+      "R back 1.40: 34"
+     ]
+    },
+    "baseline": {
+     "pairs": 34,
+     "out_mm": 3.1,
+     "at": [
+      "L back 1.40: 22",
+      "R back 1.40: 12"
+     ]
+    }
+   },
+   "fold": {
+    "pairs": 89,
+    "mm": 0.9,
+    "at": [
+     "R back 1.40: 47",
+     "L back 1.40: 42"
+    ]
+   },
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 165,
+     "mm": 4.6,
+     "near_mm": 0.9,
+     "at": [
+      "L front 1.45: 77",
+      "L front 1.40: 42",
+      "R front 1.45: 30"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 43
+   },
+   "stretch": {
+    "p01": 0.78,
+    "p99": 1.17,
+    "max": 1.36,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.16,
+    "baseline_max": 1.36
+   },
+   "body_self": 38
+  },
+  "sneak-0.30": {
+   "skin": {
+    "CropTop": {
+     "pairs": 12,
+     "out_mm": 0.0,
+     "at": [
+      "R back 1.40: 12"
+     ]
+    },
+    "CropTop (arm)": {
+     "pairs": 119,
+     "out_mm": 3.6,
+     "at": [
+      "R back 1.40: 69",
+      "L back 1.40: 50"
+     ]
+    },
+    "baseline": {
+     "pairs": 12,
+     "out_mm": 2.4,
+     "at": [
+      "R back 1.40: 12"
+     ]
+    }
+   },
+   "fold": {
+    "pairs": 73,
+    "mm": 0.9,
+    "at": [
+     "R back 1.40: 57",
+     "L back 1.40: 16"
+    ]
+   },
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 185,
+     "mm": 4.0,
+     "near_mm": 1.0,
+     "at": [
+      "L front 1.45: 76",
+      "L front 1.40: 51",
+      "R front 1.40: 30"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 43
+   },
+   "stretch": {
+    "p01": 0.79,
+    "p99": 1.2,
+    "max": 1.47,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.23,
+    "baseline_max": 1.48
+   },
+   "body_self": 21
+  },
+  "sneak-0.40": {
+   "skin": {
+    "CropTop": {
+     "pairs": 24,
+     "out_mm": 0.0,
+     "at": [
+      "R back 1.40: 24"
+     ]
+    },
+    "CropTop (arm)": {
+     "pairs": 87,
+     "out_mm": 1.4,
+     "at": [
+      "R back 1.40: 87"
+     ]
+    },
+    "baseline": {
+     "pairs": 12,
+     "out_mm": 2.4,
+     "at": [
+      "R back 1.40: 12"
+     ]
+    }
+   },
+   "fold": {
+    "pairs": 71,
+    "mm": 0.9,
+    "at": [
+     "R back 1.40: 63",
+     "L back 1.40: 8"
+    ]
+   },
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 216,
+     "mm": 5.0,
+     "near_mm": 1.2,
+     "at": [
+      "L front 1.45: 77",
+      "L front 1.40: 60",
+      "R front 1.40: 56"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 38
+   },
+   "stretch": {
+    "p01": 0.79,
+    "p99": 1.23,
+    "max": 1.49,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.25,
+    "baseline_max": 1.5
+   },
+   "body_self": 22
+  },
+  "sneak-0.50": {
+   "skin": {
+    "CropTop": {
+     "pairs": 24,
+     "out_mm": 0.0,
+     "at": [
+      "R back 1.40: 24"
+     ]
+    },
+    "CropTop (arm)": {
+     "pairs": 90,
+     "out_mm": 2.1,
+     "at": [
+      "R back 1.40: 90"
+     ]
+    },
+    "baseline": {
+     "pairs": 12,
+     "out_mm": 2.4,
+     "at": [
+      "R back 1.40: 12"
+     ]
+    }
+   },
+   "fold": {
+    "pairs": 63,
+    "mm": 0.9,
+    "at": [
+     "R back 1.40: 63"
+    ]
+   },
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 222,
+     "mm": 3.9,
+     "near_mm": 1.7,
+     "at": [
+      "R front 1.40: 78",
+      "L front 1.45: 75",
+      "L front 1.40: 69"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 27
+   },
+   "stretch": {
+    "p01": 0.8,
+    "p99": 1.21,
+    "max": 1.42,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.24,
+    "baseline_max": 1.39
+   },
+   "body_self": 21
+  },
+  "sneak-0.60": {
+   "skin": {
+    "CropTop": {
+     "pairs": 12,
+     "out_mm": 0.0,
+     "at": [
+      "R back 1.40: 12"
+     ]
+    },
+    "CropTop (arm)": {
+     "pairs": 67,
+     "out_mm": 2.2,
+     "at": [
+      "R back 1.40: 67"
+     ]
+    },
+    "baseline": {
+     "pairs": 12,
+     "out_mm": 2.3,
+     "at": [
+      "R back 1.40: 12"
+     ]
+    }
+   },
+   "fold": {
+    "pairs": 57,
+    "mm": 0.9,
+    "at": [
+     "R back 1.40: 57"
+    ]
+   },
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 270,
+     "mm": 5.0,
+     "near_mm": 2.0,
+     "at": [
+      "R front 1.40: 102",
+      "L front 1.45: 76",
+      "L front 1.40: 66"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 33
+   },
+   "stretch": {
+    "p01": 0.8,
+    "p99": 1.21,
+    "max": 1.43,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.23,
+    "baseline_max": 1.39
+   },
+   "body_self": 21
+  },
+  "sneak-0.70": {
+   "skin": {
+    "CropTop": {
+     "pairs": 24,
+     "out_mm": 0.0,
+     "at": [
+      "R back 1.40: 24"
+     ]
+    },
+    "CropTop (arm)": {
+     "pairs": 99,
+     "out_mm": 2.0,
+     "at": [
+      "R back 1.40: 99"
+     ]
+    },
+    "baseline": {
+     "pairs": 14,
+     "out_mm": 1.8,
+     "at": [
+      "R back 1.40: 14"
+     ]
+    }
+   },
+   "fold": {
+    "pairs": 59,
+    "mm": 0.2,
+    "at": [
+     "R back 1.40: 59"
+    ]
+   },
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 227,
+     "mm": 3.2,
+     "near_mm": 1.6,
+     "at": [
+      "L front 1.45: 77",
+      "R front 1.40: 68",
+      "L front 1.40: 64"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 41
+   },
+   "stretch": {
+    "p01": 0.78,
+    "p99": 1.22,
+    "max": 1.45,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.25,
+    "baseline_max": 1.45
+   },
+   "body_self": 32
+  },
+  "sneak-0.80": {
+   "skin": {
+    "CropTop": {
+     "pairs": 24,
+     "out_mm": 0.0,
+     "at": [
+      "R back 1.40: 24"
+     ]
+    },
+    "CropTop (arm)": {
+     "pairs": 95,
+     "out_mm": 2.1,
+     "at": [
+      "R back 1.40: 95"
+     ]
+    },
+    "baseline": {
+     "pairs": 12,
+     "out_mm": 2.4,
+     "at": [
+      "R back 1.40: 12"
+     ]
+    }
+   },
+   "fold": {
+    "pairs": 63,
+    "mm": 0.3,
+    "at": [
+     "R back 1.40: 63"
+    ]
+   },
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 191,
+     "mm": 4.9,
+     "near_mm": 1.1,
+     "at": [
+      "L front 1.45: 79",
+      "L front 1.40: 56",
+      "R front 1.40: 54"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 31
+   },
+   "stretch": {
+    "p01": 0.79,
+    "p99": 1.21,
+    "max": 1.46,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.23,
+    "baseline_max": 1.46
+   },
+   "body_self": 25
+  },
+  "sneak-0.90": {
+   "skin": {
+    "CropTop (arm)": {
+     "pairs": 36,
+     "out_mm": 2.6,
+     "at": [
+      "R back 1.40: 32",
+      "L back 1.40: 4"
+     ]
+    },
+    "baseline": {
+     "pairs": 14,
+     "out_mm": 0.3,
+     "at": [
+      "R back 1.40: 14"
+     ]
+    }
+   },
+   "fold": {
+    "pairs": 57,
+    "mm": 0.9,
+    "at": [
+     "R back 1.40: 43",
+     "L back 1.40: 14"
+    ]
+   },
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 176,
+     "mm": 4.6,
+     "near_mm": 1.1,
+     "at": [
+      "L front 1.45: 76",
+      "L front 1.40: 54",
+      "R front 1.40: 29"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 27
+   },
+   "stretch": {
+    "p01": 0.8,
+    "p99": 1.17,
+    "max": 1.4,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.2,
+    "baseline_max": 1.4
+   },
+   "body_self": 23
+  },
+  "sneak-1.00": {
+   "skin": {
+    "CropTop": {
+     "pairs": 20,
+     "out_mm": 0.7,
+     "at": [
+      "L back 1.40: 20"
+     ]
+    },
+    "CropTop (arm)": {
+     "pairs": 61,
+     "out_mm": 1.2,
+     "at": [
+      "L back 1.40: 61"
+     ]
+    },
+    "baseline": {
+     "pairs": 17,
+     "out_mm": 1.7,
+     "at": [
+      "L back 1.40: 17"
+     ]
+    }
+   },
+   "fold": {
+    "pairs": 83,
+    "mm": 0.9,
+    "at": [
+     "L back 1.40: 42",
+     "R back 1.40: 41"
+    ]
+   },
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 173,
+     "mm": 7.1,
+     "near_mm": 7.1,
+     "at": [
+      "L front 1.45: 75",
+      "L front 1.40: 40",
+      "R front 1.45: 30"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 32
+   },
+   "stretch": {
+    "p01": 0.79,
+    "p99": 1.16,
+    "max": 1.44,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.15,
+    "baseline_max": 1.39
+   },
+   "body_self": 28
+  },
+  "sneak-1.10": {
+   "skin": {
+    "CropTop": {
+     "pairs": 28,
+     "out_mm": 1.5,
+     "at": [
+      "L back 1.40: 28"
+     ]
+    },
+    "CropTop (arm)": {
+     "pairs": 94,
+     "out_mm": 3.8,
+     "at": [
+      "L back 1.40: 94"
+     ]
+    },
+    "baseline": {
+     "pairs": 33,
+     "out_mm": 4.3,
+     "at": [
+      "L back 1.40: 33"
+     ]
+    }
+   },
+   "fold": {
+    "pairs": 79,
+    "mm": 0.2,
+    "at": [
+     "L back 1.40: 52",
+     "R back 1.40: 27"
+    ]
+   },
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 179,
+     "mm": 4.4,
+     "near_mm": 1.3,
+     "at": [
+      "L front 1.45: 77",
+      "L front 1.40: 42",
+      "R front 1.45: 38"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 43
+   },
+   "stretch": {
+    "p01": 0.78,
+    "p99": 1.16,
+    "max": 1.39,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.14,
+    "baseline_max": 1.36
+   },
+   "body_self": 49
+  },
+  "sneak-1.20": {
+   "skin": {
+    "CropTop": {
+     "pairs": 32,
+     "out_mm": 1.5,
+     "at": [
+      "L back 1.40: 32"
+     ]
+    },
+    "CropTop (arm)": {
+     "pairs": 94,
+     "out_mm": 5.2,
+     "at": [
+      "L back 1.40: 94"
+     ]
+    },
+    "baseline": {
+     "pairs": 33,
+     "out_mm": 4.2,
+     "at": [
+      "L back 1.40: 33"
+     ]
+    }
+   },
+   "fold": {
+    "pairs": 88,
+    "mm": 0.2,
+    "at": [
+     "L back 1.40: 58",
+     "R back 1.40: 30"
+    ]
+   },
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 173,
+     "mm": 4.4,
+     "near_mm": 1.0,
+     "at": [
+      "L front 1.45: 77",
+      "L front 1.40: 38",
+      "R front 1.45: 34"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 40
+   },
+   "stretch": {
+    "p01": 0.78,
+    "p99": 1.16,
+    "max": 1.37,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.14,
+    "baseline_max": 1.34
+   },
+   "body_self": 55
+  },
+  "sneak-1.30": {
+   "skin": {
+    "CropTop": {
+     "pairs": 16,
+     "out_mm": 0.5,
+     "at": [
+      "R back 1.40: 8",
+      "L back 1.40: 8"
+     ]
+    },
+    "CropTop (arm)": {
+     "pairs": 122,
+     "out_mm": 2.9,
+     "at": [
+      "L back 1.40: 67",
+      "R back 1.40: 55"
+     ]
+    },
+    "baseline": {
+     "pairs": 31,
+     "out_mm": 1.6,
+     "at": [
+      "L back 1.40: 17",
+      "R back 1.40: 14"
+     ]
+    }
+   },
+   "fold": {
+    "pairs": 89,
+    "mm": 1.0,
+    "at": [
+     "R back 1.40: 55",
+     "L back 1.40: 34"
+    ]
+   },
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 170,
+     "mm": 3.8,
+     "near_mm": 0.9,
+     "at": [
+      "L front 1.45: 74",
+      "L front 1.40: 46",
+      "R front 1.45: 28"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 43
+   },
+   "stretch": {
+    "p01": 0.79,
+    "p99": 1.18,
+    "max": 1.39,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.19,
+    "baseline_max": 1.4
+   },
+   "body_self": 28
+  },
+  "sneak-1.40": {
+   "skin": {
+    "CropTop": {
+     "pairs": 12,
+     "out_mm": 0.0,
+     "at": [
+      "R back 1.40: 12"
+     ]
+    },
+    "CropTop (arm)": {
+     "pairs": 105,
+     "out_mm": 3.8,
+     "at": [
+      "R back 1.40: 75",
+      "L back 1.40: 30"
+     ]
+    },
+    "baseline": {
+     "pairs": 12,
+     "out_mm": 2.4,
+     "at": [
+      "R back 1.40: 12"
+     ]
+    }
+   },
+   "fold": {
+    "pairs": 75,
+    "mm": 0.9,
+    "at": [
+     "R back 1.40: 59",
+     "L back 1.40: 16"
+    ]
+   },
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 212,
+     "mm": 4.1,
+     "near_mm": 1.1,
+     "at": [
+      "L front 1.45: 78",
+      "L front 1.40: 57",
+      "R front 1.40: 49"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 33
+   },
+   "stretch": {
+    "p01": 0.79,
+    "p99": 1.21,
+    "max": 1.5,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.24,
+    "baseline_max": 1.5
+   },
+   "body_self": 21
+  },
+  "sneak-1.50": {
+   "skin": {},
+   "fold": {
+    "pairs": 45,
+    "mm": 0.1,
+    "at": [
+     "R back 1.40: 37",
+     "L back 1.40: 8"
+    ]
+   },
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 225,
+     "mm": 3.7,
+     "near_mm": 1.6,
+     "at": [
+      "L front 1.45: 76",
+      "L front 1.40: 61",
+      "R front 1.40: 52"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 39
+   },
+   "stretch": {
+    "p01": 0.8,
+    "p99": 1.2,
+    "max": 1.45,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.23,
+    "baseline_max": 1.46
+   },
+   "body_self": 21
+  },
+  "sneak-1.60": {
+   "skin": {},
+   "fold": {
+    "pairs": 3,
+    "mm": 0.0,
+    "at": [
+     "R back 1.40: 3"
+    ]
+   },
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 240,
+     "mm": 4.2,
+     "near_mm": 2.1,
+     "at": [
+      "L front 1.45: 75",
+      "L front 1.40: 65",
+      "R front 1.40: 53"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 38
+   },
+   "stretch": {
+    "p01": 0.82,
+    "p99": 1.17,
+    "max": 1.35,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.18,
+    "baseline_max": 1.31
+   },
+   "body_self": 21
+  },
+  "sneak-1.70": {
+   "skin": {},
+   "fold": {
+    "pairs": 6,
+    "mm": 0.0,
+    "at": [
+     "L back 1.40: 6"
+    ]
+   },
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 245,
+     "mm": 4.3,
+     "near_mm": 2.0,
+     "at": [
+      "L front 1.45: 75",
+      "L front 1.40: 66",
+      "R front 1.40: 53"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 38
+   },
+   "stretch": {
+    "p01": 0.8,
+    "p99": 1.19,
+    "max": 1.36,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.2,
+    "baseline_max": 1.32
+   },
+   "body_self": 21
+  },
+  "sneak-1.80": {
+   "skin": {},
+   "fold": {},
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 248,
+     "mm": 4.4,
+     "near_mm": 1.4,
+     "at": [
+      "L front 1.45: 76",
+      "L front 1.40: 65",
+      "R front 1.40: 56"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 40
+   },
+   "stretch": {
+    "p01": 0.79,
+    "p99": 1.2,
+    "max": 1.36,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.21,
+    "baseline_max": 1.33
+   },
+   "body_self": 21
+  },
+  "sneak-1.90": {
+   "skin": {},
+   "fold": {},
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 239,
+     "mm": 4.5,
+     "near_mm": 1.1,
+     "at": [
+      "L front 1.45: 76",
+      "L front 1.40: 61",
+      "R front 1.40: 53"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 53
+   },
+   "stretch": {
+    "p01": 0.8,
+    "p99": 1.21,
+    "max": 1.36,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.22,
+    "baseline_max": 1.3
+   },
+   "body_self": 14
+  },
+  "sneak-2.00": {
+   "skin": {},
+   "fold": {
+    "pairs": 16,
+    "mm": 0.3,
+    "at": [
+     "L back 1.40: 16"
+    ]
+   },
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 218,
+     "mm": 4.6,
+     "near_mm": 5.2,
+     "at": [
+      "L front 1.45: 77",
+      "L front 1.40: 56",
+      "R front 1.45: 49"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 40
+   },
+   "stretch": {
+    "p01": 0.79,
+    "p99": 1.25,
+    "max": 1.42,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.24,
+    "baseline_max": 1.37
+   },
+   "body_self": 14
+  },
+  "sneak-2.10": {
+   "skin": {
+    "CropTop": {
+     "pairs": 24,
+     "out_mm": 1.8,
+     "at": [
+      "L back 1.40: 24"
+     ]
+    },
+    "CropTop (arm)": {
+     "pairs": 93,
+     "out_mm": 2.5,
+     "at": [
+      "L back 1.40: 93"
+     ]
+    },
+    "baseline": {
+     "pairs": 11,
+     "out_mm": 2.6,
+     "at": [
+      "L back 1.40: 11"
+     ]
+    }
+   },
+   "fold": {
+    "pairs": 48,
+    "mm": 1.6,
+    "at": [
+     "L back 1.40: 48"
+    ]
+   },
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 206,
+     "mm": 4.7,
+     "near_mm": 5.3,
+     "at": [
+      "L front 1.45: 79",
+      "L front 1.40: 61",
+      "R front 1.45: 52"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 32
+   },
+   "stretch": {
+    "p01": 0.77,
+    "p99": 1.27,
+    "max": 1.46,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.27,
+    "baseline_max": 1.41
+   },
+   "body_self": 27
+  },
+  "sneak-2.20": {
+   "skin": {
+    "CropTop": {
+     "pairs": 26,
+     "out_mm": 1.9,
+     "at": [
+      "L back 1.40: 26"
+     ]
+    },
+    "CropTop (arm)": {
+     "pairs": 76,
+     "out_mm": 3.0,
+     "at": [
+      "L back 1.40: 76"
+     ]
+    },
+    "baseline": {
+     "pairs": 18,
+     "out_mm": 3.1,
+     "at": [
+      "L back 1.40: 18"
+     ]
+    }
+   },
+   "fold": {
+    "pairs": 46,
+    "mm": 1.8,
+    "at": [
+     "L back 1.40: 46"
+    ]
+   },
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 215,
+     "mm": 4.5,
+     "near_mm": 1.0,
+     "at": [
+      "L front 1.45: 79",
+      "L front 1.40: 55",
+      "R front 1.45: 52"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 37
+   },
+   "stretch": {
+    "p01": 0.78,
+    "p99": 1.24,
+    "max": 1.36,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.23,
+    "baseline_max": 1.32
+   },
+   "body_self": 27
+  },
+  "sneak-2.30": {
+   "skin": {},
+   "fold": {
+    "pairs": 20,
+    "mm": 0.5,
+    "at": [
+     "L back 1.40: 20"
+    ]
+   },
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 204,
+     "mm": 4.4,
+     "near_mm": 0.7,
+     "at": [
+      "L front 1.45: 76",
+      "R front 1.45: 51",
+      "L front 1.40: 50"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 41
+   },
+   "stretch": {
+    "p01": 0.78,
+    "p99": 1.2,
+    "max": 1.33,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.19,
+    "baseline_max": 1.28
+   },
+   "body_self": 14
+  },
+  "sneak-2.40": {
+   "skin": {},
+   "fold": {},
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 227,
+     "mm": 4.4,
+     "near_mm": 4.5,
+     "at": [
+      "L front 1.45: 78",
+      "L front 1.40: 54",
+      "R front 1.45: 51"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 44
+   },
+   "stretch": {
+    "p01": 0.8,
+    "p99": 1.19,
+    "max": 1.42,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.2,
+    "baseline_max": 1.32
+   },
+   "body_self": 15
+  },
+  "sneak-2.50": {
+   "skin": {},
+   "fold": {
+    "pairs": 23,
+    "mm": 0.2,
+    "at": [
+     "R back 1.40: 23"
+    ]
+   },
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 238,
+     "mm": 4.9,
+     "near_mm": 1.1,
+     "at": [
+      "L front 1.45: 79",
+      "L front 1.40: 59",
+      "R front 1.40: 52"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 32
+   },
+   "stretch": {
+    "p01": 0.81,
+    "p99": 1.21,
+    "max": 1.47,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.22,
+    "baseline_max": 1.42
+   },
+   "body_self": 14
+  },
+  "sneak-2.60": {
+   "skin": {
+    "CropTop (arm)": {
+     "pairs": 82,
+     "out_mm": 2.2,
+     "at": [
+      "R back 1.40: 82"
+     ]
+    },
+    "baseline": {
+     "pairs": 12,
+     "out_mm": 1.0,
+     "at": [
+      "R back 1.40: 12"
+     ]
+    }
+   },
+   "fold": {
+    "pairs": 57,
+    "mm": 0.9,
+    "at": [
+     "R back 1.40: 57"
+    ]
+   },
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 237,
+     "mm": 4.2,
+     "near_mm": 1.5,
+     "at": [
+      "L front 1.45: 76",
+      "L front 1.40: 61",
+      "R front 1.40: 53"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 40
+   },
+   "stretch": {
+    "p01": 0.82,
+    "p99": 1.21,
+    "max": 1.47,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.22,
+    "baseline_max": 1.43
+   },
+   "body_self": 21
+  },
+  "sneak-2.70": {
+   "skin": {
+    "CropTop": {
+     "pairs": 28,
+     "out_mm": 0.7,
+     "at": [
+      "R back 1.40: 28"
+     ]
+    },
+    "CropTop (arm)": {
+     "pairs": 100,
+     "out_mm": 3.4,
+     "at": [
+      "R back 1.40: 100"
+     ]
+    },
+    "baseline": {
+     "pairs": 19,
+     "out_mm": 3.5,
+     "at": [
+      "R back 1.40: 19"
+     ]
+    }
+   },
+   "fold": {
+    "pairs": 57,
+    "mm": 0.2,
+    "at": [
+     "R back 1.40: 57"
+    ]
+   },
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 240,
+     "mm": 4.2,
+     "near_mm": 2.2,
+     "at": [
+      "L front 1.45: 75",
+      "L front 1.40: 63",
+      "R front 1.40: 55"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 32
+   },
+   "stretch": {
+    "p01": 0.81,
+    "p99": 1.21,
+    "max": 1.47,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.22,
+    "baseline_max": 1.44
+   },
+   "body_self": 34
+  },
+  "sneak-2.80": {
+   "skin": {
+    "CropTop": {
+     "pairs": 40,
+     "out_mm": 2.0,
+     "at": [
+      "R back 1.40: 40"
+     ]
+    },
+    "CropTop (arm)": {
+     "pairs": 128,
+     "out_mm": 5.1,
+     "at": [
+      "R back 1.40: 124",
+      "R back 1.35: 4"
+     ]
+    },
+    "baseline": {
+     "pairs": 36,
+     "out_mm": 6.3,
+     "at": [
+      "R back 1.40: 36"
+     ]
+    }
+   },
+   "fold": {
+    "pairs": 79,
+    "mm": 1.3,
+    "at": [
+     "R back 1.40: 79"
+    ]
+   },
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 201,
+     "mm": 4.0,
+     "near_mm": 1.9,
+     "at": [
+      "L front 1.45: 75",
+      "L front 1.40: 56",
+      "R front 1.45: 42"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 38
+   },
+   "stretch": {
+    "p01": 0.79,
+    "p99": 1.22,
+    "max": 1.45,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.22,
+    "baseline_max": 1.43
+   },
+   "body_self": 58
+  },
+  "sneak-2.90": {
+   "skin": {
+    "CropTop": {
+     "pairs": 42,
+     "out_mm": 2.1,
+     "at": [
+      "R back 1.40: 42"
+     ]
+    },
+    "CropTop (arm)": {
+     "pairs": 136,
+     "out_mm": 5.2,
+     "at": [
+      "R back 1.40: 125",
+      "R back 1.35: 11"
+     ]
+    },
+    "baseline": {
+     "pairs": 40,
+     "out_mm": 6.6,
+     "at": [
+      "R back 1.40: 34",
+      "R back 1.35: 6"
+     ]
+    }
+   },
+   "fold": {
+    "pairs": 81,
+    "mm": 1.2,
+    "at": [
+     "R back 1.40: 81"
+    ]
+   },
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 171,
+     "mm": 4.2,
+     "near_mm": 1.5,
+     "at": [
+      "L front 1.45: 74",
+      "L front 1.40: 39",
+      "R front 1.45: 32"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 41
+   },
+   "stretch": {
+    "p01": 0.79,
+    "p99": 1.21,
+    "max": 1.45,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.21,
+    "baseline_max": 1.43
+   },
+   "body_self": 64
+  },
+  "sneak-3.00": {
+   "skin": {
+    "CropTop": {
+     "pairs": 36,
+     "out_mm": 0.5,
+     "at": [
+      "R back 1.40: 36"
+     ]
+    },
+    "CropTop (arm)": {
+     "pairs": 112,
+     "out_mm": 4.5,
+     "at": [
+      "R back 1.40: 112"
+     ]
+    },
+    "baseline": {
+     "pairs": 29,
+     "out_mm": 6.3,
+     "at": [
+      "R back 1.40: 29"
+     ]
+    }
+   },
+   "fold": {
+    "pairs": 65,
+    "mm": 1.2,
+    "at": [
+     "R back 1.40: 65"
+    ]
+   },
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 156,
+     "mm": 4.3,
+     "near_mm": 1.3,
+     "at": [
+      "L front 1.45: 80",
+      "L front 1.40: 33",
+      "R front 1.45: 26"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 41
+   },
+   "stretch": {
+    "p01": 0.8,
+    "p99": 1.18,
+    "max": 1.47,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.19,
+    "baseline_max": 1.44
+   },
+   "body_self": 45
+  },
+  "sneak-3.10": {
+   "skin": {
+    "CropTop": {
+     "pairs": 8,
+     "out_mm": 0.0,
+     "at": [
+      "R back 1.40: 8"
+     ]
+    },
+    "CropTop (arm)": {
+     "pairs": 69,
+     "out_mm": 2.0,
+     "at": [
+      "R back 1.40: 69"
+     ]
+    },
+    "baseline": {
+     "pairs": 12,
+     "out_mm": 2.4,
+     "at": [
+      "R back 1.40: 12"
+     ]
+    }
+   },
+   "fold": {
+    "pairs": 79,
+    "mm": 1.0,
+    "at": [
+     "R back 1.40: 63",
+     "L back 1.40: 16"
+    ]
+   },
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 158,
+     "mm": 7.2,
+     "near_mm": 7.2,
+     "at": [
+      "L front 1.45: 72",
+      "R front 1.40: 33",
+      "R front 1.45: 30"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 39
+   },
+   "stretch": {
+    "p01": 0.8,
+    "p99": 1.16,
+    "max": 1.47,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.15,
+    "baseline_max": 1.43
+   },
+   "body_self": 23
+  },
+  "sneak-3.20": {
+   "skin": {
+    "CropTop": {
+     "pairs": 28,
+     "out_mm": 1.8,
+     "at": [
+      "L back 1.40: 28"
+     ]
+    },
+    "CropTop (arm)": {
+     "pairs": 89,
+     "out_mm": 4.4,
+     "at": [
+      "L back 1.40: 89"
+     ]
+    },
+    "baseline": {
+     "pairs": 35,
+     "out_mm": 4.5,
+     "at": [
+      "L back 1.40: 35"
+     ]
+    }
+   },
+   "fold": {
+    "pairs": 77,
+    "mm": 0.2,
+    "at": [
+     "L back 1.40: 52",
+     "R back 1.40: 25"
+    ]
+   },
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 172,
+     "mm": 4.5,
+     "near_mm": 1.3,
+     "at": [
+      "L front 1.45: 77",
+      "L front 1.40: 43",
+      "R front 1.45: 36"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 31
+   },
+   "stretch": {
+    "p01": 0.79,
+    "p99": 1.16,
+    "max": 1.41,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.15,
+    "baseline_max": 1.37
+   },
+   "body_self": 46
+  },
+  "sneak-3.30": {
+   "skin": {
+    "CropTop": {
+     "pairs": 38,
+     "out_mm": 1.7,
+     "at": [
+      "L back 1.40: 38"
+     ]
+    },
+    "CropTop (arm)": {
+     "pairs": 110,
+     "out_mm": 6.1,
+     "at": [
+      "L back 1.40: 97",
+      "L back 1.35: 13"
+     ]
+    },
+    "baseline": {
+     "pairs": 37,
+     "out_mm": 6.5,
+     "at": [
+      "L back 1.40: 33",
+      "L back 1.35: 4"
+     ]
+    }
+   },
+   "fold": {
+    "pairs": 107,
+    "mm": 1.1,
+    "at": [
+     "L back 1.40: 78",
+     "R back 1.40: 29"
+    ]
+   },
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 183,
+     "mm": 4.4,
+     "near_mm": 1.2,
+     "at": [
+      "L front 1.45: 77",
+      "L front 1.40: 44",
+      "R front 1.45: 34"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 35
+   },
+   "stretch": {
+    "p01": 0.78,
+    "p99": 1.17,
+    "max": 1.4,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.15,
+    "baseline_max": 1.38
+   },
+   "body_self": 53
+  },
+  "sneak-3.40": {
+   "skin": {
+    "CropTop": {
+     "pairs": 28,
+     "out_mm": 1.0,
+     "at": [
+      "L back 1.40: 28"
+     ]
+    },
+    "CropTop (arm)": {
+     "pairs": 89,
+     "out_mm": 3.2,
+     "at": [
+      "L back 1.40: 89"
+     ]
+    },
+    "baseline": {
+     "pairs": 23,
+     "out_mm": 3.5,
+     "at": [
+      "L back 1.40: 23"
+     ]
+    }
+   },
+   "fold": {
+    "pairs": 77,
+    "mm": 0.2,
+    "at": [
+     "L back 1.40: 40",
+     "R back 1.40: 37"
+    ]
+   },
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 172,
+     "mm": 4.7,
+     "near_mm": 0.8,
+     "at": [
+      "L front 1.45: 76",
+      "L front 1.40: 44",
+      "R front 1.45: 28"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 34
+   },
+   "stretch": {
+    "p01": 0.78,
+    "p99": 1.18,
+    "max": 1.38,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.17,
+    "baseline_max": 1.38
+   },
+   "body_self": 38
+  },
+  "sneak-3.50": {
+   "skin": {
+    "CropTop": {
+     "pairs": 8,
+     "out_mm": 0.0,
+     "at": [
+      "R back 1.40: 8"
+     ]
+    },
+    "CropTop (arm)": {
+     "pairs": 107,
+     "out_mm": 3.6,
+     "at": [
+      "R back 1.40: 55",
+      "L back 1.40: 52"
+     ]
+    },
+    "baseline": {
+     "pairs": 14,
+     "out_mm": 2.3,
+     "at": [
+      "R back 1.40: 14"
+     ]
+    }
+   },
+   "fold": {
+    "pairs": 73,
+    "mm": 1.0,
+    "at": [
+     "R back 1.40: 57",
+     "L back 1.40: 16"
+    ]
+   },
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 187,
+     "mm": 4.0,
+     "near_mm": 1.0,
+     "at": [
+      "L front 1.45: 76",
+      "L front 1.40: 51",
+      "R front 1.40: 32"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 33
+   },
+   "stretch": {
+    "p01": 0.79,
+    "p99": 1.19,
+    "max": 1.47,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.23,
+    "baseline_max": 1.48
+   },
+   "body_self": 21
+  },
+  "sneak-3.60": {
+   "skin": {
+    "CropTop": {
+     "pairs": 24,
+     "out_mm": 0.0,
+     "at": [
+      "R back 1.40: 24"
+     ]
+    },
+    "CropTop (arm)": {
+     "pairs": 87,
+     "out_mm": 1.1,
+     "at": [
+      "R back 1.40: 87"
+     ]
+    },
+    "baseline": {
+     "pairs": 12,
+     "out_mm": 2.4,
+     "at": [
+      "R back 1.40: 12"
+     ]
+    }
+   },
+   "fold": {
+    "pairs": 73,
+    "mm": 0.9,
+    "at": [
+     "R back 1.40: 65",
+     "L back 1.40: 8"
+    ]
+   },
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 217,
+     "mm": 4.9,
+     "near_mm": 1.2,
+     "at": [
+      "L front 1.45: 77",
+      "L front 1.40: 60",
+      "R front 1.40: 54"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 36
+   },
+   "stretch": {
+    "p01": 0.79,
+    "p99": 1.23,
+    "max": 1.5,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.25,
+    "baseline_max": 1.5
+   },
+   "body_self": 24
+  },
+  "sneak-3.70": {
+   "skin": {
+    "CropTop": {
+     "pairs": 24,
+     "out_mm": 0.0,
+     "at": [
+      "R back 1.40: 24"
+     ]
+    },
+    "CropTop (arm)": {
+     "pairs": 77,
+     "out_mm": 2.1,
+     "at": [
+      "R back 1.40: 77"
+     ]
+    },
+    "baseline": {
+     "pairs": 12,
+     "out_mm": 2.3,
+     "at": [
+      "R back 1.40: 12"
+     ]
+    }
+   },
+   "fold": {
+    "pairs": 67,
+    "mm": 0.9,
+    "at": [
+     "R back 1.40: 67"
+    ]
+   },
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 220,
+     "mm": 3.9,
+     "near_mm": 1.6,
+     "at": [
+      "R front 1.40: 76",
+      "L front 1.45: 75",
+      "L front 1.40: 69"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 40
+   },
+   "stretch": {
+    "p01": 0.8,
+    "p99": 1.21,
+    "max": 1.42,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.24,
+    "baseline_max": 1.39
+   },
+   "body_self": 21
+  },
+  "sneak-3.80": {
+   "skin": {
+    "CropTop": {
+     "pairs": 12,
+     "out_mm": 0.0,
+     "at": [
+      "R back 1.40: 12"
+     ]
+    },
+    "CropTop (arm)": {
+     "pairs": 65,
+     "out_mm": 2.2,
+     "at": [
+      "R back 1.40: 65"
+     ]
+    },
+    "baseline": {
+     "pairs": 12,
+     "out_mm": 2.3,
+     "at": [
+      "R back 1.40: 12"
+     ]
+    }
+   },
+   "fold": {
+    "pairs": 57,
+    "mm": 0.9,
+    "at": [
+     "R back 1.40: 57"
+    ]
+   },
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 268,
+     "mm": 4.9,
+     "near_mm": 1.9,
+     "at": [
+      "R front 1.40: 100",
+      "L front 1.45: 76",
+      "L front 1.40: 66"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 38
+   },
+   "stretch": {
+    "p01": 0.8,
+    "p99": 1.21,
+    "max": 1.42,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.23,
+    "baseline_max": 1.38
+   },
+   "body_self": 21
+  },
+  "sneak-3.90": {
+   "skin": {
+    "CropTop": {
+     "pairs": 24,
+     "out_mm": 2.4,
+     "at": [
+      "R back 1.40: 24"
+     ]
+    },
+    "CropTop (arm)": {
+     "pairs": 99,
+     "out_mm": 2.0,
+     "at": [
+      "R back 1.40: 99"
+     ]
+    },
+    "baseline": {
+     "pairs": 12,
+     "out_mm": 1.8,
+     "at": [
+      "R back 1.40: 12"
+     ]
+    }
+   },
+   "fold": {
+    "pairs": 59,
+    "mm": 0.2,
+    "at": [
+     "R back 1.40: 59"
+    ]
+   },
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 227,
+     "mm": 3.2,
+     "near_mm": 1.6,
+     "at": [
+      "L front 1.45: 77",
+      "R front 1.40: 68",
+      "L front 1.40: 64"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 32
+   },
+   "stretch": {
+    "p01": 0.78,
+    "p99": 1.22,
+    "max": 1.45,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.24,
+    "baseline_max": 1.45
+   },
+   "body_self": 32
+  },
+  "sneak-4.00": {
+   "skin": {
+    "CropTop": {
+     "pairs": 26,
+     "out_mm": 0.0,
+     "at": [
+      "R back 1.40: 26"
+     ]
+    },
+    "CropTop (arm)": {
+     "pairs": 99,
+     "out_mm": 2.1,
+     "at": [
+      "R back 1.40: 99"
+     ]
+    },
+    "baseline": {
+     "pairs": 12,
+     "out_mm": 2.4,
+     "at": [
+      "R back 1.40: 12"
+     ]
+    }
+   },
+   "fold": {
+    "pairs": 63,
+    "mm": 0.3,
+    "at": [
+     "R back 1.40: 63"
+    ]
+   },
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 193,
+     "mm": 4.9,
+     "near_mm": 1.0,
+     "at": [
+      "L front 1.45: 79",
+      "L front 1.40: 58",
+      "R front 1.40: 54"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 34
+   },
+   "stretch": {
+    "p01": 0.78,
+    "p99": 1.21,
+    "max": 1.46,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.24,
+    "baseline_max": 1.46
+   },
+   "body_self": 25
+  },
+  "sneak-4.10": {
+   "skin": {
+    "CropTop (arm)": {
+     "pairs": 32,
+     "out_mm": 0.8,
+     "at": [
+      "R back 1.40: 32"
+     ]
+    },
+    "baseline": {
+     "pairs": 14,
+     "out_mm": 0.3,
+     "at": [
+      "R back 1.40: 14"
+     ]
+    }
+   },
+   "fold": {
+    "pairs": 51,
+    "mm": 0.9,
+    "at": [
+     "R back 1.40: 43",
+     "L back 1.40: 8"
+    ]
+   },
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 178,
+     "mm": 4.7,
+     "near_mm": 1.1,
+     "at": [
+      "L front 1.45: 76",
+      "L front 1.40: 54",
+      "R front 1.40: 31"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 45
+   },
+   "stretch": {
+    "p01": 0.8,
+    "p99": 1.18,
+    "max": 1.39,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.21,
+    "baseline_max": 1.41
+   },
+   "body_self": 23
+  },
+  "sneak-4.20": {
+   "skin": {
+    "CropTop": {
+     "pairs": 22,
+     "out_mm": 0.0,
+     "at": [
+      "L back 1.40: 22"
+     ]
+    },
+    "CropTop (arm)": {
+     "pairs": 61,
+     "out_mm": 2.5,
+     "at": [
+      "L back 1.40: 61"
+     ]
+    },
+    "baseline": {
+     "pairs": 17,
+     "out_mm": 2.0,
+     "at": [
+      "L back 1.40: 17"
+     ]
+    }
+   },
+   "fold": {
+    "pairs": 81,
+    "mm": 0.9,
+    "at": [
+     "L back 1.40: 46",
+     "R back 1.40: 35"
+    ]
+   },
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 172,
+     "mm": 7.1,
+     "near_mm": 7.1,
+     "at": [
+      "L front 1.45: 75",
+      "L front 1.40: 40",
+      "R front 1.45: 30"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 34
+   },
+   "stretch": {
+    "p01": 0.79,
+    "p99": 1.16,
+    "max": 1.43,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.15,
+    "baseline_max": 1.39
+   },
+   "body_self": 28
+  },
+  "sneak-4.30": {
+   "skin": {
+    "CropTop": {
+     "pairs": 32,
+     "out_mm": 1.8,
+     "at": [
+      "L back 1.40: 32"
+     ]
+    },
+    "CropTop (arm)": {
+     "pairs": 100,
+     "out_mm": 4.1,
+     "at": [
+      "L back 1.40: 100"
+     ]
+    },
+    "baseline": {
+     "pairs": 33,
+     "out_mm": 4.0,
+     "at": [
+      "L back 1.40: 33"
+     ]
+    }
+   },
+   "fold": {
+    "pairs": 85,
+    "mm": 0.2,
+    "at": [
+     "L back 1.40: 58",
+     "R back 1.40: 27"
+    ]
+   },
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 182,
+     "mm": 4.3,
+     "near_mm": 1.3,
+     "at": [
+      "L front 1.45: 79",
+      "L front 1.40: 41",
+      "R front 1.45: 38"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 45
+   },
+   "stretch": {
+    "p01": 0.78,
+    "p99": 1.16,
+    "max": 1.38,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.14,
+    "baseline_max": 1.35
+   },
+   "body_self": 51
+  },
+  "sneak-4.40": {
+   "skin": {
+    "CropTop": {
+     "pairs": 28,
+     "out_mm": 1.8,
+     "at": [
+      "L back 1.40: 28"
+     ]
+    },
+    "CropTop (arm)": {
+     "pairs": 95,
+     "out_mm": 4.1,
+     "at": [
+      "L back 1.40: 95"
+     ]
+    },
+    "baseline": {
+     "pairs": 33,
+     "out_mm": 4.2,
+     "at": [
+      "L back 1.40: 33"
+     ]
+    }
+   },
+   "fold": {
+    "pairs": 79,
+    "mm": 0.2,
+    "at": [
+     "L back 1.40: 52",
+     "R back 1.40: 27"
+    ]
+   },
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 174,
+     "mm": 4.4,
+     "near_mm": 1.0,
+     "at": [
+      "L front 1.45: 75",
+      "L front 1.40: 35",
+      "R front 1.45: 34"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 35
+   },
+   "stretch": {
+    "p01": 0.77,
+    "p99": 1.17,
+    "max": 1.36,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.15,
+    "baseline_max": 1.34
+   },
+   "body_self": 53
+  },
+  "sneak-4.50": {
+   "skin": {
+    "CropTop": {
+     "pairs": 8,
+     "out_mm": 0.0,
+     "at": [
+      "R back 1.40: 8"
+     ]
+    },
+    "CropTop (arm)": {
+     "pairs": 119,
+     "out_mm": 3.2,
+     "at": [
+      "L back 1.40: 62",
+      "R back 1.40: 57"
+     ]
+    },
+    "baseline": {
+     "pairs": 26,
+     "out_mm": 2.3,
+     "at": [
+      "R back 1.40: 14",
+      "L back 1.40: 12"
+     ]
+    }
+   },
+   "fold": {
+    "pairs": 91,
+    "mm": 0.9,
+    "at": [
+     "R back 1.40: 57",
+     "L back 1.40: 34"
+    ]
+   },
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 161,
+     "mm": 4.3,
+     "near_mm": 0.7,
+     "at": [
+      "L front 1.45: 76",
+      "L front 1.40: 41",
+      "R front 1.45: 28"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 37
+   },
+   "stretch": {
+    "p01": 0.77,
+    "p99": 1.18,
+    "max": 1.41,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.2,
+    "baseline_max": 1.42
+   },
+   "body_self": 24
+  },
+  "sneak-4.60": {
+   "skin": {
+    "CropTop": {
+     "pairs": 12,
+     "out_mm": 0.0,
+     "at": [
+      "R back 1.40: 12"
+     ]
+    },
+    "CropTop (arm)": {
+     "pairs": 103,
+     "out_mm": 2.2,
+     "at": [
+      "R back 1.40: 75",
+      "L back 1.40: 28"
+     ]
+    },
+    "baseline": {
+     "pairs": 12,
+     "out_mm": 2.4,
+     "at": [
+      "R back 1.40: 12"
+     ]
+    }
+   },
+   "fold": {
+    "pairs": 71,
+    "mm": 0.9,
+    "at": [
+     "R back 1.40: 57",
+     "L back 1.40: 14"
+    ]
+   },
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 197,
+     "mm": 5.0,
+     "near_mm": 4.5,
+     "at": [
+      "L front 1.45: 79",
+      "L front 1.40: 54",
+      "R front 1.40: 36"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 39
+   },
+   "stretch": {
+    "p01": 0.77,
+    "p99": 1.21,
+    "max": 1.5,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.24,
+    "baseline_max": 1.51
+   },
+   "body_self": 21
+  },
+  "sneak-4.70": {
+   "skin": {
+    "CropTop": {
+     "pairs": 24,
+     "out_mm": 0.0,
+     "at": [
+      "R back 1.40: 24"
+     ]
+    },
+    "CropTop (arm)": {
+     "pairs": 87,
+     "out_mm": 2.1,
+     "at": [
+      "R back 1.40: 87"
+     ]
+    },
+    "baseline": {
+     "pairs": 12,
+     "out_mm": 2.4,
+     "at": [
+      "R back 1.40: 12"
+     ]
+    }
+   },
+   "fold": {
+    "pairs": 63,
+    "mm": 0.2,
+    "at": [
+     "R back 1.40: 63"
+    ]
+   },
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 204,
+     "mm": 4.7,
+     "near_mm": 1.1,
+     "at": [
+      "L front 1.45: 79",
+      "L front 1.40: 60",
+      "R front 1.40: 57"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 41
+   },
+   "stretch": {
+    "p01": 0.78,
+    "p99": 1.22,
+    "max": 1.46,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.25,
+    "baseline_max": 1.47
+   },
+   "body_self": 22
+  },
+  "sneak-4.80": {
+   "skin": {
+    "CropTop": {
+     "pairs": 16,
+     "out_mm": 0.0,
+     "at": [
+      "R back 1.40: 16"
+     ]
+    },
+    "CropTop (arm)": {
+     "pairs": 75,
+     "out_mm": 0.8,
+     "at": [
+      "R back 1.40: 75"
+     ]
+    },
+    "baseline": {
+     "pairs": 12,
+     "out_mm": 2.3,
+     "at": [
+      "R back 1.40: 12"
+     ]
+    }
+   },
+   "fold": {
+    "pairs": 59,
+    "mm": 0.9,
+    "at": [
+     "R back 1.40: 59"
+    ]
+   },
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 211,
+     "mm": 4.7,
+     "near_mm": 1.5,
+     "at": [
+      "L front 1.45: 77",
+      "R front 1.40: 68",
+      "L front 1.40: 66"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 37
+   },
+   "stretch": {
+    "p01": 0.79,
+    "p99": 1.21,
+    "max": 1.4,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.22,
+    "baseline_max": 1.37
+   },
+   "body_self": 21
+  },
+  "sneak-4.90": {
+   "skin": {},
+   "fold": {
+    "pairs": 25,
+    "mm": 0.2,
+    "at": [
+     "R back 1.40: 25"
+    ]
+   },
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 226,
+     "mm": 4.5,
+     "near_mm": 1.1,
+     "at": [
+      "L front 1.45: 79",
+      "L front 1.40: 59",
+      "R front 1.40: 58"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 44
+   },
+   "stretch": {
+    "p01": 0.78,
+    "p99": 1.21,
+    "max": 1.36,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.22,
+    "baseline_max": 1.34
+   },
+   "body_self": 21
+  },
+  "sneak-5.00": {
+   "skin": {},
+   "fold": {},
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 198,
+     "mm": 4.8,
+     "near_mm": 5.1,
+     "at": [
+      "L front 1.45: 81",
+      "L front 1.40: 45",
+      "R front 1.45: 44"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 42
+   },
+   "stretch": {
+    "p01": 0.79,
+    "p99": 1.19,
+    "max": 1.32,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.2,
+    "baseline_max": 1.33
+   },
+   "body_self": 21
+  },
+  "sneak-5.10": {
+   "skin": {},
+   "fold": {},
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 181,
+     "mm": 7.0,
+     "near_mm": 7.0,
+     "at": [
+      "L front 1.45: 76",
+      "R front 1.45: 52",
+      "R front 1.40: 36"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 38
+   },
+   "stretch": {
+    "p01": 0.8,
+    "p99": 1.17,
+    "max": 1.28,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.18,
+    "baseline_max": 1.25
+   },
+   "body_self": 29
+  },
+  "sneak-5.20": {
+   "skin": {},
+   "fold": {},
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 201,
+     "mm": 6.7,
+     "near_mm": 7.4,
+     "at": [
+      "L front 1.45: 72",
+      "R front 1.45: 50",
+      "R front 1.40: 46"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 42
+   },
+   "stretch": {
+    "p01": 0.81,
+    "p99": 1.14,
+    "max": 1.22,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.14,
+    "baseline_max": 1.25
+   },
+   "body_self": 30
+  },
+  "sneak-5.30": {
+   "skin": {},
+   "fold": {
+    "pairs": 29,
+    "mm": 0.2,
+    "at": [
+     "R back 1.40: 29"
+    ]
+   },
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 205,
+     "mm": 7.8,
+     "near_mm": 7.8,
+     "at": [
+      "L front 1.45: 70",
+      "R front 1.40: 50",
+      "R front 1.45: 50"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 29
+   },
+   "stretch": {
+    "p01": 0.78,
+    "p99": 1.21,
+    "max": 1.28,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.21,
+    "baseline_max": 1.34
+   },
+   "body_self": 14
+  },
+  "sneak-5.40": {
+   "skin": {},
+   "fold": {
+    "pairs": 34,
+    "mm": 0.3,
+    "at": [
+     "R back 1.40: 34"
+    ]
+   },
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 166,
+     "mm": 7.8,
+     "near_mm": 7.8,
+     "at": [
+      "L front 1.45: 77",
+      "R front 1.45: 50",
+      "L front 1.40: 21"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 28
+   },
+   "stretch": {
+    "p01": 0.77,
+    "p99": 1.35,
+    "max": 2.11,
+    "over2": 1,
+    "over2_at": [
+     "L back 1.40: 1"
+    ],
+    "baseline_p99": 1.33,
+    "baseline_max": 1.82
+   },
+   "body_self": 5
+  },
+  "sneak-5.50": {
+   "skin": {
+    "CropTop (arm)": {
+     "pairs": 34,
+     "out_mm": 0.1,
+     "at": [
+      "R back 1.40: 34"
+     ]
+    },
+    "baseline": {
+     "pairs": 2,
+     "out_mm": 2.6,
+     "at": [
+      "R back 1.40: 2"
+     ]
+    }
+   },
+   "fold": {
+    "pairs": 43,
+    "mm": 0.2,
+    "at": [
+     "R back 1.40: 43"
+    ]
+   },
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 212,
+     "mm": 3.7,
+     "near_mm": 4.5,
+     "at": [
+      "L front 1.45: 78",
+      "L front 1.40: 49",
+      "R front 1.45: 47"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 36
+   },
+   "stretch": {
+    "p01": 0.78,
+    "p99": 1.34,
+    "max": 2.38,
+    "over2": 4,
+    "over2_at": [
+     "L back 1.40: 4"
+    ],
+    "baseline_p99": 1.32,
+    "baseline_max": 2.05
+   },
+   "body_self": 6
+  },
+  "sneak-5.60": {
+   "skin": {
+    "CropTop": {
+     "pairs": 18,
+     "out_mm": 1.5,
+     "at": [
+      "R back 1.40: 18"
+     ]
+    },
+    "CropTop (arm)": {
+     "pairs": 82,
+     "out_mm": 1.3,
+     "at": [
+      "R back 1.40: 82"
+     ]
+    },
+    "baseline": {
+     "pairs": 11,
+     "out_mm": 1.1,
+     "at": [
+      "R back 1.40: 11"
+     ]
+    }
+   },
+   "fold": {
+    "pairs": 67,
+    "mm": 0.3,
+    "at": [
+     "R back 1.40: 67"
+    ]
+   },
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 269,
+     "mm": 3.7,
+     "near_mm": 4.6,
+     "at": [
+      "R front 1.40: 91",
+      "L front 1.45: 80",
+      "L front 1.40: 52"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 26
+   },
+   "stretch": {
+    "p01": 0.79,
+    "p99": 1.28,
+    "max": 1.98,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.28,
+    "baseline_max": 1.75
+   },
+   "body_self": 15
+  },
+  "sneak-5.70": {
+   "skin": {
+    "baseline": {
+     "pairs": 2,
+     "out_mm": 2.3,
+     "at": [
+      "R back 1.40: 2"
+     ]
+    }
+   },
+   "fold": {
+    "pairs": 36,
+    "mm": 0.2,
+    "at": [
+     "R back 1.40: 36"
+    ]
+   },
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 188,
+     "mm": 4.8,
+     "near_mm": 1.0,
+     "at": [
+      "L front 1.45: 77",
+      "R front 1.45: 46",
+      "L front 1.40: 39"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 36
+   },
+   "stretch": {
+    "p01": 0.78,
+    "p99": 1.17,
+    "max": 1.41,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.17,
+    "baseline_max": 1.31
+   },
+   "body_self": 10
+  },
+  "sneak-5.80": {
+   "skin": {},
+   "fold": {},
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 189,
+     "mm": 4.7,
+     "near_mm": 1.3,
+     "at": [
+      "L front 1.45: 66",
+      "R front 1.45: 52",
+      "L front 1.40: 37"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 51
+   },
+   "stretch": {
+    "p01": 0.76,
+    "p99": 1.18,
+    "max": 1.27,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.17,
+    "baseline_max": 1.29
+   },
+   "body_self": 16
+  },
+  "sneak-5.90": {
+   "skin": {},
+   "fold": {},
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 154,
+     "mm": 4.7,
+     "near_mm": 1.4,
+     "at": [
+      "L front 1.45: 64",
+      "R front 1.45: 52",
+      "R front 1.40: 20"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 42
+   },
+   "stretch": {
+    "p01": 0.81,
+    "p99": 1.16,
+    "max": 1.24,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.16,
+    "baseline_max": 1.29
+   },
+   "body_self": 15
+  },
+  "sneak-6.00": {
+   "skin": {},
+   "fold": {
+    "pairs": 25,
+    "mm": 0.2,
+    "at": [
+     "R back 1.40: 25"
+    ]
+   },
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 173,
+     "mm": 7.4,
+     "near_mm": 7.4,
+     "at": [
+      "L front 1.45: 71",
+      "R front 1.45: 50",
+      "R front 1.40: 35"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 39
+   },
+   "stretch": {
+    "p01": 0.82,
+    "p99": 1.12,
+    "max": 1.19,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.13,
+    "baseline_max": 1.23
+   },
+   "body_self": 14
+  },
+  "sneak-6.10": {
+   "skin": {},
+   "fold": {
+    "pairs": 27,
+    "mm": 0.9,
+    "at": [
+     "R back 1.40: 27"
+    ]
+   },
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 152,
+     "mm": 4.7,
+     "near_mm": 0.8,
+     "at": [
+      "L front 1.45: 72",
+      "R front 1.45: 46",
+      "R front 1.40: 19"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 37
+   },
+   "stretch": {
+    "p01": 0.81,
+    "p99": 1.14,
+    "max": 1.35,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.13,
+    "baseline_max": 1.25
+   },
+   "body_self": 9
+  },
+  "sneak-6.20": {
+   "skin": {
+    "CropTop": {
+     "pairs": 8,
+     "out_mm": 0.8,
+     "at": [
+      "R back 1.40: 8"
+     ]
+    },
+    "CropTop (arm)": {
+     "pairs": 54,
+     "out_mm": 0.3,
+     "at": [
+      "R back 1.40: 54"
+     ]
+    },
+    "baseline": {
+     "pairs": 11,
+     "out_mm": 1.9,
+     "at": [
+      "R back 1.40: 11"
+     ]
+    }
+   },
+   "fold": {
+    "pairs": 45,
+    "mm": 0.1,
+    "at": [
+     "R back 1.40: 41",
+     "L front 1.40: 4"
+    ]
+   },
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 156,
+     "mm": 6.3,
+     "near_mm": 8.0,
+     "at": [
+      "L front 1.45: 78",
+      "R front 1.45: 34",
+      "R front 1.40: 32"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 35
+   },
+   "stretch": {
+    "p01": 0.79,
+    "p99": 1.24,
+    "max": 1.93,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.23,
+    "baseline_max": 1.66
+   },
+   "body_self": 3
+  },
+  "sneak-6.30": {
+   "skin": {
+    "CropTop": {
+     "pairs": 24,
+     "out_mm": 0.0,
+     "at": [
+      "R back 1.40: 24"
+     ]
+    },
+    "CropTop (arm)": {
+     "pairs": 77,
+     "out_mm": 1.5,
+     "at": [
+      "R back 1.40: 77"
+     ]
+    },
+    "baseline": {
+     "pairs": 13,
+     "out_mm": 2.4,
+     "at": [
+      "R back 1.40: 13"
+     ]
+    }
+   },
+   "fold": {
+    "pairs": 53,
+    "mm": 0.2,
+    "at": [
+     "R back 1.40: 53"
+    ]
+   },
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 168,
+     "mm": 4.8,
+     "near_mm": 4.5,
+     "at": [
+      "L front 1.45: 79",
+      "L front 1.40: 37",
+      "R front 1.45: 36"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 42
+   },
+   "stretch": {
+    "p01": 0.79,
+    "p99": 1.27,
+    "max": 2.02,
+    "over2": 1,
+    "over2_at": [
+     "L back 1.40: 1"
+    ],
+    "baseline_p99": 1.26,
+    "baseline_max": 1.7
+   },
+   "body_self": 17
+  },
+  "sneak-6.40": {
+   "skin": {
+    "CropTop": {
+     "pairs": 24,
+     "out_mm": 2.1,
+     "at": [
+      "R back 1.40: 24"
+     ]
+    },
+    "CropTop (arm)": {
+     "pairs": 98,
+     "out_mm": 1.3,
+     "at": [
+      "R back 1.40: 98"
+     ]
+    },
+    "baseline": {
+     "pairs": 15,
+     "out_mm": 2.7,
+     "at": [
+      "R back 1.40: 15"
+     ]
+    }
+   },
+   "fold": {
+    "pairs": 63,
+    "mm": 0.3,
+    "at": [
+     "R back 1.40: 63"
+    ]
+   },
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 202,
+     "mm": 4.8,
+     "near_mm": 4.8,
+     "at": [
+      "L front 1.45: 80",
+      "L front 1.40: 47",
+      "R front 1.40: 41"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 31
+   },
+   "stretch": {
+    "p01": 0.79,
+    "p99": 1.19,
+    "max": 1.4,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.19,
+    "baseline_max": 1.35
+   },
+   "body_self": 27
+  },
+  "sneak-6.50": {
+   "skin": {
+    "baseline": {
+     "pairs": 2,
+     "out_mm": 2.2,
+     "at": [
+      "R back 1.40: 2"
+     ]
+    }
+   },
+   "fold": {
+    "pairs": 39,
+    "mm": 0.1,
+    "at": [
+     "R back 1.40: 39"
+    ]
+   },
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 177,
+     "mm": 4.8,
+     "near_mm": 0.7,
+     "at": [
+      "L front 1.45: 78",
+      "L front 1.40: 39",
+      "R front 1.45: 34"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 45
+   },
+   "stretch": {
+    "p01": 0.78,
+    "p99": 1.15,
+    "max": 1.27,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.12,
+    "baseline_max": 1.25
+   },
+   "body_self": 21
+  },
+  "sneak-6.60": {
+   "skin": {},
+   "fold": {
+    "pairs": 44,
+    "mm": 0.3,
+    "at": [
+     "R back 1.40: 28",
+     "L back 1.40: 16"
+    ]
+   },
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 165,
+     "mm": 7.1,
+     "near_mm": 7.1,
+     "at": [
+      "L front 1.45: 74",
+      "R front 1.45: 36",
+      "R front 1.40: 31"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 47
+   },
+   "stretch": {
+    "p01": 0.79,
+    "p99": 1.14,
+    "max": 1.36,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.12,
+    "baseline_max": 1.33
+   },
+   "body_self": 21
+  },
+  "sneak-6.70": {
+   "skin": {
+    "CropTop": {
+     "pairs": 24,
+     "out_mm": 1.1,
+     "at": [
+      "L back 1.40: 24"
+     ]
+    },
+    "CropTop (arm)": {
+     "pairs": 81,
+     "out_mm": 2.6,
+     "at": [
+      "L back 1.40: 81"
+     ]
+    },
+    "baseline": {
+     "pairs": 18,
+     "out_mm": 3.1,
+     "at": [
+      "L back 1.40: 18"
+     ]
+    }
+   },
+   "fold": {
+    "pairs": 79,
+    "mm": 0.9,
+    "at": [
+     "L back 1.40: 44",
+     "R back 1.40: 35"
+    ]
+   },
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 181,
+     "mm": 7.0,
+     "near_mm": 7.0,
+     "at": [
+      "L front 1.45: 75",
+      "L front 1.40: 37",
+      "R front 1.40: 35"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 31
+   },
+   "stretch": {
+    "p01": 0.79,
+    "p99": 1.16,
+    "max": 1.42,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.14,
+    "baseline_max": 1.38
+   },
+   "body_self": 34
+  },
+  "sneak-6.80": {
+   "skin": {
+    "CropTop": {
+     "pairs": 38,
+     "out_mm": 1.9,
+     "at": [
+      "L back 1.40: 38"
+     ]
+    },
+    "CropTop (arm)": {
+     "pairs": 107,
+     "out_mm": 6.1,
+     "at": [
+      "L back 1.40: 101",
+      "L back 1.35: 6"
+     ]
+    },
+    "baseline": {
+     "pairs": 40,
+     "out_mm": 5.1,
+     "at": [
+      "L back 1.40: 38",
+      "L back 1.35: 2"
+     ]
+    }
+   },
+   "fold": {
+    "pairs": 103,
+    "mm": 1.6,
+    "at": [
+     "L back 1.40: 74",
+     "R back 1.40: 29"
+    ]
+   },
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 177,
+     "mm": 4.7,
+     "near_mm": 1.6,
+     "at": [
+      "L front 1.45: 73",
+      "L front 1.40: 44",
+      "R front 1.45: 40"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 36
+   },
+   "stretch": {
+    "p01": 0.79,
+    "p99": 1.16,
+    "max": 1.41,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.14,
+    "baseline_max": 1.37
+   },
+   "body_self": 53
+  },
+  "sneak-6.90": {
+   "skin": {
+    "CropTop": {
+     "pairs": 28,
+     "out_mm": 1.7,
+     "at": [
+      "L back 1.40: 28"
+     ]
+    },
+    "CropTop (arm)": {
+     "pairs": 95,
+     "out_mm": 4.5,
+     "at": [
+      "L back 1.40: 95"
+     ]
+    },
+    "baseline": {
+     "pairs": 34,
+     "out_mm": 4.7,
+     "at": [
+      "L back 1.40: 34"
+     ]
+    }
+   },
+   "fold": {
+    "pairs": 77,
+    "mm": 0.2,
+    "at": [
+     "L back 1.40: 52",
+     "R back 1.40: 25"
+    ]
+   },
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 163,
+     "mm": 4.5,
+     "near_mm": 1.0,
+     "at": [
+      "L front 1.45: 77",
+      "L front 1.40: 38",
+      "R front 1.45: 32"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 32
+   },
+   "stretch": {
+    "p01": 0.78,
+    "p99": 1.17,
+    "max": 1.38,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.15,
+    "baseline_max": 1.35
+   },
+   "body_self": 47
+  },
+  "sneak-7.00": {
+   "skin": {
+    "CropTop (arm)": {
+     "pairs": 63,
+     "out_mm": 3.3,
+     "at": [
+      "L back 1.40: 63"
+     ]
+    },
+    "baseline": {
+     "pairs": 12,
+     "out_mm": 0.6,
+     "at": [
+      "L back 1.40: 12"
+     ]
+    }
+   },
+   "fold": {
+    "pairs": 55,
+    "mm": 0.3,
+    "at": [
+     "L back 1.40: 28",
+     "R back 1.40: 27"
+    ]
+   },
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 178,
+     "mm": 3.8,
+     "near_mm": 1.0,
+     "at": [
+      "L front 1.45: 75",
+      "L front 1.40: 51",
+      "R front 1.45: 28"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 32
+   },
+   "stretch": {
+    "p01": 0.79,
+    "p99": 1.18,
+    "max": 1.44,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.21,
+    "baseline_max": 1.45
+   },
+   "body_self": 24
+  },
+  "sneak-7.10": {
+   "skin": {
+    "CropTop (arm)": {
+     "pairs": 12,
+     "out_mm": 3.9,
+     "at": [
+      "L back 1.40: 12"
+     ]
+    }
+   },
+   "fold": {
+    "pairs": 45,
+    "mm": 0.2,
+    "at": [
+     "R back 1.40: 37",
+     "L back 1.40: 8"
+    ]
+   },
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 214,
+     "mm": 4.1,
+     "near_mm": 1.1,
+     "at": [
+      "L front 1.45: 76",
+      "L front 1.40: 60",
+      "R front 1.40: 52"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 36
+   },
+   "stretch": {
+    "p01": 0.79,
+    "p99": 1.22,
+    "max": 1.51,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.25,
+    "baseline_max": 1.51
+   },
+   "body_self": 21
+  },
+  "sneak-7.20": {
+   "skin": {
+    "CropTop (arm)": {
+     "pairs": 12,
+     "out_mm": 0.0,
+     "at": [
+      "R back 1.40: 12"
+     ]
+    },
+    "baseline": {
+     "pairs": 2,
+     "out_mm": 0.0,
+     "at": [
+      "R back 1.40: 2"
+     ]
+    }
+   },
+   "fold": {
+    "pairs": 45,
+    "mm": 1.0,
+    "at": [
+     "R back 1.40: 45"
+    ]
+   },
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 212,
+     "mm": 3.3,
+     "near_mm": 1.5,
+     "at": [
+      "L front 1.45: 75",
+      "R front 1.40: 67",
+      "L front 1.40: 66"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 33
+   },
+   "stretch": {
+    "p01": 0.8,
+    "p99": 1.22,
+    "max": 1.45,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.25,
+    "baseline_max": 1.43
+   },
+   "body_self": 21
+  },
+  "sneak-7.30": {
+   "skin": {
+    "CropTop": {
+     "pairs": 12,
+     "out_mm": 0.0,
+     "at": [
+      "R back 1.40: 12"
+     ]
+    },
+    "CropTop (arm)": {
+     "pairs": 51,
+     "out_mm": 0.3,
+     "at": [
+      "R back 1.40: 51"
+     ]
+    },
+    "baseline": {
+     "pairs": 14,
+     "out_mm": 0.7,
+     "at": [
+      "R back 1.40: 14"
+     ]
+    }
+   },
+   "fold": {
+    "pairs": 59,
+    "mm": 0.9,
+    "at": [
+     "R back 1.40: 59"
+    ]
+   },
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 250,
+     "mm": 3.8,
+     "near_mm": 2.0,
+     "at": [
+      "R front 1.40: 100",
+      "L front 1.45: 75",
+      "L front 1.40: 67"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 37
+   },
+   "stretch": {
+    "p01": 0.8,
+    "p99": 1.21,
+    "max": 1.4,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.22,
+    "baseline_max": 1.36
+   },
+   "body_self": 21
+  },
+  "sneak-7.40": {
+   "skin": {
+    "CropTop": {
+     "pairs": 24,
+     "out_mm": 0.0,
+     "at": [
+      "R back 1.40: 24"
+     ]
+    },
+    "CropTop (arm)": {
+     "pairs": 83,
+     "out_mm": 2.2,
+     "at": [
+      "R back 1.40: 83"
+     ]
+    },
+    "baseline": {
+     "pairs": 12,
+     "out_mm": 1.6,
+     "at": [
+      "R back 1.40: 12"
+     ]
+    }
+   },
+   "fold": {
+    "pairs": 55,
+    "mm": 0.2,
+    "at": [
+     "R back 1.40: 55"
+    ]
+   },
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 235,
+     "mm": 4.8,
+     "near_mm": 1.6,
+     "at": [
+      "L front 1.45: 76",
+      "R front 1.40: 72",
+      "L front 1.40: 67"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 45
+   },
+   "stretch": {
+    "p01": 0.78,
+    "p99": 1.22,
+    "max": 1.45,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.24,
+    "baseline_max": 1.43
+   },
+   "body_self": 32
+  },
+  "sneak-7.50": {
+   "skin": {
+    "CropTop": {
+     "pairs": 24,
+     "out_mm": 0.0,
+     "at": [
+      "R back 1.40: 24"
+     ]
+    },
+    "CropTop (arm)": {
+     "pairs": 97,
+     "out_mm": 2.1,
+     "at": [
+      "R back 1.40: 97"
+     ]
+    },
+    "baseline": {
+     "pairs": 12,
+     "out_mm": 2.4,
+     "at": [
+      "R back 1.40: 12"
+     ]
+    }
+   },
+   "fold": {
+    "pairs": 61,
+    "mm": 0.3,
+    "at": [
+     "R back 1.40: 61"
+    ]
+   },
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 198,
+     "mm": 4.8,
+     "near_mm": 1.3,
+     "at": [
+      "L front 1.45: 77",
+      "L front 1.40: 61",
+      "R front 1.40: 58"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 29
+   },
+   "stretch": {
+    "p01": 0.78,
+    "p99": 1.21,
+    "max": 1.46,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.24,
+    "baseline_max": 1.46
+   },
+   "body_self": 29
+  },
+  "sneak-7.60": {
+   "skin": {
+    "CropTop": {
+     "pairs": 8,
+     "out_mm": 0.0,
+     "at": [
+      "R back 1.40: 8"
+     ]
+    },
+    "CropTop (arm)": {
+     "pairs": 64,
+     "out_mm": 2.0,
+     "at": [
+      "R back 1.40: 64"
+     ]
+    },
+    "baseline": {
+     "pairs": 14,
+     "out_mm": 2.3,
+     "at": [
+      "R back 1.40: 14"
+     ]
+    }
+   },
+   "fold": {
+    "pairs": 69,
+    "mm": 0.9,
+    "at": [
+     "R back 1.40: 61",
+     "L back 1.40: 8"
+    ]
+   },
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 189,
+     "mm": 4.1,
+     "near_mm": 1.1,
+     "at": [
+      "L front 1.45: 76",
+      "L front 1.40: 57",
+      "R front 1.40: 48"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 40
+   },
+   "stretch": {
+    "p01": 0.8,
+    "p99": 1.19,
+    "max": 1.42,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.22,
+    "baseline_max": 1.43
+   },
+   "body_self": 23
+  },
+  "sneak-7.70": {
+   "skin": {
+    "CropTop (arm)": {
+     "pairs": 68,
+     "out_mm": 2.5,
+     "at": [
+      "L back 1.40: 68"
+     ]
+    },
+    "baseline": {
+     "pairs": 10,
+     "out_mm": 0.7,
+     "at": [
+      "L back 1.40: 10"
+     ]
+    }
+   },
+   "fold": {
+    "pairs": 63,
+    "mm": 0.9,
+    "at": [
+     "R back 1.40: 33",
+     "L back 1.40: 30"
+    ]
+   },
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 157,
+     "mm": 4.2,
+     "near_mm": 1.2,
+     "at": [
+      "L front 1.45: 75",
+      "L front 1.40: 37",
+      "R front 1.45: 30"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 42
+   },
+   "stretch": {
+    "p01": 0.8,
+    "p99": 1.16,
+    "max": 1.43,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.16,
+    "baseline_max": 1.39
+   },
+   "body_self": 21
+  },
+  "sneak-7.80": {
+   "skin": {
+    "CropTop": {
+     "pairs": 28,
+     "out_mm": 1.4,
+     "at": [
+      "L back 1.40: 28"
+     ]
+    },
+    "CropTop (arm)": {
+     "pairs": 87,
+     "out_mm": 4.2,
+     "at": [
+      "L back 1.40: 87"
+     ]
+    },
+    "baseline": {
+     "pairs": 35,
+     "out_mm": 4.4,
+     "at": [
+      "L back 1.40: 35"
+     ]
+    }
+   },
+   "fold": {
+    "pairs": 79,
+    "mm": 0.2,
+    "at": [
+     "L back 1.40: 52",
+     "R back 1.40: 27"
+    ]
+   },
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 163,
+     "mm": 4.6,
+     "near_mm": 1.4,
+     "at": [
+      "L front 1.45: 73",
+      "L front 1.40: 38",
+      "R front 1.45: 36"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 35
+   },
+   "stretch": {
+    "p01": 0.78,
+    "p99": 1.16,
+    "max": 1.41,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.14,
+    "baseline_max": 1.38
+   },
+   "body_self": 40
+  },
+  "sneak-7.90": {
+   "skin": {
+    "CropTop": {
+     "pairs": 34,
+     "out_mm": 1.6,
+     "at": [
+      "L back 1.40: 34"
+     ]
+    },
+    "CropTop (arm)": {
+     "pairs": 98,
+     "out_mm": 5.3,
+     "at": [
+      "L back 1.40: 95",
+      "L back 1.35: 3"
+     ]
+    },
+    "baseline": {
+     "pairs": 33,
+     "out_mm": 4.1,
+     "at": [
+      "L back 1.40: 33"
+     ]
+    }
+   },
+   "fold": {
+    "pairs": 101,
+    "mm": 1.4,
+    "at": [
+     "L back 1.40: 74",
+     "R back 1.40: 27"
+    ]
+   },
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 176,
+     "mm": 4.2,
+     "near_mm": 1.3,
+     "at": [
+      "L front 1.45: 75",
+      "L front 1.40: 42",
+      "R front 1.45: 34"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 34
+   },
+   "stretch": {
+    "p01": 0.78,
+    "p99": 1.16,
+    "max": 1.37,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.14,
+    "baseline_max": 1.35
+   },
+   "body_self": 55
+  },
+  "sneak-8.00": {
+   "skin": {
+    "CropTop": {
+     "pairs": 30,
+     "out_mm": 0.8,
+     "at": [
+      "L back 1.40: 22",
+      "R back 1.40: 8"
+     ]
+    },
+    "CropTop (arm)": {
+     "pairs": 127,
+     "out_mm": 2.5,
+     "at": [
+      "L back 1.40: 85",
+      "R back 1.40: 42"
+     ]
+    },
+    "baseline": {
+     "pairs": 30,
+     "out_mm": 2.9,
+     "at": [
+      "L back 1.40: 18",
+      "R back 1.40: 12"
+     ]
+    }
+   },
+   "fold": {
+    "pairs": 93,
+    "mm": 0.9,
+    "at": [
+     "R back 1.40: 47",
+     "L back 1.40: 46"
+    ]
+   },
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 166,
+     "mm": 4.6,
+     "near_mm": 0.9,
+     "at": [
+      "L front 1.45: 75",
+      "L front 1.40: 41",
+      "R front 1.45: 30"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 38
+   },
+   "stretch": {
+    "p01": 0.78,
+    "p99": 1.17,
+    "max": 1.36,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.17,
+    "baseline_max": 1.36
+   },
+   "body_self": 34
+  },
+  "sneak-8.10": {
+   "skin": {
+    "CropTop": {
+     "pairs": 12,
+     "out_mm": 0.0,
+     "at": [
+      "R back 1.40: 12"
+     ]
+    },
+    "CropTop (arm)": {
+     "pairs": 107,
+     "out_mm": 0.4,
+     "at": [
+      "R back 1.40: 65",
+      "L back 1.40: 42"
+     ]
+    },
+    "baseline": {
+     "pairs": 14,
+     "out_mm": 0.7,
+     "at": [
+      "R back 1.40: 14"
+     ]
+    }
+   },
+   "fold": {
+    "pairs": 73,
+    "mm": 1.0,
+    "at": [
+     "R back 1.40: 57",
+     "L back 1.40: 16"
+    ]
+   },
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 193,
+     "mm": 4.0,
+     "near_mm": 1.0,
+     "at": [
+      "L front 1.45: 78",
+      "L front 1.40: 55",
+      "R front 1.40: 32"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 36
+   },
+   "stretch": {
+    "p01": 0.79,
+    "p99": 1.2,
+    "max": 1.48,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.24,
+    "baseline_max": 1.49
+   },
+   "body_self": 21
+  },
+  "sneak-8.20": {
+   "skin": {
+    "CropTop": {
+     "pairs": 24,
+     "out_mm": 0.0,
+     "at": [
+      "R back 1.40: 24"
+     ]
+    },
+    "CropTop (arm)": {
+     "pairs": 91,
+     "out_mm": 1.1,
+     "at": [
+      "R back 1.40: 91"
+     ]
+    },
+    "baseline": {
+     "pairs": 12,
+     "out_mm": 2.4,
+     "at": [
+      "R back 1.40: 12"
+     ]
+    }
+   },
+   "fold": {
+    "pairs": 71,
+    "mm": 0.2,
+    "at": [
+     "R back 1.40: 63",
+     "L back 1.40: 8"
+    ]
+   },
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 218,
+     "mm": 5.0,
+     "near_mm": 1.3,
+     "at": [
+      "L front 1.45: 77",
+      "L front 1.40: 62",
+      "R front 1.40: 58"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 36
+   },
+   "stretch": {
+    "p01": 0.79,
+    "p99": 1.22,
+    "max": 1.49,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.25,
+    "baseline_max": 1.49
+   },
+   "body_self": 24
+  },
+  "sneak-8.30": {
+   "skin": {
+    "CropTop": {
+     "pairs": 24,
+     "out_mm": 0.0,
+     "at": [
+      "R back 1.40: 24"
+     ]
+    },
+    "CropTop (arm)": {
+     "pairs": 90,
+     "out_mm": 2.1,
+     "at": [
+      "R back 1.40: 90"
+     ]
+    },
+    "baseline": {
+     "pairs": 12,
+     "out_mm": 2.4,
+     "at": [
+      "R back 1.40: 12"
+     ]
+    }
+   },
+   "fold": {
+    "pairs": 61,
+    "mm": 0.4,
+    "at": [
+     "R back 1.40: 61"
+    ]
+   },
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 214,
+     "mm": 3.4,
+     "near_mm": 1.6,
+     "at": [
+      "L front 1.45: 75",
+      "R front 1.40: 70",
+      "L front 1.40: 69"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 38
+   },
+   "stretch": {
+    "p01": 0.8,
+    "p99": 1.22,
+    "max": 1.42,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.24,
+    "baseline_max": 1.39
+   },
+   "body_self": 21
+  },
+  "sneak-8.40": {
+   "skin": {
+    "CropTop": {
+     "pairs": 12,
+     "out_mm": 0.0,
+     "at": [
+      "R back 1.40: 12"
+     ]
+    },
+    "CropTop (arm)": {
+     "pairs": 65,
+     "out_mm": 2.3,
+     "at": [
+      "R back 1.40: 65"
+     ]
+    },
+    "baseline": {
+     "pairs": 12,
+     "out_mm": 2.3,
+     "at": [
+      "R back 1.40: 12"
+     ]
+    }
+   },
+   "fold": {
+    "pairs": 57,
+    "mm": 0.9,
+    "at": [
+     "R back 1.40: 57"
+    ]
+   },
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 270,
+     "mm": 5.0,
+     "near_mm": 1.9,
+     "at": [
+      "R front 1.40: 102",
+      "L front 1.45: 76",
+      "L front 1.40: 66"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 33
+   },
+   "stretch": {
+    "p01": 0.8,
+    "p99": 1.21,
+    "max": 1.42,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.23,
+    "baseline_max": 1.39
+   },
+   "body_self": 21
+  },
+  "sneak-8.50": {
+   "skin": {
+    "CropTop": {
+     "pairs": 24,
+     "out_mm": 0.0,
+     "at": [
+      "R back 1.40: 24"
+     ]
+    },
+    "CropTop (arm)": {
+     "pairs": 99,
+     "out_mm": 2.1,
+     "at": [
+      "R back 1.40: 99"
+     ]
+    },
+    "baseline": {
+     "pairs": 14,
+     "out_mm": 2.4,
+     "at": [
+      "R back 1.40: 14"
+     ]
+    }
+   },
+   "fold": {
+    "pairs": 59,
+    "mm": 0.2,
+    "at": [
+     "R back 1.40: 59"
+    ]
+   },
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 221,
+     "mm": 3.2,
+     "near_mm": 1.5,
+     "at": [
+      "L front 1.45: 77",
+      "R front 1.40: 68",
+      "L front 1.40: 64"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 44
+   },
+   "stretch": {
+    "p01": 0.78,
+    "p99": 1.22,
+    "max": 1.45,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.25,
+    "baseline_max": 1.45
+   },
+   "body_self": 32
+  },
+  "sneak-8.60": {
+   "skin": {
+    "CropTop": {
+     "pairs": 24,
+     "out_mm": 0.0,
+     "at": [
+      "R back 1.40: 24"
+     ]
+    },
+    "CropTop (arm)": {
+     "pairs": 95,
+     "out_mm": 2.1,
+     "at": [
+      "R back 1.40: 95"
+     ]
+    },
+    "baseline": {
+     "pairs": 12,
+     "out_mm": 2.4,
+     "at": [
+      "R back 1.40: 12"
+     ]
+    }
+   },
+   "fold": {
+    "pairs": 63,
+    "mm": 0.3,
+    "at": [
+     "R back 1.40: 63"
+    ]
+   },
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 191,
+     "mm": 4.9,
+     "near_mm": 1.0,
+     "at": [
+      "L front 1.45: 79",
+      "L front 1.40: 56",
+      "R front 1.40: 54"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 41
+   },
+   "stretch": {
+    "p01": 0.79,
+    "p99": 1.21,
+    "max": 1.46,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.23,
+    "baseline_max": 1.46
+   },
+   "body_self": 25
+  },
+  "sneak-8.70": {
+   "skin": {
+    "CropTop (arm)": {
+     "pairs": 42,
+     "out_mm": 2.6,
+     "at": [
+      "R back 1.40: 36",
+      "L back 1.40: 6"
+     ]
+    },
+    "baseline": {
+     "pairs": 14,
+     "out_mm": 2.2,
+     "at": [
+      "R back 1.40: 14"
+     ]
+    }
+   },
+   "fold": {
+    "pairs": 59,
+    "mm": 0.9,
+    "at": [
+     "R back 1.40: 45",
+     "L back 1.40: 14"
+    ]
+   },
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 173,
+     "mm": 4.6,
+     "near_mm": 1.1,
+     "at": [
+      "L front 1.45: 76",
+      "L front 1.40: 53",
+      "R front 1.40: 27"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 34
+   },
+   "stretch": {
+    "p01": 0.8,
+    "p99": 1.17,
+    "max": 1.4,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.19,
+    "baseline_max": 1.39
+   },
+   "body_self": 23
+  },
+  "sneak-8.80": {
+   "skin": {
+    "CropTop": {
+     "pairs": 8,
+     "out_mm": 1.7,
+     "at": [
+      "L back 1.40: 8"
+     ]
+    },
+    "CropTop (arm)": {
+     "pairs": 61,
+     "out_mm": 1.1,
+     "at": [
+      "L back 1.40: 61"
+     ]
+    },
+    "baseline": {
+     "pairs": 12,
+     "out_mm": 1.6,
+     "at": [
+      "L back 1.40: 12"
+     ]
+    }
+   },
+   "fold": {
+    "pairs": 73,
+    "mm": 0.9,
+    "at": [
+     "L back 1.40: 38",
+     "R back 1.40: 35"
+    ]
+   },
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 168,
+     "mm": 7.1,
+     "near_mm": 7.1,
+     "at": [
+      "L front 1.45: 74",
+      "L front 1.40: 32",
+      "R front 1.40: 32"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 38
+   },
+   "stretch": {
+    "p01": 0.79,
+    "p99": 1.16,
+    "max": 1.44,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.15,
+    "baseline_max": 1.39
+   },
+   "body_self": 28
+  },
+  "sit-0.00": {
+   "skin": {},
+   "fold": {},
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 284,
+     "mm": 4.5,
+     "near_mm": 7.3,
+     "at": [
+      "R front 1.40: 109",
+      "L front 1.45: 85",
+      "R front 1.45: 74"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 60
+   },
+   "stretch": {
+    "p01": 0.62,
+    "p99": 1.44,
+    "max": 1.65,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.45,
+    "baseline_max": 1.67
+   },
+   "body_self": 11
+  },
+  "sit-0.50": {
+   "skin": {},
+   "fold": {},
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 281,
+     "mm": 4.7,
+     "near_mm": 7.4,
+     "at": [
+      "R front 1.40: 106",
+      "L front 1.45: 85",
+      "R front 1.45: 75"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 57
+   },
+   "stretch": {
+    "p01": 0.62,
+    "p99": 1.44,
+    "max": 1.65,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.45,
+    "baseline_max": 1.67
+   },
+   "body_self": 26
+  },
+  "sit-1.00": {
+   "skin": {},
+   "fold": {},
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 259,
+     "mm": 4.8,
+     "near_mm": 8.9,
+     "at": [
+      "R front 1.40: 95",
+      "L front 1.45: 81",
+      "R front 1.45: 69"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 49
+   },
+   "stretch": {
+    "p01": 0.67,
+    "p99": 1.45,
+    "max": 1.63,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.46,
+    "baseline_max": 1.68
+   },
+   "body_self": 0
+  },
+  "sit-1.50": {
+   "skin": {},
+   "fold": {},
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 260,
+     "mm": 4.8,
+     "near_mm": 8.9,
+     "at": [
+      "R front 1.40: 95",
+      "L front 1.45: 81",
+      "R front 1.45: 69"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 62
+   },
+   "stretch": {
+    "p01": 0.67,
+    "p99": 1.46,
+    "max": 1.64,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.46,
+    "baseline_max": 1.7
+   },
+   "body_self": 3
+  },
+  "sit-2.00": {
+   "skin": {},
+   "fold": {},
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 271,
+     "mm": 4.7,
+     "near_mm": 9.2,
+     "at": [
+      "R front 1.40: 95",
+      "L front 1.45: 91",
+      "R front 1.45: 69"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 56
+   },
+   "stretch": {
+    "p01": 0.66,
+    "p99": 1.45,
+    "max": 1.64,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.46,
+    "baseline_max": 1.7
+   },
+   "body_self": 14
+  },
+  "sit-2.50": {
+   "skin": {},
+   "fold": {},
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 263,
+     "mm": 5.5,
+     "near_mm": 8.6,
+     "at": [
+      "R front 1.40: 93",
+      "L front 1.45: 84",
+      "R front 1.45: 71"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 50
+   },
+   "stretch": {
+    "p01": 0.66,
+    "p99": 1.45,
+    "max": 1.63,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.46,
+    "baseline_max": 1.69
+   },
+   "body_self": 45
+  },
+  "sit-3.00": {
+   "skin": {},
+   "fold": {},
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 272,
+     "mm": 5.0,
+     "near_mm": 9.2,
+     "at": [
+      "R front 1.40: 101",
+      "L front 1.45: 84",
+      "R front 1.45: 72"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 54
+   },
+   "stretch": {
+    "p01": 0.63,
+    "p99": 1.44,
+    "max": 1.63,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.45,
+    "baseline_max": 1.68
+   },
+   "body_self": 0
+  },
+  "sit-3.50": {
+   "skin": {},
+   "fold": {},
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 277,
+     "mm": 4.7,
+     "near_mm": 7.2,
+     "at": [
+      "R front 1.40: 104",
+      "L front 1.45: 86",
+      "R front 1.45: 73"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 40
+   },
+   "stretch": {
+    "p01": 0.6,
+    "p99": 1.42,
+    "max": 1.61,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.42,
+    "baseline_max": 1.62
+   },
+   "body_self": 14
+  },
+  "sit-4.00": {
+   "skin": {},
+   "fold": {},
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 277,
+     "mm": 4.7,
+     "near_mm": 9.1,
+     "at": [
+      "R front 1.40: 105",
+      "L front 1.45: 86",
+      "R front 1.45: 72"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 55
+   },
+   "stretch": {
+    "p01": 0.61,
+    "p99": 1.42,
+    "max": 1.65,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.43,
+    "baseline_max": 1.63
+   },
+   "body_self": 11
+  },
+  "sit-4.50": {
+   "skin": {},
+   "fold": {},
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 277,
+     "mm": 4.6,
+     "near_mm": 7.5,
+     "at": [
+      "R front 1.40: 103",
+      "L front 1.45: 86",
+      "R front 1.45: 74"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 61
+   },
+   "stretch": {
+    "p01": 0.61,
+    "p99": 1.43,
+    "max": 1.65,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.43,
+    "baseline_max": 1.63
+   },
+   "body_self": 7
+  },
+  "sit-5.00": {
+   "skin": {},
+   "fold": {},
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 277,
+     "mm": 4.8,
+     "near_mm": 7.6,
+     "at": [
+      "R front 1.40: 102",
+      "L front 1.45: 84",
+      "R front 1.45: 75"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 58
+   },
+   "stretch": {
+    "p01": 0.62,
+    "p99": 1.43,
+    "max": 1.65,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.44,
+    "baseline_max": 1.64
+   },
+   "body_self": 0
+  },
+  "sit-5.50": {
+   "skin": {},
+   "fold": {},
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 274,
+     "mm": 5.0,
+     "near_mm": 9.2,
+     "at": [
+      "R front 1.40: 101",
+      "L front 1.45: 86",
+      "R front 1.45: 72"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 51
+   },
+   "stretch": {
+    "p01": 0.63,
+    "p99": 1.46,
+    "max": 1.65,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.47,
+    "baseline_max": 1.72
+   },
+   "body_self": 80
+  },
+  "sit-6.00": {
+   "skin": {},
+   "fold": {},
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 268,
+     "mm": 5.4,
+     "near_mm": 8.4,
+     "at": [
+      "R front 1.40: 95",
+      "L front 1.45: 84",
+      "R front 1.45: 72"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 54
+   },
+   "stretch": {
+    "p01": 0.65,
+    "p99": 1.47,
+    "max": 1.64,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.48,
+    "baseline_max": 1.73
+   },
+   "body_self": 0
+  },
+  "sit-6.50": {
+   "skin": {},
+   "fold": {},
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 264,
+     "mm": 4.6,
+     "near_mm": 8.6,
+     "at": [
+      "R front 1.40: 91",
+      "L front 1.45: 83",
+      "R front 1.45: 72"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 66
+   },
+   "stretch": {
+    "p01": 0.66,
+    "p99": 1.47,
+    "max": 1.65,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.48,
+    "baseline_max": 1.73
+   },
+   "body_self": 0
+  },
+  "sit-7.00": {
+   "skin": {},
+   "fold": {},
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 266,
+     "mm": 4.6,
+     "near_mm": 8.7,
+     "at": [
+      "R front 1.40: 92",
+      "L front 1.45: 85",
+      "R front 1.45: 71"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 58
+   },
+   "stretch": {
+    "p01": 0.66,
+    "p99": 1.47,
+    "max": 1.65,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.48,
+    "baseline_max": 1.73
+   },
+   "body_self": 11
+  },
+  "sit-7.50": {
+   "skin": {},
+   "fold": {},
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 272,
+     "mm": 5.1,
+     "near_mm": 8.1,
+     "at": [
+      "R front 1.40: 99",
+      "L front 1.45: 84",
+      "R front 1.45: 72"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 53
+   },
+   "stretch": {
+    "p01": 0.64,
+    "p99": 1.45,
+    "max": 1.63,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.46,
+    "baseline_max": 1.7
+   },
+   "body_self": 111
+  },
+  "sit-8.00": {
+   "skin": {},
+   "fold": {},
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 277,
+     "mm": 4.8,
+     "near_mm": 9.2,
+     "at": [
+      "R front 1.40: 103",
+      "L front 1.45: 84",
+      "R front 1.45: 74"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 65
+   },
+   "stretch": {
+    "p01": 0.63,
+    "p99": 1.44,
+    "max": 1.62,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.45,
+    "baseline_max": 1.67
+   },
+   "body_self": 26
+  },
+  "sit-8.50": {
+   "skin": {},
+   "fold": {},
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 284,
+     "mm": 4.6,
+     "near_mm": 9.2,
+     "at": [
+      "R front 1.40: 109",
+      "L front 1.45: 85",
+      "R front 1.45: 74"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 69
+   },
+   "stretch": {
+    "p01": 0.62,
+    "p99": 1.44,
+    "max": 1.64,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.45,
+    "baseline_max": 1.67
+   },
+   "body_self": 13
+  },
+  "sit-9.00": {
+   "skin": {},
+   "fold": {},
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 284,
+     "mm": 4.5,
+     "near_mm": 7.3,
+     "at": [
+      "R front 1.40: 109",
+      "L front 1.45: 85",
+      "R front 1.45: 74"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 62
+   },
+   "stretch": {
+    "p01": 0.62,
+    "p99": 1.44,
+    "max": 1.64,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.45,
+    "baseline_max": 1.67
+   },
+   "body_self": 12
+  },
+  "kneel-0.00": {
+   "skin": {},
+   "fold": {},
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 286,
+     "mm": 4.5,
+     "near_mm": 5.8,
+     "at": [
+      "L front 1.45: 88",
+      "R front 1.40: 87",
+      "R front 1.45: 76"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 43
+   },
+   "stretch": {
+    "p01": 0.57,
+    "p99": 1.36,
+    "max": 1.53,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.37,
+    "baseline_max": 1.54
+   },
+   "body_self": 0
+  },
+  "kneel-0.50": {
+   "skin": {},
+   "fold": {},
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 282,
+     "mm": 4.7,
+     "near_mm": 5.5,
+     "at": [
+      "L front 1.45: 86",
+      "R front 1.40: 83",
+      "R front 1.45: 75"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 43
+   },
+   "stretch": {
+    "p01": 0.56,
+    "p99": 1.41,
+    "max": 1.57,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.41,
+    "baseline_max": 1.65
+   },
+   "body_self": 0
+  },
+  "kneel-1.00": {
+   "skin": {},
+   "fold": {},
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 305,
+     "mm": 4.8,
+     "near_mm": 8.3,
+     "at": [
+      "R front 1.40: 100",
+      "L front 1.45: 85",
+      "R front 1.45: 80"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 43
+   },
+   "stretch": {
+    "p01": 0.52,
+    "p99": 1.42,
+    "max": 1.57,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.42,
+    "baseline_max": 1.64
+   },
+   "body_self": 0
+  },
+  "kneel-1.50": {
+   "skin": {},
+   "fold": {},
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 369,
+     "mm": 4.4,
+     "near_mm": 4.3,
+     "at": [
+      "R front 1.40: 134",
+      "R front 1.45: 107",
+      "L front 1.45: 92"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 31
+   },
+   "stretch": {
+    "p01": 0.49,
+    "p99": 1.41,
+    "max": 1.58,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.41,
+    "baseline_max": 1.66
+   },
+   "body_self": 0
+  },
+  "kneel-2.00": {
+   "skin": {},
+   "fold": {},
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 368,
+     "mm": 6.4,
+     "near_mm": 8.5,
+     "at": [
+      "R front 1.40: 135",
+      "R front 1.45: 109",
+      "L front 1.45: 88"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 35
+   },
+   "stretch": {
+    "p01": 0.49,
+    "p99": 1.41,
+    "max": 1.59,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.41,
+    "baseline_max": 1.68
+   },
+   "body_self": 0
+  },
+  "kneel-2.50": {
+   "skin": {},
+   "fold": {},
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 350,
+     "mm": 6.5,
+     "near_mm": 5.2,
+     "at": [
+      "R front 1.40: 132",
+      "R front 1.45: 94",
+      "L front 1.45: 87"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 32
+   },
+   "stretch": {
+    "p01": 0.5,
+    "p99": 1.4,
+    "max": 1.58,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.41,
+    "baseline_max": 1.66
+   },
+   "body_self": 0
+  },
+  "kneel-3.00": {
+   "skin": {},
+   "fold": {},
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 289,
+     "mm": 4.5,
+     "near_mm": 5.3,
+     "at": [
+      "L front 1.45: 89",
+      "R front 1.40: 87",
+      "R front 1.45: 80"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 44
+   },
+   "stretch": {
+    "p01": 0.55,
+    "p99": 1.42,
+    "max": 1.58,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.42,
+    "baseline_max": 1.58
+   },
+   "body_self": 0
+  },
+  "kneel-3.50": {
+   "skin": {},
+   "fold": {},
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 287,
+     "mm": 4.8,
+     "near_mm": 5.7,
+     "at": [
+      "L front 1.45: 94",
+      "R front 1.40: 86",
+      "R front 1.45: 80"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 51
+   },
+   "stretch": {
+    "p01": 0.56,
+    "p99": 1.48,
+    "max": 1.65,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.48,
+    "baseline_max": 1.68
+   },
+   "body_self": 0
+  },
+  "kneel-4.00": {
+   "skin": {},
+   "fold": {},
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 263,
+     "mm": 4.9,
+     "near_mm": 6.2,
+     "at": [
+      "L front 1.45: 85",
+      "R front 1.45: 78",
+      "R front 1.40: 76"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 47
+   },
+   "stretch": {
+    "p01": 0.57,
+    "p99": 1.51,
+    "max": 1.66,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.5,
+    "baseline_max": 1.66
+   },
+   "body_self": 0
+  },
+  "kneel-4.50": {
+   "skin": {},
+   "fold": {},
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 280,
+     "mm": 4.8,
+     "near_mm": 5.4,
+     "at": [
+      "R front 1.40: 93",
+      "L front 1.45: 86",
+      "R front 1.45: 78"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 42
+   },
+   "stretch": {
+    "p01": 0.53,
+    "p99": 1.47,
+    "max": 1.6,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.47,
+    "baseline_max": 1.65
+   },
+   "body_self": 0
+  },
+  "kneel-5.00": {
+   "skin": {},
+   "fold": {},
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 327,
+     "mm": 4.5,
+     "near_mm": 5.4,
+     "at": [
+      "R front 1.40: 122",
+      "L front 1.45: 86",
+      "R front 1.45: 85"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 40
+   },
+   "stretch": {
+    "p01": 0.52,
+    "p99": 1.46,
+    "max": 1.64,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.49,
+    "baseline_max": 1.77
+   },
+   "body_self": 0
+  },
+  "kneel-5.50": {
+   "skin": {},
+   "fold": {},
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 393,
+     "mm": 6.4,
+     "near_mm": 8.7,
+     "at": [
+      "R front 1.40: 150",
+      "R front 1.45: 114",
+      "L front 1.45: 84"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 38
+   },
+   "stretch": {
+    "p01": 0.48,
+    "p99": 1.42,
+    "max": 1.62,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.44,
+    "baseline_max": 1.69
+   },
+   "body_self": 0
+  },
+  "kneel-6.00": {
+   "skin": {},
+   "fold": {},
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 424,
+     "mm": 6.5,
+     "near_mm": 8.8,
+     "at": [
+      "R front 1.40: 165",
+      "R front 1.45: 117",
+      "L front 1.45: 79"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 39
+   },
+   "stretch": {
+    "p01": 0.47,
+    "p99": 1.43,
+    "max": 1.67,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.48,
+    "baseline_max": 1.72
+   },
+   "body_self": 0
+  },
+  "kneel-6.50": {
+   "skin": {},
+   "fold": {},
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 418,
+     "mm": 6.5,
+     "near_mm": 8.8,
+     "at": [
+      "R front 1.40: 165",
+      "R front 1.45: 109",
+      "L front 1.45: 82"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 38
+   },
+   "stretch": {
+    "p01": 0.47,
+    "p99": 1.43,
+    "max": 1.66,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.48,
+    "baseline_max": 1.73
+   },
+   "body_self": 0
+  },
+  "kneel-7.00": {
+   "skin": {},
+   "fold": {},
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 399,
+     "mm": 6.4,
+     "near_mm": 6.0,
+     "at": [
+      "R front 1.40: 160",
+      "R front 1.45: 95",
+      "L front 1.45: 82"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 35
+   },
+   "stretch": {
+    "p01": 0.46,
+    "p99": 1.43,
+    "max": 1.66,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.48,
+    "baseline_max": 1.74
+   },
+   "body_self": 0
+  },
+  "kneel-7.50": {
+   "skin": {},
+   "fold": {},
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 398,
+     "mm": 6.3,
+     "near_mm": 8.8,
+     "at": [
+      "R front 1.40: 161",
+      "R front 1.45: 93",
+      "L front 1.45: 82"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 26
+   },
+   "stretch": {
+    "p01": 0.47,
+    "p99": 1.43,
+    "max": 1.65,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.47,
+    "baseline_max": 1.74
+   },
+   "body_self": 0
+  },
+  "kneel-8.00": {
+   "skin": {},
+   "fold": {},
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 309,
+     "mm": 5.2,
+     "near_mm": 5.3,
+     "at": [
+      "R front 1.40: 104",
+      "L front 1.45: 90",
+      "R front 1.45: 81"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 37
+   },
+   "stretch": {
+    "p01": 0.52,
+    "p99": 1.4,
+    "max": 1.56,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.41,
+    "baseline_max": 1.62
+   },
+   "body_self": 0
+  },
+  "kneel-8.50": {
+   "skin": {},
+   "fold": {},
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 315,
+     "mm": 5.0,
+     "near_mm": 5.3,
+     "at": [
+      "R front 1.40: 102",
+      "R front 1.45: 91",
+      "L front 1.45: 90"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 37
+   },
+   "stretch": {
+    "p01": 0.51,
+    "p99": 1.4,
+    "max": 1.57,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.41,
+    "baseline_max": 1.63
+   },
+   "body_self": 0
+  },
+  "kneel-9.00": {
+   "skin": {},
+   "fold": {},
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 304,
+     "mm": 4.6,
+     "near_mm": 8.1,
+     "at": [
+      "R front 1.40: 95",
+      "L front 1.45: 86",
+      "R front 1.45: 79"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 42
+   },
+   "stretch": {
+    "p01": 0.53,
+    "p99": 1.41,
+    "max": 1.8,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.43,
+    "baseline_max": 1.65
+   },
+   "body_self": 0
+  },
+  "kneel-9.50": {
+   "skin": {},
+   "fold": {},
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 297,
+     "mm": 4.7,
+     "near_mm": 4.9,
+     "at": [
+      "R front 1.40: 88",
+      "L front 1.45: 85",
+      "R front 1.45: 79"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 41
+   },
+   "stretch": {
+    "p01": 0.53,
+    "p99": 1.44,
+    "max": 1.95,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.45,
+    "baseline_max": 1.77
+   },
+   "body_self": 0
+  },
+  "kneel-10.00": {
+   "skin": {},
+   "fold": {},
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 296,
+     "mm": 4.7,
+     "near_mm": 8.6,
+     "at": [
+      "L front 1.45: 88",
+      "R front 1.40: 86",
+      "R front 1.45: 78"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 45
+   },
+   "stretch": {
+    "p01": 0.54,
+    "p99": 1.42,
+    "max": 1.69,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.44,
+    "baseline_max": 1.67
+   },
+   "body_self": 24
+  },
+  "kneel-10.50": {
+   "skin": {},
+   "fold": {},
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 298,
+     "mm": 4.7,
+     "near_mm": 5.3,
+     "at": [
+      "R front 1.40: 92",
+      "L front 1.45: 87",
+      "R front 1.45: 76"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 42
+   },
+   "stretch": {
+    "p01": 0.53,
+    "p99": 1.4,
+    "max": 1.59,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.41,
+    "baseline_max": 1.66
+   },
+   "body_self": 37
+  },
+  "kneel-11.00": {
+   "skin": {},
+   "fold": {},
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 284,
+     "mm": 4.7,
+     "near_mm": 5.6,
+     "at": [
+      "L front 1.45: 88",
+      "R front 1.40: 84",
+      "R front 1.45: 77"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 50
+   },
+   "stretch": {
+    "p01": 0.57,
+    "p99": 1.42,
+    "max": 1.58,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.43,
+    "baseline_max": 1.64
+   },
+   "body_self": 32
+  },
+  "kneel-11.50": {
+   "skin": {},
+   "fold": {},
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 280,
+     "mm": 4.8,
+     "near_mm": 6.2,
+     "at": [
+      "L front 1.45: 86",
+      "R front 1.40: 82",
+      "R front 1.45: 76"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 48
+   },
+   "stretch": {
+    "p01": 0.59,
+    "p99": 1.42,
+    "max": 1.61,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.43,
+    "baseline_max": 1.61
+   },
+   "body_self": 23
+  },
+  "kneel-12.00": {
+   "skin": {},
+   "fold": {},
+   "legs": {},
+   "pieces": {
+    "CropTop x Pins": {
+     "pairs": 286,
+     "mm": 4.5,
+     "near_mm": 5.7,
+     "at": [
+      "L front 1.45: 88",
+      "R front 1.40: 87",
+      "R front 1.45: 76"
+     ]
+    }
+   },
+   "base_fold": {
+    "baseline": 54
+   },
+   "stretch": {
+    "p01": 0.57,
+    "p99": 1.37,
+    "max": 1.53,
+    "over2": 0,
+    "over2_at": [],
+    "baseline_p99": 1.37,
+    "baseline_max": 1.54
+   },
+   "body_self": 0
+  }
+ }
+}

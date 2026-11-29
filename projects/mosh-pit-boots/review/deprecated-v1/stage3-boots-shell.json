@@ -1,0 +1,85 @@
+{
+ "tris": {
+  "MP_BootUpper": 16106,
+  "MP_BootSole": 17208
+ },
+ "total_tris": 33314,
+ "crossings_self": {
+  "MP_BootUpper": 0,
+  "MP_BootSole": 0
+ },
+ "crossings_pairs": {},
+ "crossing_body": {
+  "MP_BootUpper": 0,
+  "MP_BootSole": 0
+ },
+ "lowest_z": 0.0,
+ "shins_outside": 0,
+ "foot_outside": 0,
+ "clearance": {
+  "z 0.10-0.15": {
+   "min_mm": 6.7,
+   "median_mm": 19.3,
+   "at": [
+    0.0585,
+    -0.0454,
+    0.1011
+   ]
+  },
+  "z 0.15-0.25": {
+   "min_mm": 6.6,
+   "median_mm": 14.0,
+   "at": [
+    0.1309,
+    -0.049,
+    0.15
+   ]
+  },
+  "z 0.25-0.32": {
+   "min_mm": 6.7,
+   "median_mm": 13.0,
+   "at": [
+    0.1523,
+    -0.0688,
+    0.2772
+   ]
+  },
+  "z 0.32-0.37": {
+   "min_mm": 3.9,
+   "median_mm": 11.5,
+   "at": [
+    0.1572,
+    -0.0632,
+    0.3259
+   ]
+  }
+ },
+ "upper": {
+  "spine": [
+   0.0957,
+   -0.0234
+  ],
+  "arc_r": 0.0842,
+  "arc_deg": 76.6,
+  "arc_rings": 32,
+  "foot_rings": 10,
+  "toe_rings": 12,
+  "rings": 79,
+  "arc_end_y": 0.0412
+ },
+ "sole": {
+  "edge_sag_mm": 0.23,
+  "stations": 98,
+  "ring": 244,
+  "toe_past_cm": 1.9,
+  "heel_past_cm": 1.43,
+  "length_cm": 28.23,
+  "ball_cm": 11.39,
+  "height_mm": {
+   "y -0.08": 52.4,
+   "y +0.00": 31.6,
+   "y +0.08": 28.0,
+   "y +0.14": 26.0
+  }
+ }
+}

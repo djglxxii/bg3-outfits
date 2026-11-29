@@ -63,6 +63,18 @@ The earlier Linux guide's open questions about unknown glove/head/cloak/combat
 parents were resolved for the specific presets documented here. Other parents
 still need individual verification.
 
+## Aerobics Instructor Outfit in game, 1.0.0.26 and 1.0.0.27, installed 2026-11-29
+
+Not on mod.io; the update waits for the user's word (`projects/aerobics/publishing/modio-listing.md`, "Next update").
+
+- **1.0.0.26:** the Terry Headband and Terry Wristbands as items of their own, in the bag beside the set (plan §26).
+  The user: "It looks correct". The headband alone was a one-bone mesh, which Divine refuses; one hidden vertex
+  carries 2/255 of `Neck_M` (`tools/export_aerobics.py`, `SECOND_BONE`).
+- **1.0.0.27:** the belt's back keeper widened to 60 mm, with the maker's badge pressed in (finish A, letters 0.40
+  darker so they show at 0.79 of the face as built), and the user's icons for the two new items (plan §27). Installed
+  pak sha256 `790a5e55…`, profile 1.0.0.27. The user, after the install: "That all looks great".
+- **Still open:** whether a bag taken before the update gains the two new items (listing review question 8).
+
 ## Sock Hop Outfit on mod.io, 1.0.0.36, published 2026-11-27
 
 The user: "okay I have published live."

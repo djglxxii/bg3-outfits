@@ -1,0 +1,420 @@
+{
+ "grain_amplitude_mm_per_sd": 0.0194,
+ "glove": {
+  "texels": 632412,
+  "seams": {
+   "side_chains": 1,
+   "side_texels": 120090,
+   "lip_chains": 1,
+   "lip_texels": 11811
+  },
+  "knuckle_texels": 2965,
+  "fold_crest_texels": 55929,
+  "seconds": 3.0
+ },
+ "strap": {
+  "texels": 97777,
+  "holes": 2,
+  "hole_texels": 84,
+  "hole_centres_mm": [
+   [
+    -415.6000061035156,
+    -25.0,
+    1342.699951171875
+   ],
+   [
+    -404.29998779296875,
+    -10.5,
+    1333.0999755859375
+   ]
+  ],
+  "frame_along_mm": [
+   512.0,
+   537.4
+  ],
+  "frame_length_mm": 25.4,
+  "keeper_side": 1
+ },
+ "bracer": {
+  "texels": 320901
+ },
+ "wrap": {
+  "texels": 847657,
+  "weave_mm": 1.411,
+  "frayed_texels": 74804,
+  "loose_thread_texels": 4057,
+  "lint_texels": 929,
+  "seconds": 1.1
+ },
+ "tapes": {
+  "texels": 541944,
+  "soil_texels": 5178
+ },
+ "hardware": {
+  "buckle_texels": 8401,
+  "brass_texels": 15698,
+  "buckle_grime": 0.303,
+  "brass_grime": 0.364
+ },
+ "thread_texels": 2056,
+ "tonal_row_texels": 13397,
+ "wear_texels": 222460,
+ "nm_tilt_deg": {
+  "glove": 3.4,
+  "strap": 2.77,
+  "bracer": 3.45,
+  "wrap": 7.29,
+  "tapes": 3.63,
+  "metal": 0.37
+ },
+ "height_steps": {
+  "glove": 0,
+  "strap": 41,
+  "bracer": 0,
+  "wrap": 127,
+  "tapes": 0,
+  "metal": 0
+ },
+ "height_steps_on_purpose": 160,
+ "dye": {
+  "Cloth_Primary": {
+   "texels": 984145,
+   "tone_mean": 0.766,
+   "target_srgb": [
+    0.819,
+    0.765,
+    0.722
+   ]
+  },
+  "Cloth_Secondary": {
+   "texels": 417364,
+   "tone_mean": 0.417,
+   "target_srgb": [
+    0.155,
+    0.154,
+    0.167
+   ]
+  },
+  "Metal_Secondary": {
+   "texels": 15698,
+   "tone_mean": 0.741,
+   "target_srgb": [
+    0.78,
+    0.655,
+    0.512
+   ]
+  }
+ },
+ "colours_linear": {
+  "Leather_Primary": [
+   0.0492,
+   0.0492,
+   0.0541
+  ],
+  "Metal_Primary": [
+   0.7079,
+   0.6126,
+   0.5324
+  ],
+  "Leather_Tertiary": [
+   0.5891,
+   0.5257,
+   0.4809
+  ],
+  "Cloth_Primary": [
+   0.847,
+   0.7268,
+   0.6386
+  ],
+  "Cloth_Secondary": [
+   0.0498,
+   0.0492,
+   0.0569
+  ],
+  "Metal_Secondary": [
+   0.7698,
+   0.5216,
+   0.304
+  ]
+ },
+ "shared_from": "projects\\mosh-pit-boots\\art\\material.json",
+ "dye_texels": {
+  "Cloth_Primary": 984145,
+  "Cloth_Secondary": 417364,
+  "Leather_Primary": 830562,
+  "Leather_Tertiary": 223851,
+  "Metal_Primary": 8401,
+  "Metal_Secondary": 15698
+ },
+ "islands": [
+  {
+   "island": 1,
+   "region": 80,
+   "texels": 78999,
+   "length_mm": 546.2,
+   "width_mm": 17.6,
+   "covered_side": 0
+  },
+  {
+   "island": 3,
+   "region": 81,
+   "texels": 61194,
+   "length_mm": 513.8,
+   "width_mm": 14.5,
+   "covered_side": 0
+  },
+  {
+   "island": 5,
+   "region": 82,
+   "texels": 196245,
+   "length_mm": 470.7,
+   "width_mm": 51.5,
+   "covered_side": -1
+  },
+  {
+   "island": 7,
+   "region": 83,
+   "texels": 205506,
+   "length_mm": 492.9,
+   "width_mm": 51.5,
+   "covered_side": -1
+  },
+  {
+   "island": 9,
+   "region": 84,
+   "texels": 77418,
+   "length_mm": 267.5,
+   "width_mm": 35.6,
+   "covered_side": 1
+  },
+  {
+   "island": 11,
+   "region": 85,
+   "texels": 13287,
+   "length_mm": 45.2,
+   "width_mm": 36.0,
+   "covered_side": 1
+  },
+  {
+   "island": 15,
+   "region": 86,
+   "texels": 7072,
+   "length_mm": 77.6,
+   "width_mm": 10.9,
+   "covered_side": 1
+  },
+  {
+   "island": 33,
+   "region": 89,
+   "texels": 16138,
+   "length_mm": 176.8,
+   "width_mm": 21.5,
+   "covered_side": -1
+  },
+  {
+   "island": 35,
+   "region": 89,
+   "texels": 49324,
+   "length_mm": 228.7,
+   "width_mm": 26.5,
+   "covered_side": 1
+  },
+  {
+   "island": 37,
+   "region": 89,
+   "texels": 55860,
+   "length_mm": 259.0,
+   "width_mm": 26.5,
+   "covered_side": -1
+  },
+  {
+   "island": 39,
+   "region": 89,
+   "texels": 58751,
+   "length_mm": 268.9,
+   "width_mm": 26.8,
+   "covered_side": 1
+  },
+  {
+   "island": 41,
+   "region": 89,
+   "texels": 64227,
+   "length_mm": 286.5,
+   "width_mm": 27.5,
+   "covered_side": -1
+  },
+  {
+   "island": 43,
+   "region": 89,
+   "texels": 55068,
+   "length_mm": 248.8,
+   "width_mm": 27.2,
+   "covered_side": 1
+  },
+  {
+   "island": 45,
+   "region": 89,
+   "texels": 57519,
+   "length_mm": 263.2,
+   "width_mm": 26.8,
+   "covered_side": -1
+  },
+  {
+   "island": 47,
+   "region": 89,
+   "texels": 36010,
+   "length_mm": 266.8,
+   "width_mm": 31.4,
+   "covered_side": 1
+  },
+  {
+   "island": 51,
+   "region": 90,
+   "texels": 42858,
+   "length_mm": 210.7,
+   "width_mm": 30.3,
+   "covered_side": 1
+  },
+  {
+   "island": 53,
+   "region": 90,
+   "texels": 54131,
+   "length_mm": 247.7,
+   "width_mm": 26.8,
+   "covered_side": -1
+  },
+  {
+   "island": 55,
+   "region": 90,
+   "texels": 58890,
+   "length_mm": 266.1,
+   "width_mm": 27.2,
+   "covered_side": 1
+  },
+  {
+   "island": 57,
+   "region": 90,
+   "texels": 60560,
+   "length_mm": 266.8,
+   "width_mm": 27.9,
+   "covered_side": 1
+  },
+  {
+   "island": 59,
+   "region": 90,
+   "texels": 64780,
+   "length_mm": 278.4,
+   "width_mm": 28.6,
+   "covered_side": 1
+  },
+  {
+   "island": 61,
+   "region": 90,
+   "texels": 57840,
+   "length_mm": 254.8,
+   "width_mm": 27.9,
+   "covered_side": 1
+  },
+  {
+   "island": 63,
+   "region": 90,
+   "texels": 58581,
+   "length_mm": 289.7,
+   "width_mm": 33.5,
+   "covered_side": -1
+  },
+  {
+   "island": 67,
+   "region": 91,
+   "texels": 57120,
+   "length_mm": 287.6,
+   "width_mm": 24.3,
+   "covered_side": -1
+  },
+  {
+   "island": 69,
+   "region": 92,
+   "texels": 5284,
+   "length_mm": 65.3,
+   "width_mm": 13.8,
+   "covered_side": 1
+  },
+  {
+   "island": 71,
+   "region": 92,
+   "texels": 35500,
+   "length_mm": 176.1,
+   "width_mm": 24.7,
+   "covered_side": -1
+  },
+  {
+   "island": 73,
+   "region": 92,
+   "texels": 47138,
+   "length_mm": 182.4,
+   "width_mm": 31.8,
+   "covered_side": -1
+  },
+  {
+   "island": 75,
+   "region": 92,
+   "texels": 48060,
+   "length_mm": 188.1,
+   "width_mm": 31.4,
+   "covered_side": -1
+  },
+  {
+   "island": 77,
+   "region": 92,
+   "texels": 53311,
+   "length_mm": 211.0,
+   "width_mm": 31.1,
+   "covered_side": -1
+  },
+  {
+   "island": 79,
+   "region": 92,
+   "texels": 59185,
+   "length_mm": 234.3,
+   "width_mm": 31.1,
+   "covered_side": 1
+  },
+  {
+   "island": 81,
+   "region": 92,
+   "texels": 33499,
+   "length_mm": 246.3,
+   "width_mm": 26.8,
+   "covered_side": -1
+  },
+  {
+   "island": 85,
+   "region": 93,
+   "texels": 22800,
+   "length_mm": 267.8,
+   "width_mm": 10.2,
+   "covered_side": 1
+  },
+  {
+   "island": 87,
+   "region": 94,
+   "texels": 16124,
+   "length_mm": 195.8,
+   "width_mm": 9.9,
+   "covered_side": -1
+  },
+  {
+   "island": 114,
+   "region": 99,
+   "texels": 21607,
+   "length_mm": 245.6,
+   "width_mm": 10.6,
+   "covered_side": 0
+  }
+ ],
+ "clear_block_px": {
+  "x": 1680,
+  "y_from_bottom": 1856,
+  "size": 128
+ }
+}

@@ -1,0 +1,106 @@
+{
+ "look": "c",
+ "look_mm": {
+  "strap_t": 5.5,
+  "bevel": [
+   2.0,
+   1.8
+  ],
+  "frame_t": 6.0,
+  "bar": 4.5,
+  "chamfer": 1.7,
+  "prong": 1.6
+ },
+ "straps": {
+  "S1": {
+   "width_mm": 34.0,
+   "tilt_deg": 0.0,
+   "length_cm": 27.2,
+   "stations": 61,
+   "lift_mm": 0.55,
+   "front_h": 323.0,
+   "buckle_h": 323.0,
+   "buckle_y_mm": -42.6,
+   "tail_end_y_mm": -86.1,
+   "inner_end_y_mm": -97.6,
+   "tail_past_frame_mm": 25.3
+  },
+  "S2": {
+   "width_mm": 33.0,
+   "tilt_deg": 0.0,
+   "length_cm": 24.8,
+   "stations": 56,
+   "lift_mm": 0.25,
+   "front_h": 256.0,
+   "buckle_h": 256.0,
+   "buckle_y_mm": -42.9,
+   "tail_end_y_mm": -87.5,
+   "inner_end_y_mm": -89.5,
+   "tail_past_frame_mm": 26.0
+  },
+  "S3": {
+   "width_mm": 32.0,
+   "tilt_deg": 0.0,
+   "length_cm": 22.5,
+   "stations": 51,
+   "lift_mm": 0.25,
+   "front_h": 189.0,
+   "buckle_h": 189.0,
+   "buckle_y_mm": -42.8,
+   "tail_end_y_mm": -88.0,
+   "inner_end_y_mm": -86.4,
+   "tail_past_frame_mm": 25.3
+  },
+  "S4": {
+   "width_mm": 32.0,
+   "tilt_deg": 23.0,
+   "length_cm": 18.3,
+   "stations": 42,
+   "lift_mm": 0.4,
+   "front_h": 122.0,
+   "buckle_h": 97.3,
+   "buckle_y_mm": -27.1,
+   "tail_end_y_mm": -76.1,
+   "inner_end_y_mm": 4.3,
+   "tail_past_frame_mm": 29.3
+  }
+ },
+ "buckles": {
+  "S1": {
+   "bend_radius_mm": 416.0,
+   "back_over_strap_top_mm": 1.28,
+   "front_over_strap_top_mm": 7.28
+  },
+  "S2": {
+   "bend_radius_mm": 315.9,
+   "back_over_strap_top_mm": 1.23,
+   "front_over_strap_top_mm": 7.23
+  },
+  "S3": {
+   "bend_radius_mm": 139.4,
+   "back_over_strap_top_mm": 0.99,
+   "front_over_strap_top_mm": 6.99
+  },
+  "S4": {
+   "bend_radius_mm": 80.1,
+   "back_over_strap_top_mm": 1.12,
+   "front_over_strap_top_mm": 7.12
+  }
+ },
+ "tris": {
+  "MP_BootStraps": 6784,
+  "MP_BootBuckles": 4480
+ },
+ "total_tris_with_shell": 44578,
+ "crossings_self": {
+  "MP_BootUpper": 0,
+  "MP_BootSole": 0,
+  "MP_BootStraps": 0,
+  "MP_BootBuckles": 0
+ },
+ "crossings_pairs": {},
+ "crossing_body": {
+  "MP_BootStraps": 0,
+  "MP_BootBuckles": 0
+ }
+}

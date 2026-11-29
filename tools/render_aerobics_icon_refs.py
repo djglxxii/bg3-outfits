@@ -1,7 +1,7 @@
 """Aerobics Instructor Outfit: item-alone reference renders for the inventory icon art. Never saves.
 
   blender.cmd --background reference/game/workbench/aerobics.blend --python-exit-code 1
-      --python tools/render_aerobics_icon_refs.py -- [--item=leotard|footwear|sweatbands] [--size=1024]
+      --python tools/render_aerobics_icon_refs.py -- [--item=leotard|footwear|sweatbands|headband|wristbands] [--size=1024]
       [--samples=96] [--out=<dir>]
 
 Each item is rendered on its own (no body) with iconref.py, textured with its stage-6 preview maps (the dye-mixed
@@ -41,10 +41,15 @@ ITEMS = {
                   "AER_SneakerLaces", "AER_SneakerTongue", "AER_LegWarmer"], (0.75, 1.0, 0.45)),
     "sweatbands": ("aerobics-sweatbands", "build-aerobics-sweatbands-tex", ["AER_Headband", "AER_Wristband"],
                    (0.45, 1.0, 1.1)),
+    # the same pieces as items of their own (2026-11-29): the headband as in the set, the wristbands side by side
+    "headband": ("aerobics-headband", "build-aerobics-sweatbands-tex", ["AER_Headband"], (0.45, 1.0, 1.1)),
+    "wristbands": ("aerobics-wristbands", "build-aerobics-sweatbands-tex", ["AER_Wristband"], (0.45, 1.0, 0.7)),
 }
 # the wristbands in front of the headband [mine]: (side, x, y) of each band's base centre, m, from the headband's
 # centre on the table, clear of its front edge; the forearm's elbow end down
 SET_LAYOUT = (("L", -0.045, 0.175), ("R", 0.050, 0.150))
+# the wristbands on their own: the set's two places, centred [mine]
+PAIR_LAYOUT = (("L", -0.0475, 0.0125), ("R", 0.0475, -0.0125))
 
 rig = bpy.data.objects["Armature"]
 
@@ -56,8 +61,8 @@ def stand(obj, x, y):
     ir.move([obj], Matrix.Translation(Vector((x, y, 0)) - base))
 
 
-def sweatband_set():
-    """The headband level on the table and the two wristbands upright in front of it."""
+def headband():
+    """The headband level on the table."""
     hb = ir.still(bpy.data.objects["AER_Headband"])
     P = ir.points([hb])
     # worn, its front sits higher than its back (the forehead line); level it on the table, turned whole about x
@@ -66,8 +71,13 @@ def sweatband_set():
     ir.move([hb], Matrix.Rotation(-float(tilt), 4, "X"))
     stand(hb, 0, 0)
     print("OUT headband levelled by", round(float(np.degrees(tilt)), 1), "deg")
-    out = [hb]
-    for side, x, y in SET_LAYOUT:
+    return hb
+
+
+def wristbands(layout):
+    """The two wristbands upright, the forearm's elbow end down, at `layout`'s (side, x, y)."""
+    out = []
+    for side, x, y in layout:
         wb = ir.still(bpy.data.objects["AER_Wristband"],
                       keep=(lambda c: c.x > 0) if side == "L" else (lambda c: c.x < 0))
         wrist = rig.matrix_world @ rig.data.bones[f"Wrist_{side}"].head_local
@@ -80,11 +90,19 @@ def sweatband_set():
     return out
 
 
+def sweatband_set():
+    """The headband level on the table and the two wristbands upright in front of it."""
+    return [headband()] + wristbands(SET_LAYOUT)
+
+
+ARRANGE = {"sweatbands": sweatband_set, "headband": lambda: [headband()], "wristbands": lambda: wristbands(PAIR_LAYOUT)}
+
+
 cam = ir.setup(int(OPTS.get("size", 1024)), int(OPTS.get("samples", 96)))
 for key, (slug, cache, names, direction) in ITEMS.items():
     if OPTS.get("item") not in (None, key):
         continue
-    objs = sweatband_set() if key == "sweatbands" else [ir.still(bpy.data.objects[n]) for n in names]
+    objs = ARRANGE[key]() if key in ARRANGE else [ir.still(bpy.data.objects[n]) for n in names]
     ir.paint(objs, ir.preview_material(f"AER_IconRef_{key}", ROOT / "reference/game/workbench" / cache,
                                        pm=ROOT / "projects" / slug / "art/textures/PM.png"))
     out = (Path(OPTS["out"]).resolve() / f"icon-{key}.png" if "out" in OPTS

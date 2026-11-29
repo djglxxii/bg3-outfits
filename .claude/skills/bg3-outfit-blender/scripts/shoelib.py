@@ -12,12 +12,16 @@ that line), which panels are drawn in. Flat laces settle on the surface (lace_pa
 A heel (the Sock Hop Mary Janes, tools/create_sock_hop_shoes.py) is built in the frame its profile was drawn in (tilt),
 its opening cut along a field (clip_field, rim_loop) and bound with a rolled edge and a facing (rolled_edge), on a
 platform sole (platform_profile for build_sole) and a block heel seated under it (build_heel).
+A boot whose shaft is drawn (the Mosh Pit Buckle Boots, tools/create_mosh_pit_boots.py) passes its own convex sections
+(Solid(hulls=...)); a lugged tread (from Dorothy's boots) is lug_pattern for build_sole(lugs=...), its profile called
+with g=1 in a groove.
 
   import shoelib as sl
   sl.configure(REGIONS=..., ZI_CTRL=..., ...)      # every name in SETTINGS; those with a default may be left out
-  solid = sl.Solid(leg_tree)                       # a BVH of one bare leg (x > 0)
+  solid = sl.Solid(leg_tree)                       # a BVH of one bare leg (x > 0); hulls=[polygon per SHAFT_Z] instead
   uv, uf, ut, rows, spine, info = sl.build_upper(solid)
   sole, outline, info, landmarks = sl.build_sole(solid, uv, uf, profile, bands, edge_out)
+  # lugged: build_sole(..., lugs=(sl.lug_pattern(pitch, land, wall), (y0, y1) left flat, depth))
 
 Only the left shoe is built; meshlib.pair mirrors it. Faces +y, x > 0 is the body's left, metres.
 """
@@ -76,20 +80,29 @@ class Solid:
     """The upper as a signed field: the shaft from the bare leg's convex sections, the foot box, their smooth
     union, open below the cupsole line."""
 
-    def __init__(self, leg_tree):
+    def __init__(self, leg_tree, hulls=None):
+        """The shaft's section at each SHAFT_Z is the bare leg's convex section (rays from inside it), or, with `hulls`,
+        the given convex polygons [(x, y), ...], one per SHAFT_Z: a shaft drawn larger than the leg in some directions
+        than others (the Mosh Pit boots stand 2 cm off the shin and 0.7 cm off its sides; SHAFT_OFF then adds to it)."""
         LEG = leg_tree
         self.c, self.r = [], []
-        for z in SHAFT_Z:
-            o = (0.096, -0.056)
-            for _ in range(2):
-                pts = []
-                for k in range(ANG):
-                    a = math.tau * k / ANG
-                    hit, _, _, _ = LEG.ray_cast(Vector((o[0], o[1], z)), Vector((math.cos(a), math.sin(a), 0.0)), 0.2)
-                    if hit is not None:
-                        pts.append((round(hit.x, 6), round(hit.y, 6)))
-                hull = ml.hull2d(pts)
+        if hulls is not None:
+            assert len(hulls) == len(SHAFT_Z), f"{len(hulls)} hulls for {len(SHAFT_Z)} shaft heights"
+        for i, z in enumerate(SHAFT_Z):
+            if hulls is not None:
+                hull = ml.hull2d([tuple(p) for p in hulls[i]])
                 o = ml.poly_centroid(hull)
+            else:
+                o = (0.096, -0.056)
+                for _ in range(2):
+                    pts = []
+                    for k in range(ANG):
+                        a = math.tau * k / ANG
+                        hit, _, _, _ = LEG.ray_cast(Vector((o[0], o[1], z)), Vector((math.cos(a), math.sin(a), 0.0)), 0.2)
+                        if hit is not None:
+                            pts.append((round(hit.x, 6), round(hit.y, 6)))
+                    hull = ml.hull2d(pts)
+                    o = ml.poly_centroid(hull)
             self.c.append(o)
             self.r.append([ml.ray_poly(o, (math.cos(math.tau * k / ANG), math.sin(math.tau * k / ANG)), hull,
                                        far=False) for k in range(ANG)])
@@ -702,13 +715,40 @@ def sd_polygon(u, v, poly):
 
 
 def rounded(poly, passes=3):
-    """A closed polygon with its corners cut (Chaikin)."""
+    """A closed polygon with its corners cut (Chaikin). For densely keyed outlines: each pass cuts a quarter of every
+    edge off its corners, so on a coarse polygon (a pocket's five corners) it eats whole centimetres; use filleted."""
     for _ in range(passes):
         out = []
         for (x0, y0), (x1, y1) in zip(poly, poly[1:] + poly[:1]):
             out += [(0.75 * x0 + 0.25 * x1, 0.75 * y0 + 0.25 * y1), (0.25 * x0 + 0.75 * x1, 0.25 * y0 + 0.75 * y1)]
         poly = out
     return poly
+
+
+def filleted(poly, r, steps=4):
+    """A closed polygon with each corner rounded to radius r (the polygon's units), its outline otherwise kept: the
+    arc meets both edges, and the radius shrinks where an edge is too short to hold it (half of each edge at most).
+    A float r rounds every corner; a list gives one radius per corner."""
+    n, out = len(poly), []
+    rs = r if isinstance(r, (list, tuple)) else [r] * n
+    for i in range(n):
+        (px, py), (ax, ay), (bx, by) = poly[i], poly[i - 1], poly[(i + 1) % n]
+        la, lb = math.hypot(ax - px, ay - py), math.hypot(bx - px, by - py)
+        ux, uy, vx, vy = (ax - px) / la, (ay - py) / la, (bx - px) / lb, (by - py) / lb
+        half = math.acos(max(-1.0, min(1.0, ux * vx + uy * vy))) / 2
+        if rs[i] <= 0 or half > math.radians(89.5):
+            out.append((px, py))
+            continue
+        t = min(rs[i] / math.tan(half), la / 2, lb / 2)
+        rr = t * math.tan(half)
+        bxs, bys = ux + vx, uy + vy
+        bl = math.hypot(bxs, bys)
+        cx, cy = px + bxs / bl * rr / math.sin(half), py + bys / bl * rr / math.sin(half)
+        a0 = math.atan2(py + uy * t - cy, px + ux * t - cx)
+        a1 = math.atan2(py + vy * t - cy, px + vx * t - cx)
+        da = (a1 - a0 + math.pi) % (2 * math.pi) - math.pi
+        out += [(cx + rr * math.cos(a0 + da * k / steps), cy + rr * math.sin(a0 + da * k / steps)) for k in range(steps + 1)]
+    return out
 
 
 def pull_to_line(vs, fs, g, normal, locked, near=0.2):
@@ -907,38 +947,73 @@ def edge_sag(V, F):
     return sag
 
 
-def build_sole(solid, upper_v, upper_f, sole_profile, bands, EDGE_OUT, extra_y=(), ref_span=4):
+def lug_pattern(pitch, land, wall):
+    """Stations for a lugged sole (build_sole's `lugs`): from u0 to u1, both on a land, whole lug pitches, each a land
+    (three samples), a wall, a groove floor (two samples, flag 1) and a wall; a pitch is stretched to fit. Dorothy's
+    combat boots (21 mm pitch, 16 land, 1.5 wall; tools/create_dorothy_boots.py, which keeps its own copy)."""
+    def pattern(u0, u1):
+        n = max(1, round((u1 - u0) / pitch))
+        p = (u1 - u0) / n
+        k = p / pitch
+        ld, wl = land * k, wall * k
+        out = []
+        for i in range(n):
+            b = u0 + p * i
+            out += [(b, 0), (b + ld / 2, 0), (b + ld, 0), (b + ld + wl, 1), (b + p - wl, 1)]
+        out.append((u1, 0))
+        return out
+    return pattern
+
+
+def build_sole(solid, upper_v, upper_f, sole_profile, bands, EDGE_OUT, extra_y=(), ref_span=4, lugs=None):
     """Sweep sole_profile(px, py, nx, ny, top, s, L) -> points, round the upper's footprint; `bands` names the region of
     each span, EDGE_OUT is the index of the profile's outermost point. extra_y adds stations along the straight sides (for
-    notches), ref_span is a span of the sidewall, whose outward side sets the winding."""
+    notches), ref_span is a span of the sidewall, whose outward side sets the winding.
+
+    lugs=(pattern, flat, depth) makes a lugged sole, as Dorothy's boots: pattern(u0, u1) -> [(u, flag)] (lug_pattern)
+    places the stations along the sides (u = y) and round the toe and heel (u = arc length), flag 1 on a groove's floor;
+    no lugs between flat=(y0, y1) (an arch notch; a station every mm); the underside's grooves are `depth` deep, so lug
+    bars run straight across it. The profile is then called with g=flag, and extra_y is not used."""
     ol = Outline(smooth_closed(footprint(solid, OVER_T), 2))
     sag = edge_sag(upper_v, upper_f)
     top = lambda y: z_i(y) - SOLE_GAP - sag
     ys = [p[1] for p in ol.p]
     y_h, y_t = min(ys) + HEEL_ARC, max(ys) - TOE_ARC
-    n = max(2, round((y_t - y_h) / SOLE_STEP)) + 1
-    st = [y_h + (y_t - y_h) * i / (n - 1) for i in range(n)]
-    if extra_y:
-        ex = sorted(y for y in extra_y if y_h < y < y_t)
-        st = sorted([y for i, y in enumerate(st) if i in (0, n - 1) or min(abs(y - e) for e in ex) > 0.35 * (st[1] - st[0])] + ex)
+    if lugs:
+        pattern, flat, depth = lugs
+        stg = (pattern(y_h, flat[0])[:-1] + [(float(y), 0) for y in np.arange(flat[0], flat[1] - 1e-9, 0.001)]
+               + pattern(flat[1], y_t))
+        st, gs = [y for y, _ in stg], [g for _, g in stg]
         n = len(st)
+    else:
+        depth = 0.0
+        n = max(2, round((y_t - y_h) / SOLE_STEP)) + 1
+        st = [y_h + (y_t - y_h) * i / (n - 1) for i in range(n)]
+        if extra_y:
+            ex = sorted(y for y in extra_y if y_h < y < y_t)
+            st = sorted([y for i, y in enumerate(st) if i in (0, n - 1) or min(abs(y - e) for e in ex) > 0.35 * (st[1] - st[0])] + ex)
+            n = len(st)
+        gs = [0] * n
     sA = [ol.cross(y, 1) for y in st]
     sB = [ol.cross(y, -1) for y in st]
 
     def arc(s0, s1):
         D = (s1 - s0) % ol.L
+        if lugs:
+            return [((s0 + u) % ol.L, g) for u, g in pattern(0.0, D)[1:-1]]
         m = max(2, round(D / ARC_STEP))
-        return [(s0 + D * i / m) % ol.L for i in range(1, m)]
+        return [((s0 + D * i / m) % ol.L, 0) for i in range(1, m)]
     toe, heel = arc(sA[-1], sB[-1]), arc(sB[0], sA[0])
-    ring = sA + toe + list(reversed(sB)) + heel
+    ring = ([(s, g) for s, g in zip(sA, gs)] + toe + [(s, g) for s, g in zip(reversed(sB), reversed(gs))] + heel)
     iA = list(range(n))
     iB = [n + len(toe) + (n - 1 - i) for i in range(n)]
     i_toe = list(range(n, n + len(toe)))
     i_heel = list(range(2 * n + len(toe), len(ring)))
     V = []
-    for s in ring:
+    for s, g in ring:
         (px, py), (nx, ny) = ol.at(s)
-        V += sole_profile(px, py, nx, ny, top, s, ol.L)
+        V += sole_profile(px, py, nx, ny, top, s, ol.L, g=g) if lugs else sole_profile(px, py, nx, ny, top, s, ol.L)
+    ring = [s for s, _ in ring]
     K = len(V) // len(ring)
     R = len(ring)
     assert K - 1 == len(bands), "bands does not match sole_profile"
@@ -958,6 +1033,8 @@ def build_sole(solid, upper_v, upper_f, sole_profile, bands, EDGE_OUT, extra_y=(
             for j in range(1, ACROSS):
                 p = V[a].lerp(V[b], j / ACROSS)
                 p.z = z_fn(p.y)
+                if down and gs[i]:                       # a lug groove's floor runs across the underside
+                    p.z += depth
                 row.append(len(V))
                 V.append(p)
             rows.append(row + [b])
@@ -1345,3 +1422,238 @@ def flat_tube(sts):
             F.append(ml.orient(V, (s * LACE_SIDES + k, s * LACE_SIDES + (k + 1) % LACE_SIDES, apex),
                                sts[s]["along"] * sign))
     return V, F
+
+
+# ------------------------------------------------------------------------------------- panels laid on a garment shell
+# Moved from tools/create_y2k_trims.py (2026-11-27), where they made the Y2K jeans' fly and patch pockets, for the Mosh
+# Pit cutoffs' pocket edges, fly, yoke and patch pockets (references/modelling.md, "Panels cut from the shell").
+
+def dist_polyline(u, v, pts):
+    """Distance from (u, v) to an open polyline [(u, v), ...]."""
+    d = 1e18
+    for (x0, y0), (x1, y1) in zip(pts[:-1], pts[1:]):
+        ex, ey, wx, wy = x1 - x0, y1 - y0, u - x0, v - y0
+        k = max(0.0, min(1.0, (wx * ex + wy * ey) / max(ex * ex + ey * ey, 1e-18)))
+        d = min(d, (wx - ex * k) ** 2 + (wy - ey * k) ** 2)
+    return math.sqrt(d)
+
+
+def subdivide_faces(vs, fs):
+    """Every face split into quads round its centre and its edges' midpoints (positions linear)."""
+    vs = list(vs)
+    mid, out = {}, []
+
+    def m(a, b):
+        key = (min(a, b), max(a, b))
+        if key not in mid:
+            mid[key] = len(vs)
+            vs.append((vs[a] + vs[b]) / 2)
+        return mid[key]
+    for f in fs:
+        c = len(vs)
+        vs.append(sum((vs[i] for i in f), Vector()) / len(f))
+        for k in range(len(f)):
+            a, b, z = f[k], f[(k + 1) % len(f)], f[k - 1]
+            out.append((a, m(a, b), c, m(z, a)))
+    return vs, out
+
+
+def ngon_quads(f, P):
+    """An n-gon cut into quads and triangles at its flattest corners, so that a mirrored copy splits the same way."""
+    out = []
+    f = list(f)
+    while len(f) > 4:
+        best = None
+        for k in range(len(f)):
+            a, b, c = (P[f[(k + i) % len(f)]] for i in range(3))
+            u, v = (a - b).normalized(), (c - b).normalized()
+            area = (a - b).cross(c - b).length
+            if area > 1e-9 and (best is None or u.dot(v) < best[0]):
+                best = (u.dot(v), k)
+        k = best[1]
+        n = len(f)
+        out.append((f[(k - 1) % n], f[k], f[(k + 1) % n], f[(k + 2) % n]))
+        f = [f[i] for i in range(n) if i not in (k, (k + 1) % n)]
+    return out + [tuple(f)]
+
+
+class ShellPanels:
+    """Panels cut from copies of a garment shell's own faces (patch pockets, a fly, flaps, raised seam edges), laid
+    `lift` plus their height over it, with walls of their own vertices so every edge renders hard.
+
+    V, F: the shell in world space (only the faces panels may be cut from: leave turned-in facings out). VN: its smooth
+    vertex normals, computed from F when None. centre_x: vertices on x = 0 keep normals in that plane (a shell built in
+    halves)."""
+
+    def __init__(self, V, F, VN=None, centre_x=True):
+        self.V = [Vector(v) for v in V]
+        self.F = [tuple(f) for f in F]
+        if VN is None:
+            # Summed per position: a shell built in parts has its seams' vertices doubled, and each copy's one-sided
+            # normal would move smooth_point's points apart there.
+            key = [(round(v.x, 6), round(v.y, 6), round(v.z, 6)) for v in self.V]
+            acc = {}
+            for f in self.F:
+                n = ml.newell(self.V, list(f))
+                for i in f:
+                    acc[key[i]] = acc.get(key[i], Vector()) + n
+            VN = [acc.get(k, Vector((0.0, 0.0, 1.0))).copy() for k in key]
+            if centre_x:
+                for i, v in enumerate(self.V):
+                    if abs(v.x) < 1e-6:
+                        VN[i].x = 0.0
+            VN = [n.normalized() for n in VN]
+        self.VN = [Vector(n) for n in VN]
+        self.centre_x = centre_x
+        self.tree, self.owner = ml.tree_any(self.V, self.F)
+        self.tris, _ = ml.any_tris(self.F)
+
+    def smooth_point(self, p, alpha=0.75):
+        """p, a point on the shell's flat faces, moved onto the smooth surface its normals describe (Phong tessellation,
+        the corners' tangent planes blended with the face's own bilinear or barycentric weights). Whole faces copied
+        from a 1 cm shell are flat, and a panel cut finer than them shows each one as a facet once lit (a diamond
+        pattern on the Mosh Pit back pockets, 2026-11-27). Every point of a face moves by the same smooth field, and
+        points on an edge depend only on its two corners, so neighbours agree."""
+        loc, _, k, _ = self.tree.find_nearest(p)
+        f = self.F[self.owner[k]]
+        C = [self.V[i] for i in f]
+        if len(f) == 4:
+            u = v = 0.5
+            for _ in range(6):                                  # inverse bilinear by Gauss-Newton
+                B = C[0] * ((1 - u) * (1 - v)) + C[1] * (u * (1 - v)) + C[2] * (u * v) + C[3] * ((1 - u) * v)
+                du = (C[1] - C[0]) * (1 - v) + (C[2] - C[3]) * v
+                dv = (C[3] - C[0]) * (1 - u) + (C[2] - C[1]) * u
+                r = loc - B
+                a11, a12, a22 = du.dot(du), du.dot(dv), dv.dot(dv)
+                det = a11 * a22 - a12 * a12
+                if abs(det) < 1e-24:
+                    break
+                b1, b2 = du.dot(r), dv.dot(r)
+                u += (a22 * b1 - a12 * b2) / det
+                v += (a11 * b2 - a12 * b1) / det
+            u, v = min(1.0, max(0.0, u)), min(1.0, max(0.0, v))
+            w = [(1 - u) * (1 - v), u * (1 - v), u * v, (1 - u) * v]
+        elif len(f) == 3:
+            v0, v1, v2 = C[1] - C[0], C[2] - C[0], loc - C[0]
+            d00, d01, d11, d20, d21 = v0.dot(v0), v0.dot(v1), v1.dot(v1), v2.dot(v0), v2.dot(v1)
+            den = d00 * d11 - d01 * d01
+            if abs(den) < 1e-24:
+                return p
+            w1, w2 = (d11 * d20 - d01 * d21) / den, (d00 * d21 - d01 * d20) / den
+            w = [1 - w1 - w2, w1, w2]
+        else:
+            return p
+        N = [self.VN[i] for i in f]
+        proj = sum(((p - n * (p - c).dot(n)) * wi for c, n, wi in zip(C, N, w)), Vector())
+        q = p * (1 - alpha) + proj * alpha
+        if self.centre_x and abs(p.x) < 1e-6:
+            q.x = 0.0
+        return q
+
+    def normal_at(self, p):
+        """The shell's interpolated smooth normal at its point nearest p."""
+        loc, _, k, _ = self.tree.find_nearest(p)
+        a, b, c = self.tris[k]
+        A, B, C = self.V[a], self.V[b], self.V[c]
+        v0, v1, v2 = B - A, C - A, loc - A
+        d00, d01, d11, d20, d21 = v0.dot(v0), v0.dot(v1), v1.dot(v1), v2.dot(v0), v2.dot(v1)
+        den = d00 * d11 - d01 * d01
+        if abs(den) < 1e-18:
+            return self.VN[a]
+        w1, w2 = (d11 * d20 - d01 * d21) / den, (d00 * d21 - d01 * d20) / den
+        n = self.VN[a] * (1 - w1 - w2) + self.VN[b] * w1 + self.VN[c] * w2
+        if self.centre_x and abs(p.x) < 1e-6:
+            n.x = 0.0
+        return n.normalized()
+
+    def onto(self, p, g):
+        """p moved along the shell onto the field's zero line."""
+        for _ in range(2):
+            n = self.normal_at(p)
+            a = n.orthogonal().normalized()
+            b = n.cross(a)
+            e = 0.4 * MM
+            grad = a * ((g(p + a * e) - g(p - a * e)) / (2 * e)) + b * ((g(p + b * e) - g(p - b * e)) / (2 * e))
+            if grad.length < 0.2:
+                return p
+            p = p - grad * (g(p) / grad.length_squared)
+        return p
+
+    def panel(self, gs, near, height, tag, tag_wall, subdiv=1, lift=ml.LIFT, phong=0.75, min_edge=0.2 * MM):
+        """The part of the shell inside every field of gs (<= 0), laid `lift` + height(p) over it, with walls down to
+        lift. near(p) picks the shell faces to copy (any vertex near). Cutting one field after another keeps the corners
+        where two of them meet sharp. phong: how far the cut panel's points then move onto the smooth surface
+        (smooth_point); 0 leaves them on the flat faces, as Y2K's trims were built. min_edge: outline edges shorter
+        than this are closed up first; where two cuts cross a face close to each other they leave a sliver whose two
+        walls, stood on different normals, cross (the Mosh Pit scoop edges' ends, 2026-11-27). Returns a meshlib Part."""
+        fs = [f for f in self.F if any(near(self.V[i]) for i in f)]
+        used = sorted({i for f in fs for i in f})
+        re = {i: k for k, i in enumerate(used)}
+        vs, fs = [self.V[i].copy() for i in used], [tuple(re[i] for i in f) for f in fs]
+        for _ in range(subdiv):
+            vs, fs = subdivide_faces(vs, fs)
+        for g in gs:
+            vs, fs, _, ins = split_field(vs, fs, [0] * len(fs), g)
+            fs = [f for f, i in zip(fs, ins) if i]
+        keep = fs
+        used = sorted({i for f in keep for i in f})
+        re = {i: k for k, i in enumerate(used)}
+        P = [vs[i].copy() for i in used]
+        count = {}
+        for f in keep:
+            for a, b in zip(f, f[1:] + f[:1]):
+                count[(min(a, b), max(a, b))] = count.get((min(a, b), max(a, b)), 0) + 1
+        for i in {i for e, n in count.items() if n == 1 for i in e}:     # the cut's small snaps, put back on the line
+            p = P[re[i]]
+            if abs(p.x) > 1e-6:
+                for _ in range(2):
+                    for g in gs:
+                        if abs(g(p)) < 0.9 * MM:
+                            p = self.onto(p, g)
+                P[re[i]] = p
+        if phong:
+            P = [self.smooth_point(p, phong) for p in P]
+        keep = [tuple(re[i] for i in f) for f in keep]
+        if min_edge:
+            root = list(range(len(P)))
+
+            def find(i):
+                while root[i] != i:
+                    root[i] = root[root[i]]
+                    i = root[i]
+                return i
+            for (a, b), n in count.items():
+                ra, rb = find(re[a]), find(re[b])
+                if n == 1 and ra != rb and (P[ra] - P[rb]).length < min_edge:
+                    P[ra] = (P[ra] + P[rb]) / 2
+                    root[rb] = ra
+            out = []
+            for f in keep:
+                g = []
+                for i in f:
+                    i = find(i)
+                    if not g or g[-1] != i:
+                        g.append(i)
+                if len(g) > 1 and g[0] == g[-1]:
+                    g.pop()
+                if len(set(g)) >= 3:
+                    out.append(tuple(g))
+            keep = out
+        N = [self.normal_at(p) for p in P]
+        top = [p + n * (lift + height(p)) for p, n in zip(P, N)]
+        low = [p + n * lift for p, n in zip(P, N)]
+        keep = [q for f in keep for q in ngon_quads(f, top)]
+        part = ml.Part()
+        part.add(top, keep, [tag] * len(keep))
+        edges = {}
+        for fi, f in enumerate(keep):
+            for a, b in zip(f, f[1:] + f[:1]):
+                edges.setdefault((min(a, b), max(a, b)), []).append((fi, a, b))
+        for (_, _), lst in edges.items():
+            if len(lst) == 1:
+                fi, a, b = lst[0]
+                cen = sum((top[i] for i in keep[fi]), Vector()) / len(keep[fi])
+                base = part.add([low[a], low[b], top[b], top[a]], [], [])
+                part.faces.append(ml.orient(part.verts, (base, base + 1, base + 2, base + 3), (top[a] + top[b]) / 2 - cen))
+                part.tags.append(tag_wall)
+        return part

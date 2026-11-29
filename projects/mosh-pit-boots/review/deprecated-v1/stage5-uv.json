@@ -1,0 +1,266 @@
+{
+ "size": 4096,
+ "margin_px": 16,
+ "density_relative": {
+  "leather": 1.0,
+  "strap": 1.0,
+  "lining": 0.5,
+  "sole": 1.0,
+  "tread": 0.4,
+  "metal": 0.6,
+  "hidden": 0.1
+ },
+ "pieces": {
+  "MP_BootUpper": {
+   "split": 4035,
+   "facing_faces": 64,
+   "rim_edges": 64,
+   "facing_cut_edges": 1,
+   "facing_cut_x_mm": [
+    95.7,
+    95.7
+   ],
+   "back_cut_edges": 36,
+   "back_cut_x_mm": [
+    95.7,
+    98.4
+   ],
+   "not_discs": 0,
+   "seam_edges": 101,
+   "straightened": [
+    {
+     "region": 61,
+     "rows": 1,
+     "columns": 64,
+     "length_mm": 417,
+     "width_mm": 20.5,
+     "along_ratio": [
+      1.011,
+      1.011
+     ]
+    }
+   ],
+   "islands": 2,
+   "smart_faces": 0,
+   "right_interpolated_faces": 0
+  },
+  "MP_BootSole": {
+   "split": 4368,
+   "ring_stations": 244,
+   "side_faces": 2684,
+   "heel_station": 230,
+   "toe_station": 108,
+   "heel_y_mm": -117.3,
+   "toe_y_mm": 165.0,
+   "extra_cuts": 0,
+   "not_discs": 0,
+   "seam_edges": 510,
+   "islands": 4,
+   "smart_faces": 0,
+   "right_interpolated_faces": 0
+  },
+  "MP_BootStraps": {
+   "split": 1696,
+   "components": 20,
+   "seam_edges": 0,
+   "straightened": [
+    {
+     "region": 66,
+     "rows": 60,
+     "columns": 6,
+     "length_mm": 294,
+     "width_mm": 35.7,
+     "along_ratio": [
+      0.978,
+      1.031
+     ]
+    },
+    {
+     "region": 66,
+     "rows": 60,
+     "columns": 1,
+     "length_mm": 272,
+     "width_mm": 3.7,
+     "along_ratio": [
+      1.028,
+      1.028
+     ]
+    },
+    {
+     "region": 66,
+     "rows": 60,
+     "columns": 1,
+     "length_mm": 290,
+     "width_mm": 3.7,
+     "along_ratio": [
+      1.026,
+      1.026
+     ]
+    },
+    {
+     "region": 66,
+     "rows": 55,
+     "columns": 6,
+     "length_mm": 271,
+     "width_mm": 34.6,
+     "along_ratio": [
+      0.982,
+      1.027
+     ]
+    },
+    {
+     "region": 66,
+     "rows": 55,
+     "columns": 1,
+     "length_mm": 250,
+     "width_mm": 3.7,
+     "along_ratio": [
+      1.031,
+      1.031
+     ]
+    },
+    {
+     "region": 66,
+     "rows": 55,
+     "columns": 1,
+     "length_mm": 264,
+     "width_mm": 3.7,
+     "along_ratio": [
+      1.03,
+      1.03
+     ]
+    },
+    {
+     "region": 66,
+     "rows": 50,
+     "columns": 6,
+     "length_mm": 249,
+     "width_mm": 33.6,
+     "along_ratio": [
+      0.976,
+      1.036
+     ]
+    },
+    {
+     "region": 66,
+     "rows": 50,
+     "columns": 1,
+     "length_mm": 226,
+     "width_mm": 3.7,
+     "along_ratio": [
+      1.036,
+      1.036
+     ]
+    },
+    {
+     "region": 66,
+     "rows": 50,
+     "columns": 1,
+     "length_mm": 243,
+     "width_mm": 3.7,
+     "along_ratio": [
+      1.034,
+      1.034
+     ]
+    },
+    {
+     "region": 66,
+     "rows": 41,
+     "columns": 6,
+     "length_mm": 197,
+     "width_mm": 35.8,
+     "along_ratio": [
+      0.909,
+      1.079
+     ]
+    },
+    {
+     "region": 66,
+     "rows": 41,
+     "columns": 1,
+     "length_mm": 207,
+     "width_mm": 3.7,
+     "along_ratio": [
+      1.021,
+      1.021
+     ]
+    },
+    {
+     "region": 66,
+     "rows": 41,
+     "columns": 1,
+     "length_mm": 174,
+     "width_mm": 3.7,
+     "along_ratio": [
+      1.024,
+      1.024
+     ]
+    }
+   ],
+   "islands": 20,
+   "smart_faces": 0,
+   "right_interpolated_faces": 0
+  },
+  "MP_BootBuckles": {
+   "split": 1152,
+   "components": 8,
+   "seam_edges": 0,
+   "islands": 64,
+   "smart_faces": 1152,
+   "right_interpolated_faces": 0
+  }
+ },
+ "groups": {
+  "lining": {
+   "area_cm2": 83.8,
+   "texels_per_m": 3481,
+   "face_density_p5": 0.99,
+   "face_density_p95": 1.12
+  },
+  "leather": {
+   "area_cm2": 1356.1,
+   "texels_per_m": 6963,
+   "face_density_p5": 0.92,
+   "face_density_p95": 1.13
+  },
+  "sole": {
+   "area_cm2": 286.3,
+   "texels_per_m": 6963,
+   "face_density_p5": 0.97,
+   "face_density_p95": 1.03
+  },
+  "hidden": {
+   "area_cm2": 236.7,
+   "texels_per_m": 696,
+   "face_density_p5": 1.0,
+   "face_density_p95": 1.0
+  },
+  "tread": {
+   "area_cm2": 387.3,
+   "texels_per_m": 2785,
+   "face_density_p5": 0.98,
+   "face_density_p95": 1.02
+  },
+  "strap": {
+   "area_cm2": 434.3,
+   "texels_per_m": 6963,
+   "face_density_p5": 0.97,
+   "face_density_p95": 1.03
+  },
+  "metal": {
+   "area_cm2": 91.9,
+   "texels_per_m": 4178,
+   "face_density_p5": 0.91,
+   "face_density_p95": 1.08
+  }
+ },
+ "fill_percent": 63.4,
+ "left_overlap_cells": 0,
+ "zero_area_faces": 0,
+ "flipped_faces_left": 0,
+ "flipped_triangles_left": 0,
+ "flipped_right": 0,
+ "loops_outside_0_1": 0,
+ "overlap_pairs": [],
+ "stretched_islands": []
+}

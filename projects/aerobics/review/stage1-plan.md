@@ -1159,3 +1159,75 @@ skill's `references/release.md` §3 and `docs/windows-workflow.md`, "Publish thr
   2. ~~Publish~~: published by the user 2026-11-23 as 1.0.0.23, mod.io ID 6549683. The uploaded pak was
      audited (the tested 1.0.0.22 content), backed up, and the profile entry raised (`docs/validation.md`).
   3. ~~The page on mod.io~~: done by the user 2026-11-23 ("The mod.io page is done"). The release is complete.
+
+## 26. The headband and the wristbands as items of their own (2026-11-29)
+
+The user: "It would be just two new items in the same pak ... that's all we're doing". Players can wear either
+piece without the other; the set stays as it is. All three use the Underwear slot, so a character wears one of them:
+the headband, the wristbands, or the set.
+
+- **Projects** (`python outfit.py new`, fresh UUIDs and handles): `aerobics-headband` ("Terry Headband",
+  `ARM_AerobicsHeadband`) and `aerobics-wristbands` ("Terry Wristbands", `ARM_AerobicsWristbands`). Both: HUM_F,
+  `kind` underwear, no `keep_parent_visuals` (as the set since 1.0.0.16, §21), loot `none`. Their material and four
+  maps are byte copies of the set's, since the pieces keep the set's UVs. Names [mine], offered and not changed.
+- **Text:** "A pale pink terry headband." and "Pale pink terry wristbands." The bag's description adds "with a
+  Terry Headband and Terry Wristbands to wear on their own". The bag's loot table draws all five.
+- **Export** (`tools/export_aerobics.py`): `headband` and `wristbands` export their piece from `AER_Sweatbands`
+  (`PART_OF`). The headband alone is all `Head_M`, which the builder refuses, so vertex 20 (inner face, back of the
+  head) takes 2/255 of `Neck_M`: at most 0.9 mm of stray in a 60° head turn (handbook, 2026-11-29). Triangles:
+  4,992 and 6,528, the set's 11,520 split. The export checks warn as the set's did (shared mirrored UVs, the tubes'
+  inner walls).
+- **Build 1.0.0.26** (Version64 36028797018963994): the templates match the set's apart from the icon, tieflings
+  included; the headband GR2 is skinned (flags 16, `Neck_M` and `Head_M`). The pak grew from 19.3 to 24.5 MB, the two
+  texture copies. Deployed 2026-11-29 with BG3 closed; the installed pak matches the build; the 1.0.0.25 Publish
+  Local pak is kept beside it as `.pak.pre-outfits`.
+- **Icons:** the items show the vanilla placeholder until the user's arrive. Reference renders are each project's
+  `review/icon-reference.png` (`tools/render_aerobics_icon_refs.py --item=headband|wristbands`); the brief's new
+  section is `projects/aerobics/icon-brief.md`, "Terry Headband and Terry Wristbands".
+- **To check in game:** both items are in a new bag, each draws alone (the headband moves with the head), and on a
+  tiefling. Untested: whether a bag already opened in a save gains the two items.
+- **In game on 1.0.0.26 (the user, 2026-11-29):** "It looks correct". Whether a bag opened before the update gains the
+  two items wasn't reported (listing review question 8).
+- **Icons:** the user's `TerryHeadband.png` and `TerryWristbands.png` arrived 2026-11-29: 1024 px RGBA, clear corners,
+  93% fill, no metadata; a ring and a pair of tubes in the set icon's style. In the next build.
+- **Listing** updated 2026-11-29 (the user: the release text, not the thumbnail): the two items in "What's in the
+  bag" and the Underwear-slot bullet, the hairstyle caveat dropped, an update note drafted
+  (`publishing/modio-listing.md`, "Next update"). The mod.io update waits for the user's word.
+
+## 27. The maker's badge on the back keeper (2026-11-29)
+
+The user: "let's update the rear of the belt to have the djgLXXII signature brand. We probably need to widen the
+plastic buckle thing to accomodate". The badge (`shared/badge`, `badge-natural20.png`) is 57 x 23.5 mm, its
+lettering 47 x 14.8; the keeper was 20 mm wide.
+
+- **Stage 3, trial (unsaved):** `tools/create_aerobics_belt.py` builds the keeper 60 mm wide [mine: the badge's 57 and
+  a little room], same height (it wraps the 25 mm band), 12 spans across, carried onto the belt's curve (the belt
+  falls 1.1 mm behind a straight line at 28 mm from the middle and 2.8 at 40, so a flat plate would stand off it).
+  Its outer face over the band is AER_Region 2, the badge's place: 58.8 x 24.3 mm flat. The ends are closed by quads:
+  one 30-sided cap fanned into chords through the bend and crossed the leotard 52 times. Belt and buckle unchanged
+  to the vertex; 0 crossings; slider-belt 0.22 mm, slider-leotard 0.34 (as before). 1,016 triangles (was 268).
+  Review: `stage3b-keeper-badge.png` (workbench tints; region 2 grey), `keeper-badge-finishes.png` (the badge to
+  scale on the face: A pressed in and a touch darker, as Sock Hop and Y2K; B printed in the leotard's pink, which
+  would follow its dye). The 1.0.0.26 belt report is kept as `stage3b-belt-1.0.0.26.json`.
+- **After approval:** save (backup first), re-skin (the keeper follows the belt and leotard per vertex, no change to
+  the script), the leotard's UVs with the face at about 10 texels/mm (Sock Hop's `--badge` move), the texture with
+  `texlib.decal`, export, build 1.0.0.27 with the new icons, install.
+- **Done, 2026-11-29 (the user: "go with A, save it and build it"):**
+  - Saved and re-skinned (backup `aerobics-pre-keeper-save.blend`); the pose check is clean apart from bend-back-24
+    (0.2 mm, inside the keeper's thickness) [measured], `stage4-leotard-poses-keeper.json`.
+  - UVs: `tools/uv_aerobics_keeper.py` lays out only the keeper, in room the other islands leave, and moves nothing
+    else (backup `aerobics-pre-keeper-uv.blend`). The face is one island in a new group "badge" at 10,000 texels/m
+    (603 x 249 px); the rest of the keeper is at the vinyl's 3,526. Gate clean: 0 overlaps, 0 flips, fill 45.2%
+    (was 41.3%). The 1.0.0.26 report is kept as `stage5-uv-1.0.0.26.json`.
+  - Texture: badge A on the face (`BADGE_` in `texture_aerobics_leotard.py`): pressed 0.17 mm, roughness +0.14,
+    the face's pebble at 0.15. **Darker 0.40, not Sock Hop's 0.20** [follows from A's preview]: A's preview drew the
+    letters at 0.79 of the face, and the game reads BM as linear, so 0.20 showed as 0.90 as built and the letters all
+    but vanished on the white; 0.40 shows as 0.79 [measured on the as-built preview albedo]. NM, PM and MSK are
+    unchanged on every texel of the leotard, belt and buckle; the BM changed only within 56 mm of the back middle,
+    the AO of the wider keeper [measured against the 1.0.0.26 maps, kept in
+    `reference/game/workbench/build-aerobics-tex-1.0.0.26/`]. Review: `stage6-keeper-badge.png` (as built, flipped
+    left to right as the game shows it).
+  - Export: the leotard item 10,759 vertices, 20,604 triangles (was 10,385 and 19,856).
+  - **1.0.0.27** built with the Terry Headband and Terry Wristbands icons (the user's art) and installed
+    2026-11-29 (pak sha256 `790a5e55…`, profile 1.0.0.27). The user, after the install: "That all looks great"
+    (2026-11-29). `docs/validation.md` has the record.

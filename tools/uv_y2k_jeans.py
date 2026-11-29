@@ -27,7 +27,6 @@ for the lettering (plan §19.2). Every other UV stays as it was packed. A full l
 import json
 import math
 import sys
-from collections import defaultdict
 from pathlib import Path
 
 GROUPS = ["denim", "bag", "hem_inside", "band_inside", "flap_inside", "patch", "metal", "suede", "white", "mesh", "tongue",
@@ -107,23 +106,6 @@ def split_spec(o):
         worst = max(worst, (Vector((-P[k].center.x, P[k].center.y, P[k].center.z)) - P[nl + k].center).length)
     assert worst < 0.003, f"{o.name}: mirrored centres up to {worst * 1000:.1f} mm apart"
     return nl
-
-
-def path_cost(co, pen):
-    return lambda v, u: (co[v] - co[u]).length * (1 + SEAM_PEN * pen(co[u]))
-
-
-def group_seams(laid, groups, tag, joined=()):
-    """Edges between faces of different groups, or of different regions not listed as one surface."""
-    laid_set = set(laid)
-    joined = {frozenset(p) for p in joined}
-    out = set()
-    for e in {e for f in laid for e in f.edges}:
-        lf = [f for f in e.link_faces if f in laid_set]
-        if len(lf) == 2 and (groups[lf[0].index] != groups[lf[1].index]
-                             or (lf[0][tag] != lf[1][tag] and frozenset((lf[0][tag], lf[1][tag])) not in joined)):
-            out.add(e)
-    return out
 
 
 def span(ps, k):
@@ -209,7 +191,7 @@ def shell_layout(bm, laid, co, tag):
         groups[f.index] = "denim"
     for f in under:
         groups[f.index] = "covered"
-    seams = group_seams(laid, groups, tag, joined=[(R["denim"], R["bag"])])
+    seams = ul.group_seams(laid, groups, tag, joined=[(R["denim"], R["bag"])])
     for x in above:                                          # the column goes on under the band, dividing the strip there too
         if groups[x.link_faces[0].index] != "covered" or groups[x.link_faces[1].index] != "covered":
             seams.add(x)
@@ -235,7 +217,7 @@ def shell_layout(bm, laid, co, tag):
     seams |= set(inner)
     pts = [v.co for x in inner for v in x.verts]
     info["inseam"] = dict(edges=len(inner), start=[round(c, 4) for c in crotch.co], x=span(pts, 0), y=span(pts, 1), z=span(pts, 2))
-    cut, odd = ul.disc_cuts(laid, seams, path_cost(co, lambda p: min(1.0, abs(p.y) / 0.05)))
+    cut, odd = ul.disc_cuts(laid, seams, ul.seam_cost(co, lambda p: min(1.0, abs(p.y) / 0.05), SEAM_PEN))
     seams |= cut
     info.update(extra_cuts=len(cut), not_discs=len(odd), panels=sorted((len(c) for c in ul.components(laid, seams)), reverse=True)[:6])
     return groups, seams, {f for comp in odd for f in comp}, info
@@ -249,8 +231,8 @@ def by_region(joined=(), pen=None, cut_info=True):
     """Group and cut by region; open what still isn't a disc along pen's cheapest path."""
     def layout(bm, laid, co, tag):
         groups = {f.index: GROUP_OF[f[tag]] for f in laid}
-        seams = group_seams(laid, groups, tag, joined)
-        cost = path_cost(co, pen(laid, co) if pen else (lambda p: 0.0))
+        seams = ul.group_seams(laid, groups, tag, joined)
+        cost = ul.seam_cost(co, pen(laid, co) if pen else (lambda p: 0.0), SEAM_PEN)
         cut, odd = ul.disc_cuts(laid, seams, cost)
         seams |= cut
         return groups, seams, {f for comp in odd for f in comp}, dict(extra_cuts=len(cut), not_discs=len(odd))
@@ -261,7 +243,7 @@ def badge_layout(bm, laid, co, tag):
     """The rear badge: its face apart from its walls, at its own density (lettering)."""
     groups, seams, odd, info = by_region()(bm, laid, co, tag)
     groups = {i: "badge" if i < BADGE_FACES else g for i, g in groups.items()}
-    return groups, seams | group_seams(laid, groups, tag), odd, info
+    return groups, seams | ul.group_seams(laid, groups, tag), odd, info
 
 
 def move_badge(o):
@@ -311,25 +293,9 @@ def near(name, scale=0.003):
 
 
 # ----------------------------------------------------------------------------------- sneakers
-def back_pen(co, faces, z_bin=0.002):
-    """Penalty for leaving the centre back: |x - x of the rearmost vertex at that height| over 5 mm."""
-    bins = defaultdict(list)
-    for f in faces:
-        for v in f.verts:
-            bins[int(math.floor(v.co.z / z_bin))].append(v.co)
-    back_x = {k: min(ps, key=lambda p: p.y).x for k, ps in bins.items()}
-    keys = sorted(back_x)
-
-    def pen(p):
-        k = int(math.floor(p.z / z_bin))
-        x0 = back_x[k] if k in back_x else back_x[min(keys, key=lambda j: abs(j - k))]
-        return min(1.0, abs(p.x - x0) / 0.005)
-    return pen
-
-
 def upper_layout(bm, laid, co, tag):
     groups = {f.index: GROUP_OF[f[tag]] for f in laid}
-    seams = group_seams(laid, groups, tag, joined=[(R["suede"], R["sstep"])])
+    seams = ul.group_seams(laid, groups, tag, joined=[(R["suede"], R["sstep"])])
     info = dict(group_seam_edges=len(seams))
     for e in list(seams):                                    # the suede's 0.9 mm edge walls stay on the suede
         if {f[tag] for f in e.link_faces} == {R["suede"], R["sstep"]}:
@@ -349,12 +315,12 @@ def upper_layout(bm, laid, co, tag):
     for name, side in (("outer", 1), ("inner", -1)):
         src = [i for i in inner_ if (co[i].x - xc) * side > 0.02]
         dst = [i for i in outer_ if (co[i].x - xc) * side > 0.02]
-        p = ul.dijkstra(graph, src, dst, path_cost(co, lambda p: 0.0))
+        p = ul.dijkstra(graph, src, dst, ul.seam_cost(co, lambda p: 0.0, SEAM_PEN))
         cuts |= set(p)
         ps = [v.co for e in p for v in e.verts]
         info[f"suede_cut_{name}"] = dict(edges=len(p), x=span(ps, 0), y=span(ps, 1), z=span(ps, 2))
     seams |= cuts
-    cut, odd = ul.disc_cuts(laid, seams, path_cost(co, back_pen(co, mesh)))
+    cut, odd = ul.disc_cuts(laid, seams, ul.seam_cost(co, ul.line_pen(mesh), SEAM_PEN))
     seams |= cut
     back = [v.co for e in cut for v in e.verts]
     info.update(extra_cuts=len(cut), extra_cut_x=span(back, 0) if back else None, extra_cut_y=span(back, 1) if back else None, not_discs=len(odd))
@@ -381,7 +347,7 @@ def sole_layout(bm, laid, co, tag):
             side |= set(comp)
     for f in side:
         groups[f.index] = "outsole_side"
-    seams = group_seams(laid, groups, tag)
+    seams = ul.group_seams(laid, groups, tag)
     graph = ul.edge_graph(mid)
     loops = [lp for lp in ul.cut_topology(mid, set())[1] if len(lp) > 10]
     info = dict(midsole_edges=[len(lp) for lp in loops])
@@ -391,12 +357,12 @@ def sole_layout(bm, laid, co, tag):
         tip = pick((co[i] for i in top), key=lambda p: p.y)
         src = [i for i in top if abs(co[i].y - tip.y) < 0.02]
         dst = [i for i in bottom if abs(co[i].y - tip.y) < 0.04]
-        p = ul.dijkstra(graph, src, dst, path_cost(co, lambda q, x0=tip.x: min(1.0, abs(q.x - x0) / 0.006)))
+        p = ul.dijkstra(graph, src, dst, ul.seam_cost(co, lambda q, x0=tip.x: min(1.0, abs(q.x - x0) / 0.006), SEAM_PEN))
         seams |= set(p)
         ps = [v.co for e in p for v in e.verts]
         info[f"midsole_cut_{name}"] = dict(edges=len(p), x=span(ps, 0), y=span(ps, 1), z=span(ps, 2))
     info["outsole_side"] = dict(faces=len(side), cm2=round(sum(f.calc_area() for f in side) * 1e4, 1), loose_parts=len(rest) - 1)
-    cut, odd = ul.disc_cuts(laid, seams, path_cost(co, lambda p: 0.0))
+    cut, odd = ul.disc_cuts(laid, seams, ul.seam_cost(co, lambda p: 0.0, SEAM_PEN))
     seams |= cut
     info.update(extra_cuts=len(cut), not_discs=len(odd))
     return groups, seams, {f for comp in odd for f in comp}, info

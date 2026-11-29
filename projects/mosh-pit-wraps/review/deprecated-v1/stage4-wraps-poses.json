@@ -1,0 +1,9618 @@
+{
+ "what": "Mosh Pit Wraps and Glove, stage 4: pose check of the skinned pieces (tools/skin_mosh_pit_wraps.py, tools/check_mosh_pit_wraps_poses.py), 2026-11-28. Crossings are pairs beyond rest; 'where' cells are rest positions (m). Glove skin out: the skin under the glove past its nearest glove face (mm).",
+ "rest": {
+  "crossings": 0,
+  "weights": "normalized, at most 4 influences (glove 4 on 180 vertices, the rest 2-3)"
+ },
+ "loops": {
+  "frames": 1238,
+  "summary": {
+   "pieces": [
+    "assist-0.00",
+    "assist-0.10",
+    "assist-0.20",
+    "assist-0.30",
+    "assist-0.60",
+    "assist-0.70",
+    "assist-0.80",
+    "assist-0.90",
+    "assist-1.00",
+    "assist-1.10",
+    "assist-1.20",
+    "assist-1.40",
+    "assist-1.50",
+    "assist-1.60",
+    "assist-1.70",
+    "assist-1.80",
+    "assist-1.90",
+    "assist-2.00",
+    "assist-2.10",
+    "corpse-0.30",
+    "corpse-0.40",
+    "corpse-0.50",
+    "corpse-0.60",
+    "corpse-10.00",
+    "corpse-10.10",
+    "corpse-10.20",
+    "corpse-10.30",
+    "corpse-10.40",
+    "corpse-10.50",
+    "corpse-10.60",
+    "corpse-10.70",
+    "corpse-10.80",
+    "corpse-10.90",
+    "corpse-11.00",
+    "corpse-11.10",
+    "corpse-11.20",
+    "corpse-11.30",
+    "corpse-11.40",
+    "corpse-11.50",
+    "corpse-11.60",
+    "corpse-11.70",
+    "corpse-11.80",
+    "corpse-11.90",
+    "corpse-8.30",
+    "corpse-8.40",
+    "corpse-8.50",
+    "corpse-8.60",
+    "corpse-8.70",
+    "corpse-8.80",
+    "corpse-8.90",
+    "corpse-9.00",
+    "corpse-9.10",
+    "corpse-9.20",
+    "corpse-9.30",
+    "corpse-9.40",
+    "corpse-9.50",
+    "corpse-9.60",
+    "corpse-9.70",
+    "corpse-9.80",
+    "corpse-9.90",
+    "fall-0.00",
+    "fall-0.10",
+    "fall-0.20",
+    "fall-0.30",
+    "fall-0.40",
+    "fall-0.50",
+    "fall-0.60",
+    "fall-0.70",
+    "fall-0.80",
+    "flowers-1.70",
+    "flowers-1.80",
+    "flowers-1.90",
+    "flowers-10.00",
+    "flowers-10.10",
+    "flowers-10.20",
+    "flowers-10.30",
+    "flowers-10.40",
+    "flowers-10.50",
+    "flowers-10.60",
+    "flowers-10.70",
+    "flowers-10.80",
+    "flowers-10.90",
+    "flowers-11.00",
+    "flowers-11.10",
+    "flowers-11.20",
+    "flowers-11.30",
+    "flowers-11.40",
+    "flowers-11.50",
+    "flowers-11.60",
+    "flowers-11.70",
+    "flowers-11.80",
+    "flowers-11.90",
+    "flowers-12.00",
+    "flowers-12.10",
+    "flowers-12.20",
+    "flowers-12.30",
+    "flowers-12.40",
+    "flowers-12.50",
+    "flowers-12.60",
+    "flowers-12.70",
+    "flowers-12.80",
+    "flowers-12.90",
+    "flowers-13.00",
+    "flowers-13.10",
+    "flowers-13.20",
+    "flowers-13.30",
+    "flowers-13.40",
+    "flowers-13.50",
+    "flowers-13.60",
+    "flowers-13.70",
+    "flowers-13.80",
+    "flowers-13.90",
+    "flowers-14.00",
+    "flowers-14.10",
+    "flowers-14.20",
+    "flowers-14.30",
+    "flowers-14.40",
+    "flowers-14.50",
+    "flowers-14.60",
+    "flowers-14.70",
+    "flowers-14.80",
+    "flowers-14.90",
+    "flowers-15.00",
+    "flowers-15.10",
+    "flowers-15.20",
+    "flowers-15.30",
+    "flowers-15.40",
+    "flowers-15.50",
+    "flowers-15.60",
+    "flowers-15.70",
+    "flowers-15.80",
+    "flowers-15.90",
+    "flowers-16.00",
+    "flowers-16.10",
+    "flowers-16.20",
+    "flowers-16.30",
+    "flowers-16.40",
+    "flowers-16.50",
+    "flowers-16.60",
+    "flowers-16.70",
+    "flowers-16.80",
+    "flowers-16.90",
+    "flowers-17.00",
+    "flowers-17.10",
+    "flowers-17.20",
+    "flowers-17.30",
+    "flowers-17.40",
+    "flowers-17.50",
+    "flowers-17.60",
+    "flowers-17.70",
+    "flowers-17.80",
+    "flowers-17.90",
+    "flowers-18.00",
+    "flowers-18.10",
+    "flowers-18.20",
+    "flowers-18.30",
+    "flowers-18.40",
+    "flowers-18.50",
+    "flowers-18.60",
+    "flowers-18.70",
+    "flowers-18.80",
+    "flowers-18.90",
+    "flowers-19.00",
+    "flowers-19.10",
+    "flowers-19.20",
+    "flowers-19.30",
+    "flowers-19.40",
+    "flowers-19.50",
+    "flowers-19.60",
+    "flowers-19.70",
+    "flowers-19.80",
+    "flowers-19.90",
+    "flowers-2.00",
+    "flowers-2.10",
+    "flowers-2.20",
+    "flowers-2.30",
+    "flowers-2.40",
+    "flowers-2.50",
+    "flowers-2.60",
+    "flowers-2.70",
+    "flowers-2.80",
+    "flowers-2.90",
+    "flowers-20.00",
+    "flowers-20.10",
+    "flowers-20.20",
+    "flowers-20.30",
+    "flowers-20.40",
+    "flowers-20.50",
+    "flowers-20.60",
+    "flowers-20.70",
+    "flowers-20.80",
+    "flowers-21.50",
+    "flowers-22.00",
+    "flowers-22.10",
+    "flowers-22.20",
+    "flowers-3.00",
+    "flowers-3.10",
+    "flowers-3.20",
+    "flowers-3.30",
+    "flowers-3.40",
+    "flowers-3.50",
+    "flowers-3.60",
+    "flowers-3.70",
+    "flowers-3.80",
+    "flowers-3.90",
+    "flowers-4.00",
+    "flowers-4.10",
+    "flowers-4.20",
+    "flowers-4.30",
+    "flowers-4.40",
+    "flowers-4.50",
+    "flowers-4.60",
+    "flowers-4.70",
+    "flowers-4.80",
+    "flowers-4.90",
+    "flowers-5.00",
+    "flowers-5.10",
+    "flowers-5.20",
+    "flowers-5.30",
+    "flowers-5.40",
+    "flowers-5.50",
+    "flowers-5.60",
+    "flowers-5.70",
+    "flowers-5.80",
+    "flowers-5.90",
+    "flowers-6.00",
+    "flowers-6.10",
+    "flowers-6.20",
+    "flowers-6.30",
+    "flowers-6.40",
+    "flowers-6.50",
+    "flowers-6.60",
+    "flowers-6.70",
+    "flowers-6.80",
+    "flowers-6.90",
+    "flowers-7.00",
+    "flowers-7.10",
+    "flowers-7.20",
+    "flowers-7.30",
+    "flowers-7.40",
+    "flowers-7.50",
+    "flowers-7.60",
+    "flowers-7.70",
+    "flowers-7.80",
+    "flowers-7.90",
+    "flowers-8.00",
+    "flowers-8.10",
+    "flowers-8.20",
+    "flowers-8.30",
+    "flowers-8.40",
+    "flowers-8.50",
+    "flowers-8.60",
+    "flowers-8.70",
+    "flowers-8.80",
+    "flowers-8.90",
+    "flowers-9.00",
+    "flowers-9.10",
+    "flowers-9.20",
+    "flowers-9.30",
+    "flowers-9.40",
+    "flowers-9.50",
+    "flowers-9.60",
+    "flowers-9.70",
+    "flowers-9.80",
+    "flowers-9.90",
+    "inspect-0.40",
+    "inspect-0.50",
+    "inspect-0.60",
+    "inspect-0.70",
+    "inspect-0.80",
+    "inspect-0.90",
+    "inspect-1.00",
+    "inspect-1.10",
+    "inspect-1.20",
+    "inspect-1.30",
+    "inspect-1.40",
+    "inspect-1.50",
+    "inspect-1.60",
+    "inspect-1.70",
+    "inspect-1.80",
+    "inspect-1.90",
+    "inspect-10.00",
+    "inspect-10.10",
+    "inspect-10.20",
+    "inspect-10.30",
+    "inspect-10.40",
+    "inspect-10.50",
+    "inspect-10.60",
+    "inspect-10.70",
+    "inspect-10.80",
+    "inspect-10.90",
+    "inspect-11.00",
+    "inspect-11.10",
+    "inspect-11.20",
+    "inspect-11.30",
+    "inspect-11.40",
+    "inspect-11.50",
+    "inspect-11.60",
+    "inspect-11.70",
+    "inspect-11.80",
+    "inspect-11.90",
+    "inspect-12.00",
+    "inspect-12.10",
+    "inspect-12.20",
+    "inspect-12.30",
+    "inspect-12.40",
+    "inspect-12.50",
+    "inspect-12.60",
+    "inspect-12.70",
+    "inspect-12.80",
+    "inspect-12.90",
+    "inspect-13.00",
+    "inspect-13.10",
+    "inspect-13.20",
+    "inspect-13.30",
+    "inspect-13.40",
+    "inspect-13.50",
+    "inspect-13.60",
+    "inspect-13.70",
+    "inspect-13.80",
+    "inspect-13.90",
+    "inspect-14.00",
+    "inspect-14.10",
+    "inspect-14.20",
+    "inspect-14.30",
+    "inspect-14.40",
+    "inspect-14.50",
+    "inspect-14.60",
+    "inspect-14.70",
+    "inspect-14.80",
+    "inspect-14.90",
+    "inspect-15.00",
+    "inspect-15.10",
+    "inspect-15.20",
+    "inspect-15.30",
+    "inspect-15.40",
+    "inspect-15.50",
+    "inspect-15.60",
+    "inspect-15.70",
+    "inspect-15.80",
+    "inspect-15.90",
+    "inspect-16.00",
+    "inspect-16.10",
+    "inspect-16.20",
+    "inspect-16.30",
+    "inspect-16.40",
+    "inspect-16.50",
+    "inspect-16.60",
+    "inspect-16.70",
+    "inspect-16.80",
+    "inspect-16.90",
+    "inspect-17.00",
+    "inspect-17.10",
+    "inspect-17.20",
+    "inspect-17.30",
+    "inspect-17.40",
+    "inspect-17.50",
+    "inspect-17.60",
+    "inspect-17.70",
+    "inspect-17.80",
+    "inspect-17.90",
+    "inspect-18.00",
+    "inspect-18.10",
+    "inspect-18.20",
+    "inspect-18.30",
+    "inspect-18.40",
+    "inspect-18.50",
+    "inspect-18.60",
+    "inspect-18.70",
+    "inspect-18.80",
+    "inspect-18.90",
+    "inspect-19.00",
+    "inspect-19.10",
+    "inspect-19.20",
+    "inspect-19.30",
+    "inspect-19.40",
+    "inspect-19.50",
+    "inspect-19.60",
+    "inspect-19.70",
+    "inspect-19.80",
+    "inspect-19.90",
+    "inspect-2.00",
+    "inspect-2.10",
+    "inspect-2.20",
+    "inspect-2.30",
+    "inspect-2.40",
+    "inspect-2.50",
+    "inspect-2.60",
+    "inspect-2.70",
+    "inspect-2.80",
+    "inspect-2.90",
+    "inspect-20.00",
+    "inspect-20.10",
+    "inspect-20.20",
+    "inspect-20.30",
+    "inspect-20.40",
+    "inspect-20.50",
+    "inspect-20.60",
+    "inspect-20.70",
+    "inspect-20.80",
+    "inspect-20.90",
+    "inspect-21.00",
+    "inspect-21.10",
+    "inspect-21.20",
+    "inspect-21.30",
+    "inspect-21.40",
+    "inspect-21.50",
+    "inspect-21.60",
+    "inspect-21.70",
+    "inspect-21.80",
+    "inspect-21.90",
+    "inspect-22.00",
+    "inspect-22.10",
+    "inspect-22.20",
+    "inspect-22.30",
+    "inspect-22.40",
+    "inspect-22.50",
+    "inspect-22.60",
+    "inspect-22.70",
+    "inspect-22.80",
+    "inspect-22.90",
+    "inspect-23.00",
+    "inspect-23.10",
+    "inspect-23.20",
+    "inspect-23.30",
+    "inspect-23.40",
+    "inspect-23.50",
+    "inspect-23.60",
+    "inspect-23.70",
+    "inspect-23.80",
+    "inspect-23.90",
+    "inspect-24.00",
+    "inspect-24.10",
+    "inspect-24.20",
+    "inspect-24.30",
+    "inspect-24.40",
+    "inspect-24.50",
+    "inspect-24.60",
+    "inspect-24.70",
+    "inspect-24.80",
+    "inspect-24.90",
+    "inspect-25.00",
+    "inspect-25.10",
+    "inspect-25.20",
+    "inspect-25.30",
+    "inspect-25.40",
+    "inspect-25.50",
+    "inspect-25.60",
+    "inspect-25.70",
+    "inspect-25.80",
+    "inspect-25.90",
+    "inspect-26.00",
+    "inspect-26.10",
+    "inspect-26.20",
+    "inspect-26.30",
+    "inspect-26.40",
+    "inspect-26.50",
+    "inspect-26.60",
+    "inspect-26.70",
+    "inspect-26.80",
+    "inspect-26.90",
+    "inspect-27.00",
+    "inspect-27.10",
+    "inspect-27.20",
+    "inspect-27.30",
+    "inspect-27.40",
+    "inspect-27.50",
+    "inspect-27.60",
+    "inspect-27.70",
+    "inspect-27.80",
+    "inspect-27.90",
+    "inspect-28.00",
+    "inspect-28.10",
+    "inspect-28.20",
+    "inspect-28.30",
+    "inspect-28.40",
+    "inspect-28.50",
+    "inspect-28.60",
+    "inspect-28.70",
+    "inspect-28.80",
+    "inspect-28.90",
+    "inspect-29.00",
+    "inspect-29.10",
+    "inspect-29.20",
+    "inspect-29.30",
+    "inspect-29.40",
+    "inspect-29.50",
+    "inspect-29.60",
+    "inspect-29.70",
+    "inspect-29.80",
+    "inspect-29.90",
+    "inspect-3.00",
+    "inspect-3.10",
+    "inspect-3.20",
+    "inspect-3.30",
+    "inspect-3.40",
+    "inspect-3.50",
+    "inspect-3.60",
+    "inspect-3.70",
+    "inspect-3.80",
+    "inspect-3.90",
+    "inspect-30.00",
+    "inspect-30.10",
+    "inspect-30.20",
+    "inspect-30.30",
+    "inspect-30.40",
+    "inspect-30.50",
+    "inspect-30.60",
+    "inspect-30.70",
+    "inspect-30.80",
+    "inspect-30.90",
+    "inspect-31.00",
+    "inspect-31.10",
+    "inspect-31.20",
+    "inspect-31.30",
+    "inspect-31.40",
+    "inspect-4.00",
+    "inspect-4.10",
+    "inspect-4.20",
+    "inspect-4.30",
+    "inspect-4.40",
+    "inspect-4.50",
+    "inspect-4.60",
+    "inspect-4.70",
+    "inspect-4.80",
+    "inspect-4.90",
+    "inspect-5.00",
+    "inspect-5.10",
+    "inspect-5.20",
+    "inspect-5.30",
+    "inspect-5.40",
+    "inspect-5.50",
+    "inspect-5.60",
+    "inspect-5.70",
+    "inspect-5.80",
+    "inspect-5.90",
+    "inspect-6.00",
+    "inspect-6.10",
+    "inspect-6.20",
+    "inspect-6.30",
+    "inspect-6.40",
+    "inspect-6.50",
+    "inspect-6.60",
+    "inspect-6.70",
+    "inspect-6.80",
+    "inspect-6.90",
+    "inspect-7.00",
+    "inspect-7.10",
+    "inspect-7.20",
+    "inspect-7.30",
+    "inspect-7.40",
+    "inspect-7.50",
+    "inspect-7.60",
+    "inspect-7.70",
+    "inspect-7.80",
+    "inspect-7.90",
+    "inspect-8.00",
+    "inspect-8.10",
+    "inspect-8.20",
+    "inspect-8.30",
+    "inspect-8.40",
+    "inspect-8.50",
+    "inspect-8.60",
+    "inspect-8.70",
+    "inspect-8.80",
+    "inspect-8.90",
+    "inspect-9.00",
+    "inspect-9.10",
+    "inspect-9.20",
+    "inspect-9.30",
+    "inspect-9.40",
+    "inspect-9.50",
+    "inspect-9.60",
+    "inspect-9.70",
+    "inspect-9.80",
+    "inspect-9.90",
+    "jump-0.00",
+    "jump-0.10",
+    "jump-0.20",
+    "jump-0.30",
+    "jump-0.40",
+    "jump-0.50",
+    "landing-0.00",
+    "landing-0.10",
+    "landing-0.20",
+    "landing-0.30",
+    "landing-0.40",
+    "landing-0.50",
+    "landing-0.60",
+    "landing-0.70",
+    "landing-1.10",
+    "landing-1.20",
+    "landing-1.30",
+    "pick_up-0.00",
+    "pick_up-0.10",
+    "pick_up-0.20",
+    "pick_up-0.30",
+    "pick_up-0.40",
+    "pick_up-0.50",
+    "pick_up-0.60",
+    "pick_up-0.70",
+    "pick_up-0.80",
+    "praying-1.60",
+    "praying-5.30",
+    "praying-5.40",
+    "praying-5.50",
+    "praying-5.60",
+    "run-0.00",
+    "run-0.10",
+    "run-0.20",
+    "run-0.30",
+    "run-0.40",
+    "run-0.50",
+    "run-0.60",
+    "run-0.70",
+    "run-0.80",
+    "run-0.90",
+    "run-1.00",
+    "run-1.10",
+    "run-1.20",
+    "run-1.30",
+    "sit_ground-0.00",
+    "sit_ground-0.10",
+    "sit_ground-0.20",
+    "sit_ground-0.30",
+    "sit_ground-0.40",
+    "sit_ground-0.50",
+    "sit_ground-0.60",
+    "sit_ground-0.70",
+    "sit_ground-0.80",
+    "sit_ground-0.90",
+    "sit_ground-1.00",
+    "sit_ground-1.10",
+    "sit_ground-1.20",
+    "sit_ground-1.30",
+    "sit_ground-1.40",
+    "sit_ground-1.50",
+    "sit_ground-1.60",
+    "sit_ground-1.70",
+    "sit_ground-1.80",
+    "sit_ground-1.90",
+    "sit_ground-2.00",
+    "sit_ground-2.10",
+    "sit_ground-2.20",
+    "sit_ground-2.30",
+    "sit_ground-2.40",
+    "sit_ground-2.50",
+    "sit_ground-2.60",
+    "sit_ground-2.70",
+    "sit_ground-2.80",
+    "sit_ground-2.90",
+    "sit_ground-3.00",
+    "sit_ground-3.10",
+    "sit_ground-3.20",
+    "sit_ground-3.30",
+    "sit_ground-3.40",
+    "sit_ground-3.50",
+    "sit_ground-3.60",
+    "sit_ground-3.70",
+    "sit_ground-3.80",
+    "sit_ground-3.90",
+    "sit_ground-4.00",
+    "sit_ground-4.10",
+    "sit_ground-4.20",
+    "sit_ground-4.30",
+    "sit_ground-4.40",
+    "sit_ground-4.50",
+    "sit_ground-4.60",
+    "sit_ground-4.70",
+    "sit_ground-4.80",
+    "sit_ground-4.90",
+    "sit_ground-5.00",
+    "sit_ground-5.10",
+    "sit_ground-5.20",
+    "sit_ground-5.30",
+    "sit_ground-5.40",
+    "sit_ground-5.50",
+    "sit_ground-5.60",
+    "sit_ground-5.70",
+    "sit_ground-5.80",
+    "sit_ground-5.90",
+    "sit_ground-6.00",
+    "sit_ground-6.10",
+    "sit_ground-6.20",
+    "sit_ground-6.30",
+    "sit_ground-6.40",
+    "sit_ground-6.50",
+    "sit_ground-6.60",
+    "sit_ground-6.70",
+    "sit_ground-6.80",
+    "sit_ground-6.90",
+    "sit_ground-7.00",
+    "sit_ground-7.10",
+    "sit_ground-7.20",
+    "sit_ground-7.30",
+    "sit_ground-7.40",
+    "sit_ground-7.50",
+    "sit_ground-7.60",
+    "sit_ground-7.70",
+    "sit_ground-7.80",
+    "sit_ground-7.90",
+    "sit_ground-8.00",
+    "sit_ground-8.10",
+    "sit_ground-8.20",
+    "sit_ground-8.30",
+    "sit_ground-8.40",
+    "sit_ground-8.50",
+    "sit_ground-8.60",
+    "sit_ground-8.70",
+    "sit_ground-8.80",
+    "sit_ground-8.90",
+    "sit_ground-9.00",
+    "sit_ground-9.10",
+    "sit_ground-9.20",
+    "sit_ground-9.30",
+    "sneak-11.00",
+    "sneak-11.10",
+    "sneak-11.20",
+    "sneak-5.70",
+    "sneak-5.80",
+    "sneak-5.90",
+    "sneak-6.00",
+    "sneak-6.10",
+    "sneak-6.20",
+    "sneak-6.30",
+    "sneak-6.40",
+    "sneak-6.50",
+    "sneak-6.60",
+    "sneak-6.70",
+    "sneak-6.80",
+    "sneak-6.90",
+    "sneak-7.00",
+    "sneak_walk-0.00",
+    "sneak_walk-0.10",
+    "sneak_walk-0.20",
+    "sneak_walk-0.30",
+    "sneak_walk-0.40",
+    "sneak_walk-0.50",
+    "sneak_walk-0.60",
+    "sneak_walk-0.70",
+    "sneak_walk-0.80",
+    "sneak_walk-0.90",
+    "sneak_walk-1.00",
+    "sneak_walk-1.10",
+    "sneak_walk-1.20",
+    "sneak_walk-1.30",
+    "sneak_walk-1.40",
+    "sneak_walk-1.50",
+    "sneak_walk-1.60",
+    "sneak_walk-1.70",
+    "sneak_walk-1.80",
+    "sneak_walk-1.90",
+    "sneak_walk-2.00",
+    "sneak_walk-2.10",
+    "sneak_walk-2.20",
+    "sneak_walk-2.30",
+    "sneak_walk-2.40",
+    "sneak_walk-2.50",
+    "sneak_walk-2.60",
+    "sneak_walk-2.70",
+    "sneak_walk-2.80",
+    "sneak_walk-2.90",
+    "sneak_walk-3.00",
+    "sneak_walk-3.10",
+    "sneak_walk-3.20",
+    "sneak_walk-3.30",
+    "sneak_walk-3.40",
+    "sneak_walk-3.50",
+    "sneak_walk-3.60",
+    "sneak_walk-3.70",
+    "sneak_walk-3.80",
+    "sneak_walk-3.90",
+    "sneak_walk-4.00",
+    "sneak_walk-4.10",
+    "sneak_walk-4.20",
+    "sneak_walk-4.30",
+    "sneak_walk-4.40",
+    "sneak_walk-4.50",
+    "sneak_walk-4.60",
+    "sneak_walk-4.70",
+    "sneak_walk-4.80",
+    "sneak_walk-4.90",
+    "sneak_walk-5.00",
+    "sneak_walk-5.10",
+    "sneak_walk-5.20",
+    "sneak_walk-5.30",
+    "sneak_walk-5.40",
+    "sneak_walk-5.50",
+    "sneak_walk-5.60",
+    "sneak_walk-5.70",
+    "sneak_walk-5.80",
+    "sneak_walk-5.90",
+    "sneak_walk-6.00",
+    "sneak_walk-6.10",
+    "sneak_walk-6.20",
+    "sneak_walk-6.30",
+    "sneak_walk-6.40",
+    "sneak_walk-6.50",
+    "sneak_walk-6.60",
+    "sneak_walk-6.70",
+    "sneak_walk-6.80",
+    "sneak_walk-6.90",
+    "sneak_walk-7.00",
+    "sneak_walk-7.10",
+    "sneak_walk-7.20",
+    "sneak_walk-7.30",
+    "sneak_walk-7.40",
+    "sneak_walk-7.50",
+    "sneak_walk-7.60",
+    "sneak_walk-7.70",
+    "sneak_walk-7.80",
+    "sneak_walk-7.90",
+    "sneak_walk-8.00",
+    "sneak_walk-8.10",
+    "sneak_walk-8.20",
+    "sneak_walk-8.30",
+    "sneak_walk-8.40",
+    "sneak_walk-8.50",
+    "sneak_walk-8.60",
+    "sneak_walk-8.70",
+    "sneak_walk-8.80",
+    "sprint-0.00",
+    "sprint-0.10",
+    "sprint-0.20",
+    "sprint-0.30",
+    "sprint-0.40",
+    "sprint-0.50",
+    "sprint-0.60",
+    "sprint-0.70",
+    "sprint-0.80",
+    "sprint-0.90",
+    "sprint-1.00",
+    "sprint-1.10",
+    "sprint-1.20",
+    "walk-0.00",
+    "walk-0.10",
+    "walk-0.20",
+    "walk-0.30",
+    "walk-0.40",
+    "walk-0.50",
+    "walk-0.60",
+    "walk-0.70",
+    "walk-0.80",
+    "walk-0.90",
+    "walk-1.00",
+    "walk-1.10",
+    "walk-1.20",
+    "walk-1.30",
+    "walk-1.40",
+    "walk-1.50",
+    "walk-1.60",
+    "walk-1.70",
+    "walk-1.80",
+    "walk-1.90"
+   ],
+   "top": [
+    "flowers-21.10",
+    "praying-0.00",
+    "praying-0.10",
+    "praying-0.20",
+    "praying-0.30",
+    "praying-0.40",
+    "praying-0.50",
+    "praying-0.60",
+    "praying-0.70",
+    "praying-0.80",
+    "praying-0.90",
+    "praying-1.00",
+    "praying-1.10",
+    "praying-1.20",
+    "praying-1.30",
+    "praying-1.40",
+    "praying-1.50",
+    "praying-1.60",
+    "praying-1.70",
+    "praying-1.80",
+    "praying-1.90",
+    "praying-10.00",
+    "praying-10.10",
+    "praying-10.20",
+    "praying-10.30",
+    "praying-10.40",
+    "praying-10.50",
+    "praying-10.60",
+    "praying-2.00",
+    "praying-2.10",
+    "praying-2.20",
+    "praying-2.30",
+    "praying-2.40",
+    "praying-2.50",
+    "praying-2.60",
+    "praying-2.70",
+    "praying-2.80",
+    "praying-2.90",
+    "praying-3.00",
+    "praying-3.10",
+    "praying-3.20",
+    "praying-3.30",
+    "praying-3.40",
+    "praying-3.50",
+    "praying-3.60",
+    "praying-3.70",
+    "praying-3.80",
+    "praying-3.90",
+    "praying-4.00",
+    "praying-4.10",
+    "praying-4.20",
+    "praying-4.30",
+    "praying-4.40",
+    "praying-4.50",
+    "praying-4.60",
+    "praying-4.70",
+    "praying-4.80",
+    "praying-4.90",
+    "praying-5.00",
+    "praying-5.10",
+    "praying-5.20",
+    "praying-5.30",
+    "praying-5.40",
+    "praying-5.50",
+    "praying-5.60",
+    "praying-5.70",
+    "praying-5.80",
+    "praying-5.90",
+    "praying-6.00",
+    "praying-6.10",
+    "praying-6.20",
+    "praying-6.30",
+    "praying-6.40",
+    "praying-6.50",
+    "praying-6.60",
+    "praying-6.70",
+    "praying-6.80",
+    "praying-6.90",
+    "praying-7.00",
+    "praying-7.10",
+    "praying-7.20",
+    "praying-7.30",
+    "praying-7.40",
+    "praying-7.50",
+    "praying-7.60",
+    "praying-7.70",
+    "praying-7.80",
+    "praying-7.90",
+    "praying-8.00",
+    "praying-8.10",
+    "praying-8.20",
+    "praying-8.30",
+    "praying-8.40",
+    "praying-8.50",
+    "praying-8.60",
+    "praying-8.70",
+    "praying-8.80",
+    "praying-8.90",
+    "praying-9.00",
+    "praying-9.10",
+    "praying-9.20",
+    "praying-9.30",
+    "praying-9.40",
+    "praying-9.50",
+    "praying-9.60",
+    "praying-9.70",
+    "praying-9.80",
+    "praying-9.90"
+   ],
+   "body": [
+    "assist-0.00",
+    "assist-0.10",
+    "assist-0.20",
+    "assist-0.30",
+    "assist-0.40",
+    "assist-0.50",
+    "assist-0.60",
+    "assist-0.70",
+    "assist-0.80",
+    "assist-0.90",
+    "assist-1.00",
+    "assist-1.10",
+    "assist-1.20",
+    "assist-1.50",
+    "assist-1.60",
+    "assist-1.70",
+    "assist-1.80",
+    "assist-1.90",
+    "assist-2.00",
+    "assist-2.10",
+    "corpse-0.00",
+    "corpse-0.10",
+    "corpse-0.20",
+    "corpse-0.30",
+    "corpse-0.40",
+    "corpse-0.50",
+    "corpse-0.60",
+    "corpse-0.70",
+    "corpse-0.80",
+    "corpse-0.90",
+    "corpse-1.00",
+    "corpse-1.10",
+    "corpse-1.20",
+    "corpse-1.30",
+    "corpse-1.40",
+    "corpse-1.50",
+    "corpse-1.60",
+    "corpse-1.70",
+    "corpse-1.80",
+    "corpse-1.90",
+    "corpse-10.00",
+    "corpse-10.10",
+    "corpse-10.20",
+    "corpse-10.30",
+    "corpse-10.40",
+    "corpse-10.50",
+    "corpse-10.60",
+    "corpse-10.70",
+    "corpse-10.80",
+    "corpse-10.90",
+    "corpse-11.00",
+    "corpse-11.10",
+    "corpse-11.20",
+    "corpse-11.30",
+    "corpse-11.40",
+    "corpse-11.50",
+    "corpse-11.60",
+    "corpse-11.70",
+    "corpse-11.80",
+    "corpse-11.90",
+    "corpse-12.00",
+    "corpse-12.10",
+    "corpse-12.20",
+    "corpse-2.00",
+    "corpse-2.10",
+    "corpse-2.20",
+    "corpse-2.30",
+    "corpse-2.40",
+    "corpse-2.50",
+    "corpse-2.60",
+    "corpse-2.70",
+    "corpse-2.80",
+    "corpse-2.90",
+    "corpse-3.00",
+    "corpse-3.10",
+    "corpse-3.20",
+    "corpse-3.30",
+    "corpse-3.40",
+    "corpse-3.50",
+    "corpse-3.60",
+    "corpse-3.70",
+    "corpse-3.80",
+    "corpse-3.90",
+    "corpse-4.00",
+    "corpse-4.10",
+    "corpse-4.20",
+    "corpse-4.30",
+    "corpse-4.40",
+    "corpse-4.50",
+    "corpse-4.60",
+    "corpse-4.70",
+    "corpse-4.80",
+    "corpse-4.90",
+    "corpse-5.00",
+    "corpse-5.10",
+    "corpse-5.20",
+    "corpse-5.30",
+    "corpse-5.40",
+    "corpse-5.50",
+    "corpse-5.60",
+    "corpse-5.70",
+    "corpse-5.80",
+    "corpse-5.90",
+    "corpse-6.00",
+    "corpse-6.10",
+    "corpse-6.20",
+    "corpse-6.30",
+    "corpse-6.40",
+    "corpse-6.50",
+    "corpse-6.60",
+    "corpse-6.70",
+    "corpse-6.80",
+    "corpse-6.90",
+    "corpse-7.00",
+    "corpse-7.10",
+    "corpse-7.20",
+    "corpse-7.30",
+    "corpse-7.40",
+    "corpse-7.50",
+    "corpse-7.60",
+    "corpse-7.70",
+    "corpse-7.80",
+    "corpse-7.90",
+    "corpse-8.00",
+    "corpse-8.10",
+    "corpse-8.20",
+    "corpse-8.30",
+    "corpse-8.40",
+    "corpse-8.50",
+    "corpse-8.60",
+    "corpse-8.70",
+    "corpse-8.80",
+    "corpse-8.90",
+    "corpse-9.00",
+    "corpse-9.10",
+    "corpse-9.20",
+    "corpse-9.30",
+    "corpse-9.40",
+    "corpse-9.50",
+    "corpse-9.60",
+    "corpse-9.70",
+    "corpse-9.80",
+    "corpse-9.90",
+    "fall-0.00",
+    "fall-0.10",
+    "fall-0.20",
+    "fall-0.30",
+    "fall-0.40",
+    "fall-0.50",
+    "fall-0.60",
+    "fall-0.70",
+    "fall-0.80",
+    "flowers-1.80",
+    "flowers-1.90",
+    "flowers-10.00",
+    "flowers-10.10",
+    "flowers-10.20",
+    "flowers-10.30",
+    "flowers-10.40",
+    "flowers-10.50",
+    "flowers-10.60",
+    "flowers-10.70",
+    "flowers-10.80",
+    "flowers-10.90",
+    "flowers-11.00",
+    "flowers-11.10",
+    "flowers-11.20",
+    "flowers-11.30",
+    "flowers-11.40",
+    "flowers-11.50",
+    "flowers-11.60",
+    "flowers-11.70",
+    "flowers-11.80",
+    "flowers-11.90",
+    "flowers-12.00",
+    "flowers-12.10",
+    "flowers-12.20",
+    "flowers-12.30",
+    "flowers-12.40",
+    "flowers-12.50",
+    "flowers-12.60",
+    "flowers-12.70",
+    "flowers-12.80",
+    "flowers-12.90",
+    "flowers-13.00",
+    "flowers-13.10",
+    "flowers-13.20",
+    "flowers-13.30",
+    "flowers-13.40",
+    "flowers-13.50",
+    "flowers-13.60",
+    "flowers-13.70",
+    "flowers-13.80",
+    "flowers-13.90",
+    "flowers-14.00",
+    "flowers-14.10",
+    "flowers-14.20",
+    "flowers-14.30",
+    "flowers-14.40",
+    "flowers-14.50",
+    "flowers-14.60",
+    "flowers-14.70",
+    "flowers-14.80",
+    "flowers-14.90",
+    "flowers-15.00",
+    "flowers-15.10",
+    "flowers-15.20",
+    "flowers-15.30",
+    "flowers-15.40",
+    "flowers-15.50",
+    "flowers-15.60",
+    "flowers-15.70",
+    "flowers-15.80",
+    "flowers-15.90",
+    "flowers-16.00",
+    "flowers-16.10",
+    "flowers-16.20",
+    "flowers-16.30",
+    "flowers-16.40",
+    "flowers-16.50",
+    "flowers-16.60",
+    "flowers-16.70",
+    "flowers-16.80",
+    "flowers-16.90",
+    "flowers-17.00",
+    "flowers-17.10",
+    "flowers-17.20",
+    "flowers-17.30",
+    "flowers-17.40",
+    "flowers-17.50",
+    "flowers-17.60",
+    "flowers-17.70",
+    "flowers-17.80",
+    "flowers-17.90",
+    "flowers-18.00",
+    "flowers-18.10",
+    "flowers-18.20",
+    "flowers-18.30",
+    "flowers-18.40",
+    "flowers-18.50",
+    "flowers-18.60",
+    "flowers-18.70",
+    "flowers-18.80",
+    "flowers-18.90",
+    "flowers-19.00",
+    "flowers-19.10",
+    "flowers-19.20",
+    "flowers-19.30",
+    "flowers-19.40",
+    "flowers-19.50",
+    "flowers-19.60",
+    "flowers-19.70",
+    "flowers-19.80",
+    "flowers-19.90",
+    "flowers-2.00",
+    "flowers-2.10",
+    "flowers-2.20",
+    "flowers-2.30",
+    "flowers-2.40",
+    "flowers-2.50",
+    "flowers-2.60",
+    "flowers-2.70",
+    "flowers-2.80",
+    "flowers-2.90",
+    "flowers-20.00",
+    "flowers-20.10",
+    "flowers-20.20",
+    "flowers-20.30",
+    "flowers-20.40",
+    "flowers-20.50",
+    "flowers-20.80",
+    "flowers-21.10",
+    "flowers-21.20",
+    "flowers-21.50",
+    "flowers-22.10",
+    "flowers-3.00",
+    "flowers-3.10",
+    "flowers-3.20",
+    "flowers-3.30",
+    "flowers-3.40",
+    "flowers-3.50",
+    "flowers-3.60",
+    "flowers-3.70",
+    "flowers-3.80",
+    "flowers-3.90",
+    "flowers-4.30",
+    "flowers-4.40",
+    "flowers-4.80",
+    "flowers-4.90",
+    "flowers-5.00",
+    "flowers-5.10",
+    "flowers-5.20",
+    "flowers-5.30",
+    "flowers-5.40",
+    "flowers-5.50",
+    "flowers-5.60",
+    "flowers-5.70",
+    "flowers-5.80",
+    "flowers-5.90",
+    "flowers-6.00",
+    "flowers-6.10",
+    "flowers-6.20",
+    "flowers-6.30",
+    "flowers-6.40",
+    "flowers-6.50",
+    "flowers-6.60",
+    "flowers-6.70",
+    "flowers-6.80",
+    "flowers-6.90",
+    "flowers-7.00",
+    "flowers-7.10",
+    "flowers-7.20",
+    "flowers-7.30",
+    "flowers-7.40",
+    "flowers-7.50",
+    "flowers-7.60",
+    "flowers-7.70",
+    "flowers-7.80",
+    "flowers-7.90",
+    "flowers-8.00",
+    "flowers-8.10",
+    "flowers-8.20",
+    "flowers-8.30",
+    "flowers-8.40",
+    "flowers-8.50",
+    "flowers-8.60",
+    "flowers-8.70",
+    "flowers-8.80",
+    "flowers-8.90",
+    "flowers-9.00",
+    "flowers-9.10",
+    "flowers-9.20",
+    "flowers-9.30",
+    "flowers-9.40",
+    "flowers-9.50",
+    "flowers-9.60",
+    "flowers-9.70",
+    "flowers-9.80",
+    "flowers-9.90",
+    "inspect-0.40",
+    "inspect-0.50",
+    "inspect-0.60",
+    "inspect-0.70",
+    "inspect-0.80",
+    "inspect-0.90",
+    "inspect-1.00",
+    "inspect-1.10",
+    "inspect-1.20",
+    "inspect-1.30",
+    "inspect-1.40",
+    "inspect-1.50",
+    "inspect-1.60",
+    "inspect-1.70",
+    "inspect-1.80",
+    "inspect-1.90",
+    "inspect-10.00",
+    "inspect-10.10",
+    "inspect-10.20",
+    "inspect-10.30",
+    "inspect-10.40",
+    "inspect-10.50",
+    "inspect-10.60",
+    "inspect-10.70",
+    "inspect-10.80",
+    "inspect-10.90",
+    "inspect-11.00",
+    "inspect-11.10",
+    "inspect-11.20",
+    "inspect-11.30",
+    "inspect-11.40",
+    "inspect-11.50",
+    "inspect-11.60",
+    "inspect-11.70",
+    "inspect-11.80",
+    "inspect-11.90",
+    "inspect-12.00",
+    "inspect-12.10",
+    "inspect-12.20",
+    "inspect-12.30",
+    "inspect-12.40",
+    "inspect-12.50",
+    "inspect-12.60",
+    "inspect-12.70",
+    "inspect-12.80",
+    "inspect-12.90",
+    "inspect-13.00",
+    "inspect-13.10",
+    "inspect-13.20",
+    "inspect-13.30",
+    "inspect-13.40",
+    "inspect-13.50",
+    "inspect-13.60",
+    "inspect-13.70",
+    "inspect-13.80",
+    "inspect-13.90",
+    "inspect-14.00",
+    "inspect-14.10",
+    "inspect-14.20",
+    "inspect-14.30",
+    "inspect-14.40",
+    "inspect-14.50",
+    "inspect-14.60",
+    "inspect-14.70",
+    "inspect-14.80",
+    "inspect-14.90",
+    "inspect-15.00",
+    "inspect-15.10",
+    "inspect-15.20",
+    "inspect-15.30",
+    "inspect-15.40",
+    "inspect-15.50",
+    "inspect-15.60",
+    "inspect-15.70",
+    "inspect-15.80",
+    "inspect-15.90",
+    "inspect-16.00",
+    "inspect-16.10",
+    "inspect-16.20",
+    "inspect-16.30",
+    "inspect-16.40",
+    "inspect-16.50",
+    "inspect-16.60",
+    "inspect-16.70",
+    "inspect-16.80",
+    "inspect-16.90",
+    "inspect-17.00",
+    "inspect-17.10",
+    "inspect-17.20",
+    "inspect-17.30",
+    "inspect-17.40",
+    "inspect-17.50",
+    "inspect-17.60",
+    "inspect-17.70",
+    "inspect-17.80",
+    "inspect-17.90",
+    "inspect-18.00",
+    "inspect-18.10",
+    "inspect-18.20",
+    "inspect-18.30",
+    "inspect-18.40",
+    "inspect-18.50",
+    "inspect-18.60",
+    "inspect-18.70",
+    "inspect-18.80",
+    "inspect-18.90",
+    "inspect-19.00",
+    "inspect-19.10",
+    "inspect-19.20",
+    "inspect-19.30",
+    "inspect-19.40",
+    "inspect-19.50",
+    "inspect-19.60",
+    "inspect-19.70",
+    "inspect-19.80",
+    "inspect-19.90",
+    "inspect-2.00",
+    "inspect-2.10",
+    "inspect-2.20",
+    "inspect-2.30",
+    "inspect-2.40",
+    "inspect-2.50",
+    "inspect-2.60",
+    "inspect-2.70",
+    "inspect-2.80",
+    "inspect-2.90",
+    "inspect-20.00",
+    "inspect-20.10",
+    "inspect-20.20",
+    "inspect-20.30",
+    "inspect-20.40",
+    "inspect-20.50",
+    "inspect-20.60",
+    "inspect-20.70",
+    "inspect-20.80",
+    "inspect-20.90",
+    "inspect-21.00",
+    "inspect-21.10",
+    "inspect-21.20",
+    "inspect-21.30",
+    "inspect-21.40",
+    "inspect-21.50",
+    "inspect-21.60",
+    "inspect-21.70",
+    "inspect-21.80",
+    "inspect-21.90",
+    "inspect-22.00",
+    "inspect-22.10",
+    "inspect-22.20",
+    "inspect-22.30",
+    "inspect-22.40",
+    "inspect-22.50",
+    "inspect-22.60",
+    "inspect-22.70",
+    "inspect-22.80",
+    "inspect-22.90",
+    "inspect-23.00",
+    "inspect-23.10",
+    "inspect-23.20",
+    "inspect-23.30",
+    "inspect-23.40",
+    "inspect-23.50",
+    "inspect-23.60",
+    "inspect-23.70",
+    "inspect-23.80",
+    "inspect-23.90",
+    "inspect-24.00",
+    "inspect-24.10",
+    "inspect-24.20",
+    "inspect-24.30",
+    "inspect-24.40",
+    "inspect-24.50",
+    "inspect-24.60",
+    "inspect-24.70",
+    "inspect-24.80",
+    "inspect-24.90",
+    "inspect-25.00",
+    "inspect-25.10",
+    "inspect-25.20",
+    "inspect-25.30",
+    "inspect-25.40",
+    "inspect-25.50",
+    "inspect-25.60",
+    "inspect-25.70",
+    "inspect-25.80",
+    "inspect-25.90",
+    "inspect-26.00",
+    "inspect-26.10",
+    "inspect-26.20",
+    "inspect-26.30",
+    "inspect-26.40",
+    "inspect-26.50",
+    "inspect-26.60",
+    "inspect-26.70",
+    "inspect-26.80",
+    "inspect-26.90",
+    "inspect-27.00",
+    "inspect-27.10",
+    "inspect-27.20",
+    "inspect-27.30",
+    "inspect-27.40",
+    "inspect-27.50",
+    "inspect-27.60",
+    "inspect-27.70",
+    "inspect-27.80",
+    "inspect-27.90",
+    "inspect-28.00",
+    "inspect-28.10",
+    "inspect-28.20",
+    "inspect-28.30",
+    "inspect-28.40",
+    "inspect-28.50",
+    "inspect-28.60",
+    "inspect-28.70",
+    "inspect-28.80",
+    "inspect-28.90",
+    "inspect-29.00",
+    "inspect-29.10",
+    "inspect-29.20",
+    "inspect-29.30",
+    "inspect-29.40",
+    "inspect-29.50",
+    "inspect-29.60",
+    "inspect-29.70",
+    "inspect-29.80",
+    "inspect-29.90",
+    "inspect-3.00",
+    "inspect-3.10",
+    "inspect-3.20",
+    "inspect-3.30",
+    "inspect-3.40",
+    "inspect-3.50",
+    "inspect-3.60",
+    "inspect-3.70",
+    "inspect-3.80",
+    "inspect-3.90",
+    "inspect-30.00",
+    "inspect-30.10",
+    "inspect-30.20",
+    "inspect-30.30",
+    "inspect-30.40",
+    "inspect-30.50",
+    "inspect-30.60",
+    "inspect-30.70",
+    "inspect-30.80",
+    "inspect-30.90",
+    "inspect-31.00",
+    "inspect-31.10",
+    "inspect-31.20",
+    "inspect-31.30",
+    "inspect-31.40",
+    "inspect-31.60",
+    "inspect-4.00",
+    "inspect-4.10",
+    "inspect-4.20",
+    "inspect-4.30",
+    "inspect-4.40",
+    "inspect-4.50",
+    "inspect-4.60",
+    "inspect-4.70",
+    "inspect-4.80",
+    "inspect-4.90",
+    "inspect-5.00",
+    "inspect-5.10",
+    "inspect-5.20",
+    "inspect-5.30",
+    "inspect-5.40",
+    "inspect-5.50",
+    "inspect-5.60",
+    "inspect-5.70",
+    "inspect-5.80",
+    "inspect-5.90",
+    "inspect-6.00",
+    "inspect-6.10",
+    "inspect-6.20",
+    "inspect-6.30",
+    "inspect-6.40",
+    "inspect-6.50",
+    "inspect-6.60",
+    "inspect-6.70",
+    "inspect-6.80",
+    "inspect-6.90",
+    "inspect-7.00",
+    "inspect-7.10",
+    "inspect-7.20",
+    "inspect-7.30",
+    "inspect-7.40",
+    "inspect-7.50",
+    "inspect-7.60",
+    "inspect-7.70",
+    "inspect-7.80",
+    "inspect-7.90",
+    "inspect-8.00",
+    "inspect-8.10",
+    "inspect-8.20",
+    "inspect-8.30",
+    "inspect-8.40",
+    "inspect-8.50",
+    "inspect-8.60",
+    "inspect-8.70",
+    "inspect-8.80",
+    "inspect-8.90",
+    "inspect-9.00",
+    "inspect-9.10",
+    "inspect-9.20",
+    "inspect-9.30",
+    "inspect-9.40",
+    "inspect-9.50",
+    "inspect-9.60",
+    "inspect-9.70",
+    "inspect-9.80",
+    "inspect-9.90",
+    "jump-0.00",
+    "jump-0.10",
+    "jump-0.20",
+    "jump-0.30",
+    "jump-0.40",
+    "jump-0.50",
+    "landing-0.00",
+    "landing-0.10",
+    "landing-0.20",
+    "landing-0.30",
+    "landing-0.40",
+    "landing-0.50",
+    "landing-0.60",
+    "landing-0.70",
+    "landing-0.80",
+    "landing-0.90",
+    "landing-1.00",
+    "landing-1.20",
+    "landing-1.30",
+    "pick_up-0.00",
+    "pick_up-0.20",
+    "pick_up-0.30",
+    "pick_up-0.40",
+    "pick_up-0.50",
+    "pick_up-0.60",
+    "pick_up-0.70",
+    "pick_up-0.80",
+    "praying-0.00",
+    "praying-0.10",
+    "praying-0.20",
+    "praying-0.30",
+    "praying-0.40",
+    "praying-0.50",
+    "praying-0.60",
+    "praying-0.70",
+    "praying-0.80",
+    "praying-0.90",
+    "praying-1.00",
+    "praying-1.10",
+    "praying-1.20",
+    "praying-1.30",
+    "praying-1.40",
+    "praying-1.50",
+    "praying-1.60",
+    "praying-1.70",
+    "praying-1.80",
+    "praying-1.90",
+    "praying-10.00",
+    "praying-10.10",
+    "praying-10.20",
+    "praying-10.30",
+    "praying-10.40",
+    "praying-10.50",
+    "praying-10.60",
+    "praying-2.00",
+    "praying-2.10",
+    "praying-2.20",
+    "praying-2.30",
+    "praying-2.40",
+    "praying-2.50",
+    "praying-2.60",
+    "praying-2.70",
+    "praying-2.80",
+    "praying-2.90",
+    "praying-3.00",
+    "praying-3.10",
+    "praying-3.20",
+    "praying-3.30",
+    "praying-3.40",
+    "praying-3.50",
+    "praying-3.60",
+    "praying-3.70",
+    "praying-3.80",
+    "praying-3.90",
+    "praying-4.00",
+    "praying-4.10",
+    "praying-4.20",
+    "praying-4.30",
+    "praying-4.40",
+    "praying-4.50",
+    "praying-4.60",
+    "praying-4.70",
+    "praying-4.80",
+    "praying-4.90",
+    "praying-5.00",
+    "praying-5.10",
+    "praying-5.20",
+    "praying-5.30",
+    "praying-5.40",
+    "praying-5.50",
+    "praying-5.60",
+    "praying-5.70",
+    "praying-5.80",
+    "praying-5.90",
+    "praying-6.00",
+    "praying-6.10",
+    "praying-6.20",
+    "praying-6.30",
+    "praying-6.40",
+    "praying-6.50",
+    "praying-6.60",
+    "praying-6.70",
+    "praying-6.80",
+    "praying-6.90",
+    "praying-7.00",
+    "praying-7.10",
+    "praying-7.20",
+    "praying-7.30",
+    "praying-7.40",
+    "praying-7.50",
+    "praying-7.60",
+    "praying-7.70",
+    "praying-7.80",
+    "praying-7.90",
+    "praying-8.00",
+    "praying-8.10",
+    "praying-8.20",
+    "praying-8.30",
+    "praying-8.40",
+    "praying-8.50",
+    "praying-8.60",
+    "praying-8.70",
+    "praying-8.80",
+    "praying-8.90",
+    "praying-9.00",
+    "praying-9.10",
+    "praying-9.20",
+    "praying-9.30",
+    "praying-9.40",
+    "praying-9.50",
+    "praying-9.60",
+    "praying-9.70",
+    "praying-9.80",
+    "praying-9.90",
+    "run-0.00",
+    "run-0.10",
+    "run-0.20",
+    "run-0.30",
+    "run-0.40",
+    "run-0.50",
+    "run-0.60",
+    "run-0.70",
+    "run-0.80",
+    "run-0.90",
+    "run-1.00",
+    "run-1.10",
+    "run-1.20",
+    "run-1.30",
+    "sit_ground-0.00",
+    "sit_ground-0.10",
+    "sit_ground-0.20",
+    "sit_ground-0.30",
+    "sit_ground-0.40",
+    "sit_ground-0.50",
+    "sit_ground-0.60",
+    "sit_ground-0.70",
+    "sit_ground-0.80",
+    "sit_ground-0.90",
+    "sit_ground-1.00",
+    "sit_ground-1.10",
+    "sit_ground-1.20",
+    "sit_ground-1.30",
+    "sit_ground-1.40",
+    "sit_ground-1.50",
+    "sit_ground-1.60",
+    "sit_ground-1.70",
+    "sit_ground-1.80",
+    "sit_ground-1.90",
+    "sit_ground-2.00",
+    "sit_ground-2.10",
+    "sit_ground-2.20",
+    "sit_ground-2.30",
+    "sit_ground-2.40",
+    "sit_ground-2.50",
+    "sit_ground-2.60",
+    "sit_ground-2.70",
+    "sit_ground-2.80",
+    "sit_ground-2.90",
+    "sit_ground-3.00",
+    "sit_ground-3.10",
+    "sit_ground-3.20",
+    "sit_ground-3.30",
+    "sit_ground-3.40",
+    "sit_ground-3.50",
+    "sit_ground-3.60",
+    "sit_ground-3.70",
+    "sit_ground-3.80",
+    "sit_ground-3.90",
+    "sit_ground-4.00",
+    "sit_ground-4.10",
+    "sit_ground-4.20",
+    "sit_ground-4.30",
+    "sit_ground-4.40",
+    "sit_ground-4.50",
+    "sit_ground-4.60",
+    "sit_ground-4.70",
+    "sit_ground-4.80",
+    "sit_ground-4.90",
+    "sit_ground-5.00",
+    "sit_ground-5.10",
+    "sit_ground-5.20",
+    "sit_ground-5.30",
+    "sit_ground-5.40",
+    "sit_ground-5.50",
+    "sit_ground-5.60",
+    "sit_ground-5.70",
+    "sit_ground-5.80",
+    "sit_ground-5.90",
+    "sit_ground-6.00",
+    "sit_ground-6.10",
+    "sit_ground-6.20",
+    "sit_ground-6.30",
+    "sit_ground-6.40",
+    "sit_ground-6.50",
+    "sit_ground-6.60",
+    "sit_ground-6.70",
+    "sit_ground-6.80",
+    "sit_ground-6.90",
+    "sit_ground-7.00",
+    "sit_ground-7.10",
+    "sit_ground-7.20",
+    "sit_ground-7.30",
+    "sit_ground-7.40",
+    "sit_ground-7.50",
+    "sit_ground-7.60",
+    "sit_ground-7.70",
+    "sit_ground-7.80",
+    "sit_ground-7.90",
+    "sit_ground-8.00",
+    "sit_ground-8.10",
+    "sit_ground-8.20",
+    "sit_ground-8.30",
+    "sit_ground-8.40",
+    "sit_ground-8.50",
+    "sit_ground-8.60",
+    "sit_ground-8.70",
+    "sit_ground-8.80",
+    "sit_ground-8.90",
+    "sit_ground-9.00",
+    "sit_ground-9.10",
+    "sit_ground-9.20",
+    "sit_ground-9.30",
+    "sneak-0.00",
+    "sneak-0.10",
+    "sneak-0.20",
+    "sneak-0.30",
+    "sneak-0.40",
+    "sneak-0.50",
+    "sneak-0.60",
+    "sneak-0.70",
+    "sneak-0.80",
+    "sneak-0.90",
+    "sneak-1.00",
+    "sneak-1.10",
+    "sneak-1.20",
+    "sneak-1.30",
+    "sneak-1.40",
+    "sneak-1.50",
+    "sneak-1.60",
+    "sneak-1.70",
+    "sneak-1.80",
+    "sneak-1.90",
+    "sneak-10.00",
+    "sneak-10.10",
+    "sneak-10.20",
+    "sneak-10.30",
+    "sneak-10.40",
+    "sneak-10.50",
+    "sneak-10.60",
+    "sneak-10.70",
+    "sneak-10.80",
+    "sneak-10.90",
+    "sneak-11.00",
+    "sneak-11.10",
+    "sneak-11.20",
+    "sneak-11.30",
+    "sneak-11.40",
+    "sneak-11.50",
+    "sneak-11.60",
+    "sneak-11.70",
+    "sneak-2.00",
+    "sneak-2.10",
+    "sneak-2.20",
+    "sneak-2.30",
+    "sneak-2.40",
+    "sneak-2.50",
+    "sneak-2.60",
+    "sneak-2.70",
+    "sneak-2.80",
+    "sneak-2.90",
+    "sneak-3.00",
+    "sneak-3.10",
+    "sneak-3.20",
+    "sneak-3.30",
+    "sneak-3.40",
+    "sneak-3.50",
+    "sneak-3.60",
+    "sneak-3.70",
+    "sneak-3.80",
+    "sneak-3.90",
+    "sneak-4.00",
+    "sneak-4.10",
+    "sneak-4.20",
+    "sneak-4.30",
+    "sneak-4.40",
+    "sneak-4.50",
+    "sneak-4.60",
+    "sneak-4.70",
+    "sneak-4.80",
+    "sneak-4.90",
+    "sneak-5.00",
+    "sneak-5.10",
+    "sneak-5.20",
+    "sneak-5.30",
+    "sneak-5.40",
+    "sneak-5.50",
+    "sneak-5.60",
+    "sneak-5.70",
+    "sneak-5.80",
+    "sneak-5.90",
+    "sneak-6.00",
+    "sneak-6.10",
+    "sneak-6.20",
+    "sneak-6.30",
+    "sneak-6.40",
+    "sneak-6.50",
+    "sneak-6.60",
+    "sneak-6.70",
+    "sneak-6.80",
+    "sneak-6.90",
+    "sneak-7.00",
+    "sneak-7.10",
+    "sneak-7.20",
+    "sneak-7.30",
+    "sneak-7.40",
+    "sneak-7.50",
+    "sneak-7.60",
+    "sneak-7.70",
+    "sneak-7.80",
+    "sneak-7.90",
+    "sneak-8.00",
+    "sneak-8.10",
+    "sneak-8.20",
+    "sneak-8.30",
+    "sneak-8.40",
+    "sneak-8.50",
+    "sneak-8.60",
+    "sneak-8.70",
+    "sneak-8.80",
+    "sneak-8.90",
+    "sneak-9.00",
+    "sneak-9.10",
+    "sneak-9.20",
+    "sneak-9.30",
+    "sneak-9.40",
+    "sneak-9.50",
+    "sneak-9.60",
+    "sneak-9.70",
+    "sneak-9.80",
+    "sneak-9.90",
+    "sneak_walk-0.00",
+    "sneak_walk-0.10",
+    "sneak_walk-0.20",
+    "sneak_walk-0.30",
+    "sneak_walk-0.40",
+    "sneak_walk-0.50",
+    "sneak_walk-0.60",
+    "sneak_walk-0.70",
+    "sneak_walk-0.80",
+    "sneak_walk-0.90",
+    "sneak_walk-1.00",
+    "sneak_walk-1.10",
+    "sneak_walk-1.20",
+    "sneak_walk-1.30",
+    "sneak_walk-1.40",
+    "sneak_walk-1.50",
+    "sneak_walk-1.60",
+    "sneak_walk-1.70",
+    "sneak_walk-1.80",
+    "sneak_walk-1.90",
+    "sneak_walk-2.00",
+    "sneak_walk-2.10",
+    "sneak_walk-2.20",
+    "sneak_walk-2.30",
+    "sneak_walk-2.40",
+    "sneak_walk-2.50",
+    "sneak_walk-2.60",
+    "sneak_walk-2.70",
+    "sneak_walk-2.80",
+    "sneak_walk-2.90",
+    "sneak_walk-3.00",
+    "sneak_walk-3.10",
+    "sneak_walk-3.20",
+    "sneak_walk-3.30",
+    "sneak_walk-3.40",
+    "sneak_walk-3.50",
+    "sneak_walk-3.60",
+    "sneak_walk-3.70",
+    "sneak_walk-3.80",
+    "sneak_walk-3.90",
+    "sneak_walk-4.00",
+    "sneak_walk-4.10",
+    "sneak_walk-4.20",
+    "sneak_walk-4.30",
+    "sneak_walk-4.40",
+    "sneak_walk-4.50",
+    "sneak_walk-4.60",
+    "sneak_walk-4.70",
+    "sneak_walk-4.80",
+    "sneak_walk-4.90",
+    "sneak_walk-5.00",
+    "sneak_walk-5.10",
+    "sneak_walk-5.20",
+    "sneak_walk-5.30",
+    "sneak_walk-5.40",
+    "sneak_walk-5.50",
+    "sneak_walk-5.60",
+    "sneak_walk-5.70",
+    "sneak_walk-5.80",
+    "sneak_walk-5.90",
+    "sneak_walk-6.00",
+    "sneak_walk-6.10",
+    "sneak_walk-6.20",
+    "sneak_walk-6.30",
+    "sneak_walk-6.40",
+    "sneak_walk-6.50",
+    "sneak_walk-6.60",
+    "sneak_walk-6.70",
+    "sneak_walk-6.80",
+    "sneak_walk-6.90",
+    "sneak_walk-7.00",
+    "sneak_walk-7.10",
+    "sneak_walk-7.20",
+    "sneak_walk-7.30",
+    "sneak_walk-7.40",
+    "sneak_walk-7.50",
+    "sneak_walk-7.60",
+    "sneak_walk-7.70",
+    "sneak_walk-7.80",
+    "sneak_walk-7.90",
+    "sneak_walk-8.00",
+    "sneak_walk-8.10",
+    "sneak_walk-8.20",
+    "sneak_walk-8.30",
+    "sneak_walk-8.40",
+    "sneak_walk-8.50",
+    "sneak_walk-8.60",
+    "sneak_walk-8.70",
+    "sneak_walk-8.80",
+    "sprint-0.00",
+    "sprint-0.10",
+    "sprint-0.20",
+    "sprint-0.30",
+    "sprint-0.40",
+    "sprint-0.50",
+    "sprint-0.60",
+    "sprint-0.70",
+    "sprint-0.80",
+    "sprint-0.90",
+    "sprint-1.00",
+    "sprint-1.10",
+    "sprint-1.20",
+    "walk-0.10",
+    "walk-0.20",
+    "walk-0.30",
+    "walk-1.10",
+    "walk-1.20"
+   ],
+   "arm_into_body": [
+    "assist-0.00",
+    "assist-0.10",
+    "assist-0.20",
+    "assist-0.30",
+    "assist-0.40",
+    "assist-0.60",
+    "assist-0.70",
+    "assist-1.10",
+    "assist-1.20",
+    "assist-1.60",
+    "assist-1.70",
+    "assist-1.80",
+    "assist-1.90",
+    "assist-2.00",
+    "assist-2.10",
+    "corpse-10.00",
+    "corpse-10.10",
+    "corpse-10.20",
+    "corpse-10.30",
+    "corpse-10.40",
+    "corpse-10.50",
+    "corpse-10.60",
+    "corpse-10.70",
+    "corpse-10.80",
+    "corpse-10.90",
+    "corpse-11.00",
+    "corpse-11.10",
+    "corpse-11.20",
+    "corpse-11.30",
+    "corpse-11.40",
+    "corpse-11.50",
+    "corpse-11.60",
+    "corpse-11.70",
+    "corpse-8.00",
+    "corpse-8.80",
+    "corpse-8.90",
+    "corpse-9.80",
+    "corpse-9.90",
+    "fall-0.00",
+    "fall-0.10",
+    "fall-0.20",
+    "fall-0.30",
+    "fall-0.40",
+    "fall-0.50",
+    "fall-0.60",
+    "fall-0.70",
+    "fall-0.80",
+    "flowers-10.00",
+    "flowers-10.10",
+    "flowers-10.20",
+    "flowers-10.30",
+    "flowers-10.40",
+    "flowers-10.50",
+    "flowers-10.60",
+    "flowers-10.70",
+    "flowers-10.80",
+    "flowers-10.90",
+    "flowers-11.00",
+    "flowers-11.10",
+    "flowers-11.20",
+    "flowers-11.30",
+    "flowers-11.40",
+    "flowers-11.50",
+    "flowers-11.60",
+    "flowers-11.70",
+    "flowers-11.80",
+    "flowers-11.90",
+    "flowers-12.00",
+    "flowers-12.10",
+    "flowers-12.20",
+    "flowers-12.30",
+    "flowers-12.40",
+    "flowers-12.50",
+    "flowers-12.60",
+    "flowers-12.70",
+    "flowers-12.80",
+    "flowers-12.90",
+    "flowers-13.00",
+    "flowers-13.10",
+    "flowers-13.20",
+    "flowers-13.30",
+    "flowers-13.40",
+    "flowers-13.50",
+    "flowers-13.60",
+    "flowers-13.70",
+    "flowers-13.80",
+    "flowers-13.90",
+    "flowers-14.00",
+    "flowers-14.10",
+    "flowers-14.20",
+    "flowers-14.30",
+    "flowers-14.40",
+    "flowers-14.50",
+    "flowers-14.60",
+    "flowers-14.70",
+    "flowers-14.80",
+    "flowers-14.90",
+    "flowers-15.00",
+    "flowers-15.10",
+    "flowers-15.20",
+    "flowers-15.30",
+    "flowers-15.40",
+    "flowers-15.50",
+    "flowers-15.60",
+    "flowers-15.70",
+    "flowers-15.80",
+    "flowers-15.90",
+    "flowers-16.00",
+    "flowers-16.10",
+    "flowers-16.20",
+    "flowers-16.30",
+    "flowers-16.40",
+    "flowers-16.50",
+    "flowers-16.60",
+    "flowers-16.70",
+    "flowers-16.80",
+    "flowers-16.90",
+    "flowers-17.00",
+    "flowers-17.10",
+    "flowers-17.20",
+    "flowers-17.30",
+    "flowers-17.40",
+    "flowers-17.50",
+    "flowers-17.60",
+    "flowers-17.70",
+    "flowers-17.80",
+    "flowers-17.90",
+    "flowers-18.00",
+    "flowers-18.10",
+    "flowers-18.20",
+    "flowers-18.30",
+    "flowers-18.40",
+    "flowers-18.50",
+    "flowers-18.60",
+    "flowers-18.70",
+    "flowers-18.80",
+    "flowers-18.90",
+    "flowers-19.00",
+    "flowers-19.10",
+    "flowers-19.20",
+    "flowers-19.30",
+    "flowers-19.40",
+    "flowers-19.50",
+    "flowers-19.60",
+    "flowers-19.70",
+    "flowers-19.80",
+    "flowers-19.90",
+    "flowers-2.40",
+    "flowers-2.50",
+    "flowers-2.60",
+    "flowers-2.70",
+    "flowers-2.80",
+    "flowers-2.90",
+    "flowers-20.00",
+    "flowers-20.10",
+    "flowers-20.20",
+    "flowers-20.30",
+    "flowers-20.40",
+    "flowers-20.50",
+    "flowers-20.80",
+    "flowers-21.10",
+    "flowers-21.20",
+    "flowers-3.00",
+    "flowers-3.10",
+    "flowers-3.20",
+    "flowers-3.30",
+    "flowers-3.40",
+    "flowers-3.50",
+    "flowers-3.60",
+    "flowers-3.70",
+    "flowers-3.80",
+    "flowers-3.90",
+    "flowers-4.00",
+    "flowers-4.40",
+    "flowers-4.50",
+    "flowers-4.60",
+    "flowers-4.70",
+    "flowers-4.80",
+    "flowers-4.90",
+    "flowers-5.00",
+    "flowers-5.10",
+    "flowers-5.20",
+    "flowers-5.30",
+    "flowers-5.40",
+    "flowers-5.50",
+    "flowers-5.60",
+    "flowers-5.70",
+    "flowers-5.80",
+    "flowers-5.90",
+    "flowers-6.00",
+    "flowers-6.10",
+    "flowers-6.20",
+    "flowers-6.30",
+    "flowers-6.40",
+    "flowers-6.50",
+    "flowers-6.60",
+    "flowers-6.70",
+    "flowers-6.80",
+    "flowers-6.90",
+    "flowers-7.00",
+    "flowers-7.10",
+    "flowers-7.20",
+    "flowers-7.30",
+    "flowers-7.40",
+    "flowers-7.50",
+    "flowers-7.60",
+    "flowers-7.70",
+    "flowers-7.80",
+    "flowers-7.90",
+    "flowers-8.00",
+    "flowers-8.10",
+    "flowers-8.20",
+    "flowers-8.30",
+    "flowers-8.40",
+    "flowers-8.50",
+    "flowers-8.60",
+    "flowers-8.70",
+    "flowers-8.80",
+    "flowers-8.90",
+    "flowers-9.00",
+    "flowers-9.10",
+    "flowers-9.20",
+    "flowers-9.30",
+    "flowers-9.40",
+    "flowers-9.50",
+    "flowers-9.60",
+    "flowers-9.70",
+    "flowers-9.80",
+    "flowers-9.90",
+    "inspect-0.70",
+    "inspect-0.80",
+    "inspect-0.90",
+    "inspect-1.00",
+    "inspect-1.50",
+    "inspect-1.60",
+    "inspect-1.70",
+    "inspect-1.80",
+    "inspect-1.90",
+    "inspect-10.00",
+    "inspect-10.10",
+    "inspect-10.20",
+    "inspect-10.30",
+    "inspect-10.40",
+    "inspect-10.50",
+    "inspect-10.60",
+    "inspect-10.70",
+    "inspect-10.80",
+    "inspect-10.90",
+    "inspect-11.00",
+    "inspect-11.10",
+    "inspect-11.20",
+    "inspect-11.30",
+    "inspect-11.40",
+    "inspect-11.50",
+    "inspect-11.60",
+    "inspect-11.70",
+    "inspect-11.80",
+    "inspect-11.90",
+    "inspect-12.00",
+    "inspect-12.10",
+    "inspect-12.20",
+    "inspect-12.30",
+    "inspect-12.40",
+    "inspect-12.50",
+    "inspect-12.60",
+    "inspect-12.70",
+    "inspect-12.80",
+    "inspect-12.90",
+    "inspect-13.00",
+    "inspect-13.10",
+    "inspect-13.20",
+    "inspect-13.30",
+    "inspect-13.40",
+    "inspect-13.50",
+    "inspect-13.60",
+    "inspect-13.70",
+    "inspect-13.80",
+    "inspect-13.90",
+    "inspect-14.00",
+    "inspect-14.10",
+    "inspect-14.20",
+    "inspect-14.30",
+    "inspect-14.40",
+    "inspect-14.50",
+    "inspect-14.60",
+    "inspect-14.70",
+    "inspect-14.80",
+    "inspect-14.90",
+    "inspect-15.00",
+    "inspect-15.10",
+    "inspect-15.20",
+    "inspect-15.30",
+    "inspect-15.40",
+    "inspect-15.50",
+    "inspect-15.60",
+    "inspect-15.70",
+    "inspect-15.80",
+    "inspect-15.90",
+    "inspect-16.00",
+    "inspect-16.10",
+    "inspect-16.20",
+    "inspect-16.30",
+    "inspect-16.40",
+    "inspect-16.50",
+    "inspect-16.60",
+    "inspect-16.70",
+    "inspect-16.80",
+    "inspect-16.90",
+    "inspect-17.00",
+    "inspect-17.10",
+    "inspect-17.20",
+    "inspect-17.30",
+    "inspect-17.40",
+    "inspect-17.50",
+    "inspect-17.60",
+    "inspect-17.70",
+    "inspect-17.80",
+    "inspect-17.90",
+    "inspect-18.00",
+    "inspect-18.10",
+    "inspect-18.20",
+    "inspect-18.30",
+    "inspect-18.40",
+    "inspect-18.50",
+    "inspect-18.60",
+    "inspect-18.70",
+    "inspect-18.80",
+    "inspect-18.90",
+    "inspect-19.00",
+    "inspect-19.10",
+    "inspect-19.20",
+    "inspect-19.30",
+    "inspect-19.40",
+    "inspect-19.50",
+    "inspect-19.60",
+    "inspect-19.70",
+    "inspect-19.80",
+    "inspect-19.90",
+    "inspect-2.00",
+    "inspect-2.10",
+    "inspect-2.20",
+    "inspect-2.30",
+    "inspect-2.40",
+    "inspect-2.50",
+    "inspect-2.60",
+    "inspect-2.70",
+    "inspect-2.80",
+    "inspect-2.90",
+    "inspect-20.00",
+    "inspect-20.10",
+    "inspect-20.20",
+    "inspect-20.30",
+    "inspect-20.40",
+    "inspect-20.50",
+    "inspect-20.60",
+    "inspect-20.70",
+    "inspect-20.80",
+    "inspect-20.90",
+    "inspect-21.00",
+    "inspect-21.10",
+    "inspect-21.20",
+    "inspect-21.30",
+    "inspect-21.40",
+    "inspect-21.50",
+    "inspect-21.60",
+    "inspect-21.70",
+    "inspect-21.80",
+    "inspect-21.90",
+    "inspect-22.00",
+    "inspect-22.10",
+    "inspect-22.20",
+    "inspect-22.30",
+    "inspect-22.40",
+    "inspect-22.50",
+    "inspect-22.60",
+    "inspect-22.70",
+    "inspect-22.80",
+    "inspect-22.90",
+    "inspect-23.00",
+    "inspect-23.10",
+    "inspect-23.20",
+    "inspect-23.30",
+    "inspect-23.40",
+    "inspect-23.50",
+    "inspect-23.60",
+    "inspect-23.70",
+    "inspect-23.80",
+    "inspect-23.90",
+    "inspect-24.00",
+    "inspect-24.10",
+    "inspect-24.20",
+    "inspect-24.30",
+    "inspect-24.40",
+    "inspect-24.50",
+    "inspect-24.60",
+    "inspect-24.70",
+    "inspect-24.80",
+    "inspect-24.90",
+    "inspect-25.00",
+    "inspect-25.10",
+    "inspect-25.20",
+    "inspect-25.30",
+    "inspect-25.40",
+    "inspect-25.50",
+    "inspect-25.60",
+    "inspect-25.70",
+    "inspect-25.80",
+    "inspect-25.90",
+    "inspect-26.00",
+    "inspect-26.10",
+    "inspect-26.20",
+    "inspect-26.30",
+    "inspect-26.40",
+    "inspect-26.50",
+    "inspect-26.60",
+    "inspect-26.70",
+    "inspect-26.80",
+    "inspect-26.90",
+    "inspect-27.00",
+    "inspect-27.10",
+    "inspect-27.20",
+    "inspect-27.30",
+    "inspect-27.40",
+    "inspect-27.50",
+    "inspect-27.60",
+    "inspect-27.70",
+    "inspect-27.80",
+    "inspect-27.90",
+    "inspect-28.00",
+    "inspect-28.10",
+    "inspect-28.20",
+    "inspect-28.30",
+    "inspect-28.40",
+    "inspect-28.50",
+    "inspect-28.60",
+    "inspect-28.70",
+    "inspect-28.80",
+    "inspect-28.90",
+    "inspect-29.00",
+    "inspect-29.10",
+    "inspect-29.20",
+    "inspect-29.30",
+    "inspect-29.40",
+    "inspect-29.50",
+    "inspect-29.60",
+    "inspect-29.70",
+    "inspect-29.80",
+    "inspect-29.90",
+    "inspect-3.00",
+    "inspect-3.10",
+    "inspect-3.20",
+    "inspect-3.30",
+    "inspect-3.40",
+    "inspect-3.50",
+    "inspect-3.60",
+    "inspect-3.70",
+    "inspect-3.80",
+    "inspect-3.90",
+    "inspect-30.00",
+    "inspect-30.10",
+    "inspect-30.20",
+    "inspect-30.30",
+    "inspect-30.40",
+    "inspect-30.50",
+    "inspect-30.60",
+    "inspect-30.70",
+    "inspect-30.80",
+    "inspect-30.90",
+    "inspect-31.00",
+    "inspect-31.10",
+    "inspect-31.20",
+    "inspect-31.30",
+    "inspect-31.60",
+    "inspect-4.00",
+    "inspect-4.10",
+    "inspect-4.20",
+    "inspect-4.30",
+    "inspect-4.40",
+    "inspect-4.50",
+    "inspect-4.60",
+    "inspect-4.70",
+    "inspect-4.80",
+    "inspect-4.90",
+    "inspect-5.00",
+    "inspect-5.10",
+    "inspect-5.20",
+    "inspect-5.30",
+    "inspect-5.40",
+    "inspect-5.50",
+    "inspect-5.60",
+    "inspect-5.70",
+    "inspect-5.80",
+    "inspect-5.90",
+    "inspect-6.00",
+    "inspect-6.10",
+    "inspect-6.20",
+    "inspect-6.30",
+    "inspect-6.40",
+    "inspect-6.50",
+    "inspect-6.60",
+    "inspect-6.70",
+    "inspect-6.80",
+    "inspect-6.90",
+    "inspect-7.00",
+    "inspect-7.10",
+    "inspect-7.20",
+    "inspect-7.30",
+    "inspect-7.40",
+    "inspect-7.50",
+    "inspect-7.60",
+    "inspect-7.70",
+    "inspect-7.80",
+    "inspect-7.90",
+    "inspect-8.00",
+    "inspect-8.10",
+    "inspect-8.20",
+    "inspect-8.30",
+    "inspect-8.40",
+    "inspect-8.50",
+    "inspect-8.60",
+    "inspect-8.70",
+    "inspect-8.80",
+    "inspect-8.90",
+    "inspect-9.00",
+    "inspect-9.10",
+    "inspect-9.20",
+    "inspect-9.30",
+    "inspect-9.40",
+    "inspect-9.50",
+    "inspect-9.60",
+    "inspect-9.70",
+    "inspect-9.80",
+    "inspect-9.90",
+    "jump-0.00",
+    "jump-0.10",
+    "jump-0.20",
+    "jump-0.30",
+    "jump-0.40",
+    "jump-0.50",
+    "landing-0.00",
+    "landing-0.10",
+    "landing-0.20",
+    "landing-0.30",
+    "landing-0.40",
+    "landing-0.50",
+    "landing-0.60",
+    "landing-0.80",
+    "landing-0.90",
+    "landing-1.00",
+    "pick_up-0.00",
+    "pick_up-0.30",
+    "pick_up-0.40",
+    "pick_up-0.50",
+    "pick_up-0.60",
+    "pick_up-0.70",
+    "pick_up-0.80",
+    "praying-0.00",
+    "praying-0.10",
+    "praying-0.20",
+    "praying-0.30",
+    "praying-0.40",
+    "praying-0.50",
+    "praying-0.60",
+    "praying-0.70",
+    "praying-0.80",
+    "praying-0.90",
+    "praying-1.00",
+    "praying-1.10",
+    "praying-1.20",
+    "praying-1.30",
+    "praying-1.40",
+    "praying-1.50",
+    "praying-1.60",
+    "praying-1.70",
+    "praying-1.80",
+    "praying-1.90",
+    "praying-10.00",
+    "praying-10.10",
+    "praying-10.20",
+    "praying-10.30",
+    "praying-10.40",
+    "praying-10.50",
+    "praying-10.60",
+    "praying-2.00",
+    "praying-2.10",
+    "praying-2.20",
+    "praying-2.30",
+    "praying-2.40",
+    "praying-2.50",
+    "praying-2.60",
+    "praying-2.70",
+    "praying-2.80",
+    "praying-2.90",
+    "praying-3.00",
+    "praying-3.10",
+    "praying-3.20",
+    "praying-3.30",
+    "praying-3.40",
+    "praying-3.50",
+    "praying-3.60",
+    "praying-3.70",
+    "praying-3.80",
+    "praying-3.90",
+    "praying-4.00",
+    "praying-4.10",
+    "praying-4.20",
+    "praying-4.30",
+    "praying-4.40",
+    "praying-4.50",
+    "praying-4.60",
+    "praying-4.70",
+    "praying-4.80",
+    "praying-4.90",
+    "praying-5.00",
+    "praying-5.10",
+    "praying-5.20",
+    "praying-5.30",
+    "praying-5.40",
+    "praying-5.50",
+    "praying-5.60",
+    "praying-5.70",
+    "praying-5.80",
+    "praying-5.90",
+    "praying-6.00",
+    "praying-6.10",
+    "praying-6.20",
+    "praying-6.30",
+    "praying-6.40",
+    "praying-6.50",
+    "praying-6.60",
+    "praying-6.70",
+    "praying-6.80",
+    "praying-6.90",
+    "praying-7.00",
+    "praying-7.10",
+    "praying-7.20",
+    "praying-7.30",
+    "praying-7.40",
+    "praying-7.50",
+    "praying-7.60",
+    "praying-7.70",
+    "praying-7.80",
+    "praying-7.90",
+    "praying-8.00",
+    "praying-8.10",
+    "praying-8.20",
+    "praying-8.30",
+    "praying-8.40",
+    "praying-8.50",
+    "praying-8.60",
+    "praying-8.70",
+    "praying-8.80",
+    "praying-8.90",
+    "praying-9.00",
+    "praying-9.10",
+    "praying-9.20",
+    "praying-9.30",
+    "praying-9.40",
+    "praying-9.50",
+    "praying-9.60",
+    "praying-9.70",
+    "praying-9.80",
+    "praying-9.90",
+    "run-0.00",
+    "run-0.10",
+    "run-0.20",
+    "run-0.30",
+    "run-0.40",
+    "run-0.50",
+    "run-0.60",
+    "run-0.70",
+    "run-0.80",
+    "run-0.90",
+    "run-1.00",
+    "run-1.10",
+    "run-1.20",
+    "run-1.30",
+    "sit_ground-0.00",
+    "sit_ground-0.10",
+    "sit_ground-0.20",
+    "sit_ground-0.30",
+    "sit_ground-0.40",
+    "sit_ground-0.50",
+    "sit_ground-0.60",
+    "sit_ground-0.70",
+    "sit_ground-0.80",
+    "sit_ground-0.90",
+    "sit_ground-1.00",
+    "sit_ground-1.30",
+    "sit_ground-1.40",
+    "sit_ground-1.50",
+    "sit_ground-1.60",
+    "sit_ground-1.70",
+    "sit_ground-1.80",
+    "sit_ground-1.90",
+    "sit_ground-2.00",
+    "sit_ground-2.10",
+    "sit_ground-2.20",
+    "sit_ground-2.30",
+    "sit_ground-2.40",
+    "sit_ground-2.50",
+    "sit_ground-2.60",
+    "sit_ground-2.70",
+    "sit_ground-2.80",
+    "sit_ground-2.90",
+    "sit_ground-3.00",
+    "sit_ground-3.10",
+    "sit_ground-3.20",
+    "sit_ground-3.30",
+    "sit_ground-3.40",
+    "sit_ground-3.50",
+    "sit_ground-3.60",
+    "sit_ground-3.70",
+    "sit_ground-3.80",
+    "sit_ground-3.90",
+    "sit_ground-4.00",
+    "sit_ground-4.10",
+    "sit_ground-4.20",
+    "sit_ground-4.30",
+    "sit_ground-4.40",
+    "sit_ground-4.50",
+    "sit_ground-4.60",
+    "sit_ground-4.70",
+    "sit_ground-4.80",
+    "sit_ground-4.90",
+    "sit_ground-5.00",
+    "sit_ground-5.10",
+    "sit_ground-5.20",
+    "sit_ground-5.30",
+    "sit_ground-5.40",
+    "sit_ground-5.50",
+    "sit_ground-5.60",
+    "sit_ground-5.70",
+    "sit_ground-5.80",
+    "sit_ground-5.90",
+    "sit_ground-6.00",
+    "sit_ground-6.10",
+    "sit_ground-6.20",
+    "sit_ground-6.30",
+    "sit_ground-6.40",
+    "sit_ground-6.50",
+    "sit_ground-6.60",
+    "sit_ground-6.70",
+    "sit_ground-6.80",
+    "sit_ground-6.90",
+    "sit_ground-7.00",
+    "sit_ground-7.10",
+    "sit_ground-7.20",
+    "sit_ground-7.30",
+    "sit_ground-7.40",
+    "sit_ground-7.50",
+    "sit_ground-7.60",
+    "sit_ground-7.70",
+    "sit_ground-7.80",
+    "sit_ground-7.90",
+    "sit_ground-8.00",
+    "sit_ground-8.10",
+    "sit_ground-8.20",
+    "sit_ground-8.30",
+    "sit_ground-8.40",
+    "sit_ground-8.50",
+    "sit_ground-8.60",
+    "sit_ground-8.70",
+    "sit_ground-8.80",
+    "sit_ground-8.90",
+    "sit_ground-9.00",
+    "sit_ground-9.10",
+    "sit_ground-9.20",
+    "sit_ground-9.30",
+    "sneak-0.00",
+    "sneak-0.10",
+    "sneak-0.20",
+    "sneak-0.30",
+    "sneak-0.40",
+    "sneak-0.50",
+    "sneak-0.60",
+    "sneak-0.70",
+    "sneak-0.80",
+    "sneak-0.90",
+    "sneak-1.00",
+    "sneak-1.10",
+    "sneak-1.20",
+    "sneak-1.30",
+    "sneak-1.40",
+    "sneak-1.50",
+    "sneak-1.60",
+    "sneak-1.70",
+    "sneak-1.80",
+    "sneak-1.90",
+    "sneak-10.00",
+    "sneak-10.10",
+    "sneak-10.20",
+    "sneak-10.30",
+    "sneak-10.40",
+    "sneak-10.50",
+    "sneak-10.60",
+    "sneak-10.70",
+    "sneak-10.80",
+    "sneak-10.90",
+    "sneak-11.00",
+    "sneak-11.10",
+    "sneak-11.20",
+    "sneak-11.30",
+    "sneak-11.40",
+    "sneak-11.50",
+    "sneak-11.60",
+    "sneak-11.70",
+    "sneak-2.00",
+    "sneak-2.10",
+    "sneak-2.20",
+    "sneak-2.30",
+    "sneak-2.40",
+    "sneak-2.50",
+    "sneak-2.60",
+    "sneak-2.70",
+    "sneak-2.80",
+    "sneak-2.90",
+    "sneak-3.00",
+    "sneak-3.10",
+    "sneak-3.20",
+    "sneak-3.30",
+    "sneak-3.40",
+    "sneak-3.50",
+    "sneak-3.60",
+    "sneak-3.70",
+    "sneak-3.80",
+    "sneak-3.90",
+    "sneak-4.00",
+    "sneak-4.10",
+    "sneak-4.20",
+    "sneak-4.30",
+    "sneak-4.40",
+    "sneak-4.50",
+    "sneak-4.60",
+    "sneak-4.70",
+    "sneak-4.80",
+    "sneak-4.90",
+    "sneak-5.00",
+    "sneak-5.10",
+    "sneak-5.20",
+    "sneak-5.30",
+    "sneak-5.40",
+    "sneak-5.50",
+    "sneak-5.60",
+    "sneak-5.70",
+    "sneak-5.80",
+    "sneak-5.90",
+    "sneak-6.00",
+    "sneak-6.10",
+    "sneak-6.20",
+    "sneak-6.30",
+    "sneak-6.40",
+    "sneak-6.50",
+    "sneak-6.60",
+    "sneak-6.70",
+    "sneak-6.80",
+    "sneak-6.90",
+    "sneak-7.00",
+    "sneak-7.10",
+    "sneak-7.20",
+    "sneak-7.30",
+    "sneak-7.40",
+    "sneak-7.50",
+    "sneak-7.60",
+    "sneak-7.70",
+    "sneak-7.80",
+    "sneak-7.90",
+    "sneak-8.00",
+    "sneak-8.10",
+    "sneak-8.20",
+    "sneak-8.30",
+    "sneak-8.40",
+    "sneak-8.50",
+    "sneak-8.60",
+    "sneak-8.70",
+    "sneak-8.80",
+    "sneak-8.90",
+    "sneak-9.00",
+    "sneak-9.10",
+    "sneak-9.20",
+    "sneak-9.30",
+    "sneak-9.40",
+    "sneak-9.50",
+    "sneak-9.60",
+    "sneak-9.70",
+    "sneak-9.80",
+    "sneak-9.90",
+    "sneak_walk-0.00",
+    "sneak_walk-0.10",
+    "sneak_walk-0.20",
+    "sneak_walk-0.30",
+    "sneak_walk-0.40",
+    "sneak_walk-0.50",
+    "sneak_walk-0.60",
+    "sneak_walk-0.70",
+    "sneak_walk-0.80",
+    "sneak_walk-0.90",
+    "sneak_walk-1.00",
+    "sneak_walk-1.10",
+    "sneak_walk-1.20",
+    "sneak_walk-1.30",
+    "sneak_walk-1.40",
+    "sneak_walk-1.50",
+    "sneak_walk-1.60",
+    "sneak_walk-1.70",
+    "sneak_walk-1.80",
+    "sneak_walk-1.90",
+    "sneak_walk-2.00",
+    "sneak_walk-2.10",
+    "sneak_walk-2.20",
+    "sneak_walk-2.30",
+    "sneak_walk-2.40",
+    "sneak_walk-2.50",
+    "sneak_walk-2.60",
+    "sneak_walk-2.70",
+    "sneak_walk-2.80",
+    "sneak_walk-2.90",
+    "sneak_walk-3.00",
+    "sneak_walk-3.10",
+    "sneak_walk-3.20",
+    "sneak_walk-3.30",
+    "sneak_walk-3.40",
+    "sneak_walk-3.50",
+    "sneak_walk-3.60",
+    "sneak_walk-3.70",
+    "sneak_walk-3.80",
+    "sneak_walk-3.90",
+    "sneak_walk-4.00",
+    "sneak_walk-4.10",
+    "sneak_walk-4.20",
+    "sneak_walk-4.30",
+    "sneak_walk-4.40",
+    "sneak_walk-4.50",
+    "sneak_walk-4.60",
+    "sneak_walk-4.70",
+    "sneak_walk-4.80",
+    "sneak_walk-4.90",
+    "sneak_walk-5.00",
+    "sneak_walk-5.10",
+    "sneak_walk-5.20",
+    "sneak_walk-5.30",
+    "sneak_walk-5.40",
+    "sneak_walk-5.50",
+    "sneak_walk-5.60",
+    "sneak_walk-5.70",
+    "sneak_walk-5.80",
+    "sneak_walk-5.90",
+    "sneak_walk-6.00",
+    "sneak_walk-6.10",
+    "sneak_walk-6.20",
+    "sneak_walk-6.30",
+    "sneak_walk-6.40",
+    "sneak_walk-6.50",
+    "sneak_walk-6.60",
+    "sneak_walk-6.70",
+    "sneak_walk-6.80",
+    "sneak_walk-6.90",
+    "sneak_walk-7.00",
+    "sneak_walk-7.10",
+    "sneak_walk-7.20",
+    "sneak_walk-7.30",
+    "sneak_walk-7.40",
+    "sneak_walk-7.50",
+    "sneak_walk-7.60",
+    "sneak_walk-7.70",
+    "sneak_walk-7.80",
+    "sneak_walk-7.90",
+    "sneak_walk-8.00",
+    "sneak_walk-8.10",
+    "sneak_walk-8.20",
+    "sneak_walk-8.30",
+    "sneak_walk-8.40",
+    "sneak_walk-8.50",
+    "sneak_walk-8.60",
+    "sneak_walk-8.70",
+    "sneak_walk-8.80",
+    "sprint-0.00",
+    "sprint-0.10",
+    "sprint-0.20",
+    "sprint-0.30",
+    "sprint-0.40",
+    "sprint-0.50",
+    "sprint-0.60",
+    "sprint-0.70",
+    "sprint-0.80",
+    "sprint-0.90",
+    "sprint-1.00",
+    "sprint-1.10",
+    "sprint-1.20"
+   ],
+   "glove_out": [
+    "assist-0.00",
+    "assist-0.10",
+    "assist-0.20",
+    "assist-1.90",
+    "assist-2.00",
+    "assist-2.10",
+    "flowers-10.00",
+    "flowers-10.10",
+    "flowers-10.20",
+    "flowers-10.30",
+    "flowers-10.40",
+    "flowers-10.50",
+    "flowers-10.60",
+    "flowers-10.70",
+    "flowers-10.80",
+    "flowers-10.90",
+    "flowers-11.00",
+    "flowers-11.10",
+    "flowers-11.20",
+    "flowers-11.30",
+    "flowers-11.40",
+    "flowers-11.50",
+    "flowers-11.60",
+    "flowers-11.70",
+    "flowers-11.80",
+    "flowers-11.90",
+    "flowers-12.00",
+    "flowers-12.10",
+    "flowers-12.20",
+    "flowers-12.30",
+    "flowers-12.40",
+    "flowers-12.50",
+    "flowers-12.60",
+    "flowers-12.70",
+    "flowers-12.80",
+    "flowers-12.90",
+    "flowers-13.00",
+    "flowers-13.10",
+    "flowers-13.20",
+    "flowers-13.30",
+    "flowers-13.40",
+    "flowers-13.50",
+    "flowers-13.60",
+    "flowers-13.70",
+    "flowers-13.80",
+    "flowers-13.90",
+    "flowers-14.00",
+    "flowers-14.10",
+    "flowers-14.20",
+    "flowers-14.30",
+    "flowers-14.40",
+    "flowers-14.50",
+    "flowers-14.60",
+    "flowers-14.70",
+    "flowers-14.80",
+    "flowers-14.90",
+    "flowers-15.00",
+    "flowers-15.10",
+    "flowers-15.20",
+    "flowers-15.30",
+    "flowers-15.40",
+    "flowers-15.50",
+    "flowers-15.60",
+    "flowers-15.70",
+    "flowers-15.80",
+    "flowers-15.90",
+    "flowers-16.00",
+    "flowers-16.10",
+    "flowers-16.20",
+    "flowers-16.30",
+    "flowers-16.40",
+    "flowers-16.50",
+    "flowers-16.60",
+    "flowers-16.70",
+    "flowers-16.80",
+    "flowers-16.90",
+    "flowers-17.00",
+    "flowers-17.10",
+    "flowers-17.20",
+    "flowers-17.30",
+    "flowers-17.40",
+    "flowers-17.50",
+    "flowers-17.60",
+    "flowers-17.70",
+    "flowers-17.80",
+    "flowers-17.90",
+    "flowers-18.00",
+    "flowers-18.10",
+    "flowers-18.20",
+    "flowers-18.30",
+    "flowers-18.40",
+    "flowers-18.50",
+    "flowers-18.60",
+    "flowers-18.80",
+    "flowers-19.90",
+    "flowers-20.00",
+    "flowers-20.10",
+    "flowers-20.20",
+    "flowers-20.30",
+    "flowers-20.50",
+    "flowers-3.20",
+    "flowers-3.30",
+    "flowers-3.40",
+    "flowers-3.50",
+    "flowers-3.60",
+    "flowers-3.70",
+    "flowers-3.80",
+    "flowers-3.90",
+    "flowers-4.00",
+    "flowers-4.70",
+    "flowers-4.80",
+    "flowers-4.90",
+    "flowers-5.00",
+    "flowers-5.10",
+    "flowers-5.20",
+    "flowers-5.30",
+    "flowers-5.40",
+    "flowers-5.50",
+    "flowers-5.60",
+    "flowers-5.70",
+    "flowers-5.80",
+    "flowers-5.90",
+    "flowers-6.00",
+    "flowers-6.10",
+    "flowers-6.20",
+    "flowers-6.30",
+    "flowers-6.40",
+    "flowers-6.50",
+    "flowers-6.60",
+    "flowers-6.70",
+    "flowers-6.80",
+    "flowers-6.90",
+    "flowers-7.00",
+    "flowers-7.10",
+    "flowers-7.20",
+    "flowers-7.30",
+    "flowers-7.40",
+    "flowers-7.50",
+    "flowers-7.60",
+    "flowers-7.70",
+    "flowers-7.80",
+    "flowers-7.90",
+    "flowers-8.00",
+    "flowers-8.10",
+    "flowers-8.20",
+    "flowers-8.30",
+    "flowers-8.40",
+    "flowers-8.50",
+    "flowers-8.60",
+    "flowers-8.70",
+    "flowers-8.80",
+    "flowers-8.90",
+    "flowers-9.00",
+    "flowers-9.10",
+    "flowers-9.20",
+    "flowers-9.30",
+    "flowers-9.40",
+    "flowers-9.50",
+    "flowers-9.60",
+    "flowers-9.70",
+    "flowers-9.80",
+    "flowers-9.90",
+    "inspect-0.60",
+    "inspect-0.70",
+    "inspect-0.80",
+    "inspect-0.90",
+    "inspect-1.00",
+    "inspect-1.80",
+    "inspect-1.90",
+    "inspect-10.00",
+    "inspect-10.10",
+    "inspect-10.20",
+    "inspect-10.30",
+    "inspect-10.40",
+    "inspect-10.50",
+    "inspect-10.60",
+    "inspect-10.70",
+    "inspect-10.80",
+    "inspect-10.90",
+    "inspect-11.00",
+    "inspect-11.10",
+    "inspect-11.20",
+    "inspect-11.30",
+    "inspect-11.40",
+    "inspect-11.50",
+    "inspect-11.60",
+    "inspect-11.70",
+    "inspect-11.80",
+    "inspect-11.90",
+    "inspect-12.00",
+    "inspect-12.10",
+    "inspect-12.20",
+    "inspect-12.30",
+    "inspect-12.40",
+    "inspect-12.50",
+    "inspect-12.60",
+    "inspect-12.70",
+    "inspect-12.80",
+    "inspect-12.90",
+    "inspect-13.00",
+    "inspect-13.10",
+    "inspect-13.20",
+    "inspect-13.30",
+    "inspect-13.40",
+    "inspect-13.50",
+    "inspect-13.60",
+    "inspect-13.70",
+    "inspect-13.80",
+    "inspect-13.90",
+    "inspect-14.00",
+    "inspect-14.10",
+    "inspect-14.20",
+    "inspect-14.30",
+    "inspect-14.40",
+    "inspect-14.50",
+    "inspect-14.60",
+    "inspect-14.70",
+    "inspect-14.80",
+    "inspect-14.90",
+    "inspect-15.00",
+    "inspect-15.10",
+    "inspect-15.20",
+    "inspect-15.30",
+    "inspect-15.40",
+    "inspect-15.50",
+    "inspect-15.60",
+    "inspect-15.70",
+    "inspect-15.80",
+    "inspect-15.90",
+    "inspect-16.00",
+    "inspect-16.10",
+    "inspect-16.20",
+    "inspect-16.30",
+    "inspect-16.40",
+    "inspect-16.50",
+    "inspect-16.60",
+    "inspect-16.70",
+    "inspect-16.80",
+    "inspect-16.90",
+    "inspect-17.00",
+    "inspect-17.10",
+    "inspect-17.20",
+    "inspect-17.30",
+    "inspect-17.40",
+    "inspect-17.50",
+    "inspect-17.60",
+    "inspect-17.70",
+    "inspect-17.80",
+    "inspect-17.90",
+    "inspect-18.00",
+    "inspect-18.10",
+    "inspect-18.20",
+    "inspect-18.30",
+    "inspect-18.40",
+    "inspect-18.50",
+    "inspect-18.60",
+    "inspect-18.70",
+    "inspect-18.80",
+    "inspect-18.90",
+    "inspect-19.00",
+    "inspect-19.10",
+    "inspect-19.20",
+    "inspect-19.30",
+    "inspect-19.40",
+    "inspect-19.50",
+    "inspect-19.60",
+    "inspect-19.70",
+    "inspect-19.80",
+    "inspect-19.90",
+    "inspect-2.00",
+    "inspect-2.10",
+    "inspect-2.20",
+    "inspect-2.30",
+    "inspect-2.40",
+    "inspect-2.50",
+    "inspect-2.60",
+    "inspect-2.70",
+    "inspect-2.80",
+    "inspect-2.90",
+    "inspect-20.00",
+    "inspect-20.10",
+    "inspect-20.20",
+    "inspect-20.30",
+    "inspect-20.40",
+    "inspect-20.50",
+    "inspect-20.60",
+    "inspect-20.70",
+    "inspect-20.80",
+    "inspect-20.90",
+    "inspect-21.00",
+    "inspect-21.10",
+    "inspect-21.20",
+    "inspect-21.30",
+    "inspect-21.40",
+    "inspect-21.50",
+    "inspect-21.60",
+    "inspect-21.70",
+    "inspect-21.80",
+    "inspect-21.90",
+    "inspect-22.00",
+    "inspect-22.10",
+    "inspect-22.20",
+    "inspect-22.30",
+    "inspect-22.40",
+    "inspect-22.50",
+    "inspect-22.60",
+    "inspect-22.70",
+    "inspect-22.80",
+    "inspect-22.90",
+    "inspect-23.00",
+    "inspect-23.10",
+    "inspect-23.20",
+    "inspect-23.30",
+    "inspect-23.40",
+    "inspect-23.50",
+    "inspect-23.60",
+    "inspect-23.70",
+    "inspect-23.80",
+    "inspect-23.90",
+    "inspect-24.00",
+    "inspect-24.10",
+    "inspect-24.20",
+    "inspect-24.30",
+    "inspect-24.40",
+    "inspect-24.50",
+    "inspect-24.60",
+    "inspect-24.70",
+    "inspect-24.80",
+    "inspect-24.90",
+    "inspect-25.00",
+    "inspect-25.10",
+    "inspect-25.20",
+    "inspect-25.30",
+    "inspect-25.40",
+    "inspect-25.50",
+    "inspect-25.60",
+    "inspect-25.70",
+    "inspect-25.80",
+    "inspect-25.90",
+    "inspect-26.00",
+    "inspect-26.10",
+    "inspect-26.20",
+    "inspect-26.30",
+    "inspect-26.40",
+    "inspect-26.50",
+    "inspect-26.60",
+    "inspect-26.70",
+    "inspect-26.80",
+    "inspect-26.90",
+    "inspect-27.00",
+    "inspect-27.10",
+    "inspect-27.20",
+    "inspect-27.30",
+    "inspect-27.40",
+    "inspect-27.50",
+    "inspect-27.60",
+    "inspect-27.70",
+    "inspect-27.80",
+    "inspect-27.90",
+    "inspect-28.00",
+    "inspect-28.10",
+    "inspect-28.20",
+    "inspect-28.30",
+    "inspect-28.40",
+    "inspect-28.50",
+    "inspect-28.60",
+    "inspect-28.70",
+    "inspect-28.80",
+    "inspect-28.90",
+    "inspect-29.00",
+    "inspect-29.10",
+    "inspect-29.20",
+    "inspect-29.30",
+    "inspect-29.40",
+    "inspect-29.50",
+    "inspect-29.60",
+    "inspect-29.70",
+    "inspect-29.80",
+    "inspect-29.90",
+    "inspect-3.00",
+    "inspect-3.10",
+    "inspect-3.20",
+    "inspect-3.30",
+    "inspect-3.40",
+    "inspect-3.50",
+    "inspect-3.60",
+    "inspect-3.70",
+    "inspect-3.80",
+    "inspect-3.90",
+    "inspect-30.00",
+    "inspect-30.10",
+    "inspect-30.20",
+    "inspect-30.30",
+    "inspect-30.40",
+    "inspect-30.50",
+    "inspect-30.60",
+    "inspect-30.70",
+    "inspect-30.80",
+    "inspect-30.90",
+    "inspect-31.00",
+    "inspect-31.10",
+    "inspect-31.20",
+    "inspect-4.00",
+    "inspect-4.10",
+    "inspect-4.20",
+    "inspect-4.30",
+    "inspect-4.40",
+    "inspect-4.50",
+    "inspect-4.60",
+    "inspect-4.70",
+    "inspect-4.80",
+    "inspect-4.90",
+    "inspect-5.00",
+    "inspect-5.10",
+    "inspect-5.20",
+    "inspect-5.30",
+    "inspect-5.40",
+    "inspect-5.50",
+    "inspect-5.60",
+    "inspect-5.70",
+    "inspect-5.80",
+    "inspect-5.90",
+    "inspect-6.00",
+    "inspect-6.10",
+    "inspect-6.20",
+    "inspect-6.30",
+    "inspect-6.40",
+    "inspect-6.50",
+    "inspect-6.60",
+    "inspect-6.70",
+    "inspect-6.80",
+    "inspect-6.90",
+    "inspect-7.00",
+    "inspect-7.10",
+    "inspect-7.20",
+    "inspect-7.30",
+    "inspect-7.40",
+    "inspect-7.50",
+    "inspect-7.60",
+    "inspect-7.70",
+    "inspect-7.80",
+    "inspect-7.90",
+    "inspect-8.00",
+    "inspect-8.10",
+    "inspect-8.20",
+    "inspect-8.30",
+    "inspect-8.40",
+    "inspect-8.50",
+    "inspect-8.60",
+    "inspect-8.70",
+    "inspect-8.80",
+    "inspect-8.90",
+    "inspect-9.00",
+    "inspect-9.10",
+    "inspect-9.20",
+    "inspect-9.30",
+    "inspect-9.40",
+    "inspect-9.50",
+    "inspect-9.60",
+    "inspect-9.70",
+    "inspect-9.80",
+    "inspect-9.90",
+    "jump-0.00",
+    "jump-0.10",
+    "jump-0.20",
+    "jump-0.30",
+    "jump-0.40",
+    "jump-0.50",
+    "praying-0.00",
+    "praying-0.10",
+    "praying-0.20",
+    "praying-0.30",
+    "praying-0.40",
+    "praying-0.50",
+    "praying-0.60",
+    "praying-0.70",
+    "praying-0.80",
+    "praying-0.90",
+    "praying-1.00",
+    "praying-1.10",
+    "praying-1.20",
+    "praying-1.30",
+    "praying-1.40",
+    "praying-1.50",
+    "praying-1.60",
+    "praying-1.70",
+    "praying-1.80",
+    "praying-1.90",
+    "praying-10.00",
+    "praying-10.10",
+    "praying-10.20",
+    "praying-10.30",
+    "praying-10.40",
+    "praying-10.50",
+    "praying-10.60",
+    "praying-2.00",
+    "praying-2.10",
+    "praying-2.20",
+    "praying-2.30",
+    "praying-2.40",
+    "praying-2.50",
+    "praying-2.60",
+    "praying-2.70",
+    "praying-2.80",
+    "praying-2.90",
+    "praying-3.00",
+    "praying-3.10",
+    "praying-3.20",
+    "praying-3.30",
+    "praying-3.40",
+    "praying-3.50",
+    "praying-3.60",
+    "praying-3.70",
+    "praying-3.80",
+    "praying-3.90",
+    "praying-4.00",
+    "praying-4.10",
+    "praying-4.20",
+    "praying-4.30",
+    "praying-4.40",
+    "praying-4.50",
+    "praying-4.60",
+    "praying-4.70",
+    "praying-4.80",
+    "praying-4.90",
+    "praying-5.00",
+    "praying-5.10",
+    "praying-5.20",
+    "praying-5.30",
+    "praying-5.40",
+    "praying-5.50",
+    "praying-5.60",
+    "praying-5.70",
+    "praying-5.80",
+    "praying-5.90",
+    "praying-6.00",
+    "praying-6.10",
+    "praying-6.20",
+    "praying-6.30",
+    "praying-6.40",
+    "praying-6.50",
+    "praying-6.60",
+    "praying-6.70",
+    "praying-6.80",
+    "praying-6.90",
+    "praying-7.00",
+    "praying-7.10",
+    "praying-7.20",
+    "praying-7.30",
+    "praying-7.40",
+    "praying-7.50",
+    "praying-7.60",
+    "praying-7.70",
+    "praying-7.80",
+    "praying-7.90",
+    "praying-8.00",
+    "praying-8.10",
+    "praying-8.20",
+    "praying-8.30",
+    "praying-8.40",
+    "praying-8.50",
+    "praying-8.60",
+    "praying-8.70",
+    "praying-8.80",
+    "praying-8.90",
+    "praying-9.00",
+    "praying-9.10",
+    "praying-9.20",
+    "praying-9.30",
+    "praying-9.40",
+    "praying-9.50",
+    "praying-9.60",
+    "praying-9.70",
+    "praying-9.80",
+    "praying-9.90",
+    "run-0.00",
+    "run-0.10",
+    "run-0.20",
+    "run-0.30",
+    "run-0.40",
+    "run-0.50",
+    "run-0.60",
+    "run-0.70",
+    "run-0.80",
+    "run-0.90",
+    "run-1.00",
+    "run-1.10",
+    "run-1.20",
+    "run-1.30",
+    "sit_ground-0.40",
+    "sit_ground-0.70",
+    "sit_ground-0.90",
+    "sit_ground-1.30",
+    "sit_ground-2.80",
+    "sit_ground-2.90",
+    "sit_ground-3.30",
+    "sit_ground-4.30",
+    "sit_ground-4.70",
+    "sit_ground-5.40",
+    "sit_ground-5.60",
+    "sit_ground-6.30",
+    "sit_ground-7.70",
+    "sit_ground-8.50",
+    "sneak-0.00",
+    "sneak-0.10",
+    "sneak-0.20",
+    "sneak-0.30",
+    "sneak-0.40",
+    "sneak-0.50",
+    "sneak-0.60",
+    "sneak-0.70",
+    "sneak-0.80",
+    "sneak-0.90",
+    "sneak-1.00",
+    "sneak-1.10",
+    "sneak-1.20",
+    "sneak-1.30",
+    "sneak-1.40",
+    "sneak-1.50",
+    "sneak-1.70",
+    "sneak-1.80",
+    "sneak-10.10",
+    "sneak-10.30",
+    "sneak-10.40",
+    "sneak-10.60",
+    "sneak-10.90",
+    "sneak-11.00",
+    "sneak-11.10",
+    "sneak-11.20",
+    "sneak-11.30",
+    "sneak-11.50",
+    "sneak-11.60",
+    "sneak-11.70",
+    "sneak-2.00",
+    "sneak-2.10",
+    "sneak-2.20",
+    "sneak-2.30",
+    "sneak-2.40",
+    "sneak-2.50",
+    "sneak-2.60",
+    "sneak-2.80",
+    "sneak-2.90",
+    "sneak-3.00",
+    "sneak-3.10",
+    "sneak-3.20",
+    "sneak-3.30",
+    "sneak-3.40",
+    "sneak-3.50",
+    "sneak-3.60",
+    "sneak-3.80",
+    "sneak-3.90",
+    "sneak-4.00",
+    "sneak-4.10",
+    "sneak-4.20",
+    "sneak-4.30",
+    "sneak-4.40",
+    "sneak-4.60",
+    "sneak-4.70",
+    "sneak-4.80",
+    "sneak-4.90",
+    "sneak-5.00",
+    "sneak-5.10",
+    "sneak-5.20",
+    "sneak-5.30",
+    "sneak-5.40",
+    "sneak-5.50",
+    "sneak-5.70",
+    "sneak-5.80",
+    "sneak-5.90",
+    "sneak-6.00",
+    "sneak-6.10",
+    "sneak-6.20",
+    "sneak-6.30",
+    "sneak-6.40",
+    "sneak-6.50",
+    "sneak-6.60",
+    "sneak-6.70",
+    "sneak-6.80",
+    "sneak-6.90",
+    "sneak-7.00",
+    "sneak-7.10",
+    "sneak-7.20",
+    "sneak-7.30",
+    "sneak-7.40",
+    "sneak-7.50",
+    "sneak-7.60",
+    "sneak-7.70",
+    "sneak-7.80",
+    "sneak-7.90",
+    "sneak-8.00",
+    "sneak-8.10",
+    "sneak-8.20",
+    "sneak-8.30",
+    "sneak-8.40",
+    "sneak-8.50",
+    "sneak-8.60",
+    "sneak-8.70",
+    "sneak-8.80",
+    "sneak-8.90",
+    "sneak-9.00",
+    "sneak-9.10",
+    "sneak-9.20",
+    "sneak-9.30",
+    "sneak-9.40",
+    "sneak-9.50",
+    "sneak-9.60",
+    "sneak-9.70",
+    "sneak-9.90",
+    "sprint-0.00",
+    "sprint-0.10",
+    "sprint-0.20",
+    "sprint-0.30",
+    "sprint-0.40",
+    "sprint-0.50",
+    "sprint-0.60",
+    "sprint-0.70",
+    "sprint-0.80",
+    "sprint-0.90",
+    "sprint-1.00",
+    "sprint-1.10",
+    "sprint-1.20",
+    "walk-0.00",
+    "walk-0.10",
+    "walk-0.30",
+    "walk-0.40",
+    "walk-0.50",
+    "walk-0.60",
+    "walk-0.80",
+    "walk-0.90",
+    "walk-1.00",
+    "walk-1.20",
+    "walk-1.30",
+    "walk-1.40",
+    "walk-1.50",
+    "walk-1.80",
+    "walk-1.90"
+   ]
+  },
+  "worst_glove": [
+   3.43,
+   "inspect-6.40"
+  ],
+  "worst_stretch": {
+   "MP_ThighTapes": [
+    1.24,
+    "sit_ground-9.30"
+   ],
+   "MP_CrossWrap": [
+    1.23,
+    "sit_ground-9.30"
+   ],
+   "MP_ArmStrap": [
+    2.3,
+    "landing-0.10"
+   ],
+   "MP_ArmBuckle": [
+    1.0,
+    "walk-1.90"
+   ],
+   "MP_ArmWrap": [
+    3.13,
+    "flowers-17.80"
+   ],
+   "MP_Bracer": [
+    1.5,
+    "inspect-3.90"
+   ],
+   "MP_BracerRing": [
+    1.0,
+    "walk-1.90"
+   ],
+   "MP_Glove": [
+    3.76,
+    "corpse-0.60"
+   ]
+  },
+  "least_stretch": {
+   "MP_ThighTapes": [
+    0.74,
+    "sit_ground-0.00"
+   ],
+   "MP_CrossWrap": [
+    0.71,
+    "sit_ground-0.00"
+   ],
+   "MP_ArmStrap": [
+    0.38,
+    "jump-0.00"
+   ],
+   "MP_ArmBuckle": [
+    0.9,
+    "landing-0.10"
+   ],
+   "MP_ArmWrap": [
+    0.03,
+    "inspect-0.70"
+   ],
+   "MP_Bracer": [
+    0.34,
+    "inspect-3.70"
+   ],
+   "MP_BracerRing": [
+    0.91,
+    "inspect-3.70"
+   ],
+   "MP_Glove": [
+    0.03,
+    "flowers-18.20"
+   ]
+  },
+  "by_loop": {
+   "idle": {
+    "frames": 23,
+    "crossings": {},
+    "glove_skin_out": {
+     "mm": 0.48,
+     "at": "idle-4.50",
+     "over_half_mm": 0,
+     "worst": {
+      "bone": "PinkyFinger1_R",
+      "rest": [
+       -0.656,
+       0.013,
+       1.139
+      ]
+     }
+    },
+    "stretch_max": {
+     "MP_ThighTapes": [
+      1.04,
+      "idle-0.50"
+     ],
+     "MP_CrossWrap": [
+      1.06,
+      "idle-0.50"
+     ],
+     "MP_ArmStrap": [
+      1.03,
+      "idle-3.50"
+     ],
+     "MP_ArmBuckle": [
+      1.0,
+      "idle-0.00"
+     ],
+     "MP_ArmWrap": [
+      1.06,
+      "idle-0.50"
+     ],
+     "MP_Bracer": [
+      1.14,
+      "idle-3.00"
+     ],
+     "MP_BracerRing": [
+      1.0,
+      "idle-0.00"
+     ],
+     "MP_Glove": [
+      1.78,
+      "idle-4.50"
+     ]
+    },
+    "stretch_min": {
+     "MP_ThighTapes": [
+      0.97,
+      "idle-0.00"
+     ],
+     "MP_CrossWrap": [
+      0.93,
+      "idle-10.00"
+     ],
+     "MP_ArmStrap": [
+      0.98,
+      "idle-0.00"
+     ],
+     "MP_ArmBuckle": [
+      1.0,
+      "idle-0.00"
+     ],
+     "MP_ArmWrap": [
+      0.93,
+      "idle-1.00"
+     ],
+     "MP_Bracer": [
+      0.82,
+      "idle-3.00"
+     ],
+     "MP_BracerRing": [
+      1.0,
+      "idle-0.00"
+     ],
+     "MP_Glove": [
+      0.25,
+      "idle-4.50"
+     ]
+    }
+   },
+   "walk": {
+    "frames": 20,
+    "crossings": {
+     "pieces: MP_Glove/MP_Glove": {
+      "frames": 20,
+      "max_pairs": 4,
+      "at": "walk-0.00",
+      "where": [
+       "R x0.66 y0.00 z1.12: 4"
+      ],
+      "arm_into_body": null
+     },
+     "pieces: MP_ArmWrap/MP_ArmWrap": {
+      "frames": 6,
+      "max_pairs": 99,
+      "at": "walk-0.20",
+      "where": [
+       "L x0.38 y-0.02 z1.32: 46",
+       "L x0.38 y-0.02 z1.34: 32"
+      ],
+      "arm_into_body": null
+     },
+     "body: MP_ArmWrap": {
+      "frames": 5,
+      "max_pairs": 6,
+      "at": "walk-0.20",
+      "where": [
+       "L x0.38 y-0.02 z1.34: 2"
+      ],
+      "arm_into_body": null
+     }
+    },
+    "glove_skin_out": {
+     "mm": 0.61,
+     "at": "walk-0.00",
+     "over_half_mm": 1,
+     "worst": {
+      "bone": "Wrist_R",
+      "rest": [
+       -0.613,
+       0.076,
+       1.154
+      ]
+     }
+    },
+    "stretch_max": {
+     "MP_ThighTapes": [
+      1.0,
+      "walk-0.00"
+     ],
+     "MP_CrossWrap": [
+      1.0,
+      "walk-0.00"
+     ],
+     "MP_ArmStrap": [
+      1.39,
+      "walk-0.80"
+     ],
+     "MP_ArmBuckle": [
+      1.0,
+      "walk-0.00"
+     ],
+     "MP_ArmWrap": [
+      1.5,
+      "walk-0.20"
+     ],
+     "MP_Bracer": [
+      1.26,
+      "walk-0.80"
+     ],
+     "MP_BracerRing": [
+      1.0,
+      "walk-0.00"
+     ],
+     "MP_Glove": [
+      1.4,
+      "walk-0.30"
+     ]
+    },
+    "stretch_min": {
+     "MP_ThighTapes": [
+      1.0,
+      "walk-0.00"
+     ],
+     "MP_CrossWrap": [
+      1.0,
+      "walk-0.00"
+     ],
+     "MP_ArmStrap": [
+      0.75,
+      "walk-0.80"
+     ],
+     "MP_ArmBuckle": [
+      0.99,
+      "walk-0.60"
+     ],
+     "MP_ArmWrap": [
+      0.3,
+      "walk-0.20"
+     ],
+     "MP_Bracer": [
+      0.68,
+      "walk-1.30"
+     ],
+     "MP_BracerRing": [
+      0.99,
+      "walk-0.80"
+     ],
+     "MP_Glove": [
+      0.19,
+      "walk-0.00"
+     ]
+    }
+   },
+   "run": {
+    "frames": 14,
+    "crossings": {
+     "pieces: MP_ArmWrap/MP_ArmWrap": {
+      "frames": 14,
+      "max_pairs": 2171,
+      "at": "run-0.70",
+      "where": [
+       "L x0.36 y-0.02 z1.30: 422",
+       "L x0.40 y-0.02 z1.34: 220"
+      ],
+      "arm_into_body": {
+       "L": 378,
+       "R": 392
+      }
+     },
+     "pieces: MP_Glove/MP_Glove": {
+      "frames": 14,
+      "max_pairs": 359,
+      "at": "run-0.40",
+      "where": [
+       "R x0.68 y0.00 z1.12: 45",
+       "R x0.70 y0.06 z1.10: 38"
+      ],
+      "arm_into_body": {
+       "L": 364,
+       "R": 424
+      }
+     },
+     "body: MP_ArmStrap": {
+      "frames": 14,
+      "max_pairs": 188,
+      "at": "run-1.00",
+      "where": [
+       "R x0.34 y-0.02 z1.34: 5",
+       "R x0.34 y-0.02 z1.32: 4"
+      ],
+      "arm_into_body": {
+       "L": 364,
+       "R": 390
+      }
+     },
+     "body: MP_ArmWrap": {
+      "frames": 14,
+      "max_pairs": 1055,
+      "at": "run-0.80",
+      "where": [
+       "L x0.36 y-0.02 z1.34: 7",
+       "L x0.38 y-0.02 z1.30: 5"
+      ],
+      "arm_into_body": {
+       "L": 390,
+       "R": 398
+      }
+     },
+     "body: MP_Glove": {
+      "frames": 14,
+      "max_pairs": 634,
+      "at": "run-0.40",
+      "where": [
+       "R x0.68 y0.00 z1.12: 42",
+       "R x0.70 y0.10 z1.10: 29"
+      ],
+      "arm_into_body": {
+       "L": 364,
+       "R": 424
+      }
+     }
+    },
+    "glove_skin_out": {
+     "mm": 2.09,
+     "at": "run-0.00",
+     "over_half_mm": 76,
+     "worst": {
+      "bone": "PinkyFinger3_R",
+      "rest": [
+       -0.68,
+       -0.001,
+       1.116
+      ]
+     }
+    },
+    "stretch_max": {
+     "MP_ThighTapes": [
+      1.0,
+      "run-0.00"
+     ],
+     "MP_CrossWrap": [
+      1.0,
+      "run-0.00"
+     ],
+     "MP_ArmStrap": [
+      2.21,
+      "run-0.50"
+     ],
+     "MP_ArmBuckle": [
+      1.0,
+      "run-0.00"
+     ],
+     "MP_ArmWrap": [
+      2.12,
+      "run-0.90"
+     ],
+     "MP_Bracer": [
+      1.34,
+      "run-0.10"
+     ],
+     "MP_BracerRing": [
+      1.0,
+      "run-0.50"
+     ],
+     "MP_Glove": [
+      1.87,
+      "run-0.00"
+     ]
+    },
+    "stretch_min": {
+     "MP_ThighTapes": [
+      1.0,
+      "run-0.00"
+     ],
+     "MP_CrossWrap": [
+      1.0,
+      "run-0.00"
+     ],
+     "MP_ArmStrap": [
+      0.44,
+      "run-0.30"
+     ],
+     "MP_ArmBuckle": [
+      0.92,
+      "run-0.40"
+     ],
+     "MP_ArmWrap": [
+      0.09,
+      "run-0.10"
+     ],
+     "MP_Bracer": [
+      0.53,
+      "run-0.10"
+     ],
+     "MP_BracerRing": [
+      0.98,
+      "run-0.00"
+     ],
+     "MP_Glove": [
+      0.07,
+      "run-0.00"
+     ]
+    }
+   },
+   "sprint": {
+    "frames": 13,
+    "crossings": {
+     "pieces: MP_ArmWrap/MP_ArmWrap": {
+      "frames": 13,
+      "max_pairs": 2466,
+      "at": "sprint-0.70",
+      "where": [
+       "L x0.38 y-0.02 z1.28: 211",
+       "L x0.36 y-0.02 z1.30: 204"
+      ],
+      "arm_into_body": {
+       "L": 962,
+       "R": 950
+      }
+     },
+     "pieces: MP_Glove/MP_Glove": {
+      "frames": 13,
+      "max_pairs": 795,
+      "at": "sprint-0.60",
+      "where": [
+       "R x0.68 y0.08 z1.12: 81",
+       "R x0.68 y0.00 z1.12: 58"
+      ],
+      "arm_into_body": {
+       "L": 954,
+       "R": 950
+      }
+     },
+     "body: MP_CrossWrap": {
+      "frames": 4,
+      "max_pairs": 266,
+      "at": "sprint-0.70",
+      "where": [
+       "R x0.06 y-0.10 z0.42: 2",
+       "R x0.04 y-0.08 z0.44: 1"
+      ],
+      "arm_into_body": {
+       "L": 962,
+       "R": 950
+      }
+     },
+     "body: MP_ArmStrap": {
+      "frames": 13,
+      "max_pairs": 184,
+      "at": "sprint-0.60",
+      "where": [
+       "R x0.34 y-0.02 z1.34: 5",
+       "R x0.34 y-0.02 z1.32: 4"
+      ],
+      "arm_into_body": {
+       "L": 954,
+       "R": 950
+      }
+     },
+     "body: MP_ArmWrap": {
+      "frames": 13,
+      "max_pairs": 1249,
+      "at": "sprint-0.70",
+      "where": [
+       "L x0.36 y-0.02 z1.34: 6",
+       "L x0.38 y-0.02 z1.30: 5"
+      ],
+      "arm_into_body": {
+       "L": 962,
+       "R": 950
+      }
+     },
+     "body: MP_Glove": {
+      "frames": 13,
+      "max_pairs": 1690,
+      "at": "sprint-0.30",
+      "where": [
+       "R x0.68 y0.00 z1.12: 82",
+       "R x0.66 y0.08 z1.12: 35"
+      ],
+      "arm_into_body": {
+       "L": 944,
+       "R": 970
+      }
+     }
+    },
+    "glove_skin_out": {
+     "mm": 2.12,
+     "at": "sprint-0.00",
+     "over_half_mm": 142,
+     "worst": {
+      "bone": "RingFinger1_R",
+      "rest": [
+       -0.658,
+       0.036,
+       1.139
+      ]
+     }
+    },
+    "stretch_max": {
+     "MP_ThighTapes": [
+      1.0,
+      "sprint-0.00"
+     ],
+     "MP_CrossWrap": [
+      1.0,
+      "sprint-0.00"
+     ],
+     "MP_ArmStrap": [
+      2.28,
+      "sprint-0.40"
+     ],
+     "MP_ArmBuckle": [
+      1.0,
+      "sprint-0.00"
+     ],
+     "MP_ArmWrap": [
+      2.25,
+      "sprint-0.80"
+     ],
+     "MP_Bracer": [
+      1.33,
+      "sprint-0.10"
+     ],
+     "MP_BracerRing": [
+      1.0,
+      "sprint-0.40"
+     ],
+     "MP_Glove": [
+      2.33,
+      "sprint-0.00"
+     ]
+    },
+    "stretch_min": {
+     "MP_ThighTapes": [
+      1.0,
+      "sprint-0.00"
+     ],
+     "MP_CrossWrap": [
+      1.0,
+      "sprint-0.00"
+     ],
+     "MP_ArmStrap": [
+      0.43,
+      "sprint-0.60"
+     ],
+     "MP_ArmBuckle": [
+      0.91,
+      "sprint-0.40"
+     ],
+     "MP_ArmWrap": [
+      0.05,
+      "sprint-0.90"
+     ],
+     "MP_Bracer": [
+      0.53,
+      "sprint-0.10"
+     ],
+     "MP_BracerRing": [
+      0.98,
+      "sprint-0.00"
+     ],
+     "MP_Glove": [
+      0.15,
+      "sprint-0.00"
+     ]
+    }
+   },
+   "sneak": {
+    "frames": 118,
+    "crossings": {
+     "body: MP_ThighTapes": {
+      "frames": 118,
+      "max_pairs": 72,
+      "at": "sneak-8.80",
+      "where": [
+       "L x0.06 y-0.10 z0.34: 1",
+       "L x0.04 y-0.08 z0.36: 1"
+      ],
+      "arm_into_body": {
+       "R": 56
+      }
+     },
+     "body: MP_CrossWrap": {
+      "frames": 118,
+      "max_pairs": 144,
+      "at": "sneak-1.40",
+      "where": [
+       "R x0.08 y-0.12 z0.42: 2",
+       "R x0.06 y-0.08 z0.46: 1"
+      ],
+      "arm_into_body": {
+       "R": 56
+      }
+     },
+     "body: MP_ArmStrap": {
+      "frames": 118,
+      "max_pairs": 144,
+      "at": "sneak-4.20",
+      "where": [
+       "R x0.34 y-0.02 z1.32: 5",
+       "R x0.34 y-0.02 z1.34: 4"
+      ],
+      "arm_into_body": {
+       "R": 64
+      }
+     },
+     "pieces: MP_Glove/MP_Glove": {
+      "frames": 17,
+      "max_pairs": 1243,
+      "at": "sneak-6.30",
+      "where": [
+       "R x0.70 y0.06 z1.10: 133",
+       "R x0.68 y0.00 z1.12: 99"
+      ],
+      "arm_into_body": {
+       "R": 1362
+      }
+     },
+     "body: MP_Glove": {
+      "frames": 14,
+      "max_pairs": 2338,
+      "at": "sneak-6.30",
+      "where": [
+       "R x0.68 y0.00 z1.12: 76",
+       "R x0.70 y0.06 z1.10: 59"
+      ],
+      "arm_into_body": {
+       "R": 1362
+      }
+     }
+    },
+    "glove_skin_out": {
+     "mm": 3.07,
+     "at": "sneak-6.50",
+     "over_half_mm": 158,
+     "worst": {
+      "bone": "RingFinger1_R",
+      "rest": [
+       -0.658,
+       0.038,
+       1.138
+      ]
+     }
+    },
+    "stretch_max": {
+     "MP_ThighTapes": [
+      1.05,
+      "sneak-0.00"
+     ],
+     "MP_CrossWrap": [
+      1.19,
+      "sneak-2.60"
+     ],
+     "MP_ArmStrap": [
+      1.96,
+      "sneak-4.20"
+     ],
+     "MP_ArmBuckle": [
+      1.0,
+      "sneak-0.00"
+     ],
+     "MP_ArmWrap": [
+      1.17,
+      "sneak-4.10"
+     ],
+     "MP_Bracer": [
+      1.19,
+      "sneak-3.90"
+     ],
+     "MP_BracerRing": [
+      1.0,
+      "sneak-0.00"
+     ],
+     "MP_Glove": [
+      2.21,
+      "sneak-6.40"
+     ]
+    },
+    "stretch_min": {
+     "MP_ThighTapes": [
+      0.94,
+      "sneak-10.60"
+     ],
+     "MP_CrossWrap": [
+      0.78,
+      "sneak-2.90"
+     ],
+     "MP_ArmStrap": [
+      0.45,
+      "sneak-4.00"
+     ],
+     "MP_ArmBuckle": [
+      0.95,
+      "sneak-0.30"
+     ],
+     "MP_ArmWrap": [
+      0.69,
+      "sneak-4.10"
+     ],
+     "MP_Bracer": [
+      0.73,
+      "sneak-2.00"
+     ],
+     "MP_BracerRing": [
+      0.99,
+      "sneak-0.00"
+     ],
+     "MP_Glove": [
+      0.04,
+      "sneak-6.90"
+     ]
+    }
+   },
+   "sneak_walk": {
+    "frames": 89,
+    "crossings": {
+     "pieces: MP_ArmWrap/MP_ArmWrap": {
+      "frames": 89,
+      "max_pairs": 1972,
+      "at": "sneak_walk-2.80",
+      "where": [
+       "L x0.36 y-0.02 z1.30: 294",
+       "L x0.40 y0.00 z1.32: 260"
+      ],
+      "arm_into_body": {
+       "L": 56
+      }
+     },
+     "body: MP_ArmWrap": {
+      "frames": 89,
+      "max_pairs": 958,
+      "at": "sneak_walk-2.90",
+      "where": [
+       "L x0.36 y-0.02 z1.34: 7",
+       "L x0.34 y-0.02 z1.32: 5"
+      ],
+      "arm_into_body": {
+       "L": 68
+      }
+     },
+     "pieces: MP_Glove/MP_Glove": {
+      "frames": 16,
+      "max_pairs": 2,
+      "at": "sneak_walk-5.10",
+      "where": [
+       "R x0.66 y0.04 z1.14: 2"
+      ],
+      "arm_into_body": {
+       "L": 40,
+       "R": 18
+      }
+     },
+     "body: MP_ArmStrap": {
+      "frames": 3,
+      "max_pairs": 43,
+      "at": "sneak_walk-5.10",
+      "where": [
+       "R x0.42 y-0.04 z1.34: 3",
+       "R x0.42 y-0.02 z1.32: 2"
+      ],
+      "arm_into_body": {
+       "L": 40,
+       "R": 18
+      }
+     }
+    },
+    "glove_skin_out": {
+     "mm": 0.12,
+     "at": "sneak_walk-5.00",
+     "over_half_mm": 0,
+     "worst": {
+      "bone": "RingFinger1_R",
+      "rest": [
+       -0.661,
+       0.017,
+       1.145
+      ]
+     }
+    },
+    "stretch_max": {
+     "MP_ThighTapes": [
+      1.0,
+      "sneak_walk-0.00"
+     ],
+     "MP_CrossWrap": [
+      1.0,
+      "sneak_walk-0.00"
+     ],
+     "MP_ArmStrap": [
+      1.69,
+      "sneak_walk-5.20"
+     ],
+     "MP_ArmBuckle": [
+      1.0,
+      "sneak_walk-0.00"
+     ],
+     "MP_ArmWrap": [
+      3.11,
+      "sneak_walk-6.00"
+     ],
+     "MP_Bracer": [
+      1.44,
+      "sneak_walk-5.40"
+     ],
+     "MP_BracerRing": [
+      1.0,
+      "sneak_walk-0.00"
+     ],
+     "MP_Glove": [
+      2.2,
+      "sneak_walk-5.20"
+     ]
+    },
+    "stretch_min": {
+     "MP_ThighTapes": [
+      1.0,
+      "sneak_walk-0.00"
+     ],
+     "MP_CrossWrap": [
+      1.0,
+      "sneak_walk-0.00"
+     ],
+     "MP_ArmStrap": [
+      0.48,
+      "sneak_walk-5.10"
+     ],
+     "MP_ArmBuckle": [
+      0.96,
+      "sneak_walk-5.10"
+     ],
+     "MP_ArmWrap": [
+      0.04,
+      "sneak_walk-3.00"
+     ],
+     "MP_Bracer": [
+      0.4,
+      "sneak_walk-5.10"
+     ],
+     "MP_BracerRing": [
+      0.94,
+      "sneak_walk-5.40"
+     ],
+     "MP_Glove": [
+      0.15,
+      "sneak_walk-3.60"
+     ]
+    }
+   },
+   "jump": {
+    "frames": 6,
+    "crossings": {
+     "pieces: MP_ArmWrap/MP_ArmWrap": {
+      "frames": 2,
+      "max_pairs": 1570,
+      "at": "jump-0.50",
+      "where": [
+       "L x0.36 y-0.02 z1.30: 465",
+       "L x0.38 y-0.02 z1.34: 240"
+      ],
+      "arm_into_body": {
+       "L": 1408,
+       "R": 1382
+      }
+     },
+     "pieces: MP_Glove/MP_Glove": {
+      "frames": 6,
+      "max_pairs": 1367,
+      "at": "jump-0.50",
+      "where": [
+       "R x0.70 y0.06 z1.10: 166",
+       "R x0.68 y0.06 z1.12: 109"
+      ],
+      "arm_into_body": {
+       "L": 1408,
+       "R": 1382
+      }
+     },
+     "body: MP_ArmWrap": {
+      "frames": 2,
+      "max_pairs": 425,
+      "at": "jump-0.50",
+      "where": [
+       "L x0.36 y-0.02 z1.34: 6",
+       "L x0.38 y-0.02 z1.34: 5"
+      ],
+      "arm_into_body": {
+       "L": 1408,
+       "R": 1382
+      }
+     },
+     "body: MP_Glove": {
+      "frames": 6,
+      "max_pairs": 2319,
+      "at": "jump-0.50",
+      "where": [
+       "R x0.70 y0.06 z1.10: 67",
+       "R x0.70 y0.10 z1.10: 55"
+      ],
+      "arm_into_body": {
+       "L": 1408,
+       "R": 1382
+      }
+     }
+    },
+    "glove_skin_out": {
+     "mm": 2.16,
+     "at": "jump-0.50",
+     "over_half_mm": 210,
+     "worst": {
+      "bone": "PinkyFinger1_R",
+      "rest": [
+       -0.663,
+       0.012,
+       1.143
+      ]
+     }
+    },
+    "stretch_max": {
+     "MP_ThighTapes": [
+      1.14,
+      "jump-0.00"
+     ],
+     "MP_CrossWrap": [
+      1.13,
+      "jump-0.00"
+     ],
+     "MP_ArmStrap": [
+      1.56,
+      "jump-0.50"
+     ],
+     "MP_ArmBuckle": [
+      1.0,
+      "jump-0.00"
+     ],
+     "MP_ArmWrap": [
+      1.75,
+      "jump-0.50"
+     ],
+     "MP_Bracer": [
+      1.29,
+      "jump-0.30"
+     ],
+     "MP_BracerRing": [
+      1.0,
+      "jump-0.00"
+     ],
+     "MP_Glove": [
+      1.94,
+      "jump-0.50"
+     ]
+    },
+    "stretch_min": {
+     "MP_ThighTapes": [
+      0.86,
+      "jump-0.00"
+     ],
+     "MP_CrossWrap": [
+      0.85,
+      "jump-0.00"
+     ],
+     "MP_ArmStrap": [
+      0.38,
+      "jump-0.00"
+     ],
+     "MP_ArmBuckle": [
+      0.98,
+      "jump-0.00"
+     ],
+     "MP_ArmWrap": [
+      0.1,
+      "jump-0.50"
+     ],
+     "MP_Bracer": [
+      0.73,
+      "jump-0.30"
+     ],
+     "MP_BracerRing": [
+      0.99,
+      "jump-0.30"
+     ],
+     "MP_Glove": [
+      0.14,
+      "jump-0.50"
+     ]
+    }
+   },
+   "landing": {
+    "frames": 19,
+    "crossings": {
+     "pieces: MP_ArmWrap/MP_ArmWrap": {
+      "frames": 11,
+      "max_pairs": 2529,
+      "at": "landing-0.20",
+      "where": [
+       "L x0.38 y-0.02 z1.28: 226",
+       "L x0.36 y-0.02 z1.30: 215"
+      ],
+      "arm_into_body": {
+       "L": 84,
+       "R": 74
+      }
+     },
+     "body: MP_ArmStrap": {
+      "frames": 8,
+      "max_pairs": 214,
+      "at": "landing-0.30",
+      "where": [
+       "R x0.34 y-0.02 z1.32: 4",
+       "R x0.36 y-0.04 z1.36: 4"
+      ],
+      "arm_into_body": {
+       "L": 82,
+       "R": 66
+      }
+     },
+     "body: MP_ArmWrap": {
+      "frames": 10,
+      "max_pairs": 1350,
+      "at": "landing-0.10",
+      "where": [
+       "L x0.36 y-0.02 z1.34: 6",
+       "L x0.34 y-0.04 z1.30: 5"
+      ],
+      "arm_into_body": {
+       "L": 84,
+       "R": 76
+      }
+     }
+    },
+    "glove_skin_out": {
+     "mm": 0.21,
+     "at": "landing-1.70",
+     "over_half_mm": 0,
+     "worst": {
+      "bone": "PinkyFinger1_R",
+      "rest": [
+       -0.656,
+       0.013,
+       1.139
+      ]
+     }
+    },
+    "stretch_max": {
+     "MP_ThighTapes": [
+      1.12,
+      "landing-0.00"
+     ],
+     "MP_CrossWrap": [
+      1.1,
+      "landing-0.10"
+     ],
+     "MP_ArmStrap": [
+      2.3,
+      "landing-0.10"
+     ],
+     "MP_ArmBuckle": [
+      1.0,
+      "landing-0.00"
+     ],
+     "MP_ArmWrap": [
+      2.25,
+      "landing-0.20"
+     ],
+     "MP_Bracer": [
+      1.3,
+      "landing-0.00"
+     ],
+     "MP_BracerRing": [
+      1.0,
+      "landing-0.10"
+     ],
+     "MP_Glove": [
+      2.13,
+      "landing-0.40"
+     ]
+    },
+    "stretch_min": {
+     "MP_ThighTapes": [
+      0.89,
+      "landing-0.00"
+     ],
+     "MP_CrossWrap": [
+      0.9,
+      "landing-0.10"
+     ],
+     "MP_ArmStrap": [
+      0.45,
+      "landing-0.30"
+     ],
+     "MP_ArmBuckle": [
+      0.9,
+      "landing-0.10"
+     ],
+     "MP_ArmWrap": [
+      0.11,
+      "landing-0.20"
+     ],
+     "MP_Bracer": [
+      0.55,
+      "landing-0.00"
+     ],
+     "MP_BracerRing": [
+      0.98,
+      "landing-0.00"
+     ],
+     "MP_Glove": [
+      0.37,
+      "landing-1.50"
+     ]
+    }
+   },
+   "fall": {
+    "frames": 9,
+    "crossings": {
+     "pieces: MP_ArmWrap/MP_ArmWrap": {
+      "frames": 9,
+      "max_pairs": 1761,
+      "at": "fall-0.20",
+      "where": [
+       "L x0.40 y-0.02 z1.34: 211",
+       "L x0.36 y-0.02 z1.30: 199"
+      ],
+      "arm_into_body": {
+       "L": 42,
+       "R": 46
+      }
+     },
+     "body: MP_ArmStrap": {
+      "frames": 9,
+      "max_pairs": 243,
+      "at": "fall-0.40",
+      "where": [
+       "R x0.34 y-0.02 z1.32: 5",
+       "R x0.34 y-0.02 z1.34: 4"
+      ],
+      "arm_into_body": {
+       "L": 30,
+       "R": 58
+      }
+     },
+     "body: MP_ArmWrap": {
+      "frames": 9,
+      "max_pairs": 700,
+      "at": "fall-0.20",
+      "where": [
+       "L x0.36 y-0.02 z1.34: 7",
+       "L x0.38 y-0.02 z1.34: 5"
+      ],
+      "arm_into_body": {
+       "L": 42,
+       "R": 46
+      }
+     },
+     "body: MP_ThighTapes": {
+      "frames": 2,
+      "max_pairs": 72,
+      "at": "fall-0.20",
+      "where": [
+       "R x0.08 y-0.10 z0.26: 2",
+       "R x0.10 y-0.10 z0.26: 1"
+      ],
+      "arm_into_body": {
+       "L": 42,
+       "R": 46
+      }
+     },
+     "body: MP_CrossWrap": {
+      "frames": 3,
+      "max_pairs": 266,
+      "at": "fall-0.10",
+      "where": [
+       "R x0.04 y-0.08 z0.40: 2",
+       "R x0.04 y-0.08 z0.44: 1"
+      ],
+      "arm_into_body": {
+       "L": 28,
+       "R": 62
+      }
+     },
+     "body: MP_Bracer": {
+      "frames": 1,
+      "max_pairs": 306,
+      "at": "fall-0.30",
+      "where": [
+       "L x0.12 y0.00 z0.56: 3",
+       "L x0.10 y0.02 z0.54: 2"
+      ],
+      "arm_into_body": {
+       "L": 50,
+       "R": 58
+      }
+     }
+    },
+    "glove_skin_out": {
+     "mm": 0.15,
+     "at": "fall-0.00",
+     "over_half_mm": 0,
+     "worst": {
+      "bone": "RingFinger1_R",
+      "rest": [
+       -0.661,
+       0.017,
+       1.145
+      ]
+     }
+    },
+    "stretch_max": {
+     "MP_ThighTapes": [
+      1.0,
+      "fall-0.00"
+     ],
+     "MP_CrossWrap": [
+      1.0,
+      "fall-0.00"
+     ],
+     "MP_ArmStrap": [
+      2.21,
+      "fall-0.00"
+     ],
+     "MP_ArmBuckle": [
+      1.0,
+      "fall-0.00"
+     ],
+     "MP_ArmWrap": [
+      2.11,
+      "fall-0.20"
+     ],
+     "MP_Bracer": [
+      1.42,
+      "fall-0.10"
+     ],
+     "MP_BracerRing": [
+      0.99,
+      "fall-0.00"
+     ],
+     "MP_Glove": [
+      1.41,
+      "fall-0.10"
+     ]
+    },
+    "stretch_min": {
+     "MP_ThighTapes": [
+      1.0,
+      "fall-0.00"
+     ],
+     "MP_CrossWrap": [
+      1.0,
+      "fall-0.00"
+     ],
+     "MP_ArmStrap": [
+      0.41,
+      "fall-0.80"
+     ],
+     "MP_ArmBuckle": [
+      0.92,
+      "fall-0.00"
+     ],
+     "MP_ArmWrap": [
+      0.16,
+      "fall-0.20"
+     ],
+     "MP_Bracer": [
+      0.38,
+      "fall-0.20"
+     ],
+     "MP_BracerRing": [
+      0.96,
+      "fall-0.10"
+     ],
+     "MP_Glove": [
+      0.27,
+      "fall-0.00"
+     ]
+    }
+   },
+   "pick_up": {
+    "frames": 9,
+    "crossings": {
+     "pieces: MP_ArmWrap/MP_ArmWrap": {
+      "frames": 9,
+      "max_pairs": 2502,
+      "at": "pick_up-0.50",
+      "where": [
+       "L x0.40 y-0.02 z1.34: 275",
+       "L x0.38 y-0.02 z1.28: 204"
+      ],
+      "arm_into_body": {
+       "L": 86,
+       "R": 30
+      }
+     },
+     "pieces: MP_Bracer/MP_Bracer": {
+      "frames": 2,
+      "max_pairs": 8,
+      "at": "pick_up-0.00",
+      "where": [
+       "L x0.52 y0.00 z1.20: 8"
+      ],
+      "arm_into_body": {
+       "R": 56
+      }
+     },
+     "body: MP_ArmStrap": {
+      "frames": 5,
+      "max_pairs": 174,
+      "at": "pick_up-0.70",
+      "where": [
+       "R x0.34 y-0.04 z1.30: 4",
+       "R x0.34 y-0.02 z1.34: 4"
+      ],
+      "arm_into_body": {
+       "L": 76,
+       "R": 70
+      }
+     },
+     "body: MP_ArmWrap": {
+      "frames": 7,
+      "max_pairs": 1420,
+      "at": "pick_up-0.50",
+      "where": [
+       "L x0.36 y-0.02 z1.34: 6",
+       "L x0.34 y-0.04 z1.30: 5"
+      ],
+      "arm_into_body": {
+       "L": 86,
+       "R": 30
+      }
+     }
+    },
+    "glove_skin_out": {
+     "mm": -0.01,
+     "at": "pick_up-0.20",
+     "over_half_mm": 0,
+     "worst": {
+      "bone": "RingFinger1_R",
+      "rest": [
+       -0.661,
+       0.017,
+       1.145
+      ]
+     }
+    },
+    "stretch_max": {
+     "MP_ThighTapes": [
+      1.0,
+      "pick_up-0.00"
+     ],
+     "MP_CrossWrap": [
+      1.0,
+      "pick_up-0.00"
+     ],
+     "MP_ArmStrap": [
+      2.21,
+      "pick_up-0.80"
+     ],
+     "MP_ArmBuckle": [
+      1.0,
+      "pick_up-0.00"
+     ],
+     "MP_ArmWrap": [
+      2.16,
+      "pick_up-0.50"
+     ],
+     "MP_Bracer": [
+      1.47,
+      "pick_up-0.00"
+     ],
+     "MP_BracerRing": [
+      1.0,
+      "pick_up-0.20"
+     ],
+     "MP_Glove": [
+      1.46,
+      "pick_up-0.00"
+     ]
+    },
+    "stretch_min": {
+     "MP_ThighTapes": [
+      1.0,
+      "pick_up-0.00"
+     ],
+     "MP_CrossWrap": [
+      1.0,
+      "pick_up-0.00"
+     ],
+     "MP_ArmStrap": [
+      0.41,
+      "pick_up-0.80"
+     ],
+     "MP_ArmBuckle": [
+      0.92,
+      "pick_up-0.80"
+     ],
+     "MP_ArmWrap": [
+      0.1,
+      "pick_up-0.60"
+     ],
+     "MP_Bracer": [
+      0.55,
+      "pick_up-0.00"
+     ],
+     "MP_BracerRing": [
+      0.97,
+      "pick_up-0.00"
+     ],
+     "MP_Glove": [
+      0.34,
+      "pick_up-0.00"
+     ]
+    }
+   },
+   "assist": {
+    "frames": 31,
+    "crossings": {
+     "pieces: MP_Glove/MP_Glove": {
+      "frames": 6,
+      "max_pairs": 962,
+      "at": "assist-0.00",
+      "where": [
+       "R x0.68 y0.00 z1.12: 81",
+       "R x0.68 y0.08 z1.10: 70"
+      ],
+      "arm_into_body": {
+       "L": 920,
+       "R": 920
+      }
+     },
+     "body: MP_Glove": {
+      "frames": 5,
+      "max_pairs": 1812,
+      "at": "assist-0.00",
+      "where": [
+       "R x0.68 y0.00 z1.12: 51",
+       "R x0.66 y0.08 z1.12: 39"
+      ],
+      "arm_into_body": {
+       "L": 920,
+       "R": 920
+      }
+     },
+     "pieces: MP_ArmWrap/MP_ArmWrap": {
+      "frames": 13,
+      "max_pairs": 1553,
+      "at": "assist-1.70",
+      "where": [
+       "L x0.36 y-0.02 z1.30: 449",
+       "L x0.38 y-0.02 z1.34: 325"
+      ],
+      "arm_into_body": {
+       "L": 16,
+       "R": 48
+      }
+     },
+     "body: MP_ArmStrap": {
+      "frames": 8,
+      "max_pairs": 140,
+      "at": "assist-0.30",
+      "where": [
+       "R x0.34 y-0.02 z1.32: 5",
+       "R x0.34 y-0.02 z1.34: 4"
+      ],
+      "arm_into_body": {
+       "R": 56
+      }
+     },
+     "body: MP_ArmWrap": {
+      "frames": 13,
+      "max_pairs": 398,
+      "at": "assist-1.20",
+      "where": [
+       "L x0.10 y0.04 z0.58: 2",
+       "L x0.14 y-0.04 z0.56: 2"
+      ],
+      "arm_into_body": {
+       "L": 37
+      }
+     }
+    },
+    "glove_skin_out": {
+     "mm": 2.06,
+     "at": "assist-0.10",
+     "over_half_mm": 32,
+     "worst": {
+      "bone": "PinkyFinger3_R",
+      "rest": [
+       -0.68,
+       -0.001,
+       1.116
+      ]
+     }
+    },
+    "stretch_max": {
+     "MP_ThighTapes": [
+      1.15,
+      "assist-0.60"
+     ],
+     "MP_CrossWrap": [
+      1.09,
+      "assist-1.50"
+     ],
+     "MP_ArmStrap": [
+      1.94,
+      "assist-0.30"
+     ],
+     "MP_ArmBuckle": [
+      1.0,
+      "assist-0.00"
+     ],
+     "MP_ArmWrap": [
+      1.69,
+      "assist-1.60"
+     ],
+     "MP_Bracer": [
+      1.42,
+      "assist-0.90"
+     ],
+     "MP_BracerRing": [
+      1.0,
+      "assist-0.00"
+     ],
+     "MP_Glove": [
+      2.67,
+      "assist-0.00"
+     ]
+    },
+    "stretch_min": {
+     "MP_ThighTapes": [
+      0.86,
+      "assist-0.60"
+     ],
+     "MP_CrossWrap": [
+      0.91,
+      "assist-1.50"
+     ],
+     "MP_ArmStrap": [
+      0.46,
+      "assist-0.30"
+     ],
+     "MP_ArmBuckle": [
+      0.95,
+      "assist-0.30"
+     ],
+     "MP_ArmWrap": [
+      0.1,
+      "assist-1.60"
+     ],
+     "MP_Bracer": [
+      0.38,
+      "assist-0.90"
+     ],
+     "MP_BracerRing": [
+      0.96,
+      "assist-0.60"
+     ],
+     "MP_Glove": [
+      0.09,
+      "assist-1.40"
+     ]
+    }
+   },
+   "corpse": {
+    "frames": 123,
+    "crossings": {
+     "body: MP_ThighTapes": {
+      "frames": 123,
+      "max_pairs": 130,
+      "at": "corpse-4.90",
+      "where": [
+       "R x0.06 y-0.08 z0.26: 2",
+       "L x0.06 y-0.06 z0.32: 1"
+      ],
+      "arm_into_body": null
+     },
+     "body: MP_CrossWrap": {
+      "frames": 123,
+      "max_pairs": 264,
+      "at": "corpse-2.60",
+      "where": [
+       "R x0.08 y-0.02 z0.40: 1",
+       "R x0.06 y-0.02 z0.40: 1"
+      ],
+      "arm_into_body": null
+     },
+     "pieces: MP_ArmWrap/MP_ArmWrap": {
+      "frames": 41,
+      "max_pairs": 2153,
+      "at": "corpse-11.20",
+      "where": [
+       "L x0.36 y-0.02 z1.30: 238",
+       "L x0.40 y-0.02 z1.34: 222"
+      ],
+      "arm_into_body": {
+       "L": 56
+      }
+     },
+     "body: MP_ArmWrap": {
+      "frames": 37,
+      "max_pairs": 1198,
+      "at": "corpse-10.60",
+      "where": [
+       "L x0.36 y-0.02 z1.34: 7",
+       "L x0.38 y-0.02 z1.30: 5"
+      ],
+      "arm_into_body": {
+       "L": 74
+      }
+     }
+    },
+    "glove_skin_out": {
+     "mm": 0.0,
+     "at": "corpse-12.10",
+     "over_half_mm": 0,
+     "worst": {
+      "bone": "RingFinger1_R",
+      "rest": [
+       -0.663,
+       0.039,
+       1.144
+      ]
+     }
+    },
+    "stretch_max": {
+     "MP_ThighTapes": [
+      1.07,
+      "corpse-0.00"
+     ],
+     "MP_CrossWrap": [
+      1.06,
+      "corpse-0.00"
+     ],
+     "MP_ArmStrap": [
+      1.54,
+      "corpse-0.40"
+     ],
+     "MP_ArmBuckle": [
+      1.0,
+      "corpse-0.00"
+     ],
+     "MP_ArmWrap": [
+      2.0,
+      "corpse-10.60"
+     ],
+     "MP_Bracer": [
+      1.41,
+      "corpse-6.80"
+     ],
+     "MP_BracerRing": [
+      1.0,
+      "corpse-0.00"
+     ],
+     "MP_Glove": [
+      3.76,
+      "corpse-0.60"
+     ]
+    },
+    "stretch_min": {
+     "MP_ThighTapes": [
+      0.93,
+      "corpse-0.00"
+     ],
+     "MP_CrossWrap": [
+      0.93,
+      "corpse-1.90"
+     ],
+     "MP_ArmStrap": [
+      0.66,
+      "corpse-0.40"
+     ],
+     "MP_ArmBuckle": [
+      0.98,
+      "corpse-0.30"
+     ],
+     "MP_ArmWrap": [
+      0.04,
+      "corpse-9.90"
+     ],
+     "MP_Bracer": [
+      0.42,
+      "corpse-6.50"
+     ],
+     "MP_BracerRing": [
+      0.96,
+      "corpse-6.60"
+     ],
+     "MP_Glove": [
+      0.22,
+      "corpse-8.40"
+     ]
+    }
+   },
+   "inspect": {
+    "frames": 321,
+    "crossings": {
+     "pieces: MP_ArmWrap/MP_ArmWrap": {
+      "frames": 311,
+      "max_pairs": 3634,
+      "at": "inspect-11.50",
+      "where": [
+       "L x0.40 y-0.02 z1.34: 243",
+       "L x0.36 y-0.04 z1.28: 221"
+      ],
+      "arm_into_body": {
+       "L": 110,
+       "R": 30
+      }
+     },
+     "body: MP_ArmWrap": {
+      "frames": 311,
+      "max_pairs": 1639,
+      "at": "inspect-4.30",
+      "where": [
+       "L x0.36 y-0.02 z1.34: 6",
+       "L x0.38 y-0.02 z1.30: 5"
+      ],
+      "arm_into_body": {
+       "L": 110,
+       "R": 56
+      }
+     },
+     "pieces: MP_Glove/MP_Glove": {
+      "frames": 295,
+      "max_pairs": 485,
+      "at": "inspect-6.70",
+      "where": [
+       "R x0.70 y0.06 z1.10: 82",
+       "R x0.66 y0.02 z1.14: 35"
+      ],
+      "arm_into_body": {
+       "L": 102,
+       "R": 670
+      }
+     },
+     "body: MP_Glove": {
+      "frames": 25,
+      "max_pairs": 813,
+      "at": "inspect-6.70",
+      "where": [
+       "R x0.70 y0.06 z1.10: 47",
+       "R x0.72 y0.06 z1.10: 41"
+      ],
+      "arm_into_body": {
+       "L": 102,
+       "R": 670
+      }
+     },
+     "body: MP_ArmStrap": {
+      "frames": 293,
+      "max_pairs": 170,
+      "at": "inspect-1.80",
+      "where": [
+       "R x0.34 y-0.02 z1.34: 4",
+       "R x0.34 y-0.02 z1.32: 4"
+      ],
+      "arm_into_body": {
+       "L": 129,
+       "R": 74
+      }
+     },
+     "body: MP_CrossWrap": {
+      "frames": 292,
+      "max_pairs": 310,
+      "at": "inspect-2.10",
+      "where": [
+       "R x0.14 y-0.10 z0.42: 2",
+       "R x0.06 y-0.10 z0.42: 2"
+      ],
+      "arm_into_body": {
+       "L": 80,
+       "R": 66
+      }
+     },
+     "pieces: MP_Bracer/MP_Bracer": {
+      "frames": 5,
+      "max_pairs": 18,
+      "at": "inspect-3.80",
+      "where": [
+       "L x0.60 y0.02 z1.22: 11",
+       "L x0.58 y0.00 z1.22: 4"
+      ],
+      "arm_into_body": {
+       "L": 98,
+       "R": 60
+      }
+     },
+     "pieces: MP_CrossWrap/MP_Glove": {
+      "frames": 1,
+      "max_pairs": 10,
+      "at": "inspect-8.40",
+      "where": [
+       "R x0.08 y0.06 z0.72: 6",
+       "R x0.08 y0.06 z0.70: 2"
+      ],
+      "arm_into_body": {
+       "L": 84,
+       "R": 69
+      }
+     },
+     "body: MP_ThighTapes": {
+      "frames": 1,
+      "max_pairs": 32,
+      "at": "inspect-31.60",
+      "where": [
+       "L x0.70 y0.02 z1.12: 9",
+       "L x0.70 y0.04 z1.12: 3"
+      ],
+      "arm_into_body": {
+       "L": 103
+      }
+     }
+    },
+    "glove_skin_out": {
+     "mm": 3.43,
+     "at": "inspect-6.40",
+     "over_half_mm": 41,
+     "worst": {
+      "bone": "RingFinger1_R",
+      "rest": [
+       -0.663,
+       0.039,
+       1.144
+      ]
+     }
+    },
+    "stretch_max": {
+     "MP_ThighTapes": [
+      1.19,
+      "inspect-2.40"
+     ],
+     "MP_CrossWrap": [
+      1.17,
+      "inspect-4.00"
+     ],
+     "MP_ArmStrap": [
+      2.24,
+      "inspect-31.00"
+     ],
+     "MP_ArmBuckle": [
+      1.0,
+      "inspect-0.00"
+     ],
+     "MP_ArmWrap": [
+      2.41,
+      "inspect-11.50"
+     ],
+     "MP_Bracer": [
+      1.5,
+      "inspect-3.80"
+     ],
+     "MP_BracerRing": [
+      1.0,
+      "inspect-0.00"
+     ],
+     "MP_Glove": [
+      2.78,
+      "inspect-6.70"
+     ]
+    },
+    "stretch_min": {
+     "MP_ThighTapes": [
+      0.82,
+      "inspect-2.00"
+     ],
+     "MP_CrossWrap": [
+      0.8,
+      "inspect-5.90"
+     ],
+     "MP_ArmStrap": [
+      0.44,
+      "inspect-1.80"
+     ],
+     "MP_ArmBuckle": [
+      0.91,
+      "inspect-31.00"
+     ],
+     "MP_ArmWrap": [
+      0.03,
+      "inspect-0.70"
+     ],
+     "MP_Bracer": [
+      0.34,
+      "inspect-3.70"
+     ],
+     "MP_BracerRing": [
+      0.91,
+      "inspect-3.70"
+     ],
+     "MP_Glove": [
+      0.06,
+      "inspect-7.00"
+     ]
+    }
+   },
+   "praying": {
+    "frames": 107,
+    "crossings": {
+     "top: MP_ArmWrap/MP_CropTop": {
+      "frames": 107,
+      "max_pairs": 424,
+      "at": "praying-4.30",
+      "where": [
+       "L x0.26 y0.00 z1.36: 115",
+       "L x0.26 y-0.06 z1.34: 73"
+      ],
+      "arm_into_body": {
+       "L": 86
+      }
+     },
+     "body: MP_ThighTapes": {
+      "frames": 107,
+      "max_pairs": 126,
+      "at": "praying-2.60",
+      "where": [
+       "L x0.06 y-0.06 z0.32: 1",
+       "L x0.14 y-0.08 z0.30: 1"
+      ],
+      "arm_into_body": {
+       "L": 65
+      }
+     },
+     "body: MP_CrossWrap": {
+      "frames": 107,
+      "max_pairs": 294,
+      "at": "praying-5.40",
+      "where": [
+       "R x0.68 y0.00 z1.12: 7",
+       "R x0.08 y-0.02 z0.38: 2"
+      ],
+      "arm_into_body": {
+       "L": 102,
+       "R": 74
+      }
+     },
+     "body: MP_ArmWrap": {
+      "frames": 60,
+      "max_pairs": 332,
+      "at": "praying-4.80",
+      "where": [
+       "L x0.12 y0.12 z1.38: 5",
+       "L x0.12 y0.08 z1.34: 4"
+      ],
+      "arm_into_body": {
+       "L": 92
+      }
+     },
+     "body: MP_Glove": {
+      "frames": 41,
+      "max_pairs": 111,
+      "at": "praying-5.30",
+      "where": [
+       "R x0.12 y0.06 z0.72: 1",
+       "R x0.14 y0.06 z0.72: 1"
+      ],
+      "arm_into_body": {
+       "L": 109,
+       "R": 91
+      }
+     },
+     "pieces: MP_CrossWrap/MP_Glove": {
+      "frames": 5,
+      "max_pairs": 74,
+      "at": "praying-5.40",
+      "where": [
+       "R x0.14 y0.06 z0.74: 44",
+       "R x0.14 y0.06 z0.72: 27"
+      ],
+      "arm_into_body": {
+       "L": 102,
+       "R": 74
+      }
+     }
+    },
+    "glove_skin_out": {
+     "mm": 1.69,
+     "at": "praying-0.00",
+     "over_half_mm": 4,
+     "worst": {
+      "bone": "PinkyFinger1_R",
+      "rest": [
+       -0.657,
+       0.016,
+       1.14
+      ]
+     }
+    },
+    "stretch_max": {
+     "MP_ThighTapes": [
+      1.02,
+      "praying-0.00"
+     ],
+     "MP_CrossWrap": [
+      1.01,
+      "praying-0.00"
+     ],
+     "MP_ArmStrap": [
+      1.17,
+      "praying-2.60"
+     ],
+     "MP_ArmBuckle": [
+      1.0,
+      "praying-0.00"
+     ],
+     "MP_ArmWrap": [
+      1.23,
+      "praying-4.60"
+     ],
+     "MP_Bracer": [
+      1.28,
+      "praying-4.50"
+     ],
+     "MP_BracerRing": [
+      1.0,
+      "praying-0.00"
+     ],
+     "MP_Glove": [
+      1.36,
+      "praying-0.00"
+     ]
+    },
+    "stretch_min": {
+     "MP_ThighTapes": [
+      0.98,
+      "praying-0.00"
+     ],
+     "MP_CrossWrap": [
+      0.98,
+      "praying-0.00"
+     ],
+     "MP_ArmStrap": [
+      0.89,
+      "praying-2.40"
+     ],
+     "MP_ArmBuckle": [
+      1.0,
+      "praying-0.00"
+     ],
+     "MP_ArmWrap": [
+      0.74,
+      "praying-4.50"
+     ],
+     "MP_Bracer": [
+      0.6,
+      "praying-4.60"
+     ],
+     "MP_BracerRing": [
+      0.98,
+      "praying-0.00"
+     ],
+     "MP_Glove": [
+      0.29,
+      "praying-0.00"
+     ]
+    }
+   },
+   "sit_ground": {
+    "frames": 94,
+    "crossings": {
+     "pieces: MP_ThighTapes/MP_Glove": {
+      "frames": 60,
+      "max_pairs": 167,
+      "at": "sit_ground-3.50",
+      "where": [
+       "R x0.14 y0.08 z0.86: 50",
+       "R x0.10 y0.08 z0.86: 32"
+      ],
+      "arm_into_body": {
+       "L": 163,
+       "R": 54
+      }
+     },
+     "pieces: MP_CrossWrap/MP_Glove": {
+      "frames": 75,
+      "max_pairs": 120,
+      "at": "sit_ground-7.60",
+      "where": [
+       "R x0.06 y0.06 z0.80: 39",
+       "R x0.08 y0.08 z0.78: 31"
+      ],
+      "arm_into_body": {
+       "L": 396,
+       "R": 383
+      }
+     },
+     "pieces: MP_ArmWrap/MP_ArmWrap": {
+      "frames": 94,
+      "max_pairs": 1570,
+      "at": "sit_ground-4.40",
+      "where": [
+       "L x0.38 y-0.02 z1.34: 428",
+       "L x0.36 y-0.02 z1.32: 322"
+      ],
+      "arm_into_body": {
+       "L": 45,
+       "R": 43
+      }
+     },
+     "pieces: MP_Glove/MP_Glove": {
+      "frames": 94,
+      "max_pairs": 1,
+      "at": "sit_ground-0.00",
+      "where": [
+       "R x0.66 y0.02 z1.14: 1"
+      ],
+      "arm_into_body": {
+       "L": 173,
+       "R": 89
+      }
+     },
+     "body: MP_ThighTapes": {
+      "frames": 63,
+      "max_pairs": 120,
+      "at": "sit_ground-3.50",
+      "where": [
+       "L x0.08 y-0.10 z0.02: 3",
+       "L x0.08 y-0.08 z0.00: 3"
+      ],
+      "arm_into_body": {
+       "L": 163,
+       "R": 54
+      }
+     },
+     "body: MP_CrossWrap": {
+      "frames": 94,
+      "max_pairs": 152,
+      "at": "sit_ground-8.10",
+      "where": [
+       "R x0.52 y-0.04 z1.24: 2",
+       "R x0.06 y-0.08 z0.48: 1"
+      ],
+      "arm_into_body": {
+       "L": 213,
+       "R": 166
+      }
+     },
+     "body: MP_ArmStrap": {
+      "frames": 32,
+      "max_pairs": 26,
+      "at": "sit_ground-4.10",
+      "where": [
+       "R x0.34 y-0.02 z1.32: 1",
+       "R x0.36 y-0.02 z1.32: 1"
+      ],
+      "arm_into_body": {
+       "L": 59,
+       "R": 64
+      }
+     },
+     "body: MP_ArmWrap": {
+      "frames": 94,
+      "max_pairs": 472,
+      "at": "sit_ground-3.80",
+      "where": [
+       "L x0.38 y-0.02 z1.34: 5",
+       "L x0.36 y-0.02 z1.30: 3"
+      ],
+      "arm_into_body": {
+       "L": 192,
+       "R": 58
+      }
+     },
+     "body: MP_Bracer": {
+      "frames": 91,
+      "max_pairs": 308,
+      "at": "sit_ground-3.50",
+      "where": [
+       "L x0.06 y0.06 z0.80: 1",
+       "L x0.10 y0.08 z0.86: 1"
+      ],
+      "arm_into_body": {
+       "L": 163,
+       "R": 54
+      }
+     },
+     "body: MP_Glove": {
+      "frames": 94,
+      "max_pairs": 535,
+      "at": "sit_ground-7.60",
+      "where": [
+       "L x0.70 y0.10 z1.10: 42",
+       "L x0.70 y0.06 z1.12: 25"
+      ],
+      "arm_into_body": {
+       "L": 396,
+       "R": 383
+      }
+     }
+    },
+    "glove_skin_out": {
+     "mm": 1.02,
+     "at": "sit_ground-0.40",
+     "over_half_mm": 2,
+     "worst": {
+      "bone": "PinkyFinger1_R",
+      "rest": [
+       -0.665,
+       0.011,
+       1.14
+      ]
+     }
+    },
+    "stretch_max": {
+     "MP_ThighTapes": [
+      1.24,
+      "sit_ground-0.00"
+     ],
+     "MP_CrossWrap": [
+      1.23,
+      "sit_ground-0.00"
+     ],
+     "MP_ArmStrap": [
+      1.68,
+      "sit_ground-0.00"
+     ],
+     "MP_ArmBuckle": [
+      1.0,
+      "sit_ground-0.00"
+     ],
+     "MP_ArmWrap": [
+      1.65,
+      "sit_ground-4.10"
+     ],
+     "MP_Bracer": [
+      1.27,
+      "sit_ground-0.00"
+     ],
+     "MP_BracerRing": [
+      1.0,
+      "sit_ground-0.00"
+     ],
+     "MP_Glove": [
+      3.7,
+      "sit_ground-0.00"
+     ]
+    },
+    "stretch_min": {
+     "MP_ThighTapes": [
+      0.74,
+      "sit_ground-0.00"
+     ],
+     "MP_CrossWrap": [
+      0.71,
+      "sit_ground-0.00"
+     ],
+     "MP_ArmStrap": [
+      0.57,
+      "sit_ground-4.20"
+     ],
+     "MP_ArmBuckle": [
+      0.97,
+      "sit_ground-3.50"
+     ],
+     "MP_ArmWrap": [
+      0.17,
+      "sit_ground-4.00"
+     ],
+     "MP_Bracer": [
+      0.73,
+      "sit_ground-0.00"
+     ],
+     "MP_BracerRing": [
+      0.98,
+      "sit_ground-0.00"
+     ],
+     "MP_Glove": [
+      0.54,
+      "sit_ground-0.00"
+     ]
+    }
+   },
+   "flowers": {
+    "frames": 242,
+    "crossings": {
+     "pieces: MP_ArmWrap/MP_ArmWrap": {
+      "frames": 196,
+      "max_pairs": 2999,
+      "at": "flowers-17.90",
+      "where": [
+       "L x0.38 y-0.02 z1.34: 274",
+       "L x0.38 y-0.02 z1.32: 259"
+      ],
+      "arm_into_body": {
+       "L": 382,
+       "R": 402
+      }
+     },
+     "body: MP_ArmWrap": {
+      "frames": 181,
+      "max_pairs": 1444,
+      "at": "flowers-17.90",
+      "where": [
+       "L x0.38 y-0.02 z1.30: 5",
+       "L x0.32 y-0.02 z1.32: 5"
+      ],
+      "arm_into_body": {
+       "L": 382,
+       "R": 402
+      }
+     },
+     "body: MP_ArmStrap": {
+      "frames": 97,
+      "max_pairs": 200,
+      "at": "flowers-9.80",
+      "where": [
+       "R x0.34 y-0.02 z1.34: 5",
+       "R x0.34 y-0.02 z1.32: 4"
+      ],
+      "arm_into_body": {
+       "L": 104,
+       "R": 248
+      }
+     },
+     "pieces: MP_Glove/MP_Glove": {
+      "frames": 145,
+      "max_pairs": 161,
+      "at": "flowers-6.30",
+      "where": [
+       "R x0.68 y0.00 z1.12: 45",
+       "R x0.68 y0.02 z1.12: 22"
+      ],
+      "arm_into_body": {
+       "R": 180
+      }
+     },
+     "body: MP_Glove": {
+      "frames": 140,
+      "max_pairs": 701,
+      "at": "flowers-9.50",
+      "where": [
+       "L x0.72 y0.06 z1.10: 67",
+       "R x0.68 y0.00 z1.12: 37"
+      ],
+      "arm_into_body": {
+       "L": 166,
+       "R": 379
+      }
+     },
+     "body: MP_CrossWrap": {
+      "frames": 124,
+      "max_pairs": 292,
+      "at": "flowers-11.80",
+      "where": [
+       "R x0.14 y-0.10 z0.42: 2",
+       "R x0.06 y-0.10 z0.42: 2"
+      ],
+      "arm_into_body": {
+       "L": 96,
+       "R": 180
+      }
+     },
+     "body: MP_ThighTapes": {
+      "frames": 58,
+      "max_pairs": 86,
+      "at": "flowers-13.80",
+      "where": [
+       "L x0.08 y-0.12 z0.36: 1",
+       "L x0.06 y-0.10 z0.36: 1"
+      ],
+      "arm_into_body": {
+       "L": 138,
+       "R": 296
+      }
+     },
+     "top: MP_Glove/MP_Fringe": {
+      "frames": 1,
+      "max_pairs": 2,
+      "at": "flowers-21.10",
+      "where": [
+       "R x0.60 y0.08 z1.16: 1",
+       "R x0.58 y0.08 z1.16: 1"
+      ],
+      "arm_into_body": {
+       "R": 47
+      }
+     }
+    },
+    "glove_skin_out": {
+     "mm": 2.04,
+     "at": "flowers-5.10",
+     "over_half_mm": 28,
+     "worst": {
+      "bone": "PinkyFinger3_R",
+      "rest": [
+       -0.68,
+       -0.001,
+       1.116
+      ]
+     }
+    },
+    "stretch_max": {
+     "MP_ThighTapes": [
+      1.08,
+      "flowers-21.80"
+     ],
+     "MP_CrossWrap": [
+      1.05,
+      "flowers-0.00"
+     ],
+     "MP_ArmStrap": [
+      2.23,
+      "flowers-10.20"
+     ],
+     "MP_ArmBuckle": [
+      1.0,
+      "flowers-0.00"
+     ],
+     "MP_ArmWrap": [
+      3.13,
+      "flowers-17.80"
+     ],
+     "MP_Bracer": [
+      1.41,
+      "flowers-16.30"
+     ],
+     "MP_BracerRing": [
+      1.0,
+      "flowers-0.00"
+     ],
+     "MP_Glove": [
+      2.69,
+      "flowers-9.20"
+     ]
+    },
+    "stretch_min": {
+     "MP_ThighTapes": [
+      0.92,
+      "flowers-21.80"
+     ],
+     "MP_CrossWrap": [
+      0.94,
+      "flowers-24.00"
+     ],
+     "MP_ArmStrap": [
+      0.43,
+      "flowers-9.80"
+     ],
+     "MP_ArmBuckle": [
+      0.92,
+      "flowers-10.00"
+     ],
+     "MP_ArmWrap": [
+      0.05,
+      "flowers-8.30"
+     ],
+     "MP_Bracer": [
+      0.43,
+      "flowers-16.30"
+     ],
+     "MP_BracerRing": [
+      0.97,
+      "flowers-10.30"
+     ],
+     "MP_Glove": [
+      0.03,
+      "flowers-18.20"
+     ]
+    }
+   }
+  }
+ },
+ "synthetic": {
+  "poses": {
+   "rest": {
+    "glove": {
+     "out_max_mm": -0.11,
+     "over_half_mm": 0,
+     "worst": {
+      "bone": "RingFinger1_R",
+      "rest": [
+       -0.663,
+       0.039,
+       1.144
+      ]
+     }
+    },
+    "stretch": {
+     "MP_ThighTapes": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_CrossWrap": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_ArmStrap": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_ArmBuckle": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_ArmWrap": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_Bracer": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_BracerRing": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_Glove": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     }
+    }
+   },
+   "walk": {
+    "glove": {
+     "out_max_mm": -0.11,
+     "over_half_mm": 0,
+     "worst": {
+      "bone": "RingFinger1_R",
+      "rest": [
+       -0.663,
+       0.039,
+       1.144
+      ]
+     }
+    },
+    "stretch": {
+     "MP_ThighTapes": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_CrossWrap": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_ArmStrap": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_ArmBuckle": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_ArmWrap": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_Bracer": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_BracerRing": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_Glove": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     }
+    }
+   },
+   "stride": {
+    "glove": {
+     "out_max_mm": -0.11,
+     "over_half_mm": 0,
+     "worst": {
+      "bone": "RingFinger1_R",
+      "rest": [
+       -0.663,
+       0.039,
+       1.144
+      ]
+     }
+    },
+    "stretch": {
+     "MP_ThighTapes": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_CrossWrap": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_ArmStrap": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_ArmBuckle": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_ArmWrap": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_Bracer": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_BracerRing": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_Glove": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     }
+    }
+   },
+   "sit": {
+    "glove": {
+     "out_max_mm": -0.11,
+     "over_half_mm": 0,
+     "worst": {
+      "bone": "RingFinger1_R",
+      "rest": [
+       -0.663,
+       0.039,
+       1.144
+      ]
+     }
+    },
+    "stretch": {
+     "MP_ThighTapes": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_CrossWrap": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_ArmStrap": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_ArmBuckle": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_ArmWrap": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_Bracer": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_BracerRing": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_Glove": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     }
+    }
+   },
+   "arms-raised": {
+    "glove": {
+     "out_max_mm": -0.27,
+     "over_half_mm": 0,
+     "worst": {
+      "bone": "MiddleFinger3_R",
+      "rest": [
+       -0.713,
+       0.056,
+       1.095
+      ]
+     }
+    },
+    "stretch": {
+     "MP_ThighTapes": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_CrossWrap": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_ArmStrap": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_ArmBuckle": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_ArmWrap": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_Bracer": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_BracerRing": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_Glove": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     }
+    }
+   },
+   "arms-forward": {
+    "glove": {
+     "out_max_mm": -0.11,
+     "over_half_mm": 0,
+     "worst": {
+      "bone": "RingFinger1_R",
+      "rest": [
+       -0.663,
+       0.039,
+       1.144
+      ]
+     }
+    },
+    "stretch": {
+     "MP_ThighTapes": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_CrossWrap": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_ArmStrap": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_ArmBuckle": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_ArmWrap": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_Bracer": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_BracerRing": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_Glove": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     }
+    }
+   },
+   "pelvis-tilt": {
+    "glove": {
+     "out_max_mm": -0.11,
+     "over_half_mm": 0,
+     "worst": {
+      "bone": "RingFinger1_R",
+      "rest": [
+       -0.663,
+       0.039,
+       1.144
+      ]
+     }
+    },
+    "stretch": {
+     "MP_ThighTapes": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_CrossWrap": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_ArmStrap": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_ArmBuckle": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_ArmWrap": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_Bracer": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_BracerRing": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_Glove": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     }
+    }
+   },
+   "pelvis-twist": {
+    "glove": {
+     "out_max_mm": -0.11,
+     "over_half_mm": 0,
+     "worst": {
+      "bone": "RingFinger1_R",
+      "rest": [
+       -0.663,
+       0.039,
+       1.144
+      ]
+     }
+    },
+    "stretch": {
+     "MP_ThighTapes": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_CrossWrap": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_ArmStrap": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_ArmBuckle": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_ArmWrap": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_Bracer": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_BracerRing": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_Glove": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     }
+    }
+   },
+   "contrapposto": {
+    "glove": {
+     "out_max_mm": -0.11,
+     "over_half_mm": 0,
+     "worst": {
+      "bone": "RingFinger1_R",
+      "rest": [
+       -0.663,
+       0.039,
+       1.144
+      ]
+     }
+    },
+    "stretch": {
+     "MP_ThighTapes": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_CrossWrap": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_ArmStrap": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_ArmBuckle": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_ArmWrap": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_Bracer": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_BracerRing": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_Glove": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     }
+    }
+   },
+   "arms-forward-75": {
+    "glove": {
+     "out_max_mm": -0.27,
+     "over_half_mm": 0,
+     "worst": {
+      "bone": "MiddleFinger3_R",
+      "rest": [
+       -0.713,
+       0.056,
+       1.095
+      ]
+     }
+    },
+    "stretch": {
+     "MP_ThighTapes": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_CrossWrap": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_ArmStrap": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_ArmBuckle": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_ArmWrap": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_Bracer": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_BracerRing": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_Glove": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     }
+    }
+   },
+   "arms-forward-90": {
+    "glove": {
+     "out_max_mm": -0.77,
+     "over_half_mm": 0,
+     "worst": {
+      "bone": "RingFinger1_R",
+      "rest": [
+       -0.661,
+       0.015,
+       1.145
+      ]
+     }
+    },
+    "stretch": {
+     "MP_ThighTapes": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_CrossWrap": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_ArmStrap": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_ArmBuckle": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_ArmWrap": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_Bracer": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_BracerRing": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_Glove": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     }
+    }
+   },
+   "arms-up-100": {
+    "glove": {
+     "out_max_mm": -0.45,
+     "over_half_mm": 0,
+     "worst": {
+      "bone": "PinkyFinger3_R",
+      "rest": [
+       -0.681,
+       -0.007,
+       1.117
+      ]
+     }
+    },
+    "stretch": {
+     "MP_ThighTapes": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_CrossWrap": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_ArmStrap": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_ArmBuckle": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_ArmWrap": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_Bracer": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_BracerRing": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_Glove": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     }
+    }
+   },
+   "arms-back-30": {
+    "glove": {
+     "out_max_mm": -0.11,
+     "over_half_mm": 0,
+     "worst": {
+      "bone": "RingFinger1_R",
+      "rest": [
+       -0.663,
+       0.039,
+       1.144
+      ]
+     }
+    },
+    "stretch": {
+     "MP_ThighTapes": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_CrossWrap": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_ArmStrap": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_ArmBuckle": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_ArmWrap": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_Bracer": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_BracerRing": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_Glove": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     }
+    }
+   },
+   "arms-down-20": {
+    "glove": {
+     "out_max_mm": -0.01,
+     "over_half_mm": 0,
+     "worst": {
+      "bone": "RingFinger1_R",
+      "rest": [
+       -0.661,
+       0.017,
+       1.145
+      ]
+     }
+    },
+    "stretch": {
+     "MP_ThighTapes": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_CrossWrap": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_ArmStrap": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_ArmBuckle": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_ArmWrap": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_Bracer": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_BracerRing": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_Glove": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     }
+    }
+   },
+   "spine-forward-25": {
+    "glove": {
+     "out_max_mm": -0.27,
+     "over_half_mm": 0,
+     "worst": {
+      "bone": "MiddleFinger3_R",
+      "rest": [
+       -0.713,
+       0.056,
+       1.095
+      ]
+     }
+    },
+    "stretch": {
+     "MP_ThighTapes": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_CrossWrap": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_ArmStrap": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_ArmBuckle": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_ArmWrap": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_Bracer": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_BracerRing": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_Glove": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     }
+    }
+   },
+   "spine-back-15": {
+    "glove": {
+     "out_max_mm": -0.01,
+     "over_half_mm": 0,
+     "worst": {
+      "bone": "RingFinger1_R",
+      "rest": [
+       -0.661,
+       0.017,
+       1.145
+      ]
+     }
+    },
+    "stretch": {
+     "MP_ThighTapes": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_CrossWrap": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_ArmStrap": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_ArmBuckle": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_ArmWrap": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_Bracer": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_BracerRing": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_Glove": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     }
+    }
+   },
+   "spine-side-15": {
+    "glove": {
+     "out_max_mm": -0.01,
+     "over_half_mm": 0,
+     "worst": {
+      "bone": "RingFinger1_R",
+      "rest": [
+       -0.661,
+       0.017,
+       1.145
+      ]
+     }
+    },
+    "stretch": {
+     "MP_ThighTapes": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_CrossWrap": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_ArmStrap": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_ArmBuckle": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_ArmWrap": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_Bracer": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_BracerRing": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_Glove": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     }
+    }
+   },
+   "spine-twist-20": {
+    "glove": {
+     "out_max_mm": -0.01,
+     "over_half_mm": 0,
+     "worst": {
+      "bone": "RingFinger1_R",
+      "rest": [
+       -0.661,
+       0.017,
+       1.145
+      ]
+     }
+    },
+    "stretch": {
+     "MP_ThighTapes": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_CrossWrap": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_ArmStrap": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_ArmBuckle": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_ArmWrap": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_Bracer": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_BracerRing": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_Glove": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     }
+    }
+   },
+   "leg-side-30": {
+    "glove": {
+     "out_max_mm": -0.11,
+     "over_half_mm": 0,
+     "worst": {
+      "bone": "RingFinger1_R",
+      "rest": [
+       -0.663,
+       0.039,
+       1.144
+      ]
+     }
+    },
+    "stretch": {
+     "MP_ThighTapes": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_CrossWrap": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_ArmStrap": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_ArmBuckle": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_ArmWrap": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_Bracer": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_BracerRing": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_Glove": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     }
+    }
+   },
+   "leg-back-20": {
+    "glove": {
+     "out_max_mm": -0.11,
+     "over_half_mm": 0,
+     "worst": {
+      "bone": "RingFinger1_R",
+      "rest": [
+       -0.663,
+       0.039,
+       1.144
+      ]
+     }
+    },
+    "stretch": {
+     "MP_ThighTapes": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_CrossWrap": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_ArmStrap": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_ArmBuckle": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_ArmWrap": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_Bracer": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_BracerRing": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_Glove": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     }
+    }
+   },
+   "crouch": {
+    "body": {
+     "MP_CrossWrap": {
+      "pairs": 76,
+      "at": [
+       "R x0.08 y-0.12 z0.42: 2",
+       "R x0.08 y-0.12 z0.44: 1"
+      ]
+     }
+    },
+    "glove": {
+     "out_max_mm": -0.11,
+     "over_half_mm": 0,
+     "worst": {
+      "bone": "RingFinger1_R",
+      "rest": [
+       -0.663,
+       0.039,
+       1.144
+      ]
+     }
+    },
+    "stretch": {
+     "MP_ThighTapes": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_CrossWrap": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_ArmStrap": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_ArmBuckle": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_ArmWrap": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_Bracer": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_BracerRing": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_Glove": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     }
+    }
+   },
+   "kneel": {
+    "glove": {
+     "out_max_mm": -0.11,
+     "over_half_mm": 0,
+     "worst": {
+      "bone": "RingFinger1_R",
+      "rest": [
+       -0.663,
+       0.039,
+       1.144
+      ]
+     }
+    },
+    "stretch": {
+     "MP_ThighTapes": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_CrossWrap": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_ArmStrap": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_ArmBuckle": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_ArmWrap": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_Bracer": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_BracerRing": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_Glove": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     }
+    }
+   },
+   "raise-fwd-45": {
+    "glove": {
+     "out_max_mm": -0.27,
+     "over_half_mm": 0,
+     "worst": {
+      "bone": "MiddleFinger3_R",
+      "rest": [
+       -0.713,
+       0.056,
+       1.095
+      ]
+     }
+    },
+    "stretch": {
+     "MP_ThighTapes": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_CrossWrap": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_ArmStrap": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_ArmBuckle": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_ArmWrap": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_Bracer": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_BracerRing": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_Glove": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     }
+    }
+   },
+   "raise-side-33": {
+    "glove": {
+     "out_max_mm": -0.45,
+     "over_half_mm": 0,
+     "worst": {
+      "bone": "PinkyFinger3_R",
+      "rest": [
+       -0.681,
+       -0.007,
+       1.117
+      ]
+     }
+    },
+    "stretch": {
+     "MP_ThighTapes": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_CrossWrap": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_ArmStrap": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_ArmBuckle": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_ArmWrap": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_Bracer": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_BracerRing": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_Glove": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     }
+    }
+   },
+   "raise-side-60": {
+    "glove": {
+     "out_max_mm": -0.27,
+     "over_half_mm": 0,
+     "worst": {
+      "bone": "MiddleFinger3_R",
+      "rest": [
+       -0.713,
+       0.056,
+       1.095
+      ]
+     }
+    },
+    "stretch": {
+     "MP_ThighTapes": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_CrossWrap": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_ArmStrap": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_ArmBuckle": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_ArmWrap": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_Bracer": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_BracerRing": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_Glove": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     }
+    }
+   },
+   "raise-side-80": {
+    "glove": {
+     "out_max_mm": -0.27,
+     "over_half_mm": 0,
+     "worst": {
+      "bone": "MiddleFinger3_R",
+      "rest": [
+       -0.713,
+       0.056,
+       1.095
+      ]
+     }
+    },
+    "stretch": {
+     "MP_ThighTapes": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_CrossWrap": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_ArmStrap": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_ArmBuckle": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_ArmWrap": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_Bracer": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_BracerRing": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_Glove": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     }
+    }
+   },
+   "tpose-scap": {
+    "glove": {
+     "out_max_mm": -0.52,
+     "over_half_mm": 0,
+     "worst": {
+      "bone": "RingFinger3_R",
+      "rest": [
+       -0.715,
+       0.031,
+       1.095
+      ]
+     }
+    },
+    "stretch": {
+     "MP_ThighTapes": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_CrossWrap": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_ArmStrap": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_ArmBuckle": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_ArmWrap": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_Bracer": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_BracerRing": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_Glove": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     }
+    }
+   },
+   "neck-turn-40": {
+    "glove": {
+     "out_max_mm": -0.11,
+     "over_half_mm": 0,
+     "worst": {
+      "bone": "RingFinger1_R",
+      "rest": [
+       -0.663,
+       0.039,
+       1.144
+      ]
+     }
+    },
+    "stretch": {
+     "MP_ThighTapes": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_CrossWrap": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_ArmStrap": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_ArmBuckle": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_ArmWrap": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_Bracer": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_BracerRing": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_Glove": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     }
+    }
+   },
+   "neck-down-25": {
+    "glove": {
+     "out_max_mm": -0.11,
+     "over_half_mm": 0,
+     "worst": {
+      "bone": "RingFinger1_R",
+      "rest": [
+       -0.663,
+       0.039,
+       1.144
+      ]
+     }
+    },
+    "stretch": {
+     "MP_ThighTapes": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_CrossWrap": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_ArmStrap": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_ArmBuckle": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_ArmWrap": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_Bracer": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_BracerRing": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_Glove": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     }
+    }
+   },
+   "wrist-flex-60": {
+    "pieces": {
+     "MP_Bracer/MP_Bracer": {
+      "pairs": 21,
+      "at": [
+       "L x0.52 y0.00 z1.20: 18",
+       "L x0.54 y0.02 z1.18: 3"
+      ]
+     }
+    },
+    "glove": {
+     "out_max_mm": -0.45,
+     "over_half_mm": 0,
+     "worst": {
+      "bone": "PinkyFinger3_R",
+      "rest": [
+       -0.681,
+       -0.007,
+       1.117
+      ]
+     }
+    },
+    "stretch": {
+     "MP_ThighTapes": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_CrossWrap": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_ArmStrap": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_ArmBuckle": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_ArmWrap": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_Bracer": {
+      "p1": 0.67,
+      "p99": 1.35,
+      "min": 0.24,
+      "max": 1.68,
+      "worst_at": [
+       0.557,
+       0.013,
+       1.185
+      ]
+     },
+     "MP_BracerRing": {
+      "p1": 0.92,
+      "p99": 0.95,
+      "min": 0.92,
+      "max": 0.95
+     },
+     "MP_Glove": {
+      "p1": 0.86,
+      "p99": 1.29,
+      "min": 0.3,
+      "max": 1.59,
+      "worst_at": [
+       -0.555,
+       0.025,
+       1.187
+      ]
+     }
+    }
+   },
+   "wrist-flex-80": {
+    "pieces": {
+     "MP_Bracer/MP_Bracer": {
+      "pairs": 153,
+      "at": [
+       "L x0.56 y0.02 z1.18: 68",
+       "L x0.54 y0.02 z1.18: 50"
+      ]
+     }
+    },
+    "glove": {
+     "out_max_mm": -0.16,
+     "over_half_mm": 0,
+     "worst": {
+      "bone": "Wrist_R",
+      "rest": [
+       -0.562,
+       0.023,
+       1.187
+      ]
+     }
+    },
+    "stretch": {
+     "MP_ThighTapes": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_CrossWrap": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_ArmStrap": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_ArmBuckle": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_ArmWrap": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_Bracer": {
+      "p1": 0.58,
+      "p99": 1.42,
+      "min": 0.03,
+      "max": 1.88,
+      "worst_at": [
+       0.559,
+       0.007,
+       1.185
+      ]
+     },
+     "MP_BracerRing": {
+      "p1": 0.87,
+      "p99": 0.91,
+      "min": 0.86,
+      "max": 0.91
+     },
+     "MP_Glove": {
+      "p1": 0.8,
+      "p99": 1.36,
+      "min": 0.08,
+      "max": 1.69,
+      "worst_at": [
+       -0.555,
+       0.019,
+       1.185
+      ]
+     }
+    }
+   },
+   "wrist-extend-50": {
+    "glove": {
+     "out_max_mm": -0.52,
+     "over_half_mm": 0,
+     "worst": {
+      "bone": "Wrist_R",
+      "rest": [
+       -0.611,
+       0.078,
+       1.153
+      ]
+     }
+    },
+    "stretch": {
+     "MP_ThighTapes": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_CrossWrap": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_ArmStrap": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_ArmBuckle": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_ArmWrap": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_Bracer": {
+      "p1": 0.63,
+      "p99": 1.22,
+      "min": 0.24,
+      "max": 1.47,
+      "worst_at": [
+       0.583,
+       0.03,
+       1.222
+      ]
+     },
+     "MP_BracerRing": {
+      "p1": 0.94,
+      "p99": 0.96,
+      "min": 0.94,
+      "max": 0.96
+     },
+     "MP_Glove": {
+      "p1": 0.74,
+      "p99": 1.12,
+      "min": 0.31,
+      "max": 1.39,
+      "worst_at": [
+       -0.587,
+       0.018,
+       1.222
+      ]
+     }
+    }
+   },
+   "wrist-extend-70": {
+    "pieces": {
+     "MP_Bracer/MP_Bracer": {
+      "pairs": 382,
+      "at": [
+       "L x0.58 y0.04 z1.22: 138",
+       "L x0.60 y0.02 z1.22: 57"
+      ]
+     }
+    },
+    "glove": {
+     "out_max_mm": -0.45,
+     "over_half_mm": 0,
+     "worst": {
+      "bone": "PinkyFinger3_R",
+      "rest": [
+       -0.681,
+       -0.007,
+       1.117
+      ]
+     }
+    },
+    "stretch": {
+     "MP_ThighTapes": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_CrossWrap": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_ArmStrap": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_ArmBuckle": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_ArmWrap": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_Bracer": {
+      "p1": 0.52,
+      "p99": 1.29,
+      "min": 0.07,
+      "max": 1.58,
+      "worst_at": [
+       0.585,
+       0.014,
+       1.226
+      ]
+     },
+     "MP_BracerRing": {
+      "p1": 0.89,
+      "p99": 0.93,
+      "min": 0.89,
+      "max": 0.93
+     },
+     "MP_Glove": {
+      "p1": 0.66,
+      "p99": 1.18,
+      "min": 0.08,
+      "max": 1.48,
+      "worst_at": [
+       -0.583,
+       0.026,
+       1.223
+      ]
+     }
+    }
+   },
+   "wrist-radial-20": {
+    "glove": {
+     "out_max_mm": -0.01,
+     "over_half_mm": 0,
+     "worst": {
+      "bone": "RingFinger1_R",
+      "rest": [
+       -0.661,
+       0.017,
+       1.145
+      ]
+     }
+    },
+    "stretch": {
+     "MP_ThighTapes": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_CrossWrap": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_ArmStrap": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_ArmBuckle": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_ArmWrap": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_Bracer": {
+      "p1": 0.89,
+      "p99": 1.14,
+      "min": 0.67,
+      "max": 1.29,
+      "worst_at": [
+       0.564,
+       0.048,
+       1.205
+      ]
+     },
+     "MP_BracerRing": {
+      "p1": 0.99,
+      "p99": 1.0,
+      "min": 0.99,
+      "max": 1.0
+     },
+     "MP_Glove": {
+      "p1": 0.91,
+      "p99": 1.1,
+      "min": 0.62,
+      "max": 1.32,
+      "worst_at": [
+       -0.566,
+       0.047,
+       1.205
+      ]
+     }
+    }
+   },
+   "wrist-ulnar-30": {
+    "glove": {
+     "out_max_mm": -0.01,
+     "over_half_mm": 0,
+     "worst": {
+      "bone": "RingFinger1_R",
+      "rest": [
+       -0.661,
+       0.017,
+       1.145
+      ]
+     }
+    },
+    "stretch": {
+     "MP_ThighTapes": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_CrossWrap": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_ArmStrap": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_ArmBuckle": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_ArmWrap": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_Bracer": {
+      "p1": 0.77,
+      "p99": 1.16,
+      "min": 0.52,
+      "max": 1.46,
+      "worst_at": [
+       0.582,
+       -0.012,
+       1.204
+      ]
+     },
+     "MP_BracerRing": {
+      "p1": 0.98,
+      "p99": 1.0,
+      "min": 0.98,
+      "max": 1.0
+     },
+     "MP_Glove": {
+      "p1": 0.85,
+      "p99": 1.13,
+      "min": 0.49,
+      "max": 1.53,
+      "worst_at": [
+       -0.586,
+       -0.01,
+       1.203
+      ]
+     }
+    }
+   },
+   "wrist-flex-60-ulnar-20": {
+    "pieces": {
+     "MP_Bracer/MP_Bracer": {
+      "pairs": 28,
+      "at": [
+       "L x0.52 y0.00 z1.20: 18",
+       "L x0.54 y-0.02 z1.20: 7"
+      ]
+     }
+    },
+    "glove": {
+     "out_max_mm": -0.01,
+     "over_half_mm": 0,
+     "worst": {
+      "bone": "RingFinger1_R",
+      "rest": [
+       -0.661,
+       0.017,
+       1.145
+      ]
+     }
+    },
+    "stretch": {
+     "MP_ThighTapes": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_CrossWrap": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_ArmStrap": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_ArmBuckle": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_ArmWrap": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_Bracer": {
+      "p1": 0.62,
+      "p99": 1.35,
+      "min": 0.25,
+      "max": 1.75,
+      "worst_at": [
+       0.559,
+       0.007,
+       1.185
+      ]
+     },
+     "MP_BracerRing": {
+      "p1": 0.91,
+      "p99": 0.97,
+      "min": 0.91,
+      "max": 0.97
+     },
+     "MP_Glove": {
+      "p1": 0.85,
+      "p99": 1.3,
+      "min": 0.36,
+      "max": 1.6,
+      "worst_at": [
+       -0.555,
+       0.019,
+       1.185
+      ]
+     }
+    }
+   },
+   "wrist-extend-50-radial-15": {
+    "glove": {
+     "out_max_mm": -0.01,
+     "over_half_mm": 0,
+     "worst": {
+      "bone": "RingFinger1_R",
+      "rest": [
+       -0.661,
+       0.017,
+       1.145
+      ]
+     }
+    },
+    "stretch": {
+     "MP_ThighTapes": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_CrossWrap": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_ArmStrap": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_ArmBuckle": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_ArmWrap": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_Bracer": {
+      "p1": 0.63,
+      "p99": 1.25,
+      "min": 0.2,
+      "max": 1.5,
+      "worst_at": [
+       0.583,
+       0.03,
+       1.222
+      ]
+     },
+     "MP_BracerRing": {
+      "p1": 0.94,
+      "p99": 0.98,
+      "min": 0.94,
+      "max": 0.98
+     },
+     "MP_Glove": {
+      "p1": 0.74,
+      "p99": 1.15,
+      "min": 0.27,
+      "max": 1.39,
+      "worst_at": [
+       -0.58,
+       0.03,
+       1.223
+      ]
+     }
+    }
+   },
+   "forearm-pronate-60": {
+    "glove": {
+     "out_max_mm": -0.45,
+     "over_half_mm": 0,
+     "worst": {
+      "bone": "PinkyFinger3_R",
+      "rest": [
+       -0.681,
+       -0.007,
+       1.117
+      ]
+     }
+    },
+    "stretch": {
+     "MP_ThighTapes": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_CrossWrap": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_ArmStrap": {
+      "p1": 0.98,
+      "p99": 1.02,
+      "min": 0.93,
+      "max": 1.08
+     },
+     "MP_ArmBuckle": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_ArmWrap": {
+      "p1": 0.91,
+      "p99": 1.04,
+      "min": 0.9,
+      "max": 1.08
+     },
+     "MP_Bracer": {
+      "p1": 0.83,
+      "p99": 1.14,
+      "min": 0.7,
+      "max": 1.34,
+      "worst_at": [
+       0.58,
+       0.01,
+       1.231
+      ]
+     },
+     "MP_BracerRing": {
+      "p1": 0.97,
+      "p99": 1.0,
+      "min": 0.97,
+      "max": 1.0
+     },
+     "MP_Glove": {
+      "p1": 0.88,
+      "p99": 1.1,
+      "min": 0.76,
+      "max": 1.26,
+      "worst_at": [
+       -0.583,
+       -0.011,
+       1.197
+      ]
+     }
+    }
+   },
+   "forearm-supinate-60": {
+    "glove": {
+     "out_max_mm": -0.01,
+     "over_half_mm": 0,
+     "worst": {
+      "bone": "RingFinger1_R",
+      "rest": [
+       -0.661,
+       0.017,
+       1.145
+      ]
+     }
+    },
+    "stretch": {
+     "MP_ThighTapes": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_CrossWrap": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_ArmStrap": {
+      "p1": 0.98,
+      "p99": 1.02,
+      "min": 0.92,
+      "max": 1.07
+     },
+     "MP_ArmBuckle": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_ArmWrap": {
+      "p1": 0.92,
+      "p99": 1.05,
+      "min": 0.89,
+      "max": 1.08
+     },
+     "MP_Bracer": {
+      "p1": 0.83,
+      "p99": 1.15,
+      "min": 0.63,
+      "max": 1.28,
+      "worst_at": [
+       0.578,
+       0.02,
+       1.236
+      ]
+     },
+     "MP_BracerRing": {
+      "p1": 0.97,
+      "p99": 1.0,
+      "min": 0.97,
+      "max": 1.0
+     },
+     "MP_Glove": {
+      "p1": 0.88,
+      "p99": 1.11,
+      "min": 0.72,
+      "max": 1.25,
+      "worst_at": [
+       -0.565,
+       0.046,
+       1.203
+      ]
+     }
+    }
+   },
+   "forearm-pronate-60-flex-50": {
+    "pieces": {
+     "MP_Bracer/MP_Bracer": {
+      "pairs": 10,
+      "at": [
+       "L x0.52 y0.00 z1.20: 10"
+      ]
+     }
+    },
+    "glove": {
+     "out_max_mm": -0.11,
+     "over_half_mm": 0,
+     "worst": {
+      "bone": "RingFinger1_R",
+      "rest": [
+       -0.663,
+       0.039,
+       1.144
+      ]
+     }
+    },
+    "stretch": {
+     "MP_ThighTapes": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_CrossWrap": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_ArmStrap": {
+      "p1": 0.98,
+      "p99": 1.02,
+      "min": 0.93,
+      "max": 1.08
+     },
+     "MP_ArmBuckle": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_ArmWrap": {
+      "p1": 0.91,
+      "p99": 1.04,
+      "min": 0.9,
+      "max": 1.08
+     },
+     "MP_Bracer": {
+      "p1": 0.69,
+      "p99": 1.35,
+      "min": 0.46,
+      "max": 1.69,
+      "worst_at": [
+       0.553,
+       0.033,
+       1.189
+      ]
+     },
+     "MP_BracerRing": {
+      "p1": 0.92,
+      "p99": 0.99,
+      "min": 0.92,
+      "max": 0.99
+     },
+     "MP_Glove": {
+      "p1": 0.82,
+      "p99": 1.29,
+      "min": 0.5,
+      "max": 1.7,
+      "worst_at": [
+       -0.555,
+       0.03,
+       1.189
+      ]
+     }
+    }
+   },
+   "elbow-bend-90": {
+    "pieces": {
+     "MP_ArmWrap/MP_ArmWrap": {
+      "pairs": 2372,
+      "at": [
+       "L x0.40 y-0.02 z1.34: 278",
+       "L x0.38 y-0.02 z1.28: 222"
+      ]
+     }
+    },
+    "body": {
+     "MP_ArmStrap": {
+      "pairs": 144,
+      "at": [
+       "R x0.34 y-0.04 z1.30: 4",
+       "R x0.36 y-0.04 z1.36: 4"
+      ]
+     },
+     "MP_ArmWrap": {
+      "pairs": 1232,
+      "at": [
+       "L x0.36 y-0.02 z1.34: 6",
+       "L x0.38 y-0.02 z1.30: 5"
+      ]
+     }
+    },
+    "arm_into_body": {
+     "L": 76,
+     "R": 76
+    },
+    "glove": {
+     "out_max_mm": -0.27,
+     "over_half_mm": 0,
+     "worst": {
+      "bone": "MiddleFinger3_R",
+      "rest": [
+       -0.713,
+       0.056,
+       1.095
+      ]
+     }
+    },
+    "stretch": {
+     "MP_ThighTapes": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_CrossWrap": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_ArmStrap": {
+      "p1": 0.78,
+      "p99": 1.72,
+      "min": 0.44,
+      "max": 2.12,
+      "worst_at": [
+       -0.374,
+       -0.014,
+       1.311
+      ]
+     },
+     "MP_ArmBuckle": {
+      "p1": 0.93,
+      "p99": 1.0,
+      "min": 0.93,
+      "max": 1.0
+     },
+     "MP_ArmWrap": {
+      "p1": 0.74,
+      "p99": 1.52,
+      "min": 0.15,
+      "max": 2.07,
+      "worst_at": [
+       0.347,
+       -0.033,
+       1.292
+      ]
+     },
+     "MP_Bracer": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_BracerRing": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_Glove": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     }
+    }
+   },
+   "elbow-bend-130": {
+    "pieces": {
+     "MP_ArmWrap/MP_ArmWrap": {
+      "pairs": 4436,
+      "at": [
+       "L x0.40 y-0.02 z1.34: 235",
+       "L x0.46 y0.02 z1.28: 226"
+      ]
+     },
+     "MP_ArmWrap/MP_Bracer": {
+      "pairs": 46,
+      "at": [
+       "L x0.26 y0.00 z1.38: 46"
+      ]
+     }
+    },
+    "body": {
+     "MP_ArmStrap": {
+      "pairs": 117,
+      "at": [
+       "R x0.34 y-0.06 z1.30: 3",
+       "R x0.34 y-0.04 z1.30: 3"
+      ]
+     },
+     "MP_ArmWrap": {
+      "pairs": 1798,
+      "at": [
+       "L x0.36 y-0.02 z1.34: 6",
+       "L x0.38 y-0.02 z1.30: 5"
+      ]
+     },
+     "MP_Bracer": {
+      "pairs": 156,
+      "at": [
+       "L x0.26 y0.00 z1.38: 3",
+       "L x0.26 y0.00 z1.40: 2"
+      ]
+     },
+     "MP_Glove": {
+      "pairs": 121,
+      "at": [
+       "R x0.28 y0.00 z1.36: 3",
+       "R x0.28 y-0.02 z1.40: 3"
+      ]
+     }
+    },
+    "arm_into_body": {
+     "L": 122,
+     "R": 122
+    },
+    "glove": {
+     "out_max_mm": -0.01,
+     "over_half_mm": 0,
+     "worst": {
+      "bone": "RingFinger1_R",
+      "rest": [
+       -0.661,
+       0.017,
+       1.145
+      ]
+     }
+    },
+    "stretch": {
+     "MP_ThighTapes": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_CrossWrap": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_ArmStrap": {
+      "p1": 0.68,
+      "p99": 1.85,
+      "min": 0.51,
+      "max": 2.38,
+      "worst_at": [
+       -0.412,
+       -0.085,
+       1.285
+      ]
+     },
+     "MP_ArmBuckle": {
+      "p1": 0.89,
+      "p99": 1.0,
+      "min": 0.89,
+      "max": 1.0
+     },
+     "MP_ArmWrap": {
+      "p1": 0.62,
+      "p99": 1.71,
+      "min": 0.14,
+      "max": 2.52,
+      "worst_at": [
+       0.348,
+       -0.043,
+       1.287
+      ]
+     },
+     "MP_Bracer": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_BracerRing": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_Glove": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     }
+    }
+   },
+   "fist-half": {
+    "glove": {
+     "out_max_mm": -0.09,
+     "over_half_mm": 0,
+     "worst": {
+      "bone": "RingFinger1_R",
+      "rest": [
+       -0.663,
+       0.039,
+       1.144
+      ]
+     }
+    },
+    "stretch": {
+     "MP_ThighTapes": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_CrossWrap": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_ArmStrap": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_ArmBuckle": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_ArmWrap": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_Bracer": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_BracerRing": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_Glove": {
+      "p1": 0.72,
+      "p99": 1.24,
+      "min": 0.19,
+      "max": 1.49,
+      "worst_at": [
+       -0.661,
+       0.082,
+       1.118
+      ]
+     }
+    }
+   },
+   "fist": {
+    "pieces": {
+     "MP_Glove/MP_Glove": {
+      "pairs": 62,
+      "at": [
+       "R x0.68 y0.02 z1.12: 14",
+       "R x0.66 y0.08 z1.12: 14"
+      ]
+     }
+    },
+    "body": {
+     "MP_Glove": {
+      "pairs": 82,
+      "at": [
+       "R x0.66 y0.08 z1.12: 13",
+       "R x0.68 y0.02 z1.12: 5"
+      ]
+     }
+    },
+    "arm_into_body": {
+     "L": 76,
+     "R": 76
+    },
+    "glove": {
+     "out_max_mm": 1.43,
+     "over_half_mm": 10,
+     "worst": {
+      "bone": "PinkyFinger2_R",
+      "rest": [
+       -0.67,
+       0.005,
+       1.126
+      ]
+     }
+    },
+    "stretch": {
+     "MP_ThighTapes": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_CrossWrap": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_ArmStrap": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_ArmBuckle": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_ArmWrap": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_Bracer": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_BracerRing": {
+      "p1": 1.0,
+      "p99": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "MP_Glove": {
+      "p1": 0.61,
+      "p99": 1.36,
+      "min": 0.07,
+      "max": 1.86,
+      "worst_at": [
+       -0.692,
+       0.028,
+       1.105
+      ]
+     }
+    }
+   }
+  },
+  "summary": {
+   "pieces": [
+    "elbow-bend-130",
+    "elbow-bend-90",
+    "fist",
+    "forearm-pronate-60-flex-50",
+    "wrist-extend-70",
+    "wrist-flex-60",
+    "wrist-flex-60-ulnar-20",
+    "wrist-flex-80"
+   ],
+   "top": [],
+   "body": [
+    "crouch",
+    "elbow-bend-130",
+    "elbow-bend-90",
+    "fist"
+   ],
+   "arm_into_body": [
+    "elbow-bend-130",
+    "elbow-bend-90",
+    "fist"
+   ],
+   "glove_out": [
+    "fist"
+   ]
+  }
+ },
+ "body_baselines": {
+  "what": "The body's own crossings in the same frames, at the same places (scratch check, unique triangle pairs not sharing a vertex): the upper arm into the forearm at each crook, the right fingers into the hand, the right calf into the thigh, the hands into each other.",
+  "left crook": {
+   "run-0.70": 27,
+   "inspect-11.50": 55,
+   "flowers-17.90": 46,
+   "landing-0.20": 42,
+   "pick_up-0.50": 43
+  },
+  "right crook": {
+   "run-0.70": 24,
+   "run-1.00": 36,
+   "landing-0.30": 33,
+   "fall-0.40": 30,
+   "flowers-9.80": 35
+  },
+  "right fist": {
+   "sneak-6.30": 694,
+   "jump-0.50": 727,
+   "inspect-6.40": 50,
+   "sprint-0.30": 485,
+   "run-0.40": 211,
+   "assist-0.00": 502
+  },
+  "right calf into thigh": {
+   "sneak-1.40": 76,
+   "inspect-2.10": 106,
+   "corpse-2.60": 168,
+   "praying-5.40": 194,
+   "flowers-11.80": 95,
+   "sprint-0.70": 91
+  },
+  "left hand into right": {
+   "flowers-9.50": 92
+  }
+ },
+ "stretch_vs_skin": {
+  "what": "Edge stretch (min, p1, p99, max) of a piece and of the body's skin, edges within r of a joint.",
+  "MP_ArmWrap, left elbow, r 60 mm": {
+   "run-0.70": {
+    "wrap": [
+     0.14,
+     0.53,
+     1.72,
+     2.02
+    ],
+    "skin": [
+     0.26,
+     0.32,
+     1.64,
+     1.79
+    ]
+   },
+   "inspect-11.50": {
+    "wrap": [
+     0.2,
+     0.5,
+     2.0,
+     2.41
+    ],
+    "skin": [
+     0.5,
+     0.65,
+     1.83,
+     1.95
+    ]
+   },
+   "flowers-17.80": {
+    "wrap": [
+     0.23,
+     0.55,
+     2.04,
+     3.13
+    ],
+    "skin": [
+     0.37,
+     0.62,
+     1.85,
+     2.13
+    ]
+   }
+  },
+  "MP_ArmStrap, right elbow, r 70 mm": {
+   "run-0.70": {
+    "strap": [
+     0.47,
+     0.81,
+     1.63,
+     1.91
+    ],
+    "skin": [
+     0.18,
+     0.31,
+     1.58,
+     1.74
+    ]
+   },
+   "landing-0.10": {
+    "strap": [
+     0.51,
+     0.74,
+     1.88,
+     2.3
+    ],
+    "skin": [
+     0.31,
+     0.52,
+     1.83,
+     2.18
+    ]
+   }
+  },
+  "MP_Glove, right wrist, r 50 mm": {
+   "sneak-6.30": {
+    "glove": [
+     0.62,
+     0.7,
+     1.35,
+     1.51
+    ],
+    "skin": [
+     0.65,
+     0.73,
+     1.41,
+     1.51
+    ]
+   },
+   "corpse-0.60": {
+    "glove": [
+     0.61,
+     0.71,
+     1.21,
+     1.29
+    ],
+    "skin": [
+     0.58,
+     0.72,
+     1.14,
+     1.18
+    ]
+   }
+  },
+  "MP_Glove, fingers, r 50 mm": {
+   "flowers-18.20": {
+    "glove": [
+     0.2,
+     0.53,
+     1.5,
+     1.79
+    ],
+    "skin": [
+     0.25,
+     0.47,
+     1.45,
+     1.8
+    ]
+   },
+   "jump-0.50": {
+    "glove": [
+     0.17,
+     0.41,
+     1.54,
+     1.73
+    ],
+    "skin": [
+     0.21,
+     0.36,
+     1.49,
+     1.67
+    ]
+   }
+  }
+ },
+ "renders": "stage4-wraps-poses.png (tools/render_mosh_pit_poses.py, the game's normals)"
+}

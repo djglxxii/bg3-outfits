@@ -454,6 +454,15 @@ maps to PNG under `reference/game/mods/study-png/`.
     2.7 mm (p5–p95); fold wavelength 37 mm.
   - Dorothy 1.0.0.13 for comparison: BM grain 2.1% (shorts) and 3.2% (vest), which
     read as felt; NM tilt 5.9° and 5.1°, folds 4.3° and 3.0°.
+- **The seat and leg openings** (measured 2026-11-28 on the GR2 the game loads, `Generated/.../HUM_F_CLT_SUGEWA_Pants.GR2`,
+  converted to `reference/game/mods/AYU_BDO_Sugewa-gltf/game/`, against our HUM_F body; renders in
+  `reference/game/mods/AYU_BDO_Sugewa-gltf/renders/`). The user named it as the model for the Mosh Pit cutoffs' seat.
+  - The shell hugs each cheek: 4-5 mm off at the crests at z 0.975-0.99, median 7.4 mm over the seat (p10 2.1,
+    p90 15.2); the hip median is 8.9 mm. It dips about 10-12 mm into the cleft between the cheeks.
+  - The back hem is one rising arc from the crotch to the hip, a cheeky cut that leaves the lower outer cheek bare:
+    93.5 cm (h over the sole) at the centre, 94.6 at |x| 35 mm, 96.5 at 65-75, about 99 at 115, 100.7 at 175; the
+    lowest point at the side is 99.6. Its edge turns in to the skin, and short dense white thread cards (`lb_01`) hang
+    off it.
 - **Used for** Dorothy 1.0.0.14's worn denim, rebuilt in our own maps
   (`docs/validation.md`; the skill's `references/texturing.md`, "Denim that reads
   as worn"). Fraying was left out: Dorothy's hems are finished with lace, and the

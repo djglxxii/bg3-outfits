@@ -1,0 +1,365 @@
+{
+  "front_deg": [
+    10.0,
+    100.0
+  ],
+  "back_deg": [
+    20.0,
+    110.0
+  ],
+  "core_m": 0.03,
+  "core_t": 0.5,
+  "toes_deg": [
+    20.0,
+    160.0
+  ],
+  "toe_core_m": 0.01,
+  "toe_reach_m": [
+    0.1,
+    0.14
+  ],
+  "buckles": "rigid",
+  "patch_m": [
+    0.028,
+    0.05
+  ],
+  "shin_axis_deg": 85.01,
+  "joint_L": [
+    0.0987,
+    -0.0562,
+    0.0729
+  ],
+  "toes_L": [
+    0.0987,
+    0.0647,
+    0.0143
+  ],
+  "strap_farthest_from_upper_mm": 16.95,
+  "fit": {
+    "MP_BootStraps": {
+      "on": "MP_BootUpper",
+      "copied_mm": 2.53,
+      "fitted_mm": 2.51
+    }
+  },
+  "buckle_weights": [
+    {
+      "centre": [
+        0.1662,
+        -0.0417,
+        0.3154
+      ],
+      "over_strap_mm": 3.93,
+      "weights": {
+        "Knee_L": 1.0
+      }
+    },
+    {
+      "centre": [
+        0.155,
+        -0.0424,
+        0.2486
+      ],
+      "over_strap_mm": 3.44,
+      "weights": {
+        "Knee_L": 1.0
+      }
+    },
+    {
+      "centre": [
+        0.1436,
+        -0.0426,
+        0.1817
+      ],
+      "over_strap_mm": 2.99,
+      "weights": {
+        "Knee_L": 1.0
+      }
+    },
+    {
+      "centre": [
+        0.1526,
+        -0.0274,
+        0.0919
+      ],
+      "over_strap_mm": 2.53,
+      "weights": {
+        "Ankle_L": 0.506,
+        "Knee_L": 0.48,
+        "Toes_L": 0.014
+      }
+    },
+    {
+      "centre": [
+        -0.1662,
+        -0.0417,
+        0.3154
+      ],
+      "over_strap_mm": 3.93,
+      "weights": {
+        "Knee_R": 1.0
+      }
+    },
+    {
+      "centre": [
+        -0.155,
+        -0.0424,
+        0.2486
+      ],
+      "over_strap_mm": 3.44,
+      "weights": {
+        "Knee_R": 1.0
+      }
+    },
+    {
+      "centre": [
+        -0.1436,
+        -0.0426,
+        0.1817
+      ],
+      "over_strap_mm": 2.99,
+      "weights": {
+        "Knee_R": 1.0
+      }
+    },
+    {
+      "centre": [
+        -0.1526,
+        -0.0274,
+        0.0919
+      ],
+      "over_strap_mm": 2.53,
+      "weights": {
+        "Ankle_R": 0.506,
+        "Knee_R": 0.48,
+        "Toes_R": 0.014
+      }
+    }
+  ],
+  "knee_share_left": {
+    "MP_BootUpper": {
+      "min": 0.0,
+      "max": 1.0
+    },
+    "MP_BootSole": {
+      "min": 0.0,
+      "max": 0.208
+    },
+    "MP_BootStraps": {
+      "min": 0.037,
+      "max": 1.0
+    },
+    "MP_BootBuckles": {
+      "min": 0.48,
+      "max": 1.0
+    }
+  },
+  "upper_landmarks": {
+    "0.03": {
+      "front_y": 0.16,
+      "front_deg": -96.7,
+      "front_t": 0.004,
+      "back_y": 0.0385,
+      "back_deg": -108.2,
+      "back_t": 0.0
+    },
+    "0.04": {
+      "front_y": 0.16,
+      "front_deg": -93.6,
+      "front_t": 0.014,
+      "back_y": 0.0089,
+      "back_deg": -110.0,
+      "back_t": 0.0
+    },
+    "0.05": {
+      "front_y": 0.1587,
+      "front_deg": -90.3,
+      "front_t": 0.032,
+      "back_y": -0.1123,
+      "back_deg": 115.9,
+      "back_t": 0.0
+    },
+    "0.06": {
+      "front_y": 0.1589,
+      "front_deg": -88.2,
+      "front_t": 0.047,
+      "back_y": -0.1123,
+      "back_deg": 106.8,
+      "back_t": 0.004
+    },
+    "0.07": {
+      "front_y": 0.15,
+      "front_deg": -86.2,
+      "front_t": 0.064,
+      "back_y": -0.1123,
+      "back_deg": 97.6,
+      "back_t": 0.052
+    },
+    "0.08": {
+      "front_y": 0.1009,
+      "front_deg": -83.4,
+      "front_t": 0.089,
+      "back_y": -0.1123,
+      "back_deg": 88.6,
+      "back_t": 0.143
+    },
+    "0.09": {
+      "front_y": 0.0688,
+      "front_deg": -78.5,
+      "front_t": 0.144,
+      "back_y": -0.1123,
+      "back_deg": 80.1,
+      "back_t": 0.257
+    },
+    "0.10": {
+      "front_y": 0.0483,
+      "front_deg": -71.6,
+      "front_t": 0.235,
+      "back_y": -0.1086,
+      "back_deg": 70.1,
+      "back_t": 0.416
+    },
+    "0.11": {
+      "front_y": 0.0301,
+      "front_deg": -63.3,
+      "front_t": 0.363,
+      "back_y": -0.1125,
+      "back_deg": 60.2,
+      "back_t": 0.579
+    },
+    "0.12": {
+      "front_y": 0.0212,
+      "front_deg": -55.1,
+      "front_t": 0.498,
+      "back_y": -0.1127,
+      "back_deg": 55.3,
+      "back_t": 0.659
+    },
+    "0.13": {
+      "front_y": 0.016,
+      "front_deg": -48.2,
+      "front_t": 0.613,
+      "back_y": -0.1128,
+      "back_deg": 51.1,
+      "back_t": 0.724
+    },
+    "0.14": {
+      "front_y": 0.009,
+      "front_deg": -39.8,
+      "front_t": 0.744,
+      "back_y": -0.1124,
+      "back_deg": 43.9,
+      "back_t": 0.826
+    },
+    "0.15": {
+      "front_y": 0.005,
+      "front_deg": -34.3,
+      "front_t": 0.82,
+      "back_y": -0.1118,
+      "back_deg": 40.8,
+      "back_t": 0.864
+    },
+    "0.16": {
+      "front_y": 0.0051,
+      "front_deg": -29.7,
+      "front_t": 0.877,
+      "back_y": -0.1123,
+      "back_deg": 37.3,
+      "back_t": 0.903
+    },
+    "0.21": {
+      "front_y": 0.01,
+      "front_deg": -21.1,
+      "front_t": 0.958,
+      "back_y": -0.1147,
+      "back_deg": 28.4,
+      "back_t": 0.975
+    },
+    "0.22": {
+      "front_y": 0.0101,
+      "front_deg": -19.4,
+      "front_t": 0.97,
+      "back_y": -0.1157,
+      "back_deg": 27.1,
+      "back_t": 0.982
+    },
+    "0.23": {
+      "front_y": 0.0102,
+      "front_deg": -17.8,
+      "front_t": 0.979,
+      "back_y": -0.1168,
+      "back_deg": 26.0,
+      "back_t": 0.987
+    },
+    "0.24": {
+      "front_y": 0.0102,
+      "front_deg": -16.4,
+      "front_t": 0.986,
+      "back_y": -0.1179,
+      "back_deg": 25.0,
+      "back_t": 0.991
+    },
+    "0.28": {
+      "front_y": 0.0105,
+      "front_deg": -13.1,
+      "front_t": 0.997,
+      "back_y": -0.123,
+      "back_deg": 23.1,
+      "back_t": 0.997
+    },
+    "0.29": {
+      "front_y": 0.0105,
+      "front_deg": -12.2,
+      "front_t": 0.998,
+      "back_y": -0.1251,
+      "back_deg": 22.7,
+      "back_t": 0.997
+    },
+    "0.30": {
+      "front_y": 0.0106,
+      "front_deg": -11.4,
+      "front_t": 0.999,
+      "back_y": -0.1274,
+      "back_deg": 22.4,
+      "back_t": 0.998
+    },
+    "0.31": {
+      "front_y": 0.0107,
+      "front_deg": -10.6,
+      "front_t": 1.0,
+      "back_y": -0.1296,
+      "back_deg": 22.1,
+      "back_t": 0.998
+    },
+    "0.33": {
+      "front_y": 0.0061,
+      "front_deg": -8.6,
+      "front_t": 1.0,
+      "back_y": 0.0056,
+      "back_deg": -8.5,
+      "back_t": 1.0
+    },
+    "0.34": {
+      "front_y": 0.0109,
+      "front_deg": -9.0,
+      "front_t": 1.0,
+      "back_y": -0.132,
+      "back_deg": 21.0,
+      "back_t": 1.0
+    },
+    "0.35": {
+      "front_y": 0.0111,
+      "front_deg": -8.6,
+      "front_t": 1.0,
+      "back_y": -0.1316,
+      "back_deg": 20.3,
+      "back_t": 1.0
+    }
+  },
+  "summaries": {
+    "MP_BootUpper": "MP_BootUpper: 8252 verts, influences {1: 3574, 2: 2274, 3: 2404}, Knee_L 0.29, Knee_R 0.29, Ankle_R 0.11, Ankle_L 0.11, Toes_L 0.10, Toes_R 0.10",
+    "MP_BootSole": "MP_BootSole: 8608 verts, influences {1: 7016, 2: 1592}, Ankle_R 0.39, Ankle_L 0.39, Toes_L 0.10, Toes_R 0.10, Knee_L 0.00, Knee_R 0.00",
+    "MP_BootStraps": "MP_BootStraps: 4844 verts, influences {1: 3343, 2: 687, 3: 814}, Knee_R 0.44, Knee_L 0.44, Ankle_L 0.05, Ankle_R 0.05, Toes_L 0.01, Toes_R 0.01",
+    "MP_BootBuckles": "MP_BootBuckles: 2256 verts, influences {1: 1692, 3: 564}, Knee_L 0.44, Knee_R 0.44, Ankle_R 0.06, Ankle_L 0.06, Toes_L 0.00, Toes_R 0.00"
+  }
+}

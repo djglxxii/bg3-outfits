@@ -26,7 +26,7 @@ its ends LIFT off it.
 
 Face order, left first (uvlib.mirror_uvs): the belt's left half (front centre to back centre), then its mirror.
 Buckle and slider are unique. Objects in the AER_Leotard collection (the leotard item), material AER_Leotard,
-face attribute AER_Region: belt 1; buckle frame 1, panel 2; slider 1.
+face attribute AER_Region: belt 1; buckle frame 1, panel 2; slider 1, its outer face over the band 2 (the badge).
 
   blender.cmd --background reference/game/workbench/aerobics.blend --python-exit-code 1
       [--python tools/create_aerobics_leotard.py] --python tools/create_aerobics_belt.py -- [--save]
@@ -47,6 +47,9 @@ import meshlib as ml  # noqa: E402
 
 ARGS = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
 SAVE = "--save" in ARGS
+# --only=AER_Slider[,...]: replace only those objects; the others keep their UVs and weights (the keeper widened
+# for the badge, 2026-11-29: the belt and buckle come out identical, so they are left as saved)
+ONLY = next((a.split("=", 1)[1].split(",") for a in ARGS if a.startswith("--only=")), None)
 MM = 0.001
 REVIEW = ROOT / "projects/aerobics/review/stage3b-belt.json"
 
@@ -65,8 +68,13 @@ NS = 360                 # dense samples on each half ring
 FRAME = dict(hu=11.0 * MM, hv=15.75 * MM, bar=3.0 * MM, thick=2.0 * MM, rc=3.5 * MM, corner_steps=4,
              gap=0.25 * MM)
 PANEL = dict(hu=7.6 * MM, thick=1.0 * MM, gap=0.25 * MM, stations=7)   # the belt's end in the opening [mine]
-# --- slider: a strip round the band [width measured, about 21 mm; thickness, corner and lift mine]
-KEEPER = dict(width=20 * MM, thick=2.0 * MM, gap=0.25 * MM, ri=0.6 * MM, lift=0.35 * MM, steps=4, run=4 * MM)
+# --- slider: a strip round the band [thickness, corner and lift mine]. The sheet's keeper is about 21 mm wide (20 until
+# 1.0.0.26); the user widened it to carry the maker's badge (2026-11-29: "update the rear of the belt to have the
+# djgLXXII signature brand ... widen the plastic buckle thing"): the badge is 57 x 23.5 mm (shared/badge), so 60 [mine].
+# Across its width it has ACROSS spans and follows the belt's curve round the back (1.1 mm off a straight line at
+# 28 mm from the middle, 2.8 at 40: a flat plate would stand off the belt at its ends).
+KEEPER = dict(width=60 * MM, thick=2.0 * MM, gap=0.25 * MM, ri=0.6 * MM, lift=0.35 * MM, steps=4, run=4 * MM,
+              across=12)
 
 body = bpy.data.objects["HUM_F_NKD_Body_A_Mesh"]
 leo_obj = bpy.data.objects["AER_Leotard"]
@@ -253,23 +261,68 @@ for s_ in range(1, KEEPER["steps"]):
     path.append((r_face - ri + ri * math.cos(th), -(v_side - ri) + ri * math.sin(th), math.cos(th), math.sin(th)))
 path.append((r_face - ri, -v_side, 0.0, -1.0))
 path.append((-BELT_GAP + KEEPER["lift"], -v_side, 0.0, -1.0))
-keeper_secs = []
+
+
+def strip_section(mid_in, n, w, width, thick, k):
+    """section() with k spans along each long side (inner and outer), so the strip can bend across its width."""
+    hw = width / 2
+    ch = min(CHAMFER, 0.3 * thick, 0.3 * width)
+    run = [(-hw + ch + (2 * hw - 2 * ch) * i / k) for i in range(k + 1)]
+    pts = ([(a, 0.0) for a in run] + [(hw, ch), (hw, thick - ch)] + [(a, thick) for a in reversed(run)]
+           + [(-hw, thick - ch), (-hw, ch)])
+    return [mid_in + w * a + n * b for a, b in pts], mid_in + n * (thick / 2)
+
+
+def on_belt(q):
+    """Carry a point built in the back middle's frame onto the belt: its distance along tk becomes a distance along
+    the belt (past the middle, the right half), its offsets along nk and wk are kept in the belt's frame there.
+    Returns the point and the belt's outward normal under it."""
+    rel = q - Mk
+    a, b, c = rel.dot(tk), rel.dot(nk), rel.dot(wk)
+    T, B, n, w, _ = frame(L_HALF + a if a <= 0 else -(L_HALF - a))
+    return (T + B) / 2 + n * b + w * c, n
+
+
+keeper_secs, keeper_normals = [], []
 for r, v, mr, mv in path:
     m3 = (nk * mr + wk * mv).normalized()
-    keeper_secs.append(section(Mk + nk * r + wk * v, m3, tk, KEEPER["width"], kt))
+    pts, cen = strip_section(Mk + nk * r + wk * v, m3, tk, KEEPER["width"], kt, KEEPER["across"])
+    bent = [on_belt(q) for q in pts]
+    keeper_secs.append(([q for q, _ in bent], on_belt(cen)[0]))
+    keeper_normals.append([n for _, n in bent])
 end_heights = []
-for e in (0, len(keeper_secs) - 1):          # the ends stand LIFT off the leotard under them
+for e in (0, len(keeper_secs) - 1):          # the ends stand LIFT off the leotard under them, each point along its normal
     pts, cen = keeper_secs[e]
     hs = []
-    for q in pts:
-        loc, _ = ml.from_outside(l_any, q - nk * 0.005, nk, 0.02)
-        hs.append((q - loc).dot(nk) if loc is not None else 1.0)
+    for q, n in zip(pts, keeper_normals[e]):
+        loc, _ = ml.from_outside(l_any, q - n * 0.005, n, 0.02)
+        hs.append((q - loc).dot(n) if loc is not None else 1.0)
     shift = KEEPER["lift"] - min(hs)
-    keeper_secs[e] = ([q + nk * shift for q in pts], cen + nk * shift)
+    keeper_secs[e] = ([q + n * shift for q, n in zip(pts, keeper_normals[e])], cen + nk * shift)
     end_heights.append(round(shift / MM, 2))
-kv, kf = sweep(keeper_secs, caps=True)
+kv, kf = sweep(keeper_secs)
+# Each end closed by a row of quads across the width, inner run to outer run: one 30-sided cap is fanned into long
+# chords that cut through the bend into the leotard (52 crossings at the middle, 2026-11-29).
+K_ = KEEPER["across"]
+m_k = len(keeper_secs[0][0])
+for s, inner in ((0, 1), (len(keeper_secs) - 1, len(keeper_secs) - 2)):
+    o = s * m_k
+    out = keeper_secs[s][1] - keeper_secs[inner][1]
+    quads = [[i, i + 1, 2 * K_ + 2 - i, 2 * K_ + 3 - i] for i in range(K_)]
+    quads += [[K_, K_ + 1, K_ + 2, K_ + 3], [2 * K_ + 3, 2 * K_ + 4, 2 * K_ + 5, 0]]
+    for q in quads:
+        kf.append(ml.orient(kv, [o + i for i in q], out))
+# region 2: the outer face over the band's face, where the badge goes (the run between the two rounded corners)
+face_first = 1 + KEEPER["steps"]                       # sections: top end, the corner's steps, then the face run
+face_last = face_first + n_run                         # n_run spans down the face
+outer = set(range(KEEPER["across"] + 3, 2 * KEEPER["across"] + 3))     # the outer long side's k spans
+k_tags = []
+for s in range(len(keeper_secs) - 1):
+    for k in range(m_k):
+        k_tags.append(2 if face_first <= s < face_last and k in outer else 1)
+k_tags += [1] * 2 * (K_ + 2)                           # the two ends' quads
 slider = ml.Part()
-slider.add(kv, kf, [1] * len(kf))
+slider.add(kv, kf, k_tags)
 
 
 # =============================================================================== objects and checks
@@ -286,6 +339,9 @@ check_mirror(belt, n_belt_left, "belt")
 NEW = {"AER_Belt": (belt, 50), "AER_Buckle": (buckle, 50), "AER_Slider": (slider, 50)}
 tris = {}
 for name, (part, sharp) in NEW.items():
+    if ONLY and name not in ONLY:
+        tris[name] = sum(len(f) - 2 for f in part.faces)
+        continue
     obj, tris[name] = ml.make_object(name, part, "AER_Leotard", "AER_Leotard", tag_attr="AER_Region",
                                      sharp_angle=sharp)
     obj["aer_stage"] = "3b"

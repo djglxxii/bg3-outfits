@@ -301,6 +301,175 @@ def kd_sided(samples, pts, nrm):
     return np.where(side >= 0, dist, -dist), s, L[idx]
 
 
+def kd_near(samples, pts, radius):
+    """kd_query for the points within `radius` (m) of a sample only: distance (m; inf beyond), arc length (m; 0
+    beyond), label (0 beyond). A voxel test picks the points first, so a short line over a large piece costs only
+    the texels near it (kd_index walks its points in Python, a few seconds a million). Needs Blender."""
+    n = len(pts)
+    dist, s, lab = np.full(n, np.inf), np.zeros(n), np.zeros(n, np.int64)
+    q = _near_points(samples[0], pts, radius)
+    if len(q):
+        d, s_, l_ = kd_query(samples, pts[q])
+        ok = d <= radius
+        dist[q[ok]], s[q[ok]], lab[q[ok]] = d[ok], s_[ok], l_[ok]
+    return dist, s, lab
+
+
+def _near_points(P, pts, radius):
+    """Indices of the points that may lie within radius of a sample at P: those in a voxel next to one holding a sample."""
+    if not len(P):
+        return np.zeros(0, np.int64)
+
+    def key(c):
+        return (c[:, 0] * 2000003 + c[:, 1]) * 2000003 + c[:, 2]
+    lo = np.floor(P.min(0) / radius).astype(np.int64) - 2
+    cells = np.unique(np.floor(P / radius).astype(np.int64) - lo, axis=0)
+    near = np.unique(np.concatenate([key(cells + np.array(o)) for o in np.ndindex(3, 3, 3)]))
+    c = np.floor(pts / radius).astype(np.int64) - lo + 1      # + 1: the offsets above run 0..2, centred on 1
+    return np.flatnonzero((c >= 0).all(1) & np.isin(key(c), near))
+
+
+def kd_sided_near(samples, pts, nrm, radius):
+    """kd_sided for the points within `radius` (m) of a sample only (kd_near's voxel test first): (indices of those
+    points, signed distance (m), arc length (m), label)."""
+    q = _near_points(samples[0], pts, radius)
+    if not len(q):
+        return q, np.zeros(0), np.zeros(0), np.zeros(0, np.int64)
+    d, s, lab = kd_sided(samples, pts[q], nrm[q])
+    ok = np.abs(d) <= radius
+    return q[ok], d[ok], s[ok], lab[ok]
+
+
+# ------------------------------------------------------------------------------------- lines from mesh edges
+
+def edge_seams(obj):
+    """A bool per mesh edge: marked as a UV seam."""
+    s = np.zeros(len(obj.data.edges), bool)
+    obj.data.edges.foreach_get("use_seam", s)
+    return s
+
+
+def edge_kinds(m, faces=None, seams=None):
+    """The edges of some of a mesh's faces (default its laid faces) by kind, to draw construction lines from:
+    (a, b, kind, r1, r2) with kind "seam" (a marked UV seam between two of the faces; `seams` from edge_seams), "border"
+    (two of the faces in different regions, r1 < r2) or "free" (one of the faces only: an outline, a fold, a cut). m needs
+    a "region" face attribute (mesh_arrays face_attrs). Pass a panel's own faces to get its outline without its walls.
+    The Y2K jeans' edge_table (tools/texture_y2k_jeans.py) was the first copy."""
+    faces = m["laid"] if faces is None else faces
+    ef = {}
+    for f in faces:
+        for i in range(m["ls"][f], m["ls"][f] + m["lt"][f]):
+            ef.setdefault(int(m["le"][i]), []).append(int(f))
+    out = []
+    for e, fs in ef.items():
+        a, b = int(m["ev"][e, 0]), int(m["ev"][e, 1])
+        r = sorted(int(m["region"][f]) for f in fs)
+        if len(fs) == 2:
+            if seams is not None and seams[e]:
+                out.append((a, b, "seam", r[0], r[1]))
+            elif r[0] != r[1]:
+                out.append((a, b, "border", r[0], r[1]))
+        elif len(fs) == 1:
+            out.append((a, b, "free", r[0], r[0]))
+    return out
+
+
+def lines_of(m, edges, pick):
+    """Polylines ((k, 3) arrays, m) through the edges of an edge_kinds table that pass pick(kind, r1, r2, midpoint, unit
+    direction); they end where three or more edges meet, so crossing lines stay apart."""
+    co = m["co"]
+    es = []
+    for a, b, kind, r1, r2 in edges:
+        d = co[b] - co[a]
+        if pick(kind, r1, r2, (co[a] + co[b]) / 2, d / max(np.linalg.norm(d), 1e-12)):
+            es.append((a, b))
+    return [co[p] for p in chains(es, split_junctions=True) if len(p) >= 2]
+
+
+def smooth_line(P, sigma, step=0.001):
+    """A polyline (m) evenly resampled every `step` and Gaussian-smoothed along its length (sigma m); its ends stay.
+    A line traced from mesh edges zigzags with the triangles: smooth it over the zigzag's period (references/
+    texturing.md §1), then put it back on the surface (a BVH's find_nearest) where it cuts inside a curve."""
+    s = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))])
+    n = max(8, int(s[-1] / step))
+    t = np.linspace(0, s[-1], n)
+    Q = np.stack([np.interp(t, s, P[:, k]) for k in range(3)], 1)
+    r = int(3 * sigma / (s[-1] / (n - 1)))
+    if r < 1:
+        return Q
+    r = min(r, n - 2)
+    k = np.exp(-0.5 * (np.arange(-r, r + 1) / (r / 3)) ** 2)
+    k /= k.sum()
+    pad = np.concatenate([2 * Q[0] - Q[r:0:-1], Q, 2 * Q[-1] - Q[-2:-r - 2:-1]])
+    return np.stack([np.convolve(pad[:, a], k, mode="valid") for a in range(3)], 1)
+
+
+def line_samples(polys, step=0.0005):
+    """sample_chains over polylines given as point arrays (lines_of, smooth_line): the label is each line's index."""
+    return merge_samples(*[sample_chains([np.arange(len(P))], P, i, step) for i, P in enumerate(polys)])
+
+
+def level_chains(m, value, faces=None):
+    """Where a per-vertex field crosses zero on a mesh: polylines over the given faces (default its laid faces), as
+    (points (n, 3) in m, [index lists into points]), ready for sample_chains(polys, points, label). One point per
+    edge the field changes sign along, linear between its ends; faces with two such edges give a segment. Use it for
+    construction lines that follow no mesh edge: a toe cap's seam as a plane through the toe box, a heel counter's as
+    a circle in side view (tools/texture_mosh_pit_boots.py)."""
+    faces = m.get("laid", np.arange(m["nl"])) if faces is None else faces
+    co, lv, ls, lt, le = m["co"], m["lv"], m["ls"], m["lt"], m["le"]
+    point, pairs = {}, []
+    for f in faces:
+        hits = []
+        for L in range(ls[f], ls[f] + lt[f]):
+            a, b = int(lv[L]), int(lv[ls[f] + (L - ls[f] + 1) % lt[f]])
+            va, vb = value[a], value[b]
+            if (va < 0) == (vb < 0):
+                continue
+            e = int(le[L])
+            if e not in point:
+                t = va / (va - vb)
+                point[e] = co[a] + (co[b] - co[a]) * t
+            hits.append(e)
+        if len(hits) == 2:
+            pairs.append(tuple(hits))
+    keys = sorted(point)
+    where = {e: i for i, e in enumerate(keys)}
+    pts = np.array([point[e] for e in keys]).reshape(-1, 3)
+    return pts, [[where[e] for e in path] for path in chains(pairs)]
+
+
+def sole_grid(m, tris, K, stations, ref_k=2):
+    """A swept sole (shoelib.build_sole: station x profile vertices j*K + k, side faces j*(K-1) + k first) per
+    triangle corner of `tris`: arc length round the ring of profile point ref_k (mm), the profile index k (0..K-1),
+    the profile's arc length from point 0 at the corner's station (mm), and the station j. NaN (j -1) off the side
+    faces. Returns (s, k, prof, j, cum, length): cum (stations, K) is each station's profile arc length, so a
+    feature at a profile position (the middle of a span) can be placed per station. Spot-checks the face order."""
+    R = stations
+    n_side = R * (K - 1)
+    for f in (0, (R - 1) * (K - 1) + K // 3):
+        j, k = divmod(f, K - 1)
+        want = {j * K + k, j * K + k + 1, ((j + 1) % R) * K + k + 1, ((j + 1) % R) * K + k}
+        got = set(m["lv"][m["ls"][f]:m["ls"][f] + m["lt"][f]].tolist())
+        if got != want:
+            raise RuntimeError(f"sole face {f}: vertices {got}, expected the station x profile grid {want}")
+    grid = m["co"][:R * K].reshape(R, K, 3)
+    ring = grid[:, ref_k]
+    step = np.linalg.norm(np.roll(ring, -1, axis=0) - ring, axis=1)
+    s_station = np.concatenate([[0], np.cumsum(step)[:-1]]) * 1000
+    length = float(step.sum() * 1000)
+    cum = np.concatenate([np.zeros((R, 1)), np.cumsum(np.linalg.norm(np.diff(grid, axis=1), axis=2), axis=1)], 1) * 1000
+    side = m["tp"][tris] < n_side
+    v = m["lv"][m["tl"][tris]]
+    on = side[:, None] & (v < R * K)
+    j, k = np.where(on, v // K, -1), np.where(on, v % K, 0)
+    s = np.where(on, s_station[np.clip(j, 0, R - 1)], np.nan)
+    hi = np.nanmax(np.where(on, s, -np.inf), axis=1, keepdims=True)
+    s = np.where(on & (hi - s > length / 2), s + length, s)            # the station loop closes at j = 0
+    prof = np.where(on, cum[np.clip(j, 0, R - 1), k], np.nan)
+    kf = np.where(on, k.astype(np.float32), np.nan)
+    return s.astype(np.float32), kf, prof.astype(np.float32), j, cum.astype(np.float32), length
+
+
 def raster(tri_uv, size):
     """Texel -> (triangle, barycentrics) for texel centres inside a triangle; -1 where none. Rows run
     along +V (row 0 is V = 0, the bottom of the image as Blender stores pixels)."""
@@ -601,6 +770,95 @@ def fbm(p, scale, octaves=3, seed=0):
     return by_chunks(lambda q: _fbm(q, scale, octaves, seed), p)
 
 
+def _jitter(i, seed):
+    out = []
+    for c in range(3):
+        x = (i[:, 0] * 73856093) ^ (i[:, 1] * 19349663) ^ (i[:, 2] * 83492791) ^ ((seed * 3 + c) * 2654435761)
+        x = (x ^ (x >> 13)) * 1274126177
+        x = x ^ (x >> 16)
+        out.append((x & 0xFFFF).astype(np.float32) / 65536.0)
+    return np.stack(out, 1)
+
+
+def _cell_edges(q, seed):
+    """Distance (cell units) from points q (n, 3; cell units) to the nearest wall of a Voronoi tiling with one random
+    point per unit cell: the nearest point first, then the nearest bisecting plane to any other of the 27."""
+    i = np.floor(q).astype(np.int64)
+    f = (q - i).astype(np.float32)
+    rel, best, r1 = [], np.full(len(q), np.inf, np.float32), np.zeros((len(q), 3), np.float32)
+    for o in np.ndindex(3, 3, 3):
+        o = np.array(o) - 1
+        r = o + _jitter(i + o, seed) - f
+        d = (r * r).sum(1)
+        near = d < best
+        best, r1 = np.where(near, d, best), np.where(near[:, None], r, r1)
+        rel.append((r, d))
+    edge = np.full(len(q), np.inf, np.float32)
+    for r, d in rel:
+        span = np.sqrt(((r - r1) ** 2).sum(1))
+        e = (d - best) / (2 * np.maximum(span, 1e-6))
+        edge = np.where(span > 1e-6, np.minimum(edge, e), edge)
+    return edge
+
+
+def crackle(p, cell, seed=0, warp=((0.22, 1.0), (0.025, 0.12))):
+    """Distance (mm) from 3D points p (mm) to the nearest crack of a network of cells about `cell` mm across: the walls
+    of a Voronoi tiling cut by the surface, so the cracks close into polygons as a dried finish's do. warp bends the
+    walls: (amplitude, feature size), both in cells, of value noise added to the position; the first sways each wall,
+    the second gives it a crack's small kinks. Turn the distance into a line of your width (exp(-(d / half)^2)) and
+    break it with noise where the network shouldn't close. Mosh Pit boots: 24 mm cells and 9 mm in the worn places
+    (texture_mosh_pit_boots.py)."""
+    def one(x):
+        q = x / cell
+        for a, size in warp:
+            q = q + a * np.stack([_fbm(x, size * cell, 2, seed * 7 + 11 * c + int(size * 100)) for c in range(3)], 1)
+        return _cell_edges(q, seed) * cell
+    return by_chunks(one, np.asarray(p, np.float32))
+
+
+def leather_wear(p, zone, cell, seed=0, crack_seed=1, fine_cell=7.0, half=0.30, fine_half=0.20,
+                 weights=(1.0, 0.75, 1.0), fleck=(0.6, 0.42, 0.75), scuff_amp=0.8, fine_zone=(0.5, 0.5),
+                 main_zone=None):
+    """Black leather whose finish has worn through: (crack, scuff), each 0..1, at 3D points p (mm). zone (0..1) is how
+    much each point rubs (a toe, an edge, a bend). Three marks, as the Mosh Pit boots carry them (texture_mosh_pit_boots.py,
+    images 12-14 of that outfit):
+    - cracks: a network of cells about `cell` mm across (crackle), broken where noise says and uneven in strength, and
+      a finer one of `fine_cell` mm, stronger where zone is (fine_zone: its share at zone 0 and the rest at zone 1);
+      main_zone (lo, hi) keeps the main network to where zone passes lo;
+    - flecks: fine pale specks in the grain everywhere (fleck: amplitude and the noise's smoothstep), more where it rubs;
+    - scuffs: the finish rubbed off in mottled patches, never a solid pale area (scuff_amp x zone).
+    crack is the largest of the main network, the fine one and the flecks, each times its `weights` entry. Seeds: the
+    noise uses seed + 21..34, the networks crack_seed and crack_seed + 1. Boots: cell 20, defaults; the top's belt
+    (12 mm cells only where it bends): weights (0.7, 0.45, 0.7), fleck (0.5, 0.45, 0.78), scuff 0.7, fine_zone (0.3,
+    0.7), main_zone (0.45, 0.85). Carve crack into the height a little (0.04 mm) and give both the pale wear channel."""
+    p = np.asarray(p, np.float32)
+    blot = smoothstep(0.0, 0.5, fbm(p, 3.5, 3, seed + 31) + 0.5 * fbm(p, 12.0, 2, seed + 32) + 0.6 * (zone - 0.5))
+    scuff = scuff_amp * zone * blot * (0.6 + 0.4 * smoothstep(-0.3, 0.3, fbm(p, 1.2, 2, seed + 33)))
+    fl = fleck[0] * smoothstep(fleck[1], fleck[2], fbm(p, 1.0, 2, seed + 34)) * (0.35 + 0.65 * zone)
+    dm = crackle(p, cell, seed=crack_seed)
+    strength = 0.6 + 0.4 * smoothstep(-0.3, 0.4, fbm(p, 15.0, 2, seed + 23))
+    if main_zone is not None:
+        strength = strength * smoothstep(main_zone[0], main_zone[1], zone)
+    main = np.exp(-(dm / half) ** 2) * smoothstep(-0.35, 0.1, fbm(p, 30.0, 2, seed + 21)) * strength
+    df = crackle(p, fine_cell, seed=crack_seed + 1)
+    fine = (np.exp(-(df / fine_half) ** 2) * smoothstep(-0.1, 0.35, fbm(p, 18.0, 2, seed + 22))
+            * (fine_zone[0] + fine_zone[1] * zone)).astype(np.float32)
+    crack = np.clip(np.maximum.reduce([weights[0] * main, weights[1] * fine, weights[2] * fl]), 0, 1)
+    return crack, scuff
+
+
+def aged_metal(p, ao, tone, rough, seed=0):
+    """Aged silver or brass hardware at 3D points p (mm) with baked ambient occlusion ao: grime in the recesses and in
+    patches, small pits. Returns (tone, height mm, metalness, roughness, grime). The Mosh Pit boots' buckles
+    (texture_mosh_pit_boots.py; their tone 0.85, roughness 0.30); noise seeds seed .. seed + 3."""
+    p = np.asarray(p, np.float32)
+    grime = np.clip(0.75 * (1 - ao) + 0.35 * smoothstep(0.1, 0.7, fbm(p, 2.5, 3, seed + 1)), 0, 1)
+    pits = smoothstep(0.45, 0.7, fbm(p, 0.35, 2, seed + 2))
+    t = tone * (1 + 0.04 * fbm(p, 1.5, 2, seed)) * (1 - 0.65 * grime) * (1 - 0.35 * pits)
+    H = 0.006 * fbm(p, 0.6, 2, seed + 3) - 0.03 * pits
+    return t, H, 1.0 - 0.6 * grime, rough + 0.35 * grime + 0.2 * pits, grime
+
+
 def mirror_safe(p, band=12.0):
     """Points (mm, x across the mirror line) for a height pattern on halves that share UVs: x becomes |x|, eased
     to zero slope over `band` mm from x = 0 (x^2 / 2band inside, |x| - band/2 beyond). The mirrored half reuses
@@ -691,17 +949,25 @@ def closing_dots(px, edge_a, edge_b, tpm, spacing, diameter, apex=None, soft=0.6
     return cover.astype(np.float32), info
 
 
-def drape_wrinkles(p, amp, along=90.0, across=28.0, warp=30.0, warp_scale=150.0, seed=0):
+def drape_wrinkles(p, amp, along=90.0, across=28.0, warp=30.0, warp_scale=150.0, seed=0, axis=None):
     """Faint, long wrinkles over a whole garment: height (mm) at 3D points p (mm), so they run on across UV
     seams and islands. Value-noise fbm stretched `along` mm round the body (x and y) and `across` mm up it (z),
     then bent by a low-frequency warp of `warp` mm over `warp_scale` mm, so they wander into diagonals instead of
     running in rings. Scaled so that 95 % of |height| is under `amp`. Woven and knit cloth that only has folds
     where the body bends looks pressed; Skirbie's Dolphin Shorts carry wrinkles like these over every panel
-    (back +-0.7 mm, waistband +-0.9 mm; docs/third-party-mod-study.md "Soft cloth folds")."""
+    (back +-0.7 mm, waistband +-0.9 mm; docs/third-party-mod-study.md "Soft cloth folds").
+    axis: the "up" direction instead of z, one unit vector (3,) or one per point (n, 3) that turns smoothly (a limb's
+    axis bending through the elbow), for rings round a limb: a cuff's or a wrap's folds (Mosh Pit wraps)."""
     p = np.asarray(p, np.float32)
     w = np.stack([fbm(p, warp_scale, 2, seed + 1), fbm(p, warp_scale, 2, seed + 2),
                   fbm(p, warp_scale, 2, seed + 3)], 1) * warp
-    q = (p + w) / np.array([along, along, across], np.float32)
+    if axis is None:
+        q = (p + w) / np.array([along, along, across], np.float32)
+    else:
+        A = np.broadcast_to(np.asarray(axis, np.float32), p.shape)
+        v = p + w
+        vA = np.einsum("ij,ij->i", v, A)[:, None]
+        q = ((v - vA * A) / along + vA * A / across).astype(np.float32)
     h = fbm(q, 1.0, 3, seed)
     return h / max(float(np.percentile(np.abs(h), 95)), 1e-6) * amp
 
@@ -811,6 +1077,47 @@ def v_stitches(w, r, wmm, rmm, plump=None):
             across = -dx * ax[1] + dy * ax[0]
             best = np.maximum(best, gain * np.clip(1 - (along / la) ** 2 - (across / lc) ** 2, 0, 1) ** 2)
     return best
+
+
+def plain_weave(a, b, pitch, share=0.72, lift=0.35, sub=0.25):
+    """A plain (tabby) weave drawn at points (a, b), mm on the cloth, warp along a and weft along b, `pitch` mm between
+    threads both ways: (height 0..1, gap 0..1). Each thread is a dome `share` of the pitch wide that rises over the
+    threads it crosses and dips under the next (lift: its height where it passes under, as a share of 1); gap is 1
+    between the threads, where an open weave shows the layer under it. Each value is the mean of four points `sub`
+    of a pitch apart, so a pitch of four texels doesn't alias (draw it no finer than that). Real gauze and bandage
+    cotton have threads about 0.5-1 mm apart; the Mosh Pit wrap's strips draw them 1.41 mm apart, four texels at
+    2,834 texels/m."""
+    a = np.asarray(a, np.float64)
+    b = np.asarray(b, np.float64)
+    h = np.zeros(len(a))
+    g = np.zeros(len(a))
+    for da, db in ((-1, -1), (-1, 1), (1, -1), (1, 1)):
+        x = a / pitch + 0.5 * sub * da
+        y = b / pitch + 0.5 * sub * db
+        i, j = np.floor(x), np.floor(y)
+        fx, fy = x - i - 0.5, y - j - 0.5
+        warp_ = np.clip(1 - (fy / (0.5 * share)) ** 2, 0, 1)            # across warp thread j (at b = (j + 0.5) pitch)
+        weft_ = np.clip(1 - (fx / (0.5 * share)) ** 2, 0, 1)            # across weft thread i
+        over_w = 0.5 + 0.5 * np.cos(np.pi * (x - 0.5) + np.pi * j)      # warp j over weft i where i + j is even
+        over_f = 0.5 - 0.5 * np.cos(np.pi * (y - 0.5) + np.pi * i)
+        h += np.maximum(np.sqrt(warp_) * (lift + (1 - lift) * over_w), np.sqrt(weft_) * (lift + (1 - lift) * over_f))
+        g += (1 - smoothstep(0.0, 0.35, warp_)) * (1 - smoothstep(0.0, 0.35, weft_))
+    return (h / 4).astype(np.float32), (g / 4).astype(np.float32)
+
+
+def herringbone(a, b, pitch, column, sub=0.25):
+    """A herringbone twill drawn at points (a, b), mm on a tape, a along it: diagonal ribs `pitch` mm apart (measured
+    along a), turning back every `column` mm across the tape, so the ribs meet in V's along lines that run down the tape
+    (as herringbone twill tape is woven). Height 0..1, the mean of four points `sub` of a pitch apart."""
+    a = np.asarray(a, np.float64)
+    b = np.asarray(b, np.float64)
+    h = np.zeros(len(a))
+    for da, db in ((-1, -1), (-1, 1), (1, -1), (1, 1)):
+        x = a + 0.5 * sub * pitch * da
+        y = b + 0.5 * sub * pitch * db
+        m = column - np.abs(np.mod(y, 2 * column) - column)            # mirrored every column: the ribs turn back
+        h += 0.5 + 0.5 * np.cos(2 * np.pi * (x + m) / pitch)
+    return (h / 4).astype(np.float32)
 
 
 def purl_bumps(w, r, wmm, rmm):
@@ -1186,4 +1493,12 @@ def strip_png_metadata(path):
         i += 12 + size
     clean = b"".join(out)
     if clean != data:
-        Path(path).write_bytes(clean)
+        import time
+        for attempt in range(6):      # Windows can hold a file Blender has just saved (OSError 22 on a 21 MB NM, 2026-11-28)
+            try:
+                Path(path).write_bytes(clean)
+                break
+            except OSError:
+                if attempt == 5:
+                    raise
+                time.sleep(0.5 * (attempt + 1))

@@ -1,0 +1,61 @@
+{
+ "waist_edge_mm": 777.6,
+ "column_length_mm": {
+  "front": 210.3,
+  "side": 191.3,
+  "back": 289.3
+ },
+ "belt": {
+  "width_mm": [
+   36.8,
+   43.5
+  ],
+  "edge_off_its_plane_mm": {
+   "top": 3.33,
+   "bottom": 10.33
+  },
+  "top_cm": {
+   "front": 112.3,
+   "back": 116.2
+  }
+ },
+ "back_pocket_mm": {
+  "left": {
+   "top_width": 129.9,
+   "side": 88.1,
+   "point_above_hem": 17.7
+  },
+  "right": {
+   "top_width": 130.1,
+   "side": 88.1,
+   "point_above_hem": 17.7
+  }
+ },
+ "shell_faces_cut_for_rips": 110,
+ "self_crossings": {
+  "MP_Buckle": 48,
+  "MP_Fly": 3
+ },
+ "crossing_pairs": {
+  "MP_Loops x MP_Cutoffs": 162,
+  "MP_CoinPocket x MP_Cutoffs": 41,
+  "MP_Fly x MP_Cutoffs": 8,
+  "MP_Cutoffs x MP_RipThreads": 101
+ },
+ "tris": {
+  "MP_Belt": 1872,
+  "MP_Buckle": 284,
+  "MP_Loops": 728,
+  "MP_Yoke": 640,
+  "MP_BackPockets": 3412,
+  "MP_PocketEdges": 240,
+  "MP_CoinPocket": 88,
+  "MP_Fly": 118,
+  "MP_Cutoffs": 6244,
+  "MP_RipThreads": 480,
+  "MP_PocketBags": 1760,
+  "MP_Fringe": 308
+ },
+ "tris_total": 16174,
+ "seconds": 0.8
+}

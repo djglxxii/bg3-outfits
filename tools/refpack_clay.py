@@ -1,0 +1,121 @@
+"""Clay render of the scene's pieces on the body in the pack's four views, set under the painted views
+(reference-pack workflow, step 6). Run after a create script in the same Blender session; saves nothing.
+
+  blender.cmd --background <workbench.blend> --python tools/create_<x>.py --python tools/refpack_clay.py --
+      [create options] --clay-pack=projects/<slug>/reference/pack --clay-out=<sheet.png> --clay-pieces=MP_Cutoffs
+      [--clay-z=78,124] [--clay-size=2048x2560 --clay-pxmm=1.3 --clay-mid=91.65]
+
+Top row: the painted views cropped to the height band. Second row: the same views in clay (body grey, pieces
+blue-grey), same scale. Third row: four three-quarter clay views. Renders are flipped left to right, as the
+workbench is mirror-handed.
+"""
+import math
+import sys
+from pathlib import Path
+
+import bpy
+import numpy as np
+from mathutils import Vector
+
+ROOT = Path(__file__).resolve().parents[1]
+o = dict(a[2:].split("=", 1) for a in sys.argv[sys.argv.index("--") + 1:] if a.startswith("--clay-") and "=" in a)
+W, H = (int(v) for v in o.get("clay-size", "2048x2560").split("x"))
+PXMM, MID = float(o.get("clay-pxmm", "1.3")), float(o.get("clay-mid", "91.65")) / 100
+z0, z1 = (float(v) for v in o.get("clay-z", "78,124").split(","))
+pack, out = ROOT / o["clay-pack"], ROOT / o["clay-out"]
+names = o["clay-pieces"].split(",")
+scene = bpy.context.scene
+pieces = [ob for ob in scene.objects if ob.type == "MESH" and any(ob.name == n or ob.name.startswith(n + ".") for n in names)]
+body = next(ob for ob in scene.objects if ob.type == "MESH" and ob.name.endswith("_NKD_Body_A_Mesh"))
+sole = min((body.matrix_world @ v.co).z for v in body.data.vertices)
+for ob in scene.objects:
+    ob.hide_render = ob not in pieces and ob is not body
+CLAY = {"MP_Belt": (0.13, 0.13, 0.14, 1), "MP_Buckle": (0.62, 0.60, 0.52, 1), "MP_PocketBags": (0.86, 0.83, 0.76, 1),
+        "MP_Fringe": (0.70, 0.76, 0.84, 1), "MP_RipThreads": (0.82, 0.84, 0.88, 1), "MP_Cutoffs": (0.30, 0.42, 0.62, 1)}
+mb = bpy.data.materials.new("clay_body")
+mb.diffuse_color = (0.66, 0.66, 0.66, 1)
+body.data.materials.clear()
+body.data.materials.append(mb)
+for ob in pieces:                                            # one flat colour per piece; other pieces a lighter denim
+    m = bpy.data.materials.new("clay_" + ob.name)
+    m.diffuse_color = CLAY.get(ob.name.split(".")[0], (0.36, 0.48, 0.68, 1))
+    ob.hide_viewport = False
+    ob.data.materials.clear()
+    ob.data.materials.append(m)
+scene.render.engine = "BLENDER_WORKBENCH"
+sh = scene.display.shading
+sh.light, sh.color_type, sh.show_cavity, sh.show_shadows, sh.show_backface_culling = "STUDIO", "MATERIAL", True, False, False
+sh.cavity_type = "BOTH"
+scene.display.render_aa = "16"
+scene.render.film_transparent = False
+world = scene.world or bpy.data.worlds.new("w")
+scene.world = world
+world.use_nodes = False
+world.color = (1, 1, 1)
+scene.view_settings.view_transform = "Standard"
+scene.render.resolution_x, scene.render.resolution_y, scene.render.resolution_percentage = W, H, 100
+scene.render.image_settings.file_format = "PNG"
+scene.render.image_settings.color_mode = "RGBA"
+cd = bpy.data.cameras.new("clay")
+cd.type = "ORTHO"
+cd.ortho_scale = max(W, H) / PXMM / 1000
+cam = bpy.data.objects.new("clay", cd)
+scene.collection.objects.link(cam)
+scene.camera = cam
+tmp = Path(bpy.app.tempdir) / "refpack_clay.png"
+ya, yb = int(H / 2 - (z1 / 100 - MID) * 1000 * PXMM), int(H / 2 - (z0 / 100 - MID) * 1000 * PXMM)
+
+
+def shot(d):
+    cam.location = Vector((0, 0, sole + MID)) + d * 5
+    cam.rotation_euler = (-d).to_track_quat("-Z", "Y").to_euler()
+    scene.render.filepath = str(tmp)
+    bpy.ops.render.render(write_still=True)
+    img = bpy.data.images.load(str(tmp))
+    a = np.empty(W * H * 4, dtype=np.float32)
+    img.pixels.foreach_get(a)
+    bpy.data.images.remove(img)
+    return a.reshape(H, W, 4)[::-1, ::-1]
+
+
+def painted(view):
+    img = bpy.data.images.load(str(pack / f"{view}.png"))
+    a = np.empty(W * H * 4, dtype=np.float32)
+    img.pixels.foreach_get(a)
+    bpy.data.images.remove(img)
+    return a.reshape(H, W, 4)[::-1]
+
+
+def gap(h):
+    return np.ones((h, 12, 4), dtype=np.float32)
+
+
+DIRS = {"front": Vector((0, 1, 0)), "left": Vector((1, 0, 0)), "back": Vector((0, -1, 0)), "right": Vector((-1, 0, 0))}
+XC = {"front": (640, 1408), "back": (640, 1408), "left": (720, 1328), "right": (720, 1328)}
+row1, row2 = [], []
+for v, d in DIRS.items():
+    xa, xb = XC[v]
+    row1 += [painted(v)[ya:yb, xa:xb], gap(yb - ya)]
+    row2 += [shot(d)[ya:yb, xa:xb], gap(yb - ya)]
+row1, row2 = np.concatenate(row1[:-1], 1), np.concatenate(row2[:-1], 1)
+row3 = []
+for deg in (35, 145, 215, 325):                              # three-quarter views: front-left, back-left, back-right, front-right
+    r = math.radians(deg)
+    row3 += [shot(Vector((math.sin(r), math.cos(r), 0)))[ya:yb, 640:1408], gap(yb - ya)]
+row3 = np.concatenate(row3[:-1], 1)
+wmax = max(row1.shape[1], row3.shape[1])
+
+
+def pad(r):
+    return np.concatenate([r, np.ones((r.shape[0], wmax - r.shape[1], 4), dtype=np.float32)], 1)
+
+
+bar = np.ones((12, wmax, 4), dtype=np.float32)
+sheet = np.concatenate([pad(row1), bar, pad(row2), bar, pad(row3)], 0)
+sheet[..., 3] = 1
+res = bpy.data.images.new("clay_sheet", sheet.shape[1], sheet.shape[0], alpha=True)
+res.pixels.foreach_set(sheet[::-1].ravel())
+res.filepath_raw = str(out)
+res.file_format = "PNG"
+res.save()
+print("OUT clay", out)

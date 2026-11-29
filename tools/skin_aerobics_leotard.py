@@ -30,6 +30,8 @@ import skinlib as sl  # noqa: E402
 
 ARGS = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
 SAVE = "--save" in ARGS
+# --only=AER_Slider[,...]: weight only those pieces; their sources keep the weights they were saved with
+ONLY = next((a.split("=", 1)[1].split(",") for a in ARGS if a.startswith("--only=")), None)
 RIG = "Armature"
 BODY = "HUM_F_NKD_Body_A_Mesh"
 ARM_BONES = ("Shoulder", "Elbow", "Wrist", "Finger")
@@ -163,6 +165,8 @@ if bpy.context.object and bpy.context.object.mode != "OBJECT":
     bpy.ops.object.mode_set(mode="OBJECT")
 results = {}
 for name, (kind, src) in PIECES.items():
+    if ONLY and name not in ONLY:
+        continue
     obj = bpy.data.objects[name]
     V = sl.world_verts(obj)
     if kind == "body":

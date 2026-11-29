@@ -98,25 +98,10 @@ def sole_corners(m, tris):
     while (R + 1) * (K_SOLE - 1) <= m["nl"] and (m["region"][R * (K_SOLE - 1):(R + 1) * (K_SOLE - 1)] == band).all():
         R += 1
     n_side = R * (K_SOLE - 1)
-    for f in (0, (R - 1) * (K_SOLE - 1) + 3):                     # spot-check the station x span order
-        j, k = divmod(f, K_SOLE - 1)
-        want = {j * K_SOLE + k, j * K_SOLE + k + 1, ((j + 1) % R) * K_SOLE + k + 1, ((j + 1) % R) * K_SOLE + k}
-        got = set(m["lv"][m["ls"][f]:m["ls"][f] + 4].tolist())
-        if got != want:
-            raise RuntimeError(f"sole face {f}: vertices {got}, expected the station x profile grid {want}")
-    welt = m["co"][np.arange(R) * K_SOLE + 2]                        # welt outer edge, one point per station
-    step = np.linalg.norm(np.roll(welt, -1, axis=0) - welt, axis=1)
-    s_station = np.concatenate([[0], np.cumsum(step)[:-1]]) * 1000
-    length = float(step.sum() * 1000)
-    side = m["tp"][tris] < n_side
-    v = m["lv"][m["tl"][tris]]
-    j, k = v // K_SOLE, (v % K_SOLE).astype(np.float32)
-    s = np.where(v < R * K_SOLE, s_station[np.minimum(j, R - 1)], np.nan)
-    hi = np.nanmax(s, axis=1, keepdims=True)
-    s = np.where(hi - s > length / 2, s + length, s)                 # the station loop closes at j = 0
-    s[~side] = np.nan
-    k[~side] = np.nan
-    return s.astype(np.float32), k, length, R
+    if R * (K_SOLE - 1) != n_side:
+        raise RuntimeError("sole station count")
+    s, k, _, _, _, length = tl.sole_grid(m, tris, K_SOLE, R, ref_k=2)   # ref_k 2: the welt's outer edge
+    return s, k, length, R
 
 
 def lace_corners(m, tris):

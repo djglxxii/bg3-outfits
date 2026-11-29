@@ -1,0 +1,43 @@
+{
+  "stage": "3e (right glove)",
+  "top_below_elbow_mm": 80.0,
+  "edge_t_from_wrist_mm": 154.7,
+  "offset_mm": {
+    "-20": 1.5,
+    "+10": 7.0,
+    "+60": 9.0,
+    "+100": 8.0,
+    "+140": 5.0,
+    "+160": 4.5
+  },
+  "grid_mm": 1.0,
+  "quadriflow_target": 3500,
+  "shell_faces": 4071,
+  "edge_vertices": 68,
+  "level_set_error_mm": {
+    "max": 1.64,
+    "p95": 0.2
+  },
+  "rim_turning_deg": {
+    "even": 5.29,
+    "p10": 3.82,
+    "p90": 6.51,
+    "max": 7.6
+  },
+  "skin_offset_min_mm": {
+    "all": 0.84,
+    "hand": 1.08
+  },
+  "vertices_inside_skin": 0,
+  "crossings": {
+    "pieces_self": {
+      "glove": 0
+    },
+    "object_self": {
+      "MP_Glove": 0
+    },
+    "with_top_and_wraps": {}
+  },
+  "triangles": 8964,
+  "seconds": 10.8
+}

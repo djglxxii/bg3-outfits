@@ -1,0 +1,531 @@
+{
+ "top": {
+  "cols": {
+   "-120": {
+    "top_cm": 143.1,
+    "bottom_cm": 130.5
+   },
+   "-80": {
+    "top_cm": 152.0,
+    "bottom_cm": 126.0
+   },
+   "-40": {
+    "top_cm": 139.9,
+    "bottom_cm": 126.7
+   },
+   "0": {
+    "top_cm": 143.0,
+    "bottom_cm": 126.8
+   },
+   "40": {
+    "top_cm": 147.5,
+    "bottom_cm": 126.7
+   },
+   "80": {
+    "top_cm": 152.0,
+    "bottom_cm": 125.9
+   },
+   "120": {
+    "top_cm": 152.0,
+    "bottom_cm": 131.1
+   }
+  },
+  "top_cm": 152.0,
+  "bottom_cm": 112.1,
+  "side": [
+   {
+    "z_cm": 140,
+    "piece_x_mm": [
+     -190,
+     189
+    ],
+    "body_x_mm": [
+     -190,
+     189
+    ],
+    "standoff_mm": [
+     0,
+     0
+    ]
+   },
+   {
+    "z_cm": 130,
+    "piece_x_mm": [
+     -118,
+     118
+    ],
+    "body_x_mm": [
+     -116,
+     115
+    ],
+    "standoff_mm": [
+     2,
+     3
+    ]
+   },
+   {
+    "z_cm": 122,
+    "piece_x_mm": [
+     -111,
+     -111
+    ],
+    "body_x_mm": [
+     -109,
+     108
+    ],
+    "standoff_mm": [
+     2,
+     -219
+    ]
+   }
+  ]
+ },
+ "belt": {
+  "cols": {
+   "-150": {
+    "top_cm": 114.0,
+    "bottom_cm": 110.2
+   },
+   "-100": {
+    "top_cm": 113.0,
+    "bottom_cm": 108.0
+   },
+   "-50": {
+    "top_cm": 112.0,
+    "bottom_cm": 106.9
+   },
+   "50": {
+    "top_cm": 112.0,
+    "bottom_cm": 105.0
+   },
+   "100": {
+    "top_cm": 112.8,
+    "bottom_cm": 108.0
+   },
+   "150": {
+    "top_cm": 114.0,
+    "bottom_cm": 110.3
+   }
+  },
+  "top_cm": 114.0,
+  "bottom_cm": 98.1,
+  "side": [
+   {
+    "z_cm": 106,
+    "piece_x_mm": [
+     -185,
+     180
+    ],
+    "body_x_mm": [
+     -163,
+     162
+    ],
+    "standoff_mm": [
+     22,
+     18
+    ]
+   }
+  ]
+ },
+ "shorts_denim": {
+  "cols": {
+   "-170": {
+    "top_cm": 109.7,
+    "bottom_cm": 108.4
+   },
+   "-140": {
+    "top_cm": 107.8,
+    "bottom_cm": 106.7
+   },
+   "-100": {
+    "top_cm": 108.0,
+    "bottom_cm": 102.5
+   },
+   "-60": {
+    "top_cm": 108.2,
+    "bottom_cm": 101.0
+   },
+   "-25": {
+    "top_cm": 106.7,
+    "bottom_cm": 96.6
+   },
+   "25": {
+    "top_cm": 103.9,
+    "bottom_cm": 102.0
+   },
+   "60": {
+    "top_cm": 104.2,
+    "bottom_cm": 99.2
+   },
+   "100": {
+    "top_cm": 106.1,
+    "bottom_cm": 103.8
+   },
+   "140": {
+    "top_cm": 104.9,
+    "bottom_cm": 103.3
+   },
+   "170": {
+    "top_cm": 103.7,
+    "bottom_cm": 102.3
+   }
+  },
+  "top_cm": 114.0,
+  "bottom_cm": 92.1,
+  "side": [
+   {
+    "z_cm": 104,
+    "piece_x_mm": [
+     -192,
+     181
+    ],
+    "body_x_mm": [
+     -170,
+     169
+    ],
+    "standoff_mm": [
+     22,
+     12
+    ]
+   },
+   {
+    "z_cm": 100,
+    "piece_x_mm": [
+     -199,
+     195
+    ],
+    "body_x_mm": [
+     -180,
+     179
+    ],
+    "standoff_mm": [
+     19,
+     15
+    ]
+   },
+   {
+    "z_cm": 96,
+    "piece_x_mm": [
+     -90,
+     80
+    ],
+    "body_x_mm": [
+     -186,
+     185
+    ],
+    "standoff_mm": [
+     -96,
+     -105
+    ]
+   },
+   {
+    "z_cm": 92,
+    "piece_x_mm": [
+     -16,
+     18
+    ],
+    "body_x_mm": [
+     -186,
+     185
+    ],
+    "standoff_mm": [
+     -170,
+     -168
+    ]
+   }
+  ]
+ },
+ "shorts_all": {
+  "cols": {
+   "-170": {
+    "top_cm": 80.0,
+    "bottom_cm": 74.1
+   },
+   "-140": {
+    "top_cm": 79.3,
+    "bottom_cm": 74.1
+   },
+   "-100": {
+    "top_cm": 113.4,
+    "bottom_cm": 102.5
+   },
+   "-60": {
+    "top_cm": 112.3,
+    "bottom_cm": 97.4
+   },
+   "-25": {
+    "top_cm": 112.0,
+    "bottom_cm": 92.6
+   },
+   "0": {
+    "top_cm": 103.9,
+    "bottom_cm": 94.7
+   },
+   "25": {
+    "top_cm": 112.3,
+    "bottom_cm": 93.1
+   },
+   "60": {
+    "top_cm": 112.4,
+    "bottom_cm": 104.7
+   },
+   "100": {
+    "top_cm": 113.3,
+    "bottom_cm": 103.8
+   },
+   "140": {
+    "top_cm": 108.2,
+    "bottom_cm": 103.3
+   },
+   "170": {
+    "top_cm": 106.1,
+    "bottom_cm": 100.8
+   }
+  },
+  "top_cm": 114.0,
+  "bottom_cm": 74.1,
+  "side": [
+   {
+    "z_cm": 104,
+    "piece_x_mm": [
+     -192,
+     184
+    ],
+    "body_x_mm": [
+     -170,
+     169
+    ],
+    "standoff_mm": [
+     22,
+     15
+    ]
+   },
+   {
+    "z_cm": 100,
+    "piece_x_mm": [
+     -200,
+     195
+    ],
+    "body_x_mm": [
+     -180,
+     179
+    ],
+    "standoff_mm": [
+     20,
+     15
+    ]
+   },
+   {
+    "z_cm": 96,
+    "piece_x_mm": [
+     -206,
+     209
+    ],
+    "body_x_mm": [
+     -186,
+     185
+    ],
+    "standoff_mm": [
+     20,
+     24
+    ]
+   },
+   {
+    "z_cm": 92,
+    "piece_x_mm": [
+     -139,
+     138
+    ],
+    "body_x_mm": [
+     -186,
+     185
+    ],
+    "standoff_mm": [
+     -47,
+     -48
+    ]
+   },
+   {
+    "z_cm": 88,
+    "piece_x_mm": [
+     -198,
+     -117
+    ],
+    "body_x_mm": [
+     -182,
+     182
+    ],
+    "standoff_mm": [
+     16,
+     -298
+    ]
+   }
+  ]
+ },
+ "thigh_wraps_her_right": {
+  "cols": {
+   "-150": {
+    "top_cm": 77.8,
+    "bottom_cm": 75.2
+   },
+   "-100": {
+    "top_cm": 80.8,
+    "bottom_cm": 75.7
+   },
+   "-50": {
+    "top_cm": 83.0,
+    "bottom_cm": 78.5
+   }
+  },
+  "top_cm": 83.6,
+  "bottom_cm": 70.6
+ },
+ "thigh_band_her_left": {
+  "cols": {
+   "50": {
+    "top_cm": 80.3,
+    "bottom_cm": 80.0
+   },
+   "100": {
+    "top_cm": 81.9,
+    "bottom_cm": 80.4
+   },
+   "150": {
+    "top_cm": 82.2,
+    "bottom_cm": 80.1
+   }
+  },
+  "top_cm": 82.2,
+  "bottom_cm": 79.6
+ },
+ "boot_her_right": {
+  "cols": {
+   "-130": {
+    "top_cm": 41.5,
+    "bottom_cm": 7.3
+   },
+   "-100": {
+    "top_cm": 39.0,
+    "bottom_cm": 27.2
+   },
+   "-70": {
+    "top_cm": 39.6,
+    "bottom_cm": 0.8
+   }
+  },
+  "top_cm": 41.8,
+  "bottom_cm": 0.2,
+  "side": [
+   {
+    "z_cm": 40,
+    "piece_x_mm": [
+     -176,
+     -37
+    ],
+    "body_x_mm": [
+     -158,
+     -41
+    ],
+    "standoff_mm": [
+     18,
+     4
+    ]
+   },
+   {
+    "z_cm": 30,
+    "piece_x_mm": [
+     -187,
+     -51
+    ],
+    "body_x_mm": [
+     -149,
+     -53
+    ],
+    "standoff_mm": [
+     38,
+     2
+    ]
+   },
+   {
+    "z_cm": 20,
+    "piece_x_mm": [
+     -176,
+     -60
+    ],
+    "body_x_mm": [
+     -129,
+     -67
+    ],
+    "standoff_mm": [
+     47,
+     7
+    ]
+   }
+  ]
+ },
+ "boot_her_left": {
+  "cols": {
+   "70": {
+    "top_cm": 41.3,
+    "bottom_cm": 0.5
+   },
+   "100": {
+    "top_cm": 40.0,
+    "bottom_cm": 23.4
+   },
+   "130": {
+    "top_cm": 41.3,
+    "bottom_cm": 7.7
+   }
+  },
+  "top_cm": 41.9,
+  "bottom_cm": 0.2,
+  "side": [
+   {
+    "z_cm": 40,
+    "piece_x_mm": [
+     35,
+     172
+    ],
+    "body_x_mm": [
+     40,
+     157
+    ],
+    "standoff_mm": [
+     5,
+     15
+    ]
+   },
+   {
+    "z_cm": 30,
+    "piece_x_mm": [
+     48,
+     185
+    ],
+    "body_x_mm": [
+     53,
+     148
+    ],
+    "standoff_mm": [
+     5,
+     36
+    ]
+   },
+   {
+    "z_cm": 20,
+    "piece_x_mm": [
+     58,
+     174
+    ],
+    "body_x_mm": [
+     66,
+     128
+    ],
+    "standoff_mm": [
+     8,
+     45
+    ]
+   }
+  ]
+ }
+}

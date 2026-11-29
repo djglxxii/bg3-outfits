@@ -4,7 +4,8 @@
  "density_relative": {
   "cloth": 1.0,
   "vinyl": 1.0,
-  "hidden": 0.3
+  "hidden": 0.3,
+  "badge": 2.836074872376631
  },
  "pieces": {
   "AER_Leotard": {
@@ -90,13 +91,301 @@
     0,
     0
    ],
-   "region_seams": 0,
-   "oriented": {
-    "rotated": 0,
-    "kept": 0
-   },
-   "islands": 22,
-   "smart_faces": 130
+   "region_seams": 36,
+   "islands": 26,
+   "smart_faces": 436,
+   "badge_faces": 72,
+   "placed": [
+    {
+     "group": "badge",
+     "faces": 72,
+     "box_px": [
+      8,
+      8,
+      603,
+      249
+     ],
+     "texels_per_m": 10000
+    },
+    {
+     "group": "vinyl",
+     "faces": 92,
+     "box_px": [
+      628,
+      8,
+      92,
+      177
+     ],
+     "texels_per_m": 3526
+    },
+    {
+     "group": "vinyl",
+     "faces": 36,
+     "box_px": [
+      736,
+      8,
+      20,
+      218
+     ],
+     "texels_per_m": 3526
+    },
+    {
+     "group": "vinyl",
+     "faces": 38,
+     "box_px": [
+      772,
+      8,
+      20,
+      218
+     ],
+     "texels_per_m": 3526
+    },
+    {
+     "group": "vinyl",
+     "faces": 14,
+     "box_px": [
+      808,
+      8,
+      37,
+      92
+     ],
+     "texels_per_m": 3526
+    },
+    {
+     "group": "vinyl",
+     "faces": 14,
+     "box_px": [
+      862,
+      8,
+      37,
+      92
+     ],
+     "texels_per_m": 3526
+    },
+    {
+     "group": "vinyl",
+     "faces": 34,
+     "box_px": [
+      916,
+      8,
+      15,
+      213
+     ],
+     "texels_per_m": 3526
+    },
+    {
+     "group": "vinyl",
+     "faces": 36,
+     "box_px": [
+      948,
+      8,
+      15,
+      211
+     ],
+     "texels_per_m": 3526
+    },
+    {
+     "group": "vinyl",
+     "faces": 14,
+     "box_px": [
+      980,
+      8,
+      9,
+      214
+     ],
+     "texels_per_m": 3526
+    },
+    {
+     "group": "vinyl",
+     "faces": 14,
+     "box_px": [
+      1006,
+      8,
+      9,
+      211
+     ],
+     "texels_per_m": 3526
+    },
+    {
+     "group": "vinyl",
+     "faces": 24,
+     "box_px": [
+      1032,
+      8,
+      9,
+      225
+     ],
+     "texels_per_m": 3526
+    },
+    {
+     "group": "vinyl",
+     "faces": 24,
+     "box_px": [
+      1058,
+      8,
+      9,
+      221
+     ],
+     "texels_per_m": 3526
+    },
+    {
+     "group": "vinyl",
+     "faces": 16,
+     "box_px": [
+      1084,
+      8,
+      16,
+      102
+     ],
+     "texels_per_m": 3526
+    },
+    {
+     "group": "vinyl",
+     "faces": 16,
+     "box_px": [
+      1116,
+      8,
+      16,
+      102
+     ],
+     "texels_per_m": 3526
+    },
+    {
+     "group": "vinyl",
+     "faces": 11,
+     "box_px": [
+      1148,
+      8,
+      8,
+      104
+     ],
+     "texels_per_m": 3526
+    },
+    {
+     "group": "vinyl",
+     "faces": 11,
+     "box_px": [
+      1172,
+      8,
+      8,
+      104
+     ],
+     "texels_per_m": 3526
+    },
+    {
+     "group": "vinyl",
+     "faces": 12,
+     "box_px": [
+      1196,
+      8,
+      12,
+      94
+     ],
+     "texels_per_m": 3526
+    },
+    {
+     "group": "vinyl",
+     "faces": 12,
+     "box_px": [
+      1224,
+      8,
+      12,
+      94
+     ],
+     "texels_per_m": 3526
+    },
+    {
+     "group": "vinyl",
+     "faces": 3,
+     "box_px": [
+      1252,
+      8,
+      5,
+      16
+     ],
+     "texels_per_m": 3526
+    },
+    {
+     "group": "vinyl",
+     "faces": 3,
+     "box_px": [
+      1274,
+      8,
+      5,
+      16
+     ],
+     "texels_per_m": 3526
+    },
+    {
+     "group": "vinyl",
+     "faces": 4,
+     "box_px": [
+      1296,
+      8,
+      5,
+      13
+     ],
+     "texels_per_m": 3526
+    },
+    {
+     "group": "vinyl",
+     "faces": 4,
+     "box_px": [
+      1318,
+      8,
+      5,
+      13
+     ],
+     "texels_per_m": 3526
+    },
+    {
+     "group": "vinyl",
+     "faces": 1,
+     "box_px": [
+      1340,
+      8,
+      5,
+      9
+     ],
+     "texels_per_m": 3526
+    },
+    {
+     "group": "vinyl",
+     "faces": 1,
+     "box_px": [
+      1362,
+      8,
+      5,
+      9
+     ],
+     "texels_per_m": 3526
+    },
+    {
+     "group": "vinyl",
+     "faces": 1,
+     "box_px": [
+      1384,
+      8,
+      2,
+      21
+     ],
+     "texels_per_m": 3526
+    },
+    {
+     "group": "vinyl",
+     "faces": 1,
+     "box_px": [
+      1402,
+      8,
+      2,
+      21
+     ],
+     "texels_per_m": 3526
+    }
+   ],
+   "unflip_moves": 0,
+   "flipped_after": 0,
+   "by": "tools/uv_aerobics_keeper.py"
   }
  },
  "groups": {
@@ -113,13 +402,19 @@
    "face_density_p95": 1.01
   },
   "vinyl": {
-   "area_cm2": 126.7,
+   "area_cm2": 140.9,
    "texels_per_m": 3526,
    "face_density_p5": 0.99,
    "face_density_p95": 1.01
+  },
+  "badge": {
+   "area_cm2": 14.7,
+   "texels_per_m": 10000,
+   "face_density_p5": 1.0,
+   "face_density_p95": 1.0
   }
  },
- "fill_percent": 41.3,
+ "fill_percent": 45.2,
  "left_overlap_cells": 0,
  "zero_area_faces": 0,
  "flipped_faces_left": 0,

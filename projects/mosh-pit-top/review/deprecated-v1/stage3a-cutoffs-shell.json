@@ -1,0 +1,110 @@
+{
+  "tris": 5920,
+  "verts": 3083,
+  "self_crossings": 0,
+  "hem_right_cm": {
+    "back": 96.3,
+    "outer": 101.9,
+    "front": 98.1,
+    "inner": 94.4,
+    "lowest": 93.6,
+    "highest": 101.9
+  },
+  "leg_drop_min_mm_right": 10.0,
+  "hem_lowered_under_seam_mm_right": 13.1,
+  "hem_bend_right": {
+    "max_deg_per_cm": 10.5,
+    "p90": 5.8,
+    "at": [
+      -0.027,
+      -0.077,
+      0.929
+    ]
+  },
+  "hem_left_cm": {
+    "back": 96.3,
+    "outer": 100.9,
+    "front": 97.9,
+    "inner": 93.9,
+    "lowest": 93.6,
+    "highest": 100.9
+  },
+  "leg_drop_min_mm_left": 10.0,
+  "hem_lowered_under_seam_mm_left": 6.8,
+  "hem_bend_left": {
+    "max_deg_per_cm": 11.9,
+    "p90": 3.8,
+    "at": [
+      0.046,
+      0.071,
+      0.941
+    ]
+  },
+  "waist_cm": {
+    "front": 108.2,
+    "back": 111.1,
+    "left_side": 112.0,
+    "right_side": 112.0
+  },
+  "crotch_low_cm": 94.6,
+  "skin_offset_mm": {
+    "min": 3.36,
+    "p5": 4.7,
+    "median": 6.6,
+    "p95": 12.8,
+    "max": 24.9,
+    "nearest_at": [
+      -0.082,
+      -0.09,
+      1.102
+    ]
+  },
+  "fit": {
+    "name": "plan",
+    "offsets_mm": [
+      4.5,
+      5.0,
+      6.0,
+      7.0,
+      5.0,
+      9.0
+    ]
+  },
+  "offsets_by_zone_mm": {
+    "front": {
+      "median": 6.2,
+      "p95": 12.4,
+      "max": 18.1,
+      "over6_pct": 54.5,
+      "over10_pct": 12.0
+    },
+    "all": {
+      "median": 6.5,
+      "p95": 13.3,
+      "max": 21.8,
+      "over6_pct": 64.8,
+      "over10_pct": 12.8
+    },
+    "side": {
+      "median": 5.9,
+      "p95": 8.2,
+      "max": 10.1,
+      "over6_pct": 36.1,
+      "over10_pct": 0.2
+    },
+    "back": {
+      "median": 7.0,
+      "p95": 14.7,
+      "max": 21.8,
+      "over6_pct": 77.0,
+      "over10_pct": 15.3
+    }
+  },
+  "leg_gap_to_midline_mm": 1.51,
+  "poke_rounds": [
+    0
+  ],
+  "fold_rounds": [
+    0
+  ]
+}

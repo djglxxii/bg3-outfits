@@ -1,0 +1,86 @@
+{
+  "stage": "3a (thigh tapes and crossed wrap)",
+  "axes_xy_m": {
+    "right": [
+      -0.0968,
+      -0.007
+    ],
+    "left": [
+      0.097,
+      -0.007
+    ],
+    "section_centres_spread_mm": {
+      "right": 11.9,
+      "left": 11.9
+    }
+  },
+  "gap_mm": 2.0,
+  "centre_heights_cm": {
+    "tape_r": {
+      "outer": 86.8,
+      "front": 86.2,
+      "inner": 85.0,
+      "back": 85.6
+    },
+    "tape_l": {
+      "outer": 81.2,
+      "front": 80.0,
+      "inner": 80.7,
+      "back": 81.8
+    },
+    "wrap_under": {
+      "outer": 77.1,
+      "front": 74.6,
+      "inner": 71.8,
+      "back": 74.3
+    },
+    "wrap_over": {
+      "outer": 75.2,
+      "front": 77.4,
+      "inner": 80.0,
+      "back": 77.8
+    }
+  },
+  "wrap_crossings_deg": [
+    55.5,
+    312.5
+  ],
+  "axial_span_mm": {
+    "tape_r": [
+      16.0,
+      16.1
+    ],
+    "tape_l": [
+      13.0,
+      13.1
+    ],
+    "wrap_under": [
+      48.0,
+      51.0
+    ],
+    "wrap_over": [
+      48.0,
+      50.3
+    ]
+  },
+  "skin_offset_min_mm": {
+    "MP_ThighTapes": 1.55,
+    "MP_CrossWrap": 1.77
+  },
+  "vertices_inside_skin": {
+    "MP_ThighTapes": 0,
+    "MP_CrossWrap": 0
+  },
+  "crossings": {
+    "self": {
+      "MP_ThighTapes": 0,
+      "MP_CrossWrap": 0
+    },
+    "between": {},
+    "with_top_and_boots": {}
+  },
+  "triangles": {
+    "MP_ThighTapes": 5376,
+    "MP_CrossWrap": 9984
+  }
+}

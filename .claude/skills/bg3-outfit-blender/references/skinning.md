@@ -204,6 +204,11 @@ a 12 mm Gaussian in space (`sl.spatial_smooth`) removed them. Folds in the run: 
 
 ## Sleeved tops
 
+`sl.fitted_top_weights` holds the method below with the Y2K tee's numbers (which passed in game); the tee and
+the Mosh Pit crop top (no sleeves) call it. Give a deep facing the panel's weights at its nearest surface point
+(`trims="surface"`), not its nearest vertex's: the crop top's 9 mm armhole facing crossed its panel under the arm in
+every idle frame on the nearest vertex's (257 pairs), and came at most 1 mm out from 1 mm inside on the surface's.
+
 - **Close cloth wants the body's weights almost unsmoothed.** 4 mm off the skin there's no room for cloth that
   moves unlike it. Averaged 6 times, and 60 in the armpits, her torso came through the tee's panels (1,997
   crossings over 96 poses, up to 5.7 mm) and showed at the shoulder tips with the arms overhead. With 2 passes

@@ -10,7 +10,8 @@ with bg3outfits.reference.extract into reference/game/anims/, and convert it wit
 parent) but no skeleton, so the hierarchy and bind pose come from the body's reference glTF
 (reference/game/bodies/<BODY>/<BODY>_NKD_Body_A.gltf).
 
-Outside Blender:  python tools/anim_poses.py <anim.dae> <BODY>   prints the knee bend through the loop.
+Outside Blender:  python tools/anim_poses.py <anim.dae> <BODY>   prints the knee bend through the loop, and how far
+                  the ankle and toes bend.
 Inside Blender:   apply(rig, world_deltas(...)) poses the workbench armature (its bones keep their names).
 """
 import json
@@ -140,6 +141,26 @@ def knee_bend(pose: dict, side: str) -> float:
     return math.degrees(math.acos(max(-1.0, min(1.0, float(th @ sh)))))
 
 
+def _foot_angle(pose: dict, side: str) -> float:
+    k, a, t = (pose[n + "_" + side][:3, 3] for n in ("Knee", "Ankle", "Toes"))
+    u, f = (k - a) / np.linalg.norm(k - a), (t - a) / np.linalg.norm(t - a)
+    return math.degrees(math.acos(max(-1.0, min(1.0, float(u @ f)))))
+
+
+def ankle_flex(pose: dict, bind: dict, side: str) -> float:
+    """Degrees the foot has turned toward the shin since the bind pose: + up (dorsiflexed), - pointed. Measured
+    between the shin (Ankle to Knee) and the foot (Ankle to Toes), so a roll of the foot counts a little too."""
+    return _foot_angle(bind, side) - _foot_angle(pose, side)
+
+
+def toe_bend(skel: "Skeleton", anim: "Animation", time: float, side: str) -> float:
+    """Degrees the Toes bone has turned against the Ankle bone since the bind pose, about any axis."""
+    d = world_deltas(skel, anim, time)
+    r = np.linalg.inv(d["Ankle_" + side][:3, :3]) @ d["Toes_" + side][:3, :3]
+    r = r / np.linalg.norm(r, axis=0)
+    return math.degrees(math.acos(max(-1.0, min(1.0, (float(np.trace(r)) - 1) / 2))))
+
+
 def world_deltas(skel: Skeleton, anim: Animation, time: float) -> dict:
     """Per bone, the world (glTF space) transform from its bind pose to the animated pose. Root motion is
     removed: the pose keeps Root_M's bind position in the horizontal plane."""
@@ -182,6 +203,9 @@ def main():
     for side in "LR":
         bends = [knee_bend(world_pose(skel, anim, t), side) for t in times]
         print(f"  knee {side} by 1/30 s:", " ".join(f"{b:.0f}" for b in bends))
+    flex = [ankle_flex(world_pose(skel, anim, t), skel.bind, side) for t in times for side in "LR"]
+    toes = [toe_bend(skel, anim, t, side) for t in times for side in "LR"]
+    print(f"  ankle up to {max(0.0, max(flex)):.1f}, pointed to {max(0.0, -min(flex)):.1f}; toes bent to {max(toes):.1f} (degrees, either foot)")
 
 
 if __name__ == "__main__":

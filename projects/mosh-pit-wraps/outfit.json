@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "module": "MoshPitWraps",
+  "name": "Mosh Pit Wraps and Glove",
+  "author": "djgLXXII",
+  "description": "A black leather glove and forearm strap for the right arm, a black-and-ivory striped wrap and a brass-trimmed leather bracer for the left, and ivory cloth tapes around both thighs.",
+  "version": [
+    1,
+    0,
+    0,
+    1
+  ],
+  "uuid": "dab0bf9e-e3c0-480d-b7b5-465d59ad8c3a",
+  "template_uuid": "5b90f428-8c8b-4b68-b39d-21e3ec83df85",
+  "display_handle": "hf2ddf478gf283g4cefga80bg1699282571d9",
+  "description_handle": "h2ab4fc92g1c89g4a16g84d6g594e9036f53c",
+  "kind": "underwear",
+  "slot": "underwear",
+  "using": "ARM_Underwear",
+  "parent_template": "d40b567d-6b66-447e-8923-2bbd0d7aea00",
+  "rarity": "Common",
+  "value": 1,
+  "weight": 0.1,
+  "armor_class": null,
+  "icon": "Item_ARM_Leather_3",
+  "treasure_table": "TUT_Chest_Potions",
+  "bodies": [
+    "HUM_F"
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "stage": "3d (left bracer)",
+  "axis": [
+    -0.822,
+    -0.323,
+    0.47
+  ],
+  "wrist_joint_below_elbow_mm": 236.2,
+  "wrist_girth_mm": 141.3,
+  "span_below_elbow_mm": [
+    132.0,
+    247.2
+  ],
+  "hand_end_past_wrist_mm": 11.0,
+  "girth_at_hand_end_mm": 148.6,
+  "ridge_pitch_mm": 20.6,
+  "strip_width_mm": 28.0,
+  "angles_deg": {
+    "outer": -10.5,
+    "inner": 169.5,
+    "front": 79.5
+  },
+  "strip_base_min_gap_mm": 3.0,
+  "rims_min_gap_mm": {
+    "top": 4.37,
+    "hand": 3.0
+  },
+  "arcs": [
+    {
+      "at": 0.14,
+      "below_elbow_mm": 148.1,
+      "wire_over_leather_mm": 0.8
+    },
+    {
+      "at": 0.34,
+      "below_elbow_mm": 171.2,
+      "wire_over_leather_mm": 0.8
+    },
+    {
+      "at": 0.66,
+      "below_elbow_mm": 208.0,
+      "wire_over_leather_mm": 0.8
+    },
+    {
+      "at": 0.85,
+      "below_elbow_mm": 229.9,
+      "wire_over_leather_mm": 0.8
+    }
+  ],
+  "ring": {
+    "below_elbow_mm": 216.1,
+    "lowest_over_leather_mm": 0.44,
+    "across_mm": 16.0
+  },
+  "skin_offset_min_mm": {
+    "MP_Bracer": 2.3,
+    "MP_BracerRing": 9.72
+  },
+  "vertices_inside_skin": {
+    "MP_Bracer": 0,
+    "MP_BracerRing": 0
+  },
+  "crossings": {
+    "pieces_self": {
+      "strip": 0,
+      "top rim": 0,
+      "hand rim": 0,
+      "arcs": 0,
+      "staple and ring": 0
+    },
+    "pieces_between": {},
+    "objects_self": {
+      "MP_Bracer": 0,
+      "MP_BracerRing": 0
+    },
+    "objects_between": {},
+    "with_top_and_wraps": {}
+  },
+  "triangles": {
+    "MP_Bracer": 18404,
+    "MP_BracerRing": 752
+  },
+  "piece_triangles": {
+    "strip": 10980,
+    "top rim": 1344,
+    "hand rim": 1344,
+    "arcs": 4736,
+    "staple and ring": 752
+  }
+}

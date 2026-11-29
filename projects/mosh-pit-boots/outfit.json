@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "module": "MoshPitBoots",
+  "name": "Mosh Pit Buckle Boots",
+  "author": "djgLXXII",
+  "description": "Black leather mid-calf boots with four buckled straps and thick lug soles.",
+  "version": [
+    1,
+    0,
+    0,
+    1
+  ],
+  "uuid": "c54e23fb-acb9-4ca3-95a8-57ce9ba4e621",
+  "template_uuid": "6c026858-4506-4dd9-8043-46127bb15cdd",
+  "display_handle": "h3db23705g8691g40c8ga89cgfe6e180b7d87",
+  "description_handle": "he0a8fecaga076g4350g9586g4b38eb94c1bd",
+  "kind": "camp-boots",
+  "slot": "boots",
+  "using": "ARM_Camp_Shoes",
+  "parent_template": "6bb7a595-7646-48a9-9c44-d39f16c1c5cb",
+  "rarity": "Common",
+  "value": 1,
+  "weight": 1,
+  "armor_class": null,
+  "icon": "Item_ARM_Leather_3",
+  "treasure_table": "TUT_Chest_Potions",
+  "bodies": [
+    "HUM_F"
+  ]
+}

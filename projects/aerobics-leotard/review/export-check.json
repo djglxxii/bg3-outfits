@@ -39,7 +39,7 @@
     {
       "status": "warn",
       "check": "no UV overlaps",
-      "detail": "97.65% of used texels are shared by two faces; baked detail needs unique UVs"
+      "detail": "89.29% of used texels are shared by two faces; baked detail needs unique UVs"
     },
     {
       "status": "ok",
@@ -49,12 +49,12 @@
     {
       "status": "warn",
       "check": "UV winding by side",
-      "detail": "300 triangles are wound against the majority on their side of the body: fine for islands mirrored on purpose, a bug for a stray face"
+      "detail": "706 triangles are wound against the majority on their side of the body: fine for islands mirrored on purpose, a bug for a stray face"
     },
     {
       "status": "ok",
       "check": "texel density",
-      "detail": "3273 texels/m at 2048; target at least 1300"
+      "detail": "3335 texels/m at 2048; target at least 1300"
     },
     {
       "status": "ok",
@@ -89,29 +89,29 @@
     {
       "status": "warn",
       "check": "faces point away from the body",
-      "detail": "3171 faces within 3 cm of the skin face into it; recalculate normals unless they are a deliberate inner rim or two-sided card"
+      "detail": "3278 faces within 3 cm of the skin face into it; recalculate normals unless they are a deliberate inner rim or two-sided card"
     }
   ],
   "metrics": {
-    "vertices": 10385,
-    "faces": 14352,
+    "vertices": 10759,
+    "faces": 14720,
     "bones": 82,
-    "uv_fill_percent": 41.3,
-    "uv_overlap_percent": 97.65,
+    "uv_fill_percent": 45.2,
+    "uv_overlap_percent": 89.29,
     "uv_folded_triangles": 0,
-    "uv_triangles_wound_against_their_side": 300,
-    "texels_per_metre_at_2048": 3273,
-    "triangles": 19856,
-    "edge_length_p95_mm": 10.3,
-    "edges_over_15mm_percent": 1.1,
+    "uv_triangles_wound_against_their_side": 706,
+    "texels_per_metre_at_2048": 3335,
+    "triangles": 20604,
+    "edge_length_p95_mm": 10.2,
+    "edges_over_15mm_percent": 0.9,
     "self_intersecting_faces": 0,
     "body": "HUM_F_NKD_Body_A_Mesh",
     "rest_offset_mm": {
       "p5": 2.3,
-      "median": 3.5,
-      "p95": 8.3
+      "median": 3.6,
+      "p95": 9.3
     },
-    "inward_facing_faces_near_body": 3171
+    "inward_facing_faces_near_body": 3278
   },
   "poses": {},
   "summary": {

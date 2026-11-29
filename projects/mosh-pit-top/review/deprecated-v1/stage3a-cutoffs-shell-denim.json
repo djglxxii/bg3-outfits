@@ -1,0 +1,140 @@
+{
+  "tris": 5920,
+  "verts": 3083,
+  "self_crossings": 0,
+  "hem_right_cm": {
+    "back": 93.4,
+    "outer": 98.4,
+    "front": 96.9,
+    "inner": 94.0,
+    "lowest": 93.3,
+    "highest": 99.3
+  },
+  "leg_drop_min_mm_right": 10.0,
+  "hem_lowered_under_seam_mm_right": 4.4,
+  "hem_bend_right": {
+    "max_deg_per_cm": 15.3,
+    "p90": 6.3,
+    "at": [
+      -0.11,
+      -0.107,
+      0.93
+    ]
+  },
+  "hem_left_cm": {
+    "back": 93.4,
+    "outer": 98.2,
+    "front": 97.3,
+    "inner": 93.9,
+    "lowest": 93.3,
+    "highest": 98.8
+  },
+  "leg_drop_min_mm_left": 10.0,
+  "hem_lowered_under_seam_mm_left": 4.3,
+  "hem_bend_left": {
+    "max_deg_per_cm": 16.1,
+    "p90": 5.8,
+    "at": [
+      0.11,
+      -0.107,
+      0.93
+    ]
+  },
+  "waist_cm": {
+    "front": 108.2,
+    "back": 111.1,
+    "left_side": 112.0,
+    "right_side": 112.0
+  },
+  "crotch_low_cm": 95.3,
+  "skin_offset_mm": {
+    "min": 3.74,
+    "p5": 5.6,
+    "median": 7.9,
+    "p95": 16.1,
+    "max": 25.5,
+    "nearest_at": [
+      -0.083,
+      -0.09,
+      1.102
+    ]
+  },
+  "fit": {
+    "name": "denim",
+    "offsets_mm": [
+      5.0,
+      6.0,
+      7.0,
+      9.0,
+      7.0,
+      25.0
+    ],
+    "fall": {
+      "front": 0.25,
+      "side": 0.2,
+      "back": 3.0,
+      "inner": 5.0
+    }
+  },
+  "hem_off_skin_mm_right": {
+    "back": 7.0,
+    "back_outer": 8.4,
+    "outer": 7.1,
+    "front": 7.3,
+    "inner": 7.0,
+    "max": 16.6
+  },
+  "hem_off_skin_mm_left": {
+    "back": 7.0,
+    "back_outer": 8.4,
+    "outer": 7.1,
+    "front": 7.1,
+    "inner": 7.0,
+    "max": 16.6
+  },
+  "offsets_by_zone_mm": {
+    "front": {
+      "median": 7.4,
+      "p95": 17.0,
+      "max": 21.8,
+      "over6_pct": 88.5,
+      "over10_pct": 27.6
+    },
+    "all": {
+      "median": 7.9,
+      "p95": 16.0,
+      "max": 22.4,
+      "over6_pct": 92.6,
+      "over10_pct": 17.0
+    },
+    "side": {
+      "median": 7.1,
+      "p95": 9.3,
+      "max": 10.8,
+      "over6_pct": 89.5,
+      "over10_pct": 0.9
+    },
+    "back": {
+      "median": 8.7,
+      "p95": 14.2,
+      "max": 22.4,
+      "over6_pct": 95.9,
+      "over10_pct": 11.9
+    }
+  },
+  "leg_gap_to_midline_mm": 1.5,
+  "poke_rounds": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+  ],
+  "fold_rounds": [
+    3,
+    0
+  ]
+}

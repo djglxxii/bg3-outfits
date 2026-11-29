@@ -121,7 +121,8 @@ from it (2026-11-18):
 **A fitted top that bridges** (a tee, a blouse, a jersey dress). Cut one connected shell like the garment, front,
 back and sleeve grids sharing their seam vertices. Start it on the body, then relax it in numpy as a membrane with
 the body as an obstacle and a weak pull toward it (`tools/create_y2k_tee.py`: 8,340 vertices and 900 passes in 40 s, 0
-crossings on the first full run; the approved tee). It could move into meshlib for the next top.
+crossings on the first full run; the approved tee). The fit body and the membrane are in `toplib.py` (`FitBody`, `relax`),
+which the tee and the Sock Hop top call; start the next top from it.
 - **One number sets the fit: the bridging length L** (pull = step/4 × (edge/L)², for a grid of quads). 30 mm
   follows the body, 75 mm spans the cleavage and armpits like a tee, 90 mm hangs straight from bust to hem
   [mine].
@@ -242,7 +243,10 @@ with `ml.lay_strap` (the strap in `tools/create_sock_hop_shoes.py`).
 `ml.slab` stand `LIFT` (0.25 mm) above the highest surface under them, found against `ml.tree_any` of
 what they sit on. `dome(settle_axis=True)` takes its axis from the surface's mean normal under it, so
 it stands upright on a curved panel. Never sink hardware into cloth: the export joins everything into
-one mesh and sunk parts count as self-intersections.
+one mesh and sunk parts count as self-intersections. A disc wider than the cloth under it is flat (a badge over a
+breast: the cloth fell 12.9 mm away under a 7.1 cm badge's sides) takes `ml.badge`: its back is a quadratic fitted to
+the cloth under the whole disc, its curvature scaled by `bend`, with a wall from the cloth to its rim. The user picked
+bend 1 (follow the cloth) over half and flat for the Mosh Pit badge (`tools/create_mosh_pit_pins.py`).
 
 **Cords** (laces, drawstrings, piping, ribbon edges). `ml.tube` along stations on a path over the surface:
 sample the surface densely, put each station on the highest surface under it plus clearance, then settle

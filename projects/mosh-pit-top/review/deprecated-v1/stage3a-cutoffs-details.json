@@ -1,0 +1,115 @@
+{
+ "tidy": {
+  "MP_PocketEdges": {
+   "vertices_dropped": 14,
+   "flat_triangles": 0
+  },
+  "MP_CoinPocket": {
+   "vertices_dropped": 2,
+   "flat_triangles": 0
+  },
+  "MP_Yoke": {
+   "vertices_dropped": 4,
+   "flat_triangles": 0
+  }
+ },
+ "loops": [
+  {
+   "x": -95.5,
+   "view": "front",
+   "from_cm": 104.4,
+   "to_cm": 109.5,
+   "belt_cm": [
+    104.8,
+    109.0
+   ],
+   "over_mm": 6.41,
+   "stations": 40,
+   "lifts": 0,
+   "top": "bent"
+  },
+  {
+   "x": 95.5,
+   "view": "front",
+   "from_cm": 104.4,
+   "to_cm": 109.5,
+   "belt_cm": [
+    104.8,
+    109.0
+   ],
+   "over_mm": 10.21,
+   "stations": 45,
+   "lifts": 0,
+   "top": "bent"
+  },
+  {
+   "x": 0.0,
+   "view": "back",
+   "from_cm": 105.8,
+   "to_cm": 110.7,
+   "belt_cm": [
+    106.3,
+    110.6
+   ],
+   "over_mm": 6.72,
+   "stations": 37,
+   "lifts": 0,
+   "top": "flush"
+  },
+  {
+   "x": -132.5,
+   "view": "back",
+   "from_cm": 106.2,
+   "to_cm": 111.2,
+   "belt_cm": [
+    106.7,
+    111.2
+   ],
+   "over_mm": 7.18,
+   "stations": 40,
+   "lifts": 0,
+   "top": "flush"
+  },
+  {
+   "x": 132.5,
+   "view": "back",
+   "from_cm": 106.2,
+   "to_cm": 111.2,
+   "belt_cm": [
+    106.7,
+    111.2
+   ],
+   "over_mm": 7.17,
+   "stations": 40,
+   "lifts": 0,
+   "top": "flush"
+  }
+ ],
+ "bag_skin_min_mm": {
+  "-1": 2.7,
+  "1": 2.68
+ },
+ "fringe_settle_rounds": {
+  "-1": 1,
+  "1": 2
+ },
+ "fringe_skin_min_mm": {
+  "-1": 1.96,
+  "1": 1.96
+ },
+ "tris": {
+  "MP_PocketEdges": 3684,
+  "MP_CoinPocket": 1418,
+  "MP_Fly": 1585,
+  "MP_Yoke": 1963,
+  "MP_BackPockets": 6953,
+  "MP_Loops": 6444,
+  "MP_PocketBags": 4822,
+  "MP_Fringe": 1232,
+  "MP_Cutoffs": 5960
+ },
+ "tris_total": 34061,
+ "crossings_self": {},
+ "crossings_between": {},
+ "seconds": 22.0
+}

@@ -156,6 +156,13 @@ PANEL_SETS = {
         ("belt and buckle", (0.25, 1, 0.1), (0.02, "{FY}", 1.2025), 0.12, (420, 420), "MATERIAL"),
         ("slider", (0.3, -1, 0.15), (0, "{BY}", 1.2025), 0.09, (420, 420), "MATERIAL"),
     ],
+    # With --textured: the maker's badge on the back keeper (plan §27, 1.0.0.27). The workbench is mirror-handed: flip the
+    # sheet left to right to read it as the game shows it.
+    "badge": [
+        ("keeper", (0, -1, 0.15), (0, "{BY}", 1.2025), 0.075, (640, 640), "MATERIAL"),
+        ("keeper from the side", (0.6, -0.8, 0.2), (0, "{BY}", 1.2025), 0.09, (520, 520), "MATERIAL"),
+        ("back", (0, -1, 0.05), (0, 0, 1.20), 0.40, (520, 520), "MATERIAL"),
+    ],
     # With --textured: the leotard's fabric texture from far to texel-sized close-ups (2026-11-23, the user: "add
     # some texturing to the leotard so it doesn't look like plastic"). The close-ups are about 0.29 mm a pixel.
     "knit": [
@@ -370,7 +377,7 @@ def render_in_blender(o):
     views = [(v[0], v[1], tuple(resolve(c) for c in v[2])) + tuple(v[3:]) for v in views]
     if o.get("select"):
         # --select=<name>[|<name>...]: only the panels whose names contain one of these (a re-render to check one)
-        views = [v for v in views if any(s in v[0] for s in o["select"].split("|"))]
+        views = [v for v in views if any(s.strip() in v[0] for s in o["select"].split("|"))]
     scene = bpy.context.scene
     body = bpy.data.objects["HUM_F_NKD_Body_A_Mesh"]
     skins = [body]                                  # the body, and a head with --head

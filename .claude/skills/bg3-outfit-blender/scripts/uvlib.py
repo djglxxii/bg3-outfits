@@ -122,7 +122,9 @@ def cut_topology(comp, seams):
     on a seam splits into one copy per fan of faces between seams ("wedges")."""
     cs = set(comp)
     wedge, nw = {}, 0
-    for v in {v for f in comp for v in f.verts}:
+    # sorted, so the loops come in the same order on every run (a set of BMesh elements iterates in memory order: the
+    # Sock Hop shoes' cuts moved a few edges between runs before, 2026-11-28)
+    for v in sorted({v for f in comp for v in f.verts}, key=lambda v: v.index):
         fl = [f for f in v.link_faces if f in cs]
         par = {f: f for f in fl}
 
@@ -142,7 +144,7 @@ def cut_topology(comp, seams):
                 roots[r], nw = nw, nw + 1
             wedge[(v, f)] = roots[r]
     n_edges, bnd = 0, []
-    for e in {e for f in comp for e in f.edges}:
+    for e in sorted({e for f in comp for e in f.edges}, key=edge_key):
         lf = [f for f in e.link_faces if f in cs]
         if len(lf) == 2 and e not in seams:
             n_edges += 1
@@ -263,7 +265,7 @@ def ring_cut(ring, dist):
     runs 1.4 mm from the top on average (2.1 at most), the belt's 1.6 mm from the skirt's outside (2.3)
     (tools/uv_sock_hop_dress.py; projects/sock-hop-dress/review/stage5-uv.json, "lengthwise")."""
     best = None
-    for v in {v for e in ring for v in e.verts}:
+    for v in sorted({v for e in ring for v in e.verts}, key=lambda v: v.index):   # ties: the same loop every run
         e = next(x for x in v.link_edges if x not in ring)
         path = grid_loop(v, e)
         d = sum(dist(x.verts[0].co) for x in path) / len(path)
@@ -274,6 +276,125 @@ def ring_cut(ring, dist):
     assert v in path[-1].verts, "the lengthwise loop doesn't close"
     return path, dict(edges=len(path), mean_mm=round(d * 1000, 1), max_mm=round(max(ds) * 1000, 1),
                       at=[round(c, 3) for c in v.co])
+
+
+# --------------------------------------------------------- seams of pieces built left first (footwear)
+# Moved here from the shoe scripts (tools/uv_sock_hop_shoes.py, uv_aerobics_footwear.py, uv_y2k_jeans.py), where each
+# had its own copy. A piece made by meshlib.pair lays out its left faces; the seam costs keep each cut on a real seam.
+
+def split_spec(o, tol=0.003):
+    """nl of a piece built left first and mirrored (meshlib.pair): the faces before the first whose centre is at x <= 0,
+    each matched by the face nl further on, with as many corners and its centre mirrored within tol. Asserts that the whole
+    piece is such a pair. The spec split_faces, unflip, mirror_uvs and uv_report take."""
+    P = o.data.polygons
+    nl = 0
+    while nl < len(P) and P[nl].center.x > 0:
+        nl += 1
+    k = 0
+    while (k < nl and nl + k < len(P) and len(P[k].vertices) == len(P[nl + k].vertices)
+           and (Vector((-P[k].center.x, P[k].center.y, P[k].center.z)) - P[nl + k].center).length < tol):
+        k += 1
+    assert nl and k == nl and 2 * nl == len(P), f"{o.name}: not built left first and mirrored ({nl}, {k})"
+    return nl
+
+
+def seam_cost(co, pen, weight=30):
+    """A cost for dijkstra and disc_cuts: an edge's length times 1 + weight x pen(its far end). co: vertex positions by
+    index; pen(point) -> 0 on the seam line, up to 1 away from it. The weight 30 is Dorothy's (tools/uv_dorothy_boots.py):
+    an edge fully off the line costs 31 times its length."""
+    return lambda v, u: (co[v] - co[u]).length * (1 + weight * pen(co[u]))
+
+
+def line_pen(faces, front=False, z_bin=0.002, width=0.005):
+    """Penalty for leaving the centre back (or with front=True the middle of the front): |x - x of the rearmost (frontmost)
+    vertex at that height| over width, the heights binned by z_bin. For a shoe's heel, a sock, a shaft's back seam."""
+    bins = defaultdict(list)
+    for f in faces:
+        for v in f.verts:
+            bins[int(math.floor(v.co.z / z_bin))].append(v.co)
+    pick = max if front else min
+    edge_x = {k: pick(ps, key=lambda p: p.y).x for k, ps in bins.items()}
+    keys = sorted(edge_x)
+
+    def pen(p):
+        k = int(math.floor(p.z / z_bin))
+        x0 = edge_x[k] if k in edge_x else edge_x[min(keys, key=lambda j: abs(j - k))]
+        return min(1.0, abs(p.x - x0) / width)
+    return pen
+
+
+def point_pen(faces, front=False, width=0.010):
+    """Penalty for leaving the rearmost (frontmost) point of the whole set of faces: its distance over width. For a strip
+    that climbs as it goes round (the Sock Hop shoe's facing follows the top line from the counter down to the throat): at
+    each height its own side is the rearmost, so line_pen would let a short cut fall anywhere (that script's trial 1: the
+    inner side)."""
+    pick = max if front else min
+    p0 = pick((v.co for f in faces for v in f.verts), key=lambda p: p.y).copy()
+    return lambda p: min(1.0, (p - p0).length / width)
+
+
+def group_seams(laid, groups, tag, joined=()):
+    """Edges between faces of different groups (groups: face index -> group), or of different regions (the face attribute
+    tag) not listed in joined as one surface (pairs of region codes)."""
+    laid_set = set(laid)
+    joined = {frozenset(p) for p in joined}
+    out = set()
+    for e in {e for f in laid for e in f.edges}:
+        lf = [f for f in e.link_faces if f in laid_set]
+        if len(lf) == 2 and (groups[lf[0].index] != groups[lf[1].index]
+                             or (lf[0][tag] != lf[1][tag] and frozenset((lf[0][tag], lf[1][tag])) not in joined)):
+            out.add(e)
+    return out
+
+
+def cut_each(laid, seams, co, front=False, by_point=(), weight=30, z_bin=0.002):
+    """Every component of laid (cut along seams) that is still not a disc, opened along its own centre back (or front):
+    disc_cuts per component, so each follows its own line (the Sock Hop sock's ruffle stands 15 mm off the sock it hangs
+    over). by_point = (tag, region codes): components whose first face's region is in them take point_pen, the rest
+    line_pen. Returns (cut edges, components still not discs)."""
+    cuts, odd = set(), []
+    for comp in components(laid, seams):
+        use_point = by_point and comp[0][by_point[0]] in by_point[1]
+        pen = point_pen(comp, front) if use_point else line_pen(comp, front, z_bin)
+        c, o = disc_cuts(comp, seams | cuts, seam_cost(co, pen, weight))
+        cuts |= c
+        odd += o
+    return cuts, odd
+
+
+def cut_x_mm(co, edges):
+    """[min x, max x] in mm of the vertices of edges (co by index), or None: where a cut runs, for a report."""
+    pts = [co[v.index] for e in edges for v in e.verts]
+    return [round(min(p.x for p in pts) * 1000, 1), round(max(p.x for p in pts) * 1000, 1)] if pts else None
+
+
+def sole_ring_cuts(laid, tag, band_codes, span=4):
+    """The side of a sole swept by shoelib.build_sole: its first faces, station by station round the footprint, one per
+    profile span, band_codes[k] the region code of span k (asserted). Returns (side faces, the cut columns at the heel's
+    back and the toe's tip, info). Both columns cut lay the side as two half rings, inner and outer, as the Dorothy,
+    Aerobics, Sock Hop and Mosh Pit soles. span: the profile span whose shared edge places each station along y (one on
+    the wall). The ring's station count comes from band_codes[0]'s faces, a region the caps don't use."""
+    spans = len(band_codes)
+    ring = sum(1 for f in laid if f[tag] == band_codes[0]) // band_codes.count(band_codes[0])
+    for j in range(ring):
+        for k in range(spans):
+            assert laid[j * spans + k][tag] == band_codes[k], "sole face order changed"
+    side = ring * spans
+
+    def column(j):                               # one station column across all spans, between stations j-1 and j
+        out = []
+        for k in range(spans):
+            a, b = laid[((j - 1) % ring) * spans + k], laid[j * spans + k]
+            shared = set(a.edges) & set(b.edges)
+            assert len(shared) == 1, f"sole stations {j - 1}, {j} span {k}: {len(shared)} shared edges"
+            out.append(shared.pop())
+        return out
+    mid_y = [sum((v.co for v in column(j)[span].verts), Vector()).y / 2 for j in range(ring)]
+    j_heel = min(range(ring), key=lambda j: mid_y[j])
+    j_toe = max(range(ring), key=lambda j: mid_y[j])
+    cols = set(column(j_heel)) | set(column(j_toe))
+    return side, cols, dict(ring_stations=ring, side_faces=side, heel_station=j_heel, toe_station=j_toe,
+                            heel_y_mm=round(mid_y[j_heel] * 1000, 1), toe_y_mm=round(mid_y[j_toe] * 1000, 1))
 
 
 def split_faces(n, spec):
@@ -463,6 +584,101 @@ def folded_islands(isl, uvl, grid=256, cells=4):
     return out
 
 
+def unfold_islands(o, faces, grid=1024, rings=3, rounds=4, dart_mm=10.0):
+    """Re-solve the folds inside a piece's islands, before the pack: faces of one island that overlap each other in UV
+    (on a grid of `grid` cells over the island's bounds), with every face within `rings` face rings of them, unwrapped
+    angle-based with the rest of the island pinned. A seam that turns back sharply pinches the faces in the turn: the
+    Mosh Pit glove's side seam folded four face pairs at each of two finger webs, about 40 px each at 2048, too small for
+    folded_islands to see (2026-11-28). Where a fold survives one re-solve the surface there has more angle than a flat
+    sheet takes (a web between fingers is a saddle), and no solve opens it: a dart is cut, a seam of about dart_mm from
+    the island's edge nearest the fold straight into the island (each step to the neighbour farthest from the edge),
+    and the patch solved again. Object mode; faces: the laid face indices. Returns dict(resolved faces, darts, dart
+    edges, pairs_left)."""
+    import bpy
+    bpy.context.view_layer.objects.active = o
+    for x in bpy.context.view_layer.objects:
+        x.select_set(x is o)
+    bpy.ops.object.mode_set(mode="EDIT")
+    out = dict(resolved=0, darts=0, dart_edges=0, pairs_left=0)
+    for k in range(rounds + 1):
+        bm = bmesh.from_edit_mesh(o.data)
+        bm.faces.ensure_lookup_table()
+        uvl = bm.loops.layers.uv.active
+        tris_of = defaultdict(list)
+        for t in bm.calc_loop_triangles():
+            tris_of[t[0].face.index].append(tuple(tuple(lp[uvl].uv) for lp in t))
+        for f in bm.faces:
+            f.select_set(False)
+        left, region = 0, set()
+        for isl in islands(bm, [bm.faces[i] for i in faces], uvl):
+            pts = [p for f in isl for tr in tris_of[f.index] for p in tr]
+            u0, v0 = min(p[0] for p in pts), min(p[1] for p in pts)
+            span = max(max(p[0] for p in pts) - u0, max(p[1] for p in pts) - v0, 1e-12)
+            tris = [(f.index, tuple(((x - u0) / span, (y - v0) / span) for x, y in tr))
+                    for f in isl for tr in tris_of[f.index]]
+            pairs = overlap_raster(tris, grid)[2]
+            left += len(pairs)
+            if not pairs or k == rounds:
+                continue
+            in_isl = set(isl)
+            bad = {bm.faces[i] for pr in pairs for i in pr}
+            ring = set(bad)
+            if k > 0 and dart_mm:                # folded again after a re-solve: a dart
+                inner = lambda e: not e.seam and len(e.link_faces) == 2 and all(g in in_isl for g in e.link_faces)
+                verts = {v for f in isl for v in f.verts}
+                edge_v = [v for v in verts if not all(inner(e) for e in v.link_edges)]
+                dist = {v: 0.0 for v in edge_v}           # each vertex's distance from the island's edge, along edges
+                heap = [(0.0, v.index, v) for v in edge_v]
+                heapq.heapify(heap)
+                while heap:
+                    d, _, v = heapq.heappop(heap)
+                    if d > dist[v]:
+                        continue
+                    for e in v.link_edges:
+                        if inner(e):
+                            u = e.other_vert(v)
+                            nd = d + e.calc_length()
+                            if nd < dist.get(u, INF):
+                                dist[u] = nd
+                                heapq.heappush(heap, (nd, u.index, u))
+                c = sum((f.calc_center_median() for f in bad), Vector()) / len(bad)
+                v = min(edge_v, key=lambda w: (w.co - c).length)
+                walked = 0.0
+                while walked < dart_mm / 1000:
+                    step = max(((e, e.other_vert(v)) for e in v.link_edges if inner(e)),
+                               key=lambda s: dist.get(s[1], 0.0), default=None)
+                    if step is None or dist.get(step[1], 0.0) <= dist.get(v, 0.0):
+                        break
+                    step[0].seam = True
+                    walked += step[0].calc_length()
+                    ring |= set(step[0].link_faces)
+                    out["dart_edges"] += 1
+                    v = step[1]
+                out["darts"] += 1
+            for _ in range(rings):
+                ring |= {g for f in ring for w in f.verts for g in w.link_faces if g in in_isl}
+            free = {w for f in ring for w in f.verts}
+            for f in isl:                        # the whole island solved, all but the folded patch pinned
+                f.select_set(True)
+                for lp in f.loops:
+                    lp[uvl].pin_uv = lp.vert not in free
+            region |= ring
+        out["pairs_left"] = left
+        if not region:
+            break
+        bmesh.update_edit_mesh(o.data)
+        bpy.ops.uv.unwrap(method="ANGLE_BASED", fill_holes=False, correct_aspect=True, margin=0.0, no_flip=True)
+        bm = bmesh.from_edit_mesh(o.data)
+        uvl = bm.loops.layers.uv.active
+        for f in bm.faces:
+            for lp in f.loops:
+                lp[uvl].pin_uv = False
+        bmesh.update_edit_mesh(o.data)
+        out["resolved"] += len(region)
+    bpy.ops.object.mode_set(mode="OBJECT")
+    return out
+
+
 def scale_islands(isl, uvl, groups, density):
     """Scale each island about its UV centre to its group's relative density (density[group]; the
     group is the island's majority over groups[face index]). Pack afterwards with scale=True, so the
@@ -512,30 +728,60 @@ def outline_loops(faces, uvl, digits=7):
     return loops
 
 
-def pack_outlines(objs, laid, pinned, margin, rotate_method="ANY", name="uv_outlines"):
+def pack_outlines(objs, laid, pinned, margin, rotate_method="ANY", name="uv_outlines", units=None):
     """Pack the laid-out islands of several objects into one square through a light stand-in: each island's outline,
     triangulated, is packed by Blender (concave, scaled), and the island follows its outline. Blender's own pack of the
     faces takes minutes per run on dense cloth (the Y2K jeans' two 8,000-face panels: not done after four minutes).
     Object mode. laid: {object name: face indices}; pinned(object, faces) -> True keeps the island's angle (cloth with
-    a grain). Returns dict(islands, outline_triangles, scale, scale_spread, seconds)."""
+    a grain). units(object) -> lists of face indices that move as one rigid unit, packed by their UV bounding box: faces
+    laid out side by side that share no vertices, such as a raised panel's walls laid as a strip (wall_strips). Their
+    faces need not be in laid. An island whose outline crosses itself (its tessellation's area off the island's by over
+    1%) stands in as its own faces. Returns dict(islands, outline_triangles, scale, scale_spread, as_faces, seconds)."""
     import time
     import bmesh
     import bpy
     from mathutils.geometry import tessellate_polygon
     t0 = time.time()
     V, F, keep, pin = [], [], [], []
+    as_faces = 0
     for o in objs:
         bm = bmesh.new()
         bm.from_mesh(o.data)
         bm.faces.ensure_lookup_table()
         uvl = bm.loops.layers.uv.active
-        for faces in islands(bm, [bm.faces[i] for i in laid[o.name]], uvl):
+        in_units = set()
+        for fl in (units(o) if units else ()):
+            in_units |= set(fl)
+            pts = [tuple(lp[uvl].uv) for fi in fl for lp in bm.faces[fi].loops]
+            lo = (min(p[0] for p in pts), min(p[1] for p in pts))
+            hi = (max(p[0] for p in pts), max(p[1] for p in pts))
+            base = len(V)
+            V += [lo, (hi[0], lo[1]), hi, (lo[0], hi[1])]
+            F += [(base, base + 1, base + 2), (base, base + 2, base + 3)]
+            keep.append((o.name, list(fl), base, base + 2))
+            pin += [bool(pinned(o, [bm.faces[i] for i in fl]))] * 2
+        for faces in islands(bm, [bm.faces[i] for i in laid[o.name] if i not in in_units], uvl):
             loops = outline_loops(faces, uvl)
             base = len(V)
             pts = [p for lp in loops for p in lp]
-            V += pts
             tris = tessellate_polygon([[Vector((x, y, 0.0)) for x, y in lp] for lp in loops]) if loops else []
-            tris = [tuple(base + i for i in tr) for tr in tris if len({pts[i] for i in tr}) == 3]
+            tris = [tr for tr in tris if len({pts[i] for i in tr}) == 3]
+            tri_area = sum(abs((pts[b][0] - pts[a][0]) * (pts[c][1] - pts[a][1])
+                               - (pts[c][0] - pts[a][0]) * (pts[b][1] - pts[a][1])) / 2 for a, b, c in tris)
+            area = sum(uv_area(f, uvl) for f in faces)
+            if not tris or abs(tri_area - area) > 0.01 * area:
+                # An outline that crosses itself (a seam's sharp turn pinched in the unwrap: the Mosh Pit glove's
+                # finger webs, 2026-11-28) tessellates into pieces that don't cover the island, and the pieces
+                # packed apart moved the island wrongly. Such an island stands in as its own faces.
+                at, own = {}, []
+                for f in faces:
+                    ids = [at.setdefault((round(lp[uvl].uv.x, 7), round(lp[uvl].uv.y, 7)), len(at)) for lp in f.loops]
+                    own += [(ids[0], ids[i], ids[i + 1]) for i in range(1, len(ids) - 1)]
+                pts = sorted(at, key=at.get)
+                tris = [tr for tr in own if len({pts[i] for i in tr}) == 3]
+                as_faces += 1
+            V += pts
+            tris = [tuple(base + i for i in tr) for tr in tris]
             assert tris, f"{o.name}: an island of {len(faces)} faces has no outline"
             used = sorted({i for tr in tris for i in tr})
             # two far points of the outline, to read the island's move back from
@@ -588,7 +834,80 @@ def pack_outlines(objs, laid, pinned, margin, rotate_method="ANY", name="uv_outl
     bpy.data.meshes.remove(me)
     mid = sorted(scales)[len(scales) // 2]
     return dict(islands=len(keep), outline_triangles=len(F), scale=mid, scale_spread=round(max(scales) / min(scales) - 1, 5),
-                seconds=round(time.time() - t0, 1))
+                as_faces=as_faces, seconds=round(time.time() - t0, 1))
+
+
+def wall_strips(walls, tops, uvl, density, seg_len=0.12, digits=7):
+    """Lay the walls of a raised panel out as straight strips. shoelib's panel stands one quad on each outline edge, each
+    with four vertices of its own (so every edge renders hard): unwrapped, every wall is an island of one quad, and a
+    pocket's outline packs as hundreds of specks. Here the walls are chained along the outline (consecutive walls share
+    their top corners' positions with each other and with the panel, tops), each laid as a trapezoid with its top
+    edge's length along u and its two corners' heights along v, side by side, at `density` UV units per metre, and the
+    chain cut into units of about seg_len metres. Pack each unit as one rigid piece (pack_outlines' units). Each unit
+    is mirrored if needed so its faces wind as the panel's (lay the panel out first). Bmesh in either mode; uvl its UV
+    layer.
+    Returns (units: lists of face indices, info)."""
+    key = lambda co: (round(co.x, digits), round(co.y, digits), round(co.z, digits))      # noqa: E731
+    top_keys = {key(v.co) for f in tops for v in f.verts}
+    corners, ends = {}, defaultdict(list)
+    for f in walls:
+        tv = [lp for lp in f.loops if key(lp.vert.co) in top_keys]
+        assert len(tv) == 2 and len(f.loops) == 4, f"wall {f.index}: {len(tv)} of {len(f.loops)} corners on its panel"
+        c = {}
+        for lp in tv:
+            low = [m for m in (lp.link_loop_next, lp.link_loop_prev) if m not in tv]
+            assert len(low) == 1, f"wall {f.index}: its top corners aren't adjacent"
+            c[key(lp.vert.co)] = (lp, low[0])
+        corners[f] = c
+        for k in c:
+            ends[k].append(f)
+    seen, chains = set(), []
+
+    def walk(f, k_in):
+        chain = []
+        while f is not None:
+            seen.add(f)
+            k_out = next(k for k in corners[f] if k != k_in)
+            chain.append((f, k_in, k_out))
+            nxt = [g for g in ends[k_out] if g not in seen]
+            f, k_in = (nxt[0], k_out) if nxt else (None, None)
+        return chain
+    order = sorted(walls, key=lambda f: f.index)
+    for f in order:                                     # open chains from their free ends first, then closed loops
+        for k in corners[f]:
+            if f not in seen and len(ends[k]) == 1:
+                chains.append(walk(f, k))
+    for f in order:
+        if f not in seen:
+            chains.append(walk(f, next(iter(corners[f]))))
+    units, flipped = [], 0
+    for chain in chains:
+        unit, u = [], 0.0
+        for f, k_in, k_out in chain:
+            if unit and u > seg_len:
+                units.append(unit)
+                unit, u = [], 0.0
+            (t_in, l_in), (t_out, l_out) = corners[f][k_in], corners[f][k_out]
+            length = (t_out.vert.co - t_in.vert.co).length
+            l_in[uvl].uv = Vector((u, 0.0)) * density
+            t_in[uvl].uv = Vector((u, (t_in.vert.co - l_in.vert.co).length)) * density
+            l_out[uvl].uv = Vector((u + length, 0.0)) * density
+            t_out[uvl].uv = Vector((u + length, (t_out.vert.co - l_out.vert.co).length)) * density
+            unit.append(f)
+            u += length
+        if unit:
+            units.append(unit)
+    ref = 1.0 if sum(uv_area(f, uvl, signed=True) for f in tops) >= 0 else -1.0   # the panel's winding, unwrapped first
+    out = []
+    for unit in units:
+        if sum(uv_area(f, uvl, signed=True) for f in unit) * ref < 0:
+            for f in unit:
+                for lp in f.loops:
+                    lp[uvl].uv.x = -lp[uvl].uv.x
+            flipped += 1
+        out.append([f.index for f in unit])
+    wrong = sum(1 for unit in units for f in unit if uv_area(f, uvl, signed=True) * ref <= 0)
+    return out, dict(walls=len(walls), chains=len(chains), units=len(out), mirrored_units=flipped, wound_wrong=wrong)
 
 
 # ------------------------------------------------------------------------------------- flips
@@ -1097,6 +1416,183 @@ def uv_hash(objs, skip=None):
         me.vertices.foreach_get("co", co)
         h.update(co.tobytes())
     return h.hexdigest()
+
+
+# ------------------------------------------------- one item's pieces, built left first, laid out together
+# Stage 5's run as tools/uv_sock_hop_shoes.py did it, so each item's script keeps only its seams (one layout per piece)
+# and its numbers. A run is reproducible since cut_topology sorts what it walks (2026-11-28: before, the Sock Hop shoes'
+# cuts moved a few edges from run to run, and the pack with them), so uv_hash before and after proves a refactor.
+
+def lay_out(objs, laid, layouts, tag_name, density, grain=(), straight_fit=None, info=None, smart_angle=66.0,
+            refold_angle=50.0):
+    """Unwrap each piece's laid faces (laid: name -> face indices) up to the pack, piece by piece in objs' order:
+    - layouts[name](bm, laid faces, co, tag) -> (groups {face index: group}, seam edges, faces to smart-project, info);
+      its info's "straight" lists the region codes (tag_name, a face int attribute) whose quad grids are laid straight,
+      "straight_faces" face indices (an island all in it is laid straight: a facing that shares its region);
+    - every seam cleared, the layout's set, the rest unwrapped MINIMUM_STRETCH, the listed faces smart-projected;
+    - islands that fold over themselves (folded_islands) re-unwrapped angle-based, then smart-projected;
+    - grids of 8 quads or more in a straight region laid straight (straighten, spread; straight_fit(region) -> its fit,
+      "mean" by default);
+    - the pieces in grain oriented (orient_islands), every island scaled to its group's density (scale_islands), islands
+      with faces off 0.6-1.6 of their own density reported ("uneven_islands"), the grain pieces' UVs pinned for the pack.
+    Returns (face_group {name: groups}, info {name: dict}); info starts from the given dict."""
+    import bpy
+    info = {} if info is None else info
+    straight_fit = straight_fit or (lambda region: "mean")
+    face_group = {}
+    for o in objs:
+        oi = info.setdefault(o.name, {})
+        bpy.context.view_layer.objects.active = o
+        o.select_set(True)
+        bpy.ops.object.mode_set(mode="EDIT")
+        me = o.data
+        bm = bmesh.from_edit_mesh(me)
+        bm.faces.ensure_lookup_table()
+        bm.verts.ensure_lookup_table()
+        bm.normal_update()
+        tag = bm.faces.layers.int.get(tag_name)
+        faces_laid = [bm.faces[i] for i in laid[o.name]]
+        laid_set = set(faces_laid)
+        co = {v.index: v.co.copy() for v in bm.verts}
+        for e in bm.edges:
+            e.seam = False
+        groups, seams, smart, li = layouts[o.name](bm, faces_laid, co, tag)
+        straight_tags = set(li.pop("straight", ()))
+        straight_faces = set(li.pop("straight_faces", ()))
+        oi.update(li)
+        for e in seams:
+            e.seam = True
+        oi["seam_edges"] = len(seams)
+        smart_idx = {f.index for f in smart}
+        for f in bm.faces:
+            f.select_set(f in laid_set and f.index not in smart_idx)
+        bmesh.update_edit_mesh(me)
+        if len(smart_idx) < len(faces_laid):
+            bpy.ops.uv.unwrap(method="MINIMUM_STRETCH", fill_holes=False, correct_aspect=True, margin=0.0, iterations=20,
+                              no_flip=True)
+        if smart_idx:
+            bm = bmesh.from_edit_mesh(me)
+            bm.faces.ensure_lookup_table()
+            for f in bm.faces:
+                f.select_set(f.index in smart_idx)
+            bmesh.update_edit_mesh(me)
+            bpy.ops.uv.smart_project(angle_limit=math.radians(smart_angle), margin_method="FRACTION", island_margin=0.0,
+                                     area_weight=0.0, correct_aspect=True, scale_to_bounds=False)
+
+        bm = bmesh.from_edit_mesh(me)
+        bm.faces.ensure_lookup_table()
+        uvl = bm.loops.layers.uv.active
+        tag = bm.faces.layers.int.get(tag_name)
+        faces_laid = [bm.faces[i] for i in laid[o.name]]
+        isl = islands(bm, faces_laid, uvl)
+        for method in ("ANGLE_BASED", "SMART"):     # islands the unwrap folded over themselves
+            folded = [i for i in folded_islands(isl, uvl) if i not in smart_idx]
+            if not folded:
+                break
+            fs = set(folded)
+            for f in bm.faces:
+                f.select_set(f.index in fs)
+            bmesh.update_edit_mesh(me)
+            if method == "SMART":
+                bpy.ops.uv.smart_project(angle_limit=math.radians(refold_angle), margin_method="FRACTION",
+                                         island_margin=0.0, area_weight=0.0, correct_aspect=True, scale_to_bounds=False)
+            else:
+                bpy.ops.uv.unwrap(method="ANGLE_BASED", fill_holes=False, correct_aspect=True, margin=0.0, no_flip=True)
+            bm = bmesh.from_edit_mesh(me)
+            bm.faces.ensure_lookup_table()
+            uvl = bm.loops.layers.uv.active
+            tag = bm.faces.layers.int.get(tag_name)
+            faces_laid = [bm.faces[i] for i in laid[o.name]]
+            isl = islands(bm, faces_laid, uvl)
+            oi[f"reunwrapped_{method.lower()}"] = len(folded)
+        straightened = []
+        for faces in isl:
+            straight = faces[0][tag] in straight_tags or all(f.index in straight_faces for f in faces)
+            if straight and len(faces) >= 8 and all(len(f.verts) == 4 for f in faces):
+                try:
+                    straightened.append(dict(region=faces[0][tag],
+                                             **straighten(faces, uvl, spread=True, fit=straight_fit(faces[0][tag]))))
+                except AssertionError:
+                    straightened.append(dict(not_a_grid=len(faces), region=faces[0][tag]))
+        if straightened:
+            oi["straightened"] = straightened
+        if o.name in grain:
+            oi["oriented"] = orient_islands(isl, uvl)
+        scale_islands(isl, uvl, groups, density)
+        uneven = []                                 # islands with faces off 0.6-1.6 of their own density: how much, where
+        for faces in isl:
+            a3, auv = sum(f.calc_area() for f in faces), sum(uv_area(f, uvl) for f in faces)
+            if a3 <= 0 or auv <= 0:
+                continue
+            d = math.sqrt(auv / a3)
+            rs = [(math.sqrt(uv_area(f, uvl) / f.calc_area()) / d, f) for f in faces if f.calc_area() > 1e-12]
+            if not any(r > 1.6 or r < 0.6 for r, _ in rs):
+                continue
+            off = [f for r, f in rs if r > 1.25 or r < 0.8]
+            c = sum((f.calc_center_median() for f in off), Vector()) / max(1, len(off)) * 1000
+            uneven.append(dict(faces=len(faces), group=groups[faces[0].index], min=round(min(r for r, _ in rs), 2),
+                               max=round(max(r for r, _ in rs), 2),
+                               area_share_off_0_8_to_1_25=round(sum(f.calc_area() for f in off) / a3, 3),
+                               off_faces_centre_mm=[round(x) for x in c]))
+        if uneven:
+            oi["uneven_islands"] = uneven
+        for f in faces_laid:                        # pinned islands keep their angle in the pack
+            for lp in f.loops:
+                lp[uvl].pin_uv = o.name in grain
+        bmesh.update_edit_mesh(me)
+        face_group[o.name] = groups
+        oi["islands"] = len(isl)
+        oi["smart_faces"] = len(smart_idx)
+        bpy.ops.object.mode_set(mode="OBJECT")
+        o.select_set(False)
+        print(f"OUT {o.name}: laid out {len(laid[o.name])} faces, {len(isl)} islands", oi)
+    return face_group, info
+
+
+def pack_item(objs, laid, size, margin_px, rotate_method="ANY", shape_method="CONCAVE"):
+    """Blender's pack of every laid face of objs into one square, margin_px apart at size; pinned islands (lay_out's grain)
+    keep their angle. Unpins everything after."""
+    import bpy
+    for o in objs:
+        o.select_set(True)
+    bpy.context.view_layer.objects.active = objs[0]
+    bpy.ops.object.mode_set(mode="EDIT")
+    for o in objs:
+        bm = bmesh.from_edit_mesh(o.data)
+        bm.faces.ensure_lookup_table()
+        keep = set(laid[o.name])
+        for f in bm.faces:
+            f.select_set(f.index in keep)
+        bmesh.update_edit_mesh(o.data)
+    bpy.ops.uv.pack_islands(udim_source="CLOSEST_UDIM", rotate=True, rotate_method=rotate_method, scale=True,
+                            merge_overlap=False, margin_method="FRACTION", margin=margin_px / size, pin=True,
+                            pin_method="ROTATION", shape_method=shape_method)
+    for o in objs:
+        bm = bmesh.from_edit_mesh(o.data)
+        uvl = bm.loops.layers.uv.active
+        for f in bm.faces:
+            for lp in f.loops:
+                lp[uvl].pin_uv = False
+        bmesh.update_edit_mesh(o.data)
+    bpy.ops.object.mode_set(mode="OBJECT")
+    for o in objs:
+        o.select_set(False)
+
+
+def mirror_item(objs, spec, face_group, group_names, attr_name, info):
+    """After the pack: unflip each piece's exported triangles (both diagonals), copy the left UVs to the right
+    (mirror_uvs), and write each face's group index (group_names' order) to the face attribute attr_name for the texture
+    stage. Records unflip_moves/flipped_after and right_interpolated_faces in info[name]."""
+    for o in objs:
+        moved, left = unflip(o, spec[o.name], both_diagonals=True)
+        if moved or left:
+            info[o.name].update(unflip_moves=moved, flipped_after=left)
+        fb, rg = mirror_uvs(o, spec[o.name], face_group[o.name])
+        info[o.name]["right_interpolated_faces"] = fb
+        me = o.data
+        attr = me.attributes.get(attr_name) or me.attributes.new(attr_name, "INT", "FACE")
+        attr.data.foreach_set("value", [group_names.index(face_group[o.name].get(i) or rg[i])
+                                        for i in range(len(me.polygons))])
 
 
 # ------------------------------------------------------------------------------------- export

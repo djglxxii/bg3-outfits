@@ -6,8 +6,14 @@
       -- outdir=<dir> shots=<pose>:<view>,... [samples=32] [size=700x900] [hide=SH_Skirt,...] [head=1] [free=0] [bare=1] [petticoat=1]
          [checker=64] [albedo=<png>] [textured=<dir>] [denoise=0] [item=SH_DressItem] [mask=185] [two_sided=0]
 
-item: the workbench collection to draw; mask: the body's region codes the item hides (185 Thighs for the dress; the shoes hide
+item: the workbench collection to draw, or several (item=MP_Top,MP_Wraps,MP_Boots for a whole outfit); mask: the body's
+region codes the items hide (185 Thighs for the dress; the shoes hide
 feet 150, shins 36 and knees 15, docs/windows-workflow.md).
+It draws other outfits' workbenches too: the Mosh Pit boots with item=MP_Boots mask=150 head=1
+colour=MP_BootUpper:.04/.04/.045,... (colour=<object>:r/g/b sets a piece's clay colour; grey otherwise);
+atlas=item puts checker=, albedo= or textured= on every piece of item (the Sock Hop pieces otherwise).
+textured_<collection>=<dir> gives one collection's pieces their own stage-6 previews, so a whole outfit is drawn with each
+item's maps (item=MP_Top,MP_Wraps,MP_Boots textured_MP_Top=<top's dir> textured_MP_Wraps=... textured_MP_Boots=...).
 
 Pose: rest, a name from skinlib's standard, body or upper poses, or <loop>-<seconds> (idle, walk, run, sprint: the game's
 HUM_F loops; or one of tools/cloth_cover.py's, such as sneak or sit_ground). View: one of VIEWS below. Every mesh is drawn deformed in numpy with its rest normals turned by the blended bone
@@ -19,7 +25,9 @@ material here is one-sided as the game's are. Clay colours, not the dress's; che
 atlas (tools/texture_sock_hop_dress.py --design); textured=<dir> the stage-6 previews in it (preview_albedo.png with the cut-outs in
 its alpha, cut at 0.5; preview_normal.png; preview_pm.png's metalness and roughness). denoise=0 turns Cycles' denoiser off:
 it smooths a fine knit or pile away, which the game draws (give it more samples). two_sided=1 draws back faces too, as the
-shoes' CHAR_BASE_AlphaTest_2S shader does (the ruffle seen from below, through its holes). Writes <outdir>/<pose>_<view>.png.
+shoes' CHAR_BASE_AlphaTest_2S shader does (the ruffle seen from below, through its holes). view_<name>=dx/dy/dz:bone:ox/oy/oz:height
+adds a view for the run (camera direction, the bone it aims at, an offset from it in m, the frame's height in m).
+Writes <outdir>/<pose>_<view>.png.
 """
 import sys
 from pathlib import Path
@@ -44,7 +52,8 @@ OUT.mkdir(parents=True, exist_ok=True)
 HIDE = set(filter(None, opts.get("hide", "").split(",")))
 W_, H_ = (int(x) for x in opts.get("size", "700x900").split("x"))
 BARE = opts.get("bare") == "1"                 # the bare body, Thighs and all: the baseline for what the body does on its own
-PIECES = [] if BARE else [o.name for o in bpy.data.collections[opts.get("item", "SH_DressItem")].objects if o.name not in HIDE]
+ITEMS = opts.get("item", "SH_DressItem").split(",")
+PIECES = [] if BARE else [o.name for c in ITEMS for o in bpy.data.collections[c].objects if o.name not in HIDE]
 MASK = [int(c) for c in opts.get("mask", "185").split(",")]
 LOOPS = dict(idle="IDLE_Still_Peace_01", walk="LOCO_Walk_F_Peace_01", run="LOCO_Run_F_Peace_01", sprint="LOCO_Sprint_F_Combat_01")
 COLOUR = {"SH_Top": (.80, .45, .55), "SH_Collar": (.85, .85, .86), "SH_CollarFur": (.90, .90, .91), "SH_Belt": (.07, .07, .075), "SH_Buckle": (.20, .20, .21),
@@ -52,13 +61,18 @@ COLOUR = {"SH_Top": (.80, .45, .55), "SH_Collar": (.85, .85, .86), "SH_CollarFur
           "SH_ShoeUpper": (.035, .035, .04), "SH_ShoeSole": (.09, .09, .10), "SH_ShoeStrap": (.03, .03, .035),
           "SH_ShoeBuckle": (.75, .62, .38), "SH_Sock": (.88, .88, .90), "SH_Leg_Skin": (.62, .46, .38),
           "SH_ScarfBand": (.20, .18, .21), "SH_ScarfKnot": (.26, .22, .26), "SH_ScarfEnds": (.20, .18, .21)}
+COLOUR.update({k: tuple(float(x) for x in v.split("/")) for k, v in (e.split(":") for e in opts.get("colour", "").split(",") if e)})
 PETTICOAT, SKIN, HEADSKIN = (.70, .70, .72), (.62, .46, .38), (.62, .46, .38)
 CHECKER = int(opts.get("checker", 0))          # stage 5: cells across the atlas
 ALBEDO = opts.get("albedo")                     # stage 6: a colour atlas (absolute path)
 TEXTURED = Path(opts["textured"]).resolve() if "textured" in opts else None    # stage 6: the composed maps' previews
+TEXTURED_BY = {o.name: Path(v).resolve() for k, v in opts.items() if k.startswith("textured_")   # one collection's own
+               for o in bpy.data.collections[k[len("textured_"):]].objects}
 TWO_SIDED = opts.get("two_sided", "0") == "1"   # the 2S shader's back faces
 ATLAS = {"SH_Top", "SH_Collar", "SH_CollarFur", "SH_Belt", "SH_Buckle", "SH_Skirt", "SH_Bloomers", "SH_ScarfBand", "SH_ScarfKnot", "SH_ScarfEnds",      # the thigh skin keeps the body's UVs
          "SH_ShoeUpper", "SH_ShoeSole", "SH_ShoeStrap", "SH_ShoeBuckle", "SH_Sock"}                    # the shoes' atlas; the leg skin the body's
+if "atlas" in opts:                              # atlas=item: every piece of the drawn item; or a list of pieces
+    ATLAS = set(PIECES) if opts["atlas"] == "item" else set(opts["atlas"].split(","))
 rig = bpy.data.objects["Armature"]
 body = bpy.data.objects["HUM_F_NKD_Body_A_Mesh"]
 BONES = [b.name for b in rig.data.bones]
@@ -76,10 +90,11 @@ def material(c):
         nt = m.node_tree
         b = next(n for n in nt.nodes if n.type == "BSDF_PRINCIPLED")
         surf = b.outputs["BSDF"]
-        if c == "textured":
+        textured = isinstance(c, tuple) and c[0] == "textured"          # ("textured", the previews' folder)
+        if textured:
             def image(name, space):
                 node = nt.nodes.new("ShaderNodeTexImage")
-                node.image = bpy.data.images.load(str(TEXTURED / f"preview_{name}.png"))
+                node.image = bpy.data.images.load(str(c[1] / f"preview_{name}.png"))
                 node.image.colorspace_settings.name = space
                 return node
             alb = image("albedo", "sRGB")
@@ -110,7 +125,7 @@ def material(c):
             nt.links.new(next(n for n in nt.nodes if n.type == "TEX_IMAGE").outputs["Color"], b.inputs["Base Color"])
         else:
             b.inputs["Base Color"].default_value = (*c, 1)
-        if c != "textured":
+        if not textured:
             b.inputs["Roughness"].default_value = .35 if c in (COLOUR["SH_Belt"], COLOUR["SH_Buckle"]) else .25 if c in (
                 COLOUR["SH_ShoeUpper"], COLOUR["SH_ShoeStrap"]) else .7
         out = next(n for n in nt.nodes if n.type == "OUTPUT_MATERIAL")
@@ -162,8 +177,10 @@ def prepare(o):
             colour = HEADSKIN
         elif CHECKER and o.name in ATLAS:
             colour = "checker"
+        elif o.name in TEXTURED_BY:
+            colour = ("textured", TEXTURED_BY[o.name])
         elif TEXTURED and o.name in ATLAS:
-            colour = "textured"
+            colour = ("textured", TEXTURED)
         elif ALBEDO and o.name in ATLAS:
             colour = "albedo"
         elif tags is not None and tags.data[p.index].value == 80:
@@ -264,11 +281,20 @@ VIEWS = dict(full=((.4, .9, .1), ("Root_M",), (0, 0, .15), 1.75), fullback=((.5,
              feet=((.35, .9, .12), ("Ankle_L", "Ankle_R"), (0, 0, .06), .55), feetback=((.35, -.9, .12), ("Ankle_L", "Ankle_R"), (0, 0, .06), .55),
              footl=((1, 0, .05), ("Ankle_L",), (0, .01, .05), .36), footr=((-1, 0, .05), ("Ankle_R",), (0, .01, .05), .36),
              footfl=((.75, .65, .2), ("Ankle_L",), (0, .02, .05), .36), sock=((.8, .55, .12), ("Ankle_L",), (0, 0, .085), .15),
+             # a boot to the knee: the left leg from the sole to above the rim
+             shinl=((1, 0, .05), ("Ankle_L",), (0, .01, .16), .50), shinfl=((.75, .65, .15), ("Ankle_L",), (0, .02, .16), .50),
+             shinr=((-1, 0, .05), ("Ankle_R",), (0, .01, .16), .50), shinback=((.25, -1, .1), ("Ankle_L",), (0, 0, .16), .50),
+             soleup=((.25, .15, -1), ("Ankle_L",), (0, .03, -.03), .40),     # the left sole from below (no floor is drawn)
              # the scarf: round the neck, from the knot's height
              neck=((0, 1, .1), ("Neck_M",), (0, .03, .03), .20), neckl=((1, .05, .1), ("Neck_M",), (0, 0, .03), .20),
              neckfl=((.7, .7, .15), ("Neck_M",), (0, .02, .03), .20), neckbl=((.7, -.7, .15), ("Neck_M",), (0, -.01, .03), .20),
              neckback=((0, -1, .1), ("Neck_M",), (0, -.02, .03), .20), neckbelow=((.25, .8, -.55), ("Neck_M",), (0, .03, .01), .18),
              ends=((1, .2, .05), ("Neck_M",), (0, .06, -.035), .16))     # the knot and ends in profile: their thickness
+# view_<name>=dx/dy/dz:bone:ox/oy/oz:height adds a view for this run (a close-up of a part of another outfit)
+for k_, v_ in opts.items():
+    if k_.startswith("view_"):
+        d_, b_, o_, h_ = v_.split(":")
+        VIEWS[k_[5:]] = (tuple(float(x) for x in d_.split("/")), (b_,), tuple(float(x) for x in o_.split("/")), float(h_))
 for shot in opts["shots"].split(","):
     pose, view = shot.split(":")
     X = mats(pose)

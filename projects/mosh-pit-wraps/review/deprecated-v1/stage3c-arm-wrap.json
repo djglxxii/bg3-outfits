@@ -1,0 +1,128 @@
+{
+  "stage": "3c (left striped wrap)",
+  "span_along_arm_cm": [
+    -15.7,
+    13.0
+  ],
+  "pitch_mm": 40.0,
+  "strip_width_mm": 24.0,
+  "kappa": 4.0,
+  "sections_a_turn": 48,
+  "rows": 6,
+  "phi_inner_deg": 176.1,
+  "phi_front_deg": 86.7,
+  "front_from_top": [
+    [
+      "top turn",
+      10.8,
+      13.0,
+      22.0
+    ],
+    [
+      "ivory",
+      8.8,
+      10.8,
+      20.0
+    ],
+    [
+      "dark",
+      6.79,
+      8.8,
+      20.1
+    ],
+    [
+      "ivory",
+      4.68,
+      6.79,
+      21.0
+    ],
+    [
+      "dark",
+      2.8,
+      4.68,
+      18.8
+    ],
+    [
+      "ivory",
+      0.8,
+      2.8,
+      20.0
+    ],
+    [
+      "dark",
+      -1.2,
+      0.8,
+      20.0
+    ],
+    [
+      "ivory",
+      -3.2,
+      -1.2,
+      20.0
+    ],
+    [
+      "dark",
+      -5.2,
+      -3.2,
+      20.0
+    ],
+    [
+      "ivory",
+      -7.2,
+      -5.2,
+      20.0
+    ],
+    [
+      "dark",
+      -9.2,
+      -7.2,
+      20.0
+    ],
+    [
+      "ivory",
+      -11.2,
+      -9.2,
+      20.0
+    ],
+    [
+      "dark",
+      -13.2,
+      -11.2,
+      20.0
+    ],
+    [
+      "ivory",
+      -15.2,
+      -13.2,
+      20.0
+    ],
+    [
+      "dark",
+      -16.45,
+      -15.55,
+      9.0
+    ]
+  ],
+  "front_counts": {
+    "dark": 7,
+    "ivory": 7,
+    "top": 1
+  },
+  "base_min_gap_mm": 2.0,
+  "top_turn_min_gap_mm": 2.0,
+  "skin_offset_min_mm": 1.63,
+  "vertices_inside_skin": 0,
+  "crossings": {
+    "pieces_self": {
+      "dark": 0,
+      "ivory": 0,
+      "top": 0
+    },
+    "pieces_between": {},
+    "object_self": {
+      "MP_ArmWrap": 0
+    },
+    "with_top_and_wraps": {}
+  },
+  "triangles": 27684
+}

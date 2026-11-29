@@ -38,7 +38,7 @@
   },
   "hardware": {
     "look": "sole",
-    "texels": 28597,
+    "texels": 193364,
     "tone": 0.96,
     "dye": [
       0.9579,
@@ -47,8 +47,26 @@
     ]
   },
   "vinyl": {
-    "texels": 167031,
+    "texels": 331798,
     "inside": 9603
+  },
+  "badge": {
+    "press": 0.17,
+    "rough": 0.14,
+    "darker": 0.4,
+    "pebble": 0.15,
+    "texels": 146924,
+    "face_mm": [
+      59.9,
+      24.8
+    ],
+    "normal": [
+      -0.0,
+      -0.989,
+      0.148
+    ],
+    "letters_texels": 19311,
+    "px_per_mm": 10.0
   },
   "height_steps_without_stitching": {},
   "stitch_texels": 12793,
@@ -62,7 +80,7 @@
     "facing": 3.04,
     "belt": 4.23,
     "buckle": 4.91,
-    "slider": 4.75
+    "slider": 4.4
   },
   "layer_height_mm_p5_p95": {
     "weave": [
@@ -86,15 +104,15 @@
       0.098
     ],
     "pebble": [
-      -0.034,
+      -0.032,
       0.035
     ]
   },
   "colours_solved_from_targets": {
     "Cloth_Primary": [
-      0.8923,
+      0.8925,
       0.0197,
-      0.2623
+      0.2624
     ]
   },
   "belt": {
@@ -113,9 +131,9 @@
       "bm_mean_srgb": 0.938,
       "roughness_mean": 0.649,
       "dye_unclipped": [
-        0.8923,
+        0.8925,
         0.0197,
-        0.2623
+        0.2624
       ],
       "clipped": false
     }
@@ -147,7 +165,7 @@
   "channels": {
     "Cloth_Primary": 1564730,
     "Leather_Primary": 138434,
-    "Leather_Secondary": 28597
+    "Leather_Secondary": 193364
   },
   "undyed_texels": 0,
   "clear_block_px": {

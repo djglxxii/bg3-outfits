@@ -8,11 +8,13 @@
     1,
     0,
     0,
-    24
+    27
   ],
   "projects": [
     "aerobics-leotard",
     "aerobics-footwear",
-    "aerobics-sweatbands"
+    "aerobics-sweatbands",
+    "aerobics-headband",
+    "aerobics-wristbands"
   ]
 }

@@ -10,8 +10,9 @@ the weights:
 
 Then tools/check_aerobics_footwear_poses.py (the pose gate) and tools/render_aerobics_poses.py item=footwear.
 
-Method: references/skinning.md of the bg3-outfit-blender skill, on skinlib. tools/skin_dorothy_boots.py is the
-model; its boots shipped in Derethee. Measured on the workbench's HUM_F body (2026-11-23):
+Method: references/skinning.md of the bg3-outfit-blender skill, on skinlib (sl.FootwearWeights holds the angle
+method). tools/skin_dorothy_boots.py is the model; its boots shipped in Derethee. Measured on the workbench's HUM_F
+body (2026-11-23):
 - bone heads Knee_L (0.0987, -0.0134, 0.5632), Ankle_L (0.0987, -0.0562, 0.0729), Toes_L (0.0987, 0.0647,
   0.0143); the right side mirrors them. In the side view the shin's axis (Ankle head to Knee head) stands 85 deg
   above the forward horizontal.
@@ -97,64 +98,9 @@ if coll != sorted(BY_FUNCTION + FITTED):
     raise SystemExit(f"{COLL} holds {coll}, not this script's pieces")
 
 
-def head(bone):
-    return rig.matrix_world @ rig.data.bones[bone].head_local
-
-
-def side_of(p):
-    return "L" if p.x >= 0 else "R"
-
-
-JOINT = {s: head(f"Ankle_{s}") for s in "LR"}
-SHIN = {s: math.atan2((head(f"Knee_{s}") - JOINT[s]).z, (head(f"Knee_{s}") - JOINT[s]).y) for s in "LR"}
-TOE_FAN = TOES
-TOES = {s: head(f"Toes_{s}") for s in "LR"}
-
-
-def from_shin(p):
-    """Signed side-view angle of p round the ankle joint from the shin's axis, degrees: - in front, + behind."""
-    s = side_of(p)
-    a = math.atan2(p.z - JOINT[s].z, p.y - JOINT[s].y) - SHIN[s]
-    return math.degrees((a + math.pi) % math.tau - math.pi)
-
-
-def leg_share(p):
-    s = side_of(p)
-    d = from_shin(p)
-    lo, hi = FRONT if d <= 0 else BACK
-    t = 1.0 - sl.smooth((abs(d) - lo) / (hi - lo))
-    r = math.hypot(p.y - JOINT[s].y, p.z - JOINT[s].z)
-    if r < CORE:                                     # the angle turns full circle round the axis: ease it out
-        k = sl.smooth(r / CORE)
-        t = k * t + (1.0 - k) * CORE_T
-    return t
-
-
-def toes_share(p):
-    s = side_of(p)
-    dy, dz = p.y - TOES[s].y, p.z - TOES[s].z
-    b = abs(math.degrees(math.atan2(dz, dy)))
-    t = 1.0 - sl.smooth((b - TOE_FAN[0]) / (TOE_FAN[1] - TOE_FAN[0]))
-    r = math.hypot(dy, dz)
-    t *= 1.0 - sl.smooth((r - TOE_REACH[0]) / (TOE_REACH[1] - TOE_REACH[0]))
-    if r < TOE_CORE:
-        k = sl.smooth(r / TOE_CORE)
-        t = k * t + (1.0 - k) * min(1.0, max(0.0, 0.5 + dy / (2 * TOE_CORE)))
-    return t
-
-
-def foot_weights(p):
-    s = side_of(p)
-    t = toes_share(p)
-    return {f"Ankle_{s}": 1.0 - t, f"Toes_{s}": t}
-
-
-def item_weights(p):
-    t = leg_share(p)
-    w = sl.add({}, foot_weights(p), 1.0 - t)
-    if t > 0:
-        sl.add(w, {f"Knee_{side_of(p)}": 1.0}, t)
-    return sl.finish(w)
+FW = sl.FootwearWeights(rig, FRONT, BACK, CORE, CORE_T, TOES, TOE_REACH, TOE_CORE)   # the method, in skinlib
+JOINT, SHIN, TOE_FAN, TOES = FW.joint, FW.shin, FW.toe_fan, FW.toes
+side_of, from_shin, leg_share, item_weights = FW.side, FW.from_shin, FW.leg_share, FW
 
 
 # ------------------------------------------------------------------ the shin's skin under the item, as measured

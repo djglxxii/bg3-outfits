@@ -1,0 +1,11 @@
+[
+ {"z": 126.0, "label": "top hem", "side": "both", "x": [150, 215]},
+ {"z": 114.0, "label": "belt top", "side": "both", "x": [215, 290]},
+ {"z": 110.0, "label": "belt bottom", "side": "both", "x": [215, 290]},
+ {"z": 97.0, "label": "denim side hem", "side": "both", "x": [225, 300]},
+ {"z": 82.2, "label": "band top", "side": "left", "x": [215, 290]},
+ {"z": 79.6, "label": "band bottom", "side": "left", "x": [215, 290]},
+ {"z": 83.6, "label": "X-wrap top", "side": "right", "x": [215, 290]},
+ {"z": 70.6, "label": "X-wrap bottom", "side": "right", "x": [215, 290]},
+ {"z": 41.5, "label": "boot top", "side": "both", "x": [200, 275]}
+]

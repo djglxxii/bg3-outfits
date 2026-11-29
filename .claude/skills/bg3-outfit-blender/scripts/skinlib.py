@@ -19,6 +19,10 @@ heights and ball position are the boots' own choices; everything here is not).
   the bent surface over a set of test poses.
 - `spatial_smooth`: Gaussian-average weights over neighbours so strands that touch or cross (laces,
   fringes) move as one. Don't use it on parts that must hug a surface: they need its weights.
+- `FootwearWeights`: closed footwear weighted by the angle round the ankle joint, with Toes by the angle
+  round the Toes head (the Aerobics sneakers' and the Mosh Pit boots'). `stiff_patch`: the weights round a
+  rigid part blended to one set, so the shell and strap under a buckle on a bending joint don't move
+  against it.
 - `GameNormals`: posed renders with the normals the game draws (rest normals turned by the blended bone
   rotations), for any scene whose meshes the rig deforms.
 - `pose_crossings` with `standard_poses`, `foot_poses`, `body_poses`: the stage-4 gate beyond
@@ -249,6 +253,91 @@ def fit_to_surface(points, surf_verts, surf_tris, surf_weights, samples, mu=0.00
     return weights, round(before * 1000, 2), round(after * 1000, 2)
 
 
+# ------------------------------------------------------------------------------------- closed footwear
+
+class FootwearWeights:
+    """Weights for closed footwear by the angle round the ankle joint (references/skinning.md, "Closed footwear").
+
+    Knee's share t is a function of the side-view angle round the Ankle head, measured from the shin's axis (the
+    Ankle head to the Knee head): 1 up to front[0] degrees in front and 0 from front[1]; behind, the same with back;
+    a smoothstep between. Within core (m) of the joint's axis the angle turns full circle, so t eases to core_t. The
+    rest is the foot's: Ankle, with Toes by the angle round the Toes head from forward (Toes up to toes[0], Ankle
+    from toes[1]), eased to a ramp in y within toe_core and faded out between the toe_reach distances from its
+    head. toes=None leaves the foot on Ankle alone. Each side by the sign of x. The defaults are the Aerobics
+    sneakers' (tools/skin_aerobics_footwear.py), which passed in game."""
+
+    def __init__(self, rig, front=(10.0, 85.0), back=(20.0, 110.0), core=0.030, core_t=0.5, toes=(45.0, 135.0),
+                 toe_reach=(0.10, 0.14), toe_core=0.010):
+        import math
+        self._m = math
+        head = lambda b: rig.matrix_world @ rig.data.bones[b].head_local  # noqa: E731
+        self.front, self.back, self.core, self.core_t = front, back, core, core_t
+        self.toe_fan, self.toe_reach, self.toe_core = toes, toe_reach, toe_core
+        self.joint = {s: head(f"Ankle_{s}") for s in "LR"}
+        self.toes = {s: head(f"Toes_{s}") for s in "LR"}
+        self.shin = {s: math.atan2((head(f"Knee_{s}") - self.joint[s]).z, (head(f"Knee_{s}") - self.joint[s]).y)
+                     for s in "LR"}
+
+    @staticmethod
+    def side(p):
+        return "L" if p.x >= 0 else "R"
+
+    def from_shin(self, p):
+        """Signed side-view angle of p round the ankle joint from the shin's axis, degrees: - in front, + behind."""
+        m, s = self._m, self.side(p)
+        a = m.atan2(p.z - self.joint[s].z, p.y - self.joint[s].y) - self.shin[s]
+        return m.degrees((a + m.pi) % m.tau - m.pi)
+
+    def leg_share(self, p):
+        s = self.side(p)
+        d = self.from_shin(p)
+        lo, hi = self.front if d <= 0 else self.back
+        t = 1.0 - smooth((abs(d) - lo) / (hi - lo))
+        r = self._m.hypot(p.y - self.joint[s].y, p.z - self.joint[s].z)
+        if r < self.core:
+            k = smooth(r / self.core)
+            t = k * t + (1.0 - k) * self.core_t
+        return t
+
+    def toes_share(self, p):
+        if self.toe_fan is None:
+            return 0.0
+        m, s = self._m, self.side(p)
+        dy, dz = p.y - self.toes[s].y, p.z - self.toes[s].z
+        b = abs(m.degrees(m.atan2(dz, dy)))
+        t = 1.0 - smooth((b - self.toe_fan[0]) / (self.toe_fan[1] - self.toe_fan[0]))
+        r = m.hypot(dy, dz)
+        t *= 1.0 - smooth((r - self.toe_reach[0]) / (self.toe_reach[1] - self.toe_reach[0]))
+        if r < self.toe_core:
+            k = smooth(r / self.toe_core)
+            t = k * t + (1.0 - k) * min(1.0, max(0.0, 0.5 + dy / (2 * self.toe_core)))
+        return t
+
+    def foot(self, p):
+        s, t = self.side(p), self.toes_share(p)
+        return {f"Ankle_{s}": 1.0 - t, f"Toes_{s}": t}
+
+    def __call__(self, p):
+        """The finished weights at p: the leg's share on Knee, the rest on the foot."""
+        t = self.leg_share(p)
+        w = add({}, self.foot(p), 1.0 - t)
+        if t > 0:
+            add(w, {f"Knee_{self.side(p)}": 1.0}, t)
+        return finish(w)
+
+
+def stiff_patch(points, weights, centre, centre_weights, r_in, r_out):
+    """Weights blended to centre_weights round a rigid part: all of them within r_in (m) of centre, none from
+    r_out, a smoothstep between. A rigid buckle on a strap that bends can't follow it, so the leather under it is
+    stiffened instead: give the shell, the strap over it and the buckle the same patch, and nothing under the
+    buckle moves against it (the Mosh Pit boots' lowest buckle, on the ankle bone)."""
+    out = []
+    for p, w in zip(points, weights):
+        k = smooth(((p - centre).length - r_in) / (r_out - r_in))
+        out.append(w if k >= 1.0 else finish(add(add({}, centre_weights, 1.0 - k), w, k)))
+    return out
+
+
 # ------------------------------------------------------------------------------------- skinning in numpy
 # Posing many dense pieces through Blender's modifiers is slow (anim_poses.apply updates the scene once per bone).
 # These deform the rest positions directly: the same linear blend skinning as the game's.
@@ -463,6 +552,24 @@ def wrist_poses(rig, twist_share=0.5):
     }
 
 
+def hand_poses(rig):
+    """A half and a full fist on both hands, for gloves and anything over the fingers (first used on the Mosh Pit glove,
+    2026-11-28): each finger's three joints curled about the hand's flexion axis (hand_frame), 30/40/25 and 50/60/40
+    degrees, the thumb's last two 15/20 and 25/30 about its own. Angles chosen here; the game's loops say what it does."""
+    out = {}
+    for name, (a1, a2, a3, t2, t3) in (("fist-half", (30, 40, 25, 15, 20)), ("fist", (50, 60, 40, 25, 30))):
+        moves = []
+        for s in "LR":
+            F = hand_frame(rig, s)
+            flex = F["forearm"].cross(F["palm"]).normalized()
+            thumb = F["palm"].cross(F["radial"]).normalized()
+            for f in ("Index", "Middle", "Ring", "Pinky"):
+                moves += [(f"{f}Finger1_{s}", flex, a1), (f"{f}Finger2_{s}", flex, a2), (f"{f}Finger3_{s}", flex, a3)]
+            moves += [(f"ThumbFinger2_{s}", thumb, t2), (f"ThumbFinger3_{s}", thumb, t3)]
+        out[name] = moves
+    return out
+
+
 def body_poses(rig):
     """Wider torso, arm and leg poses for clothes: the arm, spine and leg moves the Dorothy clothes were
     checked in (docs/outfit-art-workflow.md, "Skinning layered clothes"), plus crouch and kneel. The
@@ -617,3 +724,115 @@ def spatial_smooth(points, weights, sigma):
             tot += g
         out.append(finish({b: x / tot for b, x in acc.items()}))
     return out
+
+
+def fitted_top_weights(obj, body, tag_attr, panel_tags, sleeve_tags=(), panel_arm=0.65, sleeve_arm=0.15,
+                       armhole_mix=0.030, smooth_n=2, pit_n=4, pit_r=0.030, pit_at=(0.150, -0.028, 1.396),
+                       hang_n=40, hang_ramp=(0.006, 0.012), hang_below=1.40, free_z=1.43, min_z=1.18,
+                       sleeve_max_x=0.34, arm=("Shoulder", "Elbow"), trims="vertex"):
+    """Weights for a close top lying on the torso (a tee, a crop top, a fitted bodice): references/skinning.md,
+    "Sleeved tops". Returns one finished dict per vertex of obj; the faces tagged panel_tags and sleeve_tags (INT face
+    attribute tag_attr) are the shell, every other face (rims, facings, beads) a trim that takes its nearest shell
+    vertex's weights, so an edge moves as one.
+    - The panels read skin the arm bones move by less than panel_arm, the sleeves skin they move by more than
+      sleeve_arm (and nearer the centre than sleeve_max_x); above free_z both read any skin, and nothing below min_z.
+      Round the armhole, where they share vertices, the two mix over armhole_mix from it.
+    - Averaged over the mesh's edges: smooth_n passes everywhere (the body's facets), pit_n more in the armpit (a
+      Gaussian of radius pit_r round pit_at, mirrored), hang_n more where the cloth stands off the skin (hang_ramp,
+      below hang_below: under the bust, where the nearest skin can jump).
+    trims="surface" gives each trim vertex the shell's weights at its nearest point on the shell's faces, blended over
+    the triangle, instead of the nearest shell vertex's ("vertex", the tee's): the Mosh Pit crop top's armhole facing,
+    9 mm deep, crossed its back panel by 2-3 mm under the arm in idle and walk on the nearest vertex's weights.
+    The defaults are the Y2K tee's, which passed in game (tools/skin_y2k_tee.py)."""
+    BW, BV = vertex_weights(body), world_verts(body)
+
+    def share(i, bones):
+        return sum(x for b, x in BW[i].items() if b.startswith(bones))
+
+    def arm_share(tri):
+        return max(share(i, arm) for i in tri.vertices)
+
+    PANEL = SkinSource(body, lambda t, c: (arm_share(t) < panel_arm or c.z > free_z) and c.z > min_z, BW, BV)
+    SLEEVE = (SkinSource(body, lambda t, c: (min(share(i, arm) for i in t.vertices) > sleeve_arm or c.z > free_z)
+                         and c.z > min_z and abs(c.x) < sleeve_max_x, BW, BV) if sleeve_tags else None)
+    V = world_verts(obj)
+    P = np.array([v[:] for v in V])
+    tags = np.zeros(len(obj.data.polygons), int)
+    obj.data.attributes[tag_attr].data.foreach_get("value", tags)
+    of = [set() for _ in V]
+    for p, t in zip(obj.data.polygons, tags):
+        for i in p.vertices:
+            of[i].add(int(t))
+    shell = np.array([bool(s & (set(panel_tags) | set(sleeve_tags))) for s in of])
+    sleeve = np.array([bool(s & set(sleeve_tags)) for s in of])
+    panel = np.array([bool(s & set(panel_tags)) for s in of])
+    ring = sleeve & panel
+    kd = None
+    if ring.any():
+        kd = KDTree(int(ring.sum()))
+        for i in np.flatnonzero(ring):
+            kd.insert(V[i], int(i))
+        kd.balance()
+    BONES = sorted({b for w in BW for b in w})
+    W = np.zeros((len(V), len(BONES)))
+    ix = {b: k for k, b in enumerate(BONES)}
+
+    def put(i, w, k):
+        for b, x in w.items():
+            W[i, ix[b]] += x * k
+
+    far = np.zeros(len(V))
+    for i in np.flatnonzero(shell):
+        if kd is not None:
+            d = kd.find(V[i])[2]
+            t = 0.0 if ring[i] else min(1.0, d / armhole_mix)
+            t = t * t * (3 - 2 * t)
+            s = 0.5 + 0.5 * t if sleeve[i] else 0.5 - 0.5 * t        # the sleeve's share
+        else:
+            s = 0.0
+        if s < 1:
+            put(i, PANEL.weights_at(V[i]), 1 - s)
+        if s > 0:
+            put(i, SLEEVE.weights_at(V[i]), s)
+        far[i] = (min(PANEL.tree.find_nearest(V[i])[3], SLEEVE.tree.find_nearest(V[i])[3]) if SLEEVE
+                  else PANEL.tree.find_nearest(V[i])[3])
+    W /= np.maximum(W.sum(1, keepdims=True), 1e-9)
+
+    E = np.array([e.vertices[:] for e in obj.data.edges])
+    E = E[shell[E[:, 0]] & shell[E[:, 1]]]
+    deg = np.zeros(len(V))
+    np.add.at(deg, E[:, 0], 1)
+    np.add.at(deg, E[:, 1], 1)
+
+    def smooth_(W, n, zone):
+        for _ in range(n):
+            S = np.zeros_like(W)
+            np.add.at(S, E[:, 0], W[E[:, 1]])
+            np.add.at(S, E[:, 1], W[E[:, 0]])
+            W = W + 0.5 * (S / np.maximum(deg, 1)[:, None] - W) * zone[:, None]
+        return W
+
+    U = np.array(pit_at)
+    Q = np.abs(P) * [1, 0, 0] + P * [0, 1, 1]
+    pit = np.exp(-(np.linalg.norm(Q - U, axis=1) / pit_r) ** 4)
+    hang = np.clip((far - hang_ramp[0]) / (hang_ramp[1] - hang_ramp[0]), 0, 1) * (P[:, 2] < hang_below)
+    W = smooth_(W, smooth_n, np.where(shell, 1.0, 0.0))
+    W = smooth_(W, pit_n, pit * shell)
+    W = smooth_(W, hang_n, hang * shell)
+    if trims == "surface":
+        shell_tags = set(panel_tags) | set(sleeve_tags)
+        tag_of = obj.data.attributes[tag_attr].data
+        ws = [{BONES[k]: float(x) for k, x in enumerate(row) if x > 0} for row in W]
+        src = SkinSource(obj, keep=lambda t, c: tag_of[t.polygon_index].value in shell_tags, weights=ws, verts=V)
+        for i in np.flatnonzero(~shell):
+            W[i] = 0.0
+            for b, x in src.weights_at(V[i]).items():
+                W[i, ix[b]] = x
+    else:
+        ks = KDTree(int(shell.sum()))
+        for i in np.flatnonzero(shell):
+            ks.insert(V[i], int(i))
+        ks.balance()
+        for i in np.flatnonzero(~shell):
+            W[i] = W[ks.find(V[i])[1]]
+    return [finish({BONES[k]: float(x) for k, x in enumerate(row) if x > 0}) for row in W]

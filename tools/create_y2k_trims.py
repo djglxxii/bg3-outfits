@@ -185,127 +185,15 @@ wall_strip(tab, [r[-1] for r in low], [r[-1] for r in top], TAGS["tab"], Vector(
 make("Y2K_WaistTab", tab, mirror=False)
 
 # ================================================================================ panels cut out of the shell's own faces
-T0, OWN0 = ml.tree_any(V0, F0)
-TRI0, _ = ml.any_tris(F0)
+SHELL0 = sl.ShellPanels(V0, F0, VN0)                               # the plain half's faces and normals
+T0 = SHELL0.tree
+normal_at, onto = SHELL0.normal_at, SHELL0.onto
 
 
-def normal_at(p):
-    loc, _, k, _ = T0.find_nearest(p)
-    a, b, c = TRI0[k]
-    A, B, C = V0[a], V0[b], V0[c]
-    v0, v1, v2 = B - A, C - A, loc - A
-    d00, d01, d11, d20, d21 = v0.dot(v0), v0.dot(v1), v1.dot(v1), v2.dot(v0), v2.dot(v1)
-    den = d00 * d11 - d01 * d01
-    if abs(den) < 1e-18:
-        return VN0[a]
-    w1, w2 = (d11 * d20 - d01 * d21) / den, (d00 * d21 - d01 * d20) / den
-    n = VN0[a] * (1 - w1 - w2) + VN0[b] * w1 + VN0[c] * w2
-    if abs(p.x) < 1e-6:
-        n.x = 0.0
-    return n.normalized()
-
-
-def subdivide(vs, fs):
-    vs = list(vs)
-    mid, out = {}, []
-
-    def m(a, b):
-        key = (min(a, b), max(a, b))
-        if key not in mid:
-            mid[key] = len(vs)
-            vs.append((vs[a] + vs[b]) / 2)
-        return mid[key]
-    for f in fs:
-        c = len(vs)
-        vs.append(sum((vs[i] for i in f), Vector()) / len(f))
-        for k in range(len(f)):
-            a, b, z = f[k], f[(k + 1) % len(f)], f[k - 1]
-            out.append((a, m(a, b), c, m(z, a)))
-    return vs, out
-
-
-def onto(p, g):
-    """p moved along the shell onto the field's zero line."""
-    for _ in range(2):
-        n = normal_at(p)
-        a = n.orthogonal().normalized()
-        b = n.cross(a)
-        e = 0.4 * MM
-        grad = a * ((g(p + a * e) - g(p - a * e)) / (2 * e)) + b * ((g(p + b * e) - g(p - b * e)) / (2 * e))
-        if grad.length < 0.2:
-            return p
-        p = p - grad * (g(p) / grad.length_squared)
-    return p
-
-
-def quads(f, P):
-    """An n-gon cut into quads and triangles at its flattest diagonals, so that the mirrored copy splits the same way."""
-    out = []
-    f = list(f)
-    while len(f) > 4:
-        best = None
-        for k in range(len(f)):
-            a, b, c = (P[f[(k + i) % len(f)]] for i in range(3))
-            u, v = (a - b).normalized(), (c - b).normalized()
-            area = (a - b).cross(c - b).length
-            if area > 1e-9 and (best is None or u.dot(v) < best[0]):
-                best = (u.dot(v), k)
-        k = best[1]
-        # the corner's neighbour: take a quad that swallows the flattest corner
-        n = len(f)
-        q = [f[(k - 1) % n], f[k], f[(k + 1) % n], f[(k + 2) % n]]
-        out.append(tuple(q))
-        f = [f[i] for i in range(n) if i not in (k, (k + 1) % n)]
-    return out + [tuple(f)]
-
-
-def panel(gs, near, height, tag, tag_wall, subdiv=1, lift=LIFT):
-    """The part of the shell inside every field of gs (<= 0), laid `lift` + height(p) over it, with walls down to lift.
-    Cutting one field after another keeps the corners where two of them meet sharp."""
-    fs = [f for f in F0 if any(near(V0[i]) for i in f)]
-    used = sorted({i for f in fs for i in f})
-    re = {i: k for k, i in enumerate(used)}
-    vs, fs = [V0[i].copy() for i in used], [tuple(re[i] for i in f) for f in fs]
-    for _ in range(subdiv):
-        vs, fs = subdivide(vs, fs)
-    for g in gs:
-        vs, fs, _, ins = sl.split_field(vs, fs, [0] * len(fs), g)
-        fs = [f for f, i in zip(fs, ins) if i]
-    keep = fs
-    used = sorted({i for f in keep for i in f})
-    re = {i: k for k, i in enumerate(used)}
-    P = [vs[i].copy() for i in used]
-    count = {}
-    for f in keep:
-        for a, b in zip(f, f[1:] + f[:1]):
-            count[(min(a, b), max(a, b))] = count.get((min(a, b), max(a, b)), 0) + 1
-    for i in {i for e, n in count.items() if n == 1 for i in e}:     # the cut's small snaps, put back on the line
-        p = P[re[i]]
-        if abs(p.x) > 1e-6:
-            for _ in range(2):
-                for g in gs:
-                    if abs(g(p)) < 0.9 * MM:
-                        p = onto(p, g)
-            P[re[i]] = p
-    N = [normal_at(p) for p in P]
-    top = [p + n * (lift + height(p)) for p, n in zip(P, N)]
-    low = [p + n * lift for p, n in zip(P, N)]
-    keep = [tuple(re[i] for i in f) for f in keep]
-    keep = [q for f in keep for q in quads(f, top)]
-    part = ml.Part()
-    part.add(top, keep, [tag] * len(keep))
-    edges = {}
-    for fi, f in enumerate(keep):
-        for a, b in zip(f, f[1:] + f[:1]):
-            edges.setdefault((min(a, b), max(a, b)), []).append((fi, a, b))
-    for (_, _), l in edges.items():
-        if len(l) == 1:
-            fi, a, b = l[0]
-            cen = sum((top[i] for i in keep[fi]), Vector()) / len(keep[fi])
-            base = part.add([low[a], low[b], top[b], top[a]], [], [])
-            part.faces.append(ml.orient(part.verts, (base, base + 1, base + 2, base + 3), (top[a] + top[b]) / 2 - cen))
-            part.tags.append(tag_wall)
-    return part
+def panel(*a, **k):
+    """Y2K's trims shipped with their panels on the shell's flat faces and their short outline edges kept (phong 0,
+    min_edge 0): rebuilt, the panels stay as released."""
+    return SHELL0.panel(*a, phong=0.0, min_edge=0.0, **k)
 
 
 def rounded(poly, r):
@@ -664,29 +552,6 @@ LOOP_W, LOOP_T = 12 * MM, 1.8 * MM
 LOOP_PATH = ((0.2, 2.9), (1.6, 3.0), (5, 3.8), (12, 4.5), (22, 4.6), (30, 4.0), (35, 3.1), (40, 1.9), (45.5, 1.45))
 
 
-def round_strap(path, side, w, t):
-    """A folded strip with rounded edges along path [(centre, out normal)]: (verts, faces), ends capped."""
-    half, th, sec = w / 2, t / 2, []
-    for cx, cy, a0 in ((half - th * 0.8, 1, 90), (half - th * 0.8, -1, 0), (-half + th * 0.8, -1, -90), (-half + th * 0.8, 1, -180)):
-        for k in range(4):
-            a = math.radians(a0 - 30 * k)
-            sec.append((cx + math.cos(a) * th * 0.8, cy * th * 0.2 + math.sin(a) * th * 0.8))
-    m, V, F = len(sec), [], []
-    for c, nrm in path:
-        V += [c + side * x + nrm * y for x, y in sec]
-    for s in range(len(path) - 1):
-        for k in range(m):
-            F.append((s * m + k, s * m + (k + 1) % m, (s + 1) * m + (k + 1) % m, (s + 1) * m + k))
-    if ml.newell(V, list(F[m // 8])).dot(sum((V[i] for i in F[m // 8]), Vector()) / 4 - (path[0][0] + path[1][0]) / 2) < 0:
-        F = [tuple(reversed(f)) for f in F]
-    for s, o in ((0, 1), (len(path) - 1, len(path) - 2)):
-        q = [s * m + k for k in range(m)]
-        if ml.newell(V, q).dot(path[s][0] - path[o][0]) < 0:
-            q.reverse()
-        F += [tuple(q[a] for a in (0, b, b + 1)) for b in range(1, m - 1)]
-    return V, F
-
-
 SHELL_T, _ = ml.tree_any(G["V"], G["F"])                          # with the raised pocket mouths
 
 
@@ -714,16 +579,10 @@ def loop(c, centre=False):
         q, _ = band_point(c, d + 0.002, o)
         dn = (q - p).normalized()
         path.append((p, (dn * nd + n * no).normalized()))
-    for rounds in range(30):
-        V, F = ml.box_strap(path, side, LOOP_W + 0.6 * MM, LOOP_T + 0.5 * MM)       # with 0.25 mm of room all round
-        t, owner = ml.tree_any(V, F)
-        bad = {owner[i] for tr in (SHELL_T, BAND_T_TREE, TAB_TREE) for i, _ in t.overlap(tr)}
-        if not bad:
-            break
-        st = {min(fi // 4, len(path) - 1) for fi in bad} | {min(fi // 4 + 1, len(path) - 1) for fi in bad}      # the check's plain box
-        path = [(p + n * 0.15 * MM, n) if k in st else (p, n) for k, (p, n) in enumerate(path)]
+    path, rounds, bad = ml.settle_box_strap([(p, n, 0.0) for p, n in path], side, LOOP_W, LOOP_T,
+                                            (SHELL_T, BAND_T_TREE, TAB_TREE), rounds=29)   # 0.25 mm of room all round
     assert not bad, ("loop still cuts", c, bad)
-    V, F = round_strap(path, side, LOOP_W, LOOP_T)
+    V, F = ml.round_strap(path, side, LOOP_W, LOOP_T)
     part = ml.Part()
     part.add(V, F, [TAGS["loop"]] * len(F))
     return part, rounds

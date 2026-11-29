@@ -51,6 +51,12 @@ This file has two parts:
 - **Number bodies as the character creator does:** Body Type 1 feminine, 2 masculine, 3 strong feminine, 4 strong
   masculine.
 - **Don't explain a joke the art makes.** Name what the item is and leave the rest for players to find.
+- **Mix and match.** Every listing's "Good to know" points to the user's Camp Clothes Tailor on Nexus Mods
+  (`https://www.nexusmods.com/baldursgate3/mods/25968`) for wearing a piece in another slot, and to transmog mods
+  as the alternative (the user, 2026-11-29: "going forward, add this to the mod.io description template"). The
+  bullet is fixed text. It says the outfit needs neither and that the Tailor needs BG3 Script Extender, because
+  "Requirements" promises no Script Extender. The Tailor is on Nexus, so it can't be a mod.io dependency; the
+  Sock Hop page predates the bullet.
 - **Tooltips are separate.** An item's tooltip says only what it is; the bodies and the slot go here and in the summary.
 - **Read every description against the item as it ships:** the default dye's colours, the materials as the last in-game
   fix left them, the item list in the bag and the summary.
@@ -125,6 +131,7 @@ What the in-game Mod Manager shows, from `meta.lsx`. `bundle.json`'s `descriptio
 
 - {{SLOT_BULLET}}
 - {{EXTRA_BULLETS}}
+- **Want to mix and match?** My [Camp Clothes Tailor](https://www.nexusmods.com/baldursgate3/mods/25968) copies a piece's look onto a new item for another slot, so you can wear camp clothes in the armour slot, for example. Or use your favourite transmog mod. The {{MOD_TITLE}} needs neither, but the Tailor needs BG3 Script Extender.
 - **Dye them as you like.** Every piece takes the game's dyes.
 - **Fitted for {{BODIES}}.** Other races and body types wear {{OTHERS_WEAR}} instead.
 - **Existing saves work.** The {{CONTAINER_NAME}} turns up in the Tutorial Chest of a game already under way, too. For easy access to that chest once you've left the Nautiloid, try my [Tutorial Chest: Camped Out](https://mod.io/g/baldursgate3/m/tutorial-chest-camped-out), which keeps a copy of it in your camp's Traveller's Chest. Take the {{CONTAINER_SHORT}} out of it, because that chest clears whatever is left inside each time you load. It's optional: the {{MOD_TITLE}} doesn't need it.

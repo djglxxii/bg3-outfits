@@ -1,0 +1,65 @@
+[
+ {
+  "z": 126.0,
+  "label": "top hem",
+  "side": "both",
+  "x": [
+   240,
+   300
+  ]
+ },
+ {
+  "z": 113.5,
+  "label": "belt top",
+  "side": "both",
+  "x": [
+   240,
+   300
+  ]
+ },
+ {
+  "z": 109.5,
+  "label": "belt bottom",
+  "side": "both",
+  "x": [
+   240,
+   300
+  ]
+ },
+ {
+  "z": 98.5,
+  "label": "denim hem at the side seam",
+  "side": "both",
+  "x": [
+   240,
+   300
+  ]
+ },
+ {
+  "z": 41.5,
+  "label": "boot top",
+  "side": "both",
+  "x": [
+   240,
+   300
+  ]
+ },
+ {
+  "z": 86.0,
+  "label": "X-wrap top",
+  "side": "both",
+  "x": [
+   240,
+   300
+  ]
+ },
+ {
+  "z": 71.5,
+  "label": "X-wrap bottom",
+  "side": "both",
+  "x": [
+   240,
+   300
+  ]
+ }
+]

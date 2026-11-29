@@ -1,0 +1,13 @@
+{
+  "delivery": "container",
+  "name": "Mosh Pit Test Bag",
+  "description": "Open this bag to find the crop top and cutoffs, the wraps and glove, and the boots.",
+  "template_uuid": "c63bcb00-8a17-4965-9ce3-65b3e15ed7b0",
+  "display_handle": "h2aea6743gaf29g4700g9e39g18e13e3e0eb8",
+  "description_handle": "h91bcf0eeg374fg450bg90c3g875e496636d7",
+  "items": [
+    "ARM_MoshPitTop",
+    "ARM_MoshPitWraps",
+    "ARM_MoshPitBoots"
+  ]
+}

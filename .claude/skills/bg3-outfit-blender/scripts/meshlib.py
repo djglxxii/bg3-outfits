@@ -160,6 +160,519 @@ def stadium(width, thick, rows, arc=4):
     return pts
 
 
+# ------------------------------------------------------------------------------------- bands round a limb
+# A band round a limb or a head is a radius field r(phi, t): phi round an axis, t along it. The skin's radius is
+# ray cast from the axis, lifted by the gap, smoothed without ever dropping below that floor (`fit_above`), and a
+# stadium cross-section is swept round it. From create_aerobics_sweatbands.py (headband, wristbands); used again
+# by create_mosh_pit_wraps.py (thigh tapes, a crossed wrap of two passes, the forearm strap).
+
+def fill_periodic(field):
+    """Fill NaNs along axis 0 (round the band) by periodic interpolation, column by column."""
+    n = field.shape[0]
+    for j in range(field.shape[1]):
+        col = field[:, j]
+        good = ~np.isnan(col)
+        field[:, j] = np.interp(np.arange(n), np.flatnonzero(good), col[good], period=n)
+    return field
+
+
+def smooth2d(f, k_round=2, k_across=1):
+    """Box smoothing, periodic round the band (axis 0), clamped across it (axis 1)."""
+    g = f.copy()
+    for _ in range(k_round):
+        g = (np.roll(g, 1, 0) + g + np.roll(g, -1, 0)) / 3
+    for _ in range(k_across):
+        h = g.copy()
+        h[:, 1:-1] = (g[:, :-2] + g[:, 1:-1] + g[:, 2:]) / 3
+        g = h
+    return g
+
+
+def fit_above(floor, passes=12):
+    """A smooth field that stays on or above `floor`: smooth, lift back to the floor, repeat; end on the floor.
+    A plain smoothed field undershoots bulges (the Aerobics test headband came within 0.08 mm of a head)."""
+    f = floor.copy()
+    for _ in range(passes):
+        f = np.maximum(smooth2d(f), floor)
+    return f
+
+
+def loop_lengths(pts):
+    """Cumulative arc length round a closed polyline, the closing segment included (len(pts) + 1 values)."""
+    P = np.array([tuple(p) for p in pts], float)
+    seg = np.linalg.norm(np.roll(P, -1, 0) - P, axis=1)
+    return np.r_[0, np.cumsum(seg)]
+
+
+def ring_part(grid, tag=0):
+    """A closed torus-like Part from grid[i][j] (i round the band, j round the cross-section), faces i-major:
+    face i * nj + j has corners (i, j), (i + 1, j), (i + 1, j + 1), (i, j + 1)."""
+    ni, nj = len(grid), len(grid[0])
+    part = Part()
+    verts = [Vector(p) for row in grid for p in row]
+    faces = [(i * nj + j, ((i + 1) % ni) * nj + j, ((i + 1) % ni) * nj + (j + 1) % nj, i * nj + (j + 1) % nj)
+             for i in range(ni) for j in range(nj)]
+    part.add(verts, faces, [tag] * len(faces))
+    return part
+
+
+def strip_part(grid, tag=0, caps=True):
+    """An open strip from grid[i][j]: i along it (not closed), j round its cross-section (closed, as `stadium`'s), faces
+    i-major as `ring_part`'s; each end closed by a fan to its section's centre when `caps` (a strap's tail, a strip's
+    tucked end). Run `outward` on the result."""
+    ni, nj = len(grid), len(grid[0])
+    part = Part()
+    verts = [Vector(p) for row in grid for p in row]
+    faces = [(i * nj + j, (i + 1) * nj + j, (i + 1) * nj + (j + 1) % nj, i * nj + (j + 1) % nj)
+             for i in range(ni - 1) for j in range(nj)]
+    if caps:
+        for i, flip in ((0, False), (ni - 1, True)):
+            verts.append(sum(verts[i * nj:(i + 1) * nj], Vector()) / nj)
+            c = len(verts) - 1
+            for j in range(nj):
+                f = (i * nj + j, i * nj + (j + 1) % nj, c)
+                faces.append(tuple(reversed(f)) if flip else f)
+    part.add(verts, faces, [tag] * len(faces))
+    return part
+
+
+def outward(part):
+    """Flip the part's faces if its closed surface faces in (signed volume)."""
+    mid = sum(part.verts, Vector()) / len(part.verts)
+    vol = sum((part.verts[f[0]] - mid).dot((part.verts[f[k]] - mid).cross(part.verts[f[k + 1]] - mid))
+              for f in part.faces for k in range(1, len(f) - 1))
+    if vol < 0:
+        part.faces = [tuple(reversed(f)) for f in part.faces]
+    return part
+
+
+def straight_frame(origin, axis, e0, e1):
+    """A limb frame along a straight axis: t -> (the axis point t metres along `axis` from `origin`, e0, e1). e0 and e1
+    are square to the axis and to each other."""
+    origin, axis, e0, e1 = (Vector(v) for v in (origin, axis, e0, e1))
+    return lambda t: (origin + axis * float(t), e0, e1)
+
+
+def limb_axis(tree, joints, t_lo, t_hi, zero=1, step=4 * MM, rays=48, reach=0.15, blend=40 * MM, smooth=8):
+    """A limb frame along a bent limb (an arm through its elbow): the centre curve of the skin's sections, with e0 and
+    e1 carried along it without twisting (for limb_skin, limb_band and limb_wrap's `frame`).
+
+    joints: bone heads in order, e.g. (wrist, elbow, shoulder). t is arc length along the centre curve, 0 level with
+    joints[zero] and growing toward the last joint, over [t_lo, t_hi]. Sections are ray cast square to the bones (their
+    directions blended over `blend` either side of a joint) and their centroids smoothed `smooth` times; then cast again
+    square to that curve and smoothed once more. A bone off the limb's middle (HUM_F's upper arm bone runs 19 mm inside
+    its inner skin and 54 mm inside its outer, 12 cm above the elbow) would put the rays at a slant; the centroids don't.
+    At t 0, e0 is 'up' square to the curve. Returns (frame(t) -> (point, e0, e1), info: t, centres, tangents)."""
+    J = [Vector(j) for j in joints]
+    seg = [(J[k + 1] - J[k]) for k in range(len(J) - 1)]
+    sk = np.r_[0, np.cumsum([v.length for v in seg])]
+    sk = sk - sk[zero]
+    dirs = [v.normalized() for v in seg]
+    margin = 3 * step * smooth ** 0.5 + 10 * MM
+    # always through joints[zero]: t is measured from there (a range that stopped short of it once set every t of the
+    # Mosh Pit bracer 55 mm off, np.interp clamping at the range's end)
+    S = np.arange(min(t_lo - margin, -step), max(t_hi + margin, step) + step, step)
+
+    def bone(s_):
+        k = int(np.clip(np.searchsorted(sk, s_) - 1, 0, len(seg) - 1))
+        p = J[k] + dirs[k] * float(s_ - sk[k])
+        d = dirs[k]
+        for q in range(1, len(J) - 1):
+            if abs(s_ - sk[q]) < blend:
+                f = smoothstep(-blend, blend, s_ - sk[q])
+                d = (dirs[q - 1] * (1 - f) + dirs[q] * f).normalized()
+        return p, d
+
+    def centre(p, d):
+        e0 = Vector((0, 0, 1)) - d * d.z
+        e0 = (e0 if e0.length > 1e-6 else Vector((1, 0, 0)) - d * d.x).normalized()
+        e1 = d.cross(e0)
+        pts = []
+        for a in np.arange(rays) * 2 * math.pi / rays:
+            hit = tree.ray_cast(p, e0 * math.cos(a) + e1 * math.sin(a), reach)
+            if hit[0] is not None:
+                q = hit[0] - p
+                pts.append((q.dot(e0), q.dot(e1)))
+        cx, cy = poly_centroid(pts)
+        return p + e0 * cx + e1 * cy
+
+    def smoothed(C, times):
+        C = np.array(C, float)
+        for _ in range(times):
+            C[1:-1] = (C[:-2] + C[1:-1] + C[2:]) / 3
+        return C
+
+    def tangents(C):
+        Tg = np.gradient(C, axis=0)
+        return Tg / np.linalg.norm(Tg, axis=1)[:, None]
+    C = smoothed([tuple(centre(*bone(s_))) for s_ in S], smooth)
+    Tg = tangents(C)
+    C = smoothed([tuple(centre(Vector(c), Vector(t))) for c, t in zip(C, Tg)], max(1, smooth // 2))
+    Tg = tangents(C)
+    L = np.r_[0, np.cumsum(np.linalg.norm(np.diff(C, axis=0), axis=1))]
+    L = L - float(np.interp(0.0, S, L))
+    i0 = int(np.argmin(np.abs(L)))
+    E0 = np.zeros_like(C)
+    t0 = Vector(Tg[i0])
+    E0[i0] = tuple((Vector((0, 0, 1)) - t0 * t0.z).normalized())
+    for order in (range(i0, len(C) - 1), range(i0, 0, -1)):
+        for i in order:
+            j = i + 1 if order.step == 1 else i - 1
+            e = Vector(Tg[i]).rotation_difference(Vector(Tg[j])) @ Vector(E0[i])
+            E0[j] = tuple((e - Vector(Tg[j]) * e.dot(Vector(Tg[j]))).normalized())
+
+    def frame(t):
+        k = int(np.clip(np.searchsorted(L, t) - 1, 0, len(L) - 2))
+        f = (t - L[k]) / (L[k + 1] - L[k])
+        o = Vector(C[k] * (1 - f) + C[k + 1] * f)
+        tg = Vector(Tg[k] * (1 - f) + Tg[k + 1] * f).normalized()
+        e0 = Vector(E0[k] * (1 - f) + E0[k + 1] * f)
+        e0 = (e0 - tg * e0.dot(tg)).normalized()
+        return o, e0, tg.cross(e0)
+    return frame, dict(t=L, centres=C, tangents=Tg)
+
+
+def limb_skin(tree, origin, axis, e0, e1, phis, T, reach=0.15, frame=None):
+    """The skin's radius round an axis: the distance from the axis point at t to the first surface in `tree` along
+    cos(phi) e0 + sin(phi) e1, for every phi in phis and t in T; misses filled round the band. The axis is straight
+    (origin + axis * t, e0 and e1 square to it) or, given `frame` (straight_frame, limb_axis), whatever that says. It must
+    stay inside the limb over T."""
+    F = frame or straight_frame(origin, axis, e0, e1)
+    f = np.full((len(phis), len(T)), np.nan)
+    for j, t in enumerate(T):
+        o, a0, a1 = F(t)
+        for i, p in enumerate(phis):
+            hit = tree.ray_cast(o, a0 * math.cos(p) + a1 * math.sin(p), reach)
+            if hit[0] is not None:
+                f[i, j] = hit[3]
+    return fill_periodic(f)
+
+
+def limb_outer(tree, frame, phis, T, reach=0.15):
+    """The outer radius of what `tree` holds round a limb (a piece already built, its BVH alone): rays from `reach` out
+    back toward the axis at every phi and t, to the first surface they meet; -inf where they meet none. For
+    limb_band's and limb_wrap's `under` when what lies beneath is a mesh, not a field (the Mosh Pit bracer over the
+    saved striped wrap)."""
+    U = np.full((len(phis), len(T)), -np.inf)
+    for j, t in enumerate(T):
+        o, a0, a1 = frame(float(t))
+        for i, p in enumerate(phis):
+            d = a0 * math.cos(p) + a1 * math.sin(p)
+            hit = tree.ray_cast(o + d * reach, -d, reach)
+            if hit[0] is not None:
+                U[i, j] = reach - hit[3]
+    return U
+
+
+def ramp_under(U, T, slope):
+    """An `under` field (limb_outer, a wrap's `outer`) as a stiff layer lies over it: each angle's profile raised to its
+    cone hull, no rise steeper than `slope` per unit of t. A leather cuff over a wrap's end bridges the step with a
+    ramp: followed as a step (6 mm over 1 cm on the Mosh Pit bracer), two lapped layers of it crossed where the mesh's
+    rows cut the curve's corners."""
+    T = np.asarray(T, float)
+    out = np.array(U, float)
+    for i in range(out.shape[0]):
+        ok = np.isfinite(out[i])
+        if ok.any():
+            cone = out[i, ok][None, :] - slope * np.abs(T[:, None] - T[ok][None, :])
+            out[i] = np.maximum(out[i], cone.max(axis=1))
+    return out
+
+
+def column_pairs(columns):
+    """(below, above) vertex index pairs for fall_floor: each vertex with every vertex above it in its column. columns:
+    vertex lists, top first; a vertex may sit in several (a leg column continues a pelvis column)."""
+    pairs = set()
+    for col in columns:
+        col = list(col)
+        for k in range(1, len(col)):
+            pairs.update((col[k], u) for u in col[:k] if u != col[k])
+    pairs = np.array(sorted(pairs), dtype=np.int64).reshape(-1, 2)
+    return pairs[:, 0], pairs[:, 1]
+
+
+def fall_floor(P, AX, U, pairs, fall, min_drop=1 * MM):
+    """The least radius along each vertex's horizontal ray (AX + U r) at which cloth hanging from the vertices above it
+    in its column draws in no faster than `fall` (m in per m down): stiff cloth falls nearly plumb below a bulge and
+    bridges the hollow under it, where a membrane held off the skin follows the skin in. On the Mosh Pit cutoffs the
+    membrane cupped the seat and stopped under it (the user: "too high up and tight around the buttocks ... jeans aren't
+    that type of material"); the Y2K jeans' hull-and-fall outline (tools/create_y2k_jeans.py) is the same rule on a grid.
+    P, AX: (n, 3); U: (n, 3) horizontal unit rays; pairs: column_pairs(); fall: (n,) rates, large where nothing should
+    bind (an inner thigh). Pairs closer than min_drop in height don't count. Returns (n,) radii, -inf where unbound."""
+    P, AX, U = (np.asarray(a, float) for a in (P, AX, U))
+    v, u = pairs
+    dz = P[u, 2] - P[v, 2]
+    ok = dz > min_drop
+    v, u, dz = v[ok], u[ok], dz[ok]
+    reach = np.einsum("ij,ij->i", (P[u] - AX[v])[:, :2], U[v, :2]) - np.asarray(fall, float)[v] * dz
+    floor = np.full(len(P), -np.inf)
+    np.maximum.at(floor, v, reach)
+    return floor
+
+
+def crease_line(bvh, xs, z_lo, z_hi, facing=-1, step=1 * MM, smooth=5):
+    """The crease under a bulge, per column: for each x, level rays from the bulge's side (facing -1: from behind,
+    toward +y) give the profile e(z), how far out the first hit lies; the crease is its concave corner, the largest
+    second difference of the smoothed profile between z_lo and z_hi. Under the buttocks this is the gluteal fold, which
+    the user wanted the cutoffs' back hem to follow ("look at the model of the naked butt. the lower jeans need to
+    follow that structure", 2026-11-28); on HUM_F it runs 94.9 cm beside the cleft, 93.2-93.5 under the middle of each
+    cheek, and fades into the thigh past |x| 110 mm. Returns (z, strength) arrays: strength is d2e/dz2 (1/m), under ~100
+    where the bulge doesn't overhang and the corner is soft; z is nan where rays miss (a gap between the thighs)."""
+    zs = np.arange(z_lo - 5 * step, z_hi + 5 * step, step)
+    out_z, out_s = [], []
+    for x in xs:
+        e = []
+        for z in zs:
+            hit = bvh.ray_cast(Vector((x, facing * 0.5, z)), Vector((0.0, -facing, 0.0)), 1.0)[0]
+            e.append(facing * hit.y if hit is not None else np.nan)
+        e = np.array(e)
+        if np.isnan(e).sum() > len(e) // 10:
+            out_z.append(np.nan)
+            out_s.append(0.0)
+            continue
+        e = np.where(np.isnan(e), np.nanmin(e), e)
+        es = np.convolve(np.pad(e, smooth // 2, mode="edge"), np.ones(smooth) / smooth, mode="valid")
+        d2 = np.gradient(np.gradient(es, zs), zs)
+        m = np.flatnonzero((zs >= z_lo) & (zs <= z_hi))
+        i = m[np.argmax(d2[m])]
+        out_z.append(float(zs[i]))
+        out_s.append(float(d2[i]))
+    return np.array(out_z), np.array(out_s)
+
+
+def _gap(gap, T):
+    """A gap off the skin per t: a number, or gap(T) -> one per t (graded along the limb)."""
+    T = np.asarray(T, float)
+    return np.asarray(gap(T), float) * np.ones(len(T)) if callable(gap) else np.full(len(T), float(gap))
+
+
+def _dilate_under(U, k):
+    """An `under` field at both neighbouring angles and k samples either way along t: a face between two samples
+    spans both, and a sloping edge moves from one angle to the next."""
+    U = np.maximum.reduce([np.roll(U, 1, 0), U, np.roll(U, -1, 0)])
+    Ud = U.copy()
+    for q in range(1, k + 1):
+        Ud[:, q:] = np.maximum(Ud[:, q:], U[:, :-q])
+        Ud[:, :-q] = np.maximum(Ud[:, :-q], U[:, q:])
+    return Ud
+
+
+def limb_band(tree, origin, axis, e0, e1, centre, width, thick, gap, n=96, rows=8, arc=2, t_step=1.5 * MM,
+              reach=0.15, over=None, over_gap=0.3 * MM, passes=12, tag=0, phi0=0.0, frame=None, under=None):
+    """A closed band round a limb, its inner face `gap` off the skin, smoothed with `fit_above`.
+
+    centre(phi) -> t: where the band's centre line crosses the ray at phi (radians; direction cos(phi) e0 +
+    sin(phi) e1), in metres along `axis` from `origin`. A tilted ring is c + a cos(phi) + b sin(phi). The band
+    keeps its true width square to its centre line: where the line climbs, its span along the axis grows by
+    sqrt(1 + slope^2). Where it crosses `over` (an earlier band's result, same frame and n), its inner face lies
+    `over_gap` off that band's outer face: a strip wound over another. The two bands' quads shear opposite ways
+    where they cross, and their triangles' diagonals part by up to 0.15 mm: 0.1 mm left 20 crossings on the Mosh Pit
+    wrap, 0.3 mm none. The grid starts at phi0: put it where the
+    band's u seam won't show (a tape's hidden overlap). `frame` (straight_frame, limb_axis) replaces origin, axis, e0
+    and e1, for a limb that bends. `under(phis, T)` gives the outer radius of whatever the band lies over (-inf where
+    nothing), e.g. limb_wrap's `outer` or limb_outer: the band lies over_gap over it, widened as for `over`. `gap` is
+    a number or gap(T) -> one per t (graded along the limb).
+
+    Returns a dict: part, grid, prof (the stadium), phis, T, skin and R (the skin's and the inner face's radius
+    fields), c and stretch (per phi), width, thick, min_gap_mm (the inner face's smallest gap to the skin) and frame
+    (t -> point, e0, e1), which band_at reads."""
+    F = frame or straight_frame(origin, axis, e0, e1)
+    phis = phi0 + np.arange(n) * 2 * math.pi / n
+    c = np.array([centre(p) for p in phis])
+    pad = width + 6 * MM
+    T = np.arange(c.min() - pad, c.max() + pad + t_step, t_step)
+    skin = limb_skin(tree, None, None, None, None, phis, T, reach, frame=F)
+    r_c = np.array([np.interp(c[i], T, skin[i]) for i in range(n)])
+    dc = (np.roll(c, -1) - np.roll(c, 1)) / (2 * (2 * math.pi / n))            # dt/dphi, round the band
+    stretch = np.sqrt(1 + (dc / (r_c + _gap(gap, c))) ** 2)
+    floor = skin + _gap(gap, T)[None, :]
+    if over is not None:
+        assert np.allclose(over["phis"], phis), "lay a band over another with the same n and phi0"
+        # The lower band's span, widened by one of this band's rows: a face across the step onto its edge would
+        # otherwise cut the edge's corner (131 crossings on the Mosh Pit wrap, rows 5 mm apart).
+        half = over["width"] / 2 * over["stretch"]
+        margin = 0.5 * MM + (width - thick) / rows * float(stretch.max())
+        lo, hi = over["c"] - half - margin, over["c"] + half + margin
+        for i in range(n):
+            # here and at both neighbours: a face between two angles spans both, and a sloping edge moves a few mm
+            # from one angle to the next (248 crossings on the Mosh Pit wrap without this)
+            k = [(i - 1) % n, i, (i + 1) % n]
+            on = (T >= lo[k].min()) & (T <= hi[k].max())
+            top = np.interp(T[on], over["T"], over["R"][i]) + over["thick"] + over_gap
+            floor[i, on] = np.maximum(floor[i, on], top)
+    if under is not None:
+        k = int(math.ceil((0.5 * MM + (width - thick) / rows * float(stretch.max())) / t_step))   # a row either way
+        floor = np.maximum(floor, _dilate_under(np.asarray(under(phis, T), float), k) + over_gap)
+    R = fit_above(floor, passes)
+    prof = stadium(width, thick, rows, arc)
+    grid = []
+    for i, p in enumerate(phis):
+        row = []
+        for d, h in prof:
+            t = c[i] + h * stretch[i]
+            r = float(np.interp(t, T, R[i])) + d
+            o, a0, a1 = F(t)
+            row.append(tuple(o + (a0 * math.cos(p) + a1 * math.sin(p)) * r))
+        grid.append(row)
+    part = outward(ring_part(grid, tag))
+    return dict(part=part, grid=grid, prof=prof, phis=phis, T=T, skin=skin, R=R, c=c, stretch=stretch,
+                width=width, thick=thick, min_gap_mm=float((R - skin).min() / MM), frame=F)
+
+
+def band_at(b, phi, h, d):
+    """A point in a band's own frame (a limb_band result): at angle phi (radians, any value), h across the band from
+    its centre line (the stadium's h, stretched where the line climbs) and d out from its inner face along the ray
+    (0 the inner face, b["thick"] the outer). At the band's own angles and its section's (d, h) it returns the band's
+    vertices exactly; between angles it interpolates the fields, so a point there lies on the arc, a hair outside the
+    band's flat faces. For pieces laid on a band: a tail strip, a keeper round it, rivets (create_mosh_pit_forearm_strap.py)."""
+    n = len(b["phis"])
+    x = ((phi - b["phis"][0]) % (2 * math.pi)) / (2 * math.pi / n)
+    i0 = int(math.floor(x)) % n
+    i1, f = (i0 + 1) % n, x - math.floor(x)
+    t = (b["c"][i0] + h * b["stretch"][i0]) * (1 - f) + (b["c"][i1] + h * b["stretch"][i1]) * f
+    r = float(np.interp(t, b["T"], b["R"][i0])) * (1 - f) + float(np.interp(t, b["T"], b["R"][i1])) * f + d
+    o, e0, e1 = b["frame"](t)
+    return o + (e0 * math.cos(phi) + e1 * math.sin(phi)) * r
+
+
+def limb_wrap(tree, frame, t_lo, t_hi, strips, pitch, gap, anchor, rise_at=0.0, kappa=2.0, n=64, rows=8, arc=2,
+              t_step=1.5 * MM, reach=0.15, over_gap=0.3 * MM, ramp=5 * MM, min_width=3 * MM, min_lap=2 * MM, passes=12,
+              phi0=0.0, under=None):
+    """Strips wound round a limb together as interleaved helices, each crossing lapping over the one below it (an arm
+    wrap, a bandage), cut level at t_lo and t_hi along `frame` (limb_axis or straight_frame; t grows 'up' the wrap).
+
+    strips: [dict(width, thick, tag)]. Strip k runs k * pitch / len(strips) above strip 0; each turn rises `pitch`. The
+    rise gathers where phi is `rise_at` (weight exp(kappa cos(phi - rise_at)); kappa 0 is an even helix), so the
+    crossings lie nearly square to the limb elsewhere, as a hand-wound wrap's do. anchor = (phi, t, k): strip k's centre
+    line passes t at angle phi (sets the phase). Each crossing's lower edge lies over_gap over the crossing under it and
+    ramps down to the base (skin + gap, smoothed with fit_above) over `ramp`; its upper edge lies under the next.
+    Widths are true widths on the surface, square to the centre line, so they hold where the limb tapers or bends round a
+    joint (in t a bend's inner side would narrow them by a third at the elbow). Where the surface runs longer than the
+    centre line (a bend's outer side) the same true width would no longer reach the crossing above it: each crossing
+    keeps at least min_lap of t under the next, widening there (HUM_F's elbow back at 19 degrees: 24 mm to about 25.6).
+    Each strip is one open strip_part,
+    starting and ending as slivers where it crosses t_lo and t_hi (min_width): cover its ends (a level turn, a cuff).
+
+    `gap` is a number or gap(T) -> one per t; `under(phis, T)` (limb_outer, another wrap's `outer`) is what the strips
+    lie over_gap over, as for limb_band.
+
+    Returns a dict: parts [Part per strip], phis, T, base, outer(phis, T) -> the wrap's outer radius there (-inf where
+    none; limb_band's `under`), and per strip its samples (phi, c, true width, lift) for reports."""
+    m = len(strips)
+    phis = phi0 + np.arange(n) * 2 * math.pi / n
+    wmax = max(st["width"] for st in strips)
+    pad = wmax + 6 * MM
+    T = np.arange(t_lo - pad, t_hi + pad + t_step, t_step)
+    skin = limb_skin(tree, None, None, None, None, phis, T, reach, frame=frame)
+    floor = skin + _gap(gap, T)[None, :]
+    if under is not None:
+        tmin = min(st["thick"] for st in strips)
+        k = int(math.ceil((0.5 * MM + 1.5 * (wmax - tmin) / rows) / t_step))
+        floor = np.maximum(floor, _dilate_under(np.asarray(under(phis, T), float), k) + over_gap)
+    base = fit_above(floor, passes)
+    fr = [frame(float(t)) for t in T]
+    O = np.array([tuple(f[0]) for f in fr])
+    A0 = np.array([tuple(f[1]) for f in fr])
+    A1 = np.array([tuple(f[2]) for f in fr])
+    cs_, sn_ = np.cos(phis)[:, None, None], np.sin(phis)[:, None, None]
+    P = O[None] + (A0[None] * cs_ + A1[None] * sn_) * base[:, :, None]
+    gt = np.linalg.norm(np.gradient(P, T, axis=1), axis=2)          # |dP/dt| on the base surface
+    w = np.exp(kappa * np.cos(phis - rise_at))
+    G = np.r_[0, np.cumsum((w + np.roll(w, -1)) / 2)]
+    G = G / G[-1]
+    slope = pitch * w * n / (w.sum() * 2 * math.pi)                 # dc/dphi at each angle
+    spacing = pitch / m
+    phi_a, t_a, k_a = anchor
+    i_a = int(round(((phi_a - phi0) % (2 * math.pi)) / (2 * math.pi / n))) % n
+    c_start = t_a - k_a * spacing - pitch * G[i_a]
+
+    def c0(j):
+        return c_start + pitch * (j // n + G[j % n])
+    j_lo = int(math.floor((t_lo - 2 * wmax - pitch - c_start) / pitch)) * n
+    j_hi = int(math.ceil((t_hi + 2 * wmax - c_start) / pitch)) * n + n
+    R_at = lambda i, t: float(np.interp(t, T, base[i]))          # noqa: E731
+    g_at = lambda i, t: float(np.interp(t, T, gt[i]))            # noqa: E731
+    S = {}                                                        # (k, j) -> sample
+
+    def lift(smp, h):
+        if smp["L"] <= 0:
+            return 0.0
+        if h <= smp["h0"]:
+            return smp["L"]
+        return smp["L"] * (1 - smoothstep(0.0, smp["rl"], h - smp["h0"]))
+
+    def lift_rows(smp, h):
+        """The lift as the mesh has it: straight between the section's rows."""
+        return float(np.interp(h, smp["hs"], [lift(smp, x) for x in smp["hs"]]))
+    for j in range(j_lo, j_hi):
+        i = j % n
+        for k, st in enumerate(strips):
+            c = c0(j) + k * spacing
+            g_phi, g_t = R_at(i, c), g_at(i, c)
+            stretch = math.sqrt(g_phi ** 2 + (g_t * slope[i]) ** 2) / (g_phi * g_t)       # t per unit of true width
+            half = max(st["width"] / 2 * stretch, (spacing + min_lap) / 2)               # in t; keeps the lap
+            lo, hi = max(c - half, t_lo), min(c + half, t_hi)
+            smp = dict(i=i, c=c, st=stretch, free_lo=c - half, lo=lo, hi=hi, wid=(hi - lo) / stretch,
+                       hc=((lo + hi) / 2 - c) / stretch, thick=st["thick"], L=0.0, h0=0.0, rl=ramp)
+            smp["on"] = smp["wid"] >= min_width
+            smp["hs"] = smp["hc"] + np.linspace(-1, 1, rows + 1) * (smp["wid"] - st["thick"]) / 2     # stadium's rows
+            S[k, j] = smp
+    # The lifts, from the bottom up: each crossing over the one below it from its lower edge to a row past that one's
+    # upper edge, then down to the base before the crossing above it starts to lie on it. Where the strips slant the
+    # crossings bunch and overlap more (at 42 degrees 24 mm strips at a 20 mm spacing overlap 9 mm square to them, not 4):
+    # a full-length ramp there would carry each lift into the next lap and stack them turn on turn.
+    for j in range(j_lo, j_hi):
+        for k, st in enumerate(strips):
+            smp = S[k, j]
+            below = S.get((k - 1, j)) if k > 0 else S.get((m - 1, j - n))
+            above = S.get((k + 1, j)) if k < m - 1 else S.get((0, j + n))
+            if not (smp["on"] and below is not None and below["on"] and below["hi"] > smp["lo"]):
+                continue
+            c, stretch = smp["c"], smp["st"]
+            h0 = (below["hi"] - c) / stretch + 0.5 * MM + (st["width"] - st["thick"]) / rows
+            if above is not None:
+                h_top = (above["free_lo"] - c) / stretch - 0.5 * MM
+                h0 = min(h0, h_top - 1 * MM)
+                smp["rl"] = max(1 * MM, min(ramp, h_top - h0))
+            smp["h0"] = h0
+            ts = np.linspace(smp["lo"], below["hi"], 12)
+            smp["L"] = below["thick"] + over_gap + max(lift_rows(below, (t - below["c"]) / below["st"]) for t in ts)
+    parts, info = [], []
+    for k, st in enumerate(strips):
+        js = [j for j in range(j_lo, j_hi) if S[k, j]["on"]]
+        assert js and js[-1] - js[0] + 1 == len(js), "limb_wrap: a strip leaves the cut and comes back"
+        grid = []
+        for j in js:
+            smp = S[k, j]
+            ph = phis[smp["i"]]
+            row = []
+            for d, h in stadium(smp["wid"], st["thick"], rows, arc):
+                hh = smp["hc"] + h
+                t = smp["c"] + hh * smp["st"]
+                r = R_at(smp["i"], t) + lift(smp, hh) + d
+                o, a0, a1 = frame(t)
+                row.append(tuple(o + (a0 * math.cos(ph) + a1 * math.sin(ph)) * r))
+            grid.append(row)
+        parts.append(outward(strip_part(grid, st["tag"])))
+        info.append([(float(phis[S[k, j]["i"]]), S[k, j]["c"], S[k, j]["wid"], S[k, j]["L"]) for j in js])
+
+    def outer(phis_q, T_q):
+        assert len(phis_q) == n and np.allclose(phis_q, phis), "outer: use the wrap's own angles"
+        T_q = np.asarray(T_q, float)
+        U = np.full((n, len(T_q)), -np.inf)
+        for (k, j), smp in S.items():
+            if not smp["on"]:
+                continue
+            on = (T_q >= smp["lo"]) & (T_q <= smp["hi"])
+            for q in np.flatnonzero(on):
+                t = T_q[q]
+                v = R_at(smp["i"], t) + lift_rows(smp, (t - smp["c"]) / smp["st"]) + smp["thick"]
+                U[smp["i"], q] = max(U[smp["i"], q], v)
+        return U
+    return dict(parts=parts, phis=phis, T=T, base=base, skin=skin, outer=outer, samples=info,
+                min_gap_mm=float((base - skin).min() / MM))
+
+
 def hang_ribbon(p0, d0, w0, out, hang, length, kick, bend, lean=0.0, twist=0.0, sway=(0.0, 0.1),
                 step=0.25 * MM):
     """A ribbon tail that leaves a knot and hangs free of the body, as a centreline with a width direction.
@@ -370,6 +883,167 @@ def tidy(part, area=2e-10, weld=1e-6):
     part.faces = [tuple(ix[v] for v in f) for f in faces]
     part.tags = tags
     return dropped, flat
+
+
+# ------------------------------------------------------------------------------------- offset shells
+
+def distance_grid(tree, lo, hi, h, reach, coarse=4 * MM):
+    """Unsigned distance to `tree`'s surface at the nodes of a grid from `lo` to `hi` (step `h`). Exact only where it is
+    under `reach`: a coarse pass finds those nodes (a node's distance differs from its coarse neighbour's by at most the
+    coarse cell's half diagonal), and the rest get 1 m. Returns (D, axes), D[i, j, k] at (axes[0][i], axes[1][j],
+    axes[2][k])."""
+    lo, hi = np.asarray(lo, float), np.asarray(hi, float)
+
+    def dist(P):
+        out = np.empty(len(P))
+        for i, p in enumerate(P):
+            out[i] = tree.find_nearest(Vector(p))[3]
+        return out
+    nc = np.ceil((hi - lo) / coarse).astype(int) + 1
+    ac = [lo[a] + np.arange(nc[a]) * coarse for a in range(3)]
+    dc = dist(np.stack(np.meshgrid(*ac, indexing="ij"), -1).reshape(-1, 3)).reshape(nc)
+    n = np.ceil((hi - lo) / h).astype(int) + 1
+    axes = [lo[a] + np.arange(n[a]) * h for a in range(3)]
+    near = [np.clip(np.round((axes[a] - lo[a]) / coarse).astype(int), 0, nc[a] - 1) for a in range(3)]
+    need = dc[np.ix_(*near)] < reach + 0.5 * math.sqrt(3) * coarse + h
+    D = np.full(tuple(n), 1.0, np.float32)
+    idx = np.argwhere(need)
+    D[need] = dist(lo + idx * h)
+    return D, axes
+
+
+
+def smooth_loop(Q, harmonics):
+    """A closed loop of points low-passed: each coordinate fitted by a Fourier series of `harmonics` in the loop's arc
+    length and read back at each point's own. A planar loop stays in its plane. For an edge laid on an offset of a
+    faceted body, whose flats show as a polygon however fine the edge's steps."""
+    Q = np.asarray(Q, float)
+    closed = np.vstack([Q, Q[:1]])
+    s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(closed, axis=0), axis=1))]
+    u = 2 * math.pi * s[:-1] / s[-1]
+    B = np.stack([np.ones_like(u)] + [f(k * u) for k in range(1, harmonics + 1) for f in (np.cos, np.sin)], 1)
+    return B @ np.linalg.lstsq(B, Q, rcond=None)[0]
+
+def _sheet_table():
+    """For each of a cell's 256 inside/outside corner patterns, the sheet each of its 12 edges belongs to (-1: not
+    crossed). Crossings on a cube face pair up round the face's inside corners, so a face with two diagonal inside
+    corners keeps them apart; both cells that share the face pair them alike, and every sheet closes on its own.
+    Corner (dx, dy, dz) is bit dx + 2 dy + 4 dz; edge ax*4 + b1 + 2 b2 runs along axis ax at bits (b1, b2) of the
+    other two axes, in order."""
+    def corner(ax, b1, b2, v):
+        c = [0, 0, 0]
+        o1, o2 = [a for a in range(3) if a != ax]
+        c[ax], c[o1], c[o2] = v, b1, b2
+        return c[0] + 2 * c[1] + 4 * c[2]
+    edges = [(corner(ax, b1, b2, 0), corner(ax, b1, b2, 1)) for ax in range(3) for b1, b2 in
+             ((0, 0), (1, 0), (0, 1), (1, 1))]
+    faces = []
+    for a in range(3):
+        for v in (0, 1):
+            on = [k for k, (c0, c1) in enumerate(edges) if (c0 >> a) & 1 == v and (c1 >> a) & 1 == v]
+            faces.append(on)
+    table = np.full((256, 12), -1, np.int8)
+    for cfg in range(256):
+        ins = [(cfg >> c) & 1 for c in range(8)]
+        crossed = [ins[c0] != ins[c1] for c0, c1 in edges]
+        root = list(range(12))
+
+        def find(i):
+            while root[i] != i:
+                i = root[i]
+            return i
+        for on in faces:
+            x = [k for k in on if crossed[k]]
+            if len(x) == 2:
+                root[find(x[0])] = find(x[1])
+            elif len(x) == 4:
+                for c in {c for k in on for c in edges[k]}:
+                    if ins[c]:
+                        mine = [k for k in on if c in edges[k]]
+                        root[find(mine[0])] = find(mine[1])
+        ids = {}
+        for k in range(12):
+            if crossed[k]:
+                table[cfg, k] = ids.setdefault(find(k), len(ids))
+    return table
+
+
+SHEETS = _sheet_table()
+
+
+def surface_nets(F, lo, h):
+    """Quads on the zero set of a field sampled at grid nodes (F < 0 inside), facing out: in each cell the surface
+    crosses, one vertex per sheet through it (at the mean of that sheet's edge crossings), and one quad round each
+    crossed grid edge. The mesh is closed, manifold and never crosses itself, wherever the field's shapes meet (a
+    glove's fingers joining at their webs, where one vertex per cell pinched two sheets together). Returns (verts as an
+    (n, 3) array, quads as an (m, 4) array)."""
+    F = np.asarray(F, np.float32)
+    lo = np.asarray(lo, float)
+    nx, ny, nz = F.shape
+    inside = F < 0
+    cy, cz = ny - 1, nz - 1
+    cfg = np.zeros((nx - 1, cy, cz), np.int32)
+    for dx in (0, 1):
+        for dy in (0, 1):
+            for dz in (0, 1):
+                cfg |= inside[dx:nx - 1 + dx, dy:ny - 1 + dy, dz:nz - 1 + dz].astype(np.int32) << (dx + 2 * dy + 4 * dz)
+    cfg = cfg.ravel()
+    acc = np.zeros((len(cfg) * 4, 3))
+    cnt = np.zeros(len(cfg) * 4, np.int32)
+    quads = []
+    for ax in range(3):
+        sl0 = [slice(None)] * 3
+        sl1 = [slice(None)] * 3
+        sl0[ax], sl1[ax] = slice(0, -1), slice(1, None)
+        cross = inside[tuple(sl0)] != inside[tuple(sl1)]
+        e = np.argwhere(cross)
+        f0, f1 = F[tuple(sl0)][cross], F[tuple(sl1)][cross]
+        p = lo + e * h
+        p[:, ax] += f0 / (f0 - f1) * h
+        o1, o2 = [a for a in range(3) if a != ax]
+        # the four cells round the edge, in the order whose normal is +ax
+        ring = [(-1, -1), (0, -1), (0, 0), (-1, 0)] if (o1, o2) != (0, 2) else [(-1, -1), (-1, 0), (0, 0), (0, -1)]
+        keys = []
+        ok = np.ones(len(e), bool)
+        for d1, d2 in ring:
+            c = e.copy()
+            c[:, o1] += d1
+            c[:, o2] += d2
+            good = (c[:, o1] >= 0) & (c[:, o1] < F.shape[o1] - 1) & (c[:, o2] >= 0) & (c[:, o2] < F.shape[o2] - 1)
+            ci = (np.clip(c[:, 0], 0, nx - 2) * cy + np.clip(c[:, 1], 0, cy - 1)) * cz + np.clip(c[:, 2], 0, cz - 1)
+            local = ax * 4 + (-d1) + 2 * (-d2)
+            key = ci * 4 + np.maximum(SHEETS[cfg[ci], local], 0)
+            np.add.at(acc, key[good], p[good])
+            np.add.at(cnt, key[good], 1)
+            ok &= good
+            keys.append(key)
+        q = np.stack(keys, 1)[ok]
+        out = inside[tuple(sl0)][cross][ok]              # inside below the edge: the outside is toward +ax
+        q[~out] = q[~out][:, ::-1]
+        quads.append(q)
+    used = np.flatnonzero(cnt)
+    vid = np.full(len(cnt), -1, np.int64)
+    vid[used] = np.arange(len(used))
+    verts = acc[used] / cnt[used, None]
+    return verts, vid[np.concatenate(quads)]
+
+
+def mesh_components(faces, n_verts):
+    """Component id per face (faces sharing a vertex are joined)."""
+    root = np.arange(n_verts)
+
+    def find(i):
+        while root[i] != i:
+            root[i] = root[root[i]]
+            i = root[i]
+        return i
+    for f in faces:
+        r0 = find(f[0])
+        for v in f[1:]:
+            r = find(v)
+            if r != r0:
+                root[r] = r0
+    return np.array([find(f[0]) for f in faces])
 
 
 # ------------------------------------------------------------------------------------- surfaces
@@ -703,6 +1377,81 @@ def pdir(psi):
 
 # ------------------------------------------------------------------------------------- rigid parts
 
+def bent_frame(c0, t0, n0, rc, up=None):
+    """A rigid piece's own frame, bent round an axis as the strap under it curves (a buckle on a belt or a boot shaft):
+    u is arc length along t0, w runs along n0 x t0 (turned toward `up` when given), h is the height out from the surface
+    at c0. t0 and n0 are unit and square to each other. rc is the bend's radius, its centre inward on -n0 (bend_radius:
+    the circle through the strap's face at three points). Returns (place(u, w, h) -> point, out(u) -> outward direction
+    at u, w0). Moved from tools/create_mosh_pit_belt.py (2026-11-28) for the Mosh Pit boot buckles."""
+    w0 = n0.cross(t0).normalized()
+    if up is not None and w0.dot(up) < 0:
+        w0 = -w0
+    axis = c0 - n0 * rc
+
+    def out(u):
+        f = u / rc
+        return t0 * math.sin(f) + n0 * math.cos(f)
+
+    def place(u, w, h):
+        return axis + w0 * w + out(u) * (rc + h)
+    return place, out, w0
+
+
+def bend_radius(flat_pts):
+    """The radius of the circle through three points given as (along, out) in a plane (the strap's face at -s, 0, +s),
+    its centre inward: clamped to 0.08-1.0 m (flatter reads as flat)."""
+    (x1, y1), (x2, y2), (x3, y3) = flat_pts
+    den = 2 * (x1 * (y2 - y3) + x2 * (y3 - y1) + x3 * (y1 - y2))
+    if abs(den) < 1e-12:
+        return 1.0
+    uy = ((x1 * x1 + y1 * y1) * (x3 - x2) + (x2 * x2 + y2 * y2) * (x1 - x3) + (x3 * x3 + y3 * y3) * (x2 - x1)) / den
+    return min(max(-uy, 0.08), 1.0)
+
+
+def buckle_frame(place, hu, hv, bar, depth, corner, chamfer, back, step=3 * MM, corner_steps=5):
+    """A rounded-rectangle buckle frame of bars, in a rigid frame from bent_frame: outer half sizes hu (along u) and hv
+    (along w), bars `bar` wide and `depth` deep with `chamfer` on their section's corners, the outer corners `corner`
+    round, its back face at height `back`. Sections every `step` along the straight runs and `corner_steps` round each
+    corner (end sections included). Returns (verts, faces), the faces oriented outward. Moved from
+    tools/create_mosh_pit_belt.py (2026-11-28); a prong is the caller's (it rests on whatever the strap does there)."""
+    hx, hy = hu - bar / 2, hv - bar / 2
+    rcc = corner - bar / 2
+    # The bars' inner edges run round each corner at rcc - bar / 2: at or under zero they fold into themselves (corners 4 mm
+    # round on 4.5 mm rims made 108 crossings on the Mosh Pit forearm buckle).
+    assert corner > bar, f"buckle_frame: the corners ({corner / MM:.1f} mm) must be rounder than the rims are wide ({bar / MM:.1f})"
+
+    def section(u, w, mu, mw):
+        w2, ch = bar / 2, chamfer
+        pts = ((-w2 + ch, 0.0), (w2 - ch, 0.0), (w2, ch), (w2, depth - ch), (w2 - ch, depth), (-w2 + ch, depth),
+               (-w2, depth - ch), (-w2, ch))
+        return [place(u + mu * a_, w + mw * a_, back + b_) for a_, b_ in pts], place(u, w, back + depth / 2)
+    path = []
+    for cx, cy, a0 in ((1, 1, 0), (-1, 1, 90), (-1, -1, 180), (1, -1, 270)):
+        for k in range(corner_steps):
+            ang = math.radians(a0 + 90 * k / (corner_steps - 1))
+            path.append((cx * (hx - rcc) + rcc * math.cos(ang), cy * (hy - rcc) + rcc * math.sin(ang), math.cos(ang),
+                         math.sin(ang)))
+        p0 = (cx * (hx - rcc) + rcc * math.cos(ang), cy * (hy - rcc) + rcc * math.sin(ang))
+        p1 = (-p0[0], p0[1]) if a0 in (0, 180) else (p0[0], -p0[1])
+        nstep = max(1, int(round(math.hypot(p1[0] - p0[0], p1[1] - p0[1]) / step)))
+        for j in range(1, nstep):
+            t = j / nstep
+            path.append((p0[0] + (p1[0] - p0[0]) * t, p0[1] + (p1[1] - p0[1]) * t, math.cos(ang), math.sin(ang)))
+    secs = [section(*p) for p in path]
+    V, F = [], []
+    m = len(secs[0][0])
+    for pts, _ in secs:
+        V += pts
+    for s in range(len(secs)):
+        s1 = (s + 1) % len(secs)
+        cen = (secs[s][1] + secs[s1][1]) / 2
+        for k in range(m):
+            k1 = (k + 1) % m
+            q = [s * m + k, s * m + k1, s1 * m + k1, s1 * m + k]
+            F.append(orient(V, q, sum((V[i] for i in q), Vector()) / 4 - cen))
+    return V, F
+
+
 def _frame(axis):
     axis = axis.normalized()
     e1 = Vector((0, 0, 1)) - axis * axis.z
@@ -733,6 +1482,100 @@ def lathe(c, axis, rings, sides):
     return vs, fs
 
 
+def _settled_axis(trees, c, n0, r, above, below, what="dome"):
+    """The mean normal of the surface under an 8-point ring of radius r round c (twice), not one face's normal."""
+    axis = n0.normalized()
+    for _ in range(2):
+        axis, e1, e2 = _frame(axis)
+        ring = []
+        for k in range(8):
+            a = math.tau * k / 8
+            p = c + (e1 * math.cos(a) + e2 * math.sin(a)) * r
+            h = top_of(trees, p, axis, above, below, default=None)
+            assert h is not None, f"{what} at {tuple(round(x, 3) for x in c)} overhangs its surface"
+            ring.append(p + axis * h)
+        nrm = sum(((ring[k + 4] - ring[k]).cross(ring[(k + 6) % 8] - ring[k + 2]) for k in range(4)), Vector())
+        axis = nrm.normalized() if nrm.dot(n0) > 0 else -nrm.normalized()
+    return axis
+
+
+def badge(trees, c, n0, r, profile, dome_mm=0.0, face_rings=4, sides=48, bend=1.0, lift=LIFT,
+          above=0.04, below=0.04, grid=(12, 48), axis=None):
+    """A rigid round piece wider than the surface is flat (a badge, a pin, a medallion) on the surfaces under c.
+
+    `dome` stands its rings on a plane over the highest point of its rim, which is right for a button: on a
+    7.1 cm badge over a breast the cloth falls 12 mm away under the rim's sides, and the plane through the
+    rim lay under the middle (Mosh Pit pins, 2026-11-28). Here the piece's back is a smooth surface fitted to
+    the cloth under the whole disc: a quadratic in the disc's plane, its curvature scaled by `bend` (1 follows
+    the cloth, 0 is flat), raised until the cloth clears it everywhere by `lift`. A wall rises from the cloth
+    (lift over it) at the rim to the first profile ring, so the edge never floats.
+
+    profile: rings (inset mm from the rim, height mm over the back), outside in, the first at inset 0. The face
+    inside the last ring domes by `dome_mm` at the centre over `face_rings` rings. Returns (verts, faces, band
+    per face: 0 the wall, k the band between profile rings k-1 and k, len(profile) and up the face) plus
+    (axis, info): the back's fit and how far the wall rises. `axis` overrides the settled one (the mean normal under
+    the rim): with bend 1 and the view direction as axis, the piece's outline seen from there is a true circle."""
+    axis = _settled_axis(trees, c, n0, r, above, below, "badge") if axis is None else Vector(axis).normalized()
+    axis, e1, e2 = _frame(axis)
+    nr, na = grid
+    U, W, H = [], [], []
+    for i in range(nr + 1):
+        rho = r * i / nr
+        for k in range(na if i else 1):
+            a = math.tau * k / na
+            u, w = rho * math.cos(a), rho * math.sin(a)
+            h = top_of(trees, c + e1 * u + e2 * w, axis, above, below, default=None)
+            assert h is not None, f"badge at {tuple(round(x, 3) for x in c)} overhangs its surface"
+            U.append(u), W.append(w), H.append(h)
+    U, W, H = np.array(U), np.array(W), np.array(H)
+
+    def basis(u, w):
+        return np.stack([np.ones_like(u), u, w, u * u, u * w, w * w], -1)
+
+    coef = np.linalg.lstsq(basis(U, W), H, rcond=None)[0]
+    rms = float(np.sqrt(np.mean((basis(U, W) @ coef - H) ** 2)))
+    coef[3:] *= bend
+    raise_ = float(np.max(H - basis(U, W) @ coef))
+    coef[0] += raise_ + lift
+
+    def back(u, w):
+        return float(basis(np.array(u), np.array(w)) @ coef)
+
+    vs, walls = [], []
+    for k in range(sides):                                   # the wall's foot, on the cloth
+        a = math.tau * k / sides
+        d = e1 * math.cos(a) + e2 * math.sin(a)
+        h = top_of(trees, c + d * r, axis, above, below) + lift
+        vs.append(c + d * r + axis * h)
+        walls.append(back(r * math.cos(a), r * math.sin(a)) + profile[0][1] * MM - h)
+    rings = [(r - ins * MM, hmm * MM) for ins, hmm in profile]
+    rho_f, h_f = rings[-1]
+    rings += [(rho_f * (1 - j / (face_rings + 1)), h_f + dome_mm * MM * (1 - (1 - j / (face_rings + 1)) ** 2))
+              for j in range(1, face_rings + 1)]
+    for rho, hh in rings:
+        for k in range(sides):
+            a = math.tau * k / sides
+            u, w = rho * math.cos(a), rho * math.sin(a)
+            vs.append(c + e1 * u + e2 * w + axis * (back(u, w) + hh))
+    vs.append(c + axis * (back(0.0, 0.0) + h_f + dome_mm * MM))
+    fs, band = [], []
+    for i in range(len(rings)):
+        for k in range(sides):
+            k1 = (k + 1) % sides
+            fs.append((i * sides + k, i * sides + k1, (i + 1) * sides + k1, (i + 1) * sides + k))
+            band.append(i)
+    apex, top = len(vs) - 1, len(rings) * sides
+    for k in range(sides):
+        fs.append((top + k, top + (k + 1) % sides, apex))
+        band.append(len(rings))
+    if newell(vs, list(fs[-1])).dot(axis) < 0:
+        fs = [tuple(reversed(f)) for f in fs]
+    info = dict(back_fit_rms_mm=round(rms * 1000, 2), back_raised_mm=round(raise_ * 1000, 2),
+                wall_mm=(round(min(walls) * 1000, 2), round(max(walls) * 1000, 2)),
+                cloth_under_rim_mm=(round(float(H[-na:].min()) * 1000, 2), round(float(H[-na:].max()) * 1000, 2)))
+    return vs, fs, band, axis, info
+
+
 def dome(trees, c, n0, r, sides, profile, lift=LIFT, settle_axis=True, above=0.02, below=0.02, handed=1):
     """A rigid domed piece (button, stud, eyelet, rivet) on the surfaces under c.
 
@@ -743,19 +1586,7 @@ def dome(trees, c, n0, r, sides, profile, lift=LIFT, settle_axis=True, above=0.0
     upright. Pass handed=-1 for the mirrored (right) copy of a left piece fitted to its own surface: its
     ring runs the mirror way, so its face k mirrors the left's face k with reversed winding, as
     uvlib.mirror_uvs expects. Returns (verts, faces, base height above c, axis)."""
-    axis = n0.normalized()
-    if settle_axis:
-        for _ in range(2):
-            axis, e1, e2 = _frame(axis)
-            ring = []
-            for k in range(8):
-                a = math.tau * k / 8
-                p = c + (e1 * math.cos(a) + e2 * math.sin(a)) * r
-                h = top_of(trees, p, axis, above, below, default=None)
-                assert h is not None, f"dome at {tuple(round(x, 3) for x in c)} overhangs its surface"
-                ring.append(p + axis * h)
-            nrm = sum(((ring[k + 4] - ring[k]).cross(ring[(k + 6) % 8] - ring[k + 2]) for k in range(4)), Vector())
-            axis = nrm.normalized() if nrm.dot(n0) > 0 else -nrm.normalized()
+    axis = _settled_axis(trees, c, n0, r, above, below) if settle_axis else n0.normalized()
     axis, e1, e2 = _frame(axis)
     e2 = e2 * handed
     vs, hs = [], []
@@ -801,16 +1632,27 @@ def slab(outline, axis, thick, inset=0.3 * MM):
 
 # ------------------------------------------------------------------------------------- straps and cords
 
+def _thick_rows(thick, m):
+    """One thickness per point across a strap's section: a number for all, or a sequence of m."""
+    if isinstance(thick, (int, float)):
+        return [thick] * m
+    assert len(thick) == m, f"{len(thick)} thicknesses for {m} points across"
+    return list(thick)
+
+
 def strap_n(sections, thick):
     """A strap lying on a surface. Each section lists (bottom point, normal) from its inner edge to its
     outer edge (3 points across keep a chord over a curved surface from dipping into it). The top shares
     vertices; side walls and end caps have their own, so the edges render hard and a thin strap reads
     flat. No underside: it lies on the surface. Each end cap is a row of quads, one per gap across: a
     single n-gon cap triangulates into zero-area slivers along its straight edges (check_garment FAIL,
-    Dorothy garters 2026-11-18). Returns (verts, faces)."""
+    Dorothy garters 2026-11-18). `thick` is one number, or one per point across: thinner at the edge
+    rows bevels the strap's edges, so it reads as leather rather than tape (Mosh Pit boot straps,
+    2026-11-28). Returns (verts, faces)."""
     n, m = len(sections), len(sections[0])
+    th = _thick_rows(thick, m)
     bot = [[p for p, _ in sec] for sec in sections]
-    top = [[p + nrm * thick for p, nrm in sec] for sec in sections]
+    top = [[p + nrm * th[k] for k, (p, nrm) in enumerate(sec)] for sec in sections]
     V, F = [], []
 
     def face(q, out):
@@ -862,7 +1704,8 @@ def lay_strap(secs, trees, thick, lift=LIFT, step=0.15 * MM, rounds=12):
                 s = 0 if fi < n_top + 2 * n_wall + (m - 1) else ns - 2
             lifts[s] += step
             lifts[s + 1] += step
-    tops = [[(p + nrm * thick, nrm) for p, nrm in sec] for sec in lifted]
+    th = _thick_rows(thick, m)
+    tops = [[(p + nrm * th[k], nrm) for k, (p, nrm) in enumerate(sec)] for sec in lifted]
     return V, F, round(max(lifts) / MM, 2), tops
 
 
@@ -890,14 +1733,66 @@ def box_strap(path, side, w, t):
     return V, F
 
 
+def settle_box_strap(base, side, w, t, trees, room=(0.6 * MM, 0.5 * MM), step=0.15 * MM, rounds=40):
+    """Lift a free strap (a belt loop) off what it must clear. base: [(point, out normal, offset)], the strap's centre
+    at point + normal * offset. Each round builds a box_strap `room` wider and thicker than the strap and lifts by
+    `step` both stations of every face that still cuts something in `trees` (an end cap lifts its end's two stations).
+    Returns (path [(centre, normal)], lifts done, faces still cutting). Moved from tools/create_y2k_trims.py
+    (2026-11-27); build the strap itself (round_strap) on the returned path."""
+    offs = [o for _, _, o in base]
+    m = len(base)
+    for r in range(rounds + 1):
+        path = [(p + n * o, n) for (p, n, _), o in zip(base, offs)]
+        V, F = box_strap(path, side, w + room[0], t + room[1])
+        tr, owner = tree_any(V, F)
+        bad = {owner[i] for x in trees for i, _ in tr.overlap(x)}
+        if not bad or r == rounds:
+            break
+        st = set()
+        for fi in bad:
+            if fi < 4 * (m - 1):
+                st |= {fi // 4, fi // 4 + 1}
+            else:
+                st |= {0, 1} if fi == 4 * (m - 1) else {m - 1, m - 2}
+        for k in st:
+            offs[k] += step
+    return path, r, len(bad)
+
+
+def round_strap(path, side, w, t):
+    """A folded strip (a belt loop) with rounded edges along path [(centre, out normal)], `side` across it: (verts,
+    faces), ends capped. Moved from tools/create_y2k_trims.py (2026-11-27). Settle it with box_strap (the same path,
+    w and t a little larger) and build this on the settled path."""
+    half, th, sec = w / 2, t / 2, []
+    for cx, cy, a0 in ((half - th * 0.8, 1, 90), (half - th * 0.8, -1, 0), (-half + th * 0.8, -1, -90), (-half + th * 0.8, 1, -180)):
+        for k in range(4):
+            a = math.radians(a0 - 30 * k)
+            sec.append((cx + math.cos(a) * th * 0.8, cy * th * 0.2 + math.sin(a) * th * 0.8))
+    m, V, F = len(sec), [], []
+    for c, nrm in path:
+        V += [c + side * x + nrm * y for x, y in sec]
+    for s in range(len(path) - 1):
+        for k in range(m):
+            F.append((s * m + k, s * m + (k + 1) % m, (s + 1) * m + (k + 1) % m, (s + 1) * m + k))
+    if newell(V, list(F[m // 8])).dot(sum((V[i] for i in F[m // 8]), Vector()) / 4 - (path[0][0] + path[1][0]) / 2) < 0:
+        F = [tuple(reversed(f)) for f in F]
+    for s, o in ((0, 1), (len(path) - 1, len(path) - 2)):
+        q = [s * m + k for k in range(m)]
+        if newell(V, q).dot(path[s][0] - path[o][0]) < 0:
+            q.reverse()
+        F += [tuple(q[a] for a in (0, b, b + 1)) for b in range(1, m - 1)]
+    return V, F
+
+
 def tube(sts, r, sides, tip=0.6):
     """A round cord (lace, drawstring, piping) along stations {c, out, side, along}, with pointed end caps
-    `tip` x r long. Faces: (len - 1) * sides, then 2 * sides caps. Returns (verts, faces)."""
+    `tip` x r long. A station's own "r" overrides r there: a wire's ball ends, a bead (ball_end gives the stations).
+    Faces: (len - 1) * sides, then 2 * sides caps. Returns (verts, faces)."""
     V, F = [], []
     n = len(sts)
     for st in sts:
-        V += [st["c"] + (st["out"] * math.cos(math.tau * k / sides) + st["side"] * math.sin(math.tau * k / sides)) * r
-              for k in range(sides)]
+        V += [st["c"] + (st["out"] * math.cos(math.tau * k / sides) + st["side"] * math.sin(math.tau * k / sides))
+              * st.get("r", r) for k in range(sides)]
     for s in range(n - 1):
         mid = (sts[s]["c"] + sts[s + 1]["c"]) / 2
         for k in range(sides):
@@ -909,13 +1804,42 @@ def tube(sts, r, sides, tip=0.6):
             F.append(tuple(q))
     for s, sign in ((0, -1), (n - 1, 1)):
         apex = len(V)
-        V.append(sts[s]["c"] + sts[s]["along"] * (sign * r * tip))
+        V.append(sts[s]["c"] + sts[s]["along"] * (sign * sts[s].get("r", r) * tip))
         for k in range(sides):
             tri = [s * sides + k, s * sides + (k + 1) % sides, apex]
             if newell(V, tri).dot(sts[s]["along"] * sign) < 0:
                 tri.reverse()
             F.append(tuple(tri))
     return V, F
+
+
+def ball_end(st, r_ball, r_wire, steps=5, lift=0.0):
+    """Stations that end a tube in a ball of radius r_ball: from the wire's last station `st` ({c, out, side, along},
+    along pointing out of the wire) on along its direction, the ball's centre `lift` out from the wire's, the radius
+    following the sphere from r_wire up and round. Append them to the wire's stations and close with tube(tip=0.35)."""
+    s0 = -math.sqrt(max(r_ball ** 2 - r_wire ** 2, 0.0))
+    c = st["c"] + st["along"] * -s0 + st["out"] * lift
+    out = []
+    for k in range(1, steps + 1):
+        s = s0 + (0.92 * r_ball - s0) * k / steps
+        out.append(dict(c=c + st["along"] * s, out=st["out"], side=st["side"], along=st["along"],
+                        r=math.sqrt(max(r_ball ** 2 - s ** 2, (0.2 * r_ball) ** 2))))
+    return out
+
+
+def torus(c, axis, u, R, r, n=32, m=8, tag=0):
+    """A ring of wire: centre c, its plane square to `axis`, u a direction in that plane (where the grid starts), major
+    radius R, wire radius r; n round the ring, m round the wire. Returns a Part."""
+    axis = Vector(axis).normalized()
+    u = (Vector(u) - axis * Vector(u).dot(axis)).normalized()
+    v = axis.cross(u)
+    grid = []
+    for i in range(n):
+        a = math.tau * i / n
+        d = u * math.cos(a) + v * math.sin(a)
+        grid.append([tuple(c + d * (R + r * math.cos(math.tau * j / m)) + axis * (r * math.sin(math.tau * j / m)))
+                     for j in range(m)])
+    return outward(ring_part(grid, tag))
 
 
 def tube_grid(ls, lt, lv, nv, nc, nx):

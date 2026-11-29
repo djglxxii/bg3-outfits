@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "module": "MoshPitTop",
+  "name": "Mosh Pit Crop Top and Cutoffs",
+  "author": "djgLXXII",
+  "description": "An indigo V-neck crop top with five pins, ripped denim cutoffs with frayed hems, and a black leather belt.",
+  "version": [
+    1,
+    0,
+    0,
+    2
+  ],
+  "uuid": "0603bcbf-1047-4f31-b09c-90c149cfa96b",
+  "template_uuid": "3c2ca817-d9b6-475b-a816-bf7721fc41bd",
+  "display_handle": "h035eb4ccg5c66g4b6cgb35fgc8fe26d19c9e",
+  "description_handle": "hf55b3c64g08cfg419dgae00g7dc2b73fa0d9",
+  "kind": "camp",
+  "slot": "body",
+  "using": "ARM_Camp_Body",
+  "parent_template": "f369f4fa-2da7-4693-a147-16cfaf02bca5",
+  "rarity": "Common",
+  "value": 1,
+  "weight": 1,
+  "armor_class": null,
+  "icon": "Item_ARM_Leather_3",
+  "treasure_table": "TUT_Chest_Potions",
+  "bodies": [
+    "HUM_F"
+  ]
+}

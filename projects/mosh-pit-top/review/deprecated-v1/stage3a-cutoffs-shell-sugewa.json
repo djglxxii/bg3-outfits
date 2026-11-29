@@ -1,0 +1,132 @@
+{
+  "tris": 5960,
+  "verts": 3104,
+  "self_crossings": 0,
+  "hem_right_cm": {
+    "back": 93.1,
+    "outer": 98.0,
+    "front": 96.5,
+    "inner": 91.9,
+    "lowest": 91.3,
+    "highest": 98.4
+  },
+  "leg_drop_min_mm_right": 33.3,
+  "hem_lowered_under_seam_mm_right": 0.0,
+  "hem_bend_right": {
+    "max_deg_per_cm": 8.1,
+    "p90": 3.3,
+    "at": [
+      -0.164,
+      0.072,
+      0.976
+    ]
+  },
+  "hem_left_cm": {
+    "back": 93.1,
+    "outer": 98.0,
+    "front": 96.5,
+    "inner": 91.9,
+    "lowest": 91.3,
+    "highest": 98.4
+  },
+  "leg_drop_min_mm_left": 33.2,
+  "hem_lowered_under_seam_mm_left": 0.0,
+  "hem_bend_left": {
+    "max_deg_per_cm": 8.1,
+    "p90": 3.3,
+    "at": [
+      0.164,
+      0.072,
+      0.976
+    ]
+  },
+  "waist_cm": {
+    "front": 112.9,
+    "back": 116.2,
+    "left_side": 114.8,
+    "right_side": 114.8
+  },
+  "crotch_low_cm": 94.9,
+  "skin_offset_mm": {
+    "min": 3.36,
+    "p5": 4.9,
+    "median": 9.4,
+    "p95": 15.9,
+    "max": 27.1,
+    "nearest_at": [
+      -0.09,
+      -0.056,
+      1.154
+    ]
+  },
+  "fit": {
+    "name": "sugewa",
+    "offsets_mm": [
+      5.0,
+      6.0,
+      11.0,
+      6.0,
+      4.0,
+      7.0
+    ],
+    "fall": {
+      "front": 0.25,
+      "side": 0.2,
+      "back": 3.0,
+      "inner": 5.0
+    }
+  },
+  "hem_off_skin_mm_right": {
+    "back": 4.0,
+    "back_outer": 5.5,
+    "outer": 7.0,
+    "front": 7.0,
+    "inner": 5.0,
+    "max": 9.8
+  },
+  "hem_off_skin_mm_left": {
+    "back": 4.0,
+    "back_outer": 5.5,
+    "outer": 7.0,
+    "front": 7.0,
+    "inner": 5.1,
+    "max": 10.0
+  },
+  "offsets_by_zone_mm": {
+    "front": {
+      "median": 11.0,
+      "p95": 17.9,
+      "max": 22.6,
+      "over6_pct": 96.8,
+      "over10_pct": 67.2
+    },
+    "all": {
+      "median": 9.6,
+      "p95": 16.4,
+      "max": 22.6,
+      "over6_pct": 86.2,
+      "over10_pct": 43.0
+    },
+    "side": {
+      "median": 10.4,
+      "p95": 11.6,
+      "max": 13.4,
+      "over6_pct": 94.4,
+      "over10_pct": 56.6
+    },
+    "back": {
+      "median": 7.1,
+      "p95": 13.6,
+      "max": 20.6,
+      "over6_pct": 77.2,
+      "over10_pct": 23.2
+    }
+  },
+  "leg_gap_to_midline_mm": 1.02,
+  "poke_rounds": [
+    0
+  ],
+  "fold_rounds": [
+    0
+  ]
+}

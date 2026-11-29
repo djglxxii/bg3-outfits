@@ -1,0 +1,71 @@
+{
+  "notes": {
+    "MP_ThighTapes right": {
+      "vertices": 1344,
+      "rays_missed": 0,
+      "largest_dropped_share": 0.0021
+    },
+    "MP_ThighTapes left": {
+      "vertices": 1344,
+      "rays_missed": 0,
+      "largest_dropped_share": 0.0
+    },
+    "MP_CrossWrap right": {
+      "vertices": 4992,
+      "rays_missed": 0,
+      "largest_dropped_share": 0.0
+    },
+    "MP_ArmStrap": {
+      "vertices": 2476,
+      "rays_missed": 0,
+      "largest_dropped_share": 0.0
+    },
+    "MP_ArmBuckle": {
+      "weights": {
+        "Elbow_R": 0.929,
+        "Shoulder_R": 0.071
+      },
+      "strap_handed_over_mm": [
+        16.0,
+        48.0
+      ]
+    },
+    "MP_ArmWrap": {
+      "vertices": 13846,
+      "rays_missed": 0,
+      "largest_dropped_share": 0.0022
+    },
+    "MP_Bracer": {
+      "vertices": 9212,
+      "rays_missed": 0,
+      "largest_dropped_share": 0.097
+    },
+    "MP_BracerRing": {
+      "weights": {
+        "Elbow_Twist_L": 0.757,
+        "Wrist_L": 0.188,
+        "Elbow_L": 0.055
+      },
+      "bracer_handed_over_mm": [
+        6.0,
+        20.0
+      ]
+    },
+    "MP_Glove": {
+      "shell_vertices": 3837,
+      "edge_vertices": 68,
+      "lip_vertices": 680,
+      "largest_dropped_share": 0.0
+    }
+  },
+  "summaries": {
+    "MP_ArmBuckle": "MP_ArmBuckle: 282 verts, influences {2: 282}, Elbow_R 0.93, Shoulder_R 0.07",
+    "MP_ArmStrap": "MP_ArmStrap: 2476 verts, influences {1: 141, 2: 2309, 3: 26}, Elbow_R 0.91, Shoulder_R 0.09, Elbow_Twist_R 0.00",
+    "MP_ArmWrap": "MP_ArmWrap: 13846 verts, influences {1: 172, 2: 8686, 3: 4988}, Elbow_L 0.40, Shoulder_L 0.23, Shoulder_L_Twist_02 0.20, Elbow_Twist_L 0.13, Shoulder_L_Twist_01 0.05",
+    "MP_Bracer": "MP_Bracer: 9212 verts, influences {2: 6534, 3: 2678}, Elbow_Twist_L 0.61, Elbow_L 0.20, Wrist_L 0.19",
+    "MP_BracerRing": "MP_BracerRing: 378 verts, influences {3: 378}, Elbow_Twist_L 0.76, Wrist_L 0.19, Elbow_L 0.06",
+    "MP_CrossWrap": "MP_CrossWrap: 4992 verts, influences {2: 70, 3: 4922}, Hip_R_Twist_02 0.52, Hip_R_Twist_01 0.39, Hip_R 0.10",
+    "MP_Glove": "MP_Glove: 4517 verts, influences {1: 737, 2: 2697, 3: 903, 4: 180}, Elbow_R 0.23, Elbow_Twist_R 0.18, Wrist_R 0.15, MiddleFinger1_R 0.04, ThumbFinger3_R 0.03, IndexFinger1_R 0.03, RingFinger1_R 0.03, MiddleFinger3_R 0.03, RingFinger3_R 0.03, PinkyFinger0_R 0.03, IndexFinger3_R 0.03, MiddleFinger2_R 0.03, PinkyFinger1_R 0.03, ThumbFinger2_R 0.03, ThumbFinger1_R 0.02, PinkyFinger3_R 0.02, RingFinger2_R 0.02, RingFinger0_R 0.02, IndexFinger2_R 0.02, PinkyFinger2_R 0.02",
+    "MP_ThighTapes": "MP_ThighTapes: 2688 verts, influences {2: 1642, 3: 1046}, Hip_R_Twist_01 0.41, Hip_L_Twist_01 0.32, Hip_L_Twist_02 0.18, Hip_R_Twist_02 0.09, Hip_L 0.01"
+  }
+}

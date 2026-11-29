@@ -93,75 +93,9 @@ def gltf_points(path, suffixes):
     return gltf_mesh(path, suffixes)[0]
 
 
-def fill_periodic(field):
-    """Fill NaNs along axis 0 (round the band) by periodic interpolation, column by column."""
-    n = field.shape[0]
-    for j in range(field.shape[1]):
-        col = field[:, j]
-        good = ~np.isnan(col)
-        field[:, j] = np.interp(np.arange(n), np.flatnonzero(good), col[good], period=n)
-    return field
-
-
-def smooth2d(f, k_round=2, k_across=1):
-    """Box smoothing, periodic round the band (axis 0), clamped across it (axis 1)."""
-    g = f.copy()
-    for _ in range(k_round):
-        g = (np.roll(g, 1, 0) + g + np.roll(g, -1, 0)) / 3
-    for _ in range(k_across):
-        h = g.copy()
-        h[1:-1] = g[1:-1]
-        h[:, 1:-1] = (g[:, :-2] + g[:, 1:-1] + g[:, 2:]) / 3
-        g = h
-    return g
-
-
-def fit_above(floor, passes=12):
-    """A smooth field that stays on or above `floor`: smooth, lift back to the floor, repeat; end on the floor."""
-    f = floor.copy()
-    for _ in range(passes):
-        f = np.maximum(smooth2d(f), floor)
-    return f
-
-
-def profile(width, thick, rows, arc=4):
-    """A stadium cross-section, (d off the inner surface, h across the band), starting at the middle of the inner
-    face (the v seam, against the skin) and going down it, round the bottom, up the outer face, over the top."""
-    half, rr = width / 2 - thick / 2, thick / 2
-    pts = [(0.0, h) for h in np.linspace(0, -half, rows // 2 + 1)]
-    pts += [(rr - rr * math.cos(a), -half - rr * math.sin(a)) for a in np.linspace(0, math.pi, arc + 2)[1:-1]]
-    pts += [(thick, h) for h in np.linspace(-half, half, rows + 1)]
-    pts += [(rr + rr * math.cos(a), half + rr * math.sin(a)) for a in np.linspace(0, math.pi, arc + 2)[1:-1]]
-    pts += [(0.0, h) for h in np.linspace(half, 0, rows // 2 + 1)[:-1]]
-    return pts
-
-
-def lengths(pts):
-    """Cumulative arc length round a closed polyline (with the closing segment)."""
-    P = np.array(pts)
-    seg = np.linalg.norm(np.roll(P, -1, 0) - P, axis=1)
-    return np.r_[0, np.cumsum(seg)]
-
-
-def ring_part(grid):
-    """A closed torus-like Part from grid[i][j] (i round the band, j round the cross-section), faces i-major."""
-    ni, nj = len(grid), len(grid[0])
-    part = ml.Part()
-    verts = [Vector(p) for row in grid for p in row]
-    faces = [(i * nj + j, ((i + 1) % ni) * nj + j, ((i + 1) % ni) * nj + (j + 1) % nj, i * nj + (j + 1) % nj)
-             for i in range(ni) for j in range(nj)]
-    part.add(verts, faces, [0] * len(faces))
-    return part
-
-
-def outward(part):
-    """Flip the part's faces if its closed surface faces in (signed volume)."""
-    mid = sum(part.verts, Vector()) / len(part.verts)
-    vol = sum((part.verts[f[0]] - mid).dot((part.verts[f[1]] - mid).cross(part.verts[f[2]] - mid))
-              + (part.verts[f[0]] - mid).dot((part.verts[f[2]] - mid).cross(part.verts[f[3]] - mid)) for f in part.faces)
-    if vol < 0:
-        part.faces = [tuple(reversed(f)) for f in part.faces]
-    return part
+# The band helpers live in meshlib ("bands round a limb"); these names keep this script as it was written.
+fill_periodic, smooth2d, fit_above = ml.fill_periodic, ml.smooth2d, ml.fit_above
+profile, lengths, ring_part, outward = ml.stadium, ml.loop_lengths, ml.ring_part, ml.outward
 
 
 # ---------------------------------------------------------------------------------------------- headband

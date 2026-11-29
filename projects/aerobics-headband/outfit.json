@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "module": "AerobicsHeadband",
+  "name": "Terry Headband",
+  "author": "djgLXXII",
+  "description": "A pale pink terry headband.",
+  "version": [
+    1,
+    0,
+    0,
+    0
+  ],
+  "uuid": "5a0b1884-9e7b-4cdb-a209-fb4a9ace2bcb",
+  "template_uuid": "65b5e529-cdc9-4ab7-8b59-4eeefd713ffc",
+  "display_handle": "h4ab300d1g258eg43d3g8bd2g7c25d4d7a2a7",
+  "description_handle": "hed2b0310g0d3bg40a2gbbebge263d1941d3b",
+  "kind": "underwear",
+  "slot": "underwear",
+  "using": "ARM_Underwear",
+  "parent_template": "d40b567d-6b66-447e-8923-2bbd0d7aea00",
+  "rarity": "Common",
+  "value": 1,
+  "weight": 0.1,
+  "armor_class": null,
+  "icon": "Item_ARM_Leather_3",
+  "treasure_table": "TUT_Chest_Potions",
+  "bodies": [
+    "HUM_F"
+  ]
+}

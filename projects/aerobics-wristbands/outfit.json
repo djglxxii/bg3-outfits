@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "module": "AerobicsWristbands",
+  "name": "Terry Wristbands",
+  "author": "djgLXXII",
+  "description": "Pale pink terry wristbands.",
+  "version": [
+    1,
+    0,
+    0,
+    0
+  ],
+  "uuid": "4892f372-e8e0-464c-84c0-d6f3ae4f8410",
+  "template_uuid": "18a8f175-c0b1-4034-9568-153e858fdffb",
+  "display_handle": "hf0066d9bg4eb5g4376g9f9fgdb6c0c3c041c",
+  "description_handle": "hca3cfc97g885dg41fdg9458gc05edce616b5",
+  "kind": "underwear",
+  "slot": "underwear",
+  "using": "ARM_Underwear",
+  "parent_template": "d40b567d-6b66-447e-8923-2bbd0d7aea00",
+  "rarity": "Common",
+  "value": 1,
+  "weight": 0.1,
+  "armor_class": null,
+  "icon": "Item_ARM_Leather_3",
+  "treasure_table": "TUT_Chest_Potions",
+  "bodies": [
+    "HUM_F"
+  ]
+}

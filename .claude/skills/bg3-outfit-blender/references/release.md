@@ -210,7 +210,9 @@ brief: what to deliver, what to attach, a shared prompt, and the checks after ge
   is the wording (`docs/windows-workflow.md`, "Release on mod.io", step 1).
 - **Companion mods.** A helpful optional mod is mentioned in the text, not listed as a mod.io
   dependency. Derethee points to the user's own Tutorial Chest: Camped Out for games already in
-  progress. Repeat that mod's caveats: its chest clears what's left inside on every load.
+  progress. Repeat that mod's caveats: its chest clears what's left inside on every load. Every listing also points
+  to the user's Camp Clothes Tailor (Nexus Mods 25968, needs Script Extender) or a transmog mod for wearing a piece
+  in another slot (the user, 2026-11-29; the template's "Want to mix and match?" bullet).
 - **Tags** claim only what was tested: races seen, and "Patch N Tested" only for the patch the
   release was tested on. The user's live pages carry Equipment **Other**, not Armor, and no "Patch 8 Tested"
   (read 2026-11-25): propose those.

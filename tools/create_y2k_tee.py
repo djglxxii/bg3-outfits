@@ -11,6 +11,7 @@ How the cloth gets its shape: every panel starts as a Coons patch on the body, t
 under tension over a smooth copy of the body (PN triangles, nipples replaced by a low dome, head B's neck joined on). It
 can't come nearer than its offset, and a weak pull toward the body sets how far it bridges: BRIDGE is the length it spans
 before it starts to sink in. Neckline, hem, sleeve hems and the underarm point are fixed; seam vertices keep to their planes.
+The fit body and the membrane are in the skill's toplib.py (moved there 2026-11-28; the tee came out bit-identical).
 
   blender.cmd --background reference/game/workbench/y2k.blend --python-exit-code 1
       --python tools/create_y2k_tee.py -- [--save] [--iters=700] [--coarse]
@@ -28,6 +29,7 @@ from mathutils.bvhtree import BVHTree
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / ".claude/skills/bg3-outfit-blender/scripts"))
 import meshlib as ml  # noqa: E402
+import toplib as tl  # noqa: E402
 
 ARGS = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
 OPT = dict(a[2:].split("=", 1) for a in ARGS if a.startswith("--") and "=" in a)
@@ -38,7 +40,7 @@ MM = ml.MM
 COLL, MAT, ATTR = "Y2K_TeeItem", "Y2K_Tee", "Y2K_Region"
 TAGS = dict(front=60, back=61, sleeve=62, band=63, band_in=64, sleeve_in=65, bead=66)
 BODY = "HUM_F_NKD_Body_A_Mesh"
-HEAD = ROOT / "reference/game/workbench/build-aerobics-sweatbands/heads/HUM_F_NKD_Head_B.gltf"
+HEAD = ROOT / tl.HEAD_B
 
 # ------------------------------------------------------------------------------------------------ design [source]
 OFF = 4.0 * MM               # cloth off the skin (4-7 mm rule)
@@ -81,230 +83,16 @@ def lerp(a, b, t):
 
 
 # ================================================================================================ the smooth fit body
-def grab_head():
-    """Head B's neck (z < 1.63) as arrays; everything imported is removed again."""
-    before = {c: set(getattr(bpy.data, c)) for c in ("objects", "meshes", "armatures", "materials", "images", "actions", "collections")}
-    bpy.ops.import_scene.gltf(filepath=str(HEAD))
-    new = [o for o in bpy.data.objects if o not in before["objects"]]
-    ob = next(o for o in new if o.name.startswith("HUM_F_NKD_Head_B_Mesh") and "LOD" not in o.name)
-    V, F = ml.world_mesh(ob)
-    for c in ("objects", "meshes", "armatures", "materials", "images", "actions", "collections"):
-        for x in [x for x in getattr(bpy.data, c) if x not in before[c]]:
-            getattr(bpy.data, c).remove(x)
-    return V, F
-
-
-def tri_list(F):
-    return [t for f in F for t in ([tuple(f)] if len(f) == 3 else [(f[0], f[k], f[k + 1]) for k in range(1, len(f) - 1)])]
-
-
 body = bpy.data.objects[BODY]
-Vb, Fb = ml.world_mesh(body)
-Vh, Fh = grab_head()
-print("OUT body", len(Vb), "head", len(Vh))
-PB = np.array([v[:] for v in Vb] + [v[:] for v in Vh])
-TB = np.array(tri_list(Fb) + [tuple(i + len(Vb) for i in f) for f in tri_list(Fh)])
-c = PB[TB].mean(1)
-keep = (c[:, 2] > 1.17) & (c[:, 2] < 1.615) & (np.abs(c[:, 0]) < 0.36)
-TB = TB[keep]
-# the real skin, for the checks (body and neck, as drawn)
-SKIN = BVHTree.FromPolygons([Vector(p) for p in PB], [tuple(t) for t in TB.tolist()], all_triangles=True)
-# weld the body's region splits and the head's border
-key = {}
-idx = np.zeros(len(PB), int)
-cells = {}
-order = []
-for i in np.unique(TB):
-    q = tuple(np.round(PB[i] / 4e-4).astype(int))
-    hit = None
-    for dx in (-1, 0, 1):
-        for dy in (-1, 0, 1):
-            for dz in (-1, 0, 1):
-                for k in cells.get((q[0] + dx, q[1] + dy, q[2] + dz), ()):
-                    if np.linalg.norm(PB[k] - PB[i]) < 4e-4:
-                        hit = k
-    if hit is None:
-        cells.setdefault(q, []).append(i)
-        hit = i
-    idx[i] = hit
-TB = idx[TB]
-TB = TB[(TB[:, 0] != TB[:, 1]) & (TB[:, 1] != TB[:, 2]) & (TB[:, 0] != TB[:, 2])]
-
-
-def vnormals(P, T):
-    fn = np.cross(P[T[:, 1]] - P[T[:, 0]], P[T[:, 2]] - P[T[:, 0]])
-    N = np.zeros_like(P)
-    for k in range(3):
-        a, b = P[T[:, (k + 1) % 3]] - P[T[:, k]], P[T[:, (k + 2) % 3]] - P[T[:, k]]
-        ang = np.arccos(np.clip((a * b).sum(1) / np.maximum(np.linalg.norm(a, axis=1) * np.linalg.norm(b, axis=1), 1e-12), -1, 1))
-        np.add.at(N, T[:, k], fn / np.maximum(np.linalg.norm(fn, axis=1, keepdims=True), 1e-12) * ang[:, None])
-    return N / np.maximum(np.linalg.norm(N, axis=1, keepdims=True), 1e-12)
-
-
-def pn_subdivide(P, T, n):
-    """Each triangle as a cubic PN patch, split n ways along each edge; vertices welded by their parametric place."""
-    N = vnormals(P, T)
-    verts, faces, seen = [], [], {}
-    A, B, C = P[T[:, 0]], P[T[:, 1]], P[T[:, 2]]
-    na, nb, nc = N[T[:, 0]], N[T[:, 1]], N[T[:, 2]]
-
-    def ed(p, q, m):
-        return (2 * p + q - ((q - p) * m).sum(1, keepdims=True) * m) / 3
-    b210, b120 = ed(A, B, na), ed(B, A, nb)
-    b021, b012 = ed(B, C, nb), ed(C, B, nc)
-    b102, b201 = ed(C, A, nc), ed(A, C, na)
-    E = (b210 + b120 + b021 + b012 + b102 + b201) / 6
-    b111 = E + (E - (A + B + C) / 3) / 2
-    for i in range(n + 1):
-        for j in range(n + 1 - i):
-            k = n - i - j
-            u, v, w = i / n, j / n, k / n
-            X = (A * u ** 3 + B * v ** 3 + C * w ** 3 + 3 * (b210 * u * u * v + b120 * u * v * v + b021 * v * v * w
-                 + b012 * v * w * w + b102 * u * w * w + b201 * u * u * w) + 6 * b111 * u * v * w)
-            seen[i, j] = len(verts) * 0 + len(seen)
-            verts.append(X)
-    m = len(verts)
-    allv = np.stack(verts, 1).reshape(-1, 3)      # triangle t, slot s -> t * m + s
-    tris = []
-    for i in range(n):
-        for j in range(n - i):
-            tris.append((seen[i, j], seen[i + 1, j], seen[i, j + 1]))
-            if i + j < n - 1:
-                tris.append((seen[i + 1, j], seen[i + 1, j + 1], seen[i, j + 1]))
-    tris = np.array(tris)
-    allf = (np.arange(len(T))[:, None, None] * m + tris[None]).reshape(-1, 3)
-    # (i,j) barycentrics weight A, B, C: check orientation against the source triangle
-    fn = np.cross(allv[allf[:, 1]] - allv[allf[:, 0]], allv[allf[:, 2]] - allv[allf[:, 0]])
-    ref = np.repeat(np.cross(B - A, C - A), len(tris), 0)
-    flip = (fn * ref).sum(1) < 0
-    allf[flip] = allf[flip][:, ::-1]
-    r = np.round(allv / 2e-6).astype(np.int64)
-    _, first, inv = np.unique(r, axis=0, return_index=True, return_inverse=True)
-    return allv[first], inv.reshape(-1)[allf]
-
-
-PF, TF = pn_subdivide(PB, TB, 4)
-# nipples: the breast without them, plus a low dome (the cloth stays 1 mm clear of the real tip)
-nip = []
-N0 = vnormals(PB, TB)
-e0 = np.unique(np.sort(np.concatenate([TB[:, [0, 1]], TB[:, [1, 2]], TB[:, [2, 0]]]), 1), axis=0)
-for s in (1, -1):
-    m = np.flatnonzero((PB[:, 0] * s > 0.04) & (PB[:, 0] * s < 0.14) & (PB[:, 2] > 1.34) & (PB[:, 2] < 1.43) & (PB[:, 1] > 0.10))
-    best = (-1, None)
-    for i in m:                                       # the vertex standing farthest out from the ring 8-14 mm round it
-        r = np.linalg.norm(PB[m] - PB[i], axis=1)
-        ring = m[(r > 0.008) & (r < 0.014)]
-        if len(ring) > 5:
-            h = (PB[i] - PB[ring].mean(0)) @ N0[ring].mean(0)
-            if h > best[0]:
-                best = (h, i)
-    nip.append(PB[best[1]].copy())
-nb_e = np.unique(np.sort(np.concatenate([TF[:, [0, 1]], TF[:, [1, 2]], TF[:, [2, 0]]]), 1), axis=0)
-
-
-def fair(P, e, passes, zone):
-    """Taubin smoothing over the vertices where zone > 0 (volume kept): the body's facets fade, its forms stay."""
-    deg_ = np.zeros(len(P))
-    np.add.at(deg_, e[:, 0], 1)
-    np.add.at(deg_, e[:, 1], 1)
-    P = P.copy()
-    for k in range(passes * 2):
-        S = np.zeros_like(P)
-        np.add.at(S, e[:, 0], P[e[:, 1]])
-        np.add.at(S, e[:, 1], P[e[:, 0]])
-        lap = S / np.maximum(deg_, 1)[:, None] - P
-        P += (0.55 if k % 2 == 0 else -0.567) * lap * zone[:, None]
-    return P
-
-
-PF0 = PF.copy()
-tip0 = []
-NF_ = vnormals(PF, TF)
-for c0 in nip:
-    r3 = np.linalg.norm(PF - c0, axis=1)
-    ring = (r3 > 0.011) & (r3 < 0.024)
-    nrm = NF_[ring].mean(0)
-    nrm /= np.linalg.norm(nrm)
-    ux = np.cross([0, 0, 1], nrm)
-    ux /= np.linalg.norm(ux)
-    uy = np.cross(nrm, ux)
-    loc = (PF - c0) @ np.array([ux, uy, nrm]).T
-
-    def basis(q):
-        x, y = q[:, 0] / 0.02, q[:, 1] / 0.02
-        return np.stack([np.ones_like(x), x, y, x * x, x * y, y * y, x ** 3, x * x * y, x * y * y, y ** 3], 1)
-    co, *_ = np.linalg.lstsq(basis(loc[ring]), loc[ring, 2], rcond=None)
-    sel = np.flatnonzero(r3 < 0.03)
-    r = np.hypot(loc[sel, 0], loc[sel, 1])
-    cap = basis(loc[sel]) @ co
-    t = np.clip((0.0125 - r) / 0.005, 0, 1)
-    t = t * t * (3 - 2 * t)
-    h = loc[sel, 2] * (1 - t) + cap * t
-    tip0.append(-float(basis(np.zeros((1, 3))) @ co))
-    PF[sel] += nrm * (h - loc[sel, 2])[:, None]
-deg_b = np.zeros(len(PF))
-border = np.zeros(len(PF), bool)
-ec = np.sort(np.concatenate([TF[:, [0, 1]], TF[:, [1, 2]], TF[:, [2, 0]]]), 1)
-u_, n_ = np.unique(ec, axis=0, return_counts=True)
-border[u_[n_ == 1].ravel()] = True
-zone = np.where(border, 0.0, 1.0)
-PF = fair(PF, nb_e, FAIR, zone)
-NF_ = vnormals(PF, TF)
-# a tee rounds the bust: HUM_F's breast comes to a corner at the nipple (a straight slope above, a round below), the sheet's
-# cloth doesn't. Each breast is blurred by ROUND, what that took off is added back blurred twice as wide (so it keeps its
-# size and only the corner goes), and the bust is lifted by what its tip still lost, less 0.8 mm of the cloth's 4.
-for c0 in nip:
-    cb = c0 + np.array([-0.010 * np.sign(c0[0]), -0.015, -0.012])
-    rb = np.linalg.norm(PF - cb, axis=1)
-    z_ = np.exp(-(rb / 0.056) ** 4)
-    z_[border] = 0
-    act = rb < 0.10
-    ea = nb_e[act[nb_e[:, 0]] & act[nb_e[:, 1]]]
-    dg = np.zeros(len(PF))
-    np.add.at(dg, ea[:, 0], 1)
-    np.add.at(dg, ea[:, 1], 1)
-    h_ = np.linalg.norm(PF[ea[:, 0]] - PF[ea[:, 1]], axis=1).mean()
-
-    def blur(X, sigma, zone):
-        X = X.copy()
-        for _ in range(int(round((sigma / h_) ** 2 * 4))):
-            S = np.zeros_like(X)
-            np.add.at(S, ea[:, 0], X[ea[:, 1]])
-            np.add.at(S, ea[:, 1], X[ea[:, 0]])
-            X[act] += 0.5 * (S[act] / np.maximum(dg[act], 1)[:, None] - X[act]) * zone[act][:, None]
-        return X
-    before_ = PF.copy()
-    Pb = blur(PF, ROUND, z_)
-    D = before_ - Pb
-    PF = Pb + blur(D, 2 * ROUND, np.where(border, 0.0, 1.0))
-    NF_ = vnormals(PF, TF)
-    sunk = ((before_ - PF) * NF_).sum(1) * (rb < 0.07)
-    PF += NF_ * (max(0.0, sunk.max() - 0.0008) * np.exp(-(rb / 0.062) ** 4))[:, None]
-    print("OUT breast rounded: sank at most mm %.2f, stood out %.2f; lifted by the first less 0.8" % (sunk.max() * 1000, -sunk.min() * 1000))
-NF_ = vnormals(PF, TF)
-dd = ((PF - PF0) * NF_).sum(1) * 1000
-print("OUT fairing moved the fit body mm p1 %.2f p99 %.2f (nipples apart)" % (np.percentile(dd, 1), np.percentile(dd, 99)))
-for c0 in nip:
-    r3 = np.linalg.norm(PF - c0, axis=1)
-    k0 = int(np.argmin(r3))
-    nrm = NF_[r3 < 0.012].mean(0)
-    nrm /= np.linalg.norm(nrm)
-    r = np.linalg.norm((PF - c0) - ((PF - c0) @ nrm)[:, None] * nrm, axis=1)
-    lift = (NIP_LIFT * np.exp(-(r / NIP_LIFT_S) ** 2) + NIP_DOME * np.exp(-(r / NIP_S) ** 2)) * (r3 < 0.035)
-    PF += NF_ * lift[:, None]
-print("OUT nipples", [x.round(4) for x in nip], "tip above the smoothed breast mm", np.round(np.array(tip0) * 1000, 2))
-FIT = BVHTree.FromPolygons([Vector(p) for p in PF], [tuple(t) for t in TF.tolist()], all_triangles=True)
-print("OUT fit body", len(PF), "verts", len(TF), "tris")
-
-
-def near(p):
-    q, n, _, d = FIT.find_nearest(p)
-    return q, n, (p - q).dot(n)
-
-
-def cast(a, d, maxd=0.5):
-    q, n, _, _ = FIT.ray_cast(a, d.normalized(), maxd)
-    return (q, n) if q is not None else (None, None)
+FB = tl.FitBody(body, head=tl.grab_head(HEAD), round_=ROUND, passes=FAIR, outline=(NIP_LIFT, NIP_LIFT_S, NIP_DOME, NIP_S))
+SKIN, FIT, nip = FB.SKIN, FB.FIT, FB.nip
+for sunk, stood in FB.rounded:
+    print("OUT breast rounded: sank at most mm %.2f, stood out %.2f; lifted by the first less 0.8" % (sunk * 1000, stood * 1000))
+print("OUT fairing moved the fit body mm p1 %.2f p99 %.2f (nipples apart)" % (np.percentile(FB.moved, 1), np.percentile(FB.moved, 99)))
+print("OUT nipples", [x.round(4) for x in nip], "tip above the smoothed breast mm", np.round(np.array(FB.tips), 2))
+print("OUT fit body", len(FB.PF), "verts", len(FB.TF), "tris")
+near, cast = FB.near, FB.cast
+smooth_ring, smooth_open, cum, at_k = tl.smooth_ring, tl.smooth_open, tl.cum, tl.at_k
 
 
 # ================================================================================================ fixed curves
@@ -327,16 +115,6 @@ def neck_ring():
                 break
         out.append(Vector((x, best[1], z)))
     return out
-
-
-def smooth_ring(R, n):
-    """Smooths a half ring (mirror conditions at both ends)."""
-    R = np.array([p[:] for p in R])
-    for _ in range(n):
-        ext = np.vstack([R[1] * [-1, 1, 1], R, R[-2] * [-1, 1, 1]])
-        R = (ext[:-2] + 2 * ext[1:-1] + ext[2:]) / 4
-    R[0, 0] = R[-1, 0] = 0
-    return [Vector(p) for p in R]
 
 
 def bridge_ring(R, n, zone):
@@ -368,15 +146,6 @@ for k, p in enumerate(ring_top):
         q = c0 + n * max(OFF, dd)
     ring_seam.append(q)
 ring_seam = bridge_ring(smooth_ring(ring_seam, 40), 250, 40)
-
-
-def cum(R):
-    return np.concatenate([[0], np.cumsum([(R[i + 1] - R[i]).length for i in range(len(R) - 1)])])
-
-
-def at_k(R, k):
-    i = min(int(k), len(R) - 2)
-    return R[i].lerp(R[i + 1], k - i)
 
 
 S_ = cum(ring_seam)
@@ -421,13 +190,6 @@ def armhole(front):
         out.append(Vector((PLANE(p.z), p.y, p.z)))
     out.append(UNDER.copy())
     return out
-
-
-def smooth_open(R, n):
-    R = np.array([p[:] for p in R])
-    for _ in range(n):
-        R[1:-1] = (R[:-2] + 2 * R[1:-1] + R[2:]) / 4
-    return [Vector(p) for p in R]
 
 
 ah_f = ml.resample(smooth_open(armhole(True), 40), JF)[::-1]    # UNDER -> TIP
@@ -634,12 +396,7 @@ def weights(P):
 
 
 def local_h(P):
-    el_ = np.linalg.norm(P[E[:, 0]] - P[E[:, 1]], axis=1)
-    h, c_ = np.zeros(n_v), np.zeros(n_v)
-    for a in (0, 1):
-        np.add.at(h, E[:, a], el_)
-        np.add.at(c_, E[:, a], 1)
-    return h / c_
+    return tl.local_h(P, E, n_v)
 
 
 DENSE = float(OPT.get("dense", 2.6))
@@ -665,29 +422,23 @@ def fields(P):
 
 
 move = ~FIX
-for it in range(ITERS):
+_st = {}
+
+
+def state(P, it):
     if it % 25 == 0:
         wa, wb = weights(P)
         deg = np.zeros(n_v)
         np.add.at(deg, E[:, 0], wa)
         np.add.at(deg, E[:, 1], wb)
+        _st.update(wa=wa, wb=wb, deg=deg)
+        global hloc
         hloc = local_h(P)
-    S = np.zeros_like(P)
-    np.add.at(S, E[:, 0], P[E[:, 1]] * wa[:, None])
-    np.add.at(S, E[:, 1], P[E[:, 0]] * wb[:, None])
-    avg = S / deg[:, None]
-    avg[mid, 0] = 0
     off, kap = fields(P)
-    Q = P.copy()
-    Q[move] += W_STEP * (avg[move] - P[move])
-    for i in np.flatnonzero(move):
-        p = Vector(Q[i])
-        q, n, _, _ = FIT.find_nearest(p)
-        d = (p - q).dot(n)
-        if d < off[i]:
-            Q[i] += np.array(n[:]) * (off[i] - d)
-        else:
-            Q[i] += (np.array((q + n * off[i])[:]) - Q[i]) * kap[i]
+    return _st["wa"], _st["wb"], _st["deg"], off, kap
+
+
+def constrain(Q):
     k = KIND_
     Q[k == 1, 0] = 0
     a = (k == 2) & move
@@ -696,10 +447,9 @@ for it in range(ITERS):
     Q[a, 1] = SIDE_Y(Q[a, 2])
     a = (k == 4) & move
     Q[a, 1] = SHOULDER_Y
-    step = np.linalg.norm(Q - P, axis=1).max()
-    P = Q
-    if it % 100 == 99 or it == ITERS - 1:
-        print("OUT relax", it + 1, "largest step mm %.4f" % (step * 1000))
+
+
+P = tl.relax(P, E, move, mid, ITERS, FIT, state, constrain, step=W_STEP, log=print)
 
 # ================================================================================================ checks of the bare shell
 d_fit = np.array([near(Vector(p))[2] for p in P]) * 1000

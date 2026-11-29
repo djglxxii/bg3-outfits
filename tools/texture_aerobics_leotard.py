@@ -25,6 +25,7 @@ The look (stage-1 plan §5.1, §5.8, Q7, Q9; projects/aerobics/review/stage1-pla
 - the belt's cinch: small gathers just above and below the belt (CINCH) and its AO
 - the belt, buckle and slider: pebbled vinyl as the sheet's belt detail panel shows (PEBBLE), roughness 0.25
   [agreed 2026-11-23; 0.45 through 1.0.0.5]
+- the maker's badge pressed into the back keeper's face, finish A (BADGE_, plan §27; since 1.0.0.27)
 - dye: Cloth_Primary the leotard; until 1.0.0.11 Cloth_Secondary the belt, buckle and slider (plan §5.4, Q6). The
   leotard's default is the Faerun Colors mod's Heartwarder dye (DYE_FIXED, the user's pick 2026-11-23; 1.0.0.1-1.0.0.9
   solved it from the sheet's palette swatches, TARGET). Since 1.0.0.12 each part shares its channel with the footwear part it
@@ -37,7 +38,7 @@ The look (stage-1 plan §5.1, §5.8, Q7, Q9; projects/aerobics/review/stage1-pla
 2. Folds: foldlib curves on the shell's left half, cached in folds.npz (traced again when bake.npz is newer, the
    trace settings change, or with --refold).
 3. Compose height (mm), tone (sRGB grey), roughness, metalness and dye region per texel; --off= drops layers
-   (weave, sparkle, wrinkles, folds, drag, cinch, band, twin, seams, pebble) to find what draws a line.
+   (weave, sparkle, wrinkles, folds, drag, cinch, band, twin, seams, pebble, badge) to find what draws a line.
 4. Write projects/aerobics-leotard/art/textures/{BM,NM,PM,MSK}.png, art/material.json and
    projects/aerobics/review/texture-report.json; the preview albedo and normal and the nm_bands masks go to the cache
    folder. With --out=<dir> all of it goes to <dir> instead, for a preview. --as-built draws the preview albedo, and
@@ -73,7 +74,8 @@ WORKBENCH = Path(bpy.data.filepath)
 SIZE, AO_SIZE, AO_DISTANCE, AO_SAMPLES = 2048, 2048, 0.03, 128   # AO 3 cm: skin-tight cloth [mine]
 PIECES = ["AER_Leotard", "AER_Belt", "AER_Buckle", "AER_Slider"]   # the AER_Leotard collection
 PI = {n: i for i, n in enumerate(PIECES)}
-GROUPS = ["cloth", "vinyl", "hidden"]                              # uv_aerobics_leotard.GROUPS
+GROUPS = ["cloth", "vinyl", "hidden", "badge"]                     # uv_aerobics_leotard.GROUPS + the keeper face
+                                                                   # (uv_aerobics_keeper.py, since 1.0.0.27)
 G = {g: i for i, g in enumerate(GROUPS)}
 SHELL, BAND, RIM, FACING = 1, 2, 3, 4                              # create_aerobics_leotard.REGION
 CLOTH = (SHELL, BAND)
@@ -208,6 +210,12 @@ SEAM = dict(groove_w=0.45, groove_d=0.16, groove_tone=0.04, ridge_h=0.10, ridge_
 # Pebbled vinyl (the sheet's belt detail): cells about `cell` mm, domes `height` mm, grooves between them darker and
 # a little rougher; the inside of the belt smooth and matt [mine].
 PEBBLE = dict(cell=1.3, height=0.07, groove=0.22, tone=0.04, rough=0.05)
+# the maker's badge on the back keeper (plan §27): finish A, the user 2026-11-29 ("go with A"), pressed in and a touch darker
+# as Sock Hop's and Y2K's (shared/badge/README.md); the face nearly smooth, as A's preview showed it [mine]. A's preview
+# (keeper-badge-finishes.png) drew the letters at 0.79 of the face; the game reads BM as linear (references/texturing.md
+# §3), so 0.20 darker showed as 0.90 as built and the letters all but vanished. 0.40 shows as 0.79: 1 - 0.79 ** 2.2
+BADGE_ART, BADGE_PX = ROOT / "shared/badge/badge-natural20.png", 40.0      # 57 x 23.5 mm at 40 px a mm
+BADGE_ = dict(press=0.17, rough=0.14, darker=0.40, pebble=0.15)
 
 
 def log(*a):
@@ -800,6 +808,7 @@ def compose(d, meta):
     dome = tl.smoothstep(0.0, PEBBLE["groove"], edge)
     inside = group[V] == G["hidden"]
     pv = np.where(inside, 0.15, 1.0)                                   # the inside of the belt: nearly smooth
+    pv[group[V] == G["badge"]] = BADGE_["pebble"]                      # the keeper's face, for the badge
     if add("pebble", V, (PEBBLE["height"] * pv * (dome - 0.5)).astype(np.float32)):
         tone[V] *= 1 - PEBBLE["tone"] * pv * (1 - dome)
         rough[V] += PEBBLE["rough"] * pv * (1 - dome)
@@ -808,6 +817,28 @@ def compose(d, meta):
     bi, bd = d["B_i"].astype(np.int64), d["belt_d"]
     tone[bi] *= 1 - 0.04 * (1 - tl.smoothstep(0.0, 0.8, bd))           # the cut edges a little darker [mine]
     rep["vinyl"] = dict(texels=len(V), inside=int(inside.sum()))
+    # the maker's badge, pressed into the keeper's outer face (AER_Region 2): in the face's own frame, X along it from the
+    # wearer's left to her right as seen from behind in game (towards -x: the workbench is mirror-handed, as Sock Hop's
+    # and Mosh Pit's belts), Y up the face; the face curves 0.04 mm off its chord over 30 mm, so the frame is flat
+    K = on("AER_Slider", 2)
+    if len(K) and "badge" not in OFF:
+        q = Pm[K].astype(np.float64)
+        c_ = 0.5 * (q.min(0) + q.max(0))
+        n_ = Nn[K].astype(np.float64).mean(0)
+        n_ /= np.linalg.norm(n_)
+        ax = np.cross(n_, [0.0, 0.0, 1.0])
+        ax /= np.linalg.norm(ax)
+        ax = -ax if ax[0] > 0 else ax
+        ay = np.cross(ax, n_)
+        ay = -ay if ay[2] < 0 else ay
+        X, Y = (q - c_) @ ax, (q - c_) @ ay
+        ink, deep, _ = tl.decal(BADGE_ART, BADGE_PX, X, Y)
+        H[K] -= (BADGE_["press"] * deep).astype(np.float32)
+        rough[K] += BADGE_["rough"] * ink
+        tone[K] *= 1 - BADGE_["darker"] * ink
+        rep["badge"] = dict(BADGE_, texels=len(K), face_mm=[round(float(np.ptp(X)), 1), round(float(np.ptp(Y)), 1)],
+                            normal=[round(float(v_), 3) for v_ in n_], letters_texels=int((ink > 0.5).sum()),
+                            px_per_mm=round(float(uvrep["badge"]["texels_per_m"]) / 1000, 2))
 
     # ================================================================= threads, AO
     st_ = tl.height_steps(SIZE, idx, H, P)

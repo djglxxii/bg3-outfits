@@ -103,6 +103,35 @@ differ only by how much each fabric's texture shades it. Highlights will paint l
 >
 > Fuzzy, matte, looped terry with soft rounded edges. No logos, stripes or lettering.
 
+## Terry Headband and Terry Wristbands (added 2026-11-29)
+
+Two more items hold the same pieces as the set, so a player can wear one without the other. Each needs
+its own icon. The same rules apply as for the three items above.
+
+- **Match the set's icon.** Attach the finished set icon,
+  `projects/aerobics-sweatbands/art/icon/HeadbandAndWristbands.png`, with each prompt and ask for
+  the same terry, pink, lighting and camera. The new icons should look as if they were cut from it.
+- **Readability at 64 px:** the three icons must tell apart. The headband alone is one oval ring, the
+  wristbands are two short tubes, and the set shows both together.
+- **Where to save them:**
+  - `projects/aerobics-headband/art/icon/TerryHeadband.png`
+  - `projects/aerobics-wristbands/art/icon/TerryWristbands.png`
+
+**Terry Headband** (attach `projects/aerobics-headband/review/icon-reference.png` and the set icon):
+
+> Subject: one pale pink terry-cloth headband (`#CE99A7`), the same headband as in the attached set
+> icon: a soft, padded ring about 4 cm wide, lying level as if round an invisible head, seen from
+> above so it reads as an oval ring. Fuzzy, matte, looped terry with soft rounded edges. No
+> wristbands, no logos, stripes or lettering.
+
+**Terry Wristbands** (attach `projects/aerobics-wristbands/review/icon-reference.png` and the set
+icon):
+
+> Subject: a pair of pale pink terry-cloth wristbands (`#CE99A7`), the same wristbands as in the
+> attached set icon: two short, thick, padded tubes, about as tall as they are wide, standing
+> upright side by side, the right one slightly behind. Fuzzy, matte, looped terry with soft rounded
+> edges. No headband, no logos, stripes or lettering.
+
 ## The Aerobics Instructor Bag
 
 This is the container in the Tutorial Chest that holds the three items. Today it shows the vanilla

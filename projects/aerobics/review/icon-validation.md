@@ -47,3 +47,55 @@ Occupied longer-side measurements below use nonzero alpha. The terry band's soli
 | `projects/aerobics-leotard/art/container-icon/AerobicsInstructorBag.png` | 93.0% | `982fdc41d67f9016aca36b472d1f8dbecf3bfe17e9eb3ed5fa11779d80a73dda` |
 
 Source art delivery only: no package build, deployment or in-game icon verification performed.
+
+## Terry Headband and Terry Wristbands
+
+2026-11-29. Generated the two separate icons in one session with built-in ImageGen. Image 1 was
+each item's [headband](../../aerobics-headband/review/icon-reference.png) or
+[wristbands](../../aerobics-wristbands/review/icon-reference.png) render. Image 2 was the finished
+[combined set icon](../../aerobics-sweatbands/art/icon/HeadbandAndWristbands.png).
+
+### Prompts
+
+Both calls requested a transparent background and used this shared prompt followed by one subject.
+
+```text
+Use case: style-transfer. Create an original semi-realistic painted 3D fantasy game inventory icon.
+Deliver one square 1024 × 1024, 8-bit RGBA, sRGB PNG with genuine transparent alpha. Image 1 is the
+isolated in-game model render, the reference for silhouette, proportions, arrangement, and camera.
+Image 2 is the finished headband-and-wristbands set icon, the reference for pink terry, soft rounded
+edges, lighting, and icon style. Make the new icon look as if its subject was taken from the finished
+set. Ignore any RGB values under transparent pixels in the references. Match the soft upper-left key,
+with faint cool rim light confined to the fabric. Gentle three-quarter view from slightly above and
+in front. Tactile, fuzzy, matte looped terry in pale dusty pink (#CE99A7 midtone) with broad readable
+forms at 64 × 64. Center the complete subject in the square with its longer dimension at 90–95% of
+the canvas, with even opposite margins and no cropping. True alpha 0 in the four corners and throughout
+empty areas, including open holes and gaps. Preserve visible cloth on the inner walls. Clean cutout,
+no haze, glow, floor, gradient, background pattern, or cast shadow. No text, logos, stripes, frame,
+border, watermark, mannequin, body, or skin.
+```
+
+```text
+Subject: Terry Headband. One single soft padded headband about 4 cm wide, lying level like the
+matching band in the set icon. Preserve the oblique oval ring and large clear central opening from
+Image 1. Give the front fabric wall the same width and soft rolled edges as the set. Only the
+headband. No wristbands.
+```
+
+```text
+Subject: Terry Wristbands. Exactly two short, thick, hollow padded tubes, about as tall as they are
+wide, with the gentle outward flare and subtle fabric folds of Image 1. Stand them upright side by
+side, the right one slightly behind, with clear space between the silhouettes and both oval top
+openings visible. Both bands use the same terry as the set icon. Only the two wristbands. No headband.
+```
+
+### Delivery checks
+
+- Both generations arrived at 1254 × 1254. Applied the builder's alpha cutoff of 16, fitted the
+  silhouettes to a centered square, resized on premultiplied alpha and embedded the set's sRGB profile.
+- Both final PNGs are 1024 × 1024, 8-bit RGBA with alpha 0 at all four corners. The headband occupies
+  93.2% of the canvas along its longer side. The wristbands occupy 93.0%.
+- Compared the three icons at 64 × 64 on light and dark backgrounds. The headband reads as one open
+  oval, the wristbands as two upright tubes, and the set as both shapes together.
+- Verified the metadata strip and the 64 px atlas and four loose DDS icons for each item through
+  `build_icon` in temporary staging. In-game verification is pending.

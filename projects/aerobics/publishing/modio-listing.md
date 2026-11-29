@@ -1,6 +1,7 @@
 # Aerobics Instructor Outfit: mod.io listing
 
-**Approved by the user, 2026-11-23 ("your defaults are good"). Published from the Toolkit the same day as 1.0.0.23 (mod.io ID 6549683).** The model is Derethee's listing
+**Approved by the user, 2026-11-23 ("your defaults are good"). Published from the Toolkit the same day as 1.0.0.23 (mod.io ID 6549683).
+Updated 2026-11-29 for the Terry Headband and Terry Wristbands; not on mod.io yet ("Next update" below).** The model is Derethee's listing
 (`projects/dorothy/publishing/modio-listing.md`), in the same voice: a light flavour opener, then
 plain facts, "Good to know" and "Requirements".
 
@@ -23,7 +24,8 @@ decisions are under "Review questions" at the end.
   on every load is repeated here.
 - **Tags** (from mod.io's BG3 tag list, as Derethee's):
   - Type: **Equipment**
-  - Equipment: **Armor**
+  - Equipment: **Other**, as on the live page (read 2026-11-25, `docs/modio-listing-template.md`). This file
+    said Armor until 2026-11-29.
   - Character Customisation: **Body Type 1**
   - Races: **Human**, **Elf**, **Half-Elf**, **Drow**, **Tiefling**
     - Body Type 1, 1.0.0.22: female humans, elves, half-elves and tieflings were checked in game
@@ -60,19 +62,21 @@ Every adventuring party needs someone to lead the morning warm-up. Now your char
 
 ### What's in the bag
 
-- **Aerobics Leotard** (camp clothes): a pale pink cotton-jersey leotard, cut high at the hips, with a deep V front, a scooped back and a glossy white belt.
+- **Aerobics Leotard** (camp clothes): a pale pink cotton-jersey leotard, cut high at the hips, with a deep V front, a scooped back and a glossy white belt. Look for the natural 20 pressed into the back of the belt.
 - **High-Tops and Leg Warmers** (camp shoes): white leather high-top sneakers on chunky soles, with pale pink rib-knit leg warmers scrunched over them.
 - **Headband and Wristbands** (Underwear slot): a pale pink terry headband and a wristband for each wrist.
+- **Terry Headband** (Underwear slot): the set's headband on its own.
+- **Terry Wristbands** (Underwear slot): the set's two wristbands on their own.
 
-All three come in the **Aerobics Instructor Bag**, a gym bag waiting in the **Tutorial Chest**.
+All five come in the **Aerobics Instructor Bag**, a gym bag waiting in the **Tutorial Chest**.
 
 ### Good to know
 
 - **The leotard and high-tops are camp clothes.** They go in the camp clothing and camp shoes slots and give no Armour Class.
-- **The headband and wristbands take the Underwear slot,** in place of underwear, so they show with camp clothes on. Worn without camp clothes, they're all your character has on.
+- **The headband and wristbands take the Underwear slot,** in place of underwear, so they show with camp clothes on. Wear the set for both, or the Terry Headband or Terry Wristbands for just one. Worn without camp clothes, they're all your character has on.
+- **Want to mix and match?** My [Camp Clothes Tailor](https://www.nexusmods.com/baldursgate3/mods/25968) copies a piece's look onto a new item for another slot, so you can wear camp clothes in the armour slot, for example. Or use your favourite transmog mod. The Aerobics Instructor Outfit needs neither, but the Tailor needs BG3 Script Extender.
 - **Dye them as you like.** Every piece takes the game's dyes, and one dye colours the whole outfit alike: all the pinks change together, and the belt matches the shoes.
 - **Fitted for Body Type 1** humans, elves, half-elves, drow and tieflings. Other races and body types wear the game's standard camp clothes and underwear instead.
-- **Some long hairstyles poke through the headband.** Hair varies too much to fit every style.
 - **Existing saves work.** The Aerobics Instructor Bag turns up in the Tutorial Chest of a game already under way, too. For easy access to that chest once you've left the Nautiloid, try my [Tutorial Chest: Camped Out](https://mod.io/g/baldursgate3/m/tutorial-chest-camped-out), which keeps a copy of it in your camp's Traveller's Chest. Take the bag out of it, because that chest clears whatever is left inside each time you load. It's optional: the Aerobics Instructor Outfit doesn't need it.
 - **Removing the mod from a campaign in progress** is at your own risk, as the game warns.
 
@@ -123,12 +127,31 @@ publishes. The 1.0.0.23 row comes from that file and the Mods-folder pak the Too
 visibility were set on mod.io afterwards by the user, who reported "The mod.io page is done"
 (2026-11-23); they weren't read from mod.io here.
 
-From the 1.0.0.24 build the items and the bag have no rarity and the bag has a dusty pink frame (2026-11-25): no green frame, no
-"Uncommon" in the tooltip. Add it to that update's note. Its tooltips say only what each item is (the user,
-2026-11-25: no body types or slots); the page keeps both.
+## Next update
 
-The description's "Want another body type?" section is new (2026-11-25, the user's rule for every outfit's page). It is the
-only change to the description since the release, and it isn't on the live page yet: paste the HTML with the next update.
+Nothing below is on mod.io yet. It goes up together, when the user asks for the update.
+
+- **Since 1.0.0.24** (2026-11-25): the items and the bag have no rarity (no green frame, no "Uncommon" in the
+  tooltip), the bag's icon has a dusty pink frame, and the tooltips say only what each item is (the user: no
+  body types or slots; the page keeps both).
+- **Since 1.0.0.26** (2026-11-29): two more items, the **Terry Headband** and the **Terry Wristbands**, the set's
+  pieces on their own (`projects/aerobics/review/stage1-plan.md` §26). The thumbnail stays as it is (the user,
+  2026-11-29: "I'm not going to bother updating the thumbnail to include those two extra items").
+- **Since 1.0.0.27** (2026-11-29): the belt's back keeper is 60 mm wide and carries the maker's badge, finish A
+  (plan §27); the Terry Headband and Terry Wristbands have their own icons. The leotard's bullet ends with the badge
+  line, as the template asks for the item with the badge.
+- **The description** has changed since the release: the "Want another body type?" section (2026-11-25, the
+  user's rule for every outfit's page), the two new items in "What's in the bag" and the Underwear-slot bullet,
+  the "Want to mix and match?" bullet (2026-11-29, the template's, pointing to Camp Clothes Tailor), the badge line
+  (2026-11-29), and no
+  hairstyle bullet (2026-11-29, the template's rule: no caveats for limits accepted in game). Paste the
+  whole HTML from `modio-description.html`.
+- **The summary** is unchanged: "a terry headband and wristbands" covers the new items, and it has 4 characters
+  to spare.
+
+Update note, for the file's changelog on mod.io:
+
+> New: the Terry Headband and the Terry Wristbands, the set's headband and wristbands as items of their own, so you can wear one without the other. Both are in the Aerobics Instructor Bag. The plate at the back of the belt is wider now, with a natural 20 badge pressed into it. The items and the bag no longer show a rarity, the bag's icon has a pink frame, and the item tooltips are shorter.
 
 ## Review questions
 
@@ -148,3 +171,8 @@ only change to the description since the release, and it isn't on the live page 
    mentions it.
 7. **Other body types.** The section is the user's request (2026-11-25: "yes, add the message to
    Derethee's and Aerobics' listings"). The wording is mine, as on Y2K's page.
+8. **The new items in a save that already has the bag.** Open until the in-game check: whether a bag taken
+   before the update holds the Terry Headband and Terry Wristbands, and whether one still in the chest does. If
+   not, the update note should say so.
+9. **The new items' names and the update note.** "Terry Headband" and "Terry Wristbands" are mine, offered on
+   2026-11-29 and not changed. The update note is mine too.

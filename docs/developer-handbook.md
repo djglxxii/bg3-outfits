@@ -17,6 +17,12 @@ skill and docs that day. The `handbook-fold` skill folds entries into the skills
   confirmed.
 - When an entry is folded into a skill or doc, change its status to the file it went into and
   the date. Don't delete it.
+- Where the image model's brief (`docs/outfit-reference-brief.md`) or the pack it produced wasn't
+  helpful or could be better, add an entry in Reference with a title starting "Brief:", status open.
+  The user asked for these on 2026-11-28 ("going forward, make notes ... where the
+  outfit-reference-brief.md wasn't helpful or could be improved and we'll make revisions to it"). They
+  are collected for the brief's next revision; an edit to the brief goes into the fitter's copy
+  (`C:\src\bg-outfit-fitter\outfit-reference-brief.md`) and `reference/game/brief/` too.
 
 ```markdown
 ### YYYY-MM-DD · Area · Short title
@@ -49,6 +55,1192 @@ links to them:
 | The method, stage by stage | the skill's `SKILL.md` and `references/` |
 
 ## Entries
+
+### 2026-11-29 · Modelling · A belt is a flat band; make the edge it hangs from a flat cut first
+The rebuilt Mosh Pit belt ran a fixed distance under a waist edge that was still a traced curve, so it arced and
+looked uneven; the user: "What is a belt? Its an elliptical cylindrical band." The reference's belt top fitted one
+tilted plane to within 2 mm (112.2 / 114.1 / 115.7 cm front, sides, back). With the waist edge made that plane, the
+same band is flat and even. Before fitting a curve to an edge, test the readings against a plane.
+The user then had the whole outfit restarted with this method; the first build is shelved, not deleted
+(`tools/deprecated/mosh-pit-v1/README.md`). Skill pointers to its scripts need correcting at the next fold.
+- Evidence: `tools/create_mosh_pit_cutoffs.py` (`WAIST_PLANE`); `docs/reference-pack-workflow.md` trial log
+- Status: open
+
+### 2026-11-29 · Textures · A pressed badge on a near-white part: choose its darkening as built
+Sock Hop's badge finish (letters 0.20 darker) was on black. On the Aerobics belt's white keeper the same 0.20 drew the
+letters at 0.90 of the face as the game reads the BM (linear), and they all but vanished in the as-built render; the
+approved preview had shown them at 0.79. Darker 0.40 gives 0.79 as built (1 - 0.79 ** 2.2). On a light part, measure
+the letters-to-face ratio on the `--as-built` preview albedo against the look the user approved, not the BM.
+Reshaping a piece also moves the BM's AO round it: check a re-texture's changed texels by 3D position before calling
+the rest unchanged.
+- Evidence: `projects/aerobics/review/stage1-plan.md` §27; `keeper-badge-finishes.png` (A: 0.79) [measured];
+  `stage6-keeper-badge.png`
+- Status: open
+
+### 2026-11-29 · UVs · Add a piece to a finished atlas without moving the rest
+`tools/uv_aerobics_keeper.py` rasterises every other piece's UV triangles into a 2048 grid, dilates it by the
+margin, and places the new piece's islands first-fit (with a quarter turn when the box won't fit) at their groups'
+absolute densities. Every other island keeps its UVs, so the re-texture left NM, PM and MSK identical on all their
+texels. Like Sock Hop's `--badge` and `--scarf`, but for a whole reshaped piece. Blender's Python has no PIL: rasterise
+with numpy (barycentric test per triangle, integral-image dilation).
+- Evidence: `projects/aerobics/review/stage5-uv.json` (fill 41.3 to 45.2%, gate clean), plan §27
+- Status: open
+
+### 2026-11-29 · Modelling · Name the 3D object first: a cut-off leg is a tube cut by a plane
+Four ways of wrapping picture heights round the Mosh Pit thigh (front and back keys by x, a curve by angle, a
+single-peaked smoothing, a drawn two-sweep arc) each left something the user saw at once: a dip at the side, lobes at
+the back, an upward sweep in front. Their correction: "What are shorts? They are pant legs that are cut off ... You
+need to create the shorts as 3D first and then adjust to fit our 3D model." Defined as one plane through the leg's
+tube (three numbers), the hem is straight-with-an-arch in front, straight-with-a-sag behind and a diagonal from the
+side, all from one object, at 0.94 cm rms from the pictures. Before measuring any edge, say what object makes it. The user then made it the rule for every piece: "this is how
+EVERYTHING should be built. Look at a 3D model of the thing you're trying to dress first."
+- Evidence: `tools/refpack_hem_keys.py` (order -2), `tools/create_mosh_pit_cutoffs.py` (`PACK_HEM["plane"]`);
+  `docs/reference-pack-workflow.md` trial log; `projects/mosh-pit/reference/trial-shorts-clay.png`
+- Status: open (fold into references/modelling.md as the first step of any edge)
+
+### 2026-11-29 · Modelling · Draw an edge with a few numbers and fit them; never smooth a trace into an edge
+The Mosh Pit shorts' hem was traced from pictures, joined and smoothed three ways, and each time the user saw kinks,
+lobes or "straight lines". A hem defined as one high point, one low point and an ease between them each way round
+(six numbers, least squares against the trace) fitted the same data to 0.44 cm and gave a single arc at once: the
+built edge bends 0-0.9 mm per 10 mm along the back. The user's own picture of it was a GIMP path with a few handles.
+An edge is a design curve; measurements choose its parameters. Check the built edge's bend along its length.
+- Evidence: `tools/refpack_hem_keys.py` (order -1); `docs/reference-pack-workflow.md` trial log;
+  `projects/mosh-pit/reference/trial-shorts-clay.png`
+- Status: open (fold into references/modelling.md, with the two hem entries above)
+
+### 2026-11-29 · Modelling · An edge curve gets one high and one low point, and a test that counts its turns
+After the hem was read by angle, the clay render still showed a lobe under each cheek: the curve had a 1 cm bump at
+the inner thigh, fitted from edge-on readings across a stretch no view sees. The user: "Once again we get these odd
+kinks and warps along the edge". A closed hem is unimodal; anything fitted to it must be forced to be (drop readings
+no view sees squarely, bridge straight, fill extra bumps), and the built edge must be tested as each view shows it,
+by counting turns of 3 mm or more. Don't call an edge smooth from a chart: run the turn count on the built mesh.
+- Evidence: `tools/refpack_hem_keys.py` (order 0), `tools/refpack_hem_check.py`; `docs/reference-pack-workflow.md`
+  trial log; `projects/mosh-pit/reference/trial-shorts-clay.png`
+- Status: open (fold into references/modelling.md with the entry above it on reading hems by angle)
+
+### 2026-11-29 · Toolkit and release · Use two references when a set gets separate icons
+The finished Aerobics set icon supplied the pink terry and lighting for the separate bands. Each isolated
+game render supplied the shape and camera. Compare all three at 64 px to check that the oval, the pair
+of tubes and the combined set read as separate items.
+- Evidence: [Terry Headband and Terry Wristbands icons](../projects/aerobics/review/icon-validation.md#terry-headband-and-terry-wristbands)
+- Status: open
+
+### 2026-11-29 · Modelling · A hem round a leg is read by angle; front and back keys by x kink at the side
+The Mosh Pit shorts generator took its hem as front and back outlines by |x| and blended them by the ray's direction.
+Near the outer side many angles share one |x|, so a smooth measured curve (100.0 cm on the front-outer thigh, 95.2 on
+the back-outer, both at |x| 175 mm) became a 4 cm drop within a few centimetres of arc: the dip the user circled, and
+the likely source of the side kinks in every earlier hem (turnaround, Sugewa, back-arc candidates). Read by angle
+about the leg's centre, the same curve runs as one diagonal.
+- Evidence: `tools/create_mosh_pit_cutoffs.py` (`--hem=pack`, `PACK_HEM`, `hem_solve`); `tools/refpack_hem_keys.py`;
+  `projects/mosh-pit/reference/trial-blockout-over-views.png`
+- Status: open (fold into references/modelling.md: outlines that go round a limb)
+
+### 2026-11-29 · Reference · A masked image-model edit repaints the whole picture; fix colour faults by script
+Asked to change only what shows through two rips (a mask over them, low complexity), Sunburst repainted the whole
+pair of shorts and kept the fault. For a fault that is only a colour, recolour the pixels by script and leave the
+rest byte for byte; keep model remakes for faults of shape, and re-measure the whole view after one.
+- Evidence: `docs/reference-pack-workflow.md` trial log; `tools/refpack_recolour.py`;
+  `projects/mosh-pit/reference/trial-front-rips-fix.png`
+- Status: open (part of the reference-pack trial)
+
+### 2026-11-29 · Export · Splitting an item can leave a piece on one bone
+Selling the Aerobics headband on its own (beside the headband-and-wristbands set) left a mesh whose every vertex
+follows `Head_M`. Joined to the wristbands it had been safe; alone, the builder refused it ("Divine drops its
+weights"). The export now gives one inner-face vertex at the back of the head 2/255 of `Neck_M`, as on the Y2K
+lenses: it strays at most 0.9 mm in a 60° head turn, between the band and the skull. When a piece leaves a joined
+item, check its bones again. The wristbands, on the forearm and wrist bones, needed nothing.
+- Evidence: `tools/export_aerobics.py` (`SECOND_BONE`); build 1.0.0.26, the headband GR2 skinned (flags 16, bones
+  `Neck_M`, `Head_M`); `projects/aerobics/review/stage1-plan.md` §26
+- Status: open
+
+### 2026-11-29 · Reference · Trace a hem by climbing from bare skin, and test a join round the limb, not view by view
+Tracing the painted Mosh Pit shorts by colour ("lowest blue pixel in the column") jumped by centimetres on rips,
+stitching and pockets, and a windowed reading reported a 3 cm drop at the side seam that wasn't there: the views
+agree within 1 cm at the outline. Climbing each column from bare skin to the first 6 mm of cloth (cream skipped, for
+a pocket bag) gives a steady trace. Whether front and back "marry" can't be read from two views side by side: map
+each view's trace onto the limb's outline cut from the body, weight each by how squarely it faces the surface, and
+look at the one curve and where two views disagree.
+- Evidence: `tools/refpack_hem.py`, `tools/refpack_hem3d.py`; `docs/reference-pack-workflow.md` trial log;
+  `projects/mosh-pit/reference/trial-hem-round-thigh.png`
+- Status: open (part of the reference-pack trial)
+
+### 2026-11-29 · Reference · New reference-pack process on trial: the picture first, numbers measured from it
+The user gave Claude direct access to an image model (OpenAI, `gpt-image-2.6-sunburst` and `-flare`, cap $10 an
+outfit) and asked for a process from one front-only source image to everything Blender needs for Body Type 1, written
+down so it isn't lost: "the old brief we used will be deprecated if this proves successful". The process: front view
+painted on our own body render and approved first; side and back pinned to the front's heights; the back offered as
+options for the user to pick; every edge traced and compared by script; a rough 3D block-out for what outlines can't
+show; edge table, fit diagram and target curves written from the traces; one audit sheet approved before modelling.
+- Evidence: `docs/reference-pack-workflow.md` (steps, setup, open questions, trial log)
+- Status: open (on trial; the brief `docs/outfit-reference-brief.md` stays until the user says the trial succeeded)
+
+### 2026-11-29 · Reference · An image model can't measure its own pictures: audit the pack before modelling
+The user turned down all three back-arc candidates and asked why the cutoffs had been hard to match to the reference
+when the image model had the body's measurements. In two days the Mosh Pit pack gave 12 "Brief:" entries below, each
+found only after building to one picture and setting it beside another: the fit diagram 2-5 cm off the turnaround
+(waist, side hem, pocket bags, thigh pieces), the spec's words against its numbers, detail sheets against the worn
+views, the boot sheets against each other. The brief's STEP 3 asks the model to measure its images and remake any that
+disagree; it can't do that reliably. The spec's ease (0.25-0.45 cm at the leg openings) built the bikini fit the
+pictures don't show. The source was one frontal illustration, so every back edge is the model's invention. No outline
+shows a hollow, so the seat's form came from our generator, not the picture. And the turnaround (1808 x 870, about
+2.3 mm a pixel) is the model's own figure, registered by hand per region. The fitter's own notes say the fit diagrams
+(01, 02), the flats and the badge art were drawn directly from the spec's numbers and the rest by the image model, so
+the diagram and the pictures were two separate guesses that nothing reconciled. Lesson: measure the whole pack against the body
+at intake, by pixels, list every disagreement in cm, and let the user pick a source per edge before modelling.
+- Evidence: the 12 Brief entries of 2026-11-28; `projects/mosh-pit/reference/spec.md` ("Source and transfer", the edge
+  table's ease); `docs/outfit-reference-brief.md` STEP 3; `C:\src\bg-outfit-fitter\outfits\indigo-punk-cutoffs\references.md`
+  ("Final check", last paragraph)
+- Status: open (mechanism proposed to the user 2026-11-29: intake audit, 3D target curves, closed-loop overlay)
+
+### 2026-11-28 · Modelling · Lowering one half of a leg opening makes a peak where it meets the other half
+The user asked to lower the back of the Sugewa-cut cutoffs, keeping the same smooth arc, until the original back
+pockets fit. Scaling the back's rise over the centre keeps its curve exactly, and from behind every step stayed smooth.
+From the side it didn't: the front still rose to 100.7 cm at the hip while the back came down to 97.3 (50%) or 96.6
+(40%), and the hem rose to a peak at the side seam. At 70% the step at the side is 1.9 cm, about the turnaround's 1.8,
+and reads as a gentle wave. Look at the side views whenever one half of a hem moves. A pocket outline that would
+need a lower hem can come up by its bottom points instead, as shown in the 70% row with the pockets 1.6 cm shorter.
+- Evidence: `projects/mosh-pit-top/review/stage3a-cutoffs-v2-back-arc-steps-sides.png`, `-back-arc-pick-sides.png`;
+  `tools/create_mosh_pit_cutoffs.py` (`--hem-back-rise`), `tools/create_mosh_pit_cutoffs_details.py` (`--pocket-raise`)
+- Status: open
+
+### 2026-11-28 · Modelling · To match a cut in another mod, measure it on the same body and feed the numbers to our generator
+The user, after renders of Sugewa's shorts on our HUM_F: "I think the structure of Sugewa is exactly what we want but
+use our texture and tear tufts." Its mesh is a port from another game and can't ship, so the cutoffs take its numbers,
+not its vertices. Two measurements are enough. For the leg openings, weld the glTF by position (it splits vertices at
+UV seams), walk the open boundary loops, split each leg's loop at its centre's y, and read h by |x|. For the ease, cast
+a ray along each body normal to the first hit on the shell and take medians by region. Run the same probes on our shell
+too, because ours doesn't land on its targets: about 0.5 mm under at the hips (the fairing) and 0.7 over in front (the
+membrane). Its two legs differed by up to 1.6 cm in front, so average them. A new hem moves everything laid out against
+the old one. The back pockets would have hung 1.6-2.1 cm below Sugewa's higher outer hem, and the looser hips folded
+the yoke's end over itself (7 crossings at |x| 150). Check the details against the hem after every hem change.
+- Evidence: `docs/third-party-mod-study.md` (Sugewa, "The seat and leg openings"); `tools/create_mosh_pit_cutoffs.py`
+  (`--fit=sugewa`, `--hem=sugewa`); `tools/create_mosh_pit_cutoffs_details.py` (POCKET, YOKE_END under those options)
+- Status: open
+
+### 2026-11-28 · Modelling · A hem under a bulge follows the body's crease, not a line traced from a picture
+The cutoffs' back hem came from the turnaround's back view: a straight rise from 93.0 cm at the centre to 95.0 at
+|x| 100. The user, over a clay render of the bare body: "look at the model of the naked butt. the lower jeans need to
+follow that structure." The gluteal fold on HUM_F runs the other way near the centre: 94.9 beside the cleft, 93.2-93.5
+under the middle of each cheek, fading into the thigh past |x| 110 [measured]. `meshlib.crease_line` finds it per
+column (the concave corner of the rear profile from level rays). The cutoffs' `--hem-back=crease` puts the cut on it
+out to 100 mm and blends to the picture's keys by 150. The cloth then has to tuck under the cheek: with the back fall
+at 0.6 it hung below the fold like a pouch (hem 12 mm off); at 3.0 it followed the underside (7 mm), and the seat
+above didn't change. Render the bare body in clay with a raking light when the user talks about a body part's form;
+it settled in one picture what two rounds of reference overlays hadn't.
+- Evidence: `projects/mosh-pit-top/review/stage3a-body-seat-clay.png`, `stage3a-cutoffs-v2-seat-crease.png`;
+  `tools/create_mosh_pit_cutoffs.py` (HEM_BACK, CREASE_FULL / CREASE_OUT)
+- Status: open
+
+### 2026-11-28 · Modelling · A long membrane relax bridges the cleft: the seat reads as one flat panel
+The user on the v2 cutoffs: "the area of the bottom of the shorts is more of an arc. your renderings look more flat."
+The hem heights already matched the turnaround within a few mm, so the outline wasn't the cause. Level slices of the
+body and the shell showed it: at z 0.975-0.99 the body's cleft is 32-41 mm deep, and the shell crossed it with a dip
+of 4-6 mm. Two cheeks became one flat panel, so there was no lower curve per cheek. The reference's back and
+three-quarter views show the centre seam sunk between the cheeks. A narrower slab for the back crotch seam (15 or 8 mm
+instead of 35) did nothing above 96 cm at first, because `midline_fall` profiled the back with its own fixed 35 mm
+slab and pushed the seam back out. With the same slab in both, the shell dips 9-11 mm (15 mm slab) or 13-15 mm (8 mm)
+below the crests. Where the deep seam met the yoke's bridged centre column at the hip ring it dented the cloth, so the
+slab widens back to 35 mm over the seam's top 12 degrees. Slice the body and the garment before changing a shape
+setting for a "flat" or "boxy" complaint; a render doesn't show which way the cloth is wrong.
+- Evidence: scratch slices `sec-cur-vD.png`, `sec-DEF.png` (2026-11-28; plot from `sections.py` in the session
+  scratchpad); `tools/create_mosh_pit_cutoffs.py` (`seam_profile`, `midline_fall`, SEAM_SLAB_TOP)
+- Status: open
+
+### 2026-11-28 · Modelling · Before an A/B on a shape setting, check which constraint binds
+The user wanted the cutoffs' seat "more convex to follow the lower butt cheeks". Three back fall rates (0.15, 0.35, 0.6)
+rendered nearly alike: the back hem only went from 17-18 to 13-15 mm off the thigh. The fall wasn't what held it out;
+the membrane bridged under the cheeks up to the hem's 25 mm cap. Capping the back hem at 10 mm (with the fall at 0.6)
+tucked the cloth under each cheek. A 6 mm cap gave the same result, because the edge's own 7 mm ease set the floor.
+Print which limit each vertex ends on (target, cap, floor, midline gap) before choosing what to vary.
+- Evidence: `projects/mosh-pit-top/review/stage3a-cutoffs-v2-seat-abc.png`; `tools/create_mosh_pit_cutoffs.py`
+  (`--fall-back`, `--hem-max-back`, `--seam-slab-back`)
+- Status: open
+
+### 2026-11-28 · Modelling · Stiff cloth falls below a bulge: a fall floor per column, not a membrane on the skin
+The Mosh Pit cutoffs were a membrane held 5-9 mm off the skin, so below the seat they followed it in and their hem
+hugged the thigh under the buttock. The user: "they look like a bikini. Too high up and tight around the buttocks ...
+the material is jean material so they need to have more thickness to them ... jeans aren't that type of material."
+`meshlib.fall_floor` (with `column_pairs`) gives each vertex a least radius along its own horizontal ray. Cloth may
+draw in no faster than a rate per m of drop below anything above it in its column (waist top down the pelvis, on down
+the leg). It runs every third relaxation step, in the 3D leg pass and after each fairing round. Rates [mine]: front 0.25,
+sides 0.20, back 0.15, inner thigh free (5.0); the Y2K jeans' grid used 0.10 / 0 / 0.075 for a leg that hangs to the
+shoe. With the Y2K ease (7 mm, seat 9), the back hem stands 17-18 mm off the thigh (the old cap was 9 mm). The side
+view now drops plumb from the seat, as the turnaround's does.
+- Evidence: `projects/mosh-pit-top/review/stage3a-cutoffs-v2-vs-turnaround.png`; `tools/create_mosh_pit_cutoffs.py`
+  (FALL, `--fit=denim`)
+- Status: open
+
+### 2026-11-28 · Modelling · A seam held fixed through a relaxation needs the same fall, or a groove forms beside it
+With the fall on the free vertices only, the fixed crotch seam stayed 7 mm off the mons while the cloth beside it stood
+out: a groove down the centre front from 98 to 102 cm, where the raised fly then crossed the shell (12 triangles).
+`midline_fall` in the cutoffs script brings each seam point forward (back) to the cone hull of the body's front (back)
+profile within the seam's slab, plus its offset. Two wrong turns first. Moved along the seam's own rays, which point
+steeply down under the crotch, the seam sagged below the hem, and three faces folded on one side only (the mirror check
+caught them). Applied under the crotch, where the seam runs nearly level, the slab took the inner thighs for the front and
+moved it 56 mm. Move such points horizontally at their own height, and only on the seam's steep runs (here full to 12
+deg from the front and from 160, none past 24 and 145).
+- Evidence: `tools/create_mosh_pit_cutoffs.py` `midline_fall`; the `OUT seam fall` line (front 10-12 mm, back 2-7 mm)
+- Status: open
+
+### 2026-11-28 · Review · Clay renders draw alpha cards solid: hide them
+In a Workbench clay render the cutoffs' fringe cards (alpha-cut in game) drew as a solid 2 cm grey band round each hem.
+It read as a wide turned-up cuff and hid where the hem and bags really are. Hide alpha cards in clay reviews and say so,
+or draw them with their cut-out texture.
+- Evidence: scratch render before and after; `stage3a-cutoffs-v2-vs-turnaround.png` has them hidden
+- Status: open
+
+### 2026-11-28 · Reference · Read the reference notes before adding hardware the pictures show
+Images 07 and 08 show bright dots at the cutoffs' pocket corners, and they look like rivets. `references.md` already
+says: "The close views render some pocket corner stitches as bright rivet-like dots. Those marks should follow the spec
+and technical flats". The spec adds no rivets, so they are bar tacks for the texture. This corrects the Brief entry below,
+which listed the dots as rivets.
+- Evidence: `projects/mosh-pit/reference/references.md` (images 07 and 08), `spec.md` item 3
+- Status: open
+
+### 2026-11-28 · Review · Compare a finished item with the reference at the body's scale, not stage by stage
+The Mosh Pit cutoffs passed each stage against the fit diagram, then failed the user's eye in the first full-outfit render
+("everything looks great except for those shorts"). Laid beside the turnaround at 0.5 mm a pixel (turnaround px to mm as
+for the pocket bags), they sat 2-2.5 cm low at the waist and 2.5-3 cm high at the side hem: a 10 cm side seam against the
+turnaround's 13.5. The back pockets were 9.5 x 5.6 cm against 11 x 8.5, their tops 1.5 cm low. Make that sheet when stage
+3 is first shown, from all four sides, with height lines every 2 cm.
+- Evidence: `projects/mosh-pit-top/review/cutoffs-vs-turnaround-to-scale.png`, `cutoffs-vs-reference-closeups.png`
+- Status: open
+
+### 2026-11-28 · Modelling · A pocket bag is a real pocket: it runs up inside to the opening, and rips over it show it
+The user, of the cutoffs beside images 07 and 08: "the exposed pockets are underneath the tears in the jeans and aren't
+just attached at the bottom". Each front pocket bag hangs from the scoop inside the front panel and past the cut hem, so
+a tear over it shows its white cotton, and skin shows only through tears away from it (spec item 3). Ours stopped at the
+fit diagram's line just above the hem, so the rips showed the dark inside of the shorts.
+- Evidence: images 07 and 08; `tools/create_mosh_pit_cutoffs_details.py` BAGS
+- Status: open
+
+### 2026-11-28 · Reference · Brief: the fit diagram put the shorts' waist 2-2.5 cm low; the spec's wear and rivets disagree with the pictures
+Against the turnaround, the fit diagram's cutoffs waist is 2-2.5 cm low (front centre 108.2 against about 110.5; back 111
+against about 112.5) and its side hem 2.5-3 cm high, the same kind of gap as its thigh tapes and pocket bags. The spec says
+"light horizontal abrasions" and "no exposed decorative rivets"; images 07 and 08 draw large layered tears, a heavy
+stonewash (luminance spread p90-p10 of 53-56 against the render's 34), white fringe up to 2.5 cm and bright dots at
+the pocket corners (bar tacks per references.md, not rivets: see "Read the reference notes before adding hardware").
+- Evidence: `projects/mosh-pit-top/review/cutoffs-vs-turnaround-to-scale.png`; images 03, 07, 08
+- Status: open
+
+### 2026-11-28 · Review · A whole outfit in one textured render
+`tools/render_sock_hop_poses.py` draws several workbench collections at once (`item=MP_Top,MP_Wraps,MP_Boots`), each with
+its own stage-6 previews (`textured_<collection>=<dir>`), in any game pose, with `two_sided=1` for the 2S items. The
+game's `idle-0.00` frames a full body in a 2.0 m tall view aimed 10 cm under Root_M; the rest pose's arms leave that frame.
+Used for the Mosh Pit full-body sheet the user asked for after the wraps' 1.0.0.4.
+- Evidence: `projects/mosh-pit/review/full-outfit-1.0.0.4.png`
+- Status: open
+
+### 2026-11-28 · Textures · Wound strips and wraps: frames from straight islands, a drawn fray, holes from the frame's extent
+Mosh Pit wraps stage 6 (`tools/texture_mosh_pit_wraps.py`; numbers in `projects/mosh-pit-wraps/review/stage6-texture-report.json`):
+- **A strip laid straight at stage 5 gives its texture frame for free.** Along = the island's longer UV axis, across = the
+  other, measured from the inner face's edge; a stadium profile (round of pi x thickness / 2, flat, round) says where the
+  rounded edges are. The free edge is the side whose texels are covered: one ray per texel out along the normal for 6 mm,
+  storing the region it hits, then the covered layer's edge per 1.5 mm bin along the strip, median-filtered.
+- **A ragged edge on a strip with its own inner face can't go in alpha.** The inner faces sit right under the outer one
+  (islands at 0.1 density), so a cut in the outer face only shows the inner face's straight edge; cut into the round
+  alone it is under 0.6 mm (two texels). The fray is drawn instead: a smooth last-warp line, a third of the weft ends gone,
+  reach 0.2 + 1.8 x hash^2 mm, the strip underneath in the gaps (dark under ivory, ivory under dark). Regular ends read
+  as a comb; make them uneven first.
+- **Place holes from the frame's and keeper's extent along the strap, not from the nearest uncovered texel.** That texel
+  was on the keeper's side, and the second hole fell off the island. A KDTree of the band's texels gives each piece's
+  span along the band; holes go 8.5 and 29 mm past the frame on the side away from the keeper (image 16 [measured]).
+- **A knuckle zone is a band across the joint, not a falloff from it.** A distance falloff from the joint's point peaked
+  near 0.3 at the surface and zoned 0 texels; `(1 - ss(2, 8, |t|)) x ss(1, 5, (p - J) . back)` zoned 2,965.
+- **Library:** `texlib.leather_wear` (scuffs, flecks, two crackle networks; the boots' and belt's settings are its
+  arguments), `texlib.aged_metal` (grime, pits, gloss), `drape_wrinkles(axis=...)` for folds along a limb,
+  `plain_weave` and `herringbone` (drawn, 2x2 supersampled). The boots and the top's belt now call the first two.
+- **Measured reference colours didn't bear out the plan's "tapes a shade darker"**: tapes #D0C4B9 against the wrap's
+  ivory #D5C3B6 (images 20 and 18).
+- Status: open
+
+### 2026-11-28 · UV · A glove's side seam, saddles at the finger webs, tapered strip ends, outlines that cross
+Mosh Pit wraps stage 5 (`tools/uv_mosh_pit_wraps.py`; gate in `projects/mosh-pit-wraps/review/stage5-uv.json`):
+- **On a remeshed surface, route a side seam as a path, not by classing faces.** Each glove face classed back or palm by
+  its side of the plane through its nearest bone gave a seam that stepped face by face (QuadriFlow's quads don't line up
+  with the side) and island outlines that crossed themselves. The fix: one cheapest edge path cuff → each fingertip in
+  turn → cuff, each edge paying 1 + 30 x min(1, its distance off the target plane / 3 mm) [mine]; then clear teeth (a
+  face cut on three sides, the cuff edge counted: the path takes its free side).
+- **A finger web is a saddle, and no unwrap flattens a seam turning back on it.** 390 degrees round the ring-middle
+  web's lowest point [measured]; one half took 329 there. Angle-based, conformal and minimum stretch (20 and 200
+  rounds) all folded the lobes at the slot's end (13-827 cells). A local re-solve with the rest pinned
+  (`uvlib.unfold_islands`) cut 86 cells to 21, not 0. What worked: the seam's target line moved toward the palm near each
+  web, so the seam crosses below the saddle in a broad U and the back half keeps the web whole. Sensitive: shift 2-4 mm
+  by fade 6-15 mm gave 0-21 cells; 4 mm over 15 mm gave 0 [measured, mine]. Dead ends: darts from the edge into the
+  island (30 pairs, worse); moving one-face spikes across (18 cells, worse).
+- **An outline that crosses itself mis-packs every island near it.** Tessellated, it fell into pieces packed apart, so
+  the island moved and scaled wrongly (glove halves over each other, scale spread 1.85). `uvlib.pack_outlines` now packs
+  such an island (tessellation area off by over 1%) by its own faces.
+- **Don't lay a wound strip's end turns straight.** `meshlib.limb_wrap` clips a strip to a level line, so its first and
+  last turn taper from a 3 mm sliver to full width. Straightened at the mean width they stretched 0.7-2.7x, and the
+  bracer's first turn is 81% in sight. Only the turns between are laid straight now; the ends unwrap free.
+- Status: open
+### 2026-11-28 · Skinning · Arm pieces in the game's loops: residue at the crooks and the fist, and the stand-ins
+The Mosh Pit wraps (glove, strap, striped wrap, bracer, thigh tapes) through 1,238 frames of 16 HUM_F loops, plus 43
+synthetic poses. Rest has no crossings; every pose crossing sits where the body crosses itself in the same frame:
+- **Count the body's own crossings inside a limb.** The arm-into-body baseline (arm against torso) misses the crook and
+  the fist. Group the body's triangles by their first vertex's strongest bone (upper arm against forearm; fingers against
+  the hand; calf against thigh) and count pairs not sharing a vertex: crooks 24-55 pairs, the fist 485-727 in sneak, jump,
+  sprint and assist, calf into thigh 76-194 in the crouches, the two hands 92 in flowers. A layered or denser piece
+  crosses several times more pairs at the same place, so compare where, not how many.
+- **The game's fist is tighter than skinlib's.** `sl.hand_poses` "fist": glove into body 82 pairs, skin 1.4 mm out. The
+  sneak's fist: 2,338 pairs, skin 3.1 mm out (inspect 3.4). Test anything on the fingers in the sneak, jump and sprint
+  loops. The elbow is the other way: synthetic 130 degrees, the game's 109 at most.
+- **"Skin out past the nearest glove face" counts contact.** Between pressed fingers the nearest face is the next
+  finger's. None of the 3.4 mm shows from outside, the palm or below (stage4-wraps-poses.png). Read it with renders,
+  or measure against the glove face over each skin point.
+- **A thick layer stretches more than the skin at a joint's point.** The wrap's outer face, about 5 mm out, stretched up
+  to 3.1 times at the point of the elbow (flowers) where the skin under it stretched 2.1; within 6 cm of the joint the
+  wrap's 99th percentile was 0.1-0.2 over the skin's. The strips' steps flatten there into a smooth cap.
+- **Posed renders: `poserender.py`** (moved from four outfits' copies). A shot aimed at a joint follows the piece's 64
+  nearest vertices. A fixed clip cut posed hands open; `near=None` clips 4 mm in front of the piece, which cuts the thigh
+  away from a palm view. Elsewhere keep a fixed clip, or the body round the piece gets holes.
+- Evidence: `projects/mosh-pit-wraps/review/stage4-wraps-poses.json` (by loop, body baselines, stretch against the skin),
+  `stage4-wraps-poses.png`; `tools/check_mosh_pit_wraps_poses.py`, `tools/render_mosh_pit_poses.py`
+- Status: open
+
+### 2026-11-28 · Modelling · A glove over the hand: an offset shell, remeshed, and what an exact offset gets wrong
+The Mosh Pit glove is the first piece over fingers that stay drawn (no mask covers one hand only). The method, and its
+traps, in the order they bit:
+- **One shell, not five tubes.** At the webs the fingers come within 1.9-3.4 mm of each other, so tubes 1.5 mm off each
+  would cross. The level set of the skin's distance (`ml.distance_grid`, 1 mm grid) joins them at the webs as leather
+  does. `ml.surface_nets` needs its `SHEETS` table (crossings paired round each cube face's inside corners), or the
+  webs come out non-manifold (10 edges, 20 pinched vertices).
+- **QuadriFlow refuses edges under 0.1 mm** ("needs to be manifold"): scale the nets ×100, remesh, scale back.
+- **Its faces are one size, and a finger is barely bigger.** 7-9 mm faces put six or seven round a finger, each side
+  chording 0.8 mm inside: 729 of 1,813 skin vertices came under 1 mm. Pushing faces out moved 1,066 vertices up to 3 mm;
+  doubling the target cost 14.6k triangles and still left 270. What worked: cut only the sides whose middle comes within
+  1.2 mm of the skin (round a finger, not along it, so a quad becomes two), three rounds, 9.0k triangles, then a push
+  of at most 0.5 mm. Cutting by sag below the level set cut every valley chord too (28k triangles).
+- **Measure clearance along the skin's normals, from under the skin.** The nearest glove face between two fingers can
+  be the next finger's, facing away; pushed by that reading, the shell ran away to 29 mm.
+- **Faces with two sides on the edge go flat** once the edge is laid on its plane (folded 100-154°). Take the lone
+  corner out of a quad, drop such a triangle, and hold inner vertices a few mm under the plane.
+- **An exact offset copies the body's facets.** The forearm is about 20 flat faces round; its offset is flats joined
+  by arcs, and the cuff's edge, sampled every 3.3 mm, read as a 19-sided tube. Low-pass the edge loop
+  (`ml.smooth_loop`, 8 harmonics). Blurring the distance field instead pulled the tube 1.4 mm in and left it uneven.
+- **An offset of a hollow is sharper than the hollow.** The wrist's crease came out as pinched dimples over smooth
+  skin. Relax one way only (vertices may move out, never nearer than the offset) across the wrist: hollows fill, the
+  rest stays.
+- Evidence: `tools/create_mosh_pit_glove.py`; `projects/mosh-pit-wraps/review/stage3e-glove.json`, `stage3e-glove.png`
+
+### 2026-11-28 · Modelling · A cuff over another layer's end: read the layer from outside, ramp its step
+The Mosh Pit bracer lies over the striped wrap's end. Three tools in meshlib, and one bug:
+- `limb_outer` reads a layer's outer face by rays from outside, toward the axis (the first hit is the face a cuff
+  meets; a ray from the skin outward meets the layer's lining first).
+- `ramp_under` raises each angle's profile of that field to a cone, no steeper than a slope (1 in 4 here). Followed as a
+  step, 6 mm over 1 cm at the wrap's end, the cuff's strip crossed itself 176 times: each turn's rows fell at different
+  t on the steep ramp, so two lapped layers took different corners of the curve. Leather bridges the step anyway.
+- `limb_wrap` and `limb_band` take the gap as a function of t (4 mm at the wrap's end to 3 at the hand, the plan's
+  numbers); `ball_end` closes a wire in a ball (the arcs); `torus` makes a ring.
+- `limb_axis` measured t from where its sampled range began when the range didn't contain the zero joint (np.interp
+  clamps): every t on the bracer was 55 mm off and the wrist girth read 228 mm, not 141. The range now always spans 0;
+  the 3c report came out byte-identical.
+- Evidence: `tools/create_mosh_pit_bracer.py`; `projects/mosh-pit-wraps/review/stage3d-bracer.json`
+- Status: open
+
+### 2026-11-28 · Reference · Brief: the bracer's detail sheets put the ring mid-cuff; the turnaround at three quarters
+Images 19 (the bracer alone) and 10 (its ring view) draw the ring at 0.5 of the cuff; the turnaround's front view at
+0.75, between the third and fourth arcs. Built from image 19 it sat 3 cm above the turnaround's; moved to the
+turnaround's, as the thigh-tape entry below advises. The spec counts "six working small spots"; image 19 draws a ball
+at each end of four arcs, eight (built as drawn). Image 19's side view ends the arcs 80-87 degrees round from the front;
+an earlier reading of "about 200 degrees" overall ran them past the ring. For the brief: a detail sheet that shows a
+piece alone should keep its hardware where the worn views put it, and the spec's counts should match the pictures.
+- Evidence: `projects/mosh-pit-wraps/review/stage3d-bracer-vs-turnaround.png`; images 03, 10, 19; docstring of
+  `tools/create_mosh_pit_bracer.py`
+- Status: open
+
+### 2026-11-28 · Modelling · A wound wrap through a joint: a bent frame, true widths, and three ways laps go wrong
+`ml.limb_axis` gives a frame along a bent limb's centre curve (section centroids, smoothed, e0 carried without
+twisting), and `ml.limb_wrap` winds interleaved strips in it at their true width on the surface. Through HUM_F's elbow
+(19 degrees) the bend's inner side would narrow strips by a third if widths were taken along t. Three faults on the
+Mosh Pit wrap, and the library fixes:
+- Over a bend's outer side the surface runs longer than the centre line, so 24 mm strips at a 20 mm spacing stopped
+  lapping over the elbow's back and touched (64 crossings). `min_lap` keeps 2 mm of t under the next crossing.
+- Where the strips slant, the crossings bunch and overlap more (at 42 degrees, 9 mm square to them, not 4). A lift
+  ramp of fixed length then runs into the next lap and the lifts stack turn on turn: 6-11 mm at kappa 6, and the
+  strips folded. Each ramp now ends before the crossing above starts.
+- The mesh draws the lift straight between a section's rows (3.8 mm apart), above the smooth curve: laps checked against
+  the curve crossed (248 at kappa 4). Laps and the top turn now read the lift as meshed.
+48 sections a turn looked the same as 64 at three quarters of the triangles; 4 rows across a strip crossed.
+- Evidence: `tools/create_mosh_pit_arm_wrap.py`; `meshlib.limb_axis`, `limb_wrap`; `projects/mosh-pit-wraps/review/stage3c-arm-wrap.json`
+- Status: open
+
+### 2026-11-28 · Reference · Brief: the wrap's pictures draw level bands and slanted ones, and a wound strip can't do both
+The turnaround draws the striped wrap's crossings level in its front, back and outer views, and image 18 draws them
+level in its front view but slanted in its side view. A strip wound round an arm rises a full pitch every turn
+somewhere. Gathering the rise on the inner side, at the edge the front and back views see, came closest (kappa 4:
+level from the front and the outside, one diagonal on the inner side); spread round (kappa 2) it tilted the front's
+bands about 10 degrees. For the brief: for a wound piece, ask which side the turns rise on, and have every view agree.
+- Evidence: `projects/mosh-pit-wraps/review/stage3c-arm-wrap-vs-turnaround.png`; images 03, 10, 18
+- Status: open
+
+### 2026-11-28 · Review · Place a piece along a limb with the limb straightened, fingertip to fingertip
+The turnaround's arms hang lower than the body's, so heights don't carry over. Read off the wrist and the glove's cuff,
+the forearm strap seemed 1.7-2.7 cm below the elbow joint, and I built it at 2.7. Turned so each forearm runs straight
+up, scaled by hand length and set fingertip to fingertip, the turnaround puts its centre 0.2 cm below the joint, 2.5 cm
+higher; the two arms' outlines (the narrowing above the elbow, the forearm's widest point) line up, which is the check
+that the alignment holds. Mark the body's joints scaled by the view's foreshortening (0.961 for this forearm in front view).
+- Evidence: `projects/mosh-pit-wraps/review/stage3b-strap-vs-turnaround.png`; `tools/compare_mosh_pit_arm.py`
+- Status: open
+
+### 2026-11-28 · Skinning · HUM_F's forearm skin follows the elbow's blend for 3 cm below the joint
+Elbow bends of 60-140 degrees (Elbow_R turned about the forearm x front axis), the body's own weights: skin 0-5 mm below
+the joint strays 4-7 mm (median; up to 21) from the forearm's rigid move, the vertex ring about 17 mm below 10-19 mm,
+and from 30 mm down it moves rigidly (0.0 median, under 0.6 mm). Skin edges in a 29 mm strap's span squash to 0.26-0.55
+of rest centred on the joint, 0.69-0.90 centred 27 mm below. Only a band whose upper edge is 30 mm below the joint sits
+on skin that doesn't change shape. So a stiff band near a joint either keeps that distance, bends with the skin, or
+lets the skin through: decide it at stage 4 and in game.
+- Evidence: [measured] 2026-11-28, `mosh-pit.blend`, skinlib.bone_mats + deform, Kabsch fit to the skin 45-200 mm below
+  the joint
+- Status: open
+
+### 2026-11-28 · Modelling · A buckle frame's corners must be rounder than its rims are wide
+`ml.buckle_frame` sweeps each bar round a corner of radius corner - bar / 2, so the bars' inner edges run at corner - bar:
+4 mm corners on 4.5 mm rims folded into themselves (108 crossings on the forearm buckle); 5 mm cleared them. The
+library now refuses such a frame.
+- Evidence: `tools/create_mosh_pit_forearm_strap.py`; `meshlib.buckle_frame`'s assert
+- Status: open
+
+### 2026-11-28 · Reference · Brief: the spec's words and numbers disagreed on the forearm strap
+The spec's words have the strap begin "about one fifth of elbow-to-wrist distance" (its upper edge 4.7 cm below the
+joint), but its heights (133.8-132.0 cm) and diagram 01 put it at the elbow, and the turnaround agrees with the heights. A spec that gives each position one way, as a distance from
+a named joint along the limb, would leave nothing to reconcile.
+- Evidence: `projects/mosh-pit/reference/spec.md` line 59; `projects/mosh-pit-wraps/review/stage3b-strap-vs-turnaround.png`
+- Status: open
+
+### 2026-11-28 · Reference · Brief: the fit diagram put the thigh tapes and wrap up to 5 cm under the turnaround's
+The Mosh Pit spec read the thigh pieces' heights off diagram 01's front view. Measured on the turnaround (front and back
+views, column by column), the right tape's outer side is 2 cm lower than the spec's, the left tape is level side to side
+where the spec slopes it 4 cm, and the crossed wrap sits 2.4-5.2 cm higher. The diagram's side views disagree with its
+own front view by about 2 cm too. Image 11 (the pieces on the body) draws each piece alone in the same frame, so the
+wrap sits as high as the tape there: good for shape, useless for position. The turnaround also draws the wrap's X in
+the front, back and side views, which two passes round a thigh can't all give (they cross twice). Lessons: take
+positions from the turnaround, and check every height in the spec against it before modelling, not after a test; fit
+rings to its outlines rather than reading them by eye (my first reading put the wrap's centre lines crossing at the
+front, where only the outlines cross). For the brief: the fit diagram must match the turnaround's heights; a detail
+sheet that isolates pieces should keep them at their worn heights.
+- Evidence: `projects/mosh-pit-wraps/review/stage3a-thighs-vs-turnaround.png` (A spec, B fitted); `HEIGHTS` and the
+  docstring in `tools/create_mosh_pit_thigh_wraps.py`
+- Status: open
+
+### 2026-11-28 · Modelling · Bands round a limb are in meshlib; laying one band over another
+`ml.limb_band` builds a band round a limb from a ray-cast skin field (moved from the Aerobics sweatbands with
+`fill_periodic`, `smooth2d`, `fit_above`, `ring_part`, `outward`, `loop_lengths`; the Aerobics report came out
+identical). Its centre line is any function of the angle, so tilted and saddle rings come free. Laying a second pass over
+the first (the Mosh Pit crossed wrap) took three fixes before 0 crossings: lift over the lower band's span at the
+neighbouring angles too (a sloping edge moves 2-3 mm between angles: 248 crossings), widen the lift by one of the upper
+band's rows (a face across the step cut the corner: 131), and part the two by 0.3 mm, not 0.1 (opposite shears put the
+two bands' diagonals up to 0.15 mm apart: 20).
+- Evidence: `ml.limb_band` docstring; `projects/mosh-pit-wraps/review/stage3a-thighs.json`
+- Status: open
+
+### 2026-11-28 · Tooling · Rerun a chain of create scripts from its outermost script
+The Mosh Pit cutoffs are built by a chain: the belt script runs the details script, which runs the shell script, and
+the belt script then rebuilds the belt loops over the belt. Saving a change to the pocket bags from the details script
+alone put back the loops as the details script makes them, and the export refused 941 crossing pairs between the belt
+and her right front loop (x -101, z 1.084). The skin script's docstring already named the belt script as the one to
+run. Rule: when create scripts run each other and a later one rebuilds pieces an earlier one made, save from the
+outermost script in the chain, and say in each inner script's docstring which script to save from.
+- Evidence: `reference/game/workbench/build-mosh-pit-bags-logs/7.log` (the refused export); `tools/create_mosh_pit_belt.py`
+  docstring, "The loops are rebuilt here over the belt"
+- Status: open
+
+### 2026-11-28 · Reference · Brief: the fit diagram's pocket bags were 4-5 cm shorter than the turnaround's
+In the 1.0.0.2 test the user found the Mosh Pit cutoffs "a little too short. the source image they appear lower on the
+leg a bit". Measured, the outer hem stood 3 cm over the turnaround's (101-102 cm against 97-99), so I rendered a lowered
+hem beside the current one and the turnaround at one scale with height lines. The user kept the current hem: what they
+had seen was the pocket bags ("the exposed inner pocket material extends lower in the reference model"). The fit
+diagram drew the bags' tips at 95.6-96.4 cm; the turnaround hangs them to 90.6-92.0. Lessons: when the user says a part
+looks off against the reference, show the reference and the model side by side at one scale before rebuilding, and
+let them point at the part; check each fit-diagram outline against the turnaround, not only against the other diagram
+views. For the brief: the fit diagram's outlines must match the turnaround's, the details that show below an edge
+(pocket bags, fringe, tails) included.
+- Evidence: `projects/mosh-pit-top/review/stage3a-hem-lower-compare.png` (the hem the user turned down),
+  `stage3a-pocket-bags-ab.png`; `BAGS` in `tools/create_mosh_pit_cutoffs_details.py`
+- Status: open
+
+### 2026-11-28 · Export · Slivers folded in the model pass the export by count, and a 25 m texture spike is layers
+- The top's export stopped on 4 triangles wound against their side: the yoke's two wall slivers, 0.15 mm tall, that
+  stage 5 had already counted. `exportlib.export_item(..., against={suffix: n})` now accepts exactly that many by
+  design, as `joints` does for crossings, so one more fails.
+- `make_lods.py`'s texture slide at 25 m read 400 mm at the 99th percentile on the top. The boots read 191 mm and the
+  Y2K jeans' parts 752 mm, and both passed in game. The slide is taken at the nearest surface of the level, which near
+  a facing, a raised panel or the belt can be another layer at 3 mm tolerance. Read it beside the surface distance
+  (top: 2.98 mm max) before treating it as a fault. The Mosh Pit wraps, strips stacked over strips nearly everywhere
+  (39,843 of 43,652 vertices within 8 mm of another layer), read 270 mm at 12 m and 400 mm at 25 m with the surface at
+  1.44 and 1.96 mm max.
+- Evidence: `tools/export_mosh_pit.py` (AGAINST); `projects/mosh-pit-top/review/lods.json`,
+  `projects/mosh-pit-wraps/review/lods.json`,
+  `projects/y2k-jeans/review/lods.json`
+- Status: open (blender-recipes.md §4; the LOD guide)
+
+### 2026-11-28 · Tooling · Windows can hold a PNG Blender has just saved
+`texlib.write_png` saved the Mosh Pit top's 21 MB NM.png, then `strip_png_metadata` failed to rewrite it with
+OSError 22 (Invalid argument). The rerun went through. Another process, probably the virus scanner, had the new
+file open. The strip now retries 6 times with growing pauses before raising.
+- Evidence: the first `tools/texture_mosh_pit_top.py` run, 2026-11-28
+- Status: open (failure-modes.md)
+
+### 2026-11-28 · Textures · Three causes of height steps on the Mosh Pit top, and their fixes
+Each was traced by counting `height_steps` after each recipe step, then printing a step texel's field values beside
+its neighbours'.
+- **A turned edge raised on one face only.** The crop top's fold relief was added to the outer face and not the
+  facing, and they meet in one island at the fold: 7,865 steps. Raise both faces as a function of the distance from
+  the fold: 0.
+- **A traced seam that jogs.** The cutoffs' outseam UV cut follows the mesh edges and moves 8 mm sideways within
+  10 mm of height. After smoothing over 5 mm, the nearest-sample arc length still jumped 4–7 mm between texels
+  0.26 mm apart, and the pucker ridges, phased by that length, stepped 0.3 mm. A seam that should run straight is
+  now drawn straight (rays toward the middle at the cut's mean depth) instead of traced. A line's bends need a
+  radius above its field's reach.
+- **Past a line's end, the side is noise.** Which side of a line a texel is on (`kd_sided`'s sign) flips at
+  random beyond the line's ends, so one-sided welts and rows jumped where the outseam and inseam meet the raw cut.
+  Fade one-sided features over ±1 mm of the arc length's ends. Decide the side by sign, one side per line, not by
+  height: an inseam runs level through the crotch.
+
+After these, 46 of 2.5 million denim texels step (the hem lip behind the crotch). Another 870 are the threads left
+across the rips, which are steep on purpose, like stitching.
+- Evidence: `tools/texture_mosh_pit_top.py` (`side_line`, `Canvas.front_of`, `seam`); scratch
+  `steps_diag.py` runs, 2026-11-28
+- Status: open (texturing.md §2, the height-step check)
+
+### 2026-11-28 · Textures · Construction lines from mesh edges are texlib functions
+The Mosh Pit cutoffs were the second garment to draw seams from the mesh's own edges (the Y2K jeans the first), so the
+steps moved into texlib:
+- `edge_seams(obj)` and `edge_kinds(m, faces, seams)` sort edges into UV seams, region borders and free edges, with
+  their two regions sorted.
+- `lines_of(m, edges, pick)` gives the chains whose edges pass `pick(kind, r1, r2, midpoint, direction)`.
+- `smooth_line` and `line_samples` smooth a chain and sample it. Snap the smoothed line back onto the surface.
+- `kd_sided_near` is `kd_sided` with `kd_near`'s voxel test first.
+
+Pass a panel's own faces to `edge_kinds` to get its outline without its walls. The Y2K script keeps its own copy, since
+it passed in game.
+- Evidence: `tools/texture_mosh_pit_top.py` `line_fields`; `python -m unittest tests.test_outfits` 98 OK (2026-11-28)
+- Status: open (texturing.md §1, SKILL.md's texlib row)
+
+### 2026-11-28 · UVs · A raised panel's walls lay out as strips along its outline
+shoelib's raised panels stand one quad on each outline edge, each with four vertices of its own, so the edges render
+hard. Unwrapped, every wall is an island of one quad: the Mosh Pit cutoffs' pocket edges, coin pocket, fly, yoke and
+back pockets have 1,268 walls between them. `uvlib.wall_strips(walls, tops, uvl, density, seg_len)` chains them by
+their shared top corners and lays each as a trapezoid side by side. The chain is cut every 0.12 m [mine] and each unit
+is mirrored to wind as its panel. `pack_outlines(..., units=)` then packs each unit as one rigid rectangle: 21 units
+in place of 1,268 specks, all at density 1.0 (p5–p95 1.00).
+- `wound_wrong` counts walls still against the panel after that. The two on the yoke are slivers 0.15 mm tall at
+  tight inner corners, folded in the model itself (their normals point the opposite way from the walls beside them).
+  They're invisible; anything larger there would be a modelling fault.
+- Evidence: `tools/uv_mosh_pit_top.py`; `projects/mosh-pit-top/review/stage5-uv.json` (info, "walls")
+- Status: open (`references/uv-layout.md`, step 6)
+
+### 2026-11-28 · UVs · Fill the map: give high density only to the face that carries the art
+The first Mosh Pit top layout filled 54% of the map at 3,726 texels/m. Two islands used high density where nothing
+needs it:
+- The belt's badge piece is cut from a closed band. At badge density all the way round, its edges and the inside face
+  against the shorts took 418 cm² of map at the base density. Two more lengthwise cuts (`ring_cut`'s grid loops) along
+  the outer face's top and bottom left 37 cm² of face at 2.7, which is 270 cm² of map.
+- Straight bands (rims, waistband, fringe) were pinned with the cloth's grain. Letting them turn, as the tee's do,
+  put the 874 mm waistband upright along the map's edge.
+Together: 55.7% and 3,791 texels/m with the badge and pin art raised from 2.5 to 2.7 (9.3 to 10.2 texels/mm). Y2K
+filled 67%, Sock Hop 62%.
+- Pick a badge's cut rows by height, not by flatness. The band bulges across its width, so the rows within 0.6 mm of
+  its farthest point were 16 mm of a 43 mm face.
+- Check where the loops sit before placing anything on a belt. Plan §5.7's centre-back badge sat under the centre-back
+  loop (x −5.5 to 5.5 mm); centred in the gap to the next loop it is at x −66 [mine, to show the user].
+- Evidence: `projects/mosh-pit-top/review/stage5-uv.json`; the runs of 2026-11-28 (scratch)
+- Status: open (`references/uv-layout.md`, step 6, "The longest panel sets the map's scale")
+
+### 2026-11-28 · Export · The export steps are a library: exportlib.py
+Every outfit's export script was a copy of the one before (Aerobics, Y2K, Sock Hop dress, Sock Hop shoes). The steps
+they share are now `scripts/exportlib.py`: `export_item(project, collections, meshes, unique=, apart=, joints=)` copies,
+splits n-gons in UV space, joins, gates UV winding and crossings at rest (with the by-design counts), runs check_garment
+in the export scene, writes the GLB and refuses a mesh over 65,535 vertices. A mesh whose name ends in `_Skin` gets a
+black COLOR_0 and keeps the body's UVs. `tools/export_y2k.py` and `tools/export_sock_hop_shoes.py` call it now, and
+`tools/export_mosh_pit.py` was written on it. Re-exported on the library, all four items' GLBs are the same content as
+the shipped ones (`inspect_build.py glb-compare` against the shipped GLB with its LODs dropped: tangents 1e-4). The only
+difference is the close-up mesh's `LODDistance`, which make_lods sets afterwards. The shipped files were put back.
+- Still copies: `export_dorothy.py` (texture tiling, split_off), `export_aerobics.py`, `export_sock_hop.py` (cloth,
+  proxies, backs). Move them onto the library the next time each is touched, and compare the same way.
+- Evidence: the four glb-compare runs, 2026-11-28 (scratch); `tools/export_mosh_pit.py`
+- Status: open (SKILL.md's stage table, row 7; `references/blender-recipes.md` §4)
+
+### 2026-11-28 · Build · A partial test bundle loses its bag with the item that owns it
+The bag (`loot.json`, delivery container) belongs to one member project; the others say `"delivery": "none"` and go in
+it. A test bundle without the bag's owner builds without error and gives an empty TreasureTable.txt: nothing reaches
+the game. For the Mosh Pit boots-only test (1.0.0.1) the boots' loot was set to `"direct"` (into the tutorial chest).
+Put it back to `"none"` when the bag's item rejoins the bundle. Check the built TreasureTable.txt before deploying.
+- Evidence: `projects/mosh-pit/src/Public/MoshPitOutfit/Stats/Generated/TreasureTable.txt` (empty at the first build)
+- Status: open (the builder could refuse a bundle whose members all say none; `docs/windows-workflow.md`)
+
+### 2026-11-28 · Reference · Brief: the spec's thread and wear colours disagree with the pictures
+- The spec's item 11 says "dark topstitch along shaft quarter, toe/vamp seam and back stay" and the plan put the
+  thread on Cloth_Secondary with the lining. Images 12-14 draw every row pale: the welt's dashes nearly white, the
+  straps' and seams' a pale tan.
+- The palette lists the boot's black (#222223), the rubber, the pewter and a tan thread (#8A7455), but no colour for
+  the pale crackle and scuffs that cover the boots. Measured on image 12: #A69F99 to #CEC5BB, a pale warm grey.
+- Its "6.3 toe seam, 11.9 upper vamp" are heights with the foot lifted on the drawn platform (plan 5.1) and don't
+  say where on the foot the seams run. I read the toe cap and vamp seams off image 14's side view (67 and 87 mm
+  behind the toe) and the heel counter off images 13 and 14 (they disagree: 72 and 49 mm ahead of the heel).
+For the next revision: ask the spec to give each colour that covers a visible share of the item (wear, crackle,
+thread) a palette entry, to check the words against the pictures, and to place seams by distance from the toe or
+heel along the foot.
+- Evidence: `tools/texture_mosh_pit_boots.py` (TARGET, CAP, VAMP, COUNTER and their sources)
+- Status: open
+
+### 2026-11-28 · Texture · Pale wear on a near-black dye needs a channel of its own
+The game multiplies BM by the dye, so under a near-black default a texel can't get paler than that dye, however
+high its tone. The Mosh Pit boots' pale crackle on Leather_Primary (soot black, plan 5.4) came out as faint dark grey
+lines even at tone 0.90 on a 0.40 leather: invisible from a step back. The same cracks, scuffs and thread on
+Leather_Tertiary, solved so a crack's core is the reference's #B8AFA8, read as the reference's pale crackle. Ramp a
+wear texel's tone from near black (0.04) where it joins the leather, so the channel switch leaves no edge.
+- Cost: the wear is its own dye, and a dye sets it. All 108 dyes in the game's bank (Shared.pak
+  `[PAK]_DYE_Colors/_merged.lsf`) set Leather_Tertiary. On most it is a dark brown or grey near the dye's main
+  leather, so the cracks go dark and fade much as the greyscale wear does. On a few they stand out: near white on
+  PurpleRed_01 and the White* dyes, peach on IceCream_04, red (#BC2626) on grey leather on YellowRed_01. The pale
+  crackle shows as drawn only undyed. The top item's thread is Leather_Tertiary too, so one dye recolours both.
+- The user, 2026-11-28, first: B "if the cracks in A could get dyed some bizarre color", then: "let's go with A but
+  with the option of going back to B if I don't like it in-game". `--wear=grey` is the way back.
+- Evidence: `tools/texture_mosh_pit_boots.py --wear=tan|grey`; `projects/mosh-pit-boots/review/stage6-boots-textures-ab.png`;
+  the dye bank, extracted to `reference/game/dyes/DYE_Colors.lsx` (ignored)
+- Status: open (A in the project; the in-game check decides)
+
+### 2026-11-28 · Texture · Lines that follow no edge, a crack network and a sole's grid are texlib functions
+- `tl.level_chains(m, value, faces)`: where a per-vertex field crosses zero, as polylines ready for
+  `sample_chains`. A toe cap seam is a plane through the toe box, a heel counter a circle in side view. The seams can be
+  moved by editing two points, with no remesh and no rebake.
+- `tl.kd_near(samples, pts, radius)`: `kd_query` for the points near a line only (a voxel test first), so a short
+  seam over a large piece costs only the texels near it.
+- `tl.sole_grid(m, tris, K, stations, ref_k)`: a `shoelib.build_sole` sole's station and profile place per corner,
+  with each station's profile arc length. Moved from Derethee's `sole_corners`, which now calls it; on Derethee's sole
+  it gives the same s and k at every one of 19,350 corners.
+- `tl.crackle(p, cell, seed, warp)`: the distance to the walls of a warped Voronoi tiling in 3D. The walls cut by the
+  surface close into polygons, as a dried finish cracks. Where a wall runs nearly along the surface it shows as a
+  wide pale smear, which worn boots show too.
+- Evidence: `tools/texture_mosh_pit_boots.py`; the sole check run 2026-11-28 (scratch `check_sole_grid.py`)
+- Status: open (texturing.md §1-2, SKILL.md's texlib row)
+
+### 2026-11-28 · UVs · A tall boot's upper lays out as one shell cut down the back
+The Mosh Pit boot's upper (shaft to the sole line, rolled rim included, 4,035 faces a side) unwrapped MINIMUM_STRETCH
+as one island after a single cut down the centre back (x 95.7–98.4 mm): no folds, no uneven islands, face density
+p5 0.92 and p95 1.13. The flattened shell looks like a one-piece boot pattern; the instep and toe checker stays square.
+The facing (the collar's first row, turned in under the rim) shares the rim's region, so it is found as the collar
+faces on the free edge and straightened by face set (`straight_faces`): one strip 417 × 20.5 mm. Whole item at 4096:
+6,963 texels/m on the leather, straps and sole side; fill 63% (Sock Hop's shoes: 39.7%).
+- Evidence: `tools/uv_mosh_pit_boots.py`; `projects/mosh-pit-boots/review/stage5-uv.json`, `stage5-boots-uv.png`
+- Status: open (uv-layout.md: footwear; a split at the ankle isn't needed for a straight shaft)
+
+### 2026-11-28 · UVs · A UV relayout wasn't reproducible: cut_topology walked sets of BMesh elements
+Three runs of `tools/uv_sock_hop_shoes.py` gave three UV hashes. The sock's cuts moved 4–8 edges and the sole's 2
+between runs, and the pack moved with them. `uvlib.cut_topology` iterated Python sets of BMesh vertices and edges,
+whose order follows memory addresses, so the boundary loop `disc_cuts` starts from changed. Sorted by index, two runs
+give the same seams and the same `uv_hash`. The Aerobics footwear and Y2K jeans gave their old hashes before and after.
+So a relayout is now a fair test of a refactor. A rerun of the Sock Hop shoes with `--save` would change the shipped
+layout (the sock's cut), so rebake after it.
+- Evidence: scratch runs 2026-11-28 (sock 8 edges from the old run; sorted runs identical, hash cea7eac9…)
+- Status: open (uv-layout.md: proving a refactor)
+
+### 2026-11-28 · UVs · The seam helpers and the stage-5 run are uvlib functions now
+Moved from the shoe scripts, which each had a copy: `split_spec`, `seam_cost` (was `path_cost`), `line_pen` (was
+`back_pen`), `point_pen`, `group_seams`, `cut_each`, `cut_x_mm`, `sole_ring_cuts` (a `shoelib.build_sole` side cut at
+the heel and toe stations), and the run itself: `lay_out` (unwrap, refold, straighten, scale, report uneven islands),
+`pack_item`, `mirror_item` (unflip, mirror, the group attribute). `uv_sock_hop_shoes.py` uses all of them and
+reproduces its hash and seams; `uv_aerobics_footwear.py` and `uv_y2k_jeans.py` use the helpers with identical UVs. The
+jeans keep their own `split_spec` (pieces without a twin). The boots' script is 185 lines, docstring included.
+- Evidence: hashes before and after, 2026-11-28; `tools/uv_mosh_pit_boots.py`
+- Status: open (uv-layout.md, SKILL.md's uvlib row)
+
+### 2026-11-28 · Skinning · The game's sneak bends the toes 69°: a 90° toe fan folds a thick sole
+The footwear rule's numbers came from the walk, run and sprint. The other HUM_F loops bend the foot further
+(`python tools/anim_poses.py <loop.dae> HUM_F` now prints the ankle and toe bends; either foot, degrees):
+
+| Loop | Ankle up | Pointed | Toes | Knee |
+|---|---|---|---|---|
+| sneak (`STAT_Sneak_Combat_01_Loop`) | 27 | 0 | 69 | 149 |
+| sneak walk | 45 | 39 | 30 | 101 |
+| jump (cast) | 57 | 61 | 40 | 135 |
+| landing / fall | 46 / 45 | 13 / 32 | 23 / 31 | 104 / 151 |
+| kneel beside corpse | 0 | 42 | 26 | 158 |
+| run / sprint | 24 / 16 | 38 / 40 | 34 / 32 | 101 / 135 |
+
+A smoothstep over s degrees folds past s/1.5, so the Aerobics toe fan (45-135°, 90°) folds past 60°: in sneak the
+Mosh Pit boots' 26 mm lugged sole folded at the ball (6,759 sole/sole pairs over the loop, 3,070 upper/sole, 10,089
+upper/upper over the vamp). A fan of 20-160° (140°, holds to about 93°) took all three to 0, with no change to the
+floor numbers. Test footwear in sneak, not only the run: it's the loop players hold longest.
+The front ramp the same way: 10-85° folded the instep in the jump (57° up; 178 upper/upper pairs) and the sneak
+walk (45°; 262). 10-100° took them to 0 and 27. Starting it at 5° instead put the shaft's front under the top straps
+partly on the foot, and their crossings in the walk and run doubled. Behind, the ramp can't run past the welt's
+angle (about 110°): at 30-150° the upper and the sole sheared against each other there (17,234 pairs in the kneel).
+The remaining upper/strap pairs are 0.18-0.34 mm deep in the walk, run and sprint (0.93 in the jump), under a pixel.
+- Evidence: trials v0/v2 (`tools/check_mosh_pit_boots_poses.py`, loops idle..corpse at 0.2 s, scratch JSONs in
+  `temp/mp-boots/`); `tools/anim_poses.py` `ankle_flex`, `toe_bend`
+- Status: open (for skinning.md "Closed footwear", Span and Toes)
+
+### 2026-11-28 · Skinning · A tall boot in the kneel and the deep crouch: what weights can't fix
+Two faults stay in the Mosh Pit boots after the ramps were widened, and both are the pose's own:
+- **Kneel** (`CUST_KneelingBesideCorpse`, foot pointed 42°): the shaft's back wall stands 5.6 cm behind the ankle and
+  spans 46° of angle between the welt and z 0.10. Pointing the foot swings the heel counter up into the shaft, the
+  back crumples (about 16,000 upper/upper pairs over the loop), and the Achilles comes through it. The bare heel
+  crosses the shin there too (218 poses with the bare feet into the body). In the renders the back crumples against
+  the buttock, and no skin shows. The ramp can't widen past the welt (entry above).
+- **Deep crouch** (sneak, kneel, fall; knee 149-158°): the rim goes up to 49 mm into the back of the thigh, where the
+  bare calf goes 37-45 mm in the same frames. The boot adds the rim's 9-10 mm stand-off.
+The drawn shin never came through the shaft in the walk, run, sprint, sneak or jump: its margin stayed at 3-4 mm. So
+the lower leg needn't be replaced (entry below). The floor: the boots sink 3-14 mm more than the bare foot while it
+stands (walk 36 against 22 mm, sneak 15 against 11); the Sock Hop shoe sank 47-64 mm in sneak. In the kneel the
+toe box goes 25 mm into the floor, where the bare foot's top lies on it, because the boot is longer and deeper.
+- Evidence: `projects/mosh-pit-boots/review/stage4-boots-poses.json`, `stage4-boots-poses.png`; the rim depth from a
+  scratch probe (`temp/mp-boots/diag_rim.py`)
+- Status: open; shown at the stage-4 gate; the user: "Looks good. Proceed" (2026-11-28), weights saved
+
+### 2026-11-28 · Skinning · A rigid buckle on a bending joint: stiffen the leather under it, not the buckle
+The Mosh Pit boots' lowest buckle sits on the outer ankle bone, where the upper's leg share runs from 0.1 to 0.75 across
+its 31 × 42 mm footprint (0.65 apart; the three on the shaft: 0). Rigid on the strap's weights at its centre, it
+crossed its strap in every pose, idle included (496 pairs over the loop; walk 850, sneak 4,103). Fitted vertex by
+vertex to the strap instead, the frame and its prong crossed each other (900 in sneak walk) and the frame bends.
+What worked: `sl.stiff_patch` blends the shell's weights to the buckle's own set within 28 mm of its centre, back to
+its own by 50 mm [mine]; the straps are fitted to that shell as before, and the buckle takes the set. Every buckle
+crossing went to 0, with no other count worse except 110 body pairs in sneak walk. Stiffening the straps as well, or
+every buckle's patch, put new strap crossings at the patches' edges (walk 65 to 216). So patch only where the
+weights under the part vary (`--patch-vary`, 0.02).
+- Evidence: trials v0, v1, v4, v8, v9 (`tools/skin_mosh_pit_boots.py`, `tools/check_mosh_pit_boots_poses.py`)
+- Status: open (for skinning.md, rigid hardware on footwear)
+
+### 2026-11-28 · Skinning · The angle-round-the-joint footwear weights are a library class (FootwearWeights)
+`sl.FootwearWeights(rig, front, back, core, core_t, toes, toe_reach, toe_core)` holds the Aerobics method (its
+`from_shin`, `leg_share`, `toes_share`; calling it gives a point's finished weights). `tools/skin_aerobics_footwear.py`
+uses it and its seven pieces' weights came out identical, vertex for vertex (dumped before and after, 2026-11-28).
+The Mosh Pit boots are its second user. `toes=None` leaves the foot on Ankle alone.
+- Status: open (for skinning.md "Closed footwear", SKILL.md's skinlib row)
+
+### 2026-11-28 · Modelling · A strap at the leather's own thickness reads as tape
+The Mosh Pit boot straps at the spec's leather thickness (2.4 mm) with square edges looked "rather thin, almost
+tape-like" to the user, and the 3 mm deep buckle frames too thin. A strap reads by its edge: the spec's edge table had
+already put the straps' tops 4.5 mm over the boot ("0.45 over boot"), which I had read as a stand-off. `ml.strap_n` and
+`ml.lay_strap` now take a thickness per row across, so the edge rows can be thinner and bevel the edge. A/B/C sheet:
+A 2.4 mm square, B 4.2 mm bevelled with 4.5 mm deep frames, C 5.5 mm with 6 mm frames and image 12's 4.5 mm rims.
+Read a spec's ease for a strap as where its outer face is, and bevel every leather strap's edges.
+- Evidence: `projects/mosh-pit-boots/review/stage3-boots-straps-abc.png`; `tools/create_mosh_pit_boot_straps.py`
+  (`--look`)
+- Status: open; the user picked C ("go with C", 2026-11-28), now the script's default and saved to the workbench
+
+### 2026-11-28 · Modelling · Boot straps in a plane, and the buckle frame in meshlib
+The Mosh Pit boot straps (`tools/create_mosh_pit_boot_straps.py`) each lie in one plane: level for the upper three,
+tilted 23° for the one over the instep. Rays cast in that plane from the shaft's middle find the outermost surface
+(upper or sole) for five rows across. The rows are bridged over dips at 1 in 2 (Sock Hop's strap), and `ml.lay_strap`
+settles the strap. Ends are placed by their side-view y on each side, read off the diagram, so the
+buckles landed within 1 mm of 01's (S1-S3; the tilted S4 5 mm). The belt's buckle frame moved to meshlib
+(`ml.bent_frame`, `ml.bend_radius`, `ml.buckle_frame`); the belt's mesh came out identical, vertex for vertex. Cost:
+at the belt's 3 mm sections a 31 × 42 mm buckle with its prong took 1,172 triangles. Sections every 8 mm on the
+straight bars, 4 round each corner and an 8-sided prong take 560, and the straps at 4.5 mm stations 634 each
+(0.05 mm sag on the shaft's front). The boots came to 42,866 triangles a pair.
+- Evidence: `projects/mosh-pit-boots/review/stage3-boots-straps.json`, `stage3-boots-straps.png`; the belt's before and
+  after dumps compared 2026-11-28 (scratch)
+- Status: open (for the skill's modelling.md "Straps on a surface" and "Rigid hardware", SKILL.md's meshlib row)
+
+### 2026-11-28 · Reference · Brief: the boot straps' tails and the lowest strap
+- Tails: the spec gives 1.2-1.7 cm past the buckle; diagram 01 draws 24 mm past the frame and images 13 and 14 about
+  3 cm. I took 01's.
+- Diagram 01, like 02, draws the lowest strap level; the spec and images 12-14 run it diagonally over the instep.
+- 01's back view draws the straps and buckles as if seen through the shaft. Image 13's back view shows nothing crossing
+  the back, so the straps end on the inner side a quarter of the depth from the back.
+For the next revision: ask for each strap's two ends (where it starts on the inner side, how far its tail runs past
+the buckle) as numbers in the spec, and have the back view draw only what shows from behind.
+- Evidence: 01's left view traced 2026-11-28 (buckle centres y -44 mm, the lowest -33; tails to -84 and -74);
+  `projects/mosh-pit-boots/review/stage3-boots-straps.png`
+- Status: open
+
+### 2026-11-28 · Planning · Replacing the lower leg under a closed boot buys pose room, not height
+The user offered the Sock Hop route (a reshaped lower leg) for the Mosh Pit boots. Under a closed boot it changes only
+what the hidden leg can do. Masking `shins` keeps the shin from poking through a stiff shaft when the ankle bends.
+It can't give back the drawn foot's height: the floor and the knee stay put, so the sole's 26-53 mm still comes out of
+the upper. The cost is a skin band above the rim, because HUM_F's `shins` region reaches 0.4-2.4 cm above a 35.4-36.7 cm
+rim [measured], and that band needs a skin twin per race with its own skin material (the Sock Hop tiefling lesson). My
+proposal: keep the leg drawn, and take this route at stage 4 if crouch or sneak shows the shin through the shaft.
+- Evidence: shins region top z 0.364-0.371 against the rim (`tools/create_mosh_pit_boots.py`, RIM_*); the user's
+  suggestion, 2026-11-28
+- Status: open; measured at stage 4 (2026-11-28): the shin never came through the shaft in the walk, run, sneak or jump (3-4 mm margin), so no swap unless the game shows otherwise (entry "A tall boot in the kneel...")
+
+### 2026-11-28 · Review · Hide the masked regions in review renders; cut a plan view
+HUM_F's bare sole sits 6.8 mm under z 0, so under a boot built on the floor the hidden foot showed pink through every
+lug groove of the "sole from below" view. In game `feet` is masked. `render_mosh_pit_review.py --hide=feet` drops those
+body faces as the game does. A plan view from straight above shows the thigh, not the boot, and its picture's turn is
+undefined (the camera's up axis is parallel to the view). Tilt the view 1° (direction (0, -0.02, 1)) and clip above the
+ankle (the view's `cut_z`), with the body off.
+- Evidence: `projects/mosh-pit-boots/review/stage3-boots-shell.png` (first render showed the pink; rerun with `--hide`)
+- Status: open (candidate for the skill's review notes and the next outfit's renderer)
+
+### 2026-11-28 · Modelling · Boot shell on shoelib: drawn shaft sections, a lugged sole, and three traps
+The Mosh Pit boots' shell (`tools/create_mosh_pit_boots.py`, 33,314 tris a pair, 0 crossings):
+- `sl.Solid(leg_tree, hulls=...)` takes one convex section per `SHAFT_Z` (the diagram's lines joined with the leg's
+  sections ±15 mm, offset 5-7 mm) instead of the leg's own rays. With the leg's single section the calf above came
+  within 3.1 mm of the outer wall. The ray-cast path is unchanged.
+- The lugged sole is in the library now (`sl.lug_pattern`, `sl.build_sole(lugs=(pattern, (y0, y1) flat, depth))`), from
+  Derethee's boots, which keep their copy.
+- A sole profile with fixed heights crosses itself where the sole thins round the toe: 436 self-crossings at y
+  0.156-0.164. Scale every height by min(1, height here / full height).
+- The smooth union (`K_FILLET`) swells where the foot box's back meets the shaft's back. The heel stood 6 mm too far
+  back (28.62 cm long) until `FILLET_FADE` 0.040 faded the fillet there (28.23).
+- The collar's roll adds its own height (`ROLL`, 4.8 mm up). Lower the collar line by that much, or the rim lands
+  above the spec's heights (it reached h 372 against 366.7).
+- Evidence: the script's OUT lines; `projects/mosh-pit-boots/review/stage3-boots-shell.png`
+- Status: open (for references/footwear.md and the shoelib docstring)
+
+### 2026-11-28 · Reference · Brief: draw a boot's tread on the floor, not under the bare foot
+Both Mosh Pit fit diagrams stand her on the boots: the tread lies 32 mm under her bare sole (02's outer view: ball
+-32, heel -48 mm) and the welt about where the bare sole is. In game the tread is on the floor and the ankle stays put
+(`footwear.md` §1), so the sole's height comes out of the upper. Kept to the drawn sole (26 mm under the ball, 53 at the
+heel) and the drawn strap heights, the upper between the welt and the lowest strap is about 3-5 cm shorter than drawn,
+and the welt rises 27 mm toward the heel. For the next revision: draw footwear with its tread on the bare sole's line,
+the foot inside where the sole's top lets it be, and give the sole's thickness as a separate number.
+- Evidence: `projects/mosh-pit-boots/review/stage3-boots-shell.png` (the 01 and 02 overlays)
+- Status: open
+
+### 2026-11-28 · Reference · Brief: the Mosh Pit boot sheets disagree with each other
+Four places where the boot's references didn't agree or couldn't be read:
+- Diagram 02 draws the shaft at the ankle 89 mm deep (h 150: y -11.7 to -101); diagram 01 draws it 116 (+3 to -113).
+  Images 13 and 14 show a straight shaft, so 01 was used.
+- 02's outer view draws the lowest strap level (h 97-130). The spec and images 13/14 run it diagonally across the
+  instep (about 23° in side view).
+- Images 13 and 14 aren't at the spec's scale: their strap spacing matches it, but the shaft is taller.
+- The spec's "Welt ~0.4 fore, ~0.6 heel" gives no unit or reference point.
+For the next revision: ask for each footwear item's sections (depth and width at named heights) once, in the spec, and
+have every diagram drawn from them; ask that the lowest strap's angle be stated; give every size with its unit.
+- Evidence: scratch traces of 01 and 02 (temp/mp-boots/), 2026-11-28; `C:\src\bg-outfit-fitter\outfits\indigo-punk-cutoffs\spec.md`
+  item 11
+- Status: open
+
+### 2026-11-28 · Skinning · A facing copies the panel's surface, not its nearest vertex
+The crop top's armhole facing (9 mm deep, 1 mm inside the panel) took its nearest panel vertex's weights, the tee's way,
+and crossed the back panel at the bottom of the armhole in every idle frame: 257 crossing pairs in idle, 154 in walk.
+Interpolated from the panel's nearest surface point (`fitted_top_weights(trims="surface")`, as the cutoffs' facings
+already were): 140 and 65, the torso through the top in walk gone, and the facing at most 0.9-1.0 mm past the panel,
+from 1 mm inside, under the arm [measured]. The tee keeps "vertex" (passed in game; its output unchanged).
+- Evidence: `tools/skin_mosh_pit_top.py` (TRIMS); scratch measurement of the facing against the panel in idle, walk,
+  run and sneak, 2026-11-28
+- Status: folded into the skill's references/skinning.md ("Sleeved tops") (2026-11-28)
+
+### 2026-11-28 · Review · Judge a rigid piece on cloth in its own frame
+The loop check put the crop top's cloth 8-10 mm "through" the pins (its plane and nearest-surface metrics, which spike at
+rounded edges, as its notes warn). In each pin's own frame (the inverse of its blended matrix) the cloth under a pin
+rises at most 1.95 mm in any pose (the badge's rim, arms in a T with the shoulder blades) and 0.85 mm or less under
+the small pins, while the faces stand 2.7-3.6 mm over the cloth at rest [measured]: nothing shows. A rigid piece's test
+is the cloth's rise toward its face, against rest, not crossings at its 0.25 mm lift.
+- Evidence: scratch `pin_rise` measurement 2026-11-28; `projects/mosh-pit-top/review/stage3c-top-loops.json`
+- Status: open (candidate for check_mosh_pit_cutoffs_loops.py and the skill's skinning.md)
+
+### 2026-11-28 · Modelling · A badge wider than the cloth is flat: fit its back to the cloth, not a plane
+`ml.dome` stands a piece on the plane over its rim's highest point, which suits buttons. Under the Mosh Pit's 7.1 cm
+badge the cloth falls 12.9 mm away below the rim's two sides (her breast's curve across, about 52 mm round) and lies
+within 0.6 mm of the centre's height at the top and bottom [measured]: a flat disc stands up to 14.2 mm off at its sides,
+and a bump under its middle (the nipple outline under the 3.3 cm pin) lies above a plane through its rim. `ml.badge`
+fits a quadratic to the cloth under the whole disc, scales its curvature by `bend`, raises it until the cloth clears,
+and stands a wall from the cloth to the first ring. Bend 1 gives a 0.8-4.1 mm edge, bend 0.5 gives 1.0-7.9 mm. The four
+small pins' cloth is flat to 1.6 mm, and any bend does for them. Shown the three, the user picked bend 1 ("`A` looks
+the best to me"; my pick had been 0.5).
+- Evidence: `tools/create_mosh_pit_pins.py`; `projects/mosh-pit-top/review/stage3c-pins.json`,
+  `stage3c-pins-flat-a.json`, `stage3c-badge-abc.png`
+- Status: folded into the skill's references/modelling.md ("Rigid hardware") and SKILL.md (meshlib row) (2026-11-28)
+
+### 2026-11-28 · Skinning · The tee's weights are a library function now (fitted_top_weights)
+The crop top needed the Y2K tee's weighting (panels from skin the arm barely moves, smoothing in the armpit and where
+the cloth bridges, trims from the nearest panel vertex). Moved to `skinlib.fitted_top_weights` with the tee's numbers
+as defaults; the tee's 19,984 vertices come out identical (dumped and compared before and after). Sleeves are optional.
+- Evidence: `tools/skin_y2k_tee.py`, `tools/skin_mosh_pit_top.py`
+- Status: folded into the skill's references/skinning.md ("Sleeved tops") and SKILL.md (skinlib row) (2026-11-28)
+
+### 2026-11-28 · Reference · Brief: a pin drawn as a front-view circle on a sloping chest
+The Mosh Pit diagram draws each pin as a circle of its spec diameter, facing the viewer. On HUM_F the cloth under the
+pins faces 45° up (the bridged slope from shoulder to bust). The badge's axis is (0.49, 0.49, 0.72), so a true 7.1 cm
+disc there shows from the front as a lens about 71 × 35 mm [measured]. A disc that faces the front can't sit there
+either: its outer edge would be 9 cm in front of the cloth at her side (the cloth at x 131.5, h 1424 lies at y 36).
+For the next revision: ask for each rigid piece's true diameter and which way its face points (front, up and forward,
+outward), and ask Image 1 to draw it at its true size as it would appear on the body's surface. The spec's centres
+were still right.
+- Evidence: `projects/mosh-pit-top/review/stage3c-pins.png` (the overlay), `stage3c-badge-abc.png`; the axis is
+  `ml.badge`'s settled one, printed by `tools/create_mosh_pit_pins.py`
+- Status: open
+
+### 2026-11-28 · Reference · Brief: what the Mosh Pit reference pack gave, and where the brief fell short
+First pack made from the revised brief (fit diagrams on our sheets). What worked: the body fit diagram (01) reads
+straight off as millimetres, and the crop top's V, back scoop and hem came out within 0.3 mm of its lines; the spec's
+edge table, [seen]/[inferred] marks and pin centres (distance out and height, given unasked) went straight into the
+scripts; the flat badge art (22) is to scale, about 52 px a cm; the diagram's five pins match the spec's. Where it fell
+short, each now a rule in the brief:
+- No shoulder-top heights in the body table, so the straps were drawn at 154.0 inside her trapezius (157.0 beside the
+  neck) [measured]. The table now has the top of the shoulder; over-the-shoulder parts lie on the outline.
+- The diagram and the spec disagreed and nothing caught it: straps 60.5 mm wide against the spec's 6.6 cm, and the
+  belt keeper the spec describes isn't drawn. Step 3 now measures Image 1 against the spec (2 mm, [mine]).
+- Fringe strokes and crossing lines on the hems cost a misread key (the back-hem kink, 2026-11-27 entries). Image 1
+  now asks for continuous edges only, fringe as one dashed line, and hex values in the key.
+- The crop-top close-up (06) adds rips and heavy fraying the spec and turnaround don't have. The spec now lists wear,
+  and the images show it only where the spec does.
+- Our side: each view's centre column had to be fitted by eye; the formulas are now in the doc.
+Not judged yet: the detail diagram (02) and images 09–20 (boots, glove, wraps aren't built).
+- Evidence: `projects/mosh-pit/reference/spec.md` (belt item 4, edge table "Top shoulder edges");
+  `reference/game/mosh-pit/01-body-fit-diagram.png`; `tools/create_mosh_pit_top.py` and `create_mosh_pit_belt.py`
+  docstrings
+- Status: folded into docs/outfit-reference-brief.md (box, "Reading the body sheet and a fit diagram drawn on it",
+  "Why the brief asks for these"), the fitter's copy and reference/game/brief/ (2026-11-28)
+
+### 2026-11-28 · Modelling · A relaxed top with a V-neck: hold what the membrane would slide, and round the edges
+Three faults on the Mosh Pit crop top's first runs (162 self crossings), each found by plotting the half shell:
+- The front panel's middle column, free in height, slid up past the V's tip and folded the cloth over into the
+  opening. A cut with a reflex corner (the V's tip, 260° of cloth round it) lets a membrane's averaging pull the free
+  boundary through it; the tee's crew neck had none. Hold the middle columns' heights, leave their depth free.
+- The seams' vertices, free to slide in their planes, drifted to the armhole's corners: the shoulder seam's first
+  vertex ended 17 mm from the neck point and its last 0.4 mm from the strap's corner (a 37° "tuck" there). Hold each
+  seam vertex's place along the seam; the shoulder seam built over her ridge matched the relaxed one to 1 mm, so fix it.
+- A turned edge's facing runs into itself where the edge turns with the cloth outside the turn (the back scoop's end
+  rising into the strap, about 60° in a few mm). Round such a turn to a radius well over the facing's depth: here
+  21.7 mm for a 6 mm facing, which moved the line about 2 mm.
+Also: a point offset along her normal and then reset in x lands too close where she is steep (the neck point came
+1 mm off her): step along the held line until it is the offset away. The gate now prints each edge's tuck and
+tightest bend radius beside the crossings.
+- Evidence: `tools/create_mosh_pit_top.py` (constrain, on_ridge, the neckline's mask, bend_radius, tuck); runs
+  2026-11-28: 175 -> 162 -> 53 -> 43 -> 0 self crossings
+- Status: open
+
+### 2026-11-28 · Reference · A fit diagram can draw a strap inside the body: check its heights against her sections
+The Mosh Pit fit diagram draws each crop-top strap's top flat at 154.0 cm. On HUM_F the shoulder's ridge (y −36 mm)
+rises steeply into the neck there: 155.8 at x 74 mm, 157.0 at x 58 [measured], so a strap at 154.0 would lie inside
+her trapezius. The diagram is a flat drawing over her front and back views; where her surface turns away from the
+view, a drawn height can't be read off. Before taking a height from a drawing, cut her section there. The V and the
+back scoop now run on up to her neck base (x 60 mm, 157.3 with the 4 mm offset) [mine]; the drawn widths and the
+armhole's top corner (x 113, 154.4 on her shoulder) are kept.
+- Evidence: `tools/create_mosh_pit_top.py` docstring and NECK_X/NECK_H; ridge heights measured from the workbench's
+  HUM_F 2026-11-28
+- Status: open
+
+### 2026-11-28 · Tooling · The fitted-top steps are a library now (toplib)
+The third fitted top (the Mosh Pit crop top) would have copied the Y2K tee's fit body and membrane a second time,
+so they moved into the skill's `scripts/toplib.py`: the smooth fit body (`FitBody`), the cleavage hulls
+(`FrontHulls`), the membrane (`relax`), ring and grid helpers, and the turned edges (`Shell`, `turned_edge`,
+`strip_faces`). The tee and the Sock Hop top call it now. Both give the same meshes, bit for bit: every vertex and
+face array dumped before and after and compared with `np.array_equal`.
+- Evidence: `tools/create_y2k_tee.py`, `tools/create_sock_hop_top.py`; the dumps in the ignored `temp/toplib-check/`
+- Status: folded into `.claude/skills/bg3-outfit-blender/SKILL.md` (library table) and `references/modelling.md`
+  (2026-11-28)
+
+### 2026-11-28 · Review · A big crossing depth between pieces can be a grazing touch: test inside the solid first
+The posed check measures a crossing's depth along the outer triangle's own normal. At a narrow face that overstates
+it. A belt loop's 2 mm end cap faces along the band, so the band's top edge brushing it read 11.4 mm "through" in
+sneak. A ray-parity test showed the band going 0.4-0.8 mm into the 1.8 mm loop, so nothing came out of its face. The
+other measures tried had faults too. The signed distance to the outer piece's nearest surface spiked on pairs with
+few crossings, and an "out on the far side" test flipped at rounded edges, where the face normal points neither in
+nor out. Keep one depth metric so stages stay comparable. Read a large value from a handful of pairs as a pointer,
+and confirm it in the posed views or with an inside-the-solid test.
+- Evidence: `tools/check_mosh_pit_cutoffs_loops.py` (`through_mm` the main number, `past_mm` as `near_mm`); stage 3b
+  diagnostics 2026-11-28: the band's centre column (x 0.2 mm) 0.66 mm into the centre back loop in sneak-4.40, 0.81
+  in run-1.10, no loop vertex inside the band
+- Status: open
+
+### 2026-11-28 · Skinning · Loops over a standing-off belt: keep the garment's weights
+Belt loops given the belt's weights where they lie over it, and the shorts' weights at their sewn ends, did not
+help. At the centre back they crossed the band just as much: that crossing was the metric above, not the weights.
+At the front, the shorts came 13.7 mm through the loops in sneak, against 5.0 mm on the shorts' weights alone, and
+the skin 24.1 mm against 6.4. A loop is sewn to the garment, so it follows the garment.
+- Evidence: stage 3b runs 2026-11-28 (`tools/skin_mosh_pit_top.py` comment after the buckle)
+- Status: open
+
+### 2026-11-28 · Modelling · Belt loops: build each as an envelope in an upright plane, not station by station
+A belt that stands off the garment (a taut band over a hollow, a tail over the band) needs loops that wrap its edges
+and come back down. Laid station by station along the garment's normal, with a ramp off each end, the Mosh Pit rear
+loops cut the band's lower edge, which rests on the hip's shelf: there the normal tilts up about 25° into the band,
+and settling lifted the ends 3-5 mm off the shorts, or made the strip zig-zag through itself (150 crossings). Built
+instead in an upright plane square to the waist, the centreline is the outer envelope of the garment's profile
+(with its raised details) offset by the strip's half thickness and the belt's profile offset by its room, each
+offset as a circle, the inside corners rounded 1.5 mm: every loop sits 0.5-0.7 mm off what it lies on along its
+whole length, with nothing lifted. Two more traps: a belt whose top comes within a few mm of the garment's top leaves
+the loop no room to come down (it stood out as a tab), so end it flush at the belt's top; and take the belt's edges
+across the loop's width where the belt slopes.
+- Evidence: `tools/create_mosh_pit_cutoffs_details.py` `loop()` and its comment; stage 3b runs 2026-11-28 (loop gaps
+  by height before and after)
+- Status: open
+
+### 2026-11-28 · Modelling · Rigid hardware gets its own frame; a strap's edges can't kink in its plane
+Mapped through the band's own (along, across, out) surface, the Mosh Pit buckle frame bent into a V at the centre
+front, where the diagram's belt lines meet in a V (their tables are keyed by |x|). Metal is rigid: build it in a
+frame of its own at the strap (here a cylinder round an upright axis through the band's curvature at the front, 258
+mm), its back set off the highest surface under its rim. And a strap can't bend in its own plane, so smooth drawn
+edge lines that meet in a corner (5° round the waist, about 12 mm at the front) before building it.
+- Evidence: `tools/create_mosh_pit_belt.py` (the buckle section, EDGE_SIG); stage 3b sheets v1 and v2
+- Status: open
+
+### 2026-11-28 · Modelling · Smooth a ring as points, not as a radius over angle
+Smoothing a belt row's radius r(θ) with a Gaussian over the angle, never moving inward, swelled it where the waist
+curves most: 5 mm at the front in 12 passes, because the average of a convex r(θ) is larger than r. Smoothing the
+row's points (x, y) instead and keeping the larger of the result and the requirement moves only the bumps: the lift
+fell to 2 mm at most, where details lie under the band.
+- Evidence: `tools/create_mosh_pit_belt.py` (the rows' smoothing); `ring_lift_mm` 5.05 -> 2.01 [measured]
+- Status: open
+
+### 2026-11-27 · Skinning · Dead end: a fitted hem that grips the thigh
+Where a thigh lifts high (sprint, sneak, kneel), it folds over the front of the cutoffs' leg opening and covers the
+hem and fringe, as it does bare skin 2-5 mm out. Blending the last 30 or 50 mm above the hem to the skin's weights
+25 or 40 mm lower on the thigh, so the hem would ride on the thigh, made it worse: walk went from no skin through the
+shell to 12-14 mm, sit from 6.5 to 19-22, the stretch doubled, and the fringe in kneel didn't change. On skin-tight
+shorts the hem keeps the skin's own weights; whether the crease shows is for the game to say.
+- Evidence: `tools/skin_mosh_pit_top.py` `_zones` docstring; sheets `projects/mosh-pit-top/review/stage3a-cutoffs-loops.png`
+  and `stage3a-cutoffs-crease.png`
+- Status: open
+
+### 2026-11-27 · Skinning · Trims past a piece's edge follow the skin; measure "past" along the piece, not off it
+The Mosh Pit cutoffs' fringe cards and pocket bags run past the hem onto the thigh, 2-4 mm off the skin. Given the
+hem's weights (each fringe column its top's, the bags the nearest hem's), the thigh came through them in the game's
+walk and run; past the shell they now blend to the skin of their own leg (only that leg's triangles, or the inseam
+fringe reads the other thigh). The blend runs on the distance past the shell's edge measured along the shell (the
+offset vector with its normal part removed): measured straight, the belt loops, which stand 5 mm off the band, took
+the skin's weights too.
+- Evidence: `tools/skin_mosh_pit_top.py` (PAST); fringe walk/run 15.8/18.9 mm -> 0.0/2.0, bags 6.5/11.8 -> 1.8/6.6
+  (`projects/mosh-pit-top/review/stage3a-cutoffs-loops.json`, scratch runs 3-4)
+- Status: open
+
+### 2026-11-27 · Skinning · Shorts: smooth the crotch as well as the seat
+On fitted shorts the crotch's neighbouring vertices copy opposite thighs, and in run, sprint and sit the shell there
+stretched 10-14 times its rest length while the bare skin under it stretched 3-6. Smoothing the crotch zone (z < 0.99,
+|x| < 4 cm) with the leotard's seat zone brought it to 2-5 and took the folds out of idle and kneel, with no skin
+through anywhere the baseline wasn't. Adding the groin (front, |x| < 6 cm) put the skin 26 mm through in run.
+- Evidence: `tools/skin_mosh_pit_top.py` `_zones` docstring; A/B/C runs of `tools/check_mosh_pit_cutoffs_loops.py`
+- Status: open
+
+### 2026-11-27 · Review · Loop checks: a baseline at each piece's own offset, and depth only over the outer face
+The cutoffs' gate check (`tools/check_mosh_pit_cutoffs_loops.py`) compares each piece with bare skin pushed out by
+that piece's offset, with the body's own weights: 5 mm under the shell, 2 mm under the fringe. The fringe is
+narrower than the body's triangles, so its baseline takes triangles with any corner under it (all corners found 2).
+The skin's own crossings at the front hip crease (27 mm at 5 mm out in sprint, 26 in sneak) set what any cloth there
+can do. For pieces crossing pieces, depth counts only the inner triangle's corners that lie over the outer triangle:
+past the plane of a belt loop's 2 mm end wall, a shell triangle's far corner read as 15 mm through, while one loop
+vertex in all the frames went under the shell, by 0.0 mm.
+- Evidence: same script, `through_mm`, `make_base`; scratch diagnostic of loop clearance (rest min 0.29 mm)
+- Status: open
+
+### 2026-11-27 · Reference · Check hand-read outline keys against a pixel trace of the line
+The user spotted a kink in the Mosh Pit cutoffs' back hem, her left leg only. One key of the hem table, read by eye
+every 25 mm, sat 4.5 mm under the drawn line (95.9 at |x| 100, the line at 96.35), and the curve through it bent
+there; her right's keys sat 4-6 mm low at 125-150 without a kink. A trace of the line's colour every 2.5 mm
+(the run nearest the keys' curve; runs longer than 4 px are fringe strokes, so their top 2 px are the line), with
+outliers dropped and a 5 mm local fit, gave keys every 12.5 mm within 1.4 mm of the line; the hem's column steps
+then run -3.0, -3.6, -4.8, -5.7, -6.4, -6.4, -5.6, -4.6 mm with no jump [measured].
+- Evidence: `tools/create_mosh_pit_cutoffs.py` (HEM back keys and note), `projects/mosh-pit-top/review/stage3a-cutoffs-back-hem.png`
+- Where lines merge (the front hems, where the scoop and bag lines meet them) the trace jumps between lines: keep
+  the hand keys there and check them on the overlay.
+- Status: open
+
+### 2026-11-27 · Modelling · Panels on a coarse shell: smooth the copied faces, close the cut slivers
+Panels cut from a 1 cm garment shell (`shoelib.ShellPanels.panel`) and the strap settle behind belt loops, from the
+Mosh Pit cutoffs' details (`tools/create_mosh_pit_cutoffs_details.py`, review sheet
+`projects/mosh-pit-top/review/stage3a-cutoffs-details.png`).
+- **Facets show through a subdivided panel.** Subdividing the shell's faces linearly keeps their points on the flat
+  faces, and a back pocket lit in the workbench showed each 1 cm face as a diamond. `panel(phong=0.75)` (now the
+  default) moves the finished panel's points onto the shell's Phong surface (`smooth_point`, per face, so
+  neighbours agree). Taubin normal noise on the back pockets, p50/p95: 1.25/2.47 deg flat, 0.57/1.21 at 0.75,
+  1.11/2.41 at 1.0 (overshoot) [measured]. Placing the points during each subdivision instead folded the yoke where
+  two cuts meet (17 self-crossings): move the whole cut panel at once.
+- **Slivers where two cuts cross a face close together.** Their two walls stand on different normals and cross
+  (2-6 self-crossings at the scoop edges' ends, about 0.1 mm edges). `panel(min_edge=0.2 mm)` (the default) closes
+  outline edges shorter than that before the walls go up. With it the scoop edges run to 6 mm from the hem's top
+  corner, as drawn. Without an end cut they still cross where the strip pinches between the scoop and the hem (38).
+- **Polygon rounding.** `sl.rounded` (Chaikin) cuts a quarter of every edge off each corner per pass: on a
+  five-corner pocket outline two passes took up to 2.5 cm and the pockets read as ovals. `sl.filleted(poly, r)`
+  rounds each corner to a radius and keeps the outline.
+- **Belt-loop settle moved to meshlib** (`settle_box_strap`, `round_strap`, from the Y2K trims). The Y2K code mapped
+  both end caps' overlaps to the last station, so a touching start cap lifted the wrong end. The library lifts the
+  cap's own two stations. Rebuilt, Y2K's front loops move up to 0.15 mm (one step) on 124 of 544 vertices and
+  still pass its no-cut assert [measured]. Y2K's script pins `phong=0, min_edge=0`, so its panels stay as released.
+- **Loops on a belt that the drawing doesn't fit:** the drawn front loops stood 5 mm higher than the belt allows; they
+  are centred on the belt, 4.5 mm past each edge, as at the back [mine].
+- **Details per side** when the shell isn't mirror-exact (here 0.14 mm median, 2.2 mm at most on the upper back):
+  cut each side from its own faces, no left-first pairing.
+- **Fringe cards over a pocket bag:** a per-vertex ray misses a card face spanning the bag's edge. Test with the
+  bag's nearest point within the card spacing, then settle any face still crossing (lift its free vertices 0.3 mm
+  along the bag's normal until none crosses).
+- Status: open
+
+### 2026-11-27 · Modelling · Stiff cloth: fair the shell, then read it with reflection stripes
+The user (2026-11-27), on the cutoffs: "the material of course is denim so the material needs to be thicker than say
+spandex. However, Derethee's shorts came out rather lumpy for some reason." The radial relax holds each vertex at its
+target off the nearest skin face, so in contact the shell copies the faceted body's normals vertex by vertex.
+- **Fairing:** Taubin rounds (lambda 0.5, mu -0.53) over the free shell vertices after the relax, before the pokes;
+  waist top, seam and hems pinned, centre columns on x = 0, legs off the midline, and a vertex that sinks more than
+  1 mm under its target comes back to target - 1 mm [mine]. 20 rounds: ripple (distance along the normal to a
+  30-round Taubin copy) p95 0.78 -> 0.44 mm, normal noise p95 4.8 -> 2.6 deg, crease angle between faces p95 15 -> 11
+  deg. The Derethee shorts' rest mesh: 0.74 mm, 3.8 deg, 12 deg. The fit barely moved (median 6.3 -> 6.6 mm), hems
+  and crossings unchanged; 60 rounds added little. `create_mosh_pit_cutoffs.py` (`FAIR_ROUNDS`, `--fair=`).
+- **Reflection stripes:** `render_mosh_pit_review.py --panels=zebra` (Blender's reflection_check matcaps, skin
+  striped too). On a 1 cm mesh the stripes kink at every edge however smooth the surface is: render a subdivided copy
+  (test only) to tell spacing from lumps, and compare with a shipped garment in the same views (`--body=`, other
+  workbench). Sheet: `projects/mosh-pit-top/review/stage3a-cutoffs-zebra.png`.
+- **Where Derethee's lumps likely came from:** not the mesh, whose rest shape is no lumpier than the unfaired cutoffs.
+  Its NM carries drag folds 48 mm apart and drape wrinkles (`docs/validation.md`, "Dorothy shorts v4"), and the
+  Aerobics belly lumps were NM wrinkles (entry 2026-11-22 "Match a model mod's folds where its folds are", folded into
+  `references/texturing.md` §2). A guess until checked in game [mine]: keep
+  broad folds out of skin-tight denim's NM.
+- Status: open
+
+### 2026-11-27 · Modelling · High-cut shorts: a hip ring that rises at the sides
+The Derethee shorts end the pelvis tube at a level hip ring (z 1.00) and hang each leg from it. Cutoffs whose outer
+hem rises to z 1.003–1.013 would cut above that ring. The same topology works when the ring isn't level:
+`z_ring(psi) = 1.00 + 0.04 sin²(psi)` keeps 1.00 at the front and back centre, where the crotch seam meets it, and
+stands 2.7 cm over the outer hem. The radial relax, pokes and untangling ran unchanged: 0 crossings, 0 pokes, 0 folds,
+17 s.
+- Where the drawn hem meets the crotch seam (Mosh Pit's inner back: the seam bridges the cleft at the buttocks'
+  underside, z 0.939–0.949, and the drawn hem is at 0.940), the leg has no rows. Keep the hem 10 mm [mine] under each
+  column's top and spread the drop over neighbouring columns (`soften_clamp`); it lowered the hem 12 mm right, 5 mm left,
+  between the legs.
+- Solving a drawn height onto the skin by iteration: start the search under the crotch. From higher up, a ray from the
+  leg axis toward the inner thigh runs through the pelvis to the other hip, reads that hip's x and locks the hem there.
+- Evidence: `tools/create_mosh_pit_cutoffs.py`; `projects/mosh-pit-top/review/stage3a-cutoffs-shell.json` and `.png`.
+  Offsets against the Derethee shorts (passed in game): 12.6% of the area over 10 mm on both, medians 6.3 against 5.3
+  (the plan's 6–7 mm).
+- Pick the baseline by fit, not by kind. The user (2026-11-27): the cutoffs are "rather skin tight", so the Derethee
+  shorts "don't make for a good reference". A skin-tight garment measures against the Aerobics leotard
+  (`references/close-fitting.md`) and the spec's ease (0.25 cm), not against looser shorts of the same cut. The same
+  method at those offsets (`--fit=tight`: 3 mm, waistband top 2.5, openings 3.5): median 3.2 mm, sides 3.1, 8.7% over
+  10 mm (the cleft bridged), 0 crossings; sheet `stage3a-cutoffs-fit-ab.png`.
+- Dead end: a closing fit body (a 20 mm ball rolled over the skin) for skin-tight shorts. It fills the gap between the
+  thighs (1,191 points unreached at 50 mm lift) and broke the mirror. Plain offsets by zone did the job.
+- Status: open
+
+### 2026-11-27 · Reference · Reading a line off a fit diagram: trace it, then draw the keys back over it
+A garment edge on the fitter's diagrams is drawn with fringe strokes hanging from it and pocket and bag lines crossing
+it. Hem keys read by eye from crops were within 1–3 mm on three of the four leg-and-view tables, but the left back was
+4–10 mm low from x 75 to 150. Two checks caught it:
+- Trace the continuous line: per column, the lowest run that continues within 3 px into the columns 3–4 mm either side.
+  Fringe strokes are 1–2 px wide and don't continue. It reads wrong where other lines cross (pocket bottoms, bag rims).
+- Draw the keys back over a 4× crop with a 5 mm grid and look. The spec's back midpoint (95.8) then agreed with the
+  line (95.9), not the first keys (95.4).
+- Evidence: `tools/create_mosh_pit_cutoffs.py` (HEM, its comment); `projects/mosh-pit-top/review/stage3a-cutoffs-shell.png`,
+  the overlay rows (`tools/render_mosh_pit_review.py` lays the diagram's lines on the render at its own scale).
+- Status: open
+
+### 2026-11-27 · Planning · HUM_F's arm and torso hide regions, and why one-sided pieces can't use them
+Read from the body's COLOR_0 green, rest pose, with each region's extent [measured]:
+- `Torso` 50: z 1.087–1.530.
+- `Shoulders` 30, `upperarm` 65, `lowerarm` 80, `wrists` 58 and `hands` 95 run down the arm:
+  - `upperarm` |x| 0.21–0.42;
+  - `lowerarm` 0.38–0.50;
+  - `wrists` 0.47–0.58;
+  - `hands` 0.56–0.72, z 1.09–1.22.
+- `decolletage` 110 and 130.
+- Seams: `shins`|`knees` at z 0.364–0.371 all round, and `feet`|`shins` at 0.095–0.099.
+
+A mask hides its region on both sides of the body. So an item with a glove on one hand only (Mosh Pit's wraps) can't
+mask `hands`. It either copies the hand's weights over the drawn hand, or masks `hands` and draws the bare hand as a
+skin piece. A mid-calf boot whose rim is below z 0.364 can't mask `shins` without cutting a strip out of the leg.
+- Evidence: `projects/mosh-pit/review/stage1-plan.md` §5.3. Read from `reference/game/bodies/HUM_F/HUM_F_NKD_Body_A.gltf`
+  by matching region seams on shared positions (each region's vertices are split, so seams share no indices).
+- Status: open
+
+### 2026-11-27 · Reference · Bringing in a reference set from the outfit fitter
+The fitter (`C:\src\bg-outfit-fitter`, not a git repo) writes `spec.md`, `references.md`, numbered images and
+`source/` per outfit. The fitter folder isn't versioned, so copy the set into `projects/<bundle>/reference/` and strip
+metadata from every image. Two exceptions:
+- The fit diagrams (`01-`, `02-`) are drawn over the HUM_F sheets, which come from the game's meshes, so they go to the
+  ignored `reference/game/<outfit>/`, as the sheets do (`docs/outfit-reference-brief.md`).
+- The source file's name can say which generator made it. Rename it (`source/outfit.jpg`) and fix the link in
+  `references.md`.
+
+The other 21 images and the source JPEG carried C2PA, EXIF or JPEG XT records (20 files stripped).
+- Evidence: `projects/mosh-pit/reference/` (Mosh Pit Outfit, 2026-11-27)
+- Status: open
 
 ### 2026-11-27 · Toolkit and release · The profile's line endings are the game's, not ours
 `modsettings.lsx` was CRLF at the 1.0.0.36 profile raise and LF at the next one (rewritten at 20:14, 42 entries), and the

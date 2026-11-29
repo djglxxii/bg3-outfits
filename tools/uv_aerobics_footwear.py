@@ -103,53 +103,6 @@ PIECES = ["AER_SneakerUpper", "AER_SneakerSole", "AER_SneakerFacings", "AER_Snea
 KNIT = {"AER_LegWarmer"}                       # islands keep the knit's vertical up the map
 
 
-def split_spec(o):
-    """nl from the face order: left faces first, then their mirrors (centres within 3 mm)."""
-    P = o.data.polygons
-    nl = 0
-    while nl < len(P) and P[nl].center.x > 0:
-        nl += 1
-    k = 0
-    while (k < nl and nl + k < len(P) and len(P[k].vertices) == len(P[nl + k].vertices)
-           and (Vector((-P[k].center.x, P[k].center.y, P[k].center.z)) - P[nl + k].center).length < 0.003):
-        k += 1
-    assert nl and k == nl and 2 * nl == len(P), f"{o.name}: not built left first and mirrored ({nl}, {k})"
-    return nl
-
-
-def path_cost(co, pen):
-    return lambda v, u: (co[v] - co[u]).length * (1 + SEAM_PEN * pen(co[u]))
-
-
-def back_pen(co, faces):
-    """Penalty for leaving the centre back: |x - x of the rearmost vertex at that height| over 5 mm."""
-    bins = defaultdict(list)
-    for f in faces:
-        for v in f.verts:
-            bins[int(math.floor(v.co.z / Z_BIN))].append(v.co)
-    back_x = {k: min(ps, key=lambda p: p.y).x for k, ps in bins.items()}
-    keys = sorted(back_x)
-
-    def pen(p):
-        k = int(math.floor(p.z / Z_BIN))
-        x0 = back_x[k] if k in back_x else back_x[min(keys, key=lambda j: abs(j - k))]
-        return min(1.0, abs(p.x - x0) / 0.005)
-    return pen
-
-
-def group_seams(laid, groups, tag, joined=()):
-    """Edges between faces of different groups, or of different regions not listed as one surface."""
-    laid_set = set(laid)
-    joined = {frozenset(p) for p in joined}
-    out = set()
-    for e in {e for f in laid for e in f.edges}:
-        lf = [f for f in e.link_faces if f in laid_set]
-        if len(lf) == 2 and (groups[lf[0].index] != groups[lf[1].index]
-                             or (lf[0][tag] != lf[1][tag] and frozenset((lf[0][tag], lf[1][tag])) not in joined)):
-            out.add(e)
-    return out
-
-
 # ----------------------------------------------------------------------------------- per piece
 def overlay_cuts(laid, co, tag):
     """The overlay panel (toe cap, mudguard band, heel counter) cut where a high-top's toe overlay and heel counter
@@ -180,14 +133,14 @@ def overlay_cuts(laid, co, tag):
         dst = [i for i in bottom if (co[i].x - xc) * side > 0]
         # the upper's ring stations are about 31 mm apart along the mid-foot: a soft pull to y0 takes the nearest
         # one on both sides (a 4 mm one capped out on both and each side took its shorter path, trial 2)
-        path = ul.dijkstra(graph, src, dst, path_cost(co, lambda p, y0=y0: min(1.0, abs(p.y - y0) / 0.03)))
+        path = ul.dijkstra(graph, src, dst, ul.seam_cost(co, lambda p, y0=y0: min(1.0, abs(p.y - y0) / 0.03), SEAM_PEN))
         cuts |= set(path)
         ys = [co[v.index].y for e in path for v in e.verts]
         info[f"side_cut_{name}"] = dict(edges=len(path), y_mm=[round(min(ys) * 1000, 1), round(max(ys) * 1000, 1)],
                                         band_mm=round(heights[k0] * 1000, 1),
                                         lowest_stretch_y_mm=[round(flat[0] * 5, 1), round(flat[-1] * 5, 1)])
     start = min(top, key=lambda i: co[i].y)
-    back = ul.dijkstra(graph, [start], list(bottom), path_cost(co, back_pen(co, ov)))
+    back = ul.dijkstra(graph, [start], list(bottom), ul.seam_cost(co, ul.line_pen(ov, z_bin=Z_BIN), SEAM_PEN))
     cuts |= set(back)
     info["back_cut"] = dict(edges=len(back), top=[round(c, 4) for c in co[start]])
     return cuts, info
@@ -195,12 +148,12 @@ def overlay_cuts(laid, co, tag):
 
 def upper_layout(bm, laid, co, tag):
     groups = {f.index: "hidden" if f[tag] == REGIONS["collar"] else "leather" for f in laid}
-    seams = group_seams(laid, groups, tag, joined=[(REGIONS["upper"], REGIONS["step"]),
+    seams = ul.group_seams(laid, groups, tag, joined=[(REGIONS["upper"], REGIONS["step"]),
                                                      (REGIONS["overlay"], REGIONS["step"])])
     n_group = len(seams)
     oc, info = overlay_cuts(laid, co, tag)
     seams |= oc
-    cut, odd = ul.disc_cuts(laid, seams, path_cost(co, back_pen(co, laid)))
+    cut, odd = ul.disc_cuts(laid, seams, ul.seam_cost(co, ul.line_pen(laid, z_bin=Z_BIN), SEAM_PEN))
     seams |= cut
     back = [co[v.index] for e in cut for v in e.verts]
     info.update(group_seam_edges=n_group, back_cut_edges=len(cut), not_discs=len(odd),
@@ -224,7 +177,7 @@ def sole_layout(bm, laid, co, tag):
             groups[f.index] = "sole"
         else:
             groups[f.index] = "footbed" if f[tag] == REGIONS["footbed"] else "tread"
-    seams = group_seams(laid, groups, tag, joined=[(REGIONS["cupsole"], REGIONS["groove"])])
+    seams = ul.group_seams(laid, groups, tag, joined=[(REGIONS["cupsole"], REGIONS["groove"])])
     # the heel's back and the toe's tip: one station column across all spans, between station j-1 and j
     def column(j):
         out = []
@@ -239,7 +192,7 @@ def sole_layout(bm, laid, co, tag):
     j_toe = max(range(ring), key=lambda j: mid_y[j])
     for j in (j_heel, j_toe):
         seams |= set(column(j))
-    cut, odd = ul.disc_cuts(laid, seams, path_cost(co, lambda p: 0.0))
+    cut, odd = ul.disc_cuts(laid, seams, ul.seam_cost(co, lambda p: 0.0, SEAM_PEN))
     seams |= cut
     return groups, seams, set(), dict(ring_stations=ring, side_faces=side, heel_station=j_heel, toe_station=j_toe,
                                       heel_y_mm=round(mid_y[j_heel] * 1000, 1), toe_y_mm=round(mid_y[j_toe] * 1000, 1),
@@ -251,7 +204,7 @@ def plain_layout(group, smart=False):
         groups = {f.index: group for f in laid}
         if smart:
             return groups, set(), set(laid), {}
-        cut, odd = ul.disc_cuts(laid, set(), path_cost(co, lambda p: 0.0))
+        cut, odd = ul.disc_cuts(laid, set(), ul.seam_cost(co, lambda p: 0.0, SEAM_PEN))
         return groups, cut, {f for comp in odd for f in comp}, dict(extra_cuts=len(cut), not_discs=len(odd))
     return layout
 
@@ -263,7 +216,7 @@ def laces_layout(bm, laid, co, tag):
     up = bpy.data.objects["AER_SneakerUpper"]
     tree = BVHTree.FromObject(up, bpy.context.evaluated_depsgraph_get(), deform=False)
     pen = lambda p: min(1.0, tree.find_nearest(p)[3] / 0.003)    # the side toward the tongue
-    cut, odd = ul.disc_cuts(laid, set(), path_cost(co, pen))
+    cut, odd = ul.disc_cuts(laid, set(), ul.seam_cost(co, pen, SEAM_PEN))
     return groups, cut, {f for comp in odd for f in comp}, dict(mode="cut", cut_edges=len(cut), not_discs=len(odd))
 
 
@@ -278,8 +231,8 @@ def tongue_layout(bm, laid, co, tag):
     assert nf.y > 0 > nb.y, f"front sheet not forward: {tuple(nf)} {tuple(nb)}"
     disagree = sum(1 for f in flap if abs(f.normal.y) > 0.5 and (f.normal.y > 0) != (f.index in front))
     groups = {f.index: ("hidden" if f[tag] == REGIONS["tongue"] and f.index not in front else "leather") for f in laid}
-    seams = group_seams(laid, groups, tag)
-    cut, odd = ul.disc_cuts(laid, seams, path_cost(co, lambda p: 0.0))
+    seams = ul.group_seams(laid, groups, tag)
+    cut, odd = ul.disc_cuts(laid, seams, ul.seam_cost(co, lambda p: 0.0, SEAM_PEN))
     seams |= cut
     return groups, seams, {f for comp in odd for f in comp}, dict(front_faces=len(front), back_faces=len(flap) - len(front),
                                                                  parity_normal_disagree=disagree, rim_edges=len(seams) - len(cut),
@@ -330,7 +283,7 @@ def warmer_layout(bm, laid, co, tag):
     lining |= {f for c in pockets for f in c}
     info["lining_pockets"] = [len(c) for c in pockets]
     groups = {f.index: "hidden" if f in lining else "knit" for f in laid}
-    seams = group_seams(laid, groups, tag, joined=[(13, 14), (13, 15), (13, 16), (14, 15), (14, 16), (15, 16)])
+    seams = ul.group_seams(laid, groups, tag, joined=[(13, 14), (13, 15), (13, 16), (14, 15), (14, 16), (15, 16)])
 
     # the back column: a grid column from the bottom lining's open edge straight up the quad grid to the top one's,
     # the one passing nearest the back centre of the cuff (its middle row's x centre, behind the leg)
@@ -370,7 +323,7 @@ def warmer_layout(bm, laid, co, tag):
                                x_mm=[round(min(p.x for p in pts) * 1000, 1), round(max(p.x for p in pts) * 1000, 1)],
                                cuff_centre_x_mm=round(cx * 1000, 1), off_centre_at_cuff_mm=round(off_centre(path) * 1000, 1),
                                z=[round(min(p.z for p in pts), 4), round(max(p.z for p in pts), 4)])
-    cut, odd = ul.disc_cuts(laid, seams, path_cost(co, lambda p: 0.0))
+    cut, odd = ul.disc_cuts(laid, seams, ul.seam_cost(co, lambda p: 0.0, SEAM_PEN))
     seams |= cut
     info.update(extra_cuts=len(cut), not_discs=len(odd))
     return groups, seams, {f for comp in odd for f in comp}, info
@@ -394,7 +347,7 @@ for o in bpy.context.view_layer.objects:
 for o in objs:
     assert o.matrix_world == o.matrix_world.Identity(4), f"{o.name}: the script reads local coordinates as world"
 
-SPEC = {o.name: split_spec(o) for o in objs}
+SPEC = {o.name: ul.split_spec(o) for o in objs}
 LAID = {o.name: list(range(SPEC[o.name])) for o in objs}
 FACE_GROUP, INFO = {}, {}
 
