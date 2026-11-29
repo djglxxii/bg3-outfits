@@ -108,6 +108,12 @@ chose "lug outsole + welt band", then asked for the photo "as close as possible"
 hooks, straps, rivets and pull tab. Note which items can only be texture: grain, stitching, a rope
 bead's twist and gloss go in the normal map and BM at stage 6, not the mesh.
 
+**Read the pack's notes and the agreed inventory before modelling a detail a picture shows.** Bright dots at a
+pair of shorts' pocket corners looked like rivets in two close views; the pack's own notes said those views draw
+corner stitches as rivet-like dots, and the spec had no rivets. They were bar tacks, for the texture. A close
+view can add things the design doesn't have; the inventory agreed with the user decides
+(`docs/reference-pack-workflow.md`, step 1).
+
 ## 2. Measure proportions, not sizes
 
 A photo has no scale and has perspective, so measure ratios between features at about the same depth:
@@ -141,6 +147,14 @@ perspective, or leave them until the camera solve.
   outline by it. The Y2K sheet's hips are 1.13–1.19 times HUM_F's: its jeans looked 25–40 mm off her hips when
   laid over at true height, and are 2–10 mm off once scaled. The block-out skipped the step, and the user read
   its seat as "super baggy".
+- **Place a piece along a limb with the limb straightened, not by height.** A drawn figure's arms rarely hang as
+  the body's do, so heights don't carry over. Read by height off the wrist, a forearm strap seemed 1.7–2.7 cm
+  below the elbow and was built at 2.7. With each forearm turned to run straight up, scaled by hand length and set
+  fingertip to fingertip, the drawing put it 0.2 cm below the joint. The check that the alignment holds: the two
+  arms' outlines line up (the narrowing above the elbow, the forearm's widest point). Mark the body's joints
+  scaled by the view's foreshortening (0.961 for that forearm from the front) [measured; first Mosh Pit build,
+  `tools/deprecated/mosh-pit-v1/compare_mosh_pit_arm.py`]. A view painted on our own body render
+  (`docs/reference-pack-workflow.md`, step 2) doesn't need this.
 - **Briefing an image model.** When the user makes the reference with an image model, give it
   `docs/outfit-reference-brief.md` and the HUM_F rest-pose sheet (`reference/game/brief/`, ignored). Its "The
   body's numbers" section holds HUM_F's heights, girths and rest pose, measured on the mesh and its bind matrices.
@@ -295,6 +309,18 @@ natural than before" (1.0.0.7; `folds.md` has the method).
      Collada.
 2. **Measure the mesh.** Count its triangles, and measure its edge length and offset from the body. Is
    it a plain shell, or are the folds modelled? Note the material and shader.
+   - **To match a mod's cut, take its numbers on the same body, never its vertices.** The mesh can't ship (it
+     may itself be a port), so feed measurements to your own generator. Two are enough. For the openings: weld
+     the glTF by position (it splits vertices at UV seams), walk the open boundary loops, and read each edge's
+     height round the limb. For the ease: cast a ray along each body normal to the first hit on the shell and
+     take medians by region. Run the same probes on your own shell, because it doesn't land on its targets
+     either (about 0.5 mm under at the hips and 0.7 over in front on the Mosh Pit shorts). A mod's two sides can
+     differ (up to 1.6 cm at the front of Sugewa's leg openings): average them. The user: "the structure of
+     Sugewa is exactly what we want but use our texture" (`docs/third-party-mod-study.md`, Sugewa;
+     `--fit=sugewa` in `tools/create_mosh_pit_cutoffs.py`).
+   - **A new edge moves everything laid out against the old one.** After the hem changed, back pockets hung
+     1.6–2.1 cm below it and a yoke's end folded over itself. Check the details against an edge after every
+     change to it.
 3. **Measure the NM** with `scripts/nm_bands.py`, per panel, front and back apart: fold tilt, share over
    8°, heights, fold wavelength and weave tilt. Run it on your own NM too, with panel masks from the
    texture bake.

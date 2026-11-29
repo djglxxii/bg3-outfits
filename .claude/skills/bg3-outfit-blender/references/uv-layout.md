@@ -41,6 +41,13 @@ Script convention: `tools/uv_<outfit>_<item>.py -- [--save] [--report=<json>] [-
 after the create (and skin) scripts. It changes the UV map, seams and one INT face attribute holding
 each face's group (Dorothy: `DOR_UVGroup`), nothing else.
 
+The run itself is in `uvlib`, moved from the shoe scripts, which each had a copy: `ul.lay_out` (unwrap, refold,
+straighten, scale, report uneven islands), `ul.pack_item` and `ul.mirror_item` (unflip, mirror, the group attribute),
+with the seam helpers `split_spec`, `seam_cost`, `line_pen`, `point_pen`, `group_seams`, `cut_each`, `cut_x_mm` and
+`sole_ring_cuts` (a `shoelib.build_sole` side cut at the heel and toe stations). `tools/uv_sock_hop_shoes.py` uses
+all of them and reproduces its hash and seams; `tools/uv_mosh_pit.py` is the shortest script on them. The steps
+below say what each does.
+
 1. **Left faces only.** With the left-first convention (modelling.md), the left half is faces
    `0..nl-1`. Assert it (`all(p.center.x > 0 for p in polygons[:nl]) and 2 * nl == len(polygons)`):
    a create script that broke face order would otherwise scramble the mirror. A piece with one-off
@@ -71,6 +78,11 @@ each face's group (Dorothy: `DOR_UVGroup`), nothing else.
      Cut one only where the density needs it: the Sock Hop shoes' upper, cut at its back seam alone, unrolls into
      one S-shaped band, and the shoes still get 3,424 texels/m at 2048 (39.7 % fill) [measured]
      (`projects/sock-hop-shoes/review/stage5-uv.json`), so it has no side seam.
+     A tall boot the same way: a straight shaft and its foot, 4,035 faces a side, unwrapped as one island after a
+     single cut down the centre back, with no folds and face density p5 0.92, p95 1.13; no split at the ankle was
+     needed, and the item reached 6,963 texels/m at 63 % fill at 4096 [measured, first Mosh Pit boots, Blender
+     only]. The rebuilt boots split shaft, vamp and counter instead (`tools/uv_mosh_pit.py`); neither layout has
+     been compared with the other.
    - **Cut a wrap-around overlay where the real thing joins.** A sneaker's toe cap, mudguard and heel counter
      as one ring, cut only at the back, unrolled into a bow tie: 49% fill, 3,044 texels/m. Cut across the
      mudguard on each side, where a toe overlay meets its heel counter, it packed to 69% and 3,625.
@@ -89,6 +101,19 @@ each face's group (Dorothy: `DOR_UVGroup`), nothing else.
      point instead: x 95–100 mm, the back [measured] (`point_pen` in `tools/uv_sock_hop_shoes.py`).
    - **Linings grown by normals leave pockets.** Three faces tilted just past the threshold became a knit
      island inside the lining. Join every non-lining patch but the largest to the lining.
+   - **On a remeshed surface, route a seam as a path, not by classing faces.** A glove's faces classed back or
+     palm by their side of a plane gave a seam that stepped face by face, since a remesher's quads don't line up
+     with the side, and island outlines that crossed themselves. One cheapest edge path, cuff to each fingertip in
+     turn and back, each edge paying 1 + 30 × min(1, its distance off the target plane / 3 mm) [mine], fixed it;
+     then clear teeth (a face cut on three sides).
+   - **A finger web is a saddle, and no unwrap flattens a seam that turns back on it** (390° round the lowest
+     point of one web [measured]). Angle-based, conformal and minimum-stretch unwraps all folded the lobes at the
+     slot's end; a local re-solve with the rest pinned (`ul.unfold_islands`) cut 86 folded cells to 21, not 0.
+     What worked: move the seam's target line toward the palm near each web, so the seam crosses below the
+     saddle in a broad U and the back half keeps the web whole. It is sensitive: a shift of 2–4 mm faded over
+     6–15 mm gave 0–21 cells, and 4 mm over 15 mm gave 0 [measured, mine]. Dead ends: darts from the edge into
+     the island, and moving one-face spikes across. All from the first Mosh Pit glove, in Blender only; the
+     rebuilt glove's hand is still laid in pieces by angle.
 3. **Discs.** `ul.disc_cuts(faces, seams, cost)` opens every component that still isn't a disc (a tube,
    a ring, a closed cord) along the cheapest path between its boundary loops, or between its two
    farthest points when it has none; give it the cost of where a cut hides (the back of a stocking, an
@@ -125,6 +150,24 @@ each face's group (Dorothy: `DOR_UVGroup`), nothing else.
      34,000 faces, two of the islands 8,000, weren't done after four minutes. Packing each island's triangulated
      outline takes 6 s and gives the same kind of layout, so densities and seams can be tuned by looking at the
      picture. Its callback pins the angle of islands with a grain and lets thin strips turn.
+     An outline that crosses itself mis-packs every island near it: tessellated, it fell into pieces packed apart,
+     and a glove's halves landed over each other. `pack_outlines` now packs such an island (tessellation area off
+     by over 1 %) by its own faces.
+   - **A raised panel's walls lay out as strips along its outline.** Walls that stand one quad on each outline
+     edge, with their own vertices so the edge renders hard, unwrap as one island a quad: 1,268 on one pair of
+     shorts. `ul.wall_strips(walls, tops, uvl, density, seg_len)` chains them by their shared top corners and lays
+     each chain as trapezoids side by side, cut every 0.12 m [mine] and mirrored to wind as its panel;
+     `pack_outlines(..., units=)` then packs each unit as one rigid rectangle: 21 units for 1,268 specks, all at
+     density 1.0. It reports walls still wound against their panel (`wound_wrong`). Two were slivers 0.15 mm tall,
+     folded in the model itself; anything larger there is a modelling fault, and the export passes such slivers
+     only by their exact count (`blender-recipes.md` §4).
+   - **Give high density only to the face that carries the art.** A badge piece cut from a closed band took
+     418 cm² of map when the whole band had the badge's density; two more lengthwise cuts (`ul.ring_cut`'s grid
+     loops) along the outer face's top and bottom left only that face at 2.7 times the base. Pick the cut rows by
+     height, not by flatness: a band bulges across its width, so the rows within 0.6 mm of its farthest point
+     were 16 mm of a 43 mm face. And let straight bands without a visible grain turn: an 874 mm waistband pinned
+     upright set the scale; free to turn, it lay along the map's edge. Together 54 to 55.7 % fill with the art's
+     density raised from 2.5 to 2.7 [measured, first Mosh Pit top, Blender only]; Y2K filled 67 %, Sock Hop 62 %.
    - **The longest panel sets the map's scale.** One that can't turn or be cut (a trouser leg, 1.2 m) fills the
      map's height whatever else is packed. Raise the smaller parts' densities until the scale starts to drop
      (`trousers.md` §8).
@@ -140,6 +183,10 @@ each face's group (Dorothy: `DOR_UVGroup`), nothing else.
      curves round the neck, ran −11 % to +9 %; laid straight, its face density p95 was 1.21 against the curved
      unwrap's 1.08, for 2 % more density [measured] (`--collar_strip` in `tools/uv_sock_hop_dress.py`). Unwrap a
      band that curves.
+     - **Don't lay a wound strip's tapered end turns straight.** A strip clipped to a level line tapers from a
+       sliver to full width over its first and last turn; straightened at the mean width those turns stretched
+       0.7–2.7 times. Lay only the turns between straight and let the ends unwrap free [measured, first Mosh Pit
+       wraps, Blender only].
      - **Lay a gathered strip at its open size.** A ruffle or a gathered band is straight cloth drawn in along one
        edge or into a knot. At the mean, its open part stretches the pattern and its gathered part squeezes it.
        `fit="longest"` lays it at its longest line, so the free edge's scallops stay round (the Sock Hop ruffle's
@@ -185,6 +232,15 @@ Show the user `review/uv-layout-*.png` (the islands coloured by group) and a che
 don't line up mark a seam), plus the density per group. Look at the checker for steps along seams and
 for seams where the real garment has none. Save the workbench after approval; Blender's pack varies a
 little between runs, so re-run the gate on the saved file.
+
+**A rerun proves a change only if the layout is reproducible.** `ul.cut_topology` and `ul.disc_cuts` once walked
+Python sets of BMesh elements, whose order follows memory addresses: three runs of one shoe script gave three UV
+hashes, and a dress's bloomers were cut along 45 or 46 edges, which changed the whole pack. They now walk in index
+order, and two runs give the same seams and the same `ul.uv_hash`, so a relayout is a fair test of a refactor.
+Compare the hash with the committed layout's before and after any change to `uvlib`. A layout saved before the fix
+may be the other of its two results: rerun with `--save` and it changes, so rebake after it (the Sock Hop shoes'
+sock cut is one; the dress has not been checked). Place late parts in the same session as the full layout
+(`--badge` finds no free room on a saved workbench where the badge already sits).
 To save exactly what the user approved, keep the laid-out scene as a preview copy
 (`reference/game/workbench/build-<outfit>-uv-preview.blend`) and copy it over the workbench on approval.
 Save the copy before any check that adds objects: Dorothy's caught the joined `DOR_Outfit_UVCheck` object
@@ -249,6 +305,14 @@ Lettering or a badge on an item whose maps are approved can go in without touchi
   clear (a fur-card sprite block). The Sock Hop scarf took the fill from 60.3 to 61.7 % (`ul.place_islands`;
   `--scarf` in `tools/uv_sock_hop_dress.py`; the same report, "scarf"). Both report `rest_unchanged` from the
   hashes.
+- **A whole reshaped piece** goes in the same way: rasterise every other piece's UV triangles into a 2048 grid,
+  dilate it by the margin, and place the new piece's islands first-fit, with a quarter turn when the box won't
+  fit, at their groups' absolute densities (`tools/uv_aerobics_keeper.py`). Every other island kept its UVs, so
+  the re-texture left NM, PM and MSK identical on their texels; fill went from 41.3 to 45.2 %
+  (`projects/aerobics/review/stage5-uv.json`; Aerobics 1.0.0.27, passed in game). Blender's Python has no PIL:
+  rasterise with numpy (a barycentric test per triangle, dilation by an integral image).
+- **Reshaping a piece moves the BM's AO round it.** Check a re-texture's changed texels by 3D position before
+  calling the rest unchanged.
 
 ## Pitfalls
 

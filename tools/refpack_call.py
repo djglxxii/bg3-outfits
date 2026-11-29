@@ -3,6 +3,7 @@
   python tools/refpack_call.py --pack=reference/game/mosh-pit/refpack --name=front-a --model=gpt-image-2.6-sunburst
       --size=1024x1536 --quality=medium [--complexity=high] --prompt-file=<txt> --image=<first.png> [--image=<more>]
       [--markup=<transparent.png>] [--mask=<png, transparent where the edit goes>] [--n=1] [--cap=10]
+      [--background=transparent]
 
 The key is read from the Windows user variable OPENAI_API_KEY and is never printed or written. Each call is
 logged to <pack>/calls.jsonl (model, size, prompt file, token usage, cost at $5 text in, $8 image in, $30
@@ -38,6 +39,9 @@ fields = {"model": opts["model"], "prompt": prompt, "size": opts.get("size", "10
           "quality": opts.get("quality", "medium"), "n": opts.get("n", "1")}
 if "complexity" in opts:
     fields["complexity"] = opts["complexity"]
+if "background" in opts:                                         # transparent | opaque | auto [API]
+    fields["background"] = opts["background"]
+    fields["output_format"] = "png"
 boundary = uuid.uuid4().hex
 body = b""
 for name, value in fields.items():

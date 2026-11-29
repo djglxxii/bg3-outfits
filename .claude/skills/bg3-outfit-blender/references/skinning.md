@@ -65,6 +65,13 @@ flex the wrist −28° to +10°, deviate it −22° to +9°, twist it 10° at mo
 vertex. The brow bones (up to 0.93) still move the forehead under a headband's front edge in
 expressions (`projects/aerobics/review/stage1-plan.md` §15).
 
+**A stiff band near a joint sits on skin that changes shape.** On HUM_F's forearm, with elbow bends of 60–140°
+and the body's own weights, skin 0–5 mm below the joint strays 4–7 mm (median; up to 21) from the forearm's
+rigid move, the vertex ring about 17 mm below it 10–19 mm, and from 30 mm down the skin moves rigidly (under
+0.6 mm). Skin edges under a 29 mm strap centred on the joint squash to 0.26–0.55 of rest [measured]. So a
+stiff band there keeps 30 mm from the joint, bends with the skin, or lets the skin through: decide it at
+stage 4 and look in game.
+
 **Blend between kinds by distance.** A frill hanging off shorts takes the shorts' weights within
 2 mm and the thigh's from 12 mm, smoothstep between (`sl.add` and `sl.finish` on the dicts).
 - **A trim that drapes over another piece takes that piece's weights where it touches.** The
@@ -81,6 +88,14 @@ expressions (`projects/aerobics/review/stage1-plan.md` §15).
   than the top, and the top's elsewhere, with the share averaged over the weights' own 8 mm so the 12 mm roll stays
   whole [mine] (`COLLAR_SIGMA`, the collar block in `tools/skin_sock_hop_dress.py`). Arms up 100°: 294 crossing
   pairs to 0; to the side 80°: 88 to 0; the worst stretch 1.63 to 1.29 [measured].
+  - **Measure "past the edge" along the piece, not straight off it.** Fringe cards and pocket bags that hang
+    past a hem onto the thigh, 2–4 mm off the skin, let the thigh through in the walk and run on the hem's
+    weights (fringe 15.8 and 18.9 mm); blended to the skin of their own leg they came to 0.0 and 2.0, the bags
+    from 6.5 and 11.8 to 1.8 and 6.6 [measured, first Mosh Pit shorts, Blender only]. Run the blend on the
+    distance past the piece's edge with its normal part removed: measured straight, belt loops standing 5 mm off
+    the band took the skin's weights too. Read only that leg's skin, or an inseam fringe reads the other thigh.
+    The rebuilt shorts blend what hangs below them from the shorts at 6 mm to that leg's skin at 18 mm
+    (`tools/skin_mosh_pit.py`).
 
 **Give one weight function to parts that meet.** Dorothy's sole and upper share one function of
 position, so the welt seam moves as one and the heel block comes out Ankle-only (rigid) without a
@@ -118,6 +133,19 @@ special case.
   rigid, crossed it (58 pairs, 0.8 mm); following the nearer of belt and garment, only touches remain.
   Two other levers moved the problem instead: a wider drape blend moved a lace off the belt and into the
   body, and more smoothing moved the fold (dwarf plan §15).
+- **A loop is sewn to the garment, so it follows the garment,** even where it lies over a belt that stands
+  off. Given the belt's weights over the belt and the shorts' at their sewn ends, belt loops let the shorts
+  13.7 mm through in the sneak, against 5.0 mm on the shorts' weights alone, and the skin 24.1 against 6.4
+  [measured, first Mosh Pit shorts, Blender only].
+- **A rigid part on a joint: stiffen the surface under it, not only the part.** A boot's lowest buckle sat on
+  the outer ankle bone, where the upper's leg share runs from 0.1 to 0.75 across its 31 × 42 mm footprint.
+  Rigid on one weight set it crossed its strap in every pose, idle included; fitted vertex by vertex it bent and
+  its frame crossed its prong. `sl.stiff_patch` blends the shell's weights to the buckle's set within 28 mm of
+  its centre and back to its own by 50 mm [mine]; the straps are fitted to that shell and the buckle takes the
+  set. Every buckle crossing went to 0 [measured, first Mosh Pit boots, Blender only]. Patch only where the
+  weights under the part vary (over 0.02 there): a patch under every buckle, or stiffened straps, put new
+  crossings at the patches' edges (walk 65 to 216). It is the hand-over above with the surface doing the
+  handing over.
 - **Fit small hardware to the piece it sits on.** Eyelets fitted to a shoe's upper touched the eyestays
   in 9 poses; fitted to the eyestays, in none.
 - **Small hardware takes its weights vertex by vertex from the surface right under.** One rigid set per rivet (8
@@ -134,6 +162,11 @@ weights and with flags 0, and the game leaves it at its rest pose: glasses on `H
 head moved (Y2K 1.0.0.6 and 1.0.0.7). The builder refuses such a mesh now. Join it to a mesh that follows other
 bones, or give one hidden vertex 2/255 of a second bone. Worked example and dead end: `accessories.md` §5;
 facts: `docs/windows-workflow.md`, "A mesh must follow at least two bones".
+
+**When a piece leaves a joined item, check its bones again.** Joined to wristbands, a headband on `Head_M`
+was safe; sold on its own it was a one-bone mesh and the builder refused it. One inner-face vertex at the
+back of the head now carries 2/255 of `Neck_M` and strays at most 0.9 mm in a 60° head turn (`SECOND_BONE`
+in `tools/export_aerobics.py`; Aerobics 1.0.0.26, the GR2 skinned with flags 16, passed in game).
 
 **Read the GR2's own weights.** The trip back through glTF fills in weights the GR2 doesn't have, so a
 vertex-by-vertex comparison passed the broken meshes. Read the GR2 with LSLib: `BoneBindings`, `HasBoneWeights`
@@ -167,7 +200,11 @@ can't serve.
 one angle from it, measured from the shin's axis in the side view, keep their places relative to each
 other at any distance. A vamp 9.7 cm high, a collar under a bulky leg warmer and a padded tongue in
 front of it then move as one, with no special cases; a height blend would put the tall vamp on the shin
-(`tools/skin_aerobics_footwear.py`; aerobics plan §12.6, five trials).
+(`tools/skin_aerobics_footwear.py`; aerobics plan §12.6, five trials). The method is a library class:
+`sl.FootwearWeights(rig, front, back, core, core_t, toes, toe_reach, toe_core)`, called with a point, gives
+its finished weights (`from_shin`, `leg_share` and `toes_share` are its parts; `toes=None` leaves the foot
+on the ankle alone). Its defaults are the Aerobics sneakers' numbers, whose seven pieces came out identical
+vertex for vertex after the move. `tools/skin_mosh_pit.py` uses it for the boots.
 - **Span.** A smoothstep over s degrees is steepest at 1.5/s, so cloth in it folds once the joint turns
   past s/1.5. 45° bunched the instep's eyelets and laces at 25° up (443 and 596 pairs). 75° in front and
   90° behind cleared them, and hold past the game's 19° up and 40° pointed.
@@ -177,6 +214,28 @@ front of it then move as one, with no special cases; a height blend would put th
 - **Toes.** The same works round the `Toes` head for a tall toe box; a y-only blend folded at 40°. Fade
   the toe share out with distance from the joint (10–14 cm), or the shaft carries about 1% Toes and a tag
   0.8 mm over it slides through. A narrower fan made the upper graze the sole's lip at the ball.
+- **The spans above came from the walk, run and sprint; other loops bend the foot further.** HUM_F, either
+  foot, degrees [measured; `python tools/anim_poses.py <loop.dae> HUM_F` prints them]:
+
+  | Loop | Ankle up | Pointed | Toes | Knee |
+  |---|---|---|---|---|
+  | sneak (`STAT_Sneak_Combat_01_Loop`) | 27 | 0 | 69 | 149 |
+  | sneak walk | 45 | 39 | 30 | 101 |
+  | jump (cast) | 57 | 61 | 40 | 135 |
+  | landing / fall | 46 / 45 | 13 / 32 | 23 / 31 | 104 / 151 |
+  | kneel beside corpse | 0 | 42 | 26 | 158 |
+  | run / sprint | 24 / 16 | 38 / 40 | 34 / 32 | 101 / 135 |
+
+  A 90° toe fan (45–135°, the class's default) folds past 60°: in the sneak a 26 mm lugged sole folded at
+  the ball (6,759 sole/sole pairs over the loop). A fan of 20–160° holds to about 93° and took it to 0 with
+  the floor numbers unchanged. The front ramp the same way: 10–85° folded the instep in the jump and the
+  sneak walk (178 and 262 pairs); 10–100° left 0 and 27. Starting it at 5° put the shaft's front under the
+  top straps partly on the foot and doubled their crossings. Behind, a ramp can't run past the welt's angle
+  (about 110°): at 30–150° the upper and the sole sheared there (17,234 pairs in the kneel). All of this is
+  from the first Mosh Pit boots' pose checks in Blender; it was never judged in game. The rebuilt boots use
+  the class's defaults and passed in game as 1.0.0.7 (the user saw "nothing wrong"; whether they sneaked
+  isn't recorded). So the wider fan is the fix to reach for when a thick sole folds; run the sneak before
+  choosing.
 
 **Average copied weights where the leg's turn steeply under a boot's lacing.** Above its foot blend an
 upper copies the nearest visible leg skin. On the dwarf that skin's Knee share climbs from 0.48 to 0.96
@@ -294,6 +353,39 @@ summaries and fit misfits as `OUT` lines.
    from "this body folds more" when comparing bodies.
    - Read *where* the body crosses itself before calling anything residue. HUM_F's 400–460 pairs per run
      frame are its fists; the hip crease's are in sit, crouch and kneel (146–190).
+   - **Count the body's own crossings inside a limb too.** An arm-against-torso baseline misses the crook of
+     the elbow and the fist. Group the body's triangles by their first vertex's strongest bone (upper arm
+     against forearm, fingers against the hand, calf against thigh) and count pairs that share no vertex. On
+     HUM_F over 16 loops: crooks 24–55 pairs, the fist 485–727 in sneak, jump, sprint and assist, calf into
+     thigh 76–194 in the crouches [measured]. A layered or denser piece crosses several times more pairs at
+     the same place, so compare where, not how many.
+   - **The game's fist is tighter than `sl.hand_poses`' fist, and its elbow bends less than the synthetic
+     one.** Glove into body: 82 pairs and skin 1.4 mm out in the synthetic fist, 2,338 pairs and 3.1 mm in the
+     sneak's. Test anything on the fingers in the sneak, jump and sprint loops. The elbow: synthetic 130°, the
+     game's 109° at most [measured, first Mosh Pit wraps, Blender only].
+   - **"Skin out past the nearest face" counts contact between pressed fingers.** The nearest glove face
+     there is the next finger's. None of 3.4 mm showed from outside, the palm or below. Read it in renders, or
+     measure against the face over each skin point.
+   - **A thick layer stretches more than the skin at a joint's point.** A wrap's outer face, about 5 mm out,
+     stretched up to 3.1 times at the point of the elbow where the skin under it stretched 2.1; within 6 cm
+     of the joint its 99th percentile was 0.1–0.2 over the skin's [measured]. Raised steps flatten there.
+   - **Give each piece a baseline at its own offset.** Compare a piece with bare skin pushed out by that
+     piece's offset, on the body's own weights (5 mm under a shell, 2 mm under fringe). For a piece narrower
+     than the body's triangles, take triangles with any corner under it (all corners found 2). The skin's own
+     crossings at the front hip crease, 27 mm at 5 mm out in the sprint, set what any cloth there can do.
+   - **Between pieces, count depth only over the outer face,** and read a big depth from a few pairs as a
+     pointer. Depth along the outer triangle's normal overstates at a narrow face: past the plane of a belt
+     loop's 2 mm end wall, a band's edge brushing it read 11.4 mm "through", and a shell triangle's far corner
+     15 mm. A ray-parity test showed the band 0.4–0.8 mm into the 1.8 mm loop and nothing out of its face. A
+     signed distance to the nearest surface spiked on pairs with few crossings, and an "out on the far side"
+     test flipped at rounded edges. Keep one depth metric so stages compare, and confirm a large value in the
+     posed views or with an inside-the-solid test (`through_mm`, `make_base` in the shelved
+     `tools/deprecated/mosh-pit-v1/check_mosh_pit_cutoffs_loops.py`; not yet in `skinlib`).
+   - **Judge a rigid piece on cloth in its own frame.** Its test is how far the cloth rises toward its face,
+     against rest, not crossings at its 0.25 mm lift. A loop check put cloth 8–10 mm "through" a set of pins;
+     in each pin's own frame (the inverse of its blended matrix) the cloth rose 1.95 mm at most in any pose,
+     under faces standing 2.7–3.6 mm over it at rest: nothing shows [measured from a scratch script, first
+     Mosh Pit top, Blender only].
    - **Measure a body copy against the region it copies.** A skin piece made of body vertices with the body's
      weights crosses where the body does. The Sock Hop thigh piece's 14–20 mm crossings behind the knee in the run
      and sprint matched the hidden Thighs region posed on its own, pair for pair to a tenth of a mm [measured].
@@ -313,7 +405,10 @@ summaries and fit misfits as `OUT` lines.
    - `skinlib` drops weights under 0.01, a step that moves a point about 0.7 mm at 30° and 11 cm from the
      joint. Layers 0.2 mm apart in a blend's tail cross by that much: name it.
 4. Render the worst poses (pose the rig with `_rotate`, render the review panels, restore the pose)
-   and close-ups of any crossing.
+   and close-ups of any crossing. `scripts/poserender.py` holds the posed shots four outfits had copied
+   (`tools/render_mosh_pit_poses.py` calls it): a shot aimed at a joint follows the piece's 64 nearest
+   vertices. A fixed near clip cut posed hands open; `near=None` clips 4 mm in front of the piece, which
+   cuts a thigh away from a palm view. Elsewhere keep a fixed clip, or the body round the piece gets holes.
    - **Draw posed shots with the game's skinned normals, not Blender's.** Blender recomputes a posed mesh's
      normals from the bent faces, so every change in the weights' slope shows as a facet, and Workbench cavity
      makes it louder. The game turns the exported rest normal by the vertex's blended bone rotations. Over a
@@ -371,6 +466,15 @@ From the Dorothy clothes' v2 redo (54.4k triangles, 15 pieces; numbers in docs �
   stopped (35 pairs). Never smooth the gusset's own thigh edges at the groin: pulled off the inner thigh,
   they let it through in stride and the run (60 and 72 pairs, 1.3 mm); unsmoothed, they touch it by 0.5 mm
   at most (`tools/skin_aerobics_leotard.py`).
+  - **On close shorts, smooth the crotch as well as the seat.** Neighbouring vertices at the crotch copy
+    opposite thighs: in the run, sprint and sit the shell there stretched 10–14 times its rest length while
+    the skin under it stretched 3–6. Smoothing the crotch zone (z < 0.99, |x| < 4 cm on HUM_F) with the seat's
+    brought it to 2–5 and took the folds out of the idle and kneel. Adding the groin (front, |x| < 6 cm) put
+    the skin 26 mm through in the run [measured, first Mosh Pit shorts at a skin-tight fit, Blender only].
+  - **Dead end: a hem that grips the thigh.** Where a thigh lifts high it folds over a leg opening's front,
+    as it does over bare skin. Blending the last 30–50 mm above the hem to skin 25–40 mm lower on the thigh
+    made it worse: the walk went from no skin through to 12–14 mm, the sit from 6.5 to 19–22, and the stretch
+    doubled [measured, same build]. On close shorts the hem keeps the skin's own weights.
 - **Smooth legwear only where the body under it is hidden**, or the visible skin comes through
   (the inner knee sank 4 mm in stride). A wider band at the back only, behind the knee, was the
   exception that helped.

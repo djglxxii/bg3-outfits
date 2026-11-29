@@ -40,7 +40,17 @@ Heights are metres above the soles, with the body at rest:
 | 150 | below 0.10 | Feet | `feet` |
 | 50 | 1.09–1.53 | Chest, waist and back | `Torso` |
 
-The other seven values cover the shoulders, arms, hands and neckline bands. The
+The other seven values cover the shoulders, arms, hands and neckline bands.
+Measured on 2026-11-27 at rest, by matching region seams on shared positions (each
+region's vertices are split, so seams share no indices): `Shoulders` 30;
+`upperarm` 65, |x| 0.21–0.42 m; `lowerarm` 80, |x| 0.38–0.50; `wrists` 58,
+|x| 0.47–0.58; `hands` 95, |x| 0.56–0.72 and z 1.09–1.22; `decolletage` 110 and
+130. The seams between the leg regions: `shins`|`knees` at z 0.364–0.371 all
+round, `feet`|`shins` at 0.095–0.099. A mask hides its region on both sides of
+the body. An item with a glove on one hand only can't mask `hands`: it lies over
+the drawn hand, or masks `hands` and draws the bare hand as a skin piece. A
+mid-calf boot whose rim is below z 0.364 can't mask `shins` without cutting a
+strip out of the leg. The
 leg names are inferred from their order down the leg, and no game file has
 confirmed them. `Thighs` reaches up to the belly. A garment that leaves bare thigh
 or midriff (shorts, thigh-highs, a crop top) cannot hide `Thighs`. The Dorothy

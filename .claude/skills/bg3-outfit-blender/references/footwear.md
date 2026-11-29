@@ -37,6 +37,13 @@ Over a sock, HUM_F's leg above `feet` (z 0.10 up) lies inside a drawn 10 cm heel
 raised ankle falls where the leg is narrowest (54 × 77 mm at z 0.14) [measured]. An open shoe shows the foot, so the foot
 must be posed (`docs/third-party-mod-study.md`, "A heeled shoe").
 
+**Replacing the lower leg under a closed boot buys pose room, not height.** Masking `shins` and drawing a reshaped
+leg keeps the shin from poking through a stiff shaft when the ankle bends. It can't give back a drawn foot's height:
+the floor and the knee stay put, so a thick sole still comes out of the upper. The cost is a skin band above the rim
+(HUM_F's `shins` region reaches 0.4–2.4 cm above a 35.4–36.7 cm rim [measured]), which needs a skin twin per race
+with its own skin. Keep the leg drawn unless stage 4 shows the shin through the shaft: on the first Mosh Pit boots it
+kept a 3–4 mm margin through the walk, run, sprint, sneak and jump [measured in Blender; not judged in game].
+
 **Study a heel mod's posed foot before shaping any heeled shoe.** The foot a shoe implies (its instep, where the toes
 end, how high the heel stands) shows through the opening and decides the box. The user's advice, after a first heel
 looked "like a malformed foot": "look at other mod examples". Where they are and what they show:
@@ -81,13 +88,38 @@ The method is `modelling.md`'s "Solids sampled in rings" on `shoelib` (`sl.Solid
 - **A facing stops short of the shell** where a low waist turns the upper in (`sl.rolled_edge`; `modelling.md`, "Turned
   edges"). Split the normals at a bound edge, and give a fold-down cuff its own vertices per layer (same section).
 - **A strap across the rim** onto the sock: `modelling.md`, "Straps on a surface".
+- **A tall boot on `shoelib`** (the first Mosh Pit boots' shell, 33,314 triangles a pair with 0 crossings, Blender
+  only; the rebuilt boots are stacked rings of their own, `tools/create_mosh_pit_boots.py`). What the library took
+  from it, and three traps [measured there]:
+  - `sl.Solid(leg_tree, hulls=...)` takes one drawn convex section per `SHAFT_Z` in place of the leg's own rays. With
+    the leg's single section the calf above came within 3.1 mm of the outer wall.
+  - A lugged sole is `sl.build_sole(lugs=(sl.lug_pattern(...), (y0, y1) left flat, depth))`, moved from Derethee's
+    boots, which keep their copy.
+  - A sole profile with fixed heights crosses itself where the sole thins round the toe (436 crossings). Scale every
+    height by min(1, the height here / the full height).
+  - The smooth union swells where the foot box's back meets the shaft's back: the heel stood 6 mm too far back
+    until the fillet was faded there (`FILLET_FADE` 0.040; 28.62 to 28.23 cm long).
+  - A rolled collar adds its own height (4.8 mm). Lower the collar line by that much, or the rim lands above the
+    reference's heights.
+- **Straps and buckles:** thickness and bevel, `modelling.md`, "Straps on a surface"; a frame's corners and what a
+  buckle costs in triangles, "Rigid hardware". The first Mosh Pit boots came to 42,866 triangles a pair with four
+  straps at 634 each.
 - **Keep a switch for a size the user may revisit.** `--toe=<mm>` stretches the forefoot from the arch's end to the
   tip; the heel, arch and strap stay, and 0 rebuilds the old shoe. The toe went +35 mm, passed in game, then back to
   +25 on the user's word, each time one rerun of the stages.
 
 ## 4. Skin
 
-- A shoe over the masked foot: `skinning.md`, "Closed footwear" (weights by the angle round the joint), and docs §5.
+- A shoe over the masked foot: `skinning.md`, "Closed footwear" (weights by the angle round the joint;
+  `sl.FootwearWeights`), and docs §5. A thick sole needs a wider toe fan than a sneaker's, and a buckle on the ankle
+  bone needs the leather under it stiffened (same section).
+- **What weights can't fix on a tall boot** [measured on the first Mosh Pit boots, Blender only; shown at that
+  build's stage-4 gate]. In the kneel (`CUST_KneelingBesideCorpse`, foot pointed 42°) the heel counter swings up
+  into the shaft's back wall and the back crumples (about 16,000 upper/upper pairs over the loop); the bare heel
+  crosses the shin there too, and in the renders it crumples against the buttock with no skin showing. In the deep
+  crouch (sneak, kneel, fall; knee 149–158°) the rim goes up to 49 mm into the back of the thigh, where the bare
+  calf goes 37–45 mm in the same frames: the boot adds its rim's stand-off. Name both to the user as the pose's
+  own. The ramp behind the ankle can't be widened past the welt's angle to cure the first ("Closed footwear", Span).
 - **On a reshaped leg, every piece takes the leg piece's weights exactly.** The Sock Hop shoe, strap, buckle and sock
   copy the leg's (Knee 0.8, Ankle 0.2 below z 0.25). One blend of two bones is one transform for the whole foot, so in
   566 poses nothing on one foot crossed anything else on it (`tools/skin_sock_hop_shoes.py`; checked by
@@ -110,5 +142,10 @@ The method is `modelling.md`'s "Solids sampled in rings" on `shoelib` (`sl.Solid
   HUM_F's bare foot, standing flat, runs y −105 to +146 mm in the shoe's frame [measured]. The Sock Hop shoe lost 2 cm
   when its back moved forward and its tip stayed, nobody measured it, and in game "she has the feet of a child"
   (1.0.0.20). A liked mod is no proof of size: Queen's Garments' Primrose pump ends at +109.
+- **Test footwear in the sneak, the jump and the kneel, not only the run.** The sneak bends the toes 69° and the
+  jump flexes the ankle 57° up, far past the run's 34° and 24° (`skinning.md`, "Closed footwear"); the sneak is the
+  loop players hold longest. Judge the floor against the bare foot in the same frames: the first Mosh Pit boots sank
+  3–14 mm more than the bare foot while it stands, and in the kneel the toe box went 25 mm into the floor where the
+  bare foot's top lies on it [measured, Blender only].
 - Pose checks with the foot poses and the game's loops (`skinning.md`, "Test in poses"); render the item with its masks
   (`tools/render_sock_hop_poses.py item=SH_ShoesItem mask=150,36,15`, views feet, footl, footr, footfl).

@@ -149,6 +149,12 @@ added directly to the configured treasure table. `delivery: "none"` suppresses
 that addition. `delivery: "container"` adds a named backpack with its own stable
 template UUID, localization handles and `items` list of stats names. Each listed
 item receives a separate guaranteed subtable so the bag contains all of them.
+In a bundle the bag belongs to one member project and the others say
+`"delivery": "none"`. A test bundle without the bag's owner builds without error
+and writes an empty `TreasureTable.txt`, so nothing reaches the game: read the
+built table before deploying, set the tested item's loot to `"direct"` for the
+test, and put it back when the bag's item rejoins (Mosh Pit boots-only test,
+2026-11-28). The builder doesn't refuse such a bundle yet.
 Companion dependencies use `Folder`, `Name`, `UUID` and `Version64`; deployment
 checks that they are enabled at the required version. The split pair this was
 built for (Neon) has been discarded, and every outfit since ships as a bundle.

@@ -163,6 +163,10 @@ answer, from this outfit ($0.81 of the $10 cap, 8 calls):
   heavy tracing of the first day (a hem round the thigh from four views) is no longer the method.
 - **Its faults:** it contradicts itself between views (rigid badges face on from two sides), drifts the arms
   1-2 cm, and once painted the wrong cloth behind the rips.
+- **Worth it for textures.** The same outfit's materials, wear, button artwork and frayed edges were then painted from
+  the source and passed in game ("the painted wear looks fantastic"; "this all looks great"): four swatches, ten
+  paint-overs, five emblems and three edge strips for $1.18. The method is the skill's
+  `references/painted-textures.md`. Whole outfit: $2.25 of the $10 cap.
 So: make the four views for every outfit (front, back options, two sides: about $0.60), measure only what
 objects need, and skip the per-edge audit unless a piece looks wrong.
 

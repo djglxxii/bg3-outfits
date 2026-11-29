@@ -239,6 +239,16 @@ result = bpy.ops.export_scene.gltf(
 assert result == {"FINISHED"}, result
 ```
 
+**The shared steps of stage 7 are `scripts/exportlib.py`.** `export_item(project, collections, meshes, unique=,
+apart=, joints=, against=)` copies the pieces, splits n-gons in UV space, joins, gates UV winding and crossings at
+rest with their by-design counts, runs `check_garment` in the export scene, writes the GLB and refuses a mesh over
+65,535 vertices. A mesh whose name ends in `_Skin` gets a black `COLOR_0` and keeps the body's UVs.
+`tools/export_y2k.py`, `tools/export_sock_hop_shoes.py` and `tools/export_mosh_pit.py` call it; re-exported on the
+library, the first two gave the same content as their shipped GLBs (`inspect_build.py glb-compare`: tangents 1e-4),
+and the shipped files were put back. Start a new outfit's export from it. `export_dorothy.py`, `export_aerobics.py`
+and `export_sock_hop.py` (cloth, proxies, backs) are still their own copies: move each onto the library the next
+time it is touched, and compare the same way.
+
 These are the settings the repo's own generators use (`tests/create_smoke_art.py`). For an item of several pieces with real UVs, `tools/export_dorothy.py`
 adds the rest of stage 7: copy and join the pieces, check the list against the collection, split
 n-gons in UV space, refuse folded UV triangles, then read the GLB back with
@@ -265,6 +275,9 @@ GR2 and one material (`tools/export_y2k.py`).
 - Check crossings **between** the meshes too: `check_garment.py` looks at one at a time.
 - Crossings that are there by design (a lens in its rim, wires run into each other) pass by their exact number, as the
   model script counted them (`JOINTS`), never by raising a limit.
+- Triangles wound against their side by design pass the same way: `export_item(..., against={suffix: n})` accepts
+  exactly the count the UV stage reported, so one more fails. The case so far: two wall slivers 0.15 mm tall,
+  folded in the model itself at tight inner corners, 4 triangles (`uv-layout.md`, step 6, wall strips).
 
 **Distance versions (LODs).** The export writes the close-up meshes only. Run `tools/make_lods.py` after every export
 (`docs/windows-workflow.md`, "Distance versions (LODs)"), and look at each level with `tools/render_lods.py` before
@@ -277,6 +290,11 @@ GR2 and one material (`tools/export_y2k.py`).
 - Normals weigh less on thin forms, or a chain hardly simplifies.
 - **Two sprint phases in the fit,** and other phases in the check: with the run alone the jeans' seat lost 3 mm
   in the sprint (9% more triangles at the first two levels).
+- **Read the texture slide beside the surface distance.** The slide at 25 m is taken at the level's nearest
+  surface, which near a facing, a raised panel or stacked strips can be another layer within the 3 mm tolerance.
+  It read 400 mm at the 99th percentile on a top whose surface moved 2.98 mm at most, and 400 mm on wraps where
+  39,843 of 43,652 vertices lie within 8 mm of another layer (surface 1.96 mm) [measured, first Mosh Pit build].
+  The Y2K jeans' parts read 752 mm and passed in game (`projects/y2k-jeans/review/lods.json`).
 
 Y2K's items go from 263,400 triangles to 71,067 from 6 m, 35,312 from 12 m and 22,092 from 25 m, with 99% of the
 surface within half a pixel at 4K. Vanilla's clothes have one to four further levels, most halving from 6–15 m
@@ -320,6 +338,11 @@ Keep the body in the ignored workbench.
   and draws the items with their maps, the head with its eyes and hair, see-through lenses, one of Blender's
   world lights for metal to reflect (`env=interior.exr`), a plain grey albedo to judge relief (`grey=`), the
   covered skin as a red light (`leak=1`) and UVs rounded as the GR2 stores them (`halfuv=1`).
+- **A whole outfit in one textured render:** `tools/render_sock_hop_poses.py` draws several workbench collections
+  at once (`item=MP_Top,MP_Wraps,MP_Boots`), each with its own stage-6 previews (`textured_<collection>=<dir>`), in
+  any game pose, with `two_sided=1` for items on a two-sided shader and `mask=` for the regions they hide. The
+  game's `idle-0.00` frames a full body in a 2.0 m tall view aimed 10 cm under `Root_M`; the rest pose's arms leave
+  that frame. `scripts/poserender.py` holds the clay posed shots (`skinning.md`, "Test in poses", step 4).
 - Judge metal under at least two world lights, and cloth colours under the neutral grey one: the interior light
   is warm.
 - Draw posed shots with the game's normals. Blender recomputes them from the bent faces and shows facets that

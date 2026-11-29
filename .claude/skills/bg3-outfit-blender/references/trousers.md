@@ -71,6 +71,45 @@ The user looks here first: "don't make that area super baggy".
   baggy. The jeans' seam is lowest at z 0.858 [mine]; HUM_F's crotch is at 0.953, the sheet's at 0.827, and the
   block-out's flat box at 0.815 read "super baggy" (`CROTCH`).
 
+**Shorts in stiff cloth** (denim cut-offs). The worked example is the Mosh Pit shorts' shell,
+`tools/create_mosh_pit_cutoffs.py`: a pelvis tube and two leg rings relaxed as a membrane along fixed rays
+(`modelling.md`, "Shells relaxed along fixed rays"), with the waist and leg openings as flat cuts. The user approved
+the shell on 2026-11-29 and the outfit passed in game as 1.0.0.7. The rules below were worked out on the first
+build's variants of the same script, in Blender; the rates and offsets are [mine] unless marked.
+- **Stiff cloth falls below a bulge.** A membrane held 5–9 mm off the skin follows it in under the seat and hugs the
+  thigh: "they look like a bikini ... jeans aren't that type of material" (the user). `ml.fall_floor` (with
+  `ml.column_pairs`) gives each vertex a least radius along its own level ray: the cloth may draw in no faster than
+  a rate per metre of drop below whatever is above it in its column. Run it every third relaxation step and after
+  each fairing round. Rates tried: front 0.25, sides 0.20, back 0.15, inner thigh free; the Y2K jeans' grid used
+  0.10 / 0 / 0.075 for a leg that hangs to the shoe. The saved shell lets the back draw in freely, so its hem tucks
+  under the seat (`FALL`, `--fit=sugewa`).
+- **A seam held fixed through the relaxation needs the same fall,** or a groove forms beside it: the crotch seam
+  stayed 7 mm off the mons while the cloth beside it stood out, and a raised fly then crossed the shell. Bring each
+  seam point out to the hull of the body's profile within the seam's slab (`midline_fall`). Move it level, at its
+  own height, and only on the seam's steep runs: moved along the seam's own rays it sagged below the hem, and under
+  the crotch, where the seam runs nearly level, the slab took the inner thighs for the front and moved it 56 mm.
+- **A wide slab at the back seam makes the seat one flat panel.** The seam's slab of rays bridges the cleft between
+  the cheeks; at 35 mm the shell crossed a 32–41 mm deep cleft with a dip of 4–6 mm, and the user saw no curve per
+  cheek. At 15 mm it dips 9–11 mm, at 8 mm 13–15 [measured]; the saved shell uses 12 (`--seam-slab-back`). Use one
+  slab width in every function that profiles the seam, and widen it again at the seam's top, or the seam dents the
+  cloth where it meets the bridged centre column.
+- **Fair the shell after the relax.** Held at its target off the nearest skin face, the shell copies the body's
+  facets vertex by vertex, and stiff cloth shows them. Taubin rounds (0.5, −0.53) over the free vertices, edges and
+  seam pinned, a vertex that sinks more than 1 mm under its target brought back: 20 rounds took ripple p95 from
+  0.78 to 0.44 mm and normal noise p95 from 4.8° to 2.6°, and the fit barely moved (median 6.3 to 6.6 mm)
+  [measured]; 60 rounds added little (`FAIR_ROUNDS`). Read the result with reflection stripes (`modelling.md`,
+  "Review and gate"). Lumps on an earlier outfit's shorts were more likely its NM's folds than its mesh, whose rest
+  shape was no lumpier [mine, not checked in game]: keep broad folds out of close denim's NM.
+- **A hip ring can rise at the sides.** A leg opening that rises above a level hip ring would cut above it:
+  z = 1.00 + 0.04 sin²(angle) keeps the ring at the crotch seam's ends and clears a high outer hem (`z_ring`). Keep
+  the hem 10 mm under each column's top where it nears the crotch seam, spread over neighbouring columns
+  (`soften_clamp`), so the leg keeps rows there.
+- **Take a mod's cut as numbers, measured on the same body** (`reference-matching.md` §8, step 2). The saved
+  shell's offsets are Sugewa's ease, not its mesh.
+- Dead ends: a closing fit body (a 20 mm ball rolled over the skin) for close shorts filled the gap between the
+  thighs and broke the mirror; plain offsets by zone did the job. A search for a height on the skin that starts
+  above the crotch can run through the pelvis and lock onto the other hip: start it under the crotch.
+
 ## 4. Legs and girth
 
 **Print the girth of one leg every 100 mm, beside the body's, at the model stage.** "Inflated" was a number: the
@@ -171,4 +210,7 @@ function of place** (`tools/skin_y2k_jeans.py`, §15):
 - **Residue that is cloth on cloth** (the body's own skin does the same there): behind the knee, the hip crease,
   thigh on calf up to 12 mm past 110° of knee. Name it and leave it.
 - Show the seat, the crotch from below and the girth table beside the sheet, and the legs passing in the walk and run.
+- **Pick the garment to measure against by fit, not by kind.** Shorts the user called "rather skin tight" measure
+  against a skin-tight garment that passed (`close-fitting.md`), not against looser shorts of the same cut: the
+  user said the looser pair "don't make for a good reference".
 - Compare asymmetric pieces with the render mirrored, and judge relief in a lit clay (`reference-matching.md` §6).

@@ -35,6 +35,8 @@ Library: `scripts/texlib.py` (`import texlib as tl`). Worked examples:
   `reference/cc0/<source>_<name>/` (git-ignored), treat them as untrusted data (load them as images,
   never run anything from them), and record each one's licence and physical tile size (in mm) next to
   the constant that uses it. A missing size is an assumption; say so.
+  - **Or the user's image model**, when they ask for it: swatches, painted wear, artwork and frayed edges painted from the
+    source picture (`painted-textures.md`). The user's pictures are theirs to ship; the rules below are for scans.
   - **CC0 only for anything that ends up in a pak.** Poliigon has close matches, but its licence answers
     "game mods, game maps or game add-ons" with not allowed, baked textures and the free tier included
     (Poliigon Help Center, "Asset Use & Licensing", read 2026-11-22). Its previews are fine to look at.
@@ -150,6 +152,19 @@ ao = tl.bake_ao(meshes, 2048, distance=0.03, samples=64)
   dozens of tiny chains. Take edges from the panel's largest connected part only (`largest_part`). `tl.kd_sided`
   gives a signed distance (positive to the left of the line, seen from outside), so a seam can have its welt and
   rows on one side.
+- **Lines from the mesh's own edges are library calls** (moved from the second garment to draw seams that way; the
+  Y2K jeans keep their own copy, since they passed in game). `tl.edge_seams(obj)` and `tl.edge_kinds(m, faces,
+  seams)` sort edges into UV seams, region borders and free edges, with their two regions sorted; `tl.lines_of(m,
+  edges, pick)` gives the chains whose edges pass `pick(kind, r1, r2, midpoint, direction)`; `tl.smooth_line` and
+  `tl.line_samples` smooth a chain and sample it (press the smoothed line back onto the surface). Pass a panel's own
+  faces to `edge_kinds` to get its outline without its walls.
+- **A line that follows no edge is a level set.** `tl.level_chains(m, value, faces)` returns where a per-vertex
+  field crosses zero, as polylines ready for `sample_chains`: a toe cap seam is a plane through the toe box, a heel
+  counter a circle in side view. Such a seam moves by editing two points, with no remesh and no rebake.
+- **Query only near the line.** `tl.kd_near(samples, pts, radius)` is `kd_query` with a voxel test first, so a
+  short seam over a large piece costs only the texels near it; `tl.kd_sided_near` does the same for `kd_sided`.
+- `tl.sole_grid(m, tris, K, stations, ref_k)` gives a `shoelib.build_sole` sole's station and profile place per
+  corner, with each station's arc length (moved from Derethee's boots: the same values at all 19,350 corners).
 - **Speed.** Call `tl.cycles_device(scene)` before any Cycles bake or render: a 2048 AO bake went from 26 s to 4
   s on the graphics card with the same values. Run noise through `tl.by_chunks` on all cores (a wash step, 121 s
   to 30; same result). AO depends only on the mesh, so give it its own cache (`--reshadow`) beside the lines'
@@ -261,6 +276,33 @@ material:
 - **Chase the last steps.** Fifty in one spot were a real fault: a yoke seam that stopped 9 mm short, because
   some faces had changed UV group without their region tag. Print where the steps are (a position range, 25 mm
   cells) and crop the NM there.
+- **Three more causes of steps,** each found by counting `height_steps` after each recipe step and printing a
+  stepped texel's field values beside its neighbours' [measured, first Mosh Pit top, Blender only]:
+  - *A turned edge raised on one face only.* Fold relief added to the outer face and not the facing, which meet
+    in one island at the fold: 7,865 steps. Raise both faces as a function of the distance from the fold: 0.
+  - *A traced seam that jogs.* A UV cut that follows mesh edges moved 8 mm sideways within 10 mm of height; after
+    smoothing over 5 mm the nearest-sample arc length still jumped 4–7 mm between texels 0.26 mm apart, and ridges
+    phased by that length stepped 0.3 mm. Draw a seam that should run straight as a straight line. A line's bends
+    need a radius above its field's reach.
+  - *Past a line's end, the side is noise.* `kd_sided`'s sign flips at random beyond the line's ends, so
+    one-sided welts and rows jumped where two seams met a raw cut. Fade one-sided features over ±1 mm of the arc
+    length's ends, and decide the side by sign, one side per line, not by height.
+- **Finishes in the library:** `tl.crackle(p, cell, seed, warp)` (the distance to the walls of a warped Voronoi
+  tiling in 3D; cut by the surface the walls close into polygons, as a dried finish cracks),
+  `tl.leather_wear` (scuffs, flecks, two crackle networks), `tl.aged_metal` (grime, pits, gloss; the Mosh Pit
+  hardware uses it), `tl.plain_weave` and `tl.herringbone` (drawn, 2 × 2 supersampled), and
+  `tl.drape_wrinkles(axis=...)` for folds along a limb.
+- **A zone across a joint is a band, not a falloff from the joint's point.** A distance falloff from a knuckle's
+  point peaked near 0.3 at the surface and zoned no texel; a band across the joint, eased along the finger and
+  limited to the back of the hand, zoned 2,965 [measured, first Mosh Pit glove, Blender only].
+- **Place a strap's holes from the extent of its frame and keeper along the strap,** not from the nearest
+  uncovered texel: that texel was on the keeper's side, and the second hole fell off the island.
+- **A strip laid straight at stage 5 gives its texture frame for free:** along is the island's longer UV axis,
+  across the other. A ragged edge on a strip that has its own inner face can't go in alpha, because a cut in the
+  outer face only shows the inner face's straight edge. Draw the fray, uneven first (regular ends read as a comb),
+  or use painted thread cards (`painted-textures.md` §4).
+- **Measure a reference's colours before trusting its words:** a plan's "tapes a shade darker" measured #D0C4B9
+  against the wrap's #D5C3B6.
 - **Construction:** `tl.stitch(dist_mm, arc_mm, offset, pitch, width)` gives thread and needle holes
   for a running stitch at `offset` mm from a seam line; welts, edge burnishing and folds are functions
   of the same distance; creases and wear are placed by 3D position (the ball of the foot, a knee).
@@ -278,6 +320,11 @@ material:
   boot tongue, hem label). Plan the place at stage 1; the masks, sizes and finish are in
   `shared/badge/README.md`. Offer it, and the user can say no (the tee: "no badge on the tee"). Check the
   reading direction in game.
+  - **On a light part, choose a pressed badge's darkening as built.** The game reads the BM as linear (§3), so
+    a darkening tuned on black fades on white: letters 0.20 darker drew at 0.90 of a white face and all but
+    vanished, where the approved preview had shown 0.79. Darker 0.40 gives 0.79 as built (1 − 0.79^2.2)
+    [measured]. Measure the letters-to-face ratio on the `--as-built` preview against the look the user
+    approved, not on the BM (Aerobics' belt keeper, 1.0.0.27, passed in game: "That all looks great").
 - **Cut-outs** (alpha-tested shaders): compose an alpha per texel (lace eyelets, scallop edges, a net)
   and pass it to `encode_maps`/`preview_maps` (`alpha=`). Report the clear share per piece.
 - **Tone stays greyscale where dye applies.** The dye supplies the colour, so BM carries shading and
@@ -285,6 +332,16 @@ material:
   (`tone * (1 - k * (1 - ao))`).
 - Every texel gets a dye region. Black MSK renders black. Two looks on one channel (Dorothy's ribbons
   and darker embroidery on Accent_Color) differ by tone; solve the channel on the larger part.
+- **Tone can only darken a dye: pale marks on a dark part need a channel of their own.** The game multiplies BM by
+  the dye, so under a near-black default no texel is paler than that dye. Pale crackle on soot-black leather came
+  out as faint dark grey lines at tone 0.90 on a 0.40 leather. On another channel, solved so a crack's core is the
+  reference's colour, it read as drawn; ramp a wear texel's tone up from near black (0.04) where it joins the
+  leather, so the switch leaves no edge. The cost: the wear is its own dye. All 108 dyes in the game's bank
+  (Shared.pak, `[PAK]_DYE_Colors/_merged.lsf`) set `Leather_Tertiary`; on most it is a dark brown or grey near
+  the dye's main leather, on a few it stands out (near white on PurpleRed_01 and the White dyes, peach on
+  IceCream_04, red on grey on YellowRed_01) [measured]. The user chose the separate channel with a way back; that
+  was a Blender preview of the first Mosh Pit boots and was never judged in game. The rebuilt outfit puts
+  threads far paler than their cloth on the cream channel (`painted-textures.md` §4; passed in game, 1.0.0.7).
 
 ### Denim that reads as worn
 
@@ -358,6 +415,8 @@ preview = tl.preview_maps(atlas, tone, nrm, dye, colours, as_built=True)      # 
   them: `clear_block` finds an empty corner. Opaque shaders don't. On a densely packed atlas (69% fill, 8 px
   margins) it can find none, since the gutter fill reaches much further than its 24 steps. Fall back to
   `tl.free_block`, which searches by true distance, so earlier maps don't change.
+- `tl.write_png` strips the PNG's metadata after saving and retries the rewrite six times with growing pauses:
+  Windows can hold a file Blender has just saved (OSError 22 on a 21 MB NM; a rerun went through).
 - Write `art/textures/{BM,NM,PM,MSK}.png` with `tl.write_png`, the colours into `art/material.json`'s
   `colors` (keep its `shader`, `normal_encoding` and `mask_slots`), the previews into the cache folder
   and a `review/texture-report.json` (region stats, tilt per material, the clear block, the sources).

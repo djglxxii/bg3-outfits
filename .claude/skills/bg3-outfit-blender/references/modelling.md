@@ -97,6 +97,28 @@ Libraries: `scripts/meshlib.py` (`import meshlib as ml`), and for shoes and pane
 - `tools/create_y2k_sneakers.py`, `create_y2k_trims.py`, `create_y2k_tee.py`: stepped overlays and drawn sole ridges
   on `shoelib`, patch pockets and a fly cut from the shell, a tee relaxed over the body.
 
+### Traps when placing on a surface grid
+
+Found building real holes through a patch pocket on a seat (Mosh Pit, 2026-11-29; `tools/create_mosh_pit_shorts_details.py`).
+- **Step in the surface's own units.** A shell addressed by (u, v) with u in millimetres round one edge has units that
+  are more or less than a millimetre elsewhere: across the seat 14 units of u spanned 108 mm. A nearest-point search
+  that took a unit for a millimetre put an outline 44 mm off and its frame folded (388 crossings). Scale each step by
+  the surface's length per unit (`uv_near(..., true=True)`): 3 mm off, no crossings. Pieces already approved with the
+  old search keep it; say so in the docstring.
+- **A block of cells cut out for a hole must clear it in every column it spans.** Rows sit at different depths from
+  column to column over a bulge; read from the middle column alone, the block missed the hole.
+- **A hole through a patch laid on the cloth is cut in both:** the patch's cells out, a frame to a slightly larger hole,
+  its edge turned in to the cloth. Check how much room lies behind (the seat is close to the skin) before setting how
+  deep a backing sits. In the texture such a rim is not an outline: no stitching round it, frayed pale.
+- **A face with a corner on the straight edge between two others must be triangles in the model.** As one five-sided
+  face its split is the exporter's, which made zero-area triangles and crossings on a boot's tread while every model
+  check passed. Fan it from that corner. Run the export once at stage 3 on any piece with faces of more than four
+  corners.
+- **Cast hardware is a swept bar, not a frame of flat bars.** A buckle of exact flat bars with sharp edges read as
+  "too perfect" (the user). A bar of oval section swept round a rectangle with round corners, dented under half a
+  millimetre and not quite flat, with a round prong that tapers and clears both bars by twice the dent, read right;
+  the user asked for it on every buckle (`cast_buckle` in `tools/mp_objlib.py`).
+
 ## Why generators
 
 - **Iteration is a constant change.** "The collar is too low", "the strap sits too far back": each
@@ -125,6 +147,11 @@ One script per piece or per group of pieces that are built together: `tools/crea
 - Rebuilding drops the piece's weights and UVs: rerun the skin and UV scripts after it.
 - Layers go inside out: legwear, then briefs or shorts, then the torso, then what goes over it, then
   hardware and trims. Each script reads the layers already built under it.
+- **When create scripts run each other, save from the outermost one.** If a later script rebuilds pieces an
+  earlier one made (belt loops rebuilt over the belt), a save from the inner script puts those pieces back as
+  the inner script makes them. The first Mosh Pit shorts, saved from their details script, left a loop crossing
+  the belt 941 times and the export refused [measured]. Say in each inner script's docstring which script to
+  save from.
 
 ## Building blocks
 
@@ -146,6 +173,41 @@ and one 78 mm edge bridges the spine [measured]. Smooth the band's radius along 
 mirrored at the middles), held to at most 0.5 mm inside the hull each pass: the corners are cut by 1.4 mm at most and the
 band reads as leather (`gauss_ring` in `tools/create_sock_hop_belt.py`). A true offset rounds the corners and leaves the
 facets between them flat.
+
+Smooth a ring as points, not as a radius over angle that may only grow. The average of a convex r(θ) is larger than
+r, so a Gaussian over the angle that never moved inward swelled a belt row 5 mm at the front in 12 passes, where the
+waist curves most. Smoothing the row's (x, y) points and keeping the larger of the result and the requirement moved
+only the bumps: 2 mm at most [measured on the first Mosh Pit belt, in Blender only].
+
+**Bands, wraps and cuffs round a limb** (sweatbands, thigh tapes, a wound wrap, a bracer). Two sets of helpers, both
+in use. `tools/mp_objlib.py` (`Limb`, `Path`, `flat_strap`, `worn`) makes the strap flat and wears it, the method
+since 2026-11-29 ("First: what object is it?", part 2); the rebuilt Mosh Pit wraps use it. `meshlib` builds the band
+in place from a ray-cast skin field, as the Aerobics sweatbands do; the first Mosh Pit wraps used it too (Blender
+only, shelved). What the `meshlib` set does, and the faults it fixed [all measured there]:
+- `ml.limb_band` builds a band round a limb (with `fill_periodic`, `smooth2d`, `fit_above`, `ring_part`, `outward`,
+  `loop_lengths`, moved from the Aerobics sweatbands, whose report came out identical). Its centre line is any
+  function of the angle, so tilted and saddle rings come free. `limb_wrap` and `limb_band` take the gap as a function
+  of the place along the limb; `ml.ball_end` closes a wire in a ball and `ml.torus` makes a ring.
+- `ml.limb_axis` gives a frame along a bent limb's centre curve (section centroids, smoothed, carried without
+  twisting), and `ml.limb_wrap` winds interleaved strips in it at their true width on the surface. Through HUM_F's
+  elbow (19° at rest) widths taken along the axis would narrow the strips by a third on the bend's inner side.
+- **Three ways laps go wrong on a wound strip.** Over a bend's outer side the surface runs longer than the centre
+  line, so 24 mm strips at a 20 mm spacing stopped lapping and touched (64 crossings; `min_lap` keeps 2 mm under the
+  next crossing). Where strips slant, the crossings bunch, and a lift ramp of fixed length runs into the next lap
+  and stacks turn on turn (6–11 mm, and the strips folded): end each ramp before the crossing above starts. And the
+  mesh draws a lift straight between rows, above the smooth curve it was checked against (248 crossings): check laps
+  against the lift as meshed. 48 sections a turn looked the same as 64; 4 rows across a strip crossed.
+- **Laying one band over another** took three fixes before 0 crossings: lift over the lower band's span at the
+  neighbouring angles too (a sloping edge moves 2–3 mm between angles: 248 crossings), widen the lift by one of the
+  upper band's rows (a face across the step cut the corner: 131), and part the two by 0.3 mm, not 0.1 (opposite
+  shears put their diagonals up to 0.15 mm apart: 20).
+- **A cuff over another layer's end.** `ml.limb_outer` reads the layer's outer face by rays from outside toward the
+  axis; a ray from the skin outward meets the layer's lining first. `ml.ramp_under` turns the step at the layer's
+  end into a cone no steeper than 1 in 4: followed as a step (6 mm over 1 cm), a wound cuff crossed itself 176
+  times, because two lapped layers took different corners of the curve. Leather bridges such a step anyway.
+- A frame along a limb must span the joint it measures from: `limb_axis` once measured from where its sampled
+  range began, every place on a bracer was 55 mm off, and the wrist's girth read 228 mm for 141. Fixed in the
+  library: the range now always spans the joint.
 
 **Scrunched rolls** (leg warmers, slouch socks, pushed-up sleeves). Even, round rolls read as stacked tyres.
 Three changes make them read as scrunched knit (`tools/create_aerobics_legwarmers.py`, `creases`, `floor`,
@@ -188,6 +250,8 @@ from it (2026-11-18):
 - Next to a turned edge, set the target offset by distance up the column from the hem (the facing
   depth plus 2 mm), then blend to the body offset. A layer worn outside the hem (a frill) otherwise
   ends up within a millimetre of the facing.
+- Stiff cloth on this shell (denim shorts) needs a fall below each bulge, a seam that falls with it and a
+  fairing pass: `trousers.md` §3, "Shorts in stiff cloth".
 
 **A fitted top that bridges** (a tee, a blouse, a jersey dress). Cut one connected shell like the garment, front,
 back and sleeve grids sharing their seam vertices. Start it on the body, then relax it in numpy as a membrane with
@@ -207,6 +271,16 @@ which the tee and the Sock Hop top call; start the next top from it.
   between the breasts out to the fit body's section hull plus the offset, faded at the edges (`hull_push` in
   `tools/create_sock_hop_top.py`; valley 0–1.4 mm). Ask which the design wants: the approved tee shows the valley; a 1950s
   knit top spans it.
+- **Hold what the membrane would slide.** Three faults on a relaxed V-neck top (the first Mosh Pit crop top, Blender
+  only; 162 self crossings to 0 [measured]), each found by plotting the half shell. The rebuilt top is a tube cut by
+  planes ("First: what object is it?"), which has none of them; they matter wherever `relax` meets a cut.
+  - A cut with a reflex corner (a V's tip, 260° of cloth round it) lets the averaging pull the free boundary through
+    it: the middle column slid up past the tip and folded into the opening. Hold the middle columns' heights and
+    leave their depth free. A crew neck has no such corner.
+  - Seam vertices free to slide in their planes drift to the corners (a shoulder seam's last vertex ended 0.4 mm
+    from the strap's corner, a 37° tuck). Hold each seam vertex's place along its seam.
+  - A point offset along the body's normal and then reset in x lands too close where the body is steep. Step along
+    the held line until it is the offset away. Print each edge's tuck and tightest bend radius beside the crossings.
 - The bust's corner and the nipple: `close-fitting.md` §2. Weights: `skinning.md`, "Sleeved tops".
 
 **Panels on a skin chart** (open garments: a vest, a bolero, a skirt panel). Key the outline on 3D
@@ -224,6 +298,29 @@ onto it). Close ends by fanning ring planes about a hinge, not with a pole.
 A smooth union of radius k swells two walls that run side by side within k of each other by up to k/4. On a heel the
 leg's tube ran down the waist 1.5 mm inside the foot box's wall, and the 20 mm fillet bumped the footprint out about 1 cm
 at the inner arch [measured]. End one shape before they run together (`TUBE_LOW` in `shoelib`; `footwear.md` §3).
+
+**A shell over a hand** (a glove whose fingers stay drawn; no mask covers one hand only, SKILL.md stage 1). The
+rebuilt Mosh Pit glove is the body's own triangles below the elbow, split as smooth patches, faired and set a
+leather's thickness out (`tools/create_mosh_pit_glove.py`). The first build made it as a level set of the skin's
+distance, remeshed (`ml.distance_grid`, `ml.surface_nets`, QuadriFlow; Blender only, shelved). What that route
+taught holds for any shell over fingers [all measured there]:
+- **One shell, not five tubes.** At the webs the fingers come within 1.9–3.4 mm of each other, so tubes 1.5 mm off
+  each would cross. A level set joins them at the webs as leather does. `ml.surface_nets` needs its `SHEETS` table,
+  or the webs come out non-manifold.
+- **Measure clearance along the skin's normals, from under the skin.** Between two fingers the nearest shell face
+  can be the next finger's, facing away; pushed by that reading, the shell ran away to 29 mm.
+- **One face size is too coarse for a finger.** 7–9 mm faces put six or seven round a finger, each chord 0.8 mm
+  inside: 729 of 1,813 skin vertices came within 1 mm. Cut only the sides whose middle comes within 1.2 mm of the
+  skin, round the finger and not along it, three rounds, then push at most 0.5 mm (9.0k triangles). Doubling the
+  remesh target cost 14.6k and left 270; cutting by sag cut every valley chord too (28k).
+- **An offset of a hollow is sharper than the hollow.** The wrist's crease came out as pinched dimples over smooth
+  skin. Relax one way only across it: vertices may move out, never nearer than the offset.
+- **An exact offset copies the body's facets** (part 4 above): the forearm's 20 flat faces made a 19-sided cuff.
+  Low-pass the edge loop (`ml.smooth_loop`, 8 harmonics); blurring the distance field instead pulled the tube
+  1.4 mm in and left it uneven.
+- Faces with two sides on a cut edge go flat once the edge is laid on its plane (folded 100–154°): take the lone
+  corner out of a quad, drop such a triangle, and hold inner vertices a few millimetres under the plane.
+- QuadriFlow refuses edges under 0.1 mm with "needs to be manifold": scale the mesh ×100, remesh, scale back.
 
 **Profile sweeps** (soles, welts, waistbands, belts, piping). Sweep a 2D profile along an outline
 offset with mitred corners. Tag each span of the profile (`Part.add(..., tags=...)`, written as an INT
@@ -277,6 +374,23 @@ copies of the shell's own faces (`panel`, `onto` in `tools/create_y2k_trims.py`)
   away over 15–20 mm, and to nothing before it goes under another piece or ends. Run the curve past its visible
   end (`bag_g`, `mouth_h` in `create_y2k_jeans.py`).
 - Split what the cut leaves with more than four corners, so the mirrored copy triangulates the same way.
+- **On a coarse shell use `sl.ShellPanels.panel`,** which holds what a 1 cm shell needed (the first Mosh Pit
+  shorts' details, Blender only; numbers [measured] there):
+  - Subdividing the shell's faces linearly keeps the new points on the flat faces, and a lit back pocket showed
+    each 1 cm face as a diamond. `panel(phong=0.75)`, the default, moves the finished panel onto the shell's Phong
+    surface (normal noise p95 2.47° flat, 1.21° at 0.75, 2.41° at 1.0, which overshoots). Move the whole cut panel
+    at once: placing points during each subdivision folded a yoke where two cuts meet (17 crossings).
+  - Two cuts that cross a face close together leave slivers whose walls cross. `panel(min_edge=0.2 mm)`, the
+    default, closes outline edges shorter than that before the walls go up.
+  - `sl.rounded` (Chaikin) cuts a quarter of every edge off each corner a pass: two passes took up to 2.5 cm off a
+    five-corner pocket and it read as an oval. `sl.filleted(poly, r)` rounds each corner to a radius and keeps the
+    outline.
+  - Cut each side's details from its own faces when the shell isn't mirror-exact (0.14 mm median, 2.2 mm at most
+    there).
+  - The Y2K trims pin `phong=0, min_edge=0`, so their panels stay as released.
+- **Cards laid over a hanging panel** (fringe over a pocket bag): a ray per vertex misses a card face that spans the
+  panel's edge. Test with the panel's nearest point within the card spacing, then lift any face still crossing by
+  0.3 mm steps along the panel's normal.
 
 **Drawn ridges** (a sole's wall, ribs, piping lines). Triangulate round them (`sl.mesh_strip`): a constrained
 Delaunay of the unrolled wall, with each ridge's foot and crest as edges. A height field on the grid
@@ -297,6 +411,10 @@ normal, not the body's.
   (`sl.rolled_edge`).
 - **A fold-back is a hairpin.** A fold-down cuff or a rolled hem needs its own vertices on each layer: one shared at the
   fold can't face out on both.
+- **Round a turn in a turned edge to a radius well over the facing's depth.** Where the edge turns with the cloth
+  outside the turn, the facing runs into itself: a back scoop's end rising into a strap turned about 60° in a few
+  millimetres and crossed. 21.7 mm of radius for a 6 mm facing cleared it and moved the line about 2 mm [measured,
+  first Mosh Pit crop top, Blender only].
 - **Split the normals where a bound edge folds over the cut.** Shared rim vertices bleed the bead's normals into the row of
   faces under the cut, and where the cut slopes across the rings that row shows as a light sawtooth band (8 mm deep on a
   shoe). `ml.make_object(sharp_tags=[(upper, collar)])` marks the edges between two tagged regions sharp.
@@ -310,6 +428,26 @@ A strap across a rim, where the surface steps (a shoe's edge onto the sock): lay
 the outermost surface, then limit its slope along the strap, dist'_i = min_j(dist_j + 0.5 |s_i − s_j|), and settle it
 with `ml.lay_strap` (the strap in `tools/create_sock_hop_shoes.py`).
 
+**A leather strap reads by its edge.** At the leather's own thickness (2.4 mm) with square edges, boot straps looked
+"rather thin, almost tape-like" to the user, and 3 mm deep buckle frames too thin. Shown three, the user picked the
+thickest: 5.5 mm with bevelled edges and 6 mm deep frames ("go with C", a Blender sheet of the first Mosh Pit boots;
+that build's approvals no longer stand). `ml.strap_n` and `ml.lay_strap` take a thickness per row across, so the edge
+rows can be thinner and bevel the edge. Read a reference's ease for a strap as where its outer face is, and bevel
+every leather strap's edges.
+
+**Belt loops over a belt that stands off the garment.** Laid station by station along the garment's normal, with a
+ramp off each end, loops cut the band's lower edge where it rests on the hip's shelf (the normal tilts about 25° up
+into the band there), lifted 3–5 mm off the shorts or zig-zagged through themselves (150 crossings). Build each loop
+in an upright plane square to the waist instead: its centreline is the outer envelope of the garment's profile and
+the belt's profile, each offset as a circle (the strip's half thickness, the belt's room), inside corners rounded
+1.5 mm. Every loop then sat 0.5–0.7 mm off what it lies on along its whole length [measured, first Mosh Pit shorts,
+Blender only]. Two traps: a belt whose top comes within a few millimetres of the garment's top leaves the loop no
+room to come down, so end it flush at the belt's top; and take the belt's edges across the loop's width where the
+belt slopes. Check where the loops sit before placing anything else on the belt (a badge planned at the centre back
+sat under the centre-back loop). The rebuilt shorts make each loop a short strap over the belt, sewn above and below
+it (`tools/create_mosh_pit_shorts_details.py`). `ml.settle_box_strap` and `ml.round_strap` settle a strap behind
+loops; they lift a touching end cap's own two stations, where the Y2K copy lifted the wrong end.
+
 **Rigid hardware** (buttons, studs, eyelets, rivets, hooks, plates). `ml.dome`, `ml.lathe` and
 `ml.slab` stand `LIFT` (0.25 mm) above the highest surface under them, found against `ml.tree_any` of
 what they sit on. `dome(settle_axis=True)` takes its axis from the surface's mean normal under it, so
@@ -317,7 +455,16 @@ it stands upright on a curved panel. Never sink hardware into cloth: the export 
 one mesh and sunk parts count as self-intersections. A disc wider than the cloth under it is flat (a badge over a
 breast: the cloth fell 12.9 mm away under a 7.1 cm badge's sides) takes `ml.badge`: its back is a quadratic fitted to
 the cloth under the whole disc, its curvature scaled by `bend`, with a wall from the cloth to its rim. The user picked
-bend 1 (follow the cloth) over half and flat for the Mosh Pit badge (`tools/create_mosh_pit_pins.py`).
+bend 1 (follow the cloth) over half and flat for the first Mosh Pit badge
+(`tools/deprecated/mosh-pit-v1/create_mosh_pit_pins.py`).
+
+**A swept bar's corners must be rounder than the bar is wide.** `ml.buckle_frame` (with `ml.bent_frame` and
+`ml.bend_radius`, moved from the belt script with an identical mesh) sweeps each bar round a corner of radius
+corner − bar / 2, so the inner edge runs at corner − bar: 4 mm corners on 4.5 mm rims folded into themselves (108
+crossings); 5 mm cleared them, and the library now refuses such a frame. It makes a frame of flat bars; since
+2026-11-29 metal buckles are cast (`cast_buckle`, "Traps when placing on a surface grid"). What a buckle costs: at
+3 mm sections a 31 × 42 mm frame with its prong took 1,172 triangles; sections every 8 mm on the straight bars, 4
+round each corner and an 8-sided prong take 560 [measured].
 
 **Cords** (laces, drawstrings, piping, ribbon edges). `ml.tube` along stations on a path over the surface:
 sample the surface densely, put each station on the highest surface under it plus clearance, then settle
@@ -463,6 +610,13 @@ Print these from the generator itself, and fix them before showing anything:
   old vertices behind: 672 weighted, saved ones on the tee), and run `ml.tidy(part)` before `ml.make_object`
   (the sneakers had 9,266 unused vertices and 12 zero-area triangles, which the exporter refuses). The crossing
   gates don't see either, so run `check_garment.py` on the joined item at the end of stage 3, not at stage 7.
+- **Connected parts:** weld a piece built face by face, then count its parts and print the count beside its
+  crossings. Helpers that give every face its own corners (`quad` and `slab` in `tools/mp_objlib.py`) leave a
+  piece unjoined: the Mosh Pit belt unwrapped as 1,130 islands, and straps, pockets and boots shaded face by face
+  in every clay render, which read as "faceted" before anyone knew why. Welded by position (1 micrometre; `weld`
+  in `tools/mp_objlib.py`) with the hard edges marked by angle (`ml.make_object(sharp_angle=)`): 3 islands and
+  smooth pieces [measured]. The crossing checks hide the fault, because they treat faces at one place as
+  neighbours.
 - **Triangles:** report per piece and in total, as information. There is no cap, not even the example
   mods' counts (SKILL.md stage 1): match the reference. If a detail comes out faceted or flat, give it
   more triangles where it is modelled. Y2K's first cargo pockets and hem were drawn flat and saw-toothed
@@ -494,6 +648,37 @@ what 198,484 triangles would do to other players, a stage late).
 Render a review sheet: a per-outfit `tools/render_<outfit>_review.py` (Dorothy's takes `--pieces`,
 `--tint`, `--heat` for an offset heat map, and `--panels` for front, back, side, three-quarter and
 close-ups). For a reference image, add the overlay and side by side from the solved camera.
+
+What a review sheet must not hide, and what to look at before changing a shape:
+- **Hide alpha cards in a clay render, and say so.** Workbench draws them solid: fringe cards that are cut out in
+  game drew as a 2 cm grey band round each hem, read as a turned-up cuff, and hid where the hem was. Or draw them
+  with their cut-out texture.
+- **Hide the body regions the item masks.** HUM_F's bare sole sits 6.8 mm under z 0, so under a boot built on the
+  floor the hidden foot showed pink through every lug groove in a view from below. Drop the masked faces as the
+  game does (`mask=<codes>` in `tools/render_sock_hop_poses.py`, which draws other outfits' collections too).
+- **A plan view needs a tilt and a cut.** Seen from straight above, a boot is hidden by the thigh, and the
+  picture's turn is undefined because the camera's up axis is parallel to the view. Tilt the view 1° (direction
+  (0, −0.02, 1)), clip above the ankle and leave the body out.
+- **Set the finished item beside the reference at the body's scale, from all four sides, when stage 3 is first
+  shown.** Stage-by-stage checks against one drawing passed a pair of shorts that failed the user's eye in the
+  first whole-outfit render ("everything looks great except for those shorts"): 2–2.5 cm low at the waist, 2.5–3 cm
+  high at the side hem, the back pockets 9.5 × 5.6 cm for 11 × 8.5 [measured at 0.5 mm a pixel, with height lines
+  every 2 cm]. With a measured reference pack, the sheet is the built piece over the approved views
+  (`docs/reference-pack-workflow.md`).
+- **When the user talks about a body part's form, render the bare body there in clay with a raking light.** One
+  picture of the seat settled what two rounds of reference overlays had not (the user: "look at the model of the
+  naked butt"). `ml.crease_line` finds the crease under a bulge per column, from level rays.
+- **For "flat" or "boxy", slice before changing a setting.** Level slices of the body and the garment show which
+  way the cloth is wrong; a render does not. A seat that read as "more flat" had the right hem heights: the shell
+  crossed a 32–41 mm deep cleft with a dip of 4–6 mm, so two cheeks were one panel [measured].
+- **Before an A/B on a shape setting, print which limit each vertex ends on** (target, cap, floor, midline gap).
+  Three fall rates rendered nearly alike because a hem cap held the cloth out, not the fall; and a 6 mm cap
+  equalled a 10 mm one because the edge's own 7 mm ease set the floor.
+- **Read a stiff shell with reflection stripes.** Blender's `reflection_check` matcaps show lumps that clay hides.
+  On a 1 cm mesh the stripes kink at every edge however smooth the surface is: render a subdivided copy (for the
+  test only) to tell spacing from lumps, and a shipped garment in the same views beside it. No current renderer
+  has the option; the shelved one did (`--panels=zebra` in
+  `tools/deprecated/mosh-pit-v1/render_mosh_pit_review.py`).
 
 Gate: zero crossings, clearances and offsets in range, the check script clean apart from explained
 warnings, and the user has seen the sheet and approved it. Save the workbench (`--save`) only then,

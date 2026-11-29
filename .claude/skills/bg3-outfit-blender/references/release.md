@@ -34,6 +34,11 @@ brief: what to deliver, what to attach, a shared prompt, and the checks after ge
   sale. Copy the rest-pose meshes, move and turn each piece whole (never reshape it), and view from
   higher: the headband levelled (its forehead line rises 12°), the wristbands upright in front
   (`tools/render_aerobics_icon_refs.py`; `projects/aerobics/icon-brief.md`).
+- **When pieces of a set get icons of their own, give the brief two references.** The finished set icon
+  supplies the material and the lighting; each piece's isolated render supplies its shape and camera. Compare
+  all of them at 64 px: the single pieces and the combined set must read as separate items (Aerobics' Terry
+  Headband and Terry Wristbands beside the set; `projects/aerobics/review/icon-validation.md`, "Terry Headband
+  and Terry Wristbands"; the user's own icons shipped in 1.0.0.27).
 - **A long thin piece is coiled.** A waist chain's worn ring (246 mm) beside 156 mm sunglasses makes the
   glasses a third of the picture and the chain one pixel wide at 64 px. Lay its rings of vertices along a
   double loop of the same length, so the links keep their size (`coil` in `tools/render_y2k_icon_refs.py`).
@@ -106,6 +111,10 @@ brief: what to deliver, what to attach, a shared prompt, and the checks after ge
   lettering; anything else in the same place is copied. Sock Hop's first cover took Derethee's tent, lantern and chest
   where Derethee has them, and a second pass confined to the backdrop gave it its own. After any retouch, check every
   depiction of that item: a retouch of the leader line on the character put a second gold pin on the dress panel.
+- **Keep retouch passes few, and check the canvas after each.** The user prefers as few image edits as possible,
+  because detail degrades across passes. One pass to shorten a leader line came back at 1671 × 941 [measured] for a
+  1920 × 1080 picture: resize once to the delivery size, then look at the 320 × 180 copy
+  (`projects/sock-hop/review/thumbnail-validation.md`, "Refreshed Shadowheart cover").
 - **After generating.** Check the pixels, not the prompt: the generator returned 1254 × 1254 RGBA for a 1024
   request (Y2K's four icons again, and Sock Hop's dress and shoes), and one icon's corners came back at alpha 14
   and 5. Clear alpha below 16, as the icon builder does, and resize on premultiplied alpha. Measure the framing at
@@ -120,6 +129,9 @@ brief: what to deliver, what to attach, a shared prompt, and the checks after ge
   colour profile byte for byte and checks them. The builder strips the `art/modio` PNG as it
   copies it into the pak, but gallery images and anything uploaded by hand go as they are, so
   strip them first. Icons are converted to DDS, so their PNG chunks don't ship.
+  A file's name can say which generator made it, and so can a link to it: rename a source image as it enters
+  the repo (`source/outfit.jpg`) and fix any notes that name it. In one reference set, 20 of 22 files
+  carried C2PA, EXIF or JPEG XT records (`projects/mosh-pit/reference/`, 2026-11-27).
 - **Never say in public text that art was AI-generated**, and don't propose a disclosure line.
   The user objects to advertising it. Leave it out of listings, release notes, credits and Mod
   Manager text.
@@ -250,6 +262,12 @@ mod.io takes mods only from Larian's Toolkit. Once a mod has a Toolkit project:
      after a rebuild, because Divine's bytes vary. Derethee has 17.
    - Run `--apply` once, with BG3 and `Glasses.exe` (the Toolkit) closed. A second run only
      makes another backup.
+   - **Sync with every test build, in the same step as its deploy.** `outfit.py deploy` and the
+     workspace drift apart otherwise: the deployed pak holds the new build, the workspace the last
+     sync, and Publish Local packs the workspace and writes over the deployed pak of the same name.
+     The user ran it after testing Aerobics 1.0.0.27, which had been deployed and never synced, and
+     got the 2026-11-25 content back as 1.0.0.26 (`docs/validation.md`, "Aerobics Instructor Outfit
+     in game, 1.0.0.26 and 1.0.0.27").
 3. **The user runs Publish Local. Then audit its pak:**
    - Extract it and our pak with Divine `extract-package`, using absolute paths. Extract to a
      short folder, or compare with `find` and `sha256sum`: Python's `rglob` and `is_file`
@@ -268,6 +286,10 @@ mod.io takes mods only from Larian's Toolkit. Once a mod has a Toolkit project:
    - Write a temporary file and replace the original with it.
    - Confirm every other entry is unchanged. The game rewrites the profile itself, so count the
      entries again each time.
+   - Keep the file's own line endings, whatever they are: the game wrote it CRLF before one raise and
+     LF before the next, and a check that demanded CRLF refused to write. Check that the raise changes
+     only the one entry's three values and that the line count and endings are the same before and
+     after (`docs/validation.md`, "Sock Hop Outfit: the thumbnail redone, Publish Local 1.0.0.38").
 5. **Test in game** with the Toolkit's pak as the only pak of the module.
 6. **Publish** only when the user explicitly asks. They usually press it themselves. Publish
    works like Publish Local: it adds one to the build number, writes the pak to the Mods folder,
