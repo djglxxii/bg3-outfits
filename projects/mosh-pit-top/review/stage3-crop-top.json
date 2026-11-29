@@ -1,0 +1,74 @@
+{
+ "tube_cells_closed_over_the_arms": 3165,
+ "nipple_bump_removed_mm": 6.6,
+ "thread_cards": {
+  "kept": 665,
+  "left_out": 14
+ },
+ "cut_edges_mm": 2414.8,
+ "emblems": {
+  "button_a": {
+   "diameter_mm": 32.0,
+   "thick_mm": 3.0,
+   "centre_cm": [
+    -9.5,
+    147.3
+   ],
+   "stands_off_mm": 0.8,
+   "tilt_deg": 42.5
+  },
+  "button_b": {
+   "diameter_mm": 26.0,
+   "thick_mm": 3.0,
+   "centre_cm": [
+    -11.0,
+    143.8
+   ],
+   "stands_off_mm": 2.3,
+   "tilt_deg": 54.6
+  },
+  "button_c": {
+   "diameter_mm": 33.0,
+   "thick_mm": 3.0,
+   "centre_cm": [
+    -10.1,
+    140.5
+   ],
+   "stands_off_mm": 0.8,
+   "tilt_deg": 55.3
+  },
+  "rainbow": {
+   "diameter_mm": 40.0,
+   "thick_mm": 3.5,
+   "centre_cm": [
+    -6.7,
+    143.9
+   ],
+   "stands_off_mm": 1.9,
+   "tilt_deg": 51.1
+  },
+  "anarchy": {
+   "diameter_mm": 68.0,
+   "thick_mm": 4.0,
+   "centre_cm": [
+    9.2,
+    147.0
+   ],
+   "stands_off_mm": 1.7,
+   "tilt_deg": 43.5
+  }
+ },
+ "top_off_skin_mm": {
+  "min": 1.0,
+  "median": 6.3,
+  "max": 29.1
+ },
+ "self_crossings": {},
+ "crossing_pairs": {},
+ "tris": {
+  "MP_CropTop": 22609,
+  "MP_TopThreads": 1330,
+  "MP_Emblems": 1000
+ },
+ "seconds": 0.5
+}

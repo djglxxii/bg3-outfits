@@ -56,6 +56,128 @@ links to them:
 
 ## Entries
 
+### 2026-11-29 · Textures · Frayed edges from a painted strip on green
+The user found the script-drawn thread cards the one thing that looked "a bit odd" in game (1.0.0.5). Variant:
+the image model paints a length of the frayed edge (12 cm of denim hem, 6 cm of the top's cut edge; cloth along
+the top, threads hanging, everything else pure green), and the strip is laid along the cards at its own scale,
+mirrored tile after tile, green keyed out. The strips came back level and clean at the first call ($0.05 each).
+Threads far paler than their cloth cannot be reached inside the cloth's dye: at full tone the denim fringe came
+out teal. Past the cut they take the cream channel, with the picture's own colour as a cast.
+- Evidence: `tools/texture_mosh_pit.py` (`cards_painted`, `--fray=painted`), `projects/mosh-pit/review/stage6-fray-ab.png`;
+  1.0.0.6 installed, the drawn version kept in `reference/game/mosh-pit/fray-drawn/`. The user's verdict pending.
+- Status: open
+
+### 2026-11-29 · Export · A face with a corner on a straight edge must be triangles in the model
+The boot tread's end walls were five-sided faces with one corner on the straight edge between two others. The
+model's own checks passed (0 crossings); the exporter's split of the 78 faces made 59 zero-area triangles, 27
+faces with no UV area and 4 crossings, and the export refused. Fanned from that corner as three triangles in the
+create script: 0 of each. Run the export once at stage 3 on any piece with faces of more than four corners.
+Also: a cast buckle builder is in `tools/mp_objlib.py` (`cast_buckle`); the user wants every metal buckle cast,
+not a frame of flat bars.
+- Evidence: `tools/create_mosh_pit_boots.py` (`end_wall`), `projects/mosh-pit-boots/review/export-check.json`,
+  build 1.0.0.5 installed 2026-11-29 (not yet seen in game).
+- Status: open
+
+### 2026-11-29 · Textures · Painted wear on a whole outfit: one set of views a material, and what it cannot do
+The paint-over method ran on three materials: denim (shorts, front and back), the top's cloth (front and back) and
+the boots' leather (four sides), each view 1536 x 1152 at 2.4 px/mm, $0.07. One function reads them all back:
+per set, the material, a test for which render pixels are that material, and the views (angle, centre height).
+A second pass asked for "full strength, as distressed as image 2 and no tamer" and "no new rips, holes, patches"
+came back stronger and added nothing. Still tamer than a painted source: the model keeps a render's evenness.
+Thread cards drawn one straight thread a cell read as a comb; a lean, a waver and a taper per thread, checked
+across neighbouring cells, read as fray. A cast buckle is a bar of oval section swept round a rounded rectangle
+with small dents, not a frame of flat bars: the user called the flat one "too perfect".
+Open: a thin pale line along the top's cut edges in the Cycles preview; halving the turned edge's tone did not
+remove it, so it is not the tone. Judge it in game before chasing it.
+- Evidence: `tools/texture_mosh_pit.py` (`PAINT_SETS`, `cards`), `tools/create_mosh_pit_shorts_details.py` (the buckle),
+  `projects/mosh-pit/review/stage6-textures-v4.png`, `reference/game/mosh-pit/refpack/calls.jsonl` ($2.09 of $10).
+- Status: open
+
+### 2026-11-29 · Modelling · A surface lookup must step in the surface's own units; a block of cells must clear the hole in every column
+The shorts' shell is addressed by (u, v): u in mm round the waist edge, v in mm down each column. Across the seat
+14 units of u span 108 mm, so a nearest-point search that took a unit for a millimetre put a rip's outline 44 mm
+off and its frame folded (388 crossings). Scale each step by the surface's length per unit: 3 mm off, 0 crossings.
+Rows also sit at different v from column to column on a bulge: choose the cells to cut from every column the hole
+spans, not the middle one. The front pieces were placed with the old search and approved, so they keep it.
+A hole through a patch laid on the cloth (a pocket) is cut in both: the patch's cells out, a frame to a slightly
+larger hole, its edge turned in. In the texture, such a rim is not an outline: no stitching round it, frayed pale.
+- Evidence: `tools/create_mosh_pit_shorts_details.py` (`uv_near`, `tear`, `BACK_RIPS`), `tools/texture_mosh_pit.py` (tears),
+  `projects/mosh-pit/review/stage6-textures-v3.png`. Workbench backup `mosh-pit-pre-back-rips.blend`.
+- Status: open
+
+### 2026-11-29 · Textures · Painted wear: the image model paints over a flat render, and the change is read back
+A flat-colour render of the shorts (emission only, front and back, 2.4 px/mm) went to the image model with the
+source crop and "paint-over, keep every outline". Both paintings kept the outlines to the pixel scale that
+matters: the change could be read back per pixel (painting blurred 0.4 mm over the render's 2.5 mm local mean,
+only where the render shows denim, each texel from the view it faces). Blurring both by 2.5 mm lost the scratches
+and whiskers. Fading also needs colour: a cast toward grey at the same brightness (lum(dye) / dye), or pale wear
+stays blue. The model adds things: two rips on the back pockets that are not in the mesh came back as paint.
+Emblem artwork the same way: one flat, straight-on picture a button, laid on the disc by position; symbols too
+small to read in the source are the model's own. Cost: $0.07 a painting, $0.06 an emblem.
+- Evidence: `tools/texture_mosh_pit.py` ("painted wear"), `projects/mosh-pit/review/stage6-wear-ab.png`,
+  `reference/game/mosh-pit/refpack/prompts/wear-shorts-*.txt`. Preview only; the user's verdict pending.
+- Status: open
+
+### 2026-11-29 · Textures · Material swatches from the image model, read in world space
+Four flat swatches painted from the source picture (denim, leather, cotton, the top's cloth; 1024 px, asked for at
+20 cm a frame) carry a whole outfit's materials. Each is flattened (slow drift divided out), cross-faded at its
+edges to tile, and read from three sides in world space, so the weave runs up and down and carries across UV
+seams. The swatch gives tone, a colour shift held to ±12% [mine] inside the dye, and relief. Its relief has to be
+small: 0.09 mm a standard deviation tilted the leather's normals 12°; 0.03 mm gives 4°. Stitching, seams, edge
+wear and see-through thread cards still come from the mesh. A full item at 4096 runs in about 40 s.
+Also: a face attribute written before a weld can come back all 0 (MP_Emblem); find the part by position.
+- Evidence: `tools/texture_mosh_pit.py`, `projects/mosh-pit/review/stage6-texture-*.json`,
+  `projects/mosh-pit/review/stage6-textures-v1.png`. Preview only; not yet seen in game.
+- Status: open
+
+### 2026-11-29 · Modelling · Weld a piece built face by face, and count its islands
+Pieces built from helpers that give every face its own corners (a `quad`, a `slab`) came out unjoined: the Mosh Pit
+belt unwrapped as 1,130 islands, and straps, pockets and boots had shaded face by face in every clay render, which
+read as "faceted" before anyone knew why. Welding by position (1 micrometre) and marking the hard edges by angle gave
+3 islands and smooth pieces. Crossing checks hide the fault, because they treat faces at one place as neighbours.
+- Evidence: `tools/mp_objlib.py` (`weld`); `docs/reference-pack-workflow.md` trial log (stage 5)
+- Status: open (fold into references/modelling.md "Checks after every rebuild": island count per piece)
+
+### 2026-11-29 · Modelling · A worn band must not inherit the body's facets
+Bands built on the convex hull of rays to the body came out many-sided, because the game's body is (about two dozen
+flat faces round a thigh); the user saw it at once ("not circular but are polygonal"). Low-pass the taut outline round
+the limb (8 harmonics) and move it out by its worst shortfall (under 2 mm): a smooth oval that still clears the skin.
+The same applies to anything laid on the body by rays or nearest points: smooth the piece's own curve, then check it
+against the true skin.
+- Evidence: `tools/mp_objlib.py` (`Limb.ring`); `projects/mosh-pit/reference/trial-wraps-round.png`
+- Status: folded into the skill's SKILL.md ("Lessons that hold on every outfit", stage 1, stage 3 gate), references/modelling.md ("First: what object is it?") part 4 and references/failure-modes.md (2026-11-29)
+
+### 2026-11-29 · Method · How every garment is built from now on (the user: "record these learnings. this is important")
+One day on the Mosh Pit Outfit replaced the way pieces are made. The rules, each from the user's own correction, with
+the evidence in `docs/reference-pack-workflow.md` (rules and trial log):
+1. **Intake is an object inventory agreed with the user**: every thing to construct, the object it is, seen or
+   invented, which item (`projects/<slug>/reference/pack/objects.md`).
+2. **Name the 3D object first; never wrap view heights round a body.** A leg opening, a waist, a hem, a neckline, an
+   armhole are a tube cut by a flat cut: three numbers, fitted to the pictures, the misfit reported.
+3. **A separate thing is made separately, then put on**: "an object is a separate thing that exists outside of the
+   other thing it gets worn with". The belt is a flat strap 917 mm long, then worn; the emblems are discs, then pinned.
+   Show the piece as made, with a ruler, beside the worn view.
+4. **Cloth hangs; it does not stick to the skin.** "some outfits yes the material can be skin tight, like the leotard.
+   but most clothing will hang." Build the whole tube first, closed even where a limb leaves the body, taut across
+   hollows; then cut the openings. Thick cloth shows no nipple outlines.
+5. **The reference is a guide, not a template.** The design must match; exact edge positions give way to a sound
+   object.
+6. **Measure an object's own property on the built mesh before calling it right** (a belt's width and flatness, an
+   edge's turns and bend); never from a chart or by eye.
+- Evidence: `tools/create_mosh_pit_cutoffs.py`, `create_mosh_pit_shorts_details.py`, `create_mosh_pit_crop_top.py`,
+  `tools/refpack_*.py`; the entries below dated 2026-11-29
+- Status: folded into the skill's SKILL.md ("Lessons that hold on every outfit", stage 1, stage 3 gate), references/modelling.md ("First: what object is it?"), references/close-fitting.md, trousers.md, accessories.md, footwear.md, reference-matching.md and failure-modes.md (2026-11-29)
+
+### 2026-11-29 · Toolkit and release · Sync the Toolkit with every test build of a published mod
+Once a mod has a Toolkit identity, `outfit.py deploy` and the Toolkit workspace drift apart: the deployed test pak
+holds the new build, the workspace the last sync. Publish Local packs the workspace and writes over the deployed pak
+of the same name. The user ran it after testing Aerobics 1.0.0.27 (deployed, never synced) and got the 2026-11-25
+content as 1.0.0.26, with the tested work gone from the Mods folder. Sync (`outfit.py toolkit <slug> --apply`, game
+and Toolkit closed) in the same step as each deploy of a published mod, so a Publish Local always packs what was
+tested; `references/release.md` §3 says the Publish Local pak is what gets tested, which the deploy habit skipped.
+- Evidence: `docs/validation.md`, "Aerobics Instructor Outfit in game, 1.0.0.26 and 1.0.0.27"
+- Status: open
+
 ### 2026-11-29 · Modelling · A belt is a flat band; make the edge it hangs from a flat cut first
 The rebuilt Mosh Pit belt ran a fixed distance under a waist edge that was still a traced curve, so it arced and
 looked uneven; the user: "What is a belt? Its an elliptical cylindrical band." The reference's belt top fitted one
@@ -64,7 +186,7 @@ same band is flat and even. Before fitting a curve to an edge, test the readings
 The user then had the whole outfit restarted with this method; the first build is shelved, not deleted
 (`tools/deprecated/mosh-pit-v1/README.md`). Skill pointers to its scripts need correcting at the next fold.
 - Evidence: `tools/create_mosh_pit_cutoffs.py` (`WAIST_PLANE`); `docs/reference-pack-workflow.md` trial log
-- Status: open
+- Status: folded into the skill's SKILL.md ("Lessons that hold on every outfit", stage 1, stage 3 gate), references/modelling.md ("First: what object is it?") parts 1-2, references/trousers.md and failure-modes.md (2026-11-29); the skill's pointers to the shelved first-build scripts are still to correct
 
 ### 2026-11-29 · Textures · A pressed badge on a near-white part: choose its darkening as built
 Sock Hop's badge finish (letters 0.20 darker) was on black. On the Aerobics belt's white keeper the same 0.20 drew the
@@ -96,7 +218,7 @@ side, all from one object, at 0.94 cm rms from the pictures. Before measuring an
 EVERYTHING should be built. Look at a 3D model of the thing you're trying to dress first."
 - Evidence: `tools/refpack_hem_keys.py` (order -2), `tools/create_mosh_pit_cutoffs.py` (`PACK_HEM["plane"]`);
   `docs/reference-pack-workflow.md` trial log; `projects/mosh-pit/reference/trial-shorts-clay.png`
-- Status: open (fold into references/modelling.md as the first step of any edge)
+- Status: folded into the skill's SKILL.md ("Lessons that hold on every outfit", stage 1, stage 3 gate), references/modelling.md ("First: what object is it?") part 1 and references/trousers.md (2026-11-29)
 
 ### 2026-11-29 · Modelling · Draw an edge with a few numbers and fit them; never smooth a trace into an edge
 The Mosh Pit shorts' hem was traced from pictures, joined and smoothed three ways, and each time the user saw kinks,
@@ -106,7 +228,7 @@ built edge bends 0-0.9 mm per 10 mm along the back. The user's own picture of it
 An edge is a design curve; measurements choose its parameters. Check the built edge's bend along its length.
 - Evidence: `tools/refpack_hem_keys.py` (order -1); `docs/reference-pack-workflow.md` trial log;
   `projects/mosh-pit/reference/trial-shorts-clay.png`
-- Status: open (fold into references/modelling.md, with the two hem entries above)
+- Status: folded into the skill's SKILL.md ("Lessons that hold on every outfit", stage 1, stage 3 gate), references/modelling.md ("First: what object is it?") part 1 (2026-11-29)
 
 ### 2026-11-29 · Modelling · An edge curve gets one high and one low point, and a test that counts its turns
 After the hem was read by angle, the clay render still showed a lobe under each cheek: the curve had a 1 cm bump at
@@ -116,7 +238,7 @@ no view sees squarely, bridge straight, fill extra bumps), and the built edge mu
 by counting turns of 3 mm or more. Don't call an edge smooth from a chart: run the turn count on the built mesh.
 - Evidence: `tools/refpack_hem_keys.py` (order 0), `tools/refpack_hem_check.py`; `docs/reference-pack-workflow.md`
   trial log; `projects/mosh-pit/reference/trial-shorts-clay.png`
-- Status: open (fold into references/modelling.md with the entry above it on reading hems by angle)
+- Status: folded into the skill's SKILL.md ("Lessons that hold on every outfit", stage 1, stage 3 gate), references/modelling.md ("First: what object is it?") parts 1 and 5 and references/failure-modes.md (2026-11-29)
 
 ### 2026-11-29 · Toolkit and release · Use two references when a set gets separate icons
 The finished Aerobics set icon supplied the pink terry and lighting for the separate bands. Each isolated
@@ -133,7 +255,7 @@ the likely source of the side kinks in every earlier hem (turnaround, Sugewa, ba
 about the leg's centre, the same curve runs as one diagonal.
 - Evidence: `tools/create_mosh_pit_cutoffs.py` (`--hem=pack`, `PACK_HEM`, `hem_solve`); `tools/refpack_hem_keys.py`;
   `projects/mosh-pit/reference/trial-blockout-over-views.png`
-- Status: open (fold into references/modelling.md: outlines that go round a limb)
+- Status: folded into the skill's SKILL.md ("Lessons that hold on every outfit", stage 1, stage 3 gate), references/modelling.md ("First: what object is it?") part 1 and references/failure-modes.md (2026-11-29)
 
 ### 2026-11-29 · Reference · A masked image-model edit repaints the whole picture; fix colour faults by script
 Asked to change only what shows through two rips (a mask over them, low complexity), Sunburst repainted the whole
@@ -141,7 +263,7 @@ pair of shorts and kept the fault. For a fault that is only a colour, recolour t
 rest byte for byte; keep model remakes for faults of shape, and re-measure the whole view after one.
 - Evidence: `docs/reference-pack-workflow.md` trial log; `tools/refpack_recolour.py`;
   `projects/mosh-pit/reference/trial-front-rips-fix.png`
-- Status: open (part of the reference-pack trial)
+- Status: folded into the skill's references/reference-matching.md (opening) and docs/reference-pack-workflow.md (2026-11-29)
 
 ### 2026-11-29 · Export · Splitting an item can leave a piece on one bone
 Selling the Aerobics headband on its own (beside the headband-and-wristbands set) left a mesh whose every vertex
@@ -162,7 +284,7 @@ each view's trace onto the limb's outline cut from the body, weight each by how 
 look at the one curve and where two views disagree.
 - Evidence: `tools/refpack_hem.py`, `tools/refpack_hem3d.py`; `docs/reference-pack-workflow.md` trial log;
   `projects/mosh-pit/reference/trial-hem-round-thigh.png`
-- Status: open (part of the reference-pack trial)
+- Status: folded into docs/reference-pack-workflow.md (trial log, the tools' docstrings) and the skill's references/modelling.md ("First: what object is it?", part 1: a trace is evidence, the edge is an object) (2026-11-29)
 
 ### 2026-11-29 · Reference · New reference-pack process on trial: the picture first, numbers measured from it
 The user gave Claude direct access to an image model (OpenAI, `gpt-image-2.6-sunburst` and `-flare`, cap $10 an
@@ -172,7 +294,7 @@ painted on our own body render and approved first; side and back pinned to the f
 options for the user to pick; every edge traced and compared by script; a rough 3D block-out for what outlines can't
 show; edge table, fit diagram and target curves written from the traces; one audit sheet approved before modelling.
 - Evidence: `docs/reference-pack-workflow.md` (steps, setup, open questions, trial log)
-- Status: open (on trial; the brief `docs/outfit-reference-brief.md` stays until the user says the trial succeeded)
+- Status: folded into the skill's SKILL.md (stage 1, References) and references/reference-matching.md; adopted by the user 2026-11-29 ("I agree with our new process and will plan to use this going forward"); docs/outfit-reference-brief.md marked superseded (2026-11-29)
 
 ### 2026-11-29 · Reference · An image model can't measure its own pictures: audit the pack before modelling
 The user turned down all three back-arc candidates and asked why the cutoffs had been hard to match to the reference
@@ -190,7 +312,7 @@ at intake, by pixels, list every disagreement in cm, and let the user pick a sou
 - Evidence: the 12 Brief entries of 2026-11-28; `projects/mosh-pit/reference/spec.md` ("Source and transfer", the edge
   table's ease); `docs/outfit-reference-brief.md` STEP 3; `C:\src\bg-outfit-fitter\outfits\indigo-punk-cutoffs\references.md`
   ("Final check", last paragraph)
-- Status: open (mechanism proposed to the user 2026-11-29: intake audit, 3D target curves, closed-loop overlay)
+- Status: folded into the skill's references/reference-matching.md (opening) and docs/reference-pack-workflow.md ("Why the old way failed") (2026-11-29)
 
 ### 2026-11-28 · Modelling · Lowering one half of a leg opening makes a peak where it meets the other half
 The user asked to lower the back of the Sugewa-cut cutoffs, keeping the same smooth arc, until the original back

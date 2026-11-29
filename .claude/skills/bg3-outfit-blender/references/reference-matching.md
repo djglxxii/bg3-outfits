@@ -6,6 +6,18 @@ the result against it, and a garment built to loosely described numbers has fail
 Dorothy boots were "clown shoes" on a thin sole, then rebuilt to a product photo. This file records the
 method that worked there.
 
+**Since 2026-11-29 a new outfit starts from `docs/reference-pack-workflow.md`**: an object inventory agreed with
+the user, the outfit painted on our own body by an image model (front first; the back as options for the user to
+pick; then the sides), the views measured against the body, and every piece built object-first
+(`modelling.md`, "First: what object is it?"). The reference is a guide, not a template: the design must match,
+exact edge positions give way to a sound object. What follows here is the older method for a photo or a drawn
+sheet; its tools for scale, cameras and comparison still hold, its habit of reading an edge's height from a view
+and wrapping it round the body does not.
+
+Two traps met with an image model: it cannot measure its own pictures, so every number is measured from them by
+script (`tools/refpack_*.py`); and a masked edit repaints the whole picture, so a fault that is only a colour is
+fixed by script (`tools/refpack_recolour.py`) and a fault of shape by remaking the view.
+
 It slots into stages 1 and 3 of SKILL.md. The body still decides the size and the image decides the
 proportions; see "Scale" below.
 

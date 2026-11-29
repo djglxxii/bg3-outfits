@@ -1,5 +1,9 @@
 # Reference brief for the image model
 
+> **Superseded 2026-11-29.** New outfits start from `docs/reference-pack-workflow.md`: the outfit is painted on our own
+> body from the source image, measured by script, and built object-first. This brief asked an image model to write
+> its own measurements, which it cannot do reliably (handbook, 2026-11-29). It is kept for the outfits made with it.
+
 Give the image model this brief together with a front picture of a dressed model. It asks for a
 written spec of the outfit and a set of images made to be measured, fitted to the game's own Body
 Type 1, so the outfit can be rebuilt from them

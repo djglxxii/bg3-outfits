@@ -1231,3 +1231,6 @@ lettering 47 x 14.8; the keeper was 20 mm wide.
   - **1.0.0.27** built with the Terry Headband and Terry Wristbands icons (the user's art) and installed
     2026-11-29 (pak sha256 `790a5e55…`, profile 1.0.0.27). The user, after the install: "That all looks great"
     (2026-11-29). `docs/validation.md` has the record.
+  - Publish Local: a first run packed the unsynced Toolkit workspace (2026-11-25 content, 1.0.0.26, stale); after the
+    sync, **Publish Local 1.0.0.28** audited (the 1.0.0.27 content, expected differences only) and the profile raised,
+    2026-11-29 (`docs/validation.md`). The mod.io Publish waits for the user.

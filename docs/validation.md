@@ -63,6 +63,25 @@ The earlier Linux guide's open questions about unknown glove/head/cloak/combat
 parents were resolved for the specific presets documented here. Other parents
 still need individual verification.
 
+## Aerobics Instructor Outfit on mod.io, 1.0.0.29, published 2026-11-29
+
+The user: "I have published it live". The update: the Terry Headband and Terry Wristbands, the badge on the belt's
+back keeper, no rarity, the pink bag frame and shorter tooltips (`projects/aerobics/publishing/modio-listing.md`,
+"Update 1.0.0.29").
+
+- **The Toolkit's `meta.lsx`:** Version64 1.0.0.29 (36028797018963997) and `PublishHandle` 6549683, the mod.io ID,
+  unchanged. The Mods-folder pak (13:29:59, 24,931,609 bytes, sha256 `4a064807…`) carries the same `meta.lsx`, byte for
+  byte.
+- **Audit:** its 92 files are byte-identical to Publish Local 1.0.0.28's apart from `meta.lsx`; against the 1.0.0.27
+  build the differences are the expected three (no top-level `.loca`, a re-saved `GUI/metadata.lsf`, `meta.lsx`). So
+  the upload is the content the user passed in game. This is the local copy the Toolkit wrote; the file mod.io serves
+  wasn't downloaded.
+- **Backup** of the published pak: `projects/aerobics/dist/deployment-backups/20261129-133845-modio-1.0.0.29/`.
+- **Profile:** raised in place to 1.0.0.29 once the user had closed the Toolkit ("the toolkit is closed"); MD5 and
+  handle as 1.0.0.28's, so only Version64 changed; 29 entries before and after, the others unchanged. The profile
+  before it is in the same backup folder.
+- **The page** (description, changelog, live file): the user's; not read from mod.io.
+
 ## Aerobics Instructor Outfit in game, 1.0.0.26 and 1.0.0.27, installed 2026-11-29
 
 Not on mod.io; the update waits for the user's word (`projects/aerobics/publishing/modio-listing.md`, "Next update").
@@ -73,6 +92,22 @@ Not on mod.io; the update waits for the user's word (`projects/aerobics/publishi
 - **1.0.0.27:** the belt's back keeper widened to 60 mm, with the maker's badge pressed in (finish A, letters 0.40
   darker so they show at 0.79 of the face as built), and the user's icons for the two new items (plan §27). Installed
   pak sha256 `790a5e55…`, profile 1.0.0.27. The user, after the install: "That all looks great".
+- **Publish Local 1.0.0.26, 13:21 (stale, don't test or publish it):** the user ran it before 1.0.0.27 was synced to
+  the Toolkit, so it packed the workspace's 2026-11-25 content: no Terry items, no badge (19,277,886 bytes, the
+  1.0.0.25 pak's size; `meta.lsx` Version64 36028797018963994, `PublishHandle` 6549683 kept). It replaced the
+  installed 1.0.0.27 test pak. The profile entry still reads 1.0.0.27 from the deploy; left as it is until the next
+  Publish Local.
+- **Toolkit sync of 1.0.0.27, 13:22**, BG3 and the Toolkit closed: all 92 files match the build (backup
+  `projects/aerobics/toolkit-backup/20261129-132234`). The next Publish Local writes 1.0.0.28 from it.
+- **Publish Local 1.0.0.28, 13:27** (the user: "I have published local again"): 24,931,609 bytes; `meta.lsx`
+  Version64 36028797018963996, MD5 `530c4aa0…`, `PublishHandle` 6549683, three `Script` entries, `FileSize` the stale
+  pak's. Audit: 89 of the 1.0.0.27 build's 92 files are byte-identical (meshes, textures, icons, the logo); the
+  differences are the expected three: no top-level `.loca`, a re-saved `GUI/metadata.lsf`, `meta.lsx` (name, author,
+  description and UUID unchanged, attributes reordered). The tooltips include the Terry Headband, the Terry Wristbands
+  and the bag's text naming them. So 1.0.0.28 is the 1.0.0.27 content the user passed in game.
+- **Profile** raised in place to 1.0.0.28 with the MD5 and the handle, BG3 and the Toolkit closed; only those three
+  lines changed, 29 entries before and after. Backup:
+  `projects/aerobics/dist/deployment-backups/20261129-132809-publish-local-1.0.0.28/`.
 - **Still open:** whether a bag taken before the update gains the two new items (listing review question 8).
 
 ## Sock Hop Outfit on mod.io, 1.0.0.36, published 2026-11-27
@@ -2850,3 +2885,23 @@ JPEG image"); the other session's record is in `projects/sock-hop/review/thumbna
   image"); not read back from mod.io here.
 - **Live publish held** by the user ("I'm holding off publishing live"). The live file stays 1.0.0.36, with the old card
   in its pak; Publish Local 1.0.0.38 is what the profile loads. Not yet looked at in game: the Mod Manager card.
+
+## Mosh Pit Outfit: rebuilt from nothing, 1.0.0.5 to 1.0.0.7; passed in game (2026-11-29)
+
+The whole outfit was rebuilt on 2026-11-29 with the object-first method (`docs/reference-pack-workflow.md`); the first
+build (1.0.0.4) is shelved and its approvals no longer stand. Body Type 1 (`HUM_F`), three items: Crop Top and Cutoffs
+(camp clothes), Wraps and Glove (underwear slot), Buckle Boots (camp shoes).
+
+- **1.0.0.5.** Materials from four swatches, wear painted over flat renders and read back, emblem pictures, cast buckles,
+  real rips in the back pockets (`tools/texture_mosh_pit.py`, `tools/export_mosh_pit.py`). The user: "this looks damn near
+  perfect"; only the frayed edges, drawn by script, looked "a bit odd".
+- **1.0.0.6.** Frayed edges from a painted strip (`--fray=painted`). The user: "The shorts look great. But the vest piece,
+  I think, looks the same as before", then "The problem is they are hair-like. If possible maybe make them less frequent?"
+- **1.0.0.7.** The top's edges from a second strip with a few thick tufts. The user: "I think this all looks great. I tried
+  the outfit on half-elf, human, elf, and tiefling and see nothing wrong."
+
+What that covers: the look and fit of all three items on those four races. Not reported on, and so not known: single dye
+channels, the sit pose (the offline pose test had the shorts' front and pocket bags crossing at the hip crease), deep
+bends, and how the distance versions look. Body masks are the first build's: the top hides the underwear regions, the
+boots the feet, the wraps nothing. Drow share the mesh and were not named. No tiefling skin twin was needed: the items
+hold no skin piece.

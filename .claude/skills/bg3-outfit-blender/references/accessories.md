@@ -1,5 +1,9 @@
 # Accessories: glasses, chains, headwear, jewellery
 
+**Each of these is a separate thing: make it on its own, then put it on** (`modelling.md`, "First: what object
+is it?", part 2). A bracelet or a band is a flat strap worn along a path round the limb, snug and smooth; a bangle
+or a ring is a rigid circle that keeps its roundness; a badge is a rigid disc pinned square to the cloth under it.
+
 For small hard or stringy pieces worn on the head, neck, wrists or waist: glasses, circlets and headbands,
 chains, necklaces, wristbands. It adds to the stage guides (`modelling.md`, `skinning.md`, `uv-layout.md`,
 `texturing.md`).

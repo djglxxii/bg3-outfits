@@ -1,0 +1,228 @@
+{
+ "item": "boots",
+ "size": 4096,
+ "texels": 8384795,
+ "fill": 0.5,
+ "clear_block": [
+  3712,
+  3680
+ ],
+ "cast": 0.12,
+ "wear": 1.0,
+ "swatches": {
+  "denim": {
+   "file": "reference/game/mosh-pit/refpack/out/swatch-denim.png",
+   "tile_mm": 200.0
+  },
+  "leather": {
+   "file": "reference/game/mosh-pit/refpack/out/swatch-leather.png",
+   "tile_mm": 200.0
+  },
+  "knit": {
+   "file": "reference/game/mosh-pit/refpack/out/swatch-knit.png",
+   "tile_mm": 200.0
+  },
+  "cotton": {
+   "file": "reference/game/mosh-pit/refpack/out/swatch-cotton.png",
+   "tile_mm": 150.0
+  }
+ },
+ "painted_wear": {
+  "leather": {
+   "front": {
+    "render": "reference/game/mosh-pit/refpack/wear/wear_boots_front.png",
+    "painting": "reference/game/mosh-pit/refpack/out/wear-boots-front.png",
+    "ratio_p5_50_95": [
+     0.49,
+     1.27,
+     4.0
+    ]
+   },
+   "left": {
+    "render": "reference/game/mosh-pit/refpack/wear/wear_boots_left.png",
+    "painting": "reference/game/mosh-pit/refpack/out/wear-boots-left.png",
+    "ratio_p5_50_95": [
+     0.41,
+     1.39,
+     4.0
+    ]
+   },
+   "back": {
+    "render": "reference/game/mosh-pit/refpack/wear/wear_boots_back.png",
+    "painting": "reference/game/mosh-pit/refpack/out/wear-boots-back.png",
+    "ratio_p5_50_95": [
+     0.54,
+     1.08,
+     3.41
+    ]
+   },
+   "right": {
+    "render": "reference/game/mosh-pit/refpack/wear/wear_boots_right.png",
+    "painting": "reference/game/mosh-pit/refpack/out/wear-boots-right.png",
+    "ratio_p5_50_95": [
+     0.43,
+     1.33,
+     4.0
+    ]
+   },
+   "tone_change_p5_50_95": [
+    0.55,
+    1.13,
+    2.96
+   ]
+  }
+ },
+ "emblem_art": {},
+ "colours": {
+  "Cloth_Secondary": [
+   0.0252,
+   0.0252,
+   0.0273
+  ],
+  "Leather_Primary": [
+   0.0633,
+   0.0665,
+   0.0644
+  ],
+  "Leather_Secondary": [
+   0.0815,
+   0.0855,
+   0.0828
+  ],
+  "Metal_Primary": [
+   0.8381,
+   0.7334,
+   0.6436
+  ]
+ },
+ "solved": {
+  "Cloth_Secondary": {
+   "sets": "rubber",
+   "target_linear": [
+    0.012,
+    0.012,
+    0.013
+   ],
+   "mean_tone": 0.476,
+   "texels": 954837,
+   "over_1": false
+  },
+  "Leather_Primary": {
+   "sets": "leather",
+   "target_linear": [
+    0.0216,
+    0.0227,
+    0.022
+   ],
+   "mean_tone": 0.355,
+   "texels": 7267865,
+   "over_1": false
+  },
+  "Leather_Secondary": {
+   "sets": "lining",
+   "target_linear": [
+    0.0216,
+    0.0227,
+    0.022
+   ],
+   "mean_tone": 0.266,
+   "texels": 70614,
+   "over_1": false
+  },
+  "Metal_Primary": {
+   "sets": "steel",
+   "target_linear": [
+    0.56,
+    0.49,
+    0.43
+   ],
+   "mean_tone": 0.694,
+   "texels": 91479,
+   "over_1": false
+  }
+ },
+ "tone_over_1_share": {
+  "leather": 0.0309,
+  "lining": 0.0058,
+  "rubber": 0.0,
+  "steel": 0.0
+ },
+ "height_steps": 102,
+ "lines": {
+  "MP_BootStraps": {
+   "edges": 32,
+   "length_m": 7.44
+  },
+  "MP_BootUpper seams": {
+   "lines": 16,
+   "length_m": 3.31
+  }
+ },
+ "cards": {
+  "MP_Fringe": null,
+  "MP_TopThreads": null
+ },
+ "materials": {
+  "leather": {
+   "texels": 7267865,
+   "tone": [
+    0.077,
+    0.238,
+    0.844
+   ],
+   "rough": [
+    0.528,
+    0.606,
+    0.701
+   ],
+   "tilt_deg": 3.99,
+   "tilt_p99": 19.2
+  },
+  "lining": {
+   "texels": 70614,
+   "tone": [
+    0.091,
+    0.2,
+    0.504
+   ],
+   "rough": [
+    0.767,
+    0.842,
+    0.937
+   ],
+   "tilt_deg": 0.72,
+   "tilt_p99": 2.2
+  },
+  "rubber": {
+   "texels": 954837,
+   "tone": [
+    0.278,
+    0.496,
+    0.513
+   ],
+   "rough": [
+    0.771,
+    0.81,
+    0.885
+   ],
+   "tilt_deg": 0.5,
+   "tilt_p99": 1.3
+  },
+  "steel": {
+   "texels": 91479,
+   "tone": [
+    0.414,
+    0.648,
+    0.801
+   ],
+   "rough": [
+    0.38,
+    0.514,
+    0.734
+   ],
+   "tilt_deg": 0.33,
+   "tilt_p99": 2.1
+  }
+ },
+ "seconds": 46
+}

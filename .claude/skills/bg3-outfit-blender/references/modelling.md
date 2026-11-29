@@ -9,6 +9,77 @@ garments (leotards, leggings, swimwear, tight tops) have a guide of their own, `
 trousers and wide legs (`trousers.md`), shoes, boots and heels (`footwear.md`), and glasses, chains and other
 accessories (`accessories.md`).
 
+## First: what object is it?
+
+Before any generator is written, answer this for every piece. It is the method since 2026-11-29; the evidence
+is the Mosh Pit Outfit, restarted from nothing that day, and every number is in
+`docs/reference-pack-workflow.md` (trial log).
+
+**1. Name the object and its numbers.** Look at the body in 3D where the piece goes. A piece is one of a few
+things: a tube cut by flat cuts (shorts, a top, a boot's shaft), a band of one width (a belt, a strap, a
+bracelet), a strip wound round a limb, a flat patch sewn down, a pouch hung from an edge, a frame, a disc, a
+shell over a form. Write down the few numbers that define it. The pictures choose the object and size it; they
+are not surfaces to read heights from.
+- A leg opening is the leg's tube cut by one plane: height = a + b x + c y, three numbers. From the front it is
+  a straight slope with a slight arch, from the back the same slope with a slight sag, from the side a
+  diagonal, all from one object. The Mosh Pit cut: 91.6 cm at the centre line, +3.4 cm per 10 cm outward,
+  +1.8 cm per 10 cm forward, 0.94 cm rms from the painted hem (`tools/refpack_hem_keys.py`, order -2).
+- A waist is the same: the pelvis tube cut by a plane. A belt's top read 112.2 / 114.1 / 115.7 cm front, side,
+  back: one plane within 2 mm. Test readings against a plane before fitting anything richer.
+- An armhole is one leaning plane through a whole tube; that is an oval by itself. A hem and a back neck are
+  planes; a V is two.
+- What does not work, in the order it was tried on one hem: front and back outlines by x blended at the side
+  (many angles share one x there: a 4 cm drop in a few centimetres of arc); a curve by angle fitted across a
+  stretch no view sees squarely (a 1 cm bump, seen as a lobe under each cheek); a trace smoothed (short straight
+  runs). The user drew what they wanted as one path with a few handles.
+
+**2. A separate thing is made separately, then put on.** Build a belt, a strap, a buckle, a badge, a bracelet in
+its own flat space at its real size; the path it must go round gives its length. Wearing it is one mapping:
+along the path, across the band, outward. Past one full turn a strap lies over its own start, which is its tail.
+Render the piece as made, with a ruler (`tools/render_flat_pieces.py`), beside the worn view.
+- Helpers: `tools/mp_objlib.py` (to move into `scripts/` at the next code pass): `flat_strap`, `flat_frame`,
+  `Limb` (a limb, or a boot's shaft, as a tube read taut on rays square to its axis), `Path` (a flat ring, a
+  leaning ring, a wound strip), `worn`.
+- A piece with a shape of its own is built in its own frame. The garment's surface coordinates (distance round
+  an edge, distance down the cloth) are for things that are part of its cloth: patches, seams, openings. A belt
+  laid in the shorts' surface grid was 36.8-43.5 mm wide, because the grid's columns lean; made as a 917 mm strap
+  and worn, 41.99-42.00 mm.
+- A strap lies along the limb's skin, not along its axis: laid square to the axis its edges dug 3 mm into a
+  tapering thigh. For a boot the axis is plumb: on an axis that leaned into the foot, the lowest strap dived to
+  the heel.
+- Stripes from a wound wrap are two strips wound side by side, the second riding over the first's edges.
+- A rigid thing stays rigid: a pinned badge sits square to the cloth under it and is lifted clear of the cloth's
+  curve; a bangle is a true circle and does not follow the wrist.
+- A boot is its own object: it has a boot's shape, stands on the ground, and is then let out, smoothly, wherever
+  it would come within 6 mm [mine] of the leg inside.
+
+**3. Cloth hangs.** Unless the garment is skin tight (`close-fitting.md`), it is held by what it rests on and is
+taut between: across the cleavage, under the arm, across the small of the back.
+- Build the whole tube first, closed even where a limb leaves the body (fill the gap from its rim and smooth
+  it, as a sleeve's cap would close it), then cut the openings. A cut through a gap in the tube comes out ragged.
+- Thick cloth shows no nipple outline: measure the bump (6.6 mm tall, under 14 mm across on HUM_F), remove only
+  that from the surface the cloth lies on, and let the cloth stand off by its height and 1 mm over the bust. A
+  wider smoothing took 10.6 mm off the breast and let the skin through.
+- Snug pieces (bands, wraps) sit 1.5 mm [mine] off the skin: at 0.5 mm the piece's flat facets and the skin's
+  roundness let the skin through in hundreds of places.
+
+**4. The piece's shape is its own.** Anything fitted to the body by rays or nearest points copies the body's
+flat faces. Keep the piece's own curve smooth (round a limb: the taut outline's 8 lowest harmonics, moved out by
+its worst shortfall, under 2 mm), then check it against the true skin. The same when letting a piece out to
+clear the body: even the change right out, then give back the shortfall smoothly; a running maximum of 1 mm
+steps showed as blocks.
+
+**5. Measure before saying it is right.** On the built mesh: a strap's width all round and how flat each edge
+is; an edge's turns of 3 mm [mine] or more as each view shows it (`tools/refpack_hem_check.py`: from behind a
+cut-off's hem only rises from the inseam to the side) and its bend along its length; clearance to the true
+skin; crossings. A T-junction (an edge passing a neighbour's corner without a vertex) counts as a crossing:
+give the face the extra corner.
+
+Worked examples: `tools/create_mosh_pit_cutoffs.py` (`--hem=pack`, `--waist=plane`),
+`create_mosh_pit_shorts_details.py` (the shell's own coordinates, belt made flat, rips as real openings built
+into the shell's mesh), `create_mosh_pit_crop_top.py` (a tube cut by planes, thread pieces on every cut, discs
+pinned), `create_mosh_pit_wraps.py` and `create_mosh_pit_glove.py`, `create_mosh_pit_boots.py`.
+
 Libraries: `scripts/meshlib.py` (`import meshlib as ml`), and for shoes and panels `scripts/shoelib.py`
 (`import shoelib as sl`). Worked examples:
 - `tools/create_dorothy_boots.py`: an SDF solid sampled in rings, a clipped shell, a swept sole with

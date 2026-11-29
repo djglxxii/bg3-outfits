@@ -1,9 +1,10 @@
 # Reference pack workflow: one source image in, a measured pack out
 
-**Status: on trial since 2026-11-29. Not yet proven on an outfit.** If the trial succeeds, this replaces
-`docs/outfit-reference-brief.md` (the brief handed to an outside image model). Until the user says so, the
-brief stays as it is. Update this file as each step is tried: put what was learned under "Trial log" at the
-end, with numbers, and correct the steps above it.
+**Status: adopted 2026-11-29.** Tried on the Mosh Pit Outfit, whose three items were rebuilt from nothing with it in a
+day; the user: "So far I agree with our new process and will plan to use this going forward." It replaces
+`docs/outfit-reference-brief.md` (marked superseded). The rules are folded into the outfit skill (SKILL.md and
+`references/modelling.md`, "First: what object is it?"); this file keeps the steps, the setup and the trial log.
+Whether the image model's views are worth making for every outfit is discussed under "What the image model is for".
 
 The user's words, 2026-11-29: "devise a process where I can give you a source image for an outfit and then
 create everything necessary for you to then re-create this outfit in Blender for Baldur's Gate 3 body type 1
@@ -33,6 +34,23 @@ over a form (a boot's shaft). Build that object, fit its numbers to the pictures
 stand from it, in cm. Then ease it onto the body. Pictures choose the object and size it. They are not surfaces
 to read heights from and wrap round a limb: four ways of doing that on the shorts' hem each produced a kink, a
 dip or a lobe the user saw at once (trial log, 2026-11-29).
+
+**Make a separate thing separately, then put it on** (the user, 2026-11-29: "could you build the belt as a separate
+item first (separate as not on top of the shorts) based on what you measured the length to be, and then map it
+onto/into the shorts afterwards? ... In real life the belt is a separate thing that is then worn. it's not integrated
+into the shorts to begin with"). A belt, a strap, a buckle, a badge, a bracelet, a boot's strap is built in its own
+flat or rest shape, at its real size, from measurements (the path it must go round gives its length). Wearing it is
+one mapping from that shape onto the garment or the body. Render the piece as made, with a ruler, beside the worn
+view. Things that are part of a garment's cloth (seams, patches sewn down, openings) are laid in the garment's own
+surface coordinates instead.
+
+**Cloth hangs; it does not stick to the skin** (the user, 2026-11-29, of a top that wrapped up into the armpit: "I
+think part of the issue is you might be laying things on top of the skin instead of them naturally hanging off.
+remember clothing doesn't stick to the skin"). A garment is a tube of cloth held up by what it rests on (shoulders,
+bust, hips) and drawn taut between those. It spans hollows: the cleavage, the hollow under the arm, the small of the
+back. Build the whole tube first, closed even where a limb leaves the body, and only then cut its openings, so each
+opening is taken out of whole cloth. Not every garment hangs: "some outfits yes the material can be skin tight, like the
+leotard. but most clothing will hang" (the user). Decide which at intake, per garment.
 
 **The reference is a guide, not a template** (the user, 2026-11-29: "our source reference image is a rough
 guideline, because we know we can't exactly map it onto a 3D model"). A painting is flat and was never one
@@ -76,10 +94,19 @@ user approves before any Blender work.
 
 Each step ends with something shown to the user. Steps 2, 4 and 7 wait for the user's word.
 
-### 1. Intake
+### 1. Intake: the object inventory, made with the user
+The user, 2026-11-29: "going forward I would seriously inspect the source image and identify which are objects that
+need to be constructed. In fact, I would make that a part of the initial intake of the source image is to work with
+the user (i.e. me) to identify objects that should be rendered as separate things to work into the outfit as a whole."
 - Copy the source to `projects/<slug>/reference/source/` and strip its metadata.
-- List every piece, and for each: seen in the source, partly seen, or not seen at all (must be invented).
-- Agree the piece list and the items with the user (stage 1 of the outfit skill still applies).
+- Inspect it closely (zoomed crops of every region) and write `projects/<slug>/reference/pack/objects.md`: one row
+  per thing to construct, with **the object it is** (a tube cut by planes, a band of one width, a flat patch, a pouch,
+  a strap, a frame, a shell over a form), whether the source shows it, partly shows it or it must be invented, what
+  lies behind any opening, and which item it belongs to.
+- Go through the list with the user before anything is painted or built: what is missing, what should not be built,
+  which things are separate pieces and which are surface detail only, and how the items are split. Their answers are
+  recorded in the file. Nothing in step 2 onward starts without it.
+- Stage 1 of the outfit skill (slot, bodies, dye channels, masks) still applies and is agreed in the same pass.
 
 ### 2. Front view on our body
 - Render the bare Body Type 1 body (HUM_F), rest pose, orthographic, front, at the model's output size.
@@ -122,6 +149,22 @@ Each step ends with something shown to the user. Steps 2, 4 and 7 wait for the u
 ### 8. During modelling
 - Render the model in the pack's views and print each edge's error in cm against the target curves.
   Gate at 5 mm (Claude's number, unconfirmed).
+
+## What the image model is for
+
+The user asked (2026-11-29) whether the image API is useful or the source image alone is good enough. Claude's
+answer, from this outfit ($0.81 of the $10 cap, 8 calls):
+- **Worth it for what the source does not show.** The back was chosen by the user from two painted options; the
+  side views gave the armhole's oval, the boot's whole profile (sole length, heel, shaft, the buckles' side) and
+  the closure strap; none of these is in a front-only source.
+- **Worth it for size.** Painted on our own body at 1.3 px/mm, every piece could be read in centimetres on the
+  body that will wear it.
+- **Not needed for exact edges.** Once pieces are built as objects, the views only choose and size them; the
+  heavy tracing of the first day (a hem round the thigh from four views) is no longer the method.
+- **Its faults:** it contradicts itself between views (rigid badges face on from two sides), drifts the arms
+  1-2 cm, and once painted the wrong cloth behind the rips.
+So: make the four views for every outfit (front, back options, two sides: about $0.60), measure only what
+objects need, and skip the per-edge audit unless a piece looks wrong.
 
 ## Where things live
 
@@ -377,4 +420,206 @@ Each step ends with something shown to the user. Steps 2, 4 and 7 wait for the u
     to `tools/deprecated/mosh-pit-v1/` (to correct at the next handbook fold).
   - Live now: `tools/create_mosh_pit_cutoffs.py` (shell, saved with the flat waist),
     `tools/create_mosh_pit_shorts_details.py` (details, not saved), the `tools/refpack_*.py` tools.
+- 2026-11-29, the belt again. The user thought it still looked curved, perhaps from perspective. Measured, it was
+  still wrong: 36.8-43.5 mm wide, its lower edge 10.3 mm off a plane. **Cause:** it was laid in the shell's (u, v),
+  and the shell's columns lean, so a fixed distance down a column is not a fixed width. **Fix:** the belt is its
+  own object, built round the pelvis's axis: top edge where its plane meets the shorts, bottom edge exactly 42 mm
+  away, flat across. Now 41.99-42.00 mm wide, top edge within 0.27 mm of its plane, bottom within 2.14 mm; top at
+  112.2 / 115.8 cm front and back, the pack's readings. Buckle and loops are built on the belt's own coordinates.
+  **For the process:** a piece with a shape of its own is built in its own frame and then set on the garment; the
+  garment's surface coordinates are for things that are part of its cloth (patches, seams, openings). And measure
+  an object's defining property (width, flatness) on the built mesh before answering "is it right?".
+- 2026-11-29: intake now starts with an object inventory agreed with the user (step 1 rewritten). The draft for
+  this outfit: `projects/mosh-pit/reference/pack/objects.md`, 31 things in three items, awaiting the user.
+- 2026-11-29, the belt made flat, then worn, at the user's suggestion. In `create_mosh_pit_shorts_details.py` the
+  strap is built in its own flat space: 917.0 mm long (799.0 round the shorts, measured on the built shell, plus a
+  118 mm tail), 42 wide, 3.5 thick, a rounded tip; the buckle (66 x 51 mm frame and prong) likewise. `wear()` maps
+  both onto the path round the shorts; past one full turn the strap lies over its own start, which is the tail, and
+  her left front loop is raised to hold both layers. Worn width 41.99-42.00 mm. Flat pieces are kept in the
+  workbench collection `MP_Flat` (never exported) and rendered by `tools/render_flat_pieces.py`
+  (`projects/mosh-pit/reference/trial-belt-flat.png`, `trial-belt-worn.png`). Open: the side loops sit skewed.
+- 2026-11-29: the user: "right going forward, I would do all 'objects' that way. an object is a separate thing that
+  exists outside of the other thing it gets worn with. the shirt emblems will be similar for example. let's move on."
+- 2026-11-29, the shorts' details finished and saved (`create_mosh_pit_shorts_details.py -- --save`; backup
+  `mosh-pit-pre-shorts-details.blend`): buckle as one ring, loops ending on the waistband under its edge with the
+  side pair just behind the side seam, raised patches 0.6 mm clear of the cloth, threads inside each rip, bags finer
+  with the hanging part evened out. 0 self-crossings and 0 crossing pairs across the twelve pieces; 20,110
+  triangles. Sheet: `projects/mosh-pit/reference/trial-shorts-details-clay.png`. Still plain until textured: the
+  fringe cards and the bags' crumple. Next: the crop top and its emblems (each emblem made on its own, then pinned on).
+- 2026-11-29: the user on the inventory: "the list looks right, striped wrap is a wound strip"; on the top's raw
+  edges: "separate thread pieces for the frayed edges."
+- 2026-11-29, the crop top, first pass, not saved (`tools/create_mosh_pit_crop_top.py`; readings from gridded
+  crops of the front, back and left views are in its header). Sheets:
+  `projects/mosh-pit/reference/trial-crop-top-clay.png`, `trial-emblems-flat.png`.
+  - **A tube cut by flat cuts:** the cloth is found on rays from one centre inside the chest (the torso without
+    the arms, by bone weights), 3.5 mm off the skin, eased round the chest only (60 rounds) so it spans the
+    cleavage without tenting under the bust. The cuts are functions of a point's own place: a level hem at
+    125.3 cm, a plane through each shoulder for the armhole, two planes meeting in the V at 143.0 cm, one plane
+    for the back neck. The grid's cells are clipped on them, crossing points found by bisection on the cloth, so
+    every edge lies in its cut. 22,354 triangles; 1.9-25.8 mm off the skin (the span over the cleavage).
+  - Traps met: a steep ray down the back meets the seat before the back (skip hits under the hem); with the
+    centre at chest height the hem at the hollow of the back was out of reach (centre lowered to 136 cm).
+  - **Frayed edges:** thread cards along all 2.37 m of cut edge, one shared direction per edge point.
+  - **Emblems as objects:** five discs made flat at their real sizes (32, 26, 33, 40, 68 mm), then pinned:
+    each rigid, square to the cloth under it, lifted clear of the cloth's curve (0.8-2.9 mm). They tilt 41-62
+    degrees from straight ahead because the cloth does there; the painted front shows them face on and the
+    painted side shows the big badge nearly face on too, which no rigid disc can do.
+  - Open: thread cards overlap each other at 41 places; the cloth is one layer thick with no turned edge.
+- 2026-11-29, two notes from the user on the crop top. "this material is rather thick so I would not show nipple
+  outlines for this one": over the bust the skin the cloth lies on is opened at 7 mm (the nipple there is a bump
+  6.6 mm tall and under 14 mm across), and the cloth stands off by that height and 1 mm, evenly over the bust and
+  fading to 5 mm round it; it clears the real skin by 1.0 mm at the least. A first try opened at 12 mm, took
+  10.6 mm off the breast and let the skin through the cloth: **measure a bump before removing it, and check
+  the cloth against the true skin afterwards.** "I'd move the anarchist emblem (single left side emblem) up a bit
+  closer to the shoulder area": its centre moved from (8.5, 143.0) to (9.2, 147.0) cm; 4 cm is Claude's reading
+  of "a bit". Sheet: `projects/mosh-pit/reference/trial-crop-top-bust.png`. Not saved.
+- 2026-11-29, the armholes. The user circled an armhole that ran up into the armpit: "These should be oval cut outs
+  ... a nice wide opening that doesn't go up inside the arm pit", and named the cause: the cloth was laid on the
+  skin. Two faults: the tube followed the hollow under the arm, and it had a gap where the arm leaves the torso
+  (no skin for a ray to find), so the cut ended raggedly there. A try at an oval-tube cut joined to the strap's
+  plane gave a stepped corner and was dropped. **Fix:** the tube is closed over the arm's root first (3,165 grid
+  cells filled from the rim and smoothed, free of the body), drawn fully taut at each side from shoulder to hem,
+  and the armhole is one leaning plane: a flat cut through whole cloth is an oval by itself.
+  Sheet: `projects/mosh-pit/reference/trial-crop-top-armholes.png`. Not saved.
+- 2026-11-29: the user on the rebuilt armholes: "yes this looks much, much better. Make sure and record these
+  learnings. this is important. some outfits yes the material can be skin tight, like the leotard. but most
+  clothing will hang. leave the emblems following the cloth, move on". Recorded: rules above, a consolidated
+  handbook entry ("How every garment is built from now on"), memory.
+- 2026-11-29, the crop top finished and saved (`create_mosh_pit_crop_top.py -- --save`; backup
+  `mosh-pit-pre-crop-top.blend`): thread cards evened along each edge and shortened at sharp corners, 12 of 686
+  left out where they would cut another card or the cloth; every cut edge turned in 1.8 mm for the cloth's
+  thickness; emblems left following the cloth. 0 self-crossings, 0 crossing pairs; 25,068 triangles for the top,
+  its threads and emblems. Next: item 2, the wraps and glove.
+- 2026-11-29: the user agreed the skill fold for later: "yes let's do a skill folding once this outfit is through
+  its shape stage."
+- 2026-11-29, item 2 first pass, not saved (`tools/create_mosh_pit_wraps.py` on the new shared helpers
+  `tools/mp_objlib.py`: `Limb`, a limb as a tube of skin read taut on rays square to its axis; `Path`, a path
+  round it; `flat_strap`, `flat_frame`). Every piece is made flat at its real size and worn along its path:
+  thigh bands 519 and 561 mm; the crossed wrap one strip of 992 mm making two leaning turns that meet behind the
+  thigh; the forearm strap 263 mm with its buckle; the striped wrap as two strips, dark 1,302 mm and light
+  1,174 mm, wound side by side 5.7 turns (the stripes are the strips); five bracelets 140-186 mm; five rigid
+  bangles 59-75 mm inside. Sheets: `projects/mosh-pit/reference/trial-wraps-flat.png`, `trial-wraps-worn.png`.
+  - **A strap lies along the limb's skin, not along its axis:** laid square to the axis its edges dug 3 mm into
+    a tapering thigh.
+  - **1.5 mm between a snug piece and the skin:** at 0.5 mm the strap's flat facets and the skin's own roundness
+    let the skin through in hundreds of places; at 1.5 mm in a handful.
+  - Open: the two wound strips still touch at 277 places (the inside of the elbow's bend), the crossed wrap's
+    turns at 84 where they cross; the glove (row 19) is not built yet.
+- 2026-11-29, polygonal wraps. The user: "the wraps, and the leg wraps in particularly noticeable, don't smoothly
+  wrap the leg. it looks like they are not circular but are polygonal." **Cause:** each ring was the convex hull of
+  40 rays to the body, and the game's body is itself many-sided (about two dozen flat faces round a thigh), so the
+  band copied the facets. **Fix (`mp_objlib.Limb.ring`):** the taut outline is read at 180 angles, kept to its 8
+  lowest harmonics, and moved out by the most the many-sided outline stands proud of it (1.9 mm on the thighs,
+  1.2-1.7 on the arms), so the band is a smooth oval that still clears the skin everywhere: 0 places cut into the
+  skin. Paths have 120 stations a turn. **For the process:** a band's own shape is a smooth closed curve; the
+  body's mesh is not, so never let a worn piece inherit the body's facets. Sheet:
+  `projects/mosh-pit/reference/trial-wraps-round.png`. The bangles now clear only the wrist's widest point
+  (54-73 mm inside).
+- 2026-11-29: the user on the smooth bands: "Yes much better. Good job. Move on".
+- 2026-11-29, item 2 finished and saved (`create_mosh_pit_wraps.py -- --save`, then
+  `create_mosh_pit_glove.py -- --save`; backup `mosh-pit-pre-wraps.blend`).
+  - Crossed wrap: two lengths, one per turn, each a turn and 12 mm; the second rides 3 mm over the first. As one
+    mesh the strip folded where one turn hands over to the other.
+  - Wound strips: the light one is wound second and rides 2.5 mm over the dark one's edges. **Documented
+    contact:** the two strips still touch at 31 triangle pairs just above the elbow, where the arm's roundness
+    changes fastest; two strips of one wrap press on each other there.
+  - **The glove** is the one fitted piece (`create_mosh_pit_glove.py`): the body's own triangles for her right
+    arm below the elbow (3,085), split into smooth patches and faired (12,340), 1 mm of leather outside the skin;
+    one flat cut square to the forearm for the cuff, 40% of the way to the wrist; along the forearm 3.5 mm of
+    slack and rings of folds 15 mm apart up to 6 mm high (a tube of leather longer than the arm, pushed down);
+    cut edge turned in. The body's own fingertips all but touch, so the leather thins to 0.65 mm there; nowhere
+    nearer the skin than 0.5 mm on the hand and 1 mm on the arm. 0 self-crossings, 0 cuts into the skin.
+  - Sheets: `projects/mosh-pit/reference/trial-wraps-worn.png`, `trial-glove.png`, `trial-wraps-flat.png`.
+  Next: item 3, the boots.
+- 2026-11-29: the user: "yes this is all coming together quite well. much better results than before. proceed to
+  the boots".
+- 2026-11-29, item 3 first pass, not saved (`tools/create_mosh_pit_boots.py`). **A boot is its own object:** it has
+  a boot's shape and stands on the ground, and is then checked to hold the leg.
+  - Upper: 70 stacked oval rings from the sole (4.6 cm) to the top (41.5 cm), each from four readings by height
+    (half width, front, back, where it is widest), boxier at the foot; top cut level, turned in 5 mm, the inside
+    shown 4 cm down following the shaft's own rings.
+  - The leg inside: the boot as read came within 6 mm of the skin on 70 rings, by up to 19 mm at the calf (the
+    painted boot sits further forward than our leg); it is let out there. The first way of letting it out, in
+    1 mm steps kept by a running maximum, showed as blocks on the shaft; evened right out and the shortfall
+    given back smoothly, it doesn't.
+  - Sole: 27.2 x 13.4 x 4.6 cm, a slab with the welt 4 mm past the upper and a tread 1.6 cm high: teeth 15 mm
+    with 9 mm gaps round the forefoot and the heel, a core inside them, nothing under the arch.
+  - Straps: four, made flat (493, 453, 413 and 458 mm with a 46 mm tail and a rounded tip) and worn round the
+    BOOT's own outer face (`Limb` on the boot's mesh), each ending through a buckle on the outer side; the lowest
+    leans. **The limb's axis for a boot is plumb:** on an axis that followed the boot forward into the foot, every
+    ring leaned with it and the lowest strap dived to the heel.
+  - Open: straps touch the upper at 87 triangle pairs, the tread's faces at 38; the toe is plain and blunt, the
+    top has no padded collar or tongue. Sheets: `projects/mosh-pit/reference/trial-boots-clay.png`,
+    `trial-boots-flat.png`.
+- 2026-11-29, the boots' second pass, not saved. The user: "go ahead and fix those four and additionally, the bottom
+  strap isn't actually a strap that wraps around the entire boot. it's the final buckle piece that allows the wearer
+  tightens the boot to the foot ... the bottom one doesn't have a band that goes around the back."
+  - **The closure strap:** sewn on the inner side (82 degrees inward of the front), across the front of the ankle
+    to a buckle on the outer side (66 degrees), ending 34 degrees past it; 201 mm flat; nothing round the back.
+    **For intake:** say for every strap what it is for (a band that holds itself on, or a closure between two
+    points), since that decides whether it goes all the way round. Claude had read four alike.
+  - Toe box taller and rounder, with a toe cap as a second layer 1.8 mm proud ending in a seam across the boot;
+    the top 2.4 cm a padded roll 3.5 mm proud; a tongue inside the front, 1.6 cm above the top and 9 cm down;
+    tread 1.9 cm high with 20 mm teeth and 11 mm gaps.
+  - Straps 2.8 mm off the boot: 0 crossings between any two pieces, 0 in the upper. The tread's teeth share
+    every edge with their neighbours; 5 triangle pairs in the sole still touch (open).
+  - Sheets: `projects/mosh-pit/reference/trial-boots-close.png`, `trial-boots-clay.png`, `trial-boots-flat.png`.
+- 2026-11-29: the closure strap lowered 2 cm, to 12.4 cm (the user: "bring the final closure strap a bit further
+  down so it's not butting up against the one above it"; 2 cm is Claude's reading of "a bit"); it is 224 mm flat
+  there. The tread's last 5 touching pairs were T-junctions where a tooth's end face passed the core's corner
+  without a vertex; the end faces now have five corners. The boots: 0 self-crossings, 0 crossing pairs. Not saved.
+- 2026-11-29: the user on the boots: "That all looks good". Saved (`create_mosh_pit_boots.py -- --save`; backup
+  `mosh-pit-pre-boots.blend`). **The shape stage is complete for all three items**, every piece built from nothing
+  by the rules above: MP_Top (shorts and details, crop top, threads, emblems), MP_Wraps (bands, crossed wrap,
+  forearm strap, wound strips, bracelets, bangles, glove), MP_Boots (upper, sole, straps, buckles). Next: the skill
+  fold the user agreed, then weights, UVs, textures and export for all three.
+- 2026-11-29, stage 4 (weights), first pass, not saved (`tools/skin_mosh_pit.py`, one script for all three items;
+  `tools/render_mosh_pit_poses.py` on `scripts/poserender.py`; sheet `projects/mosh-pit/review/stage4-poses.png`,
+  numbers `stage4-weights.json`). Each piece is weighted by what it is: on the skin (shorts, top by
+  `skinlib.fitted_top_weights`, glove from its own arm), on another piece (the shorts' details, the top's
+  threads), a band round a limb as one ring (bands, wraps, strips, bracelets), rigid with one weight set each
+  (belt buckle, 5 emblems, bangles, arm buckle, 16 boot buckles), and the boots by one function of position
+  (`skinlib.FootwearWeights`, defaults). Crossings in check_garment's eight poses [measured]:
+  - wraps: 31 in every pose, the documented contact of the two wound strips at rest; nothing added by any pose;
+  - boots: 0-13, all inside the sole (toes bending it);
+  - top and shorts: 0-14 in five poses; walk 88, stride 268, sit 3,068. In the sit the pocket bags (973 with
+    themselves, about 1,100 against the shorts and pocket edges) and the shorts' own front (250) fold into the
+    hip crease. Making what hangs below the hem follow the leg did not change the sit: the crossings are in the
+    part of each bag that lies inside the shorts, where the hip folds.
+  The body was not in this test (its masks are not set yet).
+- 2026-11-29: weights saved at the user's word ("yes save and move on to the texture layout"); backup
+  `mosh-pit-pre-weights.blend`. The sit pose's hip crease is left for the first test build in game.
+- 2026-11-29, stage 5 (texture layout), first pass, not saved (`tools/uv_mosh_pit.py --item=top|wraps|boots`,
+  `tools/uv_mosh_pit_draw.py`; sheet `projects/mosh-pit/review/stage5-uv-sheet.png`, numbers `stage5-uv-<item>.json`).
+  - **Found at this stage: the new pieces were unjoined.** `quad` and `slab` give every face its own corners, so the
+    belt unwrapped as 1,130 islands and the straps and boots had shaded face by face in every clay render.
+    `mp_objlib.weld` joins vertices at one place; every create script now welds, then tidies, and raised pieces
+    keep their hard edges by `sharp_angle`. All five create scripts were re-run and saved (0 crossings as before),
+    then the weights. **For the process: after building a piece from separate faces, weld it, and check its island
+    count before trusting how it shades.**
+  - Seams where the real thing is sewn: the shorts by four panels (`MP_Panel`, written by the details script
+    from the shell's own columns: centre front and back, side seams, inseams); the crop top front from back; a
+    boot's upper as shaft, vamp and counter; everything else along its sharp edges, then opened along its back.
+  - Straps over a metre long set the whole atlas's scale (the wraps' atlas was mostly empty): cut across every
+    24 cm, the wraps went from 3,002 to 5,119 texels/m.
+  - One 4096 atlas per item, every face unique (nothing mirrored) [mine]. Visible cloth: top and shorts 3,842
+    texels/m, wraps 5,119, boots 3,694; the floor is 1,300 at 2048. Gate: wraps and boots all zeros; the top has
+    1 overlapping cell and 3 flipped triangles to clear. The glove's hand is laid out in pieces by angle.
+- 2026-11-29: layouts saved for all three items at the user's word ("Layout is fine. No mirrors if possible");
+  backup `mosh-pit-pre-uv-save.blend`. Gate all zeros on all three. Cleared on the way: sliver faces where the crop
+  top's cuts passed within 6% of a kept corner (the cut now takes the corner); its five-cornered clipped cells,
+  now split into a quad and a triangle at creation (left whole, two exported back to front in the UVs); two
+  concave quads on the shorts (`uvlib.unflip`, both diagonals).
+- 2026-11-29, texturing with the image model, first test (the user: "would like to explore using the image API for
+  texturing"). Four flat material swatches from the source alone, Sunburst, 1024 x 1024, quality high, $0.066 each
+  (prompts `reference/game/mosh-pit/refpack/prompts/swatch-*.txt`; sheet
+  `projects/mosh-pit/reference/trial-swatches.png`): denim, black leather, off-white cotton, the top's cloth.
+  - They came back flat, evenly lit and close in colour to the source: mean colours (57, 74, 91), (38, 39, 39),
+    (210, 202, 189), (47, 42, 58).
+  - **They nearly tile as made:** the step across each edge is about the step between neighbouring rows inside
+    (denim 16.2 against 17.5, leather 9.9 / 8.7, knit 8.9 / 11.7); the cotton shows a faint line (12.8 / 8.5) and
+    needs its edges blended.
+  - Asked for by name: "evenly lit", "no folds, no seams, no shadows", "the wear spread evenly ... so the swatch
+    can repeat", and a real size for the frame (20 cm), which sets the weave's scale.
+  Spent $1.07 of $10. Not yet tried: painting renders of the mesh and projecting them; the emblems' artwork.
 

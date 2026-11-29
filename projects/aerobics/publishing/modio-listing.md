@@ -1,7 +1,8 @@
 # Aerobics Instructor Outfit: mod.io listing
 
 **Approved by the user, 2026-11-23 ("your defaults are good"). Published from the Toolkit the same day as 1.0.0.23 (mod.io ID 6549683).
-Updated 2026-11-29 for the Terry Headband and Terry Wristbands; not on mod.io yet ("Next update" below).** The model is Derethee's listing
+Updated 2026-11-29 for the Terry Headband and Terry Wristbands and published by the user the same day as 1.0.0.29
+("Update 1.0.0.29" below).** The model is Derethee's listing
 (`projects/dorothy/publishing/modio-listing.md`), in the same voice: a light flavour opener, then
 plain facts, "Good to know" and "Requirements".
 
@@ -120,6 +121,7 @@ For the file's changelog on mod.io:
 | mod.io ID | Version uploaded | Date | Live file | Public |
 | --- | --- | --- | --- | --- |
 | 6549683 | 1.0.0.23 | 2026-11-23 | yes (the user) | yes (the user) |
+| 6549683 | 1.0.0.29 | 2026-11-29 | not read | not read |
 
 The mod.io ID is the `PublishHandle` the Toolkit writes into the workspace's `meta.lsx` when it
 publishes. The 1.0.0.23 row comes from that file and the Mods-folder pak the Toolkit wrote
@@ -127,9 +129,13 @@ publishes. The 1.0.0.23 row comes from that file and the Mods-folder pak the Too
 visibility were set on mod.io afterwards by the user, who reported "The mod.io page is done"
 (2026-11-23); they weren't read from mod.io here.
 
-## Next update
+1.0.0.29 is the Toolkit's Publish of the 1.0.0.27 content, after Publish Local 1.0.0.28 (`docs/validation.md`,
+"Aerobics Instructor Outfit on mod.io, 1.0.0.29"). The user: "I have published it live" (2026-11-29). The live file,
+the page text and the changelog were set by the user and not read from mod.io here.
 
-Nothing below is on mod.io yet. It goes up together, when the user asks for the update.
+## Update 1.0.0.29
+
+Published 2026-11-29 (the user: "I have published it live"). What went up together:
 
 - **Since 1.0.0.24** (2026-11-25): the items and the bag have no rarity (no green frame, no "Uncommon" in the
   tooltip), the bag's icon has a dusty pink frame, and the tooltips say only what each item is (the user: no

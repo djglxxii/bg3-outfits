@@ -1,0 +1,231 @@
+{
+ "body": "HUM_F",
+ "settings": {
+  "levels": [
+   {
+    "from": 6,
+    "tolerance_mm": 0.75
+   },
+   {
+    "from": 12,
+    "tolerance_mm": 1.75
+   },
+   {
+    "from": 25,
+    "tolerance_mm": 3
+   }
+  ],
+  "unseen_border_mm": 8
+ },
+ "close_up": {
+  "HUM_F_ARM_MoshPitBoots_Body": 55058
+ },
+ "seen": {
+  "HUM_F_ARM_MoshPitBoots_Body": 53452
+ },
+ "kept": {
+  "HUM_F_ARM_MoshPitBoots_Body": 54925
+ },
+ "levels": [
+  {
+   "from": 6,
+   "tolerance_mm": 0.75,
+   "meshes": {
+    "HUM_F_ARM_MoshPitBoots_Body": {
+     "triangles": 12807,
+     "vertices": 11275,
+     "surface_mm": [
+      0.11,
+      0.67,
+      1.2
+     ],
+     "texture_mm": [
+      0.04,
+      0.37,
+      0.68
+     ],
+     "posed_mm": {
+      "walk-a": [
+       0.67,
+       1.2
+      ],
+      "walk-b": [
+       0.68,
+       1.2
+      ],
+      "sprint-a": [
+       0.69,
+       1.29
+      ],
+      "sprint-b": [
+       0.69,
+       1.2
+      ]
+     },
+     "pixels_99": 0.45,
+     "bones": 6
+    }
+   },
+   "triangles": 12807,
+   "come_through": {
+    "rest": 4,
+    "walk-a": 4,
+    "walk-b": 6,
+    "sprint-a": 4,
+    "sprint-b": 6
+   },
+   "skin_crossings": {
+    "rest": 0,
+    "walk-a": 0,
+    "walk-b": 0,
+    "sprint-a": 72,
+    "sprint-b": 31
+   },
+   "skin_crossings_close_up_mesh": {
+    "rest": 0,
+    "walk-a": 0,
+    "walk-b": 0,
+    "sprint-a": 137,
+    "sprint-b": 56
+   }
+  },
+  {
+   "from": 12,
+   "tolerance_mm": 1.75,
+   "meshes": {
+    "HUM_F_ARM_MoshPitBoots_Body": {
+     "triangles": 7079,
+     "vertices": 7219,
+     "surface_mm": [
+      0.29,
+      1.52,
+      2.34
+     ],
+     "texture_mm": [
+      0.09,
+      1.04,
+      2.17
+     ],
+     "posed_mm": {
+      "walk-a": [
+       1.52,
+       2.24
+      ],
+      "walk-b": [
+       1.54,
+       2.24
+      ],
+      "sprint-a": [
+       1.62,
+       3.11
+      ],
+      "sprint-b": [
+       1.54,
+       2.32
+      ]
+     },
+     "pixels_99": 0.51,
+     "bones": 6
+    }
+   },
+   "triangles": 7079,
+   "come_through": {
+    "rest": 4,
+    "walk-a": 6,
+    "walk-b": 17,
+    "sprint-a": 4,
+    "sprint-b": 8
+   },
+   "skin_crossings": {
+    "rest": 0,
+    "walk-a": 0,
+    "walk-b": 0,
+    "sprint-a": 56,
+    "sprint-b": 26
+   },
+   "skin_crossings_close_up_mesh": {
+    "rest": 0,
+    "walk-a": 0,
+    "walk-b": 0,
+    "sprint-a": 137,
+    "sprint-b": 56
+   }
+  },
+  {
+   "from": 25,
+   "tolerance_mm": 3,
+   "meshes": {
+    "HUM_F_ARM_MoshPitBoots_Body": {
+     "triangles": 5790,
+     "vertices": 6244,
+     "surface_mm": [
+      0.43,
+      2.31,
+      3.45
+     ],
+     "texture_mm": [
+      0.13,
+      1.69,
+      572.59
+     ],
+     "posed_mm": {
+      "walk-a": [
+       2.31,
+       3.45
+      ],
+      "walk-b": [
+       2.35,
+       3.45
+      ],
+      "sprint-a": [
+       2.48,
+       4.24
+      ],
+      "sprint-b": [
+       2.37,
+       3.49
+      ]
+     },
+     "pixels_99": 0.37,
+     "bones": 6
+    }
+   },
+   "triangles": 5790,
+   "come_through": {
+    "rest": 4,
+    "walk-a": 7,
+    "walk-b": 15,
+    "sprint-a": 4,
+    "sprint-b": 9
+   },
+   "skin_crossings": {
+    "rest": 0,
+    "walk-a": 0,
+    "walk-b": 0,
+    "sprint-a": 43,
+    "sprint-b": 21
+   },
+   "skin_crossings_close_up_mesh": {
+    "rest": 0,
+    "walk-a": 0,
+    "walk-b": 0,
+    "sprint-a": 137,
+    "sprint-b": 56
+   }
+  }
+ ],
+ "skin_crossings_close_up": {
+  "rest": 0,
+  "walk-a": 0,
+  "walk-b": 0,
+  "sprint-a": 137,
+  "sprint-b": 56
+ },
+ "patch_spots": {
+  "rest": 14478,
+  "walk-a": 14437,
+  "walk-b": 14369,
+  "sprint-a": 14446,
+  "sprint-b": 14437
+ }
+}

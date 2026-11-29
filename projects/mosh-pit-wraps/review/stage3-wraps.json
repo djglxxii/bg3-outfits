@@ -1,0 +1,58 @@
+{
+ "flat_mm": {
+  "thigh band, her left": 529.2,
+  "thigh band, her right": 571.3,
+  "crossed wrap, her right thigh, turn 1": 517.9,
+  "crossed wrap, her right thigh, turn 2": 496.2,
+  "forearm strap, her right": 269.5,
+  "forearm strap's buckle": 27.0,
+  "arm wrap strip, dark": 1335.5,
+  "arm wrap strip, light": 1205.0,
+  "bracelet at 0.60": 191.2,
+  "bracelet at 0.68": 176.6,
+  "bracelet at 0.76": 163.2,
+  "bracelet at 0.84": 152.6,
+  "bracelet at 0.92": 145.4
+ },
+ "crossed_wrap": {
+  "turns_mm": [
+   505.9,
+   484.2
+  ],
+  "they_meet_behind_at_deg": 200.6
+ },
+ "arm_wrap": {
+  "turns_each": 5.7,
+  "stripe_mm": 20.0,
+  "covers_mm": 227.8
+ },
+ "bangle_inner_diameter_mm": [
+  71.2,
+  72.7,
+  63.7,
+  59.1,
+  54.2
+ ],
+ "self_crossings": {},
+ "crossing_pairs": {
+  "MP_ArmWrapDark x MP_ArmWrapLight": 31
+ },
+ "cut_into_the_skin": {},
+ "smooth_ring_moved_out_mm_at_most": {
+  "thigh, her left": 1.87,
+  "thigh, her right": 1.94,
+  "arm, her right": 1.19,
+  "arm, her left": 1.69
+ },
+ "tris": {
+  "MP_ThighTapes": 3332,
+  "MP_CrossWrap": 3068,
+  "MP_ArmStrap": 880,
+  "MP_ArmBuckle": 1488,
+  "MP_ArmWrapDark": 4024,
+  "MP_ArmWrapLight": 3628,
+  "MP_Bracelets": 2564,
+  "MP_Bangles": 4480
+ },
+ "seconds": 4.8
+}

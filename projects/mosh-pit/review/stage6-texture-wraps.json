@@ -1,0 +1,232 @@
+{
+ "item": "wraps",
+ "size": 4096,
+ "texels": 5893592,
+ "fill": 0.351,
+ "clear_block": [
+  2816,
+  3936
+ ],
+ "cast": 0.12,
+ "wear": 1.0,
+ "swatches": {
+  "denim": {
+   "file": "reference/game/mosh-pit/refpack/out/swatch-denim.png",
+   "tile_mm": 200.0
+  },
+  "leather": {
+   "file": "reference/game/mosh-pit/refpack/out/swatch-leather.png",
+   "tile_mm": 200.0
+  },
+  "knit": {
+   "file": "reference/game/mosh-pit/refpack/out/swatch-knit.png",
+   "tile_mm": 200.0
+  },
+  "cotton": {
+   "file": "reference/game/mosh-pit/refpack/out/swatch-cotton.png",
+   "tile_mm": 150.0
+  }
+ },
+ "painted_wear": {},
+ "emblem_art": {},
+ "colours": {
+  "Cloth_Secondary": [
+   0.0807,
+   0.0847,
+   0.082
+  ],
+  "Cloth_Tertiary": [
+   0.8596,
+   0.786,
+   0.683
+  ],
+  "Leather_Primary": [
+   0.0813,
+   0.0854,
+   0.0827
+  ],
+  "Metal_Primary": [
+   0.8294,
+   0.7258,
+   0.6369
+  ],
+  "Metal_Secondary": [
+   0.8809,
+   0.5968,
+   0.2273
+  ]
+ },
+ "solved": {
+  "Cloth_Secondary": {
+   "sets": "darkstrip",
+   "target_linear": [
+    0.0216,
+    0.0227,
+    0.022
+   ],
+   "mean_tone": 0.268,
+   "texels": 829663,
+   "over_1": false
+  },
+  "Cloth_Tertiary": {
+   "sets": "cotton",
+   "target_linear": [
+    0.6469,
+    0.5915,
+    0.514
+   ],
+   "mean_tone": 0.785,
+   "texels": 2554651,
+   "over_1": false
+  },
+  "Leather_Primary": {
+   "sets": "leather",
+   "target_linear": [
+    0.0216,
+    0.0227,
+    0.022
+   ],
+   "mean_tone": 0.276,
+   "texels": 2397972,
+   "over_1": false
+  },
+  "Metal_Primary": {
+   "sets": "steel",
+   "target_linear": [
+    0.56,
+    0.49,
+    0.43
+   ],
+   "mean_tone": 0.701,
+   "texels": 13499,
+   "over_1": false
+  },
+  "Metal_Secondary": {
+   "sets": "brass",
+   "target_linear": [
+    0.62,
+    0.42,
+    0.16
+   ],
+   "mean_tone": 0.704,
+   "texels": 97807,
+   "over_1": false
+  }
+ },
+ "tone_over_1_share": {
+  "brass": 0.0,
+  "cotton": 0.0043,
+  "darkstrip": 0.0083,
+  "leather": 0.0077,
+  "steel": 0.0
+ },
+ "height_steps": 461,
+ "lines": {
+  "MP_ArmStrap": {
+   "edges": 4,
+   "length_m": 0.64
+  },
+  "MP_ArmWrapDark": {
+   "edges": 8,
+   "length_m": 2.9
+  },
+  "MP_ArmWrapLight": {
+   "edges": 8,
+   "length_m": 2.76
+  },
+  "MP_Bracelets": {
+   "edges": 40,
+   "length_m": 2.04
+  },
+  "MP_CrossWrap": {
+   "edges": 16,
+   "length_m": 2.26
+  },
+  "MP_ThighTapes": {
+   "edges": 16,
+   "length_m": 2.37
+  }
+ },
+ "cards": {
+  "MP_Fringe": null,
+  "MP_TopThreads": null
+ },
+ "materials": {
+  "brass": {
+   "texels": 97807,
+   "tone": [
+    0.578,
+    0.707,
+    0.804
+   ],
+   "rough": [
+    0.34,
+    0.423,
+    0.535
+   ],
+   "tilt_deg": 0.45,
+   "tilt_p99": 3.2
+  },
+  "cotton": {
+   "texels": 2554651,
+   "tone": [
+    0.499,
+    0.784,
+    0.927
+   ],
+   "rough": [
+    0.843,
+    0.909,
+    0.97
+   ],
+   "tilt_deg": 3.94,
+   "tilt_p99": 8.4
+  },
+  "darkstrip": {
+   "texels": 829663,
+   "tone": [
+    0.132,
+    0.225,
+    0.555
+   ],
+   "rough": [
+    0.687,
+    0.76,
+    0.856
+   ],
+   "tilt_deg": 3.19,
+   "tilt_p99": 11.1
+  },
+  "leather": {
+   "texels": 2397972,
+   "tone": [
+    0.137,
+    0.233,
+    0.566
+   ],
+   "rough": [
+    0.523,
+    0.593,
+    0.654
+   ],
+   "tilt_deg": 4.65,
+   "tilt_p99": 23.0
+  },
+  "steel": {
+   "texels": 13499,
+   "tone": [
+    0.432,
+    0.694,
+    0.804
+   ],
+   "rough": [
+    0.38,
+    0.472,
+    0.719
+   ],
+   "tilt_deg": 0.43,
+   "tilt_p99": 3.0
+  }
+ },
+ "seconds": 36
+}

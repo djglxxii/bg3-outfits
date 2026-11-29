@@ -1,5 +1,10 @@
 # Close-fitting cloth: what a second skin should follow
 
+**Check first that the garment is one of these.** Most clothing hangs: it is held by what it rests on and is
+taut across hollows, and laying it on the skin is a fault (the user, 2026-11-29: "some outfits yes the material
+can be skin tight, like the leotard. but most clothing will hang"). A crop top, shorts, a tee or a skirt goes by
+`modelling.md`, "First: what object is it?", part 3. A glove is one of the tight ones.
+
 For garments that lie on the skin with nothing between: leotards, bodysuits, leggings, swimwear, tight
 tops, briefs. A loose garment hides the body. A close one shows every decision about which of the body's
 forms it follows, so this guide goes stage by stage through what to follow, what to smooth away and how the

@@ -1,0 +1,10 @@
+{
+ "boot_buckles_rigid_parts": 16,
+ "bound": {
+  "MP_BootUpper": "MP_BootUpper: 15680 verts, influences {1: 10162, 2: 4514, 3: 1004}, Knee_L 0.33, Knee_R 0.33, Ankle_R 0.10, Ankle_L 0.10, Toes_L 0.07, Toes_R 0.07",
+  "MP_BootSole": "MP_BootSole: 1146 verts, influences {1: 1028, 2: 118}, Toes_L 0.27, Toes_R 0.27, Ankle_R 0.23, Ankle_L 0.23",
+  "MP_BootStraps": "MP_BootStraps: 5928 verts, influences {1: 4278, 2: 1322, 3: 328}, Knee_R 0.47, Knee_L 0.47, Ankle_L 0.03, Ankle_R 0.03, Toes_L 0.00, Toes_R 0.00",
+  "MP_BootBuckles": "MP_BootBuckles: 5968 verts, influences {1: 4476, 2: 1492}, Knee_R 0.46, Knee_L 0.46, Ankle_L 0.04, Ankle_R 0.04"
+ },
+ "seconds": 0.2
+}

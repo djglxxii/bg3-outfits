@@ -36,6 +36,8 @@ from mathutils import Vector
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / ".claude/skills/bg3-outfit-blender/scripts"))
 import meshlib as ml  # noqa: E402
+sys.path.insert(0, str(ROOT / "tools"))
+import mp_objlib as ob  # noqa: E402
 
 ARGS = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
 SAVE = "--save" in ARGS
@@ -145,14 +147,27 @@ def uv_at(x_mm, h_cm, view):
     return u, v_at_z(u, h_cm)
 
 
-def uv_near(p, u, v):
-    """(u, v) of the shell's point nearest to p, starting the search at (u, v)."""
-    for _ in range(8):
+def uv_near(p, u, v, true=False):
+    """(u, v) of the shell's point nearest to p, starting the search at (u, v). u is mm round the WAIST edge, so a
+    unit of u is more or less than a millimetre elsewhere (across the seat 14 units span 108 mm). true=True scales
+    each step by the surface's own length per unit and lands on the point (within 3 mm on the seat's curve). Without
+    it a step takes a unit for a millimetre: that is how the front's pieces were placed and approved (their rips'
+    outlines up to 12 mm off a true oval), so the front keeps it; on the back it left a rip's outline 44 mm off and
+    its frame folded (2026-11-29)."""
+    if not true:
+        for _ in range(8):
+            q = S(u, v)
+            eu = (S(u + 3, v) - S(u - 3, v)).normalized()
+            ev = (S(u, v + 3) - S(u, v - 3)).normalized()
+            u += (p - q).dot(eu) / MM
+            v += (p - q).dot(ev) / MM
+        return u, v
+    for _ in range(12):
         q = S(u, v)
-        eu = (S(u + 3, v) - S(u - 3, v)).normalized()
-        ev = (S(u, v + 3) - S(u, v - 3)).normalized()
-        u += (p - q).dot(eu) / MM
-        v += (p - q).dot(ev) / MM
+        su = (S(u + 1.5, v) - S(u - 1.5, v)) / 3.0                 # m per unit of u
+        sv = (S(u, v + 1.5) - S(u, v - 1.5)) / 3.0
+        u += (p - q).dot(su) / max(su.length_squared, 1e-12)
+        v += (p - q).dot(sv) / max(sv.length_squared, 1e-12)
     return u, v
 
 
@@ -220,8 +235,10 @@ def resample(poly, n):
 made, tris = {}, {}
 
 
-def finish(name, part, sharp=None):
+def finish(name, part, sharp=50):
+    ob.weld(part)                                               # faces built corner by corner: join them (mp_objlib.weld)
     ml.tidy(part)
+    sharp = None if name == "MP_Cutoffs" else sharp            # the shell is one smooth cloth; raised pieces keep their edges
     obj, n = ml.make_object(name, part, "MP_Top", "MP_Top", tag_attr="MP_Region", sharp_angle=sharp)
     made[name], tris[name] = part, n
 
@@ -246,8 +263,11 @@ AX = G["pelvis_axis"](1.10)
 def shell_r(phi, z):
     """Distance from the pelvis's axis to the shorts at azimuth phi (0 front, her left positive) and height z."""
     d = Vector((math.sin(phi), math.cos(phi), 0.0))
-    hit = SHELL_BVH.ray_cast(Vector((0.0, AX.y, z)) + d * 0.5, -d, 0.6)       # from outside in: the outer face
-    return (0.5 - hit[3]) if hit[0] is not None else None
+    for drop in (0.0, 0.004, 0.008, 0.012, 0.02):                             # just over the waist edge: read a little lower
+        hit = SHELL_BVH.ray_cast(Vector((0.0, AX.y, z - drop)) + d * 0.5, -d, 0.6)   # from outside in: the outer face
+        if hit[0] is not None:
+            return 0.5 - hit[3]
+    raise RuntimeError(f"no shorts at azimuth {math.degrees(phi):.0f}, z {z:.3f}")
 
 
 NST = 168
@@ -255,7 +275,7 @@ PHI = [math.tau * i / NST for i in range(NST)]
 st_top, st_bot, st_dir = [], [], []
 for phi in PHI:
     d = Vector((math.sin(phi), math.cos(phi), 0.0))
-    z = 1.13
+    z = 1.10
     for _ in range(8):                                                        # the belt's plane meets the shorts
         r = shell_r(phi, z)
         y = AX.y + d.y * r
@@ -298,10 +318,134 @@ def B(s_mm, t, h):
     return top.lerp(bot, t) + d * (h * MM)
 
 
+# ---- the belt is made first, flat, as the separate thing it is; then it is put on -------------------------------
+# The user, 2026-11-29: "could you build the belt as a separate item first (separate as not on top of the shorts)
+# based on what you measured the length to be, and then map it onto/into the shorts afterwards? ... In real life the
+# belt is a separate thing that is then worn. it's not integrated into the shorts to begin with."
+# So: a strap in its own flat space, x along its length from the buckle's bar, y across it, z its thickness. Its
+# length is the path round the shorts (LB, measured above) plus the tail that passes the buckle. Wearing it is one
+# rule, wear(): x goes round the path, y across the band, z outward; past one full turn the strap lies over its own
+# start, which is the tail.
+TAIL, TIP = 118.0, 26.0                                                      # mm past the buckle [pack: the tip 11-12 cm out]
+STRAP = LB + TAIL
+half_w = lambda x: (BELT_W / 2) * (1.0 if x < STRAP - TIP else math.sqrt(max(0.0, 1 - ((x - (STRAP - TIP)) / TIP) ** 2)))
+xs = list(np.arange(0.0, STRAP - TIP, 5.0)) + list(np.linspace(STRAP - TIP, STRAP - 0.4, 9))
+ease = lambda k: 0.8 if k in (0, 4) else 0.0                                 # eased edges
+flat_top = [[Vector((x, (k / 2 - 1) * half_w(x), BELT_T - ease(k))) * MM for k in range(5)] for x in xs]
+flat_bot = [[Vector((x, (k / 2 - 1) * half_w(x), 0.0)) * MM for k in range(5)] for x in xs]
+belt_flat = slab(flat_top, flat_bot, 30, 31)
+
+BK_W, BK_H, BK_BAR, BK_T = 66.0, 51.0, 7.0, 4.0                              # the buckle [pack: 6.6 x 5.1 cm]
+buckle_flat = ml.Part()
+ZB = 2 * BELT_T + 1.0                                                        # it sits over two layers of strap
+
+
+def rect_loop(hw, hh, n=6):
+    pts = []
+    for (x0, y0), (x1, y1) in (((-hw, -hh), (hw, -hh)), ((hw, -hh), (hw, hh)), ((hw, hh), (-hw, hh)), ((-hw, hh), (-hw, -hh))):
+        pts += [(x0 + (x1 - x0) * i / n, y0 + (y1 - y0) * i / n) for i in range(n)]
+    return pts
+
+
+# The buckle, remodelled 2026-11-29 (the user: "it looks too perfect as it is now"). The first was an exact rectangle of
+# flat bars with sharp edges and a flat prong. The source's is cast metal: a frame of one thick rounded bar bent
+# into a rectangle with round corners, knocked about, and a round prong that tapers to its tip and rests on the far
+# bar. So: a bar of oval section swept round a rounded rectangle, dented a little all over, and a tapered rod.
+BK_R, BK_SEC, BK_N = 9.0, 10, 72                                             # corner radius of the bar's centre line, mm; section sides; stations [mine]
+BK_DENT = 0.45                                                               # dents, mm either way [mine]
+_hw, _hh, _a, _b = BK_W / 2 - BK_BAR / 2, BK_H / 2 - BK_BAR / 2, BK_BAR / 2, (BK_T + 1.2) / 2
+
+
+def _frame_line(n):
+    """n points evenly round the bar's centre line (a rectangle with round corners), with the outward direction."""
+    segs = []
+    for cx, cy, a0 in ((_hw - BK_R, _hh - BK_R, 0.0), (-_hw + BK_R, _hh - BK_R, 90.0), (-_hw + BK_R, -_hh + BK_R, 180.0), (_hw - BK_R, -_hh + BK_R, 270.0)):
+        for k in range(13):
+            t = math.radians(a0 + 90.0 * k / 12)
+            segs.append((cx + BK_R * math.cos(t), cy + BK_R * math.sin(t)))
+    pts = np.array(segs + [segs[0]])
+    d = np.concatenate([[0.0], np.cumsum(np.hypot(*np.diff(pts, axis=0).T))])
+    t = np.linspace(0, d[-1], n, endpoint=False)
+    xy = np.stack([np.interp(t, d, pts[:, 0]), np.interp(t, d, pts[:, 1])], 1)
+    tan = np.roll(xy, -1, 0) - np.roll(xy, 1, 0)
+    tan /= np.linalg.norm(tan, axis=1, keepdims=True)
+    return xy, np.stack([tan[:, 1], -tan[:, 0]], 1)
+
+
+_rng = np.random.default_rng(33)
+
+
+def _smooth_noise(n, m, passes=3):
+    a_ = _rng.standard_normal((n, m))
+    for _ in range(passes):
+        a_ = (a_ + np.roll(a_, 1, 0) + np.roll(a_, -1, 0) + np.roll(a_, 1, 1) + np.roll(a_, -1, 1)) / 5
+    return a_ / max(float(np.abs(a_).max()), 1e-9)
+
+
+_xy, _out = _frame_line(BK_N)
+_dent = _smooth_noise(BK_N, BK_SEC) * BK_DENT
+_wob = _smooth_noise(BK_N, 1, 6)[:, 0] * 0.5                                 # the frame is not quite flat either
+ZC = ZB + _b
+rings = []
+for i in range(BK_N):
+    ring = []
+    for k in range(BK_SEC):
+        t = math.tau * k / BK_SEC
+        r_a, r_b = _a * math.cos(t), _b * math.sin(t)
+        grow = 1 + _dent[i, k] / max(math.hypot(r_a, r_b), 1e-6)
+        ring.append(Vector((_xy[i, 0] + _out[i, 0] * r_a * grow, _xy[i, 1] + _out[i, 1] * r_a * grow, ZC + _wob[i] + r_b * grow)) * MM)
+    rings.append(ring)
+for i in range(BK_N):
+    j = (i + 1) % BK_N
+    for k in range(BK_SEC):
+        m = (k + 1) % BK_SEC
+        mid = (rings[i][k] + rings[j][m]) / 2
+        quad(buckle_flat, [rings[i][k], rings[j][k], rings[j][m], rings[i][m]], mid - Vector((_xy[i, 0], _xy[i, 1], ZC)) * MM, 33)
+# the prong: a round rod from over the near bar, down toward the strap, up onto the far bar, thinner to its tip
+PR_N, PR_SEC = 14, 8
+pr = []
+for i in range(PR_N + 1):
+    f = i / PR_N
+    x = -_hw - 1.0 + (2 * _hw + 3.0) * f
+    rad = 2.5 - 1.2 * f
+    z = ZB + 2 * _b + BK_DENT + rad + 0.5 - 2.6 * math.sin(math.pi * min(1.0, f / 0.85)) ** 2 * (1 - f)   # clear of both bars
+    pr.append([Vector((x, 0.6 * math.sin(3.0 * f) + rad * math.cos(math.tau * k / PR_SEC), z + rad * math.sin(math.tau * k / PR_SEC))) * MM for k in range(PR_SEC)])
+for i in range(PR_N):
+    for k in range(PR_SEC):
+        m = (k + 1) % PR_SEC
+        c = sum(pr[i], Vector()) / PR_SEC
+        quad(buckle_flat, [pr[i][k], pr[i + 1][k], pr[i + 1][m], pr[i][m]], (pr[i][k] + pr[i][m]) / 2 - c, 34)
+for ring, want in ((pr[0], Vector((-1, 0, 0))), (pr[-1], Vector((1, 0, 0)))):   # its two ends
+    c = sum(ring, Vector()) / PR_SEC
+    for k in range(PR_SEC):
+        quad(buckle_flat, [c, ring[k], ring[(k + 1) % PR_SEC]], want, 34)
+report["buckle"] = dict(size_mm=[BK_W, BK_H], bar_mm=[BK_BAR, round(2 * _b, 1)], corner_radius_mm=BK_R, dent_mm=BK_DENT,
+                        prong_mm=[5.0, 2.6])
+
+
+def wear(q):
+    """Where a point of the flat belt or buckle is when worn."""
+    x, y, z = q.x / MM, q.y / MM, q.z / MM
+    lift = (BELT_T + 0.4) * ss(LB - 40.0, LB - 8.0, x)                        # the tail rises over the strap's start
+    return B(x, 0.5 + y / BELT_W, IN + z + lift)
+
+
+def worn(part):
+    out = ml.Part()
+    out.add([wear(v) for v in part.verts], part.faces, part.tags)
+    return out
+
+
+# the flat pieces, kept to look at (collection MP_Flat, laid on the floor in front of her; never exported)
+if "MP_Flat" not in bpy.data.collections:
+    bpy.context.scene.collection.children.link(bpy.data.collections.new("MP_Flat"))
+for name, part in (("MP_BeltFlat", belt_flat), ("MP_BuckleFlat", buckle_flat)):
+    laid = ml.Part()
+    laid.add([Vector((v.x - STRAP * MM / 2, v.y + 0.6, v.z)) for v in part.verts], part.faces, part.tags)
+    ml.make_object(name, laid, "MP_Flat", "MP_Top", tag_attr="MP_Region", sharp_angle=50)
+finish("MP_Belt", worn(belt_flat), sharp=50)
+finish("MP_Buckle", worn(buckle_flat), sharp=40)
 nb = int(round(LB / 5.0))
-belt_top = [[B(i * LB / nb, k / 4, OUT - (0.8 if k in (0, 4) else 0.0)) for k in range(5)] for i in range(nb)]
-belt_bot = [[B(i * LB / nb, k / 4, IN) for k in range(5)] for i in range(nb)]
-finish("MP_Belt", slab(belt_top, belt_bot, 30, 31, closed=True, walls="01"), sharp=50)
 _t = np.array([B(i * LB / nb, 0, OUT) for i in range(nb)])
 _b = np.array([B(i * LB / nb, 1, OUT) for i in range(nb)])
 _w = np.linalg.norm(_t - _b, axis=1) / MM
@@ -310,33 +454,19 @@ for _n, _e in (("top", _t), ("bottom", _b)):
     _A = np.column_stack([np.ones(len(_e)), _e[:, 0], _e[:, 1]])
     _c, *_ = np.linalg.lstsq(_A, _e[:, 2], rcond=None)
     _res[_n] = round(float(np.abs(_A @ _c - _e[:, 2]).max() / MM), 2)
-report["belt"] = dict(length_mm=round(LB, 1), width_mm=[round(float(_w.min()), 2), round(float(_w.max()), 2)],
+report["belt"] = dict(strap_mm=dict(length=round(STRAP, 1), round_the_shorts=round(LB, 1), tail=TAIL, width=BELT_W, thick=BELT_T),
+                      worn_width_mm=[round(float(_w.min()), 2), round(float(_w.max()), 2)],
                       edge_off_its_plane_mm=_res, stands_off_cloth_mm=[BELT_GAP, round(IN, 2)],
                       top_cm=dict(front=round((_t[0][2] + H0) * 100, 1), back=round((_t[nb // 2][2] + H0) * 100, 1)))
 
-# ---- the buckle: a flat frame on the belt at the centre front --------------------------------------------------
-BK_W, BK_H, BK_BAR, BK_T = 66.0, 51.0, 7.0, 4.0                              # [pack: 6.6 x 5.1 cm]
-tb = lambda mm: 0.5 + mm / BELT_W                                             # mm from the belt's centre line to t
-buckle = ml.Part()
-for (sa, sb, va, vb) in ((-BK_W / 2, BK_W / 2, -BK_H / 2, -BK_H / 2 + BK_BAR),
-                         (-BK_W / 2, BK_W / 2, BK_H / 2 - BK_BAR, BK_H / 2),
-                         (-BK_W / 2, -BK_W / 2 + BK_BAR, -BK_H / 2 + BK_BAR, BK_H / 2 - BK_BAR),
-                         (BK_W / 2 - BK_BAR, BK_W / 2, -BK_H / 2 + BK_BAR, BK_H / 2 - BK_BAR)):
-    nu, nv = max(1, int(round((sb - sa) / 6))), max(1, int(round((vb - va) / 6)))
-    top_ = [[B(sa + (sb - sa) * i / nu, tb(va + (vb - va) * k / nv), OUT + 0.6 + BK_T) for k in range(nv + 1)] for i in range(nu + 1)]
-    bot_ = [[B(sa + (sb - sa) * i / nu, tb(va + (vb - va) * k / nv), OUT + 0.6) for k in range(nv + 1)] for i in range(nu + 1)]
-    buckle.extend(slab(top_, bot_, 33, 33))
-top_ = [[B(-BK_W / 2 + 2 + (BK_W - 4) * i / 10, tb(-1.5 + 3 * k), OUT + 0.6 + BK_T + 2.0) for k in range(2)] for i in range(11)]
-bot_ = [[B(-BK_W / 2 + 2 + (BK_W - 4) * i / 10, tb(-1.5 + 3 * k), OUT + 0.6 + BK_T + 0.4) for k in range(2)] for i in range(11)]
-buckle.extend(slab(top_, bot_, 34, 34))                                       # the prong, clear over the side bars
-finish("MP_Buckle", buckle, sharp=40)
-
 # ---- belt loops: short straps over the belt, sewn to the shorts above and below it ------------------------------
 LOOP_W, LOOP_T, LOOP_PAST = 13.0, 1.8, 6.0                                   # [pack: 1.3 cm wide; 1.8 thick, mine]
+LOOP_UP = BELT_DROP - 2.0                                                     # above the belt: it ends on the band, under its edge
 side_s = float(ARC[NST // 4])                                                 # the belt's side, her left
-LOOPS_S = [-80.0, 80.0, side_s - 25, -(side_s - 25), LB / 2, LB / 2 - 123, LB / 2 + 123]   # seven, as the pack shows
+LOOPS_S = [-80.0, 80.0, side_s + 18, -(side_s + 18), LB / 2, LB / 2 - 123, LB / 2 + 123]   # seven; the side ones just behind the side seam, clear of the coin pocket
 loops = ml.Part()
 for s0 in LOOPS_S:
+    over_tail = (BELT_T + 0.4) if 0 < s0 < TAIL else 0.0                     # her left front loop holds the tail too
     cols_t, cols_b = [], []
     for i in range(3):
         sx = s0 - LOOP_W / 2 + LOOP_W * i / 2
@@ -344,24 +474,80 @@ for s0 in LOOPS_S:
         down = (bot_e - top_e).normalized()
         dvec = (B(sx, 0, 1) - top_e).normalized()                             # outward
         pts = []
-        for k, t in enumerate(np.linspace(-LOOP_PAST / BELT_W, 1 + LOOP_PAST / BELT_W, 13)):
-            over = min(ss(-LOOP_PAST / BELT_W, -0.5 / BELT_W, t), 1 - ss(1 + 0.5 / BELT_W, 1 + LOOP_PAST / BELT_W, t))
+        for k, t in enumerate(np.linspace(-LOOP_UP / BELT_W, 1 + LOOP_PAST / BELT_W, 13)):
+            over = min(ss(-LOOP_UP / BELT_W, -0.5 / BELT_W, t), 1 - ss(1 + 0.5 / BELT_W, 1 + LOOP_PAST / BELT_W, t))
             base = top_e + down * (t * BELT_W * MM)
-            if over < 1:                                                      # past the belt: down onto the cloth
-                phi = math.atan2(base.x, base.y - AX.y)
-                r = shell_r(phi, base.z)
-                on_cloth = Vector((math.sin(phi) * r, AX.y + math.cos(phi) * r, base.z)) + dvec * (0.3 * MM)
-                over_belt = base + dvec * ((OUT + 0.5) * MM)
-                base = on_cloth.lerp(over_belt, over)
-            else:
-                base = base + dvec * ((OUT + 0.5) * MM)
-            pts.append((base, dvec))
+            phi = math.atan2(base.x, base.y - AX.y)
+            r = shell_r(phi, base.z)
+            on_cloth = Vector((math.sin(phi) * r, AX.y + math.cos(phi) * r, base.z)) + dvec * (1.0 * MM)
+            over_belt = base + dvec * ((OUT + over_tail + 0.5) * MM)
+            pts.append((on_cloth.lerp(over_belt, over), dvec))
         cols_t.append([q + n * (LOOP_T * MM) for q, n in pts])
-        cols_b.append([q - n * (0.2 * MM) for q, n in pts])
+        cols_b.append([q - n * (0.1 * MM) for q, n in pts])
     loops.extend(slab(cols_t, cols_b, 20, 20))
 finish("MP_Loops", loops)
 
 # ---- the back: yoke seam and patch pockets ---------------------------------------------------------------------
+# A rip in each back pocket, a real hole like the front ones (the user, 2026-11-29: "make the back-pocket rips cut as
+# real holes like the front ones"). They are not in the source picture: the wear painting put one in the middle of
+# each pocket, and the user kept them. Per side: (x_inner, x_outer, h_low, h_high), mm and cm, in the back view
+# [mine, after the painting]. The hole goes through the pocket patch and the shell onto a cotton backing.
+BACK_RIPS = {1: [(82, 134, 100.5, 102.1)], -1: [(86, 130, 100.8, 102.0)]}
+
+
+def rip_frame(sgn, xi, xo, hl, hh, view):
+    """A rip's place on the shell: (u, v) of its centre, the centre, the normal, level and up-the-cloth directions,
+    and its half sizes in mm."""
+    uc, vcn = uv_at(sgn * (xi + xo) / 2, (hl + hh) / 2, view)
+    centre, nrm = S(uc, vcn), N(uc, vcn)
+    ez = (Vector((0, 0, 1)) - nrm * nrm.z).normalized()
+    ex = ez.cross(nrm).normalized()
+    return uc, vcn, centre, nrm, ex, ez, (xo - xi) / 2, (hh - hl) * 10 / 2
+
+
+def back_depth(centre):
+    """How far behind the denim a back rip's backing can lie, mm: the seat is close to the skin, so the room is what
+    is there less 0.8 mm, and never more than BAG_IN."""
+    hit = bvh.find_nearest(centre)
+    return max(0.9, min(4.0, (centre - hit[0]).length / MM - 0.8))
+
+
+def tear(part, g, off, tag, wall_tag, frame, grow=1.12, seed=11):
+    """Open a patch laid on the shell (grid g of (u, v), its face off(i, k) mm out) over a rip: the grid cells over
+    the rip are taken out and a frame joins their edge to the hole's, a little larger than the shell's own hole, its
+    edge turned in to the shell."""
+    uc, vcn, centre, nrm, ex, ez, ru, rv = frame
+    inside = lambda q: ((q - centre).dot(ex) / (ru * grow * MM + 5 * MM)) ** 2 + ((q - centre).dot(ez) / (rv * grow * MM + 4 * MM)) ** 2 < 1
+    hit = [(i, k) for i, row in enumerate(g) for k, (u, v) in enumerate(row) if inside(S(u, v))]
+    i0, i1 = min(i for i, _ in hit) - 1, max(i for i, _ in hit) + 1
+    k0, k1 = min(k for _, k in hit) - 1, max(k for _, k in hit) + 1
+    assert i0 >= 1 and k0 >= 1 and i1 <= len(g) - 2 and k1 <= len(g[0]) - 2, "the rip reaches the patch's edge"
+    top = lambda i, k: P(*g[i][k], off(i, k))
+    key = lambda q: (round(q.x, 6), round(q.y, 6), round(q.z, 6))
+    block = {key(top(i, k)) for i in range(i0, i1 + 1) for k in range(k0, k1 + 1)}
+    keep = [fi for fi, f in enumerate(part.faces) if not all(key(part.verts[v]) in block for v in f)]
+    removed = len(part.faces) - len(keep)
+    part.faces = [part.faces[fi] for fi in keep]
+    part.tags = [part.tags[fi] for fi in keep]
+    per = [(i, k0) for i in range(i0, i1 + 1)] + [(i1, k) for k in range(k0 + 1, k1 + 1)]
+    per += [(i, k1) for i in range(i1 - 1, i0 - 1, -1)] + [(i0, k) for k in range(k1 - 1, k0, -1)]
+    outer = [top(i, k) for i, k in per]
+    n = len(outer)
+    rng_ = np.random.default_rng(seed)
+    jag = grow * (1 + 0.12 * rng_.standard_normal(n))
+    jag = (jag + np.roll(jag, 1) + np.roll(jag, -1)) / 3
+    ang = [math.atan2((q - centre).dot(ez) / rv, (q - centre).dot(ex) / ru) for q in outer]
+    edge_uv = [uv_near(centre + (ex * (ru * j * math.cos(t)) + ez * (rv * j * math.sin(t))) * MM, uc, vcn, True) for t, j in zip(ang, jag)]
+    off_mid = float(np.mean([off(i, k) for i, k in per]))
+    inner = [P(u, v, off_mid) for u, v in edge_uv]
+    lip = [P(u, v, 0.25) for u, v in edge_uv]
+    for a in range(n):
+        b = (a + 1) % n
+        quad(part, [outer[a], outer[b], inner[b], inner[a]], nrm, tag)
+        quad(part, [inner[a], inner[b], lip[b], lip[a]], centre - inner[a], wall_tag)
+    return removed
+
+
 yoke = ml.Part()
 pockets = ml.Part()
 for sgn in (1, -1):                                                           # her left, her right
@@ -371,7 +557,7 @@ for sgn in (1, -1):                                                           # 
     line = [lerp2(a, b, t) for t in np.linspace(0, 1, 41)]
     g = between([(u, v - 4.5) for u, v in line], [(u, v + 4.5) for u, v in line], 2)
     g = [list(r) for r in zip(*g)]                                            # i along the seam, k across it
-    yoke.extend(on_shell(g, lambda i, k: 1.0 if k == 1 else 0.6, 0.3, 16, 17, walls="01"))
+    yoke.extend(on_shell(g, lambda i, k: 1.3 if k == 1 else 0.9, 0.6, 16, 17, walls="01"))
     # a five-sided patch: top edge, two sides, a point [pack: top 105.7 from 4.2 to 15.6 out; corners 97 at 5.5 and
     # 15.8; point 94.8 at 10.8]
     ti, to = uv_at(sgn * 42, 105.7, "back"), uv_at(sgn * 156, 105.7, "back")
@@ -381,7 +567,10 @@ for sgn in (1, -1):                                                           # 
     outer = resample([to, co], 18) + resample([co, pt], 12)[1:]
     g = between(inner, outer, 26)
     gape = lambda i, k: 1.3 + 0.8 * math.sin(math.pi * i / 26) * max(0.0, 1 - k / 6)   # the mouth stands open a little
-    pockets.extend(on_shell(g, gape, 0.3, 18, 19))
+    patch = on_shell(g, lambda i, k: gape(i, k) + 0.3, 0.6, 18, 19)
+    for rip in BACK_RIPS[sgn]:
+        report.setdefault("back_pocket_cells_cut", []).append(tear(patch, g, lambda i, k: gape(i, k) + 0.3, 18, 19, rip_frame(sgn, *rip, "back")))
+    pockets.extend(patch)
     report.setdefault("back_pocket_mm", {})["left" if sgn > 0 else "right"] = dict(
         top_width=round((P(*ti) - P(*to)).length / MM, 1), side=round((P(*ti) - P(*ci)).length / MM, 1),
         point_above_hem=round(hem_v(pt[0]) - pt[1], 1))
@@ -399,18 +588,18 @@ for sgn in (1, -1):
     SCOOP[sgn] = line
     g = between([(u, v - 3.0) for u, v in line], [(u, v + 3.0) for u, v in line], 2)
     g = [list(r) for r in zip(*g)]
-    edges.extend(on_shell(g, lambda i, k: (1.3 if k < 2 else 0.45), 0.3, 10, 11, walls="0"))
+    edges.extend(on_shell(g, lambda i, k: (1.6 if k < 2 else 0.75), 0.6, 10, 11, walls="0"))
 finish("MP_PocketEdges", edges)
-c0, c1 = uv_at(-175, 109.7, "front"), uv_at(-130, 109.7, "front")             # [pack: 13 to 17.5 out, 107 to 109.7]
-c2, c3 = uv_at(-175, 107.0, "front"), uv_at(-130, 107.0, "front")
-finish("MP_CoinPocket", on_shell(between(resample([c0, c2], 4), resample([c1, c3], 4), 6), 1.0, 0.3, 12, 13))
+c0, c1 = uv_at(-172, 109.1, "front"), uv_at(-132, 109.1, "front")             # [pack: 13 to 17.5 out, 107 to 109.7]
+c2, c3 = uv_at(-172, 107.3, "front"), uv_at(-132, 107.3, "front")
+finish("MP_CoinPocket", on_shell(between(resample([c0, c2], 8), resample([c1, c3], 8), 12), 1.4, 0.6, 12, 13))
 f_top, f_end = BELT_DROP + BELT_W + 8, v_at_z(0.0, 99.5)                      # [pack: down to 99.5, 3.5 cm wide]
 u_fly = uv_at(32, 105.0, "front")[0]
 fly_edge = [(u_fly, f_top + (f_end - 30 - f_top) * t) for t in np.linspace(0, 1, 12)]
-fly_edge += [(u_fly * math.cos(t), f_end - 30 + 30 * math.sin(t)) for t in np.linspace(0, math.pi / 2, 9)[1:]]
+fly_edge += [(4 + (u_fly - 4) * math.cos(t), f_end - 30 + 30 * math.sin(t)) for t in np.linspace(0, math.pi / 2, 9)[1:]]
 g = between([(u - 1.5 * np.sign(u_fly), v) for u, v in fly_edge], [(u + 1.5, v) for u, v in fly_edge], 1)
 g = [list(r) for r in zip(*g)]
-finish("MP_Fly", on_shell(g, 0.7, 0.3, 14, 15))
+finish("MP_Fly", on_shell(g, 1.3, 0.8, 14, 15))
 
 # ---- the rips: openings in the front panel, onto the pocket bags ------------------------------------------------
 # Each rip is a real hole: a block of the shell's own cells is taken out and filled by a finer frame whose inner
@@ -426,23 +615,28 @@ threads = ml.Part()
 cut, used = set(), set()
 ROWS_V = lambda c: CUMV[c % C2]
 rng = np.random.default_rng(7)
-for sgn, rips in RIPS.items():
-    for (xi, xo, hl, hh) in rips:
+ALL_RIPS = [(sgn, r, "front") for sgn, rips in RIPS.items() for r in rips] + [(sgn, r, "back") for sgn, rips in BACK_RIPS.items() for r in rips]
+for sgn, (xi, xo, hl, hh), view in ALL_RIPS:
+    if True:
         # the rip is a level oval on the panel: its centre found on the shell, its size true along the cloth
-        uc, vcn = uv_at(sgn * (xi + xo) / 2, (hl + hh) / 2, "front")
+        uc, vcn = uv_at(sgn * (xi + xo) / 2, (hl + hh) / 2, view)
         centre, nrm = S(uc, vcn), N(uc, vcn)
         ez = (Vector((0, 0, 1)) - nrm * nrm.z).normalized()                   # up the cloth
         ex = ez.cross(nrm).normalized()                                       # level along it
         ru, rv = (xo - xi) / 2, (hh - hl) * 10 / 2                            # half sizes, mm
-        ring_uv = [uv_near(centre + (ex * (ru * math.cos(t)) + ez * (rv * math.sin(t))) * MM, uc, vcn)
+        ring_uv = [uv_near(centre + (ex * (ru * math.cos(t)) + ez * (rv * math.sin(t))) * MM, uc, vcn, view == "back")
                    for t in np.linspace(0, math.tau, 24, endpoint=False)]
         u0, u1 = min(q[0] for q in ring_uv), max(q[0] for q in ring_uv)
         v0, v1 = min(q[1] for q in ring_uv), max(q[1] for q in ring_uv)
         ca, cb = frac_col(u0 - 4)[0], frac_col(u1 + 4)[0] + 1                 # the block of shell cells, a margin round
         cols = list(range(ca, cb + 1)) if ca <= cb else list(range(ca, C2)) + list(range(0, cb + 1))
         cm = cols[len(cols) // 2]
-        ra = max(1, int(np.searchsorted(ROWS_V(cm), v0 - 3) - 1))
-        rb = min(NROW - 2, int(np.searchsorted(ROWS_V(cm), v1 + 3)))
+        # rows: v runs down each column on its own, and on the seat a row lies at a different v from column to column,
+        # so the block takes the rows that clear the rip in every one of its columns (2026-11-29: read from the middle
+        # column alone, the back rips' block did not contain the rip and its frame folded)
+        rcols = cols if view == "back" else [cm]                               # the front as it was approved
+        ra = max(1, min(int(np.searchsorted(ROWS_V(c), v0 - 3) - 1) for c in rcols))
+        rb = min(NROW - 2, max(int(np.searchsorted(ROWS_V(c), v1 + 3)) for c in rcols))
         block = {col_ids(c)[r] for c in cols for r in range(ra, rb + 1)}
         if block & used:                                                      # two windows may not share a cell
             report.setdefault("rips_skipped", []).append((sgn, xi, xo, hl, hh))
@@ -460,7 +654,7 @@ for sgn, rips in RIPS.items():
         ang0 = [math.atan2((p - centre).dot(ez) / rv, (p - centre).dot(ex) / ru) for p in outer]
         jag = 1 + 0.14 * rng.standard_normal(nper)
         jag = (jag + np.roll(jag, 1) + np.roll(jag, -1)) / 3
-        rip_uv = [uv_near(centre + (ex * (ru * j * math.cos(t)) + ez * (rv * j * math.sin(t))) * MM, uc, vcn)
+        rip_uv = [uv_near(centre + (ex * (ru * j * math.cos(t)) + ez * (rv * j * math.sin(t))) * MM, uc, vcn, view == "back")
                   for t, j in zip(ang0, jag)]
         inner = [P(u, v) for u, v in rip_uv]
         lip = [P(u, v, -DENIM_T) for u, v in rip_uv]
@@ -477,17 +671,61 @@ for sgn, rips in RIPS.items():
                 shorts.tags.append(tag)
         # loose threads across the opening, just behind the face of the denim
         for t in np.linspace(-0.55, 0.55, 3 if rv > 8 else 1):
-            half = ru * math.sqrt(max(0.05, 1 - t * t)) * 1.04
+            half = ru * math.sqrt(max(0.05, 1 - t * t)) * 0.86
             mid = centre + ez * (rv * t * MM)
-            line = [uv_near(mid + ex * ((-half + 2 * half * i / 10) * MM), uc, vcn) for i in range(11)]
-            top_ = [[P(u, v - 0.6, -0.4), P(u, v + 0.6, -0.4)] for u, v in line]
-            bot_ = [[P(u, v - 0.6, -1.0), P(u, v + 0.6, -1.0)] for u, v in line]
+            line = [uv_near(mid + ex * ((-half + 2 * half * i / 10) * MM), uc, vcn, view == "back") for i in range(11)]
+            td = 1.6 if view == "front" else 0.35 * back_depth(centre)      # the seat has little room behind the denim
+            top_ = [[P(u, v - 0.6, -td), P(u, v + 0.6, -td)] for u, v in line]
+            bot_ = [[P(u, v - 0.6, -td - 0.5), P(u, v + 0.6, -td - 0.5)] for u, v in line]
             threads.extend(slab(top_, bot_, 24, 24, walls="01"))
 keep = [fi for fi in range(len(shorts.faces)) if fi not in cut]
 shorts.faces = [shorts.faces[i] for i in keep]
 shorts.tags = [shorts.tags[i] for i in keep]
 report["shell_faces_cut_for_rips"] = len(cut)
 finish("MP_Cutoffs", shorts)
+# Each face's panel, for the UV stage's seams (tools/uv_mosh_pit.py): 1 front left, 2 back left, 3 back right, 4 front
+# right, cut where real cut-offs are sewn: the centre front and back, the side seams and the inseams. Read from the
+# shell's own columns, so every seam runs along one grid line.
+from mathutils.kdtree import KDTree  # noqa: E402
+
+_key = lambda q: (round(q.x, 6), round(q.y, 6), round(q.z, 6))
+_col = {}
+for c_ in range(C2):
+    for vid in col_ids(c_):
+        _col.setdefault(_key(SV[vid]), ("p", c_))
+for side_ in (1, -1):
+    for row_ in legs[side_]:
+        for j_ in range(NH + 1, len(row_)):
+            _col.setdefault(_key(SV[row_[j_]]), ("s", side_, j_))
+_mid_j = (NH + 1 + len(legs[1][0]) - 1) / 2
+_kd = KDTree(len(_col))
+_keys = list(_col)
+for i_, k_ in enumerate(_keys):
+    _kd.insert(k_, i_)
+_kd.balance()
+
+
+def _panel(found):
+    seam = [f_ for f_ in found if f_[0] == "s"]
+    if seam:                                                     # the inner thigh: front or back of the inseam
+        side_ = seam[0][1]
+        front_ = sum(f_[2] for f_ in seam) / len(seam) > _mid_j
+        return (1 if front_ else 2) if side_ > 0 else (4 if front_ else 3)
+    ang = [math.tau * f_[1] / C2 for f_ in found]
+    c_ = (math.atan2(sum(math.sin(a_) for a_ in ang), sum(math.cos(a_) for a_ in ang)) % math.tau) / math.tau * C2
+    return 1 if c_ < NH / 2 else 2 if c_ < NH else 3 if c_ < NH * 1.5 else 4
+
+
+_me = bpy.data.objects["MP_Cutoffs"].data
+_attr = _me.attributes.new("MP_Panel", "INT", "FACE")
+_vals = []
+for poly in _me.polygons:
+    found = [_col[_key(_me.vertices[v_].co)] for v_ in poly.vertices if _key(_me.vertices[v_].co) in _col]
+    if not found:                                                # a rip's own new faces: the panel of the nearest shell point
+        found = [_col[_keys[_kd.find(poly.center)[1]]]]
+    _vals.append(_panel(found))
+_attr.data.foreach_set("value", _vals)
+report["panel_faces"] = {k_: _vals.count(k_) for k_ in (1, 2, 3, 4)}
 finish("MP_RipThreads", threads)
 
 # ---- pocket bags: a flat pouch hung inside each front panel, from the pocket opening to below the hem ------------
@@ -497,7 +735,7 @@ bags = ml.Part()
 for sgn in (1, -1):
     ui = uv_at(sgn * 100, 100.0, "front")[0]                                  # [pack: 10.5 to 19.5 out]
     uo = sgn * (U_SIDE - 6)
-    nI, nK = 12, 16
+    nI, nK = 20, 30
     grid_f, grid_b = [], []
     for i in range(nI + 1):
         s = i / nI
@@ -525,9 +763,39 @@ for sgn in (1, -1):
             col_b.append(q - n * (BAG_T * MM))
         grid_f.append(col_f)
         grid_b.append(col_b)
+    for _ in range(6):                                                        # the hanging part: even out the steps
+        new_f = [list(c) for c in grid_f]
+        for i in range(1, nI):
+            for k in range(int(0.6 * nK) + 1, nK):
+                new_f[i][k] = (grid_f[i][k] * 2 + grid_f[i - 1][k] + grid_f[i + 1][k] + grid_f[i][k - 1] + grid_f[i][k + 1]) / 6
+        grid_f = new_f
+    for i in range(nI + 1):
+        for k in range(nK + 1):
+            a_, b_ = grid_f[min(i + 1, nI)][k] - grid_f[max(i - 1, 0)][k], grid_f[i][min(k + 1, nK)] - grid_f[i][max(k - 1, 0)]
+            n_ = a_.cross(b_).normalized()
+            if n_.dot(grid_f[i][k] - Vector((0, AX.y, grid_f[i][k].z))) < 0:
+                n_ = -n_
+            grid_b[i][k] = grid_f[i][k] - n_ * (BAG_T * MM)
     bags.extend(slab(grid_f, grid_b, 21, 21))
     back = slab(grid_b, grid_f, 21, 21, walls="")                             # its other face, toward the leg
     bags.extend(back)
+# behind each back rip: a patch of the pocket's cotton lining, as far behind the denim as the seat leaves room (back_depth)
+for sgn, rips in BACK_RIPS.items():
+    for rip in rips:
+        uc, vcn, centre, nrm, ex, ez, ru, rv = rip_frame(sgn, *rip, "back")
+        deep = back_depth(centre)
+        report.setdefault("back_rip_depth_mm", []).append(round(deep, 2))
+        gf, gb = [], []
+        for a in np.linspace(-1, 1, 13):
+            cf, cb = [], []
+            for b in np.linspace(-1, 1, 7):
+                u, v = uv_near(centre + (ex * (a * (ru + 12)) + ez * (b * (rv + 9))) * MM, uc, vcn, True)
+                q = P(u, v, -deep)
+                cf.append(q)
+                cb.append(q - N(u, v) * (0.4 * MM))
+            gf.append(cf)
+            gb.append(cb)
+        bags.extend(slab(gf, gb, 21, 21))
 finish("MP_PocketBags", bags)
 
 # ---- fringe: threads hanging from each cut edge ---------------------------------------------------------------

@@ -1,0 +1,37 @@
+{
+ "let_out_for_the_leg_mm": {
+  "most": 19.0,
+  "rings": 70
+ },
+ "sole_cm": {
+  "length": 28.1,
+  "width": 13.4,
+  "height": 4.6
+ },
+ "closure_strap": {
+  "sewn_at_deg": -82,
+  "buckle_at_deg": 66,
+  "ends_at_deg": 100,
+  "length_mm": 224.3
+ },
+ "strap_flat_mm": [
+  499.8,
+  461.0,
+  422.3,
+  224.3
+ ],
+ "self_crossings": {},
+ "crossing_pairs": {},
+ "upper_cut_by_the_leg": 0,
+ "top_opening_cm": {
+  "across": 13.9,
+  "front_to_back": 16.1
+ },
+ "tris": {
+  "MP_BootUpper": 30968,
+  "MP_BootSole": 2074,
+  "MP_BootStraps": 10112,
+  "MP_BootBuckles": 11904
+ },
+ "seconds": 1.5
+}

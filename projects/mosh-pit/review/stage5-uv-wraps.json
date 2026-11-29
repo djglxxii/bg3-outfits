@@ -1,0 +1,118 @@
+{
+ "size": 4096,
+ "margin_px": 8,
+ "density_relative": {
+  "main": 1.0,
+  "art": 1.5,
+  "trim": 0.8,
+  "metal": 0.6,
+  "threads": 0.7,
+  "inner": 0.4
+ },
+ "pieces": {
+  "MP_Glove": {
+   "still_not_discs": 0,
+   "seam_edges": 79,
+   "uneven_islands": [
+    {
+     "faces": 736,
+     "group": "main",
+     "min": 0.94,
+     "max": 12.37,
+     "area_share_off_0_8_to_1_25": 0.0,
+     "off_faces_centre_mm": [
+      -435,
+      -5,
+      1255
+     ]
+    }
+   ],
+   "islands": 99,
+   "smart_faces": 11577
+  },
+  "MP_ThighTapes": {
+   "still_not_discs": 0,
+   "seam_edges": 598,
+   "islands": 22,
+   "smart_faces": 0
+  },
+  "MP_CrossWrap": {
+   "still_not_discs": 0,
+   "seam_edges": 554,
+   "islands": 22,
+   "smart_faces": 0
+  },
+  "MP_ArmStrap": {
+   "still_not_discs": 0,
+   "seam_edges": 154,
+   "islands": 3,
+   "smart_faces": 0
+  },
+  "MP_ArmBuckle": {
+   "still_not_discs": 1,
+   "seam_edges": 75,
+   "islands": 20,
+   "smart_faces": 640
+  },
+  "MP_ArmWrapDark": {
+   "still_not_discs": 0,
+   "seam_edges": 710,
+   "islands": 20,
+   "smart_faces": 0
+  },
+  "MP_ArmWrapLight": {
+   "still_not_discs": 0,
+   "seam_edges": 644,
+   "islands": 20,
+   "smart_faces": 0
+  },
+  "MP_Bracelets": {
+   "still_not_discs": 0,
+   "seam_edges": 474,
+   "islands": 25,
+   "smart_faces": 0
+  },
+  "MP_Bangles": {
+   "still_not_discs": 5,
+   "seam_edges": 0,
+   "islands": 50,
+   "smart_faces": 2240
+  }
+ },
+ "groups": {
+  "main": {
+   "area_cm2": 2206.3,
+   "texels_per_m": 5119,
+   "face_density_p5": 0.96,
+   "face_density_p95": 1.04
+  },
+  "metal": {
+   "area_cm2": 117.8,
+   "texels_per_m": 3072,
+   "face_density_p5": 0.86,
+   "face_density_p95": 1.12
+  }
+ },
+ "fill_percent": 35.1,
+ "left_overlap_cells": 0,
+ "zero_area_faces": 0,
+ "flipped_faces_left": 0,
+ "flipped_triangles_left": 0,
+ "flipped_right": 0,
+ "loops_outside_0_1": 0,
+ "overlap_pairs": [],
+ "stretched_islands": [
+  {
+   "piece": "MP_Glove",
+   "group": "main",
+   "faces": 736,
+   "centre_mm": [
+    -513,
+    -3,
+    1238
+   ],
+   "min": 0.94,
+   "max": 12.37
+  }
+ ]
+}

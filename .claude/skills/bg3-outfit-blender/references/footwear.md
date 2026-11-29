@@ -1,5 +1,12 @@
 # Footwear: shoes, boots and heels
 
+**A boot is its own object** (`modelling.md`, "First: what object is it?"): build it as a boot, to its own
+measurements (a sole with its outline and tread; an upper as stacked oval rings from four readings by height: half
+width, front, back, where it is widest), standing on the ground, and then let it out smoothly where it would come
+within 6 mm [mine] of the leg. Its straps are made flat and worn round the boot's own outer face, on a plumb axis.
+Say what each strap is for: a band goes round the shaft, a closure strap is sewn on one side and crosses the front
+to a buckle on the other (`tools/create_mosh_pit_boots.py`).
+
 For anything worn on the foot: closed boots and shoes over the masked foot, sneakers, and heels. It adds to the stage
 guides and links the footwear method that already lives in them. Worked examples: Dorothy's boots (a lace-up and a
 pull-on, on platforms), the Aerobics and Y2K sneakers (`shoelib`, overlay panels, drawn ridges), and the Sock Hop Mary

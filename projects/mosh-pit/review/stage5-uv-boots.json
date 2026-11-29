@@ -1,0 +1,118 @@
+{
+ "size": 4096,
+ "margin_px": 8,
+ "density_relative": {
+  "main": 1.0,
+  "art": 1.5,
+  "trim": 0.8,
+  "metal": 0.6,
+  "threads": 0.7,
+  "inner": 0.4
+ },
+ "pieces": {
+  "MP_BootUpper": {
+   "still_not_discs": 0,
+   "seam_edges": 870,
+   "uneven_islands": [
+    {
+     "faces": 542,
+     "group": "main",
+     "min": 0.52,
+     "max": 1.7,
+     "area_share_off_0_8_to_1_25": 0.115,
+     "off_faces_centre_mm": [
+      84,
+      -1,
+      345
+     ]
+    },
+    {
+     "faces": 542,
+     "group": "main",
+     "min": 0.5,
+     "max": 1.71,
+     "area_share_off_0_8_to_1_25": 0.115,
+     "off_faces_centre_mm": [
+      -84,
+      -1,
+      344
+     ]
+    }
+   ],
+   "islands": 12,
+   "smart_faces": 0
+  },
+  "MP_BootSole": {
+   "still_not_discs": 2,
+   "seam_edges": 1152,
+   "islands": 232,
+   "smart_faces": 48
+  },
+  "MP_BootStraps": {
+   "still_not_discs": 0,
+   "seam_edges": 1744,
+   "islands": 24,
+   "smart_faces": 0
+  },
+  "MP_BootBuckles": {
+   "still_not_discs": 8,
+   "seam_edges": 252,
+   "islands": 104,
+   "smart_faces": 5120
+  }
+ },
+ "groups": {
+  "main": {
+   "area_cm2": 5951.7,
+   "texels_per_m": 3675,
+   "face_density_p5": 0.95,
+   "face_density_p95": 1.05
+  },
+  "inner": {
+   "area_cm2": 1175.6,
+   "texels_per_m": 1470,
+   "face_density_p5": 0.99,
+   "face_density_p95": 1.01
+  },
+  "metal": {
+   "area_cm2": 188.1,
+   "texels_per_m": 2205,
+   "face_density_p5": 0.9,
+   "face_density_p95": 1.07
+  }
+ },
+ "fill_percent": 50.0,
+ "left_overlap_cells": 0,
+ "zero_area_faces": 0,
+ "flipped_faces_left": 0,
+ "flipped_triangles_left": 0,
+ "flipped_right": 0,
+ "loops_outside_0_1": 0,
+ "overlap_pairs": [],
+ "stretched_islands": [
+  {
+   "piece": "MP_BootUpper",
+   "group": "main",
+   "faces": 542,
+   "centre_mm": [
+    106,
+    5,
+    367
+   ],
+   "min": 0.52,
+   "max": 1.7
+  },
+  {
+   "piece": "MP_BootUpper",
+   "group": "main",
+   "faces": 542,
+   "centre_mm": [
+    -106,
+    5,
+    367
+   ],
+   "min": 0.5,
+   "max": 1.71
+  }
+ ]
+}

@@ -1,0 +1,355 @@
+{
+ "size": 4096,
+ "margin_px": 8,
+ "density_relative": {
+  "main": 1.0,
+  "art": 1.5,
+  "trim": 0.8,
+  "metal": 0.6,
+  "threads": 0.7,
+  "inner": 0.4
+ },
+ "pieces": {
+  "MP_CropTop": {
+   "still_not_discs": 0,
+   "seam_edges": 773,
+   "uneven_islands": [
+    {
+     "faces": 5911,
+     "group": "main",
+     "min": 0.97,
+     "max": 1.98,
+     "area_share_off_0_8_to_1_25": 0.0,
+     "off_faces_centre_mm": [
+      110,
+      -85,
+      1514
+     ]
+    },
+    {
+     "faces": 4893,
+     "group": "main",
+     "min": 0.84,
+     "max": 1.63,
+     "area_share_off_0_8_to_1_25": 0.003,
+     "off_faces_centre_mm": [
+      -5,
+      117,
+      1427
+     ]
+    }
+   ],
+   "islands": 6,
+   "smart_faces": 0
+  },
+  "MP_TopThreads": {
+   "still_not_discs": 0,
+   "seam_edges": 8,
+   "straightened": [
+    {
+     "region": 44,
+     "rows": 1,
+     "columns": 194,
+     "length_mm": 668,
+     "width_mm": 9.2,
+     "along_ratio": [
+      0.997,
+      0.997
+     ]
+    },
+    {
+     "region": 44,
+     "rows": 1,
+     "columns": 66,
+     "length_mm": 249,
+     "width_mm": 9.1,
+     "along_ratio": [
+      0.962,
+      0.962
+     ]
+    },
+    {
+     "region": 44,
+     "rows": 1,
+     "columns": 101,
+     "length_mm": 406,
+     "width_mm": 9.1,
+     "along_ratio": [
+      0.976,
+      0.976
+     ]
+    },
+    {
+     "region": 44,
+     "rows": 1,
+     "columns": 34,
+     "length_mm": 119,
+     "width_mm": 9.0,
+     "along_ratio": [
+      0.957,
+      0.957
+     ]
+    },
+    {
+     "region": 44,
+     "rows": 1,
+     "columns": 70,
+     "length_mm": 273,
+     "width_mm": 9.0,
+     "along_ratio": [
+      0.981,
+      0.981
+     ]
+    },
+    {
+     "region": 44,
+     "rows": 1,
+     "columns": 110,
+     "length_mm": 345,
+     "width_mm": 8.9,
+     "along_ratio": [
+      0.983,
+      0.983
+     ]
+    },
+    {
+     "region": 44,
+     "rows": 1,
+     "columns": 86,
+     "length_mm": 271,
+     "width_mm": 8.9,
+     "along_ratio": [
+      0.98,
+      0.98
+     ]
+    }
+   ],
+   "uneven_islands": [
+    {
+     "faces": 66,
+     "group": "threads",
+     "min": 0.99,
+     "max": 2.22,
+     "area_share_off_0_8_to_1_25": 0.0,
+     "off_faces_centre_mm": [
+      140,
+      9,
+      1368
+     ]
+    },
+    {
+     "faces": 110,
+     "group": "threads",
+     "min": 0.98,
+     "max": 1.72,
+     "area_share_off_0_8_to_1_25": 0.001,
+     "off_faces_centre_mm": [
+      56,
+      -63,
+      1552
+     ]
+    }
+   ],
+   "islands": 11,
+   "smart_faces": 0
+  },
+  "MP_Emblems": {
+   "still_not_discs": 0,
+   "seam_edges": 410,
+   "islands": 15,
+   "smart_faces": 0
+  },
+  "MP_Belt": {
+   "still_not_discs": 0,
+   "seam_edges": 402,
+   "islands": 12,
+   "smart_faces": 0
+  },
+  "MP_Buckle": {
+   "still_not_discs": 1,
+   "seam_edges": 71,
+   "islands": 15,
+   "smart_faces": 720
+  },
+  "MP_Loops": {
+   "still_not_discs": 0,
+   "seam_edges": 209,
+   "islands": 27,
+   "smart_faces": 0
+  },
+  "MP_Yoke": {
+   "still_not_discs": 0,
+   "seam_edges": 160,
+   "islands": 3,
+   "smart_faces": 0
+  },
+  "MP_BackPockets": {
+   "still_not_discs": 0,
+   "seam_edges": 285,
+   "islands": 13,
+   "smart_faces": 0
+  },
+  "MP_PocketEdges": {
+   "still_not_discs": 0,
+   "seam_edges": 42,
+   "islands": 4,
+   "smart_faces": 0
+  },
+  "MP_CoinPocket": {
+   "still_not_discs": 0,
+   "seam_edges": 44,
+   "islands": 5,
+   "smart_faces": 0
+  },
+  "MP_Fly": {
+   "still_not_discs": 0,
+   "seam_edges": 43,
+   "islands": 4,
+   "smart_faces": 0
+  },
+  "MP_Cutoffs": {
+   "still_not_discs": 0,
+   "seam_edges": 760,
+   "islands": 22,
+   "smart_faces": 0
+  },
+  "MP_RipThreads": {
+   "still_not_discs": 0,
+   "seam_edges": 200,
+   "islands": 30,
+   "smart_faces": 0
+  },
+  "MP_PocketBags": {
+   "still_not_discs": 0,
+   "seam_edges": 486,
+   "islands": 20,
+   "smart_faces": 0
+  },
+  "MP_Fringe": {
+   "still_not_discs": 0,
+   "seam_edges": 2,
+   "straightened": [
+    {
+     "region": 22,
+     "rows": 1,
+     "columns": 77,
+     "length_mm": 619,
+     "width_mm": 19.9,
+     "along_ratio": [
+      1.008,
+      1.008
+     ]
+    },
+    {
+     "region": 22,
+     "rows": 1,
+     "columns": 77,
+     "length_mm": 619,
+     "width_mm": 19.9,
+     "along_ratio": [
+      0.992,
+      0.992
+     ]
+    }
+   ],
+   "islands": 2,
+   "smart_faces": 0
+  }
+ },
+ "groups": {
+  "main": {
+   "area_cm2": 5430.0,
+   "texels_per_m": 3844,
+   "face_density_p5": 0.95,
+   "face_density_p95": 1.04
+  },
+  "inner": {
+   "area_cm2": 277.0,
+   "texels_per_m": 1537,
+   "face_density_p5": 1.0,
+   "face_density_p95": 1.0
+  },
+  "threads": {
+   "area_cm2": 453.9,
+   "texels_per_m": 2691,
+   "face_density_p5": 0.98,
+   "face_density_p95": 1.03
+  },
+  "art": {
+   "area_cm2": 47.4,
+   "texels_per_m": 5766,
+   "face_density_p5": 1.0,
+   "face_density_p95": 1.0
+  },
+  "metal": {
+   "area_cm2": 47.3,
+   "texels_per_m": 2306,
+   "face_density_p5": 0.88,
+   "face_density_p95": 1.09
+  },
+  "trim": {
+   "area_cm2": 152.0,
+   "texels_per_m": 3075,
+   "face_density_p5": 0.99,
+   "face_density_p95": 1.01
+  }
+ },
+ "fill_percent": 52.1,
+ "left_overlap_cells": 0,
+ "zero_area_faces": 0,
+ "flipped_faces_left": 0,
+ "flipped_triangles_left": 0,
+ "flipped_right": 0,
+ "loops_outside_0_1": 0,
+ "overlap_pairs": [],
+ "stretched_islands": [
+  {
+   "piece": "MP_CropTop",
+   "group": "main",
+   "faces": 5911,
+   "centre_mm": [
+    0,
+    -72,
+    1366
+   ],
+   "min": 0.97,
+   "max": 1.98
+  },
+  {
+   "piece": "MP_CropTop",
+   "group": "main",
+   "faces": 4893,
+   "centre_mm": [
+    0,
+    81,
+    1380
+   ],
+   "min": 0.84,
+   "max": 1.63
+  },
+  {
+   "piece": "MP_TopThreads",
+   "group": "threads",
+   "faces": 66,
+   "centre_mm": [
+    126,
+    -71,
+    1406
+   ],
+   "min": 0.99,
+   "max": 2.22
+  },
+  {
+   "piece": "MP_TopThreads",
+   "group": "threads",
+   "faces": 110,
+   "centre_mm": [
+    37,
+    -2,
+    1521
+   ],
+   "min": 0.98,
+   "max": 1.72
+  }
+ ]
+}

@@ -1,5 +1,11 @@
 # Trousers and wide legs
 
+**Openings are flat cuts.** A waist and each leg opening are a tube cut by one plane (three numbers each),
+read by the point's own place in space, never as front and back outlines joined at the side seam: that join is
+where every kink came from on the Mosh Pit cut-offs (`modelling.md`, "First: what object is it?"). A belt is
+made flat as a strap and worn; pocket bags are pouches hung inside from the pocket opening, and a rip over one is
+a real opening onto it.
+
 For garments with two legs that stand off the skin: jeans, cargo and wide trousers, loose overalls. Tights,
 leggings and shorts that lie on the skin follow `close-fitting.md` instead. This guide goes stage by stage and
 adds to the stage guides (`modelling.md`, `skinning.md`, `uv-layout.md`, `texturing.md`).

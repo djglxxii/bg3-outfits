@@ -30,7 +30,13 @@ body = next(ob for ob in scene.objects if ob.type == "MESH" and ob.name.endswith
 sole = min((body.matrix_world @ v.co).z for v in body.data.vertices)
 for ob in scene.objects:
     ob.hide_render = ob not in pieces and ob is not body
-CLAY = {"MP_Belt": (0.13, 0.13, 0.14, 1), "MP_Buckle": (0.62, 0.60, 0.52, 1), "MP_PocketBags": (0.86, 0.83, 0.76, 1),
+CLAY = {"MP_BootUpper": (0.15, 0.15, 0.16, 1), "MP_BootSole": (0.09, 0.09, 0.09, 1), "MP_BootStraps": (0.22, 0.21, 0.21, 1),
+        "MP_BootBuckles": (0.62, 0.58, 0.48, 1),
+        "MP_ThighTapes": (0.86, 0.83, 0.76, 1), "MP_CrossWrap": (0.80, 0.77, 0.70, 1), "MP_ArmStrap": (0.13, 0.13, 0.14, 1),
+        "MP_ArmBuckle": (0.62, 0.55, 0.36, 1), "MP_ArmWrapDark": (0.13, 0.13, 0.14, 1), "MP_ArmWrapLight": (0.86, 0.83, 0.76, 1),
+        "MP_Bracelets": (0.16, 0.15, 0.15, 1), "MP_Bangles": (0.66, 0.56, 0.30, 1), "MP_Glove": (0.11, 0.11, 0.12, 1),
+        "MP_CropTop": (0.22, 0.20, 0.34, 1), "MP_TopThreads": (0.42, 0.40, 0.56, 1), "MP_Emblems": (0.78, 0.70, 0.36, 1),
+        "MP_Belt": (0.13, 0.13, 0.14, 1), "MP_Buckle": (0.62, 0.60, 0.52, 1), "MP_PocketBags": (0.86, 0.83, 0.76, 1),
         "MP_Fringe": (0.70, 0.76, 0.84, 1), "MP_RipThreads": (0.82, 0.84, 0.88, 1), "MP_Cutoffs": (0.30, 0.42, 0.62, 1)}
 mb = bpy.data.materials.new("clay_body")
 mb.diffuse_color = (0.66, 0.66, 0.66, 1)
@@ -92,6 +98,10 @@ def gap(h):
 
 DIRS = {"front": Vector((0, 1, 0)), "left": Vector((1, 0, 0)), "back": Vector((0, -1, 0)), "right": Vector((-1, 0, 0))}
 XC = {"front": (640, 1408), "back": (640, 1408), "left": (720, 1328), "right": (720, 1328)}
+if "clay-full" in o:                                           # the whole width, for the arms
+    XC = {"front": (0, 2048), "back": (0, 2048), "left": (680, 1368), "right": (680, 1368)}
+if "clay-wide" in o:                                           # a wider crop, for the chest and shoulders
+    XC = {"front": (560, 1488), "back": (560, 1488), "left": (680, 1368), "right": (680, 1368)}
 row1, row2 = [], []
 for v, d in DIRS.items():
     xa, xb = XC[v]
@@ -101,7 +111,7 @@ row1, row2 = np.concatenate(row1[:-1], 1), np.concatenate(row2[:-1], 1)
 row3 = []
 for deg in (35, 145, 215, 325):                              # three-quarter views: front-left, back-left, back-right, front-right
     r = math.radians(deg)
-    row3 += [shot(Vector((math.sin(r), math.cos(r), 0)))[ya:yb, 640:1408], gap(yb - ya)]
+    row3 += [shot(Vector((math.sin(r), math.cos(r), 0)))[ya:yb, (0 if "clay-full" in o else 640):(2048 if "clay-full" in o else 1408)], gap(yb - ya)]
 row3 = np.concatenate(row3[:-1], 1)
 wmax = max(row1.shape[1], row3.shape[1])
 
