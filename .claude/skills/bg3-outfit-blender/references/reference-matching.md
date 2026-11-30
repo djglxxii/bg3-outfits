@@ -103,6 +103,22 @@ detail) and list every feature before modelling:
 - seams and stitch lines
 - what is behind or inside: tongues, facings, linings
 
+**Sort every line in the picture before using it.** A line is one of: a silhouette (the outline from this view,
+not a panel's edge), a seam (stitching, a change of material, a zip tape: the garment's construction), a fold the
+garment is made with (a pleat, a lapel's roll line, a turned cuff: keep it), a fold the pose or gravity makes (an
+elbow's zigzag, compression at the hip, drag lines fanning from a pull, a plumb pipe fold, a twist round a limb, a
+dropped hem: leave it out of the made piece; the body's motion and the NM make those), or shading. Only seams and
+built-in folds are construction. A fold shows where forces act, not what shape the panel is.
+
+**Rate each feature by its evidence** in `objects.md`: seen, inferred from what is seen (a side seam where the front
+panel ends), from how such garments are made (a centre-back seam), a guess (unseen, or painted only in the pack's
+views: the image model's side and back views are guesses pinned to the front, never extra photographs), or an art
+choice. Where a seen feature and a guess disagree, the seen one wins; where two guesses disagree, the picture can't
+settle it, so ask the user.
+
+**Read the camera before the widths.** A wrong focal length or distance reads as a wider chest or a narrower
+sleeve. Solve it (§5), or measure ratios between features at the same depth only (§2).
+
 Put the list in the plan (stage 1) and ask which features the user wants. On Dorothy, the user first
 chose "lug outsole + welt band", then asked for the photo "as close as possible", which brought in the
 hooks, straps, rivets and pull tab. Note which items can only be texture: grain, stitching, a rope

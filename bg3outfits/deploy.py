@@ -10,6 +10,7 @@ from datetime import datetime
 from pathlib import Path
 
 from .build import source_hash, verify_pak
+from .bundle import is_bundle
 from .model import load, version64
 from .tools import config, decode, divine
 from .xmlio import attr, attributes, write
@@ -78,7 +79,7 @@ def renamed_paks(document: ET.Element, m: dict, mod_dir: Path) -> list[tuple[Pat
 
 def verified_build(project: Path, action: str = "deploying") -> tuple[dict, Path]:
     """The project's manifest and its built pak, refusing a pak older than its sources or altered since."""
-    if (project / "bundle.json").is_file():
+    if is_bundle(project):
         from .bundle import load_bundle
         m = load_bundle(project)
     else:
@@ -105,7 +106,7 @@ def deploy(project: Path) -> Path:
     original = profile.read_bytes()
     document = ET.fromstring(original)
     retired = []
-    if (project / "bundle.json").is_file():
+    if is_bundle(project):
         from .bundle import members
         for member in members(project):
             old = load(member)

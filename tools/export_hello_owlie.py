@@ -1,0 +1,41 @@
+"""Hello Owlie Outfit, stage 7: export each item as one skinned GLB (HUM_F) (after tools/export_mosh_pit.py; the steps
+are exportlib's, which says what the export refuses). Each item is one mesh on one material. The workbench is never
+saved. Then tools/make_lods.py gives the item its distance versions.
+
+  blender.cmd --background reference/game/workbench/hello-owlie.blend --python-exit-code 1 --python tools/export_hello_owlie.py
+      -- [--item boots|top|jacket]
+  blender.cmd --background --python-exit-code 1 --python tools/make_lods.py -- project=hello-owlie-<boots|top|jacket> write=1
+"""
+import sys
+
+import bpy
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / ".claude/skills/bg3-outfit-blender/scripts"))
+import exportlib as xl  # noqa: E402
+
+ARGS = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
+ONLY = ARGS[ARGS.index("--item") + 1] if "--item" in ARGS else None
+ITEMS = {
+    # The fur (cuff and pom-poms: a core and see-through fibre shells 3 and 6 mm out) is its own mesh, kept whole at every
+    # distance (art/lods.json "keep"): simplified with the boot, its shells collapsed into each other and across their UV
+    # islands at the far level (texture slid 702 mm at the 99th percentile), which the user saw as "artifcating or
+    # distortion in the boot fur at extreme distances" (1.0.0.20).
+    "boots": ("hello-owlie-boots", ("HO_Boots",), [("Body", ["HO_BootUpper", "HO_BootSole", "HO_BootCord", "HO_BootMascot"]),
+                                                   ("Fur", ["HO_BootFur", "HO_PomPoms"])]),
+    "top": ("hello-owlie-top", ("HO_Top",), [("Body", ["HO_CropTop", "HO_Mascot", "HO_Cutoffs", "HO_PocketEdges", "HO_CoinPocket", "HO_Fly",
+                                                       "HO_Yoke", "HO_BackPockets", "HO_Loops", "HO_RipThreads", "HO_PocketBags", "HO_Fringe",
+                                                       "HO_Belt", "HO_Buckle", "HO_Eyelets", "HO_Garters", "HO_GarterMetal", "HO_Hearts"])]),
+}
+# The item "top, shorts and jacket" (project hello-owlie-jacket, since 2026-11-30): the top's pieces as its Body mesh on
+# the top's maps, the jacket's as its Jacket mesh on the Jacket_ maps (material.json layer_suffix).
+ITEMS["top"][2][0][1][:] = [n_ for n_ in ITEMS["top"][2][0][1] if n_ in bpy.data.objects]     # no rip threads since the openings are hearts
+ITEMS["jacket"] = ("hello-owlie-jacket", ("HO_Top", "HO_Jacket"),
+                   [("Body", ITEMS["top"][2][0][1]),
+                    ("Jacket", [n_ for n_ in ("HO_Jacket", "HO_JacketFur", "HO_JacketMascot", "HO_Zip") if n_ in bpy.data.objects])])
+if ONLY not in (None, *ITEMS):
+    raise SystemExit(f"--item {ONLY}: items: {', '.join(ITEMS)}")
+for key, (slug, collections, meshes) in ITEMS.items():
+    if ONLY in (None, key):
+        xl.export_item(ROOT / "projects" / slug, collections, meshes, body="HUM_F", material="HO_Export")

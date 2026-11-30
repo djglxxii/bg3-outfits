@@ -1,0 +1,18 @@
+{
+  "module": "HelloOwlieOutfit",
+  "name": "Hello Owlie Outfit",
+  "author": "djgLXXII",
+  "description": "A cute pink and white outfit starring Owlie the owlbear cub: a crop top with cutoffs, belt and heart garters, a padded jacket, and fur-cuffed boots. For Body Type 1 (humans, elves, half-elves, drow and tieflings). In a bag in the Tutorial Chest.",
+  "uuid": "16c7a2f1-901d-47a0-8759-f9e90aa9ea90",
+  "version": [
+    1,
+    0,
+    0,
+    21
+  ],
+  "projects": [
+    "hello-owlie-top",
+    "hello-owlie-jacket",
+    "hello-owlie-boots"
+  ]
+}

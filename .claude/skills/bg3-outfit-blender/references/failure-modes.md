@@ -14,6 +14,20 @@ Where each fact comes from:
 - **in game**: seen by the user in game, as recorded in `docs/validation.md`.
 - **Bagception**, **MoreHirelings**: the user's released mods (`C:\src\Bagception`,
   `C:\src\MoreHirelings`) and their publishing notes.
+- **report**: a garment-reconstruction research report the user supplied (2026-11-30); general method, not
+  tested here unless another source is named beside it.
+
+## Reading a reference
+
+| Symptom | Likely cause | Fix | Source |
+|---|---|---|---|
+| The piece matches the picture from its view but kinks, dips or lobes elsewhere | Heights or a surface read off the picture and wrapped round the body | Name the object and its few numbers; fit those (`modelling.md`, "First: what object is it?") | in game (Mosh Pit shorts) |
+| A collar, lapel or cuff looks stuck on, or bunches where it meets the garment | Built as a separate band added at an edge when the garment cuts it in one and folds it | Carry the panel on and fold it (`modelling.md`, "The object includes how it is cut") | user (Hello Owlie jacket) |
+| Creases from the picture look wrong in other poses, or the rest-pose piece looks crumpled | Pose folds (elbow, hip, drag lines) built into the mesh or baked into the NM | Sort the picture's folds; build only construction folds (`folds.md`, "Folds in a reference picture") | report; in game (Dorothy 1.0.0.6) |
+| A side or back detail the user didn't expect | A pack view's guess treated as seen | Rate features by evidence; build seen features to the source (`reference-matching.md` §1) | user (Hello Owlie jacket) |
+| A piece is a few cm too wide or narrow everywhere at once | The picture's camera, not the garment: focal length or distance read as width | Solve the camera or compare ratios at one depth (`reference-matching.md` §2, §5) | report |
+| Fit hand-tuned with offsets (puff, hull plus mm) still dips or bridges oddly | The cloth's own hang is being faked instead of made | Fix the construction first: panels, seams, ease; then the numbers | report; handbook 2026-11-29 (jacket) |
+| One side forced to mirror the other loses a detail the source shows | Symmetry used as a law | Mirror only what the source doesn't show; keep seen asymmetry | report |
 
 ## In game
 

@@ -32,10 +32,11 @@ def settings(project: Path) -> dict:
     path = project / "art/material.json"
     if not path.is_file():
         return {"normal_encoding": "rg", "colors": {}, "mask_slots": [], "shader": "CHAR_BASE",
-                "vertex_color_mask": False, "glass_suffix": None, "skin_suffix": None, "two_sided_suffix": None}
+                "vertex_color_mask": False, "glass_suffix": None, "skin_suffix": None, "two_sided_suffix": None,
+                "layer_suffix": None}
     data = json.loads(path.read_text(encoding="utf-8-sig"))
     if set(data) - {"normal_encoding", "colors", "mask_slots", "shader", "vertex_color_mask", "glass_suffix",
-                  "skin_suffix", "two_sided_suffix"}:
+                  "skin_suffix", "two_sided_suffix", "layer_suffix"}:
         raise ValueError("Unknown art/material.json fields")
     # True: the mesh carries COLOR_0 hide codes that other items' mask slots act on, as vanilla
     # trousers paint G = 20 under the boot line for footwear's Pants slot.
@@ -47,14 +48,20 @@ def settings(project: Path) -> dict:
     # "two_sided_suffix": "_Skirt": the meshes whose names end in it draw both sides: the item's own material on
     # CHAR_BASE_AlphaTest_2S: a single cloth layer whose inside can show. Not a mesh with its own lining a few mm inside:
     # that draws outward too and fights the layer (the Sock Hop skirt and petticoat, test dress E, 2026-11-27).
-    for field, example in (("glass_suffix", "_Lens"), ("skin_suffix", "_Skin"), ("two_sided_suffix", "_Skirt")):
+    # "layer_suffix": "_Jacket": the meshes whose names end in it are a second garment of the same item, on a second
+    # material: the item's shader and dye colours, its own maps (Jacket_BM/NM/PM/MSK: the suffix without its underscore,
+    # then "_"). So two garments keep an atlas each in one item (Hello Owlie's top with its jacket, 2026-11-30).
+    for field, example in (("glass_suffix", "_Lens"), ("skin_suffix", "_Skin"), ("two_sided_suffix", "_Skirt"),
+                           ("layer_suffix", "_Jacket")):
         data.setdefault(field, None)
         if data[field] is not None and (
                 not isinstance(data[field], str) or not re.fullmatch(r"_[A-Za-z0-9]+", data[field])):
             raise ValueError(f"{field} must be an underscore and letters or digits, like {example}")
-    suffixes = [data[f] for f in ("glass_suffix", "skin_suffix", "two_sided_suffix") if data[f]]
+    suffixes = [data[f] for f in ("glass_suffix", "skin_suffix", "two_sided_suffix", "layer_suffix") if data[f]]
     if len(set(suffixes)) != len(suffixes):
-        raise ValueError("glass_suffix, skin_suffix and two_sided_suffix must differ")
+        raise ValueError("glass_suffix, skin_suffix, two_sided_suffix and layer_suffix must differ")
+    if data["layer_suffix"] == "_Glass":
+        raise ValueError("layer_suffix cannot be _Glass: Glass_ names the glass maps")
     data.setdefault("shader", "CHAR_BASE")
     if data["shader"] not in SHADERS:
         raise ValueError("shader must be one of: " + ", ".join(SHADERS))

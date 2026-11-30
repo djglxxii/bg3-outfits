@@ -1,0 +1,359 @@
+{
+ "rest": {
+  "HO_Jacket": {
+   "own": 20,
+   "top": 0,
+   "skin": 169
+  },
+  "v1_HO_Jacket": {
+   "own": 0,
+   "top": 0,
+   "skin": 0
+  },
+  "md_HO_Jacket": {
+   "own": 0,
+   "top": 0,
+   "skin": 316
+  }
+ },
+ "idle 0.0": {
+  "HO_Jacket": {
+   "own": 360,
+   "top": 247,
+   "skin": 603
+  },
+  "v1_HO_Jacket": {
+   "own": 2347,
+   "top": 521,
+   "skin": 963
+  },
+  "md_HO_Jacket": {
+   "own": 3360,
+   "top": 1464,
+   "skin": 2239
+  }
+ },
+ "idle 0.25": {
+  "HO_Jacket": {
+   "own": 362,
+   "top": 254,
+   "skin": 601
+  },
+  "v1_HO_Jacket": {
+   "own": 2332,
+   "top": 524,
+   "skin": 954
+  },
+  "md_HO_Jacket": {
+   "own": 3358,
+   "top": 1469,
+   "skin": 2244
+  }
+ },
+ "idle 0.5": {
+  "HO_Jacket": {
+   "own": 339,
+   "top": 248,
+   "skin": 603
+  },
+  "v1_HO_Jacket": {
+   "own": 2317,
+   "top": 525,
+   "skin": 933
+  },
+  "md_HO_Jacket": {
+   "own": 3517,
+   "top": 1449,
+   "skin": 2294
+  }
+ },
+ "idle 0.75": {
+  "HO_Jacket": {
+   "own": 344,
+   "top": 246,
+   "skin": 594
+  },
+  "v1_HO_Jacket": {
+   "own": 2302,
+   "top": 514,
+   "skin": 942
+  },
+  "md_HO_Jacket": {
+   "own": 3458,
+   "top": 1456,
+   "skin": 2212
+  }
+ },
+ "walk 0.0": {
+  "HO_Jacket": {
+   "own": 335,
+   "top": 210,
+   "skin": 516
+  },
+  "v1_HO_Jacket": {
+   "own": 2048,
+   "top": 371,
+   "skin": 842
+  },
+  "md_HO_Jacket": {
+   "own": 3501,
+   "top": 1240,
+   "skin": 2180
+  }
+ },
+ "walk 0.25": {
+  "HO_Jacket": {
+   "own": 331,
+   "top": 210,
+   "skin": 544
+  },
+  "v1_HO_Jacket": {
+   "own": 2027,
+   "top": 395,
+   "skin": 883
+  },
+  "md_HO_Jacket": {
+   "own": 3649,
+   "top": 1163,
+   "skin": 2334
+  }
+ },
+ "walk 0.5": {
+  "HO_Jacket": {
+   "own": 346,
+   "top": 223,
+   "skin": 535
+  },
+  "v1_HO_Jacket": {
+   "own": 2151,
+   "top": 407,
+   "skin": 899
+  },
+  "md_HO_Jacket": {
+   "own": 3481,
+   "top": 1216,
+   "skin": 2320
+  }
+ },
+ "walk 0.75": {
+  "HO_Jacket": {
+   "own": 332,
+   "top": 216,
+   "skin": 549
+  },
+  "v1_HO_Jacket": {
+   "own": 2113,
+   "top": 415,
+   "skin": 905
+  },
+  "md_HO_Jacket": {
+   "own": 3397,
+   "top": 1216,
+   "skin": 2308
+  }
+ },
+ "run 0.0": {
+  "HO_Jacket": {
+   "own": 343,
+   "top": 119,
+   "skin": 423
+  },
+  "v1_HO_Jacket": {
+   "own": 2445,
+   "top": 0,
+   "skin": 412
+  },
+  "md_HO_Jacket": {
+   "own": 2019,
+   "top": 1160,
+   "skin": 2232
+  }
+ },
+ "run 0.25": {
+  "HO_Jacket": {
+   "own": 365,
+   "top": 135,
+   "skin": 526
+  },
+  "v1_HO_Jacket": {
+   "own": 2691,
+   "top": 6,
+   "skin": 889
+  },
+  "md_HO_Jacket": {
+   "own": 2020,
+   "top": 1128,
+   "skin": 2477
+  }
+ },
+ "run 0.5": {
+  "HO_Jacket": {
+   "own": 333,
+   "top": 33,
+   "skin": 396
+  },
+  "v1_HO_Jacket": {
+   "own": 2430,
+   "top": 0,
+   "skin": 431
+  },
+  "md_HO_Jacket": {
+   "own": 2353,
+   "top": 1017,
+   "skin": 2357
+  }
+ },
+ "run 0.75": {
+  "HO_Jacket": {
+   "own": 339,
+   "top": 20,
+   "skin": 385
+  },
+  "v1_HO_Jacket": {
+   "own": 2206,
+   "top": 0,
+   "skin": 582
+  },
+  "md_HO_Jacket": {
+   "own": 1324,
+   "top": 1065,
+   "skin": 2135
+  }
+ },
+ "sprint 0.0": {
+  "HO_Jacket": {
+   "own": 370,
+   "top": 148,
+   "skin": 530
+  },
+  "v1_HO_Jacket": {
+   "own": 2666,
+   "top": 34,
+   "skin": 772
+  },
+  "md_HO_Jacket": {
+   "own": 2129,
+   "top": 1186,
+   "skin": 2329
+  }
+ },
+ "sprint 0.25": {
+  "HO_Jacket": {
+   "own": 406,
+   "top": 148,
+   "skin": 649
+  },
+  "v1_HO_Jacket": {
+   "own": 2872,
+   "top": 79,
+   "skin": 1185
+  },
+  "md_HO_Jacket": {
+   "own": 2257,
+   "top": 1292,
+   "skin": 2631
+  }
+ },
+ "sprint 0.5": {
+  "HO_Jacket": {
+   "own": 353,
+   "top": 65,
+   "skin": 465
+  },
+  "v1_HO_Jacket": {
+   "own": 2115,
+   "top": 0,
+   "skin": 761
+  },
+  "md_HO_Jacket": {
+   "own": 1760,
+   "top": 915,
+   "skin": 2329
+  }
+ },
+ "sprint 0.75": {
+  "HO_Jacket": {
+   "own": 378,
+   "top": 110,
+   "skin": 473
+  },
+  "v1_HO_Jacket": {
+   "own": 2723,
+   "top": 4,
+   "skin": 887
+  },
+  "md_HO_Jacket": {
+   "own": 2068,
+   "top": 1214,
+   "skin": 2421
+  }
+ },
+ "sneak 0.0": {
+  "HO_Jacket": {
+   "own": 254,
+   "top": 0,
+   "skin": 318
+  },
+  "v1_HO_Jacket": {
+   "own": 1586,
+   "top": 0,
+   "skin": 281
+  },
+  "md_HO_Jacket": {
+   "own": 380,
+   "top": 802,
+   "skin": 1775
+  }
+ },
+ "sneak 0.25": {
+  "HO_Jacket": {
+   "own": 145,
+   "top": 0,
+   "skin": 254
+  },
+  "v1_HO_Jacket": {
+   "own": 1020,
+   "top": 0,
+   "skin": 138
+  },
+  "md_HO_Jacket": {
+   "own": 170,
+   "top": 450,
+   "skin": 1621
+  }
+ },
+ "sneak 0.5": {
+  "HO_Jacket": {
+   "own": 248,
+   "top": 0,
+   "skin": 301
+  },
+  "v1_HO_Jacket": {
+   "own": 1674,
+   "top": 0,
+   "skin": 291
+  },
+  "md_HO_Jacket": {
+   "own": 370,
+   "top": 744,
+   "skin": 1812
+  }
+ },
+ "sneak 0.75": {
+  "HO_Jacket": {
+   "own": 236,
+   "top": 0,
+   "skin": 262
+  },
+  "v1_HO_Jacket": {
+   "own": 1519,
+   "top": 0,
+   "skin": 249
+  },
+  "md_HO_Jacket": {
+   "own": 334,
+   "top": 804,
+   "skin": 1682
+  }
+ }
+}

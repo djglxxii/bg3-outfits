@@ -1,0 +1,703 @@
+{
+ "size": 4096,
+ "margin_px": 8,
+ "density_relative": {
+  "main": 1.0,
+  "art": 1.5,
+  "trim": 0.8,
+  "metal": 0.6,
+  "threads": 0.7,
+  "inner": 0.4,
+  "badge": 1.524
+ },
+ "pieces": {
+  "HO_CropTop": {
+   "still_not_discs": 0,
+   "seam_edges": 798,
+   "uneven_islands": [
+    {
+     "faces": 3727,
+     "group": "main",
+     "min": 0.85,
+     "max": 2.05,
+     "area_share_off_0_8_to_1_25": 0.0,
+     "off_faces_centre_mm": [
+      113,
+      11,
+      1270
+     ]
+    }
+   ],
+   "islands": 6,
+   "smart_faces": 0
+  },
+  "HO_Mascot": {
+   "still_not_discs": 0,
+   "seam_edges": 154,
+   "uneven_islands": [
+    {
+     "faces": 995,
+     "group": "art",
+     "min": 0.96,
+     "max": 3.96,
+     "area_share_off_0_8_to_1_25": 0.0,
+     "off_faces_centre_mm": [
+      -19,
+      146,
+      1385
+     ]
+    },
+    {
+     "faces": 2,
+     "group": "inner",
+     "min": 1.0,
+     "max": 3.11,
+     "area_share_off_0_8_to_1_25": 0.001,
+     "off_faces_centre_mm": [
+      -15,
+      128,
+      1419
+     ]
+    }
+   ],
+   "islands": 5,
+   "smart_faces": 0
+  },
+  "HO_Garters": {
+   "still_not_discs": 0,
+   "seam_edges": 784,
+   "islands": 33,
+   "smart_faces": 0
+  },
+  "HO_GarterMetal": {
+   "still_not_discs": 0,
+   "seam_edges": 0,
+   "islands": 126,
+   "smart_faces": 1352
+  },
+  "HO_Hearts": {
+   "still_not_discs": 0,
+   "seam_edges": 174,
+   "reunwrapped_angle_based": 448,
+   "reunwrapped_smart": 448,
+   "straightened": [
+    {
+     "region": 44,
+     "rows": 2,
+     "columns": 8,
+     "length_mm": 24,
+     "width_mm": 4.8,
+     "along_ratio": [
+      0.078,
+      0.944
+     ]
+    },
+    {
+     "region": 44,
+     "rows": 4,
+     "columns": 8,
+     "length_mm": 24,
+     "width_mm": 11.4,
+     "along_ratio": [
+      0.02,
+      1.05
+     ]
+    },
+    {
+     "region": 44,
+     "rows": 4,
+     "columns": 8,
+     "length_mm": 24,
+     "width_mm": 11.4,
+     "along_ratio": [
+      0.011,
+      0.97
+     ]
+    },
+    {
+     "region": 44,
+     "rows": 6,
+     "columns": 3,
+     "length_mm": 10,
+     "width_mm": 5.2,
+     "along_ratio": [
+      0.147,
+      0.905
+     ]
+    },
+    {
+     "region": 44,
+     "rows": 3,
+     "columns": 7,
+     "length_mm": 21,
+     "width_mm": 9.6,
+     "along_ratio": [
+      0.023,
+      1.024
+     ]
+    },
+    {
+     "region": 44,
+     "rows": 2,
+     "columns": 8,
+     "length_mm": 24,
+     "width_mm": 4.8,
+     "along_ratio": [
+      0.078,
+      0.944
+     ]
+    },
+    {
+     "region": 44,
+     "rows": 4,
+     "columns": 8,
+     "length_mm": 24,
+     "width_mm": 11.4,
+     "along_ratio": [
+      0.02,
+      1.05
+     ]
+    },
+    {
+     "region": 44,
+     "rows": 4,
+     "columns": 8,
+     "length_mm": 24,
+     "width_mm": 11.4,
+     "along_ratio": [
+      0.011,
+      0.97
+     ]
+    },
+    {
+     "region": 44,
+     "rows": 6,
+     "columns": 3,
+     "length_mm": 10,
+     "width_mm": 5.2,
+     "along_ratio": [
+      0.147,
+      0.906
+     ]
+    },
+    {
+     "region": 44,
+     "rows": 3,
+     "columns": 7,
+     "length_mm": 21,
+     "width_mm": 9.6,
+     "along_ratio": [
+      0.023,
+      1.024
+     ]
+    }
+   ],
+   "uneven_islands": [
+    {
+     "faces": 360,
+     "group": "main",
+     "min": 0.67,
+     "max": 2.49,
+     "area_share_off_0_8_to_1_25": 0.25,
+     "off_faces_centre_mm": [
+      89,
+      117,
+      1045
+     ]
+    },
+    {
+     "faces": 12,
+     "group": "main",
+     "min": 0.91,
+     "max": 2.29,
+     "area_share_off_0_8_to_1_25": 0.093,
+     "off_faces_centre_mm": [
+      89,
+      114,
+      1053
+     ]
+    },
+    {
+     "faces": 12,
+     "group": "main",
+     "min": 0.91,
+     "max": 2.29,
+     "area_share_off_0_8_to_1_25": 0.093,
+     "off_faces_centre_mm": [
+      89,
+      118,
+      1053
+     ]
+    },
+    {
+     "faces": 12,
+     "group": "main",
+     "min": 0.81,
+     "max": 1.66,
+     "area_share_off_0_8_to_1_25": 0.097,
+     "off_faces_centre_mm": [
+      89,
+      113,
+      1066
+     ]
+    },
+    {
+     "faces": 9,
+     "group": "main",
+     "min": 0.92,
+     "max": 2.08,
+     "area_share_off_0_8_to_1_25": 0.113,
+     "off_faces_centre_mm": [
+      89,
+      114,
+      1053
+     ]
+    },
+    {
+     "faces": 360,
+     "group": "main",
+     "min": 0.67,
+     "max": 2.42,
+     "area_share_off_0_8_to_1_25": 0.249,
+     "off_faces_centre_mm": [
+      -86,
+      118,
+      1044
+     ]
+    },
+    {
+     "faces": 12,
+     "group": "main",
+     "min": 0.91,
+     "max": 2.29,
+     "area_share_off_0_8_to_1_25": 0.093,
+     "off_faces_centre_mm": [
+      -86,
+      115,
+      1053
+     ]
+    },
+    {
+     "faces": 12,
+     "group": "main",
+     "min": 0.91,
+     "max": 2.29,
+     "area_share_off_0_8_to_1_25": 0.093,
+     "off_faces_centre_mm": [
+      -86,
+      119,
+      1053
+     ]
+    },
+    {
+     "faces": 12,
+     "group": "main",
+     "min": 0.81,
+     "max": 1.66,
+     "area_share_off_0_8_to_1_25": 0.097,
+     "off_faces_centre_mm": [
+      -86,
+      114,
+      1066
+     ]
+    },
+    {
+     "faces": 9,
+     "group": "main",
+     "min": 0.92,
+     "max": 2.08,
+     "area_share_off_0_8_to_1_25": 0.112,
+     "off_faces_centre_mm": [
+      -86,
+      115,
+      1053
+     ]
+    }
+   ],
+   "islands": 44,
+   "smart_faces": 0
+  },
+  "HO_Belt": {
+   "still_not_discs": 0,
+   "seam_edges": 378,
+   "islands": 12,
+   "smart_faces": 0
+  },
+  "HO_Buckle": {
+   "still_not_discs": 1,
+   "seam_edges": 62,
+   "islands": 18,
+   "smart_faces": 720
+  },
+  "HO_Loops": {
+   "still_not_discs": 0,
+   "seam_edges": 214,
+   "islands": 30,
+   "smart_faces": 0
+  },
+  "HO_Eyelets": {
+   "still_not_discs": 0,
+   "seam_edges": 340,
+   "islands": 232,
+   "smart_faces": 1360
+  },
+  "HO_Yoke": {
+   "still_not_discs": 0,
+   "seam_edges": 160,
+   "islands": 3,
+   "smart_faces": 0
+  },
+  "HO_BackPockets": {
+   "still_not_discs": 0,
+   "seam_edges": 178,
+   "islands": 8,
+   "smart_faces": 0
+  },
+  "HO_PocketEdges": {
+   "still_not_discs": 0,
+   "seam_edges": 42,
+   "islands": 4,
+   "smart_faces": 0
+  },
+  "HO_CoinPocket": {
+   "still_not_discs": 0,
+   "seam_edges": 44,
+   "islands": 5,
+   "smart_faces": 0
+  },
+  "HO_Fly": {
+   "still_not_discs": 0,
+   "seam_edges": 43,
+   "islands": 4,
+   "smart_faces": 0
+  },
+  "HO_Cutoffs": {
+   "still_not_discs": 0,
+   "seam_edges": 633,
+   "islands": 19,
+   "smart_faces": 0
+  },
+  "HO_PocketBags": {
+   "still_not_discs": 0,
+   "seam_edges": 80,
+   "islands": 10,
+   "smart_faces": 0
+  },
+  "HO_Fringe": {
+   "still_not_discs": 0,
+   "seam_edges": 2,
+   "straightened": [
+    {
+     "region": 22,
+     "rows": 1,
+     "columns": 77,
+     "length_mm": 605,
+     "width_mm": 19.9,
+     "along_ratio": [
+      1.012,
+      1.012
+     ]
+    },
+    {
+     "region": 22,
+     "rows": 1,
+     "columns": 77,
+     "length_mm": 604,
+     "width_mm": 19.9,
+     "along_ratio": [
+      0.988,
+      0.988
+     ]
+    }
+   ],
+   "islands": 2,
+   "smart_faces": 0
+  }
+ },
+ "groups": {
+  "main": {
+   "area_cm2": 5120.3,
+   "texels_per_m": 3936,
+   "face_density_p5": 0.95,
+   "face_density_p95": 1.04
+  },
+  "inner": {
+   "area_cm2": 204.8,
+   "texels_per_m": 1575,
+   "face_density_p5": 1.0,
+   "face_density_p95": 1.0
+  },
+  "art": {
+   "area_cm2": 63.2,
+   "texels_per_m": 5904,
+   "face_density_p5": 0.99,
+   "face_density_p95": 1.01
+  },
+  "metal": {
+   "area_cm2": 132.8,
+   "texels_per_m": 2362,
+   "face_density_p5": 0.92,
+   "face_density_p95": 1.07
+  },
+  "badge": {
+   "area_cm2": 29.2,
+   "texels_per_m": 6000,
+   "face_density_p5": 0.99,
+   "face_density_p95": 1.01
+  },
+  "trim": {
+   "area_cm2": 159.7,
+   "texels_per_m": 3149,
+   "face_density_p5": 0.99,
+   "face_density_p95": 1.01
+  },
+  "threads": {
+   "area_cm2": 236.5,
+   "texels_per_m": 2755,
+   "face_density_p5": 0.99,
+   "face_density_p95": 1.02
+  }
+ },
+ "fill_percent": 52.0,
+ "left_overlap_cells": 0,
+ "zero_area_faces": 0,
+ "flipped_faces_left": 0,
+ "flipped_triangles_left": 0,
+ "flipped_right": 0,
+ "loops_outside_0_1": 0,
+ "overlap_pairs": [],
+ "stretched_islands": [
+  {
+   "piece": "HO_CropTop",
+   "group": "main",
+   "faces": 3727,
+   "centre_mm": [
+    0,
+    89,
+    1373
+   ],
+   "min": 0.85,
+   "max": 2.05
+  },
+  {
+   "piece": "HO_Mascot",
+   "group": "art",
+   "faces": 995,
+   "centre_mm": [
+    0,
+    150,
+    1379
+   ],
+   "min": 0.96,
+   "max": 3.96
+  },
+  {
+   "piece": "HO_Mascot",
+   "group": "inner",
+   "faces": 2,
+   "centre_mm": [
+    -14,
+    128,
+    1419
+   ],
+   "min": 1.0,
+   "max": 3.12
+  },
+  {
+   "piece": "HO_Hearts",
+   "group": "main",
+   "faces": 360,
+   "centre_mm": [
+    89,
+    116,
+    1039
+   ],
+   "min": 0.67,
+   "max": 2.49
+  },
+  {
+   "piece": "HO_Hearts",
+   "group": "main",
+   "faces": 12,
+   "centre_mm": [
+    93,
+    115,
+    1055
+   ],
+   "min": 0.91,
+   "max": 2.29
+  },
+  {
+   "piece": "HO_Hearts",
+   "group": "main",
+   "faces": 12,
+   "centre_mm": [
+    86,
+    117,
+    1056
+   ],
+   "min": 0.91,
+   "max": 2.29
+  },
+  {
+   "piece": "HO_Hearts",
+   "group": "main",
+   "faces": 12,
+   "centre_mm": [
+    89,
+    113,
+    1068
+   ],
+   "min": 0.81,
+   "max": 1.66
+  },
+  {
+   "piece": "HO_Hearts",
+   "group": "main",
+   "faces": 9,
+   "centre_mm": [
+    86,
+    114,
+    1055
+   ],
+   "min": 0.92,
+   "max": 2.08
+  },
+  {
+   "piece": "HO_Hearts",
+   "group": "main",
+   "faces": 360,
+   "centre_mm": [
+    -86,
+    117,
+    1039
+   ],
+   "min": 0.67,
+   "max": 2.42
+  },
+  {
+   "piece": "HO_Hearts",
+   "group": "main",
+   "faces": 12,
+   "centre_mm": [
+    -82,
+    116,
+    1055
+   ],
+   "min": 0.91,
+   "max": 2.29
+  },
+  {
+   "piece": "HO_Hearts",
+   "group": "main",
+   "faces": 12,
+   "centre_mm": [
+    -89,
+    118,
+    1056
+   ],
+   "min": 0.91,
+   "max": 2.29
+  },
+  {
+   "piece": "HO_Hearts",
+   "group": "main",
+   "faces": 12,
+   "centre_mm": [
+    -86,
+    115,
+    1068
+   ],
+   "min": 0.81,
+   "max": 1.66
+  },
+  {
+   "piece": "HO_Hearts",
+   "group": "main",
+   "faces": 9,
+   "centre_mm": [
+    -89,
+    116,
+    1055
+   ],
+   "min": 0.92,
+   "max": 2.08
+  }
+ ],
+ "badge": {
+  "piece": "HO_Belt",
+  "faces": [
+   492,
+   493,
+   494,
+   495,
+   498,
+   499,
+   500,
+   501,
+   504,
+   505,
+   506,
+   507,
+   510,
+   511,
+   512,
+   513,
+   516,
+   517,
+   518,
+   519,
+   522,
+   523,
+   524,
+   525,
+   528,
+   529,
+   530,
+   531,
+   534,
+   535,
+   536,
+   537,
+   540,
+   541,
+   542,
+   543,
+   546,
+   547,
+   548,
+   549,
+   552,
+   553,
+   554,
+   555,
+   558,
+   559,
+   560,
+   561,
+   564,
+   565,
+   566,
+   567
+  ],
+  "scale": 1.52393,
+  "belt_texels_per_mm": 3.937,
+  "from_centre_px": [
+   2479.196,
+   1003.636
+  ],
+  "to_centre_px": [
+   3637.858,
+   2495.455
+  ],
+  "size_px": [
+   243.7,
+   494.9
+  ],
+  "centres_x_mm": [
+   -96.4,
+   -22.1
+  ],
+  "rest_unchanged": true
+ }
+}

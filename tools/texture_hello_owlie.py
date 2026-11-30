@@ -1,0 +1,825 @@
+"""Hello Owlie stage 6: the maps of one item, on the stage-5 layout (after tools/texture_mosh_pit.py, whose swatch,
+world-space reading, construction-line and encoding code this keeps; references/painted-textures.md).
+
+  blender.cmd --background reference/game/workbench/hello-owlie.blend --python-exit-code 1
+      --python tools/texture_hello_owlie.py -- --item=top|jacket|boots [--size=4096] [--rebake] [--out=<dir>]
+
+It never saves the .blend. Writes projects/<item>/art/textures/{BM,NM,PM,MSK}.png, the dye defaults into art/material.json
+and projects/hello-owlie/review/stage6-texture-<item>.json; previews and caches go to
+reference/game/workbench/build-hello-owlie-tex-<item>/.
+
+Where the look comes from:
+- Eight material swatches painted from the source picture by the image model (reference/game/hello-owlie/refpack/out/
+  swatch-*.png, prompts beside them): pink jersey, white denim, pink faux leather, the boots' pink shell, the jacket's
+  pink fleece and white panel cloth, pink rib, white fur. Each is flattened, made to tile and read in world space.
+- The mascot is one drawing per patch (projects/hello-owlie/art/mascot/), laid on each patch by its place in the
+  build report, in its own colours.
+- The jacket's colours are by place [source]: pink sleeves with a white panel down the outer arm, a pink yoke over the
+  shoulders, white body panels with small pink hearts, pink rib at the hem and cuffs, a pink collar and lining.
+- Construction is drawn from the mesh: stitching along raised pieces and seams, grooves, ambient occlusion.
+Channels are the same on all three items, so matching parts take a dye alike: Cloth_Primary pink cloth, Cloth_Secondary
+white cloth, Cloth_Tertiary white fur (cuffs, collar trim and, since 1.0.0.6, the pom-poms: the user, "let's make the pink pom poms white like the
+fur lining"), Leather_Primary pink faux leather, Leather_Secondary the sole, Leather_Tertiary
+the glossy hearts, Metal_Primary steel, Metal_Tertiary the mascot's artwork (white: its own colours), Accent_Color the
+printed hearts and the rips' backing. BM values reach the game as linear (references/texturing.md section 3). Every number
+without a source is [mine].
+"""
+import json
+import math
+import sys
+import time
+from pathlib import Path
+
+import bpy
+import numpy as np
+from mathutils.bvhtree import BVHTree
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / ".claude/skills/bg3-outfit-blender/scripts"))
+import texlib as tl  # noqa: E402
+
+ARGS = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
+OPT = dict(a[2:].split("=", 1) if "=" in a else (a[2:], "1") for a in ARGS if a.startswith("--"))
+ITEM, SIZE = OPT.get("item", "top"), int(OPT.get("size", "4096"))
+COLL, PROJECT = dict(top=("HO_Top", "hello-owlie-top"), jacket=("HO_Jacket", "hello-owlie-jacket"), boots=("HO_Boots", "hello-owlie-boots"))[ITEM]
+PROJECT = ROOT / "projects" / PROJECT
+CACHE = ROOT / f"reference/game/workbench/build-hello-owlie-tex-{ITEM}"
+SWATCH = ROOT / "reference/game/hello-owlie/refpack/out"
+OUT = Path(OPT["out"]).resolve() if "out" in OPT else None
+TEX, MATJSON = (OUT, OUT / "material.json") if OUT else (PROJECT / "art/textures", PROJECT / "art/material.json")
+# Since 2026-11-30 the jacket is the second garment of the item "top, shorts and jacket" (the user: "remove the jacket as
+# a underwear item and instead have a combined top and jacket and then top only"): its maps are that item's Jacket_
+# set (material.json layer_suffix "_Jacket"), drawn with the TOP's dye colours, so this stage leaves that item's
+# material.json alone, and the printed hearts take Leather_Primary (the top's 1.00 0.56 0.69; the jacket's own accent
+# was 1.00 0.61 0.76, and the top's Accent_Color is a much lighter pink).
+PRE = "Jacket_" if ITEM == "jacket" and not OUT else ""
+REPORT = (OUT or ROOT / "projects/hello-owlie/review") / f"stage6-texture-{ITEM}.json"
+for d in (TEX, CACHE, REPORT.parent):
+    d.mkdir(parents=True, exist_ok=True)
+T0 = time.time()
+H0 = 0.0068
+LUM = np.array([0.2126, 0.7152, 0.0722])
+AO_SIZE, AO_DISTANCE, AO_SAMPLES, AO_FLOOR = 2048, 0.02, 64, 0.55
+CAST = float(OPT.get("cast", 0.10))
+TILE_MM = dict(knit=150.0, denim=200.0, leather=150.0, nylon=150.0, fleece=150.0, panel=150.0, rib=100.0, fur=120.0)   # [prompt]
+FLAT_PX, FADE_PX, RELIEF_PX = 96, 96, 10
+ART_DIR = ROOT / "projects/hello-owlie/art/mascot"
+rig = bpy.data.objects["Armature"]
+J = lambda n_: np.array(rig.matrix_world @ rig.data.bones[n_].head_local)
+
+# material: swatch, dye channel, mean tone, roughness, relief (mm for one standard deviation of the swatch's fine detail)
+MATS = {
+    "knit":    dict(sw="knit", dye="Cloth_Primary", tone=0.90, rough=0.88, relief=0.020),
+    "bag":     dict(sw="knit", dye="Accent_Color", tone=0.90, rough=0.90, relief=0.015),
+    "denim":   dict(sw="denim", dye="Cloth_Secondary", tone=0.90, rough=0.88, relief=0.035),
+    "leather": dict(sw="leather", dye="Leather_Primary", tone=0.90, rough=0.52, relief=0.018),
+    "nylon":   dict(sw="nylon", dye="Cloth_Primary", tone=0.90, rough=0.62, relief=0.030),
+    "fleece":  dict(sw="fleece", dye="Cloth_Primary", tone=0.90, rough=0.90, relief=0.022),
+    "collarin": dict(sw="fleece", dye="Cloth_Primary", tone=0.90, rough=0.90, relief=0.022),      # the collar's lining: turned down, it is what shows
+    "lining":  dict(sw="fleece", dye="Cloth_Primary", tone=0.74, rough=0.92, relief=0.015),
+    "panel":   dict(sw="panel", dye="Cloth_Secondary", tone=0.90, rough=0.86, relief=0.020),
+    "rib":     dict(sw="rib", dye="Cloth_Primary", tone=0.92, rough=0.90, relief=0.10),
+    "fur":     dict(sw="fur", dye="Cloth_Tertiary", tone=0.90, rough=0.95, relief=0.07),
+    "pom":     dict(sw="fur", dye="Cloth_Tertiary", tone=0.90, rough=0.95, relief=0.09),
+    "shell":   dict(sw="fur", dye="Cloth_Tertiary", tone=0.92, rough=0.95, relief=0.0),
+    "pshell":  dict(sw="fur", dye="Cloth_Tertiary", tone=0.92, rough=0.95, relief=0.0),
+    "cord":    dict(sw=None, dye="Cloth_Primary", tone=0.9, rough=0.80, target=None),
+    "rubber":  dict(sw=None, dye="Leather_Secondary", tone=0.80, rough=0.62, target=(0.83, 0.62, 0.66)),
+    "gloss":   dict(sw=None, dye="Leather_Tertiary", tone=0.95, rough=0.22, target=(0.78, 0.20, 0.33)),
+    "steel":   dict(sw=None, dye="Metal_Primary", tone=0.80, rough=0.32, metal=1.0, target=(0.62, 0.62, 0.64)),
+    "hole":    dict(sw=None, dye="Metal_Primary", tone=0.05, rough=0.90, target=(0.62, 0.62, 0.64)),
+    "fringe":  dict(sw="denim", dye="Cloth_Secondary", tone=0.97, rough=0.92, relief=0.0),
+    "art":     dict(sw=None, dye="Metal_Tertiary", tone=1.0, rough=0.86, target=(1.0, 1.0, 1.0)),
+}
+if ITEM == "jacket":
+    MATS["bag"] = dict(MATS["bag"], dye="Leather_Primary")
+PIECE_MAT = {"HO_Cutoffs": "denim", "HO_Yoke": "denim", "HO_BackPockets": "denim", "HO_PocketEdges": "denim", "HO_CoinPocket": "denim",
+             "HO_Fly": "denim", "HO_Loops": "denim", "HO_Belt": "leather", "HO_Garters": "leather", "HO_Buckle": "steel",
+             "HO_Eyelets": "steel", "HO_GarterMetal": "steel", "HO_Hearts": "gloss", "HO_PocketBags": "bag", "HO_Fringe": "fringe",
+             "HO_RipThreads": "fringe", "HO_CropTop": "knit", "HO_Mascot": "art",
+             "HO_Jacket": "fleece", "HO_JacketFur": "fur", "HO_JacketMascot": "art", "HO_Zip": "steel",
+             "HO_BootUpper": "nylon", "HO_BootSole": "rubber", "HO_BootFur": "fur", "HO_BootCord": "cord", "HO_PomPoms": "pom",
+             "HO_BootMascot": "art"}
+REGION_MAT = {("HO_Eyelets", 36): "hole", ("HO_BootUpper", 82): "lining", ("HO_Jacket", 101): "lining", ("HO_Jacket", 106): "collarin",
+              ("HO_BootFur", 93): "shell", ("HO_BootFur", 94): "shell", ("HO_JacketFur", 111): "shell", ("HO_JacketFur", 112): "shell",
+              ("HO_PomPoms", 95): "pshell", ("HO_PomPoms", 96): "pshell"}
+EDGE_STITCH = {"HO_Yoke": (2.5, 4.0, 1.1, None), "HO_BackPockets": (2.5, 4.0, 1.1, None), "HO_PocketEdges": (2.5, 4.0, 1.1, None),
+               "HO_CoinPocket": (2.2, 4.0, 1.0, None), "HO_Fly": (2.5, 4.0, 1.1, None), "HO_Loops": (2.0, 4.0, 1.0, None),
+               "HO_Belt": (3.0, 3.4, 0.9, None), "HO_Garters": (2.2, 3.2, 0.8, None)}
+EDGE_WEAR = {"denim": 0.06, "leather": 0.10}                     # new clothes: only enough to find an edge
+
+
+def log(*a):
+    print("OUT", *a, flush=True)
+
+
+# ---------------------------------------------------------------------------------------------------- swatches
+def swatch(name):
+    """(h, w, 4) float32: linear RGB over the swatch's mean luminance (so its luminance averages 1), and its relief in
+    standard deviations; and the swatch's mean linear colour. Flattened, then cross-faded at the edges so it tiles."""
+    f = CACHE.parent / f"build-hello-owlie-swatch-{name}.npz"
+    src = SWATCH / f"swatch-{name}.png"
+    if f.exists() and f.stat().st_mtime > src.stat().st_mtime and "rebake" not in OPT:
+        z = np.load(f)
+        return z["img"], z["mean"]
+    rgb = tl.lin(tl.load_png(src)[..., :3]).astype(np.float32)
+    mean = rgb.reshape(-1, 3).mean(0)
+    rgb = rgb / np.maximum(tl.box_blur(rgb, FLAT_PX), 1e-4) * mean            # the slow drift out; box_blur wraps
+    lum = np.sqrt(np.clip(rgb @ LUM.astype(np.float32), 0, None))             # a perceptual-ish scale for the relief
+    hgt = lum - tl.box_blur(lum, RELIEF_PX)
+    hgt = np.clip(hgt / max(float(hgt.std()), 1e-6), -3, 3)
+    img = np.concatenate([rgb / float(mean @ LUM), hgt[..., None]], 2)
+    for axis in (0, 1):                                                       # cross-fade the last FADE_PX into the first
+        n = img.shape[axis]
+        w = np.linspace(0, 1, FADE_PX, dtype=np.float32).reshape((-1, 1, 1) if axis == 0 else (1, -1, 1))
+        head, tail = np.take(img, range(FADE_PX), axis), np.take(img, range(n - FADE_PX, n), axis)
+        body = np.take(img, range(FADE_PX, n - FADE_PX), axis)
+        img = np.concatenate([w * head + (1 - w) * tail, body], axis)
+    np.savez(f, img=img.astype(np.float32), mean=mean)
+    return img.astype(np.float32), mean
+
+
+def triplanar(img, mm, N, tile_mm, full_px):
+    """img read at world points mm (n, 3) from the side each normal faces. full_px: the swatch's size before the cross-fade
+    cropped it, which is what tile_mm measured."""
+    s = full_px / tile_mm
+    out = np.zeros((len(mm), img.shape[2]), np.float32)
+    for a in range(0, len(mm), 1500000):
+        p, n = mm[a:a + 1500000] * s, np.abs(N[a:a + 1500000]).astype(np.float64) ** 8
+        n /= n.sum(1, keepdims=True)
+        acc = 0
+        for ax, (i, j) in enumerate(((1, 2), (0, 2), (0, 1))):
+            acc = acc + n[:, ax, None] * tl.bilinear(img, p[:, i], p[:, j])
+        out[a:a + 1500000] = acc
+    return out
+
+
+# ---------------------------------------------------------------------------------------------------- the bake
+objs = sorted(bpy.data.collections[COLL].objects, key=lambda o: o.name)
+names = [o.name for o in objs]
+attrs = {"region": "HO_Region", "panel": "HO_Panel", "mdpiece": "HO_MDPiece"}     # HO_MDPiece: a Marvelous Designer drape's pattern piece (0 elsewhere)
+meshes = [tl.mesh_arrays(o, attrs, split=(0, 0)) for o in objs]
+bake = tl.bake_texels(meshes, SIZE)
+idx, piece, face, P, N, btri, bary = (bake[k] for k in ("idx", "piece", "face", "P", "N", "tri", "bary"))
+n = len(idx)
+mm = P * 1000.0
+log("pieces", len(objs), "texels", n, "fill %.1f%%" % (100 * n / SIZE ** 2), "bake %.0f s" % (time.time() - T0))
+
+
+def face_tpm(m):
+    uv, co = m["uv"][m["tl"]].astype(np.float64), m["co"][m["lv"][m["tl"]]]
+    e1, e2 = uv[:, 1] - uv[:, 0], uv[:, 2] - uv[:, 0]
+    a_uv = np.abs(e1[:, 0] * e2[:, 1] - e1[:, 1] * e2[:, 0]) / 2
+    a_3d = np.linalg.norm(np.cross(co[:, 1] - co[:, 0], co[:, 2] - co[:, 0]), axis=1) / 2
+    k = len(m["ls"])
+    return np.sqrt(np.bincount(m["tp"], a_uv, k) / np.maximum(np.bincount(m["tp"], a_3d, k), 1e-12)) * SIZE
+
+
+tpm = np.zeros(n)                                                # texels a metre, per texel
+region = np.zeros(n, np.int32)
+mdpiece = np.zeros(n, np.int32)
+for p, m in enumerate(meshes):
+    sel = piece == p
+    tpm[sel] = face_tpm(m)[face[sel]]
+    region[sel] = m["region"][face[sel]]
+    mdpiece[sel] = m["mdpiece"][face[sel]]
+tpm = np.clip(tpm, 300, 20000)
+mat = np.empty(n, "U10")
+for p, name in enumerate(names):
+    sel = piece == p
+    mat[sel] = PIECE_MAT[name]
+    for (nm_, reg), key in REGION_MAT.items():
+        if nm_ == name:
+            mat[sel & (region == reg)] = key
+
+
+# ---------------------------------------------------------------------------------------------------- materials by place
+art_layers = []                                                  # (texel indices, picture, u, v) per mascot patch
+if ITEM == "jacket" and "HO_Jacket" in names:
+    pj = names.index("HO_Jacket")
+    BASE_J = bool(objs[pj].get("base"))                           # built on Larian's coat: band 103 and cuffs 107 are tagged
+    out_ = (piece == pj) & np.isin(region, (100, 102, 103, 107) if BASE_J else (100, 102))
+    # sleeves: past 3.5 cm down the arm from the shoulder joint (the layout's own split)
+    arm = {}
+    for s_ in ("_L", "_R"):
+        arm[s_] = (J("Shoulder" + s_), J("Elbow" + s_), J("Wrist" + s_))
+    side_L = P[:, 0] > 0
+    # Sleeve or body: by the jacket's own weights (more than half on the arm's bones), read per texel. A test by place
+    # ("down the arm and near its axis") left ragged blocks of the wrong colour round each armhole.
+    oj, mj_ = objs[pj], meshes[pj]
+    gname = {g.index: g.name for g in oj.vertex_groups}
+    vshare = np.array([sum(g.weight for g in v.groups if any(k_ in gname[g.group] for k_ in ("Shoulder", "Elbow", "Wrist", "Finger")))
+                       for v in oj.data.vertices])
+    tsel = np.flatnonzero(piece == pj)
+    arm_share = np.zeros(n)
+    arm_share[tsel] = np.einsum("nk,nk->n", bary[tsel], vshare[mj_["lv"][mj_["tl"][btri[tsel]]]])
+    # A Marvelous Designer drape (tools/create_hello_owlie_jacket_md.py) knows its pattern pieces: sleeve, cuff and band
+    # are those pieces, not a guess from weights (its 50 mm smoothed weights would blur the armhole) or heights.
+    md_names = json.loads(oj["md_pieces"]) if "md_pieces" in oj else None
+    if md_names:
+        is_md = lambda *pre: (piece == pj) & np.isin(mdpiece, [i_ for i_, nm_ in enumerate(md_names) if nm_.startswith(pre)])
+        md_sleeve, md_cuff, md_band = is_md("Sleeve", "Cuff"), is_md("Cuff"), is_md("Band")
+        arm_share = np.where(md_sleeve, 1.0, 0.0)
+    # On the jacket built on Larian's coat the white runs right round the torso as one band, level at armpit height
+    # (the user, 2026-11-30: "lower the white heart pattern so that it wraps aroud the torso, under the arms and around
+    # the back? I don't like how it just cuts off"). Larian's shoulder weights reach down the body's sides, so below
+    # that line the torso (within 17.2 cm of the middle: the sleeve's underside is further out there) is body, whatever
+    # its weights. WRAP_CM is mine: the armpit is at about 140 cm.
+    WRAP_CM = 139.5
+    torso_low = (np.abs(P[:, 0]) < 0.172) & ((P[:, 2] + H0) * 100.0 < WRAP_CM) if BASE_J else np.zeros(n, bool)
+    YOKE = np.full(n, WRAP_CM) if BASE_J else np.where(P[:, 1] > -0.012, 144.5, 146.0)   # [source: front; pack back-jacket: back]
+    sleeve = np.zeros(n, bool)
+    panel_arm = np.zeros(n, bool)
+    cuff = np.zeros(n, bool)
+    arm_s, arm_a, arm_r = np.zeros(n), np.zeros(n), np.zeros(n)   # along the arm (m), round it (rad), its radius (m)
+    # Along and round each sleeve in the frame the sleeve was BUILT in (tools/create_hello_owlie_jacket.py: a tube round
+    # mp_objlib.Limb's smoothed line through shoulder, elbow and wrist), so the white panel is one band of that tube.
+    # Two earlier ways stepped or wavered at the elbow: the bones' two straight axes, each with its own frame ("the
+    # white strips that run the length of the arm don't line up. it's broken around the elbow": the user, in game,
+    # 1.0.0.2), and the mean of the sleeve's own texels (uneven, by the atlas's own densities).
+    from mathutils import Vector as _Vec
+    sys.path.insert(0, str(ROOT / "tools"))
+    import mp_objlib as _ob
+    for s_, sel_side in (("_L", side_L), ("_R", ~side_L)):
+        sh, el, wr = arm[s_]
+        limb = _ob.Limb(None, [_Vec(sh), _Vec(el), _Vec(wr)])
+        pts_ = np.array([tuple(q) for q in limb.pts])
+        cum_ = np.asarray(limb.cum)
+        frames = [limb.frame(min(float(c_), limb.length - 1e-6)) for c_ in cum_]
+        A_ = np.array([tuple(f[1]) for f in frames]); E1 = np.array([tuple(f[2]) for f in frames]); E2 = np.array([tuple(f[3]) for f in frames])
+        mine_ = np.flatnonzero(sel_side & (arm_share > 0.5) & out_ & ~torso_low)
+        Q = P[mine_]
+        best_d, best_s, best_i, best_f = np.full(len(Q), np.inf), np.zeros(len(Q)), np.zeros(len(Q), int), np.zeros(len(Q))
+        for i_ in range(len(pts_) - 1):
+            seg = pts_[i_ + 1] - pts_[i_]
+            L_ = float(np.linalg.norm(seg))
+            f_ = np.clip(((Q - pts_[i_]) @ seg) / (L_ * L_), -3.0 if i_ == 0 else 0.0, 1.0 if i_ < len(pts_) - 2 else 3.0)
+            d_ = np.linalg.norm(Q - (pts_[i_] + f_[:, None] * seg), axis=1)
+            take = d_ < best_d
+            best_d[take], best_s[take], best_i[take], best_f[take] = d_[take], (cum_[i_] + f_ * L_)[take], i_, np.clip(f_, 0, 1)[take]
+        o_ = pts_[best_i] + best_f[:, None] * (pts_[best_i + 1] - pts_[best_i])
+        lerp_ = lambda M_: M_[best_i] * (1 - best_f[:, None]) + M_[best_i + 1] * best_f[:, None]
+        a_, e1_, e2_ = lerp_(A_), lerp_(E1), lerp_(E2)
+        rad_ = Q - o_
+        rad_ = rad_ - a_ * (rad_ * a_).sum(1)[:, None]
+        phi = np.arctan2((rad_ * e2_).sum(1), (rad_ * e1_).sum(1))
+        upv = np.array([0.0, 0.0, 1.0])
+        upp = upv[None] - a_ * (a_ @ upv)[:, None]
+        phi_up = np.arctan2((upp * e2_).sum(1), (upp * e1_).sum(1))      # the sleeve's top side in that frame
+        ang_ = (phi - phi_up + math.pi) % math.tau - math.pi
+        total = float(limb.length)
+        is_s = np.zeros(n, bool)
+        is_s[mine_] = True
+        sleeve |= is_s
+        cuff_ = md_cuff[mine_] if md_names else (region[mine_] == 107) if BASE_J else best_s > total - 0.080
+        cuff[mine_] = cuff_
+        panel_arm[mine_] = (np.abs(ang_) < math.radians(50.0)) & (best_s > 0.03) & ~cuff_
+        arm_s[mine_], arm_a[mine_], arm_r[mine_] = best_s, ang_, np.linalg.norm(rad_, axis=1)
+    zc = (P[:, 2] + H0) * 100.0                                   # cm above the sole
+    body_ = out_ & ~sleeve
+    front = P[:, 1] > -0.012
+    band = (out_ & md_band) if md_names else (out_ & (region == 103)) if BASE_J else body_ & (zc < 122.3)
+    if BASE_J:
+        cuff |= out_ & (region == 107)
+        body_ &= ~(region == 107)
+    yoke = body_ & (zc > YOKE)
+    white = (body_ & ~band & ~yoke) | panel_arm
+    mat[out_ & (white)] = "panel"
+    mat[band | cuff] = "rib"
+    if not BASE_J:
+        mat[(piece == pj) & (region == 103)] = "fleece"
+    if md_names:
+        # the shawl collar turned down shows its lining: lining texels high up that face away from the body
+        radial = np.stack([P[:, 0], P[:, 1] + 0.012, np.zeros(n)], 1)
+        radial /= np.maximum(np.linalg.norm(radial, axis=1), 1e-9)[:, None]
+        turned = (piece == pj) & (region == 101) & (zc > 138.0) & ((N * radial).sum(1) > 0.2)
+        mat[turned] = "collarin"
+        log("MD pieces: sleeve %d cuff %d band %d turned collar %d texels" % (md_sleeve.sum(), md_cuff.sum(), md_band.sum(), turned.sum()))
+    # Small pink hearts scattered on the white. Only WHOLE hearts: the first print (1.0.0.1) was cut at every edge of a
+    # panel and where the body's two ways of laying it met (the user: "you'll have half hearts or bits of them at the top
+    # and bottom"). So the body is laid as one sheet round it (the angle round the body times its mean radius, by
+    # height; the sheet's own join is at the open front), each heart is first measured over all its texels, and a heart
+    # is printed only if its whole area lies on white cloth. None under or beside the back patch.
+    ang_b = np.arctan2(P[:, 0], -(P[:, 1] - (-0.012)))            # round the body, 0 at the middle of the back
+    R_BODY = 0.165
+    hx = np.where(sleeve, arm_s, ang_b * R_BODY) * 1000.0
+    hy = np.where(sleeve, arm_a * arm_r, P[:, 2]) * 1000.0
+    CELL_H, HEART = 52.0, 17.0                                    # mm [source: about 1.5 cm hearts, 5 cm apart]
+    zone = np.where(sleeve, np.where(side_L, 1, 2), 0)
+    cand = np.flatnonzero((piece == pj) & (region == 100))
+    eligible = (mat[cand] == "panel")
+    gx, gy = np.floor(hx[cand] / CELL_H), np.floor(hy[cand] / CELL_H)
+    area_t = 1.0 / tpm[cand] ** 2 * 1e6                           # mm2 a texel
+    gg = np.linspace(-1.6, 1.6, 321)
+    X_, Y_ = np.meshgrid(gg, gg)
+    UNIT = float(((X_ * X_ + (1.15 * Y_ - np.sqrt(np.abs(X_))) ** 2) < 1.0).sum()) * (gg[1] - gg[0]) ** 2     # the heart's area, in half-sizes squared
+    rj = json.loads((ROOT / "projects/hello-owlie-jacket/review/stage3-jacket.json").read_text(encoding="utf-8"))["mascot_patch"]
+    inside_all, keys_all, sizes_all = [], [], []
+    for dx in (-1, 0, 1):
+        for dy in (-1, 0, 1):
+            cx_, cy_ = gx + dx, gy + dy
+            ox = (cx_ + 0.25 + 0.5 * tl.hash01(11, cx_, cy_)) * CELL_H
+            oy = (cy_ + 0.25 + 0.5 * tl.hash01(12, cx_, cy_)) * CELL_H
+            there = tl.hash01(13, cx_, cy_) < 0.8
+            sz = HEART * (0.8 + 0.4 * tl.hash01(14, cx_, cy_))
+            x_, y_ = (hx[cand] - ox) / (sz / 2), (hy[cand] - oy) / (sz / 2) + 0.25
+            sl_ = sleeve[cand]
+            x_, y_ = np.where(sl_, y_ - 0.25, x_), np.where(sl_, -x_ + 0.25, y_)      # on a sleeve the heart points to the cuff
+            ins = ((x_ * x_ + (1.15 * y_ - np.sqrt(np.abs(x_))) ** 2) < 1.0) & there
+            # not under or beside the back patch
+            at_patch = (zone[cand] == 0) & (np.abs(ox) < rj["width_mm"] / 2 + sz) & (np.abs(oy - (rj["centre_cm"][1] * 10.0 - H0 * 1000.0)) < rj["height_mm"] / 2 + sz)
+            ins &= ~at_patch
+            inside_all.append(ins)
+            keys_all.append((zone[cand].astype(np.int64) * 4000003 + (cx_.astype(np.int64) + 2000) * 4001 + (cy_.astype(np.int64) + 2000)))
+            sizes_all.append(sz)
+    K = np.concatenate([k_[i_] for k_, i_ in zip(keys_all, inside_all)])
+    A_ = np.concatenate([area_t[i_] for i_ in inside_all])
+    G_ = np.concatenate([(area_t * eligible)[i_] for i_ in inside_all])
+    S_ = np.concatenate([s_[i_] for s_, i_ in zip(sizes_all, inside_all)])
+    uk, inv = np.unique(K, return_inverse=True)
+    tot, good = np.bincount(inv, A_, len(uk)), np.bincount(inv, G_, len(uk))
+    size_k = np.zeros(len(uk))
+    size_k[inv] = S_
+    whole = (good > 0.97 * tot) & (tot > 0.90 * UNIT * (size_k / 2) ** 2)
+    ok_keys = set(uk[whole].tolist())
+    is_heart = np.zeros(len(cand), bool)
+    for k_, i_ in zip(keys_all, inside_all):
+        is_heart |= i_ & np.isin(k_, uk[whole])
+    mat[cand[is_heart & eligible]] = "bag"                        # the printed hearts: the accent pink on the panel's cloth
+    log("hearts", json.dumps(dict(candidates=int(len(uk)), printed_whole=int(whole.sum()))))
+# The jacket's zip, painted (the user on 1.0.0.10: "Having the zipper tape and teeth as a separate object isn't working.
+# it's not following the coat edge correctly and there are gaps and open space. I am thinking can we simply 'paint it
+# on'?"). Its path is the jacket's own edge (stage 3's zip_path: up each front edge, out along the lapel's lower edge),
+# so it cannot leave the cloth: within ZIP_TEETH mm of the edge the teeth (steel, one every ZIP_PITCH mm), from there to
+# ZIP_TAPE mm the tape (the rib cloth). Sizes mine, from the source's zip: teeth about 2.5 mm, tape about 4.
+ZIP_TEETH, ZIP_TAPE, ZIP_PITCH = 2.6, 6.6, 2.4
+zip_sel = None
+if ITEM == "jacket" and "HO_Jacket" in names and BASE_J:
+    zpath = json.loads((ROOT / "projects/hello-owlie-jacket/review/stage3-jacket.json").read_text(encoding="utf-8")).get("zip_path")
+    if zpath:
+        cz = np.flatnonzero((piece == pj) & (P[:, 1] > 0.02) & (np.abs(P[:, 0]) < 0.17))
+        best_d, best_s = np.full(len(cz), np.inf), np.zeros(len(cz))
+        Q = P[cz]
+        for side_, parts in zpath.items():
+            s0 = 0.0
+            for key_ in ("front", "lapel"):
+                pts_ = np.array(parts[key_], float)
+                # The user on 1.0.0.11 (a screenshot from under the lapel): "the zipper is running up the chest and not
+                # the edge of the lappel". In the front view the chest under the flap has the same x and z as the flap,
+                # and a 3 cm window in depth took both. So: the front edge's length stops 4 mm under the lapel's
+                # corner; the lapel's length ends 6 mm short of the tip (past it the path runs onto the chest) and
+                # takes only texels no more than 3.5 mm behind the flap's own face.
+                if key_ == "front":
+                    pts_ = pts_[pts_[:, 2] <= float(parts["lapel"][0][2]) - 0.004]
+                else:
+                    pts_ = pts_[:-2]
+                for i_ in range(len(pts_) - 1):
+                    seg = pts_[i_ + 1] - pts_[i_]
+                    L_ = float(np.linalg.norm(seg))
+                    if L_ < 1e-9:
+                        continue
+                    # Distance in the FRONT VIEW (x and z), within 3 cm of the edge in depth: the padded outside stands
+                    # 8 mm and more in front of the edge's own line, so in 3D the tape's band missed the front panel
+                    # and the zip showed on the lapels only.
+                    seg2 = seg[[0, 2]]
+                    L2 = float(seg2 @ seg2)
+                    if L2 < 1e-12:
+                        continue
+                    f_ = np.clip(((Q[:, [0, 2]] - pts_[i_][[0, 2]]) @ seg2) / L2, 0.0, 1.0)
+                    near_ = pts_[i_] + f_[:, None] * seg
+                    d_ = np.linalg.norm((Q - near_)[:, [0, 2]], axis=1)
+                    d_ = np.where(np.abs(Q[:, 1] - near_[:, 1]) > 0.03, np.inf, d_)
+                    if key_ == "lapel":                               # only the flap's own face, at or above its edge
+                        d_ = np.where(Q[:, 2] < (pts_[i_] + f_[:, None] * seg)[:, 2] - 0.001, np.inf, d_)
+                        d_ = np.where(Q[:, 1] < near_[:, 1] - 0.0035, np.inf, d_)
+                    take = d_ < best_d
+                    best_d[take], best_s[take] = d_[take], (s0 + f_ * L_)[take]
+                    s0 += L_
+        dmm, smm = best_d * 1000.0, best_s * 1000.0
+        teeth_zone = dmm < ZIP_TEETH
+        tape_zone = (dmm >= ZIP_TEETH) & (dmm < ZIP_TAPE) & (N[cz, 1] > 0.1)
+        tooth = teeth_zone & ((smm / ZIP_PITCH) % 1.0 < 0.62)
+        mat[cz[teeth_zone]] = "steel"
+        mat[cz[tape_zone]] = "rib"
+        zip_sel = dict(teeth=cz[tooth], gaps=cz[teeth_zone & ~tooth], tape=cz[tape_zone], tape_d=dmm[tape_zone], tooth_s=smm[tooth], tooth_d=dmm[tooth])
+        log("zip painted", json.dumps(dict(teeth_texels=int(tooth.sum()), gap_texels=int((teeth_zone & ~tooth).sum()), tape_texels=int(tape_zone.sum()))))
+ART_AT = []
+rep_dir = ROOT / "projects"
+if ITEM == "top" and "HO_Mascot" in names:
+    r_ = json.loads((ROOT / "projects/hello-owlie-top/review/stage3-crop-top.json").read_text(encoding="utf-8"))["mascot_patch"]
+    ART_AT.append(("HO_Mascot", r_, np.array([1.0, 0, 0]), r_["centre_cm"][0] / 100.0, None))
+if ITEM == "jacket" and "HO_JacketMascot" in names:
+    r_ = json.loads((ROOT / "projects/hello-owlie-jacket/review/stage3-jacket.json").read_text(encoding="utf-8"))["mascot_patch"]
+    ART_AT.append(("HO_JacketMascot", r_, np.array([-1.0, 0, 0]), r_["centre_cm"][0] / 100.0, None))
+if ITEM == "boots" and "HO_BootMascot" in names:
+    r_ = json.loads((ROOT / "projects/hello-owlie-boots/review/stage3-boots.json").read_text(encoding="utf-8"))["mascot_patch"]
+    for sg in (1, -1):
+        ART_AT.append(("HO_BootMascot", r_, np.array([1.0, 0, 0]), sg * r_["centre_cm"][0] / 100.0, sg))
+
+ao_file = CACHE / "ao.npy"
+if "rebake" in OPT or not ao_file.exists() or ao_file.stat().st_mtime < Path(bpy.data.filepath).stat().st_mtime:
+    np.save(ao_file, tl.bake_ao(meshes, AO_SIZE, AO_DISTANCE, AO_SAMPLES))
+    log("AO baked, %.0f s" % (time.time() - T0))
+ao = tl.sample_ao(np.load(ao_file), idx, SIZE).astype(np.float32)
+
+tone = np.zeros(n, np.float32)
+rough = np.zeros(n, np.float32)
+metal = np.zeros(n, np.float32)
+H = np.zeros(n, np.float32)                                      # mm
+alpha = np.ones(n, np.float32)
+cast = np.ones((n, 3), np.float32)
+dye = np.empty(n, "U17")
+target = {}                                                      # dye -> (linear colour wanted, the material that sets it)
+grain = tl.fbm(mm / 6.0, 1.0, 3, seed=5).astype(np.float32)
+fine = tl.fbm(mm / 0.8, 1.0, 2, seed=6).astype(np.float32)
+
+for key in sorted(set(mat.tolist())):
+    M = MATS[key]
+    sel = np.flatnonzero(mat == key)
+    dye[sel] = M["dye"]
+    rough[sel] = M["rough"]
+    metal[sel] = M.get("metal", 0.0)
+    if M["sw"]:
+        img, mean = swatch(M["sw"])
+        s = triplanar(img, mm[sel], N[sel], TILE_MM[M["sw"]], img.shape[0] + FADE_PX)
+        rel = np.clip(s[:, :3], 0, None)
+        l = rel @ LUM.astype(np.float32)
+        tone[sel] = M["tone"] * l
+        chroma = mean / float(mean @ LUM)
+        cast[sel] = np.clip(rel / np.maximum(l, 1e-4)[:, None] / chroma, 1 - CAST, 1 + CAST)
+        H[sel] = M["relief"] * s[:, 3]
+        rough[sel] += 0.05 * np.clip(-s[:, 3], -2, 2) * (M["relief"] > 0)      # hollows a little rougher
+        tgt = mean
+    elif M.get("metal"):
+        # Aged hardware (the user, 2026-11-29, of the belt buckle: "it looks too perfect as it is now"): grime in the
+        # recesses and in patches, pits, and scratches drawn as fine lines across it (texlib.aged_metal).
+        t_, h_, m_, r_, grime_ = tl.aged_metal(mm[sel], ao[sel], M["tone"], M["rough"], seed=70)
+        scratch = tl.smoothstep(0.62, 0.80, tl.fbm(mm[sel] * np.array([0.25, 3.0, 3.0]), 1.0, 2, seed=77)).astype(np.float32)
+        tone[sel] = t_ * (1 + 0.18 * scratch * (1 - grime_))
+        rough[sel] = r_ - 0.06 * scratch
+        metal[sel] = m_
+        H[sel] = h_ - 0.012 * scratch
+        tgt = np.array(M["target"])
+    else:
+        tone[sel] = M["tone"] * (1 + 0.07 * grain[sel])
+        rough[sel] += 0.07 * grain[sel] + 0.04 * fine[sel]
+        H[sel] = 0.004 * fine[sel] if M.get("metal") else 0.03 * grain[sel] + 0.012 * fine[sel]
+        tgt = np.array(M["target"]) if M["target"] is not None else None
+    if tgt is not None and (M["dye"] not in target or key in ("denim", "knit", "fleece", "nylon", "leather", "panel", "fur")):
+        target[M["dye"]] = (np.asarray(tgt, np.float64), key)
+log("materials", {k: int((mat == k).sum()) for k in sorted(set(mat.tolist()))}, "%.0f s" % (time.time() - T0))
+
+
+# ---------------------------------------------------------------------------------------------------- fur: fibres and shells
+# The fur reads as fibres, not as a cast surface: on the roll itself, streaks of light and dark along the pile and a
+# little relief; on the two see-through shells round it, fibres drawn into the alpha (more gaps on the outer shell), so
+# the outline is soft. The pile hangs: fibres run downward, a little askew. All numbers [mine].
+streak = tl.fbm(mm * np.array([1 / 1.0, 1 / 1.0, 1 / 10.0]), 1.0, 3, seed=21).astype(np.float32)
+clump = tl.fbm(mm / 9.0, 1.0, 2, seed=22).astype(np.float32)
+for key in ("fur", "pom"):
+    f_ = np.flatnonzero(mat == key)
+    if len(f_):
+        tone[f_] *= (1 + 0.05 * streak[f_] + 0.03 * clump[f_])
+        H[f_] += 0.07 * streak[f_] + 0.10 * clump[f_]
+for key, cut_by_tag in (("shell", {93: -0.25, 94: 0.08, 111: -0.25, 112: 0.08}), ("pshell", {95: -0.25, 96: 0.08})):
+    f_ = np.flatnonzero(mat == key)
+    if len(f_):
+        thr = np.zeros(len(f_), np.float32)
+        for t_, v_ in cut_by_tag.items():
+            thr[region[f_] == t_] = v_
+        fib = tl.fbm(mm[f_] * np.array([1 / 0.9, 1 / 0.9, 1 / 12.0]), 1.0, 2, seed=23).astype(np.float32) + 0.35 * clump[f_]
+        alpha[f_] = (fib > thr).astype(np.float32)
+        tone[f_] *= 1 + 0.08 * streak[f_]
+        dye[f_] = MATS[key]["dye"]
+
+# ---------------------------------------------------------------------------------------------------- the jacket's quilting and seams
+if ITEM == "jacket" and "HO_Jacket" in names:
+    # the white panels are quilted in diamonds [source]: a soft pillow between stitched lines 48 mm apart
+    q_ = np.flatnonzero(np.isin(mat, ("panel", "bag")) & (piece == pj) & (region == 100))
+    QUILT, Q_DEEP = 48.0, 0.9
+    da = np.abs(((hx[q_] + hy[q_]) / math.sqrt(2) / QUILT + 0.5) % 1.0 - 0.5) * QUILT
+    db = np.abs(((hx[q_] - hy[q_]) / math.sqrt(2) / QUILT + 0.5) % 1.0 - 0.5) * QUILT
+    dq = np.minimum(da, db)
+    H[q_] += Q_DEEP * (1 - np.exp(-(dq / 7.0) ** 2)) - Q_DEEP * 0.6
+    tone[q_] *= 1 - 0.10 * np.exp(-(dq / 1.2) ** 2)
+    # seams where the colours meet: a groove and a row of stitches either side
+    def seam(sel_, d_, s_):
+        th, hole = tl.stitch(np.abs(d_), s_, 2.6, 3.4, 0.8)
+        tone[sel_] = tone[sel_] * (1 - 0.6 * th) + np.minimum(1.0, tone[sel_] * 1.15) * 0.6 * th
+        tone[sel_] *= 1 - 0.35 * hole
+        H[sel_] += 0.18 * th - 0.15 * hole - 0.45 * np.exp(-(d_ / 0.9) ** 2)
+    bod = np.flatnonzero(body_ & (piece == pj) & (region == 100))
+    for line_cm in (None, 122.3):
+        zl = YOKE[bod] if line_cm is None else np.full(len(bod), line_cm)
+        seam(bod, (zc[bod] - zl) * 10.0, hx[bod])
+    slv = np.flatnonzero(sleeve)
+    seam(slv, (np.abs(arm_a[slv]) - math.radians(50.0)) * arm_r[slv] * 1000.0, arm_s[slv] * 1000.0)
+    log("quilting", json.dumps(dict(texels=int(len(q_)), pitch_mm=QUILT, deep_mm=Q_DEEP)))
+    if zip_sel is not None:                                       # the painted zip's relief: rounded teeth, dark between them, a stitched tape
+        zs = zip_sel
+        along = np.abs((zs["tooth_s"] / ZIP_PITCH) % 1.0 / 0.62 - 0.5) * 2          # 0 at a tooth's middle, 1 at its end
+        H[zs["teeth"]] += 0.55 * np.sqrt(np.clip(1 - along ** 2, 0, 1)) * np.clip(1.2 - zs["tooth_d"] / ZIP_TEETH, 0.3, 1.0)
+        tone[zs["teeth"]] *= 1.0
+        H[zs["gaps"]] -= 0.25
+        tone[zs["gaps"]] *= 0.35
+        tone[zs["tape"]] *= 0.90
+        H[zs["tape"]] += 0.12 - 0.35 * np.exp(-((zs["tape_d"] - ZIP_TAPE) / 0.6) ** 2) - 0.2 * np.exp(-((zs["tape_d"] - (ZIP_TAPE - 1.2)) / 0.35) ** 2)
+
+# ---------------------------------------------------------------------------------------------------- the mascot's artwork
+art_used = {}
+BORDER = np.array([0.105, 0.045, 0.020], np.float32)              # the patch's rim and anything outside the drawing: its dark brown border
+for name, r_, right, cx, sg in ART_AT:
+    p_ = names.index(name)
+    e = np.flatnonzero((piece == p_) & ((P[:, 0] > 0) == (sg > 0) if sg else True))
+    img = tl.load_png(ROOT / r_["art"])                           # rows from the bottom
+    x0, y0, x1, y1 = r_["art_crop_px"]
+    hgt = img.shape[0]
+    u = ((P[e] @ right) - cx * right[0]) / (r_["width_mm"] / 1000.0) + 0.5
+    v = ((r_["centre_cm"][1] / 100.0 - H0) + r_["height_mm"] / 2000.0 - P[e, 2]) / (r_["height_mm"] / 1000.0)   # 0 at the top
+    px = x0 + u * (x1 - x0) - 0.5
+    py = (hgt - 1) - (y0 + v * (y1 - y0) - 0.5)
+    rgba = tl.bilinear(img.astype(np.float32), px, py, wrap=False)
+    rgb = tl.lin(np.clip(rgba[:, :3], 0, 1)).astype(np.float32)
+    a_ = np.clip(rgba[:, 3], 0, 1)[:, None] * ((u > 0) & (u < 1) & (v > 0) & (v < 1))[:, None]
+    face_ = region[e] == 50
+    col = np.where(face_[:, None], rgb * a_ + BORDER[None] * (1 - a_), BORDER[None])
+    cast[e] = np.clip(col, 0, 1)
+    tone[e] = 1.0
+    dye[e] = "Metal_Tertiary"
+    lum = col @ LUM.astype(np.float32)
+    H[e] = 0.10 * (np.sqrt(np.clip(lum, 0, 1)) - 0.45) + 0.03 * fine[e]          # embroidery: the stitches' own light and dark as relief
+    rough[e] = 0.86
+    target["Metal_Tertiary"] = (np.array([1.0, 1.0, 1.0]), "art")
+    art_used[f"{name}{'' if not sg else ('_L' if sg > 0 else '_R')}"] = dict(file=r_["art"], texels=int(len(e)), covered=round(float((a_[face_] > 0.5).mean()), 3))
+log("mascot art", json.dumps(art_used))
+# the cord takes the pink cloth's own colour
+if "Cloth_Primary" not in target and (mat == "cord").any():
+    target["Cloth_Primary"] = (np.asarray(swatch("nylon")[1], np.float64), "cord")
+
+# ---------------------------------------------------------------------------------------------------- construction lines
+def loop_faces(m):
+    return np.repeat(np.arange(len(m["ls"])), m["lt"])
+
+
+def face_normals(o):
+    a = np.empty(len(o.data.polygons) * 3)
+    o.data.polygons.foreach_get("normal", a)
+    return a.reshape(-1, 3) @ np.array(o.matrix_world, np.float64)[:3, :3].T
+
+
+def sharp_lines(o, m, angle=50.0):
+    """Polylines along the edges where a piece's surface turns sharply: a strap's or a patch's own outline."""
+    fn = face_normals(o)
+    order = np.argsort(m["le"], kind="stable")
+    e, f = m["le"][order], loop_faces(m)[order]
+    i = np.flatnonzero(e[1:] == e[:-1])
+    pick = (fn[f[i]] * fn[f[i + 1]]).sum(1) < math.cos(math.radians(angle))
+    pairs = [tuple(int(v) for v in m["ev"][k]) for k in np.unique(e[i[pick]])]
+    return [m["co"][c] for c in tl.chains(pairs, split_junctions=True) if len(c) >= 2]
+
+
+def border_lines(m, key, faces):
+    """Polylines between faces whose key differs (key: per face)."""
+    mk = dict(m, region=key)
+    edges = tl.edge_kinds(mk, faces)
+    return tl.lines_of(mk, edges, lambda kind, r1, r2, mid, d: kind == "border")
+
+
+def near(lines, sel, radius):
+    """Distance (mm; inf beyond radius) and arc length (mm) from the texels sel to polylines."""
+    if not lines:
+        return np.full(len(sel), np.inf), np.zeros(len(sel))
+    d, s, _ = tl.kd_near(tl.line_samples(lines, 0.0005), P[sel], radius / 1000.0)
+    return d * 1000.0, s * 1000.0
+
+
+def sew(sel, d, s, offset, pitch, width, thread, groove=0.0):
+    """A row of stitches at `offset` mm either side of a line, on the texels sel."""
+    th, hole = tl.stitch(d, s, offset, pitch, width)
+    if thread:                                                   # its own dye: the denim's gold topstitching
+        tone[sel] = tone[sel] * (1 - th) + thread["tone"] * th * (0.85 + 0.15 * ao[sel])
+        dye[sel[th > 0.45]] = thread["dye"]
+        cast[sel[th > 0.45]] = 1.0
+        target.setdefault(thread["dye"], (np.array(thread["target"]), "stitch"))
+    else:                                                        # the piece's own colour, a paler thread
+        tone[sel] = tone[sel] * (1 - 0.8 * th) + np.minimum(1.0, tone[sel] * 2.4 + 0.10) * 0.8 * th
+    tone[sel] *= 1 - 0.5 * hole
+    H[sel] += 0.22 * th - 0.18 * hole
+    if groove:
+        H[sel] -= groove * np.exp(-(np.where(np.isfinite(d), d, 99.0) / 0.8) ** 2)
+    rough[sel] += 0.06 * th
+
+
+lines_drawn = {}
+for p, (o, m, name) in enumerate(zip(objs, meshes, names)):
+    key = PIECE_MAT[name]
+    sel = np.flatnonzero((piece == p) & (mat == key))
+    if not len(sel):
+        continue
+    edge = sharp_lines(o, m) if key in EDGE_WEAR and name not in ("HO_Cutoffs", "HO_CropTop", "HO_BootUpper") else []
+    if edge:
+        d, s = near(edge, sel, 8.0)
+        if name in EDGE_STITCH:
+            off, pitch, width, thread = EDGE_STITCH[name]
+            sew(sel, d, s, off, pitch, width, thread)
+        w = np.exp(-(np.where(np.isfinite(d), d, 99.0) / 1.1) ** 2) * (0.6 + 0.4 * np.clip(grain[sel] + 0.5, 0, 1))
+        tone[sel] *= 1 + EDGE_WEAR[key] * w
+        rough[sel] += 0.08 * w
+        lines_drawn[name] = dict(edges=len(edge), length_m=round(float(sum(np.linalg.norm(np.diff(c, axis=0), axis=1).sum() for c in edge)), 2))
+    seams = []
+    if name == "HO_Cutoffs":                                     # panel seams, the waistband's lower edge and its top
+        reg, pan = m["region"], m["panel"]
+        k = np.where(reg == 4, 900, np.where(np.isin(reg, (1, 2, 3)), pan * 10 + (reg == 1), -1))
+        seams = border_lines(m, k, np.flatnonzero(k >= 0))
+        thread, rows = None, (3.0, 4.0, 1.1)
+    elif name == "HO_CropTop":                                   # side and shoulder seams: front from back
+        ctr = np.add.reduceat(m["co"][m["lv"]], m["ls"]) / m["lt"][:, None]
+        main = np.flatnonzero(m["region"] == 40)
+        seams = border_lines(m, (ctr[:, 1] > -0.012).astype(np.int32), main)
+        thread, rows = None, (2.5, 3.6, 0.8)
+    elif name == "HO_BootUpper":                                 # where the upper's parts are sewn: its UV seams
+        mk = dict(m, region=np.where(m["region"] == 82, 82, 80))
+        edges = tl.edge_kinds(mk, np.flatnonzero(m["region"] != 82), tl.edge_seams(o))
+        seams = tl.lines_of(mk, edges, lambda kind, r1, r2, mid, d: kind == "seam")
+        seams = [c for c in seams if np.linalg.norm(np.diff(c, axis=0), axis=1).sum() > 0.03]
+        thread, rows = None, (2.6, 3.4, 0.9)
+    # Off since 1.0.0.20 (--collar-stitching turns it on). In game it had gaps and differed side to side (the user:
+    # "the stitching on the collar isn't consistent. there are gaps and isn't symmetrical on both sides... We can drop
+    # this if you feel it will be problematic"): the rim comes out as 27 separate lines, each with its own stitch phase,
+    # on a layout of 290 islands that is not the same on both sides, though the mesh is.
+    if name == "HO_Jacket" and objs[p].get("base") and "--collar-stitching" in ARGS:
+        # A row of stitching round the collar's and lapels' edges (the user on 1.0.0.18: "add some light stitching
+        # around the edges of the collar so it doesn't look so plain"): 5 mm in from where the outside meets the
+        # underside, above 144 cm (the collar and the lapels; the fronts below have the zip). Only on the pink cloth,
+        # so the painted zip's tape along each lapel's lower edge keeps its own look. Light: no groove.
+        ctr = np.add.reduceat(m["co"][m["lv"]], m["ls"]) / m["lt"][:, None]
+        high = np.flatnonzero((ctr[:, 2] + H0 > 1.44) & np.isin(m["region"], (100, 101)))
+        collar = border_lines(m, np.where(m["region"] == 101, 101, 100), high)
+        if collar:
+            # Only on the faces that ARE the collar's and lapels' edge: the outside faces at the rim and their
+            # neighbours. By distance alone the chest under each lapel's tip took the stitches too (the flap's edge
+            # hovers a few mm over it): the layered-part lesson of the painted zip, again.
+            import bmesh as _bmesh
+            _bm = _bmesh.new()
+            _bm.from_mesh(objs[p].data)
+            _bm.faces.ensure_lookup_table()
+            _rg = _bm.faces.layers.int["HO_Region"]
+            ring = set()
+            for e_ in _bm.edges:
+                fs_ = e_.link_faces
+                if len(fs_) == 2 and {fs_[0][_rg], fs_[1][_rg]} == {100, 101} and (e_.verts[0].co.z + e_.verts[1].co.z) / 2 + H0 > 1.44:
+                    ring.update(f_.index for f_ in fs_ if f_[_rg] == 100)
+            ring |= {g_.index for i_ in list(ring) for e_ in _bm.faces[i_].edges for g_ in e_.link_faces if g_[_rg] == 100}
+            _bm.free()
+            sel_c = sel[np.isin(face[sel], np.fromiter(ring, int))]
+            d, s = near(collar, sel_c, 8.0)
+            sew(sel_c, d, s, 5.0, 3.2, 0.8, None)
+            lines_drawn[name + " collar stitching"] = dict(lines=len(collar), length_m=round(float(sum(np.linalg.norm(np.diff(c, axis=0), axis=1).sum() for c in collar)), 2))
+    if seams:
+        d, s = near(seams, sel, 8.0)
+        sew(sel, d, s, *rows, thread, groove=0.30)
+        lines_drawn[name + " seams"] = dict(lines=len(seams), length_m=round(float(sum(np.linalg.norm(np.diff(c, axis=0), axis=1).sum() for c in seams)), 2))
+log("lines", json.dumps(lines_drawn), "%.0f s" % (time.time() - T0))
+
+# ---------------------------------------------------------------------------------------------------- the maker's badge
+# Pressed into the belt's back, beside the centre loop, black on black (shared/badge/README.md; the user, 2026-11-29: "put
+# the maker's badge on the belt on the backside. as always, make it discreet"): sunk, matte, a touch darker, in the belt's
+# own dye. Its patch of the belt was moved to free room at 10 texels a mm (tools/uv_hello_owlie.py --badge; the move is in
+# the stage-5 report). The leather, stitching and wear are read by place in the world, so they run on across the patch;
+# only the lettering needs the patch's own coordinates: each texel goes back through the move onto the belt's straight
+# island, whose axes are along and across the belt. It reads towards the workbench's -X at the back (mirror-handed).
+BADGE_ART, BADGE_PX = ROOT / "shared/badge/badge-natural20.png", 40.0      # 57 x 23.5 mm at 40 px a mm
+BADGE_ = dict(press=0.17, rough=0.14, darker=0.14)               # a pale pink belt: lighter than on black leather [mine]
+badge_rep = None
+UVREP = json.loads((ROOT / f"projects/hello-owlie/review/stage5-uv-{ITEM}.json").read_text(encoding="utf-8"))
+if "badge" in UVREP:
+    mv = UVREP["badge"]
+    pb = np.flatnonzero((piece == names.index(mv["piece"])) & np.isin(face, mv["faces"]))
+    assert len(pb), "the badge's faces hold no texels"
+    pxy = np.stack([idx[pb] % SIZE, idx[pb] // SIZE], 1).astype(np.float64) + 0.5
+    back = (pxy - np.array(mv["to_centre_px"])) / mv["scale"] / mv["belt_texels_per_mm"]      # mm from the patch's middle, on the belt's island
+    ax = int(np.argmax([abs(np.corrcoef(back[:, j], P[pb, 0])[0, 1]) for j in (0, 1)]))     # the map axis that runs along the belt
+    rd = np.corrcoef(back[:, ax], -P[pb, 0])[0, 1]
+    upc = np.corrcoef(back[:, 1 - ax], P[pb, 2])[0, 1]
+    X, Y = np.sign(rd) * back[:, ax], np.sign(upc) * back[:, 1 - ax]
+    ink, deep, _ = tl.decal(BADGE_ART, BADGE_PX, X, Y)
+    H[pb] -= (BADGE_["press"] * deep).astype(np.float32)
+    rough[pb] += BADGE_["rough"] * ink
+    tone[pb] *= 1 - BADGE_["darker"] * ink
+    badge_rep = dict(BADGE_, texels=int(len(pb)), reading_corr=round(float(abs(rd)), 3), up_corr=round(float(abs(upc)), 3),
+                     letters_texels=int((ink > 0.5).sum()), px_per_mm=round(float(np.median(tpm[pb])) / 1000, 2),
+                     span_mm=[round(float(np.ptp(X)), 1), round(float(np.ptp(Y)), 1)])
+log("badge", json.dumps(badge_rep) if badge_rep else "none: no \"badge\" in the stage-5 report (run tools/uv_hello_owlie.py --item=top --badge --save)")
+
+
+# ---------------------------------------------------------------------------------------------------- thread cards
+def cards(name, cloth, cell_mm, width_mm, solid, lengths, seed, root_tone=None):
+    """Threads drawn into a card piece's alpha: each card runs from the cloth's cut (root) to its tip."""
+    if name not in names:
+        return None
+    p, c = names.index(name), meshes[names.index(cloth)]
+    m = meshes[p]
+    tree = BVHTree.FromPolygons(c["co"].tolist(), [c["lv"][a:a + k].tolist() for a, k in zip(c["ls"], c["lt"])])
+    dist = np.array([tree.find_nearest(v.tolist())[3] for v in m["co"]])
+    tip = (dist > 0.002).astype(np.float64)[m["lv"]]             # per loop: 0 at the cut, 1 at the thread's end
+    sel = np.flatnonzero(piece == p)
+    tri = m["tl"][btri[sel]]
+    t = np.einsum("nk,nk->n", bary[sel], tip[tri])
+    uv, tv = m["uv"][tri].astype(np.float64), tip[tri]
+    e1, e2 = uv[:, 1] - uv[:, 0], uv[:, 2] - uv[:, 0]
+    det = e1[:, 0] * e2[:, 1] - e1[:, 1] * e2[:, 0]
+    det = np.where(np.abs(det) < 1e-14, 1e-14, det)
+    gu = ((tv[:, 1] - tv[:, 0]) * e2[:, 1] - (tv[:, 2] - tv[:, 0]) * e1[:, 1]) / det
+    gv = ((tv[:, 2] - tv[:, 0]) * e1[:, 0] - (tv[:, 1] - tv[:, 0]) * e2[:, 0]) / det
+    across = np.where(np.abs(gu) > np.abs(gv), idx[sel] // SIZE, idx[sel] % SIZE) / tpm[sel] * 1000.0     # mm along the cut
+    # Threads: one to a cell along the cut, each with its own length, lean and waver, thinner to its tip. A thread may
+    # lean into the next cell, so each texel asks its own cell and both neighbours. (The first cards drew every
+    # thread straight down its own cell and read as a comb: the user's source has ragged, leaning threads.)
+    cell0 = np.floor(across / cell_mm).astype(np.int64)
+    on = np.zeros(len(sel), bool)
+    shade_ = np.ones(len(sel), np.float32)
+    for dc in (-1, 0, 1):
+        cell = cell0 + dc
+        centre = cell + 0.5 + 0.5 * (tl.hash01(seed, cell) - 0.5)
+        lean = 1.8 * (tl.hash01(seed + 4, cell) - 0.5)
+        phase = math.tau * tl.hash01(seed + 5, cell)
+        length = lengths[0] + (lengths[1] - lengths[0]) * tl.hash01(seed + 1, cell) ** 1.5
+        there = tl.hash01(seed + 2, cell) < 0.85
+        pos = centre + lean * t + 0.22 * np.sin(5.0 * t + phase) * t
+        wide = width_mm * (1.0 - 0.35 * np.clip(t / np.maximum(length, 1e-3), 0, 1))
+        hit = (np.abs(across / cell_mm - pos) * cell_mm < wide / 2) & (t < length) & there
+        shade_ = np.where(hit & ~on, 0.80 + 0.40 * tl.hash01(seed + 3, cell), shade_).astype(np.float32)
+        on |= hit
+    alpha[sel] = np.where(on | (t < solid), 1.0, 0.0)
+    tone[sel] *= shade_                                          # each thread its own shade
+    if root_tone is not None:                                    # at the cut the threads are still the cloth: its tone there
+        tone[sel] *= root_tone + (1 - root_tone) * np.clip(t / 0.5, 0, 1)
+    return dict(texels=int(len(sel)), opaque_share=round(float(alpha[sel].mean()), 3), texel_mm=round(float(1000 / np.median(tpm[sel])), 3))
+
+
+
+card_stats = {"HO_Fringe": cards("HO_Fringe", "HO_Cutoffs", 1.5, 1.0, 0.08, (0.25, 1.0), 31)}
+log("cards", json.dumps(card_stats))
+DEFAULT_MATERIAL = dict(shader="CHAR_BASE_AlphaTest_2S", normal_encoding="bg3-ag", mask_slots=[], colors={})
+
+# ---------------------------------------------------------------------------------------------------- shade, encode
+shade = AO_FLOOR + (1 - AO_FLOOR) * ao
+flat = np.isin(mat, ("fringe", "art", "shell", "pshell", "fur", "pom"))    # fur under its own shells is not in shadow
+is_metal = np.isin(mat, ("steel",))                    # their grime is already in (aged_metal)
+tone *= np.where(flat, 0.8 + 0.2 * ao, np.where(is_metal, 1.0, shade))
+rough += 0.10 * (1 - ao)
+# the top's turned cut edge: 1.8 mm of cloth seen edge-on. Left at the cloth's tone it caught the light as a pale line
+# along every armhole and the neck (first textured renders, 2026-11-29): it is the shaded inside of a cut.
+turned = (mat == "knit") & (region == 41)
+tone[turned] *= 0.7
+rough[turned] = 0.97
+tl.check_finite(tone=tone, rough=rough, H=H, cast=cast)
+clipped = {k: round(float((tone[mat == k] > 1).mean()), 4) for k in sorted(set(mat.tolist()))}
+tone, rough = np.clip(tone, 0.02, 1).astype(np.float32), np.clip(rough, 0.15, 0.97).astype(np.float32)
+nrm = tl.height_to_normal(SIZE, idx, H, P, (1.0 / tpm).astype(np.float32))
+tilt = tl.tilt_degrees(nrm)
+steps = len(tl.height_steps(SIZE, idx, H, P))
+log("normals %.0f s" % (time.time() - T0))
+
+seen = (ao > 0.3) & (alpha > 0.5)
+colours, solved = {}, {}
+for name, (tgt, key) in sorted(target.items()):
+    sel = (dye == name) & seen & ((mat == key) if key != "stitch" else True)
+    mean_tone = float(tone[sel].mean()) if sel.any() else 1.0
+    c = tgt / (mean_tone * tl.cone_weight(tl.CONES[name]))
+    solved[name] = dict(sets=key, target_linear=[round(float(x), 4) for x in tgt], mean_tone=round(mean_tone, 3),
+                        texels=int((dye == name).sum()), over_1=bool((c > 1).any()))
+    colours[name] = [round(float(x), 4) for x in np.clip(c, 0, 1)]
+undyed = sorted(set(dye.tolist()) - set(colours))
+assert not undyed, undyed
+
+atlas = tl.Atlas(SIZE, idx, 24)
+clear = atlas.clear_block(160) or tl.free_block(SIZE, idx, 160)
+assert clear is not None, "no room for the see-through block"
+maps = tl.encode_maps(atlas, tone, nrm, rough, metal, dye, clear, "Leather_Primary", 160, alpha=alpha, cast=cast)
+prev = tl.preview_maps(atlas, tone, nrm, dye, colours, alpha=alpha, cast=cast, as_built=True)
+for k, arr in maps.items():
+    tl.write_png(TEX / f"{PRE}{k}.png", arr)
+for k, arr in prev.items():
+    tl.write_png(CACHE / f"preview_{k}.png", arr)
+tl.write_png(CACHE / "preview_pm.png", maps["PM"])
+
+mj = json.loads((PROJECT / "art/material.json").read_text(encoding="utf-8")) if (PROJECT / "art/material.json").exists() else dict(DEFAULT_MATERIAL)
+mj["colors"] = colours
+if not PRE:
+    MATJSON.write_text(json.dumps(mj, indent=2) + "\n", encoding="utf-8", newline="\n")
+
+
+def stats(sel):
+    return dict(texels=int(sel.sum()), tone=[round(float(x), 3) for x in np.percentile(tone[sel], (5, 50, 95))],
+                rough=[round(float(x), 3) for x in np.percentile(rough[sel], (5, 50, 95))],
+                tilt_deg=round(float(tilt[sel].mean()), 2), tilt_p99=round(float(np.percentile(tilt[sel], 99)), 1))
+
+
+rep = dict(item=ITEM, size=SIZE, texels=n, fill=round(n / SIZE ** 2, 3), clear_block=list(clear), cast=CAST, 
+           swatches={k: dict(file=f"reference/game/hello-owlie/refpack/out/swatch-{k}.png", tile_mm=v) for k, v in TILE_MM.items()},
+           mascot_art=art_used, colours=colours, solved=solved, tone_over_1_share=clipped, height_steps=steps, lines=lines_drawn, cards=card_stats, badge=badge_rep,
+           materials={k: stats(mat == k) for k in sorted(set(mat.tolist()))}, seconds=round(time.time() - T0))
+REPORT.write_text(json.dumps(rep, indent=1) + "\n", encoding="utf-8", newline="\n")
+log(json.dumps({k: rep[k] for k in ("colours", "tone_over_1_share", "height_steps", "seconds")}))
+log(json.dumps(rep["materials"]))

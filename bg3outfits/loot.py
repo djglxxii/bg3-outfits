@@ -96,8 +96,14 @@ def treasure_tables(m: dict, loot: dict) -> str:
     text = (f'new treasuretable "{m["treasure_table"]}"\nCanMerge 1\nnew subtable "1,1"\n'
             f'object category "I_{entry}",1,0,0,0,0,0,0,0\n')
     if loot["delivery"] == "container":
-        text += f'\nnew treasuretable "{bag_table(m)}"\n'
-        for item in loot["items"]:
-            # Separate guaranteed draws: one of EACH piece, not a random choice.
-            text += f'new subtable "1,1"\nobject category "I_{item}",1,0,0,0,0,0,0,0\n'
+        text += "\n" + bag_contents(m, loot)
+    return text
+
+
+def bag_contents(m: dict, loot: dict) -> str:
+    """A container's own table: one guaranteed draw per listed item."""
+    text = f'new treasuretable "{bag_table(m)}"\n'
+    for item in loot["items"]:
+        # Separate guaranteed draws: one of EACH piece, not a random choice.
+        text += f'new subtable "1,1"\nobject category "I_{item}",1,0,0,0,0,0,0,0\n'
     return text

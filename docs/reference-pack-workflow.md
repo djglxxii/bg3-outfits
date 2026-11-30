@@ -101,8 +101,10 @@ the user (i.e. me) to identify objects that should be rendered as separate thing
 - Copy the source to `projects/<slug>/reference/source/` and strip its metadata.
 - Inspect it closely (zoomed crops of every region) and write `projects/<slug>/reference/pack/objects.md`: one row
   per thing to construct, with **the object it is** (a tube cut by planes, a band of one width, a flat patch, a pouch,
-  a strap, a frame, a shell over a form), whether the source shows it, partly shows it or it must be invented, what
-  lies behind any opening, and which item it belongs to.
+  a strap, a frame, a shell over a form), how much evidence there is for it (seen, inferred from what is seen, from how such
+  garments are made, a guess, or an art choice: skill `references/reference-matching.md` §1), what
+  lies behind any opening, which item it belongs to, and for a collar, lapel, facing or cuff whether it is cut in
+  one with a panel and folded.
 - Go through the list with the user before anything is painted or built: what is missing, what should not be built,
   which things are separate pieces and which are surface detail only, and how the items are split. Their answers are
   recorded in the file. Nothing in step 2 onward starts without it.

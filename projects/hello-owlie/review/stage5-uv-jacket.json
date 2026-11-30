@@ -1,0 +1,355 @@
+{
+ "size": 4096,
+ "margin_px": 8,
+ "density_relative": {
+  "main": 1.0,
+  "art": 1.5,
+  "trim": 0.8,
+  "metal": 0.6,
+  "threads": 0.7,
+  "inner": 0.4
+ },
+ "pieces": {
+  "HO_Jacket": {
+   "still_not_discs": 0,
+   "seam_edges": 553,
+   "uneven_islands": [
+    {
+     "faces": 32,
+     "group": "main",
+     "min": 0.58,
+     "max": 1.47,
+     "area_share_off_0_8_to_1_25": 0.034,
+     "off_faces_centre_mm": [
+      -51,
+      125,
+      1186
+     ]
+    },
+    {
+     "faces": 150,
+     "group": "main",
+     "min": 0.92,
+     "max": 1.9,
+     "area_share_off_0_8_to_1_25": 0.008,
+     "off_faces_centre_mm": [
+      555,
+      15,
+      1238
+     ]
+    },
+    {
+     "faces": 150,
+     "group": "main",
+     "min": 0.91,
+     "max": 1.92,
+     "area_share_off_0_8_to_1_25": 0.008,
+     "off_faces_centre_mm": [
+      -555,
+      15,
+      1238
+     ]
+    },
+    {
+     "faces": 32,
+     "group": "main",
+     "min": 0.58,
+     "max": 1.47,
+     "area_share_off_0_8_to_1_25": 0.034,
+     "off_faces_centre_mm": [
+      51,
+      125,
+      1186
+     ]
+    }
+   ],
+   "islands": 33,
+   "smart_faces": 0
+  },
+  "HO_JacketMascot": {
+   "still_not_discs": 0,
+   "seam_edges": 210,
+   "islands": 3,
+   "smart_faces": 0
+  }
+ },
+ "groups": {
+  "main": {
+   "area_cm2": 8000.2,
+   "texels_per_m": 2999,
+   "face_density_p5": 0.91,
+   "face_density_p95": 1.13
+  },
+  "inner": {
+   "area_cm2": 1600.8,
+   "texels_per_m": 1200,
+   "face_density_p5": 0.94,
+   "face_density_p95": 1.07
+  },
+  "art": {
+   "area_cm2": 150.2,
+   "texels_per_m": 4499,
+   "face_density_p5": 1.0,
+   "face_density_p95": 1.0
+  }
+ },
+ "fill_percent": 46.1,
+ "left_overlap_cells": 213,
+ "zero_area_faces": 0,
+ "flipped_faces_left": 0,
+ "flipped_triangles_left": 0,
+ "flipped_right": 0,
+ "loops_outside_0_1": 0,
+ "overlap_pairs": [
+  [
+   [
+    "HO_Jacket",
+    "inner",
+    [
+     -113,
+     86,
+     1461
+    ]
+   ],
+   [
+    "HO_Jacket",
+    "inner",
+    [
+     -108,
+     91,
+     1460
+    ]
+   ]
+  ],
+  [
+   [
+    "HO_Jacket",
+    "inner",
+    [
+     -108,
+     91,
+     1460
+    ]
+   ],
+   [
+    "HO_Jacket",
+    "inner",
+    [
+     -113,
+     86,
+     1461
+    ]
+   ]
+  ],
+  [
+   [
+    "HO_Jacket",
+    "main",
+    [
+     112,
+     90,
+     1455
+    ]
+   ],
+   [
+    "HO_Jacket",
+    "main",
+    [
+     113,
+     87,
+     1461
+    ]
+   ]
+  ],
+  [
+   [
+    "HO_Jacket",
+    "main",
+    [
+     -94,
+     -18,
+     1567
+    ]
+   ],
+   [
+    "HO_Jacket",
+    "main",
+    [
+     -99,
+     -15,
+     1564
+    ]
+   ]
+  ],
+  [
+   [
+    "HO_Jacket",
+    "main",
+    [
+     -97,
+     -20,
+     1566
+    ]
+   ],
+   [
+    "HO_Jacket",
+    "main",
+    [
+     -99,
+     -15,
+     1564
+    ]
+   ]
+  ],
+  [
+   [
+    "HO_Jacket",
+    "main",
+    [
+     152,
+     -100,
+     1471
+    ]
+   ],
+   [
+    "HO_Jacket",
+    "main",
+    [
+     262,
+     -94,
+     1419
+    ]
+   ]
+  ],
+  [
+   [
+    "HO_Jacket",
+    "main",
+    [
+     158,
+     -103,
+     1457
+    ]
+   ],
+   [
+    "HO_Jacket",
+    "main",
+    [
+     262,
+     -94,
+     1419
+    ]
+   ]
+  ],
+  [
+   [
+    "HO_Jacket",
+    "main",
+    [
+     -256,
+     -44,
+     1455
+    ]
+   ],
+   [
+    "HO_Jacket",
+    "main",
+    [
+     -215,
+     -40,
+     1488
+    ]
+   ]
+  ],
+  [
+   [
+    "HO_Jacket",
+    "main",
+    [
+     -267,
+     -51,
+     1447
+    ]
+   ],
+   [
+    "HO_Jacket",
+    "main",
+    [
+     -204,
+     -47,
+     1498
+    ]
+   ]
+  ],
+  [
+   [
+    "HO_Jacket",
+    "main",
+    [
+     -267,
+     -51,
+     1447
+    ]
+   ],
+   [
+    "HO_Jacket",
+    "main",
+    [
+     -215,
+     -40,
+     1488
+    ]
+   ]
+  ]
+ ],
+ "stretched_islands": [
+  {
+   "piece": "HO_Jacket",
+   "group": "main",
+   "faces": 32,
+   "centre_mm": [
+    -67,
+    119,
+    1191
+   ],
+   "min": 0.57,
+   "max": 2.08
+  },
+  {
+   "piece": "HO_Jacket",
+   "group": "main",
+   "faces": 150,
+   "centre_mm": [
+    543,
+    7,
+    1216
+   ],
+   "min": 0.92,
+   "max": 1.9
+  },
+  {
+   "piece": "HO_Jacket",
+   "group": "main",
+   "faces": 150,
+   "centre_mm": [
+    -543,
+    7,
+    1216
+   ],
+   "min": 0.91,
+   "max": 1.92
+  },
+  {
+   "piece": "HO_Jacket",
+   "group": "main",
+   "faces": 32,
+   "centre_mm": [
+    67,
+    119,
+    1191
+   ],
+   "min": 0.57,
+   "max": 2.08
+  }
+ ]
+}

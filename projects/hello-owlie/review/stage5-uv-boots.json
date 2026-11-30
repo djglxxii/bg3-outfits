@@ -1,0 +1,136 @@
+{
+ "size": 4096,
+ "margin_px": 8,
+ "density_relative": {
+  "main": 1.0,
+  "art": 1.5,
+  "trim": 0.8,
+  "metal": 0.6,
+  "threads": 0.7,
+  "inner": 0.4
+ },
+ "pieces": {
+  "HO_BootUpper": {
+   "still_not_discs": 0,
+   "seam_edges": 572,
+   "islands": 12,
+   "smart_faces": 0
+  },
+  "HO_BootSole": {
+   "still_not_discs": 0,
+   "seam_edges": 130,
+   "islands": 4,
+   "smart_faces": 0
+  },
+  "HO_BootFur": {
+   "still_not_discs": 0,
+   "seam_edges": 550,
+   "islands": 16,
+   "smart_faces": 0
+  },
+  "HO_BootCord": {
+   "still_not_discs": 0,
+   "seam_edges": 0,
+   "islands": 116,
+   "smart_faces": 1488
+  },
+  "HO_PomPoms": {
+   "still_not_discs": 0,
+   "seam_edges": 0,
+   "islands": 80,
+   "smart_faces": 1002
+  },
+  "HO_BootMascot": {
+   "still_not_discs": 0,
+   "seam_edges": 192,
+   "uneven_islands": [
+    {
+     "faces": 489,
+     "group": "art",
+     "min": 0.96,
+     "max": 6.66,
+     "area_share_off_0_8_to_1_25": 0.0,
+     "off_faces_centre_mm": [
+      98,
+      81,
+      121
+     ]
+    },
+    {
+     "faces": 489,
+     "group": "art",
+     "min": 0.96,
+     "max": 6.66,
+     "area_share_off_0_8_to_1_25": 0.0,
+     "off_faces_centre_mm": [
+      -98,
+      81,
+      121
+     ]
+    }
+   ],
+   "islands": 6,
+   "smart_faces": 0
+  }
+ },
+ "groups": {
+  "main": {
+   "area_cm2": 11391.2,
+   "texels_per_m": 2736,
+   "face_density_p5": 0.95,
+   "face_density_p95": 1.06
+  },
+  "inner": {
+   "area_cm2": 392.4,
+   "texels_per_m": 1094,
+   "face_density_p5": 0.99,
+   "face_density_p95": 1.01
+  },
+  "trim": {
+   "area_cm2": 146.7,
+   "texels_per_m": 2189,
+   "face_density_p5": 0.9,
+   "face_density_p95": 1.12
+  },
+  "art": {
+   "area_cm2": 97.2,
+   "texels_per_m": 4104,
+   "face_density_p5": 0.99,
+   "face_density_p95": 1.01
+  }
+ },
+ "fill_percent": 52.5,
+ "left_overlap_cells": 0,
+ "zero_area_faces": 0,
+ "flipped_faces_left": 0,
+ "flipped_triangles_left": 0,
+ "flipped_right": 0,
+ "loops_outside_0_1": 0,
+ "overlap_pairs": [],
+ "stretched_islands": [
+  {
+   "piece": "HO_BootMascot",
+   "group": "art",
+   "faces": 489,
+   "centre_mm": [
+    98,
+    62,
+    147
+   ],
+   "min": 0.96,
+   "max": 6.66
+  },
+  {
+   "piece": "HO_BootMascot",
+   "group": "art",
+   "faces": 489,
+   "centre_mm": [
+    -98,
+    62,
+    147
+   ],
+   "min": 0.96,
+   "max": 6.66
+  }
+ ]
+}

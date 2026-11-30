@@ -261,6 +261,21 @@ def skin_twin(visual: ET.Element, visual_id: str, name: str, skin: dict[str, str
     return out
 
 
+def layer_objects(found_meshes: dict, suffix: str | None, body: str) -> set[str]:
+    """The ObjectIDs of the item's second garment: the meshes whose names end in its layer_suffix, and their LODs. At
+    least one, and never all of them. Cloth may be a layer; a proxy is never drawn."""
+    if not suffix:
+        return set()
+    layer = {object_id for (object_id, _), name in zip(found_meshes["objects"], found_meshes["names"])
+             if re.sub(r"_LOD\d+$", "", name).endswith(suffix)}
+    if not layer:
+        raise ValueError(f"{body}: layer_suffix is {suffix} but no mesh name ends in it: "
+                         + ", ".join(found_meshes["names"]))
+    if len(layer) == len(found_meshes["objects"]):
+        raise ValueError(f"{body}: every mesh is the layer; the item needs a mesh on its own material too")
+    return layer
+
+
 def two_sided_objects(found_meshes: dict, suffix: str | None, body: str) -> set[str]:
     """The ObjectIDs of the meshes drawn on both sides: those whose mesh names end in the item's two_sided_suffix, and
     their LODs. At least one, and never all of them (then the item's own shader would be the two-sided one). Cloth may be
@@ -435,6 +450,9 @@ def build_assets(project: Path, m: dict, src: Path, scratch: Path, found: dict) 
             if authored["glass_suffix"] and texture_source(project, body, "Glass_" + kind) is None:
                 raise ValueError(f"{body} has glass meshes ({authored['glass_suffix']}) and needs "
                                  f"Glass_{kind}.png/.tga (or a shared one)")
+            if authored["layer_suffix"] and texture_source(project, body, authored["layer_suffix"][1:] + "_" + kind) is None:
+                raise ValueError(f"{body} has a second garment ({authored['layer_suffix']}) and needs "
+                                 f"{authored['layer_suffix'][1:]}_{kind}.png/.tga (or a shared one)")
     if not authored["glass_suffix"]:
         stray = [p.name for p in (project / "art/textures").glob("*Glass_*") if p.suffix.lower() in {".png", ".tga"}]
         if stray:
@@ -510,7 +528,10 @@ def build_assets(project: Path, m: dict, src: Path, scratch: Path, found: dict) 
         two_sided = two_sided_objects(found_meshes, authored["two_sided_suffix"], body)
         two_sided_id = asset_uuid(m, "two-sided-material:" + body)
         skin = skin_objects(found_meshes, authored["skin_suffix"], body)
-        own = {object_id: glass_id for object_id in glass} | {object_id: two_sided_id for object_id in two_sided} | skin
+        layer = layer_objects(found_meshes, authored["layer_suffix"], body)
+        layer_id = asset_uuid(m, "layer-material:" + body)
+        own = ({object_id: glass_id for object_id in glass} | {object_id: two_sided_id for object_id in two_sided} | skin
+               | {object_id: layer_id for object_id in layer})
         add_objects(v, found_meshes["objects"], mat_id, own, found_meshes["lods"],
                     {found_meshes["objects"][i][0] for i in found_meshes["proxies"].values()})
         add_cloth(v, found_meshes["objects"], found_meshes["proxies"], cloth_tables(gltf, info.parent, found_meshes, body),
@@ -520,35 +541,40 @@ def build_assets(project: Path, m: dict, src: Path, scratch: Path, found: dict) 
         for twin in [t for t, base in skin_twins(project, found).items() if base == body]:
             visual_bank.find("children").append(
                 skin_twin(v, asset_uuid(m, "visual:" + twin), f"{twin}_ARM_{module}_Body", skin, twin))
-        material = node(material_bank, "Resource")
-        attr(material, "ID", mat_id)
-        attr(material, "Name", label + "_Material", "LSString")
-        attr(material, "MaterialType", 4, "uint8")
-        attr(material, "SourceFile", shader_file(authored["shader"]), "LSString")
-        for parameter, color in authored["colors"].items():
-            param = node(material, "Vector3Parameters")
-            attr(param, "ParameterName", parameter)
-            attr(param, "Value", " ".join(map(str, color)), "fvec3")
-            attr(param, "BaseValue", " ".join(map(str, color)), "fvec3")
-            attr(param, "Enabled", "True", "bool")
-            attr(param, "ExportAsPreset", "True", "bool")
-            attr(param, "IsColor", "True", "bool")
-            attr(param, "GroupName", "02 Colour")
+        def cloth_material(material_id: str, name: str) -> ET.Element:
+            """A material on the item's shader with its dye colours (the item's own, and its second garment's)."""
+            material = node(material_bank, "Resource")
+            attr(material, "ID", material_id)
+            attr(material, "Name", name, "LSString")
+            attr(material, "MaterialType", 4, "uint8")
+            attr(material, "SourceFile", shader_file(authored["shader"]), "LSString")
+            for parameter, color in authored["colors"].items():
+                param = node(material, "Vector3Parameters")
+                attr(param, "ParameterName", parameter)
+                attr(param, "Value", " ".join(map(str, color)), "fvec3")
+                attr(param, "BaseValue", " ".join(map(str, color)), "fvec3")
+                attr(param, "Enabled", "True", "bool")
+                attr(param, "ExportAsPreset", "True", "bool")
+                attr(param, "IsColor", "True", "bool")
+                attr(param, "GroupName", "02 Colour")
+            return material
+        material = cloth_material(mat_id, label + "_Material")
         def add_texture(target: ET.Element, prefix: str, kind: str, fmt: str) -> None:
-            """One map of the main ("") or glass ("Glass_") set: its DDS and bank entry, and the material's parameter."""
+            """One map of the main (""), glass ("Glass_") or second garment's ("Jacket_") set: its DDS and bank entry,
+            and the material's parameter."""
             texture = texture_source(project, body, prefix + kind)
             if texture is None:
                 return
             key = (texture.resolve(), prefix + kind)
-            group = "Texture Map" if prefix else "01 Texture Map"       # each shader's own group name
+            group = "Texture Map" if prefix == "Glass_" else "01 Texture Map"       # each shader's own group name
             if key in shared_textures:
                 add_texture_parameter(target, kind, shared_textures[key], group)
                 return
             if kind == "BM":
-                if prefix:
+                if prefix == "Glass_":
                     check_tint(texture, scratch / f"{body}_Glass_BM_alpha")
                 elif SHADERS[authored["shader"]]:
-                    check_cutout(texture, scratch / f"{body}_BM_alpha")
+                    check_cutout(texture, scratch / f"{body}_{prefix}BM_alpha")
             output = scratch / f"{body}_{prefix}{kind}"
             output.mkdir()
             if kind == "NM" and authored["normal_encoding"] == "bg3-ag":
@@ -577,6 +603,10 @@ def build_assets(project: Path, m: dict, src: Path, scratch: Path, found: dict) 
             add_texture_parameter(target, kind, tex_id, group)
         for kind, fmt in FORMATS.items():
             add_texture(material, "", kind, fmt)
+        if layer:                      # the second garment: the same shader and colours, its own maps
+            layer_material = cloth_material(layer_id, label + authored["layer_suffix"] + "_Material")
+            for kind, fmt in FORMATS.items():
+                add_texture(layer_material, authored["layer_suffix"][1:] + "_", kind, fmt)
         if two_sided:                  # the item's material, parameters and maps alike, on the two-sided shader
             twin = copy.deepcopy(material)
             for a in twin.findall("attribute"):

@@ -168,6 +168,19 @@ are removed, and asset paths are rewritten to the combined module. Deploying thi
 bundle backs up and retires its members' separate paks and companion enablements.
 Use a bundle for a multi-item outfit. The split deployment above is historical.
 
+A collection mod gathers whole outfits: a project-root `collection.json` with `module`, `name`, `author`,
+`description`, `uuid`, `version`, a `bundles` list of sibling outfit bundle slugs, and a `container`
+(`name`, `description`, `template_uuid`, `display_handle`, `description_handle`).
+`python outfit.py build outfit-collection` builds every member item and merges them as a bundle does. The
+Tutorial Chest gets only the collection's container. That container holds each outfit's bag, or a loose item
+where an outfit delivers one directly, and each bag still holds its pieces. Members keep their stats names,
+template UUIDs, bag templates and localization handles, so an item from the collection is the same item as the
+one from the outfit's own mod (user's decision, 2026-11-29). A project has a `bundle.json` or a
+`collection.json`, never both. Two bundles can't share an item project, and a collection can't list another
+collection. The container uses the vanilla backpack's model and icon. At each outfit release, add the new
+bundle's slug to `bundles`, raise the collection's version and build it. List only outfits that have passed
+in game.
+
 To rename a mod, change `module` (the pak, `Mods/` and `Public/` folder name) and
 `name`, and keep `uuid`. Deploy finds the profile entry with the same UUID under
 the old folder name, checks the old pak's own UUID, backs it up to
@@ -552,7 +565,7 @@ contrast, than a preview that decodes the PNG as sRGB. Every approved outfit was
 builder: it would darken all of them. The user's comparison of the two previews with the game is still open.
 
 An optional `art/material.json` configures `shader`, `normal_encoding`, `colors`,
-`mask_slots`, `vertex_color_mask`, `glass_suffix`, `skin_suffix` and `two_sided_suffix`. `vertex_color_mask: true` writes
+`mask_slots`, `vertex_color_mask`, `glass_suffix`, `skin_suffix`, `two_sided_suffix` and `layer_suffix`. `vertex_color_mask: true` writes
 `SupportsVertexColorMask` True. Set it when the mesh carries COLOR_0 hide codes for
 other items to act on, such as G = 20 under the boot line for footwear's `Pants` slot
 ([garment hide regions](outfit-art-workflow.md#garment-hide-regions-pants)). The build
@@ -627,6 +640,13 @@ draws outward too and fights the layer everywhere (the Sock Hop skirt with its p
 the lining and paint what it showed onto the layer. The builder refuses a suffix no mesh ends in and an item whose meshes
 all end in it (give the item the two-sided shader instead). Whether the game's dyes reach the copy is checked in game
 (`docs/validation.md`, test dresses F and G).
+
+`layer_suffix` gives one item a second garment on its own maps. With `"layer_suffix": "_Jacket"`, every mesh whose name
+ends in `_Jacket` draws on a second material: the item's shader and dye colours, and the maps `Jacket_BM`, `Jacket_NM`,
+`Jacket_PM` and `Jacket_MSK` (the suffix without its underscore, then `_`), all but the MSK required. Use it when two
+garments that each fill an atlas are one item (Hello Owlie's top, shorts and jacket, 2026-11-30). Both sets must be
+painted for the item's one set of colours, since a dye channel has one default for the whole item. The builder refuses a
+suffix no mesh ends in and an item whose meshes all end in it. Not yet seen in game (`docs/validation.md`).
 
 ## Build, inspect and deploy
 

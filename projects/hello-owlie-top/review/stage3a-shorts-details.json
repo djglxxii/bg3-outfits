@@ -1,0 +1,95 @@
+{
+ "waist_edge_mm": 721.9,
+ "column_length_mm": {
+  "front": 262.7,
+  "side": 261.8,
+  "back": 306.2
+ },
+ "buckle": {
+  "size_mm": [
+   46.0,
+   50.0
+  ],
+  "bar_mm": [
+   5.0,
+   4.7
+  ],
+  "corner_radius_mm": 5.0,
+  "dent_mm": 0.1,
+  "prong_mm": [
+   5.0,
+   2.6
+  ]
+ },
+ "belt": {
+  "strap_mm": {
+   "length": 853.9,
+   "round_the_shorts": 783.9,
+   "tail": 70.0,
+   "width": 40.0,
+   "thick": 3.0
+  },
+  "worn_width_mm": [
+   40.0,
+   40.0
+  ],
+  "edge_off_its_plane_mm": {
+   "top": 0.09,
+   "bottom": 1.85
+  },
+  "stands_off_cloth_mm": [
+   1.5,
+   2.57
+  ],
+  "top_cm": {
+   "front": 114.9,
+   "back": 116.5
+  }
+ },
+ "eyelets": {
+  "count": 34,
+  "across_mm": 9.2,
+  "proud_mm": 1.0
+ },
+ "back_pocket_mm": {
+  "left": {
+   "top_width": 122.9,
+   "side": 77.7,
+   "point_above_hem": 29.6
+  },
+  "right": {
+   "top_width": 123.2,
+   "side": 77.7,
+   "point_above_hem": 29.6
+  }
+ },
+ "shell_faces_cut_for_rips": 24,
+ "panel_faces": {
+  "1": 770,
+  "2": 749,
+  "3": 749,
+  "4": 772
+ },
+ "rip_depth_mm": [
+  4.0,
+  4.0
+ ],
+ "self_crossings": {},
+ "crossing_pairs": {},
+ "tris": {
+  "HO_Belt": 2116,
+  "HO_Buckle": 1920,
+  "HO_Loops": 728,
+  "HO_Eyelets": 2380,
+  "HO_Yoke": 640,
+  "HO_BackPockets": 3412,
+  "HO_PocketEdges": 240,
+  "HO_CoinPocket": 272,
+  "HO_Fly": 118,
+  "HO_Cutoffs": 6080,
+  "HO_PocketBags": 432,
+  "HO_Fringe": 308
+ },
+ "tris_total": 18646,
+ "seconds": 0.8
+}

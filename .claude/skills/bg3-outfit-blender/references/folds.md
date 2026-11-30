@@ -95,6 +95,14 @@ stretch's direction, weighted by compression. Fold ridges run across the compres
   folds set a target for legs. Tuned to Shadowheart's leggings (3.9°) over the whole torso, the leotard
   read as "extreme lumpiness in the abdominal area" in game (next: §5, "Close-fitting cloth").
 
+**Folds in a reference picture.** Sort them before using any (`reference-matching.md` §1). Folds the garment is
+made with (pleats, a lapel's roll, a turned cuff, gathers at a seam) are construction: build them. Folds the pose,
+gravity or a pull make (an elbow's zigzag, a sleeve's spiral round a bent arm, compression at the hip crease, drag
+lines fanning toward a button or a held point, plumb pipe folds under a support, a hem's drop) belong to that
+moment: leave them out of the rest-pose mesh and give them back with this guide's body field and the NM. They
+still say something: drag lines point at what holds the cloth, many deep pipe folds mean much more cloth than the
+body's width, and a sleeve that crumples at the elbow is longer or stiffer than one that stays smooth.
+
 ## 2. Mesh or normal map
 
 Put a fold in the mesh only when it changes the outline: gathers, flounces, drape on a loose skirt or

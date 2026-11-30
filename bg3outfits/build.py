@@ -13,6 +13,7 @@ from .generate import installed_dependency, write_generated
 from .model import load
 from .tools import config, divine, package_paths
 from .loot import settings as loot_settings
+from .bundle import is_bundle, manifest_file
 
 
 def required_paths(m: dict, loot=None) -> set[str]:
@@ -28,7 +29,7 @@ def required_paths(m: dict, loot=None) -> set[str]:
 
 def verify_pak(pak: Path, m: dict, *, project: Path | None = None) -> set[str]:
     paths = package_paths(pak)
-    if project and (project / "bundle.json").is_file():
+    if project and is_bundle(project):
         from .bundle import required_bundle_paths
         required = required_bundle_paths(project, m)
     else:
@@ -45,9 +46,9 @@ def verify_pak(pak: Path, m: dict, *, project: Path | None = None) -> set[str]:
 
 
 def source_hash(project: Path) -> str:
-    if (project / "bundle.json").is_file():
+    if is_bundle(project):
         from .bundle import members
-        digest = hashlib.sha256((project / "bundle.json").read_bytes())
+        digest = hashlib.sha256(manifest_file(project).read_bytes())
         for member in members(project):
             digest.update(member.name.encode("utf-8"))
             digest.update(bytes.fromhex(source_hash(member)))
@@ -71,7 +72,7 @@ def source_hash(project: Path) -> str:
 
 def build(project: Path, *, source_only=False, settings: dict | None = None) -> Path:
     project = project.resolve()
-    if (project / "bundle.json").is_file():
+    if is_bundle(project):
         from .bundle import build_bundle
         return build_bundle(project, source_only=source_only, settings=settings)
     m = load(project)

@@ -56,6 +56,624 @@ links to them:
 
 ## Entries
 
+### 2026-11-30 · Working with the user · Hello Owlie 1.0.0.21 passed in game
+The user: "Everything looks good. I have viewed it on half-elves, elves, drow, humans, and tieflings." Summary of what
+passed and what is open: `docs/validation.md`, "Hello Owlie Outfit 1.0.0.21". The day's path for the jacket: generated
+tubes (kept as "better" than) a Marvelous Designer drape (failed in game), then one of Larian's own jackets found
+through a camp-clothes mod the user pointed at, which worked once I stopped adding to it (padding, a two-sided shader,
+a separate zip, removed "hidden" faces were each mine and each caused a round). Starting from a garment the game
+already wears, and changing as little of it as the design needs, is the route to try first for a fitted garment.
+
+### 2026-11-30 · Distance versions · Fur shells are kept whole at every distance (their own mesh)
+The user on Hello Owlie 1.0.0.20: "I am noticing some artifcating or distortion in the boot 'fur' at extreme
+distances." The boots were one mesh, so `make_lods.py` simplified the fur with the boot: a core with see-through fibre
+shells 3 and 6 mm out, at tolerances of 0.75, 1.75 and 3 mm, which is the shells' own spacing. In 1.0.0.21 the cuff fur
+and pom-poms are their own mesh (`_Fur`, same material) and `art/lods.json` has `"keep": ["Fur"]`: 7,220 triangles at
+every level, the boot's far level 11,004 in all (was 6,578). Not yet seen in game.
+- Not settled by this: the boots' far level still reports a texture slide of 669 mm at the 99th percentile on the
+  Body mesh (it was 702 with the fur in), so some collapse there crosses UV islands too. And if the fur still
+  flickers far away with its mesh untouched, it is the alpha-tested fibres at small mip sizes, not the levels.
+- Rule: layered see-through shells (fur, fibres) go in a mesh of their own with `keep`, or the far levels fold the
+  layers into each other. Read `texture_mm` in `review/lods.json` at each level: a 99th percentile in hundreds of mm
+  means triangles collapsed across islands.
+
+### 2026-11-30 · Working with the user · Hello Owlie 1.0.0.18 "looks good"; two small touches in 1.0.0.19
+The user on 1.0.0.18 (her right half mirrored, underarm restored, no padding, one-sided jacket): "okay, i think you've
+about it. it looks good." Then, "only if these are easy changes": light stitching round the collar's edges, and the
+shorts' tears as small heart cut-outs showing the pink. Both in 1.0.0.19 (installed, not yet seen in game).
+- **Collar stitching** is painted (`tools/texture_hello_owlie.py`, "collar stitching"): a row 5 mm in from where the
+  outside meets the underside above 144 cm. By distance alone it also landed on the chest under each lapel's tip;
+  it is limited to the rim's own outside faces and their neighbours. Third time on this jacket that painting by
+  distance took the layer underneath (zip, zip again, stitching): pick the FACES first, then measure on them.
+  DROPPED in 1.0.0.20. The user on 1.0.0.19: "This looks great, but the stitching on the collar isn't consistent.
+  there are gaps and isn't symmetrical on both sides... We can drop this if you feel it will be problematic". The rim
+  came out as 27 separate lines, each with its own stitch phase, on a layout of about 290 islands that differs side
+  to side though the mesh is mirrored. A stitched edge needs one continuous path per edge and a layout that mirrors;
+  this jacket has neither. Off by default (`--collar-stitching`).
+- **Hearts** (`tools/create_hello_owlie_shorts_details.py`, `HEART_RIPS`): the tears were real holes with a ragged oval
+  outline; the outline is now a heart 20 x 18 mm (size mine), read by angle from its centre (a heart is star-shaped
+  there), with no threads across, so `HO_RipThreads` is gone and the skin and export lists skip a missing piece.
+  Not "easy" in steps (the top's weights, UVs, textures and export all rerun, then the combined item's), but scripted.
+- The top's new layout left no room for the maker's badge patch at 7 texels a mm; it fits at 6
+  (`--badge-tpm`, now the default). The lettering is a little coarser.
+- Workbench backup before the hearts: `reference/game/workbench/hello-owlie-pre-hearts.blend`.
+
+### 2026-11-30 · Modelling · The "hidden inner layer" round the armhole was the underarm; mirror a good side; what the Sugewa cardigan does
+The user on Hello Owlie 1.0.0.17: "that area still has issues. the other side looks fine. can you simply copy the
+model's right side onto the left?... When the female model stretches her arms upward you can see hole in that area",
+and: "You also could take a look at the `Sugewa Cardigan` item for some guidance around the arm area".
+- **The hole was mine.** In 1.0.0.13 I removed 333 faces round each armhole as a "hidden inner layer". They were the
+  sleeve's underarm and the body's side under it: each faces the other across the armpit, so the nearest-skin test
+  called them lining and the "is there a wall behind it" test agreed. Rendered with the arms raised (check_garment's
+  `arms-raised`), both armpits were open (`projects/hello-owlie-jacket/review/base/armpits-before.png`). Now every
+  face round the armhole is outside and none is removed (`armpits-after.png`). Before deleting anything as hidden,
+  look at it in the pose that opens that place: arms raised for an armpit, a deep bend for a crotch or elbow.
+- **Mirrored.** Larian's coat differs side to side (it buttons one way). The build now cuts it at the middle and
+  copies her right half (rig `_R`, workbench x < 0) onto her left with the weights on the opposite bones; snap
+  vertices within 0.5 mm of the middle first, or the export refuses zero-area slivers. The user's left and right were
+  correct: check a side against the rig's bone names, not the picture.
+- **Sugewa's cardigan** (`HUM_F_CLT_SUGEWA_Cloak`, Cloak slot; converted to
+  `reference/game/mods/AYU_BDO_Sugewa-gltf/game/`): one wall, 2,895 triangles, no lining, no arm mask, shader
+  `CHAR_BASE_AlphaTest_2S_Dither`. It is clean at the armpit in the idle and with arms raised because it is LOOSE: the
+  sleeve stands well off the arm and the underarm joins the body low and wide, so nothing folds onto anything. A
+  fitted set-in sleeve (Larian's) folds through itself there and needs a one-sided shader; a loose single wall can be
+  two-sided. Not applied to our jacket yet: if the armpit still shows in 1.0.0.18, loosen the underarm as Sugewa does.
+- 1.0.0.18 built and installed, not yet seen. Stage-5 gate: 213 overlapping cells (scattered, armpits and collar); the
+  exporter's check passed.
+
+### 2026-11-30 · Working with the user · Hello Owlie's jacket: the padding is dropped; Larian's own thickness
+The user on 1.0.0.16: "I think we need to go back to the drawing board. While the collar looks great now, I think
+making the jacket so puffy is causing issues. can we reshape the jack to be the thickness of the model we used to
+reshape the collar?" This reverses "our jacket is somewhat stuffed, its not a thin layer" from the same day: the
+padding (8 mm body, 12 mm sleeves) is what three rounds of armpit trouble traced back to. In 1.0.0.17 (installed, not
+yet seen in game) `--pad` and `--pad-sleeve` default to 0; the lift over the crop top's bust, the cut, the cuffs, the
+hem band and the painted zip stay.
+- Unpadded, Larian's sleeves cross the arm's skin (182 triangle pairs at rest): Larian hides the arm under its coat.
+  So the item's `mask_slots` gained `upperarm` and `lowerarm` (`docs/outfit-art-workflow.md`: |x| 0.21-0.42 and
+  0.38-0.50 m); not `wrists` (to 0.58 m), since the cuff ends at about 0.56. Whether the skin shows at the cuff or the
+  shoulder is for the game to tell.
+- The jacket's own crossings in the idle: 170 (padded 194-210); with the top 144 (211).
+- The stage-5 gate reported 13 overlapping cells (two spots: lining at a lapel, the back of a sleeve by the armpit);
+  the exporter's own check passed. Left as it is for this test build.
+- When a property the user asked for ("stuffed") keeps causing faults, say so and offer dropping it, instead of fixing
+  each fault in turn. The user reached that conclusion before I did.
+
+### 2026-11-30 · Materials · Shards at a fold are back faces: a garment that folds through itself needs a one-sided shader
+Hello Owlie 1.0.0.15, the user: "no you still have a problem in this area" (pink shards at the front of the armpit,
+arm down). Two geometry fixes had not removed them. The user then asked: "Would looking at other garments to see how
+they deal with this area would be helpful?" It settled it:
+- Larian's untouched `HUM_F_CLT_Jacket_C`, posed in the game's idle, crosses itself MORE round the armholes than ours
+  (366 triangle pairs against 154; `Jacket_D` 230, `Jacket_E` 124, `Shirt_B` 86). The fold through itself is normal.
+- Rendered with back faces culled, our armpit is clean in the idle; with both sides drawn, the shards are there. The
+  shards are the BACKS of triangles that come through the fold. Larian's partial lining (collar, front edges, hem) is
+  what a one-sided garment needs and no more.
+- So the jacket is one-sided again and the top stays two-sided: the item's `material.json` has shader
+  `CHAR_BASE_AlphaTest`, `two_sided_suffix: "_Body"`, `layer_suffix: "_Jacket"`. Built as 1.0.0.16, not yet seen in game.
+- I had set the jacket two-sided at the texture stage "because the lining is partial", with no evidence that a gap
+  showed. Check a garment taken from the game on the shader the game draws it with, and compare a fault with the
+  untouched source in the same pose before changing the mesh: that comparison took one run and would have saved three
+  builds. The pose check's counts are no guide here either: 154 crossings invisible, on the right shader.
+- Seen in passing, not fixed: in the sprint the mascot patch on the back shows bands (the jacket's back coming through
+  it as the back bends).
+
+### 2026-11-30 · Working with the user · Hello Owlie's items changed: top alone, and top with jacket; no underwear-slot jacket
+The user, on 1.0.0.13: "I want to remove the jacket as a underwear item and instead have a combined top and jacket and
+then top only. I believe players would prefer it that way. Perhaps combining the top and jacket will help reduce the
+clipping issues". Done in 1.0.0.14 (installed, not yet seen in game):
+- Project `hello-owlie-jacket` (folder, module and UUIDs kept) is now the camp body item "Hello Owlie Top, Shorts and
+  Jacket": the top's pieces as its Body mesh on a copy of the top's maps, the jacket as its Jacket mesh on `Jacket_`
+  maps. The builder got `layer_suffix` for this (`docs/windows-workflow.md`; 101 unit tests pass).
+- One item has one default per dye channel, so the jacket is drawn with the top's colours, and its hearts moved from
+  Accent_Color to Leather_Primary (the top's accent is a much lighter pink). The texture stage no longer writes that
+  project's material.json.
+- Cost: the top's four maps are in the pak twice (once per item): 68 MB -> 108 MB. Sharing a texture across two
+  projects of a bundle is not supported yet.
+- Lesson on intake: the slot question ("its own item in the Underwear slot" was my recommendation, agreed 2026-11-29)
+  was settled before anything was worn in game. Ask again how the pieces should be offered once the first build is
+  in the user's hands.
+- From 1.0.0.13: "the coat's front appears to be clipping into the arm" at the armpit. Combining the items did not
+  change the jacket's mesh. Cause (the idle, rendered from the screenshot's side with the white band marked): the
+  padded body's top corner at the armpit stood out in front of the padded sleeve with the arm down. Larian's coat
+  closes there; the padding opened it. Fix in 1.0.0.15: the padding thins to 15% within 3 cm of the armpit and is
+  full by 9 cm (`ARMPIT_PAD`, mine). The jacket's own crossings in the game's loops fell with it and with the armhole's
+  inner layer gone: idle 340 -> 210, sprint 395 -> 238. Small pink-on-pink slivers stay in the crease. Padding a
+  fitted garment: thin it wherever two padded surfaces fold onto each other (armpit, elbow crease), before any build.
+
+### 2026-11-30 · Modelling · A jacket started over on one of Larian's: cut, lifted, padded, banded; judged in the game's loops
+The user, after the MD jacket failed: "completely start over with the jacket giving what you've learned", and "our
+jacket is somewhat stuffed, its not a thin layer". `tools/create_hello_owlie_jacket_base.py` builds it from
+`HUM_F_CLT_Jacket_C` (Ramona's coat), keeping Larian's surface, both walls, weights and UVs. Not yet in game; the
+user has seen only the clay. What was learned building it:
+- Larian's coat is double-walled (outside and lining; 32 open edges in 4,568 welded vertices) and has 14 crossings of
+  its own. It runs 2-3 cm INSIDE our crop top's bust: it was cut for a flat shirt.
+- Tell the walls apart by the skin's normal at the nearest point, not by the line from the skin to the face: inside the
+  bust that line points inward and the walls came out swapped (235 crossings with the top until fixed).
+- Move a whole panel as one smooth field, not vertex by vertex: the fronts go forward by a field over (x, z), the same
+  for every layer on that line. A largest-lift-nearby rule tore the front edges.
+- Judge a lift on face and edge middles too: triangles 2 cm across cut a bust their vertices clear (490 crossings).
+- Padding: the outside wall out along the cloth's own evened normal, 8 mm on the body and 12 on the sleeves; none where
+  something lies on the wall (lapel, collar), or the wall goes through it at the fold (244 crossings, then 20).
+- New ends (rib cuffs, hem band) grow from the cut edge; the cuffs take Larian's weights at the nearest place of its
+  coat, the band the cut edge's.
+- `tools/check_hello_owlie_jacket_anims.py` poses the jacket in the game's idle, walk, run, sprint and sneak and counts
+  crossings beside the earlier jackets. Idle, own / top / skin: new 360 / 247 / 603 (5,464 triangles); first generated
+  2,347 / 521 / 963 (30,480); MD 3,360 / 1,464 / 2,239 (39,005). Counts and sheets:
+  `projects/hello-owlie-jacket/review/base/`. This check would have told the MD jacket from the others before a build.
+- The user on the clay (rest, idle, sprint): "the clay models above look fantastic". Then the rest of the shape: the
+  jacket's own 20 rest crossings cleared (`mdlib.untangle`, 2 rounds), the mascot patch (3 mm cells; 4 mm left 2
+  crossings on the padded back) and the zip. All three objects: 0 crossings at rest, own and with each other.
+- A zip on a double-walled front: find the edge from the shape (per level, the point nearest the opening) and lay the
+  tape on what a ray from the front hits beside it, 2 mm off the cloth. "Where outside meets lining" gave 6 points,
+  and the nearest forward-facing face was the facing behind the edge, so the tape went inside the jacket.
+- UVs and textures (the user: "Yes, move on"): the stages' tag-based (non-MD) jacket code took the new jacket with a
+  `base` property on the object, band 103 and cuffs 107. Sleeve from body by Larian's own weights. Gate clean, but the
+  unwrap folded 3,131 of 4,563 faces and fell back to projection, 292 islands (the MD jacket: 42), with Larian's UV
+  seams marked or not. Not yet tried: keeping Larian's UVs for its own faces and only repacking. Shader back to
+  `CHAR_BASE_AlphaTest_2S` (the lining is partial: 1,203 triangles to the outside's 3,103). Sheet:
+  `projects/hello-owlie-jacket/review/base/textured.png`.
+- The user on the first textures: "lower the white heart pattern so that it wraps aroud the torso, under the arms and
+  around the back? I don't like how it just cuts off." Cause: the sleeve was told from the body by weights, and
+  Larian's shoulder weights run down the body's sides, so the white stopped at a vertical edge front and back. Now one
+  level band to 139.5 cm (armpit height, mine), the torso below it body whatever its weights; the owl overlaps the line.
+  A colour boundary by weights follows the rig, not the garment: check it against the armhole before showing.
+- Export stopped twice on "1 faces collapse to a point or line in UV space", which the UV gate (polygons) had passed:
+  a six-sided end cap split by the exporter, then a 0.003 mm2 sliver in the mascot patch at 3 mm cells. Keep new
+  faces to quads and triangles, and dissolve slivers in anything `ho_patch` makes. Built and installed as 1.0.0.8
+  (`docs/validation.md`, "Hello Owlie jacket built on Larian's coat").
+- 1.0.0.8 in game (the user's screenshot, a drow): "That looks so much better." The zip: "the zipper teeth appear to be
+  hanging off into space", and it should run "all the way up to the end of the collar". Two lessons:
+  - A trim made of parts (tape, teeth, pull) takes its weights per STATION along its path, every vertex of a station
+    the same; weighted each by the jacket vertex nearest itself, teeth and tape followed different vertices and came
+    apart in game though they touched at rest. The tape's own edge sits AT the cloth's edge and the teeth start from it.
+  - "The end of the collar" was the lapel's tip, not the collar's top: I ran the zip up the opening to the neck and the
+    user marked the right path in red (up the front edge, then out along the lapel's lower edge). On a turned lapel the
+    front edge continues as the flap's free edge, on its other face. When a path on a garment is ambiguous, show the
+    path on a picture before building it. The flap's edge is found from the front as a step in depth (2 mm or more
+    going up); the tape stops 6 mm short of the tip (narrower than the tape there) and 14 mm under the corner.
+  - Triangulate a tape that twists: its quads folded in UV when the exporter split them. Built as 1.0.0.9.
+- The user on 1.0.0.9: "The zipper tape is huge. You might want to make it 1/4 the size" and "the zipper pull is
+  hanging off into space". The tape was 11.5 mm from the edge to its far side (a size carried over from the earlier
+  jackets, never measured against the source); now 2.9 mm. A narrow tape is laid flat in the plane of one hit at its
+  far side, the plane evened along its length: read row by row it took the rounded rim's tilt and twisted, and at the
+  hem band's joint its planes crossed. The pull is a slider and tab made from the tape's own stations above the hem
+  band; hung from one point 3 cm below the hem it read as floating. Built as 1.0.0.10. Hardware sizes: check against
+  the source picture before the first build, as any other object's own property.
+- The user on 1.0.0.10: "Having the zipper tape and teeth as a separate object isn't working. it's not following the
+  coat edge correctly and there are gaps and open space. I am thinking can we simply 'paint it on'?" Three builds of a
+  separate zip object failed in game on a garment whose edge is thick, rounded and layered. Since 1.0.0.11 the zip is
+  painted (`tools/texture_hello_owlie.py`, "zip painted"): stage 3 only writes the edge's path (`zip_path`), and the
+  texture stage paints teeth within 2.6 mm of it and a rib tape to 6.6 mm, with relief. Measure the distance in the
+  front view (x, z): in 3D the padded outside stands 8 mm in front of the edge's own line and the band missed the
+  front panel. This is the user's own exception to "real depth, not painted", for a trim that must hug an edge: a
+  thing ON an edge can't leave it when it is in the edge's own texture. No pull is painted.
+- 1.0.0.11 in game: "That looks way better", then, from under the lapel: "the zipper is running up the chest and not
+  the edge of the lappel". Painting by distance in the front view takes every layer on that line: the chest under the
+  flap has the flap's x and z, and a 3 cm depth window took both. For a layered part, bound the depth to the layer
+  (here: no more than 3.5 mm behind the flap's face) and stop each length where the next layer starts. Check a painted
+  trim from the angles a player can reach (from below, here), not only from the front: `render_hello_owlie_textured.py`
+  shots take a sixth value, the camera's elevation (`lapels_under`). Built as 1.0.0.12.
+- The user on 1.0.0.12: "I think the zipper is good enough now... something odd going on with the arm pit area. not
+  sure if its clipping or what. but we are getting close to finish. over all good results". Cause, found by posing the
+  game's idle and listing the jacket's own crossings by wall and rest place, then rendering that spot with the lining
+  coloured: Larian's coat has an inner layer round each armhole, weighted more to the arm than the panel over it; with
+  the arm down it came through the padded outside (26 outside-by-lining crossings at the front of the armpit). Tried
+  and useless: relabelling walls by smooth patches (turned the collar's visible faces into lining), and giving the
+  inner layer the outside's weights (the outside itself creases there). Fix: remove the inner layer round the armhole
+  (211 faces; it is never seen, the two-sided shader draws the outside's back). Also: a "lining" face with no other
+  face within 15 mm behind it is a single wall and is relabelled outside (about 290 faces). Built as 1.0.0.13. The
+  anim check's counts did not single this out: 340 own crossings in the idle said nothing about 26 that showed. List
+  crossings by layer pair and place, and look at the pairs that put an inner layer outside.
+- Open: Larian's terms for shipping an edited game mesh, and where its GLB may live (AGENTS.md keeps Larian assets out
+  of Git).
+
+### 2026-11-30 · Reference · A camp-clothes mod with no meshes is a catalogue of Larian's own garments
+The user pointed at FearTaylor's Camp Clothes (`ftccnospells_*.pak`, 717 root templates, no meshes) as a source of
+jackets to start from. Each template's Equipment → Visuals lists visual resource IDs per race; the HUM_F ones resolve in
+`Shared.pak`, `Public/Shared/Content/Assets/Characters/Humans/[PAK]_Female_Clothing/_merged.lsf` (Armor and SharedDev
+banks beside it), to a GR2 in `Models.pak`. "Ramona Flintsplitter" = `HUM_F_CLT_Jacket_C` (+ `HUM_F_CLT_Pants_A`),
+"Mandii Harvestmoon" = `HUM_F_CLT_Shirt_B`. Larian's women's jackets: A (sleeveless long vest, 8,020 tris), C (open
+long coat, notched collar, cuffs; 10,082 tris in one skinned mesh, 25 bones, no cloth-sim mesh, plus a separate shirt
+mesh), D (coat with a cloth-sim skirt), E (cropped, hem at 1.07 m, stand collar, closed front; 6,851 tris). All are
+smooth: the folds are in the normal map. Our MD jacket was 44,506. Extracts and clay sheets:
+`reference/game/vanilla/jackets/` (not in Git). Not yet tried as a base.
+
+### 2026-11-30 · Working with the user · The MD jacket failed in game; the generated one was better
+Hello Owlie 1.0.0.7 (the jacket made from the Marvelous Designer drape n2) failed in game. The user: "no that's a complete
+total mess. The non-MD version was better than this." It passed every offline check (0 crossings at rest, 0 garment-check
+fails, clean renders at rest and in the arm poses). Offline checks didn't predict how it looked in game. The user's detail: very crumpled and distorted ("fine if it looked natural"), an opening in the right
+arm showing the skin, the collar a crumpled mess. Likely, not checked: unlined sleeves on a one-sided shader cull wherever
+a fold turns its inside out, and a heavily wrinkled A-pose drape distorts when skinned to arms-down. Get the
+user's screenshot before deciding what went wrong (the drape itself, the 50 mm weights, the one-sided shader with the
+flat lining, or the layering over the top), and show the
+idle pose in game terms before the next MD item goes in.
+- Evidence: `docs/validation.md`, "Hello Owlie jacket from Marvelous Designer, 1.0.0.7"
+- Status: open
+
+### 2026-11-30 · Texturing · An MD drape colours by its pattern pieces; weights smoothed for the pose blur the armhole
+On the MD jacket the texture stage reads the pattern piece of each face (`HO_MDPiece`, written by mdlib) for
+sleeve, cuff and band, instead of the generated jacket's guesses (more than half the weight on arm bones; the last
+8 cm along the arm; below 122.3 cm). The guesses would have broken here: the MD jacket's weights are smoothed over
+50 mm [mine, from a sweep: arms-forward crossings 15 mm 4,296, 30 mm 1,611, 50 mm 690, 70 mm 911; dropping the arm
+bones from the body panels was worse, 1,304-3,795], so a weight threshold no longer follows the armhole seam. The
+pattern is the truth about which cloth is which; read it wherever a garment came from a pattern. The turned shawl
+collar shows its lining, found as lining texels above 138 cm facing away from the body (31,082 texels, "collarin").
+- Evidence: `tools/texture_hello_owlie.py` (MD branch), `tools/skin_hello_owlie.py` (`JK_SIGMA`), renders
+  `projects/hello-owlie-jacket/review/md-tex/`
+- Status: open
+
+### 2026-11-30 · Tooling · A one-sided item needs back faces culled in Cycles reviews too
+`tools/render_hello_owlie_textured.py --one-sided=jacket` makes back faces transparent (Geometry Backfacing into
+alpha), as the game's `CHAR_BASE_AlphaTest` culls them. Without it the MD jacket's flat lining (laid on the
+outside, wound the other way) would fight the outside in every review render though the game never draws it.
+- Evidence: the script's `one-sided` option
+- Status: open
+
+### 2026-11-30 · Modelling · An MD drape becomes a game piece: weld, shell, lift off the under-layer (mdlib)
+The Hello Owlie jacket's n2 drape is now the jacket's mesh (`tools/create_hello_owlie_jacket_md.py` on the new
+`.claude/skills/bg3-outfit-blender/scripts/mdlib.py`). What it took, in order:
+- **Weld:** MD's thin OBJ export puts every sewn vertex exactly on its partner (0.00 mm on every seam), so a
+  merge of equal positions welds it (12,837 → 12,417 vertices). MD's edges with two source vertices are the seams,
+  marked as UV seams (409 edges: between pieces, and each sleeve and cuff along its own underarm).
+- **MD's own options don't help:** the thick export solidifies each piece alone (a rim on every seam) at the
+  fabric's render thickness, ±0.25 mm for quilted knit; `ImportExportOption.weldType` can't be set from Python
+  in MD 2025.2 (the enum isn't registered), and `ImportFile` on a .zprj opens a dialog that blocks the listener
+  (use `ImportZprj`).
+- **Thickness inward:** a lining offset 5 mm [mine, as the generated jacket] crossed itself 5,803 times in the
+  sleeves' wrinkles. Thinning by 40% where it crossed helped for three rounds (192) then made it worse (356 after
+  twelve); laying the stuck vertices' lining ON the outside (depth 0, wound the other way) cleared the rest
+  (107 vertices). That only draws right on a one-sided shader. Sleeves stay unlined (never seen past the cuff).
+- **The under-layer MD never saw:** draped on the bare body, the jacket's outside was under the crop top at
+  303 vertices (to −7.7 mm). Lifted 2.5 mm clear [mine] along the skin's normal, the top found by casting from
+  the skin (a nearest-face test is wrong once a vertex is inside it), the lifts spread through space with a 15 mm
+  Gaussian so the turned collar over a lifted patch moved with it: 818 crossings → 0, largest lift 11 mm.
+- **Residue:** MD collides cloth VERTICES with the avatar; the body's armpit crest stands up between them
+  through 280 sleeve triangles (no vertex inside, the body itself clean, the generated jacket clean). Three
+  Blender fixes failed and are recorded in mdlib: moving inside vertices out (305, plus 740 self-crossings),
+  relaxing the patch as a membrane (it spans the hollow through the body: 2,573), lifting each crossed triangle
+  along its normal (diverged). Thicker sleeve collision in MD (+3 mm, 30 frames, n3) halved it but moved the
+  sleeves up to 8 cm: n2 kept, the armpit carried as residue.
+- Evidence: `projects/hello-owlie-jacket/review/stage3-jacket.json`; scratch runs 2026-11-30.
+- Status: open
+
+### 2026-11-30 · Working with the user · The fur collar hid a wrong collar; with a right one it goes
+The user, on the MD jacket: "truthfully you don't have to put the fur on the collar for this version. the reason
+why we did that previously was to cover up the incorrectness I perceived". A trim asked for on a piece that looked
+wrong is a patch, not a design pick: when the piece is rebuilt properly, ask before carrying the patch over. (I
+had spent several rounds fitting the roll to the MD collar's ragged turned edge before this.)
+- Evidence: memory `hello-owlie-decisions`
+- Status: open
+
+### 2026-11-30 · Tooling · Marvelous Designer jacket finished by API on the hand-pressed collar: it hangs like a jacket
+The user's aim, restated: the MD jacket doesn't have to match the source picture. It has to be built correctly and
+hang correctly, so later tweaks start from real construction rather than shapes read off a flat picture.
+`Documents\MarvelousDesigner-HelloOwlie\ho_md_finish.py` (settings in `finish.json`) loads the user's pressed project
+(`ho-jacket-md-06-pressed-f200.zprj`). By API it adds the sleeves, rib cuffs and a rib hem band from
+`projects/hello-owlie-jacket/review/drape-trial-pattern.json`, sews 15 seams and drapes for 300 frames. Sheet:
+`projects/hello-owlie/reference/trial-md-jacket-vs-source.png`. Project: `ho-jacket-md-07-finish-g.zprj`.
+Measurements are from `measure-finish-g.json`:
+- **The hand fold is once per design.** `MovePatternPoint` (hem 4 cm down), new pieces sewn on and a fabric
+  change all kept the roll lines' FoldData (360/50). The collar still lies folded: 91–95% of the collar fronts show
+  the inner face.
+- **Fabric decides the hang.** With sleeves and band on, canvas still flared like a cape and turned the rib band
+  up. Quilted knit and fleece let the fronts fall straight and the rib sit snug, while French terry was close to
+  canvas. Quilted knit was picked: it matches the quilted panels. With it the sleeves sit 0.9 cm off the arm
+  (median), the back 2.1 cm off the body and the back hem 3.3 cm. The open fronts fall straight from the bust and
+  stand 9–10 cm off the body at the hem. That is how an open jacket falls, since the rib can't pull in an edge that
+  isn't closed.
+- **A mirrored piece needs a mirrored partner.** A cuff left unmirrored under a mirrored sleeve sewed on twisted
+  (inside out at the seam). Mirror the cuff like its sleeve and sew it with mirrored coordinates.
+- **Extra sleeve length gathers into a rib cuff instead of reaching further.** Sleeves +8 cm put the cuff 2.3 cm
+  short of the wrist joint, and +11 cm only got it to 1.5–2 cm short. The rest bunches on the forearm.
+- **The A-pose lifts the hem.** The band sits at 122–129 cm, against 114.5 cut (hem 118.3 + 3.8 cm band). Moving
+  the cut hem down 4 cm barely moved it. The back swags between the raised arms and the sleeve caps bunch at the
+  shoulder. My guess, not tested: the deep armhole (16.5 cm below the shoulder point) drags the side seams up with
+  the arms.
+- **API quirks.** `MovePatternPoint(piece, k, x, y)` takes board millimetres and counts vertices only. Bézier
+  handles aren't numbered, so k is the line index in ExportPatternJSON. Once points move, an OBJ's UV centre is no
+  longer the box centre, so the measuring pass pins the hem row.
+- **Importer fix.** `tools/import_md_drape.py`'s torso-axis facing test turned the sleeves inside out, and a
+  per-piece test against the body surface misjudged the hem bands (10 cm off the body, near-zero score). It now
+  makes one decision for the whole garment (`--md-facing=garment`, default), since MD writes one winding when every
+  piece is drawn clockwise. `--md-facing=piece` keeps the old per-piece test.
+- **Armhole fix, same day: the back's sag needs both a higher underarm and tapered side seams.**
+  `ho_md_finish.py` gained `ua_up`/`ua_out` (move the side seam's top vertex) and `taper` (move each hem side
+  corner in, with the rib band cut to 82% of the new hem). The sleeve top's width is solved so its seam matches the
+  new armhole length (`GetLineLength`), and the cap height stays 5 cm. With **i2** (underarm up 2 cm, taper 5 cm)
+  the back hangs flat. Back hem 2.2 cm off the body (was 3.3), sleeves 0.7 cm off the arm, cuffs 0.5–1.2 cm above
+  the wrist joint. Armhole 16.7 cm (was 18.5), bicep 31.9 cm (was 35.7). The taper alone (i3) kept the sag, a 2 cm
+  rise alone (h1) only lowered the hem, and a 2 cm rise plus 2 cm out (h3) was worse and lopsided. Lowering the
+  underarm 3 cm (h2) widened the sleeve until its outline crossed itself: MD raised a modal "Pattern Boundary is
+  intersected while meshing", which the user had to close. Sheet:
+  `projects/hello-owlie/reference/trial-md-jacket-armhole-vs-before.png`. Project: `ho-jacket-md-07-finish-i2.zprj`.
+- A hem min/max spread doesn't measure a sag: the hem rises at the side seams under raised arms either way. Judge
+  the back from a render.
+- Only vertices move by API. When the underarm rises, the armhole's Bézier handles stay put, so keep the rise
+  within about 2 cm or the curve hooks at its lower end.
+- Still open: the folded collar's back corners lie on the shoulder tops, and on the wearer's right one creases
+  where it meets the sleeve. A narrower collar (less flare) should clear it.
+- **Collar narrowed (the user: "Yes, narrow it"), and a correction to the armhole result.** `collar_top` moves the
+  collar's outer corner along the ray from the side neck point (9, 155.5) through the roll line's end
+  (10.67, 157.5). The roll lines can't be moved by API, so the corner must stay on that ray or the line would end
+  outside the piece. j1 (corner at 12.75 × 160 cm; back outer edge 25.5 cm, was 28) cleared the shoulder crease
+  and kept the fold (90% of the collar fronts turned). j2 (12.33 × 159.5) did too.
+  **But the flat back of i2 was luck.** The same i2 cut rerun (i2b) showed drag lines from the armpits to the back
+  hem, and j1 and j2 drapes continued for 900 more frames (`cont.py`, j1c/j2c) all kept a sag. MD runs are not
+  repeatable, so judge a cut on two runs or a long settle, never one 300-frame drape. The raised A-pose arms pull
+  the back's sides up; the higher underarm and the taper only soften it. Sheet:
+  `projects/hello-owlie/reference/trial-md-jacket-collar-vs-before.png`. The workbench copy holds j1c
+  (`ho-jacket-md-07-finish-j1c.zprj`). Next step not yet decided: a posed preview (weights from the body) to see
+  whether the sag survives the arms coming down, or a drape in the game's idle pose that is then un-posed to the
+  bind pose.
+- **Posed preview (the user: "Posed preview first"): the back's sag doesn't survive the arms coming down.**
+  `tools/preview_md_drape_idle.py` (new) gives the drape and its lining copy preview weights the way
+  `skin_hello_owlie.py` weights the jacket. Those are the body's weights at the nearest skin, with no head or neck
+  bones, evened over 15 mm. It renders rest and HUM_F `IDLE_Still_Peace_01` frame 0, backface culled. On j1c, in the
+  idle the back hangs flat and the hem is level, so the sag is the raised A-pose arms, not the cut. This is a
+  visual judgement, not measured. Sheet: `projects/hello-owlie/reference/trial-md-jacket-idle.png`.
+  New: the sleeve tops fold over at the shoulder and show their inside, a little at rest and more in the idle. The
+  flat 5 cm cap made for raised arms has spare cloth when they drop. This also corrects the "collar corners" reading
+  of the pink patches at the shoulder tops above: they sit at the armhole (about 20 cm out), not at the collar's
+  corner (12.75 cm).
+- **Sleeve tops fixed (the user: "Yes, fix sleeve tops"): the sleeves had been sewn on face-flipped.** What
+  folded was a ridge standing up along the sleeve seam on top of the shoulder, one side showing its inside. A six-angle
+  close-up found it (`shoulder_views.py` in the session scratchpad). The face count against the nearest body point
+  wasn't trustworthy here, because the torso is nearer than the arm in the armpit. Building each sleeve and its cuff
+  as the other side's mirror (`sleeve_swap`) removed the ridge, and a rerun held. A sleeve top's two halves are the
+  same shape, so mirroring only flips its face. With n2, which also has the shoulder point at 18 × 149.5 cm (was
+  21 × 151.5, `sp`) and a 7 cm sleeve top (`cap_h`), the sleeves sit 0.6–0.8 cm off the arm (median), the cuffs end
+  0.3–0.6 cm above the wrist joint, and the collar fronts are 92–95% folded. The ridge didn't come from a taller
+  sleeve top alone (7 or 9 cm, `cap_h`), a sleeve top 5 mm shorter than the armhole (`cap_ease` −0.5), or a finer
+  mesh (6 mm, `particle`), which only made it sharper. Rule: in MD the face a piece shows comes from the side it's
+  drawn on. A seam between two pieces whose faces disagree stands up as a ridge or twists, and a mirrored piece's
+  partner must be mirrored too: cuff and sleeve, sleeve and body. Sheet:
+  `projects/hello-owlie/reference/trial-md-jacket-sleeves-vs-before.png`. Project:
+  `ho-jacket-md-07-finish-n2.zprj`, now in the workbench copy. In the idle preview the right front swings out at the
+  hem and shows its inside, likely the rough preview weights (the body's at the nearest skin), not the cut.
+- How the user wants hand steps in MD: "if it's simple operations in MD then I'm okay doing them. but if it
+  requires discrete adjustments I'd rather not have to do those". A one-shot action such as Fold Arrangement is
+  fine; fine-grained point or handle tweaks are scripted.
+
+### 2026-11-30 · Tooling · Marvelous Designer drape of the cut-in-one collar: it stands, it doesn't roll open
+The Hello Owlie jacket's trial pattern (`tools/drape_hello_owlie_jacket.py` sizes) went into Marvelous Designer
+2025.2.143 through the md-mcp listener: the back and both fronts, each cut in one with the 6 cm funnel collar, with
+side, shoulder and collar-side seams sewn and the fronts open. There were no sleeves, bands or lining layer. It
+was draped on HUM_F in the rest pose. **Result: the collar stands straight up and does not roll open.** The fronts
+flare forward like a cape and the whole shell rides up. Sheet:
+`projects/hello-owlie/reference/trial-md-drape-vs-source.png` (clay: `trial-md-drape-clay.png`). Canvas preset,
+10 mm particles, 200 frames [measured, `tools/import_md_drape.py` + a measuring pass]:
+- Collar: centre back 164.0 cm (cut 161.5). The front corners rose to 162.4/162.9 cm (cut 158.5) and 0% of the
+  collar front turns lining-out. In the source the fronts fold back from the collar top to about 146 cm.
+- Hem: back 126.5, fronts 130–131 cm; the centre-front corners reach 133–134 cm, 19–20 cm forward of the body axis
+  (cut 122.3). The front edges are 4–7 cm apart from 135 to 158 cm. Body gap at 125–150 cm: median 2.1 (fronts),
+  3.4 cm (back).
+- Twill, denim and quilted knit gave the same shape. Twill crumpled the collar, and the stiffer presets only tip
+  the collar corners outward. MD's own snapshots: `Documents\MarvelousDesigner-HelloOwlie\shots\`.
+- The probable cause of the lift (not tested): the A-pose arms push the 6 cm-deep drop armholes up, the hem follows,
+  and the fronts swing out.
+
+MD and MCP quirks, in the order they bite:
+- **The Claude desktop app is MSIX-packaged.** md-mcp, started by it, writes `%LOCALAPPDATA%\marvelous-designer-mcp`
+  into the package's private copy (`...\Packages\Claude_*\LocalCache\Local\...`). MD can't see that copy, so every
+  mutating tool failed with `FileNotFoundError ... receipt.json.tmp`. Fix used: MD's own Python created
+  `operations`, `checkpoints` and `cache\simulation-samples` in the real folder. The server then reads MD's
+  receipts through the merged view. A lasting fix: register the server with `MD_MCP_DATA_DIR` set to a folder
+  outside AppData.
+- The listener speaks one JSON line on 127.0.0.1:7421 (`{"id","method":"execute_python","params":{"code"}}`;
+  `result` is read back). A 15-line socket client ran whole build scripts unwrapped, with far less output than
+  the MCP tools.
+- `import_avatar` refuses on 2025.2 ("OBJ avatar object type mapping requires verification"). `import_api.ImportOBJ`
+  with `ImportObjectType=0, scale=1000, axisX/Y/Z=0/1/2` imports the +z HUM_F OBJ (metres) in mm: 1826.7 mm with
+  the head. `bAddArrangementPoints=True` generates 78 arrangement points on an OBJ avatar (Body_Front_1..5_L/R,
+  Body_Back_Center_1..5, Shoulder, Neck_Collar...).
+- `CreatePatternWithPoints` takes mm with y up, and its lines come back in the order given. Type-3 points are cubic
+  Bézier handles, so a quadratic's control converts by the 2/3 rule (armhole 18.46 cm, as in the script). MD keeps
+  a piece's winding as drawn, and the drape didn't change with it. A pattern drawn in blue in MD's view is the
+  selection, not a back face.
+- `AddSeamlinePairGroup(pa, la, pb, lb, True, True)` joins start to start. Lines were found by their end
+  coordinates and checked with `inspect_sewing`.
+- `SetArrangement` on Body_Front_2 / Body_Back_Center_2 put the shell about 2.8 cm under its pattern heights, 5 cm
+  off the body. On the back points, pattern +x becomes world −x.
+- An exported OBJ's UVs are the pattern coordinates, centred on each piece and scaled 0.0236/mm across and
+  0.0474/mm up, so every draped vertex can be traced to its pattern point.
+- `fabric_api.ExportFabric` opened an error dialog ("couldn't export to json") and blocked the call until the user
+  closed it: don't use it. Fabric physics can't be set through the API, so only presets can be compared.
+  `ExportZPrjW(path, False)` saves. `ImportZprj` (ImportZPRJOption, bAppend False) reloads, and it replaces the
+  fabric list. `SetCamViewPoint(0..6)` plus `ExportThumbnail3DW` takes view snapshots. CPU, normal quality: 200
+  frames in 1.5 s.
+- Files (outside the repo): `Documents\MarvelousDesigner-HelloOwlie\` holds `ho_md_lib.py`, `ho_md_build.py` (the
+  pattern, seams and placement), `ho-jacket-md-00b-placed-cw.zprj` (placed), `ho-jacket-md-03-cw-V2_Woven_Canvas_1.zprj`
+  (draped), `measure-canvas.json`. Workbench copy: `reference/game/workbench/hello-owlie-md.blend`.
+  `tools/refpack_clay.py` gained `--clay-cull` for the pink inner copy.
+- Status: open. The cut-in-one collar alone doesn't reproduce the source's roll. Open questions for the user: a
+  pressed roll line, a collar that is only partly cut on, or a lining and padding layer.
+- Correction (same day): the "0% lining-out" figure above came from a broken test, which turned every face away
+  from the body before checking it. The re-measure uses each piece's own outer side, judged on its body panel. It
+  also gives 0% at the collar front and lapel, so the conclusion stands.
+- Follow-up, the collar recut so it can lie flat (the user: "the collar is sitting up, where it should be lying
+  flat"). `Documents\MarvelousDesigner-HelloOwlie\ho_md_collar.py` widens the collar's outer edge: the collar side
+  edge runs out to x = 12 or 14 cm (it was 10), so the back's outer edge is 24 or 28 cm against the 18 cm neckline.
+  It also adds roll lines: on each front from the break (0, 146) to the stand at the collar side, and across the
+  back. In canvas, all three variants (A: flare 12, no lines; B: flare 12, stand 2.5, lines; C: flare 14, stand 2,
+  lines) **still stand**. The centre-back edge sits at 163.1–164.1 cm and the lapels show 0% lining. Gravity
+  doesn't fold a stiff collar by itself, just as with real cloth: the fold has to be pressed in.
+- The API can't press it. `CreateInternalShapeWithPoints(piece, pts, False)` draws the line, and its
+  `FoldData {iAngle 180, iStrength 5}` appears in ExportPatternJSON. But writing the edited JSON back with
+  `pattern_api.ImportPatternJSON` pinned one core, blocked the listener and then crashed MD: don't use it. The
+  sewing FoldData has no setter either, and OBJ morph targets aren't offered for garments (Alembic morphs only an
+  avatar). Fold Angle and Fold Arrangement are GUI-only in 2025.2. MD's online API docs list 119 calls that
+  2025.2 lacks (2026 has partial-edge sewing, `AddSeamlinePairGroupPartial`), but none of them folds cloth or sets
+  a fold angle, so upgrading doesn't remove the hand step.
+- **Pressed, it lies down.** The user folded variant C's three roll lines once with Fold Arrangement, set them to
+  fold angle 360 and strength 50, and saved. The user didn't want this hand step and would rather avoid it next
+  time. After 200 more frames in canvas the fold held: centre-back fold at 159.6 cm, outer edge 157.0 (it had
+  stood at 164.0). The inner face shows on 94% of the collar fronts and 75% of the lapels (both were 0%). The
+  front collar points lie at 151.5–152 cm, 13.5 cm either side of centre. Front edges are 8.4 cm apart at
+  155–158 cm. The hem and the body gap didn't change.
+  Sheet: `projects/hello-owlie/reference/trial-md-pressed-vs-source.png`; project
+  `ho-jacket-md-06-pressed-f200.zprj`.
+  Against the source it lies too wide and flat, like a sailor collar across the shoulders: 14 cm flare and a 2 cm
+  stand are too much fall. Next: less flare and a taller stand, for a narrower roll.
+- Avoiding the hand step: (1) pressing once per design and then changing sizes only with `MovePatternPoint`, which
+  should keep the internal lines and their fold data (unverified); (2) doing the drape in Blender's cloth, where
+  the starting shape can be built already folded along the roll line. The MD result gives the target numbers.
+
+### 2026-11-30 · Tooling · Marvelous Designer MCP installed (Laboon2501 fork) for the drape stage
+After FashionCraft stalled, the user installed Marvelous Designer **2025.2** (Enterprise Network Offline,
+2025.2.143; embedded Python 3.11). Chose `Laboon2501/MarvelousDesigner-MCP` (MIT, v0.3.0) over its parent
+`ysk424/marvelous-designer-mcp`. Both use the same in-MD Python bridge on 127.0.0.1:7421, but the fork keeps the
+MD window responsive between calls (the parent freezes it for the whole session). It also has about 42 tools,
+including whole-edge sewing, OBJ avatars with set axes and scale, mesh measurement, checkpoints, operation IDs
+for timed-out calls and `doctor`.
+- Install: `uv tool install git+https://github.com/Laboon2501/MarvelousDesigner-MCP.git` puts `md-mcp.exe` in
+  `~\.local\bin`. Registered like FashionCraft at local scope: `claude mcp add marvelous-designer -s local -e
+  MD_MCP_TIMEOUT=600 -e PYTHONUTF8=1 -- ...\md-mcp.exe serve`.
+- `md-mcp install-plugin` could not auto-register: `C:\Users\Public\Documents\MarvelousDesigner\Plugins\
+  pluginSettings.json` doesn't exist until a plugin is added, and that folder was empty. Manual route: in MD,
+  Plugins > Plug-in Manager > +ADD. MD's file picker doesn't show the hidden `AppData` folder, so the plugin folder
+  was copied to `C:\Users\Public\Documents\MarvelousDesigner\Plugins\md-mcp\`; the launcher finds `md_addon` next
+  to itself, and `data-dir.txt` keeps logs in `%LOCALAPPDATA%`. Pick `...\Plugins\md-mcp\scripts\md_start_listener.py`;
+  re-copy after upgrading the package.
+- In the user's own PowerShell 7.6, `md-mcp doctor` failed with "uv trampoline failed to canonicalize script
+  path"; the same exe ran in Claude Code's shell. Workaround: `& "$env:APPDATA\uv\tools\marvelous-designer-mcp\
+  Scripts\python.exe" -m marvelous_designer_mcp doctor`.
+  Then Plugins > Plug-in > md_start_listener after every MD start.
+- The fork is verified only on MD 2026.0.315. The official API changelog in the docs index (`md-mcp update-docs`,
+  670 entries) goes up to 2025.1.201, so the API should exist on 2025.2. Check with `doctor` and
+  `inspect_md_api` once the listener runs.
+- Known limits (fork README): partial-edge sewing is unverified; `pattern_arrangement` is not a verified
+  world-space transform; FBX/AVT avatar import is unverified (use OBJ). A call that opens a modal dialog can
+  still hang the bridge.
+- Evidence: this session's `md-mcp doctor` and `update-docs` output; the fork's README (read 2026-11-30)
+- Connected 2026-11-30: `doctor` reports the listener ping, the scene read (MD 2025.2.143, embedded Python 3.11.8)
+  and "runtime API: OK". Compatibility shows "UNVERIFIED" only because of the version difference. The window stayed
+  responsive with the listener on.
+- Status: open. Next: in a new session (the tools load there), check the tools,
+  import HUM_F as OBJ (keep the axes noted in the FashionCraft entry below) and drape the Hello Owlie
+  jacket pattern without sleeves first.
+
+### 2026-11-30 · Tooling · FashionCraft 0.2.5 on HUM_F: the body drapes, the sleeves don't start; trial stopped
+The Hello Owlie jacket pattern (`tools/drape_hello_owlie_jacket.py` sizes) went into FashionCraft through its MCP
+server. Back and two fronts, each running up into the 6 cm funnel collar, were cut from corner points, then
+`bend_segment` curved the armholes (-2.15 front, -1.97 back [measured off the trial's Béziers]), the collar top
+(+0.48) and the sleeve cap (+1.08, cap 18.9 cm on an 18.3/18.4 cm armhole). Side, shoulder and collar-side seams
+were sewn, fronts open. What worked, and the quirks, in the order they bite:
+- The avatar must face +z. A HUM_F OBJ written with Blender's default axes faces -z, and FashionCraft's front
+  view, anchors and `set_sleeve` then put the jacket's front on her back. A good avatar is Blender (x, z, y), faces
+  reversed, which keeps x as the wearer's left (`Documents\FashionCraft\HUM_F_rest_front_plusZ.obj`, body vertices
+  within 1 µm of the workbench, with a head [measured]). Agents can't import an avatar: the user does it
+  (File > Import avatar). Mapping back to Blender: (X, Y, Z) → (X, Z, Y), in metres.
+- `create_piece` renumbers the outline: edge_1 starts at the topmost point, not the first one given. Read
+  `piece_detail` before bending or sewing.
+- The GPU solver exploded every piece into spikes within a second (strain over 7,000%), even plain cotton and even
+  a sleeve whose seam started closed. CPU (`simulation_settings gpu=false`) draped the same garment cleanly.
+- With the CPU solver the shell (fronts, back, collar) hung from the shoulders and its side, shoulder and collar
+  seams closed. The fronts swung wide open and the collar fell flat, in light cotton (no fit read yet).
+- Sleeves never started round the arm. `set_sleeve` and FashionCraft's own `draft_garment shirt` both refuse on
+  this avatar ("The sleeves cannot start clear of this avatar's arms"), in rest pose, in the preset T-pose and with
+  the upper arms raised 25° by `pose_joints`. On the -z avatar it "worked" but wrapped the tube in front of the arm.
+  Shells placed with `place_piece` on `upper-arm-*-outer` lie over the arm, and the sleeve slid off behind it
+  before the underarm seam closed. `place_piece` maps the board's top toward the hand there: turn the sleeve 180° on
+  the board first.
+- State goes bad after pose changes: pieces switched off (`pattern.deactivate`) can't be switched back on ("OGC
+  initial intersection", the same face pair wherever the pieces are moved), and `garment.reset_2d` refuses (pinned
+  positions). Only reopening a saved project (the user's job) clears it. Save before every pose change.
+- `place_piece` on a switched-off piece always passes its start check, because switched-off cloth isn't checked.
+The user stopped the trial at that point (2026-11-30), so there is no drape, export or comparison sheet. Projects:
+`Documents\FashionCraft\hello-owlie-jacket-fc-trial.json` (on the -z avatar) and `-v2.json` (+z avatar, sleeves
+as shells). If it is tried again: reopen v2, keep the pose at rest, CPU, gravity 0 until the seams close, then
+gravity on; drape the body and collar without sleeves first, since that answers the collar question.
+- Evidence: this session's FashionCraft check results (seam gaps 101 mm at the back armholes with the twisted
+  sleeves; 12 of 12 seams open, strain 7,559% on GPU; 6 of 12 closed on CPU in 30 s)
+- Status: open
+
+### 2026-11-30 · Tooling · Pattern-and-drape in Blender's own cloth: first try crumpled; FashionCraft added for this stage
+`tools/drape_hello_owlie_jacket.py` cuts the Hello Owlie jacket as flat panels (back and fronts with the funnel collar
+cut in one, drop-shoulder sleeves, rib cuffs and hem band: `projects/hello-owlie/reference/trial-drape-pattern.png`),
+places them round HUM_F by a harmonic map in cylinder coordinates, and sews them with Blender's sewing springs, the
+pattern as the cloth's rest shape key. Run 1 (90 frames, 51 s) came out crumpled
+(`projects/hello-owlie/reference/trial-drape-roll0.png`, `projects/hello-owlie-jacket/review/drape-trial-roll0.json`):
+3,899 vertices (too coarse: the hex fill kept too few interior points), compression down to -91% (the first placement
+squashed the panels and the solver never recovered), seams up to 50 mm open, the collar pulled up to 175 cm along the
+neck stand-in. The placement, not the pattern, failed. The user then installed FashionCraft (MIT, local, v0.2.5 alpha:
+2D pattern, sewing, GPU drape, OBJ/GLB export, avatars from OBJ/GLB) and asked for its MCP server; added at local scope
+(`claude mcp add fashioncraft -- ...\FashionCraft\fashioncraft-cli.exe mcp`). Its tools need the window open and
+Settings > AI agents switched on; a session started before the add doesn't see them.
+- Evidence: the files above; FashionCraft docs `docs/agents.md` in its repo (read 2026-11-30)
+- Status: open. Next: the same pattern in FashionCraft on HUM_F (rest pose), exported to Blender
+
+### 2026-11-30 · Reference · The picture is the garment worn; read construction from it, not surfaces
+From a garment-reconstruction research report the user supplied (`garment-reconstruction-deep-research-report.md`,
+their Downloads; citations unverified) and the user's diagnosis of the Hello Owlie collar: "you are looking at the
+collar as this attachment to the jacket where in reality it's simply part of the structure / cut of the jacket and
+it's folded open." A garment has three states: as cut (panels, seams), as made (rest pose on the body) and as seen
+(posed, pulled, lit). Read only design facts from the picture; sort its lines (seam, built-in fold, pose fold,
+silhouette, shading); rate each feature by evidence; work coarse to fine. Left out: the ML systems, image-to-3D
+services, paid pattern tools, the optimiser maths. Next: a pattern-and-drape trial on the jacket.
+- Evidence: this conversation; the jacket entry below
+- Status: folded into `.claude/skills/bg3-outfit-blender/SKILL.md` (Lessons), `references/modelling.md` (First:
+  what object is it?), `references/reference-matching.md` §1, `references/folds.md`, `references/failure-modes.md`
+  ("Reading a reference"), `docs/reference-pack-workflow.md` step 1 (2026-11-30)
+
+### 2026-11-29 · Modelling · A padded jacket: three tubes joined, panels taut in profile, the collar its own cloth carried up
+Hello Owlie's open bomber (`tools/create_hello_owlie_jacket.py`). The body tube (the crop top's method, 14 mm off the
+skin) and a `Limb` tube per arm are joined by a voxel union (5 mm), smoothed, cut by planes (hem, neck, wrists, two
+leaning front edges), thinned to 14,000 triangles and given its lining inward. What the user corrected:
+- "the type of material in these jackets will be rather thick and shouldn't flow over the bust ... it should rather
+  puff out a bit": each column from hem to shoulder is the upper hull of radius against height, plus 7 mm at mid
+  height [mine]. A relaxed tube alone still dips in above and under the bust.
+- "you're making it [the collar] a separate thing when in reality is integrated into the jacket itself, as the collar
+  splays open": the shell's own neck edge is carried up row by row to a top oval, before the thickness, so lining and
+  front edges run through it; it shortens to nothing at each front end. Meet the top oval by LENGTH along it: by angle
+  round the neck the tops bunched where the neck edge runs along the shoulder (34 crossings).
+- Traps: a sleeve must start from a true ring 5 cm down the arm, carried back into the body, or the union tears at
+  the armhole; the body tube closes to a point above the hem at mid-back, so carry the band's ring down as a second
+  closed piece; along a cut edge, offset the lining in the cut's own plane or it folds over the closing strip.
+- Evidence: `projects/hello-owlie/reference/trial-jacket-clay.png`, `projects/hello-owlie-jacket/review/stage3-jacket.json`
+- Status: open
+
+### 2026-11-29 · Modelling · Measure the body's foot before trusting a painted boot's length
+Hello Owlie's padded boot, built at the painted length, ended 0.5 cm in front of the body's toes (foot 24.8 cm: toe
+14.6 forward, heel 10.3 back; boot upper 15.1 / 12.1). The user saw it in clay: "the foot looks rather short. does
+the model's foot comfortably sit inside the boot?" Lengthened 2.5 cm [mine] to 3.0 cm of room; to be judged in game.
+- Evidence: `tools/create_hello_owlie_boots.py` (`KEYS["front"]`), `projects/hello-owlie/reference/trial-boots-toe.png`
+- Status: open
+
+### 2026-11-29 · Modelling · A patch cut from artwork alpha needs a blurred field; hanging hardware on a taut line
+- `tools/ho_patch.py` cuts a raised patch to a drawing's outline. Alpha is nearly on or off, so a cell-by-cell cut
+  lands half way along every edge: a staircase. Blurred over about three cells, the half-level line is the outline.
+  In the mirror-handed workbench a picture seen from the front has right = +x and out = +y (a first boot patch landed
+  on the heel).
+- Garters (`tools/create_hello_owlie_garters.py`): the strap is the upper hull of what it must clear between its two
+  ends (taut), and rings and hearts are rigid pieces set in that line's frame. Raise a ring over a band by the limb's
+  taper across the ring's height, not by a fixed gap.
+- The user, 2026-11-29: anything that sits out "has real depth and not 'painted on' look" (eyelets became raised
+  rings, quilting is shape, zip teeth are blocks).
+- Evidence: `projects/hello-owlie/reference/trial-garters-clay.png`, `trial-crop-top-clay.png`
+- Status: open
+
+### 2026-11-29 · Packaging · A collection mod reuses each outfit's own item identities
+The user wants a second mod gathering every released outfit, for players who don't want to add each outfit mod
+on its own. A `collection.json` lists outfit bundles; the builder merges them and gives the chest one container
+of the collection's own, which holds each outfit's bag. The user chose "Same items": stats names, template UUIDs,
+bag templates and handles carry over unchanged, so a save keeps its items when a player switches between the
+collection and the single mods. Installing both is harmless at the same version (the lower mod in the load order
+wins), but an older single mod can override newer art, and the player gets each outfit's bag twice. The listing
+should say to use one or the other. First build: 5 outfits, 16 items, 5 bags, 250 MB [measured].
+- Evidence: [collection.json](../projects/outfit-collection/collection.json), `load_collection` and
+  `collection_treasure` in [bundle.py](../bg3outfits/bundle.py), three `test_collection_*` tests
+- Status: open. Not yet in game; wardrobe uses the backpack model and icon; name and Toolkit identity pending
+
+### 2026-11-29 · Reference · A pack with an optional layer: paint the outfit with and without it, and fix the mascot count in words
+Hello Owlie's source wears an open jacket over the top. Each view was painted twice, without the jacket and with
+it (front, back, both sides: 9 pictures, $1.08 of the $10 cap), so the top's straps, sides and back are seen and
+not guessed. No height marks were sent; the approved front and back as extra images kept the heights. The source's
+dozen mascots came down to the three the user asked for by naming the places and saying "exactly" and "NO mascots
+anywhere on the jacket". Faults seen: sleeve colours differ arm to arm and view to view; a flat patch is painted
+as a thick disc edge-on in side views; small rips come out as star marks.
+- Evidence: `projects/hello-owlie/reference/pack/objects.md`, sheets `projects/hello-owlie/reference/trial-*.png`,
+  prompts in `reference/game/hello-owlie/refpack/prompts/`
+- Status: open
+
 ### 2026-11-29 · Tooling · Make 4K BG3 window captures DPI-aware
 The BG3 MCP screenshot helper's 960 × 540 preview showed only the upper-left quarter of this 4K client. A native
 capture set per-monitor DPI awareness before reading the window bounds and recovered the full 3840 × 2160 frame.

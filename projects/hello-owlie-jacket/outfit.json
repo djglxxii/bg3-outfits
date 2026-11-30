@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "module": "HelloOwlieJacket",
+  "name": "Hello Owlie Top, Shorts and Jacket",
+  "author": "djgLXXII",
+  "description": "The Hello Owlie crop top, cutoffs, belt and garters under a padded pink and white jacket with an owlbear cub on the back.",
+  "version": [
+    1,
+    0,
+    0,
+    20
+  ],
+  "uuid": "e6f2fa3a-a72d-43ac-a8e5-9a53a289e6ec",
+  "template_uuid": "de7763fb-ff15-4b9e-99fa-e3cce7f1ec70",
+  "display_handle": "h738bfa5ag1024g412bg88cdgb92ea77c964f",
+  "description_handle": "h5614d197g0037g4ce8gb479g2209d52848ed",
+  "kind": "camp",
+  "slot": "body",
+  "using": "ARM_Camp_Body",
+  "parent_template": "f369f4fa-2da7-4693-a147-16cfaf02bca5",
+  "rarity": "Common",
+  "value": 1,
+  "weight": 1,
+  "armor_class": null,
+  "icon": "Item_ARM_Leather_3",
+  "treasure_table": "TUT_Chest_Potions",
+  "bodies": [
+    "HUM_F"
+  ]
+}

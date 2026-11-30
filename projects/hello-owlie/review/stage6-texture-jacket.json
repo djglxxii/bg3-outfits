@@ -1,0 +1,259 @@
+{
+ "item": "jacket",
+ "size": 4096,
+ "texels": 7730653,
+ "fill": 0.461,
+ "clear_block": [
+  3872,
+  3936
+ ],
+ "cast": 0.1,
+ "swatches": {
+  "knit": {
+   "file": "reference/game/hello-owlie/refpack/out/swatch-knit.png",
+   "tile_mm": 150.0
+  },
+  "denim": {
+   "file": "reference/game/hello-owlie/refpack/out/swatch-denim.png",
+   "tile_mm": 200.0
+  },
+  "leather": {
+   "file": "reference/game/hello-owlie/refpack/out/swatch-leather.png",
+   "tile_mm": 150.0
+  },
+  "nylon": {
+   "file": "reference/game/hello-owlie/refpack/out/swatch-nylon.png",
+   "tile_mm": 150.0
+  },
+  "fleece": {
+   "file": "reference/game/hello-owlie/refpack/out/swatch-fleece.png",
+   "tile_mm": 150.0
+  },
+  "panel": {
+   "file": "reference/game/hello-owlie/refpack/out/swatch-panel.png",
+   "tile_mm": 150.0
+  },
+  "rib": {
+   "file": "reference/game/hello-owlie/refpack/out/swatch-rib.png",
+   "tile_mm": 100.0
+  },
+  "fur": {
+   "file": "reference/game/hello-owlie/refpack/out/swatch-fur.png",
+   "tile_mm": 120.0
+  }
+ },
+ "mascot_art": {
+  "HO_JacketMascot": {
+   "file": "projects/hello-owlie/art/mascot/owlie-full.png",
+   "texels": 305232,
+   "covered": 0.984
+  }
+ },
+ "colours": {
+  "Cloth_Primary": [
+   1.0,
+   0.6294,
+   0.7854
+  ],
+  "Cloth_Secondary": [
+   0.9861,
+   0.9586,
+   0.9538
+  ],
+  "Leather_Primary": [
+   1.0,
+   0.6128,
+   0.7641
+  ],
+  "Metal_Primary": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "Metal_Tertiary": [
+   1.0,
+   1.0,
+   1.0
+  ]
+ },
+ "solved": {
+  "Cloth_Primary": {
+   "sets": "fleece",
+   "target_linear": [
+    0.9523,
+    0.5458,
+    0.6811
+   ],
+   "mean_tone": 0.883,
+   "texels": 5184020,
+   "over_1": true
+  },
+  "Cloth_Secondary": {
+   "sets": "panel",
+   "target_linear": [
+    0.8735,
+    0.8492,
+    0.8449
+   ],
+   "mean_tone": 0.886,
+   "texels": 2112869,
+   "over_1": false
+  },
+  "Leather_Primary": {
+   "sets": "bag",
+   "target_linear": [
+    0.9567,
+    0.5243,
+    0.6537
+   ],
+   "mean_tone": 0.889,
+   "texels": 94117,
+   "over_1": true
+  },
+  "Metal_Primary": {
+   "sets": "steel",
+   "target_linear": [
+    0.62,
+    0.62,
+    0.64
+   ],
+   "mean_tone": 0.58,
+   "texels": 34415,
+   "over_1": true
+  },
+  "Metal_Tertiary": {
+   "sets": "art",
+   "target_linear": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "mean_tone": 1.0,
+   "texels": 305232,
+   "over_1": true
+  }
+ },
+ "tone_over_1_share": {
+  "art": 0.0,
+  "bag": 0.0364,
+  "fleece": 0.0578,
+  "lining": 0.0,
+  "panel": 0.0001,
+  "rib": 0.3134,
+  "steel": 0.0
+ },
+ "height_steps": 15961,
+ "lines": {},
+ "cards": {
+  "HO_Fringe": null
+ },
+ "badge": null,
+ "materials": {
+  "art": {
+   "texels": 305232,
+   "tone": [
+    0.999,
+    1.0,
+    1.0
+   ],
+   "rough": [
+    0.86,
+    0.86,
+    0.861
+   ],
+   "tilt_deg": 2.27,
+   "tilt_p99": 6.8
+  },
+  "bag": {
+   "texels": 94117,
+   "tone": [
+    0.765,
+    0.896,
+    0.993
+   ],
+   "rough": [
+    0.85,
+    0.896,
+    0.967
+   ],
+   "tilt_deg": 4.04,
+   "tilt_p99": 10.2
+  },
+  "fleece": {
+   "texels": 4024141,
+   "tone": [
+    0.591,
+    0.889,
+    1.0
+   ],
+   "rough": [
+    0.844,
+    0.902,
+    0.97
+   ],
+   "tilt_deg": 3.15,
+   "tilt_p99": 14.8
+  },
+  "lining": {
+   "texels": 226068,
+   "tone": [
+    0.446,
+    0.716,
+    0.818
+   ],
+   "rough": [
+    0.868,
+    0.932,
+    0.97
+   ],
+   "tilt_deg": 0.71,
+   "tilt_p99": 2.0
+  },
+  "panel": {
+   "texels": 2112869,
+   "tone": [
+    0.691,
+    0.887,
+    0.953
+   ],
+   "rough": [
+    0.801,
+    0.861,
+    0.945
+   ],
+   "tilt_deg": 5.04,
+   "tilt_p99": 19.9
+  },
+  "rib": {
+   "texels": 933811,
+   "tone": [
+    0.634,
+    0.928,
+    1.0
+   ],
+   "rough": [
+    0.839,
+    0.896,
+    0.97
+   ],
+   "tilt_deg": 12.11,
+   "tilt_p99": 31.7
+  },
+  "steel": {
+   "texels": 34415,
+   "tone": [
+    0.245,
+    0.733,
+    0.81
+   ],
+   "rough": [
+    0.32,
+    0.323,
+    0.483
+   ],
+   "tilt_deg": 26.75,
+   "tilt_p99": 58.7
+  }
+ },
+ "seconds": 52
+}

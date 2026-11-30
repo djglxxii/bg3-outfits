@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "module": "HelloOwlieBoots",
+  "name": "Hello Owlie Boots",
+  "author": "djgLXXII",
+  "description": "Padded pink boots with white fur cuffs, pom-poms, and an owlbear cub on each toe.",
+  "version": [
+    1,
+    0,
+    0,
+    7
+  ],
+  "uuid": "7985fbe0-87c2-4987-bff7-ec2d9fbacea8",
+  "template_uuid": "e2e7ff3f-0775-460b-9b08-ce61f99d50e4",
+  "display_handle": "hb6a16cf8g44d5g450dg8f81g9fd65f93a60c",
+  "description_handle": "h1a922753g6f90g4d2dgba5eg0b1d6b9f1e47",
+  "kind": "camp-boots",
+  "slot": "boots",
+  "using": "ARM_Camp_Shoes",
+  "parent_template": "6bb7a595-7646-48a9-9c44-d39f16c1c5cb",
+  "rarity": "Common",
+  "value": 1,
+  "weight": 1,
+  "armor_class": null,
+  "icon": "Item_ARM_Leather_3",
+  "treasure_table": "TUT_Chest_Potions",
+  "bodies": [
+    "HUM_F"
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "module": "HelloOwlieTop",
+  "name": "Hello Owlie Top and Shorts",
+  "author": "djgLXXII",
+  "description": "A pink crop top with an owlbear cub on the chest, white denim cutoffs, a pink eyelet belt, and garters with heart charms.",
+  "version": [
+    1,
+    0,
+    0,
+    5
+  ],
+  "uuid": "90a0484e-1bc7-432c-b022-8a2818f3bf34",
+  "template_uuid": "c490a5da-48af-4a1c-ac91-5a8ad9b31b72",
+  "display_handle": "he6501abag12e3g41b7ga906g4d9f6f9f869c",
+  "description_handle": "h7b5c5e98gdcc5g4a02g99d6g406b1c432bec",
+  "kind": "camp",
+  "slot": "body",
+  "using": "ARM_Camp_Body",
+  "parent_template": "f369f4fa-2da7-4693-a147-16cfaf02bca5",
+  "rarity": "Common",
+  "value": 1,
+  "weight": 1,
+  "armor_class": null,
+  "icon": "Item_ARM_Leather_3",
+  "treasure_table": "TUT_Chest_Potions",
+  "bodies": [
+    "HUM_F"
+  ]
+}

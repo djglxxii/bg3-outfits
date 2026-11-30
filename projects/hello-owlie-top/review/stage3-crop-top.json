@@ -1,0 +1,37 @@
+{
+ "tube_cells_closed_over_the_arms": 3599,
+ "nipple_bump_removed_mm": 6.6,
+ "thread_cards": {
+  "kept": 736,
+  "left_out": 0
+ },
+ "cut_edges_mm": 2781.3,
+ "mascot_patch": {
+  "art": "projects/hello-owlie/art/mascot/owlie-full.png",
+  "centre_cm": [
+   0.0,
+   138.4
+  ],
+  "width_mm": 69.0,
+  "height_mm": 91.6,
+  "proud_mm": 1.6,
+  "art_crop_px": [
+   156,
+   40,
+   865,
+   981
+  ]
+ },
+ "top_off_skin_mm": {
+  "min": 1.0,
+  "median": 5.1,
+  "max": 29.1
+ },
+ "self_crossings": {},
+ "crossing_pairs": {},
+ "tris": {
+  "HO_CropTop": 16702,
+  "HO_Mascot": 2220
+ },
+ "seconds": 0.6
+}

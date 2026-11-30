@@ -16,3 +16,8 @@ projects/*/toolkit-backup/
 *.blend2
 *.pre-outfits
 *.tmp
+
+# Hello Owlie's combined item mesh holds an edited Larian mesh (HUM_F_CLT_Jacket_C): not in Git (AGENTS.md).
+# Rebuild it with tools/create_hello_owlie_jacket_base.py, the UV and texture stages, tools/export_hello_owlie.py --item jacket
+# and tools/make_lods.py (docs/validation.md, "Hello Owlie Outfit 1.0.0.21").
+projects/hello-owlie-jacket/art/mesh/HUM_F.glb

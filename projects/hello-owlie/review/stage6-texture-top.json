@@ -1,0 +1,381 @@
+{
+ "item": "top",
+ "size": 4096,
+ "texels": 8720312,
+ "fill": 0.52,
+ "clear_block": [
+  3552,
+  3648
+ ],
+ "cast": 0.1,
+ "swatches": {
+  "knit": {
+   "file": "reference/game/hello-owlie/refpack/out/swatch-knit.png",
+   "tile_mm": 150.0
+  },
+  "denim": {
+   "file": "reference/game/hello-owlie/refpack/out/swatch-denim.png",
+   "tile_mm": 200.0
+  },
+  "leather": {
+   "file": "reference/game/hello-owlie/refpack/out/swatch-leather.png",
+   "tile_mm": 150.0
+  },
+  "nylon": {
+   "file": "reference/game/hello-owlie/refpack/out/swatch-nylon.png",
+   "tile_mm": 150.0
+  },
+  "fleece": {
+   "file": "reference/game/hello-owlie/refpack/out/swatch-fleece.png",
+   "tile_mm": 150.0
+  },
+  "panel": {
+   "file": "reference/game/hello-owlie/refpack/out/swatch-panel.png",
+   "tile_mm": 150.0
+  },
+  "rib": {
+   "file": "reference/game/hello-owlie/refpack/out/swatch-rib.png",
+   "tile_mm": 100.0
+  },
+  "fur": {
+   "file": "reference/game/hello-owlie/refpack/out/swatch-fur.png",
+   "tile_mm": 120.0
+  }
+ },
+ "mascot_art": {
+  "HO_Mascot": {
+   "file": "projects/hello-owlie/art/mascot/owlie-full.png",
+   "texels": 221395,
+   "covered": 0.974
+  }
+ },
+ "colours": {
+  "Accent_Color": [
+   1.0,
+   0.7509,
+   0.9364
+  ],
+  "Cloth_Primary": [
+   1.0,
+   0.5955,
+   0.7426
+  ],
+  "Cloth_Secondary": [
+   0.9931,
+   0.9623,
+   0.963
+  ],
+  "Leather_Primary": [
+   1.0,
+   0.5642,
+   0.6884
+  ],
+  "Leather_Tertiary": [
+   1.0,
+   0.3048,
+   0.5029
+  ],
+  "Metal_Primary": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "Metal_Tertiary": [
+   1.0,
+   1.0,
+   1.0
+  ]
+ },
+ "solved": {
+  "Accent_Color": {
+   "sets": "bag",
+   "target_linear": [
+    0.9567,
+    0.5243,
+    0.6537
+   ],
+   "mean_tone": 0.725,
+   "texels": 45494,
+   "over_1": true
+  },
+  "Cloth_Primary": {
+   "sets": "knit",
+   "target_linear": [
+    0.9567,
+    0.5243,
+    0.6537
+   ],
+   "mean_tone": 0.897,
+   "texels": 2219864,
+   "over_1": true
+  },
+  "Cloth_Secondary": {
+   "sets": "denim",
+   "target_linear": [
+    0.8684,
+    0.8414,
+    0.842
+   ],
+   "mean_tone": 0.874,
+   "texels": 4588370,
+   "over_1": false
+  },
+  "Leather_Primary": {
+   "sets": "leather",
+   "target_linear": [
+    0.9089,
+    0.4769,
+    0.5819
+   ],
+   "mean_tone": 0.878,
+   "texels": 1386844,
+   "over_1": true
+  },
+  "Leather_Tertiary": {
+   "sets": "gloss",
+   "target_linear": [
+    0.78,
+    0.2,
+    0.33
+   ],
+   "mean_tone": 0.685,
+   "texels": 183119,
+   "over_1": true
+  },
+  "Metal_Primary": {
+   "sets": "hole",
+   "target_linear": [
+    0.62,
+    0.62,
+    0.64
+   ],
+   "mean_tone": 0.048,
+   "texels": 75226,
+   "over_1": true
+  },
+  "Metal_Tertiary": {
+   "sets": "art",
+   "target_linear": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "mean_tone": 0.999,
+   "texels": 221395,
+   "over_1": true
+  }
+ },
+ "tone_over_1_share": {
+  "art": 0.0,
+  "bag": 0.0,
+  "denim": 0.0006,
+  "fringe": 0.2739,
+  "gloss": 0.0,
+  "hole": 0.0,
+  "knit": 0.0426,
+  "leather": 0.0907,
+  "steel": 0.0
+ },
+ "height_steps": 91,
+ "lines": {
+  "HO_BackPockets": {
+   "edges": 16,
+   "length_m": 0.85
+  },
+  "HO_Belt": {
+   "edges": 4,
+   "length_m": 1.92
+  },
+  "HO_CoinPocket": {
+   "edges": 8,
+   "length_m": 0.21
+  },
+  "HO_CropTop seams": {
+   "lines": 4,
+   "length_m": 0.19
+  },
+  "HO_Cutoffs seams": {
+   "lines": 18,
+   "length_m": 2.78
+  },
+  "HO_Fly": {
+   "edges": 6,
+   "length_m": 0.24
+  },
+  "HO_Garters": {
+   "edges": 32,
+   "length_m": 3.16
+  },
+  "HO_Loops": {
+   "edges": 49,
+   "length_m": 1.19
+  },
+  "HO_PocketEdges": {
+   "edges": 4,
+   "length_m": 0.32
+  },
+  "HO_Yoke": {
+   "edges": 2,
+   "length_m": 0.89
+  }
+ },
+ "cards": {
+  "HO_Fringe": {
+   "texels": 178470,
+   "opaque_share": 0.284,
+   "texel_mm": 0.364
+  }
+ },
+ "badge": {
+  "press": 0.17,
+  "rough": 0.14,
+  "darker": 0.14,
+  "texels": 105031,
+  "reading_corr": 0.999,
+  "up_corr": 0.998,
+  "letters_texels": 7002,
+  "px_per_mm": 6.0,
+  "span_mm": [
+   82.3,
+   40.5
+  ]
+ },
+ "materials": {
+  "art": {
+   "texels": 221395,
+   "tone": [
+    0.998,
+    1.0,
+    1.0
+   ],
+   "rough": [
+    0.86,
+    0.86,
+    0.861
+   ],
+   "tilt_deg": 2.92,
+   "tilt_p99": 9.2
+  },
+  "bag": {
+   "texels": 45494,
+   "tone": [
+    0.45,
+    0.523,
+    0.775
+   ],
+   "rough": [
+    0.917,
+    0.97,
+    0.97
+   ],
+   "tilt_deg": 1.57,
+   "tilt_p99": 5.0
+  },
+  "denim": {
+   "texels": 4409900,
+   "tone": [
+    0.485,
+    0.861,
+    0.959
+   ],
+   "rough": [
+    0.822,
+    0.907,
+    0.97
+   ],
+   "tilt_deg": 5.77,
+   "tilt_p99": 19.1
+  },
+  "fringe": {
+   "texels": 178470,
+   "tone": [
+    0.817,
+    0.96,
+    1.0
+   ],
+   "rough": [
+    0.92,
+    0.92,
+    0.97
+   ],
+   "tilt_deg": 0.0,
+   "tilt_p99": 0.0
+  },
+  "gloss": {
+   "texels": 183119,
+   "tone": [
+    0.516,
+    0.643,
+    0.717
+   ],
+   "rough": [
+    0.253,
+    0.297,
+    0.339
+   ],
+   "tilt_deg": 0.55,
+   "tilt_p99": 1.4
+  },
+  "hole": {
+   "texels": 1194,
+   "tone": [
+    0.046,
+    0.048,
+    0.05
+   ],
+   "rough": [
+    0.878,
+    0.91,
+    0.942
+   ],
+   "tilt_deg": 0.39,
+   "tilt_p99": 1.0
+  },
+  "knit": {
+   "texels": 2219864,
+   "tone": [
+    0.681,
+    0.902,
+    0.996
+   ],
+   "rough": [
+    0.83,
+    0.877,
+    0.963
+   ],
+   "tilt_deg": 2.73,
+   "tilt_p99": 7.6
+  },
+  "leather": {
+   "texels": 1386844,
+   "tone": [
+    0.498,
+    0.86,
+    1.0
+   ],
+   "rough": [
+    0.463,
+    0.543,
+    0.652
+   ],
+   "tilt_deg": 4.25,
+   "tilt_p99": 22.8
+  },
+  "steel": {
+   "texels": 74032,
+   "tone": [
+    0.349,
+    0.548,
+    0.799
+   ],
+   "rough": [
+    0.32,
+    0.548,
+    0.725
+   ],
+   "tilt_deg": 0.37,
+   "tilt_p99": 2.6
+  }
+ },
+ "seconds": 49
+}

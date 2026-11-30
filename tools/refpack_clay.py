@@ -3,7 +3,8 @@
 
   blender.cmd --background <workbench.blend> --python tools/create_<x>.py --python tools/refpack_clay.py --
       [create options] --clay-pack=projects/<slug>/reference/pack --clay-out=<sheet.png> --clay-pieces=MP_Cutoffs
-      [--clay-z=78,124] [--clay-size=2048x2560 --clay-pxmm=1.3 --clay-mid=91.65]
+      [--clay-z=78,124] [--clay-size=2048x2560 --clay-pxmm=1.3 --clay-mid=91.65] [--clay-suffix=-jacket]
+      [--clay-cull=1]   (backface culling: a lining copy with flipped normals shows only where the cloth turns out)
 
 Top row: the painted views cropped to the height band. Second row: the same views in clay (body grey, pieces
 blue-grey), same scale. Third row: four three-quarter clay views. Renders are flipped left to right, as the
@@ -30,6 +31,13 @@ body = next(ob for ob in scene.objects if ob.type == "MESH" and ob.name.endswith
 sole = min((body.matrix_world @ v.co).z for v in body.data.vertices)
 for ob in scene.objects:
     ob.hide_render = ob not in pieces and ob is not body
+HO_CLAY = {"HO_JacketFur": (0.94, 0.94, 0.94, 1), "HO_JacketCollar": (0.86, 0.50, 0.62, 1), "HO_JacketMascot": (0.45, 0.33, 0.24, 1), "HO_BootCord": (0.86, 0.50, 0.62, 1), "HO_BootMascot": (0.45, 0.33, 0.24, 1), "HO_Eyelets": (0.62, 0.62, 0.64, 1), "HO_Cutoffs": (0.86, 0.85, 0.84, 1), "HO_Belt": (0.86, 0.50, 0.62, 1), "HO_Buckle": (0.62, 0.62, 0.64, 1),
+           "HO_Loops": (0.80, 0.79, 0.78, 1), "HO_PocketBags": (0.86, 0.50, 0.62, 1), "HO_Fringe": (0.92, 0.92, 0.92, 1),
+           "HO_RipThreads": (0.92, 0.92, 0.92, 1), "HO_CropTop": (0.86, 0.50, 0.62, 1), "HO_Garters": (0.86, 0.50, 0.62, 1),
+           "HO_GarterMetal": (0.62, 0.62, 0.64, 1), "HO_Hearts": (0.90, 0.42, 0.58, 1), "HO_Mascot": (0.45, 0.33, 0.24, 1),
+           "HO_BootUpper": (0.86, 0.50, 0.62, 1), "HO_BootSole": (0.90, 0.80, 0.82, 1), "HO_BootFur": (0.94, 0.94, 0.94, 1),
+           "HO_PomPoms": (0.90, 0.56, 0.68, 1), "HO_Jacket": (0.90, 0.88, 0.88, 1), "HO_JacketDrape": (0.90, 0.88, 0.88, 1), "HO_JacketPink": (0.86, 0.50, 0.62, 1),
+           "HO_Zip": (0.70, 0.70, 0.72, 1)}
 CLAY = {"MP_BootUpper": (0.15, 0.15, 0.16, 1), "MP_BootSole": (0.09, 0.09, 0.09, 1), "MP_BootStraps": (0.22, 0.21, 0.21, 1),
         "MP_BootBuckles": (0.62, 0.58, 0.48, 1),
         "MP_ThighTapes": (0.86, 0.83, 0.76, 1), "MP_CrossWrap": (0.80, 0.77, 0.70, 1), "MP_ArmStrap": (0.13, 0.13, 0.14, 1),
@@ -44,13 +52,14 @@ body.data.materials.clear()
 body.data.materials.append(mb)
 for ob in pieces:                                            # one flat colour per piece; other pieces a lighter denim
     m = bpy.data.materials.new("clay_" + ob.name)
-    m.diffuse_color = CLAY.get(ob.name.split(".")[0], (0.36, 0.48, 0.68, 1))
+    m.diffuse_color = {**CLAY, **HO_CLAY}.get(ob.name.split(".")[0], (0.36, 0.48, 0.68, 1))
     ob.hide_viewport = False
     ob.data.materials.clear()
     ob.data.materials.append(m)
 scene.render.engine = "BLENDER_WORKBENCH"
 sh = scene.display.shading
 sh.light, sh.color_type, sh.show_cavity, sh.show_shadows, sh.show_backface_culling = "STUDIO", "MATERIAL", True, False, False
+sh.show_backface_culling = "clay-cull" in o                  # with a flipped inner copy (lining), see tools/import_md_drape.py
 sh.cavity_type = "BOTH"
 scene.display.render_aa = "16"
 scene.render.film_transparent = False
@@ -85,7 +94,7 @@ def shot(d):
 
 
 def painted(view):
-    img = bpy.data.images.load(str(pack / f"{view}.png"))
+    img = bpy.data.images.load(str(pack / f"{view}{o.get('clay-suffix', '')}.png"))
     a = np.empty(W * H * 4, dtype=np.float32)
     img.pixels.foreach_get(a)
     bpy.data.images.remove(img)

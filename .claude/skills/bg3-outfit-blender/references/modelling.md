@@ -33,6 +33,13 @@ are not surfaces to read heights from.
   stretch no view sees squarely (a 1 cm bump, seen as a lobe under each cheek); a trace smoothed (short straight
   runs). The user drew what they wanted as one path with a few handles.
 
+- **The object includes how it is cut.** A collar that rolls open, a lapel, a facing, a turned-back cuff, a hood
+  is usually the panel itself carried on and folded, not a part added to it. Build it as one cloth with the panel,
+  folded where the garment folds, so the outer cloth runs over the fold into the inside. The picture shows such a
+  piece already folded and posed; read where its fold line and edge sit, not its surface (SKILL.md Lessons, "The
+  picture shows the garment worn"). The Hello Owlie jacket's collar, built as a band added at the neck, was
+  corrected by the user: "it's simply part of the structure / cut of the jacket and it's folded open" (2026-11-30).
+
 **2. A separate thing is made separately, then put on.** Build a belt, a strap, a buckle, a badge, a bracelet in
 its own flat space at its real size; the path it must go round gives its length. Wearing it is one mapping:
 along the path, across the band, outward. Past one full turn a strap lies over its own start, which is its tail.

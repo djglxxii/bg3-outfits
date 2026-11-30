@@ -1,0 +1,81 @@
+{
+ "pattern_cm": {
+  "chest": 110.0,
+  "sleeve_cap_width": 36.08,
+  "armhole_each": 18.39
+ },
+ "panels": {
+  "FrontL": {
+   "verts": 520,
+   "tris": 950
+  },
+  "Back": {
+   "verts": 1040,
+   "tris": 1955
+  },
+  "SleeveL": {
+   "verts": 801,
+   "tris": 1501
+  },
+  "CuffL": {
+   "verts": 99,
+   "tris": 154
+  },
+  "BandB": {
+   "verts": 139,
+   "tris": 199
+  },
+  "BandFL": {
+   "verts": 72,
+   "tris": 100
+  },
+  "FrontR": {
+   "verts": 527,
+   "tris": 964
+  },
+  "SleeveR": {
+   "verts": 801,
+   "tris": 1501
+  },
+  "CuffR": {
+   "verts": 99,
+   "tris": 154
+  },
+  "BandFR": {
+   "verts": 72,
+   "tris": 100
+  }
+ },
+ "frames": 90,
+ "edge_cm": 1.4,
+ "verts": 3899,
+ "tris": 7578,
+ "seam_gap_mm": {
+  "p50": 2.71,
+  "max": 49.52
+ },
+ "strain_pct": {
+  "p50": 7.75,
+  "p99": 182.16,
+  "min": -91.05,
+  "max": 1018.9
+ },
+ "clearance_mm": {
+  "min": -28.1,
+  "p5": 6.2,
+  "under_3mm": 122
+ },
+ "front_edge_x_cm": {
+  "124": 13.2,
+  "132": 13.2,
+  "140": 12.9,
+  "148": 8.9,
+  "154": 7.3
+ },
+ "collar_top_cm": {
+  "min": 158.1,
+  "max": 174.8
+ },
+ "hem_cm": 124.5,
+ "seconds": 51
+}

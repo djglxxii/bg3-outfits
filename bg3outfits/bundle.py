@@ -18,14 +18,31 @@ from .generate import metadata, installed_dependency
 from .tools import config
 from .xmlio import write
 
+TREASURE_TABLE = "TUT_Chest_Potions"     # where the collection's container goes (model.py's default)
 SUMMARY_LIMIT = 250     # characters in mod.io's summary, which the description repeats (docs/windows-workflow.md)
 
 
-def load_bundle(project: Path) -> dict:
-    data = json.loads((project / "bundle.json").read_text(encoding="utf-8-sig"))
-    fields = {"module", "name", "author", "description", "uuid", "version", "projects"}
-    if not isinstance(data, dict) or set(data) != fields:
-        raise ValueError("bundle.json needs module, name, author, description, uuid, version and projects")
+MANIFESTS = ("bundle.json", "collection.json")
+CONTAINER_FIELDS = {"name", "description", "template_uuid", "display_handle", "description_handle"}
+
+
+def is_bundle(project: Path) -> bool:
+    """A bundle merges item projects; a collection (collection.json) merges whole bundles."""
+    return any((project / name).is_file() for name in MANIFESTS)
+
+
+def is_collection(project: Path) -> bool:
+    return (project / "collection.json").is_file()
+
+
+def manifest_file(project: Path) -> Path:
+    found = [project / name for name in MANIFESTS if (project / name).is_file()]
+    if len(found) != 1:
+        raise ValueError("A project has one bundle.json or one collection.json")
+    return found[0]
+
+
+def _check_module(data: dict) -> dict:
     folder = FOLDER.fullmatch(data["module"]) if isinstance(data["module"], str) else None
     if not folder or folder["name"] in {"Shared", "SharedDev", "Gustav", "GustavDev", "GustavX"}:
         raise ValueError("Invalid bundle module")
@@ -38,12 +55,96 @@ def load_bundle(project: Path) -> dict:
     if folder["uuid"] and folder["uuid"] != data["uuid"]:
         raise ValueError("A bundle folder named <Name>_<UUID> must carry the bundle's own UUID")
     version64(data["version"])
-    names = data["projects"]
+    return data
+
+
+def _slugs(names, what: str) -> list[str]:
     if not isinstance(names, list) or not names or any(not isinstance(n, str) or not SLUG.fullmatch(n) for n in names):
-        raise ValueError("Bundle projects must be sibling project slugs")
+        raise ValueError(f"{what} must be sibling project slugs")
+    return names
+
+
+def load_bundle(project: Path) -> dict:
+    if is_collection(project):
+        return load_collection(project)
+    data = json.loads((project / "bundle.json").read_text(encoding="utf-8-sig"))
+    fields = {"module", "name", "author", "description", "uuid", "version", "projects"}
+    if not isinstance(data, dict) or set(data) != fields:
+        raise ValueError("bundle.json needs module, name, author, description, uuid, version and projects")
+    _check_module(data)
+    names = _slugs(data["projects"], "Bundle projects")
     if len(set(names)) != len(names) or project.name in names:
         raise ValueError("Duplicate or recursive bundle projects")
     return data
+
+
+def load_collection(project: Path) -> dict:
+    """A collection: every listed outfit bundle in one module, their bags inside one container of its own.
+
+    The members keep their item, template and bag identities, so an item from the collection is the same item
+    as the one from the outfit's own mod (the user, 2026-11-29: "Same items")."""
+    from .loot import HANDLE
+    if (project / "bundle.json").is_file():
+        raise ValueError("A project has one bundle.json or one collection.json")
+    data = json.loads((project / "collection.json").read_text(encoding="utf-8-sig"))
+    fields = {"module", "name", "author", "description", "uuid", "version", "bundles", "container"}
+    if not isinstance(data, dict) or set(data) != fields:
+        raise ValueError("collection.json needs module, name, author, description, uuid, version, bundles "
+                         "and container")
+    _check_module(data)
+    names = _slugs(data["bundles"], "Collection bundles")
+    if len(set(names)) != len(names) or project.name in names:
+        raise ValueError("Duplicate or recursive collection bundles")
+    projects = []
+    for name in names:
+        member = project.parent / name
+        if not (member / "bundle.json").is_file() or is_collection(member):
+            raise ValueError(f"Collection member {name} is not an outfit bundle")
+        projects += load_bundle(member)["projects"]
+    if len(set(projects)) != len(projects):
+        raise ValueError("Two collection bundles share an item project")
+    container = data["container"]
+    if not isinstance(container, dict) or set(container) != CONTAINER_FIELDS:
+        raise ValueError("The collection container needs " + ", ".join(sorted(CONTAINER_FIELDS)))
+    for field in ("name", "description"):
+        if not isinstance(container[field], str) or not container[field].strip():
+            raise ValueError(f"The collection container needs {field}")
+    for field in ("display_handle", "description_handle"):
+        if not isinstance(container[field], str) or not HANDLE.fullmatch(container[field]):
+            raise ValueError(f"Invalid collection container {field}")
+    container["template_uuid"] = str(uuid.UUID(container["template_uuid"]))
+    if container["template_uuid"] == data["uuid"]:
+        raise ValueError("The collection container needs its own template UUID")
+    data["projects"] = projects
+    data["treasure_table"] = TREASURE_TABLE
+    return data
+
+
+def wardrobe(project: Path, m: dict) -> dict:
+    """The collection's container as loot.json would give it, holding each member's bag (or loose item)."""
+    from .loot import settings as loot_settings, bag_entry
+    items = []
+    for member in members(project):
+        item, loot = load(member), loot_settings(member)
+        if loot["delivery"] == "container":
+            items.append(bag_entry(item))
+        elif loot["delivery"] == "direct":
+            items.append("ARM_" + item["module"])
+    if not items:
+        raise ValueError("No collection bundle delivers anything")
+    return dict(m["container"], delivery="container", items=items, dependencies=[])
+
+
+def collection_treasure(project: Path, m: dict, loot: dict) -> str:
+    """The chest gets the collection's container; it holds the bags, and each bag still holds its pieces.
+    The members' own chest entries are left out, so nothing lands loose in the chest."""
+    from .loot import settings as loot_settings, treasure_tables, bag_contents
+    text = treasure_tables(m, loot)
+    for member in members(project):
+        item, member_loot = load(member), loot_settings(member)
+        if member_loot["delivery"] == "container":
+            text += "\n" + bag_contents(item, member_loot)
+    return text
 
 
 def bundle_warnings(m: dict) -> list[str]:
@@ -83,6 +184,9 @@ def required_bundle_paths(project: Path, m: dict) -> set[str]:
         cells = icon_cells(member, item)
         if cells:
             paths |= icon_files(item, bundle=module, names=[name for name, _ in cells])
+    if is_collection(project):
+        paths.add(f'Public/{module}/RootTemplates/{m["container"]["template_uuid"]}.lsf')
+        paths.add(f"Public/{module}/Stats/Generated/Data/Object.txt")
     return paths
 
 
@@ -95,7 +199,7 @@ def assemble(project: Path, m: dict, dep: dict) -> Path:
             raise ValueError("Refusing to replace unowned or linked bundle src")
         shutil.rmtree(src)
     src.mkdir(parents=True)
-    (src / ".outfits-generated").write_text("Generated bundle; edit bundle.json and member sources.\n")
+    (src / ".outfits-generated").write_text("Generated bundle; edit bundle.json or collection.json and member sources.\n")
     module = m["module"]
     public = src / "Public" / module
     public.mkdir(parents=True)
@@ -167,6 +271,20 @@ def assemble(project: Path, m: dict, dep: dict) -> Path:
         for dependency in loot_settings(member)["dependencies"]:
             if dependency["UUID"] not in member_ids:
                 dependencies[dependency["UUID"]] = dependency
+    if is_collection(project):
+        from .loot import container_template, container_stats
+        loot = wardrobe(project, m)
+        target = public / f'RootTemplates/{loot["template_uuid"]}.lsx'
+        if target.exists():
+            raise ValueError("The collection container's template UUID is already a member's")
+        write(target, container_template(m, loot))
+        stats.setdefault("Object.txt", []).append(container_stats(m, loot))
+        for field, handle in (("name", "display_handle"), ("description", "description_handle")):
+            if loot[handle] in handles:
+                raise ValueError("Duplicate localization handle in bundle")
+            handles.add(loot[handle])
+            ET.SubElement(localization, "content", contentuid=loot[handle], version="1").text = loot[field]
+        treasures = [collection_treasure(project, m, loot)]
     for name, fragments in stats.items():
         target = public / "Stats/Generated/Data" / name
         target.parent.mkdir(parents=True, exist_ok=True)

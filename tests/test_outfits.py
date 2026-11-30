@@ -704,6 +704,98 @@ class OutfitTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             members(bundle)
 
+    def collection_fixture(self):
+        """Two outfit bundles (coat + shoes in a bag; a loose hat) gathered by a collection."""
+        bundle, first, second, _ = self.bundle_fixture()
+        handles = new_manifest("bag", "Bag")
+        bag = {"delivery": "container", "name": "Pair Bag", "description": "Coat and shoes.",
+               "template_uuid": "1df494fd-e3e5-5c1c-9cb5-6bfa5c1a5b90", "display_handle": handles["display_handle"],
+               "description_handle": handles["description_handle"], "items": ["ARM_AshCourtCoat", "ARM_Shoes"]}
+        (first / "loot.json").write_text(json.dumps(bag))
+        (second / "loot.json").write_text('{"delivery":"none"}')
+        hat_manifest = new_manifest("hat", "Hat", "head")
+        hat = create_project(self.root / "hat", hat_manifest)
+        solo = self.root / "solo"
+        solo.mkdir()
+        (solo / "bundle.json").write_text(json.dumps(dict(load_bundle(bundle), module="Solo", projects=["hat"],
+                                                          uuid=str(uuid.uuid4()))))
+        for p in (first, second, hat):
+            write_generated(p, load_manifest(p), DEP)
+        collection = self.root / "everything"
+        collection.mkdir()
+        box = new_manifest("box", "Box")
+        data = {"module": "Everything", "name": "Everything Outfit", "author": "Tester",
+                "description": "Every outfit.", "uuid": str(uuid.uuid4()), "version": [1, 0, 0, 1],
+                "bundles": ["pair", "solo"],
+                "container": {"name": "Wardrobe", "description": "Every outfit bag.",
+                              "template_uuid": str(uuid.uuid4()), "display_handle": box["display_handle"],
+                              "description_handle": box["description_handle"]}}
+        (collection / "collection.json").write_text(json.dumps(data))
+        return collection, data, first, hat
+
+    def test_collection_puts_each_outfit_bag_in_one_container_and_keeps_identities(self):
+        collection, data, first, hat = self.collection_fixture()
+        m = load_bundle(collection)
+        self.assertEqual(m["projects"], ["coat", "shoes", "hat"])
+        src = assemble(collection, m, DEP)
+        public = src / "Public/Everything"
+        self.assertEqual(len(list(src.glob("Mods/*/meta.lsx"))), 1)
+        # The items and the outfit bag keep their own template UUIDs; the wardrobe has its own.
+        for key in (load_manifest(first)["template_uuid"], load_manifest(hat)["template_uuid"],
+                    "1df494fd-e3e5-5c1c-9cb5-6bfa5c1a5b90", data["container"]["template_uuid"]):
+            self.assertTrue((public / f"RootTemplates/{key}.lsx").is_file(), key)
+        wardrobe = attributes(ET.parse(public / f'RootTemplates/{data["container"]["template_uuid"]}.lsx')
+                              .find(".//node[@id='GameObjects']"))
+        self.assertEqual(wardrobe["Stats"], "OBJ_Everything_CampwearBag")
+        objects = (public / "Stats/Generated/Data/Object.txt").read_text()
+        self.assertIn('new entry "OBJ_AshCourtCoat_CampwearBag"', objects)
+        self.assertIn('new entry "OBJ_Everything_CampwearBag"', objects)
+        treasure = (public / "Stats/Generated/TreasureTable.txt").read_text()
+        # The chest holds only the wardrobe; the wardrobe holds the bag and the loose hat; the bag its pieces.
+        chest = treasure.split('new treasuretable "TT_Everything_CampwearBag"')[0]
+        self.assertEqual(chest.count("object category"), 1)
+        self.assertIn('"I_OBJ_Everything_CampwearBag"', chest)
+        self.assertEqual(treasure.count('new treasuretable "TUT_Chest_Potions"'), 1)
+        wardrobe_table = treasure.split('new treasuretable "TT_Everything_CampwearBag"')[1].split("new treasuretable")[0]
+        self.assertIn('"I_OBJ_AshCourtCoat_CampwearBag"', wardrobe_table)
+        self.assertIn('"I_ARM_Hat"', wardrobe_table)
+        bag_table_text = treasure.split('new treasuretable "TT_AshCourtCoat_CampwearBag"')[1]
+        self.assertIn('"I_ARM_AshCourtCoat"', bag_table_text)
+        self.assertIn('"I_ARM_Shoes"', bag_table_text)
+        loc = {n.get("contentuid"): n.text for n in ET.parse(src / "Mods/Everything/Localization/English/english.xml").getroot()}
+        self.assertEqual(loc[data["container"]["display_handle"]], "Wardrobe")
+        self.assertEqual(loc[load_manifest(first)["display_handle"]], load_manifest(first)["name"])
+        required = required_bundle_paths(collection, m)
+        self.assertIn(f'Public/Everything/RootTemplates/{data["container"]["template_uuid"]}.lsf', required)
+        self.assertIn("Public/Everything/Stats/Generated/Data/Object.txt", required)
+
+    def test_collection_rejects_items_listed_twice_non_bundles_and_two_manifests(self):
+        collection, data, _, _ = self.collection_fixture()
+        for bundles in (["pair", "pair"], ["pair", "hat"], ["everything"]):
+            (collection / "collection.json").write_text(json.dumps(dict(data, bundles=bundles)))
+            with self.subTest(bundles=bundles), self.assertRaises(ValueError):
+                load_bundle(collection)
+        twin = self.root / "twin"
+        twin.mkdir()
+        (twin / "bundle.json").write_text(json.dumps(dict(load_bundle(self.root / "pair"), module="Twin",
+                                                          projects=["shoes"])))
+        (collection / "collection.json").write_text(json.dumps(dict(data, bundles=["pair", "twin"])))
+        with self.assertRaisesRegex(ValueError, "share"):
+            load_bundle(collection)
+        (collection / "collection.json").write_text(json.dumps(data))
+        (collection / "bundle.json").write_text("{}")
+        with self.assertRaises(ValueError):
+            load_bundle(collection)
+
+    def test_collection_hash_follows_its_manifest_and_members(self):
+        collection, data, first, _ = self.collection_fixture()
+        before = source_hash(collection)
+        (collection / "collection.json").write_text(json.dumps(dict(data, version=[1, 0, 0, 2])))
+        after = source_hash(collection)
+        self.assertNotEqual(before, after)
+        (first / "art/source/edit.blend").write_bytes(b"edit")
+        self.assertNotEqual(after, source_hash(collection))
+
     def test_retiring_companion_preserves_unrelated_profile_entries(self):
         profile = ET.fromstring('<save><node id="Mods"><children><node id="ModuleShortDesc">'
             '<attribute id="UUID" value="retired"/></node><node id="ModuleShortDesc">'

@@ -63,6 +63,81 @@ The earlier Linux guide's open questions about unknown glove/head/cloak/combat
 parents were resolved for the specific presets documented here. Other parents
 still need individual verification.
 
+## Hello Owlie Outfit 1.0.0.21, passed in game 2026-11-30
+
+The user: "Everything looks good. I have viewed it on half-elves, elves, drow, humans, and tieflings." (Body Type 1.)
+What 1.0.0.21 is, after the rounds recorded in `docs/developer-handbook.md` (2026-11-30 entries):
+
+- Items: "Hello Owlie Top and Shorts" (camp body), "Hello Owlie Top, Shorts and Jacket" (camp body; the top's pieces
+  and the jacket in one item, the jacket on its own maps through `layer_suffix`), and the boots (camp shoes). No
+  Underwear-slot jacket.
+- Jacket: Larian's `HUM_F_CLT_Jacket_C` cut at the hem, her right half mirrored onto her left, lifted over the crop
+  top's bust, no padding, ribbed cuffs and hem band, Larian's weights; one-sided shader (the top two-sided); the arms
+  hidden under the sleeves (`upperarm`, `lowerarm`); zip painted along the front edges and the lapels' lower edges;
+  white heart band round the torso to 139.5 cm; owl patch on the back. No collar stitching (tried in 1.0.0.19, dropped).
+- Shorts: the two front openings are heart cut-outs with the pink backing.
+- Boots: cuff fur and pom-poms in their own mesh, kept whole at every distance.
+- Not checked or still open: other body types; icons, bag icon, thumbnail, listing, Toolkit; the boots' far level's
+  texture slide on the Body mesh (669 mm at the 99th percentile); the jacket atlas's 213 overlapping cells; the top's
+  maps packed twice (pak 108 MB); the jacket's GLB is an edited Larian mesh (out of Git; Larian's terms unchecked).
+
+## Hello Owlie jacket built on Larian's coat, 1.0.0.8, installed 2026-11-30
+
+Not yet seen in game. The jacket was started over on Larian's `HUM_F_CLT_Jacket_C` (the user's pick, from FearTaylor's
+Camp Clothes' "Ramona Flintsplitter"): `tools/create_hello_owlie_jacket_base.py`. The user on the clay at rest and in
+the game's idle and sprint: "the clay models above look fantastic"; on the first textures: the white heart panel
+lowered to wrap the torso (done, shown; then "Yes, build it").
+
+- Mesh: 11,796 triangles close up (jacket 5,464, mascot patch, zip), distance versions 7,188 / 6,207 / 5,398. Larian's
+  weights kept; new cuffs and hem band take theirs from the coat. Two-sided shader (`CHAR_BASE_AlphaTest_2S`).
+- At rest: 0 crossings within the item and with the crop top; check_garment 0 fails, 3 warnings (edge length; 20
+  vertices more than 1.5 mm inside the body, at the armpits; 1,420 faces facing the body: the lining).
+- In the game's loops, own / top / skin triangle crossings (`tools/check_hello_owlie_jacket_anims.py`, jacket mesh
+  only): idle 339 / 247 / 604, sprint 385 / 148 / 649. The first generated jacket in the idle: 2,347 / 521 / 963; the
+  Marvelous Designer one: 3,360 / 1,464 / 2,239. Sheets and counts: `projects/hello-owlie-jacket/review/base/`.
+- 1.0.0.8 in game, 2026-11-30 (the user's screenshot, a drow, character sheet): "That looks so much better." Faults:
+  the zip's teeth "hanging off into space", and the zip should reach the end of the collar. 1.0.0.9 (installed
+  2026-11-30, not yet seen): one zip weighted per station, up the front edge and out along the lapel's lower edge to
+  its tip, as the user marked in red; 0 crossings at rest, check_garment 0 fails. Close-up:
+  `projects/hello-owlie-jacket/review/base/zip.png`.
+- 1.0.0.9 in game, 2026-11-30: "The zipper tape is huge. You might want to make it 1/4 the size"; "the zipper pull
+  is hanging off into space". 1.0.0.10 (installed 2026-11-30, not yet seen): tape 2.9 mm wide (was 11.5), the pull a
+  slider and tab on the tape above the hem band; 0 crossings at rest, check_garment 0 fails.
+- 1.0.0.10 in game, 2026-11-30: the separate zip "isn't working. it's not following the coat edge correctly and
+  there are gaps and open space"; the user asked to paint it on. 1.0.0.11 (installed 2026-11-30, not yet seen): no zip
+  object; teeth and tape painted in the jacket's maps along the front edges and the lapels' lower edges
+  (`projects/hello-owlie-jacket/review/base/zip-painted.png`); check_garment 0 fails, 0 crossings at rest.
+- UVs: gate clean, 292 islands (the unwrap folded and fell back to projection). Watch for shading seams in game.
+- To check in game: the shape with arms down and moving, the cuffs at the wrists, the zip and the lapels over the
+  bust, the white band's top edge under the arms, seams in the shading, the inside seen at the open front.
+- `projects/hello-owlie-jacket/art/mesh/HUM_F.glb` is an edited Larian mesh: it must not go into Git (AGENTS.md), and
+  Larian's terms for shipping one are not yet checked. Both are open before any commit or release.
+
+## Hello Owlie jacket from Marvelous Designer, 1.0.0.7, installed 2026-11-30
+
+Failed in game, 2026-11-30. The user: "no that's a complete total mess. The non-MD version was better than
+this." Then: "Its very crumpled, which is fine if it looked natural, but it's very distorted. Theres even an opening
+in the right arm showing the skin. the collar is a crumpled mess too." No screenshot. Likely causes, not checked:
+the sleeves are unlined on a one-sided shader, so wherever a sleeve fold turns its inside to the camera it is culled
+and the skin shows; and the drape's many wrinkles, made in the A pose, bend out of shape when skinned to arms-down. The jacket is the MD drape n2 (`Documents\MarvelousDesigner-HelloOwlie\ho-jacket-md-07-finish-n2.zprj`),
+made a game piece by `tools/create_hello_owlie_jacket_md.py` on `mdlib.py`: welded, lined 5 mm inward (sleeves
+unlined, 107 lining vertices laid flat on the outside), lifted 2.5 mm clear of the crop top. No collar fur (the user's
+call). One-sided shader `CHAR_BASE_AlphaTest`, so the flat lining is culled with the back faces.
+
+- Export: 44,506 triangles, 26,419 vertices, 0 crossings at rest within the item; garment check 0 fails. Its warnings
+  are the lining facing the body (by design), 124 vertices more than 1.5 mm inside the body (the armpit crest
+  below), and 5,144 unused sleeve-lining vertices, which the GLB drops.
+- Residue named before the test: the body's armpit crest pokes through about 280 sleeve triangle pairs at rest
+  (MD collides cloth vertices only). The synthetic poses give 690 crossings with the arms forward and 20 with the arms
+  raised; walk, stride, sit and the pelvis poses give 0. The distance-version check counts 130 skin crossings at
+  rest and about 1,400-1,500 in its walk and sprint frames. There is no v1 figure to compare.
+- Weights are the body's at the nearest skin, smoothed over 50 mm (`skin_hello_owlie.py`, `JK_SIGMA`).
+- Distance versions: 25,664 / 16,945 / 13,220 triangles from 6 / 12 / 25 m.
+- Textures: sleeve, cuff and band come from the MD pattern pieces; the turned collar shows its lining.
+  Renders: `projects/hello-owlie-jacket/review/md-tex/`.
+- To check in game: how it hangs at idle and in motion, the collar, the sleeves and armpit, layering over the
+  crop top, the dyes.
+
 ## Aerobics Instructor Outfit on mod.io, 1.0.0.29, published 2026-11-29
 
 The user: "I have published it live". The update: the Terry Headband and Terry Wristbands, the badge on the belt's
