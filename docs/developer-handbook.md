@@ -56,6 +56,13 @@ links to them:
 
 ## Entries
 
+### 2026-11-29 · Tooling · Make 4K BG3 window captures DPI-aware
+The BG3 MCP screenshot helper's 960 × 540 preview showed only the upper-left quarter of this 4K client. A native
+capture set per-monitor DPI awareness before reading the window bounds and recovered the full 3840 × 2160 frame.
+The MCP party query still confirmed the selected character by name.
+- Evidence: [Shyndra Starchant turnaround capture notes](../projects/mosh-pit/art/promo/MoshPitOutfit-ShyndraStarchant-360-Tpose-prompt.md#input-order)
+- Status: folded into `docs/screenshot-turnaround-workflow.md` §1 (2026-11-29)
+
 ### 2026-11-29 · Toolkit and release · A thumbnail with no chained edits: one paint pass over a render, the rest by script
 The user's trouble with image-model thumbnails was degradation over many edits. Mosh Pit's cover avoids edits
 altogether. Minthara was rendered in Blender wearing the real outfit (her head, hair and presets from the game; the

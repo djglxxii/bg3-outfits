@@ -2915,3 +2915,46 @@ hold no skin piece.
   distance versions rebuilt. To check in game: that it reads the right way round and is faint enough.
 - **1.0.0.10 (built, not installed: the game was running).** The mod.io thumbnail is in the pak as
   `mod_publish_logo.png` (`projects/mosh-pit/thumbnail-brief.md`). 1.0.0.9 stays installed.
+
+## Mosh Pit Outfit: Toolkit identity, 1.0.0.11 built and synced (2026-11-29)
+
+The user created the Toolkit project `MoshPitOutfit` on 2026-11-29. The Toolkit named the module folder
+`MoshPitOutfit_ef779f6c-cc7d-2d00-1e77-6b936d59ee29` and gave it module UUID `ef779f6c-cc7d-2d00-1e77-6b936d59ee29`. The
+bundle adopted both, as the other outfits did. The earlier UUID, `38389d91-8c27-4103-86a9-c68936c1d90d`, is retired; never
+reuse it. Item template UUIDs and handles are unchanged.
+
+- **Build 1.0.0.11** (`projects/mosh-pit/dist/MoshPitOutfit_ef779f6c-cc7d-2d00-1e77-6b936d59ee29.pak`, 84,557,701 bytes):
+  61 files, the banks in `Content/[PAK]_MoshPitOutfit`, the thumbnail as `mod_publish_logo.png`. Content as 1.0.0.10, with
+  the summary's last sentence now "In a crate in the Tutorial Chest." (250 characters).
+- **Retired:** the 1.0.0.10 build pak is in `projects/mosh-pit/dist/retired/`. The installed `MoshPitOutfit.pak` and its
+  `.pak.pre-outfits` copy were moved, not deleted, with BG3 and the Toolkit closed, to
+  `projects/mosh-pit/dist/deployment-backups/` (the folder dated 2026-11-29 19:25), with the profile as it was. The Mods
+  folder holds no Mosh Pit pak until Publish Local. The profile still lists the old entry; it is replaced in place once
+  the Publish Local pak exists.
+- **Toolkit sync:** 60 new files and the Toolkit's `meta.lsx` with the build's name, author, description and Version64
+  (36028797018963979, 1.0.0.11), applied with BG3 and the Toolkit closed. A second dry run finds nothing new or changed.
+  The project's `thumbnail.png` is byte-identical to `art/modio`. Backup: `projects/mosh-pit/toolkit-backup/20261129-192533`.
+- **Next:** the user's Publish Local (it will write 1.0.0.12), then the audit of its pak and the profile entry. Saves
+  holding the old module's items will show them missing; take fresh ones from the Tutorial Chest.
+- **Publish Local 1.0.0.12** by the user 2026-11-29 (`MoshPitOutfit_ef779f6c-cc7d-2d00-1e77-6b936d59ee29.pak` in the Mods
+  folder, 83,223,638 bytes, file MD5 69ff77c86960940d..., meta MD5 984654d2abd862a4b4bb84d4d9ce9d63), audited against the
+  build by SHA-256 of every extracted file: 60 files, ours less the top-level `.loca`; a re-saved `GUI/metadata.lsf` and
+  `meta.lsx`; the other 58 the same, `mod_publish_logo.png` included (byte-identical to `art/modio`). The meta has
+  Version64 36028797018963980 (1.0.0.12), the two `Script` entries, FileSize 0 and PublishHandle 0. The eight strings in
+  `english.xml` are the items' and the crate's names and tooltips as authored. A copy of the pak is in
+  `projects/mosh-pit/dist/publish-local/`.
+- **Profile raised** with BG3 and the Toolkit closed: the retired entry was replaced in place (folder, UUID, Version64,
+  MD5), four lines changed, 246 lines before and after, CRLF kept, the file parses. Backup:
+  `projects/mosh-pit/dist/deployment-backups/20261129-192749/`. The Mods folder holds one Mosh Pit pak.
+- **To check in game,** with fresh items from the Tutorial Chest: the mod loads, the crate and the three items work as in
+  1.0.0.10, the badge on the belt's back and its reading direction, dyes, and the Mod Manager card. The next build must
+  be above 1.0.0.12.
+- **1.0.0.12 in game (the user, 2026-11-29):** "I checked the badge -- looks good. dyes work." The Mod Manager card
+  shows only once the mod is on mod.io, so it is not seen yet.
+- **Published live 2026-11-29 as 1.0.0.13, mod.io ID 6563990** (the user: "I published live"). The uploaded pak in the
+  Mods folder (83,223,637 bytes, file MD5 b25881d967e6382c...) audited against the build by SHA-256 of every extracted
+  file: 60 files, the same three allowed differences as Publish Local 1.0.0.12, the logo byte-identical to `art/modio`.
+  Its meta has Version64 36028797018963981 and PublishHandle 6563990; the workspace's `meta.lsx` has the same. Profile
+  entry raised to that version and handle with BG3 and the Toolkit closed (two lines changed, line count and CRLF kept;
+  backup in `projects/mosh-pit/dist/deployment-backups/`). The pak is backed up in `projects/mosh-pit/dist/published/`.
+  The manifest is at 1.0.0.13 to match; the next build must be above it. The page itself was not read here.

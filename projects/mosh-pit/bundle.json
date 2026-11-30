@@ -1,14 +1,14 @@
 {
-  "module": "MoshPitOutfit",
+  "module": "MoshPitOutfit_ef779f6c-cc7d-2d00-1e77-6b936d59ee29",
   "name": "Mosh Pit Outfit",
   "author": "djgLXXII",
-  "description": "A punk outfit: an indigo crop top with pins, ripped denim cutoffs with a belt, mismatched arm wraps and one glove, thigh tapes, and black buckle boots. For Body Type 1 (humans, elves, half-elves, drow and tieflings). In a bag in the Tutorial Chest.",
-  "uuid": "38389d91-8c27-4103-86a9-c68936c1d90d",
+  "description": "A punk outfit: an indigo crop top with pins, ripped denim cutoffs with a belt, mismatched arm wraps and one glove, thigh tapes, and black buckle boots. For Body Type 1 (humans, elves, half-elves, drow and tieflings). In a crate in the Tutorial Chest.",
+  "uuid": "ef779f6c-cc7d-2d00-1e77-6b936d59ee29",
   "version": [
     1,
     0,
     0,
-    10
+    13
   ],
   "projects": [
     "mosh-pit-top",

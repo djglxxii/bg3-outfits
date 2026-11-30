@@ -37,6 +37,19 @@ For a new outfit, use these capture guidelines:
 - Capture extra close-ups if important construction is too small to read. Explain
   which view each close-up supplements, keeping the four main references first.
 
+**If the BG3 MCP screenshot is cropped on Windows.** Windowed mode works for
+capture. If the MCP screenshot shows only the upper-left part of the game, check
+for Windows DPI scaling. At 200% scaling, the DPI-unaware
+helper read a 3840 × 2160 game window as 1920 × 1080 and captured that rectangle in
+physical pixels. A per-monitor DPI-aware capture of the same window recovered the
+full 3840 × 2160 frame [measured]. [Capture notes](../projects/mosh-pit/art/promo/MoshPitOutfit-ShyndraStarchant-360-Tpose-prompt.md#input-order)
+and [Microsoft's DPI guidance](https://learn.microsoft.com/en-us/windows/win32/hidpi/high-dpi-desktop-application-development-on-windows#lack-of-documentation-about-virtualization).
+
+Use the game's Photo Mode **Take Photo** control or a native capture that sets
+per-monitor DPI awareness before reading the game window's bounds and capturing
+its client area. Open the PNG and confirm the full composition is visible before
+collecting the remaining views.
+
 **Only one screenshot.** When the user supplies a single view (Sock Hop had one
 front screenshot), give the generator the missing sides from the real garment:
 orthographic renders of the finished pieces from the workbench, without the body,
