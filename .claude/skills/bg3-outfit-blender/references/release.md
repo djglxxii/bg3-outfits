@@ -108,6 +108,18 @@ brief: what to deliver, what to attach, a shared prompt, and the checks after ge
   it as the image. Attach it to an image-model brief only when the user asks for that route (Mosh Pit, 2026-11-29: one paint
   pass over the render, the cover then assembled by script; `docs/modio-thumbnail-template.md`, "Assembled by script"). Credit any other author's head or
   hair mod it shows, by the name and author in that mod's own files (§2).
+- **A cover with no chained edits.** When the image model's repeated edits degrade a cover (the user, 2026-11-29),
+  make each part once and assemble by script (`docs/modio-thumbnail-template.md`, "Assembled by script";
+  `tools/compose_mosh_pit_thumbnail.py`; Mosh Pit's cover, published):
+  - The character is one paint pass over a picture of the real thing, with an enlarged crop of the head as a second
+    image. The user's in-game screenshot of the outfit worn is the best reference: both variants kept her face, pose
+    and every piece. A Blender render of a companion also held the outfit, but the user rejected that cover.
+  - The prompt describes the character without naming her, lists each piece with its counts and sides in the picture's
+    frame, and says "do not mirror". Say "white" for white hair: "pale warm-white" came back blonde.
+  - Ask for the scene to darken toward the panels' side, and pick the variant that does.
+  - The frame and ornaments are an earlier cover's own pixels, cleared; the items are the icons; the words are set in a
+    font. Paint a cleared title band new: a smoothed fill leaves ghosts of the old letters.
+  - A new tagline or character is then a rerun, not a new image.
 - **What a thumbnail borrows.** Set the image beside the style reference. The reference gives the frame, panels and
   lettering; anything else in the same place is copied. Sock Hop's first cover took Derethee's tent, lantern and chest
   where Derethee has them, and a second pass confined to the backdrop gave it its own. After any retouch, check every

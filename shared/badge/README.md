@@ -34,4 +34,4 @@ No metadata: check with `python outfit.py strip-metadata --check shared`.
 | Outfit | Part | Version | In game |
 |---|---|---|---|
 | Y2K Street Outfit | rear leather patch of the jeans | 1.0.0.3 | passed in 1.0.0.4, its reading direction on the list (`docs/validation.md`) |
-| Mosh Pit Outfit | the belt's back, beside the centre loop, pressed black on black | 1.0.0.9 | not yet seen |
+| Mosh Pit Outfit | the belt's back, beside the centre loop, pressed black on black | 1.0.0.9 | passed in 1.0.0.12 ("I checked the badge -- looks good", 2026-11-29) |

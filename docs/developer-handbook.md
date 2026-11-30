@@ -82,7 +82,7 @@ buckles a boot and the glove's side). The cover was then assembled by script on 
 - The user rejected the Minthara cover ("no I don't like that", no reason given) and supplied an in-game screenshot of
   their own drow in the outfit. The same single paint pass over the screenshot kept her face, pose and every piece in
   both variants; only the painting changed, the script reran. A screenshot of the real thing is the better reference.
-- Status: open
+- Status: folded into the skill's references/release.md §1 ("A cover with no chained edits"), docs/modio-thumbnail-template.md ("Assembled by script"), the bg3-character-render skill's SKILL.md (stage 4, poses) and references/character-data.md §1 (2026-11-29); the cover is published
 
 ### 2026-11-29 · UVs · A badge patch on an item textured by place needs only its lettering mapped back
 Mosh Pit's belt takes the maker's badge beside its centre-back loop: the loop (18 mm wide) covers the back middle, so
@@ -92,7 +92,7 @@ coordinates go back through the recorded move. Pick the patch by whole stations 
 x: the belt is a cone there and a window cut the rows raggedly (50 faces, not a multiple of 4).
 - Evidence: `tools/uv_mosh_pit.py --badge`, `tools/texture_mosh_pit.py` ("the maker's badge"),
   `projects/mosh-pit/review/stage5-uv-top.json` ("badge"), `docs/validation.md` (Mosh Pit, 1.0.0.9).
-- Status: open
+- Status: folded into the skill's references/uv-layout.md ("Adding a part to a finished item") and shared/badge/README.md (2026-11-29); passed in game 1.0.0.12
 
 ### 2026-11-29 · Textures · Frayed edges from a painted strip on green
 The user found the script-drawn thread cards the one thing that looked "a bit odd" in game (1.0.0.5). Variant:
@@ -2967,7 +2967,7 @@ built outfits are so. Our previews used `lin(tone)`, darker and with more contra
 new work: `texlib.preview_maps(..., as_built=True)`, and choose tones as linear ratios (0.155 of the leather for burned letters). Don't change the builder without
 the user: it would darken every approved outfit. A builder fix is texconv's `-srgbi`, or an sRGB chunk in the PNG.
 - Evidence: `projects/y2k/review/stage1-plan.md` §19.4, `game-brightness.png`; bg3outfits/assets.py (the texconv call)
-- Status: open (the fact is in the skill's references/texturing.md §3, SKILL.md, references/mod-patterns.md and docs/windows-workflow.md "Paint textures" (2026-11-25); the user's answer on which picture matches the game is pending)
+- Status: folded into the skill's references/texturing.md §3, SKILL.md, references/mod-patterns.md and docs/windows-workflow.md "Paint textures" (2026-11-25); the builder stays as it is (the user, 2026-11-29: "yeah leave it alone")
 
 ### 2026-11-24 · User · The maker's badge goes on every outfit that has room for it
 The user chose "5 natural 20" for the Y2K jeans' rear patch and wants it on all outfits from now on, where there is an area for it. So the

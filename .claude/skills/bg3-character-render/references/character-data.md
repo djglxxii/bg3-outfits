@@ -15,6 +15,11 @@ convert with Divine (`bg3outfits.tools.divine`).
   `Tieflings/Heads/[PAK]_TIF_FS_Head_Karlach/`), `Characters/[PAK]_Hair/`, and the body bank
   (`HalfElves/[PAK]_Female_Body/`, `Tieflings/[PAK]_FemaleStrong_Body/`). The origin presets hold the
   material settings: skin, hair and eye colours, tattoo and makeup choices.
+- **A companion who is not an origin** has no origin preset. Her colours are in her character visual in
+  `Public/Shared/Content/[PAK]_CharacterVisuals` (`Elves_Female_Drow_Minthara_...`): three `MaterialPresetResource` ids
+  (skin, hair, eyes), found in the `Character Editor Presets` banks, and the visual's own enabled parameters on top.
+  Her head's `VisualBank` resource gives each mesh's material id. A hair material can bind another character's strand
+  atlas (Minthara's binds `HAIR_Shadowheart_Evil_MSKA`) (`reference/game/minthara-promo/prep_minthara.py`).
 - **Meshes** (Models.pak), converted with `-a convert-model -i gr2 -o gltf -e flip-uvs`:
   `HEL_F_NKD_Head_Shadowheart`, `HAIR_HUM_F_Shadowheart_Spring` (the copy under `/_Models/Humans/`),
   `TIF_FS_NKD_Head_Karlach`, `TIF_FS_NKD_Horns_Karlach`, `TIF_FS_NKD_Hair_Karlach`,

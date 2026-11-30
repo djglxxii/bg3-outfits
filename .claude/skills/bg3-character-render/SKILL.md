@@ -102,6 +102,10 @@ portrait is the likeness reference.
   with root motion removed; the outfit skill's `references/blender-recipes.md` §3a). Pose the
   head rig with the neutral face pose added under `Head_M`. A native neutral pose needs no manual jaw
   fix.
+- A character's own world idles (`<RIG>_WRLD_DFLT_CUST_<Name>_...`) have more attitude than the camp idle, but may look
+  away or at the floor throughout: turn the head to another pose's about its own joint, carrying everything under it.
+  Larian's key-art poses (`KeyArt_<RIG>_<Name>_Pose_A`) are action poses and hide an outfit (Minthara, 2026-11-29;
+  `reference/game/minthara-promo/render_minthara.py`, `headfrom=`).
 - Stand the boots on the floor: move the whole group by the lowest boot vertex.
 - Hair springs and cloth stay static. A studio stance with the arms slightly clear of the outfit
   avoids arm-into-garment contact that the game's cloth would solve.

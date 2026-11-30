@@ -300,6 +300,13 @@ Lettering or a badge on an item whose maps are approved can go in without touchi
   the letters' frame run on unbroken; only the patch's texels and their gutters change. Sock Hop's belt: 64 faces,
   38 × 69 mm, scaled ×4 to the badge's 10 texels a mm (`--badge` in `tools/uv_sock_hop_dress.py`; the belt's
   `patch` in `tools/texture_sock_hop_dress.py`; `projects/sock-hop-dress/review/stage5-uv.json`, "badge").
+  - **On an item whose materials are read by place in the world** (`painted-textures.md` §1), the leather, stitching and
+    wear run on across the moved patch by themselves; only the lettering's coordinates go back through the move.
+  - **Pick the patch by whole rows of the band's own grid,** not by a window in x: where the band is a cone a window
+    cuts the rows raggedly (50 faces, not a multiple of 4, on Mosh Pit's belt).
+  - **Look for what covers the place first.** A belt loop 18 mm wide sat over the back middle, so that badge went beside
+    it, 2 cm clear of that loop and the next (`--badge` in `tools/uv_mosh_pit.py`, "the maker's badge" in
+    `tools/texture_mosh_pit.py`; 48 faces, 80 x 42 mm; passed in game, 1.0.0.12: "I checked the badge -- looks good").
 - **A part added late** (a piece joining an approved item): lay each of its islands at the item's absolute
   density, largest first, into the lowest free box, turned 90° if that box is lower, and keep reserved blocks
   clear (a fur-card sprite block). The Sock Hop scarf took the fill from 60.3 to 61.7 % (`ul.place_islands`;

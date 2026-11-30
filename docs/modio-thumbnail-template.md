@@ -97,8 +97,9 @@ chained edit in it (`tools/compose_mosh_pit_thumbnail.py`, `projects/mosh-pit/th
 
 - the frame, scrollwork, panel outlines and rules are the style reference's own pixels, with its title, tagline, items
   and left third cleared (the title band is painted new: a smoothed fill left ghosts of the old letters);
-- the left third is one painting, a single API call over a Blender render of the character in the real outfit, with a
-  face close-up as a second image; the prompt describes her and never names her, and lists the outfit's counts;
+- the left third is one painting, a single API call over a picture of the character in the real outfit (the user's
+  in-game screenshot, which they chose over a first try from a Blender render of a companion), with a face close-up
+  as a second image; the prompt describes her and never names her, and lists the outfit's counts;
 - the item pictures are the inventory icons (real alpha); the title, tagline and labels are set in a system serif, so
   they can't be misspelled; the leader line is drawn.
 
