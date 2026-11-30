@@ -56,6 +56,37 @@ links to them:
 
 ## Entries
 
+### 2026-11-29 · Toolkit and release · A thumbnail with no chained edits: one paint pass over a render, the rest by script
+The user's trouble with image-model thumbnails was degradation over many edits. Mosh Pit's cover avoids edits
+altogether. Minthara was rendered in Blender wearing the real outfit (her head, hair and presets from the game; the
+`bg3-character-render` skill's scripts took a new character with three ids and three preset ids). One API call
+painted that render as key art with a camp behind her ($0.13 for two variants; both kept all five badges, the four
+buckles a boot and the glove's side). The cover was then assembled by script on Derethee's cover as the plate.
+- Poses: a world idle made for the character (`ELF_F_Rig_WRLD_DFLT_CUST_Minthara_Annoyed_01`) has more attitude than
+  the camp idle, but looks at the floor throughout; the head was turned to the camp idle's about its own joint.
+  Larian's key-art pose (`KeyArt_ELF_F_Rig_Minthara_Pose_A`) is a weapon swing and hides the outfit.
+- "Pale warm-white hair" came back blonde in both variants; a script took the hair's saturation out. Say "white".
+- Clearing a plate's lettering with a darkest-neighbour fill left ghosts; painting the band new did not.
+- The docs said never to send a companion render to the image model; the user chose this route, so the rule now says
+  it is theirs to choose.
+- Evidence: `tools/compose_mosh_pit_thumbnail.py`, `projects/mosh-pit/thumbnail-brief.md`,
+  `reference/game/minthara-promo/` (local: `prep_minthara.py`, `render_minthara.py`), `docs/modio-thumbnail-template.md`
+  ("Assembled by script"). The user's verdict on the cover is pending.
+- The user rejected the Minthara cover ("no I don't like that", no reason given) and supplied an in-game screenshot of
+  their own drow in the outfit. The same single paint pass over the screenshot kept her face, pose and every piece in
+  both variants; only the painting changed, the script reran. A screenshot of the real thing is the better reference.
+- Status: open
+
+### 2026-11-29 · UVs · A badge patch on an item textured by place needs only its lettering mapped back
+Mosh Pit's belt takes the maker's badge beside its centre-back loop: the loop (18 mm wide) covers the back middle, so
+check the loops before choosing the place. The belt's leather, stitching and wear are all read by position in the
+world, so moving the patch to free room at 10 texels a mm changed nothing but its sharpness; only the lettering's
+coordinates go back through the recorded move. Pick the patch by whole stations along the belt, not by a window in
+x: the belt is a cone there and a window cut the rows raggedly (50 faces, not a multiple of 4).
+- Evidence: `tools/uv_mosh_pit.py --badge`, `tools/texture_mosh_pit.py` ("the maker's badge"),
+  `projects/mosh-pit/review/stage5-uv-top.json` ("badge"), `docs/validation.md` (Mosh Pit, 1.0.0.9).
+- Status: open
+
 ### 2026-11-29 · Textures · Frayed edges from a painted strip on green
 The user found the script-drawn thread cards the one thing that looked "a bit odd" in game (1.0.0.5). Variant:
 the image model paints a length of the frayed edge (12 cm of denim hem, 6 cm of the top's cut edge; cloth along

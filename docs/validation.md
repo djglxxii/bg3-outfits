@@ -2905,3 +2905,13 @@ channels, the sit pose (the offline pose test had the shorts' front and pocket b
 bends, and how the distance versions look. Body masks are the first build's: the top hides the underwear regions, the
 boots the feet, the wraps nothing. Drow share the mesh and were not named. No tiefling skin twin was needed: the items
 hold no skin piece.
+
+- **1.0.0.8 and 1.0.0.9 (not yet seen in game).** 1.0.0.8: the item icons and the bag ("Mosh Pit Milk Crate").
+  1.0.0.9: the maker's badge pressed into the belt's back, black on black, on her right of the centre belt loop (the
+  user: "put the maker's badge on the belt on the backside. as always, make it discreet"). Its patch of the belt (48
+  faces, 80 x 42 mm) was moved to free room at 10 texels a mm (`tools/uv_mosh_pit.py --badge`; every other UV unchanged
+  by hash; fill 52.1 to 53.6 %); press 0.17 mm, roughness +0.14, 0.20 darker, the Sock Hop belt's values
+  (`tools/texture_mosh_pit.py`, "the maker's badge"; `projects/mosh-pit/review/stage6-badge.png`). Export gates clean,
+  distance versions rebuilt. To check in game: that it reads the right way round and is faint enough.
+- **1.0.0.10 (built, not installed: the game was running).** The mod.io thumbnail is in the pak as
+  `mod_publish_logo.png` (`projects/mosh-pit/thumbnail-brief.md`). 1.0.0.9 stays installed.

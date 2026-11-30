@@ -460,6 +460,36 @@ for p, (o, m, name) in enumerate(zip(objs, meshes, names)):
         lines_drawn[name + " seams"] = dict(lines=len(seams), length_m=round(float(sum(np.linalg.norm(np.diff(c, axis=0), axis=1).sum() for c in seams)), 2))
 log("lines", json.dumps(lines_drawn), "%.0f s" % (time.time() - T0))
 
+# ---------------------------------------------------------------------------------------------------- the maker's badge
+# Pressed into the belt's back, beside the centre loop, black on black (shared/badge/README.md; the user, 2026-11-29: "put
+# the maker's badge on the belt on the backside. as always, make it discreet"): sunk, matte, a touch darker, in the belt's
+# own dye. Its patch of the belt was moved to free room at 10 texels a mm (tools/uv_mosh_pit.py --badge; the move is in
+# the stage-5 report). The leather, stitching and wear are read by place in the world, so they run on across the patch;
+# only the lettering needs the patch's own coordinates: each texel goes back through the move onto the belt's straight
+# island, whose axes are along and across the belt. It reads towards the workbench's -X at the back (mirror-handed).
+BADGE_ART, BADGE_PX = ROOT / "shared/badge/badge-natural20.png", 40.0      # 57 x 23.5 mm at 40 px a mm
+BADGE_ = dict(press=0.17, rough=0.14, darker=0.20)               # the Sock Hop belt's, black leather too (passed in game)
+badge_rep = None
+UVREP = json.loads((ROOT / f"projects/mosh-pit/review/stage5-uv-{ITEM}.json").read_text(encoding="utf-8"))
+if "badge" in UVREP:
+    mv = UVREP["badge"]
+    pb = np.flatnonzero((piece == names.index(mv["piece"])) & np.isin(face, mv["faces"]))
+    assert len(pb), "the badge's faces hold no texels"
+    pxy = np.stack([idx[pb] % SIZE, idx[pb] // SIZE], 1).astype(np.float64) + 0.5
+    back = (pxy - np.array(mv["to_centre_px"])) / mv["scale"] / mv["belt_texels_per_mm"]      # mm from the patch's middle, on the belt's island
+    ax = int(np.argmax([abs(np.corrcoef(back[:, j], P[pb, 0])[0, 1]) for j in (0, 1)]))     # the map axis that runs along the belt
+    rd = np.corrcoef(back[:, ax], -P[pb, 0])[0, 1]
+    upc = np.corrcoef(back[:, 1 - ax], P[pb, 2])[0, 1]
+    X, Y = np.sign(rd) * back[:, ax], np.sign(upc) * back[:, 1 - ax]
+    ink, deep, _ = tl.decal(BADGE_ART, BADGE_PX, X, Y)
+    H[pb] -= (BADGE_["press"] * deep).astype(np.float32)
+    rough[pb] += BADGE_["rough"] * ink
+    tone[pb] *= 1 - BADGE_["darker"] * ink
+    badge_rep = dict(BADGE_, texels=int(len(pb)), reading_corr=round(float(abs(rd)), 3), up_corr=round(float(abs(upc)), 3),
+                     letters_texels=int((ink > 0.5).sum()), px_per_mm=round(float(np.median(tpm[pb])) / 1000, 2),
+                     span_mm=[round(float(np.ptp(X)), 1), round(float(np.ptp(Y)), 1)])
+log("badge", json.dumps(badge_rep) if badge_rep else "none: no \"badge\" in the stage-5 report (run tools/uv_mosh_pit.py --item=top --badge --save)")
+
 
 # ---------------------------------------------------------------------------------------------------- thread cards
 def cards(name, cloth, cell_mm, width_mm, solid, lengths, seed, root_tone=None):
@@ -645,7 +675,7 @@ def stats(sel):
 
 rep = dict(item=ITEM, size=SIZE, texels=n, fill=round(n / SIZE ** 2, 3), clear_block=list(clear), cast=CAST, wear=WEAR,
            swatches={k: dict(file=f"reference/game/mosh-pit/refpack/out/swatch-{k}.png", tile_mm=v) for k, v in TILE_MM.items()},
-           painted_wear=paint_stats, emblem_art=globals().get("art_used", {}), fray=FRAY, colours=colours, solved=solved, tone_over_1_share=clipped, height_steps=steps, lines=lines_drawn, cards=card_stats,
+           painted_wear=paint_stats, emblem_art=globals().get("art_used", {}), fray=FRAY, colours=colours, solved=solved, tone_over_1_share=clipped, height_steps=steps, lines=lines_drawn, cards=card_stats, badge=badge_rep,
            materials={k: stats(mat == k) for k in sorted(set(mat.tolist()))}, seconds=round(time.time() - T0))
 REPORT.write_text(json.dumps(rep, indent=1) + "\n", encoding="utf-8", newline="\n")
 log(json.dumps({k: rep[k] for k in ("colours", "tone_over_1_share", "height_steps", "seconds")}))

@@ -84,9 +84,25 @@ redrawn turnaround sheet loses detail the screenshots have. Describe her pose fr
 picture's frame, and check every "left" and "right" against it before sending. When the user wants the pose kept,
 the file decides (Sock Hop's brief said the picture's left; the screenshot shows the right).
 
-Never point the model at Larian art, a Blender render of a Larian companion, or someone else's photos. A companion
-render (the `bg3-character-render` skill) can be the example character, but it must be composited by hand, not
-sent to the image model (`.claude/skills/bg3-outfit-blender/references/release.md` §1).
+Never point the model at Larian art or someone else's photos. A companion render (the `bg3-character-render` skill)
+can be the example character, composited by hand. Sending such a render to the image model is the user's call: they
+chose it for Mosh Pit (2026-11-29, "go with render-based"), as one paint pass over our own render of the companion
+wearing the outfit, with the rest assembled by script ("Assembled by script" below). Don't do it unasked
+(`.claude/skills/bg3-outfit-blender/references/release.md` §1).
+
+### Assembled by script (Mosh Pit, 2026-11-29)
+
+The user found that the image model "will perform many edits causing image degradation". Mosh Pit's cover has no
+chained edit in it (`tools/compose_mosh_pit_thumbnail.py`, `projects/mosh-pit/thumbnail-brief.md`):
+
+- the frame, scrollwork, panel outlines and rules are the style reference's own pixels, with its title, tagline, items
+  and left third cleared (the title band is painted new: a smoothed fill left ghosts of the old letters);
+- the left third is one painting, a single API call over a Blender render of the character in the real outfit, with a
+  face close-up as a second image; the prompt describes her and never names her, and lists the outfit's counts;
+- the item pictures are the inventory icons (real alpha); the title, tagline and labels are set in a system serif, so
+  they can't be misspelled; the leader line is drawn.
+
+A new tagline or a different painting is a rerun of the script, not a new image.
 
 ### After generating
 

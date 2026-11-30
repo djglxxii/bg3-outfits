@@ -7,7 +7,8 @@
   "trim": 0.8,
   "metal": 0.6,
   "threads": 0.7,
-  "inner": 0.4
+  "inner": 0.4,
+  "badge": 2.601
  },
  "pieces": {
   "MP_CropTop": {
@@ -258,9 +259,9 @@
  },
  "groups": {
   "main": {
-   "area_cm2": 5430.0,
+   "area_cm2": 5401.2,
    "texels_per_m": 3844,
-   "face_density_p5": 0.95,
+   "face_density_p5": 0.94,
    "face_density_p95": 1.04
   },
   "inner": {
@@ -281,6 +282,12 @@
    "face_density_p5": 1.0,
    "face_density_p95": 1.0
   },
+  "badge": {
+   "area_cm2": 28.8,
+   "texels_per_m": 10000,
+   "face_density_p5": 0.99,
+   "face_density_p95": 1.01
+  },
   "metal": {
    "area_cm2": 47.3,
    "texels_per_m": 2306,
@@ -294,7 +301,7 @@
    "face_density_p95": 1.01
   }
  },
- "fill_percent": 52.1,
+ "fill_percent": 53.6,
  "left_overlap_cells": 0,
  "zero_area_faces": 0,
  "flipped_faces_left": 0,
@@ -351,5 +358,77 @@
    "min": 0.98,
    "max": 1.72
   }
- ]
+ ],
+ "badge": {
+  "piece": "MP_Belt",
+  "faces": [
+   498,
+   499,
+   500,
+   501,
+   504,
+   505,
+   506,
+   507,
+   510,
+   511,
+   512,
+   513,
+   516,
+   517,
+   518,
+   519,
+   522,
+   523,
+   524,
+   525,
+   528,
+   529,
+   530,
+   531,
+   534,
+   535,
+   536,
+   537,
+   540,
+   541,
+   542,
+   543,
+   546,
+   547,
+   548,
+   549,
+   552,
+   553,
+   554,
+   555,
+   558,
+   559,
+   560,
+   561,
+   564,
+   565,
+   566,
+   567
+  ],
+  "scale": 2.60087,
+  "belt_texels_per_mm": 3.845,
+  "from_centre_px": [
+   618.351,
+   2591.628
+  ],
+  "to_centre_px": [
+   3761.671,
+   2154.88
+  ],
+  "size_px": [
+   419.3,
+   797.8
+  ],
+  "centres_x_mm": [
+   -91.9,
+   -20.0
+  ],
+  "rest_unchanged": true
+ }
 }

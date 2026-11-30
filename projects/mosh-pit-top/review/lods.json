@@ -32,8 +32,8 @@
    "tolerance_mm": 0.75,
    "meshes": {
     "HUM_F_ARM_MoshPitTop_Body": {
-     "triangles": 13432,
-     "vertices": 10714,
+     "triangles": 13440,
+     "vertices": 10729,
      "surface_mm": [
       0.08,
       0.62,
@@ -66,7 +66,7 @@
      "bones": 13
     }
    },
-   "triangles": 13432,
+   "triangles": 13440,
    "come_through": {
     "rest": 0,
     "walk-a": 1,
@@ -94,8 +94,8 @@
    "tolerance_mm": 1.75,
    "meshes": {
     "HUM_F_ARM_MoshPitTop_Body": {
-     "triangles": 8828,
-     "vertices": 7636,
+     "triangles": 8838,
+     "vertices": 7650,
      "surface_mm": [
       0.2,
       1.36,
@@ -104,7 +104,7 @@
      "texture_mm": [
       0.07,
       0.56,
-      1.37
+      1.36
      ],
      "posed_mm": {
       "walk-a": [
@@ -128,7 +128,7 @@
      "bones": 13
     }
    },
-   "triangles": 8828,
+   "triangles": 8838,
    "come_through": {
     "rest": 4,
     "walk-a": 6,
@@ -156,8 +156,8 @@
    "tolerance_mm": 3,
    "meshes": {
     "HUM_F_ARM_MoshPitTop_Body": {
-     "triangles": 6630,
-     "vertices": 6049,
+     "triangles": 6634,
+     "vertices": 6058,
      "surface_mm": [
       0.33,
       2.08,
@@ -166,7 +166,7 @@
      "texture_mm": [
       0.1,
       1.01,
-      116.3
+      95.75
      ],
      "posed_mm": {
       "walk-a": [
@@ -190,7 +190,7 @@
      "bones": 13
     }
    },
-   "triangles": 6630,
+   "triangles": 6634,
    "come_through": {
     "rest": 8,
     "walk-a": 14,

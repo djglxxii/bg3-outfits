@@ -117,6 +117,7 @@ SHOTS = {"front": (0, (0, 0, 0.93), 1.56, 1.84, 1.0), "back": (180, (0, 0, 0.93)
          "boots": (325, (0, 0, 0.24), 0.62, 0.54, 2.4), "boots_side": (90, (0, 0, 0.24), 0.62, 0.54, 2.4),
          "arm_a": (0, (0.50, 0, 1.19), 0.62, 0.50, 2.4), "arm_b": (0, (-0.50, 0, 1.19), 0.62, 0.50, 2.4),
          "thighs": (0, (0, 0, 0.74), 0.60, 0.46, 2.6),
+         "badge": (180, (-0.055, 0, 1.128), 0.16, 0.09, 8.0),     # the maker's badge on the belt's back, beside the centre loop
          # the views a wear painting is made on and read back from (tools/texture_mosh_pit.py, WEAR_VIEWS)
          "wear_front": (0, (0, 0, 0.99), 0.64, 0.48, 2.4), "wear_back": (180, (0, 0, 0.99), 0.64, 0.48, 2.4),
          "wear_top_front": (0, (0, 0, 1.37), 0.64, 0.48, 2.4), "wear_top_back": (180, (0, 0, 1.37), 0.64, 0.48, 2.4),

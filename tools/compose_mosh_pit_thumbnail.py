@@ -1,0 +1,225 @@
+"""Mosh Pit Outfit: the mod.io thumbnail, put together by script (docs/modio-thumbnail-template.md, the three-item layout).
+
+  python tools/compose_mosh_pit_thumbnail.py [--out=<png>] [--tagline=<text>] [--hero=<png>]
+
+Nothing here is an image-model edit of an earlier picture, so nothing degrades (the user, 2026-11-29: the image model
+"will perform many edits causing image degradation"):
+- The frame, corner scrollwork, title filigree, gems, rules and panel outlines are Derethee's cover's own pixels
+  (projects/dorothy/art/modio/, the standard's model). Its title, tagline, items, labels and left third are cleared.
+- The left third is one painting: the image model's single paint pass over a Blender render of the example character
+  wearing the real outfit (projects/mosh-pit/art/promo/thumbnail-hero.png; projects/mosh-pit/thumbnail-brief.md).
+- The item pictures are the items' inventory icons (art/icon), which have real alpha.
+- The title, tagline and labels are set here in Palatino Linotype (a system font; only drawn letters ship), so they
+  are spelled as written. The leader line is drawn.
+Layout numbers are measured on Derethee's cover: outer border 6-9 px in; tall panel x 644-1133, y 204-1019; right panels
+x 1189-1809, y 204-580 and 591-1019; label rules at y 1003, 561 and 999. Sizes and colours without a source are [mine].
+"""
+import sys
+from pathlib import Path
+
+import numpy as np
+from PIL import Image, ImageDraw, ImageFilter, ImageFont
+
+ROOT = Path(__file__).resolve().parents[1]
+OPT = dict(a[2:].split("=", 1) for a in sys.argv[1:] if a.startswith("--") and "=" in a)
+PLATE = ROOT / "projects/dorothy/art/modio/Derethee-items-explained-1920x1080.png"
+HERO = Path(OPT.get("hero", ROOT / "projects/mosh-pit/art/promo/thumbnail-hero.png"))
+OUT = Path(OPT.get("out", ROOT / "projects/mosh-pit/art/modio/MoshPitOutfit-items-1920x1080.png"))
+TITLE = "Mosh Pit Outfit"
+TAGLINE = OPT.get("tagline", "Three pieces. No apologies.")
+ITEMS = [("mosh-pit-top", "MoshPitTop", "Mosh Pit Crop Top\nand Cutoffs"), ("mosh-pit-wraps", "MoshPitWraps", "Mosh Pit Wraps and Glove"),
+         ("mosh-pit-boots", "MoshPitBoots", "Mosh Pit Buckle Boots")]
+# panel: (x0, y0, x1, y1) of its outline, the y of its label rule
+PANELS = [((644, 204, 1133, 1019), 1003), ((1189, 204, 1809, 580), 561), ((1189, 591, 1809, 1019), 999)]
+W, H = 1920, 1080
+FONT_B, FONT_R = "C:/Windows/Fonts/palab.ttf", "C:/Windows/Fonts/pala.ttf"
+CREAM, DARK = (248, 233, 197), (17, 13, 5)
+
+plate = Image.open(PLATE).convert("RGB")
+src = np.asarray(plate).astype(np.float32)
+img = src.copy()
+
+
+def clean(box, size, blur):
+    """What lies behind bright lettering in a box of the plate: the darkest nearby value, smoothed."""
+    x0, y0, x1, y1 = box
+    pad = size + blur * 3
+    crop = plate.crop((x0 - pad, y0 - pad, x1 + pad, y1 + pad)).filter(ImageFilter.MinFilter(size)).filter(ImageFilter.GaussianBlur(blur))
+    return np.asarray(crop).astype(np.float32)[pad:-pad, pad:-pad]
+
+
+def feather(box, soft):
+    x0, y0, x1, y1 = box
+    m = Image.new("L", (x1 - x0, y1 - y0), 0)
+    ImageDraw.Draw(m).rectangle((soft, soft, x1 - x0 - soft - 1, y1 - y0 - soft - 1), fill=255)
+    return np.asarray(m.filter(ImageFilter.GaussianBlur(soft / 2))).astype(np.float32)[..., None] / 255
+
+
+def erase(box, size=41, blur=14, soft=10):
+    x0, y0, x1, y1 = box
+    m = feather(box, soft)
+    img[y0:y1, x0:x1] = img[y0:y1, x0:x1] * (1 - m) + clean(box, size, blur) * m
+
+
+# the title and tagline band: the plate's letters leave ghosts under a smoothed fill, so the band is painted new, a dark
+# crimson glow (#230505) on the frame's near-black, feathered into the plate between the two filigree scrolls
+TB = (704, 10, 1590, 168)
+yy, xx = np.mgrid[TB[1]:TB[3], TB[0]:TB[2]].astype(np.float32)
+glow = np.exp(-(((xx - 1147) / 400) ** 2 + ((yy - 84) / 62) ** 2))
+band = np.array([14, 9, 5], np.float32) + glow[..., None] * np.array([44, 4, 4], np.float32)
+m = (np.clip((xx - TB[0]) / 40, 0, 1) * np.clip((TB[2] - xx) / 40, 0, 1) * np.clip((yy - TB[1] + 1) / 3, 0, 1) * np.clip((TB[3] - yy) / 12, 0, 1))[..., None]
+img[TB[1]:TB[3], TB[0]:TB[2]] = img[TB[1]:TB[3], TB[0]:TB[2]] * (1 - m) + band * m
+img[194:216, 1495:1565] = img[194:216, 1420:1490]                # a boot's pull loop crossed this panel's top line on the plate
+for (x0, y0, x1, y1), rule in PANELS:                            # the panels' insides, down to just above the label rule
+    box = (x0 + 4, y0 + 4, x1 - 4, rule - 10)
+    yy, xx = np.mgrid[box[1]:box[3], box[0]:box[2]].astype(np.float32)
+    cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
+    r = np.sqrt(((xx - cx) / (x1 - x0)) ** 2 + ((yy - cy) / (y1 - y0)) ** 2)
+    fill = np.array([30, 20, 9], np.float32) * (1 - 1.25 * np.clip(r, 0, 0.62))[..., None] + np.array([7, 5, 2], np.float32)
+    m = feather(box, 2)
+    img[box[1]:box[3], box[0]:box[2]] = img[box[1]:box[3], box[0]:box[2]] * (1 - m) + fill * m
+
+# the left third: the painting, fading into the dark before the panels
+hero = Image.open(HERO).convert("RGB")
+hero = hero.resize((round(hero.width * H / hero.height), H), Image.LANCZOS)
+ha = np.asarray(hero).astype(np.float32)
+left = np.tile(np.array(DARK, np.float32), (H, 643, 1))
+SHIFT = int(OPT.get("shift", 30))                                # the painting moved this far left, so she stands clear of the panels
+ha = ha[:, SHIFT:]
+wd = min(ha.shape[1], 643)
+fade = np.clip((641 - np.arange(wd)) / 75.0, 0, 1) ** 1.5        # full to x 566, gone at 641
+left[:, :wd] = left[:, :wd] * (1 - fade[None, :, None]) + ha[:, :wd] * fade[None, :, None]
+img[:, :643] = left
+ramp = np.clip((np.arange(643, 730) - 643) / 87.0, 0, 1)[None, :, None]         # above and below the panels the plate's own backdrop
+for rows in (slice(0, 196), slice(1027, H)):                                    # comes back in gently, with no edge at x 643
+    img[rows, 643:730] = np.array(DARK, np.float32) * (1 - ramp) + img[rows, 643:730] * ramp
+# its border and corners: the plate's right side mirrored, added as light (the right side's background is near black)
+mirror = src[:, ::-1]
+zone = np.zeros((H, W), bool)
+zone[:14, :960] = zone[-14:, :960] = True
+zone[:, :14] = True
+zone[:125, :125] = zone[-125:, :125] = True
+gold = np.clip(mirror - np.array([16, 12, 6], np.float32), 0, 255)
+img[zone] = np.maximum(img[zone], gold[zone])
+
+canvas = Image.fromarray(np.clip(img, 0, 255).astype(np.uint8))
+
+
+# ------------------------------------------------------------------------------------------------ lettering
+def text_layer(text, font, fill, spacing=0, shadow=True):
+    """RGBA picture of centred text lines; fill: a colour, or a function(height) -> (h, 3) colours down the letters."""
+    lines = text.split("\n")
+    boxes = [font.getbbox(l) for l in lines]
+    asc, desc = font.getmetrics()
+    lh = asc + desc + spacing
+    w = max(b[2] for b in boxes) + 40
+    h = lh * len(lines) + 40
+    mask = Image.new("L", (w, h), 0)
+    d = ImageDraw.Draw(mask)
+    for i, l in enumerate(lines):
+        d.text((w / 2, 20 + i * lh), l, font=font, fill=255, anchor="ma")
+    m = np.asarray(mask).astype(np.float32) / 255
+    col = np.tile(np.array(fill, np.float32), (h, w, 1)) if not callable(fill) else None
+    if col is None:
+        ramp = fill(asc + desc)
+        col = np.zeros((h, w, 3), np.float32)
+        for i in range(len(lines)):
+            col[20 + i * lh:20 + i * lh + asc + desc] = ramp[:, None]
+    out = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    if shadow:
+        sh = np.asarray(mask.filter(ImageFilter.GaussianBlur(5))).astype(np.float32) / 255
+        sh = np.clip(sh * 2.2, 0, 1)
+        out = Image.fromarray(np.dstack([np.zeros((h, w, 3)), sh * 215]).astype(np.uint8), "RGBA")
+        out = Image.alpha_composite(Image.new("RGBA", (w, h), (0, 0, 0, 0)), out)
+        out = out.transform(out.size, Image.AFFINE, (1, 0, -2, 0, 1, -3))
+    top = Image.fromarray(np.dstack([col, m * 255]).astype(np.uint8), "RGBA")
+    return Image.alpha_composite(out, top), mask
+
+
+def gold_ramp(n):
+    stops = [(0.0, (255, 240, 200)), (0.30, (254, 231, 179)), (0.55, (246, 205, 134)), (0.80, (225, 159, 75)), (1.0, (176, 110, 40))]
+    t = np.linspace(0, 1, n)
+    return np.stack([np.interp(t, [s[0] for s in stops], [s[1][k] for s in stops]) for k in range(3)], 1).astype(np.float32)
+
+
+def put(layer, cx, top):
+    canvas.paste(layer, (round(cx - layer.width / 2), round(top - 20)), layer)
+
+
+# title: sized to span what Derethee's does (about 870 px), gilded, with a bevel
+size = 150
+while ImageFont.truetype(FONT_B, size).getlength(TITLE) > 870:
+    size -= 2
+tf = ImageFont.truetype(FONT_B, size)
+asc, desc = tf.getmetrics()
+layer, mask = text_layer(TITLE, tf, gold_ramp)
+m = np.asarray(mask).astype(np.float32) / 255
+hi = np.clip(m - np.roll(np.roll(m, 2, 0), 2, 1), 0, 1)           # light on the upper left edges
+lo = np.clip(m - np.roll(np.roll(m, -2, 0), -2, 1), 0, 1)         # shade on the lower right
+la = np.asarray(layer).astype(np.float32)
+la[..., :3] = np.clip(la[..., :3] + 70 * hi[..., None] - 85 * lo[..., None], 0, 255)
+layer = Image.fromarray(la.astype(np.uint8), "RGBA")
+title_cx = 1147
+cap = tf.getbbox("M")
+put(layer, title_cx, 62 - (cap[1] + cap[3]) / 2)                 # the capitals' middle at y 62, as on the plate
+# tagline between its two gems
+gf = ImageFont.truetype(FONT_R, 44)
+layer, _ = text_layer(TAGLINE, gf, (243, 230, 186))
+tw = gf.getlength(TAGLINE)
+gb = gf.getbbox("x")
+put(layer, title_cx, 137 - (gb[1] + gb[3]) / 2)
+# its two gems, drawn: a crimson stone (#C6131C) set in a gold diamond, at 4x and reduced
+gs = Image.new("RGBA", (W * 4, 80 * 4), (0, 0, 0, 0))
+gd = ImageDraw.Draw(gs)
+for gx in (title_cx - tw / 2 - 36, title_cx + tw / 2 + 36):
+    cx, cy = gx * 4, 40 * 4
+    for r, colr in ((15, (236, 190, 110, 255)), (11, (60, 20, 8, 255)), (9, (198, 19, 28, 255))):
+        gd.polygon([(cx, cy - r * 4), (cx + r * 4, cy), (cx, cy + r * 4), (cx - r * 4, cy)], fill=colr)
+    gd.polygon([(cx, cy - 7 * 4), (cx + 3 * 4, cy - 2 * 4), (cx, cy - 1 * 4), (cx - 5 * 4, cy - 2 * 4)], fill=(255, 120, 120, 255))
+gs = gs.resize((W, 80), Image.LANCZOS)
+canvas = canvas.convert("RGBA")
+canvas.alpha_composite(gs, (0, 137 - 40))
+canvas = canvas.convert("RGB")
+
+# ------------------------------------------------------------------------------------------------ items and labels
+lf = ImageFont.truetype(FONT_R, 47)
+for (slug, icon, label), ((x0, y0, x1, y1), rule) in zip(ITEMS, PANELS):
+    layer, _ = text_layer(label, lf, CREAM, spacing=-8)
+    lines = label.count("\n") + 1
+    asc, desc = lf.getmetrics()
+    text_h = (asc + desc - 8) * lines
+    text_top = rule - 16 - text_h
+    put(layer, (x0 + x1) / 2, text_top)
+    im = Image.open(ROOT / "projects" / slug / "art/icon" / (icon + ".png")).convert("RGBA")
+    im = im.crop(im.getchannel("A").getbbox())
+    room_w, room_h = (x1 - x0) - 70, (text_top - 6) - (y0 + 22)
+    s = min(room_w / im.width, room_h / im.height)
+    im = im.resize((round(im.width * s), round(im.height * s)), Image.LANCZOS)
+    canvas.paste(im, (round((x0 + x1) / 2 - im.width / 2), round(y0 + 22 + (room_h - im.height) / 2)), im)
+
+# ------------------------------------------------------------------------------------------------ the leader line
+# From a gold dot on her crop top to the tall panel's left edge, drawn at 4x and reduced.
+S = 4
+ov = Image.new("RGBA", (W * S, H * S), (0, 0, 0, 0))
+d = ImageDraw.Draw(ov)
+p0 = [float(v) for v in OPT.get("dot", "300,292").split(",")]
+p3 = (644.0, 440.0)
+p1, p2 = (p0[0] + 120, p0[1] - 10), (p3[0] - 110, p3[1] + 5)
+pts = [tuple(S * ((1 - t) ** 3 * a + 3 * (1 - t) ** 2 * t * b + 3 * (1 - t) * t * t * c + t ** 3 * e) for a, b, c, e in zip(p0, p1, p2, p3))
+       for t in np.linspace(0, 1, 200)]
+d.line(pts, fill=(246, 205, 134, 255), width=3 * S, joint="curve")
+r = 8 * S
+d.ellipse((p0[0] * S - r, p0[1] * S - r, p0[0] * S + r, p0[1] * S + r), fill=(240, 190, 90, 255), outline=(120, 70, 20, 255), width=S)
+d.ellipse((p0[0] * S - r * .45 - S * 2, p0[1] * S - r * .45 - S * 2, p0[0] * S + r * .1 - S * 2, p0[1] * S + r * .1 - S * 2), fill=(255, 240, 200, 255))
+r = 4 * S
+d.ellipse((p3[0] * S - r, p3[1] * S - r, p3[0] * S + r, p3[1] * S + r), fill=(246, 205, 134, 255))
+ov = ov.resize((W, H), Image.LANCZOS)
+glow = ov.filter(ImageFilter.GaussianBlur(3))
+canvas = canvas.convert("RGBA")
+canvas.alpha_composite(Image.fromarray((np.asarray(glow) * np.array([0, 0, 0, 0.6])).astype(np.uint8) + np.array([20, 10, 0, 0], np.uint8), "RGBA"))
+canvas.alpha_composite(ov)
+OUT.parent.mkdir(parents=True, exist_ok=True)
+canvas.convert("RGB").save(OUT, optimize=True)
+print(f"OUT {OUT} {canvas.size} {OUT.stat().st_size / 1e6:.2f} MB; title {size} px; tagline {TAGLINE!r}")
+small = ROOT / "projects/mosh-pit/review/thumbnail-320.png" if "out" not in OPT else OUT.with_name(OUT.stem + "-320.png")
+canvas.convert("RGB").resize((320, 180), Image.LANCZOS).save(small)   # mod.io's smallest copy, to look at; art/modio holds one file only

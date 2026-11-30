@@ -1,0 +1,20 @@
+Repaint the first image as finished, high-quality, semi-realistic fantasy game key art: one full-length portrait of this exact character, like a polished in-game character render with natural skin, real fabric and accurate materials.
+
+The first image is an in-game screenshot of her, full length, on black. The second image is an enlarged crop of her head from the same screenshot, for likeness. Keep her face, her expression, her hair, her skin colour, her pose, her proportions, the camera angle and every piece of the outfit exactly as the first image shows them. Do not mirror the picture. Do not restyle her face. Where the bottom of the screenshot is covered by a black box, finish the boot soles and the ground naturally.
+
+The character: a drow woman, a dark elf. Smooth, cool blue-grey skin, long pointed ears, pale eyes, pure white hair swept back and up with loose wavy strands falling beside her face and neck. A calm, composed, serious face, looking slightly to the picture's right. Slim build. Standing relaxed, facing the viewer with a slight turn, arms hanging a little away from her body, hands open.
+
+The outfit, exactly as in the screenshot, with nothing added and nothing removed:
+- A sleeveless V-neck crop top in thick, worn, dark indigo-purple cloth with raw cut edges. Five round pin badges: one large yellow badge with a black circled-A on the chest on the picture's right, and on the picture's left three small pewter buttons and one small multicoloured one.
+- Very short, worn blue denim cut-off shorts with pale fades, ragged rips showing cream cloth, a frayed pale hem and cream pocket bags hanging below the hem at each side.
+- A wide black leather belt with a large rectangular worn pewter buckle.
+- On the arm at the picture's left: one long black leather glove and a narrow black strap with a small buckle above the elbow. On the arm at the picture's right: a forearm wrap in bold black and cream stripes, with thin brass bangles over black leather at the wrist. That hand is bare.
+- Cream cloth tapes round both thighs: a band and a crossed wrap on the thigh at the picture's left, a single band on the other.
+- Tall black leather boots to just below the knee, each with four wide buckled straps with square pewter buckles on the outer side, and thick black lugged soles. No laces.
+Her midriff, shoulders, upper arms and thighs are bare skin. No other clothing, jewellery, weapons or armour.
+
+Framing: portrait, full length, the top of her hair close to the top edge and her soles close to the bottom edge, with a small margin; she is centred.
+
+Behind her: an adventurers' camp at night in soft focus and low, warm light, so she stands out sharply against it: a tent of deep red and gold fabric at the left, a few warm hanging lanterns, dark leafy branches and ferns, a patterned rug over flagstones under her feet. The scene darkens to plain near-black warm brown (#110D05) toward the right edge of the picture. Warm key light on her from the upper left, a faint cool rim light. Keep her skin its cool blue-grey under the warm light.
+
+No text, no logo, no frame, no border, no watermark, no user-interface buttons, no other people.

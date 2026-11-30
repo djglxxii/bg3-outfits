@@ -120,6 +120,77 @@ def layout_for(name):
     return fn
 
 
+# ------------------------------------------------------------------------------------------------ the maker's badge (--badge)
+# The badge (shared/badge/README.md) is pressed into the belt's back (the user, 2026-11-29: "put the maker's badge on the
+# belt on the backside. as always, make it discreet"). A belt loop covers the back middle (18 mm wide), so the badge sits
+# beside it, on her right [mine], clear of that loop and the next (11 cm out) by 2 cm. Its lettering needs about 10 texels
+# a mm and the belt has 3.8: --badge moves the belt's outer faces there into free room at 10 a mm, scaled and moved only
+# (no turn). Every other UV stays (uvlib.uv_hash). A full layout puts the patch back in the belt: run --badge after it.
+# The move and the faces go into the report ("badge"), which the texture script reads.
+BADGE = dict(centre_x=-0.055, width=72.0, texels_per_mm=10.0)    # workbench -X is her right; mm along the belt [mine]
+
+if "--badge" in ARGS:
+    assert ITEM == "top"
+    belt = bpy.data.objects["MP_Belt"]
+    me, uvs = belt.data, belt.data.uv_layers.active.data
+    tags = me.attributes["MP_Region"].data
+    station = {}                                                 # 6 faces a station along the belt: 4 across its face (tag 30), 2 walls
+    for p in me.polygons:
+        if tags[p.index].value == 30 and (belt.matrix_world @ p.center).y < 0:
+            station.setdefault(p.index // 6, []).append(p.index)
+    mean_x = lambda fs: sum((belt.matrix_world @ me.polygons[f].center).x for f in fs) / len(fs)
+    faces = sorted(f for fs in station.values() if abs(mean_x(fs) - BADGE["centre_x"]) < BADGE["width"] / 2000 for f in fs)
+    assert len(faces) % 4 == 0 and len({f // LONG["MP_Belt"] for f in faces}) == 1, (len(faces), "not whole stations of one length")
+    loops = [l for f in faces for l in me.polygons[f].loop_indices]
+    at = {}
+    for l in loops:
+        at.setdefault(me.loops[l].vertex_index, uvs[l].uv.copy())
+    assert all((uvs[l].uv - at[me.loops[l].vertex_index]).length < 1e-6 for l in loops), "the patch isn't one piece of the belt's island"
+    a3 = sum(me.polygons[f].area for f in faces)
+    auv = sum(abs(sum(uvs[a].uv.cross(uvs[b].uv) for a, b in zip(me.polygons[f].loop_indices, list(me.polygons[f].loop_indices)[1:] + [me.polygons[f].loop_indices[0]]))) / 2
+              for f in faces)
+    own = math.sqrt(auv / a3) * SIZE / 1000                      # the belt's texels a mm there
+    assert own < 6, f"the patch is already at {own:.1f} texels a mm: moved before? Run a full layout first"
+    k = BADGE["texels_per_mm"] / own
+    lo = Vector([min(w[j] for w in at.values()) for j in (0, 1)])
+    hi = Vector([max(w[j] for w in at.values()) for j in (0, 1)])
+    c = (lo + hi) / 2
+    size = (hi - lo) * k * SIZE
+    before = ul.uv_hash(objs, {"MP_Belt": faces})
+    corner = ul.free_room(objs, size.x, size.y, SIZE, {("MP_Belt", f) for f in faces})
+    assert corner is not None, f"no free room for a {size.x:.0f} x {size.y:.0f} px patch"
+    to = (Vector(corner) + size / 2) / SIZE
+    for l in loops:
+        uvs[l].uv = (uvs[l].uv - c) * k + to
+    after = ul.uv_hash(objs, {"MP_Belt": faces})
+    xs = [(belt.matrix_world @ me.polygons[f].center).x * 1000 for f in faces]
+    moved = dict(piece="MP_Belt", faces=faces, scale=round(k, 5), belt_texels_per_mm=round(own, 3),
+                 from_centre_px=[round(c.x * SIZE, 3), round(c.y * SIZE, 3)], to_centre_px=[round(to.x * SIZE, 3), round(to.y * SIZE, 3)],
+                 size_px=[round(size.x, 1), round(size.y, 1)], centres_x_mm=[round(min(xs), 1), round(max(xs), 1)],
+                 rest_unchanged=before == after)
+    print("OUT badge", json.dumps(moved))
+    assert before == after, "a UV outside the patch changed"
+    DENSITY["badge"] = round(BADGE["texels_per_mm"] / own, 3)
+    face_group = {}
+    for o in objs:
+        t_ = o.data.attributes.get("MP_Region")
+        face_group[o.name] = {i: group_of(o.name, t_.data[i].value if t_ else 0) for i in range(len(o.data.polygons))}
+    for f in faces:
+        face_group["MP_Belt"][f] = "badge"
+    report, layout = ul.uv_report(objs, {o.name: (0, 0) for o in objs}, face_group, SIZE, MARGIN, DENSITY, {})
+    rf = ROOT / f"projects/mosh-pit/review/stage5-uv-{ITEM}.json"
+    old = json.loads(rf.read_text(encoding="utf-8"))
+    report["pieces"], report["badge"] = old["pieces"], moved
+    gate = {k_: report.get(k_) for k_ in ("fill_percent", "left_overlap_cells", "zero_area_faces", "flipped_faces_left",
+                                          "flipped_triangles_left", "flipped_right", "loops_outside_0_1")}
+    print("OUT badge gate", json.dumps(gate, default=str), json.dumps({g: v["texels_per_m"] for g, v in report["groups"].items()}))
+    if SAVE:
+        rf.write_text(json.dumps(report, indent=1, default=str) + "\n", encoding="utf-8")
+        (ROOT / f"reference/game/workbench/build-mosh-pit-uv-{ITEM}-layout.json").write_text(json.dumps(layout, default=str), encoding="utf-8")
+        bpy.ops.wm.save_mainfile()
+        print("OUT saved", bpy.data.filepath)
+    sys.exit(0)
+
 laid = {o.name: list(range(len(o.data.polygons))) for o in objs}
 for o in bpy.context.scene.objects:
     o.select_set(False)
