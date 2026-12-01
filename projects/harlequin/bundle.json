@@ -1,0 +1,16 @@
+{
+  "module": "HarlequinOutfit_aaa12301-ff57-494c-8667-da9a08b5ed13",
+  "name": "Harlequin Outfit",
+  "author": "djgLXXII",
+  "description": "A two-tone harlequin motley with gold garters, heeled boots with thigh-high stockings, and a long glove. For Body Type 1 (humans, elves, half-elves, drow and tieflings). In a bag in the Tutorial Chest.",
+  "uuid": "aaa12301-ff57-494c-8667-da9a08b5ed13",
+  "version": [
+    1,
+    0,
+    0,
+    2
+  ],
+  "projects": [
+    "harlequin-motley"
+  ]
+}

@@ -137,6 +137,13 @@ photo.
 
 ### Bodies fitted so far
 
+**A race that wears a body's meshes may draw its own skin under them.** Strong tieflings (Karlach) wear the HUM_FS
+fit through DefaultParent but draw `TIF_FS_NKD_Body_A` (9,429 raw vertices; HUM_FS has 9,359): HUM_FS with a tail, a
+ridge up the lower spine (up to 17 mm outside the human back between z 1.30 and 1.45, 35 mm at the tail's root), arms up to
+6 mm fuller and clawed hands; the rest of the torso within about 5 mm [measured 2026-12-01]. Extract it with
+`bg3outfits.reference.extract` and Divine `convert-model` into `reference/game/bodies/TIF_FS/`, and keep every piece over
+unmasked skin clear of it with `tools/clear_second_body.py` (Mosh Pit 1.0.0.15–1.0.0.16, `docs/validation.md`).
+
 The bodies Derethee is fitted to, side by side, so a new body can be classified against them before
 its plan (the skill's `references/other-bodies.md` §1). HUM_F, GNO_F, HFL_F and DWR_F were measured the
 same way (`projects/dorothy/review/halfling-plan.md` §3, §9 and `dwarf-plan.md` §3); HUM_FS's figures come

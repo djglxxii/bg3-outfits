@@ -1,0 +1,33 @@
+{
+ "bound": {
+  "MP_ThighTapes": "MP_ThighTapes: 1951 verts, influences {2: 1081, 3: 870}, Hip_R_Twist_01 0.33, Hip_L_Twist_02 0.31, Hip_R_Twist_02 0.19, Hip_L_Twist_01 0.16, Hip_L 0.01",
+  "MP_CrossWrap": "MP_CrossWrap: 1797 verts, influences {2: 101, 3: 1696}, Hip_R_Twist_02 0.71, Hip_R_Twist_01 0.17, Hip_R 0.12",
+  "MP_ArmStrap": "MP_ArmStrap: 517 verts, influences {2: 343, 3: 174}, Elbow_R 0.72, Shoulder_R 0.28, Elbow_Twist_R 0.01",
+  "MP_ArmWrapDark": "MP_ArmWrapDark: 2351 verts, influences {2: 1088, 3: 1255, 4: 8}, Elbow_L 0.42, Shoulder_L 0.22, Shoulder_L_Twist_02 0.22, Elbow_Twist_L 0.11, Shoulder_L_Twist_01 0.03",
+  "MP_ArmWrapLight": "MP_ArmWrapLight: 2120 verts, influences {2: 1034, 3: 1061, 4: 25}, Elbow_L 0.45, Shoulder_L 0.24, Shoulder_L_Twist_02 0.17, Elbow_Twist_L 0.12, Shoulder_L_Twist_01 0.02",
+  "MP_Bracelets": "MP_Bracelets: 1514 verts, influences {2: 1341, 3: 173}, Elbow_Twist_L 0.81, Elbow_L 0.18, Wrist_L 0.01",
+  "MP_Bangles": "MP_Bangles: 2240 verts, influences {2: 1792, 3: 448}, Elbow_Twist_L 0.84, Elbow_L 0.14, Wrist_L 0.03",
+  "MP_ArmBuckle": "MP_ArmBuckle: 746 verts, influences {3: 746}, Elbow_R 0.79, Shoulder_R 0.20, Elbow_Twist_R 0.01",
+  "MP_Glove": "MP_Glove: 6267 verts, influences {1: 2793, 2: 2188, 3: 858, 4: 428}, IndexFinger3_R 0.09, RingFinger3_R 0.08, ThumbFinger3_R 0.08, Wrist_R 0.08, MiddleFinger3_R 0.08, PinkyFinger3_R 0.08, Elbow_Twist_R 0.07, IndexFinger1_R 0.05, ThumbFinger2_R 0.05, MiddleFinger1_R 0.05, RingFinger1_R 0.05, PinkyFinger1_R 0.04, RingFinger2_R 0.03, MiddleFinger2_R 0.03, IndexFinger2_R 0.03, Elbow_R 0.03, PinkyFinger2_R 0.02, PinkyFinger0_R 0.02, RingFinger0_R 0.02, ThumbFinger1_R 0.02"
+ },
+ "pose_crossings_wraps": {
+  "total_by_pose": {
+   "walk": 36,
+   "stride": 36,
+   "sit": 36,
+   "arms-raised": 36,
+   "arms-forward": 36,
+   "pelvis-tilt": 36,
+   "pelvis-twist": 36,
+   "contrapposto": 36
+  },
+  "worst": "walk",
+  "worst_detail": {
+   "self": {},
+   "pairs": {
+    "MP_ArmWrapDark x MP_ArmWrapLight": 36
+   }
+  }
+ },
+ "seconds": 1.1
+}

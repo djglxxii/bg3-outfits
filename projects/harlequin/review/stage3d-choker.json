@@ -1,0 +1,23 @@
+{
+ "triangles": 2832,
+ "band_z": [
+  1.565,
+  1.583
+ ],
+ "band_radius_mm": [
+  41.0,
+  63.5
+ ],
+ "length_round_mm": 364,
+ "pendant_y_mm": 42.8,
+ "pendant_z": [
+  1.5098,
+  1.5398
+ ],
+ "pendant_tilt_deg": 27.1,
+ "least_offset_off_largest_neck_mm": 1.5,
+ "self_crossings": {
+  "HQ_Choker": 0
+ },
+ "crossings_with_body": 0
+}

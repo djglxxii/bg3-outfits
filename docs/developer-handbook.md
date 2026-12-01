@@ -57,6 +57,172 @@ links to them:
 
 ## Entries
 
+### 2026-12-01 · In game · Harlequin Motley 1.0.0.1: a pendant "glued to the chest", straps that "don't connect"
+The user's first look at the Motley in game found two faults, both from choices made to avoid clipping:
+- **A pendant weighted to the chest it rests on (0.9) stays put while the choker turns with the head:** "as if glued
+  to the chest". A thing that hangs from another moves with what it hangs from: ring, link and pendant now take the
+  band's weights at its front. That crossed nothing in sneak, run or sit, so the chest weighting bought nothing.
+- **Strap ends stopped 0.3 mm short of the cloth's edge, 3 mm below its rim, read as not attached** ("they don't
+  actually connect to the leotard in spots"). In clay from the front it had looked tucked under. Straps now lie 6 mm
+  onto the cloth, over the edge and the piping.
+- **Why the first sewn-over straps stood out as tabs** (the reason for stopping short): a strap worn along a plane
+  section took the plane's normal as its "across", so wherever the plane cut the body at a slant the strap stood on
+  edge and needed 13-15 mm of lift. With the skin's own normal as outward (averaged along the path) the lift is
+  6.9 mm at most, which is the cloth's edge (4.5 mm off the skin) plus piping and strap.
+- Rule: check a join from the side and from below before showing it, and ask of every anti-clipping choice what it
+  will look like when the thing next to it moves.
+- Evidence: `projects/harlequin/review/stage3c-straps-v2.png`; `tools/create_harlequin_straps.py` (`LAP`, `plane_path`); `tools/skin_harlequin_motley.py` (`front_w`)
+- Status: open
+
+### 2026-12-01 · Textures · Dots and stripes by place on the body; a badge patch cut by a depth test (Harlequin Motley)
+- **Pattern from the body's section, not from UVs.** A table of distance along the skin's horizontal section from the
+  front midline (rays from the torso axis every 0.5 degrees, rows every 2.5 mm) gives each texel its place round the
+  body. Pinstripes are lines of equal distance from the front or back midline; polka dots are discs within 5.75 mm
+  (3D) of lattice points set on the cloth along the same sections, so they stay round over the bust and carry on
+  across UV seams. 40 s a run at 4096 (`tools/texture_harlequin.py`).
+- **A badge patch chosen by "y < -0.05" lost the faces where the back curves toward the side,** so the label came out
+  cut off at 60% of its width with a jagged end, twice (widening the patch in x changed nothing). Choose a patch's
+  faces by which side of the body they are on (y < 0), and check the report's `span_mm` against the label's size
+  (62.0 x 28.5 here) before rendering.
+- Evidence: `projects/harlequin/review/stage6-motley-textures-v1.png`, `stage6-motley-badge-pendant.png`, `stage6-texture-motley.json`
+- Status: open
+
+### 2026-12-01 · UVs · `uvlib.pack_item` left each piece packed on its own (Harlequin Motley)
+On the Harlequin workbench `ul.pack_item` returned without packing the six pieces together: each kept its own unwrap
+across the whole square (79,805 overlapping cells, fill 23%). Selecting every UV loop (`select` and `select_edge`) as
+well as every face before `bpy.ops.uv.pack_islands` packed them as one (0 overlaps, fill 41%, 13 s). The Mosh Pit
+and Hello Owlie runs of the same function packed; what differs here is not known. `tools/uv_harlequin.py` carries
+its own `pack_all`; move the UV selection into `uvlib.pack_item` when it is next touched, and gate on
+`left_overlap_cells` before looking at a layout.
+- Evidence: `projects/harlequin/review/stage5-uv-motley.json`, `tools/uv_harlequin.py` (`pack_all`)
+- Status: open
+
+### 2026-12-01 · Skinning · A choker rigid on the neck's average goes into the neck's base in the sneak (Harlequin Motley)
+The choker's band, rigid on the average of the neck skin under it (Neck 0.55, Chest 0.38, Head 0.07), crossed the
+body 3.4-4.5 mm in every sneak frame and 1.5-3.5 mm in the run and sprint. Moving its pendant's weights toward the
+chest changed nothing: the count was the band, not the pendant. Following the neck skin per vertex, averaged over
+6 mm (the Sock Hop scarf's band), it crosses nothing in sneak, sprint or run. When a number doesn't move after a
+fix, the fix was aimed at the wrong part: split the count by part first.
+- Evidence: `projects/harlequin/review/stage4-motley-sneak.json` (before), `tools/skin_harlequin_motley.py` (BAND_SIGMA)
+- Status: open
+
+### 2026-12-01 · Skinning · A rigid ring in the front hip crease sinks 2 cm when she sits (Harlequin Motley)
+The garter's ring sat where the source draws it, on the front of the thigh at z 1.033, 18 mm above the hip joint
+(1.015). Rigid on the straps' weights there, it and the three strap ends went 17-20 mm into the body in sit and
+crouch (the body's own crease: 146-154 self-crossings), and 8-10 mm in the stride when tried at 0.995. At 0.945 the
+walk and stride are clean and the sit is 4 mm. Plan rigid hardware on the thigh at least 7 cm below the hip joint, or
+tell the user what it costs before modelling it. Also: flat piping 0.15 mm off a shell sank 0.5-1.2 mm into it in
+most poses; at 0.4 mm it stayed out in all but the kneel (0.9 mm at the seat cleft).
+- Evidence: `projects/harlequin/review/stage4-garter-ring-options.png`, `stage4-motley-poses.json`
+- Status: open
+
+### 2026-12-01 · Modelling · Straps that end at a cloth edge, and a choker on the heads' necks (Harlequin Motley)
+- **A strap sewn over a skin-tight shell's edge stands off the body as a tab.** The shell's edge is 4.5 mm off the skin
+  (room for its facing) and its piping 1 mm more, so a 1.2 mm strap climbing onto it stood 6-9 mm proud at each end
+  and needed a 3 cm ramp. Ending the strap 0.3 mm short of the edge, below the rim's level, reads as sewn to the
+  inside, with no crossings (`Worn.free` in `tools/create_harlequin_straps.py`).
+- **A strap flat across its width cuts a curved body** even on a taut path: 290 crossings with the skin until each
+  station was lifted to clear the skin at five points across (`Worn.__init__`).
+- **Hardware over strap ends: lift it until it cuts nothing** (`settle`): the garter ring over three strap ends
+  needed 1.8 mm, the cup rings 0.3.
+- **The body mesh stops at the base of the neck** (front 1.518): a choker is fitted to the heads. The Sock Hop
+  scarf's neck field (`build-sock-hop-scarf/neck.npz`, the largest of 31 necks) served again. An upright band of one
+  radius stood about 12 mm off a smaller head's throat, because the neck leans forward as it rises; a band whose
+  inner face is a straight line leaning with the neck sits 1.5 mm off the largest neck at every height.
+- **The painted front shrank the choker** (14 mm band, 13 x 18 mm pendant against the source's 18 and 27 x 30): size
+  small hardware from the source's own proportions, as the standing rule says.
+- Evidence: `projects/harlequin/review/stage3c-straps-v1.png`, `stage3d-choker-v1.png`, `stage3c-straps.json`, `stage3d-choker.json`
+- Status: open
+
+### 2026-12-01 · Modelling · Panel lines and piping drawn in "distance along the cloth, height" (Harlequin Motley)
+The Motley's overlaid band and its piping are drawn as straight lines in (a, z): a is the distance from the front
+midline along the shell at height z, from horizontal rays cast at the shell from the torso axis. Near the middle a is
+the front view's x, so numbers read off the painted front go in directly, and a line can run round toward the side
+without the grazing a front projection has there. A piping is `ml.lay_strap` over sections mitred in that 2D frame
+(corner scale 1/cos of half the turn); one that ends at another stops short of it, so the pieces never cross.
+Reading a clay render's pixel heights by eye misled me by 7 cm; printing the objects' extents settled it.
+- Evidence: `tools/create_harlequin_motley_details.py`; `projects/harlequin/review/stage3b-motley-details-v1.png`
+- Status: open
+
+### 2026-12-01 · Modelling · A second skin-tight one-piece from the Aerobics generator in three runs (Harlequin Motley)
+`tools/create_harlequin_motley.py` is `create_aerobics_leotard.py` with a new outline only: the fit bodies, the crotch
+and crease keys, the relaxation and the turned edges are kept. Three things were needed. (1) With no straps or armhole
+the neck line is one open curve from the front midline to the back midline, and the chart has no hole. (2) Keys by
+depth fraction (`S`) near the back are not ordered against back-view keys: the outline crossed itself, so the back
+and the side are keyed by angle round the torso (`P`: degrees, height). (3) An edge read row by row from the painted
+views came out wavy; one line at 106-110 degrees from cup to waist is smooth. The painted side and back views
+disagreed on the back's corner (40 against 80 degrees); 60 was used [mine]. First build to clay: 25 s a run.
+- Evidence: `projects/harlequin/review/stage3a-motley-shell-v1.png`, `stage3a-motley.json` (0 self-crossings, offset median 4.1 mm)
+- Status: open
+
+### 2026-12-01 · Other bodies · A race that wears another body's mesh may not have its skin: strong tieflings' spine ridge
+Mosh Pit 1.0.0.14 on Karlach: "her back is clipping a bit through the vest at the bottom area". Strong tieflings wear
+the HUM_FS meshes through DefaultParent but draw their own body, `TIF_FS_NKD_Body_A` (9,429 vertices against 9,359):
+HUM_FS with a tail and a ridge up the lower spine, up to 17 mm outside the human back between z 1.30 and 1.45 and
+35 mm at the tail's root [measured]; elsewhere on the torso it matches within about 5 mm. The crop top, fitted to
+HUM_FS alone and masking no torso skin, sat up to 8.9 mm inside the ridge at its hem (448 vertices).
+- Before fitting a body, list every race that wears its mesh and extract each one's own body; measure each piece's gap
+  over all of them, not only the body in the workbench. `other-bodies.md` §1 says this for skin pieces; it holds for
+  any piece over unmasked skin.
+- Fix: `tools/clear_second_body.py` keeps each vertex's own-body gap (4 mm at most) over the second body, the push
+  smoothed at 20 mm so the cloth spans the ridge: 4,743 vertices moved, up to 15.4 mm; one vertex still reads inside,
+  beside a 1 mm sliver triangle of the tiefling mesh (a ray test puts it outside). It is a step of
+  `tools/refit_mosh_pit.py`. On a human of that build the lower back stands a little further off.
+- Other pieces over TIF_FS at rest, left alone (not reported in game): the glove 1,522 vertices up to 2.8 mm inside
+  (her hand differs), the arm strap 2 and dark strip 5 vertices under 1 mm; the belt, loops, yoke and shorts are crossed
+  by the tail, as any trousers are.
+- In game, 1.0.0.15: "the shirt looks perfect now". The arm pieces I had left alone did show: "the arm wraps and gloves
+  have some clipping in places, as if they are a bit too small". A piece inside a second body at rest is a fault
+  to fix before the test, even by under 1 mm: skin-tight pieces have no margin in motion. Don't leave it for the user to find.
+- Arm pieces, 1.0.0.16: strap, buckle, strips, bracelets and bangles cleared with sigma 10 mm (up to 5.1 mm, 0 inside).
+  The glove needed three changes to the tool: sigma 3 mm (at 20 mm the push mixed neighbouring fingers); the own
+  body's gap held as well (a push along the tiefling's normal sank the glove 1 mm into the human hand between
+  fingers); and a last pass that sets what is still inside on the second body's surface (claw tips). 0 vertices
+  inside after it, but her claw tips still show between the glove's fingertip vertices in a render.
+- Evidence: Mosh Pit 1.0.0.16 and Outfit Pack 1.0.0.11, installed 2026-12-01; passed in game on Karlach (`docs/validation.md`, "Mosh Pit Outfit on Body Type 3").
+- For the skill: fold the "every race that wears the mesh" check and `clear_second_body.py` into `other-bodies.md` §1 and §4.
+- Status: open
+
+### 2026-12-01 · Release · A test build of a member outfit does nothing while the Outfit Pack is enabled after it
+Mosh Pit 1.0.0.14 added Body Type 3; in game Karlach still drew the vanilla camp clothes. The build was right (each
+template listed the HUM_FS visual, as Derethee's does). The Outfit Pack was enabled and loads after the single mod; it
+carries the same root templates (3c2ca817, 5b90f428, 6c026858) with Body Type 1 only, and the later mod's template wins.
+Before a member's test build goes in game, read the profile's mod list: if the pack is on, rebuild and install the pack
+too (and sync its Toolkit project), or the test shows the pack's old copy. A symptom that looks like "the race map is
+wrong" on a body the build added is this first.
+- Evidence: `modsettings.lsx` order (Mosh Pit Outfit second, djgLXXII Outfit Pack seventh); the pack's file list; pack
+  rebuilt as 1.0.0.9 with the three `HUM_FS_ARM_MoshPit*` GR2s and installed. Not yet confirmed in game.
+- Status: open
+
+### 2026-12-01 · Other bodies · Carrying an object-first outfit to Body Type 3: one refit, four option changes (Mosh Pit)
+The Mosh Pit pieces were built as objects (tubes, wound strips, rings), not laid on the skin, and still carried to
+HUM_FS through the body map in 26 s. Four things needed their own rule; each is a general case:
+- A ring round a limb can't stay rigid on a thicker limb: the bangles sat 1,307 vertices inside her wrist [measured].
+  They follow the wrist as cloth. Hardware keeps its size only where nothing has to pass through it.
+- Loose cards between two layers ride both: the fringe carried on the hem alone crossed the pocket bags (48 pairs);
+  `--carriers=MP_Fringe:MP_Cutoffs+MP_PocketBags` left 0. As `--rigid` the cards merged into one solid (they lie
+  closer than RIGID_GROUP) and went 308 vertices inside the body.
+- A strap threaded through its buckle: 226 crossing pairs after the refit, 0 after `tools/seat_rigid_parts.py
+  --parts=MP_ArmBuckle --on=MP_ArmStrap --ride=MP_ArmStrap:0.004,0.030`. The tool crashed Blender when `--ride` named
+  the `--on` piece (the object was appended twice); fixed.
+- The crotch slivers folded the shorts (20 pairs): `--untangle=MP_Cutoffs`, as on the gnome.
+The two wound arm strips touch at 36 triangle pairs (31 on Body Type 1, by design); the export's joint count is per body.
+- Evidence: `tools/refit_mosh_pit.py`; `projects/mosh-pit/review/refit-fs.json`; sheets in
+  `projects/mosh-pit/review/body-type-3/`. Skinned with `skin_mosh_pit.py -- --body=HUM_FS` (pose crossings at or
+  under Body Type 1's except the belt in the sit pose, `stage4-weights-hum_fs.json`), exported, built as 1.0.0.14 and
+  installed 2026-12-01; not yet seen in game.
+- Tooling: the export and LOD scripts write `review/export-check.json` and `review/lods.json` whatever the body, so a
+  second body overwrites the first's reports. Kept here as `-hum_fs` copies by hand; the names should take the body.
+- Status: open
+
+### 2026-12-01 · Planning · Stockings under heels belong to the footwear item (Harlequin Outfit)
+A stocking that covers the calf is the surface that carries a heel's reshaped leg, so it can't sit in the body item
+while the heels are a separate item: worn apart, one of the two is wrong (tiptoe legs with flat shoes, or a flat
+calf in heels). The user picked the stockings in the boots item, as Queen's Garments keeps its heel legs with its
+shoes; the garters stay with the body item and end in clips on the bare thigh.
+- Evidence: the user, 2026-12-01: "Go with A, stockings in the boots item"; entry "How Queen's Garments makes heels" (2026-11-25)
+- Status: open
+
 ### 2026-11-30 · Cloth · A narrow skirt against the body's colliders; a rough test of three wrap skirts (Mulhorandi Priestess)
 
 HUM_F's own cloth colliders are two fat columns round the legs: 198-218 mm from the axis at the sides (the hips' skin is

@@ -1,0 +1,9 @@
+# pose|piece|rest target|direction to the camera|ortho scale|near|label
+rest|HQ_Straps|0.0,0.08,1.02|0.6,1,0.2|0.9|1.0|front three-quarter
+sit|HQ_Straps|0.10,0.09,0.98|0.6,1,0.4|0.5|0.6|her left hip and garter
+crouch|HQ_Straps|0.10,0.09,0.98|0.6,1,0.4|0.5|0.6|her left hip and garter
+sneak-0.40|HQ_Straps|0.0,0.08,1.05|0.6,1,0.2|0.9|1.0|front three-quarter
+sprint-0.20|HQ_Motley|0.0,0.08,1.10|0.6,1,0.1|0.9|1.0|front three-quarter
+run-0.10|HQ_Motley|0.0,-0.08,1.25|0.5,-1,0.1|0.9|1.0|back
+arms-up-100|HQ_Motley|0.0,0.05,1.35|0.6,1,0.1|0.7|1.0|front
+sneak-0.40|HQ_Motley|0.0,-0.08,1.25|0.5,-1,0.2|0.9|1.0|back

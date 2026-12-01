@@ -1,0 +1,1275 @@
+{
+  "_clearance": {
+    "MP_Top": {
+      "short": 7168,
+      "worst_mm": 3.8969959132373333,
+      "push_mm": 3.574858889178077,
+      "left_mm": 2.4070702493190765
+    },
+    "MP_Wraps": {
+      "short": 12535,
+      "worst_mm": 3.1097877072170377,
+      "push_mm": 2.8158737602492376,
+      "left_mm": 1.3147871941328049
+    }
+  },
+  "MP_CropTop": {
+    "vertices": 11642,
+    "moved_mm_median": 133.84272937565822,
+    "moved_mm_max": 191.03797500606808,
+    "edge_stretch_median": 1.2780243485027885,
+    "edge_stretch_5_95": [
+      1.0092830344655812,
+      1.499885746764503
+    ],
+    "clearance_change_mm_median": 0.37948181852698326,
+    "clearance_change_mm_95": 2.0312845706939684,
+    "inside_before": 0,
+    "inside_after": 0,
+    "rigid": false,
+    "rigid_regions": null,
+    "rigid_scale": null,
+    "across_edge_length": null,
+    "moved_by": "body, smoothed in space (8 mm); sides kept",
+    "own_faces_crossing": [
+      0,
+      0
+    ]
+  },
+  "MP_Cutoffs": {
+    "vertices": 3372,
+    "moved_mm_median": 63.45260188309123,
+    "moved_mm_max": 87.5249429399454,
+    "edge_stretch_median": 1.1692187114169477,
+    "edge_stretch_5_95": [
+      1.0046869491606523,
+      1.3698089789422747
+    ],
+    "clearance_change_mm_median": 0.33953506499528885,
+    "clearance_change_mm_95": 1.9857709296047674,
+    "inside_before": 0,
+    "inside_after": 0,
+    "rigid": false,
+    "rigid_regions": null,
+    "rigid_scale": null,
+    "across_edge_length": null,
+    "moved_by": "body, smoothed in space (8 mm); untangled",
+    "own_faces_crossing": [
+      0,
+      0
+    ]
+  },
+  "MP_PocketBags": {
+    "vertices": 2858,
+    "moved_mm_median": 62.22220233270509,
+    "moved_mm_max": 68.95968516180076,
+    "edge_stretch_median": 1.160518049879703,
+    "edge_stretch_5_95": [
+      1.0599708133581287,
+      1.253773522672186
+    ],
+    "clearance_change_mm_median": 0.26908813742920756,
+    "clearance_change_mm_95": 0.7863562554121017,
+    "inside_before": 0,
+    "inside_after": 0,
+    "rigid": false,
+    "rigid_regions": null,
+    "rigid_scale": null,
+    "across_edge_length": null,
+    "moved_by": "body, smoothed in space (8 mm); lifted off the body; gap floor",
+    "own_faces_crossing": [
+      0,
+      0
+    ]
+  },
+  "MP_BootUpper": {
+    "vertices": 15680,
+    "moved_mm_median": 20.58939133608209,
+    "moved_mm_max": 48.88170492268338,
+    "edge_stretch_median": 1.1360263456244453,
+    "edge_stretch_5_95": [
+      0.8624274963428026,
+      1.2202116333022113
+    ],
+    "clearance_change_mm_median": 0.20004622638225555,
+    "clearance_change_mm_95": 2.0692100748419753,
+    "inside_before": 0,
+    "inside_after": 0,
+    "rigid": false,
+    "rigid_regions": null,
+    "rigid_scale": null,
+    "across_edge_length": null,
+    "moved_by": "foot",
+    "own_faces_crossing": [
+      0,
+      0
+    ]
+  },
+  "MP_BootSole": {
+    "vertices": 1146,
+    "moved_mm_median": 35.50727596475927,
+    "moved_mm_max": 49.711272295707424,
+    "edge_stretch_median": 1.1635887381679968,
+    "edge_stretch_5_95": [
+      1.0,
+      1.1887640400671637
+    ],
+    "clearance_change_mm_median": 1.595012377947569,
+    "clearance_change_mm_95": 4.320032428950071,
+    "inside_before": 42,
+    "inside_after": 48,
+    "rigid": false,
+    "rigid_regions": null,
+    "rigid_scale": null,
+    "across_edge_length": null,
+    "moved_by": "sole (heights kept)",
+    "own_faces_crossing": [
+      0,
+      0
+    ]
+  },
+  "MP_Glove": {
+    "vertices": 6267,
+    "moved_mm_median": 197.03264522901944,
+    "moved_mm_max": 206.70740402159782,
+    "edge_stretch_median": 1.2326833238861974,
+    "edge_stretch_5_95": [
+      1.0568372005356683,
+      1.4647649775041147
+    ],
+    "clearance_change_mm_median": 0.15217758482322097,
+    "clearance_change_mm_95": 1.0305530973710118,
+    "inside_before": 0,
+    "inside_after": 0,
+    "rigid": false,
+    "rigid_regions": null,
+    "rigid_scale": null,
+    "across_edge_length": null,
+    "moved_by": "body, smoothed in space (8 mm); lifted off the body; gap floor",
+    "own_faces_crossing": [
+      0,
+      0
+    ]
+  },
+  "MP_ThighTapes": {
+    "vertices": 1951,
+    "moved_mm_median": 36.702491629972656,
+    "moved_mm_max": 61.49702421381725,
+    "edge_stretch_median": 1.1670135858542425,
+    "edge_stretch_5_95": [
+      0.994688804655557,
+      1.465224658476589
+    ],
+    "clearance_change_mm_median": 0.28275325894355774,
+    "clearance_change_mm_95": 0.7549476576969028,
+    "inside_before": 0,
+    "inside_after": 0,
+    "rigid": false,
+    "rigid_regions": null,
+    "rigid_scale": null,
+    "across_edge_length": [
+      1.0093060446075865,
+      1.0002433062082234,
+      0.9914399764564059,
+      1.0115432895046068
+    ],
+    "moved_by": "body, smoothed in space (8 mm); widths kept; gap floor",
+    "own_faces_crossing": [
+      0,
+      0
+    ]
+  },
+  "MP_CrossWrap": {
+    "vertices": 1797,
+    "moved_mm_median": 40.029425459005886,
+    "moved_mm_max": 59.2878113361249,
+    "edge_stretch_median": 1.1784763059900958,
+    "edge_stretch_5_95": [
+      0.9497161207278538,
+      1.457594236051936
+    ],
+    "clearance_change_mm_median": 0.43759169057011604,
+    "clearance_change_mm_95": 0.9672383777797221,
+    "inside_before": 0,
+    "inside_after": 0,
+    "rigid": false,
+    "rigid_regions": null,
+    "rigid_scale": null,
+    "across_edge_length": null,
+    "moved_by": "body, smoothed in space (8 mm)",
+    "own_faces_crossing": [
+      0,
+      0
+    ]
+  },
+  "MP_ArmStrap": {
+    "vertices": 517,
+    "moved_mm_median": 175.11880273763515,
+    "moved_mm_max": 188.62576814907285,
+    "edge_stretch_median": 1.112676993071128,
+    "edge_stretch_5_95": [
+      0.9875075037770993,
+      1.5745982709065136
+    ],
+    "clearance_change_mm_median": 0.506330281496048,
+    "clearance_change_mm_95": 1.808743644505739,
+    "inside_before": 0,
+    "inside_after": 0,
+    "rigid": false,
+    "rigid_regions": null,
+    "rigid_scale": null,
+    "across_edge_length": [
+      1.0204523928911144,
+      1.0003843998267903,
+      0.9828719576528957,
+      1.0265684308340322
+    ],
+    "moved_by": "body, smoothed in space (8 mm); widths kept; pressed in under MP_ArmBuckle",
+    "own_faces_crossing": [
+      0,
+      0
+    ]
+  },
+  "MP_ArmWrapDark": {
+    "vertices": 2351,
+    "moved_mm_median": 173.55651838840504,
+    "moved_mm_max": 196.17925940707454,
+    "edge_stretch_median": 1.2592750259476762,
+    "edge_stretch_5_95": [
+      0.9905908010018594,
+      1.664102999629032
+    ],
+    "clearance_change_mm_median": 0.3027855418622494,
+    "clearance_change_mm_95": 1.1246335925534368,
+    "inside_before": 0,
+    "inside_after": 0,
+    "rigid": false,
+    "rigid_regions": null,
+    "rigid_scale": null,
+    "across_edge_length": null,
+    "moved_by": "body, smoothed in space (8 mm)",
+    "own_faces_crossing": [
+      0,
+      0
+    ]
+  },
+  "MP_ArmWrapLight": {
+    "vertices": 2120,
+    "moved_mm_median": 174.38805607153114,
+    "moved_mm_max": 195.5084902624405,
+    "edge_stretch_median": 1.246033740740136,
+    "edge_stretch_5_95": [
+      0.9877354750014197,
+      1.6112816148661118
+    ],
+    "clearance_change_mm_median": 0.31385221518576145,
+    "clearance_change_mm_95": 1.1304127983748913,
+    "inside_before": 0,
+    "inside_after": 0,
+    "rigid": false,
+    "rigid_regions": null,
+    "rigid_scale": null,
+    "across_edge_length": null,
+    "moved_by": "body, smoothed in space (8 mm)",
+    "own_faces_crossing": [
+      0,
+      0
+    ]
+  },
+  "MP_Bracelets": {
+    "vertices": 1514,
+    "moved_mm_median": 183.08207681001758,
+    "moved_mm_max": 195.36586537497598,
+    "edge_stretch_median": 1.3193434350886035,
+    "edge_stretch_5_95": [
+      0.9556747046400462,
+      1.6677016254398978
+    ],
+    "clearance_change_mm_median": 0.2912434283643961,
+    "clearance_change_mm_95": 1.0681809508241713,
+    "inside_before": 0,
+    "inside_after": 0,
+    "rigid": false,
+    "rigid_regions": null,
+    "rigid_scale": null,
+    "across_edge_length": null,
+    "moved_by": "body, smoothed in space (8 mm)",
+    "own_faces_crossing": [
+      0,
+      0
+    ]
+  },
+  "MP_Bangles": {
+    "vertices": 2240,
+    "moved_mm_median": 183.3506201045036,
+    "moved_mm_max": 195.43530603384008,
+    "edge_stretch_median": 1.2368035559136317,
+    "edge_stretch_5_95": [
+      0.9694578121063409,
+      1.5526833673879972
+    ],
+    "clearance_change_mm_median": 0.3331566695123911,
+    "clearance_change_mm_95": 1.0489787091501053,
+    "inside_before": 0,
+    "inside_after": 0,
+    "rigid": false,
+    "rigid_regions": null,
+    "rigid_scale": null,
+    "across_edge_length": null,
+    "moved_by": "body, smoothed in space (8 mm)",
+    "own_faces_crossing": [
+      0,
+      0
+    ]
+  },
+  "MP_TopThreads": {
+    "vertices": 1336,
+    "moved_mm_median": 152.2701254541372,
+    "moved_mm_max": 190.77755011925322,
+    "edge_stretch_median": 1.2080423004204137,
+    "edge_stretch_5_95": [
+      0.9989801960710418,
+      1.5726701980883728
+    ],
+    "clearance_change_mm_median": 0.5699091125279665,
+    "clearance_change_mm_95": 2.6556738885119557,
+    "inside_before": 0,
+    "inside_after": 0,
+    "rigid": false,
+    "rigid_regions": null,
+    "rigid_scale": null,
+    "across_edge_length": null,
+    "moved_by": "on MP_CropTop; sides kept",
+    "own_faces_crossing": [
+      0,
+      0
+    ]
+  },
+  "MP_Emblems": {
+    "vertices": 605,
+    "moved_mm_median": 152.04386094539564,
+    "moved_mm_max": 160.25204919527573,
+    "edge_stretch_median": 0.9999999999999998,
+    "edge_stretch_5_95": [
+      0.9999999999999638,
+      1.000000000000033
+    ],
+    "clearance_change_mm_median": 0.40680356323719025,
+    "clearance_change_mm_95": 1.492818444967269,
+    "inside_before": 0,
+    "inside_after": 0,
+    "rigid": true,
+    "rigid_regions": null,
+    "rigid_scale": null,
+    "across_edge_length": null,
+    "moved_by": "on MP_CropTop",
+    "own_faces_crossing": [
+      0,
+      0
+    ]
+  },
+  "MP_Belt": {
+    "vertices": 1322,
+    "moved_mm_median": 75.2136016750056,
+    "moved_mm_max": 86.43967464368244,
+    "edge_stretch_median": 1.1417316488721507,
+    "edge_stretch_5_95": [
+      0.9768449942362789,
+      1.3783081389516783
+    ],
+    "clearance_change_mm_median": 0.2793082967400551,
+    "clearance_change_mm_95": 0.9198551997542381,
+    "inside_before": 0,
+    "inside_after": 0,
+    "rigid": false,
+    "rigid_regions": null,
+    "rigid_scale": null,
+    "across_edge_length": [
+      1.0004251026540563,
+      0.9998342167615579,
+      0.9942629538625375,
+      1.0084158287836804
+    ],
+    "moved_by": "on MP_Cutoffs; sides kept",
+    "own_faces_crossing": [
+      0,
+      0
+    ]
+  },
+  "MP_Yoke": {
+    "vertices": 405,
+    "moved_mm_median": 70.22043735794298,
+    "moved_mm_max": 75.17214833526674,
+    "edge_stretch_median": 1.2368147936872216,
+    "edge_stretch_5_95": [
+      0.9999718303852132,
+      1.3547357206139372
+    ],
+    "clearance_change_mm_median": 0.35245041362941265,
+    "clearance_change_mm_95": 1.1523857712745667,
+    "inside_before": 0,
+    "inside_after": 0,
+    "rigid": false,
+    "rigid_regions": null,
+    "rigid_scale": null,
+    "across_edge_length": null,
+    "moved_by": "on MP_Cutoffs",
+    "own_faces_crossing": [
+      0,
+      0
+    ]
+  },
+  "MP_BackPockets": {
+    "vertices": 1833,
+    "moved_mm_median": 52.382331949223946,
+    "moved_mm_max": 70.70416120673981,
+    "edge_stretch_median": 1.1456878802558679,
+    "edge_stretch_5_95": [
+      1.0010109100670495,
+      1.3565815129376684
+    ],
+    "clearance_change_mm_median": 0.31638843938708305,
+    "clearance_change_mm_95": 1.0783488862216473,
+    "inside_before": 0,
+    "inside_after": 0,
+    "rigid": false,
+    "rigid_regions": null,
+    "rigid_scale": null,
+    "across_edge_length": null,
+    "moved_by": "on MP_Cutoffs",
+    "own_faces_crossing": [
+      0,
+      0
+    ]
+  },
+  "MP_PocketEdges": {
+    "vertices": 168,
+    "moved_mm_median": 65.58832368940445,
+    "moved_mm_max": 70.43657288140182,
+    "edge_stretch_median": 1.1435893234757708,
+    "edge_stretch_5_95": [
+      0.9999885806330728,
+      1.2263394369477245
+    ],
+    "clearance_change_mm_median": 0.8871960453689098,
+    "clearance_change_mm_95": 1.452872669324279,
+    "inside_before": 0,
+    "inside_after": 0,
+    "rigid": false,
+    "rigid_regions": null,
+    "rigid_scale": null,
+    "across_edge_length": null,
+    "moved_by": "on MP_Cutoffs",
+    "own_faces_crossing": [
+      0,
+      0
+    ]
+  },
+  "MP_CoinPocket": {
+    "vertices": 157,
+    "moved_mm_median": 65.27358747412977,
+    "moved_mm_max": 67.2102164466355,
+    "edge_stretch_median": 1.0949788971970644,
+    "edge_stretch_5_95": [
+      0.9999310113458718,
+      1.2098336601935917
+    ],
+    "clearance_change_mm_median": 0.5817105993628502,
+    "clearance_change_mm_95": 1.330076530575752,
+    "inside_before": 0,
+    "inside_after": 0,
+    "rigid": false,
+    "rigid_regions": null,
+    "rigid_scale": null,
+    "across_edge_length": null,
+    "moved_by": "on MP_Cutoffs",
+    "own_faces_crossing": [
+      0,
+      0
+    ]
+  },
+  "MP_Fly": {
+    "vertices": 80,
+    "moved_mm_median": 64.65393236562711,
+    "moved_mm_max": 79.47608634223971,
+    "edge_stretch_median": 1.242614693827776,
+    "edge_stretch_5_95": [
+      0.9998825945224664,
+      1.3972284306735747
+    ],
+    "clearance_change_mm_median": 0.2741813659667969,
+    "clearance_change_mm_95": 1.0858683846890926,
+    "inside_before": 0,
+    "inside_after": 0,
+    "rigid": false,
+    "rigid_regions": null,
+    "rigid_scale": null,
+    "across_edge_length": null,
+    "moved_by": "on MP_Cutoffs",
+    "own_faces_crossing": [
+      0,
+      0
+    ]
+  },
+  "MP_RipThreads": {
+    "vertices": 440,
+    "moved_mm_median": 63.83054260571622,
+    "moved_mm_max": 66.44302296245444,
+    "edge_stretch_median": 1.0601945708947245,
+    "edge_stretch_5_95": [
+      0.9917073419626943,
+      1.2074656750918227
+    ],
+    "clearance_change_mm_median": 0.4984508268535137,
+    "clearance_change_mm_95": 2.1471467334777086,
+    "inside_before": 0,
+    "inside_after": 0,
+    "rigid": false,
+    "rigid_regions": null,
+    "rigid_scale": null,
+    "across_edge_length": null,
+    "moved_by": "on MP_Cutoffs",
+    "own_faces_crossing": [
+      0,
+      0
+    ]
+  },
+  "MP_Fringe": {
+    "vertices": 308,
+    "moved_mm_median": 43.464672833022604,
+    "moved_mm_max": 63.456277757057215,
+    "edge_stretch_median": 1.1853015574558219,
+    "edge_stretch_5_95": [
+      0.9990715588041047,
+      1.4190131624313362
+    ],
+    "clearance_change_mm_median": 0.41410501580685377,
+    "clearance_change_mm_95": 2.1243446273729196,
+    "inside_before": 0,
+    "inside_after": 0,
+    "rigid": false,
+    "rigid_regions": null,
+    "rigid_scale": null,
+    "across_edge_length": null,
+    "moved_by": "on MP_Cutoffs+MP_PocketBags; gap floor",
+    "own_faces_crossing": [
+      0,
+      0
+    ]
+  },
+  "MP_BootStraps": {
+    "vertices": 5928,
+    "moved_mm_median": 22.237927235121607,
+    "moved_mm_max": 34.430838988784,
+    "edge_stretch_median": 1.0405084255420913,
+    "edge_stretch_5_95": [
+      0.8432081832837287,
+      1.2215861087466142
+    ],
+    "clearance_change_mm_median": 0.11084508150815964,
+    "clearance_change_mm_95": 0.6460943259298801,
+    "inside_before": 0,
+    "inside_after": 0,
+    "rigid": false,
+    "rigid_regions": null,
+    "rigid_scale": null,
+    "across_edge_length": [
+      0.9931359672470068,
+      0.9999781329337368,
+      0.996772666377664,
+      1.0023757984899568
+    ],
+    "moved_by": "on MP_BootUpper",
+    "own_faces_crossing": [
+      0,
+      0
+    ]
+  },
+  "MP_ArmBuckle": {
+    "vertices": 746,
+    "moved_mm_median": 185.8049614426226,
+    "moved_mm_max": 186.87730774235746,
+    "edge_stretch_median": 1.0,
+    "edge_stretch_5_95": [
+      0.9999999999999278,
+      1.000000000000079
+    ],
+    "clearance_change_mm_median": 1.3846370857208967,
+    "clearance_change_mm_95": 2.356959041208029,
+    "inside_before": 0,
+    "inside_after": 0,
+    "rigid": true,
+    "rigid_regions": null,
+    "rigid_scale": null,
+    "across_edge_length": null,
+    "moved_by": "on MP_ArmStrap",
+    "own_faces_crossing": [
+      0,
+      0
+    ]
+  },
+  "MP_Buckle": {
+    "vertices": 842,
+    "moved_mm_median": 81.2503952226498,
+    "moved_mm_max": 83.64654073788638,
+    "edge_stretch_median": 1.0000000000000002,
+    "edge_stretch_5_95": [
+      0.9999999999999569,
+      1.000000000000045
+    ],
+    "clearance_change_mm_median": 0.4269517958164215,
+    "clearance_change_mm_95": 0.946160778403282,
+    "inside_before": 0,
+    "inside_after": 0,
+    "rigid": true,
+    "rigid_regions": null,
+    "rigid_scale": null,
+    "across_edge_length": null,
+    "moved_by": "on MP_Belt",
+    "own_faces_crossing": [
+      0,
+      0
+    ]
+  },
+  "MP_Loops": {
+    "vertices": 469,
+    "moved_mm_median": 73.64666202312871,
+    "moved_mm_max": 87.13961429147456,
+    "edge_stretch_median": 1.121055208005029,
+    "edge_stretch_5_95": [
+      0.9746383382687832,
+      1.3842784416291385
+    ],
+    "clearance_change_mm_median": 0.32055191695690155,
+    "clearance_change_mm_95": 0.8154790848493576,
+    "inside_before": 0,
+    "inside_after": 0,
+    "rigid": false,
+    "rigid_regions": null,
+    "rigid_scale": null,
+    "across_edge_length": [
+      1.0335192776817155,
+      1.0005111702763818,
+      0.9877063007487918,
+      1.0552389446038082
+    ],
+    "moved_by": "on MP_Belt+MP_Cutoffs",
+    "own_faces_crossing": [
+      0,
+      0
+    ]
+  },
+  "MP_BootBuckles": {
+    "vertices": 5968,
+    "moved_mm_median": 28.3885321659979,
+    "moved_mm_max": 34.169820070282555,
+    "edge_stretch_median": 1.0000000000000002,
+    "edge_stretch_5_95": [
+      0.9999999999999865,
+      1.0000000000000138
+    ],
+    "clearance_change_mm_median": null,
+    "clearance_change_mm_95": null,
+    "inside_before": 0,
+    "inside_after": 0,
+    "rigid": true,
+    "rigid_regions": null,
+    "rigid_scale": null,
+    "across_edge_length": null,
+    "moved_by": "on MP_BootStraps",
+    "own_faces_crossing": [
+      0,
+      0
+    ]
+  },
+  "_crossings": {
+    "MP_CropTop x MP_Cutoffs": [
+      0,
+      0
+    ],
+    "MP_CropTop x MP_PocketBags": [
+      0,
+      0
+    ],
+    "MP_CropTop x MP_TopThreads": [
+      0,
+      0
+    ],
+    "MP_CropTop x MP_Emblems": [
+      0,
+      0
+    ],
+    "MP_CropTop x MP_Belt": [
+      0,
+      0
+    ],
+    "MP_CropTop x MP_Yoke": [
+      0,
+      0
+    ],
+    "MP_CropTop x MP_BackPockets": [
+      0,
+      0
+    ],
+    "MP_CropTop x MP_PocketEdges": [
+      0,
+      0
+    ],
+    "MP_CropTop x MP_CoinPocket": [
+      0,
+      0
+    ],
+    "MP_CropTop x MP_Fly": [
+      0,
+      0
+    ],
+    "MP_CropTop x MP_RipThreads": [
+      0,
+      0
+    ],
+    "MP_CropTop x MP_Fringe": [
+      0,
+      0
+    ],
+    "MP_CropTop x MP_Buckle": [
+      0,
+      0
+    ],
+    "MP_CropTop x MP_Loops": [
+      0,
+      0
+    ],
+    "MP_Cutoffs x MP_PocketBags": [
+      0,
+      0
+    ],
+    "MP_Cutoffs x MP_TopThreads": [
+      0,
+      0
+    ],
+    "MP_Cutoffs x MP_Emblems": [
+      0,
+      0
+    ],
+    "MP_Cutoffs x MP_Belt": [
+      0,
+      0
+    ],
+    "MP_Cutoffs x MP_Yoke": [
+      0,
+      0
+    ],
+    "MP_Cutoffs x MP_BackPockets": [
+      0,
+      0
+    ],
+    "MP_Cutoffs x MP_PocketEdges": [
+      0,
+      0
+    ],
+    "MP_Cutoffs x MP_CoinPocket": [
+      0,
+      0
+    ],
+    "MP_Cutoffs x MP_Fly": [
+      0,
+      0
+    ],
+    "MP_Cutoffs x MP_RipThreads": [
+      0,
+      0
+    ],
+    "MP_Cutoffs x MP_Fringe": [
+      0,
+      0
+    ],
+    "MP_Cutoffs x MP_Buckle": [
+      0,
+      0
+    ],
+    "MP_Cutoffs x MP_Loops": [
+      0,
+      0
+    ],
+    "MP_PocketBags x MP_TopThreads": [
+      0,
+      0
+    ],
+    "MP_PocketBags x MP_Emblems": [
+      0,
+      0
+    ],
+    "MP_PocketBags x MP_Belt": [
+      0,
+      0
+    ],
+    "MP_PocketBags x MP_Yoke": [
+      0,
+      0
+    ],
+    "MP_PocketBags x MP_BackPockets": [
+      0,
+      0
+    ],
+    "MP_PocketBags x MP_PocketEdges": [
+      0,
+      0
+    ],
+    "MP_PocketBags x MP_CoinPocket": [
+      0,
+      0
+    ],
+    "MP_PocketBags x MP_Fly": [
+      0,
+      0
+    ],
+    "MP_PocketBags x MP_RipThreads": [
+      0,
+      0
+    ],
+    "MP_PocketBags x MP_Fringe": [
+      0,
+      0
+    ],
+    "MP_PocketBags x MP_Buckle": [
+      0,
+      0
+    ],
+    "MP_PocketBags x MP_Loops": [
+      0,
+      0
+    ],
+    "MP_TopThreads x MP_Emblems": [
+      0,
+      0
+    ],
+    "MP_TopThreads x MP_Belt": [
+      0,
+      0
+    ],
+    "MP_TopThreads x MP_Yoke": [
+      0,
+      0
+    ],
+    "MP_TopThreads x MP_BackPockets": [
+      0,
+      0
+    ],
+    "MP_TopThreads x MP_PocketEdges": [
+      0,
+      0
+    ],
+    "MP_TopThreads x MP_CoinPocket": [
+      0,
+      0
+    ],
+    "MP_TopThreads x MP_Fly": [
+      0,
+      0
+    ],
+    "MP_TopThreads x MP_RipThreads": [
+      0,
+      0
+    ],
+    "MP_TopThreads x MP_Fringe": [
+      0,
+      0
+    ],
+    "MP_TopThreads x MP_Buckle": [
+      0,
+      0
+    ],
+    "MP_TopThreads x MP_Loops": [
+      0,
+      0
+    ],
+    "MP_Emblems x MP_Belt": [
+      0,
+      0
+    ],
+    "MP_Emblems x MP_Yoke": [
+      0,
+      0
+    ],
+    "MP_Emblems x MP_BackPockets": [
+      0,
+      0
+    ],
+    "MP_Emblems x MP_PocketEdges": [
+      0,
+      0
+    ],
+    "MP_Emblems x MP_CoinPocket": [
+      0,
+      0
+    ],
+    "MP_Emblems x MP_Fly": [
+      0,
+      0
+    ],
+    "MP_Emblems x MP_RipThreads": [
+      0,
+      0
+    ],
+    "MP_Emblems x MP_Fringe": [
+      0,
+      0
+    ],
+    "MP_Emblems x MP_Buckle": [
+      0,
+      0
+    ],
+    "MP_Emblems x MP_Loops": [
+      0,
+      0
+    ],
+    "MP_Belt x MP_Yoke": [
+      0,
+      0
+    ],
+    "MP_Belt x MP_BackPockets": [
+      0,
+      0
+    ],
+    "MP_Belt x MP_PocketEdges": [
+      0,
+      0
+    ],
+    "MP_Belt x MP_CoinPocket": [
+      0,
+      0
+    ],
+    "MP_Belt x MP_Fly": [
+      0,
+      0
+    ],
+    "MP_Belt x MP_RipThreads": [
+      0,
+      0
+    ],
+    "MP_Belt x MP_Fringe": [
+      0,
+      0
+    ],
+    "MP_Belt x MP_Buckle": [
+      0,
+      0
+    ],
+    "MP_Belt x MP_Loops": [
+      0,
+      0
+    ],
+    "MP_Yoke x MP_BackPockets": [
+      0,
+      0
+    ],
+    "MP_Yoke x MP_PocketEdges": [
+      0,
+      0
+    ],
+    "MP_Yoke x MP_CoinPocket": [
+      0,
+      0
+    ],
+    "MP_Yoke x MP_Fly": [
+      0,
+      0
+    ],
+    "MP_Yoke x MP_RipThreads": [
+      0,
+      0
+    ],
+    "MP_Yoke x MP_Fringe": [
+      0,
+      0
+    ],
+    "MP_Yoke x MP_Buckle": [
+      0,
+      0
+    ],
+    "MP_Yoke x MP_Loops": [
+      0,
+      0
+    ],
+    "MP_BackPockets x MP_PocketEdges": [
+      0,
+      0
+    ],
+    "MP_BackPockets x MP_CoinPocket": [
+      0,
+      0
+    ],
+    "MP_BackPockets x MP_Fly": [
+      0,
+      0
+    ],
+    "MP_BackPockets x MP_RipThreads": [
+      0,
+      0
+    ],
+    "MP_BackPockets x MP_Fringe": [
+      0,
+      0
+    ],
+    "MP_BackPockets x MP_Buckle": [
+      0,
+      0
+    ],
+    "MP_BackPockets x MP_Loops": [
+      0,
+      0
+    ],
+    "MP_PocketEdges x MP_CoinPocket": [
+      0,
+      0
+    ],
+    "MP_PocketEdges x MP_Fly": [
+      0,
+      0
+    ],
+    "MP_PocketEdges x MP_RipThreads": [
+      0,
+      0
+    ],
+    "MP_PocketEdges x MP_Fringe": [
+      0,
+      0
+    ],
+    "MP_PocketEdges x MP_Buckle": [
+      0,
+      0
+    ],
+    "MP_PocketEdges x MP_Loops": [
+      0,
+      0
+    ],
+    "MP_CoinPocket x MP_Fly": [
+      0,
+      0
+    ],
+    "MP_CoinPocket x MP_RipThreads": [
+      0,
+      0
+    ],
+    "MP_CoinPocket x MP_Fringe": [
+      0,
+      0
+    ],
+    "MP_CoinPocket x MP_Buckle": [
+      0,
+      0
+    ],
+    "MP_CoinPocket x MP_Loops": [
+      0,
+      0
+    ],
+    "MP_Fly x MP_RipThreads": [
+      0,
+      0
+    ],
+    "MP_Fly x MP_Fringe": [
+      0,
+      0
+    ],
+    "MP_Fly x MP_Buckle": [
+      0,
+      0
+    ],
+    "MP_Fly x MP_Loops": [
+      0,
+      0
+    ],
+    "MP_RipThreads x MP_Fringe": [
+      0,
+      0
+    ],
+    "MP_RipThreads x MP_Buckle": [
+      0,
+      0
+    ],
+    "MP_RipThreads x MP_Loops": [
+      0,
+      0
+    ],
+    "MP_Fringe x MP_Buckle": [
+      0,
+      0
+    ],
+    "MP_Fringe x MP_Loops": [
+      0,
+      0
+    ],
+    "MP_Buckle x MP_Loops": [
+      0,
+      0
+    ],
+    "MP_BootUpper x MP_BootSole": [
+      0,
+      0
+    ],
+    "MP_BootUpper x MP_BootStraps": [
+      0,
+      0
+    ],
+    "MP_BootUpper x MP_BootBuckles": [
+      0,
+      0
+    ],
+    "MP_BootSole x MP_BootStraps": [
+      0,
+      0
+    ],
+    "MP_BootSole x MP_BootBuckles": [
+      0,
+      0
+    ],
+    "MP_BootStraps x MP_BootBuckles": [
+      0,
+      0
+    ],
+    "MP_Glove x MP_ThighTapes": [
+      0,
+      0
+    ],
+    "MP_Glove x MP_CrossWrap": [
+      0,
+      0
+    ],
+    "MP_Glove x MP_ArmStrap": [
+      0,
+      0
+    ],
+    "MP_Glove x MP_ArmWrapDark": [
+      0,
+      0
+    ],
+    "MP_Glove x MP_ArmWrapLight": [
+      0,
+      0
+    ],
+    "MP_Glove x MP_Bracelets": [
+      0,
+      0
+    ],
+    "MP_Glove x MP_Bangles": [
+      0,
+      0
+    ],
+    "MP_Glove x MP_ArmBuckle": [
+      0,
+      0
+    ],
+    "MP_ThighTapes x MP_CrossWrap": [
+      0,
+      0
+    ],
+    "MP_ThighTapes x MP_ArmStrap": [
+      0,
+      0
+    ],
+    "MP_ThighTapes x MP_ArmWrapDark": [
+      0,
+      0
+    ],
+    "MP_ThighTapes x MP_ArmWrapLight": [
+      0,
+      0
+    ],
+    "MP_ThighTapes x MP_Bracelets": [
+      0,
+      0
+    ],
+    "MP_ThighTapes x MP_Bangles": [
+      0,
+      0
+    ],
+    "MP_ThighTapes x MP_ArmBuckle": [
+      0,
+      0
+    ],
+    "MP_CrossWrap x MP_ArmStrap": [
+      0,
+      0
+    ],
+    "MP_CrossWrap x MP_ArmWrapDark": [
+      0,
+      0
+    ],
+    "MP_CrossWrap x MP_ArmWrapLight": [
+      0,
+      0
+    ],
+    "MP_CrossWrap x MP_Bracelets": [
+      0,
+      0
+    ],
+    "MP_CrossWrap x MP_Bangles": [
+      0,
+      0
+    ],
+    "MP_CrossWrap x MP_ArmBuckle": [
+      0,
+      0
+    ],
+    "MP_ArmStrap x MP_ArmWrapDark": [
+      0,
+      0
+    ],
+    "MP_ArmStrap x MP_ArmWrapLight": [
+      0,
+      0
+    ],
+    "MP_ArmStrap x MP_Bracelets": [
+      0,
+      0
+    ],
+    "MP_ArmStrap x MP_Bangles": [
+      0,
+      0
+    ],
+    "MP_ArmStrap x MP_ArmBuckle": [
+      0,
+      226
+    ],
+    "MP_ArmWrapDark x MP_ArmWrapLight": [
+      31,
+      36
+    ],
+    "MP_ArmWrapDark x MP_Bracelets": [
+      0,
+      0
+    ],
+    "MP_ArmWrapDark x MP_Bangles": [
+      0,
+      0
+    ],
+    "MP_ArmWrapDark x MP_ArmBuckle": [
+      0,
+      0
+    ],
+    "MP_ArmWrapLight x MP_Bracelets": [
+      0,
+      0
+    ],
+    "MP_ArmWrapLight x MP_Bangles": [
+      0,
+      0
+    ],
+    "MP_ArmWrapLight x MP_ArmBuckle": [
+      0,
+      0
+    ],
+    "MP_Bracelets x MP_Bangles": [
+      0,
+      0
+    ],
+    "MP_Bracelets x MP_ArmBuckle": [
+      0,
+      0
+    ],
+    "MP_Bangles x MP_ArmBuckle": [
+      0,
+      0
+    ]
+  }
+}

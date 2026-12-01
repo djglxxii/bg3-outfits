@@ -1,0 +1,85 @@
+{
+ "shoulder left": {
+  "length_mm": 550,
+  "lift_mm": [
+   1.2,
+   1.8
+  ],
+  "top_z": 1.5377
+ },
+ "side left": {
+  "length_mm": 142,
+  "lift_mm": [
+   1.2,
+   1.51
+  ]
+ },
+ "garter left": {
+  "ring": [
+   0.104,
+   0.0897,
+   0.9453
+  ],
+  "front_mm": 133,
+  "hip_mm": 247,
+  "drop_mm": 98,
+  "hip_lift_mm": [
+   1.2,
+   4.27
+  ]
+ },
+ "shoulder right": {
+  "length_mm": 551,
+  "lift_mm": [
+   1.2,
+   3.9
+  ],
+  "top_z": 1.5376
+ },
+ "side right": {
+  "length_mm": 141,
+  "lift_mm": [
+   1.2,
+   1.51
+  ]
+ },
+ "garter right": {
+  "ring": [
+   -0.104,
+   0.0897,
+   0.9453
+  ],
+  "front_mm": 133,
+  "hip_mm": 246,
+  "drop_mm": 98,
+  "hip_lift_mm": [
+   1.2,
+   4.26
+  ]
+ },
+ "hardware_lifts_mm": {
+  "cup ring left": 2.4,
+  "garter ring left": 3.6,
+  "slider left": 0.0,
+  "clip left": 0.0,
+  "cup ring right": 2.4,
+  "garter ring right": 3.6,
+  "slider right": 0.0,
+  "clip right": 0.0
+ },
+ "triangles": {
+  "straps": 14360,
+  "hardware": 1928
+ },
+ "self_crossings": {
+  "HQ_Motley": 0,
+  "HQ_Band": 0,
+  "HQ_Piping": 0,
+  "HQ_Straps": 0,
+  "HQ_Hardware": 0
+ },
+ "crossings_between": {
+  "HQ_Piping|HQ_Straps": 34
+ },
+ "crossings_with_body": "{'HQ_Straps': 0, 'HQ_Hardware': 0}"
+}

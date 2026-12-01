@@ -18,6 +18,8 @@ Then each item is tested for crossings in check_garment's eight poses against it
 
   blender.cmd --background reference/game/workbench/mosh-pit.blend --python-exit-code 1
       --python tools/skin_mosh_pit.py -- [--items=top,wraps,boots] [--save] [--no-poses]
+  blender.cmd --background reference/game/workbench/mosh-pit-fs.blend ... -- --body=HUM_FS   (a refitted body:
+      tools/refit_mosh_pit.py; the weights are read from that body's own skin and bones)
 """
 import json
 import sys
@@ -38,13 +40,22 @@ SAVE = "--save" in ARGS
 ITEMS = next((a.split("=", 1)[1] for a in ARGS if a.startswith("--items=")), "top,wraps,boots").split(",")
 T0 = time.time()
 MM = 0.001
-body = bpy.data.objects["HUM_F_NKD_Body_A_Mesh"]
+BODY = next((a.split("=", 1)[1] for a in ARGS if a.startswith("--body=")), "HUM_F")
+body = bpy.data.objects[f"{BODY}_NKD_Body_A_Mesh"]
 rig = bpy.data.objects["Armature"]
 BW, BV = sl.vertex_weights(body), sl.world_verts(body)
 J = lambda n: rig.matrix_world @ rig.data.bones[n].head_local
 ob_ = lambda n: bpy.data.objects[n]
 report = {}
 ARM = ("Shoulder", "Elbow", "Wrist", "Finger")
+# Heights that bound the skin each piece reads. Body Type 1 keeps its numbers; another body takes them from its own
+# joints, at the same places: the torso stops under the armpit, a thigh runs from 11 cm under the knee joint to
+# 3.5 cm over the hip joint (Body Type 1: knee 0.563, hip 1.015).
+if BODY == "HUM_F":
+    TORSO_TOP, LEG_LO, LEG_HI = 1.30, 0.45, 1.05
+else:
+    TORSO_TOP = 1.30 * max(v.z for v in BV) / 1.573
+    LEG_LO, LEG_HI = J("Knee_L").z - 0.113, J("Hip_L").z + 0.035
 
 
 def share(i, keys, side=None):
@@ -120,7 +131,7 @@ def bind(name, weights):
 
 # ---- item 1: the top and the shorts ----------------------------------------------------------------------------
 if "top" in ITEMS:
-    torso = sl.SkinSource(body, lambda t, c: max(share(i, ARM) for i in t.vertices) < 0.3 and c.z < 1.30, BW, BV)
+    torso = sl.SkinSource(body, lambda t, c: max(share(i, ARM) for i in t.vertices) < 0.3 and c.z < TORSO_TOP, BW, BV)
     cut = ob_("MP_Cutoffs")
     pts = sl.world_verts(cut)
     w_cut = [sl.finish(torso.weights_at(p)) for p in pts]
@@ -132,7 +143,7 @@ if "top" in ITEMS:
     # What hangs below the shorts follows the leg it hangs against: within 6 mm of the shorts a point reads the shorts,
     # from 18 mm it reads that leg's skin, a smooth step between (skinning.md, "Blend between kinds by distance").
     # Read from the shorts alone, the pocket bags stayed with the pelvis and crossed 941 times in the sit pose.
-    thigh_src = {s: sl.SkinSource(body, lambda t, c, s=s: (c.x > 0) == s and 0.45 < c.z < 1.05 and max(share(i, ARM) for i in t.vertices) < 0.2, BW, BV)
+    thigh_src = {s: sl.SkinSource(body, lambda t, c, s=s: (c.x > 0) == s and LEG_LO < c.z < LEG_HI and max(share(i, ARM) for i in t.vertices) < 0.2, BW, BV)
                  for s in (True, False)}
     for n in ("MP_PocketBags", "MP_Fringe"):
         w = []
@@ -159,7 +170,7 @@ if "top" in ITEMS:
 # ---- item 2: bands, wraps, bracelets, the glove ------------------------------------------------------------------
 if "wraps" in ITEMS:
     side_of = lambda c: "_L" if c.x > 0 else "_R"
-    leg = {s: sl.SkinSource(body, lambda t, c, s=s: (c.x > 0) == (s == "_L") and 0.45 < c.z < 1.05 and max(share(i, ARM) for i in t.vertices) < 0.2, BW, BV)
+    leg = {s: sl.SkinSource(body, lambda t, c, s=s: (c.x > 0) == (s == "_L") and LEG_LO < c.z < LEG_HI and max(share(i, ARM) for i in t.vertices) < 0.2, BW, BV)
            for s in ("_L", "_R")}
     arm = {s: sl.SkinSource(body, lambda t, c, s=s: min(share(i, ARM, s) for i in t.vertices) > 0.5, BW, BV) for s in ("_L", "_R")}
     not_other = lambda s: (lambda k: not (k.endswith("_R" if s == "_L" else "_L") or ("_R_" if s == "_L" else "_L_") in k))
@@ -245,7 +256,7 @@ if "--no-poses" not in ARGS:
 report["seconds"] = round(time.time() - T0, 1)
 out = ROOT / "projects/mosh-pit/review"
 out.mkdir(parents=True, exist_ok=True)
-(out / "stage4-weights.json").write_text(json.dumps(report, indent=1, default=str) + "\n", encoding="utf-8")
+(out / ("stage4-weights.json" if BODY == "HUM_F" else f"stage4-weights-{BODY.lower()}.json")).write_text(json.dumps(report, indent=1, default=str) + "\n", encoding="utf-8")
 for k, v in report.items():
     print(f"OUT {k}: {json.dumps(v, default=str)[:900]}")
 if SAVE:

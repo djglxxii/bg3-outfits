@@ -86,7 +86,7 @@ def crossings(A, At, B, Bt):
     return len(rb.tree_of(A, At).overlap(rb.tree_of(B, Bt)))
 
 
-names = [PARTS, ON] + ([RIDE] if RIDE else [])
+names = list(dict.fromkeys([PARTS, ON] + ([RIDE] if RIDE else [])))   # --ride may name the --on piece itself
 src_path = Path(opts["source"])
 src_path = src_path if src_path.is_absolute() else ROOT / src_path
 with bpy.data.libraries.load(str(src_path), link=False) as (_lib, into):

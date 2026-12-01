@@ -1,0 +1,28 @@
+{
+ "band": {
+  "width_mm": 77.3,
+  "rise_deg": 40.0,
+  "thick_mm": 0.8,
+  "triangles": 2260
+ },
+ "piping": {
+  "width_mm": 4.0,
+  "thick_mm": 1.0,
+  "triangles": 9066,
+  "largest_lift_mm": {
+   "band": 0.4,
+   "chevron": 0.4,
+   "seam front upper": 0.4,
+   "seam front lower": 0.4,
+   "seam back": 0.4,
+   "neck": 0.4,
+   "leg": 0.4
+  }
+ },
+ "self_crossings": {
+  "HQ_Motley": 0,
+  "HQ_Band": 0,
+  "HQ_Piping": 0
+ },
+ "crossings_between": {}
+}

@@ -3077,3 +3077,34 @@ template UUIDs and handles are unchanged.
 - **Profile entry raised** with BG3 and the Toolkit closed, after the user closed the Toolkit: Version64
   36028797018963993 and PublishHandle 6565762, two lines changed, line count, endings and the other entries kept, the
   file parses. Backup: `projects/hello-owlie/dist/deployment-backups/20261130-192148/`.
+
+## Mosh Pit Outfit on Body Type 3, 1.0.0.14 to 1.0.0.16 (2026-12-01)
+
+Tested by the user on Karlach (a strong tiefling), with the Outfit Pack enabled beside the single mod.
+
+- **1.0.0.14** (HUM_FS refit, `tools/refit_mosh_pit.py`): Karlach drew the vanilla camp clothes. The Outfit Pack
+  1.0.0.8 loaded after the mod with the same item templates, Body Type 1 only. With the pack rebuilt (1.0.0.9):
+  "This is almost perfect", but "her back is clipping a bit through the vest at the bottom area".
+- **1.0.0.15** (the top cleared over `TIF_FS_NKD_Body_A`, the strong tiefling's own body; pack 1.0.0.10): "the shirt
+  looks perfect now"; the leg wraps "look fine"; "the arm wraps and gloves have some clipping in places, as if they
+  are a bit too small".
+- **1.0.0.16** (arm pieces and glove cleared over the tiefling body; pack 1.0.0.11): "I think that looks good. I
+  don't see anything wrong".
+
+Then, on 1.0.0.16, the user: "I checked all various large body types (female) and they all check out good." Which
+races that covers wasn't listed (half-orc women reach this mesh through DefaultParent). Not looked at: a Body
+Type 1 character after the change. The claw tips at the glove's fingertips, visible in a render, were not remarked on.
+
+**Publish Local, 2026-12-01.** The user ran Publish Local on both. Audited with `tools/audit_publish_local.py`
+(every file by SHA-256): Mosh Pit 1.0.0.17 (MD5 495ee95e…, PublishHandle 6563990, 63 files) and the Outfit Pack
+1.0.0.12 (MD5 6c639777…, 460 files) differ from the builds only in `meta.lsx`, `GUI/metadata.lsf` and the top-level
+`.loca`; logos identical. Profile entries raised to those versions and MD5s (4 lines changed, 22 entries and CRLF
+kept; backups in each project's `dist/deployment-backups/`). Not published live.
+
+**Mosh Pit published live, 2026-12-01** (the user: "I published Mosh Pit Outfit live. The Pack I have not published
+yet"). The uploaded pak in the Mods folder (89,081,375 bytes, SHA-256 2ac7ff77b74d98b…) is 1.0.0.18, Version64
+36028797018963986, PublishHandle 6563990, 63 files; `tools/audit_publish_local.py mosh-pit` passes with the same three
+allowed differences, logo identical. Backed up as `projects/mosh-pit/dist/published/MoshPitOutfit-1.0.0.18-modio-6563990.pak`.
+The manifest is at 1.0.0.18 to match; the next build must be above it. The profile had no Mosh Pit entry at the time
+(`modsettings.lsx` rewritten 17:58, the Toolkit open), so none was raised. The page was not read here. The Outfit Pack
+stays at Publish Local 1.0.0.12, not on mod.io.

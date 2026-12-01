@@ -25,6 +25,7 @@
   "icon": "Item_ARM_Leather_3",
   "treasure_table": "TUT_Chest_Potions",
   "bodies": [
-    "HUM_F"
+    "HUM_F",
+    "HUM_FS"
   ]
 }

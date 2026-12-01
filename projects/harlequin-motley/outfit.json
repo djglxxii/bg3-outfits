@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "module": "HarlequinMotley",
+  "name": "Harlequin Motley",
+  "author": "djgLXXII",
+  "description": "A two-tone harlequin bodysuit with gold piping, garter straps and a choker.",
+  "version": [
+    1,
+    0,
+    0,
+    2
+  ],
+  "uuid": "f13a80a5-17f2-4642-8aca-7471e75f10a9",
+  "template_uuid": "10368185-b71c-481e-b986-8926fb9c45ef",
+  "display_handle": "h23e49120g2c39g446bg81afg7b8c17a2ec5d",
+  "description_handle": "hfebfdbecg6197g46e1g8da0ga7ea805e7c9b",
+  "kind": "camp",
+  "slot": "body",
+  "using": "ARM_Camp_Body",
+  "parent_template": "f369f4fa-2da7-4693-a147-16cfaf02bca5",
+  "rarity": "Common",
+  "value": 1,
+  "weight": 1,
+  "armor_class": null,
+  "icon": "Item_ARM_Leather_3",
+  "treasure_table": "TUT_Chest_Potions",
+  "bodies": [
+    "HUM_F"
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "module": "HarlequinBoots",
+  "name": "Harlequin Heels and Stockings",
+  "author": "djgLXXII",
+  "description": "An original camp-boots outfit.",
+  "version": [
+    1,
+    0,
+    0,
+    0
+  ],
+  "uuid": "7c1683bb-a88b-4071-bf4a-d7a343c64929",
+  "template_uuid": "afb261e2-7483-4093-8757-13d5847d78a1",
+  "display_handle": "h30dbf0d2g4426g47e6g8668g7160925b06d9",
+  "description_handle": "h99aca017gbbe1g4703g8fb4gc723ed2f1df3",
+  "kind": "camp-boots",
+  "slot": "boots",
+  "using": "ARM_Camp_Shoes",
+  "parent_template": "6bb7a595-7646-48a9-9c44-d39f16c1c5cb",
+  "rarity": "Common",
+  "value": 1,
+  "weight": 1,
+  "armor_class": null,
+  "icon": "Item_ARM_Leather_3",
+  "treasure_table": "TUT_Chest_Potions",
+  "bodies": [
+    "HUM_F"
+  ]
+}

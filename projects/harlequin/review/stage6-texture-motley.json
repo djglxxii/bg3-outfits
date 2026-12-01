@@ -1,0 +1,254 @@
+{
+ "item": "motley",
+ "size": 4096,
+ "texels": 7282381,
+ "fill": 0.434,
+ "clear_block": [
+  3552,
+  3936
+ ],
+ "cast": 0.12,
+ "swatches": {
+  "satin": {
+   "file": "reference/game/harlequin/refpack/out/swatch-satin.png",
+   "tile_mm": 150.0
+  },
+  "gold": {
+   "file": "reference/game/harlequin/refpack/out/swatch-gold.png",
+   "tile_mm": 150.0
+  }
+ },
+ "pattern": {
+  "dot_centres": 184,
+  "dots_texels": 540732,
+  "stripe_texels": 209023,
+  "hip_band_texels": 57804,
+  "plain_panel_texels": 285972,
+  "band_width_mm": 77.3
+ },
+ "badge": null,
+ "pendant": {
+  "texels": 26407,
+  "d20_texels": 4455,
+  "px_per_mm": 10.27,
+  "scale": 0.9
+ },
+ "colours": {
+  "Accent_Color": [
+   0.865,
+   0.4639,
+   0.0683
+  ],
+  "Cloth_Primary": [
+   0.1503,
+   0.0163,
+   0.4015
+  ],
+  "Cloth_Secondary": [
+   0.0241,
+   0.0241,
+   0.0313
+  ],
+  "Cloth_Tertiary": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "Leather_Primary": [
+   0.9098,
+   0.488,
+   0.0719
+  ],
+  "Metal_Primary": [
+   0.9508,
+   0.6207,
+   0.1717
+  ]
+ },
+ "solved": {
+  "Accent_Color": {
+   "sets": "stripe",
+   "target_linear": [
+    0.4243,
+    0.2276,
+    0.0335
+   ],
+   "mean_tone": 0.51,
+   "texels": 209023,
+   "over_1": false
+  },
+  "Cloth_Primary": {
+   "sets": "purple",
+   "target_linear": [
+    0.0613,
+    0.0066,
+    0.1638
+   ],
+   "mean_tone": 0.415,
+   "texels": 2229445,
+   "over_1": false
+  },
+  "Cloth_Secondary": {
+   "sets": "black",
+   "target_linear": [
+    0.01,
+    0.01,
+    0.013
+   ],
+   "mean_tone": 0.415,
+   "texels": 3044909,
+   "over_1": false
+  },
+  "Cloth_Tertiary": {
+   "sets": "dots",
+   "target_linear": [
+    0.8,
+    0.78,
+    0.82
+   ],
+   "mean_tone": 0.692,
+   "texels": 540732,
+   "over_1": true
+  },
+  "Leather_Primary": {
+   "sets": "goldleath",
+   "target_linear": [
+    0.4243,
+    0.2276,
+    0.0335
+   ],
+   "mean_tone": 0.484,
+   "texels": 1049911,
+   "over_1": false
+  },
+  "Metal_Primary": {
+   "sets": "goldmetal",
+   "target_linear": [
+    0.72,
+    0.47,
+    0.13
+   ],
+   "mean_tone": 0.787,
+   "texels": 208361,
+   "over_1": false
+  }
+ },
+ "tone_over_1_share": {
+  "black": 0.0,
+  "dots": 0.0191,
+  "goldleath": 0.0199,
+  "goldmetal": 0.0,
+  "lining": 0.0,
+  "purple": 0.0,
+  "stripe": 0.025
+ },
+ "height_steps": 0,
+ "materials": {
+  "black": {
+   "texels": 2934293,
+   "tone": [
+    0.175,
+    0.391,
+    0.545
+   ],
+   "rough": [
+    0.468,
+    0.532,
+    0.635
+   ],
+   "tilt_deg": 2.16,
+   "tilt_p99": 5.7
+  },
+  "dots": {
+   "texels": 540732,
+   "tone": [
+    0.376,
+    0.669,
+    0.917
+   ],
+   "rough": [
+    0.446,
+    0.507,
+    0.579
+   ],
+   "tilt_deg": 2.19,
+   "tilt_p99": 5.8
+  },
+  "goldleath": {
+   "texels": 1049911,
+   "tone": [
+    0.263,
+    0.438,
+    0.845
+   ],
+   "rough": [
+    0.272,
+    0.352,
+    0.407
+   ],
+   "tilt_deg": 3.85,
+   "tilt_p99": 11.6
+  },
+  "goldmetal": {
+   "texels": 208361,
+   "tone": [
+    0.42,
+    0.811,
+    0.832
+   ],
+   "rough": [
+    0.28,
+    0.284,
+    0.643
+   ],
+   "tilt_deg": 1.5,
+   "tilt_p99": 30.2
+  },
+  "lining": {
+   "texels": 110616,
+   "tone": [
+    0.27,
+    0.351,
+    0.474
+   ],
+   "rough": [
+    0.745,
+    0.803,
+    0.847
+   ],
+   "tilt_deg": 0.58,
+   "tilt_p99": 1.7
+  },
+  "purple": {
+   "texels": 2229445,
+   "tone": [
+    0.199,
+    0.398,
+    0.547
+   ],
+   "rough": [
+    0.467,
+    0.528,
+    0.615
+   ],
+   "tilt_deg": 2.16,
+   "tilt_p99": 5.8
+  },
+  "stripe": {
+   "texels": 209023,
+   "tone": [
+    0.183,
+    0.433,
+    0.872
+   ],
+   "rough": [
+    0.292,
+    0.376,
+    0.482
+   ],
+   "tilt_deg": 1.35,
+   "tilt_p99": 3.9
+  }
+ },
+ "seconds": 47
+}

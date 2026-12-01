@@ -798,6 +798,15 @@ under `Data/Editor/Mods/<Folder>`, though (the bg3-data MCP's notes), so don't e
 stats there unless that copy has been generated and checked. The bg3-data MCP's `bg3_toolkit_export` and
 `bg3_toolkit_check` make and compare it.
 
+**Audit a Publish Local pak** with `python tools/audit_publish_local.py <slug>`: it extracts the Mods-folder pak and
+`dist/`'s, compares every file by SHA-256, flags anything beyond the Toolkit's own three differences, and prints the
+Version64, MD5 and PublishHandle for the profile entry.
+
+**The Outfit Pack carries each member outfit's item templates under the same UUIDs.** With both enabled the copy that
+loads later wins, so a member's test build shows nothing new until the pack is rebuilt and installed too (Mosh Pit
+1.0.0.14: Karlach drew the vanilla camp clothes). Build, install and sync the pack with every member build; the user
+publishes both together.
+
 ### Release on mod.io
 
 Directions from Bagception's and More Hirelings' releases

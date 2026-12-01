@@ -17,6 +17,9 @@ Skinned by tools/skin_mosh_pit.py, maps by tools/texture_mosh_pit.py.
 
   blender.cmd --background reference/game/workbench/mosh-pit.blend --python-exit-code 1 --python tools/export_mosh_pit.py
       -- [--item boots|top|wraps]
+  Body Type 3 (2026-12-01): the same on reference/game/workbench/mosh-pit-fs.blend (tools/refit_mosh_pit.py, then
+      skin_mosh_pit.py -- --body=HUM_FS --save) with --body HUM_FS, and make_lods.py ... body=HUM_FS. The wound strips touch at
+      36 pairs on her thicker arm (31 on Body Type 1).
   blender.cmd --background --python-exit-code 1 --python tools/make_lods.py -- project=mosh-pit-<boots|top|wraps> write=1
 """
 import sys
@@ -28,6 +31,7 @@ import exportlib as xl  # noqa: E402
 
 ARGS = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
 ONLY = ARGS[ARGS.index("--item") + 1] if "--item" in ARGS else None
+BODY = ARGS[ARGS.index("--body") + 1] if "--body" in ARGS else "HUM_F"
 
 # item: (project slug, its collections, [(mesh name's ending, pieces in export order), ...])
 ITEMS = {
@@ -41,9 +45,9 @@ ITEMS = {
 }
 if ONLY not in (None, *ITEMS):
     raise SystemExit(f"--item {ONLY}: items: {', '.join(ITEMS)}")
-JOINTS = {"wraps": ({"Body": 31}, {})}                           # the wound strips' contact (stage3-wraps.json)
+JOINTS = {"wraps": ({"Body": {"HUM_F": 31, "HUM_FS": 36}[BODY]}, {})}   # the wound strips' contact (stage3-wraps.json; refit-fs.json)
 
 for key, (slug, collections, meshes) in ITEMS.items():
     if ONLY in (None, key):
-        xl.export_item(ROOT / "projects" / slug, collections, meshes, body="HUM_F", material="MP_Export",
+        xl.export_item(ROOT / "projects" / slug, collections, meshes, body=BODY, material="MP_Export",
                        joints=JOINTS.get(key, ({}, {})))

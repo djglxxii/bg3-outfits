@@ -1,0 +1,11 @@
+{
+  "delivery": "container",
+  "name": "Harlequin Bag",
+  "description": "Open this bag to find the Harlequin Motley.",
+  "template_uuid": "b22f0079-3516-4b6a-9e25-901782e635d3",
+  "display_handle": "h4944da21g5be8g4a41gba42g38d1adc474f1",
+  "description_handle": "h73d93e15g15ceg4322g977bgd7b22df3c188",
+  "items": [
+    "ARM_HarlequinMotley"
+  ]
+}
