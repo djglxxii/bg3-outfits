@@ -1,0 +1,44 @@
+{
+  "shader": "CHAR_BASE_AlphaTest_2S_Dither",
+  "normal_encoding": "bg3-ag",
+  "mask_slots": [
+    "Underwear_Panties",
+    "Underwear_Panties_Tail",
+    "Private_Parts",
+    "ModestyLeaf",
+    "Underwear_Bra",
+    "Nipple Covers"
+  ],
+  "colors": {
+    "Cloth_Primary": [
+      0.8888,
+      0.6594,
+      0.1956
+    ],
+    "Cloth_Secondary": [
+      0.015,
+      0.5596,
+      0.5596
+    ],
+    "Metal_Primary": [
+      0.9103,
+      0.5097,
+      0.0652
+    ],
+    "Metal_Secondary": [
+      0.7816,
+      0.3891,
+      0.0803
+    ],
+    "Custom_1": [
+      0.0243,
+      0.8304,
+      0.7171
+    ],
+    "Custom_2": [
+      0.8467,
+      0.0819,
+      0.0178
+    ]
+  }
+}

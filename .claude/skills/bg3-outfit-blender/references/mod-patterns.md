@@ -33,6 +33,10 @@ starting choice, and record the in-game result in `docs/validation.md`.
   its UVs intact. That is how qmdrss fits 12 bodies. One shared `art/textures/BM.png` (and NM, PM,
   MSK) then serves every body. This repo's method for it is `other-bodies.md` (Derethee, Body Type 1
   to 2).
+- **A hanging panel between the legs never meets them.** Queen's Garments' Pillar loincloth is two 15 cm panels, front
+  and back, with both hips open, simulated as its own proxy: held above y 1.00, graded to free over 25 cm, spring 25,
+  no colliders of its own. A wrap that covers a thigh can use the same paint and drive, but the thigh will pass it in
+  a crouch (`docs/third-party-mod-study.md`, "A loincloth that swings: Pillar"; `cloth.md` §1).
 
 ### Model
 

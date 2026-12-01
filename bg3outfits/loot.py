@@ -4,7 +4,7 @@ import json
 import re
 import uuid
 
-from .model import SYMBOL
+from .model import SYMBOL, stats_prefix
 from .xmlio import save, node, attr, translated
 
 # Verified local Shared root: LOOT_GEN_Backpack_D_Posed_A -> movable/pickable container.
@@ -58,11 +58,11 @@ def settings(project: Path) -> dict:
 
 
 def bag_entry(m: dict) -> str:
-    return "OBJ_" + m["module"] + "_CampwearBag"
+    return "OBJ_" + stats_prefix(m["module"]) + "_CampwearBag"
 
 
 def bag_table(m: dict) -> str:
-    return "TT_" + m["module"] + "_CampwearBag"
+    return "TT_" + stats_prefix(m["module"]) + "_CampwearBag"
 
 
 def container_template(m: dict, loot: dict, icon: str | None = None):

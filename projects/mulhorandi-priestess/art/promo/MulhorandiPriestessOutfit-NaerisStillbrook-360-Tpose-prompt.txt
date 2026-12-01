@@ -1,0 +1,39 @@
+Naeris Stillbrook in the Mulhorandi Priestess Outfit: four-view T-pose sheet, 2026-12-01.
+Made through the image API (docs/screenshot-turnaround-workflow.md), with renders in place of screenshots: no in-game capture was used.
+
+Inputs, in order:
+1. reference/game/mulhorandi-priestess/naeris/turnaround/front.png (render of the Regalia and Sandals on the Body Type 1 body, game idle, placeholder head)
+2. .../turnaround/xp.png (her left side, nose facing picture left)
+3. .../turnaround/back.png
+4. .../turnaround/xm.png (her right side, nose facing picture right)
+5. projects/mulhorandi-priestess/art/promo/thumbnail-hero.png (the painted figure: her face, hair and skin, which came from her saved portrait)
+Renders: reference/game/mulhorandi-priestess/naeris/render_hero.py. Size asked and returned: 2560 x 1024. One call, $0.10.
+Her profiles, back and T-pose are the generator's reconstruction. Not evidence of fit in game.
+
+Prompt:
+
+Use case: identity-preserve / compositing. Create ONE wide landscape four-view promotional character turnaround sheet of one adult elf woman wearing the Mulhorandi Priestess Outfit, in a realistic in-game rendered finish with natural skin texture and clear material detail.
+
+Input images in order:
+1. FRONT: a plain 3D render of the outfit on the body, from the front, on black.
+2. LEFT profile, nose facing the left of the picture: the same render from her left side, the skirt's open slit nearest the camera.
+3. BACK: the same render from behind.
+4. RIGHT profile, nose facing the right of the picture: the same render from her right side, where the skirt is closed.
+5. IDENTITY: a finished painting of the character wearing the outfit. It is the authority on who she is.
+Images 1 to 4 are the authority on the outfit's construction in each direction and on her proportions; their grey bald head is a placeholder. Take her face, hair, skin and ear jewellery from image 5.
+
+The character, from image 5: an adult elf woman with warm golden-brown skin and a dusting of freckles across her nose and cheeks, dark brown eyes with green eyeshadow, full lips, long pointed ears with small silver rings and a slim teal drop earring, and pale ash-white hair braided back close to her head into a neat braided updo, off her neck. A calm, composed face. Slim build. This is one person seen from four angles, not four people.
+
+Order from left to right: FRONT, LEFT, BACK, RIGHT. Identical body proportions, hair, outfit, camera height and figure scale, with matching head height and one sole baseline. Use a true neutral T-pose: from the front and the back both arms extend straight out horizontally at shoulder height, elbows straight, palms facing the floor, legs straight and feet naturally separated. In the exact side views the arms point toward and away from the camera and are foreshortened; no extra arms or fingers. Straight-on, orthographic-style camera, no dramatic perspective.
+
+Outfit accuracy, with sides given as the wearer's own. Nothing added, nothing removed:
+- Crown: a plain hammered gold band round her head with two tall, narrow, plain gold plumes rising side by side from its front. From the side the plumes are thin blades. Her braided hair shows above and behind the band.
+- Collar: a broad necklace lying on her shoulders and upper chest: fluted gold with two rows of square stones, turquoise alternating with red carnelian, inside a gold rim. At the back it narrows to a small gold clasp at the nape, and one slim turquoise pendant hangs from the clasp down the middle of her upper back, as image 3 shows.
+- Top: two rigid rectangular breastplates of deep teal with pressed chevron grooves, joined at the centre by a short chain of small gold links, and held by one thin chain of small gold links that runs round her sides and straight across her back. The back is otherwise bare.
+- Arms: a stack of four thin gold wire rings round each upper arm and a plain broad gold cuff on each wrist. Bare hands.
+- Belt: a belt of flat round bronze discs, each with a spiral, low on her hips, all the way round; at the centre of the back the discs give way to one plain rectangular bronze clasp plaque, as image 3 shows.
+- Skirt: a straight wrap skirt to just below the knee in thin, slightly see-through pale gold linen with a fine weave, hanging from the belt. It is one cloth wrapped round her, closed across the front, her right hip and the back, and open in one slit from the belt down at her LEFT hip only, where her left leg shows. Seen from the front the slit is on the picture's right. A narrow teal cord of a brief shows at that hip.
+- Feet: flat tan leather sandals with thin gold bead straps and a toe post, and a broad plain gold band round each ankle.
+Her midriff, arms and lower legs are bare skin. No cloak, bag, weapons, armour or extra jewellery.
+
+Balanced soft neutral studio lighting, with the shadows lifted enough to read the back. One continuous quiet charcoal-grey studio backdrop with a slight gradient and a minimal floor contact shadow. Show each complete figure from the tips of the plumes to the soles, with wide spaces for the front and back arm spans, narrower spaces for the profiles and clear gutters; no overlap, nothing cropped. Small clean labels centred beneath the figures reading exactly FRONT, LEFT, BACK, RIGHT. No other text, no title, no scenery, no props, no logo, no frame, no watermark. Do not redesign the outfit or substitute another face or hairstyle.

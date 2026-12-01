@@ -27,6 +27,7 @@ from pathlib import Path
 
 from .assets import asset_uuid
 from .loot import settings as loot_settings
+from .model import stats_prefix
 from .tools import TEXCONV, run
 from .xmlio import save, node, attr, write
 
@@ -80,7 +81,7 @@ def icon_name(m: dict) -> str:
 
 
 def container_icon_name(m: dict) -> str:
-    return "Item_LOOT_" + m["module"] + "_Bag"
+    return "Item_LOOT_" + stats_prefix(m["module"]) + "_Bag"
 
 
 def icon_cells(project: Path, m: dict) -> list[tuple[str, Path]]:
@@ -267,9 +268,13 @@ def gui_metadata(gui: Path) -> ET.Element:
     return document
 
 
-def build_icon(project: Path, m: dict, src: Path, scratch: Path) -> list[str]:
-    """Write the project's icon files into src/; returns the icon names, none without icon art."""
-    cells = [(name, load_icon(source)) for name, source in icon_cells(project, m)]
+def build_icon(project: Path, m: dict, src: Path, scratch: Path, cells: list[tuple[str, Path]] | None = None,
+               colour: str | None = None) -> list[str]:
+    """Write the project's icon files into src/; returns the icon names, none without icon art.
+    A collection passes its container's cell and frame colour itself (it has no loot.json)."""
+    if cells is None:
+        cells, colour = icon_cells(project, m), loot_settings(project).get("icon_frame")
+    cells = [(name, load_icon(source)) for name, source in cells]
     if not cells:
         return []
     from PIL import Image
@@ -279,7 +284,6 @@ def build_icon(project: Path, m: dict, src: Path, scratch: Path) -> list[str]:
     work = scratch / "icons"
     work.mkdir()
     names = [name for name, _ in cells]
-    colour = loot_settings(project).get("icon_frame")
 
     def drawn(name, image, size, slot=True):
         """The icon at `size`; a container's frame goes into the slots' icons, not the tooltip's."""

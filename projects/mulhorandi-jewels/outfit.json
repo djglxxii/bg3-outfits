@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "module": "MulhorandiJewels",
+  "name": "Mulhorandi Priestess Jewels",
+  "author": "djgLXXII",
+  "description": "A broad gold collar set with turquoise and carnelian, four gold rings for each upper arm, and a pair of gold wrist cuffs.",
+  "version": [
+    1,
+    0,
+    0,
+    23
+  ],
+  "uuid": "444ed651-8aae-4c53-bba0-68a4666f83c5",
+  "template_uuid": "d012c98f-e95e-475d-9fb4-e36367c08d3d",
+  "display_handle": "h0dcb9364gc380g495dga591g5bd8ed634a1d",
+  "description_handle": "h81ffd186g7d22g4bc5gaacega79a47171c97",
+  "kind": "underwear",
+  "slot": "underwear",
+  "using": "ARM_Underwear",
+  "parent_template": "d40b567d-6b66-447e-8923-2bbd0d7aea00",
+  "rarity": "Common",
+  "value": 1,
+  "weight": 0.1,
+  "armor_class": null,
+  "icon": "Item_ARM_Leather_3",
+  "treasure_table": "TUT_Chest_Potions",
+  "bodies": [
+    "HUM_F"
+  ]
+}

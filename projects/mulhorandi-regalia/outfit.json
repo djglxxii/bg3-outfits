@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "module": "MulhorandiRegalia",
+  "name": "Mulhorandi Priestess Regalia",
+  "author": "djgLXXII",
+  "description": "A priestess's full regalia: a gold crown with two tall plumes, a broad collar of turquoise and carnelian, teal breastplates on a gold chain, arm rings and wrist cuffs, a belt of bronze discs, and a sheer linen wrap skirt.",
+  "version": [
+    1,
+    0,
+    0,
+    23
+  ],
+  "uuid": "9c83705d-5ef7-486e-bab5-6059abaaa883",
+  "template_uuid": "9f030312-a2fc-44a6-86de-e132a8d5547b",
+  "display_handle": "h92bc5152g348bg4aadg80aeg9a70e35b0825",
+  "description_handle": "h0edc4fbeg5eaag4f5ag8c62g9f76fba1a208",
+  "kind": "camp",
+  "slot": "body",
+  "using": "ARM_Camp_Body",
+  "parent_template": "f369f4fa-2da7-4693-a147-16cfaf02bca5",
+  "rarity": "Common",
+  "value": 1,
+  "weight": 1,
+  "armor_class": null,
+  "icon": "Item_ARM_Leather_3",
+  "treasure_table": "TUT_Chest_Potions",
+  "bodies": [
+    "HUM_F"
+  ]
+}

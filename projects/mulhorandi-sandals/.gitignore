@@ -1,0 +1,3 @@
+# The skin piece is the game's own feet, lifted onto the sole: rebuilt from the local extract by
+# tools/create_mulhorandi_sandals.py, tools/export_mulhorandi.py and tools/make_lods.py, not committed
+art/mesh/*.glb

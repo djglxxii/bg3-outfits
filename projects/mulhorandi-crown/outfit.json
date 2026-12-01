@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "module": "MulhorandiCrown",
+  "name": "Mulhorandi Priestess Crown",
+  "author": "djgLXXII",
+  "description": "A gold band with two tall plumes of beaten gold.",
+  "version": [
+    1,
+    0,
+    0,
+    23
+  ],
+  "uuid": "46dfffcb-51e6-4d42-82a3-eba064f3f125",
+  "template_uuid": "60d1ca56-c94d-43ba-a00c-e4b97cca342a",
+  "display_handle": "h3139ed7cg4b0bg45a7g8087gd9ed93ea67a7",
+  "description_handle": "ha016da26ge7b0g4ec6g95ebga535aac42c7a",
+  "kind": "underwear",
+  "slot": "underwear",
+  "using": "ARM_Underwear",
+  "parent_template": "d40b567d-6b66-447e-8923-2bbd0d7aea00",
+  "rarity": "Common",
+  "value": 1,
+  "weight": 0.1,
+  "armor_class": null,
+  "icon": "Item_ARM_Leather_3",
+  "treasure_table": "TUT_Chest_Potions",
+  "bodies": [
+    "HUM_F"
+  ]
+}

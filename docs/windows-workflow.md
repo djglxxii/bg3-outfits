@@ -171,15 +171,22 @@ Use a bundle for a multi-item outfit. The split deployment above is historical.
 A collection mod gathers whole outfits: a project-root `collection.json` with `module`, `name`, `author`,
 `description`, `uuid`, `version`, a `bundles` list of sibling outfit bundle slugs, and a `container`
 (`name`, `description`, `template_uuid`, `display_handle`, `description_handle`).
-`python outfit.py build outfit-collection` builds every member item and merges them as a bundle does. The
+`python outfit.py build outfit-pack` builds every member item and merges them as a bundle does. The
 Tutorial Chest gets only the collection's container. That container holds each outfit's bag, or a loose item
 where an outfit delivers one directly, and each bag still holds its pieces. Members keep their stats names,
 template UUIDs, bag templates and localization handles, so an item from the collection is the same item as the
 one from the outfit's own mod (user's decision, 2026-11-29). A project has a `bundle.json` or a
 `collection.json`, never both. Two bundles can't share an item project, and a collection can't list another
-collection. The container uses the vanilla backpack's model and icon. At each outfit release, add the new
-bundle's slug to `bundles`, raise the collection's version and build it. List only outfits that have passed
-in game.
+collection. The container takes the one PNG in the collection's `art/container-icon/` as its icon, framed
+in `container.icon_frame` (a `#RRGGBB`); without one it keeps the vanilla backpack's. Its model is always the
+backpack's. An optional `bodies` map (`{"dorothy-outfit": ["HUM_F"]}`) builds a member for those bodies only,
+when the collection should ship fewer fits than the outfit's own projects hold (the Outfit Pack carries
+Derethee for Body Type 1 only, as it was released). Other bodies then wear the parent's visuals. A Toolkit
+sync never deletes, so after narrowing a member's bodies, move the `EXTRA` files the sync lists out of the
+workspace before Publish Local. At each outfit release, add the new bundle's slug to `bundles`, raise the
+collection's version and build it. List only outfits that have passed in game. An update to a member
+outfit needs the same: raise the collection's version, build, sync its Toolkit project and Publish Local. The
+collection's source hash covers its members, so its `build.json` goes stale as soon as a member changes.
 
 To rename a mod, change `module` (the pak, `Mods/` and `Public/` folder name) and
 `name`, and keep `uuid`. Deploy finds the profile entry with the same UUID under
@@ -392,6 +399,12 @@ tails have none, and the game simulates the drawn mesh with its own defaults. Th
     and written 65535. The builder repeats 25,106 of 25,114 rows of 29 Toolkit-made tables.
 - Not supported: distance versions of a cloth mesh (vanilla has them: Robe_D's `ClothProxyMapping` has a `MapKey` per
   proxy with a `MapValue` for each LOD), or several drawn meshes on one proxy.
+- Wind: `"AtmosphericWindEnabled": true` in `art/cloth.json` lets the area's wind move the cloth. It works in game
+  (Mulhorandi Priestess 1.0.0.22-1.0.0.24, the user: "very slight and looks natural"); 239 of the game's 7,997 sets
+  have it on. The cloth's own wind fields and `OverrideAtmosphericWind` are 0 or off in every vanilla set and their
+  effect isn't known.
+- A close skirt inside the body's colliders works on a graded proxy at `AnimDriveSpringForce` 25 (Mulhorandi Priestess;
+  the skill's `references/cloth.md` §1 and §7 for what it costs).
 
 **Cloth colliders** (read from the local game's character banks on 2026-11-19;
 tested in game with Dorothy since 1.0.0.10). A `ClothColliderBank` resource lists `Spheres`, each on a
@@ -577,7 +590,9 @@ other items to act on, such as G = 20 under the boot line for footwear's `Pants`
 refuses it if the converted mesh has no COLOR_0. In game, the codes didn't hide
 anything with the builder's shaders. Vanilla uses VertCut shaders for this, and the
 builder offers none. `shader` is `CHAR_BASE` (default), `CHAR_BASE_AlphaTest` or
-`CHAR_BASE_AlphaTest_2S` (two-sided cut-out, for fur and fringe). The build checks that a
+`CHAR_BASE_AlphaTest_2S` (two-sided cut-out, for fur and fringe) or `CHAR_BASE_AlphaTest_2S_Dither`
+(sheer cloth: the same four maps, see-through graded by the BM's alpha; vanilla wears it on `HUM_F_CLT_Shirt_F`,
+`Shirt_H` and `Apron_A`, and alpha 0.75 is the Mulhorandi skirt's, picked in game). The build checks that a
 cut-out shader's BM alpha has both see-through and solid areas, with colour filled in
 beneath the see-through parts; see
 [see-through materials](outfit-art-workflow.md#see-through-materials-fur-fringe-feathers). `bg3-ag` uses BC3_UNORM with normal X in alpha and Y in green;
@@ -856,6 +871,13 @@ nor public. Under your mods, edit it:
     local pak out of the Mods folder first: the download arrives under another file
     name, and two paks of one module must never load together.
 13. Commit the listing, its HTML and the release record.
+
+### Release on Nexus Mods
+
+Only the Outfit Pack (`projects/outfit-pack`) goes to Nexus Mods; the single outfits stay on mod.io only (the user,
+2026-12-01). Besides the thumbnail, a Nexus page takes a wide header banner: **1300 × 372 px** (the user, 2026-12-01).
+Keep the banner's art generic, like the pack's thumbnail and wardrobe icon, so new outfits never make it out of date.
+Save it in `projects/outfit-pack/art/nexus/`, strip its metadata, and check it at half size.
 
 ### Vanilla references
 

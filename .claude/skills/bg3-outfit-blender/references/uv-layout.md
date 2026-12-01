@@ -333,3 +333,14 @@ Lettering or a badge on an item whose maps are approved can go in without touchi
   (0 or 1 cell from run to run on an unrotated pack); it now ignores centres within 0.001 px of an edge.
 - `render_dorothy_review.py` writes its panels next to the sheet; they are now named after the sheet,
   because parallel runs into one folder overwrote each other's "front" panels.
+- **UVs can come from the way a piece was built.** When a script builds every piece from numbers, it can write one
+  (island, u, v) per vertex as it goes and lay each island in its rectangle; the maps are then painted per island in
+  metres, with no unwrap and no bake (`set_uv` and `ISL` in `tools/mulhorandi_lib.py`, `tools/texture_mulhorandi.py`;
+  passed in game). Three traps:
+  - A face laid as a line in UV (a plate's edge, a box's side) has no tangent, and for an item with cloth Divine
+    refuses to read the GR2 back. Give it a sliver of area. UVs are stored as half floats: a 3e-4 nudge vanished, 6e-4
+    passed.
+  - A ring of vertices at radius 0 makes zero-area faces with the same result; use one middle vertex and a fan.
+  - A closed ring's last face runs past u 1.
+- Leave a free block for the maker's badge (700 × 300 texels at 10 a mm). Making room later moved a skirt's strip and
+  cost it 13% of its texels down its height.

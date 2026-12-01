@@ -1,0 +1,231 @@
+{
+ "body": "HUM_F",
+ "settings": {
+  "levels": [
+   {
+    "from": 6,
+    "tolerance_mm": 0.75
+   },
+   {
+    "from": 12,
+    "tolerance_mm": 1.75
+   },
+   {
+    "from": 25,
+    "tolerance_mm": 3
+   }
+  ],
+  "unseen_border_mm": 8
+ },
+ "close_up": {
+  "HUM_F_ARM_MulhorandiCrownJewels_Body": 35732
+ },
+ "seen": {
+  "HUM_F_ARM_MulhorandiCrownJewels_Body": 34785
+ },
+ "kept": {
+  "HUM_F_ARM_MulhorandiCrownJewels_Body": 35732
+ },
+ "levels": [
+  {
+   "from": 6,
+   "tolerance_mm": 0.75,
+   "meshes": {
+    "HUM_F_ARM_MulhorandiCrownJewels_Body": {
+     "triangles": 12988,
+     "vertices": 12446,
+     "surface_mm": [
+      0.02,
+      0.39,
+      1.14
+     ],
+     "texture_mm": [
+      0.07,
+      0.57,
+      1.06
+     ],
+     "posed_mm": {
+      "walk-a": [
+       0.39,
+       1.14
+      ],
+      "walk-b": [
+       0.39,
+       1.14
+      ],
+      "sprint-a": [
+       0.39,
+       1.14
+      ],
+      "sprint-b": [
+       0.39,
+       1.14
+      ]
+     },
+     "pixels_99": 0.26,
+     "bones": 16
+    }
+   },
+   "triangles": 12988,
+   "come_through": {
+    "rest": 0,
+    "walk-a": 0,
+    "walk-b": 0,
+    "sprint-a": 0,
+    "sprint-b": 0
+   },
+   "skin_crossings": {
+    "rest": 2,
+    "walk-a": 13,
+    "walk-b": 10,
+    "sprint-a": 19,
+    "sprint-b": 14
+   },
+   "skin_crossings_close_up_mesh": {
+    "rest": 2,
+    "walk-a": 10,
+    "walk-b": 8,
+    "sprint-a": 28,
+    "sprint-b": 26
+   }
+  },
+  {
+   "from": 12,
+   "tolerance_mm": 1.75,
+   "meshes": {
+    "HUM_F_ARM_MulhorandiCrownJewels_Body": {
+     "triangles": 8626,
+     "vertices": 10159,
+     "surface_mm": [
+      0.16,
+      1.0,
+      1.44
+     ],
+     "texture_mm": [
+      0.17,
+      1.35,
+      2.25
+     ],
+     "posed_mm": {
+      "walk-a": [
+       1.0,
+       1.43
+      ],
+      "walk-b": [
+       1.0,
+       1.43
+      ],
+      "sprint-a": [
+       1.0,
+       1.42
+      ],
+      "sprint-b": [
+       1.0,
+       1.43
+      ]
+     },
+     "pixels_99": 0.34,
+     "bones": 16
+    }
+   },
+   "triangles": 8626,
+   "come_through": {
+    "rest": 0,
+    "walk-a": 0,
+    "walk-b": 0,
+    "sprint-a": 0,
+    "sprint-b": 0
+   },
+   "skin_crossings": {
+    "rest": 10,
+    "walk-a": 25,
+    "walk-b": 22,
+    "sprint-a": 33,
+    "sprint-b": 26
+   },
+   "skin_crossings_close_up_mesh": {
+    "rest": 2,
+    "walk-a": 10,
+    "walk-b": 8,
+    "sprint-a": 28,
+    "sprint-b": 26
+   }
+  },
+  {
+   "from": 25,
+   "tolerance_mm": 3,
+   "meshes": {
+    "HUM_F_ARM_MulhorandiCrownJewels_Body": {
+     "triangles": 7246,
+     "vertices": 9445,
+     "surface_mm": [
+      0.26,
+      1.64,
+      2.41
+     ],
+     "texture_mm": [
+      0.25,
+      1.54,
+      2.39
+     ],
+     "posed_mm": {
+      "walk-a": [
+       1.66,
+       2.58
+      ],
+      "walk-b": [
+       1.65,
+       2.6
+      ],
+      "sprint-a": [
+       1.66,
+       2.43
+      ],
+      "sprint-b": [
+       1.67,
+       2.43
+      ]
+     },
+     "pixels_99": 0.26,
+     "bones": 16
+    }
+   },
+   "triangles": 7246,
+   "come_through": {
+    "rest": 2,
+    "walk-a": 2,
+    "walk-b": 2,
+    "sprint-a": 2,
+    "sprint-b": 2
+   },
+   "skin_crossings": {
+    "rest": 35,
+    "walk-a": 41,
+    "walk-b": 38,
+    "sprint-a": 48,
+    "sprint-b": 46
+   },
+   "skin_crossings_close_up_mesh": {
+    "rest": 2,
+    "walk-a": 10,
+    "walk-b": 8,
+    "sprint-a": 28,
+    "sprint-b": 26
+   }
+  }
+ ],
+ "skin_crossings_close_up": {
+  "rest": 0,
+  "walk-a": 0,
+  "walk-b": 0,
+  "sprint-a": 0,
+  "sprint-b": 0
+ },
+ "patch_spots": {
+  "rest": 13966,
+  "walk-a": 13962,
+  "walk-b": 13961,
+  "sprint-a": 13961,
+  "sprint-b": 13962
+ }
+}

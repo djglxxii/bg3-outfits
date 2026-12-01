@@ -481,3 +481,11 @@ Script convention: `tools/texture_<outfit>_<item>.py -- [--rebake]`. It never sa
   collar's stitching came out as 27 lines, each with its own phase, and differed side to side; dropped.
 - **A region split by weights follows the rig, not the garment.** A sleeve told from the body by arm weights ended a
   colour at a vertical edge down the side. Use a level, a seam or the pattern piece; check it against the armhole.
+- **A dye's map tone must be at least as bright as its target colour,** or the solved default clips at 1 (a linen at
+  .62 had to go to .85).
+- **Sheer cloth is `CHAR_BASE_AlphaTest_2S_Dither`, graded by the BM's alpha.** It reads as see-through in game (the
+  underwear "slightly visible" through it), and blended glass can't be cloth. Put several alphas on one test skirt as
+  bands and let the user pick: of 0.30–0.90 in five bands, 0.75 (`docs/windows-workflow.md`, "Paint textures"). In a
+  Blender preview link the albedo's alpha straight to the shader, not the 0.5 cut.
+- `check_cutout` wants a visible share of clear texels: a 32 px clear block at 2048 reads as 0.0% and is refused; 140 px
+  passes.

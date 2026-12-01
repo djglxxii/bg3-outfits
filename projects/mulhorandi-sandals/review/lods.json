@@ -1,0 +1,339 @@
+{
+ "body": "HUM_F",
+ "settings": {
+  "levels": [
+   {
+    "from": 6,
+    "tolerance_mm": 0.75
+   },
+   {
+    "from": 12,
+    "tolerance_mm": 1.75
+   },
+   {
+    "from": 25,
+    "tolerance_mm": 3
+   }
+  ],
+  "unseen_border_mm": 8,
+  "keep": [
+   "Skin"
+  ]
+ },
+ "close_up": {
+  "HUM_F_ARM_MulhorandiSandals_Body": 43328,
+  "HUM_F_ARM_MulhorandiSandals_Skin": 10886
+ },
+ "seen": {
+  "HUM_F_ARM_MulhorandiSandals_Body": 32306,
+  "HUM_F_ARM_MulhorandiSandals_Skin": 10886
+ },
+ "kept": {
+  "HUM_F_ARM_MulhorandiSandals_Body": 42957,
+  "HUM_F_ARM_MulhorandiSandals_Skin": 10886
+ },
+ "levels": [
+  {
+   "from": 6,
+   "tolerance_mm": 0.75,
+   "meshes": {
+    "HUM_F_ARM_MulhorandiSandals_Body": {
+     "triangles": 22605,
+     "vertices": 16665,
+     "surface_mm": [
+      0.04,
+      0.25,
+      0.38
+     ],
+     "texture_mm": [
+      0.09,
+      0.26,
+      0.35
+     ],
+     "posed_mm": {
+      "walk-a": [
+       0.25,
+       0.38
+      ],
+      "walk-b": [
+       0.25,
+       0.38
+      ],
+      "sprint-a": [
+       0.25,
+       0.38
+      ],
+      "sprint-b": [
+       0.25,
+       0.38
+      ]
+     },
+     "pixels_99": 0.17,
+     "bones": 6
+    },
+    "HUM_F_ARM_MulhorandiSandals_Skin": {
+     "triangles": 10886,
+     "vertices": 5772,
+     "surface_mm": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "texture_mm": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "posed_mm": {
+      "walk-a": [
+       0.0,
+       0.0
+      ],
+      "walk-b": [
+       0.0,
+       0.0
+      ],
+      "sprint-a": [
+       0.0,
+       0.0
+      ],
+      "sprint-b": [
+       0.0,
+       0.0
+      ]
+     },
+     "pixels_99": 0.0,
+     "bones": 6
+    }
+   },
+   "triangles": 33491,
+   "come_through": {
+    "rest": 13,
+    "walk-a": 13,
+    "walk-b": 12,
+    "sprint-a": 10,
+    "sprint-b": 8
+   },
+   "skin_crossings": {
+    "rest": 653,
+    "walk-a": 653,
+    "walk-b": 650,
+    "sprint-a": 688,
+    "sprint-b": 531
+   },
+   "skin_crossings_close_up_mesh": {
+    "rest": 970,
+    "walk-a": 963,
+    "walk-b": 954,
+    "sprint-a": 918,
+    "sprint-b": 784
+   }
+  },
+  {
+   "from": 12,
+   "tolerance_mm": 1.75,
+   "meshes": {
+    "HUM_F_ARM_MulhorandiSandals_Body": {
+     "triangles": 15346,
+     "vertices": 12712,
+     "surface_mm": [
+      0.12,
+      0.68,
+      1.53
+     ],
+     "texture_mm": [
+      0.18,
+      0.57,
+      0.71
+     ],
+     "posed_mm": {
+      "walk-a": [
+       0.68,
+       1.52
+      ],
+      "walk-b": [
+       0.68,
+       1.52
+      ],
+      "sprint-a": [
+       0.78,
+       4.5
+      ],
+      "sprint-b": [
+       0.71,
+       2.66
+      ]
+     },
+     "pixels_99": 0.23,
+     "bones": 6
+    },
+    "HUM_F_ARM_MulhorandiSandals_Skin": {
+     "triangles": 10886,
+     "vertices": 5772,
+     "surface_mm": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "texture_mm": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "posed_mm": {
+      "walk-a": [
+       0.0,
+       0.0
+      ],
+      "walk-b": [
+       0.0,
+       0.0
+      ],
+      "sprint-a": [
+       0.0,
+       0.0
+      ],
+      "sprint-b": [
+       0.0,
+       0.0
+      ]
+     },
+     "pixels_99": 0.0,
+     "bones": 6
+    }
+   },
+   "triangles": 26232,
+   "come_through": {
+    "rest": 24,
+    "walk-a": 26,
+    "walk-b": 33,
+    "sprint-a": 338,
+    "sprint-b": 235
+   },
+   "skin_crossings": {
+    "rest": 471,
+    "walk-a": 497,
+    "walk-b": 532,
+    "sprint-a": 526,
+    "sprint-b": 413
+   },
+   "skin_crossings_close_up_mesh": {
+    "rest": 970,
+    "walk-a": 963,
+    "walk-b": 954,
+    "sprint-a": 918,
+    "sprint-b": 784
+   }
+  },
+  {
+   "from": 25,
+   "tolerance_mm": 3,
+   "meshes": {
+    "HUM_F_ARM_MulhorandiSandals_Body": {
+     "triangles": 10704,
+     "vertices": 10201,
+     "surface_mm": [
+      0.28,
+      1.27,
+      1.66
+     ],
+     "texture_mm": [
+      0.25,
+      0.74,
+      1.18
+     ],
+     "posed_mm": {
+      "walk-a": [
+       1.26,
+       1.68
+      ],
+      "walk-b": [
+       1.26,
+       1.68
+      ],
+      "sprint-a": [
+       1.3,
+       4.5
+      ],
+      "sprint-b": [
+       1.28,
+       2.66
+      ]
+     },
+     "pixels_99": 0.2,
+     "bones": 6
+    },
+    "HUM_F_ARM_MulhorandiSandals_Skin": {
+     "triangles": 10886,
+     "vertices": 5772,
+     "surface_mm": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "texture_mm": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "posed_mm": {
+      "walk-a": [
+       0.0,
+       0.0
+      ],
+      "walk-b": [
+       0.0,
+       0.0
+      ],
+      "sprint-a": [
+       0.0,
+       0.0
+      ],
+      "sprint-b": [
+       0.0,
+       0.0
+      ]
+     },
+     "pixels_99": 0.0,
+     "bones": 6
+    }
+   },
+   "triangles": 21590,
+   "come_through": {
+    "rest": 242,
+    "walk-a": 295,
+    "walk-b": 312,
+    "sprint-a": 564,
+    "sprint-b": 489
+   },
+   "skin_crossings": {
+    "rest": 435,
+    "walk-a": 424,
+    "walk-b": 431,
+    "sprint-a": 381,
+    "sprint-b": 353
+   },
+   "skin_crossings_close_up_mesh": {
+    "rest": 970,
+    "walk-a": 963,
+    "walk-b": 954,
+    "sprint-a": 918,
+    "sprint-b": 784
+   }
+  }
+ ],
+ "skin_crossings_close_up": {
+  "rest": 968,
+  "walk-a": 958,
+  "walk-b": 947,
+  "sprint-a": 916,
+  "sprint-b": 782
+ },
+ "patch_spots": {
+  "rest": 29794,
+  "walk-a": 29778,
+  "walk-b": 29698,
+  "sprint-a": 29672,
+  "sprint-b": 29717
+ }
+}

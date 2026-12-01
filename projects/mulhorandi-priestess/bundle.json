@@ -1,0 +1,21 @@
+{
+  "module": "MulhorandiPriestessOutfit_0b8ffa67-7bb1-cbf6-e8da-76b9d4456462",
+  "name": "Mulhorandi Priestess Outfit",
+  "author": "djgLXXII",
+  "description": "Priestess regalia: a plumed gold crown, a turquoise and carnelian collar, teal breastplates, a sheer wrap skirt, arm rings, cuffs and beaded sandals. For Body Type 1 (humans, elves, half-elves, drow and tieflings). In a casket in the Tutorial Chest.",
+  "uuid": "0b8ffa67-7bb1-cbf6-e8da-76b9d4456462",
+  "version": [
+    1,
+    0,
+    0,
+    23
+  ],
+  "projects": [
+    "mulhorandi-regalia",
+    "mulhorandi-wrap",
+    "mulhorandi-jewels",
+    "mulhorandi-crown",
+    "mulhorandi-crown-jewels",
+    "mulhorandi-sandals"
+  ]
+}

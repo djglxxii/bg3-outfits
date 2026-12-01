@@ -551,6 +551,21 @@ That band covers shading changes from fingertip to palm size, the size of the bl
 - Evidence: `projects/aerobics/review/belly-vs-mods.png`. The top row is mesh normals only, under one light. The
   bottom row is the wireframe.
 
+## A loincloth that swings: Pillar (Queen's Garments)
+
+The user named the Pillar Bikini as the nearest example for the Mulhorandi Priestess wrap skirt: note how it moves, do
+not copy it. `HUM_F_Queen_Lingerie_Pillar_Body_Queen` [measured with `tools/dump_gr2.ps1`, 2026-11-30]:
+- Two hanging panels, front and back, each 15 cm wide (x ±0.075), from y 1.10 to 0.48. Both hips are open, so the legs
+  pass either side of the cloth and never push it.
+- The cloth (`Body.Skirt.Fabric`, 4,220 triangles) is its own proxy: the proxy mesh is the same mesh.
+- Paint: held (0) above y 1.00, graded 0 to 1 over about 25 cm, free below; 882 of 2,286 vertices lie between.
+- The belt is a separate rigid mesh; a brief is worn under the cloth.
+- Cloth values: `AnimDriveSpringForce` 25, damping force 0, `Damping` 0.02, stretch limit 1.2, compression 0.8, no wind,
+  no self collision, no collider set of its own. Material `CHAR_BASE_AlphaTest`.
+- What it gave us: the paint and the drive carried over to a skirt that wraps a thigh, and passed in game. What did
+  not carry over: Pillar's strip is too narrow to show the thigh passing it in a crouch; a wrap does show it.
+- Evidence: `reference/game/mods-lsx/eqlngerie/` and the GR2 in `reference/game/mods/eqlngerie` (ignored).
+
 ## What this means for the builder
 
 Already the same as these mods:

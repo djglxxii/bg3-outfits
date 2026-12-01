@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "module": "MulhorandiWrap",
+  "name": "Mulhorandi Priestess Wrap",
+  "author": "djgLXXII",
+  "description": "Teal breastplates joined by a gold chain, a belt of bronze spiral discs, and a sheer linen wrap skirt open at one hip.",
+  "version": [
+    1,
+    0,
+    0,
+    23
+  ],
+  "uuid": "af7452a7-45dd-472f-8208-e06534e49d51",
+  "template_uuid": "c45e0980-5164-4ade-8581-fee0ab10da52",
+  "display_handle": "h9caa3abfg9716g44acgb788g6dbce2c438ea",
+  "description_handle": "h6d3ac255gebd6g42bfg83b1g2a0dc58be22f",
+  "kind": "camp",
+  "slot": "body",
+  "using": "ARM_Camp_Body",
+  "parent_template": "f369f4fa-2da7-4693-a147-16cfaf02bca5",
+  "rarity": "Common",
+  "value": 1,
+  "weight": 1,
+  "armor_class": null,
+  "icon": "Item_ARM_Leather_3",
+  "treasure_table": "TUT_Chest_Potions",
+  "bodies": [
+    "HUM_F"
+  ]
+}

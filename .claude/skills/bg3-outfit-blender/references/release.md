@@ -157,6 +157,21 @@ brief: what to deliver, what to attach, a shared prompt, and the checks after ge
   tagline, painting, items, leader dot, glow and gem colours; `projects/hello-owlie/thumbnail.json`).
 - **What a screenshot hides, the painting invents.** The game's button prompts covered the boot soles and both
   candidates painted a tread the model lacks. Ask for the feet clear of the prompts, or describe the hidden part.
+- **Icon previews from the game maps.** An outfit whose maps are written straight as BM/NM/PM/MSK has no stage-6
+  previews for `scripts/iconref.py`. Make them from the maps: tone times the default dye of the channel MSK names, the
+  normal unpacked from `bg3-ag` (`previews` in `tools/render_mulhorandi_icon_refs.py`).
+- **A whole outfit in the A-pose spreads its arm pieces far out:** lower the arms 35° [mine] for the reference. A
+  jewellery set stands in a row, each piece turned upright. Six such icons were kept as painted and "look good in game".
+- **A save character on the cover without rebuilding her head.** Two pictures in one paint pass: a render of the outfit
+  on the fitted body in the game's idle with a placeholder head, and the character's saved portrait enlarged to 1024 px
+  (read from a copy of the save; find components by name, their indexes differ between saves). The first candidate was
+  usable. The user: "these thumbnails don't have to be accurate." The full reconstruction is the `bg3-character-render`
+  skill (`projects/mulhorandi-priestess/thumbnail-brief.md`, `reference/game/mulhorandi-priestess/naeris/`).
+- **A turnaround from renders alone.** Four renders of the dressed body (front, both sides, back) plus the painted cover
+  figure as the identity picture gave a clean four-view sheet in one call at 2560 × 1024. Look at which way each side
+  render faces before labelling it (`docs/screenshot-turnaround-workflow.md`).
+- **Combination items on a three-panel cover:** show the three items that between them hold every piece. Break long
+  item names in the label, and write the spec with `json.dumps`.
 
 ## 2. Player-facing text
 

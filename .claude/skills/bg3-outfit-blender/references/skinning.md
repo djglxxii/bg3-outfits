@@ -173,6 +173,17 @@ vertex-by-vertex comparison passed the broken meshes. Read the GR2 with LSLib: `
 and `UserMeshProperties.Flags` (16 is skinned, 40 is Larian's rigid monocle, 0 is neither). How to read it:
 `tools/dump_gr2.ps1` and `docs/windows-workflow.md`, "Build, inspect and deploy" ("Read a GR2 as stored").
 
+**A rigid band beside a joint takes the bone above the joint only, and real clearance.** A wrist cuff with a quarter of
+`Wrist_*` cut 4–5 mm into the wrist at any 40° bend; on the forearm's bone alone, 0 in every pose. 0.5 mm off the
+wrist's outline cut in in the idle; 3.5 mm, 18 mm above the joint, passed in game (Mulhorandi 1.0.0.3). Ankle bands
+the same.
+
+**A broad collar takes the skin's own weights, shoulders and neck included.** Weighted to the chest and shoulder blades
+alone, or half to one shared set, the body came 27 mm through it with the arms raised (2,448 of 6,024 vertices in
+`CMBT_Skill_JumpFlight_01_Ascend`); on the skin's weights, 4 mm off, the worst is 3.5 mm on 96 vertices and it passed
+in game. Turning `Shoulder_*` 90° by hand showed 0 on the failing collar: the shoulder blades lift with the arms only in
+the game's own moves (`tools/check_mulhorandi_jewels_poses.py`; `accessories.md` §10).
+
 ## The fit to a bending surface
 
 Copying a surface's weights at the nearest point is not enough for a part that lies on it: linear

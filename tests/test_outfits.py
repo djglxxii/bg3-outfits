@@ -787,6 +787,61 @@ class OutfitTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             load_bundle(collection)
 
+    def test_collection_container_takes_its_own_framed_icon(self):
+        collection, data, _, _ = self.collection_fixture()
+        data["container"]["icon_frame"] = "#CE84A2"
+        (collection / "collection.json").write_text(json.dumps(data))
+        with self.assertRaisesRegex(ValueError, "no icon"):
+            assemble(collection, load_bundle(collection), DEP)
+        before = source_hash(collection)
+        icon_png(collection / "art/container-icon/Wardrobe.png")
+        self.assertNotEqual(before, source_hash(collection))
+        m = load_bundle(collection)
+        with patch("bg3outfits.icons.write_dds", side_effect=fake_dds):
+            src = assemble(collection, m, DEP)
+        name = "Item_LOOT_Everything_Bag"
+        expected = icon_files(m, names=[name])
+        self.assertLessEqual(expected, staged(src))
+        self.assertLessEqual(expected, required_bundle_paths(collection, m))
+        box = src / f'Public/Everything/RootTemplates/{data["container"]["template_uuid"]}.lsx'
+        self.assertEqual(attributes(ET.parse(box).find(".//node[@id='GameObjects']"))["Icon"], name)
+        keys = {attributes(o)["MapKey"] for o in ET.parse(src / "Mods/Everything/GUI/metadata.lsx").iter("node")
+                if o.get("id") == "Object"}
+        self.assertIn(f"Assets/Tooltips/ItemIcons/{name}.png", keys)
+        data["container"]["icon_frame"] = "pink"
+        (collection / "collection.json").write_text(json.dumps(data))
+        with self.assertRaisesRegex(ValueError, "icon_frame"):
+            load_bundle(collection)
+
+    def test_collection_in_a_toolkit_folder_keeps_the_uuid_out_of_stats_names(self):
+        collection, data, _, _ = self.collection_fixture()
+        data["module"] = "Everything_" + data["uuid"]
+        (collection / "collection.json").write_text(json.dumps(data))
+        m = load_bundle(collection)
+        src = assemble(collection, m, DEP)
+        objects = (src / f'Public/{m["module"]}/Stats/Generated/Data/Object.txt').read_text()
+        self.assertIn('new entry "OBJ_Everything_CampwearBag"', objects)
+        treasure = (src / f'Public/{m["module"]}/Stats/Generated/TreasureTable.txt').read_text()
+        self.assertIn('new treasuretable "TT_Everything_CampwearBag"', treasure)
+        self.assertNotIn(data["uuid"], objects + treasure)
+
+    def test_collection_can_ship_fewer_bodies_of_a_member(self):
+        from bg3outfits.build import only_bodies
+        collection, data, first, _ = self.collection_fixture()
+        for bodies in ({"nobody": ["HUM_F"]}, {"coat": []}, {"coat": ["XYZ"]}, {"coat": ["HUM_F", "HUM_F"]}, ["HUM_F"]):
+            (collection / "collection.json").write_text(json.dumps(dict(data, bodies=bodies)))
+            with self.subTest(bodies=bodies), self.assertRaises(ValueError):
+                load_bundle(collection)
+        (collection / "collection.json").write_text(json.dumps(dict(data, bodies={"coat": ["HUM_F"]})))
+        self.assertEqual(load_bundle(collection)["bodies"], {"coat": ["HUM_F"]})
+        m = dict(self.manifest, bodies=["HUM_F", "HUM_FS", "GNO_F"])
+        found = {b: Path(f"{b}.glb") for b in ("HUM_F", "HUM_FS", "GNO_F")}
+        cut, kept = only_bodies(m, found, ["HUM_F"])
+        self.assertEqual((cut["bodies"], list(kept)), (["HUM_F"], ["HUM_F"]))
+        self.assertEqual(m["bodies"], ["HUM_F", "HUM_FS", "GNO_F"])          # the member's own manifest is untouched
+        with self.assertRaisesRegex(ValueError, "DWR_F"):
+            only_bodies(m, found, ["DWR_F"])
+
     def test_collection_hash_follows_its_manifest_and_members(self):
         collection, data, first, _ = self.collection_fixture()
         before = source_hash(collection)

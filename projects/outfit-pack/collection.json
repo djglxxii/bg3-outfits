@@ -1,0 +1,41 @@
+{
+  "module": "OutfitPack_d75db774-a05e-0415-ab40-570968b1eae2",
+  "name": "djgLXXII Outfit Pack",
+  "author": "djgLXXII",
+  "description": "Every djgLXXII outfit in one mod: Derethee, Aerobics Instructor, Y2K Street, Sock Hop, Mosh Pit, Hello Owlie and Mulhorandi Priestess. A wardrobe in the Tutorial Chest holds each outfit in its own bag.",
+  "uuid": "d75db774-a05e-0415-ab40-570968b1eae2",
+  "version": [
+    1,
+    0,
+    0,
+    7
+  ],
+  "bundles": [
+    "dorothy",
+    "aerobics",
+    "y2k",
+    "sock-hop",
+    "mosh-pit",
+    "hello-owlie",
+    "mulhorandi-priestess"
+  ],
+  "container": {
+    "name": "djgLXXII Wardrobe",
+    "description": "Open this wardrobe to find every djgLXXII outfit, each in its own bag.",
+    "template_uuid": "efb8c278-dbaa-4e97-b002-429f9075c3ec",
+    "display_handle": "h0eb7055dgc1eag4d7dg8bc0gdff6d89a16d2",
+    "description_handle": "hed7eee93g69a3g43fcgb23cg474009e56b0e",
+    "icon_frame": "#CE84A2"
+  },
+  "bodies": {
+    "dorothy-outfit": [
+      "HUM_F"
+    ],
+    "dorothy-boots": [
+      "HUM_F"
+    ],
+    "dorothy-red-boots": [
+      "HUM_F"
+    ]
+  }
+}

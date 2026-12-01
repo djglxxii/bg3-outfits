@@ -1,0 +1,16 @@
+{
+  "module": "MulhorandiPriestessTest",
+  "name": "Mulhorandi Priestess skirt test",
+  "author": "djgLXXII",
+  "description": "Test items. Three rough wrap skirts to compare how the cloth moves and how it looks see-through.",
+  "uuid": "b7bb7dfd-ef52-4240-9a1f-3d459aff7ecc",
+  "version": [
+    1,
+    0,
+    0,
+    7
+  ],
+  "projects": [
+    "mulhorandi-test-c"
+  ]
+}

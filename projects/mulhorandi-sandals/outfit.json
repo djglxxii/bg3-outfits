@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "module": "MulhorandiSandals",
+  "name": "Mulhorandi Priestess Sandals",
+  "author": "djgLXXII",
+  "description": "Flat leather sandals strung with gold beads, each with a broad gold ankle band.",
+  "version": [
+    1,
+    0,
+    0,
+    23
+  ],
+  "uuid": "ce3dded7-f621-40e4-80f1-5b7f808e2419",
+  "template_uuid": "74de43d1-07fa-44a2-be77-eccd82c5f613",
+  "display_handle": "he71523d8gcbceg4065gb026gf18b027d4742",
+  "description_handle": "h90c206f7g2e8cg47ccgbdceg95379f2bff26",
+  "kind": "camp-boots",
+  "slot": "boots",
+  "using": "ARM_Camp_Shoes",
+  "parent_template": "6bb7a595-7646-48a9-9c44-d39f16c1c5cb",
+  "rarity": "Common",
+  "value": 1,
+  "weight": 1,
+  "armor_class": null,
+  "icon": "Item_ARM_Leather_3",
+  "treasure_table": "TUT_Chest_Potions",
+  "bodies": [
+    "HUM_F"
+  ]
+}

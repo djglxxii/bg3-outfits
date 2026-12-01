@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "module": "MulhorandiTestC",
+  "name": "Skirt test C7: band 4 all over, brief covers when nude",
+  "author": "djgLXXII",
+  "description": "Test item. A rough wrap skirt, to compare.",
+  "version": [
+    1,
+    0,
+    0,
+    7
+  ],
+  "uuid": "d9336118-bcb7-4356-92cf-59b23b159806",
+  "template_uuid": "e2ce1bb3-52f4-49df-9a17-2c039d47cb2a",
+  "display_handle": "h76e35a62gd6fag4c58gbbfag537baa2d0d55",
+  "description_handle": "h9f5d8b5eg51f1g4bc8g9c8eg7bf40c6fd553",
+  "kind": "camp",
+  "slot": "body",
+  "using": "ARM_Camp_Body",
+  "parent_template": "f369f4fa-2da7-4693-a147-16cfaf02bca5",
+  "rarity": "Common",
+  "value": 1,
+  "weight": 1,
+  "armor_class": null,
+  "icon": "Item_ARM_Leather_3",
+  "treasure_table": "TUT_Chest_Potions",
+  "bodies": [
+    "HUM_F"
+  ]
+}

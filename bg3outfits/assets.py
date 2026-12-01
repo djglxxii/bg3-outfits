@@ -466,9 +466,12 @@ def build_assets(project: Path, m: dict, src: Path, scratch: Path, found: dict) 
     texture_doc, texture_bank = save("TextureBank")
     colliders = cloth_colliders(project)
     cloth_params = cloth_settings(project)
-    if set(colliders) - set(found):
+    authored_bodies = {p.stem for p in (project / "art/mesh").glob("*")}
+    if set(colliders) - authored_bodies:
         raise ValueError("art/cloth_collider.json has spheres for bodies without a mesh: "
-                         + ", ".join(sorted(set(colliders) - set(found))))
+                         + ", ".join(sorted(set(colliders) - authored_bodies)))
+    # a collection may build fewer bodies than the item has (build.only_bodies); their spheres stay out
+    colliders = {body: spheres for body, spheres in colliders.items() if body in found}
     collider_bank = None
     # Bodies that read the same texture file share one DDS and one texture resource, named after the first
     # body to use it (RACES order), so a body refitted on one UV layout adds no texture weight to the pak and

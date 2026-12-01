@@ -32,6 +32,7 @@ on the leg in the idle, 16 mm at most in the walk [measured in the side plane]. 
 | Closed boot or shoe over the masked foot | `feet` (vanilla footwear lists `feet`, `shins`, `Pants`) | the shoe; legwear ends inside the shaft | Dorothy's boots |
 | Heel over a sock | `feet`; `shins` and `knees` too if the calf changes | shoe and sock; a reshaped lower leg only if the leg above the sock should change shape | Sock Hop Mary Janes (calf slimmed lightly: the user's "a") |
 | Bare open heel or sandal | `feet`, `shins`, `knees` | shoe and a posed-leg skin piece (`modelling.md`, "Skin pieces") | Serenity, Queen's Garments; Greco-Roman's sandals next |
+| Flat sandal | `feet` | the body's own feet as a skin piece lifted onto a real sole (§3) | the game's `HUM_F_ARM_Camp_Footwear_Sandals_A_1`, `B_1`, `C_1`; Mulhorandi Priestess |
 
 Over a sock, HUM_F's leg above `feet` (z 0.10 up) lies inside a drawn 10 cm heel's sock and shoe in side view, and the
 raised ankle falls where the leg is narrowest (54 × 77 mm at z 0.14) [measured]. An open shoe shows the foot, so the foot
@@ -113,6 +114,15 @@ The method is `modelling.md`'s "Solids sampled in rings" on `shoelib` (`sl.Solid
 - **Keep a switch for a size the user may revisit.** `--toe=<mm>` stretches the forefoot from the arch's end to the
   tip; the heel, arch and strap stay, and 0 rebuilds the old shoe. The toe went +35 mm, passed in game, then back to
   +25 on the user's word, each time one rerun of the stages.
+- **Build a flat sandal as the game builds its own.** The user: "There exist sandals in the game so don't guess at the
+  structure." Each of the game's three holds the sandal and the body's feet as a second mesh lifted 12 mm, unmoved at
+  the feet region's top (z .099), on a sole 8–10 mm thick and about 8 mm wider than the foot all round [measured,
+  `reference/game/vanilla/sandals/`]. Ours: `feet` masked, `meshlib.skin_piece` on region 150 lifted 12 mm, fading over
+  z .060–.095 so the join doesn't move, a 9 mm sole. A sole hidden in the floor under an unmoved foot was wrong.
+- **Straps belong to the foot and to the sole.** Straps a bead's radius off the skin, with nothing tying the ankle strap
+  to the sole, read in game as loose pieces lying on the foot. Press a strap's middle 1 mm into the skin, run a side
+  strap from the sole's rim to the ankle strap each side of the heel, and put a bead where straps meet (Mulhorandi
+  1.0.0.7, passed). HUM_F's toes don't part: a toe post sits 6 mm in them.
 
 ## 4. Skin
 

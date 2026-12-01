@@ -370,3 +370,6 @@ Keep the body in the ignored workbench.
 - Divine's glTF interleaves each mesh's attributes in one buffer view with a 72-byte stride
   (position, normal, tangent, colour, UV, joints, weights). Reading an accessor as a packed array
   ignores `byteStride` and returns garbage. Read with the stride, or load the file in Blender.
+- A relative `--render` folder resolves against Blender's own folder: pass an absolute path.
+- In the Bash tool a heredoc whose text holds an apostrophe fails to parse: write such a patch script to a file first.
+  `sed` writing `\n` into JSON inserts a real newline: write JSON with `json.dumps`.

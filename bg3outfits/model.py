@@ -97,6 +97,12 @@ SYMBOL = re.compile(r"[A-Za-z][A-Za-z0-9_]*\Z")
 # form; item modules name stats IDs (ARM_<module>), where a UUID's hyphens do not belong.
 FOLDER = re.compile(r"(?P<name>[A-Za-z][A-Za-z0-9_]*?)"
                     r"(?:_(?P<uuid>[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}))?\Z")
+def stats_prefix(module: str) -> str:
+    """The part of a module folder that may go into stats IDs and icon names: a Toolkit folder <Name>_<UUID> gives
+    <Name> (a collection's container takes the Toolkit's folder; hyphens do not belong in a stats ID)."""
+    return FOLDER.fullmatch(module)["name"]
+
+
 RESERVED = {"CON", "PRN", "AUX", "NUL", *(f"COM{i}" for i in range(1, 10)), *(f"LPT{i}" for i in range(1, 10))}
 
 

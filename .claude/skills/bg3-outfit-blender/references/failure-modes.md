@@ -116,6 +116,15 @@ Where each fact comes from:
 | Fur distorts or flickers far away | The far levels folded its see-through shells into each other | Fur in its own mesh, `"keep"` in `art/lods.json` (`footwear.md` §3) | in game (1.0.0.20, fixed 1.0.0.21) |
 | A garment clean in every rest check is crumpled and torn in game | A dense, wrinkled drape made arms-out, skinned to arms-down; rest checks don't pose it | Pose every candidate in the game's idle and run beside a Larian garment of its kind before a build (`skinning.md`, "What the counts don't tell"; `modelling.md`, "Draped from a pattern") | in game (1.0.0.7) |
 | A panel's colour stops at a vertical edge down the side | The region was split by bone weights, which follow the rig | Split by a level, a seam or the pattern piece (`texturing.md`, Pitfalls) | preview, the user |
+| A small skin patch just under a skirt's belt at the hip crease, in the run | The held top's weights were blurred too far (30 mm), so it lagged the lifting thigh and folded into the crease | Skin weights at 20 mm, and room over the crease only (`cloth.md` §3) | in game |
+| A close skirt stands off the upper thigh as an air pocket, whatever its ease or weights | The body's own leg colliders stand outside the skirt's shape there (10–14 mm on HUM_F, z 0.75–0.90) | Map it before the first build; leave it or hold the cloth there (`cloth.md` §7) | measured |
+| A bubble over the leg after a skirt was given more room | The room was added all the way down; the standing cloth keeps the proxy's rest shape | Room only over the place that needs it, in the held part (`cloth.md` §3) | in game |
+| A brief's cords show through the skirt over them | Their outside stood further off the skin than the skirt under the belt | Size them inside the skirt's closest point (`cloth.md` §8) | measured |
+| A rigid blade, plume or strap juts out where it meets a band or plate | It was built in the outfit's front plane, not from the other part's section and lean at the join | Start it as that part's own section; ease to its own direction (`accessories.md` §10) | in game |
+| A rigid cuff cuts into the wrist when the hand moves | Part of its weight on the wrist bone; too little clearance | The bone above the joint only, 3.5 mm off (`skinning.md`, "Rigid items") | in game |
+| The body comes through a broad collar with the arms raised | Weighted to the chest and shoulder blades, not the skin's own set | The skin's weights with shoulders and neck; test in the game's arm-raising moves (`skinning.md`, "Rigid items") | in game |
+| The body shows past a narrow brief when the character's underwear is off | `Private_Parts` left unmasked | Mask the whole lower underwear set (`close-fitting.md` §3) | in game |
+| Sandal straps look like loose pieces lying on the foot | Straps off the skin, and no strap from the sole to the ankle strap | Press them 1 mm in and tie them to the sole (`footwear.md` §3) | in game |
 
 ## Divine and the builder
 
@@ -141,6 +150,7 @@ Where each fact comes from:
 | Packing silently omits files | Staging under a dot-prefixed directory | Use `build-` staging. The builder already does | repo |
 | `[FATAL] Cannot proceed without absolute path [E2]` | Divine was given a relative `-s` or `-d` path (in a study script or by hand) | Pass absolute paths (`Path.resolve()`); from Git Bash, `cygpath -wa` | repo |
 | Export stops: "faces collapse to a point or line in UV space", after the UV gate passed | A face of more than four corners split by the exporter, or a sliver (a grid-cut patch, a mirror's middle) | Quads and triangles only; dissolve degenerate faces; snap vertices within 0.5 mm of the middle before mirroring | exporter (Hello Owlie) |
+| `Accessor[n] ... out of bounds` reading a GR2 back, on an item with cloth only | Zero-area faces (a ring at radius 0) or faces with no UV area: Divine drops their vertices, and only cloth items are read back | A middle vertex and a fan; a UV sliver of 6e-4 (`uv-layout.md`, Pitfalls) | measured |
 
 ## Icons, the Toolkit and release
 

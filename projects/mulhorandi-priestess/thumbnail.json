@@ -1,0 +1,35 @@
+{
+ "title": "Mulhorandi Priestess Outfit",
+ "tagline": "Dressed for the temple.",
+ "hero": "projects/mulhorandi-priestess/art/promo/thumbnail-hero.png",
+ "out": "projects/mulhorandi-priestess/art/modio/MulhorandiPriestessOutfit-items-1920x1080.png",
+ "small": "projects/mulhorandi-priestess/review/thumbnail-320.png",
+ "dot": "300,330",
+ "glow": [
+  4,
+  34,
+  38
+ ],
+ "gem": [
+  26,
+  158,
+  148
+ ],
+ "items": [
+  [
+   "mulhorandi-regalia",
+   "MulhorandiPriestessRegalia",
+   "Mulhorandi Priestess\nRegalia"
+  ],
+  [
+   "mulhorandi-crown-jewels",
+   "MulhorandiPriestessCrownJewels",
+   "Mulhorandi Priestess\nCrown and Jewels"
+  ],
+  [
+   "mulhorandi-sandals",
+   "MulhorandiPriestessSandals",
+   "Mulhorandi Priestess\nSandals"
+  ]
+ ]
+}

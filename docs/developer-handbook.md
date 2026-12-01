@@ -57,6 +57,116 @@ links to them:
 
 ## Entries
 
+### 2026-11-30 · Cloth · A narrow skirt against the body's colliders; a rough test of three wrap skirts (Mulhorandi Priestess)
+
+HUM_F's own cloth colliders are two fat columns round the legs: 198-218 mm from the axis at the sides (the hips' skin is
+at 186, the knee's at 124), 150-155 at the front of a thigh (skin 104-114), and 148-165 round the belt line at z 1.05
+(skin 81-164) [measured, `tools/create_mulhorandi_test.py`'s OUT lines]. So a skirt that hangs plumb from the hips lies
+inside them nearly everywhere (2,308 of 3,285 vertices, up to 53 mm deep), and by the Sock Hop rule it could only be
+skinned. Pillar's panels work because they hang clear of that set (entry below). Test bundle
+`mulhorandi-priestess-test` 1.0.0.1, installed, not seen in game yet: A close and skinned; B a column 6 mm outside the
+colliders, simulated from where it clears them (z 0.99-1.01), 3 cm wider a side at the hem; C close, on a proxy painted
+like Pillar's (held 10 cm, eased over 25), spring 25.
+- In game, 1.0.0.1 (the user): "`C` is clearly the best"; the dither shader does read as see-through (the underwear is
+  "slightly visible" through it). So close cloth inside the colliders can ship on a graded proxy at spring 25; this
+  narrows the Sock Hop rule to full skirts. Asked for: the belt higher on the hips, over the underwear (1.0.0.2, +5 cm).
+- See-through: the builder now takes `CHAR_BASE_AlphaTest_2S_Dither` (same four maps; vanilla wears it on
+  `HUM_F_CLT_Shirt_F`, `Shirt_H`, `Apron_A`). B has alpha 0.6 all over and C five bands (0.30-0.90) to read its cut; A
+  has real 4 mm weave holes on `CHAR_BASE_AlphaTest_2S`. Blended glass can't be cloth (`glass_objects` refuses it).
+- `check_cutout` needs a visible share of clear texels: a 32 px block at 2048 reads as 0.0% and is refused; 140 px passes.
+- A relative `--render` folder is resolved against Blender's own folder; pass an absolute path.
+- The image API refused an edit that exposed the lower breast (output moderation); show such details as clay instead.
+- The game's thong, as the user's example for the brief (not to copy): `HUM_F_CLT_Elves_Underwear_A` (extracted to
+  `reference/game/vanilla/underwear/`). Waist line at z 1.11-1.13 all round; front triangle 305 mm wide at 1.10, 135 at
+  1.02, 73 at 0.98; back a 36 mm triangle over a 12-17 mm strip; 1,308 vertices with its top [measured]. Every race's
+  underwear item is named "Underwear"; the humans', C and succubus sets are fuller.
+- A brief under a skirt, quickly: cut our own Aerobics leotard's shell flat (z 1.042) and add cords. The user asked for
+  the leotard's crotch shape, and reusing a piece that passed in game gave the leg line and turned edges at once; the
+  first try, a sheet projected from the pelvis by rays, had stray shards and a notch at the cleft. The elf thong's
+  cloth is only 1.047 high in the front middle; its string rides up to 1.11-1.13 at the hips and behind [measured].
+- In game (the user): band 4 of five, alpha 0.75, is the sheer they want; so the dither shader grades see-through by
+  alpha. A brief must mask `Private_Parts` as well as the panties: left out, the nude body's labia showed past the
+  brief once the character's own underwear was off (1.0.0.6; fixed in 1.0.0.7, not yet seen).
+- A stiff band over the bust from each height's convex outline: HUM_F's nipple tip is at (.086, .157, 1.392), not
+  the breast's foremost vertex (.065, .159, 1.369), and stands 2.8 mm out of an outline sampled by rays 2.5 degrees
+  apart, so it showed through a panel 3.5 mm off. Measure the body's own vertices against the sampled outline and
+  swell the panel there (`bandeau` in `tools/create_mulhorandi_cloth.py`). Fold under the breast z 1.325, armpit 1.425.
+- In the Bash tool a heredoc whose text holds an apostrophe failed to parse twice; write such patches with Write.
+- Rigid pieces keep their own shape (the user, twice on the top): the suede band laid on the chest's outline read as
+  cloth where the source shows dense plates; rebuilt as two single-curved plates (a rectangle off a cylinder, tilted and
+  yawed, pushed out until the inside clears the skin's nearest point) with a link bar and a metal back band. The band
+  is the taut outline blurred 14 degrees round, not the skin's line; the outline's first three harmonics alone made a
+  hoop 35 mm off the ribs. Both were wrong for a band that holds the top on: the user, "it would be tight otherwise the
+  entire thing would fall off". It now lies on the taut outline of the torso's own vertices within its height, 1.2 mm
+  off, each point lifted until its inside clears the skin.
+- A collar laid round the neck from profiles (rays from a pivot in the neck, each azimuth's outline bridged, arc length
+  outward): three traps cost six runs. (1) The inner edge by distance from the neck's axis fails behind, where the back
+  drops as a wall: set it by height there (past 150 degrees from the front). (2) A cut-off that compares each ray with
+  the last depends on the step; compare with the farthest point so far. (3) Rays 1 degree apart jump 3 cm where the
+  chest runs along them and cut the profile short (squashed tiles on one side); use 0.25. Smooth the surface across
+  neighbouring profiles before adding relief (`tools/create_mulhorandi_jewels.py`).
+- A flat sandal, as the game builds its own (the user: "There exist sandals in the game so don't guess at the
+  structure"; my first try hid the sole in the floor under an unmoved foot). `HUM_F_ARM_Camp_Footwear_Sandals_A_1`,
+  `B_1`, `C_1` (extracted to `reference/game/vanilla/sandals/`) each hold the sandal (2,842-3,043 vertices) and the
+  body's own feet as a second mesh (1,537 vertices), lifted 12 mm (lowest skin 5 mm over the floor, the bare foot's 7
+  under it) and unmoved at the feet region's top (z .099); the sole runs from the floor (A: 4 mm under) to 8-10 mm,
+  102-110 mm wide and 267-282 long on a foot of 89 x 249 [measured]. Ours: `feet` masked, `meshlib.skin_piece` on
+  region 150 lifted 12 mm fading over z .060-.095 (join moved 0), a 9 mm sole. HUM_F's toes don't part: a toe post sits
+  6 mm in them at (.090, .116). The crown's band takes the Aerobics headband's line and inner face from its own mesh.
+- A ring of vertices at radius 0 (each belt disc's middle) made zero-area faces; the GLB was fine, but for an item
+  with cloth the builder reads the GR2 back as glTF, and Divine refused it (`Accessor[6] ... out of bounds`, 8,853
+  vertices against 9,431 written). Items without cloth are not read back, so the same mesh passed there. One middle
+  vertex and a fan fixed it. Cord end caps with eight corners need triangulating before export (tangents).
+- First whole build: `tools/export_mulhorandi.py` loads the pieces from the four workbench scenes, rebinds them to one
+  rig, and writes six items in flat colours (bundle `mulhorandi-priestess` 1.0.0.1, installed, not seen in game).
+- 1.0.0.1 in game on Shadowheart: "overall it looks great. I like the design." Faults: rigid cuffs 0.5 mm off the
+  wrist's outline cut into the wrist (now 3.5 mm, 18 mm above the joint); a collar laid exactly on the taut surface
+  read as too soft (profiles straightened to a quadratic, lifted clear, weights half shared); a band run to a plate's
+  edge by blending radii met it at an angle (a cubic from the edge along the plate's own tangent). The shorter front
+  ease did not change the kneel and sneak clipping; the user checked Pillar and its strip is too narrow to show it.
+- Test jewellery in the game's own arm-raising moves, not a turned shoulder bone: `Shoulder_*` alone turned 90
+  degrees showed 0 on the collar, while `CMBT_Skill_JumpFlight_01_Ascend` put 2,448 of its 6,024 vertices under the
+  skin, 27 mm deep (the shoulder blades lift with the arms). A collar weighted to chest and shoulder blades alone, or
+  half to one shared set, fails so; on the skin's own weights with shoulders and neck, 4 mm off, the worst is 3.5 mm
+  on 96 vertices. A rigid band beside a joint takes the bone above the joint only: with a quarter of `Wrist_*` the cuff
+  cut 4-5 mm in at any 40 degree wrist bend, with none 0 (`tools/check_mulhorandi_jewels_poses.py`).
+- UVs from the way a piece was built: each builder appends one (island, u, v) per vertex and `mulhorandi_lib.set_uv`
+  lays it in the island's rectangle (a closed ring's last face goes past 1). The maps are then painted per island in
+  metres (`tools/texture_mulhorandi.py`), no bake. Two traps: a face laid as a line in UV (plate edges, box sides,
+  band edges) has no tangent, and for an item with cloth Divine again refused to read the GR2 back; and a 3e-4 nudge
+  was not enough, since UVs are stored as half floats (6e-4 on faces under 3e-7 of area passed). A dye's map tone must
+  be at least as bright as its target colour or the solved colour clips at 1 (linen .62 -> .85).
+- Nipples behind a rigid plate: no mask slot hides them (the nipple is the body's own skin; `Nipple Covers` is a
+  separate cover and was already masked). The plate's inside was 1.9 mm from the tip, so "closer" could not help; they
+  showed past the plate's edges, where a rigid plate stands 20 mm off. A free search for the seat nearest the tip ran
+  to its limits (6 deg out, 40 back) and changed the look; kept within a few degrees of the approved seat, and a soft
+  backing pad on the breast behind the plate does the hiding (1.0.0.5). In game the user: "Remove the teal pad, that
+  doesn't look good. The closer plates fixes the issue"; so the 8 degrees more lean was enough and the pad was my
+  over-reach. A connector between two leaning plates leans with them (it stood upright), and the user liked its links
+  enough to want the back band made of the same (1.0.0.6).
+- Sandal straps read as loose pieces lying on the foot in game (1.0.0.6): they sat a bead's radius and more off the
+  skin, and nothing tied the ankle strap to the sole. Press a strap's middle 1 mm from the skin (it sinks in), run a
+  side strap from the sole's rim to the ankle strap each side of the heel, and put a bead where straps meet. A
+  connector between two plates goes behind them, its face on their backs; laid on top it looked stuck on.
+- Status: folded into the skill's references/cloth.md §1, §6, §7, references/accessories.md §1, §9, §10, references/skinning.md ("Rigid items"), references/close-fitting.md §3, references/footwear.md §1, §3, references/uv-layout.md and references/texturing.md (Pitfalls), references/failure-modes.md, references/blender-recipes.md §6, SKILL.md (Working with the user; stage 1) and docs/windows-workflow.md (the dither shader) (2026-12-01)
+
+### 2026-11-30 · Reference · How Queen's Garments' Pillar loincloth moves (example for Mulhorandi Priestess)
+
+The user named the Pillar Bikini as the nearest example for the Mulhorandi Priestess wrap skirt: note how it moves,
+do not copy it. What `HUM_F_Queen_Lingerie_Pillar_Body_Queen` holds [measured with `tools/dump_gr2.ps1`]:
+- Two hanging panels, front and back, each 15 cm wide (x ±0.075), from y 1.10 to 0.48 (62 cm). Both hips are open, so
+  the legs pass either side of the cloth and never push it.
+- The cloth (`Body.Skirt.Fabric`, 4,220 triangles) is its own proxy: mesh 9 is the same mesh as mesh 5.
+- Paint: held (0) above y 1.00, graded 0 to 1 over about 25 cm (y 1.00 to 0.75), free below; 882 of 2,286 vertices
+  are between 0 and 1.
+- The belt (`Body.Skirt`) is a separate rigid mesh; a brief (`Body.Panties`) is worn under the cloth.
+- Cloth values: `AnimDriveSpringForce` 25, damping force 0, `Damping` 0.02, stretch limit 1.2, compression 0.8, no
+  wind, no self collision, no `ClothColliderResourceID` of its own.
+- Material: `CHAR_BASE_AlphaTest` (cut-outs, not blended see-through).
+- Evidence: `reference/game/mods-lsx/eqlngerie/.../[PAK]_EQLngerie/6d361924-3436-4944-a516-0aec073a2d86.lsx`, the GR2
+  beside it in `reference/game/mods/eqlngerie` (ignored)
+- Status: folded into docs/third-party-mod-study.md ("A loincloth that swings: Pillar") and the skill's references/mod-patterns.md (Plan) (2026-12-01)
+
 ### 2026-11-30 · Toolkit and release · Larian's terms on an edited game mesh, read; the thumbnail and icon scripts renamed
 The user asked for both follow-ups of the fold. Larian's BG3 Fan Content Terms (https://baldursgate3.game/bg3-fan-content-terms/,
 last updated 31 July 2025) license the Toolkit's tools and "any graphical assets ... provided by LARIAN STUDIOS" solely
@@ -710,9 +820,14 @@ bag templates and handles carry over unchanged, so a save keeps its items when a
 collection and the single mods. Installing both is harmless at the same version (the lower mod in the load order
 wins), but an older single mod can override newer art, and the player gets each outfit's bag twice. The listing
 should say to use one or the other. First build: 5 outfits, 16 items, 5 bags, 250 MB [measured].
-- Evidence: [collection.json](../projects/outfit-collection/collection.json), `load_collection` and
+- Evidence: [collection.json](../projects/outfit-pack/collection.json), `load_collection` and
   `collection_treasure` in [bundle.py](../bg3outfits/bundle.py), three `test_collection_*` tests
-- Status: open. Not yet in game; wardrobe uses the backpack model and icon; name and Toolkit identity pending
+- Status: open. Named "djgLXXII Outfit Pack" (project outfit-pack) on 2026-12-01; it goes to mod.io and NexusMods,
+  and Nexus gets only the pack. Wardrobe icon: a generic steamer trunk (the user picked it of six; the pack's art must never show a particular outfit),
+  from `art/container-icon/` with `container.icon_frame`. Cover: one painted trunk scene, lettered by
+  [compose_pack_cover.py](../tools/compose_pack_cover.py) (the house frame, a centred title, no panels). Nexus banner
+  1300 x 372 (the user): the same scene painted wide, title on the left. Not yet in game; Toolkit identity
+  `OutfitPack_d75db774-a05e-0415-ab40-570968b1eae2` adopted 2026-12-01 (1.0.0.3 synced)
 
 ### 2026-11-29 · Reference · A pack with an optional layer: paint the outfit with and without it, and fix the mascot count in words
 Hello Owlie's source wears an open jacket over the top. Each view was painted twice, without the jacket and with
@@ -6313,3 +6428,151 @@ or a dressed render when a body would hide parts of a garment-only reference.
 Evidence: [garter construction](../tools/create_hello_owlie_garters.py#L3).
 - Status: folded into the skill's references/reference-matching.md §1 (2026-11-30)
 
+
+### 2026-12-01 · Icons · Previews from game maps, and a jewellery set laid out for sale
+
+- An outfit whose textures are written straight as BM/NM/PM/MSK has no stage-6 previews for `iconref.py`. The icon
+  reference script makes them from the game maps: tone times the default dye of the channel MSK names, the normal
+  unpacked from bg3-ag (`previews` in `tools/render_mulhorandi_icon_refs.py`). A dithered see-through cloth is drawn
+  by linking the albedo's alpha straight to the shader instead of the 0.5 cut.
+- A complete outfit as worn in the A-pose leaves arm rings and cuffs far out to the sides; lowering the arms 35°
+  [mine] with `ir.still(o, rig, pose)` brings them beside the skirt. A jewellery set stands in a row in front of the
+  collar, each piece turned so its arm axis is upright. Six icons passed the 64 px look first time
+  (`projects/mulhorandi-priestess/review/icons-v1.png`); the user's verdict is pending.
+- Status: folded into the skill's references/release.md §1 (2026-12-01); the icons were kept and look good in game
+
+### 2026-12-01 · Badge · An outfit of jewellery has no place for the badge: give a linked belt its clasp
+
+- Nothing on the Mulhorandi outfit had 57 x 24 mm of flat surface. The user picked a clasp plaque at the centre of the
+  belt's back in place of two discs (of four places offered); a linked belt needs a clasp, so the part is a real
+  object and not a label. `belt` in `tools/create_mulhorandi_cloth.py`: the discs slide round by the remainder so two
+  meet at the back centre (1.3 mm here), and the plaque is bent to the path, rigid, with a raised border.
+- Its island needs 700 x 300 texels at 10 a mm. The 2048 atlas had no room, so the skirt's strip now starts at v .385
+  instead of .30 (`SKIRT_V0` in `tools/mulhorandi_lib.py`); the weave is drawn in metres, so only its density across
+  the height fell, by 13%. Leave a free block in a scripted atlas for the badge from the start.
+- The plaque's u runs against the belt's path, so the letters read from behind in game (workbench mirror-handed);
+  checked in a flipped close-up (`projects/mulhorandi-priestess/review/badge-plaque.png`, `--item=badge` in
+  `tools/render_mulhorandi_icon_refs.py`). Built as 1.0.0.11; not seen in game yet.
+- Status: folded into the skill's SKILL.md (stage 1, the maker's badge) and references/uv-layout.md (Pitfalls) (2026-12-01); the plaque passed in game in 1.0.0.11
+
+### 2026-12-01 · Distance versions · Jewellery and beaded sandals
+
+- `tools/make_lods.py` with Hello Owlie's settings (0.75 / 1.75 / 3 mm from 6 / 12 / 25 m) on the four Mulhorandi
+  items without cloth: crown and jewels 35,148 -> 12,410 / 8,052 / 6,668 triangles, sandals' own mesh 43,328 ->
+  22,605 / 15,346 / 10,704 (skin piece kept), every level under 0.4 px off the close-up surface
+  (`projects/mulhorandi-*/review/lods.json`). 1.8 mm wire rings and 2.2 mm bead cords survive every level. The Regalia
+  and the Wrap have cloth, so they keep one level (the builder refuses cloth with levels). Built as 1.0.0.12.
+- Status: folded into the skill's references/accessories.md §10 (2026-12-01)
+
+### 2026-12-01 · Rigid joins · A blade on a band starts as the band's own section
+
+- The crown's plumes were flat upright blades in one plane at the front; the band curves round the head and leans
+  21° with the skull there, so in game the blades met it at another angle and jutted out (the user, on 1.0.0.12; the
+  same fault as the bandeau's centre bar). Now each plume's foot is the band's section where it stands (curve,
+  thickness, lean), and the lean eases to upright over the first quarter of its height [mine]
+  (`tools/create_mulhorandi_crown.py`). Rule: a rigid part that rises from another starts from that part's surface
+  and direction at the join, measured there, not from the outfit's front plane. Built as 1.0.0.13.
+- Status: folded into the skill's references/accessories.md §10 and references/failure-modes.md (2026-12-01); passed in game in 1.0.0.13
+
+### 2026-12-01 · Thumbnail · A save character's looks without rebuilding her head
+
+- The user asked for a save character's looks on the cover ("Naeris Stillbrook ... I would like to use her looks").
+  Instead of the full Blender reconstruction (head, hair, baked face shaders), the paint pass took two pictures: a
+  render of the outfit on the fitted body in the game's idle with a placeholder head, and the character's saved
+  portrait enlarged to 1024 px. One call, first candidate usable (`projects/mulhorandi-priestess/thumbnail-brief.md`).
+  The save is read from a copy; component indexes differ between saves, so `naeris/capture.py` finds them by name.
+- `tools/render_lods.py`'s scene serves as the figure render when its definitions are run up to its own loop
+  (`naeris/render_hero.py`): hide `_Proxy` and the distance levels, give `_Skin` meshes the skin material, blend the
+  dithered skirt's alpha.
+- `tools/compose_thumbnail.py` has three panels. Six combination items were shown as the three that hold every piece.
+  Long item names need a line break in the label (write the spec with json.dumps, not sed).
+- Status: folded into the skill's references/release.md §1 and the bg3-character-render skill's SKILL.md (Working with the user) (2026-12-01)
+
+### 2026-12-01 · Turnaround · The four-view sheet from renders alone, through the API
+
+- With no screenshot at all, four renders of the dressed body (front, both sides, back; `naeris/render_hero.py` with
+  `view=front|xp|back|xm`) plus the painted thumbnail figure as the identity picture gave a clean FRONT / LEFT / BACK /
+  RIGHT sheet in one call at 2560 x 1024, which the API accepted (2.5:1, the workflow's shape). The slit stayed on her
+  left, the back shows the counterweight and the belt's clasp plaque
+  (`projects/mulhorandi-priestess/art/promo/MulhorandiPriestessOutfit-NaerisStillbrook-360-Tpose-prompt.txt`).
+  Check which way each side render faces by looking at it; `xp` faces picture left after the script's mirror.
+- Status: folded into the skill's references/release.md §1 (2026-12-01)
+
+### 2026-12-01 · Cloth · A held skirt's ease is measured against the run and the sneak, not the rest pose (Mulhorandi)
+
+- The user on Publish Local 1.0.0.15: a slight clip at the right hip crease in the run (plain on dark skin under the
+  pale skirt), and the brief's cords showing through the skirt.
+- `tools/mulhorandi_cloth_poses.py` (called by `create_mulhorandi_cloth.py -- --poses`) poses the body with the game's
+  run, walk, sneak and idle and counts body and brief vertices outside the skirt's held part. At 8 mm ease: the crease
+  6.4 mm through in the run and 8.7 in the sneak; the cords 1.6 mm outside at rest (their outside was 5 mm off the skin,
+  the skirt 4 mm off the hull under the belt).
+- Fix: ease 20 mm (run 0; sneak 4.1 mm on one vertex at the wrap's open edge), 6 mm under the belt growing over 65 mm,
+  cords' middle 1.5 mm off the skin (worst 1.6 mm on 9 vertices in the sneak), belt discs 2 mm further out (24 discs
+  now, plaque 67.6 mm). Built as 1.0.0.16; not seen in game yet.
+- General: check a skinned or held garment against the moving body before the first game build, and size what lies
+  under it (cords, straps) to stay inside its closest point.
+- Status: folded into the skill's references/cloth.md §8 and §9 and references/failure-modes.md (2026-12-01); its 20 mm all round was replaced (the entries below)
+
+### 2026-12-01 · Cloth · The run's hip-crease patch was the held top's weights, not its ease (Mulhorandi)
+
+- 1.0.0.17 (ease 20 mm) in game: "I didn't notice any difference"; the user's video frame shows a skin patch just under
+  the belt on the covered hip in the run.
+- My first check sampled the run at 8 times and missed it. At 24 it shows: 3.1 mm of skin through the held top at the
+  crease (frames 13-14), and a clay render of that frame has the patch where the user's frame has it
+  (`projects/mulhorandi-priestess/review/run-hip-crease-before.png`, `-after.png`; the workbench is mirror-handed).
+- Cause: the held top took the skin's weights blurred over 30 mm, so the cloth over the top of the thigh carried pelvis
+  weight, lagged the lifting thigh and folded into the crease. At 20 mm blur: run, walk, sneak and idle all 0 for skin
+  and brief (`create_mulhorandi_cloth.py -- --poses --poses-fine`). 12 and 6 mm were worse.
+- Not solved offline: the sprint (Sprint_F_Combat) still counts skin outside the held top; the knee rises through where
+  the cloth is simulated in game, so the count can't be read without the game.
+- General: sample a loop at its frame rate, and render the frame the user reports before changing the shape.
+  `--shot <animation> <share>` poses the clay pictures.
+- Built as 1.0.0.18; not seen in game yet.
+- Status: folded into the skill's references/cloth.md §3, §9, §11, SKILL.md (Lessons, "Test what the game does") and references/failure-modes.md (2026-12-01); passed in game in 1.0.0.19. The sprint was not judged
+
+### 2026-12-01 · Cloth · A wider close skirt meets the hanging hand's collider (Mulhorandi; wrong, see the next two)
+
+- 1.0.0.19 in game: the run's patch is gone ("That fixed it"), but the cloth puffed out at mid thigh beside the hanging
+  hand. `create_mulhorandi_cloth.py -- --hands` measures how far the garment's own arm and hand colliders reach into
+  the skirt's skinned shape: with the ease at 20 mm all round, the fingers' sphere reached 15.2 mm in the idle (174 deg,
+  z 0.82, where the puff is); at 8 mm, 3.4.
+- The ease and the weights both count at the crease: 8 mm with the 20 mm weights still left 3.7 mm in the run.
+- Now 20 mm only within 60 degrees of the front (fading out by 80), 8 mm at the sides and behind: run, walk, sneak and
+  idle 0, the hands' reach as in 1.0.0.15. Built as 1.0.0.20; not seen in game yet.
+- General: before widening held cloth, measure the hand colliders' reach in the idle and the walk as well as the skin.
+- Status: nothing to fold: the reading was wrong (the two entries below) (2026-12-01)
+
+### 2026-12-01 · Cloth · The bubble was the ease itself, not the hand (Mulhorandi; corrects the entry above)
+
+- 1.0.0.20 (20 mm in front, 8 at the sides) in game: "I can't see a difference ... something on the upper leg pushing
+  the skirt outward", circled from the belt to mid thigh on the covered side. The proxy's rest shape shows in the
+  standing cloth, so 12 mm of extra room all the way down reads as an air pocket. The hand-collider reading was wrong.
+- Now the extra room is over the crease only: within 60 degrees of the front, above z .93, gone by .84, and 17 mm (the
+  least that measures 0 in the run with the 20 mm weights; 8: 3.7 mm, 13: 1.9, 15: 1.0). Built as 1.0.0.21; not seen
+  in game yet.
+- General: a close skirt's ease shows as shape. Add room only over the place that needs it, in the held part.
+- Status: folded into the skill's references/cloth.md §3 and references/failure-modes.md (2026-12-01)
+
+### 2026-12-01 · Cloth · The "air pocket" on the upper thigh is the body's own collider (Mulhorandi; corrects the two entries above)
+
+- 1.0.0.21 in game: "no difference, the air pocket is still there". The change was in (the GLB's side radius at the hips
+  is 194 mm = hull + 8). Clay of the idle pose shows no bubble in the skirt's skinned shape at either weight blur.
+- Measured (`COLL - CLOSE` per height and angle): over the front of the covered thigh (135-165 degrees, z .75-.90) the
+  body's own cloth colliders stand 10-14 mm outside the skirt's shape and 30-50 mm off the skin; above z .94 and below
+  .70 the skirt is outside them. Simulated cloth is pushed out to them, so a local pocket stands there. It does not
+  depend on the ease or the weights, so it has been there since the test skirt [reasoned, not seen side by side].
+- General: for a close simulated skirt, map where the body's colliders stand outside the garment's shape before the
+  first build; that map is where the cloth will stand off the body.
+- Status: folded into the skill's references/cloth.md §1, §7, §9, §11, SKILL.md (Working with the user; stage 1, hanging parts) and references/failure-modes.md (2026-12-01); the user left the pocket as it is
+
+### 2026-12-01 · Cloth · The area's wind moves a skirt (Mulhorandi wind test, 1.0.0.22-23)
+
+- The user asked whether a skirt can move in a constant breeze. `ClothParams` has wind fields; in the game's 7,997
+  sets the cloth's own wind fields are all 0 and `OverrideAtmosphericWind` is never on; `AtmosphericWindEnabled` is on
+  in 239.
+- Test: Regalia = own wind (`AtmosphericWindEnabled` + `OverrideAtmosphericWind`, main speed 3, variance 1, frequency
+  .5, `ClothWindSpeed` 3, direction offset 30 at .3; all guesses); Wrap = `AtmosphericWindEnabled` only.
+- Result (the user, in game): the Wrap's setting works, "very slight and looks natural. definitely keep this". Both
+  skirts now have `AtmosphericWindEnabled` only (1.0.0.23). The cloth's own wind fields were not judged.
+- General: turn `AtmosphericWindEnabled` on for hanging simulated cloth; offer it on the next outfit with a skirt.
+- Status: folded into the skill's references/cloth.md §6, SKILL.md (stage 1, hanging parts) and docs/windows-workflow.md ("Cloth settings and proxies") (2026-12-01); the cloth's own wind fields were not judged

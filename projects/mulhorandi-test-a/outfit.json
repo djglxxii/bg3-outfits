@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "module": "MulhorandiTestA",
+  "name": "Skirt test A: skinned, open weave",
+  "author": "djgLXXII",
+  "description": "Test item. A rough wrap skirt, to compare.",
+  "version": [
+    1,
+    0,
+    0,
+    1
+  ],
+  "uuid": "6d94dbba-fe53-47dc-aed4-4c06d6078e19",
+  "template_uuid": "cc3ca00d-90aa-4257-80a7-469499c80c0a",
+  "display_handle": "h5b592bf4g90f7g4102gb3afgbe25ad5f3d19",
+  "description_handle": "h659a4656g2256g4c0dg96d8g8560b28bf29d",
+  "kind": "camp",
+  "slot": "body",
+  "using": "ARM_Camp_Body",
+  "parent_template": "f369f4fa-2da7-4693-a147-16cfaf02bca5",
+  "rarity": "Common",
+  "value": 1,
+  "weight": 1,
+  "armor_class": null,
+  "icon": "Item_ARM_Leather_3",
+  "treasure_table": "TUT_Chest_Potions",
+  "bodies": [
+    "HUM_F"
+  ]
+}

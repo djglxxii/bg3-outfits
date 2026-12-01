@@ -1,0 +1,22 @@
+{
+  "shader": "CHAR_BASE_AlphaTest_2S_Dither",
+  "normal_encoding": "bg3-ag",
+  "mask_slots": [],
+  "colors": {
+    "Cloth_Primary": [
+      1.0,
+      1.0,
+      0.3953
+    ],
+    "Metal_Primary": [
+      1.0,
+      0.0284,
+      0.0284
+    ],
+    "Cloth_Secondary": [
+      0.0115,
+      0.4303,
+      0.4303
+    ]
+  }
+}

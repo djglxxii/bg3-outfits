@@ -1,0 +1,17 @@
+{
+  "delivery": "container",
+  "name": "Mulhorandi Priestess Casket",
+  "description": "Open this casket to find the Mulhorandi Priestess Regalia, the Wrap, the Jewels, the Crown, the Crown and Jewels, and the Sandals.",
+  "template_uuid": "0ef9e235-0440-44a7-9528-7ea4dad985e9",
+  "display_handle": "h5e6fd077gc375g4211ga93ag2202735986a8",
+  "description_handle": "h94cb2541g009dg4c0fg8a25g07a9dedde092",
+  "items": [
+    "ARM_MulhorandiRegalia",
+    "ARM_MulhorandiWrap",
+    "ARM_MulhorandiJewels",
+    "ARM_MulhorandiCrown",
+    "ARM_MulhorandiCrownJewels",
+    "ARM_MulhorandiSandals"
+  ],
+  "icon_frame": "#CE84A2"
+}

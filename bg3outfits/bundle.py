@@ -10,10 +10,11 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 from .assets import content_dir
-from .icons import icon_cells, icon_files, gui_metadata
+from .icons import (icon_cells, icon_files, gui_metadata, icon_source, container_icon_name, build_icon,
+                    CONTAINER_FOLDER)
 from .logo import logo_source, NAME as LOGO_NAME
 from .imagemeta import clean_bytes
-from .model import load, SLUG, FOLDER, version64
+from .model import load, SLUG, FOLDER, version64, RACES
 from .generate import metadata, installed_dependency
 from .tools import config
 from .xmlio import write
@@ -83,12 +84,12 @@ def load_collection(project: Path) -> dict:
 
     The members keep their item, template and bag identities, so an item from the collection is the same item
     as the one from the outfit's own mod (the user, 2026-11-29: "Same items")."""
-    from .loot import HANDLE
+    from .loot import HANDLE, COLOUR
     if (project / "bundle.json").is_file():
         raise ValueError("A project has one bundle.json or one collection.json")
     data = json.loads((project / "collection.json").read_text(encoding="utf-8-sig"))
     fields = {"module", "name", "author", "description", "uuid", "version", "bundles", "container"}
-    if not isinstance(data, dict) or set(data) != fields:
+    if not isinstance(data, dict) or not fields <= set(data) <= fields | {"bodies"}:
         raise ValueError("collection.json needs module, name, author, description, uuid, version, bundles "
                          "and container")
     _check_module(data)
@@ -104,8 +105,12 @@ def load_collection(project: Path) -> dict:
     if len(set(projects)) != len(projects):
         raise ValueError("Two collection bundles share an item project")
     container = data["container"]
-    if not isinstance(container, dict) or set(container) != CONTAINER_FIELDS:
-        raise ValueError("The collection container needs " + ", ".join(sorted(CONTAINER_FIELDS)))
+    if not isinstance(container, dict) or not CONTAINER_FIELDS <= set(container) <= CONTAINER_FIELDS | {"icon_frame"}:
+        raise ValueError("The collection container needs " + ", ".join(sorted(CONTAINER_FIELDS))
+                         + " and may have an icon_frame")
+    if "icon_frame" in container and (not isinstance(container["icon_frame"], str)
+                                      or not COLOUR.fullmatch(container["icon_frame"])):
+        raise ValueError("The collection container's icon_frame is a #RRGGBB colour")
     for field in ("name", "description"):
         if not isinstance(container[field], str) or not container[field].strip():
             raise ValueError(f"The collection container needs {field}")
@@ -115,9 +120,27 @@ def load_collection(project: Path) -> dict:
     container["template_uuid"] = str(uuid.UUID(container["template_uuid"]))
     if container["template_uuid"] == data["uuid"]:
         raise ValueError("The collection container needs its own template UUID")
+    # Bodies the collection builds for a member, where it ships fewer than the member's own mod (the user,
+    # 2026-12-01: the pack carries Derethee for Body Type 1 only; its other fits were an experiment, never released).
+    bodies = data.setdefault("bodies", {})
+    if not isinstance(bodies, dict):
+        raise ValueError("Collection bodies map member projects to body lists")
+    for name, listed in bodies.items():
+        if name not in projects:
+            raise ValueError(f"Collection bodies name {name!r}, which is not a member project")
+        if not isinstance(listed, list) or not listed or any(b not in RACES for b in listed) or len(set(listed)) != len(listed):
+            raise ValueError(f"Collection bodies for {name} must be a list of distinct body codes")
     data["projects"] = projects
     data["treasure_table"] = TREASURE_TABLE
     return data
+
+
+def collection_icon(project: Path, m: dict) -> list[tuple[str, Path]]:
+    """The collection container's icon cell: the single PNG in its art/container-icon/, or none (the backpack's)."""
+    source = icon_source(project, CONTAINER_FOLDER)
+    if source is None and m["container"].get("icon_frame"):
+        raise ValueError(f"The collection container has an icon_frame, but {CONTAINER_FOLDER}/ holds no icon")
+    return [(container_icon_name(m), source)] if source else []
 
 
 def wardrobe(project: Path, m: dict) -> dict:
@@ -132,7 +155,8 @@ def wardrobe(project: Path, m: dict) -> dict:
             items.append("ARM_" + item["module"])
     if not items:
         raise ValueError("No collection bundle delivers anything")
-    return dict(m["container"], delivery="container", items=items, dependencies=[])
+    container = {k: v for k, v in m["container"].items() if k != "icon_frame"}
+    return dict(container, delivery="container", items=items, dependencies=[])
 
 
 def collection_treasure(project: Path, m: dict, loot: dict) -> str:
@@ -187,6 +211,9 @@ def required_bundle_paths(project: Path, m: dict) -> set[str]:
     if is_collection(project):
         paths.add(f'Public/{module}/RootTemplates/{m["container"]["template_uuid"]}.lsf')
         paths.add(f"Public/{module}/Stats/Generated/Data/Object.txt")
+        names = [name for name, _ in collection_icon(project, m)]
+        if names:
+            paths |= icon_files(m, names=names)
     return paths
 
 
@@ -277,7 +304,11 @@ def assemble(project: Path, m: dict, dep: dict) -> Path:
         target = public / f'RootTemplates/{loot["template_uuid"]}.lsx'
         if target.exists():
             raise ValueError("The collection container's template UUID is already a member's")
-        write(target, container_template(m, loot))
+        cells = collection_icon(project, m)
+        if cells:
+            with tempfile.TemporaryDirectory(prefix="build-", dir=project) as temporary:
+                build_icon(project, m, src, Path(temporary), cells, m["container"].get("icon_frame"))
+        write(target, container_template(m, loot, cells[0][0] if cells else None))
         stats.setdefault("Object.txt", []).append(container_stats(m, loot))
         for field, handle in (("name", "display_handle"), ("description", "description_handle")):
             if loot[handle] in handles:
@@ -309,7 +340,7 @@ def build_bundle(project: Path, *, source_only=False, settings=None) -> Path:
     settings = settings or config()
     dep = installed_dependency(settings)
     for member in members(project):
-        build(member, source_only=True, settings=settings)
+        build(member, source_only=True, settings=settings, bodies=m.get("bodies", {}).get(member.name))
     src = assemble(project, m, dep)
     if source_only:
         return src

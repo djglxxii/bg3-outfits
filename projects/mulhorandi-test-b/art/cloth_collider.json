@@ -1,0 +1,135 @@
+{
+ "comment": "Rough test: the Sock Hop dress's fitted arms and hands",
+ "bodies": {
+  "HUM_F": {
+   "spheres": [
+    {
+     "name": "Shoulder_L",
+     "bone": "Shoulder_L",
+     "position": [
+      -0.0,
+      0.003076,
+      -0.009379
+     ],
+     "radius": 0.0539,
+     "links": []
+    },
+    {
+     "name": "Elbow_L",
+     "bone": "Elbow_L",
+     "position": [
+      0.000963,
+      0.005795,
+      -0.010705
+     ],
+     "radius": 0.0396,
+     "links": [
+      "Shoulder_L"
+     ]
+    },
+    {
+     "name": "Wrist_L",
+     "bone": "Wrist_L",
+     "position": [
+      -0.0,
+      0.001081,
+      0.007219
+     ],
+     "radius": 0.048,
+     "links": [
+      "Elbow_L"
+     ]
+    },
+    {
+     "name": "Shoulder_R",
+     "bone": "Shoulder_R",
+     "position": [
+      -0.0,
+      -0.003057,
+      0.009467
+     ],
+     "radius": 0.0539,
+     "links": []
+    },
+    {
+     "name": "Elbow_R",
+     "bone": "Elbow_R",
+     "position": [
+      -0.000973,
+      -0.005777,
+      0.010925
+     ],
+     "radius": 0.0396,
+     "links": [
+      "Shoulder_R"
+     ]
+    },
+    {
+     "name": "Wrist_R",
+     "bone": "Wrist_R",
+     "position": [
+      -0.0,
+      -0.001082,
+      -0.007185
+     ],
+     "radius": 0.048,
+     "links": [
+      "Elbow_R"
+     ]
+    },
+    {
+     "name": "Hand_L",
+     "bone": "MiddleFinger1_L",
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "radius": 0.058,
+     "links": [
+      "Wrist_L"
+     ]
+    },
+    {
+     "name": "Fingers_L",
+     "bone": "MiddleFinger3_L",
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "radius": 0.036,
+     "links": [
+      "Hand_L"
+     ]
+    },
+    {
+     "name": "Hand_R",
+     "bone": "MiddleFinger1_R",
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "radius": 0.058,
+     "links": [
+      "Wrist_R"
+     ]
+    },
+    {
+     "name": "Fingers_R",
+     "bone": "MiddleFinger3_R",
+     "position": [
+      0,
+      0,
+      0
+     ],
+     "radius": 0.036,
+     "links": [
+      "Hand_R"
+     ]
+    }
+   ]
+  }
+ }
+}

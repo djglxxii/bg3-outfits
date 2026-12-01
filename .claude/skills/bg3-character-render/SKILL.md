@@ -35,6 +35,9 @@ record, and don't present it as a screenshot.
   (2026-11-20). Faces baked from the game's own shaders replaced them.
 - Run long renders in the background and say what is running. A 128-sample Cycles frame at
   1920 × 1080 takes minutes; previews run at 24 samples and half size.
+- **Ask how accurate the picture must be before reconstructing a head.** For a mod.io cover the user took a painted
+  figure made from a body render and the character's saved portrait ("these thumbnails don't have to be accurate"):
+  one paint pass, no head, hair or shader work (the outfit skill's `references/release.md` §1).
 - The user's thumbnail format puts an example character wearing the outfit beside each item on its own,
   named (`docs/windows-workflow.md`, "Release on mod.io"). A render can supply that character.
 

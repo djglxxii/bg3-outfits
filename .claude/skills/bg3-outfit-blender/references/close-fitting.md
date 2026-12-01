@@ -134,6 +134,12 @@ the torso. Rays from an axis at the crotch, swept under it, hold the strip below
 row, and each is triangulated with a constrained Delaunay in its own coordinates. HUM_F's crotch is a narrow
 ridge, so the gusset follows it 1.5 mm inside: 16 mm wide under the crotch, narrowing to 6 mm into the seat
 cleft [mine]. A wider one hangs over the thigh creases.
+- **A brief under a skirt: cut it from a piece that already passed in game.** The Aerobics leotard's shell cut flat at
+  z 1.042, with 5 mm cords angled up over the hip bones to z 1.105 under the belt, gave the leg line and turned edges at
+  once ("That looks perfect"); a sheet projected from the pelvis by rays had stray shards and a notch at the cleft.
+  The game's elf thong is the example for how low it sits: its cloth is 1.047 high in the front middle and its string
+  rides up to 1.11–1.13 at the hips [measured, `reference/game/vanilla/underwear/`]. Mask `Private_Parts` and
+  `ModestyLeaf` with the panties, or the body shows past a narrow brief once the character's underwear is off.
 
 ## 4. Outlines and cuts
 

@@ -13,6 +13,10 @@ Worked examples:
   `tools/create_sock_hop_test.py` (`full_skirt`, `hang`, `toward_thigh`), `tools/create_sock_hop_skirt.py`,
   `tools/skin_sock_hop_dress.py`, `tools/export_sock_hop.py` (`GRADE`, `PROXY`, `PETTICOAT_INSET`, `REAR_EASE`),
   `tools/cloth_cover.py` and `tools/cloth_colliders.py`.
+- The Mulhorandi Priestess wrap skirt (a close, sheer skirt inside the body's colliders, on a graded proxy; rough test
+  1.0.0.1–1.0.0.7, outfit 1.0.0.1–1.0.0.24): `tools/create_mulhorandi_test.py`, `tools/create_mulhorandi_cloth.py`
+  (`--poses`, `--poses-fine`, `--hands`, `--shot`), `tools/mulhorandi_cloth_poses.py`, `tools/mulhorandi_lib.py`
+  (`CLOSE`, `COLL`, `EASE_FRONT`, `hang`).
 
 Contents: 1. What swings · 2. Planning a full skirt · 3. The held part · 4. Paint · 5. Proxies and linings · 6. Settings ·
 7. Colliders · 8. What lies under the cloth · 9. Checks before a build · 10. Offline previews · 11. In game · 12. Tails
@@ -20,8 +24,15 @@ and ribbons
 
 ## 1. What swings
 
-- **A part can be cloth only where its free part rests outside the body's own colliders.** The body's set acts on a
-  mod's cloth whatever the visual ships, and the game pushes every simulated vertex out to its surface.
+- **Cloth simulated as drawn rests on the body's own colliders.** The body's set acts on a mod's cloth whatever the
+  visual ships, and the game pushes every simulated vertex out to its surface. So a part simulated as drawn can be
+  cloth only where its free part rests outside them.
+- **A close skirt that hangs inside the colliders can still swing: on a graded proxy with a weak drive.** A skirt that
+  hangs plumb from the hips lies inside HUM_F's leg columns nearly everywhere (2,308 of 3,285 vertices, up to 53 mm
+  deep [measured]). Of three rough tests in one bag the user picked the close shape on a proxy held at the hips and
+  graded to free over 25 cm, `AnimDriveSpringForce` 25: "`C` is clearly the best". The skinned one and a column standing
+  outside the colliders lost. The Mulhorandi wrap ships so. The price is in §7: where the colliders stand outside the
+  skirt's shape, the cloth stands off the body.
 - Narrow parts that hang within a few centimetres of the thigh ship skinned, in the shape a cloth drop gives them (§12).
   HUM_F's leg capsules stand 4–6 cm off the thigh and threw Dorothy's tails out into an L (Derethee 1.0.0.10–1.0.0.11).
 - A full skirt that stands off the legs all round can be cloth. The Sock Hop skirt, simulated, moved "perfect and
@@ -65,6 +76,16 @@ and ribbons
 - Dead ends: pinning only what lies deeper than 8 mm [mine] inside the colliders made the shelf sharper (1.0.0.4).
   Vanilla's way, the skin's weights with the thighs' share and a coarse proxy (Robe_D, Robe_A, the Desire Dress, the
   Wavemother), clipped when built for this skirt (1.0.0.3). Use the game's skirts as evidence, not as the recipe.
+- **A close skirt's held top takes the skin's weights sharply enough to keep up with the thigh.** With a 30 mm Gaussian
+  the cloth over the top of the thigh carried pelvis weight, lagged the lifting thigh and folded into the hip crease: a
+  skin patch just under the belt in the run (3.1 mm, two frames of 24). At 20 mm the run, walk, sneak and idle measure
+  0; 12 and 6 mm were worse [measured on one outfit]. The knee's share goes to its thigh (`hang` in
+  `tools/mulhorandi_lib.py`).
+- **Add room only over the place that needs it, in the held part.** A close skirt's ease shows as shape: the proxy's
+  rest shape is what the standing cloth returns to. 20 mm of room across the whole front, belt to hem, read in game as
+  an air pocket over the upper leg. The same crease needs 17 mm [measured: 8 leaves 3.7 mm of skin, 13 1.9, 15 1.0],
+  and it is given only within 60° of the front above z 0.93, gone by 0.84 [mine] (`EASE_FRONT`).
+- Weights and room both count at a crease: either alone left skin showing.
 
 ## 4. Paint
 
@@ -116,6 +137,13 @@ and ribbons
   (§2).
 - Test a setting at the game's extreme first (§11). The ranges the game and the studied mods use are in
   `docs/windows-workflow.md`, "Cloth settings and proxies".
+- **Turn the area's wind on for hanging cloth.** `AtmosphericWindEnabled` alone moved the Mulhorandi skirt where the
+  area has wind: "very slight and looks natural. definitely keep this" (the user, 1.0.0.22). 239 of the game's 7,997
+  cloth sets have it on. Offer it on every outfit with a skirt. The cloth's own wind fields (`ClothMainWindSpeed`,
+  `ClothWindSpeed`, `FrontalWindSpeed` and the rest, with `OverrideAtmosphericWind`) are 0 in every vanilla set; one
+  item carried guessed values in the same test and the user didn't pick it, so what they do isn't known.
+- A close sheer skirt on a graded proxy ships `AnimDriveSpringForce` 25, `StiffnessFrequency` 200, `Damping` .02
+  (Pillar's drive; `projects/mulhorandi-regalia/art/cloth.json`).
 
 ## 7. Colliders
 
@@ -152,6 +180,13 @@ and ribbons
   skel.bind[bone]` as the skin does, not `ap.world_pose`, which keeps the root motion (6 cm off; `blender-recipes.md`
   §3a).
 - Each body has its own vanilla set: `other-bodies.md` §7.
+- **Map where the body's colliders stand outside the garment's own shape, before the first build.** Per height and
+  angle, the colliders' radius less the shape's (`COLL - CLOSE` in `tools/mulhorandi_lib.py`). Where that is above 0
+  the simulated cloth is pushed out by that much, and it shows as a local air pocket if the cloth is outside them just
+  above and below. On HUM_F a skirt 8 mm off the plumb hull is pushed 10–14 mm over the front of the thigh at z
+  0.75–0.90, where the colliders stand 22–46 mm off the skin; above 0.94 and below 0.70 it is outside them [measured].
+  No ease or weight change removes it, and the body's set can't be changed. The choices are to leave it or to hold the
+  cloth there (less swing, more clipping in a crouch); tell the user at the rough test. The user left it.
 
 ## 8. What lies under the cloth
 
@@ -174,6 +209,10 @@ and ribbons
   garment both before promising a fix. Black bloomers "helped" (test dress K); a rarer white patch stayed, unexplained
   and accepted.
 - Mask what the garment covers, the underwear set included (SKILL.md, stage 1).
+- **Size cords and straps under held cloth to stay inside its closest point.** A brief's cords with their outside 5 mm
+  off the skin stood 1.6 mm outside a skirt 4 mm off the hull under the belt, at rest, and showed through it between
+  the belt's discs. With their middle 1.5 mm off the skin and the skirt 6 mm off under the belt they measure 0 in the
+  run, walk, sneak and idle (Mulhorandi 1.0.0.16–1.0.0.21).
 
 ## 9. Checks before a build
 
@@ -182,10 +221,12 @@ Over every body's own loops, each animation set that wears the mesh (§11) and t
 2. Everything skinned under held or graded cloth against the cloth's skinned shape (§8). Compare the numbers with the
    build that passed in game before calling one a fault: the Sock Hop bloomers come through the held front by 14 mm in
    the sneak, the approved rough test by 35 with the same skirt weights, and the synthetic crouch overstates it (19 mm
-   against 0 in every game animation for the thigh piece) [measured].
+   against 0 in every game animation for the thigh piece) [measured]. Sample each loop at its frame rate: eight
+   samples of the run showed 0 where 24 showed 3.1 mm on two frames, which was the patch the user saw
+   (`tools/mulhorandi_cloth_poses.py`).
 3. Under-layers against the body's colliders (`tools/cloth_cover.py`).
 4. Free and graded cloth against the body's capsules: how far a capsule reaches past the cloth's skinned shape, by
-   height and side.
+   height and side. Each place it does is where the cloth will stand off the body (§7).
 5. The hands against the cloth: depth, share of frames, millimetres a frame against each sphere's radius, and the
    spheres' room (§7).
 6. After the build, read back the GR2: paint values, particle count and the table's rows (`docs/windows-workflow.md`).
@@ -216,6 +257,11 @@ Over every body's own loops, each animation set that wears the mesh (§11) and t
 - **Find a brief flash in the user's video** by cropping the garment frame by frame into contact sheets and zooming in on
   what stands out. A pixel-difference search drowns in the camera's motion and the swinging trim.
 - Record what the user accepts: the Sock Hop skirt shipped with slight clipping in jumps and the sneak ("good enough").
+- **When a build "makes no difference", prove the change shipped, then doubt the diagnosis.** Read the built mesh (a
+  radius, a count), then render the frame the user reported with the cloth following the skeleton only (`--shot
+  <animation> <share>`). If the fault is in that render, it is the held part's shape or weights; if it isn't, it is the
+  simulation: colliders or settings. Four Mulhorandi builds changed the wrong thing before each of these was done,
+  and the user's own reading of the cause was right both times.
 
 ## 12. Tails and ribbons
 

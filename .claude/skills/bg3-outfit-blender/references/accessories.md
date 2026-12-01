@@ -16,7 +16,8 @@ round a limb, headwear and the expressions under a headband are in `skinning.md`
 kind"; a knit or terry ring's textures in `texturing.md` §2.
 
 Contents: 1. Plan · 2. Fit something on the face · 3. Wires, rims and lenses · 4. Chains and ropes · 5. Weights:
-the one-bone trap · 6. UVs · 7. Metal and tinted glass · 8. Crossings by design · 9. Test builds and the check in game
+the one-bone trap · 6. UVs · 7. Metal and tinted glass · 8. Crossings by design · 9. Test builds and the check in game ·
+10. Rigid plates, bands and joins
 
 ## 1. Plan
 
@@ -33,6 +34,9 @@ the one-bone trap · 6. UVs · 7. Metal and tinted glass · 8. Crossings by desi
   When a parameter doesn't explain itself, the compiled shader is the authority.
 - **Measure the line before promising a length.** The chain was planned at 0.95 m from the hips' girth and came
   out at 0.69, because it lies round the waist.
+- **Several accessories ship as combination items.** Agree the set with the user: each piece that could go with other
+  outfits alone, plus the combinations a player would want, across the three camp slots. Two pieces in one slot can
+  only be worn together as one item (a crown and jewels, both Underwear).
 
 ## 2. Fit something on the face
 
@@ -134,3 +138,36 @@ zero count isn't a goal where one part really sits in another.
   eyes show through, how does it look worn alone, and does each dye channel take.
 - **Write down only what the user said.** "The glasses follow the head" in the record was an inference, and it
   hid the fault for a build.
+- **Test jewellery in the game's own arm-raising moves** (`CMBT_Skill_JumpFlight_01_Ascend`, `Fly_01_Cast`,
+  `Power_01_Attack`), the idle at several times, and each wrist bent four ways. A shoulder bone turned by hand leaves
+  the shoulder blades where they are and shows nothing (`skinning.md`, "Rigid items").
+
+## 10. Rigid plates, bands and joins
+
+Worked example: the Mulhorandi Priestess top, collar, cuffs and crown (`tools/create_mulhorandi_cloth.py`, `bandeau`;
+`tools/create_mulhorandi_jewels.py`; `tools/create_mulhorandi_crown.py`).
+
+- **A rigid piece keeps its own shape.** A band laid on the chest's outline read as cloth where the source shows dense
+  plates. A plate is a rectangle off a cylinder: tilted, turned, and pushed out until its inside clears the skin's
+  nearest point. It does not follow the breast.
+- **A band that holds a garment on is tight to the body.** A smooth arc 4–18 mm off the ribs was wrong: "it would be
+  tight otherwise the entire thing would fall off." Lay it on the taut outline of the body's own vertices within its
+  height, 1.2 mm off [mine], each point lifted until its inside clears the skin.
+- **A rigid part that rises from another starts as that part's own section at the join:** its curve, thickness and
+  lean, measured where it stands, not the outfit's front plane. Then it eases to its own direction. Flat upright plumes
+  on a band that leans 21° with the skull jutted out in game; grown from the band's section and upright by a quarter of
+  their height [mine], they passed. A strap run to a plate's edge by blending radii met it at an angle; a cubic that
+  leaves the edge along the plate's own tangent fixed it.
+- **A connector leans with what it joins and sits behind it.** A bar between two leaning plates stood upright, then
+  looked stuck on when laid on top; its ends now run 7 mm in behind each plate, its face on their backs.
+- **A piece laid exactly on the body's taut surface reads as soft.** Straighten a collar's profiles (80% toward a
+  quadratic), smooth across neighbouring profiles before adding relief, and lift it clear.
+- **Laying a collar from ray profiles has three traps.** Set the inner edge by height where the back drops as a wall
+  (past 150° from the front); cut a profile off against the farthest point so far, not the last ray; and step the rays
+  0.25°, since 1° jumps 3 cm where the chest runs along them.
+- **Nothing masks the nipples.** They are the body's own skin (`Nipple Covers` is a separate cover). Under a rigid plate
+  that stands off the breast they show past its edges: lean and turn the plate a few degrees within the approved seat
+  (8° more lean was enough). Sample the bust by its own vertices, not rays 2.5° apart: the tip stands 2.8 mm out of
+  such an outline.
+- **Bead cords and wire rings survive the distance versions.** 1.8 mm rings and 2.2 mm cords held at 0.75 / 1.75 / 3 mm
+  from 6 / 12 / 25 m, every level under 0.4 px off the close-up surface (`projects/mulhorandi-*/review/lods.json`).

@@ -16,8 +16,11 @@ MASK_SLOTS = {"Torso", "Shoulders", "upperarm", "Thighs", "knees", "shins", "fee
               "Sleeves", "lowerarm", "wrists"}
 # Vanilla character shaders that bind basecolor/normalmap/physicalmap/MSKColor, read from
 # Shared Materials.pak. The value says whether the shader discards pixels by basecolor alpha
-# (IsDiscardingPixels). AlphaTest_2S differs from AlphaTest only by RasterizerStateID 0.
-SHADERS = {"CHAR_BASE": False, "CHAR_BASE_AlphaTest": True, "CHAR_BASE_AlphaTest_2S": True}
+# (IsDiscardingPixels). AlphaTest_2S differs from AlphaTest only by RasterizerStateID 0. AlphaTest_2S_Dither binds the
+# same four maps and adds DitherOffset (left at the shader's default); vanilla wears it on HUM_F_CLT_Shirt_F, Shirt_H
+# and Apron_A. Untested in game from this builder (Mulhorandi Priestess skirt test, 2026-11-30).
+SHADERS = {"CHAR_BASE": False, "CHAR_BASE_AlphaTest": True, "CHAR_BASE_AlphaTest_2S": True,
+           "CHAR_BASE_AlphaTest_2S_Dither": True}
 # The tinted glass of the vanilla monocles (HUM_M_CLT_Headwear_Monocle_Glass, GTY_F_CLT_Headwear_Monocle_A_Glass): a
 # see-through lens is its own mesh on its own material, with alpha in the base colour and no dye channel.
 GLASS_SHADER = "Public/Shared/Assets/Materials/Base/Base_Glass_Simple.lsf"
