@@ -3033,3 +3033,47 @@ reuse it. Item template UUIDs and handles are unchanged.
   entry raised to that version and handle with BG3 and the Toolkit closed (two lines changed, line count and CRLF kept;
   backup in `projects/mosh-pit/dist/deployment-backups/`). The pak is backed up in `projects/mosh-pit/dist/published/`.
   The manifest is at 1.0.0.13 to match; the next build must be above it. The page itself was not read here.
+
+## Hello Owlie Outfit: Toolkit identity, 1.0.0.23 built and synced (2026-11-30)
+
+The user created the Toolkit project `HelloOwlieOutfit` on 2026-11-30. The Toolkit named the module folder
+`HelloOwlieOutfit_fb33c543-42b2-8be2-36df-d7caa02761d6` and gave it module UUID `fb33c543-42b2-8be2-36df-d7caa02761d6`.
+The bundle adopted both. The earlier UUID, `16c7a2f1-901d-47a0-8759-f9e90aa9ea90`, is retired; never reuse it. Item
+template UUIDs and handles are unchanged.
+
+- **Build 1.0.0.23** (`projects/hello-owlie/dist/HelloOwlieOutfit_fb33c543-42b2-8be2-36df-d7caa02761d6.pak`,
+  101,254,538 bytes): 65 files, Version64 36028797018963991. Content as 1.0.0.22 with the thumbnail as
+  `mod_publish_logo.png` (byte-identical to `art/modio`), the new summary (246 characters) and the jacket item's
+  tooltip saying "quilted" where it said "padded". The eight strings read from the pak's `english.xml`.
+- **Retired:** the 1.0.0.22 build pak is in `projects/hello-owlie/dist/retired/`. The installed `HelloOwlieOutfit.pak`
+  and its `.pak.pre-outfits` copy were moved, not deleted, with BG3 and the Toolkit closed, to `projects/hello-owlie/dist/deployment-backups/20261130-183323-retire/`, with the
+  profile as it was. The Mods folder holds no Hello Owlie pak until Publish Local. The profile still lists the old
+  entry; it is replaced in place once the Publish Local pak exists.
+- **Toolkit sync:** applied with BG3 and the Toolkit closed; a second dry run finds nothing new or changed. The
+  Toolkit's `meta.lsx` has the build's name, author, description and Version64; the project's `thumbnail.png` is
+  byte-identical to `art/modio`. Backup: `projects/hello-owlie/toolkit-backup/20261130-183322`.
+- **Next:** the user's Publish Local (it will write 1.0.0.24), then the audit of its pak and the profile entry. Saves
+  holding the old module's items will show them missing; take fresh ones from the Tutorial Chest. To check in game:
+  the maker's badge on the belt's back, dyes, the jacket's tooltip.
+- **Publish Local 1.0.0.24** by the user 2026-11-30 (`HelloOwlieOutfit_fb33c543-42b2-8be2-36df-d7caa02761d6.pak` in the
+  Mods folder, 100,045,347 bytes, meta MD5 d764a39273c8b84a295b6137f2418c08), audited against the build by SHA-256 of
+  every extracted file: 64 files, ours less the top-level `.loca`; a re-saved `GUI/metadata.lsf` and `meta.lsx`; the
+  other 62 the same, `mod_publish_logo.png` included (byte-identical to `art/modio`). The meta has Version64
+  36028797018963992 (1.0.0.24), the two `Script` entries and PublishHandle 0. `english.xml` holds the eight strings as
+  authored. A copy of the pak is in `projects/hello-owlie/dist/publish-local/`.
+- **Profile raised** with BG3 and the Toolkit closed: the retired entry was replaced in place (folder, MD5, UUID,
+  Version64), four lines changed, 183 lines and 21 entries before and after, LF kept, the file parses. Backup:
+  `projects/hello-owlie/dist/deployment-backups/20261130-183841/`. The Mods folder holds one Hello Owlie pak.
+- **To check in game,** with a fresh gift bag from the Tutorial Chest: the mod loads, the bag and the three items work
+  as in 1.0.0.22, the badge on the belt's back, dyes, the jacket item's tooltip. The next build must be above 1.0.0.24.
+- **1.0.0.24 in game (the user, 2026-11-30):** "Looks good". Nothing more specific was said about the badge, the dyes
+  or the tooltip.
+- **Published live 2026-11-30 as 1.0.0.25, mod.io ID 6565762** (the user: "I published live"). The uploaded pak in the
+  Mods folder (100,045,347 bytes, file MD5 34efdf9b076c7c7a...) audited against the build by SHA-256 of every extracted
+  file: 64 files, the same three allowed differences as Publish Local 1.0.0.24, the logo byte-identical to `art/modio`.
+  Its meta has Version64 36028797018963993 and PublishHandle 6565762; the workspace's `meta.lsx` has the same. The pak
+  is backed up in `projects/hello-owlie/dist/published/`. The manifest is at 1.0.0.25 to match; the next build must be
+  above it. The page itself was not read here.
+- **Profile entry raised** with BG3 and the Toolkit closed, after the user closed the Toolkit: Version64
+  36028797018963993 and PublishHandle 6565762, two lines changed, line count, endings and the other entries kept, the
+  file parses. Backup: `projects/hello-owlie/dist/deployment-backups/20261130-192148/`.

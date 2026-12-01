@@ -56,6 +56,17 @@ links to them:
 
 ## Entries
 
+### 2026-11-30 · Release · Hello Owlie's icons through the image API, first pass
+The user: "Gift Bag sounds good. and use the gpt-image API to generate the icons." Four calls (three items and the
+bag), $0.26, each on `tools/refpack_call.py --background=transparent` with the item's own reference render attached and
+the Mosh Pit shared prompt; fitted by `tools/fit_mosh_pit_icons.py`. All four passed the checks on the first try and
+read apart at 64 px. In 1.0.0.22 (installed; not yet seen in game). Brief and what differs from the models:
+`projects/hello-owlie/icon-brief.md`; sheet `projects/hello-owlie/review/icons-v1.png`.
+- A reference render for a combined item (two collections, two preview materials) needs only both collections
+  painted with their own previews: `tools/render_hello_owlie_icon_refs.py`.
+- The container's colour was set against the set, as the skill says: the items are pale pink and white, so the bag is
+  a deeper raspberry pink.
+
 ### 2026-11-30 · Working with the user · Hello Owlie 1.0.0.21 passed in game
 The user: "Everything looks good. I have viewed it on half-elves, elves, drow, humans, and tieflings." Summary of what
 passed and what is open: `docs/validation.md`, "Hello Owlie Outfit 1.0.0.21". The day's path for the jacket: generated
@@ -6252,3 +6263,27 @@ at 320 × 180. A targeted edit moved the gold leader dot onto the belt buckle.
   [validated output and prompt record](../projects/aerobics/review/thumbnail-validation.md)
 - Status: nothing to fold: docs/modio-thumbnail-template.md already has the brief name the character and the files to
   read (2026-11-24); final saved as the sole bundle `art/modio/` PNG; no publication or build
+
+### 2026-11-30: a second outfit's thumbnail through the same script
+
+Hello Owlie's mod.io thumbnail came out of `tools/compose_mosh_pit_thumbnail.py` with a per-outfit spec
+(`--spec=projects/hello-owlie/thumbnail.json`: title, tagline, painting, items, leader dot, glow and gem colour); Mosh
+Pit's own output is byte-identical with no spec. One paint pass over the user's screenshot, two candidates, $0.14.
+What the screenshot hides, the painting invents: the game's button prompts covered the boot soles, and both candidates
+gave them a lugged tread the model lacks. Ask for a screenshot with the feet clear of the prompts, or describe the
+soles in the prompt. Record: `projects/hello-owlie/thumbnail-brief.md`.
+
+### 2026-11-30: read the listing against the item as it last shipped
+
+Hello Owlie's summary and jacket tooltip still said "padded" two weeks of builds after the padding went (1.0.0.17).
+Filling the listing found it; the summary is the Mod Manager text, so the fix needs a build. The pictures' character
+used Faces of Faerun (Aloija), not Elven Head Pack: check which head mod a picture shows before crediting
+(`projects/hello-owlie/publishing/modio-listing.md`, review questions 5 and 6).
+
+### 2026-11-30 · Turnarounds · Check what a garment-only render exposes through the body
+
+Hello Owlie's garment-only back render shows the front garter drops through the
+empty thighs. The first generated sheet put those drops on the back. The worn
+rear view shows the thigh bands and their rear adjusters. Check the construction
+or a dressed render when a body would hide parts of a garment-only reference.
+Evidence: [garter construction](../tools/create_hello_owlie_garters.py#L3).

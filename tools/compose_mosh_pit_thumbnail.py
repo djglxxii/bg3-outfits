@@ -1,6 +1,10 @@
 """Mosh Pit Outfit: the mod.io thumbnail, put together by script (docs/modio-thumbnail-template.md, the three-item layout).
 
-  python tools/compose_mosh_pit_thumbnail.py [--out=<png>] [--tagline=<text>] [--hero=<png>]
+  python tools/compose_mosh_pit_thumbnail.py [--out=<png>] [--tagline=<text>] [--hero=<png>] [--spec=<json>]
+
+Another outfit uses the same layout through --spec: a JSON file with title, tagline, hero, out, small, dot, items
+([project, icon, label] each, the tall panel first) and optionally glow and gem (RGB; the title band's glow and the
+tagline's stones). Paths in it are relative to the repo. projects/hello-owlie/thumbnail.json is one.
 
 Nothing here is an image-model edit of an earlier picture, so nothing degrades (the user, 2026-11-29: the image model
 "will perform many edits causing image degradation"):
@@ -14,6 +18,7 @@ Nothing here is an image-model edit of an earlier picture, so nothing degrades (
 Layout numbers are measured on Derethee's cover: outer border 6-9 px in; tall panel x 644-1133, y 204-1019; right panels
 x 1189-1809, y 204-580 and 591-1019; label rules at y 1003, 561 and 999. Sizes and colours without a source are [mine].
 """
+import json
 import sys
 from pathlib import Path
 
@@ -22,13 +27,19 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 ROOT = Path(__file__).resolve().parents[1]
 OPT = dict(a[2:].split("=", 1) for a in sys.argv[1:] if a.startswith("--") and "=" in a)
+SPEC = json.loads((ROOT / OPT["spec"]).read_text(encoding="utf-8")) if "spec" in OPT else {}
+for k in ("hero", "out", "tagline", "dot"):
+    if k in SPEC and k not in OPT:
+        OPT[k] = str(ROOT / SPEC[k]) if k in ("hero", "out") else SPEC[k]
 PLATE = ROOT / "projects/dorothy/art/modio/Derethee-items-explained-1920x1080.png"
 HERO = Path(OPT.get("hero", ROOT / "projects/mosh-pit/art/promo/thumbnail-hero.png"))
 OUT = Path(OPT.get("out", ROOT / "projects/mosh-pit/art/modio/MoshPitOutfit-items-1920x1080.png"))
-TITLE = "Mosh Pit Outfit"
+TITLE = SPEC.get("title", "Mosh Pit Outfit")
 TAGLINE = OPT.get("tagline", "Three pieces. No apologies.")
 ITEMS = [("mosh-pit-top", "MoshPitTop", "Mosh Pit Crop Top\nand Cutoffs"), ("mosh-pit-wraps", "MoshPitWraps", "Mosh Pit Wraps and Glove"),
          ("mosh-pit-boots", "MoshPitBoots", "Mosh Pit Buckle Boots")]
+ITEMS = [tuple(i) for i in SPEC.get("items", ITEMS)]
+GLOW, GEM = SPEC.get("glow", [44, 4, 4]), tuple(SPEC.get("gem", [198, 19, 28]))
 # panel: (x0, y0, x1, y1) of its outline, the y of its label rule
 PANELS = [((644, 204, 1133, 1019), 1003), ((1189, 204, 1809, 580), 561), ((1189, 591, 1809, 1019), 999)]
 W, H = 1920, 1080
@@ -66,7 +77,7 @@ def erase(box, size=41, blur=14, soft=10):
 TB = (704, 10, 1590, 168)
 yy, xx = np.mgrid[TB[1]:TB[3], TB[0]:TB[2]].astype(np.float32)
 glow = np.exp(-(((xx - 1147) / 400) ** 2 + ((yy - 84) / 62) ** 2))
-band = np.array([14, 9, 5], np.float32) + glow[..., None] * np.array([44, 4, 4], np.float32)
+band = np.array([14, 9, 5], np.float32) + glow[..., None] * np.array(GLOW, np.float32)
 m = (np.clip((xx - TB[0]) / 40, 0, 1) * np.clip((TB[2] - xx) / 40, 0, 1) * np.clip((yy - TB[1] + 1) / 3, 0, 1) * np.clip((TB[3] - yy) / 12, 0, 1))[..., None]
 img[TB[1]:TB[3], TB[0]:TB[2]] = img[TB[1]:TB[3], TB[0]:TB[2]] * (1 - m) + band * m
 img[194:216, 1495:1565] = img[194:216, 1420:1490]                # a boot's pull loop crossed this panel's top line on the plate
@@ -173,7 +184,7 @@ gs = Image.new("RGBA", (W * 4, 80 * 4), (0, 0, 0, 0))
 gd = ImageDraw.Draw(gs)
 for gx in (title_cx - tw / 2 - 36, title_cx + tw / 2 + 36):
     cx, cy = gx * 4, 40 * 4
-    for r, colr in ((15, (236, 190, 110, 255)), (11, (60, 20, 8, 255)), (9, (198, 19, 28, 255))):
+    for r, colr in ((15, (236, 190, 110, 255)), (11, (60, 20, 8, 255)), (9, GEM + (255,))):
         gd.polygon([(cx, cy - r * 4), (cx + r * 4, cy), (cx, cy + r * 4), (cx - r * 4, cy)], fill=colr)
     gd.polygon([(cx, cy - 7 * 4), (cx + 3 * 4, cy - 2 * 4), (cx, cy - 1 * 4), (cx - 5 * 4, cy - 2 * 4)], fill=(255, 120, 120, 255))
 gs = gs.resize((W, 80), Image.LANCZOS)
@@ -221,5 +232,6 @@ canvas.alpha_composite(ov)
 OUT.parent.mkdir(parents=True, exist_ok=True)
 canvas.convert("RGB").save(OUT, optimize=True)
 print(f"OUT {OUT} {canvas.size} {OUT.stat().st_size / 1e6:.2f} MB; title {size} px; tagline {TAGLINE!r}")
-small = ROOT / "projects/mosh-pit/review/thumbnail-320.png" if "out" not in OPT else OUT.with_name(OUT.stem + "-320.png")
+small = ROOT / SPEC["small"] if "small" in SPEC else ROOT / "projects/mosh-pit/review/thumbnail-320.png" if "out" not in OPT else OUT.with_name(OUT.stem + "-320.png")
+small.parent.mkdir(parents=True, exist_ok=True)
 canvas.convert("RGB").resize((320, 180), Image.LANCZOS).save(small)   # mod.io's smallest copy, to look at; art/modio holds one file only

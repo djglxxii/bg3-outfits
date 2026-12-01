@@ -1,0 +1,47 @@
+Hello Owlie Outfit four-view turnaround
+Generated with the built-in ImageGen tool on 2026-11-30.
+
+Initial attachments, in order
+
+1. temp/hello-owlie/turnaround/front.png
+   Local copy of the supplied C:/T/hello-owlie-pose.png, the only character screenshot.
+2. temp/hello-owlie/turnaround/mesh-left-facing.png
+   Finished garments only, profile facing left.
+3. temp/hello-owlie/turnaround/mesh-back.png
+   Finished garments only, rear view.
+4. temp/hello-owlie/turnaround/mesh-right-facing.png
+   Finished garments only, profile facing right.
+
+The three support images were rendered from reference/game/workbench/hello-owlie.blend
+by temp/hello-owlie/turnaround/render-references.py. It uses the HO_Top, HO_Jacket
+and HO_Boots collections, the stage-6 default-dye materials, and iconref.py's
+horizontal flip to match the game. The character's profile and back are
+reconstructed from the supplied screenshot. The garment-only back reference
+exposes the front garter drops through the empty thighs, so the final sheet
+uses the actual worn back arrangement from tools/create_hello_owlie_garters.py.
+
+The master is 1983 × 793 RGB PNG. The 1080p copy places the uniformly resized
+1920 × 768 sheet on black with 156 pixels above and below.
+
+Initial generation prompt
+
+Create one wide landscape four-view promotional T-pose turnaround of the adult woman wearing the Hello Owlie Outfit. The first attachment is the user's actual front in-game screenshot, the authority on the character's face and hair, body proportions, worn fit, fabric colors, and front details. It is the only character screenshot. Attachment 2 is the left-facing orthographic garment render, attachment 3 the rear garment render, attachment 4 the right-facing orthographic garment render, all made from the finished clothing meshes with default-dye maps and flipped to match game handedness. Follow them for construction, accessory placement, and side/back details. Reconstruct the same woman's side and rear appearance from image 1. Show the complete dressed character in every view. Ignore the game UI at the bottom of image 1.
+
+From left to right show exactly FRONT, LEFT, BACK, RIGHT with those four small labels below. Front and back have room for both arms fully outstretched. In both side profiles the arms point toward and away from the orthographic camera, mostly hidden by foreshortening at shoulder level. Nose faces left in LEFT and right in RIGHT. Keep identical figure scale, crown height, and sole baseline, with non-overlapping arms and gutters. Straight symmetrical T-pose with arms raised horizontally to shoulder height, elbows straight, hands naturally open palms down, legs straight, feet naturally separated. Full-body framing from hair to soles and every fingertip. Camera level, orthographic-style. One continuous quiet dark charcoal studio background with a subtle gradient, soft balanced neutral light and faint floor contact shadows. Realistic in-game rendering and natural skin detail. Approximately 2.5:1 wide, ideally 3840 x 1536. No title, frame, scenery, logo, UI, watermark, or text beyond the four small view labels.
+
+Preserve the adult woman's recognizable face with high cheekbones, blue eyes, defined brows, natural warm fair skin and small ear jewelry. Her light blonde hair is brushed and pulled away from her forehead, with long loose ringlets gathered behind the ears and draped near her shoulders and upper chest. Keep the same volume, length, face, and hairstyle in every view. In the back, retain the natural length and half-up arrangement of the curls. Keep the large owl on the jacket back legible below the hair where the render places it.
+
+Copy the outfit as worn in image 1, with these garment construction details from images 2–4. Open cropped zip jacket, pink shoulders, pink sleeves with cream outside sleeve panels, pink rib-knit cuffs and hem, cream diamond-quilted panels with small scattered pink hearts, and its folded collar. It has one large brown and cream owl appliqué centered on the back and no front jacket appliqué. The separate fitted pink crop top has one full-body brown and cream owl centered on the chest, with bare midriff below. Ivory low-rise cutoff shorts with jean pockets, rear patch pockets, a fly seam, little heart-shaped front openings, and narrow raw fringe. Wide pink belt with a double row of small silver eyelets and one centered rectangular silver buckle in front. Two pink drop garters with front heart ornaments below the hips, narrow straps with small silver sliders, pink upper-thigh bands, and tiny dangling hearts. The rear reference guides how the straps and bands look from behind, including the small metal adjusters and dangling charms where visible. Match these to the garment render and keep the big hip hearts on the front. Bare legs between the shorts, bands and boots. Pink padded mid-calf snow boots with rounded bulb toes, thick ivory plush fur cuffs, two exterior pom-poms on cords at each outer side, one brown and cream owl-face patch at the front of each boot, and a low continuous light sole with a smooth profile and flat base. Front boot patches stay on the front and there are no invented heel treads, laces, raised heels, or back patches. Keep the lengths, seams, heart and owl placement, and silhouettes matched across views.
+
+Rear correction prompt
+
+Attachments in order were the first generated sheet and front.png.
+
+Edit image 1, the existing four-view Hello Owlie outfit turnaround, and change only the BACK view's garters on the rear thighs. Remove both pink vertical straps running from the rear cutoff hems down to the thigh bands, and remove both dangling pink heart charms under the rear bands. In the rear view, show bare skin between the cutoff hems and the thigh bands, bare skin beneath the bands, and retain the two narrow horizontal pink thigh bands in exactly the same positions with one small silver rectangular adjuster on each. The vertical garters and dangling heart charms are front-mounted, as shown in image 2, and the wearer's thighs occlude them from this exact back angle. The FRONT, LEFT and RIGHT panels already show the intended placement, preserve all three exactly as in image 1. Preserve the entire rest of the back view including the character's hair, T-pose arms and hands, jacket and large owl appliqué, shorts, pockets, footwear and shadows. Preserve the overall 2.5:1 composition, scale, color and all four view labels, with no other changes.
+
+Final correction prompt
+
+Attachments in order were the rear-corrected sheet, mesh-left-facing.png and
+mesh-right-facing.png.
+
+Make one tiny detail correction to image 1, the wide four-view Hello Owlie T-pose turnaround. In the LEFT and RIGHT profiles only, remove the silver rectangular rear adjuster that is currently visible at the center of the side of each pink thigh band. The visible outside surface of the band in profile is a continuous strip of pink, as in the supplied orthographic garment profiles, images 2 and 3. Preserve each front strap and ring or heart at the front edge in profile as currently shown. Keep the BACK panel exactly as it appears in image 1 with both silver adjusters on the rear thigh bands and bare skin above and below each band. Preserve the FRONT panel, all other garment and character details, the lighting, composition, and text. Match the input image dimensions and 2.5:1 aspect ratio.

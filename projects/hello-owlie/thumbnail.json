@@ -1,0 +1,35 @@
+{
+ "title": "Hello Owlie Outfit",
+ "tagline": "Part owl. Part bear. All pink.",
+ "hero": "projects/hello-owlie/art/promo/thumbnail-hero.png",
+ "out": "projects/hello-owlie/art/modio/HelloOwlieOutfit-items-1920x1080.png",
+ "small": "projects/hello-owlie/review/thumbnail-320.png",
+ "dot": "262,330",
+ "glow": [
+  44,
+  8,
+  24
+ ],
+ "gem": [
+  224,
+  85,
+  143
+ ],
+ "items": [
+  [
+   "hello-owlie-jacket",
+   "HelloOwlieJacket",
+   "Hello Owlie Top,\nShorts and Jacket"
+  ],
+  [
+   "hello-owlie-top",
+   "HelloOwlieTop",
+   "Hello Owlie Top and Shorts"
+  ],
+  [
+   "hello-owlie-boots",
+   "HelloOwlieBoots",
+   "Hello Owlie Boots"
+  ]
+ ]
+}
