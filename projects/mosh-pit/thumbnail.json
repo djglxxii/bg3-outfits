@@ -1,0 +1,25 @@
+{
+ "title": "Mosh Pit Outfit",
+ "tagline": "Three pieces. No apologies.",
+ "hero": "projects/mosh-pit/art/promo/thumbnail-hero.png",
+ "out": "projects/mosh-pit/art/modio/MoshPitOutfit-items-1920x1080.png",
+ "small": "projects/mosh-pit/review/thumbnail-320.png",
+ "dot": "300,292",
+ "items": [
+  [
+   "mosh-pit-top",
+   "MoshPitTop",
+   "Mosh Pit Crop Top\nand Cutoffs"
+  ],
+  [
+   "mosh-pit-wraps",
+   "MoshPitWraps",
+   "Mosh Pit Wraps and Glove"
+  ],
+  [
+   "mosh-pit-boots",
+   "MoshPitBoots",
+   "Mosh Pit Buckle Boots"
+  ]
+ ]
+}

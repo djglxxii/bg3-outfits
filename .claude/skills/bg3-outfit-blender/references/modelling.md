@@ -163,7 +163,14 @@ the first came from an addition: padding, a two-sided shader, a separate zip, fa
   the item's `mask_slots` took `upperarm` and `lowerarm` (`docs/outfit-art-workflow.md`).
 - **Keep its shader.** `texturing.md`, Pitfalls.
 - **Judge it in the game's loops beside the untouched source** (`skinning.md`, "What the counts don't tell").
-- Open: Larian's terms for shipping an edited game mesh are not checked. Its GLB stays out of Git (`AGENTS.md`).
+- **Larian's terms, as read on 2026-11-30** (BG3 Fan Content Terms, last updated 31 July 2025; a reading, not legal
+  advice). Section 3 licenses "the in-game modding tools, any graphical assets and/or other related tools provided by
+  LARIAN STUDIOS ... solely for the purpose of creating Mods for the Game", and the terms count "models, textures"
+  among what a Mod may be. Nothing in them forbids a mod that carries an edited game mesh. The licence is limited and
+  revocable, covers BG3 mods only, and comes with Wizards' Fan Content Policy (no payment). So an edited Larian mesh
+  ships inside the mod and nowhere else: its GLB stays out of Git (`AGENTS.md`), and it is never reused outside a BG3
+  mod. Not read: the game's EULA and mod.io's Acceptable Use Policy. mod.io's terms (6.3) ask only that the content
+  "is yours or you have the right to use it".
 
 ### Draped from a pattern
 

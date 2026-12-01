@@ -93,7 +93,7 @@ wearing the outfit, with the rest assembled by script ("Assembled by script" bel
 ### Assembled by script (Mosh Pit, 2026-11-29)
 
 The user found that the image model "will perform many edits causing image degradation". Mosh Pit's cover has no
-chained edit in it (`tools/compose_mosh_pit_thumbnail.py`, `projects/mosh-pit/thumbnail-brief.md`):
+chained edit in it (`tools/compose_thumbnail.py`, `projects/mosh-pit/thumbnail-brief.md`):
 
 - the frame, scrollwork, panel outlines and rules are the style reference's own pixels, with its title, tagline, items
   and left third cleared (the title band is painted new: a smoothed fill left ghosts of the old letters);
@@ -103,7 +103,7 @@ chained edit in it (`tools/compose_mosh_pit_thumbnail.py`, `projects/mosh-pit/th
 - the item pictures are the inventory icons (real alpha); the title, tagline and labels are set in a system serif, so
   they can't be misspelled; the leader line is drawn.
 
-Another outfit reuses the script with a spec: `python tools/compose_mosh_pit_thumbnail.py --spec=projects/<bundle>/thumbnail.json`
+Each outfit has a spec for the script: `python tools/compose_thumbnail.py --spec=projects/<bundle>/thumbnail.json`
 (title, tagline, painting, output, items with the tall panel first, leader dot, optional glow and gem colours). Hello
 Owlie's cover was made this way (`projects/hello-owlie/thumbnail-brief.md`). In the user's screenshot, keep the feet
 clear of the game's button prompts: the painting invents what they cover.

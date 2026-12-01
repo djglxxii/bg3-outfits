@@ -126,5 +126,5 @@ as a dark boot; say if it should be repainted.
 
 ## After generating
 
-Each picture is keyed, fitted and checked by `tools/fit_mosh_pit_icons.py`: size 1024 × 1024 RGBA, every corner at alpha
+Each picture is keyed, fitted and checked by `tools/fit_icons.py`: size 1024 × 1024 RGBA, every corner at alpha
 0, fill 90–95% at alpha 16 and up, metadata stripped, a 64 px copy looked at beside the others.

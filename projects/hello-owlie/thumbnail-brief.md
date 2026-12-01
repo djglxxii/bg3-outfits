@@ -10,7 +10,7 @@ Made the way Mosh Pit's was (`projects/mosh-pit/thumbnail-brief.md`), 2026-11-30
   `reference/game/hello-owlie/refpack/prompts/thumb-hero.txt`; two candidates for $0.14, the first kept (the second
   has a lantern where the picture fades into the panels). $2.25 of the outfit's $10 spent.
 - **Backdrop (mine):** a snowy camp clearing at dusk with rosy lanterns, for the snow boots.
-- **Everything else** is set by script: `python tools/compose_mosh_pit_thumbnail.py --spec=projects/hello-owlie/thumbnail.json`.
+- **Everything else** is set by script: `python tools/compose_thumbnail.py --spec=projects/hello-owlie/thumbnail.json`.
   The frame is Derethee's cover's pixels, the item pictures are the three inventory icons, the lettering is Palatino
   Linotype. The title band's glow and the tagline's stones are pink here (`glow`, `gem` in the spec; mine).
 - **Items:** tall panel "Hello Owlie Top, Shorts and Jacket" (the leader line runs to it from her jacket), then

@@ -13,7 +13,7 @@ So it has one image-model call in it and no edit of an earlier picture:
 | Frame, corner scrollwork, title filigree, panel outlines, rules | Derethee's cover's own pixels (`projects/dorothy/art/modio/`), its contents cleared |
 | The left third: the user's drow in the outfit, the camp behind her | one painting, `projects/mosh-pit/art/promo/thumbnail-hero.png` |
 | The three item pictures | the inventory icons (`projects/mosh-pit-*/art/icon/`) |
-| Title, tagline, labels, gems, leader line | set and drawn by `tools/compose_mosh_pit_thumbnail.py` (Palatino Linotype, a system font) |
+| Title, tagline, labels, gems, leader line | set and drawn by `tools/compose_thumbnail.py` (Palatino Linotype, a system font) |
 
 Result: `projects/mosh-pit/art/modio/MoshPitOutfit-items-1920x1080.png` (1920 × 1080, 2.1 MB, metadata stripped; the only
 file in that folder). The 320 × 180 copy to look at is `projects/mosh-pit/review/thumbnail-320.png`.
@@ -51,7 +51,7 @@ The Minthara render and its paintings stay in `reference/game/minthara-promo/` a
 
 ## To change it
 
-    python tools/compose_mosh_pit_thumbnail.py --tagline="..." [--hero=<another painting>] [--dot=x,y]
+    python tools/compose_thumbnail.py --spec=projects/mosh-pit/thumbnail.json --tagline="..." [--hero=<another painting>] [--dot=x,y]
 
 A different pose or character is a new render and one new paint pass; nothing else is redone.
 

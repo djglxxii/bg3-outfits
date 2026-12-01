@@ -15,7 +15,7 @@ outfit's $10 cap: four calls, $0.26; $2.11 spent in all.
 | Hello Owlie Gift Bag (container) | `projects/hello-owlie-top/art/container-icon/HelloOwlieGiftBag.png` | `projects/hello-owlie/art/mascot/owlie-head.png` and the jacket item's reference |
 
 The references are renders of the in-game models alone, with their own maps (`tools/render_hello_owlie_icon_refs.py`).
-Each picture came back with real alpha (`--background=transparent`), was fitted by `tools/fit_mosh_pit_icons.py`
+Each picture came back with real alpha (`--background=transparent`), was fitted by `tools/fit_icons.py`
 (1024 x 1024 RGBA, corners at alpha 0, fill 0.92 at alpha 16 and up) and stripped of metadata. Sheet with the 64 px
 copies: `projects/hello-owlie/review/icons-v1.png`.
 

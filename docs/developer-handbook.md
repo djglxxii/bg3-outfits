@@ -57,6 +57,18 @@ links to them:
 
 ## Entries
 
+### 2026-11-30 · Toolkit and release · Larian's terms on an edited game mesh, read; the thumbnail and icon scripts renamed
+The user asked for both follow-ups of the fold. Larian's BG3 Fan Content Terms (https://baldursgate3.game/bg3-fan-content-terms/,
+last updated 31 July 2025) license the Toolkit's tools and "any graphical assets ... provided by LARIAN STUDIOS" solely
+for creating Mods for the Game, and list models and textures among what a Mod is; nothing forbids an edited game mesh
+in a mod. The licence is limited, revocable and for BG3 mods only, under Wizards' Fan Content Policy. mod.io's terms
+(6.3) ask that content "is yours or you have the right to use it". Not read: the game's EULA, mod.io's Acceptable Use
+Policy. My reading, not legal advice. The scripts: `tools/compose_thumbnail.py` (was `compose_mosh_pit_thumbnail.py`;
+`--spec` is now required and Mosh Pit has `projects/mosh-pit/thumbnail.json`) and `tools/fit_icons.py` (was
+`fit_mosh_pit_icons.py`). Both covers come out pixel-identical. Older entries below keep the old names.
+- Evidence: the terms page; `tools/compose_thumbnail.py`; this session's pixel comparison
+- Status: folded into the skill's references/modelling.md ("Start from a garment the game already wears"), references/release.md §1 and docs/modio-thumbnail-template.md (2026-11-30)
+
 ### 2026-11-30 · Toolkit and release · A second outfit's thumbnail through the same script; the listing read against the last build
 Hello Owlie's mod.io thumbnail came out of `tools/compose_mosh_pit_thumbnail.py` with a per-outfit spec
 (`--spec=projects/hello-owlie/thumbnail.json`); Mosh Pit's own output is byte-identical with no spec. One paint pass

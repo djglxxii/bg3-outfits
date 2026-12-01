@@ -110,7 +110,7 @@ brief: what to deliver, what to attach, a shared prompt, and the checks after ge
   hair mod it shows, by the name and author in that mod's own files (§2).
 - **A cover with no chained edits.** When the image model's repeated edits degrade a cover (the user, 2026-11-29),
   make each part once and assemble by script (`docs/modio-thumbnail-template.md`, "Assembled by script";
-  `tools/compose_mosh_pit_thumbnail.py`; Mosh Pit's cover, published):
+  `tools/compose_thumbnail.py`; Mosh Pit's cover, published):
   - The character is one paint pass over a picture of the real thing, with an enlarged crop of the head as a second
     image. The user's in-game screenshot of the outfit worn is the best reference: both variants kept her face, pose
     and every piece. A Blender render of a companion also held the outfit, but the user rejected that cover.
@@ -151,9 +151,9 @@ brief: what to deliver, what to attach, a shared prompt, and the checks after ge
 
 - **Icons through the image API, when the user asks for that route.** One call per icon with the item's own reference
   render attached and a transparent background (`tools/refpack_call.py --background=transparent`), then
-  `tools/fit_mosh_pit_icons.py`. A combined item's reference paints each garment's collection with its own previews.
+  `tools/fit_icons.py`. A combined item's reference paints each garment's collection with its own previews.
   Four icons passed first time for $0.26 (`projects/hello-owlie/icon-brief.md`).
-- **A second outfit's cover is a spec, not a new script:** `tools/compose_mosh_pit_thumbnail.py --spec=<json>` (title,
+- **A new outfit's cover is a spec, not a new script:** `tools/compose_thumbnail.py --spec=<json>` (title,
   tagline, painting, items, leader dot, glow and gem colours; `projects/hello-owlie/thumbnail.json`).
 - **What a screenshot hides, the painting invents.** The game's button prompts covered the boot soles and both
   candidates painted a tread the model lacks. Ask for the feet clear of the prompts, or describe the hidden part.

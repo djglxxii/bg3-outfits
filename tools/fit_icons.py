@@ -1,6 +1,6 @@
-"""Fit and check icon pictures (projects/mosh-pit/icon-brief.md): ones that come with real alpha, or painted on flat green.
+"""Fit and check icon pictures for any outfit (first used for projects/mosh-pit/icon-brief.md): ones that come with real alpha, or painted on flat green.
 
-  python tools/fit_mosh_pit_icons.py <in.png> <out.png> [--fill=0.92]
+  python tools/fit_icons.py <in.png> <out.png> [--fill=0.92]
 
 A picture with real alpha keeps it. Otherwise the green (#00FF00) becomes alpha: a pixel's cover is how far its green stands above its red and blue, and green
 spill is taken out of the edge pixels' colour. The subject is then cropped to the pixels the build keeps (alpha 16 and

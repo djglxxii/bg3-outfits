@@ -1,17 +1,18 @@
-"""Mosh Pit Outfit: the mod.io thumbnail, put together by script (docs/modio-thumbnail-template.md, the three-item layout).
+"""The mod.io thumbnail, put together by script (docs/modio-thumbnail-template.md, the three-item layout).
 
-  python tools/compose_mosh_pit_thumbnail.py [--out=<png>] [--tagline=<text>] [--hero=<png>] [--spec=<json>]
+  python tools/compose_thumbnail.py --spec=projects/<bundle>/thumbnail.json [--out=<png>] [--tagline=<text>] [--hero=<png>] [--dot=x,y]
 
-Another outfit uses the same layout through --spec: a JSON file with title, tagline, hero, out, small, dot, items
-([project, icon, label] each, the tall panel first) and optionally glow and gem (RGB; the title band's glow and the
-tagline's stones). Paths in it are relative to the repo. projects/hello-owlie/thumbnail.json is one.
+The spec is a JSON file with title, tagline, hero (the painting), out, small (the 320 x 180 copy to look at), dot (where
+the leader line starts on the character), items ([project, icon, label] each, the tall panel first) and optionally glow
+and gem (RGB: the title band's glow and the tagline's stones). Paths in it are relative to the repo. Mosh Pit's and Hello
+Owlie's covers are made with it (projects/mosh-pit/thumbnail.json, projects/hello-owlie/thumbnail.json).
 
 Nothing here is an image-model edit of an earlier picture, so nothing degrades (the user, 2026-11-29: the image model
 "will perform many edits causing image degradation"):
 - The frame, corner scrollwork, title filigree, gems, rules and panel outlines are Derethee's cover's own pixels
   (projects/dorothy/art/modio/, the standard's model). Its title, tagline, items, labels and left third are cleared.
-- The left third is one painting: the image model's single paint pass over a Blender render of the example character
-  wearing the real outfit (projects/mosh-pit/art/promo/thumbnail-hero.png; projects/mosh-pit/thumbnail-brief.md).
+- The left third is one painting: the image model's single paint pass over a picture of the example character wearing
+  the real outfit (the bundle's thumbnail-brief.md says which).
 - The item pictures are the items' inventory icons (art/icon), which have real alpha.
 - The title, tagline and labels are set here in Palatino Linotype (a system font; only drawn letters ship), so they
   are spelled as written. The leader line is drawn.
@@ -27,18 +28,16 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 ROOT = Path(__file__).resolve().parents[1]
 OPT = dict(a[2:].split("=", 1) for a in sys.argv[1:] if a.startswith("--") and "=" in a)
-SPEC = json.loads((ROOT / OPT["spec"]).read_text(encoding="utf-8")) if "spec" in OPT else {}
-for k in ("hero", "out", "tagline", "dot"):
-    if k in SPEC and k not in OPT:
-        OPT[k] = str(ROOT / SPEC[k]) if k in ("hero", "out") else SPEC[k]
+if "spec" not in OPT:
+    sys.exit(__doc__)
+SPEC = json.loads((ROOT / OPT["spec"]).read_text(encoding="utf-8"))
 PLATE = ROOT / "projects/dorothy/art/modio/Derethee-items-explained-1920x1080.png"
-HERO = Path(OPT.get("hero", ROOT / "projects/mosh-pit/art/promo/thumbnail-hero.png"))
-OUT = Path(OPT.get("out", ROOT / "projects/mosh-pit/art/modio/MoshPitOutfit-items-1920x1080.png"))
-TITLE = SPEC.get("title", "Mosh Pit Outfit")
-TAGLINE = OPT.get("tagline", "Three pieces. No apologies.")
-ITEMS = [("mosh-pit-top", "MoshPitTop", "Mosh Pit Crop Top\nand Cutoffs"), ("mosh-pit-wraps", "MoshPitWraps", "Mosh Pit Wraps and Glove"),
-         ("mosh-pit-boots", "MoshPitBoots", "Mosh Pit Buckle Boots")]
-ITEMS = [tuple(i) for i in SPEC.get("items", ITEMS)]
+HERO = Path(OPT["hero"]) if "hero" in OPT else ROOT / SPEC["hero"]
+OUT = Path(OPT["out"]) if "out" in OPT else ROOT / SPEC["out"]
+TITLE = SPEC["title"]
+TAGLINE = OPT.get("tagline", SPEC["tagline"])
+DOT = OPT.get("dot", SPEC["dot"])
+ITEMS = [tuple(i) for i in SPEC["items"]]
 GLOW, GEM = SPEC.get("glow", [44, 4, 4]), tuple(SPEC.get("gem", [198, 19, 28]))
 # panel: (x0, y0, x1, y1) of its outline, the y of its label rule
 PANELS = [((644, 204, 1133, 1019), 1003), ((1189, 204, 1809, 580), 561), ((1189, 591, 1809, 1019), 999)]
@@ -213,7 +212,7 @@ for (slug, icon, label), ((x0, y0, x1, y1), rule) in zip(ITEMS, PANELS):
 S = 4
 ov = Image.new("RGBA", (W * S, H * S), (0, 0, 0, 0))
 d = ImageDraw.Draw(ov)
-p0 = [float(v) for v in OPT.get("dot", "300,292").split(",")]
+p0 = [float(v) for v in DOT.split(",")]
 p3 = (644.0, 440.0)
 p1, p2 = (p0[0] + 120, p0[1] - 10), (p3[0] - 110, p3[1] + 5)
 pts = [tuple(S * ((1 - t) ** 3 * a + 3 * (1 - t) ** 2 * t * b + 3 * (1 - t) * t * t * c + t ** 3 * e) for a, b, c, e in zip(p0, p1, p2, p3))
@@ -232,6 +231,6 @@ canvas.alpha_composite(ov)
 OUT.parent.mkdir(parents=True, exist_ok=True)
 canvas.convert("RGB").save(OUT, optimize=True)
 print(f"OUT {OUT} {canvas.size} {OUT.stat().st_size / 1e6:.2f} MB; title {size} px; tagline {TAGLINE!r}")
-small = ROOT / SPEC["small"] if "small" in SPEC else ROOT / "projects/mosh-pit/review/thumbnail-320.png" if "out" not in OPT else OUT.with_name(OUT.stem + "-320.png")
+small = ROOT / SPEC["small"] if "out" not in OPT else OUT.with_name(OUT.stem + "-320.png")
 small.parent.mkdir(parents=True, exist_ok=True)
 canvas.convert("RGB").resize((320, 180), Image.LANCZOS).save(small)   # mod.io's smallest copy, to look at; art/modio holds one file only
