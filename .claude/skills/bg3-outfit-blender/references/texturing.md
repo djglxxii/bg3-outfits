@@ -468,3 +468,16 @@ Script convention: `tools/texture_<outfit>_<item>.py -- [--rebake]`. It never sa
 - Scans at their listed physical size can alias at a lower density: box-blur the source first.
 - The scans stay in `reference/cc0/`. The composed maps are derived from CC0 sources and ship with
   the mod; name the sources in the project README.
+- **Draw a garment taken from the game on the shader the game draws it with.** A one-sided jacket set two-sided
+  "because the lining is partial" showed shards at the armpit: the backs of triangles that come through the fold. Its
+  partial lining (collar, front edges, hem) is what a one-sided garment needs and no more. A loose single wall can be
+  two-sided; a fitted set-in sleeve can't. In one item, `two_sided_suffix` keeps the other meshes two-sided. In Cycles
+  reviews, cull the back faces of a one-sided piece (`tools/render_hello_owlie_textured.py --one-sided=`).
+- **Painting by distance on a layered part: pick the faces first, then measure on them.** By distance in a view, a
+  painted zip and then a stitch row landed on the chest under a lapel as well, three times on one jacket. Bound the
+  depth to the layer (3.5 mm behind the flap's face there) and stop where the next layer starts. Check from the angles
+  a player reaches, from below too.
+- **A stitched line needs one continuous path per edge and a layout that mirrors.** On about 290 projected islands a
+  collar's stitching came out as 27 lines, each with its own phase, and differed side to side; dropped.
+- **A region split by weights follows the rig, not the garment.** A sleeve told from the body by arm weights ended a
+  colour at a vertical edge down the side. Use a level, a seam or the pattern piece; check it against the armhole.

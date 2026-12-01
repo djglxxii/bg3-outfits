@@ -124,6 +124,10 @@ chose "lug outsole + welt band", then asked for the photo "as close as possible"
 hooks, straps, rivets and pull tab. Note which items can only be texture: grain, stitching, a rope
 bead's twist and gloss go in the normal map and BM at stage 6, not the mesh.
 
+**A garment-only render shows parts through the empty body.** Front garter drops showed through the thighs in a
+back render, and the first generated sheet painted them on the back. Check the construction or a dressed render
+before sending a body-less reference.
+
 **Read the pack's notes and the agreed inventory before modelling a detail a picture shows.** Bright dots at a
 pair of shorts' pocket corners looked like rivets in two close views; the pack's own notes said those views draw
 corner stitches as rivet-like dots, and the spec had no rivets. They were bar tacks, for the texture. A close

@@ -497,6 +497,21 @@ From the Dorothy clothes' v2 redo (54.4k triangles, 15 pieces; numbers in docs Â
 - **Check finished items that sit over the rebuilt pieces.** After the stockings were rebuilt, the
   boots' 18-pose check was rerun and matched exactly.
 
+### What the counts don't tell
+
+- **A total says nothing about the few that show.** 340 own crossings in the idle hid the 26 that showed at the front of
+  an armpit, and 154 were invisible on the right shader. List crossings by layer pair and by place, and look first at
+  pairs that put an inner layer outside (`tools/check_hello_owlie_jacket_anims.py`).
+- **The baseline for a kind of garment is the game's own.** Larian's untouched `HUM_F_CLT_Jacket_C` crosses itself at 366
+  triangle pairs in the idle (`Jacket_D` 230, `Jacket_E` 124, `Shirt_B` 86) [measured]: a fitted set-in sleeve folds
+  through itself at the armpit. Pose the untouched source in the same loop before changing the mesh for a fault; that
+  one run would have saved three builds.
+- **Check every candidate garment in the game's idle, walk, run, sprint and sneak before a build.** Idle, own / under-layer
+  / skin: 360 / 247 / 603 for the jacket that passed, 3,360 / 1,464 / 2,239 for the drape that failed. The rest-pose
+  checks called both clean.
+- **A trim made of parts takes its weights per station along its path,** every vertex of a station the same. Tape and
+  teeth weighted each from its own nearest vertex touched at rest and came apart in game.
+
 ## Gate and what to show
 
 Gate: no new crossings with the visible body or under-layers compared with rest, none between pieces

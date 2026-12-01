@@ -20,6 +20,10 @@ starting choice, and record the in-game result in `docs/validation.md`.
 - **Dyes cover the whole garment.** In every mod studied, each MSK texel belongs to a dye region,
   and none is left black (undyed). Plan a channel for every part, including trims and stitching,
   unless the user wants a part to keep a fixed colour.
+- **Two garments in one item.** A top offered alone and with its jacket is two items; the combined one carries both
+  meshes, each on its own maps, with `layer_suffix` (`docs/windows-workflow.md`). One item has one default per dye
+  channel, so the second garment is drawn in the first's colours. The shared maps are packed once per item (68 MB to
+  108 MB on Hello Owlie); sharing a texture across a bundle's projects isn't supported yet.
 - **Shader choice.** The best mods use a two-sided alpha-test shader even for opaque cloth. A skirt,
   sleeve, collar or hood whose inside the camera can see should use `CHAR_BASE_AlphaTest_2S` in
   `art/material.json`, which the builder already supports. Then keep BM alpha solid wherever

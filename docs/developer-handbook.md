@@ -38,7 +38,8 @@ Tooling, Working with the user. Use one of these instead of inventing one: Bodie
 Fitting; Items is Planning or Builder; Triangle budget is Planning; Mesh is Modelling or Export; Materials,
 Dyes, Texture and Texturing are Textures; UV is UVs; Footwear is Modelling, Reference or Skinning by stage;
 Skin pieces is Modelling or Builder; Release, Icons and Thumbnails are Toolkit and release; Promotional
-images, Promotional references and Save references are Character renders; Workflow and Working method are
+images, Promotional references and Save references are Character renders; Turnarounds are Reference; Distance
+versions are Export; Packaging is Builder; Workflow and Working method are
 Tooling or Working with the user; User is Working with the user. Give an entry one area, not two.
 
 ## Where else things go
@@ -56,6 +57,25 @@ links to them:
 
 ## Entries
 
+### 2026-11-30 · Toolkit and release · A second outfit's thumbnail through the same script; the listing read against the last build
+Hello Owlie's mod.io thumbnail came out of `tools/compose_mosh_pit_thumbnail.py` with a per-outfit spec
+(`--spec=projects/hello-owlie/thumbnail.json`); Mosh Pit's own output is byte-identical with no spec. One paint pass
+over the user's screenshot, two candidates, $0.14. What the screenshot hides, the painting invents: the game's button
+prompts covered the boot soles, and both candidates gave them a tread the model lacks. Filling the listing found the
+summary and the jacket's tooltip still saying "padded", builds after the padding went (1.0.0.17); the summary is the
+Mod Manager text, so the fix needed a build. The picture's character used Faces of Faerun (Aloija), not Elven Head
+Pack: check which head mod a picture shows before crediting.
+- Evidence: `projects/hello-owlie/thumbnail-brief.md`, `projects/hello-owlie/publishing/modio-listing.md` (review
+  questions 5 and 6), `docs/validation.md`, "Hello Owlie Outfit: Toolkit identity"
+- Status: folded into the skill's references/release.md §1 and §2 and docs/modio-thumbnail-template.md ("Assembled by script") (2026-11-30)
+
+### 2026-11-30 · Working with the user · Find an example before building a new kind of garment
+The user, at the Hello Owlie fold: "if we have a new garment item that we've never crafted before, it would be prudent
+to look for an example first before grinding away trying to get something to look correct. In almost every instance
+when I supplied an example that had a similar shape, you nailed it."
+- Evidence: this conversation; the jacket's three routes (entries below)
+- Status: folded into the skill's SKILL.md (Lessons; stage 1) and references/modelling.md ("Start from a garment the game already wears") (2026-11-30)
+
 ### 2026-11-30 · Release · Hello Owlie's icons through the image API, first pass
 The user: "Gift Bag sounds good. and use the gpt-image API to generate the icons." Four calls (three items and the
 bag), $0.26, each on `tools/refpack_call.py --background=transparent` with the item's own reference render attached and
@@ -66,6 +86,7 @@ read apart at 64 px. In 1.0.0.22 (installed; not yet seen in game). Brief and wh
   painted with their own previews: `tools/render_hello_owlie_icon_refs.py`.
 - The container's colour was set against the set, as the skill says: the items are pale pink and white, so the bag is
   a deeper raspberry pink.
+- Status: folded into the skill's references/release.md §1 (2026-11-30)
 
 ### 2026-11-30 · Working with the user · Hello Owlie 1.0.0.21 passed in game
 The user: "Everything looks good. I have viewed it on half-elves, elves, drow, humans, and tieflings." Summary of what
@@ -74,6 +95,7 @@ tubes (kept as "better" than) a Marvelous Designer drape (failed in game), then 
 through a camp-clothes mod the user pointed at, which worked once I stopped adding to it (padding, a two-sided shader,
 a separate zip, removed "hidden" faces were each mine and each caused a round). Starting from a garment the game
 already wears, and changing as little of it as the design needs, is the route to try first for a fitted garment.
+- Status: folded into the skill's SKILL.md (Lessons, "Find an example") and references/modelling.md ("Start from a garment the game already wears") (2026-11-30)
 
 ### 2026-11-30 · Distance versions · Fur shells are kept whole at every distance (their own mesh)
 The user on Hello Owlie 1.0.0.20: "I am noticing some artifcating or distortion in the boot 'fur' at extreme
@@ -87,6 +109,7 @@ every level, the boot's far level 11,004 in all (was 6,578). Not yet seen in gam
 - Rule: layered see-through shells (fur, fibres) go in a mesh of their own with `keep`, or the far levels fold the
   layers into each other. Read `texture_mm` in `review/lods.json` at each level: a 99th percentile in hundreds of mm
   means triangles collapsed across islands.
+- Status: folded into docs/windows-workflow.md (distance versions, `keep`), the skill's references/footwear.md §3 and references/failure-modes.md (2026-11-30). Passed in game in 1.0.0.21; the Body mesh's far-level texture slide is not settled
 
 ### 2026-11-30 · Working with the user · Hello Owlie 1.0.0.18 "looks good"; two small touches in 1.0.0.19
 The user on 1.0.0.18 (her right half mirrored, underarm restored, no padding, one-sided jacket): "okay, i think you've
@@ -108,6 +131,7 @@ shorts' tears as small heart cut-outs showing the pink. Both in 1.0.0.19 (instal
 - The top's new layout left no room for the maker's badge patch at 7 texels a mm; it fits at 6
   (`--badge-tpm`, now the default). The lettering is a little coarser.
 - Workbench backup before the hearts: `reference/game/workbench/hello-owlie-pre-hearts.blend`.
+- Status: folded into the skill's references/texturing.md (Pitfalls: faces first; a stitched line) (2026-11-30). The hearts and the badge's 6 texels a mm stay in the project's scripts
 
 ### 2026-11-30 · Modelling · The "hidden inner layer" round the armhole was the underarm; mirror a good side; what the Sugewa cardigan does
 The user on Hello Owlie 1.0.0.17: "that area still has issues. the other side looks fine. can you simply copy the
@@ -131,6 +155,7 @@ and: "You also could take a look at the `Sugewa Cardigan` item for some guidance
   two-sided. Not applied to our jacket yet: if the armpit still shows in 1.0.0.18, loosen the underarm as Sugewa does.
 - 1.0.0.18 built and installed, not yet seen. Stage-5 gate: 213 overlapping cells (scattered, armpits and collar); the
   exporter's check passed.
+- Status: folded into the skill's references/modelling.md ("Start from a garment the game already wears"), references/texturing.md (Pitfalls) and references/failure-modes.md (2026-11-30)
 
 ### 2026-11-30 · Working with the user · Hello Owlie's jacket: the padding is dropped; Larian's own thickness
 The user on 1.0.0.16: "I think we need to go back to the drawing board. While the collar looks great now, I think
@@ -148,6 +173,7 @@ hem band and the painted zip stay.
   the exporter's own check passed. Left as it is for this test build.
 - When a property the user asked for ("stuffed") keeps causing faults, say so and offer dropping it, instead of fixing
   each fault in turn. The user reached that conclusion before I did.
+- Status: folded into the skill's SKILL.md ("Working with the user") and references/modelling.md (padding; the limb masked) (2026-11-30)
 
 ### 2026-11-30 · Materials · Shards at a fold are back faces: a garment that folds through itself needs a one-sided shader
 Hello Owlie 1.0.0.15, the user: "no you still have a problem in this area" (pink shards at the front of the armpit,
@@ -166,6 +192,7 @@ they deal with this area would be helpful?" It settled it:
   builds. The pose check's counts are no guide here either: 154 crossings invisible, on the right shader.
 - Seen in passing, not fixed: in the sprint the mascot patch on the back shows bands (the jacket's back coming through
   it as the back bends).
+- Status: folded into the skill's references/texturing.md (Pitfalls), references/skinning.md ("What the counts don't tell") and references/failure-modes.md (2026-11-30)
 
 ### 2026-11-30 · Working with the user · Hello Owlie's items changed: top alone, and top with jacket; no underwear-slot jacket
 The user, on 1.0.0.13: "I want to remove the jacket as a underwear item and instead have a combined top and jacket and
@@ -189,6 +216,7 @@ clipping issues". Done in 1.0.0.14 (installed, not yet seen in game):
   full by 9 cm (`ARMPIT_PAD`, mine). The jacket's own crossings in the game's loops fell with it and with the armhole's
   inner layer gone: idle 340 -> 210, sprint 395 -> 238. Small pink-on-pink slivers stay in the crease. Padding a
   fitted garment: thin it wherever two padded surfaces fold onto each other (armpit, elbow crease), before any build.
+- Status: folded into the skill's SKILL.md ("Working with the user"; stage 1) and references/mod-patterns.md (Plan, two garments in one item) (2026-11-30)
 
 ### 2026-11-30 · Modelling · A jacket started over on one of Larian's: cut, lifted, padded, banded; judged in the game's loops
 The user, after the MD jacket failed: "completely start over with the jacket giving what you've learned", and "our
@@ -276,6 +304,7 @@ user has seen only the clay. What was learned building it:
   crossings by layer pair and place, and look at the pairs that put an inner layer outside.
 - Open: Larian's terms for shipping an edited game mesh, and where its GLB may live (AGENTS.md keeps Larian assets out
   of Git).
+- Status: folded into the skill's references/modelling.md ("Start from a garment the game already wears"), references/skinning.md ("What the counts don't tell"), references/texturing.md (Pitfalls), references/garment-details.md §4 and references/failure-modes.md (2026-11-30). Open still: Larian's terms for an edited mesh
 
 ### 2026-11-30 · Reference · A camp-clothes mod with no meshes is a catalogue of Larian's own garments
 The user pointed at FearTaylor's Camp Clothes (`ftccnospells_*.pak`, 717 root templates, no meshes) as a source of
@@ -287,6 +316,7 @@ long coat, notched collar, cuffs; 10,082 tris in one skinned mesh, 25 bones, no 
 mesh), D (coat with a cloth-sim skirt), E (cropped, hem at 1.07 m, stand collar, closed front; 6,851 tris). All are
 smooth: the folds are in the normal map. Our MD jacket was 44,506. Extracts and clay sheets:
 `reference/game/vanilla/jackets/` (not in Git). Not yet tried as a base.
+- Status: folded into the skill's references/modelling.md ("Finding one") (2026-11-30)
 
 ### 2026-11-30 · Working with the user · The MD jacket failed in game; the generated one was better
 Hello Owlie 1.0.0.7 (the jacket made from the Marvelous Designer drape n2) failed in game. The user: "no that's a complete
@@ -298,7 +328,7 @@ user's screenshot before deciding what went wrong (the drape itself, the 50 mm w
 flat lining, or the layering over the top), and show the
 idle pose in game terms before the next MD item goes in.
 - Evidence: `docs/validation.md`, "Hello Owlie jacket from Marvelous Designer, 1.0.0.7"
-- Status: open
+- Status: folded into the skill's references/modelling.md ("Draped from a pattern"), references/failure-modes.md and docs/drape-tools.md (2026-11-30)
 
 ### 2026-11-30 · Texturing · An MD drape colours by its pattern pieces; weights smoothed for the pose blur the armhole
 On the MD jacket the texture stage reads the pattern piece of each face (`HO_MDPiece`, written by mdlib) for
@@ -310,14 +340,14 @@ pattern is the truth about which cloth is which; read it wherever a garment came
 collar shows its lining, found as lining texels above 138 cm facing away from the body (31,082 texels, "collarin").
 - Evidence: `tools/texture_hello_owlie.py` (MD branch), `tools/skin_hello_owlie.py` (`JK_SIGMA`), renders
   `projects/hello-owlie-jacket/review/md-tex/`
-- Status: open
+- Status: folded into the skill's references/texturing.md (Pitfalls: a region split by weights) and docs/drape-tools.md (2026-11-30)
 
 ### 2026-11-30 · Tooling · A one-sided item needs back faces culled in Cycles reviews too
 `tools/render_hello_owlie_textured.py --one-sided=jacket` makes back faces transparent (Geometry Backfacing into
 alpha), as the game's `CHAR_BASE_AlphaTest` culls them. Without it the MD jacket's flat lining (laid on the
 outside, wound the other way) would fight the outside in every review render though the game never draws it.
 - Evidence: the script's `one-sided` option
-- Status: open
+- Status: folded into the skill's references/texturing.md (Pitfalls) (2026-11-30)
 
 ### 2026-11-30 · Modelling · An MD drape becomes a game piece: weld, shell, lift off the under-layer (mdlib)
 The Hello Owlie jacket's n2 drape is now the jacket's mesh (`tools/create_hello_owlie_jacket_md.py` on the new
@@ -344,7 +374,7 @@ The Hello Owlie jacket's n2 drape is now the jacket's mesh (`tools/create_hello_
   along its normal (diverged). Thicker sleeve collision in MD (+3 mm, 30 frames, n3) halved it but moved the
   sleeves up to 8 cm: n2 kept, the armpit carried as residue.
 - Evidence: `projects/hello-owlie-jacket/review/stage3-jacket.json`; scratch runs 2026-11-30.
-- Status: open
+- Status: folded into docs/drape-tools.md (2026-11-30); the steps are in mdlib's docstrings
 
 ### 2026-11-30 · Working with the user · The fur collar hid a wrong collar; with a right one it goes
 The user, on the MD jacket: "truthfully you don't have to put the fur on the collar for this version. the reason
@@ -352,7 +382,7 @@ why we did that previously was to cover up the incorrectness I perceived". A tri
 wrong is a patch, not a design pick: when the piece is rebuilt properly, ask before carrying the patch over. (I
 had spent several rounds fitting the roll to the MD collar's ragged turned edge before this.)
 - Evidence: memory `hello-owlie-decisions`
-- Status: open
+- Status: folded into the skill's SKILL.md ("Working with the user") (2026-11-30)
 
 ### 2026-11-30 · Tooling · Marvelous Designer jacket finished by API on the hand-pressed collar: it hangs like a jacket
 The user's aim, restated: the MD jacket doesn't have to match the source picture. It has to be built correctly and
@@ -443,6 +473,7 @@ Measurements are from `measure-finish-g.json`:
 - How the user wants hand steps in MD: "if it's simple operations in MD then I'm okay doing them. but if it
   requires discrete adjustments I'd rather not have to do those". A one-shot action such as Fold Arrangement is
   fine; fine-grained point or handle tweaks are scripted.
+- Status: folded into docs/drape-tools.md (2026-11-30)
 
 ### 2026-11-30 · Tooling · Marvelous Designer drape of the cut-in-one collar: it stands, it doesn't roll open
 The Hello Owlie jacket's trial pattern (`tools/drape_hello_owlie_jacket.py` sizes) went into Marvelous Designer
@@ -495,8 +526,7 @@ MD and MCP quirks, in the order they bite:
   pattern, seams and placement), `ho-jacket-md-00b-placed-cw.zprj` (placed), `ho-jacket-md-03-cw-V2_Woven_Canvas_1.zprj`
   (draped), `measure-canvas.json`. Workbench copy: `reference/game/workbench/hello-owlie-md.blend`.
   `tools/refpack_clay.py` gained `--clay-cull` for the pink inner copy.
-- Status: open. The cut-in-one collar alone doesn't reproduce the source's roll. Open questions for the user: a
-  pressed roll line, a collar that is only partly cut on, or a lining and padding layer.
+- Status: folded into docs/drape-tools.md (2026-11-30). The route was dropped for Larian's coat, so its open questions are closed
 - Correction (same day): the "0% lining-out" figure above came from a broken test, which turned every face away
   from the body before checking it. The re-measure uses each piece's own outer side, judged on its body panel. It
   also gives 0% at the collar front and lapel, so the conclusion stands.
@@ -558,9 +588,7 @@ for timed-out calls and `doctor`.
 - Connected 2026-11-30: `doctor` reports the listener ping, the scene read (MD 2025.2.143, embedded Python 3.11.8)
   and "runtime API: OK". Compatibility shows "UNVERIFIED" only because of the version difference. The window stayed
   responsive with the listener on.
-- Status: open. Next: in a new session (the tools load there), check the tools,
-  import HUM_F as OBJ (keep the axes noted in the FashionCraft entry below) and drape the Hello Owlie
-  jacket pattern without sleeves first.
+- Status: folded into docs/drape-tools.md (2026-11-30)
 
 ### 2026-11-30 · Tooling · FashionCraft 0.2.5 on HUM_F: the body drapes, the sleeves don't start; trial stopped
 The Hello Owlie jacket pattern (`tools/drape_hello_owlie_jacket.py` sizes) went into FashionCraft through its MCP
@@ -595,7 +623,7 @@ as shells). If it is tried again: reopen v2, keep the pose at rest, CPU, gravity
 gravity on; drape the body and collar without sleeves first, since that answers the collar question.
 - Evidence: this session's FashionCraft check results (seam gaps 101 mm at the back armholes with the twisted
   sleeves; 12 of 12 seams open, strain 7,559% on GPU; 6 of 12 closed on CPU in 30 s)
-- Status: open
+- Status: folded into docs/drape-tools.md (2026-11-30)
 
 ### 2026-11-30 · Tooling · Pattern-and-drape in Blender's own cloth: first try crumpled; FashionCraft added for this stage
 `tools/drape_hello_owlie_jacket.py` cuts the Hello Owlie jacket as flat panels (back and fronts with the funnel collar
@@ -610,7 +638,7 @@ neck stand-in. The placement, not the pattern, failed. The user then installed F
 (`claude mcp add fashioncraft -- ...\FashionCraft\fashioncraft-cli.exe mcp`). Its tools need the window open and
 Settings > AI agents switched on; a session started before the add doesn't see them.
 - Evidence: the files above; FashionCraft docs `docs/agents.md` in its repo (read 2026-11-30)
-- Status: open. Next: the same pattern in FashionCraft on HUM_F (rest pose), exported to Blender
+- Status: folded into docs/drape-tools.md (2026-11-30)
 
 ### 2026-11-30 · Reference · The picture is the garment worn; read construction from it, not surfaces
 From a garment-reconstruction research report the user supplied (`garment-reconstruction-deep-research-report.md`,
@@ -640,14 +668,14 @@ leaning front edges), thinned to 14,000 triangles and given its lining inward. W
   the armhole; the body tube closes to a point above the hem at mid-back, so carry the band's ring down as a second
   closed piece; along a cut edge, offset the lining in the cut's own plane or it folds over the closing strip.
 - Evidence: `projects/hello-owlie/reference/trial-jacket-clay.png`, `projects/hello-owlie-jacket/review/stage3-jacket.json`
-- Status: open
+- Status: nothing to fold: that jacket was replaced by one cut from Larian's coat, and its method (tubes joined by a union) is not one to repeat (2026-11-30)
 
 ### 2026-11-29 · Modelling · Measure the body's foot before trusting a painted boot's length
 Hello Owlie's padded boot, built at the painted length, ended 0.5 cm in front of the body's toes (foot 24.8 cm: toe
 14.6 forward, heel 10.3 back; boot upper 15.1 / 12.1). The user saw it in clay: "the foot looks rather short. does
 the model's foot comfortably sit inside the boot?" Lengthened 2.5 cm [mine] to 3.0 cm of room; to be judged in game.
 - Evidence: `tools/create_hello_owlie_boots.py` (`KEYS["front"]`), `projects/hello-owlie/reference/trial-boots-toe.png`
-- Status: open
+- Status: folded into the skill's references/footwear.md §2 (2026-11-30)
 
 ### 2026-11-29 · Modelling · A patch cut from artwork alpha needs a blurred field; hanging hardware on a taut line
 - `tools/ho_patch.py` cuts a raised patch to a drawing's outline. Alpha is nearly on or off, so a cell-by-cell cut
@@ -660,7 +688,7 @@ the model's foot comfortably sit inside the boot?" Lengthened 2.5 cm [mine] to 3
 - The user, 2026-11-29: anything that sits out "has real depth and not 'painted on' look" (eyelets became raised
   rings, quilting is shape, zip teeth are blocks).
 - Evidence: `projects/hello-owlie/reference/trial-garters-clay.png`, `trial-crop-top-clay.png`
-- Status: open
+- Status: folded into the skill's references/garment-details.md §4 (2026-11-30); real depth was already in SKILL.md
 
 ### 2026-11-29 · Packaging · A collection mod reuses each outfit's own item identities
 The user wants a second mod gathering every released outfit, for players who don't want to add each outfit mod
@@ -683,7 +711,7 @@ anywhere on the jacket". Faults seen: sleeve colours differ arm to arm and view 
 as a thick disc edge-on in side views; small rips come out as star marks.
 - Evidence: `projects/hello-owlie/reference/pack/objects.md`, sheets `projects/hello-owlie/reference/trial-*.png`,
   prompts in `reference/game/hello-owlie/refpack/prompts/`
-- Status: open
+- Status: folded into docs/reference-pack-workflow.md (step 3) (2026-11-30)
 
 ### 2026-11-29 · Tooling · Make 4K BG3 window captures DPI-aware
 The BG3 MCP screenshot helper's 960 × 540 preview showed only the upper-left quarter of this 4K client. A native
@@ -6264,22 +6292,6 @@ at 320 × 180. A targeted edit moved the gold leader dot onto the belt buckle.
 - Status: nothing to fold: docs/modio-thumbnail-template.md already has the brief name the character and the files to
   read (2026-11-24); final saved as the sole bundle `art/modio/` PNG; no publication or build
 
-### 2026-11-30: a second outfit's thumbnail through the same script
-
-Hello Owlie's mod.io thumbnail came out of `tools/compose_mosh_pit_thumbnail.py` with a per-outfit spec
-(`--spec=projects/hello-owlie/thumbnail.json`: title, tagline, painting, items, leader dot, glow and gem colour); Mosh
-Pit's own output is byte-identical with no spec. One paint pass over the user's screenshot, two candidates, $0.14.
-What the screenshot hides, the painting invents: the game's button prompts covered the boot soles, and both candidates
-gave them a lugged tread the model lacks. Ask for a screenshot with the feet clear of the prompts, or describe the
-soles in the prompt. Record: `projects/hello-owlie/thumbnail-brief.md`.
-
-### 2026-11-30: read the listing against the item as it last shipped
-
-Hello Owlie's summary and jacket tooltip still said "padded" two weeks of builds after the padding went (1.0.0.17).
-Filling the listing found it; the summary is the Mod Manager text, so the fix needs a build. The pictures' character
-used Faces of Faerun (Aloija), not Elven Head Pack: check which head mod a picture shows before crediting
-(`projects/hello-owlie/publishing/modio-listing.md`, review questions 5 and 6).
-
 ### 2026-11-30 · Turnarounds · Check what a garment-only render exposes through the body
 
 Hello Owlie's garment-only back render shows the front garter drops through the
@@ -6287,3 +6299,5 @@ empty thighs. The first generated sheet put those drops on the back. The worn
 rear view shows the thigh bands and their rear adjusters. Check the construction
 or a dressed render when a body would hide parts of a garment-only reference.
 Evidence: [garter construction](../tools/create_hello_owlie_garters.py#L3).
+- Status: folded into the skill's references/reference-matching.md §1 (2026-11-30)
+

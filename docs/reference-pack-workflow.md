@@ -124,6 +124,11 @@ the user (i.e. me) to identify objects that should be rendered as separate thing
 - The model paints between the marks. It invents only what the front can't show.
 - Left and right come from the picture, not from a file name (skill rule).
 
+**An optional layer** (a jacket over a top): paint each view twice, without it and with it, so the under-layer's straps,
+sides and back are seen and not guessed. Fix the count of a repeated motif in words ("exactly", and where none go).
+Hello Owlie: 9 pictures, $1.08. Faults to expect: sleeve colours that differ view to view, a flat patch painted as a
+thick disc edge-on, small rips as star marks.
+
 ### 4. The back is the user's choice
 - What the front can't show is a design decision. Make two or three options for it and let the user pick.
 

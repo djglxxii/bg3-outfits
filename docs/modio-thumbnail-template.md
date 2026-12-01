@@ -103,6 +103,11 @@ chained edit in it (`tools/compose_mosh_pit_thumbnail.py`, `projects/mosh-pit/th
 - the item pictures are the inventory icons (real alpha); the title, tagline and labels are set in a system serif, so
   they can't be misspelled; the leader line is drawn.
 
+Another outfit reuses the script with a spec: `python tools/compose_mosh_pit_thumbnail.py --spec=projects/<bundle>/thumbnail.json`
+(title, tagline, painting, output, items with the tall panel first, leader dot, optional glow and gem colours). Hello
+Owlie's cover was made this way (`projects/hello-owlie/thumbnail-brief.md`). In the user's screenshot, keep the feet
+clear of the game's button prompts: the painting invents what they cover.
+
 A new tagline or a different painting is a rerun of the script, not a new image.
 
 ### After generating

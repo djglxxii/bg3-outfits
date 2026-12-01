@@ -61,6 +61,8 @@ scale beside yours and the vanilla foot, then ray-cast its front and top profile
   arch takes in the upper's shadowed foot and reads high.
 - **The photo is evidence, not the target.** Show a change beside the approved version. The photo's taller platform
   (r15) lost to r14: "I think I like r14 a bit more".
+- **Measure the body's foot before building to a painted length.** A padded boot at the painted length ended 0.5 cm in
+  front of the toes (foot 24.8 cm [measured]); the user saw it in clay. It got 2.5 cm more [mine], passed in game.
 - **Turnaround sheets look down on the feet** (`reference-matching.md`, "Compare footwear from the sheet's own
   elevation").
 - **Build in the drawn frame.** The Sock Hop shoe is drawn with the foot 3° toe-up from the rest pose. Turn the leg
@@ -104,6 +106,10 @@ The method is `modelling.md`'s "Solids sampled in rings" on `shoelib` (`sl.Solid
 - **Straps and buckles:** thickness and bevel, `modelling.md`, "Straps on a surface"; a frame's corners and what a
   buckle costs in triangles, "Rigid hardware". The first Mosh Pit boots came to 42,866 triangles a pair with four
   straps at 634 each.
+- **Fur and fibre shells are their own mesh, kept whole at every distance.** In one mesh with the boot, the far levels'
+  tolerances (0.75 to 3 mm) equal the shells' spacing and fold the layers into each other: "distortion in the boot
+  'fur' at extreme distances". A `_Fur` mesh with `"keep": ["Fur"]` in `art/lods.json` passed in game (Hello Owlie
+  1.0.0.21; `docs/windows-workflow.md`, distance versions).
 - **Keep a switch for a size the user may revisit.** `--toe=<mm>` stretches the forefoot from the arch's end to the
   tip; the heel, arch and strap stay, and 0 rebuilds the old shoe. The toe went +35 mm, passed in game, then back to
   +25 on the user's word, each time one rerun of the stages.

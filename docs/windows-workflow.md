@@ -328,6 +328,11 @@ mesh at the distance where the level starts and at 2.2 m, and the third writes t
 `scripts/lodlib.py`'s docstring, its settings in `make_lods.py`'s. The levels' tolerances are in
 millimetres; half a pixel at 4K (2160 lines, 30° lens) is 0.75 mm at 6 m, 1.5 mm at 12 m and 3 mm at 25 m [mine].
 
+`art/lods.json` may list `"keep": ["<mesh suffix>"]`: those meshes are copied whole to every level. Use it for layered
+see-through shells (fur, fibres), which simplification folds into each other (Hello Owlie's boots: `"keep": ["Fur"]`,
+7,220 triangles at every level). Read `texture_mm` in `review/lods.json`: a 99th percentile in hundreds of mm means
+triangles collapsed across UV islands.
+
 **Cloth settings and proxies** (read from the local game's `HumanArmor.lsx`, its GR2s and the studied mods,
 2026-11-25). Settings on a directly simulated mesh work in game (Sock Hop tests 1.0.0.1-1.0.0.3, skirt B1). Proxies from
 this builder work in game: the Sock Hop dress ships on one, made of the skirt's own outside, so each drawn vertex follows

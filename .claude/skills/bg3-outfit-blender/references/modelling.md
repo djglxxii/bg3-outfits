@@ -126,6 +126,55 @@ Found building real holes through a patch pocket on a seat (Mosh Pit, 2026-11-29
   millimetre and not quite flat, with a round prong that tapers and clears both bars by twice the dent, read right;
   the user asked for it on every buckle (`cast_buckle` in `tools/mp_objlib.py`).
 
+## Start from a garment the game already wears
+
+For a kind of garment not built here before, find an example first (SKILL.md, Lessons). For a fitted garment with set-in
+sleeves or a collar, starting from one of Larian's is the first route to try: its cut, walls, weights and UVs already
+work in the game's motion. Hello Owlie's jacket went generated tubes, a pattern drape (failed in game), then Larian's
+`HUM_F_CLT_Jacket_C`, which passed once nothing more was added to it (`tools/create_hello_owlie_jacket_base.py`;
+`docs/validation.md`, "Hello Owlie jacket built on Larian's coat" and "Hello Owlie Outfit 1.0.0.21"). Every round after
+the first came from an addition: padding, a two-sided shader, a separate zip, faces removed as hidden.
+
+- **Finding one.** A clothes mod with templates and no meshes lists Larian's garments by look: each template's
+  Equipment visuals resolve in `Shared.pak`'s clothing banks to a GR2 in `Models.pak`
+  (`python outfit.py reference --package Models --search HUM_F_CLT`). Larian's women's jackets run 6,851 to 10,082
+  triangles and are smooth: the folds are in the normal map [measured]. Extracts stay in `reference/game/`.
+- **Read it before cutting.** Count its walls (outside and lining), its open edges and its own crossings, at rest and
+  in the game's idle. It was cut for another under-layer: that coat ran 2-3 cm inside a crop top's bust.
+- **Tell the walls apart by the skin's normal at the nearest point,** not by the line from the skin to the face. Inside
+  a bulge that line points inward and the walls come out swapped (235 crossings until fixed).
+- **Move a panel as one smooth field,** the same for every layer on that line (the fronts forward by a field over x and
+  z). A per-vertex lift tore the front edges. Judge a lift on face and edge middles too: triangles 2 cm across cut a
+  bust their vertices cleared (490 crossings).
+- **New ends grow from the cut edge.** Cuffs and bands are rings carried on from the cut loop; they take the source's
+  weights at the nearest place of the source, or the cut edge's.
+- **Mirror the good side when the source isn't symmetric** (a coat that buttons one way). Cut at the middle, copy the
+  half the user passed, swap its weights to the opposite bones, and snap vertices within 0.5 mm of the middle first or
+  the export refuses slivers. Name the side by the rig's bone names (`_L`, `_R`), not by the picture.
+- **Nothing is "hidden" until seen in the pose that opens it.** Before deleting faces as an unseen inner layer, render
+  them with arms raised for an armpit, a deep bend for a crotch or elbow. 333 faces removed round each armhole were the
+  underarm itself, and in game the armpit opened when she raised her arms.
+- **Padding a fitted garment** makes faults wherever two padded surfaces fold onto each other (armpit, elbow crease),
+  and none can go where a collar or lapel lies on the wall. The user dropped it for the source's own thickness. If a
+  design needs it, thin it to nothing toward those folds before the first build.
+- **Keep new faces to quads and triangles,** and dissolve slivers in anything cut by a grid: the exporter splits larger
+  faces its own way and stops on faces that collapse in UV space, after the UV gate has passed.
+- **The game hides the limb under such a garment.** Unpadded, the sleeves crossed the arm's skin at rest (182 pairs);
+  the item's `mask_slots` took `upperarm` and `lowerarm` (`docs/outfit-art-workflow.md`).
+- **Keep its shader.** `texturing.md`, Pitfalls.
+- **Judge it in the game's loops beside the untouched source** (`skinning.md`, "What the counts don't tell").
+- Open: Larian's terms for shipping an edited game mesh are not checked. Its GLB stays out of Git (`AGENTS.md`).
+
+### Draped from a pattern
+
+A garment cut as flat panels and draped in a cloth tool (Marvelous Designer, FashionCraft, Blender's cloth) hangs like
+cloth at rest, but the one tried failed in game: a 39,005-triangle A-pose drape full of real wrinkles, skinned to
+arms-down, was "a complete total mess" (Hello Owlie 1.0.0.7) after passing every check at rest. In the game's idle it
+crossed itself 3,360 times against 360 for the jacket cut from Larian's. Not a stage of the method. If one is tried
+again [mine]: only for a loose, hanging garment with no example to start from, reduced to a smooth shell of the
+triangle count Larian uses, and posed in the game's idle beside a Larian garment before any build. What the trial
+taught about construction is in "First: what object is it?"; the tools' quirks are in `docs/drape-tools.md`.
+
 ## Why generators
 
 - **Iteration is a constant change.** "The collar is too low", "the strap sits too far back": each

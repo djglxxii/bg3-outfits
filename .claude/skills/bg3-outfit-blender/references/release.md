@@ -149,6 +149,15 @@ brief: what to deliver, what to attach, a shared prompt, and the checks after ge
   The user objects to advertising it. Leave it out of listings, release notes, credits and Mod
   Manager text.
 
+- **Icons through the image API, when the user asks for that route.** One call per icon with the item's own reference
+  render attached and a transparent background (`tools/refpack_call.py --background=transparent`), then
+  `tools/fit_mosh_pit_icons.py`. A combined item's reference paints each garment's collection with its own previews.
+  Four icons passed first time for $0.26 (`projects/hello-owlie/icon-brief.md`).
+- **A second outfit's cover is a spec, not a new script:** `tools/compose_mosh_pit_thumbnail.py --spec=<json>` (title,
+  tagline, painting, items, leader dot, glow and gem colours; `projects/hello-owlie/thumbnail.json`).
+- **What a screenshot hides, the painting invents.** The game's button prompts covered the boot soles and both
+  candidates painted a tread the model lacks. Ask for the feet clear of the prompts, or describe the hidden part.
+
 ## 2. Player-facing text
 
 - **Name bodies the way the game does.** Write "Body Type 1 humans, elves, half-elves, drow and
@@ -224,6 +233,10 @@ brief: what to deliver, what to attach, a shared prompt, and the checks after ge
   browser's search found the other. One line under Credits names both and says neither is needed
   (`projects/y2k/publishing/modio-listing.md`, "Credits" and review question 4). Leave it out when the pictures show
   no such mod: Sock Hop's Shadowheart (the user, 2026-11-27: "drop the credit line for this page").
+- **Check which mods the picture's character uses before crediting.** It isn't always the same head mod: Hello Owlie's
+  was Faces of Faerun (Aloija), read from the pak's `meta.lsx` at the user's word.
+- **Read the summary and tooltips against the item as last built.** A jacket still said "padded" in both after the
+  padding went; the summary is the Mod Manager text, so the fix needs a build before the Toolkit sync.
 - **The Mod Manager description** is the manifest's `description` (`bundle.json` for a bundle).
   Make it the mod.io summary word for word, at most 250 characters. Count it when you write it. Y2K's had
   251, which showed only after the first sync, so the build and the sync were done twice. A bundle's build

@@ -109,6 +109,13 @@ Where each fact comes from:
 | Pale cracks, scuffs or thread on a near-black part come out as faint dark lines | The game multiplies BM by the dye, so no texel is paler than its channel's default | Put the pale marks on a channel of their own and ramp their tone up from near black where they join; tell the user a dye then recolours them (`texturing.md` §2) | preview |
 | A pressed badge's letters all but vanish on a white part | The darkening was tuned on a black part; the game reads BM as linear, so 0.20 darker draws at 0.90 of a white face | Choose it on the `--as-built` preview against the approved look (0.40 gave 0.79 on Aerobics' keeper; `texturing.md` §2) | in game |
 | A piece sold on its own is refused: "every vertex … follows the same bone" | Joined to pieces on other bones it was safe; split off, it is a one-bone mesh | Check a piece's bones again when it leaves a joined item; 2/255 of a second bone on one hidden vertex (`skinning.md`, "Rigid items") | builder |
+| Coloured shards at a fold (the front of an armpit, arm down) | Back faces of triangles that come through the fold, on a two-sided shader. A fitted set-in sleeve folds through itself; Larian's own coat does | A one-sided shader for that garment (`two_sided_suffix` for the rest of the item). Compare with the untouched source in the same pose before changing the mesh (`texturing.md`, Pitfalls) | in game (Hello Owlie 1.0.0.16) |
+| A hole at the armpit when the arms go up | Faces removed as a "hidden inner layer" were the underarm | Restore them. Look at a place in the pose that opens it before deleting anything as hidden (`modelling.md`, "Start from a garment the game already wears") | in game (1.0.0.18) |
+| A separate zip or piping floats off a thick, rounded edge, with gaps | Its parts follow different vertices of a layered edge | Paint it in the edge's texture; if it must be an object, weights per station (`garment-details.md` §4, `skinning.md`) | in game (1.0.0.9 to 1.0.0.11) |
+| A painted trim also shows on the layer underneath (the chest under a lapel) | Painted by distance in a view, which takes every layer on that line | Pick the faces first and bound the depth to the layer; check from below (`texturing.md`, Pitfalls) | in game (1.0.0.12) |
+| Fur distorts or flickers far away | The far levels folded its see-through shells into each other | Fur in its own mesh, `"keep"` in `art/lods.json` (`footwear.md` §3) | in game (1.0.0.20, fixed 1.0.0.21) |
+| A garment clean in every rest check is crumpled and torn in game | A dense, wrinkled drape made arms-out, skinned to arms-down; rest checks don't pose it | Pose every candidate in the game's idle and run beside a Larian garment of its kind before a build (`skinning.md`, "What the counts don't tell"; `modelling.md`, "Draped from a pattern") | in game (1.0.0.7) |
+| A panel's colour stops at a vertical edge down the side | The region was split by bone weights, which follow the rig | Split by a level, a seam or the pattern piece (`texturing.md`, Pitfalls) | preview, the user |
 
 ## Divine and the builder
 
@@ -133,6 +140,7 @@ Where each fact comes from:
 | The builder finds no clear block for the cut-out shader | The atlas is packed too densely for `Atlas.clear_block`, whose fill reaches further than its step count | Fall back to `texlib.free_block`, which searches by true distance (Aerobics' footwear: 128 px found) | tested |
 | Packing silently omits files | Staging under a dot-prefixed directory | Use `build-` staging. The builder already does | repo |
 | `[FATAL] Cannot proceed without absolute path [E2]` | Divine was given a relative `-s` or `-d` path (in a study script or by hand) | Pass absolute paths (`Path.resolve()`); from Git Bash, `cygpath -wa` | repo |
+| Export stops: "faces collapse to a point or line in UV space", after the UV gate passed | A face of more than four corners split by the exporter, or a sliver (a grid-cut patch, a mirror's middle) | Quads and triangles only; dissolve degenerate faces; snap vertices within 0.5 mm of the middle before mirroring | exporter (Hello Owlie) |
 
 ## Icons, the Toolkit and release
 

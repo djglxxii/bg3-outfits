@@ -94,6 +94,18 @@ Dolphin Shorts (`docs/third-party-mod-study.md`, "Soft cloth folds"), and read f
   Studs and rivets on base rings 0.25 mm off the cloth.
 - [ ] **Metal at roughness about 0.32 and metalness 1,** with its own dye channel (Metal_Primary).
 
+- [ ] **A zip, piping or binding that must hug a thick, rounded or layered edge is painted in that edge's
+  texture,** teeth and tape with relief. Three builds of a separate zip object showed gaps in game; the user: "can we
+  simply 'paint it on'?" (Hello Owlie 1.0.0.11). It is the user's exception to real depth, for a thing ON an edge.
+  Measure the band in the view it is seen from, on the edge's own faces (`texturing.md`, Pitfalls).
+- [ ] **Hardware and trim sizes checked against the source before the first build.** A zip tape carried over at
+  11.5 mm read as "huge"; the source's was about a quarter of that (2.9 mm).
+- [ ] **A path on a garment that could run two ways is shown on a picture first.** "To the end of the collar" was the
+  lapel's tip, not the neck.
+- [ ] **A raised patch cut from artwork:** blur the alpha over about three cells and cut at half, or the outline is a
+  staircase (`tools/ho_patch.py`). A taut strap is the upper hull of what it must clear between its ends, with rings
+  and charms rigid in that line's frame.
+
 ## 5. Layers
 
 - [ ] **Each layer clears the one under it** by at least 1 mm (frills over straps 1.5 mm), and clears it
