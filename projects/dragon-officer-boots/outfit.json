@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "module": "DragonOfficerBoots",
+  "name": "Dragon Officer Boots",
+  "author": "djgLXXII",
+  "description": "Knee-high leather boots laced up the front, with a low heel, a pointed toe, and tooling on the cuffs and toe caps.",
+  "version": [
+    1,
+    0,
+    0,
+    0
+  ],
+  "uuid": "02d724e9-6924-4288-b412-f51795799dbc",
+  "template_uuid": "2f738feb-5e86-4404-9a89-1ab5792b35c7",
+  "display_handle": "h3e598750g4587g4f07g8c20g831c99f851d6",
+  "description_handle": "h5db3e5beg7ac8g4d88gb174g46891d06c96d",
+  "kind": "camp-boots",
+  "slot": "boots",
+  "using": "ARM_Camp_Shoes",
+  "parent_template": "6bb7a595-7646-48a9-9c44-d39f16c1c5cb",
+  "rarity": "Common",
+  "value": 1,
+  "weight": 1,
+  "armor_class": null,
+  "icon": "Item_ARM_Leather_3",
+  "treasure_table": "TUT_Chest_Potions",
+  "bodies": [
+    "HUM_F"
+  ]
+}

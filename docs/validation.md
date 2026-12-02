@@ -3108,3 +3108,30 @@ allowed differences, logo identical. Backed up as `projects/mosh-pit/dist/publis
 The manifest is at 1.0.0.18 to match; the next build must be above it. The profile had no Mosh Pit entry at the time
 (`modsettings.lsx` rewritten 17:58, the Toolkit open), so none was raised. The page was not read here. The Outfit Pack
 stays at Publish Local 1.0.0.12, not on mod.io.
+
+## Harlequin Outfit: Body Type 1, in game and Publish Local 1.0.0.15 (2026-12-01)
+
+Three items in the Harlequin Pouch: the Harlequin Motley (camp clothes), the Harlequin Heels and Stockings (camp shoes)
+and the Harlequin Glove (Underwear slot), for `HUM_F`. Not on mod.io yet.
+
+| Build | What the user saw |
+|---|---|
+| 1.0.0.1 | Motley only. The pendant "glued to the chest"; the straps "disconnected". |
+| 1.0.0.2 | Pendant on the choker's weights, strap ends lapped onto the cloth: "That looks better", still "somewhat disconnected" zoomed in. |
+| 1.0.0.3 | Straps rebuilt as continuations of the edge piping: "That looks absolutely perfect ... absolutely the way to do straps in the future". |
+| 1.0.0.4 | Heels and stockings added: "The legs look great". The Motley's raised interior strips showed as "disconnected gold strands". |
+| 1.0.0.5-7 | The band and interior gold lines painted in the texture: "the painting looks good"; lines run on under the crotch (1.0.0.6); the line at the band's corner joined (1.0.0.7): "That looks fantasticc". |
+| 1.0.0.8-9 | Glove added: "looks really good"; the gold band's uneven highlight fixed by flattening the mesh there (1.0.0.9): "This is now perfect". |
+| 1.0.0.13 (Publish Local) | "gloves looks fine on tiefling. no prbolems." |
+
+- Seen on every Body Type 1 race (the user, 2026-12-01, Publish Local 1.0.0.15: "I've checked all compatible races. they
+  all look fine"). Not seen: dyes; an existing save's chest.
+- Toolkit identity `cb4dfc5e-151d-08d5-5d80-2e048f11d475`, adopted at 1.0.0.12; the earlier test module (`aaa12301`)
+  and its profile entry were retired by hand (backup `projects/harlequin/dist/deployment-backups/20261201-203111-retire-old-identity`).
+- Publish Local 1.0.0.13 and 1.0.0.15 audited with `tools/audit_publish_local.py`: 58 files the same; only ours has the
+  top-level `.loca`; `GUI/metadata.lsf` and `meta.lsx` differ, as on every Toolkit pak; the logo is byte-identical to
+  `projects/harlequin/art/modio/`. 1.0.0.15: Version64 36028797018963983, MD5 5aad667060a43d6739d262b3eff643c3,
+  PublishHandle 0. The profile entry already carried both values (written by the game or the Toolkit), so no raise
+  was needed. The pak is backed up under `projects/harlequin/dist/deployment-backups/`.
+- Release art and text: `projects/harlequin/icon-brief.md`, `thumbnail-brief.md`, `publishing/modio-listing.md`.
+

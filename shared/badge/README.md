@@ -36,3 +36,4 @@ No metadata: check with `python outfit.py strip-metadata --check shared`.
 | Y2K Street Outfit | rear leather patch of the jeans | 1.0.0.3 | passed in 1.0.0.4, its reading direction on the list (`docs/validation.md`) |
 | Mosh Pit Outfit | the belt's back, beside the centre loop, pressed black on black | 1.0.0.9 | passed in 1.0.0.12 ("I checked the badge -- looks good", 2026-11-29) |
 | Mulhorandi Priestess Outfit | a bronze clasp plaque (69 x 30 mm) in place of the two discs at the centre of the belt's back, pressed | 1.0.0.11 | not seen yet |
+| Dragon Officer Outfit | the belt's back at its middle, pressed into brown leather under the studs (8 texels a mm; darker 0.30 [mine]) | 1.0.0.11 | passed ("badge is fine", 2026-12-02) |

@@ -3,12 +3,12 @@
   "module": "HarlequinMotley",
   "name": "Harlequin Motley",
   "author": "djgLXXII",
-  "description": "A two-tone harlequin bodysuit with gold piping, garter straps and a choker.",
+  "description": "A satin bodysuit split down the middle: black with gold pinstripes on one side, purple with white polka dots on the other. It has gold piping, garter straps and a gold choker.",
   "version": [
     1,
     0,
     0,
-    2
+    14
   ],
   "uuid": "f13a80a5-17f2-4642-8aca-7471e75f10a9",
   "template_uuid": "10368185-b71c-481e-b986-8926fb9c45ef",

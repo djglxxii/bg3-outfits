@@ -1,0 +1,263 @@
+"""Harlequin Outfit, stage 6: the maps of the heels and stockings item, on the stage-5 layout
+(tools/uv_harlequin.py --item=boots).
+
+  blender.cmd --background reference/game/workbench/harlequin.blend --python-exit-code 1
+      --python tools/texture_harlequin_boots.py -- [--size=4096] [--rebake] [--out=<dir>]
+
+A fork of tools/texture_harlequin.py (the Motley's: its swatches, world-space reading and encoding), without the Motley's
+pattern. Materials by piece: the boot and its sole and heel gold patent, the strap and the stockings' bands the Motley's
+gold leather, the buckle and zip its gold metal, the outsole and top-lift black rubber, her right stocking purple and
+her left black. Channels as the Motley's, so one dye changes both items alike: Cloth_Primary purple, Cloth_Secondary
+black, Leather_Primary gold leather and patent, Metal_Primary gold hardware. Every number without a source is [mine].
+"""
+import json
+import math
+import sys
+import time
+from pathlib import Path
+
+import bpy
+import numpy as np
+from mathutils.bvhtree import BVHTree
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / ".claude/skills/bg3-outfit-blender/scripts"))
+import texlib as tl  # noqa: E402
+
+ARGS = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
+OPT = dict(a[2:].split("=", 1) if "=" in a else (a[2:], "1") for a in ARGS if a.startswith("--"))
+ITEM, SIZE = "boots", int(OPT.get("size", "4096"))
+COLL, PROJECT = "HQ_BootsItem", "harlequin-boots"
+PROJECT = ROOT / "projects" / PROJECT
+CACHE = ROOT / f"reference/game/workbench/build-harlequin-tex-{ITEM}"
+SWATCH = ROOT / "reference/game/harlequin/refpack/out"
+OUT = Path(OPT["out"]).resolve() if "out" in OPT else None
+TEX, MATJSON = (OUT, OUT / "material.json") if OUT else (PROJECT / "art/textures", PROJECT / "art/material.json")
+REPORT = (OUT or ROOT / "projects/harlequin/review") / f"stage6-texture-{ITEM}.json"
+for d in (TEX, CACHE, REPORT.parent):
+    d.mkdir(parents=True, exist_ok=True)
+T0 = time.time()
+H0 = 0.0068
+LUM = np.array([0.2126, 0.7152, 0.0722])
+AO_SIZE, AO_DISTANCE, AO_SAMPLES, AO_FLOOR = 2048, 0.02, 64, 0.45
+CAST = float(OPT.get("cast", 0.12))                              # how far a texel's colour may leave its dye's, each way
+TILE_MM = dict(satin=150.0, gold=150.0)          # [prompt]
+FLAT_PX, FADE_PX, RELIEF_PX = 96, 96, 10
+# material: swatch, dye channel, mean tone, roughness, relief (mm for one standard deviation of the swatch's fine detail,
+# set so the normal's mean tilt is 3 to 5 degrees: at 0.09 mm the leather's was 12, far past fine leather's 2 to 4)
+MATS = {
+    "purple":    dict(sw="satin", dye="Cloth_Primary", tone=0.42, rough=0.52, relief=0.012),
+    "black":     dict(sw="satin", dye="Cloth_Secondary", tone=0.42, rough=0.52, relief=0.012, target=(0.010, 0.010, 0.013)),
+    "goldleath": dict(sw="gold", dye="Leather_Primary", tone=0.50, rough=0.34, relief=0.022, metal=0.85),
+    # the boots' patent: the Motley's gold leather with a mirror finish (the source's boots are the shiniest thing on her):
+    # the grain almost gone and the roughness near the encoder's floor [mine]
+    "patent":    dict(sw="gold", dye="Leather_Primary", tone=0.55, rough=0.19, relief=0.004, metal=0.85),
+    "goldmetal": dict(sw=None, dye="Metal_Primary", tone=0.82, rough=0.28, metal=1.0, target=(0.72, 0.47, 0.13)),
+    "rubber":    dict(sw=None, dye="Cloth_Secondary", tone=0.40, rough=0.78, target=(0.010, 0.010, 0.013)),
+}
+PIECE_MAT = {"HQ_BootUpper": "patent", "HQ_BootSole": "patent", "HQ_BootStrap": "goldleath", "HQ_BootBuckle": "goldmetal",
+             "HQ_BootZip": "goldmetal", "HQ_Stocking": "purple"}
+# the outsole and the heel's top-lift are black rubber; the stocking's band is the Motley's gold leather
+REGION_MAT = {("HQ_BootSole", 95): "rubber", ("HQ_BootSole", 97): "rubber", ("HQ_Stocking", 107): "goldleath"}
+XLIM = 0.16
+
+
+def log(*a):
+    print("OUT", *a, flush=True)
+
+
+# ---------------------------------------------------------------------------------------------------- swatches
+def swatch(name):
+    """(h, w, 4) float32: linear RGB over the swatch's mean luminance (so its luminance averages 1), and its relief in
+    standard deviations; and the swatch's mean linear colour. Flattened, then cross-faded at the edges so it tiles."""
+    f = CACHE.parent / f"build-harlequin-swatch-{name}.npz"
+    src = SWATCH / f"swatch-{name}.png"
+    if f.exists() and f.stat().st_mtime > src.stat().st_mtime and "rebake" not in OPT:
+        z = np.load(f)
+        return z["img"], z["mean"]
+    rgb = tl.lin(tl.load_png(src)[..., :3]).astype(np.float32)
+    mean = rgb.reshape(-1, 3).mean(0)
+    rgb = rgb / np.maximum(tl.box_blur(rgb, FLAT_PX), 1e-4) * mean            # the slow drift out; box_blur wraps
+    lum = np.sqrt(np.clip(rgb @ LUM.astype(np.float32), 0, None))             # a perceptual-ish scale for the relief
+    hgt = lum - tl.box_blur(lum, RELIEF_PX)
+    hgt = np.clip(hgt / max(float(hgt.std()), 1e-6), -3, 3)
+    img = np.concatenate([rgb / float(mean @ LUM), hgt[..., None]], 2)
+    for axis in (0, 1):                                                       # cross-fade the last FADE_PX into the first
+        n = img.shape[axis]
+        w = np.linspace(0, 1, FADE_PX, dtype=np.float32).reshape((-1, 1, 1) if axis == 0 else (1, -1, 1))
+        head, tail = np.take(img, range(FADE_PX), axis), np.take(img, range(n - FADE_PX, n), axis)
+        body = np.take(img, range(FADE_PX, n - FADE_PX), axis)
+        img = np.concatenate([w * head + (1 - w) * tail, body], axis)
+    np.savez(f, img=img.astype(np.float32), mean=mean)
+    return img.astype(np.float32), mean
+
+
+def triplanar(img, mm, N, tile_mm, full_px):
+    """img read at world points mm (n, 3) from the side each normal faces. full_px: the swatch's size before the cross-fade
+    cropped it, which is what tile_mm measured."""
+    s = full_px / tile_mm
+    out = np.zeros((len(mm), img.shape[2]), np.float32)
+    for a in range(0, len(mm), 1500000):
+        p, n = mm[a:a + 1500000] * s, np.abs(N[a:a + 1500000]).astype(np.float64) ** 8
+        n /= n.sum(1, keepdims=True)
+        acc = 0
+        for ax, (i, j) in enumerate(((1, 2), (0, 2), (0, 1))):
+            acc = acc + n[:, ax, None] * tl.bilinear(img, p[:, i], p[:, j])
+        out[a:a + 1500000] = acc
+    return out
+
+
+# ---------------------------------------------------------------------------------------------------- the bake
+objs = sorted((o for o in bpy.data.collections[COLL].objects if o.name != "HQ_Leg_Form"), key=lambda o: o.name)
+names = [o.name for o in objs]
+attrs = {"region": "HQ_Region"}
+meshes = [tl.mesh_arrays(o, attrs, split=(0, 0)) for o in objs]
+bake = tl.bake_texels(meshes, SIZE)
+idx, piece, face, P, N, btri, bary = (bake[k] for k in ("idx", "piece", "face", "P", "N", "tri", "bary"))
+n = len(idx)
+mm = P * 1000.0
+log("pieces", len(objs), "texels", n, "fill %.1f%%" % (100 * n / SIZE ** 2), "bake %.0f s" % (time.time() - T0))
+
+
+def face_tpm(m):
+    uv, co = m["uv"][m["tl"]].astype(np.float64), m["co"][m["lv"][m["tl"]]]
+    e1, e2 = uv[:, 1] - uv[:, 0], uv[:, 2] - uv[:, 0]
+    a_uv = np.abs(e1[:, 0] * e2[:, 1] - e1[:, 1] * e2[:, 0]) / 2
+    a_3d = np.linalg.norm(np.cross(co[:, 1] - co[:, 0], co[:, 2] - co[:, 0]), axis=1) / 2
+    k = len(m["ls"])
+    return np.sqrt(np.bincount(m["tp"], a_uv, k) / np.maximum(np.bincount(m["tp"], a_3d, k), 1e-12)) * SIZE
+
+
+tpm = np.zeros(n)                                                # texels a metre, per texel
+region = np.zeros(n, np.int32)
+for p, m in enumerate(meshes):
+    sel = piece == p
+    tpm[sel] = face_tpm(m)[face[sel]]
+    region[sel] = m["region"][face[sel]]
+tpm = np.clip(tpm, 300, 20000)
+mat = np.empty(n, "U10")
+for p, name in enumerate(names):
+    sel = piece == p
+    mat[sel] = PIECE_MAT[name]
+    for (nm_, reg), key in REGION_MAT.items():
+        if nm_ == name:
+            mat[sel & (region == reg)] = key
+
+# her left stocking is black (workbench +x is her left), her right purple [source]
+ist = names.index("HQ_Stocking")
+mat[(piece == ist) & (region == 106) & (P[:, 0] > 0)] = "black"
+log("stocking texels", {k: int(((piece == ist) & (mat == k)).sum()) for k in ("purple", "black", "goldleath")})
+
+ao_file = CACHE / "ao.npy"
+if "rebake" in OPT or not ao_file.exists() or ao_file.stat().st_mtime < Path(bpy.data.filepath).stat().st_mtime:
+    np.save(ao_file, tl.bake_ao(meshes, AO_SIZE, AO_DISTANCE, AO_SAMPLES))
+    log("AO baked, %.0f s" % (time.time() - T0))
+ao = tl.sample_ao(np.load(ao_file), idx, SIZE).astype(np.float32)
+
+tone = np.zeros(n, np.float32)
+rough = np.zeros(n, np.float32)
+metal = np.zeros(n, np.float32)
+H = np.zeros(n, np.float32)                                      # mm
+alpha = np.ones(n, np.float32)
+cast = np.ones((n, 3), np.float32)
+dye = np.empty(n, "U17")
+target = {}                                                      # dye -> (linear colour wanted, the material that sets it)
+grain = tl.fbm(mm / 6.0, 1.0, 3, seed=5).astype(np.float32)
+fine = tl.fbm(mm / 0.8, 1.0, 2, seed=6).astype(np.float32)
+
+for key in sorted(set(mat.tolist())):
+    M = MATS[key]
+    sel = np.flatnonzero(mat == key)
+    dye[sel] = M["dye"]
+    rough[sel] = M["rough"]
+    metal[sel] = M.get("metal", 0.0)
+    if M["sw"]:
+        img, mean = swatch(M["sw"])
+        s = triplanar(img, mm[sel], N[sel], TILE_MM[M["sw"]], img.shape[0] + FADE_PX)
+        rel = np.clip(s[:, :3], 0, None)
+        l = rel @ LUM.astype(np.float32)
+        tone[sel] = M["tone"] * l
+        chroma = mean / float(mean @ LUM)
+        cast[sel] = np.clip(rel / np.maximum(l, 1e-4)[:, None] / chroma, 1 - CAST, 1 + CAST)
+        H[sel] = M["relief"] * s[:, 3]
+        rough[sel] += 0.05 * np.clip(-s[:, 3], -2, 2) * (M["relief"] > 0)      # hollows a little rougher
+        tgt = np.array(M["target"]) if "target" in M else mean
+    elif M.get("metal"):
+        # Aged hardware (the user, 2026-11-29, of the belt buckle: "it looks too perfect as it is now"): grime in the
+        # recesses and in patches, pits, and scratches drawn as fine lines across it (texlib.aged_metal).
+        t_, h_, m_, r_, grime_ = tl.aged_metal(mm[sel], ao[sel], M["tone"], M["rough"], seed=70)
+        scratch = tl.smoothstep(0.62, 0.80, tl.fbm(mm[sel] * np.array([0.25, 3.0, 3.0]), 1.0, 2, seed=77)).astype(np.float32)
+        tone[sel] = t_ * (1 + 0.18 * scratch * (1 - grime_))
+        rough[sel] = r_ - 0.06 * scratch
+        metal[sel] = m_
+        H[sel] = h_ - 0.012 * scratch
+        tgt = np.array(M["target"])
+    else:
+        tone[sel] = M["tone"] * (1 + 0.07 * grain[sel])
+        rough[sel] += 0.07 * grain[sel] + 0.04 * fine[sel]
+        H[sel] = 0.004 * fine[sel] if M.get("metal") else 0.03 * grain[sel] + 0.012 * fine[sel]
+        tgt = np.array(M["target"])
+    if M["dye"] not in target or key in ("purple", "black", "dots", "goldleath", "goldmetal", "stripe"):
+        target[M["dye"]] = (np.asarray(tgt, np.float64), key)
+log("materials", {k: int((mat == k).sum()) for k in sorted(set(mat.tolist()))}, "%.0f s" % (time.time() - T0))
+
+# the zip's teeth: ridges across the tape every 2 mm, 0.12 mm high [mine]
+zp = np.flatnonzero((piece == names.index("HQ_BootZip")))
+H[zp] += 0.12 * (np.sin(mm[zp, 2] * (math.tau / 2.0)) > 0)
+pattern_rep = badge_rep = pend_rep = None
+
+# ---------------------------------------------------------------------------------------------------- shade, encode
+shade = AO_FLOOR + (1 - AO_FLOOR) * ao
+flat = np.zeros(n, bool)
+is_metal = mat == "goldmetal"                    # their grime is already in (aged_metal)
+tone *= np.where(flat, 0.8 + 0.2 * ao, np.where(is_metal, 1.0, shade))
+rough += 0.10 * (1 - ao)
+tl.check_finite(tone=tone, rough=rough, H=H, cast=cast)
+clipped = {k: round(float((tone[mat == k] > 1).mean()), 4) for k in sorted(set(mat.tolist()))}
+tone, rough = np.clip(tone, 0.02, 1).astype(np.float32), np.clip(rough, 0.15, 0.97).astype(np.float32)
+nrm = tl.height_to_normal(SIZE, idx, H, P, (1.0 / tpm).astype(np.float32))
+tilt = tl.tilt_degrees(nrm)
+steps = len(tl.height_steps(SIZE, idx, H, P))
+log("normals %.0f s" % (time.time() - T0))
+
+seen = (ao > 0.3) & (alpha > 0.5)
+colours, solved = {}, {}
+for name, (tgt, key) in sorted(target.items()):
+    sel = (dye == name) & seen & ((mat == key) if key != "stitch" else True)
+    mean_tone = float(tone[sel].mean()) if sel.any() else 1.0
+    c = tgt / (mean_tone * tl.cone_weight(tl.CONES[name]))
+    solved[name] = dict(sets=key, target_linear=[round(float(x), 4) for x in tgt], mean_tone=round(mean_tone, 3),
+                        texels=int((dye == name).sum()), over_1=bool((c > 1).any()))
+    colours[name] = [round(float(x), 4) for x in np.clip(c, 0, 1)]
+undyed = sorted(set(dye.tolist()) - set(colours))
+assert not undyed, undyed
+
+atlas = tl.Atlas(SIZE, idx, 24)
+clear = atlas.clear_block(160) or tl.free_block(SIZE, idx, 160)
+assert clear is not None, "no room for the see-through block"
+maps = tl.encode_maps(atlas, tone, nrm, rough, metal, dye, clear, "Leather_Primary", 160, alpha=alpha, cast=cast)
+prev = tl.preview_maps(atlas, tone, nrm, dye, colours, alpha=alpha, cast=cast, as_built=True)
+for k, arr in maps.items():
+    tl.write_png(TEX / f"{k}.png", arr)
+for k, arr in prev.items():
+    tl.write_png(CACHE / f"preview_{k}.png", arr)
+tl.write_png(CACHE / "preview_pm.png", maps["PM"])
+
+mj = json.loads((PROJECT / "art/material.json").read_text(encoding="utf-8"))
+mj["colors"] = colours
+MATJSON.write_text(json.dumps(mj, indent=2) + "\n", encoding="utf-8", newline="\n")
+
+
+def stats(sel):
+    return dict(texels=int(sel.sum()), tone=[round(float(x), 3) for x in np.percentile(tone[sel], (5, 50, 95))],
+                rough=[round(float(x), 3) for x in np.percentile(rough[sel], (5, 50, 95))],
+                tilt_deg=round(float(tilt[sel].mean()), 2), tilt_p99=round(float(np.percentile(tilt[sel], 99)), 1))
+
+
+rep = dict(item=ITEM, size=SIZE, texels=n, fill=round(n / SIZE ** 2, 3), clear_block=list(clear), cast=CAST,
+           swatches={k: dict(file=f"reference/game/harlequin/refpack/out/swatch-{k}.png", tile_mm=v) for k, v in TILE_MM.items()},
+           pattern=pattern_rep, badge=badge_rep, pendant=pend_rep, colours=colours, solved=solved, tone_over_1_share=clipped, height_steps=steps,
+           materials={k: stats(mat == k) for k in sorted(set(mat.tolist()))}, seconds=round(time.time() - T0))
+REPORT.write_text(json.dumps(rep, indent=1) + "\n", encoding="utf-8", newline="\n")
+log(json.dumps({k: rep[k] for k in ("colours", "tone_over_1_share", "height_steps", "seconds")}))
+log(json.dumps(rep["materials"]))

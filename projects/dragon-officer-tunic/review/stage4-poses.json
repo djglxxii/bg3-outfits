@@ -1,0 +1,72 @@
+{
+ "rest": {
+  "DO_Dress": 485
+ },
+ "poses": {
+  "walk": {
+   "DO_Dress": 5
+  },
+  "stride": {
+   "DO_Dress": 141
+  },
+  "sit": {
+   "DO_Dress": 492,
+   "DO_Dress x DO_HipStrap": 176,
+   "DO_HipStrap x DO_Studs": 5
+  },
+  "arms-raised": {
+   "DO_Dress": 119
+  },
+  "arms-forward": {
+   "DO_Dress": 812,
+   "DO_Dress x DO_Pauldrons": 142
+  },
+  "pelvis-tilt": {},
+  "pelvis-twist": {},
+  "contrapposto": {},
+  "arms-forward-75": {
+   "DO_Dress": 949,
+   "DO_Dress x DO_Pauldrons": 466
+  },
+  "arms-forward-90": {
+   "DO_Dress": 871,
+   "DO_Pauldrons": 18,
+   "DO_Dress x DO_Pauldrons": 806
+  },
+  "arms-up-100": {
+   "DO_Dress": 968,
+   "DO_Pauldrons": 350,
+   "DO_Dress x DO_Pauldrons": 924
+  },
+  "arms-back-30": {
+   "DO_Dress": 227
+  },
+  "arms-down-20": {
+   "DO_Dress": 308
+  },
+  "spine-forward-25": {
+   "DO_Belt x DO_Studs": 141
+  },
+  "spine-back-15": {},
+  "spine-side-15": {
+   "DO_Belt x DO_Studs": 18
+  },
+  "spine-twist-20": {},
+  "leg-side-30": {
+   "DO_HipStrap x DO_Studs": 8
+  },
+  "leg-back-20": {},
+  "crouch": {
+   "DO_Dress": 474,
+   "DO_Dress x DO_HipStrap": 652,
+   "DO_Dress x DO_Rings": 70,
+   "DO_Dress x DO_Studs": 47,
+   "DO_HipStrap x DO_Studs": 10
+  },
+  "kneel": {
+   "DO_Dress": 360,
+   "DO_Dress x DO_HipStrap": 154,
+   "DO_HipStrap x DO_Studs": 27
+  }
+ }
+}

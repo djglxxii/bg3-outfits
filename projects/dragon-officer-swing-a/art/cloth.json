@@ -1,0 +1,13 @@
+{
+  "comment": "The vial swing test: a loose and a firm chain",
+  "meshes": {
+    "Vials": {
+      "AnimDriveSpringForce": 5,
+      "Damping": [
+        0.02,
+        0.02,
+        0.02
+      ]
+    }
+  }
+}

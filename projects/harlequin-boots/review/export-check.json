@@ -1,0 +1,117 @@
+{
+  "garment": "HUM_F_ARM_HarlequinBoots_Body",
+  "checks": [
+    {
+      "status": "ok",
+      "check": "one armature modifier",
+      "detail": "Armature"
+    },
+    {
+      "status": "ok",
+      "check": "armature visible",
+      "detail": ""
+    },
+    {
+      "status": "ok",
+      "check": "bone export order",
+      "detail": "82 bones, unique order"
+    },
+    {
+      "status": "ok",
+      "check": "no other unparented meshes on this skeleton",
+      "detail": ""
+    },
+    {
+      "status": "ok",
+      "check": "BG3 mesh properties",
+      "detail": ""
+    },
+    {
+      "status": "ok",
+      "check": "one material",
+      "detail": ""
+    },
+    {
+      "status": "ok",
+      "check": "every face has UV area",
+      "detail": ""
+    },
+    {
+      "status": "ok",
+      "check": "no UV overlaps",
+      "detail": ""
+    },
+    {
+      "status": "ok",
+      "check": "no folded UV triangles",
+      "detail": ""
+    },
+    {
+      "status": "ok",
+      "check": "texel density",
+      "detail": "1682 texels/m at 2048; target at least 1300"
+    },
+    {
+      "status": "ok",
+      "check": "every vertex weighted",
+      "detail": ""
+    },
+    {
+      "status": "ok",
+      "check": "at most 4 influences",
+      "detail": ""
+    },
+    {
+      "status": "ok",
+      "check": "normalised weights",
+      "detail": ""
+    },
+    {
+      "status": "ok",
+      "check": "no degenerate triangles",
+      "detail": ""
+    },
+    {
+      "status": "ok",
+      "check": "no self-intersecting faces",
+      "detail": ""
+    },
+    {
+      "status": "warn",
+      "check": "rest pose: outside the skin",
+      "detail": "4035 vertices are more than 1.5 mm inside the body (fine only where a mask slot hides it)"
+    },
+    {
+      "status": "warn",
+      "check": "faces point away from the body",
+      "detail": "1676 faces within 3 cm of the skin face into it; recalculate normals unless they are a deliberate inner rim or two-sided card"
+    }
+  ],
+  "metrics": {
+    "vertices": 32452,
+    "faces": 31968,
+    "bones": 82,
+    "uv_fill_percent": 55.2,
+    "uv_overlap_percent": 0.0,
+    "uv_folded_triangles": 0,
+    "uv_triangles_wound_against_their_side": 0,
+    "texels_per_metre_at_2048": 1682,
+    "triangles": 63270,
+    "edge_length_p95_mm": 10.4,
+    "edges_over_15mm_percent": 0.6,
+    "self_intersecting_faces": 0,
+    "body": "HUM_F_NKD_Body_A_Mesh",
+    "rest_offset_mm": {
+      "p5": -4.5,
+      "median": 4.9,
+      "p95": 44.2
+    },
+    "inward_facing_faces_near_body": 1676
+  },
+  "poses": {},
+  "summary": {
+    "fail": 0,
+    "warn": 2,
+    "ok": 15
+  }
+}

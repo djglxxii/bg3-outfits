@@ -1,0 +1,223 @@
+{
+ "painted_detail": {
+  "front": {
+   "render": "reference/game/dragon-officer/refpack/wear/paint_boots_front.png",
+   "painting": "reference/game/dragon-officer/refpack/out/paint-boots-front.png",
+   "gold_share_of_picture": 0.0694
+  },
+  "left": {
+   "render": "reference/game/dragon-officer/refpack/wear/paint_boots_left.png",
+   "painting": "reference/game/dragon-officer/refpack/out/paint-boots-left.png",
+   "gold_share_of_picture": 0.0265
+  },
+  "back": {
+   "render": "reference/game/dragon-officer/refpack/wear/paint_boots_back.png",
+   "painting": "reference/game/dragon-officer/refpack/out/paint-boots-back.png",
+   "gold_share_of_picture": 0.0228
+  },
+  "right": {
+   "render": "reference/game/dragon-officer/refpack/wear/paint_boots_right.png",
+   "painting": "reference/game/dragon-officer/refpack/out/paint-boots-right.png",
+   "gold_share_of_picture": 0.0251
+  },
+  "specks_removed_texels": 3370,
+  "borders_drawn": {
+   "cuff": {
+    "line_mm": 2.6
+   },
+   "toe_cap_edge_mm": [
+    46.0,
+    49.0
+   ]
+  },
+  "closing_added_texels": 77498,
+  "gold_texels": {
+   "on_cloth": 0,
+   "on_leather": 830839
+  },
+  "tooling_tone_p5_50_95": [
+   0.78,
+   1.01,
+   1.33
+  ]
+ },
+ "item": "boots",
+ "size": 4096,
+ "texels": 8433496,
+ "fill": 0.503,
+ "clear_block": [
+  3936,
+  3552
+ ],
+ "cast": 0.12,
+ "swatches": {
+  "cloth": {
+   "file": "reference/game/dragon-officer/refpack/out/swatch-cloth.png",
+   "tile_mm": 200.0
+  },
+  "leather": {
+   "file": "reference/game/dragon-officer/refpack/out/swatch-leather.png",
+   "tile_mm": 200.0
+  }
+ },
+ "colours": {
+  "Cloth_Secondary": [
+   0.6343,
+   0.4006,
+   0.2003
+  ],
+  "Leather_Primary": [
+   0.1818,
+   0.0583,
+   0.0299
+  ],
+  "Leather_Secondary": [
+   0.0745,
+   0.0468,
+   0.0319
+  ],
+  "Metal_Primary": [
+   1.0,
+   0.6735,
+   0.1796
+  ]
+ },
+ "solved": {
+  "Cloth_Secondary": {
+   "sets": "lace",
+   "target_linear": [
+    0.38,
+    0.24,
+    0.12
+   ],
+   "mean_tone": 0.599,
+   "texels": 124936,
+   "over_1": false
+  },
+  "Leather_Primary": {
+   "sets": "leather",
+   "target_linear": [
+    0.0704,
+    0.0226,
+    0.0116
+   ],
+   "mean_tone": 0.402,
+   "texels": 6357323,
+   "over_1": false
+  },
+  "Leather_Secondary": {
+   "sets": "sole",
+   "target_linear": [
+    0.035,
+    0.022,
+    0.015
+   ],
+   "mean_tone": 0.47,
+   "texels": 1061291,
+   "over_1": false
+  },
+  "Metal_Primary": {
+   "sets": "gold",
+   "target_linear": [
+    0.7,
+    0.45,
+    0.12
+   ],
+   "mean_tone": 0.694,
+   "texels": 889946,
+   "over_1": true
+  }
+ },
+ "tone_over_1_share": {
+  "gold": 0.0,
+  "lace": 0.0,
+  "leather": 0.0018,
+  "sole": 0.0,
+  "thread": 0.0
+ },
+ "height_steps": 11321,
+ "lines": {
+  "DO_BootCuff": {
+   "edges": 12,
+   "length_m": 2.01
+  }
+ },
+ "materials": {
+  "gold": {
+   "texels": 59107,
+   "tone": [
+    0.4,
+    0.603,
+    0.801
+   ],
+   "rough": [
+    0.34,
+    0.507,
+    0.705
+   ],
+   "tilt_deg": 0.42,
+   "tilt_p99": 3.6
+  },
+  "lace": {
+   "texels": 124936,
+   "tone": [
+    0.34,
+    0.529,
+    0.699
+   ],
+   "rough": [
+    0.833,
+    0.894,
+    0.959
+   ],
+   "tilt_deg": 0.55,
+   "tilt_p99": 1.4
+  },
+  "leather": {
+   "texels": 6357323,
+   "tone": [
+    0.174,
+    0.374,
+    0.609
+   ],
+   "rough": [
+    0.557,
+    0.631,
+    0.721
+   ],
+   "tilt_deg": 4.99,
+   "tilt_p99": 23.4
+  },
+  "sole": {
+   "texels": 1061291,
+   "tone": [
+    0.225,
+    0.483,
+    0.51
+   ],
+   "rough": [
+    0.753,
+    0.798,
+    0.894
+   ],
+   "tilt_deg": 0.52,
+   "tilt_p99": 1.4
+  },
+  "thread": {
+   "texels": 830839,
+   "tone": [
+    0.327,
+    0.629,
+    0.775
+   ],
+   "rough": [
+    0.443,
+    0.486,
+    0.571
+   ],
+   "tilt_deg": 6.99,
+   "tilt_p99": 32.7
+  }
+ },
+ "seconds": 49
+}

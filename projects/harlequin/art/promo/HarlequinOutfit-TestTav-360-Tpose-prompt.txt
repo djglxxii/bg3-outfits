@@ -1,0 +1,45 @@
+Harlequin Outfit: four-view T-pose sheet of TestTav, 2026-12-01 (docs/screenshot-turnaround-workflow.md).
+
+No in-game screenshots were supplied (the user, 2026-12-01: "I need for you to generate the turn-around image"), so the
+sheet was made from renders alone, as Mulhorandi's was: four renders of the three real items on the Body Type 1 body in
+the game's standing idle, from the front, her left, the back and her right (reference/game/harlequin/testtav/
+render_hero.py; turnaround/front.png, xp.png, back.png, xm.png, each looked at before it was labelled), and the cover's
+painted figure as the identity picture (projects/harlequin/art/promo/thumbnail-hero.png, itself painted from her saved
+portrait). Her face, horns, hair and tail are therefore reconstructions; the outfit's construction in each direction
+is the renders'.
+
+One call: model gpt-image-2.6-sunburst, 2560 x 1024 asked and returned, quality high, $0.09 ($1.27 of the outfit's $10
+spent). Input order: front, left profile (nose to the picture's left), back, right profile, identity.
+
+Checked against the renders: the bodysuit's black half, the glove and the purple stocking are on her right in all four
+views; the straps cross once at the back; no garters at the back; the glove is on one arm only.
+Differences from the game: the band across the front is drawn shorter; the boots' buckle and zip are simplified; her
+tail and the way the seat meets it are the painting's own.
+
+Prompt:
+
+Use case: identity-preserve / compositing. Create ONE wide landscape four-view promotional character turnaround sheet of one adult tiefling woman wearing the Harlequin Outfit, in a realistic in-game rendered finish with natural skin texture and clear material detail.
+
+Input images in order:
+1. FRONT: a plain 3D render of the outfit on the body, from the front, on black.
+2. LEFT profile, nose facing the left of the picture: the same render from her left side, the purple polka-dot half of the bodysuit and the black stocking nearest the camera.
+3. BACK: the same render from behind.
+4. RIGHT profile, nose facing the right of the picture: the same render from her right side, the black pinstriped half, the gloved arm and the purple stocking nearest the camera.
+5. IDENTITY: a finished painting of the character wearing the outfit. It is the authority on who she is.
+Images 1 to 4 are the authority on the outfit's construction in each direction and on her proportions; their grey bald head is a placeholder. Take her face, horns, ears, hair, skin, nose ring and tail from image 5.
+
+The character, from image 5: an adult tiefling woman with very pale, cool ivory skin, two large ridged ram's horns of grey-brown bone that rise from her forehead and curl back over her head, long pointed ears, glowing magenta-pink eyes with dark winged eyeliner, a small silver septum ring, soft pink lips, and thick curly hair pinned up loosely behind the horns, tawny blonde on top and darker brown in the loose curls at the back. A long slender tail of the same pale skin grows from the base of her spine, just below the bottom edge of the bodysuit's back, and hangs behind her in a relaxed curve. A calm, faintly amused face. Slim build. This is one person seen from four angles, not four people.
+
+Order from left to right: FRONT, LEFT, BACK, RIGHT. Identical body proportions, hair, horns, outfit, camera height and figure scale, with matching head height and one sole baseline. Use a true neutral T-pose: from the front and the back both arms extend straight out horizontally at shoulder height, elbows straight, palms facing the floor, legs straight and feet naturally separated. In the exact side views the arms point toward and away from the camera and are foreshortened; no extra arms or fingers. Straight-on, orthographic-style camera, no dramatic perspective.
+
+Outfit accuracy, with sides given as the wearer's own. Nothing added, nothing removed. The outfit is deliberately NOT symmetrical: do not mirror it or even it out.
+- Bodysuit: a high-cut satin one-piece with a deep V neckline, open sides and a low back. It is split down the middle, front and back: her RIGHT half is black with thin vertical gold pinstripes, her LEFT half is royal purple with round white polka dots. Seen from the front the black half is on the picture's left; seen from behind the black half is on the picture's right. A wide black pinstriped band with gold edging slants across the front from her right hip up to the centre and ends in a stepped corner, and a thin gold line runs on from that corner across the purple half. Gold piping runs along every edge. The back is cut low: bare skin from the shoulders down to the top edge of the seat, as image 3 shows.
+- Straps: thin gold shoulder straps, each with a small gold ring at the top of the cup in front. At the back the two straps cross each other once between the shoulder blades and run down to the top edge of the seat. One thin gold strap crosses each open side.
+- Garters: gold garter straps from the hips down to a gold ring on the front of each thigh, and a short gold strap with a slider from each ring down to the top of the stocking. Only on the fronts of the thighs; none at the back.
+- Choker: a plain gold band round her neck with a small gold diamond-shaped pendant hanging from a ring at the front, and a small clasp at the back.
+- Glove: ONE long black satin fingerless glove, on her RIGHT arm only, from the middle of the upper arm to the knuckles, with a thin gold band round its top; her fingers and thumb are bare. Her LEFT arm is completely bare. Seen from the front the glove is on the picture's left; seen from behind it is on the picture's right.
+- Stockings: thigh-high, opaque satin, each topped with a wide gold band. Her RIGHT leg is royal purple and her LEFT leg is black: the opposite sides from the bodysuit. Seen from the front the purple leg is on the picture's left; seen from behind it is on the picture's right.
+- Boots: mirror-polished gold patent ankle boots with a rounded toe, a low platform, a thin stiletto heel, a narrow buckled strap round the ankle with the buckle on the outer side, and a short zip on the inner side.
+Her shoulders, upper chest, back, left arm and upper thighs are bare skin. No hat, mask, face paint, cane, cards, bag, weapons, cloak or extra jewellery.
+
+Balanced soft neutral studio lighting, with the shadows lifted enough to read the back and the black satin. One continuous quiet charcoal-grey studio backdrop with a slight gradient and a minimal floor contact shadow. Show each complete figure from the tops of the horns to the soles, with wide spaces for the front and back arm spans, narrower spaces for the profiles and clear gutters; no overlap, nothing cropped. Small clean labels centred beneath the figures reading exactly FRONT, LEFT, BACK, RIGHT. No other text, no title, no scenery, no props, no logo, no frame, no watermark. Do not redesign the outfit or substitute another face or hairstyle.

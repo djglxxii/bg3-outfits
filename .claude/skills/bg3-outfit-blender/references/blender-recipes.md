@@ -373,3 +373,7 @@ Keep the body in the ignored workbench.
 - A relative `--render` folder resolves against Blender's own folder: pass an absolute path.
 - In the Bash tool a heredoc whose text holds an apostrophe fails to parse: write such a patch script to a file first.
   `sed` writing `\n` into JSON inserts a real newline: write JSON with `json.dumps`.
+- **Don't read sizes off a clay render by eye.** Pixel heights misled by 7 cm on a bodysuit's panel; printing the
+  objects' extents settled it.
+- **Skin, then check poses in a second run.** Chained in one Blender run after a skin script that removes helper
+  objects, the pose check crashed (`NoneType.select_set`): save the weights, then run the check on the saved file.

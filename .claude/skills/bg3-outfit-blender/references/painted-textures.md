@@ -4,7 +4,7 @@ Stage 6 with the user's image model as the source of the look. The stage guide i
 construction lines from the mesh, the encoding and the review are the same. This guide covers what changes when the
 materials and the wear are painted from the source picture instead of taken from CC0 scans.
 
-Used on one outfit so far: Mosh Pit (2026-11-29), which passed in game on four races ("this all looks great";
+Used on two outfits: the Dragon Officer Outfit (2026-12-02; §5, painted embroidery, three rounds in game to "looks good"), and first Mosh Pit (2026-11-29), which passed in game on four races ("this all looks great";
 `docs/validation.md`, "Mosh Pit Outfit: rebuilt from nothing"). Before it the user had put generated textures on the back
 burner; for this outfit they asked to "explore using the image API for texturing", and of the result: "the painted wear
 looks fantastic. keep it". Ask at stage 1 which source an outfit uses; CC0 scans remain the other one.
@@ -100,6 +100,35 @@ game. Painted:
 - **Threads far paler than their cloth take another channel.** Inside the denim's dye, white weft came out teal at full
   tone. Past the cut they take the cream channel, with the picture's own colour as a cast.
 - **Start a tuft at the cut,** not inside the strip's cloth: a band of painted cloth along the root drew a pale outline.
+
+## 5. Painted embroidery and tooling
+
+Gold thread, scrollwork and leather tooling painted over flat renders of the garment and read back by place in the
+world (`tools/texture_dragon_officer.py`, "painted detail"; three in-game rounds on the Dragon Officer Outfit).
+
+- **Keep painted detail only where it is free-form on open cloth; draw everything regular from the mesh.** Two views
+  of a round garment paint its sides at a slant from both, and a border painted from two sides never meets itself: in
+  game the first borders were "inconsistent and broken in places" and the detail "all over the place". Free-form work
+  (a dragon, scrollwork, corner motifs) stays painted, inside windows given in world coordinates. Borders, piping,
+  key bands and plate edges are drawn: at one distance from an open edge or a slab's sharp edge, a meander in (arc
+  length, distance from the edge), a seam's piping on the layout's own seam curve.
+- **A view paints only what faces it** (within about 50 degrees, `FACING` 0.64 [mine]), except inside a free-form
+  window, which is read as painted whatever its slope.
+- **One picture, one design.** Where two paintings each drew the same motif (a toe cap from the front and the side),
+  take it from one of them alone, whatever way a texel faces.
+- **Measure a motif's window in the painting itself,** not off a render. Inside the window keep every painted patch
+  that touches none of its sides: "the largest patch" kept a horn, or the seam's piping, in place of the dragon.
+- **Join drawn lines to each other by the mesh:** a piping that should run into a slit's border is moved to pass
+  through the slit's apex, read from the hem's own edge.
+- **Take stray specks out before anything is drawn,** by density in boxes and by an empty ring round a blob. Run after
+  the drawing, the filter ate the lines' ends at the corners of texture islands. Then group what is left in space, not
+  in a view: a dot beside the collar survived a front-view grouping because the collar stands in front of the cloth
+  there.
+- **A texel behind another piece takes that piece's paint.** So when a piece moves or is taken off after the paintings
+  were made, clear the paint it left: a moved ring left a gold ring on its strap, and removed studs came back as flat
+  gold discs. A keep-zone given as a height band also holds whatever else is at that height (a collar band took in
+  the shoulders behind the plates).
+- Find a reported mark by rendering the user's own view of it and reading its place off that render.
 
 ## Review
 

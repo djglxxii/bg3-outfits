@@ -1,0 +1,190 @@
+{
+ "size": 4096,
+ "margin_px": 8,
+ "density_relative": {
+  "main": 1.0,
+  "trim": 0.8,
+  "metal": 0.6,
+  "inner": 0.4,
+  "badge": 3.016
+ },
+ "pieces": {
+  "DO_Dress": {
+   "still_not_discs": 0,
+   "seam_edges": 1669,
+   "uneven_islands": [
+    {
+     "faces": 704,
+     "group": "main",
+     "min": 0.74,
+     "max": 2.95,
+     "area_share_off_0_8_to_1_25": 0.005,
+     "off_faces_centre_mm": [
+      3,
+      44,
+      1518
+     ]
+    }
+   ],
+   "islands": 30,
+   "smart_faces": 0
+  },
+  "DO_Belt": {
+   "still_not_discs": 0,
+   "seam_edges": 660,
+   "islands": 20,
+   "smart_faces": 0
+  },
+  "DO_HipStrap": {
+   "still_not_discs": 0,
+   "seam_edges": 656,
+   "islands": 16,
+   "smart_faces": 0
+  },
+  "DO_Buckle": {
+   "still_not_discs": 0,
+   "seam_edges": 17,
+   "islands": 3,
+   "smart_faces": 0
+  },
+  "DO_Rings": {
+   "still_not_discs": 0,
+   "seam_edges": 96,
+   "islands": 8,
+   "smart_faces": 0
+  },
+  "DO_RingKeepers": {
+   "still_not_discs": 0,
+   "seam_edges": 60,
+   "islands": 10,
+   "smart_faces": 0
+  },
+  "DO_VialL": {
+   "still_not_discs": 0,
+   "seam_edges": 580,
+   "islands": 30,
+   "smart_faces": 0
+  },
+  "DO_Studs": {
+   "still_not_discs": 0,
+   "seam_edges": 0,
+   "islands": 41,
+   "smart_faces": 0
+  },
+  "DO_Pauldrons": {
+   "still_not_discs": 0,
+   "seam_edges": 732,
+   "islands": 26,
+   "smart_faces": 0
+  }
+ },
+ "groups": {
+  "main": {
+   "area_cm2": 12549.5,
+   "texels_per_m": 2652,
+   "face_density_p5": 0.9,
+   "face_density_p95": 1.05
+  },
+  "trim": {
+   "area_cm2": 372.4,
+   "texels_per_m": 2122,
+   "face_density_p5": 0.97,
+   "face_density_p95": 1.03
+  },
+  "badge": {
+   "area_cm2": 27.6,
+   "texels_per_m": 8000,
+   "face_density_p5": 1.0,
+   "face_density_p95": 1.0
+  },
+  "metal": {
+   "area_cm2": 168.0,
+   "texels_per_m": 1591,
+   "face_density_p5": 0.91,
+   "face_density_p95": 1.07
+  }
+ },
+ "fill_percent": 54.9,
+ "left_overlap_cells": 0,
+ "zero_area_faces": 0,
+ "flipped_faces_left": 0,
+ "flipped_triangles_left": 0,
+ "flipped_right": 0,
+ "loops_outside_0_1": 0,
+ "overlap_pairs": [],
+ "stretched_islands": [
+  {
+   "piece": "DO_Dress",
+   "group": "main",
+   "faces": 704,
+   "centre_mm": [
+    1,
+    34,
+    1536
+   ],
+   "min": 0.74,
+   "max": 2.95
+  },
+  {
+   "piece": "DO_Dress",
+   "group": "trim",
+   "faces": 320,
+   "centre_mm": [
+    -94,
+    99,
+    887
+   ],
+   "min": 0.82,
+   "max": 1.85
+  },
+  {
+   "piece": "DO_Dress",
+   "group": "trim",
+   "faces": 320,
+   "centre_mm": [
+    96,
+    99,
+    888
+   ],
+   "min": 0.82,
+   "max": 1.63
+  }
+ ],
+ "badge": {
+  "piece": "DO_Belt",
+  "faces": [
+   126,
+   130,
+   134,
+   138,
+   142,
+   146,
+   150,
+   154,
+   158,
+   162,
+   166,
+   170,
+   174,
+   178,
+   182,
+   186,
+   190,
+   194
+  ],
+  "scale": 3.0157,
+  "belt_texels_per_mm": 2.653,
+  "to_centre_px": [
+   3813.927,
+   2980.848
+  ],
+  "size_px": [
+   331.9,
+   585.7
+  ],
+  "centres_x_mm": [
+   -31.7,
+   31.8
+  ]
+ }
+}

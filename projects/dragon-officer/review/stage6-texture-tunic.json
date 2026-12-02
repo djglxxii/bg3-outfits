@@ -1,0 +1,308 @@
+{
+ "painted_detail": {
+  "front": {
+   "render": "reference/game/dragon-officer/refpack/wear/paint_tunic_front.png",
+   "painting": "reference/game/dragon-officer/refpack/out/paint-tunic-front.png",
+   "gold_share_of_picture": 0.0621
+  },
+  "back": {
+   "render": "reference/game/dragon-officer/refpack/wear/paint_tunic_back.png",
+   "painting": "reference/game/dragon-officer/refpack/out/paint-tunic-back.png",
+   "gold_share_of_picture": 0.0528
+  },
+  "specks_removed_texels": 7763,
+  "borders_drawn": {
+   "hem": {
+    "edges": 1,
+    "line_mm": [
+     [
+      6.5,
+      9.5
+     ]
+    ]
+   },
+   "collar": {
+    "edges": 1,
+    "line_mm": [
+     [
+      3.5,
+      6.0
+     ]
+    ]
+   },
+   "sleeve": {
+    "edges": 2,
+    "line_mm": [
+     [
+      5.0,
+      7.5
+     ]
+    ]
+   },
+   "small_dragon": {
+    "patches": 3,
+    "kept": 1,
+    "kept_px": 8675
+   },
+   "princess_joins_slit": {
+    "L": {
+     "apex_x_mm": 75.1,
+     "apex_z": 0.978
+    },
+    "R": {
+     "apex_x_mm": -72.4,
+     "apex_z": 0.978
+    }
+   },
+   "collar_patches": {
+    "groups": [
+     9,
+     10,
+     359,
+     368,
+     510,
+     757,
+     1299,
+     3318,
+     3368
+    ],
+    "removed": [
+     {
+      "cells": 10,
+      "x_mm": 51.3,
+      "y_mm": -66.6,
+      "z": 1.575
+     },
+     {
+      "cells": 9,
+      "x_mm": -27.7,
+      "y_mm": 39.4,
+      "z": 1.523
+     }
+    ]
+   },
+   "sleeve_key_band": {
+    "period_mm": 14,
+    "from_edge_mm": [
+     8.5,
+     22.5
+    ]
+   },
+   "plate_edges_mm": 2.2
+  },
+  "closing_added_texels": 98939,
+  "strap_at_rings_unpainted_texels": 279306,
+  "gold_texels": {
+   "on_cloth": 497253,
+   "on_leather": 234822
+  },
+  "tooling_tone_p5_50_95": [
+   0.95,
+   1.0,
+   1.38
+  ]
+ },
+ "item": "tunic",
+ "size": 4096,
+ "texels": 9212601,
+ "fill": 0.549,
+ "clear_block": [
+  3392,
+  3936
+ ],
+ "cast": 0.12,
+ "swatches": {
+  "cloth": {
+   "file": "reference/game/dragon-officer/refpack/out/swatch-cloth.png",
+   "tile_mm": 200.0
+  },
+  "leather": {
+   "file": "reference/game/dragon-officer/refpack/out/swatch-leather.png",
+   "tile_mm": 200.0
+  }
+ },
+ "colours": {
+  "Cloth_Primary": [
+   0.1405,
+   0.0055,
+   0.007
+  ],
+  "Custom_1": [
+   0.9828,
+   0.0214,
+   0.0357
+  ],
+  "Leather_Primary": [
+   0.1742,
+   0.0558,
+   0.0287
+  ],
+  "Metal_Primary": [
+   0.9767,
+   0.6279,
+   0.1674
+  ]
+ },
+ "solved": {
+  "Cloth_Primary": {
+   "sets": "cloth",
+   "target_linear": [
+    0.0602,
+    0.0024,
+    0.003
+   ],
+   "mean_tone": 0.436,
+   "texels": 5942706,
+   "over_1": false
+  },
+  "Custom_1": {
+   "sets": "potionl",
+   "target_linear": [
+    0.55,
+    0.012,
+    0.02
+   ],
+   "mean_tone": 0.57,
+   "texels": 12416,
+   "over_1": false
+  },
+  "Leather_Primary": {
+   "sets": "leather",
+   "target_linear": [
+    0.0704,
+    0.0226,
+    0.0116
+   ],
+   "mean_tone": 0.42,
+   "texels": 2329717,
+   "over_1": false
+  },
+  "Metal_Primary": {
+   "sets": "gold",
+   "target_linear": [
+    0.7,
+    0.45,
+    0.12
+   ],
+   "mean_tone": 0.744,
+   "texels": 927762,
+   "over_1": false
+  }
+ },
+ "tone_over_1_share": {
+  "cloth": 0.0036,
+  "gold": 0.0,
+  "keeper": 0.0,
+  "leather": 0.0023,
+  "potionl": 0.0,
+  "thread": 0.0
+ },
+ "height_steps": 4203,
+ "lines": {
+  "DO_Belt": {
+   "edges": 4,
+   "length_m": 3.08
+  },
+  "DO_HipStrap": {
+   "edges": 4,
+   "length_m": 3.88
+  },
+  "DO_Pauldrons": {
+   "edges": 36,
+   "length_m": 7.43
+  }
+ },
+ "materials": {
+  "cloth": {
+   "texels": 5942706,
+   "tone": [
+    0.194,
+    0.39,
+    0.701
+   ],
+   "rough": [
+    0.84,
+    0.915,
+    0.97
+   ],
+   "tilt_deg": 2.82,
+   "tilt_p99": 14.3
+  },
+  "gold": {
+   "texels": 195687,
+   "tone": [
+    0.483,
+    0.761,
+    0.808
+   ],
+   "rough": [
+    0.34,
+    0.372,
+    0.629
+   ],
+   "tilt_deg": 0.28,
+   "tilt_p99": 1.9
+  },
+  "keeper": {
+   "texels": 1769,
+   "tone": [
+    0.139,
+    0.271,
+    0.493
+   ],
+   "rough": [
+    0.584,
+    0.676,
+    0.759
+   ],
+   "tilt_deg": 2.95,
+   "tilt_p99": 9.8
+  },
+  "leather": {
+   "texels": 2327948,
+   "tone": [
+    0.165,
+    0.37,
+    0.642
+   ],
+   "rough": [
+    0.564,
+    0.639,
+    0.745
+   ],
+   "tilt_deg": 3.93,
+   "tilt_p99": 19.8
+  },
+  "potionl": {
+   "texels": 12416,
+   "tone": [
+    0.274,
+    0.537,
+    0.784
+   ],
+   "rough": [
+    0.15,
+    0.151,
+    0.24
+   ],
+   "tilt_deg": 0.0,
+   "tilt_p99": 0.0
+  },
+  "thread": {
+   "texels": 732075,
+   "tone": [
+    0.375,
+    0.733,
+    0.784
+   ],
+   "rough": [
+    0.439,
+    0.465,
+    0.545
+   ],
+   "tilt_deg": 4.86,
+   "tilt_p99": 26.6
+  }
+ },
+ "seconds": 65
+}

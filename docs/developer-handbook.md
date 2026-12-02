@@ -72,7 +72,7 @@ The user's first look at the Motley in game found two faults, both from choices 
 - Rule: check a join from the side and from below before showing it, and ask of every anti-clipping choice what it
   will look like when the thing next to it moves.
 - Evidence: `projects/harlequin/review/stage3c-straps-v2.png`; `tools/create_harlequin_straps.py` (`LAP`, `plane_path`); `tools/skin_harlequin_motley.py` (`front_w`)
-- Status: open
+- Status: folded into the skill's SKILL.md ("Lessons that hold on every outfit"), references/skinning.md ("Rigid items"), references/modelling.md ("Straps on a surface") and references/failure-modes.md (2026-12-01)
 
 ### 2026-12-01 · Textures · Dots and stripes by place on the body; a badge patch cut by a depth test (Harlequin Motley)
 - **Pattern from the body's section, not from UVs.** A table of distance along the skin's horizontal section from the
@@ -85,7 +85,7 @@ The user's first look at the Motley in game found two faults, both from choices 
   faces by which side of the body they are on (y < 0), and check the report's `span_mm` against the label's size
   (62.0 x 28.5 here) before rendering.
 - Evidence: `projects/harlequin/review/stage6-motley-textures-v1.png`, `stage6-motley-badge-pendant.png`, `stage6-texture-motley.json`
-- Status: open
+- Status: folded into the skill's references/texturing.md ("Patterns, lines and panels by place", Pitfalls) (2026-12-01)
 
 ### 2026-12-01 · UVs · `uvlib.pack_item` left each piece packed on its own (Harlequin Motley)
 On the Harlequin workbench `ul.pack_item` returned without packing the six pieces together: each kept its own unwrap
@@ -95,7 +95,7 @@ and Hello Owlie runs of the same function packed; what differs here is not known
 its own `pack_all`; move the UV selection into `uvlib.pack_item` when it is next touched, and gate on
 `left_overlap_cells` before looking at a layout.
 - Evidence: `projects/harlequin/review/stage5-uv-motley.json`, `tools/uv_harlequin.py` (`pack_all`)
-- Status: open
+- Status: folded into the skill's references/uv-layout.md (Pitfalls) (2026-12-01); the move into uvlib itself is still to do
 
 ### 2026-12-01 · Skinning · A choker rigid on the neck's average goes into the neck's base in the sneak (Harlequin Motley)
 The choker's band, rigid on the average of the neck skin under it (Neck 0.55, Chest 0.38, Head 0.07), crossed the
@@ -104,7 +104,7 @@ chest changed nothing: the count was the band, not the pendant. Following the ne
 6 mm (the Sock Hop scarf's band), it crosses nothing in sneak, sprint or run. When a number doesn't move after a
 fix, the fix was aimed at the wrong part: split the count by part first.
 - Evidence: `projects/harlequin/review/stage4-motley-sneak.json` (before), `tools/skin_harlequin_motley.py` (BAND_SIGMA)
-- Status: open
+- Status: folded into the skill's references/skinning.md ("Rigid items", "What the counts don't tell") and references/accessories.md §10 (2026-12-01)
 
 ### 2026-12-01 · Skinning · A rigid ring in the front hip crease sinks 2 cm when she sits (Harlequin Motley)
 The garter's ring sat where the source draws it, on the front of the thigh at z 1.033, 18 mm above the hip joint
@@ -114,7 +114,7 @@ walk and stride are clean and the sit is 4 mm. Plan rigid hardware on the thigh 
 tell the user what it costs before modelling it. Also: flat piping 0.15 mm off a shell sank 0.5-1.2 mm into it in
 most poses; at 0.4 mm it stayed out in all but the kneel (0.9 mm at the seat cleft).
 - Evidence: `projects/harlequin/review/stage4-garter-ring-options.png`, `stage4-motley-poses.json`
-- Status: open
+- Status: folded into the skill's references/skinning.md ("Rigid items") (2026-12-01)
 
 ### 2026-12-01 · Modelling · Straps that end at a cloth edge, and a choker on the heads' necks (Harlequin Motley)
 - **A strap sewn over a skin-tight shell's edge stands off the body as a tab.** The shell's edge is 4.5 mm off the skin
@@ -132,7 +132,7 @@ most poses; at 0.4 mm it stayed out in all but the kneel (0.9 mm at the seat cle
 - **The painted front shrank the choker** (14 mm band, 13 x 18 mm pendant against the source's 18 and 27 x 30): size
   small hardware from the source's own proportions, as the standing rule says.
 - Evidence: `projects/harlequin/review/stage3c-straps-v1.png`, `stage3d-choker-v1.png`, `stage3c-straps.json`, `stage3d-choker.json`
-- Status: open
+- Status: folded into the skill's references/modelling.md ("Straps on a surface") and references/accessories.md §10 (2026-12-01). Its first point (end a strap short of the edge) was overturned in game: see "A strap grows out of the edge piping"
 
 ### 2026-12-01 · Modelling · Panel lines and piping drawn in "distance along the cloth, height" (Harlequin Motley)
 The Motley's overlaid band and its piping are drawn as straight lines in (a, z): a is the distance from the front
@@ -142,7 +142,7 @@ without the grazing a front projection has there. A piping is `ml.lay_strap` ove
 (corner scale 1/cos of half the turn); one that ends at another stops short of it, so the pieces never cross.
 Reading a clay render's pixel heights by eye misled me by 7 cm; printing the objects' extents settled it.
 - Evidence: `tools/create_harlequin_motley_details.py`; `projects/harlequin/review/stage3b-motley-details-v1.png`
-- Status: open
+- Status: folded into the skill's references/texturing.md ("Patterns, lines and panels by place") and references/blender-recipes.md (Pitfalls) (2026-12-01). The interior pipings it describes are painted since 1.0.0.5
 
 ### 2026-12-01 · Modelling · A second skin-tight one-piece from the Aerobics generator in three runs (Harlequin Motley)
 `tools/create_harlequin_motley.py` is `create_aerobics_leotard.py` with a new outline only: the fit bodies, the crotch
@@ -153,7 +153,7 @@ and the side are keyed by angle round the torso (`P`: degrees, height). (3) An e
 views came out wavy; one line at 106-110 degrees from cup to waist is smooth. The painted side and back views
 disagreed on the back's corner (40 against 80 degrees); 60 was used [mine]. First build to clay: 25 s a run.
 - Evidence: `projects/harlequin/review/stage3a-motley-shell-v1.png`, `stage3a-motley.json` (0 self-crossings, offset median 4.1 mm)
-- Status: open
+- Status: folded into the skill's references/modelling.md ("Start from a garment the game already wears": fork the nearest item that passed) (2026-12-01)
 
 ### 2026-12-01 · Other bodies · A race that wears another body's mesh may not have its skin: strong tieflings' spine ridge
 Mosh Pit 1.0.0.14 on Karlach: "her back is clipping a bit through the vest at the bottom area". Strong tieflings wear
@@ -181,7 +181,7 @@ HUM_FS alone and masking no torso skin, sat up to 8.9 mm inside the ridge at its
   inside after it, but her claw tips still show between the glove's fingertip vertices in a render.
 - Evidence: Mosh Pit 1.0.0.16 and Outfit Pack 1.0.0.11, installed 2026-12-01; passed in game on Karlach (`docs/validation.md`, "Mosh Pit Outfit on Body Type 3").
 - For the skill: fold the "every race that wears the mesh" check and `clear_second_body.py` into `other-bodies.md` §1 and §4.
-- Status: open
+- Status: folded into the skill's references/other-bodies.md §1 and §4 (2026-12-01)
 
 ### 2026-12-01 · Release · A test build of a member outfit does nothing while the Outfit Pack is enabled after it
 Mosh Pit 1.0.0.14 added Body Type 3; in game Karlach still drew the vanilla camp clothes. The build was right (each
@@ -192,7 +192,7 @@ too (and sync its Toolkit project), or the test shows the pack's old copy. A sym
 wrong" on a body the build added is this first.
 - Evidence: `modsettings.lsx` order (Mosh Pit Outfit second, djgLXXII Outfit Pack seventh); the pack's file list; pack
   rebuilt as 1.0.0.9 with the three `HUM_FS_ARM_MoshPit*` GR2s and installed. Not yet confirmed in game.
-- Status: open
+- Status: folded into docs/windows-workflow.md ("Publish through the Larian Toolkit") and the skill's references/release.md §3 (2026-12-01)
 
 ### 2026-12-01 · Other bodies · Carrying an object-first outfit to Body Type 3: one refit, four option changes (Mosh Pit)
 The Mosh Pit pieces were built as objects (tubes, wound strips, rings), not laid on the skin, and still carried to
@@ -213,7 +213,7 @@ The two wound arm strips touch at 36 triangle pairs (31 on Body Type 1, by desig
   installed 2026-12-01; not yet seen in game.
 - Tooling: the export and LOD scripts write `review/export-check.json` and `review/lods.json` whatever the body, so a
   second body overwrites the first's reports. Kept here as `-hum_fs` copies by hand; the names should take the body.
-- Status: open
+- Status: folded into the skill's references/other-bodies.md §3 (2026-12-01); the report names per body are still to do
 
 ### 2026-12-01 · Planning · Stockings under heels belong to the footwear item (Harlequin Outfit)
 A stocking that covers the calf is the surface that carries a heel's reshaped leg, so it can't sit in the body item
@@ -221,7 +221,7 @@ while the heels are a separate item: worn apart, one of the two is wrong (tiptoe
 calf in heels). The user picked the stockings in the boots item, as Queen's Garments keeps its heel legs with its
 shoes; the garters stay with the body item and end in clips on the bare thigh.
 - Evidence: the user, 2026-12-01: "Go with A, stockings in the boots item"; entry "How Queen's Garments makes heels" (2026-11-25)
-- Status: open
+- Status: folded into the skill's references/footwear.md §1 (2026-12-01)
 
 ### 2026-11-30 · Cloth · A narrow skirt against the body's colliders; a rough test of three wrap skirts (Mulhorandi Priestess)
 
@@ -988,12 +988,7 @@ wins), but an older single mod can override newer art, and the player gets each 
 should say to use one or the other. First build: 5 outfits, 16 items, 5 bags, 250 MB [measured].
 - Evidence: [collection.json](../projects/outfit-pack/collection.json), `load_collection` and
   `collection_treasure` in [bundle.py](../bg3outfits/bundle.py), three `test_collection_*` tests
-- Status: open. Named "djgLXXII Outfit Pack" (project outfit-pack) on 2026-12-01; it goes to mod.io and NexusMods,
-  and Nexus gets only the pack. Wardrobe icon: a generic steamer trunk (the user picked it of six; the pack's art must never show a particular outfit),
-  from `art/container-icon/` with `container.icon_frame`. Cover: one painted trunk scene, lettered by
-  [compose_pack_cover.py](../tools/compose_pack_cover.py) (the house frame, a centred title, no panels). Nexus banner
-  1300 x 372 (the user): the same scene painted wide, title on the left. Not yet in game; Toolkit identity
-  `OutfitPack_d75db774-a05e-0415-ab40-570968b1eae2` adopted 2026-12-01 (1.0.0.3 synced)
+- Status: folded into docs/windows-workflow.md (the collection paragraphs under the bundle section; "Publish through the Larian Toolkit"; the Nexus section) (2026-12-01). Named "djgLXXII Outfit Pack" (project outfit-pack) on 2026-12-01; it goes to mod.io and NexusMods, and Nexus gets only the pack; Toolkit identity `OutfitPack_d75db774-a05e-0415-ab40-570968b1eae2`
 
 ### 2026-11-29 · Reference · A pack with an optional layer: paint the outfit with and without it, and fix the mascot count in words
 Hello Owlie's source wears an open jacket over the top. Each view was painted twice, without the jacket and with
@@ -6742,3 +6737,458 @@ Evidence: [garter construction](../tools/create_hello_owlie_garters.py#L3).
   skirts now have `AtmosphericWindEnabled` only (1.0.0.23). The cloth's own wind fields were not judged.
 - General: turn `AtmosphericWindEnabled` on for hanging simulated cloth; offer it on the next outfit with a skirt.
 - Status: folded into the skill's references/cloth.md §6, SKILL.md (stage 1, hanging parts) and docs/windows-workflow.md ("Cloth settings and proxies") (2026-12-01); the cloth's own wind fields were not judged
+
+### 2026-12-01 · Modelling · A strap grows out of the edge piping; it doesn't lie on the cloth (Harlequin 1.0.0.3)
+
+- Status: folded into the skill's SKILL.md ("Lessons that hold on every outfit"), references/modelling.md ("Straps on a surface"), references/skinning.md ("Rigid items"), references/failure-modes.md and references/release.md §3 (2026-12-01). The method is still in the outfit's own scripts
+- Laid 6 mm onto the cloth (1.0.0.2) the straps still read as "somewhat disconnected" zoomed in; the user asked for
+  clasps to hide the joins, then: "is there no way to make them naturally a part of the leotard rather than a separate
+  thing?" -> "Rebuild them as continuations of the piping, without the extra clasps."
+- Method (`tools/create_harlequin_straps.py`, `Worn.join`, `strap_on`): per lane across the strap, find where it reaches
+  the piping's outer wall (the piping, not the cloth: the cloth's rim shows 1 mm outside it and parts the golds); cut the
+  end to that line 0.15 mm off; put the strap's top level with the piping's top; widen 35% over the last 9 mm. Limits
+  that cleared the crossings: no lane runs on more than 6 mm past the middle one, no steeper than 1.3 across, and three
+  times the bulge of standoff round a convex corner (cup top, back corner: 51 crossings -> 0).
+- Weights: strap vertices within 12 mm of the piping take the piping's weights, blended out
+  (`tools/skin_harlequin_motley.py`): the join's slide in the 36 degree twist went 1.4 -> 0.1 mm
+  (`projects/harlequin/review/stage4-poses-1003.json`).
+- Sheet: `projects/harlequin/review/stage3c-straps-v3-joined.png`. Straps 8,692 -> 14,320 triangles (9 rows across).
+- Tooling: `outfit.py deploy` fails with WinError 5 while the Toolkit (Glasses.exe) is open: it holds the installed pak.
+- In game, 1.0.0.3 (2026-12-01): "That looks absolutely perfect. make a note of this, because this is absolutely the way
+  to do straps in the future." A standing rule for every outfit: fold into `references/modelling.md` (straps) and
+  `references/skinning.md` (the join's weights), and move the method from the outfit's script into a library.
+
+### 2026-12-01 · Footwear · An ankle boot and thigh-high stockings from the Sock Hop heel's fork (Harlequin, stage 3)
+
+- Status: folded into the skill's references/footwear.md §1 and §3, references/accessories.md §10 (the buckle's normal) and references/release.md §3 (deploy with the Toolkit open) (2026-12-01)
+- `tools/create_harlequin_boots.py` forks `tools/create_sock_hop_shoes.py` (last, platform, reshaped leg as passed in
+  game). Three changes carried the design: shoelib's own collar at the rim instead of the Mary Jane cut (a closed ankle
+  boot, first run); a stiletto made by drawing shoelib's block heel in below its seat (the top ring and cap stay, so it
+  still fits the sole: 0 crossings); and no skin piece, because a thigh-high stocking covers the whole reshaped leg, so
+  the leg is only a form and no race needs a skin twin.
+- A stocking as its own tube of rings round the leg's middle line: rays alone pass between the body's vertices and the
+  thigh showed through as slivers. Raising ring points to any vertex made ribs (a vertex between two rings on a tapering
+  calf lifts the lower ring too far). What worked: lift the four corners only by what the tube, interpolated at the
+  vertex, is short; then a smooth cover (ten rounds of max(form, smoothed)). Clay: `projects/harlequin/review/stage3-boots-v1.png`.
+- Tooling: a flat buckle on a round shaft must take its normal from the strap where it sits (widest point), not an axis:
+  on +x at the spine's y it never cleared the strap (8.3 mm lift, 16 crossings).
+- The clay passed ("I kinda like the clay model as shown. We'll go with that for now"); the rim's touches are cleared
+  (a turned-in last row folded on itself: the rim now ends in a small bevel), 63,270 triangles for the pair.
+- Weights (`tools/skin_harlequin_boots.py`): the boot rigid as the Sock Hop heel; the stocking reads the body's weights,
+  made rigid below z .25, at the nearest place on the reshaped body (`boots-form.npz`). In 566 game frames no rigid piece
+  crosses another or the stocking on its own foot; the floor numbers are the Sock Hop last's within 1-2 cm (idle 1.6 cm
+  under, sneak 5.5, kneel 10.9) (`projects/harlequin-boots/review/stage4-poses.json`, `stage4-boots-poses.png`).
+  `tools/render_sock_hop_poses.py` draws it as is (item=HQ_BootsItem mask=150,36,15 hide=HQ_Leg_Form). Not seen in game.
+
+### 2026-12-01 · Modelling · Lines inside a panel are painted; only edges and what hangs off them are built (Harlequin 1.0.0.5)
+
+- Status: folded into the skill's SKILL.md ("Lessons that hold on every outfit": build what is detachable, paint what lies in the surface, as the user put it on 2026-12-01), references/garment-details.md §2, references/texturing.md §2 and references/failure-modes.md (2026-12-01)
+- The Motley's overlaid band, its gold edging, the line across the purple half and the centre seams were raised strips
+  (0.8-1 mm). In game their ends, which stopped 2-3 mm short of each other, read as "disconnected gold strands", and the
+  user added that separate strips shift against each other as the body animates. The user: "paint the interior lines and
+  the band", and "you might be able to simulate 3D by coloring it in a particular way".
+- Now drawn on the shell's texels in one frame, (mm along the body's section from the midline, height), the frame the
+  pinstripes and dots already used, so every line meets the next exactly (`tools/texture_harlequin.py`, "painted").
+  Depth is painted: relief in the normal map (0.45 mm ridge, the band 0.30 mm), a soft shadow on the cloth beside each
+  line and outside the band's edges (38% at the line, gone in about 5 mm), a 10% lighter ridge. Preview:
+  `projects/harlequin/review/stage6-motley-painted-lines.png`.
+- The piping round the outer edges, the straps and the hardware stay geometry (silhouette; the straps grow from the
+  piping). The item went 44,408 -> 38,638 triangles.
+- This narrows the "real depth, not painted" rule (2026-11-29): a line or panel lying flat inside a garment's surface,
+  1 mm proud or less, is paint; depth is for edges and for what stands or hangs off the surface. My reading of two
+  cases (this and Hello Owlie's zip); ask the user before making it a rule.
+- In game, 1.0.0.5: "the painting looks good". Two faults, fixed in 1.0.0.6 (textures only): painted lines and the
+  built leg piping stopped at z .985-1.00 and "just terminate" seen from behind: they now run on under the crotch,
+  the leg line's gold painted below where its piping ends; and a painted shadow must stay off the gold itself: the
+  band's shadow over the first millimetres of the line from its corner read as the line "not quite connecting".
+- 1.0.0.6 still read as off at that corner: a line that leaves a banded shape's corner must start on the edging's
+  middle line, as the edging carried on, not centred on the corner's point (it sat half its width outside). Fixed in
+  1.0.0.7. A painted join needs a close-up crop at the game's zoom before the build, not only the torso view.
+
+### 2026-12-01 · Accessories · A long fingerless glove from the Mosh Pit glove's fork (Harlequin, stages 3-4)
+
+- Status: folded into the skill's references/accessories.md §11, references/garment-details.md §2 and references/failure-modes.md (2026-12-01)
+- `tools/create_harlequin_glove.py` forks `tools/create_mosh_pit_glove.py` (the arm's own triangles as smooth patches,
+  faired, 1 mm out). The cuts became one field, the least of three planes: square to the upper arm at the top, across
+  the four fingers through the index and little knuckles 9 mm past them, across the thumb 5 mm past its middle joint
+  (the thumb's plane only for thumb-weighted points). Each finger then has its own opening, with the webs between.
+- A turned edge that works at any opening: move each rim point in along the skin's normal to 0.15 mm off the skin, and
+  wind the face away from the face its edge belongs to. Where two rims meet at a sharp angle (the thumb's web) the
+  turned faces cross: leave out the few that do (5 here).
+- Clay and poses: `projects/harlequin/review/stage4-glove-poses.png`.
+- In game (1.0.0.8): "looks really good", but the gold band's highlight ended on a slant. A trim raised in the mesh needs
+  mesh fine enough to carry it: 0.5 mm of rounded lift over triangles 4 to 13 mm across lit in facets. Flat mesh with
+  the relief in the normal map is even all round (1.0.0.9); or give the trim its own edge loops. A band drawn by tagged
+  faces was a ragged sliver for the same reason: draw it by place in the texture.
+
+
+### 2026-12-02 · Intake · Dragon Officer Outfit started; camp clothing is the standing default
+
+- Status: folded into the skill's SKILL.md ("Working with the user": camp clothing is the default) (2026-12-02)
+- The user, asked whether leather pauldrons meant armour: "always assume camp clothing. I will never have plans to
+  create standard armour unless I explicitly ask for it." Don't ask the slot question at intake; state the camp slots.
+- Intake as done: seven enlarged crops of the 1024 x 1536 source (collar and chest, shoulders, waist, hips, hem, boot
+  tops, feet) before writing a row; 18 rows in two items (`projects/dragon-officer/reference/pack/objects.md`).
+- Agreed: two items (tunic dress with pauldrons, belt, book, satchel and vial built in; boots); name "Dragon Officer
+  Outfit". The rows, the back, dyes and masks are not yet confirmed.
+
+### 2026-12-02 · Accessories · Nothing hangs at the side of the hip: the hands own it (Dragon Officer, stage 1)
+
+- Status: folded into the skill's references/accessories.md (§1) and SKILL.md ("Working with the user") (2026-12-02)
+- `tools/check_hip_gear_hands.py` carries every arm joint of the game's idle, walk, run and sneak (HUM_F and ELF_F
+  loops) into the pelvis's rest frame and measures candidate boxes for a belt-hung piece. Radii are mine (forearm
+  35 mm, wrist 25, fingers 10); the body's hip is at |x| 0.185 at z 0.90.
+- A piece on the side of the hip (|x| 0.17-0.27, z 0.78-0.98) is entered in the idle, the walk and the human run on
+  both rigs. Even 4 cm thick it takes the wrist in every walk: the wrist passes about 12 mm off the hip's skin.
+- Just behind the side (|x| 0.10-0.19) the forearm grazes it in the walks (-4 to -32 mm). Rear centre (|x| under
+  0.11, behind the belt, z 0.93-1.09) clears every loop by 28 mm or more. The front between the thighs' middles
+  (|x| 0.05-0.16, z 0.84-1.00) clears the hands by 9 mm or more, but lies on the front of the thigh, which lifts.
+- For intake: hip-hung things painted beside the hip are a picture's habit (the source hid the hands behind the back).
+  Run this check before promising them. The user: relocate once, "don't try and force it", else drop them.
+
+### 2026-12-02 · Footwear · Queen's Garments' tall heeled boots, read for structure (Dragon Officer, stage 1)
+
+- Status: folded into the skill's references/footwear.md (§1, a tall shaft on the shin alone) (2026-12-02)
+- The user's examples: Bifrost Boots, Eternal Heels, Pillar Heels, Royal Knight Boots. Dumped with `tools/dump_gr2.ps1`
+  to `reference/game/mods-dump/eqlngerie-boots` [measured]:
+  - Eternal Heels (`HUM_F_Queen_Dress_Physics_02_Boots`): boot 10,968 triangles to z 0.483 plus the shared heel-posed
+    leg skin (`HUM_F_NKD_Body_A_Mesh`, 3,392, to z 0.542) in the same GR2; every vertex on `Knee_L`/`Knee_R`.
+  - Pillar Heels (`HUM_F_Queen_Lingerie_Pillar_Boots`): boot 9,752 to z 0.46 plus its own leg piece (3,394); knee only.
+  - Bifrost (`HUM_F_VHL_Bif_Boots`): boot 4,328 to z 0.554, knee only, flat underside from heel to ball (a wedge or
+    platform), the shared leg listed beside it.
+  - Royal Knight (template stats `RKN_Boots`; mesh not traced, probably the Artoria boots): 5,080 triangles to z 0.787,
+    on hip, knee, ankle and toes, so that one flexes; no leg piece.
+- So three of four are rigid from the knee down over a heel-posed leg piece that reaches 6-8 cm above the boot's top.
+  Our Sock Hop and Harlequin heels use the same structure (`references/footwear.md`).
+
+### 2026-12-02 · Modelling · A fitted dress cut from Larian's doublet, skirt regrown from above its vent (Dragon Officer, stage 3a)
+
+- Status: folded into the skill's references/modelling.md ("Start from a garment the game already wears") and references/failure-modes.md (2026-12-02); the neck's signed-distance reading was not settled
+- Example search: nine of Larian's garments extracted to `reference/game/vanilla/tunics` and rendered side by side.
+  `HUM_F_CLT_Doublet_Rich_A` is the fitted one with a stand collar: one wall of 1,464 points, sleeves as two separate
+  islands (762 each), a ruff of two layers and 22 button islands, hem at z 0.967 with a back vent up to 1.082.
+- `tools/create_dragon_officer_dress.py`: ruff and buttons removed by island; sleeves cut by one plane square to the
+  upper arm; the wall cut level at z 1.09 (above the vent: growing a skirt from the vented hem puckered the seat); one
+  subdivision; the wall lifted to 5 mm outside each slice's convex hull (697 points, up to 34 mm at the bust, which
+  pokes through Larian's doublet as shipped); the skirt as rings from the cut edge, plumb from the widest outline
+  above, with slit columns doubled in the grid from the start (splitting vertices afterwards left spikes).
+- A blend from the cut edge's radius to the skirt's rule let the seat through until the blend was floored at the
+  slice's own outline plus 5 mm.
+- The signed distance to the skin reads 730 points "inside" at z 1.4-1.6 near the open neck (the neck is on the head
+  mesh); the render shows none. Not yet settled which: check against the head mesh.
+- Sheet: `projects/dragon-officer/review/stage3a-dress-shell-v1.png`. Saved in the workbench, unapproved.
+
+### 2026-12-02 · Modelling · A skirt's side is taut down its length too; slits and edge cord (Dragon Officer, stages 3a-3b)
+
+- Status: folded into the skill's references/modelling.md ("Start from a garment the game already wears"), references/garment-details.md (§2, edge cord) and references/failure-modes.md (2026-12-02)
+- The user circled a dip in each side of the first shells: a jut under the cut, a hollow, then a corner at the hip.
+  **Cause:** the skirt followed the body level by level (each ring taut, plumb below the widest), starting at the cut.
+  **Fix:** the profile down each column is the upper hull of (drop, radius) from the waist, so the cloth runs straight
+  from the waist over the hip to the hem; the source garment between waist and cut is eased onto the same profile
+  (not only raised: raising alone left a crease at the cut). The user: "yes" (continuous flow). `tools/create_dragon_officer_dress.py`.
+- A bust on a hanging dress: 45% of the way from the skin's own surface to the slice's hull read as two breasts with
+  a shallow valley; the full hull read as one shelf.
+- Slits: double the slit's column in the grid from the start, and spread the opening over 12 columns each side. Moving
+  only the slit's own column 20 mm past its 7 mm neighbours folded the strip beside it.
+- Edge cord: a tube swept along each free-edge loop, wholly beyond the edge, mitred at corners
+  (`tools/create_dragon_officer_dress_details.py`). Touching the edge exactly counted as 45 crossings; 0.4 mm beyond
+  it, 0. Two cords in a slit need the slit at least 2 cords and a gap wide just under its apex (5.5 mm a side).
+- Larian's doublet crosses itself as shipped: 478 pairs where each sleeve island runs through the body wall at the
+  armhole, 7 in the body. Open: must be cleared or counted before export.
+- Sheet: `projects/dragon-officer/review/stage3b-dress-details-v1.png`.
+
+### 2026-12-02 · Accessories · Belt, hip strap and layered shoulder plates as objects (Dragon Officer, stage 3c)
+
+- Status: folded into the skill's references/accessories.md (§10) (2026-12-02)
+- `tools/create_dragon_officer_leather.py`. A belt over a waist that flares is a cone's frustum: straight across its
+  width, leaning (16.9 mm over 41 mm here); set its height from the lean so the wall itself measures the width
+  (41.00 mm all round; read level it was 41.0-44.3). The hip strap is a band in one tilted plane (0.30 m per m).
+- **Shoulder plates wrap the arm's axis, not a front-to-back axis.** Arcs of a cylinder about a front-to-back line
+  through the joint are seen edge-on from the front and float as hoops. As arcs of cones about the shoulder-elbow
+  line, stepped down the arm, they read as the painted lames at the first try. Radii come from the cloth's own
+  reach about that axis in each plate's band, plus clearance.
+- Open at the first showing: 30 crossings between plates and dress and 24 between plates; square corners; no studs
+  on the belt or strap; the strap's front is an arc where the painting has a V.
+- Sheet: `projects/dragon-officer/review/stage3c-leather-v1.png`.
+- 2026-12-02, second pass, after the user's "the simple tilted band looks good to me. Pauldrons look fine so far":
+  plate and stud crossings cleared (0 between any two pieces). A lower plate tucked under the one above needs the
+  upper one's radius set from it (cloth + clearance + two thicknesses + 1.2 mm), or tucking pushes it into the cloth.
+  A dome on a band's wall takes the wall's own normal (square to the ring's tangent and its lean): the radial
+  direction on an oval ring is up to 25 degrees off and sank a 3 mm dome 1.3 mm. Plates' lower corners drawn in as a
+  quarter ellipse over the last third. 19 studs on the belt, 22 on the strap. Sheet `stage3c-leather-v2.png`.
+
+### 2026-12-02 · Footwear · A low-heeled knee boot from the high heel's generator (Dragon Officer, stage 3d)
+
+- Status: folded into the skill's references/footwear.md (§3) (2026-12-02)
+- `tools/create_dragon_officer_boots.py` forks `create_harlequin_boots.py` for structure only (the user: not a copy;
+  a pointier toe; a low block heel). A clean shell at the fourth run: 0 self-crossings, 0 against the reshaped leg.
+- What turned a 10 cm heel's tables into a 4 cm one: underside and insole scaled by 0.40 with a thin sole (6 to 9 mm);
+  calf strength 0.40 (the ankle rises 3.4 cm); the box's top lowered by only what the leg dropped (1.3 cm) behind and
+  over the ankle, more at the instep and toe box. Lowering the counter by the heel's full 6 cm tore the back open:
+  the box behind the ankle must still reach the shaft's lowest section.
+- `SHAFT_N` is the number of shaft sections, not a density: left at the ankle boot's 24 the shaft's shape stopped at
+  z .29 and the calf came through above it. Set it from the rim's height. The leg's ray tree needs raising too (z .52).
+- The rim's turned-in facing met the shin's front at 5.5 mm off the leg; 11.5 mm off at the rim clears it.
+- Toe: +45 mm, half widths drawn in from the ball, exponent 1.6: an almond in plan (54 mm wide 3 cm from the tip).
+- A length read over the whole boot took the calf's back for the heel (29.2 cm); over the foot only it is 28.4 cm
+  against the bare foot's 24.8, 1.3 cm of it past the toes.
+- Not yet: cuff, lacing, toe cap, trim; the game's loops (floor, sneak, kneel). Sheet
+  `projects/dragon-officer/review/stage3d-boots-shell-v1.png`.
+- 2026-12-02, the boot's shape after the user's marks: a hump on the front where the shaft meets the vamp was the high
+  heel's instep peak (z .146 at y 0) left in the box's top line; the line now only falls from the shin's front forward
+  (front profile measured: one-way bend from shaft to toe). A dent in the side of the ankle was the leg column's lower
+  end inside the foot box: it moved with `TUBE_LOW` (.100, .075, .055) and went at .040, under the insole's line. On a
+  low heel the column can run right down; the high heel's rule (end it above the arch) is for a steep foot.
+- Cuff, eyelets and laces (`DO_BootCuff`, `DO_BootEyelets`, `DO_BootLaces`): a slab on the shaft's wall with a V notch
+  and a point; 9 pairs of ring eyelets 23 mm apart; cords laid on the wall point by point (a straight chord between
+  eyelets dived into the round shaft: 926 crossings) and ending at the rings' rims (through the rings' middles two cords
+  and the ring all crossed: 1,792). 0 crossings. Sheet `stage3e-boots-cuff-laces-v1.png`.
+
+### 2026-12-02 · Skinning · A knee boot on the shin alone; shoulder plates weighted as Larian's (Dragon Officer, stage 4)
+
+- Status: folded into the skill's references/footwear.md (§1), references/skinning.md ("Rigid items") (2026-12-02)
+- Boots (`tools/skin_dragon_officer_boots.py`, `check_dragon_officer_boots_poses.py`, 566 poses): on `Knee_*` alone,
+  0 poses with a crossing on one foot. With the heels' 20% on `Ankle_*` the shaft crossed the leg inside it in 545
+  poses (the leg in a 37 cm shaft can't share the ankle's turn), for 0.5-3.6 cm less sinking. Knee alone is kept, as
+  Queen's Garments' tall boots.
+- The floor, sole's lowest point where the bare foot stands, this boot / the Harlequin heels that passed in game (cm):
+  idle -2.1 / -1.6, walk -3.5 / -1.8, run -6.6 / -4.3, sprint -6.0 / -3.8, sneak -7.7 / -5.5, sneak walk -11.8 / -8.4,
+  jump -12.8 / -9.1, kneel -15.9 / -10.9, sit -4.3 / -3.6. Deeper by 0.5 to 5 cm: the longer toe and no foot share.
+- Tunic (`tools/skin_dragon_officer_tunic.py`): Larian's weights kept on the doublet; the skirt from the skin, smoothed
+  35 mm and eased from the cut edge over 6 cm; bands from the dress under them; studs and rings rigid on their band's
+  weights (on the dress's they dug into the band in 12 poses).
+- **Larian's shoulder pads are not rigid plates** (`HUM_F_ARM_Bandit_A_Shoulderpads`, Astarion's): Scapula and Chest
+  by the neck, the upper arm's twist bones over the sleeve, per vertex. Plates rigid on mixed shares crossed each other
+  608-1,512 times with the arms raised. On the dress's weights under each point, smoothed 45 mm across all three
+  plates: 0 with the arms raised (check_garment's pose), 350 at arms-up-100, and 142-924 plate/dress pairs in the arm
+  poses (30 mm: plates cross plates; 60 mm: plates cross the dress more). To be judged in the game's own arm moves.
+- The dress itself: +119 to +968 self-crossings in the arm poses and +474 in the crouch, over Larian's 485 at rest.
+
+### 2026-12-02 · UV · An imported mesh's islands were left out of the pack (Dragon Officer, stage 5)
+
+- Status: folded into the skill's references/uv-layout.md (Method) and references/failure-modes.md (2026-12-02); the fix still belongs in uvlib.pack_item
+- `tools/uv_dragon_officer.py` (a fork of `uv_mosh_pit.py`), first pass: tunic 2,872 texels/m on the cloth at 4096,
+  boots 4,359; boots' gate all zeros; the tunic has 13 overlapping cells left and its front island stretches
+  0.63-3.1 (the bust and collar in one piece).
+- **`uvlib.pack_item` packed every object but the dress:** 2.25 million overlapping cells, 3,056 loops outside 0-1.
+  The dress is Larian's mesh from a glTF import and its UV loops are not selected; Blender's pack takes selected UVs.
+  With `tool_settings.use_uv_select_sync = True` before the pack it takes the selected faces. (To move into
+  `pack_item`.)
+- `uvlib.lay_out` needs the tag attribute on every object: pieces made without one get an empty `DO_Region` first.
+- Sheet: `projects/dragon-officer/review/stage5-uv-sheet.png`.
+- 2026-12-02, the tunic's layout after the user's "cut along the princess seams": the front and back each cut into a
+  centre panel and two sides along a seam line by height (through the slits, in at the waist, over the bust's point,
+  out to the armhole), the stand collar cut off at the neck seam, each ring cut into a face and a back of four arcs.
+  Gate all zeros; cloth 2,566 texels/m at 4096; one stretched island left (the collar's front, 0.74-2.98).
+  Correction to what the user was told: the floor is 1,300 texels/m at 2048, an absolute density, not 2,600 at 4096.
+
+### 2026-12-02 · Texturing · Base maps from two painted swatches (Dragon Officer, stage 6)
+
+- Status: nothing to fold: the swatch method is already references/painted-textures.md §1; the boots' height steps were never looked at (2026-12-02)
+- `tools/texture_dragon_officer.py` (a fork of `texture_mosh_pit.py` without wear, art and cards) and
+  `render_dragon_officer_textured.py`. Swatches: red damask cloth and brown leather, 20 cm a frame, $0.066 each
+  (`reference/game/dragon-officer/refpack/prompts/swatch-*.txt`). 44 s and 40 s an item.
+- Tunic: cloth tilt 2.6 deg mean, leather 3.4; 1 height step. Boots: leather 4.6 deg; 47 height steps (not yet looked at).
+- In the first render the vanilla shin and foot show through the boots as white patches: the render draws the whole
+  body, not the masked one with `DO_Leg_Skin`. A render fault, to fix in the render script.
+- Sheet: `projects/dragon-officer/review/stage6-base-maps-v1.png`.
+
+### 2026-12-02 · Texturing · Embroidery and tooling painted over flat renders and read back as gold (Dragon Officer, stage 6)
+
+- Status: folded into the skill's references/painted-textures.md (§5) (2026-12-02)
+- Six paint-overs (tunic front and back 1440 x 2112, boots four sides 1056 x 1200, at 2.4 px/mm; $0.44; prompts
+  `reference/game/dragon-officer/refpack/prompts/paint-*.txt`): image 1 our flat render, image 2 the pack view's crop.
+  Every outline held except the collar's top, which the front painting reshaped.
+- Read back in `tools/texture_dragon_officer.py` ("painted detail"): a gold measure on the painting (bright, green/red
+  0.33-0.48 up, blue/red under 0.55), weighted over the views a texel faces; past 0.45 the texel becomes gold thread
+  on the gold channel (metal 0.6, raised 0.22 mm). Leather that stays leather takes the painting's brightness over
+  the render's local mean as tooling. Tunic: 451,565 cloth and 104,974 leather texels turned gold; boots 776,952.
+- No test for what hides what: a texel behind another piece takes that piece's paint. Not seen to matter in the
+  first renders; to check on the inner sides of the boots.
+- Height steps rose (tunic 1 to 150, boots 47 to 1,140): the raised gold's edges. Not yet looked at.
+- The render now draws the body as the game will with the boots on: feet, shins and knees removed, `DO_Leg_Skin`
+  shown. The white patches of the first render are gone.
+- Colour: the cloth's dye at 0.55 of the swatch's mean after the user's "deepen the red".
+- Sheet: `projects/dragon-officer/review/stage6-painted-v1.png`. Calls so far $1.34 of $10.
+
+### 2026-12-02 · Export · Dragon Officer Outfit 1.0.0.1: first build installed (stages 7-9)
+
+- Status: nothing to fold: this build's record; the source mesh's crossings passed as by design are in references/modelling.md; the boots' far-level texture slide was never looked into (2026-12-02)
+- `tools/export_dragon_officer.py`: tunic one mesh, 45,092 triangles, 29,612 vertices in the GLB (Larian's 485
+  self-crossings passed as by design; the exporter's own check counts 277 self-intersecting faces); boots 71,348
+  triangles and 45,838 vertices, plus the Skin mesh (2,604). The tunic's GLB holds an edited Larian mesh: git-ignored.
+- Distance versions (`art/lods.json` copied from Harlequin): tunic 22,742 / 13,680 / 11,039; boots 9,499 and 7,915 at
+  the far levels. The boots' texture slide reads 61 and 326 mm at the 99th percentile on the two far levels (surface
+  2.8 and 4.1 mm): not looked into; probably the laces and eyelets collapsing.
+- Built and installed as 1.0.0.1, items direct in the Tutorial Chest (no bag yet, placeholder tooltips): BM BC3 sRGB,
+  NM DXT5, PM and MSK DXT1, 4096; `Version64` decodes to 1.0.0.1; installed pak matches the build; one mod-list
+  entry, 24 others kept.
+- Not yet seen in game. Not done: the tunic's body masks beyond the underwear set, the vial, the maker's badge, the
+  collar's V, icons, bag, text.
+
+### 2026-12-02 · In game · Dragon Officer 1.0.0.1 seen; 1.0.0.2 answers three faults
+
+- Status: folded into the skill's references/skinning.md ("Short skinned skirts"), references/painted-textures.md (§5), references/modelling.md and references/failure-modes.md (2026-12-02)
+- The user on 1.0.0.1: "Over all this looks pretty good". Faults: skin through the skirt at the thighs in the sneak
+  walk; from behind in the sneak the skirt parts between the legs "almost like she is wearing shorts"; the painted gold
+  round the boots' tops, heels and toe tips, the collar and the dress's lower edges "inconsistent and broken in places".
+- **Thighs:** as the Sock Hop dress: `Thighs` masked, the thighs back below z .95 as `DO_Thigh_Skin`
+  (`tools/create_dragon_officer_thighs.py`: `meshlib.skin_piece` with the region codes zeroed above the cut), exported
+  as the tunic's Skin mesh. Nothing is drawn between z .95 and the slits' apex at .977.
+- **The parting:** each half of the skirt followed its own thigh right to the middle. Toward the middle a skirt point
+  now takes the mean of its weights and the same weights for the other leg (half and half at the centre line, its own
+  from 13 cm out) (`skin_dragon_officer_tunic.py`).
+- **A painted border is drawn from the mesh instead.** Two paintings of one border from two sides never agree where
+  they meet. Hem, collar, sleeve-band and cuff borders and the toe cap's edge are cleared of paint and drawn at one
+  distance from their edge (open edges of the cloth, a slab's sharp edges, a distance from the toe's tip); the heel
+  counter's arcs are dropped; the remaining painted gold is closed by a 2-texel dilate and erode in the atlas
+  (101,201 and 80,029 texels added). Free-form work stays painted. Sheet `stage6-painted-v2-borders.png`.
+- Left as seen in the close renders: stubs of the painted cuff outline beside the drawn lines; a second painted arc
+  inside the toe cap.
+- 1.0.0.2 built and installed (pak matches; one entry; the mod list now holds 19 others, the user's own change).
+- 2026-12-02, 1.0.0.2: the user saw "an unusual vertical ridge below the collar" (her right; the dragon hides her left).
+  Measured on rays from the front: the cloth steps forward 9 mm in 2 cm beside the neck (y 41, 45, 50 mm at x -70, -60,
+  -50, z 1.50), and **the untouched Larian doublet has the same step**; the bust's lift added a 3 mm crest below it.
+  A source garment's own structure comes along with it: read the source's surface for steps before building on it.
+  Relaxed in `create_dragon_officer_dress.py` (355 points, forward and back only, 40 passes, kept 3 mm off the skin):
+  sharpest bend at z 1.50 from 4 to 2.1 mm a cm. Tunic stages rerun; 1.0.0.3 built and installed. After the relayout
+  the tunic's layout has 1 overlapping cell and the relief map 2,408 height steps (the drawn borders' hard edges): open.
+
+### 2026-12-02 · Texturing · Painted gold kept only where it is free-form; everything regular drawn (Dragon Officer 1.0.0.4)
+
+- Status: folded into the skill's references/painted-textures.md (§5), references/modelling.md (bust clearance), references/skinning.md ("Short skinned skirts") and references/failure-modes.md (2026-12-02)
+- The user on 1.0.0.3: the embroidery "looks good on casual inspection but when you look at the details it's kind of
+  all over the place ... I am not sure what the solution is here if the AI image editing can't really detect edges?"
+  (hem scroll fragments on the side, a gold line ending half way round a shoulder plate, a warped key band); a pink dot
+  on her left breast; the legs through the skirt's bottom when running, front and rear.
+- **It was the method, not the model's edges.** Two views of a round garment paint its sides at a slant from both, a
+  texel behind another piece takes that piece's paint, and a border painted from two sides never meets itself. What
+  `texture_dragon_officer.py` does now:
+  - a view paints only what faces it within about 50 degrees (`FACING` 0.64);
+  - painted gold is kept on the dress only in windows of free-form work on open cloth (chest scrollwork, the two
+    dragons, the collar, the hem's corner scrolls), read without the facing limit there;
+  - everything regular is drawn from the mesh: hem, collar, cuff and plate edges, the toe cap's edge, the sleeves' key
+    band as a meander in (arc length, distance from the edge), and the princess seams' piping on the layout's own seam
+    curve. Nothing painted is kept on the pauldrons or sleeves.
+- Traps on the way: a piping fitted to the painted line's middle wandered 34 mm and doubled; a window read off a render
+  cut the small dragon (measure a motif's place in the painting itself: x 46-113 mm, z 1.435-1.50); the dragon is
+  several separate painted shapes, so "the largest patch" kept a horn or the piping (5,193 px against 3,473): the
+  rule that worked is every patch that touches none of the window's sides.
+- **Pink dot:** the skin's point through the cloth over the bust. A clearance pass over the front of the chest only
+  (4.5 mm, points and face middles: 88 moves); run over the whole torso it pushed the side off the arm's skin and made
+  1,949 crossings.
+- **Run clipping** came from 1.0.0.2's weights (the skirt's middle shared between both legs out to 13 cm): a thigh then
+  leaves the cloth that no longer follows it. Narrowed to 5 cm. A skinned skirt cannot both span the legs and follow
+  each one; the game's cloth is the route that can (offered to the user, not started).
+- 1.0.0.4 built and installed. Sheet `projects/dragon-officer/review/stage6-painted-v3.png`.
+
+### 2026-12-02 · In game · Dragon Officer 1.0.0.4 "close to perfect"; 1.0.0.5 cleans the last gold faults
+
+- Status: folded into the skill's references/painted-textures.md (§5), references/accessories.md (§10: rings, vials, rigid hanging things), references/cloth.md (§1), references/footwear.md (§1), references/uv-layout.md and references/texturing.md (badge), references/release.md (§1-§3), docs/modio-listing-template.md, shared/badge/README.md and references/failure-modes.md (2026-12-02); the release steps are this outfit's record
+- The user on 1.0.0.4: "This looks close to perfect"; "The clipping issue is largely resolved and I'm satisfied with the
+  results" (the skirt stays skinned, its middle shared between the legs out to 5 cm). Faults: the toe caps' gold uneven
+  side to side; the front's seam piping stopping short of the slits; a gold dot by the collar; stray gold marks on the
+  back by both shoulder plates.
+- **Toe caps:** front and side paintings each drew their own cap and met unevenly. The cap now takes the front painting
+  alone, whatever way a texel faces: one picture, one design.
+- **Piping into the slit:** each slit's apex is read from the hem's own edge and the seam curve moved to pass through it
+  (full shift at the apex, none 12 cm up).
+- **Strays on the back:** the "collar" keep-zone was everything above z 1.49, which is also the shoulders behind the
+  plates; it is now the collar's own band (|x| under 85 mm).
+- **Specks:** a filter on the painted gold (density in 15- and 27-texel boxes, and a blob with an empty ring round it).
+  **Run it before anything is drawn:** after, it ate the drawn lines' ends at the corners of texture islands, where a
+  box is mostly empty space, and the piping stopped 8 mm short however far it was drawn.
+- A stud sat in the middle of a hip ring: studs are skipped within 22 mm of a ring.
+- 1.0.0.5 built and installed. Sheet `projects/dragon-officer/review/stage6-painted-v4-fixes.png`.
+- 2026-12-02, 1.0.0.5 in game: "the only thing I see still incorrect is that stray gold dot at the collar"; seen "on
+  humans, tieflings, and elves/drow and it looks good". The dot (a 9-cell patch at x -28 mm, z 1.523, 3.5 mm across)
+  had passed the texel filters, and a grouping in front view missed it: there the collar stands in front of the cloth
+  under it and the dot read as part of the collar's scroll. **Group painted patches in space, not in a view:** on a
+  1.5 mm grid of touching cells, groups under 30 cells near the collar go. Found by rendering the user's own
+  three-quarter view of the collar, then reading the dot's place off that render. 1.0.0.6 built and installed.
+- 2026-12-02, 1.0.0.6 in game (the user): "two floating gold clips or rings near the belt". The hip rings lay flat on
+  the strap 4 mm off its face [measured] with nothing holding them or hanging from them. **A ring needs something that
+  holds it and something it carries:** each now hangs under the strap in a riveted leather keeper (top wire 0.3 mm off
+  the leather) and carries a vial (the user: "two vials, a different color for each -- like red and blue").
+- Vials (`tools/create_dragon_officer_leather.py`, DO_VialL/R): jump ring, two links, gold cap, teardrop bulb, gold
+  tip, one solid of revolution with the bulb's faces tagged (DO_Region 5); wires rest on each other with 0.1 mm of
+  slack so none counts as crossing. A bulb widest at its middle read as a bauble; widest low reads as a flask. It hangs
+  leaned out of plumb (13.5 deg) until it rests 3 mm off the dress. Bulbs are opaque gloss (roughness 0.15) on dye
+  channels Custom_1 (red, her left) and Custom_2 (blue) [mine]; not the glass material.
+- **Repainting after a piece moves:** the paint-overs were made with the rings higher, and read back they left a gold
+  ring and shadow on the strap beside each ring's new place. The strap takes no paint within 45 mm of a ring.
+- **A rigid hanging thing that spans two differently weighted zones clips in bends, however it is weighted.** The strap
+  at the ring follows Spine1 (0.62); the skirt under the bulb follows the pelvis. On the strap's weights the bulb enters
+  the dress in 6 of 22 test poses (pelvis tilt/twist, spine back/twist, sit, kneel), clean in walk and stride. Half the
+  dress's weights: the chain goes through the ring in 15 poses. A blend stepping down the chain: links through each
+  other in the walk. Kept: rigid on the strap's weights.
+- Swing (the user wants the vial to "freely move with gravity and motion if possible"): at rest the vials hang 2-18 mm
+  outside the body's cloth colliders (z 1.03-1.13, front, x 0.09) [measured, scratch script], so game cloth could
+  carry them there. Costs found: the builder refuses glass as cloth and refuses distance versions on an item with a
+  cloth mesh (the tunic is 50,284 triangles), and a rigid shape moved by cloth particles may shear. Not built; put to
+  the user.
+- 1.0.0.7 built and installed (vials skinned). Sheet `projects/dragon-officer/review/stage6-vials.png`.
+- 2026-12-02, the user: "Go ahead and build a swing test tunic". Two test tunics in the same mod
+  (`projects/dragon-officer-swing-a`, `-b`, `tools/export_dragon_officer_swing.py`): the vials as one Cloth mesh (jump
+  rings red 0) moved by a 16-particle proxy, per vial a strip 12 mm wide with rows at the jump ring (pinned), mid chain,
+  the cap's top and the tip, so one 63 mm span carries the whole flask. A: `AnimDriveSpringForce` 5, `Damping` .02;
+  B: 40, .05 [mine]. No distance versions. Built table: 3,308 rows. 1.0.0.8 installed; not seen in game yet.
+  Remove both projects from `projects/dragon-officer/bundle.json` before any release.
+- 2026-12-02, 1.0.0.8 in game (the user): "the test vials look like they warp around. I would say let's forget about
+  this." **A rigid object on the game's cloth warps, even on a proxy with one span over the whole object** (A drive 5 and
+  B drive 40 both). Dead end: hanging rigid things ship skinned. The swing projects are out of the bundle (folders and
+  `tools/export_dragon_officer_swing.py` kept as the record).
+- The user: "drop the blue vial, let's just go with a single one on her left". The right ring and keeper went with it
+  [mine: a ring that carries nothing was the first complaint]; the stud under it is back. 1.0.0.9 built and installed.
+- The user, of the inspection window: her right foot "lifted up like she's stepping on something". Cause: the boots are
+  rigid on the shin (Knee_* only, as Queen's Garments' are), and the standing idle bends the right ankle 6-9 deg (human;
+  elf 4-7, and the elf's left -10 to -12). A sole rigid with the shin then tips: points 17 cm either side of the ankle
+  move 18-30 mm up and 16-24 down, against under 7 mm for a sole that follows the ankle [measured, HUM_F and ELF_F
+  IDLE_Still_Peace_01]. Not a game fault; the cost of a boot with no ankle joint. Not changed (the user: "this isn't
+  super important"). **Tell the user at the plan what a shin-rigid heeled boot costs in the idle.**
+- 2026-12-02, maker's badge (the user: "Let's move on"): pressed into the belt's back at its middle (press 0.17,
+  roughness +0.14, darker 0.30 [mine, brown leather]). Its patch moves to free room after the pack
+  (`tools/uv_dragon_officer.py`, in the same run): 10 and 9 texels a mm found no free rectangle in a 50%-full atlas, 8
+  did (`--badge-texels`). Beside the middle two belt studs sat on the lettering, so it is centred and the studs within
+  34 mm are left out; the belt's UV cuts moved half a length so the middle lies inside one piece.
+  **Taking a piece off uncovers what the paint-overs painted there:** the removed studs came back as flat gold discs on
+  the badge; the belt takes no paint within 45 mm of its back's middle. 1.0.0.10 built and installed. Sheet
+  `projects/dragon-officer/review/stage6-badge.png`. Not seen in game yet (check the reading direction).
+- 2026-12-02, the user, of the badge with the studs left out: "I would put the studs on top of the badge. That's
+  fine". **Don't break a row of hardware for the badge: the badge goes under it.** Studs restored (19 on the belt);
+  1.0.0.11 built and installed.
+- 2026-12-02, icons and bag (the user: "That is fine" to the names and the kit bag): three calls through the image API
+  ($0.17; $1.58 of $10), Harlequin's shared prompt, references from `tools/render_dragon_officer_icon_refs.py`, fitted by
+  `tools/fit_icons.py` (fill 0.92). Container "Dragon Officer Kit Bag" (a dispatch satchel with a gold dragon clasp),
+  frame #CE84A2, in the tunic's `loot.json`; item and Mod Manager text written (249 characters; the first draft was 255
+  and the build warned). 1.0.0.12 built and installed. Sheet `projects/dragon-officer/review/icons-v1.png`.
+- 2026-12-02, the user: "Avoid calling out specific colors in the tooltip text since the player can change the
+  coloring". **Tooltips name materials and shapes, never colours.** Tunic and boots rewritten; 1.0.0.13 installed.
+- 2026-12-02, thumbnail (the user: "Look at the `TestTav` save game and use `Maddala Deadeye`"): Harlequin's recipe
+  (save copy read by name, dressed-body render + saved portrait, one paint pass, `tools/compose_thumbnail.py`); first
+  candidate used, $0.07. Two lessons: `render_hero.py` must give `_Skin` meshes the skin material (the thigh piece drew
+  the tunic's atlas on her legs; Harlequin's copy lacked it), and a two-item outfit fills the composer's third panel
+  with its bag (`container-icon/<Name>` as the icon name). `projects/dragon-officer/thumbnail-brief.md`.
+- 2026-12-02, turnaround (the user: "I need a turn-around shot as well"): Harlequin's recipe, one call at 2560 x 1024,
+  first candidate used ($0.07; $1.72 of $10). `projects/dragon-officer/art/promo/DragonOfficerOutfit-MaddalaDeadeye-360-Tpose*.png`
+  and its `-prompt.txt`.
+- 2026-12-02, listing drafted (the user: "go ahead with the mod.io listing draft"):
+  `projects/dragon-officer/publishing/modio-listing.md` + `modio-description.html`. Not published. Open: whether
+  Maddala Deadeye's head or hair come from an appearance mod (credits), half-elves not named among the races seen.
+- 2026-12-02, Toolkit identity (the user: "toolkit project created", named `DragonOfficerOutfit` at my suggestion):
+  adopted folder `DragonOfficerOutfit_f66eb233-846c-42a2-8ab9-a248e69161c5` and its UUID in `bundle.json`; 1.0.0.14
+  built, synced (`outfit.py toolkit --apply`, logo and thumbnail in), deployed. The old test identity (df7468bf) was
+  retired by hand as the Harlequin trap says: profile entry removed (21 -> 20 entries, others unchanged), its two paks
+  moved to `projects/dragon-officer/dist/deployment-backups/20261202-154545-retire-test-identity/`. Half-elves seen in
+  game (the user); Maddala Deadeye is all vanilla assets, so the listing has no credits.
+- 2026-12-02, Dragon Officer Publish Local 1.0.0.15 audited (`tools/audit_publish_local.py dragon-officer`): only the
+  three expected differences, logo identical, MD5 d0412c7f397deb5fbeb10ef58f2a6784; profile raised (backup with a copy
+  of the pak in `projects/dragon-officer/dist/deployment-backups/20261202-154840-raise-1.0.0.15/`). Next build > 1.0.0.15.
+- 2026-12-02, Outfit Pack (the user: "go ahead and integrate it into the outfit pack too"): `dragon-officer` added to
+  `projects/outfit-pack/collection.json`, nine outfits and 30 items, summary 228 characters, listing updated. Pack
+  1.0.0.14 built (its Dragon Officer meshes and textures byte-identical to the outfit's own build, 12 files), synced to
+  the Toolkit and installed. The pack's workspace was still at 1.0.0.13: Harlequin's Publish Local of the pack had not
+  been run. Awaiting Publish Local (-> 1.0.0.15).
+- 2026-12-02, Outfit Pack Publish Local 1.0.0.15 audited: only the three expected differences (550 files), logo
+  identical, MD5 6c9ee012a320f98db410a560ef0fa158; profile raised (backup
+  `projects/outfit-pack/dist/deployment-backups/`). Next pack build > 1.0.0.15. Not live.

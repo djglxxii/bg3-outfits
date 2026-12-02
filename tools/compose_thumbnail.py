@@ -74,10 +74,18 @@ def erase(box, size=41, blur=14, soft=10):
 # the title and tagline band: the plate's letters leave ghosts under a smoothed fill, so the band is painted new, a dark
 # crimson glow (#230505) on the frame's near-black, feathered into the plate between the two filigree scrolls
 TB = (704, 10, 1590, 168)
+# A title made narrower than the plate's (one with a descender, below) no longer covers the plate's own first and last
+# letters, which showed through the band's 40 px feather as ghosts: the feather is then 10 px [mine]
+_sz = 150
+while ImageFont.truetype(FONT_B, _sz).getlength(TITLE) > 870:
+    _sz -= 2
+_f = ImageFont.truetype(FONT_B, _sz)
+_c = _f.getbbox("M")
+SIDE = 10 if 62 - (_c[1] + _c[3]) / 2 + _f.getbbox(TITLE)[3] > 112 else 40
 yy, xx = np.mgrid[TB[1]:TB[3], TB[0]:TB[2]].astype(np.float32)
 glow = np.exp(-(((xx - 1147) / 400) ** 2 + ((yy - 84) / 62) ** 2))
 band = np.array([14, 9, 5], np.float32) + glow[..., None] * np.array(GLOW, np.float32)
-m = (np.clip((xx - TB[0]) / 40, 0, 1) * np.clip((TB[2] - xx) / 40, 0, 1) * np.clip((yy - TB[1] + 1) / 3, 0, 1) * np.clip((TB[3] - yy) / 12, 0, 1))[..., None]
+m = (np.clip((xx - TB[0]) / SIDE, 0, 1) * np.clip((TB[2] - xx) / SIDE, 0, 1) * np.clip((yy - TB[1] + 1) / 3, 0, 1) * np.clip((TB[3] - yy) / 12, 0, 1))[..., None]
 img[TB[1]:TB[3], TB[0]:TB[2]] = img[TB[1]:TB[3], TB[0]:TB[2]] * (1 - m) + band * m
 img[194:216, 1495:1565] = img[194:216, 1420:1490]                # a boot's pull loop crossed this panel's top line on the plate
 for (x0, y0, x1, y1), rule in PANELS:                            # the panels' insides, down to just above the label rule
@@ -160,6 +168,18 @@ def put(layer, cx, top):
 size = 150
 while ImageFont.truetype(FONT_B, size).getlength(TITLE) > 870:
     size -= 2
+# A title with a descender (the q of "Harlequin") reaches down into the tagline at that size: "the tagline is running over
+# the bottom of the title a bit" (the user, 2026-12-01). Such a title sits TITLE_UP higher and is made smaller until its
+# lowest ink clears the tagline's tallest letters by 6 px (they top out at y 118) [mine].
+TITLE_UP = 0
+def _title_bottom(sz, up):
+    f = ImageFont.truetype(FONT_B, sz)
+    c = f.getbbox("M")
+    return 62 - up - (c[1] + c[3]) / 2 + f.getbbox(TITLE)[3]
+if _title_bottom(size, 0) > 112:
+    TITLE_UP = 8
+    while _title_bottom(size, TITLE_UP) > 112:
+        size -= 2
 tf = ImageFont.truetype(FONT_B, size)
 asc, desc = tf.getmetrics()
 layer, mask = text_layer(TITLE, tf, gold_ramp)
@@ -171,7 +191,7 @@ la[..., :3] = np.clip(la[..., :3] + 70 * hi[..., None] - 85 * lo[..., None], 0, 
 layer = Image.fromarray(la.astype(np.uint8), "RGBA")
 title_cx = 1147
 cap = tf.getbbox("M")
-put(layer, title_cx, 62 - (cap[1] + cap[3]) / 2)                 # the capitals' middle at y 62, as on the plate
+put(layer, title_cx, 62 - TITLE_UP - (cap[1] + cap[3]) / 2)      # the capitals' middle at y 62, as on the plate
 # tagline between its two gems
 gf = ImageFont.truetype(FONT_R, 44)
 layer, _ = text_layer(TAGLINE, gf, (243, 230, 186))
@@ -200,7 +220,8 @@ for (slug, icon, label), ((x0, y0, x1, y1), rule) in zip(ITEMS, PANELS):
     text_h = (asc + desc - 8) * lines
     text_top = rule - 16 - text_h
     put(layer, (x0 + x1) / 2, text_top)
-    im = Image.open(ROOT / "projects" / slug / "art/icon" / (icon + ".png")).convert("RGBA")
+    # an icon name with a folder ("container-icon/<Name>") is the bag's: a two-item outfit shows its bag in the third panel
+    im = Image.open(ROOT / "projects" / slug / ("art" if "/" in icon else "art/icon") / (icon + ".png")).convert("RGBA")
     im = im.crop(im.getchannel("A").getbbox())
     room_w, room_h = (x1 - x0) - 70, (text_top - 6) - (y0 + 22)
     s = min(room_w / im.width, room_h / im.height)

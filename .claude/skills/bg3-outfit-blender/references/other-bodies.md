@@ -132,6 +132,14 @@ can be compared with every finished one.
 | What does its skin paint? | the body's MSK and CLEA masks against the source body's | necklines and cover (§3, "Cover and symmetry") | the half-orc's areola is a disc about 40 mm across; Body Type 3's mask has none |
 | What did Larian change on its own clothes? | vanilla camp clothes and boots on both bodies, matched by UV | what keeps its size (§3) | gnome boots about 0.6 as tall, soles included; torso bands 0.9–1.1; small leg details 0.5–0.75 |
 
+**A race that wears a body's mesh may draw its own skin under it.** Before fitting a body, list every race that wears
+its mesh and extract each one's own body; measure each piece's gap over all of them, not only the body in the
+workbench. Strong tieflings wear the HUM_FS meshes but draw `TIF_FS_NKD_Body_A`: a ridge up the lower spine up to 17 mm
+outside the human back and 35 mm at the tail's root, and different hands [measured]. A crop top fitted to HUM_FS alone
+sat 8.9 mm inside the ridge ("her back is clipping a bit through the vest"). A piece inside a second body at rest is a
+fault to fix before the test, even by under 1 mm: pieces left alone showed in game ("as if they are a bit too small").
+This holds for any piece over unmasked skin, not only skin pieces.
+
 ## 2. Map the bodies
 
 Two bodies that share a base mesh can be paired vertex for vertex. HUM_F and HUM_FS do: the same
@@ -352,6 +360,18 @@ their size crowd the ones that don't.
   cord's lift test now checks its mirror image against the shell and lifts both where either cuts
   (`create_dorothy_corset.py`, `lay_cord`).
 
+**Carrying an outfit built as objects** (tubes, wound strips, rings) through the body map worked in 26 s on Mosh Pit;
+four cases needed their own rule (`tools/refit_mosh_pit.py`, `projects/mosh-pit/review/refit-fs.json`; passed in game on
+Body Type 3):
+- A ring round a limb can't stay rigid on a thicker limb (bangles 1,307 vertices inside the wrist): it follows the limb
+  as cloth. Hardware keeps its size only where nothing has to pass through it.
+- Loose cards between two layers ride both (`--carriers=<cards>:<layer>+<layer>`); as rigid parts they merged into one
+  solid and went inside the body.
+- A strap threaded through its buckle is seated again after the refit (`tools/seat_rigid_parts.py --parts= --on= --ride=`):
+  226 crossing pairs to 0.
+- Per-body reports need the body in their names: the export and LOD scripts write `export-check.json` and `lods.json`
+  whatever the body, so a second body overwrites the first's.
+
 ## 4. The field and its corrections
 
 **Smooth the displacement in space, across every piece of the item at once.** Each vertex takes the
@@ -439,6 +459,11 @@ into the next part. Three refinements from the halfling (halfling plan §15):
 - **Lift a rigid rider whole.** `keep_layer_clear.py --under=<piece> --over=<rider> --rigid=<rider>`
   moves each part by its vertices' mean push, so its shape is kept (a halfling stud on the vest: the
   smallest gap went from −0.03 to 0.15 mm; halfling plan §12).
+
+**Clearing a second body that wears the same mesh** (`tools/clear_second_body.py`, a step of `tools/refit_mosh_pit.py`):
+keep each vertex's own-body gap (4 mm at most) over the second body, the push smoothed (20 mm on a top, so the cloth
+spans a ridge; 10 mm on arm pieces). A glove needed 3 mm (wider mixed neighbouring fingers), its own body's gap held as
+well, and a last pass setting what is still inside on the second body's surface. In game: "the shirt looks perfect now".
 
 ## 5. Check and review
 

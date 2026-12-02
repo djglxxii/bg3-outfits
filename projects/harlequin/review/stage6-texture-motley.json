@@ -1,10 +1,10 @@
 {
  "item": "motley",
  "size": 4096,
- "texels": 7282381,
- "fill": 0.434,
+ "texels": 7257701,
+ "fill": 0.433,
  "clear_block": [
-  3552,
+  3680,
   3936
  ],
  "cast": 0.12,
@@ -20,34 +20,34 @@
  },
  "pattern": {
   "dot_centres": 184,
-  "dots_texels": 540732,
-  "stripe_texels": 209023,
-  "hip_band_texels": 57804,
-  "plain_panel_texels": 285972,
+  "dots_texels": 576701,
+  "stripe_texels": 181261,
+  "hip_band_texels": 61650,
+  "plain_panel_texels": 304897,
   "band_width_mm": 77.3
  },
  "badge": null,
  "pendant": {
-  "texels": 26407,
-  "d20_texels": 4455,
-  "px_per_mm": 10.27,
+  "texels": 27907,
+  "d20_texels": 4740,
+  "px_per_mm": 10.6,
   "scale": 0.9
  },
  "colours": {
   "Accent_Color": [
-   0.865,
-   0.4639,
-   0.0683
+   0.8668,
+   0.4649,
+   0.0685
   ],
   "Cloth_Primary": [
-   0.1503,
-   0.0163,
-   0.4015
+   0.1515,
+   0.0164,
+   0.4046
   ],
   "Cloth_Secondary": [
-   0.0241,
-   0.0241,
-   0.0313
+   0.0242,
+   0.0242,
+   0.0315
   ],
   "Cloth_Tertiary": [
    1.0,
@@ -55,14 +55,14 @@
    1.0
   ],
   "Leather_Primary": [
-   0.9098,
-   0.488,
-   0.0719
+   0.8903,
+   0.4775,
+   0.0703
   ],
   "Metal_Primary": [
-   0.9508,
-   0.6207,
-   0.1717
+   0.9506,
+   0.6205,
+   0.1716
   ]
  },
  "solved": {
@@ -73,8 +73,8 @@
     0.2276,
     0.0335
    ],
-   "mean_tone": 0.51,
-   "texels": 209023,
+   "mean_tone": 0.508,
+   "texels": 181261,
    "over_1": false
   },
   "Cloth_Primary": {
@@ -84,8 +84,8 @@
     0.0066,
     0.1638
    ],
-   "mean_tone": 0.415,
-   "texels": 2229445,
+   "mean_tone": 0.412,
+   "texels": 2206671,
    "over_1": false
   },
   "Cloth_Secondary": {
@@ -95,8 +95,8 @@
     0.01,
     0.013
    ],
-   "mean_tone": 0.415,
-   "texels": 3044909,
+   "mean_tone": 0.413,
+   "texels": 2819366,
    "over_1": false
   },
   "Cloth_Tertiary": {
@@ -106,8 +106,8 @@
     0.78,
     0.82
    ],
-   "mean_tone": 0.692,
-   "texels": 540732,
+   "mean_tone": 0.689,
+   "texels": 551366,
    "over_1": true
   },
   "Leather_Primary": {
@@ -117,8 +117,8 @@
     0.2276,
     0.0335
    ],
-   "mean_tone": 0.484,
-   "texels": 1049911,
+   "mean_tone": 0.495,
+   "texels": 1277117,
    "over_1": false
   },
   "Metal_Primary": {
@@ -129,68 +129,68 @@
     0.13
    ],
    "mean_tone": 0.787,
-   "texels": 208361,
+   "texels": 221920,
    "over_1": false
   }
  },
  "tone_over_1_share": {
   "black": 0.0,
-  "dots": 0.0191,
-  "goldleath": 0.0199,
+  "dots": 0.0195,
+  "goldleath": 0.0228,
   "goldmetal": 0.0,
   "lining": 0.0,
   "purple": 0.0,
-  "stripe": 0.025
+  "stripe": 0.0272
  },
- "height_steps": 0,
+ "height_steps": 2062,
  "materials": {
   "black": {
-   "texels": 2934293,
+   "texels": 2701394,
    "tone": [
-    0.175,
-    0.391,
-    0.545
+    0.253,
+    0.4,
+    0.551
    ],
    "rough": [
-    0.468,
-    0.532,
-    0.635
+    0.465,
+    0.526,
+    0.586
    ],
-   "tilt_deg": 2.16,
-   "tilt_p99": 5.7
+   "tilt_deg": 2.31,
+   "tilt_p99": 6.1
   },
   "dots": {
-   "texels": 540732,
+   "texels": 551366,
    "tone": [
-    0.376,
-    0.669,
-    0.917
+    0.471,
+    0.672,
+    0.918
    ],
    "rough": [
-    0.446,
-    0.507,
-    0.579
+    0.445,
+    0.505,
+    0.558
    ],
-   "tilt_deg": 2.19,
-   "tilt_p99": 5.8
+   "tilt_deg": 2.3,
+   "tilt_p99": 6.2
   },
   "goldleath": {
-   "texels": 1049911,
+   "texels": 1277117,
    "tone": [
-    0.263,
-    0.438,
-    0.845
+    0.27,
+    0.448,
+    0.864
    ],
    "rough": [
-    0.272,
-    0.352,
-    0.407
+    0.271,
+    0.351,
+    0.403
    ],
-   "tilt_deg": 3.85,
-   "tilt_p99": 11.6
+   "tilt_deg": 5.75,
+   "tilt_p99": 29.7
   },
   "goldmetal": {
-   "texels": 208361,
+   "texels": 221920,
    "tone": [
     0.42,
     0.811,
@@ -201,54 +201,54 @@
     0.284,
     0.643
    ],
-   "tilt_deg": 1.5,
-   "tilt_p99": 30.2
+   "tilt_deg": 1.51,
+   "tilt_p99": 30.3
   },
   "lining": {
-   "texels": 110616,
+   "texels": 117972,
    "tone": [
     0.27,
     0.351,
-    0.474
+    0.475
    ],
    "rough": [
-    0.745,
+    0.744,
     0.803,
     0.847
    ],
-   "tilt_deg": 0.58,
+   "tilt_deg": 0.6,
    "tilt_p99": 1.7
   },
   "purple": {
-   "texels": 2229445,
+   "texels": 2206671,
    "tone": [
-    0.199,
-    0.398,
-    0.547
+    0.24,
+    0.399,
+    0.548
    ],
    "rough": [
-    0.467,
-    0.528,
-    0.615
+    0.466,
+    0.526,
+    0.591
    ],
-   "tilt_deg": 2.16,
-   "tilt_p99": 5.8
+   "tilt_deg": 2.29,
+   "tilt_p99": 6.2
   },
   "stripe": {
-   "texels": 209023,
+   "texels": 181261,
    "tone": [
-    0.183,
-    0.433,
-    0.872
+    0.264,
+    0.456,
+    0.893
    ],
    "rough": [
-    0.292,
-    0.376,
-    0.482
+    0.288,
+    0.37,
+    0.427
    ],
-   "tilt_deg": 1.35,
-   "tilt_p99": 3.9
+   "tilt_deg": 1.39,
+   "tilt_p99": 4.0
   }
  },
- "seconds": 47
+ "seconds": 46
 }

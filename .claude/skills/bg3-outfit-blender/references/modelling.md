@@ -172,6 +172,33 @@ the first came from an addition: padding, a two-sided shader, a separate zip, fa
   mod. Not read: the game's EULA and mod.io's Acceptable Use Policy. mod.io's terms (6.3) ask only that the content
   "is yours or you have the right to use it".
 
+**Fork the nearest item that passed in game.** A new item of a kind made before starts as a copy of that item's scripts
+with named changes, not from an empty file. Three Harlequin items reached clay in one to three runs this way: the
+bodysuit from the Aerobics leotard's generator (a new outline only), the heels from the Sock Hop heels (a collar instead
+of the cut opening, the block heel drawn in to a stiletto), the glove from the Mosh Pit glove (longer, the fingers cut
+off). Say in the new script's docstring what is kept and what differs. Two traps from the bodysuit: outline keys by
+depth fraction are not ordered against back-view keys (key the back and side by angle round the torso), and an edge
+read row by row from painted views comes out wavy (draw one smooth line).
+- **A source garment's own structure comes along with it.** Read its surface before building on it: steps, vents,
+  the places the body already pokes through, and its self-crossings. Larian's rich doublet brought a 9 mm step beside
+  the neck (seen in game as "an unusual vertical ridge below the collar"; the untouched doublet has the same step), a
+  back vent, a bust that pokes through as shipped, and 485 self-crossings where its sleeve islands run through the
+  body wall [measured]. Relax a step on rays from the front, forward and back only; count the source's own crossings
+  once and pass that number to the export as by design (`joints` in `exportlib.export_item`).
+- **Cut the source above a vent or split and grow the new part from a level edge.** A skirt grown from the vented hem
+  puckered the seat; cut level at z 1.09, above the vent, it did not (`tools/create_dragon_officer_dress.py`).
+- **A hanging skirt is taut down its length as well as round it.** Rings that each follow the body's outline at their
+  own height give a jut under the waist, a hollow and a corner at the hip (the user circled the dip). The profile down
+  each column is the upper hull of (drop, radius) from the waist, so the cloth runs straight from the waist over the
+  hip to the hem; ease the source garment above the join onto the same profile, or a crease stays at the join.
+- **A bust under a hanging dress is one shelf.** The full hull across the slice reads as cloth; 45% of the way from the
+  skin to the hull read as two breasts with a valley. Give the front of the chest its own clearance pass (4.5 mm
+  [mine]): a skin point through the cloth showed in game as a pink dot. Over the whole torso the same pass pushed
+  the side off the arm and made 1,949 crossings.
+- **Build a slit into the grid from the start.** Double its column when the rings are made and spread the opening over
+  many columns each side (12 here). Splitting vertices afterwards left spikes, and moving only the slit's own column
+  folded the strip beside it.
+
 ### Draped from a pattern
 
 A garment cut as flat panels and draped in a cloth tool (Marvelous Designer, FashionCraft, Blender's cloth) hangs like
@@ -486,6 +513,19 @@ normal, not the body's.
 (an 11 mm chord across a curved vamp dips 0.4 mm into it), then `ml.lay_strap(secs, trees, thick)`:
 stations whose faces still cut something are lifted and the strap rebuilt. A large settle lift means
 the path is wrong, not the strap. Free straps (a pull tab, a buckle prong) use `ml.box_strap`.
+
+**A strap that meets a garment's edge grows out of its piping** (SKILL.md, "Lessons"). The method that passed in game
+(`tools/create_harlequin_straps.py`, `Worn.join` and `strap_on`; `projects/harlequin/review/stage3c-straps-v3-joined.png`):
+- Find, for each lane across the strap, where it reaches the piping's outer wall: the piping, not the cloth, whose rim
+  shows 1 mm outside the piping and parts the two golds with a line of cloth. Cut the strap's end to that line 0.15 mm
+  off it, put its top level with the piping's top, and widen it by a third over its last 9 mm [numbers mine].
+- Round a corner of the edge (a cup's top, a back's corner) a lane runs on beside the corner and the end crosses the
+  piping. Three limits cleared 51 crossings to 0: no lane more than 6 mm past the middle one, no steeper than 1.3 across
+  the strap, and three times the piping's bulge as standoff where it is convex [mine].
+- Lay the strap flat to the skin: outward is the skin's own normal averaged along the path. With a section plane's
+  normal as "across", a strap stood on edge wherever the plane cut the body at a slant and needed 13 to 15 mm of lift.
+- Lift each station to clear the skin at five points across: a strap flat across its width cut a curved body 290 times.
+- Check a join from the side and from below before showing it. From the front a strap 3 mm under the rim looked tucked in.
 
 A strap across a rim, where the surface steps (a shoe's edge onto the sock): lay it by ray casts in a tilted plane onto
 the outermost surface, then limit its slope along the strap, dist'_i = min_j(dist_j + 0.5 |s_i − s_j|), and settle it

@@ -37,6 +37,11 @@ and ribbons
   HUM_F's leg capsules stand 4–6 cm off the thigh and threw Dorothy's tails out into an L (Derethee 1.0.0.10–1.0.0.11).
 - A full skirt that stands off the legs all round can be cloth. The Sock Hop skirt, simulated, moved "perfect and
   natural" (the user, 1.0.0.1) and shipped so.
+- **A rigid object can't ride on the game's cloth.** A flask on a chain was given a proxy of four rows with one
+  63 mm span over the whole flask, so it could only move as that span does, at `AnimDriveSpringForce` 5 and 40. In
+  game both "warp around" (the user, Dragon Officer 1.0.0.8): the drawn vertices follow their nearest particles one by
+  one, not as a body. Hanging rigid things ship skinned (`accessories.md` §10). At rest the spot was outside the
+  body's colliders, so that was not the cause (`tools/export_dragon_officer_swing.py` is the record).
 - Whether a body has cloth is its own choice (`other-bodies.md` §7).
 - An item with a cloth mesh gets no distance versions: the builder refuses them, so its triangles draw at every
   distance. Count that in the plan.

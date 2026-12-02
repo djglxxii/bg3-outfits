@@ -69,6 +69,21 @@ Dolphin Shorts (`docs/third-party-mod-study.md`, "Soft cloth folds"), and read f
 - [ ] **Cut-outs for lace, net and scallops** as real holes in BM alpha (alpha-tested shader), with colour
   filled under the clear texels.
 
+**Paint or build** (SKILL.md, "Lessons"; the user, 2026-12-01).
+- Build what is genuinely detachable: straps, buckles, rings, charms, patches, belts, and the piping round an outer edge
+  (it is the silhouette, and straps grow from it).
+- Paint what lies flat in the surface: centre seams, a line across a panel, an overlaid band and its edging. Built as
+  strips 0.8 to 1 mm proud, their ends stopped 2 to 3 mm short of each other and showed in game as "disconnected gold
+  strands", and separate strips shift against each other where the body stretches. Painted, "the painting looks good"
+  (Harlequin 1.0.0.4 to 1.0.0.7; the item went from 44,408 to 38,638 triangles). How: `texturing.md` §2.
+- A trim raised in the mesh needs mesh fine enough to carry it. Half a millimetre of rounded lift over triangles 4 to
+  13 mm across lit in facets, and the band's highlight ended on a slant. Keep the mesh flat there and put the relief in
+  the normal map, or give the trim its own edge loops (Harlequin glove, 1.0.0.8 to 1.0.0.9: "This is now perfect").
+- Where it is unclear, ask, or expect the user to call it out.
+- **An edge cord lies wholly beyond its edge.** A tube swept along each free-edge loop and mitred at corners; touching
+  the edge exactly counted as 45 crossings, 0.4 mm beyond it none. Two cords in a slit need the slit at least two
+  cords and a gap wide just under its apex (`tools/create_dragon_officer_dress_details.py`).
+
 ## 3. Gathers, ties and pulls
 
 - [ ] **Gathered frills and lace flute in and out of their mean surface,** not outward only. The

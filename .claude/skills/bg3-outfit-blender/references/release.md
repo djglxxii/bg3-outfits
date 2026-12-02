@@ -173,6 +173,19 @@ brief: what to deliver, what to attach, a shared prompt, and the checks after ge
 - **Combination items on a three-panel cover:** show the three items that between them hold every piece. Break long
   item names in the label, and write the spec with `json.dumps`.
 
+- **A title with a letter that hangs below the line** (a q, g, p, y) reached into the tagline at the standard size:
+  `tools/compose_thumbnail.py` now lifts such a title 8 px and shrinks it until it clears the tagline by 6 px, and
+  narrows the band's feather so the plate's own letters don't ghost at its ends (Harlequin, 2026-12-01).
+- **Check whose portrait a save holds.** The character in the user's test screenshots can be a hireling in that save and
+  not the save's own character: read the party list as well as the portrait before describing her.
+- **A long thin item lies diagonally in its icon.** An upright opera glove was a sliver at 64 px; turned 42 degrees in
+  the reference and asked for corner to corner, it read (`projects/harlequin/icon-brief.md`).
+- **The figure render for a cover gives skin pieces the skin material.** A `_Skin` mesh carries the body's UVs, so
+  with the item's maps it drew the tunic's atlas on her thighs (`reference/game/dragon-officer/maddala/render_hero.py`
+  has the fix; Harlequin's copy lacks it).
+- **A two-item outfit puts its bag in the cover's third panel:** an icon name with a folder
+  (`container-icon/<Name>`) in the spec of `tools/compose_thumbnail.py`.
+
 ## 2. Player-facing text
 
 - **Name bodies the way the game does.** Write "Body Type 1 humans, elves, half-elves, drow and
@@ -284,6 +297,10 @@ brief: what to deliver, what to attach, a shared prompt, and the checks after ge
   `python tools/build_listing_html.py <listing.md>` writes the description HTML, and `--check`
   reports a stale copy. Put open decisions under Review questions, then record the user's answer
   quoted and dated.
+- **In-game tooltips name no colours.** Players dye the items, so a tooltip says "a potion vial", not "a red potion
+  vial": materials and shapes only. The Mod Manager text and the listing may name the default colours (the user,
+  2026-12-02: "external descriptors can says colors as they are the defaults. just in-game tooltip text should avoid
+  it").
 
 ## 3. The Toolkit cycle
 
@@ -346,6 +363,18 @@ mod.io takes mods only from Larian's Toolkit. Once a mod has a Toolkit project:
 `Version64` is `major << 55 | minor << 47 | revision << 31 | build`; 1.0.0.28 is
 36028797018963996. In a built `meta.lsx` the mod's is under `ModuleInfo`: the first one in the file is
 GustavX's and decodes to 4.8.x.
+
+**Traps at the identity change and after** (Harlequin, 2026-12-01):
+- `outfit.py deploy` retires a pak whose folder was renamed, not one whose UUID changed. After adopting the Toolkit's
+  identity the old test pak and its profile entry were both still there, two copies of the outfit. Retire them by hand,
+  game and Toolkit closed, with a backup under `dist/deployment-backups/`, and check every other entry is unchanged.
+- `outfit.py deploy` fails with WinError 5 while the Toolkit (`Glasses.exe`) is open: it holds the installed pak.
+- After a Publish Local the profile entry may already carry the new `Version64` and MD5 (the game or the Toolkit wrote
+  them): read it before raising it.
+- A member outfit's test build shows nothing new while the Outfit Pack is enabled after it: the pack carries the same
+  templates and the later mod wins. Rebuild and install the pack too (`docs/windows-workflow.md`, "Publish through the Larian Toolkit": "The Outfit Pack carries each member outfit's item templates").
+- Before adding to a mod that already has a Toolkit project, read the workspace's `Version64`: the pack's was one
+  Publish Local behind what the notes expected (the Harlequin addition had been synced and never published locally).
 
 ## 4. Who does what
 

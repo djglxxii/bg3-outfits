@@ -210,6 +210,16 @@ below say what each does.
 9. **Report.** `report, layout = ul.uv_report(objs, left, face_group, SIZE, MARGIN_PX, DENSITY,
    info, label)`; write it to `projects/<slug>/review/uv-report.json`. Stage 6 reads its per-group
    `texels_per_m` to put detail at real-world size.
+- **A mesh that came from a glTF import needs UV selection synced before the pack.** Its UV loops are not selected,
+  Blender's pack takes selected UVs, and `uvlib.pack_item` left Larian's dress where it lay: 2.25 million overlapping
+  cells. Set `scene.tool_settings.use_uv_select_sync = True` first (`tools/uv_dragon_officer.py`; to move into
+  `pack_item`). `uvlib.lay_out` also needs the tag attribute on every object: give untagged pieces an empty one.
+- **Cut a fitted dress where it would be sewn:** front and back each into a centre panel and two sides along the
+  princess seams (through the slits, in at the waist, over the bust's point, out to the armhole), the stand collar
+  off at the neck seam. One island for the whole front stretched 0.63-3.1.
+- **The badge's patch takes what the atlas has room for.** Moved to free room after the pack, 10 and 9 texels a mm
+  found no free rectangle in a 50%-full atlas; 8 did and reads (`--badge-texels`). If the badge sits where a long
+  strap is cut for packing, move the cuts so it lies inside one length.
 
 ## Gate
 
@@ -344,3 +354,9 @@ Lettering or a badge on an item whose maps are approved can go in without touchi
   - A closed ring's last face runs past u 1.
 - Leave a free block for the maker's badge (700 × 300 texels at 10 a mm). Making room later moved a skirt's strip and
   cost it 13% of its texels down its height.
+- **`uvlib.pack_item` can leave each piece packed on its own** (79,805 overlapping cells, fill 23%, on the Harlequin
+  workbench; the same call packed Mosh Pit and Hello Owlie). Selecting every UV loop (`select`, `select_edge`) as well as
+  every face before `bpy.ops.uv.pack_islands` packed them as one (`pack_all` in `tools/uv_harlequin.py`). Gate on
+  `left_overlap_cells` before looking at a layout; move the selection into `uvlib` when it is next touched.
+- **Slabs come with a vertex per face corner** (`mp_objlib.slab`): unwelded, a strap was 1,728 islands, one a face. Weld
+  the part before making the object (`ob.weld`).

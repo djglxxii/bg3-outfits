@@ -37,6 +37,11 @@ import meshlib as ml  # noqa: E402
 
 ARGS = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
 SAVE = "--save" in ARGS
+# The band, its edging, the line across the purple half and the centre seams are painted in the Motley's texture
+# (tools/texture_harlequin.py) since 1.0.0.5: as raised strips their ends stopped 2-3 mm short of each other and showed in
+# game as "disconnected gold strands" (the user, 2026-12-01: "paint the interior lines and the band"). --raised builds
+# them as geometry again. The piping round the outer edges stays geometry: the straps grow from it.
+PAINT = "--raised" not in ARGS
 MM = 0.001
 T0 = time.time()
 XLIM = 0.16
@@ -278,7 +283,7 @@ print(f"OUT band: {nr} rows x {nc}, width {BAND_W:.1f} mm, step {PB[0] - PC[0]:.
       f"..{max(LEFT.values()):.0f} mm; {band_tris} triangles ({time.time() - T0:.0f} s)")
 
 # =============================================================================== piping
-TREES = [whole, band_tree]
+TREES = [whole] if PAINT else [whole, band_tree]
 PIPES = ml.Part()
 LIFTS = {}
 
@@ -367,7 +372,8 @@ def on_shell_az(az):
 # The band's free edges: along its top from her right, round the stepped end, back along its bottom.
 q_top, q_bot = BAND_W, 0.0
 band_edge = [(LEFT[q_top] + 0.4, q_top), tuple(PA), tuple(PB), tuple(PC), tuple(PD), (LEFT[q_bot] + 0.4, q_bot)]
-add_pipe("band", sections2(inset_right(band_edge, PIPE_IN / MM), on_band))
+if not PAINT:
+    add_pipe("band", sections2(inset_right(band_edge, PIPE_IN / MM), on_band))
 
 # The line across the purple half, from just off the band's corner A toward the side opening, stopping short of the
 # neck line's piping.
@@ -381,7 +387,8 @@ while True:
     if r is None or edge_dist(r[0]) < PIPE_IN + PIPE_W + BUTT:      # clear of the neck line's piping
         break
 chev.append(a0 + dir_ * (s_ - 1.0))
-add_pipe("chevron", sections2(chev, on_shell_az))
+if not PAINT:
+    add_pipe("chevron", sections2(chev, on_shell_az))
 
 
 # The centre seams: straight down the midline, each section cast on the shell from the front or the back.
@@ -408,10 +415,11 @@ v_z = NECK[0].z
 seam_hi = v_z - (PIPE_IN + PIPE_W / 2) / math.sin(math.radians(28)) - BUTT        # under the V's mitred piping
 seam_mid_hi = max(band_z(-2, "top"), band_z(2, "top")) + BUTT + 0.6 * MM
 seam_mid_lo = min(band_z(-2, "bottom"), band_z(2, "bottom")) - BUTT - 0.6 * MM
-add_pipe("seam front upper", seam(seam_hi, seam_mid_hi, True))
-add_pipe("seam front lower", seam(seam_mid_lo, SEAM_FRONT_Z, True))
 back_top = NECK[-1].z
-add_pipe("seam back", seam(back_top - 2 * PIPE_IN - BUTT - 0.4 * MM, SEAM_BACK_Z, False))
+if not PAINT:
+    add_pipe("seam front upper", seam(seam_hi, seam_mid_hi, True))
+    add_pipe("seam front lower", seam(seam_mid_lo, SEAM_FRONT_Z, True))
+    add_pipe("seam back", seam(back_top - 2 * PIPE_IN - BUTT - 0.4 * MM, SEAM_BACK_Z, False))
 
 
 # The outline's piping, PIPE_IN inside the edge, following the shell.
@@ -457,7 +465,10 @@ add_pipe("leg", sections3([LEG[i] for i in runs[0]], closed=False), mirror=True)
 pipe_obj, pipe_tris = ml.make_object("HQ_Piping", PIPES, "HQ_Motley", "HQ_Motley", tag_attr="HQ_Region", sharp_angle=50)
 
 # =============================================================================== checks
-meshes = {o.name: ml.world_mesh(o, triangles=True) for o in (motley, band_obj, pipe_obj)}
+if PAINT:
+    bpy.data.objects.remove(band_obj)
+    band_tris = 0
+meshes = {o.name: ml.world_mesh(o, triangles=True) for o in ((motley, pipe_obj) if PAINT else (motley, band_obj, pipe_obj))}
 own, between = ml.crossings(meshes)
 info = {"band": {"width_mm": round(BAND_W, 1), "rise_deg": BAND_DEG, "thick_mm": BAND_T / MM, "triangles": band_tris},
         "piping": {"width_mm": PIPE_W / MM, "thick_mm": PIPE_T / MM, "triangles": pipe_tris, "largest_lift_mm": LIFTS},

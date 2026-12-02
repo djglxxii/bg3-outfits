@@ -132,7 +132,7 @@ print(f"OUT HQ_Motley: {len(trim)} trim vertices follow the shell")
 bind("HQ_Motley", w)
 
 # ---- the band and the piping follow the Motley
-for name in ("HQ_Band", "HQ_Piping"):
+for name in [n for n in ("HQ_Band", "HQ_Piping") if n in bpy.data.objects]:      # the band is painted since 1.0.0.5
     s = source(["HQ_Motley"])
     bind(name, [nearest(s, p) for p in sl.world_verts(bpy.data.objects[name])])
 
@@ -140,6 +140,24 @@ for name in ("HQ_Band", "HQ_Piping"):
 st = bpy.data.objects["HQ_Straps"]
 SV = sl.world_verts(st)
 sw = sl.spatial_smooth(SV, [sl.finish(SKIN.weights_at(p)) for p in SV], STRAP_SIGMA)
+
+# A strap's end grows out of the piping (create_harlequin_straps.py, Worn.join): within JOIN_R of the piping it takes the
+# piping's weights, blended out over that distance, so the join doesn't slide open in a pose (1.4 mm in the 36 degree
+# twist with skin weights) [JOIN_R mine]
+JOIN_R = 0.012
+_pv, _pf = ml.world_mesh(bpy.data.objects["HQ_Piping"], triangles=True)
+_ptree = BVHTree.FromPolygons([tuple(v) for v in _pv], _pf, all_triangles=True)
+_psrc = source(["HQ_Piping"])
+_n = 0
+for i, p in enumerate(SV):
+    hit = _ptree.find_nearest(p, JOIN_R)
+    if hit[0] is None:
+        continue
+    t = 1.0 - hit[3] / JOIN_R
+    f = t * t * (3 - 2 * t)
+    sw[i] = sl.finish(sl.add(sl.add({}, sw[i], 1.0 - f), nearest(_psrc, p), f))
+    _n += 1
+print(f"OUT HQ_Straps: {_n} vertices near the piping follow it")
 
 # ---- the hardware: each piece rigid on the straps under it, the straps stiffened round it
 hw = bpy.data.objects["HQ_Hardware"]

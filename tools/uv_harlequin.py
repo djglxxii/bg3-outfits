@@ -35,15 +35,19 @@ ITEM, SIZE, SAVE = opt.get("item", "motley"), int(opt.get("size", "4096")), "--s
 MARGIN = 8
 T0 = time.time()
 H0 = 0.0068
-COLL = dict(motley="HQ_Motley")[ITEM]
-objs = list(bpy.data.collections[COLL].objects)
+COLL = dict(motley="HQ_Motley", boots="HQ_BootsItem", glove="HQ_GloveItem")[ITEM]
+objs = [o for o in bpy.data.collections[COLL].objects if o.name != "HQ_Leg_Form"]      # the leg form is not part of the item
 rig = bpy.data.objects["Armature"]
 J = lambda n: rig.matrix_world @ rig.data.bones[n].head_local
 DENSITY = dict(main=1.0, trim=0.8, metal=0.6, inner=0.4, badge=1.9)
 SHARP = math.radians(55.0)
 CELL = 0.18                                                      # strips are cut across between cells this big [mine]
-PIECE = {"HQ_Piping": "trim", "HQ_Straps": "trim", "HQ_Hardware": "metal", "HQ_Choker": "metal"}
-INNER = {("HQ_Motley", 4), ("HQ_Band", 2)}                       # the turned edge's facing, the band's walls
+PIECE = {"HQ_Piping": "trim", "HQ_Straps": "trim", "HQ_Hardware": "metal", "HQ_Choker": "metal",
+         # the boots item: both boots and both stockings have their own texels (her right stocking is purple, her left black);
+         # the plain stockings and the soles take fewer texels than the patent upper [mine]
+         "HQ_BootUpper": "main", "HQ_BootStrap": "main", "HQ_Stocking": "trim", "HQ_BootSole": "metal", "HQ_BootBuckle": "main",
+         "HQ_BootZip": "main"}
+INNER = {("HQ_Motley", 4), ("HQ_Band", 2), ("HQ_Glove", 72)}                       # the turned edge's facing, the band's walls
 
 
 def group_of(name, t):
@@ -86,6 +90,26 @@ def layout_for(name):
                 c = f.calc_center_median()
                 return (c.x > 0, c.y > -0.012)
             seams |= between(faces, panel)
+        elif name == "HQ_Glove":                                  # a front and a back half: the seams run along the arm's upper and under sides
+            pts = [J(b) for b in ("Shoulder_R", "Elbow_R", "Wrist_R", "MiddleFinger1_R")]
+
+            def half(f):
+                c = f.calc_center_median()
+                k = max(i for i in range(len(pts) - 1) if i == 0 or c.x <= pts[i].x)        # the arm runs toward -x
+                a, b = pts[k], pts[k + 1]
+                w = (c.x - a.x) / (b.x - a.x) if abs(b.x - a.x) > 1e-9 else 0.0
+                return (c.y > a.y + (b.y - a.y) * w, c.x < pts[2].x - 0.012)        # and the hand apart from the arm, past the wrist
+            seams |= between(faces, half)
+        elif name == "HQ_Stocking":                               # a front and a back half a leg: the seams run down the leg's sides
+            def half(f):
+                c = f.calc_center_median()
+                return (c.x > 0, c.y > -0.040)
+            seams |= between(faces, half)
+        elif name == "HQ_BootUpper":                              # an inner and an outer half a boot, the rim's facing apart
+            def half(f):
+                c = f.calc_center_median()
+                return (c.x > 0, abs(c.x) > 0.0951, t(f) == 91 and f.normal.z < -0.5)
+            seams |= between(faces, half)
         elif name == "HQ_Band":
             seams |= sharp_seams(faces)
         else:

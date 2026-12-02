@@ -1,0 +1,76 @@
+{
+ "tris": {
+  "DO_BootUpper": 41084,
+  "DO_BootSole": 16368,
+  "DO_BootCuff": 3072,
+  "DO_BootEyelets": 6216,
+  "DO_BootLaces": 4608
+ },
+ "total_tris": 71348,
+ "crossings_self": {
+  "DO_BootUpper": 0,
+  "DO_BootSole": 0,
+  "DO_BootCuff": 0,
+  "DO_BootEyelets": 0,
+  "DO_BootLaces": 0
+ },
+ "crossings_pairs": {},
+ "upper_x_leg": 0,
+ "sole": {
+  "edge_sag_mm": 0.06,
+  "stations": 73,
+  "ring": 206,
+  "toe_past_cm": 1.03,
+  "heel_past_cm": 2.29,
+  "length_cm": 28.22,
+  "ball_cm": 9.86,
+  "height_mm": {
+   "y -0.08": 6.0,
+   "y +0.00": 8.6,
+   "y +0.08": 8.8,
+   "y +0.14": 9.0
+  }
+ },
+ "heel": {
+  "len_cm": 6.62,
+  "top_w_cm": 8.95,
+  "bottom_w_cm": 8.95,
+  "back_h_cm": 3.97,
+  "breast_h_cm": 2.59
+ },
+ "upper": {
+  "spine": [
+   0.0954,
+   -0.0317
+  ],
+  "arc_r": 0.1018,
+  "arc_deg": 74.5,
+  "arc_rings": 45,
+  "foot_rings": 11,
+  "toe_rings": 15,
+  "rings": 125,
+  "arc_end_y": 0.0428
+ },
+ "length": {
+  "shoe_y_mm": [
+   -124.2,
+   159.4
+  ],
+  "shoe_length_mm": 283.6,
+  "bare_foot_mm": 248,
+  "bare_foot_y_mm": [
+   -105,
+   146
+  ]
+ },
+ "widths": {
+  "y +0.02": 91.4,
+  "y +0.06": 91.7,
+  "y +0.10": 76.5,
+  "y +0.13": 54.3
+ },
+ "calf": 0.4,
+ "heel_m": 0.04,
+ "boot_top": 0.44,
+ "lowest_z": -0.00343
+}

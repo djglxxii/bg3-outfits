@@ -51,6 +51,20 @@ looked "like a malformed foot": "look at other mod examples". Where they are and
 `docs/third-party-mod-study.md`, "Heels on a reshaped leg: Queen's Garments". Render each piece from the side at one
 scale beside yours and the vanilla foot, then ray-cast its front and top profiles along the centre line.
 
+**Legwear that covers the calf belongs to the heels' item.** A stocking over the calf is the surface that carries a
+heel's reshaped leg; in the body item, worn apart from the heels, one of the two is wrong. The user: "stockings in the
+boots item" (Harlequin, 2026-12-01). The garters stay with the body item. A thigh-high covers the whole reshaped leg, so
+the leg is only a form to build on: no skin piece, no skin twin for races with their own skin, and the masks are still
+`feet`, `shins` and `knees`.
+- **A tall shaft goes on the shin alone, and that has a price to tell at the plan.** With 20% on the ankle a 37 cm
+  shaft crossed the leg inside it in 545 of 566 poses; on `Knee_*` alone, none (three of the four Queen's Garments
+  tall boots the user named are built so: `mod-patterns.md` §1). The price: the boot has no ankle joint. The standing
+  idle bends one ankle 6-9 degrees (human; elf 4-7, its other foot -10 to -12), so the sole tips with the shin: points
+  17 cm either side of the ankle move 18-30 mm up and 16-24 down, against under 7 mm for a sole that follows the ankle
+  [measured, IDLE_Still_Peace_01]. The user saw it in the inspection window as a foot "lifted up like she's stepping
+  on something" and left it. A longer toe also sinks deeper: this boot 0.5 to 5 cm more than heels that passed in game
+  (idle -2.1 cm against -1.6, sneak walk -11.8 against -8.4).
+
 ## 2. Reference
 
 - **Read a shoe photo in the leg's frame.** The leg is the one thing that can't move. Scale by two lengths that agree
@@ -123,6 +137,28 @@ The method is `modelling.md`'s "Solids sampled in rings" on `shoelib` (`sl.Solid
   to the sole, read in game as loose pieces lying on the foot. Press a strap's middle 1 mm into the skin, run a side
   strap from the sole's rim to the ankle strap each side of the heel, and put a bead where straps meet (Mulhorandi
   1.0.0.7, passed). HUM_F's toes don't part: a toe post sits 6 mm in them.
+
+- **An ankle boot and a stiletto from the heel that passed** (`tools/create_harlequin_boots.py`, a fork of the Sock Hop
+  heels; "The legs look great", 1.0.0.4). The closed boot is `shoelib`'s own collar at the rim in place of the cut
+  opening. The stiletto is `sl.build_heel`'s block drawn in below its seat: each vertex scaled toward the heel's back
+  line by its height, the top ring and cap untouched, so it still fits the sole with 0 crossings [shape numbers mine].
+- **A stocking as its own tube.** Rings round the leg's smoothed middle line, cast at the reshaped body. Rays pass
+  between the body's vertices and the thigh showed through as slivers; lifting ring points to any vertex made ribs (a
+  vertex between two rings on a tapering calf lifts the lower ring too far). What worked: lift a vertex's four
+  surrounding ring points only by what the tube, interpolated at that vertex, is short; then ten rounds of
+  max(form, smoothed) for a smooth cover, 2 mm off. End its rim in a small bevel: a row turned back in folded on itself.
+  It reads its weights at the nearest place on the reshaped body, with the leg made rigid below z .25
+  (`tools/skin_harlequin_boots.py`, `boots-form.npz`): in 566 game frames nothing rigid crossed anything on its foot.
+- **A low heel from the high heel's generator** (`tools/create_dragon_officer_boots.py`, from
+  `create_harlequin_boots.py`): scale the underside and insole by the heel's ratio; lower the box's top by only what
+  the leg dropped behind and over the ankle (lowering the counter by the heel's full difference tore the back open);
+  let the top line only fall from the shin's front forward, or the high heel's instep peak stays as a hump on the
+  front (the user marked it); run the leg column right down under the insole's line, or its lower end dents the side
+  of the ankle (the high heel's rule, end it above the arch, is for a steep foot). `SHAFT_N` is the number of shaft
+  sections, not a density: set it from the rim's height, and raise the leg's ray tree with it.
+- **Measure a boot's length over the foot only:** over the whole boot the calf's back read as the heel.
+- **Laces are laid on the wall point by point and end at the eyelets' rims.** A straight chord between eyelets dives
+  into a round shaft (926 crossings); through the rings' middles the cords and the ring all cross (1,792).
 
 ## 4. Skin
 

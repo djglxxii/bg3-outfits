@@ -184,6 +184,25 @@ alone, or half to one shared set, the body came 27 mm through it with the arms r
 in game. Turning `Shoulder_*` 90° by hand showed 0 on the failing collar: the shoulder blades lift with the arms only in
 the game's own moves (`tools/check_mulhorandi_jewels_poses.py`; `accessories.md` §10).
 
+**What hangs takes its support's weights; what joins takes its neighbour's.**
+- A pendant, link or charm takes the weights of the thing it hangs from at the point it hangs from (the choker's front),
+  not of the body it rests against (SKILL.md, "Lessons").
+- A strap's end that grows out of a piping takes the piping's weights, blended out over 12 mm [mine]: the join's slide in
+  a 36 degree twist went from 1.4 mm to 0.1 (`tools/skin_harlequin_motley.py`, `JOIN_R`;
+  `projects/harlequin/review/stage4-poses-1003.json`).
+- A neck band follows the neck's skin per vertex, averaged over about 6 mm. Rigid on the neck's average it went 3.4 to
+  4.5 mm into the neck's base in every sneak frame (`accessories.md` §10).
+- Rigid hardware near a joint sinks into the crease. A garter ring on the front of the thigh 18 mm above the hip joint
+  went 17 to 20 mm into the body in the sit and the crouch; 7 cm below the joint, 4 mm [measured]. Place it there, or
+  tell the user the cost before modelling it. Flat piping 0.15 mm off a shell sank into it in most poses; 0.4 mm held.
+- **Shoulder plates are not rigid.** Larian weights its own shoulder pads per vertex (Scapula and Chest by the neck,
+  the upper arm's twist bones over the sleeve; `HUM_F_ARM_Bandit_A_Shoulderpads`). Plates rigid on mixed shares
+  crossed each other 608-1,512 times with the arms raised. Give each point the weights of the cloth under it, smoothed
+  across all the plates of a shoulder so overlapping plates move as one (45 mm [mine]: at 30 the plates cross each
+  other, at 60 they cross the dress more). Passed in game on the Dragon Officer tunic.
+- **Hardware on a band is rigid on the band's weights under its middle,** not the garment's: on the dress's weights
+  studs dug into their belt in 12 poses.
+
 ## The fit to a bending surface
 
 Copying a surface's weights at the nearest point is not enough for a part that lies on it: linear
@@ -291,6 +310,18 @@ every idle frame on the nearest vertex's (257 pairs), and came at most 1 mm out 
   found the smoothing (`tools/check_y2k_tee_poses.py`).
 - Pose the arms and neck too: `sl.upper_poses` (raised forward and to the side, a T pose through the shoulder
   blades, the neck turned and bowed), beside `sl.standard_poses`.
+
+## Short skinned skirts
+
+- **Mask the thighs and bring them back as a skin piece** below where the skirt can cover them, as under a simulated
+  skirt (`cloth.md` §8). A short skinned skirt shows skin through it at the thighs in the sneak otherwise (Dragon
+  Officer 1.0.0.1).
+- **Share the skirt's middle between both legs, narrowly.** Each half following its own thigh right to the centre
+  line parts the skirt between the legs in a crouch ("almost like she is wearing shorts"). Toward the middle a point
+  takes the mean of its own weights and the same weights for the other leg, half and half at the centre line. Out to
+  13 cm that let a running thigh leave the cloth; out to 5 cm passed ("The clipping issue is largely resolved and I'm
+  satisfied") [agreed]. A skinned skirt cannot both span the legs and follow each one; the game's cloth is the route
+  that can, when the user wants more (`MID_X` in `tools/skin_dragon_officer_tunic.py`).
 
 ## Cloth parts
 
@@ -522,6 +553,9 @@ From the Dorothy clothes' v2 redo (54.4k triangles, 15 pieces; numbers in docs �
   checks called both clean.
 - **A trim made of parts takes its weights per station along its path,** every vertex of a station the same. Tape and
   teeth weighted each from its own nearest vertex touched at rest and came apart in game.
+
+**When a number doesn't move after a fix, the fix was aimed at the wrong part.** Split a crossing count by part before
+changing anything: moving a pendant's weights changed nothing because the count was its band's (Harlequin choker).
 
 ## Gate and what to show
 

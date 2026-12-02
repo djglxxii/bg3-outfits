@@ -3,12 +3,12 @@
   "module": "HarlequinGlove",
   "name": "Harlequin Glove",
   "author": "djgLXXII",
-  "description": "An original underwear outfit.",
+  "description": "One long fingerless glove in black satin with a gold band at the top, for the right arm.",
   "version": [
     1,
     0,
     0,
-    0
+    14
   ],
   "uuid": "3554bc83-b606-4ea3-bdd6-62c3a97d734b",
   "template_uuid": "9ba3117c-9e52-41cb-9919-f282a08a6e12",

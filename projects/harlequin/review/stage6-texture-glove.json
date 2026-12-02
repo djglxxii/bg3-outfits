@@ -1,0 +1,98 @@
+{
+ "item": "glove",
+ "size": 2048,
+ "texels": 2305186,
+ "fill": 0.55,
+ "clear_block": [
+  1824,
+  1888
+ ],
+ "cast": 0.12,
+ "swatches": {
+  "satin": {
+   "file": "reference/game/harlequin/refpack/out/swatch-satin.png",
+   "tile_mm": 150.0
+  },
+  "gold": {
+   "file": "reference/game/harlequin/refpack/out/swatch-gold.png",
+   "tile_mm": 150.0
+  }
+ },
+ "pattern": null,
+ "badge": null,
+ "pendant": null,
+ "colours": {
+  "Cloth_Secondary": [
+   0.0239,
+   0.0239,
+   0.031
+  ],
+  "Leather_Primary": [
+   0.8861,
+   0.4752,
+   0.07
+  ]
+ },
+ "solved": {
+  "Cloth_Secondary": {
+   "sets": "black",
+   "target_linear": [
+    0.01,
+    0.01,
+    0.013
+   ],
+   "mean_tone": 0.419,
+   "texels": 2252433,
+   "over_1": false
+  },
+  "Leather_Primary": {
+   "sets": "goldleath",
+   "target_linear": [
+    0.4243,
+    0.2276,
+    0.0335
+   ],
+   "mean_tone": 0.497,
+   "texels": 52753,
+   "over_1": false
+  }
+ },
+ "tone_over_1_share": {
+  "black": 0.0,
+  "goldleath": 0.0187
+ },
+ "height_steps": 0,
+ "materials": {
+  "black": {
+   "texels": 2252433,
+   "tone": [
+    0.316,
+    0.41,
+    0.552
+   ],
+   "rough": [
+    0.465,
+    0.523,
+    0.566
+   ],
+   "tilt_deg": 2.09,
+   "tilt_p99": 7.6
+  },
+  "goldleath": {
+   "texels": 52753,
+   "tone": [
+    0.301,
+    0.459,
+    0.842
+   ],
+   "rough": [
+    0.272,
+    0.346,
+    0.387
+   ],
+   "tilt_deg": 4.82,
+   "tilt_p99": 21.0
+  }
+ },
+ "seconds": 12
+}

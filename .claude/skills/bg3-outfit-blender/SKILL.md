@@ -33,6 +33,8 @@ If this skill and the docs disagree, follow the docs and fix the skill.
 
 - Go one stage at a time. Show the result (a render, the check report, a number) and wait for the go-ahead before the next stage. The user has asked for this pace on previous outfits.
 - Agree on the plan (stage 1) before modelling. Bodies, slot and dye channels change everything downstream.
+- **Camp clothing is the default.** The user, 2026-12-02: "always assume camp clothing. I will never have plans to create standard armour unless I explicitly ask for it." Don't ask the slot question at intake, even for leather or plates; state the camp slots in the plan.
+- **Check hip-hung pieces against the hands before the plan promises them** (`references/accessories.md` §1): a picture hangs gear beside the hip, and in game the hands pass through it.
 - Save the `.blend` after every step. Blender has crashed mid-session before and lost unsaved work.
 - Say where every number comes from: a body measurement, reference pixels, an example mod's mesh, or your own choice. Label your choices as yours until the user confirms them. The user has asked "where did that come from?" about a budget that was only a proposal.
 - Run long jobs in the background and say what is running.
@@ -63,6 +65,25 @@ The general rules behind the stage guides. Each was learned the hard way; the ev
 - **Coarse to fine.** Settle the construction (which panels, which seams, what folds where), then the main sizes, then the edge curves, then the material, then wrinkles. When a piece looks wrong, fix the construction before moving vertices: a sleeve that looks wrong is first a question of its cap and armhole. Compare silhouettes, seams and where the big folds sit, not small wrinkles.
 - **Everything follows what it sits on,** part by part. Trims, facings, cords, hardware and bows take their weights (`skinning.md`) and, on another body, their motion (`other-bodies.md`) from what lies under each part: the piece under them, not the skin under that piece, and the skin where a trim runs past the piece's edge. The Sock Hop collar's fur runs past the off-shoulder neckline onto the skin; weighted from the skin there it stopped crossing with arms raised (`skinning.md`).
 - **What hangs, hangs.** Ribbons, ties, scarf ends and tails hang from what holds them, as cloth does, and lie only on what they reach. Read the reference's side view before fitting anything to a surface. Laid 2 mm over her throat, a scarf's ends read as stuck on (the user: "the ribbons should hang naturally down"); hung as straight spans from the knot they passed in game (`modelling.md`, `skinning.md`, "Hanging spans").
+- **A thing that hangs from another moves with what it hangs from,** not with what it rests on. A pendant weighted to
+  the chest it lies on stayed put while its choker turned with the head: "as if glued to the chest"; on the choker's own
+  weights it crossed nothing in the sneak, the run or the sit. Ask of every anti-clipping choice what it will look like
+  when the thing next to it moves (`skinning.md`, "Rigid items").
+- **A strap grows out of the edge it meets.** A strap, garter or harness piece that meets a garment is a continuation of
+  that garment's edge piping or binding: cut to the piping's outer wall, level with its top, widening a little into it,
+  and on the piping's weights at the join. Stopped short of the edge it read in game as "disconnected"; lapped 6 mm onto
+  the cloth, still "somewhat disconnected" zoomed in; grown from the piping, "absolutely perfect ... absolutely the way
+  to do straps in the future" (the user, 2026-12-01; Harlequin 1.0.0.1 to 1.0.0.3). Don't hide a join with a clasp
+  (`modelling.md`, "Straps on a surface").
+- **Build what is detachable; paint what lies in the surface.** A thing that is genuinely separable from the garment
+  (a buckle, a ring, a charm, a strap, a patch, a belt) is its own object with real depth. A line, a seam's piping or a
+  panel that lies flat in the garment's own surface is painted, with its depth drawn: relief in the normal map, a soft
+  shadow beside it, a lighter crest. This matters most where the body moves and stretches: separate strips there shift
+  against each other and their ends show as gaps (the Harlequin bodysuit's gold lines, 1.0.0.4). It is a judgment call,
+  not a measure: the user, 2026-12-01: "Sometimes you [have] to use your best judgement ... I'll have to call it out
+  when I see it, but would say for things that are genuinely detachable from the outfit should be separate objects."
+  This replaces the stricter reading of 2026-11-29 (real geometry for anything that sits out, even 1 mm)
+  (`garment-details.md` §2; `texturing.md` §2, "Painted lines and panels").
 - **Things with their own size keep it, on a body of about the same size.** Soles, platform heights, hardware, strap widths, cord and lace lengths don't scale or bend with the body. Give them their own rule. On a much smaller body they scale together, one factor per piece, as Larian's own gnome boots do, soles included (`other-bodies.md` §3).
 - **A body isn't a scaled copy of another.** Its regions change by different amounts (the gnome: 32% shorter, shins 52%, feet as tall as Body Type 1's). Measure each region of a new body, and look at how Larian moved its own clothes there, before deciding what keeps its size (`other-bodies.md` §1).
 - **Measure against a baseline, never against zero.** Compare each pose with rest, each rebuild with the last build (by depth, not count), a new piece with one the user passed in game, and a second body with the first at the same place. Measure a piece copied from the body against that region of the bare body in the same poses. After any change at either end of a piece, measure its size against the body part it covers: a shoe whose back moved forward lost 2 cm and read in game as "the feet of a child" (`footwear.md` §5). Read the worst value and where it is, not only a percentile. Count the body's own self-crossings and stretch in the same poses, and name them as residue.
@@ -294,7 +315,7 @@ It uses a different, Collada-based pipeline, so treat it as leads to verify, not
 ## References
 
 - `references/modelling.md`, `skinning.md`, `uv-layout.md`, `texturing.md`: the stage guides for stages 3–6 (method, library calls, gates, what to show). Read the one for the stage you are on.
-- `references/painted-textures.md`: stage 6 when the look comes from the user's image model and not from CC0 scans: material swatches read in world space, wear painted over a flat render and read back, artwork for badges, frayed edges from a painted strip on green. Read it when the plan says the outfit's textures are painted from the source picture.
+- `references/painted-textures.md`: stage 6 when the look comes from the user's image model and not from CC0 scans: material swatches read in world space, wear painted over a flat render and read back, artwork for badges, frayed edges from a painted strip on green, and painted embroidery and tooling (keep it only where it is free-form; draw borders from the mesh). Read it when the plan says the outfit's textures are painted from the source picture.
 - `references/close-fitting.md`: skin-tight garments (leotards, leggings, swimwear, tight tops), stage by stage. Covers what the cloth should follow region by region, nipples, the crotch, outlines, turned edges, a belt over the cloth, the solver notes and the review. Read it at stage 1 for any garment with nothing between it and the skin.
 - `references/trousers.md`: trousers and wide legs, stage by stage. Covers the block-out in the game's loops, slots and masks, the hips, seat and crotch, girth along the leg and slimming a finished leg, stacked hems from a cloth drop, pockets, flies and gathers, weights by the angle round the joint, UVs and AO, and the checks. Read it at stage 1 for anything with legs that stands off the body.
 - `references/cloth.md`: parts the game simulates, from tails to full skirts. Covers what can swing, planning a full skirt against the hands, the held part and the two rings, paint and the proxy's grade, proxies and linings, settings for the fabric, colliders (arms, hands, the body's own set), what lies under the cloth, the checks over every body's loops, offline previews and the test in game. Read it at stage 1 for anything that should swing.

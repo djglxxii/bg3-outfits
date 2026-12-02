@@ -21,3 +21,9 @@ projects/*/toolkit-backup/
 # Rebuild it with tools/create_hello_owlie_jacket_base.py, the UV and texture stages, tools/export_hello_owlie.py --item jacket
 # and tools/make_lods.py (docs/validation.md, "Hello Owlie Outfit 1.0.0.21").
 projects/hello-owlie-jacket/art/mesh/HUM_F.glb
+# Dragon Officer's tunic holds an edited Larian mesh (HUM_F_CLT_Doublet_Rich_A): not in Git (AGENTS.md).
+# Rebuild it with tools/create_dragon_officer_dress.py, create_dragon_officer_dress_details.py, create_dragon_officer_leather.py,
+# the skin, UV and texture stages, tools/export_dragon_officer.py --item tunic and tools/make_lods.py.
+projects/dragon-officer-tunic/art/mesh/HUM_F.glb
+projects/dragon-officer-swing-a/art/mesh/HUM_F.glb
+projects/dragon-officer-swing-b/art/mesh/HUM_F.glb

@@ -49,7 +49,7 @@ for ob in head_objs:
 
         ob.data.materials.clear(); ob.data.materials.append(bm_)
 
-cols = {"HQ_Motley": (0.25, 0.22, 0.45, 1), "HQ_Band": (0.10, 0.10, 0.12, 1), "HQ_Piping": (0.80, 0.62, 0.18, 1), "HQ_Straps": (0.85, 0.66, 0.20, 1), "HQ_Hardware": (0.95, 0.80, 0.35, 1), "HQ_Choker": (0.90, 0.72, 0.25, 1)}
+cols = {"HQ_Glove": (0.08, 0.08, 0.10, 1), "HQ_Motley": (0.25, 0.22, 0.45, 1), "HQ_Band": (0.10, 0.10, 0.12, 1), "HQ_Piping": (0.80, 0.62, 0.18, 1), "HQ_Straps": (0.85, 0.66, 0.20, 1), "HQ_Hardware": (0.95, 0.80, 0.35, 1), "HQ_Choker": (0.90, 0.72, 0.25, 1)}
 
 for ob in sc.objects:
 

@@ -58,6 +58,8 @@ This file has two parts:
   "Requirements" promises no Script Extender. The Tailor is on Nexus, so it can't be a mod.io dependency; the
   Sock Hop page predates the bullet.
 - **Tooltips are separate.** An item's tooltip says only what it is; the bodies and the slot go here and in the summary.
+  A tooltip names materials and shapes and no colours, since players dye the items; the summary and the listing may
+  name the default colours (the user, 2026-12-02).
 - **Read every description against the item as it ships:** the default dye's colours, the materials as the last in-game
   fix left them, the item list in the bag and the summary.
 - **Credits.** The CC0 texture sources always. Appearance mods (Elven Head Pack, Tav's Hair Salon) only when the

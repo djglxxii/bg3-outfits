@@ -320,6 +320,8 @@ material:
   boot tongue, hem label). Plan the place at stage 1; the masks, sizes and finish are in
   `shared/badge/README.md`. Offer it, and the user can say no (the tee: "no badge on the tee"). Check the
   reading direction in game.
+  - **Don't break a row of hardware for the badge: it goes under it.** With the belt's studs left out over the
+    lettering the user said "I would put the studs on top of the badge. That's fine" (Dragon Officer 1.0.0.11).
   - **On a light part, choose a pressed badge's darkening as built.** The game reads the BM as linear (§3), so
     a darkening tuned on black fades on white: letters 0.20 darker drew at 0.90 of a white face and all but
     vanished, where the approved preview had shown 0.79. Darker 0.40 gives 0.79 as built (1 − 0.79^2.2)
@@ -378,6 +380,26 @@ is a seam" in 3D (`tl.smooth3d`, sigma about 3 mm) to f. Scale seam features by 
 features by clip(1 − 2f); both reach 0 on the bisector. Check `height_steps_without_stitching` in the
 report. Dorothy's shorts had 1 step, the vest none. Thicker threads add steps along their own edges; those
 are meant to be steep.
+
+### Patterns, lines and panels by place
+
+**Place a pattern by where it is on the body, not by UVs.** A table of distance along the skin's horizontal section from
+the front midline (rays from the torso axis every 0.5 degrees, rows every 2.5 mm) gives every texel a place (a, z).
+Pinstripes are lines of equal a; polka dots are discs round lattice points set on the cloth itself, so they stay round
+over the bust and carry on across UV seams (`tools/texture_harlequin.py`; about 40 s at 4096).
+
+**Painted lines and panels** (the Harlequin bodysuit's band, its edging, a line across a panel and the centre seams):
+- Draw them all in that one frame, so every line meets the next exactly.
+- A line that leaves a shape's corner starts on the edging's middle line, as the edging carried on. Centred on the
+  corner's point it sat half its width outside and read as a separate strand (1.0.0.6).
+- Draw the depth: a rounded ridge in the normal map (0.45 mm; a band's own thickness 0.30), a soft shadow on the cloth
+  beside a line and outside a panel's edges (38% at the line, gone in about 5 mm), a crest 10% lighter [mine].
+- Keep the shadow off the line's own colour: a panel's shadow over the first millimetres of a line read as the line
+  "not quite connecting" (1.0.0.5).
+- Run a line on to where it is hidden. Seams and edge gold that stopped at the top of the thigh "just terminate" from
+  behind; they now run under the crotch, the edge's gold painted on from where its built piping ends.
+- A trim drawn from tagged faces is as ragged as the mesh: a glove's band came out a sliver. Draw it by place.
+- Look at each join in a close-up crop at the game's zoom before the build, not only the whole item.
 
 ## 3. Encode and solve the dye defaults
 
@@ -489,3 +511,6 @@ Script convention: `tools/texture_<outfit>_<item>.py -- [--rebake]`. It never sa
   Blender preview link the albedo's alpha straight to the shader, not the 0.5 cut.
 - `check_cutout` wants a visible share of clear texels: a 32 px clear block at 2048 reads as 0.0% and is refused; 140 px
   passes.
+- **A patch chosen by a depth test loses the faces where the surface curves away.** A label's patch picked by "y < -0.05"
+  came out cut off at 60% of its width, twice. Choose a patch's faces by which side of the body they are on, and check
+  the report's span against the label's size before rendering (Harlequin Motley, stage 6).

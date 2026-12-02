@@ -32,7 +32,7 @@
   "length_mm": 551,
   "lift_mm": [
    1.2,
-   3.9
+   3.91
   ],
   "top_z": 1.5376
  },
@@ -68,18 +68,15 @@
   "clip right": 0.0
  },
  "triangles": {
-  "straps": 14360,
+  "straps": 14320,
   "hardware": 1928
  },
  "self_crossings": {
   "HQ_Motley": 0,
-  "HQ_Band": 0,
   "HQ_Piping": 0,
   "HQ_Straps": 0,
   "HQ_Hardware": 0
  },
- "crossings_between": {
-  "HQ_Piping|HQ_Straps": 34
- },
+ "crossings_between": {},
  "crossings_with_body": "{'HQ_Straps': 0, 'HQ_Hardware': 0}"
 }

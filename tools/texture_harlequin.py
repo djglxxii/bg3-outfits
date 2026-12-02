@@ -256,16 +256,74 @@ purple = shell[~right & ~hip]
 r_dot = DOT_D / 2000.0
 on = np.fromiter((kd.find(p)[2] < r_dot for p in P[purple].tolist()), bool, len(purple))
 mat[purple[on]] = "dots"
-# the overlaid band: black, its stripes along its length (equal distance across it)
-ib = names.index("HQ_Band")
-bt = np.flatnonzero((piece == ib) & (region == 1))
-a_fb, _, _ = arcs(P[bt])
-a_sb = np.where(P[bt, 0] < 0, -a_fb, a_fb)
+# The band, its gold edging, the line across the purple half and the centre seams are drawn on the shell (they were raised
+# strips until 1.0.0.4; their ends showed as "disconnected gold strands" in game). Drawn in one frame, (a, z): mm from
+# the front midline along the body's section (negative on her right) and height, so every line meets the next exactly.
+# They are flat, so depth is painted (the user, 2026-12-01: "you might be able to simulate 3D by coloring it"): relief
+# in the normal map, a soft shadow on the cloth beside each line and under the band's edges, a lighter ridge on each line.
+BAND_B, BAND_C, CHEVRON_TO = (43.0, 1222.0), (6.0, 1180.0), (108.0, 1319.0)      # tools/create_harlequin_motley_details.py
+# The seams and the leg lines' gold run on under the crotch (1.0.0.6): stopping at z .985-1.00 they "just terminate" in the rear
+# view (the user, 2026-12-01: "run those all the way down to under the crotch area"). The leg line's piping is built down to
+# PIPE_LEG_Z and painted below it, in the piping's place (0.3 to 4.3 mm inside the edge).
+SEAM_FRONT_Z, SEAM_BACK_Z, LINE_W, PIPE_LEG_Z = 0.0, 0.0, 4.0, 1.00
 CSb, SNb = math.cos(math.radians(BAND_DEG)), math.sin(math.radians(BAND_DEG))
-q = -(a_sb - BAND_D[0]) * SNb + (P[bt, 2] * 1000.0 - BAND_D[1]) * CSb
-BAND_W = -(BAND_A[0] - BAND_D[0]) * SNb + (BAND_A[1] - BAND_D[1]) * CSb
-bp = BAND_W / BAND_STRIPES
-mat[bt[np.abs((q % bp) - bp / 2) < STRIPE_W / 2]] = "stripe"
+zmm = Ps[:, 2] * 1000.0
+
+
+def pq_of(a, z):
+    da, dz = np.asarray(a, float) - BAND_D[0], np.asarray(z, float) - BAND_D[1]
+    return da * CSb + dz * SNb, -da * SNb + dz * CSb
+
+
+def seg_dist(x, y, p0, p1):
+    (x0, y0), (x1, y1) = p0, p1
+    t = np.clip(((x - x0) * (x1 - x0) + (y - y0) * (y1 - y0)) / max((x1 - x0) ** 2 + (y1 - y0) ** 2, 1e-9), 0, 1)
+    return np.hypot(x - (x0 + t * (x1 - x0)), y - (y0 + t * (y1 - y0)))
+
+
+bp_, bq_ = pq_of(a_signed, zmm)
+END = [tuple(float(v) for v in pq_of(*c)) for c in (BAND_D, BAND_C, BAND_B, BAND_A)]      # the stepped end, by rising q
+BAND_W = END[3][1]
+p_end = np.interp(bq_, [e[1] for e in END], [e[0] for e in END])
+inband = front & (bq_ >= 0) & (bq_ <= BAND_W) & (bp_ <= p_end)
+d_end = np.minimum.reduce([seg_dist(bp_, bq_, END[k], END[k + 1]) for k in range(3)])
+d_in = np.minimum(np.minimum(bq_, BAND_W - bq_), d_end)                          # inside: mm to the nearest free edge
+d_out = np.minimum.reduce([seg_dist(bp_, bq_, (-1e4, 0.0), END[0]), seg_dist(bp_, bq_, (-1e4, BAND_W), END[3]), d_end])
+d_edge = np.where(front, np.where(inband, d_in, -d_out), -1e3)                   # > 0 inside the band, < 0 outside
+bs = BAND_W / BAND_STRIPES
+mat[shell[inband]] = "black"
+mat[shell[inband & (np.abs((bq_ % bs) - bs / 2) < STRIPE_W / 2)]] = "stripe"
+edging = inband & (d_edge < LINE_W)
+mat[shell[edging]] = "goldleath"
+# the line across the purple half, from the band's corner A on to the side opening's edge
+# It is the band's top edging carried straight on: it starts on the edging's middle line (LINE_W / 2 inside the band's top
+# edge, 2 mm back from the corner), not on the corner's point. Centred on the point (1.0.0.5-6) it sat half its width
+# above the edging and read as a separate strand beside the corner ("I can still tell that's off", the user, 2026-12-01).
+_p0, _q0 = END[3][0] - 2.0, BAND_W - LINE_W / 2
+CHEV_0 = (BAND_D[0] + _p0 * CSb - _q0 * SNb, BAND_D[1] + _p0 * SNb + _q0 * CSb)
+far = (CHEV_0[0] + 3 * (CHEVRON_TO[0] - BAND_A[0]), CHEV_0[1] + 3 * (CHEVRON_TO[1] - BAND_A[1]))
+d_chev = np.where(front, seg_dist(a_signed, zmm, CHEV_0, far), 1e3)
+# the centre seams: front above and below the band, back
+d_sf = np.where(front & ~inband, np.hypot(a_f, np.clip(SEAM_FRONT_Z * 1000.0 - zmm, 0, None)), 1e3)     # a rounded lower end
+d_sb = np.where(~front, np.hypot(a_b, np.clip(SEAM_BACK_Z * 1000.0 - zmm, 0, None)), 1e3)
+d_leg = np.where(Ps[:, 2] < PIPE_LEG_Z + 0.004, np.abs(edge_dist("leg", Ps) - 2.3), 1e3)      # the leg line's gold below its piping
+d_line = np.minimum.reduce([d_chev, d_sf, d_sb, d_leg])                          # mm from the middle of the nearest line
+line = d_line < LINE_W / 2
+mat[shell[line]] = "goldleath"
+# painted depth, added after the materials are shaded (below): PAINT_H mm of relief, PAINT_TONE a factor on the tone
+PAINT_H, PAINT_TONE = np.zeros(n, np.float32), np.ones(n, np.float32)
+ridge = np.clip(1 - (d_line / (LINE_W / 2)) ** 2, 0, 1)                          # a rounded piping across the line
+ridge_e = np.where(edging, np.clip(1 - ((d_edge - LINE_W / 2) / (LINE_W / 2)) ** 2, 0, 1), 0.0)
+lift = np.where(inband, tl.smoothstep(0.0, 1.2, np.clip(d_edge, 0, None)), 0.0)  # the band's own thickness, eased at its edge
+PAINT_H[shell] = 0.30 * lift + 0.45 * np.maximum(ridge, ridge_e)
+shadow_line = np.where(~line & (d_line < 30), np.exp(-(d_line - LINE_W / 2) / 1.6), 0.0)
+shadow_out = np.where(~inband & (d_edge > -30), np.exp(d_edge / 2.2), 0.0)       # on the cloth just outside the band
+shadow_in = np.where(inband & ~edging, np.exp(-(d_edge - LINE_W) / 1.4), 0.0)    # and on the band just inside its edging
+shadow = np.clip(np.maximum.reduce([shadow_line, shadow_out, shadow_in]), 0, 1)
+shadow = np.where(line | edging, 0.0, shadow)                                    # never on the gold itself: the band's shadow over the
+# start of the line from its corner read in game as the line "not quite connecting" (1.0.0.5)
+PAINT_TONE[shell] = (1 - 0.38 * shadow) * (1 + 0.10 * np.maximum(ridge, ridge_e))
+log("painted", json.dumps(dict(band=int(inband.sum()), edging=int(edging.sum()), lines=int(line.sum()))))
 # the maker's badge: a label on the back brief (tools/uv_harlequin.py --badge moved its faces to 10 texels a mm). No
 # stripes run through the label; its lettering is drawn after the materials, below.
 UVREP = json.loads((ROOT / f"projects/harlequin/review/stage5-uv-{ITEM}.json").read_text(encoding="utf-8"))
@@ -335,6 +393,8 @@ for key in sorted(set(mat.tolist())):
     if M["dye"] not in target or key in ("purple", "black", "dots", "goldleath", "goldmetal", "stripe"):
         target[M["dye"]] = (np.asarray(tgt, np.float64), key)
 log("materials", {k: int((mat == k).sum()) for k in sorted(set(mat.tolist()))}, "%.0f s" % (time.time() - T0))
+H += PAINT_H
+tone *= PAINT_TONE
 
 # ---------------------------------------------------------------------------------------------------- badge, pendant
 # The badge: a woven label, tone on tone (discreet, as on every outfit): the label's ground a little lighter and more

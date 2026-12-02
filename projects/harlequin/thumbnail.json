@@ -1,0 +1,35 @@
+{
+ "title": "Harlequin Outfit",
+ "tagline": "Half and half.",
+ "hero": "projects/harlequin/art/promo/thumbnail-hero.png",
+ "out": "projects/harlequin/art/modio/HarlequinOutfit-items-1920x1080.png",
+ "small": "projects/harlequin/review/thumbnail-320.png",
+ "dot": "330,470",
+ "glow": [
+  30,
+  8,
+  44
+ ],
+ "gem": [
+  140,
+  60,
+  200
+ ],
+ "items": [
+  [
+   "harlequin-motley",
+   "HarlequinMotley",
+   "Harlequin Motley"
+  ],
+  [
+   "harlequin-boots",
+   "HarlequinBoots",
+   "Harlequin Heels\nand Stockings"
+  ],
+  [
+   "harlequin-glove",
+   "HarlequinGlove",
+   "Harlequin Glove"
+  ]
+ ]
+}

@@ -1,16 +1,18 @@
 {
-  "module": "HarlequinOutfit_aaa12301-ff57-494c-8667-da9a08b5ed13",
+  "module": "HarlequinOutfit_cb4dfc5e-151d-08d5-5d80-2e048f11d475",
   "name": "Harlequin Outfit",
   "author": "djgLXXII",
-  "description": "A two-tone harlequin motley with gold garters, heeled boots with thigh-high stockings, and a long glove. For Body Type 1 (humans, elves, half-elves, drow and tieflings). In a bag in the Tutorial Chest.",
-  "uuid": "aaa12301-ff57-494c-8667-da9a08b5ed13",
+  "description": "A harlequin outfit in purple, black and gold: a split bodysuit with garters and a choker, gold heels over thigh-high stockings, and one long glove. For Body Type 1 (humans, elves, half-elves, drow and tieflings). In a pouch in the Tutorial Chest.",
+  "uuid": "cb4dfc5e-151d-08d5-5d80-2e048f11d475",
   "version": [
     1,
     0,
     0,
-    2
+    14
   ],
   "projects": [
-    "harlequin-motley"
+    "harlequin-motley",
+    "harlequin-boots",
+    "harlequin-glove"
   ]
 }

@@ -1,0 +1,13 @@
+{
+  "delivery": "container",
+  "name": "Dragon Officer Kit Bag",
+  "description": "Open this kit bag to find the Dragon Officer Tunic and the Dragon Officer Boots.",
+  "template_uuid": "da6f7549-5b73-46df-be89-95945ead78f1",
+  "display_handle": "h496f875eg7325g4f9eg9a4dgc5f61af09c2a",
+  "description_handle": "h5d082ad7g6a28g44b8gbc5agf61fe42a1c53",
+  "items": [
+    "ARM_DragonOfficerTunic",
+    "ARM_DragonOfficerBoots"
+  ],
+  "icon_frame": "#CE84A2"
+}

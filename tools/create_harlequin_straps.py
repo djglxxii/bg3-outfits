@@ -75,6 +75,8 @@ def torso_axis(z):
 def tree_of(names):
     V, F = [], []
     for name in names:
+        if name not in bpy.data.objects:                             # HQ_Band: painted since 1.0.0.5
+            continue
         v, f = ml.world_mesh(bpy.data.objects[name], triangles=True)
         n0 = len(V)
         V += [tuple(p) for p in v]
@@ -211,6 +213,11 @@ class Worn:
         es = np.array([es[ok[np.argmin(np.abs(ok - i))]] for i in range(len(ys))])   # a lane that misses the piping (past a corner) ends where its neighbour does
         mid = es[len(ys) // 2]
         es = np.maximum(es, mid - 0.006) if end == 0 else np.minimum(es, mid + 0.006)
+        sg = 1.0 if end == 0 else -1.0                                  # where the piping bulges toward the strap (round a corner), the straight run between
+        b = np.zeros(len(es))                                           # two lanes would graze it (0.1 mm at a cup's top): stand off by three times the bulge
+        b[1:-1] = np.maximum(0.0, sg * (es[1:-1] - (es[:-2] + es[2:]) / 2))
+        b = np.maximum(b, np.maximum(np.roll(b, 1), np.roll(b, -1)))
+        es = es + sg * 3.0 * b
         dy = np.abs(ys[:, None] - ys[None, :]) * 1.3                    # nor steeper than 1.3 across the strap: round a corner of the edge (a cup's top, the
         # back's corner) a lane otherwise ran on down beside the corner and the strap's end crossed the piping there [mine]
         es = (es[None, :] - dy).max(axis=1) if end == 0 else (es[None, :] + dy).min(axis=1)                      # and no lane runs on more than 6 mm past the middle one [mine]
@@ -468,7 +475,7 @@ ob.weld(metal)
 s_obj, s_tris = ml.make_object("HQ_Straps", straps, "HQ_Motley", "HQ_Motley", tag_attr="HQ_Region", sharp_angle=50)
 m_obj, m_tris = ml.make_object("HQ_Hardware", metal, "HQ_Motley", "HQ_Motley", tag_attr="HQ_Region", sharp_angle=50)
 
-meshes = {n: ml.world_mesh(bpy.data.objects[n], triangles=True) for n in ("HQ_Motley", "HQ_Band", "HQ_Piping", "HQ_Straps", "HQ_Hardware")}
+meshes = {n: ml.world_mesh(bpy.data.objects[n], triangles=True) for n in ("HQ_Motley", "HQ_Band", "HQ_Piping", "HQ_Straps", "HQ_Hardware") if n in bpy.data.objects}
 own, between = ml.crossings(meshes)
 body_x = {n: len(BVHTree.FromPolygons(*meshes[n], all_triangles=True).overlap(SKIN)) for n in ("HQ_Straps", "HQ_Hardware")}
 report["hardware_lifts_mm"] = SETTLED

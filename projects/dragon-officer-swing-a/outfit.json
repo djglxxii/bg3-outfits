@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "module": "DragonOfficerSwingA",
+  "name": "Vial swing test A: loose",
+  "author": "djgLXXII",
+  "description": "Test item. The tunic with its vials on the game's cloth simulation, to compare how they swing.",
+  "version": [
+    1,
+    0,
+    0,
+    0
+  ],
+  "uuid": "42b871ff-9bb1-4dec-870b-80170414131d",
+  "template_uuid": "bb1c2043-a984-479d-acf4-3ddd1d784c06",
+  "display_handle": "h4b823c17gf08bg450dga1b6g4df80e968c88",
+  "description_handle": "ha1ed888dg2636g47d6gb837gee5f81659bbb",
+  "kind": "camp",
+  "slot": "body",
+  "using": "ARM_Camp_Body",
+  "parent_template": "f369f4fa-2da7-4693-a147-16cfaf02bca5",
+  "rarity": "Common",
+  "value": 1,
+  "weight": 1,
+  "armor_class": null,
+  "icon": "Item_ARM_Leather_3",
+  "treasure_table": "TUT_Chest_Potions",
+  "bodies": [
+    "HUM_F"
+  ]
+}

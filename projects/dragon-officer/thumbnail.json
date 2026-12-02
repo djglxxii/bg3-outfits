@@ -1,0 +1,35 @@
+{
+ "title": "Dragon Officer Outfit",
+ "tagline": "Dressed to command.",
+ "hero": "projects/dragon-officer/art/promo/thumbnail-hero.png",
+ "out": "projects/dragon-officer/art/modio/DragonOfficerOutfit-items-1920x1080.png",
+ "small": "projects/dragon-officer/review/thumbnail-320.png",
+ "dot": "330,470",
+ "glow": [
+  44,
+  8,
+  8
+ ],
+ "gem": [
+  200,
+  40,
+  44
+ ],
+ "items": [
+  [
+   "dragon-officer-tunic",
+   "DragonOfficerTunic",
+   "Dragon Officer Tunic"
+  ],
+  [
+   "dragon-officer-boots",
+   "DragonOfficerBoots",
+   "Dragon Officer Boots"
+  ],
+  [
+   "dragon-officer-tunic",
+   "container-icon/DragonOfficerKitBag",
+   "Dragon Officer Kit Bag"
+  ]
+ ]
+}

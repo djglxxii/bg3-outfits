@@ -1,0 +1,28 @@
+{
+ "arm_triangles": {
+  "body": 3538,
+  "glove_before_the_cuts": 14152
+ },
+ "points_thinned_between_fingers": 0,
+ "points_pushed_clear_of_the_skin": 316,
+ "rim_edges": 351,
+ "turned_faces_left_out": 5,
+ "off_skin_mm": {
+  "min": 0.15,
+  "median": 1.08,
+  "max": 2.89
+ },
+ "self_crossings": 0,
+ "cut_into_the_skin": 0,
+ "top_mm": {
+  "points": 91,
+  "across": [
+   43.9,
+   117.5
+  ],
+  "z": 1.405
+ },
+ "length_mm": 487,
+ "tris": 6069,
+ "seconds": 0.3
+}

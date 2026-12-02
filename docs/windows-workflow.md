@@ -745,6 +745,10 @@ repository's pak is for local testing only.
    `bundle.json` or `outfit.json`), then rebuild. The Toolkit's identity wins because
    the Toolkit publishes under it. Resource banks then go to `Content/[PAK]_<Name>`,
    the folder the Toolkit creates.
+   After the identity changes, retire the earlier test pak and its profile entry by hand (game and Toolkit closed,
+   with a backup): `outfit.py deploy` retires a renamed folder, not a changed UUID, and both copies would load
+   (Harlequin, 2026-12-01). `outfit.py deploy` also fails with WinError 5 while the Toolkit is open, since
+   `Glasses.exe` holds the installed pak.
 2. Close the game and the Toolkit, then preview and copy:
 
    ```powershell

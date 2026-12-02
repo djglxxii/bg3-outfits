@@ -17,7 +17,7 @@ kind"; a knit or terry ring's textures in `texturing.md` §2.
 
 Contents: 1. Plan · 2. Fit something on the face · 3. Wires, rims and lenses · 4. Chains and ropes · 5. Weights:
 the one-bone trap · 6. UVs · 7. Metal and tinted glass · 8. Crossings by design · 9. Test builds and the check in game ·
-10. Rigid plates, bands and joins
+10. Rigid plates, bands and joins · 11. Long and fingerless gloves
 
 ## 1. Plan
 
@@ -37,6 +37,13 @@ the one-bone trap · 6. UVs · 7. Metal and tinted glass · 8. Crossings by desi
 - **Several accessories ship as combination items.** Agree the set with the user: each piece that could go with other
   outfits alone, plus the combinations a player would want, across the three camp slots. Two pieces in one slot can
   only be worn together as one item (a crown and jewels, both Underwear).
+- **Nothing hangs at the side of the hip: the hands own it.** A picture can hang a book or a pouch beside the hip
+  because its hands are elsewhere. In the game's idle, walk and run the wrist passes about 12 mm off the hip's skin, so
+  a piece there (|x| 0.17-0.27, z 0.78-0.98 on HUM_F) is entered in every loop, however thin; just behind the side the
+  forearm grazes it [measured, HUM_F and ELF_F loops; arm radii mine]. The rear centre behind the belt clears every
+  loop by 28 mm or more, and the front between the thighs' middles clears the hands by 9 mm, on a thigh that lifts.
+  Run `tools/check_hip_gear_hands.py` on every belt-hung piece before the plan promises it. Relocate once; if it is
+  still in the way, drop it (the user: "don't try and force it"). The Dragon Officer book and satchel were dropped so.
 
 ## 2. Fit something on the face
 
@@ -171,3 +178,54 @@ Worked example: the Mulhorandi Priestess top, collar, cuffs and crown (`tools/cr
   such an outline.
 - **Bead cords and wire rings survive the distance versions.** 1.8 mm rings and 2.2 mm cords held at 0.75 / 1.75 / 3 mm
   from 6 / 12 / 25 m, every level under 0.4 px off the close-up surface (`projects/mulhorandi-*/review/lods.json`).
+- **A choker is fitted to the heads' necks.** The body mesh stops at the base of the neck (front z 1.518 on HUM_F), so fit
+  it to the largest of the heads' necks (the Sock Hop scarf's field, `build-sock-hop-scarf/neck.npz`, 31 heads). The
+  neck leans forward as it rises: an upright band of one radius stood 12 mm off a smaller throat, and a band whose inner
+  face leans with the neck sits 1.5 mm off at every height. It follows the neck's skin per vertex; its pendant hangs on
+  the band's own weights (`tools/create_harlequin_choker.py`, `tools/skin_harlequin_motley.py`).
+- **Size small hardware from the source's own proportions:** a painted pack view shrank a choker (14 mm against 18) and
+  its pendant (13 x 18 against 27 x 30).
+- **Hardware over strap ends is lifted until it cuts nothing** (`settle` in `tools/create_harlequin_straps.py`): 0.3 to
+  3.6 mm. A flat buckle on a round shaft takes its normal from the strap where it sits, at the widest point; on a fixed
+  axis it never cleared (8.3 mm of lift, 16 crossings).
+- **A band round a part that flares is a cone's frustum, not a level hoop.** Straight across its width and leaning with
+  the surface. Set its height from the lean so the wall itself measures the width: read level, a 41 mm belt leaning
+  16.9 mm measured 41.0-44.3 mm round; set from the lean, 41.00 all round (`band` in
+  `tools/create_dragon_officer_leather.py`). A strap that slants is a band in one tilted plane.
+- **A stud or dome on a band takes the wall's own normal:** square to the ring's tangent and to its lean. The radial
+  direction on an oval ring is up to 25 degrees off and sank a 3 mm dome 1.3 mm [measured].
+- **Shoulder plates wrap the arm's axis.** Arcs about a front-to-back line through the joint are seen edge-on from the
+  front and float as hoops. Arcs of cones about the shoulder-elbow line, stepped down the arm, read as overlapping
+  plates at the first try. Take each plate's radius from the cloth's own reach about that axis in the plate's band,
+  plus clearance. A lower plate tucked under the one above sets the upper one's radius (cloth + clearance + two
+  thicknesses + 1.2 mm [mine]), or the tuck pushes it into the cloth. Their weights are in `skinning.md`, "Rigid
+  items".
+- **A ring needs something that holds it and something it carries.** Two rings lying flat on a strap, 4 mm off its
+  face with nothing on them, read in game as "floating gold clips" (Dragon Officer 1.0.0.6). Hang the ring under the
+  strap in a keeper (a riveted leather tab arched over its top wire, the wire 0.3 mm off the leather), and take off
+  any ring that carries nothing.
+- **Chain links rest on each other with a hair of slack** (0.1 mm [mine]): touching wires count as crossings. The
+  first link round a thick ring is a jump ring wide enough to hold its wire.
+- **A rigid thing that hangs ships skinned, rigid on the weights of what it hangs from.** Hang it leaned out of plumb
+  until it rests a few millimetres off the cloth (3 mm [mine]; 1.5 crossed the dress in six test poses). Where it
+  spans two differently weighted zones (a strap that follows the spine, a skirt under it that follows the pelvis) it
+  enters the cloth in deep bends however it is weighted: on the strap's weights 6 of 22 test poses, clean in the walk
+  and stride; with a share of the cloth's weights under it the chain went through its ring in 15; a blend stepping
+  down the chain crossed links in the walk [measured, `tools/check_dragon_officer_tunic_poses.py`]. Keep the first.
+  The game's cloth is not the way out: `cloth.md` §1.
+- **A filled flask reads as glass without the glass material:** opaque, roughness 0.15, deep under the cap and
+  brightest low on the bulb, on a dye channel of its own (`Custom_1`) [mine; passed in game on the Dragon Officer
+  vial]. A bulb widest at its middle reads as a bauble; widest low, as a flask.
+
+## 11. Long and fingerless gloves
+
+A fork of the Mosh Pit glove (the arm's own triangles as smooth patches, faired, 1 mm out; it moves on the arm's own
+weights), which passed in game twice (`tools/create_mosh_pit_glove.py`, `tools/create_harlequin_glove.py`).
+- The cuts are one field, the least of several planes: square to the upper arm at the top; across the four fingers
+  through the index and little knuckles, 9 mm past them; across the thumb 5 mm past its middle joint, for thumb-weighted
+  points only [mine]. Each finger then has its own opening, with the webs between.
+- A turned edge that works at any opening: move each rim point in along the skin's normal to 0.15 mm off the skin, and
+  wind the new face away from the face its edge belongs to. Where two rims meet at a sharp angle (the thumb's web) the
+  turned faces cross: leave out the few that do (5 of 351).
+- Its trim is drawn by place and its relief is in the normal map (`garment-details.md` §2).
+- On a race with its own hands (tieflings) check the glove on that body at rest too (`other-bodies.md` §1).

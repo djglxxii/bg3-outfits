@@ -125,6 +125,24 @@ Where each fact comes from:
 | The body comes through a broad collar with the arms raised | Weighted to the chest and shoulder blades, not the skin's own set | The skin's weights with shoulders and neck; test in the game's arm-raising moves (`skinning.md`, "Rigid items") | in game |
 | The body shows past a narrow brief when the character's underwear is off | `Private_Parts` left unmasked | Mask the whole lower underwear set (`close-fitting.md` §3) | in game |
 | Sandal straps look like loose pieces lying on the foot | Straps off the skin, and no strap from the sole to the ankle strap | Press them 1 mm in and tie them to the sole (`footwear.md` §3) | in game |
+| Straps look "disconnected" from the garment, more so zoomed in | The strap is its own strip stopping short of the edge, or lying on the cloth over the edge and piping | Grow it out of the edge piping: cut to it, level with it, on its weights (`modelling.md`, "Straps on a surface") | in game |
+| A pendant stays put while the choker turns, "as if glued to the chest" | It was weighted to the body it rests on | The weights of what it hangs from (`skinning.md`, "Rigid items") | in game |
+| "Disconnected gold strands" where trims meet inside a panel | Each line is a raised strip that stops short of the next; strips shift as the body stretches | Paint lines that lie in the surface, in one frame (`texturing.md` §2) | in game |
+| A painted line "isn't quite connecting" at a shape's corner | A painted shadow falls on the line's start, or the line is centred on the corner's point | Shadows off the line's colour; start on the edging's middle line (`texturing.md` §2) | in game |
+| Lines "just terminate" on the seat | Seams and edge piping stopped where the edge gets thin | Paint them on to where they are hidden (`texturing.md` §2) | in game |
+| A raised band's highlight ends on a slant | Relief built into mesh too coarse to carry it | Flat mesh, relief in the normal map (`garment-details.md` §2) | in game |
+| Rings or clips on a strap read as floating | They lie on the strap with a gap and carry nothing | Hang each under the strap in a keeper and give it a load, or take it off (`accessories.md` §10) | in game |
+| A hanging flask or charm warps as it swings | It is on the game's cloth: drawn vertices follow particles one by one | Ship it skinned, rigid on what it hangs from (`cloth.md` §1) | in game |
+| A short skirt parts between the legs in a crouch, like shorts | Each half follows its own thigh to the centre line | Share the middle between both legs, narrowly (`skinning.md`, "Short skinned skirts") | in game |
+| Legs come through a skinned skirt's bottom in the run | The middle is shared between the legs too far out | Narrow the shared middle (13 cm to 5 cm) | in game |
+| A vertical ridge or step in a garment cut from a game mesh | The source mesh's own step | Read the source's surface first; relax it (`modelling.md`, "Start from a garment the game already wears") | in game |
+| A dip in a skirt's side between waist and hip | Rings follow the body level by level | Profile each column as the hull from the waist (`modelling.md`) | review |
+| A pink or skin-coloured dot on the chest | A skin point through taut cloth | A clearance pass over the front of the chest only (`modelling.md`) | in game |
+| Painted borders broken or uneven where two sides meet | Two paintings of one border | Draw borders from the mesh; keep paint for free-form work (`painted-textures.md` §5) | in game |
+| A stray gold dot or mark beside painted work | A speck of paint, or another piece's paint in a keep-zone | Speck filter before drawing; group in space; narrow the zone (`painted-textures.md` §5) | in game |
+| Flat gold discs or a ghost ring where hardware used to be | The paint-overs were made with the piece there | Clear the paint round a moved or removed piece (`painted-textures.md` §5) | render |
+| A booted foot looks lifted or tipped in the idle | The boot is rigid on the shin and the idle bends the ankle | By design for a tall shaft; say so at the plan (`footwear.md` §1) | in game |
+| The pack leaves one piece's islands piled up (millions of overlapping cells) | An imported mesh's UV loops are not selected | UV select sync before the pack (`uv-layout.md`) | measured |
 
 ## Divine and the builder
 

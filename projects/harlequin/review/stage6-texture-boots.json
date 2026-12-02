@@ -1,0 +1,194 @@
+{
+ "item": "boots",
+ "size": 4096,
+ "texels": 9250607,
+ "fill": 0.551,
+ "clear_block": [
+  3872,
+  3936
+ ],
+ "cast": 0.12,
+ "swatches": {
+  "satin": {
+   "file": "reference/game/harlequin/refpack/out/swatch-satin.png",
+   "tile_mm": 150.0
+  },
+  "gold": {
+   "file": "reference/game/harlequin/refpack/out/swatch-gold.png",
+   "tile_mm": 150.0
+  }
+ },
+ "pattern": null,
+ "badge": null,
+ "pendant": null,
+ "colours": {
+  "Cloth_Primary": [
+   0.1489,
+   0.0161,
+   0.3978
+  ],
+  "Cloth_Secondary": [
+   0.0238,
+   0.0238,
+   0.031
+  ],
+  "Leather_Primary": [
+   0.8973,
+   0.4812,
+   0.0709
+  ],
+  "Metal_Primary": [
+   0.9725,
+   0.6348,
+   0.1756
+  ]
+ },
+ "solved": {
+  "Cloth_Primary": {
+   "sets": "purple",
+   "target_linear": [
+    0.0613,
+    0.0066,
+    0.1638
+   ],
+   "mean_tone": 0.419,
+   "texels": 2483511,
+   "over_1": false
+  },
+  "Cloth_Secondary": {
+   "sets": "black",
+   "target_linear": [
+    0.01,
+    0.01,
+    0.013
+   ],
+   "mean_tone": 0.419,
+   "texels": 2776324,
+   "over_1": false
+  },
+  "Leather_Primary": {
+   "sets": "goldleath",
+   "target_linear": [
+    0.4243,
+    0.2276,
+    0.0335
+   ],
+   "mean_tone": 0.491,
+   "texels": 3930352,
+   "over_1": false
+  },
+  "Metal_Primary": {
+   "sets": "goldmetal",
+   "target_linear": [
+    0.72,
+    0.47,
+    0.13
+   ],
+   "mean_tone": 0.769,
+   "texels": 60420,
+   "over_1": false
+  }
+ },
+ "tone_over_1_share": {
+  "black": 0.0,
+  "goldleath": 0.02,
+  "goldmetal": 0.0,
+  "patent": 0.0358,
+  "purple": 0.0,
+  "rubber": 0.0
+ },
+ "height_steps": 0,
+ "materials": {
+  "black": {
+   "texels": 2483513,
+   "tone": [
+    0.215,
+    0.404,
+    0.553
+   ],
+   "rough": [
+    0.465,
+    0.526,
+    0.6
+   ],
+   "tilt_deg": 1.24,
+   "tilt_p99": 3.2
+  },
+  "goldleath": {
+   "texels": 628680,
+   "tone": [
+    0.286,
+    0.451,
+    0.851
+   ],
+   "rough": [
+    0.271,
+    0.348,
+    0.393
+   ],
+   "tilt_deg": 2.78,
+   "tilt_p99": 8.2
+  },
+  "goldmetal": {
+   "texels": 60420,
+   "tone": [
+    0.434,
+    0.808,
+    0.832
+   ],
+   "rough": [
+    0.28,
+    0.284,
+    0.629
+   ],
+   "tilt_deg": 5.18,
+   "tilt_p99": 24.8
+  },
+  "patent": {
+   "texels": 3301672,
+   "tone": [
+    0.239,
+    0.472,
+    0.936
+   ],
+   "rough": [
+    0.15,
+    0.203,
+    0.288
+   ],
+   "tilt_deg": 0.58,
+   "tilt_p99": 1.8
+  },
+  "purple": {
+   "texels": 2483511,
+   "tone": [
+    0.215,
+    0.404,
+    0.553
+   ],
+   "rough": [
+    0.465,
+    0.526,
+    0.6
+   ],
+   "tilt_deg": 1.22,
+   "tilt_p99": 3.2
+  },
+  "rubber": {
+   "texels": 292811,
+   "tone": [
+    0.179,
+    0.397,
+    0.41
+   ],
+   "rough": [
+    0.748,
+    0.787,
+    0.891
+   ],
+   "tilt_deg": 0.45,
+   "tilt_p99": 1.1
+  }
+ },
+ "seconds": 44
+}

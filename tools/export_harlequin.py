@@ -27,11 +27,21 @@ BODY = "HUM_F"
 
 # item: (project slug, its collections, [(mesh name's ending, pieces in export order), ...])
 ITEMS = {
-    "motley": ("harlequin-motley", ("HQ_Motley",), [("Body", ["HQ_Motley", "HQ_Band", "HQ_Piping", "HQ_Straps", "HQ_Hardware", "HQ_Choker"])]),
+    "motley": ("harlequin-motley", ("HQ_Motley",), [("Body", ["HQ_Motley", "HQ_Piping", "HQ_Straps", "HQ_Hardware", "HQ_Choker"])]),
+    # the heels and stockings (tools/create_harlequin_boots.py, skin_harlequin_boots.py, texture_harlequin_boots.py); the
+    # reshaped leg (HQ_Leg_Form) is a form only and is not exported
+    # the glove (tools/create_harlequin_glove.py, skin_harlequin_glove.py, texture_harlequin_glove.py)
+    "glove": ("harlequin-glove", ("HQ_GloveItem",), [("Body", ["HQ_Glove"])]),
+    "boots": ("harlequin-boots", ("HQ_BootsItem",), [("Body", ["HQ_BootUpper", "HQ_BootSole", "HQ_BootStrap", "HQ_BootBuckle", "HQ_BootZip", "HQ_Stocking"])]),
 }
 if ONLY not in (None, *ITEMS):
     raise SystemExit(f"--item {ONLY}: items: {', '.join(ITEMS)}")
 
 for key, (slug, collections, meshes) in ITEMS.items():
     if ONLY in (None, key):
+        if key == "boots":                                       # the form leaves the item's collection for this session (never saved)
+            import bpy
+            form = bpy.data.objects.get("HQ_Leg_Form")
+            if form is not None and form.name in bpy.data.collections["HQ_BootsItem"].objects:
+                bpy.data.collections["HQ_BootsItem"].objects.unlink(form)
         xl.export_item(ROOT / "projects" / slug, collections, meshes, body=BODY, material="HQ_Export")
