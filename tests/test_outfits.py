@@ -450,6 +450,25 @@ class OutfitTests(unittest.TestCase):
         required = required_bundle_paths(bundle, data)
         self.assertIn(f'Public/Pair/RootTemplates/{load_manifest(second)["template_uuid"]}.lsf', required)
 
+    def test_bundle_refuses_an_item_both_in_a_container_and_loose_in_the_chest(self):
+        bundle, first, second, data = self.bundle_fixture()
+        handles = new_manifest("bag", "Bag")
+        bag = {"delivery": "container", "name": "Pair Bag", "description": "Coat and shoes.",
+               "template_uuid": "1df494fd-e3e5-5c1c-9cb5-6bfa5c1a5b90", "display_handle": handles["display_handle"],
+               "description_handle": handles["description_handle"], "items": ["ARM_AshCourtCoat", "ARM_Shoes"]}
+        (first / "loot.json").write_text(json.dumps(bag))
+        write_generated(first, self.manifest, DEP)
+        with self.assertRaisesRegex(ValueError, "ARM_Shoes would be in the chest twice"):
+            assemble(bundle, data, DEP)      # the shoes' project has no loot.json: loose in the chest by default
+        (second / "loot.json").write_text('{"delivery":"none"}')
+        write_generated(second, load_manifest(second), DEP)
+        src = assemble(bundle, data, DEP)
+        treasure = (src / "Public/Pair/Stats/Generated/TreasureTable.txt").read_text()
+        chest = treasure.split('new treasuretable "TT_')[0]
+        self.assertEqual(treasure.count('new treasuretable "TUT_Chest_Potions"'), 1)
+        self.assertIn('"I_OBJ_', chest)
+        self.assertNotIn('"I_ARM_', chest)
+
     def test_bundle_rewrites_asset_paths_without_resource_id_changes(self):
         bundle, first, second, data = self.bundle_fixture()
         source = first / "src/Public/AshCourtCoat"

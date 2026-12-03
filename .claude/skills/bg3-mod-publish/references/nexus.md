@@ -37,6 +37,10 @@ Thumbnail plus a header banner of **1300 x 372 px**, art kept generic (`docs/win
 Nexus Mods"). Strip metadata from both.
 
 ## Traps
+- Tags are not in the API (`EditModRequest` has only `summary` and `description`). Edit them in the browser at
+  `/games/baldursgate3/mods/<id>/edit/general`: type in the Tags combobox, Enter adds, Save. Tested 2026-12-03 on 25968.
+  The list is fixed (Patch 8 Compatible, Release Version Compatible, Body Type 1-4, race tags; no clothing,
+  transmog or Script Extender tag). Nexus moderation sets the AI tags; the user can't remove them.
 - Nexus descriptions are BBCode, not Markdown (`##`, backticks and `**` show raw). Convert before pushing; a
   Markdown page was found live on 23291 and fixed 2026-12-03.
 - A new Nexus file may be held by their moderation checks; say so instead of promising it is live.

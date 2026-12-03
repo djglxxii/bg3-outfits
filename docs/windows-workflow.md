@@ -154,7 +154,10 @@ In a bundle the bag belongs to one member project and the others say
 and writes an empty `TreasureTable.txt`, so nothing reaches the game: read the
 built table before deploying, set the tested item's loot to `"direct"` for the
 test, and put it back when the bag's item rejoins (Mosh Pit boots-only test,
-2026-11-28). The builder doesn't refuse such a bundle yet.
+2026-11-28). The builder doesn't refuse such a bundle yet. It does refuse the
+opposite: a member the bag holds whose own project has no `loot.json` would land
+in the chest twice, in the bag and loose, as Pop Princess's Modest Tee and Skirt
+did in 1.0.0.21 (`chest_twice` in `bg3outfits/bundle.py`).
 Companion dependencies use `Folder`, `Name`, `UUID` and `Version64`; deployment
 checks that they are enabled at the required version. The split pair this was
 built for (Neon) has been discarded, and every outfit since ships as a bundle.

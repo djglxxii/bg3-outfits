@@ -447,6 +447,21 @@ def _finish_src(project: Path, m: dict, src: Path, dep: dict, dependencies, loca
     write(src / f"Localization/English/{module}.xml", localization)
 
 
+def chest_twice(paths: list[Path]) -> list[str]:
+    """Items a member's container holds that their own project also drops loose in the chest. A project without
+    loot.json delivers itself straight into the chest; Pop Princess 1.0.0.21 shipped its Modest Tee and Skirt that
+    way, in the backpack and loose beside it."""
+    from .loot import settings as loot_settings
+    loose, bagged = set(), set()
+    for member in paths:
+        loot = loot_settings(member)
+        if loot["delivery"] == "direct":
+            loose.add("ARM_" + load(member)["module"])
+        elif loot["delivery"] == "container":
+            bagged.update(loot["items"])
+    return sorted(loose & bagged)
+
+
 def assemble(project: Path, m: dict, dep: dict) -> Path:
     """Merge converted member sources, preserving resource/item IDs and rewriting paths."""
     from .loot import settings as loot_settings
@@ -463,6 +478,10 @@ def assemble(project: Path, m: dict, dep: dict) -> Path:
     dependencies = {}
     paths = members(project)
     member_ids = {load(p)["uuid"] for p in paths}
+    twice = chest_twice(paths)
+    if twice:
+        raise ValueError(f"{', '.join(twice)} would be in the chest twice, in a member's container and loose: "
+                         'give its project a loot.json of {"delivery": "none"}')
     for member in paths:
         item = load(member)
         old = item["module"]

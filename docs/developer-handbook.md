@@ -57,6 +57,17 @@ links to them:
 
 ## Entries
 
+### 2026-12-03 · Builder · A bundle member without loot.json lands loose in the chest (Pop Princess 1.0.0.21)
+The user saw an extra skirt in the tutorial chest, outside the backpack. `pop-princess-covered` (the Modest Tee and
+Skirt) had no `loot.json`, so it took the default delivery, straight into `TUT_Chest_Potions`, while the backpack
+held it too. Every member that a container holds needs `{"delivery": "none"}`. The bundle build now refuses an item
+that is both in a member's container and loose (`chest_twice` in `bg3outfits/bundle.py`, test
+`test_bundle_refuses_an_item_both_in_a_container_and_loose_in_the_chest`). Fixed in 1.0.0.22. To check an installed
+pak, extract `Public/<module>/Stats/Generated/TreasureTable.txt`: only the bag should be under `TUT_Chest_Potions`.
+- Evidence: the 1.0.0.21 pak's treasure table had a second `TUT_Chest_Potions` with `I_ARM_PopPrincessCovered`
+  [measured]; the other installed outfit paks and the Outfit Pack had only their bags.
+- Status: open
+
 ### 2026-12-03 · Other bodies · Body Type 3 for a garment with hardware and skin pieces (Dragon Officer 1.0.0.18)
 How it was carried, in order (`tools/refit_dragon_officer.py`, docstring has each option's reason):
 - Hardware made of several objects (a ring through a riveted keeper, a vial on the ring) crossed itself after the rigid
