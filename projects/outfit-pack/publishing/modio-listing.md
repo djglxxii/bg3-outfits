@@ -1,6 +1,6 @@
 # djgLXXII Outfit Pack: mod.io listing
 
-**Draft, 2026-12-01. Not published.** Written from `docs/modio-listing-template.md`, without its flavour paragraph:
+**Draft, 2026-12-01; cut to released outfits 2026-12-03. Not published.** Written from `docs/modio-listing-template.md`, without its flavour paragraph:
 the user asked for a no-nonsense summary of what the wardrobe contains, with no cute text. The public text was written
 with the human-prose skill.
 
@@ -41,19 +41,19 @@ word.
 
 ## Short summary
 
-Every djgLXXII outfit in one mod: Derethee, Aerobics Instructor, Y2K Street, Sock Hop, Mosh Pit, Hello Owlie, Mulhorandi Priestess, Harlequin and Dragon Officer. A wardrobe in the Tutorial Chest holds each outfit in its own bag.
+Every djgLXXII outfit in one mod: Derethee, Aerobics Instructor, Y2K Street, Sock Hop, Mosh Pit, Hello Owlie and Dragon Officer. A wardrobe in the Tutorial Chest holds each outfit in its own bag.
 
-(228 characters; mod.io allows 250.)
+(195 characters; mod.io allows 250.)
 
 ## Full description
 
 ### What it is
 
-All of my outfits in one mod, for anyone who'd rather not add each one separately. You get 30 camp items across nine outfits. They're the same items as in the separate outfit mods, and new outfits are added here as they come out.
+All of my outfits in one mod, for anyone who'd rather not add each one separately. You get 21 camp items across seven outfits. They're the same items as in the separate outfit mods. A new outfit joins the pack once it's out on its own, and when an outfit gets an update, the pack gets it too.
 
 ### What's in the wardrobe
 
-Look in the **Tutorial Chest** for the **djgLXXII Wardrobe**. Inside are nine bags, one per outfit:
+Look in the **Tutorial Chest** for the **djgLXXII Wardrobe**. Inside are seven bags, one per outfit:
 
 - **Derethee Bag** (Derethee Outfit): the **Derethee Corset Ensemble** (camp clothes: satin corset, studded denim vest and shorts, thigh-high stockings), **Derethee Lace-Up Boots** (camp shoes) and **Derethee's Red Boots** (camp shoes).
 - **Aerobics Instructor Bag** (Aerobics Instructor Outfit): the **Aerobics Leotard** (camp clothes), **High-Tops and Leg Warmers** (camp shoes), and three underwear-slot accessories: **Headband and Wristbands**, **Terry Headband** and **Terry Wristbands**.
@@ -61,8 +61,6 @@ Look in the **Tutorial Chest** for the **djgLXXII Wardrobe**. Inside are nine ba
 - **Sock Hop Poodle Purse** (Sock Hop Outfit): the **Sock Hop Dress** (camp clothes: off-shoulder top, scarf and poodle skirt) and **Sock Hop Mary Janes** (camp shoes, with socks).
 - **Mosh Pit Milk Crate** (Mosh Pit Outfit): the **Mosh Pit Crop Top and Cutoffs** (camp clothes), **Mosh Pit Wraps and Glove** (underwear slot) and **Mosh Pit Buckle Boots** (camp shoes).
 - **Hello Owlie Gift Bag** (Hello Owlie Outfit): **Hello Owlie Top and Shorts** and **Hello Owlie Top, Shorts and Jacket** (both camp clothes) and **Hello Owlie Boots** (camp shoes).
-- **Mulhorandi Priestess Casket** (Mulhorandi Priestess Outfit): **Mulhorandi Priestess Regalia** and **Mulhorandi Priestess Wrap** (both camp clothes), **Mulhorandi Priestess Jewels**, **Mulhorandi Priestess Crown** and **Mulhorandi Priestess Crown and Jewels** (underwear slot), and **Mulhorandi Priestess Sandals** (camp shoes).
-- **Harlequin Pouch** (Harlequin Outfit): the **Harlequin Motley** (camp clothes), **Harlequin Heels and Stockings** (camp shoes) and **Harlequin Glove** (underwear slot).
 - **Dragon Officer Kit Bag** (Dragon Officer Outfit): the **Dragon Officer Tunic** (camp clothes) and **Dragon Officer Boots** (camp shoes).
 
 ### Good to know
@@ -92,17 +90,25 @@ None. The djgLXXII Outfit Pack uses Larian's own mod system and nothing else: **
 ## Images
 
 - **Mod Manager card:** `Mods/<Folder>/mod_publish_logo.png`, packed into the pak, and the Toolkit's
-  `Projects/<Folder>/thumbnail.png`. Both are `projects/outfit-pack/art/modio/OutfitPack-1920x1080.png` (the trunk
-  scene, `tools/compose_pack_cover.py`; approved 2026-12-01).
+  `Projects/<Folder>/thumbnail.png`. Both are `projects/outfit-pack/art/modio/OutfitPack-1920x1080.png`: a Faerûn
+  costume shop front with the Hello Owlie and Dragon Officer outfits on mannequins in its windows, tagline "Every
+  outfit under one roof." (`art/promo/cover-shop-painting.png`, prompt
+  `reference/game/outfit-pack/refpack/prompts/thumb-shop.txt`, lettered by `tools/compose_pack_cover.py --y=0`;
+  the user's pick and tagline, 2026-12-03). It replaced the trunk scene (the user: "boring"), kept in
+  `review/cover-trunk-1920x1080.png`.
 - **mod.io page logo:** uploaded on the website and stored there. Upload the same image.
-- **Nexus header:** `projects/outfit-pack/art/nexus/OutfitPack-banner-1300x372.png` (approved 2026-12-01).
-- **Gallery:** none planned. The art stays generic, so no picture shows one outfit as the pack's.
+- **Nexus header:** `projects/outfit-pack/art/nexus/OutfitPack-banner-1300x372.png`, matching the cover (2026-12-03):
+  the cover painting's shop front, its pixels unchanged, on the right, and a dim street to its left painted to extend
+  it (prompt `refpack/prompts/banner-shop.txt`, masked edit), saved as `art/promo/banner-shop-painting.png` and
+  lettered by `tools/compose_pack_cover.py --width=1300 --height=372 --y=0 --title_width=0.39`. The trunk banner is
+  kept in `review/banner-trunk-1300x372.png`. mod.io has no banner for a mod: its page shows the logo (the cover).
+- **Gallery:** none planned.
 
 ## First release note
 
 For the file's changelog on mod.io:
 
-> First release. Nine outfits, 30 camp items: Derethee, Aerobics Instructor, Y2K Street, Sock Hop, Mosh Pit, Hello Owlie, Mulhorandi Priestess, Harlequin and Dragon Officer, in the djgLXXII Wardrobe in the Tutorial Chest. All fit Body Type 1; the Mosh Pit and Dragon Officer outfits also fit Body Type 3.
+> First release. Seven outfits, 21 camp items: Derethee, Aerobics Instructor, Y2K Street, Sock Hop, Mosh Pit, Hello Owlie and Dragon Officer, in the djgLXXII Wardrobe in the Tutorial Chest. All fit Body Type 1; the Mosh Pit and Dragon Officer outfits also fit Body Type 3.
 
 ## Release record
 
@@ -113,17 +119,25 @@ For the file's changelog on mod.io:
 Publish Local 1.0.0.12 (with Mosh Pit's Body Type 3, the same items as Mosh Pit 1.0.0.17) was audited on 2026-12-01
 (`docs/validation.md`, "Mosh Pit Outfit on Body Type 3"). Not published live.
 
+From 1.0.0.19 (2026-12-03) the pack holds released outfits only (the user: pack updates follow each release).
+Mulhorandi Priestess and Harlequin left it until they are released. From 1.0.0.20 each outfit comes from its
+released pak, as recorded in `collection.json` `released`: Derethee 1.0.0.31, Aerobics Instructor 1.0.0.29,
+Y2K Street 1.0.0.23, Sock Hop 1.0.0.36, Mosh Pit 1.0.0.18, Hello Owlie 1.0.0.25 and Dragon Officer 1.0.0.22 (its
+Publish Local; re-record the live build after it goes out).
+
 ## Review questions
 
 1. **Bodies.** Every outfit in the pack is fitted for Body Type 1; Mosh Pit also for Body Type 3 since pack 1.0.0.9
    (2026-12-01), and the pack is released together with Mosh Pit's update (the user: "I will always update both
    together"). Dragon Officer also fits Body Type 3 since pack 1.0.0.18 (passed in game 2026-12-03). The Body Type tag
-   stays Body Type 1 alone, the user's call when eight of the nine fitted only that (now seven; not asked again). Derethee's other fits (Body Type 3, gnome,
+   stays Body Type 1 alone, the user's call when eight of the nine fitted only that (five of the seven since 2026-12-03; not asked again). Derethee's other fits (Body Type 3, gnome,
    halfling, dwarf, half-orc) were an experiment and never released; `collection.json` `bodies` keeps them out
    of the pack (the user, 2026-12-01). The race tags are the five races Body Type 1 covers.
-2. **Derethee.** The pack's Derethee matches its released mod.io version's bodies (Body Type 1).
+2. **Derethee.** From pack 1.0.0.20 every outfit comes from its released pak, so the pack's Derethee is the live
+   1.0.0.31 (Body Type 1, Uncommon items, its original tooltips), at the user's word (2026-12-03: "the currently
+   released version of Derethee").
 3. **Textures line.** The materials named are the union of the single listings' credit lines (Aerobics, Y2K, Sock Hop).
-   Derethee, Mosh Pit, Hello Owlie, Mulhorandi, Harlequin and Dragon Officer credit no scans.
+   Derethee, Mosh Pit, Hello Owlie and Dragon Officer credit no scans.
 4. **Wording.** Mine. No flavour paragraph, at the user's word (2026-12-01: "a no nonsense summary of what the wardrobe
    contains. don't bother with any cute text"). The "use one or the other" line is the one caveat, as the decision to
    share item identities makes it glaring.

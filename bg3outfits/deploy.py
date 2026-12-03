@@ -106,7 +106,8 @@ def deploy(project: Path) -> Path:
     original = profile.read_bytes()
     document = ET.fromstring(original)
     retired = []
-    if is_bundle(project):
+    from .bundle import is_collection
+    if is_bundle(project) and not is_collection(project):     # a collection's outfits keep their own mods
         from .bundle import members
         for member in members(project):
             old = load(member)

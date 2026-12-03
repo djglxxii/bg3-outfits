@@ -2,14 +2,16 @@
 
   python tools/compose_pack_cover.py --painting=<png> --out=<png> --title="djgLXXII Outfit Pack"
       --tagline="Every outfit. One wardrobe." [--width=1920 --height=1080] [--y=0.055] [--small=<png>]
+      [--title_width=0.42]
 
-The pack must not show any one outfit (the user, 2026-12-01), so it has no character and no item panels: the painting
-is a generic scene (the steamer-trunk wardrobe). The frame's border, corner scrollwork, title filigree and the rule under
+It has no character and no item panels: the painting is one scene. The first was a generic steamer-trunk wardrobe
+(2026-12-01); since 2026-12-03 it is a costume shop front with two released outfits on mannequins in its windows (the
+user found the trunk "boring"). The frame's border, corner scrollwork, title filigree and the rule under
 the tagline are Derethee's cover's own pixels (projects/dorothy/art/modio/, the house standard), laid over the painting
 as light where they are bright. The title and tagline are set in Palatino Linotype, as tools/compose_thumbnail.py sets
 them, so they are spelled as written. `--y` is where the crop of the painting starts, as a fraction of its scaled
 height. With --width/--height other than 1920 x 1080 (the Nexus banner, 1300 x 372) the frame is left out and the title
-is set on the left. Sizes and colours without a source are [mine].
+is set on the left, at most --title_width of the width (default 0.42). Sizes and colours without a source are [mine].
 """
 import sys
 from pathlib import Path
@@ -134,7 +136,7 @@ else:
     canvas = Image.fromarray(np.clip(img, 0, 255).astype(np.uint8)).convert("RGBA")
     left = round(W * 0.045)
     size = round(H * 0.25)
-    while ImageFont.truetype(FONT_B, size).getlength(title) > W * 0.42:
+    while ImageFont.truetype(FONT_B, size).getlength(title) > W * float(OPT.get("title_width", 0.42)):
         size -= 1
     tf, gf = ImageFont.truetype(FONT_B, size), ImageFont.truetype(FONT_R, round(size * 0.36))
     t = lettering(title, tf, gold_ramp, bevel=True)

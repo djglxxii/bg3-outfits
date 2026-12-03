@@ -16,10 +16,10 @@ from .icons import (icon_cells, icon_files, gui_metadata, icon_source, container
                     CONTAINER_FOLDER)
 from .logo import logo_source, NAME as LOGO_NAME
 from .imagemeta import clean_bytes
-from .model import load, SLUG, FOLDER, version64, RACES
+from .model import load, SLUG, FOLDER, version64
 from .generate import metadata, installed_dependency
-from .tools import config
-from .xmlio import write
+from .tools import config, divine, package_paths
+from .xmlio import write, attributes
 
 TREASURE_TABLE = "TUT_Chest_Potions"     # where the collection's container goes (model.py's default)
 SUMMARY_LIMIT = 250     # characters in mod.io's summary, which the description repeats (docs/windows-workflow.md)
@@ -27,7 +27,8 @@ SUMMARY_LIMIT = 250     # characters in mod.io's summary, which the description 
 
 MANIFESTS = ("bundle.json", "collection.json")
 RELEASE_VERSION = re.compile(r"\d+\.\d+\.\d+\.\d+")
-FINGERPRINT = re.compile(r"[0-9a-f]{64}")
+SHA256 = re.compile(r"[0-9a-f]{64}")
+RELEASES = "releases"        # a collection's copies of its outfits' released paks (git-ignored, as every pak)
 CONTAINER_FIELDS = {"name", "description", "template_uuid", "display_handle", "description_handle"}
 
 
@@ -84,30 +85,24 @@ def load_bundle(project: Path) -> dict:
 
 
 def load_collection(project: Path) -> dict:
-    """A collection: every listed outfit bundle in one module, their bags inside one container of its own.
+    """A collection: every listed outfit in one module, their bags inside one container of its own.
 
-    The members keep their item, template and bag identities, so an item from the collection is the same item
-    as the one from the outfit's own mod (the user, 2026-11-29: "Same items")."""
+    Each outfit comes from its released pak, as players have it (the user, 2026-12-03: the pack holds released
+    outfits only, and the currently released version of each). The outfits keep their item, template and bag
+    identities, so an item from the collection is the same item as the one from the outfit's own mod (the user,
+    2026-11-29: "Same items")."""
     from .loot import HANDLE, COLOUR
     if (project / "bundle.json").is_file():
         raise ValueError("A project has one bundle.json or one collection.json")
     data = json.loads((project / "collection.json").read_text(encoding="utf-8-sig"))
-    fields = {"module", "name", "author", "description", "uuid", "version", "bundles", "container"}
-    if not isinstance(data, dict) or not fields <= set(data) <= fields | {"bodies", "released"}:
-        raise ValueError("collection.json needs module, name, author, description, uuid, version, bundles "
-                         "and container")
+    fields = {"module", "name", "author", "description", "uuid", "version", "bundles", "container", "released"}
+    if not isinstance(data, dict) or set(data) != fields:
+        raise ValueError("collection.json needs module, name, author, description, uuid, version, bundles, "
+                         "container and released")
     _check_module(data)
     names = _slugs(data["bundles"], "Collection bundles")
     if len(set(names)) != len(names) or project.name in names:
         raise ValueError("Duplicate or recursive collection bundles")
-    projects = []
-    for name in names:
-        member = project.parent / name
-        if not (member / "bundle.json").is_file() or is_collection(member):
-            raise ValueError(f"Collection member {name} is not an outfit bundle")
-        projects += load_bundle(member)["projects"]
-    if len(set(projects)) != len(projects):
-        raise ValueError("Two collection bundles share an item project")
     container = data["container"]
     if not isinstance(container, dict) or not CONTAINER_FIELDS <= set(container) <= CONTAINER_FIELDS | {"icon_frame"}:
         raise ValueError("The collection container needs " + ", ".join(sorted(CONTAINER_FIELDS))
@@ -124,63 +119,67 @@ def load_collection(project: Path) -> dict:
     container["template_uuid"] = str(uuid.UUID(container["template_uuid"]))
     if container["template_uuid"] == data["uuid"]:
         raise ValueError("The collection container needs its own template UUID")
-    # Bodies the collection builds for a member, where it ships fewer than the member's own mod (the user,
-    # 2026-12-01: the pack carries Derethee for Body Type 1 only; its other fits were an experiment, never released).
-    bodies = data.setdefault("bodies", {})
-    if not isinstance(bodies, dict):
-        raise ValueError("Collection bodies map member projects to body lists")
-    for name, listed in bodies.items():
-        if name not in projects:
-            raise ValueError(f"Collection bodies name {name!r}, which is not a member project")
-        if not isinstance(listed, list) or not listed or any(b not in RACES for b in listed) or len(set(listed)) != len(listed):
-            raise ValueError(f"Collection bodies for {name} must be a list of distinct body codes")
-    # Each outfit as released (the user, 2026-12-03: the pack holds released outfits only and follows each release).
-    released = data.get("released")
+    released = data["released"]
     if not isinstance(released, dict) or set(released) != set(names):
         raise ValueError("collection.json needs a released record for each bundle, and none for others: "
                          "run `python outfit.py pack-release <collection> <bundle> <version>`")
     for name, record in released.items():
-        if (not isinstance(record, dict) or set(record) != {"version", "fingerprint"}
+        if (not isinstance(record, dict) or set(record) != {"version", "pak", "sha256"}
                 or not isinstance(record["version"], str) or not RELEASE_VERSION.fullmatch(record["version"])
-                or not isinstance(record["fingerprint"], str) or not FINGERPRINT.fullmatch(record["fingerprint"])):
-            raise ValueError(f"The released record for {name} needs a version (1.0.0.23) and a fingerprint")
-    data["projects"] = projects
+                or not isinstance(record["sha256"], str) or not SHA256.fullmatch(record["sha256"])
+                or record["pak"] != f"{RELEASES}/{name}-{record['version']}.pak"):
+            raise ValueError(f"The released record for {name} needs its version (1.0.0.23), its pak "
+                             f"({RELEASES}/{name}-<version>.pak) and the pak's sha256")
     data["treasure_table"] = TREASURE_TABLE
     return data
 
 
-def release_fingerprint(bundle: Path) -> str:
-    """What a collection takes from an outfit: its item projects' sources. The bundle's own version, name, text
-    and promo art are left out, as the collection uses none of them; a version raised after a publish changes
-    nothing here."""
-    from .build import source_hash
-    digest = hashlib.sha256()
-    for member in members(bundle):
-        digest.update(member.name.encode("utf-8") + bytes(1) + bytes.fromhex(source_hash(member)))
-    return digest.hexdigest()
+def release_meta(pak: Path) -> tuple[str, str, int]:
+    """A released pak's module folder, UUID and Version64, read from its own meta.lsx."""
+    folders = {p.split("/")[1] for p in package_paths(pak) if p.startswith("Mods/") and p.endswith("/meta.lsx")}
+    if len(folders) != 1:
+        raise ValueError(f"{pak.name} is not a single-module pak")
+    folder = folders.pop()
+    with tempfile.TemporaryDirectory(prefix="outfits-meta-") as temporary:
+        meta = Path(temporary) / "meta.lsx"
+        divine("-a", "extract-single-file", "-s", pak.resolve(), "-d", meta.resolve(), "-f", f"Mods/{folder}/meta.lsx")
+        info = ET.parse(meta).find(".//node[@id='ModuleInfo']")
+    values = attributes(info) if info is not None else {}
+    if "UUID" not in values or "Version64" not in values:
+        raise ValueError(f"{pak.name} has no module UUID or version")
+    return folder, values["UUID"].lower(), int(values["Version64"])
 
 
-def unreleased_changes(project: Path, m: dict) -> list[str]:
-    """The collection's outfits whose sources changed since their recorded release."""
-    return [name for name in m["bundles"]
-            if release_fingerprint(project.parent / name) != m["released"][name]["fingerprint"]]
-
-
-def record_release(project: Path, bundle: str, version: str) -> dict:
-    """Record `bundle` as released at `version` in the collection, adding it if new; returns the record."""
+def record_release(project: Path, bundle: str, version: str, pak: Path | None = None) -> dict:
+    """Keep `bundle`'s released pak (by default the installed one) in the collection's releases/ and record it,
+    adding the outfit if new; returns the record. The pak must be the outfit's own module at `version`."""
     if not is_collection(project):
         raise ValueError(f"{project.name} is not a collection")
     if not RELEASE_VERSION.fullmatch(version):
         raise ValueError("The version is the outfit's released build, e.g. 1.0.0.23")
     member = project.parent / bundle
-    if not (member / "bundle.json").is_file():
+    if not (member / "bundle.json").is_file() or is_collection(member):
         raise ValueError(f"{bundle} is not an outfit bundle")
+    own = load_bundle(member)
+    pak = Path(pak) if pak else Path(config()["mod_dir"]) / (own["module"] + ".pak")
+    if not pak.is_file():
+        raise ValueError(f"No released pak at {pak}")
+    folder, module_uuid, version_64 = release_meta(pak)
+    if module_uuid != own["uuid"].lower():
+        raise ValueError(f"{pak.name} is not {bundle}'s module ({own['uuid']})")
+    if version_64 != version64([int(n) for n in version.split(".")]):
+        raise ValueError(f"{pak.name} is not version {version}")
+    relative = f"{RELEASES}/{bundle}-{version}.pak"
+    target = project / relative
+    digest = hashlib.sha256(pak.read_bytes()).hexdigest()
+    if target.is_file() and hashlib.sha256(target.read_bytes()).hexdigest() != digest:
+        raise ValueError(f"{relative} already holds a different pak")
     path = project / "collection.json"
     original = path.read_text(encoding="utf-8-sig")
     data = json.loads(original)
     if bundle not in data["bundles"]:
         data["bundles"].append(bundle)
-    record = {"version": version, "fingerprint": release_fingerprint(member)}
+    record = {"version": version, "pak": relative, "sha256": digest}
     data.setdefault("released", {})[bundle] = record
     path.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     try:
@@ -188,7 +187,117 @@ def record_release(project: Path, bundle: str, version: str) -> dict:
     except ValueError:
         path.write_text(original, encoding="utf-8")
         raise
+    if not target.is_file():
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(pak, target)
     return record
+
+
+def release_paks(project: Path, m: dict) -> dict[str, Path]:
+    """Each outfit's recorded pak, checked against its recorded sha256."""
+    paks = {}
+    for name in m["bundles"]:
+        record = m["released"][name]
+        pak = project / record["pak"]
+        if not pak.is_file():
+            raise ValueError(f"{record['pak']} is missing: run `python outfit.py pack-release {project.name} {name} "
+                             f"{record['version']}` with that release's pak")
+        if hashlib.sha256(pak.read_bytes()).hexdigest() != record["sha256"]:
+            raise ValueError(f"{record['pak']} is not the pak recorded for {name}")
+        paks[name] = pak
+    return paks
+
+
+def open_release(pak: Path, scratch: Path) -> tuple[Path, str]:
+    """Extract a released pak with its resources as LSX, as a build stages them; returns the root and module folder."""
+    root = scratch / pak.stem
+    divine("-a", "extract-package", "-s", pak.resolve(), "-d", root.resolve())
+    if any(root.rglob("*.lsf")):
+        divine("-a", "convert-resources", "-s", root.resolve(), "-d", root.resolve(), "-i", "lsf", "-o", "lsx")
+        for path in root.rglob("*.lsf"):
+            path.unlink()
+    return root, released_folder(root)
+
+
+def released_folder(root: Path) -> str:
+    folders = [p.parent.name for p in (root / "Mods").glob("*/meta.lsx")]
+    if len(folders) != 1:
+        raise ValueError(f"{root.name} is not a single-module release")
+    return folders[0]
+
+
+def merge_release(root: Path, folder: str, module: str, src: Path) -> tuple[list[str], dict[str, str], ET.Element]:
+    """Move one released outfit into the collection's src: its files under the collection's own folders, with
+    every Public/<its folder>/ path renamed. Returns what it delivered to the chest, its stats fragments by file
+    and treasure tables (the chest's own table left out), and its localization."""
+    public = src / "Public" / module
+    stats: dict[str, str] = {}
+    treasure = ""
+    delivered: list[str] = []
+    for path in sorted(root.rglob("*")):
+        if not path.is_file():
+            continue
+        relative = path.relative_to(root)
+        parts = relative.parts
+        if parts[:2] == ("Mods", folder):
+            rest = parts[2:]
+            if rest[0] == "GUI" and rest[-1] not in ("metadata.lsx", "metadata.lsf"):
+                target = src / "Mods" / module / Path(*rest)
+            elif rest in (("meta.lsx",), (LOGO_NAME,), ("GUI", "metadata.lsx"), ("GUI", "metadata.lsf"),
+                          ("Localization", "English", "english.xml")):
+                continue      # the collection writes its own; the text is merged below
+            else:
+                raise ValueError(f"Unexpected file in the {folder} release: {relative.as_posix()}")
+        elif parts[:1] == ("Localization",):
+            continue          # the top-level LOCA, which repeats english.xml
+        elif parts[:2] == ("Public", folder):
+            rest = parts[2:]
+            if rest[:3] == ("Stats", "Generated", "Data"):
+                stats[rest[3]] = path.read_text(encoding="utf-8")
+                continue
+            if rest == ("Stats", "Generated", "TreasureTable.txt"):
+                for table in re.split(r'(?=^new treasuretable ")', path.read_text(encoding="utf-8"), flags=re.M):
+                    name = re.match(r'new treasuretable "([^"]+)"', table)
+                    if not name:
+                        continue
+                    if name[1] == TREASURE_TABLE:
+                        delivered += re.findall(r'^object category "I_([^"]+)"', table, flags=re.M)
+                    else:
+                        treasure += table.rstrip() + "\n\n"
+                continue
+            if rest[0] == "Content" and len(rest) == 3 and rest[1].startswith("[PAK]_"):
+                target = src / content_dir(module) / rest[2]       # the outfit's banks join the collection's
+            else:
+                target = public / Path(*rest)
+        else:
+            raise ValueError(f"Unexpected file in the {folder} release: {relative.as_posix()}")
+        if target.exists():
+            raise ValueError(f"Collection path collision: {target}")
+        if path.suffix == ".lsx":
+            tree = ET.parse(path)
+            for attribute in tree.iter("attribute"):
+                value = attribute.get("value", "")
+                if value.startswith(f"Public/{folder}/"):
+                    attribute.set("value", f"Public/{module}/" + value[len(f"Public/{folder}/"):])
+                if folder in attribute.get("value", ""):
+                    raise ValueError(f"{relative.as_posix()} names {folder} outside a Public path")
+            write(target, tree.getroot())
+        else:
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(path, target)
+    if not delivered:
+        raise ValueError(f"The {folder} release puts nothing in the {TREASURE_TABLE}")
+    text = ET.parse(root / f"Mods/{folder}/Localization/English/english.xml").getroot()
+    return delivered, {"stats": stats, "treasure": treasure}, text
+
+
+def release_dependencies(root: Path, folder: str, dep: dict) -> None:
+    """A released outfit may depend on the game's own module only; the collection declares that itself."""
+    meta = ET.parse(root / f"Mods/{folder}/meta.lsx")
+    for node in meta.iter("node"):
+        if node.get("id") == "ModuleShortDesc":
+            if attributes(node).get("UUID", "").lower() != dep["UUID"].lower():
+                raise ValueError(f"The {folder} release depends on another mod, which a collection can't carry yet")
 
 
 def collection_icon(project: Path, m: dict) -> list[tuple[str, Path]]:
@@ -199,32 +308,63 @@ def collection_icon(project: Path, m: dict) -> list[tuple[str, Path]]:
     return [(container_icon_name(m), source)] if source else []
 
 
-def wardrobe(project: Path, m: dict) -> dict:
-    """The collection's container as loot.json would give it, holding each member's bag (or loose item)."""
-    from .loot import settings as loot_settings, bag_entry
-    items = []
-    for member in members(project):
-        item, loot = load(member), loot_settings(member)
-        if loot["delivery"] == "container":
-            items.append(bag_entry(item))
-        elif loot["delivery"] == "direct":
-            items.append("ARM_" + item["module"])
+def wardrobe(m: dict, items: list[str]) -> dict:
+    """The collection's container as loot.json would give it, holding what each release put in the chest."""
     if not items:
-        raise ValueError("No collection bundle delivers anything")
+        raise ValueError("No collection release delivers anything")
     container = {k: v for k, v in m["container"].items() if k != "icon_frame"}
     return dict(container, delivery="container", items=items, dependencies=[])
 
 
-def collection_treasure(project: Path, m: dict, loot: dict) -> str:
-    """The chest gets the collection's container; it holds the bags, and each bag still holds its pieces.
-    The members' own chest entries are left out, so nothing lands loose in the chest."""
-    from .loot import settings as loot_settings, treasure_tables, bag_contents
-    text = treasure_tables(m, loot)
-    for member in members(project):
-        item, member_loot = load(member), loot_settings(member)
-        if member_loot["delivery"] == "container":
-            text += "\n" + bag_contents(item, member_loot)
-    return text
+def assemble_collection(project: Path, m: dict, dep: dict, releases: dict[str, tuple[Path, str]]) -> Path:
+    """The collection's src: every release moved in, then its own container in the chest holding their bags.
+    Nothing of a release lands loose in the chest."""
+    from .loot import container_template, container_stats, treasure_tables
+    src = _fresh_src(project)
+    module = m["module"]
+    public = src / "Public" / module
+    public.mkdir(parents=True)
+    localization = ET.Element("contentList")
+    handles: set[str] = set()
+    stats: dict[str, list[str]] = {}
+    items: list[str] = []
+    tables = ""
+    for name in m["bundles"]:
+        root, folder = releases[name]
+        release_dependencies(root, folder, dep)
+        delivered, parts, text = merge_release(root, folder, module, src)
+        items += delivered
+        tables += parts["treasure"]
+        for file, fragment in parts["stats"].items():
+            stats.setdefault(file, []).append(fragment)
+        for content in text:
+            if content.get("contentuid") in handles:
+                raise ValueError("Duplicate localization handle in collection")
+            handles.add(content.get("contentuid"))
+            localization.append(content)
+    loot = wardrobe(m, items)
+    target = public / f'RootTemplates/{loot["template_uuid"]}.lsx'
+    if target.exists():
+        raise ValueError("The collection container's template UUID is already a release's")
+    cells = collection_icon(project, m)
+    if cells:
+        with tempfile.TemporaryDirectory(prefix="build-", dir=project) as temporary:
+            build_icon(project, m, src, Path(temporary), cells, m["container"].get("icon_frame"))
+    write(target, container_template(m, loot, cells[0][0] if cells else None))
+    stats.setdefault("Object.txt", []).append(container_stats(m, loot))
+    for field, handle in (("name", "display_handle"), ("description", "description_handle")):
+        if loot[handle] in handles:
+            raise ValueError("Duplicate localization handle in collection")
+        handles.add(loot[handle])
+        ET.SubElement(localization, "content", contentuid=loot[handle], version="1").text = loot[field]
+    for file, fragments in stats.items():
+        target = public / "Stats/Generated/Data" / file
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text("\n".join(fragments), encoding="utf-8")
+    (public / "Stats/Generated/TreasureTable.txt").write_text(treasure_tables(m, loot) + "\n" + tables,
+                                                              encoding="utf-8")
+    _finish_src(project, m, src, dep, [], localization)
+    return src
 
 
 def bundle_warnings(m: dict) -> list[str]:
@@ -237,6 +377,9 @@ def bundle_warnings(m: dict) -> list[str]:
 
 
 def members(project: Path) -> list[Path]:
+    """A bundle's item projects. A collection has none of its own: it holds released paks."""
+    if is_collection(project):
+        raise ValueError("A collection holds released outfits, not item projects")
     data = load_bundle(project)
     paths = [(project.parent / name).resolve() for name in data["projects"]]
     if any(p.parent != project.parent.resolve() for p in paths):
@@ -254,6 +397,19 @@ def required_bundle_paths(project: Path, m: dict) -> set[str]:
     paths = {f"Mods/{module}/meta.lsx", f"Mods/{module}/Localization/English/english.xml",
              f"Localization/English/{module}.loca", f"Public/{module}/Stats/Generated/Data/Armor.txt",
              f"Public/{module}/Stats/Generated/TreasureTable.txt"}
+    if is_collection(project):
+        # Each release's templates, now under the collection's folder, and the collection's own container.
+        for pak in release_paks(project, m).values():
+            for path in package_paths(pak):
+                parts = path.split("/")
+                if parts[0] == "Public" and parts[2:3] == ["RootTemplates"]:
+                    paths.add(f"Public/{module}/" + "/".join(parts[2:]))
+        paths.add(f'Public/{module}/RootTemplates/{m["container"]["template_uuid"]}.lsf')
+        paths.add(f"Public/{module}/Stats/Generated/Data/Object.txt")
+        names = [name for name, _ in collection_icon(project, m)]
+        if names:
+            paths |= icon_files(m, names=names)
+        return paths
     for member in members(project):
         item = load(member)
         paths.add(f'Public/{module}/RootTemplates/{item["template_uuid"]}.lsf')
@@ -264,18 +420,10 @@ def required_bundle_paths(project: Path, m: dict) -> set[str]:
         cells = icon_cells(member, item)
         if cells:
             paths |= icon_files(item, bundle=module, names=[name for name, _ in cells])
-    if is_collection(project):
-        paths.add(f'Public/{module}/RootTemplates/{m["container"]["template_uuid"]}.lsf')
-        paths.add(f"Public/{module}/Stats/Generated/Data/Object.txt")
-        names = [name for name, _ in collection_icon(project, m)]
-        if names:
-            paths |= icon_files(m, names=names)
     return paths
 
 
-def assemble(project: Path, m: dict, dep: dict) -> Path:
-    """Merge converted member sources, preserving resource/item IDs and rewriting paths."""
-    from .loot import settings as loot_settings
+def _fresh_src(project: Path) -> Path:
     src = project / "src"
     if src.exists():
         if src.resolve() != src or src.is_symlink() or src.is_junction() or not (src / ".outfits-generated").is_file():
@@ -283,6 +431,28 @@ def assemble(project: Path, m: dict, dep: dict) -> Path:
         shutil.rmtree(src)
     src.mkdir(parents=True)
     (src / ".outfits-generated").write_text("Generated bundle; edit bundle.json or collection.json and member sources.\n")
+    return src
+
+
+def _finish_src(project: Path, m: dict, src: Path, dep: dict, dependencies, localization: ET.Element) -> None:
+    """The bundle's icon index, metadata, publish logo and localization, written once for all its members."""
+    module = m["module"]
+    if (src / "Mods" / module / "GUI").is_dir():
+        write(src / "Mods" / module / "GUI/metadata.lsx", gui_metadata(src / "Mods" / module / "GUI"))
+    write(src / f"Mods/{module}/meta.lsx", metadata(m, dep, dependencies))
+    logo = logo_source(project)     # the bundle's own; member logos stay with their members
+    if logo:
+        (src / f"Mods/{module}/{LOGO_NAME}").write_bytes(clean_bytes(logo))     # without the art's metadata
+    write(src / f"Mods/{module}/Localization/English/english.xml", localization)
+    write(src / f"Localization/English/{module}.xml", localization)
+
+
+def assemble(project: Path, m: dict, dep: dict) -> Path:
+    """Merge converted member sources, preserving resource/item IDs and rewriting paths."""
+    from .loot import settings as loot_settings
+    if is_collection(project):
+        raise ValueError("A collection is assembled from its releases (assemble_collection)")
+    src = _fresh_src(project)
     module = m["module"]
     public = src / "Public" / module
     public.mkdir(parents=True)
@@ -354,37 +524,12 @@ def assemble(project: Path, m: dict, dep: dict) -> Path:
         for dependency in loot_settings(member)["dependencies"]:
             if dependency["UUID"] not in member_ids:
                 dependencies[dependency["UUID"]] = dependency
-    if is_collection(project):
-        from .loot import container_template, container_stats
-        loot = wardrobe(project, m)
-        target = public / f'RootTemplates/{loot["template_uuid"]}.lsx'
-        if target.exists():
-            raise ValueError("The collection container's template UUID is already a member's")
-        cells = collection_icon(project, m)
-        if cells:
-            with tempfile.TemporaryDirectory(prefix="build-", dir=project) as temporary:
-                build_icon(project, m, src, Path(temporary), cells, m["container"].get("icon_frame"))
-        write(target, container_template(m, loot, cells[0][0] if cells else None))
-        stats.setdefault("Object.txt", []).append(container_stats(m, loot))
-        for field, handle in (("name", "display_handle"), ("description", "description_handle")):
-            if loot[handle] in handles:
-                raise ValueError("Duplicate localization handle in bundle")
-            handles.add(loot[handle])
-            ET.SubElement(localization, "content", contentuid=loot[handle], version="1").text = loot[field]
-        treasures = [collection_treasure(project, m, loot)]
     for name, fragments in stats.items():
         target = public / "Stats/Generated/Data" / name
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text("\n".join(fragments), encoding="utf-8")
     (public / "Stats/Generated/TreasureTable.txt").write_text("\n".join(treasures), encoding="utf-8")
-    if (src / "Mods" / module / "GUI").is_dir():
-        write(src / "Mods" / module / "GUI/metadata.lsx", gui_metadata(src / "Mods" / module / "GUI"))
-    write(src / f"Mods/{module}/meta.lsx", metadata(m, dep, dependencies.values()))
-    logo = logo_source(project)     # the bundle's own; member logos stay with their members
-    if logo:
-        (src / f"Mods/{module}/{LOGO_NAME}").write_bytes(clean_bytes(logo))     # without the art's metadata
-    write(src / f"Mods/{module}/Localization/English/english.xml", localization)
-    write(src / f"Localization/English/{module}.xml", localization)
+    _finish_src(project, m, src, dep, dependencies.values(), localization)
     return src
 
 
@@ -393,18 +538,19 @@ def build_bundle(project: Path, *, source_only=False, settings=None) -> Path:
     m = load_bundle(project)
     for warning in bundle_warnings(m):
         print(f"Warning: {warning}", file=sys.stderr)
-    if is_collection(project):
-        changed = unreleased_changes(project, m)
-        if changed:
-            raise ValueError(", ".join(changed) + " changed since the release recorded in collection.json. The pack "
-                             "carries released outfits only: release the change, then run `python outfit.py "
-                             "pack-release <collection> <bundle> <version>`, or put the outfit's source back")
     settings = settings or config()
     dep = installed_dependency(settings)
-    for member in members(project):
-        build(member, source_only=True, settings=settings, bodies=m.get("bodies", {}).get(member.name))
-    src = assemble(project, m, dep)
-    if source_only:
-        return src
     with tempfile.TemporaryDirectory(prefix="build-", dir=project) as temporary:
-        return pack_sources(project, m, src, Path(temporary), dep)
+        scratch = Path(temporary)
+        if is_collection(project):
+            # A collection builds nothing from its outfits' sources: it takes each one's released pak.
+            releases = {name: open_release(pak, scratch / "releases")
+                        for name, pak in release_paks(project, m).items()}
+            src = assemble_collection(project, m, dep, releases)
+        else:
+            for member in members(project):
+                build(member, source_only=True, settings=settings)
+            src = assemble(project, m, dep)
+        if source_only:
+            return src
+        return pack_sources(project, m, src, scratch / "pack", dep)

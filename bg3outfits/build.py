@@ -47,9 +47,12 @@ def verify_pak(pak: Path, m: dict, *, project: Path | None = None) -> set[str]:
 
 def source_hash(project: Path) -> str:
     if is_bundle(project):
-        from .bundle import members
-        digest = hashlib.sha256(manifest_file(project).read_bytes())
-        for member in members(project):
+        from .bundle import members, is_collection
+        manifest = manifest_file(project)
+        digest = hashlib.sha256(manifest.read_bytes())
+        # A collection's outfits are released paks, pinned by their sha256 in collection.json; a bundle's are
+        # item projects, hashed here.
+        for member in [] if is_collection(project) else members(project):
             digest.update(member.name.encode("utf-8"))
             digest.update(bytes.fromhex(source_hash(member)))
         # The bundle's own art is its publish logo (and a collection's container icon); other art (promo drafts) never reaches the pak.
@@ -70,16 +73,7 @@ def source_hash(project: Path) -> str:
     return digest.hexdigest()
 
 
-def only_bodies(m: dict, found: dict[str, Path], bodies: list[str]) -> tuple[dict, dict[str, Path]]:
-    """The manifest and meshes cut down to `bodies`, as a collection asks for a member (collection.json "bodies").
-    Every listed body must be one the item is fitted for; the other bodies then wear the parent's visuals."""
-    missing = [b for b in bodies if b not in found or b not in m["bodies"]]
-    if missing:
-        raise ValueError(f"{m['module']} has no fitted mesh for " + ", ".join(missing))
-    return dict(m, bodies=[b for b in m["bodies"] if b in bodies]), {b: p for b, p in found.items() if b in bodies}
-
-
-def build(project: Path, *, source_only=False, settings: dict | None = None, bodies: list[str] | None = None) -> Path:
+def build(project: Path, *, source_only=False, settings: dict | None = None) -> Path:
     project = project.resolve()
     if is_bundle(project):
         from .bundle import build_bundle
@@ -88,8 +82,6 @@ def build(project: Path, *, source_only=False, settings: dict | None = None, bod
     settings = settings or config()
     dep = installed_dependency(settings)
     found = meshes(project, m)
-    if bodies:
-        m, found = only_bodies(m, found, bodies)
     visuals = {body: asset_uuid(m, "visual:" + body) for body in [*found, *skin_twins(project, found)]}
     src = write_generated(project, m, dep, visuals)
     # LSLib excludes files if any ancestor directory starts with a dot.

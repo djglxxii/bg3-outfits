@@ -168,32 +168,37 @@ are removed, and asset paths are rewritten to the combined module. Deploying thi
 bundle backs up and retires its members' separate paks and companion enablements.
 Use a bundle for a multi-item outfit. The split deployment above is historical.
 
-A collection mod gathers whole outfits: a project-root `collection.json` with `module`, `name`, `author`,
-`description`, `uuid`, `version`, a `bundles` list of sibling outfit bundle slugs, and a `container`
-(`name`, `description`, `template_uuid`, `display_handle`, `description_handle`).
-`python outfit.py build outfit-pack` builds every member item and merges them as a bundle does. The
-Tutorial Chest gets only the collection's container. That container holds each outfit's bag, or a loose item
-where an outfit delivers one directly, and each bag still holds its pieces. Members keep their stats names,
-template UUIDs, bag templates and localization handles, so an item from the collection is the same item as the
-one from the outfit's own mod (user's decision, 2026-11-29). A project has a `bundle.json` or a
-`collection.json`, never both. Two bundles can't share an item project, and a collection can't list another
-collection. The container takes the one PNG in the collection's `art/container-icon/` as its icon, framed
-in `container.icon_frame` (a `#RRGGBB`); without one it keeps the vanilla backpack's. Its model is always the
-backpack's. An optional `bodies` map (`{"dorothy-outfit": ["HUM_F"]}`) builds a member for those bodies only,
-when the collection should ship fewer fits than the outfit's own projects hold (the Outfit Pack carries
-Derethee for Body Type 1 only, as it was released). Other bodies then wear the parent's visuals. A Toolkit
-sync never deletes, so after narrowing a member's bodies, move the `EXTRA` files the sync lists out of the
-workspace before Publish Local; the same goes for an outfit taken out of `bundles`.
+A collection mod gathers whole outfits as players have them: a project-root `collection.json` with `module`,
+`name`, `author`, `description`, `uuid`, `version`, a `bundles` list of sibling outfit bundle slugs, a
+`container` (`name`, `description`, `template_uuid`, `display_handle`, `description_handle`) and a
+`released` map. A project has a `bundle.json` or a `collection.json`, never both, and a collection can't list
+another collection.
 
-A collection carries released outfits only, and it follows each release (the user, 2026-12-03). Its
-`released` map holds one record per bundle: the outfit's released build (`"1.0.0.23"`) and a fingerprint of
-its item projects' sources. The bundle's own version, text and promo art are not part of it, so raising a
-version after a publish changes nothing. The build refuses while any outfit's sources differ from its record,
-so an outfit's test builds and unreleased work never reach the pack. After an outfit goes live (a new one or
-an update), run `python outfit.py pack-release outfit-pack <bundle> <live version>`, which adds a new outfit to
-`bundles` too. Then raise the collection's version, build, sync its Toolkit project, Publish Local and audit.
-While the pack is enabled in a test profile, its copy of an outfit's items overrides that outfit's test
-builds, so turn the pack off while testing an outfit it holds.
+A collection holds released outfits only, each at its current release, and it follows each release (the
+user, 2026-12-03). So it builds nothing from the outfits' sources: each `released` record names the outfit's
+live build (`"version": "1.0.0.31"`), its pak kept in the collection's `releases/` and that pak's sha256.
+`python outfit.py build outfit-pack` extracts each pak, converts its resources to LSX, moves its files under the
+collection's own folder (renaming every `Public/<its folder>/` path, its banks into the collection's
+`[PAK]_` folder) and merges its stats, bag tables, icons and text. Work on an outfit after its release never
+reaches the pack and never blocks its build. The released paks are git-ignored like every pak; keep backups of
+them (the copies under each outfit's `dist/deployment-backups/` are the fallback).
+
+The Tutorial Chest gets only the collection's container. It holds what each release put in the chest (its bag,
+or a loose item), and each bag still holds its pieces. The items keep their stats names, template UUIDs, bag
+templates and localization handles, so an item from the collection is the same item as the one from the
+outfit's own mod (user's decision, 2026-11-29). Two releases carrying the same file stop the build. The
+container takes the one PNG in the collection's `art/container-icon/` as its icon, framed in
+`container.icon_frame` (a `#RRGGBB`); without one it keeps the vanilla backpack's. Its model is always the
+backpack's.
+
+After an outfit goes live (a new one or an update), run `python outfit.py pack-release outfit-pack <bundle>
+<live version>`. It takes the pak installed in the game's Mods folder (or `--pak <file>`), checks it is that
+outfit's module at that version, copies it to `releases/` and records it, adding a new outfit to `bundles`.
+Then raise the collection's version, build, sync its Toolkit project, Publish Local and audit. A Toolkit sync
+never deletes, so after an outfit leaves `bundles`, or a release ships fewer files than the last, move the
+`EXTRA` files the sync lists out of the workspace before Publish Local. While the pack is enabled in a test
+profile, its copy of an outfit's items overrides that outfit's test builds, so turn the pack off while testing
+an outfit it holds.
 
 To rename a mod, change `module` (the pak, `Mods/` and `Public/` folder name) and
 `name`, and keep `uuid`. Deploy finds the profile entry with the same UUID under

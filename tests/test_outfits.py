@@ -5,6 +5,7 @@ import hashlib
 import io
 import itertools
 import json
+import shutil
 import struct
 import tempfile
 import unittest
@@ -21,7 +22,7 @@ from bg3outfits.assets import (meshes, texture_source, content_dir, alpha_covera
 from bg3outfits.build import required_paths, verify_pak, source_hash
 from bg3outfits.deploy import enable_profile, disable_profile, renamed_paks
 from bg3outfits.bundle import (load_bundle, members, assemble, required_bundle_paths, bundle_warnings, build_bundle,
-                               SUMMARY_LIMIT, release_fingerprint, unreleased_changes, record_release)
+                               SUMMARY_LIMIT, record_release, release_paks, assemble_collection)
 from bg3outfits.generate import (write_generated, root_template, race_entries, localization, metadata, stats,
                                  gustav_dependency)
 from bg3outfits.model import (new_manifest, validate, version64, create_project, load as load_manifest, RACES, SLOTS,
@@ -705,7 +706,8 @@ class OutfitTests(unittest.TestCase):
             members(bundle)
 
     def collection_fixture(self):
-        """Two outfit bundles (coat + shoes in a bag; a loose hat) gathered by a collection."""
+        """Two released outfits (coat + shoes in a bag; a loose hat) gathered by a collection. Each release is the
+        outfit's assembled src, as an extracted pak with its resources converted to LSX would be."""
         bundle, first, second, _ = self.bundle_fixture()
         handles = new_manifest("bag", "Bag")
         bag = {"delivery": "container", "name": "Pair Bag", "description": "Coat and shoes.",
@@ -730,74 +732,50 @@ class OutfitTests(unittest.TestCase):
                 "container": {"name": "Wardrobe", "description": "Every outfit bag.",
                               "template_uuid": str(uuid.uuid4()), "display_handle": box["display_handle"],
                               "description_handle": box["description_handle"]},
-                "released": {name: {"version": "1.0.0.1", "fingerprint": release_fingerprint(self.root / name)}
+                "released": {name: {"version": "1.0.0.1", "pak": f"releases/{name}-1.0.0.1.pak", "sha256": "0" * 64}
                              for name in ("pair", "solo")}}
         (collection / "collection.json").write_text(json.dumps(data))
         return collection, data, first, hat
 
-    def test_collection_takes_outfits_only_as_released(self):
-        collection, data, first, hat = self.collection_fixture()
-        released = data["released"]
-        for bad in ({"pair": released["pair"]}, dict(released, extra=released["pair"]),
-                    dict(released, pair={"version": "1.0", "fingerprint": released["pair"]["fingerprint"]}),
-                    dict(released, pair={"version": "1.0.0.1", "fingerprint": "abc"})):
-            (collection / "collection.json").write_text(json.dumps(dict(data, released=bad)))
-            with self.subTest(released=bad), self.assertRaises(ValueError):
-                load_bundle(collection)
-        (collection / "collection.json").write_text(json.dumps(data))
-        # A version raised after a publish, and the outfit's own promo art, are not changes the pack carries.
-        pair = self.root / "pair"
-        bundle = json.loads((pair / "bundle.json").read_text())
-        (pair / "bundle.json").write_text(json.dumps(dict(bundle, version=[1, 0, 0, 9])))
-        (pair / "art/promo").mkdir(parents=True)
-        (pair / "art/promo/cover.png").write_bytes(b"promo")
-        self.assertEqual(unreleased_changes(collection, load_bundle(collection)), [])
-        # An edited item is: the collection refuses to build until that outfit's release is recorded.
-        (first / "art/source/edit.blend").write_bytes(b"edit")
-        self.assertEqual(unreleased_changes(collection, load_bundle(collection)), ["pair"])
-        with self.assertRaisesRegex(ValueError, "pair changed since the release"):
-            build_bundle(collection, source_only=True)
-        record_release(collection, "pair", "1.0.0.2")
-        m = load_bundle(collection)
-        self.assertEqual((m["released"]["pair"]["version"], unreleased_changes(collection, m)), ("1.0.0.2", []))
+    def releases(self, *names):
+        """Each named outfit's release as the collection reads it: (root, module folder)."""
+        found = {}
+        for name in names:
+            bundle = self.root / name
+            m = load_bundle(bundle)
+            src = assemble(bundle, m, DEP)
+            root = self.root / "build-releases" / name
+            shutil.copytree(src, root, ignore=shutil.ignore_patterns(".outfits-generated"))
+            found[name] = (root, m["module"])
+        return found
 
-    def test_pack_release_adds_a_new_outfit_and_refuses_bad_input(self):
-        collection, data, _, _ = self.collection_fixture()
-        create_project(self.root / "cape", new_manifest("cape", "Cape"))
-        extra = self.root / "extra"
-        extra.mkdir()
-        (extra / "bundle.json").write_text(json.dumps(dict(load_bundle(self.root / "pair"), module="Extra",
-                                                           projects=["cape"], uuid=str(uuid.uuid4()))))
-        record_release(collection, "extra", "1.0.0.4")
-        m = load_bundle(collection)
-        self.assertEqual(m["bundles"], ["pair", "solo", "extra"])
-        self.assertEqual(m["released"]["extra"]["fingerprint"], release_fingerprint(extra))
-        before = (collection / "collection.json").read_text()
-        for bundle, version in (("extra", "next"), ("cape", "1.0.0.5"), ("missing", "1.0.0.5")):
-            with self.subTest(bundle=bundle), self.assertRaises(ValueError):
-                record_release(collection, bundle, version)
-        with self.assertRaisesRegex(ValueError, "not a collection"):
-            record_release(self.root / "pair", "extra", "1.0.0.5")
-        # A record the collection then rejects (an item project shared with another outfit) leaves the file as it was.
-        twin = self.root / "twin"
-        twin.mkdir()
-        (twin / "bundle.json").write_text(json.dumps(dict(load_bundle(self.root / "pair"), module="Twin",
-                                                          projects=["shoes"], uuid=str(uuid.uuid4()))))
-        with self.assertRaisesRegex(ValueError, "share"):
-            record_release(collection, "twin", "1.0.0.1")
-        self.assertEqual((collection / "collection.json").read_text(), before)
-
-    def test_collection_puts_each_outfit_bag_in_one_container_and_keeps_identities(self):
+    def test_collection_puts_each_released_outfit_bag_in_one_container_and_keeps_identities(self):
         collection, data, first, hat = self.collection_fixture()
         m = load_bundle(collection)
-        self.assertEqual(m["projects"], ["coat", "shoes", "hat"])
-        src = assemble(collection, m, DEP)
+        releases = self.releases("pair", "solo")
+        # A mesh and the bank naming it, as a release with its own meshes carries them.
+        pair = releases["pair"][0] / "Public/Pair"
+        (pair / "Assets/AshCourtCoat").mkdir(parents=True)
+        (pair / "Assets/AshCourtCoat/HUM_F_Coat.GR2").write_bytes(b"mesh")
+        bank = pair / "Content/[PAK]_Pair/AshCourtCoat_Visuals.lsx"
+        bank.parent.mkdir(parents=True)
+        bank.write_text('<save><node id="Resource"><attribute id="SourceFile" type="LSString" '
+                        'value="Public/Pair/Assets/AshCourtCoat/HUM_F_Coat.GR2" /></node></save>')
+        src = assemble_collection(collection, m, DEP, releases)
         public = src / "Public/Everything"
+        self.assertEqual((public / "Assets/AshCourtCoat/HUM_F_Coat.GR2").read_bytes(), b"mesh")
         self.assertEqual(len(list(src.glob("Mods/*/meta.lsx"))), 1)
+        self.assertEqual({p.name for p in (src / "Public").iterdir()}, {"Everything"})
         # The items and the outfit bag keep their own template UUIDs; the wardrobe has its own.
         for key in (load_manifest(first)["template_uuid"], load_manifest(hat)["template_uuid"],
                     "1df494fd-e3e5-5c1c-9cb5-6bfa5c1a5b90", data["container"]["template_uuid"]):
             self.assertTrue((public / f"RootTemplates/{key}.lsx").is_file(), key)
+        # Every resource path names the collection's folder, and each release's banks join its [PAK]_ folder.
+        text = "".join(p.read_text(encoding="utf-8") for p in src.rglob("*.lsx"))
+        self.assertNotIn("Public/Pair/", text)
+        self.assertNotIn("Public/Solo/", text)
+        self.assertIn("Public/Everything/Assets/AshCourtCoat/", text)
+        self.assertTrue((src / content_dir("Everything") / "AshCourtCoat_Visuals.lsx").is_file())
         wardrobe = attributes(ET.parse(public / f'RootTemplates/{data["container"]["template_uuid"]}.lsx')
                               .find(".//node[@id='GameObjects']"))
         self.assertEqual(wardrobe["Stats"], "OBJ_Everything_CampwearBag")
@@ -819,44 +797,111 @@ class OutfitTests(unittest.TestCase):
         loc = {n.get("contentuid"): n.text for n in ET.parse(src / "Mods/Everything/Localization/English/english.xml").getroot()}
         self.assertEqual(loc[data["container"]["display_handle"]], "Wardrobe")
         self.assertEqual(loc[load_manifest(first)["display_handle"]], load_manifest(first)["name"])
-        required = required_bundle_paths(collection, m)
-        self.assertIn(f'Public/Everything/RootTemplates/{data["container"]["template_uuid"]}.lsf', required)
-        self.assertIn("Public/Everything/Stats/Generated/Data/Object.txt", required)
+        with self.assertRaisesRegex(ValueError, "from its releases"):
+            assemble(collection, m, DEP)
 
-    def test_collection_rejects_items_listed_twice_non_bundles_and_two_manifests(self):
+    def test_collection_takes_the_release_not_the_outfits_current_source(self):
+        collection, data, first, _ = self.collection_fixture()
+        releases = self.releases("pair", "solo")
+        # Work after the release (a renamed coat) stays out of the collection until its next release.
+        (first / "outfit.json").write_text(json.dumps(dict(load_manifest(first), name="Renamed Coat")))
+        src = assemble_collection(collection, load_bundle(collection), DEP, releases)
+        loc = {n.get("contentuid"): n.text for n in ET.parse(src / "Mods/Everything/Localization/English/english.xml").getroot()}
+        self.assertEqual(loc[load_manifest(first)["display_handle"]], self.manifest["name"])
+        # Its hash follows its manifest (where each release's pak is pinned) and its own art, not the outfits.
+        before = source_hash(collection)
+        (first / "art/source/edit.blend").write_bytes(b"edit")
+        self.assertEqual(before, source_hash(collection))
+        released = dict(data["released"], pair={"version": "1.0.0.2", "pak": "releases/pair-1.0.0.2.pak",
+                                                 "sha256": "1" * 64})
+        (collection / "collection.json").write_text(json.dumps(dict(data, released=released)))
+        self.assertNotEqual(before, source_hash(collection))
+
+    def test_collection_refuses_bad_records_shared_items_and_two_manifests(self):
         collection, data, _, _ = self.collection_fixture()
-        for bundles in (["pair", "pair"], ["pair", "hat"], ["everything"]):
+        released = data["released"]
+        for bad in ({"pair": released["pair"]}, dict(released, extra=released["pair"]),
+                    dict(released, pair=dict(released["pair"], version="1.0")),
+                    dict(released, pair=dict(released["pair"], sha256="abc")),
+                    dict(released, pair=dict(released["pair"], pak="../pair.pak")),
+                    dict(released, pair=dict(released["pair"], extra=1))):
+            (collection / "collection.json").write_text(json.dumps(dict(data, released=bad)))
+            with self.subTest(released=bad), self.assertRaises(ValueError):
+                load_bundle(collection)
+        for bundles in (["pair", "pair"], ["everything"]):
             (collection / "collection.json").write_text(json.dumps(dict(data, bundles=bundles)))
             with self.subTest(bundles=bundles), self.assertRaises(ValueError):
                 load_bundle(collection)
+        (collection / "collection.json").write_text(json.dumps(data))
+        with self.assertRaisesRegex(ValueError, "missing"):
+            release_paks(collection, load_bundle(collection))
+        (collection / "releases").mkdir()
+        for name in ("pair", "solo"):
+            (collection / f"releases/{name}-1.0.0.1.pak").write_bytes(b"not the recorded pak")
+        with self.assertRaisesRegex(ValueError, "not the pak recorded"):
+            release_paks(collection, load_bundle(collection))
+        # Two releases carrying the same item collide.
         twin = self.root / "twin"
         twin.mkdir()
         (twin / "bundle.json").write_text(json.dumps(dict(load_bundle(self.root / "pair"), module="Twin",
-                                                          projects=["shoes"])))
-        (collection / "collection.json").write_text(json.dumps(dict(data, bundles=["pair", "twin"])))
-        with self.assertRaisesRegex(ValueError, "share"):
-            load_bundle(collection)
+                                                          uuid=str(uuid.uuid4()))))
+        released = dict(released, twin=dict(released["pair"], pak="releases/twin-1.0.0.1.pak"))
+        (collection / "collection.json").write_text(json.dumps(dict(data, bundles=["pair", "twin"],
+                                                                    released={k: released[k] for k in ("pair", "twin")})))
+        with self.assertRaisesRegex(ValueError, "collision"):
+            assemble_collection(collection, load_bundle(collection), DEP, self.releases("pair", "twin"))
         (collection / "collection.json").write_text(json.dumps(data))
         (collection / "bundle.json").write_text("{}")
         with self.assertRaises(ValueError):
             load_bundle(collection)
 
+    def test_pack_release_keeps_the_released_pak_and_checks_it_is_the_outfit(self):
+        collection, data, _, _ = self.collection_fixture()
+        create_project(self.root / "cape", new_manifest("cape", "Cape"))
+        extra = self.root / "extra"
+        extra.mkdir()
+        own = dict(load_bundle(self.root / "pair"), module="Extra", projects=["cape"], uuid=str(uuid.uuid4()))
+        (extra / "bundle.json").write_text(json.dumps(own))
+        pak = self.root / "Extra.pak"
+        pak.write_bytes(b"released extra")
+        meta = ("Extra", own["uuid"], version64([1, 0, 0, 4]))
+        with patch("bg3outfits.bundle.release_meta", return_value=meta):
+            record = record_release(collection, "extra", "1.0.0.4", pak)
+            m = load_bundle(collection)
+            self.assertEqual(m["bundles"], ["pair", "solo", "extra"])
+            self.assertEqual(record, {"version": "1.0.0.4", "pak": "releases/extra-1.0.0.4.pak",
+                                      "sha256": hashlib.sha256(b"released extra").hexdigest()})
+            self.assertEqual((collection / record["pak"]).read_bytes(), b"released extra")
+            before = (collection / "collection.json").read_text()
+            for bundle, version in (("extra", "next"), ("extra", "1.0.0.5"), ("cape", "1.0.0.4"),
+                                    ("missing", "1.0.0.4")):
+                with self.subTest(bundle=bundle, version=version), self.assertRaises(ValueError):
+                    record_release(collection, bundle, version, pak)
+            pak.write_bytes(b"another build")
+            with self.assertRaisesRegex(ValueError, "different pak"):
+                record_release(collection, "extra", "1.0.0.4", pak)
+            self.assertEqual((collection / "collection.json").read_text(), before)
+        with patch("bg3outfits.bundle.release_meta", return_value=("Extra", str(uuid.uuid4()), meta[2])):
+            with self.assertRaisesRegex(ValueError, "module"):
+                record_release(collection, "extra", "1.0.0.4", pak)
+        with self.assertRaisesRegex(ValueError, "not a collection"):
+            record_release(self.root / "pair", "extra", "1.0.0.4", pak)
+
     def test_collection_container_takes_its_own_framed_icon(self):
         collection, data, _, _ = self.collection_fixture()
+        releases = self.releases("pair", "solo")
         data["container"]["icon_frame"] = "#CE84A2"
         (collection / "collection.json").write_text(json.dumps(data))
         with self.assertRaisesRegex(ValueError, "no icon"):
-            assemble(collection, load_bundle(collection), DEP)
+            assemble_collection(collection, load_bundle(collection), DEP, releases)
         before = source_hash(collection)
         icon_png(collection / "art/container-icon/Wardrobe.png")
         self.assertNotEqual(before, source_hash(collection))
         m = load_bundle(collection)
         with patch("bg3outfits.icons.write_dds", side_effect=fake_dds):
-            src = assemble(collection, m, DEP)
+            src = assemble_collection(collection, m, DEP, releases)
         name = "Item_LOOT_Everything_Bag"
-        expected = icon_files(m, names=[name])
-        self.assertLessEqual(expected, staged(src))
-        self.assertLessEqual(expected, required_bundle_paths(collection, m))
+        self.assertLessEqual(icon_files(m, names=[name]), staged(src))
         box = src / f'Public/Everything/RootTemplates/{data["container"]["template_uuid"]}.lsx'
         self.assertEqual(attributes(ET.parse(box).find(".//node[@id='GameObjects']"))["Icon"], name)
         keys = {attributes(o)["MapKey"] for o in ET.parse(src / "Mods/Everything/GUI/metadata.lsx").iter("node")
@@ -872,38 +917,12 @@ class OutfitTests(unittest.TestCase):
         data["module"] = "Everything_" + data["uuid"]
         (collection / "collection.json").write_text(json.dumps(data))
         m = load_bundle(collection)
-        src = assemble(collection, m, DEP)
+        src = assemble_collection(collection, m, DEP, self.releases("pair", "solo"))
         objects = (src / f'Public/{m["module"]}/Stats/Generated/Data/Object.txt').read_text()
         self.assertIn('new entry "OBJ_Everything_CampwearBag"', objects)
         treasure = (src / f'Public/{m["module"]}/Stats/Generated/TreasureTable.txt').read_text()
         self.assertIn('new treasuretable "TT_Everything_CampwearBag"', treasure)
         self.assertNotIn(data["uuid"], objects + treasure)
-
-    def test_collection_can_ship_fewer_bodies_of_a_member(self):
-        from bg3outfits.build import only_bodies
-        collection, data, first, _ = self.collection_fixture()
-        for bodies in ({"nobody": ["HUM_F"]}, {"coat": []}, {"coat": ["XYZ"]}, {"coat": ["HUM_F", "HUM_F"]}, ["HUM_F"]):
-            (collection / "collection.json").write_text(json.dumps(dict(data, bodies=bodies)))
-            with self.subTest(bodies=bodies), self.assertRaises(ValueError):
-                load_bundle(collection)
-        (collection / "collection.json").write_text(json.dumps(dict(data, bodies={"coat": ["HUM_F"]})))
-        self.assertEqual(load_bundle(collection)["bodies"], {"coat": ["HUM_F"]})
-        m = dict(self.manifest, bodies=["HUM_F", "HUM_FS", "GNO_F"])
-        found = {b: Path(f"{b}.glb") for b in ("HUM_F", "HUM_FS", "GNO_F")}
-        cut, kept = only_bodies(m, found, ["HUM_F"])
-        self.assertEqual((cut["bodies"], list(kept)), (["HUM_F"], ["HUM_F"]))
-        self.assertEqual(m["bodies"], ["HUM_F", "HUM_FS", "GNO_F"])          # the member's own manifest is untouched
-        with self.assertRaisesRegex(ValueError, "DWR_F"):
-            only_bodies(m, found, ["DWR_F"])
-
-    def test_collection_hash_follows_its_manifest_and_members(self):
-        collection, data, first, _ = self.collection_fixture()
-        before = source_hash(collection)
-        (collection / "collection.json").write_text(json.dumps(dict(data, version=[1, 0, 0, 2])))
-        after = source_hash(collection)
-        self.assertNotEqual(before, after)
-        (first / "art/source/edit.blend").write_bytes(b"edit")
-        self.assertNotEqual(after, source_hash(collection))
 
     def test_retiring_companion_preserves_unrelated_profile_entries(self):
         profile = ET.fromstring('<save><node id="Mods"><children><node id="ModuleShortDesc">'

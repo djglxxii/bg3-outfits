@@ -358,6 +358,17 @@ the bust; 1394-1430 mm reads as a chest print. Put the letters on another garmen
 player can recolour them. Evidence: projects/pop-princess/review/tee-print-cha20-v1.png.
 - Status: folded into the skill's references/painted-textures.md §3 (prints follow the art rule, place where the cloth is flat, lettering on another channel) (2026-12-03). The x rule was already there.
 
+### 2026-12-03 · Release · A wide banner from a 3:2 cover painting: outpaint the side, then put the original back (Outfit Pack Nexus header)
+
+A 1300×372 banner can't hold a 3:2 painting's full-length figures, and the title needs a calm side. Scale the cover's
+subject to the band's height, place it on one side of a 1536×1024 canvas, leave the rest transparent and send the
+canvas as both image and mask to the masked edit (`tools/refpack_call.py --mask`). The model repaints everything
+loosely, so paste the original pixels back over its copy. Blend on a plain solid feature (a stone pillar), not on
+the original's own edge detail: a 70 px feather there left a ghost lamp post and a doubled barrel. Then letter it with
+`compose_pack_cover.py`; `--title_width` keeps the title off the subject. The user liked it ("I like the new banner").
+Evidence: `projects/outfit-pack/publishing/modio-listing.md` (Images), prompt `refpack/prompts/banner-shop.txt`.
+Status: open.
+
 ### 2026-12-03 · Textures · Painted sneaker lacing: a marched surface grid, rows at a constant arc, old eyelets paired by row (Pop Princess high-tops, v2)
 
 The user asked for lacing closer to the source, painted, and a canvas upper. Modelled eyestays, eyelets
@@ -7775,3 +7786,28 @@ Evidence: [garter construction](../tools/create_hello_owlie_garters.py#L3).
 - 2026-12-02, Outfit Pack Publish Local 1.0.0.15 audited: only the three expected differences (550 files), logo
   identical, MD5 6c9ee012a320f98db410a560ef0fa158; profile raised (backup
   `projects/outfit-pack/dist/deployment-backups/`). Next pack build > 1.0.0.15. Not live.
+
+### 2026-12-03: the Outfit Pack carries released outfits only (Packaging)
+
+- The user: the pack had "too many outfits ... that have not yet been released"; it should follow each release on a
+  regular cadence, not ad hoc. Pack updates follow each outfit's release. Mulhorandi Priestess and Harlequin left the
+  pack (1.0.0.19); Dragon Officer stays, as it ships on 2026-12-04.
+- Trap: the pack built from each outfit's working source, so test builds and unreleased work went straight in
+  (Sock Hop's held 1.0.0.38 would have, too). Fix: `collection.json` `released` holds each outfit's released build and
+  a fingerprint of its item projects; the build refuses while an outfit differs, and `outfit.py pack-release` records a
+  release (`bg3outfits/bundle.py`, tests `test_collection_takes_outfits_only_as_released`,
+  `test_pack_release_adds_a_new_outfit_and_refuses_bad_input`; steps in `docs/windows-workflow.md`).
+- The fingerprint leaves out the bundle's own `bundle.json` (version, text) and promo art: Mosh Pit's and Hello
+  Owlie's versions were raised after their publishes, and a whole-bundle hash called them changed.
+- Checked before recording (pack 1.0.0.18 against each outfit's live pak, meshes, textures, stats, bag tables, text
+  and templates): Aerobics 1.0.0.29, Y2K 1.0.0.23, Sock Hop (1.0.0.38 installed, same items as live 1.0.0.36), Mosh
+  Pit 1.0.0.18 and Hello Owlie 1.0.0.25 identical. Derethee: meshes identical to live 1.0.0.31, but the pack's items
+  are Common with the pink frame and trimmed tooltips (later polish never sent to mod.io).
+- Same day, the user: "I want the pack to contain the currently released version of Derethee". Building from
+  source can't give that: Derethee's source is at 1.1.0.26 and the builder changed since 1.0.0.31 (Common default,
+  distance versions, framed icons). So the collection now builds from each outfit's released pak, not its source:
+  `released` records the pak (kept in `projects/outfit-pack/releases/`, git-ignored) and its sha256; the build
+  converts each pak's LSF to LSX (`divine -a convert-resources -i lsf -o lsx`), renames `Public/<its folder>/`
+  paths to the pack's and merges (`assemble_collection` in `bg3outfits/bundle.py`). The fingerprint check and the
+  `bodies` map are gone: a release carries only its own bodies. Unreleased work can no longer block a pack build.
+- Status: open

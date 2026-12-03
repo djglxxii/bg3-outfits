@@ -8,7 +8,7 @@
     1,
     0,
     0,
-    19
+    20
   ],
   "bundles": [
     "dorothy",
@@ -27,45 +27,41 @@
     "description_handle": "hed7eee93g69a3g43fcgb23cg474009e56b0e",
     "icon_frame": "#CE84A2"
   },
-  "bodies": {
-    "dorothy-outfit": [
-      "HUM_F"
-    ],
-    "dorothy-boots": [
-      "HUM_F"
-    ],
-    "dorothy-red-boots": [
-      "HUM_F"
-    ]
-  },
   "released": {
     "dorothy": {
       "version": "1.0.0.31",
-      "fingerprint": "762bee5af37387e7306ada0bd622d905e60d3ea330b7e58bd4fd634c69ab25e4"
+      "pak": "releases/dorothy-1.0.0.31.pak",
+      "sha256": "de876028b0102a53025aa485d32946668426bd964ba96fca00fa328bff203ccd"
     },
     "aerobics": {
       "version": "1.0.0.29",
-      "fingerprint": "a4161b1e744ffc0d72f3587a507ef03a2198bb49e9f19e37d2294cfffe36ee23"
+      "pak": "releases/aerobics-1.0.0.29.pak",
+      "sha256": "4a064807f1cc4010b8e160392416ab427faa5a6a7c3ed8033cdb270461eabe53"
     },
     "y2k": {
       "version": "1.0.0.23",
-      "fingerprint": "b71ea9fc4811c7ed57a77dcff33ca027fd1583eb5191e24e794193aaf90ce407"
+      "pak": "releases/y2k-1.0.0.23.pak",
+      "sha256": "bb0dfcc2cac2d008ed7f58c287c5f600006b8e2ca6842ae1e1427dd3666b38ab"
     },
     "sock-hop": {
       "version": "1.0.0.36",
-      "fingerprint": "57ffdb380ea12b99e3553bae4c97f7c2dd694fdb96d12e20ff1ad24327ecb383"
+      "pak": "releases/sock-hop-1.0.0.36.pak",
+      "sha256": "98ddd53301ea89438b530de80b23c65ea5ad08c007fb33c59a71ac7ec0b25098"
     },
     "mosh-pit": {
       "version": "1.0.0.18",
-      "fingerprint": "d148d7b6377663375f91926368a8429ac0fdcc32c2084dd7d790e11c488890a0"
+      "pak": "releases/mosh-pit-1.0.0.18.pak",
+      "sha256": "2ac7ff77b74d98b9ae66dce8e44ede692a87ec13e73b908e81b81c79d2e504dd"
     },
     "hello-owlie": {
       "version": "1.0.0.25",
-      "fingerprint": "21b211cac584d501a851824d148c0901b2b538899f1efa968f9ac69af0c06628"
+      "pak": "releases/hello-owlie-1.0.0.25.pak",
+      "sha256": "124f1d7ca2ff54fb232721ac6333b721b0667c9290e0be24bc69ec5f652c953e"
     },
     "dragon-officer": {
       "version": "1.0.0.22",
-      "fingerprint": "6cda7d69f2ed5a02b5349260a6ec342804864d9ca19603be1b8e4345724c170f"
+      "pak": "releases/dragon-officer-1.0.0.22.pak",
+      "sha256": "a9e86500151918e3ad3492ff78cd5af513b4ea0a19ba864519fc33fdf2536325"
     }
   }
 }
