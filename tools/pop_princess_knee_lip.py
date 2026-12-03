@@ -112,22 +112,46 @@ for tag in opts.get("loops", DEFAULT_LOOPS).split(","):
     step = float(opts.get("step", 0.1)) * (5 if tag == "idle" else 1)
     for t in np.arange(0, an.length, step):
         POSES[f"{tag}-{t:.2f}"] = (an, float(t))
-rows = {}
+PL = load(piece)
+
+
+def tree(P, T):
+    return BVHTree.FromPolygons([tuple(p) for p in P], [tuple(t) for t in T], all_triangles=True)
+
+
+DEEP = L["T"][(ROWS[L["T"]] > 0).all(1)]          # the lip's triangles with no corner on the piece's edge
+rows, cross, rest = {}, {}, {}
 for name, v in POSES.items():
     X = np.array([np.eye(4)] * len(BONES)) if v is None else sk.game_mats(anim_poses.world_deltas(skel, *v), BONES)
-    Vl, Vb = sk.deform(L["P"], L["W"], X), sk.deform(B["P"], B["W"], X)
-    d = depth(None, Vb, BT, Vl)
-    for r in range(1, len(info["depth_mm"]) + 1):
-        m = float(d[ROWS == r].min()) * 1000
-        k = rows.setdefault(r, dict(rest=None, least=9e9, at=None))
+    Vl, Vb, Vp = sk.deform(L["P"], L["W"], X), sk.deform(B["P"], B["W"], X), sk.deform(PL["P"], PL["W"], X)
+    tb = tree(Vb, BT)
+    for key, tr in (("lip", tree(Vl, L["T"])), ("lip_off_the_edge", tree(Vl, DEEP)), ("leg_piece", tree(Vp, PL["T"]))):
+        f = set(tr.overlap(tb))
         if name == "rest":
-            k["rest"] = [round(m, 2), round(float(d[ROWS == r].max()) * 1000, 2)]
-        if m < k["least"]:
-            j = np.flatnonzero(ROWS == r)[int(np.argmin(d[ROWS == r]))]
-            k["least"], k["at"] = round(m, 2), name
-            k["where_mm"] = [round(float(c) * 1000) for c in L["P"][j]]
-        k["poses_out"] = k.get("poses_out", 0) + int(m < 0)
-print("OUT Body Type 1, depth under the drawn thigh (mm):", rows)
+            rest[key] = f
+            continue
+        f -= rest[key]
+        c = cross.setdefault(key, dict(poses=0, most=0, at=None, loops=set()))
+        if f:
+            c["poses"] += 1
+            c["loops"].add(name.split("-")[0])
+            if len(f) > c["most"]:
+                c["most"], c["at"] = len(f), name
+            if key != "leg_piece":
+                src = L["T"] if key == "lip" else DEEP
+                for i, _ in f:
+                    q = L["P"][src[i]].mean(0)
+                    cell = ("front" if q[1] < -0.04 else "back" if q[1] > 0.0 else "side")
+                    c.setdefault("where", {})
+                    c["where"][cell] = c["where"].get(cell, 0) + 1
+    if name == "rest":
+        d = depth(None, Vb, BT, Vl)
+        for r in range(1, len(info["depth_mm"]) + 1):
+            rows[r] = [round(float(d[ROWS == r].min()) * 1000, 2), round(float(d[ROWS == r].max()) * 1000, 2)]
+for c in cross.values():
+    c["loops"] = sorted(c["loops"])
+print("OUT new crossings with the drawn body over", len(POSES) - 1, "poses:", cross)
+print("OUT Body Type 1 at rest, rows under the drawn thigh (mm):", rows)
 
 # the tiefling body at rest
 before = set(bpy.data.objects)
@@ -154,7 +178,7 @@ for i, w in enumerate(weld):
     first.setdefault(int(w), i)
 EV = np.array([TV[first[w]] for w in edge])
 EV = EV[(EV[:, 2] > 0.25) & (EV[:, 2] < 0.6)]
-pl = load(piece)
+pl = PL
 surf = BVHTree.FromPolygons([tuple(p) for p in np.vstack([pl["P"], L["P"]])],
                             [tuple(t) for t in np.vstack([pl["T"], L["T"] + len(pl["P"])])], all_triangles=True)
 gap = np.array([surf.find_nearest(Vector(p))[3] for p in EV]) * 1000
@@ -173,7 +197,7 @@ for o in [o for o in bpy.data.objects if o not in before]:
 for o in bpy.data.objects:
     for m in o.modifiers:
         m.show_viewport = True
-REPORT.write_text(json.dumps(dict(lip=info, body_type_1=rows, tiefling=tif_report, poses=len(POSES) - 1), indent=1) + "\n",
+REPORT.write_text(json.dumps(dict(lip=info, body_type_1_rest_depth_mm=rows, new_crossings=cross, tiefling=tif_report, poses=len(POSES) - 1), indent=1) + "\n",
                   encoding="utf-8", newline="\n")
 print("OUT wrote", REPORT.relative_to(ROOT))
 if "--save" in ARGS:
