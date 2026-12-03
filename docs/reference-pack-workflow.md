@@ -177,6 +177,15 @@ answer, from this outfit ($0.81 of the $10 cap, 8 calls):
 So: make the four views for every outfit (front, back options, two sides: about $0.60), measure only what
 objects need, and skip the per-edge audit unless a piece looks wrong.
 
+**Side views on a body without arms** (2026-12-02, Pop Princess). The near hand hides the hip in a side view, so
+`tools/refpack_body_views.py --no-arms=1` drops every vertex weighted over half to the shoulder, elbow, wrist and fingers
+and the skirt's side is painted unobstructed. Weld the body copy first (`remove_doubles`, 1e-5): HUM_F's regions are split
+at their seams, so capping every open loop filled the region seams too (dark slivers down the side), and capping by place
+found no closed loop at all; welded, only the neck and the two shoulder openings are left, and they cap cleanly. The
+model then paints the shoulder as a capped armhole, not a sleeve: take sleeves from the front and back views, and leave
+the side views out of anything read from the garment's own surface, such as folds for the normal map
+(`references/folds.md` §5). Pop Princess sides drifted 1-4 mm. Evidence: `projects/pop-princess/reference/four-views-sheet.png`.
+
 ## Where things live
 
 - `projects/<slug>/reference/source/`: the user's source image.

@@ -1,11 +1,23 @@
 # Pattern-and-drape tools: what was tried
 
 Three tools were tried on one garment, Hello Owlie's open jacket, on 2026-11-30: cut as flat panels, sewn and draped on
-HUM_F. None of it shipped. This file keeps the outcome and the quirks so a later trial doesn't relearn them. The full
-record is in `docs/developer-handbook.md` (entries of 2026-11-30 under Tooling, Modelling and Textures) and
-`docs/validation.md`, "Hello Owlie jacket from Marvelous Designer, 1.0.0.7".
+HUM_F. None of that shipped. On 2026-12-03 Marvelous Designer bunched the Pop Princess leg warmers, and those passed in
+game. This file keeps the outcomes and the tools' quirks so a later drape doesn't relearn them. The method, and when to
+reach for a drape, is the skill's `references/marvelous-designer.md`. The full record is in
+`docs/developer-handbook.md` (2026-11-30 under Tooling, Modelling and Textures; 2026-12-03 "Bunched tubes" and
+"Bunching a tube in Marvelous Designer") and `docs/validation.md`, "Hello Owlie jacket from Marvelous Designer, 1.0.0.7"
+and "Pop Princess Marvelous Designer warmers 1.0.0.8".
 
-## Outcome
+## Outcome: the warmers (passed)
+
+- **A knit tube bunched on the leg passed in game on its first drape** (Pop Princess 1.0.0.8: "They look absoltuely
+  perfect. Don't change a thing."; the second leg's own drape passed in 1.0.0.19). It replaced hand-built rolls.
+- Why it worked where the jacket didn't: a simple tube whose look is its folds, made in the leg's rest pose (no arm
+  pose to undo), held at one end and stopped at the other, so the folds come from length, not from a pose.
+- Tools: `tools/md_tube_drape.py` (avatar, tube, drape), `tools/pop_princess_md_warmer.py` (the drape as an item),
+  `tools/pop_princess_md_warmer_maps.py` (its rib maps). Drapes and avatars stay in `reference/game/<outfit>/md*/`.
+
+## Outcome: the jacket (failed)
 
 - **In game the draped jacket failed** (1.0.0.7; the user: "a complete total mess. The non-MD version was better"). It
   had passed every check at rest. In the game's idle it crossed itself 3,360 times; the jacket cut from one of
@@ -16,16 +28,15 @@ record is in `docs/developer-handbook.md` (entries of 2026-11-30 under Tooling, 
 - What it was good for: construction. A collar cut in one with the front stands until its roll line is pressed, as real
   cloth does; fabric decides the hang; raised A-pose arms drag the back up, and the sag goes when the arms come down.
   Those are in the skill (`references/modelling.md`, "First: what object is it?").
-- When to try one again [mine, not the user's rule]: a loose, hanging garment with no example to start from. Reduce the
-  drape to a smooth shell, and pose it in the game's idle beside a Larian garment before any build
-  (`.claude/skills/bg3-outfit-blender/references/modelling.md`, "Draped from a pattern").
+- For a fitted garment with sleeves or a collar, start from Larian's mesh instead
+  (`.claude/skills/bg3-outfit-blender/references/marvelous-designer.md` §1).
 - The user on hand steps: "if it's simple operations in MD then I'm okay doing them. but if it requires discrete
   adjustments I'd rather not have to do those."
 
 ## Marvelous Designer 2025.2 through md-mcp
 
 - Tools in the repo: `.claude/skills/bg3-outfit-blender/scripts/mdlib.py` (weld, shell, lift off an under-layer,
-  untangle), `tools/import_md_drape.py`, `tools/preview_md_drape_idle.py`. Project files are outside the repo, in
+  untangle; since 2026-12-03 also a bunched tube's steps, `pattern_uv` to `step_back`), `tools/import_md_drape.py`, `tools/preview_md_drape_idle.py`. Project files are outside the repo, in
   `Documents\MarvelousDesigner-HelloOwlie\`.
 - The Claude desktop app is packaged, so md-mcp's data folder lands in the package's private copy and mutating tools
   fail; set `MD_MCP_DATA_DIR` outside AppData. Start the listener from Plugins after every MD start.
@@ -38,7 +49,25 @@ record is in `docs/developer-handbook.md` (entries of 2026-11-30 under Tooling, 
 - Runs are not repeatable: judge a cut on two runs or a long settle. MD collides cloth vertices, not faces, with the
   avatar, so a crest can stand through sleeve triangles.
 - The thin OBJ export puts sewn vertices exactly on their partners, so a merge by position welds it; its UVs are the
-  pattern coordinates. A drape colours by its pattern pieces, not by weights.
+  pattern coordinates, round and along each piece at unequal scales (map each piece's UV box onto its pattern size in
+  mm). A drape colours by its pattern pieces, not by weights.
+
+What the warmers added (MD 2025.2, 2026-12-03):
+- **Placing a tube by import:** a mesh built in Blender imported with `ImportObjectType = 2` becomes patterns (the call
+  returns False but makes them). Type 1 makes an unsimulated "Mesh" that the cloth collides with. A single-limb avatar
+  has no arrangement points, so import is the way to place a tube.
+- **Sewing:** the back seam with `AddSeamlinePairGroup(p, 0, p, 2, True, False)`; a piece's bottom edge (line 3) to the
+  next piece's top edge (line 1).
+- **Lengthening a piece:** `SetHeightShrinkagePercentage(piece, 160)` and up, 250 frames a step. Above 100% the piece
+  grows and has to fold.
+- **Solver:** the GPU solver stopped "due to an error"; `SetSimulationQuality(0, 0)` runs on the CPU, about 2-7 s a step.
+  A whole drape with its steps takes about 20 s.
+- **Particle distance** defaults to 20 mm: the limb shows through and no small fold forms. 5-8 mm.
+- **Collision thickness** (`SetAddlThicknessCollision`) is what stacks rolls: 2.5 mm gave a thin scrunch, 10-15 mm fat
+  stacked rolls.
+- **Fabric presets:** `V2_Cut_Sew_Knit_LowGaugeKnit_1` at 85% width gripped the calf; the rib preset slumped like
+  jersey. Presets live in `C:/Users/Public/Documents/MarvelousDesigner/New Assets/Fabric/`.
+- **The folds depend on the path,** not only on the final length: keep each step, and keep the OBJ the user picks.
 
 ## FashionCraft 0.2.5
 

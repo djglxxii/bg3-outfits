@@ -15,8 +15,9 @@ Made the way Harlequin's was (`projects/harlequin/thumbnail-brief.md`), 2026-12-
   $10 spent. Her head and hair were not rebuilt in Blender: they are the painting's, from the portrait and the prompt.
 - **Tagline (mine):** "Dressed to command." **Backdrop (mine):** a fortress's great hall with dragon banners.
 - **Everything else** is set by script: `python tools/compose_thumbnail.py --spec=projects/dragon-officer/thumbnail.json`.
-- **Panels:** the Tunic (tall panel), the Boots, and the Kit Bag in the third panel: the outfit has two items, and the
-  composer has three panels (an icon name with a folder, `container-icon/<Name>`, is the bag's).
+- **Panels:** the Tunic and the Boots, two tall panels of equal width (the composer's two-item layout, as on Sock
+  Hop's cover). The Kit Bag is not shown: the bag is never shown as an item (the user, 2026-12-03, redoing the first
+  cover, which had it in a third panel).
 
 ## Where the pictures differ from the game
 

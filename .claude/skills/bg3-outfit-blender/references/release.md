@@ -153,6 +153,20 @@ brief: what to deliver, what to attach, a shared prompt, and the checks after ge
   render attached and a transparent background (`tools/refpack_call.py --background=transparent`), then
   `tools/fit_icons.py`. A combined item's reference paints each garment's collection with its own previews.
   Four icons passed first time for $0.26 (`projects/hello-owlie/icon-brief.md`).
+  - **A colour change is an icon change.** Check the icons whenever an item's default colours move. Re-render the
+    reference from the stage-6 previews (dye-mixed, so they show the colours as built) and name the colours in the
+    prompt as well ("exactly the colour of the tee in the reference"). To recolour a container icon the user approved,
+    send that icon first and the new reference second and ask for "the same design ... recoloured": it kept the shape,
+    crest, zip and charm and changed only the colours (Pop Princess 1.0.0.21, three calls, $0.18, all usable first
+    time; `tools/render_pop_princess_icon_refs.py`).
+  - **The transparent background can come back with solid streaks.** One icon had two grey bars at the canvas edges
+    above alpha 16, so the fitter framed the whole canvas. Keep only the subject's connected shape: grow it from a seed
+    in its middle through alpha ≥ 16, drop the rest, then fit (`failure-modes.md`, "Icons, the Toolkit and release").
+  - A user's own full-colour artwork can go in as a second picture: the model kept its shapes and blurred the lettering,
+    as asked.
+- **A new item beside items that exist** (Pop Princess Mary Janes, a fourth item): rename an existing item when the new
+  one would share its name ("Pop Princess Leg Warmers and Mary Janes"), and add the new item to the bag's `loot.json`
+  items and its description. The meshes are in `modelling.md`, "Fork the nearest item that passed in game".
 - **A new outfit's cover is a spec, not a new script:** `tools/compose_thumbnail.py --spec=<json>` (title,
   tagline, painting, items, leader dot, glow and gem colours; `projects/hello-owlie/thumbnail.json`).
 - **What a screenshot hides, the painting invents.** The game's button prompts covered the boot soles and both
@@ -183,8 +197,9 @@ brief: what to deliver, what to attach, a shared prompt, and the checks after ge
 - **The figure render for a cover gives skin pieces the skin material.** A `_Skin` mesh carries the body's UVs, so
   with the item's maps it drew the tunic's atlas on her thighs (`reference/game/dragon-officer/maddala/render_hero.py`
   has the fix; Harlequin's copy lacks it).
-- **A two-item outfit puts its bag in the cover's third panel:** an icon name with a folder
-  (`container-icon/<Name>`) in the spec of `tools/compose_thumbnail.py`.
+- **The cover shows only worn items, never the bag** (the user, 2026-12-03: "only render worn items in the mod.io
+  thumbnail image"). A two-item outfit gets two tall panels: `tools/compose_thumbnail.py` lays them out when its spec
+  lists two items. Dragon Officer's first cover put its Kit Bag in a third panel and was redone.
 
 ## 2. Player-facing text
 

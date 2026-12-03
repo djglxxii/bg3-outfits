@@ -183,10 +183,17 @@ backpack's. An optional `bodies` map (`{"dorothy-outfit": ["HUM_F"]}`) builds a 
 when the collection should ship fewer fits than the outfit's own projects hold (the Outfit Pack carries
 Derethee for Body Type 1 only, as it was released). Other bodies then wear the parent's visuals. A Toolkit
 sync never deletes, so after narrowing a member's bodies, move the `EXTRA` files the sync lists out of the
-workspace before Publish Local. At each outfit release, add the new bundle's slug to `bundles`, raise the
-collection's version and build it. List only outfits that have passed in game. An update to a member
-outfit needs the same: raise the collection's version, build, sync its Toolkit project and Publish Local. The
-collection's source hash covers its members, so its `build.json` goes stale as soon as a member changes.
+workspace before Publish Local; the same goes for an outfit taken out of `bundles`.
+
+A collection carries released outfits only, and it follows each release (the user, 2026-12-03). Its
+`released` map holds one record per bundle: the outfit's released build (`"1.0.0.23"`) and a fingerprint of
+its item projects' sources. The bundle's own version, text and promo art are not part of it, so raising a
+version after a publish changes nothing. The build refuses while any outfit's sources differ from its record,
+so an outfit's test builds and unreleased work never reach the pack. After an outfit goes live (a new one or
+an update), run `python outfit.py pack-release outfit-pack <bundle> <live version>`, which adds a new outfit to
+`bundles` too. Then raise the collection's version, build, sync its Toolkit project, Publish Local and audit.
+While the pack is enabled in a test profile, its copy of an outfit's items overrides that outfit's test
+builds, so turn the pack off while testing an outfit it holds.
 
 To rename a mod, change `module` (the pak, `Mods/` and `Public/` folder name) and
 `name`, and keep `uuid`. Deploy finds the profile entry with the same UUID under

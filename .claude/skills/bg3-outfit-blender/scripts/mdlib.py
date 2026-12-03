@@ -19,6 +19,17 @@ pattern piece. This turns it into a piece the rest of the pipeline takes like an
 MD's own "thick" export is no use here: it solidifies each piece on its own (a rim on every seam) by the fabric's
 render thickness, 0.5 mm for the quilted knit. Its weld option (`ImportExportOption.weldType`) can't be set from
 Python in MD 2025.2 (the enum is not registered).
+
+A bunched tube (leg warmers, slouch socks, pushed-up sleeves; references/marvelous-designer.md §5-6, 2026-12-03, the
+Pop Princess warmers, passed in game) takes these, in this order (tools/pop_princess_md_warmer.py is the worked example):
+- `pattern_uv`: each corner's place on the cut pattern (a fraction round, mm along), the pieces stacked as one tube.
+- `drape_object`: the drape as a Blender object with those UVs, welded at MD's seams, faces smooth.
+- `thicken`: smoothed and given its thickness with Solidify, the inner wall and the rims tagged by material slot.
+- `fix_thick_uvs`: the inner wall's u mirrored and the rims' outer corners stepped into the island (the exporter's
+  fold gate fails both otherwise); `snap_uvs`: UVs on a 1/2^20 grid (LSLib merges corners one float step apart).
+- `mirror_x`, `join_meshes`: the other side, from its own drape (a pair that isn't a mirror copy).
+- `keep_off`: off what is under it; `lift_over`: over small hardware by the hardware's own height;
+  `step_back`: crossing faces stepped apart at rest.
 """
 import math
 from collections import defaultdict
@@ -358,3 +369,227 @@ def write_int_attribute(obj, name, values):
     me = obj.data
     a = me.attributes.get(name) or me.attributes.new(name, "INT", "FACE")
     a.data.foreach_set("value", [int(v) for v in values])
+
+
+# --- a bunched tube: the drape as a thick game mesh (references/marvelous-designer.md §5-6) ---------------------------
+
+def pattern_uv(UV, pieces, sizes, stack):
+    """Each corner's place on the cut pattern: (faces, corners, length_mm). MD's OBJ UVs run round each piece (u) and
+    along it (v) at unequal scales (about 0.0135/mm across, 0.044/mm along on the warmer), so each piece's UV box is
+    mapped onto its own pattern instead of read as it is; never guess the axes from the box's aspect.
+    `sizes[k]` = (height_mm, height_scale) of piece k as drawn in MD and the height shrinkage it was exported at (2.8 for
+    a lower piece lengthened to 280%); `stack` = the piece indices from the bottom of the tube up. Each corner gets
+    (a, y_mm): a from 0 to 1 round the piece (the caller scales it to a whole number of the material's repeat, so a rib
+    meets itself at the seam), y_mm along the whole tube from its bottom edge. length_mm is the tube's length as cut."""
+    y0, run = {}, 0.0
+    for k in stack:
+        y0[k] = run
+        run += sizes[k][0] * sizes[k][1]
+    faces, corners = [], []
+    for k, (_name, fs) in enumerate(pieces):
+        ix = sorted({i for f in fs for i in f})
+        lo, hi = UV[ix].min(0), UV[ix].max(0)
+        H, hs = sizes[k]
+        for f in fs:
+            faces.append(f)
+            cu = []
+            for i in f:
+                a, c = (UV[i] - lo) / (hi - lo)
+                cu.append((a, y0[k] + c * H * hs))
+            corners.append(cu)
+    return faces, corners, run
+
+
+def drape_object(name, V, faces, face_uvs, weld=1e-4, collection=None):
+    """(object, vertices before, vertices after): the drape as a mesh object with one UV map ("UVMap", `face_uvs` per
+    face corner), welded at MD's seams (sewn corners sit exactly on their partners; `weld` m), every face smooth."""
+    import bmesh
+    import bpy
+    me = bpy.data.meshes.new(name)
+    me.from_pydata([tuple(v) for v in V], [], faces)
+    me.update()
+    ul = me.uv_layers.new(name="UVMap")
+    for p, cu in zip(me.polygons, face_uvs):
+        for l, q in zip(p.loop_indices, cu):
+            ul.data[l].uv = q
+    bm = bmesh.new()
+    bm.from_mesh(me)
+    n0 = len(bm.verts)
+    bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=weld)
+    n1 = len(bm.verts)
+    bm.to_mesh(me)
+    bm.free()
+    for p in me.polygons:
+        p.use_smooth = True
+    ob = bpy.data.objects.new(name, me)
+    (collection or bpy.context.scene.collection).objects.link(ob)
+    return ob, n0, n1
+
+
+def thicken(ob, thick, smooth=0.5, rounds=3):
+    """Smooth the drape (`smooth` factor over `rounds`) and give it `thick` m centred on the sheet (Solidify: even, with
+    a rim), applied; ob.data becomes the result. The outside keeps material index 0, the inner wall gets 1 and the rims
+    2, for `fix_thick_uvs` (Solidify's material offsets need the slots to exist, or every index clamps to 0, so three
+    empty slots are added here and cleared by `fix_thick_uvs`). Returns the new mesh."""
+    import bpy
+    old = ob.data
+    while len(old.materials) < 3:
+        old.materials.append(None)
+    m = ob.modifiers.new("smooth", "SMOOTH")
+    m.factor, m.iterations = smooth, rounds
+    m = ob.modifiers.new("solid", "SOLIDIFY")
+    m.thickness, m.offset, m.use_even_offset, m.use_rim = thick, 0.0, True, True
+    m.material_offset, m.material_offset_rim = 1, 2
+    dg = bpy.context.evaluated_depsgraph_get()
+    solid = bpy.data.meshes.new_from_object(ob.evaluated_get(dg))
+    ob.modifiers.clear()
+    ob.data = solid
+    bpy.data.meshes.remove(old)
+    return solid
+
+
+def fix_thick_uvs(me, u_span, v_mid, v_step):
+    """(inner faces, rim faces). Solidify copies the outside's UVs onto the inner wall's reversed faces, so every inner
+    face is UV-folded (17,610 on the warmer, the exporter's gate): mirror its u across the island (`u_span` = (u0, u1)),
+    and the knit inside is the outside's mirrored. The rims get no UV area (their inner corners keep the outside's UVs):
+    step each rim's OUTER corners (not on the inner wall) into the island by `v_step`, toward `v_mid` (the open ends are
+    the island's v extremes); stepping the inner ones folded all 420. Then every face goes back to material 0 and the
+    slots are cleared."""
+    u0, u1 = u_span
+    uvd = me.uv_layers.active.data
+    shell, inner = 0, set()
+    for poly in me.polygons:
+        if poly.material_index == 1:
+            shell += 1
+            inner.update(poly.vertices)
+            for li in poly.loop_indices:
+                uvd[li].uv.x = u0 + u1 - uvd[li].uv.x
+    rims = 0
+    for poly in me.polygons:
+        if poly.material_index == 2:
+            rims += 1
+            for li, vi in zip(poly.loop_indices, poly.vertices):
+                if vi not in inner:
+                    uv = uvd[li].uv
+                    uv.y += v_step if uv.y < v_mid else -v_step
+    for poly in me.polygons:
+        poly.material_index = 0
+    me.materials.clear()
+    return shell, rims
+
+
+def snap_uvs(me, grid=1 << 20):
+    """UVs on a 1/`grid` grid. Across MD's seams one point's u can come out one float step apart (6e-8): Blender's glTF
+    exporter keeps the two corners, LSLib packs them equal (half-float UVs), merges them and leaves the indices past the
+    end, and the GR2 read-back fails ("Accessor[n] ... out of bounds")."""
+    for d in me.uv_layers.active.data:
+        d.uv = (round(d.uv.x * grid) / grid, round(d.uv.y * grid) / grid)
+
+
+def mirror_x(me):
+    """A copy of the mesh mirrored to the other side (x -> -x), its faces reversed so they still face out."""
+    import bmesh
+    right = me.copy()
+    right.transform(np.diag([-1.0, 1.0, 1.0, 1.0]).tolist())
+    bm = bmesh.new()
+    bm.from_mesh(right)
+    bmesh.ops.reverse_faces(bm, faces=bm.faces)
+    bm.to_mesh(right)
+    bm.free()
+    return right
+
+
+def join_meshes(name, meshes):
+    """One new mesh holding the given meshes in order (vertices, faces, UVs)."""
+    import bmesh
+    import bpy
+    bm = bmesh.new()
+    for me in meshes:
+        bm.from_mesh(me)
+    out = bpy.data.meshes.new(name)
+    bm.to_mesh(out)
+    bm.free()
+    return out
+
+
+def _surface(objects):
+    """A BVH of the objects' faces in world space."""
+    V, F = [], []
+    for o in objects:
+        base = len(V)
+        V += [o.matrix_world @ v.co for v in o.data.vertices]
+        F += [tuple(base + i for i in p.vertices) for p in o.data.polygons]
+    return BVHTree.FromPolygons(V, F)
+
+
+def keep_off(me, objects, clear):
+    """(vertices moved, deepest in m): every vertex nearer than `clear` to the objects' surface (or inside it) goes out
+    to `clear` along the nearest face's normal, its tangential place kept. Run it after `mirror_x`: the other side's
+    surfaces are not exact mirrors (a mirrored warmer crossed its shoe's sole and upper by 5.4 mm)."""
+    tree = _surface(objects)
+    moved = worst = 0
+    for v in me.vertices:
+        q, n, _i, _d = tree.find_nearest(v.co)
+        s = (v.co - q).dot(n)
+        if s < clear:
+            worst = min(worst, s)
+            v.co = q + n * clear + (v.co - q - n * s)
+            moved += 1
+    return moved, -worst
+
+
+def lift_over(me, hardware, base, clear, foot, fade):
+    """(vertices lifted, largest lift, the hardware's height), all m. Small hardware (a buckle) stands off what it sits
+    on (`base`: objects) and its corners reach between the drape's vertices, so a margin off its faces does nothing (6 mm
+    still left 24 crossing pairs on the warmer). Each hardware vertex's height off `base` is measured; within `foot` of
+    one, the drape is lifted off `base` to that height + `clear`, fading to nothing over `fade` beyond. Only vertices
+    nearer than that move."""
+    btree = _surface(base)
+    bh = []
+    for v in hardware.data.vertices:
+        c = hardware.matrix_world @ v.co
+        q, n, _i, _d = btree.find_nearest(c)
+        bh.append((c, q, (c - q).dot(n)))
+    moved, lift = 0, 0.0
+    for v in me.vertices:
+        need = 0.0
+        for c, q, h in bh:
+            d = (v.co - c).length
+            if d < foot + fade:
+                need = max(need, (h + clear) * (1.0 if d < foot else 1.0 - (d - foot) / fade))
+        if need > 0:
+            q, n, _i, _d = btree.find_nearest(v.co)
+            s = (v.co - q).dot(n)
+            if s < need:
+                v.co += n * (need - s)
+                moved += 1
+                lift = max(lift, need - s)
+    return moved, lift, max(h for _, _, h in bh)
+
+
+def step_back(me, step=0.3 * MM, rounds=30):
+    """([(crossing pairs, vertices stepped)] per round, cleared). After smoothing and thickness, stacked rolls that touch
+    leave their outer skins crossing a little (8 pairs on the warmer), and the exporter's gate counts them at rest. Each
+    crossing triangle's corners step back against the summed normals of the crossing triangles they belong to, `step` a
+    round, until none cross (11 rounds there). Not cleared in `rounds`: the drape crossed itself too far; drape it again
+    by another lengthening path. (`untangle` does the same for a `garment` sheet before it is a mesh.)"""
+    log = []
+    for _ in range(rounds):
+        me.calc_loop_triangles()
+        TV = [v.co.copy() for v in me.vertices]
+        TT = [tuple(t.vertices) for t in me.loop_triangles]
+        tt = BVHTree.FromPolygons(TV, TT, all_triangles=True)
+        pairs = [(i, j) for i, j in tt.overlap(tt) if i < j and not set(TT[i]) & set(TT[j])]
+        if not pairs:
+            return log, True
+        move = {}
+        for i, j in pairs:
+            for t in (i, j):
+                n = me.loop_triangles[t].normal
+                for k in TT[t]:
+                    move.setdefault(k, Vector())
+                    move[k] -= n
+        for k, d in move.items():
+            me.vertices[k].co += d.normalized() * step
+        log.append((len(pairs), len(move)))
+    return log, False

@@ -4,7 +4,10 @@ Every outfit's mod.io thumbnail follows one standard (the user, 2026-11-20 and 2
 
 - the mod's title across the top;
 - an example character wearing the outfit on the left;
-- each item on the right, shown on its own in a gold-framed panel and labelled with its in-game name.
+- each item on the right, shown on its own in a gold-framed panel and labelled with its in-game name. Only worn
+  items get a panel (the user, 2026-12-03: "only render worn items in the mod.io thumbnail image"). The bag or
+  container the items come in, and anything else not worn, gets none (Dragon Officer's first cover had its Kit Bag in
+  a panel and was redone; Sock Hop's shows its two items only).
 
 The model is `projects/dorothy/art/modio/Derethee-items-explained-1920x1080.png`. The layout, colours and sizes
 below were measured from it (2026-11-23).
@@ -53,7 +56,7 @@ The panel area runs from about x 645 to 1810 and y 205 to 1020: about 1165 × 81
 | Items | Layout sentence for `{{PANEL_LAYOUT}}` |
 |---|---|
 | 1 | One large panel fills the whole panel area. |
-| 2 | Two tall panels side by side, each about 570 px wide, the main garment on the left. |
+| 2 | Two tall panels side by side, each about 555 px wide with a 56 px gap, the main garment on the left. The composer builds this layout when the spec lists two items (Dragon Officer's cover). |
 | 3 | Derethee's layout: one tall panel on the left, about 490 px wide and the full height, for the main garment. Two panels stacked on the right, each about 615 px wide and 400 px tall, with a 12 px gap. |
 | 4 | Four equal panels in a 2 × 2 grid, each about 575 × 400 px, the main garment top left. |
 | 5–6 | Six panel spaces in a 3 × 2 grid, each about 380 × 400 px, the main garment top left. For five items, leave the last space empty. Check that the labels still read at full size. |

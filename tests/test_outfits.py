@@ -21,7 +21,7 @@ from bg3outfits.assets import (meshes, texture_source, content_dir, alpha_covera
 from bg3outfits.build import required_paths, verify_pak, source_hash
 from bg3outfits.deploy import enable_profile, disable_profile, renamed_paks
 from bg3outfits.bundle import (load_bundle, members, assemble, required_bundle_paths, bundle_warnings, build_bundle,
-                               SUMMARY_LIMIT)
+                               SUMMARY_LIMIT, release_fingerprint, unreleased_changes, record_release)
 from bg3outfits.generate import (write_generated, root_template, race_entries, localization, metadata, stats,
                                  gustav_dependency)
 from bg3outfits.model import (new_manifest, validate, version64, create_project, load as load_manifest, RACES, SLOTS,
@@ -729,9 +729,63 @@ class OutfitTests(unittest.TestCase):
                 "bundles": ["pair", "solo"],
                 "container": {"name": "Wardrobe", "description": "Every outfit bag.",
                               "template_uuid": str(uuid.uuid4()), "display_handle": box["display_handle"],
-                              "description_handle": box["description_handle"]}}
+                              "description_handle": box["description_handle"]},
+                "released": {name: {"version": "1.0.0.1", "fingerprint": release_fingerprint(self.root / name)}
+                             for name in ("pair", "solo")}}
         (collection / "collection.json").write_text(json.dumps(data))
         return collection, data, first, hat
+
+    def test_collection_takes_outfits_only_as_released(self):
+        collection, data, first, hat = self.collection_fixture()
+        released = data["released"]
+        for bad in ({"pair": released["pair"]}, dict(released, extra=released["pair"]),
+                    dict(released, pair={"version": "1.0", "fingerprint": released["pair"]["fingerprint"]}),
+                    dict(released, pair={"version": "1.0.0.1", "fingerprint": "abc"})):
+            (collection / "collection.json").write_text(json.dumps(dict(data, released=bad)))
+            with self.subTest(released=bad), self.assertRaises(ValueError):
+                load_bundle(collection)
+        (collection / "collection.json").write_text(json.dumps(data))
+        # A version raised after a publish, and the outfit's own promo art, are not changes the pack carries.
+        pair = self.root / "pair"
+        bundle = json.loads((pair / "bundle.json").read_text())
+        (pair / "bundle.json").write_text(json.dumps(dict(bundle, version=[1, 0, 0, 9])))
+        (pair / "art/promo").mkdir(parents=True)
+        (pair / "art/promo/cover.png").write_bytes(b"promo")
+        self.assertEqual(unreleased_changes(collection, load_bundle(collection)), [])
+        # An edited item is: the collection refuses to build until that outfit's release is recorded.
+        (first / "art/source/edit.blend").write_bytes(b"edit")
+        self.assertEqual(unreleased_changes(collection, load_bundle(collection)), ["pair"])
+        with self.assertRaisesRegex(ValueError, "pair changed since the release"):
+            build_bundle(collection, source_only=True)
+        record_release(collection, "pair", "1.0.0.2")
+        m = load_bundle(collection)
+        self.assertEqual((m["released"]["pair"]["version"], unreleased_changes(collection, m)), ("1.0.0.2", []))
+
+    def test_pack_release_adds_a_new_outfit_and_refuses_bad_input(self):
+        collection, data, _, _ = self.collection_fixture()
+        create_project(self.root / "cape", new_manifest("cape", "Cape"))
+        extra = self.root / "extra"
+        extra.mkdir()
+        (extra / "bundle.json").write_text(json.dumps(dict(load_bundle(self.root / "pair"), module="Extra",
+                                                           projects=["cape"], uuid=str(uuid.uuid4()))))
+        record_release(collection, "extra", "1.0.0.4")
+        m = load_bundle(collection)
+        self.assertEqual(m["bundles"], ["pair", "solo", "extra"])
+        self.assertEqual(m["released"]["extra"]["fingerprint"], release_fingerprint(extra))
+        before = (collection / "collection.json").read_text()
+        for bundle, version in (("extra", "next"), ("cape", "1.0.0.5"), ("missing", "1.0.0.5")):
+            with self.subTest(bundle=bundle), self.assertRaises(ValueError):
+                record_release(collection, bundle, version)
+        with self.assertRaisesRegex(ValueError, "not a collection"):
+            record_release(self.root / "pair", "extra", "1.0.0.5")
+        # A record the collection then rejects (an item project shared with another outfit) leaves the file as it was.
+        twin = self.root / "twin"
+        twin.mkdir()
+        (twin / "bundle.json").write_text(json.dumps(dict(load_bundle(self.root / "pair"), module="Twin",
+                                                          projects=["shoes"], uuid=str(uuid.uuid4()))))
+        with self.assertRaisesRegex(ValueError, "share"):
+            record_release(collection, "twin", "1.0.0.1")
+        self.assertEqual((collection / "collection.json").read_text(), before)
 
     def test_collection_puts_each_outfit_bag_in_one_container_and_keeps_identities(self):
         collection, data, first, hat = self.collection_fixture()

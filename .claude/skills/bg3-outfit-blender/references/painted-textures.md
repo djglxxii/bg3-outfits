@@ -82,6 +82,15 @@ One picture a piece: "the flat artwork of" that button, straight on, a perfect c
 flat light, plain grey outside. Laid on the piece by position, not by UV: its centre, its plane, up as world up within the
 plane, and the picture's right as the workbench's +X (the workbench is mirror-handed, and renders and the game are
 flipped). The art sits in a channel whose dye is white, as full colour in the BM.
+- **The rule holds for prints and lettering too.** The Pop Princess chest print, mapped the other way because the
+  review render read backwards, came out mirrored in game (1.0.0.2). Map the art's column from x − x0, expect the
+  workbench render to read backwards, and flip the render before judging or showing it.
+- **Place a print where the cloth is flat.** A crop tee bridges the bust: a print low on that band read as sitting on
+  the bust; higher (z 1394-1430 mm on HUM_F) it read as a chest print (`tools/pop_princess_tee_print.py`).
+- **Lettering a player should recolour goes on another garment's dye channel** (the skirt's white), not in full colour.
+- **Full-colour art takes its channel's dye.** Every dye a player applies tints it (Colors of Faerun's Wonderbringer
+  turned a white channel orange-gold). The builder can lock a channel (`locked_colors` in `material.json`), not yet
+  proven in game (handbook 2026-12-03, "Dyes on our outfits").
 
 A face attribute that numbers such parts can come back all 0 after a weld. Find each part by its centre from the build
 report instead.

@@ -51,6 +51,13 @@ looked "like a malformed foot": "look at other mod examples". Where they are and
 `docs/third-party-mod-study.md`, "Heels on a reshaped leg: Queen's Garments". Render each piece from the side at one
 scale beside yours and the vanilla foot, then ray-cast its front and top profiles along the centre line.
 
+**A sneaker is judged by how slim it reads, not only by its fit.** Looking back at the Aerobics high-tops (passed in
+game), the user was "never quite happy" with their "boxy, boot-like shape" (vamp 9.7 cm tall, collar 18 cm, on a slab
+sole). Ask at the plan how slim the shoe should read, and compare its side view with the source before stage 3. On HUM_F
+the ankle tube (leg + 5 mm) is what a tall collar looks like whatever the foot box does: lowering the box behind the
+instep from 11-14 cm to 7 cm barely changed the clay (Pop Princess high-tops). The Pop Princess shoes were later swapped
+for the Sock Hop Mary Janes at the user's word ("looks much better with the pumps").
+
 **Legwear that covers the calf belongs to the heels' item.** A stocking over the calf is the surface that carries a
 heel's reshaped leg; in the body item, worn apart from the heels, one of the two is wrong. The user: "stockings in the
 boots item" (Harlequin, 2026-12-01). The garters stay with the body item. A thigh-high covers the whole reshaped leg, so
@@ -159,6 +166,25 @@ The method is `modelling.md`'s "Solids sampled in rings" on `shoelib` (`sl.Solid
 - **Measure a boot's length over the foot only:** over the whole boot the calf's back read as the heel.
 - **Laces are laid on the wall point by point and end at the eyelets' rims.** A straight chord between eyelets dives
   into a round shaft (926 crossings); through the rings' middles the cords and the ring all cross (1,792).
+- **Paint laces, eyelets, eyestays and small rivets from the start; build only hardware that comes off and reads at play
+  distance** (SKILL.md, Lessons). The user, 2026-12-03: "just paint things like this rather than trying to construct
+  laces and eye holes ... they are so small a player is not going to notice they're painted on." The Pop Princess
+  high-tops with painted lacing passed in game (1.0.0.1, "The shoes look fine"; `tools/texture_pop_princess_shoes.py`).
+  What made the paint sit right:
+  - Coordinates along and across the throat from a grid marched over the upper from stations 2 mm apart. The nearest
+    point on the centreline fanned out where the throat bends into the shaft.
+  - Eyelet rows at a constant arc from the centreline (33.6 mm), not at a fixed x, which can't be reached where the
+    shaft narrows. Pair old eyelets by row (split by x), not by height: the rows aren't level, and pairing by z
+    zigzagged the centreline.
+  - Laces lying on the shoe take AO at half strength, as the eyelets: at full strength a white lace went grey (0.69).
+- **A slim vulcanised high-top on `shoelib`** (`tools/create_pop_princess_hightops.py`; `stage3-hightops.json`):
+  - Read the side profile with rays cast down across the shoe (±30 mm about its centre line), not as the highest
+    vertex near a station: the upper's rings are 5 mm apart, and the window caught only the sole (a 9 mm dip).
+  - A foxing tape that laps up the upper by less than about 2.5 mm folds the sole's profile on itself (2,501
+    crossings at 1.2 mm, 0 at 2.5); lower the sole line by the lap so the tape's top stays where it was drawn.
+  - Clamp a toe cap 2.5 mm under the upper's own height 8 mm in from the outline: drawn to a fixed height above the
+    toe it left the outline ray nothing to hit (356 crossings). Take groove and step heights from the underside where
+    the wall stands, not under the station: at the rising heel and toe they folded by up to 2.5 mm.
 
 ## 4. Skin
 

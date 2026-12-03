@@ -334,6 +334,32 @@ What made it work:
 - Add nothing of your own: a fine crinkle invented on top was taken out again (off from Y2K 1.0.0.8).
 - The check is the height-step count without stitching: 0 at 4096 and 2048.
 
+**Views painted on our own body need no warping** (the reference pack, `docs/reference-pack-workflow.md`). They were
+painted over orthographic renders of the workbench body and the garment was built to them, so each texel goes to its
+pixel by the render's own scale: no landmarks, no thin plate. On the Pop Princess tee the outline fell within about
+1 cm of the painted one, close enough for soft folds (`tools/relief_pop_princess_top.py`; folds ±0.32 mm p1/p99, 64.5%
+of the shell seen; passed in game). Three cares:
+- **Leave out a view painted on another body.** The side views had been painted on a body without arms: a capped
+  armhole for a sleeve, 1-2 cm off the model, only the painter's mottle.
+- **The views paint the nipples through the cloth.** Fade the relief out within 14-30 mm of the body's bust points.
+- **A view's coverage stops abruptly** (an arm in front, a depth test). Blur any weight taken from it in texel space
+  before it scales a layer: a crinkle scaled by (1 − seen) drew 15,581 height steps, blurred over 2.5 mm 0.
+
+**Folds read from another garment's views belong to that garment.** A second item textured from the first one's views
+(the Pop Princess Modest Tee from the crop tee's, `tools/texture_pop_princess_clothes.py --tee=PP_TeeCovered`) shows
+every edge the first garment has: its hem band and its scoop neckband each came out as a fold in game ("an arc-shaped
+wrinkle", 1.0.0.14). Fade the views' folds within 10-25 mm [mine] of every edge the views' garment has and this one
+doesn't, not only the one noticed first; past them, the views show skin.
+
+**Invent wrinkles only where cloth is slack.** A generated crinkle for the places the views can't see (under the arms,
+the side) spread over new taut cloth and read as "rib-like marks" under the bust, then as "clothing that has been
+crumpled" down the side (1.0.0.13, 1.0.0.15). Keep it to the slack places where cloth gathers (armpit, elbow, waist),
+faded out within 15-28 mm [mine] of them, never as a blanket over everything unseen. Each layer taken away shows what
+it was hiding: check the neighbours' relief after removing one. And after two rounds of fixes on one patch, compare
+it with a garment that passed in game before a third: the Modest Tee's side splotch didn't show on the Y2K tee, and
+1.0.0.18 went back to 1.0.0.15's maps at the user's word ("leave it alone. It's fine"; handbook 2026-12-03, "Reusing a
+passed garment").
+
 Match folds **by width** against an outfit the user likes before touching the weave. The white tee that read
 "rough" had a knit no coarser than the leotard's, and its 3–8 mm and 8–20 mm crumple was 1.6 and 4.7 times as
 strong (`projects/y2k/review/tee-smoothness.png`). Turn fold gain, fine crinkle and knit tilt together on one

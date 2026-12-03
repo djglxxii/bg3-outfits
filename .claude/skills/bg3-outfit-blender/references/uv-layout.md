@@ -137,6 +137,13 @@ below say what each does.
    mean normal faces the surface it sits on) to the low-density group. A layer under another (a corset
    under a vest) is hidden face by face: a ray outward from the body hits the outer layer within a few
    cm. Give back one ring of faces along the outer layer's edge, where the inner one peeks out.
+   - **Under a loose layer, test "hidden" with camera rays in the game's loops,** not along the normal at rest. Cast
+     from each face toward cameras level with it to 45° above, all round, with every piece and the drawn body posed
+     by their weights in the game's walk, run, sprint and sneak. Under the Pop Princess warmers the normal test called
+     30 cm² hidden that a level camera sees at rest; of the canvas no camera saw at rest (181 cm²), 122 showed in some
+     frame, because the warmer follows the shin and the shoe the foot. Only the insole stayed low; the rest went to full
+     density (3,015 to 2,563 texels/m). Pose the body parts the item leaves drawn, and only those: masking the knees too
+     inflated the count (`tools/uv_pop_princess_shoes.py`; `stage5-shoes-uv.json`).
 6. **Orient, density, then pack.** For weave, knit or anything with a grain, `ul.orient_islands(islands, uvl)`
    turns each island so the garment's vertical runs up the map (skip metal; a sleeve takes the shoulder-to-elbow
    direction, or it turns 45° off its own wales, since HUM_F's rest pose holds the upper arm 33.8° and the
@@ -330,6 +337,12 @@ Lettering or a badge on an item whose maps are approved can go in without touchi
   rasterise with numpy (a barycentric test per triangle, dilation by an integral image).
 - **Reshaping a piece moves the BM's AO round it.** Check a re-texture's changed texels by 3D position before
   calling the rest unchanged.
+- **A second item that shares pieces with the first gets its own atlas when its pieces won't fit the first's.** The
+  Modest Tee, bigger than the crop tee, overflowed the clothes atlas by 12% placed into its gaps, and couldn't turn
+  (the knit runs along v). It got its own atlas: the tee packed with copies of the skirt and briefs, the originals
+  untouched (`tools/uv_pop_princess_clothes.py --tee=PP_TeeCovered`; 3,672 texels/m against 3,837). Copy the shared
+  pieces then; one object can't hold two UV layouts. Where both items read the same maps, link the objects instead
+  (`modelling.md`, "Fork the nearest item that passed in game").
 
 ## Pitfalls
 

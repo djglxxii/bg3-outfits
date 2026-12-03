@@ -78,6 +78,12 @@ def parser() -> argparse.ArgumentParser:
     toolkit = sub.add_parser("toolkit", help="Copy a verified build into its Larian Toolkit project (dry run without --apply)")
     toolkit.add_argument("project")
     toolkit.add_argument("--apply", action="store_true", help="Write into the game's Data folder")
+    pack = sub.add_parser("pack-release", help="Record an outfit's released state in a collection (adding the outfit "
+                                               "if new); the collection refuses to build if it changes before its "
+                                               "next recorded release")
+    pack.add_argument("collection", help="Collection slug or directory, e.g. outfit-pack")
+    pack.add_argument("bundle", help="The outfit's bundle slug, e.g. dragon-officer")
+    pack.add_argument("version", help="The outfit's released build, e.g. 1.0.0.23")
     meta = sub.add_parser("strip-metadata", help="Strip metadata (C2PA, generator text, EXIF, XMP) from PNG/JPEG "
                                                  "files or folders in place; pixels stay identical")
     meta.add_argument("paths", nargs="+", type=Path)
@@ -122,6 +128,10 @@ def main(argv=None) -> int:
         elif args.command == "toolkit":
             from .toolkit import sync
             print(sync(project_path(args.project), apply=args.apply))
+        elif args.command == "pack-release":
+            from .bundle import record_release
+            record = record_release(project_path(args.collection), args.bundle, args.version)
+            print(f'{args.bundle} {record["version"]} recorded ({record["fingerprint"][:12]})')
         elif args.command == "strip-metadata":
             from .imagemeta import images, strip_file
             found = 0

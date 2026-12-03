@@ -1,6 +1,6 @@
 """Bunch a knit tube round a limb in Marvelous Designer: leg warmers, slouch socks, pushed-up sleeves, scrunched cuffs.
-The method that gave the Pop Princess warmers (passed in game 2026-12-03, 1.0.0.8; docs/developer-handbook.md, 2026-12-03
-"Bunched tubes"). Three steps, each its own command; every file goes in one folder under reference/game/ (the avatar
+The method that gave the Pop Princess warmers (passed in game 2026-12-03, 1.0.0.8; the method is
+.claude/skills/bg3-outfit-blender/references/marvelous-designer.md, the tool's quirks docs/drape-tools.md). Three steps, each its own command; every file goes in one folder under reference/game/ (the avatar
 holds the game's body triangles, so the folder must stay out of Git).
 
 1. The avatar: the limb as it is worn in the workbench (skin piece, sock, shoe...) plus the body above it, one side.

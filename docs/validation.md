@@ -72,6 +72,12 @@ pieces at rest; the dress crosses itself in 495 face pairs (Larian's doublet: 48
 thigh through the skirt's front panel in 12 of 20 frames (`projects/dragon-officer/review/skirt-loops-hum_fs.json`);
 the toe sinks deeper in run and sneak (bigger foot). Seen in game by the user on Karlach, a Body Type 3 human, a
 half-elf and an elf: "Looks good to me. I can't find anything incorrect."
+Publish Local 1.0.0.20 (1.0.0.19's content) audited 2026-12-03 (`tools/audit_publish_local.py dragon-officer`): only
+the three expected differences, logo identical, MD5 3b09907217a6d95087c50b9e714be7bf; profile raised (backup with a copy
+of the pak in `projects/dragon-officer/dist/deployment-backups/20261203-161900-raise-1.0.0.20/`). Not live.
+Cover redone without the Kit Bag (two panels; the user, 2026-12-03); Publish Local 1.0.0.22 (1.0.0.21's content) audited:
+only the three expected differences, logo identical, MD5 1eb75c9e4f1951e5a17bbf2062bf52be; profile raised (backup
+`projects/dragon-officer/dist/deployment-backups/20261203-163818-raise-1.0.0.22/`). Not live.
 
 ## Pop Princess Marvelous Designer warmers 1.0.0.8, seen in game 2026-12-03: passed on Body Type 1
 

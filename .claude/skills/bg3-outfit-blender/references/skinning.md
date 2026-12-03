@@ -322,6 +322,24 @@ every idle frame on the nearest vertex's (257 pairs), and came at most 1 mm out 
   13 cm that let a running thigh leave the cloth; out to 5 cm passed ("The clipping issue is largely resolved and I'm
   satisfied") [agreed]. A skinned skirt cannot both span the legs and follow each one; the game's cloth is the route
   that can, when the user wants more (`MID_X` in `tools/skin_dragon_officer_tunic.py`).
+- **Bring the legs back to the hem, never hide them under a short skirt.** Thighs hidden to 4 mm above a mini's hem
+  showed in game as holes ("you can clearly see the missing upper legs", Pop Princess 1.0.0.3), and hiding gained
+  little in motion. A skin piece made of the body's whole faces can't stop at the hem (a face spans 2-3 cm): take whole
+  faces to the lowest safe height, then slice the piece's front flat a few mm above the hem with
+  `bmesh.ops.bisect_plane` (weights and UVs interpolate) (`build_skin` in `tools/create_pop_princess_test.py`).
+- **What is worn under a close skirt sits closer than the skirt, or is cut away** where the skirt always covers it. A
+  thong string 3.4-4.6 mm off the skin under a skirt held 2 mm off showed through at rest (the user: "if they can't be
+  seen then who cares"). Judge "skirt inside the drawn body" against the whole body first, then ask whether that spot is
+  drawn: against the drawn faces alone it read 87 mm at rest, because the faces along a masked cut edge face sideways.
+- **A short skirt's faults in the run are often the skirt crossing itself.** The leg-weighted front rides up over the
+  held waist as the hip flexes about 80Â°, and the two legs' pleats cross at the back; the HUM_F skeleton has no hip
+  helper bones. Longer blends and wider shared middles only moved the crossings. What changed how it looks was
+  thickness: one sheet on the two-sided shader shows its own back at a fold; one-sided with a lining 3 mm inside, a
+  fold shows cloth and an edge (the user: "the thicker version looks the best", Pop Princess 1.0.0.5; no clipping on
+  elves and drow, a front-hip crease on humans and half-elves accepted). Build the lining as a smooth tube inside the
+  pleats' roots, not as an offset along the pleated surface's normals (189 crossing pairs at rest), and close each
+  pleat's fold under its crease with its own face (`thicken` in `tools/pop_princess_lib.py`). Cost: 12,992 triangles
+  against 7,168.
 
 ## Cloth parts
 
@@ -553,6 +571,13 @@ From the Dorothy clothes' v2 redo (54.4k triangles, 15 pieces; numbers in docs Â
   checks called both clean.
 - **A trim made of parts takes its weights per station along its path,** every vertex of a station the same. Tape and
   teeth weighted each from its own nearest vertex touched at rest and came apart in game.
+- **A cuff up to the knee meets the thigh in every bend: compare it with the bare calf's own depth.** Footwear weights
+  on warmers topping out 4 cm under the knee put the back of the thigh into the cuff in 56 of 157 poses. In crouch,
+  kneel and sprint the bare calf goes 29-38 mm into the thigh and the cuff to the same depth (the body's own fold); in
+  walk, run and sit the bare calf barely meets the thigh but the cuff went 8-28 mm in, its back bridging the hollow
+  behind the knee. Measure the bare calf with `find_nearest` from the thigh's triangles in the same frames, and report
+  the cuff's share beyond it. Bulky folds on both legs press together in the sneak (42 of 89 frames) where the bare legs
+  never touch: that is bulk, not weights (Pop Princess `stage4-shoes-poses.json`; the warmers passed in game).
 
 **When a number doesn't move after a fix, the fix was aimed at the wrong part.** Split a crossing count by part before
 changing anything: moving a pendant's weights changed nothing because the count was its band's (Harlequin choker).

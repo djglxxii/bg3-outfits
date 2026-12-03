@@ -102,6 +102,17 @@ Agree on these with the user, as for a new outfit (SKILL.md, stage 1):
   under each piece first. The tiefling's legs lie within 1–5 mm of HUM_F's with the same hide regions [measured], so
   the pieces stay as they are; her toes run up to 22.6 mm longer [measured], so a piece over a bare foot would need
   recutting from her own body, as the Queen set's open heels are [doc].
+  - **A twin's edges don't meet the piece: tuck a lip under the next region.** A leg piece cut from Body Type 1 meets
+    its thigh exactly; Tiefling Female's knee edge is 0.2-1.3 mm off it, so the piece's rim stood proud and the user
+    saw "a very thin line/gap" at the knee. `meshlib.skin_lip` adds the next region's own first ring of triangles
+    beyond the edge, tucked 1.5 mm in [mine], each vertex on its body vertex's weights, UVs and normal; it stayed
+    0.8-1.5 mm under the thigh over 272 frames of the game's loops and passed in game (Pop Princess 1.0.0.15,
+    `tools/pop_princess_knee_lip.py`). A lip with rows placed between the body's vertices surfaced through the thigh in
+    the walk: anything that must stay under a surface is built from that surface's own vertices (SKILL.md, Lessons).
+  - **Body Type 3's skin materials** (from the FemaleStrong body banks): HUM_FS 9106a412, TIF_FS 6d46fd76, and
+    `SKIN_TWINS["TIF_FS"]` points at Tiefling Female Strong a5789cd3, which Karlach reaches through `DefaultParent`.
+    Elves and half-elves have their own FS skin (ELF_FS a4aca4bd) but stay on HUM_FS, as on Body Type 1 (Dragon
+    Officer 1.0.0.18, passed on Karlach, a Body Type 3 human, a half-elf and an elf).
 - **Which items she keeps unfitted.** A body whose feet match a fitted body's can keep that body's boots
   through `DefaultParent`, but her animations are her own. The half-orc's feet match Body Type 3's
   within 0.9 mm, yet her sprint flexes the ankle up 51° (Body Type 3's: 16°). There the red boots fold
@@ -238,6 +249,13 @@ above that surface: a vertex beside a strap's edge reads as "under" it. Islands 
   near a surface's edge (the clip's bar, standing above the welt, read as several mm under it), so lift
   by real face crossings. Dead ends: seating on the strap alone, or on the stocking without the strap;
   one anchor from a signed gap at the welt's edge; a best-fit rotation of the part (dwarf plan §13).
+- **Hardware made of several objects is seated as one solid.** A ring through a riveted keeper with a vial on the ring
+  crossed itself after the rigid carry (68 + 34 + 30 pairs). `tools/seat_hardware_clusters.py` seats each cluster as one
+  solid on its strap's triangle and lifts it clear: all 0. Studs over two straps need both as carriers
+  (`DO_Belt+DO_HipStrap`): carried by the belt alone, one went 6 mm through the hip strap (Dragon Officer 1.0.0.18).
+- **Cut skin pieces again from the new body; don't carry them.** A carried leg piece left a crack behind the knee.
+  `tools/skin_pieces_on_body.py` cuts them from the new body and keeps the source's reshaping through the body map: the
+  joins come out exact and the weights are the body's own.
 - **Re-check each trim's size after the carry.** A strip sewn at its own width keeps it, like a button. On
   the dwarf's wider waist (281 mm; Body Type 1's 208) the belt loops came out 12.0–15.5 mm across against
   9.2–12.1. Set back to their own width they cleared, at ×0.96–0.97 of the area, while the belt itself
@@ -464,6 +482,10 @@ into the next part. Three refinements from the halfling (halfling plan §15):
 keep each vertex's own-body gap (4 mm at most) over the second body, the push smoothed (20 mm on a top, so the cloth
 spans a ridge; 10 mm on arm pieces). A glove needed 3 mm (wider mixed neighbouring fingers), its own body's gap held as
 well, and a last pass setting what is still inside on the second body's surface. In game: "the shirt looks perfect now".
+Where the item hides regions of the second body (Karlach wears HUM_FS over TIF_FS), pass `--hidden`/`--hidden-outside`:
+the hidden regions' faces are masked rather than dropped, and the final snap skips vertices that are inside on purpose.
+Before that the pass moved pieces 69-617 mm (Dragon Officer 1.0.0.18). A dress cut from a Larian garment takes its
+weights from that garment's own version for the new body (`skin_dragon_officer_tunic.py --body=HUM_FS`).
 
 ## 5. Check and review
 

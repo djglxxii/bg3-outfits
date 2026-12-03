@@ -79,7 +79,7 @@ How it was carried, in order (`tools/refit_dragon_officer.py`, docstring has eac
 - Offline, before the game: walk shows the thigh through the skirt's front panel (12 of 20 frames, Body Type 1: 0;
   `projects/dragon-officer/review/skirt-loops-hum_fs.json`). The toe sinks deeper in run and sneak because the foot is
   about 17% bigger. Test characters (the user): Karlach, a Body Type 3 human, a half-elf and an elf.
-- Status: open
+- Status: folded into the skill's references/other-bodies.md (§1 Body Type 3 skin materials; §3 hardware clusters seated as one solid, skin pieces cut again from the new body; §4 clearing a second body with --hidden) (2026-12-03). Passed in game 2026-12-03 (docs/validation.md, Dragon Officer Body Type 3).
 
 ### 2026-12-03 · Release · Icons after a recolour: re-render the reference, and recolour a container by sending its own icon (Pop Princess 1.0.0.21)
 The Wonderbringer dye left the tee and skirt icon white and pink, and the backpack matched the old skirt. Re-rendered
@@ -90,7 +90,7 @@ new reference second, asking for "the same design ... recoloured": it kept the s
 the colours. Three calls, $0.18, all usable first time (`reference/game/pop-princess/refpack/prompts/icon-*-wonderbringer.txt`,
 `icon-covered.txt`; sheet `projects/pop-princess/review/icons-v3-wonderbringer.png`). A dye change is also an icon
 change: check the icons whenever an item's default colours move.
-- Status: open
+- Status: folded into the skill's references/release.md §1 (a colour change is an icon change; recolour a container by sending its own icon) (2026-12-03)
 
 ### 2026-12-03 · Release · A second item from pieces another item already has: share the objects, append what differs (Pop Princess Mary Janes)
 The user asked for Sock Hop's Mary Janes on their own as a fourth Pop Princess item, beside the warmers item that wears
@@ -107,7 +107,7 @@ Princess Leg Warmers and Mary Janes"), and add the new item to the bag and the b
   (`texture_pop_princess_clothes.py`, MAKER x -45; the render shows the lettering mirrored, as every render of this
   mirror-handed workbench does; `projects/pop-princess/review/makers-badge-right-hip.png` is flipped to game handedness).
 - 1.0.0.20 installed, not yet seen in game.
-- Status: open
+- Status: folded into the skill's references/modelling.md ("Fork the nearest item that passed in game": link the objects), references/release.md §1 (rename, the bag's text) and references/texturing.md §1 (a stale bake cache) (2026-12-03). 1.0.0.20 not yet seen in game then.
 
 ### 2026-12-03 · Other bodies · A skin piece's edge on a twin body: tuck a lip under the next region (Pop Princess 1.0.0.15)
 The user, on tieflings in the Pop Princess shoes: "where the lower leg joins with the knee you can see a very thin
@@ -122,6 +122,7 @@ lip, level with Body Type 1's 113 (no gap there; the rest is grazing angles). De
 between the body's vertices (body weights interpolated) surfaced through the thigh in the walk, because linear blend
 skinning moves such a point off the triangle above it. Build anything that must stay under a surface from that
 surface's own vertices.
+- Status: folded into the skill's references/other-bodies.md §1 (tuck a lip under the next region) and SKILL.md, Lessons (what must stay under a surface is built from its own vertices) (2026-12-03). Passed in game (1.0.0.15).
 
 ### 2026-12-03 · Textures · Scripted wear on a kept uniform: shade only, and it has to be stronger than it looks offline (Dragon Officer 1.0.0.16)
 
@@ -141,7 +142,7 @@ broke the boots' run. The boots hadn't been retextured since it was added. A per
 In game 1.0.0.16 looked the same as 1.0.0.15 (the user: "I can see no difference"). One reason: the dye solve scales
 the channel's colour to the mean tone, so wear that brightens leather darkens its dye, and only the contrast is left.
 If wear has to read in game, test it deliberately overdone first and dial it back (1.0.0.17: scuff 2.2, crack 1.2, cloth 1.1 within 70 mm).
-- Status: open
+- Status: folded into the skill's references/texturing.md §2 (wear on a dyed part has to be overdone offline) (2026-12-03). 1.0.0.17 approved in game.
 
 ### 2026-12-03 · Modelling · Reusing a passed garment: lift the shipped mesh, don't regenerate it (Pop Princess covered tee)
 
@@ -204,6 +205,7 @@ has 1.0.0.15's maps byte for byte (arc fix kept); the three changes sit behind `
 after two rounds of fixes on the same patch, compare with a garment that passed in game before a third; the user's
 "these should be identical" pointed at the right test. Outcome: the user left the side as 1.0.0.18 has it ("leave it alone. It's fine";
 not visible "unless someone zooms in").
+- Status: folded into the skill's references/modelling.md ("Fork the nearest item": lift the shipped mesh, a variant as a delta), references/uv-layout.md ("Adding a part": a second item's own atlas), references/folds.md §5 (another garment's views; invented wrinkles only where slack) and SKILL.md, Lessons ("Measure against a baseline": after two rounds of fixes, compare with a passed garment) (2026-12-03)
 
 ### 2026-12-03 · Textures · Dyes on our outfits: lighter than on vanilla, and full-colour art takes the dye's tint; a lock to test (Pop Princess)
 
@@ -266,7 +268,7 @@ rolls were approved before, but MD's folds read as cloth: uneven, stacked, each 
   old surface, the outline up to 9 mm fuller; same triangles, same pose crossings. Render the candidates beside the
   installed pair from the front, back and side before picking: one looked "different" from the back only
   (`projects/pop-princess/review/warmer-right-drape-candidates.png`). 1.0.0.19 installed, not yet seen in game.
-- Status: open
+- Status: folded into the skill's new references/marvelous-designer.md (§§2-6), references/modelling.md ("Draped from a pattern", "Scrunched rolls"), SKILL.md (Lessons, References) and docs/drape-tools.md (2026-12-03). Both drapes passed in game (1.0.0.8, 1.0.0.19).
 
 ### 2026-12-03 · Cloth · Bunching a tube in Marvelous Designer: place it by import, lengthen the lower piece past 100% (Pop Princess warmer trial)
 The user asked whether MD would bunch the leg warmers better. Method that worked: a straight tube wrapped round the
@@ -317,11 +319,11 @@ chunky stacked rolls of the approved warmer. The rib preset behaved like jersey 
     run frame and three sneak frames the bulkier left warmer brushes the right shoe as the feet pass (up to 5.4 mm).
     Passed in game 2026-12-03 (1.0.0.8): "They look absoltuely perfect. Don't change a thing." So MD is worth
     reaching for when a garment's look is its folds; the offline crossings above didn't show.
-- Status: open
+- Status: folded into the skill's new references/marvelous-designer.md (§§3, 5-7), references/failure-modes.md (Divine and the builder: LSLib's merge, Solidify's folded UVs) and docs/drape-tools.md (the MD API calls and settings) (2026-12-03)
 
 ### 2026-12-03 · Modelling · Refitting a finished garment onto another shoe: re-measure the leg, push radially, blur once (Pop Princess warmers on the Sock Hop Mary Janes)
 
-Status: open. The user swapped the high-tops for the Sock Hop Mary Janes under the same warmers. Put together as they
+The user swapped the high-tops for the Sock Hop Mary Janes under the same warmers. Put together as they
 were, the heeled leg skin, sock and heel crossed the warmer in all 238 poses checked (it was fitted to the flat leg). The
 generator (tools/create_pop_princess_warmers.py --shoe=maryjane) kept the design and re-measured its leg table on the new
 leg by rays (instep 35-59 mm further forward at 10-14 cm, calf within 4 mm above 36 cm). Pushing each point off the
@@ -330,19 +332,21 @@ push with each point's own push as a floor, six times, compounded to 27 mm and 1
 radially from the tube's axis to the shoe's outermost surface (a ray from outside), blur the displacement six times, push
 once more: 0 self-crossings, 8.4 mm at most. Evidence: projects/pop-princess/review/stage3-warmers-maryjanes-v1.png,
 stage3-warmers-maryjanes.json.
+- Status: folded into the skill's references/modelling.md ("Scrunched rolls": refit onto a changed under-layer by pushing out from the axis) (2026-12-03)
 
 ### 2026-12-03 · Release · Icon haze can be solid streaks: keep the subject's connected shape (Pop Princess icons)
 
-Status: open. Of three icons from the image API (background=transparent, $0.18 in all), the shoes came back with two grey
+Of three icons from the image API (background=transparent, $0.18 in all), the shoes came back with two grey
 vertical streaks at the canvas edges above alpha 16, so tools/fit_icons.py kept them and framed the canvas. Fix: grow the
 subject from a seed in its middle through alpha >= 16 (PIL MaxFilter, then darker with the mask, until stable), drop the
 rest, then fit (59,149 px dropped). Worth folding into fit_icons.py as an option. A user's own full-colour artwork can go in
 as a second picture for the bag; the model kept its tiara, die, roses and bow and blurred the lettering, as asked.
 Evidence: projects/pop-princess/review/icons-v1.png; reference/game/pop-princess/refpack/prompts/icon-*.txt.
+- Status: folded into the skill's references/release.md §1 and references/failure-modes.md (Icons) (2026-12-03). The fit_icons.py option is offered as code work, not done.
 
 ### 2026-12-03 · Textures · Text and logos on a garment: project from the front, mind which way x runs (Pop Princess tee print)
 
-Status: open. A chest print ("CHA 20", the user's wording) drawn as a mask in millimetres (tools/pop_princess_tee_print.py:
+A chest print ("CHA 20", the user's wording) drawn as a mask in millimetres (tools/pop_princess_tee_print.py:
 Inter Black from Blender's fonts, OFL, swelled and rounded into bubble letters) and laid on by front projection in
 tools/texture_pop_princess_clothes.py --print=<A|B|C>. ~~The body faces +y, so her left (+x) is the viewer's left: map the
 art's column from x1 - x.~~ WRONG, corrected 2026-12-03: 1.0.0.2 read correctly in the Blender render and came out mirrored
@@ -352,10 +356,11 @@ read backwards; flip the render before judging or showing it. Measure where the 
 the crop tee bridges the bust (y 158-166 mm from x -80 to +80); the first placement, low on that band, read as sitting on
 the bust; 1394-1430 mm reads as a chest print. Put the letters on another garment's dye channel (the skirt's white) so a
 player can recolour them. Evidence: projects/pop-princess/review/tee-print-cha20-v1.png.
+- Status: folded into the skill's references/painted-textures.md §3 (prints follow the art rule, place where the cloth is flat, lettering on another channel) (2026-12-03). The x rule was already there.
 
 ### 2026-12-03 · Textures · Painted sneaker lacing: a marched surface grid, rows at a constant arc, old eyelets paired by row (Pop Princess high-tops, v2)
 
-Status: open. The user asked for lacing closer to the source, painted, and a canvas upper. Modelled eyestays, eyelets
+The user asked for lacing closer to the source, painted, and a canvas upper. Modelled eyestays, eyelets
 and laces came off (tools/pop_princess_shoes_paint_lacing.py, weights and UVs kept); tools/texture_pop_princess_shoes.py
 paints them. What worked: (s, u) coordinates from the nearest point of a grid marched across the upper from stations 2 mm
 apart; nearest-point-on-centreline fanned out where the throat bends into the shaft. Eyelet rows kept a constant arc
@@ -368,6 +373,7 @@ things like this rather than trying to construct laces and eye holes, etc. ... t
 notice they're painted on." So paint laces, eyelets, eyestays and small rivets from the start; model only hardware that is
 detachable and big enough to read at play distance. This narrows the 2026-11-29 eyelet rule that the 2026-12-01 fold
 softened (SKILL.md lessons, garment-details.md §2).
+- Status: folded into the skill's references/footwear.md §3 (paint laces and eyelets from the start; how the paint sits) (2026-12-03). The user's rule was already in SKILL.md, Lessons.
 
 ### 2026-12-02 · Textures · Folds read off pack views need no warping, but leave out views painted on another body (Pop Princess tee, stage 6)
 The Y2K tee's relief method (`tools/relief_y2k_tee.py`: fit the light to the model's normals, integrate what's left)
@@ -383,7 +389,7 @@ needed care:
   weight over 2.5 mm left 0.
 - Evidence: `tools/relief_pop_princess_top.py`, `tools/texture_pop_princess_clothes.py`; folds ±0.32 mm (p1/p99),
   64.5% of the shell seen; `projects/pop-princess/review/stage6-clothes-texture-report.json`
-- Status: open
+- Status: folded into the skill's references/folds.md §5 (views painted on our own body) (2026-12-03)
 
 ### 2026-12-02 · Textures · A painted rib knit read along the warmer's grid: whole ribs in the tile, a rib count it divides, a rounded rib for the relief (Pop Princess warmers, stage 6)
 The user allowed painted textures for the warmers "to look closer to the source". One swatch (ribs vertical, 12 cm frame,
@@ -403,7 +409,7 @@ continued round the turned edges). Three things made it seamless and clean:
 Also: laces lying on the shoe took AO at full strength to mean tone 0.69 (grey on a white lace); half strength, as the eyelets.
 - Evidence: `tools/texture_pop_princess_shoes.py`; `projects/pop-princess/review/stage6-shoes-texture-report.json`
   ("knit"), sheet `projects/pop-princess/review/stage6-shoes-v1.png`; not yet seen in game
-- Status: open
+- Status: folded into the skill's references/texturing.md §2 ("A pattern round a ring closes on its seam": a painted swatch, a rounded rib) (2026-12-03)
 
 ### 2026-12-02 · Toolkit and release · Publishing to mod.io and Nexus through their APIs: what exists, what doesn't (skill bg3-mod-publish)
 The user asked for releases without clicking through the sites. Keys now live in `~/.config/bg3-data-mcp/` (`modio.env`, `nexus.env`),
@@ -412,8 +418,8 @@ the places the bg3-data MCP already reads. [measured, 2026-12-02] mod.io: both k
 v1 and v3 guesses (`/users/me`, `/mods?mine=true`) all 404. [doc] Nexus v3 has no create-mod route; a new page is made in the
 browser ("Create your draft mod page": name, short description, game, category), which the Browser MCP walked read-only. mod.io takes
 files, creation included, only from the Toolkit, so the API there edits text, tags, dependencies and the logo. Untested: any write
-on either site. Evidence: `.claude/skills/bg3-mod-publish/` (`scripts/publish_status.py`, `registry.json`, `references/`). Status: open (fold into
-release.md once a write has passed)
+on either site. Evidence: `.claude/skills/bg3-mod-publish/` (`scripts/publish_status.py`, `registry.json`, `references/`).
+- Status: open (fold into release.md once a write has passed)
 
 ### 2026-12-02 · UV · Under a baggy warmer nothing stays hidden: test what a camera sees in the game's loops (Pop Princess shoes, stage 5)
 The Aerobics footwear laid the canvas under its warmers and the warmers' turned-in linings at 0.3 density, found by a
@@ -427,7 +433,8 @@ showed near its lip (27 cm²); the insole nowhere. So only the insole stays low;
 which cost 15% of the texels per metre (3,015 to 2,563 at 2048; the pack's fill fell from 70% to 57% too). Tip: test
 "hidden" with camera rays in the game's loops, not along the normal at rest, and include the body parts the item
 leaves drawn (masking the knees as well inflated the cuff count). Evidence: `tools/uv_pop_princess_shoes.py` (module
-note), `projects/pop-princess/review/stage5-shoes-uv.json`. Status: open
+note), `projects/pop-princess/review/stage5-shoes-uv.json`.
+- Status: folded into the skill's references/uv-layout.md (Method step 5, camera rays in the game's loops) (2026-12-03)
 
 ### 2026-12-02 · Skinning · A cuff up to the knee meets the thigh in every bend; baggy folds meet each other in the sneak (Pop Princess warmers, stage 4)
 The Aerobics footwear weights (`sl.FootwearWeights`, Knee 1.0 over the calf) on warmers whose top is 52 cm, the knee
@@ -444,8 +451,8 @@ only, so the knee region (15, z 0.364-0.542) stays drawn under the cuff; a dark 
 the bare body (rendered with the warmer hidden). Tip: compare a tall cuff with the bare calf's own depth into the
 thigh (`find_nearest` from the thigh's triangles), not with zero. Evidence:
 `projects/pop-princess/review/stage4-shoes-poses.json`, `stage4-shoes-poses-sheet.png`. The user, shown the sheets
-with the cuff and the sneak named: "yes move on to the UVs" (weights saved as they are). Status: open (in-game check
-pending).
+with the cuff and the sneak named: "yes move on to the UVs" (weights saved as they are).
+- Status: folded into the skill's references/skinning.md ("What the counts don't tell": compare a tall cuff with the bare calf's own depth) (2026-12-03). The warmers passed in game since.
 
 ### 2026-12-02 · Modelling · A slouched warmer's front rests on the laces; tucked under its folds it reads as a shelf (Pop Princess warmers)
 
@@ -461,7 +468,8 @@ under a narrow lace bump (smooth max(radius, needed) a few times). Before those,
 crossings at the front hem. A hem curled under tighter than the knit is thick (exponent 0.5 on a 5 mm knit) crossed
 its own lining; 0.8 did not. The folds now use the Aerobics shape and point count: 22,400 triangles the pair, against
 57,856. Evidence: `projects/pop-princess/review/warmers-v1-v2-compare.png`, `stage3-warmers.json`. The user kept
-this version: "yes let's keep this one and move on". Status: open.
+this version: "yes let's keep this one and move on".
+- Status: folded into the skill's references/modelling.md ("Scrunched rolls": a slouched hem rests on what is under it) (2026-12-03)
 
 ### 2026-12-02 · Modelling · Slouched knit rolls are an object, not a cloth drop (Pop Princess warmers)
 `tools/drop_pop_princess_warmers.py` with the Y2K jeans' settings (mass 0.3, gravity 4, tension 40), a tube 140 x 165
@@ -487,7 +495,8 @@ all round, it made a cone onto the shoe); edges turned 5 mm thick (2.5 read as a
 cure for v1's tyres (modelling.md, "Scrunched rolls", from the Aerobics warmers: crest a third up, exponents 0.5 under
 and 1.0 over, 23,040 triangles the pair, passed in game on its first build); I read it only when the user asked how
 those were built. Before building a kind of piece made here before, read its outfit's script and the skill's entry
-for it. Status: open.
+for it.
+- Status: folded into the skill's references/marvelous-designer.md §1 (Blender's cloth doesn't bunch a knit tube; MD does) and references/modelling.md ("Scrunched rolls": read the earlier script first) (2026-12-03). The title's rule was overtaken: the MD drape replaced the object and passed in game (1.0.0.8).
 
 ### 2026-12-02 · Modelling · A slim vulcanised high-top on shoelib: measure the profile with rays, clamp the toe cap under the toe (Pop Princess shoes)
 `tools/create_pop_princess_hightops.py`. Three things the first runs showed:
@@ -503,7 +512,8 @@ for it. Status: open.
   from the outline. The groove and step heights take the underside where the wall stands, not under the station:
   at the rising heel and toe they folded by up to 2.5 mm.
 The Aerobics and Y2K shoes ran the foot box 11-14 cm tall behind the instep. Lowered to 7 cm here, the clay barely
-changed: on this body the ankle tube (leg + 5 mm) is what a 14 cm collar looks like, and the warmer hides it. Status: open.
+changed: on this body the ankle tube (leg + 5 mm) is what a 14 cm collar looks like, and the warmer hides it.
+- Status: folded into the skill's references/footwear.md §1 (a sneaker reads by how slim it is) and §3 (a slim high-top on shoelib) (2026-12-03)
 
 ### 2026-12-02 · Modelling · A pleated skirt's waistband: one column per angle above the seam, the pleats' walls end in triangles there (Pop Princess skirt)
 The skirt test ran the knife pleats to the top edge at 2 mm deep, so their walls drew lines through the waistband. The
@@ -513,7 +523,8 @@ deep [measured on the approved front view], 1 mm proud, eased into the seam over
 flat (depth 0), so each crease and the next root weld into one point and the wall between them starts as a triangle;
 they open to 2 mm within 12 mm. The lining is the same smooth tube 3 mm inside for the band and the pleats, so the top
 closure is plain quads. 13,056 triangles (test B 12,992), 0 self crossings; the lining meets the skin at the waist as on
-the test, hidden under the band and the skin [measured, `projects/pop-princess/review/stage3-skirt.json`]. Status: open.
+the test, hidden under the band and the skin [measured, `projects/pop-princess/review/stage3-skirt.json`].
+- Status: folded into the skill's references/modelling.md ("A waistband over pleats is a smooth tube") (2026-12-03)
 
 ### 2026-12-02 · Modelling · A deep scoop is a cut through a relaxed crew-neck shell, not a panel's top edge (Pop Princess top)
 The Pop Princess crop tee started as the Y2K tee's script with the scoop as the front and back panels' top edge. With a
@@ -538,7 +549,7 @@ in the 12 mm above it, the facing clears the skin by 3.3 mm. The approved view s
 so the Sock Hop top's hull push applies (valley 0-3.5 mm, the Y2K tee's way sank 23-28 mm).
 - Evidence: `tools/create_pop_princess_top.py` (docstring and comments carry each number);
   `projects/pop-princess/review/top-v1-clay.png`, `top-v2-clay.png`, `top-v3-clay.png`
-- Status: open
+- Status: folded into the skill's references/modelling.md ("A deep neckline is a cut through a relaxed shell") (2026-12-03)
 
 ### 2026-12-02 · Skinning · A skinned short skirt's run faults were the skirt crossing itself; thickness changes how a fold looks
 The user's run screenshots of the Pop Princess test skirt circled white slivers at the back centre and a dark notch at
@@ -557,7 +568,7 @@ triangles in the skirt against 7,168.
 - In game (2026-12-02): the thick one-sided skirt picked over the thin one ("the thicker version looks the best"); no
   clipping on elves and drow; the front-hip crease still shows on humans and half-elves (the human loops swing the hip
   further) and was accepted ("good enough").
-- Status: open
+- Status: folded into the skill's references/skinning.md ("Short skinned skirts": the skirt crossing itself; one-sided with a lining) (2026-12-03)
 
 ### 2026-12-02 · Skinning · A skirt held 2 mm off the skin: cut what lies under it, hide the leg to the hem
 **Refuted in game for the leg (1.0.0.3):** the thighs hidden to 4 mm above the hem showed as holes ("you can clearly
@@ -574,7 +585,7 @@ body" must judge inside against the whole body and only then ask whether that sp
 faces alone it read 87 mm at rest, because the faces along a masked region's cut edge face sideways.
 - Evidence: `docs/validation.md`, "Pop Princess rough test 1.0.0.3"; `tools/create_pop_princess_test.py` (`build_skin`,
   `--measure`)
-- Status: open
+- Status: folded into the skill's references/skinning.md ("Short skinned skirts": legs back to the hem, under-layers closer or cut, judging inside against the whole body) (2026-12-03)
 
 ### 2026-12-02 · Cloth · A painted bell read as "puffed out" in game; measure the gap to the skin, and the colliders
 The Pop Princess views were approved ("absolutely perfect"), and the bell built from their outline was rejected in game:
@@ -589,7 +600,7 @@ for one property can be withdrawn after a test ("recommending sock hop dress was
 withdrawal where the example was written down.
 - Evidence: `docs/validation.md`, "Pop Princess rough test 1.0.0.1"; `tools/pop_princess_lib.py` (`drape_table`,
   `fit_tables`)
-- Status: open
+- Status: folded into the skill's references/cloth.md §2 (a painted outline is a silhouette; close means skinned; a withdrawn example) (2026-12-03)
 
 ### 2026-12-02 · Cloth · A skirt block-out measured beside a skirt that passed in game
 The Pop Princess mini, its painted outline skinned like the Sock Hop skirt, posed in HUM_F's and ELF_F's loops
@@ -605,7 +616,7 @@ rolled hem curling under (58 to 36 cm wide), which pinched the block-out's hem o
 above (z 0.88). The game's default human underwear is a high-waisted full brief; the thong bikini is the elves'
 (`HUM_F_CLT_Elves_Underwear_A`), the user's example for the built-in briefs.
 - Evidence: `projects/pop-princess/review/skirt-blockout.json`, `skirt-blockout-sheet.png`
-- Status: open
+- Status: folded into the skill's references/cloth.md §9 (read every number beside a skirt that passed; outline traps) (2026-12-03)
 
 ### 2026-12-02 · Reference · Side views painted on a body without arms; weld the body's seams before capping
 The Mosh Pit trial found the near hand hides the hip in a side view. `tools/refpack_body_views.py --no-arms=1` now drops
@@ -616,7 +627,7 @@ Welding the copy first (`remove_doubles`, 1e-5) leaves only the neck and the two
 The head is pasted from the earlier side render above z 156.8 (the body ends at 157.3). The model then paints the shoulder
 as a capped armhole, not a sleeve: take the sleeves from the front and back views. Pop Princess sides: drift 1-4 mm.
 - Evidence: `projects/pop-princess/reference/four-views-sheet.png`; `reference/game/pop-princess/refpack/in/body-left-noarms.png`
-- Status: open
+- Status: folded into docs/reference-pack-workflow.md ("Side views on a body without arms") and the skill's references/folds.md §5 (leave such views out of folds) (2026-12-03)
 
 ### 2026-12-02 · Working with the user · Pop Princess intake: the Aerobics high-tops read as boots; warmers baggier, like the Y2K jeans' hem
 Looking back at the Aerobics Instructor footwear (passed in game 2026-11-23), the user was "never quite happy" with it:
@@ -627,7 +638,7 @@ reads, not only by its fit, and slouched knit is a cloth drop, not sculpted roll
 underside of the breast is the Y2K tee riding higher, "no nipple".
 - Evidence: `projects/pop-princess/reference/pack/objects.md`; `tools/drop_y2k_jeans.py`;
   `projects/aerobics/review/stage3d-warmers.png`
-- Status: open
+- Status: folded into the skill's references/footwear.md §1 (a sneaker reads by how slim it is) and references/marvelous-designer.md §1 (the bagginess the user meant came from a drape, not a Blender cloth drop) (2026-12-03)
 
 ### 2026-12-01 · In game · Harlequin Motley 1.0.0.1: a pendant "glued to the chest", straps that "don't connect"
 The user's first look at the Motley in game found two faults, both from choices made to avoid clipping:

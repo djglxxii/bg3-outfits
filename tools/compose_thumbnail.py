@@ -1,4 +1,5 @@
-"""The mod.io thumbnail, put together by script (docs/modio-thumbnail-template.md, the three-item layout).
+"""The mod.io thumbnail, put together by script (docs/modio-thumbnail-template.md): three panels, or two equal tall
+panels when the spec lists two items (the bag is never shown as an item: the user, 2026-12-03).
 
   python tools/compose_thumbnail.py --spec=projects/<bundle>/thumbnail.json [--out=<png>] [--tagline=<text>] [--hero=<png>] [--dot=x,y]
 
@@ -88,6 +89,32 @@ band = np.array([14, 9, 5], np.float32) + glow[..., None] * np.array(GLOW, np.fl
 m = (np.clip((xx - TB[0]) / SIDE, 0, 1) * np.clip((TB[2] - xx) / SIDE, 0, 1) * np.clip((yy - TB[1] + 1) / 3, 0, 1) * np.clip((TB[3] - yy) / 12, 0, 1))[..., None]
 img[TB[1]:TB[3], TB[0]:TB[2]] = img[TB[1]:TB[3], TB[0]:TB[2]] * (1 - m) + band * m
 img[194:216, 1495:1565] = img[194:216, 1420:1490]                # a boot's pull loop crossed this panel's top line on the plate
+if len(ITEMS) == 2:
+    # Two items, two tall panels of equal width, as on Sock Hop's cover: the bag is not shown as an item (the user,
+    # 2026-12-03). Each is the plate's tall panel, outline and 3 px round it, widened by repeating plain columns either
+    # side of its centre gem (the corners and the gem keep their shape). Its left half is its right half mirrored: on
+    # the plate the left side touches Derethee's painting and the old leader line's tip. Between and round the panels the
+    # plate's own backdrop, the old panels erased into it (the right-hand outer edge lies where the old one did).
+    M, ADD, GAP = 3, 65, 56
+    tall = src[200:1024, 644 - M:1133 + M + 1]
+    half = tall[:, tall.shape[1] // 2:]
+    tall = np.concatenate([half[:, ::-1], half], 1)
+    mid, q = tall.shape[1] // 2, tall.shape[1] // 4
+    wide = np.concatenate([tall[:, :mid - 60], np.repeat(tall[:, q:q + 1], ADD // 2, 1), tall[:, mid - 60:mid + 60],
+                           np.repeat(tall[:, 3 * q:3 * q + 1], ADD - ADD // 2, 1), tall[:, mid + 60:]], 1)
+    x1a = 1133 + ADD
+    x0b = x1a + GAP
+    erase((1134, 192, 1822, 1031), size=41, blur=14, soft=6)    # the old panels' outlines, gone into the plate's backdrop
+    # each row only from its outline's left edge to its right edge (gold: brightest channel over 90), 1 px either side,
+    # so the corners' outsides stay the backdrop already there
+    lit = wide.max(2) > 90
+    for x0 in (644 - M, x0b - M):
+        for r in range(wide.shape[0]):
+            cols = np.flatnonzero(lit[r])
+            if len(cols):
+                a0, a1 = max(cols[0] - 1, 0), min(cols[-1] + 2, wide.shape[1])
+                img[200 + r, x0 + a0:x0 + a1] = wide[r, a0:a1]
+    PANELS = [((644, 204, x1a, 1019), 1003), ((x0b, 204, x0b + x1a - 644, 1019), 1003)]
 for (x0, y0, x1, y1), rule in PANELS:                            # the panels' insides, down to just above the label rule
     box = (x0 + 4, y0 + 4, x1 - 4, rule - 10)
     yy, xx = np.mgrid[box[1]:box[3], box[0]:box[2]].astype(np.float32)
@@ -95,6 +122,14 @@ for (x0, y0, x1, y1), rule in PANELS:                            # the panels' i
     r = np.sqrt(((xx - cx) / (x1 - x0)) ** 2 + ((yy - cy) / (y1 - y0)) ** 2)
     fill = np.array([30, 20, 9], np.float32) * (1 - 1.25 * np.clip(r, 0, 0.62))[..., None] + np.array([7, 5, 2], np.float32)
     m = feather(box, 2)
+    if len(ITEMS) == 2:                                          # only inside the outline: the corners' outsides are erased backdrop
+        lit = img[box[1]:box[3], x0 - 3:x1 + 4].max(2) > 90
+        inside = np.zeros(lit.shape[0:1] + (box[2] - box[0],), np.float32)
+        for r in range(lit.shape[0]):
+            cols = np.flatnonzero(lit[r]) + (x0 - 3) - box[0]
+            if len(cols) > 1:
+                inside[r, max(cols[0] + 2, 0):max(cols[-1] - 1, 0)] = 1
+        m = m * inside[..., None]
     img[box[1]:box[3], box[0]:box[2]] = img[box[1]:box[3], box[0]:box[2]] * (1 - m) + fill * m
 
 # the left third: the painting, fading into the dark before the panels
@@ -220,7 +255,8 @@ for (slug, icon, label), ((x0, y0, x1, y1), rule) in zip(ITEMS, PANELS):
     text_h = (asc + desc - 8) * lines
     text_top = rule - 16 - text_h
     put(layer, (x0 + x1) / 2, text_top)
-    # an icon name with a folder ("container-icon/<Name>") is the bag's: a two-item outfit shows its bag in the third panel
+    # an icon name with a folder is read from art/<folder>/ (e.g. art/container-icon/); the cover shows worn items only,
+    # never the bag (the user, 2026-12-03)
     im = Image.open(ROOT / "projects" / slug / ("art" if "/" in icon else "art/icon") / (icon + ".png")).convert("RGBA")
     im = im.crop(im.getchannel("A").getbbox())
     room_w, room_h = (x1 - x0) - 70, (text_top - 6) - (y0 + 22)

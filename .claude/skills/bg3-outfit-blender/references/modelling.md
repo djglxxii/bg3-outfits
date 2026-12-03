@@ -104,6 +104,21 @@ Libraries: `scripts/meshlib.py` (`import meshlib as ml`), and for shoes and pane
 - `tools/create_y2k_sneakers.py`, `create_y2k_trims.py`, `create_y2k_tee.py`: stepped overlays and drawn sole ridges
   on `shoelib`, patch pockets and a fly cut from the shell, a tee relaxed over the body.
 
+**A deep neckline is a cut through a relaxed shell, not a panel's top edge.** With an 86 mm scoop as the panels' top
+edge, the rows crowded to 0.7 mm where it climbs and the binding folded over them (1,142 self-crossings). Relax the
+shell with a plain crew neck, cut the scoop with an upright elliptic cylinder, and grow the binding from the cut edge:
+0 crossings, bends ≤ 29°, the binding within 1.2 mm of the approved views (`tools/create_pop_princess_top.py`). Four
+details: move grid corners within a third of an edge of the cut onto it before clipping (32 of 123 cells along the cut
+were under 1 mm, after 3); start the binding's raised step half a millimetre up it, on a flat strip; walk the binding
+up from the cut pushing out only where too close; fewer columns where the cut takes most of a region (10 on the crew's
+shoulder, not 24). A crop hem clears the bust's overhang when set off the widest section in the 12 mm above it.
+
+**A waistband over pleats is a smooth tube.** Knife pleats run to the top edge draw their walls through the band. Build
+the band as one column per angle above the seam (31 mm deep, 1 mm proud, eased in over 4 mm, all from the approved
+view or [mine]); at the seam the pleats are flat, so a crease and the next root weld into one point and the wall
+between them starts as a triangle, opening to full depth within 12 mm. A lining as the same smooth tube 3 mm inside
+closes the top with plain quads (`tools/create_pop_princess_skirt.py`; 0 crossings; passed in game).
+
 ### Traps when placing on a surface grid
 
 Found building real holes through a patch pocket on a seat (Mosh Pit, 2026-11-29; `tools/create_mosh_pit_shorts_details.py`).
@@ -179,6 +194,18 @@ of the cut opening, the block heel drawn in to a stiletto), the glove from the M
 off). Say in the new script's docstring what is kept and what differs. Two traps from the bodysuit: outline keys by
 depth fraction are not ordered against back-view keys (key the back and side by angle round the torso), and an edge
 read row by row from painted views comes out wavy (draw one smooth line).
+- **Reusing a garment that passed in game: lift the shipped mesh, don't regenerate it.** The libraries change after an
+  outfit ships: rerunning the Y2K tee's generator gave a shell up to 11.2 mm off the one that passed under the bust.
+  Load the shipped piece from its outfit's workbench and change only what the new design needs. Give the generator an
+  option for the variant (`--hem=lettuce|plain`) rather than forking it: with the same vertex order, the difference
+  between two runs is a clean delta to apply to the shipped mesh (`tools/create_pop_princess_covered_tee.py`: 831
+  vertices, at most 4.6 mm; 0 crossings). Check the weights the same way: `skinlib.fitted_top_weights` gave the shipped
+  weights back.
+- **A second item from pieces an item already has** (Pop Princess Mary Janes beside the warmers item that wears the
+  same shoes): a new collection that links the first item's objects, not copies, so a fix reaches both, plus the piece
+  that differs, appended again from its source workbench (`tools/pop_princess_maryjanes_item.py`). Copy instead when
+  the second item needs its own UV map (`uv-layout.md`, "Adding a part to a finished item"). Prove the copy against
+  the source: its Body exported with the same 32,998 vertices in the same order, 0.0 mm off.
 - **A source garment's own structure comes along with it.** Read its surface before building on it: steps, vents,
   the places the body already pokes through, and its self-crossings. Larian's rich doublet brought a 9 mm step beside
   the neck (seen in game as "an unusual vertical ridge below the collar"; the untouched doublet has the same step), a
@@ -201,13 +228,17 @@ read row by row from painted views comes out wavy (draw one smooth line).
 
 ### Draped from a pattern
 
-A garment cut as flat panels and draped in a cloth tool (Marvelous Designer, FashionCraft, Blender's cloth) hangs like
-cloth at rest, but the one tried failed in game: a 39,005-triangle A-pose drape full of real wrinkles, skinned to
-arms-down, was "a complete total mess" (Hello Owlie 1.0.0.7) after passing every check at rest. In the game's idle it
-crossed itself 3,360 times against 360 for the jacket cut from Larian's. Not a stage of the method. If one is tried
-again [mine]: only for a loose, hanging garment with no example to start from, reduced to a smooth shell of the
-triangle count Larian uses, and posed in the game's idle beside a Larian garment before any build. What the trial
-taught about construction is in "First: what object is it?"; the tools' quirks are in `docs/drape-tools.md`.
+Choose the route by what makes the garment's look (`marvelous-designer.md` §1):
+- **Folds that are the look, on a loose tube held at one end** (leg warmers, slouch socks, pushed-up sleeves,
+  scrunched cuffs): drape it in Marvelous Designer. The Pop Princess warmers passed in game on their first drape
+  (1.0.0.8: "They look absoltuely perfect. Don't change a thing.").
+- **A fitted garment with set-in sleeves or a collar:** start from Larian's mesh (next section). The Hello Owlie jacket,
+  draped in A pose and skinned to arms-down, was "a complete total mess" in game (1.0.0.7) after passing every check at
+  rest; in the game's idle it crossed itself 3,360 times against 360 for the jacket cut from Larian's.
+- **Blender's own cloth** settles tails and stacked hems resting on a shoe (`trousers.md`), but didn't bunch a knit
+  tube on a limb.
+The method, the checks a drape needs before it is a game mesh, and its maps are in `marvelous-designer.md`; the tools'
+quirks in `docs/drape-tools.md`. What the jacket trial taught about construction is in "First: what object is it?".
 
 ## Why generators
 
@@ -299,7 +330,11 @@ only, shelved). What the `meshlib` set does, and the faults it fixed [all measur
   range began, every place on a bracer was 55 mm off, and the wrist's girth read 228 mm for 141. Fixed in the
   library: the range now always spans the joint.
 
-**Scrunched rolls** (leg warmers, slouch socks, pushed-up sleeves). Even, round rolls read as stacked tyres.
+**Scrunched rolls** (leg warmers, slouch socks, pushed-up sleeves). Drape them in Marvelous Designer first
+(`marvelous-designer.md`): the Pop Princess warmers' drape replaced three rounds of hand-built rolls and passed in game
+as built. Build them by hand only where a drape isn't possible; the Aerobics warmers passed in game that way. Before
+building a kind of piece made here before, read the earlier outfit's script and this entry: the Pop Princess rolls
+went round-crested ("stacked inflatable rings") before the cure below was read. Even, round rolls read as stacked tyres.
 Three changes make them read as scrunched knit (`tools/create_aerobics_legwarmers.py`, `creases`, `floor`,
 `bump`):
 - each crest sits low, a third of the way up, with a long gentle upper slope and a round turn-under, so it
@@ -311,6 +346,18 @@ Three changes make them read as scrunched knit (`tools/create_aerobics_legwarmer
 
 Put a row of vertices on every crease (rows in each roll's own 0–1 coordinate), or creases alias between
 rows. A tube built as a radial field over (angle, height) can't cross itself.
+- **A slouched hem rests on what is under it.** Tucked back under its own folds over a shoe's collar, the front read as
+  "a shelf" (the user); folds 73-79 mm out with the hem at 59 mm overhung nothing. Set the hem where the laces' slope
+  reaches the folds' line, and never more than the knit's thickness + 2 mm + a slack [mine: 4 mm in front, 20 behind]
+  off what is under it, so the band lies on the laces and flares over the heel. Take the outermost surface from 4 mm
+  under to 14 mm over the hem's height (a ray at its own height misses sloping laces), and smooth max(radius, needed)
+  rather than low-passing the radius (`tools/create_pop_princess_warmers.py`; `warmers-v1-v2-compare.png`).
+- **Refit a finished tube onto a changed under-layer by pushing out from its axis.** Swapped onto heeled shoes, the
+  warmer crossed the new leg, sock and heel in all 238 poses. Pushing each point off the nearest shoe face nicked the
+  tube at a buckle's corners (V-shaped, 9.8 mm); blurring that push with each point's push as a floor compounded to
+  27 mm and 12 self-crossings. What worked: re-measure the leg table on the new leg, push radially to the outermost
+  surface (a ray from outside), blur the displacement six times, push once more: 0 self-crossings, 8.4 mm at most
+  (`create_pop_princess_warmers.py --shoe=maryjane`; `stage3-warmers-maryjanes.json`).
 
 **A roll along a curved edge** (a collar on a neckline, piping on a curve). Three cures from the Sock Hop collar
 (`tools/create_sock_hop_top.py`):

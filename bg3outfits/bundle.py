@@ -1,7 +1,9 @@
 """Combine authored outfit projects into one discoverable BG3 module."""
 from __future__ import annotations
 
+import hashlib
 import json
+import re
 import shutil
 import sys
 import tempfile
@@ -24,6 +26,8 @@ SUMMARY_LIMIT = 250     # characters in mod.io's summary, which the description 
 
 
 MANIFESTS = ("bundle.json", "collection.json")
+RELEASE_VERSION = re.compile(r"\d+\.\d+\.\d+\.\d+")
+FINGERPRINT = re.compile(r"[0-9a-f]{64}")
 CONTAINER_FIELDS = {"name", "description", "template_uuid", "display_handle", "description_handle"}
 
 
@@ -89,7 +93,7 @@ def load_collection(project: Path) -> dict:
         raise ValueError("A project has one bundle.json or one collection.json")
     data = json.loads((project / "collection.json").read_text(encoding="utf-8-sig"))
     fields = {"module", "name", "author", "description", "uuid", "version", "bundles", "container"}
-    if not isinstance(data, dict) or not fields <= set(data) <= fields | {"bodies"}:
+    if not isinstance(data, dict) or not fields <= set(data) <= fields | {"bodies", "released"}:
         raise ValueError("collection.json needs module, name, author, description, uuid, version, bundles "
                          "and container")
     _check_module(data)
@@ -130,9 +134,61 @@ def load_collection(project: Path) -> dict:
             raise ValueError(f"Collection bodies name {name!r}, which is not a member project")
         if not isinstance(listed, list) or not listed or any(b not in RACES for b in listed) or len(set(listed)) != len(listed):
             raise ValueError(f"Collection bodies for {name} must be a list of distinct body codes")
+    # Each outfit as released (the user, 2026-12-03: the pack holds released outfits only and follows each release).
+    released = data.get("released")
+    if not isinstance(released, dict) or set(released) != set(names):
+        raise ValueError("collection.json needs a released record for each bundle, and none for others: "
+                         "run `python outfit.py pack-release <collection> <bundle> <version>`")
+    for name, record in released.items():
+        if (not isinstance(record, dict) or set(record) != {"version", "fingerprint"}
+                or not isinstance(record["version"], str) or not RELEASE_VERSION.fullmatch(record["version"])
+                or not isinstance(record["fingerprint"], str) or not FINGERPRINT.fullmatch(record["fingerprint"])):
+            raise ValueError(f"The released record for {name} needs a version (1.0.0.23) and a fingerprint")
     data["projects"] = projects
     data["treasure_table"] = TREASURE_TABLE
     return data
+
+
+def release_fingerprint(bundle: Path) -> str:
+    """What a collection takes from an outfit: its item projects' sources. The bundle's own version, name, text
+    and promo art are left out, as the collection uses none of them; a version raised after a publish changes
+    nothing here."""
+    from .build import source_hash
+    digest = hashlib.sha256()
+    for member in members(bundle):
+        digest.update(member.name.encode("utf-8") + bytes(1) + bytes.fromhex(source_hash(member)))
+    return digest.hexdigest()
+
+
+def unreleased_changes(project: Path, m: dict) -> list[str]:
+    """The collection's outfits whose sources changed since their recorded release."""
+    return [name for name in m["bundles"]
+            if release_fingerprint(project.parent / name) != m["released"][name]["fingerprint"]]
+
+
+def record_release(project: Path, bundle: str, version: str) -> dict:
+    """Record `bundle` as released at `version` in the collection, adding it if new; returns the record."""
+    if not is_collection(project):
+        raise ValueError(f"{project.name} is not a collection")
+    if not RELEASE_VERSION.fullmatch(version):
+        raise ValueError("The version is the outfit's released build, e.g. 1.0.0.23")
+    member = project.parent / bundle
+    if not (member / "bundle.json").is_file():
+        raise ValueError(f"{bundle} is not an outfit bundle")
+    path = project / "collection.json"
+    original = path.read_text(encoding="utf-8-sig")
+    data = json.loads(original)
+    if bundle not in data["bundles"]:
+        data["bundles"].append(bundle)
+    record = {"version": version, "fingerprint": release_fingerprint(member)}
+    data.setdefault("released", {})[bundle] = record
+    path.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    try:
+        load_collection(project)
+    except ValueError:
+        path.write_text(original, encoding="utf-8")
+        raise
+    return record
 
 
 def collection_icon(project: Path, m: dict) -> list[tuple[str, Path]]:
@@ -337,6 +393,12 @@ def build_bundle(project: Path, *, source_only=False, settings=None) -> Path:
     m = load_bundle(project)
     for warning in bundle_warnings(m):
         print(f"Warning: {warning}", file=sys.stderr)
+    if is_collection(project):
+        changed = unreleased_changes(project, m)
+        if changed:
+            raise ValueError(", ".join(changed) + " changed since the release recorded in collection.json. The pack "
+                             "carries released outfits only: release the change, then run `python outfit.py "
+                             "pack-release <collection> <bundle> <version>`, or put the outfit's source back")
     settings = settings or config()
     dep = installed_dependency(settings)
     for member in members(project):

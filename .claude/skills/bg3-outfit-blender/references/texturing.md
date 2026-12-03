@@ -171,6 +171,9 @@ ao = tl.bake_ao(meshes, 2048, distance=0.03, samples=64)
   (`--rebake`).
 - Cache everything in `reference/game/workbench/build-<outfit>-tex/bake.npz` and redo it when the
   workbench is newer or on `--rebake`. Compose runs many times; the bake shouldn't.
+- **Saving the workbench for something else makes the cache stale.** A re-bake can shift maps that passed in game.
+  When the meshes it bakes didn't change, touch the cache, recompose, and diff the maps against the last build: moving
+  the Pop Princess maker's badge changed only the waistband strip (handbook 2026-12-03, "A second item from pieces").
 
 ## 2. Compose, per texel
 
@@ -234,6 +237,16 @@ material:
   rarely divides a ring: over the last 20 mm before the seam, fade the sample into the one a whole ring
   round (u − circumference), the same round the cross-section, and divide by √((1−s)² + s²) so the fade
   keeps the scan's contrast (`terry_sample` in `tools/texture_aerobics_sweatbands.py`).
+  - **A painted swatch closes without a fade** when the tile holds whole ribs and rows and the ring holds a whole
+    number of tiles. Resample the swatch to whole counts (13 ribs, 66 rows), blending near each end toward the
+    picture one span further in, which is in phase (`wrap_resample`); a cross-fade shortens the tile and breaks the
+    count. Then choose a rib count round the limb that the tile divides (52 = 4 × 13 at a 427 mm calf), and the UV
+    seam's column stops mattering. Read the swatch along the piece's own grid (column round, arc length down), not in
+    world space, so it follows the folds (`tools/texture_pop_princess_shoes.py`, "knit").
+  - **Take the relief from a rounded rib, not the painted section.** A painted rib's groove is about a texel wide and
+    steps (6,025 step texels); a cosine rib with a softer groove (sigma 0.09 of the pitch) at the swatch's own phase,
+    with the rib's section taken out of the stitch layer, stepped on 205. The painted groove stays in the tone.
+  - A draped tube takes its rib from the pattern's own UVs (`marvelous-designer.md` §7).
 - **A print on a piece cut once round closes only at a multiple of its symmetry.** Laid flat, a circle skirt
   (or a flared sleeve, a cone hat) is a slice of a ring, and one straight lattice meets itself across the seam
   turned by the slice's angle: the dots there come out cut or doubled. Cutting them at the seam was rejected
@@ -292,6 +305,14 @@ material:
   `tl.leather_wear` (scuffs, flecks, two crackle networks), `tl.aged_metal` (grime, pits, gloss; the Mosh Pit
   hardware uses it), `tl.plain_weave` and `tl.herringbone` (drawn, 2 × 2 supersampled), and
   `tl.drape_wrinkles(axis=...)` for folds along a limb.
+- **Wear on a dyed part has to be overdone offline.** The dye solve scales a channel's colour to its mean tone, so
+  wear that lightens leather darkens its dye, and only the contrast is left. Scripted wear (tone, roughness, a little
+  height, nothing that moves the dye solve or the drawn borders) at strengths that showed in close-up renders (scuff
+  0.80, cloth 0.35 within 35 mm) was invisible in game ("I can see no difference", Dragon Officer 1.0.0.16). Test it
+  deliberately overdone and dial back: scuff 2.2, crack 1.2, cloth 1.1 within 70 mm passed (1.0.0.17, "this is good";
+  `tools/texture_dragon_officer.py`, "wear (option A)", `--wear=0` off). Place it by where things rub: a piece's own
+  edges, the toe and heel counter, the ankle's crease, free cloth edges, below a belt. A per-item script must guard
+  every piece lookup: a clause for one item's piece broke another item's run.
 - **A zone across a joint is a band, not a falloff from the joint's point.** A distance falloff from a knuckle's
   point peaked near 0.3 at the surface and zoned no texel; a band across the joint, eased along the finger and
   limited to the back of the hand, zoned 2,965 [measured, first Mosh Pit glove, Blender only].

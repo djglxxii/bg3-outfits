@@ -60,6 +60,16 @@ and ribbons
 - **Settle a new kind of cloth with a rough test first:** one block-out drawn several ways in one bag, each its own
   colour, so a screenshot names it (§11). Sock Hop 1.0.0.1's five skirts answered which motion the user wanted in one
   look.
+- **A painted outline is a silhouette, and a painting puffs a skirt out.** The Pop Princess views were approved
+  ("absolutely perfect") and the bell built from their outline was rejected in game: "too puffed out from the body ...
+  a noticeable gap in the waistband area" (1.0.0.1). It stood 0.2-3.5 cm off the skin at the waistband and about 10 cm
+  off the hips. Before a block-out, measure the outline's stand-off from the skin at the waistband and at the hips'
+  widest, and read those numbers to the user beside the views. A photo of the fit the user means settles it.
+- **Close to the body means skinned.** The body's own cloth colliders stand 1.2-2.3 cm outside a close drape below the
+  hip (4.7 cm in front and 8 behind at the waist), so a simulated hem can't hug as a snug skirt does. The Pop Princess
+  mini and the Dragon Officer's short skirt are skinned (`skinning.md`, "Short skinned skirts").
+- **An example picked for one property can be withdrawn after a test** ("recommending sock hop dress was probably a
+  mistake"). Record the withdrawal where the example was written down.
 
 ## 3. The held part
 
@@ -235,6 +245,14 @@ Over every body's own loops, each animation set that wears the mesh (§11) and t
 5. The hands against the cloth: depth, share of frames, millimetres a frame against each sphere's radius, and the
    spheres' room (§7).
 6. After the build, read back the GR2: paint values, particle count and the table's rows (`docs/windows-workflow.md`).
+
+Read every number beside a skirt that passed in game, measured the same way. Every full skirt is crossed 26-41 cm by
+the sprint's and the crouch's thighs, Sock Hop's as much as a new one, and Sock Hop passed. Beside it the Pop Princess
+block-out read clearly: the idle and walk hands sank 60/111 mm into it against 144/162 into Sock Hop's, and the shorter
+skirt met the run's thigh less (`tools/pop_princess_skirt_blockout.py --baseline=1` runs every measure on the shipped
+proxy too; `skirt-blockout.json`). Two traps in reading an outline from a view (`tools/refpack_outline.py`): a white
+skirt on white needs the background flood-filled from the corners, and the last 3-4 cm of rows read the legs and a hem
+curling under, which pinched the hem onto the thighs until held at the width above.
 
 ## 10. Offline previews
 
