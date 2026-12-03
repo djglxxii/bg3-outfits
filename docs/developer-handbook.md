@@ -57,6 +57,34 @@ links to them:
 
 ## Entries
 
+### 2026-12-03 · Release · Icons after a recolour: re-render the reference, and recolour a container by sending its own icon (Pop Princess 1.0.0.21)
+The Wonderbringer dye left the tee and skirt icon white and pink, and the backpack matched the old skirt. Re-rendered
+each set's icon reference from the stage-6 previews (they are dye-mixed, so they show the colours as built:
+`tools/render_pop_princess_icon_refs.py --item=clothes|covered`), named the colours in the prompt as well ("dusty
+mauve-pink ... exactly the colour of the tee in the reference"), and for the bag sent the approved icon first and the
+new reference second, asking for "the same design ... recoloured": it kept the shape, crest, zip and charm and swapped only
+the colours. Three calls, $0.18, all usable first time (`reference/game/pop-princess/refpack/prompts/icon-*-wonderbringer.txt`,
+`icon-covered.txt`; sheet `projects/pop-princess/review/icons-v3-wonderbringer.png`). A dye change is also an icon
+change: check the icons whenever an item's default colours move.
+- Status: open
+
+### 2026-12-03 · Release · A second item from pieces another item already has: share the objects, append what differs (Pop Princess Mary Janes)
+The user asked for Sock Hop's Mary Janes on their own as a fourth Pop Princess item, beside the warmers item that wears
+the same shoes. Method: a new project (`outfit.py new`), a new collection in the workbench that links the shoes item's own
+objects (not copies, so a fix reaches both items) plus the piece that differs, appended again from its source workbench:
+Sock Hop's sock with the lace ruffle the warmers item had deleted (`tools/pop_princess_maryjanes_item.py`). Maps,
+material, distance settings and icon copied from Sock Hop's project. Proof it is a copy: the exported Body has Sock
+Hop's 32,998 vertices and 55,980 triangles at 0.0 mm, in the same order; the distance versions match level for level,
+plus the tiefling knee lip (52 triangles). Rename the existing item when the new one would share its name (here "Pop
+Princess Leg Warmers and Mary Janes"), and add the new item to the bag and the bag's text.
+- Tip: saving the workbench for an unrelated change makes a texture script's bake cache stale, and a re-bake can shift
+  maps that passed in game. When the meshes it bakes didn't change, touch the cache, recompose, and diff the maps
+  against the previous ones: here only the waistband strip changed, where the maker's badge moved to her right
+  (`texture_pop_princess_clothes.py`, MAKER x -45; the render shows the lettering mirrored, as every render of this
+  mirror-handed workbench does; `projects/pop-princess/review/makers-badge-right-hip.png` is flipped to game handedness).
+- 1.0.0.20 installed, not yet seen in game.
+- Status: open
+
 ### 2026-12-03 · Other bodies · A skin piece's edge on a twin body: tuck a lip under the next region (Pop Princess 1.0.0.15)
 The user, on tieflings in the Pop Princess shoes: "where the lower leg joins with the knee you can see a very thin
 line/gap separating the two". The skin twin was in the build (tiefling skin material); the line is geometry. The leg piece
@@ -205,6 +233,15 @@ rolls were approved before, but MD's folds read as cloth: uneven, stacked, each 
 5. **Check**: the export gates, the pose check against the version it replaces (expect more self-crossings in
    motion and contact with the other limb where it's bulkier; neither showed in game here), distance versions,
    and the triangle cost (the warmer pair 35,640, the shoes item 76,584 → 89,824).
+- 2026-12-03, a pair that isn't a mirror copy: the user liked the warmers but didn't want them copied. Drape the
+  other side again by another lengthening path, then mirror only that drape (`pop_princess_md_warmer.py
+  --drape-right=`; the left drape and its weights stay byte for byte). Each drape takes about 20 s. Four paths to 280:
+  100 → 130 → 200 → 280 (r15, picked) kept the stacked rolls with the big roll moved; 190 → 280 bunched lower and
+  flared; straight to 280 and 120 → 180 → 240 → 280 crossed themselves too much for the step-apart pass (30 rounds) and
+  were dropped. r15 vs the old mirror: the top 17 cm the same (band and upper hold it), the folds up to 25 mm off the
+  old surface, the outline up to 9 mm fuller; same triangles, same pose crossings. Render the candidates beside the
+  installed pair from the front, back and side before picking: one looked "different" from the back only
+  (`projects/pop-princess/review/warmer-right-drape-candidates.png`). 1.0.0.19 installed, not yet seen in game.
 - Status: open
 
 ### 2026-12-03 · Cloth · Bunching a tube in Marvelous Designer: place it by import, lengthen the lower piece past 100% (Pop Princess warmer trial)

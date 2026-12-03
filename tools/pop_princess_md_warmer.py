@@ -4,7 +4,7 @@ textured-v1.png). Replaces PP_Warmer; the rolled warmer built by tools/create_po
 collection v1_PP_WarmerRolls (renamed v1_PP_WarmerRolls).
 
   tools\\bin\\blender.cmd --background reference\\game\\workbench\\pop-princess.blend --python-exit-code 1
-      --python tools\\pop_princess_md_warmer.py -- [--drape=<obj>] [--low=2.8] [--thick=10] [--ribs=40] [--save]
+      --python tools\\pop_princess_md_warmer.py -- [--drape=<obj>] [--drape-right=<obj>|same] [--low=2.8] [--thick=10] [--ribs=40] [--save]
 
 The drape (reference/game/pop-princess/md/, made by tools/md_tube_drape.py; docs/developer-handbook.md, 2026-12-03
 "Bunched tubes" and "Bunching a tube in Marvelous Designer") is her left warmer only: three pieces (top band, upper, lower), MD's thin OBJ.
@@ -15,7 +15,8 @@ The drape (reference/game/pop-princess/md/, made by tools/md_tube_drape.py; docs
   maps for this layout.
 - Welded at MD's seams (equal positions), smoothed as in the approved render (factor 0.5, 3 rounds) and given
   --thick mm centred on the sheet (Solidify, even, with a rim), as rendered.
-- Mirrored for her right leg.
+- Her right leg: a second drape of the same tube (--drape-right; lengthened by another path, so its folds differ),
+  built the same way and mirrored. --drape-right=same mirrors the left drape, as up to 1.0.0.18.
 - Both legs' lining kept 2.5 mm [mine] outside the leg skin, the sock and the shoe where it comes nearer (after the
   mirror: the right shoe is not an exact mirror of the left, and the mirrored copy crossed its sole and upper), and
   lifted over the buckles to their height + 2.5 mm (their corners poked 0.7 mm through).
@@ -39,6 +40,10 @@ ARGS = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
 OPT = dict(a[2:].split("=", 1) for a in ARGS if a.startswith("--") and "=" in a)
 SAVE = "--save" in ARGS
 DRAPE = ROOT / OPT.get("drape", "reference/game/pop-princess/md/drape-t15-280.obj")
+# her right leg: its own drape of the same tube, mirrored, so the two legs aren't copies (user 2026-12-03: "I would like for
+# them not to be copied"); --drape-right=same mirrors the left as before
+DRAPE_R = OPT.get("drape-right", "reference/game/pop-princess/md-right/drape-r15-280.obj")
+DRAPE_R = DRAPE if DRAPE_R == "same" else ROOT / DRAPE_R
 LOW = float(OPT.get("low", 2.8))                 # the lower piece's height shrinkage at export (MD run t15)
 THICK = float(OPT.get("thick", 10)) / 1000       # as rendered for the pick [mine]
 RIBS = int(OPT.get("ribs", 40))                  # rib periods round the tube [mine: 0.85 x 421-453 mm / 9.4 mm = 38-41]
@@ -51,91 +56,99 @@ NAME, OLD = "PP_Warmer", "v1_PP_WarmerRolls"
 
 if bpy.context.object and bpy.context.object.mode != "OBJECT":
     bpy.ops.object.mode_set(mode="OBJECT")
-V, pieces, UV = mdlib.read_obj(str(DRAPE), uv=True)
-pieces = sorted(pieces, key=lambda p: int(p[0].split("_")[-1]))      # Pattern_<id> in creation order: band, top, low
-assert len(pieces) == 3, [p[0] for p in pieces]
-y0 = {2: 0.0, 1: SIZES[2][1] * LOW}
-y0[0] = y0[1] + SIZES[1][1]
-total_mm = y0[0] + SIZES[0][1]
-faces, fuv = [], []
-for k, (name, fs) in enumerate(pieces):
-    ix = sorted({i for f in fs for i in f})
-    lo, hi = UV[ix].min(0), UV[ix].max(0)
-    W, H, ws = SIZES[k]
-    hs = LOW if k == 2 else 1.0
-    for f in fs:
-        faces.append(f)
-        cu = []
-        for i in f:
-            a, c = (UV[i] - lo) / (hi - lo)              # MD: u round the piece, v along it (corr(v, height) = 1.0)
-            y_mm = y0[k] + c * H * hs
-            cu.append(((PAD + a * RIBS * PERIOD) / SIZE, (PAD + y_mm / 1000 * PXM) / SIZE))
-        fuv.append(cu)
-print(f"OUT island {RIBS * PERIOD:.0f} x {total_mm / 1000 * PXM:.0f} px of {SIZE} (tube {total_mm:.0f} mm long as cut)")
 
-me = bpy.data.meshes.new("PP_WarmerMD")
-me.from_pydata([tuple(v) for v in V], [], faces)
-me.update()
-ul = me.uv_layers.new(name="UVMap")
-for p, cu in zip(me.polygons, fuv):
-    for l, q in zip(p.loop_indices, cu):
-        ul.data[l].uv = q
-bm = bmesh.new()
-bm.from_mesh(me)
-n0 = len(bm.verts)
-bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=0.0001)
-print(f"OUT welded {n0} -> {len(bm.verts)} vertices")
-bm.to_mesh(me)
-bm.free()
-for p in me.polygons:
-    p.use_smooth = True
-for _ in range(3):                               # empty slots, so Solidify can tag the shell (1) and the rims (2)
-    me.materials.append(None)
-ob = bpy.data.objects.new("PP_WarmerMD_L", me)
-bpy.context.scene.collection.objects.link(ob)
-m = ob.modifiers.new("smooth", "SMOOTH")
-m.factor, m.iterations = 0.5, 3
-m = ob.modifiers.new("solid", "SOLIDIFY")
-m.thickness, m.offset, m.use_even_offset, m.use_rim = THICK, 0.0, True, True
-m.material_offset, m.material_offset_rim = 1, 2   # tags the inner shell (its copied UVs run against its reversed faces) and the rims
-dg = bpy.context.evaluated_depsgraph_get()
-solid = bpy.data.meshes.new_from_object(ob.evaluated_get(dg))
-ob.modifiers.clear()
-ob.data = solid
-# the inner shell: its UVs mirrored across the island (u -> island's far side), so they wind with its faces (the
-# exporter's fold gate counted 17,610 folded triangles otherwise); its knit is the outside's, mirrored
-u0, u1 = PAD / SIZE, (PAD + RIBS * PERIOD) / SIZE
-shell, inner = 0, set()
-uvd = solid.uv_layers.active.data
-for poly in solid.polygons:
-    if poly.material_index == 1:
-        shell += 1
-        inner.update(poly.vertices)
-        for li in poly.loop_indices:
-            uvd[li].uv.x = u0 + u1 - uvd[li].uv.x
-print(f"OUT inner shell: {shell} faces, UVs mirrored")
-# the rims at the open ends: their inner corners kept the outside's UVs, so each rim had no UV area (the gate: 210
-# faces). Each rim's outer corners keep their u and step THICK into the island, a strip of the knit.
-vmid, dv, rims = (PAD + total_mm / 2000 * PXM) / SIZE, THICK * PXM / SIZE, 0
-for poly in solid.polygons:
-    if poly.material_index == 2:
-        rims += 1
-        for li, vi in zip(poly.loop_indices, poly.vertices):
-            if vi not in inner:                          # the outer corners step in (the inner ones folded all 420)
-                uv = uvd[li].uv
-                uv.y += dv if uv.y < vmid else -dv
-for poly in solid.polygons:
-    poly.material_index = 0
-# UVs on a 1/2^20 grid: across MD's seams the same point's u came out one float step apart, the glTF exporter kept the
-# two corners apart, and LSLib (packing them equal) merged them and left the indices past the end (GR2 read-back failed)
-for d in uvd:
-    d.uv = (round(d.uv.x * 1048576) / 1048576, round(d.uv.y * 1048576) / 1048576)
-print(f"OUT rims: {rims} faces given a {THICK * 1000:.0f} mm strip")
-solid.materials.clear()
-bpy.data.meshes.remove(me)
 
-# her right leg: the mirror image
-right = ob.data.copy()
+def build(path, tag):
+    """One left-leg drape: UVs from the pattern, welded, smoothed, thickened, the shell's and rims' UVs fixed."""
+    V, pieces, UV = mdlib.read_obj(str(path), uv=True)
+    pieces = sorted(pieces, key=lambda p: int(p[0].split("_")[-1]))      # Pattern_<id> in creation order: band, top, low
+    assert len(pieces) == 3, [p[0] for p in pieces]
+    y0 = {2: 0.0, 1: SIZES[2][1] * LOW}
+    y0[0] = y0[1] + SIZES[1][1]
+    total_mm = y0[0] + SIZES[0][1]
+    faces, fuv = [], []
+    for k, (name, fs) in enumerate(pieces):
+        ix = sorted({i for f in fs for i in f})
+        lo, hi = UV[ix].min(0), UV[ix].max(0)
+        W, H, ws = SIZES[k]
+        hs = LOW if k == 2 else 1.0
+        for f in fs:
+            faces.append(f)
+            cu = []
+            for i in f:
+                a, c = (UV[i] - lo) / (hi - lo)              # MD: u round the piece, v along it (corr(v, height) = 1.0)
+                y_mm = y0[k] + c * H * hs
+                cu.append(((PAD + a * RIBS * PERIOD) / SIZE, (PAD + y_mm / 1000 * PXM) / SIZE))
+            fuv.append(cu)
+    print(f"OUT {tag}: island {RIBS * PERIOD:.0f} x {total_mm / 1000 * PXM:.0f} px of {SIZE} (tube {total_mm:.0f} mm long as cut)")
+
+    me = bpy.data.meshes.new("PP_WarmerMD_" + tag)
+    me.from_pydata([tuple(v) for v in V], [], faces)
+    me.update()
+    ul = me.uv_layers.new(name="UVMap")
+    for p, cu in zip(me.polygons, fuv):
+        for l, q in zip(p.loop_indices, cu):
+            ul.data[l].uv = q
+    bm = bmesh.new()
+    bm.from_mesh(me)
+    n0 = len(bm.verts)
+    bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=0.0001)
+    print(f"OUT {tag}: welded {n0} -> {len(bm.verts)} vertices")
+    bm.to_mesh(me)
+    bm.free()
+    for p in me.polygons:
+        p.use_smooth = True
+    for _ in range(3):                               # empty slots, so Solidify can tag the shell (1) and the rims (2)
+        me.materials.append(None)
+    ob = bpy.data.objects.new("PP_WarmerMD_" + tag, me)
+    bpy.context.scene.collection.objects.link(ob)
+    m = ob.modifiers.new("smooth", "SMOOTH")
+    m.factor, m.iterations = 0.5, 3
+    m = ob.modifiers.new("solid", "SOLIDIFY")
+    m.thickness, m.offset, m.use_even_offset, m.use_rim = THICK, 0.0, True, True
+    m.material_offset, m.material_offset_rim = 1, 2   # tags the inner shell (its copied UVs run against its reversed faces) and the rims
+    dg = bpy.context.evaluated_depsgraph_get()
+    solid = bpy.data.meshes.new_from_object(ob.evaluated_get(dg))
+    ob.modifiers.clear()
+    ob.data = solid
+    # the inner shell: its UVs mirrored across the island (u -> island's far side), so they wind with its faces (the
+    # exporter's fold gate counted 17,610 folded triangles otherwise); its knit is the outside's, mirrored
+    u0, u1 = PAD / SIZE, (PAD + RIBS * PERIOD) / SIZE
+    shell, inner = 0, set()
+    uvd = solid.uv_layers.active.data
+    for poly in solid.polygons:
+        if poly.material_index == 1:
+            shell += 1
+            inner.update(poly.vertices)
+            for li in poly.loop_indices:
+                uvd[li].uv.x = u0 + u1 - uvd[li].uv.x
+    print(f"OUT {tag}: inner shell: {shell} faces, UVs mirrored")
+    # the rims at the open ends: their inner corners kept the outside's UVs, so each rim had no UV area (the gate: 210
+    # faces). Each rim's outer corners keep their u and step THICK into the island, a strip of the knit.
+    vmid, dv, rims = (PAD + total_mm / 2000 * PXM) / SIZE, THICK * PXM / SIZE, 0
+    for poly in solid.polygons:
+        if poly.material_index == 2:
+            rims += 1
+            for li, vi in zip(poly.loop_indices, poly.vertices):
+                if vi not in inner:                          # the outer corners step in (the inner ones folded all 420)
+                    uv = uvd[li].uv
+                    uv.y += dv if uv.y < vmid else -dv
+    for poly in solid.polygons:
+        poly.material_index = 0
+    # UVs on a 1/2^20 grid: across MD's seams the same point's u came out one float step apart, the glTF exporter kept the
+    # two corners apart, and LSLib (packing them equal) merged them and left the indices past the end (GR2 read-back failed)
+    for d in uvd:
+        d.uv = (round(d.uv.x * 1048576) / 1048576, round(d.uv.y * 1048576) / 1048576)
+    print(f"OUT {tag}: rims: {rims} faces given a {THICK * 1000:.0f} mm strip")
+    solid.materials.clear()
+    bpy.data.meshes.remove(me)
+    return ob
+
+
+ob = build(DRAPE, "L")
+# her right leg: its own drape, mirrored
+rob = build(DRAPE_R, "R")
+right = rob.data.copy()
 right.transform(np.diag([-1.0, 1.0, 1.0, 1.0]).tolist())
 bm = bmesh.new()
 bm.from_mesh(right)
@@ -149,7 +162,10 @@ final = bpy.data.meshes.new(NAME)
 bm.to_mesh(final)
 bm.free()
 bpy.data.meshes.remove(right)
-bpy.data.objects.remove(ob)
+for o in (ob, rob):
+    me = o.data
+    bpy.data.objects.remove(o)
+    bpy.data.meshes.remove(me)
 # keep it off the leg: nearest point on the leg skin, sock and shoe; inside or nearer than CLEAR -> out along its normal
 obs = [bpy.data.objects[n] for n in ("SH_Leg_Skin", "SH_Sock", "SH_ShoeUpper", "SH_ShoeSole", "SH_ShoeStrap", "SH_ShoeBuckle")]
 LV, LF = [], []

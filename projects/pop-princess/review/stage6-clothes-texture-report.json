@@ -116,7 +116,7 @@
  },
  "makers_badge": {
   "on": true,
-  "x": 45.0,
+  "x": -45.0,
   "w": 57.0,
   "h": 23.5,
   "corner": 2.0,
@@ -126,9 +126,9 @@
   "emb_tone": 0.18,
   "emb_rough": 0.18,
   "label_tone": 0.03,
-  "centre_x_mm": 45.0,
-  "texels": 18191,
-  "letters_texels": 2650,
+  "centre_x_mm": -45.0,
+  "texels": 18195,
+  "letters_texels": 2588,
   "texels_per_mm": 3.84
  },
  "print": {
@@ -153,7 +153,7 @@
   "band_in": 2.81,
   "sleeve_in": 5.19,
   "hem_in": 5.01,
-  "waistband": 5.59,
+  "waistband": 5.64,
   "pleats": 3.1,
   "lining": 0.0,
   "edge": 3.06,

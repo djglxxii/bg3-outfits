@@ -14,9 +14,11 @@ tools/make_lods.py gives each item its distance versions.
   reshaped lower leg on the character's skin (skin_suffix "_Skin"; the local body's triangles, so the GLB is not in Git),
   Warmer the warmers on their own maps (layer_suffix "_Warmer", Warmer_BM...), all on CHAR_BASE_AlphaTest_2S. (Until
   then: the high-tops' upper and sole with the warmers as one mesh.)
+- The Mary Janes alone (projects/pop-princess-maryjanes, 2026-12-03): Sock Hop's shoes item copied, the same pieces
+  without the warmers and with Sock Hop's ruffled sock (PP_MJ_Sock; tools/pop_princess_maryjanes_item.py), on Sock Hop's maps.
 
   blender.cmd --background reference/game/workbench/pop-princess.blend --python-exit-code 1
-      --python tools/export_pop_princess.py -- [--item clothes|covered|shoes]
+      --python tools/export_pop_princess.py -- [--item clothes|covered|shoes|maryjanes]
 """
 import sys
 from pathlib import Path
@@ -35,6 +37,9 @@ ITEMS = {
     "shoes": ("pop-princess-shoes", ("PP_ShoesItem",),
               [("Body", ["SH_ShoeUpper", "SH_ShoeSole", "SH_ShoeStrap", "SH_ShoeBuckle", "SH_Sock"]),
                ("Skin", ["SH_Leg_Skin", "PP_KneeLip"]), ("Warmer", ["PP_Warmer"])], ({}, {})),
+    "maryjanes": ("pop-princess-maryjanes", ("PP_MaryJanesItem",),
+                  [("Body", ["SH_ShoeUpper", "SH_ShoeSole", "SH_ShoeStrap", "SH_ShoeBuckle", "PP_MJ_Sock"]),
+                   ("Skin", ["SH_Leg_Skin", "PP_KneeLip"])], ({}, {})),
 }
 if ONLY not in (None, *ITEMS):
     raise SystemExit(f"--item {ONLY}: items: {', '.join(ITEMS)}")

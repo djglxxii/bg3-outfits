@@ -312,7 +312,9 @@ BADGE = dict(file=ROOT / "projects/pop-princess-clothes/art/print/charisma20-bad
              s_mid=float(OPTS.get("badge-s", 70.0)))      # its centre, mm up the cloth from the hem at the centre line [mine]
 # The maker's badge on the waistband's back (the user, 2026-12-03: "place the marker's badge on the back of the skirt,
 # like discretely stitched in"): sizes from shared/badge (57 x 23.5 mm), the rest [mine]. --maker=0 leaves it off.
-MAKER = {"on": OPTS.get("maker", "1") != "0", "x": float(OPTS.get("maker-x", 45.0)), "w": 57.0, "h": 23.5, "corner": 2.0,
+# x: its centre, mm from the centre back; -X is her right (the workbench is mirror-handed). First at +45, her left; the
+# user, 2026-12-03: "I believe you have it on the model's left. let's move it to the right" -> -45.
+MAKER = {"on": OPTS.get("maker", "1") != "0", "x": float(OPTS.get("maker-x", -45.0)), "w": 57.0, "h": 23.5, "corner": 2.0,
          "raise": 0.08, "row": 1.8, "emb_h": 0.10, "emb_tone": 0.18, "emb_rough": 0.18, "label_tone": 0.03}
 GOLD = (238, 200, 105)                                # the crown's foil, sRGB [mine]
 TONE = dict(cloth=0.93, inside=0.90, thread=0.97, skirt=0.95, lining=0.86, edge=0.92, briefs=0.93)

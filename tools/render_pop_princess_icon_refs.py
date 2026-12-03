@@ -2,14 +2,16 @@
 Never saves.
 
   blender.cmd --background reference/game/workbench/pop-princess.blend --python-exit-code 1
-      --python tools/render_pop_princess_icon_refs.py -- [--item=clothes|shoes] [--size=1024] [--samples=128] [--out=<dir>]
+      --python tools/render_pop_princess_icon_refs.py -- [--item=clothes|covered|shoes] [--size=1024] [--samples=128] [--out=<dir>]
 
 Each item is rendered on its own (no body) with iconref.py, textured with its stage-6 previews (the clothes' badge and
-the 2026-12-03 colours: white tee, pink skirt and briefs; white warmers, cream high-tops). The workbench is
+the colours as built: since 2026-12-03 the Colors of Faerun "Wonderbringer" dye on the tee and skirt; white warmers,
+black Mary Janes). The workbench is
 mirror-handed, so the pictures are flipped, as in game. They go to projects/<slug>/review/icon-reference.png with a 64 px
 copy beside it; --out sends them elsewhere. They are references for an image model, not the icons.
 
 - clothes: the crop tee, the pleated mini and the briefs, as worn by an invisible figure, front quarter.
+- covered: the Modest Tee and Skirt (the Y2K-length tee), the same way.
 - shoes: the pair of Mary Janes with their leg warmers, as they stand, front quarter.
 """
 import sys
@@ -43,6 +45,13 @@ def clothes():
     return objs, floats("dir", "-.25,1.0,.10")
 
 
+def covered():
+    # the Modest Tee and Skirt (2026-12-03): the Y2K-length tee and the skirt and briefs copies, on their own atlas
+    objs = [ir.still(o) for o in pieces("PP_TeeCoveredItem")]
+    ir.paint(objs, ir.preview_material("covered", CACHE / "build-pop-princess-covered-tex"))
+    return objs, floats("dir", "-.25,1.0,.10")
+
+
 def shoes():
     # since 2026-12-03 the Sock Hop Mary Janes (their own maps' previews) under the warmers (the high-tops' atlas, whose
     # warmer part the refit warmer keeps: its UVs were copied by index, tools/pop_princess_warmer_uv_copy.py)
@@ -53,8 +62,8 @@ def shoes():
     return objs, floats("dir", "-.70,1.0,.25")
 
 
-SLUG = dict(clothes="pop-princess-clothes", shoes="pop-princess-shoes")
-for key, make in dict(clothes=clothes, shoes=shoes).items():
+SLUG = dict(clothes="pop-princess-clothes", covered="pop-princess-covered", shoes="pop-princess-shoes")
+for key, make in dict(clothes=clothes, covered=covered, shoes=shoes).items():
     if OPTS.get("item") not in (None, key):
         continue
     cam = ir.setup(int(OPTS.get("size", 1024)), int(OPTS.get("samples", 128)), env=OPTS.get("env", "studio.exr"),

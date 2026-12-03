@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "module": "PopPrincessShoes",
-  "name": "Pop Princess Mary Janes",
+  "name": "Pop Princess Leg Warmers and Mary Janes",
   "author": "djgLXXII",
   "description": "Block-heel Mary Janes with a buckled strap and ankle socks, worn under chunky ribbed leg warmers.",
   "version": [
     1,
     0,
     0,
-    18
+    21
   ],
   "uuid": "46aa87ce-d603-49c3-b386-944db4a146a4",
   "template_uuid": "ac791467-7610-4ae2-8082-59d9d8460980",

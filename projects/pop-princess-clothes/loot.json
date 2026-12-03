@@ -1,14 +1,15 @@
 {
   "delivery": "container",
   "name": "Pop Princess Backpack",
-  "description": "Open this backpack to find the Pop Princess Peekaboo Tee and Skirt, the Pop Princess Modest Tee and Skirt and the Pop Princess Mary Janes.",
+  "description": "Open this backpack to find the Pop Princess Peekaboo Tee and Skirt, the Pop Princess Modest Tee and Skirt, the Pop Princess Leg Warmers and Mary Janes, and the Pop Princess Mary Janes.",
   "template_uuid": "fa43803e-7342-48d9-bb79-30c00a706401",
   "display_handle": "h26a3ec9dgdd3ag41b7gb52eg961360a1ec0a",
   "description_handle": "hc2e4793cg12c0g4dbfg8243gedb6c7149efb",
   "items": [
     "ARM_PopPrincessClothes",
     "ARM_PopPrincessCovered",
-    "ARM_PopPrincessShoes"
+    "ARM_PopPrincessShoes",
+    "ARM_PopPrincessMaryJanes"
   ],
   "icon_frame": "#CE84A2"
 }
