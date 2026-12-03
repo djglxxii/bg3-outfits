@@ -36,10 +36,10 @@ def settings(project: Path) -> dict:
     if not path.is_file():
         return {"normal_encoding": "rg", "colors": {}, "mask_slots": [], "shader": "CHAR_BASE",
                 "vertex_color_mask": False, "glass_suffix": None, "skin_suffix": None, "two_sided_suffix": None,
-                "layer_suffix": None}
+                "layer_suffix": None, "locked_colors": []}
     data = json.loads(path.read_text(encoding="utf-8-sig"))
     if set(data) - {"normal_encoding", "colors", "mask_slots", "shader", "vertex_color_mask", "glass_suffix",
-                  "skin_suffix", "two_sided_suffix", "layer_suffix"}:
+                  "skin_suffix", "two_sided_suffix", "layer_suffix", "locked_colors"}:
         raise ValueError("Unknown art/material.json fields")
     # True: the mesh carries COLOR_0 hide codes that other items' mask slots act on, as vanilla
     # trousers paint G = 20 under the boot line for footwear's Pants slot.
@@ -84,6 +84,11 @@ def settings(project: Path) -> dict:
             raise ValueError(f"{name} must be three linear colour values between 0 and 1")
     if not isinstance(data["mask_slots"], list) or any(not isinstance(s, str) or s not in MASK_SLOTS for s in data["mask_slots"]):
         raise ValueError("Unsupported vertex colour mask slot")
+    # Colours a dye must not change (a full-colour print on a channel whose colour is white): ExportAsPreset is off on
+    # them and they stay out of the default preset. Unproven in game when added (Pop Princess 1.0.0.11, 2026-12-03).
+    data.setdefault("locked_colors", [])
+    if not isinstance(data["locked_colors"], list) or any(c not in data["colors"] for c in data["locked_colors"]):
+        raise ValueError("locked_colors must list parameters that colors sets")
     return data
 
 

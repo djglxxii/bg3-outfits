@@ -1,0 +1,36 @@
+{
+ "method": "the leg piece's weights (Sock Hop); rigid shin/foot below z 0.25",
+ "leg_rigid_departure": 0.0,
+ "warmer_left_by_height": {
+  "0.10": {
+   "Ankle_L": 0.2,
+   "Knee_L": 0.8
+  },
+  "0.20": {
+   "Ankle_L": 0.2,
+   "Knee_L": 0.8
+  },
+  "0.26": {
+   "Ankle_L": 0.2,
+   "Knee_L": 0.8
+  },
+  "0.30": {
+   "Ankle_L": 0.187,
+   "Knee_L": 0.813
+  },
+  "0.36": {
+   "Ankle_L": 0.058,
+   "Knee_L": 0.942
+  },
+  "0.40": {
+   "Knee_L": 1.0
+  },
+  "0.46": {
+   "Knee_L": 1.0
+  },
+  "0.52": {
+   "Knee_L": 1.0
+  }
+ },
+ "summary": "PP_Warmer: 17820 verts, influences {1: 6418, 2: 11402}, Knee_L 0.45, Knee_R 0.45, Ankle_R 0.05, Ankle_L 0.05"
+}

@@ -102,6 +102,33 @@
    1.38
   ]
  },
+ "wear": {
+  "strength": 1.0,
+  "leather": {
+   "scuff": 2.2,
+   "crack": 1.2,
+   "crack_h": 0.08,
+   "rough": 0.25,
+   "base": 0.45,
+   "edge_mm": 12.0,
+   "texels": 2327948,
+   "zone_p50_95": [
+    0.69,
+    0.95
+   ],
+   "scuff_p95": 0.567,
+   "crack_p95": 0.496
+  },
+  "cloth": {
+   "pale": 1.1,
+   "rough": 0.15,
+   "edge_mm": 70.0,
+   "belt_band_mm": 100.0,
+   "base": 0.25,
+   "texels": 5942706,
+   "rubbed_share": 0.115
+  }
+ },
  "item": "tunic",
  "size": 4096,
  "texels": 9212601,
@@ -123,9 +150,9 @@
  },
  "colours": {
   "Cloth_Primary": [
-   0.1405,
-   0.0055,
-   0.007
+   0.1266,
+   0.005,
+   0.0063
   ],
   "Custom_1": [
    0.9828,
@@ -133,9 +160,9 @@
    0.0357
   ],
   "Leather_Primary": [
-   0.1742,
-   0.0558,
-   0.0287
+   0.1262,
+   0.0404,
+   0.0208
   ],
   "Metal_Primary": [
    0.9767,
@@ -151,7 +178,7 @@
     0.0024,
     0.003
    ],
-   "mean_tone": 0.436,
+   "mean_tone": 0.484,
    "texels": 5942706,
    "over_1": false
   },
@@ -173,7 +200,7 @@
     0.0226,
     0.0116
    ],
-   "mean_tone": 0.42,
+   "mean_tone": 0.58,
    "texels": 2329717,
    "over_1": false
   },
@@ -190,14 +217,14 @@
   }
  },
  "tone_over_1_share": {
-  "cloth": 0.0036,
+  "cloth": 0.0234,
   "gold": 0.0,
   "keeper": 0.0,
-  "leather": 0.0023,
+  "leather": 0.0713,
   "potionl": 0.0,
   "thread": 0.0
  },
- "height_steps": 4203,
+ "height_steps": 4227,
  "lines": {
   "DO_Belt": {
    "edges": 4,
@@ -216,13 +243,13 @@
   "cloth": {
    "texels": 5942706,
    "tone": [
-    0.194,
-    0.39,
-    0.701
+    0.2,
+    0.419,
+    0.851
    ],
    "rough": [
-    0.84,
-    0.915,
+    0.847,
+    0.926,
     0.97
    ],
    "tilt_deg": 2.82,
@@ -261,17 +288,17 @@
   "leather": {
    "texels": 2327948,
    "tone": [
-    0.165,
-    0.37,
-    0.642
+    0.206,
+    0.486,
+    1.0
    ],
    "rough": [
-    0.564,
-    0.639,
-    0.745
+    0.581,
+    0.672,
+    0.83
    ],
-   "tilt_deg": 3.93,
-   "tilt_p99": 19.8
+   "tilt_deg": 4.22,
+   "tilt_p99": 20.1
   },
   "potionl": {
    "texels": 12416,
@@ -300,9 +327,9 @@
     0.465,
     0.545
    ],
-   "tilt_deg": 4.86,
+   "tilt_deg": 4.87,
    "tilt_p99": 26.6
   }
  },
- "seconds": 65
+ "seconds": 82
 }

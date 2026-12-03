@@ -1,0 +1,25 @@
+# Per-release checklist
+
+## Before anything leaves the machine
+- [ ] The build passed in game (the outfit skill's gates) and its pak was audited (`release.md` §3).
+- [ ] Textures in the pak are CC0 only (`docs` / memory: Poly Haven, ambientCG).
+- [ ] `python outfit.py strip-metadata --check projects docs` reports 0; the thumbnail, banner and icons are stripped.
+- [ ] Version is above the live one (`publish_status.py` shows it); the build number rose with Publish.
+- [ ] Listing text from the template, through `human-prose`; no colour names in tooltips; no mention of AI art.
+- [ ] The user said yes to this mod and this version.
+
+## mod.io (update only)
+1. The user runs the Toolkit's Publish. 2. Read the new id/version from `meta.lsx` and `publish_status.py`.
+3. Dry-run the listing, tag and logo edits; show; apply on a yes. 4. Go live only when asked.
+5. Back up the published pak (the next Publish Local replaces it).
+
+## Nexus (Outfit Pack only)
+- First release: the user or the browser route creates the draft page; then `registry.json` gets its id.
+- Updates: zip the pack as the page expects, dry-run `bg3data.nexus upload`, show it, apply on a yes, then check
+  the page and add the changelog.
+- Every member-outfit update needs a pack rebuild too (`docs/windows-workflow.md`, Outfit Pack).
+
+## After
+- [ ] `publish_status.py` shows the new version on the site; the registry check says ok.
+- [ ] `registry.json` and `docs/validation.md` record the release (id, version, date, what the user approved).
+- [ ] A handbook entry for anything new learned (AGENTS.md). Mark a route "tested" in this skill once it passes.

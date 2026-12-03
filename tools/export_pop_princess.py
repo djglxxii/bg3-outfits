@@ -1,0 +1,43 @@
+"""Pop Princess Outfit, stage 7: export each item as one skinned GLB (HUM_F). A fork of tools/export_dragon_officer.py.
+
+The steps are exportlib's (.claude/skills/bg3-outfit-blender/scripts/exportlib.py). The workbench is never saved. Then
+tools/make_lods.py gives each item its distance versions.
+- The clothes (projects/pop-princess-clothes): the tee (Top_2S) and the briefs (Briefs_2S) on the item material's two-sided
+  twin (art/material.json two_sided_suffix "_2S"), the skirt (Skirt) one-sided, as test 1.0.0.5 B. The briefs are the
+  elves' thong (HUM_F_CLT_Elves_Underwear_A) trimmed, so this GLB holds an edited Larian mesh and is not in Git
+  (.gitignore; AGENTS.md); tools/create_pop_princess_briefs.py rebuilds it.
+- The covered set (projects/pop-princess-covered, 2026-12-03): the Y2K-length tee (PP_TeeCovered) with copies of the
+  skirt and briefs on its own atlas (tools/uv_pop_princess_clothes.py --tee=PP_TeeCovered); meshes as the clothes'. Its
+  GLB holds the elf thong too, so it is not in Git either.
+- The shoes (projects/pop-princess-shoes), since 2026-12-03 the Sock Hop Mary Janes under the leg warmers
+  (tools/pop_princess_mary_janes.py): Body the Mary Janes and their sock on the item's maps (Sock Hop's), Skin Sock Hop's
+  reshaped lower leg on the character's skin (skin_suffix "_Skin"; the local body's triangles, so the GLB is not in Git),
+  Warmer the warmers on their own maps (layer_suffix "_Warmer", Warmer_BM...), all on CHAR_BASE_AlphaTest_2S. (Until
+  then: the high-tops' upper and sole with the warmers as one mesh.)
+
+  blender.cmd --background reference/game/workbench/pop-princess.blend --python-exit-code 1
+      --python tools/export_pop_princess.py -- [--item clothes|covered|shoes]
+"""
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / ".claude/skills/bg3-outfit-blender/scripts"))
+import exportlib as xl  # noqa: E402
+
+ARGS = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
+ONLY = ARGS[ARGS.index("--item") + 1] if "--item" in ARGS else None
+ITEMS = {
+    "clothes": ("pop-princess-clothes", ("PP_TopItem", "PP_SkirtItem", "PP_BriefsItem"),
+                [("Top_2S", ["PP_Top"]), ("Skirt", ["PP_Skirt"]), ("Briefs_2S", ["PP_Briefs"])], ({}, {})),
+    "covered": ("pop-princess-covered", ("PP_TeeCoveredItem",),
+                [("Top_2S", ["PP_TeeCovered"]), ("Skirt", ["PP_SkirtCovered"]), ("Briefs_2S", ["PP_BriefsCovered"])], ({}, {})),
+    "shoes": ("pop-princess-shoes", ("PP_ShoesItem",),
+              [("Body", ["SH_ShoeUpper", "SH_ShoeSole", "SH_ShoeStrap", "SH_ShoeBuckle", "SH_Sock"]),
+               ("Skin", ["SH_Leg_Skin"]), ("Warmer", ["PP_Warmer"])], ({}, {})),
+}
+if ONLY not in (None, *ITEMS):
+    raise SystemExit(f"--item {ONLY}: items: {', '.join(ITEMS)}")
+for key, (slug, collections, meshes, joints) in ITEMS.items():
+    if ONLY in (None, key):
+        xl.export_item(ROOT / "projects" / slug, collections, meshes, body="HUM_F", material="PP_Export", joints=joints)

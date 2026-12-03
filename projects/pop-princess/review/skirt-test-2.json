@@ -1,0 +1,162 @@
+{
+ "HUM_F IDLE_Still_Peace_01 | A": {
+  "frames": 90,
+  "hand_mm": 0.0,
+  "held_mm": 0.0,
+  "held_frames": 0,
+  "free_mm": 1.2878585839644074,
+  "free_frames": 0,
+  "seat40": 0.0,
+  "seat_level": 7.666666666666666
+ },
+ "HUM_F IDLE_Still_Peace_01 | B": {
+  "frames": 90,
+  "hand_mm": 0.0,
+  "held_mm": 0.010041083442047238,
+  "held_frames": 0,
+  "free_mm": 0.0,
+  "free_frames": 0,
+  "seat40": 0.0,
+  "seat_level": 4.666666666666667
+ },
+ "HUM_F LOCO_Walk_F_Peace_01 | A": {
+  "frames": 61,
+  "hand_mm": 34.50445458292961,
+  "held_mm": 0.0,
+  "held_frames": 0,
+  "free_mm": 42.58599132299423,
+  "free_frames": 52,
+  "seat40": 0.0,
+  "seat_level": 7.000000000000001
+ },
+ "HUM_F LOCO_Walk_F_Peace_01 | B": {
+  "frames": 61,
+  "hand_mm": 22.21854217350483,
+  "held_mm": 0.7151004392653704,
+  "held_frames": 0,
+  "free_mm": 0.0,
+  "free_frames": 0,
+  "seat40": 0.0,
+  "seat_level": 5.0
+ },
+ "HUM_F LOCO_Run_F_Peace_01 | A": {
+  "frames": 43,
+  "hand_mm": 2.162785269320011,
+  "held_mm": 40.580641478300095,
+  "held_frames": 19,
+  "free_mm": 115.67957699298859,
+  "free_frames": 43,
+  "seat40": 0.0,
+  "seat_level": 11.0
+ },
+ "HUM_F LOCO_Run_F_Peace_01 | B": {
+  "frames": 43,
+  "hand_mm": 0.0,
+  "held_mm": 40.32349959015846,
+  "held_frames": 12,
+  "free_mm": 0.0,
+  "free_frames": 0,
+  "seat40": 0.33333333333333337,
+  "seat_level": 6.333333333333334
+ },
+ "HUM_F LOCO_Sprint_F_Combat_01 | A": {
+  "frames": 37,
+  "hand_mm": 0.0,
+  "held_mm": 361.67001724243164,
+  "held_frames": 33,
+  "free_mm": 387.2569501399994,
+  "free_frames": 37,
+  "seat40": 1.0,
+  "seat_level": 23.333333333333332
+ },
+ "HUM_F LOCO_Sprint_F_Combat_01 | B": {
+  "frames": 37,
+  "hand_mm": 0.0,
+  "held_mm": 409.77710485458374,
+  "held_frames": 30,
+  "free_mm": 0.0,
+  "free_frames": 0,
+  "seat40": 10.0,
+  "seat_level": 13.333333333333334
+ },
+ "HUM_F LOCO_Sneak_F_Combat_01 | A": {
+  "frames": 90,
+  "hand_mm": 0.0,
+  "held_mm": 98.62279146909714,
+  "held_frames": 81,
+  "free_mm": 189.16772305965424,
+  "free_frames": 90,
+  "seat40": 2.3333333333333335,
+  "seat_level": 11.0
+ },
+ "HUM_F LOCO_Sneak_F_Combat_01 | B": {
+  "frames": 90,
+  "hand_mm": 0.0,
+  "held_mm": 108.60960930585861,
+  "held_frames": 49,
+  "free_mm": 0.0,
+  "free_frames": 0,
+  "seat40": 3.6666666666666665,
+  "seat_level": 9.0
+ },
+ "HUM_F STAT_Sneak_Combat_01_Loop | A": {
+  "frames": 90,
+  "hand_mm": 0.0,
+  "held_mm": 421.4676320552826,
+  "held_frames": 90,
+  "free_mm": 367.0881986618042,
+  "free_frames": 90,
+  "seat40": 5.0,
+  "seat_level": 1.3333333333333335
+ },
+ "HUM_F STAT_Sneak_Combat_01_Loop | B": {
+  "frames": 90,
+  "hand_mm": 0.0,
+  "held_mm": 423.7186014652252,
+  "held_frames": 90,
+  "free_mm": 0.0,
+  "free_frames": 0,
+  "seat40": 0.0,
+  "seat_level": 0.0
+ },
+ "ELF_F IDLE_Still_Peace_01 | A": {
+  "frames": 90,
+  "hand_mm": 0.0,
+  "held_mm": 0.0,
+  "held_frames": 0,
+  "free_mm": 25.89169517159462,
+  "free_frames": 90,
+  "seat40": 0.0,
+  "seat_level": 5.0
+ },
+ "ELF_F IDLE_Still_Peace_01 | B": {
+  "frames": 90,
+  "hand_mm": 0.0,
+  "held_mm": 0.0,
+  "held_frames": 0,
+  "free_mm": 0.0,
+  "free_frames": 0,
+  "seat40": 0.0,
+  "seat_level": 3.0
+ },
+ "ELF_F LOCO_Run_F_Peace_01 | A": {
+  "frames": 45,
+  "hand_mm": 0.0,
+  "held_mm": 58.777328580617905,
+  "held_frames": 17,
+  "free_mm": 127.99721956253052,
+  "free_frames": 45,
+  "seat40": 0.0,
+  "seat_level": 11.0
+ },
+ "ELF_F LOCO_Run_F_Peace_01 | B": {
+  "frames": 45,
+  "hand_mm": 0.0,
+  "held_mm": 82.72914588451385,
+  "held_frames": 10,
+  "free_mm": 0.0,
+  "free_frames": 0,
+  "seat40": 0.33333333333333337,
+  "seat_level": 5.666666666666666
+ }
+}

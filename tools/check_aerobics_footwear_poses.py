@@ -3,6 +3,8 @@
   blender.cmd --background reference/game/workbench/aerobics.blend --python-exit-code 1
       [--python tools/skin_aerobics_footwear.py] --python tools/check_aerobics_footwear_poses.py
       -- json=<path> [poses=a,b,...] [anims=tag:<LSLib DAE>,...] [anim_step=0.1]
+         [pieces=A,B,... attr=AER_Region]   (other footwear: the Pop Princess shoes item is
+         pieces=PP_ShoeUpper,PP_ShoeSole,PP_ShoeEyelets,PP_ShoeLaces,PP_Warmer attr=PP_Region)
 
 Adapted from tools/check_aerobics_leotard_poses.py (and Dorothy's check_dorothy_boot_poses.py):
 - check_garment on the item's seven pieces joined (structure, weights, rest fit), no poses;
@@ -10,7 +12,7 @@ Adapted from tools/check_aerobics_leotard_poses.py (and Dorothy's check_dorothy_
 - per pose: piece vertices > 1.5 mm inside the visible body (within 1 cm, faces on its open edges excluded:
   under an open end the nearest face says nothing), surface crossings with it, crossings between pieces and
   within each piece, each with its depth in mm and up to three rest positions (2 cm cells); self crossings also
-  by region pair (AER_Region);
+  by region pair (the attr= face attribute);
 - the visible body's own self-crossings per pose (body_self), and those of its legs below z 0.75 (body_self_legs:
   the back of the thigh on the calf), to tell the body's residue from the item's;
 - per pose, the knee bend, the ankle flex (+ toes up, - pointed) and the toe bend (+ up), degrees from bind.
@@ -33,16 +35,17 @@ import skinlib as sl  # noqa: E402
 
 ns = sl.check_garment()
 opts = dict(a.split("=", 1) for a in sys.argv[sys.argv.index("--") + 1:] if "=" in a and not a.startswith("--"))
-PIECES = ["AER_SneakerUpper", "AER_SneakerSole", "AER_SneakerFacings", "AER_SneakerEyelets", "AER_SneakerLaces",
-          "AER_SneakerTongue", "AER_LegWarmer"]
-HIDDEN = (150, 36)                       # feet, shins (Blender reads 151 and 36; hidden_by_code matches +-2.5)
+PIECES = opts.get("pieces", "AER_SneakerUpper,AER_SneakerSole,AER_SneakerFacings,AER_SneakerEyelets,AER_SneakerLaces,"
+                  "AER_SneakerTongue,AER_LegWarmer").split(",")
+ATTR = opts.get("attr", "AER_Region")
+HIDDEN = tuple(int(c) for c in opts.get("hidden", "150,36").split(","))   # feet, shins; hidden=150,36,15 adds knees (Blender reads 151 and 36; hidden_by_code matches +-2.5)
 rig = bpy.data.objects["Armature"]
 body = bpy.data.objects["HUM_F_NKD_Body_A_Mesh"]
 sc = bpy.context.scene.collection
 
 
 def short(n):
-    return n[4:].replace("Sneaker", "")
+    return n.split("_", 1)[-1].replace("Sneaker", "")
 
 
 def copy(o, name):
@@ -110,7 +113,7 @@ TAGS = {}
 for n in PIECES:
     me_ = bpy.data.objects[n].data
     me_.calc_loop_triangles()
-    attr = me_.attributes.get("AER_Region")
+    attr = me_.attributes.get(ATTR)
     TAGS[n] = [attr.data[t.polygon_index].value if attr else 0 for t in me_.loop_triangles]
 
 

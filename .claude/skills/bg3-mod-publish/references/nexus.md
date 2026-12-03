@@ -1,0 +1,42 @@
+# Nexus Mods
+
+Spec: https://api.nexusmods.com/openapi.yaml (the docs page loads it). Server `https://api.nexusmods.com/v3`,
+header `apikey: <NEXUS_API_KEY>`, key from `nexus.env`. A real `User-Agent` is sent by the MCP and the script.
+
+## Two ids per mod
+The page URL's number is the **game-scoped id** (25968 in `nexusmods.com/baldursgate3/mods/25968`). The v3
+API also has its own long **id** (14920716412272 for the same mod); `/mods/{id}/...` routes want the long one,
+`/games/{domain}/mods/{game_scoped_id}` the short one. `GET /team-mods` returns both.
+
+## What the v3 spec allows (checked 2026-12-02)
+- **List my mods:** `GET /team-mods` (`affiliation=owner|contributor`, `game_id`, `sort`). Marked Experimental.
+- **Read:** `GET /games/{domain}/mods/{id}`, `GET /mods/{id}/files`.
+- **Write:** `PATCH /mods/{id}` (details), `POST /mods/{id}/changelogs`, `PUT /mod-files/{id}`, `POST /mod-files`
+  (a new file slot), `POST /mod-files/{id}/versions` (a new version of a file), dependency and requirement
+  routes, bug-report replies.
+- **Upload path:** `POST /uploads/multipart` -> `PUT` each part to its presigned URL -> `POST` the completion URL
+  -> `POST /uploads/{id}/finalise` -> poll `GET /uploads/{id}` until `available` -> `POST /mod-files/{id}/versions`
+  with `upload_id`. `python -m bg3data.nexus upload` does all of it; it is a dry run unless `--apply`.
+- **Not in the API: creating a mod page.** There is no `POST /mods`. Use the browser (`browser-fallback.md`).
+
+## Upload a new version (the Outfit Pack, once its page exists)
+1. The layer needs `"nexus": {"game": "baldursgate3", "mod": <game-scoped id>, "file": "<file id>"}`
+   (`python -m bg3data.nexus status <layer>` prints the file ids).
+2. Build the file the page asks for. Camp Clothes Tailor's main file (id 8212062, three versions) is the model
+   for how this account packages a mod; read what it holds before choosing a layout for the pack.
+3. Dry run: `python -m bg3data.nexus upload <layer> <zip> --version 1.0.0.N --changelog "..."`. Show it.
+4. On the user's yes, rerun with `--apply`. The previous version is archived unless `--keep-old`.
+5. Re-read with `publish_status.py --site nexus` and record the result.
+
+## Page text and settings
+`bg3_nexus_page` drives a dedicated Edge window (CDP port 9223) the user signed in to once: `pull` writes
+`nexus/page.toml` and `description.bbcode`, `diff` compares, `push` is a dry run unless `apply=True`.
+
+## Assets the page takes
+Thumbnail plus a header banner of **1300 x 372 px**, art kept generic (`docs/windows-workflow.md`, "Release on
+Nexus Mods"). Strip metadata from both.
+
+## Traps
+- A new Nexus file may be held by their moderation checks; say so instead of promising it is live.
+- Nexus marks endpoints Experimental; if a route 404s, re-read the spec before assuming a key problem.
+- The `v1` API's `/users/validate.json` returns the account's email; do not repeat it.

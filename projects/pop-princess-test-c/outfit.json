@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "module": "PopPrincessTestC",
+  "name": "Skirt test C: light cloth with wind (green)",
+  "author": "djgLXXII",
+  "description": "Test item. A rough stand-in for the Pop Princess ruffle skirt, with the briefs, to compare how the cloth moves.",
+  "version": [
+    1,
+    0,
+    0,
+    1
+  ],
+  "uuid": "7e6b12d0-19b2-4644-af85-a0df716d6227",
+  "template_uuid": "3e309bf9-fd3a-432f-9329-e581ca25d305",
+  "display_handle": "h5653688fge292g450bg88c7gcf145d702ec0",
+  "description_handle": "h13875fa0g4c41g420ag9bc6gdf61dbcf914d",
+  "kind": "camp",
+  "slot": "body",
+  "using": "ARM_Camp_Body",
+  "parent_template": "f369f4fa-2da7-4693-a147-16cfaf02bca5",
+  "rarity": "Common",
+  "value": 1,
+  "weight": 1,
+  "armor_class": null,
+  "icon": "Item_ARM_Leather_3",
+  "treasure_table": "TUT_Chest_Potions",
+  "bodies": [
+    "HUM_F"
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "module": "PopPrincessOutfit_59e3c1ac-a491-4bf0-8932-8f278ee63c57",
+  "name": "Pop Princess Outfit",
+  "author": "djgLXXII",
+  "description": "A crop tee with a Charisma 20 crest and a pleated mini skirt, the same set with a tee that covers the chest, and Mary Janes under leg warmers. For Body Type 1 (humans, elves, half-elves, drow and tieflings). In a backpack in the Tutorial Chest.",
+  "uuid": "59e3c1ac-a491-4bf0-8932-8f278ee63c57",
+  "version": [
+    1,
+    0,
+    0,
+    14
+  ],
+  "projects": [
+    "pop-princess-clothes",
+    "pop-princess-covered",
+    "pop-princess-shoes"
+  ]
+}

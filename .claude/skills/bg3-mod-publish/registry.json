@@ -1,0 +1,15 @@
+{
+  "_note": "Maps this repo's project slugs to their live pages. mod.io ids and the Nexus game-scoped ids come from the sites' own APIs (scripts/publish_status.py, 2026-12-02). null = not published there. Only the Outfit Pack goes to Nexus (the user, 2026-12-01).",
+  "mods": {
+    "dorothy":       {"name": "Derethee Outfit",             "modio": 6541643, "nexus": null},
+    "aerobics":      {"name": "Aerobics Instructor Outfit",  "modio": 6549683, "nexus": null},
+    "y2k":           {"name": "Y2K Street Outfit",           "modio": 6552733, "nexus": null},
+    "sock-hop":      {"name": "Sock Hop Outfit",             "modio": 6558386, "nexus": null},
+    "mosh-pit":      {"name": "Mosh Pit Outfit",             "modio": 6563990, "nexus": null},
+    "hello-owlie":   {"name": "Hello Owlie Outfit",          "modio": 6565762, "nexus": null},
+    "harlequin":     {"name": "Harlequin Outfit",            "modio": null,    "nexus": null},
+    "mulhorandi-priestess": {"name": "Mulhorandi Priestess Outfit", "modio": null, "nexus": null},
+    "dragon-officer": {"name": "Dragon Officer Outfit",      "modio": null,    "nexus": null},
+    "outfit-pack":   {"name": "djgLXXII Outfit Pack",        "modio": null,    "nexus": null}
+  }
+}

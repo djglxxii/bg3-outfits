@@ -1,0 +1,17 @@
+{
+  "module": "PopPrincessTest",
+  "name": "Pop Princess skirt test",
+  "author": "djgLXXII",
+  "description": "Test items. A rough pleated-skirt stand-in with the briefs, held to the body: thin, and 3 mm thick.",
+  "uuid": "27365d72-05d1-4def-9437-44179e4c9c55",
+  "version": [
+    1,
+    0,
+    0,
+    5
+  ],
+  "projects": [
+    "pop-princess-test-a",
+    "pop-princess-test-b"
+  ]
+}

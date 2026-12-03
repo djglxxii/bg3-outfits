@@ -1,0 +1,304 @@
+{
+ "held_edge_A": {
+  "front": 1.0300000000000002,
+  "back": 1.0487245941162113,
+  "min": 1.0150000000000001,
+  "max": 1.0487245941162113
+ },
+ "loops": {
+  "HUM_F IDLE_Still_Peace_01 | A on colliders": {
+   "hand_mm": 0.0,
+   "held_mm": 0.0,
+   "held_frames": 0,
+   "free_mm": 4.990240093320608,
+   "free_frames": 0,
+   "seat40": 0.33333333333333337,
+   "seatlevel": 0.33333333333333337,
+   "frames": 90
+  },
+  "HUM_F IDLE_Still_Peace_01 | B close, skinned": {
+   "hand_mm": 0.0,
+   "held_mm": 0.5710591794922948,
+   "held_frames": 0,
+   "free_mm": 0.0,
+   "free_frames": 0,
+   "seat40": 0.0,
+   "seatlevel": 0.0,
+   "frames": 90
+  },
+  "HUM_F IDLE_Still_Peace_01 | 1.0.0.1 bell": {
+   "hand_mm": 58.76455828547478,
+   "held_mm": 0.0,
+   "held_frames": 0,
+   "free_mm": 0.0,
+   "free_frames": 0,
+   "seat40": 0.0,
+   "seatlevel": 0.0,
+   "frames": 90
+  },
+  "HUM_F LOCO_Walk_F_Peace_01 | A on colliders": {
+   "hand_mm": 37.52679377794266,
+   "held_mm": 0.07849061512388289,
+   "held_frames": 0,
+   "free_mm": 57.81353637576103,
+   "free_frames": 61,
+   "seat40": 0.0,
+   "seatlevel": 0.6666666666666667,
+   "frames": 61
+  },
+  "HUM_F LOCO_Walk_F_Peace_01 | B close, skinned": {
+   "hand_mm": 29.05760332942009,
+   "held_mm": 17.051905393600464,
+   "held_frames": 45,
+   "free_mm": 0.0,
+   "free_frames": 0,
+   "seat40": 0.0,
+   "seatlevel": 0.6666666666666667,
+   "frames": 61
+  },
+  "HUM_F LOCO_Walk_F_Peace_01 | 1.0.0.1 bell": {
+   "hand_mm": 111.1348420381546,
+   "held_mm": 0.0,
+   "held_frames": 0,
+   "free_mm": 0.0,
+   "free_frames": 0,
+   "seat40": 0.0,
+   "seatlevel": 0.0,
+   "frames": 61
+  },
+  "HUM_F LOCO_Run_F_Peace_01 | A on colliders": {
+   "hand_mm": 0.0,
+   "held_mm": 42.59910807013512,
+   "held_frames": 20,
+   "free_mm": 142.81925559043884,
+   "free_frames": 43,
+   "seat40": 0.0,
+   "seatlevel": 4.0,
+   "frames": 43
+  },
+  "HUM_F LOCO_Run_F_Peace_01 | B close, skinned": {
+   "hand_mm": 0.0,
+   "held_mm": 61.47872656583786,
+   "held_frames": 41,
+   "free_mm": 0.0,
+   "free_frames": 0,
+   "seat40": 3.6666666666666665,
+   "seatlevel": 4.333333333333334,
+   "frames": 43
+  },
+  "HUM_F LOCO_Run_F_Peace_01 | 1.0.0.1 bell": {
+   "hand_mm": 55.097028613090515,
+   "held_mm": 0.0,
+   "held_frames": 0,
+   "free_mm": 0.0,
+   "free_frames": 0,
+   "seat40": 0.0,
+   "seatlevel": 4.0,
+   "frames": 43
+  },
+  "HUM_F LOCO_Sprint_F_Combat_01 | A on colliders": {
+   "hand_mm": 0.0,
+   "held_mm": 363.28357458114624,
+   "held_frames": 34,
+   "free_mm": 390.45095443725586,
+   "free_frames": 37,
+   "seat40": 0.0,
+   "seatlevel": 13.333333333333334,
+   "frames": 37
+  },
+  "HUM_F LOCO_Sprint_F_Combat_01 | B close, skinned": {
+   "hand_mm": 0.0,
+   "held_mm": 423.1938123703003,
+   "held_frames": 37,
+   "free_mm": 0.0,
+   "free_frames": 0,
+   "seat40": 12.0,
+   "seatlevel": 13.0,
+   "frames": 37
+  },
+  "HUM_F LOCO_Sprint_F_Combat_01 | 1.0.0.1 bell": {
+   "hand_mm": 0.0,
+   "held_mm": 293.3461368083954,
+   "held_frames": 15,
+   "free_mm": 310.2351725101471,
+   "free_frames": 23,
+   "seat40": 0.0,
+   "seatlevel": 21.333333333333336,
+   "frames": 37
+  },
+  "HUM_F LOCO_Sneak_F_Combat_01 | A on colliders": {
+   "hand_mm": 0.0,
+   "held_mm": 99.19828176498413,
+   "held_frames": 84,
+   "free_mm": 218.8624143600464,
+   "free_frames": 90,
+   "seat40": 3.0,
+   "seatlevel": 4.333333333333334,
+   "frames": 90
+  },
+  "HUM_F LOCO_Sneak_F_Combat_01 | B close, skinned": {
+   "hand_mm": 0.0,
+   "held_mm": 193.05583834648132,
+   "held_frames": 90,
+   "free_mm": 0.0,
+   "free_frames": 0,
+   "seat40": 6.0,
+   "seatlevel": 7.000000000000001,
+   "frames": 90
+  },
+  "HUM_F LOCO_Sneak_F_Combat_01 | 1.0.0.1 bell": {
+   "hand_mm": 0.0,
+   "held_mm": 0.0,
+   "held_frames": 0,
+   "free_mm": 83.37971568107605,
+   "free_frames": 42,
+   "seat40": 0.6666666666666667,
+   "seatlevel": 2.3333333333333335,
+   "frames": 90
+  },
+  "HUM_F STAT_Sneak_Combat_01_Loop | A on colliders": {
+   "hand_mm": 0.0,
+   "held_mm": 422.46419191360474,
+   "held_frames": 90,
+   "free_mm": 368.03147196769714,
+   "free_frames": 90,
+   "seat40": 5.333333333333334,
+   "seatlevel": 1.6666666666666667,
+   "frames": 90
+  },
+  "HUM_F STAT_Sneak_Combat_01_Loop | B close, skinned": {
+   "hand_mm": 0.0,
+   "held_mm": 397.05753326416016,
+   "held_frames": 90,
+   "free_mm": 0.0,
+   "free_frames": 0,
+   "seat40": 1.3333333333333335,
+   "seatlevel": 1.3333333333333335,
+   "frames": 90
+  },
+  "HUM_F STAT_Sneak_Combat_01_Loop | 1.0.0.1 bell": {
+   "hand_mm": 0.0,
+   "held_mm": 413.96838426589966,
+   "held_frames": 90,
+   "free_mm": 352.35217213630676,
+   "free_frames": 90,
+   "seat40": 1.0,
+   "seatlevel": 0.0,
+   "frames": 90
+  },
+  "ELF_F IDLE_Still_Peace_01 | A on colliders": {
+   "hand_mm": 0.0,
+   "held_mm": 0.0,
+   "held_frames": 0,
+   "free_mm": 35.27387976646423,
+   "free_frames": 90,
+   "seat40": 0.33333333333333337,
+   "seatlevel": 0.33333333333333337,
+   "frames": 90
+  },
+  "ELF_F IDLE_Still_Peace_01 | B close, skinned": {
+   "hand_mm": 11.729429475963116,
+   "held_mm": 4.609841387718916,
+   "held_frames": 0,
+   "free_mm": 0.0,
+   "free_frames": 0,
+   "seat40": 0.0,
+   "seatlevel": 0.0,
+   "frames": 90
+  },
+  "ELF_F IDLE_Still_Peace_01 | 1.0.0.1 bell": {
+   "hand_mm": 86.63884550333023,
+   "held_mm": 0.0,
+   "held_frames": 0,
+   "free_mm": 0.0,
+   "free_frames": 0,
+   "seat40": 0.0,
+   "seatlevel": 0.0,
+   "frames": 90
+  },
+  "ELF_F LOCO_Run_F_Peace_01 | A on colliders": {
+   "hand_mm": 0.0,
+   "held_mm": 62.59734928607941,
+   "held_frames": 17,
+   "free_mm": 159.99333560466766,
+   "free_frames": 45,
+   "seat40": 0.0,
+   "seatlevel": 4.0,
+   "frames": 45
+  },
+  "ELF_F LOCO_Run_F_Peace_01 | B close, skinned": {
+   "hand_mm": 0.0,
+   "held_mm": 71.85541838407516,
+   "held_frames": 43,
+   "free_mm": 0.0,
+   "free_frames": 0,
+   "seat40": 1.3333333333333335,
+   "seatlevel": 1.6666666666666667,
+   "frames": 45
+  },
+  "ELF_F LOCO_Run_F_Peace_01 | 1.0.0.1 bell": {
+   "hand_mm": 11.303259059786797,
+   "held_mm": 0.0,
+   "held_frames": 0,
+   "free_mm": 25.34489892423153,
+   "free_frames": 5,
+   "seat40": 0.0,
+   "seatlevel": 5.0,
+   "frames": 45
+  }
+ },
+ "tiles": [
+  [
+   "A on colliders, rest, front",
+   "projects\\pop-princess\\review\\build-fit\\00.png"
+  ],
+  [
+   "A on colliders, rest, side",
+   "projects\\pop-princess\\review\\build-fit\\01.png"
+  ],
+  [
+   "A on colliders, rest, three-quarter",
+   "projects\\pop-princess\\review\\build-fit\\02.png"
+  ],
+  [
+   "B close, skinned, rest, front",
+   "projects\\pop-princess\\review\\build-fit\\03.png"
+  ],
+  [
+   "B close, skinned, rest, side",
+   "projects\\pop-princess\\review\\build-fit\\04.png"
+  ],
+  [
+   "B close, skinned, rest, three-quarter",
+   "projects\\pop-princess\\review\\build-fit\\05.png"
+  ],
+  [
+   "1.0.0.1 bell, rest, front",
+   "projects\\pop-princess\\review\\build-fit\\06.png"
+  ],
+  [
+   "1.0.0.1 bell, rest, side",
+   "projects\\pop-princess\\review\\build-fit\\07.png"
+  ],
+  [
+   "1.0.0.1 bell, rest, three-quarter",
+   "projects\\pop-princess\\review\\build-fit\\08.png"
+  ],
+  [
+   "A on colliders, run worst frame (0.80 s), side",
+   "projects\\pop-princess\\review\\build-fit\\09.png"
+  ],
+  [
+   "A on colliders, sneak crouch worst frame (4.61 s), side",
+   "projects\\pop-princess\\review\\build-fit\\10.png"
+  ],
+  [
+   "B close, skinned, run worst frame (0.80 s), side",
+   "projects\\pop-princess\\review\\build-fit\\11.png"
+  ],
+  [
+   "B close, skinned, sneak crouch worst frame (4.22 s), side",
+   "projects\\pop-princess\\review\\build-fit\\12.png"
+  ]
+ ]
+}

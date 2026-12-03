@@ -31,6 +31,7 @@
    ]
   },
   "closing_added_texels": 77498,
+  "strap_at_rings_unpainted_texels": 0,
   "gold_texels": {
    "on_cloth": 0,
    "on_leather": 830839
@@ -40,6 +41,24 @@
    1.01,
    1.33
   ]
+ },
+ "wear": {
+  "strength": 1.0,
+  "leather": {
+   "scuff": 2.2,
+   "crack": 1.2,
+   "crack_h": 0.08,
+   "rough": 0.25,
+   "base": 0.45,
+   "edge_mm": 12.0,
+   "texels": 6357323,
+   "zone_p50_95": [
+    0.45,
+    0.87
+   ],
+   "scuff_p95": 0.4,
+   "crack_p95": 0.449
+  }
  },
  "item": "boots",
  "size": 4096,
@@ -67,9 +86,9 @@
    0.2003
   ],
   "Leather_Primary": [
-   0.1818,
-   0.0583,
-   0.0299
+   0.1461,
+   0.0468,
+   0.024
   ],
   "Leather_Secondary": [
    0.0745,
@@ -101,7 +120,7 @@
     0.0226,
     0.0116
    ],
-   "mean_tone": 0.402,
+   "mean_tone": 0.501,
    "texels": 6357323,
    "over_1": false
   },
@@ -131,11 +150,11 @@
  "tone_over_1_share": {
   "gold": 0.0,
   "lace": 0.0,
-  "leather": 0.0018,
+  "leather": 0.0295,
   "sole": 0.0,
   "thread": 0.0
  },
- "height_steps": 11321,
+ "height_steps": 16596,
  "lines": {
   "DO_BootCuff": {
    "edges": 12,
@@ -176,17 +195,17 @@
   "leather": {
    "texels": 6357323,
    "tone": [
-    0.174,
-    0.374,
-    0.609
+    0.211,
+    0.441,
+    0.891
    ],
    "rough": [
-    0.557,
-    0.631,
-    0.721
+    0.567,
+    0.646,
+    0.766
    ],
-   "tilt_deg": 4.99,
-   "tilt_p99": 23.4
+   "tilt_deg": 5.3,
+   "tilt_p99": 24.0
   },
   "sole": {
    "texels": 1061291,
@@ -215,9 +234,9 @@
     0.486,
     0.571
    ],
-   "tilt_deg": 6.99,
-   "tilt_p99": 32.7
+   "tilt_deg": 7.07,
+   "tilt_p99": 33.7
   }
  },
- "seconds": 49
+ "seconds": 79
 }

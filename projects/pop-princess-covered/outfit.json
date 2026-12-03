@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "module": "PopPrincessCovered",
+  "name": "Pop Princess Modest Tee and Skirt",
+  "author": "djgLXXII",
+  "description": "A tee with a Charisma 20 crest on the chest, a short pleated skirt and matching briefs.",
+  "version": [
+    1,
+    0,
+    0,
+    14
+  ],
+  "uuid": "aeaa9a5c-11e5-4bf8-b69f-6ff00db53ffb",
+  "template_uuid": "96373777-af83-4e4c-bd1e-f967bb37698b",
+  "display_handle": "h66ce60abg7984g4f30g89a1gfada88819af6",
+  "description_handle": "h8d4912f8g3ca8g472fg81e0g67a6f9418396",
+  "kind": "camp",
+  "slot": "body",
+  "using": "ARM_Camp_Body",
+  "parent_template": "f369f4fa-2da7-4693-a147-16cfaf02bca5",
+  "rarity": "Common",
+  "value": 1,
+  "weight": 1,
+  "armor_class": null,
+  "icon": "Item_ARM_Leather_3",
+  "treasure_table": "TUT_Chest_Potions",
+  "bodies": [
+    "HUM_F"
+  ]
+}

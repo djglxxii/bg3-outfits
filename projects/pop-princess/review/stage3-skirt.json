@@ -1,0 +1,32 @@
+{
+ "tris": 13056,
+ "vertices": 6528,
+ "crossings_self": 0,
+ "crossings_body": {
+  "edge": 244,
+  "lining": 1436
+ },
+ "off_skin_mm": {
+  "band": {
+   "min": 1.15,
+   "median": 2.71,
+   "max": 6.96
+  },
+  "pleats above 1.00": {
+   "min": 1.64,
+   "median": 5.42,
+   "max": 43.46
+  },
+  "pleats below 1.00": {
+   "min": 2.99,
+   "median": 20.78,
+   "max": 93.34
+  }
+ },
+ "lining_inside": 890,
+ "band_mm": 31.0,
+ "band_out_mm": 1.0,
+ "seam_z": 1.124,
+ "top_z": 1.155,
+ "hem_z": 0.88
+}

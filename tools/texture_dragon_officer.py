@@ -552,11 +552,14 @@ if views and all((SWATCH / f"{v[3]}.png").exists() for v in views.values()):
 
     # The hip strap at its rings takes no paint: the paintings were made with each ring lying higher on the strap, and
     # read back they left a gold ring and its shadow on the leather beside the ring's new place (render, 2026-12-02).
-    ps_ = names.index("DO_HipStrap")
-    at_ring = (piece == ps_) & (P[:, 1] > 0) & (np.abs(np.abs(P[:, 0]) - 0.093) < 0.045)
+    # (the tunic's pieces only: the boots have neither)
+    at_ring = np.zeros(n, bool)
+    if "DO_HipStrap" in names:
+        at_ring |= (piece == names.index("DO_HipStrap")) & (P[:, 1] > 0) & (np.abs(np.abs(P[:, 0]) - 0.093) < 0.045)
     # and the belt at the back's middle, where the studs were taken out for the maker's badge: the paintings still had them,
     # and read back they left two flat gold discs on the lettering
-    at_ring |= (piece == names.index("DO_Belt")) & (P[:, 1] < 0) & (np.abs(P[:, 0]) < 0.045)
+    if "DO_Belt" in names:
+        at_ring |= (piece == names.index("DO_Belt")) & (P[:, 1] < 0) & (np.abs(P[:, 0]) < 0.045)
     gold &= ~at_ring
     paint_stats["strap_at_rings_unpainted_texels"] = int(at_ring.sum())
     lea = (mat == "leather") & ~gold
@@ -598,6 +601,93 @@ for p, (o, m, name) in enumerate(zip(objs, meshes, names)):
     rough[sel] += 0.08 * w
     lines_drawn[name] = dict(edges=len(edge), length_m=round(float(sum(np.linalg.norm(np.diff(c, axis=0), axis=1).sum() for c in edge)), 2))
 log("lines", json.dumps(lines_drawn), "%.0f s" % (time.time() - T0))
+
+# ---------------------------------------------------------------------------------------------------- wear (option A)
+# The user, 2026-12-03, "let's try A": light scripted wear, brightness and gloss only, so the dyes work as before.
+# - leather (belt, hip strap, pauldrons, boot cuff and upper): texlib.leather_wear's scuffs, flecks and cracks, strongest
+#   where leather rubs: within a few mm of its own edges, on the boot's toe and heel counter, on a pauldron's top;
+# - cloth: rubbed paler and a little rougher in mottled patches near its free edges (hem, cuffs, collar, slits) and in a
+#   band below the belt, where the belt rides on it.
+# --wear=0 leaves it out; --wear=0.5 halves it. Every number here is [mine], set by eye.
+WEAR = float(OPT.get("wear", 1.0))
+# 1.0.0.16 (scuff 0.80, crack 0.45, edge 6 mm, base 0.30; cloth 0.35 within 35 mm) was invisible in game (the user, 2026-12-03:
+# "I can see no difference"); 1.0.0.17 is exaggerated on purpose, to be dialled back from what shows
+LEATHER_WEAR = dict(scuff=2.2, crack=1.2, crack_h=0.08, rough=0.25, base=0.45, edge_mm=12.0)
+CLOTH_WEAR = dict(pale=1.1, rough=0.15, edge_mm=70.0, belt_band_mm=100.0, base=0.25)
+wear_rep = dict(strength=WEAR)
+
+
+def free_lines(m, faces_ok=None):
+    """Polylines along the mesh's open edges (an edge with one face), of faces_ok's faces if given."""
+    lf = loop_faces(m)
+    keep = np.ones(len(lf), bool) if faces_ok is None else faces_ok[lf]
+    e = m["le"][keep]
+    cnt = np.bincount(e, minlength=len(m["ev"]))
+    pairs = [tuple(int(v) for v in m["ev"][k]) for k in np.flatnonzero(cnt == 1)]
+    return [m["co"][c] for c in tl.chains(pairs, split_junctions=True) if len(c) >= 2]
+
+
+if WEAR > 0:
+    zone = np.zeros(n, np.float32)
+    lea_w = np.zeros(n, bool)
+    cloth_w = np.zeros(n, bool)
+    for p, (o, m, name) in enumerate(zip(objs, meshes, names)):
+        sel = np.flatnonzero((piece == p) & np.isin(mat, ("leather", "cloth")))
+        if not len(sel):
+            continue
+        is_cloth = PIECE_MAT[name] == "cloth"
+        lines_ = free_lines(m) + ([] if is_cloth else sharp_lines(o, m))
+        if lines_:
+            d, _, _ = tl.kd_near(tl.line_samples(lines_, 0.001), P[sel], 0.08)
+            d = np.where(np.isfinite(d), d * 1000.0, 999.0)
+        else:
+            d = np.full(len(sel), 999.0)
+        if is_cloth:
+            cloth_w[sel] = True
+            zone[sel] = np.maximum(CLOTH_WEAR["base"], np.exp(-(d / CLOTH_WEAR["edge_mm"]) ** 2))
+            continue
+        lea_w[sel] = True
+        z_ = LEATHER_WEAR["base"] + (1 - LEATHER_WEAR["base"]) * np.exp(-d / LEATHER_WEAR["edge_mm"])
+        if name == "DO_Pauldrons":
+            z_ = np.maximum(z_, 0.55 * tl.smoothstep(0.4, 0.9, N[sel, 2]))
+        if name == "DO_BootUpper":
+            # the toe and the heel counter: the far ends of the boot's footprint along its length, low down
+            q = P[sel]
+            low = q[:, 2] < q[:, 2].min() + 0.06
+            fwd = np.zeros(len(sel))
+            for side in (q[:, 0] < 0, q[:, 0] >= 0):
+                s_ = side & low
+                if not s_.any():
+                    continue
+                y = q[side, 1]
+                ys = q[s_, 1]
+                fwd[side] = np.maximum(tl.smoothstep(ys.max() - 0.05, ys.max(), y), tl.smoothstep(ys.min() + 0.04, ys.min(), y))
+            z_ = np.maximum(z_, 0.8 * fwd * tl.smoothstep(0.10, 0.04, q[:, 2] - q[:, 2].min()))
+            # the crease across the front of the ankle, where the boot folds as the foot bends (the front faces +y)
+            h_ = q[:, 2] - q[:, 2].min()
+            z_ = np.maximum(z_, 0.75 * tl.smoothstep(0.2, 0.7, N[sel, 1]) * tl.smoothstep(0.06, 0.10, h_) * tl.smoothstep(0.17, 0.12, h_))
+        zone[sel] = np.clip(z_, 0, 1)
+    belt_ = np.flatnonzero(piece == names.index("DO_Belt")) if "DO_Belt" in names else []
+    if len(belt_) and cloth_w.any():
+        bz = float(P[belt_, 2].min())
+        under = tl.smoothstep(CLOTH_WEAR["belt_band_mm"] / 1000.0, 0.0, bz - P[:, 2]) * (P[:, 2] < bz + 0.005)
+        zone[cloth_w] = np.maximum(zone[cloth_w], 0.7 * under[cloth_w])
+    li = np.flatnonzero(lea_w & (mat == "leather"))
+    if len(li):
+        crack, scuff = tl.leather_wear(mm[li], zone[li], 20.0, seed=90, crack_seed=91)
+        tone[li] *= 1 + WEAR * (LEATHER_WEAR["scuff"] * scuff + LEATHER_WEAR["crack"] * crack)
+        H[li] -= WEAR * LEATHER_WEAR["crack_h"] * crack
+        rough[li] += WEAR * LEATHER_WEAR["rough"] * scuff
+        wear_rep["leather"] = dict(LEATHER_WEAR, texels=int(len(li)), zone_p50_95=[round(float(v), 2) for v in np.percentile(zone[li], (50, 95))],
+                                   scuff_p95=round(float(np.percentile(scuff, 95)), 3), crack_p95=round(float(np.percentile(crack, 95)), 3))
+    ci = np.flatnonzero(cloth_w & (mat == "cloth"))
+    if len(ci):
+        blot = tl.smoothstep(0.0, 0.5, tl.fbm(mm[ci], 6.0, 3, 95) + 0.5 * tl.fbm(mm[ci], 25.0, 2, 96) + 0.6 * (zone[ci] - 0.5))
+        rub = zone[ci] * blot
+        tone[ci] *= 1 + WEAR * CLOTH_WEAR["pale"] * rub
+        rough[ci] += WEAR * CLOTH_WEAR["rough"] * rub
+        wear_rep["cloth"] = dict(CLOTH_WEAR, texels=int(len(ci)), rubbed_share=round(float((rub > 0.3).mean()), 3))
+log("wear", json.dumps(wear_rep), "%.0f s" % (time.time() - T0))
 
 # ---------------------------------------------------------------------------------------------------- shade, encode
 shade = AO_FLOOR + (1 - AO_FLOOR) * ao
@@ -677,7 +767,7 @@ def stats(sel):
                 tilt_deg=round(float(tilt[sel].mean()), 2), tilt_p99=round(float(np.percentile(tilt[sel], 99)), 1))
 
 
-rep = dict(painted_detail=paint_stats, item=ITEM, size=SIZE, texels=n, fill=round(n / SIZE ** 2, 3), clear_block=list(clear), cast=CAST,
+rep = dict(painted_detail=paint_stats, wear=wear_rep, item=ITEM, size=SIZE, texels=n, fill=round(n / SIZE ** 2, 3), clear_block=list(clear), cast=CAST,
            swatches={k: dict(file=f"reference/game/dragon-officer/refpack/out/swatch-{k}.png", tile_mm=v) for k, v in TILE_MM.items()},
            colours=colours, solved=solved, tone_over_1_share=clipped, height_steps=steps, lines=lines_drawn,
            materials={k: stats(mat == k) for k in sorted(set(mat.tolist()))}, seconds=round(time.time() - T0))

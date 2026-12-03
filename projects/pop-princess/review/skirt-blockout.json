@@ -1,0 +1,302 @@
+{
+ "hem": 0.85,
+ "legs": 0.3,
+ "narrow_mm": 0.0,
+ "held_edge": {
+  "front": 1.0750000000000002,
+  "rear": 1.08,
+  "min": 1.0750000000000002,
+  "max": 1.1350000000000002
+ },
+ "rest": {
+  "hand": 0.0,
+  "hand_n": 0.0,
+  "held": 0.0,
+  "free": 0.0,
+  "free_n": 0.0,
+  "held_n": 0.0,
+  "seat 40 down": 0.0,
+  "seat level": 0.0,
+  "seat 20 up": 0.22
+ },
+ "loops": {
+  "HUM_F IDLE_Still_Peace_01 [Sock Hop]": {
+   "frames": 90,
+   "hand_mm": 143.76260340213776,
+   "hand_frames": 90,
+   "held_mm": 0.0,
+   "held_frames": 0,
+   "free_mm": 0.0,
+   "free_frames": 0,
+   "seat 40 down": 0.0,
+   "seat level": 0.0,
+   "seat 20 up": 0.0
+  },
+  "HUM_F IDLE_Still_Peace_01": {
+   "frames": 90,
+   "hand_mm": 59.76848676800728,
+   "hand_frames": 90,
+   "held_mm": 0.0,
+   "held_frames": 0,
+   "free_mm": 0.0,
+   "free_frames": 0,
+   "seat 40 down": 0.0,
+   "seat level": 0.0,
+   "seat 20 up": 22.0
+  },
+  "HUM_F LOCO_Walk_F_Peace_01 [Sock Hop]": {
+   "frames": 61,
+   "hand_mm": 161.5857034921646,
+   "hand_frames": 27,
+   "held_mm": 0.0,
+   "held_frames": 0,
+   "free_mm": 0.0,
+   "free_frames": 0,
+   "seat 40 down": 0.0,
+   "seat level": 0.0,
+   "seat 20 up": 0.0
+  },
+  "HUM_F LOCO_Walk_F_Peace_01": {
+   "frames": 61,
+   "hand_mm": 111.16454750299454,
+   "hand_frames": 30,
+   "held_mm": 0.0,
+   "held_frames": 0,
+   "free_mm": 0.0,
+   "free_frames": 0,
+   "seat 40 down": 0.0,
+   "seat level": 0.0,
+   "seat 20 up": 20.666666666666668
+  },
+  "HUM_F LOCO_Run_F_Peace_01 [Sock Hop]": {
+   "frames": 43,
+   "hand_mm": 39.7433340549469,
+   "hand_frames": 15,
+   "held_mm": 0.0,
+   "held_frames": 0,
+   "free_mm": 64.30024653673172,
+   "free_frames": 19,
+   "seat 40 down": 0.0,
+   "seat level": 0.0,
+   "seat 20 up": 5.0
+  },
+  "HUM_F LOCO_Run_F_Peace_01": {
+   "frames": 43,
+   "hand_mm": 54.86368015408516,
+   "hand_frames": 21,
+   "held_mm": 0.0,
+   "held_frames": 0,
+   "free_mm": 0.0,
+   "free_frames": 0,
+   "seat 40 down": 0.0,
+   "seat level": 4.0,
+   "seat 20 up": 44.333333333333336
+  },
+  "HUM_F LOCO_Sprint_F_Combat_01 [Sock Hop]": {
+   "frames": 37,
+   "hand_mm": 0.0,
+   "hand_frames": 0,
+   "held_mm": 316.8984055519104,
+   "held_frames": 33,
+   "free_mm": 375.51349401474,
+   "free_frames": 37,
+   "seat 40 down": 0.0,
+   "seat level": 0.0,
+   "seat 20 up": 29.333333333333332
+  },
+  "HUM_F LOCO_Sprint_F_Combat_01": {
+   "frames": 37,
+   "hand_mm": 0.0,
+   "hand_frames": 0,
+   "held_mm": 263.754665851593,
+   "held_frames": 15,
+   "free_mm": 310.37813425064087,
+   "free_frames": 23,
+   "seat 40 down": 0.0,
+   "seat level": 21.333333333333336,
+   "seat 20 up": 66.33333333333333
+  },
+  "HUM_F LOCO_Sneak_F_Combat_01 [Sock Hop]": {
+   "frames": 90,
+   "hand_mm": 0.0,
+   "hand_frames": 0,
+   "held_mm": 12.622003443539143,
+   "held_frames": 2,
+   "free_mm": 181.5321147441864,
+   "free_frames": 83,
+   "seat 40 down": 0.0,
+   "seat level": 0.0,
+   "seat 20 up": 9.666666666666666
+  },
+  "HUM_F LOCO_Sneak_F_Combat_01": {
+   "frames": 90,
+   "hand_mm": 0.0,
+   "hand_frames": 0,
+   "held_mm": 0.0,
+   "held_frames": 0,
+   "free_mm": 83.14596861600876,
+   "free_frames": 42,
+   "seat 40 down": 0.6666666666666667,
+   "seat level": 2.3333333333333335,
+   "seat 20 up": 48.0
+  },
+  "HUM_F STAT_Sneak_Combat_01_Loop [Sock Hop]": {
+   "frames": 90,
+   "hand_mm": 0.0,
+   "hand_frames": 0,
+   "held_mm": 397.2333073616028,
+   "held_frames": 90,
+   "free_mm": 315.7503604888916,
+   "free_frames": 90,
+   "seat 40 down": 1.3333333333333335,
+   "seat level": 0.0,
+   "seat 20 up": 0.0
+  },
+  "HUM_F STAT_Sneak_Combat_01_Loop": {
+   "frames": 90,
+   "hand_mm": 0.0,
+   "hand_frames": 0,
+   "held_mm": 414.07573223114014,
+   "held_frames": 90,
+   "free_mm": 372.55892157554626,
+   "free_frames": 90,
+   "seat 40 down": 1.0,
+   "seat level": 0.0,
+   "seat 20 up": 6.333333333333334
+  },
+  "ELF_F IDLE_Still_Peace_01 [Sock Hop]": {
+   "frames": 90,
+   "hand_mm": 137.23509013652802,
+   "hand_frames": 90,
+   "held_mm": 0.0,
+   "held_frames": 0,
+   "free_mm": 0.0,
+   "free_frames": 0,
+   "seat 40 down": 0.0,
+   "seat level": 0.0,
+   "seat 20 up": 0.0
+  },
+  "ELF_F IDLE_Still_Peace_01": {
+   "frames": 90,
+   "hand_mm": 86.49560064077377,
+   "hand_frames": 90,
+   "held_mm": 0.0,
+   "held_frames": 0,
+   "free_mm": 0.0,
+   "free_frames": 0,
+   "seat 40 down": 0.0,
+   "seat level": 0.0,
+   "seat 20 up": 15.666666666666668
+  },
+  "ELF_F LOCO_Walk_F_Peace_01 [Sock Hop]": {
+   "frames": 59,
+   "hand_mm": 166.0519689321518,
+   "hand_frames": 59,
+   "held_mm": 0.0,
+   "held_frames": 0,
+   "free_mm": 0.0,
+   "free_frames": 0,
+   "seat 40 down": 0.0,
+   "seat level": 0.0,
+   "seat 20 up": 0.0
+  },
+  "ELF_F LOCO_Walk_F_Peace_01": {
+   "frames": 59,
+   "hand_mm": 111.81437969207764,
+   "hand_frames": 59,
+   "held_mm": 0.0,
+   "held_frames": 0,
+   "free_mm": 0.0,
+   "free_frames": 0,
+   "seat 40 down": 0.0,
+   "seat level": 0.0,
+   "seat 20 up": 22.0
+  },
+  "ELF_F LOCO_Run_F_Peace_01 [Sock Hop]": {
+   "frames": 45,
+   "hand_mm": 8.22326261550188,
+   "hand_frames": 2,
+   "held_mm": 0.0,
+   "held_frames": 0,
+   "free_mm": 104.17044907808304,
+   "free_frames": 19,
+   "seat 40 down": 0.0,
+   "seat level": 0.0,
+   "seat 20 up": 5.666666666666666
+  },
+  "ELF_F LOCO_Run_F_Peace_01": {
+   "frames": 45,
+   "hand_mm": 11.254949495196342,
+   "hand_frames": 6,
+   "held_mm": 0.0,
+   "held_frames": 0,
+   "free_mm": 25.070644915103912,
+   "free_frames": 5,
+   "seat 40 down": 0.0,
+   "seat level": 5.0,
+   "seat 20 up": 45.33333333333333
+  },
+  "ELF_F LOCO_Sprint_F_Combat_01 [Sock Hop]": {
+   "frames": 37,
+   "hand_mm": 0.0,
+   "hand_frames": 0,
+   "held_mm": 342.3336148262024,
+   "held_frames": 37,
+   "free_mm": 384.05105471611023,
+   "free_frames": 37,
+   "seat 40 down": 0.0,
+   "seat level": 3.0,
+   "seat 20 up": 53.666666666666664
+  },
+  "ELF_F LOCO_Sprint_F_Combat_01": {
+   "frames": 37,
+   "hand_mm": 0.0,
+   "hand_frames": 0,
+   "held_mm": 331.4342200756073,
+   "held_frames": 16,
+   "free_mm": 335.47478914260864,
+   "free_frames": 32,
+   "seat 40 down": 0.0,
+   "seat level": 46.33333333333333,
+   "seat 20 up": 77.0
+  }
+ },
+ "tiles": [
+  [
+   "rest, front",
+   "projects\\pop-princess\\review\\build-blockout\\00.png"
+  ],
+  [
+   "rest, side",
+   "projects\\pop-princess\\review\\build-blockout\\01.png"
+  ],
+  [
+   "HUM_F idle, worst hand frame (11.48 s), front",
+   "projects\\pop-princess\\review\\build-blockout\\02.png"
+  ],
+  [
+   "HUM_F walk, worst hand frame (1.93 s), front",
+   "projects\\pop-princess\\review\\build-blockout\\03.png"
+  ],
+  [
+   "HUM_F run, worst legs frame (0.00 s), side",
+   "projects\\pop-princess\\review\\build-blockout\\04.png"
+  ],
+  [
+   "HUM_F sprint, worst legs frame (0.80 s), side",
+   "projects\\pop-princess\\review\\build-blockout\\05.png"
+  ],
+  [
+   "HUM_F sneak crouch, worst seat frame (3.82 s), behind above",
+   "projects\\pop-princess\\review\\build-blockout\\06.png"
+  ],
+  [
+   "HUM_F sneak walk, worst seat frame (6.58 s), side",
+   "projects\\pop-princess\\review\\build-blockout\\07.png"
+  ],
+  [
+   "ELF_F run, worst legs frame (0.43 s), side",
+   "projects\\pop-princess\\review\\build-blockout\\08.png"
+  ]
+ ]
+}

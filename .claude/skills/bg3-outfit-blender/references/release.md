@@ -385,3 +385,7 @@ GustavX's and decodes to 4.8.x.
 - Writes to the game's `Data` folder or the profile happen only with the game and the Toolkit
   closed.
 - Commit only when asked.
+
+Past the Toolkit, the mod.io page edits and the Nexus uploads have their own skill, `bg3-mod-publish`
+(listing both accounts, the mod.io update-only API routes, Nexus uploads, the browser route for a new Nexus
+draft, and the per-release checklist).

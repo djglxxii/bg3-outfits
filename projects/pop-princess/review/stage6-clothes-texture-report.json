@@ -1,0 +1,167 @@
+{
+ "off": [],
+ "size": 4096,
+ "folds": {
+  "shown_share": 0.645,
+  "height_mm_p1_p99": [
+   -0.56,
+   0.56
+  ],
+  "painted_bumps_mm": [
+   [
+    90.4000015258789,
+    163.89999389648438,
+    1387.5
+   ],
+   [
+    -92.80000305175781,
+    162.60000610351562,
+    1388.300048828125
+   ]
+  ],
+  "body_bust_points_mm": [
+   [
+    65.0,
+    159.3,
+    1368.8
+   ],
+   [
+    -64.8,
+    159.3,
+    1368.8
+   ]
+  ]
+ },
+ "knit": {
+  "wale": 1.6,
+  "row": 1.28,
+  "tilt": 5.0,
+  "tone": 0.006,
+  "texels_per_wale": 6.1,
+  "amp_mm_per_sd": 0.0232
+ },
+ "facings_mm": {
+  "cuff": 11.0,
+  "hem": 11.0
+ },
+ "weave": {
+  "pitch": 1.05,
+  "tilt": 3.0,
+  "tone": 0.012,
+  "amp_mm_per_sd": 0.0143
+ },
+ "makers_badge": {
+  "on": true,
+  "x": 45.0,
+  "w": 57.0,
+  "h": 23.5,
+  "corner": 2.0,
+  "raise": 0.08,
+  "row": 1.8,
+  "emb_h": 0.1,
+  "emb_tone": 0.18,
+  "emb_rough": 0.18,
+  "label_tone": 0.03,
+  "centre_x_mm": 45.0,
+  "texels": 18191,
+  "letters_texels": 2650,
+  "texels_per_mm": 3.84
+ },
+ "print": {
+  "variant": "badge",
+  "file": "projects\\pop-princess-clothes\\art\\print\\charisma20-badge.png",
+  "size_mm": 115.0,
+  "s_mid_mm": 70.0,
+  "cloth_mm_centre_line": 134.6,
+  "texels": 119608,
+  "z_mm": [
+   1358.4,
+   1442.0
+  ],
+  "texels_per_mm": 3.84
+ },
+ "height_steps_without_stitching": {},
+ "nm_tilt_deg": {
+  "front": 5.7,
+  "back": 5.57,
+  "sleeve": 6.46,
+  "band": 4.84,
+  "band_in": 2.81,
+  "sleeve_in": 5.19,
+  "hem_in": 5.01,
+  "waistband": 5.59,
+  "pleats": 3.1,
+  "lining": 0.0,
+  "edge": 3.06,
+  "briefs": 0.93
+ },
+ "layer_height_mm_p5_p95": {
+  "folds": [
+   -0.243,
+   0.235
+  ],
+  "crinkle": [
+   -0.311,
+   0.102
+  ],
+  "knit": [
+   -0.027,
+   0.043
+  ],
+  "band": [
+   -0.111,
+   0.0
+  ],
+  "seams": [
+   -0.041,
+   0.173
+  ],
+  "cuff": [
+   -0.023,
+   0.195
+  ],
+  "weave": [
+   -0.026,
+   0.022
+  ],
+  "shirring": [
+   -0.07,
+   0.074
+  ],
+  "skirthem": [
+   0.0,
+   0.1
+  ],
+  "briefs": [
+   0.0,
+   0.1
+  ]
+ },
+ "colours_linear": {
+  "Cloth_Primary": [
+   0.21,
+   0.1008,
+   0.184302
+  ],
+  "Cloth_Secondary": [
+   0.075913,
+   0.053,
+   0.1
+  ],
+  "Metal_Tertiary": [
+   1.0,
+   1.0,
+   1.0
+  ]
+ },
+ "tone_mean": {
+  "Cloth_Primary": 0.921,
+  "Cloth_Secondary": 0.921
+ },
+ "roughness_mean": 0.879,
+ "clear_block_px": {
+  "x": 3872,
+  "y_from_bottom": 3872,
+  "size": 160
+ }
+}

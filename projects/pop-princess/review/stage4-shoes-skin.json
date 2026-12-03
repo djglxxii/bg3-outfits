@@ -1,0 +1,85 @@
+{
+ "method": "FootwearWeights defaults (Aerobics)",
+ "fit": {
+  "PP_ShoeEyelets": {
+   "copied_mm": 0.45,
+   "fitted_mm": 0.36
+  },
+  "PP_ShoeLaces": {
+   "copied_mm": 3.3,
+   "fitted_mm": 2.62
+  }
+ },
+ "warmer_knee_left": {
+  "0.05": {
+   "front": 0.0,
+   "back": 0.0,
+   "front_deg": 119.3,
+   "back_deg": 108.5
+  },
+  "0.08": {
+   "front": 0.406,
+   "back": 0.09,
+   "front_deg": -52.9,
+   "back_deg": 93.3
+  },
+  "0.11": {
+   "front": 0.208,
+   "back": 0.41,
+   "front_deg": -63.0,
+   "back_deg": 70.4
+  },
+  "0.14": {
+   "front": 0.425,
+   "back": 0.635,
+   "front_deg": -51.2,
+   "back_deg": 56.8
+  },
+  "0.18": {
+   "front": 0.76,
+   "back": 0.823,
+   "front_deg": -33.9,
+   "back_deg": 44.1
+  },
+  "0.24": {
+   "front": 0.907,
+   "back": 0.939,
+   "front_deg": -24.1,
+   "back_deg": 33.5
+  },
+  "0.30": {
+   "front": 0.984,
+   "back": 0.984,
+   "front_deg": -15.6,
+   "back_deg": 26.7
+  },
+  "0.36": {
+   "front": 1.0,
+   "back": 1.0,
+   "front_deg": -11.5,
+   "back_deg": 21.0
+  },
+  "0.44": {
+   "front": 1.0,
+   "back": 1.0,
+   "front_deg": -6.4,
+   "back_deg": 14.4
+  },
+  "0.52": {
+   "front": 1.0,
+   "back": 1.0,
+   "front_deg": -6.5,
+   "back_deg": 11.6
+  }
+ },
+ "warmer_visible_calf_knee_min": 1.0,
+ "lace_smooth": 0.006,
+ "shin_axis_deg": 85.01,
+ "summaries": {
+  "PP_ShoeUpper": "PP_ShoeUpper: 11780 verts, influences {1: 4036, 2: 5324, 3: 2420}, Ankle_R 0.21, Ankle_L 0.21, Knee_L 0.16, Knee_R 0.16, Toes_L 0.13, Toes_R 0.13",
+  "PP_ShoeSole": "PP_ShoeSole: 13124 verts, influences {1: 11238, 2: 1886}, Ankle_R 0.31, Ankle_L 0.31, Toes_L 0.19, Toes_R 0.19",
+  "PP_Warmer": "PP_Warmer: 11360 verts, influences {1: 7412, 2: 3554, 3: 394}, Knee_L 0.45, Knee_R 0.45, Ankle_R 0.05, Ankle_L 0.05, Toes_L 0.00, Toes_R 0.00",
+  "PP_ShoeEyelets": "PP_ShoeEyelets: 1568 verts, influences {2: 588, 3: 980}, Ankle_L 0.22, Ankle_R 0.22, Toes_R 0.17, Toes_L 0.17, Knee_R 0.11, Knee_L 0.11",
+  "PP_ShoeLaces": "PP_ShoeLaces: 3312 verts, influences {2: 1549, 3: 1763}, Ankle_R 0.21, Ankle_L 0.21, Toes_L 0.15, Toes_R 0.15, Knee_R 0.14, Knee_L 0.14"
+ }
+}

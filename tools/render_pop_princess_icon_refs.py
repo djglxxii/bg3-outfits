@@ -1,0 +1,66 @@
+"""Pop Princess Outfit: item-alone reference renders for the inventory icon art (after tools/render_dragon_officer_icon_refs.py).
+Never saves.
+
+  blender.cmd --background reference/game/workbench/pop-princess.blend --python-exit-code 1
+      --python tools/render_pop_princess_icon_refs.py -- [--item=clothes|shoes] [--size=1024] [--samples=128] [--out=<dir>]
+
+Each item is rendered on its own (no body) with iconref.py, textured with its stage-6 previews (the clothes' badge and
+the 2026-12-03 colours: white tee, pink skirt and briefs; white warmers, cream high-tops). The workbench is
+mirror-handed, so the pictures are flipped, as in game. They go to projects/<slug>/review/icon-reference.png with a 64 px
+copy beside it; --out sends them elsewhere. They are references for an image model, not the icons.
+
+- clothes: the crop tee, the pleated mini and the briefs, as worn by an invisible figure, front quarter.
+- shoes: the pair of Mary Janes with their leg warmers, as they stand, front quarter.
+"""
+import sys
+from pathlib import Path
+
+import bpy
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / ".claude/skills/bg3-outfit-blender/scripts"))
+import iconref as ir  # noqa: E402
+
+ARGS = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
+OPTS = dict(a[2:].split("=", 1) if "=" in a else (a[2:], "1") for a in ARGS if a.startswith("--"))
+CACHE = ROOT / "reference/game/workbench"
+for o in bpy.data.objects:
+    for m in o.modifiers:
+        m.show_viewport = False
+
+
+def pieces(*collections):
+    return [o for c in collections for o in bpy.data.collections[c].objects if o.type == "MESH" and not o.name.endswith("_Skin")]
+
+
+def floats(key, default):
+    return [float(x) for x in OPTS.get(key, default).split(",")]
+
+
+def clothes():
+    objs = [ir.still(o) for o in pieces("PP_TopItem", "PP_SkirtItem", "PP_BriefsItem")]
+    ir.paint(objs, ir.preview_material("clothes", CACHE / "build-pop-princess-clothes-tex"))
+    return objs, floats("dir", "-.25,1.0,.10")
+
+
+def shoes():
+    # since 2026-12-03 the Sock Hop Mary Janes (their own maps' previews) under the warmers (the high-tops' atlas, whose
+    # warmer part the refit warmer keeps: its UVs were copied by index, tools/pop_princess_warmer_uv_copy.py)
+    objs = [ir.still(o) for o in pieces("PP_ShoesItem")]
+    shoe = [o for o in objs if not o.name.startswith("PP_Warmer")]
+    ir.paint(shoe, ir.preview_material("maryjanes", CACHE / "build-sock-hop-shoes-tex"))
+    ir.paint([o for o in objs if o not in shoe], ir.preview_material("shoes", CACHE / "build-pop-princess-shoes-tex"))
+    return objs, floats("dir", "-.70,1.0,.25")
+
+
+SLUG = dict(clothes="pop-princess-clothes", shoes="pop-princess-shoes")
+for key, make in dict(clothes=clothes, shoes=shoes).items():
+    if OPTS.get("item") not in (None, key):
+        continue
+    cam = ir.setup(int(OPTS.get("size", 1024)), int(OPTS.get("samples", 128)), env=OPTS.get("env", "studio.exr"),
+                   env_power=float(OPTS.get("envpower", .30)))
+    objs, direction = make()
+    out = Path(OPTS["out"]).resolve() / f"icon-{key}.png" if "out" in OPTS else ROOT / "projects" / SLUG[key] / "review/icon-reference.png"
+    print("OUT", key, out, ir.render(objs, cam, direction, out, exposure=float(OPTS.get("exposure", 0.0))))
+    for o in objs:
+        bpy.data.objects.remove(o)

@@ -1,0 +1,362 @@
+{
+ "size": 2048,
+ "margin_px": 8,
+ "density_relative": {
+  "canvas": 1.0,
+  "rubber": 1.0,
+  "tread": 0.4,
+  "metal": 0.6,
+  "laces": 1.0,
+  "knit": 1.0,
+  "lining": 1.0,
+  "inner": 0.1,
+  "badge": 3.1
+ },
+ "pieces": {
+  "PP_ShoeUpper": {
+   "split": 5563,
+   "region_seam_edges": 96,
+   "back_cut_edges": 24,
+   "back_cut_x_mm": [
+    96.7,
+    101.4
+   ],
+   "not_discs": 0,
+   "seam_edges": 120,
+   "islands": 12,
+   "smart_faces": 0,
+   "right_interpolated_faces": 0
+  },
+  "PP_ShoeSole": {
+   "split": 6650,
+   "ring_stations": 214,
+   "side_faces": 5350,
+   "heel_station": 196,
+   "toe_station": 91,
+   "heel_y_mm": -120.2,
+   "toe_y_mm": 170.2,
+   "extra_cuts": 0,
+   "not_discs": 0,
+   "seam_edges": 478,
+   "islands": 4,
+   "smart_faces": 0,
+   "right_interpolated_faces": 0
+  },
+  "PP_ShoeEyelets": {
+   "split": 768,
+   "extra_cuts": 0,
+   "not_discs": 0,
+   "seam_edges": 0,
+   "islands": 16,
+   "smart_faces": 0,
+   "right_interpolated_faces": 0
+  },
+  "PP_ShoeLaces": {
+   "split": 1800,
+   "cut_edges": 185,
+   "not_discs": 0,
+   "seam_edges": 185,
+   "islands": 18,
+   "smart_faces": 0,
+   "unflip_moves": 3,
+   "flipped_after": 0,
+   "right_interpolated_faces": 0
+  },
+  "PP_Warmer": {
+   "split": 5600,
+   "lining_top": {
+    "faces": 216,
+    "z": [
+     0.4968,
+     0.5213
+    ],
+    "area_cm2": 126.5
+   },
+   "lining_bottom": {
+    "faces": 245,
+    "z": [
+     0.0451,
+     0.123
+    ],
+    "area_cm2": 87.1
+   },
+   "lining_pockets": [
+    3,
+    1,
+    1,
+    1,
+    1
+   ],
+   "lining_region_faces": 800,
+   "back_column": {
+    "edges": 70,
+    "candidates": 21,
+    "x_mm": [
+     98.0,
+     106.0
+    ],
+    "cuff_centre_x_mm": 98.0,
+    "off_centre_at_cuff_mm": 0.0,
+    "z": [
+     0.0438,
+     0.5212
+    ]
+   },
+   "extra_cuts": 0,
+   "not_discs": 0,
+   "seam_edges": 246,
+   "oriented": {
+    "rotated": 3,
+    "kept": 0
+   },
+   "islands": 3,
+   "smart_faces": 0,
+   "right_interpolated_faces": 0
+  }
+ },
+ "groups": {
+  "canvas": {
+   "area_cm2": 619.5,
+   "texels_per_m": 2564,
+   "face_density_p5": 0.95,
+   "face_density_p95": 1.05
+  },
+  "badge": {
+   "area_cm2": 10.1,
+   "texels_per_m": 7707,
+   "face_density_p5": 0.99,
+   "face_density_p95": 1.01
+  },
+  "rubber": {
+   "area_cm2": 305.7,
+   "texels_per_m": 2563,
+   "face_density_p5": 0.98,
+   "face_density_p95": 1.02
+  },
+  "inner": {
+   "area_cm2": 228.6,
+   "texels_per_m": 256,
+   "face_density_p5": 1.0,
+   "face_density_p95": 1.0
+  },
+  "tread": {
+   "area_cm2": 260.3,
+   "texels_per_m": 1025,
+   "face_density_p5": 1.0,
+   "face_density_p95": 1.0
+  },
+  "metal": {
+   "area_cm2": 3.1,
+   "texels_per_m": 1538,
+   "face_density_p5": 0.94,
+   "face_density_p95": 1.04
+  },
+  "laces": {
+   "area_cm2": 41.3,
+   "texels_per_m": 2563,
+   "face_density_p5": 0.92,
+   "face_density_p95": 1.05
+  },
+  "knit": {
+   "area_cm2": 2315.4,
+   "texels_per_m": 2563,
+   "face_density_p5": 0.96,
+   "face_density_p95": 1.04
+  },
+  "lining": {
+   "area_cm2": 215.6,
+   "texels_per_m": 2563,
+   "face_density_p5": 0.99,
+   "face_density_p95": 1.01
+  }
+ },
+ "fill_percent": 56.9,
+ "left_overlap_cells": 0,
+ "zero_area_faces": 0,
+ "flipped_faces_left": 0,
+ "flipped_triangles_left": 0,
+ "flipped_right": 0,
+ "loops_outside_0_1": 0,
+ "overlap_pairs": [],
+ "stretched_islands": [
+  {
+   "piece": "ShoeLaces",
+   "group": "laces",
+   "faces": 100,
+   "centre_mm": [
+    104,
+    -6,
+    133
+   ],
+   "min": 0.59,
+   "max": 1.47
+  }
+ ],
+ "pack": {
+  "islands": 55,
+  "outline_triangles": 3048,
+  "scale": 1.2513,
+  "scale_spread": 0.0,
+  "as_faces": 0,
+  "seconds": 5.1,
+  "rotate_method": "ANY",
+  "tried": {
+   "ANY": 1.2513,
+   "CARDINAL": 1.2472,
+   "AXIS_ALIGNED": 1.2513
+  }
+ },
+ "badge": {
+  "left_faces": [
+   3263,
+   3264,
+   3265,
+   3266,
+   3328,
+   3329,
+   3330,
+   3331,
+   3332,
+   3333,
+   3334,
+   3335,
+   3397,
+   3398,
+   3399,
+   3400,
+   3401,
+   3402,
+   3403,
+   3404,
+   3405,
+   3466,
+   3467,
+   3468,
+   3469,
+   3470,
+   3471,
+   3472,
+   3473,
+   3474,
+   3535,
+   3536,
+   3537,
+   3538,
+   3539,
+   3540,
+   3541,
+   3542,
+   3603,
+   3604,
+   3605,
+   3606,
+   3607,
+   3608,
+   3609,
+   3610,
+   3611,
+   3672,
+   3673,
+   3674,
+   3675,
+   3676,
+   3677,
+   3678,
+   3679,
+   3680,
+   3738,
+   3739,
+   3740,
+   3741,
+   3742,
+   3743,
+   3744
+  ],
+  "right_faces": [
+   8826,
+   8827,
+   8828,
+   8829,
+   8891,
+   8892,
+   8893,
+   8894,
+   8895,
+   8896,
+   8897,
+   8898,
+   8960,
+   8961,
+   8962,
+   8963,
+   8964,
+   8965,
+   8966,
+   8967,
+   8968,
+   9029,
+   9030,
+   9031,
+   9032,
+   9033,
+   9034,
+   9035,
+   9036,
+   9037,
+   9098,
+   9099,
+   9100,
+   9101,
+   9102,
+   9103,
+   9104,
+   9105,
+   9166,
+   9167,
+   9168,
+   9169,
+   9170,
+   9171,
+   9172,
+   9173,
+   9174,
+   9235,
+   9236,
+   9237,
+   9238,
+   9239,
+   9240,
+   9241,
+   9242,
+   9243,
+   9301,
+   9302,
+   9303,
+   9304,
+   9305,
+   9306,
+   9307
+  ],
+  "scale": 3.1,
+  "texels_per_mm": 7.71,
+  "right_texels_per_mm": 7.71,
+  "canvas_texels_per_mm": 2.56,
+  "area_mm2": 1005,
+  "y_mm": [
+   5.2,
+   44.3
+  ],
+  "z_mm": [
+   48.3,
+   72.4
+  ],
+  "overlap_cells_with_both": 0,
+  "window": {
+   "y": 0.025,
+   "z": 0.06,
+   "w": 0.04,
+   "h": 0.025
+  }
+ },
+ "uv_hash": "662f3ddebda8cf2b5c771ce34c26a577"
+}

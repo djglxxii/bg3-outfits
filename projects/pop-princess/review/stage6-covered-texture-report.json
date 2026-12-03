@@ -1,0 +1,179 @@
+{
+ "off": [],
+ "size": 4096,
+ "pieces": [
+  "PP_TeeCovered",
+  "PP_SkirtCovered",
+  "PP_BriefsCovered"
+ ],
+ "from_views": {
+  "mm": [
+   6.0,
+   15.0
+  ],
+  "tee_share": 0.593
+ },
+ "folds": {
+  "shown_share": 0.426,
+  "height_mm_p1_p99": [
+   -0.58,
+   0.6
+  ],
+  "painted_bumps_mm": [
+   [
+    90.4000015258789,
+    163.89999389648438,
+    1387.5
+   ],
+   [
+    -92.80000305175781,
+    162.60000610351562,
+    1388.300048828125
+   ]
+  ],
+  "body_bust_points_mm": [
+   [
+    65.0,
+    159.3,
+    1368.8
+   ],
+   [
+    -64.8,
+    159.3,
+    1368.8
+   ]
+  ]
+ },
+ "knit": {
+  "wale": 1.6,
+  "row": 1.28,
+  "tilt": 5.0,
+  "tone": 0.006,
+  "texels_per_wale": 5.9,
+  "amp_mm_per_sd": 0.0244
+ },
+ "facings_mm": {
+  "cuff": 11.0,
+  "hem": 11.6
+ },
+ "weave": {
+  "pitch": 1.05,
+  "tilt": 3.0,
+  "tone": 0.012,
+  "amp_mm_per_sd": 0.0152
+ },
+ "makers_badge": {
+  "on": true,
+  "x": 45.0,
+  "w": 57.0,
+  "h": 23.5,
+  "corner": 2.0,
+  "raise": 0.08,
+  "row": 1.8,
+  "emb_h": 0.1,
+  "emb_tone": 0.18,
+  "emb_rough": 0.18,
+  "label_tone": 0.03,
+  "centre_x_mm": 45.0,
+  "texels": 16639,
+  "letters_texels": 2406,
+  "texels_per_mm": 3.67
+ },
+ "print": {
+  "variant": "badge",
+  "file": "projects\\pop-princess-clothes\\art\\print\\charisma20-badge.png",
+  "size_mm": 115.0,
+  "s_mid_mm": 70.0,
+  "cloth_mm_centre_line": 146.8,
+  "texels": 85886,
+  "z_mm": [
+   1358.5,
+   1436.0
+  ],
+  "texels_per_mm": 3.67
+ },
+ "height_steps_without_stitching": {},
+ "nm_tilt_deg": {
+  "front": 5.49,
+  "back": 5.52,
+  "sleeve": 6.7,
+  "band": 4.06,
+  "band_in": 2.71,
+  "sleeve_in": 5.18,
+  "hem_in": 5.11,
+  "waistband": 5.55,
+  "pleats": 3.0,
+  "lining": 0.0,
+  "edge": 2.99,
+  "briefs": 0.93
+ },
+ "layer_height_mm_p5_p95": {
+  "folds": [
+   -0.264,
+   0.258
+  ],
+  "crinkle": [
+   -0.216,
+   0.055
+  ],
+  "knit": [
+   -0.029,
+   0.045
+  ],
+  "band": [
+   -0.092,
+   0.0
+  ],
+  "seams": [
+   -0.042,
+   0.164
+  ],
+  "cuff": [
+   -0.024,
+   0.195
+  ],
+  "weave": [
+   -0.026,
+   0.023
+  ],
+  "shirring": [
+   -0.069,
+   0.074
+  ],
+  "skirthem": [
+   0.0,
+   0.1
+  ],
+  "briefs": [
+   0.0,
+   0.1
+  ]
+ },
+ "colours_linear": {
+  "Cloth_Primary": [
+   0.21,
+   0.1008,
+   0.184302
+  ],
+  "Cloth_Secondary": [
+   0.075913,
+   0.053,
+   0.1
+  ],
+  "Metal_Tertiary": [
+   1.0,
+   1.0,
+   1.0
+  ]
+ },
+ "tone_mean": {
+  "Cloth_Primary": 0.923,
+  "Cloth_Secondary": 0.922
+ },
+ "roughness_mean": 0.885,
+ "clear_block_px": {
+  "x": 2624,
+  "y_from_bottom": 3936,
+  "size": 160
+ }
+}

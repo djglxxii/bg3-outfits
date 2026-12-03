@@ -1,0 +1,72 @@
+{
+ "lip": {
+  "loops": [
+   13,
+   13
+  ],
+  "vertices": 78,
+  "triangles": 104,
+  "depth_mm": [
+   [
+    2.0,
+    2.0
+   ],
+   [
+    3.0,
+    3.0
+   ]
+  ]
+ },
+ "body_type_1": {
+  "1": {
+   "rest": [
+    1.69,
+    2.0
+   ],
+   "least": -2.02,
+   "at": "run-0.40",
+   "where_mm": [
+    -114,
+    -68,
+    544
+   ],
+   "poses_out": 131
+  },
+  "2": {
+   "rest": [
+    2.54,
+    3.0
+   ],
+   "least": -3.06,
+   "at": "fall-0.80",
+   "where_mm": [
+    72,
+    -69,
+    547
+   ],
+   "poses_out": 217
+  }
+ },
+ "tiefling": {
+  "edge_places": 26,
+  "to_piece_only_mm": [
+   0.24,
+   1.13
+  ],
+  "to_piece_and_lip_mm": [
+   0.21,
+   0.88
+  ],
+  "rows_depth_under_her_thigh_mm": {
+   "1": [
+    0.64,
+    2.38
+   ],
+   "2": [
+    1.69,
+    3.32
+   ]
+  }
+ },
+ "poses": 272
+}

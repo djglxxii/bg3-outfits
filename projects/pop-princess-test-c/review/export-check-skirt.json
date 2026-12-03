@@ -1,0 +1,129 @@
+{
+  "garment": "HUM_F_ARM_PopPrincessTestC_Skirt",
+  "checks": [
+    {
+      "status": "ok",
+      "check": "one armature modifier",
+      "detail": "Armature"
+    },
+    {
+      "status": "ok",
+      "check": "armature visible",
+      "detail": ""
+    },
+    {
+      "status": "ok",
+      "check": "bone export order",
+      "detail": "82 bones, unique order"
+    },
+    {
+      "status": "ok",
+      "check": "no other unparented meshes on this skeleton",
+      "detail": ""
+    },
+    {
+      "status": "ok",
+      "check": "BG3 mesh properties",
+      "detail": ""
+    },
+    {
+      "status": "ok",
+      "check": "cloth paint",
+      "detail": "1092 free, 672 pinned, 1 parts all pinned somewhere"
+    },
+    {
+      "status": "warn",
+      "check": "object name",
+      "detail": "HUM_F_ARM_PopPrincessTestC_Skirt: the docs use {PREFIX}_ARM_{Module}_Body"
+    },
+    {
+      "status": "ok",
+      "check": "one material",
+      "detail": ""
+    },
+    {
+      "status": "ok",
+      "check": "every face has UV area",
+      "detail": ""
+    },
+    {
+      "status": "ok",
+      "check": "no UV overlaps",
+      "detail": ""
+    },
+    {
+      "status": "ok",
+      "check": "no folded UV triangles",
+      "detail": ""
+    },
+    {
+      "status": "ok",
+      "check": "texel density",
+      "detail": "2317 texels/m at 2048; target at least 1300"
+    },
+    {
+      "status": "ok",
+      "check": "every vertex weighted",
+      "detail": ""
+    },
+    {
+      "status": "ok",
+      "check": "at most 4 influences",
+      "detail": ""
+    },
+    {
+      "status": "ok",
+      "check": "normalised weights",
+      "detail": ""
+    },
+    {
+      "status": "ok",
+      "check": "no degenerate triangles",
+      "detail": ""
+    },
+    {
+      "status": "warn",
+      "check": "edge length",
+      "detail": "95% of edges are under 26.1 mm; the repo guideline is about 10 mm at shoulders, elbows, hips and knees (elsewhere longer edges are fine)"
+    },
+    {
+      "status": "ok",
+      "check": "no self-intersecting faces",
+      "detail": ""
+    },
+    {
+      "status": "ok",
+      "check": "rest pose: outside the skin",
+      "detail": ""
+    }
+  ],
+  "metrics": {
+    "vertices": 1764,
+    "faces": 1680,
+    "bones": 82,
+    "cloth_free_vertices": 1092,
+    "cloth_pinned_vertices": 672,
+    "uv_fill_percent": 65.3,
+    "uv_overlap_percent": 0.0,
+    "uv_folded_triangles": 0,
+    "uv_triangles_wound_against_their_side": 0,
+    "texels_per_metre_at_2048": 2317,
+    "triangles": 3360,
+    "edge_length_p95_mm": 26.1,
+    "edges_over_15mm_percent": 63.2,
+    "self_intersecting_faces": 0,
+    "body": "HUM_F_NKD_Body_A_Mesh",
+    "rest_offset_mm": {
+      "p5": 11.6,
+      "median": 72.4,
+      "p95": 159.1
+    },
+    "inward_facing_faces_near_body": 0
+  },
+  "poses": {},
+  "summary": {
+    "fail": 0,
+    "warn": 2,
+    "ok": 17
+  }
+}

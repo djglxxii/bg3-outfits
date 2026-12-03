@@ -15,6 +15,12 @@ The fit body and the membrane are in the skill's toplib.py (moved there 2026-11-
 
   blender.cmd --background reference/game/workbench/y2k.blend --python-exit-code 1
       --python tools/create_y2k_tee.py -- [--save] [--iters=700] [--coarse]
+          [--hem=lettuce|plain] [--name=Y2K_Tee] [--coll=Y2K_TeeItem] [--mat=Y2K_Tee] [--attr=Y2K_Region] [--report=<json>]
+
+--hem=plain (Pop Princess's covered tee, 2026-12-03: the user, "lift what we have from Y2K Street Outfit and leave out
+the lettuce-hem"): no waves and no bead; the hem is turned up inside like the sleeves (the same roll and an 11 mm facing,
+tag hem_in). --name/--coll/--mat/--attr build it into another workbench with the same HUM_F body (the gate's jeans
+check is skipped where the Y2K collections aren't there).
 """
 import json
 import math
@@ -37,8 +43,11 @@ SAVE = "--save" in ARGS
 REPORT = Path(OPT.get("report", ROOT / "projects/y2k/review/stage3e-tee.json"))
 ITERS = int(OPT.get("iters", 700))
 MM = ml.MM
-COLL, MAT, ATTR = "Y2K_TeeItem", "Y2K_Tee", "Y2K_Region"
-TAGS = dict(front=60, back=61, sleeve=62, band=63, band_in=64, sleeve_in=65, bead=66)
+COLL, MAT, ATTR = OPT.get("coll", "Y2K_TeeItem"), OPT.get("mat", "Y2K_Tee"), OPT.get("attr", "Y2K_Region")
+NAME = OPT.get("name", "Y2K_Tee")
+HEM = OPT.get("hem", "lettuce")
+assert HEM in ("lettuce", "plain"), HEM
+TAGS = dict(front=60, back=61, sleeve=62, band=63, band_in=64, sleeve_in=65, bead=66, hem_in=67)
 BODY = "HUM_F_NKD_Body_A_Mesh"
 HEAD = ROOT / tl.HEAD_B
 
@@ -462,7 +471,7 @@ for z in (1.42, 1.40, 1.38, 1.36, 1.34, 1.32, 1.30):
     row = [VF.ray_cast(Vector((x, 0.4, z)), Vector((0, -1, 0)), 0.5)[0] for x in np.arange(0.0005, 0.12, 0.004)]
     ys = [q.y * 1000 if q else -999 for q in row]
     print("OUT cloth at z %.2f: middle y %.1f, farthest %.1f at x %.0f, valley %.1f mm" % (z, ys[0], max(ys), np.argmax(ys) * 4, max(ys) - ys[0]))
-np.savez(ROOT / "temp/y2k/tee_half.npz", P=P, quads=np.array(quads), tags=np.array(qtag))
+np.savez(ROOT / ("temp/y2k/tee_half.npz" if NAME == "Y2K_Tee" else f"temp/y2k/tee_half-{NAME}.npz"), P=P, quads=np.array(quads), tags=np.array(qtag))
 
 # ================================================================================================ edges and thickness (half)
 VN = np.zeros_like(P)
@@ -636,8 +645,9 @@ for j, row in enumerate(rows_up):
         dist = dist + np.linalg.norm(base[row] - base[rows_up[j - 1]], axis=1)
     f = np.clip(1 - dist / E_OUT, 0, 1) ** 1.7
     f2 = np.clip(1 - dist / E_UP, 0, 1) ** 1.7
-    XX[row] = base[row] + nout * (O * f)[:, None] + up1 * (U * f2)[:, None]
-# the bead: a closed roll on the edge
+    if HEM == "lettuce":
+        XX[row] = base[row] + nout * (O * f)[:, None] + up1 * (U * f2)[:, None]
+# the bead: a closed roll on the edge (--hem=plain: a turned hem, the sleeves' roll and facing)
 e = XX[hem_idx]
 tang = np.roll(e, -1, 0) - np.roll(e, 1, 0)
 tang /= np.linalg.norm(tang, axis=1, keepdims=True)
@@ -651,15 +661,29 @@ BEAD_P = ((0.25, 0.50), (0.85, 0.95), (1.55, 1.00), (2.15, 0.62), (2.4, 0.0), (2
 B0 = len(XX)
 bead = [hem_idx]
 pts = [XX]
-for r, (dn, o) in enumerate(BEAD_P):
-    pts.append(e + down * dn * MM * BEAD / (2.4 * MM) + bn * o * 1.15 * MM)
+if HEM == "lettuce":
+    profile = [e + down * dn * MM * BEAD / (2.4 * MM) + bn * o * 1.15 * MM for dn, o in BEAD_P]
+    hem_tag = TAGS["bead"]
+else:
+    # the sleeves' turned edge: 0.4 mm on and 0.35 / 0.85 mm in, then SLEEVE_T inside the shell, up FACING along it
+    profile = [e + down * 0.40 * MM - bn * 0.35 * MM, e + down * 0.40 * MM - bn * 0.85 * MM, e - nout * SLEEVE_T]
+    run = np.concatenate([[0], np.cumsum([np.linalg.norm(base[rows_up[j]] - base[rows_up[j - 1]], axis=1).mean()
+                                          for j in range(1, len(rows_up))])])
+    for dist in (FACING * 0.33, FACING * 0.67, FACING):
+        j = int(np.searchsorted(run, dist))
+        t = (dist - run[j - 1]) / (run[j] - run[j - 1])
+        on_ = base[rows_up[j - 1]] * (1 - t) + base[rows_up[j]] * t
+        profile.append(on_ - NV[rows_up[min(j, len(rows_up) - 1)]] * SLEEVE_T)
+    hem_tag = TAGS["hem_in"]
+for r, q in enumerate(profile):
+    pts.append(q)
     bead.append([B0 + r * M + c_ for c_ in range(M)])
 XX = np.vstack(pts)
 bl, bt = [], []
 for r in range(len(bead) - 1):
     for c_ in range(M2):
         bl.append((bead[r][c_], bead[r][(c_ + 1) % M], bead[r + 1][(c_ + 1) % M], bead[r + 1][c_]))
-        bt.append(TAGS["bead"])
+        bt.append(hem_tag)
 s = 0.0
 for f in bl[:M2]:
     a, b, c_, d = (XX[k] for k in f)
@@ -690,12 +714,13 @@ XX_all, XX = XX, XX[used]
 allf = [tuple(int(to[k]) for k in f) for f in allf]
 part = ml.Part()
 part.add([Vector(p) for p in XX], allf, lt + lt)
-obj, tris = ml.make_object("Y2K_Tee", part, COLL, MAT, tag_attr=ATTR)
+obj, tris = ml.make_object(NAME, part, COLL, MAT, tag_attr=ATTR)
 print("OUT tee: verts", len(part.verts), "tris", tris, {k: sum(1 for t in part.tags if t == v) for k, v in TAGS.items()})
 
 # ================================================================================================ gate
 me = {"Y2K_Tee": ml.world_mesh(obj, triangles=True)}
-others = {o.name: ml.world_mesh(o, triangles=True) for c_ in ("Y2K_JeansItem", "Y2K_Sneakers") for o in bpy.data.collections[c_].objects}
+others = {o.name: ml.world_mesh(o, triangles=True) for c_ in ("Y2K_JeansItem", "Y2K_Sneakers") if c_ in bpy.data.collections
+          for o in bpy.data.collections[c_].objects}
 own, between = ml.crossings(dict(me, **others), against=["Y2K_Tee"])
 print("OUT self crossings", own["Y2K_Tee"], "with the jeans item", {k: v for k, v in between.items()})
 t_tee = BVHTree.FromPolygons(me["Y2K_Tee"][0], me["Y2K_Tee"][1], all_triangles=True)
@@ -717,6 +742,8 @@ for f, t in zip(part.faces, part.tags):
         tagv[k] = t
 for name, t in TAGS.items():
     d = so[tagv == t]
+    if not len(d):
+        continue
     print("OUT off the skin mm %-9s min %.2f p1 %.2f median %.2f p99 %.2f max %.2f" % (name, d.min(), np.percentile(d, 1), np.median(d), np.percentile(d, 99), d.max()))
 # the skin's nearest approach: over the triangles, not only the vertices
 cent = []

@@ -1,0 +1,20 @@
+{
+ "vertices": 102,
+ "faces": 136,
+ "z": [
+  0.9467747807502747,
+  1.0172351598739624
+ ],
+ "trim": 1.03,
+ "crossings_self": 0,
+ "crossings_skirt": 0,
+ "crossings_body": 21,
+ "off_skin_mm": [
+  -4.100346763152629,
+  4.006270009085711
+ ],
+ "inside_lining_mm": {
+  "min": 21.11,
+  "median": 56.56
+ }
+}

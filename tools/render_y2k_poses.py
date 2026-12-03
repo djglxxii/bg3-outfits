@@ -9,6 +9,8 @@
           textured_acc=<dir>: the frame's and chain's, and the lenses' preview_glass.png on a glass material;
           env=<interior.exr|studio.exr|city.exr|...>: one of Blender's own world lights, so that metal has something to reflect;
           grey=<x>: their albedo replaced by a plain grey, to judge the relief alone] [bg=.5]
+         [tee=Y2K_Tee attr=Y2K_Region: the close top drawn white and used by leak= (the Pop Princess covered tee:
+          tee=PP_TeeCovered attr=PP_Region)]
          [halfuv=1: UVs rounded to half floats, as the GR2 stores them]
          [items=Y2K_JeansItem,Y2K_Sneakers,Y2K_TeeItem: the collections to draw (default: the jeans item's two);
           head=1: head B as well; head=all: with its eyes, lashes, ears and scalp] [glass=.8: how solid the lenses are drawn]
@@ -47,6 +49,7 @@ ACCTEX = Path(opts["textured_acc"]).resolve() if "textured_acc" in opts else Non
 HIDE = set(filter(None, opts.get("hide", "").split(",")))
 W_, H_ = (int(x) for x in opts.get("size", "700x900").split("x"))
 ITEMS = opts.get("items", "Y2K_JeansItem,Y2K_Sneakers").split(",")
+TEE, ATTR = opts.get("tee", "Y2K_Tee"), opts.get("attr", "Y2K_Region")   # another close top: tee=PP_TeeCovered attr=PP_Region
 PIECES = [o.name for c in ITEMS for o in bpy.data.collections[c].objects if o.name not in HIDE]
 LOOPS = dict(idle="IDLE_Still_Peace_01", walk="LOCO_Walk_F_Peace_01", run="LOCO_Run_F_Peace_01", sprint="LOCO_Sprint_F_Combat_01")
 GREEN = dict(feet=150.5, knees=15.0, thighs=184.5)
@@ -65,11 +68,11 @@ FRAME, GOLD, GLASS, EYE = (.14, .13, .125), (.86, .62, .30), (.105, .058, .030),
 covered = set()
 if opts.get("leak") == "1":
     import meshlib as ml
-    t_ = ml.tree(*ml.world_mesh(bpy.data.objects["Y2K_Tee"]))
+    t_ = ml.tree(*ml.world_mesh(bpy.data.objects[TEE]))
     R_ = body.matrix_world
-    tee_ = bpy.data.objects["Y2K_Tee"]
+    tee_ = bpy.data.objects[TEE]
     from mathutils.kdtree import KDTree
-    edge = [tee_.matrix_world @ q.center for q, a in zip(tee_.data.polygons, tee_.data.attributes["Y2K_Region"].data) if a.value in (64, 65, 66)]
+    edge = [tee_.matrix_world @ q.center for q, a in zip(tee_.data.polygons, tee_.data.attributes[ATTR].data) if a.value in (64, 65, 66)]
     kd_ = KDTree(len(edge))
     for i, c in enumerate(edge):
         kd_.insert(c, i)
@@ -170,10 +173,10 @@ def prepare(o):
         bm.to_mesh(me)
         bm.free()
     me.materials.clear()
-    at = me.attributes.get("Y2K_Region")
+    at = me.attributes.get(ATTR) or me.attributes.get("Y2K_Region")
     slot = {}
     acc = o.name in ("Y2K_GlassesFrame", "Y2K_WaistChain", "Y2K_GlassesLenses")
-    maps_of = ACCTEX if acc else TEETEX if o.name == "Y2K_Tee" else TEXTURED
+    maps_of = ACCTEX if acc else TEETEX if o.name == TEE else TEXTURED
     drawn = o.name in PIECES and (CHECKER or maps_of)
     if drawn:
         me.materials.append(checker() if CHECKER else lens_glass(maps_of) if o.name == "Y2K_GlassesLenses" else textured(maps_of))
@@ -181,7 +184,7 @@ def prepare(o):
     for p in me.polygons if not drawn else ():
         if o is body:
             colour = LEAK if p.index in covered else SKIN
-        elif o.name == "Y2K_Tee":
+        elif o.name == TEE:
             colour = WHITE
         elif o.name.startswith("HUM_F_NKD_Head"):
             colour = EYE if "Eyes_" in o.name or "Tearline" in o.name else HEADSKIN

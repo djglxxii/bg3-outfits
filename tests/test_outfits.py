@@ -1194,6 +1194,17 @@ class OutfitTests(unittest.TestCase):
                 path.write_text(json.dumps(invalid))
                 material_settings(project)
 
+    def test_locked_colors_must_be_set_colours(self):
+        project = create_project(self.root / "coat", self.manifest)
+        path = project / "art/material.json"
+        self.assertEqual(material_settings(project)["locked_colors"], [])
+        path.write_text(json.dumps({"colors": {"Metal_Tertiary": [1, 1, 1]}, "locked_colors": ["Metal_Tertiary"]}))
+        self.assertEqual(material_settings(project)["locked_colors"], ["Metal_Tertiary"])
+        for invalid in (["Cloth_Primary"], "Metal_Tertiary"):
+            with self.subTest(invalid=invalid), self.assertRaises(ValueError):
+                path.write_text(json.dumps({"colors": {"Metal_Tertiary": [1, 1, 1]}, "locked_colors": invalid}))
+                material_settings(project)
+
     def test_material_shader_defaults_to_char_base_and_rejects_unknown(self):
         project = create_project(self.root / "coat", self.manifest)
         self.assertEqual(material_settings(project)["shader"], "CHAR_BASE")

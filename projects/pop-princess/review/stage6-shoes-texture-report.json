@@ -1,0 +1,350 @@
+{
+ "canvas": {
+  "pitch": 0.8,
+  "height": 0.07,
+  "tone": 0.035,
+  "gap_tone": 0.05,
+  "slub": 0.02,
+  "texels_per_thread": 4.1
+ },
+ "creases": {
+  "ball_y_mm": 70.1,
+  "texels": 10731
+ },
+ "vamp": {
+  "texels": 50873,
+  "behind": 25636,
+  "chains": 2,
+  "points": 52,
+  "slope_dy_dz": -0.333,
+  "z_mm": [
+   32.0,
+   71.0
+  ]
+ },
+ "stitch_texels": 3966,
+ "lacing": {
+  "eyelet_x": 31.0,
+  "edge_x": 18.6,
+  "lace_half": 0.95,
+  "lace_h": 0.4,
+  "braid": 1.3,
+  "shadow": 0.3,
+  "shadow_mm": 0.8,
+  "ring_in": 1.15,
+  "ring_out": 2.2,
+  "ring_h": 0.3,
+  "hole_tone": 0.18,
+  "tongue_drop": 0.3,
+  "tongue_shade": 0.93,
+  "edge_shadow": 0.28,
+  "throat_below": 9.0,
+  "throat_r": 10.0,
+  "stitch_off": 1.6,
+  "extend_top": 40.0,
+  "frame_texels": 459408,
+  "old_pair_spacing_mm": [
+   18.4,
+   19.7,
+   20.9,
+   22.2,
+   23.4,
+   23.4,
+   23.2,
+   22.9
+  ],
+  "s_eyelets_mm": [
+   24.0,
+   40.0,
+   58.0,
+   74.0,
+   92.0,
+   108.1,
+   124.0,
+   140.2
+  ],
+  "eyelet_spacing_mm": [
+   16.0,
+   18.0,
+   16.0,
+   18.0,
+   16.0,
+   16.0,
+   16.2
+  ],
+  "u_eyelets_mm": [
+   [
+    33.7,
+    33.4
+   ],
+   [
+    33.7,
+    33.4
+   ],
+   [
+    33.7,
+    33.4
+   ],
+   [
+    33.7,
+    33.4
+   ],
+   [
+    33.7,
+    33.4
+   ],
+   [
+    33.7,
+    33.4
+   ],
+   [
+    33.7,
+    33.4
+   ],
+   [
+    33.7,
+    33.4
+   ]
+  ],
+  "u_edge_mm": [
+   18.9,
+   18.9
+  ],
+  "x_eyelets_mm": [
+   [
+    32.8,
+    32.5
+   ],
+   [
+    32.5,
+    32.1
+   ],
+   [
+    31.7,
+    31.5
+   ],
+   [
+    30.6,
+    30.5
+   ],
+   [
+    29.0,
+    29.2
+   ],
+   [
+    27.4,
+    27.0
+   ],
+   [
+    27.9,
+    24.9
+   ],
+   [
+    24.1,
+    26.1
+   ]
+  ],
+  "z_eyelets_mm": [
+   70.2,
+   77.6,
+   88.4,
+   98.2,
+   108.4,
+   116.2,
+   118.8,
+   129.4
+  ],
+  "pairs_below_110mm": 5,
+  "lace_lengths_mm": [
+   67.1,
+   69.0,
+   69.0,
+   69.5,
+   69.5,
+   69.0,
+   69.0,
+   69.5,
+   69.5,
+   69.0,
+   69.0,
+   69.0,
+   69.0,
+   69.0,
+   69.0
+  ],
+  "lace_texels": 53719,
+  "ring_texels": 4438
+ },
+ "bumper": {
+  "back_mm": 80.0,
+  "pitch": 3.2,
+  "groove": 0.35,
+  "depth": 0.16,
+  "margin": 0.8,
+  "texels": 14170,
+  "sole_length_mm": 706.6,
+  "toe_s_mm": 302.3
+ },
+ "sole": {
+  "stations": 214,
+  "length_mm": 706.6,
+  "toe_station": 91,
+  "toe_s_mm": 302.3
+ },
+ "knit": {
+  "tilt": 13.0,
+  "fine_share": 0.45,
+  "cast": 0.12,
+  "flat_px": 96,
+  "fine_px": 6,
+  "tile_counts": [
+   14,
+   13,
+   12
+  ],
+  "rib_px": 69.18,
+  "row_px": 14.24,
+  "ribs_in_tile": 13,
+  "rows_in_tile": 66,
+  "rib_mm_at_frame": 8.11,
+  "row_mm_at_frame": 1.67,
+  "mean_linear": [
+   0.9191,
+   0.1997,
+   0.3824
+  ],
+  "mean_srgb": [
+   0.964,
+   0.484,
+   0.652
+  ],
+  "n_rib_round": 52,
+  "rib_mm": 8.22,
+  "row_mm": 1.69,
+  "height_scale_mm": 0.1887,
+  "swatch": "reference/game/pop-princess/refpack/out/swatch-knit.png",
+  "prompt": "reference/game/pop-princess/refpack/prompts/swatch-knit.txt",
+  "rows": 61,
+  "n_cuff": 2,
+  "seam_column": 40,
+  "seam_cut_edges": 0,
+  "length_mm": 469.2,
+  "calf_circumference_mm": 427.4,
+  "circumference_mm": {
+   "min": 421.7,
+   "max": 548.4
+  },
+  "calf_rows": 11
+ },
+ "nm_tilt_deg": {
+  "canvas": 3.68,
+  "badge": 5.36,
+  "sole": 2.25,
+  "tread": 12.21,
+  "laces": 22.49,
+  "eyelets": 26.63,
+  "knit": 13.01,
+  "lining": 14.34
+ },
+ "height_steps": {
+  "PP_ShoeUpper": 2992,
+  "PP_Warmer": 168
+ },
+ "dye": {
+  "Cloth_Primary": {
+   "source": "white (the user, 2026-12-03)",
+   "target_srgb": [
+    0.906,
+    0.902,
+    0.898
+   ],
+   "mean_tone": 0.864,
+   "texels": 6648115,
+   "clipped": false
+  },
+  "Leather_Primary": {
+   "source": "set",
+   "target_srgb": [
+    0.918,
+    0.863,
+    0.745
+   ],
+   "mean_tone": 0.834,
+   "texels": 2011161,
+   "clipped": true
+  },
+  "Leather_Secondary": {
+   "source": "set",
+   "target_srgb": [
+    0.89,
+    0.88,
+    0.86
+   ],
+   "mean_tone": 0.901,
+   "texels": 918254,
+   "clipped": false
+  },
+  "Metal_Primary": {
+   "source": "set",
+   "target_srgb": [
+    0.712,
+    0.702,
+    0.712
+   ],
+   "mean_tone": 0.747,
+   "texels": 4438,
+   "clipped": false
+  }
+ },
+ "colours_linear": {
+  "Cloth_Primary": [
+   0.9426,
+   0.9334,
+   0.9243
+  ],
+  "Leather_Primary": [
+   1.0,
+   0.8909,
+   0.641
+  ],
+  "Leather_Secondary": [
+   0.8519,
+   0.8304,
+   0.7884
+  ],
+  "Metal_Primary": [
+   0.6466,
+   0.6266,
+   0.6466
+  ]
+ },
+ "clear_block_px": {
+  "x": 2752,
+  "y_from_bottom": 3840,
+  "size": 256
+ },
+ "meta": {
+  "warmer": {
+   "rows": 61,
+   "n_cuff": 2,
+   "seam_column": 40,
+   "seam_cut_edges": 0,
+   "length_mm": 469.2,
+   "calf_circumference_mm": 427.4,
+   "circumference_mm": {
+    "min": 421.7,
+    "max": 548.4
+   },
+   "calf_rows": 11
+  },
+  "vamp": {
+   "chains": 2,
+   "points": 52,
+   "slope_dy_dz": -0.333,
+   "z_mm": [
+    32.0,
+    71.0
+   ]
+  }
+ }
+}

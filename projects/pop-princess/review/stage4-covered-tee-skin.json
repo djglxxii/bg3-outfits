@@ -1,0 +1,15 @@
+{
+ "tee": "PP_TeeCovered: 19360 verts, influences {1: 20, 2: 4161, 3: 14514, 4: 665}, Chest_M 0.43, Spine2_M 0.18, Scapula_L 0.11, Scapula_R 0.11, Shoulder_R_Twist_01 0.07, Shoulder_L_Twist_01 0.07, Neck_M 0.01, Spine1_M 0.01, Shoulder_R_Twist_02 0.00, Shoulder_L_Twist_02 0.00",
+ "vs_shipped_y2k": {
+  "shell_vertices": 18112,
+  "moved_share_median": 1.2612137126333245e-08,
+  "p99": 0.00892481391707575,
+  "max": 0.052885444513525726,
+  "at": [
+   0.082,
+   -0.0334,
+   1.2369
+  ],
+  "over_5pct": 2
+ }
+}

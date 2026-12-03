@@ -63,6 +63,166 @@ The earlier Linux guide's open questions about unknown glove/head/cloak/combat
 parents were resolved for the specific presets documented here. Other parents
 still need individual verification.
 
+## Pop Princess Marvelous Designer warmers 1.0.0.8, seen in game 2026-12-03: passed on Body Type 1
+
+The rolled warmer replaced by the MD drape the user picked (C: low-gauge knit, 15 mm collision thickness, lower piece
+2.8x), brought in by tools/pop_princess_md_warmer.py and tools/pop_princess_md_warmer_maps.py (method and gates:
+docs/developer-handbook.md, 2026-12-03 "Bunching a tube in Marvelous Designer"). Offline pose check against the rolled
+warmer: no buckle or rest crossings; self-crossings in run 1 / sneak 9 / walk 2 frames (rolled 1 / 7 / 0); the left
+warmer brushes the right shoe in one run and three sneak frames (up to 5.4 mm). 89,824 triangles close up; 25,358 /
+16,783 / 12,176 at distance. The user: "They look absoltuely perfect. Don't change a thing."
+
+## Pop Princess Mary Janes 1.0.0.7, seen in game 2026-12-03: passed on Body Type 1
+
+The high-tops were replaced by the Sock Hop Mary Janes (black patent, white socks without the ruffle) with the leg
+warmers refit over them (tools/create_pop_princess_warmers.py --shoe=maryjane; weights tools/skin_pop_princess_maryjanes.py;
+UVs tools/pop_princess_warmer_uv_copy.py). One item, two material sets (layer_suffix _Warmer, skin_suffix _Skin with the
+TIF_F twin). Offline pose check before the build, against the high-tops: run 0 crossing frames (was 1), sneak 1 (was 19);
+the sit_ground knee slivers come from Sock Hop's leg piece. 76,584 triangles close up; 18,019 / 11,588 / 8,910 at
+distance. The user: "yes that looks much better with the pumps". Not yet seen: other races in the bundle by name.
+
+## Pop Princess rough test 1.0.0.5, seen in game 2026-12-02: 3 mm thick (B) picked; the skirt test is done
+
+From the user's run screenshots of 1.0.0.3 (below) and the question "can the skirt material be made thicker? Could part
+of the problem we're experiencing is making it paper thin?":
+- **Reproduced in the run** [rendered, the HUM_F run at 30 fps]: both circled places are the skirt crossing itself, not
+  the thong (0 of 43 frames with the thong outside the skirt). Her right front at 0.17-0.83 s: the lower front, on the
+  thigh's weights, rides up over the held part as the hip flexes about 80 degrees (the hip joint at z 1.015); on 1.0.0.3's
+  weights the skin also came through just above it, on 1.0.0.4's it does not. The back centre near the hem (0.07 s, 1.03
+  s): the left and right legs' pleats cross where they meet.
+- **Weights alone don't remove either** [measured, `projects/pop-princess/review/fold-variants.json`, `-2.json`]: a longer
+  turn into the legs (z 1.08 to the hem instead of 1.00-0.93) and a shared middle 4, 6 or 8 cm wide (instead of 2) moved
+  the crossings without removing them, and the wider middles let the back of the thigh through (run 5-11 mm, sprint
+  14-26, from 0 and 4). The skeleton has no helper bones at the hip (only Hip, Knee and the twist bones), so a front
+  that lifts 80 degrees under a held waist folds.
+- **What thickness changes** [rendered, `projects/pop-princess/review/skirt-test-5-thin-vs-thick.png`]: one sheet on the
+  two-sided shader shows its own back wherever it folds (the slivers; Hello Owlie's shards, handbook 2026-11-30). Drawn
+  one-sided with a 3 mm lining (`pl.thicken`: a smooth tube 3 mm inside the pleats' roots, the waist and hem closed and
+  bevelled, each pleat's fold closed under its crease), a fold shows cloth and an edge; the hem reads as cloth from
+  below. It doesn't stop the crossing: the front still folds with the knee up.
+- **Built:** both items wear 1.0.0.4's skirt and weights. A (yellow) one sheet, two-sided (7,168 triangles); B (blue) 3 mm
+  thick, `CHAR_BASE_AlphaTest`, the briefs kept two-sided (`two_sided_suffix: "_Body"`; 12,992 triangles in the skirt).
+  Garment check: 0 fails on both; at rest 0 crossings in B. Read back from the build: B's materials one-sided and
+  two-sided, Version64 1.0.0.5.
+- **Installed 2026-12-02** with BG3 closed: the installed pak matches the build (SHA-256 752b9442d728cd75...), the mod list
+  has `PopPrincessTest` 1.0.0.5. Not committed.
+- How to read it [mine]: if B's back centre shows no slivers and its hem reads as cloth, the real skirt is thick and
+  one-sided; if B shows holes or dark edges where A shows slivers, the lining needs work. The front fold with the knee
+  up is in both: tell me whether it reads as cloth lifting or as a fault.
+- **The user, in game (2026-12-02): B picked.** "both skirts look great, but the thicker version looks the best. I can
+  see no clipping on a pure elf (elf and drow). I still see that right-side hip/leg join crease on a half-elf and human
+  but what's odd is when I recorded it the recording doesn't show it. So you know what let's move on. I think this is
+  good enough. so the thicker blue skirt one is my selection." So the real skirt is 3 mm thick and one-sided, on these
+  weights; the crease at the front of her right hip on humans and half-elves (who run with the human loops, which swing
+  the hip further than the elves') is accepted.
+
+## Pop Princess rough test 1.0.0.3, seen in game 2026-12-02: yellow (pleats follow the legs) picked; skin through at the waist and the cleft; the hidden thighs show
+
+1.0.0.2's B shape and hold on both items, no cloth, the user's two fixes ("let's see 1 and 2 in a test skirts. And I
+agree just remove the underwear straps. if they can't be seen then who cares"):
+- The thong cut below z 1.03 (`TRIM`): 102 of 248 vertices left, z 0.947-1.017; the strings under the skirt are gone.
+- More leg hidden: `Thighs` drawn back from whole faces below z 0.9125, the lowest the faces allow without a hidden face
+  reaching under the hem (they span 2-3 cm), then the skin piece's front sliced flat at z 0.884, 4 mm above the hem; the
+  seat behind the hip joints still drawn. Before: drawn up to about 0.92.
+- **A, yellow:** toward the hem each pleat follows its thigh (`pl.weights_pleats`: from z 1.00 down to 0.93 the
+  weights turn into the leg bones' own, the same across each pleat's face, the middle shared within 2 cm): 100% on the
+  legs at the hem. **B, blue:** 1.0.0.2's B weights (90% on the legs at the hem).
+- Posed in the game's loops [measured, `projects/pop-princess/review/skirt-test-3.json`]: the skirt where it lies inside
+  the drawn body, judged against the whole body (an earlier version of this check, judging against the drawn faces
+  only, read 87 mm at rest: the faces at the seat's cut edge face sideways). Rest, idle and walk: 0-1 mm on both. Run:
+  A 4 mm (10 of 43 frames, 2 points), B 8 mm (12 frames, 5 points); the elves' run A 4, B 15 mm (24 points). Sprint A
+  43, B 34 mm; sneak walk A 49, B 41; crouch A 19, B 10. So A helps in the run, which the user reported, and is a
+  little worse in the sprint and the sneak.
+- **Installed 2026-12-02** with BG3 closed: the installed pak matches the build (SHA-256 dc583160fe84bb82...), the mod
+  list has `PopPrincessTest` 1.0.0.3; no cloth in either visual, `Thighs` masked. Not committed.
+- How to read it [mine]: the strings should be gone in both. If A's legs stay inside while running and the pleats read
+  well as they part, A's weights go into the real skirt; if A's pleats look torn apart at the front, B, with the lower
+  cut, is the base, and the sprint and the sneak are what is left.
+- **The user, in game (2026-12-02):** "Yellow is the best. but there is skin clipping around the waist area and butt
+  crack area. Let me know if you need screenshots. also you can clearly see the missing upper legs so that's not going to
+  work". So the thighs hidden to 4 mm above the hem show as holes (1.0.0.2's line, about 0.92-0.93, was not reported);
+  hiding the leg to the hem is out. My loops measured the skirt inside the drawn body at 0-1 mm at rest, idle and walk,
+  so the waist and cleft clipping is not yet reproduced.
+- Then measured by zone [measured, `projects/pop-princess/review/skirt-test-measure-*.json`, yellow's weights]: the skin
+  through the waist 4 mm in the run, 7-10 in the sprint and the crouch; the seat 23 mm in the sneak walk. Hiding the leg
+  made little difference: the run read 4 mm hidden to 0.884 or to 0.93, 8 mm with nothing hidden. With the held part on
+  the body's own weights (smoothed 8 mm, middle shared within 3 cm, instead of 35 mm and 5 cm) and nothing hidden: walk
+  0 mm, run 1 mm (elves 3), the waist 0 in both; still the seat 32 mm in the sneak walk and the front of the thigh 44 mm
+  in the sprint. 4 mm smoothing was no better. Built as 1.0.0.4 (yellow only, no `Thighs` mask, no skin piece; pak
+  30f3de8f524627f8...), install held for the user's screenshots of 1.0.0.3.
+- **The user's screenshots of 1.0.0.3 yellow, running (2026-12-02), red circles:** from behind, white slivers at the
+  back centre of the seat; from the front, a dark notch at the front of her right hip with that knee up. With them: "can
+  the skirt material be made thicker? Could part of the problem we're experiencing is making it paper thin?"
+
+## Pop Princess rough test 1.0.0.2, seen in game 2026-12-02: B's shape and hold picked; the thong's string and the legs come through
+
+Stand-ins, not art (`tools/create_pop_princess_test.py`, bundle `projects/pop-princess-test`, module `PopPrincessTest`;
+test C dropped): a pleated mini from the user's photo, white plain, hem at z 0.88 (8 cm below the crotch, the user's pick),
+32 knife pleats 1.2 cm deep at the hem, 2 mm at the waistband [mine]. Waistband 2 mm off the skin. Each item hides
+`Thighs` and draws back a skin piece on the wearer's skin: below the cut, the seat behind the hip joints, so only the
+front and sides under the skirt are hidden. The elves' thong in white under each.
+- **A, yellow, the hem moves:** the cloth the user picked in 1.0.0.1 (spring 100, damping force 500, stiffness frequency
+  100, linear stiffness 5, no wind; read back from the built visuals). Drawn on the body's colliders, held down to z
+  1.03 in front and 1.05 behind (1.015-1.054 round), 16 cm of free cloth. Roots 42.0 x 31.0 cm at the hem. Skin piece
+  cut at 0.95. The Sock Hop dress's arm and hand colliders.
+- **B, blue, held to the body:** no cloth; the skin's weights smoothed 35 mm, the middle shared between the legs within
+  5 cm (the Dragon Officer skirt's rule). Roots 39.7 x 27.0 cm at the hem. Skin piece cut at 0.93.
+- Posed in the game's loops, counting only the body still drawn [measured, `projects/pop-princess/review/skirt-test-2.json`;
+  rigid drive shape]: idle hands 0 mm inside both (1.0.0.1's bell: 59); walk 35 (A) and 22 (B), the bell 111; drawn body
+  through the held part in the walk 0 and 1 mm; the run 41 and 40 mm; the sneak walk 99 and 109 mm. The sprint and the
+  crouch read 36-42 cm for both, as every skirt did (the thigh leaving the hem counts). The bare seat from behind at 40
+  degrees down: at most 1% (A) and 10% (B, sprint).
+- **Installed 2026-12-02** with BG3 closed: the installed pak matches the build (SHA-256 a4ff35b10ccc5237...), the mod
+  list has `PopPrincessTest` 1.0.0.2. Not committed.
+- How to read it [mine]: if A's hem looks right and moves well, the skirt is simulated below the hips and stands as far
+  off as the colliders make it. If A stands too far out and B looks right, it ships held, like the Dragon Officer's, and
+  the pleats' movement is drawn, not simulated. Watch the waistband (no gap now), the front over the thighs in the run
+  and the sneak, the seat in the sprint, and whether the pleats read as pleats.
+- **The user, in game (2026-12-02), with a screenshot from behind (B, standing):** "test B is perfect in shape and how it
+  holds to the body. However you can see the underwear (I suspect this is the underwear straps) clipping through. ANd of
+  course when the character runs their legs are clipping through. We need to figure out a way to prevent this without
+  adding things that push the skirt away because the way it hugs the body is exactly what I want."
+- The string, measured [`tools/create_pop_princess_test.py` shapes]: the elves' thong's string stands 3.4-4.6 mm off the
+  skin behind the hips (z 1.11-1.13), and B's skirt 2 mm, so 22 of its points are outside the skirt already at rest, up
+  to 4.2 mm, at z 1.08-1.127 behind: the white marks in the screenshot. Not a motion fault.
+
+## Pop Princess rough test 1.0.0.1, seen in game 2026-12-02: yellow's cloth picked, the bell too puffy
+
+Stand-ins, not art (`tools/create_pop_princess_test.py`, bundle `projects/pop-princess-test`, module `PopPrincessTest`):
+how the short ruffle skirt should move, and whether it hides the briefs. Three body items, each the same plain bell (the
+approved pack's outline, `tools/pop_princess_lib.py`; 84 columns, simulated as drawn, held down to where it clears the
+body's colliders: z 1.075 in front, 1.080 behind, up to 1.131 at the sides; hem 0.85) over the elves' own thong in
+white, with white dots to show the motion. The cloth set three ways, read back from the built visuals:
+- **A, yellow:** the Sock Hop dress's shipped cloth (spring 100, damping force 500, damping .10, stiffness frequency 100,
+  linear stiffness 5), no wind.
+- **B, blue:** A with the area's wind (`AtmosphericWindEnabled` True).
+- **C, green:** the Mulhorandi skirt's light cloth with wind (spring 25, damping force 0, damping .02, stiffness frequency
+  200, linear stiffness 1).
+Colliders: the Sock Hop dress's (its arms and hands). Masks: `Underwear_Panties`, `Underwear_Panties_Tail`,
+`Private_Parts`, `ModestyLeaf` (no top in the test, so the character's own stays). Delivered straight into
+`TUT_Chest_Potions`.
+
+- **Installed 2026-12-02** with BG3 closed: the installed pak matches the build (SHA-256 e2f6b092eb02376e...), the mod
+  list has `PopPrincessTest` (UUID 27365d72-...) enabled. Not committed.
+- How to read it [mine]: A against B is whether the wind adds life without lifting the hem off the briefs; C is whether
+  a floatier cloth reads more like chiffon, or flaps and lets the legs through. In all three: the idle hands against the
+  skirt's sides (the block-out put them 60 mm inside on humans, against 144 on the Sock Hop skirt that passed), the run's
+  and sprint's thigh at the front, and the briefs at the normal camera (the block-out kept them covered from 40 degrees
+  above in every loop; level from behind, 21-46% of the bare seat in the sprint).
+- **The user, in game (2026-12-02):** "Definitely yellow as this material shoudln't be affected by wind although its good
+  to note that the wind effect does in fact work. Also I feel like this is too puffed out from the body. there's a
+  noticeable gap in the waistband area with the skin. I feel like this should fall naturally from the waistline down onto
+  the upper legs but the skirt itself is of a thicker material." Then a photo of a snug, low-rise pleated mini
+  (`projects/pop-princess/reference/source/skirt-fit.png`): "This might be a better representation of what I'm going
+  for", and "recommending sock hop dress was probably a mistake. I would not model it after it."
+- Measured afterwards [measured, `tools/pop_princess_lib.py` `drape_table`]: the bell stood 0.2-2.2 cm off the skin at the
+  waistband's top (z 1.155) and 3.5 cm at z 1.12 behind the hip, and about 10 cm off the hips at their widest (side radius
+  28.8 cm at z 0.95 against the skin's 18.4). A cloth hung from the waistband onto the hips and thighs stands 0.3 cm off
+  the skin at the band and 1 cm off the thigh's side at the hem; the body's cloth colliders stand 1.2-2.3 cm outside that
+  below the hip, and up to 4.7 cm in front and 8 cm behind at the waist (the Spine1 ball). So a simulated hem cannot rest
+  as close as the photo shows; a skinned skirt can.
+- Not passed: the shape. The cloth's settings (yellow, no wind) are the user's pick for this material.
+
 ## Hello Owlie Outfit 1.0.0.21, passed in game 2026-11-30
 
 The user: "Everything looks good. I have viewed it on half-elves, elves, drow, humans, and tieflings." (Body Type 1.)

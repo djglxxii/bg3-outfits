@@ -1,0 +1,6 @@
+[
+ {"z": 135.0, "label": "top hem", "side": "both", "x": [125, 190]},
+ {"z": 115.0, "label": "waistband top", "side": "both", "x": [175, 240]},
+ {"z": 86.0, "label": "front skirt hem", "side": "both", "x": [265, 330]},
+ {"z": 52.0, "label": "warmer top", "side": "both", "x": [175, 240]}
+]

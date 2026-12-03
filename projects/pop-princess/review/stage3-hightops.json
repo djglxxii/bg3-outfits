@@ -1,0 +1,101 @@
+{
+ "tris": {
+  "PP_ShoeUpper": 22188,
+  "PP_ShoeSole": 26240,
+  "PP_ShoeEyelets": 2688,
+  "PP_ShoeLaces": 6480
+ },
+ "crossings_self": {
+  "PP_ShoeUpper": 0,
+  "PP_ShoeSole": 0,
+  "PP_ShoeEyelets": 0,
+  "PP_ShoeLaces": 0
+ },
+ "crossings_pairs": {},
+ "sole": {
+  "edge_sag_mm": 0.0,
+  "stations": 71,
+  "ring": 214,
+  "toe_past_cm": 2.5,
+  "heel_past_cm": 1.81,
+  "length_cm": 29.21,
+  "ball_cm": 10.88,
+  "height_mm": {
+   "y -0.08": 32.3,
+   "y +0.00": 32.0,
+   "y +0.08": 32.0,
+   "y +0.14": 28.8
+  }
+ },
+ "lacing": {
+  "lacing_mm": 136,
+  "rows_z": [
+   0.0707,
+   0.0787,
+   0.0888,
+   0.0991,
+   0.1084,
+   0.1166,
+   0.1195,
+   0.1275
+  ],
+  "rows_y": [
+   0.0936,
+   0.0781,
+   0.0645,
+   0.0508,
+   0.0367,
+   0.0205,
+   0.0071,
+   -0.0064
+  ],
+  "settle_mm": {
+   "eyestay +1": 0.4
+  }
+ },
+ "length_cm": 29.21,
+ "profile_mm": {
+  "5": 46.6,
+  "15": 50.7,
+  "31": 55.5,
+  "46": 59.0,
+  "62": 62.7,
+  "77": 75.3,
+  "92": 83.2,
+  "108": 95.7
+ },
+ "painted_mm": {
+  "5": null,
+  "15": 51,
+  "31": 55,
+  "46": 59,
+  "62": 63,
+  "77": 74,
+  "92": 83,
+  "108": 96
+ },
+ "lowest_z": 0.0,
+ "widths_mm": {
+  "55": [
+   96,
+   101
+  ],
+  "65": [
+   92,
+   97
+  ],
+  "100": [
+   72,
+   88
+  ]
+ },
+ "bare_foot": {
+  "vertices": 769,
+  "outside": 0
+ },
+ "ankle": {
+  "vertices": 17,
+  "within_1_5mm": 0,
+  "worst_mm": -5.0
+ }
+}

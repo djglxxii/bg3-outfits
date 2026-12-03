@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "module": "PopPrincessShoes",
+  "name": "Pop Princess Mary Janes",
+  "author": "djgLXXII",
+  "description": "Block-heel Mary Janes with a buckled strap and ankle socks, worn under chunky ribbed leg warmers.",
+  "version": [
+    1,
+    0,
+    0,
+    14
+  ],
+  "uuid": "46aa87ce-d603-49c3-b386-944db4a146a4",
+  "template_uuid": "ac791467-7610-4ae2-8082-59d9d8460980",
+  "display_handle": "hc943a1f9ga4fbg468dgb888g9b0f5adbfd13",
+  "description_handle": "h7040e3c3gde86g4bf7ga656g10866e27d1a2",
+  "kind": "camp-boots",
+  "slot": "boots",
+  "using": "ARM_Camp_Shoes",
+  "parent_template": "6bb7a595-7646-48a9-9c44-d39f16c1c5cb",
+  "rarity": "Common",
+  "value": 1,
+  "weight": 1,
+  "armor_class": null,
+  "icon": "Item_ARM_Leather_3",
+  "treasure_table": "TUT_Chest_Potions",
+  "bodies": [
+    "HUM_F"
+  ]
+}

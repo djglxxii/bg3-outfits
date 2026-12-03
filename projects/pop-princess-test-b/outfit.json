@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "module": "PopPrincessTestB",
+  "name": "Skirt test B: 3 mm thick (blue)",
+  "author": "djgLXXII",
+  "description": "Test item. A rough pleated mini for the Pop Princess Outfit, with the briefs: 3 mm thick, lined.",
+  "version": [
+    1,
+    0,
+    0,
+    5
+  ],
+  "uuid": "3cb1f47f-1ba7-47d1-ac20-5acc0680f0d3",
+  "template_uuid": "650faa4e-fa5f-42af-99d0-ce4779989ba7",
+  "display_handle": "ha7af3904g1a40g43a1gbb83g728585f77245",
+  "description_handle": "h7f800cf0gbd05g4865ga0f3ge17b641cf0dc",
+  "kind": "camp",
+  "slot": "body",
+  "using": "ARM_Camp_Body",
+  "parent_template": "f369f4fa-2da7-4693-a147-16cfaf02bca5",
+  "rarity": "Common",
+  "value": 1,
+  "weight": 1,
+  "armor_class": null,
+  "icon": "Item_ARM_Leather_3",
+  "treasure_table": "TUT_Chest_Potions",
+  "bodies": [
+    "HUM_F"
+  ]
+}

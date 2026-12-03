@@ -1,0 +1,23 @@
+{
+  "shader": "CHAR_BASE_AlphaTest",
+  "two_sided_suffix": "_Body",
+  "normal_encoding": "bg3-ag",
+  "mask_slots": [
+    "Underwear_Panties",
+    "Underwear_Panties_Tail",
+    "Private_Parts",
+    "ModestyLeaf"
+  ],
+  "colors": {
+    "Cloth_Primary": [
+      0.1181,
+      0.4383,
+      1.0
+    ],
+    "Cloth_Secondary": [
+      1.0,
+      1.0,
+      1.0
+    ]
+  }
+}

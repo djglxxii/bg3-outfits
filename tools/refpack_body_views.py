@@ -7,7 +7,10 @@ picture's left is the viewer's left of a character facing the camera (her right 
 
   blender.cmd --background reference/game/workbench/mosh-pit.blend --python-exit-code 1
       --python tools/refpack_body_views.py -- --out=reference/game/mosh-pit/refpack/body
-      --size=1024x1536 --pxmm=0.68 [--views=front,left,back,right] [--mid=91.65]
+      --size=1024x1536 --pxmm=0.68 [--views=front,left,back,right] [--mid=91.65] [--no-arms=1]
+
+--no-arms=1 leaves out the arms and hands (side views, so the near hand doesn't hide the hip). The workbench body
+has no head; add it afterwards (tools/refpack_add_head.py, or the head rows of an earlier render of the same view).
 
 Writes <out>-<view>-<W>x<H>.png and prints OUT lines with the scale: px = cx + x_mm*pxmm,
 py = H/2 - (z_mm - mid_mm)*pxmm.
@@ -32,6 +35,29 @@ scene = bpy.context.scene
 body = next(o for o in scene.objects if o.type == "MESH" and o.name.endswith("_NKD_Body_A_Mesh"))
 for o in scene.objects:
     o.hide_render = o is not body
+if opts.get("no-arms", "0") == "1":
+    # Side views: the near hand lies over the hip and hides what a skirt or belt does there (Mosh Pit trial,
+    # docs/reference-pack-workflow.md). Drop every vertex weighted more than half to the arm, hand or fingers.
+    import bmesh
+    ARM = ("Shoulder_", "Elbow", "Wrist", "Finger")
+    arm_groups = {g.index for g in body.vertex_groups if g.name.startswith(ARM) or any(k in g.name for k in ARM[1:])}
+    body.data = body.data.copy()
+    bm = bmesh.new()
+    bm.from_mesh(body.data)
+    dl = bm.verts.layers.deform.active
+    bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-5)   # weld the region seams (split per region)
+    gone = [v for v in bm.verts if sum(w for g, w in v[dl].items() if g in arm_groups) > 0.5]
+    bmesh.ops.delete(bm, geom=gone, context="VERTS")
+    # cap the openings at the shoulders, not the neck (welded, those are the only open loops left)
+    mw = body.matrix_world
+    def at_shoulder(v):
+        return abs((mw @ v.co).x) > 0.10
+    cap = bmesh.ops.holes_fill(bm, edges=[e for e in bm.edges if e.is_boundary and all(at_shoulder(v) for v in e.verts)],
+                               sides=0)
+    bmesh.ops.triangulate(bm, faces=cap["faces"], quad_method="BEAUTY", ngon_method="BEAUTY")
+    bm.to_mesh(body.data)
+    bm.free()
+    print(f"OUT no-arms: {len(gone)} vertices dropped from {len(arm_groups)} arm groups, {len(cap['faces'])} cap faces")
 zs = [(body.matrix_world @ v.co).z for v in body.data.vertices]
 print(f"OUT body {body.name} z {min(zs)*100:.1f}..{max(zs)*100:.1f} cm")
 sole = min(zs)

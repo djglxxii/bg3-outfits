@@ -1,0 +1,441 @@
+{
+ "body": "HUM_F",
+ "settings": {
+  "levels": [
+   {
+    "from": 6,
+    "tolerance_mm": 0.75
+   },
+   {
+    "from": 12,
+    "tolerance_mm": 1.75
+   },
+   {
+    "from": 25,
+    "tolerance_mm": 3
+   }
+  ],
+  "unseen_border_mm": 8
+ },
+ "close_up": {
+  "HUM_F_ARM_PopPrincessClothes_Briefs_2S": 136,
+  "HUM_F_ARM_PopPrincessClothes_Skirt": 13056,
+  "HUM_F_ARM_PopPrincessClothes_Top_2S": 22568
+ },
+ "seen": {
+  "HUM_F_ARM_PopPrincessClothes_Briefs_2S": 133,
+  "HUM_F_ARM_PopPrincessClothes_Skirt": 9976,
+  "HUM_F_ARM_PopPrincessClothes_Top_2S": 22471
+ },
+ "kept": {
+  "HUM_F_ARM_PopPrincessClothes_Briefs_2S": 136,
+  "HUM_F_ARM_PopPrincessClothes_Skirt": 10827,
+  "HUM_F_ARM_PopPrincessClothes_Top_2S": 22568
+ },
+ "levels": [
+  {
+   "from": 6,
+   "tolerance_mm": 0.75,
+   "meshes": {
+    "HUM_F_ARM_PopPrincessClothes_Briefs_2S": {
+     "triangles": 128,
+     "vertices": 97,
+     "surface_mm": [
+      0.0,
+      0.18,
+      0.18
+     ],
+     "texture_mm": [
+      0.0,
+      0.03,
+      0.07
+     ],
+     "posed_mm": {
+      "walk-a": [
+       0.19,
+       0.2
+      ],
+      "walk-b": [
+       0.18,
+       0.2
+      ],
+      "sprint-a": [
+       0.14,
+       0.17
+      ],
+      "sprint-b": [
+       0.15,
+       0.17
+      ]
+     },
+     "pixels_99": 0.12,
+     "bones": 3
+    },
+    "HUM_F_ARM_PopPrincessClothes_Skirt": {
+     "triangles": 6578,
+     "vertices": 4033,
+     "surface_mm": [
+      0.0,
+      0.39,
+      0.8
+     ],
+     "texture_mm": [
+      0.01,
+      0.15,
+      0.28
+     ],
+     "posed_mm": {
+      "walk-a": [
+       0.43,
+       0.93
+      ],
+      "walk-b": [
+       0.42,
+       0.91
+      ],
+      "sprint-a": [
+       0.66,
+       1.54
+      ],
+      "sprint-b": [
+       0.57,
+       1.26
+      ]
+     },
+     "pixels_99": 0.26,
+     "bones": 7
+    },
+    "HUM_F_ARM_PopPrincessClothes_Top_2S": {
+     "triangles": 6228,
+     "vertices": 3517,
+     "surface_mm": [
+      0.09,
+      0.56,
+      1.02
+     ],
+     "texture_mm": [
+      0.04,
+      0.27,
+      0.55
+     ],
+     "posed_mm": {
+      "walk-a": [
+       0.58,
+       1.0
+      ],
+      "walk-b": [
+       0.58,
+       0.99
+      ],
+      "sprint-a": [
+       0.6,
+       1.02
+      ],
+      "sprint-b": [
+       0.59,
+       0.94
+      ]
+     },
+     "pixels_99": 0.38,
+     "bones": 9
+    }
+   },
+   "triangles": 12934,
+   "come_through": {
+    "rest": 73,
+    "walk-a": 81,
+    "walk-b": 89,
+    "sprint-a": 87,
+    "sprint-b": 88
+   },
+   "skin_crossings": {
+    "rest": 324,
+    "walk-a": 396,
+    "walk-b": 379,
+    "sprint-a": 347,
+    "sprint-b": 336
+   },
+   "skin_crossings_close_up_mesh": {
+    "rest": 1177,
+    "walk-a": 1318,
+    "walk-b": 1278,
+    "sprint-a": 1254,
+    "sprint-b": 1231
+   }
+  },
+  {
+   "from": 12,
+   "tolerance_mm": 1.75,
+   "meshes": {
+    "HUM_F_ARM_PopPrincessClothes_Briefs_2S": {
+     "triangles": 97,
+     "vertices": 79,
+     "surface_mm": [
+      0.02,
+      1.36,
+      1.5
+     ],
+     "texture_mm": [
+      0.01,
+      0.16,
+      0.25
+     ],
+     "posed_mm": {
+      "walk-a": [
+       1.3,
+       1.53
+      ],
+      "walk-b": [
+       1.32,
+       1.53
+      ],
+      "sprint-a": [
+       1.28,
+       1.48
+      ],
+      "sprint-b": [
+       1.27,
+       1.46
+      ]
+     },
+     "pixels_99": 0.46,
+     "bones": 3
+    },
+    "HUM_F_ARM_PopPrincessClothes_Skirt": {
+     "triangles": 4326,
+     "vertices": 2795,
+     "surface_mm": [
+      0.06,
+      1.09,
+      1.9
+     ],
+     "texture_mm": [
+      0.03,
+      0.31,
+      0.74
+     ],
+     "posed_mm": {
+      "walk-a": [
+       1.19,
+       2.03
+      ],
+      "walk-b": [
+       1.15,
+       2.09
+      ],
+      "sprint-a": [
+       1.72,
+       3.29
+      ],
+      "sprint-b": [
+       1.54,
+       3.25
+      ]
+     },
+     "pixels_99": 0.37,
+     "bones": 7
+    },
+    "HUM_F_ARM_PopPrincessClothes_Top_2S": {
+     "triangles": 3937,
+     "vertices": 2277,
+     "surface_mm": [
+      0.18,
+      1.25,
+      2.58
+     ],
+     "texture_mm": [
+      0.08,
+      0.56,
+      1.4
+     ],
+     "posed_mm": {
+      "walk-a": [
+       1.36,
+       2.58
+      ],
+      "walk-b": [
+       1.37,
+       2.58
+      ],
+      "sprint-a": [
+       1.29,
+       2.45
+      ],
+      "sprint-b": [
+       1.28,
+       2.47
+      ]
+     },
+     "pixels_99": 0.42,
+     "bones": 9
+    }
+   },
+   "triangles": 8360,
+   "come_through": {
+    "rest": 74,
+    "walk-a": 97,
+    "walk-b": 104,
+    "sprint-a": 108,
+    "sprint-b": 101
+   },
+   "skin_crossings": {
+    "rest": 262,
+    "walk-a": 300,
+    "walk-b": 291,
+    "sprint-a": 290,
+    "sprint-b": 279
+   },
+   "skin_crossings_close_up_mesh": {
+    "rest": 1177,
+    "walk-a": 1318,
+    "walk-b": 1278,
+    "sprint-a": 1254,
+    "sprint-b": 1231
+   }
+  },
+  {
+   "from": 25,
+   "tolerance_mm": 3,
+   "meshes": {
+    "HUM_F_ARM_PopPrincessClothes_Briefs_2S": {
+     "triangles": 71,
+     "vertices": 63,
+     "surface_mm": [
+      0.3,
+      1.94,
+      1.99
+     ],
+     "texture_mm": [
+      0.07,
+      0.36,
+      0.46
+     ],
+     "posed_mm": {
+      "walk-a": [
+       1.83,
+       2.19
+      ],
+      "walk-b": [
+       1.8,
+       2.18
+      ],
+      "sprint-a": [
+       1.6,
+       1.9
+      ],
+      "sprint-b": [
+       1.68,
+       1.75
+      ]
+     },
+     "pixels_99": 0.31,
+     "bones": 3
+    },
+    "HUM_F_ARM_PopPrincessClothes_Skirt": {
+     "triangles": 3326,
+     "vertices": 2199,
+     "surface_mm": [
+      0.12,
+      1.65,
+      3.44
+     ],
+     "texture_mm": [
+      0.04,
+      0.65,
+      1.38
+     ],
+     "posed_mm": {
+      "walk-a": [
+       1.78,
+       3.33
+      ],
+      "walk-b": [
+       1.76,
+       3.31
+      ],
+      "sprint-a": [
+       2.62,
+       4.51
+      ],
+      "sprint-b": [
+       2.36,
+       3.81
+      ]
+     },
+     "pixels_99": 0.27,
+     "bones": 7
+    },
+    "HUM_F_ARM_PopPrincessClothes_Top_2S": {
+     "triangles": 2708,
+     "vertices": 1602,
+     "surface_mm": [
+      0.27,
+      1.93,
+      3.82
+     ],
+     "texture_mm": [
+      0.12,
+      0.93,
+      2.63
+     ],
+     "posed_mm": {
+      "walk-a": [
+       1.94,
+       3.67
+      ],
+      "walk-b": [
+       1.96,
+       3.66
+      ],
+      "sprint-a": [
+       1.92,
+       3.76
+      ],
+      "sprint-b": [
+       1.9,
+       3.75
+      ]
+     },
+     "pixels_99": 0.31,
+     "bones": 9
+    }
+   },
+   "triangles": 6105,
+   "come_through": {
+    "rest": 83,
+    "walk-a": 129,
+    "walk-b": 127,
+    "sprint-a": 135,
+    "sprint-b": 144
+   },
+   "skin_crossings": {
+    "rest": 236,
+    "walk-a": 261,
+    "walk-b": 258,
+    "sprint-a": 260,
+    "sprint-b": 247
+   },
+   "skin_crossings_close_up_mesh": {
+    "rest": 1177,
+    "walk-a": 1318,
+    "walk-b": 1278,
+    "sprint-a": 1254,
+    "sprint-b": 1231
+   }
+  }
+ ],
+ "skin_crossings_close_up": {
+  "rest": 1181,
+  "walk-a": 1327,
+  "walk-b": 1290,
+  "sprint-a": 1264,
+  "sprint-b": 1245
+ },
+ "patch_spots": {
+  "rest": 21594,
+  "walk-a": 21148,
+  "walk-b": 21169,
+  "sprint-a": 21091,
+  "sprint-b": 21163
+ }
+}

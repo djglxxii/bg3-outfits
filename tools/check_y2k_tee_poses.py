@@ -3,6 +3,8 @@
   blender.cmd --background reference/game/workbench/y2k.blend --python-exit-code 1
       [--python tools/skin_y2k_tee.py] --python tools/check_y2k_tee_poses.py
       -- json=<path> [poses=rest,run-0.20,...] [loops=idle,walk,run,sprint] [step=0.1] [synthetic=0] [head=0]
+         [tee=Y2K_Tee attr=Y2K_Region]   (another close top built the same way: the Pop Princess crop tee is
+                                           tee=PP_Top attr=PP_Region; sleeves are regions 62 and 65 in both)
 
 Deformed in numpy (the game's linear blend skinning). Per pose:
 - fold: the tee's crossings with itself, rest's taken off, and where;
@@ -36,7 +38,7 @@ opts = dict(a.split("=", 1) for a in sys.argv[sys.argv.index("--") + 1:] if "=" 
 LOOPS = dict(idle="IDLE_Still_Peace_01", walk="LOCO_Walk_F_Peace_01", run="LOCO_Run_F_Peace_01", sprint="LOCO_Sprint_F_Combat_01")
 rig = bpy.data.objects["Armature"]
 body = bpy.data.objects["HUM_F_NKD_Body_A_Mesh"]
-tee = bpy.data.objects["Y2K_Tee"]
+tee = bpy.data.objects[opts.get("tee", "Y2K_Tee")]
 BONES = [b.name for b in rig.data.bones]
 IX = {b: k for k, b in enumerate(BONES)}
 HEAD = ROOT / "reference/game/workbench/build-aerobics-sweatbands/heads/HUM_F_NKD_Head_B.gltf"
@@ -129,7 +131,7 @@ sets = [frozenset(x) for x in M["place"][M["T"]].tolist()]
 bsets = [frozenset(x) for x in B["place"][BT].tolist()]
 E = np.array([e.vertices[:] for e in tee.data.edges])
 reg = np.zeros(len(tee.data.polygons), int)
-tee.data.attributes["Y2K_Region"].data.foreach_get("value", reg)
+tee.data.attributes[opts.get("attr", "Y2K_Region")].data.foreach_get("value", reg)
 of_poly = np.array([t.polygon_index for t in tee.data.loop_triangles])
 t_sleeve = np.isin(reg[of_poly], (62, 65))
 rest_self, rest_body = set(), set()

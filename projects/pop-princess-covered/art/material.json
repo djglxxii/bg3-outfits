@@ -1,0 +1,33 @@
+{
+  "shader": "CHAR_BASE_AlphaTest",
+  "two_sided_suffix": "_2S",
+  "normal_encoding": "bg3-ag",
+  "mask_slots": [
+    "Underwear_Bra",
+    "Nipple Covers",
+    "Underwear_Panties",
+    "Underwear_Panties_Tail",
+    "Private_Parts",
+    "ModestyLeaf"
+  ],
+  "colors": {
+    "Cloth_Primary": [
+      0.21,
+      0.1008,
+      0.184302
+    ],
+    "Cloth_Secondary": [
+      0.075913,
+      0.053,
+      0.1
+    ],
+    "Metal_Tertiary": [
+      1.0,
+      1.0,
+      1.0
+    ]
+  },
+  "locked_colors": [
+    "Metal_Tertiary"
+  ]
+}

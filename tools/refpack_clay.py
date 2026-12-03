@@ -46,13 +46,15 @@ CLAY = {"MP_BootUpper": (0.15, 0.15, 0.16, 1), "MP_BootSole": (0.09, 0.09, 0.09,
         "MP_CropTop": (0.22, 0.20, 0.34, 1), "MP_TopThreads": (0.42, 0.40, 0.56, 1), "MP_Emblems": (0.78, 0.70, 0.36, 1),
         "MP_Belt": (0.13, 0.13, 0.14, 1), "MP_Buckle": (0.62, 0.60, 0.52, 1), "MP_PocketBags": (0.86, 0.83, 0.76, 1),
         "MP_Fringe": (0.70, 0.76, 0.84, 1), "MP_RipThreads": (0.82, 0.84, 0.88, 1), "MP_Cutoffs": (0.30, 0.42, 0.62, 1)}
+PP_CLAY = {"PP_WarmerDrop": (0.86, 0.46, 0.62, 1), "PP_Warmer": (0.86, 0.46, 0.62, 1), "PP_ShoeUpper": (0.88, 0.88, 0.90, 1),
+           "PP_ShoeSole": (0.80, 0.80, 0.82, 1), "PP_ShoeLaces": (0.95, 0.95, 0.95, 1), "PP_ShoeEyelets": (0.55, 0.55, 0.58, 1)}
 mb = bpy.data.materials.new("clay_body")
 mb.diffuse_color = (0.66, 0.66, 0.66, 1)
 body.data.materials.clear()
 body.data.materials.append(mb)
 for ob in pieces:                                            # one flat colour per piece; other pieces a lighter denim
     m = bpy.data.materials.new("clay_" + ob.name)
-    m.diffuse_color = {**CLAY, **HO_CLAY}.get(ob.name.split(".")[0], (0.36, 0.48, 0.68, 1))
+    m.diffuse_color = {**CLAY, **HO_CLAY, **PP_CLAY}.get(ob.name.split(".")[0], (0.36, 0.48, 0.68, 1))
     ob.hide_viewport = False
     ob.data.materials.clear()
     ob.data.materials.append(m)

@@ -1,0 +1,347 @@
+{
+ "size": 4096,
+ "margin_px": 16,
+ "density_relative": {
+  "front": 1.0,
+  "back": 1.0,
+  "sleeve": 1.0,
+  "band": 1.0,
+  "hem": 1.0,
+  "waistband": 1.0,
+  "pleats": 1.0,
+  "lining": 0.5,
+  "skirt_edge": 1.0,
+  "briefs": 0.5
+ },
+ "pieces": {
+  "PP_Top": {
+   "region_seam_edges": 474,
+   "underarm_seams": [
+    [
+     0.15,
+     -0.028,
+     1.396,
+     22
+    ],
+    [
+     -0.15,
+     -0.028,
+     1.396,
+     22
+    ]
+   ],
+   "band_join": [
+    0.112,
+    -0.034,
+    1.537,
+    14,
+    1
+   ],
+   "hem_cuts": [
+    [
+     0.124,
+     -0.02,
+     1.314,
+     6
+    ],
+    [
+     -0.124,
+     -0.02,
+     1.314,
+     6
+    ]
+   ],
+   "folded_after_unwrap": 0,
+   "strips": [
+    {
+     "group": "band",
+     "rows": 14,
+     "columns": 148,
+     "length_mm": 791,
+     "width_mm": 18.2,
+     "along_ratio": [
+      0.967,
+      1.038
+     ]
+    },
+    {
+     "group": "hem",
+     "rows": 6,
+     "columns": 80,
+     "length_mm": 560,
+     "width_mm": 12.7,
+     "along_ratio": [
+      0.995,
+      1.003
+     ]
+    },
+    {
+     "group": "hem",
+     "rows": 6,
+     "columns": 72,
+     "length_mm": 302,
+     "width_mm": 12.7,
+     "along_ratio": [
+      0.993,
+      1.006
+     ]
+    }
+   ],
+   "oriented": {
+    "rotated": 2,
+    "kept": 0
+   },
+   "oriented_L": {
+    "rotated": 1,
+    "kept": 0
+   },
+   "oriented_R": {
+    "rotated": 1,
+    "kept": 0
+   },
+   "islands": 7,
+   "unflip_moves": 0,
+   "flipped_after": 0
+  },
+  "PP_Skirt": {
+   "region_seam_edges": 512,
+   "pleat_roots_at_hem": 28,
+   "root_radius_mm": [
+    131.0,
+    199.6
+   ],
+   "hem_radius_mm": [
+    131.0,
+    211.5
+   ],
+   "cut_angles_deg": [
+    0.0,
+    87.1,
+    -180.0,
+    -87.1
+   ],
+   "pleats_cuts": [
+    {
+     "faces": 3072,
+     "angle": 0.0,
+     "edges": 24,
+     "off_deg": 0.0
+    },
+    {
+     "faces": 3072,
+     "angle": 87.1,
+     "edges": 25,
+     "off_deg": 1.02
+    },
+    {
+     "faces": 3072,
+     "angle": -180.0,
+     "edges": 24,
+     "off_deg": 0.0
+    },
+    {
+     "faces": 3072,
+     "angle": -87.1,
+     "edges": 25,
+     "off_deg": 1.03
+    }
+   ],
+   "lining_cuts": [
+    {
+     "faces": 2784,
+     "angle": 0.0,
+     "edges": 29,
+     "off_deg": 0.0
+    },
+    {
+     "faces": 2784,
+     "angle": 87.1,
+     "edges": 29,
+     "off_deg": 1.38
+    },
+    {
+     "faces": 2784,
+     "angle": -180.0,
+     "edges": 29,
+     "off_deg": 0.0
+    },
+    {
+     "faces": 2784,
+     "angle": -87.1,
+     "edges": 29,
+     "off_deg": 1.39
+    }
+   ],
+   "skirt_edge_cuts": [
+    {
+     "faces": 96,
+     "angle": 0.0,
+     "edges": 1,
+     "off_deg": 0.0
+    },
+    {
+     "faces": 96,
+     "angle": 87.1,
+     "edges": 1,
+     "off_deg": 1.38
+    },
+    {
+     "faces": 96,
+     "angle": -180.0,
+     "edges": 1,
+     "off_deg": 0.0
+    },
+    {
+     "faces": 96,
+     "angle": -87.1,
+     "edges": 1,
+     "off_deg": 1.39
+    },
+    {
+     "faces": 128,
+     "angle": 0.0,
+     "edges": 2,
+     "off_deg": 0.0
+    },
+    {
+     "faces": 128,
+     "angle": 87.1,
+     "edges": 1,
+     "off_deg": 0.05
+    },
+    {
+     "faces": 128,
+     "angle": -180.0,
+     "edges": 1,
+     "off_deg": 0.0
+    },
+    {
+     "faces": 128,
+     "angle": -87.1,
+     "edges": 1,
+     "off_deg": 0.05
+    }
+   ],
+   "waistband_cut": {
+    "edges": 5,
+    "x_mm": [
+     0.0,
+     0.0
+    ],
+    "not_discs": 0
+   },
+   "folded_after_unwrap": 0,
+   "strips": [
+    {
+     "group": "waistband",
+     "rows": 5,
+     "columns": 96,
+     "length_mm": 775,
+     "width_mm": 33.1,
+     "along_ratio": [
+      0.979,
+      1.025
+     ]
+    }
+   ],
+   "oriented": {
+    "rotated": 8,
+    "kept": 0
+   },
+   "islands": 17,
+   "unflip_moves": 0,
+   "flipped_after": 0
+  },
+  "PP_Briefs": {
+   "larian_seam_edges": 0,
+   "folded_after_unwrap": 0,
+   "oriented": {
+    "rotated": 0,
+    "kept": 0
+   },
+   "islands": 2,
+   "unflip_moves": 0,
+   "flipped_after": 0
+  }
+ },
+ "groups": {
+  "front": {
+   "area_cm2": 816.4,
+   "texels_per_m": 3837,
+   "face_density_p5": 0.93,
+   "face_density_p95": 1.06
+  },
+  "back": {
+   "area_cm2": 612.6,
+   "texels_per_m": 3837,
+   "face_density_p5": 0.98,
+   "face_density_p95": 1.02
+  },
+  "sleeve": {
+   "area_cm2": 596.1,
+   "texels_per_m": 3837,
+   "face_density_p5": 0.97,
+   "face_density_p95": 1.03
+  },
+  "band": {
+   "area_cm2": 143.8,
+   "texels_per_m": 3837,
+   "face_density_p5": 0.97,
+   "face_density_p95": 1.02
+  },
+  "hem": {
+   "area_cm2": 109.6,
+   "texels_per_m": 3837,
+   "face_density_p5": 0.98,
+   "face_density_p95": 1.01
+  },
+  "waistband": {
+   "area_cm2": 253.0,
+   "texels_per_m": 3837,
+   "face_density_p5": 0.94,
+   "face_density_p95": 1.03
+  },
+  "pleats": {
+   "area_cm2": 3076.7,
+   "texels_per_m": 3837,
+   "face_density_p5": 0.99,
+   "face_density_p95": 1.01
+  },
+  "lining": {
+   "area_cm2": 2598.5,
+   "texels_per_m": 1918,
+   "face_density_p5": 0.98,
+   "face_density_p95": 1.01
+  },
+  "skirt_edge": {
+   "area_cm2": 134.7,
+   "texels_per_m": 3837,
+   "face_density_p5": 0.99,
+   "face_density_p95": 1.01
+  },
+  "briefs": {
+   "area_cm2": 99.1,
+   "texels_per_m": 1918,
+   "face_density_p5": 0.99,
+   "face_density_p95": 1.01
+  }
+ },
+ "fill_percent": 56.3,
+ "left_overlap_cells": 0,
+ "zero_area_faces": 0,
+ "flipped_faces_left": 0,
+ "flipped_triangles_left": 0,
+ "flipped_right": 0,
+ "loops_outside_0_1": 0,
+ "overlap_pairs": [],
+ "stretched_islands": [],
+ "pack": {
+  "islands": 26,
+  "outline_triangles": 3010,
+  "scale": 0.9367,
+  "scale_spread": 0.0,
+  "as_faces": 0,
+  "seconds": 3.7
+ },
+ "uv_hash": "344ea514bb858ab5f973bb4083eb060a"
+}

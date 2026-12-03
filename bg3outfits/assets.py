@@ -480,7 +480,7 @@ def build_assets(project: Path, m: dict, src: Path, scratch: Path, found: dict) 
     if authored["colors"]:
         region = ET.SubElement(material_doc, "region", id="MaterialPresetBank")
         preset_bank = ET.SubElement(region, "node", id="MaterialPresetBank")
-        default_preset(preset_bank, m, authored["colors"])
+        default_preset(preset_bank, m, {k: c for k, c in authored["colors"].items() if k not in authored["locked_colors"]})
     for body, source in found.items():
         label = f"{body}_ARM_{module}_Body"
         gr2 = assets / (label + ".GR2")
@@ -557,7 +557,7 @@ def build_assets(project: Path, m: dict, src: Path, scratch: Path, found: dict) 
                 attr(param, "Value", " ".join(map(str, color)), "fvec3")
                 attr(param, "BaseValue", " ".join(map(str, color)), "fvec3")
                 attr(param, "Enabled", "True", "bool")
-                attr(param, "ExportAsPreset", "True", "bool")
+                attr(param, "ExportAsPreset", str(parameter not in authored["locked_colors"]), "bool")
                 attr(param, "IsColor", "True", "bool")
                 attr(param, "GroupName", "02 Colour")
             return material

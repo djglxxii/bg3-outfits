@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "module": "PopPrincessClothes",
+  "name": "Pop Princess Peekaboo Tee and Skirt",
+  "author": "djgLXXII",
+  "description": "A cropped tee with a Charisma 20 crest on the chest, a short pleated skirt and matching briefs.",
+  "version": [
+    1,
+    0,
+    0,
+    14
+  ],
+  "uuid": "a26abe83-eef9-4ea5-bae9-82dc56cf4db5",
+  "template_uuid": "208095fe-7212-4308-9831-ffb014bc2270",
+  "display_handle": "he4808f75gc565g410cga2d0ga0f1f841b54f",
+  "description_handle": "h9663d5aeg686ag4091g8706g027ee6c5e14e",
+  "kind": "camp",
+  "slot": "body",
+  "using": "ARM_Camp_Body",
+  "parent_template": "f369f4fa-2da7-4693-a147-16cfaf02bca5",
+  "rarity": "Common",
+  "value": 1,
+  "weight": 1,
+  "armor_class": null,
+  "icon": "Item_ARM_Leather_3",
+  "treasure_table": "TUT_Chest_Potions",
+  "bodies": [
+    "HUM_F"
+  ]
+}
