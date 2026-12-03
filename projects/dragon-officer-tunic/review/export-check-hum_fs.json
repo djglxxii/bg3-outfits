@@ -1,0 +1,122 @@
+{
+  "garment": "HUM_FS_ARM_DragonOfficerTunic_Body",
+  "checks": [
+    {
+      "status": "ok",
+      "check": "one armature modifier",
+      "detail": "Armature"
+    },
+    {
+      "status": "ok",
+      "check": "armature visible",
+      "detail": ""
+    },
+    {
+      "status": "ok",
+      "check": "bone export order",
+      "detail": "80 bones, unique order"
+    },
+    {
+      "status": "ok",
+      "check": "no other unparented meshes on this skeleton",
+      "detail": ""
+    },
+    {
+      "status": "ok",
+      "check": "BG3 mesh properties",
+      "detail": ""
+    },
+    {
+      "status": "ok",
+      "check": "one material",
+      "detail": ""
+    },
+    {
+      "status": "ok",
+      "check": "every face has UV area",
+      "detail": ""
+    },
+    {
+      "status": "ok",
+      "check": "no UV overlaps",
+      "detail": ""
+    },
+    {
+      "status": "ok",
+      "check": "no folded UV triangles",
+      "detail": ""
+    },
+    {
+      "status": "warn",
+      "check": "texel density",
+      "detail": "1085 texels/m at 2048; target at least 1300"
+    },
+    {
+      "status": "ok",
+      "check": "every vertex weighted",
+      "detail": ""
+    },
+    {
+      "status": "ok",
+      "check": "at most 4 influences",
+      "detail": ""
+    },
+    {
+      "status": "ok",
+      "check": "normalised weights",
+      "detail": ""
+    },
+    {
+      "status": "ok",
+      "check": "no degenerate triangles",
+      "detail": ""
+    },
+    {
+      "status": "warn",
+      "check": "edge length",
+      "detail": "95% of edges are under 20.1 mm; the repo guideline is about 10 mm at shoulders, elbows, hips and knees (elsewhere longer edges are fine)"
+    },
+    {
+      "status": "warn",
+      "check": "no self-intersecting faces",
+      "detail": "285 faces cross other faces of the garment (dark crumples and flicker in game); by design: the 495 crossing pairs of the model's joints"
+    },
+    {
+      "status": "warn",
+      "check": "rest pose: outside the skin",
+      "detail": "840 vertices are more than 1.5 mm inside the body (fine only where a mask slot hides it)"
+    },
+    {
+      "status": "warn",
+      "check": "faces point away from the body",
+      "detail": "4051 faces within 3 cm of the skin face into it; recalculate normals unless they are a deliberate inner rim or two-sided card"
+    }
+  ],
+  "metrics": {
+    "vertices": 24065,
+    "faces": 23828,
+    "bones": 80,
+    "uv_fill_percent": 54.9,
+    "uv_overlap_percent": 0.0,
+    "uv_folded_triangles": 0,
+    "uv_triangles_wound_against_their_side": 0,
+    "texels_per_metre_at_2048": 1085,
+    "triangles": 47240,
+    "edge_length_p95_mm": 20.1,
+    "edges_over_15mm_percent": 15.2,
+    "self_intersecting_faces": 285,
+    "body": "HUM_FS_NKD_Body_A_Mesh",
+    "rest_offset_mm": {
+      "p5": 4.1,
+      "median": 18.0,
+      "p95": 56.9
+    },
+    "inward_facing_faces_near_body": 4051
+  },
+  "poses": {},
+  "summary": {
+    "fail": 1,
+    "warn": 4,
+    "ok": 13
+  }
+}

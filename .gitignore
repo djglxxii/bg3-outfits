@@ -25,6 +25,7 @@ projects/hello-owlie-jacket/art/mesh/HUM_F.glb
 # Rebuild it with tools/create_dragon_officer_dress.py, create_dragon_officer_dress_details.py, create_dragon_officer_leather.py,
 # the skin, UV and texture stages, tools/export_dragon_officer.py --item tunic and tools/make_lods.py.
 projects/dragon-officer-tunic/art/mesh/HUM_F.glb
+projects/dragon-officer-tunic/art/mesh/HUM_FS.glb
 projects/dragon-officer-swing-a/art/mesh/HUM_F.glb
 projects/dragon-officer-swing-b/art/mesh/HUM_F.glb
 projects/pop-princess-clothes/art/mesh/HUM_F.glb

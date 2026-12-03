@@ -2,13 +2,13 @@
   "module": "DragonOfficerOutfit_f66eb233-846c-42a2-8ab9-a248e69161c5",
   "name": "Dragon Officer Outfit",
   "author": "djgLXXII",
-  "description": "An officer's uniform in crimson, leather and gold: a short tunic dress with shoulder guards, a studded belt and a potion vial, and laced knee boots. For Body Type 1 (humans, elves, half-elves, drow and tieflings). In a kit bag in the Tutorial Chest.",
+  "description": "An officer's uniform in crimson, leather and gold: a short tunic dress with shoulder guards, a studded belt and a potion vial, and laced knee boots. For Body Types 1 and 3 (humans, elves, half-elves, drow and tieflings). In the Tutorial Chest.",
   "uuid": "f66eb233-846c-42a2-8ab9-a248e69161c5",
   "version": [
     1,
     0,
     0,
-    17
+    19
   ],
   "projects": [
     "dragon-officer-tunic",

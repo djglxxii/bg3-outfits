@@ -63,6 +63,16 @@ The earlier Linux guide's open questions about unknown glove/head/cloak/combat
 parents were resolved for the specific presets documented here. Other parents
 still need individual verification.
 
+## Dragon Officer Outfit on Body Type 3, 1.0.0.18 (and Outfit Pack 1.0.0.18), seen in game 2026-12-03: passed
+
+Both items refitted from Body Type 1 through the body map (`tools/refit_dragon_officer.py HUM_FS`; method in
+docs/developer-handbook.md, 2026-12-03 "Body Type 3 for a garment with hardware and skin pieces"). Skin pieces cut again
+from HUM_FS, with a TIF_FS skin twin for Karlach; elves and half-elves on the HUM_FS skin. Offline: no crossings between
+pieces at rest; the dress crosses itself in 495 face pairs (Larian's doublet: 485 on Body Type 1); the walk showed the
+thigh through the skirt's front panel in 12 of 20 frames (`projects/dragon-officer/review/skirt-loops-hum_fs.json`);
+the toe sinks deeper in run and sneak (bigger foot). Seen in game by the user on Karlach, a Body Type 3 human, a
+half-elf and an elf: "Looks good to me. I can't find anything incorrect."
+
 ## Pop Princess Marvelous Designer warmers 1.0.0.8, seen in game 2026-12-03: passed on Body Type 1
 
 The rolled warmer replaced by the MD drape the user picked (C: low-gauge knit, 15 mm collision thickness, lower piece

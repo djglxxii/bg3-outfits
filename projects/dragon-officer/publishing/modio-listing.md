@@ -1,6 +1,6 @@
 # Dragon Officer Outfit: mod.io listing
 
-**Draft, 2026-12-02. Not published.** Filled in from `docs/modio-listing-template.md`. The public text was written with
+**Draft, 2026-12-02; Body Type 3 added 2026-12-03. Not published.** Filled in from `docs/modio-listing-template.md`. The public text was written with
 the human-prose skill.
 
 This file is the source of the copy. Run `python tools/build_listing_html.py
@@ -22,7 +22,7 @@ decisions are under "Review questions" at the end.
 - **Tags:**
   - Type: **Equipment**
   - Equipment: what the live pages use (**Other** on Derethee's and Aerobics', read 2026-11-25)
-  - Character Customisation: **Body Type 1**
+  - Character Customisation: **Body Type 1**, **Body Type 3** (from 1.0.0.18)
   - Races: **Human, Elf, Half-Elf, Drow, Tiefling**, each seen in game (review question 1)
   - Languages: **English**
   - "Patch N Tested" only for the patch the release was tested on.
@@ -39,9 +39,9 @@ What the in-game Mod Manager shows, from `meta.lsx`. `bundle.json`'s `descriptio
 
 ## Short summary
 
-An officer's uniform in crimson, leather and gold: a short tunic dress with shoulder guards, a studded belt and a potion vial, and laced knee boots. For Body Type 1 (humans, elves, half-elves, drow and tieflings). In a kit bag in the Tutorial Chest.
+An officer's uniform in crimson, leather and gold: a short tunic dress with shoulder guards, a studded belt and a potion vial, and laced knee boots. For Body Types 1 and 3 (humans, elves, half-elves, drow and tieflings). In the Tutorial Chest.
 
-(249 characters; mod.io allows 250.)
+(243 characters; mod.io allows 250. From 1.0.0.18, with Body Type 3; "in a kit bag" was cut to fit, as on Mosh Pit.)
 
 ## Full description
 
@@ -61,13 +61,13 @@ Both come in the **Dragon Officer Kit Bag**, a brown leather satchel with a gold
 - **Both are camp clothes.** The tunic goes in the camp clothing slot and the boots in the camp shoes slot. Neither gives any Armour Class.
 - **Want to mix and match?** My [Camp Clothes Tailor](https://www.nexusmods.com/baldursgate3/mods/25968) copies a piece's look onto a new item for another slot, so you can wear camp clothes in the armour slot, for example. Or use your favourite transmog mod. The Dragon Officer Outfit needs neither, but the Tailor needs BG3 Script Extender.
 - **Dye them as you like.** Every piece takes the game's dyes: the cloth, the leather, the gold and the potion in the vial each have their own colour.
-- **Fitted for Body Type 1** humans, elves, half-elves, drow and tieflings. Other races and body types wear the game's standard camp clothes and camp shoes instead.
+- **Fitted for Body Types 1 and 3** humans, elves, half-elves, drow and tieflings, Karlach included. Other races and body types wear the game's standard camp clothes and camp shoes instead.
 - **Existing saves work.** The Dragon Officer Kit Bag turns up in the Tutorial Chest of a game already under way, too. For easy access to that chest once you've left the Nautiloid, try my [Tutorial Chest: Camped Out](https://mod.io/g/baldursgate3/m/tutorial-chest-camped-out), which keeps a copy of it in your camp's Traveller's Chest. Take the kit bag out of it, because that chest clears whatever is left inside each time you load. It's optional: the Dragon Officer Outfit doesn't need it.
 - **Removing the mod from a campaign in progress** is at your own risk, as the game warns.
 
 ### Want another body type?
 
-Every body type needs its own fitting, and doing them all up front is too much work, so this outfit starts with Body Type 1. If you'd like another one supported, please post a comment in the **Discussion** area and say which body type and race you play. If enough people are interested, I'll consider adding it.
+Every body type needs its own fitting, and doing them all up front is too much work, so this outfit covers Body Types 1 and 3 for now. If you'd like another one supported, please post a comment in the **Discussion** area and say which body type and race you play. If enough people are interested, I'll consider adding it.
 
 ### Requirements
 
@@ -89,7 +89,12 @@ Each image has two copies, and changing one does not change the other:
 
 For the file's changelog on mod.io:
 
-> First release. An officer's uniform as two items in a kit bag in the Tutorial Chest: the Dragon Officer Tunic and the Dragon Officer Boots. For Body Type 1.
+> First release. An officer's uniform as two items in a kit bag in the Tutorial Chest: the Dragon Officer Tunic and the Dragon Officer Boots. For Body Types 1 and 3.
+
+If the first release goes out before 1.0.0.18 (Body Type 1 only), use the first note without "and 3" and this one for
+the update:
+
+> Adds Body Type 3. Humans, elves, half-elves, drow and tieflings of that build, Karlach included, now wear both items. Nothing changes for Body Type 1.
 
 ## Release record
 
@@ -102,7 +107,10 @@ writes into the workspace's `meta.lsx`.
 
 ## Review questions
 
-1. **Races seen in game.** All five. The user, 2026-12-02, on 1.0.0.5: "I have looked at this on humans, tieflings, and
+1. **Races seen in game.** All five on Body Type 1. Body Type 3 (1.0.0.18), the user, 2026-12-03, after testing
+   Karlach, a Body Type 3 human, a half-elf and an elf: "Looks good to me. I can't find anything incorrect." Drow
+   on Body Type 3 were not named; they share the elves' body.
+   Body Type 1: The user, 2026-12-02, on 1.0.0.5: "I have looked at this on humans, tieflings, and
    elves/drow and it looks good"; and later the same day: "yes I've seen it on half-elf".
 2. **Dyes.** The user dyed the outfit in game on 1.0.0.8 (the screenshot of 2026-12-02 shows it in blue). The vial's
    own channel (Custom 1) is said to take dye from the build's maps; whether every dye recolours it was not asked.

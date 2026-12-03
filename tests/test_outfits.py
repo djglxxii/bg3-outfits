@@ -1512,6 +1512,10 @@ class OutfitTests(unittest.TestCase):
         (project / "art/material.json").write_text(json.dumps({"skin_suffix": "_Skin"}))
         self.assertEqual(skin_twins(project, {"HUM_F": None}), {"TIF_F": "HUM_F"})
         self.assertEqual(skin_twins(project, {"GNO_F": None}), {})
+        # Body Type 3 has its own skin, and the strong tiefling is its twin (Dragon Officer, 2026-12-03)
+        self.assertEqual(skin_twins(project, {"HUM_F": None, "HUM_FS": None}), {"TIF_F": "HUM_F", "TIF_FS": "HUM_FS"})
+        self.assertEqual(SKIN_TWINS["TIF_FS"], ("HUM_FS", "a5789cd3-ecd6-411b-a53a-368b659bc04a"))
+        self.assertEqual(skin_objects(found, "_Skin", "HUM_FS"), {k: SKIN_MATERIALS["HUM_FS"] for k in skin})
 
     def test_a_skin_twin_takes_its_race_from_the_human_fit(self):
         tiefling_f = "cf421f4e-107b-4ae6-86aa-090419c624a5"

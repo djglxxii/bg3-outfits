@@ -21,7 +21,7 @@ import skinlib as sl  # noqa: E402
 opts = dict(a.split("=", 1) for a in sys.argv[sys.argv.index("--") + 1:] if "=" in a and not a.startswith("--"))
 PIECES = ["DO_Dress", "DO_Belt", "DO_Buckle", "DO_HipStrap", "DO_Rings", "DO_Studs", "DO_Pauldrons", "DO_RingKeepers", "DO_VialL"]
 rig = bpy.data.objects["Armature"]
-body = bpy.data.objects["HUM_F_NKD_Body_A_Mesh"]
+body = bpy.data.objects[f"{opts.get('body', 'HUM_F')}_NKD_Body_A_Mesh"]
 pieces = [bpy.data.objects[n] for n in PIECES]
 poses = {"rest": []}
 poses.update(sl.standard_poses(rig))

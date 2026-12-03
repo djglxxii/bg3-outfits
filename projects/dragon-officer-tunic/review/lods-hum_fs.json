@@ -1,0 +1,336 @@
+{
+ "body": "HUM_FS",
+ "settings": {
+  "levels": [
+   {
+    "from": 6,
+    "tolerance_mm": 0.75
+   },
+   {
+    "from": 12,
+    "tolerance_mm": 1.75
+   },
+   {
+    "from": 25,
+    "tolerance_mm": 3
+   }
+  ],
+  "unseen_border_mm": 8
+ },
+ "close_up": {
+  "HUM_FS_ARM_DragonOfficerTunic_Body": 47240,
+  "HUM_FS_ARM_DragonOfficerTunic_Skin": 3678
+ },
+ "seen": {
+  "HUM_FS_ARM_DragonOfficerTunic_Body": 44593,
+  "HUM_FS_ARM_DragonOfficerTunic_Skin": 3631
+ },
+ "kept": {
+  "HUM_FS_ARM_DragonOfficerTunic_Body": 46810,
+  "HUM_FS_ARM_DragonOfficerTunic_Skin": 3678
+ },
+ "levels": [
+  {
+   "from": 6,
+   "tolerance_mm": 0.75,
+   "meshes": {
+    "HUM_FS_ARM_DragonOfficerTunic_Body": {
+     "triangles": 27406,
+     "vertices": 20820,
+     "surface_mm": [
+      0.03,
+      0.59,
+      0.89
+     ],
+     "texture_mm": [
+      0.04,
+      0.34,
+      0.6
+     ],
+     "posed_mm": {
+      "walk-a": [
+       0.6,
+       1.01
+      ],
+      "walk-b": [
+       0.59,
+       0.98
+      ],
+      "sprint-a": [
+       0.63,
+       1.58
+      ],
+      "sprint-b": [
+       0.63,
+       1.47
+      ]
+     },
+     "pixels_99": 0.4,
+     "bones": 15
+    },
+    "HUM_FS_ARM_DragonOfficerTunic_Skin": {
+     "triangles": 2647,
+     "vertices": 1484,
+     "surface_mm": [
+      0.04,
+      0.37,
+      0.63
+     ],
+     "texture_mm": [
+      0.01,
+      0.29,
+      0.54
+     ],
+     "posed_mm": {
+      "walk-a": [
+       0.37,
+       0.63
+      ],
+      "walk-b": [
+       0.37,
+       0.63
+      ],
+      "sprint-a": [
+       0.38,
+       0.63
+      ],
+      "sprint-b": [
+       0.38,
+       0.63
+      ]
+     },
+     "pixels_99": 0.25,
+     "bones": 9
+    }
+   },
+   "triangles": 30053,
+   "come_through": {
+    "rest": 4,
+    "walk-a": 10,
+    "walk-b": 12,
+    "sprint-a": 8,
+    "sprint-b": 10
+   },
+   "skin_crossings": {
+    "rest": 531,
+    "walk-a": 1066,
+    "walk-b": 1096,
+    "sprint-a": 823,
+    "sprint-b": 794
+   },
+   "skin_crossings_close_up_mesh": {
+    "rest": 641,
+    "walk-a": 1288,
+    "walk-b": 1315,
+    "sprint-a": 999,
+    "sprint-b": 961
+   }
+  },
+  {
+   "from": 12,
+   "tolerance_mm": 1.75,
+   "meshes": {
+    "HUM_FS_ARM_DragonOfficerTunic_Body": {
+     "triangles": 17278,
+     "vertices": 15200,
+     "surface_mm": [
+      0.17,
+      1.29,
+      2.73
+     ],
+     "texture_mm": [
+      0.14,
+      0.82,
+      1.53
+     ],
+     "posed_mm": {
+      "walk-a": [
+       1.31,
+       2.7
+      ],
+      "walk-b": [
+       1.3,
+       2.72
+      ],
+      "sprint-a": [
+       1.47,
+       2.76
+      ],
+      "sprint-b": [
+       1.46,
+       2.61
+      ]
+     },
+     "pixels_99": 0.43,
+     "bones": 15
+    },
+    "HUM_FS_ARM_DragonOfficerTunic_Skin": {
+     "triangles": 1558,
+     "vertices": 930,
+     "surface_mm": [
+      0.15,
+      1.03,
+      1.74
+     ],
+     "texture_mm": [
+      0.25,
+      1.25,
+      1.63
+     ],
+     "posed_mm": {
+      "walk-a": [
+       1.05,
+       1.8
+      ],
+      "walk-b": [
+       1.05,
+       1.73
+      ],
+      "sprint-a": [
+       1.1,
+       1.83
+      ],
+      "sprint-b": [
+       1.1,
+       1.83
+      ]
+     },
+     "pixels_99": 0.35,
+     "bones": 9
+    }
+   },
+   "triangles": 18836,
+   "come_through": {
+    "rest": 37,
+    "walk-a": 51,
+    "walk-b": 60,
+    "sprint-a": 69,
+    "sprint-b": 64
+   },
+   "skin_crossings": {
+    "rest": 450,
+    "walk-a": 874,
+    "walk-b": 897,
+    "sprint-a": 687,
+    "sprint-b": 664
+   },
+   "skin_crossings_close_up_mesh": {
+    "rest": 641,
+    "walk-a": 1288,
+    "walk-b": 1315,
+    "sprint-a": 999,
+    "sprint-b": 961
+   }
+  },
+  {
+   "from": 25,
+   "tolerance_mm": 3,
+   "meshes": {
+    "HUM_FS_ARM_DragonOfficerTunic_Body": {
+     "triangles": 14126,
+     "vertices": 13373,
+     "surface_mm": [
+      0.26,
+      2.26,
+      4.5
+     ],
+     "texture_mm": [
+      0.23,
+      1.43,
+      35.75
+     ],
+     "posed_mm": {
+      "walk-a": [
+       2.3,
+       4.49
+      ],
+      "walk-b": [
+       2.29,
+       4.49
+      ],
+      "sprint-a": [
+       2.58,
+       6.19
+      ],
+      "sprint-b": [
+       2.45,
+       5.48
+      ]
+     },
+     "pixels_99": 0.36,
+     "bones": 15
+    },
+    "HUM_FS_ARM_DragonOfficerTunic_Skin": {
+     "triangles": 908,
+     "vertices": 585,
+     "surface_mm": [
+      0.38,
+      1.95,
+      3.03
+     ],
+     "texture_mm": [
+      0.59,
+      2.09,
+      3.08
+     ],
+     "posed_mm": {
+      "walk-a": [
+       1.93,
+       3.02
+      ],
+      "walk-b": [
+       1.93,
+       3.03
+      ],
+      "sprint-a": [
+       1.96,
+       3.02
+      ],
+      "sprint-b": [
+       1.96,
+       3.02
+      ]
+     },
+     "pixels_99": 0.31,
+     "bones": 9
+    }
+   },
+   "triangles": 15034,
+   "come_through": {
+    "rest": 137,
+    "walk-a": 182,
+    "walk-b": 185,
+    "sprint-a": 197,
+    "sprint-b": 186
+   },
+   "skin_crossings": {
+    "rest": 408,
+    "walk-a": 836,
+    "walk-b": 835,
+    "sprint-a": 588,
+    "sprint-b": 576
+   },
+   "skin_crossings_close_up_mesh": {
+    "rest": 660,
+    "walk-a": 1392,
+    "walk-b": 1396,
+    "sprint-a": 1018,
+    "sprint-b": 966
+   }
+  }
+ ],
+ "skin_crossings_close_up": {
+  "rest": 642,
+  "walk-a": 1286,
+  "walk-b": 1304,
+  "sprint-a": 999,
+  "sprint-b": 960
+ },
+ "patch_spots": {
+  "rest": 18171,
+  "walk-a": 17810,
+  "walk-b": 17866,
+  "sprint-a": 17926,
+  "sprint-b": 17967
+ }
+}

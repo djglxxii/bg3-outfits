@@ -28,7 +28,11 @@ GLASS_MATERIAL_TYPE = 27
 # The vanilla material a naked body is drawn on, by body (HUM_F_NKD_Body_A's and TIF_F_NKD_Body_A's, read from the
 # Shared [PAK]_Female_Body banks: CHAR_Skin_Body, each with its own virtual texture). A bare-skin mesh of an item (a
 # reshaped leg under a shoe) uses it, so it takes the character's own skin. TIF_F is a skin twin (model.SKIN_TWINS).
-SKIN_MATERIALS = {"HUM_F": "5e46e917-0c94-44ae-a41e-96428aa5ea32", "TIF_F": "b3b205a0-3570-c06c-65a9-df9b95afc435"}
+# HUM_FS's and TIF_FS's from the Shared [PAK]_FemaleStrong_Body banks (HUM_FS_NKD_Body_A and TIF_FS_NKD_Body_A visuals,
+# 2026-12-03); TIF_FS is Body Type 3's skin twin. Karlach has her own body material (TIF_FS_NKD_Body_Karlach_A, c15ed493)
+# but no entry of her own: she reaches TIF_FS's through DefaultParent.
+SKIN_MATERIALS = {"HUM_F": "5e46e917-0c94-44ae-a41e-96428aa5ea32", "TIF_F": "b3b205a0-3570-c06c-65a9-df9b95afc435",
+                  "HUM_FS": "9106a412-4963-2147-914b-838fd337cf43", "TIF_FS": "6d46fd76-b821-9d89-78e5-52674d7a0416"}
 
 
 def settings(project: Path) -> dict:

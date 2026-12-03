@@ -1,0 +1,139 @@
+{
+ "body": "HUM_F",
+ "rest": [
+  0,
+  0
+ ],
+ "loops": {
+  "walk": {
+   "anim": "HUM_F",
+   "frames": 20,
+   "frames_with": 5,
+   "worst_thigh": 0,
+   "worst_body": 214,
+   "worst_t": 1.0,
+   "worst_at": [
+    -0.2,
+    0.02,
+    0.88
+   ]
+  },
+  "run": {
+   "anim": "HUM_F",
+   "frames": 14,
+   "frames_with": 6,
+   "worst_thigh": 176,
+   "worst_body": 0,
+   "worst_t": 0.8,
+   "worst_at": [
+    -0.01,
+    0.04,
+    0.88
+   ]
+  },
+  "sprint": {
+   "anim": "HUM_F",
+   "frames": 13,
+   "frames_with": 11,
+   "worst_thigh": 238,
+   "worst_body": 79,
+   "worst_t": 0.8,
+   "worst_at": [
+    -0.03,
+    0.05,
+    0.96
+   ]
+  },
+  "sneak": {
+   "anim": "HUM_F",
+   "frames": 118,
+   "frames_with": 118,
+   "worst_thigh": 0,
+   "worst_body": 21,
+   "worst_t": 2.2,
+   "worst_at": [
+    -0.07,
+    0.1,
+    0.54
+   ]
+  },
+  "sneak_walk": {
+   "anim": "HUM_F",
+   "frames": 89,
+   "frames_with": 21,
+   "worst_thigh": 420,
+   "worst_body": 0,
+   "worst_t": 2.6,
+   "worst_at": [
+    -0.05,
+    0.06,
+    0.75
+   ]
+  },
+  "jump": {
+   "anim": "HUM_F",
+   "frames": 6,
+   "frames_with": 4,
+   "worst_thigh": 176,
+   "worst_body": 22,
+   "worst_t": 0.30000000000000004,
+   "worst_at": [
+    0.04,
+    0.14,
+    0.61
+   ]
+  },
+  "landing": {
+   "anim": "HUM_F",
+   "frames": 19,
+   "frames_with": 2,
+   "worst_thigh": 0,
+   "worst_body": 106,
+   "worst_t": 1.1,
+   "worst_at": [
+    0.21,
+    0.14,
+    0.85
+   ]
+  },
+  "pick_up": {
+   "anim": "HUM_F",
+   "frames": 9,
+   "frames_with": 4,
+   "worst_thigh": 73,
+   "worst_body": 63,
+   "worst_t": 0.0,
+   "worst_at": [
+    -0.0,
+    0.12,
+    0.73
+   ]
+  },
+  "corpse": {
+   "anim": "HUM_F",
+   "frames": 123,
+   "frames_with": 74,
+   "worst_thigh": 0,
+   "worst_body": 165,
+   "worst_t": 8.1,
+   "worst_at": [
+    -0.04,
+    0.17,
+    0.15
+   ]
+  },
+  "sit_ground": {
+   "anim": "HUM_F",
+   "frames": 94,
+   "frames_with": 94,
+   "worst_thigh": 0,
+   "worst_body": 228,
+   "worst_t": 3.3000000000000003,
+   "worst_at": [
+    0.03,
+    0.16,
+    0.22
+   ]
+  }
+ }
+}

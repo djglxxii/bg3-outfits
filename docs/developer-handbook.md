@@ -57,6 +57,30 @@ links to them:
 
 ## Entries
 
+### 2026-12-03 · Other bodies · Body Type 3 for a garment with hardware and skin pieces (Dragon Officer 1.0.0.18)
+How it was carried, in order (`tools/refit_dragon_officer.py`, docstring has each option's reason):
+- Hardware made of several objects (a ring through a riveted keeper, a vial on the ring) crossed itself after the rigid
+  carry: 68 + 34 + 30 face pairs [measured]. `tools/seat_hardware_clusters.py` seats each cluster as one solid on its
+  strap's triangle and lifts it clear: all 0. Studs over two straps need both as carriers (`DO_Belt+DO_HipStrap`):
+  carried by the belt alone, one went 6 mm through the hip strap.
+- A carried skin piece left a crack at the back of the knee. Cut the skin pieces again from the new body instead and
+  keep the source's reshaping through the map (`tools/skin_pieces_on_body.py`): the joins come out exact and the
+  weights are the body's own.
+- Karlach wears the HUM_FS mesh over TIF_FS. `tools/clear_second_body.py` gained `--hidden`/`--hidden-outside`: it
+  masks the hidden regions' faces rather than dropping them, and the final snap skips the vertices that are inside on
+  purpose. Before that it moved pieces 69-617 mm.
+- Skin twins for Body Type 3: `SKIN_MATERIALS` HUM_FS 9106a412, TIF_FS 6d46fd76 (from the FemaleStrong body banks);
+  `SKIN_TWINS["TIF_FS"]` points at Tiefling Female Strong a5789cd3, which Karlach reaches through DefaultParent.
+  Elves and half-elves have their own FS skin (ELF_FS a4aca4bd) but stay on HUM_FS, as on Body Type 1. To be seen in
+  game.
+- Weights for a Larian-derived dress: copied from Larian's own HUM_FS doublet
+  (`skin_dragon_officer_tunic.py --body=HUM_FS`). HUM_FS's own loops are only idle, walk, run and sprint; the
+  pose checks fall back to HUM_F's for the rest.
+- Offline, before the game: walk shows the thigh through the skirt's front panel (12 of 20 frames, Body Type 1: 0;
+  `projects/dragon-officer/review/skirt-loops-hum_fs.json`). The toe sinks deeper in run and sneak because the foot is
+  about 17% bigger. Test characters (the user): Karlach, a Body Type 3 human, a half-elf and an elf.
+- Status: open
+
 ### 2026-12-03 · Release · Icons after a recolour: re-render the reference, and recolour a container by sending its own icon (Pop Princess 1.0.0.21)
 The Wonderbringer dye left the tee and skirt icon white and pink, and the backpack matched the old skirt. Re-rendered
 each set's icon reference from the stage-6 previews (they are dye-mixed, so they show the colours as built:

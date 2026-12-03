@@ -66,7 +66,8 @@ SAME_BODY = {
 # skin pieces on the twin's skin material (material.py SKIN_MATERIALS), mapped to its race. Without one, the pieces draw
 # the base body's skin: a tiefling's bare legs in the Sock Hop dress and shoes had human skin (2026-11-27). The Queen
 # set (qmdrss) gives tieflings such visuals; vanilla's TIF_F_CLT_Elves_Underwear_A and its _Twitch share one GR2 so.
-SKIN_TWINS = {"TIF_F": ("HUM_F", "cf421f4e-107b-4ae6-86aa-090419c624a5")}    # Tiefling Female on Body Type 1's meshes
+SKIN_TWINS = {"TIF_F": ("HUM_F", "cf421f4e-107b-4ae6-86aa-090419c624a5"),     # Tiefling Female on Body Type 1's meshes
+              "TIF_FS": ("HUM_FS", "a5789cd3-ecd6-411b-a53a-368b659bc04a")}   # Tiefling Female Strong on Body Type 3's
 
 
 def race_of(body: str) -> str:

@@ -17,6 +17,13 @@ can only grow. Pieces listed together move by one field (a top and the thread ca
 
 The second body is extracted like any body (bg3outfits.reference.extract, then Divine convert-model to glTF) and
 must stand in the workbench body's rest pose. Never saves without --save.
+
+--hidden=<code>,... leaves out the second body's regions the item hides (hide codes, meshlib.body_region_codes, within
+2): the Dragon Officer tunic hides Thighs (185), and Karlach's seat at the tail's root stands up to 70 mm outside the
+human one; kept, it pushed the skirt's back out by that much (2026-12-03).
+--hidden-outside=<m> also leaves out the second body where it stands more than that outside the workbench's body: the
+tail's root, which every tiefling's tail comes through (on Body Type 1 the tunic, untouched there, passed in game on
+tieflings; on Karlach's body it stands up to 84 mm out at the waist). 0.020 keeps the lower spine's ridge (up to 17 mm).
 """
 import sys
 from pathlib import Path
@@ -41,20 +48,51 @@ added = [o for o in bpy.data.objects if o not in before]
 second = next(o for o in added if o.type == "MESH" and o.name.endswith("_NKD_Body_A_Mesh"))
 
 
-def tree(o):
+HIDDEN = [int(c) for c in opts["hidden"].split(",")] if "hidden" in opts else []
+OUTSIDE = float(opts["hidden-outside"]) if "hidden-outside" in opts else None
+
+
+def tree(o, hidden=()):
+    """The body's BVH, and per triangle whether it lies in a hidden region (a corner within 2 of a code in `hidden`).
+    Hidden triangles stay in the tree, so the surface stays closed and the gaps' signs hold; a vertex whose nearest point
+    is on one needs no gap there."""
     o.data.calc_loop_triangles()
-    return BVHTree.FromPolygons([o.matrix_world @ v.co for v in o.data.vertices], [tuple(t.vertices) for t in o.data.loop_triangles])
+    tris = [tuple(t.vertices) for t in o.data.loop_triangles]
+    mask = np.zeros(len(tris), bool)
+    if hidden and o is not own:
+        sys.path.insert(0, str(ROOT / ".claude/skills/bg3-outfit-blender/scripts"))
+        import meshlib as ml
+        drop = np.zeros(len(o.data.vertices), bool)
+        for c in hidden:
+            drop |= np.abs(ml.body_region_codes(o, c) - c) <= 2
+        mask = np.array([drop[list(t)].any() for t in tris])
+        print(f"OUT {o.name}: {int(mask.sum())} of {len(tris)} triangles hidden (regions {hidden})")
+    if OUTSIDE is not None and o is not own:
+        ot = tree(own)[0]
+        far = np.zeros(len(o.data.vertices), bool)
+        for i, v in enumerate(o.data.vertices):
+            p = o.matrix_world @ v.co
+            q, nn, _, d = ot.find_nearest(p)
+            far[i] = (p - q).dot(nn) > 0 and d > OUTSIDE
+        out_ = np.array([far[list(t)].any() for t in tris])
+        print(f"OUT {o.name}: {int((out_ & ~mask).sum())} more triangles hidden, more than {OUTSIDE * 1000:.0f} mm outside {own.name}")
+        mask |= out_
+    t = BVHTree.FromPolygons([o.matrix_world @ v.co for v in o.data.vertices], tris)
+    return t, mask
 
 
-def gaps(t, P):
+def gaps(tm, P):
+    t, mask = tm
     g, n = np.empty(len(P)), np.empty((len(P), 3))
     for i, p in enumerate(P):
-        q, nn, _, d = t.find_nearest(Vector(p))
+        q, nn, f, d = t.find_nearest(Vector(p))
         g[i], n[i] = d * (1.0 if (Vector(p) - q).dot(nn) > 0 else -1.0), nn
+        if mask[f]:
+            g[i] = 1.0                                           # over a hidden region: nothing to clear
     return g, n
 
 
-T_own, T_second = tree(own), tree(second)
+T_own, T_second = tree(own), tree(second, HIDDEN)
 P = np.array([tuple(o.matrix_world @ v.co) for o in pieces for v in o.data.vertices])
 P0 = P.copy()
 own0 = gaps(T_own, P)[0]
@@ -89,11 +127,13 @@ for rounds in range(1, 41):
 # What the smoothed push can't reach (a claw's tip: the mean of its neighbours' pushes points nowhere) is set on the
 # second body's surface at its gap, vertex by vertex.
 for _ in range(5):
-    left = np.flatnonzero(gaps(T_second, P)[0] < 0)
+    # only vertices meant to be outside: a mesh may hold vertices inside the body by design (Larian's doublet keeps
+    # some 900 inside the shoulders and collar; snapped onto the second body they moved up to 69 mm)
+    left = np.flatnonzero((gaps(T_second, P)[0] < 0) & (want >= 0))
     if not len(left):
         break
     for i in left:
-        q, nn, _, _ = T_second.find_nearest(Vector(P[i]))
+        q, nn, _, _ = T_second[0].find_nearest(Vector(P[i]))
         P[i] = np.array(q) + np.array(nn) * max(want[i], 0.0003)
 moved = np.linalg.norm(P - P0, axis=1)
 g1, go = gaps(T_second, P)[0], gaps(T_own, P)[0]

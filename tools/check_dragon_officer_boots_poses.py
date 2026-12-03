@@ -2,7 +2,10 @@
 
   blender.cmd --background reference/game/workbench/dragon-officer.blend --python-exit-code 1
       [--python tools/skin_dragon_officer_boots.py] --python tools/check_dragon_officer_boots_poses.py
-      -- json=<path> [loops=idle,walk,...] [step=0.1] [synthetic=1]
+      -- json=<path> [loops=idle,walk,...] [step=0.1] [synthetic=1] [body=HUM_FS]
+
+body=<BODY> runs on a refitted workbench (dragon-officer-fs.blend): that body's own loops where it has them (idle, walk, run,
+sprint), Body Type 1's otherwise, played on its own skeleton, as the game falls back to them.
 
 Deformed in numpy (the game's linear blend skinning) on the exporter's triangles. Per pose, against rest:
 - one_foot: new crossings within a piece or between two pieces (the shoe's, the sock and the leg piece under them) on the
@@ -37,7 +40,8 @@ PIECES = ["DO_BootUpper", "DO_BootSole", "DO_BootCuff", "DO_BootEyelets", "DO_Bo
 HIDDEN = (150, 36, 15)          # the masked regions: feet, shins, knees (docs/windows-workflow.md, region codes)
 FLOOR_TOUCH = 0.010             # m: the vanilla foot counts as standing when its lowest point is this close to the floor [mine]
 rig = bpy.data.objects["Armature"]
-body = bpy.data.objects["HUM_F_NKD_Body_A_Mesh"]
+BODY = opts.get("body", "HUM_F")
+body = bpy.data.objects[f"{BODY}_NKD_Body_A_Mesh"]
 BONES = [b.name for b in rig.data.bones]
 IX = {b: k for k, b in enumerate(BONES)}
 
@@ -75,12 +79,20 @@ if opts.get("synthetic", "1") == "1":
     POSES.update(sk.standard_poses(rig))
     POSES.update(sk.body_poses(rig))
     POSES.update(sk.foot_poses(rig))
-skel = anim_poses.Skeleton("HUM_F")
+skel = anim_poses.Skeleton(BODY)
+
+
+def anim_file(tag):
+    for b in dict.fromkeys((BODY, "HUM_F")):
+        f = (ROOT / f"reference/game/anims/{b}_Rig_DFLT_{LOOPS[tag]}.dae" if tag in LOOPS else
+             cc.BULK / f"{b}_Rig_DFLT_{cc.ANIMS[tag]}.dae")
+        if f.exists():
+            return f
+    raise FileNotFoundError(tag)
 for tag in opts.get("loops", DEFAULT_LOOPS).split(","):
     if not tag:
         continue
-    an = anim_poses.Animation(ROOT / f"reference/game/anims/HUM_F_Rig_DFLT_{LOOPS[tag]}.dae" if tag in LOOPS else
-                              cc.BULK / f"HUM_F_Rig_DFLT_{cc.ANIMS[tag]}.dae")
+    an = anim_poses.Animation(anim_file(tag))
     step = float(opts.get("step", 0.1)) * (5 if tag == "idle" else 1)
     for t in np.arange(0, an.length, step):
         POSES[f"{tag}-{t:.2f}"] = (an, float(t))

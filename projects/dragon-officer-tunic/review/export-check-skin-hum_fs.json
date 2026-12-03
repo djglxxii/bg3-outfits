@@ -1,0 +1,132 @@
+{
+  "garment": "HUM_FS_ARM_DragonOfficerTunic_Skin",
+  "checks": [
+    {
+      "status": "ok",
+      "check": "one armature modifier",
+      "detail": "Armature"
+    },
+    {
+      "status": "ok",
+      "check": "armature visible",
+      "detail": ""
+    },
+    {
+      "status": "ok",
+      "check": "bone export order",
+      "detail": "80 bones, unique order"
+    },
+    {
+      "status": "ok",
+      "check": "no other unparented meshes on this skeleton",
+      "detail": ""
+    },
+    {
+      "status": "ok",
+      "check": "BG3 mesh properties",
+      "detail": ""
+    },
+    {
+      "status": "warn",
+      "check": "object name",
+      "detail": "HUM_FS_ARM_DragonOfficerTunic_Skin: the docs use {PREFIX}_ARM_{Module}_Body"
+    },
+    {
+      "status": "ok",
+      "check": "one material",
+      "detail": ""
+    },
+    {
+      "status": "ok",
+      "check": "every face has UV area",
+      "detail": ""
+    },
+    {
+      "status": "warn",
+      "check": "UVs inside 0-1",
+      "detail": "3489 UV loops lie outside the 0-1 square and will sample a repeated tile"
+    },
+    {
+      "status": "ok",
+      "check": "no UV overlaps",
+      "detail": ""
+    },
+    {
+      "status": "ok",
+      "check": "no folded UV triangles",
+      "detail": ""
+    },
+    {
+      "status": "warn",
+      "check": "UV winding by side",
+      "detail": "676 triangles are wound against the majority on their side of the body: fine for islands mirrored on purpose, a bug for a stray face"
+    },
+    {
+      "status": "warn",
+      "check": "texel density",
+      "detail": "1172 texels/m at 2048; target at least 1300"
+    },
+    {
+      "status": "ok",
+      "check": "every vertex weighted",
+      "detail": ""
+    },
+    {
+      "status": "ok",
+      "check": "at most 4 influences",
+      "detail": ""
+    },
+    {
+      "status": "ok",
+      "check": "normalised weights",
+      "detail": ""
+    },
+    {
+      "status": "ok",
+      "check": "no degenerate triangles",
+      "detail": ""
+    },
+    {
+      "status": "warn",
+      "check": "edge length",
+      "detail": "95% of edges are under 28.9 mm; the repo guideline is about 10 mm at shoulders, elbows, hips and knees (elsewhere longer edges are fine)"
+    },
+    {
+      "status": "ok",
+      "check": "no self-intersecting faces",
+      "detail": ""
+    },
+    {
+      "status": "ok",
+      "check": "rest pose: outside the skin",
+      "detail": ""
+    }
+  ],
+  "metrics": {
+    "vertices": 2036,
+    "faces": 3678,
+    "bones": 80,
+    "uv_fill_percent": 10.3,
+    "uv_overlap_percent": 0.38,
+    "uv_folded_triangles": 0,
+    "uv_triangles_wound_against_their_side": 676,
+    "texels_per_metre_at_2048": 1172,
+    "triangles": 3678,
+    "edge_length_p95_mm": 28.9,
+    "edges_over_15mm_percent": 71.7,
+    "self_intersecting_faces": 0,
+    "body": "HUM_FS_NKD_Body_A_Mesh",
+    "rest_offset_mm": {
+      "p5": -0.3,
+      "median": 0.3,
+      "p95": 4.3
+    },
+    "inward_facing_faces_near_body": 0
+  },
+  "poses": {},
+  "summary": {
+    "fail": 0,
+    "warn": 5,
+    "ok": 15
+  }
+}

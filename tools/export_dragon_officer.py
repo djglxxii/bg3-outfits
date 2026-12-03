@@ -11,6 +11,9 @@ tools/make_lods.py gives each item its distance versions.
 
   blender.cmd --background reference/game/workbench/dragon-officer.blend --python-exit-code 1
       --python tools/export_dragon_officer.py -- [--item tunic|boots]
+  blender.cmd --background reference/game/workbench/dragon-officer-fs.blend ... -- --body HUM_FS
+      (a refitted body: tools/refit_dragon_officer.py; Larian's doublet crosses itself there 495 times at rest, the same
+      armhole and collar zone, 10 more than on Body Type 1)
 """
 import sys
 from pathlib import Path
@@ -21,7 +24,8 @@ import exportlib as xl  # noqa: E402
 
 ARGS = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
 ONLY = ARGS[ARGS.index("--item") + 1] if "--item" in ARGS else None
-OWN_TUNIC = int(ARGS[ARGS.index("--own") + 1]) if "--own" in ARGS else 485
+BODY = ARGS[ARGS.index("--body") + 1] if "--body" in ARGS else "HUM_F"
+OWN_TUNIC = int(ARGS[ARGS.index("--own") + 1]) if "--own" in ARGS else {"HUM_F": 485, "HUM_FS": 495}[BODY]
 ITEMS = {
     "tunic": ("dragon-officer-tunic", ("DO_Tunic",),
               [("Body", ["DO_Dress", "DO_Belt", "DO_Buckle", "DO_HipStrap", "DO_Rings", "DO_RingKeepers", "DO_Studs", "DO_VialL", "DO_Pauldrons"]), ("Skin", ["DO_Thigh_Skin"])],
@@ -33,4 +37,4 @@ if ONLY not in (None, *ITEMS):
     raise SystemExit(f"--item {ONLY}: items: {', '.join(ITEMS)}")
 for key, (slug, collections, meshes, joints) in ITEMS.items():
     if ONLY in (None, key):
-        xl.export_item(ROOT / "projects" / slug, collections, meshes, body="HUM_F", material="DO_Export", joints=joints)
+        xl.export_item(ROOT / "projects" / slug, collections, meshes, body=BODY, material="DO_Export", joints=joints)

@@ -69,7 +69,7 @@ Look in the **Tutorial Chest** for the **djgLXXII Wardrobe**. Inside are nine ba
 
 - **Everything is camp wear.** Each item goes in the camp clothing, camp shoes or underwear slot. None gives any Armour Class.
 - **Use this or the separate outfit mods, not both.** The items are identical, so you can switch from one to the other and keep the items you already have. With both installed you'd get every outfit twice, and an older separate mod can override the pack's newer version of that outfit.
-- **Fitted for Body Type 1** humans, elves, half-elves, drow and tieflings. The Mosh Pit Outfit also fits Body Type 3, Karlach included. Other races and body types wear the game's standard camp clothes, camp shoes and underwear instead.
+- **Fitted for Body Type 1** humans, elves, half-elves, drow and tieflings. The Mosh Pit and Dragon Officer outfits also fit Body Type 3, Karlach included. Other races and body types wear the game's standard camp clothes, camp shoes and underwear instead.
 - **Dye them as you like.** Every piece takes the game's dyes.
 - **Want to mix and match?** My [Camp Clothes Tailor](https://www.nexusmods.com/baldursgate3/mods/25968) copies a piece's look onto a new item for another slot, so you can wear camp clothes in the armour slot, for example. Or use your favourite transmog mod. The djgLXXII Outfit Pack needs neither, but the Tailor needs BG3 Script Extender.
 - **Existing saves work.** The wardrobe turns up in the Tutorial Chest of a game already under way, too. To reach that chest after you've left the Nautiloid, try my [Tutorial Chest: Camped Out](https://mod.io/g/baldursgate3/m/tutorial-chest-camped-out), which keeps a copy of it in your camp's Traveller's Chest. Take the wardrobe out of it, because that chest clears whatever is left inside each time you load. It's optional: the pack doesn't need it.
@@ -77,7 +77,7 @@ Look in the **Tutorial Chest** for the **djgLXXII Wardrobe**. Inside are nine ba
 
 ### Want another body type?
 
-Every body type needs its own fitting, and doing them all up front is too much work, so these outfits start with Body Type 1, and the Mosh Pit Outfit adds Body Type 3. If you'd like another one supported, please post a comment in the **Discussion** area and say which outfit, body type and race you play. If enough people are interested, I'll consider adding it.
+Every body type needs its own fitting, and doing them all up front is too much work, so these outfits start with Body Type 1, and the Mosh Pit and Dragon Officer outfits add Body Type 3. If you'd like another one supported, please post a comment in the **Discussion** area and say which outfit, body type and race you play. If enough people are interested, I'll consider adding it.
 
 ### Credits
 
@@ -102,7 +102,7 @@ None. The djgLXXII Outfit Pack uses Larian's own mod system and nothing else: **
 
 For the file's changelog on mod.io:
 
-> First release. Nine outfits, 30 camp items: Derethee, Aerobics Instructor, Y2K Street, Sock Hop, Mosh Pit, Hello Owlie, Mulhorandi Priestess, Harlequin and Dragon Officer, in the djgLXXII Wardrobe in the Tutorial Chest. All fit Body Type 1; the Mosh Pit Outfit also fits Body Type 3.
+> First release. Nine outfits, 30 camp items: Derethee, Aerobics Instructor, Y2K Street, Sock Hop, Mosh Pit, Hello Owlie, Mulhorandi Priestess, Harlequin and Dragon Officer, in the djgLXXII Wardrobe in the Tutorial Chest. All fit Body Type 1; the Mosh Pit and Dragon Officer outfits also fit Body Type 3.
 
 ## Release record
 
@@ -117,7 +117,8 @@ Publish Local 1.0.0.12 (with Mosh Pit's Body Type 3, the same items as Mosh Pit 
 
 1. **Bodies.** Every outfit in the pack is fitted for Body Type 1; Mosh Pit also for Body Type 3 since pack 1.0.0.9
    (2026-12-01), and the pack is released together with Mosh Pit's update (the user: "I will always update both
-   together"). The Body Type tag stays Body Type 1 alone, since eight of the nine outfits fit only that: the user's call. Derethee's other fits (Body Type 3, gnome,
+   together"). Dragon Officer also fits Body Type 3 since pack 1.0.0.18 (passed in game 2026-12-03). The Body Type tag
+   stays Body Type 1 alone, the user's call when eight of the nine fitted only that (now seven; not asked again). Derethee's other fits (Body Type 3, gnome,
    halfling, dwarf, half-orc) were an experiment and never released; `collection.json` `bodies` keeps them out
    of the pack (the user, 2026-12-01). The race tags are the five races Body Type 1 covers.
 2. **Derethee.** The pack's Derethee matches its released mod.io version's bodies (Body Type 1).

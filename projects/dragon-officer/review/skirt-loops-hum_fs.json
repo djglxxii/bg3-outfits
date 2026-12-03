@@ -1,0 +1,139 @@
+{
+ "body": "HUM_FS",
+ "rest": [
+  0,
+  0
+ ],
+ "loops": {
+  "walk": {
+   "anim": "HUM_FS",
+   "frames": 20,
+   "frames_with": 12,
+   "worst_thigh": 168,
+   "worst_body": 0,
+   "worst_t": 0.30000000000000004,
+   "worst_at": [
+    -0.0,
+    0.06,
+    0.85
+   ]
+  },
+  "run": {
+   "anim": "HUM_FS",
+   "frames": 16,
+   "frames_with": 9,
+   "worst_thigh": 184,
+   "worst_body": 0,
+   "worst_t": 0.2,
+   "worst_at": [
+    -0.01,
+    0.06,
+    0.96
+   ]
+  },
+  "sprint": {
+   "anim": "HUM_FS",
+   "frames": 13,
+   "frames_with": 9,
+   "worst_thigh": 264,
+   "worst_body": 0,
+   "worst_t": 1.2000000000000002,
+   "worst_at": [
+    0.01,
+    0.07,
+    0.87
+   ]
+  },
+  "sneak": {
+   "anim": "HUM_F",
+   "frames": 118,
+   "frames_with": 118,
+   "worst_thigh": 0,
+   "worst_body": 379,
+   "worst_t": 3.5,
+   "worst_at": [
+    -0.04,
+    0.18,
+    0.53
+   ]
+  },
+  "sneak_walk": {
+   "anim": "HUM_F",
+   "frames": 89,
+   "frames_with": 27,
+   "worst_thigh": 417,
+   "worst_body": 0,
+   "worst_t": 7.2,
+   "worst_at": [
+    -0.04,
+    0.06,
+    0.7
+   ]
+  },
+  "jump": {
+   "anim": "HUM_F",
+   "frames": 6,
+   "frames_with": 4,
+   "worst_thigh": 246,
+   "worst_body": 210,
+   "worst_t": 0.30000000000000004,
+   "worst_at": [
+    0.04,
+    0.15,
+    0.62
+   ]
+  },
+  "landing": {
+   "anim": "HUM_F",
+   "frames": 19,
+   "frames_with": 7,
+   "worst_thigh": 0,
+   "worst_body": 375,
+   "worst_t": 1.8,
+   "worst_at": [
+    -0.21,
+    -0.03,
+    0.84
+   ]
+  },
+  "pick_up": {
+   "anim": "HUM_F",
+   "frames": 9,
+   "frames_with": 4,
+   "worst_thigh": 56,
+   "worst_body": 195,
+   "worst_t": 0.0,
+   "worst_at": [
+    -0.03,
+    0.18,
+    0.75
+   ]
+  },
+  "corpse": {
+   "anim": "HUM_F",
+   "frames": 123,
+   "frames_with": 111,
+   "worst_thigh": 0,
+   "worst_body": 428,
+   "worst_t": 8.1,
+   "worst_at": [
+    0.06,
+    0.16,
+    0.15
+   ]
+  },
+  "sit_ground": {
+   "anim": "HUM_F",
+   "frames": 94,
+   "frames_with": 94,
+   "worst_thigh": 0,
+   "worst_body": 372,
+   "worst_t": 1.2000000000000002,
+   "worst_at": [
+    0.02,
+    0.17,
+    0.26
+   ]
+  }
+ }
+}
