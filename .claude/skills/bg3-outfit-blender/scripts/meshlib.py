@@ -1303,23 +1303,23 @@ def skin_piece(body, name, regions, bind, reshape=None, weights=None, collection
     return o, P0, P1, info
 
 
-def skin_lip(piece, body, hidden, bind, name, rows=((3 * MM, 2 * MM), (6 * MM, 3 * MM)), collection=None, tol=2.5,
-             on=0.05 * MM):
-    """A lip tucked under the body's next region from a skin piece's open edge, so that a body drawn on the same piece
-    whose edge sits a little off (a skin twin: Tiefling Female's knee edge is 0.2-1.5 mm off Body Type 1's, Pop Princess
-    2026-12-03) shows skin through the gap instead of a hairline. On the body it was cut from, the lip lies inside that
+def skin_lip(piece, body, hidden, bind, name, inset=1.5 * MM, collection=None, tol=2.5, on=0.05 * MM):
+    """A lip folded under the body's next region from a skin piece's open edge, so that a body drawn on the same piece
+    whose edge sits a little off (a skin twin: Tiefling Female's knee edge is 0.2-1.3 mm off Body Type 1's, Pop Princess
+    2026-12-03) shows skin through the gap instead of a hairline. On the body it was cut from, the lip lies under that
     region and never shows.
 
     - piece: the skin piece (`skin_piece`); its open edges that lie on the visible body (within `on`) get the lip.
     - hidden: the hide codes the item masks (feet 150.5, shins 36, knees 15, thighs 185); the visible body is the rest.
-    - rows: (how far along the visible body from the edge, how deep under its surface) per row of the lip, beyond the
-      edge itself; the edge row is the piece's own places and weights, so the two meet in every pose.
-    - Each further row is the visible body's nearest point to the edge moved away from the piece, pushed in along the
-      body's normal there; its weights, normal and UVs are the body's there (UVs per face from one body triangle, so a
-      UV seam never crosses a face). bind(obj, W) writes the weights (n, len(body.vertex_groups)) as for skin_piece.
-    - COLOR_0 black, as the piece's.
+    - The lip is the visible body's own first ring of triangles along that edge: its vertices on the edge stay, the
+      others move `inset` in along the body's stored normal. Every vertex keeps its body vertex's weights, UVs (per
+      corner) and normal, so it deforms as that vertex does and stays under the ring in every pose. Points placed between
+      the body's vertices don't: linear blend skinning moves them off the triangle above them, and a first lip built so
+      surfaced through the thigh in the walk (2026-12-03).
+    - bind(obj, W) writes the weights (n, len(body.vertex_groups)) as for skin_piece. COLOR_0 black, as the piece's.
 
-    Returns (object, info): info has the loops, the vertices and triangles, and each row's depth under the body."""
+    Returns (object, info): info has the edge places, vertices and triangles, the ring's height (mm), and `inner`, the
+    lip's vertex indices that were moved in, with `under`, their body vertex indices."""
     old = bpy.data.objects.get(name)
     if old is not None:
         bpy.data.objects.remove(old, do_unlink=True)
@@ -1334,104 +1334,48 @@ def skin_lip(piece, body, hidden, bind, name, rows=((3 * MM, 2 * MM), (6 * MM, 3
         for g in v.groups:
             BW[v.index, g.group] = g.weight
     BW /= np.maximum(BW.sum(1, keepdims=True), 1e-9)
-    uv = bme.uv_layers.active.data
     rot = np.array(bw.to_3x3())
+    bids = {}
+    bweld = np.array([bids.setdefault(tuple(np.round(p, 5)), len(bids)) for p in BV])
+    stored = np.zeros((len(bids), 3))
+    for li, lo in enumerate(bme.loops):
+        stored[bweld[lo.vertex_index]] += rot @ np.array(bme.corner_normals[li].vector)
+    stored /= np.linalg.norm(stored, axis=1, keepdims=True)
     vis = [t for t in bme.loop_triangles if not any(all(abs(codes[i] - c) <= tol for i in t.vertices) for c in hidden)]
-    VT = np.array([t.vertices[:] for t in vis])
-    VUV = np.array([[tuple(uv[li].uv) for li in t.loops] for t in vis])
-    VN = np.array([[tuple(bme.corner_normals[li].vector) for li in t.loops] for t in vis]) @ rot.T
-    tree = BVHTree.FromPolygons([Vector(p) for p in BV], [tuple(t) for t in VT], all_triangles=True)
-
-    def bary(k, p):
-        a, b, c = BV[VT[k]]
-        v0, v1, v2 = b - a, c - a, p - a
-        d00, d01, d11, d20, d21 = v0 @ v0, v0 @ v1, v1 @ v1, v2 @ v0, v2 @ v1
-        den = d00 * d11 - d01 * d01
-        y = (d11 * d20 - d01 * d21) / den
-        z = (d00 * d21 - d01 * d20) / den
-        return np.array([1 - y - z, y, z])
-
-    def at(p):
-        q, _, k, d = tree.find_nearest(Vector(p))
-        q = np.array(q)
-        w = bary(k, q)
-        n = w @ VN[k]
-        return q, k, w, n / np.linalg.norm(n), d
-
-    # the piece's open edge on the visible body, as loops of welded places
+    # the piece's open edge on the visible body, as welded places
     pme = piece.data
     pme.calc_loop_triangles()
     P = np.array([tuple(piece.matrix_world @ v.co) for v in pme.vertices])
-    ids = {}
-    weld = np.array([ids.setdefault(tuple(np.round(p, 5)), len(ids)) for p in P])
-    rep = {}
-    for i, w in enumerate(weld):
-        rep.setdefault(int(w), i)
+    pids = {}
+    pweld = np.array([pids.setdefault(tuple(np.round(p, 5)), len(pids)) for p in P])
     count = {}
     for t in pme.loop_triangles:
-        a, b, c = (int(weld[i]) for i in t.vertices)
+        a, b, c = (int(pweld[i]) for i in t.vertices)
         for e in ((a, b), (b, c), (c, a)):
             k = (min(e), max(e))
             count[k] = count.get(k, 0) + 1
-    near = {w: at(P[i])[4] <= on for w, i in rep.items()}
-    adj = {}
-    for (a, b), c in count.items():
-        if c == 1 and near[a] and near[b]:
-            adj.setdefault(a, []).append(b)
-            adj.setdefault(b, []).append(a)
-    if any(len(v) != 2 for v in adj.values()):
-        raise RuntimeError(f"{piece.name}: the open edge on the visible body is not a set of closed loops")
-    inner = {}                                           # each edge place's neighbours inside the piece
-    for (a, b), c in count.items():
-        if c > 1:
-            for x, y in ((a, b), (b, a)):
-                if x in adj and y not in adj:
-                    inner.setdefault(x, []).append(y)
-    loops, seen = [], set()
-    for s in adj:
-        if s in seen:
-            continue
-        ring, prev, cur = [], None, s
-        while cur not in seen:
-            seen.add(cur)
-            ring.append(cur)
-            nxt = [x for x in adj[cur] if x != prev]
-            prev, cur = cur, nxt[0]
-        loops.append(ring)
-    pgroups = {g.index: g.name for g in piece.vertex_groups}
-    gi = {n: j for j, n in enumerate(groups)}
-    verts, W, N, rowsof = [], [], [], []
-    depth = [[] for _ in rows]
-    for ring in loops:
-        for w in ring:
-            i = rep[w]
-            p = P[i]
-            away = p - np.mean([P[rep[x]] for x in inner.get(w, [w])], axis=0)
-            _, _, _, n0, _ = at(p)
-            away -= (away @ n0) * n0
-            away /= max(np.linalg.norm(away), 1e-12)
-            wv = np.zeros(len(groups))
-            for g in pme.vertices[i].groups:
-                wv[gi[pgroups[g.group]]] = g.weight
-            verts.append(p), W.append(wv / max(wv.sum(), 1e-9)), N.append(n0), rowsof.append(0)
-            for r, (h, inset) in enumerate(rows):
-                q, k, b, n, _ = at(p + away * h)
-                verts.append(q - n * inset)
-                W.append(b @ BW[VT[k]]), N.append(n), rowsof.append(r + 1)
-                depth[r].append(float(-(verts[-1] - q) @ n))
-    R = len(rows) + 1
-    faces, start = [], 0
-    for ring in loops:
-        m = len(ring)
-        for j in range(m):
-            a, b = start + j * R, start + ((j + 1) % m) * R
-            for r in range(R - 1):
-                f = [a + r, b + r, b + r + 1, a + r + 1]
-                fn = np.cross(verts[f[1]] - verts[f[0]], verts[f[2]] - verts[f[0]])
-                if fn @ (N[f[0]] + N[f[2]]) < 0:
-                    f.reverse()
-                faces += [(f[0], f[1], f[2]), (f[0], f[2], f[3])]
-        start += m * R
+    open_places = {k for e, c in count.items() if c == 1 for k in e}
+    place_of = {w: tuple(np.round(P[i], 5)) for i, w in enumerate(pweld)}
+    edge = {place_of[w] for w in open_places} & set(bids)          # on a body vertex: the edge the piece shares
+    ring = [t for t in vis if any(tuple(np.round(BV[i], 5)) in edge for i in t.vertices)]
+    if not ring:
+        raise RuntimeError(f"{piece.name}: no open edge of it lies on the visible body")
+    uv = bme.uv_layers.active.data
+    verts, W, N, under, inner, faces, uvs, key = [], [], [], [], [], [], [], {}
+    for t in ring:
+        f = []
+        for i, li in zip(t.vertices, t.loops):
+            k = (int(bweld[i]), tuple(np.round(uv[li].uv, 5)))
+            if k not in key:
+                on_edge = tuple(np.round(BV[i], 5)) in edge
+                key[k] = len(verts)
+                verts.append(BV[i] if on_edge else BV[i] - stored[bweld[i]] * inset)
+                W.append(BW[i]), N.append(stored[bweld[i]]), under.append(i)
+                if not on_edge:
+                    inner.append(len(verts) - 1)
+            f.append(key[k])
+            uvs.append(tuple(uv[li].uv))
+        faces.append(tuple(f))
     me = bpy.data.meshes.new(name)
     me.from_pydata([tuple(map(float, v)) for v in verts], [], faces)
     o = bpy.data.objects.new(name, me)
@@ -1440,18 +1384,18 @@ def skin_lip(piece, body, hidden, bind, name, rows=((3 * MM, 2 * MM), (6 * MM, 3
     else:
         bpy.data.collections[collection].objects.link(o)
     layer = me.uv_layers.new(name="UVMap")
-    for poly in me.polygons:
-        c = np.mean([verts[v] for v in poly.vertices], axis=0)
-        _, k, _, _, _ = at(c)
-        for li in poly.loop_indices:
-            layer.data[li].uv = tuple(bary(k, np.array(verts[me.loops[li].vertex_index])) @ VUV[k])
+    for poly, corners in zip(me.polygons, [uvs[3 * j:3 * j + 3] for j in range(len(faces))]):
+        for li, c in zip(poly.loop_indices, corners):
+            layer.data[li].uv = c
     ca = me.color_attributes.new("Col", "BYTE_COLOR", "CORNER")
     ca.data.foreach_set("color", np.tile((0, 0, 0, 1), len(me.loops)).astype(np.float32))
     me.color_attributes.active_color = ca
     me.normals_split_custom_set_from_vertices([tuple(map(float, n)) for n in N])
     bind(o, np.array(W))
-    info = dict(loops=[len(r) for r in loops], vertices=len(verts), triangles=len(faces),
-                depth_mm=[[round(min(d) / MM, 2), round(max(d) / MM, 2)] for d in depth])
+    height = [float(np.max([abs(BV[i] - BV[j]) @ np.array([0, 0, 1]) for i in t.vertices for j in t.vertices])) for t in ring]
+    info = dict(edge_places=len(edge), vertices=len(verts), triangles=len(faces),
+                ring_height_mm=[round(min(height) / MM, 1), round(max(height) / MM, 1)], inner=inner,
+                under=[under[i] for i in inner])
     return o, info
 
 

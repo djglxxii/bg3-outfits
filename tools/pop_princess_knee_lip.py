@@ -2,17 +2,20 @@
 
 The user, on tieflings: "where the lower leg joins with the knee you can see a very thin line/gap separating the two".
 The shoes draw Sock Hop's leg piece (SH_Leg_Skin, cut from Body Type 1) on every HUM_F race; tieflings get it on their
-own skin (the builder's skin twin) but their knee edge is not Body Type 1's: 0.2-1.5 mm off it (median 0.5 mm, mostly
+own skin (the builder's skin twin), but their knee edge is not Body Type 1's: 0.2-1.5 mm off it (median 0.5 mm, mostly
 inward at the inner knee), so the piece's rim stands proud of her thigh. The Sock Hop dress hid the knee; the Pop
-Princess skirt doesn't. This adds PP_KneeLip (meshlib.skin_lip): from the piece's top edge, rows tucked under the thigh,
-so the gap shows skin. Exported with the leg piece (tools/export_pop_princess.py, "Skin").
+Princess skirt doesn't. This adds PP_KneeLip (meshlib.skin_lip): the thigh's first ring of triangles above the edge,
+folded in under it, so the gap shows skin. Exported with the leg piece (tools/export_pop_princess.py, "Skin").
 
-Reports, per lip row: depth under Body Type 1's drawn thigh at rest and the least over the game's loops; and on the
-tiefling body (reference/game/bodies/TIF_F, at rest): how far her knee edge is from the piece-and-lip surface, and the
-rows' depth under her thigh.
+Reports:
+- Body Type 1 over the game's loops: how deep each moved-in lip vertex stays under its own body vertex (along the
+  deformed normal; the least, and where), and new crossing pairs with the drawn body beside the leg piece's own (the
+  lip's include pairs that only touch along the thigh's ring, so its count is never 0: the depth is the measure);
+- Tiefling Female at rest (reference/game/bodies/TIF_F): how far her knee edge is from the piece alone and from the
+  piece with the lip.
 
   blender.cmd --background reference/game/workbench/pop-princess.blend --python-exit-code 1
-      --python tools/pop_princess_knee_lip.py -- [--save] [loops=run,sprint,...] [step=0.1]
+      --python tools/pop_princess_knee_lip.py -- [--save] [inset=1.5] [loops=run,sprint,...] [step=0.1]
 """
 import json
 import sys
@@ -34,6 +37,7 @@ import skinlib as sk  # noqa: E402
 ARGS = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
 opts = dict(a.split("=", 1) for a in ARGS if "=" in a and not a.startswith("--"))
 HIDDEN = (150.5, 36, 15)        # the shoes' masks: feet, shins, knees (art/material.json mask_slots)
+INSET = float(opts.get("inset", 1.5)) * ml.MM   # [mine]: past the tiefling's 1.3 mm
 LOOPS = dict(idle="IDLE_Still_Peace_01", walk="LOCO_Walk_F_Peace_01", run="LOCO_Run_F_Peace_01",
              sprint="LOCO_Sprint_F_Combat_01")
 DEFAULT_LOOPS = "idle,walk,run,sprint,sneak,sneak_walk,jump,landing,fall,pick_up,corpse,sit_ground"
@@ -46,11 +50,6 @@ GROUPS = [g.name for g in body.vertex_groups]
 
 def bind(o, W):
     W = np.array(W)
-    order = np.argsort(-W, axis=1)
-    for i in range(len(W)):
-        W[i, order[i, 4:]] = 0
-    W[W < .004] = 0
-    W /= W.sum(1, keepdims=True)
     for j, n in enumerate(GROUPS):
         sel = np.flatnonzero(W[:, j] > 0)
         if len(sel):
@@ -62,10 +61,9 @@ def bind(o, W):
     o.modifiers.new("Armature", "ARMATURE").object = rig
 
 
-lip, info = ml.skin_lip(piece, body, HIDDEN, bind, "PP_KneeLip", collection="PP_ShoesItem")
-print("OUT lip", info)
-ROWS = np.arange(info["vertices"]) % (len(info["depth_mm"]) + 1)
-
+lip, info = ml.skin_lip(piece, body, HIDDEN, bind, "PP_KneeLip", inset=INSET, collection="PP_ShoesItem")
+print("OUT lip", {k: v for k, v in info.items() if k not in ("inner", "under")}, "moved in:", len(info["inner"]))
+INNER, UNDER = np.array(info["inner"]), np.array(info["under"])
 BONES = [b.name for b in rig.data.bones]
 IX = {b: k for k, b in enumerate(BONES)}
 
@@ -85,22 +83,15 @@ def load(o):
     return dict(P=P, T=T, W=W)
 
 
-L, B = load(lip), load(body)
+def tree(P, T):
+    return BVHTree.FromPolygons([tuple(p) for p in P], [tuple(t) for t in T], all_triangles=True)
+
+
+L, B, PL = load(lip), load(body), load(piece)
+BN = np.array([tuple(v.normal) for v in body.data.vertices]) @ np.array(body.matrix_world.to_3x3()).T
 CODE = ml.body_region_codes(body, 150)
 hid = np.any([np.abs(CODE - c) <= 2.5 for c in HIDDEN], axis=0)
 BT = B["T"][~hid[B["T"]].all(1)]
-
-
-def depth(P, V, T, q):
-    """Signed depth of points q under the surface (V, T): + inside (against the face normal)."""
-    tr = BVHTree.FromPolygons([tuple(p) for p in V], [tuple(t) for t in T], all_triangles=True)
-    out = []
-    for x in q:
-        hit, n, k, d = tr.find_nearest(Vector(x))
-        out.append(d if (Vector(x) - hit).dot(n) < 0 else -d)
-    return np.array(out)
-
-
 for o in bpy.data.objects:
     for m in o.modifiers:
         m.show_viewport = False
@@ -112,46 +103,32 @@ for tag in opts.get("loops", DEFAULT_LOOPS).split(","):
     step = float(opts.get("step", 0.1)) * (5 if tag == "idle" else 1)
     for t in np.arange(0, an.length, step):
         POSES[f"{tag}-{t:.2f}"] = (an, float(t))
-PL = load(piece)
-
-
-def tree(P, T):
-    return BVHTree.FromPolygons([tuple(p) for p in P], [tuple(t) for t in T], all_triangles=True)
-
-
-DEEP = L["T"][(ROWS[L["T"]] > 0).all(1)]          # the lip's triangles with no corner on the piece's edge
-rows, cross, rest = {}, {}, {}
+under = dict(least=9.0, at=None, where_mm=None, rest=None)
+cross, rest = {}, {}
 for name, v in POSES.items():
     X = np.array([np.eye(4)] * len(BONES)) if v is None else sk.game_mats(anim_poses.world_deltas(skel, *v), BONES)
     Vl, Vb, Vp = sk.deform(L["P"], L["W"], X), sk.deform(B["P"], B["W"], X), sk.deform(PL["P"], PL["W"], X)
+    Nb = sk.deform_normals(BN[UNDER], B["W"][UNDER], X)
+    d = ((Vb[UNDER] - Vl[INNER]) * Nb).sum(1) / ml.MM
+    if name == "rest":
+        under["rest"] = [round(float(d.min()), 3), round(float(d.max()), 3)]
+    if d.min() < under["least"]:
+        under["least"], under["at"] = round(float(d.min()), 3), name
+        under["where_mm"] = [round(float(c) * 1000) for c in L["P"][INNER[int(np.argmin(d))]]]
     tb = tree(Vb, BT)
-    for key, tr in (("lip", tree(Vl, L["T"])), ("lip_off_the_edge", tree(Vl, DEEP)), ("leg_piece", tree(Vp, PL["T"]))):
+    for key, tr in (("lip", tree(Vl, L["T"])), ("leg_piece", tree(Vp, PL["T"]))):
         f = set(tr.overlap(tb))
         if name == "rest":
             rest[key] = f
             continue
         f -= rest[key]
-        c = cross.setdefault(key, dict(poses=0, most=0, at=None, loops=set()))
+        c = cross.setdefault(key, dict(poses=0, most=0, at=None))
         if f:
             c["poses"] += 1
-            c["loops"].add(name.split("-")[0])
             if len(f) > c["most"]:
                 c["most"], c["at"] = len(f), name
-            if key != "leg_piece":
-                src = L["T"] if key == "lip" else DEEP
-                for i, _ in f:
-                    q = L["P"][src[i]].mean(0)
-                    cell = ("front" if q[1] < -0.04 else "back" if q[1] > 0.0 else "side")
-                    c.setdefault("where", {})
-                    c["where"][cell] = c["where"].get(cell, 0) + 1
-    if name == "rest":
-        d = depth(None, Vb, BT, Vl)
-        for r in range(1, len(info["depth_mm"]) + 1):
-            rows[r] = [round(float(d[ROWS == r].min()) * 1000, 2), round(float(d[ROWS == r].max()) * 1000, 2)]
-for c in cross.values():
-    c["loops"] = sorted(c["loops"])
+print("OUT Body Type 1: moved-in lip vertices under their body vertex (mm):", under)
 print("OUT new crossings with the drawn body over", len(POSES) - 1, "poses:", cross)
-print("OUT Body Type 1 at rest, rows under the drawn thigh (mm):", rows)
 
 # the tiefling body at rest
 before = set(bpy.data.objects)
@@ -163,8 +140,6 @@ TV = np.array([tuple(tif.matrix_world @ v.co) for v in tme.vertices])
 TT = np.array([t.vertices[:] for t in tme.loop_triangles])
 tcode = ml.body_region_codes(tif, 150)
 thid = np.any([np.abs(tcode - c) <= 2.5 for c in HIDDEN], axis=0)
-TB = TT[~thid[TT].all(1)]
-count = {}
 ids = {}
 weld = np.array([ids.setdefault(tuple(np.round(p, 5)), len(ids)) for p in TV])
 side = {}
@@ -172,33 +147,74 @@ for t in TT:
     h = bool(thid[t].all())
     for a, b in ((t[0], t[1]), (t[1], t[2]), (t[2], t[0])):
         side.setdefault((min(weld[a], weld[b]), max(weld[a], weld[b])), set()).add(h)
-edge = sorted({int(i) for k, s in side.items() if s == {True, False} for i in k})
 first = {}
 for i, w in enumerate(weld):
     first.setdefault(int(w), i)
-EV = np.array([TV[first[w]] for w in edge])
+EV = np.array([TV[first[w]] for w in sorted({int(i) for k, s in side.items() if s == {True, False} for i in k})])
 EV = EV[(EV[:, 2] > 0.25) & (EV[:, 2] < 0.6)]
-pl = PL
-surf = BVHTree.FromPolygons([tuple(p) for p in np.vstack([pl["P"], L["P"]])],
-                            [tuple(t) for t in np.vstack([pl["T"], L["T"] + len(pl["P"])])], all_triangles=True)
-gap = np.array([surf.find_nearest(Vector(p))[3] for p in EV]) * 1000
-bare = BVHTree.FromPolygons([tuple(p) for p in pl["P"]], [tuple(t) for t in pl["T"]], all_triangles=True)
-gap0 = np.array([bare.find_nearest(Vector(p))[3] for p in EV]) * 1000
-td = depth(None, TV, TB, L["P"])
-tif_rows = {r: [round(float(td[ROWS == r].min()) * 1000, 2), round(float(td[ROWS == r].max()) * 1000, 2)]
-            for r in range(1, len(info["depth_mm"]) + 1)}
-tif_report = dict(edge_places=len(EV), to_piece_only_mm=[round(float(np.median(gap0)), 2), round(float(gap0.max()), 2)],
+both = tree(np.vstack([PL["P"], L["P"]]), np.vstack([PL["T"], L["T"] + len(PL["P"])]))
+alone = tree(PL["P"], PL["T"])
+gap = np.array([both.find_nearest(Vector(p))[3] for p in EV]) / ml.MM
+gap0 = np.array([alone.find_nearest(Vector(p))[3] for p in EV]) / ml.MM
+TB = TT[~thid[TT].all(1)]
+
+
+def see_through(meshes, rays=200):
+    """Rays at her knee edge from outside (within 75 degrees of the leg's outward direction), back faces culled as the
+    game culls them: the count whose first front face is not within 3 mm of the aimed point, i.e. that pass through the
+    seam."""
+    V = np.vstack([m[0] for m in meshes])
+    T, off = [], 0
+    for P, Tm in meshes:
+        T.append(Tm + off)
+        off += len(P)
+    T = np.vstack(T)
+    tr = tree(V, T)
+    rng = np.random.default_rng(1)
+    centre = {s: EV[EV[:, 0] * s > 0].mean(0) for s in (1, -1)}
+    through = total = 0
+    for p in EV:
+        out = p - centre[np.sign(p[0])]
+        out[2] = 0
+        out /= np.linalg.norm(out)
+        for _ in range(rays // 10):
+            d = rng.normal(size=3)
+            d /= np.linalg.norm(d)
+            if d @ out < np.cos(np.radians(75)):
+                d = d - 2 * min(0.0, d @ out) * out
+                if d @ out < np.cos(np.radians(75)):
+                    continue
+            for aim in (p, p + rng.uniform(-1.5, 1.5, 3) * ml.MM):
+                total += 1
+                o, ray = Vector(aim + d * 0.2), Vector(-d)
+                for _ in range(8):
+                    hit, n, k, dist = tr.ray_cast(o, ray)
+                    if hit is None:
+                        through += 1
+                        break
+                    if n.dot(ray) < 0:              # a front face: what she shows there
+                        through += int((np.array(hit) - aim) @ (np.array(hit) - aim) > (3 * ml.MM) ** 2)
+                        break
+                    o = hit + ray * 1e-6             # a back face: culled, the ray goes on
+    return through, total
+
+
+tb_alone = see_through([(TV, TB), (PL["P"], PL["T"])])
+tb_both = see_through([(TV, TB), (PL["P"], PL["T"]), (L["P"], L["T"])])
+hb_alone = see_through([(B["P"], BT), (PL["P"], PL["T"])])
+tif_report = dict(edge_places=len(EV), to_piece_alone_mm=[round(float(np.median(gap0)), 2), round(float(gap0.max()), 2)],
                   to_piece_and_lip_mm=[round(float(np.median(gap)), 2), round(float(gap.max()), 2)],
-                  rows_depth_under_her_thigh_mm=tif_rows)
-print("OUT Tiefling Female at rest:", tif_report)
-bpy.data.objects.remove(tif, do_unlink=True)
+                  rays_through_seam=dict(tiefling_piece_alone=tb_alone, tiefling_with_lip=tb_both,
+                                         body_type_1_piece_alone=hb_alone))
+print("OUT Tiefling Female at rest, her knee edge:", tif_report)
 for o in [o for o in bpy.data.objects if o not in before]:
     bpy.data.objects.remove(o, do_unlink=True)
 for o in bpy.data.objects:
     for m in o.modifiers:
         m.show_viewport = True
-REPORT.write_text(json.dumps(dict(lip=info, body_type_1_rest_depth_mm=rows, new_crossings=cross, tiefling=tif_report, poses=len(POSES) - 1), indent=1) + "\n",
-                  encoding="utf-8", newline="\n")
+REPORT.write_text(json.dumps(dict(lip={k: v for k, v in info.items() if k not in ("inner", "under")}, inset_mm=INSET / ml.MM,
+                                  body_type_1_under=under, new_crossings=cross, tiefling=tif_report,
+                                  poses=len(POSES) - 1), indent=1) + "\n", encoding="utf-8", newline="\n")
 print("OUT wrote", REPORT.relative_to(ROOT))
 if "--save" in ARGS:
     bpy.ops.wm.save_mainfile()

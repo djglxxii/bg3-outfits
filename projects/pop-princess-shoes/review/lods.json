@@ -22,17 +22,17 @@
  },
  "close_up": {
   "HUM_F_ARM_PopPrincessShoes_Body": 51580,
-  "HUM_F_ARM_PopPrincessShoes_Skin": 2604,
+  "HUM_F_ARM_PopPrincessShoes_Skin": 2656,
   "HUM_F_ARM_PopPrincessShoes_Warmer": 35640
  },
  "seen": {
   "HUM_F_ARM_PopPrincessShoes_Body": 20996,
-  "HUM_F_ARM_PopPrincessShoes_Skin": 2604,
+  "HUM_F_ARM_PopPrincessShoes_Skin": 2656,
   "HUM_F_ARM_PopPrincessShoes_Warmer": 20809
  },
  "kept": {
   "HUM_F_ARM_PopPrincessShoes_Body": 30512,
-  "HUM_F_ARM_PopPrincessShoes_Skin": 2604,
+  "HUM_F_ARM_PopPrincessShoes_Skin": 2656,
   "HUM_F_ARM_PopPrincessShoes_Warmer": 23939
  },
  "levels": [
@@ -75,8 +75,8 @@
      "bones": 4
     },
     "HUM_F_ARM_PopPrincessShoes_Skin": {
-     "triangles": 2604,
-     "vertices": 1436,
+     "triangles": 2656,
+     "vertices": 1592,
      "surface_mm": [
       0.0,
       0.0,
@@ -106,7 +106,7 @@
       ]
      },
      "pixels_99": 0.0,
-     "bones": 4
+     "bones": 6
     },
     "HUM_F_ARM_PopPrincessShoes_Warmer": {
      "triangles": 16862,
@@ -143,7 +143,7 @@
      "bones": 4
     }
    },
-   "triangles": 25358,
+   "triangles": 25410,
    "come_through": {
     "rest": 29,
     "walk-a": 29,
@@ -152,18 +152,18 @@
     "sprint-b": 29
    },
    "skin_crossings": {
-    "rest": 3,
-    "walk-a": 2,
-    "walk-b": 3,
-    "sprint-a": 259,
-    "sprint-b": 228
+    "rest": 33,
+    "walk-a": 30,
+    "walk-b": 33,
+    "sprint-a": 306,
+    "sprint-b": 275
    },
    "skin_crossings_close_up_mesh": {
-    "rest": 3,
-    "walk-a": 2,
-    "walk-b": 3,
-    "sprint-a": 382,
-    "sprint-b": 330
+    "rest": 33,
+    "walk-a": 30,
+    "walk-b": 33,
+    "sprint-a": 429,
+    "sprint-b": 377
    }
   },
   {
@@ -205,8 +205,8 @@
      "bones": 4
     },
     "HUM_F_ARM_PopPrincessShoes_Skin": {
-     "triangles": 2604,
-     "vertices": 1436,
+     "triangles": 2656,
+     "vertices": 1592,
      "surface_mm": [
       0.0,
       0.0,
@@ -236,7 +236,7 @@
       ]
      },
      "pixels_99": 0.0,
-     "bones": 4
+     "bones": 6
     },
     "HUM_F_ARM_PopPrincessShoes_Warmer": {
      "triangles": 10319,
@@ -273,7 +273,7 @@
      "bones": 4
     }
    },
-   "triangles": 16783,
+   "triangles": 16835,
    "come_through": {
     "rest": 29,
     "walk-a": 29,
@@ -282,18 +282,18 @@
     "sprint-b": 29
    },
    "skin_crossings": {
-    "rest": 3,
-    "walk-a": 2,
-    "walk-b": 3,
-    "sprint-a": 179,
-    "sprint-b": 166
+    "rest": 33,
+    "walk-a": 30,
+    "walk-b": 33,
+    "sprint-a": 226,
+    "sprint-b": 213
    },
    "skin_crossings_close_up_mesh": {
-    "rest": 3,
-    "walk-a": 2,
-    "walk-b": 3,
-    "sprint-a": 382,
-    "sprint-b": 330
+    "rest": 33,
+    "walk-a": 30,
+    "walk-b": 33,
+    "sprint-a": 429,
+    "sprint-b": 377
    }
   },
   {
@@ -335,8 +335,8 @@
      "bones": 4
     },
     "HUM_F_ARM_PopPrincessShoes_Skin": {
-     "triangles": 2604,
-     "vertices": 1436,
+     "triangles": 2656,
+     "vertices": 1592,
      "surface_mm": [
       0.0,
       0.0,
@@ -366,7 +366,7 @@
       ]
      },
      "pixels_99": 0.0,
-     "bones": 4
+     "bones": 6
     },
     "HUM_F_ARM_PopPrincessShoes_Warmer": {
      "triangles": 6596,
@@ -403,7 +403,7 @@
      "bones": 4
     }
    },
-   "triangles": 12176,
+   "triangles": 12228,
    "come_through": {
     "rest": 29,
     "walk-a": 29,
@@ -412,27 +412,27 @@
     "sprint-b": 29
    },
    "skin_crossings": {
-    "rest": 3,
-    "walk-a": 2,
-    "walk-b": 3,
-    "sprint-a": 164,
-    "sprint-b": 145
+    "rest": 33,
+    "walk-a": 30,
+    "walk-b": 33,
+    "sprint-a": 211,
+    "sprint-b": 192
    },
    "skin_crossings_close_up_mesh": {
-    "rest": 3,
-    "walk-a": 2,
-    "walk-b": 3,
-    "sprint-a": 382,
-    "sprint-b": 330
+    "rest": 33,
+    "walk-a": 30,
+    "walk-b": 33,
+    "sprint-a": 429,
+    "sprint-b": 377
    }
   }
  ],
  "skin_crossings_close_up": {
-  "rest": 0,
-  "walk-a": 0,
-  "walk-b": 0,
-  "sprint-a": 375,
-  "sprint-b": 325
+  "rest": 30,
+  "walk-a": 28,
+  "walk-b": 30,
+  "sprint-a": 424,
+  "sprint-b": 375
  },
  "patch_spots": {
   "rest": 1745,

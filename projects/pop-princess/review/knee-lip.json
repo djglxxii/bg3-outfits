@@ -1,96 +1,63 @@
 {
  "lip": {
-  "loops": [
-   13,
-   13
-  ],
-  "vertices": 78,
-  "triangles": 104,
-  "depth_mm": [
-   [
-    2.0,
-    2.0
-   ],
-   [
-    3.0,
-    3.0
-   ]
+  "edge_places": 26,
+  "vertices": 56,
+  "triangles": 52,
+  "ring_height_mm": [
+   18.7,
+   33.5
   ]
  },
- "body_type_1_rest_depth_mm": {
-  "1": [
-   1.69,
-   2.0
+ "inset_mm": 1.5,
+ "body_type_1_under": {
+  "least": 0.802,
+  "at": "corpse-3.80",
+  "where_mm": [
+   -92,
+   34,
+   542
   ],
-  "2": [
-   2.54,
-   3.0
+  "rest": [
+   1.5,
+   1.5
   ]
  },
  "new_crossings": {
   "lip": {
-   "poses": 88,
-   "most": 50,
-   "at": "sneak-1.00",
-   "loops": [
-    "idle",
-    "run",
-    "sneak",
-    "walk"
-   ],
-   "where": {
-    "front": 512,
-    "side": 1963,
-    "back": 571
-   }
-  },
-  "lip_off_the_edge": {
-   "poses": 68,
-   "most": 19,
-   "at": "run-1.00",
-   "loops": [
-    "run",
-    "sneak",
-    "walk"
-   ],
-   "where": {
-    "front": 132,
-    "side": 671,
-    "back": 265
-   }
+   "poses": 272,
+   "most": 129,
+   "at": "corpse-6.00"
   },
   "leg_piece": {
-   "poses": 73,
-   "most": 267,
-   "at": "sneak-3.60",
-   "loops": [
-    "idle",
-    "run",
-    "sneak",
-    "walk"
-   ]
+   "poses": 241,
+   "most": 393,
+   "at": "sit_ground-3.40"
   }
  },
  "tiefling": {
   "edge_places": 26,
-  "to_piece_only_mm": [
+  "to_piece_alone_mm": [
    0.24,
    1.13
   ],
   "to_piece_and_lip_mm": [
-   0.21,
-   0.88
+   0.17,
+   1.11
   ],
-  "rows_depth_under_her_thigh_mm": {
-   "1": [
-    0.64,
-    2.38
+  "rays_through_seam": {
+   "tiefling_piece_alone": [
+    186,
+    746
    ],
-   "2": [
-    1.69,
-    3.32
+   "tiefling_with_lip": [
+    115,
+    746
+   ],
+   "body_type_1_piece_alone": [
+    113,
+    746
    ]
   }
  },
- "poses": 88
+ "poses": 272
 }

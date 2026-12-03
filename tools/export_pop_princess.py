@@ -34,7 +34,7 @@ ITEMS = {
                 [("Top_2S", ["PP_TeeCovered"]), ("Skirt", ["PP_SkirtCovered"]), ("Briefs_2S", ["PP_BriefsCovered"])], ({}, {})),
     "shoes": ("pop-princess-shoes", ("PP_ShoesItem",),
               [("Body", ["SH_ShoeUpper", "SH_ShoeSole", "SH_ShoeStrap", "SH_ShoeBuckle", "SH_Sock"]),
-               ("Skin", ["SH_Leg_Skin"]), ("Warmer", ["PP_Warmer"])], ({}, {})),
+               ("Skin", ["SH_Leg_Skin", "PP_KneeLip"]), ("Warmer", ["PP_Warmer"])], ({}, {})),
 }
 if ONLY not in (None, *ITEMS):
     raise SystemExit(f"--item {ONLY}: items: {', '.join(ITEMS)}")

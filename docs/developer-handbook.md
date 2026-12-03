@@ -57,6 +57,20 @@ links to them:
 
 ## Entries
 
+### 2026-12-03 · Other bodies · A skin piece's edge on a twin body: tuck a lip under the next region (Pop Princess 1.0.0.15)
+The user, on tieflings in the Pop Princess shoes: "where the lower leg joins with the knee you can see a very thin
+line/gap separating the two". The skin twin was in the build (tiefling skin material); the line is geometry. The leg piece
+is cut from Body Type 1 and meets its thigh exactly (0.0 mm); Tiefling Female's knee edge is 0.2-1.3 mm off it (median
+0.5 mm; up to 1.28 mm inward at the inner knee, 0.88 mm higher at the front), so the piece's rim stands proud of her
+thigh. Sock Hop has the same piece, but its skirt hides the knee. Fix: `meshlib.skin_lip`, the thigh's own first ring of
+triangles above the edge, its far vertices 1.5 mm in [mine], each on its body vertex's weights, UVs and normal
+(`tools/pop_princess_knee_lip.py`, `review/knee-lip.json`). It stays 0.8-1.5 mm under the thigh over 272 frames of the
+game's loops. Rays at her edge, back faces culled: 186 of 746 pass through the seam with the piece alone, 115 with the
+lip, level with Body Type 1's 113 (no gap there; the rest is grazing angles). Dead end first: a lip with rows placed
+between the body's vertices (body weights interpolated) surfaced through the thigh in the walk, because linear blend
+skinning moves such a point off the triangle above it. Build anything that must stay under a surface from that
+surface's own vertices.
+
 ### 2026-12-03 · Textures · Scripted wear on a kept uniform: shade only, and it has to be stronger than it looks offline (Dragon Officer 1.0.0.16)
 
 The user asked why the uniform carried no wear; we had forked Mosh Pit's texture script without its wear paintings. They
@@ -108,6 +122,36 @@ cloth. There was also a faint line where the views' painted crop hem band had be
 on the crop tee's own area, and both layers fade out within 10-25 mm of the crop's hem. Lesson: generated wrinkles
 belong where cloth is slack. On cloth stretched over a bridge they read as ribs.
 `review/modest-tee-ribs-before-after.png`; 1.0.0.14.
+Then (1.0.0.14) "an arc-shaped wrinkle" below the crew neck, "it doesn't look natural": the views' scoop neckband of the
+crop tee, read as a fold where this tee has plain cloth. The folds and the crinkle now also fade within 10-25 mm of the
+crop's neckband (`CROP_NECK`), as at its hem. Lesson for any garment textured from another garment's views: fade at
+every edge the views' garment has and this one doesn't, not only the one you noticed.
+`review/modest-tee-arc-before-after.png`; 1.0.0.15.
+Then (1.0.0.15), on both tees: the side below the armpit "looks like clothing that has been crumpled"; the wrinkles right
+under the armpit "are fine and look natural". The crinkle again (off: smooth; views' folds off: unchanged), since the
+views never show the side. It now fades out 15-28 mm from the armhole on the body panels [mine], sleeves untouched
+(`CRINKLE_SIDE`). So invented wrinkles belong only at the slack places where cloth really gathers (armpit, elbow,
+waist), never as a blanket over all the unseen area. `review/tee-side-crinkle-before-after.png` (as built, crinkle off,
+fixed); 1.0.0.16.
+Then (1.0.0.16) "a dark dimple or splotch" beside the nipple, toward the arm. From the views: their relief had a -0.36 mm
+trough there (-0.53 mm as composed), 58 mm out from the body's bust point and 42 mm from where the views paint the
+nipple, so the nipple fade (14-30 mm) missed it; another trough where the views stop seeing the cloth. The generated
+crinkle had blurred them before 1.0.0.16. Now the views' folds taper over their last 6 mm of coverage (`VIEW_EDGE`), and
+within 65 mm of the bust point (faded by 90) their troughs are kept at a quarter, ridges whole (`BUST_TROUGHS`): cloth
+stretched over the bust doesn't dent. The report's `outer_bust_deepest_cells` lists the deepest 6 mm cells outward of the
+bust; the spot went from -0.53 to under -0.17. Each layer removed exposes what it was hiding: check the neighbours'
+relief after taking one away. `review/tee-bust-dimple-before-after.png`; 1.0.0.17.
+On 1.0.0.17 the user still saw a faint splotch there and asked to compare the Y2K tee. The exported meshes match there
+(positions 0.0 mm, stored normals within 0.003 degrees), as do the shaders. In the Modest Tee's maps the tone varies
+under 0.6%, roughness and the dye mask are flat, and the normal map's 10 mm cell tilts are at the Y2K tee's level (max
+0.041-0.064 against 0.047-0.056). Fading the views' folds out entirely there changed little, so it was not shipped.
+The user then compared in game: "Its not there on the Y2K tee", and suspected the under-arm painting. Between 1.0.0.15 and
+1.0.0.17 the normal map changed most in exactly that band (x 105-135 mm, z 1365-1405), where the generated crinkle had
+reached. At the user's word ("revert everything back to before we started messing with the side wrinkles") 1.0.0.18
+has 1.0.0.15's maps byte for byte (arc fix kept); the three changes sit behind `--side=edge,troughs,crinkle`. Lesson:
+after two rounds of fixes on the same patch, compare with a garment that passed in game before a third; the user's
+"these should be identical" pointed at the right test. Outcome: the user left the side as 1.0.0.18 has it ("leave it alone. It's fine";
+not visible "unless someone zooms in").
 
 ### 2026-12-03 · Textures · Dyes on our outfits: lighter than on vanilla, and full-colour art takes the dye's tint; a lock to test (Pop Princess)
 

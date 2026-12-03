@@ -61,6 +61,8 @@ UV_REPORT = REVIEW / ("stage5-covered-tee-uv.json" if COVERED else "stage5-cloth
 CACHE = ROOT / ("reference/game/workbench/build-pop-princess-covered-tex" if COVERED else
                 "reference/game/workbench/build-pop-princess-clothes-tex")
 CROP_HEM = (10.0, 25.0)    # mm from the crop tee's turned hem: neither the views' folds nor the crinkle within the first [mine]
+CROP_NECK = (10.0, 25.0)   # mm from the crop tee's scoop neckband, the same (the user, 2026-12-03: an arc across the Modest
+                           # Tee's chest, "it doesn't look natural": the views' band edge read as a fold) [mine]
 FROM_VIEWS = (6.0, 15.0)   # mm off the crop tee: the views' folds in full within the first, none past the second [mine]
 WORKBENCH = Path(bpy.data.filepath)
 OUT = Path(OPTS["out"]).resolve() if "out" in OPTS else None
@@ -253,9 +255,14 @@ def bake():
         hd = np.full(n, 1e3, np.float32)
         hd[ti] = np.array([(Vector(c * 0.002) - ht.find_nearest(Vector(c * 0.002))[0]).length
                            for c in cells.astype(float)])[inv.ravel()] * 1000
+        band_tris = cm["tl"][np.isin(cm["region"][cm["tp"]], (R["band"], R["band_in"]))]   # its scoop neckband
+        bt = BVHTree.FromPolygons([tuple(v) for v in cm["co"]], cm["lv"][band_tris].tolist())
+        nd = np.full(n, 1e3, np.float32)
+        nd[ti] = np.array([(Vector(c * 0.002) - bt.find_nearest(Vector(c * 0.002))[0]).length
+                           for c in cells.astype(float)])[inv.ravel()] * 1000
         front = cm["co"][np.unique(cm["lv"][cm["tl"][cm["region"][cm["tp"]] == R["front"]]])]
         cl = front[(np.abs(front[:, 0]) < 0.015) & (front[:, 1] > 0)]
-        extra = dict(crop_d=cd, crop_hem_d=hd, crop_bottom_z=float(cl[:, 2].min()), crop_cl=cl.astype(np.float32))
+        extra = dict(crop_d=cd, crop_hem_d=hd, crop_neck_d=nd, crop_bottom_z=float(cl[:, 2].min()), crop_cl=cl.astype(np.float32))
         log(f"crop tee: centre line from z {extra['crop_bottom_z'] * 1000:.1f} mm; tee texels within "
             f"{FROM_VIEWS[0]} mm of it {(cd[piece == TOP] < FROM_VIEWS[0]).mean() * 100:.0f}%")
     ao = tl.bake_ao(ms, AO_SIZE, AO_DISTANCE, AO_SAMPLES, "PP_ClothesTexBake")
@@ -314,6 +321,19 @@ KNIT = dict(wale=1.6, row=1.28, tilt=float(OPTS.get("knit-tilt", 5.0)), tone=0.0
 FOLDS = dict(gain=float(OPTS.get("folds", 1.4)), least=float(OPTS.get("fold-min", 1.6)), lift=0.03, sink=0.10, at=0.8)
 # gain 1.4: the folds' p1-p99 about +-0.55 mm, the Y2K tee's (passed in game); at its 0.8 they didn't read in a render
 NIPPLE = (14.0, 30.0)    # mm round each bump the views paint through the jersey (found as the relief's peaks); "no nipple"
+# SIDE_WORK: the three changes of 1.0.0.16-17 below. The user, 2026-12-03, on 1.0.0.17: a faint splotch beside the
+# nipple remained, absent on the Y2K tee (the same mesh there); "revert everything back to before we started messing with
+# the side wrinkles". So none by default: --side=edge,troughs,crinkle turns them on one by one.
+SIDE_WORK = set(filter(None, OPTS.get("side", "").split(",")))
+VIEW_EDGE = (6.0, 0.55, 0.97)  # the views' folds taper where the views stop seeing the cloth: their coverage blurred over
+                                # 6 mm, faded between 0.55 and 0.97 (the user, 2026-12-03, on 1.0.0.16: "a dark dimple or
+                                # splotch" outward of each nipple; the relief ended there in a -0.4 mm trough) [mine]
+BUST_TROUGHS = (65.0, 90.0, 0.25)   # mm from the body's bust point (full within, faded by the second): the views' troughs kept at 0.25 (cloth stretched
+                                    # over the bust doesn't dent; a -0.28 mm trough 58 mm out from it read in game as "a dark
+                                    # dimple or splotch", the user, 2026-12-03, on 1.0.0.16); ridges stay [mine]
+CRINKLE_SIDE = (15.0, 28.0)   # mm from the armhole: on the body panels the crinkle fades out between (the user, 2026-12-03,
+                              # on 1.0.0.15: the side below the armpit "looks like clothing that has been crumpled"; the
+                              # wrinkles right under the armpit "are fine and look natural") [mine]
 CRINKLE = dict(amp=0.16, along=26.0, across=8.0, drape=0.30, drape_along=120.0, drape_across=45.0)
 SEAM = dict(groove_w=0.5, groove_d=0.17, groove_tone=0.07, ridge_h=0.13, ridge_at=3.0, ridge_w=2.0, pucker=0.07, pucker_mm=7.0, pucker_out=7.0)
 ARMHOLE = dict(height=0.30, half=1.9, groove_d=0.06, groove_at=2.4, groove_w=0.5, tone=0.02, lift=0.03)
@@ -395,8 +415,15 @@ def compose(d):
         m_ = 1 - tl.smoothstep(*FROM_VIEWS, d["crop_d"]).astype(np.float32)
         on_crop = m_.copy()                                         # the crop tee's own area: the crinkle stays there
         m_ *= tl.smoothstep(*CROP_HEM, d["crop_hem_d"]).astype(np.float32)   # the views' hem band read as a fold line
+        m_ *= tl.smoothstep(*CROP_NECK, d["crop_neck_d"]).astype(np.float32)  # and their neckband as an arc
         fold, seen = fold * m_, seen * m_
         rep["from_views"] = dict(mm=FROM_VIEWS, tee_share=round(float(m_[top].mean()), 3))
+    if "edge" in SIDE_WORK:
+        fold = fold * tl.smoothstep(VIEW_EDGE[1], VIEW_EDGE[2], blur_texels(seen.astype(np.float32), idx, VIEW_EDGE[0] * tpm_top / 1000))
+    if "troughs" in SIDE_WORK:
+        cup = 1 - tl.smoothstep(BUST_TROUGHS[0], BUST_TROUGHS[1],
+                                np.min([np.linalg.norm(Pm - a_ * 1000, axis=1) for a_ in d["apex"]], axis=0)).astype(np.float32)
+        fold = np.where(fold < 0, fold * (1 - (1 - BUST_TROUGHS[2]) * cup), fold).astype(np.float32)
     if FOLDS["least"] > 0:                                          # the views' own picture noise: no fold is that narrow
         fold = blur_texels(fold.astype(np.float32), idx, FOLDS["least"] * tpm_top / 1000)
     bumps = []                                                      # the views' painted nipples: the relief's peak each side
@@ -415,6 +442,14 @@ def compose(d):
     quiet *= tl.smoothstep(*NIPPLE, nip)
     sel = np.flatnonzero(shell)
     f = (FOLDS["gain"] * fold[sel] * quiet[sel]).astype(np.float32)
+    ob = on("front")[sel] & (Pm[sel, 1] > 0) & (np.abs(Pm[sel, 0]) > 95) & (Pm[sel, 2] > 1340) & (Pm[sel, 2] < 1430)
+    if ob.any():                     # the deepest 6 mm cell of the folds outward of the bust (the dimple of 1.0.0.16)
+        key_ = np.floor(Pm[sel][ob][:, [0, 2]] / 6).astype(np.int64)
+        _, inv_ = np.unique(key_, axis=0, return_inverse=True)
+        means = np.bincount(inv_.ravel(), f[ob]) / np.bincount(inv_.ravel())
+        rep["outer_bust_deepest_cell_mm"] = round(float(means.min()), 3)
+        cell_at = np.unique(key_, axis=0)
+        rep["outer_bust_deepest_cells"] = [[round(float(means[j]), 3), (cell_at[j] * 6 + 3).tolist()] for j in np.argsort(means)[:8]]
     if add("folds", sel, f):
         q = f / (FOLDS["at"] * max(FOLDS["gain"], 1e-6))
         if "tone" not in OFF:
@@ -425,7 +460,9 @@ def compose(d):
     k = np.flatnonzero(shell & (unseen > 0.02))                                                  # the depth test) are abrupt
     g = unseen[k] * quiet[k]
     if COVERED:     # the user, 2026-12-03, on 1.0.0.13: the crinkle on the new cloth under the bust read as "rib-like marks"
-        g = g * on_crop[k] * tl.smoothstep(*CROP_HEM, d["crop_hem_d"][k])
+        g = g * on_crop[k] * tl.smoothstep(*CROP_HEM, d["crop_hem_d"][k]) * tl.smoothstep(*CROP_NECK, d["crop_neck_d"][k])
+    if "crinkle" in SIDE_WORK:
+        g = g * np.where(on("sleeve", "sleeve_in")[k], 1.0, 1 - tl.smoothstep(*CRINKLE_SIDE, L["armhole"][0][k]))
     cr = tl.drape_wrinkles(Pm[k], c["amp"], c["along"], c["across"], 12.0, 60.0, 501) + tl.drape_wrinkles(Pm[k], c["drape"], c["drape_along"], c["drape_across"], 30.0, 150.0, 502)
     add("crinkle", k, (cr * g).astype(np.float32))
     rep["folds"] = dict(shown_share=round(float((seen[sel] > 0.5).mean()), 3), height_mm_p1_p99=[round(float(np.percentile(f, q_)), 2) for q_ in (1, 99)],
