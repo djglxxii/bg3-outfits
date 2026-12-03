@@ -37,6 +37,8 @@ Thumbnail plus a header banner of **1300 x 372 px**, art kept generic (`docs/win
 Nexus Mods"). Strip metadata from both.
 
 ## Traps
+- Nexus descriptions are BBCode, not Markdown (`##`, backticks and `**` show raw). Convert before pushing; a
+  Markdown page was found live on 23291 and fixed 2026-12-03.
 - A new Nexus file may be held by their moderation checks; say so instead of promising it is live.
 - Nexus marks endpoints Experimental; if a route 404s, re-read the spec before assuming a key problem.
 - The `v1` API's `/users/validate.json` returns the account's email; do not repeat it.

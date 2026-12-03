@@ -72,8 +72,11 @@ config, outside this repo: propose the entry, and add it only on their yes.
 
 - **Tested:** both read keys; `GET /me` with the mod.io token (user `djgLXXII`, id 62284301);
   `GET /v3/team-mods` on Nexus (4 mods); the Nexus draft dialog opened and cancelled in the user's Edge.
-- **Not tested:** any mod.io write (the token's write scope is unconfirmed); any Nexus upload, changelog or
-  edit; creating a Nexus draft; `bg3_nexus_page`. The first live test of each is its own ask, on a mod the
+  **2026-12-03:** `PATCH /v3/mods/{long id}` with `{"description": <BBCode>}` returned 204 on Randomized Disguise
+  Self (23291); a re-read showed the new text, tags unchanged. Send plain newlines and real backslashes: the
+  server stores them in the editor's encoding (`<br />`, `&#92;`).
+- **Not tested:** any mod.io write (the token's write scope is unconfirmed); any Nexus upload or changelog;
+  creating a Nexus draft; `bg3_nexus_page`. The first live test of each is its own ask, on a mod the
   user names, with the dry run shown first. Mark each "tested" here and in the references once it passes.
 
 ## Working with the user
