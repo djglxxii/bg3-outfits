@@ -201,6 +201,16 @@ read row by row from painted views comes out wavy (draw one smooth line).
   between two runs is a clean delta to apply to the shipped mesh (`tools/create_pop_princess_covered_tee.py`: 831
   vertices, at most 4.6 mm; 0 crossings). Check the weights the same way: `skinlib.fitted_top_weights` gave the shipped
   weights back.
+- **A new hem on a garment that passed: move its rows, don't rebuild it.** A hem that rises toward the back is one tilted
+  plane through the level hem; below the last fixed row each column's rows are stretched to that column's new hem, so
+  the pleat count, depth and face list stay as passed and the variant takes the passed UVs and maps loop for loop
+  (`--hem-back` in `tools/create_pop_princess_skirt.py`; `tools/uv_pop_princess_skirt_hike.py`). Name the costs before
+  the user picks: the paint squeezes where the rows do (to 0.67-0.55 of its length at the back), and a hem raised above
+  where the weights turn into the legs loses its leg share (81% and 50% at the two heights [measured]). **Raising a hem
+  uncovers what it hid:** check every layer under it again (the thong's back strip, trimmed for the level skirt, had to
+  go back up to z 1.08). For a seat that should just show, the hem at the buttock crease plus 2-3 cm read right in game
+  (the user picked 0.96 over 0.99 with the crease at 0.93-0.94: "A is just right. B is too overt"; `docs/validation.md`,
+  "Pop Princess Peekaboo skirt test 1.0.0.6").
 - **A second item from pieces an item already has** (Pop Princess Mary Janes beside the warmers item that wears the
   same shoes): a new collection that links the first item's objects, not copies, so a fix reaches both, plus the piece
   that differs, appended again from its source workbench (`tools/pop_princess_maryjanes_item.py`). Copy instead when

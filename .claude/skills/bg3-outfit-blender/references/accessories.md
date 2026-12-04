@@ -183,6 +183,16 @@ Worked example: the Mulhorandi Priestess top, collar, cuffs and crown (`tools/cr
   neck leans forward as it rises: an upright band of one radius stood 12 mm off a smaller throat, and a band whose inner
   face leans with the neck sits 1.5 mm off at every height. It follows the neck's skin per vertex; its pendant hangs on
   the band's own weights (`tools/create_harlequin_choker.py`, `tools/skin_harlequin_motley.py`).
+  Keep the largest-neck fit, even for a band meant to read as "almost a tattoo": 1.0 mm off the largest neck it stands
+  2.7-4.6 mm off a typical one (3.9 median), because heads are largest at different angles and the taut band bridges the
+  throat's hollows. Fitting a smaller neck gains 1.1-1.6 mm and lets 10-24 of the 31 heads through [measured;
+  `meshlib.NeckField(percentile=...)` reruns it; `projects/pop-princess-choker/review/stage3-choker.json`]. The
+  throat's weights are in `skinning.md`, "Rigid items". Passed in game on every Body Type 1 race (Pop Princess 1.0.0.28).
+- **A navel piece is placed from the skin's maps.** Body Type 1 has no navel in its mesh (the belly's midline vertices
+  are 25-30 mm apart); the navel is painted. Read its place from the normal map. A navel bar over a low-rise skirt has
+  about 1.5 cm between the navel and the waistband's top (Pop Princess: pit 1.1648, waistband 1.155; Sugewa's piercing,
+  an Underwear-slot barbell, ends at 1.155) [measured]. Test it against the skirts in the game's loops: it stayed 2.5 mm
+  or more off both (`projects/pop-princess-choker/review/stage4-poses.json`).
 - **Size small hardware from the source's own proportions:** a painted pack view shrank a choker (14 mm against 18) and
   its pendant (13 x 18 against 27 x 30).
 - **Hardware over strap ends is lifted until it cuts nothing** (`settle` in `tools/create_harlequin_straps.py`): 0.3 to

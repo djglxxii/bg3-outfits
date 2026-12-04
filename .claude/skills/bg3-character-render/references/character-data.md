@@ -68,6 +68,19 @@ was read for Serelith: `SaveInfo.json`, `Globals.lsf` (and `.lsx`), `NewAge.lsmf
 - **The likeness reference** is the save's own 300 × 300 WebP portrait.
 - Jewelry attaches to the head's own piercing locator bones (`piercing_helix_b_l`, `piercing_lobe_a_l`...).
 
+## 3a. A game NPC
+
+An NPC is not a root template you can search by name. The chain that worked for Nym Orlith (2026-12-03):
+- `bg3_loca` on her name gives the handles.
+- The level characters that use a handle (`Mods/GustavDev/Levels/<level>/Characters/_merged.lsf`, in Gustav.pak) give
+  her `CharacterVisualResourceID`. Nym was in BGO_Main_A, not the CTY levels: search every level.
+- `CharacterVisuals_GustavDev` holds that visual: head, hair, piercings by locator, material presets and her own values.
+- The head's own bank (`Characters/Elves/Heads/[PAK]_ELF_F_Head_E`) gives its materials.
+- Her template chain gives the body (a Seldarine drow on `Elves_Female`: Body Type 1).
+- A preset with `ForcePresetValues` True is applied after the visual's own values, the others before.
+Then the companion prep and bake take her with only the ids changed (`reference/game/nym-promo/prep_nym.py`,
+`render_nym.py`, local).
+
 ## 4. Skin, face and eye colour from the game's shaders
 
 The game computes skin, face and eye colour in deferred pixel shaders from several masks and the

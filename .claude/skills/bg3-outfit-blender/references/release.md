@@ -164,9 +164,21 @@ brief: what to deliver, what to attach, a shared prompt, and the checks after ge
     in its middle through alpha ≥ 16, drop the rest, then fit (`failure-modes.md`, "Icons, the Toolkit and release").
   - A user's own full-colour artwork can go in as a second picture: the model kept its shapes and blurred the lettering,
     as asked.
+  - **Show a dark item on mid grey.** The reference is RGBA, and the colour under alpha 0 is black, so a black lace choker
+    all but vanished. Composite the reference on grey (150, 150, 155) [mine] before attaching it and say the grey is only
+    there to show the item; the call still returns real alpha (Pop Princess choker, first time, $0.054;
+    `reference/game/pop-princess/refpack/prompts/icon-choker.txt`).
+  - **The icon's proportions come from the item, never from another icon.** Before showing an icon, measure each piece's
+    width to height in it against an orthographic front render of the model, and scale it sideways to match. Don't ask
+    the model to "fill the square": it closes gaps by widening. The Peekaboo crop tee and mini skirt came back 12-13%
+    too wide [measured: tee 1.97 against the model's 1.74, skirt 1.49 against 1.33], because the model draws short pieces
+    a full tee's and skirt's width; a comparison with the full-length Modest icon had hidden it. Scaled to 0.89 of its
+    width, it passed (`projects/pop-princess/review/icons-v5-peekaboo-squish.png`; `failure-modes.md`).
 - **A new item beside items that exist** (Pop Princess Mary Janes, a fourth item): rename an existing item when the new
   one would share its name ("Pop Princess Leg Warmers and Mary Janes"), and add the new item to the bag's `loot.json`
   items and its description. The meshes are in `modelling.md`, "Fork the nearest item that passed in game".
+  Every item a bag holds needs its own `loot.json` with `{"delivery": "none"}`, or it lands loose in the chest as well
+  (Pop Princess 1.0.0.21); the bundle build now refuses that double (`chest_twice` in `bg3outfits/bundle.py`).
 - **A new outfit's cover is a spec, not a new script:** `tools/compose_thumbnail.py --spec=<json>` (title,
   tagline, painting, items, leader dot, glow and gem colours; `projects/hello-owlie/thumbnail.json`).
 - **What a screenshot hides, the painting invents.** The game's button prompts covered the boot soles and both
@@ -184,8 +196,9 @@ brief: what to deliver, what to attach, a shared prompt, and the checks after ge
 - **A turnaround from renders alone.** Four renders of the dressed body (front, both sides, back) plus the painted cover
   figure as the identity picture gave a clean four-view sheet in one call at 2560 × 1024. Look at which way each side
   render faces before labelling it (`docs/screenshot-turnaround-workflow.md`).
-- **Combination items on a three-panel cover:** show the three items that between them hold every piece. Break long
-  item names in the label, and write the spec with `json.dumps`.
+- **Combination items on a cover:** show every worn item, each in its own panel (no three-panel cap, the user
+  2026-12-03). A variant of an item shown goes in a note under its label instead of a panel of its own (below). Break
+  long item names in the label, and write the spec with `json.dumps`.
 
 - **A title with a letter that hangs below the line** (a q, g, p, y) reached into the tagline at the standard size:
   `tools/compose_thumbnail.py` now lifts such a title 8 px and shrinks it until it clears the tagline by 6 px, and
@@ -200,6 +213,13 @@ brief: what to deliver, what to attach, a shared prompt, and the checks after ge
 - **The cover shows only worn items, never the bag** (the user, 2026-12-03: "only render worn items in the mod.io
   thumbnail image"). A two-item outfit gets two tall panels: `tools/compose_thumbnail.py` lays them out when its spec
   lists two items. Dragon Officer's first cover put its Kit Bag in a third panel and was redone.
+- **Four items, and a note under a label.** With four items in the spec the composer lays them out 2 × 2, built from the
+  plate's own stacked panels. An item's optional fourth field is a note set in italics under its label: Pop Princess's
+  Peekaboo panel reads "(also as the Modest Tee and Skirt)" (the user: show the Peekaboo version "and in text below in
+  parens say something about "modest" versions also"). Label lines start 8 px tighter than the font's and open, all
+  labels alike, until no line's ink comes within 4 px of the next [mine]; at -8 a "g" touched a "J" below it. A new
+  layout's faults showed at full size and not at 320 px: look at both (`docs/modio-thumbnail-template.md`, "Panel
+  layouts"; `projects/pop-princess/thumbnail-brief.md`).
 
 ## 2. Player-facing text
 

@@ -35,6 +35,9 @@ record, and don't present it as a screenshot.
   (2026-11-20). Faces baked from the game's own shaders replaced them.
 - Run long renders in the background and say what is running. A 128-sample Cycles frame at
   1920 × 1080 takes minutes; previews run at 24 samples and half size.
+- **Judge the character on the outfit before the head work.** Render the body in the outfit's colours with the
+  character's skin first, and show it. The user turned Nym Orlith down for Pop Princess after her head, hair and skin
+  were rebuilt: "I don't like her skin tone with this outfit" (2026-12-03). The order is my suggestion [mine].
 - **Ask how accurate the picture must be before reconstructing a head.** For a mod.io cover the user took a painted
   figure made from a body render and the character's saved portrait ("these thumbnails don't have to be accurate"):
   one paint pass, no head, hair or shader work (the outfit skill's `references/release.md` §1).
@@ -66,6 +69,7 @@ Go one stage at a time and show the result.
   the outfit's `HUM_FS.glb`.
 - The user's own character: read the save (stage 2) for race, body type, head, hair, colours and
   makeup.
+- A game NPC: find her visual from her name (`references/character-data.md` §3a).
 
 A body the outfit isn't fitted to shows the vanilla look in game. Don't render the outfit on it.
 

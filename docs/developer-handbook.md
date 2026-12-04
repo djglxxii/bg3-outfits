@@ -67,7 +67,7 @@ and a hard edge round the fill (feather plus a dark ramp). An item's optional fo
 under its label: the user wanted the Peekaboo panel to say the Modest version exists rather than spend a panel on it.
 - Evidence: `projects/pop-princess/thumbnail.json`, `projects/pop-princess/thumbnail-brief.md` ("Panels"),
   `docs/modio-thumbnail-template.md` ("Panel layouts").
-- Status: open
+- Status: folded into the skill's references/release.md ("Four items, and a note under a label"; "Combination items on a cover") and docs/modio-thumbnail-template.md ("Panel layouts") (2026-12-03)
 
 ### 2026-12-03 · Character renders · Finding an NPC's look: name handle, level character, character visual (Nym Orlith for Pop Princess)
 An NPC is not a root template you can search by name. The chain that worked: `bg3_loca` on her name gives the handles;
@@ -83,7 +83,7 @@ show a quick body render in the outfit's colours before the head work, so a char
 the outfit early.
 - Evidence: `reference/game/nym-promo/` (local: `prep_nym.py`, `render_nym.py`, `renders/nym-face-v1.png`,
   `renders/nym-body-v1.png`).
-- Status: open
+- Status: folded into the bg3-character-render skill's references/character-data.md (§3a "A game NPC") and SKILL.md (stage 1; "Judge the character on the outfit before the head work") (2026-12-03)
 
 ### 2026-12-03 · Modelling · A hem tilted toward the back: one plane, each column's rows stretched, so the passed skirt's faces, UVs and maps carry over (Pop Princess Peekaboo test)
 The Peekaboo skirt's hem rises from z 0.88 in front to 0.96 or 0.99 at the centre back (the user's two heights) on one flat
@@ -99,7 +99,7 @@ for the level skirt, had to be restored up the cleft to 1.08 (PP_BriefsHike).
   overt" (docs/validation.md, "Pop Princess Peekaboo skirt test 1.0.0.6"). For a seat that should just show, the hem at
   the buttock crease plus about 2-3 cm [measured: crease z 0.93-0.94, picked 0.96] read right; at the fullest point it was
   too much.
-- Status: open
+- Status: folded into the skill's references/modelling.md ("A new hem on a garment that passed") (2026-12-03)
 
 ### 2026-12-03 · Release · A black item on a transparent icon reference is black on black for the image model
 The icon reference is RGBA, and the RGB under alpha 0 is black, so a black lace choker all but vanished in it (opened in
@@ -111,7 +111,7 @@ at 2.5x [mine] so the bar reads at 64 px (`choker` in `tools/render_pop_princess
 "Pieces that sit apart on the body").
 - Evidence: `reference/game/pop-princess/refpack/prompts/icon-choker.txt`, `projects/pop-princess-choker/art/icon/PopPrincessChoker.png`
   (fill 0.92).
-- Status: open
+- Status: folded into the skill's references/release.md ("Show a dark item on mid grey") and references/failure-modes.md (2026-12-03)
 
 ### 2026-12-03 · Skinning · A plain choker on the Harlequin weights lets the throat through its top edge; fold the face bones into Head_M (Pop Princess)
 The Harlequin method copies the neck skin's weights but drops head triangles whose face-bone share is over 0.05. At the
@@ -129,8 +129,7 @@ poses except 1.0 mm at one back vertex in the cast.
 - Evidence: `tools/skin_pop_princess_choker.py` (`--face`, `--band`), `tools/check_pop_princess_choker_poses.py`
   (`choker=HQ_Choker bar=none` measures the Harlequin band), `projects/pop-princess-choker/review/stage4-poses.json`,
   `stage4-poses-column.json`, `stage4-poses/sheet-choker-A-vs-B.png`
-- Status: open (the user picked A, the skin-following band with the face fold, 2026-12-03: "go with A"; passed in game on
-  every Body Type 1 race, 1.0.0.28, `docs/validation.md`)
+- Status: folded into the skill's references/skinning.md ("The throat moves with the head") and references/accessories.md §10; the user picked A, passed in game on every Body Type 1 race, 1.0.0.28 (2026-12-03)
 
 ### 2026-12-03 · Modelling · A choker fitted to the largest neck stands 3-4.5 mm off a typical one; a tighter fit isn't worth it (Pop Princess)
 For a lace choker meant to read "almost a tattoo", measured against each of the 31 HUM_F heads' necks
@@ -141,7 +140,7 @@ smaller neck gains little and lets skin through: the 75th percentile brings it 1
 0.3 mm or inside (2.0 mm deep); the median, 1.6 mm closer with 24 [measured]. Keep the largest-neck fit;
 `meshlib.NeckField` (moved from the Harlequin choker) takes a `percentile` to rerun the comparison.
 - Evidence: `projects/pop-princess-choker/review/stage3-choker.json`, `stage3-choker-sheet.png`; `tools/create_pop_princess_choker.py`
-- Status: open
+- Status: folded into the skill's references/accessories.md §10 ("A choker is fitted to the heads' necks") and docs/outfit-art-workflow.md ("Body landmarks") (2026-12-03)
 
 ### 2026-12-03 · Game data · The HUM_F navel is painted, not modelled; Sugewa's navel piercing (Pop Princess)
 The Body Type 1 body has no navel in its mesh: the belly's front midline has vertices only at y 1.2268, 1.2026,
@@ -153,7 +152,7 @@ Princess skirt's front waistband top [measured from both skirts' GLBs]: a navel 
 about 1.5 cm to fit in.
 - Evidence: `reference/game/mods/AYU_BDO_Sugewa/Public/*/Stats/Generated/Data/Armor.txt` (`AYU_BDO_Sugewa_Piercing`);
   `reference/game/mods/AYU_BDO_Sugewa-gltf/piercing/`
-- Status: open
+- Status: folded into the skill's references/accessories.md §10 ("A navel piece is placed from the skin's maps") and docs/outfit-art-workflow.md ("Body landmarks") (2026-12-03)
 
 ### 2026-12-03 · Release · An icon prompt that asks to close a gap and fill the square widens the item (Pop Princess Peekaboo icon)
 The user: the Peekaboo icon "looks horizontally stretched like it's for a fat character". Its prompt asked the model to
@@ -175,7 +174,7 @@ wide across the sleeves"). Four candidates, $0.25 (`reference/game/pop-princess/
   skirt 1.33 after); 1.0.0.26 (`projects/pop-princess/review/icons-v5-peekaboo-squish.png`, before and after).
   Rule: before showing an icon, measure each piece's width to height in it against a front render of the model, and
   scale it sideways to match. Proportions come from the model, never from another icon.
-- Status: open
+- Status: folded into the skill's references/release.md ("The icon's proportions come from the item") and references/failure-modes.md (2026-12-03)
 
 ### 2026-12-03 · Builder · A bundle member without loot.json lands loose in the chest (Pop Princess 1.0.0.21)
 The user saw an extra skirt in the tutorial chest, outside the backpack. `pop-princess-covered` (the Modest Tee and
@@ -186,7 +185,7 @@ that is both in a member's container and loose (`chest_twice` in `bg3outfits/bun
 pak, extract `Public/<module>/Stats/Generated/TreasureTable.txt`: only the bag should be under `TUT_Chest_Potions`.
 - Evidence: the 1.0.0.21 pak's treasure table had a second `TUT_Chest_Potions` with `I_ARM_PopPrincessCovered`
   [measured]; the other installed outfit paks and the Outfit Pack had only their bags.
-- Status: open
+- Status: folded into the skill's references/release.md ("A new item beside items that exist") and references/failure-modes.md; the build refuses it since 1.0.0.22 (2026-12-03)
 
 ### 2026-12-03 · Other bodies · Body Type 3 for a garment with hardware and skin pieces (Dragon Officer 1.0.0.18)
 How it was carried, in order (`tools/refit_dragon_officer.py`, docstring has each option's reason):
@@ -497,8 +496,8 @@ canvas as both image and mask to the masked edit (`tools/refpack_call.py --mask`
 loosely, so paste the original pixels back over its copy. Blend on a plain solid feature (a stone pillar), not on
 the original's own edge detail: a 70 px feather there left a ghost lamp post and a doubled barrel. Then letter it with
 `compose_pack_cover.py`; `--title_width` keeps the title off the subject. The user liked it ("I like the new banner").
-Evidence: `projects/outfit-pack/publishing/modio-listing.md` (Images), prompt `refpack/prompts/banner-shop.txt`.
-Status: open.
+- Evidence: `projects/outfit-pack/publishing/modio-listing.md` (Images), prompt `refpack/prompts/banner-shop.txt`.
+- Status: folded into the bg3-mod-publish skill's references/nexus.md ("A banner from a 3:2 cover painting") (2026-12-03)
 
 ### 2026-12-03 · Textures · Painted sneaker lacing: a marched surface grid, rows at a constant arc, old eyelets paired by row (Pop Princess high-tops, v2)
 

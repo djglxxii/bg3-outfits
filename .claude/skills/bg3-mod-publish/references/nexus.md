@@ -36,6 +36,13 @@ API also has its own long **id** (14920716412272 for the same mod); `/mods/{id}/
 Thumbnail plus a header banner of **1300 x 372 px**, art kept generic (`docs/windows-workflow.md`, "Release on
 Nexus Mods"). Strip metadata from both.
 
+**A banner from a 3:2 cover painting:** scale the cover's subject to the band's height, place it on one side of a
+1536 x 1024 canvas, leave the rest transparent and send the canvas as both image and mask (`tools/refpack_call.py
+--mask`). The model repaints everything loosely, so paste the original pixels back over its copy, blending on a plain
+solid feature (a stone pillar): a 70 px feather across the original's own edge detail left a ghost lamp post and a
+doubled barrel. Then letter it with `tools/compose_pack_cover.py`, `--title_width` keeping the title off the subject.
+The user liked the result (Outfit Pack, 2026-12-03; `projects/outfit-pack/publishing/modio-listing.md`, "Images").
+
 ## What helps a page be found (checked 2026-12-03)
 - Nexus's own advice: keywords in the title and summary, the right category, accurate tags, a good thumbnail
   (help.nexusmods.com article 136). The tag list is fixed per game: compatibility (Patch 8 Compatible, Release

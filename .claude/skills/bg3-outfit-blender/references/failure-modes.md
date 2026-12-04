@@ -176,6 +176,9 @@ Where each fact comes from:
 
 | Symptom | Cause | Fix | Source |
 |---|---|---|---|
+| An icon looks "horizontally stretched like it's for a fat character" | The prompt asked the model to fill the square, or the icon was checked against another icon; short pieces (a crop top, a mini skirt) are drawn a full garment's width | Measure each piece's width to height against an orthographic front render of the model and scale the icon sideways to match (`release.md`, "Icons through the image API") | in game |
+| A black item barely shows in the image model's result, or is drawn wrong | The RGBA reference's colour under alpha 0 is black: black on black | Composite the reference on mid grey before attaching it | measured |
+| An item shows in the chest as well as in its bag | A bundle member without `loot.json` takes the default delivery into the chest | `{"delivery": "none"}` on every member a bag holds; the bundle build now refuses the double | in game |
 | `toolkit` refuses: "The Toolkit's version is newer than the build's" | Each Publish Local adds one to the workspace's build number | Raise the manifest's version above the workspace's, rebuild, then sync | builder |
 | `dist/` holds a pak named like a released version but with untested content | `outfit.py build` writes the pak under the manifest's version, and new work was built before raising it | Raise the version before any sync or deploy. The release rebuilds from its commit | repo |
 | The next Publish Local replaced the pak that was uploaded to mod.io | Publish works like Publish Local: it adds one to the build number, writes the pak to the Mods folder and writes the version and `PublishHandle` into the workspace's `meta.lsx` | Back up the Mods pak after a Publish. Read the handle from the workspace's `meta.lsx` | repo |

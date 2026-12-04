@@ -116,6 +116,8 @@ body's left, +y its front:
 | Groin crease, from the midline | 12.5 mm at y −0.015, 15 at 0, 18.6 at 0.015, 23.5 at 0.03, 30 at 0.045, 39 at 0.06: the vulva reaches past the flat underside to it |
 | Lower belly | faceted: flat faces 4° off the smooth normals on average, up to 10°. Two slight lobes either side of a shallow midline groove (1.1 mm at z 1.14) |
 | Armpit | z 1.405; below 1.40 the A-pose arm is at least 3 cm from the torso side |
+| Navel | painted, not modelled: the belly's midline has vertices only at z 1.2268, 1.2026, 1.1756 and 1.1458. Place a navel piece from the normal map; Pop Princess's pit is at z 1.1648 (2026-12-03) |
+| Neck, at a choker's height (z 1.574) | the body mesh stops at the base of the neck (front z 1.518); fit to the heads' necks, the largest of 31 (`accessories.md` §10). The throat there is 0.08-0.18 `gullet` weight: it moves with the head (2026-12-03) |
 | `Chest_M`, `Neck_M`, `Shoulder_L` | z 1.286, 1.561; (0.152, −0.033, 1.476) |
 | Height, above the bare sole | crown 1.833; chin about 1.60; 7.9 heads (2026-11-26) |
 | Rest pose (bind matrices) | upper arm 33.8° and forearm 33.6° below horizontal, the forearm 19° forward; fingertips 1.10 above the bare sole; hip, knee and ankle joints on one x (0.099), so the legs hang plumb (2026-11-26) |

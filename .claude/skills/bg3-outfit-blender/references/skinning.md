@@ -192,6 +192,16 @@ the game's own moves (`tools/check_mulhorandi_jewels_poses.py`; `accessories.md`
   `projects/harlequin/review/stage4-poses-1003.json`).
 - A neck band follows the neck's skin per vertex, averaged over about 6 mm. Rigid on the neck's average it went 3.4 to
   4.5 mm into the neck's base in every sneak frame (`accessories.md` §10).
+- **The throat moves with the head: fold its face bones into `Head_M`.** At a choker's height the throat is 0.08-0.18
+  `gullet` and 0.02-0.03 `jaw` on five heads [measured], and `gullet` hangs under `jaw` under `Head_M`. Dropping those
+  triangles (the Harlequin method drops any over 0.05 face share) left the band's front on the neck below, and a throat
+  came 4-6.6 mm through its top edge in the sneak, jump, inspect and cast. Keep every neck triangle and add the face
+  share to `Head_M`: nothing through in 428 poses but 1.0 mm at one back vertex. The cost is stretch: the band's front
+  grows up to 1.8x in height in the sneak and jump, 2.3x in the cast, as the throat's own skin does. Averaging each
+  column over the band's height keeps its height but lets the throat through again (1.4-7 mm). The user picked the
+  stretch, and it passed in game (`tools/skin_pop_princess_choker.py`, options `face=fold|drop` and `band=skin|column`;
+  `projects/pop-princess-choker/review/stage4-poses/sheet-choker-A-vs-B.png`; Pop Princess 1.0.0.28). A band with a
+  pendant or ring over the throat can hide the gap (the Harlequin choker passed without the fold).
 - Rigid hardware near a joint sinks into the crease. A garter ring on the front of the thigh 18 mm above the hip joint
   went 17 to 20 mm into the body in the sit and the crouch; 7 cm below the joint, 4 mm [measured]. Place it there, or
   tell the user the cost before modelling it. Flat piping 0.15 mm off a shell sank into it in most poses; 0.4 mm held.
