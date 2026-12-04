@@ -8408,3 +8408,46 @@ the cover without launching the page. Evidence: docs/patreon-page.md, docs/patre
   than by x and z, so a dart in another direction, or several, are found too; untested beyond the side dart.
 - Status: folded into the skill's SKILL.md (2b library row), references/pattern-drafting.md §4/§7,
   references/marvelous-designer.md §8 and docs/drape-tools.md (2026-12-04)
+
+### 2026-12-04 · Texture · Satin wrinkles painted by the image model, read back as relief (Kunoichi top, trial)
+- The user asked to paint the satin's folds and wrinkles with the image model, as Mosh Pit's wear was painted. New use:
+  Mosh Pit read the painting back as colour; wrinkles are shape. Paint over a lit render of the drape (shot
+  `paint_top_front` in `tools/render_kunoichi_textured.py`, 2.4 px/mm), not a flat one, so the model sees the drape's own
+  folds; the source's crop as image 2; prompt `reference/game/kunoichi/refpack/prompts/paint-top-front.txt` ($0.07).
+- Read back (`tools/texture_kunoichi.py --paint=front`): log(painting / render) per kind of cloth (red, white), the broad
+  part (about 25 mm) dropped, since the game's light makes the sheen from the drape's real shape; the rest is height
+  (luminance as height) and a little crease darkening. The map of what it keeps shows long tension streaks from the bust
+  to the lacing and creases above the hem band, as painted (`reference/game/kunoichi/refpack/trial/diag-band.png`).
+- Trial a read as glossy vinyl or crinkled leather (`projects/kunoichi/review/paint-trial-a.png`): the model's faint grain
+  over the bust became pebbles, and roughness 0.40 gave a wet highlight. Smoothing the read-back over about 1.5 mm (box
+  4 px twice) and fading it at the cloth's edge fixed the pebbles and cut height steps from 2,598 to 243 at a deeper
+  0.5 mm; roughness 0.55 softens the highlight (`paint-trial-b.png`). Not yet seen in game; only the front view painted.
+- Trial b, the user: "the wrinkles look great. but the material itself looks, again, like leather." It was the flat build
+  (no weave) at roughness 0.40-0.55: a smooth surface with a mid gloss is the leather look, whatever the folds.
+- Status: open
+
+### 2026-12-04 · Texture · A satin mod's look is in its maps: a 1 mm twill and roughness 0.89, on the plain shader
+SLGerie's camisole (`CMS_Cami_v2`, `CHAR_BASE_AlphaTest`, nothing special in its material) measured over HUM_F's upper
+abdomen at 2.66 texels/mm [measured]: a diagonal twill of 0.82 mm (2.2 texels) in both the BM (fine luminance spread 53 %
+of the mean) and the NM (24 deg median tilt); PM roughness 0.89 (p5-p95 0.83-0.95), metal 0; no shine in the maps. It is
+matte cloth with a weave, like the Sock Hop scarf that passed at 0.85. A weave at 2-3 texels is gone by the first mips,
+so at play distance only the roughness is left. Kunoichi trial c (`projects/kunoichi/review/paint-trial-c.png`): the
+painted wrinkles with roughness 0.85, with and without a 1 mm twill (`--weave` in `tools/texture_kunoichi.py`), and with
+the twill at 0.70. In Blender the leather gloss is gone at 0.85 but so is the source's sheen; 0.70 keeps a soft
+highlight on the wrinkles. The twill shows only in the close-up.
+- Evidence: this session's measurement of `CMS_Cami_v2_{BMA,NM,PM_02}.dds` with `nm_region.py`'s upper-abdomen mask;
+  `reference/game/workbench/build-wrinkle-study/cami_*.json`; material `893bece7-...lsf` in `[PAK]_SLGmaterial`
+- In game (Kunoichi 1.0.0.4, three tests in one bag) the user picked roughness 0.85 with no weave: "D looks the best.
+  closest to what I imagine the source picture looks like". The twill at 0.85 (E) and at 0.70 (F) were not better.
+  So for satin: painted soft folds over a smooth surface at roughness 0.85, as the Sock Hop scarf; no drawn weave.
+- The user, the same day: "the way you're doing the painting looks fantastic. I really would like to use this technique
+  going forward". To fold into references/painted-textures.md as a section on wrinkles, beside wear.
+- Status: open
+
+### 2026-12-04 · Tooling · A maps-only test item: copy the GLB with its mesh names changed, no Blender export
+For Kunoichi 1.0.0.4's satin tests (D, E, F) each test project (`outfit.py new`) took the clothes GLB with the module
+part of its node and mesh names replaced (`KunoichiClothes_` to `KunoichiClothesD_`) in the GLB's JSON chunk, padded to
+4 bytes, the binary chunk untouched; plus the item's `lods.json` and the trial's maps and `material.json`. The build
+accepted them as they were (one GR2 and four DDS per item). Faster than re-running the outfit's export for each test.
+- Evidence: `projects/kunoichi-clothes-{d,e,f}`; `docs/validation.md`, "Kunoichi" 1.0.0.4
+- Status: open

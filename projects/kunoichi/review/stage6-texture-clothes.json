@@ -47,16 +47,87 @@
  },
  "badge": null,
  "folds": {},
+ "painted": {
+  "views": {
+   "front": {
+    "red": {
+     "pixels": 202309,
+     "wrinkle_log_p5_50_95": [
+      -0.482,
+      -0.039,
+      0.577
+     ]
+    },
+    "white": {
+     "pixels": 750186,
+     "wrinkle_log_p5_50_95": [
+      -0.048,
+      0.001,
+      0.057
+     ]
+    }
+   },
+   "90": {
+    "red": {
+     "pixels": 100936,
+     "wrinkle_log_p5_50_95": [
+      -0.42,
+      -0.004,
+      0.47
+     ]
+    },
+    "white": {
+     "pixels": 834081,
+     "wrinkle_log_p5_50_95": [
+      -0.014,
+      0.0,
+      0.015
+     ]
+    }
+   },
+   "270": {
+    "red": {
+     "pixels": 95088,
+     "wrinkle_log_p5_50_95": [
+      -0.347,
+      -0.012,
+      0.425
+     ]
+    },
+    "white": {
+     "pixels": 895175,
+     "wrinkle_log_p5_50_95": [
+      -0.016,
+      0.0,
+      0.018
+     ]
+    }
+   }
+  },
+  "pieces": [
+   "KN_Top",
+   "KN_TopBands"
+  ],
+  "depth_p95_mm": 0.5,
+  "mm_per_log": 1.182,
+  "painted_texels": 1840194,
+  "height_p5_50_95_mm": [
+   -0.35,
+   -0.001,
+   0.366
+  ]
+ },
+ "weave": null,
  "colours": {
   "Cloth_Primary": [
-   0.2594,
-   0.0083,
-   0.0139
+   0.2613,
+   0.0084,
+   0.014
   ],
   "Cloth_Secondary": [
-   0.7059,
-   0.6588,
-   0.6588
+   0.7084,
+   0.6611,
+   0.6611
   ],
   "Metal_Primary": [
    0.7141,
@@ -72,7 +143,7 @@
     0.0045,
     0.0075
    ],
-   "mean_tone": 0.55,
+   "mean_tone": 0.546,
    "texels": 5532202,
    "over_1": false
   },
@@ -83,7 +154,7 @@
     0.56,
     0.56
    ],
-   "mean_tone": 0.85,
+   "mean_tone": 0.847,
    "texels": 1781062,
    "over_1": false
   },
@@ -104,7 +175,7 @@
   "satin": 0.0,
   "white": 0.0
  },
- "height_steps": 0,
+ "height_steps": 433,
  "materials": {
   "metal": {
    "texels": 4843,
@@ -118,39 +189,39 @@
     0.3,
     0.3
    ],
-   "tilt_deg": 0.0,
-   "tilt_p99": 0.0
+   "tilt_deg": 2.81,
+   "tilt_p99": 40.7
   },
   "satin": {
    "texels": 5532202,
    "tone": [
-    0.55,
+    0.517,
     0.55,
     0.55
    ],
    "rough": [
     0.8,
     0.8,
-    0.8
+    0.85
    ],
-   "tilt_deg": 0.0,
-   "tilt_p99": 0.0
+   "tilt_deg": 0.77,
+   "tilt_p99": 13.5
   },
   "white": {
    "texels": 1781062,
    "tone": [
-    0.85,
+    0.827,
     0.85,
     0.85
    ],
    "rough": [
     0.8,
-    0.8,
-    0.8
+    0.9,
+    0.9
    ],
-   "tilt_deg": 0.0,
-   "tilt_p99": 0.0
+   "tilt_deg": 0.39,
+   "tilt_p99": 4.3
   }
  },
- "seconds": 30
+ "seconds": 34
 }

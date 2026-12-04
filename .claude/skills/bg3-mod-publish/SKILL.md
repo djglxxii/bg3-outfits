@@ -10,7 +10,7 @@ description: >-
   list or check a mod on mod.io or Nexus, to automate the release page, or to compare versions across
   the two sites, even if they don't name an API. Also covers the user's Patreon page (what a BG3 Patreon may
   offer under Larian's, Wizards' and Nexus's rules, the page editor, tiers, posts and graphic sizes): use it
-  whenever the user mentions Patreon, donations, tiers or supporters.
+  whenever the user mentions Patreon, Ko-fi, tips, donations, tiers or supporters.
 ---
 
 # Publishing mods to mod.io and Nexus Mods
@@ -31,7 +31,8 @@ cycle that produces the pak; this skill starts when a pak is ready to ship or a 
 - **Only the Outfit Pack goes to Nexus**; single outfits stay on mod.io (the user, 2026-12-01).
 - **A new mod or a content update (a new body type, a new outfit in the pack) gets a Patreon post; a bug fix doesn't**
   (the user, 2026-12-04): shown with the go-live step,
-  published once the mod is live and public (`references/patreon.md`).
+  published once the mod is live and public (`references/patreon.md`). **The same post goes on Ko-fi** in the same
+  step (the user, 2026-12-04: "post on both"; `references/kofi.md`).
 - **Patreon is a tip jar.** Mods, updates and posts stay free and public: no early access, no paid or member-only
   content (Wizards' Fan Content Policy, which Larian's terms adopt, and Nexus's donation rules; `references/patreon.md`).
 - **mod.io files come only from Larian's Toolkit**, creation included. The API edits what surrounds a file.
@@ -47,7 +48,7 @@ cycle that produces the pak; this skill starts when a pak is ready to ship or a 
 | --- | --- | --- |
 | List both accounts' mods, versions, downloads | `scripts/publish_status.py` | tested 2026-12-02 |
 | Read one mod.io mod (profile, live file, tags, comments) | `bg3_modio` `status` / `comments` | per MCP docs; `status` once hung 30 min |
-| Edit a mod.io listing, tags, dependencies, logo; reply; go live | `bg3_modio` (dry run; `apply=True`) | tags tested 2026-12-04 (add and remove, seven pages); other writes untested |
+| Edit a mod.io listing, tags, dependencies, logo; reply; go live | `bg3_modio` (dry run; `apply=True`) | tags tested 2026-12-04 (add and remove, seven pages); description (`PUT /games/6715/mods/{id}`) tested 2026-12-04 on Dragon Officer, the rest of the text came back unchanged; other writes untested |
 | Upload a mod.io file, or create a mod.io mod | Larian Toolkit, run by the user | existing cycle, `release.md` §3 |
 | Read one Nexus mod page and its files | `python -m bg3data.nexus status <layer>` | per MCP docs |
 | Upload a new Nexus file version + changelog | `python -m bg3data.nexus upload` (dry run; `--apply`) | **untested** |
@@ -58,8 +59,9 @@ cycle that produces the pak; this skill starts when a pak is ready to ship or a 
 | Search all Nexus mods (market checks) | `POST /v3/mods/search` (filters, sort, page or cursor) | tested 2026-12-03 |
 | Patreon page text, tiers, posts, cover | the user's Edge through `browsermcp` (`references/patreon.md`) | tested 2026-12-04 |
 | Patreon post for a new mod or a content update (not bug fixes) | the user's Edge, from the template in `references/patreon.md` | rule 2026-12-04; draft and publish tested 2026-12-04 |
+| Ko-fi page (one-off tips): profile, cover, colour, tip settings, posts | the user's Edge through `browsermcp` (no API; `references/kofi.md`) | settings, post and pin tested 2026-12-04 |
 
-Details: `references/nexus.md`, `references/modio.md`, `references/browser-fallback.md`, `references/patreon.md`. The per-release
+Details: `references/nexus.md`, `references/modio.md`, `references/browser-fallback.md`, `references/patreon.md`, `references/kofi.md`. The per-release
 checklist is `references/update-checklist.md`.
 
 ## Quick start

@@ -139,7 +139,12 @@ SHOTS = {"front": (0, (0, 0, 0.93), 1.0, 1.84, 1.0), "back": (180, (0, 0, 0.93),
          "eyelets": (65, (0.12, 0.05, 1.325), 0.14, 0.14, 8.0),
          "head_back": (180, (0, 0, 1.55), 0.40, 0.44, 3.0),
          "fan_back": (180, (0, 0, 1.11), 0.14, 0.30, 6.0), "fan_side": (90, (0, -0.1, 1.11), 0.14, 0.30, 6.0),
-         "feet": (325, (0, 0, 0.18), 0.50, 0.40, 2.6), "legs": (0, (0, 0, 0.50), 0.50, 1.0, 1.6)}
+         "feet": (325, (0, 0, 0.18), 0.50, 0.40, 2.6), "legs": (0, (0, 0, 0.50), 0.50, 1.0, 1.6),
+         # the top, lit, for the image model to paint its satin's wrinkles over (references/painted-textures.md): 1024 px
+         # square at the paint-over scale, 2.4 px a mm
+         "paint_top_front": (0, (0, 0, 1.44), 0.4267, 0.4267, 2.4),
+         "paint_top_90": (90, (0, 0, 1.44), 0.4267, 0.4267, 2.4), "paint_top_270": (270, (0, 0, 1.44), 0.4267, 0.4267, 2.4),
+         "top_q": (35, (0, 0, 1.42), 0.46, 0.46, 2.2), "top_side": (300, (0, 0, 1.42), 0.46, 0.46, 2.2)}
 for name in OPT.get("shots", ",".join(SHOTS)).split(","):
     deg, c, w, h, pxmm, *el_ = SHOTS[name]
     r = math.radians(deg)

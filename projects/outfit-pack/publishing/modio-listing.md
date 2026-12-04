@@ -89,9 +89,7 @@ The fabric, fur, denim, leather, suede and rubber textures are built from CC0 sc
 
 None. djgLXXII's Outfit Pack uses Larian's own mod system and nothing else: **no Script Extender and no other mods required.**
 
-### Support
-
-Everything I make is free and stays free. If you'd like to say thanks, I have a tip jar on [Patreon](https://www.patreon.com/c/djgLXXII). Members don't get anything extra: every mod and every post is public.
+*Follow me on [Patreon](https://www.patreon.com/c/djgLXXII) (free) to hear about my new mod releases and updates. Tips are welcome on [Ko-fi](https://ko-fi.com/djglxxii).*
 
 ## Images
 
@@ -152,4 +150,4 @@ release: publish the outfit, then `pack-release` it, rebuild, sync, Publish Loca
    share item identities makes it glaring.
 5. **Dyes and existing saves.** Carried over from the single listings; not checked on the pack's build.
 
-2026-12-04: the "Support" section links the user's Patreon, at their request. mod.io's Terms of Use and Acceptable Use Policy say nothing about donation links (checked 2026-12-04).
+2026-12-04: the Patreon link, at the user's request, is one italic line after Requirements, the same on all 25 live pages: "Follow me on Patreon (free) to hear about my new mod releases and updates. Tips are welcome on [Ko-fi](https://ko-fi.com/djglxxii)." (the user: keep it discreet, "I dont want to make it look like Im begging"). It replaced a "Support" section with tip-jar wording. mod.io's Terms of Use and Acceptable Use Policy say nothing about donation links (checked 2026-12-04).

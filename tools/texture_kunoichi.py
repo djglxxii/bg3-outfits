@@ -2,11 +2,17 @@
 
   blender.cmd --background reference/game/workbench/kunoichi.blend --python-exit-code 1
       --python tools/texture_kunoichi.py -- --item=clothes|footwear|accessories [--rebake] [--out=<dir>]
-      [--satin-rough=0.55] [--stretch-rough=0.80] [--flat]
+      [--satin-rough=0.55] [--stretch-rough=0.80] [--flat] [--paint=front,...] [--paint-depth=0.5] [--paint-rough=0.85]
+      [--weave=<mm> --weave-deg=45 --weave-amp=0.06 --weave-tone=0.20]
 
 --flat: placeholder maps for a fit test (the user, 2026-12-04, while the look is undecided: "Go with option 1"): each
 material one flat tone and roughness, a flat normal map, no AO, no scans, folds or wrinkles; the eyelets stay as flat
 brass rings and the colour areas and dye channels are as below.
+
+--paint=<views>: the top's satin wrinkles painted by the image model over a lit render of the drape (the user, 2026-12-04:
+"using the painted texture technique from the Image API to create those folds and wrinkles"; references/painted-textures.md)
+and read back here as relief, a little crease darkening and a smoother satin: see "painted wrinkles" below. With --flat,
+everything else stays as the placeholder build, so the top can be judged alone.
 
 A fork of tools/texture_harlequin.py (its world-space reading, AO, badge and encoding). It never saves the .blend. Writes
 projects/kunoichi-<item>/art/textures/{BM,NM,PM,MSK}.png, art/material.json (shader, masks, dye defaults) and
@@ -403,6 +409,105 @@ if FLAT:
     PAINT_H[:] = 0
 H += PAINT_H
 tone *= PAINT_TONE
+
+# ---------------------------------------------------------------------------------------------------- painted wrinkles
+# The image model repaints a lit render of the top (tools/render_kunoichi_textured.py, shot paint_top_front) as the
+# source's satin, keeping every outline (reference/game/kunoichi/refpack/prompts/paint-top-*.txt). Read back per pixel,
+# per kind of cloth (red, white): log(painting / render), each averaged over its own kind's pixels only, so a band's
+# edge doesn't bleed into the red. The broad part (box blur PAINT_BROAD px, twice: about 25 mm) is dropped: the sheen
+# across the bust is the game's light on the drape's real shape, and baked in it would read as painted on when she
+# turns. What is left, the wrinkles, becomes height (luminance as height: a lit crest high, a crease low), scaled so its
+# p95 is PAINT_DEPTH mm, and a little darkening in the creases. Each texel takes the views it faces (weight cos^2).
+# Numbers are [mine], 2026-12-04, for the first trial.
+PAINT_VIEWS = {"front": (0, 1.44, "paint_top_front", "paint-top-front"),     # the back is bare: the sides are the rest
+               "90": (90, 1.44, "paint_top_90", "paint-top-90"), "270": (270, 1.44, "paint_top_270", "paint-top-270")}   # name: (degrees, centre height, render, painting)
+PAINT_PIECES = ("KN_Top", "KN_TopBands")
+PAINT_DIR = ROOT / "reference/game/kunoichi/refpack"
+PAINT_PXMM, PAINT_BROAD = 2.4, 30
+# Trial a (2026-12-04) read as glossy vinyl: the model's faint grain over the bust became pebbles, and roughness 0.40
+# was a wet highlight. The wrinkles are smoothed over PAINT_SMOOTH px (box, twice: about 1.5 mm) and fade out at the
+# cloth's edge instead of stopping there (a hard stop drew height steps).
+PAINT_SMOOTH = int(OPT.get("paint-smooth", 4))
+PAINT_DEPTH = float(OPT.get("paint-depth", 0.5))     # trial b and 1.0.0.4 D
+paint_rep = None
+if OPT.get("paint"):
+    views = {k: PAINT_VIEWS[k] for k in OPT["paint"].split(",")}
+    body_ = next(o for o in bpy.context.scene.objects if o.type == "MESH" and o.name.endswith("_NKD_Body_A_Mesh"))
+    floor = min((body_.matrix_world @ v.co).z for v in body_.data.vertices)
+    on = np.isin(piece, [names.index(nm_) for nm_ in PAINT_PIECES if nm_ in names])
+    kinds = dict(red=on & (mat == "satin"), white=on & (mat == "white"))
+    band = np.zeros(n, np.float64)
+    paint_rep = dict(views={}, pieces=PAINT_PIECES)
+    for kind, tsel in kinds.items():
+        ts_ = np.flatnonzero(tsel)
+        num, wsum = np.zeros(len(ts_)), np.zeros(len(ts_))
+        for view, (deg, centre_h, base_name, paint_name) in views.items():
+            base = tl.load_png(PAINT_DIR / "paint" / f"{base_name}.png")[..., :3].astype(np.float64)
+            pnt = tl.load_png(PAINT_DIR / "out" / f"{paint_name}.png")[..., :3].astype(np.float64)
+            assert base.shape == pnt.shape, (base.shape, pnt.shape)
+            lb, lp = tl.lin(base) @ LUM, tl.lin(pnt) @ LUM
+            if kind == "red":
+                is_k = (base[..., 0] > 1.6 * base[..., 1]) & (base[..., 0] > 1.3 * base[..., 2])
+            else:
+                is_k = (lb > 0.30) & (base[..., 0] < 1.15 * base[..., 1])
+            is_k = is_k.astype(np.float64)
+            L = np.log(np.clip(lp, 1e-4, None) / np.clip(lb, 1e-4, None)) * is_k
+            near = lambda a_, r_: tl.box_blur(a_, r_)
+            cov1, cov2 = near(is_k, 1), near(near(is_k, PAINT_BROAD), PAINT_BROAD)
+            covs = near(near(is_k, PAINT_SMOOTH), PAINT_SMOOTH) if PAINT_SMOOTH else cov1
+            fine_ = (near(near(L, PAINT_SMOOTH), PAINT_SMOOTH) if PAINT_SMOOTH else near(L, 1)) / np.maximum(covs, 1e-5)
+            broad = near(near(L, PAINT_BROAD), PAINT_BROAD) / np.maximum(cov2, 1e-5)
+            wr = (fine_ - broad) * tl.smoothstep(0.5, 0.9, covs) * tl.smoothstep(0.15, 0.35, cov2)
+            hgt, wid = lb.shape
+            r_ = math.radians(deg)
+            toward = np.array([math.sin(r_), math.cos(r_), 0.0])
+            right = np.array([math.cos(r_), -math.sin(r_), 0.0])
+            x = wid / 2 - 0.5 + (P[ts_] @ right) * 1000 * PAINT_PXMM
+            y = hgt / 2 - 0.5 + (P[ts_, 2] - floor - centre_h) * 1000 * PAINT_PXMM
+            inside = (x > 0) & (x < wid - 1) & (y > 0) & (y < hgt - 1)
+            w = np.clip(N[ts_].astype(np.float64) @ toward, 0, 1) ** 2 * inside
+            num += w * tl.bilinear(wr, x, y, wrap=False)
+            wsum += w
+            paint_rep["views"].setdefault(view, {})[kind] = dict(
+                pixels=int(is_k.sum()), wrinkle_log_p5_50_95=[round(float(v), 3) for v in np.percentile(wr[is_k > 0], (5, 50, 95))])
+        band[ts_] = num / (wsum + 0.15)
+    painted = on & (np.abs(band) > 0)
+    scale = PAINT_DEPTH / max(float(np.percentile(np.abs(band[painted]), 95)), 1e-6)
+    H[on] += (scale * band[on]).astype(np.float32)
+    tone[on] *= np.clip(np.exp(0.5 * np.minimum(band[on], 0)), 0.80, 1.0).astype(np.float32)    # creases a little darker
+    rough[kinds["red"]] = float(OPT.get("paint-rough", 0.85))       # the user picked 0.85 in game (1.0.0.4 test D)
+    rough[kinds["white"]] = float(OPT.get("paint-rough", 0.85)) + 0.05
+    paint_rep.update(depth_p95_mm=PAINT_DEPTH, mm_per_log=round(scale, 3), painted_texels=int(painted.sum()),
+                     height_p5_50_95_mm=[round(float(v), 3) for v in np.percentile(scale * band[painted], (5, 50, 95))])
+    log("painted wrinkles", json.dumps(paint_rep))
+
+# Trial b (2026-12-04): "the wrinkles look great. but the material itself looks, again, like leather." It was smooth (the
+# flat build) at roughness 0.40-0.55. The satin camisole of SLGerie (a well-made mod, CHAR_BASE_AlphaTest, no special
+# shader) carries its look in the maps alone [measured, CMS_Cami_v2 over HUM_F's upper abdomen at 2.66 texels/mm]: a
+# diagonal twill of 0.82 mm in the BM (fine luminance spread 53 % of the mean) and the NM (24 deg median tilt), and
+# roughness 0.89 (p5-p95 0.83-0.95). --weave=<mm> draws such a twill on the painted pieces' satin and white: ridges at
+# --weave-deg off the weft [mine, 45], round the body as a cylinder (the weft runs round it, the warp up it; on faces
+# turned up or down the warp runs out from the axis instead, blended by the normal), height --weave-amp mm and tone
+# spread --weave-tone [mine]. The seam of the angle is at the back's centre.
+weave_rep = None
+if OPT.get("weave"):
+    period = float(OPT["weave"])
+    w_deg, w_amp, w_tone = (float(OPT.get(k, d)) for k, d in (("weave-deg", 45), ("weave-amp", 0.06), ("weave-tone", 0.20)))
+    on_w = np.isin(piece, [names.index(nm_) for nm_ in PAINT_PIECES if nm_ in names]) & np.isin(mat, ("satin", "white"))
+    ws = np.flatnonzero(on_w)
+    Pm = mm[ws].astype(np.float64)
+    cx, cy = np.median(Pm[:, 0]), np.median(Pm[:, 1])
+    r = np.hypot(Pm[:, 0] - cx, Pm[:, 1] - cy)
+    s = np.arctan2(Pm[:, 0] - cx, Pm[:, 1] - cy) * r                     # along the weft, round the body
+    nz2 = np.clip(N[ws, 2].astype(np.float64), -1, 1) ** 2
+    ca, sa = math.cos(math.radians(w_deg)), math.sin(math.radians(w_deg))
+    ridge = lambda u_, v_: np.sin(2 * math.pi * (u_ * ca + v_ * sa) / period)
+    h = (1 - nz2) * ridge(s, Pm[:, 2]) + nz2 * ridge(s, -np.sign(N[ws, 2]) * r)
+    H[ws] += (w_amp * h).astype(np.float32)
+    tone[ws] *= (1 + w_tone * 0.5 * h).astype(np.float32)
+    weave_rep = dict(period_mm=period, deg=w_deg, amp_mm=w_amp, tone=w_tone, texels=int(len(ws)),
+                     texels_per_period_median=round(float(np.median(tpm[ws])) * period / 1000, 2))
+    log("weave", json.dumps(weave_rep))
 log("materials", {k: int((mat == k).sum()) for k in sorted(set(mat.tolist()))}, "%.0f s" % (time.time() - T0))
 
 # The badge: discreet, as on Pop Princess (the user, 2026-12-04): a woven label in the satin's own red, a little darker and
@@ -475,7 +580,7 @@ def stats(sel):
 
 
 rep = dict(item=ITEM, size=SIZE, texels=n, fill=round(n / SIZE ** 2, 3), clear_block=list(clear), scans=scan_rep, drawn=drawn,
-           badge=badge_rep, folds=fold_rep, colours=colours, solved=solved, tone_over_1_share=clipped, height_steps=steps,
+           badge=badge_rep, folds=fold_rep, painted=paint_rep, weave=weave_rep, colours=colours, solved=solved, tone_over_1_share=clipped, height_steps=steps,
            materials={k: stats(mat == k) for k in sorted(set(mat.tolist()))}, seconds=round(time.time() - T0))
 REPORT.write_text(json.dumps(rep, indent=1) + "\n", encoding="utf-8", newline="\n")
 log(json.dumps({k: rep[k] for k in ("colours", "drawn", "tone_over_1_share", "height_steps", "seconds")}))

@@ -79,6 +79,8 @@ The character in the pictures has a face from [Faces of Faerun](https://mod.io/g
 
 None. The Hello Owlie Outfit uses Larian's own mod system and nothing else: **no Script Extender and no other mods required.**
 
+*Follow me on [Patreon](https://www.patreon.com/c/djgLXXII) (free) to hear about my new mod releases and updates. Tips are welcome on [Ko-fi](https://ko-fi.com/djglxxii).*
+
 ## Images
 
 Each image has two copies, and changing one does not change the other:

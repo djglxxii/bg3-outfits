@@ -127,3 +127,27 @@ Uploaded 2026-12-04: the tier image on Supporter (Patreon keeps it at 400x174); 
 post draft and as its thumbnail (kept at 1080x720); the cover through Edit page -> Page details, then Publish there on
 the user's word ("Publish it for me"). Patreon stores the cover at 1920x480 and asks for at least 2500x625 at 4:1;
 phones crop it to 2.5:1. That Publish saved the layout only: the dashboard still lists "Publish your page" (2 of 5).
+
+## The Patreon line on mod pages
+
+2026-12-04: every live mod.io page (25: the outfits, Bagception, Tutorial Chest: Camped Out, More Hirelings, More
+Hirelings 2 and its packs) ends with one italic line after its Requirements section:
+*Follow me on [Patreon](https://www.patreon.com/c/djgLXXII) (free) to hear about my new mod releases and updates.*
+The user wanted it discreet ("I dont want to make it look like Im begging because I am not") and chose the wording
+step by step. Sent with `PUT /games/6715/mods/{id}` (`description`), then every page was read back: each was its
+old text plus the line (mod.io dropped a blank first line from 11 of them). mod.io's Terms of Use (section 10, links
+to other sites) and Acceptable Use Policy (section 2, spam and illegal soliciting) don't restrict it. The repo's
+saved descriptions and `docs/modio-listing-template.md` carry the line, so new listings get it. The Nexus draft of
+the pack got the same line on 2026-12-04 (PATCH description, read back), replacing its tip-jar "Support" section.
+
+2026-12-04, Nexus: the four published mods (Bagception Extended 25835, Camp Clothes Tailor 25968, Hireplicity 25309,
+Randomized Disguise Self 23291) end with the same line in BBCode (`[i]Follow me on [url=...]Patreon[/url] (free) to
+hear about my new mod releases and updates.[/i]`), after a blank line. Sent with `PATCH /v3/mods/{long id}`; each was
+read back and starts with its old stored text unchanged. Nexus stores a newline as `\n<br />` and a backslash as
+`&#92;`: undo both before sending a description back. Their description sources live outside this repo.
+
+2026-12-04, Ko-fi: the user asked for the Ko-fi link "just like you did with the patreon" on every mod page. The
+same italic line now ends with "Tips are welcome on [Ko-fi](https://ko-fi.com/djglxxii)." on all 25 mod.io pages, the
+four Nexus mods and the Nexus pack draft (30 pages; each backed up, sent, read back: the Ko-fi link present and the
+rest unchanged). The repo's saved descriptions and `docs/modio-listing-template.md` carry it too. See
+`docs/kofi-page.md`.

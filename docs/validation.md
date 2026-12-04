@@ -3430,3 +3430,25 @@ user's option 1). The installed pak matched the build (sha256), the profile show
 The user, in game: "that actually looks pretty good. It looks more natural, like the clothing is actually resting on
 the body rather than being, like I said previously, "painted" on." Body Type 1, the race not named. Not yet checked:
 the other Body Type 1 races, the texture look (to be discussed), the headband tails A/B.
+
+### 1.0.0.4: the top's satin, three tests in the bag (built and deployed 2026-12-04, not seen in game yet)
+
+Trial b's painted wrinkles (front view only, 0.5 mm at p95) on the top, under three materials, as test items D, E and F
+(`projects/kunoichi-clothes-{d,e,f}`, the clothes GLB under each module's names; the rest of each item is 1.0.0.3's flat
+build). Trial b itself, at roughness 0.55, read as leather in Blender (the user: "the material itself looks, again,
+like leather"); the sheet is `projects/kunoichi/review/paint-trial-c.png`.
+- D: roughness 0.85, no weave. E: 0.85 with a 1 mm twill (`--weave=1.0`, 45 deg, 0.06 mm, tone 0.20). F: the twill at 0.70.
+- How to read it: if D and E look alike at play distance, the weave only matters up close and roughness decides; if
+  F still reads as leather in game, the sheen has to come from somewhere other than gloss; if D looks flat or cotton-like
+  and F looks like satin, the answer is between 0.70 and 0.85.
+- The installed pak matched the build byte for byte; the profile showed 1.0.0.4. Only the front was painted: the back
+  and sides of the top carry no wrinkles yet.
+- Seen in game 2026-12-04, Body Type 1. The user picked D: "D looks the best. closest to what I imagine the source
+  picture looks like". So roughness 0.85 and no weave; the twill (E) and the extra gloss (F) were not better.
+
+### 1.0.0.5: test D as the Top and Skirt, the sides painted too (built and deployed 2026-12-04, not seen in game yet)
+
+D's material (roughness 0.85, no weave) with the top's wrinkles painted from three views: the front and both sides
+(`out/paint-top-90.png`, `paint-top-270.png`; the back is bare). Sheet: `projects/kunoichi/review/paint-sides.png`.
+Height steps 433 (243 with the front alone). The rest of the item is still the flat placeholder; the test items D-F
+are out of the bag. The installed pak matched the build byte for byte; the profile showed 1.0.0.5.

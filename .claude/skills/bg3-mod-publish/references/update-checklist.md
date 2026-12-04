@@ -21,8 +21,9 @@
 
 ## After
 - [ ] `publish_status.py` shows the new version on the site; the registry check says ok.
-- [ ] A new mod, or a content update (a new body type, a new outfit in the pack), gets a Patreon post; a bug fix doesn't (`references/patreon.md`, "A post for every mod that goes live"):
+- [ ] A new mod, or a content update (a new body type, a new outfit in the pack), gets a Patreon post, and the same post on Ko-fi (`references/kofi.md`); a bug fix doesn't (`references/patreon.md`, "A post for every mod that goes live"):
   its text shown with the go-live step, published once the mod is live and public, its URL recorded.
 - [ ] A new mod also gets its line in the Patreon About text's running list (`docs/patreon-page.md`, "About").
+- [ ] ...and in the pinned Ko-fi post's list (`docs/kofi-page.md`, "Pinned post"; `references/kofi.md`).
 - [ ] `registry.json` and `docs/validation.md` record the release (id, version, date, what the user approved).
 - [ ] A handbook entry for anything new learned (AGENTS.md). Mark a route "tested" in this skill once it passes.
