@@ -1,0 +1,24 @@
+{
+ "PP_SkirtHike960": {
+  "faces": 6560,
+  "centre_back_squeeze": 0.672,
+  "wound_against_majority": 0
+ },
+ "PP_SkirtHike990": {
+  "faces": 6560,
+  "centre_back_squeeze": 0.55,
+  "wound_against_majority": 0
+ },
+ "PP_BriefsHike": {
+  "faces": 148,
+  "matched": 136,
+  "strip": 12,
+  "strip_scale": 0.503,
+  "mirrored": false,
+  "patch_centre": [
+   0.0774,
+   0.0986
+  ],
+  "wound_against_majority": 0
+ }
+}

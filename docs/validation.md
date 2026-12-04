@@ -63,6 +63,36 @@ The earlier Linux guide's open questions about unknown glove/head/cloak/combat
 parents were resolved for the specific presets documented here. Other parents
 still need individual verification.
 
+## Pop Princess Peekaboo skirt test 1.0.0.6, seen in game 2026-12-03: A (back hem 0.96) picked
+
+The user asked for the Peekaboo skirt's hem to angle up "from the front to the back", the back "hiked up just enough so
+that the bottom of the buttocks are visible", and picked two heights from the clay sheet
+(`projects/pop-princess/review/skirt-hike-v1.png`): "make two, 0.96 and 0.99, and build the test". Test mod
+`PopPrincessTest` (bundle `projects/pop-princess-test`), straight into the Tutorial Chest, Body Type 1 (HUM_F) only:
+- **A, "Peekaboo Test A: back hem 0.96"** (`projects/pop-princess-test-hike960`) and **B, "Peekaboo Test B: back hem
+  0.99"** (`-hike990`): the Peekaboo tee as passed, the skirt with its hem on one plane from z 0.88 in front to 0.96 / 0.99
+  at the centre back (side 0.915 / 0.928; 16.5 / 22.1 degrees), and the briefs with the thong's back strip kept up the
+  cleft to z 1.08 (it was trimmed at 1.03 under the level skirt). Method: docs/developer-handbook.md, 2026-12-03 "A hem
+  tilted toward the back". The clothes item's maps unchanged; the pleats' paint is squeezed to 0.67 / 0.55 of its length
+  at the centre back.
+- **Offline pose check** [measured, `tools/check_pop_princess_skirt_hike.py`,
+  `projects/pop-princess/review/skirt-hike-measure.json`], against the passed level skirt in HUM_F idle, walk, run,
+  sprint, sneak walk and sneak and ELF_F idle, walk and run: no worse anywhere. Idle, walks and runs 0 frames through
+  (all three). Sprint the same as passed (43 mm at the front thigh and hips, the front is unchanged). Sneak walk better at
+  the back: back thigh 0 mm (level 51), seat 31 / 6 mm (level 44). Hands inside the skirt in the walks 10-11 mm (level
+  9-14). Seat bare from straight behind, in motion: level 3%, A 32-46%, B 62%; from 40 degrees above: level 0%, A 8-11%,
+  B 22-31% (the share counts z 0.86-1.08, so the level skirt's 3% is thigh under its hem).
+- **Built:** garment check 0 folded or mis-wound UV triangles and 0 rest crossings on all three meshes of each item;
+  distance versions 8,095 / 5,907 (A) and 7,963 / 5,849 (B) triangles at 12 and 25 m. Pak SHA-256 `014dfb54b56dab39...`.
+- **Installed 2026-12-03** with BG3 and the Toolkit closed: the installed pak matches the build; the mod list has
+  `PopPrincessTest` at 1.0.0.6 beside Pop Princess 1.0.0.28 (21 entries). Not a Toolkit mod: no sync. Not committed.
+- How to read it [mine]: if A shows the lower curve of the seat from a normal camera and B shows too much, the real
+  skirt takes 0.96; if A hides it in motion, B (or between). Check also that the front looks as it did, the back hem
+  reads as a smooth rise and not a step, the thong strip sits in the cleft with no gap, and the squeezed pleat paint at
+  the back doesn't read as wrong.
+- **The user, in game (2026-12-03): A picked.** "A is just right. B is too overt. Looks great, I'll go with that." The
+  Peekaboo item takes skirt A and the briefs with the strip from 1.0.0.29 (below).
+
 ## Pop Princess Outfit: Toolkit identity, 1.0.0.24 built, synced and installed (2026-12-03)
 
 The user created the Toolkit project `PopPrincessOutfit` on 2026-12-03. The Toolkit named the module folder
@@ -109,6 +139,29 @@ template UUIDs and handles are unchanged.
   entries) and synced (a second dry run: 96 files matching). Backup: `projects/pop-princess/toolkit-backup/20261203-201400`.
   **Seen in game 2026-12-03: passed on Body Type 1.** The user: "everything looks perfect and looks fine on each of our
   BT1 races" (the choker's fit and lace, the navel bar, the icon and the backpack).
+- **1.0.0.29** (Version64 36028797018963997, SHA-256 `7fce53e4306bbc10...`): the Peekaboo Tee and Skirt takes the
+  Peekaboo test's skirt A, its hem rising from z 0.88 in front to 0.96 at the back, and the briefs with the thong's back
+  strip kept up the cleft (`PP_SkirtHike960`, `PP_BriefsHike`; `tools/export_pop_princess.py`, "clothes"); the Modest
+  set stays level. Its meshes are test A's (13,056 triangles in the skirt; 12,441 / 8,095 / 5,907 at distance), on the
+  same maps. The 1.0.0.28 GLB is kept in `reference/game/workbench/pre-hike/`. Installed (equal to the build, one Pop
+  Princess entry at 1.0.0.29, 21 entries with `PopPrincessTest`) and synced: the dry run listed 28 files changed, the
+  clothes GR2 and 27 LSF files whose content converts to the same LSX (checked on two unchanged items' files); a second
+  dry run: 96 files matching. Backup: `projects/pop-princess/toolkit-backup/20261203-210411`. Seen in game as test A
+  (above); the item itself not yet. Not committed.
+- **1.0.0.30** (Version64 36028797018963998, SHA-256 `1ef034de61b15374...`): only the publish logo changed. The new
+  cover shows all four worn items in a 2 x 2 grid, with "(also as the Modest Tee and Skirt)" under the Peekaboo panel,
+  and a new hero painting with the 0.96 hem, the choker and the navel bar (`projects/pop-princess/thumbnail-brief.md`).
+  The labels' line spacing was opened from -8 to 0 px after the user saw "Leg" touch "Janes" (`clear_spacing` in
+  `tools/compose_thumbnail.py`); rebuilt under the same version, never installed before that. The staged
+  `mod_publish_logo.png` matches the cover pixel for pixel. The turnaround sheet was redone to match. Installed (equal
+  to the build, one Pop Princess entry at 1.0.0.30) and synced: logo, Toolkit thumbnail and the 27 LSF files that
+  differ bytewise on every build; a second dry run: 96 files matching. Backup:
+  `projects/pop-princess/toolkit-backup/20261203-220814`.
+- **Publish Local 1.0.0.31**, by the user: audited with `tools/audit_publish_local.py pop-princess`, passed (94 files
+  identical; only ours has the top-level `.loca`; `GUI/metadata.lsf` and `meta.lsx` differ as allowed; the logo is in).
+  Version64 36028797018963999, MD5 `68bf8fcec3ca8f25cdc5791a761751d0`, PublishHandle 0. Profile entry raised to both,
+  BG3 and the Toolkit closed: only those two lines changed, 221 lines and 26 entries before and after, CRLF kept.
+  Backup: `projects/pop-princess/dist/deployment-backups/20261203-221108-raise-1.0.0.31/`. Next build > 1.0.0.31.
 
 ## Dragon Officer Outfit on Body Type 3, 1.0.0.18 (and Outfit Pack 1.0.0.18), seen in game 2026-12-03: passed
 

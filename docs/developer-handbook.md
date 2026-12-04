@@ -57,6 +57,50 @@ links to them:
 
 ## Entries
 
+### 2026-12-03 · Toolkit and release · The cover composer's 2 × 2 grid: four panels cut from the three-item plate, and a note under a label (Pop Princess)
+`tools/compose_thumbnail.py` now builds four panels when the spec lists four items: the plate's right-hand column (two
+stacked panels, x 1189-1809) is copied, evened in height and narrowed, and set down twice; the old left panel is erased
+and the backdrop between is the plate's own gap texture, mirrored and feathered. Three faults showed only at full size,
+not at 320 px: the old item pictures still inside the copied panels (the inside mask stopped at their bright pixels;
+fixed by taking the outline only within 45 px of each side), the old tall panel's outline at x 645 (erase from x 600)
+and a hard edge round the fill (feather plus a dark ramp). An item's optional fourth field is a note, set in italics
+under its label: the user wanted the Peekaboo panel to say the Modest version exists rather than spend a panel on it.
+- Evidence: `projects/pop-princess/thumbnail.json`, `projects/pop-princess/thumbnail-brief.md` ("Panels"),
+  `docs/modio-thumbnail-template.md` ("Panel layouts").
+- Status: open
+
+### 2026-12-03 · Character renders · Finding an NPC's look: name handle, level character, character visual (Nym Orlith for Pop Princess)
+An NPC is not a root template you can search by name. The chain that worked: `bg3_loca` on her name gives the handles;
+the level characters that use one (`Mods/GustavDev/Levels/<level>/Characters/_merged.lsf`, in Gustav.pak; Nym was in
+BGO_Main_A, not the CTY levels) give her `CharacterVisualResourceID`; `CharacterVisuals_GustavDev` holds that visual
+(head, hair, piercings by locator, three material presets and her own values); the head's own bank
+(`Characters/Elves/Heads/[PAK]_ELF_F_Head_E`) gives its materials. Her template chain says the body: a Seldarine drow on
+`Elves_Female`, so Body Type 1. A preset with `ForcePresetValues` True (her skin) is applied after the visual's own
+values, the others before (`reference/game/nym-promo/prep_nym.py`). Minthara's prep and the companion bake then took her
+with only the ids changed; the outfit side is the Serelith render's (tools/render_lods.py's scene). The user dropped her
+after the first full render: "eh I don't like her skin tone with this outfit. let's go back to Serelith". Next time [mine]:
+show a quick body render in the outfit's colours before the head work, so a character's skin can be judged against
+the outfit early.
+- Evidence: `reference/game/nym-promo/` (local: `prep_nym.py`, `render_nym.py`, `renders/nym-face-v1.png`,
+  `renders/nym-body-v1.png`).
+- Status: open
+
+### 2026-12-03 · Modelling · A hem tilted toward the back: one plane, each column's rows stretched, so the passed skirt's faces, UVs and maps carry over (Pop Princess Peekaboo test)
+The Peekaboo skirt's hem rises from z 0.88 in front to 0.96 or 0.99 at the centre back (the user's two heights) on one flat
+plane through the level hem (`--hem-back` in tools/create_pop_princess_skirt.py). Below the seam each pleat column's rows are
+stretched to its own hem, `zrow = SEAM - (SEAM - z)(SEAM - hemz)/(SEAM - HEM)`, so the pleat count, depth (12 mm at every
+hem point) and face list stay as passed: the variants take PP_Skirt's UVs loop for loop and wear the clothes item's maps
+unchanged (tools/uv_pop_princess_skirt_hike.py). Costs [measured]: the pleats' paint is squeezed to 0.67 / 0.55 of its
+length at the centre back; the back hem sits above where the weights turn into the legs (z 1.00-0.93), so its leg share
+drops to 81% / 50% (the level skirt: 100%). Raising a hem uncovers what it hid: the thong's back strip, trimmed at 1.03
+for the level skirt, had to be restored up the cleft to 1.08 (PP_BriefsHike).
+- Evidence: projects/pop-princess/review/skirt-hike-v1.png; stage3-PP_SkirtHike960.json, stage4-skirt-hike-skin.json,
+  stage5-skirt-hike-uv.json in the same folder. In game (2026-12-03) the user picked 0.96: "A is just right. B is too
+  overt" (docs/validation.md, "Pop Princess Peekaboo skirt test 1.0.0.6"). For a seat that should just show, the hem at
+  the buttock crease plus about 2-3 cm [measured: crease z 0.93-0.94, picked 0.96] read right; at the fullest point it was
+  too much.
+- Status: open
+
 ### 2026-12-03 · Release · A black item on a transparent icon reference is black on black for the image model
 The icon reference is RGBA, and the RGB under alpha 0 is black, so a black lace choker all but vanished in it (opened in
 a viewer it showed as a ring of faint dots). Composite the reference on mid grey (150, 150, 155) before attaching it, and

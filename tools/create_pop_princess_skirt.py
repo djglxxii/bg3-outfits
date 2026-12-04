@@ -14,7 +14,14 @@ the top edge at 2 mm. The band's shirring is painted at stage 6. Its top stays w
 the user passed in game; the approved front view paints it about 2 cm lower (world z 1.137 at the centre front).
 
   blender.cmd --background reference/game/workbench/pop-princess.blend --python-exit-code 1
-      --python tools/create_pop_princess_skirt.py -- [--save]
+      --python tools/create_pop_princess_skirt.py -- [--save] [--hem-back=<z> --name=<object> --coll=<collection>]
+
+--hem-back (2026-12-03, the user: angle the hem "from the front to the back, a smooth angle upwards", so the back is
+"hiked up just enough so that the bottom of the buttocks are visible"; a test for the Peekaboo set): the hem becomes one
+flat cut, a plane tilted about x, at pl.HEM (0.88) at the front and <z> at the back, the sides between, set by each
+column's y on the level hem. Below the band's seam every column's rows are stretched to its hem; the pleats keep their
+depth by their share of the length (12 mm at every hem point), the radius is the table's at the row's new height.
+Without it the skirt is built exactly as before. Build a test under its own --name and --coll so PP_Skirt is untouched.
 
 Coordinates are Blender's (x her left, y front, z up, metres). Faces tagged in PP_Region: band 70, pleats 71, lining 72,
 edges 73 (the closed top and hem).
@@ -40,8 +47,11 @@ import meshlib as ml  # noqa: E402
 ARGS = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
 OPT = dict(a[2:].split("=", 1) for a in ARGS if a.startswith("--") and "=" in a)
 SAVE = "--save" in ARGS
-REPORT = Path(OPT.get("report", ROOT / "projects/pop-princess/review/stage3-skirt.json"))
-COLL, MAT, ATTR = "PP_SkirtItem", "PP_Skirt", "PP_Region"
+HEM_BACK = float(OPT["hem-back"]) if "hem-back" in OPT else None          # the hiked test's hem at the back (m)
+NAME = OPT.get("name", "PP_Skirt")
+REPORT = Path(OPT.get("report", ROOT / ("projects/pop-princess/review/stage3-skirt.json" if HEM_BACK is None
+                                        else f"projects/pop-princess/review/stage3-{NAME}.json")))
+COLL, MAT, ATTR = OPT.get("coll", "PP_SkirtItem"), "PP_Skirt", "PP_Region"
 TAGS = dict(band=70, pleats=71, lining=72, edge=73)
 
 # as tested (tools/create_pop_princess_test.py, 1.0.0.5 B)
@@ -83,6 +93,21 @@ def point(z, ai, out):
     return (r * math.cos(a), pl.AXIS_Y + r * math.sin(a), z)
 
 
+# the hem: level at pl.HEM, or one plane from pl.HEM at the front to HEM_BACK at the back (--hem-back)
+hem_y = np.array([pl.AXIS_Y + radius(pl.HEM, ai) * math.sin(angles[ai]) for ai in range(m)])
+if HEM_BACK is None:
+    hemz = np.full(m, pl.HEM)
+else:
+    hemz = pl.HEM + (HEM_BACK - pl.HEM) * (hem_y.max() - hem_y) / (hem_y.max() - hem_y.min())
+
+
+def zrow(z, ai):
+    """A row's height in column ai: the level skirt's rows below the seam, stretched to that column's hem."""
+    if HEM_BACK is None or z >= SEAM:
+        return z
+    return float(SEAM - (SEAM - z) * (SEAM - hemz[ai]) / (SEAM - pl.HEM))
+
+
 # --- rows --------------------------------------------------------------------------------------------------------------
 bz = np.r_[np.linspace(pl.TOPZ, SEAM + EASE, 5), SEAM]                    # the band, its seam last
 pz = np.linspace(SEAM, pl.HEM, int(round((SEAM - pl.HEM) / DZ)) + 1)       # the pleats, from the seam down
@@ -95,7 +120,7 @@ for z in bz:
 pv = [[band[-1][ai] for ai, _ in cols]]                                    # the seam row: pleats flat, welded per angle
 for z in pz[1:]:
     pv.append([len(V) + k for k in range(n)])
-    V += [point(z, ai, depth(z) * t) for ai, t in cols]
+    V += [point(zrow(z, ai), ai, depth(z) * t) for ai, t in cols]
 N_OUT = len(V)
 
 # --- the outside: band quads, then pleats (a wall's top at the seam is a triangle) ------------------------------------
@@ -119,9 +144,11 @@ if np.cross(q[1] - q[0], q[2] - q[0]) @ np.r_[q[0][:2] - [0, pl.AXIS_Y], 0] < 0:
 allz = list(bz) + list(pz[1:])
 lin = []
 for i, z in enumerate(allz):
-    zl = z - THICK if i == 0 else (z + THICK if i == len(allz) - 1 else z)
     lin.append([len(V) + ai for ai in range(m)])
-    V += [point(zl, ai, -THICK)[:2] + (zl,) for ai in range(m)]
+    for ai in range(m):
+        zr = zrow(z, ai)
+        zl = zr - THICK if i == 0 else (zr + THICK if i == len(allz) - 1 else zr)
+        V.append(point(zl, ai, -THICK)[:2] + (zl,))
 P = np.array(V)
 LF = []
 for i in range(len(lin) - 1):
@@ -159,17 +186,17 @@ for k in range(n):                                                         # the
 # --- the object ----------------------------------------------------------------------------------------------------------
 part = ml.Part()
 part.add([Vector(v) for v in V], F, tags)
-obj, tris = ml.make_object("PP_Skirt", part, COLL, MAT, tag_attr=ATTR)
+obj, tris = ml.make_object(NAME, part, COLL, MAT, tag_attr=ATTR)
 print(f"OUT skirt: {len(V)} vertices ({N_OUT} outside), {len(F)} faces, {tris} triangles (test B 12,992); band {BAND_W * 1000:.0f} mm "
       f"from z {pl.TOPZ:.3f} to the seam at {SEAM:.4f}, {BAND_OUT * 1000:.1f} mm proud; {len(pz) - 1} pleat rows, hem {pl.HEM}")
 
 # --- checks --------------------------------------------------------------------------------------------------------------
-me = {"PP_Skirt": ml.world_mesh(obj, triangles=True)}
-own, _ = ml.crossings(me, against=["PP_Skirt"])
+me = {NAME: ml.world_mesh(obj, triangles=True)}
+own, _ = ml.crossings(me, against=[NAME])
 body = bpy.data.objects["HUM_F_NKD_Body_A_Mesh"]
 BVw = [body.matrix_world @ v.co for v in body.data.vertices]
 SKIN = BVHTree.FromPolygons(BVw, [tuple(p.vertices) for p in body.data.polygons])
-TS = BVHTree.FromPolygons(me["PP_Skirt"][0], me["PP_Skirt"][1], all_triangles=True)
+TS = BVHTree.FromPolygons(me[NAME][0], me[NAME][1], all_triangles=True)
 hits = TS.overlap(SKIN)
 # which of the skirt's triangles cross the body, by part: the lining sits 3 mm inside the roots and may meet the skin at
 # the waist, where the outside and the skin both hide it (test B: 0 fails, passed in game)
@@ -180,7 +207,7 @@ by = {}
 for a, _b in hits:
     by[tri_tag[a]] = by.get(tri_tag[a], 0) + 1
 names = {v: k for k, v in TAGS.items()}
-print("OUT self crossings", own["PP_Skirt"])
+print("OUT self crossings", own[NAME])
 print("OUT crossing the body:", {names[k]: v for k, v in sorted(by.items())} or 0)
 so = ml.skin_offsets([Vector(v) for v in P[:N_OUT]], SKIN)
 zo = P[:N_OUT, 2]
@@ -210,10 +237,18 @@ for z in (pl.TOPZ, SEAM + EASE, SEAM, 1.10, 1.00, 0.95, 0.90, pl.HEM):
     off = [(R[k, a] - info["skin"][k, a]) * 1000 for a in (side, front, back)]
     print(f"OUT z {z:.3f}: roots off the skin side {off[0]:.1f}, front {off[1]:.1f}, back {off[2]:.1f} mm; "
           f"pleats {depth(z) * 1000:.1f} mm deep")
-REPORT.write_text(json.dumps(dict(tris=tris, vertices=len(V), crossings_self=own["PP_Skirt"],
+if HEM_BACK is not None:
+    side = int(np.argmin(np.abs((angles + np.pi) % (2 * np.pi) - np.pi)))
+    print(f"OUT hem: front {hemz.min():.4f}, her left side {hemz[side]:.4f}, back {hemz.max():.4f}; "
+          f"the plane rises {(hemz.max() - hemz.min()) * 1000:.0f} mm over {(hem_y.max() - hem_y.min()) * 1000:.0f} mm front to back "
+          f"({math.degrees(math.atan2(hemz.max() - hemz.min(), hem_y.max() - hem_y.min())):.1f} deg)")
+REPORT.write_text(json.dumps(dict(tris=tris, vertices=len(V), crossings_self=own[NAME],
                                   crossings_body={names[k]: v for k, v in by.items()}, off_skin_mm=rep,
                                   lining_inside=int((sl < 0).sum()), band_mm=BAND_W * 1000, band_out_mm=BAND_OUT * 1000,
-                                  seam_z=SEAM, top_z=pl.TOPZ, hem_z=pl.HEM), indent=1), encoding="utf-8")
+                                  seam_z=SEAM, top_z=pl.TOPZ, hem_z=pl.HEM,
+                                  **({} if HEM_BACK is None else dict(hem_front=round(float(hemz.min()), 4),
+                                                                      hem_back=round(float(hemz.max()), 4)))),
+                              indent=1), encoding="utf-8")
 if SAVE:
     bpy.ops.wm.save_mainfile()
     print("OUT saved", bpy.data.filepath)

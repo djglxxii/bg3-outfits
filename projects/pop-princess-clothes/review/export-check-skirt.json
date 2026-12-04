@@ -54,7 +54,7 @@
     {
       "status": "ok",
       "check": "texel density",
-      "detail": "1580 texels/m at 2048; target at least 1300"
+      "detail": "1724 texels/m at 2048; target at least 1300"
     },
     {
       "status": "ok",
@@ -79,7 +79,7 @@
     {
       "status": "warn",
       "check": "edge length",
-      "detail": "95% of edges are under 12.8 mm; the repo guideline is about 10 mm at shoulders, elbows, hips and knees (elsewhere longer edges are fine)"
+      "detail": "95% of edges are under 12.7 mm; the repo guideline is about 10 mm at shoulders, elbows, hips and knees (elsewhere longer edges are fine)"
     },
     {
       "status": "ok",
@@ -94,7 +94,7 @@
     {
       "status": "warn",
       "check": "faces point away from the body",
-      "detail": "2761 faces within 3 cm of the skin face into it; recalculate normals unless they are a deliberate inner rim or two-sided card"
+      "detail": "2893 faces within 3 cm of the skin face into it; recalculate normals unless they are a deliberate inner rim or two-sided card"
     }
   ],
   "metrics": {
@@ -105,18 +105,18 @@
     "uv_overlap_percent": 0.0,
     "uv_folded_triangles": 0,
     "uv_triangles_wound_against_their_side": 0,
-    "texels_per_metre_at_2048": 1580,
+    "texels_per_metre_at_2048": 1724,
     "triangles": 13056,
-    "edge_length_p95_mm": 12.8,
+    "edge_length_p95_mm": 12.7,
     "edges_over_15mm_percent": 0.6,
     "self_intersecting_faces": 0,
     "body": "HUM_F_NKD_Body_A_Mesh",
     "rest_offset_mm": {
       "p5": -0.8,
-      "median": 6.0,
-      "p95": 54.0
+      "median": 4.7,
+      "p95": 46.5
     },
-    "inward_facing_faces_near_body": 2761
+    "inward_facing_faces_near_body": 2893
   },
   "poses": {},
   "summary": {

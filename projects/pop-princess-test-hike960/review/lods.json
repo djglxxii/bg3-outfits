@@ -1,0 +1,441 @@
+{
+ "body": "HUM_F",
+ "settings": {
+  "levels": [
+   {
+    "from": 6,
+    "tolerance_mm": 0.75
+   },
+   {
+    "from": 12,
+    "tolerance_mm": 1.75
+   },
+   {
+    "from": 25,
+    "tolerance_mm": 3
+   }
+  ],
+  "unseen_border_mm": 8
+ },
+ "close_up": {
+  "HUM_F_ARM_PopPrincessTestHike960_Briefs_2S": 148,
+  "HUM_F_ARM_PopPrincessTestHike960_Skirt": 13056,
+  "HUM_F_ARM_PopPrincessTestHike960_Top_2S": 22568
+ },
+ "seen": {
+  "HUM_F_ARM_PopPrincessTestHike960_Briefs_2S": 134,
+  "HUM_F_ARM_PopPrincessTestHike960_Skirt": 9633,
+  "HUM_F_ARM_PopPrincessTestHike960_Top_2S": 22471
+ },
+ "kept": {
+  "HUM_F_ARM_PopPrincessTestHike960_Briefs_2S": 146,
+  "HUM_F_ARM_PopPrincessTestHike960_Skirt": 10538,
+  "HUM_F_ARM_PopPrincessTestHike960_Top_2S": 22568
+ },
+ "levels": [
+  {
+   "from": 6,
+   "tolerance_mm": 0.75,
+   "meshes": {
+    "HUM_F_ARM_PopPrincessTestHike960_Briefs_2S": {
+     "triangles": 138,
+     "vertices": 111,
+     "surface_mm": [
+      0.0,
+      0.18,
+      0.18
+     ],
+     "texture_mm": [
+      0.0,
+      0.03,
+      0.07
+     ],
+     "posed_mm": {
+      "walk-a": [
+       0.19,
+       0.2
+      ],
+      "walk-b": [
+       0.18,
+       0.2
+      ],
+      "sprint-a": [
+       0.14,
+       0.17
+      ],
+      "sprint-b": [
+       0.14,
+       0.17
+      ]
+     },
+     "pixels_99": 0.12,
+     "bones": 4
+    },
+    "HUM_F_ARM_PopPrincessTestHike960_Skirt": {
+     "triangles": 6075,
+     "vertices": 3784,
+     "surface_mm": [
+      0.01,
+      0.39,
+      0.8
+     ],
+     "texture_mm": [
+      0.02,
+      0.17,
+      0.29
+     ],
+     "posed_mm": {
+      "walk-a": [
+       0.47,
+       0.82
+      ],
+      "walk-b": [
+       0.45,
+       0.81
+      ],
+      "sprint-a": [
+       0.67,
+       1.73
+      ],
+      "sprint-b": [
+       0.58,
+       1.45
+      ]
+     },
+     "pixels_99": 0.26,
+     "bones": 7
+    },
+    "HUM_F_ARM_PopPrincessTestHike960_Top_2S": {
+     "triangles": 6228,
+     "vertices": 3517,
+     "surface_mm": [
+      0.09,
+      0.56,
+      1.02
+     ],
+     "texture_mm": [
+      0.04,
+      0.27,
+      0.55
+     ],
+     "posed_mm": {
+      "walk-a": [
+       0.58,
+       1.0
+      ],
+      "walk-b": [
+       0.58,
+       0.99
+      ],
+      "sprint-a": [
+       0.6,
+       1.02
+      ],
+      "sprint-b": [
+       0.59,
+       0.94
+      ]
+     },
+     "pixels_99": 0.38,
+     "bones": 9
+    }
+   },
+   "triangles": 12441,
+   "come_through": {
+    "rest": 79,
+    "walk-a": 88,
+    "walk-b": 95,
+    "sprint-a": 93,
+    "sprint-b": 99
+   },
+   "skin_crossings": {
+    "rest": 407,
+    "walk-a": 481,
+    "walk-b": 461,
+    "sprint-a": 437,
+    "sprint-b": 428
+   },
+   "skin_crossings_close_up_mesh": {
+    "rest": 1348,
+    "walk-a": 1513,
+    "walk-b": 1448,
+    "sprint-a": 1459,
+    "sprint-b": 1440
+   }
+  },
+  {
+   "from": 12,
+   "tolerance_mm": 1.75,
+   "meshes": {
+    "HUM_F_ARM_PopPrincessTestHike960_Briefs_2S": {
+     "triangles": 107,
+     "vertices": 93,
+     "surface_mm": [
+      0.02,
+      1.36,
+      1.5
+     ],
+     "texture_mm": [
+      0.01,
+      0.16,
+      0.25
+     ],
+     "posed_mm": {
+      "walk-a": [
+       1.3,
+       1.53
+      ],
+      "walk-b": [
+       1.31,
+       1.53
+      ],
+      "sprint-a": [
+       1.28,
+       1.48
+      ],
+      "sprint-b": [
+       1.27,
+       1.46
+      ]
+     },
+     "pixels_99": 0.46,
+     "bones": 4
+    },
+    "HUM_F_ARM_PopPrincessTestHike960_Skirt": {
+     "triangles": 4051,
+     "vertices": 2674,
+     "surface_mm": [
+      0.06,
+      0.96,
+      1.97
+     ],
+     "texture_mm": [
+      0.05,
+      0.39,
+      0.86
+     ],
+     "posed_mm": {
+      "walk-a": [
+       1.06,
+       1.92
+      ],
+      "walk-b": [
+       1.03,
+       1.97
+      ],
+      "sprint-a": [
+       1.9,
+       4.11
+      ],
+      "sprint-b": [
+       1.71,
+       3.62
+      ]
+     },
+     "pixels_99": 0.32,
+     "bones": 7
+    },
+    "HUM_F_ARM_PopPrincessTestHike960_Top_2S": {
+     "triangles": 3937,
+     "vertices": 2277,
+     "surface_mm": [
+      0.18,
+      1.25,
+      2.58
+     ],
+     "texture_mm": [
+      0.08,
+      0.56,
+      1.4
+     ],
+     "posed_mm": {
+      "walk-a": [
+       1.36,
+       2.58
+      ],
+      "walk-b": [
+       1.37,
+       2.58
+      ],
+      "sprint-a": [
+       1.29,
+       2.45
+      ],
+      "sprint-b": [
+       1.28,
+       2.47
+      ]
+     },
+     "pixels_99": 0.42,
+     "bones": 9
+    }
+   },
+   "triangles": 8095,
+   "come_through": {
+    "rest": 79,
+    "walk-a": 101,
+    "walk-b": 109,
+    "sprint-a": 119,
+    "sprint-b": 115
+   },
+   "skin_crossings": {
+    "rest": 314,
+    "walk-a": 362,
+    "walk-b": 348,
+    "sprint-a": 350,
+    "sprint-b": 343
+   },
+   "skin_crossings_close_up_mesh": {
+    "rest": 1348,
+    "walk-a": 1513,
+    "walk-b": 1448,
+    "sprint-a": 1459,
+    "sprint-b": 1440
+   }
+  },
+  {
+   "from": 25,
+   "tolerance_mm": 3,
+   "meshes": {
+    "HUM_F_ARM_PopPrincessTestHike960_Briefs_2S": {
+     "triangles": 81,
+     "vertices": 77,
+     "surface_mm": [
+      0.3,
+      1.94,
+      1.99
+     ],
+     "texture_mm": [
+      0.07,
+      0.36,
+      0.45
+     ],
+     "posed_mm": {
+      "walk-a": [
+       1.82,
+       2.19
+      ],
+      "walk-b": [
+       1.8,
+       2.18
+      ],
+      "sprint-a": [
+       1.6,
+       1.9
+      ],
+      "sprint-b": [
+       1.68,
+       1.75
+      ]
+     },
+     "pixels_99": 0.31,
+     "bones": 4
+    },
+    "HUM_F_ARM_PopPrincessTestHike960_Skirt": {
+     "triangles": 3118,
+     "vertices": 2104,
+     "surface_mm": [
+      0.12,
+      1.47,
+      2.93
+     ],
+     "texture_mm": [
+      0.08,
+      0.74,
+      1.5
+     ],
+     "posed_mm": {
+      "walk-a": [
+       1.66,
+       3.01
+      ],
+      "walk-b": [
+       1.59,
+       3.02
+      ],
+      "sprint-a": [
+       2.8,
+       4.58
+      ],
+      "sprint-b": [
+       2.55,
+       3.97
+      ]
+     },
+     "pixels_99": 0.24,
+     "bones": 7
+    },
+    "HUM_F_ARM_PopPrincessTestHike960_Top_2S": {
+     "triangles": 2708,
+     "vertices": 1602,
+     "surface_mm": [
+      0.27,
+      1.93,
+      3.82
+     ],
+     "texture_mm": [
+      0.12,
+      0.93,
+      2.63
+     ],
+     "posed_mm": {
+      "walk-a": [
+       1.94,
+       3.67
+      ],
+      "walk-b": [
+       1.96,
+       3.66
+      ],
+      "sprint-a": [
+       1.92,
+       3.76
+      ],
+      "sprint-b": [
+       1.9,
+       3.75
+      ]
+     },
+     "pixels_99": 0.31,
+     "bones": 9
+    }
+   },
+   "triangles": 5907,
+   "come_through": {
+    "rest": 86,
+    "walk-a": 128,
+    "walk-b": 128,
+    "sprint-a": 147,
+    "sprint-b": 154
+   },
+   "skin_crossings": {
+    "rest": 270,
+    "walk-a": 308,
+    "walk-b": 302,
+    "sprint-a": 307,
+    "sprint-b": 303
+   },
+   "skin_crossings_close_up_mesh": {
+    "rest": 1348,
+    "walk-a": 1513,
+    "walk-b": 1448,
+    "sprint-a": 1459,
+    "sprint-b": 1440
+   }
+  }
+ ],
+ "skin_crossings_close_up": {
+  "rest": 1352,
+  "walk-a": 1517,
+  "walk-b": 1460,
+  "sprint-a": 1471,
+  "sprint-b": 1450
+ },
+ "patch_spots": {
+  "rest": 21537,
+  "walk-a": 21079,
+  "walk-b": 21099,
+  "sprint-a": 21028,
+  "sprint-b": 21106
+ }
+}

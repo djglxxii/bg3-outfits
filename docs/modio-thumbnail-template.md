@@ -58,8 +58,10 @@ The panel area runs from about x 645 to 1810 and y 205 to 1020: about 1165 × 81
 | 1 | One large panel fills the whole panel area. |
 | 2 | Two tall panels side by side, each about 555 px wide with a 56 px gap, the main garment on the left. The composer builds this layout when the spec lists two items (Dragon Officer's cover). |
 | 3 | Derethee's layout: one tall panel on the left, about 490 px wide and the full height, for the main garment. Two panels stacked on the right, each about 615 px wide and 400 px tall, with a 12 px gap. |
-| 4 | Four equal panels in a 2 × 2 grid, each about 575 × 400 px, the main garment top left. |
+| 4 | Four equal panels in a 2 × 2 grid, each about 575 × 400 px, the main garment top left. The composer builds this layout when the spec lists four items (Pop Princess's cover, 2026-12-03). |
 | 5–6 | Six panel spaces in a 3 × 2 grid, each about 380 × 400 px, the main garment top left. For five items, leave the last space empty. Check that the labels still read at full size. |
+
+A variant of an item that isn't shown gets a short note in parentheses under its label, in italics: the item's optional fourth field in the composer's spec, as Pop Princess's "(also as the Modest Tee and Skirt)" under the Peekaboo panel (the user, 2026-12-03).
 
 More than six items won't fit. Group pieces that are worn together into one panel, as Derethee's ensemble groups
 its vest, corset, shorts and stockings.

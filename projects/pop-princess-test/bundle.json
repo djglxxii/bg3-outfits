@@ -2,16 +2,16 @@
   "module": "PopPrincessTest",
   "name": "Pop Princess skirt test",
   "author": "djgLXXII",
-  "description": "Test items. A rough pleated-skirt stand-in with the briefs, held to the body: thin, and 3 mm thick.",
+  "description": "Test items. The Peekaboo Tee and Skirt with the skirt's hem rising toward the back: A to z 0.96, B to z 0.99. Straight into the Tutorial Chest.",
   "uuid": "27365d72-05d1-4def-9437-44179e4c9c55",
   "version": [
     1,
     0,
     0,
-    5
+    6
   ],
   "projects": [
-    "pop-princess-test-a",
-    "pop-princess-test-b"
+    "pop-princess-test-hike960",
+    "pop-princess-test-hike990"
   ]
 }

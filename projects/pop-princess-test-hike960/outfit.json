@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "module": "PopPrincessTestHike960",
+  "name": "Peekaboo Test A: back hem 0.96",
+  "author": "djgLXXII",
+  "description": "Test item. The Pop Princess Peekaboo Tee and Skirt with the skirt's hem rising from the front to the back (z 0.96 at the back).",
+  "version": [
+    1,
+    0,
+    0,
+    6
+  ],
+  "uuid": "77a4a0fe-8e1f-42ab-8596-f3423ce38bfc",
+  "template_uuid": "38b1abce-3ff6-4e3e-a63a-ad6a18994c3d",
+  "display_handle": "h013ec4afg9ac6g4decg8ceag4101462890ec",
+  "description_handle": "h6edb2cc0g3860g45dag8d90g7ba0b348a1a7",
+  "kind": "camp",
+  "slot": "body",
+  "using": "ARM_Camp_Body",
+  "parent_template": "f369f4fa-2da7-4693-a147-16cfaf02bca5",
+  "rarity": "Common",
+  "value": 1,
+  "weight": 1,
+  "armor_class": null,
+  "icon": "Item_ARM_Leather_3",
+  "treasure_table": "TUT_Chest_Potions",
+  "bodies": [
+    "HUM_F"
+  ]
+}

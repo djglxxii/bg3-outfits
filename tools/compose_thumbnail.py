@@ -1,10 +1,12 @@
-"""The mod.io thumbnail, put together by script (docs/modio-thumbnail-template.md): three panels, or two equal tall
-panels when the spec lists two items (the bag is never shown as an item: the user, 2026-12-03).
+"""The mod.io thumbnail, put together by script (docs/modio-thumbnail-template.md): three panels, two equal tall panels
+when the spec lists two items, or a 2 x 2 grid for four (the bag is never shown as an item: the user, 2026-12-03).
 
   python tools/compose_thumbnail.py --spec=projects/<bundle>/thumbnail.json [--out=<png>] [--tagline=<text>] [--hero=<png>] [--dot=x,y]
 
 The spec is a JSON file with title, tagline, hero (the painting), out, small (the 320 x 180 copy to look at), dot (where
-the leader line starts on the character), items ([project, icon, label] each, the tall panel first) and optionally glow
+the leader line starts on the character), items ([project, icon, label] or [project, icon, label, note] each, the tall
+panel first; a note is a smaller line under the label, e.g. another version of the same item that needs no panel of
+its own: the user, 2026-12-03, Pop Princess's "(also as the Modest Tee and Skirt)") and optionally glow
 and gem (RGB: the title band's glow and the tagline's stones). Paths in it are relative to the repo. Mosh Pit's and Hello
 Owlie's covers are made with it (projects/mosh-pit/thumbnail.json, projects/hello-owlie/thumbnail.json).
 
@@ -38,12 +40,12 @@ OUT = Path(OPT["out"]) if "out" in OPT else ROOT / SPEC["out"]
 TITLE = SPEC["title"]
 TAGLINE = OPT.get("tagline", SPEC["tagline"])
 DOT = OPT.get("dot", SPEC["dot"])
-ITEMS = [tuple(i) for i in SPEC["items"]]
+ITEMS = [tuple(i) + (None,) * (4 - len(i)) for i in SPEC["items"]]
 GLOW, GEM = SPEC.get("glow", [44, 4, 4]), tuple(SPEC.get("gem", [198, 19, 28]))
 # panel: (x0, y0, x1, y1) of its outline, the y of its label rule
 PANELS = [((644, 204, 1133, 1019), 1003), ((1189, 204, 1809, 580), 561), ((1189, 591, 1809, 1019), 999)]
 W, H = 1920, 1080
-FONT_B, FONT_R = "C:/Windows/Fonts/palab.ttf", "C:/Windows/Fonts/pala.ttf"
+FONT_B, FONT_R, FONT_I = "C:/Windows/Fonts/palab.ttf", "C:/Windows/Fonts/pala.ttf", "C:/Windows/Fonts/palai.ttf"
 CREAM, DARK = (248, 233, 197), (17, 13, 5)
 
 plate = Image.open(PLATE).convert("RGB")
@@ -115,6 +117,39 @@ if len(ITEMS) == 2:
                 a0, a1 = max(cols[0] - 1, 0), min(cols[-1] + 2, wide.shape[1])
                 img[200 + r, x0 + a0:x0 + a1] = wide[r, a0:a1]
     PANELS = [((644, 204, x1a, 1019), 1003), ((x0b, 204, x0b + x1a - 644, 1019), 1003)]
+elif len(ITEMS) == 4:
+    # Four items, a 2 x 2 grid, the main garment top left (docs/modio-thumbnail-template.md, "Panel layouts"). Each column
+    # is the plate's right-hand column of two stacked panels, outline and 3 px round it: rows evened to 400 and 404 px tall
+    # (24 plain rows repeated at y 400 inside the upper panel, as many dropped at y 780-804 inside the lower one) and 66 px
+    # narrower (33 plain columns dropped each side of the gems, at a quarter and three quarters of its width) [mine].
+    # Round and between the panels (the gaps and the corners' outsides) the plate's own backdrop from its gap between the
+    # tall panel and the right column, repeated across.
+    M, ADD, CUT = 3, 24, 66
+    col = src[200:1025, 1189 - M:1809 + M + 1].copy()
+    col[:16, 1495 - 1186:1565 - 1186] = col[:16, 1420 - 1186:1490 - 1186]   # the boot's pull loop on the top line (above)
+    col = np.concatenate([col[:200], np.repeat(col[200:201], ADD, 0), col[200:580], col[580 + ADD:]], 0)
+    q = col.shape[1] // 4
+    col = np.concatenate([col[:, :q - CUT // 4], col[:, q + CUT // 4 + 1:3 * q - CUT // 4], col[:, 3 * q + CUT // 4 + 1:]], 1)
+    w = col.shape[1]
+    x0r = 1809 + M + 1 - w                                       # the right column ends where the plate's did
+    xa1, xb0 = 644 - M + w - M - 1, x0r + M                      # the left column's right outline, the right column's left
+    erase((600, 192, 1822, 1031), size=41, blur=14, soft=6)     # the old outlines, the tall one's left side too
+    vgap = src[192:1031, 1140:1183]                              # the plate's gap between its tall panel and right column
+    span = np.arange(644 - M - 12, 1809 + M + 13)
+    tex = vgap[:, np.abs((span - span[0]) % (2 * vgap.shape[1] - 2) - (vgap.shape[1] - 1))[::-1]]
+    m = feather((span[0], 192, span[-1] + 1, 1031), 10)          # blended into the plate's backdrop round its edges
+    img[192:1031, span[0]:span[-1] + 1] = img[192:1031, span[0]:span[-1] + 1] * (1 - m) + tex * m
+    ramp = np.clip((np.arange(643, 730) - 643) / 87.0, 0, 1)[None, :, None]   # from the painting's dark edge, as above and
+    img[192:1031, 643:730] = np.array(DARK, np.float32) * (1 - ramp) + img[192:1031, 643:730] * ramp   # below the panels
+    lit = col.max(2) > 90
+    for x0 in (644 - M, x0r):
+        for r in range(col.shape[0]):
+            cols = np.flatnonzero(lit[r])
+            if len(cols):
+                a0, a1 = max(cols[0] - 1, 0), min(cols[-1] + 2, w)
+                img[200 + r, x0 + a0:x0 + a1] = col[r, a0:a1]
+    PANELS = [((644, 204, xa1, 604), 585), ((xb0, 204, 1809, 604), 585), ((644, 615, xa1, 1019), 999),
+              ((xb0, 615, 1809, 1019), 999)]
 for (x0, y0, x1, y1), rule in PANELS:                            # the panels' insides, down to just above the label rule
     box = (x0 + 4, y0 + 4, x1 - 4, rule - 10)
     yy, xx = np.mgrid[box[1]:box[3], box[0]:box[2]].astype(np.float32)
@@ -122,12 +157,20 @@ for (x0, y0, x1, y1), rule in PANELS:                            # the panels' i
     r = np.sqrt(((xx - cx) / (x1 - x0)) ** 2 + ((yy - cy) / (y1 - y0)) ** 2)
     fill = np.array([30, 20, 9], np.float32) * (1 - 1.25 * np.clip(r, 0, 0.62))[..., None] + np.array([7, 5, 2], np.float32)
     m = feather(box, 2)
-    if len(ITEMS) == 2:                                          # only inside the outline: the corners' outsides are erased backdrop
+    if len(ITEMS) in (2, 4):                                     # only inside the outline: the corners' outsides are erased backdrop
         lit = img[box[1]:box[3], x0 - 3:x1 + 4].max(2) > 90
         inside = np.zeros(lit.shape[0:1] + (box[2] - box[0],), np.float32)
-        for r in range(lit.shape[0]):
-            cols = np.flatnonzero(lit[r]) + (x0 - 3) - box[0]
-            if len(cols) > 1:
+        EDGE = 45                     # the outline lies within this of the panel's sides; brighter pixels further in are
+        for r in range(lit.shape[0]):  # the plate's old item pictures, not the outline (the 2 x 2 grid's columns hold them)
+            band = lit[r].copy()
+            if len(ITEMS) == 4:
+                band[EDGE:-EDGE] = False
+            cols = np.flatnonzero(band) + (x0 - 3) - box[0]
+            a = cols[cols < EDGE + (x0 - 3) - box[0]]
+            b = cols[cols >= (x1 + 4 - EDGE) - box[0]]
+            if len(ITEMS) == 4:
+                inside[r, (max(a[-1] + 2, 0) if len(a) else 0):(b[0] - 1 if len(b) else inside.shape[1])] = 1
+            elif len(cols) > 1:
                 inside[r, max(cols[0] + 2, 0):max(cols[-1] - 1, 0)] = 1
         m = m * inside[..., None]
     img[box[1]:box[3], box[0]:box[2]] = img[box[1]:box[3], box[0]:box[2]] * (1 - m) + fill * m
@@ -159,6 +202,24 @@ canvas = Image.fromarray(np.clip(img, 0, 255).astype(np.uint8))
 
 
 # ------------------------------------------------------------------------------------------------ lettering
+def clear_spacing(text, font, spacing, gap):
+    """The tightest line spacing from `spacing` up that keeps every line's ink `gap` px clear of the next line's ink
+    (a descender over a capital: Pop Princess's "Leg" over "Janes" touched at -8, 2026-12-03)."""
+    lines = text.split("\n")
+    asc, desc = font.getmetrics()
+    w = max(font.getbbox(l)[2] for l in lines) + 40
+    inks = []
+    for l in lines:
+        m = Image.new("L", (w, asc + desc + 40), 0)
+        ImageDraw.Draw(m).text((w / 2, 20), l, font=font, fill=255, anchor="ma")
+        inks.append((np.asarray(m.filter(ImageFilter.MaxFilter(2 * gap + 1))) > 64, np.asarray(m) > 64))
+    for s in range(spacing, spacing + 40):
+        lh = asc + desc + s
+        if not any((a[0][lh:] & b[1][:a[0].shape[0] - lh]).any() for a, b in zip(inks, inks[1:])):
+            return s
+    return spacing + 40
+
+
 def text_layer(text, font, fill, spacing=0, shadow=True):
     """RGBA picture of centred text lines; fill: a colour, or a function(height) -> (h, 3) colours down the letters."""
     lines = text.split("\n")
@@ -247,14 +308,26 @@ canvas.alpha_composite(gs, (0, 137 - 40))
 canvas = canvas.convert("RGB")
 
 # ------------------------------------------------------------------------------------------------ items and labels
-lf = ImageFont.truetype(FONT_R, 47)
-for (slug, icon, label), ((x0, y0, x1, y1), rule) in zip(ITEMS, PANELS):
-    layer, _ = text_layer(label, lf, CREAM, spacing=-8)
+# one size for every label: 47 px, smaller only where a line would not fit its panel with 25 px either side [mine]
+ls = 47
+while any(ImageFont.truetype(FONT_R, ls).getlength(line) > (x1 - x0) - 50
+          for (_, _, label, _), ((x0, _, x1, _), _) in zip(ITEMS, PANELS) for line in label.split("\n")):
+    ls -= 1
+lf, nf = ImageFont.truetype(FONT_R, ls), ImageFont.truetype(FONT_I, round(ls * 0.72))
+# one line spacing for every label: 8 px tighter than the font's, opened as far as any label needs to keep its lines'
+# ink 4 px apart [mine]
+sp = max(clear_spacing(label, lf, -8, 4) for _, _, label, _ in ITEMS)
+for (slug, icon, label, note), ((x0, y0, x1, y1), rule) in zip(ITEMS, PANELS):
+    layer, _ = text_layer(label, lf, CREAM, spacing=sp)
     lines = label.count("\n") + 1
     asc, desc = lf.getmetrics()
-    text_h = (asc + desc - 8) * lines
-    text_top = rule - 16 - text_h
+    text_h = (asc + desc + sp) * lines
+    note_h = sum(nf.getmetrics()) if note else 0
+    text_top = rule - 16 - text_h - note_h
     put(layer, (x0 + x1) / 2, text_top)
+    if note:
+        note_layer, _ = text_layer(note, nf, (226, 206, 160))
+        put(note_layer, (x0 + x1) / 2, text_top + text_h + 2)
     # an icon name with a folder is read from art/<folder>/ (e.g. art/container-icon/); the cover shows worn items only,
     # never the bag (the user, 2026-12-03)
     im = Image.open(ROOT / "projects" / slug / ("art" if "/" in icon else "art/icon") / (icon + ".png")).convert("RGBA")
@@ -270,7 +343,7 @@ S = 4
 ov = Image.new("RGBA", (W * S, H * S), (0, 0, 0, 0))
 d = ImageDraw.Draw(ov)
 p0 = [float(v) for v in DOT.split(",")]
-p3 = (644.0, 440.0)
+p3 = (644.0, 440.0 if len(ITEMS) != 4 else (PANELS[0][0][1] + PANELS[0][0][3]) / 2)   # the main panel's left edge
 p1, p2 = (p0[0] + 120, p0[1] - 10), (p3[0] - 110, p3[1] + 5)
 pts = [tuple(S * ((1 - t) ** 3 * a + 3 * (1 - t) ** 2 * t * b + 3 * (1 - t) * t * t * c + t ** 3 * e) for a, b, c, e in zip(p0, p1, p2, p3))
        for t in np.linspace(0, 1, 200)]

@@ -8,7 +8,14 @@ weights, unchanged below the cut; the workbench .blend is not in Git, and the it
 (the Hello Owlie combined item's rule). White on the skirt's dye (stage 6), drawn two-sided as on the tests.
 
   blender.cmd --background reference/game/workbench/pop-princess.blend --python-exit-code 1
-      --python tools/create_pop_princess_briefs.py -- [--save]
+      --python tools/create_pop_princess_briefs.py -- [--save] [--strip-top=<z> --name=<object> --coll=<collection>
+      --skirt=<object to check against>]
+
+--strip-top (2026-12-03, the Peekaboo test with the skirt's back hiked to z 0.96-0.99): the thong's back strip, which the
+cut leaves ending at z 0.98 in the cleft, now under the hiked hem, is kept up the cleft to <z> (faces wholly behind
+y -0.02 and within |x| 0.03); the waist strings that came through the skirt stay cut. 1.08 [mine]: below the Y where it
+meets the waist string (1.095-1.124) and where the skirt comes back to the lower back. Build it under its own --name and
+--coll so PP_Briefs is untouched.
 """
 import json
 import sys
@@ -25,11 +32,14 @@ sys.path.insert(0, str(ROOT / ".claude/skills/bg3-outfit-blender/scripts"))
 import meshlib as ml  # noqa: E402
 
 ARGS = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
+OPT = dict(a[2:].split("=", 1) for a in ARGS if a.startswith("--") and "=" in a)
 SAVE = "--save" in ARGS
-REPORT = ROOT / "projects/pop-princess/review/stage3-briefs.json"
+STRIP_TOP = float(OPT["strip-top"]) if "strip-top" in OPT else None
+REPORT = ROOT / ("projects/pop-princess/review/stage3-briefs.json" if STRIP_TOP is None
+                 else f"projects/pop-princess/review/stage3-{OPT.get('name', 'PP_Briefs')}.json")
 ELF = ROOT / "reference/game/vanilla/underwear/HUM_F_CLT_Elves_Underwear_A.gltf"
 TRIM = 1.03                          # nothing above this: its strings sit under the skirt (tests 1.0.0.3-1.0.0.5) [mine]
-COLL, MAT, NAME = "PP_BriefsItem", "PP_Briefs", "PP_Briefs"
+COLL, MAT, NAME = OPT.get("coll", "PP_BriefsItem"), "PP_Briefs", OPT.get("name", "PP_Briefs")
 
 rig = bpy.data.objects["Armature"]
 for old in [o for o in bpy.data.objects if o.name == NAME or o.name.startswith(NAME + ".")]:
@@ -65,7 +75,12 @@ for f0 in bm.faces:                                  # its connected pieces: the
     parts.append(part)
 lows = [min(v.co.z for f in part for v in f.verts) for part in parts]
 bmesh.ops.delete(bm, geom=[f for part, z0 in zip(parts, lows) if z0 > 1.15 for f in part], context="FACES")
-bmesh.ops.delete(bm, geom=[f for f in bm.faces if any(v.co.z > TRIM for v in f.verts)], context="FACES")
+def back_strip(f):
+    return STRIP_TOP is not None and all(v.co.y < -0.02 and abs(v.co.x) < 0.03 and v.co.z <= STRIP_TOP for v in f.verts)
+
+
+bmesh.ops.delete(bm, geom=[f for f in bm.faces if any(v.co.z > TRIM for v in f.verts) and not back_strip(f)],
+                 context="FACES")
 bmesh.ops.delete(bm, geom=[v for v in bm.verts if not v.link_faces], context="VERTS")
 bm.to_mesh(uw.data)
 bm.free()
@@ -100,15 +115,16 @@ print(f"OUT briefs: {sum(z0 <= 1.15 for z0 in lows)} of {len(parts)} pieces kept
 
 # --- checks at rest: the body, the skirt (outside and lining) --------------------------------------------------------
 me = {NAME: ml.world_mesh(uw, triangles=True)}
-skirt = bpy.data.objects.get("PP_Skirt")
+SKIRT = OPT.get("skirt", "PP_Skirt")                 # the skirt to check against
+skirt = bpy.data.objects.get(SKIRT)
 if skirt is not None:
-    me["PP_Skirt"] = ml.world_mesh(skirt, triangles=True)
+    me[SKIRT] = ml.world_mesh(skirt, triangles=True)
 own, pairs = ml.crossings(me, against=list(me))
 body = bpy.data.objects["HUM_F_NKD_Body_A_Mesh"]
 SKIN = BVHTree.FromPolygons([body.matrix_world @ v.co for v in body.data.vertices], [tuple(p.vertices) for p in body.data.polygons])
 TB = BVHTree.FromPolygons(me[NAME][0], me[NAME][1], all_triangles=True)
 so = ml.skin_offsets(V, SKIN)
-print(f"OUT self crossings {own[NAME]}; crossing the skirt {pairs.get((NAME, 'PP_Skirt'), 0)}; crossing the body "
+print(f"OUT self crossings {own[NAME]}; crossing the skirt {pairs.get((NAME, SKIRT), 0)}; crossing the body "
       f"{len(TB.overlap(SKIN))}; off the skin mm min {so.min():.2f} median {np.median(so):.2f} max {so.max():.2f}")
 gap = None
 if skirt is not None:                                # how far inside the skirt's lining each brief point is
@@ -124,7 +140,7 @@ if skirt is not None:                                # how far inside the skirt'
     print(f"OUT briefs inside the skirt's lining by mm: min {d.min():.2f}, median {np.median(d):.2f} "
           f"({int((d < 0).sum())} points outside it)")
 REPORT.write_text(json.dumps(dict(vertices=len(V), faces=len(uw.data.polygons), z=[min(zs), max(zs)], trim=TRIM,
-                                  crossings_self=own[NAME], crossings_skirt=pairs.get((NAME, "PP_Skirt"), 0),
+                                  crossings_self=own[NAME], crossings_skirt=pairs.get((NAME, SKIRT), 0),
                                   crossings_body=len(TB.overlap(SKIN)), off_skin_mm=[float(so.min()), float(np.median(so))],
                                   inside_lining_mm=gap), indent=1), encoding="utf-8")
 if SAVE:

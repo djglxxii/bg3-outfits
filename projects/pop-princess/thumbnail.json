@@ -19,17 +19,23 @@
   [
    "pop-princess-clothes",
    "PopPrincessClothes",
-   "Pop Princess Peekaboo\nTee and Skirt"
-  ],
-  [
-   "pop-princess-covered",
-   "PopPrincessCovered",
-   "Pop Princess Modest\nTee and Skirt"
+   "Pop Princess Peekaboo\nTee and Skirt",
+   "(also as the Modest Tee and Skirt)"
   ],
   [
    "pop-princess-shoes",
    "PopPrincessShoes",
    "Pop Princess Leg Warmers\nand Mary Janes"
+  ],
+  [
+   "pop-princess-maryjanes",
+   "PopPrincessMaryJanes",
+   "Pop Princess\nMary Janes"
+  ],
+  [
+   "pop-princess-choker",
+   "PopPrincessChoker",
+   "Pop Princess Choker\nand Navel Bar"
   ]
  ]
 }
