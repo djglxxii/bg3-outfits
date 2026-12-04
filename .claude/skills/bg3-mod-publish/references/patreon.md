@@ -63,3 +63,57 @@ differ only in the style paragraph, `--quality=medium`, run in parallel (2400 x 
 contact sheet at the target crop. On 2026-12-04 the user picked pixel art (16-bit, late-1990s RPG) from cut paper,
 cyanotype blueprint, risograph and pixel art. The finals then pass the chosen option back as the first image ("in
 exactly the style of the first image"), which kept the style across three pictures.
+
+## A post for every mod that goes live (the user, 2026-12-04)
+
+"When I make a mod go live I want a post made on Patreon with information on the new mod, links, etc." So going
+live has one more step: once `publish_status.py` shows the mod live and public, publish a Patreon post about it.
+
+- **When: only for a meaningful content addition or update** (the user, 2026-12-04: "only make a post if there is a
+  meaningful content addition or update"):
+  - a new mod going live (an outfit, or the Outfit Pack itself);
+  - an outfit gaining a body type, or other new content;
+  - an Outfit Pack update that carries one of those (a new outfit, a body type).
+  One post covers an outfit's change and the pack update that carries it. **No post for a minor bug fix**, on an
+  outfit or on the pack. The short update template below is for content updates.
+- **Who says yes:** show the post's text and picture together with the go-live step; the user's yes to go live covers
+  the post. If the mod isn't live and public yet, save the post as a draft and say so.
+- **Text:** from the mod's listing (its summary, items and bodies), through `human-prose`. No colour names for dyeable
+  items, no mention of AI art, nothing paid or member-only.
+- **Picture:** the mod's cover (the mod.io thumbnail), stripped of metadata; it becomes the post's thumbnail too.
+- **Settings:** Free access (everyone), comments from anyone with access. Add it to a "Releases" collection if the
+  user has made one.
+- **Record** the post's URL in the listing's release record.
+
+Template (fill the angle brackets; drop lines that don't apply):
+
+> **Title:** <Mod name> is out
+>
+> <One or two sentences: what it is, from the listing's summary.>
+>
+> What's in it:
+> <Item name>: <what it is> (<slot>)
+> <one line per item>
+>
+> <Bodies and races it fits. For outfits: "If you want another body type, ask in the comments here or in the mod.io
+> Discussion. If enough people ask for one, I'll add it.">
+>
+> <For an outfit: "It's also in djgLXXII's Outfit Pack, with all my other outfits.">
+>
+> Get it free:
+> mod.io: <mod page URL> (or search "<Mod name>" in the game's Mod Manager)
+> <Nexus: URL, for the Outfit Pack only>
+>
+> <Requirements: "No Script Extender and no other mods needed." or what it needs.>
+
+Content update template, for an outfit's new body type and the pack update carrying it (the picture is the outfit
+on the new body, or the pack's cover):
+
+> **Title:** <Outfit name> now fits <Body Type N> (or: Outfit Pack update: <what's new>)
+>
+> <What changed and why it matters to a player, from the release note: a new outfit, a body type added, a fix.>
+>
+> <If an outfit was added or changed: its name and one line on it, with a link to its own post or mod.io page.>
+>
+> It's in djgLXXII's Outfit Pack too. Update in the game's Mod Manager (mod.io) or, for the pack, from Nexus:
+> <Nexus URL>. Use the pack or the separate outfits, not both.

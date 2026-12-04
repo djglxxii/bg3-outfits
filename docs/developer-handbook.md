@@ -8090,6 +8090,15 @@ Evidence: [garter construction](../tools/create_hello_owlie_garters.py#L3).
   (tools/preview_kunoichi_tails.py; the game also drives cloth toward its skinned shape, which Blender doesn't).
   The user chose an A/B in game (2026-12-04): at the build, the accessories ship twice in one bag, with and without
   the upper-back capsules, and the sneak decides.
+
+2026-12-04, Kunoichi stage 5 (tools/uv_kunoichi.py, projects/kunoichi/review/stage5-uv-*.json):
+- **Cut a legging into front and back down each leg's own sides.** A fixed y (the Harlequin stockings' -0.040) ran
+  across the Achilles at a slant on a leg made of the body's faces and folded there (18 cells at 2048; the local
+  re-solve made it 205). The centre of each leg's section at every 1 cm, y above or below it, gave 0.
+- **A thigh-high legging needs 4096.** 5,334 cm2 of legging got 1,881 texels/m at 2048 and 4,251 at 4096.
+- **Leave room for the badge in the full layout, not after.** At 64% fill the clothes atlas had no free room for the
+  patch even at 8 texels a mm (593 x 337 px). Scaling the packed atlas to 0.9 left strips 410 px wide on two edges for
+  10% less density (main 4,693 to 4,224 texels/m). A better way would reserve the block before the pack.
 - **Split the arm out of "x body".** In the idle the hanging arm presses against the side lacing (82 pairs). Counted
   together with the torso, it hides whether any torso skin comes through.
 

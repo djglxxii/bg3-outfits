@@ -29,6 +29,9 @@ cycle that produces the pak; this skill starts when a pak is ready to ship or a 
   memory. A key the user pastes into chat goes into those files at once; tell them it is now in the
   transcript and can be revoked on the site. Redact keys in any error text you quote.
 - **Only the Outfit Pack goes to Nexus**; single outfits stay on mod.io (the user, 2026-12-01).
+- **A new mod or a content update (a new body type, a new outfit in the pack) gets a Patreon post; a bug fix doesn't**
+  (the user, 2026-12-04): shown with the go-live step,
+  published once the mod is live and public (`references/patreon.md`).
 - **Patreon is a tip jar.** Mods, updates and posts stay free and public: no early access, no paid or member-only
   content (Wizards' Fan Content Policy, which Larian's terms adopt, and Nexus's donation rules; `references/patreon.md`).
 - **mod.io files come only from Larian's Toolkit**, creation included. The API edits what surrounds a file.
@@ -54,6 +57,7 @@ cycle that produces the pak; this skill starts when a pak is ready to ship or a 
 | Create a new Nexus mod page | the user's Edge through `browsermcp` | tested 2026-12-03 (Outfit Pack draft 27167) |
 | Search all Nexus mods (market checks) | `POST /v3/mods/search` (filters, sort, page or cursor) | tested 2026-12-03 |
 | Patreon page text, tiers, posts, cover | the user's Edge through `browsermcp` (`references/patreon.md`) | tested 2026-12-04 |
+| Patreon post for a new mod or a content update (not bug fixes) | the user's Edge, from the template in `references/patreon.md` | rule 2026-12-04; draft tested, publish not yet |
 
 Details: `references/nexus.md`, `references/modio.md`, `references/browser-fallback.md`, `references/patreon.md`. The per-release
 checklist is `references/update-checklist.md`.

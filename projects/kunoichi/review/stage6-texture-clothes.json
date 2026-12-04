@@ -1,0 +1,107 @@
+{
+ "item": "clothes",
+ "size": 4096,
+ "texels": 8834188,
+ "fill": 0.527,
+ "clear_block": [
+  3936,
+  3936
+ ],
+ "scans": {
+  "satin": {
+   "stem": "polyhaven_crepe_satin/crepe_satin",
+   "tile_mm": 526.4,
+   "tilt_deg": 2.5,
+   "amplitude_mm": 0.0139
+  }
+ },
+ "drawn": {
+  "eyelets": {
+   "holes": 0,
+   "at_mm": []
+  }
+ },
+ "badge": {
+  "texels": 123440,
+  "letters_texels": 13340,
+  "px_per_mm": 8.02,
+  "span_mm": [
+   62.0,
+   28.5
+  ]
+ },
+ "colours": {
+  "Cloth_Primary": [
+   0.2634,
+   0.0085,
+   0.0141
+  ],
+  "Cloth_Secondary": [
+   0.7394,
+   0.6901,
+   0.6901
+  ]
+ },
+ "solved": {
+  "Cloth_Primary": {
+   "sets": "satin",
+   "target_linear": [
+    0.14,
+    0.0045,
+    0.0075
+   ],
+   "mean_tone": 0.541,
+   "texels": 7065421,
+   "over_1": false
+  },
+  "Cloth_Secondary": {
+   "sets": "white",
+   "target_linear": [
+    0.6,
+    0.56,
+    0.56
+   ],
+   "mean_tone": 0.811,
+   "texels": 1768767,
+   "over_1": false
+  }
+ },
+ "tone_over_1_share": {
+  "satin": 0.0,
+  "white": 0.0
+ },
+ "height_steps": 0,
+ "materials": {
+  "satin": {
+   "texels": 7065421,
+   "tone": [
+    0.371,
+    0.545,
+    0.575
+   ],
+   "rough": [
+    0.492,
+    0.554,
+    0.652
+   ],
+   "tilt_deg": 2.02,
+   "tilt_p99": 4.9
+  },
+  "white": {
+   "texels": 1768767,
+   "tone": [
+    0.382,
+    0.821,
+    0.876
+   ],
+   "rough": [
+    0.57,
+    0.64,
+    0.746
+   ],
+   "tilt_deg": 1.63,
+   "tilt_p99": 4.1
+  }
+ },
+ "seconds": 45
+}

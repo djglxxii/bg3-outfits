@@ -894,6 +894,9 @@ nor public. Under your mods, edit it:
 
 **Afterwards**
 
+- Post the release on Patreon (the user, 2026-12-04): the `bg3-mod-publish` skill's `references/patreon.md`,
+  "A post for every mod that goes live", has the template.
+
 12. The Mod Manager card shows the cover and the full description only once the mod
     is on mod.io (More Hirelings 2). To test the mod.io download, move the Toolkit's
     local pak out of the Mods folder first: the download arrives under another file

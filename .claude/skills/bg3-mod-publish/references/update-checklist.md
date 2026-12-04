@@ -21,5 +21,7 @@
 
 ## After
 - [ ] `publish_status.py` shows the new version on the site; the registry check says ok.
+- [ ] A new mod, or a content update (a new body type, a new outfit in the pack), gets a Patreon post; a bug fix doesn't (`references/patreon.md`, "A post for every mod that goes live"):
+  its text shown with the go-live step, published once the mod is live and public, its URL recorded.
 - [ ] `registry.json` and `docs/validation.md` record the release (id, version, date, what the user approved).
 - [ ] A handbook entry for anything new learned (AGENTS.md). Mark a route "tested" in this skill once it passes.

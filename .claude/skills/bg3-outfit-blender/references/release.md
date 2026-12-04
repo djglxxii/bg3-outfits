@@ -423,4 +423,4 @@ GustavX's and decodes to 4.8.x.
 
 Past the Toolkit, the mod.io page edits and the Nexus uploads have their own skill, `bg3-mod-publish`
 (listing both accounts, the mod.io update-only API routes, Nexus uploads, the browser route for a new Nexus
-draft, and the per-release checklist).
+draft, the per-release checklist, and the Patreon post each new mod gets once it is live).
