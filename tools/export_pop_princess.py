@@ -16,9 +16,14 @@ tools/make_lods.py gives each item its distance versions.
   then: the high-tops' upper and sole with the warmers as one mesh.)
 - The Mary Janes alone (projects/pop-princess-maryjanes, 2026-12-03): Sock Hop's shoes item copied, the same pieces
   without the warmers and with Sock Hop's ruffled sock (PP_MJ_Sock; tools/pop_princess_maryjanes_item.py), on Sock Hop's maps.
+- The choker and navel bar (projects/pop-princess-choker, 2026-12-03): the lace band (Choker_2S, one sheet, so on the
+  two-sided twin: its inside shows through the lace) and the bar (NavelBar, closed, one-sided) on one atlas
+  (tools/create_pop_princess_choker.py, skin_, uv_, texture_pop_princess_choker.py). All its own geometry: in Git. The
+  bar's 96 own crossings are its four shells meeting by design (bar end in the lower ball, stub in the upper; none in
+  one shell, 2026-12-03).
 
   blender.cmd --background reference/game/workbench/pop-princess.blend --python-exit-code 1
-      --python tools/export_pop_princess.py -- [--item clothes|covered|shoes|maryjanes]
+      --python tools/export_pop_princess.py -- [--item clothes|covered|shoes|maryjanes|choker]
 """
 import sys
 from pathlib import Path
@@ -40,6 +45,8 @@ ITEMS = {
     "maryjanes": ("pop-princess-maryjanes", ("PP_MaryJanesItem",),
                   [("Body", ["SH_ShoeUpper", "SH_ShoeSole", "SH_ShoeStrap", "SH_ShoeBuckle", "PP_MJ_Sock"]),
                    ("Skin", ["SH_Leg_Skin", "PP_KneeLip"])], ({}, {})),
+    "choker": ("pop-princess-choker", ("PP_ChokerItem",), [("Choker_2S", ["PP_Choker"]), ("NavelBar", ["PP_NavelBar"])],
+               ({"NavelBar": 96}, {})),                       # the bar's end in the lower ball, the stub in the upper
 }
 if ONLY not in (None, *ITEMS):
     raise SystemExit(f"--item {ONLY}: items: {', '.join(ITEMS)}")

@@ -36,6 +36,18 @@ API also has its own long **id** (14920716412272 for the same mod); `/mods/{id}/
 Thumbnail plus a header banner of **1300 x 372 px**, art kept generic (`docs/windows-workflow.md`, "Release on
 Nexus Mods"). Strip metadata from both.
 
+## What helps a page be found (checked 2026-12-03)
+- Nexus's own advice: keywords in the title and summary, the right category, accurate tags, a good thumbnail
+  (help.nexusmods.com article 136). The tag list is fixed per game: compatibility (Patch 8 Compatible, Release
+  Version Compatible), Body Type 1-4, races, slots (Armour). There is no clothing, transmog or Script Extender tag.
+- Endorsement rate (endorsements / unique downloads) on the user's four mods was 2.8-5.0%: normal. Their gap was reach.
+- `POST /v3/mods/search` answers market questions. Of the top 2,000 BG3 mods by endorsements, 151 have a mod.io
+  page by the same author and name, usually updated within two months of each other; the mod.io copy had more
+  downloads in 105 of them (median 2.5x). Only 13% of those cross-posts need something off-site, against 21% of the
+  top 2,000: authors cross-post for reach, while Script Extender mods stay Nexus-only.
+- One page per mod. Nexus discourages a new page per update and splitting one mod across pages (its 2024
+  Donation Points post), so the pack is one page with one main file, updated in place.
+
 ## Traps
 - Tags are not in the API (`EditModRequest` has only `summary` and `description`). Edit them in the browser at
   `/games/baldursgate3/mods/<id>/edit/general`: type in the Tags combobox, Enter adds, Save. Tested 2026-12-03 on 25968.

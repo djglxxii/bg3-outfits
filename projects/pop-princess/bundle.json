@@ -1,19 +1,20 @@
 {
-  "module": "PopPrincessOutfit_59e3c1ac-a491-4bf0-8932-8f278ee63c57",
+  "module": "PopPrincessOutfit_67be076e-e855-4204-7809-a95975e2ce8d",
   "name": "Pop Princess Outfit",
   "author": "djgLXXII",
-  "description": "A crop tee with a Charisma 20 crest and a pleated mini skirt, the same set with a modest tee, and Mary Janes with or without leg warmers. For Body Type 1 (humans, elves, half-elves, drow and tieflings). In a backpack in the Tutorial Chest.",
-  "uuid": "59e3c1ac-a491-4bf0-8932-8f278ee63c57",
+  "description": "A crop tee with a Charisma 20 crest and a pleated mini skirt (or a modest tee), Mary Janes with or without leg warmers, and a lace choker and navel bar. Body Type 1 (humans, elves, half-elves, drow, tieflings). In a backpack in the Tutorial Chest.",
+  "uuid": "67be076e-e855-4204-7809-a95975e2ce8d",
   "version": [
     1,
     0,
     0,
-    22
+    28
   ],
   "projects": [
     "pop-princess-clothes",
     "pop-princess-covered",
     "pop-princess-shoes",
-    "pop-princess-maryjanes"
+    "pop-princess-maryjanes",
+    "pop-princess-choker"
   ]
 }

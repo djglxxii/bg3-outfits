@@ -12,13 +12,13 @@ Upload -> Upload content -> Upload mod opens "Create your draft mod page":
 | Field | Value |
 | --- | --- |
 | Mod name | djgLXXII Outfit Pack |
-| Short description | the summary below (257 of 350 characters) |
+| Short description | the summary below (259 of 350 characters; "Every one of my outfits" at the user's word, 2026-12-03) |
 | Game | Baldur's Gate 3 |
 | Category | **Clothing** (FearTaylor's Camp Clothes uses it; review question 1) |
 
 ## Summary
 
-Every djgLXXII outfit in one mod: Derethee, Aerobics Instructor, Y2K Street, Sock Hop, Mosh Pit, Hello Owlie and Dragon Officer. A wardrobe in the Tutorial Chest holds each outfit in its own bag. Body Type 1; Body Type 3 for some. No Script Extender needed.
+Every one of my outfits in one mod: Derethee, Aerobics Instructor, Y2K Street, Sock Hop, Mosh Pit, Hello Owlie and Dragon Officer. A wardrobe in the Tutorial Chest holds each outfit in its own bag. Body Type 1; Body Type 3 for some. No Script Extender needed.
 
 ## Description
 
@@ -77,7 +77,13 @@ for body type requests (the user, 2026-12-03).
 
 | Nexus ID | Version | Date | Status |
 | --- | --- | --- | --- |
-| not yet | — | — | — |
+| 27167 (v3 id 14920716413471) | — | 2026-12-03 | draft, not published |
+
+Draft created 2026-12-03 in the user's Edge: General (name, summary, Clothing, BBCode description via the API, English,
+the ten tags), Media (banner as the header; cover first as the thumbnail, then each outfit's thumbnail and turnaround,
+15 images, no captions) and Permissions (as Camp Clothes Tailor: re-upload, conversion, donation points and
+monetisation not allowed; modification, asset use, AI and forks ask me) saved. Left: mod version, the AI declaration
+and the third-party content question (the user's), the main file, then Publish.
 
 After publishing: add the id to `.claude/skills/bg3-mod-publish/registry.json` (`outfit-pack`) and a `nexus` entry
 to the MCP layer if uploads go through it.

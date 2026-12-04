@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "module": "PopPrincessChoker",
+  "name": "Pop Princess Choker and Navel Bar",
+  "author": "djgLXXII",
+  "description": "A lace choker and a curved navel bar.",
+  "version": [
+    1,
+    0,
+    0,
+    28
+  ],
+  "uuid": "f3c7b13d-affb-4d58-a380-2bc154cb97f3",
+  "template_uuid": "86aba484-d97b-42ea-aee1-79559ce656e9",
+  "display_handle": "h1ba2f10dg6a87g4ea7g87e6gee96d52ef99c",
+  "description_handle": "hc7c2cfa5g5b09g47bag9deag05fd94d0bdfa",
+  "kind": "underwear",
+  "slot": "underwear",
+  "using": "ARM_Underwear",
+  "parent_template": "d40b567d-6b66-447e-8923-2bbd0d7aea00",
+  "rarity": "Common",
+  "value": 1,
+  "weight": 0.1,
+  "armor_class": null,
+  "icon": "Item_ARM_Leather_3",
+  "treasure_table": "TUT_Chest_Potions",
+  "bodies": [
+    "HUM_F"
+  ]
+}

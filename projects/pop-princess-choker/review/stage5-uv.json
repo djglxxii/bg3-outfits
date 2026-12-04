@@ -1,0 +1,105 @@
+{
+ "size": 2048,
+ "margin_px": 8,
+ "density_relative": {
+  "lace": 1.0,
+  "metal": 0.35
+ },
+ "pieces": {
+  "PP_Choker": {
+   "strips": [
+    {
+     "first_column": -21,
+     "last_column": 21,
+     "s0_mm": -42.26,
+     "length_mm": 84.52,
+     "at_px": [
+      8,
+      8
+     ],
+     "size_px": [
+      1987,
+      445
+     ]
+    },
+    {
+     "first_column": 21,
+     "last_column": 67,
+     "s0_mm": 42.26,
+     "length_mm": 84.71,
+     "at_px": [
+      8,
+      461
+     ],
+     "size_px": [
+      1991,
+      445
+     ]
+    },
+    {
+     "first_column": 67,
+     "last_column": 125,
+     "s0_mm": 126.97,
+     "length_mm": 85.04,
+     "at_px": [
+      8,
+      914
+     ],
+     "size_px": [
+      1999,
+      445
+     ]
+    },
+    {
+     "first_column": 125,
+     "last_column": 171,
+     "s0_mm": 212.01,
+     "length_mm": 84.69,
+     "at_px": [
+      8,
+      1367
+     ],
+     "size_px": [
+      1991,
+      445
+     ]
+    }
+   ],
+   "round_mm": 338.96,
+   "height_mm": 18.93,
+   "u_runs": "-s",
+   "texels_per_mm": 23.5
+  },
+  "PP_NavelBar": {
+   "square_px": 212.8,
+   "at_px": [
+    8,
+    1820
+   ],
+   "texels_per_mm": 8.22
+  }
+ },
+ "groups": {
+  "lace": {
+   "area_cm2": 63.9,
+   "texels_per_m": 23556,
+   "face_density_p5": 0.95,
+   "face_density_p95": 1.03
+  },
+  "metal": {
+   "area_cm2": 2.6,
+   "texels_per_m": 8225,
+   "face_density_p5": 0.85,
+   "face_density_p95": 1.09
+  }
+ },
+ "fill_percent": 84.9,
+ "left_overlap_cells": 0,
+ "zero_area_faces": 0,
+ "flipped_faces_left": 0,
+ "flipped_triangles_left": 0,
+ "flipped_right": 0,
+ "loops_outside_0_1": 0,
+ "overlap_pairs": [],
+ "stretched_islands": []
+}

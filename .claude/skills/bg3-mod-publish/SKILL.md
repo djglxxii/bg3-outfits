@@ -44,8 +44,11 @@ cycle that produces the pak; this skill starts when a pak is ready to ship or a 
 | Upload a mod.io file, or create a mod.io mod | Larian Toolkit, run by the user | existing cycle, `release.md` §3 |
 | Read one Nexus mod page and its files | `python -m bg3data.nexus status <layer>` | per MCP docs |
 | Upload a new Nexus file version + changelog | `python -m bg3data.nexus upload` (dry run; `--apply`) | **untested** |
+| Edit a Nexus page's summary or description | `PATCH /v3/mods/{long id}` (`summary`, `description`) | tested 2026-12-03 (live and draft) |
+| Edit a Nexus page's tags, media, permissions | the user's Edge through `browsermcp` (no API) | tested 2026-12-03 |
 | Edit a Nexus page's text, version, requirements | `bg3_nexus_page` pull / diff / push (Edge, CDP 9223) | per MCP docs |
-| Create a new Nexus mod page | the user's Edge through `browsermcp` | read-only walk tested 2026-12-02 |
+| Create a new Nexus mod page | the user's Edge through `browsermcp` | tested 2026-12-03 (Outfit Pack draft 27167) |
+| Search all Nexus mods (market checks) | `POST /v3/mods/search` (filters, sort, page or cursor) | tested 2026-12-03 |
 
 Details: `references/nexus.md`, `references/modio.md`, `references/browser-fallback.md`. The per-release
 checklist is `references/update-checklist.md`.
@@ -68,15 +71,18 @@ the registry in the same step as a release.
 On 2026-12-02 that file lists only `bountyboard` and `derethee`, with neither entry. It is the user's MCP
 config, outside this repo: propose the entry, and add it only on their yes.
 
-## Tested and not tested (2026-12-02)
+## Tested and not tested (2026-12-02, updated 2026-12-03)
 
 - **Tested:** both read keys; `GET /me` with the mod.io token (user `djgLXXII`, id 62284301);
   `GET /v3/team-mods` on Nexus (4 mods); the Nexus draft dialog opened and cancelled in the user's Edge.
   **2026-12-03:** `PATCH /v3/mods/{long id}` with `{"description": <BBCode>}` returned 204 on Randomized Disguise
   Self (23291); a re-read showed the new text, tags unchanged. Send plain newlines and real backslashes: the
   server stores them in the editor's encoding (`<br />`, `&#92;`).
-- **Not tested:** any mod.io write (the token's write scope is unconfirmed); any Nexus upload or changelog;
-  creating a Nexus draft; `bg3_nexus_page`. The first live test of each is its own ask, on a mod the
+  The same route took `summary` and `description` together on Camp Clothes Tailor and on the unpublished Outfit
+  Pack draft. Creating a Nexus draft and filling its General, Media and Permissions steps in the browser passed
+  (`references/browser-fallback.md`).
+- **Not tested:** any mod.io write (the token's write scope is unconfirmed); any Nexus file upload or changelog;
+  the Publish control; `bg3_nexus_page`. The first live test of each is its own ask, on a mod the
   user names, with the dry run shown first. Mark each "tested" here and in the references once it passes.
 
 ## Working with the user

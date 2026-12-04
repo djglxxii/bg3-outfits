@@ -1466,6 +1466,88 @@ class BodySections:
         return Vector((0.0 if midline else cx, cy, z))
 
 
+class NeckField:
+    """The largest of the heads' necks, for a choker or collar fitted where the body mesh has stopped (its front ends at
+    the neck's base, z 1.518 on HUM_F). Reads a field written by tools/measure_sock_hop_neck.py
+    (reference/game/workbench/build-sock-hop-scarf/neck.npz: radius per head, azimuth and height, about each height's
+    centre `cy`). Moved here from tools/create_harlequin_choker.py (passed in game) for the Pop Princess choker.
+
+    Azimuth `a` in degrees: 0 the front (+y), 90 the body's left (+x). `rad_at` is the largest neck's radius along its
+    convex hull, smoothed and never inside the hull; `band_lines` gives a band's inner face as straight lines leaning
+    with the neck (an upright band of one radius stood 12 mm off a smaller throat)."""
+
+    def __init__(self, path, percentile=100.0):
+        """percentile < 100 fits a neck smaller than the largest at each azimuth and height: larger necks then come
+        through a band laid on it (measure how far, on every head, before choosing one)."""
+        nk = np.load(path)
+        self.Z, self.AZ, self.CY = nk["Z"], nk["AZ"].astype(float), nk["cy"]
+        self.r = nk["r"]
+        self.step = float(self.AZ[1] - self.AZ[0])
+        env = (np.nanmax(nk["r"], axis=0) if percentile >= 100 else np.nanpercentile(nk["r"], percentile, axis=0)).T.copy()
+        for j in range(env.shape[1]):
+            col = env[:, j]
+            good = ~np.isnan(col)
+            env[:, j] = np.interp(np.arange(len(col)), np.flatnonzero(good), col[good], period=len(col))
+        rad = np.radians(self.AZ)
+        hull = np.zeros_like(env)
+        for j in range(env.shape[1]):
+            poly = hull2d([(r * math.sin(a), r * math.cos(a)) for r, a in zip(env[:, j], rad)])
+            hull[:, j] = [ray_poly((0.0, 0.0), (math.sin(a), math.cos(a)), poly) for a in rad]
+        f = hull.copy()
+        for _ in range(16):
+            g = f.copy()
+            for _ in range(2):
+                g = (np.roll(g, 1, 0) + g + np.roll(g, -1, 0)) / 3
+            h = g.copy()
+            h[:, 1:-1] = (g[:, :-2] + g[:, 1:-1] + g[:, 2:]) / 3
+            f = np.maximum(h, hull)
+        self.RF = f
+
+    def covers(self, z0, z1):
+        return self.Z[0] <= z0 and self.Z[-1] >= z1
+
+    def rad_at(self, z, a_deg):
+        Z, RF = self.Z, self.RF
+        fa = (a_deg % 360.0) / self.step
+        ia = int(math.floor(fa))
+        ta = fa - ia
+        fz = min(max((z - Z[0]) / (Z[1] - Z[0]), 0.0), len(Z) - 1.001)
+        iz = int(math.floor(fz))
+        tz = fz - iz
+        a0, a1 = ia % len(self.AZ), (ia + 1) % len(self.AZ)
+        return float((RF[a0, iz] * (1 - ta) + RF[a1, iz] * ta) * (1 - tz)
+                     + (RF[a0, iz + 1] * (1 - ta) + RF[a1, iz + 1] * ta) * tz)
+
+    def cy_at(self, z):
+        return float(np.interp(z, self.Z, self.CY))
+
+    def band_lines(self, z_mid, height, gap, n, rounds=3):
+        """A band's inner face at n azimuths: (radius at the lower edge, at the upper edge), each a straight line from
+        edge to edge that is `gap` off the largest neck at every height between; rounded a little round the band, never
+        inside the neck. Radii are about the neck's own centre at each height (cy_at)."""
+        z0, z1 = z_mid - height / 2, z_mid + height / 2
+        out = []
+        for i in range(n):
+            a = 360.0 * i / n
+            r0, r1 = self.rad_at(z0, a) + gap, self.rad_at(z1, a) + gap
+            short = max(self.rad_at(z, a) + gap - (r0 + (r1 - r0) * (z - z0) / (z1 - z0)) for z in np.linspace(z0, z1, 9))
+            out.append((r0 + max(short, 0.0), r1 + max(short, 0.0)))
+        lines = np.array(out)
+        for _ in range(rounds):
+            lines = np.maximum(lines, (np.roll(lines, 1, 0) + lines + np.roll(lines, -1, 0)) / 3)
+        return lines
+
+    def point(self, z, a_deg, rho):
+        a = math.radians(a_deg)
+        return Vector((rho * math.sin(a), self.cy_at(z) + rho * math.cos(a), z))
+
+    def clearance(self, p):
+        """How far a point stands outside the largest neck (negative: inside), at its own height and azimuth."""
+        cy = self.cy_at(p.z)
+        a = math.degrees(math.atan2(p.x, p.y - cy))
+        return math.hypot(p.x, p.y - cy) - self.rad_at(p.z, a)
+
+
 def pdir(psi):
     """Horizontal direction round a vertical axis: psi 0 back (-y), 90 degrees left (+x), 180 front (+y)."""
     return Vector((math.sin(psi), -math.cos(psi), 0.0))
@@ -1936,6 +2018,27 @@ def torus(c, axis, u, R, r, n=32, m=8, tag=0):
         grid.append([tuple(c + d * (R + r * math.cos(math.tau * j / m)) + axis * (r * math.sin(math.tau * j / m)))
                      for j in range(m)])
     return outward(ring_part(grid, tag))
+
+
+def sphere(c, r, n=16, m=10, tag=0, axis=(0, 0, 1)):
+    """A ball: centre c, radius r, n round its axis and m rings pole to pole (beads, a barbell's balls). Returns a Part."""
+    ax, e1, e2 = _frame(Vector(axis))
+    vs = [c - ax * r]
+    for j in range(1, m):
+        t = math.pi * j / m
+        for k in range(n):
+            a = math.tau * k / n
+            vs.append(c - ax * (r * math.cos(t)) + (e1 * math.cos(a) + e2 * math.sin(a)) * (r * math.sin(t)))
+    vs.append(c + ax * r)
+    fs = [(0, 1 + (k + 1) % n, 1 + k) for k in range(n)]
+    for j in range(m - 2):
+        b0, b1 = 1 + j * n, 1 + (j + 1) * n
+        fs += [(b0 + k, b0 + (k + 1) % n, b1 + (k + 1) % n, b1 + k) for k in range(n)]
+    top, last = len(vs) - 1, 1 + (m - 2) * n
+    fs += [(last + k, last + (k + 1) % n, top) for k in range(n)]
+    p = Part()
+    p.add(vs, fs, [tag] * len(fs))
+    return outward(p)
 
 
 def tube_grid(ls, lt, lv, nv, nc, nx):

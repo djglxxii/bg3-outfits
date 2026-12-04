@@ -1,0 +1,18 @@
+{
+  "shader": "CHAR_BASE_AlphaTest",
+  "two_sided_suffix": "_2S",
+  "normal_encoding": "bg3-ag",
+  "mask_slots": [],
+  "colors": {
+    "Cloth_Primary": [
+      0.0243,
+      0.0243,
+      0.0243
+    ],
+    "Metal_Primary": [
+      0.5253,
+      0.509,
+      0.5253
+    ]
+  }
+}

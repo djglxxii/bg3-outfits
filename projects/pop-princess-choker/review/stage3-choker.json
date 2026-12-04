@@ -1,0 +1,44 @@
+{
+ "choker": {
+  "triangles": 2304,
+  "band_z": [
+   1.565,
+   1.583
+  ],
+  "height_mm": 18.0,
+  "gap_mm": 1.0,
+  "round_at_middle_mm": 339.0,
+  "least_offset_off_largest_neck_mm": 1.0,
+  "radius_front_back_side_mm": [
+   63.0,
+   40.5,
+   55.7
+  ],
+  "crossings_with_body": 0,
+  "crossings_with_PP_Skirt": 0,
+  "crossings_with_PP_SkirtCovered": 0,
+  "crossings_with_PP_Top": 0,
+  "crossings_with_PP_TeeCovered": 0
+ },
+ "navel_bar": {
+  "triangles": 1024,
+  "lower_ball_centre": [
+   -0.0,
+   0.1176,
+   1.1649
+  ],
+  "upper_ball_centre": [
+   0.0001,
+   0.1167,
+   1.1795
+  ],
+  "lowest_z": 1.1619,
+  "highest_z": 1.182,
+  "clear_of_skirt_top_mm": 6.9,
+  "proud_of_skin_mm": 4.8,
+  "crossings_with_PP_Skirt": 0,
+  "crossings_with_PP_SkirtCovered": 0,
+  "crossings_with_PP_Top": 0,
+  "crossings_with_PP_TeeCovered": 0
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "pieces": {
+  "PP_Choker": "PP_Choker: 1344 verts, influences {2: 173, 3: 1148, 4: 23}, Neck_M 0.54, Chest_M 0.37, Head_M 0.09, Scapula_L 0.00, Scapula_R 0.00",
+  "PP_NavelBar": "PP_NavelBar: 520 verts, influences {3: 520}, Spine1_M 0.71, Spine2_M 0.23, Root_M 0.07"
+ },
+ "choker_front": {
+  "Head_M": 0.53,
+  "Neck_M": 0.47
+ },
+ "choker_back": {
+  "Chest_M": 0.7327,
+  "Neck_M": 0.2673
+ },
+ "navel_bar": {
+  "Spine1_M": 0.7066,
+  "Spine2_M": 0.2268,
+  "Root_M": 0.0667
+ }
+}

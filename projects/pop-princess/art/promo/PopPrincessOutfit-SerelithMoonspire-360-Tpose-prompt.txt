@@ -1,0 +1,45 @@
+Pop Princess Outfit: four-view T-pose sheet of Serelith Moonspire, 2026-12-03 (docs/screenshot-turnaround-workflow.md).
+
+No in-game screenshots were supplied (the user, 2026-12-03: "Also generate the turn-around image as well"), so the sheet
+was made from renders alone, as Dragon Officer's was: four renders of the Peekaboo Tee and Skirt and the Leg Warmers and
+Mary Janes on the Body Type 1 body in the game's standing idle, with a vanilla elf head as a placeholder, from the front,
+her left, the back and her right (reference/game/pop-princess/serelith/render_hero.py; turnaround/front.png, xp.png,
+back.png, xm.png, each looked at before it was labelled), and the cover's painted figure as the identity picture
+(projects/pop-princess/art/promo/thumbnail-hero.png, itself painted from her saved portrait in the TestTav save). Her face
+and hair are therefore reconstructions; the outfit's construction in each direction is the renders'. Her head and hair
+in game come from Elven Head Pack (ManuliParoni) and Tav's Hair Salon (Toarie): credit both where the sheet is shown.
+
+One call: model gpt-image-2.6-sunburst, 2560 x 1024 asked and returned, quality high, $0.098 ($1.68 of the outfit's $10
+spent). Input order: front, left profile (nose to the picture's left), back, right profile, identity.
+The 1920 x 1080 copy is the sheet scaled to 1920 x 768 with the backdrop carried on 156 px above and below.
+
+Checked against the renders: the crest on the chest only, the tee's back plain with a shallower scoop; the tee cropped
+at the bust's underside all the way round; the skirt level all round; the warmers bunched over the shoe tops on every
+side; the Mary Janes' instep strap in the front and profile views.
+Differences from the game: the crest's lettering is scrambled (the game's reads "Charisma" and "20"); the tee is a
+little pinker than the render; the maker's badge on the skirt's right side is not shown.
+
+Prompt: reference/game/pop-princess/refpack/prompts/turnaround.txt, as sent:
+
+Use case: identity-preserve / compositing. Create ONE wide landscape four-view promotional character turnaround sheet of one adult high elf woman wearing the Pop Princess Outfit, in a realistic in-game rendered finish with natural skin texture and clear material detail.
+
+Input images in order:
+1. FRONT: a plain 3D render of the outfit on the body, from the front, on black.
+2. LEFT profile, nose facing the left of the picture: the same render from her left side.
+3. BACK: the same render from behind.
+4. RIGHT profile, nose facing the right of the picture: the same render from her right side.
+5. IDENTITY: a finished painting of the character wearing the outfit. It is the authority on who she is.
+Images 1 to 4 are the authority on the outfit's construction in each direction and on her proportions; their grey bald head is a placeholder. Take her face, ears, hair, skin and earring from image 5.
+
+The character, from image 5: an adult high elf woman with fair skin, long pointed elf ears, blue eyes, fine light brows, a calm, slightly pensive face and soft pink lips. Long white hair swept back from her forehead, loose and a little tousled, falling behind her shoulders and down her back to below the shoulder blades. A small turquoise stud earring. Slim build. This is one person seen from four angles, not four people.
+
+Order from left to right: FRONT, LEFT, BACK, RIGHT. Identical body proportions, hair, outfit, camera height and figure scale, with matching head height and one sole baseline. Use a true neutral T-pose: from the front and the back both arms extend straight out horizontally at shoulder height, elbows straight, palms facing the floor, legs straight and feet naturally separated. In the exact side views the arms point toward and away from the camera and are foreshortened; no extra arms or fingers. Straight-on, orthographic-style camera, no dramatic perspective.
+
+Outfit accuracy, with sides given as the wearer's own. Nothing added, nothing removed.
+- Cropped tee: soft dusty mauve-pink cotton jersey, short cap sleeves, a wide scoop neck with a narrow band, and a shallower scoop at the back, as image 3 shows. It is cropped right at the underside of her bust and level all the way round, so her whole midriff and her back below the shoulder blades are bare. On the centre of the chest only, a small full-colour printed crest: a gold tiara with pink jewels on top, a cream ribbon banner, a faceted magenta twenty-sided die in the middle, pink roses at each side and a pink bow below. The back of the tee is plain, with no print.
+- Skirt: a very short pleated mini of muted heather violet, darker and greyer than the tee, with a plain waistband sitting low on her hips and many narrow knife pleats all the way round, the same length at the front, sides and back.
+- Leg warmers: chunky white ribbed knit, bunched in thick soft stacked rolls from just below her knees down over the tops of her shoes, the same all the way round.
+- Shoes: black patent leather Mary Janes with a rounded toe, a strap across the instep and a low heel.
+Her arms, hands, midriff, back below the tee and thighs are bare skin. No other clothing, no jewellery besides the small earring, no hat, no bag, no backpack, no weapons.
+
+Balanced soft neutral studio lighting, with the shadows lifted enough to read the back and the knit. One continuous quiet charcoal-grey studio backdrop with a slight gradient and a minimal floor contact shadow. Show each complete figure from the top of the hair to the soles, with wide spaces for the front and back arm spans, narrower spaces for the profiles and clear gutters; no overlap, nothing cropped. Small clean labels centred beneath the figures reading exactly FRONT, LEFT, BACK, RIGHT. No other text, no title, no scenery, no props, no logo, no frame, no watermark. Do not redesign the outfit or substitute another face or hairstyle.

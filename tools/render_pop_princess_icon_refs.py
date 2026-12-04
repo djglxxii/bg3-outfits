@@ -2,7 +2,7 @@
 Never saves.
 
   blender.cmd --background reference/game/workbench/pop-princess.blend --python-exit-code 1
-      --python tools/render_pop_princess_icon_refs.py -- [--item=clothes|covered|shoes] [--size=1024] [--samples=128] [--out=<dir>]
+      --python tools/render_pop_princess_icon_refs.py -- [--item=clothes|covered|shoes|choker] [--size=1024] [--samples=128] [--out=<dir>]
 
 Each item is rendered on its own (no body) with iconref.py, textured with its stage-6 previews (the clothes' badge and
 the colours as built: since 2026-12-03 the Colors of Faerun "Wonderbringer" dye on the tee and skirt; white warmers,
@@ -13,6 +13,8 @@ copy beside it; --out sends them elsewhere. They are references for an image mod
 - clothes: the crop tee, the pleated mini and the briefs, as worn by an invisible figure, front quarter.
 - covered: the Modest Tee and Skirt (the Y2K-length tee), the same way.
 - shoes: the pair of Mary Janes with their leg warmers, as they stand, front quarter.
+- choker: the lace choker's ring levelled, the navel bar standing in its middle at twice its size [mine], from the front
+  quarter and above (--barscale=, --barturn=<deg about z>, --bary=<m>, --dir=).
 """
 import sys
 from pathlib import Path
@@ -62,8 +64,32 @@ def shoes():
     return objs, floats("dir", "-.70,1.0,.25")
 
 
-SLUG = dict(clothes="pop-princess-clothes", covered="pop-princess-covered", shoes="pop-princess-shoes")
-for key, make in dict(clothes=clothes, covered=covered, shoes=shoes).items():
+def choker():
+    """The choker and the navel bar arranged as for sale (they sit 30 cm apart on the body; references/release.md, "Pieces
+    that sit apart"): the choker's ring levelled, its axis up as worn, and the bar standing in its middle as worn, scaled
+    BAR_SCALE about its own middle so it reads at 64 px [mine]. Both moved and turned whole, never reshaped."""
+    from mathutils import Matrix, Vector
+    import numpy as np
+    ring = ir.still(bpy.data.objects["PP_Choker"])
+    bar = ir.still(bpy.data.objects["PP_NavelBar"])
+    ir.paint([ring, bar], ir.preview_material("choker", CACHE / "build-pop-princess-choker-tex"))
+    P = ir.points([ring])
+    front, back = P[P[:, 1] > P[:, 1].max() - 0.01], P[P[:, 1] < P[:, 1].min() + 0.01]
+    tilt = np.arctan2(front[:, 2].mean() - back[:, 2].mean(), front[:, 1].mean() - back[:, 1].mean())
+    c = Vector(((P[:, 0].min() + P[:, 0].max()) / 2, (P[:, 1].min() + P[:, 1].max()) / 2, P[:, 2].min()))
+    ir.move([ring], Matrix.Rotation(-float(tilt), 4, "X") @ Matrix.Translation(-c))
+    Q = ir.points([bar])
+    b = Vector(((Q[:, 0].min() + Q[:, 0].max()) / 2, (Q[:, 1].min() + Q[:, 1].max()) / 2, Q[:, 2].min()))
+    k = float(OPTS.get("barscale", 2.0))
+    ir.move([bar], Matrix.Translation(Vector((0, float(OPTS.get("bary", 0.0)), 0.004))) @ Matrix.Rotation(
+        np.radians(float(OPTS.get("barturn", 0.0))), 4, "Z") @ Matrix.Scale(k, 4) @ Matrix.Translation(-b))
+    print("OUT choker levelled by", round(float(np.degrees(tilt)), 1), "deg; bar x", k)
+    return [ring, bar], floats("dir", "-.35,1.0,.75")
+
+
+SLUG = dict(clothes="pop-princess-clothes", covered="pop-princess-covered", shoes="pop-princess-shoes",
+            choker="pop-princess-choker")
+for key, make in dict(clothes=clothes, covered=covered, shoes=shoes, choker=choker).items():
     if OPTS.get("item") not in (None, key):
         continue
     cam = ir.setup(int(OPTS.get("size", 1024)), int(OPTS.get("samples", 128)), env=OPTS.get("env", "studio.exr"),

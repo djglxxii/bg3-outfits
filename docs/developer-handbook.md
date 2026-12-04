@@ -57,6 +57,81 @@ links to them:
 
 ## Entries
 
+### 2026-12-03 · Release · A black item on a transparent icon reference is black on black for the image model
+The icon reference is RGBA, and the RGB under alpha 0 is black, so a black lace choker all but vanished in it (opened in
+a viewer it showed as a ring of faint dots). Composite the reference on mid grey (150, 150, 155) before attaching it, and
+say in the prompt that the grey is only there to show the item. The call (`--background=transparent`) still came back
+with real alpha, see-through lace holes and a clean edge, first time ($0.054). The same render also set the layout for
+two pieces worn 30 cm apart: the choker's ring levelled with its axis up as worn, the navel bar standing in its middle
+at 2.5x [mine] so the bar reads at 64 px (`choker` in `tools/render_pop_princess_icon_refs.py`; references/release.md,
+"Pieces that sit apart on the body").
+- Evidence: `reference/game/pop-princess/refpack/prompts/icon-choker.txt`, `projects/pop-princess-choker/art/icon/PopPrincessChoker.png`
+  (fill 0.92).
+- Status: open
+
+### 2026-12-03 · Skinning · A plain choker on the Harlequin weights lets the throat through its top edge; fold the face bones into Head_M (Pop Princess)
+The Harlequin method copies the neck skin's weights but drops head triangles whose face-bone share is over 0.05. At the
+band's height the throat is 0.08-0.18 `gullet` (plus 0.02-0.03 `jaw`) on five heads [measured: HUM_F B and E, ELF_F A,
+HEL_F C, TIF_F A], and `gullet` hangs under `jaw` under `Head_M` in the head's skeleton, so in body animations the throat
+follows the head. Without those triangles the band's front copied the neck below and beside it (Head_M 0.24 against the
+throat's 0.39), and head B's throat came 4-6.6 mm out through the band's top edge in the sneak walk, jump, inspect and
+the cast (power) [measured]. The Harlequin choker has the same numbers (passed in game), but its ring and pendant cover
+the throat. Folding the face share into Head_M and keeping every neck triangle: nothing comes through in any of 428
+poses except 1.0 mm at one back vertex in the cast.
+- The cost: the band's front now stretches with the throat, its height up to 1.8x in the sneak and jump and 2.3x in the
+  cast; head B's own throat skin stretches 2.3x and 3.1x there. Averaging each column over the band's height keeps the
+  height within 5% but lets the throat through again: 1.4-1.7 mm in jump, landing and inspect, 5 mm praying, 7 mm in the
+  cast [measured]. Rendered, the first bulges up at the throat; the second shows nicks in the top edge.
+- Evidence: `tools/skin_pop_princess_choker.py` (`--face`, `--band`), `tools/check_pop_princess_choker_poses.py`
+  (`choker=HQ_Choker bar=none` measures the Harlequin band), `projects/pop-princess-choker/review/stage4-poses.json`,
+  `stage4-poses-column.json`, `stage4-poses/sheet-choker-A-vs-B.png`
+- Status: open (the user picked A, the skin-following band with the face fold, 2026-12-03: "go with A"; the game next)
+
+### 2026-12-03 · Modelling · A choker fitted to the largest neck stands 3-4.5 mm off a typical one; a tighter fit isn't worth it (Pop Princess)
+For a lace choker meant to read "almost a tattoo", measured against each of the 31 HUM_F heads' necks
+(`build-sock-hop-scarf/neck.npz`; an 18 mm band at z 1.574): laid 1.0 mm off the largest neck, the band's median gap
+per head is 2.7-4.6 mm (3.9 typical), up to 8 mm in places, and no head touches it. Different heads are largest at
+different angles, and the taut band bridges the throat's hollows, so the envelope is bigger than any one neck. Fitting a
+smaller neck gains little and lets skin through: the 75th percentile brings it 1.1 mm closer with 10 heads within
+0.3 mm or inside (2.0 mm deep); the median, 1.6 mm closer with 24 [measured]. Keep the largest-neck fit;
+`meshlib.NeckField` (moved from the Harlequin choker) takes a `percentile` to rerun the comparison.
+- Evidence: `projects/pop-princess-choker/review/stage3-choker.json`, `stage3-choker-sheet.png`; `tools/create_pop_princess_choker.py`
+- Status: open
+
+### 2026-12-03 · Game data · The HUM_F navel is painted, not modelled; Sugewa's navel piercing (Pop Princess)
+The Body Type 1 body has no navel in its mesh: the belly's front midline has vertices only at y 1.2268, 1.2026,
+1.1756 and 1.1458 [measured, `reference/game/bodies/HUM_F/HUM_F_NKD_Body_A.gltf`]; the navel is in the skin's maps.
+Place a navel piercing from the normal map, not from the mesh. Sugewa's "Sugewa Piercing" (Underwear slot, Rarity
+VeryRare) is one 72-vertex barbell, 14 x 25 mm, on the midline at y 1.155-1.180, straddling the skin (z -0.111 to
+-0.120 against the skin's -0.115) [measured from its GR2]. Its lower ball ends at 1.155, the height of the Pop
+Princess skirt's front waistband top [measured from both skirts' GLBs]: a navel piece over a low-rise skirt has
+about 1.5 cm to fit in.
+- Evidence: `reference/game/mods/AYU_BDO_Sugewa/Public/*/Stats/Generated/Data/Armor.txt` (`AYU_BDO_Sugewa_Piercing`);
+  `reference/game/mods/AYU_BDO_Sugewa-gltf/piercing/`
+- Status: open
+
+### 2026-12-03 · Release · An icon prompt that asks to close a gap and fill the square widens the item (Pop Princess Peekaboo icon)
+The user: the Peekaboo icon "looks horizontally stretched like it's for a fat character". Its prompt asked the model to
+move the skirt up to the tee "and fill the square as one tall shape"; it closed the gap by widening the tee and flaring
+the skirt (tee width 1.54 skirt heights against 1.38 on the matching Modest icon [measured]). `fit_icons.py` scales
+evenly, so the widening was the model's. Redone with the approved sibling icon sent first as the guide for width, view
+and light ("do not stretch the pair sideways to fill the square: empty transparent space at the sides is fine") and the
+reference render second for the design; that came out as slim as the sibling. The first round also lengthened the crop,
+so the crop had to be pinned in words ("its hem runs along the bottom of the bust curve ... about half as tall as it is
+wide across the sleeves"). Four candidates, $0.25 (`reference/game/pop-princess/refpack/prompts/icon-clothes-slim.txt`,
+`icon-clothes-short.txt`; sheet `projects/pop-princess/review/icons-v4-peekaboo-candidates.png`).
+- The user picked D (the second of the pinned-crop pair): "go with D". In 1.0.0.23.
+- Still wide on the cover; the user: "why does the peekaboo version keep looking horizontally stretched", then "just
+  squish it a bit". Measured against the item itself, an orthographic front render of the model (the turnaround's
+  `front.png`), D's tee was 1.97 wide per unit of height against the model's 1.74 and its skirt 1.49 against 1.33: both
+  12-13% too wide [measured]. "As slim as the sibling" had compared it with a different garment: the Modest icon is a
+  full-length tee, so it showed nothing about the crop's own proportions. A crop top and a mini skirt are short pieces,
+  and the model draws them a full tee's and skirt's width. Fix: the icon scaled to 0.89 of its width, centred (tee 1.76,
+  skirt 1.33 after); 1.0.0.26 (`projects/pop-princess/review/icons-v5-peekaboo-squish.png`, before and after).
+  Rule: before showing an icon, measure each piece's width to height in it against a front render of the model, and
+  scale it sideways to match. Proportions come from the model, never from another icon.
+- Status: open
+
 ### 2026-12-03 · Builder · A bundle member without loot.json lands loose in the chest (Pop Princess 1.0.0.21)
 The user saw an extra skirt in the tutorial chest, outside the backpack. `pop-princess-covered` (the Modest Tee and
 Skirt) had no `loot.json`, so it took the default delivery, straight into `TUT_Chest_Potions`, while the backpack
@@ -441,7 +516,7 @@ v1 and v3 guesses (`/users/me`, `/mods?mine=true`) all 404. [doc] Nexus v3 has n
 browser ("Create your draft mod page": name, short description, game, category), which the Browser MCP walked read-only. mod.io takes
 files, creation included, only from the Toolkit, so the API there edits text, tags, dependencies and the logo. Untested: any write
 on either site. Evidence: `.claude/skills/bg3-mod-publish/` (`scripts/publish_status.py`, `registry.json`, `references/`).
-- Status: open (fold into release.md once a write has passed)
+- Status: folded into .claude/skills/bg3-mod-publish/SKILL.md (route table, "Tested and not tested"), references/nexus.md ("What helps a page be found", "Traps") and references/browser-fallback.md ("Tested 2026-12-03: the Outfit Pack draft") (2026-12-03)
 
 ### 2026-12-02 · UV · Under a baggy warmer nothing stays hidden: test what a camera sees in the game's loops (Pop Princess shoes, stage 5)
 The Aerobics footwear laid the canvas under its warmers and the warmers' turned-in linings at 0.3 density, found by a

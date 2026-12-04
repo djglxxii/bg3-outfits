@@ -1,0 +1,35 @@
+{
+ "title": "Pop Princess Outfit",
+ "tagline": "Roll for Charisma.",
+ "hero": "projects/pop-princess/art/promo/thumbnail-hero.png",
+ "out": "projects/pop-princess/art/modio/PopPrincessOutfit-items-1920x1080.png",
+ "small": "projects/pop-princess/review/thumbnail-320.png",
+ "dot": "385,375",
+ "glow": [
+  40,
+  10,
+  34
+ ],
+ "gem": [
+  214,
+  70,
+  150
+ ],
+ "items": [
+  [
+   "pop-princess-clothes",
+   "PopPrincessClothes",
+   "Pop Princess Peekaboo\nTee and Skirt"
+  ],
+  [
+   "pop-princess-covered",
+   "PopPrincessCovered",
+   "Pop Princess Modest\nTee and Skirt"
+  ],
+  [
+   "pop-princess-shoes",
+   "PopPrincessShoes",
+   "Pop Princess Leg Warmers\nand Mary Janes"
+  ]
+ ]
+}

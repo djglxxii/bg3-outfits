@@ -63,6 +63,52 @@ The earlier Linux guide's open questions about unknown glove/head/cloak/combat
 parents were resolved for the specific presets documented here. Other parents
 still need individual verification.
 
+## Pop Princess Outfit: Toolkit identity, 1.0.0.24 built, synced and installed (2026-12-03)
+
+The user created the Toolkit project `PopPrincessOutfit` on 2026-12-03. The Toolkit named the module folder
+`PopPrincessOutfit_67be076e-e855-4204-7809-a95975e2ce8d` and gave it module UUID `67be076e-e855-4204-7809-a95975e2ce8d`.
+The bundle adopted both. The test identity `59e3c1ac-a491-4bf0-8932-8f278ee63c57` is retired; never reuse it. Item
+template UUIDs and handles are unchanged.
+
+- Before the switch: 1.0.0.22 put only the backpack in the Tutorial Chest (1.0.0.21 also dropped the Modest Tee and Skirt
+  loose there: no `loot.json` in `pop-princess-covered`); 1.0.0.23 has the Peekaboo icon redone (D, picked by the user).
+  Neither seen in game yet.
+- **Build 1.0.0.24** (`projects/pop-princess/dist/PopPrincessOutfit_67be076e-e855-4204-7809-a95975e2ce8d.pak`):
+  Version64 36028797018963992; no generated file names the old UUID; banks in `Content/[PAK]_PopPrincessOutfit`, the
+  folder the Toolkit created. No publish logo yet.
+- **Retired by hand**, BG3 and the Toolkit closed: the old pak and its `.pak.pre-outfits` copy moved to
+  `projects/pop-princess/dist/deployment-backups/20261203-185141-retire-test-identity/` with the profile as it was;
+  the old entry removed (20 -> 19 entries, every other entry unchanged, LF kept); the old build pak moved to
+  `dist/retired/`. Then `outfit.py deploy`: the new pak installed (SHA-256 equal to the build), one Pop Princess entry
+  at 1.0.0.24, 20 entries.
+- **Toolkit sync:** applied with BG3 and the Toolkit closed; a second dry run finds 78 files matching and no extra
+  workspace files. The Toolkit's `meta.lsx` has the build's name, author, description and Version64. Backup:
+  `projects/pop-princess/toolkit-backup/20261203-185204`.
+- Saves holding the old module's items will show them missing; take fresh ones from the Tutorial Chest.
+- **1.0.0.25** (Version64 36028797018963993), the same day: only the publish logo added, the mod.io cover with
+  Serelith Moonspire (`projects/pop-princess/thumbnail-brief.md`). Installed (SHA-256 equal to the build, one Pop
+  Princess entry at 1.0.0.25, 20 entries) and synced to the Toolkit (a second dry run: 80 files matching). Backup:
+  `projects/pop-princess/toolkit-backup/20261203-190129`. The turnaround sheet is in `projects/pop-princess/art/promo/`.
+- **1.0.0.26** (Version64 36028797018963994): the Peekaboo icon scaled to 0.89 of its width to match the model's own
+  proportions (handbook, 2026-12-03 icon entry), and the cover recomposed with it. Installed (SHA-256 equal to the
+  build, 20 entries) and synced (80 files matching). Backup: `projects/pop-princess/toolkit-backup/20261203-190500`.
+- **Publish Local 1.0.0.27**, by the user: audited with `tools/audit_publish_local.py pop-princess`, passed (78 files
+  identical; only ours has the top-level `.loca`; `GUI/metadata.lsf` and `meta.lsx` differ as allowed; the logo is in).
+  Version64 36028797018963995, MD5 `a13d6ac48b96bb41cfd8a54b25a7ed86`, PublishHandle 0. Profile entry raised to both,
+  BG3 and the Toolkit closed: only those two lines changed, 174 lines and 20 entries before and after, CRLF kept.
+  Backup: `projects/pop-princess/dist/deployment-backups/20261203-191101-raise-1.0.0.27/`. Next build > 1.0.0.27.
+- **1.0.0.28** (Version64 36028797018963996, SHA-256 `520847ebbd62b110...`): a fifth item, the Pop Princess Choker
+  and Navel Bar (`projects/pop-princess-choker`, Underwear slot, HUM_F; template `86aba484-d97b-42ea-aee1-79559ce656e9`),
+  added to the backpack and the bundle; the backpack's and the bundle's text name it (bundle 247 characters). The item:
+  a black lace band (`Choker_2S`, two-sided, 2,304 triangles) and a curved silver bar (`NavelBar`, 1,024) on one atlas,
+  CHAR_BASE_AlphaTest; lace B (dot and bars) picked by the user; LODs 274 / 121 / 76 triangles. Offline before the
+  build: the band follows the neck skin with the face bones folded into Head_M (handbook, 2026-12-03 choker entry); in
+  the game loops head B's throat stays inside the band except 1.0 mm at one back vertex in the cast, the bar stays
+  2.5 mm or more off the skirts (`projects/pop-princess-choker/review/stage4-poses.json`). Export: the bar's 96 own
+  crossings are its shells meeting by design. Installed (equal to the build, one Pop Princess entry at 1.0.0.28, 20
+  entries) and synced (a second dry run: 96 files matching). Backup: `projects/pop-princess/toolkit-backup/20261203-201400`.
+  Not yet seen in game: the choker's fit and lace, the bar, the icon, the choker in the backpack.
+
 ## Dragon Officer Outfit on Body Type 3, 1.0.0.18 (and Outfit Pack 1.0.0.18), seen in game 2026-12-03: passed
 
 Both items refitted from Body Type 1 through the body map (`tools/refit_dragon_officer.py HUM_FS`; method in

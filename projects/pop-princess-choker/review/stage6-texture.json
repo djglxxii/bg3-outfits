@@ -1,0 +1,37 @@
+{
+ "size": 2048,
+ "texels_per_mm": 23.5,
+ "round_mm": 338.96,
+ "height_mm": 18.93,
+ "edge_mm": 3.0,
+ "pitch_mm": 10.592,
+ "repeats": 32,
+ "bars": true,
+ "colours": {
+  "Cloth_Primary": [
+   0.0243,
+   0.0243,
+   0.0243
+  ],
+  "Metal_Primary": [
+   0.5253,
+   0.509,
+   0.5253
+  ]
+ },
+ "black_linear": 0.018,
+ "lace_mean_tone": 0.755,
+ "open_share_of_band": 0.191,
+ "tilt_deg": {
+  "cord": 23.51,
+  "dot": 14.83,
+  "bar": 0.0,
+  "net": 1.62,
+  "tape": 5.06
+ },
+ "texels": {
+  "band_inside": 3544425,
+  "bar": 17702
+ },
+ "sources": "none: drawn from the band's own coordinates; no scans"
+}
