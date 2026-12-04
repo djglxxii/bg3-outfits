@@ -8113,3 +8113,44 @@ the cover without launching the page. Evidence: docs/patreon-page.md, docs/patre
 - Status: folded into the bg3-mod-publish skill's references/patreon.md (new), SKILL.md (rules, route table,
   description), references/nexus.md (banner wider than 3:1) and docs/reference-pack-workflow.md (sizes tested on 2.6)
   (2026-12-04)
+
+### 2026-12-04 · Texture · Kunoichi stage 6: a trial's previews, mirrored lettering, eyelets found from the cords
+- A texture script's trial run (`--out`) must keep its previews beside its maps: `texture_kunoichi.py` first wrote them to
+  the shared cache, and two gloss trials overwrote the built previews. Fixed (`PREV = OUT or CACHE`).
+- The badge's reading direction is set reversed in the mirror-handed workbench (BX = +y here) so it reads in game; the
+  renderer's flip shows it as the game will (`projects/kunoichi/review/stage6-textures.png`).
+- Painted eyelets are placed where the lacing cords end on the panel. Measure that gap: the cords stopped 3.8 mm off, so a
+  2.5 mm search found none; at 4.5 mm, six holes at the three planned heights a side.
+- Leaves and ribs of a closed fan need a clear tone step: on the same dark red they read as one striped stick; leaves
+  at the satin's red, ribs 30% of each pitch.
+
+### 2026-12-04 · Texture · Satin folds on Kunoichi: fan seams, crowding at the anchor, wrinkles that crumple
+- The user found the plain satin "plain" and asked for folds from the source and the Sock Hop scarf. Folds fan from the
+  belt knot, the hips, the back centre, the wrap's corner and the halter neck (`FANS` in `tools/texture_kunoichi.py`),
+  0.078 deep for their spacing (the scarf's 0.7 mm over 9 mm). Sheet: `projects/kunoichi/review/stage6-satin-folds.png`.
+- `tl.fan_folds` steps in two places (1157, then 2530 stepped texels): where its angle wraps (the ridge and its fade
+  noise both jump), and near the anchor, where bend-0 folds crowd: slope ~ pi x depth/spacing x r0/r, over 45 degrees
+  inside about 0.8 r0. Fix: a whole number of folds round the anchor, the start fade at 0.5-1.0 r0, and the points
+  turned so the wrap points off the cloth (`turn_to`). 0 steps after.
+- The scarf's wrinkles (0.5 mm, 9-15 mm across) scaled up to big panels crumple them like crinkled leather, and on
+  narrow tails they read as wood grain. Large satin panels want broad folds and faint long wrinkles (0.25 mm, 35 mm
+  across). Not yet seen in game.
+- Badge (same day): the user wants it "discretely on the right hip like we've done for some others", so it moved
+  from the side panel to the back of her right hip under the belt, darker tone on tone as on Pop Princess. A panel's
+  seam carried up to the waist bounds the patch: find the UV seam's x at the label's height before choosing its place
+  (here x -98 to -107, so the label went 7 mm in). `projects/kunoichi/review/stage6-badge-right-hip.png`.
+
+### 2026-12-04 · Export · Kunoichi 1.0.0.1: rest joints, a skin piece's toe UVs, an A/B by a second project
+- `tools/export_kunoichi.py`. The export refused the clothes on 3732 crossing pairs at rest: the knots and tied cords
+  (belt 1042, side lacing 2296, bow 364, brief 30), the same as stage 4's rest baseline (`projects/kunoichi/review/
+  stage4-poses.json`). Pass that baseline as `joints`; read it off the stage 4 report, not the error.
+- The clothes are 64,999 vertices in the GLB, 536 under the 16-bit limit. Any added piece goes in a second mesh.
+- A skin piece cut from HUM_F's feet keeps the body's toe-tip faces, which collapse to one UV point in Larian's layout
+  (the body has them at z 9 mm). `exportlib` now reports that as a warning on `_Skin` meshes only.
+- Footwear with a skin piece takes `"keep": ["Skin"]` in `art/lods.json` (as `mulhorandi-sandals`), or the LODs
+  simplify Larian's feet.
+- A loot container with `icon_frame` refuses to build without `art/container-icon/`: dropped for the first test build,
+  to restore with the icons.
+- The A/B of the tails' colliders is a second project (`kunoichi-accessories-b`) with the same GLB under its module's
+  names and A's colliders minus the upper-back capsules, as the Dragon Officer swing test. The built visuals hold
+  6 and 3 spheres. Installed 2026-12-04; not seen in game yet.

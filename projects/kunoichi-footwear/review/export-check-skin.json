@@ -1,0 +1,132 @@
+{
+  "garment": "HUM_F_ARM_KunoichiFootwear_Skin",
+  "checks": [
+    {
+      "status": "ok",
+      "check": "one armature modifier",
+      "detail": "Armature"
+    },
+    {
+      "status": "ok",
+      "check": "armature visible",
+      "detail": ""
+    },
+    {
+      "status": "ok",
+      "check": "bone export order",
+      "detail": "82 bones, unique order"
+    },
+    {
+      "status": "ok",
+      "check": "no other unparented meshes on this skeleton",
+      "detail": ""
+    },
+    {
+      "status": "ok",
+      "check": "BG3 mesh properties",
+      "detail": ""
+    },
+    {
+      "status": "warn",
+      "check": "object name",
+      "detail": "HUM_F_ARM_KunoichiFootwear_Skin: the docs use {PREFIX}_ARM_{Module}_Body"
+    },
+    {
+      "status": "ok",
+      "check": "one material",
+      "detail": ""
+    },
+    {
+      "status": "warn",
+      "check": "every face has UV area",
+      "detail": "8 faces collapse to a point or line in UV space; the body's own UV layout (a skin piece)"
+    },
+    {
+      "status": "warn",
+      "check": "no UV overlaps",
+      "detail": "99.96% of used texels are shared by two faces; baked detail needs unique UVs"
+    },
+    {
+      "status": "ok",
+      "check": "no folded UV triangles",
+      "detail": ""
+    },
+    {
+      "status": "warn",
+      "check": "UV winding by side",
+      "detail": "5078 triangles are wound against the majority on their side of the body: fine for islands mirrored on purpose, a bug for a stray face"
+    },
+    {
+      "status": "ok",
+      "check": "texel density",
+      "detail": "1428 texels/m at 2048; target at least 1300"
+    },
+    {
+      "status": "ok",
+      "check": "every vertex weighted",
+      "detail": ""
+    },
+    {
+      "status": "ok",
+      "check": "at most 4 influences",
+      "detail": ""
+    },
+    {
+      "status": "ok",
+      "check": "normalised weights",
+      "detail": ""
+    },
+    {
+      "status": "ok",
+      "check": "no degenerate triangles",
+      "detail": ""
+    },
+    {
+      "status": "warn",
+      "check": "edge length",
+      "detail": "95% of edges are under 18.1 mm; the repo guideline is about 10 mm at shoulders, elbows, hips and knees (elsewhere longer edges are fine)"
+    },
+    {
+      "status": "warn",
+      "check": "no self-intersecting faces",
+      "detail": "8 faces cross other faces of the garment (dark crumples and flicker in game); by design: the 6 crossing pairs of the model's joints"
+    },
+    {
+      "status": "warn",
+      "check": "rest pose: outside the skin",
+      "detail": "1088 vertices are more than 1.5 mm inside the body (fine only where a mask slot hides it)"
+    },
+    {
+      "status": "warn",
+      "check": "faces point away from the body",
+      "detail": "1709 faces within 3 cm of the skin face into it; recalculate normals unless they are a deliberate inner rim or two-sided card"
+    }
+  ],
+  "metrics": {
+    "vertices": 6558,
+    "faces": 12294,
+    "bones": 82,
+    "uv_fill_percent": 6.3,
+    "uv_overlap_percent": 99.96,
+    "uv_folded_triangles": 0,
+    "uv_triangles_wound_against_their_side": 5078,
+    "texels_per_metre_at_2048": 1428,
+    "triangles": 12294,
+    "edge_length_p95_mm": 18.1,
+    "edges_over_15mm_percent": 7.0,
+    "self_intersecting_faces": 8,
+    "body": "HUM_F_NKD_Body_A_Mesh",
+    "rest_offset_mm": {
+      "p5": -10.7,
+      "median": 4.4,
+      "p95": 14.6
+    },
+    "inward_facing_faces_near_body": 1709
+  },
+  "poses": {},
+  "summary": {
+    "fail": 2,
+    "warn": 6,
+    "ok": 12
+  }
+}

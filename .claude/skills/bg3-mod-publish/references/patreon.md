@@ -26,7 +26,7 @@ The user's page: https://www.patreon.com/c/djgLXXII (set up 2026-12-04). Its tex
 | Name, tagline, About, profile photo | Page manager, `/edit/about` (rich text) | "Save changes" |
 | Cover photo, theme colour, layout | `/customize?step=settings` (Edit page -> Page details) | **Publish** in that editor, nothing else |
 | Tiers | `/membership/new`, `/membership/<id>` | Save |
-| Posts | Create post -> Post, `/<user>/posts/<id>/edit` | autosaves a draft ("Saved"); Next -> publish |
+| Posts | Create post -> Post, `/<user>/posts/<id>/edit` | autosaves a draft ("Saved"); Next (preview) -> Publish; it goes public at once, even before the page launches (tested 2026-12-04, six posts) |
 
 - **The layout editor's Publish only saves the layout.** On 2026-12-04 it put the cover live and the dashboard still
   read "Publish your page" (2 of 5). Clicking it is still outward-facing: the user's word first.
@@ -76,6 +76,12 @@ live has one more step: once `publish_status.py` shows the mod live and public, 
   - an Outfit Pack update that carries one of those (a new outfit, a body type).
   One post covers an outfit's change and the pack update that carries it. **No post for a minor bug fix**, on an
   outfit or on the pack. The short update template below is for content updates.
+- **Also add the mod to the About text's running list** (the user, 2026-12-04), in its section, as
+  `**Name:** one line. Body types. <url>`; the list is in `docs/patreon-page.md`. The About is the first thing a
+  visitor sees (two lines, then "more"); posts slide down the page as new ones go up.
+- **Links in the About:** typed URLs stay plain text there (posts autolink; the About doesn't). Select the URL text
+  (a DOM Range on the editor's text node, set with `eval`), click the toolbar's link button, fill "Link URL or email
+  address", Save (exact name, not "Save changes"), then "Save changes" for the page. Tested 2026-12-04 on 16 links.
 - **Who says yes:** show the post's text and picture together with the go-live step; the user's yes to go live covers
   the post. If the mod isn't live and public yet, save the post as a draft and say so.
 - **Text:** from the mod's listing (its summary, items and bodies), through `human-prose`. No colour names for dyeable

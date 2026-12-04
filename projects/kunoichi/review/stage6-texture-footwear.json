@@ -1,0 +1,148 @@
+{
+ "item": "footwear",
+ "size": 4096,
+ "texels": 10660608,
+ "fill": 0.635,
+ "clear_block": [
+  2816,
+  3808
+ ],
+ "scans": {
+  "stretch": {
+   "stem": "polyhaven_bi_stretch/bi_stretch",
+   "tile_mm": 264.6,
+   "tilt_deg": 3.0,
+   "amplitude_mm": 0.0077
+  },
+  "satin": {
+   "stem": "polyhaven_crepe_satin/crepe_satin",
+   "tile_mm": 526.4,
+   "tilt_deg": 2.5,
+   "amplitude_mm": 0.0139
+  }
+ },
+ "drawn": {},
+ "badge": null,
+ "colours": {
+  "Cloth_Primary": [
+   0.2623,
+   0.0084,
+   0.0141
+  ],
+  "Cloth_Secondary": [
+   0.7649,
+   0.7139,
+   0.7139
+  ],
+  "Leather_Primary": [
+   0.7336,
+   0.6847,
+   0.6847
+  ]
+ },
+ "solved": {
+  "Cloth_Primary": {
+   "sets": "stretch",
+   "target_linear": [
+    0.14,
+    0.0045,
+    0.0075
+   ],
+   "mean_tone": 0.544,
+   "texels": 9820635,
+   "over_1": false
+  },
+  "Cloth_Secondary": {
+   "sets": "white",
+   "target_linear": [
+    0.6,
+    0.56,
+    0.56
+   ],
+   "mean_tone": 0.784,
+   "texels": 447956,
+   "over_1": false
+  },
+  "Leather_Primary": {
+   "sets": "sole",
+   "target_linear": [
+    0.6,
+    0.56,
+    0.56
+   ],
+   "mean_tone": 0.849,
+   "texels": 392017,
+   "over_1": false
+  }
+ },
+ "tone_over_1_share": {
+  "footbed": 0.0,
+  "sole": 0.0,
+  "stretch": 0.0,
+  "white": 0.0
+ },
+ "height_steps": 0,
+ "materials": {
+  "footbed": {
+   "texels": 181562,
+   "tone": [
+    0.238,
+    0.466,
+    0.507
+   ],
+   "rough": [
+    0.827,
+    0.874,
+    0.954
+   ],
+   "tilt_deg": 0.38,
+   "tilt_p99": 0.9
+  },
+  "sole": {
+   "texels": 392017,
+   "tone": [
+    0.833,
+    0.85,
+    0.867
+   ],
+   "rough": [
+    0.674,
+    0.701,
+    0.727
+   ],
+   "tilt_deg": 0.34,
+   "tilt_p99": 0.9
+  },
+  "stretch": {
+   "texels": 9639073,
+   "tone": [
+    0.388,
+    0.548,
+    0.574
+   ],
+   "rough": [
+    0.725,
+    0.808,
+    0.873
+   ],
+   "tilt_deg": 1.03,
+   "tilt_p99": 2.7
+  },
+  "white": {
+   "texels": 447956,
+   "tone": [
+    0.377,
+    0.783,
+    0.875
+   ],
+   "rough": [
+    0.573,
+    0.65,
+    0.753
+   ],
+   "tilt_deg": 1.73,
+   "tilt_p99": 4.2
+  }
+ },
+ "seconds": 45
+}

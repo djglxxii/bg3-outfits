@@ -14,7 +14,7 @@ Where the look comes from (CC0 scans only, read at their size in the world, trip
 - the leggings: Poly Haven bi_stretch (CC0, 264.6 mm a tile), a matte stretch cloth, as the source's leggings read;
 - drawn: the fan (lacquered wooden guards, red leaves and wooden ribs on its edges, a brass rivet at the pivot), the
   sandals' soles and footbed (plain, a little grain), the eyelets of the side lacing (metal rings, painted: the user,
-  2026-12-03, small hardware is painted) and the maker's badge (her right side panel, under the belt).
+  2026-12-03, small hardware is painted) and the maker's badge (the back of her right hip, under the belt, discreet).
 Channels (the plan, 2026-12-03: "dyes are fine"): Cloth_Primary red (satin, leggings, footbed, the fan's leaves),
 Cloth_Secondary white (bands, piping, cords, belt, bow, tassels, brief, thong and strap), Leather_Primary the sandals'
 soles and the fan's wood, Metal_Primary the eyelets and the fan's rivet.
@@ -71,7 +71,7 @@ MATS = {
     "footbed": dict(scan=None, dye="Cloth_Primary", tone=0.50, rough=0.85, target=RED),
     "sole":    dict(scan=None, dye="Leather_Primary", tone=0.85, rough=0.70, target=WHITE),
     "wood":    dict(scan=None, dye="Leather_Primary", tone=0.55, rough=0.42, target=WOOD),
-    "leaf":    dict(scan=None, dye="Cloth_Primary", tone=0.50, rough=0.60, target=RED),
+    "leaf":    dict(scan=None, dye="Cloth_Primary", tone=0.55, rough=0.55, target=RED),     # the satin's red, so leaves and ribs part
     "metal":   dict(scan=None, dye="Metal_Primary", tone=0.80, rough=0.30, target=BRASS, metal=1.0),
 }
 SETS = dict(clothes={"satin", "white"}, footwear={"stretch", "sole", "footbed"}, accessories={"satin", "wood"})[ITEM]
@@ -160,7 +160,7 @@ if "KN_Fan" in names:
     d = (Pf[:, 1] - np.interp(Pf[:, 2], bins, cy)) / np.maximum(np.interp(Pf[:, 2], bins, half), 1e-4)   # -1 front .. 1 back
     guard = np.abs(Nf[:, 1]) > 0.75
     k = (d * 0.5 + 0.5) * FAN_RIBS
-    rib = (~guard) & (np.abs(k - np.round(k)) < 0.22)
+    rib = (~guard) & (np.abs(k - np.round(k)) < 0.15)
     mat[fs[~guard & ~rib]] = "leaf"
     PAINT_H[fs[~guard]] = (0.10 * np.cos(np.pi * 2 * k[~guard]) * 0.5).astype(np.float32)        # the leaves' folds
     PAINT_TONE[fs[~guard & ~rib]] *= (0.80 + 0.20 * np.abs(np.cos(np.pi * k[~guard & ~rib])))[:]
@@ -173,7 +173,7 @@ if "KN_Fan" in names:
 
 # ---------------------------------------------------------------------------------------------------- the eyelets
 # Where the side lacing's cords end on the top's panel (tools/create_kunoichi_top.py, eyelet()): cord vertices within
-# 2.5 mm of the panel, gathered into holes 8 mm apart. Each is a brass ring 1.6-2.8 mm round a dark hole [mine].
+# 4.5 mm of the panel (they end 3.8 mm off it, measured 2026-12-04), gathered into holes 8 mm apart. Each is a brass ring 1.6-2.8 mm round a dark hole [mine].
 EYE_IN, EYE_OUT = 1.6, 2.8
 if "KN_Top" in names and "KN_TopCords" in names:
     top = bpy.data.objects["KN_Top"]
@@ -182,7 +182,7 @@ if "KN_Top" in names and "KN_TopCords" in names:
     cords = bpy.data.objects["KN_TopCords"]
     near = []
     for v in cords.data.vertices:
-        q = tt.find_nearest(cords.matrix_world @ v.co, .0025)
+        q = tt.find_nearest(cords.matrix_world @ v.co, .0045)
         if q[0] is not None:
             near.append(np.array(q[0]))
     holes = []
@@ -210,15 +210,20 @@ if "KN_Top" in names and "KN_TopCords" in names:
 # ---------------------------------------------------------------------------------------------------- the badge
 UVREP = json.loads((ROOT / f"projects/kunoichi/review/stage5-uv-{ITEM}.json").read_text(encoding="utf-8"))
 BADGE_AT = None
-if "badge" in UVREP and "KN_Skirt" in names:
+# Off for now (the user, 2026-12-04: "remove the badge for now. I'll look for a better location once I see the outfit in
+# game"); the UV patch stays laid out, so --badge=1 puts it back where it was.
+if OPT.get("badge", "0") == "1" and "badge" in UVREP and "KN_Skirt" in names:
     mv = UVREP["badge"]
     sk = np.flatnonzero(piece == names.index("KN_Skirt"))
-    # the patch's faces as tools/uv_kunoichi.py chose them (BADGE: x -0.30..-0.15, facing her right side)
-    in_patch = (P[sk, 0] > -0.30) & (P[sk, 0] < -0.15) & (N[sk, 0] < -0.5)
-    yc, zc = (mv["y"][0] + mv["y"][1]) / 2 * 1000.0, (mv["z"][0] + mv["z"][1]) / 2 * 1000.0
-    # read by someone facing her right side: left to right is from her front to her back (workbench -y)
-    BX, BY = -(P[sk, 1] * 1000.0 - yc), P[sk, 2] * 1000.0 - zc
-    label = in_patch & (np.abs(BX) < 57.0 / 2 + 2.5) & (np.abs(BY) < 23.5 / 2 + 2.5)
+    # the patch's faces as tools/uv_kunoichi.py chose them (BADGE: the back of her right hip, under the belt)
+    m_ = 0.003
+    in_patch = ((P[sk, 0] > mv["x"][0] - m_) & (P[sk, 0] < mv["x"][1] + m_) & (P[sk, 2] > mv["z"][0] - m_)
+                & (P[sk, 2] < mv["z"][1] + m_) & (P[sk, 1] < 0) & (N[sk, 1] < -0.5))
+    xc, zc = (mv["x"][0] + mv["x"][1]) / 2 * 1000.0, (mv["z"][0] + mv["z"][1]) / 2 * 1000.0
+    # read in game from behind her, left to right toward her right (the game's +x is the workbench's -x: mirror-handed,
+    # references/painted-textures.md section 3), so here it runs toward -x
+    BX, BY = -(P[sk, 0] * 1000.0 - xc), P[sk, 2] * 1000.0 - zc
+    label = in_patch & (np.abs(BX) < 57.0 / 2 + 1.5) & (np.abs(BY) < 23.5 / 2 + 1.5)
     BADGE_AT = (sk[label], BX[label], BY[label])
 
 ao_file = CACHE / "ao.npy"
@@ -267,31 +272,108 @@ for key in sorted(set(mat.tolist())):
     if M["dye"] not in target or key in ("satin", "stretch", "white", "sole", "wood", "metal"):
         if not (M["dye"] in target and target[M["dye"]][1] in ("satin", "stretch") and key not in ("satin", "stretch")):
             target[M["dye"]] = (np.asarray(M["target"], np.float64), key)
+# ---------------------------------------------------------------------------------------------------- folds
+# The satin's look is its highlights on soft drape folds (the user, 2026-12-04: "the satin look on its own looks plain";
+# "use the source and the Sock Hop scarf"). Where the folds fan from: the source and the pack's views (the wrap's
+# crossover, the belt knot, the halter neck, the hips; the back panel hangs from the belt's centre). How deep for their
+# spacing: the Sock Hop scarf's satin folds, 0.7 mm over 9 mm (passed in game), so depth = 0.078 x spacing; its satin
+# wrinkles, 0.5 mm (texlib.drape_wrinkles). Spacings, reach and anchors' exact places are [mine], measured on the model
+# 2026-12-04 (mm, workbench): knot (0, 135, 1021), the wrap's low corner (-98, 105, 1293), the bust +-73 x at 1385.
+FOLD_RATIO = 0.7 / 9.0
+FOLD_SCALE = float(OPT.get("folds", 1.0))
+FANS = {  # piece: [(anchor mm, axis, spacing mm, radius mm, reach (full, gone) mm, sector, away)]
+    # radius: the folds are `spacing` apart there and start from half of it (closer in they crowd and step); away: the
+    # direction off the cloth, where the fan's angle wraps (texlib.fan_folds wraps it along -(axis x z))
+    "KN_Top": [((-98, 105, 1293), (0, 1, 0), 30.0, 110.0, (150, 220), None, (-1, 0, -1)),   # from the wrap's corner over the cups
+               ((45, 100, 1530), (0, 1, 0), 20.0, 55.0, (70, 115), None, (0, 0, 1)),     # the halter's gathers at the neck
+               ((-45, 100, 1530), (0, 1, 0), 20.0, 55.0, (70, 115), None, (0, 0, 1))],
+    "KN_Skirt": [((0, 135, 1021), (0, 1, 0), 58.0, 170.0, (240, 360), "front", (0, 0, 1)),  # from the belt knot down the apron
+                 ((150, 40, 1070), (1, 0.3, 0), 58.0, 170.0, (280, 420), "left", (0, 0, 1)),   # from the hips round the sides
+                 ((-150, 40, 1070), (-1, 0.3, 0), 58.0, 170.0, (280, 420), "right", (0, 0, 1)),
+                 ((0, -130, 1030), (0, -1, 0), 58.0, 170.0, (240, 360), "back", (0, 0, 1))],  # the back panel from the belt
+}
+
+
+def turn_to(pm, anc, axis, away):
+    """Points turned about `axis` through `anc` so that fan_folds' wrap direction, -(axis x z), lands on `away`."""
+    ax = np.asarray(axis, np.float64) / np.linalg.norm(axis)
+    e1 = np.cross(ax, [0.0, 0.0, 1.0] if abs(ax[2]) < 0.9 else [1.0, 0.0, 0.0])
+    e1 /= np.linalg.norm(e1)
+    a = np.asarray(away, np.float64) - ax * np.dot(away, ax)
+    a /= np.linalg.norm(a)
+    phi = math.atan2(np.dot(np.cross(-e1, a), ax), np.dot(-e1, a))      # turn -e1 onto a; turn the points the other way
+    c, s_ = math.cos(-phi), math.sin(-phi)
+    v = pm - np.asarray(anc, np.float32)
+    v = v * c + np.cross(ax, v) * s_ + np.outer(v @ ax, ax) * (1 - c)
+    return (v + np.asarray(anc, np.float32)).astype(np.float32)
+
+
+# Round 2 (2026-12-04): round 1's wrinkles (0.5 mm, 12-15 mm across, the scarf's) crumpled the panels like crinkled
+# leather and drew wood grain on the tails; the panels' drape folds were too faint at 40 mm. Now the folds are 58 mm
+# apart on the skirt, 30 on the top (still 0.078 deep for their spacing) and the wrinkles faint and long [mine].
+WRINKLE = dict(KN_Top=(0.22, 80.0, 30.0, None), KN_Skirt=(0.25, 90.0, 35.0, None), KN_TopCords=None,
+               KN_Headband=(0.2, 60.0, 14.0, None), KN_HeadbandTails=(0.35, 90.0, 16.0, (1.0, 0.0, 0.0)))   # tails: along them
+FOLD_H = np.zeros(n, np.float32)
+fold_rep = {}
+for name in names:
+    if name not in FANS and not WRINKLE.get(name):
+        continue
+    ps = np.flatnonzero(piece == names.index(name))
+    pm = mm[ps].astype(np.float32)
+    h = np.zeros(len(ps), np.float32)
+    for k, (anc, axis, sp, rad, reach, sector, away) in enumerate(FANS.get(name, [])):
+        w = 1.0 - tl.smoothstep(reach[0], reach[1], np.linalg.norm(pm - np.array(anc, np.float32), axis=1))
+        if sector:
+            ang = np.degrees(np.arctan2(pm[:, 0], pm[:, 1]))                          # 0 front, +90 her left (+x), 180 back
+            centre = dict(front=0.0, left=90.0, right=-90.0, back=180.0)[sector]
+            off = np.abs((ang - centre + 180.0) % 360.0 - 180.0)
+            w = w * (1.0 - tl.smoothstep(35.0, 55.0, off))
+        whole = max(4, round(2 * math.pi * rad / sp))                                  # whole folds round: no seam at the wrap
+        h += w * tl.fan_folds(turn_to(pm, anc, axis, away), anc, axis, FOLD_RATIO * sp * FOLD_SCALE, spacing=sp,
+                              r0=whole * sp / (2 * math.pi), bend=0.0, length=sp * 4, start=(rad * 0.5, rad),
+                              warp=sp * 0.2, seed=900 + 17 * k + len(name))
+    if WRINKLE.get(name):
+        amp, along, across, ax = WRINKLE[name]
+        h += tl.drape_wrinkles(pm, amp * FOLD_SCALE, along=along, across=across, warp=12.0, warp_scale=60.0,
+                               seed=671 + len(name), axis=ax)
+    FOLD_H[ps] = h
+    fold_rep[name] = dict(p95_mm=round(float(np.percentile(np.abs(h), 95)), 2), max_mm=round(float(np.abs(h).max()), 2))
+H += FOLD_H
+# Crests a little lighter and glossier, valleys darker and more matte (folds.md section 5: +3 % / -8 %), so the highlight
+# breaks along the folds the way satin's does; only on the satin.
+sat = (mat == "satin")
+fh = np.clip(FOLD_H / 1.5, -1, 1)
+tone[sat] *= (1 + np.where(fh[sat] > 0, 0.03, 0.08) * fh[sat])
+rough[sat] -= 0.06 * fh[sat]
+log("folds", json.dumps(fold_rep))
 H += PAINT_H
 tone *= PAINT_TONE
 log("materials", {k: int((mat == k).sum()) for k in sorted(set(mat.tolist()))}, "%.0f s" % (time.time() - T0))
 
-# The badge: a woven label, tone on tone, a little lighter and more matte than the satin, a stitched border, the
-# lettering paler and standing proud, as on the Harlequin brief (shared/badge/README.md).
+# The badge: discreet, as on Pop Princess (the user, 2026-12-04): a woven label in the satin's own red, a little darker and
+# more matte, a darker stitched border, the lettering darker still and pressed in, flat under the folds.
 BADGE_ART, BADGE_PX = ROOT / "shared/badge/badge-natural20.png", 40.0
 badge_rep = None
 if BADGE_AT is not None:
     pb, X, Y = BADGE_AT
     ink, deep, _ = tl.decal(BADGE_ART, BADGE_PX, X, Y)
-    edge_d = np.minimum(57.0 / 2 + 2.5 - np.abs(X), 23.5 / 2 + 2.5 - np.abs(Y))
-    tone[pb] *= 1.25
-    rough[pb] = np.clip(rough[pb] + 0.18, 0, 0.95)
-    H[pb] += 0.06 * tl.smoothstep(0.0, 0.5, edge_d)
-    th, hole = tl.stitch(edge_d, np.where(np.abs(X) > np.abs(Y) * 57.0 / 23.5, Y, X), 1.2, 2.6, 0.5)
-    tone[pb] = tone[pb] * (1 - 0.6 * th) + 0.9 * 0.6 * th
-    H[pb] += 0.08 * th - 0.05 * hole
-    tone[pb] = tone[pb] * (1 - ink) + np.minimum(1.0, tone[pb] * 2.6 + 0.12) * ink
-    H[pb] += (0.07 * deep).astype(np.float32)
-    rough[pb] -= 0.10 * ink
+    edge_d = np.minimum(57.0 / 2 - np.abs(X), 23.5 / 2 - np.abs(Y))
+    cover = tl.smoothstep(-0.4, 0.4, edge_d).astype(np.float32)
+    H[pb] = H[pb] * (1 - cover) + cover * 0.04                      # the label lies flat: no folds or weave under it
+    FOLD_H[pb] *= (1 - cover)
+    tone[pb] *= (1 - 0.08 * cover)
+    rough[pb] = np.clip(rough[pb] + 0.12 * cover, 0, 0.95)
+    th, hole = tl.stitch(edge_d - 1.2, np.where(np.abs(X) > np.abs(Y) * 57.0 / 23.5, Y, X), 0.0, 2.6, 0.5)
+    th, hole = th * cover, hole * cover
+    tone[pb] *= (1 - 0.15 * th)
+    H[pb] += 0.05 * th - 0.04 * hole
+    tone[pb] *= (1 - 0.30 * ink)
+    H[pb] -= (0.05 * deep).astype(np.float32)
+    rough[pb] -= 0.08 * ink
     badge_rep = dict(texels=int(len(pb)), letters_texels=int((ink > 0.5).sum()), px_per_mm=round(float(np.median(tpm[pb])) / 1000, 2),
                      span_mm=[round(float(np.ptp(X)), 1), round(float(np.ptp(Y)), 1)])
 if ITEM == "clothes":
-    log("badge", json.dumps(badge_rep) if badge_rep else "none: run tools/uv_kunoichi.py --item=clothes --badge")
+    log("badge", json.dumps(badge_rep) if badge_rep else "off (--badge=1 to draw it)")
 
 # ---------------------------------------------------------------------------------------------------- shade, encode
 shade = AO_FLOOR + (1 - AO_FLOOR) * ao
@@ -323,9 +405,10 @@ maps = tl.encode_maps(atlas, tone, nrm, rough, metal, dye, clear, "Cloth_Primary
 prev = tl.preview_maps(atlas, tone, nrm, dye, colours, as_built=True)
 for k, arr in maps.items():
     tl.write_png(TEX / f"{k}.png", arr)
+PREV = OUT or CACHE                                                    # a trial (--out) keeps its previews beside its maps
 for k, arr in prev.items():
-    tl.write_png(CACHE / f"preview_{k}.png", arr)
-tl.write_png(CACHE / "preview_pm.png", maps["PM"])
+    tl.write_png(PREV / f"preview_{k}.png", arr)
+tl.write_png(PREV / "preview_pm.png", maps["PM"])
 MATJSON.write_text(json.dumps(dict(shader=SHADER, normal_encoding="bg3-ag", mask_slots=MASKS, colors=colours), indent=2) + "\n",
                    encoding="utf-8", newline="\n")
 
@@ -337,7 +420,7 @@ def stats(sel):
 
 
 rep = dict(item=ITEM, size=SIZE, texels=n, fill=round(n / SIZE ** 2, 3), clear_block=list(clear), scans=scan_rep, drawn=drawn,
-           badge=badge_rep, colours=colours, solved=solved, tone_over_1_share=clipped, height_steps=steps,
+           badge=badge_rep, folds=fold_rep, colours=colours, solved=solved, tone_over_1_share=clipped, height_steps=steps,
            materials={k: stats(mat == k) for k in sorted(set(mat.tolist()))}, seconds=round(time.time() - T0))
 REPORT.write_text(json.dumps(rep, indent=1) + "\n", encoding="utf-8", newline="\n")
 log(json.dumps({k: rep[k] for k in ("colours", "drawn", "tone_over_1_share", "height_steps", "seconds")}))

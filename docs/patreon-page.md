@@ -1,6 +1,6 @@
 # Patreon page: draft text
 
-**Draft, 2026-12-04. Not published.** Page: https://www.patreon.com/c/djgLXXII. Written with the human-prose skill.
+**Started as drafts 2026-12-04; About, tier, cover and posts are live, the page is not launched.** Page: https://www.patreon.com/c/djgLXXII. Written with the human-prose skill.
 
 The rules behind it (checked 2026-12-04): Larian's [BG3 Fan Content Terms](https://baldursgate3.game/bg3-fan-content-terms/)
 allow pay only as the Wizards of the Coast [Fan Content Policy](https://company.wizards.com/en/legal/fancontentpolicy)
@@ -11,21 +11,54 @@ update and preview stays public, and a membership is a thank-you, nothing more.
 
 ## About (page description)
 
-Edits the user's own About text (found on the page 2026-12-04): its Markdown links showed raw in Patreon's rich-text
-editor, "Several outfits" is now named, and the free-forever line and the Wizards notice are added.
+**Live, 2026-12-04: the running list of every released mod** (the user: "a running list of all released mods and
+their links and quick info", placed "In the About text"). Visitors see its first two lines under the page name;
+"more" opens all of it. All 16 URLs are real links (made clickable 2026-12-04). When a mod goes live, add its line here and on the
+page in the same step as its Patreon post (`bg3-mod-publish` skill, `references/patreon.md`). One-line summaries come
+from each mod's live mod.io summary or Nexus description. Patreon rich text: one paragraph per line, bold via the
+editor; Markdown shows raw.
 
 I make Baldur's Gate 3 mods: quality-of-life fixes, new gameplay options, and outfits. BG3 is my favorite game of all time, and I'm a software engineer in real life, so modding it is where those two things meet.
 
-Released so far:
-Bagception
-Camp Clothes Tailor
-Tutorial Chest: Camped Out
-More Hirelings
-More Hirelings 2 (with race add-on packs)
-Randomized Disguise Self
-Six outfits: Derethee, Aerobics Instructor, Y2K Street, Sock Hop, Mosh Pit and Hello Owlie
+Everything I've released so far:
 
-You can find my mods on mod.io (https://mod.io/g/baldursgate3/u/djglxxii) and Nexus Mods (https://www.nexusmods.com/profile/djgLXXII/mods).
+**Outfits** (camp clothes, on mod.io and in the game's Mod Manager)
+
+**Derethee Outfit:** Derethee's corset and denim from The Wizard of Odd's shorts. Body Type 1. https://mod.io/g/baldursgate3/m/derethee-outfit
+
+**Aerobics Instructor Outfit:** a 1980s leotard, leg warmers and high-tops. Body Type 1. https://mod.io/g/baldursgate3/m/aerobics-instructor-outfit
+
+**Y2K Street Outfit:** a cropped tee, cargo jeans and chunky sneakers. Body Type 1. https://mod.io/g/baldursgate3/m/y2k-street-outfit
+
+**Sock Hop Outfit:** a 1950s poodle skirt and Mary Janes. Body Type 1. https://mod.io/g/baldursgate3/m/sock-hop-outfit
+
+**Mosh Pit Outfit:** a punk crop top, ripped cutoffs and buckle boots. Body Types 1 and 3. https://mod.io/g/baldursgate3/m/mosh-pit-outfit
+
+**Hello Owlie Outfit:** pink and white, starring Owlie the owlbear cub. Body Type 1. https://mod.io/g/baldursgate3/m/hello-owlie-outfit
+
+**Camp and party**
+
+**Camp Clothes Tailor:** copies the look of any armour or clothing onto a camp clothes item. https://www.nexusmods.com/baldursgate3/mods/25968
+
+**More Hirelings:** 14 more hirelings at Withers. https://mod.io/g/baldursgate3/m/more-hirelings
+
+**More Hirelings 2:** the modular version. Add the race packs, plus Echo packs of companions, heroes, villains and otherworldly characters. https://mod.io/g/baldursgate3/m/more-hirelings-2
+
+**Hireplicity:** hire the same hireling more than once. https://www.nexusmods.com/baldursgate3/mods/25309
+
+**Tutorial Chest: Camped Out:** a Tutorial Chest inside your camp chest, refilled each time a save loads. https://mod.io/g/baldursgate3/m/tutorial-chest-camped-out
+
+**Inventory and spells**
+
+**Bagception:** a bag for each party member with 19 bags inside, sorted automatically and weightless. https://mod.io/g/baldursgate3/m/bagception
+
+**Bagception Extended:** an add-on for Bagception (needs Script Extender). https://www.nexusmods.com/baldursgate3/mods/25835
+
+**Randomized Disguise Self:** Disguise Self rolls a new face, hair and colouring on every cast. https://www.nexusmods.com/baldursgate3/mods/23291
+
+All my mods on mod.io: https://mod.io/g/baldursgate3/u/djglxxii
+
+On Nexus Mods: https://www.nexusmods.com/profile/djgLXXII/mods
 
 Everything I make is free, and it stays free: no early access, no locked files, no paid requests. Members and non-members see the same posts. Supporting me here is a tip that gives me more time to spend on mods.
 
@@ -52,33 +85,29 @@ Entered 2026-12-04: About saved; tier "Supporter" saved ($3, no free trial); the
 
 ## Post: the outfits
 
-**Title:** Six outfits so far, and a wardrobe coming
+Deleted 2026-12-04: replaced by one post per released outfit (`docs/patreon-posts.md`).
 
-Lately I've been making camp outfits for Baldur's Gate 3. Six are out on mod.io and in the game's Mod Manager:
+## Welcome post (rewritten 2026-12-04)
 
-- **Derethee Outfit:** a satin corset with a studded denim vest and shorts, plus two pairs of boots.
-- **Aerobics Instructor Outfit:** leotard, high-tops with leg warmers, headband and wristbands.
-- **Y2K Street Outfit:** a cropped lettuce-hem tee, cargo jeans and sneakers, sunglasses and a waist chain.
-- **Sock Hop Outfit:** an off-shoulder top with a scarf and poodle skirt, and Mary Janes.
-- **Mosh Pit Outfit:** crop top and cutoffs, wraps and a glove, buckle boots.
-- **Hello Owlie Outfit:** top and shorts, with or without the jacket, and boots.
+The user found the first version corny and chose "short and plain, but no mention of what I'm working on". Updated
+in place (post 176554802, public since 2026-11-27; the URL slug followed the new title). Patreon shows it on the
+home page as a "Popular post"; the post menu has no pin. The coding-tools line stays because the About text
+points to it ("My first post explains how I think about that").
 
-They're camp clothes, so they go in the camp slots and take the game's dyes. All of them fit Body Type 1, and Mosh
-Pit also fits Body Type 3. If you want another body type, say so in the comments. If enough people ask for one, I'll
-add it.
+**Title:** What's on this page
 
-Next up: the Dragon Officer Outfit, and djgLXXII's Outfit Pack, which puts every released outfit in one mod, in a
-wardrobe in the Tutorial Chest. I'll post when they're out.
-
-All of it is free: https://mod.io/g/baldursgate3/u/djglxxii
-
-## Welcome post: suggested change
-
-Replace "So far I've released Bagception, ... (plus race add-on packs)." with:
-
-> So far I've released Bagception, Camp Clothes Tailor, Tutorial Chest: Camped Out, More Hirelings and More Hirelings
-> 2 (plus race add-on packs), and six camp outfits: Derethee, Aerobics Instructor, Y2K Street, Sock Hop, Mosh Pit and
-> Hello Owlie.
+> I make Baldur's Gate 3 mods: outfits, gameplay options and quality-of-life fixes. They're all free on mod.io and
+> Nexus Mods. This Patreon is a tip jar, and members don't get anything extra.
+>
+> Each new outfit or big update gets its own post here, with pictures and a download link.
+>
+> mod.io: https://mod.io/g/baldursgate3/u/djglxxii
+>
+> Nexus Mods: https://www.nexusmods.com/profile/djgLXXII/mods
+>
+> I use agentic coding tools when I build mods. Judge a mod by whether it works in your game.
+>
+> If there's something in BG3 you want changed, tell me in the comments.
 
 ## Graphics (2026-12-04)
 

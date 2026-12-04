@@ -199,6 +199,11 @@ def export_item(project, collections, meshes, *, body="HUM_F", material="Export"
             if c["status"] == "fail" and c["check"] == "no self-intersecting faces" and suffix in own_ok:
                 c["status"], c["detail"] = "warn", c["detail"] + f"; by design: the {own_ok[suffix]} crossing pairs of the model's joints"
                 print(f"OUT {mesh.name}: self-intersections are its joints (by design)")
+            if c["status"] == "fail" and c["check"] == "every face has UV area" and suffix == SKIN:
+                # a skin piece keeps the body's own UV layout (not gated, above): HUM_F's toe tips collapse to one UV
+                # point in Larian's layout (Kunoichi's lifted feet, 2026-12-04)
+                c["status"], c["detail"] = "warn", c["detail"] + "; the body's own UV layout (a skin piece)"
+                print(f"OUT {mesh.name}: faces without UV area are the body's own")
         name = "export-check.json" if suffix == "Body" else f"export-check-{suffix.lower()}.json"
         (review / name).write_text(json.dumps(data, indent=2), encoding="utf-8")
         fails = [c for c in data["checks"] if c["status"] == "fail"]

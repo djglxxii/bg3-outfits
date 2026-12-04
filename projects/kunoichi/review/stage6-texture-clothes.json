@@ -1,8 +1,8 @@
 {
  "item": "clothes",
  "size": 4096,
- "texels": 8834188,
- "fill": 0.527,
+ "texels": 8803209,
+ "fill": 0.525,
  "clear_block": [
   3936,
   3936
@@ -17,29 +17,67 @@
  },
  "drawn": {
   "eyelets": {
-   "holes": 0,
-   "at_mm": []
+   "holes": 6,
+   "at_mm": [
+    [
+     122.4,
+     57.9,
+     1324.2
+    ],
+    [
+     129.1,
+     58.5,
+     1364.6
+    ],
+    [
+     -122.4,
+     57.9,
+     1324.2
+    ],
+    [
+     -129.1,
+     58.5,
+     1364.6
+    ],
+    [
+     -115.4,
+     58.0,
+     1288.6
+    ],
+    [
+     115.1,
+     57.7,
+     1286.3
+    ]
+   ]
   }
  },
- "badge": {
-  "texels": 123440,
-  "letters_texels": 13340,
-  "px_per_mm": 8.02,
-  "span_mm": [
-   62.0,
-   28.5
-  ]
+ "badge": null,
+ "folds": {
+  "KN_Skirt": {
+   "p95_mm": 1.78,
+   "max_mm": 2.61
+  },
+  "KN_Top": {
+   "p95_mm": 0.88,
+   "max_mm": 1.39
+  }
  },
  "colours": {
   "Cloth_Primary": [
-   0.2634,
-   0.0085,
-   0.0141
+   0.2666,
+   0.0086,
+   0.0143
   ],
   "Cloth_Secondary": [
    0.7394,
    0.6901,
    0.6901
+  ],
+  "Metal_Primary": [
+   0.8157,
+   0.6229,
+   0.2966
   ]
  },
  "solved": {
@@ -50,8 +88,8 @@
     0.0045,
     0.0075
    ],
-   "mean_tone": 0.541,
-   "texels": 7065421,
+   "mean_tone": 0.535,
+   "texels": 7032563,
    "over_1": false
   },
   "Cloth_Secondary": {
@@ -64,28 +102,55 @@
    "mean_tone": 0.811,
    "texels": 1768767,
    "over_1": false
+  },
+  "Metal_Primary": {
+   "sets": "metal",
+   "target_linear": [
+    0.55,
+    0.42,
+    0.2
+   ],
+   "mean_tone": 0.7,
+   "texels": 1879,
+   "over_1": false
   }
  },
  "tone_over_1_share": {
+  "metal": 0.0,
   "satin": 0.0,
   "white": 0.0
  },
  "height_steps": 0,
  "materials": {
-  "satin": {
-   "texels": 7065421,
+  "metal": {
+   "texels": 1879,
    "tone": [
-    0.371,
-    0.545,
-    0.575
+    0.491,
+    0.7,
+    0.732
    ],
    "rough": [
-    0.492,
-    0.554,
-    0.652
+    0.319,
+    0.335,
+    0.389
    ],
-   "tilt_deg": 2.02,
-   "tilt_p99": 4.9
+   "tilt_deg": 22.01,
+   "tilt_p99": 34.2
+  },
+  "satin": {
+   "texels": 7032563,
+   "tone": [
+    0.369,
+    0.541,
+    0.573
+   ],
+   "rough": [
+    0.481,
+    0.555,
+    0.646
+   ],
+   "tilt_deg": 3.13,
+   "tilt_p99": 12.3
   },
   "white": {
    "texels": 1768767,
@@ -103,5 +168,5 @@
    "tilt_p99": 4.1
   }
  },
- "seconds": 45
+ "seconds": 51
 }

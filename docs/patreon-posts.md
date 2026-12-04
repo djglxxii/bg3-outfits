@@ -1,0 +1,205 @@
+# Patreon posts: template and catch-up drafts
+
+**Published 2026-12-04** ("go ahead and publish everything that is actually live right now"): all six, public,
+free, in release order Derethee -> Hello Owlie (posts 177249717, 177249885, 177249983, 177250067, 177250153,
+177250243). The welcome post stays a draft until the page launches. The user approved the template on Derethee ("Yes use it") and had the
+"Six outfits so far" draft deleted. One post per released outfit, to catch the page up (Dragon Officer gets its
+own post when it goes live). Facts come from each mod's **live** mod.io page, not the listing source, which can run
+ahead of the release (Derethee's source lists bodies that 1.0.0.31 doesn't have). Written with the human-prose skill.
+Rule and method: the `bg3-mod-publish` skill's `references/patreon.md`.
+
+## Template (outfit release)
+
+- **Title:** the mod's name, e.g. "Derethee Outfit".
+- **Pictures:** the mod.io cover first (it becomes the thumbnail), then the turnaround. Strip metadata.
+- **Settings:** Free access; comments from anyone; tags `outfit`, `camp clothes`, `BG3`.
+- **Body**, in this order, each a short paragraph:
+  1. **What it is:** one or two sentences, in the listing's voice.
+  2. **What's in the bag:** one line per item: **Name** (slot): what it is, in plain words.
+  3. **Where it turns up:** the bag, the Tutorial Chest, existing saves, dyes.
+  4. **Who it fits**, then the body type request line.
+  5. **Get it free:** the mod.io link and the Mod Manager search. Once the Outfit Pack is live: "It's also in
+     djgLXXII's Outfit Pack, with all my other outfits."
+  6. **Requirements:** "No Script Extender and no other mods needed."
+  7. **Credits**, when the listing has them (the design's creator; appearance mods only if the pictures show them).
+     End a line with a bare URL and no punctuation after it: Patreon's autolink swallows a closing bracket or full stop.
+
+## 1. Derethee Outfit
+
+Pictures: `projects/dorothy/art/modio/Derethee-items-explained-1920x1080.png`,
+`projects/dorothy/art/promo/Derethee-360-Tpose-1920x1080.png`.
+
+> **Derethee Outfit**
+>
+> Derethee is the wide-eyed heroine of The Wizard of Odd's YouTube shorts, and this is her outfit, recreated for
+> Baldur's Gate 3 as faithfully as the game allows: the satin corset, the studded denim, the ribbon bows and the
+> red boots. The witch is not included.
+>
+> What's in the bag:
+> **Derethee Corset Ensemble** (camp clothes): a satin sweetheart corset, a cropped studded denim vest with bows on
+> the shoulders, high-waisted denim shorts with a lace frill, and thigh-high stockings tied with ribbon bows.
+> **Derethee Lace-Up Boots** (camp shoes): leather ankle boots on a chunky sole.
+> **Derethee's Red Boots** (camp shoes): patent pull-on boots with a block heel.
+>
+> All three come in the Derethee Bag, a wicker picnic basket in the Tutorial Chest, and it turns up in games already
+> under way too. Every piece takes the game's dyes.
+>
+> It fits Body Type 1 humans, elves, half-elves, drow and tieflings. Want another body type? Say which one in the
+> comments here or in the mod's Discussion on mod.io. If enough people ask for it, I'll consider adding it.
+>
+> Get it free on mod.io: https://mod.io/g/baldursgate3/m/derethee-outfit
+> Or search for "Derethee Outfit" in the game's Mod Manager. No Script Extender and no other mods needed.
+>
+> Derethee and her outfit were created by The Wizard of Odd, and all credit for the design goes to them. Watch the
+> shorts on YouTube: https://www.youtube.com/@wizzardofodd
+>
+> The character in the pictures has a head from Elven Head Pack by ManuliParoni and hair from Tav's Hair Salon by
+> Toarie. Neither is needed for the outfit.
+
+## 2. Aerobics Instructor Outfit
+
+Pictures: `projects/aerobics/art/modio/AerobicsInstructorOutfit-items-1920x1080.png`, `projects/aerobics/art/promo/Aerobics-Serelith-360-Tpose-1920x1080.png`.
+
+> **Aerobics Instructor Outfit**
+>
+> Every adventuring party needs someone to lead the morning warm-up. Now your character can do it in style, straight
+> out of a 1980s workout tape: a high-cut leotard, scrunched leg warmers, white high-tops and a terry headband and
+> wristbands.
+>
+> What's in the bag:
+> **Aerobics Leotard** (camp clothes): a cotton-jersey leotard cut high at the hips, with a deep V front, a scooped
+> back and a glossy belt. Look for the natural 20 pressed into the back of the belt.
+> **High-Tops and Leg Warmers** (camp shoes): leather high-top sneakers on chunky soles, with rib-knit leg warmers
+> scrunched over them.
+> **Headband and Wristbands** (underwear slot): a terry headband and a wristband for each wrist.
+> **Terry Headband** and **Terry Wristbands** (underwear slot): the same pieces on their own.
+>
+> All five come in the Aerobics Instructor Bag, a gym bag in the Tutorial Chest, and it turns up in games already
+> under way too. The headband and wristbands take the underwear slot, so they show with camp clothes on. Every piece
+> takes the game's dyes, and one dye colours the whole outfit alike.
+>
+> It fits Body Type 1 humans, elves, half-elves, drow and tieflings. Want another body type? Say which one in the
+> comments here or in the mod's Discussion on mod.io. If enough people ask for it, I'll consider adding it.
+>
+> Get it free on mod.io: https://mod.io/g/baldursgate3/m/aerobics-instructor-outfit
+> Or search for "Aerobics Instructor Outfit" in the game's Mod Manager. No Script Extender and no other mods needed.
+>
+> The character in the pictures has a head from Elven Head Pack by ManuliParoni and hair from Tav's Hair Salon by
+> Toarie. Neither is needed for the outfit.
+
+## 3. Y2K Street Outfit
+
+Pictures: `projects/y2k/art/modio/Y2KStreetOutfit-items-1920x1080.png`, `projects/y2k/art/promo/Y2K-Street-360-Tpose-1920x1080.png`.
+
+> **Y2K Street Outfit**
+>
+> In 1999 people half expected the world to end at midnight, and they met it in baggy cargo jeans and tiny
+> sunglasses. Your party has an actual apocalypse on its hands, so it may as well dress for one.
+>
+> What's in the bag:
+> **Cropped Lettuce-Hem Tee** (camp clothes): a fitted cotton crop top with a crew neck, short sleeves and a wavy
+> lettuce hem.
+> **Cargo Jeans and Sneakers** (camp shoes): baggy washed denim cargo jeans with a flap pocket on each thigh, stacked
+> over chunky sneakers. The badge on the back of the waistband is a natural 20, naturally.
+> **Sunglasses and Waist Chain** (underwear slot): oval sunglasses in a thin wire frame, and a thin gold rope chain.
+>
+> All three come in the Y2K Street Handbag, a fuzzy handbag in the Tutorial Chest, and it turns up in games already
+> under way too. The tee and jeans are made to be worn together. Every piece takes the game's dyes except the lenses.
+>
+> It fits Body Type 1 humans, elves, half-elves, drow and tieflings. Want another body type? Say which one in the
+> comments here or in the mod's Discussion on mod.io. If enough people ask for it, I'll consider adding it.
+>
+> Get it free on mod.io: https://mod.io/g/baldursgate3/m/y2k-street-outfit
+> Or search for "Y2K Street Outfit" in the game's Mod Manager. No Script Extender and no other mods needed.
+>
+> The character in the pictures has a head from Elven Head Pack by ManuliParoni and hair from Tav's Hair Salon by
+> Toarie. Neither is needed for the outfit.
+
+## 4. Sock Hop Outfit
+
+Pictures: `projects/sock-hop/art/modio/SockHopOutfit-items-1920x1080.png`, `projects/sock-hop/art/promo/SockHopOutfit-360-Tpose-1920x1080.png`.
+
+> **Sock Hop Outfit**
+>
+> Sock hops were the school dances of the 1950s, held in the gym, where everyone kicked their shoes off to spare the
+> varnished floor. Your camp has no gym floor to worry about, so the Mary Janes stay on. With them come a fuzzy top,
+> a fur collar, a polka-dot scarf, and a poodle skirt that swings as you move.
+>
+> What's in the purse:
+> **Sock Hop Dress** (camp clothes): an angora off-shoulder top with a fluffy faux-fur collar and a small polka-dot
+> scarf tied at the throat, a wide belt, and a felt circle skirt with polka dots, lace at the hem and a poodle on a
+> leash. The skirt is real cloth: it swings and flares as you walk, run and turn.
+> **Sock Hop Mary Janes** (camp shoes): patent Mary Jane heels with a buckled strap and a low platform, over ankle
+> socks with an eyelet lace ruffle.
+>
+> Both come in the Sock Hop Poodle Purse, a 1950s handbag with a poodle on the front, in the Tutorial Chest, and it
+> turns up in games already under way too. Every piece takes the game's dyes.
+>
+> It fits Body Type 1 humans, elves, half-elves, drow and tieflings. Want another body type? Say which one in the
+> comments here or in the mod's Discussion on mod.io. If enough people ask for it, I'll consider adding it.
+>
+> Get it free on mod.io: https://mod.io/g/baldursgate3/m/sock-hop-outfit
+> Or search for "Sock Hop Outfit" in the game's Mod Manager. No Script Extender and no other mods needed.
+
+## 5. Mosh Pit Outfit
+
+Pictures: `projects/mosh-pit/art/modio/MoshPitOutfit-items-1920x1080.png`, `projects/mosh-pit/art/promo/MoshPitOutfit-ShyndraStarchant-360-Tpose-1920x1080.png`.
+
+> **Mosh Pit Outfit**
+>
+> Faerûn has a bard on every corner and not one decent mosh pit. Dress for one anyway: a punk outfit that looks like
+> it has already been through a few gigs, with a pinned crop top over ripped denim cutoffs, arm wraps that don't
+> match, and boots with more buckles than they strictly need.
+>
+> What's in the crate:
+> **Mosh Pit Crop Top and Cutoffs** (camp clothes): a sleeveless V-neck crop top with raw edges and five pin badges,
+> over ripped denim cutoffs with frayed hems and the pocket bags hanging out, held up by a wide leather belt. Look for
+> the natural 20 pressed into the back of the belt.
+> **Mosh Pit Wraps and Glove** (underwear slot): a long leather glove and a buckled strap on one arm, a striped wrap
+> with bracelets and bangles on the other, and cloth tapes around both thighs.
+> **Mosh Pit Buckle Boots** (camp shoes): scuffed leather boots to mid-calf, four buckled straps on each, on thick
+> lugged soles.
+>
+> All three come in the Mosh Pit Milk Crate, a scuffed milk crate with a few records in it, in the Tutorial Chest, and
+> it turns up in games already under way too. Every piece takes the game's dyes.
+>
+> It fits Body Types 1 and 3 humans, elves, half-elves, drow and tieflings, Karlach included. Want another body type?
+> Say which one in the comments here or in the mod's Discussion on mod.io. If enough people ask for it, I'll consider
+> adding it.
+>
+> Get it free on mod.io: https://mod.io/g/baldursgate3/m/mosh-pit-outfit
+> Or search for "Mosh Pit Outfit" in the game's Mod Manager. No Script Extender and no other mods needed.
+>
+> The character in the pictures has a head from Elven Head Pack by ManuliParoni and hair from Tav's Hair Salon by
+> Toarie. Neither is needed for the outfit.
+
+## 6. Hello Owlie Outfit
+
+Pictures: `projects/hello-owlie/art/modio/HelloOwlieOutfit-items-1920x1080.png`, `projects/hello-owlie/art/promo/HelloOwlieOutfit-360-Tpose-1920x1080.png`.
+
+> **Hello Owlie Outfit**
+>
+> Owlie is an owlbear cub, still at the size where it's mostly eyes and fluff. You'll find Owlie on the chest of the
+> top, across the back of the jacket and on the toe of each boot. The rest is a knit crop top over denim cutoffs,
+> garters hung with hearts, a quilted jacket you can wear or leave at camp, and snow boots with fur cuffs.
+>
+> What's in the bag:
+> **Hello Owlie Top and Shorts** (camp clothes): a knit crop top with Owlie on the chest, over denim cutoffs with frayed
+> hems and a small heart cut-out on each leg, a leather belt with two rows of eyelets, and garters with heart charms.
+> Look for the natural 20 pressed into the back of the belt.
+> **Hello Owlie Top, Shorts and Jacket** (camp clothes): the same, with a cropped quilted jacket worn open, printed
+> with hearts, with Owlie across the back.
+> **Hello Owlie Boots** (camp shoes): padded boots to mid-calf with a thick fur cuff, two pom-poms on each, and Owlie's
+> face on each toe.
+>
+> All three come in the Hello Owlie Gift Bag, a gift bag with Owlie on the front, in the Tutorial Chest, and it turns
+> up in games already under way too. Every piece takes the game's dyes.
+>
+> It fits Body Type 1 humans, elves, half-elves, drow and tieflings. Want another body type? Say which one in the
+> comments here or in the mod's Discussion on mod.io. If enough people ask for it, I'll consider adding it.
+>
+> Get it free on mod.io: https://mod.io/g/baldursgate3/m/hello-owlie-outfit
+> Or search for "Hello Owlie Outfit" in the game's Mod Manager. No Script Extender and no other mods needed.
+>
+> The character in the pictures has a face from Faces of Faerun by Aloija and hair from Tav's Hair Salon by Toarie.
+> Neither is needed for the outfit.

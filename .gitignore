@@ -32,3 +32,7 @@ projects/pop-princess-clothes/art/mesh/HUM_F.glb
 projects/pop-princess-covered/art/mesh/HUM_F.glb
 projects/pop-princess-test-hike960/art/mesh/HUM_F.glb
 projects/pop-princess-test-hike990/art/mesh/HUM_F.glb
+# Kunoichi's leggings and sandals carry the lifted feet and shins, the HUM_F body's own triangles: not in Git (AGENTS.md).
+# Rebuild with tools/create_kunoichi_footwear.py, the skin, UV and texture stages, tools/export_kunoichi.py --item footwear
+# and tools/make_lods.py.
+projects/kunoichi-footwear/art/mesh/HUM_F.glb

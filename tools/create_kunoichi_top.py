@@ -5,7 +5,8 @@ The objects (projects/kunoichi/reference/pack/objects.md, the top):
 - The shell is the front of one taut surface round the torso: at each height the convex hull of the body's section
   (it bridges the cleavage), and down each column the upper hull of the radius (taut from the bust to the hem band and
   from the bust up to the neck strap), plus an ease. Its edges are flat cuts: the neckline is the collar band's centre
-  line (a V, its bottom under the left panel's band), the armhole a curve from the side to the strap, the side edge
+  line (a V, its bottom under the left panel's band), the armhole an S-curve from the side up into a halter strap beside the collar band, round the neck with it and
+  tucked under it behind the neck (since 2026-12-04), the side edge
   the plane y = SIDE_Y, the bottom the hem band's middle. Symmetric: left half built and mirrored.
   The wrap is told by the bands: the left panel's band runs on over the V to the hem at her right; the right panel's
   ends under it. One cloth under them (the overlap is painted).
@@ -58,8 +59,31 @@ BAND_T, BAND_GAP = .0025, .0008               # bands: folded thickness, inner f
 COLLAR_W = ((W(150), .022), (W(157), .016), (W(158.5), .014))   # collar band width by height [pack: 2.2-2.7 on the chest, 1.3 at the nape]
 # neckline (the collar band's middle), |x| cm at pack z, both sides [pack: front view, both bands averaged]
 NECK = [(139.0, 0.0), (141, 2.15), (143, 3.35), (145, 4.35), (147, 5.1), (149, 5.6), (151, 5.95), (153, 6.1), (158, 6.1)]
-# armhole: x cm at pack z [pack: the red's outer edge, both sides averaged]; it meets the neckline at the top
-ARM = [(141, 13.1), (145, 12.35), (148, 11.2), (150, 10.4), (153, 9.0), (155, 8.0), (156, 7.0), (156.9, 6.1)]
+# armhole and halter strap (the user, 2026-12-04, in game on 1.0.0.1: the red stuck out past the band at the neck, and the
+# edge "needs to gracefully come up and around and follow the neck"). The red's outer edge leaves the side edge's top
+# (pack 141) upright and rises in one S-curve (1 - smoothstep) to Z_JOIN, upright again; from there the red is a strap
+# beside the collar band, STRAP_VIS of red showing outside it [mine; the source shows about the band's width], round the
+# neck with the band, narrowing behind the neck until it is under the band (the nape stays white, as the pack's back
+# view). Was 1.0.0.1: the pack's trace (141, 13.1) ... (156.9, 6.1), a point above where the band leaves the neckline.
+Z_ARM_START, Z_JOIN_CM, STRAP_VIS = 141.0, 152.0, .013
+
+
+def collar_half(z):
+    return float(np.interp(z, [z_ for z_, _ in COLLAR_W], [w for _, w in COLLAR_W])) / 2
+
+
+def arm_curve(x0_cm):
+    """The armhole, x cm at pack z, from the side edge's top (x0) to the strap's outer edge at Z_JOIN."""
+    xn = float(np.interp(Z_JOIN_CM, [z for z, _ in NECK], [x for _, x in NECK]))
+    xj = xn + 100 * (collar_half(W(Z_JOIN_CM)) + STRAP_VIS)
+    out = []
+    for zc in np.linspace(Z_ARM_START, Z_JOIN_CM, 23):
+        t = (zc - Z_ARM_START) / (Z_JOIN_CM - Z_ARM_START)
+        out.append((float(zc), xj + (x0_cm - xj) * (1 - t * t * (3 - 2 * t))))
+    return out
+
+
+ARM = arm_curve(13.1)                         # the side edge's top x is found below, and the curve redrawn from it
 # the left panel's band below the V, on to the hem at her right: x cm at pack z [pack, moved 6 mm to the symmetric neckline]
 WRAP = [(129.6, -9.0), (131.7, -7.25), (134.3, -4.3), (138.15, -1.0), (140.0, 1.35), (141.0, 2.15)]
 SNUG_FROM, SNUG_TO = 1.47, 1.53                  # the shell goes over to the snug body and neck between these heights [mine]
@@ -239,12 +263,22 @@ def onto(q, out=0.0):
     return at(a, q.z) + n * out, n
 
 
+_SCAN = np.linspace(math.pi / 2, 0.0, 721)
+
+
 def angle_at_x(x, z):
-    """The front angle where the shell's x is `x` at height z."""
-    a = math.acos(max(-1, min(1, x / .14)))
-    for _ in range(40):
-        a = math.acos(max(-1, min(1, x / radius(a, z))))
-    return a
+    """The front angle where the shell's x is `x` at height z: the first crossing going round from the front centre
+    toward her left side, refined between scan steps. (Until 2026-12-04 a fixed-point iteration, which near the neck,
+    where the section narrows, settled on the wrong angle: 5.2 cm for 8.3 at pack 151, the armhole's top rows.)"""
+    s_ = math.copysign(1.0, x) if x else 1.0
+    xs = np.array([radius(a, z) * math.cos(a) for a in _SCAN])
+    k = int(np.argmax(xs >= abs(x))) if (xs >= abs(x)).any() else len(_SCAN) - 1
+    if k == 0:
+        a = float(_SCAN[0])
+    else:
+        a0, a1, x0, x1 = _SCAN[k - 1], _SCAN[k], xs[k - 1], xs[k]
+        a = float(a0 + (a1 - a0) * (abs(x) - x0) / max(x1 - x0, 1e-12))
+    return a if s_ > 0 else math.pi - a
 
 
 # --- the shell's outline -------------------------------------------------------------------------------------------------
@@ -267,7 +301,7 @@ def side_angle(z):
 
 
 Z_V, Z_ARM0, Z_PEAK = W(NECK[0][0]), W(ARM[0][0]), W(ARM[-1][0])
-ARM[0] = (ARM[0][0], 100 * at(side_angle(Z_ARM0), Z_ARM0).x)        # the armhole starts where the side edge stops
+ARM = arm_curve(100 * at(side_angle(Z_ARM0), Z_ARM0).x)               # the armhole starts where the side edge stops
 arm_x_of_z = ml.pchip([(W(z), x / 100) for z, x in ARM])
 
 
@@ -302,9 +336,9 @@ def angle_ladder(L, R, base_l, base_r):
 
 def shell_left():
     rows = [row(hem_mid, math.pi / 2, side_angle(hem_mid(side_angle(HEM_F))))]
-    for z in np.arange(math.ceil((HEM_F + .002) / DZ) * DZ, Z_PEAK - .002, DZ):
+    for z in np.arange(math.ceil((HEM_F + .002) / DZ) * DZ, Z_PEAK - .0025, DZ):
         rows.append(row(lambda a, z=z: z, *row_ends(z)))
-    rows.append([at(angle_at_x(arm_x_of_z(Z_PEAK), Z_PEAK), Z_PEAK)])
+    rows.append(row(lambda a: Z_PEAK, *row_ends(Z_PEAK)))       # a full top row: the strap goes on from it
     p = ml.Part()
     bases = []
     for r in rows:
@@ -437,6 +471,83 @@ G = band_grid(CL, collar_w, collar_lift)
 G = trim(G, lambda q, i: wrap_x_of_z(q.z) - q.x if (q.z < W(141) and i < len(G) / 2) else 1.0, at_start=True, square=True)     # her right band's end, under the left band's middle
 G = trim(G, lambda q, i: q.z - (hem_mid(angle_of(q)) + HEM_W / 2 + .0004) if i > len(G) / 2 else 1.0, at_start=False)  # the left band's end, on the hem band's top edge
 BANDS = ml.outward(ml.strip_part(G, tag=2))
+
+
+# the halter strap: the shell's red on from its top row (Z_JOIN) up her right neckline, round the neck beside the band
+# and down her left neckline to the left top row, one cloth layer on the shell's surface; its inner edge is the band's
+# middle line (under the band), its outer edge STRAP_VIS outside the band, narrowing to under the band behind the neck.
+# Across, it has as many points as the shell's top row, and its first and last rows are those rows (welded).
+def strap_part(shell, top_row_left):
+    m = len(top_row_left)
+    ends = [(Vector((-q.x, q.y, q.z))) for q in top_row_left], list(top_row_left)
+    zj = Z_PEAK
+    iR = next(i for i in range(1, len(CL)) if CL[i - 1].z < zj <= CL[i].z and CL[i].x < 0)
+    iL = next(i for i in range(len(CL) - 1, 0, -1) if CL[i].z <= zj < CL[i - 1].z and CL[i].x > 0)
+    path = [neckline_pt(-1, zj)] + CL[iR:iL] + [neckline_pt(1, zj)]
+    w0 = sum(((a - b).length for a, b in zip(ends[1], ends[1][1:])))           # the top row's width over the surface
+    rows = []
+    for i, c in enumerate(path):
+        if i == 0:
+            rows.append(ends[0])
+            continue
+        if i == len(path) - 1:
+            rows.append(ends[1])
+            continue
+        t = (path[min(i + 1, len(path) - 1)] - path[max(i - 1, 0)]).normalized()
+        n = onto(c)[1]
+        out_dir = -n.cross(t).normalized()                                    # away from the V; below the ring at the back
+        a = angle_of(c)
+        # near the shell the rows lie level, as its top row does, turning square to the band over 40 mm: square rows over
+        # the sloping shoulder dipped under the level row and folded into it (36 crossings, 2026-12-04)
+        d_end = min(i, len(path) - 1 - i) and min((c - path[0]).length, (c - path[-1]).length)
+        side = 1.0 if c.x > 0 else -1.0
+        level = (at(a - side * .01, c.z) - at(a + side * .01, c.z)).normalized()       # along the row, away from the V
+        if level.dot(out_dir) < 0:
+            level = -level
+        out_dir = level.lerp(out_dir, ml.smoothstep(0.0, .040, d_end)).normalized()
+        behind = ml.smoothstep(0.0, -0.75, math.sin(a))                       # 0 at the sides of the neck, 1 well behind it
+        hb = collar_half(c.z)
+        w_full = hb + STRAP_VIS
+        d_join = min((c - path[0]).length, (c - path[-1]).length)
+        w = w0 + (w_full - w0) * ml.smoothstep(0.0, .025, d_join)             # from the top row's width to the strap's
+        w = w * (1 - behind) + (hb - .002) * behind
+        rows.append([onto(c + out_dir * (w * k / (m - 1)))[0] for k in range(m)])
+    part = ml.Part()
+    base = len(shell.verts)
+    for r in rows[1:-1]:
+        part.verts += r
+    index = {}
+    kd_v = [shell.verts[k] for k in range(len(shell.verts))]
+    from mathutils.kdtree import KDTree
+    kd = KDTree(len(kd_v))
+    for k, q in enumerate(kd_v):
+        kd.insert(q, k)
+    kd.balance()
+
+    def vid(i, k):
+        if i == 0 or i == len(rows) - 1:
+            co, j, dist = kd.find(rows[i][k])
+            assert dist < 1e-6, f"strap end row {i} point {k} is {1000 * dist:.3f} mm off the shell's top row"
+            return j
+        return base + (i - 1) * m + k
+    faces = []
+    for i in range(len(rows) - 1):
+        for k in range(m - 1):
+            f = (vid(i, k), vid(i, k + 1), vid(i + 1, k + 1), vid(i + 1, k))
+            faces.append(f)
+    allv = shell.verts + part.verts
+    for f in faces:
+        q = allv[f[0]]
+        shell.faces.append(ml.orient(allv, f, onto(q)[1]))
+        shell.tags.append(1)
+    shell.verts += part.verts
+    vis = [(rows[i][-1] - rows[i][0]).length for i in range(len(rows))]
+    print(f"OUT strap: {len(rows)} rows of {m}, {len(faces)} faces; width at the join {1000 * w0:.1f} mm, "
+          f"widest {1000 * max(vis):.1f}, narrowest {1000 * min(vis):.1f}")
+    return shell
+
+
+SHELL = strap_part(SHELL, SL_ROWS[-1])
 
 
 # the hem band: round the ribs, open at each side between the panel's edge and the back band's end, each section a

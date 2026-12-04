@@ -1,7 +1,7 @@
 """Kunoichi Outfit, stage 5: the texture layout of each item, one atlas an item, every piece cut where it would be sewn.
 
 A fork of tools/uv_harlequin.py (references/uv-layout.md). Every face has its own texels: nothing is mirrored, so the
-AO and the folds differ left to right and the maker's badge (her right side panel, under the belt) has a place of its own.
+AO and the folds differ left to right and the maker's badge (the back of her right hip, under the belt) has a place of its own.
 Seams, per piece:
 - the skirt: at the edges of its four panels (apron, two sides, back), carried up from the slits to the waist by angle;
 - the top: down the centre front and back, then whatever is still not a disc is opened (ul.cut_each);
@@ -213,12 +213,16 @@ REPORT = ROOT / f"projects/kunoichi/review/stage5-uv-{ITEM}.json"
 LAYOUT = ROOT / f"reference/game/workbench/build-kunoichi-uv-{ITEM}-layout.json"
 
 # ------------------------------------------------------------------------------------------------ the maker's badge (--badge)
-# The badge (shared/badge/README.md) goes on her right side panel, just under the belt (stage 1 plan, approved
-# 2026-12-03). Its lettering needs about 10 texels a mm: --badge moves the skirt's faces under the label into free room
-# at 10 a mm, scaled and moved only (no turn), as tools/uv_harlequin.py --badge does. Every other UV stays (ul.uv_hash).
-# The belt's bottom is at z 1.10 there and the side panel stands at x -0.17 to -0.18 below it [measured]: the label is
-# 57 x 25 mm across y (the Harlequin badge's size) at z 1.050-1.075, on faces turned to her right [mine].
-BADGE = dict(x=(-0.30, -0.15), y=(-0.0285, 0.0285), z=(1.050, 1.075), margin=0.006, texels_per_mm=8.0)   # 10 a mm with 12 mm round it found no room (881 x 585 px); 8 reads (uv-layout.md)
+# The badge (shared/badge/README.md) goes on the back of her right hip, just under the belt, discreet, as on other
+# outfits (the user, 2026-12-04: "put the makers badge discretely on the right hip like we've done for some others";
+# Pop Princess: the back waistband, 45 mm right of centre). Here 67 mm right of the back centre (the fan hangs within
+# +-30 mm), its top about 20 mm under the belt's lower cord (z 1088-1099 there) [measured 2026-12-04]. The workbench is
+# mirror-handed: her right is -x. Its lettering needs about 8 texels a mm: --badge moves the skirt's faces under the
+# label into free room, scaled and moved only (no turn), as tools/uv_harlequin.py --badge does. Every other UV stays
+# (ul.uv_hash). 57 x 24 mm (the Harlequin badge's size), on faces turned to the back.
+# The back panel's side seam runs up to the waist at x -98 (z 1076) to -107 (z 1053), so the patch moved 7 mm in and
+# 8 mm down with a 3 mm margin; the fan's edge is 8.5 mm off.
+BADGE = dict(x=(-0.0955, -0.0385), z=(1.045, 1.069), margin=0.003, texels_per_mm=8.0)   # 8 a mm reads (uv-layout.md)
 
 if "--badge" in ARGS:
     assert ITEM == "clothes"
@@ -228,8 +232,8 @@ if "--badge" in ARGS:
     faces = []
     for pl in me.polygons:
         c = sk.matrix_world @ pl.center
-        if (BADGE["x"][0] < c.x < BADGE["x"][1] and BADGE["y"][0] - m_ < c.y < BADGE["y"][1] + m_
-                and BADGE["z"][0] - m_ < c.z < BADGE["z"][1] + m_ and (sk.matrix_world.to_3x3() @ pl.normal).x < -0.5):
+        if (BADGE["x"][0] - m_ < c.x < BADGE["x"][1] + m_ and BADGE["z"][0] - m_ < c.z < BADGE["z"][1] + m_
+                and c.y < 0 and (sk.matrix_world.to_3x3() @ pl.normal).y < -0.5):
             faces.append(pl.index)
     assert faces, "no skirt faces under the badge"
     loops = [l for f in faces for l in me.polygons[f].loop_indices]
@@ -258,7 +262,7 @@ if "--badge" in ARGS:
     after = ul.uv_hash(objs, {"KN_Skirt": faces})
     moved = dict(piece="KN_Skirt", faces=faces, scale=round(k, 5), cloth_texels_per_mm=round(own, 3),
                  from_centre_px=[round(c.x * SIZE, 3), round(c.y * SIZE, 3)], to_centre_px=[round(to.x * SIZE, 3), round(to.y * SIZE, 3)],
-                 size_px=[round(size.x, 1), round(size.y, 1)], y=list(BADGE["y"]), z=list(BADGE["z"]), rest_unchanged=before == after)
+                 size_px=[round(size.x, 1), round(size.y, 1)], x=list(BADGE["x"]), z=list(BADGE["z"]), rest_unchanged=before == after)
     print("OUT badge", json.dumps({k_: v for k_, v in moved.items() if k_ != "faces"}), len(faces), "faces")
     assert before == after, "a UV outside the patch changed"
     DENSITY["badge"] = round(BADGE["texels_per_mm"] / own, 3)

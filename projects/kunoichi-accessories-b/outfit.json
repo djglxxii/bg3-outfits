@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "module": "KunoichiAccessoriesB",
+  "name": "Kunoichi Fan and Headband B",
+  "author": "djgLXXII",
+  "description": "Test B: the headband tails fall against the neck and the bow only.",
+  "version": [
+    1,
+    0,
+    0,
+    0
+  ],
+  "uuid": "be6d925c-6c6b-4dc8-87e0-7151c6be51ab",
+  "template_uuid": "3153f662-4998-4593-a7ac-4e296e90eded",
+  "display_handle": "h03e5be36g2f48g4cb7g8aeag490d8835a7fc",
+  "description_handle": "hd0e8dba9g8ea7g4c25g8562g8b579e0ede44",
+  "kind": "underwear",
+  "slot": "underwear",
+  "using": "ARM_Underwear",
+  "parent_template": "d40b567d-6b66-447e-8923-2bbd0d7aea00",
+  "rarity": "Common",
+  "value": 1,
+  "weight": 0.1,
+  "armor_class": null,
+  "icon": "Item_ARM_Leather_3",
+  "treasure_table": "TUT_Chest_Potions",
+  "bodies": [
+    "HUM_F"
+  ]
+}

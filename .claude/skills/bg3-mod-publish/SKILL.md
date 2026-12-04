@@ -57,7 +57,7 @@ cycle that produces the pak; this skill starts when a pak is ready to ship or a 
 | Create a new Nexus mod page | the user's Edge through `browsermcp` | tested 2026-12-03 (Outfit Pack draft 27167) |
 | Search all Nexus mods (market checks) | `POST /v3/mods/search` (filters, sort, page or cursor) | tested 2026-12-03 |
 | Patreon page text, tiers, posts, cover | the user's Edge through `browsermcp` (`references/patreon.md`) | tested 2026-12-04 |
-| Patreon post for a new mod or a content update (not bug fixes) | the user's Edge, from the template in `references/patreon.md` | rule 2026-12-04; draft tested, publish not yet |
+| Patreon post for a new mod or a content update (not bug fixes) | the user's Edge, from the template in `references/patreon.md` | rule 2026-12-04; draft and publish tested 2026-12-04 |
 
 Details: `references/nexus.md`, `references/modio.md`, `references/browser-fallback.md`, `references/patreon.md`. The per-release
 checklist is `references/update-checklist.md`.

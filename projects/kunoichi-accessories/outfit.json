@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
   "module": "KunoichiAccessories",
-  "name": "Kunoichi Fan and Headband",
+  "name": "Kunoichi Fan and Headband A",
   "author": "djgLXXII",
-  "description": "A folding war fan tucked behind the belt, and a headband.",
+  "description": "Test A: the headband tails fall against the neck, the bow and the upper back.",
   "version": [
     1,
     0,
