@@ -53,7 +53,10 @@ Camp clothes, free on mod.io and in the game's Mod Manager.
 
 ### Free, always
 
-Everything I make is free, and it stays free: no early access, no locked files, no paid requests. Members and non-members see the same posts. Supporting me here is a tip that gives me more time to spend on mods.
+Everything I make is free, and it stays free: no early access, no locked files, no paid requests. Members and non-members see the same posts. Supporting me here is a tip that gives me more time to spend on mods. For a one-off tip instead, I'm on [Ko-fi](https://ko-fi.com/djglxxii).
+
+(The Ko-fi sentence was added 2026-12-04 at the user's request, "add the Ko-fi link to the Patreon About"; saved and
+read back after a reload.)
 
 I build with agentic coding tools and I'm open about it. My first post explains how I think about that.
 

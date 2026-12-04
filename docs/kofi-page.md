@@ -19,19 +19,24 @@ the post editor refused to open ("Connect a payment method before you can write 
   > Everything I make is free, and it stays free: no early access, no locked files, no paid requests. A coffee here is
   > a one-off thank-you that gives me more time to spend on mods.
   >
-  > The full list of my mods is in the pinned post.
-  >
-  > mod.io: https://mod.io/g/baldursgate3/u/djglxxii
-  > Nexus Mods: https://www.nexusmods.com/profile/djgLXXII/mods
-  > Patreon (free to follow, for release news): https://www.patreon.com/c/djgLXXII
+  > The full list of my mods, with links, is in the pinned post. My mod.io, Nexus Mods and Patreon pages are under the
+  > ••• button below (Patreon is free to follow, for release news).
   >
   > My mods are unofficial Fan Content permitted under the Fan Content Policy. Not approved/endorsed by Wizards.
   > Portions of the materials used are property of Wizards of the Coast. ©Wizards of the Coast LLC.
 
-  Visitors see three lines and "Show more". If the pinned post never goes up, change "The full list of my mods is in
-  the pinned post." to point at mod.io.
+  Visitors see three lines and "Show more". The bio is plain text: Ko-fi doesn't turn URLs in it into links. So on
+  2026-12-04, after the user's "can the links be made clickable? they are plain text", the three URLs left the bio and
+  became **social links** (below), and the bio says where to find them.
 - **What do you do?:** Gaming, Game Development (Ko-fi's fixed tag list has nothing closer).
-- **Website:** https://mod.io/g/baldursgate3/u/djglxxii
+- **Website:** empty since 2026-12-04. Ko-fi shows the Website as plain text, not a link, and hides a social link with
+  the same URL, so it hid the mod.io link.
+- **Social links** (the "Your social links..." line under the bio -> Add -> Save): real links, for visitors too.
+  Ko-fi gives icons only to the platforms it knows; these three sit in the "•••" menu under the bio, shown as
+  shortened URLs:
+  - https://mod.io/g/baldursgate3/u/djglxxii
+  - https://www.nexusmods.com/profile/djgLXXII/mods
+  - https://www.patreon.com/c/djgLXXII
 
 ## Page (Settings -> Page)
 

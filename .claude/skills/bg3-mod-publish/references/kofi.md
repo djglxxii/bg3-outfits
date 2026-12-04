@@ -18,6 +18,12 @@ Nothing reads or writes the page, so every change goes through the user's Edge w
   bio shows "Cannot be longer than 900 characters." For the tags: set `option.selected`, then
   `$(select).trigger('chosen:updated'); $('#editForm').submit()`.
 - **`fill` keeps `\n` as a newline** in a textarea, so a multi-line text can go in one `fill`.
+- **Links on the page:** the bio is plain text (no autolinks) and the Website line renders as plain text too, so
+  neither makes a clickable link. Use **social links**: the "Your social links..." text opens `#socialLinksModal`;
+  `#addSocialLinkButton` adds a row (`input[name=AdditionalUrls]`, 100 characters); Save
+  (`#socialLinksModal input[value=Save]`) posts to `/Manage/SetSocialLinks`. They render as real `<a>` elements.
+  Platforms Ko-fi doesn't know (mod.io, Nexus, Patreon) go in a "•••" menu under the bio as shortened URLs. A social
+  link with the same URL as the Website is hidden. Tested 2026-12-04.
 - **Page:** `/settings?tab=page`. Colour: "Choose custom color" -> hex textbox -> Save. Toggles for the coffee
   counter, leaderboard, sales count; comment permission.
 - **Payment:** `/settings?tab=payment`. PayPal/Stripe connect (the user's), currency, tip mode (coffee or simple tip),
