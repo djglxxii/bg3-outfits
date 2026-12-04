@@ -1,6 +1,6 @@
 {
   "module": "OutfitPack_d75db774-a05e-0415-ab40-570968b1eae2",
-  "name": "djgLXXII Outfit Pack",
+  "name": "djgLXXII's Outfit Pack",
   "author": "djgLXXII",
   "description": "Every djgLXXII outfit in one mod: Derethee, Aerobics Instructor, Y2K Street, Sock Hop, Mosh Pit, Hello Owlie and Dragon Officer. A wardrobe in the Tutorial Chest holds each outfit in its own bag.",
   "uuid": "d75db774-a05e-0415-ab40-570968b1eae2",
@@ -8,7 +8,7 @@
     1,
     0,
     0,
-    20
+    22
   ],
   "bundles": [
     "dorothy",

@@ -42,6 +42,7 @@ Nexus Mods"). Strip metadata from both.
 solid feature (a stone pillar): a 70 px feather across the original's own edge detail left a ghost lamp post and a
 doubled barrel. Then letter it with `tools/compose_pack_cover.py`, `--title_width` keeping the title off the subject.
 The user liked the result (Outfit Pack, 2026-12-03; `projects/outfit-pack/publishing/modio-listing.md`, "Images").
+Wider than 3:1 (the API's limit), widen each side in its own call: `references/patreon.md`, "Graphic sizes".
 
 ## What helps a page be found (checked 2026-12-03)
 - Nexus's own advice: keywords in the title and summary, the right category, accurate tags, a good thumbnail

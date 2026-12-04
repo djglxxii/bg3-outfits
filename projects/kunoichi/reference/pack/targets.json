@@ -1,0 +1,45 @@
+{
+ "note": "Kunoichi pack targets, cm above the sole; x in the front/back view, mm from the centre. Source: projects/kunoichi/reference/pack/objects.md, Edge table.",
+ "top": {
+  "hem_band_front": [
+   128.2,
+   130.1
+  ],
+  "hem_band_back": [
+   127.0,
+   128.6
+  ]
+ },
+ "skirt": {
+  "belt": {
+   "front": 107.3,
+   "sides": 110.5,
+   "back": 109.2
+  },
+  "top_above_belt": 2.0,
+  "apex": 103.0,
+  "apron": {
+   "point": 73.6,
+   "half_width_at_apex_mm": 82
+  },
+  "back_panel": {
+   "point": 68.3,
+   "half_width_at_apex_mm": 115
+  },
+  "side_panels": {
+   "point": 63.0
+  },
+  "tassel_drop": 5.5
+ },
+ "belt_tassels_low": 90.7,
+ "leggings_top": 77.8,
+ "fan": {
+  "bottom": 98.0,
+  "length_cm": 27,
+  "width_mm": [
+   40,
+   60
+  ],
+  "thickness_mm": 25
+ }
+}

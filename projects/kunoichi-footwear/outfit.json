@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "module": "KunoichiFootwear",
+  "name": "Kunoichi Leggings and Sandals",
+  "author": "djgLXXII",
+  "description": "Thigh-high stirrup leggings and flat thong sandals.",
+  "version": [
+    1,
+    0,
+    0,
+    1
+  ],
+  "uuid": "dc2ec2d1-dea1-4b9d-b65f-8c85898aaf77",
+  "template_uuid": "9886deb7-3e14-4338-ac72-2584bea4a37c",
+  "display_handle": "h77d93318gcf17g40bfgbb5fgaaf2c9e42c40",
+  "description_handle": "h58d2dec5g6361g4b66g8bacgf4c0bfb2d832",
+  "kind": "camp-boots",
+  "slot": "boots",
+  "using": "ARM_Camp_Shoes",
+  "parent_template": "6bb7a595-7646-48a9-9c44-d39f16c1c5cb",
+  "rarity": "Common",
+  "value": 1,
+  "weight": 1,
+  "armor_class": null,
+  "icon": "Item_ARM_Leather_3",
+  "treasure_table": "TUT_Chest_Potions",
+  "bodies": [
+    "HUM_F"
+  ]
+}

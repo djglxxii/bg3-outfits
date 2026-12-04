@@ -21,7 +21,8 @@ the user passed in game; the approved front view paints it about 2 cm lower (wor
 flat cut, a plane tilted about x, at pl.HEM (0.88) at the front and <z> at the back, the sides between, set by each
 column's y on the level hem. Below the band's seam every column's rows are stretched to its hem; the pleats keep their
 depth by their share of the length (12 mm at every hem point), the radius is the table's at the row's new height.
-Without it the skirt is built exactly as before. Build a test under its own --name and --coll so PP_Skirt is untouched.
+Without it the skirt is built exactly as before. The plane and the stretch are meshlib.tilted_hem and
+meshlib.stretch_to_hem. Build a test under its own --name and --coll so PP_Skirt is untouched.
 
 Coordinates are Blender's (x her left, y front, z up, metres). Faces tagged in PP_Region: band 70, pleats 71, lining 72,
 edges 73 (the closed top and hem).
@@ -95,17 +96,12 @@ def point(z, ai, out):
 
 # the hem: level at pl.HEM, or one plane from pl.HEM at the front to HEM_BACK at the back (--hem-back)
 hem_y = np.array([pl.AXIS_Y + radius(pl.HEM, ai) * math.sin(angles[ai]) for ai in range(m)])
-if HEM_BACK is None:
-    hemz = np.full(m, pl.HEM)
-else:
-    hemz = pl.HEM + (HEM_BACK - pl.HEM) * (hem_y.max() - hem_y) / (hem_y.max() - hem_y.min())
+hemz = np.full(m, pl.HEM) if HEM_BACK is None else ml.tilted_hem(hem_y, pl.HEM, HEM_BACK)
 
 
 def zrow(z, ai):
     """A row's height in column ai: the level skirt's rows below the seam, stretched to that column's hem."""
-    if HEM_BACK is None or z >= SEAM:
-        return z
-    return float(SEAM - (SEAM - z) * (SEAM - hemz[ai]) / (SEAM - pl.HEM))
+    return z if HEM_BACK is None else ml.stretch_to_hem(z, SEAM, pl.HEM, hemz[ai])
 
 
 # --- rows --------------------------------------------------------------------------------------------------------------

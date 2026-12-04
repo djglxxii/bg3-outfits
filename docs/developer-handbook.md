@@ -488,6 +488,18 @@ the bust; 1394-1430 mm reads as a chest print. Put the letters on another garmen
 player can recolour them. Evidence: projects/pop-princess/review/tee-print-cha20-v1.png.
 - Status: folded into the skill's references/painted-textures.md §3 (prints follow the art rule, place where the cloth is flat, lettering on another channel) (2026-12-03). The x rule was already there.
 
+### 2026-12-04 · Tooling · LSF files differ byte for byte between builds of the same content: compare them as LSX (Outfit Pack rename)
+
+Renaming the pack (1.0.0.22) changed its source hash, so every root template and content bank was converted again. The
+Toolkit sync then listed 114 of them as "changed" and the Publish Local audit failed on them, although nothing in them
+had changed. Converted to LSX, all 114 matched the audited 1.0.0.21 exactly. Only the string table's layout in the
+binary differed (`MapKey`, `Name` sat in other hash buckets), which points to LSLib laying strings out differently on
+each run [my reading]. So a sync or audit that flags many `.lsf` files after a rebuild needs an LSX comparison before
+anyone worries: convert both sides with `divine -a convert-resource -o lsx` and diff. Only a rebuild that skips
+conversion (unchanged source hash) gives byte-identical LSF. Evidence: this rename's audit run in
+`reference/game/workbench/build-audit/outfit-pack` and the Toolkit backup `projects/outfit-pack/toolkit-backup/20261204-083918`.
+Publish Local 1.0.0.23 then matched byte for byte: the Toolkit packs the files the sync copied, so only our build-to-build comparison sees the churn. Status: open (the audit tool could compare `.lsf` as LSX itself).
+
 ### 2026-12-03 · Release · A wide banner from a 3:2 cover painting: outpaint the side, then put the original back (Outfit Pack Nexus header)
 
 A 1300×372 banner can't hold a 3:2 painting's full-length figures, and the title needs a calm side. Scale the cover's
@@ -7941,3 +7953,154 @@ Evidence: [garter construction](../tools/create_hello_owlie_garters.py#L3).
   paths to the pack's and merges (`assemble_collection` in `bg3outfits/bundle.py`). The fingerprint check and the
   `bodies` map are gone: a release carries only its own bodies. Unreleased work can no longer block a pack build.
 - Status: open
+
+### 2026-12-03 · Plan · A tucked fan: only the back's centre clears the hands (Kunoichi, stage 1)
+
+- A rigid fan of about 30 cm, tucked in the belt at the front of the hip as the source shows, is entered by the wrist in the
+  HUM_F walk (−25 mm). Laid diagonally across the seat or along the back belt, it is grazed by the ELF_F walk's elbow
+  (0 and 3 mm). Upright at the back's centre (|x| ≤ 0.04), it clears every loop by 98 mm or more. Boxes and numbers:
+  `projects/kunoichi/reference/pack/objects.md`, "Fan placement".
+- The user put it in its own Underwear item with the headband, so it needs its own holder when worn without the skirt.
+- Status: open (the sit is not checked yet)
+
+### 2026-12-03 · Reference pack · The body renders' centre row is 91.65 cm (Kunoichi, step 2)
+
+- The 2048 × 2560 HUM_F body views (`tools/refpack_body_views.py`, copied between outfits) put z 91.65 cm at the centre
+  row, 1.3 px/mm. I guessed 95.2 from the picture, so heights read and marks were drawn 3.55 cm high. The pictures and marks
+  still agreed with each other, so nothing was repainted, but every number had to be corrected. Check before reading
+  anything: `tools/refpack_drift.py` must print the body's bottom at 0.0 cm.
+- A tracer for a red-and-white outfit: `tools/refpack_trace_red.py`. The existing `refpack_trace.py` and
+  `refpack_side_heights.py` only know blue, dark and cream.
+- Status: open
+
+### 2026-12-03 · Modelling · A slit skirt as one tube with one hem; piping beside the edge, not on it (Kunoichi, stage 3)
+
+- An apron, two side panels and a back panel with slits between them are one cloth: the plumb tube (hull of each
+  section, run down from the belt) with one closed hem curve that rises to each slit's top and falls to each point.
+  Rows are level, and each column ends exactly on its top edge and its hem, stitched to its neighbour by z (quads where
+  rows pair, triangles where they don't), so both edges are clean lines and nothing is clipped
+  (`tools/create_kunoichi_skirt.py`).
+- The plumb hull copies the body's flat faces as vertical facets down the cloth. Keeping each row's lowest 20
+  harmonics round the body and moving it out by its worst shortfall (2.2 mm at most, 1.1 median) took them out.
+- Piping centred on the cloth's edge crossed it 3,413 times. Moved off the edge in the cloth's own surface by its
+  radius, it crosses none. One tube per edge, stopped short of each corner. At a point, stop at r / tan(angle / 2).
+  At a slit's top, both tubes are moved into the notch, towards each other, so stop at (2r + 1.5 mm) / sin(angle / 2).
+- A cord on a seat that slopes out under it: take the largest radius over the cord's own height, or its lower side
+  sits inside the skirt (79 vertices at the back).
+- Status: open
+
+### 2026-12-03 · Modelling · A halter wrap top: taut only where the cloth is, snug at the neck, rows for steep edges (Kunoichi, stage 3)
+- **Hull each column only between the cloth's own edges.** A column hull from the hem up to the neck put the upper chest
+  17-34 mm off the body and lifted the hem band 14-22 mm off the ribs. Limited to the span from the hem band's top
+  edge to the column's own top edge, the band sits on the ribs and the panel runs straight from the bust to its
+  neckline (`tools/create_kunoichi_top.py`, `VH`).
+- **Near the neck, leave the hull for the snug surface.** The section hull bridges the shoulder above the armpit, and
+  the halter's neck loop rode out over it like a standing collar. Blended to the body/neck surface (no hull) from
+  z 1.47 to 1.53, the loop sits on the neck (clay `projects/kunoichi/review/top-clay.png`).
+- **When an edge runs almost parallel to the columns, use level rows.** Near the shoulder the armhole is almost a
+  constant angle, so constant-angle columns jumped from a top at pack 155 to 145 between neighbours. Level rows,
+  each ending exactly on the neckline, armhole or side plane, give a clean edge (`shell_left`, `angle_ladder`).
+- **An end hidden under another band is cut square.** Cut along the band on top, the slanted end's cap fan folded
+  back through its first rows (28 crossings). A square cut at the middle line's crossing cleared them, and the corners
+  stay 7 mm inside the band above.
+- Measure the side edge in the side views. Mine read y 0.5 cm; the painted red ends at y 5.3-5.8 cm in both views.
+
+### 2026-12-03 · Modelling · Side lacing and cords on a taut hull (Kunoichi top, stage 3)
+- Cords laid on the taut shell, lifted over the bands' thickness, bridge the spine hollow as a tied cord does. Where
+  one cord crosses another, it rides over it with a smooth lift of 2r + 0.6 mm near the crossing
+  (`tools/create_kunoichi_top.py`, `lay`).
+- **A cord that runs on past an eyelet is one tube.** The lace and the cord to the side bow were built as two pieces
+  meeting at the eyelet, and they crossed each other there.
+- **Tassels below the waist need their own direction.** A plumb tail's tassel ran 15 mm into the hip flare below
+  the waist. Each tassel now aims at a point 4.5 cm lower that is pushed clear of the body (`clear_body`,
+  `kunoichi_lib.bow(tassel_down=)`).
+- The painted side views open the hem band at each side (front piece to the panel's edge, back band ending at
+  y -2.5 cm), with the lacing across the 8.4 cm gap; made as two band pieces.
+- Remaining cord crossings are all within 3 cm of a knot (the cords and loops meeting at the tie), by design.
+
+### 2026-12-03 · Modelling · A fan at the back on a hip cord; a headband's tails (Kunoichi accessories, stage 3)
+- **Fan:** a stadium loft (widths 3.2 to 6.0 cm, 2 cm thick) set on a tangent line behind the back's outermost
+  profile, leaning 17.7° top-in. Because the lower back curves in, its top stands 3.5 cm off the back; the painting
+  shows about 1.5. Shortened to pack 98-120 (painted 98.5-122.5) so the top's back tassels clear it
+  (`tools/create_kunoichi_accessories.py`).
+- **The hip cord holding it is the convex hull of everything under it, fan included** (`hull_radii`): it rides
+  1.2 cm over the belt and 2.8 cm over the belt bow in front, and crosses nothing.
+- **The headband reuses the Aerobics sweatband method** unchanged (inner face off the median of 31 heads, the
+  largest head at least 1.2 mm under the outer face). `ml.gltf_mesh` moved to meshlib for it: the second copy.
+- **A ribbon tail's slanted point: taper the width from the inner edge, don't cut the end.** A slanted end cap
+  folded over itself; narrowing the ribbon over its last 3.5 cm gives the same point with no fold.
+- **Tails leave the knot already apart** (1.35 cm either side of centre); closer, they crossed each other below the
+  knot. All remaining crossings are inside the knot (z 1.707-1.731, knot 1.708-1.736).
+
+### 2026-12-04 · Modelling · Stirrup leggings from the body's own faces; a thong sandal over them (Kunoichi footwear, stage 3)
+- **A skin-tight legging is the body's own leg faces pushed out** (`tools/create_kunoichi_footwear.py`): `ml.skin_piece`
+  on thighs, knees, shins and feet (Phong-tessellated once), welded by place, 2 mm out along smooth normals. It keeps the
+  body's weights, so it can't part from the leg. 0 self-crossings, 1.1 mm least to the thigh it doesn't mask.
+- **Openings are plane cuts that split triangles** (`split`: one edge-midpoint cache per plane, both sides kept, faces
+  chosen afterwards by centroid). The heel opening is the region behind a slanted plane AND below the ankle strap's
+  plane, so the strap hides the corner.
+- **An open heel shows the ankle above the feet region.** The shins come into the lifted skin piece too, and the lift
+  fades out by z .20 instead of .095. Masks: feet, shins, knees.
+- **Lay a strap with rays from outside, never with nearest points.** Nearest-point projection gathered eight stations on
+  the legging's cut edge behind the toes, and the strap folded (142 self-crossings). Rays from above that tilt out to the
+  side as the strap runs down the foot give one point each. Smooth, re-lay by the same rays, resample to even 3 mm
+  stations, smooth the normals, and then settle (lifts smoothed, so they make no kinks). Result: 0 self-crossings, lift
+  0.9-1.5 mm.
+- **A thong's knot sits level with the toes' tops**, not down in the web. From the web floor (z .034) the strap climbed
+  11 mm in a few mm of run and folded.
+- **Clay needs the item's masks** (`refpack_clay.py --clay-mask=150,36,15`): without them, the bare feet and ankles
+  showed through as pale blotches that were not in the model.
+
+### 2026-12-04, Kunoichi stage 4: skinning all three items (`tools/skin_kunoichi.py`, `tools/check_kunoichi_poses.py`)
+
+- **Headband tails: Head_M for only a short drop below the knot.** Blended from Head_M at the knot to what lies under
+  them at the point where they first touch (27 cm down), the tails followed the head when it bowed. In landings and falls
+  they swept through the nape bow (510-550 pairs) and stood off the bowed head like boards. With Head_M over the first
+  25 mm [mine] and the weights of whatever lies under them (neck, strap, back) below that, they lie along the back.
+- **A thong or strap on a foot takes the weights of the surface under it, not a Gaussian.** A 10 mm Gaussian over
+  the legging let the instep's bend through the thong in the jump (922 pairs). The sole keeps the Gaussian, read over
+  the lifted foot as well as the legging, so it bends with the toes.
+- **Measure skin through a top before reading it off a render.** On the halter's upper outer edge, in the game's
+  fall, flowers, landing and jump, the posed renders showed a jagged patch of skin where the top should be. Three
+  weight changes did nothing: the source's arm limit (0.65 to all), and weights read straight through the shell where
+  it bridges a hollow. Measured, nothing was wrong: in those frames the top above z 1.42 stays 6-10 mm off the skin
+  (p1 3-6 mm), at most 5 skin vertices come through it (4.5 mm, flowers only), no face flips, and Blender's posing
+  matches numpy's to 0.0 mm. Seen from above, as the torso leans forward, the shoulder hides that part of the top.
+  So measure the gap to the skin in that frame first, and change weights only once the skin is shown to come through
+  (tools/check_kunoichi_poses.py, scratch measures 2026-12-04; the ray-cast weights were taken out of
+  tools/skin_kunoichi.py).
+- **Skinned panels in deep hip bends leave their piping and tassels in the air.** In the crouch and the fall the apron
+  and side panels go into the thighs, and their piping and tassels stay outside, as a floating cord. The panels' weights
+  turn with the thigh only at the hem: next try is the Pop Princess pleats' rule (fully with the thigh from the hip
+  crease down).
+- **Skinned headband tails lie flat along a back that is level.** In the sneak the torso is near horizontal, and tails
+  on the back's weights stand out behind it like plates. Cloth tails (Dorothy since 1.0.0.8) would hang. The user
+  chose cloth (2026-12-04): tools/preview_kunoichi_tails.py drops them.
+- **A ribbon built as a closed tube can't self-collide in Blender's cloth.** The tails are a closed ribbon 1.2 mm thick;
+  with self-collision at 1 mm their two faces threw each other apart into a crumpled heap (edges stretched 0.53 to
+  4.5 times). Without it they hang (0.90-1.08). Turn self-collision off for a thin closed part.
+- **Hanging tails need colliders wherever the body moves under them, and Blender can't preview them against capsules.**
+  Dropped from the knot with the body's own set plus a neck capsule and a nape-bow sphere, the Kunoichi tails hang
+  right at rest and in the idle (no free vertex inside the body; 14-20 pairs through the bow). In the sneak the torso
+  pitches under them and they fell through the shoulder (1,281-1,658 vertices inside), since nothing covers the upper
+  back above the body's chest sphere. With capsules there, Blender's cloth threw the ribbon into a tangle (edges 16-80
+  times rest) whatever the move's speed (1 or 3 s), collision distance (1 or 2 mm), the colliders' inner thickness
+  (10-50 mm, identical results), the bow sphere (none, 20, 30 mm) or the steps (12/4 to 30/10). The pinned part never
+  enters a collider; the free part only grazes the shoulder capsule. Not settled: whether the game does the same
+  (tools/preview_kunoichi_tails.py; the game also drives cloth toward its skinned shape, which Blender doesn't).
+  The user chose an A/B in game (2026-12-04): at the build, the accessories ship twice in one bag, with and without
+  the upper-back capsules, and the sneak decides.
+- **Split the arm out of "x body".** In the idle the hanging arm presses against the side lacing (82 pairs). Counted
+  together with the torso, it hides whether any torso skin comes through.
+
+### 2026-12-04 · Release · A Patreon for BG3 mods is a tip jar; the image API stops at 3:1 (Patreon page)
+
+Larian's BG3 Fan Content Terms defer to Wizards' Fan Content Policy (fan content free to all, donations fine), and
+Nexus's donation rules ban early access and paid content and links to pages that offer them. So the page offers
+nothing paid: one $3 "Supporter" tier with Patreon's General Support benefit and a supporters-list shout-out (the user:
+"Keep $3"). Graphics: four style tests at $0.044 each, the user picked pixel art; the cover had to be widened past
+the API's 3:1 limit by outpainting each side on its own and blending the joins. Patreon's layout-editor Publish saved
+the cover without launching the page. Evidence: docs/patreon-page.md, docs/patreon/.
+- Status: folded into the bg3-mod-publish skill's references/patreon.md (new), SKILL.md (rules, route table,
+  description), references/nexus.md (banner wider than 3:1) and docs/reference-pack-workflow.md (sizes tested on 2.6)
+  (2026-12-04)

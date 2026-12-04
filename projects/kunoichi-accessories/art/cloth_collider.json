@@ -1,0 +1,83 @@
+{
+ "comment": "Kunoichi headband tails' cloth colliders (the tails are cloth: the user, 2026-12-04), fitted by tools/preview_kunoichi_tails.py fit=1: a neck capsule whose back is 2 mm inside the neck's at z 1.56 (Neck_M), to 45 mm at z 1.64 (Head_M); capsules over the upper back and the tops of the shoulders on Chest_M, 2 mm inside the skin (the sneak dropped the tails into them); and a 30 mm sphere over the nape bow on Chest_M [mine]. The body's own set (legs, spine, chest) acts as well. Positions in the game's bone frames (tools/cloth_colliders.py).",
+ "bodies": {
+  "HUM_F": {
+   "spheres": [
+    {
+     "name": "KN_Neck_M",
+     "bone": "Neck_M",
+     "radius": 0.0507,
+     "position": [
+      0.001606,
+      0.013693,
+      -0.0
+     ],
+     "links": []
+    },
+    {
+     "name": "KN_Head_M",
+     "bone": "Head_M",
+     "radius": 0.045,
+     "position": [
+      -0.03369,
+      -0.009422,
+      -0.0
+     ],
+     "links": [
+      "KN_Neck_M"
+     ]
+    },
+    {
+     "name": "KN_UpperBack",
+     "bone": "Chest_M",
+     "radius": 0.063,
+     "links": [
+      "KN_Neck_M"
+     ],
+     "position": [
+      0.186871,
+      -0.030764,
+      -0.0
+     ]
+    },
+    {
+     "name": "KN_UpperBack_L",
+     "bone": "Chest_M",
+     "radius": 0.07,
+     "links": [
+      "KN_UpperBack"
+     ],
+     "position": [
+      0.190029,
+      -0.032504,
+      -0.08
+     ]
+    },
+    {
+     "name": "KN_UpperBack_R",
+     "bone": "Chest_M",
+     "radius": 0.07,
+     "links": [
+      "KN_UpperBack"
+     ],
+     "position": [
+      0.190029,
+      -0.032504,
+      0.08
+     ]
+    },
+    {
+     "name": "KN_NapeBow",
+     "bone": "Chest_M",
+     "radius": 0.03,
+     "links": [],
+     "position": [
+      0.243034,
+      -0.096002,
+      -5e-06
+     ]
+    }
+   ]
+  }
+ }
+}

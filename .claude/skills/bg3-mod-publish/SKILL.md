@@ -8,7 +8,9 @@ description: >-
   Covers where the keys live, which route does which job, what is tested and what is not, and the stop
   points that stay with the user. Use it whenever the user asks to publish, release, upload, update,
   list or check a mod on mod.io or Nexus, to automate the release page, or to compare versions across
-  the two sites, even if they don't name an API.
+  the two sites, even if they don't name an API. Also covers the user's Patreon page (what a BG3 Patreon may
+  offer under Larian's, Wizards' and Nexus's rules, the page editor, tiers, posts and graphic sizes): use it
+  whenever the user mentions Patreon, donations, tiers or supporters.
 ---
 
 # Publishing mods to mod.io and Nexus Mods
@@ -27,6 +29,8 @@ cycle that produces the pak; this skill starts when a pak is ready to ship or a 
   memory. A key the user pastes into chat goes into those files at once; tell them it is now in the
   transcript and can be revoked on the site. Redact keys in any error text you quote.
 - **Only the Outfit Pack goes to Nexus**; single outfits stay on mod.io (the user, 2026-12-01).
+- **Patreon is a tip jar.** Mods, updates and posts stay free and public: no early access, no paid or member-only
+  content (Wizards' Fan Content Policy, which Larian's terms adopt, and Nexus's donation rules; `references/patreon.md`).
 - **mod.io files come only from Larian's Toolkit**, creation included. The API edits what surrounds a file.
 - **Only CC0 textures in a pak, and every image stripped of metadata** (`python outfit.py strip-metadata`)
   before it ships or is uploaded. Never describe art as AI-generated in public text.
@@ -49,8 +53,9 @@ cycle that produces the pak; this skill starts when a pak is ready to ship or a 
 | Edit a Nexus page's text, version, requirements | `bg3_nexus_page` pull / diff / push (Edge, CDP 9223) | per MCP docs |
 | Create a new Nexus mod page | the user's Edge through `browsermcp` | tested 2026-12-03 (Outfit Pack draft 27167) |
 | Search all Nexus mods (market checks) | `POST /v3/mods/search` (filters, sort, page or cursor) | tested 2026-12-03 |
+| Patreon page text, tiers, posts, cover | the user's Edge through `browsermcp` (`references/patreon.md`) | tested 2026-12-04 |
 
-Details: `references/nexus.md`, `references/modio.md`, `references/browser-fallback.md`. The per-release
+Details: `references/nexus.md`, `references/modio.md`, `references/browser-fallback.md`, `references/patreon.md`. The per-release
 checklist is `references/update-checklist.md`.
 
 ## Quick start

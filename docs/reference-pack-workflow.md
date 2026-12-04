@@ -85,6 +85,8 @@ user approves before any Blender work.
   (`low`/`medium`/`high`, default high; lower suits focused edits and changes less), `n`, `size`.
 - Sizes confirmed for 2.6: `1024x1024`, `1536x1024`, `1024x1536`, `auto`. Custom sizes (edges divisible by
   16, up to 3840x2160) are stated for 2 and 2.5 only: test before relying on them.
+  Tested on 2.6 Sunburst (2026-12-04): 2400x800, 1840x800 and 1600x800 accepted; 3200x800 refused with "The maximum
+  supported aspect ratio is 3:1". Medium quality at 2400x800 cost $0.044, high $0.060.
 - The image returns as `data[].b64_json`; `usage` gives input and output tokens, split text and image.
 - Prices, both models, per million tokens: text in $5, image in $8, image out $30. No official per-image
   table was read; work the cost of each call out from its `usage`.

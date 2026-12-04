@@ -1,0 +1,165 @@
+"""Kunoichi Outfit: shared builders for cords, bows and tassels (stage 3). Blender only.
+
+Used by tools/create_kunoichi_skirt.py and tools/create_kunoichi_top.py. Built from meshlib's parts; candidates for
+meshlib once a third outfit uses them (references/modelling.md, "When code is copied a second time").
+"""
+import math
+import sys
+from pathlib import Path
+
+import numpy as np
+from mathutils import Vector
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / ".claude/skills/bg3-outfit-blender/scripts"))
+import meshlib as ml  # noqa: E402
+
+SOLE = .0068                                             # pack heights are above the sole; the body's sole is 6.8 mm under world z 0
+TASSEL = dict(loop=.006, head=.005, skirt_len=.032, skirt_r=(.0045, .0065))      # [mine; pack: 5-6 cm below each point]
+
+
+def frames(path, outs):
+    """Stations {c, out, side, along} along a path, `out` made square to the path."""
+    sts = []
+    for i, c in enumerate(path):
+        along = (path[min(i + 1, len(path) - 1)] - path[max(i - 1, 0)]).normalized()
+        out = outs[i] - along * outs[i].dot(along)
+        out.normalize()
+        sts.append(dict(c=c, out=out, side=along.cross(out), along=along))
+    return sts
+
+
+def radial(p):
+    return Vector((p.x, p.y, 0)).normalized()
+
+
+def cord(path, r, sides=8, tag=0, outs=None, tip=.5):
+    """An open round cord along `path`, its frame turned by `outs` (default: away from the body's axis)."""
+    outs = outs or [radial(q) for q in path]
+    V, F = ml.tube(frames(path, outs), r, sides, tip=tip)
+    p = ml.Part()
+    p.add(V, F, [tag] * len(F))
+    return p
+
+
+def ring_cord(path, r, sides=10, tag=0):
+    """A closed round cord along a closed path."""
+    n = len(path)
+    V, F = [], []
+    for i, c in enumerate(path):
+        along = (path[(i + 1) % n] - path[i - 1]).normalized()
+        out = radial(c)
+        out = (out - along * out.dot(along)).normalized()
+        sd = along.cross(out)
+        V += [c + (out * math.cos(math.tau * k / sides) + sd * math.sin(math.tau * k / sides)) * r for k in range(sides)]
+    F = []
+    for i in range(n):
+        for k in range(sides):
+            F.append((i * sides + k, ((i + 1) % n) * sides + k, ((i + 1) % n) * sides + (k + 1) % sides, i * sides + (k + 1) % sides))
+    p = ml.Part()
+    p.add(V, [ml.orient(V, f, radial(V[f[0]])) for f in F], [tag] * len(F))
+    return p
+
+
+def tassel(top, out, scale=1.0, tag=3, down=None):
+    """Hangs from `top` along `down` (default plumb; along the surface where it lies on a slope): a small cord loop, a
+    round head just under it, and a skirt of threads flaring a little."""
+    p = ml.Part()
+    d = Vector(down).normalized() if down is not None else Vector((0, 0, -1))
+    up = -d
+    out = (out - d * out.dot(d)).normalized()
+    lp = TASSEL["loop"] * scale
+    p.extend(ml.torus(top + d * (lp / 2), out.cross(up), up, lp / 2, .0010 * scale, n=16, m=6, tag=tag))
+    head = TASSEL["head"] * scale
+    hc = top + d * (lp + .0012 * scale + head * 1.06)
+    p.extend(ml.sphere(hc, head, n=12, m=8, tag=tag, axis=tuple(up)))
+    r0, r1 = (r * scale for r in TASSEL["skirt_r"])
+    L = TASSEL["skirt_len"] * scale
+    rings = [(r0 * .35, 0), (r0, -.004 * scale), (r0 + (r1 - r0) * .5, -L * .5), (r1, -L * .92), (r1 * .7, -L), (0, -L)]
+    V, F = ml.lathe(hc + d * (head * 1.03), up, rings, 12)
+    p.add(V, F, [tag] * len(F))
+    return p
+
+
+def loop_tube(pts, r, sides=8, tag=0, outs=None):
+    """A closed round cord through the points (a bow's loop), its frame turned by `outs` (default: away from the axis)."""
+    n = len(pts)
+    outs = outs or [radial(q) for q in pts]
+    V = []
+    for i, c in enumerate(pts):
+        along = (pts[(i + 1) % n] - pts[i - 1]).normalized()
+        out = (outs[i] - along * outs[i].dot(along)).normalized()
+        sd = along.cross(out)
+        V += [c + (out * math.cos(math.tau * k / sides) + sd * math.sin(math.tau * k / sides)) * r for k in range(sides)]
+    F = []
+    for i in range(n):
+        mid = (pts[i] + pts[(i + 1) % n]) / 2
+        for k in range(sides):
+            q = [i * sides + k, ((i + 1) % n) * sides + k, ((i + 1) % n) * sides + (k + 1) % sides, i * sides + (k + 1) % sides]
+            cen = sum((V[j] for j in q), Vector()) / 4
+            F.append(ml.orient(V, q, cen - mid))
+    p = ml.Part()
+    p.add(V, F, [tag] * len(F))
+    return p
+
+
+def ladder(L, R, base_l, base_r, tol=.0015):
+    """Faces between two neighbouring columns (each top to bottom), level rows paired as quads, the rest as triangles."""
+    F, i, j = [], 0, 0
+    while i < len(L) - 1 or j < len(R) - 1:
+        if i < len(L) - 1 and j < len(R) - 1 and abs(L[i + 1].z - R[j + 1].z) < tol:
+            F.append((base_l + i, base_l + i + 1, base_r + j + 1, base_r + j))
+            i, j = i + 1, j + 1
+        elif j >= len(R) - 1 or (i < len(L) - 1 and L[i + 1].z >= R[j + 1].z):
+            F.append((base_l + i, base_l + i + 1, base_r + j))
+            i += 1
+        else:
+            F.append((base_l + i, base_r + j + 1, base_r + j))
+            j += 1
+    return F
+
+
+def bow(knot, out, side, r, loop=(.030, .014), rise=.1, lift=.0, tails=(), tail_r=None, tassel_scale=.8, tag=0, sides=10,
+        place=None, tassel_down=None):
+    """A tied bow: a knot (a ball), two flat loops either side along `side` (rising `rise` x width at their far ends; below
+    0 they droop), lifted `lift` off the surface they lie on (out), and tails: each a list of points from the knot down,
+    ending in a tassel when tassel_scale > 0. `place(q, lift)` puts a loop point on a curved surface (default: the plane)."""
+    p = ml.Part()
+    out, side = out.normalized(), side.normalized()
+    up = out.cross(side).normalized()
+    if up.z < 0:
+        up = -up
+    p.extend(ml.sphere(knot, r * 1.9, n=14, m=10, tag=tag, axis=tuple(out)))
+    W, H = loop
+    for s in (1, -1):
+        pts, outs = [], []
+        for t in np.linspace(0, 2 * math.pi, 40, endpoint=False):
+            u = s * W * (1 - math.cos(t)) / 2
+            v = H / 2 * math.sin(t) + rise * W * (1 - math.cos(t)) / 2
+            q = knot + side * u + up * v
+            lf = lift * math.sin(t / 2)
+            if place:
+                q, o = place(q, lf)
+            else:
+                q, o = q + out * lf, out
+            pts.append(q)
+            outs.append(o)
+        p.extend(loop_tube(pts, r * .9, sides, tag, outs))
+    for k, tl in enumerate(tails):
+        p.extend(cord(tl, tail_r or r * .9, sides, tag, outs=[out] * len(tl)))
+        if tassel_scale:
+            q = tl[-1]
+            dn = tassel_down[k] if tassel_down else (tl[-1] - tl[-3]).normalized()
+            p.extend(tassel(q + dn * .002, out, scale=tassel_scale, tag=tag, down=dn))
+    p.tags = [tag] * len(p.faces)
+    return p
+
+
+def on_surface(tree, q, axis_pt, off):
+    """`q` moved onto the surface in `tree` along the ray from `axis_pt` (a point inside, at q's height) and out `off`."""
+    d = Vector((q.x - axis_pt.x, q.y - axis_pt.y, 0))
+    if d.length < 1e-6:
+        return q
+    d.normalize()
+    hit = tree.ray_cast(Vector((axis_pt.x, axis_pt.y, q.z)) + d * .4, -d, .4)
+    return (hit[0] + d * off) if hit[0] is not None else q

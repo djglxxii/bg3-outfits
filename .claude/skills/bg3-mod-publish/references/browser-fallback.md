@@ -32,6 +32,11 @@ ToolSearch). It acts in the user's real, signed-in tab.
    wrong order: check after a reload, then **drag** a card (`drag <li source> <li target>`, cards are
    `li:has(img[src*='<file id>'])`) and Save. Check the order with a contact sheet of the thumbnails
    (`staticdelivery.nexusmods.com/mods/3474/images/thumbnails/<id>/<file>`), since screenshots of this editor time out.
+   **Replacing images (tested 2026-12-04, Outfit Pack rename):** the header's unnamed button next to "Header" opens a
+   menu with only **Delete** (menuitem, then a "Delete header image" dialog); then "Add image" appears, `upload` to it
+   and **Confirm**: the header saves at once. A new thumbnail: `upload` it to "Add image(s)" (it lands last), `drag` its
+   card onto the first card, **Save**, reload to check, then delete the old card ("Delete image" in its `li`, confirm).
+   The mod's name is the General step's `#mod-name` field (then Save, `.first()`: two Save buttons); the API can't rename.
 6. **Requirements:** nothing to set until a file exists. **Permissions:** "Import permissions" is not built
    ("coming soon"); pick each by hand ("Pick your own", then each "Change ... permission" menu), then Save.
 7. Left for the user: mod version (required), the Generative AI declaration (required), the third-party content

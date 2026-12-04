@@ -204,7 +204,8 @@ read row by row from painted views comes out wavy (draw one smooth line).
 - **A new hem on a garment that passed: move its rows, don't rebuild it.** A hem that rises toward the back is one tilted
   plane through the level hem; below the last fixed row each column's rows are stretched to that column's new hem, so
   the pleat count, depth and face list stay as passed and the variant takes the passed UVs and maps loop for loop
-  (`--hem-back` in `tools/create_pop_princess_skirt.py`; `tools/uv_pop_princess_skirt_hike.py`). Name the costs before
+  (`meshlib.tilted_hem` and `meshlib.stretch_to_hem`; Pop Princess's `--hem-back` in
+  `tools/create_pop_princess_skirt.py` calls them; `tools/uv_pop_princess_skirt_hike.py`). Name the costs before
   the user picks: the paint squeezes where the rows do (to 0.67-0.55 of its length at the back), and a hem raised above
   where the weights turn into the legs loses its leg share (81% and 50% at the two heights [measured]). **Raising a hem
   uncovers what it hid:** check every layer under it again (the thong's back strip, trimmed for the level skirt, had to

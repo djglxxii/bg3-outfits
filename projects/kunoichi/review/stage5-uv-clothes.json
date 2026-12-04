@@ -1,0 +1,691 @@
+{
+ "size": 4096,
+ "margin_px": 8,
+ "density_relative": {
+  "main": 1.0,
+  "trim": 0.8,
+  "wood": 0.8,
+  "sole": 0.6,
+  "inner": 0.5,
+  "badge": 1.9
+ },
+ "pieces": {
+  "KN_Skirt": {
+   "still_not_discs": 0,
+   "seam_edges": 44,
+   "islands": 4,
+   "smart_faces": 0
+  },
+  "KN_SkirtPiping": {
+   "still_not_discs": 0,
+   "seam_edges": 1052,
+   "islands": 40,
+   "smart_faces": 0
+  },
+  "KN_SkirtTassels": {
+   "still_not_discs": 0,
+   "seam_edges": 482,
+   "uneven_islands": [
+    {
+     "faces": 96,
+     "group": "trim",
+     "min": 0.78,
+     "max": 1.63,
+     "area_share_off_0_8_to_1_25": 0.208,
+     "off_faces_centre_mm": [
+      194,
+      -31,
+      606
+     ]
+    },
+    {
+     "faces": 60,
+     "group": "trim",
+     "min": 0.55,
+     "max": 1.81,
+     "area_share_off_0_8_to_1_25": 0.672,
+     "off_faces_centre_mm": [
+      194,
+      -31,
+      579
+     ]
+    },
+    {
+     "faces": 96,
+     "group": "trim",
+     "min": 0.77,
+     "max": 1.63,
+     "area_share_off_0_8_to_1_25": 0.208,
+     "off_faces_centre_mm": [
+      -194,
+      -31,
+      606
+     ]
+    },
+    {
+     "faces": 60,
+     "group": "trim",
+     "min": 0.55,
+     "max": 1.81,
+     "area_share_off_0_8_to_1_25": 0.672,
+     "off_faces_centre_mm": [
+      -194,
+      -31,
+      579
+     ]
+    }
+   ],
+   "islands": 42,
+   "smart_faces": 0
+  },
+  "KN_Belt": {
+   "still_not_discs": 0,
+   "seam_edges": 1407,
+   "uneven_islands": [
+    {
+     "faces": 96,
+     "group": "trim",
+     "min": 0.78,
+     "max": 1.63,
+     "area_share_off_0_8_to_1_25": 0.205,
+     "off_faces_centre_mm": [
+      27,
+      141,
+      927
+     ]
+    },
+    {
+     "faces": 96,
+     "group": "trim",
+     "min": 0.78,
+     "max": 1.63,
+     "area_share_off_0_8_to_1_25": 0.205,
+     "off_faces_centre_mm": [
+      -21,
+      142,
+      927
+     ]
+    }
+   ],
+   "islands": 54,
+   "smart_faces": 0
+  },
+  "KN_Brief": {
+   "still_not_discs": 0,
+   "seam_edges": 853,
+   "islands": 64,
+   "smart_faces": 0
+  },
+  "KN_Top": {
+   "still_not_discs": 0,
+   "seam_edges": 39,
+   "reunwrapped_angle_based": 192,
+   "reunwrapped_smart": 192,
+   "islands": 8,
+   "smart_faces": 0
+  },
+  "KN_TopBands": {
+   "still_not_discs": 0,
+   "seam_edges": 1267,
+   "reunwrapped_angle_based": 1421,
+   "reunwrapped_smart": 1421,
+   "islands": 35,
+   "smart_faces": 0
+  },
+  "KN_TopBow": {
+   "still_not_discs": 2,
+   "seam_edges": 354,
+   "uneven_islands": [
+    {
+     "faces": 96,
+     "group": "trim",
+     "min": 0.78,
+     "max": 1.62,
+     "area_share_off_0_8_to_1_25": 0.205,
+     "off_faces_centre_mm": [
+      10,
+      -114,
+      1499
+     ]
+    },
+    {
+     "faces": 60,
+     "group": "trim",
+     "min": 0.55,
+     "max": 1.81,
+     "area_share_off_0_8_to_1_25": 0.635,
+     "off_faces_centre_mm": [
+      10,
+      -123,
+      1481
+     ]
+    },
+    {
+     "faces": 96,
+     "group": "trim",
+     "min": 0.78,
+     "max": 1.62,
+     "area_share_off_0_8_to_1_25": 0.195,
+     "off_faces_centre_mm": [
+      -10,
+      -114,
+      1499
+     ]
+    },
+    {
+     "faces": 60,
+     "group": "trim",
+     "min": 0.55,
+     "max": 1.8,
+     "area_share_off_0_8_to_1_25": 0.672,
+     "off_faces_centre_mm": [
+      -10,
+      -123,
+      1481
+     ]
+    }
+   ],
+   "islands": 45,
+   "smart_faces": 606
+  },
+  "KN_TopCords": {
+   "still_not_discs": 2,
+   "seam_edges": 1652,
+   "uneven_islands": [
+    {
+     "faces": 96,
+     "group": "trim",
+     "min": 0.78,
+     "max": 1.63,
+     "area_share_off_0_8_to_1_25": 0.208,
+     "off_faces_centre_mm": [
+      10,
+      -52,
+      1234
+     ]
+    },
+    {
+     "faces": 60,
+     "group": "trim",
+     "min": 0.55,
+     "max": 1.81,
+     "area_share_off_0_8_to_1_25": 0.672,
+     "off_faces_centre_mm": [
+      11,
+      -48,
+      1210
+     ]
+    },
+    {
+     "faces": 96,
+     "group": "trim",
+     "min": 0.78,
+     "max": 1.62,
+     "area_share_off_0_8_to_1_25": 0.211,
+     "off_faces_centre_mm": [
+      -10,
+      -52,
+      1234
+     ]
+    },
+    {
+     "faces": 60,
+     "group": "trim",
+     "min": 0.56,
+     "max": 1.8,
+     "area_share_off_0_8_to_1_25": 0.672,
+     "off_faces_centre_mm": [
+      -11,
+      -48,
+      1210
+     ]
+    },
+    {
+     "faces": 60,
+     "group": "trim",
+     "min": 0.55,
+     "max": 1.77,
+     "area_share_off_0_8_to_1_25": 0.672,
+     "off_faces_centre_mm": [
+      132,
+      13,
+      1177
+     ]
+    },
+    {
+     "faces": 60,
+     "group": "trim",
+     "min": 0.55,
+     "max": 1.77,
+     "area_share_off_0_8_to_1_25": 0.672,
+     "off_faces_centre_mm": [
+      130,
+      -4,
+      1176
+     ]
+    }
+   ],
+   "islands": 107,
+   "smart_faces": 606
+  }
+ },
+ "groups": {
+  "main": {
+   "area_cm2": 3710.5,
+   "texels_per_m": 4693,
+   "face_density_p5": 0.97,
+   "face_density_p95": 1.03
+  },
+  "trim": {
+   "area_cm2": 1735.8,
+   "texels_per_m": 3755,
+   "face_density_p5": 0.95,
+   "face_density_p95": 1.03
+  },
+  "inner": {
+   "area_cm2": 230.9,
+   "texels_per_m": 2347,
+   "face_density_p5": 0.99,
+   "face_density_p95": 1.01
+  }
+ },
+ "fill_percent": 64.1,
+ "left_overlap_cells": 26,
+ "zero_area_faces": 0,
+ "flipped_faces_left": 0,
+ "flipped_triangles_left": 0,
+ "flipped_right": 0,
+ "loops_outside_0_1": 0,
+ "overlap_pairs": [
+  [
+   [
+    "KN_Top",
+    "main",
+    [
+     60,
+     48,
+     1507
+    ]
+   ],
+   [
+    "KN_Top",
+    "main",
+    [
+     60,
+     46,
+     1508
+    ]
+   ]
+  ],
+  [
+   [
+    "KN_Top",
+    "main",
+    [
+     60,
+     48,
+     1507
+    ]
+   ],
+   [
+    "KN_Top",
+    "main",
+    [
+     61,
+     48,
+     1507
+    ]
+   ]
+  ],
+  [
+   [
+    "KN_Top",
+    "main",
+    [
+     60,
+     46,
+     1508
+    ]
+   ],
+   [
+    "KN_Top",
+    "main",
+    [
+     61,
+     48,
+     1507
+    ]
+   ]
+  ],
+  [
+   [
+    "KN_Top",
+    "main",
+    [
+     -60,
+     48,
+     1507
+    ]
+   ],
+   [
+    "KN_Top",
+    "main",
+    [
+     -60,
+     46,
+     1508
+    ]
+   ]
+  ],
+  [
+   [
+    "KN_Top",
+    "main",
+    [
+     -60,
+     48,
+     1507
+    ]
+   ],
+   [
+    "KN_Top",
+    "main",
+    [
+     -61,
+     48,
+     1507
+    ]
+   ]
+  ],
+  [
+   [
+    "KN_Top",
+    "main",
+    [
+     -60,
+     46,
+     1508
+    ]
+   ],
+   [
+    "KN_Top",
+    "main",
+    [
+     -61,
+     48,
+     1507
+    ]
+   ]
+  ],
+  [
+   [
+    "KN_TopCords",
+    "trim",
+    [
+     121,
+     60,
+     1285
+    ]
+   ],
+   [
+    "KN_TopCords",
+    "trim",
+    [
+     122,
+     62,
+     1285
+    ]
+   ]
+  ],
+  [
+   [
+    "KN_TopCords",
+    "trim",
+    [
+     120,
+     63,
+     1287
+    ]
+   ],
+   [
+    "KN_TopCords",
+    "trim",
+    [
+     119,
+     63,
+     1285
+    ]
+   ]
+  ]
+ ],
+ "stretched_islands": [
+  {
+   "piece": "KN_SkirtTassels",
+   "group": "trim",
+   "faces": 96,
+   "centre_mm": [
+    194,
+    -31,
+    606
+   ],
+   "min": 0.78,
+   "max": 1.63
+  },
+  {
+   "piece": "KN_SkirtTassels",
+   "group": "trim",
+   "faces": 60,
+   "centre_mm": [
+    194,
+    -31,
+    581
+   ],
+   "min": 0.55,
+   "max": 1.81
+  },
+  {
+   "piece": "KN_SkirtTassels",
+   "group": "trim",
+   "faces": 96,
+   "centre_mm": [
+    -194,
+    -31,
+    606
+   ],
+   "min": 0.77,
+   "max": 1.63
+  },
+  {
+   "piece": "KN_SkirtTassels",
+   "group": "trim",
+   "faces": 60,
+   "centre_mm": [
+    -194,
+    -31,
+    581
+   ],
+   "min": 0.55,
+   "max": 1.81
+  },
+  {
+   "piece": "KN_Belt",
+   "group": "trim",
+   "faces": 96,
+   "centre_mm": [
+    27,
+    141,
+    927
+   ],
+   "min": 0.78,
+   "max": 1.63
+  },
+  {
+   "piece": "KN_Belt",
+   "group": "trim",
+   "faces": 96,
+   "centre_mm": [
+    -21,
+    142,
+    927
+   ],
+   "min": 0.78,
+   "max": 1.63
+  },
+  {
+   "piece": "KN_TopBow",
+   "group": "trim",
+   "faces": 84,
+   "centre_mm": [
+    15,
+    -82,
+    1559
+   ],
+   "min": 0.55,
+   "max": 1.08
+  },
+  {
+   "piece": "KN_TopBow",
+   "group": "trim",
+   "faces": 20,
+   "centre_mm": [
+    4,
+    -77,
+    1565
+   ],
+   "min": 0.79,
+   "max": 1.79
+  },
+  {
+   "piece": "KN_TopBow",
+   "group": "trim",
+   "faces": 29,
+   "centre_mm": [
+    -5,
+    -79,
+    1561
+   ],
+   "min": 0.82,
+   "max": 1.86
+  },
+  {
+   "piece": "KN_TopBow",
+   "group": "trim",
+   "faces": 96,
+   "centre_mm": [
+    10,
+    -114,
+    1499
+   ],
+   "min": 0.78,
+   "max": 1.62
+  },
+  {
+   "piece": "KN_TopBow",
+   "group": "trim",
+   "faces": 60,
+   "centre_mm": [
+    10,
+    -122,
+    1482
+   ],
+   "min": 0.55,
+   "max": 1.81
+  },
+  {
+   "piece": "KN_TopBow",
+   "group": "trim",
+   "faces": 96,
+   "centre_mm": [
+    -10,
+    -114,
+    1499
+   ],
+   "min": 0.78,
+   "max": 1.62
+  },
+  {
+   "piece": "KN_TopBow",
+   "group": "trim",
+   "faces": 60,
+   "centre_mm": [
+    -10,
+    -122,
+    1482
+   ],
+   "min": 0.55,
+   "max": 1.8
+  },
+  {
+   "piece": "KN_TopCords",
+   "group": "trim",
+   "faces": 96,
+   "centre_mm": [
+    10,
+    -53,
+    1234
+   ],
+   "min": 0.78,
+   "max": 1.63
+  },
+  {
+   "piece": "KN_TopCords",
+   "group": "trim",
+   "faces": 60,
+   "centre_mm": [
+    11,
+    -49,
+    1212
+   ],
+   "min": 0.55,
+   "max": 1.81
+  },
+  {
+   "piece": "KN_TopCords",
+   "group": "trim",
+   "faces": 96,
+   "centre_mm": [
+    -10,
+    -53,
+    1234
+   ],
+   "min": 0.78,
+   "max": 1.62
+  },
+  {
+   "piece": "KN_TopCords",
+   "group": "trim",
+   "faces": 60,
+   "centre_mm": [
+    -11,
+    -49,
+    1212
+   ],
+   "min": 0.56,
+   "max": 1.8
+  },
+  {
+   "piece": "KN_TopCords",
+   "group": "trim",
+   "faces": 60,
+   "centre_mm": [
+    131,
+    14,
+    1179
+   ],
+   "min": 0.55,
+   "max": 1.77
+  },
+  {
+   "piece": "KN_TopCords",
+   "group": "trim",
+   "faces": 60,
+   "centre_mm": [
+    129,
+    -4,
+    1178
+   ],
+   "min": 0.55,
+   "max": 1.77
+  }
+ ]
+}

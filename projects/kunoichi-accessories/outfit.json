@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "module": "KunoichiAccessories",
+  "name": "Kunoichi Fan and Headband",
+  "author": "djgLXXII",
+  "description": "A folding war fan tucked behind the belt, and a headband.",
+  "version": [
+    1,
+    0,
+    0,
+    1
+  ],
+  "uuid": "068c7bcc-c9ff-4e3c-b9c3-78bfe8a56246",
+  "template_uuid": "6815ce02-bdeb-428f-b7f7-86cb0472e3ee",
+  "display_handle": "he1027b84g839dg429fg89a9g0cb2a7a6c297",
+  "description_handle": "h4a3d4a90g347cg49a9g94cbg44121b41e9fa",
+  "kind": "underwear",
+  "slot": "underwear",
+  "using": "ARM_Underwear",
+  "parent_template": "d40b567d-6b66-447e-8923-2bbd0d7aea00",
+  "rarity": "Common",
+  "value": 1,
+  "weight": 0.1,
+  "armor_class": null,
+  "icon": "Item_ARM_Leather_3",
+  "treasure_table": "TUT_Chest_Potions",
+  "bodies": [
+    "HUM_F"
+  ]
+}

@@ -1,0 +1,181 @@
+{
+ "size": 2048,
+ "margin_px": 8,
+ "density_relative": {
+  "main": 1.0,
+  "trim": 0.8,
+  "wood": 0.8,
+  "sole": 0.6,
+  "inner": 0.5,
+  "badge": 1.9
+ },
+ "pieces": {
+  "KN_Fan": {
+   "still_not_discs": 0,
+   "seam_edges": 78,
+   "uneven_islands": [
+    {
+     "faces": 1118,
+     "group": "wood",
+     "min": 0.8,
+     "max": 3.58,
+     "area_share_off_0_8_to_1_25": 0.006,
+     "off_faces_centre_mm": [
+      0,
+      -158,
+      975
+     ]
+    }
+   ],
+   "islands": 2,
+   "smart_faces": 0
+  },
+  "KN_FanCord": {
+   "still_not_discs": 0,
+   "seam_edges": 756,
+   "islands": 8,
+   "smart_faces": 0
+  },
+  "KN_Headband": {
+   "still_not_discs": 0,
+   "seam_edges": 277,
+   "islands": 6,
+   "smart_faces": 0
+  },
+  "KN_HeadbandTails": {
+   "still_not_discs": 0,
+   "seam_edges": 1018,
+   "reunwrapped_angle_based": 2198,
+   "uneven_islands": [
+    {
+     "faces": 284,
+     "group": "main",
+     "min": 0.81,
+     "max": 2.27,
+     "area_share_off_0_8_to_1_25": 0.001,
+     "off_faces_centre_mm": [
+      13,
+      -110,
+      1714
+     ]
+    },
+    {
+     "faces": 284,
+     "group": "main",
+     "min": 0.81,
+     "max": 2.48,
+     "area_share_off_0_8_to_1_25": 0.001,
+     "off_faces_centre_mm": [
+      13,
+      -112,
+      1714
+     ]
+    },
+    {
+     "faces": 284,
+     "group": "main",
+     "min": 0.85,
+     "max": 2.25,
+     "area_share_off_0_8_to_1_25": 0.001,
+     "off_faces_centre_mm": [
+      -13,
+      -110,
+      1714
+     ]
+    }
+   ],
+   "islands": 28,
+   "smart_faces": 0
+  }
+ },
+ "groups": {
+  "wood": {
+   "area_cm2": 270.5,
+   "texels_per_m": 3527,
+   "face_density_p5": 0.94,
+   "face_density_p95": 1.03
+  },
+  "trim": {
+   "area_cm2": 137.3,
+   "texels_per_m": 3527,
+   "face_density_p5": 0.99,
+   "face_density_p95": 1.01
+  },
+  "main": {
+   "area_cm2": 889.2,
+   "texels_per_m": 4409,
+   "face_density_p5": 0.97,
+   "face_density_p95": 1.03
+  }
+ },
+ "fill_percent": 53.3,
+ "left_overlap_cells": 0,
+ "zero_area_faces": 0,
+ "flipped_faces_left": 0,
+ "flipped_triangles_left": 0,
+ "flipped_right": 0,
+ "loops_outside_0_1": 0,
+ "overlap_pairs": [],
+ "stretched_islands": [
+  {
+   "piece": "KN_Fan",
+   "group": "wood",
+   "faces": 1118,
+   "centre_mm": [
+    0,
+    -133,
+    1070
+   ],
+   "min": 0.8,
+   "max": 3.58
+  },
+  {
+   "piece": "KN_HeadbandTails",
+   "group": "main",
+   "faces": 284,
+   "centre_mm": [
+    21,
+    -110,
+    1669
+   ],
+   "min": 0.81,
+   "max": 2.27
+  },
+  {
+   "piece": "KN_HeadbandTails",
+   "group": "main",
+   "faces": 284,
+   "centre_mm": [
+    21,
+    -111,
+    1669
+   ],
+   "min": 0.81,
+   "max": 2.48
+  },
+  {
+   "piece": "KN_HeadbandTails",
+   "group": "main",
+   "faces": 284,
+   "centre_mm": [
+    -21,
+    -110,
+    1669
+   ],
+   "min": 0.85,
+   "max": 2.25
+  },
+  {
+   "piece": "KN_HeadbandTails",
+   "group": "main",
+   "faces": 284,
+   "centre_mm": [
+    -21,
+    -111,
+    1669
+   ],
+   "min": 0.86,
+   "max": 2.48
+  }
+ ]
+}

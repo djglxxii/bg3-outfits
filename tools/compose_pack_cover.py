@@ -1,6 +1,6 @@
 """A full-frame cover (the Outfit Pack's): one painting across the whole picture, under the house frame and title.
 
-  python tools/compose_pack_cover.py --painting=<png> --out=<png> --title="djgLXXII Outfit Pack"
+  python tools/compose_pack_cover.py --painting=<png> --out=<png> --title="djgLXXII's Outfit Pack"
       --tagline="Every outfit. One wardrobe." [--width=1920 --height=1080] [--y=0.055] [--small=<png>]
       [--title_width=0.42]
 

@@ -4,6 +4,7 @@
   blender.cmd --background <workbench.blend> --python tools/create_<x>.py --python tools/refpack_clay.py --
       [create options] --clay-pack=projects/<slug>/reference/pack --clay-out=<sheet.png> --clay-pieces=MP_Cutoffs
       [--clay-z=78,124] [--clay-size=2048x2560 --clay-pxmm=1.3 --clay-mid=91.65] [--clay-suffix=-jacket]
+      [--clay-mask=150,36,15]   (hide the body's faces in these region codes, as the item's masks do in game)
       [--clay-cull=1]   (backface culling: a lining copy with flipped normals shows only where the cloth turns out)
 
 Top row: the painted views cropped to the height band. Second row: the same views in clay (body grey, pieces
@@ -48,13 +49,30 @@ CLAY = {"MP_BootUpper": (0.15, 0.15, 0.16, 1), "MP_BootSole": (0.09, 0.09, 0.09,
         "MP_Fringe": (0.70, 0.76, 0.84, 1), "MP_RipThreads": (0.82, 0.84, 0.88, 1), "MP_Cutoffs": (0.30, 0.42, 0.62, 1)}
 PP_CLAY = {"PP_WarmerDrop": (0.86, 0.46, 0.62, 1), "PP_Warmer": (0.86, 0.46, 0.62, 1), "PP_ShoeUpper": (0.88, 0.88, 0.90, 1),
            "PP_ShoeSole": (0.80, 0.80, 0.82, 1), "PP_ShoeLaces": (0.95, 0.95, 0.95, 1), "PP_ShoeEyelets": (0.55, 0.55, 0.58, 1)}
+KN_RED, KN_WHITE = (0.62, 0.10, 0.10, 1), (0.93, 0.93, 0.93, 1)
+KN_CLAY = {"KN_Top": KN_RED, "KN_Skirt": KN_RED, "KN_TopBands": KN_WHITE, "KN_TopBow": KN_WHITE, "KN_TopCords": KN_RED, "KN_SkirtPiping": KN_WHITE,
+           "KN_SkirtTassels": KN_WHITE, "KN_Belt": KN_WHITE, "KN_Brief": KN_WHITE,
+           "KN_Fan": (0.40, 0.22, 0.12, 1), "KN_FanCord": KN_WHITE, "KN_Headband": KN_RED, "KN_HeadbandTails": KN_RED,
+           "KN_Legging": KN_RED, "KN_LegPiping": KN_WHITE, "KN_Sandals": KN_WHITE, "KN_FootSkin": (0.66, 0.66, 0.66, 1)}
+if "clay-mask" in o:                                         # the regions the item hides in game
+    import bmesh
+    sys.path.insert(0, str(ROOT / ".claude/skills/bg3-outfit-blender/scripts"))
+    import meshlib as ml
+    codes = ml.body_region_codes(body)
+    hide = [int(c) for c in o["clay-mask"].split(",")]
+    gone = {i for i, c in enumerate(codes) if any(abs(c - h) <= 2 for h in hide)}
+    bm = bmesh.new()
+    bm.from_mesh(body.data)
+    bmesh.ops.delete(bm, geom=[f for f in bm.faces if any(v.index in gone for v in f.verts)], context="FACES")
+    bm.to_mesh(body.data)
+    bm.free()
 mb = bpy.data.materials.new("clay_body")
 mb.diffuse_color = (0.66, 0.66, 0.66, 1)
 body.data.materials.clear()
 body.data.materials.append(mb)
 for ob in pieces:                                            # one flat colour per piece; other pieces a lighter denim
     m = bpy.data.materials.new("clay_" + ob.name)
-    m.diffuse_color = {**CLAY, **HO_CLAY, **PP_CLAY}.get(ob.name.split(".")[0], (0.36, 0.48, 0.68, 1))
+    m.diffuse_color = {**CLAY, **HO_CLAY, **PP_CLAY, **KN_CLAY}.get(ob.name.split(".")[0], (0.36, 0.48, 0.68, 1))
     ob.hide_viewport = False
     ob.data.materials.clear()
     ob.data.materials.append(m)

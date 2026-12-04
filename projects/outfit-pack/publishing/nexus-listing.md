@@ -1,4 +1,4 @@
-# djgLXXII Outfit Pack: Nexus Mods listing
+# djgLXXII's Outfit Pack: Nexus Mods listing
 
 **Draft, 2026-12-03. Not published.** Adapted from [`modio-listing.md`](modio-listing.md), the source of the copy:
 change the text there first, then carry it here. Public text written with the human-prose skill. Only the pack goes to
@@ -11,7 +11,7 @@ Upload -> Upload content -> Upload mod opens "Create your draft mod page":
 
 | Field | Value |
 | --- | --- |
-| Mod name | djgLXXII Outfit Pack |
+| Mod name | djgLXXII's Outfit Pack |
 | Short description | the summary below (259 of 350 characters; "Every one of my outfits" at the user's word, 2026-12-03) |
 | Game | Baldur's Gate 3 |
 | Category | **Clothing** (FearTaylor's Camp Clothes uses it; review question 1) |
@@ -65,7 +65,7 @@ for body type requests (the user, 2026-12-03).
 ## Main file
 
 - **File:** a zip holding the pak that went live on mod.io (the Toolkit's published build, not a dev build from
-  `dist/`), so both sites ship the same bytes. Name: `djgLXXII Outfit Pack`, category Main, version as above.
+  `dist/`), so both sites ship the same bytes. Name: `djgLXXII's Outfit Pack`, category Main, version as above.
 - **File description:** "Seven outfits, 21 camp items. No Script Extender needed."
 - **Changelog (first release):** "First release. Seven outfits, 21 camp items: Derethee, Aerobics Instructor, Y2K
   Street, Sock Hop, Mosh Pit, Hello Owlie and Dragon Officer, in the djgLXXII Wardrobe in the Tutorial Chest. All fit
@@ -100,3 +100,5 @@ to the MCP layer if uploads go through it.
 4. **Gallery.** Decided 2026-12-03: each outfit's thumbnail and turnaround (14 pictures), after the cover.
 5. **Which pak.** The mod.io live build, downloaded or taken from the Toolkit's Publish output after tomorrow's
    publish. Check its sha256 against what mod.io serves before uploading.
+
+2026-12-04: a "Support" section closes the description, linking the user's Patreon (a tip jar, nothing paid), at the user's request. Nexus allows off-site donation links at the bottom of a page, in plain words (help article 77); `bg3-mod-publish` `references/patreon.md`. Pushed to the draft the same day ("Yes, push it"; PATCH 204, re-read matches the file).

@@ -21,6 +21,7 @@ edges, belts and domes on cloth).
   body's own triangles by hide code and reshaped (references/modelling.md, "Skin pieces").
 """
 import math
+from pathlib import Path
 
 import bmesh
 import bpy
@@ -89,6 +90,27 @@ def hull2d(pts):
             up.pop()
         up.append(p)
     return lo[:-1] + up[:-1]
+
+
+def hull_radii(r, ang):
+    """Radii, at the angles `ang` round the z axis, of the convex hull of a section given as radii at those angles
+    (x = r cos a, y = r sin a; r <= 0.01 m is a miss and left out). Cloth is taut across the section's hollows, and a
+    section through both thighs is bridged between them. Moved here from tools/mulhorandi_lib.py (Kunoichi, 2026-12-03)."""
+    r, ang = np.asarray(r, float), np.asarray(ang, float)
+    pts = np.c_[r * np.cos(ang), r * np.sin(ang)][r > .01]
+    H = np.array(hull2d(pts))
+    a, b = H, np.roll(H, -1, 0)
+    e = b - a
+    out = np.zeros(len(ang))
+    for i, t in enumerate(ang):
+        d = np.array([math.cos(t), math.sin(t)])
+        den = d[0] * e[:, 1] - d[1] * e[:, 0]
+        with np.errstate(divide="ignore", invalid="ignore"):
+            s = (a[:, 0] * e[:, 1] - a[:, 1] * e[:, 0]) / den
+            u = (a[:, 0] * d[1] - a[:, 1] * d[0]) / den
+        ok = (np.abs(den) > 1e-12) & (s > 0) & (u >= -1e-9) & (u <= 1 + 1e-9)
+        out[i] = s[ok].max() if ok.any() else 0
+    return out
 
 
 def poly_centroid(poly):
@@ -389,6 +411,24 @@ def column_pairs(columns):
             pairs.update((col[k], u) for u in col[:k] if u != col[k])
     pairs = np.array(sorted(pairs), dtype=np.int64).reshape(-1, 2)
     return pairs[:, 0], pairs[:, 1]
+
+
+def tilted_hem(y, front_z, back_z):
+    """Each column's hem height on one flat cut tilted about x: front_z where the level hem lies furthest forward (the
+    largest y), back_z where it lies furthest back, the sides between by their y. y: (m,) each column's y on the level
+    hem. A hem that rises toward the back is this plane, not heights read off a view and wrapped round the body
+    (references/modelling.md, "A new hem on a garment that passed"; the Pop Princess Peekaboo skirt, 0.88 to 0.96)."""
+    y = np.asarray(y, float)
+    return front_z + (back_z - front_z) * (y.max() - y) / (y.max() - y.min())
+
+
+def stretch_to_hem(z, fixed_z, level_hem, hem):
+    """A row's height when its column's hem moves from level_hem to hem: rows at or above fixed_z (a waistband's seam)
+    stay, the rows below are stretched evenly so level_hem lands on hem. The row count, faces and UVs of the garment
+    that passed carry over loop for loop, and its maps with them; the paint squeezes where the rows do."""
+    if z >= fixed_z:
+        return z
+    return float(fixed_z - (fixed_z - z) * (fixed_z - hem) / (fixed_z - level_hem))
 
 
 def fall_floor(P, AX, U, pairs, fall, min_drop=1 * MM):
@@ -2197,3 +2237,39 @@ def make_object(name, part, collection, material, tag_attr=None, sharp_angle=Non
         bpy.ops.object.mode_set(mode="OBJECT")
     mesh.calc_loop_triangles()
     return obj, len(mesh.loop_triangles)
+
+
+# ------------------------------------------------------------------------------------- game meshes from glTF
+
+def gltf_mesh(path, suffixes):
+    """Bind-pose vertices (N x 3) and triangles (M x 3) of the named meshes (path.stem + suffix) in a glTF exported
+    from a game GR2, in the workbench's frame (x, -z, y). Heads: suffixes ("_Mesh", "_Scalp_Mesh"). Moved here from
+    tools/create_aerobics_sweatbands.py (headband, passed in game) for the Kunoichi headband, 2026-12-03."""
+    import json
+    path = Path(path)
+    g = json.loads(path.read_text(encoding="utf-8"))
+    blobs = {}
+
+    def read(index, width):
+        a = g["accessors"][index]
+        bv = g["bufferViews"][a["bufferView"]]
+        uri = g["buffers"][bv["buffer"]]["uri"]
+        blob = blobs.setdefault(uri, (path.parent / uri).read_bytes())
+        dtype = {5126: np.float32, 5125: np.uint32, 5123: np.uint16, 5121: np.uint8}[a["componentType"]]
+        item = np.dtype(dtype).itemsize * width
+        stride = bv.get("byteStride") or item
+        off = bv.get("byteOffset", 0) + a.get("byteOffset", 0)
+        raw = np.frombuffer(blob, np.uint8, count=stride * (a["count"] - 1) + item, offset=off)
+        rows = np.lib.stride_tricks.as_strided(raw, shape=(a["count"], item), strides=(stride, 1))
+        return rows.copy().view(dtype).reshape(a["count"], width)
+
+    verts, tris = [], []
+    for m in g["meshes"]:
+        if not any(m["name"] == path.stem + s for s in suffixes):
+            continue
+        for prim in m["primitives"]:
+            P = read(prim["attributes"]["POSITION"], 3).astype(float)
+            base = sum(len(v) for v in verts)
+            verts.append(np.c_[P[:, 0], -P[:, 2], P[:, 1]])
+            tris.append(read(prim["indices"], 1).reshape(-1, 3).astype(int) + base)
+    return np.vstack(verts), np.vstack(tris)

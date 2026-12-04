@@ -1,4 +1,4 @@
-# djgLXXII Outfit Pack: mod.io listing
+# djgLXXII's Outfit Pack: mod.io listing
 
 **Draft, 2026-12-01; cut to released outfits 2026-12-03. Not published.** Written from `docs/modio-listing-template.md`, without its flavour paragraph:
 the user asked for a no-nonsense summary of what the wardrobe contains, with no cute text. The public text was written
@@ -14,7 +14,7 @@ decisions are under "Review questions" at the end. The Nexus page (the pack only
 ## Settings
 
 - **Creator:** `djgLXXII`.
-- **Name:** djgLXXII Outfit Pack
+- **Name:** djgLXXII's Outfit Pack
 - **Platform:** Windows PC. Claim nothing else until it is tested.
 - **Dependencies:** none. The description suggests the creator's own
   [Tutorial Chest: Camped Out](https://mod.io/g/baldursgate3/m/tutorial-chest-camped-out)
@@ -35,7 +35,7 @@ word.
 
 | Field | Value |
 | --- | --- |
-| `Name` | djgLXXII Outfit Pack |
+| `Name` | djgLXXII's Outfit Pack |
 | `Author` | djgLXXII |
 | `Description` | the short summary below, word for word |
 
@@ -71,7 +71,7 @@ Look in the **Tutorial Chest** for the **djgLXXII Wardrobe**. Inside are seven b
 - **Use this or the separate outfit mods, not both.** The items are identical, so you can switch from one to the other and keep the items you already have. With both installed you'd get every outfit twice, and an older separate mod can override the pack's newer version of that outfit.
 - **Fitted for Body Type 1** humans, elves, half-elves, drow and tieflings. The Mosh Pit and Dragon Officer outfits also fit Body Type 3, Karlach included. Other races and body types wear the game's standard camp clothes, camp shoes and underwear instead.
 - **Dye them as you like.** Every piece takes the game's dyes.
-- **Want to mix and match?** My [Camp Clothes Tailor](https://www.nexusmods.com/baldursgate3/mods/25968) copies a piece's look onto a new item for another slot, so you can wear camp clothes in the armour slot, for example. Or use your favourite transmog mod. The djgLXXII Outfit Pack needs neither, but the Tailor needs BG3 Script Extender.
+- **Want to mix and match?** My [Camp Clothes Tailor](https://www.nexusmods.com/baldursgate3/mods/25968) copies a piece's look onto a new item for another slot, so you can wear camp clothes in the armour slot, for example. Or use your favourite transmog mod. djgLXXII's Outfit Pack needs neither, but the Tailor needs BG3 Script Extender.
 - **Existing saves work.** The wardrobe turns up in the Tutorial Chest of a game already under way, too. To reach that chest after you've left the Nautiloid, try my [Tutorial Chest: Camped Out](https://mod.io/g/baldursgate3/m/tutorial-chest-camped-out), which keeps a copy of it in your camp's Traveller's Chest. Take the wardrobe out of it, because that chest clears whatever is left inside each time you load. It's optional: the pack doesn't need it.
 - **Removing the mod from a campaign in progress** is at your own risk, as the game warns.
 
@@ -87,7 +87,11 @@ The fabric, fur, denim, leather, suede and rubber textures are built from CC0 sc
 
 ### Requirements
 
-None. The djgLXXII Outfit Pack uses Larian's own mod system and nothing else: **no Script Extender and no other mods required.**
+None. djgLXXII's Outfit Pack uses Larian's own mod system and nothing else: **no Script Extender and no other mods required.**
+
+### Support
+
+Everything I make is free and stays free. If you'd like to say thanks, I have a tip jar on [Patreon](https://www.patreon.com/c/djgLXXII). Members don't get anything extra: every mod and every post is public.
 
 ## Images
 
@@ -145,3 +149,5 @@ Publish Local; re-record the live build after it goes out).
    contains. don't bother with any cute text"). The "use one or the other" line is the one caveat, as the decision to
    share item identities makes it glaring.
 5. **Dyes and existing saves.** Carried over from the single listings; not checked on the pack's build.
+
+2026-12-04: the "Support" section links the user's Patreon, at their request. mod.io's Terms of Use and Acceptable Use Policy say nothing about donation links (checked 2026-12-04).

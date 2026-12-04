@@ -1,0 +1,222 @@
+{
+ "size": 4096,
+ "margin_px": 8,
+ "density_relative": {
+  "main": 1.0,
+  "trim": 0.8,
+  "wood": 0.8,
+  "sole": 0.6,
+  "inner": 0.5,
+  "badge": 1.9
+ },
+ "pieces": {
+  "KN_Legging": {
+   "still_not_discs": 0,
+   "seam_edges": 406,
+   "uneven_islands": [
+    {
+     "faces": 2751,
+     "group": "main",
+     "min": 0.69,
+     "max": 5.23,
+     "area_share_off_0_8_to_1_25": 0.0,
+     "off_faces_centre_mm": [
+      83,
+      51,
+      140
+     ]
+    },
+    {
+     "faces": 2752,
+     "group": "main",
+     "min": 0.92,
+     "max": 5.35,
+     "area_share_off_0_8_to_1_25": 0.0,
+     "off_faces_centre_mm": [
+      -77,
+      79,
+      42
+     ]
+    },
+    {
+     "faces": 1986,
+     "group": "main",
+     "min": 0.8,
+     "max": 1.76,
+     "area_share_off_0_8_to_1_25": 0.0,
+     "off_faces_centre_mm": [
+      -84,
+      -76,
+      245
+     ]
+    },
+    {
+     "faces": 1984,
+     "group": "main",
+     "min": 0.72,
+     "max": 1.71,
+     "area_share_off_0_8_to_1_25": 0.0,
+     "off_faces_centre_mm": [
+      95,
+      -59,
+      297
+     ]
+    }
+   ],
+   "islands": 12,
+   "smart_faces": 0,
+   "unfold": {
+    "resolved": 139,
+    "darts": 0,
+    "dart_edges": 0,
+    "pairs_left": 0
+   }
+  },
+  "KN_Sandals": {
+   "still_not_discs": 0,
+   "seam_edges": 2654,
+   "uneven_islands": [
+    {
+     "faces": 96,
+     "group": "trim",
+     "min": 0.78,
+     "max": 1.63,
+     "area_share_off_0_8_to_1_25": 0.202,
+     "off_faces_centre_mm": [
+      90,
+      116,
+      44
+     ]
+    },
+    {
+     "faces": 96,
+     "group": "trim",
+     "min": 0.78,
+     "max": 1.63,
+     "area_share_off_0_8_to_1_25": 0.202,
+     "off_faces_centre_mm": [
+      -90,
+      116,
+      44
+     ]
+    }
+   ],
+   "islands": 216,
+   "smart_faces": 0
+  },
+  "KN_LegPiping": {
+   "still_not_discs": 0,
+   "seam_edges": 310,
+   "islands": 4,
+   "smart_faces": 0
+  }
+ },
+ "groups": {
+  "main": {
+   "area_cm2": 5333.9,
+   "texels_per_m": 4251,
+   "face_density_p5": 0.96,
+   "face_density_p95": 1.04
+  },
+  "sole": {
+   "area_cm2": 602.5,
+   "texels_per_m": 2551,
+   "face_density_p5": 1.0,
+   "face_density_p95": 1.0
+  },
+  "inner": {
+   "area_cm2": 401.6,
+   "texels_per_m": 2126,
+   "face_density_p5": 1.0,
+   "face_density_p95": 1.0
+  },
+  "trim": {
+   "area_cm2": 388.1,
+   "texels_per_m": 3401,
+   "face_density_p5": 0.98,
+   "face_density_p95": 1.02
+  }
+ },
+ "fill_percent": 63.5,
+ "left_overlap_cells": 0,
+ "zero_area_faces": 0,
+ "flipped_faces_left": 0,
+ "flipped_triangles_left": 0,
+ "flipped_right": 0,
+ "loops_outside_0_1": 0,
+ "overlap_pairs": [],
+ "stretched_islands": [
+  {
+   "piece": "KN_Legging",
+   "group": "main",
+   "faces": 2751,
+   "centre_mm": [
+    101,
+    37,
+    222
+   ],
+   "min": 0.69,
+   "max": 5.23
+  },
+  {
+   "piece": "KN_Legging",
+   "group": "main",
+   "faces": 2752,
+   "centre_mm": [
+    -101,
+    37,
+    222
+   ],
+   "min": 0.92,
+   "max": 5.35
+  },
+  {
+   "piece": "KN_Legging",
+   "group": "main",
+   "faces": 1986,
+   "centre_mm": [
+    -97,
+    -55,
+    319
+   ],
+   "min": 0.8,
+   "max": 1.77
+  },
+  {
+   "piece": "KN_Legging",
+   "group": "main",
+   "faces": 1984,
+   "centre_mm": [
+    97,
+    -55,
+    319
+   ],
+   "min": 0.72,
+   "max": 1.71
+  },
+  {
+   "piece": "KN_Sandals",
+   "group": "trim",
+   "faces": 96,
+   "centre_mm": [
+    90,
+    116,
+    44
+   ],
+   "min": 0.78,
+   "max": 1.63
+  },
+  {
+   "piece": "KN_Sandals",
+   "group": "trim",
+   "faces": 96,
+   "centre_mm": [
+    -90,
+    116,
+    44
+   ],
+   "min": 0.78,
+   "max": 1.63
+  }
+ ]
+}

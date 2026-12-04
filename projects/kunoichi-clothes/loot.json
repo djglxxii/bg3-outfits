@@ -1,0 +1,14 @@
+{
+  "delivery": "container",
+  "name": "Kunoichi Bag",
+  "description": "Open this bag to find the Kunoichi Top and Skirt, the Kunoichi Leggings and Sandals, and the Kunoichi Fan and Headband.",
+  "template_uuid": "7c5c5f99-f445-4726-af27-d8d7666193f9",
+  "display_handle": "h539ac8afg000eg4831g9ab8gc6a2cd285474",
+  "description_handle": "hbb3ec0fdg2d97g422ega49fgf565ce6490a9",
+  "items": [
+    "ARM_KunoichiClothes",
+    "ARM_KunoichiFootwear",
+    "ARM_KunoichiAccessories"
+  ],
+  "icon_frame": "#CE84A2"
+}
