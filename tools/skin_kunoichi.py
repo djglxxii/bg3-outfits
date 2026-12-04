@@ -70,6 +70,7 @@ MID_X = float(OPT.get("mid-x", .05))                # [example: Dragon Officer]
 LEG_FROM = float(OPT.get("leg-from", 1.00))          # [example: Pop Princess pleats, 1.00 and 0.93]
 LEG_FULL = float(OPT.get("leg-full", .93))
 APEX = 1.030 - .0068                                # the slits' tops (targets.json apex 103.0 cm above the sole) [pack]
+Z_STRAP = 1.5132                                    # the shell's top row, where the halter strap starts [tools/create_kunoichi_top.py Z_PEAK, printed 2026-12-04]
 BAND_SIGMA = .006                                   # bands and cords on the skin [example: a neck band, 6 mm]
 CROSS_SIGMA = float(OPT.get("cross-sigma", .012))   # the back's cords, which cross each other: one smoothed field [mine]
 CORD_SIGMA = .008                                   # the belt and hip cords along their run [mine: about 2x their radius]
@@ -410,6 +411,19 @@ if ONLY in (None, "clothes"):
     W, _ = nearer(DP, [TOPS, SKIN_T])
     W_BANDS = bind(bd, gauss(DP, W, BAND_SIGMA))
     BANDS = Source(bd, W_BANDS)
+    # The halter strap (the shell above its top row, Z_STRAP: tools/create_kunoichi_top.py's Z_PEAK, since 2026-12-04)
+    # lies under the collar band round the neck: it takes the band's weights, blended in over 15 mm above the top row.
+    # On the shell's own it crossed the band in 924 of 1405 game poses (none at rest).
+    TPV = verts(top)
+    blend = np.clip((TPV[:, 2] - (Z_STRAP - .002)) / .017, 0, 1)
+    blend = blend * blend * (3 - 2 * blend)
+    under = np.flatnonzero(blend > 0)
+    WB, _ = nearer(TPV[under], [BANDS])
+    W_T = W_TOP.copy()
+    W_T[under] = (1 - blend[under, None]) * W_TOP[under] + blend[under, None] * gauss(TPV[under], WB, .003)
+    W_TOP = bind(top, W_T)
+    TOPS = Source(top, W_TOP)
+    out(f"strap: {len(under)} shell vertices take the collar band's weights (fully above z {Z_STRAP + .015:.3f})")
 
     bw = bpy.data.objects["KN_TopBow"]
     WP = verts(bw)

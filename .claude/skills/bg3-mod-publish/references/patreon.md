@@ -76,12 +76,15 @@ live has one more step: once `publish_status.py` shows the mod live and public, 
   - an Outfit Pack update that carries one of those (a new outfit, a body type).
   One post covers an outfit's change and the pack update that carries it. **No post for a minor bug fix**, on an
   outfit or on the pack. The short update template below is for content updates.
-- **Also add the mod to the About text's running list** (the user, 2026-12-04), in its section, as
-  `**Name:** one line. Body types. <url>`; the list is in `docs/patreon-page.md`. The About is the first thing a
-  visitor sees (two lines, then "more"); posts slide down the page as new ones go up.
-- **Links in the About:** typed URLs stay plain text there (posts autolink; the About doesn't). Select the URL text
-  (a DOM Range on the editor's text node, set with `eval`), click the toolbar's link button, fill "Link URL or email
-  address", Save (exact name, not "Save changes"), then "Save changes" for the page. Tested 2026-12-04 on 16 links.
+- **Also add the mod to the About text's running list** (the user, 2026-12-04), as a bullet in its group:
+  `<linked name>: one line. Body types.`; the list is in `docs/patreon-page.md`. The About is the first thing a
+  visitor sees (two lines, then a click opens all of it); posts slide down the page as new ones go up.
+- **Formatting the About** (the user found plain paragraphs "all crammed together", 2026-12-04): consecutive
+  paragraphs render with no gap, so use the editor's structure. Header 3 from the "Paragraph style dropdown"; the
+  bulleted list is the toolbar button `button:has(svg[data-tag=IconEditorUnorderedList])` (the toolbar buttons have
+  no labels); Enter on an empty bullet leaves the list. Typed URLs stay plain text there, so link each mod's name:
+  select it (a DOM Range set with `eval`), click `button:has(svg[data-tag=IconEditorLink])`, fill "Link URL or email
+  address", Save (exact name), then "Save changes". Linking drops bold from that text, and bold can't be re-applied.
 - **Who says yes:** show the post's text and picture together with the go-live step; the user's yes to go live covers
   the post. If the mod isn't live and public yet, save the post as a draft and say so.
 - **Text:** from the mod's listing (its summary, items and bodies), through `human-prose`. No colour names for dyeable

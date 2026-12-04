@@ -8154,3 +8154,34 @@ the cover without launching the page. Evidence: docs/patreon-page.md, docs/patre
 - The A/B of the tails' colliders is a second project (`kunoichi-accessories-b`) with the same GLB under its module's
   names and A's colliders minus the upper-back capsules, as the Dragon Officer swing test. The built visuals hold
   6 and 3 spheres. Installed 2026-12-04; not seen in game yet.
+
+### 2026-12-04 · Modelling · A halter wrap top sewn and draped in Marvelous Designer (Kunoichi top after 1.0.0.1)
+- The user, after the 1.0.0.1 neck: "I feel like you're trying to "paint" the outfit on the character rather than
+  having it naturally drape over the body". The fitted shell had no hold of its own: its edge stuck out at the neck and
+  every fix was another patch. Redone as cut and sewn pieces (`tools/kunoichi_md_top.py`, review sheet
+  `projects/kunoichi/review/md-top-drape-f.png`). Not judged by the user yet.
+- **The approved shell is a good pattern source.** Cut it where the real garment is cut (the wrap line, the nape),
+  grow the edges by what is cut in one with it (half the collar band), flatten (Blender's minimum-stretch unwrap:
+  edges 0.90-1.10 of their length; conformal gave 0.56-3.2 on the strap's long arm) and import it with
+  `ImportObjectType = 2`, `bTrace2DPatternsUVMap`: MD places the piece where the mesh is.
+- **MD 2025.2 sews whole lines only** (no `AddSeamlinePairGroupPartial`), and an imported outline splits into lines only
+  at corners. A side edge that runs smoothly into the armhole is one line: a 6 mm square step where it stops made it
+  its own.
+- **Find the lines by where they are, not by number.** `GetPatternInputInformation` gives each line's ends in 2D;
+  matched to the piece's UVs they give 3D ends. MD keeps the UVs' orientation: never try mirrors. The back piece and
+  hem bands are near symmetric, a mirror matched as well, and each panel was sewn to the far end of the back piece
+  (the panels stretched 30-40% and slumped).
+- **What is held must be held.** Panels hung from the neck alone slid off the bust; a ring of two overlapping panel
+  hems has no tension across the front. Freezing the laced parts (the hem bands at their 1.0.0.1 place, the back band
+  and the lacing stand-ins) and sewing the panels to them made it hang from the bust with folds of its own.
+- **The avatar needs what stops a strap.** HUM_F's mesh ends at the neck's base; the neck field above it was wound
+  inward (MD pushed the strap into the neck), and an open neck let the strap ride off its top. Outward faces and an
+  ellipsoid head fixed both.
+- Cost: the two panels are about 9,900 triangles at 6 mm particles, as the 1.0.0.1 shell (9,820 faces). A run of
+  600 frames takes about 6 s on the CPU solver.
+- Status: open
+- 2026-12-04, same top: the user: "it's not "pulled down" tight, so it looks all bunched up". The panels cut from the
+  shell had spare length between the strap and the band, and it bunched above the band. Cutting them shorter in MD
+  (`SetHeightShrinkagePercentage` and width, `panel_h=` in `tools/kunoichi_md_top.py`) pulls them taut: 4% left
+  some folds, 8% none above the band, 12% stretched the armholes (`projects/kunoichi/review/md-top-taut.png`). A shell
+  flattened from a fitted surface is not a tight cut: give it negative ease where the garment is meant to be pulled.

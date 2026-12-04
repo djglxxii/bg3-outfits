@@ -12,53 +12,45 @@ update and preview stays public, and a membership is a thank-you, nothing more.
 ## About (page description)
 
 **Live, 2026-12-04: the running list of every released mod** (the user: "a running list of all released mods and
-their links and quick info", placed "In the About text"). Visitors see its first two lines under the page name;
-"more" opens all of it. All 16 URLs are real links (made clickable 2026-12-04). When a mod goes live, add its line here and on the
-page in the same step as its Patreon post (`bg3-mod-publish` skill, `references/patreon.md`). One-line summaries come
-from each mod's live mod.io summary or Nexus description. Patreon rich text: one paragraph per line, bold via the
-editor; Markdown shows raw.
+their links and quick info", placed "In the About text"; reformatted the same day after "It's all crammed together").
+Visitors see its first two lines under the page name; clicking them opens all of it. Layout: Header 3 per group, a
+bulleted list per group, each mod's name linked to its page (the editor drops bold from linked text). When a mod
+goes live, add its bullet here and on the page in the same step as its Patreon post (`bg3-mod-publish` skill,
+`references/patreon.md`). One-line summaries come from each mod's live mod.io summary or Nexus description.
 
 I make Baldur's Gate 3 mods: quality-of-life fixes, new gameplay options, and outfits. BG3 is my favorite game of all time, and I'm a software engineer in real life, so modding it is where those two things meet.
 
-Everything I've released so far:
+### Outfits
 
-**Outfits** (camp clothes, on mod.io and in the game's Mod Manager)
+Camp clothes, free on mod.io and in the game's Mod Manager.
 
-**Derethee Outfit:** Derethee's corset and denim from The Wizard of Odd's shorts. Body Type 1. https://mod.io/g/baldursgate3/m/derethee-outfit
+- [Derethee Outfit](https://mod.io/g/baldursgate3/m/derethee-outfit): Derethee's corset and denim from The Wizard of Odd's shorts. Body Type 1.
+- [Aerobics Instructor Outfit](https://mod.io/g/baldursgate3/m/aerobics-instructor-outfit): a 1980s leotard, leg warmers and high-tops. Body Type 1.
+- [Y2K Street Outfit](https://mod.io/g/baldursgate3/m/y2k-street-outfit): a cropped tee, cargo jeans and chunky sneakers. Body Type 1.
+- [Sock Hop Outfit](https://mod.io/g/baldursgate3/m/sock-hop-outfit): a 1950s poodle skirt and Mary Janes. Body Type 1.
+- [Mosh Pit Outfit](https://mod.io/g/baldursgate3/m/mosh-pit-outfit): a punk crop top, ripped cutoffs and buckle boots. Body Types 1 and 3.
+- [Hello Owlie Outfit](https://mod.io/g/baldursgate3/m/hello-owlie-outfit): pink and white, starring Owlie the owlbear cub. Body Type 1.
 
-**Aerobics Instructor Outfit:** a 1980s leotard, leg warmers and high-tops. Body Type 1. https://mod.io/g/baldursgate3/m/aerobics-instructor-outfit
+### Camp and party
 
-**Y2K Street Outfit:** a cropped tee, cargo jeans and chunky sneakers. Body Type 1. https://mod.io/g/baldursgate3/m/y2k-street-outfit
+- [Camp Clothes Tailor](https://www.nexusmods.com/baldursgate3/mods/25968): copies the look of any armour or clothing onto a camp clothes item.
+- [More Hirelings](https://mod.io/g/baldursgate3/m/more-hirelings): 14 more hirelings at Withers.
+- [More Hirelings 2](https://mod.io/g/baldursgate3/m/more-hirelings-2): the modular version. Add the race packs, plus Echo packs of companions, heroes, villains and otherworldly characters.
+- [Hireplicity](https://www.nexusmods.com/baldursgate3/mods/25309): hire the same hireling more than once.
+- [Tutorial Chest: Camped Out](https://mod.io/g/baldursgate3/m/tutorial-chest-camped-out): a Tutorial Chest inside your camp chest, refilled each time a save loads.
 
-**Sock Hop Outfit:** a 1950s poodle skirt and Mary Janes. Body Type 1. https://mod.io/g/baldursgate3/m/sock-hop-outfit
+### Inventory and spells
 
-**Mosh Pit Outfit:** a punk crop top, ripped cutoffs and buckle boots. Body Types 1 and 3. https://mod.io/g/baldursgate3/m/mosh-pit-outfit
+- [Bagception](https://mod.io/g/baldursgate3/m/bagception): a bag for each party member with 19 bags inside, sorted automatically and weightless.
+- [Bagception Extended](https://www.nexusmods.com/baldursgate3/mods/25835): an add-on for Bagception (needs Script Extender).
+- [Randomized Disguise Self](https://www.nexusmods.com/baldursgate3/mods/23291): Disguise Self rolls a new face, hair and colouring on every cast.
 
-**Hello Owlie Outfit:** pink and white, starring Owlie the owlbear cub. Body Type 1. https://mod.io/g/baldursgate3/m/hello-owlie-outfit
+### Where to find them
 
-**Camp and party**
+- [All my mods on mod.io](https://mod.io/g/baldursgate3/u/djglxxii)
+- [All my mods on Nexus Mods](https://www.nexusmods.com/profile/djgLXXII/mods)
 
-**Camp Clothes Tailor:** copies the look of any armour or clothing onto a camp clothes item. https://www.nexusmods.com/baldursgate3/mods/25968
-
-**More Hirelings:** 14 more hirelings at Withers. https://mod.io/g/baldursgate3/m/more-hirelings
-
-**More Hirelings 2:** the modular version. Add the race packs, plus Echo packs of companions, heroes, villains and otherworldly characters. https://mod.io/g/baldursgate3/m/more-hirelings-2
-
-**Hireplicity:** hire the same hireling more than once. https://www.nexusmods.com/baldursgate3/mods/25309
-
-**Tutorial Chest: Camped Out:** a Tutorial Chest inside your camp chest, refilled each time a save loads. https://mod.io/g/baldursgate3/m/tutorial-chest-camped-out
-
-**Inventory and spells**
-
-**Bagception:** a bag for each party member with 19 bags inside, sorted automatically and weightless. https://mod.io/g/baldursgate3/m/bagception
-
-**Bagception Extended:** an add-on for Bagception (needs Script Extender). https://www.nexusmods.com/baldursgate3/mods/25835
-
-**Randomized Disguise Self:** Disguise Self rolls a new face, hair and colouring on every cast. https://www.nexusmods.com/baldursgate3/mods/23291
-
-All my mods on mod.io: https://mod.io/g/baldursgate3/u/djglxxii
-
-On Nexus Mods: https://www.nexusmods.com/profile/djgLXXII/mods
+### Free, always
 
 Everything I make is free, and it stays free: no early access, no locked files, no paid requests. Members and non-members see the same posts. Supporting me here is a tip that gives me more time to spend on mods.
 
@@ -107,7 +99,7 @@ points to it ("My first post explains how I think about that").
 >
 > I use agentic coding tools when I build mods. Judge a mod by whether it works in your game.
 >
-> If there's something in BG3 you want changed, tell me in the comments.
+> If there's something in BG3 you want changed, or you have a cool idea for an outfit, tell me in the comments.
 
 ## Graphics (2026-12-04)
 
