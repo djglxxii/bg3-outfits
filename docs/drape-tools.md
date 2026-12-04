@@ -37,7 +37,9 @@ and "Pop Princess Marvelous Designer warmers 1.0.0.8".
 ## Marvelous Designer 2025.2 through md-mcp
 
 - Tools in the repo: `.claude/skills/bg3-outfit-blender/scripts/mdlib.py` (weld, shell, lift off an under-layer,
-  untangle; since 2026-12-03 also a bunched tube's steps, `pattern_uv` to `step_back`), `tools/import_md_drape.py`, `tools/preview_md_drape_idle.py`. Project files are outside the repo, in
+  untangle; since 2026-12-03 also a bunched tube's steps, `pattern_uv` to `step_back`; Blender only), `scripts/mdsew.py`
+  (since 2026-12-04: a drafted garment built, put on, sewn, simulated and measured through the listener; plain
+  Python), `tools/import_md_drape.py`, `tools/preview_md_drape_idle.py`. Project files are outside the repo, in
   `Documents\MarvelousDesigner-HelloOwlie\`.
 - The Claude desktop app is packaged, so md-mcp's data folder lands in the package's private copy and mutating tools
   fail; set `MD_MCP_DATA_DIR` outside AppData. Start the listener from Plugins after every MD start.
@@ -69,6 +71,20 @@ What the warmers added (MD 2025.2, 2026-12-03):
 - **Fabric presets:** `V2_Cut_Sew_Knit_LowGaugeKnit_1` at 85% width gripped the calf; the rib preset slumped like
   jersey. Presets live in `C:/Users/Public/Documents/MarvelousDesigner/New Assets/Fabric/`.
 - **The folds depend on the path,** not only on the final length: keep each step, and keep the OBJ the user picks.
+
+What the Kunoichi made top added (MD 2025.2, 2026-12-04; the method is `marvelous-designer.md` §8):
+- `CreatePatternWithPoints` with point type 0 at corners and type 2 (spline) between gives one line per edge; created
+  pieces have no 3D place until arrangement points or a simulation give one.
+- An avatar cut above the hips gets no arrangement points (a modal "must be in a T-pose or A-pose"); the full HUM_F
+  with a head gets 78.
+- Importing with "trace 2D patterns from UV map" splits edges at points of its own, differently on a piece and its
+  mirror, and makes the piece 0.7% smaller. Some pieces it refuses with a modal "Could not recognize UV borderline"
+  that holds the bridge for its 600 s timeout.
+- `pattern_api.DeletePoint`, to merge two lines, redrew the merged line 11 and 57 mm short.
+- The runtime has no `AddSeamlinePairGroupPartial`, though the docs list it: sewing joins whole lines only.
+- Render styles 0-2 colour each piece its own way and ignore the fabric's colour; style 3 is see-through.
+- HUM_F's mesh ends at the neck's base: give the avatar an outward-facing neck and a closed head, or a strap rides off
+  or is pushed inside.
 
 ## FashionCraft 0.2.5
 

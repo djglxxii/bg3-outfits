@@ -8179,7 +8179,7 @@ the cover without launching the page. Evidence: docs/patreon-page.md, docs/patre
   ellipsoid head fixed both.
 - Cost: the two panels are about 9,900 triangles at 6 mm particles, as the 1.0.0.1 shell (9,820 faces). A run of
   600 frames takes about 6 s on the CPU solver.
-- Status: open
+- Status: folded into the skill's references/marvelous-designer.md (§8: lines by position, what is held, tension in the pattern, the avatar's neck; §8 'Bring it in': welded sheet, corner crumples, frozen pieces, UVs; given= kept for a single sheet), references/skinning.md ('Layered cloth from a drape'), references/modelling.md ('Cords and bows on a garment') and docs/drape-tools.md (2026-12-04)
 - 2026-12-04, same top: the user: "it's not "pulled down" tight, so it looks all bunched up". The panels cut from the
   shell had spare length between the strap and the band, and it bunched above the band. Cutting them shorter in MD
   (`SetHeightShrinkagePercentage` and width, `panel_h=` in `tools/kunoichi_md_top.py`) pulls them taut: 4% left
@@ -8256,7 +8256,7 @@ the cover without launching the page. Evidence: docs/patreon-page.md, docs/patre
   crossings). The user: "you are building or drawing the pieces of the outfit on the model only, instead of looking at
   that piece of garment in isolation". Lesson: a stiff piece (a collar, a band) is an object with its own shape; build
   it off the body, then place it, rather than deriving it from a field round the body.
-- Status: open
+- Status: folded into the skill's references/modelling.md ('Cloth has two faces'), references/mod-patterns.md and docs/third-party-mod-study.md ('Thickness, bust and neck: five Queen's Garments dresses'); the collar as its own object superseded by references/pattern-drafting.md §4 (a collar drafted from measurements) (2026-12-04)
 
 ### 2026-12-04 · Modelling · Garments made to measure: measure, draft, sew, then put on (Kunoichi top, fourth start)
 
@@ -8367,7 +8367,7 @@ the cover without launching the page. Evidence: docs/patreon-page.md, docs/patre
     repeatable: reruns gave 0 to 7 such faces.
   - Triangles: close-up 98,914 (1.0.0.2: 111,316); 25,453 / 15,030 / 11,080 from 6 / 12 / 25 m (18,842 / 9,738 /
     7,010). About 200 triangles of the thick cloth's inside come through the outside from 6 m, in the same colour.
-- Status: open
+- Status: folded into the skill's SKILL.md (stage 2b, lesson 'A real garment first'), references/pattern-drafting.md (status, §4 moulage and the unwrap's iterations, the collar, §7 measuring the drape, §8), references/marvelous-designer.md (§5, §8: build from points, import for the place, sew by position, bring it in), references/modelling.md ('Cloth has two faces', 'Cords and bows on a garment'), references/skinning.md ('Layered cloth from a drape'), references/uv-layout.md ('A thick drape', cords, detach_folds), references/failure-modes.md (Invalid TangentModel, folded UV triangles), references/texturing.md (placeholder build) and docs/drape-tools.md; the code moved the same day: moulage into scripts/patternlib.py, the MD steps into scripts/mdsew.py (2026-12-04)
 
 
 ### 2026-12-04 · Method · No drafting layer: why garments with no example struggle (review of a pipeline proposal)
@@ -8393,3 +8393,18 @@ the cover without launching the page. Evidence: docs/patreon-page.md, docs/patre
   before; drafting and MD are only for a garment nothing existing resembles, and for tubes whose folds are the look.
   Folded the same day into SKILL.md (lesson, stage 1 route, stage 2b), `pattern-drafting.md` §1,
   `marvelous-designer.md` §1, `modelling.md` and `docs/drape-tools.md`.
+
+### 2026-12-04 · Tooling · Moulage and the MD steps moved into libraries, checked byte for byte (Kunoichi top)
+- `tools/kunoichi_md_pattern.py`'s flattening, darts, outline truing, MD outline and strain map are now
+  `patternlib.flatten`, `Dart`, `true_outline`, `dart_slits`, `md_outline`, `mirror_outline`, `strain_table`;
+  `tools/kunoichi_md_made.py`'s build, place, sew-by-position, simulate and measure are the new `scripts/mdsew.py`.
+- **`mdlib` can't be imported outside Blender** (it imports `mathutils` and `meshlib` at the top), and the MD steps run
+  under plain Python against the md-mcp socket, so they went into a module of their own rather than into `mdlib`.
+- Proof: the pattern run (`create_kunoichi_top_v3.py md=`) wrote all 14 files byte for byte as before, its numbers and
+  strain map the same; a second run of the old code first showed the run is repeatable. MD wasn't running, so the MD
+  side was compared offline: the seam pairs, the sew-by-position report on stand-in traced pieces and the drape
+  measurements matched exactly, and the MD code blocks differ only where they now take parameters.
+- Dart detection is now by the outline's topology (the slit's points occur twice, the tip once between them) rather
+  than by x and z, so a dart in another direction, or several, are found too; untested beyond the side dart.
+- Status: folded into the skill's SKILL.md (2b library row), references/pattern-drafting.md §4/§7,
+  references/marvelous-designer.md §8 and docs/drape-tools.md (2026-12-04)

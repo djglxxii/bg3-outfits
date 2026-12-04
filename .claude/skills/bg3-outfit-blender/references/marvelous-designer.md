@@ -98,6 +98,8 @@ into the library (2026-12-03).
   its faces still left 24 crossing pairs; lifting over its footprint to its own height + 2.5 mm cleared it.
 - **Weights from what it sits on:** the limb piece's weights, rigid with the shoe where the shoe is rigid
   (`skinning.md`).
+- **A garment of several sewn pieces is thickened differently** from a tube (§8, "Bring it in"): weld it into one
+  sheet and give it thickness per vertex with `meshlib.thick_sheet`, not a Solidify per piece.
 
 ## 6. Five checks a render never shows
 
@@ -126,13 +128,26 @@ Averaging the rolled warmer's curved island without aligning blurred the rib awa
 
 ## 8. A drafted garment: build, sew, drape (MD 2025.2)
 
-What the Kunoichi top (2026-12-04) and the warmers taught about putting a drafted pattern into MD. Not yet passed in
-game as a drafted garment: add each result here.
+What the Kunoichi top (2026-12-04) and the warmers taught about putting a drafted pattern into MD. The Kunoichi top
+1.0.0.3, drafted by moulage and draped this way, was seen in game on Body Type 1 with placeholder maps: "resting on the
+body rather than being ... "painted" on" (`docs/validation.md`, "Kunoichi Outfit: the top made to measure, 1.0.0.3 seen
+in game"). The steps are in `scripts/mdsew.py` (plain Python, through the md-mcp listener: `build_plan` and `BUILD`,
+`PLACE`, `sew_by_position`, `SIMULATE`, `measure_drape`); `tools/kunoichi_md_made.py` is the worked example, with only
+the top's pieces, seams and settings. Add each result here.
 - **Build the pieces from the pattern, not from a mesh.** `patternlib` writes each piece's outline in mm with its
-  edges named (`pattern-drafting.md` §4); the MD script makes each piece from those points
-  (`CreatePatternWithPoints` or md-mcp's `create_pattern`), names it, and places it at the body's arrangement points or
-  by import. Importing a flattened shell (`ImportObjectType = 2`, `bTrace2DPatternsUVMap`) still works for placing a
-  piece, but a shell flattened from a surface traced to the picture is not a draft: that was 1.0.0.2's fault.
+  edges named (`pattern-drafting.md` §4); the MD script makes each piece from those points with
+  `CreatePatternWithPoints` (`patternlib.md_outline`, `mdsew.BUILD`): type 0 at the corners and type 2 (spline) every 4 mm
+  between gives exactly one line per edge, numbered from the first point, so the seams can be named by their corners.
+  Don't build a piece by importing its pattern and tracing its UVs: the tracer splits edges at points of its own,
+  differently on a piece and its mirror (a 507 mm edge as 488 + 18.5), and a shell flattened from a surface traced to
+  the picture is not a draft: that was 1.0.0.2's fault.
+- **Putting it on: import for the place, sew by position.** A created piece has no 3D place until the avatar's
+  arrangement points or a simulation give it one, MD 2025.2 has no call that sets it, and an avatar cut above the hips
+  gets no arrangement points. So import each piece where it was drafted (`ImportObjectType = 2`,
+  `bTrace2DPatternsUVMap`): MD keeps the draft's own 2D frame (mm, same origin) but makes the piece 0.7% smaller and
+  splits edges at points of its own. Sew each drafted seam as the runs of traced lines along it, paired by where they
+  lie (0..1 along the seam); the 2-5 mm bits left at corners stay unsewn. Where the tracer split one side badly, make
+  that piece `SymmetryPatternPiece` of the other: the mirror lands in the mirrored 3D place, with the same splits.
 - **Sewing joins whole lines only** (no `AddSeamlinePairGroupPartial` in 2025.2), and an outline splits into lines only
   at corners. Put a corner wherever a seam starts or stops; a side edge that runs smoothly into the armhole is one
   line, and a 6 mm step made it two.
@@ -151,9 +166,28 @@ game as a drafted garment: add each result here.
   where the game's rest pose has them; a garment draped with the arms raised and then lowered keeps folds the
   skinning can't undo (§1).
 - **Cost:** two bodice panels at 6 mm particles came to about 9,900 triangles; a 600-frame settle takes about 6 s on
-  the CPU solver.
-- **Bring it in** with `mdlib` (§5) and the pattern's own UVs: MD's OBJ texture coordinates are each piece's pattern,
-  stored per corner, then laid out with `uvlib.lay_out(..., given=)` (2 islands, density 0.98-1.02, no flips on the
-  Kunoichi top). Sewn pieces meet at a slant and cross along the seam: lap one over the other by under a millimetre.
-  A band sewn to a panel takes the panel's weights; overlapping layers share one set of weights near each other
-  (`skinning.md`).
+  the CPU solver. The made top (satin, 5 mm particles, hem and back bands frozen as laced, her left panel over her
+  right) settled by frame 100.
+- **Look at it alone, then on the body,** and measure it as `pattern-drafting.md` §7 says. MD's render styles 0-2
+  colour each piece its own way and ignore the fabric's colour; style 3 is see-through.
+- **Bring it in: one welded sheet, thickened per vertex** (`tools/import_kunoichi_made_top.py`, `mdlib.read_obj` and
+  `mdlib.garment`, then `meshlib.thick_sheet`). Weld the drape where MD sewed it and give each vertex its piece's
+  thickness (panels 1.5 mm, bands 3 mm on the Kunoichi top), so a lip forms only on the true open edges. Each piece
+  thickened with its own lip crossed its neighbour along every seam (1,738 crossings).
+  - Push the thickness out along normals averaged over 4 rounds of neighbours: raw normals swing where the cloth
+    crumples a little against a frozen band, and the step from 1.5 to 3 mm showed as a ridge of spikes. Smoothing the
+    seam line itself (3.4 mm moves) made it worse.
+  - In a wrap, lift the outer side's pieces off the inner side's outer face (thickness + 0.5 mm, fading over 6 rings),
+    but not off a piece beside it across a shared seam: the nearest point there is sideways, not under.
+  - Tag each face with its pattern piece and its side (outer, inner, lip) as it is made (`part.src` gives each face's
+    sheet face): the UVs, the texture and the skinning all read them.
+  - MD crumples a corner where two seams meet (a side edge and a hem band): 8 faces folded back on the 1.0.0.2 drape; a
+    few rounds of smoothing within 8 mm of each fold left 1. About 9 faces still cross at each inner hem corner of the
+    made top where panel, band and hem band meet, not visible at 6 cm across.
+  - Take from the drape only the pieces it simulated: a frozen piece can come in crumpled (the 1.0.0.2 back piece, 2-4
+    mm tall from the first frame); use the piece that was frozen.
+- **UVs:** cut by piece and by side and unwrap each (`uv-layout.md`, "A thick drape"). The drape stretches its pattern
+  under 3%, so each unwrap is the pattern. A single-sheet drape can instead take MD's own pattern UVs, stored per corner
+  as a 3D attribute and laid out with `uvlib.lay_out(..., given=)` (the 1.0.0.2 drape: 2 islands, density 0.98-1.02).
+- **Weights:** a band sewn to a panel takes the panel's weights; overlapping layers share one set of weights near each
+  other (`skinning.md`, "Layered cloth from a drape").

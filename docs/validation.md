@@ -3419,3 +3419,14 @@ and the Harlequin Glove (Underwear slot), for `HUM_F`. Not on mod.io yet.
   was needed. The pak is backed up under `projects/harlequin/dist/deployment-backups/`.
 - Release art and text: `projects/harlequin/icon-brief.md`, `thumbnail-brief.md`, `publishing/modio-listing.md`.
 
+
+## Kunoichi Outfit: the top made to measure, 1.0.0.3 seen in game (2026-12-04)
+
+Built and deployed 2026-12-04: the Top and Skirt item with the made-to-measure top (drafted from Body Type 1's
+measurements, sewn and draped in Marvelous Designer, thickness added; `docs/developer-handbook.md`, "Garments made to
+measure"), its bands and collar, the side lacing and three bows, on flat placeholder maps (no texture look yet: the
+user's option 1). The installed pak matched the build (sha256), the profile showed 1.0.0.3.
+
+The user, in game: "that actually looks pretty good. It looks more natural, like the clothing is actually resting on
+the body rather than being, like I said previously, "painted" on." Body Type 1, the race not named. Not yet checked:
+the other Body Type 1 races, the texture look (to be discussed), the headband tails A/B.

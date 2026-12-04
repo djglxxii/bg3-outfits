@@ -37,6 +37,11 @@ starting choice, and record the in-game result in `docs/validation.md`.
   and back, with both hips open, simulated as its own proxy: held above y 1.00, graded to free over 25 cm, spring 25,
   no colliders of its own. A wrap that covers a thigh can use the same paint and drive, but the thigh will pass it in
   a crouch (`docs/third-party-mod-study.md`, "A loincloth that swings: Pillar"; `cloth.md` §1).
+- **Cloth has two faces.** Four of five Queen's Garments dresses give the bodice a layer behind it (an inner mesh under
+  1 mm behind, lined cups, edges turned over about 1 mm); the fifth leaves it to a two-sided shader and the texture.
+  Over the bust the cloth runs close on the upper slope and drops straight from the apex; at the neck the panels narrow
+  to a strap or end in a collar (`docs/third-party-mod-study.md`, "Thickness, bust and neck"; `modelling.md`, "Cloth
+  has two faces").
 
 ### Model
 

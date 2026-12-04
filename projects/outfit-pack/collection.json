@@ -8,7 +8,7 @@
     1,
     0,
     0,
-    22
+    24
   ],
   "bundles": [
     "dorothy",
@@ -59,9 +59,9 @@
       "sha256": "124f1d7ca2ff54fb232721ac6333b721b0667c9290e0be24bc69ec5f652c953e"
     },
     "dragon-officer": {
-      "version": "1.0.0.22",
-      "pak": "releases/dragon-officer-1.0.0.22.pak",
-      "sha256": "a9e86500151918e3ad3492ff78cd5af513b4ea0a19ba864519fc33fdf2536325"
+      "version": "1.0.0.23",
+      "pak": "releases/dragon-officer-1.0.0.23.pak",
+      "sha256": "d5f19032eeb78b5be9ca57236a5d10ec0c19cb5315aff99c0332a27cd5a95bf1"
     }
   }
 }

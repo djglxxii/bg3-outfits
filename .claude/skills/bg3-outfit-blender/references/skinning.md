@@ -351,6 +351,23 @@ every idle frame on the nearest vertex's (257 pairs), and came at most 1 mm out 
   pleat's fold under its crease with its own face (`thicken` in `tools/pop_princess_lib.py`). Cost: 12,992 triangles
   against 7,168.
 
+## Layered cloth from a drape
+
+A drafted garment brought in from Marvelous Designer (`marvelous-designer.md` §8) has layers that lie on each other: a
+wrap's two panels, bands sewn over panels, cords and bows on top. Each layer read from the skin under itself moves on
+its own and crosses the next (`tools/skin_kunoichi.py`; poses `projects/kunoichi/review/stage4-poses.json`, sheet
+`made-skin-poses-a.png`):
+- **Overlapping layers share one set of weights near each other.** Within 10 mm of the other layer [mine], each vertex
+  moves halfway to the other layer's weights there. The Kunoichi wrap's panels crossed in 939 of 1405 poses (3,580
+  pairs) on the skin's weights; with the blend, 912 pairs. The bands that overlap at the front take the same blend.
+- **A band sewn to a panel takes the panel's weights** at its nearest point, not the skin's: hem bands on the skin's
+  crossed the hems 15,165 times in 780 poses; on the panel's, none.
+- **Tails take the weights of what they lie on, a little below the knot:** the nape bow's tails hand over from the
+  knot's weights to the back's from 5 mm below it, fully by 25 mm [mine]. With the hand-over over 15-60 mm, the back
+  came 16 mm through them with the head bowed (82 pairs); after, none. Compare "Hanging spans".
+- **Render a crossing count before chasing it.** The wrap bands' crossings fell only from 686 to 593 with the blend,
+  and a render from below showed nothing: they sit between hidden layers.
+
 ## Cloth parts
 
 A cloth part is still skinned, like what it hangs from. The method for tails, panels and skirts, the colliders

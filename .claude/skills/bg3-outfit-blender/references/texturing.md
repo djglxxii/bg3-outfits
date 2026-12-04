@@ -27,6 +27,10 @@ Library: `scripts/texlib.py` (`import texlib as tl`). Worked examples:
 
 - Stage 5 approved: the UV report in `projects/<slug>/review/uv-report.json` (its per-group
   `texels_per_m` sets real-world sizes) and a group attribute on every face.
+- **A placeholder build can come first.** To judge a new garment's shape in game before its texture is agreed, give
+  each material one tone with flat normal and no AO, scans or folds, keeping the dye channels and colours (matte cloth
+  at roughness 0.80 [mine]; `tools/texture_kunoichi.py --flat`). The Kunoichi made top was judged this way (1.0.0.3).
+  Keep the previous maps aside to go back to.
 - Construction is tagged on the mesh: region tags from stage 3 (bands, roles), labelled seam lines,
   cord stations. Whatever the texture needs to know about the garment should come from the mesh, not
   from guessing in UV space.

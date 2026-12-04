@@ -22,8 +22,8 @@ Pieces (her left; her right is the mirror, under it):
 """
 import json
 
-import bmesh
 import kunoichi_md_top as kmt
+import patternlib as pl     # the moulage steps (references/pattern-drafting.md §4)
 
 MDOUT = Path(OPTS["md"])
 if not MDOUT.is_absolute():
@@ -208,168 +208,13 @@ NOTCHES["panel"] = [seam_pt(I0)]        # the panel's inner edge: sewn to the ba
 NOTCHES["hem"] = [PV[0]]                 # the hem band's top edge changes partner here: the panel's hem, then the band's end
 
 
-# --- 4. take each piece off the form flat --------------------------------------------------------------------------
+# --- 4. take each piece off the form flat (patternlib.flatten: darts, minimum-stretch unwrap, grain, trued outline) -----
 def flatten(name, V, F, cut=None, grain="z"):
-    """UVs by minimum stretch, scaled so the median edge keeps its length on the form; turned so 3D z (grain "z") or the
-    piece's length (grain "len") runs along +v. cut: (x, z_top) splits the faces along the plane x below z_top first
-    (a dart). Returns 2D points (m), the 3D points, faces, and the edge strain."""
-    bm = bmesh.new()
-    vs = [bm.verts.new(q) for q in V]
-    for f in F:
-        try:
-            bm.faces.new([vs[i] for i in f])
-        except ValueError:
-            pass
-    bmesh.ops.remove_doubles(bm, verts=bm.verts[:], dist=1e-6)
-    for what, ax, val, keep in (cut or []):
-        # a dart: the faces split along the plane (axis ax = val), the new edges where keep(point) opened
-        k_ = "xyz".index(ax)
-        no = [0, 0, 0]
-        no[k_] = 1
-        co = [0, 0, 0]
-        co[k_] = val
-        geom = [f for f in bm.faces if abs(f.calc_center_median()[k_] - val) < .02 and keep(f.calc_center_median(), .006)]
-        g = list({v for f in geom for v in f.verts}) + list({e for f in geom for e in f.edges}) + geom
-        bmesh.ops.bisect_plane(bm, geom=g, plane_co=co, plane_no=no)
-        bmesh.ops.dissolve_degenerate(bm, dist=4e-4, edges=bm.edges[:])      # the cut's slivers
-        on = [e for e in bm.edges if all(abs(v.co[k_] - val) < 1e-6 and keep(v.co, 1e-6) for v in e.verts)
-              and len(e.link_faces) == 2]
-        bmesh.ops.split_edges(bm, edges=on)
-        print(f"OUT {name}: {what} dart, {len(on)} edges cut")
-    me = bpy.data.meshes.new(name)
-    bm.to_mesh(me)
-    bm.free()
-    ob = bpy.data.objects.new(name, me)
-    bpy.context.scene.collection.objects.link(ob)
-    for o in bpy.context.selected_objects:
-        o.select_set(False)
-    bpy.context.view_layer.objects.active = ob
-    ob.select_set(True)
-    me.uv_layers.new(name="pattern")
-    bpy.ops.object.mode_set(mode="EDIT")
-    bpy.ops.mesh.select_all(action="SELECT")
-    bpy.ops.uv.unwrap(method="MINIMUM_STRETCH", margin=0.0, iterations=int(OPTS.get("iters", 400)), fill_holes=False)
-    bpy.ops.object.mode_set(mode="OBJECT")
-    P = np.array([v.co[:] for v in me.vertices])
-    UV = np.zeros((len(P), 2))
-    for lp in me.loops:
-        UV[lp.vertex_index] = me.uv_layers["pattern"].data[lp.index].uv
-    E = [tuple(e.vertices) for e in me.edges]
-    d3 = np.array([np.linalg.norm(P[a] - P[b]) for a, b in E])
-    d2 = np.array([np.linalg.norm(UV[a] - UV[b]) for a, b in E])
-    UV *= float(np.median(d3 / np.maximum(d2, 1e-12)))
-    if grain == "z":
-        gz = np.linalg.lstsq(np.c_[UV, np.ones(len(UV))], P[:, 2], rcond=None)[0][:2]
-        ang = math.atan2(gz[0], gz[1])
-    else:
-        c0 = UV - UV.mean(0)
-        w_, vv = np.linalg.eigh(c0.T @ c0)
-        ax = vv[:, -1]
-        ang = math.atan2(ax[0], ax[1]) - math.pi / 2
-    R = np.array([[math.cos(ang), -math.sin(ang)], [math.sin(ang), math.cos(ang)]])
-    UV = UV @ R.T
-    gx = np.linalg.lstsq(np.c_[UV, np.ones(len(UV))], P[:, 0], rcond=None)[0][:2]
-    if grain == "z" and gx[0] < 0:
-        UV[:, 0] *= -1
-    UV -= UV.min(0)
-    F2 = [list(p.vertices) for p in me.polygons]
-    UV = true_outline(name, UV, P, F2)
-    d2 = np.array([np.linalg.norm(UV[a] - UV[b]) for a, b in E])
-    strain = d2 / np.maximum(d3, 1e-12) - 1
-    bpy.data.objects.remove(ob)
-    bpy.data.meshes.remove(me)
-    print(f"OUT {name}: {100 * UV[:, 0].max():.1f} x {100 * UV[:, 1].max():.1f} cm flat; edge length off the form "
-          f"p5 {100 * np.percentile(strain, 5):+.1f}% p95 {100 * np.percentile(strain, 95):+.1f}% "
-          f"worst {100 * strain[np.argmax(np.abs(strain))]:+.1f}%", flush=True)
-    return UV, P, F2, strain
-
-
-def true_outline(name, UV, P, F2, notch=.0008, rounds=40):
-    """The pattern's outline trued: corners kept where the piece has them (CORNERS, both sides of a dart: its mouth and
-    tip), every other point of the outline smoothed (Taubin, so curves keep their size), so Marvelous Designer's
-    tracer breaks lines only at corners (MD 2025.2 sews whole lines only). A NOTCH point is pushed `notch` into the
-    piece: a deliberate line break on a straight edge where the seam changes partner."""
     key = name.lower().replace("nodart", "")
-    loop = boundary(F2, len(P))
-    n = len(loop)
-    fixed = set()
-    for c in CORNERS.get(key, []):
-        c = np.array(c[:])
-        d = np.linalg.norm(P[loop] - c, axis=1)
-        fixed |= {k for k in range(n) if d[k] < d.min() + 1e-4}
-    cut = [k for k in range(n) if sum(np.linalg.norm(P[loop[k]] - P[loop[j]]) < 1e-7 for j in range(n)) > 1]
-    if cut:                                           # a dart: its mouth (two copies) and its tip (where the slit closes)
-        xs = [P[loop[k]][0] for k in cut]
-        fixed |= {k for k in cut if abs(P[loop[k]][0] - max(xs)) < 1e-6}
-        tip_x = min(xs)
-        fixed |= {k for k in range(n) if abs(P[loop[k]][2] - P[loop[cut[0]]][2]) < 1e-6 and P[loop[k]][0] <= tip_x + 1e-6}
-    U = UV.copy()
-    for _ in range(rounds):
-        for lam in (.5, -.53):
-            Q = U.copy()
-            for k in range(n):
-                if k in fixed:
-                    continue
-                a, b, c = loop[k - 1], loop[k], loop[(k + 1) % n]
-                Q[b] = U[b] + lam * ((U[a] + U[c]) / 2 - U[b])
-            U = Q
-    Dp = U - UV                                       # at most 1 mm along the outline, eased into the piece behind it
-    ln = np.linalg.norm(Dp, axis=1, keepdims=True)
-    Dp = Dp * np.minimum(1.0, .001 / np.maximum(ln, 1e-12))
-    onb = np.zeros(len(UV), bool)
-    onb[loop] = True
-    nb = [[] for _ in range(len(UV))]
-    for f in F2:
-        for i_, j_ in zip(f, f[1:] + f[:1]):
-            nb[i_].append(j_)
-            nb[j_].append(i_)
-    for _ in range(60):
-        Dn = Dp.copy()
-        for v in range(len(UV)):
-            if not onb[v] and nb[v]:
-                Dn[v] = Dp[nb[v]].mean(0)
-        Dp = Dn
-    U = UV + Dp
-    mv = np.linalg.norm(U - UV, axis=1)
-    moved = float(mv.max())
-    for k in np.argsort(-mv)[:6]:
-        if mv[k] > .0008:
-            q = P[k]
-            print(f"   moved {1000 * mv[k]:.2f} mm at x {100 * q[0]:.1f} y {100 * q[1]:.1f} pack {100 * (q[2] + kl.SOLE):.1f}")
-    for c in NOTCHES.get(key, []):
-        c = np.array(c[:])
-        k = int(np.argmin(np.linalg.norm(P[loop] - c, axis=1)))
-        a, b, cc = loop[k - 1], loop[k], loop[(k + 1) % n]
-        t = U[cc] - U[a]
-        nrm = np.array([-t[1], t[0]]) / max(np.linalg.norm(t), 1e-12)
-        inside = U.mean(0) - U[b]
-        U[b] = U[b] + nrm * notch * (1 if nrm @ inside > 0 else -1)
-    print(f"OUT {name}: outline trued, {len(fixed)} corners kept, points moved up to {1000 * moved:.2f} mm"
-          + (f", {len(NOTCHES.get(key, []))} notch" if NOTCHES.get(key) else ""))
-    return U
-
-
-def boundary(F, n):
-    cnt = {}
-    for f in F:
-        for a, b in zip(f, f[1:] + f[:1]):
-            k = (min(a, b), max(a, b))
-            cnt[k] = cnt.get(k, 0) + 1
-    nb = {}
-    for (a, b), c in cnt.items():
-        if c == 1:
-            nb.setdefault(a, []).append(b)
-            nb.setdefault(b, []).append(a)
-    start = next(iter(nb))
-    loop, prev = [start], None
-    while True:
-        cur = loop[-1]
-        nxt = [q for q in nb[cur] if q != prev]
-        if not nxt or nxt[0] == start:
-            break
-        prev = cur
-        loop.append(nxt[0])
-    return loop
+    return pl.flatten(name, V, F, darts=[pl.Dart(*d) for d in (cut or [])], grain=grain,
+                      iterations=int(OPTS.get("iters", 400)), corners=CORNERS.get(key, []),
+                      notches=NOTCHES.get(key, []), height_offset=kl.SOLE,
+                      log=lambda s: print(s, flush=True))
 
 
 dart_top = APEX_PT.z - DART_STOP
@@ -397,64 +242,18 @@ M["collar height at the back (cm)"] = 100 * (BGRID[0][-1] - BGRID[0][0]).length
 M["hem band length (cm)"] = 100 * length([HMV[i * 7] for i in range(160)])
 M["back band length (cm)"] = 100 * length([BKV[i * 7] for i in range(240)])
 
-def outline(key, UV, P, F2, step=.004):
-    """The piece's outline for MD's CreatePatternWithPoints: [x mm, y mm, type] from a corner, round the piece; type 0
-    at the corners (named), 2 (spline) between them every `step`. Corners: CORNERS, the notches, the dart's mouth
-    (dart_lo / dart_hi, by the side edge each copy runs on) and its tip."""
-    loop = boundary(F2, len(P))
-    n = len(loop)
-    named = {}
-    for nm, c in zip(CNAMES.get(key, []), CORNERS.get(key, [])):
-        d = np.linalg.norm(P[loop] - np.array(c[:]), axis=1)
-        named[int(np.argmin(d))] = nm
-    for c in NOTCHES.get(key, []):
-        named[int(np.argmin(np.linalg.norm(P[loop] - np.array(c[:]), axis=1)))] = "notch"
-    dup = [k for k in range(n) if sum(np.linalg.norm(P[loop[k]] - P[loop[j]]) < 1e-7 for j in range(n)) > 1]
-    if dup:
-        z0 = P[loop[dup[0]]][2]
-        slit = [k for k in range(n) if abs(P[loop[k]][2] - z0) < 1e-6]
-        xs = [P[loop[k]][0] for k in slit]
-        for k in slit:
-            if abs(P[loop[k]][0] - max(xs)) < 1e-6:
-                nbz = [P[loop[(k + s_) % n]][2] for s_ in (-1, 1)]
-                far = max(nbz, key=lambda z: abs(z - z0))
-                named[k] = "dart_lo" if far < z0 else "dart_hi"
-            elif abs(P[loop[k]][0] - min(xs)) < 1e-6:
-                named[k] = "dart_tip"
-    ks = sorted(named)
-    k0 = ks[0]
-    order = [(k0 + j) % n for j in range(n)]
-    pts, names, last = [], [], None
-    for k in order:
-        q = UV[loop[k]]
-        if k in named:
-            pts.append([1000 * q[0], 1000 * q[1], 0])
-            names.append(named[k])
-            last = q
-        elif np.linalg.norm(q - last) >= step:
-            nxt = min(((kk - k) % n for kk in ks if (kk - k) % n > 0), default=n)
-            if nxt * 0 + np.linalg.norm(UV[loop[(k + nxt) % n]] - q) >= step * .6:
-                pts.append([1000 * q[0], 1000 * q[1], 2])
-                last = q
-    area = sum(a[0] * b[1] - b[0] * a[1] for a, b in zip(pts, pts[1:] + pts[:1])) / 2
-    return dict(points=pts, corners=names, ccw=bool(area > 0))
-
-
-def mirrored(o):
-    """Her right side's piece: x flipped, the points reversed so the outline runs the same way round."""
-    mx = max(q[0] for q in o["points"])
-    pts = [[mx - q[0], q[1], q[2]] for q in o["points"]]
-    first = pts[0]
-    rest = pts[1:][::-1]
-    cn = o["corners"]
-    return dict(points=[first] + rest, corners=[cn[0]] + cn[1:][::-1], ccw=o["ccw"])
+def outline(key, UV, P, F2):
+    """The piece's outline for MD's CreatePatternWithPoints (patternlib.md_outline): the named corners, the notches,
+    the dart's mouth (dart_lo / dart_hi, by the side edge each copy runs on) and its tip."""
+    return pl.md_outline(UV, P, F2, corners=list(zip(CNAMES.get(key, []), CORNERS.get(key, []))),
+                         notches=NOTCHES.get(key, []))
 
 
 OUTL = {}
 for _key, (_uv, _p, _f, _st) in PIECES.items():
     _o = outline(_key, _uv, _p, _f)
     OUTL[f"{_key}_l"] = _o
-    OUTL[f"{_key}_r"] = mirrored(_o)
+    OUTL[f"{_key}_r"] = pl.mirror_outline(_o)
     print(f"OUT outline {_key}: {len(_o['points'])} points, corners " + " > ".join(_o["corners"]))
 (MDOUT / "outlines.json").write_text(json.dumps(OUTL))
 
@@ -467,7 +266,7 @@ for name, (UV, P, F2, strain) in PIECES.items():
     UVm = UV.copy()
     UVm[:, 0] = UVm[:, 0].max() - UVm[:, 0]
     kmt.write_obj(MDOUT / f"{name}_r.obj", Pm, [f[::-1] for f in F2], UVm, name.capitalize() + "R")
-    loop = boundary(F2, len(P))
+    loop = pl.boundary_loop(F2)
     sheet[name] = dict(outline=UV[loop].tolist(), size_cm=[100 * float(UV[:, 0].max()), 100 * float(UV[:, 1].max())],
                        strain_p95=float(np.percentile(np.abs(strain), 95)))
 for _n, (_uv, _p, _f, _st) in PIECES.items():
@@ -479,22 +278,11 @@ print("OUT wrote", MDOUT, flush=True)
 
 
 def strain_map(name):
-    """Edge strain by region (3D height, x), to see where the flat piece fights the form."""
+    """Edge strain by region (pack height, x), to see where the flat piece fights the form."""
     UV, P, F2, _ = PIECES[name]
-    E = {(min(a, b), max(a, b)) for f in F2 for a, b in zip(f, f[1:] + f[:1])}
-    rows = {}
-    for a, b in E:
-        d3 = np.linalg.norm(P[a] - P[b])
-        s = np.linalg.norm(UV[a] - UV[b]) / max(d3, 1e-12) - 1
-        mid = (P[a] + P[b]) / 2
-        key = (int((mid[2] + kl.SOLE) * 100 // 2 * 2), int(mid[0] * 100 // 3 * 3))
-        rows.setdefault(key, []).append(s)
-    zs = sorted({k[0] for k in rows}, reverse=True)
-    xs = sorted({k[1] for k in rows})
     print(f"MAP {name}: median edge strain % by pack z (rows, 2 cm) and x (columns, 3 cm)")
-    print("MAP  z|x  " +" ".join(f"{x:>5d}" for x in xs))
-    for z in zs:
-        print(f"MAP {z:5d} " + " ".join(f"{100 * np.median(rows[(z, x)]):+5.0f}" if (z, x) in rows else "    ." for x in xs))
+    for line in pl.strain_table(UV, P, F2, height_offset=kl.SOLE):
+        print("MAP " + line)
 
 
 if OPTS.get("map"):

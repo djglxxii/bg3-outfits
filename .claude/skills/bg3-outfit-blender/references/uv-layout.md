@@ -227,6 +227,21 @@ below say what each does.
 - **The badge's patch takes what the atlas has room for.** Moved to free room after the pack, 10 and 9 texels a mm
   found no free rectangle in a 50%-full atlas; 8 did and reads (`--badge-texels`). If the badge sits where a long
   strap is cut for packing, move the cuts so it lies inside one length.
+- **A thick drape** (a drafted garment thickened with `meshlib.thick_sheet`, `marvelous-designer.md` §8): cut between
+  pattern pieces and between the outer and inner faces, by the face tags written at the import (piece, and side: outer,
+  inner, lip). A lip stays on its outer face as a fringe; cut off into its own cells it made 98 islands. The drape
+  stretches its pattern under 3%, so an unwrap of each piece is the pattern and the checker shows even squares
+  (`tools/uv_kunoichi.py`, sheet `projects/kunoichi/review/made-uv-a.png`). Put the inner faces in their own group at a
+  lower density (0.5 there [mine]). The thickness costs texels: the Kunoichi clothes atlas covered 15% more weighted
+  area, and the main cloth fell from 4,199 to 3,627 texels/m at 4096.
+- **Cords that turn tighter than their radius fold in UV** (where they run into an eyelet, under a knot). Cut long cords
+  into short cells (4 cm there) before the unwrap: 6,205 of 8,544 faces were re-unwrapped as whole strands, 2,296 in
+  cells. Rounding the joins didn't help (the tightest bends are at the ends) and cost 4,200 triangles. What overlap
+  remains is accepted on plain dyed cord.
+- **A face still folded after `unflip`** gets `uvlib.detach_folds` as the last step: its own small regular polygon at
+  the same spot, wound as its island is, so either diagonal agrees after triangulation. Giving it its own 3D shape
+  instead still folded a bent quad. Plain parts only (no print or lettering on it). Blender's pack isn't repeatable:
+  reruns gave 0 to 7 such faces, so run it after every pack.
 
 ## Gate
 

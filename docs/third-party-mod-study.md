@@ -588,3 +588,25 @@ Differences, none tested here:
    `ARM_Camp_Body`.
 5. BM is written as BC3 sRGB. That is larger than the mods' BC1, but it keeps
    colour under clear alpha.
+
+## Thickness, bust and neck: five Queen's Garments dresses
+
+Studied on 2026-12-04 for the Kunoichi top, from Skirbie's "Queen's Garments" (`EQLngerie`), extracted to the ignored
+`reference/game/mods/eqlngerie` (glTF in `reference/game/mods-gltf/eqlngerie`, review sheets in its `review/`): Crimson
+Wings (`HUM_F_Crimson_Wings_Body_Queen_02`), Crimson Monarch (`HUM_F_Modokawa_Dress_v6_Princess`), Eternal
+(`HUM_F_Queen_Dress_BaseBody`), Secret Therapy (`HUM_F_Secret_Therapy_Body_Base`) and Tactical
+(`HUM_F_Queen_Lingerie_Femme_22`, which ships its own body).
+
+- **Thickness** [measured from the bust to the neck, z 1.30-1.60: the share of vertices with a back-facing vertex
+  behind them]: Eternal 96% (an `Inner` mesh under 1 mm behind `Outer`), Crimson Monarch 69% (half of it under 1 mm),
+  Tactical 58% (1-4 mm), Crimson Wings 35% (lined cups, median 3.0 mm; its straps are one sheet whose edges turn over
+  about 1 mm), Secret Therapy 13% (its shader's two sides and its texture carry it); the Kunoichi 1.0.0.2 top 0%. Count
+  over the region, not the whole mesh: skirts and edges inflate it (a first whole-mesh count gave 74%, 86%, 44%).
+- **Bound edges are drawn too:** Crimson Wings' colour map runs a light rim along every edge, read as a rounded lip.
+- **Bust** [slice at x 75 mm]: on the base-body dresses (Eternal, Secret Therapy, Tactical) the cloth lies 3-7 mm off
+  the upper slope, passes over the apex and drops straight from it to the band under the bust; nothing tucks back
+  under the breast. Crimson Wings and Crimson Monarch are cut for a larger bust (30-35 mm off the vanilla apex): read
+  them for structure only.
+- **Neck:** none takes a wide panel round the back of the neck. The panels narrow to a thin strap or cord (Eternal,
+  Crimson Wings) or end in a separate collar that covers the join (Tactical's crossing straps into a high collar,
+  Crimson Monarch's choker with rings, Secret Therapy's collar with a ribbon tie at the back).

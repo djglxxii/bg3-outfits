@@ -11,8 +11,10 @@ example, pieces were built as surfaces on the body, and every fix was a patch: t
 (handbook 2026-12-04, from "A halter wrap top sewn and draped" to "Garments made to measure"). A drafted block is an
 example for any garment. Library: `scripts/patternlib.py`. Sewing and draping: `marvelous-designer.md` §8.
 
-Status: new on 2026-12-04, first used on the Kunoichi top. Nothing drafted this way has been seen in game yet. Add
-each result here, with its evidence.
+Status: new on 2026-12-04. The Kunoichi top (1.0.0.3), drafted by moulage (§4), sewn and draped in MD, was seen in game
+on Body Type 1 with placeholder maps. The user: "It looks more natural, like the clothing is actually resting on the
+body rather than being ... "painted" on" (`docs/validation.md`, "Kunoichi Outfit: the top made to measure, 1.0.0.3 seen
+in game"). Not yet seen on other races or textured. Add each result here, with its evidence.
 
 ## 1. What goes through this stage
 
@@ -56,10 +58,29 @@ measurements.json`: each girth and length in mm, and where each height came from
 Each panel is a `patternlib.Piece`: its outline in mm, counter-clockwise, with each edge named by the points it runs
 between and a corner at every edge's ends (MD sews whole lines only, and splits an outline only at corners). Seams are
 `patternlib.Seam`s between named edges.
-- **Start from a block.** `band` (waistband, binding, collar stand) and `skirt_panel` (straight to flared) exist. Add a
-  block the first time a garment needs it (a bodice front and back, a halter or wrap panel, a set-in sleeve, a
-  trouser leg), with the numbers it takes and where its shape came from, and move it into `patternlib` the second time
-  it is used (SKILL.md, "Starting a new outfit").
+- **Two ways to draft a panel.** A tailor drafts flat from a block, or drapes on a dress form (moulage) and takes the
+  piece off flat. Both start from the body's measurements; neither builds the garment as a surface on the body.
+  - **From a block,** for a standard shape: `band` (waistband, binding, collar stand) and `skirt_panel` (straight to
+    flared) exist. Add a block the first time a garment needs it (a bodice front and back, a set-in sleeve, a trouser
+    leg), with the numbers it takes and where its shape came from, and move it into `patternlib` the second time it is
+    used (SKILL.md, "Starting a new outfit").
+  - **By moulage,** for a fitted shape no block covers (a wrap or halter panel over the bust). The dress form is the
+    body's sections at each height with the hollows bridged (the cleavage), plus the ease (2-4 mm on the Kunoichi top
+    [mine]). Draw each seam line on the form, cut the form's surface along them, and flatten the piece. Add a dart
+    where the cloth can't lie flat, ending short of the apex (1.5 cm there [mine; tailors stop 1.5-2.5 cm short]), until
+    every edge is within about ±2% of its length on the form. The Kunoichi wrap panel flat with no dart was -9.6 to
+    +9.8% off the form (p5-p95: the bust's excess, which bunched); one side dart brought it to -1.7 to +1.8%, -2.9 to
+    +2.7% after the outline was trued; an under-bust dart added nothing. Then true the outline: keep the corners the
+    seams need, smooth the rest. `patternlib.flatten` does all of it (its `Dart`s, the unwrap, the grain,
+    `true_outline`); `md_outline` and `mirror_outline` write the pieces for MD, and `strain_table` shows where a piece
+    fights the form. The worked example is `tools/kunoichi_md_pattern.py`: it keeps only the top's own pieces on the
+    form (`panel_on_form`, `band_on_form`) and their corners (sheet `projects/kunoichi/review/made-pattern-sheet.png`).
+  - **Flatten with Blender's minimum-stretch unwrap at `iterations=400`.** It stops at 10 by default: the same panel
+    then read ±6.5% with blobs that looked like a fault of the dart.
+- **A collar drafted from measurements leans in.** The Kunoichi half collar (nape to the neckline) came out 14.4 cm on
+  its lower edge, 13.0 on its upper, 2.7 cm high. Laid on a field round the neck, the same collar flared like a funnel:
+  the flare came from the field, not from the necks (the largest of the 31 heads' necks and the median agree within
+  1 cm up to 157.7 cm).
 - **Where block shapes come from:** a pattern-drafting text's standard method; an example garment's mesh, flattened
   (the shape and the seam lines, not the size); or GarmentCode (`github.com/maria-korosteleva/GarmentCode`, MIT
   licence, 2026-12-04). GarmentCode is a programmable, parametric pattern library; which pieces it has, how it takes a
@@ -87,10 +108,22 @@ at it in MD), then on the body.
 
 A change goes into the pattern's numbers (a neckline's depth, a panel's ease, a length, a dart), then sew and drape
 again. Moving the drape's vertices is for the last small touch only, never the fix. Each review says how far the
-adjusting moved the garment from the pattern: which numbers changed, by how much, and why.
+adjusting moved the garment from the pattern: which numbers changed, by how much, and why. Measure the drape itself the
+same way each time:
+- how far each piece moved from where it was drafted (median and worst, and where the worst is);
+- its stretch against the pattern (p5-p95);
+- its clearance off the body, and anything inside the skin;
+- the heights that matter (a collar's top, a hem) against the draft.
+
+The Kunoichi top's drape a, for scale: panels moved a median 4 mm, at most 12-14 mm; stretch -2.3 to +2.7%; nothing
+inside the skin; the collar 4.5 mm off the neck behind and its top at 160.4 cm (drafted 160.1). The largest move, 28 mm,
+was the under band at the cleavage, pushed in under the other panel (`mdsew.measure_drape`, run by
+`tools/kunoichi_md_made.py measure`; sheet `projects/kunoichi/review/made-on-body-a.png`).
 
 ## 8. Into the game
 
-The drape goes on as any piece does: `mdlib` (thickness: outer and inner layer and closed edges; the pattern's own
-UVs; clearance; crossings), then stages 4-7. Keep the pattern JSON and the sheet in the project; the drape OBJ and the
+The drape goes on as any piece does: thickness, clearance and crossings (`marvelous-designer.md` §5 and §8), then
+stages 4-7. A garment of several sewn pieces is welded into one sheet and thickened per vertex (`meshlib.thick_sheet`),
+and its UVs are cut by piece and by side (`uv-layout.md`, "A thick drape"). Its skinning, cords and export faults are in
+`skinning.md`, `modelling.md` and `failure-modes.md` as for any piece. Keep the pattern JSON and the sheet in the project; the drape OBJ and the
 MD project stay under `reference/game/<outfit>/md*/`.

@@ -246,7 +246,8 @@ Choose the route by what makes the garment's look (`marvelous-designer.md` §1):
 - **A cloth garment with real reference clothing** (Larian's or a well-made mod's garment of a similar shape): cut it
   from that mesh (next section). Marvelous Designer is not required.
 - **A cloth garment with no real reference clothing** (tops, dresses, skirts, jackets, a collar sewn to a neckline): draft
-  it (stage 2b, `pattern-drafting.md`), then sew and drape it in Marvelous Designer in the game's rest pose. The Hello
+  it (stage 2b, `pattern-drafting.md`), then sew and drape it in Marvelous Designer in the game's rest pose. The
+  Kunoichi top, drafted by moulage, read in game as "resting on the body" (1.0.0.3). The Hello
   Owlie jacket, traced rather than drafted and draped in A pose but skinned arms-down, was "a complete total mess" in
   game (1.0.0.7); the user, 2026-12-04, put that down to not using MD properly (`marvelous-designer.md` §1).
 - **Blender's own cloth** settles tails and stacked hems resting on a shoe (`trousers.md`), but didn't bunch a knit
@@ -634,7 +635,24 @@ round each corner and an 8-sided prong take 560 [measured].
 sample the surface densely, put each station on the highest surface under it plus clearance, then settle
 segments that still cut something. Lay cords in the order they cross (lower strands first) and test each against
 everything laid before it. A shoe's laces run one strand from eyelet to eyelet, narrowing to rounded tips
-(`add_lace` in `create_y2k_sneakers.py`): blunt ends on the eyestay read as stumps. Chains and ropes, and which
+(`add_lace` in `create_y2k_sneakers.py`): blunt ends on the eyestay read as stumps.
+
+**Cords and bows on a garment** (side lacing, a back bow, a halter's nape bow: `tools/create_kunoichi_top_cords.py`,
+sheet `projects/kunoichi/review/made-cords-a.png`):
+- **Find the garment's surface from inside out.** From the section's centre, find where the ray leaves the body's skin,
+  then take the farthest garment hit within a few cm beyond it (3 cm there). A ray cast from outside inward hits
+  whatever is nearer, an arm in A pose, and the lacing shot sideways (cords 10.2 mm in the skin).
+- **Lay a bow's loops over everything under the whole loop:** the outermost surface within a band of heights round each
+  point (-1.6/+0.6 cm there [mine]), pushed out along the horizontal ray. Pushed out along each point's own face
+  normal, the loops zigzagged over a band's lip; contacts between the cords and the bands fell from 178 to 53.
+- **Tails hang** (`hang()` there): going down, each point stays at least as far out as the one above it. A tail laid
+  on the surface ran into a band's lower lip where it dropped off the band.
+- **A loop pulled tighter than the cord collapses inside its knot,** and the collapsed point has no tangent, which
+  Divine refuses (`failure-modes.md`, "Invalid TangentModel"). Drop the loop faces wholly inside the knot
+  (`kunoichi_lib.inside_dropped`, `bow(open_in_knot=True)` in `tools/kunoichi_lib.py`).
+- **A drape isn't symmetric.** Lay each side's cords on its own panel; cords mirrored from her left ended 2.7-4.8 mm
+  off her right panel. Hold eyelets level with their height: picked as "most forward on a ring round the edge point",
+  one side slid 1.1 cm down. Chains and ropes, and which
 way to split a twisted tube's quads: `accessories.md` §4.
 
 **Bows and ribbons.** Lay the ribbon's width along the loop's sides so it reads as a flat band; stack
@@ -657,6 +675,18 @@ in game (1.0.0.25); closed, 7 mm across their middle and 3 at their edges [mine]
   attribute down its back, the tip included; `uv-layout.md`).
 - The cost: thick ends touch what is under them more in bending poses (7.5 mm into the fur in the corpse pose). Look in
   game.
+
+**Cloth has two faces.** Every cloth piece is an outer and an inner layer with closed, rounded edges, never one sheet:
+a single sheet reads as "thin plastic" in game whatever the shader (the Kunoichi 1.0.0.2 top). Well-made mods do it
+with an inner mesh under 1 mm behind, lined cups or edges turned over about 1 mm, and draw the bound edge as a light
+rim in the colour map (`docs/third-party-mod-study.md`, "Thickness, bust and neck"). `meshlib.thick_sheet(part,
+thick)` gives a sheet its inner face and a rounded lip on its open edges; `thick` may be one value per vertex (cloth
+1.5 mm, bands 3 mm on the Kunoichi top [mine]), and `part.src` records each face's sheet face so a script can tag
+outer, inner and lip. A drape from Marvelous Designer is welded first (`marvelous-designer.md` §8). The thickness costs
+texels: the inner faces take about 15% more atlas area (`uv-layout.md`, "A thick drape").
+- Over the bust, cloth lies close on the upper slope (3-7 mm), passes over the apex and drops straight from it to the
+  band under it; it doesn't tuck back under the breast. At the neck, panels narrow to a strap or end in a collar;
+  none of the five studied dresses takes a wide panel round the back of the neck.
 
 **A thin part that shows in front of a bulkier one: move the thin part out.** A shoe's tongue had to stand in
 front of a leg warmer's bottom. Squeezing the warmer behind the tongue read as a pinch in five trials,

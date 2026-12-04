@@ -12,43 +12,26 @@
 
 MD (2025.2) must be open with the md-mcp listener on (port 7421); the pieces imported in this order:
 0 panel_l, 1 panel_r, 2 band_r, 3 band_l, 4 hem_l, 5 hem_r, 6 back_l (`import` below).
+
+build, place and measure are the general steps in .claude/skills/bg3-outfit-blender/scripts/mdsew.py
+(references/marvelous-designer.md §8); this script keeps the top's own pieces, names, seams and settings. import,
+lines and sew are the earlier route (pieces traced from their UVs, seams found in 3D), which the method advises against.
 """
 import json
-import socket
 import sys
-import uuid
 from pathlib import Path
 
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / ".claude/skills/bg3-outfit-blender/scripts"))
+import mdsew  # noqa: E402
+from mdsew import md  # noqa: E402
 D = ROOT / "reference/game/kunoichi/md-made"
 ORDER = ["panel_l", "panel_r", "band_r", "band_l", "hem_l", "hem_r", "back_l"]
 
 
-def md(code, timeout=600):
-    s = socket.create_connection(("127.0.0.1", 7421), timeout=timeout)
-    s.sendall((json.dumps({"id": uuid.uuid4().hex, "method": "execute_python", "params": {"code": code}}) + "\n").encode())
-    buf = b""
-    while not buf.endswith(b"\n"):
-        c = s.recv(1 << 20)
-        if not c:
-            break
-        buf += c
-    r = json.loads(buf)
-    return r.get("result", r)
-
-
-LINES = """
-import pattern_api, json
-out = []
-for p in range(pattern_api.GetPatternCount()):
-    d = json.loads(pattern_api.GetPatternInputInformation(p))["Pattern InputInformation"][0]
-    pts = [(q["Point positionX"], q["Point positionY"]) for q in d["PointList"][1:]]
-    lens = [q["Line length"] for q in d["LineList"][1:]]
-    out.append(dict(pts=pts, lens=lens))
-result = out
-"""
+LINES = mdsew.READ_LINES
 
 
 IMPORT = """
@@ -194,42 +177,10 @@ def seam_spec():
     return S
 
 
-def line_of(corners, c1, c2):
-    n = len(corners)
-    for i in range(n):
-        if corners[i] == c1 and corners[(i + 1) % n] == c2:
-            return i, True
-        if corners[i] == c2 and corners[(i + 1) % n] == c1:
-            return i, False
-    raise KeyError((c1, c2, corners))
-
-
-BUILD = """
-import pattern_api, json
-while pattern_api.GetPatternCount() > 0:
-    pattern_api.DeletePatternPiece(pattern_api.GetPatternCount() - 1)
-out = []
-for name, label, pts, pos in PIECES:
-    i = pattern_api.CreatePatternWithPoints([tuple(p) for p in pts])
-    i = pattern_api.GetPatternCount() - 1
-    pattern_api.SetPatternPieceName(i, label)
-    pattern_api.SetPatternPiecePos(i, pos[0], pos[1])
-    d = json.loads(pattern_api.GetPatternInputInformation(i))["Pattern InputInformation"][0]
-    out.append([round(q["Line length"], 1) for q in d["LineList"][1:]])
-sewn = [pattern_api.AddSeamlinePairGroup(a, la, b, lb, True, same) for a, la, b, lb, same in PAIRS]
-result = dict(lines=out, sewn=sewn, groups=pattern_api.GetSeamlinePairGroupCount())
-"""
-
-
 def build():
     O = json.loads((D / "outlines.json").read_text())
-    pieces = [(n, NAMES[n], [[round(x, 3), round(y, 3), t] for x, y, t in O[n]["points"]], LAYOUT[n]) for n in BUILD_ORDER]
-    pairs = []
-    for a, a1, a2, b, b1, b2 in seam_spec():
-        la, fa = line_of(O[a]["corners"], a1, a2)
-        lb, fb = line_of(O[b]["corners"], b1, b2)
-        pairs.append((BUILD_ORDER.index(a), la, BUILD_ORDER.index(b), lb, fa == fb))
-    r = md(f"PIECES = {pieces!r}; PAIRS = {pairs!r}" + chr(10) + BUILD)
+    pieces, pairs = mdsew.build_plan(O, BUILD_ORDER, NAMES, LAYOUT, seam_spec())
+    r = md(mdsew.md_vars(PIECES=pieces, PAIRS=pairs) + mdsew.BUILD)
     if r.get("error"):
         raise SystemExit(r["error"])
     res = r["result"]
@@ -249,153 +200,11 @@ def build():
 AVATAR = ROOT / "reference/game/kunoichi/md-top/avatar.obj"       # the body above the hips, the necks' field, a head
 FABRIC = "C:/Users/Public/Documents/MarvelousDesigner/New Assets/Fabric/V2_Woven_Satin_1.zfab"
 
-PLACE = """
-import pattern_api, import_api, ApiTypes, utility_api, json
-log = {}
-o = ApiTypes.ImportZPRJOption(); o.bAppend = False                 # a clean scene: the drafted pieces, no body
-log["reload"] = import_api.ImportZprj(D + "/kunoichi-top-made-to-measure.zprj", o)
-while pattern_api.GetPatternCount() > 0:
-    pattern_api.DeletePatternPiece(pattern_api.GetPatternCount() - 1)
-o = ApiTypes.ImportExportOption()
-o.ImportObjectType = 0; o.scale = 1000.0; o.axisX = 0; o.axisY = 1; o.axisZ = 2; o.bAddArrangementPoints = False; o.bAdd = True
-log["avatar"] = import_api.ImportOBJ(AVATAR, o)
-for n in ORDER:
-    o = ApiTypes.ImportExportOption()
-    o.ImportObjectType = 2; o.scale = 1000.0; o.axisX = 0; o.axisY = 1; o.axisZ = 2; o.bTrace2DPatternsUVMap = True; o.bAdd = True
-    import_api.ImportOBJ(D + "/" + n + ".obj", o)
 # the tracer split the right panel's inner edge 18.5 mm above the hem (the left one's splits sit at the corners): the right
 # panel is MD's mirror copy of the left, which lands where the right panel was drafted (same 3D bounds, mirrored);
 # and the left band's seam came out 494 mm (the right band's 501, as drafted): the left band is the right one's mirror
-names_now = list(ORDER)
-for gone, src in (("panel_r", "panel_l"), ("band_l", "band_r")):
-    pattern_api.DeletePatternPiece(names_now.index(gone)); names_now.remove(gone)
-for gone, src in (("panel_r", "panel_l"), ("band_l", "band_r")):
-    pattern_api.SymmetryPatternPiece(names_now.index(src), False); names_now.append(gone)
-out = []
-for p in range(pattern_api.GetPatternCount()):
-    pattern_api.SetPatternPieceName(p, NAMES[p])
-    d = json.loads(pattern_api.GetPatternInputInformation(p))["Pattern InputInformation"][0]
-    out.append(dict(pts=[(q["Point positionX"], q["Point positionY"]) for q in d["PointList"][1:]],
-                    lens=[q["Line length"] for q in d["LineList"][1:]]))
-log["pieces"] = out
-result = log
-"""
-
-
-def edge_params(O, name):
-    """The drafted outline as a closed polyline: points, cumulative length, and each corner's position along it."""
-    pts = np.array([p[:2] for p in O[name]["points"]], float)
-    ring = np.vstack([pts, pts[:1]])
-    seg = np.linalg.norm(np.diff(ring, axis=0), axis=1)
-    cum = np.concatenate([[0], np.cumsum(seg)])
-    corner_at = [cum[i] for i, p in enumerate(O[name]["points"]) if p[2] == 0]
-    return ring, cum, dict(zip(O[name]["corners"], corner_at))
-
-
-def project(ring, cum, q):
-    best = None
-    for i in range(len(ring) - 1):
-        a, b = ring[i], ring[i + 1]
-        ab = b - a
-        t = float(np.clip(np.dot(q - a, ab) / max(np.dot(ab, ab), 1e-12), 0, 1))
-        d = np.linalg.norm(a + ab * t - q)
-        if best is None or d < best[0]:
-            best = (d, cum[i] + t * np.linalg.norm(ab))
-    return best
-
-
-def traced_on_outline(O, name, piece):
-    """Each traced line as (index, length, s_start, s_end) along the drafted outline. The tracer keeps the draft's frame
-    (mm) but makes a piece about 0.7% smaller, and a mirror copy sits elsewhere on the board: MD's points are fitted to
-    the draft's corners by a scale and a shift on each axis (from the boxes), then projected."""
-    ring, cum, _ = edge_params(O, name)
-    C = np.array([p[:2] for p in O[name]["points"] if p[2] == 0], float)
-    P = np.array(piece["pts"], float)
-    scale = (C.max(0) - C.min(0)) / (P.max(0) - P.min(0))
-    Q = (P - P.min(0)) * scale + C.min(0)
-    pr = [project(ring, cum, q) for q in Q]
-    n = len(Q)
-    return [(i, piece["lens"][i], pr[i][1], pr[(i + 1) % n][1]) for i in range(n)], max(d for d, _ in pr), scale, cum[-1]
-
-
-def seam_runs(lines, total, corners, c1, c2):
-    """The traced lines lying along the drafted edge c1 -> c2, each as (index, length, t0, t1) with t from 0 at c1 to 1 at
-    c2, in the line's own direction."""
-    a, b = corners[c1], corners[c2]
-    fwd = (b - a) % total                     # the edge's length going forward from c1
-    if fwd > total / 2:                       # c1 -> c2 runs backward round the outline
-        L, sign = (a - b) % total, -1
-    else:
-        L, sign = fwd, 1
-
-    def t_of(s):
-        d = ((s - a) * sign) % total
-        if d > total - 5:                     # a point a hair before c1 (the fit's error), not most of the way round
-            d -= total
-        return d / L
-    out = []
-    for i, n, s0, s1 in lines:
-        t0, t1 = t_of(s0), t_of(s1)
-        if -1e-3 <= min(t0, t1) and max(t0, t1) <= 1 + 4 / L and abs(abs(t1 - t0) * L - n) < max(3.0, .05 * n):
-            out.append((i, n, t0, t1))
-    return out, L
-
-
-def pair_runs(A, B):
-    """One-to-one pairs of A's and B's lines by the share of the seam they cover together."""
-    cand = []
-    for a in A:
-        for b in B:
-            lo, hi = max(min(a[2], a[3]), min(b[2], b[3])), min(max(a[2], a[3]), max(b[2], b[3]))
-            ov = hi - lo
-            if ov > 0:
-                cand.append((ov / max(abs(a[3] - a[2]), abs(b[3] - b[2])), a, b))
-    used_a, used_b, pairs = set(), set(), []
-    for share, a, b in sorted(cand, key=lambda c: -c[0]):
-        if a[0] in used_a or b[0] in used_b or share < .5:
-            continue
-        used_a.add(a[0]); used_b.add(b[0])
-        pairs.append((a, b, share))
-    left = [a for a in A if a[0] not in used_a], [b for b in B if b[0] not in used_b]
-    return pairs, left
-
-
-SIM_MADE = """
-import pattern_api, fabric_api, utility_api, export_api, ApiTypes, time
-log = {}
-log["sewn"] = [pattern_api.AddSeamlinePairGroup(a, la, b, lb, True, same) for a, la, b, lb, same in PAIRS]
-names = [fabric_api.GetFabricName(i) for i in range(fabric_api.GetFabricCount(False))]
-stem = FABRIC.split("/")[-1][:-5]
-if stem in names:
-    fi = names.index(stem)
-else:
-    fabric_api.AddFabric(FABRIC); fi = fabric_api.GetFabricCount(False) - 1
-log["fabric"] = fabric_api.GetFabricName(fi)
-for p in range(pattern_api.GetPatternCount()):
-    fabric_api.AssignFabricToPattern(fi, p, 1)
-    pattern_api.SetParticleDistanceOfPattern(p, PD)
-    pattern_api.SetPatternLayer(p, LAYER[p])
-utility_api.SetSimulationLayerBasedCollisionDetection(True)
-for p in FROZEN:
-    pattern_api.SetPatternFreeze(p, True)
-utility_api.SetSimulationQuality(0, 0)
-def export(name):
-    e = ApiTypes.ImportExportOption()
-    e.bExportGarment = True; e.bExportAvatar = False; e.bThin = True; e.bSingleObject = False
-    e.scale = 1.0; e.axisX = 0; e.axisY = 1; e.axisZ = 2
-    export_api.ExportOBJ(D + "/drape-" + TAG + "-" + name + ".obj", e)
-export("start")
-done = 0
-for n in STEPS:
-    t = time.time(); utility_api.Simulate(n - done); log["sim_" + str(n) + "_s"] = round(time.time() - t, 1)
-    done = n
-    export(str(n))
-export_api.ExportZPrjW(D + "/kunoichi-top-made-on-body-" + TAG + ".zprj", False)
-result = log
-"""
-
-
-MD_ORDER = [n for n in BUILD_ORDER if n not in ("panel_r", "band_l")] + ["panel_r", "band_l"]   # after the mirror copies
+MIRRORS = [("panel_r", "panel_l"), ("band_l", "band_r")]
+MD_ORDER = mdsew.placed_order(BUILD_ORDER, MIRRORS)
 
 
 def place(opts):
@@ -404,132 +213,34 @@ def place(opts):
     if opts.get("reuse") == "1":                 # the pieces are already in MD: read them again
         pieces = md(LINES)["result"]
     else:
-        r = md(f"D = {D.as_posix()!r}; ORDER = {BUILD_ORDER!r}; NAMES = {names!r}; AVATAR = {AVATAR.as_posix()!r}"
-               + chr(10) + PLACE, 900)
+        r = md(mdsew.md_vars(CLEAN=(D / "kunoichi-top-made-to-measure.zprj").as_posix(), AVATAR=AVATAR.as_posix(),
+                             OBJS=[f"{D.as_posix()}/{n}.obj" for n in BUILD_ORDER], ORDER=BUILD_ORDER,
+                             MIRRORS=MIRRORS, NAMES=names) + mdsew.PLACE, 900)
         if r.get("error"):
             raise SystemExit(r["error"])
         pieces = r["result"]["pieces"]
-    T = {}
-    for n, pc in zip(MD_ORDER, pieces):
-        lines, e, sc, total = traced_on_outline(O, n, pc)
-        T[n] = (lines, total)
-        print(f"{n}: {len(lines)} traced lines; MD's piece is {100 * (1 / sc[0] - 1):+.2f}% across, "
-              f"{100 * (1 / sc[1] - 1):+.2f}% up against the draft; its points within {e:.1f} mm of the draft's outline")
-    pairs, report, used = [], [], set()
-    for a, a1, a2, b, b1, b2 in seam_spec():
-        A, La = seam_runs(T[a][0], T[a][1], edge_params(O, a)[2], a1, a2)
-        B, Lb = seam_runs(T[b][0], T[b][1], edge_params(O, b)[2], b1, b2)
-        pp, (la, lb) = pair_runs(A, B)
-        for x, y, _ in pp:                    # no line in two seams
-            for key in ((a, x[0]), (b, y[0])):
-                assert key not in used, f"line {key} in two seams"
-                used.add(key)
-        for x, y, share in pp:
-            same = (x[3] > x[2]) == (y[3] > y[2])
-            pairs.append((MD_ORDER.index(a), x[0], MD_ORDER.index(b), y[0], bool(same)))
-        cover_a = sum(x[1] for x, _, _ in pp) / La
-        cover_b = sum(y[1] for _, y, _ in pp) / Lb
-        report.append(f"{a} {a1}>{a2} ({La:.0f} mm) to {b} {b1}>{b2} ({Lb:.0f} mm): {len(pp)} line pairs "
-                      f"[{', '.join(f'{x[1]:.0f}/{y[1]:.0f}' for x, y, _ in pp)}], sewn {100 * cover_a:.0f}% / "
-                      f"{100 * cover_b:.0f}%; left: {[round(x[1], 1) for x in la]} / {[round(y[1], 1) for y in lb]}")
+    pairs, fit, report = mdsew.sew_by_position(O, pieces, MD_ORDER, seam_spec())
+    for n in MD_ORDER:
+        f, sc = fit[n], fit[n]["scale"]
+        print(f"{n}: {len(f['lines'])} traced lines; MD's piece is {100 * (1 / sc[0] - 1):+.2f}% across, "
+              f"{100 * (1 / sc[1] - 1):+.2f}% up against the draft; its points within {f['worst']:.1f} mm of the draft's outline")
     print("\n".join(report))
     if opts.get("dry") == "1":
         return
     layer = [1 if n.endswith("_l") and n != "back_l" else 0 for n in MD_ORDER]
     frozen = [MD_ORDER.index(n) for n in ("hem_l", "hem_r", "back_l")]
-    head = (f"D = {D.as_posix()!r}; TAG = {opts.get('tag', 'a')!r}; FABRIC = {FABRIC!r}; PAIRS = {pairs!r}; "
-            f"LAYER = {layer!r}; FROZEN = {frozen!r}; PD = {float(opts.get('pd', 6))}; "
-            f"STEPS = [{opts.get('steps', '100,300,600')}]")
-    r = md(head + chr(10) + SIM_MADE, 3000)
+    tag = opts.get("tag", "a")
+    head = mdsew.md_vars(DRAPE=f"{D.as_posix()}/drape-{tag}-", ZPRJ=f"{D.as_posix()}/kunoichi-top-made-on-body-{tag}.zprj",
+                         FABRIC=FABRIC, PAIRS=pairs, LAYER=layer, FROZEN=frozen, PD=float(opts.get("pd", 6)),
+                         STEPS=[int(s) for s in opts.get("steps", "100,300,600").split(",")])
+    r = md(head + mdsew.SIMULATE, 3000)
     print("MD", r.get("error") or r["result"])
-
-
-def read_drape(path):
-    """MD's thin OBJ export (mm, y up) as {object: (V xyz mm z-up, UV, faces as (vertex, uv) index lists)}."""
-    V, T, objs, cur = [], [], {}, None
-    for line in open(path):
-        if line.startswith(("o ", "g ")):
-            cur = line.split(None, 1)[1].strip()
-            objs.setdefault(cur, [])
-        elif line.startswith("v "):
-            V.append([float(t) for t in line.split()[1:4]])
-        elif line.startswith("vt "):
-            T.append([float(t) for t in line.split()[1:3]])
-        elif line.startswith("f ") and cur:
-            objs[cur].append([tuple(int(x) - 1 for x in t.split("/")[:2]) for t in line.split()[1:]])
-    V = np.array(V)[:, [0, 2, 1]]                               # MD's y up, z front -> x, y front, z up (as the body)
-    return V, np.array(T), objs
-
-
-def body_points():
-    V, F = [], []
-    for line in open(AVATAR):
-        if line.startswith("v "):
-            V.append([float(t) for t in line.split()[1:4]])
-        elif line.startswith("f "):
-            F.append([int(t.split("/")[0]) - 1 for t in line.split()[1:]])
-    V = np.array(V)[:, [0, 2, 1]] * 1000                        # the avatar file is y up, metres
-    N = np.zeros_like(V)
-    for f in F:
-        a, b, c = V[f[0]], V[f[1]], V[f[2]]
-        n = np.cross(c - a, b - a)                              # the avatar's faces are written reversed (write_obj)
-        for i in f:
-            N[i] += n
-    N /= np.maximum(np.linalg.norm(N, axis=1, keepdims=True), 1e-9)
-    return V, N
-
-
-def clearance(P, B, BN):
-    out = np.empty(len(P))
-    for i in range(0, len(P), 2000):
-        q = P[i:i + 2000]
-        d2 = ((q[:, None, :] - B[None, :, :]) ** 2).sum(-1)
-        j = d2.argmin(1)
-        out[i:i + 2000] = ((q - B[j]) * BN[j]).sum(1)
-    return out
 
 
 def measure(opts):
     tag = opts.get("tag", "a")
-    frames = ["start"] + opts.get("steps", "100,300,600").split(",")
-    B, BN = body_points()
-    D0 = read_drape(D / f"drape-{tag}-start.obj")
-    sign = np.sign(np.median(clearance(D0[0][::25], B, BN)))   # the normals' sense, from the placed pieces (outside)
-    BN = BN * (sign if sign else 1)
-    rows = []
-    for fr in frames:
-        V, T, objs = read_drape(D / f"drape-{tag}-{fr}.obj")
-        for name, F in objs.items():
-            vi = sorted({v for f in F for v, _ in f})
-            E = {}
-            for f in F:
-                for k in range(len(f)):
-                    a, b = f[k], f[(k + 1) % len(f)]
-                    E[tuple(sorted((a, b)))] = 1
-            E = np.array(list(E))
-            if fr == "start":                                   # the UV scale on each axis, from the piece as placed
-                d3 = np.linalg.norm(V[E[:, 0, 0]] - V[E[:, 1, 0]], axis=1)
-                du = T[E[:, 0, 1]] - T[E[:, 1, 1]]
-                A = du ** 2
-                sx2, sy2 = np.linalg.lstsq(A, d3 ** 2, rcond=None)[0]
-                rows.append(("scale", name, np.sqrt(max(sx2, 1e-12)), np.sqrt(max(sy2, 1e-12))))
-            sc = next(r for r in rows if r[0] == "scale" and r[1] == name)
-            d3 = np.linalg.norm(V[E[:, 0, 0]] - V[E[:, 1, 0]], axis=1)
-            d2 = np.linalg.norm((T[E[:, 0, 1]] - T[E[:, 1, 1]]) * [sc[2], sc[3]], axis=1)
-            st = 100 * (d3 / np.maximum(d2, 1e-9) - 1)
-            cl = clearance(V[vi], B, BN)
-            mv = np.linalg.norm(V[vi] - D0[0][vi], axis=1)
-            rows.append((fr, name, np.percentile(st, [5, 50, 95]), cl, mv, V[vi]))
-    for fr in frames:
-        print(f"--- frame {fr}")
-        for r in rows:
-            if r[0] != fr:
-                continue
-            _, name, st, cl, mv, P = r
-            print(f"  {name:20s} stretch vs pattern p5/p50/p95 {st[0]:+5.1f} {st[1]:+5.1f} {st[2]:+5.1f}%  "
-                  f"skin gap p5/p50/p95 {np.percentile(cl, 5):5.1f} {np.percentile(cl, 50):5.1f} {np.percentile(cl, 95):5.1f} mm "
-                  f"(inside {100 * np.mean(cl < 0):4.1f}%)  moved p50/p95/max {np.percentile(mv, 50):5.1f} "
-                  f"{np.percentile(mv, 95):5.1f} {mv.max():5.1f} mm  z {P[:, 2].min() / 10 + .68:5.1f}-{P[:, 2].max() / 10 + .68:5.1f} cm")
+    frames = [(fr, D / f"drape-{tag}-{fr}.obj") for fr in ["start"] + opts.get("steps", "100,300,600").split(",")]
+    print("\n".join(mdsew.measure_lines(mdsew.measure_drape(frames, AVATAR), frames, height_offset_cm=.68)))
 
 
 if __name__ == "__main__":

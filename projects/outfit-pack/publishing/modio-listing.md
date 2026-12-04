@@ -21,7 +21,7 @@ decisions are under "Review questions" at the end. The Nexus page (the pack only
   (mod.io ID `6413186`) for reaching the Tutorial Chest in games already in progress. It is optional, so it is not a
   mod.io dependency.
 - **Tags:**
-  - Type: **Equipment**
+  - Type: **Equipment**, **For Fun** (every outfit page's tag set, the user 2026-12-04)
   - Equipment: **Other**, as the single outfits' pages
   - Character Customisation: **Body Type 1, Body Type 3** (the page says only some outfits fit Body Type 3)
   - Races: **Human, Elf, Half-Elf, Drow, Tiefling** (review question 1)
@@ -129,7 +129,9 @@ From 1.0.0.19 (2026-12-03) the pack holds released outfits only (the user: pack 
 Mulhorandi Priestess and Harlequin left it until they are released. From 1.0.0.20 each outfit comes from its
 released pak, as recorded in `collection.json` `released`: Derethee 1.0.0.31, Aerobics Instructor 1.0.0.29,
 Y2K Street 1.0.0.23, Sock Hop 1.0.0.36, Mosh Pit 1.0.0.18, Hello Owlie 1.0.0.25 and Dragon Officer 1.0.0.22 (its
-Publish Local; re-record the live build after it goes out).
+Publish Local). Pack 1.0.0.24 (2026-12-04) takes the live Dragon Officer 1.0.0.23 (mod.io 6572306); its content
+matched 1.0.0.22 file for file (only the version differs), so the pack's items are unchanged. Order for every
+release: publish the outfit, then `pack-release` it, rebuild, sync, Publish Local, audit, then publish the pack.
 
 ## Review questions
 
