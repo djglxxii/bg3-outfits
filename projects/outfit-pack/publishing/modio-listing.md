@@ -9,7 +9,7 @@ projects/outfit-pack/publishing/modio-listing.md` to write the full description 
 description field, in [`modio-description.html`](modio-description.html). Rerun it after any change
 below; `--check` fails when the HTML is stale. The steps are in
 [the workflow](../../../docs/windows-workflow.md#release-on-modio), and this listing's open
-decisions are under "Review questions" at the end. The Nexus page (the pack only goes there) can reuse this text.
+decisions are under "Review questions" at the end. The Nexus page (the pack only goes there) is [`nexus-listing.md`](nexus-listing.md), adapted from this text.
 
 ## Settings
 
@@ -23,7 +23,7 @@ decisions are under "Review questions" at the end. The Nexus page (the pack only
 - **Tags:**
   - Type: **Equipment**
   - Equipment: **Other**, as the single outfits' pages
-  - Character Customisation: **Body Type 1**
+  - Character Customisation: **Body Type 1, Body Type 3** (the page says only some outfits fit Body Type 3)
   - Races: **Human, Elf, Half-Elf, Drow, Tiefling** (review question 1)
   - Languages: **English**
   - "Patch N Tested" only for the patch the release was tested on.
@@ -51,6 +51,8 @@ Every djgLXXII outfit in one mod: Derethee, Aerobics Instructor, Y2K Street, Soc
 
 All of my outfits in one mod, for anyone who'd rather not add each one separately. You get 21 camp items across seven outfits. They're the same items as in the separate outfit mods. A new outfit joins the pack once it's out on its own, and when an outfit gets an update, the pack gets it too.
 
+Fitted for Body Type 1. Only some outfits also fit Body Type 3: Mosh Pit and Dragon Officer.
+
 ### What's in the wardrobe
 
 Look in the **Tutorial Chest** for the **djgLXXII Wardrobe**. Inside are seven bags, one per outfit:
@@ -75,7 +77,7 @@ Look in the **Tutorial Chest** for the **djgLXXII Wardrobe**. Inside are seven b
 
 ### Want another body type?
 
-Every body type needs its own fitting, and doing them all up front is too much work, so these outfits start with Body Type 1, and the Mosh Pit and Dragon Officer outfits add Body Type 3. If you'd like another one supported, please post a comment in the **Discussion** area and say which outfit, body type and race you play. If enough people are interested, I'll consider adding it.
+Every body type needs its own fitting, and doing them all up front is too much work, so these outfits start with Body Type 1, and the Mosh Pit and Dragon Officer outfits add Body Type 3. If you'd like another one supported, please post a comment in the **Discussion** area and say which outfit, body type and race you play. If enough people ask for it, I'll add it.
 
 ### Credits
 
@@ -129,8 +131,9 @@ Publish Local; re-record the live build after it goes out).
 
 1. **Bodies.** Every outfit in the pack is fitted for Body Type 1; Mosh Pit also for Body Type 3 since pack 1.0.0.9
    (2026-12-01), and the pack is released together with Mosh Pit's update (the user: "I will always update both
-   together"). Dragon Officer also fits Body Type 3 since pack 1.0.0.18 (passed in game 2026-12-03). The Body Type tag
-   stays Body Type 1 alone, the user's call when eight of the nine fitted only that (five of the seven since 2026-12-03; not asked again). Derethee's other fits (Body Type 3, gnome,
+   together"). Dragon Officer also fits Body Type 3 since pack 1.0.0.18 (passed in game 2026-12-03). Tags: Body Type 1
+   and Body Type 3 since 2026-12-03 (the user, for Nexus and then mod.io: tag Body Type 3, say only some outfits fit it,
+   and promise other bodies on enough requests); before that Body Type 1 alone. Derethee's other fits (Body Type 3, gnome,
    halfling, dwarf, half-orc) were an experiment and never released; `collection.json` `bodies` keeps them out
    of the pack (the user, 2026-12-01). The race tags are the five races Body Type 1 covers.
 2. **Derethee.** From pack 1.0.0.20 every outfit comes from its released pak, so the pack's Derethee is the live
