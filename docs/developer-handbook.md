@@ -85,7 +85,8 @@ poses except 1.0 mm at one back vertex in the cast.
 - Evidence: `tools/skin_pop_princess_choker.py` (`--face`, `--band`), `tools/check_pop_princess_choker_poses.py`
   (`choker=HQ_Choker bar=none` measures the Harlequin band), `projects/pop-princess-choker/review/stage4-poses.json`,
   `stage4-poses-column.json`, `stage4-poses/sheet-choker-A-vs-B.png`
-- Status: open (the user picked A, the skin-following band with the face fold, 2026-12-03: "go with A"; the game next)
+- Status: open (the user picked A, the skin-following band with the face fold, 2026-12-03: "go with A"; passed in game on
+  every Body Type 1 race, 1.0.0.28, `docs/validation.md`)
 
 ### 2026-12-03 · Modelling · A choker fitted to the largest neck stands 3-4.5 mm off a typical one; a tighter fit isn't worth it (Pop Princess)
 For a lace choker meant to read "almost a tattoo", measured against each of the 31 HUM_F heads' necks

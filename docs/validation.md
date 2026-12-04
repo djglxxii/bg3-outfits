@@ -107,7 +107,8 @@ template UUIDs and handles are unchanged.
   2.5 mm or more off the skirts (`projects/pop-princess-choker/review/stage4-poses.json`). Export: the bar's 96 own
   crossings are its shells meeting by design. Installed (equal to the build, one Pop Princess entry at 1.0.0.28, 20
   entries) and synced (a second dry run: 96 files matching). Backup: `projects/pop-princess/toolkit-backup/20261203-201400`.
-  Not yet seen in game: the choker's fit and lace, the bar, the icon, the choker in the backpack.
+  **Seen in game 2026-12-03: passed on Body Type 1.** The user: "everything looks perfect and looks fine on each of our
+  BT1 races" (the choker's fit and lace, the navel bar, the icon and the backpack).
 
 ## Dragon Officer Outfit on Body Type 3, 1.0.0.18 (and Outfit Pack 1.0.0.18), seen in game 2026-12-03: passed
 
