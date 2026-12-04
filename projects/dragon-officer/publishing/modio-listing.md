@@ -1,6 +1,6 @@
 # Dragon Officer Outfit: mod.io listing
 
-**Draft, 2026-12-02; Body Type 3 added 2026-12-03. Not published.** Filled in from `docs/modio-listing-template.md`. The public text was written with
+**Draft, 2026-12-02; Body Type 3 added 2026-12-03. Published 2026-12-04 as 1.0.0.23 (mod.io 6572306).** Filled in from `docs/modio-listing-template.md`. The public text was written with
 the human-prose skill.
 
 This file is the source of the copy. Run `python tools/build_listing_html.py
@@ -100,7 +100,7 @@ the update:
 
 | mod.io ID | Version uploaded | Date | Live file | Public |
 | --- | --- | --- | --- | --- |
-| not yet | — | — | — | — |
+| 6572306 | 1.0.0.23 (Body Types 1 and 3; Publish Local was 1.0.0.22) | 2026-12-04 | 8567877, Windows approved | yes (public when first read, 2026-12-04); Patreon post https://www.patreon.com/posts/dragon-officer-177276654 |
 
 Publish adds one to the build number, as Publish Local does. The mod.io ID will be the `PublishHandle` the Toolkit
 writes into the workspace's `meta.lsx`.

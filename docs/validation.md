@@ -178,6 +178,14 @@ of the pak in `projects/dragon-officer/dist/deployment-backups/20261203-161900-r
 Cover redone without the Kit Bag (two panels; the user, 2026-12-03); Publish Local 1.0.0.22 (1.0.0.21's content) audited:
 only the three expected differences, logo identical, MD5 1eb75c9e4f1951e5a17bbf2062bf52be; profile raised (backup
 `projects/dragon-officer/dist/deployment-backups/20261203-163818-raise-1.0.0.22/`). Not live.
+Published by the user from the Toolkit 2026-12-04 as 1.0.0.23 (mod.io 6572306, file 8567877, Windows approved, scan
+clean). Uploaded pak audited: the three expected differences only, logo identical, MD5 1eb75c9e4f1951e5a17bbf2062bf52be,
+PublishHandle 6572306; backed up in `projects/dragon-officer/dist/deployment-backups/*-published-1.0.0.23/`. The page
+was public when first read; its description matches `modio-description.html` word for word and its logo is the
+two-panel cover pixel for pixel.
+Tags, 2026-12-04 (the user: "correct the tags and make sure all my outfit mods tags are consistent"): Dragon Officer
+gained Equipment and For Fun, Derethee For Fun, Y2K Other; Hello Owlie lost Other Customisation. All seven live
+outfit pages re-read after: Equipment, For Fun, their body types, Drow, Elf, Human, Half-Elf, Tiefling, Other, English.
 
 ## Pop Princess Marvelous Designer warmers 1.0.0.8, seen in game 2026-12-03: passed on Body Type 1
 

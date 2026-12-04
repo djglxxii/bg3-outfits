@@ -70,11 +70,16 @@ MID_X = float(OPT.get("mid-x", .05))                # [example: Dragon Officer]
 LEG_FROM = float(OPT.get("leg-from", 1.00))          # [example: Pop Princess pleats, 1.00 and 0.93]
 LEG_FULL = float(OPT.get("leg-full", .93))
 APEX = 1.030 - .0068                                # the slits' tops (targets.json apex 103.0 cm above the sole) [pack]
-Z_STRAP = 1.5132                                    # the shell's top row, where the halter strap starts [tools/create_kunoichi_top.py Z_PEAK, printed 2026-12-04]
+# Z_STRAP (the 1.0.0.1 shell's top row) retired with the drape, 2026-12-04
+_Z_STRAP = 1.5132                                    # the shell's top row, where the halter strap starts [tools/create_kunoichi_top.py Z_PEAK, printed 2026-12-04]
+LAYER_R, LAYER_Z, HEM_R = .010, 1.45, .012           # [mine] the panels' overlap; below the strap; the hem bands' reach
 BAND_SIGMA = .006                                   # bands and cords on the skin [example: a neck band, 6 mm]
 CROSS_SIGMA = float(OPT.get("cross-sigma", .012))   # the back's cords, which cross each other: one smoothed field [mine]
 CORD_SIGMA = .008                                   # the belt and hip cords along their run [mine: about 2x their radius]
 TAIL_IN, TAIL_OUT = .015, .060                      # bow tails: the knot's set to here, their surface's from here [mine]
+NAPE_TAIL = (.005, .025)                            # the nape bow's tails lie on the upper back from just under the knot:
+                                                    # on the knot's set to 60 mm, the back came 16 mm through them with the
+                                                    # head bowed (sneak_end, corpse; made-to-measure top) [mine]
 FAN_IN, FAN_OUT = .035, .090                        # the hip cord: the fan's set within FAN_IN of the centre line, its own past FAN_OUT [mine; Sock Hop buckle 80 mm]
 PANEL_ARM = float(OPT.get("panel-arm", 1.01))        # the top's shell reads skin up to this arm share [mine; the tee's 0.65 had sleeves]
 HANG = float(OPT.get("hang", .09))                  # the headband tails: Head_M to the weights of what lies under them over this [mine]
@@ -238,7 +243,7 @@ def swap_cols():
 SWAP = swap_cols()
 
 
-def bows(o, P, base):
+def bows(o, P, base, tail_in=TAIL_IN, tail_out=TAIL_OUT):
     """Knots (128-vertex spheres) with their loops rigid on the base weights under the knot; tails (islands that start at a
     knot and run more than 35 mm down) handed over from the knot's set to their own; tassels (the small islands under a
     tail's end) rigid on that end. Returns the new weights and what it found."""
@@ -262,7 +267,7 @@ def bows(o, P, base):
             continue                                            # a cord run, not part of a bow
         if np.ptp(P[i][:, 2]) > .035:                          # a tail, or a cord run that ends at the knot: handed over
             d = np.linalg.norm(P[i] - kc[k], axis=1)
-            s = smooth((d - TAIL_IN) / (TAIL_OUT - TAIL_IN))[:, None]
+            s = smooth((d - tail_in) / (tail_out - tail_in))[:, None]
             W[i] = (1 - s) * KSET[o.name][k] + s * base[i]
             if len(i) < 600 and P[i][:, 2].min() < kc[k][2] - .03:
                 tails.append(i)
@@ -398,38 +403,75 @@ if ONLY in (None, "clothes"):
     top = bpy.data.objects["KN_Top"]
     # no sleeves, so the shell reads all the skin under it, the armhole's included (panel_arm=PANEL_ARM): on the default
     # 0.65 the upper outer bust skin came through it with the arms forward (fall, flowers, landing, jump renders)
-    w_top = sl.fitted_top_weights(top, body, "KN_Region", panel_tags=(1,), trims="surface", panel_arm=PANEL_ARM)
+    w_top = sl.fitted_top_weights(top, body, "KN_Region", panel_tags=(1, 7), trims="surface", panel_arm=PANEL_ARM)
     # A ray-cast 'bridge' (each shell vertex more than 8 mm off the skin on the skin its inward normal meets) was tried
     # for the upper outer edge and changed nothing: the shell stays 6-10 mm off the skin in the jump, fall, flowers and
     # landing; what showed there was the shoulder in front of it (handbook, Kunoichi stage 4).
-    W_TOP = bind(top, dense(w_top))
+    W_TOP = dense(w_top)
+    # The drape's two panels overlap at the front (the wrap; her right panel under). Each reads the skin under itself, so
+    # in poses the layers crossed (3580 pairs in 939 poses). Within LAYER_R of the other panel, each vertex moves halfway
+    # to the other layer's weights at its nearest point there, fading out by LAYER_R, so the overlap moves as one layer.
+    TPV = verts(top)
+    par = list(range(len(TPV)))
+
+    def _r(i):
+        while par[i] != i:
+            par[i] = par[par[i]]
+            i = par[i]
+        return i
+    for pg in top.data.polygons:                 # the panels part below the strap, which joins them at the nape
+        if TPV[list(pg.vertices), 2].mean() < LAYER_Z:
+            for i in pg.vertices[1:]:
+                par[_r(i)] = _r(pg.vertices[0])
+    lab = np.array([_r(i) for i in range(len(TPV))])
+    roots = [r for r, n in zip(*np.unique(lab, return_counts=True)) if n > 500]
+    assert len(roots) == 2, roots
+    W_T = W_TOP.copy()
+    for a_, b_ in ((roots[0], roots[1]), (roots[1], roots[0])):
+        other = Source(top, W_TOP, keep=lambda t, c, b_=b_: lab[t.vertices[0]] == b_ and c.z < LAYER_Z)
+        ids = np.flatnonzero(lab == a_)
+        Wo, d = other.many(TPV[ids])
+        f = smooth((LAYER_R - d) / (LAYER_R - LAYER_R / 3))[:, None] / 2
+        W_T[ids] = (1 - f) * W_TOP[ids] + f * Wo
+        out(f"panel layers: {int((d < LAYER_R).sum())} of {len(ids)} vertices within {1000 * LAYER_R:.0f} mm of the other panel")
+    W_TOP = bind(top, W_T)
     TOPS = Source(top, W_TOP)
     SKIN_T = skin(lambda t, c: c.z > 1.12 and arm_ok(t, .5))
 
     bd = bpy.data.objects["KN_TopBands"]
     DP = verts(bd)
     W, _ = nearer(DP, [TOPS, SKIN_T])
-    W_BANDS = bind(bd, gauss(DP, W, BAND_SIGMA))
+    W = gauss(DP, W, BAND_SIGMA)
+    # The front hem bands are sewn to the panels' hems: they take the panel's weights at its hem (its nearest point),
+    # wholly within HEM_R of the panel [mine]. Read off the skin they crossed the hems 15165 times in 780 poses.
+    Wt, dt = TOPS.many(DP)
+    f = smooth((HEM_R * 2 - dt) / HEM_R)[:, None]
+    W = (1 - f) * W + f * Wt
+    out(f"hem bands: {int((dt < HEM_R).sum())} of {len(DP)} vertices on the panels' weights")
+    # The made-to-measure top's bands are three parts: band and collar L, band and collar R (each wraps past the centre
+    # line; her left over her right in front) and the back band. Like the panels, where the two wrap bands lie within
+    # LAYER_R of each other each moves halfway to the other's weights: read apart they crossed 686 pairs in the inspect.
+    BI = islands(bd)
+    wraps = sorted([i for i in BI if len(i) > 1500], key=len)
+    if len(wraps) == 2:
+        W0 = W.copy()
+        for a_, b_ in ((wraps[0], wraps[1]), (wraps[1], wraps[0])):
+            keep = set(b_.tolist())
+            other = Source(bd, W0, keep=lambda t, c, keep=keep: t.vertices[0] in keep)
+            Wo, d = other.many(DP[a_])
+            f = smooth((LAYER_R - d) / (LAYER_R - LAYER_R / 3))[:, None] / 2
+            W[a_] = (1 - f) * W0[a_] + f * Wo
+            out(f"wrap bands: {int((d < LAYER_R).sum())} of {len(a_)} vertices within {1000 * LAYER_R:.0f} mm of the other")
+    W_BANDS = bind(bd, W)
     BANDS = Source(bd, W_BANDS)
-    # The halter strap (the shell above its top row, Z_STRAP: tools/create_kunoichi_top.py's Z_PEAK, since 2026-12-04)
-    # lies under the collar band round the neck: it takes the band's weights, blended in over 15 mm above the top row.
-    # On the shell's own it crossed the band in 924 of 1405 game poses (none at rest).
-    TPV = verts(top)
-    blend = np.clip((TPV[:, 2] - (Z_STRAP - .002)) / .017, 0, 1)
-    blend = blend * blend * (3 - 2 * blend)
-    under = np.flatnonzero(blend > 0)
-    WB, _ = nearer(TPV[under], [BANDS])
-    W_T = W_TOP.copy()
-    W_T[under] = (1 - blend[under, None]) * W_TOP[under] + blend[under, None] * gauss(TPV[under], WB, .003)
-    W_TOP = bind(top, W_T)
-    TOPS = Source(top, W_TOP)
-    out(f"strap: {len(under)} shell vertices take the collar band's weights (fully above z {Z_STRAP + .015:.3f})")
+    # Since the made-to-measure drape (2026-12-04) the halter strap is the panels' own cloth, and KN_TopBands holds the
+    # two wrap bands (band, collar and hem band of each side) and the back band.
 
     bw = bpy.data.objects["KN_TopBow"]
     WP = verts(bw)
-    base, _ = nearer(WP, [BANDS, SKIN_T])
-    knot_sets(bw, WP, lambda c: nearer(np.array([c]), [BANDS, SKIN_T])[0][0])
-    W, found, _, _ = bows(bw, WP, gauss(WP, base, BAND_SIGMA))
+    base, _ = nearer(WP, [TOPS, BANDS, SKIN_T])                 # it sits on the strap at the nape (KN_Top since the drape)
+    knot_sets(bw, WP, lambda c: nearer(np.array([c]), [TOPS, BANDS, SKIN_T])[0][0])
+    W, found, _, _ = bows(bw, WP, gauss(WP, base, BAND_SIGMA), *NAPE_TAIL)
     out("nape bow:", found)
     W_BOW = bind(bw, W)
 
@@ -483,7 +525,7 @@ if ONLY in (None, "accessories"):
     sk = bpy.data.objects["KN_Skirt"]
     SKS = Source(sk, dense(sl.vertex_weights(sk)))
     land = [skin(lambda t, c: c.z > 1.12 and arm_ok(t, .5))]
-    for n in ("KN_TopBands", "KN_TopBow"):
+    for n in ("KN_Top", "KN_TopBands", "KN_TopBow"):           # the strap is KN_Top since the drape
         o = bpy.data.objects[n]
         land.append(Source(o, dense(sl.vertex_weights(o))))
     tl = bpy.data.objects["KN_HeadbandTails"]

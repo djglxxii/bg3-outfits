@@ -28,6 +28,9 @@ The user's page: https://www.patreon.com/c/djgLXXII (set up 2026-12-04). Its tex
 | Tiers | `/membership/new`, `/membership/<id>` | Save |
 | Posts | Create post -> Post, `/<user>/posts/<id>/edit` | autosaves a draft ("Saved"); Next (preview) -> Publish; it goes public at once, even before the page launches (tested 2026-12-04, six posts) |
 
+- **Theme colour:** the "Brand color" box under Theme color is read-only; click it to open the "Color picker"
+  dialog, type the hex in that dialog's own box, then press Escape: the colour applies on close (Enter and Tab
+  don't), then Publish. Set to #CE84A2 on 2026-12-04.
 - **The layout editor's Publish only saves the layout.** On 2026-12-04 it put the cover live and the dashboard still
   read "Publish your page" (2 of 5). Clicking it is still outward-facing: the user's word first.
 - **About is rich text:** Markdown shows raw (`[mod.io](...)` became a link with `)` in it). Type plain lines,
@@ -90,9 +93,17 @@ live has one more step: once `publish_status.py` shows the mod live and public, 
 - **Text:** from the mod's listing (its summary, items and bodies), through `human-prose`. No colour names for dyeable
   items, no mention of AI art, nothing paid or member-only.
 - **Picture:** the mod's cover (the mod.io thumbnail), stripped of metadata; it becomes the post's thumbnail too.
+- **One gallery picture only.** With two or more, Patreon shows them side by side in tall cells and fills the
+  bands around a 16:9 picture with a gradient from its colours (brown behind the gold-framed covers). One 16:9
+  picture fills the frame exactly (728 x 410). Put the turnaround inside the text after the first paragraph: put the
+  caret at the end of that paragraph, "Click to add below" -> Image, `upload "input[type=file] >> nth=-1" <path>`.
+  To take a picture out of an existing post's gallery, click its visible "button to dismiss media" (the hidden
+  duplicate makes the role selector ambiguous; click the visible one with `eval`). Then Next -> Update.
 - **Settings:** Free access (everyone), comments from anyone with access. Add it to a "Releases" collection if the
   user has made one.
 - **Record** the post's URL in the listing's release record.
+- **Tags:** type each tag, wait for the box to take it, then Enter; typed quickly, two tags merged into one
+  ("camp clothesBG3"), and Ctrl+A in the empty box selects the chips, so Backspace deletes the last tag (2026-12-04).
 
 Template (fill the angle brackets; drop lines that don't apply):
 

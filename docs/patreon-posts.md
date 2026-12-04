@@ -11,7 +11,11 @@ Rule and method: the `bg3-mod-publish` skill's `references/patreon.md`.
 ## Template (outfit release)
 
 - **Title:** the mod's name, e.g. "Derethee Outfit".
-- **Pictures:** the mod.io cover first (it becomes the thumbnail), then the turnaround. Strip metadata.
+- **Pictures:** the mod.io cover is the post's **only** gallery picture (it becomes the thumbnail); the turnaround
+  goes **inside the text**, right after the first paragraph ("Click to add below" -> Image). Two gallery pictures sit
+  side by side in tall cells, and Patreon fills the empty bands with a gradient taken from each picture's colours
+  (brown from the covers' gold frames; the user: "this ugly brown background", 2026-12-04). One 16:9 picture fills
+  the frame. All six posts were changed to this on 2026-12-04. Strip metadata.
 - **Settings:** Free access; comments from anyone; tags `outfit`, `camp clothes`, `BG3`.
 - **Body**, in this order, each a short paragraph:
   1. **What it is:** one or two sentences, in the listing's voice.
@@ -203,3 +207,39 @@ Pictures: `projects/hello-owlie/art/modio/HelloOwlieOutfit-items-1920x1080.png`,
 >
 > The character in the pictures has a face from Faces of Faerun by Aloija and hair from Tav's Hair Salon by Toarie.
 > Neither is needed for the outfit.
+
+## 7. Dragon Officer Outfit
+
+**Published 2026-12-04:** https://www.patreon.com/posts/dragon-officer-177276654 (free, comments from anyone,
+tags outfit, camp clothes, BG3; cover as the only gallery picture, turnaround after the first paragraph). Its line
+was added to the About list the same day.
+
+Went live on mod.io 2026-12-04 (6572306, 1.0.0.23). The user: "go ahead with the Patreon post". No credits (Maddala
+Deadeye is all vanilla assets). No Outfit Pack line: the pack is not live yet.
+
+Pictures: `projects/dragon-officer/art/modio/DragonOfficerOutfit-items-1920x1080.png` (gallery),
+`projects/dragon-officer/art/promo/DragonOfficerOutfit-MaddalaDeadeye-360-Tpose-1920x1080.png` (in the text).
+
+> **Dragon Officer Outfit**
+>
+> A uniform for whoever gives the orders. A short tunic dress with a dragon across the back, and leather over it to
+> do the rest: plated shoulder guards, a studded belt with a heavy buckle, and a hip strap with a potion vial close to
+> hand. Laced knee boots finish it.
+>
+> What's in the bag:
+> **Dragon Officer Tunic** (camp clothes): a short tunic dress with a stand collar and short sleeves banded in a key
+> pattern. Embroidery runs down the chest, round the collar and into the corners of the hem, with a small dragon on the
+> chest and a large one on the back. Over it sit leather shoulder guards, a studded belt with an octagonal buckle, and
+> a slanted hip strap with a potion vial hanging from a ring. Look for the natural 20 pressed into the back of the belt.
+> **Dragon Officer Boots** (camp shoes): knee-high leather boots with a low heel and a pointed toe, laced up the front,
+> with turned-down cuffs and tooled toe caps.
+>
+> Both come in the Dragon Officer Kit Bag, a leather satchel with a dragon clasp, in the Tutorial Chest, and it turns
+> up in games already under way too. Every piece takes the game's dyes.
+>
+> It fits Body Types 1 and 3 humans, elves, half-elves, drow and tieflings, Karlach included. Want another body type?
+> Say which one in the comments here or in the mod's Discussion on mod.io. If enough people ask for it, I'll consider
+> adding it.
+>
+> Get it free on mod.io: https://mod.io/g/baldursgate3/m/dragon-officer-outfit
+> Or search for "Dragon Officer Outfit" in the game's Mod Manager. No Script Extender and no other mods needed.

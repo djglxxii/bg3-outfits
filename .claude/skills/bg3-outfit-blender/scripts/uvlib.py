@@ -951,6 +951,96 @@ def orient_islands(isl, uvl, up=Vector((0, 0, 1)), min_strength=0.5):
     return {"rotated": rotated, "kept": kept}
 
 
+def detach_folds(o, shrink=0.5, rounds=4):
+    """The last resort for faces that unflip() cannot clear: any face with an exported (loop) triangle wound against
+    the majority of its UV island gets UVs of its own: a regular polygon (convex, so whichever diagonal the exporter
+    splits it on, its triangles agree) of `shrink` of its UV area, wound the island's way, centred where it was. It
+    becomes an island of one face sampling the texels it sat on. For plain parts only (a cord, a knot): the Kunoichi
+    side lacing kept 2 such triangles where a 2.2 mm cord turns tighter than its radius into an eyelet, and the export
+    refuses any (2026-12-04; its own bent 3D shape still folded one quad on the other diagonal). Repeats until none is
+    left (a detached face changes its old island's vote). Object mode. Returns the faces detached."""
+    me = o.data
+    uv = me.uv_layers.active.data
+    done = []
+    for _ in range(rounds):
+        me.calc_loop_triangles()
+        tris = me.loop_triangles
+        parent = list(range(len(tris)))
+
+        def find(i):
+            while parent[i] != i:
+                parent[i] = parent[parent[i]]
+                i = parent[i]
+            return i
+        seen, sign = {}, []
+        for ti, t in enumerate(tris):
+            a, b, c = (uv[i].uv for i in t.loops)
+            ar = (b.x - a.x) * (c.y - a.y) - (c.x - a.x) * (b.y - a.y)
+            sign.append(0 if abs(ar) < 1e-12 else (1 if ar > 0 else -1))
+            for k in range(3):
+                l1, l2 = t.loops[k], t.loops[(k + 1) % 3]
+                e1 = (me.loops[l1].vertex_index, round(uv[l1].uv.x, 6), round(uv[l1].uv.y, 6))
+                e2 = (me.loops[l2].vertex_index, round(uv[l2].uv.x, 6), round(uv[l2].uv.y, 6))
+                j = seen.setdefault((e1, e2) if e1 < e2 else (e2, e1), ti)
+                if j != ti:
+                    parent[find(ti)] = find(j)
+        vote = defaultdict(int)
+        for ti in range(len(tris)):
+            vote[find(ti)] += sign[ti]
+        bad = {}
+        for ti, t in enumerate(tris):
+            maj = 1 if vote[find(ti)] >= 0 else -1
+            if sign[ti] and sign[ti] != maj:
+                bad[t.polygon_index] = maj
+        if not bad:
+            break
+        for pi, maj in bad.items():
+            li = list(me.polygons[pi].loop_indices)
+            U = [uv[i].uv.copy() for i in li]
+            c = sum(U, Vector((0, 0))) / len(U)
+            area_uv = abs(0.5 * sum(U[i - 1].x * U[i].y - U[i].x * U[i - 1].y for i in range(len(U))))
+            m = len(li)
+            R = math.sqrt(max(shrink * area_uv, 1e-14) / (0.5 * m * math.sin(math.tau / m)))
+            for k, i in enumerate(li):
+                a = maj * math.tau * k / m
+                uv[i].uv = c + Vector((math.cos(a), math.sin(a))) * R
+        done += sorted(bad)
+    return done
+
+
+def split_concave(o):
+    """Quads still concave in UV after unflip, each split into two triangles on the diagonal that keeps both wound as
+    the quad is (a concave quad always has one), so the exporter's own split can't fold one. Same vertices, same UVs,
+    face attributes copied. The Kunoichi side lacing, 2026-12-04: 6 cord quads, one exported folded. Object mode.
+    Returns the number split."""
+    me = o.data
+    bm = bmesh.new()
+    bm.from_mesh(me)
+    uvl = bm.loops.layers.uv.active
+
+    def sarea(pts):
+        return 0.5 * sum(pts[i - 1][0] * pts[i][1] - pts[i][0] * pts[i - 1][1] for i in range(len(pts)))
+    todo = []
+    for f in bm.faces:
+        if len(f.loops) != 4:
+            continue
+        ls = list(f.loops)
+        pts = [tuple(lp[uvl].uv) for lp in ls]
+        s = sarea(pts)
+        ok = [all(sarea([pts[i] for i in t]) * s > 0 for t in tris)
+              for tris in (((0, 1, 2), (0, 2, 3)), ((1, 2, 3), (1, 3, 0)))]
+        if all(ok) or not any(ok):
+            continue
+        a, b = (0, 2) if ok[0] else (1, 3)
+        todo.append((f, ls[a].vert, ls[b].vert))
+    for f, va, vb in todo:
+        bmesh.utils.face_split(f, va, vb)
+    bm.to_mesh(me)
+    bm.free()
+    me.update()
+    return len(todo)
+
+
 def unflip(o, nl, both_diagonals=False):
     """The unwrap solves a quad on one diagonal; the exporter may split it on the other (loop triangles),
     and a concave UV quad then gives a flipped triangle (Dorothy's sole lug grooves at the inner toe).
@@ -1424,7 +1514,7 @@ def uv_hash(objs, skip=None):
 # cuts moved a few edges from run to run, and the pack with them), so uv_hash before and after proves a refactor.
 
 def lay_out(objs, laid, layouts, tag_name, density, grain=(), straight_fit=None, info=None, smart_angle=66.0,
-            refold_angle=50.0):
+            refold_angle=50.0, given=None):
     """Unwrap each piece's laid faces (laid: name -> face indices) up to the pack, piece by piece in objs' order:
     - layouts[name](bm, laid faces, co, tag) -> (groups {face index: group}, seam edges, faces to smart-project, info);
       its info's "straight" lists the region codes (tag_name, a face int attribute) whose quad grids are laid straight,
@@ -1435,6 +1525,8 @@ def lay_out(objs, laid, layouts, tag_name, density, grain=(), straight_fit=None,
       "mean" by default);
     - the pieces in grain oriented (orient_islands), every island scaled to its group's density (scale_islands), islands
       with faces off 0.6-1.6 of their own density reported ("uneven_islands"), the grain pieces' UVs pinned for the pack.
+    - given {name: corner attribute}: that piece's UVs are the attribute's x, y (a FLOAT_VECTOR corner attribute: its
+      flat pattern, e.g. a Marvelous Designer drape's), not an unwrap; the layout's seams must part its pieces.
     Returns (face_group {name: groups}, info {name: dict}); info starts from the given dict."""
     import bpy
     info = {} if info is None else info
@@ -1482,6 +1574,16 @@ def lay_out(objs, laid, layouts, tag_name, density, grain=(), straight_fit=None,
         bm = bmesh.from_edit_mesh(me)
         bm.faces.ensure_lookup_table()
         uvl = bm.loops.layers.uv.active
+        if given and o.name in given:               # its own flat pattern
+            src = bm.loops.layers.float_vector[given[o.name]]
+            for i in laid[o.name]:
+                for lp in bm.faces[i].loops:
+                    lp[uvl].uv = (lp[src].x, lp[src].y)
+            bmesh.update_edit_mesh(me)
+            bm = bmesh.from_edit_mesh(me)
+            bm.faces.ensure_lookup_table()
+            uvl = bm.loops.layers.uv.active
+            oi["given_uv"] = given[o.name]
         tag = bm.faces.layers.int.get(tag_name)
         faces_laid = [bm.faces[i] for i in laid[o.name]]
         isl = islands(bm, faces_laid, uvl)

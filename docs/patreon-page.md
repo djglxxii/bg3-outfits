@@ -30,6 +30,7 @@ Camp clothes, free on mod.io and in the game's Mod Manager.
 - [Sock Hop Outfit](https://mod.io/g/baldursgate3/m/sock-hop-outfit): a 1950s poodle skirt and Mary Janes. Body Type 1.
 - [Mosh Pit Outfit](https://mod.io/g/baldursgate3/m/mosh-pit-outfit): a punk crop top, ripped cutoffs and buckle boots. Body Types 1 and 3.
 - [Hello Owlie Outfit](https://mod.io/g/baldursgate3/m/hello-owlie-outfit): pink and white, starring Owlie the owlbear cub. Body Type 1.
+- [Dragon Officer Outfit](https://mod.io/g/baldursgate3/m/dragon-officer-outfit): an officer's tunic dress, shoulder guards and laced knee boots. Body Types 1 and 3.
 
 ### Camp and party
 
@@ -57,6 +58,12 @@ Everything I make is free, and it stays free: no early access, no locked files, 
 I build with agentic coding tools and I'm open about it. My first post explains how I think about that.
 
 My mods are unofficial Fan Content permitted under the Fan Content Policy. Not approved/endorsed by Wizards. Portions of the materials used are property of Wizards of the Coast. ©Wizards of the Coast LLC.
+
+## Theme colour (2026-12-04)
+
+Dusty pink **#CE84A2**, the frame colour of every outfit bag icon (the user: "Let's try Dusty pink"; was #000000).
+Set in the layout editor and published; it shows on buttons ("Edit page", "Join"), the tab underline and links, with
+dark text on pink buttons.
 
 ## Tier
 

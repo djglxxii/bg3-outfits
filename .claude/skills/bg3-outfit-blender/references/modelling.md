@@ -144,7 +144,7 @@ Found building real holes through a patch pocket on a seat (Mosh Pit, 2026-11-29
 ## Start from a garment the game already wears
 
 For a kind of garment not built here before, find an example first (SKILL.md, Lessons). For a fitted garment with set-in
-sleeves or a collar, starting from one of Larian's is the first route to try: its cut, walls, weights and UVs already
+sleeves or a collar close to one of Larian's, start from it (drafting, stage 2b, is only for a garment with no such example): its cut, walls, weights and UVs already
 work in the game's motion. Hello Owlie's jacket went generated tubes, a pattern drape (failed in game), then Larian's
 `HUM_F_CLT_Jacket_C`, which passed once nothing more was added to it (`tools/create_hello_owlie_jacket_base.py`;
 `docs/validation.md`, "Hello Owlie jacket built on Larian's coat" and "Hello Owlie Outfit 1.0.0.21"). Every round after
@@ -243,9 +243,12 @@ Choose the route by what makes the garment's look (`marvelous-designer.md` §1):
 - **Folds that are the look, on a loose tube held at one end** (leg warmers, slouch socks, pushed-up sleeves,
   scrunched cuffs): drape it in Marvelous Designer. The Pop Princess warmers passed in game on their first drape
   (1.0.0.8: "They look absoltuely perfect. Don't change a thing.").
-- **A fitted garment with set-in sleeves or a collar:** start from Larian's mesh (next section). The Hello Owlie jacket,
-  draped in A pose and skinned to arms-down, was "a complete total mess" in game (1.0.0.7) after passing every check at
-  rest; in the game's idle it crossed itself 3,360 times against 360 for the jacket cut from Larian's.
+- **A cloth garment with real reference clothing** (Larian's or a well-made mod's garment of a similar shape): cut it
+  from that mesh (next section). Marvelous Designer is not required.
+- **A cloth garment with no real reference clothing** (tops, dresses, skirts, jackets, a collar sewn to a neckline): draft
+  it (stage 2b, `pattern-drafting.md`), then sew and drape it in Marvelous Designer in the game's rest pose. The Hello
+  Owlie jacket, traced rather than drafted and draped in A pose but skinned arms-down, was "a complete total mess" in
+  game (1.0.0.7); the user, 2026-12-04, put that down to not using MD properly (`marvelous-designer.md` §1).
 - **Blender's own cloth** settles tails and stacked hems resting on a shoe (`trousers.md`), but didn't bunch a knit
   tube on a limb.
 The method, the checks a drape needs before it is a game mesh, and its maps are in `marvelous-designer.md`; the tools'

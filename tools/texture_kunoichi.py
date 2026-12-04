@@ -2,7 +2,11 @@
 
   blender.cmd --background reference/game/workbench/kunoichi.blend --python-exit-code 1
       --python tools/texture_kunoichi.py -- --item=clothes|footwear|accessories [--rebake] [--out=<dir>]
-      [--satin-rough=0.55] [--stretch-rough=0.80]
+      [--satin-rough=0.55] [--stretch-rough=0.80] [--flat]
+
+--flat: placeholder maps for a fit test (the user, 2026-12-04, while the look is undecided: "Go with option 1"): each
+material one flat tone and roughness, a flat normal map, no AO, no scans, folds or wrinkles; the eyelets stay as flat
+brass rings and the colour areas and dye channels are as below.
 
 A fork of tools/texture_harlequin.py (its world-space reading, AO, badge and encoding). It never saves the .blend. Writes
 projects/kunoichi-<item>/art/textures/{BM,NM,PM,MSK}.png, art/material.json (shader, masks, dye defaults) and
@@ -77,7 +81,9 @@ MATS = {
 SETS = dict(clothes={"satin", "white"}, footwear={"stretch", "sole", "footbed"}, accessories={"satin", "wood"})[ITEM]
 PIECE_MAT = {"KN_Skirt": "satin", "KN_Top": "satin", "KN_TopCords": "satin", "KN_Headband": "satin",
              "KN_HeadbandTails": "satin", "KN_Legging": "stretch", "KN_Fan": "wood"}       # the rest is white
-REGION_MAT = {("KN_Sandals", 3): "sole", ("KN_Sandals", 4): "footbed"}
+FLAT = "flat" in OPT
+REGION_MAT = {("KN_Sandals", 3): "sole", ("KN_Sandals", 4): "footbed", ("KN_TopBow", 6): "metal",   # the nape bow's tips
+              ("KN_Top", 7): "white"}           # the collar facing by face; redrawn per texel below ("the collar facing")
 
 
 def log(*a):
@@ -144,6 +150,59 @@ for p, name in enumerate(names):
 PAINT_H, PAINT_TONE = np.zeros(n, np.float32), np.ones(n, np.float32)
 drawn = {}
 
+# ---------------------------------------------------------------------------------------------------- the collar facing
+# KN_Top is the Marvelous Designer drape (2026-12-04): every corner carries its place in its panel's flat pattern
+# (KN_MDUV, metres; KN_Piece 0 PanelR, 1 PanelL: tools/import_kunoichi_md_top.py). The white facing is the cloth within
+# the collar band's width of the panel's inner edge, measured in the pattern, per texel: the faces' own tag 7 (the
+# same rule, per face) drew a stepped edge. Where it ends, a stitched line: a faint groove and shade 0.8 mm wide [mine].
+FACING_SEAM = 0.8
+if "KN_Top" in names and "KN_MDUV" in bpy.data.objects["KN_Top"].data.attributes:
+    top = bpy.data.objects["KN_Top"]
+    me = top.data
+    prep = json.loads((ROOT / "reference/game/kunoichi/md-top/prep.json").read_text())
+    edge = np.array(prep["facing_edge_left"])
+    umax = prep["panel_uv_max"][0]
+    LUV = np.zeros(len(me.loops) * 3)
+    me.attributes["KN_MDUV"].data.foreach_get("vector", LUV)
+    LUV = LUV.reshape(-1, 3)[:, :2]
+    LV = np.zeros(len(me.loops), np.int64)
+    me.loops.foreach_get("vertex_index", LV)
+    VW = np.array([tuple(top.matrix_world @ v.co) for v in me.vertices])
+    LS = np.zeros(len(me.polygons), np.int64)
+    me.polygons.foreach_get("loop_start", LS)
+    PC = np.zeros(len(me.polygons), np.int64)
+    me.attributes["KN_Piece"].data.foreach_get("value", PC)
+    ts = np.flatnonzero(piece == names.index("KN_Top"))
+    f_ = face[ts]
+    c0, c1, c2 = LS[f_], LS[f_] + 1, LS[f_] + 2          # the drape's faces are triangles
+    A, B, C = VW[LV[c0]], VW[LV[c1]], VW[LV[c2]]
+    v0, v1, v2 = B - A, C - A, P[ts] - A
+    d00, d01, d11 = (v0 * v0).sum(1), (v0 * v1).sum(1), (v1 * v1).sum(1)
+    d20, d21 = (v2 * v0).sum(1), (v2 * v1).sum(1)
+    den = np.maximum(d00 * d11 - d01 * d01, 1e-20)
+    wb, wc = (d11 * d20 - d01 * d21) / den, (d00 * d21 - d01 * d20) / den
+    uvp = (1 - wb - wc)[:, None] * LUV[c0] + wb[:, None] * LUV[c1] + wc[:, None] * LUV[c2]
+    width = np.interp(edge[:-1, 2], [z / 100 - .0068 for z in (150, 157, 158.5)], [.022, .016, .014])   # COLLAR_W
+    dist = np.full(len(ts), 1.0)
+    for k in (0, 1):
+        E = edge[:, :2].copy()
+        if k == 0:                                         # PanelR: the left's pattern mirrored
+            E[:, 0] = umax - E[:, 0]
+        a_, ab = E[:-1], E[1:] - E[:-1]
+        sel = np.flatnonzero(PC[f_] == k)
+        for s0 in range(0, len(sel), 200000):
+            ii = sel[s0:s0 + 200000]
+            q = uvp[ii][:, None, :] - a_[None]
+            t = np.clip((q * ab[None]).sum(2) / np.maximum((ab * ab).sum(1), 1e-12)[None], 0, 1)
+            dd = np.linalg.norm(q - ab[None] * t[..., None], axis=2) - width[None]
+            dist[ii] = dd.min(1)                           # < 0 inside the facing, metres
+    white = dist < 0
+    mat[ts] = np.where(white, "white", "satin")
+    sm = np.abs(dist * 1000.0) < FACING_SEAM
+    PAINT_TONE[ts[sm]] *= (0.82 + 0.18 * np.abs(dist[sm] * 1000.0) / FACING_SEAM).astype(np.float32)
+    PAINT_H[ts[sm]] -= (0.12 * (1 - np.abs(dist[sm] * 1000.0) / FACING_SEAM)).astype(np.float32)
+    drawn["facing"] = dict(texels=int(white.sum()), of=len(ts), by_face_tag=int((region[ts] == 7).sum()))
+
 # ---------------------------------------------------------------------------------------------------- the fan
 # A closed folding fan (tools/create_kunoichi_accessories.py): a solid of stadium section, its faces toward and away from
 # the back the outer guards, its edges the stacked leaves with a rib between each pair (about 12 ribs: objects.md #14).
@@ -172,29 +231,17 @@ if "KN_Fan" in names:
     drawn["fan"] = dict(guard=int(guard.sum()), leaves=int((~guard & ~rib).sum()), ribs=int(rib.sum()), rivet=int(rivet.sum()))
 
 # ---------------------------------------------------------------------------------------------------- the eyelets
-# Where the side lacing's cords end on the top's panel (tools/create_kunoichi_top.py, eyelet()): cord vertices within
-# 4.5 mm of the panel (they end 3.8 mm off it, measured 2026-12-04), gathered into holes 8 mm apart. Each is a brass ring 1.6-2.8 mm round a dark hole [mine].
+# Where the side lacing's cords end on the top's panel (tools/create_kunoichi_top.py, eyelet(), KN_Eyelets). Each is a brass ring 1.6-2.8 mm round a dark hole [mine].
 EYE_IN, EYE_OUT = 1.6, 2.8
 if "KN_Top" in names and "KN_TopCords" in names:
     top = bpy.data.objects["KN_Top"]
     tv = [top.matrix_world @ v.co for v in top.data.vertices]
     tt = BVHTree.FromPolygons(tv, [tuple(p.vertices) for p in top.data.polygons])
     cords = bpy.data.objects["KN_TopCords"]
-    near = []
-    for v in cords.data.vertices:
-        q = tt.find_nearest(cords.matrix_world @ v.co, .0045)
-        if q[0] is not None:
-            near.append(np.array(q[0]))
-    holes = []
-    for q in near:
-        for h in holes:
-            if np.linalg.norm(h[0] / h[1] - q) < .008:
-                h[0] += q
-                h[1] += 1
-                break
-        else:
-            holes.append([q.copy(), 1])
-    centres = np.array([h[0] / h[1] for h in holes]) if holes else np.zeros((0, 3))
+    # since the drape (2026-12-04) the cords are held CORD_CLEAR off the panels, so they end further than 4.5 mm from
+    # them: tools/create_kunoichi_top.py records the six eyelets (KN_Eyelets); each is painted where it meets the panel.
+    eyes = np.array(cords["KN_Eyelets"]).reshape(-1, 3)
+    centres = np.array([tuple(tt.find_nearest(Vector(q))[0]) for q in eyes])
     ts = np.flatnonzero(piece == names.index("KN_Top"))
     if len(centres):
         dd = np.min(np.linalg.norm(P[ts][:, None, :] - centres[None], axis=2), axis=1) * 1000.0
@@ -227,10 +274,13 @@ if OPT.get("badge", "0") == "1" and "badge" in UVREP and "KN_Skirt" in names:
     BADGE_AT = (sk[label], BX[label], BY[label])
 
 ao_file = CACHE / "ao.npy"
-if "rebake" in OPT or not ao_file.exists() or ao_file.stat().st_mtime < Path(bpy.data.filepath).stat().st_mtime:
+if FLAT:
+    ao = np.ones(n, np.float32)
+elif "rebake" in OPT or not ao_file.exists() or ao_file.stat().st_mtime < Path(bpy.data.filepath).stat().st_mtime:
     np.save(ao_file, tl.bake_ao(meshes, AO_SIZE, AO_DISTANCE, AO_SAMPLES))
     log("AO baked, %.0f s" % (time.time() - T0))
-ao = tl.sample_ao(np.load(ao_file), idx, SIZE).astype(np.float32)
+if not FLAT:
+    ao = tl.sample_ao(np.load(ao_file), idx, SIZE).astype(np.float32)
 
 # ---------------------------------------------------------------------------------------------------- materials
 tone = np.zeros(n, np.float32)
@@ -248,7 +298,10 @@ for key in sorted(set(mat.tolist())):
     dye[sel] = M["dye"]
     rough[sel] = M["rough"]
     metal[sel] = M.get("metal", 0.0)
-    if M["scan"]:
+    if FLAT:                                         # matte cloth: no sheen to read as satin or leather [mine]
+        tone[sel] = M["tone"]
+        rough[sel] = M["rough"] if M.get("metal") else max(M["rough"], 0.80)
+    elif M["scan"]:
         stem, tile, tilt = SCANS[M["scan"]]
         disp, rmap, diff = (scan(stem, k) for k in ("disp", "rough", "diff"))
         amp = tl.tile_slope_amplitude(disp, tile, tilt)
@@ -284,9 +337,8 @@ FOLD_SCALE = float(OPT.get("folds", 1.0))
 FANS = {  # piece: [(anchor mm, axis, spacing mm, radius mm, reach (full, gone) mm, sector, away)]
     # radius: the folds are `spacing` apart there and start from half of it (closer in they crowd and step); away: the
     # direction off the cloth, where the fan's angle wraps (texlib.fan_folds wraps it along -(axis x z))
-    "KN_Top": [((-98, 105, 1293), (0, 1, 0), 30.0, 110.0, (150, 220), None, (-1, 0, -1)),   # from the wrap's corner over the cups
-               ((45, 100, 1530), (0, 1, 0), 20.0, 55.0, (70, 115), None, (0, 0, 1)),     # the halter's gathers at the neck
-               ((-45, 100, 1530), (0, 1, 0), 20.0, 55.0, (70, 115), None, (0, 0, 1))],
+    # KN_Top: none since the Marvelous Designer drape (2026-12-04): its folds are in the mesh. The 1.0.0.1 shell had
+    # three painted fans (from the wrap's corner over the cups; the halter's gathers at each side of the neck).
     "KN_Skirt": [((0, 135, 1021), (0, 1, 0), 58.0, 170.0, (240, 360), "front", (0, 0, 1)),  # from the belt knot down the apron
                  ((150, 40, 1070), (1, 0.3, 0), 58.0, 170.0, (280, 420), "left", (0, 0, 1)),   # from the hips round the sides
                  ((-150, 40, 1070), (-1, 0.3, 0), 58.0, 170.0, (280, 420), "right", (0, 0, 1)),
@@ -311,12 +363,13 @@ def turn_to(pm, anc, axis, away):
 # Round 2 (2026-12-04): round 1's wrinkles (0.5 mm, 12-15 mm across, the scarf's) crumpled the panels like crinkled
 # leather and drew wood grain on the tails; the panels' drape folds were too faint at 40 mm. Now the folds are 58 mm
 # apart on the skirt, 30 on the top (still 0.078 deep for their spacing) and the wrinkles faint and long [mine].
-WRINKLE = dict(KN_Top=(0.22, 80.0, 30.0, None), KN_Skirt=(0.25, 90.0, 35.0, None), KN_TopCords=None,
+WRINKLE = dict(KN_Top=(0.10, 80.0, 30.0, None),   # KN_Top: 0.22 before the drape's real folds [mine]
+               KN_Skirt=(0.25, 90.0, 35.0, None), KN_TopCords=None,
                KN_Headband=(0.2, 60.0, 14.0, None), KN_HeadbandTails=(0.35, 90.0, 16.0, (1.0, 0.0, 0.0)))   # tails: along them
 FOLD_H = np.zeros(n, np.float32)
 fold_rep = {}
 for name in names:
-    if name not in FANS and not WRINKLE.get(name):
+    if FLAT or (name not in FANS and not WRINKLE.get(name)):
         continue
     ps = np.flatnonzero(piece == names.index(name))
     pm = mm[ps].astype(np.float32)
@@ -346,6 +399,8 @@ fh = np.clip(FOLD_H / 1.5, -1, 1)
 tone[sat] *= (1 + np.where(fh[sat] > 0, 0.03, 0.08) * fh[sat])
 rough[sat] -= 0.06 * fh[sat]
 log("folds", json.dumps(fold_rep))
+if FLAT:
+    PAINT_H[:] = 0
 H += PAINT_H
 tone *= PAINT_TONE
 log("materials", {k: int((mat == k).sum()) for k in sorted(set(mat.tolist()))}, "%.0f s" % (time.time() - T0))

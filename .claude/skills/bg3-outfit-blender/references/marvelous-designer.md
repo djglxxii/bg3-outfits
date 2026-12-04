@@ -1,25 +1,41 @@
-# Draping in Marvelous Designer: when it fits, how to drape, how to bring the drape in
+# Sewing and draping in Marvelous Designer: when, how to drape, how to bring the drape in
 
-Marvelous Designer (MD) makes folds that read as cloth: uneven, stacked, each one different. One kind of garment has
-passed in game this way, and one failed. This guide says which is which, how the one that passed was made, and the
-checks a drape needs before it is a game mesh. The tool's quirks (the md-mcp bridge, API calls, what blocks) are in
-`docs/drape-tools.md`. The full record: `docs/developer-handbook.md`, 2026-12-03 "Bunched tubes" and "Bunching a tube
-in Marvelous Designer"; `docs/validation.md`, "Pop Princess Marvelous Designer warmers 1.0.0.8" and "Hello Owlie jacket
-from Marvelous Designer, 1.0.0.7".
+Marvelous Designer (MD) is the tool built for making a garment as a real one is made: flat pieces drafted from
+measurements, sewn, put on a body and settled by the fabric. It is not required: use it only for a garment with no real
+reference clothing to start from (drafted at stage 2b, `pattern-drafting.md`) and for a tube whose folds are the look.
+The user, 2026-12-04: "MD isn't required, I think it should only be used when we have no real reference clothing." Its
+folds read as cloth: uneven, stacked, each one different. A bunched tube has passed in game this way; a jacket failed,
+by how it was made, not by the tool (§1). This guide says how to drape, and the checks a drape needs before it is a game
+mesh. The tool's quirks (the md-mcp bridge, API calls, what blocks) are in `docs/drape-tools.md`. The full record:
+`docs/developer-handbook.md`, 2026-12-03 "Bunched tubes" and "Bunching a tube in Marvelous Designer", 2026-12-04 the
+Kunoichi top entries and "No drafting layer"; `docs/validation.md`, "Pop Princess Marvelous Designer warmers 1.0.0.8"
+and "Hello Owlie jacket from Marvelous Designer, 1.0.0.7".
 
-## 1. Choose the route by what makes the garment's look
+## 1. Choose the route by what the garment is
 
-- **Folds that are the look, on a loose tube held at one end: drape it.** Leg warmers, slouch socks, pushed-up sleeves,
-  scrunched cuffs: a knit or jersey tube gathered on a limb, held by a band or cuff and stopped by a shoe, the wrist or
-  the elbow. The Pop Princess warmers passed in game on their first drape (1.0.0.8, the user: "They look absoltuely
-  perfect. Don't change a thing."), where three hand-built versions had each needed rounds of review.
-- **A fitted garment with set-in sleeves or a collar: start from Larian's mesh** (`modelling.md`, "Start from a garment
-  the game already wears"). The Hello Owlie jacket, cut as panels and draped in A pose, passed every check at rest and
-  was "a complete total mess" in game (1.0.0.7): 39,005 triangles of real wrinkles made with the arms out, skinned to
-  arms-down, crossed themselves 3,360 times in the idle against 360 for the jacket cut from Larian's.
-- **MD is also a construction check** for a garment built another way: a collar cut in one with the front stands until
-  its roll line is pressed; fabric decides the hang (`modelling.md`, "First: what object is it?"). Judge a drape by how
-  it hangs, not by its distance from the picture.
+- **First, real reference clothing.** When Larian's or a well-made mod's garment has a similar shape, cut it and
+  change as little as the design needs (`modelling.md`, "Start from a garment the game already wears"); MD is not
+  used. Dragon Officer's dress (Larian's doublet) and Hello Owlie's jacket (Larian's coat) passed in game that way.
+- **No real reference clothing: draft it, then sew and drape it here** (tops, dresses, skirts, trousers, jackets,
+  a collar sewn to a neckline). Draft the pieces first (`pattern-drafting.md`), build and sew them by API (§8), drape on
+  the body in the game's rest pose, look at it alone, then on the body. Changes go into the pattern, then drape again.
+- **Folds that are the look, on a loose tube held at one end:** the same tool, with folds made by length between two
+  stops (§3). Leg warmers, slouch socks, pushed-up sleeves, scrunched cuffs. The Pop Princess warmers passed in game on
+  their first drape (1.0.0.8, the user: "They look absoltuely perfect. Don't change a thing."), where three hand-built
+  versions had each needed rounds of review.
+- **Why the Hello Owlie jacket failed, and what not to repeat.** Cut as panels and draped in A pose, it passed every
+  check at rest and was "a complete total mess" in game (1.0.0.7): 39,005 triangles of real wrinkles made with the arms
+  out, skinned to arms-down, crossed themselves 3,360 times in the idle against 360 for the jacket cut from Larian's.
+  The user, 2026-12-04: moving away from MD after it "was due to not understanding how to use it properly". The faults
+  were the method: panels traced from a shape, not drafted; draped in one pose and skinned in another; unlined
+  sleeves on a one-sided shader. Drape in the pose you skin, give the cloth its thickness, and keep the wrinkles that
+  only an arm pose makes out of the mesh (the normal map carries fine wrinkles, `folds.md`).
+- **Larian's mesh stays a route** when an existing garment fits the design closely: it brings a cut, walls, weights
+  and UVs that already work in the game's motion (`modelling.md`, "Start from a garment the game already wears"). Its
+  shape is also a good source of numbers for a drafted block.
+- **MD is also a construction check:** a collar cut in one with the front stands until its roll line is pressed;
+  fabric decides the hang (`modelling.md`, "First: what object is it?"). Judge a drape by how it hangs, not by its
+  distance from the picture.
 - **Not Blender's own cloth for bunched knit.** A tube dropped onto the shoe with the Y2K jeans' settings crumpled into
   1-2 cm wrinkles clinging to the shin; a stiffer second round was still moving 18-46 mm a frame after 20 minutes
   (handbook 2026-12-02, "Slouched knit rolls are an object, not a cloth drop"). The jeans' stacked hem worked because it
@@ -107,3 +123,37 @@ A straight tile of the material along the pattern's own UVs (`tools/pop_princess
 aligned by their phase and averaged, each row levelled, mirror-tiled with the normal's Y negated in the mirrored rows.
 Averaging the rolled warmer's curved island without aligning blurred the rib away. A knit's own rules are in
 `texturing.md` §2, "A pattern round a ring closes on its seam".
+
+## 8. A drafted garment: build, sew, drape (MD 2025.2)
+
+What the Kunoichi top (2026-12-04) and the warmers taught about putting a drafted pattern into MD. Not yet passed in
+game as a drafted garment: add each result here.
+- **Build the pieces from the pattern, not from a mesh.** `patternlib` writes each piece's outline in mm with its
+  edges named (`pattern-drafting.md` §4); the MD script makes each piece from those points
+  (`CreatePatternWithPoints` or md-mcp's `create_pattern`), names it, and places it at the body's arrangement points or
+  by import. Importing a flattened shell (`ImportObjectType = 2`, `bTrace2DPatternsUVMap`) still works for placing a
+  piece, but a shell flattened from a surface traced to the picture is not a draft: that was 1.0.0.2's fault.
+- **Sewing joins whole lines only** (no `AddSeamlinePairGroupPartial` in 2025.2), and an outline splits into lines only
+  at corners. Put a corner wherever a seam starts or stops; a side edge that runs smoothly into the armhole is one
+  line, and a 6 mm step made it two.
+- **Find the lines by where they are, not by number.** `GetPatternInputInformation` gives each line's ends in 2D; match
+  them to `patternlib`'s named edges by position. Never try mirrors to match: a near-symmetric piece matches a mirror as
+  well, and the Kunoichi panels were sewn to the far end of the back piece (stretched 30-40%, slumped).
+- **What is held must be held.** Panels hung from the neck alone slid off the bust; freeze what holds the garment in
+  place (a laced band, a waistband on the hips) or sew the panels to something that is held.
+- **Tension is in the pattern.** A panel meant to be pulled taut is cut shorter than the body (negative ease) in
+  `patternlib`; as a quick test, `SetHeightShrinkagePercentage` / width shrinkage below 100% does the same. On the
+  Kunoichi panels 4% left folds, 8% none above the band, 12% stretched the armholes. Carry the picked value back
+  into the pattern's numbers.
+- **The avatar needs what stops a strap:** HUM_F's mesh ends at the neck's base; give it an outward-facing neck and a
+  closed head, or a strap rides off or is pushed inside.
+- **The pose.** The avatar is the body in the game's rest pose. Sleeves that need arm room are draped with the arms
+  where the game's rest pose has them; a garment draped with the arms raised and then lowered keeps folds the
+  skinning can't undo (§1).
+- **Cost:** two bodice panels at 6 mm particles came to about 9,900 triangles; a 600-frame settle takes about 6 s on
+  the CPU solver.
+- **Bring it in** with `mdlib` (§5) and the pattern's own UVs: MD's OBJ texture coordinates are each piece's pattern,
+  stored per corner, then laid out with `uvlib.lay_out(..., given=)` (2 islands, density 0.98-1.02, no flips on the
+  Kunoichi top). Sewn pieces meet at a slant and cross along the seam: lap one over the other by under a millimetre.
+  A band sewn to a panel takes the panel's weights; overlapping layers share one set of weights near each other
+  (`skinning.md`).

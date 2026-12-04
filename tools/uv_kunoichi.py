@@ -49,12 +49,14 @@ objs = [o for o in bpy.data.collections[COLL].objects if o.type == "MESH" and o.
 DENSITY = dict(main=1.0, trim=0.8, wood=0.8, sole=0.6, inner=0.5, badge=1.9)
 SHARP = math.radians(55.0)
 CELL = 0.18                                                      # strips are cut across between cells this big [mine]
+CORD_CELL = 0.04    # the side lacing's cords: each fold where a cord turns tightly (under the back knot, into an eyelet)
+                    # stays in a short piece; at 18 cm, 6,205 of 8,544 faces were re-unwrapped into 744 islands [mine]
 APEX = 1.030 - .0068                                             # the skirt's panels part below this (tools/skin_kunoichi.py)
 PIECE = {"KN_Skirt": "main", "KN_Top": "main", "KN_Legging": "main", "KN_Headband": "main", "KN_HeadbandTails": "main",
          "KN_Fan": "wood", "KN_Brief": "inner"}
 TAGGED = {("KN_Brief", 6): "trim",                                # the brief's hip cords
           ("KN_Sandals", 3): "sole", ("KN_Sandals", 4): "inner"}  # the sole's rim, the footbed under the foot
-STRIPS = {"KN_SkirtPiping", "KN_TopBands", "KN_TopCords", "KN_Belt", "KN_FanCord", "KN_LegPiping", "KN_HeadbandTails",
+STRIPS = {"KN_SkirtPiping", "KN_TopCords", "KN_Belt", "KN_FanCord", "KN_LegPiping", "KN_HeadbandTails",
           "KN_Headband", "KN_Brief", "KN_Sandals", "KN_TopBow", "KN_SkirtTassels"}
 
 
@@ -120,12 +122,18 @@ def layout_for(name):
         if name == "KN_Skirt":
             pan = skirt_panels(faces)
             seams |= between(faces, lambda f: pan[f])
-        elif name == "KN_Top":                                   # left and right: down the centre front and back
-            seams |= between(faces, lambda f: f.calc_center_median().x > 0)
-            # each panel's tip, where the armhole meets the neckline under the strap, apart: unwrapped with its panel it
-            # folded (41 cells at x +-60, z 1.507) and the local re-solve flipped 22 faces [mine: across at z 1.49]
-            seams |= between(faces, lambda f: f.calc_center_median().z > 1.49)
-            seams |= sharp_seams(faces)
+        elif name in ("KN_Top", "KN_TopBands"):                 # the made-to-measure top: its pattern pieces, as cut
+            # Each face knows its MD pattern piece (KN_Piece) and side (KN_Side: 0 outer, 1 inner, 2 the rounded edge,
+            # tools/import_kunoichi_made_top.py). Cut between pieces and between sides: each piece's outer face and its
+            # inner face are islands of their own, unwrapped from a drape that stretches the pattern less than 3%.
+            # The inner faces of the panels get the inner density (seen only at the edges); the bands' inner faces are
+            # the collar's inside, in view, so trim. The rounded edge stays on its piece's outer face, a fringe round
+            # it: cut off into 6 cm cells it made 98 islands and took the atlas from 51% to 41% full.
+            pc, sd = bm.faces.layers.int.get("KN_Piece"), bm.faces.layers.int.get("KN_Side")
+            seams |= between(faces, lambda f: (f[pc], f[sd] == 1))
+            for f in faces:
+                groups[f.index] = "inner" if name == "KN_Top" and f[sd] == 1 else ("main" if name == "KN_Top" else "trim")
+            print(f"OUT {name}: pieces {sorted({f[pc] for f in faces})}, sides {sorted({f[sd] for f in faces})}", flush=True)
         elif name == "KN_Legging":                                # a front and a back half a leg, the seams down its sides
             # each leg's centre at each 1 cm of height: a fixed y (the Harlequin stockings' -0.040) ran across the
             # Achilles at a slant and folded there (18 cells at 2048) [mine]
@@ -142,9 +150,11 @@ def layout_for(name):
         else:
             seams |= sharp_seams(faces)
             if name in STRIPS:
+                step = CORD_CELL if name == "KN_TopCords" else CELL
+
                 def cell(f):
                     c = f.calc_center_median()
-                    return (int(c.z // CELL), c.x > 0, c.y > -0.012)
+                    return (int(c.z // step), int(c.x // step) if step < CELL else c.x > 0, c.y > -0.012)
                 seams |= between(faces, cell)
         cuts, odd = ul.cut_each(faces, seams, co)
         seams |= cuts
@@ -192,6 +202,10 @@ def groups_now():
     for o in objs:
         t_ = o.data.attributes.get("KN_Region")
         face_group[o.name] = {i: group_of(o.name, t_.data[i].value if t_ else 0) for i in range(len(o.data.polygons))}
+        sd = o.data.attributes.get("KN_Side") if o.name in ("KN_Top", "KN_TopBands") else None
+        if sd:                                                   # as layout_for: the panels' inner faces are inner
+            for i in range(len(o.data.polygons)):
+                face_group[o.name][i] = "inner" if o.name == "KN_Top" and sd.data[i].value == 1 else                     ("main" if o.name == "KN_Top" else "trim")
     return face_group
 
 
@@ -282,6 +296,8 @@ laid = {o.name: list(range(len(o.data.polygons))) for o in objs}
 for o in bpy.context.scene.objects:
     o.select_set(False)
 face_group, info = ul.lay_out(objs, laid, {o.name: layout_for(o.name) for o in objs}, "KN_Region", DENSITY)
+# (the 1.0.0.2 top was laid out from its drape's flat patterns, given={"KN_Top": "KN_MDUV"}; the made-to-measure top,
+# thick, is cut by piece and side and unwrapped: its pattern coordinates would cover only the outer face)
 for o in objs:      # small folds inside an island (the top by its neckline, the legging at the ankle's back): re-solve them
     if o.name in ("KN_Legging",):
         r = ul.unfold_islands(o, laid[o.name])
@@ -303,6 +319,12 @@ for o in objs:                                                   # a quad concav
     if moved or left_:
         unflipped[o.name] = (moved, left_)
 print("OUT unflipped (corners moved, triangles still flipped)", unflipped)
+split = {o.name: k for o in objs if (k := ul.split_concave(o))}
+print("OUT concave quads split on their good diagonal", split)
+if split:                                                        # the new faces need their groups for the report
+    face_group.update({k: v for k, v in groups_now().items() if k in split})
+detached = {o.name: d for o in objs if o.name in ("KN_TopCords", "KN_TopBow") and (d := ul.detach_folds(o))}
+print("OUT folded faces given their own UVs (plain cord)", detached)
 report, layout = ul.uv_report(objs, {o.name: (0, 0) for o in objs}, face_group, SIZE, MARGIN, DENSITY, info)
 REPORT.parent.mkdir(parents=True, exist_ok=True)
 REPORT.write_text(json.dumps(report, indent=1, default=str) + "\n", encoding="utf-8")

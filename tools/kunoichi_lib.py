@@ -119,11 +119,26 @@ def ladder(L, R, base_l, base_r, tol=.0015):
     return F
 
 
+def inside_dropped(part, c, rad):
+    """`part` without the faces wholly inside the ball (c, rad), its vertices compacted. A bow's loop pinches where it
+    turns into the knot: there the turn is tighter than the cord, the tube's inside collapses to a point, the point gets
+    no tangent, and Divine refuses the GLB (the Kunoichi nape bow, 2026-12-04). Hidden in the knot's ball, it goes."""
+    keep = [k for k, f in enumerate(part.faces) if max((part.verts[i] - c).length for i in f) > rad]
+    used = sorted({i for k in keep for i in part.faces[k]})
+    remap = {o: j for j, o in enumerate(used)}
+    q = ml.Part()
+    q.verts = [part.verts[i] for i in used]
+    q.faces = [tuple(remap[i] for i in part.faces[k]) for k in keep]
+    q.tags = [part.tags[k] for k in keep]
+    return q
+
+
 def bow(knot, out, side, r, loop=(.030, .014), rise=.1, lift=.0, tails=(), tail_r=None, tassel_scale=.8, tag=0, sides=10,
-        place=None, tassel_down=None):
+        place=None, tassel_down=None, open_in_knot=False):
     """A tied bow: a knot (a ball), two flat loops either side along `side` (rising `rise` x width at their far ends; below
     0 they droop), lifted `lift` off the surface they lie on (out), and tails: each a list of points from the knot down,
-    ending in a tassel when tassel_scale > 0. `place(q, lift)` puts a loop point on a curved surface (default: the plane)."""
+    ending in a tassel when tassel_scale > 0. `place(q, lift)` puts a loop point on a curved surface (default: the plane).
+    open_in_knot: the loops' faces wholly inside the knot's ball are dropped (inside_dropped)."""
     p = ml.Part()
     out, side = out.normalized(), side.normalized()
     up = out.cross(side).normalized()
@@ -144,7 +159,8 @@ def bow(knot, out, side, r, loop=(.030, .014), rise=.1, lift=.0, tails=(), tail_
                 q, o = q + out * lf, out
             pts.append(q)
             outs.append(o)
-        p.extend(loop_tube(pts, r * .9, sides, tag, outs))
+        lt = loop_tube(pts, r * .9, sides, tag, outs)
+        p.extend(inside_dropped(lt, knot, r * 1.9 * .97) if open_in_knot else lt)
     for k, tl in enumerate(tails):
         p.extend(cord(tl, tail_r or r * .9, sides, tag, outs=[out] * len(tl)))
         if tassel_scale:

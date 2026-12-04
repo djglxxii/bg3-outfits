@@ -94,8 +94,11 @@ decisions are under "Review questions" at the end.
   (mod.io ID `6413186`) for reaching the Tutorial Chest in games already in progress. It is optional, so it is not a
   mod.io dependency. Its warning that the camp copy is cleared on every load is repeated here.
 - **Tags:**
-  - Type: **Equipment**
-  - Equipment: what the live pages use (**Other** on Derethee's and Aerobics', read 2026-11-25)
+  - The same set on every outfit (the user, 2026-12-04: "make sure all my outfit mods tags are consistent"; all seven
+    live pages checked and set through the API that day): Type **Equipment** and **For Fun**, Equipment **Other**,
+    the body types and races below, Language **English**. Nothing else (no "Other Customisation").
+  - Type: **Equipment**, **For Fun**
+  - Equipment: **Other**
   - Character Customisation: **{{BODY_TAGS}}**
   - Races: **{{RACE_TAGS}}**, each seen in game (review question 1)
   - Languages: **English**

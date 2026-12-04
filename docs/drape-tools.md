@@ -28,8 +28,9 @@ and "Pop Princess Marvelous Designer warmers 1.0.0.8".
 - What it was good for: construction. A collar cut in one with the front stands until its roll line is pressed, as real
   cloth does; fabric decides the hang; raised A-pose arms drag the back up, and the sag goes when the arms come down.
   Those are in the skill (`references/modelling.md`, "First: what object is it?").
-- For a fitted garment with sleeves or a collar, start from Larian's mesh instead
-  (`.claude/skills/bg3-outfit-blender/references/marvelous-designer.md` §1).
+- The user, 2026-12-04: turning away from MD after the jacket "was due to not understanding how to use it properly".
+  MD is not required: drafted cloth garments, only those with no real reference clothing, go through MD, draped in the pose they are skinned in
+  (`.claude/skills/bg3-outfit-blender/references/marvelous-designer.md` §1, §8; `references/pattern-drafting.md`).
 - The user on hand steps: "if it's simple operations in MD then I'm okay doing them. but if it requires discrete
   adjustments I'd rather not have to do those."
 

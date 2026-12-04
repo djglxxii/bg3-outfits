@@ -69,6 +69,7 @@ VIEWS = {  # name: (piece followed, rest target, direction, ortho scale, near)
     "hips-side": ("KN_Skirt", (.18, 0, .90), (1, .1, .05), .75, 4.0),
     "top": ("KN_Top", (0, .05, 1.42), (.4, 1, .05), .55, 4.0),
     "top-above": ("KN_Top", (0, .05, 1.42), (.3, 1, .9), .55, 4.0),     # for loops that pitch the torso forward
+    "top-hem": ("KN_Top", (0, .12, 1.29), (.2, 1, -.6), .22, 4.0),        # the wrap's front hem, from below
     "top-back": ("KN_TopBands", (0, -.06, 1.40), (-.3, -1, .05), .55, 4.0),
     "top-side": ("KN_TopCords", (.13, 0, 1.33), (1, -.2, .05), .45, 4.0),
     "head-back": ("KN_HeadbandTails", (0, -.11, 1.60), (-.4, -1, .05), .50, 4.0),

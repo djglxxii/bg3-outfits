@@ -189,6 +189,7 @@ def boundary_loop(bm):
 
 
 HEM_STRIP = []
+INNER_EDGE = []
 
 
 def extend_edges(bm):
@@ -237,6 +238,7 @@ def extend_edges(bm):
             bm.faces.new((vs[i], vs[i + 1], new[i + 1], new[i]))
         return vs, new
     vi, ni = grow(inner, lambda q: collar_half(q.z))
+    INNER_EDGE[:] = [(v.co.copy(), w.co.z) for v, w in zip(ni, vi)]   # the facing's edge, and the height its width is read at
     # the hem band is its own strip below the panel's hem (frozen in MD: it is laced tight round the ribs)
     hv = [VS[loop[k]] for k in hem]
     top = [v.co.copy() for v in hv]
@@ -466,7 +468,10 @@ def prep():
     VB, UVB, FB = back_piece(BTB, cy)
     UVB = UVB - UVB.min(0)
     write_obj(OUT / "back.obj", VB, FB, UVB, "Back")
-    meta = dict(ease=ease, panel_cm=[float(UV[:, 0].max() * 100), float(UV[:, 1].max() * 100)])
+    ii = [int(np.argmin(np.linalg.norm(P - np.array(q[:]), axis=1))) for q, _ in INNER_EDGE]
+    meta = dict(ease=ease, panel_cm=[float(UV[:, 0].max() * 100), float(UV[:, 1].max() * 100)],
+                panel_uv_max=[float(UV[:, 0].max()), float(UV[:, 1].max())],
+                facing_edge_left=[[float(UV[i, 0]), float(UV[i, 1]), float(zz)] for i, (_, zz) in zip(ii, INNER_EDGE)])
     (OUT / "prep.json").write_text(json.dumps(meta, indent=1))
     print("OUT wrote", OUT)
 

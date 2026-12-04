@@ -592,6 +592,43 @@ BANDS.extend(hem_band(A_BAND_B, -math.pi - A_BAND_B, 160))
 print(f"OUT hem band: front {math.degrees(A_BAND_F):.1f}..{180 - math.degrees(A_BAND_F):.1f} deg, back ends at "
       f"{math.degrees(A_BAND_B):.1f} deg; side gap {100 * (at(A_BAND_F, HEM_F) - at(A_BAND_B, HEM_B)).length:.1f} cm")
 
+# --- since 2026-12-04 the top and its bands are a Marvelous Designer drape (tools/kunoichi_md_top.py,
+# tools/import_kunoichi_md_top.py): --cords-only lays the bow and the cords again on it and keeps KN_Top and KN_TopBands.
+# Each laid point is lifted off the drape's surfaces where it would come nearer than a cord's radius + CORD_CLEAR, and
+# the eyelets sit EYELET_IN in from the drape's own side edges.
+CORDS_ONLY = "--cords-only" in ARGS
+CORD_CLEAR = .0020                                    # [mine: 0.8 mm left the back knot and the side tie through the bands, 42 and 16 pairs]
+if CORDS_ONLY:
+    _dv, _df = [], []
+    for _n in ("KN_Top", "KN_TopBands"):
+        _o = bpy.data.objects[_n]
+        _b = len(_dv)
+        _dv += [_o.matrix_world @ v.co for v in _o.data.vertices]
+        _df += [tuple(i + _b for i in p.vertices) for p in _o.data.polygons]
+    DRAPE = BVHTree.FromPolygons(_dv, _df)
+    _onto_shell = onto
+
+    def onto(q, out=0.0):  # noqa: F811 - the drape's version
+        p, n = _onto_shell(q, out)
+        if out <= 0:
+            return p, n
+        hit = DRAPE.find_nearest(p, .03)
+        if hit[0] is not None:
+            s = (p - hit[0]).dot(hit[1])
+            need = CORD_R + CORD_CLEAR - s
+            if need > 0:
+                p = p + n * need
+        return p, n
+
+    import bmesh as _bm
+    _top = bpy.data.objects["KN_Top"]
+    _b = _bm.new()
+    _b.from_mesh(_top.data)
+    _TV = np.array([tuple(_top.matrix_world @ v.co) for v in _top.data.vertices])
+    _SIDE = np.array([_TV[v.index] for v in _b.verts if v.is_boundary and abs(_TV[v.index][0]) > .09
+                      and .03 < _TV[v.index][1] < .09 and 1.29 < _TV[v.index][2] < 1.38])
+    _b.free()
+
 
 # --- the nape bow -----------------------------------------------------------------------------------------------------------
 def place(q, lift):
@@ -632,8 +669,17 @@ def cord_part(path, tag=5):
     return kl.cord(path, CORD_R, 8, tag, outs=[onto(q)[1] for q in path], tip=.6)
 
 
-def eyelet(z):
-    """A lacing hole on the panel, EYELET_IN from its side edge (painted; the cord ends on it)."""
+def eyelet(z, s=1):
+    """A lacing hole on the panel, EYELET_IN from its side edge (painted; the cord ends on it). s: 1 her left, -1 her
+    right (the drape only: the 1.0.0.1 shell's right side is the left's mirror)."""
+    if CORDS_ONLY:                                   # on the drape: that side edge's point at z, EYELET_IN forward
+        e = _SIDE[(_SIDE[:, 0] * s > 0)]
+        b = e[np.argmin(np.abs(e[:, 2] - z))]
+        d = np.linalg.norm(_TV - b, axis=1)
+        ring = (d > EYELET_IN - .0015) & (d < EYELET_IN + .0015)
+        lvl = ring & (np.abs(_TV[:, 2] - z) < .004)     # level with its height: the most forward alone slid 1.1 cm down on her right
+        c = _TV[lvl if lvl.any() else ring]
+        return Vector(c[np.argmax(c[:, 1])])
     a = side_angle(z)
     return at(a + EYELET_IN / radius(a, z), z)
 
@@ -665,9 +711,26 @@ for path in (lower_back + lower_lace[1:], top_lace):
     CL_LEFT.extend(cord_part(path))
 CORDS = ml.Part()
 CORDS.extend(CL_LEFT)
-CORDS.extend(CL_LEFT.mirrored())
-CORDS.extend(cord_part(upper_back + upper_lace[1:]).mirrored())                   # her right: the upper cord ends at the low eyelet
-CORDS.extend(cord_part(upper_back + upper_lace[1:] + tie[1:]))                    # her left: on down to the side bow, one cord
+if CORDS_ONLY:     # her right laid on its own panel's edge: the drape isn't symmetric (mirrored, its eyelets stood 2.7-4.8 mm off)
+    def _m(q):
+        return Vector((-q.x, q.y, q.z))
+    R1, R2, R3 = (eyelet(W(z), -1) for z in LACE_FRONT)
+    r_upper_back = lay([_m(q) for q in back_run(W(LACE_BACK[0]), BACK_KNOT_Z)[::-1]])
+    r_lower_back = lay([_m(q) for q in back_run(W(LACE_BACK[1]), BACK_KNOT_Z)[::-1]])
+    r_upper_lace = lay([_m(B_HI), R3])
+    r_lower_lace = lay([_m(B_LO), R2], over=[r_upper_lace])
+    r_top_lace = lay([R1, _m(B_HI)], over=[r_upper_lace, r_upper_back])
+    for path in (r_lower_back + r_lower_lace[1:], r_top_lace, r_upper_back + r_upper_lace[1:]):
+        CORDS.extend(cord_part(path))                                             # her right: the upper cord ends at the low eyelet
+    EYES = [F1, F2, F3, R1, R2, R3]
+else:
+    CORDS.extend(CL_LEFT.mirrored())
+    CORDS.extend(cord_part(upper_back + upper_lace[1:]).mirrored())               # her right: the upper cord ends at the low eyelet
+    EYES = [F1, F2, F3] + [Vector((-q.x, q.y, q.z)) for q in (F1, F2, F3)]
+# her left: on down to the side bow, one cord. It turns back at the low eyelet (from the back to the eyelet and back to
+# the side bow), so the tube's inside of that hairpin dips into the panel at the eyelet: 8 pairs, read as the cord
+# threading the painted eyelet. Rounding the turn made it 12.
+CORDS.extend(cord_part(upper_back + upper_lace[1:] + tie[1:]))                                                  # her left: on down to the side bow, one cord
 
 bk, bn = onto(at(-math.pi / 2, BACK_KNOT_Z), CORD_OUT + CORD_R * .9)
 b_tails = []
@@ -701,10 +764,21 @@ print(f"OUT lacing: eyelets at z {', '.join(f'{100 * (q.z + kl.SOLE):.1f}' for q
 # --- objects ----------------------------------------------------------------------------------------------------------------
 objs = {}
 for name, part in (("KN_Top", SHELL), ("KN_TopBands", BANDS), ("KN_TopBow", BOW), ("KN_TopCords", CORDS)):
+    if CORDS_ONLY and name in ("KN_Top", "KN_TopBands"):
+        objs[name] = bpy.data.objects[name]          # the drape, kept
+        continue
     ml.tidy(part)
     o, tris = ml.make_object(name, part, COLL, MAT, tag_attr="KN_Region")
+    if CORDS_ONLY:                                   # skinned later; keep it on the rig as the drape is
+        o.parent = rig
+        o.modifiers.new("Armature", "ARMATURE").object = rig
     objs[name] = o
     print(f"OUT {name}: {len(part.verts)} v, {tris} tris")
+    if name == "KN_TopCords":                        # the eyelets, for texture_kunoichi.py: her left's and their mirror
+        eyes = EYES
+        o["KN_Eyelets"] = [c for q in eyes for c in q]
+        if CORDS_ONLY:
+            print("OUT eyelets off the drape (mm): " + ", ".join(f"{1000 * DRAPE.find_nearest(q)[3]:.1f}" for q in eyes))
 
 # --- checks -----------------------------------------------------------------------------------------------------------------
 meshes = {n: ml.world_mesh(o, True) for n, o in objs.items()}
@@ -713,6 +787,22 @@ for other in ("KN_Skirt", "KN_Belt"):
         meshes[other] = ml.world_mesh(bpy.data.objects[other], True)
 own, pairs = ml.crossings(meshes)
 print(f"OUT crossings: self {own}; between {pairs}")
+if CORDS_ONLY:                                       # where the drape's pairs are, by the centimetre
+    for (pa, pb) in [k for k in pairs if "KN_Top" in k or "KN_TopBands" in k]:
+        Va, Fa = meshes[pa]
+        Vb, Fb = meshes[pb]
+        ta = BVHTree.FromPolygons(Va, Fa, all_triangles=True)
+        tb = BVHTree.FromPolygons(Vb, Fb, all_triangles=True)
+        spots = {}
+        for i, _j in ta.overlap(tb):
+            c = sum((Vector(Va[k]) for k in Fa[i]), Vector()) / len(Fa[i])
+            key = tuple(int(round(100 * x)) for x in c)
+            spots[key] = spots.get(key, 0) + 1
+            if "--detail" in ARGS:
+                cb = sum((Vector(Vb[k]) for k in Fb[_j]), Vector()) / 3
+                h = ta.find_nearest(cb)
+                print(f"OUT     {pb} tri at {[round(100 * x, 2) for x in cb]} off {1000 * (cb - h[0]).dot(h[1]):.1f} mm")
+        print(f"OUT   {pa} x {pb} at (cm): " + ", ".join(f"{k}: {n}" for k, n in sorted(spots.items(), key=lambda t: -t[1])[:8]))
 for n, o in objs.items():
     V = [o.matrix_world @ v.co for v in o.data.vertices]
     off = ml.skin_offsets(V, BT)

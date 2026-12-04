@@ -47,7 +47,7 @@ cycle that produces the pak; this skill starts when a pak is ready to ship or a 
 | --- | --- | --- |
 | List both accounts' mods, versions, downloads | `scripts/publish_status.py` | tested 2026-12-02 |
 | Read one mod.io mod (profile, live file, tags, comments) | `bg3_modio` `status` / `comments` | per MCP docs; `status` once hung 30 min |
-| Edit a mod.io listing, tags, dependencies, logo; reply; go live | `bg3_modio` (dry run; `apply=True`) | **writes untested** |
+| Edit a mod.io listing, tags, dependencies, logo; reply; go live | `bg3_modio` (dry run; `apply=True`) | tags tested 2026-12-04 (add and remove, seven pages); other writes untested |
 | Upload a mod.io file, or create a mod.io mod | Larian Toolkit, run by the user | existing cycle, `release.md` §3 |
 | Read one Nexus mod page and its files | `python -m bg3data.nexus status <layer>` | per MCP docs |
 | Upload a new Nexus file version + changelog | `python -m bg3data.nexus upload` (dry run; `--apply`) | **untested** |
@@ -90,7 +90,9 @@ config, outside this repo: propose the entry, and add it only on their yes.
   The same route took `summary` and `description` together on Camp Clothes Tailor and on the unpublished Outfit
   Pack draft. Creating a Nexus draft and filling its General, Media and Permissions steps in the browser passed
   (`references/browser-fallback.md`).
-- **Not tested:** any mod.io write (the token's write scope is unconfirmed); any Nexus file upload or changelog;
+- **Tested 2026-12-04:** mod.io tag writes with the access token: `POST` and `DELETE /tags` on seven outfit pages,
+  each re-read after (`bg3data.modio.tags` with `entry` pointed at the mod id; no `layers.json` entry was needed for that).
+- **Not tested:** any other mod.io write (edit, logo, deps, reply, golive); any Nexus file upload or changelog;
   the Publish control; `bg3_nexus_page`. The first live test of each is its own ask, on a mod the
   user names, with the dry run shown first. Mark each "tested" here and in the references once it passes.
 

@@ -8185,3 +8185,211 @@ the cover without launching the page. Evidence: docs/patreon-page.md, docs/patre
   (`SetHeightShrinkagePercentage` and width, `panel_h=` in `tools/kunoichi_md_top.py`) pulls them taut: 4% left
   some folds, 8% none above the band, 12% stretched the armholes (`projects/kunoichi/review/md-top-taut.png`). A shell
   flattened from a fitted surface is not a tight cut: give it negative ease where the garment is meant to be pulled.
+- 2026-12-04, same top, the 8% drape (h92) brought into the workbench (`tools/import_kunoichi_md_top.py`). What a drape
+  needs before it is a game piece:
+  - **Keep what MD can't hold.** The frozen back piece came in crumpled (its middle 2-4 mm tall from the first frame);
+    1.0.0.1's back band, passed in game, took its place. Take from the drape only the pieces it simulated.
+  - **Sewn pieces meet at a slant and cross along the seam** (hem band to panel: 23 pairs at rest, all 8-16 mm off the
+    skin). Lap one over the other: the band's vertices near the panel lifted 0.8 mm, fading out by 6 mm: 0.
+  - **Overlapping layers need one set of weights.** Each panel read the skin under itself and the wrap's two layers
+    crossed in 939 of 1405 poses (3580 pairs). Within 10 mm of the other layer, each vertex moved halfway to the other
+    layer's weights there: 912 pairs, one a pose at an eyelet (`tools/skin_kunoichi.py`).
+  - **A band sewn to a panel takes the panel's weights**, not the skin's: the hem bands crossed the hems 15,165 times
+    in 780 poses on the skin's; on the panel's at its nearest point, none.
+  - **UVs: use MD's own flat pattern.** Blender's unwrap of the drape folded (145 overlapping cells, a panel
+    re-unwrapped angle-based and split into 59 islands). The OBJ's texture coordinates are each piece's pattern:
+    stored per corner as a 3D attribute (`KN_MDUV`, so the exporter never takes it for a UV map) and laid out with
+    `uvlib.lay_out(..., given={name: attribute})`: 2 islands, density 0.98-1.02, no flips.
+  - **Paint a region cut in one with a panel in pattern space, per texel.** The white facing tagged by whole faces
+    drew a sawtooth edge on the drape's irregular triangles; the same rule (within the collar width of the inner
+    edge, in the pattern) per texel drew a clean one (`tools/texture_kunoichi.py`, "the collar facing").
+  - **MD crumples a corner where two seams meet** (side edge and hem band): 8 faces folded back. A few rounds of
+    smoothing within 8 mm of each fold left 1.
+  - **A drape is not symmetric.** Cords mirrored from her left ended 2.7-4.8 mm off her right panel; each side laid
+    on its own panel's edge ends on it. Eyelets picked as "most forward on a ring round the edge point" slid 1.1 cm
+    down on one side: hold them level with their height. The cords are held 2 mm off the drape (`--cords-only` in
+    `tools/create_kunoichi_top.py`) and record their eyelets for the texture (`KN_Eyelets`).
+  - The arm still meets the side of the bust in the praying loop, as in 1.0.0.1 (worst 202 pairs, 20 mm, same pose),
+    in more frames (245 against 120): the drape stands further out at the side. Left for the game to judge.
+
+### 2026-12-04 · Modelling · Thickness, and how five well-made dresses build the bust and neck (Kunoichi top restart)
+- The user: "a common problem with your work is that you don't give things thickness. they are almost always
+  paper-thin." The Kunoichi 1.0.0.2 top read in game as "thin plastic, not satin or cloth".
+- Studied in Skirbie's Queen's Garments (`EQLngerie`, extract `reference/game/mods/eqlngerie`, glTF/DAE in
+  `reference/game/mods-gltf/eqlngerie`, `mods-dae/eqlngerie`; review sheets in `reference/game/mods-gltf/eqlngerie/
+  review/`): Crimson Wings (`HUM_F_Crimson_Wings_Body_Queen_02`), Crimson Monarch (`HUM_F_Modokawa_Dress_v6_Princess`),
+  Eternal (`HUM_F_Queen_Dress_BaseBody`), Secret Therapy (`HUM_F_Secret_Therapy_Body_Base`), Tactical
+  (`HUM_F_Queen_Lingerie_Femme_22`, ships its own body).
+- **Thickness** [measured from the bust to the neck (z 1.30-1.60), each vertex's nearest back-facing vertex]: Eternal
+  96% (its `Inner` mesh under 1 mm behind `Outer`), Crimson Monarch 69% (50% under 1 mm), Tactical 58% (1-4 mm),
+  Crimson Wings 35% (the lined cups, median 3.0 mm; the straps are one sheet whose edges turn over about 1 mm),
+  Secret Therapy 13% (732 vertices: the shader's two sides and the texture carry it); Kunoichi's top 0%. A first count
+  over the whole meshes (74%, 86%, 44%) was wrong: it took in skirts and edges. Crimson Wings' colour map draws a
+  light rim along every edge: a bound edge, read as a rounded lip.
+- **Bust** [slice at x 75 mm]: on the base-body dresses the cloth lies close on the upper slope (Eternal, Secret
+  Therapy, Tactical 3-7 mm in the slice), passes over the apex and drops straight from it to the band under the bust;
+  nothing tucks back under the breast. Kunoichi's stood about 14 mm off the upper chest and curled under at the hem.
+  Crimson Wings and Crimson Monarch are cut for a larger bust (30-35 mm off the vanilla apex): read for structure only.
+- **Neck**: none takes a wide panel round the back of the neck. The panels narrow to a thin strap or cord (Eternal,
+  Crimson Wings) or end in a separate collar that covers the join (Tactical's crossing straps into a high collar,
+  Crimson Monarch's choker with rings, Secret Therapy's collar with a ribbon tie at the back).
+- **The rebuilt top** (`tools/create_kunoichi_top_v3.py`, clay `projects/kunoichi/review/top-v3-clay.png`, slice
+  `top-v3-slice.png`): panels are sheets on one surface S given 1.5 mm and a rounded lip by the new
+  `meshlib.thick_sheet`; 97% of the top's vertices then have a layer behind them (was 0%). S down each front column is
+  taut only from the hem band up to the bust's apex height (+8 mm), the body's own shape above: the inner face sits a
+  median 4.3-4.9 mm off the upper slope and chest, and the x 75 mm slice runs as Secret Therapy's and Eternal's.
+  Uncapped, the columns at the side of the bust found their highest point under the arm and stayed taut to it.
+- **Bands that lie on what they bind**: each band station ray-casts the pieces under it across its width, dilates and
+  smooths that floor (it may only rise), lays the inner face on it and the outer face straight from edge to edge. The
+  panel edges sit under the band's middle, so a wrap needs no stacked panels: her right panel ends PANEL_SEAM past her
+  left band's middle, under it. Crossings 0 at the first try once the floor was dilated (3 mm across, 2 stations along);
+  before that, 51 at the hem band's end and 112 where her left band rides over her right band's end.
+- A light line down the side of the bust in clay renders was the highlight's edge where the cloth leaves the breast to
+  run flat to the side seam: the section's turning angle per step is smooth there. Smoothing S both ways to remove it let
+  the surface sink onto the nipples. Don't chase it in clay; judge it in game with the satin.
+- The red strap now narrows into the band over its last 35 mm (the source shows the red's outer edge running into the
+  band at the side of the neck); behind the neck only the white band.
+- The user then gave a back picture (`projects/kunoichi/reference/source/back-collar*.png`): a white stand-up collar
+  split at the back, the red strap running round under its lower edge to a red bow with metal-tipped tails. Built on
+  the body (`top-v3-collar.png`), it matched except that the collar flared like a funnel: laid on the neck surface (the
+  largest of the 31 heads' necks) it took that surface's flare. A cone rule laid on the same field crumpled it (191
+  crossings). The user: "you are building or drawing the pieces of the outfit on the model only, instead of looking at
+  that piece of garment in isolation". Lesson: a stiff piece (a collar, a band) is an object with its own shape; build
+  it off the body, then place it, rather than deriving it from a field round the body.
+- Status: open
+
+### 2026-12-04 · Modelling · Garments made to measure: measure, draft, sew, then put on (Kunoichi top, fourth start)
+
+- The user, after the collar funnel: "Imagine in real life, when jeans or shirts are created. No one is sewing the jeans
+  or shirt on a person. They are created from measurements, etc and then the person puts them on and adjustments are
+  made. This is how we should craft our outfits." The order: measure the body, draft flat pieces from the numbers, sew
+  them, look at the garment on its own, put it on, adjust, and report how far the adjusting moved it from the pattern.
+- Asked whether MD fits that order: it is the tool built for it. 1.0.0.2's MD panels failed because they were flattened
+  from the 1.0.0.1 shell (a surface traced to the picture), not drafted from measurements; the "thin plastic" was the
+  single sheet MD exports (add thickness after, as v3 does) and the red-into-white nape was the design.
+- The user picked the whole top in MD, collar included: "the collar is part of the top and not some separate thing".
+  A collar sewn to a neckline is a piece of the garment, drafted and sewn with it; it is not a separate object made
+  apart and laid on, as a belt or a buckle is. And the user looks at the garment alone in MD before it goes on the body.
+- **Moulage, measured** (`tools/kunoichi_md_pattern.py`, run through `create_kunoichi_top_v3.py md=`; sheet
+  `projects/kunoichi/review/made-pattern-sheet.png`): each piece's seam lines drawn on the dress form (the body's
+  sections with the cleavage bridged, + 2-4 mm ease), the piece taken off flat. Body Type 1: bust 91.3 cm (form 93.2),
+  under-bust at the hem's top 70.2 (73.0), apexes 13.0 cm apart at 137.6 above the sole. The panel flat with no dart is
+  -9.6 to +9.8% off the form (p5-p95): that excess is the bust's bunching. One side dart (side seam to 1.5 cm short of
+  the apex) brings it to -1.7 to +1.8% (-2.9 to +2.7% after the outline is trued); an under-bust dart added nothing.
+- **Blender's minimum-stretch unwrap stops at 10 iterations by default**; for a pattern pass `iterations=400`. At 10 the
+  same panel read +/-6.5% with blobs that looked like a fault of the dart.
+- **The collar from measurements leans in, not out**: half collar, nape to the neckline, lower edge 14.4 cm, upper 13.0
+  at 2.7 cm high. The largest of the 31 heads' necks and the median are within 1 cm up to 157.7 cm. (The funnel came
+  from laying the collar on a field, not from the necks.)
+- **Into MD, build from points, don't trace UVs** (MD 2025.2): the OBJ import "trace 2D patterns from UV map" split
+  edges at points of its own, and differently on a piece and its mirror (a 507 mm edge as 488 + 18.5 on one side);
+  some pieces it refused with a modal "Could not recognize UV borderline" that held the bridge for its 600 s timeout.
+  `pattern_api.DeletePoint` to merge two lines redrew the merged line 11 and 57 mm short. The runtime has no
+  `AddSeamlinePairGroupPartial` (the docs list it): whole lines only. `CreatePatternWithPoints` with type 0 at the
+  corners and type 2 (spline) every 4 mm between gives exactly one line per edge, numbered from the first point, so
+  seams can be named by their corners (`tools/kunoichi_md_made.py build`). Created pieces have no 3D place until an
+  avatar's arrangement points or a simulation give them one.
+- **Putting it on: import for the place, sew by position** (`kunoichi_md_made.py place`, `measure`). MD 2025.2 has no
+  call that sets a piece's 3D place, and an avatar cut above the hips gets no arrangement points (a modal "must be in a
+  T-pose or A-pose"; the full HUM_F with its head gets 78). So each piece is imported where it was drafted
+  (`ImportObjectType = 2`, trace UVs): MD keeps the draft's own 2D frame (mm, same origin) but makes the piece 0.7%
+  smaller, and splits edges at points of its own. Each drafted seam is then sewn as the runs of traced lines along it,
+  paired by where they lie (0..1 along the seam); the 2-5 mm bits left at corners stay unsewn. Where the tracer split
+  one side badly (the right panel's inner edge 18.5 mm above the hem; the left band's seam 7 mm short), that piece is
+  `SymmetryPatternPiece` of the other: the mirror lands in the mirrored 3D place, with the same splits.
+- **Drape a (satin, 5 mm mesh, hem and back bands frozen as laced, her left over her right):** settled by frame 100.
+  Panels moved p50 4 mm, max 12-14 mm from where drafted; stretch against the pattern -2.3 to +2.7% (p5-p95, as
+  placed -3 to +2.4); nothing inside the skin; collar 4.5 mm off the neck behind (8.5 max), top at 160.4 cm (drafted
+  160.1). The most movement: the under band at the cleavage, 28 mm, pushed in under the left panel. Sheet
+  `projects/kunoichi/review/made-on-body-a.png`. MD's render styles 0-2 colour each piece its own way and ignore the
+  fabric's colour; style 3 is see-through.
+- **Thickness on a drape** (`tools/import_kunoichi_made_top.py`, sheet `projects/kunoichi/review/made-thick-a.png`;
+  the user on drape a: "that actually looks pretty good. applying proper thickness will probably help a lot"). Weld
+  the whole drape into one sheet where MD sewed it and give it thickness per vertex (`meshlib.thick_sheet` now takes
+  one per vertex): panels 1.5 mm, bands 3 mm, so a lip only on the true open edges. Each piece with its own lip
+  crossed its neighbour's along every seam (1,738 crossings). Push the thickness out along normals averaged over
+  4 rounds of neighbours: raw normals swing where MD's cloth crumples a little against a frozen band, and the step
+  from 1.5 to 3 mm showed as a ridge of spikes; smoothing the seam line itself (3.4 mm moves) made it worse. The wrap:
+  her left side's pieces lifted off the right side's outer face (thickness + 0.5 mm, fading over 6 rings), but not off
+  a piece beside it across a shared seam (the nearest point there is sideways, not under). Left: about 9 faces cross
+  at each inner hem corner where panel, band and hem band meet, not visible at 6 cm across.
+- **The user on texture (2026-12-04):** the satin look reads as leather; no texturing until it has been discussed.
+- **Cords and bows on the draped top** (`tools/create_kunoichi_top_cords.py`, sheet
+  `projects/kunoichi/review/made-cords-a.png`). Three things learned:
+  - Find the surface from inside out: from the section's centre, find where the ray leaves the torso skin, then take
+    the farthest garment hit within 3 cm beyond it. A ray cast from outside inward hit the A-posed arm on her right,
+    and the lacing shot sideways (cords at −10.2 mm in the skin, then −0.2).
+  - Lay a bow's loops over what lies under the whole loop: the outermost surface within −1.6/+0.6 cm of each point's
+    height, pushed out along the horizontal ray. Pushing each point out along its own face normal zigzagged the loops
+    over the back band's lip. Contacts between the cords and the bands fell from 178 to 53.
+  - Tails hang: going down, each point stays at least as far out as the one above it. A tail laid on the surface ran
+    into the band's lower lip where it dropped off the band.
+  - The eyelets moved to the new panel's side edge: pack 137.3 / 133.8 / 130.3, against the pack's 137.3 / 133.3 /
+    129.3, because this panel ends at 129.6-130 at the side [mine].
+- **Skinning the made-to-measure top** (`tools/skin_kunoichi.py`, `projects/kunoichi/review/stage4-poses.json`, sheet
+  `projects/kunoichi/review/made-skin-poses-a.png`). The 1.0.0.2 recipe carried over (fitted_top_weights, the panels'
+  overlap moved halfway to each other's weights, the hem within 24 mm on the panel's weights). Two changes:
+  - The nape bow's tails take the weights of the back they lie on from 5 mm below the knot, fully by 25 mm [mine].
+    With the hand-over over the belt bow's 15-60 mm, the back came 16 mm through them with the head bowed (sneak_end,
+    corpse, 82 pairs). After the change: none.
+  - The wrap bands overlap at the front as the panels do, so they got the same halfway blend. Crossings fell only from
+    686 to 593 (inspect) and the render from below shows nothing: they sit between the hidden layers. Render a
+    crossing count before chasing it.
+  - Against 1.0.0.2: top x bands 113-336 pairs (was 422), the arm into the top 15.5 mm (was 20.4), the cords against
+    the body 8.9 mm (was 9.4).
+- **UVs of a thick drape** (`tools/uv_kunoichi.py`, `projects/kunoichi/review/stage5-uv-clothes.json`, sheet
+  `projects/kunoichi/review/made-uv-a.png`):
+  - `meshlib.thick_sheet` now records each face's sheet face (`part.src`). The import writes KN_Piece (the pattern
+    piece) and KN_Side (0 outer, 1 inner, 2 lip) per face, `--tag-only` onto the workbench, weights kept.
+  - The layout cuts between pieces and between the outer and inner faces. A lip stays on its outer face as a fringe;
+    cut off into cells it made 98 islands. The drape stretches its pattern under 3%, so an unwrap of each piece is
+    the pattern; the checker shows even squares.
+  - The thickness costs texels: the clothes atlas covers 15% more weighted area (the panels' inner faces at 0.5, the
+    collar's inside at trim). Main cloth 3,627 texels/m at 4096 (1.0.0.2: 4,199).
+  - The side lacing's cords turn tighter than their radius where they run into an eyelet and under the back knot. The
+    tube folds there, and the layout re-unwrapped 6,205 of 8,544 faces. Rounding the joins didn't help: the tightest
+    bends are at the cords' ends, and the denser path added 4,200 triangles. Cut into 4 cm cells, 2,296 were
+    re-unwrapped. About 295 overlap cells are left, all in the cords (knots, loop ends, eyelets), on plain dyed cord.
+  - The `--badge` step rebuilt the face groups from KN_Region alone and reported the inner faces as main
+    (main 3,400). `groups_now` now applies the side rule as well.
+- **Build 1.0.0.3: placeholder maps and two export faults** (installed 2026-12-04, not yet seen in game):
+  - Placeholder maps (the user: "Go with option 1"). `tools/texture_kunoichi.py --flat` gives each material one tone,
+    matte cloth (roughness 0.80 [mine]) and a flat normal map, with no AO, scans or folds. The dye channels and
+    colours are kept. The 1.0.0.2 maps are kept in `reference/game/workbench/kunoichi-clothes-maps-1.0.0.2/`.
+  - Divine refused the GLB: "Invalid TangentModel", 8 vertices with tangent (0, 0, 0). They were where a bow loop
+    turns into its knot: the turn is tighter than the cord, the tube's inside collapses to a point, and MikkTSpace
+    gives that point no tangent. `kunoichi_lib.inside_dropped` (`bow(open_in_knot=True)`) drops the loop faces
+    wholly inside the knot ball. The fix was found by reading the GLB's TANGENT accessor for zero vectors and
+    matching their positions.
+  - The export refuses UV triangles folded within their island. Two survived `unflip`, on cords turning into an
+    eyelet. `uvlib.detach_folds` gives such a face its own small regular polygon at the same spot (convex, so either
+    diagonal agrees). Its own 3D shape still folded one bent quad. Plain parts only. Blender's pack isn't
+    repeatable: reruns gave 0 to 7 such faces.
+  - Triangles: close-up 98,914 (1.0.0.2: 111,316); 25,453 / 15,030 / 11,080 from 6 / 12 / 25 m (18,842 / 9,738 /
+    7,010). About 200 triangles of the thick cloth's inside come through the outside from 6 m, in the same colour.
+- Status: open
+
+
+### 2026-12-04 · Method · No drafting layer: why garments with no example struggle (review of a pipeline proposal)
+- The user: our outfits go well when built from a known example and struggle without one. Read against a shared
+  ChatGPT pipeline (image, then garment spec, then parametric pattern blocks, then MD via its API, then a critic that
+  changes pattern parameters). [My analysis, not yet confirmed by the user.]
+- The gap: the skill has no step where a cloth garment is drafted. Pieces are built as surfaces on the body
+  (`create_<outfit>_<piece>.py`), and the MD guide covers only bunched tubes. "Find an example first" works because a
+  Larian mesh carries someone's pattern decisions; with no example we fall back to a surface on the body, which is what
+  failed on the Kunoichi top (four starts, entries above), the Hello Owlie jacket and the collar funnel.
+- Also: fixes go into vertices, not into a pattern's numbers ("every fix was another patch"). And the skill's MD route
+  steers fitted garments away after Hello Owlie. The user, 2026-12-04: that decision "was due to not understanding
+  how to use it properly": the jacket's panels were traced, not drafted, and draped arms-out but skinned arms-down.
+- Proposed: a drafting stage between plan and model for cloth garments: measurements, a parametric block (bodice,
+  skirt, sleeve, collar...), a flat-pattern and sewing-map sheet the user reviews, sewn in MD in the game's rest pose,
+  the garment alone, then on the body; adjustments go to the block's numbers. GarmentCode (open-source parametric
+  patterns) is a candidate source for blocks: licence and fit to BG3 bodies unchecked.
+- Status: folded 2026-12-04 (user: "Apply it") into the skill: SKILL.md lessons and stage 2b,
+  `references/pattern-drafting.md`, `references/marvelous-designer.md` §1 and §8, `scripts/patternlib.py`;
+  `docs/drape-tools.md`. GarmentCode is MIT; the rest of it is still unchecked.
+- 2026-12-04, scope narrowed by the user: "MD isn't required, I think it should only be used when we have no real
+  reference clothing." Real reference clothing (Larian's or a well-made mod's garment of a similar shape) is cut as
+  before; drafting and MD are only for a garment nothing existing resembles, and for tubes whose folds are the look.
+  Folded the same day into SKILL.md (lesson, stage 1 route, stage 2b), `pattern-drafting.md` §1,
+  `marvelous-designer.md` §1, `modelling.md` and `docs/drape-tools.md`.

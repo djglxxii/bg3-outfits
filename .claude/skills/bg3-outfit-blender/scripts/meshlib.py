@@ -822,6 +822,78 @@ class Part:
         return out
 
 
+def sheet_normals(verts, faces):
+    """Area-weighted unit vertex normals of a sheet (faces wound so their normals face out)."""
+    N = [Vector((0.0, 0.0, 0.0)) for _ in verts]
+    for f in faces:
+        n = newell(verts, f)
+        for i in f:
+            N[i] += n
+    return [n.normalized() if n.length > 1e-12 else Vector((0, 0, 1)) for n in N]
+
+
+def thick_sheet(part, thick, lip=4, normals=None):
+    """A cloth sheet given real thickness: the sheet is the inner face, a copy `thick` out along its vertex normals the
+    outer face, and every open edge closed by a rounded lip (a half round of radius thick / 2, `lip` steps), the way a
+    turned or bound edge reads. The user, 2026-12-04: "a common problem with your work is that you don't give things
+    thickness. they are almost always paper-thin"; the Kunoichi 1.0.0.2 top, a single sheet, read in game as "thin
+    plastic". Well-made dresses measured 1-4 mm between their two layers and about 1 mm round a turned edge (Queen's
+    Garments, docs/developer-handbook.md, 2026-12-04). The part's faces must face out (away from the body).
+    `thick` may be one number or one per vertex: a garment welded at its seams with a band thicker than its panels
+    (a binding is cloth folded on itself) gets a lip only on its true open edges, none along the seams (two pieces
+    each with its own lip there cross along the whole seam: 1,738 crossings on the Kunoichi made top).
+    Returns (part, side): side per face, 0 outer, 1 inner, 2 lip; tags carry over (a lip takes its edge's face's tag).
+    part.src holds each face's sheet face (a lip: its edge's face), so attributes of the sheet's faces carry over."""
+    V, F, T = part.verts, part.faces, part.tags
+    N = normals or sheet_normals(V, F)
+    n = len(V)
+    tk = [float(thick)] * n if np.ndim(thick) == 0 else [float(t) for t in thick]
+    out = Part()
+    out.verts = [Vector(v) for v in V] + [V[i] + N[i] * tk[i] for i in range(n)]
+    side, src = [], list(range(len(F))) * 2
+    for f, t in zip(F, T):                                       # outer, then inner (wound the other way)
+        out.faces.append(tuple(i + n for i in f))
+        out.tags.append(t)
+        side.append(0)
+    for f, t in zip(F, T):
+        out.faces.append(tuple(reversed(f)))
+        out.tags.append(t)
+        side.append(1)
+    count, owner = {}, {}
+    for fi, f in enumerate(F):
+        for k in range(len(f)):
+            a, b = f[k], f[(k + 1) % len(f)]
+            key = (min(a, b), max(a, b))
+            count[key] = count.get(key, 0) + 1
+            owner[key] = (a, b, fi)
+    edges = [owner[k] for k, c in count.items() if c == 1]
+    E = {}                                                       # each edge vertex's way out of the sheet, in its plane
+    for a, b, fi in edges:
+        t = V[b] - V[a]
+        for i in (a, b):
+            E[i] = E.get(i, Vector()) + t.cross(N[i])
+    ring = {}
+    for i, e in E.items():
+        e = (e - N[i] * e.dot(N[i])).normalized()
+        r = tk[i] / 2
+        ids = [i + n]
+        for k in range(1, lip):
+            th = math.pi * k / lip
+            out.verts.append(V[i] + N[i] * (r + r * math.cos(th)) + e * (r * math.sin(th)))
+            ids.append(len(out.verts) - 1)
+        ids.append(i)
+        ring[i] = ids
+    for a, b, fi in edges:
+        ra, rb = ring[a], ring[b]
+        for k in range(lip):
+            out.faces.append((rb[k], ra[k], ra[k + 1], rb[k + 1]))
+            out.tags.append(T[fi])
+            side.append(2)
+            src.append(fi)
+    out.src = src
+    return out, side
+
+
 def pair(left):
     """Left-first convention for symmetric garments: the left part's faces, then the same faces mirrored.
     Face i of the right half is face i of the left, so stage 5 can copy UVs face by face (uvlib.mirror_uvs)
