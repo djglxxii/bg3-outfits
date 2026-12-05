@@ -29,12 +29,12 @@
     {
       "status": "warn",
       "check": "cloth paint grade",
-      "detail": "1996 vertices painted between 0 and 1 on a proxy, as vanilla's skirt proxies are (what the grade does in the engine isn't known; docs/windows-workflow.md)"
+      "detail": "2159 vertices painted between 0 and 1 on a proxy, as vanilla's skirt proxies are (what the grade does in the engine isn't known; docs/windows-workflow.md)"
     },
     {
       "status": "ok",
       "check": "cloth paint",
-      "detail": "1028 free, 2435 pinned, 2 parts all pinned somewhere"
+      "detail": "1185 free, 2463 pinned, 2 parts all pinned somewhere"
     },
     {
       "status": "warn",
@@ -64,7 +64,7 @@
     {
       "status": "ok",
       "check": "texel density",
-      "detail": "2975 texels/m at 2048; target at least 1300"
+      "detail": "2898 texels/m at 2048; target at least 1300"
     },
     {
       "status": "ok",
@@ -89,7 +89,7 @@
     {
       "status": "warn",
       "check": "edge length",
-      "detail": "95% of edges are under 13.5 mm; the repo guideline is about 10 mm at shoulders, elbows, hips and knees (elsewhere longer edges are fine)"
+      "detail": "95% of edges are under 13.4 mm; the repo guideline is about 10 mm at shoulders, elbows, hips and knees (elsewhere longer edges are fine)"
     },
     {
       "status": "ok",
@@ -104,31 +104,31 @@
     {
       "status": "warn",
       "check": "faces point away from the body",
-      "detail": "6 faces within 3 cm of the skin face into it; recalculate normals unless they are a deliberate inner rim or two-sided card"
+      "detail": "22 faces within 3 cm of the skin face into it; recalculate normals unless they are a deliberate inner rim or two-sided card"
     }
   ],
   "metrics": {
-    "vertices": 3463,
-    "faces": 6672,
+    "vertices": 3648,
+    "faces": 7045,
     "bones": 82,
-    "cloth_free_vertices": 1028,
-    "cloth_pinned_vertices": 2435,
-    "uv_fill_percent": 56.0,
+    "cloth_free_vertices": 1185,
+    "cloth_pinned_vertices": 2463,
+    "uv_fill_percent": 55.9,
     "uv_overlap_percent": 0.0,
     "uv_folded_triangles": 0,
     "uv_triangles_wound_against_their_side": 0,
-    "texels_per_metre_at_2048": 2975,
-    "triangles": 6672,
-    "edge_length_p95_mm": 13.5,
-    "edges_over_15mm_percent": 1.0,
+    "texels_per_metre_at_2048": 2898,
+    "triangles": 7045,
+    "edge_length_p95_mm": 13.4,
+    "edges_over_15mm_percent": 0.9,
     "self_intersecting_faces": 0,
     "body": "HUM_F_NKD_Body_A_Mesh",
     "rest_offset_mm": {
       "p5": 4.5,
-      "median": 22.6,
-      "p95": 76.2
+      "median": 21.7,
+      "p95": 80.7
     },
-    "inward_facing_faces_near_body": 6
+    "inward_facing_faces_near_body": 22
   },
   "poses": {},
   "summary": {

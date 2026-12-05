@@ -1,0 +1,18 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "compact",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"$CLAUDE_PROJECT_DIR/.claude/hooks/garment_review.py\"",
+            "shell": "bash",
+            "timeout": 15,
+            "statusMessage": "Restoring the garment review rules"
+          }
+        ]
+      }
+    ]
+  }
+}

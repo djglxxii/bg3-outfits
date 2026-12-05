@@ -41,7 +41,7 @@ CLOTHES = ["KN_Brief", "KN_Sash", "KN_Top", "KN_TopBands", "KN_TopBow", "KN_TopC
 CLOTH_PARAMS = {"AnimDriveSpringForce": 25, "StiffnessFrequency": 200, "Damping": [.02] * 3, "AtmosphericWindEnabled": True}
 # [example: the Mulhorandi wrap's, a close skirt on a graded proxy with the area's wind, passed in game: "very slight
 # and looks natural. definitely keep this"]
-JOINTS_BODY, JOINTS_SKIRT = 5376, 112                   # 1.0.0.13: see the clothes' export below
+JOINTS_BODY, JOINTS_SKIRT = 5257, 108                   # 1.0.0.14: see the clothes' export below
 UPPER_BACK = ("KN_UpperBack", "KN_UpperBack_L", "KN_UpperBack_R")    # test B goes without these
 
 
@@ -93,7 +93,10 @@ if ONLY in (None, "clothes"):
     # the sash's knot and bow 1272, nape bow 441, bands 49, brief 30, and where the top's pieces meet: top x cords 360,
     # top x bow 166, bands x bow 157, top x bands 84, bands x cords 44: 5428 summed, 5376 on the joined mesh (52 pairs
     # that touch along the top's seams are not counted once joined: 1.0.0.12 too, 5198 summed and 5146 joined);
-    # Body x Skirt: the sash's ends into the channels' turned ends, 112
+    # Body x Skirt: the sash's ends into the channels' turned ends, 112. 1.0.0.14 (the back raised, re-drape g): the sash
+    # 1271, the sash's knot on the brief's hip cord 4: 5431 summed, 5379 joined; Body x Skirt 102
+    # 1.0.0.14 final (drape h: level hem, tighter channel top; the sash's open-hip spans and knot 2.5 mm out): the sash
+    # 1154, none on the brief: 5310 summed, 5257 joined; Body x Skirt 108
     own, pairs = ml.crossings({o.name: ml.world_mesh(o, True) for o, _, _ in built[:2]})
     out("crossing triangle pairs at rest: own", own, "between", pairs)
     if {k: v for k, v in own.items() if v} != {named("Body"): JOINTS_BODY} or \

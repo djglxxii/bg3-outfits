@@ -3636,6 +3636,34 @@ half-skirt, the front panel to the stocking tops, straight hems; drape F ("go ah
   to a point: cut into 4 cm cells). Installed 2026-12-05: pak SHA-256 b63fa05e07d6f2cf..., profile 1.0.0.13, 21 other
   entries kept. The public description still names the old wrap skirt. Not committed.
 
+### 1.0.0.14: the back raised over the cleft, the idle clipping gone (installed 2026-12-05, not seen in game yet)
+
+In game on 1.0.0.13 the user saw the thighs' sides come through in the idle and the back "hanging too low off the
+seat... it should just barely cover the buttocks crack".
+- **Back raised** (`tools/kunoichi_md_skirt.py`, drape h, frame 300): the back channel rises 30 mm to the centre back,
+  `RISE*max(0,-sin a)**2`, so the groove of the cleft is 4 mm under the hull at its new top (23 mm at the old one,
+  ray-cast from behind). The channels' radii come from the hull of ray-cast sections, smoothed along the angle (a
+  running max, then 6 degrees), and each channel's cut is unrolled from its placed band (area 0.996-0.998), so MD sews
+  one line to one line (99%/100%). The half-skirt is cut longer by the rise, so its hem stays level (76.9-78.1 cm all
+  round). Hull depth: channels 1.3 mm at most, half-skirt 3.7 (p95 0).
+- **Idle clipping:** the held part keeps the skin's weights with the thighs' share down to HANG_TOP (.86, .93), and the
+  hold follows the seam up to 1.004 at the centre back (`tools/skin_kunoichi.py`). Skirt against body, held faces only,
+  most pairs: idle 88 -> 0, walk 86 -> 0, run 47 -> 0, sit 395 -> 77, landing 287 -> 139, inspect 617 -> 415.
+- **Sash:** its open-hip spans and knot sit 2.5 mm off the tape line (`tools/import_kunoichi_md_skirt.py`
+  ACROSS_CLEAR); no contact with the brief at rest. In motion it meets the body more than in 1.0.0.13 (walk 84 -> 297,
+  run 168 -> 345, pick-up 433 -> 708), at her left hip by the front channel's end and the bow. Watch for it.
+- **Fan and hip cord:** refitted on the channels' new top (pack 110.8-114.0), 2.5 mm off the hull. The cord against
+  the skirt: walk/run 61/68 -> 0, sit 222 -> 80; against the body more at her right open hip as it flexes (landing
+  0 -> 88, inspect 86 -> 152).
+- **Garment review** (`docs/garment-review.md`), the first under the new rules: audits written and stamped for all four
+  items (`projects/kunoichi-*/review/audit.md`), renders in `review/renders-1014/`. The reviewer's first look found the
+  rising hem and a cuff-like curl at the channels' ends: both fixed. Put to the user: the half-skirt's centre-back fold,
+  the step at the channel ends, the top's bust points and back tie, the footwear's five faults (thong and heel cords,
+  ankle strap, legging top, piping) and the accessories' seven (headband knot, band, tails, hip cord knot, fan's hold).
+- Export gate 5257 / 108 (`tools/export_kunoichi.py`). Installed: pak SHA-256 15ed671e221191d0..., profile
+  36028797018963982 (1.0.0.14). Workbench backups `kunoichi-1013.blend`, `kunoichi-1014a.blend`, `kunoichi-1014h.blend`.
+  Not committed.
+
 ## djgLXXII's Outfit Pack on mod.io, 1.0.0.26, published hidden 2026-12-04
 
 - **Publish:** by the user from the Toolkit, kept hidden (the user: "I have kept it as a draft"). mod.io ID 6572657,

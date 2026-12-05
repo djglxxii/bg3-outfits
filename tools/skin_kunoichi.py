@@ -9,7 +9,7 @@ Method: references/skinning.md of the bg3-outfit-blender skill. Each piece by wh
 Top and Skirt (KN_Clothes)
 - KN_Skirt (since 2026-12-05, tools/import_kunoichi_md_skirt.py): the channels and the two panels sewn to them, one
   cloth mesh in game with KN_Skirt_Proxy, its inner face. The skin's weights round each point (20 mm, the thighs'
-  share kept) down to the held part's foot (HANG_TOP .90-.97), then the hang: SKIRT_LEGS of each thigh by z .80 [example: Mulhorandi's hang].
+  share kept) down to the held part's foot (HANG_TOP .86-.93), then the hang: SKIRT_LEGS of each thigh by z .80 [example: Mulhorandi's hang].
   KN_ClothFree: 0 on the channels and above HOLD; the proxy grades to 1 over SKIRT_EASE; the drawn mesh is 0 or 1.
 - KN_Sash: the cord on the channels' weights; the bow rigid on the channel's at its knot; the tails handed over to the
   skin under them; each end's knot rigid on its tail's end.
@@ -44,6 +44,7 @@ Fan and Headband (KN_Accessories)
 Numbers: [example] a piece that passed in game, [mine] my choice.
 """
 import json
+import math
 import sys
 from pathlib import Path
 
@@ -74,7 +75,7 @@ BAND_SIGMA = .006                                   # bands and cords on the ski
 CROSS_SIGMA = float(OPT.get("cross-sigma", .012))   # the back's cords, which cross each other: one smoothed field [mine]
 CORD_SIGMA = .008                                   # the belt and hip cords along their run [mine: about 2x their radius]
 SKIRT_NEAR = .020                                   # the skirt's skin weights averaged over this [example: Mulhorandi, 20 mm, passed in game]
-HANG_TOP = tuple(float(x) for x in OPT.get("hang-top", ".90,.97").split(","))                              # the skin's weights above, the hang below [mine: to HOLD]
+HANG_TOP = tuple(float(x) for x in OPT.get("hang-top", ".86,.93").split(","))                              # the skin's weights above, the hang below [mine: to HOLD]
 SKIRT_LEGS = float(OPT.get("skirt-legs", .5))        # the thighs' share by z .80 [mine]
 HOLD = .97                                          # the panels pinned above this [example: the Mulhorandi wrap's hold, passed in game].
                                                     # 1.045 (2 cm under the channels' seam) left the rows within two rings of
@@ -324,7 +325,9 @@ if ONLY in (None, "clothes"):
     # each thigh (left and right blended across the middle), SKIRT_LEGS of it by z .80, the rest on the pelvis.
     # With the thighs' share moved to the pelvis and the hang from .98 to 1.05 (Mulhorandi's), the seat came through the
     # held part in idle (200 pairs) and the run (341); kept and from .90 to .97, 88 and 47; the sprint's thigh into the
-    # front panel 280 -> 368 [measured, pinned faces only, 2026-12-05; docs/validation.md Kunoichi 1.0.0.13].
+    # front panel 280 -> 368 [measured, pinned faces only, 2026-12-05; docs/validation.md Kunoichi 1.0.0.13]. The 88 in
+    # idle were the half-skirt's side over the widest of the hip (z .94), which the user saw in game; from .86 to .93,
+    # 0 in idle, walk and run (1.0.0.14).
     # The first skirt's weights (four panels, skinned, no cloth) went with it into v1_KN_Skirt.
     sk = bpy.data.objects["KN_Skirt"]
     P = verts(sk)
@@ -357,7 +360,19 @@ if ONLY in (None, "clothes"):
             chan[list(poly.vertices)] = True
     front = P[:, 1] > .03
     ease = np.where(front, SKIRT_EASE[0], SKIRT_EASE[1])
-    grade = np.where(chan, 0.0, np.clip((HOLD - P[:, 2]) / ease, 0, 1))
+    # since 1.0.0.14 the back channel rises to the centre back (tools/kunoichi_md_skirt.py BACK_RISE): the hold rises
+    # with the seam at each angle, so the same length of cloth is held under it all round
+    CH = P[chan]
+    cy = (P[:, 1].max() + P[:, 1].min()) / 2
+    ang = lambda Q: np.arctan2(Q[:, 1] - cy, Q[:, 0])                  # noqa: E731
+    bins = np.radians(np.arange(-180, 181, 2.0))
+    seam = np.array([CH[np.abs(ang(CH) - b) < np.radians(4), 2].min() if (np.abs(ang(CH) - b) < np.radians(4)).any()
+                     else np.nan for b in bins])
+    ok = ~np.isnan(seam)
+    seam_v = np.interp(ang(P), bins[ok], seam[ok])
+    hold = HOLD + np.maximum(seam_v - np.nanmin(seam), 0)
+    grade = np.where(chan, 0.0, np.clip((hold - P[:, 2]) / ease, 0, 1))
+    out(f"skirt hold: {HOLD} at the sides, up to {hold.max():.3f} at the centre back")
     free = (grade >= .25).astype(np.float32)
     a = sk.data.attributes.get("KN_ClothFree") or sk.data.attributes.new("KN_ClothFree", "FLOAT", "POINT")
     a.data.foreach_set("value", free)
@@ -379,12 +394,55 @@ if ONLY in (None, "clothes"):
     sa = bpy.data.objects["KN_Sash"]
     SP = verts(sa)
     chan_src = Source(sk, W_SK, keep=lambda t, c: pc[t.polygon_index] == 2)
-    base = gauss(SP, chan_src.many(SP)[0], CORD_SIGMA)
+    # Across each open hip the cord is taut between the two channels' ends: its weights blend from one end's to the
+    # other's by angle. Read off the nearest channel point, the knot (half-way across the left gap) took whichever end
+    # was nearer, and a re-drape flipped it (1.0.0.14 trial: the sash through the body 84 -> 398 pairs in the walk).
+    cy_ = (P[:, 1].max() + P[:, 1].min()) / 2
+    CHP = P[chan]
+    cha = np.degrees(np.arctan2(CHP[:, 1] - cy_, CHP[:, 0]))
+    gaps = []
+    for lo_, hi_ in ((-10, 90), (90, 190)):                           # her left, her right
+        aa = np.where(cha < -90, cha + 360, cha)
+        occ = np.zeros(hi_ - lo_, bool)
+        occ[np.clip(np.floor(aa[(aa >= lo_) & (aa < hi_)] - lo_).astype(int), 0, hi_ - lo_ - 1)] = True
+        runs, k = [], 0
+        while k < len(occ):
+            if not occ[k]:
+                j = k
+                while j < len(occ) and not occ[j]:
+                    j += 1
+                runs.append((k, j))
+                k = j
+            k += 1
+        g0, g1 = max(runs, key=lambda r: r[1] - r[0])
+        gaps.append((lo_ + g0 - .5, lo_ + g1 + .5))
+
+    def end_w(a_end, z):
+        aa = np.where(cha < -90, cha + 360, cha)
+        near = np.abs(aa - a_end) < 3
+        q = CHP[near][np.argmin(np.abs(CHP[near, 2] - z))]
+        return chan_src.at(Vector(q))[0]
+
+    def cord_w(p):
+        a = math.degrees(math.atan2(p[1] - cy_, p[0]))
+        a = a + 360 if a < -90 else a
+        for a0, a1 in gaps:
+            if a0 < a < a1:
+                t = smooth((a - a0) / (a1 - a0))
+                return (1 - t) * end_w(a0, p[2]) + t * end_w(a1, p[2])
+        return None
+    out("sash: open hips (deg)", [(round(a0), round(a1)) for a0, a1 in gaps])
+    base = chan_src.many(SP)[0]
+    for i, p_ in enumerate(SP):
+        w_ = cord_w(p_)
+        if w_ is not None:
+            base[i] = w_
+    base = gauss(SP, base, CORD_SIGMA)
     if OPT.get("bow-on", "channel") == "skin":
         bow_src = skin(lambda t, c: c.x > 0 and .90 < c.z < 1.15 and arm_ok(t))
         kc = knot_sets(sa, SP, lambda c: bow_src.at(c)[0])
     else:
-        kc = knot_sets(sa, SP, lambda c: chan_src.at(c)[0])
+        kc = knot_sets(sa, SP, lambda c: cord_w(np.array(c)) if cord_w(np.array(c)) is not None else chan_src.at(c)[0])
     low = SP[:, 2] < kc[0][2] - .010
     base[low] = gauss(SP[low], skin(lambda t, c: c.x > 0 and .85 < c.z < 1.15 and arm_ok(t)).many(SP[low])[0], CORD_SIGMA)
     W, found, _, _ = bows(sa, SP, base)

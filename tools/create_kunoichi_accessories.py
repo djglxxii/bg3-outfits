@@ -6,7 +6,8 @@ The objects (projects/kunoichi/reference/pack/objects.md, #13-#15):
   upright at the back's centre (the only place the hands leave clear, objects.md "Fan placement"), its front face on a
   straight line that touches, from behind, whatever lies behind it there (the skirt, its channel and sash, the bare back).
   Ribs, leaves, rivet and binding are painted.
-- The hip cord holds it: a white cord round the hips, level, just over the skirt's channels (since the skirt was redone,
+- The hip cord holds it: a white cord round the hips just over the skirt's channels' top, following it (since 1.0.0.14
+  it rises with the back channel to the centre back) and straight across the open hips (since the skirt was redone,
   2026-12-05; over the first skirt it ran above its belt cord and rose over the belt's bow at the front). Pulled taut, it is the convex hull of what it lies on, so it runs straight across
   the fan's back.
 - The headband is the Aerobics headband's method (passed in game on 31 heads): its inner face off the median head and
@@ -48,6 +49,8 @@ FAN_BOT, FAN_TOP = W(98.0), W(120.0)            # [pack: 98.5-122.5; top lowered
 FAN_W, FAN_T = (.032, .060), .020               # width at the pivot and the top edge, thickness [pack: 3.3 and 6 cm; side view]
 FAN_OFF = .002                                  # the fan's front face off what it rests on [mine]
 CORD_R = .0025                                  # hip cord [mine; pack: the skirt's belt cords look alike, a little thinner]
+CORD_CLEAR = .0025                              # the hip cord off the hull of what it lies on [mine]: at .0008 it met her right open
+                                                # hip in the landing, pick-up and inspect (114/152/176 pairs) once the channels' ends lay closer
 CORD_ABOVE = .0015                              # the hip cord's underside over the skirt's channels [mine]; .012 over the first skirt's belt line, .028 over its bow
 BELT_FRONT, BELT_BACK, BELT_SIDE, SIDE_X = 1.073 - kl.SOLE, 1.092 - kl.SOLE, 1.115 - kl.SOLE, .185   # as tools/create_kunoichi_skirt.py
 HEADS = ROOT / "reference/game/workbench/build-aerobics-sweatbands/heads"
@@ -158,9 +161,25 @@ ANG = 2 * np.pi * np.arange(NA) / NA
 _sk = bpy.data.objects["KN_Skirt"]
 _rg = [0] * len(_sk.data.polygons)
 _sk.data.attributes["KN_Region"].data.foreach_get("value", _rg)
-CH_TOP = max((_sk.matrix_world @ _sk.data.vertices[i].co).z for p_, t_ in zip(_sk.data.polygons, _rg) if t_ == 2 for i in p_.vertices)
-ZC = np.full(NA, CH_TOP + CORD_R + CORD_ABOVE)
-print(f"OUT hip cord: the channels' top at pack {100 * (CH_TOP + kl.SOLE):.1f} cm")
+_chv = np.array(sorted({i for p_, t_ in zip(_sk.data.polygons, _rg) if t_ == 2 for i in p_.vertices}))
+_CH = np.array([tuple(_sk.matrix_world @ _sk.data.vertices[i].co) for i in _chv])
+CH_TOP = float(_CH[:, 2].max())
+# Since 1.0.0.14 the back channel rises 30 mm to the centre back (tools/kunoichi_md_skirt.py BACK_RISE): the cord follows
+# the channels' top at each angle, and runs straight (in height) across the open hips between them.
+_a = np.arctan2(_CH[:, 1] - CYH, _CH[:, 0]) % (2 * np.pi)
+_bin = np.floor(_a / (2 * np.pi) * NA).astype(int) % NA
+_top = np.full(NA, np.nan)
+for k in range(NA):
+    if (_bin == k).any():
+        _top[k] = _CH[_bin == k, 2].max()
+_top = np.array([np.nanmax(np.take(_top, range(k - 3, k + 4), mode="wrap")) if not np.isnan(_top[k]) else np.nan
+                 for k in range(NA)])        # 1-degree bins catch only the lower rows here and there: the top over +-3
+_have = np.flatnonzero(~np.isnan(_top))
+_top = np.interp(np.arange(NA), np.concatenate([_have - NA, _have, _have + NA]), np.tile(_top[_have], 3))
+_k = np.exp(-.5 * (np.arange(-6, 7) / 3) ** 2)
+_top = np.convolve(np.concatenate([_top[-6:], _top, _top[:6]]), _k / _k.sum(), mode="valid")
+ZC = _top + CORD_R + CORD_ABOVE
+print(f"OUT hip cord: the channels' top at pack {100 * (_top.min() + kl.SOLE):.1f}-{100 * (CH_TOP + kl.SOLE):.1f} cm")
 floor = np.zeros(NA)
 for k, a in enumerate(ANG):
     d = Vector((math.cos(a), math.sin(a), 0))
@@ -170,7 +189,7 @@ for k, a in enumerate(ANG):
         h = ON.ray_cast(c + d * .26, -d, .26)
         if h[0] is not None:
             best_r = max(best_r, .26 - h[3])
-    floor[k] = best_r + CORD_R + .0008
+    floor[k] = best_r + CORD_R + CORD_CLEAR
 R_CORD = ml.hull_radii(floor, ANG)
 path = [Vector((r * math.cos(a), CYH + r * math.sin(a), z)) for r, a, z in zip(R_CORD, ANG, ZC)]
 CORD = kl.ring_cord(path, CORD_R, sides=8, tag=8)

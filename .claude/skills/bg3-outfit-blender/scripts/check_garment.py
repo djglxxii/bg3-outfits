@@ -13,6 +13,19 @@ Live Blender through the Blender MCP (execute_blender_code):
     exec(open(r"C:\\src\\Outfits\\.claude\\skills\\bg3-outfit-blender\\scripts\\check_garment.py").read(), ns)
     print(ns["format_report"](ns["check"]("HUM_F_ARM_AshCourtCoat_Body")))
 
+The measurable rows of the garment review (docs/garment-review.md), on the workbench pieces before they are joined:
+
+    tools\\bin\\blender.cmd --background <workbench.blend> --python-exit-code 1 ^
+        --python .claude\\skills\\bg3-outfit-blender\\scripts\\check_garment.py -- ^
+        --construction --pieces KN_Top,KN_TopCords,KN_Skirt --hanging KN_Skirt [--cords KN_TopCords] ^
+        [--json projects\\<item>\\review\\construction-check.json]
+
+    ns["format_construction"](ns["check_construction"](["KN_Top", "KN_TopCords"], hanging=["KN_Skirt"]))
+
+It reports, per piece: the share of the piece with a back layer and its thickness, its open (raw) edges, how far a
+hanging piece lies inside the body's tape-measure line, and cord ends that reach nothing. These are warnings that go
+into the review's table; they never replace its questions.
+
 The script poses the garment's armature to test deformation, then restores
 every pose bone and the armature's pose/rest setting. It never saves the file.
 
@@ -38,6 +51,15 @@ UV_GRID = 512             # coverage/overlap raster resolution
 TEXTURE_SIZE = 2048       # texel density is reported for this map size
 TARGET_DENSITY = 1300     # texels per metre at 2048 (docs/outfit-art-workflow.md)
 MAX_INFLUENCES = 4        # Divine drops influences beyond four
+# The construction checks' limits are mine until the user confirms them (docs/garment-review.md).
+THICK_REACH = 0.008       # a back layer is looked for this far behind a face (metres)
+THIN_SHARE = 0.10         # warn when less than this share of a piece has a back layer [mine]
+HULL_LIMIT = 5.0          # mm a hanging piece may lie inside the tape-measure line [mine, docs/garment-review.md §2]
+HULL_SLAB = 10.0          # mm height of each body section
+SEAM_REACH = 0.001        # an open edge this close to another piece is sewn or butted to it (metres) [mine]
+CORD_REACH = 0.004        # a cord end within this of another surface is held by it (metres) [mine]
+ARM_BONES = ("shoulder", "elbow", "wrist", "finger")     # BG3's Shoulder_* is the upper arm; Scapula_* stays
+CORD_WORDS = ("cord", "lace", "tie", "strap", "tail", "string", "sash", "ribbon", "drawstring")
 
 
 class Report:
@@ -552,6 +574,306 @@ def _check_cloth_paint(r: Report, garment) -> None:
           "; ".join(problems) or f"{free} free, {len(red) - free} pinned, {len(parts)} parts all pinned somewhere")
 
 
+# --------------------------------------------------------------------------- construction (docs/garment-review.md)
+
+def _piece_world(obj, depsgraph):
+    """World vertices and triangles of a piece as it is evaluated, welded by position (UV seams split vertices)."""
+    evaluated = obj.evaluated_get(depsgraph)
+    mesh = evaluated.to_mesh()
+    mesh.calc_loop_triangles()
+    matrix = obj.matrix_world
+    index, verts, remap = {}, [], []
+    for v in mesh.vertices:
+        co = matrix @ v.co
+        key = (round(co.x, 5), round(co.y, 5), round(co.z, 5))
+        if key not in index:
+            index[key] = len(verts)
+            verts.append(co)
+        remap.append(index[key])
+    tris = [tuple(remap[i] for i in t.vertices) for t in mesh.loop_triangles]
+    tris = [t for t in tris if len(set(t)) == 3]
+    evaluated.to_mesh_clear()
+    return verts, tris
+
+
+def _components(count, tris):
+    parent = list(range(count))
+
+    def find(i):
+        while parent[i] != i:
+            parent[i] = parent[parent[i]]
+            i = parent[i]
+        return i
+    for a, b, c in tris:
+        parent[find(a)] = find(b)
+        parent[find(b)] = find(c)
+    groups = {}
+    for a, b, c in tris:
+        groups.setdefault(find(a), set()).update((a, b, c))
+    return list(groups.values())
+
+
+def _back_layer(verts, tris):
+    """Share of the piece's area with a face of the same piece behind it, facing the other way, and the gaps (m)."""
+    tree = BVHTree.FromPolygons(verts, tris, all_triangles=True)
+    backed = total = 0.0
+    gaps = []
+    for a, b, c in tris:
+        normal = (verts[b] - verts[a]).cross(verts[c] - verts[a])
+        area = normal.length / 2
+        if area < 1e-12:
+            continue
+        normal.normalize()
+        centre = (verts[a] + verts[b] + verts[c]) / 3
+        total += area
+        hit, hit_normal, _, distance = tree.ray_cast(centre - normal * 1e-4, -normal, THICK_REACH)
+        if hit is not None and hit_normal.dot(normal) < -0.3:
+            backed += area
+            gaps.append(distance)
+    return (backed / total if total else 0.0), sorted(gaps)
+
+
+def _open_loops(verts, tris):
+    """Boundary edges (one face only) joined into loops: [(length m, centre, vertex indices)], longest first."""
+    count = {}
+    for t in tris:
+        for k in range(3):
+            edge = tuple(sorted((t[k], t[(k + 1) % 3])))
+            count[edge] = count.get(edge, 0) + 1
+    open_edges = [e for e, n in count.items() if n == 1]
+    link = {}
+    for a, b in open_edges:
+        link.setdefault(a, []).append(b)
+        link.setdefault(b, []).append(a)
+    seen, loops = set(), []
+    for start in link:
+        if start in seen:
+            continue
+        stack, members = [start], []
+        seen.add(start)
+        while stack:
+            v = stack.pop()
+            members.append(v)
+            for w in link[v]:
+                if w not in seen:
+                    seen.add(w)
+                    stack.append(w)
+        inside = set(members)
+        length = sum((verts[a] - verts[b]).length for a, b in open_edges if a in inside)
+        centre = sum((verts[i] for i in members), Vector()) / len(members)
+        loops.append((length, centre, members))
+    return sorted(loops, key=lambda l: -l[0])
+
+
+def _trunk_points(body, depsgraph):
+    """The body's world vertices in mm, without the arms (their span would stretch the hull across the armpits)."""
+    import numpy as np
+    arm = {g.index for g in body.vertex_groups if any(w in g.name.lower() for w in ARM_BONES)}
+    evaluated = body.evaluated_get(depsgraph)
+    mesh = evaluated.to_mesh()
+    matrix = body.matrix_world
+    points = []
+    for v, source in zip(mesh.vertices, body.data.vertices):
+        on_arm = sum(g.weight for g in source.groups if g.group in arm)
+        if on_arm <= 0.5:
+            co = matrix @ v.co
+            points.append((co.x * 1000, co.y * 1000, co.z * 1000))
+    evaluated.to_mesh_clear()
+    return np.array(points)
+
+
+def _hull_2d(points):
+    import numpy as np
+    pts = sorted(set(map(tuple, np.round(points, 3))))
+    if len(pts) < 3:
+        return np.array(pts)
+
+    def half(seq):
+        out = []
+        for p in seq:
+            while len(out) >= 2 and ((out[-1][0] - out[-2][0]) * (p[1] - out[-2][1])
+                                     - (out[-1][1] - out[-2][1]) * (p[0] - out[-2][0])) <= 0:
+                out.pop()
+            out.append(p)
+        return out
+    lower, upper = half(pts), half(reversed(pts))
+    return np.array(lower[:-1] + upper[:-1])                      # counter-clockwise
+
+
+def _hull_depth(points, body):
+    """mm each point lies inside the body section's convex hull at its height; negative outside (mdsew.hull_depth)."""
+    import numpy as np
+    out = np.full(len(points), -1e9)
+    z = points[:, 2]
+    for z0 in np.arange(np.floor(z.min() / HULL_SLAB) * HULL_SLAB, z.max() + HULL_SLAB, HULL_SLAB):
+        mask = (z >= z0) & (z < z0 + HULL_SLAB)
+        if not mask.any():
+            continue
+        section = body[(body[:, 2] >= z0 - HULL_SLAB / 2) & (body[:, 2] < z0 + 1.5 * HULL_SLAB)][:, :2]
+        if len(section) < 3:
+            continue
+        hull = _hull_2d(section)
+        if len(hull) < 3:
+            continue
+        a, b = hull, np.roll(hull, -1, axis=0)
+        edge = b - a
+        length = np.maximum(np.linalg.norm(edge, axis=1), 1e-9)
+        q = points[mask][:, :2]
+        d = (edge[None, :, 0] * (q[:, None, 1] - a[None, :, 1]) - edge[None, :, 1] * (q[:, None, 0] - a[None, :, 0])) / length
+        out[mask] = d.min(1)
+    return out
+
+
+def _cord_ends(verts, tris):
+    """The two far ends of each connected part of a cord (double sweep over its edges): [(vertex index, part)]."""
+    link = {}
+    for t in tris:
+        for k in range(3):
+            a, b = t[k], t[(k + 1) % 3]
+            link.setdefault(a, set()).add(b)
+            link.setdefault(b, set()).add(a)
+
+    def farthest(start):
+        distance = {start: 0.0}
+        queue = [start]
+        for v in queue:                                       # breadth first; edge counts are enough to find an end
+            for w in link[v]:
+                if w not in distance:
+                    distance[w] = distance[v] + 1
+                    queue.append(w)
+        return queue[-1]
+    ends = []
+    for number, part in enumerate(_components(len(verts), tris)):
+        first = farthest(next(iter(part)))
+        ends += [(first, number, part), (farthest(first), number, part)]
+    return ends
+
+
+def _where(co) -> str:
+    return f"x {co.x * 1000:+.0f} y {co.y * 1000:+.0f} z {co.z * 1000:.0f} mm"
+
+
+def check_construction(pieces, body_name: str | None = None, hanging=(), cords=None) -> dict:
+    """The garment review's measurable rows for the workbench pieces named (docs/garment-review.md §2-3).
+
+    hanging: the pieces that hang round the trunk (a skirt, a loose top, a belt, a drawstring): measured against the
+    body's tape-measure line. A piece round one limb (a leg warmer) is not measured this way. cords: the pieces whose
+    ends must reach something; by default every piece whose name holds a cord word (cord, lace, tie, strap, tail...).
+    """
+    r = Report("construction: " + ", ".join(pieces))
+    r.data["pieces"] = {}
+    depsgraph = bpy.context.evaluated_depsgraph_get()
+    objects = {}
+    for name in pieces:
+        obj = bpy.data.objects.get(name)
+        if obj is None or obj.type != "MESH":
+            r.add("fail", f"{name}: piece exists", "no mesh object of that name")
+        else:
+            objects[name] = obj
+    for name in hanging:
+        if name not in objects:
+            r.add("fail", f"{name}: hanging piece is among the pieces", "name it in pieces too")
+    if cords is None:
+        cords = [n for n in objects if any(w in n.lower() for w in CORD_WORDS)]
+    world = {name: _piece_world(obj, depsgraph) for name, obj in objects.items()}
+    trees = {name: BVHTree.FromPolygons(v, t, all_triangles=True) for name, (v, t) in world.items() if t}
+    body = _find_body(next(iter(objects.values())), None, body_name) if objects else None
+    trunk = _trunk_points(body, depsgraph) if body is not None and hanging else None
+    if hanging and body is None:
+        r.add("warn", "tape-measure line", "skipped; no *_NKD_Body mesh in this file")
+
+    for name, (verts, tris) in world.items():
+        row = r.data["pieces"][name] = {"vertices": len(verts), "triangles": len(tris)}
+        if not tris:
+            r.add("fail", f"{name}: has faces", "no faces")
+            continue
+        share, gaps = _back_layer(verts, tris)
+        row["back_layer_percent"] = round(share * 100, 1)
+        row["thickness_mm_median"] = round(gaps[len(gaps) // 2] * 1000, 2) if gaps else None
+        thin = share < THIN_SHARE
+        r.add("warn" if thin else "ok", f"{name}: thickness",
+              (f"{share * 100:.0f}% of the piece has a back layer"
+               + (f", median {gaps[len(gaps) // 2] * 1000:.1f} mm apart" if gaps else "")
+               + ("; it reads as a paper-thin sheet: give it an inner face and closed edges" if thin else "")))
+
+        raw, met = [], {}
+        for length, centre, members in _open_loops(verts, tris):
+            partner = None
+            for other, tree in trees.items():                  # an open edge lying on another piece is its seam with it
+                if other != name and sum(tree.find_nearest(verts[i], SEAM_REACH)[0] is not None
+                                         for i in members) >= 0.8 * len(members):
+                    partner = other
+                    break
+            if partner:
+                met[partner] = met.get(partner, 0.0) + length
+            else:
+                raw.append((length, centre))
+        row["open_edge_loops"] = len(raw)
+        row["open_edge_mm"] = round(sum(l for l, _ in raw) * 1000, 1)
+        row["edges_meeting_mm"] = {other: round(l * 1000, 1) for other, l in met.items()}
+        meets = "".join(f"; {l * 1000:.0f} mm of edge lies on {other} (a seam: say which is on top)" for other, l in met.items())
+        if raw:
+            longest = "; ".join(f"{l * 1000:.0f} mm at {_where(c)}" for l, c in raw[:4])
+            r.add("warn", f"{name}: edges closed",
+                  f"{len(raw)} open edge loop(s), {row['open_edge_mm']:.0f} mm in all: each is a raw cut unless it is "
+                  f"turned, bound or hidden under another piece. Longest: {longest}{meets}")
+        else:
+            r.add("ok", f"{name}: edges closed", "no raw edges" + meets)
+
+        if name in hanging and trunk is not None:
+            import numpy as np
+            points = np.array([(v.x * 1000, v.y * 1000, v.z * 1000) for v in verts])
+            depth = _hull_depth(points, trunk)
+            measured = depth > -1e8
+            if measured.any():
+                worst = int(np.argmax(np.where(measured, depth, -1e9)))
+                p95 = float(np.percentile(depth[measured], 95))
+                over = float((depth[measured] > HULL_LIMIT).mean())
+                row["hull_depth_mm"] = {"max": round(float(depth[worst]), 1), "p95": round(p95, 1),
+                                        "share_over_limit_percent": round(over * 100, 1)}
+                bad = depth[worst] > HULL_LIMIT
+                r.add("warn" if bad else "ok", f"{name}: on the tape-measure line",
+                      f"deepest {depth[worst]:.1f} mm inside the body's hull at {_where(verts[worst])}, p95 {p95:.1f} mm, "
+                      f"{over * 100:.0f}% of it past {HULL_LIMIT:.0f} mm"
+                      + ("; hanging cloth bridges a hollow, it does not follow the skin into it, unless a seam, a dart "
+                         "or a tie holds it there" if bad else ""))
+
+        if name in cords:
+            free = []
+            for end, part_number, part in _cord_ends(verts, tris):
+                co = verts[end]
+                held = False
+                for other, tree in trees.items():
+                    if other == name:
+                        continue
+                    if tree.find_nearest(co, CORD_REACH)[0] is not None:
+                        held = True
+                        break
+                if not held:                                   # another part of the same piece: a knot, a tassel, an aglet
+                    held = any((verts[i] - co).length < CORD_REACH
+                               for i in range(len(verts)) if i not in part)
+                if not held:
+                    free.append((part_number, co))
+            row["cord_ends_free"] = len(free)
+            if free:
+                r.add("warn", f"{name}: cord ends",
+                      f"{len(free)} end(s) reach nothing within {CORD_REACH * 1000:.0f} mm: each needs a knot, an eyelet, "
+                      "a bow, a tassel or an aglet as its own part, or to run into the piece it ties (a finished end "
+                      "modelled in one piece with the cord also lands here; name it in the review). At "
+                      + "; ".join(_where(co) for _, co in free[:6]))
+            else:
+                r.add("ok", f"{name}: cord ends", "every end meets another part or piece")
+    r.data["summary"] = {s: sum(c["status"] == s for c in r.data["checks"]) for s in ("fail", "warn", "ok")}
+    return r.data
+
+
+def format_construction(data: dict) -> str:
+    lines = [format_report(dict(data, metrics={}))]
+    for name, row in data.get("pieces", {}).items():
+        lines.append(f"  {name}: {json.dumps(row)}")
+    return "\n".join(lines)
+
+
 def check(garment_name: str, body_name: str | None = None, poses: bool = True, cloth: bool = False) -> dict:
     garment = bpy.data.objects.get(garment_name)
     r = Report(garment_name)
@@ -596,14 +918,27 @@ def format_report(data: dict) -> str:
 def _main(argv: list[str]) -> None:
     import argparse
     parser = argparse.ArgumentParser(prog="check_garment.py")
-    parser.add_argument("--garment", required=True)
+    parser.add_argument("--garment")
+    parser.add_argument("--construction", action="store_true",
+                        help="the garment review's measurable rows for --pieces (docs/garment-review.md)")
+    parser.add_argument("--pieces", default="", help="comma-separated workbench pieces")
+    parser.add_argument("--hanging", default="", help="comma-separated pieces that hang round the trunk")
+    parser.add_argument("--cords", help="comma-separated cord pieces (default: by name)")
     parser.add_argument("--body")
     parser.add_argument("--no-poses", action="store_true")
     parser.add_argument("--json", type=Path)
     parser.add_argument("--cloth", action="store_true", help="the mesh is a Cloth mesh: check its paint")
     args = parser.parse_args(argv)
-    data = check(args.garment, args.body, poses=not args.no_poses, cloth=args.cloth)
-    print(format_report(data))
+    split = lambda text: [n for n in (text or "").split(",") if n]
+    if args.construction:
+        data = check_construction(split(args.pieces), args.body, hanging=split(args.hanging),
+                                  cords=split(args.cords) if args.cords is not None else None)
+        print(format_construction(data))
+    elif not args.garment:
+        parser.error("--garment or --construction is required")
+    else:
+        data = check(args.garment, args.body, poses=not args.no_poses, cloth=args.cloth)
+        print(format_report(data))
     print("GARMENT_CHECK_JSON=" + json.dumps(data))
     if args.json:
         args.json.parent.mkdir(parents=True, exist_ok=True)

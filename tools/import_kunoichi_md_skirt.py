@@ -220,6 +220,10 @@ def inside(line, from_end, length):
     return pts[::-1]
 
 
+ACROSS_CLEAR = .0025   # the span's clearance over the tape line [mine]: at .0005 (1.0.0.14's first import) the sash crossed the
+                      # body 222/331/757 pairs in the walk/run/sprint, at her left hip where it leaves the front channel
+
+
 def across(p0, p1, n=24):
     """A taut span over the open hip from p0 to p1: straight in angle and height, on the tape line + the cord's radius."""
     a0, a1 = ang(p0), ang(p1)
@@ -231,7 +235,7 @@ def across(p0, p1, n=24):
     pts = []
     for t in np.linspace(0, 1, n):
         a, z = a0 + (a1 - a0) * t, p0.z + (p1.z - p0.z) * t
-        r = max(r0 + (r1 - r0) * t, max(hull_r(z + dz, a) for dz in (-CORD_R, 0, CORD_R)) + CORD_R + .0005)   # the cord's own height: the brief's slanting hip cord
+        r = max(r0 + (r1 - r0) * t, max(hull_r(z + dz, a) for dz in (-CORD_R, 0, CORD_R)) + CORD_R + ACROSS_CLEAR)   # the cord's own height: the brief's slanting hip cord
         pts.append(Vector((r * math.cos(a), CY + r * math.sin(a), z)))
     return pts
 
@@ -250,7 +254,7 @@ SASH.extend(kl.cord(resample(span_r), CORD_R, tag=4))
 # her left hip: both ends, from inside their channels, to a knot in the middle of the opening, tied in a bow
 mid_a = (back_l[0] + front_l[0]) / 2
 zk = (back_l[1].z + front_l[1].z) / 2
-rk = hull_r(zk, mid_a) + CORD_R * 1.9 + .0005
+rk = hull_r(zk, mid_a) + CORD_R * 1.9 + ACROSS_CLEAR
 KNOT = Vector((rk * math.cos(mid_a), CY + rk * math.sin(mid_a), zk))
 OUTW = Vector((math.cos(mid_a), math.sin(mid_a), 0))
 SIDE_DIR = Vector((-math.sin(mid_a), math.cos(mid_a), 0))         # along the cord, toward the front

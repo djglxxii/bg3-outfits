@@ -50,77 +50,76 @@ the mesh. A question without a real answer is a fault. Fix it before showing any
 
 If this skill and the docs disagree, follow the docs and fix the skill.
 
+## How this skill is laid out
+
+This file is the map: each rule in one line, each stage in a few. The full text, the numbers and the evidence are in
+`references/`. Before a stage, read its section in `references/stages.md` and the stage guide it names. When a rule
+here is not enough to act on, open the file it points to; don't work from the one line alone. After a context
+summary, read `docs/garment-review.md` and this file again.
+
 ## Working with the user
 
-- Go one stage at a time. Show the result (a render, the check report, a number) and wait for the go-ahead before the next stage. The user has asked for this pace on previous outfits.
-- Agree on the plan (stage 1) before modelling. Bodies, slot and dye channels change everything downstream.
-- **Camp clothing is the default.** The user, 2026-12-02: "always assume camp clothing. I will never have plans to create standard armour unless I explicitly ask for it." Don't ask the slot question at intake, even for leather or plates; state the camp slots in the plan.
-- **Check hip-hung pieces against the hands before the plan promises them** (`references/accessories.md` §1): a picture hangs gear beside the hip, and in game the hands pass through it.
-- Save the `.blend` after every step. Blender has crashed mid-session before and lost unsaved work.
-- Say where every number comes from: a body measurement, reference pixels, an example mod's mesh, or your own choice. Label your choices as yours until the user confirms them. The user has asked "where did that come from?" about a budget that was only a proposal.
+Full text, with the user's words: `references/working-with-the-user.md`.
+
+- One stage at a time: show the result, wait for the go-ahead.
+- Agree the plan (stage 1) before modelling.
+- Camp clothing is the default; never ask about armour unless the user does.
+- Check hip-hung pieces against the hands before the plan promises them (`references/accessories.md` §1).
+- Save the `.blend` after every step.
+- Say where every number comes from; label your own choices [mine] until the user confirms them.
 - Run long jobs in the background and say what is running.
-- **Install each test build once it's checked, without asking.** The user, 2026-11-26: "stop asking for permission to install. just install it after you're done." Keep the safety steps of stage 9: the game closed, the profile backed up, and the installed pak and the mod list checked afterwards. For a mod with a Toolkit identity, sync the Toolkit in the same step, or the next Publish Local packs the old content over the tested pak (`references/release.md` §3). Publishing still waits for the user's word.
-- **Keep the loop short.** The user notices slow runs. When a stage's run passes two minutes, profile it before the next change and say what is slow: on the Y2K jeans, triangles were about 10 s of 4.6 minutes, and the fix was in the tools (the graphics card for Cycles, noise on all cores, the AO cached apart from the lines). An ordinary texture rerun is now about a minute (`references/texturing.md` §1).
-- Record what the user said, and only that. "Let's move on" isn't a pass, and a look they picked for one item isn't a rule for the next.
-- **Write a technique into the skill or a library, not only the outfit's script.** A version the user isn't happy with is discarded whole, not archived: Neon (leotard, leggings, bundle, four scripts, scene and backups) went on 2026-11-22, and the skill's pointers to its scripts as worked examples broke with it. Use an outfit's own script only as evidence.
-- **Redoing an item.** Back up the workbench first (`<outfit>-pre-redo.blend`). Keep the old pieces hidden in their own collection with a `v1_` prefix, so the new ones can be compared against them. Before rebuilding the pieces, freeze anything finished that reads them (stage 1, "Finished items that read this one"). Keep the project, module and template UUIDs and the handles.
-- **When a property the user asked for keeps causing faults, say so and offer to drop it,** instead of fixing each fault in turn. A padded jacket took three rounds of armpit faults before the user dropped the padding themself (Hello Owlie, 2026-11-30). A trim asked for to cover a piece that looked wrong is a patch, not a design pick: ask before carrying it onto the rebuilt piece (the fur on that jacket's first collar).
-- **When the user says a fix made no difference, believe them.** Prove the change shipped by reading the built file, then reproduce their picture before the next change, and take their reading of the cause as a lead. On the Mulhorandi skirt a patch, then an air pocket, took four builds; the user's "it looks like you have something on the upper leg pushing the skirt outward" was the cause, and my hand-collider story was not (`references/cloth.md` §11). State a cause as found only once a render or a measurement shows the fault itself.
-- **Don't add a part the user didn't ask for to hide a fault.** A backing pad behind a plate came out at the next look: "Remove the teal pad, that doesn't look good." Offer it; don't build it in.
-- **Ask again how the pieces should be offered once the first build has been worn in game.** A split agreed at stage 1 (a jacket as its own Underwear-slot item) became "top alone" and "top with jacket" after the user wore it: "I believe players would prefer it that way."
-- An outfit is not finished until it has been checked in game on every body it supports. A clean build or check report is not that check. Don't call an item done on its own evidence.
-- Review a garment against the form it should show, not only against defects. The user judges cloth by the body under it ("this is where the breasts are, so that area needs to show that form"). A check that finds no hollow can still pass cloth that bridges a form it should follow. Measure what the cloth does over the body part beneath it, at its design offset. Which forms a garment follows depends on whether it hangs or is skin tight; settle that at stage 1 ("Lessons", below).
+- Install each checked test build without asking (game closed, backup, verify, Toolkit sync). Publishing waits for
+  the user's word.
+- Keep the loop short: profile any run past two minutes before the next change.
+- Record what the user said, and only that. "Let's move on" is not a pass.
+- Write a technique into the skill or a library, not only the outfit's script.
+- Redoing an item: back up the workbench, keep the old pieces as `v1_`, freeze what reads them, keep the UUIDs.
+- When a property the user asked for keeps causing faults, say so and offer to drop it.
+- When the user says a fix made no difference, believe them: prove it shipped, reproduce their picture first.
+- Don't add a part the user didn't ask for to hide a fault.
+- Ask again how the pieces should be offered once the first build has been worn in game.
+- An outfit is finished only when checked in game on every body it supports.
+- Review a garment against the form it should show, not only against defects (`docs/garment-review.md` §2).
 
 ## Lessons that hold on every outfit
 
-The general rules behind the stage guides. Each was learned the hard way; the evidence is in the guide named.
-- **Name the 3D object first.** Look at the body in 3D where the piece goes, say what object the piece is and the few numbers that define it, build that, then ease it onto the body. An opening in a tube (a leg opening, a waist, a hem, a neckline, an armhole) is a flat cut: three numbers. An edge is a drawn curve with a few numbers fitted to measurements, never a trace smoothed. Heights read off a view and wrapped round a body gave a dip at the side seam, lobes under the seat and an upward sweep in front, one after another, on the Mosh Pit shorts; one plane through the leg's tube fixed all three (`modelling.md`, "First: what object is it?").
-- **Find an example before building a new kind of garment.** For a kind of piece not made here before, look first for an existing garment of a similar shape: one of Larian's own (a clothes mod that ships templates and no meshes is a catalogue of them) or a well-made mod's. Study how it handles the hard places (armhole, collar, layers, shader), and for a fitted garment with sleeves or a collar start from Larian's mesh and change as little as the design needs. Ask the user for an example when none turns up. For a drafted cloth garment the example gives numbers and construction (where the seams run, how the neck and armhole are shaped, how much ease) to the pattern; cutting Larian's mesh stays a route when one fits the design closely. The user, 2026-11-30: "it would be prudent to look for an example first before grinding away trying to get something to look correct. In almost every instance when I supplied an example that had a similar shape, you nailed it." Hello Owlie's jacket failed as generated tubes and as a pattern drape; cut from Larian's `HUM_F_CLT_Jacket_C` it passed in game on five races (`modelling.md`, "Start from a garment the game already wears"; `docs/validation.md`, "Hello Owlie Outfit 1.0.0.21").
-- **A real garment first; draft only when there is none.** For a cloth garment, look first for real reference clothing: one of Larian's or a well-made mod's garment of a similar shape, cut and changed as little as the design needs (next lesson). Drafting and Marvelous Designer are not required: they are the route only when no such garment exists. The user, 2026-12-04: "MD isn't required, I think it should only be used when we have no real reference clothing." With no example, the garment is still not drawn on the body: a top, dress, skirt, pair of trousers, jacket or collar sewn to a neckline is made as a real one is: measure the body, draft flat pieces from the numbers, sew them in Marvelous Designer, look at the garment alone, put it on, adjust (stage 2b; `references/pattern-drafting.md`). The user, 2026-12-04: "No one is sewing the jeans or shirt on a person. They are created from measurements, etc and then the person puts them on and adjustments are made." With no example to copy, a surface built on the body failed four times on the Kunoichi top (traced shell, panels flattened from it, a collar laid on the neck's field that flared like a funnel; handbook 2026-12-04). Drafted by moulage, sewn and draped in MD, thickened, it passed the look in game on Body Type 1 (1.0.0.3): "It looks more natural, like the clothing is actually resting on the body rather than being ... "painted" on" (`docs/validation.md`, "Kunoichi Outfit: the top made to measure").
-- **Fix the pattern, not the vertices.** A drafted garment that looks wrong is changed in its pattern's numbers (a neckline's depth, a panel's ease, a length) and draped again. Moving vertices is for the last small touch, never the fix: on the Kunoichi 1.0.0.1 neck "every fix was another patch".
-- **Drape in the pose you skin.** The garment is draped on the body in the game's rest pose, arms down, so the folds made are the folds skinned. The Hello Owlie jacket was draped with the arms out and skinned arms-down, and crossed itself 3,360 times in the idle. The user, 2026-12-04: turning away from Marvelous Designer after it "was due to not understanding how to use it properly", not a limit of the tool (`marvelous-designer.md` §1).
-- **When the folds are the look, let a cloth tool make them.** A loose tube held at one end and stopped at the other (leg warmers, slouch socks, pushed-up sleeves) is draped in Marvelous Designer: length held between two stops folds into uneven stacked rolls that read as cloth. The Pop Princess warmers passed in game on their first drape ("absolutely perfect. Don't change a thing"), after three hand-built rounds (`marvelous-designer.md` §3).
-- **A separate thing is made separately, then put on.** The user: "an object is a separate thing that exists outside of the other thing it gets worn with." A belt, a strap, a buckle, a badge, a bracelet, a boot is built in its own flat or rest shape at its real size, and wearing it is one mapping onto the garment or the body. Show it as made, with a ruler, beside the worn view. A belt laid in the shorts' surface coordinates was 36.8-43.5 mm wide; made as a strap and worn, 42.0 (`modelling.md`, same section).
-- **Cloth hangs; it does not stick to the skin.** Most clothing is held by what it rests on (shoulders, bust, hips) and is taut across hollows. Build the whole tube first, closed even where a limb leaves the body, then cut its openings. A few garments are skin tight (the user: "like the leotard"); decide which at stage 1, per garment. A top laid on the skin ran up into the armpit (`modelling.md`, same section; `close-fitting.md` for the tight ones).
-- **A worn piece keeps its own smooth shape.** The game's body has about two dozen flat faces round a thigh. A band fitted to it copies them and reads as polygonal. Give the piece its own smooth curve, then check it against the true skin (`modelling.md`, same section).
-- **Measure a piece's own property on the built mesh before calling it right:** a strap's width and flatness, how many times an edge turns, its bend along its length. A chart or a look is not a measurement (`modelling.md`, same section).
-- **The reference is a guide, not a template.** A painting is flat and was never one consistent object. The design must match: which pieces, where they sit, their proportions, materials and details. Exact edge positions give way to a sound object. Report the misfit in cm; don't chase it to zero (`docs/reference-pack-workflow.md`).
-- **The picture shows the garment worn, not as made.** A garment has three states: as cut (flat panels and which edges are sewn to which), as made (sewn and hanging on the body in rest pose: the workbench mesh the game skins) and as seen (the picture: posed, pulled by gravity and tension, lit). Read only design facts from the picture (which pieces, where the seams run, proportions, materials) and build the made state from them; never read a surface off it. If the picture's creases have to be sculpted into the rest-pose piece to match, the method has failed. A collar, lapel, facing or cuff that is cut in one with a panel and folded is that panel, not a separate object (`modelling.md`, "First: what object is it?"; `reference-matching.md` §1).
-- **Rate every feature by its evidence:** seen, inferred from what is seen, from how such garments are made, a guess (anything the pack views paint that the source doesn't show), or an art choice. Only what is seen outranks a sound object (`reference-matching.md` §1).
-- **Coarse to fine.** Settle the construction (which panels, which seams, what folds where), then the main sizes, then the edge curves, then the material, then wrinkles. When a piece looks wrong, fix the construction before moving vertices: a sleeve that looks wrong is first a question of its cap and armhole. Compare silhouettes, seams and where the big folds sit, not small wrinkles.
-- **Everything follows what it sits on,** part by part. Trims, facings, cords, hardware and bows take their weights (`skinning.md`) and, on another body, their motion (`other-bodies.md`) from what lies under each part: the piece under them, not the skin under that piece, and the skin where a trim runs past the piece's edge. The Sock Hop collar's fur runs past the off-shoulder neckline onto the skin; weighted from the skin there it stopped crossing with arms raised (`skinning.md`).
-- **What must stay under a surface is built from that surface's own vertices.** Skinning moves a point placed between a surface's vertices off the triangle above it, so it surfaces in motion. A lip tucked under a tiefling's knee from rows between the body's vertices came through the thigh in the walk; made of the thigh's own first ring of triangles, each vertex on its body vertex's weights, it stayed 0.8-1.5 mm under over 272 game frames and passed in game (`other-bodies.md` §1).
-- **What hangs, hangs.** Ribbons, ties, scarf ends and tails hang from what holds them, as cloth does, and lie only on what they reach. Read the reference's side view before fitting anything to a surface. Laid 2 mm over her throat, a scarf's ends read as stuck on (the user: "the ribbons should hang naturally down"); hung as straight spans from the knot they passed in game (`modelling.md`, `skinning.md`, "Hanging spans").
-- **A thing that hangs from another moves with what it hangs from,** not with what it rests on. A pendant weighted to
-  the chest it lies on stayed put while its choker turned with the head: "as if glued to the chest"; on the choker's own
-  weights it crossed nothing in the sneak, the run or the sit. Ask of every anti-clipping choice what it will look like
-  when the thing next to it moves (`skinning.md`, "Rigid items").
-- **A strap grows out of the edge it meets.** A strap, garter or harness piece that meets a garment is a continuation of
-  that garment's edge piping or binding: cut to the piping's outer wall, level with its top, widening a little into it,
-  and on the piping's weights at the join. Stopped short of the edge it read in game as "disconnected"; lapped 6 mm onto
-  the cloth, still "somewhat disconnected" zoomed in; grown from the piping, "absolutely perfect ... absolutely the way
-  to do straps in the future" (the user, 2026-12-01; Harlequin 1.0.0.1 to 1.0.0.3). Don't hide a join with a clasp
-  (`modelling.md`, "Straps on a surface").
-- **Build what is detachable; paint what lies in the surface.** A thing that is genuinely separable from the garment
-  (a buckle, a ring, a charm, a strap, a patch, a belt) is its own object with real depth. A line, a seam's piping or a
-  panel that lies flat in the garment's own surface is painted, with its depth drawn: relief in the normal map, a soft
-  shadow beside it, a lighter crest. This matters most where the body moves and stretches: separate strips there shift
-  against each other and their ends show as gaps (the Harlequin bodysuit's gold lines, 1.0.0.4). It is a judgment call,
-  not a measure: the user, 2026-12-01: "Sometimes you [have] to use your best judgement ... I'll have to call it out
-  when I see it, but would say for things that are genuinely detachable from the outfit should be separate objects."
-  This replaces the stricter reading of 2026-11-29 (real geometry for anything that sits out, even 1 mm)
-  (`garment-details.md` §2; `texturing.md` §2, "Painted lines and panels").
-- **Things with their own size keep it, on a body of about the same size.** Soles, platform heights, hardware, strap widths, cord and lace lengths don't scale or bend with the body. Give them their own rule. On a much smaller body they scale together, one factor per piece, as Larian's own gnome boots do, soles included (`other-bodies.md` §3).
-- **A body isn't a scaled copy of another.** Its regions change by different amounts (the gnome: 32% shorter, shins 52%, feet as tall as Body Type 1's). Measure each region of a new body, and look at how Larian moved its own clothes there, before deciding what keeps its size (`other-bodies.md` §1).
-- **Measure against a baseline, never against zero.** Compare each pose with rest, each rebuild with the last build (by depth, not count), a new piece with one the user passed in game, and a second body with the first at the same place. Measure a piece copied from the body against that region of the bare body in the same poses. After any change at either end of a piece, measure its size against the body part it covers: a shoe whose back moved forward lost 2 cm and read in game as "the feet of a child" (`footwear.md` §5). Read the worst value and where it is, not only a percentile. Count the body's own self-crossings and stretch in the same poses, and name them as residue. After two rounds of fixes on one patch, compare it with a garment that passed in game before a third: the Modest Tee's side splotch was not on the Y2K tee, and the fix was to go back to the maps before the rounds (`folds.md` §5).
-- **Test what the game does, not a stand-in for it.** The synthetic stride bends the knee 60°; the game's run bends it 95–102° on Body Types 1 and 3, dwarves and half-orcs (their sprints 117–135°), and 138–142° on gnomes and halflings, whose run flexes the ankle 40–45° against the check's 25° (`skinning.md`, "Test in poses"). Test each body with its own loops. The body's own leg colliders act on a mod's cloth whatever its own set holds. Races that wear one mesh may not share its motion: on Body Type 1 elves have their own locomotion, and half-elves and humans move with the human loops, which swing the hip further (`cloth.md` §11). An offline solver is a stand-in too: trust it for what it reproduced of a fault the user reported, never to rank designs (`cloth.md` §10). Sample a loop at its frame rate: eight samples of a run showed nothing where 24 showed the patch the user saw (`cloth.md` §9). Test jewellery in the game's own arm-raising moves, not a turned shoulder bone (`accessories.md` §9). Only the game shows the last of it: check in game.
-- **Reproduce the user's own view before changing anything.** When something looks wrong in game, render that view: their light, their distance, the game's pixel size, no denoiser. Then turn layers off one by one until the fault goes. The Y2K tee's leather look took three rounds of plausible fixes; one such render showed the cause (`references/texturing.md` §4). When the fault is a place (a shelf, a hem height, where the cloth leaves the body), lay their screenshot over the posed model at its own scale, set from two known heights such as the floor and the belt, and read the positions off it before explaining anything; ask for a level side view when one would settle it. The Sock Hop skirt's side view, at 955 px/m, put the cloth's edge two rows above its paint; the explanation from the mesh alone had missed (`docs/validation.md`, "Sock Hop rough test", 1.0.0.4). Then measure each candidate cause where the fault shows, in the loop that shows it. A test that changes the wrong place proves little: three Sock Hop test dresses did before a measurement of the seat found the cause (`cloth.md` §8).
-- **Make an A/B in game decide something.** Put the variants side by side in one bag, each named, try the extremes first, and write how to read each outcome before the user looks. Small steps teach nothing: Y2K's lenses at 0.65 and 0.90 (`accessories.md` §9), the Sock Hop skirt's damping force at 5, 15 and 50 (`cloth.md` §11).
-- **Read what the game reads.** A preview, a round trip through glTF or a render of the quads can be right where the file is wrong. BM values arrive as linear, a one-bone mesh arrives without weights, UVs arrive as half floats, and each quad is split one way. Read the built DDS and the GR2 itself before trusting a preview, and Larian's interface files before using a label players see. Decode a format or an engine rule on every sample there is, and count exact matches: a rule under 100% on its own samples is still wrong. The cloth table's row order, read from two garments, flung a skirt's hem in game; read from all 420 stored tables, it holds on 419 (`docs/windows-workflow.md`, "Cloth settings and proxies").
-- **Check the render before the model.** Posed renders with Blender's normals, a denoiser at low samples, the body's own faceting and a single light all show marks the game doesn't. Look at the bare body in the same light, split the layers (mesh only, body only, maps only), and change the garment only for what shows in game (`skinning.md`, `texturing.md` §4, `close-fitting.md` §9). Renders hide things too: the denoiser smooths a fine knit or pile away (`texturing.md` §4). And Cycles draws both sides of every face: a lining made of the outer layer's faces wound inward shows as white blocks the game culls. Leave such faces out of every view from outside (`cloth.md` §10, `references/release.md` §1).
-- **Left and right come from the picture.** A file name, a sheet's note, a brief's words and the mirror-handed workbench have each put a detail on the wrong side: Y2K's `right.png` faces left, the Sock Hop sheet said "front right" for the wearer's left, and a thumbnail brief said "left of the picture" for her right. Name the frame (the picture's or the wearer's), read the direction off the pixels, and flip workbench renders before setting them beside anything (`references/reference-matching.md` §5, `docs/screenshot-turnaround-workflow.md` §1, `references/release.md` §1).
-- **Count crossings after every geometric step,** per piece and between pieces, on every triangulation of each face. Clearance and stretch checks don't see folds. Clear the crossings at rest at the stage that makes them, on the item's pieces joined as the exporter joins them: the export gate fails any of them, even one a stage review accepted. Crossings in poses may stay if they look right.
-- **Know what smoothing does.** A smoothed field undershoots bulges; smoothing each piece on its own moves stacked layers by different amounts; a fixed number of passes spreads over less cloth when rows get closer, and over different skin on another body. Re-measure after each change.
+Full text and evidence: `references/lessons.md`. Read it at stage 1 of every outfit.
+
+Making the garment:
+- Name the 3D object first: say what object the piece is and its few numbers, build that, then fit it.
+- Find an existing example (Larian's or a mod's) before building a new kind of garment.
+- A real garment first; draft and drape (Marvelous Designer) only when there is none.
+- Fix the pattern, not the vertices.
+- Drape in the pose you skin: the game's rest pose, arms down.
+- When the folds are the look, let a cloth tool make them.
+- A separate thing is made separately, at its real size, then put on.
+- Cloth hangs; it does not stick to the skin. Whole tube first, then flat-cut openings.
+- A worn piece keeps its own smooth shape, not the body's facets.
+- Measure a piece's own property on the built mesh before calling it right.
+- What hangs, hangs: ribbons, ties and tails fall from what holds them.
+- A thing that hangs from another moves with what it hangs from.
+- A strap grows out of the edge piping it meets.
+- Build what is detachable as its own object; paint what lies in the surface.
+- Every cloth piece has thickness and closed edges (`docs/garment-review.md` §3).
+
+Reading the reference:
+- The reference is a guide, not a template: the design must match, exact edge positions give way to a sound object.
+- The picture shows the garment worn, not as made: read design facts from it, never a surface.
+- Rate every feature by its evidence: seen, inferred, how such garments are made, a guess, an art choice.
+- Coarse to fine: construction, main sizes, edge curves, material, wrinkles.
+
+Bodies and motion:
+- Everything follows what it sits on, part by part (weights and, on another body, motion).
+- What must stay under a surface is built from that surface's own vertices.
+- Things with their own size keep it on a body of about the same size; on a much smaller body they scale together.
+- A body isn't a scaled copy of another: measure each region.
+
+Testing:
+- Measure against a baseline, never against zero.
+- Test what the game does (its own loops, per body), not a stand-in for it.
+- Reproduce the user's own view before changing anything.
+- Make an A/B in game decide something: extremes first, each named, how to read each outcome written first.
+- Read what the game reads: the built DDS and GR2, not a preview.
 
 ## Tools
 
@@ -129,215 +128,76 @@ The general rules behind the stage guides. Each was learned the hard way; the ev
 - **bg3-data MCP**: use it for vanilla lookups (stats parents, root templates, equipment races). Don't use its deploy or game-restart tools here; they rewrite `modsettings.lsx`. Use `python outfit.py deploy`.
 - **Vanilla assets**: `python outfit.py reference --package Models --search HUM_F_ARM_Leather` lists them. Extracts stay under `reference/game/`.
 
-## How outfits are built here: per-outfit scripts on shared libraries
+## Scripts and libraries
 
-Each stage from 3 to 7 is a headless script under `tools/`, rerun whenever the stage before it
-changes: `create_<outfit>_<piece>.py`, `skin_<outfit>_<item>.py`, `uv_<outfit>_<item>.py`,
-`texture_<outfit>_<item>.py`, `export_<outfit>.py`. Review and check helpers sit beside them:
-`render_<outfit>_review.py` (review sheets, textured previews), `check_<outfit>_<item>_poses.py` and
-`render_<outfit>_poses.py` (stage 4), and `compare_<outfit>_turnaround.py` (a drawn reference sheet).
-The Dorothy scripts are the worked examples. That outfit shipped as Derethee, and in the user's words it "turned out very good" (2026-11-20). Its projects (`projects/dorothy*`) are the model for every stage, from plan to release. The Aerobics scripts (`tools/*_aerobics_*`, the second released outfit) are the model for skin-tight cloth, sneakers, knitted rolls and headwear. The Y2K scripts (`tools/*_y2k_*`, the third) are the model for wide trousers, a fitted tee with sleeves, chunky sneakers, glasses and a chain, several meshes in one item and distance versions; all its items passed in game. The Sock Hop scripts (`tools/*_sock_hop_*`, the fourth) are the model for a full skirt in the game's cloth with a lining on a proxy, a fitted top that spans the bust, fur cards, a scarf with bulk, skin pieces and heeled shoes on a reshaped leg; the dress and the shoes passed in game. The Pop Princess scripts (`tools/*pop_princess*`, `tools/md_tube_drape.py`) are the model for a Marvelous Designer drape brought in as an item, a skinned pleated mini with a lining, a second item made from a shipped garment, and an item that shares another item's objects. The garment-independent steps are libraries in
-`scripts/`, each with a stage guide in `references/`:
+Stages 3 to 7 are headless scripts under `tools/` (`create_`, `skin_`, `uv_`, `texture_`, `export_<outfit>...`) on
+the shared libraries in `scripts/`. The library for each stage, the conventions later stages rely on (always pass
+`--`, `--save`, left-first pairs, `build-` caches, one piece list per item) and how to start a new outfit from the
+nearest one: `references/pipeline-scripts.md`. Read it before writing or copying a stage script.
 
 | Stage | Library | Guide |
 |---|---|---|
-| 3 Model | `meshlib.py`: body sections, Coons patches, parts and mirroring, straps, hardware (`badge` for a disc wider than the cloth under it is flat; `buckle_frame`), bands, wound strips and cuffs round a limb (`limb_band`, `limb_wrap`, `limb_outer`, `ramp_under`), a stiff cloth's fall below a bulge (`fall_floor`), cords, `tidy`, crossing and clearance checks, skin pieces cut from the body (`skin_piece`, `rigid_blend`); `shoelib.py`: sneaker soles and uppers, drawn shaft sections (`Solid(hulls=)`), lugged soles (`lug_pattern`), panels cut and raised (`ShellPanels.panel`), ridges drawn into a wall, heels (`tilt`, `rolled_edge`, `platform_profile`, `build_heel`); `toplib.py`: a fitted top's smooth fit body (`FitBody`: PN patches, faired, nipples out, the bust's corner rounded, a faint outline) and its membrane (`relax`) | `modelling.md` |
-| 2b Draft | `patternlib.py`: body measurements, pieces and their edges, seams, blocks with adjustable numbers (added as outfits need them), moulage (`flatten` with its `Dart`s, `true_outline`, `md_outline` for MD, `strain_table`), the pattern sheet (SVG), the pattern as JSON for the MD script; `mdsew.py`: MD through the md-mcp listener (build from points, put on by import, sew by position, simulate, measure the drape against its pattern); `mdlib.py`: the drape brought in | `pattern-drafting.md`, `marvelous-designer.md` |
-| 4 Skin | `skinlib.py`: copying from a skinned surface, binding, a close top's weights (`fitted_top_weights`), closed footwear by the angle round the joint (`FootwearWeights`), stiffening the surface under a rigid part (`stiff_patch`), the fit to a bending surface, smoothing, pose crossings, posing dense items in numpy, edge stretch against rest (`edge_stretch`), the game's normals; `poserender.py`: posed review shots | `skinning.md` |
-| 5 UV | `uvlib.py`: seam paths and their costs, the stage's run (`lay_out`, `pack_item`, `mirror_item`), island density, packing by outlines, raised panels' walls as strips (`wall_strips`), unflip, mirrored UVs, rings cut lengthwise (`ring_cut`), strips laid at their open size, late parts placed in the free room (`free_room`, `place_islands`), a layout's hash (`uv_hash`), the checker, the gate report, the UV-safe export split; `uvdraw.py`: the atlas picture | `uv-layout.md` |
-| 6 Texture | `texlib.py`: texel bake, seam distance fields, lines from the mesh's edges (`edge_kinds`, `lines_of`) and from level sets (`level_chains`), AO, scans at real size, stitches, leather wear, crackle and aged metal (`leather_wear`, `crackle`, `aged_metal`), drawn and scanned knits, fur tufts and stray fibres, prints that close round a flared piece, lettering and decals, wrinkles and drag-fold fans, mirror-safe patterns, 3D smoothing, height-step check, height to normal, dye solve, map encoding, the graphics card and all cores | `texturing.md` |
-| 3 and 6 Folds | `foldlib.py`: the body's compression field over a pose set, evenly spaced fold curves, fold relief, fold heights (soft or creased) from the two nearest curves | `folds.md` |
-| 7 Export | `exportlib.py`: the export itself (`export_item`: copy, UV-safe split, join, the winding and crossing gates with their by-design counts, `check_garment`, the GLB); `lodlib.py`, used by `tools/make_lods.py`: distance versions from the close-up mesh | `blender-recipes.md` §4 |
-| 11 Release | `iconref.py`: the item-alone renders that icon briefs attach, and flat renders whose per-part medians give a brief's colours (`--flat`, `--flat-parts`) | `release.md` §1 |
-
-Conventions, which later stages rely on:
-- Run with `tools\bin\blender.cmd --background reference\game\workbench\<outfit>.blend --python-exit-code 1 --python <script> -- [args]`. Always pass `--`; scripts read their arguments after it.
-- Create, skin and UV scripts save the workbench only with `--save`. Texture and export scripts never save it.
-- Results print as `OUT ...` lines. Gate numbers go to JSON in `projects/<slug>/review/`.
-- Symmetric garments are built left first (`meshlib.pair`): left faces `0..n-1`, then the same faces mirrored. UVs, bakes and checks rely on that order.
-- Place and test against every triangulation of each face (`meshlib.tree_any`), and gate on the exporter's triangles. A mirrored quad splits along the other diagonal.
-- Heavy intermediate data is cached in `reference/game/workbench/build-<outfit>-*/`. LSLib skips dot-prefixed folders, so use the `build-` prefix.
-- **One piece list per item.** Each item's pieces live in one workbench collection (Dorothy's `DOR_Garment` and `DOR_Footwear`). Every script that walks pieces must agree with it. `DOR_GarterHardware` was added in the Dorothy redo, and the skin, UV and texture scripts got it, but the export list didn't. It was caught at stage 7; `export_dorothy.py` now refuses when its list and the collection differ.
-
-**Starting a new outfit.** Copy each stage's script from the outfit nearest in kind and rename it. Replace the constants, the piece names, the object prefix (`DOR_`, `Y2K_`) and the face attributes (`DOR_Region`, `DOR_UVGroup`). Keep what isn't specific to the garment in the libraries. When code is copied a second time, move it into its library first: the line fields and chart drawing in `texture_dorothy_outfit.py` are the next candidates.
+| 2b Draft | `patternlib.py`, `mdsew.py`, `mdlib.py` | `pattern-drafting.md`, `marvelous-designer.md` |
+| 3 Model | `meshlib.py`, `toplib.py`, `shoelib.py` | `modelling.md` |
+| 4 Skin | `skinlib.py` | `skinning.md` |
+| 5 UV | `uvlib.py` | `uv-layout.md` |
+| 6 Texture | `texlib.py`, `foldlib.py` | `texturing.md`, `folds.md` |
+| 7 Export | `exportlib.py`, `lodlib.py` | `blender-recipes.md` §4 |
+| 11 Release | `iconref.py` | `release.md` §1 |
 
 ## Stages and their gates
 
-Do not move past a stage until its gate passes. Every gate includes the garment review at the top of this file (`docs/garment-review.md`); from stage 3 on, `python outfit.py audit <item>` must report it current before the stage's result is shown.
+Do not move past a stage until its gate passes. Every gate includes the garment review at the top of this file
+(`docs/garment-review.md`); from stage 3 on, `python outfit.py audit <item>` must report it current before the
+stage's result is shown. **Read the stage's full section in `references/stages.md` before starting it:** the lines
+below only name the stage and its gate.
 
-**0. Project.** Run `python outfit.py new <slug> --name "<Name>" --kind <camp|camp-boots|leather|chainmail|plate|robe|gloves|head|cloak|underwear>`. Never write UUIDs or localization handles by hand. For several items in one mod, add a `bundle.json` (see `projects/dorothy`, `projects/primal-furs`).
+- **0. Project.** `python outfit.py new <slug> --name "<Name>" --kind <kind>`; a `bundle.json` for several items.
+   Never write UUIDs or handles by hand.
+- **1. Plan.** The object inventory with the user, hangs or skin tight per garment, bodies, slot, materials, layers,
+   dye channels, masks, shader, map size, the route for each cloth garment, an example for each new kind of piece.
+   Gate: the user confirms the plan.
+- **2. Reference scene.** `python outfit.py reference --bodies HUM_F --blend`; the workbench in
+   `reference/game/workbench/<outfit>.blend`, on the reference body's own armature.
+- **2b. Draft** (only a cloth garment with no real garment to start from). Measure, draft, pattern sheet, sew and
+   show alone, put on and adjust, bring in thick. Gate: the user approves the sheet, the drape alone, the drape worn.
+- **3. Model.** `references/modelling.md`. Gate: each piece's own property measured, zero crossings, clearances in
+   range, `check_garment.py` clean, the garment review current, the user approves the clay.
+- **4. Skin.** `references/skinning.md`. Gate: no new clipping or crossings in the pose tests and the game's own
+   loops, against rest.
+- **5. UV.** `references/uv-layout.md`. Gate: zero overlap, zero-area faces and flips; density at or above the floor.
+- **6. Textures and material.** `references/texturing.md` (or `painted-textures.md`), `art/material.json`. Gate:
+   the texture report clean, the NM carries cloth, review renders saved, the user approves.
+- **7. Export.** `scripts/exportlib.py`, then `tools/make_lods.py`. Gate: `check_garment.py` has no FAIL in the
+   export scene, the GLB reads back as expected, each WARN explained.
+- **8. Build.** Bump the version, `python outfit.py build <slug>`. Gate: the build succeeds and the listing has
+   the banks. A garment-review warning here is a fault to fix, not to pass over.
+- **9. Deploy and test in game.** `python outfit.py deploy <slug>`, game closed. It refuses without a current
+    garment review; `--skip-audit` only on the user's word. The user checks it in game.
+- **10. Record.** `docs/validation.md`, the project README, the handbook: what the user actually confirmed.
+- **11. Release.** `references/release.md`. Briefs, listing, Toolkit sync, Publish Local audit. The user publishes.
 
-**1. Plan.** Start with the object inventory, made with the user (`docs/reference-pack-workflow.md`, step 1): inspect the source closely and list every thing to construct in `projects/<slug>/reference/pack/objects.md`, with the object each one is, whether the source shows it or it must be invented, what lies behind any opening, and its item. Say for each garment whether it hangs or is skin tight, and for each strap what it is for: a band that holds itself on goes all the way round, a closure strap joins two points and does not (four boot straps read alike were three bands and one closure). Go through the list with the user before anything is painted or built. Then agree on these with the user:
-- the bodies to support
-- the slot
-- each part and its material (knit, leather, fur...)
-- how it layers with other items
-- which parts take which dye channel
-- which body regions the garment hides (`mask_slots`)
+Adding a body to a finished outfit: `references/other-bodies.md`, and the section of that name in
+`references/stages.md`.
 
-Mask only regions the mesh actually covers. Otherwise the body vanishes with nothing drawn there. In the plan, list each masked region with the part that covers it. Leave a region unmasked where skin shows: through cut-out holes, or in a gap between garments. A mask hides its region on both sides of the body, so a piece on one hand or one leg only can't use it: it lies over the drawn skin, or masks the region and draws the bare side as a skin piece (`docs/outfit-art-workflow.md`, "Body hide regions (HUM_F)"). Mask the parts of the underwear set the garment covers too (`Underwear_Bra`, `Nipple Covers`, `Underwear_Panties`, `Underwear_Panties_Tail`, `Private_Parts`, `ModestyLeaf`), as vanilla does, or the underwear clips through. Check the list again when a test item becomes the real one: the Sock Hop dress kept its rough test's `Thighs` alone.
+## Checks
 
-Settle these in the plan too (`references/mod-patterns.md` §1):
-- **Shader.** Use `CHAR_BASE_AlphaTest_2S` when the camera can see inside the garment (skirts, open sleeves, collars, hoods). The studied mods use two-sided shaders even for opaque cloth. Not on a mesh that holds its own lining a few millimetres inside: it stays one-sided, or the lining fights the outer layer everywhere (`references/cloth.md` §5; `docs/windows-workflow.md`, `two_sided_suffix`). On a one-sided shader every part seen from behind needs its own inside: a closed piece, or a back on the same places (`references/uv-layout.md`, "Keeping the UVs through export"). Check again when a part moves into an item.
-- **Dye regions.** Give every part a dye channel unless the user wants it fixed. The studied mods leave no texel undyed. Under a simulated skirt, put what can poke through on the skirt's own channel (`references/cloth.md` §8).
-- **Other bodies.** The builder copies the parent's race map and swaps in only the fitted bodies. A HUM_F fit is therefore also worn by elf, drow, half-elf and tiefling females, through `DefaultParent`; every other body shows the parent's vanilla look. Derethee showed both in game (`references/release.md` §2 has the list). **Print the parent's race map, with the races' names, before deciding who an item reaches:** a race the parent lists keeps the parent's visual (the underwear parent lists four tieflings), and one it doesn't list reaches a fit through `DefaultParent` (`docs/windows-workflow.md`, "Race map"). Tell the user which bodies that leaves on vanilla, and which still need a look in game. A first release fits one body; the listing asks players which to add next (`references/release.md` §2), so don't plan a long list. To cover more bodies, plan one topology refitted per body, so one texture set serves all (`references/other-bodies.md`). A body with its own equipment race takes its own fitted mesh: Derethee has HUM_F, HUM_FS, GNO_F, HFL_F, DWR_F and HRC_F. A body reached through `DefaultParent` may not be that body: a female half-orc reached Human Strong Female's mesh, clipped badly, and needed her own. A race that reaches a fit through `DefaultParent` wears its meshes but keeps its own skin, so a bare-skin piece (`skin_suffix`) needs a visual on each skin material that reaches it. The builder gives a HUM_F fit's skin pieces a tiefling twin (`SKIN_TWINS`; `references/other-bodies.md` §1).
-- **Slot.** An accessory worn with camp clothes (a headband, wristbands, jewellery) goes in the Underwear slot (`--kind underwear`), as studied mods do. It draws only itself, and the character's underwear comes off while it's worn: leave `keep_parent_visuals` off unless the user asks. Such an item can be worn alone, so say so in the plan (`docs/windows-workflow.md`). An outfit with several accessories ships them as combination items across the three camp slots, and the set is agreed with the user: Mulhorandi Priestess has the whole regalia and the wrap alone (camp clothes), the jewels, the crown and both together (underwear), and the sandals (`references/accessories.md` §1).
-- **Map size and UV sharing.** One item has one atlas: 2048 or 4096 (Dorothy's boots use 4096). Decide whether mirrored halves share UVs (vanilla footwear does) and which parts need unique texels (`references/uv-layout.md`). A full skirt sets the atlas's scale: at 2048 a circle skirt in a dress falls under the density floor, so plan 4096 (`references/uv-layout.md`, step 6).
-- **Triangles.** No cap: not a number of your own, and not the example mods' counts (user, 2026-11-24: "don't cap yourself with triangle use, unless there is a technical reason to do so"; be careful only where it would cause a rendering problem on low-end PCs). Don't plan to a ceiling or save triangles that the reference needs. Spend on outlines and modelled forms, not on even subdivision. **No cap isn't no care:** once a model is approved, measure which triangles show (`references/modelling.md`, "Which triangles show"), and tell the user what it costs other players when the stage is reviewed, not at the export. An item ships distance versions (stage 7), so its full count is drawn close up only. Exported vertices run at 0.65–0.79 per triangle. Split a large item into meshes of whole pieces, each under 65,536 exported vertices: they share one GR2 and one material, and every mesh of ours in game has had 16-bit indices. More is possible, not proven: Divine writes 32-bit indices (a 110,664-vertex mesh came back from its GR2 unchanged, 2026-11-24) and Ribbon Requiem's 79,574-vertex mesh works in game.
-- **Wide trousers and full skirts** (`references/trousers.md`, `references/cloth.md` §2) start with a block-out posed in the game's own loops, before the plan is agreed: the hands, the shoes, the hem and the masks decide the width, and the sheet's scale misleads.
-- **Footwear** (`references/footwear.md`): which kind (a closed shoe over the masked foot, a heel over a sock, a bare open heel), what it follows, and whether it needs a skin piece. A heel can't lift the character.
-- **Skin pieces.** Bare skin an item draws in place of a masked region (a reshaped lower leg, a thigh under a skirt) is a `_Skin` mesh on the body's own material (`docs/windows-workflow.md`, "skin_suffix"; `references/modelling.md`, "Skin pieces"). The builder gives tieflings their own skin; name in the plan which bodies show the piece.
-- **Glasses, chains, wire and jewellery** (`references/accessories.md`): which heads an item must fit, the second bone it needs, and whether a lens is the builder's one glass material.
-- **The maker's badge** (`shared/badge/README.md`) goes on every outfit with room for it: give it a place with its own texels (a waistband patch, a belt end, a tongue, a hem label), and let the user say no. Where nothing has 57 × 24 mm of flat surface, give the outfit a real part that would exist anyway (a linked belt's clasp plaque), and leave a free block for it in a scripted atlas from the start.
-- **The details** (`references/garment-details.md`). Go through the checklist and give each detail a place: mesh, NM or BM. It covers faint wrinkles over the whole garment, soft folds where the body bends, weave, seams and stitch rows, turned edges, gathers, pulls at clips and ties, hardware, and layer clearances. When the user names a mod they like, measure it first: extract it, render it beside yours, and run `scripts/nm_bands.py` (`scripts/nm_region.py` per body region). Don't reason out a look the user can point to.
-- **Hanging parts** (`references/cloth.md`). Skirts, long ribbon tails and loose panels are skinned, unless they go in a Cloth mesh, which swings in game (Dorothy's tails since 1.0.0.8; the Sock Hop skirt). A part can be cloth only where its free part rests outside the body's own colliders, which act on a mod's cloth whatever its own set holds. Narrow parts within a few centimetres of the thigh ship skinned, in the shape a cloth drop gives them; a full skirt that stands off the legs all round can swing, held down to where its shape clears the colliders; a close skirt that hangs inside them can swing on a graded proxy with a weak drive, and stands off the body wherever the colliders stand outside its shape, so map that first (`cloth.md` §1, §7). Turn the area's wind on for a skirt (`cloth.md` §6). The arms need the garment's own colliders (`art/cloth_collider.json`), and so do the hands under a wide skirt. Pin what should rest on the body, end the pin where a plumb drop clears it, and preview the drop with Blender's cloth before a build (`cloth.md` §10, §12). Check a skirt's hem against the stride, and its width against the idle hands. Keep skinned free-hanging tails short. Let them hang from their support to where they first land, and lie only on what they reach (Lessons; `references/skinning.md`, "Hanging spans").
-- **Route for each cloth garment:** the real garment it is cut from (Larian's or a mod's), or, only when there is none, drafting (stage 2b). For a drafted garment, write its **construction** (`references/pattern-drafting.md` §2): its panels, its seams (which edge sews to which), the block each panel starts from, where it is taut or eased, and what is cut in one with a panel (a facing, half a collar band). This is the garment's spec; `objects.md` holds it under the garment's entry.
-- **An example for each new kind of piece.** Name the existing garment each unfamiliar piece will be studied against or started from, before modelling (Lessons, "Find an example"; `references/modelling.md`, "Start from a garment the game already wears"). Two garments offered as one item (a top with its jacket) take `layer_suffix` (`references/mod-patterns.md`, Plan).
-- **Finished items that read this one.** A generator that reads another piece's live mesh ties the two together. Dorothy's boots read the stocking. Freeze such inputs to a data file before rebuilding the piece they come from (`references/modelling.md`, pitfalls).
-- **From a reference image:** the feature inventory, with counts of repeated parts (studs, buttons, bows, loops), and the proportions (`references/reference-matching.md` §1–3).
+`scripts/check_garment.py` is read-only; it restores the pose and never saves. Its options and how to read its
+results: `references/stages.md`, "The pre-export check".
 
-Gate: the user confirms the plan.
-
-**2. Reference scene.** Run `python outfit.py reference --bodies HUM_F --blend`, then build a working scene in `reference/game/workbench/<outfit>.blend`. That folder is git-ignored, because the scene contains the vanilla body. Use the reference body's own `Armature`. Its bones carry the vanilla export order, and a new armature would not. Gate: the body and armature open, and the armature is in Pose Position.
-
-**2b. Draft** (only a cloth garment with no real reference clothing to start from: tops, dresses, skirts, trousers, jackets, a collar sewn to a neckline; never footwear, hardware, belts, straps or jewellery). Marvelous Designer is not required: a garment with an example in Larian's or a well-made mod's clothing is cut from that mesh at stage 3, and skips this stage. The user, 2026-12-04: "MD isn't required, I think it should only be used when we have no real reference clothing." Method: `references/pattern-drafting.md`; the sewing and draping: `references/marvelous-designer.md`. Each step is shown to the user before the next:
-- **Measure** the body in the game's rest pose (`patternlib` measurements, written to `projects/<slug>/pattern/measurements.json`).
-- **Draft** each panel from a block in `scripts/patternlib.py`, or by moulage (seam lines drawn on the body as a dress form, the piece flattened, darts where it won't lie flat) for a fitted shape no block covers, sized from the measurements, with ease per area in cm (negative where the garment is pulled taut). Every design number is labelled mine until the user confirms it.
-- **The pattern sheet** (`patternlib.sheet`): the flat pieces at scale, their sizes, grain, and each seam's two edges in one colour. The user reviews it before anything is sewn.
-- **Sew and look at it alone,** in Marvelous Designer, on the body in the game's rest pose, arms down. The user sees the garment by itself first.
-- **Put on and adjust:** changes go into the pattern's numbers, then drape again. Each review says how far the adjusting moved it from the pattern.
-- **Bring it in:** weld the pieces into one sheet (`scripts/mdlib.py`), thicken it per vertex (`meshlib.thick_sheet`: outer and inner layer, lips only on the open edges), tag each face's piece and side, then clearance and crossings. UVs are cut by piece and side (`uv-layout.md`, "A thick drape").
-
-Gate: the user approves the pattern sheet, then the drape alone, then the drape on the body. Stage 3 then builds only what is not cloth, and the drape goes on through stages 4-7 as any piece does.
-
-**3. Model.** Method: `references/modelling.md`. Facts per garment: `docs/outfit-art-workflow.md` §2:
-- 4–7 mm off the body, and at least 1–2 mm between layers
-- fabric bridges hollows and does not sink into them
-- no gaps or floating trims
-- edges of about 1 cm at joints
-- fit to body landmarks, not to the reference image's scale. The image gives proportions, the body gives size
-- start every piece from `references/modelling.md`, "First: what object is it?": the object and its numbers, separate things made flat and then worn, whole tubes cut by flat cuts, cloth that hangs
-- skin-tight garments follow `references/close-fitting.md`: which of the body's forms the cloth follows, the bust and crotch, outlines, edges
-- when the user wants a reference image replicated, follow `references/reference-matching.md`: inventory every feature, measure ratios, solve the photo's camera and compare renders from it with the image before showing the user
-- trousers and wide legs follow `references/trousers.md`, and things worn on the face, the waist or the head follow `references/accessories.md`
-- footwear follows `references/footwear.md`: the instep, the heel's seat, and the length against the bare foot
-- crease where the body bunches the cloth: the hip crease, under the seat, behind the knee, round the armholes. A smooth shell reads as plastic (the Dorothy user: "far too smooth"). Take the folds' places from the body's compression field, and their look from a reference mod (`references/folds.md`). On close-fitting cloth, keep the folds out of the mesh. Dorothy's modelled 30 mm folds read as contour lines in game, and the user's model mod (Dolphin Shorts) is a plain shell with every crease in the NM. Model only what changes the outline: gathers, flounces, drape and pulled edges.
-- spend triangles on the silhouette, folds that change the outline and hard trim (no cap, stage 1). Bake fine wrinkles, seams and weave into the NM. The studied Char mods use 3,000–9,000 triangles per piece. Dorothy's photo-matched boots use 40,801, and its clothes 54,388 over 15 pieces (300–10,720 each).
-
-Gate: each piece's own property measured on the built mesh (a strap's width and flatness, an edge's turns: `tools/refpack_hem_check.py`), zero crossings within and between pieces (`meshlib.crossings`, on the exporter's triangles), clearances and offsets in range, `check_garment.py` clean apart from explained warnings, and the user has approved the review sheet. Run `check_garment.py` on the pieces joined as the exporter joins them: loose vertices, zero-area faces and crossings between pieces show only there.
-
-**4. Skin.** Method: `references/skinning.md`. Sort each piece by kind: on the skin, on another piece, on a bending surface, strands, hanging or rigid. Copy weights from the body directly beneath each part, limited to the skin it may read, or from the piece it sits on. The interactive Data Transfer recipe is in `references/blender-recipes.md`. Then:
-- smooth the weights across hanging panels (skirts, flaps)
-- bind stiff parts (heels, soles, hat brims, circlets, buckles, plates) to one bone with one influence (recipes §2a); a heel on a reshaped leg instead takes the leg piece's weights (`references/footwear.md` §4). That is per vertex: a whole **mesh** that follows only one bone loses its weights in Divine and hangs at the rest pose, so it needs a second bone somewhere
-- limit each vertex to 4 influences and normalize
-- parent the garment to the armature, with one Armature modifier
-
-Gate: the check script's pose tests (walk, stride, sit, arms raised and forward, pelvis tilt, twist and contrapposto) show no new clipping compared with rest. `skinlib.pose_crossings` over those poses, plus `foot_poses` or `body_poses`, shows no new crossings with the visible body or between pieces, apart from named residue in the vanilla body. For anything on the legs, the same holds in the deepest frames of the game's run and sprint loops (`tools/anim_poses.py`, `references/skinning.md`): the synthetic stride bends the knee 60°, the run up to 101° and the sprint 135° on Body Type 1. Show the user the worst pose, drawn with the game's normals. When re-skinning a changed mesh (a fold pass), compare each pose with the last build, and name the poses that got worse (`references/folds.md` §4).
-
-**5. UV.** Method: `references/uv-layout.md`. Facts: `docs/outfit-art-workflow.md` §3:
-- every face has UV area
-- no overlaps when detail is baked
-- at least 1,300 texels/m at 2048
-- seams placed by hand where the garment has real seams
-
-Gate: `uvlib.uv_report` shows zero overlap, zero-area faces and flips on both mirrored sides, and density per group at or above the floor. The check script reports no folded UV triangles.
-
-**6. Textures and material.** Settle the source of the look in the plan: CC0 scans (`references/texturing.md`, "Sources") or the user's image model (`references/painted-textures.md`; Mosh Pit, passed in game). Method: `references/texturing.md` (bake per-texel 3D data, compose from real-world sizes and the garment's construction, encode). Conventions: `docs/outfit-art-workflow.md` §4:
-- BM has AO baked in. Where dye applies it is greyscale: the studied mods' BMs have saturation ≤ 0.02 and carry shading and detail only. **The game reads our PNG's values as linear,** so a tone of 0.5 is half as bright, and the result is lighter with less contrast than a preview that decodes it as sRGB (`references/texturing.md` §3).
-- NM uses `bg3-ag` packing with DirectX green. Invert Blender's green.
-- PM is R metal, G roughness, B white.
-- MSK holds the dye channels.
-- The atlas size chosen in the plan. 2048 is the default for body pieces. 4096 works in game: Dorothy's boots (1.0.0.4) and clothes (1.0.0.5) each use one 4096 set. Vanilla uses 1024 for hats, shoes and gloves.
-
-Put `shader`, `normal_encoding`, `colors` and `mask_slots` in `art/material.json`, plus `vertex_color_mask: true` when the mesh carries COLOR_0 hide codes (G = 20 under a boot line). Use `CHAR_BASE_AlphaTest_2S` for fur, fringe and lace, with real holes cut in BM alpha (Dorothy's eyelets, scallops and stocking net), and fill the colour under clear alpha. Preview with the Standard view transform (AgX washes colours out) through a material that flips green and cuts at the alpha. Take colour targets from the reference (`photo_match.py sample`), and say they are yours until the user confirms them. Gate:
-- the texture report is clean: finite values, no undyed texel, no dye default clipped, normal tilt in range per material;
-- the NM carries cloth, not contour lines (`references/folds.md` §5, `references/garment-details.md`):
-  - a few broad, soft folds where the body bends, plus faint wrinkles over the whole garment
-  - measured with `scripts/nm_bands.py` near a reference. The Dolphin Shorts front: fold tilt 8.3° mean and 15.9° at p90, heights −2.4 to +2.1 mm, 48 mm apart; back about ±0.7 mm.
-  - Dorothy 1.0.0.6's 12 mm creases with sharp valleys reached a vanilla-like 14.5° inside their band, and still looked odd in game: evenly spaced, and banked in one zone.
-  - no steps in the height field: `texlib.height_steps` finds 0, or a stray texel, in the fold regions (the report's `height_steps_fold_regions`). Dorothy v4's first fold passes drew thin Y-shaped lines that every other number missed.
-  - a neutral-grey render beside the reference, from the same cameras.
-  - Dorothy 1.0.0.7's shorts passed these against the Dolphin Shorts, and in game the user found them far more natural than 1.0.0.6's.
-- review renders at front, back and three-quarter views, plus close-ups, are saved under `projects/<slug>/review/`, one of them at the edge of a hard shadow at the game's pixel size (`references/texturing.md` §4);
-- for a reference image, a comparison sheet (`scripts/compare_sheet.py`) puts each reference crop beside the render of the same part;
-- the user approves.
-
-**7. Export.** Export from a scene holding only the garment and its armature, both visible. Use the export recipe in `references/blender-recipes.md`. Start a new export script on `scripts/exportlib.py` (`tools/export_mosh_pit.py` is the shortest); `tools/export_dorothy.py` is the worked example for texture tiling and a cloth part. Write `projects/<slug>/art/mesh/<BODY>.glb` (one format per body). The committed `art/source/<BODY>.blend` must not contain the vanilla body.
-- Check that the export list matches the item's collection.
-- For textured items, keep the real UVs. Split n-gons in UV space (`uvlib.uv_ear_clip`). Refuse triangles folded within their UV island (`check_garment._uv_winding`, `references/uv-layout.md`). Refuse triangles wound against their side only when every part is a mirrored pair. Unique parts at x < 0 (a placket, a buckle) are wound that way on purpose.
-- Read the GLB back: `python scripts/inspect_build.py glb <file>`. The exporter splits vertices at UV seams, so the file has more vertices than Blender reports. Dorothy's v2 clothes had 29,980 in Blender and 35,738 in the GLB. The shipped Derethee clothes GLB holds 35,134 vertices for 53,748 triangles (0.65 per triangle), plus the 420-vertex cloth ribbon mesh. The boots run at 0.79. Past 65,535 it needs 32-bit indices, which Divine writes correctly; check the index type it prints. Y2K's exporter splits a large item into meshes under that limit and refuses one over it (`tools/export_y2k.py`).
-- **Distance versions come after every export:** `tools/make_lods.py` (`references/blender-recipes.md` §4, `docs/windows-workflow.md`). The export writes the close-up meshes only, so skipping it drops them. Not for items with a Cloth mesh.
-- UVs are stored as half floats: at 4096, a vertex can sit a texel off (`references/uv-layout.md`).
-- Read weights from the GR2, not from its glTF: a mesh on one bone loses them and the trip back hides it.
-- Crossings by design (a lens in its rim) pass by their exact count, taken from the model script's report.
-- Re-exporting a finished item proves nothing until you compare it. Use `inspect_build.py glb-compare <old> <new>`, since the bytes can differ when the content doesn't: an unchanged mesh re-exported differs only in tangents (1e-4, solver noise). Restore the committed file when no change was intended, so a release stays byte for byte what was tested.
-- To compare UVs between exports of different bodies, compare each triangle's UV corners as a set: the exporter orders vertices differently per body (`references/uv-layout.md`).
-
-Gate: `check_garment.py` reports no FAIL in the export scene, there are no folded UV triangles, no crossings between the item's meshes beyond the counted ones, the vertex count and index type are as expected, and each distance level looks right beside the close-up mesh (`tools/render_lods.py`). Explain each WARN to the user. Expected WARNs: shared UVs on mirrored halves, one-off parts against their side, and faces toward the body that earlier checks already explained.
-
-**8. Build.** Run `python outfit.py build <slug>`, or `python outfit.py build projects/<bundle>` for a bundle, then `python outfit.py list projects/<slug>/dist/<Module>.pak`. Bump `version` before every test deployment, so the Mod Manager shows which build is loaded, and before building new work: the build writes `dist/`'s pak under the manifest's version. Then check what was built, under `projects/<slug>/src/`:
-- `inspect_build.py dds Public/<Module>/Assets/<Item>`: size, format and mips per map. BM should be BC3 sRGB (alpha for cut-outs), NM DXT5, PM and MSK DXT1.
-- The `<Item>_Materials.lsx` bank names the planned shader, binds `MSKColor` and holds the dye defaults.
-- `meta.lsx`'s `Version64` decodes to the new version (major << 55, minor << 47, revision << 31, build).
-- The root-template UUIDs are unchanged.
-
-Gate: the build succeeds and the listing has the visual, material and texture banks under `Content/[PAK]_<Module>/`.
-
-**9. Deploy and test in game.** Once the build passes its checks, without asking (the user's standing request, 2026-11-26), and only with BG3 closed: `python outfit.py deploy <slug>`. It refuses while the game runs. It also refuses while an item's garment review (`review/audit.md`) is missing, unfinished or older than its mesh: do the review, don't pass `--skip-audit` without the user's word. When checking processes yourself, the `bg3-data-mcp` processes are the data tool, not the game. Afterwards, `inspect_build.py deployed projects/<slug>` should show the installed pak matching the build, one mod-list entry at the new version, and the other mods kept. Once the mod has adopted a Larian Toolkit identity, test the Toolkit's Publish Local pak instead: sync, audit it and raise the profile entry (`references/release.md` §3). Never let two paks of one module load. Items arrive in the tutorial chest. Derethee's bag also appeared in an existing save's chest; if a change doesn't show, try a fresh save. Ask the user to check on every supported body:
-- visible when worn
-- fit while walking, running, sitting, sneaking and crouching, and in combat; for cloth, on an elf and on a human or half-elf, who move with different loops (`references/cloth.md` §11)
-- body hiding
-- each dye channel
-- close-up in a dialogue camera
-- for a reference image, how it compares with the reference
-- for cut-outs, real holes where planned and none elsewhere
-
-**10. Record.** Add what was learned to `docs/validation.md` and the project README: facts verified in game, open problems, current file state. Record what the user actually confirmed. A short "looks good" confirms what they saw, not each question; list what is still unconfirmed (often single dye channels and close-ups). Add new failure causes to `references/failure-modes.md`, and update the memory notes for the outfit. Once an outfit or a body is finished, offer to fold the handbook's open entries into the skills (the `handbook-fold` skill).
-
-**11. Release.** Method: `references/release.md`. Steps: `docs/windows-workflow.md`, "Custom inventory icons", "Publish through the Larian Toolkit" and "Release on mod.io".
-- Write the icon and thumbnail briefs; the user generates the images. Every thumbnail shows an example character wearing the outfit beside each item on its own, named. The example character can instead be a Blender render of a companion or the user's own character wearing the real outfit (the `bg3-character-render` skill).
-- Write the listing from `docs/modio-listing-template.md` (`references/release.md` §2).
-- Sync, then audit each Publish Local pak.
-- The user publishes, and only on their own say-so.
-
-Public text names bodies in the game's terms, credits the design's creator, and never mentions how the art was made. Gate: the user has seen the Toolkit's pak in game, and the listing's review questions are answered.
-
-**Adding a body to a finished outfit.** Method: `references/other-bodies.md`, with Derethee's Body Type 3, gnome, halfling, dwarf and half-orc fits as the worked examples. Plan it like a new outfit (who wears the mesh, the design calls), classify the new body against the finished ones to choose whose options to start from (§1; a near twin, like the half-orc to Body Type 3, carries almost as it is), map the bodies (`tools/body_map.py`), carry the pieces with one rule per kind of piece (`tools/refit_to_body.py`), then rerun stages 4 and 7–10 for the new body. Each stage compares with the source body at the same place. Keep the source body's committed files byte for byte. Review each stage with the user as for a new outfit.
-
-## The pre-export check
-
-`scripts/check_garment.py` is read-only. It restores the pose and never saves.
-
-It checks:
-- **Structure:** one Armature modifier, the armature visible, unique bone export order, no other unparented meshes on the same skeleton in the scene, and `ls_properties` set to LOD 0, distance 0, not rigid, no cloth. With `--cloth` (`check(..., cloth=True)`), the mesh must be flagged Cloth, and its active colour attribute is checked as cloth paint: red 0 or 1 only (a proxy, flagged ClothPhysics, may be graded: a warning), every connected part pinned somewhere.
-- **Material and UVs:** one material, UV area on every face, overlaps, texel density, and folded UV triangles. A folded triangle is an exported triangle wound against the rest of its UV island; it samples the texture mirrored, so it FAILs. Triangles wound against the majority on their side of the body give a WARN, which is fine for islands mirrored on purpose.
-- **Weights:** every vertex weighted, at most 4 influences, normalized.
-- **Geometry:** degenerate and self-intersecting faces. Vertex and triangle counts are reported as metrics.
-- **Fit**, when a `*_NKD_Body` mesh is in the file: rest offsets, faces turned toward the body, and clipping in eight test poses.
-
-Run it headless:
+- **Pre-export** (`--garment HUM_F_ARM_<Module>_Body`): structure, material and UVs, weights, geometry, fit and
+  eight test poses. FAIL breaks the builder, Divine or the game; WARN is a documented risk to explain to the user.
+  A workbench scene fails the export-trap checks by design; they must pass in the export scene.
+- **Construction** (`--construction --pieces A,B,C --hanging A [--cords C]`), on the workbench pieces before they
+  are joined: the measurable rows of the garment review. Per piece: the share with a back layer and its thickness,
+  raw open edges (an edge lying on another piece is reported as a seam), how far a hanging piece lies inside the
+  body's tape-measure line, and cord ends that reach nothing. All warnings: each goes into `review/audit.md` with
+  its answer. Its limits are [mine]. A cord finished in one piece with its knot, and a piece round one limb, are
+  not judged well by it; say so in the review.
 
 ```powershell
-tools\bin\blender.cmd --background reference\game\workbench\<outfit>.blend --python-exit-code 1 --python .claude\skills\bg3-outfit-blender\scripts\check_garment.py -- --garment HUM_F_ARM_<Module>_Body --json projects\<slug>\review\garment-check.json
+tools\bin\blender.cmd --background reference\game\workbench\<outfit>.blend --python .claude\skills\bg3-outfit-blender\scripts\check_garment.py -- --construction --pieces <A,B,C> --hanging <A> --json projects\<item>\review\construction-check.json
 ```
-
-Run it in the live session through the Blender MCP:
-
-```python
-ns = {"__name__": "bg3_check_garment"}
-exec(open(r"C:\src\Outfits\.claude\skills\bg3-outfit-blender\scripts\check_garment.py").read(), ns)
-print(ns["format_report"](ns["check"]("HUM_F_ARM_<Module>_Body")))
-```
-
-How to read the results:
-- **FAIL** means the builder, Divine or the game is known to break on it. Fix it before exporting.
-- **WARN** is a documented risk that can be deliberate. Two examples:
-  - A rolled rim or a two-sided fur card faces the body on purpose.
-  - Clipping under a masked body region doesn't show in game.
-
-  Explain each warning to the user rather than "fixing" it blindly.
-- **Pose tests** count vertices more than 1.5 mm inside the body. Compare each pose with rest. A jump in one pose usually means weights from the wrong bone. In the past, a skirt weighted to the spine let the seat come through in the idle stance.
-- **Workbench vs export scene:** a workbench scene usually FAILs the export-trap checks (hidden armature, loose parts bound to the same skeleton). That's expected. Those checks must pass in the export scene.
 
 ## Limits of this pipeline
 
@@ -352,25 +212,36 @@ It uses a different, Collada-based pipeline, so treat it as leads to verify, not
 
 ## References
 
-- `references/modelling.md`, `skinning.md`, `uv-layout.md`, `texturing.md`: the stage guides for stages 3–6 (method, library calls, gates, what to show). Read the one for the stage you are on.
-- `references/painted-textures.md`: stage 6 when the look comes from the user's image model and not from CC0 scans: material swatches read in world space, wear painted over a flat render and read back, artwork for badges, frayed edges from a painted strip on green, and painted embroidery and tooling (keep it only where it is free-form; draw borders from the mesh). Read it when the plan says the outfit's textures are painted from the source picture.
-- `references/close-fitting.md`: skin-tight garments (leotards, leggings, swimwear, tight tops), stage by stage. Covers what the cloth should follow region by region, nipples, the crotch, outlines, turned edges, a belt over the cloth, the solver notes and the review. Read it at stage 1 for any garment with nothing between it and the skin.
-- `references/trousers.md`: trousers and wide legs, stage by stage. Covers the block-out in the game's loops, slots and masks, the hips, seat and crotch, girth along the leg and slimming a finished leg, stacked hems from a cloth drop, pockets, flies and gathers, weights by the angle round the joint, UVs and AO, and the checks. Read it at stage 1 for anything with legs that stands off the body.
-- `references/cloth.md`: parts the game simulates, from tails to full skirts. Covers what can swing, planning a full skirt against the hands, the held part and the two rings, paint and the proxy's grade, proxies and linings, settings for the fabric, colliders (arms, hands, the body's own set), what lies under the cloth, the checks over every body's loops, offline previews and the test in game. Read it at stage 1 for anything that should swing.
-- `references/footwear.md`: shoes, boots and heels, stage by stage. Covers what a shoe follows (a heel can't lift the character), when it needs a skin piece, studying a heel mod's posed foot, reading a shoe photo in the leg's frame, the instep and heel on `shoelib`, weights on a reshaped leg, the floor, and the length against the bare foot. Read it at stage 1 for any footwear.
-- `references/accessories.md`: glasses, chains, headwear and jewellery, stage by stage. Covers fitting one rigid item on many heads, wires, rims and lenses, chains and ropes, the one-bone trap, UVs from the grid, metal and tinted glass, crossings by design and test builds. Read it at stage 1 for anything hard worn on the head, the face or round the waist.
-- `references/garment-details.md`: the checklist of small details that make clothing read as cloth, with starting numbers and sources. Use it at stage 1 and again at stage 6.
-- `references/folds.md`: creases where the body bunches the cloth, across stages 3–6. It opens with the recipe that worked in game on Dorothy 1.0.0.7: a plain shell, then NM folds measured against a model mod the user chose. It then covers the body's compression field, fold curves, mesh relief, gathers and pulled edges, re-skinning, the three NM layers (compression folds, drag fans, wrinkles), tuning, the height-step check and pull lines. Read it when a garment looks too smooth or the plan asks for folds.
-- `references/other-bodies.md`: carrying a finished outfit to another body with one topology and one texture set, for bodies of any size. Covers the plan and how to classify a new body against the finished ones (a near twin included), the body map, a rule per kind of piece (fitted cloth, designed pieces, layers, hardware, straps, bands, footwear), scaling on a smaller body, the smoothed field and its corrections, clearing crowded hardware and laces, the checks, skinning and cloth on the new body, and export.
-- `references/blender-recipes.md`: tested bpy snippets for weight transfer, weight smoothing, rigid parts, posing (including from a game animation), the export scene and GLB export, several meshes and distance versions, and preview.
-- `references/failure-modes.md`: symptom → cause → fix, for in-game, Divine, builder and Blender problems. Read it as soon as something goes wrong.
-- `references/mod-patterns.md`: what well-made Toolkit mods do, split into what works in today's pipeline and what needs builder work.
-- `references/release.md`: stage 11. It covers the briefs for item icons, the container icon and the mod.io thumbnail, which follows the user's standard format, the reference renders, the checks on generated art and hidden PNG text. It also covers player-facing text (body names, tooltips, credit, the summary, the request for other bodies, tags, companion mods), the Toolkit cycle (version, sync, Publish Local audit, profile entry) and who does what.
-- `docs/reference-pack-workflow.md`: from one source image to a measured reference pack and the build, since 2026-11-29. Covers the rules above with the user's words, the object inventory, painting the outfit on our own body with an image model (front first, then the back as the user's choice, then the sides), measuring and correcting the views, and the trial log with every number. It replaces `docs/outfit-reference-brief.md`.
-- `references/pattern-drafting.md`: stage 2b, drafting a cloth garment from the body's measurements, only when no real reference clothing exists. Covers the measurements, the garment's construction (panels, seams, blocks, ease), drafting from a block or by moulage on the body as a dress form (darts, the unwrap's iterations), the blocks in `patternlib`, the pattern sheet, sewing it in Marvelous Designer, adjusting by the pattern's numbers, and where to look for block shapes (GarmentCode). Read it at stage 1 for any cloth garment.
-- `references/marvelous-designer.md`: sewing and draping in Marvelous Designer. Not required: covers when to use it (a garment with no real reference clothing, or folds that are the look), the route for a drafted garment (and why the Hello Owlie jacket failed: traced panels, the wrong pose), building, placing and sewing pieces through the API, measuring the drape against its pattern, thickening a drape of several pieces, fitting what's under it first, folds made by length between two stops, the settings that set chunkiness, a pair that isn't a mirror copy, bringing the drape in (UVs from the pattern, weld, thickness, clearance), the five checks a render never shows, and its maps. Read it at stage 1 for anything whose look is its folds.
-- `docs/drape-tools.md`: the pattern-and-drape tools themselves (Marvelous Designer through md-mcp, FashionCraft, Blender's cloth): what each trial did in game and the tools' quirks and API calls.
-- `references/reference-matching.md`: replicating an outfit from a reference image or photo. Covers the feature inventory, same-depth ratios, scaling to the body, a camera solved from landmarks, renders from that camera over the photo, and iterating on the residuals. §8 studies a model mod for the cloth's surface (folds, wrinkles, weave). Its scripts are `scripts/photo_match.py` (also `sample` for colour targets), `scripts/render_from_camera.py`, `scripts/landmarks_from_empties.py` and `scripts/compare_sheet.py`.
-- `scripts/inspect_build.py` (system Python): reads back GLBs (counts, index size, content comparison), built DDS headers, and the deployed pak and mod-list entry. Read-only.
-- `scripts/nm_region.py` (system Python): runs `nm_bands.py` over one region of a HUM_F garment's mesh (upper or lower abdomen, back, bust), so a mod's wrinkles compare with yours like for like. Read-only. Check its preview before trusting a number.
-- `scripts/nm_bands.py` (system Python): measures a normal map's folds and weave separately, per panel (a rectangle or a mask). It reports fold tilt, heights, fold wavelength and weave tilt. Use it to compare a garment with a reference mod's NM. Read-only.
+Stage guides (read the one for the stage you are on):
+- `references/stages.md`: every stage in full, with what to settle and its gate; the pre-export check.
+- `references/modelling.md`, `skinning.md`, `uv-layout.md`, `texturing.md`: stages 3 to 6.
+- `references/pattern-drafting.md`, `marvelous-designer.md`: stage 2b, drafting and draping; `docs/drape-tools.md`
+  for the tools' quirks.
+- `references/painted-textures.md`: stage 6 when the look comes from the user's image model.
+- `references/release.md`: stage 11, icons, thumbnail, listing, Toolkit sync, Publish Local audit.
+- `references/pipeline-scripts.md`: the per-outfit scripts, the libraries and their conventions.
+
+Rules and how the user works:
+- `docs/garment-review.md`: the garment review. The only place its rules are written.
+- `references/lessons.md`: the lessons above in full, with their evidence.
+- `references/working-with-the-user.md`: the working rules above in full.
+
+By kind of garment (read at stage 1 when the outfit has one):
+- `references/close-fitting.md`: skin-tight garments (leotards, leggings, tight tops).
+- `references/trousers.md`: trousers and wide legs.
+- `references/cloth.md`: parts the game simulates, from tails to full skirts.
+- `references/footwear.md`: shoes, boots and heels.
+- `references/accessories.md`: glasses, chains, headwear, jewellery, hip-hung gear.
+- `references/other-bodies.md`: carrying a finished outfit to another body.
+
+Technique:
+- `references/garment-details.md`: the checklist of small details that make clothing read as cloth (stages 1 and 6).
+- `references/folds.md`: creases where the body bunches the cloth, stages 3 to 6.
+- `references/reference-matching.md`: replicating an outfit from a picture; `docs/reference-pack-workflow.md` for
+  the reference pack.
+- `references/mod-patterns.md`: what well-made mods do, and which of it needs builder work.
+- `references/blender-recipes.md`: tested bpy snippets (weights, posing, the export scene, LODs).
+- `references/failure-modes.md`: symptom, cause, fix. Read it as soon as something goes wrong.
+
+Read-only scripts (system Python): `scripts/inspect_build.py` (GLBs, DDS headers, the deployed pak),
+`scripts/nm_bands.py` and `scripts/nm_region.py` (a normal map's folds and weave, per panel or body region).

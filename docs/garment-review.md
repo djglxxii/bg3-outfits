@@ -9,7 +9,8 @@ crossing count or a passing gate is not this review.
 
 **Where it is written:** `projects/<item>/review/audit.md`, one per item that has its own mesh. `python outfit.py
 audit <item> --new` writes the blank form, `--stamp` records the meshes it covers. `outfit.py build` warns and
-`outfit.py deploy` refuses when the file is missing, unfinished or older than the mesh (see "The record", below).
+`outfit.py deploy` refuses when the file is missing, unfinished or older than the mesh (see "The record", below). After
+a context summary a hook (`.claude/hooks/garment_review.py`) prints sections 1 to 4 of this file back into the session.
 
 A question without a real answer is a fault. Fix it before showing anything; don't show it with a caveat.
 
@@ -66,6 +67,17 @@ ends really are.
 - **Ends.** Every cord, lace, strap and tail ends somewhere: a knot, an eyelet, a bow, a tassel, a buckle.
 
 Then one line for the garment: **how it opens and closes.**
+
+**Measure the rows that can be measured** before filling them in, on the workbench pieces:
+
+    tools\bin\blender.cmd --background reference\game\workbench\<outfit>.blend --python .claude\skills\bg3-outfit-blender\scripts\check_garment.py -- --construction --pieces <A,B,C> --hanging <A> --json projects\<item>\review\construction-check.json
+
+It reports, per piece, the share with a back layer and its thickness, raw open edges (an edge lying on another piece
+is reported as a seam), how far each `--hanging` piece lies inside the tape-measure line, and cord ends that reach
+nothing. Every warning gets an answer in the table: fixed, or why it is right as it is. Its limits (10% back layer,
+5 mm hull depth, 4 mm cord reach, 1 mm seam reach) are [mine]. It cannot tell a cord finished in one piece with its
+knot from a cord cut off in the air, and it does not measure a piece round one limb against the hull. It finds
+candidates; the questions above are still yours to answer.
 
 ## 4. Fresh eyes
 

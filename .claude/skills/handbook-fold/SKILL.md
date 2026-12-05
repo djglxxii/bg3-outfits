@@ -84,16 +84,17 @@ Then ask of each lesson:
 | Kind of lesson | Destination |
 | --- | --- |
 | The method for a stage | the outfit skill's `references/<stage>.md` (modelling, skinning, uv-layout, texturing, folds, other-bodies, release, reference-matching), or by kind of garment: close-fitting, trousers, accessories |
-| A general rule across stages | the outfit skill's SKILL.md, "Lessons that hold on every outfit", plus the stage guide |
-| How the user likes to work | the outfit skill's SKILL.md, "Working with the user" (and memory, if it isn't repo-specific) |
+| A general rule across stages | the outfit skill's `references/lessons.md` (full text and evidence), one line under "Lessons that hold on every outfit" in its SKILL.md, plus the stage guide |
+| How the user likes to work | the outfit skill's `references/working-with-the-user.md`, one line under "Working with the user" in its SKILL.md (and memory, if it isn't repo-specific) |
 | A symptom with its cause and fix | the outfit skill's `references/failure-modes.md`, one row, with its source tag |
 | A bpy recipe or Blender trap | the outfit skill's `references/blender-recipes.md` |
 | A stable fact: a file format, a setting, game data, a body measurement | `docs/windows-workflow.md` or `docs/outfit-art-workflow.md` |
 | What happened in game for one build | `docs/validation.md` (it should already be there; link it) |
 | What other mods do | `docs/third-party-mod-study.md` and `references/mod-patterns.md` |
-| A gate or a stage step that changed | the stage's paragraph in the outfit skill's SKILL.md |
+| A gate or a stage step that changed | the stage's section in the outfit skill's `references/stages.md`; its line in SKILL.md only if the gate itself changed |
+| How a garment is judged (construction, fit, thickness, could it exist) | `docs/garment-review.md`, and nowhere else |
 
-Keep SKILL.md lean: it holds the stages, gates and principles; the method lives in the references.
+Keep SKILL.md lean (about 20 KB since 2026-12-05; it was 78 KB): it holds one line per rule and per stage; the full text, the evidence and the method live in the references.
 When a theme needs a new reference, add it to SKILL.md's References list and link it from the stage
 that uses it.
 

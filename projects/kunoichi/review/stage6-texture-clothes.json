@@ -1,19 +1,19 @@
 {
  "item": "clothes",
  "size": 4096,
- "texels": 7276900,
- "fill": 0.434,
+ "texels": 6981017,
+ "fill": 0.416,
  "clear_block": [
-  3872,
+  3072,
   3936
  ],
  "scans": {},
  "drawn": {
   "skirt_binding": {
    "width_mm": 8.0,
-   "texels": 409491,
-   "of": 4408940,
-   "edge_segments": 2832
+   "texels": 383577,
+   "of": 4299261,
+   "edge_segments": 2864
   },
   "eyelets": {
    "holes": 6,
@@ -124,7 +124,7 @@
   ],
   "depth_p95_mm": 0.5,
   "mm_per_log": 1.129,
-  "painted_texels": 1610767,
+  "painted_texels": 1491633,
   "height_p5_50_95_mm": [
    -0.372,
    -0.001,
@@ -140,8 +140,8 @@
   ],
   "Cloth_Secondary": [
    0.7089,
-   0.6617,
-   0.6617
+   0.6616,
+   0.6616
   ],
   "Metal_Primary": [
    0.7141,
@@ -158,7 +158,7 @@
     0.0075
    ],
    "mean_tone": 0.545,
-   "texels": 5553374,
+   "texels": 5354910,
    "over_1": false
   },
   "Cloth_Secondary": {
@@ -169,7 +169,7 @@
     0.56
    ],
    "mean_tone": 0.846,
-   "texels": 1716874,
+   "texels": 1619932,
    "over_1": false
   },
   "Metal_Primary": {
@@ -180,7 +180,7 @@
     0.2
    ],
    "mean_tone": 0.8,
-   "texels": 6652,
+   "texels": 6175,
    "over_1": false
   }
  },
@@ -189,10 +189,10 @@
   "satin": 0.0,
   "white": 0.0
  },
- "height_steps": 227,
+ "height_steps": 206,
  "materials": {
   "metal": {
-   "texels": 6652,
+   "texels": 6175,
    "tone": [
     0.8,
     0.8,
@@ -203,13 +203,13 @@
     0.3,
     0.3
    ],
-   "tilt_deg": 1.5,
-   "tilt_p99": 32.2
+   "tilt_deg": 1.49,
+   "tilt_p99": 31.5
   },
   "satin": {
-   "texels": 5553374,
+   "texels": 5354910,
    "tone": [
-    0.513,
+    0.514,
     0.55,
     0.55
    ],
@@ -218,11 +218,11 @@
     0.8,
     0.85
    ],
-   "tilt_deg": 0.84,
-   "tilt_p99": 13.6
+   "tilt_deg": 0.81,
+   "tilt_p99": 13.4
   },
   "white": {
-   "texels": 1716874,
+   "texels": 1619932,
    "tone": [
     0.826,
     0.85,
@@ -233,9 +233,9 @@
     0.8,
     0.9
    ],
-   "tilt_deg": 0.33,
+   "tilt_deg": 0.32,
    "tilt_p99": 4.6
   }
  },
- "seconds": 39
+ "seconds": 47
 }

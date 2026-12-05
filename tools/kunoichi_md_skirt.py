@@ -46,7 +46,15 @@ BACK_FROM = math.radians(15)     # the half-skirt's ends: 15 deg in front of the
 BACK_FLARE = 1.35                # hem length / top length of the half-skirt [mine]. Ungathered it needs about 1.32 for its hem to
                                  # clear the hips (1.15 gave 576 mm against about 660); gathered 15% at 1.15 (drape d) its folds sat
                                  # 10.4 mm inside the tape line under the channel
+BACK_RISE = .030                 # the back channel lifted by this at the centre back, falling to 0 at the side lines (a drawstring on a
+                                 # tipped pelvis lies in a tilted plane); the front stays. In game (1.0.0.13) the user saw the cleft over
+                                 # the back channel and asked that it "just barely cover the buttocks crack": the midline groove is 23 mm
+                                 # deep under the hull at the old top (1.095), 4 mm at 1.125 [measured, ray-cast from behind]
 OFF_CHANNEL = .004               # the channel off the body and brief [mine]
+OFF_TOP = .002                   # the channel's top edge off the hull at its own height [mine]: with OFF_CHANNEL and the hull of
+                                 # the band 10 mm under it, the ends stood 13-15 mm off the hip (the reviewer: "curl outward like
+                                 # a stiff cuff", 1.0.0.14's first drape)
+TOP_BAND = .004                  # that hull taken from this far under the top edge [mine; was .010]
 GATHER = 1.15                    # each panel's top edge against its channel: a drawstring gathers what it runs through [mine]
 STEP = .004                      # outline points every 4 mm (patternlib.md_outline)
 ORDER = ["front_casing", "front", "back_casing", "back"]
@@ -54,7 +62,8 @@ NAMES = {"front_casing": "Front channel", "front": "Front panel", "back_casing":
 SEAMS = [("front", "tl", "tr", "front_casing", "bl", "br"),       # each panel's top edge to its channel's lower edge
          ("back", "tl", "tr", "back_casing", "bl", "br")]
 BACK_GATHER = 1.0                # the half-skirt is not gathered (drape f, the user's pick 2026-12-05: "go ahead with F")
-OPT = {}                         # prep options: back_gather=<factor> (BACK_GATHER), back_flare=<hem/top> (BACK_FLARE), channel_mm
+OPT = {}                         # prep options: back_gather=<factor> (BACK_GATHER), back_flare=<hem/top> (BACK_FLARE), channel_mm,
+                                 # back_rise=<m> (BACK_RISE)
 FABRIC = "C:/Users/Public/Documents/MarvelousDesigner/New Assets/Fabric/V2_Woven_Satin_1.zfab"   # the top's satin
 
 
@@ -139,23 +148,45 @@ def prep():
     # convex hull (a tape measure's path), bridging every hollow, plus OFF_CHANNEL. Drape c set it OFF_CHANNEL off the
     # skin at each angle: it dipped 2.6 cm into the hollow above the cleft and the half-skirt followed it down (the
     # user: "Why would the rear panel follow the buttocks crease exactly?"; the Eternal dress dips 1.1-1.4 cm there).
-    sec = [(v.x, v.y) for v in AV if Z_SEAM - .015 <= v.z <= Z_TOP + .005]
-    sec = sorted(set(sec))
+    RISE = float(OPT.get("back_rise", BACK_RISE))
 
+    def lift(a):
+        """The back channel's rise at angle a: RISE at the centre back, 0 at and in front of the side lines, leaving
+        them level (squared: max(0, -sin) put a corner in the edge there, and MD traced the channel's seam as three
+        lines that the half-skirt's one line could not be sewn to)."""
+        return RISE * max(0.0, -math.sin(a)) ** 2
+
+    def zs(a):
+        return Z_SEAM + lift(a)
+
+    def zt(a):
+        return Z_TOP + lift(a)
     def cross(o, a, b):
         return (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0])
-    lo, hi = [], []
-    for q in sec:
-        while len(lo) >= 2 and cross(lo[-2], lo[-1], q) <= 0:
-            lo.pop()
-        lo.append(q)
-    for q in reversed(sec):
-        while len(hi) >= 2 and cross(hi[-2], hi[-1], q) <= 0:
-            hi.pop()
-        hi.append(q)
-    hull = lo[:-1] + hi[:-1]
 
-    def hull_r(a):
+    def hull_of(z_lo, z_hi, n=5):
+        """The convex hull (x, y) of the body's section between z_lo(a) and z_hi(a): the outer surface ray-cast every
+        half degree at n heights (the body's vertices alone are too sparse in a band under about 10 mm: the hull dipped
+        5 mm under the skin and the channel's top edge went wavy)."""
+        sec = set()
+        for a in np.radians(np.arange(-180, 180, .5)):
+            for z in np.linspace(z_lo(a), z_hi(a), n):
+                R = r(a, z)
+                if R > 0:
+                    sec.add((R * math.cos(a), CY + R * math.sin(a)))
+        sec = sorted(sec)
+        lo, hi = [], []
+        for q in sec:
+            while len(lo) >= 2 and cross(lo[-2], lo[-1], q) <= 0:
+                lo.pop()
+            lo.append(q)
+        for q in reversed(sec):
+            while len(hi) >= 2 and cross(hi[-2], hi[-1], q) <= 0:
+                hi.pop()
+            hi.append(q)
+        return lo[:-1] + hi[:-1]
+
+    def hull_r(hull, a):
         d = (math.cos(a), math.sin(a))
         best = 0.0
         for p_, q_ in zip(hull, hull[1:] + hull[:1]):
@@ -168,13 +199,47 @@ def prep():
             if t > 0 and -1e-9 <= u <= 1 + 1e-9:
                 best = max(best, t)
         return best
+    # the seam's row on the hull of the band from 15 mm under it to 10 mm over it (the panels hang from it, clear of the
+    # seat); the channel's top edge on the hull at its own height, so the channel narrows to the waist as a channel
+    # does, instead of standing off the small of the back (a band of one radius, set by the seat under it: 27 mm off
+    # the skin at the centre back's top, 2026-12-05)
     AS = np.radians(np.arange(-200, 181, 1.0))
-    RC = np.array([hull_r(a) for a in AS]) + OFF_CHANNEL
-    print(f"OUT channel on the hips' hull: {len(hull)} hull points; at the centre back {100 * (RC[np.argmin(np.abs(AS + math.pi / 2))] - OFF_CHANNEL):.1f} cm "
-          f"from the axis against the skin's {100 * env(-math.pi / 2, Z_SEAM - .015, Z_TOP + .005, 12):.1f}", flush=True)
+    H_SEAM = hull_of(lambda a: zs(a) - .015, lambda a: zs(a) + .010)
+    H_TOP = hull_of(lambda a: zt(a) - TOP_BAND, lambda a: zt(a) + .003)
+    RC0 = np.array([hull_r(H_SEAM, a) for a in AS])
+    RT0 = np.array([hull_r(H_TOP, a) for a in AS])
+
+    def smooth_deg(R, sig):
+        """R along the angle, smoothed: the hull's corners (where it leaves the seat's lobes to bridge the cleft) put
+        corners in the leaning channel's edges, and MD traced its seam as three lines, which the half-skirt's one line
+        can't be sewn to without M:N sewing (MD 2025.2 has no AddSeamlinePairGroupPartial)."""
+        k = np.exp(-.5 * (np.arange(-3 * sig, 3 * sig + 1) / sig) ** 2)
+        Rp = np.pad(R, 3 * sig, mode="edge")
+        w = max(1, sig // 2)
+        Rm = np.array([Rp[max(0, i - w):i + w + 1].max() for i in range(len(Rp))])       # a running maximum first, so
+        return np.convolve(Rm, k / k.sum(), mode="valid")                                # the smoothing stays outside
+    SIG = int(OPT.get("hull_smooth_deg", 6))     # [mine] 10 (max over +-10) left the channels 12-13 mm off the skin
+    RC = smooth_deg(RC0, SIG) + OFF_CHANNEL
+    RT = smooth_deg(RT0, SIG) + OFF_TOP
+    print(f"OUT smoothed {SIG} deg: deepest inside the hull, seam {1000 * (RC0 - RC + OFF_CHANNEL).max():.1f} mm, "
+          f"top {1000 * (RT0 - RT + OFF_CHANNEL).max():.1f} mm", flush=True)
+    for dg_ in (-175, -160, -90, 0, 15, 48, 90):
+        k_ = int(np.argmin(np.abs(AS - math.radians(dg_))))
+        a_ = AS[k_]
+        print(f"OUT at {dg_:4d} deg: top hull {1000 * RT0[k_]:.0f} placed {1000 * RT[k_]:.0f} skin "
+              f"{1000 * r(a_, zt(a_)):.0f} | seam hull {1000 * RC0[k_]:.0f} placed {1000 * RC[k_]:.0f} skin "
+              f"{1000 * r(a_, zs(a_)):.0f} mm from the axis", flush=True)
+    cb = np.argmin(np.abs(AS + math.pi / 2))
+    print(f"OUT channel on the hips' hull: at the centre back the seam {100 * (RC[cb] - OFF_CHANNEL):.1f} cm from the axis "
+          f"(skin {100 * env(-math.pi / 2, zs(-math.pi / 2) - .002, zs(-math.pi / 2) + .002, 3):.1f}), the top "
+          f"{100 * (RT[cb] - OFF_CHANNEL):.1f} (skin {100 * env(-math.pi / 2, zt(-math.pi / 2) - .002, zt(-math.pi / 2) + .002, 3):.1f})",
+          flush=True)
 
     def rc(a):
         return float(np.interp(a, AS, RC))
+
+    def rct(a):
+        return float(np.interp(a, AS, RT))
 
     # the front panel's top corners: where the channel's x is +-FRONT_HALF
     def angle_at_x(x, lo, hi):
@@ -189,8 +254,8 @@ def prep():
     a_fr = angle_at_x(-FRONT_HALF, math.radians(90), math.radians(160))        # her right
     a_bl, a_br = BACK_FROM, math.pi - BACK_FROM - 2 * math.pi                   # round the back: 15 -> -195 deg
 
-    def arc(a0, a1, z, n=400):
-        P = [pt(a, z, rc(a)) for a in np.linspace(a0, a1, n)]
+    def arc(a0, a1, z, n=400, rf=None):
+        P = [pt(a, z + lift(a), (rf or rc)(a)) for a in np.linspace(a0, a1, n)]
         return P, float(sum((q - p).length for p, q in zip(P, P[1:])))
 
     _, Lf = arc(a_fl, a_fr, Z_SEAM)
@@ -240,9 +305,36 @@ def prep():
     # channels: a band on her hips, frozen
     for key, a0, a1, L, nu in (("front_casing", a_fl, a_fr, Lf, 60), ("back_casing", a_bl, a_br, Lb, 140)):
         hh = Z_TOP - Z_SEAM
-        V, UV, F = grid(nu, 5, lambda u: pt(a0 + (a1 - a0) * u, Z_TOP, rc(a0 + (a1 - a0) * u)),
-                        lambda u: pt(a0 + (a1 - a0) * u, Z_SEAM, rc(a0 + (a1 - a0) * u)),
-                        lambda u, v: (u * L, (1 - v) * hh))
+        Ltop = arc(a0, a1, Z_TOP, rf=rct)[1]       # its top edge's own length: the band is a cone's strip
+
+        def c_top(u, a0=a0, a1=a1):
+            return pt(a0 + (a1 - a0) * u, zt(a0 + (a1 - a0) * u), rct(a0 + (a1 - a0) * u))
+
+        def c_bot(u, a0=a0, a1=a1):
+            return pt(a0 + (a1 - a0) * u, zs(a0 + (a1 - a0) * u), rc(a0 + (a1 - a0) * u))
+        # unrolled triangle by triangle, every edge at its 3D length (it leans in to the waist: a contoured band), so
+        # the pattern is the placed size
+        us = np.linspace(0, 1, nu + 1)
+        Tp, Bp = [c_top(u) for u in us], [c_bot(u) for u in us]
+
+        def third(p, q, dp, dq):
+            """The point dp from p and dq from q, on the side the strip runs to (+x)."""
+            d = np.linalg.norm(q - p)
+            x = (dp * dp - dq * dq + d * d) / (2 * d)
+            y = math.sqrt(max(dp * dp - x * x, 0.0))
+            e = (q - p) / d
+            n = np.array([e[1], -e[0]])
+            return p + e * x + n * y
+        fB, fT = [np.array([0.0, 0.0])], [np.array([0.0, (Tp[0] - Bp[0]).length])]
+        for i in range(nu):
+            fB.append(third(fB[i], fT[i], (Bp[i + 1] - Bp[i]).length, (Bp[i + 1] - Tp[i]).length))
+            fT.append(third(fB[i + 1], fT[i], (Tp[i + 1] - Bp[i + 1]).length, (Tp[i + 1] - Tp[i]).length))
+
+        def c_flat(u, v, fB=fB, fT=fT, nu=nu):
+            i = int(round(u * nu))
+            q = fT[i] + (fB[i] - fT[i]) * v
+            return (float(q[0]), float(q[1]))
+        V, UV, F = grid(nu, 5, c_top, c_bot, c_flat)
         pieces[key] = (V, UV, F, nu, 5)
     # the front panel: from the channel's seam straight down to the hem, in front of belly and thighs
     Wt, Wb = GATHER * Lf, GATHER * (2 * FRONT_HALF - FRONT_NARROW)
@@ -270,10 +362,10 @@ def prep():
 
     def b_top(u):
         a = a_bl + (a_br - a_bl) * u
-        return wide(pt(a, Z_SEAM, rc(a)), Lt / Lb)
+        return wide(pt(a, zs(a), rc(a)), Lt / Lb)
 
     R_hem = Lt * FLARE / abs(a_br - a_bl)      # the hem ring at its cut length
-    FLOOR = [env(a_bl + (a_br - a_bl) * u, Z_HEM, Z_SEAM, 16) + .012 for u in np.linspace(0, 1, 141)]
+    FLOOR = [env(a_bl + (a_br - a_bl) * u, Z_HEM, zs(a_bl + (a_br - a_bl) * u), 16) + .012 for u in np.linspace(0, 1, 141)]
     hem_k = [1.0]
 
     def b_bot(u):
@@ -281,7 +373,10 @@ def prep():
         return pt(a, Z_SEAM - Hb * .97, max(R_hem * hem_k[0], float(np.interp(u, np.linspace(0, 1, 141), FLOOR))))
 
     def b_flat(u, v):
-        rho, ph = rho0 + v * Hb, (u - .5) * th
+        # the hem stays level: the half-skirt is cut longer by the channel's rise toward the centre back (1.0.0.14's
+        # first drape lifted the hem with the seam, and the reviewer saw a peak between the thighs)
+        a = a_bl + (a_br - a_bl) * u
+        rho, ph = rho0 + v * (Hb + lift(a)), (u - .5) * th
         return (rho * math.sin(ph), -rho * math.cos(ph))
     def area(V, F):
         return sum(((V[f[1]] - V[f[0]]).cross(V[f[3]] - V[f[0]]).length + (V[f[1]] - V[f[2]]).cross(V[f[3]] - V[f[2]]).length) / 2
@@ -307,9 +402,9 @@ def prep():
     # cloth drawn into the cleft)
     for k, q in enumerate(V):
         a = math.atan2(q.y - CY, q.x)
-        need = env(a, q.z, Z_SEAM, 10) + .012
+        need = env(a, q.z, zs(a), 10) + .012
         R = math.hypot(q.x, q.y - CY)
-        if R < need and q.z < Z_SEAM - .002:
+        if R < need and q.z < zs(a) - .002:
             V[k] = pt(a, q.z, need)
     pieces["back"] = (V, UV, F, 140, 75)
 

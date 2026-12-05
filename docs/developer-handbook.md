@@ -8788,3 +8788,60 @@ Not done, offered: the measurable rows in `check_garment.py` (hull depth for any
 open edges, cord ends), slimming SKILL.md, a hook that re-injects the file after a summary.
 - Evidence: `docs/garment-review.md`; `bg3outfits/audit.py`; `tests/test_outfits.py`, test_garment_review_is_due...; `.claude/agents/garment-reviewer.md`
 - Status: folded into docs/garment-review.md, AGENTS.md and the outfit skill's SKILL.md ("First, every time: the garment review") (2026-12-05)
+
+### 2026-12-05 · Marvelous Designer · A corner in a channel's edge splits MD's traced line, and MD 2025.2 can't sew one line to three (Kunoichi skirt)
+MD's OBJ importer splits a piece's outline into lines at every corner of the UV outline. A channel built on the body's
+convex hull got corners where the hull leaves the seat's lobes to bridge the cleft; its seam traced as three lines, and
+the half-skirt's single top line could not be sewn to them (MD 2025.2 has no `AddSeamlinePairGroupPartial`, so no M:N
+sewing). Smooth the hull's radius along the angle (a running maximum over half the width first, so it stays outside
+the hull, then a Gaussian of 6 degrees [mine]) and give any rise a smooth profile (`RISE*max(0,-sin a)**2`; a plain
+`max(0,-sin a)` kinks at the side lines). Then unroll a leaning channel triangle by triangle, so its cut is its placed
+size (area 0.996-0.998; a straight strip was 0.92-1.22).
+- Evidence: `tools/kunoichi_md_skirt.py` smooth_deg, lift, the channels' unroll; drapes g12 and h sewn 99%/100%
+- Status: open
+
+### 2026-12-05 · Modelling · A hull taken from a thin band of body vertices dips under the skin; ray-cast the section (Kunoichi skirt)
+The channel's top edge on the hull of the body's vertices in a 4 mm band went wavy (the front channel's cut 33 -> 51 mm
+tall) and dipped 5 mm under the skin: a band that thin holds too few vertices. Ray-cast the outer surface every half
+degree at a few heights and take the hull of those points.
+- Evidence: `tools/kunoichi_md_skirt.py` hull_of
+- Status: open
+
+### 2026-12-05 · Design · When a waistline rises at the back, lengthen the back so the hem stays level (Kunoichi skirt)
+Raising the back channel 30 mm (the user: "it should just barely cover the buttocks crack") lifted the half-skirt's
+hem with it, and the reviewer saw a valley at the centre back and a peak in the hem between the thighs. A maker cuts
+the back longer by the rise: the sector's radius grows by the lift at each angle, the hem stays level (76.9-78.1 cm
+round the back).
+- Evidence: `tools/kunoichi_md_skirt.py` b_flat, b_bot; `projects/kunoichi-clothes/review/audit.md`
+- Status: open
+
+### 2026-12-05 · Modelling · A channel's top edge on the hull of a band below it stands off the hip like a cuff (Kunoichi skirt)
+With the top edge on the hull of the band from 10 mm under it, plus 4 mm, the back channel's side ends stood 13-15 mm
+off the hip at the top and 8 at the seam: an outward curl the reviewer read as "a stiff cuff". On the hull at its own
+height (4 mm under to 3 over) plus 2 mm [mine], the top is 10-12 mm off and the seam 11-13: the band leans in, as a
+contoured waistband does.
+- Evidence: `tools/kunoichi_md_skirt.py` OFF_TOP, TOP_BAND
+- Status: open
+
+### 2026-12-05 · Tooling · Blender resolves a relative output path against its own folder, not the repo
+`out=projects/...` passed to a background Blender script wrote the renders to `C:\projects\...`. Resolve relative
+paths against the repo in the script (`Path(__file__).resolve().parents[1] / out`).
+- Evidence: `tools/render_kunoichi_review.py` render()
+- Status: open
+
+### 2026-12-05 · Tools · The review's measurable rows are a check; SKILL.md is a 20 KB map; a hook restores the review after a summary
+Follow-up to the entry above, at the user's word. (1) `check_garment.py --construction --pieces ... --hanging ...`
+measures, per workbench piece, the share with a back layer and its thickness, raw open edges (an edge lying on
+another piece is reported as a seam with it), a hanging piece's depth inside the body's hull without the arms (as
+`mdsew.hull_depth`), and cord ends that reach nothing. All warnings; limits [mine]. On the Kunoichi workbench: the
+skirt 2.0 mm and the sash 0.3 mm inside the hull (pass), the top 16.9 mm at the front between the breasts (3% of it
+past 5 mm: for its review to answer), `KN_Brief` one raw 961 mm edge and 61% backed, ten cord ends in `KN_TopCords`
+that meet nothing within 4 mm (some are finished ends in one piece with the cord, which the check cannot tell
+apart). (2) SKILL.md went from 78 KB to 20 KB: the lessons, the working rules, the stages and the script
+conventions moved word for word to `references/lessons.md`, `working-with-the-user.md`, `stages.md` and
+`pipeline-scripts.md`; SKILL.md keeps one line per rule and per stage and says to read the stage's section before
+starting it. Older pointers of the form "SKILL.md, stage 1" or "SKILL.md, Lessons" now lead through that line to the
+reference. (3) `.claude/settings.json` runs `.claude/hooks/garment_review.py` on SessionStart after a compaction and
+puts sections 1-4 of `docs/garment-review.md` back in context. Pipe-tested; not yet seen firing in a real summary.
+- Evidence: `scripts/check_garment.py` (`check_construction`); `references/stages.md`; `.claude/settings.json`
+- Status: folded into docs/garment-review.md §3, the outfit skill's SKILL.md ("Checks", "How this skill is laid out") and handbook-fold's destination table (2026-12-05)
