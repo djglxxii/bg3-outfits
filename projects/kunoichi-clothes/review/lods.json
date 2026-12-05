@@ -18,13 +18,13 @@
   "unseen_border_mm": 8
  },
  "close_up": {
-  "HUM_F_ARM_KunoichiClothes_Body": 98914
+  "HUM_F_ARM_KunoichiClothes_Body": 95180
  },
  "seen": {
-  "HUM_F_ARM_KunoichiClothes_Body": 86289
+  "HUM_F_ARM_KunoichiClothes_Body": 83970
  },
  "kept": {
-  "HUM_F_ARM_KunoichiClothes_Body": 95491
+  "HUM_F_ARM_KunoichiClothes_Body": 93630
  },
  "levels": [
   {
@@ -32,47 +32,47 @@
    "tolerance_mm": 0.75,
    "meshes": {
     "HUM_F_ARM_KunoichiClothes_Body": {
-     "triangles": 25453,
-     "vertices": 20596,
+     "triangles": 25640,
+     "vertices": 20295,
      "surface_mm": [
-      0.06,
-      0.57,
-      0.91
+      0.07,
+      0.58,
+      1.13
      ],
      "texture_mm": [
-      0.04,
-      0.45,
-      0.89
+      0.05,
+      0.43,
+      0.88
      ],
      "posed_mm": {
       "walk-a": [
-       0.59,
-       0.95
+       0.6,
+       1.13
       ],
       "walk-b": [
-       0.59,
-       0.91
+       0.6,
+       1.13
       ],
       "sprint-a": [
-       0.63,
+       0.64,
        1.5
       ],
       "sprint-b": [
-       0.61,
+       0.62,
        1.25
       ]
      },
-     "pixels_99": 0.38,
+     "pixels_99": 0.39,
      "bones": 15
     }
    },
-   "triangles": 25453,
+   "triangles": 25640,
    "come_through": {
-    "rest": 188,
-    "walk-a": 200,
-    "walk-b": 198,
-    "sprint-a": 215,
-    "sprint-b": 216
+    "rest": 86,
+    "walk-a": 99,
+    "walk-b": 96,
+    "sprint-a": 115,
+    "sprint-b": 116
    },
    "skin_crossings": {
     "rest": 44,
@@ -94,47 +94,47 @@
    "tolerance_mm": 1.75,
    "meshes": {
     "HUM_F_ARM_KunoichiClothes_Body": {
-     "triangles": 15030,
-     "vertices": 14014,
+     "triangles": 15459,
+     "vertices": 13836,
      "surface_mm": [
       0.22,
-      1.42,
+      1.52,
       2.75
      ],
      "texture_mm": [
       0.1,
-      0.97,
-      414.48
+      1.04,
+      569.06
      ],
      "posed_mm": {
       "walk-a": [
-       1.44,
-       2.71
+       1.53,
+       2.7
       ],
       "walk-b": [
-       1.43,
-       2.71
+       1.52,
+       2.7
       ],
       "sprint-a": [
-       1.53,
+       1.62,
        2.92
       ],
       "sprint-b": [
-       1.51,
-       2.71
+       1.6,
+       2.7
       ]
      },
-     "pixels_99": 0.48,
+     "pixels_99": 0.51,
      "bones": 15
     }
    },
-   "triangles": 15030,
+   "triangles": 15459,
    "come_through": {
-    "rest": 209,
-    "walk-a": 238,
-    "walk-b": 234,
-    "sprint-a": 290,
-    "sprint-b": 307
+    "rest": 123,
+    "walk-a": 152,
+    "walk-b": 150,
+    "sprint-a": 204,
+    "sprint-b": 220
    },
    "skin_crossings": {
     "rest": 35,
@@ -156,33 +156,33 @@
    "tolerance_mm": 3,
    "meshes": {
     "HUM_F_ARM_KunoichiClothes_Body": {
-     "triangles": 11080,
-     "vertices": 11449,
+     "triangles": 11313,
+     "vertices": 11196,
      "surface_mm": [
-      0.33,
-      2.3,
+      0.34,
+      2.27,
       4.51
      ],
      "texture_mm": [
-      0.15,
+      0.16,
       2.37,
-      705.56
+      812.67
      ],
      "posed_mm": {
       "walk-a": [
-       2.34,
+       2.3,
        4.95
       ],
       "walk-b": [
-       2.33,
+       2.29,
        4.57
       ],
       "sprint-a": [
-       2.46,
-       6.52
+       2.37,
+       4.31
       ],
       "sprint-b": [
-       2.44,
+       2.33,
        5.65
       ]
      },
@@ -190,13 +190,13 @@
      "bones": 15
     }
    },
-   "triangles": 11080,
+   "triangles": 11313,
    "come_through": {
-    "rest": 254,
-    "walk-a": 313,
-    "walk-b": 313,
-    "sprint-a": 398,
-    "sprint-b": 421
+    "rest": 160,
+    "walk-a": 230,
+    "walk-b": 231,
+    "sprint-a": 313,
+    "sprint-b": 321
    },
    "skin_crossings": {
     "rest": 32,
@@ -222,10 +222,10 @@
   "sprint-b": 134
  },
  "patch_spots": {
-  "rest": 36414,
-  "walk-a": 36161,
-  "walk-b": 36160,
-  "sprint-a": 35764,
-  "sprint-b": 35888
+  "rest": 35061,
+  "walk-a": 34802,
+  "walk-b": 34804,
+  "sprint-a": 34405,
+  "sprint-b": 34529
  }
 }

@@ -38,6 +38,7 @@ from bg3outfits.loot import (settings as loot_settings, bag_entry, bag_table, tr
                               container_stats, BACKPACK_ICON)
 from bg3outfits.toolkit import workspace, merged_meta, plan, sync
 from bg3outfits.logo import logo_source, logo_path
+from bg3outfits.dds import cap_texture, texture_info, level_size
 from bg3outfits.imagemeta import strip, strip_file, images
 
 import importlib.util
@@ -818,6 +819,70 @@ class OutfitTests(unittest.TestCase):
         self.assertEqual(loc[load_manifest(first)["display_handle"]], load_manifest(first)["name"])
         with self.assertRaisesRegex(ValueError, "from its releases"):
             assemble(collection, m, DEP)
+
+    @staticmethod
+    def dds(size, fourcc=b"DXT1", dxgi=None, mips=None):
+        """A block-compressed DDS whose every mip level is filled with its own index, so a level can be recognised."""
+        block = 8 if (fourcc == b"DXT1" or dxgi in (71, 72)) else 16
+        mips = mips or size.bit_length()
+        header = bytearray(128)
+        header[:4] = b"DDS "
+        struct.pack_into("<IIIIII", header, 4, 124, 0x1 | 0x2 | 0x4 | 0x1000 | 0x20000 | 0x80000, size, size,
+                         level_size(size, size, block), 0)
+        struct.pack_into("<I", header, 28, mips)
+        struct.pack_into("<II", header, 76, 32, 0x4)
+        header[84:88] = b"DX10" if dxgi else fourcc
+        if dxgi:
+            header += struct.pack("<IIIII", dxgi, 3, 0, 1, 0)
+        body = b"".join(bytes([i]) * level_size(max(size >> i, 1), max(size >> i, 1), block) for i in range(mips))
+        return bytes(header) + body
+
+    def test_cap_texture_keeps_the_fitting_mip_levels_byte_for_byte(self):
+        for fourcc, dxgi in ((b"DXT1", None), (b"DXT5", None), (b"DX10", 78)):
+            with self.subTest(fourcc=fourcc, dxgi=dxgi):
+                path = self.root / "t.dds"
+                original = self.dds(1024, fourcc, dxgi)
+                path.write_bytes(original)
+                self.assertTrue(cap_texture(path, 256))
+                data = path.read_bytes()
+                width, height, mips, block, offset = texture_info(data)
+                self.assertEqual((width, height, mips), (256, 256, 9))
+                self.assertEqual(struct.unpack_from("<I", data, 20)[0], level_size(256, 256, block))
+                self.assertEqual(data[offset:], b"".join(bytes([i]) * level_size(1024 >> i, 1024 >> i, block)
+                                                         for i in range(2, 11)))
+                self.assertEqual(data[offset - (20 if dxgi else 0):offset], original[128:offset] if dxgi else b"")
+                self.assertFalse(cap_texture(path, 256))           # already fits: untouched
+                self.assertEqual(path.read_bytes(), data)
+        path.write_bytes(self.dds(1024, mips=1))
+        with self.assertRaisesRegex(ValueError, "no level fits"):
+            cap_texture(path, 256)
+        raw = bytearray(self.dds(512))
+        struct.pack_into("<I", raw, 80, 0x40)                       # uncompressed RGB
+        path.write_bytes(bytes(raw))
+        with self.assertRaisesRegex(ValueError, "uncompressed"):
+            cap_texture(path, 256)
+
+    def test_collection_max_texture_caps_public_textures_only(self):
+        collection, data, _, _ = self.collection_fixture()
+        for bad in (2000, 128, True, "2048"):
+            (collection / "collection.json").write_text(json.dumps(dict(data, max_texture=bad)))
+            with self.subTest(max_texture=bad), self.assertRaisesRegex(ValueError, "max_texture"):
+                load_bundle(collection)
+        (collection / "collection.json").write_text(json.dumps(dict(data, max_texture=256)))
+        m = load_bundle(collection)
+        releases = self.releases("pair", "solo")
+        pair = releases["pair"][0]
+        (pair / "Public/Pair/Assets/AshCourtCoat").mkdir(parents=True)
+        (pair / "Public/Pair/Assets/AshCourtCoat/HUM_F_BM.DDS").write_bytes(self.dds(1024, b"DX10", 78))
+        (pair / "Public/Pair/Assets/AshCourtCoat/HUM_F_NM.DDS").write_bytes(self.dds(256, b"DXT5"))
+        icons = pair / "Mods/Pair/GUI/Assets/Tooltips/Icons"
+        icons.mkdir(parents=True, exist_ok=True)
+        (icons / "Big.DDS").write_bytes(self.dds(512, mips=1))
+        src = assemble_collection(collection, m, DEP, releases)
+        public = src / "Public/Everything/Assets/AshCourtCoat"
+        self.assertEqual(texture_info((public / "HUM_F_BM.DDS").read_bytes())[:3], (256, 256, 9))
+        self.assertEqual((public / "HUM_F_NM.DDS").read_bytes(), self.dds(256, b"DXT5"))
+        self.assertEqual((src / "Mods/Everything/GUI/Assets/Tooltips/Icons/Big.DDS").read_bytes(), self.dds(512, mips=1))
 
     def test_collection_takes_the_release_not_the_outfits_current_source(self):
         collection, data, first, _ = self.collection_fixture()

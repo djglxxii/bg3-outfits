@@ -33,7 +33,7 @@ for body type requests (the user, 2026-12-03).
 - **Version:** the same as the mod.io release, e.g. 1.0.0.21. Author: djgLXXII.
 - **Language:** English. Not a translation.
 - **Tags** (the list is fixed): Patch 8 Compatible, English, Body Type 1, Body Type 3, Human, Elf, Half-Elf, Drow,
-  Tiefling, Armour. Body Type 3 at the user's word (2026-12-03), with the page saying only some outfits fit it.
+  Tiefling, Armour. Body Type 3 at the user's word (2026-12-03), with the page saying only some outfits fit it. "Patch 8 Compatible" stays: Patch 8 is BG3's final patch (the user, 2026-12-04).
 - **Generative AI usage:** the user ticks these (review question 3).
 - **Requirements:** none on Nexus, none off-site. Script Extender is not needed.
 - **Permissions:** as on the user's other pages.
@@ -69,7 +69,7 @@ for body type requests (the user, 2026-12-03).
 - **File description:** "Seven outfits, 21 camp items. No Script Extender needed."
 - **Changelog (first release):** "First release. Seven outfits, 21 camp items: Derethee, Aerobics Instructor, Y2K
   Street, Sock Hop, Mosh Pit, Hello Owlie and Dragon Officer, in the djgLXXII Wardrobe in the Tutorial Chest. All fit
-  Body Type 1; the Mosh Pit and Dragon Officer outfits also fit Body Type 3."
+  Body Type 1; the Mosh Pit and Dragon Officer outfits also fit Body Type 3. Textures are 2K to keep the download small; the separate outfit mods have the full-size ones."
 - **Later updates:** one main file. Upload each new version to it (`python -m bg3data.nexus upload`, dry run first) and
   archive the old one; a changelog line naming the outfit added or changed.
 
@@ -77,7 +77,7 @@ for body type requests (the user, 2026-12-03).
 
 | Nexus ID | Version | Date | Status |
 | --- | --- | --- | --- |
-| 27167 (v3 id 14920716413471) | — | 2026-12-03 | draft, not published |
+| 27167 (v3 id 14920716413471) | 1.0.0.29 (file 137074, mod file 8524929, 153,604,825 bytes) | 2026-12-04 | published by the user 2026-12-04 (AI Assisted and AI Media tags, the user's declaration); file scan cleared |
 
 Draft created 2026-12-03 in the user's Edge: General (name, summary, Clothing, BBCode description via the API, English,
 the ten tags), Media (banner as the header; cover first as the thumbnail, then each outfit's thumbnail and turnaround,
@@ -97,8 +97,26 @@ to the MCP layer if uploads go through it.
 3. **AI declaration.** Nexus requires it and moderates it. "AI Media" covers the cover, banner and icons; "AI-Generated
    Content" covers in-game assets (textures painted through the image model on Mosh Pit, Hello Owlie, Dragon Officer).
    The user's declaration, not mine.
+   The user's text for "Describe how AI assisted you" (2026-12-04): "The meshes, fitting and rigging were built in
+   Blender. An image model helped in three places: reference sheets while designing each outfit, the inventory icons,
+   and some printed and painted texture details, all under my guidance."
 4. **Gallery.** Decided 2026-12-03: each outfit's thumbnail and turnaround (14 pictures), after the cover.
 5. **Which pak.** The mod.io live build, downloaded or taken from the Toolkit's Publish output after tomorrow's
    publish. Check its sha256 against what mod.io serves before uploading.
 
+2026-12-04, after mod.io went public: the draft has its name, summary, Clothing, ten tags, the 2K description, the
+cover, the banner and 15 gallery pictures; no file, version then still "1.0". The version was set to 1.0.0.29 in the General step (Save; the API showed it after a
+reload), and the main file went up through the API (`POST /mod-files`, below) with the first-release changelog. The main file is zipped from the pak the
+Toolkit uploaded to mod.io (`dist/published/OutfitPack-1.0.0.29-modio-6572657.pak`, checked byte for byte) as
+`projects/outfit-pack/dist/nexus/djgLXXIIs-Outfit-Pack-1.0.0.29.zip` (153.6 MB). `bg3data.nexus upload` only adds a
+version to an existing file, and the browser tool refuses uploads over 50 MB, so the first file went through
+`POST /mod-files` (createModFile, Experimental) after the multipart upload. Left: the Generative AI declaration and
+the third-party content question (the user's), then Publish (the user's).
+
+2026-12-04: the 2K wording (the "2K textures" bullet, "They're the same items") pushed to the draft after the 2K pack passed in game (PATCH 204, re-read equal). The main file must be the 2K build from mod.io (1.0.0.29), not 1.0.0.26.
+
 2026-12-04: a "Support" section closes the description, linking the user's Patreon (a tip jar, nothing paid), at the user's request. Nexus allows off-site donation links at the bottom of a page, in plain words (help article 77); `bg3-mod-publish` `references/patreon.md`. Pushed to the draft the same day ("Yes, push it"; PATCH 204, re-read matches the file).
+
+2026-12-04: published by the user. Checked through the API: status published, version 1.0.0.29, tags include AI Assisted
+and AI Media, 15 gallery images, file 137074 scan cleared. The Nexus link went into the Patreon and Ko-fi release posts
+and the pack's line in the Patreon About and the pinned Ko-fi list the same day.

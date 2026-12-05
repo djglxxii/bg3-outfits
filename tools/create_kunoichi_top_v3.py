@@ -93,8 +93,16 @@ def arm_curve(x0_cm):
 
 
 ARM = arm_curve(13.1)                         # redrawn from the side edge's real top below
-# her left panel's band below the V, on to the hem at her right: x cm at pack z [pack, moved 6 mm to the symmetric neckline]
-WRAP = [(129.6, -9.0), (131.7, -7.25), (134.3, -4.3), (138.15, -1.0), (140.0, 1.35), (141.0, 2.15)]
+# her left panel's band below the V, on to the hem at her right: x cm at pack z. Until 2026-12-04 [pack, moved 6 mm to the
+# symmetric neckline] it reached the hem at x -9.0, 7 cm short of her right side: the pack's painted guess, since the source
+# shows the band going down to the edge of what it shows. The user (1.0.0.5 in game): the front "should come down and
+# attach to the end of the side", and the band laps down over the hem band to the garment's bottom edge ("the top half
+# needs to completely overlap the bottom"). Now its outer edge meets the side edge (y SIDE_Y, x -11.8) at the bottom corner
+# (pack 128.0): its middle line is straight in the surface, an even slope round it (arc from the centre front 1.0 cm at
+# 138.15 to 15.4 at 128.0, measured on the 1.0.0.5 drape), so the flat band stays straight; the old line above 138.15 is
+# kept [mine]. Drape b ended it at 129.6 and ran it straight down below: the flat band bent and stretched 12% (p95).
+WRAP = [(128.0, -11.45), (128.6, -11.15), (129.6, -10.65), (130.6, -9.8), (131.7, -8.5), (132.9, -7.7), (134.3, -6.2),
+        (136.2, -3.4), (138.15, -1.0), (140.0, 1.35), (141.0, 2.15)]
 SNUG_FROM, SNUG_TO = 1.47, 1.53                  # S goes over to the snug body and neck between these heights [mine]
 RING_BACK, RING_FRONT = W(157.4), W(155.0)    # the band's middle line round the neck (the collar's lower edge + half the neckline band): at the nape, and where it leaves the neckline [pack; nape lowered 9 mm so the collar's lower edge sits at the neck's base]
 BOW_LOOP, BOW_DROOP = (.030, .012), -.45      # the nape bow's loops [picture: about +-3 cm, drooping]
@@ -367,9 +375,18 @@ a_jl = angle_of(J_FRONT)
 ring = [at(a, ring_z(a, J_FRONT.y)) for a in np.linspace(math.pi - a_jl, 2 * math.pi + a_jl, 140)]
 up_right = [neckline_pt(-1, z) for z in np.linspace(W(138.2), RING_FRONT, 60)]
 down_left = [neckline_pt(1, z) for z in np.linspace(RING_FRONT, W(141), 40)]
+def side_x_in(z, inset):
+    """|x| of the point `inset` (m) round the surface from the side edge toward the front, at height z."""
+    a = side_angle(z)
+    return at(a + inset / radius(a, z), z).x
+
+
 wrap = []
-for z in np.linspace(W(141), W(128.6), 60):
+for z in np.linspace(W(141), W(127.6), 66):          # on below the hem band's bottom edge (the band laps over it)
     x = wrap_x_of_z(z) if z < W(141) else neck_x_of_z(z)
+    # never nearer her right side than half the band: below the bust S narrows, and a fixed x ran off its edge (the
+    # line then jumped round the side and the flat band grew 8 cm)
+    x = max(x, -side_x_in(z, .011))
     wrap.append(at(angle_at_x(x, z), z))
 CL = smooth_path(resample(up_right + ring[1:-1] + down_left + wrap[1:], .002), 30)
 I_JL = min(range(len(CL) // 2, len(CL)), key=lambda i: (CL[i] - J_FRONT).length)       # her left: where the ring leaves the neckline

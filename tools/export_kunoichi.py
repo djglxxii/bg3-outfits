@@ -46,7 +46,10 @@ if ONLY in (None, "clothes"):
     # stage4-poses.json "rest"): belt 1042, side lacing 2296, nape bow 364, brief 30, each within its own piece.
     # Since the Marvelous Designer top (2026-12-04, tools/create_kunoichi_top.py --cords-only): lacing 2586, bow 337.
     out(xl.export_item(ROOT / "projects/kunoichi-clothes", ("KN_Clothes",), [("Body", CLOTHES)], body=BODY, material=MAT,
-                       joints=({"Body": 7358}, {})))   # measured on the joined mesh, the bows open inside their knots (kunoichi_lib.inside_dropped)
+                       joints=({"Body": 4314}, {})))   # measured on the joined mesh, the bows open inside their knots (kunoichi_lib.inside_dropped);
+    # 1.0.0.7 (drape d: the band laps over the hem band, the piece beneath cut away; the nape bow's loops laid over the
+    # strap with over_band): 4314. Per object on the workbench: nape bow 392 (3297 before), bands 83 (the laps' edges),
+    # bow x top 102. 7310 in 1.0.0.6; 7358 until the back band went (2026-12-04, tools/kunoichi_drop_back_band.py): the cords crossed its lip 48 times
     # Made-to-measure top (2026-12-04, stage-4 "rest"): belt 1042, brief 30, side lacing and its bows 2846, nape bow 3326
     # (its loops pinch into the knot ball), bands 2 (inner hem corners), and where the pieces meet: top x bands 100 (their
     # faces touch along the seams), top x cords 232 and bands x cords 53 (the eyelets, the back bow's knot), top x nape

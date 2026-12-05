@@ -12,6 +12,7 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 from .assets import content_dir
+from .dds import cap_texture
 from .icons import (icon_cells, icon_files, gui_metadata, icon_source, container_icon_name, build_icon,
                     CONTAINER_FOLDER)
 from .logo import logo_source, NAME as LOGO_NAME
@@ -96,9 +97,13 @@ def load_collection(project: Path) -> dict:
         raise ValueError("A project has one bundle.json or one collection.json")
     data = json.loads((project / "collection.json").read_text(encoding="utf-8-sig"))
     fields = {"module", "name", "author", "description", "uuid", "version", "bundles", "container", "released"}
-    if not isinstance(data, dict) or set(data) != fields:
+    if not isinstance(data, dict) or not fields <= set(data) <= fields | {"max_texture"}:
         raise ValueError("collection.json needs module, name, author, description, uuid, version, bundles, "
-                         "container and released")
+                         "container and released, and may have max_texture")
+    limit = data.get("max_texture")
+    if limit is not None and (not isinstance(limit, int) or isinstance(limit, bool) or limit < 256
+                              or limit & (limit - 1)):
+        raise ValueError("collection.json max_texture is a power of two of at least 256 (2048 for 2K textures)")
     _check_module(data)
     names = _slugs(data["bundles"], "Collection bundles")
     if len(set(names)) != len(names) or project.name in names:
@@ -226,10 +231,12 @@ def released_folder(root: Path) -> str:
     return folders[0]
 
 
-def merge_release(root: Path, folder: str, module: str, src: Path) -> tuple[list[str], dict[str, str], ET.Element]:
+def merge_release(root: Path, folder: str, module: str, src: Path, max_texture: int | None = None
+                  ) -> tuple[list[str], dict[str, str], ET.Element]:
     """Move one released outfit into the collection's src: its files under the collection's own folders, with
     every Public/<its folder>/ path renamed. Returns what it delivered to the chest, its stats fragments by file
-    and treasure tables (the chest's own table left out), and its localization."""
+    and treasure tables (the chest's own table left out), and its localization. With `max_texture`, each texture
+    under Public/ larger than that keeps only its mip levels that fit (the icons under Mods/ are left alone)."""
     public = src / "Public" / module
     stats: dict[str, str] = {}
     treasure = ""
@@ -285,6 +292,8 @@ def merge_release(root: Path, folder: str, module: str, src: Path) -> tuple[list
         else:
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(path, target)
+            if max_texture and parts[0] == "Public" and target.suffix.lower() == ".dds":
+                cap_texture(target, max_texture)
     if not delivered:
         raise ValueError(f"The {folder} release puts nothing in the {TREASURE_TABLE}")
     text = ET.parse(root / f"Mods/{folder}/Localization/English/english.xml").getroot()
@@ -332,7 +341,7 @@ def assemble_collection(project: Path, m: dict, dep: dict, releases: dict[str, t
     for name in m["bundles"]:
         root, folder = releases[name]
         release_dependencies(root, folder, dep)
-        delivered, parts, text = merge_release(root, folder, module, src)
+        delivered, parts, text = merge_release(root, folder, module, src, m.get("max_texture"))
         items += delivered
         tables += parts["treasure"]
         for file, fragment in parts["stats"].items():

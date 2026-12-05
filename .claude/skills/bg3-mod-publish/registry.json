@@ -10,6 +10,6 @@
     "harlequin":     {"name": "Harlequin Outfit",            "modio": null,    "nexus": null},
     "mulhorandi-priestess": {"name": "Mulhorandi Priestess Outfit", "modio": null, "nexus": null},
     "dragon-officer": {"name": "Dragon Officer Outfit",      "modio": 6572306, "nexus": null},
-    "outfit-pack":   {"name": "djgLXXII's Outfit Pack",        "modio": null,    "nexus": 27167}
+    "outfit-pack":   {"name": "djgLXXII's Outfit Pack",        "modio": 6572657, "nexus": 27167}
   }
 }

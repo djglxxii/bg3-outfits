@@ -1,6 +1,6 @@
 # djgLXXII's Outfit Pack: mod.io listing
 
-**Draft, 2026-12-01; cut to released outfits 2026-12-03. Not published.** Written from `docs/modio-listing-template.md`, without its flavour paragraph:
+**Draft, 2026-12-01; cut to released outfits 2026-12-03. On mod.io as 6572657 since 2026-12-04; the 2K file 1.0.0.29 replaced the 4K 1.0.0.26, page private.** Written from `docs/modio-listing-template.md`, without its flavour paragraph:
 the user asked for a no-nonsense summary of what the wardrobe contains, with no cute text. The public text was written
 with the human-prose skill.
 
@@ -49,7 +49,7 @@ Every djgLXXII outfit in one mod: Derethee, Aerobics Instructor, Y2K Street, Soc
 
 ### What it is
 
-All of my outfits in one mod, for anyone who'd rather not add each one separately. You get 21 camp items across seven outfits. They're the same items as in the separate outfit mods. A new outfit joins the pack once it's out on its own, and when an outfit gets an update, the pack gets it too.
+All of my outfits in one mod, for anyone who'd rather not add each one separately. You get 21 camp items across seven outfits. They're the same items as in the separate outfit mods, with 2K textures to keep the download small. A new outfit joins the pack once it's out on its own, and when an outfit gets an update, the pack gets it too.
 
 Fitted for Body Type 1. Only some outfits also fit Body Type 3: Mosh Pit and Dragon Officer.
 
@@ -68,7 +68,8 @@ Look in the **Tutorial Chest** for the **djgLXXII Wardrobe**. Inside are seven b
 ### Good to know
 
 - **Everything is camp wear.** Each item goes in the camp clothing, camp shoes or underwear slot. None gives any Armour Class.
-- **Use this or the separate outfit mods, not both.** The items are identical, so you can switch from one to the other and keep the items you already have. With both installed you'd get every outfit twice, and an older separate mod can override the pack's newer version of that outfit.
+- **Use this or the separate outfit mods, not both.** They're the same items, so you can switch from one to the other and keep the items you already have. With both installed you'd get every outfit twice, and an older separate mod can override the pack's newer version of that outfit.
+- **2K textures.** To keep the download small, the pack's textures are at most 2K. The separate outfit mods keep their full-size textures, up to 4K, if you want every detail up close.
 - **Fitted for Body Type 1** humans, elves, half-elves, drow and tieflings. The Mosh Pit and Dragon Officer outfits also fit Body Type 3, Karlach included. Other races and body types wear the game's standard camp clothes, camp shoes and underwear instead.
 - **Dye them as you like.** Every piece takes the game's dyes.
 - **Want to mix and match?** My [Camp Clothes Tailor](https://www.nexusmods.com/baldursgate3/mods/25968) copies a piece's look onto a new item for another slot, so you can wear camp clothes in the armour slot, for example. Or use your favourite transmog mod. djgLXXII's Outfit Pack needs neither, but the Tailor needs BG3 Script Extender.
@@ -84,6 +85,8 @@ Every body type needs its own fitting, and doing them all up front is too much w
 Derethee and her outfit were created by **The Wizard of Odd**: watch the shorts at [youtube.com/@wizzardofodd](https://www.youtube.com/@wizzardofodd). All credit for that design goes to them.
 
 The fabric, fur, denim, leather, suede and rubber textures are built from CC0 scans by [Poly Haven](https://polyhaven.com) and [ambientCG](https://ambientcg.com).
+
+Some of the characters in the pictures have heads from [Elven Head Pack](https://www.nexusmods.com/baldursgate3/mods/23654) by ManuliParoni and [Faces of Faerun](https://www.nexusmods.com/baldursgate3/mods/429) by Aloija, and hair from [Tav's Hair Salon](https://www.nexusmods.com/baldursgate3/mods/213) by Toarie. None of them is needed for the pack.
 
 ### Requirements
 
@@ -106,19 +109,37 @@ None. djgLXXII's Outfit Pack uses Larian's own mod system and nothing else: **no
   it (prompt `refpack/prompts/banner-shop.txt`, masked edit), saved as `art/promo/banner-shop-painting.png` and
   lettered by `tools/compose_pack_cover.py --width=1300 --height=372 --y=0 --title_width=0.39`. The trunk banner is
   kept in `review/banner-trunk-1300x372.png`. mod.io has no banner for a mod: its page shows the logo (the cover).
-- **Gallery:** none planned.
+- **Gallery (mod.io):** as on Nexus (the user, 2026-12-04): each outfit's items sheet, then its turnaround, in the
+  listing's order, 14 pictures; the files are in `nexus-listing.md`'s gallery table. Uploaded through the API
+  2026-12-04 as one `images.zip`, numbered 01-14 to keep the order. The pictures show the user's characters, so
+  Credits names the head and hair mods, as on Nexus. When an outfit joins the pack, add its two pictures.
 
 ## First release note
 
 For the file's changelog on mod.io:
 
-> First release. Seven outfits, 21 camp items: Derethee, Aerobics Instructor, Y2K Street, Sock Hop, Mosh Pit, Hello Owlie and Dragon Officer, in the djgLXXII Wardrobe in the Tutorial Chest. All fit Body Type 1; the Mosh Pit and Dragon Officer outfits also fit Body Type 3.
+> First release. Seven outfits, 21 camp items: Derethee, Aerobics Instructor, Y2K Street, Sock Hop, Mosh Pit, Hello Owlie and Dragon Officer, in the djgLXXII Wardrobe in the Tutorial Chest. All fit Body Type 1; the Mosh Pit and Dragon Officer outfits also fit Body Type 3. Textures are 2K to keep the download small; the separate outfit mods have the full-size ones.
+
+## 1.0.0.29 release note (2K)
+
+For the 2K file's changelog on mod.io (replacing 1.0.0.26, which had 4K textures and was public only briefly):
+
+> Textures are now 2K, so the download is less than half the size. The outfits and items are unchanged. For full-size textures (up to 4K), use the separate outfit mods.
 
 ## Release record
 
 | mod.io ID | Version uploaded | Date | Live file | Public |
 | --- | --- | --- | --- | --- |
-| not yet | — | — | — | — |
+| [6572657](https://mod.io/g/baldursgate3/m/djglxxiis-outfit-pack) | 1.0.0.26 (file 8568636) | 2026-12-04 | 1.0.0.26, scan clean | yes, made public by the user 2026-12-04 |
+| 6572657 | 1.0.0.29 (file 8568751, 2K, 153.6 MB zip) | 2026-12-04 | 1.0.0.29; 1.0.0.26 deleted by the user | yes, set public by the user 2026-12-04; checked the same day; Patreon post 177293474, Ko-fi post U3J82BUHE0 |
+
+Published from the Toolkit by the user on 2026-12-04 and kept hidden. The uploaded pak passed
+`tools/audit_publish_local.py outfit-pack` (Version64 1.0.0.26, PublishHandle 6572657) and is backed up in
+`dist/published/OutfitPack-1.0.0.26-modio-6572657.pak`. Through the API the same day: the description (read back
+exact), the eleven tags above, and the file's changelog (the first release note below), with the file set as the
+live one. The Toolkit had set the summary and the logo (the cover). Going public is the user's step. Minutes later the
+tags were gone and the description's list indentation stripped (text unchanged), the mark of a web-editor save over an
+older form; the tags were added again and the seven-image gallery uploaded, both read back.
 
 Publish Local 1.0.0.12 (with Mosh Pit's Body Type 3, the same items as Mosh Pit 1.0.0.17) was audited on 2026-12-01
 (`docs/validation.md`, "Mosh Pit Outfit on Body Type 3"). Not published live.
@@ -148,6 +169,11 @@ release: publish the outfit, then `pack-release` it, rebuild, sync, Publish Loca
 4. **Wording.** Mine. No flavour paragraph, at the user's word (2026-12-01: "a no nonsense summary of what the wardrobe
    contains. don't bother with any cute text"). The "use one or the other" line is the one caveat, as the decision to
    share item identities makes it glaring.
-5. **Dyes and existing saves.** Carried over from the single listings; not checked on the pack's build.
+5. **2K textures** (the user, 2026-12-04: the pack "2K", the single outfits the "hi-res" versions). From
+   1.0.0.27 `collection.json` `max_texture` 2048 caps the pack's textures by dropping their top mip level; the
+   pak went from 407 MB to 171 MB. The 1.0.0.26 file on mod.io still has 4K textures; the page went back to
+   private until the 2K build replaces it. The wording ("with 2K textures to keep the download small" and the
+   "2K textures" bullet) is mine.
+6. **Dyes and existing saves.** Carried over from the single listings; not checked on the pack's build.
 
 2026-12-04: the Patreon link, at the user's request, is one italic line after Requirements, the same on all 25 live pages: "Follow me on Patreon (free) to hear about my new mod releases and updates. Tips are welcome on [Ko-fi](https://ko-fi.com/djglxxii)." (the user: keep it discreet, "I dont want to make it look like Im begging"). It replaced a "Support" section with tip-jar wording. mod.io's Terms of Use and Acceptable Use Policy say nothing about donation links (checked 2026-12-04).

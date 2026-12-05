@@ -17,7 +17,7 @@ Pieces (her left; her right is the mirror, under it):
   under the collar to the nape. One under-bust dart.
 - band: white, sewn to the panel's whole inner edge, from the hem at her right (the wrap) up the neckline, growing into
   the stand collar round the neck; the collar is split at the back.
-- hem: white, under the panel's hem, on past its inner edge under the band's end.
+- hem: white, under the panel's hem, from the band's seam to the side; the band laps down over its end.
 - back: white, across the bare back at the hem (one piece; the cords lace it to the panels' side edges).
 """
 import json
@@ -110,6 +110,10 @@ def hem_top(a):
     return hem_mid(a) + HEM_W / 2
 
 
+def hem_bot(a):
+    return hem_mid(a) - HEM_W / 2
+
+
 # --- 3. the pieces on the form, as meshes --------------------------------------------------------------------------
 def panel_on_form():
     def ends(z):
@@ -175,7 +179,11 @@ def band_on_form():
         c, sp = station(i)
         w0, cw = band_w0(c), collar_w(i, c)
         grid.append([onto(c + sp * (w0 / 2 - cw * k / NB))[0] for k in range(NB + 1)])
-    grid = trim(grid, lambda q, i: q.z - hem_top(angle_of(q)), at_start=False)
+    # down over the hem band: cut level at the garment's bottom edge under the band's seam. Cut along the hem band's own
+    # bottom edge, which falls toward the back, the band's free edge ran on round the side and the flat band came out
+    # 12 cm longer, bent, +25 % off the form (p95); level, it stays straight.
+    z_end = hem_bot(angle_of(PV[0]))
+    grid = trim(grid, lambda q, i: q.z - z_end, at_start=False)
     V = [q for r in grid for q in r]
     F = [(i * (NB + 1) + k, i * (NB + 1) + k + 1, (i + 1) * (NB + 1) + k + 1, (i + 1) * (NB + 1) + k)
          for i in range(len(grid) - 1) for k in range(NB)]
@@ -196,16 +204,52 @@ PV, PF = panel_on_form()
 BDV, BDF, BGRID = band_on_form()
 CORNERS["band"] = [BGRID[0][0], BGRID[0][-1], BGRID[-1][0], BGRID[-1][-1]]
 CNAMES["band"] = ["nape_seam", "nape_free", "hem_seam", "hem_free"]
-_free_hem = BGRID[-1][-1]                                    # the band's free edge where it meets the hem band
-A_HEM_IN = angle_at_x(_free_hem.x, hem_top(angle_of(_free_hem)))
-HMV, HMF = strip_on_form(A_HEM_IN, side_angle(hem_top(side_angle(HEM_F))))
+# The band comes down over the hem band to the garment's bottom edge, its end free; the hem band starts at the band's seam
+# and its short inner end is sewn to the band's seam edge below the panel's corner. Until 2026-12-04 the band stopped on
+# the hem band's top edge and the hem band ran on under its end; the user, on drape b: "the top half needs to completely
+# overlap the bottom ... the top pieces is wrapping down and overlapping the bottom half".
+def hem_on_form(a1, n=160, rows=6):
+    V = []
+    for t in np.linspace(0.0, 1.0, n):
+        for k in range(rows + 1):
+            f = k / rows
+            a0 = angle_at_x(seam_x(HEM_F), HEM_F)
+            for _ in range(4):
+                z = hem_mid(a0) - HEM_W / 2 + HEM_W * f
+                a0 = angle_at_x(seam_x(z), z)
+            a = a0 + t * (a1 - a0)
+            V.append(at(a, hem_mid(a) - HEM_W / 2 + HEM_W * f))
+    F = [(i * (rows + 1) + k, (i + 1) * (rows + 1) + k, (i + 1) * (rows + 1) + k + 1, i * (rows + 1) + k + 1)
+         for i in range(n - 1) for k in range(rows)]
+    return V, F
+
+
+HMV, HMF = hem_on_form(side_angle(hem_top(side_angle(HEM_F))))
 BKV, BKF = strip_on_form(A_BAND_B, -math.pi - A_BAND_B, n=240)
+# The band's lapped end is caught in the hem: its bottom edge is sewn along the other side's hem band's bottom edge, as a
+# wrap's overlap is caught in the hem binding. Left free (drape c) its end curled out at her side. The band is drafted on
+# her left and laps over her right's hem band, the mirror of this one: so the lap is the band's end mirrored onto this hem.
+_HB = [HMV[i * 7] for i in range(160)]
+
+
+def lap_on_hem(q):
+    m = Vector((-q.x, q.y, q.z))
+    h = min(_HB, key=lambda h: (h - m).length)
+    print(f"OUT lap: band end ({100 * q.x:.1f}, {100 * q.z:.1f}) mirrored lies {1000 * (h - m).length:.1f} mm from the hem "
+          f"band's bottom edge at x {100 * h.x:.1f} cm (its side end at {100 * _HB[-1].x:.1f})", flush=True)
+    return h
+
+
+LAP = lap_on_hem(BGRID[-1][0])
+lap_on_hem(BGRID[-1][-1])           # the free corner: at the hem band's side end (drape d), so the lap runs to side_bot
 CORNERS["hem"] = [HMV[0], HMV[6], HMV[-7], HMV[-1]]
 CORNERS["back"] = [BKV[0], BKV[6], BKV[-7], BKV[-1]]
 CNAMES["hem"] = ["in_bot", "in_top", "side_bot", "side_top"]
 CNAMES["back"] = ["a_bot", "a_top", "b_bot", "b_top"]
 NOTCHES["panel"] = [seam_pt(I0)]        # the panel's inner edge: sewn to the band up to here; past it, the strap's end
-NOTCHES["hem"] = [PV[0]]                 # the hem band's top edge changes partner here: the panel's hem, then the band's end
+NOTCHES["band"] = [PV[0]]                # the band's seam edge changes partner here: the panel above, the hem band's end below
+NOTCHES["hem"] = [LAP]                   # the other band's lapped end is sewn from here to the side (a notch: MD 2025.2 sews
+                                         # whole lines only, has no partial seam, and its tracer splits a line at a notch)
 
 
 # --- 4. take each piece off the form flat (patternlib.flatten: darts, minimum-stretch unwrap, grain, trued outline) -----

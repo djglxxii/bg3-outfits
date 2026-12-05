@@ -243,3 +243,42 @@ Pictures: `projects/dragon-officer/art/modio/DragonOfficerOutfit-items-1920x1080
 >
 > Get it free on mod.io: https://mod.io/g/baldursgate3/m/dragon-officer-outfit
 > Or search for "Dragon Officer Outfit" in the game's Mod Manager. No Script Extender and no other mods needed.
+
+## 8. djgLXXII's Outfit Pack
+
+**Published 2026-12-04:** Patreon https://www.patreon.com/djgLXXII/posts/djglxxiis-outfit-177293474 (free, comments
+from anyone, tags outfit, camp clothes, BG3, the cover as the only picture) and Ko-fi
+https://ko-fi.com/post/djgLXXIIs-Outfit-Pack-is-out-U3J82BUHE0 (cover as the featured image, the items as a list,
+tag BG3). Its line went to the top of the Outfits list in the Patreon About and the pinned Ko-fi post the same day.
+
+Went live on mod.io 2026-12-04 (6572657, 1.0.0.29, 2K textures). The user approved the draft ("Yes, post both"),
+with the 2K sentence added after "not both". Picture: the cover, `projects/outfit-pack/art/modio/OutfitPack-1920x1080.png`,
+as the only gallery picture; no turnaround (the pack has none) and no credits (the cover shows mannequins). Tags
+outfit, camp clothes, BG3. The same text goes on Ko-fi. Nexus went public later the same day: both posts gained
+"Also on Nexus Mods: https://www.nexusmods.com/baldursgate3/mods/27167" (on Ko-fi as a linked name, before the last line).
+
+> **djgLXXII's Outfit Pack is out**
+>
+> All seven of my outfits are now in one mod. A wardrobe in the Tutorial Chest holds each outfit in its own bag, 21
+> camp items in all, so you don't have to install them one by one.
+>
+> What's in it:
+> **Derethee Outfit**: corset, denim vest and shorts, lace-up boots and red boots
+> **Aerobics Instructor Outfit**: leotard, leg warmers and high-tops, headbands and wristbands
+> **Y2K Street Outfit**: cropped tee, cargo jeans and sneakers, sunglasses and waist chain
+> **Sock Hop Outfit**: poodle-skirt dress and Mary Janes
+> **Mosh Pit Outfit**: crop top and cutoffs, wraps and glove, buckle boots
+> **Hello Owlie Outfit**: top and shorts, with or without the jacket, and boots
+> **Dragon Officer Outfit**: tunic dress and knee boots
+>
+> They're the same items as in the separate mods, so use the pack or the separate outfits, not both. To keep the
+> download small, the pack uses 2K textures; the separate outfit mods have the full-size ones. When an outfit gets an
+> update, or a new one comes out, the pack gets it too.
+>
+> Everything fits Body Type 1 humans, elves, half-elves, drow and tieflings. Mosh Pit and Dragon Officer also fit Body
+> Type 3. If you want another body type, ask in the comments here or in the mod.io Discussion. If enough people ask
+> for one, I'll add it.
+>
+> Get it free on mod.io: https://mod.io/g/baldursgate3/m/djglxxiis-outfit-pack
+> Or search for "djgLXXII's Outfit Pack" in the game's Mod Manager. No Script Extender and no other mods needed.
+> Also on Nexus Mods: https://www.nexusmods.com/baldursgate3/mods/27167

@@ -3452,3 +3452,100 @@ D's material (roughness 0.85, no weave) with the top's wrinkles painted from thr
 (`out/paint-top-90.png`, `paint-top-270.png`; the back is bare). Sheet: `projects/kunoichi/review/paint-sides.png`.
 Height steps 433 (243 with the front alone). The rest of the item is still the flat placeholder; the test items D-F
 are out of the bag. The installed pak matched the build byte for byte; the profile showed 1.0.0.5.
+- Seen in game 2026-12-04 (Body Type 1, elf): the user, "I think the top looks great", but of the white back band:
+  "that white strip piece in the back doesn't make sense. it's not really attached to anything. can we just remove it?"
+
+### 1.0.0.6: the back band removed (built 2026-12-04; not installed: the game was running)
+
+`tools/kunoichi_drop_back_band.py` took the band out of KN_TopBands (1,164 faces); the drape is unchanged and the side
+cords cross the bare back to the bow, as the pack's back A. 114 cord vertices that lay on the band now sit about 4 mm off
+the skin (median 6.4 mm from the skin to the cords' centres, 2.2 mm cord radius). Crossings by design 7358 -> 7310.
+
+### 1.0.0.7: the wrap laps down over the hem band (built and installed 2026-12-04, not seen in game yet)
+
+The user, on drape b: "the top half needs to completely overlap the bottom". The front band now runs down over the
+other side's hem band to the garment's bottom edge and ends at her right side by the lacing, its end sewn along that
+hem band's bottom edge (MD drape d). The back band stays out (1.0.0.6). Sheet: `projects/kunoichi/review/wrap-d-clay.png`.
+- Drape: stretch against the pattern -2.5 to +5.7 % (bands), nothing inside the skin at frame 600.
+- Import (`tools/import_kunoichi_made_top.py` `cut_laps`): of the two pieces at each lap only the outer shows, so the
+  hem band under her left band (85 faces) and her right band under her left hem band (73) are cut away; the two hem
+  bands' one shared point is split. Band self-crossings at rest 83 (4 at the visible lap).
+- Cords and bows refitted; the nape bow's loops laid over the strap (`over_band`, downward window): bow x top 102
+  (1.0.0.5: 98; 273 when laid point by point).
+- UVs: the bands 8 islands, no flips, overlap 280 cells. Wrinkles repainted from three views on the new drape
+  (`refpack/out/paint-top-*.png`, $0.21), relief p95 0.38 mm, roughness 0.85 (test D).
+- Export: 95,180 triangles; crossings by design 4314 (the nape bow rebuilt with fewer self-crossings). Distance
+  versions rebuilt.
+- Pose check (game loops) against drape b: top x bands 336 -> 127, bands self 593 -> 415. New: the front hem band
+  5.9 mm into the body at one frame of inspect (14 triangles, x +3 cm, pack 128.6 cm). Watch for it in game.
+- Installed: the pak matches the build byte for byte, the mod list reads 1.0.0.7. Not committed.
+
+## djgLXXII's Outfit Pack on mod.io, 1.0.0.26, published hidden 2026-12-04
+
+- **Publish:** by the user from the Toolkit, kept hidden (the user: "I have kept it as a draft"). mod.io ID 6572657,
+  file 8568636 (1.0.0.26, `outfitpack_d75db774-a05e-0415-ganu.zip`, 375,215,013 bytes).
+- **Audit:** the uploaded pak in the Mods folder (406,862,648 bytes) passes `tools/audit_publish_local.py outfit-pack`
+  with the three allowed differences; Version64 36028797018963994 (1.0.0.26), PublishHandle 6572657, logo present.
+  Backed up as `projects/outfit-pack/dist/published/OutfitPack-1.0.0.26-modio-6572657.pak` (SHA-256 equal).
+- **Profile:** the pack's entry raised to Version64 36028797018963994 and PublishHandle 6572657 (MD5 unchanged,
+  21 entries, CRLF kept). Backup: `projects/outfit-pack/dist/deployment-backups/20261204-191400-modio-1.0.0.26/`.
+  The manifest is at 1.0.0.26 to match; the next build must be above it.
+- **Page, through the API:** description PUT (read back identical to `modio-description.html`), eleven tags POSTed,
+  and the file's changelog replaced ("Initial release." from the Toolkit) with `active=true`. The Toolkit had set the
+  name, summary and logo. Setting the file live moved the mod's `status` from 0 to 1 (accepted); `visible` stayed 0,
+  and the public API answers 403 "could not be found", so it is still private. Going public is the user's.
+- **Later the same evening:** the tags were found gone and the description's list indentation stripped (text
+  unchanged), the mark of a mod.io web-editor save over a form loaded before the API writes. The eleven tags were added
+  again, and the gallery uploaded: the seven outfits' items sheets as one `images.zip` (order kept). Both read back.
+- **Gallery redone** at the user's request ("like the Nexus version"): the seven sheets removed, and the 14 pictures of
+  `nexus-listing.md`'s gallery table uploaded (each items sheet, then its turnaround; 26.4 MB zip, order kept). The
+  description gained the Nexus page's credit line for Elven Head Pack, Faces of Faerun and Tav's Hair Salon; read back
+  matching. Tags still 11, page still hidden.
+- **Public, 2026-12-04:** the user set the page public; the public API reads it (visible 1, live file 8568636
+  1.0.0.26, virus scan clean, 11 tags, 14 images).
+
+## djgLXXII's Outfit Pack 1.0.0.27: 2K textures (built and installed 2026-12-04; not seen in game)
+
+At the user's request ("a '2K' for the pack and individuals are the 'hi-res' versions"), after the page went back to
+private. `collection.json` gained `"max_texture": 2048`; the build drops each larger texture's top mip level
+(`bg3outfits/dds.py`, unit tests `test_cap_texture_keeps_the_fitting_mip_levels_byte_for_byte` and
+`test_collection_max_texture_caps_public_textures_only`; 108 tests pass).
+- **Size:** pak 406.9 MB (1.0.0.26) -> 171.1 MB. Public textures 1,062 MB -> 357.5 MB unpacked; all 84 large
+  textures are now 2048 x 2048 with 12 mip levels (formats kept: BC3 sRGB DX10, DXT1, DXT5). Icons untouched.
+- **Checks:** Dragon Officer Tunic's four maps decode at 2048 (the BM through a DXT5 relabel, PIL lacking DXGI 78):
+  the greyscale dye map with its UV islands intact.
+- **Installed:** SHA-256 equal to the build; profile entry 1.0.0.27 (Version64 36028797018963995), 21 entries.
+- **Toolkit sync:** applied once the Toolkit was closed; a second dry run finds 398 files matching. The Toolkit's
+  `meta.lsx` keeps PublishHandle 6572657 with Version64 1.0.0.27. Backup: `projects/outfit-pack/toolkit-backup/20261204-193931`.
+- **Not done:** seen in game; Publish Local; audit; the mod.io file update (the page is private, file 1.0.0.26 at 4K).
+- **Publish Local 1.0.0.28**, by the user: `tools/audit_publish_local.py outfit-pack` passed (169,296,720 bytes, 398
+  files; only the top-level .loca, `GUI/metadata.lsf` and `meta.lsx` differ; logo present); Version64
+  36028797018963996, MD5 3195e200…, PublishHandle 6572657. Profile entry raised to match (21 entries, CRLF kept);
+  backup `projects/outfit-pack/dist/deployment-backups/20261204-194149-profile-1.0.0.28/`. Next: the user's in-game look.
+- **Seen in game 2026-12-04: passed.** The user looked at the 2K pack (Publish Local 1.0.0.28) in game: "Looks good".
+- **Text pushed 2026-12-04, both pages still private:** the mod.io description with the 2K wording (read back
+  matching; 11 tags, 14 images kept) and the Nexus draft 27167's description (it matched the committed text before,
+  so no site-side edits were lost; PATCH 204, re-read equal to `nexus-description.bbcode`, still `not_published`).
+  Next: the user's Toolkit publish (1.0.0.29), then the file's changelog and live flag through the API, then public.
+- **Published 1.0.0.29 (2K), 2026-12-04**, by the user from the Toolkit; the user deleted the 4K file 1.0.0.26.
+  mod.io file 8568751: 153,604,825-byte zip (375,215,013 before), Windows live file, the user's changelog (the
+  listing's 1.0.0.29 note), virus scan pending when read. The uploaded pak (169,296,720 bytes, Version64
+  36028797018963997, PublishHandle 6572657) passes the audit; backed up as
+  `projects/outfit-pack/dist/published/OutfitPack-1.0.0.29-modio-6572657.pak`. Profile entry raised to 1.0.0.29
+  (backup `dist/deployment-backups/20261204-195942-modio-1.0.0.29/`). Tags (11), gallery (14) and the 2K description
+  survived the upload. The page stays private until the user sets it public. Next build > 1.0.0.29.
+- **Public, checked 2026-12-04** (the user set it public): public API and the page as a visitor sees it. Name, summary
+  (195 chars), description (identical to `modio-description.html`), the 11 tags, logo, 14 gallery images in order,
+  no dependencies, live file 1.0.0.29 (146.49 MiB shown) with the 2K changelog. All 30 item and bag names in the
+  description match the pack's own text. Links: mod.io, Patreon, Poly Haven, ambientCG and YouTube answer 200;
+  the four Nexus mods exist and are published (API); Ko-fi refuses scripted requests (403), as known. The virus
+  scan still read "not scanned" (0) about 20 minutes after the upload.
+- **Nexus draft 27167, 2026-12-04:** mod version set to 1.0.0.29 (editor), main file uploaded through the API: mod
+  file 8524929, version 1.0.0.29 (game-scoped 137074), 153,604,825 bytes, primary for mod managers, security scan
+  "unverified" when read, with the first-release changelog (2K line included). The zip holds the pak the Toolkit
+  uploaded to mod.io (SHA-256 equal). The editor shows Files "Section complete". Left: the AI declaration, then Publish.
+- **Nexus 27167 published, 2026-12-04:** the user filled the Generative AI declaration (the text in
+  `projects/outfit-pack/publishing/nexus-listing.md`, review question 3) and published. API read: status published,
+  version 1.0.0.29, tags include AI Assisted and AI Media, 15 gallery images, file 137074 (153,604,825 bytes) scan
+  cleared. The Nexus link was added to the Patreon post (seen on the post page), the Patreon About (re-read after
+  Save changes), the Ko-fi post (seen on the post) and the pinned Ko-fi list (re-read in the editor).

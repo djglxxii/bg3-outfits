@@ -160,6 +160,12 @@ def layout_for(name):
         seams |= cuts
         for comp in odd:
             smart += list(comp)
+            c = sum((f.calc_center_median() for f in comp), Vector()) / len(comp)
+            ids = ""
+            if name in ("KN_Top", "KN_TopBands"):
+                ids = f" pieces {sorted({f[pc] for f in comp})} sides {sorted({f[sd] for f in comp})}"
+            print(f"OUT {name}: not a disc, smart-projected: {len(comp)} faces{ids} at x {100 * c.x:+.1f} y {100 * c.y:+.1f}"
+                  f" z {100 * c.z:.1f} cm", flush=True)
         return groups, seams, smart, dict(still_not_discs=len(odd))
     return fn
 

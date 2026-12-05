@@ -66,3 +66,14 @@ Wider than 3:1 (the API's limit), widen each side in its own call: `references/p
 - A new Nexus file may be held by their moderation checks; say so instead of promising it is live.
 - Nexus marks endpoints Experimental; if a route 404s, re-read the spec before assuming a key problem.
 - The `v1` API's `/users/validate.json` returns the account's email; do not repeat it.
+
+## A new mod's first file (tested 2026-12-04, Outfit Pack draft 27167)
+`bg3data.nexus upload` only adds a version to an existing file. For the first one: `bg3data.nexus._upload(zip)`
+(multipart: `POST /uploads/multipart`, PUT the parts, complete, `POST /uploads/{id}/finalise`, poll until `available`),
+then `POST /mod-files` (createModFile, Experimental) with `upload_id`, `mod_id` (the long id, as a string), `name`
+(50 chars, `[a-zA-Z0-9 _'().-]`), `version`, `description` (255), `file_category` `main`,
+`primary_mod_manager_download` true, `update_mod_version` true. It answered 201 with the file version's id and
+game-scoped id (137074); `GET /mod-files/{file id}/versions` shows size, `is_primary` and `security_scan_status`
+("unverified" at first). The changelog: `POST /mods/{long id}/changelogs` `{version, changelog}`. A 153.6 MB zip took
+three 50 MiB parts. Works on an unpublished draft. The editor's mod version field saves with General's Save, though
+`GET /mods/{id}` kept the old version until the file set it.

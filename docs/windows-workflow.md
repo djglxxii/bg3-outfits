@@ -194,6 +194,11 @@ container takes the one PNG in the collection's `art/container-icon/` as its ico
 `container.icon_frame` (a `#RRGGBB`); without one it keeps the vanilla backpack's. Its model is always the
 backpack's.
 
+`"max_texture": 2048` (optional, a power of two) caps every texture under `Public/` at that size as the pack
+is built: a larger one keeps only its mip levels that fit, byte for byte, with no re-encoding
+(`bg3outfits/dds.py`; icons under `Mods/` are left alone). The Outfit Pack ships 2K this way and the single
+outfit mods keep their full-size textures (the user, 2026-12-04): 407 MB down to 171 MB at 1.0.0.27.
+
 After an outfit goes live (a new one or an update), run `python outfit.py pack-release outfit-pack <bundle>
 <live version>`. It takes the pak installed in the game's Mods folder (or `--pak <file>`), checks it is that
 outfit's module at that version, copies it to `releases/` and records it, adding a new outfit to `bundles`.

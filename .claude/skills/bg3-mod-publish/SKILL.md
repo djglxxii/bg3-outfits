@@ -48,10 +48,11 @@ cycle that produces the pak; this skill starts when a pak is ready to ship or a 
 | --- | --- | --- |
 | List both accounts' mods, versions, downloads | `scripts/publish_status.py` | tested 2026-12-02 |
 | Read one mod.io mod (profile, live file, tags, comments) | `bg3_modio` `status` / `comments` | per MCP docs; `status` once hung 30 min |
-| Edit a mod.io listing, tags, dependencies, logo; reply; go live | `bg3_modio` (dry run; `apply=True`) | tags tested 2026-12-04 (add and remove, seven pages); description (`PUT /games/6715/mods/{id}`) tested 2026-12-04 on Dragon Officer, the rest of the text came back unchanged; other writes untested |
+| Edit a mod.io listing, tags, dependencies, logo; reply; go live | `bg3_modio` (dry run; `apply=True`) | tags tested 2026-12-04 (add and remove, seven pages); description (`PUT /games/6715/mods/{id}`) tested 2026-12-04 on Dragon Officer, the rest of the text came back unchanged; a new page's description, tags, file changelog, live file and gallery (`POST /media` images.zip) tested 2026-12-04 on the Outfit Pack (`references/modio.md`); other writes untested |
 | Upload a mod.io file, or create a mod.io mod | Larian Toolkit, run by the user | existing cycle, `release.md` §3 |
 | Read one Nexus mod page and its files | `python -m bg3data.nexus status <layer>` | per MCP docs |
 | Upload a new Nexus file version + changelog | `python -m bg3data.nexus upload` (dry run; `--apply`) | **untested** |
+| A new Nexus mod's first file + changelog | multipart upload, `POST /mod-files`, `POST /mods/{id}/changelogs` (`references/nexus.md`) | tested 2026-12-04 (Outfit Pack draft) |
 | Edit a Nexus page's summary or description | `PATCH /v3/mods/{long id}` (`summary`, `description`) | tested 2026-12-03 (live and draft) |
 | Edit a Nexus page's tags, media, permissions | the user's Edge through `browsermcp` (no API) | tested 2026-12-03 |
 | Edit a Nexus page's text, version, requirements | `bg3_nexus_page` pull / diff / push (Edge, CDP 9223) | per MCP docs |

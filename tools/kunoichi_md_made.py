@@ -169,10 +169,13 @@ def seam_spec():
     """(piece A, corner, corner, piece B, corner, corner): A's first corner sews to B's first, the second to the second."""
     S = []
     for s_ in ("l", "r"):
-        S += [(f"panel_{s_}", "hem_in", "notch", f"band_{s_}", "hem_seam", "nape_seam"),     # band to the inner edge
+        S += [(f"panel_{s_}", "hem_in", "notch", f"band_{s_}", "notch", "nape_seam"),         # band to the inner edge
               (f"panel_{s_}", "dart_lo", "dart_tip", f"panel_{s_}", "dart_hi", "dart_tip"),  # the side dart
-              (f"panel_{s_}", "hem_in", "hem_side", f"hem_{s_}", "notch", "side_top"),        # hem band to the hem
-              (f"band_{s_}", "hem_seam", "hem_free", f"hem_{s_}", "notch", "in_top")]         # hem band to the band's end
+              (f"panel_{s_}", "hem_in", "hem_side", f"hem_{s_}", "in_top", "side_top"),       # hem band to the hem
+              (f"band_{s_}", "hem_seam", "notch", f"hem_{s_}", "in_bot", "in_top"),          # the hem band's end to the band
+              (f"band_{s_}", "hem_seam", "hem_free", f"hem_{'r' if s_ == 'l' else 'l'}", "notch", "side_bot")]
+        # the band's lapped end caught in the other side's hem band along the bottom edge (drape d; until drape b its end
+        # was sewn on the hem band's top; in drape c it ran down over it free and curled out at her side)
     S.append(("panel_l", "strap_in", "strap_out", "panel_r", "strap_in", "strap_out"))      # the straps' ends (the knot)
     return S
 

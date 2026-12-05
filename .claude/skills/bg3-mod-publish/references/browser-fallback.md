@@ -56,5 +56,5 @@ ToolSearch). It acts in the user's real, signed-in tab.
 - Entering a password, token or key into a page. Never.
 
 ## Not yet tested
-The Files step (uploading the main file in the editor; the API route is `python -m bg3data.nexus upload`) and the
-Publish control. Image captions: each card has an unlabeled button that may hold them; not tried.
+The Files step's own uploader: `browsermcp`'s `upload` refuses files over 50 MB ("Cannot set buffer larger than
+50Mb"), so a pak zip goes through the API instead (`references/nexus.md`, first file). The Publish control. Image captions: each card has an unlabeled button that may hold them; not tried.

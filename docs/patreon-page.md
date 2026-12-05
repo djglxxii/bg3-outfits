@@ -24,6 +24,7 @@ I make Baldur's Gate 3 mods: quality-of-life fixes, new gameplay options, and ou
 
 Camp clothes, free on mod.io and in the game's Mod Manager.
 
+- [djgLXXII's Outfit Pack](https://mod.io/g/baldursgate3/m/djglxxiis-outfit-pack): all seven outfits in one mod, in a wardrobe in the Tutorial Chest. Body Type 1; Mosh Pit and Dragon Officer also Body Type 3. Also on [Nexus Mods](https://www.nexusmods.com/baldursgate3/mods/27167).
 - [Derethee Outfit](https://mod.io/g/baldursgate3/m/derethee-outfit): Derethee's corset and denim from The Wizard of Odd's shorts. Body Type 1.
 - [Aerobics Instructor Outfit](https://mod.io/g/baldursgate3/m/aerobics-instructor-outfit): a 1980s leotard, leg warmers and high-tops. Body Type 1.
 - [Y2K Street Outfit](https://mod.io/g/baldursgate3/m/y2k-street-outfit): a cropped tee, cargo jeans and chunky sneakers. Body Type 1.

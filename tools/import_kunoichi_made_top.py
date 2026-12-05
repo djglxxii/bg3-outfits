@@ -92,6 +92,89 @@ def turn_out(part):
 # --- one sheet, welded where MD sewed: the darts, the straps' ends, each band to its panel and to its hem band ---------
 SHEET, piece_ix, NAMES, _, SEAMS = mdlib.garment(V, pieces, BT)
 PIECE = [NAMES[i] for i in piece_ix]
+
+
+def cut_laps(reach=.006):
+    """Each band's lapped end lies on the other side's hem band at the bottom edge, sewn along it (drape d): her left
+    band over her right hem band, and her right band under her left hem band (under her left panel, out of sight). Of
+    two pieces lying on each other only the outer one shows, so the one beneath loses the faces it has under the other:
+    no doubled layer to thicken through. Welded and thickened together, the two crossed at 160 places; unwelded and
+    lifted apart, the band's end stood 13 mm off and hung below the hem. A face is under the other piece when that piece
+    is within `reach` [mine: the drape's layers lie 1-4 mm apart] straight out from it, not beside it."""
+    laps = (("Hem band R", "Band and collar L"), ("Band and collar R", "Hem band L"))     # (beneath, on top)
+    drop = set()
+    for under, over in laps:
+        tree = BVHTree.FromPolygons(SHEET.verts, [f for f, n in zip(SHEET.faces, PIECE) if n == over])
+        for k, (f, n) in enumerate(zip(SHEET.faces, PIECE)):
+            if n != under:
+                continue
+            c = sum((SHEET.verts[i] for i in f), Vector()) / len(f)
+            hit = tree.find_nearest(c, reach)
+            if hit[0] is None:
+                continue
+            gap = abs((hit[0] - c).dot(hit[1]))
+            if max(hit[3] ** 2 - gap ** 2, 0) ** .5 < .0015:
+                drop.add(k)
+    # tidy: the test leaves scattered faces on the cut's ragged edge, each a UV island of its own; each piece beneath
+    # keeps only its largest part, and a dropped patch of fewer than KEEP faces goes back
+    KEEP = 12
+    edge_faces = defaultdict(list)
+    for k, f in enumerate(SHEET.faces):
+        for j in range(len(f)):
+            edge_faces[frozenset((f[j], f[(j + 1) % len(f)]))].append(k)
+
+    def parts(faces):
+        faces, seen, out = set(faces), set(), []
+        for k0 in faces:
+            if k0 in seen:
+                continue
+            stack, comp = [k0], []
+            seen.add(k0)
+            while stack:
+                k = stack.pop()
+                comp.append(k)
+                f = SHEET.faces[k]
+                for j in range(len(f)):
+                    for m in edge_faces[frozenset((f[j], f[(j + 1) % len(f)]))]:
+                        if m in faces and m not in seen:
+                            seen.add(m)
+                            stack.append(m)
+            out.append(comp)
+        return out
+    for under, _ in laps:
+        mine = [k for k, n in enumerate(PIECE) if n == under]
+        for comp in parts([k for k in mine if k in drop]):
+            if len(comp) < KEEP:
+                drop.difference_update(comp)
+        kept = sorted(parts([k for k in mine if k not in drop]), key=len)
+        for comp in kept[:-1]:
+            drop.update(comp)
+    for under, _ in laps:                                   # each piece beneath must stay a disc (V - E + F = 1)
+        F_ = [SHEET.faces[k] for k, n in enumerate(PIECE) if n == under and k not in drop]
+        E_ = {frozenset((f[j], f[(j + 1) % len(f)])) for f in F_ for j in range(len(f))}
+        V_ = {i for f in F_ for i in f}
+        print(f"OUT laps: {under} after the cut: {len(F_)} faces, V-E+F {len(V_) - len(E_) + len(F_)}", flush=True)
+    counts = defaultdict(int)
+    for k in drop:
+        counts[PIECE[k]] += 1
+    SHEET.faces = [f for k, f in enumerate(SHEET.faces) if k not in drop]
+    PIECE[:] = [n for k, n in enumerate(PIECE) if k not in drop]
+    # the two hem bands now meet at one point, the band's bottom corner where the lap's seam starts: a pinch that made
+    # them one UV island and not a disc. They are sewn nowhere to each other, so her right one gets its own vertex there.
+    use = defaultdict(set)
+    for f, n in zip(SHEET.faces, PIECE):
+        for i in f:
+            use[i].add(n)
+    pinch = {i: None for i, ns in use.items() if {"Hem band L", "Hem band R"} <= ns}
+    for i in pinch:
+        pinch[i] = len(SHEET.verts)
+        SHEET.verts.append(SHEET.verts[i].copy())
+    SHEET.faces = [tuple(pinch.get(i) or i for i in f) if n == "Hem band R" else f for f, n in zip(SHEET.faces, PIECE)]
+    counts["hem bands unpinched at"] = len(pinch)
+    return dict(counts)
+
+
+print(f"OUT laps: faces cut from the piece beneath {cut_laps()}", flush=True)
 turn_out(SHEET)
 print(f"OUT welded sheet: {len(SHEET.verts)} vertices, {len(SHEET.faces)} faces, {len(SEAMS)} seam edges", flush=True)
 

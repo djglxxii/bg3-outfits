@@ -498,6 +498,34 @@ each run [my reading]. So a sync or audit that flags many `.lsf` files after a r
 anyone worries: convert both sides with `divine -a convert-resource -o lsx` and diff. Only a rebuild that skips
 conversion (unchanged source hash) gives byte-identical LSF. Evidence: this rename's audit run in
 `reference/game/workbench/build-audit/outfit-pack` and the Toolkit backup `projects/outfit-pack/toolkit-backup/20261204-083918`.
+
+### 2026-12-04 · Release · A new mod.io page can be finished entirely through the API, but setting the live file changes its status (Outfit Pack 6572657)
+
+After the Toolkit's Publish the page has a name, summary and logo (from `meta.lsx` and the packed logo) and nothing
+else. The API then wrote the description, all eleven tags and the file's changelog; the user's only page steps left
+are going public. Setting the file `active` (the live file) moved the mod from `status` 0 to 1 while it stayed hidden
+(`visible 0`), the "live but private" state, so ask first when the user wants the page kept as a pure draft.
+Evidence: `docs/validation.md`, "djgLXXII's Outfit Pack on mod.io, 1.0.0.26".
+- Status: written into bg3-mod-publish `references/modio.md` ("A new page finished by the API") the same day.
+
+### 2026-12-04 · Release · The Outfit Pack's size: 4K textures are 94% of it, and mod.io's plain upload stops at 500 MB
+
+Pack 1.0.0.26: 407 MB pak, 375 MB uploaded zip; unpacked 1,128 MB, of which textures 1,062 MB (28 colour maps at
+4096 x 4096, 22.4 MB each, and as many other maps at 11.2 MB), meshes 56 MB. Each outfit adds 25-100 MB, two-body
+outfits the most. mod.io's add-modfile endpoint takes up to 500 MB (docs.mod.io/restapi/docs/add-modfile; larger goes
+through multipart); whether the Toolkit uses multipart is unknown, so a pack upload past ~450 MB is a risk. Options
+told to the user: 2K textures (about a quarter of the texture data, my estimate ~110 MB pack, needs an in-game look)
+before a "Vol. 2". The user: "Not now" (2026-12-04). Revisit when the next outfit joins the pack.
+
+### 2026-12-04 · Tooling · Downsizing a texture is free when it has mips: drop the top level (Outfit Pack 2K)
+
+A DDS with a full mip chain already holds every smaller size, so a 4096 texture becomes a 2048 one by cutting the
+first level's bytes and rewriting width, height, mip count and linear size in the header; no decode, no second
+compression pass, the same 2K pixels the game shows from a distance. `bg3outfits/dds.py` `cap_texture` handles
+DXT1/DXT5 and DX10 BC formats and refuses uncompressed, cube or mipless files. The pack's 4K maps were 94% of it:
+407 MB -> 171 MB (`docs/validation.md`, "Outfit Pack 1.0.0.27"). PIL can't read DXGI 78 (BC3 sRGB): relabel a copy's
+header as DXT5 to view it. Most of the outfits made since Derethee ship 4K maps even on boots and wraps; whether 2K
+shows in game is still to be judged.
 Publish Local 1.0.0.23 then matched byte for byte: the Toolkit packs the files the sync copied, so only our build-to-build comparison sees the churn. Status: open (the audit tool could compare `.lsf` as LSX itself).
 
 ### 2026-12-03 · Release · A wide banner from a 3:2 cover painting: outpaint the side, then put the original back (Outfit Pack Nexus header)
@@ -8450,4 +8478,61 @@ part of its node and mesh names replaced (`KunoichiClothes_` to `KunoichiClothes
 4 bytes, the binary chunk untouched; plus the item's `lods.json` and the trial's maps and `material.json`. The build
 accepted them as they were (one GR2 and four DDS per item). Faster than re-running the outfit's export for each test.
 - Evidence: `projects/kunoichi-clothes-{d,e,f}`; `docs/validation.md`, "Kunoichi" 1.0.0.4
+- Status: open
+
+### 2026-12-04 · Design · A piece that nothing holds reads as nonsense in game (Kunoichi back band)
+The Kunoichi top had a white band across the bare back between the side lacings, sewn in Marvelous Designer to its hem
+bands. In game the user: "that white strip piece in the back doesn't make sense. it's not really attached to anything."
+Seen from behind, its ends stopped at the sides with the lacing in front of them, so nothing showed what held it. Removed in
+1.0.0.6. Same lesson as the straps that grow from piping: every visible piece needs a visible means of being held (sewn to,
+tied to, growing from). Ask of each piece in the review renders, from every side: what holds this?
+- Evidence: `docs/validation.md`, Kunoichi 1.0.0.5 and 1.0.0.6; `tools/kunoichi_drop_back_band.py`
+- Status: open
+
+### 2026-12-04 · Modelling · A wrap's outer edge ends at the far side: the pack's painted end point was a guess (Kunoichi drape b)
+The Kunoichi top's outer band reached the hem 9 cm right of centre, 7 cm round the body short of her right side, where the
+pack's painted front put it; the source shows the band going down to the edge of what it shows. In game the user: the front
+"should come down and attach to the end of the side", and "the source side is not visible is the problem so we invented
+that attachment site". A wrap's outer panel crosses to the far side and ends there (kimono, ballet wrap). Moved in
+`tools/create_kunoichi_top_v3.py` (WRAP: the band's outer edge on the side edge at the hem, the middle line at an even
+slope round the surface, set by arc length measured on the old drape, the V above 138.15 kept), redrafted and redraped
+(tag b): stretch against the pattern -2.1 to +2.3% (bands to +5.5%), nothing inside the skin, the wrap lifted up to
+5.5 mm. The chain re-run cleanly from the pattern: about 3 minutes of MD and 2 of import. Rate where a garment ends
+against its evidence before building: an end the source cannot show is a guess, and an end with nothing to hold it is
+suspect (the back band entry above).
+- Evidence: `projects/kunoichi/review/wrap-b-clay.png`; `reference/game/kunoichi/md-made/drape-b-600.obj`; backups
+  `reference/game/kunoichi/md-made-pre-wrap/`, `reference/game/workbench/kunoichi-pre-wrap.blend`
+- Status: open
+
+### 2026-12-04 · Modelling · A wrap's overlap laps over the hem and is caught in it (Kunoichi drapes c and d)
+On drape b the outer band stopped on the hem band's top edge with the hem band running on past it. The user: "the top half
+needs to completely overlap the bottom ... the top pieces is wrapping down and overlapping the bottom half". Redrafted so
+the band runs down over the other side's hem band to the garment's bottom edge (drape c). Left free there, its end curled
+out at her side in the clay; drape d sews its bottom edge along that hem band's bottom edge, as a wrap's overlap is
+caught in the hem binding. Drafting traps on the way, each found by the flat piece's length: a band trimmed along the hem's
+own bottom edge (which falls toward the back) ran on round the side, 67.9 cm and +25 % off the form; a pchip curve held
+constant below its last key, so the band went vertical (+12.5 %); a line taken past the form's side edge where the body
+narrows jumped round the side (64.7 cm). Cut a band's end level, and clamp a drawn line inside the form's side edge.
+Marvelous Designer 2025.2 sews whole lines only (`AddSeamlinePairGroupPartial` is documented but absent at runtime) and
+has no call to split a line; its tracer does split a traced line at a notch, so mark a seam that sews part of an edge
+with a notch in the draft (`patternlib` notches, named "notch" in the outline).
+In the import, a lap sewn edge to edge welds the two pieces into one edge, and both thickened outward from it
+crossed at 160 places; unwelded and lifted apart, the band's end stood 13 mm off and hung below the hem. What worked: keep
+the outer piece and cut the faces of the one beneath that lie straight under it (`cut_laps`, 6 mm reach): the visible lap
+went to 4 crossings, as game meshes drop hidden faces.
+- Evidence: `tools/kunoichi_md_pattern.py` (band_on_form, lap_on_hem), `tools/kunoichi_md_made.py` (seam_spec),
+  `tools/import_kunoichi_made_top.py` (cut_laps); `projects/kunoichi/review/wrap-d-clay.png`;
+  `reference/game/kunoichi/wrap-c/clay/side_right.png` (the curl); `reference/game/kunoichi/md-place-d.log`
+- Status: open
+
+### 2026-12-04 · Modelling · Laps in a thick drape: cut what lies beneath, and split single-point contacts (Kunoichi 1.0.0.7)
+Two side effects of sewing a lap in Marvelous Designer showed only after the import. The two hem bands, sewn nowhere to
+each other, came to share one vertex at the band's corner where the lap seam starts; the weld by position kept it, and
+the UV stage took both hem bands as one island that was not a disc (65 islands where 10 were, 3 flipped faces). Split a
+point two pieces share without a seam between them. And a bow laid point by point onto the surface dipped where its
+drooping loops passed the strap's lower edge (bow x top 98 -> 273): lay a loop over the outermost surface across a
+height window, as the back bow does, but only downward: a window reaching up caught the stand collar and the loops
+stood off at its radius.
+- Evidence: `tools/import_kunoichi_made_top.py` (cut_laps), `tools/uv_kunoichi.py` (the not-a-disc report),
+  `tools/create_kunoichi_top_cords.py` (NAPE_WIN); `docs/validation.md`, Kunoichi 1.0.0.7
 - Status: open

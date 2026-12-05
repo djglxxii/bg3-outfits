@@ -29,3 +29,20 @@ Toolkit. The user runs Publish; the cycle, the pak audit and the profile raise a
 ## Facts from the first listing (2026-12-02)
 24 mods under the account, all visible. The outfit mods' newest versions match what `docs/validation.md` records.
 Per-mod tools need a `layers.json` entry first (see SKILL.md).
+
+## A new page finished by the API (tested 2026-12-04, Outfit Pack 6572657)
+- **What the Toolkit's Publish leaves:** a hidden page (`visible 0`, `status 0`) with the name and summary from
+  `meta.lsx` and the pak's `mod_publish_logo.png` as the logo; no description, no tags, no live file (`modfile` null),
+  and the file's changelog "Initial release.". Find it with `GET /me/mods` (token, no platform header), newest first.
+- **Description:** `PUT /games/6715/mods/{id}` with the HTML minus its comment; read back identical.
+- **Tags:** `POST /tags` with all eleven at once.
+- **File:** `PUT /games/6715/mods/{id}/files/{file id}` with `changelog` and `active=true` sets the release note and
+  makes it the live file, even with the virus scan still pending. It also moves the mod's `status` from 0 to 1
+  (accepted), the "live but private" state; `visible` stays 0 and the public API answers 403 "could not be found".
+  Tell the user before doing it on a page they want kept as a draft.
+- **Gallery:** `POST /media` with one file field `images` = a zip named `images.zip`; it took seven 1920x1080 PNGs
+  (15.7 MB) and mod.io kept the zip's order, renaming each to the lower-case first 30 characters. Number the names. To replace a gallery, `DELETE /media` with `images[]` = the stored filenames first (tested 2026-12-04).
+- **A web-editor save wipes API tags.** Minutes after the tags went on, they were gone and the description came back
+  re-indented (text unchanged): an edit form opened before the API writes and saved after. Tell the user to reload
+  the edit page before saving there, and re-read the tags after any web edit.
+- `publish_status.py` flags a hidden page's registry id as "not in the live list"; expected until it is public.

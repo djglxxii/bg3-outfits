@@ -45,6 +45,7 @@ def W(z_cm):
 CORD_R, CORD_CLEAR = .0022, .0010             # red cord radius; kept this clear of the cloth [mine; pack]
 CORD_OUT = CORD_R + CORD_CLEAR                # a cord's centre off the outermost surface (the top's outer face or skin)
 BOW_LOOP, BOW_DROOP = (.030, .012), -.45      # the nape bow's loops [picture: about +-3 cm, drooping]
+NAPE_WIN = (-.010, 0.0)                       # the height window the nape loops lie over, downward only: upward it reached the stand collar and the loops stood off at its radius [mine]
 TAIL_LOW = W(149.5)                           # the nape bow's tails end, the metal tips below [mine; picture]
 TIP_L, TIP_R = .011, .0028                    # the metal tips [mine; picture]
 BACK_END_Y = -.015                            # the back band's ends at the sides [pack]
@@ -245,7 +246,9 @@ for s in (1, -1):
         pts.append(onto(Vector((x, at(-math.pi / 2, z)[0].y, z)), CORD_OUT)[0])
     tails.append(hang(pts))
 BOW = kl.bow(knot, n_k, Vector((1, 0, 0)), CORD_R, loop=BOW_LOOP, rise=BOW_DROOP, lift=.0010, tails=tails,
-             tassel_scale=0, tag=4, sides=8, open_in_knot=True, place=lambda q, lf: onto(q, CORD_OUT + lf))
+             tassel_scale=0, tag=4, sides=8, open_in_knot=True, place=lambda q, lf: over_band(q, lf, NAPE_WIN))
+# (laid point by point with onto(), the drooping loops dipped into the strap's lower edge on the drape d top: 273
+# crossings with KN_Top against 98; over_band lays each over the outermost surface within NAPE_WIN of its height)
 for tl in tails:                                     # a metal tip on each tail: a capsule a little thicker than the cord
     d = (tl[-1] - tl[-3]).normalized()
     a0 = tl[-1] - d * .002

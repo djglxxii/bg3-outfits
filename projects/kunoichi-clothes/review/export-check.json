@@ -54,7 +54,7 @@
     {
       "status": "ok",
       "check": "texel density",
-      "detail": "1614 texels/m at 2048; target at least 1300"
+      "detail": "1737 texels/m at 2048; target at least 1300"
     },
     {
       "status": "ok",
@@ -79,7 +79,7 @@
     {
       "status": "warn",
       "check": "no self-intersecting faces",
-      "detail": "1907 faces cross other faces of the garment (dark crumples and flicker in game); by design: the 7358 crossing pairs of the model's joints"
+      "detail": "1811 faces cross other faces of the garment (dark crumples and flicker in game); by design: the 4314 crossing pairs of the model's joints"
     },
     {
       "status": "ok",
@@ -89,29 +89,29 @@
     {
       "status": "warn",
       "check": "faces point away from the body",
-      "detail": "20302 faces within 3 cm of the skin face into it; recalculate normals unless they are a deliberate inner rim or two-sided card"
+      "detail": "18472 faces within 3 cm of the skin face into it; recalculate normals unless they are a deliberate inner rim or two-sided card"
     }
   ],
   "metrics": {
-    "vertices": 50600,
-    "faces": 63033,
+    "vertices": 48765,
+    "faces": 59440,
     "bones": 82,
-    "uv_fill_percent": 43.6,
-    "uv_overlap_percent": 0.02,
+    "uv_fill_percent": 48.0,
+    "uv_overlap_percent": 0.01,
     "uv_folded_triangles": 0,
     "uv_triangles_wound_against_their_side": 0,
-    "texels_per_metre_at_2048": 1614,
-    "triangles": 98914,
+    "texels_per_metre_at_2048": 1737,
+    "triangles": 95180,
     "edge_length_p95_mm": 7.6,
     "edges_over_15mm_percent": 0.1,
-    "self_intersecting_faces": 1907,
+    "self_intersecting_faces": 1811,
     "body": "HUM_F_NKD_Body_A_Mesh",
     "rest_offset_mm": {
-      "p5": 2.4,
-      "median": 12.1,
-      "p95": 71.4
+      "p5": 2.6,
+      "median": 11.4,
+      "p95": 72.2
     },
-    "inward_facing_faces_near_body": 20302
+    "inward_facing_faces_near_body": 18472
   },
   "poses": {},
   "summary": {

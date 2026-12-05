@@ -7,7 +7,7 @@
   "wood": 0.8,
   "sole": 0.6,
   "inner": 0.5,
-  "badge": 2.214
+  "badge": 2.065
  },
  "pieces": {
   "KN_Skirt": {
@@ -118,57 +118,57 @@
   },
   "KN_Top": {
    "still_not_discs": 0,
-   "seam_edges": 162,
+   "seam_edges": 173,
    "islands": 4,
    "smart_faces": 0
   },
   "KN_TopBands": {
    "still_not_discs": 0,
-   "seam_edges": 405,
+   "seam_edges": 355,
    "uneven_islands": [
     {
-     "faces": 669,
+     "faces": 655,
      "group": "trim",
-     "min": 0.91,
-     "max": 1.61,
-     "area_share_off_0_8_to_1_25": 0.001,
+     "min": 0.81,
+     "max": 1.85,
+     "area_share_off_0_8_to_1_25": 0.003,
      "off_faces_centre_mm": [
-      73,
-      126,
-      1293
+      47,
+      86,
+      1276
      ]
     }
    ],
-   "islands": 10,
+   "islands": 8,
    "smart_faces": 0
   },
   "KN_TopCords": {
    "still_not_discs": 1,
-   "seam_edges": 2626,
-   "reunwrapped_angle_based": 2013,
-   "reunwrapped_smart": 2013,
+   "seam_edges": 2552,
+   "reunwrapped_angle_based": 1990,
+   "reunwrapped_smart": 1990,
    "uneven_islands": [
     {
      "faces": 96,
      "group": "trim",
      "min": 0.78,
-     "max": 1.62,
-     "area_share_off_0_8_to_1_25": 0.192,
+     "max": 1.63,
+     "area_share_off_0_8_to_1_25": 0.205,
      "off_faces_centre_mm": [
       9,
-      -63,
-      1235
+      -51,
+      1234
      ]
     },
     {
      "faces": 60,
      "group": "trim",
-     "min": 0.56,
-     "max": 1.8,
+     "min": 0.55,
+     "max": 1.77,
      "area_share_off_0_8_to_1_25": 0.672,
      "off_faces_centre_mm": [
       9,
-      -62,
+      -52,
       1210
      ]
     },
@@ -177,22 +177,22 @@
      "group": "trim",
      "min": 0.78,
      "max": 1.63,
-     "area_share_off_0_8_to_1_25": 0.189,
+     "area_share_off_0_8_to_1_25": 0.211,
      "off_faces_centre_mm": [
       -9,
-      -63,
-      1234
+      -51,
+      1235
      ]
     },
     {
      "faces": 60,
      "group": "trim",
-     "min": 0.56,
-     "max": 1.81,
-     "area_share_off_0_8_to_1_25": 0.672,
+     "min": 0.55,
+     "max": 1.77,
+     "area_share_off_0_8_to_1_25": 0.635,
      "off_faces_centre_mm": [
-      -9,
-      -62,
+      -10,
+      -52,
       1210
      ]
     },
@@ -233,22 +233,22 @@
      ]
     }
    ],
-   "islands": 647,
+   "islands": 602,
    "smart_faces": 291
   },
   "KN_TopBow": {
-   "still_not_discs": 0,
-   "seam_edges": 437,
-   "reunwrapped_angle_based": 579,
-   "reunwrapped_smart": 579,
-   "islands": 217,
-   "smart_faces": 0
+   "still_not_discs": 1,
+   "seam_edges": 276,
+   "reunwrapped_angle_based": 294,
+   "reunwrapped_smart": 294,
+   "islands": 103,
+   "smart_faces": 286
   }
  },
  "groups": {
   "main": {
-   "area_cm2": 3725.9,
-   "texels_per_m": 3629,
+   "area_cm2": 3746.7,
+   "texels_per_m": 3890,
    "face_density_p5": 0.98,
    "face_density_p95": 1.03
   },
@@ -259,20 +259,20 @@
    "face_density_p95": 1.01
   },
   "trim": {
-   "area_cm2": 2336.3,
-   "texels_per_m": 2903,
-   "face_density_p5": 0.98,
-   "face_density_p95": 1.02
+   "area_cm2": 1927.9,
+   "texels_per_m": 3111,
+   "face_density_p5": 0.96,
+   "face_density_p95": 1.03
   },
   "inner": {
-   "area_cm2": 940.2,
-   "texels_per_m": 1814,
-   "face_density_p5": 0.91,
-   "face_density_p95": 1.06
+   "area_cm2": 960.7,
+   "texels_per_m": 1945,
+   "face_density_p5": 0.92,
+   "face_density_p95": 1.05
   }
  },
- "fill_percent": 43.6,
- "left_overlap_cells": 264,
+ "fill_percent": 47.9,
+ "left_overlap_cells": 280,
  "zero_area_faces": 0,
  "flipped_faces_left": 0,
  "flipped_triangles_left": 0,
@@ -285,7 +285,67 @@
     "trim",
     [
      1,
-     -50,
+     -52,
+     1294
+    ]
+   ],
+   [
+    "KN_TopCords",
+    "trim",
+    [
+     1,
+     -52,
+     1293
+    ]
+   ]
+  ],
+  [
+   [
+    "KN_TopCords",
+    "trim",
+    [
+     2,
+     -51,
+     1296
+    ]
+   ],
+   [
+    "KN_TopCords",
+    "trim",
+    [
+     2,
+     -51,
+     1295
+    ]
+   ]
+  ],
+  [
+   [
+    "KN_TopCords",
+    "trim",
+    [
+     2,
+     -51,
+     1296
+    ]
+   ],
+   [
+    "KN_TopCords",
+    "trim",
+    [
+     2,
+     -51,
+     1296
+    ]
+   ]
+  ],
+  [
+   [
+    "KN_TopCords",
+    "trim",
+    [
+     2,
+     -51,
      1296
     ]
    ],
@@ -313,8 +373,28 @@
     "KN_TopCords",
     "trim",
     [
+     2,
+     -51,
+     1295
+    ]
+   ]
+  ],
+  [
+   [
+    "KN_TopCords",
+    "trim",
+    [
      1,
      -50,
+     1296
+    ]
+   ],
+   [
+    "KN_TopCords",
+    "trim",
+    [
+     2,
+     -51,
      1297
     ]
    ]
@@ -324,9 +404,29 @@
     "KN_TopCords",
     "trim",
     [
-     129,
-     56,
+     133,
+     65,
+     1364
+    ]
+   ],
+   [
+    "KN_TopCords",
+    "trim",
+    [
+     127,
+     62,
      1363
+    ]
+   ]
+  ],
+  [
+   [
+    "KN_TopCords",
+    "trim",
+    [
+     128,
+     59,
+     1365
     ]
    ],
    [
@@ -334,8 +434,8 @@
     "trim",
     [
      122,
-     54,
-     1362
+     56,
+     1363
     ]
    ]
   ],
@@ -344,9 +444,9 @@
     "KN_TopCords",
     "trim",
     [
-     1,
-     -50,
-     1297
+     2,
+     -52,
+     1294
     ]
    ],
    [
@@ -354,7 +454,67 @@
     "trim",
     [
      1,
+     -52,
+     1294
+    ]
+   ]
+  ],
+  [
+   [
+    "KN_TopCords",
+    "trim",
+    [
+     2,
+     -51,
+     1296
+    ]
+   ],
+   [
+    "KN_TopCords",
+    "trim",
+    [
+     3,
+     -51,
+     1296
+    ]
+   ]
+  ],
+  [
+   [
+    "KN_TopCords",
+    "trim",
+    [
+     2,
+     -51,
+     1296
+    ]
+   ],
+   [
+    "KN_TopCords",
+    "trim",
+    [
+     2,
+     -51,
+     1297
+    ]
+   ]
+  ],
+  [
+   [
+    "KN_TopCords",
+    "trim",
+    [
+     2,
      -50,
+     1296
+    ]
+   ],
+   [
+    "KN_TopCords",
+    "trim",
+    [
+     2,
+     -51,
      1297
     ]
    ]
@@ -373,7 +533,7 @@
     "KN_TopCords",
     "trim",
     [
-     34,
+     33,
      -61,
      1301
     ]
@@ -404,17 +564,17 @@
     "KN_TopCords",
     "trim",
     [
-     32,
-     -65,
-     1301
+     117,
+     55,
+     1302
     ]
    ],
    [
     "KN_TopCords",
     "trim",
     [
-     32,
-     -64,
+     119,
+     56,
      1301
     ]
    ]
@@ -426,7 +586,7 @@
     [
      117,
      55,
-     1298
+     1299
     ]
    ],
    [
@@ -446,16 +606,16 @@
     [
      117,
      55,
-     1298
+     1299
     ]
    ],
    [
     "KN_TopCords",
     "trim",
     [
-     120,
+     119,
      54,
-     1299
+     1300
     ]
    ]
   ],
@@ -473,9 +633,109 @@
     "KN_TopCords",
     "trim",
     [
+     119,
+     54,
+     1300
+    ]
+   ]
+  ],
+  [
+   [
+    "KN_TopCords",
+    "trim",
+    [
+     123,
+     61,
+     1295
+    ]
+   ],
+   [
+    "KN_TopCords",
+    "trim",
+    [
+     123,
+     62,
+     1295
+    ]
+   ]
+  ],
+  [
+   [
+    "KN_TopCords",
+    "trim",
+    [
+     123,
+     61,
+     1295
+    ]
+   ],
+   [
+    "KN_TopCords",
+    "trim",
+    [
+     123,
+     60,
+     1294
+    ]
+   ]
+  ],
+  [
+   [
+    "KN_TopCords",
+    "trim",
+    [
+     124,
+     62,
+     1297
+    ]
+   ],
+   [
+    "KN_TopCords",
+    "trim",
+    [
+     123,
+     62,
+     1295
+    ]
+   ]
+  ],
+  [
+   [
+    "KN_TopCords",
+    "trim",
+    [
+     124,
+     62,
+     1297
+    ]
+   ],
+   [
+    "KN_TopCords",
+    "trim",
+    [
+     123,
+     62,
+     1295
+    ]
+   ]
+  ],
+  [
+   [
+    "KN_TopCords",
+    "trim",
+    [
+     121,
+     57,
+     1294
+    ]
+   ],
+   [
+    "KN_TopCords",
+    "trim",
+    [
      120,
      54,
-     1299
+     1293
     ]
    ]
   ],
@@ -504,48 +764,8 @@
     "KN_TopCords",
     "trim",
     [
-     118,
-     51,
-     1290
-    ]
-   ],
-   [
-    "KN_TopCords",
-    "trim",
-    [
-     115,
-     51,
-     1289
-    ]
-   ]
-  ],
-  [
-   [
-    "KN_TopCords",
-    "trim",
-    [
-     117,
-     51,
-     1291
-    ]
-   ],
-   [
-    "KN_TopCords",
-    "trim",
-    [
-     115,
-     51,
-     1289
-    ]
-   ]
-  ],
-  [
-   [
-    "KN_TopCords",
-    "trim",
-    [
-     -129,
-     56,
+     -128,
+     55,
      1363
     ]
    ],
@@ -554,7 +774,7 @@
     "trim",
     [
      -122,
-     54,
+     53,
      1362
     ]
    ]
@@ -604,58 +824,18 @@
     "KN_TopCords",
     "trim",
     [
-     -33,
-     -64,
-     1302
+     -117,
+     55,
+     1300
     ]
    ],
    [
     "KN_TopCords",
     "trim",
     [
-     -32,
-     -65,
-     1301
-    ]
-   ]
-  ],
-  [
-   [
-    "KN_TopCords",
-    "trim",
-    [
-     -33,
-     -64,
-     1302
-    ]
-   ],
-   [
-    "KN_TopCords",
-    "trim",
-    [
-     -33,
-     -65,
-     1302
-    ]
-   ]
-  ],
-  [
-   [
-    "KN_TopCords",
-    "trim",
-    [
-     -32,
-     -65,
-     1301
-    ]
-   ],
-   [
-    "KN_TopCords",
-    "trim",
-    [
-     -32,
-     -65,
-     1301
+     -120,
+     54,
+     1299
     ]
    ]
   ],
@@ -666,14 +846,14 @@
     [
      -117,
      55,
-     1300
+     1299
     ]
    ],
    [
     "KN_TopCords",
     "trim",
     [
-     -119,
+     -120,
      54,
      1299
     ]
@@ -684,28 +864,8 @@
     "KN_TopCords",
     "trim",
     [
-     -116,
-     55,
-     1298
-    ]
-   ],
-   [
-    "KN_TopCords",
-    "trim",
-    [
-     -119,
-     54,
-     1299
-    ]
-   ]
-  ],
-  [
-   [
-    "KN_TopCords",
-    "trim",
-    [
-     55,
-     -76,
+     53,
+     -72,
      1283
     ]
    ],
@@ -713,169 +873,9 @@
     "KN_TopCords",
     "trim",
     [
-     59,
-     -80,
-     1283
-    ]
-   ]
-  ],
-  [
-   [
-    "KN_TopCords",
-    "trim",
-    [
-     55,
-     -76,
-     1283
-    ]
-   ],
-   [
-    "KN_TopCords",
-    "trim",
-    [
-     60,
-     -78,
-     1283
-    ]
-   ]
-  ],
-  [
-   [
-    "KN_TopCords",
-    "trim",
-    [
-     55,
-     -76,
-     1283
-    ]
-   ],
-   [
-    "KN_TopCords",
-    "trim",
-    [
-     60,
-     -79,
-     1283
-    ]
-   ]
-  ],
-  [
-   [
-    "KN_TopCords",
-    "trim",
-    [
-     55,
-     -76,
-     1283
-    ]
-   ],
-   [
-    "KN_TopCords",
-    "trim",
-    [
-     59,
-     -80,
-     1283
-    ]
-   ]
-  ],
-  [
-   [
-    "KN_TopCords",
-    "trim",
-    [
-     59,
-     -81,
+     56,
+     -77,
      1284
-    ]
-   ],
-   [
-    "KN_TopCords",
-    "trim",
-    [
-     58,
-     -80,
-     1284
-    ]
-   ]
-  ],
-  [
-   [
-    "KN_TopCords",
-    "trim",
-    [
-     59,
-     -80,
-     1283
-    ]
-   ],
-   [
-    "KN_TopCords",
-    "trim",
-    [
-     59,
-     -80,
-     1283
-    ]
-   ]
-  ],
-  [
-   [
-    "KN_TopCords",
-    "trim",
-    [
-     60,
-     -78,
-     1283
-    ]
-   ],
-   [
-    "KN_TopCords",
-    "trim",
-    [
-     60,
-     -79,
-     1283
-    ]
-   ]
-  ],
-  [
-   [
-    "KN_TopCords",
-    "trim",
-    [
-     -50,
-     -76,
-     1283
-    ]
-   ],
-   [
-    "KN_TopCords",
-    "trim",
-    [
-     -54,
-     -80,
-     1283
-    ]
-   ]
-  ],
-  [
-   [
-    "KN_TopCords",
-    "trim",
-    [
-     -50,
-     -76,
-     1283
-    ]
-   ],
-   [
-    "KN_TopCords",
-    "trim",
-    [
-     -55,
-     -79,
-     1283
     ]
    ]
   ]
@@ -956,74 +956,206 @@
   {
    "piece": "KN_TopBands",
    "group": "trim",
-   "faces": 669,
+   "faces": 655,
    "centre_mm": [
-    -19,
-    118,
+    1,
+    121,
     1282
    ],
-   "min": 0.91,
-   "max": 1.61
+   "min": 0.63,
+   "max": 1.85
   },
   {
    "piece": "KN_TopCords",
    "group": "trim",
-   "faces": 34,
+   "faces": 42,
+   "centre_mm": [
+    19,
+    -58,
+    1293
+   ],
+   "min": 0.08,
+   "max": 1.08
+  },
+  {
+   "piece": "KN_TopCords",
+   "group": "trim",
+   "faces": 36,
    "centre_mm": [
     118,
-    51,
-    1324
+    53,
+    1323
    ],
    "min": 0.97,
-   "max": 1.9
+   "max": 2.03
+  },
+  {
+   "piece": "KN_TopCords",
+   "group": "trim",
+   "faces": 5,
+   "centre_mm": [
+    133,
+    65,
+    1364
+   ],
+   "min": 0.87,
+   "max": 2.01
+  },
+  {
+   "piece": "KN_TopCords",
+   "group": "trim",
+   "faces": 30,
+   "centre_mm": [
+    13,
+    -57,
+    1295
+   ],
+   "min": 0.29,
+   "max": 1.06
+  },
+  {
+   "piece": "KN_TopCords",
+   "group": "trim",
+   "faces": 38,
+   "centre_mm": [
+    17,
+    -57,
+    1299
+   ],
+   "min": 0.43,
+   "max": 1.08
+  },
+  {
+   "piece": "KN_TopCords",
+   "group": "trim",
+   "faces": 7,
+   "centre_mm": [
+    33,
+    -61,
+    1301
+   ],
+   "min": 0.17,
+   "max": 1.02
   },
   {
    "piece": "KN_TopCords",
    "group": "trim",
    "faces": 2,
    "centre_mm": [
-    34,
-    -65,
-    1300
+    32,
+    -61,
+    1303
    ],
    "min": 0.5,
-   "max": 0.88
+   "max": 0.71
   },
   {
    "piece": "KN_TopCords",
    "group": "trim",
-   "faces": 4,
+   "faces": 16,
    "centre_mm": [
-    33,
-    -61,
-    1301
+    123,
+    60,
+    1295
    ],
-   "min": 0.54,
-   "max": 1.0
+   "min": 0.46,
+   "max": 1.19
   },
   {
    "piece": "KN_TopCords",
    "group": "trim",
-   "faces": 4,
+   "faces": 15,
+   "centre_mm": [
+    116,
+    48,
+    1284
+   ],
+   "min": 0.97,
+   "max": 1.82
+  },
+  {
+   "piece": "KN_TopCords",
+   "group": "trim",
+   "faces": 1,
    "centre_mm": [
     -33,
     -64,
     1300
    ],
-   "min": 0.46,
-   "max": 1.07
+   "min": 0.09,
+   "max": 0.09
   },
   {
    "piece": "KN_TopCords",
    "group": "trim",
-   "faces": 17,
+   "faces": 6,
    "centre_mm": [
-    -118,
-    47,
+    -33,
+    -61,
     1301
    ],
-   "min": 0.52,
-   "max": 1.04
+   "min": 0.19,
+   "max": 1.03
+  },
+  {
+   "piece": "KN_TopCords",
+   "group": "trim",
+   "faces": 6,
+   "centre_mm": [
+    -34,
+    -61,
+    1302
+   ],
+   "min": 0.49,
+   "max": 1.02
+  },
+  {
+   "piece": "KN_TopCords",
+   "group": "trim",
+   "faces": 2,
+   "centre_mm": [
+    -33,
+    -64,
+    1299
+   ],
+   "min": 0.25,
+   "max": 0.37
+  },
+  {
+   "piece": "KN_TopCords",
+   "group": "trim",
+   "faces": 2,
+   "centre_mm": [
+    -31,
+    -65,
+    1301
+   ],
+   "min": 0.5,
+   "max": 0.72
+  },
+  {
+   "piece": "KN_TopCords",
+   "group": "trim",
+   "faces": 8,
+   "centre_mm": [
+    -118,
+    49,
+    1300
+   ],
+   "min": 0.47,
+   "max": 1.01
+  },
+  {
+   "piece": "KN_TopCords",
+   "group": "trim",
+   "faces": 24,
+   "centre_mm": [
+    -122,
+    60,
+    1297
+   ],
+   "min": 0.92,
+   "max": 1.78
   },
   {
    "piece": "KN_TopCords",
@@ -1031,11 +1163,11 @@
    "faces": 96,
    "centre_mm": [
     9,
-    -62,
+    -52,
     1235
    ],
    "min": 0.78,
-   "max": 1.62
+   "max": 1.63
   },
   {
    "piece": "KN_TopCords",
@@ -1043,23 +1175,11 @@
    "faces": 60,
    "centre_mm": [
     9,
-    -62,
+    -52,
     1212
    ],
-   "min": 0.56,
-   "max": 1.8
-  },
-  {
-   "piece": "KN_TopCords",
-   "group": "trim",
-   "faces": 5,
-   "centre_mm": [
-    -4,
-    -55,
-    1281
-   ],
    "min": 0.55,
-   "max": 0.88
+   "max": 1.77
   },
   {
    "piece": "KN_TopCords",
@@ -1067,7 +1187,7 @@
    "faces": 96,
    "centre_mm": [
     -9,
-    -62,
+    -52,
     1235
    ],
    "min": 0.78,
@@ -1079,11 +1199,11 @@
    "faces": 60,
    "centre_mm": [
     -9,
-    -62,
+    -52,
     1212
    ],
-   "min": 0.56,
-   "max": 1.81
+   "min": 0.55,
+   "max": 1.77
   },
   {
    "piece": "KN_TopCords",
@@ -1100,6 +1220,30 @@
   {
    "piece": "KN_TopCords",
    "group": "trim",
+   "faces": 2,
+   "centre_mm": [
+    98,
+    -12,
+    1257
+   ],
+   "min": 0.46,
+   "max": 0.61
+  },
+  {
+   "piece": "KN_TopCords",
+   "group": "trim",
+   "faces": 5,
+   "centre_mm": [
+    100,
+    -7,
+    1254
+   ],
+   "min": 0.53,
+   "max": 1.15
+  },
+  {
+   "piece": "KN_TopCords",
+   "group": "trim",
    "faces": 59,
    "centre_mm": [
     129,
@@ -1107,7 +1251,7 @@
     1180
    ],
    "min": 0.53,
-   "max": 2.21
+   "max": 2.22
   },
   {
    "piece": "KN_TopCords",
@@ -1122,88 +1266,64 @@
    "max": 1.45
   },
   {
+   "piece": "KN_TopCords",
+   "group": "trim",
+   "faces": 1,
+   "centre_mm": [
+    -34,
+    -65,
+    1299
+   ],
+   "min": 0.22,
+   "max": 0.22
+  },
+  {
    "piece": "KN_TopBow",
    "group": "trim",
    "faces": 2,
    "centre_mm": [
-    1,
+    24,
+    -85,
+    1560
+   ],
+   "min": 0.76,
+   "max": 3.31
+  },
+  {
+   "piece": "KN_TopBow",
+   "group": "trim",
+   "faces": 4,
+   "centre_mm": [
+    23,
     -84,
-    1569
+    1559
    ],
-   "min": 1.83,
-   "max": 2.27
+   "min": 0.23,
+   "max": 0.82
   },
   {
    "piece": "KN_TopBow",
    "group": "trim",
-   "faces": 3,
+   "faces": 1,
    "centre_mm": [
-    2,
+    -26,
     -83,
-    1568
+    1560
    ],
-   "min": 0.48,
-   "max": 1.01
+   "min": 0.4,
+   "max": 0.4
   },
   {
    "piece": "KN_TopBow",
    "group": "trim",
-   "faces": 28,
+   "faces": 1,
    "centre_mm": [
-    14,
-    -78,
-    1572
-   ],
-   "min": 0.93,
-   "max": 1.71
-  },
-  {
-   "piece": "KN_TopBow",
-   "group": "trim",
-   "faces": 3,
-   "centre_mm": [
-    2,
-    -82,
-    1571
-   ],
-   "min": 0.89,
-   "max": 1.99
-  },
-  {
-   "piece": "KN_TopBow",
-   "group": "trim",
-   "faces": 2,
-   "centre_mm": [
-    1,
-    -84,
-    1569
-   ],
-   "min": 1.83,
-   "max": 2.27
-  },
-  {
-   "piece": "KN_TopBow",
-   "group": "trim",
-   "faces": 2,
-   "centre_mm": [
-    0,
+    -25,
     -83,
-    1570
+    1560
    ],
-   "min": 0.31,
-   "max": 0.31
-  },
-  {
-   "piece": "KN_TopBow",
-   "group": "trim",
-   "faces": 2,
-   "centre_mm": [
-    -2,
-    -73,
-    1575
-   ],
-   "min": 0.51,
-   "max": 0.64
+   "min": 0.47,
+   "max": 0.47
   }
  ],
  "badge": {
@@ -1288,19 +1408,19 @@
    10629,
    10675
   ],
-  "scale": 2.21401,
-  "cloth_texels_per_mm": 3.613,
+  "scale": 2.06543,
+  "cloth_texels_per_mm": 3.873,
   "from_centre_px": [
-   262.097,
-   2215.437
+   2571.007,
+   3008.885
   ],
   "to_centre_px": [
-   3124.222,
-   298.496
+   1770.5,
+   3112.225
   ],
   "size_px": [
-   288.4,
-   541.0
+   541.0,
+   288.4
   ],
   "x": [
    -0.0955,
