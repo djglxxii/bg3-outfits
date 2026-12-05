@@ -1,0 +1,125 @@
+# Garment review
+
+The one place the garment-review rules are written. `AGENTS.md` carries the questions, the skill and the memory
+notes point here; change the rules here and nowhere else.
+
+**When:** after every change to a garment's mesh, and before showing a render, a clay sheet or a build. It applies to
+every outfit, at every stage, and to changes another tool or session made. A render that looks right, a clean
+crossing count or a passing gate is not this review.
+
+**Where it is written:** `projects/<item>/review/audit.md`, one per item that has its own mesh. `python outfit.py
+audit <item> --new` writes the blank form, `--stamp` records the meshes it covers. `outfit.py build` warns and
+`outfit.py deploy` refuses when the file is missing, unfinished or older than the mesh (see "The record", below).
+
+A question without a real answer is a fault. Fix it before showing anything; don't show it with a caveat.
+
+## 1. Design: could it exist?
+
+Look at the garment as a garment maker would, off the body and on it.
+
+- **Could this be cut and sewn from real cloth, leather or cord?** Name what each piece is made of and how it was
+  made (cut flat and sewn, knitted, moulded, braided).
+- **Would a garment designer do it this way?** Each piece has a reason to be there: it covers, holds, closes,
+  supports or decorates. A piece with no job, a seam where no maker would put one, a strap that carries nothing, a
+  shape that only exists to hide a fault: say so and fix the design.
+- **Does it read as the garment it is meant to be?** Name the garment in plain words (a wrap skirt, a halter top)
+  and check that someone seeing only the render would say the same. The first Kunoichi skirt passed its checks and
+  read as a jester's costume.
+- **How does she put it on and take it off?** Where the opening is, what fastens it, and that her head, arms and
+  hips pass through.
+- **What happens when she moves?** Whatever is only resting, lapped or tucked stays put for a reason you can name.
+
+## 2. Fit: does it sit on the body the way this garment would?
+
+- **Say for each piece whether it hangs or is skin tight.** Stage 1 decides this; the review checks the mesh agrees.
+- **A piece that hangs** is held by what it rests on (shoulders, bust, hips) and falls from there. Say where it
+  leaves the body and what it bridges. Across a hollow (the small of the back above the seat, between the breasts,
+  under the bust, between the thighs) hanging cloth, and anything pulled round the body (a drawstring, a waistband,
+  a belt, a strap), lies on the tape-measure line: the body section's convex hull, not the skin. Measure it:
+  `mdsew.hull_depth` gives each point's depth inside the hull at its height. More than 5 mm [mine] inside is a
+  fault, unless the row names what holds it in (a seam, a dart, a tie). Build the support on the hull too: a channel
+  or waistband set a fixed distance off the skin traces the hollow.
+- **A piece that is skin tight** shows the form under it. Measure what the cloth does over the body part beneath,
+  at its design offset: a check that finds no hollow can still pass cloth that bridges a form it should follow.
+- **Ease and proportion suit the garment.** The amount of room, the length and where the edges fall are what this
+  kind of garment has on a person of this build, not whatever the construction happened to give.
+- **Ribbons, ties, tails and scarf ends hang** from what holds them and lie only on what they reach.
+- **A piece keeps its own smooth shape.** It does not copy the body's facets or the skin's dips.
+
+## 3. Construction: one row per piece
+
+Every panel, band, hem, strap, cord, bow and piece of hardware gets a row. Read each row off the built mesh, not off
+the plan: which pieces share vertices (welded = sewn), which layer is outermost where two overlap, where each cord's
+ends really are.
+
+| Piece | Hangs or tight | Held by (seam, stitch, knot, eyelet, fastener) | Over / under at each overlap, and what holds the two there | Thickness (layers, mm) | Edge finish (turned, bound, rolled) | Ends at (cords, straps, tails) |
+| --- | --- | --- | --- | --- | --- | --- |
+
+- **Held by.** Something real holds every piece. "It sits there" is not an answer.
+- **Overlaps.** Wherever two pieces overlap, name what fastens them at the overlap itself (a seam, stitching, a lace
+  through both layers, a hook, a button, a tie), or the top layer is held at both ends. Layer order alone is not an
+  answer; a seam elsewhere on the piece is not either.
+- **Thickness.** Every cloth piece has an outer face, an inner face and a closed edge. Give the measured thickness
+  and the share of the piece with a back layer. A single zero-thickness sheet is a fault.
+- **Edge finish.** Every edge is turned, bound, rolled or piped, and closed. A strap that meets a garment grows out
+  of that garment's edge piping; it is not laid on the cloth or hidden by a clasp.
+- **Ends.** Every cord, lace, strap and tail ends somewhere: a knot, an eyelet, a bow, a tassel, a buckle.
+
+Then one line for the garment: **how it opens and closes.**
+
+## 4. Fresh eyes
+
+Before the garment is shown to the user, someone who did not build it looks at it. Start the `garment-reviewer`
+agent (`.claude/agents/garment-reviewer.md`; in a session that started before the file existed, a general-purpose
+agent given that file as its brief). Give it:
+
+- review renders of the current build only, each labelled with its build: clay, front, back, both sides, one view
+  with a colour per piece (so it can see what is a separate piece), a close-up of every overlap, closure and cord
+  end, and the garment alone off the body where one exists. No older builds and no before/after sheets: in the
+  first trial, mixed builds left the reviewer unable to say which cord ends were current;
+- which pieces to review, when the pictures show others too;
+- the source reference picture and one line saying what the garment is meant to be.
+
+Do not give it the audit table, the plan, this file or your opinion of the result: its brief holds the questions,
+and this file's evidence list would tell it where the builder has gone wrong before. It answers from the pictures
+alone and lists what it could not judge. A "could not judge" means a missing view: render it and ask again. Copy its
+faults into the audit under "Independent review", with what was done about each. A fault you disagree with goes to
+the user as a question; it is not dropped.
+
+The reviewer judges pictures. It does not replace the measurements above or the look in game.
+
+## The record
+
+`review/audit.md` has five headings, in this order: `## Design`, `## Fit`, `## Construction`, `## Opening`,
+`## Independent review`. `outfit.py audit <item>` reports what is missing; `--stamp` writes the SHA-256 of each
+file in `art/mesh/` into the file once every heading has an answer. A changed mesh no longer matches its stamp, so
+the audit is due again: update the rows the change touched, have the changed places looked at again, stamp.
+
+- `outfit.py build` prints a warning for each item whose audit is missing, unfinished or out of date.
+- `outfit.py deploy` refuses. `--skip-audit` is for the user's word only (an old outfit redeployed unchanged, a
+  maps-only test item); say in the report that it was used and why.
+- Items with no mesh of their own (a bag, an item that wears its parent's visuals) and collections need none.
+- Outfits finished before 2026-12-05 have no audit file. Write one the next time their mesh changes.
+
+## Evidence
+
+Each rule was asked for by the user after a fault. The detail is in `docs/developer-handbook.md` and
+`docs/validation.md`.
+
+- 2026-12-04, Kunoichi 1.0.0.8: "you absolutely need to audit what you've changed to confirm that it structurally
+  makes sense. What you had created previously could not exist in reality." A binding welded into the hem band it
+  should lap over, a lace that stopped short of its cord, a collar with no opening.
+- 2026-12-04, Kunoichi 1.0.0.10, a wrap band's free end lapped over the hem: "what is holding these together here?
+  Velcro?", then "If a garment has overlapping pieces, always consider what is holding them in place." The audit
+  had passed it on layer order alone.
+- 2026-12-05, the Kunoichi skirt's back: "Why would the rear panel follow the buttocks crease exactly?", then "make
+  that as a rule or audit check to make sure loose clothing falls off the body naturally and doesn't follow body
+  contours exactly." Its channel, built 4 mm off the skin, was 17.6 mm inside the hull.
+- 2026-12-04: "a common problem with your work is that you don't give things thickness. they are almost always
+  paper-thin."
+- 2026-11-29, the Mosh Pit top: "remember clothing doesn't stick to the skin."
+- 2026-11-27, the Sock Hop scarf: "the ribbons should hang naturally down."
+- 2026-12-01, the Harlequin garters, grown from the piping: "absolutely the way to do straps in the future."
+- 2026-12-05, the user asked that these questions not be forgotten in session work: "does this garment make sense
+  in the real-world. Could it actually exist, would a garment designer actually do this?", "Does the garment fit
+  the body naturally for how it's designed?"

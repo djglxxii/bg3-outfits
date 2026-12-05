@@ -1008,6 +1008,27 @@ class OutfitTests(unittest.TestCase):
         self.assertIn('new treasuretable "TT_Everything_CampwearBag"', treasure)
         self.assertNotIn(data["uuid"], objects + treasure)
 
+    def test_garment_review_is_due_until_filled_in_and_stamped_and_again_when_the_mesh_changes(self):
+        from bg3outfits import audit
+        project = self.root / "reviewed"
+        (project / "art/mesh").mkdir(parents=True)
+        self.assertEqual(audit.problems(project), [])               # no mesh of its own: nothing to review
+        mesh = project / "art/mesh/HUM_F.glb"
+        mesh.write_bytes(b"one")
+        self.assertIn("no garment review", audit.problems(project)[0])
+        path = audit.new(project, "Reviewed")
+        with self.assertRaisesRegex(ValueError, "not finished"):
+            audit.stamp(project)
+        path.write_text(path.read_text(encoding="utf-8").replace("TODO", "answered"), encoding="utf-8")
+        self.assertEqual(audit.problems(project), ["HUM_F.glb is not stamped"])
+        audit.stamp(project)
+        self.assertEqual(audit.problems(project), [])
+        audit.stamp(project)                                        # stamping twice keeps one stamp
+        self.assertEqual(path.read_text(encoding="utf-8").count("audited-meshes"), 1)
+        mesh.write_bytes(b"two")
+        self.assertEqual(audit.problems(project), ["HUM_F.glb changed since the review was stamped"])
+        self.assertIn("reviewed: ", audit.report(project)[0])
+
     def test_retiring_companion_preserves_unrelated_profile_entries(self):
         profile = ET.fromstring('<save><node id="Mods"><children><node id="ModuleShortDesc">'
             '<attribute id="UUID" value="retired"/></node><node id="ModuleShortDesc">'

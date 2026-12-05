@@ -3,6 +3,7 @@ from __future__ import annotations
 import hashlib
 import json
 import shutil
+import sys
 import tempfile
 from pathlib import Path
 
@@ -78,6 +79,9 @@ def build(project: Path, *, source_only=False, settings: dict | None = None) -> 
     if is_bundle(project):
         from .bundle import build_bundle
         return build_bundle(project, source_only=source_only, settings=settings)
+    from .audit import report
+    for line in report(project):
+        print(f"Warning: garment review: {line}", file=sys.stderr)
     m = load(project)
     settings = settings or config()
     dep = installed_dependency(settings)

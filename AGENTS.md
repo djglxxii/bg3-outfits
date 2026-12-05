@@ -4,10 +4,28 @@ This is a native Windows BG3 outfit workshop. Read README.md and
 docs/windows-workflow.md before changing the build or art pipeline. The older
 setting-up-a-repo.md describes Linux; its Wine/Proton advice does not apply here.
 
-Before showing any change to a garment, audit its construction as a real object: what holds each
-piece, which layer is on top at each overlap and what holds the two together there, where loose cloth leaves the body
-(it bridges hollows on the tape-measure line, never following the skin into them), how each edge is finished, where each cord ends, and how
-the garment opens. The table and its rules are at the top of `.claude/skills/bg3-outfit-blender/SKILL.md`.
+## Garment review: before showing any change to a garment
+
+After every change to a garment's mesh, and before showing a render, a clay sheet or a build, answer these from the
+built mesh. A good render or a passing gate is not this check. A question without a real answer is a fault: fix it
+first. The rules, the table and the record are in `docs/garment-review.md`; read it before the first garment change
+of a session and again after a context summary.
+
+1. **Could it exist?** Could it be cut and sewn from real material, and would a garment designer do it this way?
+   Does every piece have a job? Does it read as the garment it is meant to be? How does she put it on?
+2. **Does it fit as this garment would?** Which pieces hang and which are skin tight. Hanging cloth falls from what
+   holds it and bridges hollows on the tape-measure line, never following the skin into them; a skin-tight piece
+   shows the form under it. Ribbons and ties hang.
+3. **Is each piece constructed?** One row per piece: what holds it, which layer is on top at each overlap and what
+   holds the two together there, its thickness (never a paper-thin sheet), how each edge is finished, where each
+   cord ends. Then how the garment opens.
+4. **Fresh eyes.** Have the `garment-reviewer` agent look at the renders without your table or your opinion, and
+   record what it found.
+
+Write it in `projects/<item>/review/audit.md` (`python outfit.py audit <item> --new`, then `--stamp`). `outfit.py
+build` warns and `deploy` refuses while it is missing or older than the mesh; `--skip-audit` only on the user's word.
+
+## Repository rules
 
 - Use `python`, PowerShell, pathlib and subprocess argument lists. Quote paths
   with spaces. No shell is needed to invoke Divine from Python.

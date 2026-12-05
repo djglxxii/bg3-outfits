@@ -1,5 +1,5 @@
 {
- "KN_Skirt": "KN_Skirt: 7676 verts, influences {1: 1133, 2: 5193, 3: 1350}, Root_M 0.76, Hip_L 0.11, Hip_R 0.11, Spine1_M 0.02, Spine2_M 0.00",
+ "KN_Skirt": "KN_Skirt: 7676 verts, influences {2: 3821, 3: 3073, 4: 782}, Root_M 0.55, Hip_L_Twist_01 0.11, Hip_R_Twist_01 0.11, Hip_L 0.11, Hip_R 0.10, Spine1_M 0.02, Hip_L_Twist_02 0.00, Hip_R_Twist_02 0.00, Spine2_M 0.00",
  "KN_SkirtPiping": "KN_SkirtPiping: 6272 verts, influences {2: 2292, 3: 2552, 4: 1428}, Hip_L_Twist_01 0.32, Hip_R_Twist_01 0.32, Hip_L_Twist_02 0.13, Hip_R_Twist_02 0.13, Root_M 0.06, Hip_R 0.02, Hip_L 0.02, Spine1_M 0.00",
  "KN_SkirtTassels": "KN_SkirtTassels: 972 verts, influences {3: 486, 4: 486}, Hip_L_Twist_02 0.27, Hip_R_Twist_02 0.27, Hip_R 0.15, Hip_L 0.15, Hip_R_Twist_01 0.08, Hip_L_Twist_01 0.08",
  "KN_Belt": "KN_Belt: 5822 verts, influences {2: 1330, 3: 3015, 4: 1477}, Root_M 0.61, Spine1_M 0.16, Hip_L_Twist_01 0.11, Hip_R_Twist_01 0.11, Hip_L_Twist_02 0.00, Hip_R_Twist_02 0.00",
@@ -30,5 +30,5 @@
   "free": 3623,
   "particles": 3463
  },
- "KN_Sash": "KN_Sash: 2490 verts, influences {2: 1983, 3: 507}, Root_M 0.63, Spine1_M 0.19, Hip_L_Twist_01 0.18, Hip_L_Twist_02 0.00, Hip_R_Twist_01 0.00"
+ "KN_Sash": "KN_Sash: 2490 verts, influences {2: 184, 3: 2306}, Root_M 0.60, Hip_L_Twist_01 0.19, Spine1_M 0.19, Hip_R_Twist_01 0.02, Hip_L_Twist_02 0.00"
 }

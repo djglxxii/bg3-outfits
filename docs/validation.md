@@ -3585,6 +3585,57 @@ In game (1.0.0.12), 2026-12-05, the user: "okay the top looks pretty good now an
 Body Type 1. The skirt is to be redesigned: "in game, it looks like a jester's costume"; new reference
 `projects/kunoichi/reference/source/source-skirt-2.jpg`.
 
+### 1.0.0.13: the skirt remade as two cloth panels on drawstring channels (installed 2026-12-05, not seen in game yet)
+
+Example: the Eternal Queen dress (a front panel between the legs, a back half-skirt). The user's picks: a back
+half-skirt, the front panel to the stocking tops, straight hems; drape F ("go ahead with F and bring it into the game").
+- **Drape** (`tools/kunoichi_md_skirt.py`, Marvelous Designer, particle distance 12 for the game mesh): a front panel
+  and a back half-skirt, each sewn to its own 30 mm channel on the tape line round the hips. The half-skirt isn't
+  gathered and has flare 1.35, so it falls from the seat instead of following the cleft (6.0 mm over 4 points inside the
+  hull; handbook, "A half-skirt off the seat"). Clay: `projects/kunoichi/review/skirt-md-f.png`.
+- **Into the game** (`tools/import_kunoichi_md_skirt.py`): thickness 1.5 mm on the panels, 6 mm on the channels, 3 mm
+  white binding on the seams and open edges; the sash cord runs through both channels and across the open hips, tied
+  in a bow at her left hip (27 degrees forward of the side, pack z 109.2) with knotted ends. The old skirt, piping,
+  tassels and belt are kept hidden as `v1_KN_*`. Textured: `projects/kunoichi/review/skirt-1013-textured.png`.
+- **Construction audit:**
+
+  | Piece | Held by | Over/under, and what holds the overlap | Edge finish | Ends at |
+  | --- | --- | --- | --- | --- |
+  | Front channel | the sash cord through it, on the tape line | over the brief; the panel's top sewn to its lower edge | folded, closed ends (6 mm) | the open hips, both sides |
+  | Front panel | sewn to the front channel | over the brief, under nothing | bound, white 3 mm | the stocking tops, straight hem |
+  | Back channel | the sash cord through it | over the brief's back; the half-skirt sewn under it | folded, closed ends | the open hips, both sides |
+  | Back half-skirt | sewn to the back channel | over the brief and seat | bound, white 3 mm | straight hem |
+  | Sash | itself, tied; runs in the channels | in the channels; over the brief at the open hips | cord, knotted ends | the bow at her left hip |
+  | Fan and hip cord | the hip cord, above the channel's top | over the back channel and the half-skirt's top | — | the cord's own knot |
+
+  It opens by untying the bow: the channels slide on the cord.
+- **Cloth** (`tools/export_kunoichi.py`): the skirt is one cloth mesh, drawn (red 0/1) with a graded proxy (its inner
+  face), Mulhorandi's drive (spring 25, stiffness frequency 200) with the area's wind, the Sock Hop dress's arm and hand
+  colliders. Held above z 0.97: at 1.045 the rows within two rings of the free cloth stood 33-48 mm inside the body's
+  colliders; at 0.97 23.3 mm at most. Graded to free over 12 cm in front and 25 behind; drawn 3,623 of 7,676 vertices free.
+- **Weights:** the held part on the skin's own weights, the thighs' share kept, down to 0.97, then Mulhorandi's hang.
+  Posed in the game's loops with only the held faces [measured, scratchpad `pv-base.json`/`pv-a.json`]: with the
+  thighs' share on the pelvis and the hang from 0.98 (Mulhorandi's), the seat came through the held part in idle (200
+  pairs) and the run (341); kept and hung from 0.97, 88 and 47; the sneak walk 441 -> 255, sit 589 -> 395; the sprint's
+  thigh into the front panel 280 -> 368. All 11 loops, most pairs before -> after (scratchpad `poses-pinned.json`,
+  `poses-final.json`): idle 200 -> 88, walk 314 -> 86, run 341 -> 47, sneak walk 441 -> 255, landing 509 -> 287, sit
+  589 -> 395; worse where the knee lifts into the front panel: sprint 280 -> 368, pick-up 299 -> 436, inspect 514 -> 617,
+  jump 405 -> 419. The channels now carry some thigh weight, so the fan's hip cord meets them in the walk and run (51 and
+  68 pairs, 0 before) and the sash rises a little (inspect 547 -> 656); a channel kept on the pelvis is the next thing to
+  try if either shows in game. The bow on the skin's weights instead of the channel's made the sash worse in
+  every loop, so it stays on the channel's.
+- **Open risks:** the sash bow sits at the front of her left hip, and the thigh comes through it as the hip flexes (run
+  168 pairs, sprint 403, about 25-29 mm; the check's depth stops at 30). The fan hangs over the half-skirt's graded and
+  free cloth from z 0.97 to 1.06; it crossed nothing at rest after its refit, but the swinging skirt may cut into it.
+- **Fan refit:** the new skirt crossed the fan and its hip cord at rest (523 and 114 pairs); the cord now rides 1.5 mm
+  over the channel's top (pack 110.9 cm) and the fan leans 11.3 degrees, top in: 0 at rest.
+- **Triangles:** a cloth item gets no distance versions, so the clothes item draws 67,452 triangles at every distance
+  (Body 52,108, Skirt 15,344; the proxy isn't drawn). 1.0.0.12 had distance versions.
+- **Checks:** export gates pass (the joined clothes mesh counts 52 fewer self-crossings than the pieces summed, as in
+  1.0.0.12: pairs touching at the top's seams); UV clothes fill 43.4%, no zero-area faces (a sash tail first unwrapped
+  to a point: cut into 4 cm cells). Installed 2026-12-05: pak SHA-256 b63fa05e07d6f2cf..., profile 1.0.0.13, 21 other
+  entries kept. The public description still names the old wrap skirt. Not committed.
+
 ## djgLXXII's Outfit Pack on mod.io, 1.0.0.26, published hidden 2026-12-04
 
 - **Publish:** by the user from the Toolkit, kept hidden (the user: "I have kept it as a draft"). mod.io ID 6572657,

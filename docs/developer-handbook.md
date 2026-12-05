@@ -8619,7 +8619,7 @@ lace ending in the air, and gave the collar no opening. Proposed gate [mine]: wi
 each piece: held by (seam, knot, fastener), over or under what, edge finish, how the garment opens; a row with no
 real answer is fixed before anything is shown.
 - Evidence: `docs/validation.md`, Kunoichi 1.0.0.8 and 1.0.0.9; memory `structural-audit`
-- Status: folded into the skill's SKILL.md ("First, every time: the construction audit", at the top) and AGENTS.md (2026-12-04)
+- Status: folded into the skill's SKILL.md ("First, every time: the construction audit", at the top) and AGENTS.md (2026-12-04); moved to docs/garment-review.md §3 (2026-12-05)
 
 ### 2026-12-04 · Modelling · Every cord end goes somewhere: an eyelet, a knot, a bead (Kunoichi top, 1.0.0.10 clay)
 The construction audit of the 1.0.0.9 top found every cord end unfinished: laces stopped on the cloth as pegs with cut
@@ -8700,7 +8700,7 @@ the channel runs straight across (drape d). The user then asked for it as an aud
 audit (SKILL.md, AGENTS.md), and `mdsew.hull_depth` reports each drape's depth inside the hull (drape c: channel 17.6
 mm, half-skirt 24.7; drape d: 0 and 10.4, the 10.4 a gather fold at the centre just under the channel).
 - Evidence: `tools/kunoichi_md_skirt.py` (hull_r), `.claude/skills/bg3-outfit-blender/scripts/mdsew.py` (hull_depth)
-- Status: folded into the outfit skill's SKILL.md ("First, every time") and references/marvelous-designer.md §6, and AGENTS.md (2026-12-05)
+- Status: folded into the outfit skill's SKILL.md ("First, every time") and references/marvelous-designer.md §6, and AGENTS.md (2026-12-05); the rule moved to docs/garment-review.md §2 (2026-12-05)
 
 ### 2026-12-05 · Marvelous Designer · A half-skirt off the seat: flare it, don't gather it, and give it a deep channel (Kunoichi skirt)
 After the channel went onto the hull, the half-skirt still dipped inside the tape line just under the channel at the
@@ -8730,3 +8730,61 @@ should match the player's body textures.
   prefer, and on Nexus only.
 - Evidence: the Nexus descriptions of 6368, 18915 and 6920, read 2026-12-05
 - Status: open
+
+### 2026-12-05 · Cloth · Set a skirt's hold height by how deep its held edge sits in the colliders (Kunoichi skirt)
+Held to z 1.045 (2 cm under the channels' seam), the rows within two rings of the free cloth stood 33-48 mm inside the
+body's colliders at z 1.00-1.06: a shelf in the making (references/cloth.md §3). Lowered to 0.97 (Mulhorandi's hold, passed
+in game with up to 53 mm), the deepest is 23.3 mm. Measure the depth of the last held rows before choosing the height.
+- Evidence: `tools/skin_kunoichi.py` HOLD comment; `docs/validation.md`, Kunoichi "1.0.0.13"
+- Status: open
+
+### 2026-12-05 · Skinning · A cloth skirt's held part keeps the thighs' share where the seat moves under it (Kunoichi skirt)
+Mulhorandi's hang moves the thighs' share of the skin's weights to the pelvis down to the hang's top. On a half-skirt
+held over the seat, the seat came through the held part already in idle (200 pairs, her right side behind, z 0.99) and
+in the run (341). Keeping the thighs' share and starting the hang at the hold (0.90-0.97) gave 88 and 47; the sprint,
+where the thigh lifts into the front panel, went 280 -> 368. Pop Princess found the same (held part on the body's own
+weights). Counted with only the held faces in the game's loops (`pinned_only.py` with `check_kunoichi_poses.py`): the
+free cloth is the solver's, so count what skinning alone moves.
+- Evidence: `docs/validation.md`, Kunoichi "1.0.0.13" (Weights); `tools/skin_kunoichi.py` options skirt-thighs, hang-top
+- Status: open
+
+### 2026-12-05 · Skinning · A bow over the hip crease: the skin's weights under it made it worse (Kunoichi sash)
+The sash bow at the front of her left hip is on the channel's weights, and the thigh comes through it as the hip flexes
+(run 168 pairs, sprint 403). On the skin's weights at the knot (rigid) it was worse in every loop (run 314, sprint 618):
+one point's skin doesn't follow the crease round it. Untested: the knot further back toward the side seam.
+- Evidence: `tools/skin_kunoichi.py` option bow-on; `docs/validation.md`, Kunoichi "1.0.0.13"
+- Status: open
+
+### 2026-12-05 · UV · A thin cord unwraps to a point; cut it into short cells first (Kunoichi sash)
+One sash tail came out of the unwrap as 600 zero-area faces. Cut into 4 cm cells (`CORD_CELL`, as the other cords) it
+unwrapped cleanly.
+- Evidence: `tools/uv_kunoichi.py` STRIPS, KN_Sash
+- Status: open
+
+### 2026-12-05 · Export · The joined mesh counts fewer self-crossings than its pieces summed (Kunoichi)
+The clothes' export gate counted 5,376 self-crossings on the joined Body against 5,428 summed per piece: 52 pairs
+touch at the top's seams and join into one. Same 52 in 1.0.0.12. Set the gate from the joined count.
+- Evidence: `tools/export_kunoichi.py` JOINTS_BODY
+- Status: open
+
+### 2026-12-05 · Accessories · A hip accessory reads the garment under it: refit it when that garment changes (Kunoichi fan)
+The new skirt's channels stand higher and further out than the old skirt's band, and the fan and its hip cord crossed
+it at rest (523 and 114 pairs). The cord now rides on the channel's top (+1.5 mm) and the fan leans to it. List what
+reads a piece before rebuilding it (SKILL.md, "Finished items that read this one").
+- Evidence: `tools/create_kunoichi_accessories.py` docstring; `docs/validation.md`, Kunoichi "1.0.0.13"
+- Status: open
+
+### 2026-12-05 · Working with the user · The garment review lives in one file, and the build checks for it
+The user asked for an audit of the instructions so the garment rules "don't get forgotten about" in session work:
+"does this garment make sense in the real-world. Could it actually exist, would a garment designer actually do
+this?", "Does the garment fit the body naturally for how it's designed?" Found: the construction audit had three
+copies that had drifted (AGENTS.md, SKILL.md, a memory note); the design question, the fit of skin-tight pieces and
+thickness were not in it; nothing checked that it was done; and SKILL.md (80 KB) is summarised away in a long session
+while AGENTS.md is not. Now: the rules are in `docs/garment-review.md` only (design, fit, construction rows with a
+thickness column, fresh eyes), the four questions are in AGENTS.md, the record is `projects/<item>/review/audit.md`
+(`outfit.py audit <item> --new | --stamp`, stamped with the meshes' hashes), `build` warns and `deploy` refuses while
+it is missing or older than the mesh, and a `garment-reviewer` agent judges the renders without seeing the table.
+Not done, offered: the measurable rows in `check_garment.py` (hull depth for any hanging piece, back-layer share,
+open edges, cord ends), slimming SKILL.md, a hook that re-injects the file after a summary.
+- Evidence: `docs/garment-review.md`; `bg3outfits/audit.py`; `tests/test_outfits.py`, test_garment_review_is_due...; `.claude/agents/garment-reviewer.md`
+- Status: folded into docs/garment-review.md, AGENTS.md and the outfit skill's SKILL.md ("First, every time: the garment review") (2026-12-05)

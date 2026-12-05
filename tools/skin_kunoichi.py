@@ -8,8 +8,8 @@ Method: references/skinning.md of the bg3-outfit-blender skill. Each piece by wh
 
 Top and Skirt (KN_Clothes)
 - KN_Skirt (since 2026-12-05, tools/import_kunoichi_md_skirt.py): the channels and the two panels sewn to them, one
-  cloth mesh in game with KN_Skirt_Proxy, its inner face. The skin's weights round each point (20 mm, thighs given to
-  the pelvis) down to the panels' tops, then the hang: SKIRT_LEGS of each thigh by z .80 [example: Mulhorandi's hang].
+  cloth mesh in game with KN_Skirt_Proxy, its inner face. The skin's weights round each point (20 mm, the thighs'
+  share kept) down to the held part's foot (HANG_TOP .90-.97), then the hang: SKIRT_LEGS of each thigh by z .80 [example: Mulhorandi's hang].
   KN_ClothFree: 0 on the channels and above HOLD; the proxy grades to 1 over SKIRT_EASE; the drawn mesh is 0 or 1.
 - KN_Sash: the cord on the channels' weights; the bow rigid on the channel's at its knot; the tails handed over to the
   skin under them; each end's knot rigid on its tail's end.
@@ -74,7 +74,7 @@ BAND_SIGMA = .006                                   # bands and cords on the ski
 CROSS_SIGMA = float(OPT.get("cross-sigma", .012))   # the back's cords, which cross each other: one smoothed field [mine]
 CORD_SIGMA = .008                                   # the belt and hip cords along their run [mine: about 2x their radius]
 SKIRT_NEAR = .020                                   # the skirt's skin weights averaged over this [example: Mulhorandi, 20 mm, passed in game]
-HANG_TOP = (.98, 1.05)                              # the skin's weights above, the hang below [mine: the channels' seam at 1.065]
+HANG_TOP = tuple(float(x) for x in OPT.get("hang-top", ".90,.97").split(","))                              # the skin's weights above, the hang below [mine: to HOLD]
 SKIRT_LEGS = float(OPT.get("skirt-legs", .5))        # the thighs' share by z .80 [mine]
 HOLD = .97                                          # the panels pinned above this [example: the Mulhorandi wrap's hold, passed in game].
                                                     # 1.045 (2 cm under the channels' seam) left the rows within two rings of
@@ -320,8 +320,11 @@ if ONLY in (None, "clothes"):
     # sewn to them, moved in game by KN_Skirt_Proxy (the drape's own sheet: KN_Skirt's inner face, vertex for vertex).
     # Its weights are what skinning gives the pinned part and the drive's target for the free part (references/cloth.md
     # §3; tools/mulhorandi_lib.py hang): the skin's weights round each point (SKIRT_NEAR, arms left out, each side its
-    # own half) with the thighs' share given to the pelvis, down to HANG_TOP; under it, more and more of each thigh
-    # (left and right blended across the middle), SKIRT_LEGS of it by z .80, the rest on the pelvis.
+    # own half), the thighs' share kept, down to HANG_TOP (the held part ends at HOLD .97); under it, more and more of
+    # each thigh (left and right blended across the middle), SKIRT_LEGS of it by z .80, the rest on the pelvis.
+    # With the thighs' share moved to the pelvis and the hang from .98 to 1.05 (Mulhorandi's), the seat came through the
+    # held part in idle (200 pairs) and the run (341); kept and from .90 to .97, 88 and 47; the sprint's thigh into the
+    # front panel 280 -> 368 [measured, pinned faces only, 2026-12-05; docs/validation.md Kunoichi 1.0.0.13].
     # The first skirt's weights (four panels, skinned, no cloth) went with it into v1_KN_Skirt.
     sk = bpy.data.objects["KN_Skirt"]
     P = verts(sk)
@@ -333,8 +336,9 @@ if ONLY in (None, "clothes"):
     N[~left] = SR.many(P[~left])[0]
     N = gauss(P, N, SKIRT_NEAR)
     legm = np.array([b.startswith(("Hip", "Knee", "Ankle", "Toes")) for b in BONES])
-    N[:, IX["Root_M"]] += N[:, legm].sum(1)
-    N[:, legm] = 0
+    if OPT.get("skirt-thighs", "keep") == "pelvis":       # until 2026-12-05: the seat came through the held part in idle
+        N[:, IX["Root_M"]] += N[:, legm].sum(1)
+        N[:, legm] = 0
     top = smooth((P[:, 2] - HANG_TOP[0]) / (HANG_TOP[1] - HANG_TOP[0]))[:, None]
     f = SKIRT_LEGS * smooth((1.02 - P[:, 2]) / (1.02 - .80))[:, None]
     lf = smooth((P[:, 0] + .06) / .12)[:, None]
@@ -376,7 +380,11 @@ if ONLY in (None, "clothes"):
     SP = verts(sa)
     chan_src = Source(sk, W_SK, keep=lambda t, c: pc[t.polygon_index] == 2)
     base = gauss(SP, chan_src.many(SP)[0], CORD_SIGMA)
-    kc = knot_sets(sa, SP, lambda c: chan_src.at(c)[0])
+    if OPT.get("bow-on", "channel") == "skin":
+        bow_src = skin(lambda t, c: c.x > 0 and .90 < c.z < 1.15 and arm_ok(t))
+        kc = knot_sets(sa, SP, lambda c: bow_src.at(c)[0])
+    else:
+        kc = knot_sets(sa, SP, lambda c: chan_src.at(c)[0])
     low = SP[:, 2] < kc[0][2] - .010
     base[low] = gauss(SP[low], skin(lambda t, c: c.x > 0 and .85 < c.z < 1.15 and arm_ok(t)).many(SP[low])[0], CORD_SIGMA)
     W, found, _, _ = bows(sa, SP, base)

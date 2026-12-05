@@ -97,10 +97,17 @@ def verified_build(project: Path, action: str = "deploying") -> tuple[dict, Path
     return m, pak
 
 
-def deploy(project: Path) -> Path:
+def deploy(project: Path, *, skip_audit: bool = False) -> Path:
     if game_running():
         raise ValueError("Close Baldur's Gate 3 before deploying; it locks paks and can rewrite the profile")
     m, pak = verified_build(project)
+    from .audit import report
+    stale = report(project)
+    if stale and not skip_audit:
+        raise ValueError("Garment review is not current; review the garment before deploying "
+                         "(--skip-audit only on the user's word):\n  " + "\n  ".join(stale))
+    for line in stale:
+        print(f"Warning: deploying without a current garment review: {line}", file=sys.stderr)
     settings = config()
     profile = Path(settings["profile_dir"]) / "modsettings.lsx"
     original = profile.read_bytes()

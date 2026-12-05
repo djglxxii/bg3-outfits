@@ -75,6 +75,12 @@ def parser() -> argparse.ArgumentParser:
     compile_cmd.add_argument("--source-only", action="store_true", help="Generate src/ and convert art without packing")
     deploy = sub.add_parser("deploy", help="Install a verified build and enable it in the configured profile")
     deploy.add_argument("project")
+    deploy.add_argument("--skip-audit", action="store_true",
+                        help="Deploy without a current garment review (docs/garment-review.md); the user's word only")
+    audit = sub.add_parser("audit", help="Report an item's garment review (review/audit.md), start it or stamp it")
+    audit.add_argument("project", help="Item or bundle slug or directory")
+    audit.add_argument("--new", action="store_true", help="Write the blank review form")
+    audit.add_argument("--stamp", action="store_true", help="Record the meshes a finished review covers")
     toolkit = sub.add_parser("toolkit", help="Copy a verified build into its Larian Toolkit project (dry run without --apply)")
     toolkit.add_argument("project")
     toolkit.add_argument("--apply", action="store_true", help="Write into the game's Data folder")
@@ -124,7 +130,19 @@ def main(argv=None) -> int:
             print(build(project_path(args.project), source_only=args.source_only))
         elif args.command == "deploy":
             from .deploy import deploy
-            print(deploy(project_path(args.project)))
+            print(deploy(project_path(args.project), skip_audit=args.skip_audit))
+        elif args.command == "audit":
+            from . import audit
+            from .model import load
+            project = project_path(args.project).resolve()
+            if args.new:
+                print(audit.new(project, load(project)["name"]))
+            elif args.stamp:
+                print(audit.stamp(project))
+            else:
+                lines = audit.report(project)
+                print("\n".join(lines) if lines else "Garment review is current")
+                return 1 if lines else 0
         elif args.command == "toolkit":
             from .toolkit import sync
             print(sync(project_path(args.project), apply=args.apply))
