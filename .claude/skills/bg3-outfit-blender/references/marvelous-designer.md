@@ -101,7 +101,7 @@ into the library (2026-12-03).
 - **A garment of several sewn pieces is thickened differently** from a tube (§8, "Bring it in"): weld it into one
   sheet and give it thickness per vertex with `meshlib.thick_sheet`, not a Solidify per piece.
 
-## 6. Five checks a render never shows
+## 6. Six checks a render never shows
 
 Each of these stopped the warmer at a gate, not in a picture:
 1. **Solidify's inner wall is UV-folded** (`fix_thick_uvs`): it copies the outside's UVs onto reversed faces (17,610 folded). Tag it with
@@ -118,6 +118,11 @@ Each of these stopped the warmer at a gate, not in a picture:
    89,824; distance versions 25,358 / 16,783 / 12,176). Offline, the drape crossed itself in about as many frames as the
    rolled warmer but in more pairs (run 611 against 142), and the bulkier left warmer brushed the right shoe in four
    frames. None of it showed in game. Report such counts, then judge the drape in game: don't rank drapes by them.
+
+6. **Loose cloth inside the body's tape line** (`hull_depth`, reported by `measure_drape`): a hanging piece, or the
+   channel or waistband it hangs from, more than 5 mm [mine] inside the body section's convex hull follows a contour it
+   should bridge. Build supports on the hull, not a distance off the skin (the Kunoichi skirt's channel, drapes c and
+   d: 17.6 mm inside, then 0). Use an avatar without the arms for this check.
 
 ## 7. Maps for a drape
 

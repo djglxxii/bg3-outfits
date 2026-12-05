@@ -1,7 +1,9 @@
 """Kunoichi Outfit, stage 7: export each item as skinned GLBs (HUM_F). A fork of tools/export_harlequin.py, with the
 cloth tails as tools/export_dorothy.py and the A/B test as tools/export_dragon_officer_swing.py exported theirs.
 
-- The Top and Skirt (projects/kunoichi-clothes): one mesh, Body (exportlib).
+- The Top and Skirt (projects/kunoichi-clothes): Body (exportlib.build), then since 1.0.0.13 the skirt as cloth: Skirt
+  (drawn, COLOR_0 red 0 or 1) and Skirt_Proxy (graded), with cloth.json (the area's wind) and the Sock Hop dress's arm
+  and hand colliders. No distance versions (a cloth item).
 - The Leggings and Sandals (projects/kunoichi-footwear): Body, and Skin (KN_FootSkin, the body's own feet and shins,
   lifted onto the sole: Larian geometry, so the GLB is git-ignored).
 - The Fan and Headband: Body (fan, its cord, the headband and its knot) and Tails (KN_HeadbandTails), flagged Cloth,
@@ -13,7 +15,6 @@ cloth tails as tools/export_dorothy.py and the A/B test as tools/export_dragon_o
 
   blender.cmd --background reference/game/workbench/kunoichi.blend --python-exit-code 1 --python tools/export_kunoichi.py
       -- [--item clothes|footwear|accessories]
-  blender.cmd --background --python-exit-code 1 --python tools/make_lods.py -- project=kunoichi-clothes write=1
 """
 import json
 import shutil
@@ -32,8 +33,15 @@ ARGS = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
 ONLY = ARGS[ARGS.index("--item") + 1] if "--item" in ARGS else None
 BODY = "HUM_F"
 MAT = "KN_Export"
-CLOTHES = ["KN_Belt", "KN_Brief", "KN_Skirt", "KN_SkirtPiping", "KN_SkirtTassels", "KN_Top", "KN_TopBands", "KN_TopBow",
-           "KN_TopCords"]
+CLOTHES = ["KN_Brief", "KN_Sash", "KN_Top", "KN_TopBands", "KN_TopBow", "KN_TopCords"]
+# The skirt since 1.0.0.13 (2026-12-05): its own cloth mesh, Skirt, flagged Cloth, COLOR_0 red from KN_ClothFree (0 the
+# channels and the held tops, 1 free), moved by Skirt_Proxy (KN_Skirt_Proxy, its inner face; graded red; Cloth and
+# ClothPhysics), last in the GLB (references/cloth.md §5). An item with a cloth mesh gets no distance versions: the
+# Top and Skirt's lods.json went with it, and make_lods is not run on it.
+CLOTH_PARAMS = {"AnimDriveSpringForce": 25, "StiffnessFrequency": 200, "Damping": [.02] * 3, "AtmosphericWindEnabled": True}
+# [example: the Mulhorandi wrap's, a close skirt on a graded proxy with the area's wind, passed in game: "very slight
+# and looks natural. definitely keep this"]
+JOINTS_BODY, JOINTS_SKIRT = 5376, 112                   # 1.0.0.13: see the clothes' export below
 UPPER_BACK = ("KN_UpperBack", "KN_UpperBack_L", "KN_UpperBack_R")    # test B goes without these
 
 
@@ -41,12 +49,118 @@ def out(*a):
     print("OUT", *a, flush=True)
 
 
+def cloth_paint(o, attr):
+    me = o.data
+    val = np.empty(len(me.vertices), np.float32)
+    me.attributes[attr].data.foreach_get("value", val)
+    corner = np.empty(len(me.loops), np.int32)
+    me.loops.foreach_get("vertex_index", corner)
+    cols = np.zeros((len(me.loops), 4), np.float32)
+    cols[:, 0], cols[:, 3] = val[corner], 1.0
+    ca = me.color_attributes.new("Col", "BYTE_COLOR", "CORNER")
+    ca.data.foreach_set("color", cols.ravel())
+    me.color_attributes.active_color = ca
+    me.color_attributes.render_color_index = me.color_attributes.find(ca.name)
+    return val
+
+
 if ONLY in (None, "clothes"):
-    # crossings at rest by design: the knots and tied cords, as stage 4 counted them at rest (projects/kunoichi/review/
-    # stage4-poses.json "rest"): belt 1042, side lacing 2296, nape bow 364, brief 30, each within its own piece.
-    # Since the Marvelous Designer top (2026-12-04, tools/create_kunoichi_top.py --cords-only): lacing 2586, bow 337.
-    out(xl.export_item(ROOT / "projects/kunoichi-clothes", ("KN_Clothes",), [("Body", CLOTHES)], body=BODY, material=MAT,
-                       joints=({"Body": 4314}, {})))   # measured on the joined mesh, the bows open inside their knots (kunoichi_lib.inside_dropped);
+    P_ = ROOT / "projects/kunoichi-clothes"
+    module = json.loads((P_ / "outfit.json").read_text(encoding="utf-8"))["module"]
+    held = {o.name for o in bpy.data.collections["KN_Clothes"].objects if o.type == "MESH"}
+    assert held == set(CLOTHES) | {"KN_Skirt"}, held
+    main = bpy.context.window.scene
+    rig = bpy.data.objects["Armature"]
+    mat = bpy.data.materials.get(MAT) or bpy.data.materials.new(MAT)
+    named = lambda s: f"{BODY}_ARM_{module}_{s}"        # noqa: E731
+    body = xl.build(named("Body"), CLOTHES, mat, rig)
+    bpy.context.window.scene = main
+    skirt = xl.build(named("Skirt"), ["KN_Skirt"], mat, rig)
+    bpy.context.window.scene = main
+    free = cloth_paint(skirt, "KN_ClothFree")
+    assert np.all((free == 0) | (free == 1)), "the drawn cloth's KN_ClothFree must be 0 or 1"
+    proxy = xl.join([xl.prepare("KN_Skirt_Proxy", mat)], named("Skirt_Proxy"), rig)
+    grade = cloth_paint(proxy, "KN_ClothFree")
+    out(f"Skirt: {int(free.sum())} of {len(free)} vertices free; Skirt_Proxy: {len(grade)} particles, {int((grade >= 1).sum())} free, "
+        f"{int(((grade > 0) & (grade < 1)).sum())} graded")
+    built = [(body, False, False), (skirt, True, False), (proxy, True, True)]
+    for order, (o, cloth, physics) in enumerate(built, 1):
+        lp = o.data.ls_properties
+        lp.rigid, lp.lod, lp.lod_distance, lp.export_order, lp.cloth = False, 0, 0.0, order, cloth
+        lp.cloth_physics = physics
+    # crossings at rest by design (the proxy is the skirt's inner face, so it is left out): Body's own as the pieces'
+    # at rest, counted on the workbench 2026-12-05 (tools/import_kunoichi_md_skirt.py): side lacing and its bows 2825,
+    # the sash's knot and bow 1272, nape bow 441, bands 49, brief 30, and where the top's pieces meet: top x cords 360,
+    # top x bow 166, bands x bow 157, top x bands 84, bands x cords 44: 5428 summed, 5376 on the joined mesh (52 pairs
+    # that touch along the top's seams are not counted once joined: 1.0.0.12 too, 5198 summed and 5146 joined);
+    # Body x Skirt: the sash's ends into the channels' turned ends, 112
+    own, pairs = ml.crossings({o.name: ml.world_mesh(o, True) for o, _, _ in built[:2]})
+    out("crossing triangle pairs at rest: own", own, "between", pairs)
+    if {k: v for k, v in own.items() if v} != {named("Body"): JOINTS_BODY} or \
+            {frozenset(k): v for k, v in pairs.items() if v} != {frozenset((named("Body"), named("Skirt"))): JOINTS_SKIRT}:
+        raise RuntimeError("the clothes' crossings at rest differ from the workbench's count")
+    ns = xl.checks()
+    ex = bpy.data.scenes.new("Export_" + module)
+    for o, _, _ in built:
+        main.collection.objects.unlink(o)
+        ex.collection.objects.link(o)
+    ex.collection.objects.link(rig)
+    bpy.context.window.scene = ex
+    for o in ex.objects:
+        o.hide_set(False)
+        o.select_set(True)
+    bpy.context.view_layer.objects.active = body
+    lp = ex.ls_properties
+    lp.game, lp.root_model_name, lp.xflip_on_export, lp.metadata_version = "bg3", f"{BODY}_{module}_Rig", False, 3
+    (P_ / "review").mkdir(exist_ok=True)
+    for o, cloth, physics in built:
+        data = ns["check"](o.name, poses=False, cloth=cloth)
+        print("\n".join("OUT " + line for line in ns["format_report"](data).splitlines()))
+        fn = "export-check.json" if not cloth else ("export-check-proxy.json" if physics else "export-check-skirt.json")
+        (P_ / "review" / fn).write_text(json.dumps(data, indent=2), encoding="utf-8")
+        for c in data["checks"]:                     # counted above, exactly
+            if c["status"] == "fail" and c["check"] == "no self-intersecting faces":
+                c["status"], c["detail"] = "warn", c["detail"] + "; by design: the knots' and the bows' crossings, counted above"
+        fails = [c for c in data["checks"] if c["status"] == "fail"]
+        if fails:
+            raise RuntimeError(f"{o.name}: check_garment FAIL: {fails}")
+    first = P_ / f"art/mesh/{BODY}.glb"
+    assert bpy.ops.export_scene.gltf(filepath=str(first), export_format="GLB", export_materials="NONE", use_selection=True,
+                                     use_active_scene=True, export_tangents=True, export_animations=False,
+                                     export_vertex_color="ACTIVE") == {"FINISHED"}
+    blob = first.read_bytes()
+    g = json.loads(blob[20:20 + int.from_bytes(blob[12:16], "little")])
+    for m in g["meshes"]:
+        pr = m["primitives"][0]
+        nv = g["accessors"][pr["attributes"]["POSITION"]]["count"]
+        colour = "COLOR_0" in pr["attributes"]
+        out(m["name"], nv, "vertices,", g["accessors"][pr["indices"]]["count"] // 3, "triangles, COLOR_0", colour)
+        assert nv <= xl.LIMIT and colour == ("_Skirt" in m["name"]), m["name"]
+    assert [m["name"].rsplit("_", 1)[-1] for m in g["meshes"]][-1] == "Proxy", "the proxy must be last"
+    (P_ / "art/cloth.json").write_text(json.dumps({"comment": "The area's wind moves both panels (agreed 2026-12-05); "
+                                                   "the Mulhorandi wrap's drive, which passed in game",
+                                                   "meshes": {"Skirt": CLOTH_PARAMS}}, indent=2) + "\n", encoding="utf-8")
+    col = json.loads((ROOT / "projects/sock-hop-dress/art/cloth_collider.json").read_text(encoding="utf-8"))
+    col["comment"] = "The Sock Hop dress's fitted arms and hands, as the Mulhorandi skirt used"
+    (P_ / "art/cloth_collider.json").write_text(json.dumps(col, indent=1) + "\n", encoding="utf-8")
+    (P_ / "art/lods.json").unlink(missing_ok=True)
+    out("exported", first)
+    bpy.context.window.scene = main
+    # History of the Body's crossing gate:
+    # 1.0.0.10 (cord ends finished: laces through their eyelets, bows' loops and tails ending inside their knots,
+    # threaded tassels, the hook's shank along the collar): 5017, +80, all accounted for per object on the workbench:
+    # cords x top +164 (each lace through its eyelet hole), bow x top/bands +50 (the hook's shank on the collar),
+    # cords +6, nape bow -136, cords x bands -4.
+    # 1.0.0.11 (the wrap band's lapped end squared to the laced edge, the lowest right lace through it): 5008, -9; per
+    # object on the workbench: cords x top -48 and cords x bands +44 (that lace's eyelet moved from the panel to the band),
+    # top x bands -5 (the end no longer cuts into the hem band beneath), cords -5.
+    # 1.0.0.12 (the side bow moved off her skin onto the lowest left eyelet, the lace's tie-off): 5146, +138, all in
+    # the cords' own count: that lace ending inside the knot +81, the knot's loops and tails leaving it pressed together
+    # (within 7.4 mm of its centre) +46, a loop grazing a lace +11; cords x top unchanged (360).
+    # 1.0.0.9: crossing count includes the two lacing knots with their tucked ends, the clasp where it seats in
+    # the collar, and the hem allowance behind the rolled overlap. See validation for the rendered and posed checks.
+    # 1.0.0.8 (the lap laid on the hidden hem band, which is cut from under everything covering it): 4247; bands
+    # 83 -> 23, top x bands 108 -> 96 on the workbench.
     # 1.0.0.7 (drape d: the band laps over the hem band, the piece beneath cut away; the nape bow's loops laid over the
     # strap with over_band): 4314. Per object on the workbench: nape bow 392 (3297 before), bands 83 (the laps' edges),
     # bow x top 102. 7310 in 1.0.0.6; 7358 until the back band went (2026-12-04, tools/kunoichi_drop_back_band.py): the cords crossed its lip 48 times

@@ -1,16 +1,30 @@
 {
  "item": "clothes",
  "size": 4096,
- "texels": 8033314,
- "fill": 0.479,
+ "texels": 7276900,
+ "fill": 0.434,
  "clear_block": [
   3872,
   3936
  ],
  "scans": {},
  "drawn": {
+  "skirt_binding": {
+   "width_mm": 8.0,
+   "texels": 409491,
+   "of": 4408940,
+   "edge_segments": 2832
+  },
   "eyelets": {
    "holes": 6,
+   "on": [
+    "KN_Top",
+    "KN_Top",
+    "KN_Top",
+    "KN_Top",
+    "KN_Top",
+    "KN_TopBands"
+   ],
    "at_mm": [
     [
      129.9,
@@ -24,7 +38,7 @@
     ],
     [
      118.2,
-     62.8,
+     62.7,
      1296.2
     ],
     [
@@ -38,9 +52,9 @@
      1331.2
     ],
     [
-     -117.2,
-     62.6,
-     1296.2
+     -115.9,
+     61.0,
+     1279.2
     ]
    ]
   }
@@ -51,55 +65,55 @@
   "views": {
    "front": {
     "red": {
-     "pixels": 204208,
+     "pixels": 203142,
      "wrinkle_log_p5_50_95": [
-      -0.503,
-      -0.02,
-      0.553
+      -0.505,
+      -0.024,
+      0.566
      ]
     },
     "white": {
-     "pixels": 743506,
+     "pixels": 745589,
      "wrinkle_log_p5_50_95": [
-      -0.031,
+      -0.035,
       0.0,
-      0.037
+      0.031
      ]
     }
    },
    "90": {
     "red": {
-     "pixels": 100804,
+     "pixels": 99532,
      "wrinkle_log_p5_50_95": [
-      -0.412,
-      -0.01,
-      0.45
+      -0.424,
+      -0.0,
+      0.436
      ]
     },
     "white": {
-     "pixels": 833489,
+     "pixels": 832734,
      "wrinkle_log_p5_50_95": [
-      -0.011,
+      -0.014,
       0.0,
-      0.012
+      0.015
      ]
     }
    },
    "270": {
     "red": {
-     "pixels": 93580,
+     "pixels": 93108,
      "wrinkle_log_p5_50_95": [
-      -0.339,
-      -0.016,
-      0.41
+      -0.333,
+      -0.012,
+      0.387
      ]
     },
     "white": {
-     "pixels": 897454,
+     "pixels": 898188,
      "wrinkle_log_p5_50_95": [
       -0.014,
       0.0,
-      0.018
+      0.021
      ]
     }
    }
@@ -109,25 +123,25 @@
    "KN_TopBands"
   ],
   "depth_p95_mm": 0.5,
-  "mm_per_log": 1.128,
-  "painted_texels": 1856442,
+  "mm_per_log": 1.129,
+  "painted_texels": 1610767,
   "height_p5_50_95_mm": [
-   -0.38,
-   -0.002,
-   0.384
+   -0.372,
+   -0.001,
+   0.376
   ]
  },
  "weave": null,
  "colours": {
   "Cloth_Primary": [
-   0.2614,
+   0.2615,
    0.0084,
    0.014
   ],
   "Cloth_Secondary": [
-   0.7083,
-   0.661,
-   0.661
+   0.7089,
+   0.6617,
+   0.6617
   ],
   "Metal_Primary": [
    0.7141,
@@ -143,8 +157,8 @@
     0.0045,
     0.0075
    ],
-   "mean_tone": 0.546,
-   "texels": 6370773,
+   "mean_tone": 0.545,
+   "texels": 5553374,
    "over_1": false
   },
   "Cloth_Secondary": {
@@ -154,8 +168,8 @@
     0.56,
     0.56
    ],
-   "mean_tone": 0.847,
-   "texels": 1656944,
+   "mean_tone": 0.846,
+   "texels": 1716874,
    "over_1": false
   },
   "Metal_Primary": {
@@ -166,7 +180,7 @@
     0.2
    ],
    "mean_tone": 0.8,
-   "texels": 5597,
+   "texels": 6652,
    "over_1": false
   }
  },
@@ -175,10 +189,10 @@
   "satin": 0.0,
   "white": 0.0
  },
- "height_steps": 62,
+ "height_steps": 227,
  "materials": {
   "metal": {
-   "texels": 5597,
+   "texels": 6652,
    "tone": [
     0.8,
     0.8,
@@ -189,13 +203,13 @@
     0.3,
     0.3
    ],
-   "tilt_deg": 1.84,
-   "tilt_p99": 30.1
+   "tilt_deg": 1.5,
+   "tilt_p99": 32.2
   },
   "satin": {
-   "texels": 6370773,
+   "texels": 5553374,
    "tone": [
-    0.516,
+    0.513,
     0.55,
     0.55
    ],
@@ -204,13 +218,13 @@
     0.8,
     0.85
    ],
-   "tilt_deg": 0.82,
-   "tilt_p99": 13.3
+   "tilt_deg": 0.84,
+   "tilt_p99": 13.6
   },
   "white": {
-   "texels": 1656944,
+   "texels": 1716874,
    "tone": [
-    0.827,
+    0.826,
     0.85,
     0.85
    ],
@@ -219,9 +233,9 @@
     0.8,
     0.9
    ],
-   "tilt_deg": 0.4,
-   "tilt_p99": 4.5
+   "tilt_deg": 0.33,
+   "tilt_p99": 4.6
   }
  },
- "seconds": 45
+ "seconds": 39
 }

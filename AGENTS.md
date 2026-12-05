@@ -4,6 +4,11 @@ This is a native Windows BG3 outfit workshop. Read README.md and
 docs/windows-workflow.md before changing the build or art pipeline. The older
 setting-up-a-repo.md describes Linux; its Wine/Proton advice does not apply here.
 
+Before showing any change to a garment, audit its construction as a real object: what holds each
+piece, which layer is on top at each overlap and what holds the two together there, where loose cloth leaves the body
+(it bridges hollows on the tape-measure line, never following the skin into them), how each edge is finished, where each cord ends, and how
+the garment opens. The table and its rules are at the top of `.claude/skills/bg3-outfit-blender/SKILL.md`.
+
 - Use `python`, PowerShell, pathlib and subprocess argument lists. Quote paths
   with spaces. No shell is needed to invoke Divine from Python.
 - `outfit.json` and `art/` are authored source. `src/` and `dist/` are generated.

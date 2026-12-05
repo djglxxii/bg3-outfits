@@ -18,6 +18,15 @@ API also has its own long **id** (14920716412272 for the same mod); `/mods/{id}/
   -> `POST /uploads/{id}/finalise` -> poll `GET /uploads/{id}` until `available` -> `POST /mod-files/{id}/versions`
   with `upload_id`. `python -m bg3data.nexus upload` does all of it; it is a dry run unless `--apply`.
 - **Not in the API: creating a mod page.** There is no `POST /mods`. Use the browser (`browser-fallback.md`).
+- **Comments: counts only** (checked 2026-12-05). `GET /team-mods?affiliation=owner&sort=last_comment` gives each
+  mod's `comment_count`, `discussion_count` and `open_bug_count`, most recently commented first, with the list under
+  `data.mods`. No route reads or answers a comment's text, and private messages aren't in the API either.
+  Read comments on the page's Posts tab in the user's browser. Bug reports are the exception: `/mod-bugs` reads
+  them and `/mod-bugs/{id}/replies` answers them.
+- **Replying to a comment in the browser** (tested 2026-12-05): open the page with `?tab=posts`, click the comment's
+  Reply (inside `li#comment-<id>`), click its `[contenteditable=true]` (a WysiBB editor) and `type`, pressing Enter
+  twice between paragraphs. The hidden `textarea#add-comment-post-<id>` lags behind the typing, so set its value to
+  the full text first, then Submit. Reload and read the `li` back.
 
 ## Upload a new version (the Outfit Pack, once its page exists)
 1. The layer needs `"nexus": {"game": "baldursgate3", "mod": <game-scoped id>, "file": "<file id>"}`

@@ -3,15 +3,16 @@
 A fork of tools/uv_harlequin.py (references/uv-layout.md). Every face has its own texels: nothing is mirrored, so the
 AO and the folds differ left to right and the maker's badge (the back of her right hip, under the belt) has a place of its own.
 Seams, per piece:
-- the skirt: at the edges of its four panels (apron, two sides, back), carried up from the slits to the waist by angle;
-- the top: down the centre front and back, then whatever is still not a disc is opened (ul.cut_each);
+- the skirt (since 2026-12-05) and the top: their Marvelous Designer pattern pieces as cut, each piece's outer and inner
+  face apart (KN_Piece, KN_Side);
+- then whatever is still not a disc is opened (ul.cut_each);
 - the legging: a front and a back half a leg, the seams down the leg's sides (as the Harlequin stockings);
 - piping, bands, cords, belt, bow, thong, tails: along their sharp edges, and across wherever they pass from one 18 cm
   cell to the next, so no strip sets the atlas's scale;
 - small hard parts (the fan, the knots, the sole): sharp edges, then opened or smart-projected.
 KN_FootSkin is the body's own faces on the skin material: it keeps the body's UVs and is not laid out.
 Groups set how many texels a face gets against the main cloth [all mine]: main 1.0 (skirt, top, legging, headband,
-tails), trim 0.8 (piping, bands, bow, cords, belt, tassels, thong, the fan's cord), wood 0.8 (the fan), sole 0.6, inner
+tails), trim 0.8 (piping, bands, the skirt's channels, bows, cords, the sash, thong, the fan's cord), wood 0.8 (the fan), sole 0.6, inner
 0.5 (the brief, under the skirt; the footbed, under the foot).
 
   blender.cmd --background reference/game/workbench/kunoichi.blend --python-exit-code 1
@@ -51,17 +52,24 @@ SHARP = math.radians(55.0)
 CELL = 0.18                                                      # strips are cut across between cells this big [mine]
 CORD_CELL = 0.04    # the side lacing's cords: each fold where a cord turns tightly (under the back knot, into an eyelet)
                     # stays in a short piece; at 18 cm, 6,205 of 8,544 faces were re-unwrapped into 744 islands [mine]
-APEX = 1.030 - .0068                                             # the skirt's panels part below this (tools/skin_kunoichi.py)
 PIECE = {"KN_Skirt": "main", "KN_Top": "main", "KN_Legging": "main", "KN_Headband": "main", "KN_HeadbandTails": "main",
          "KN_Fan": "wood", "KN_Brief": "inner"}
 TAGGED = {("KN_Brief", 6): "trim",                                # the brief's hip cords
           ("KN_Sandals", 3): "sole", ("KN_Sandals", 4): "inner"}  # the sole's rim, the footbed under the foot
-STRIPS = {"KN_SkirtPiping", "KN_TopCords", "KN_Belt", "KN_FanCord", "KN_LegPiping", "KN_HeadbandTails",
-          "KN_Headband", "KN_Brief", "KN_Sandals", "KN_TopBow", "KN_SkirtTassels"}
+STRIPS = {"KN_TopCords", "KN_Sash", "KN_FanCord", "KN_LegPiping", "KN_HeadbandTails",
+          "KN_Headband", "KN_Brief", "KN_Sandals", "KN_TopBow"}
 
 
 def group_of(name, t):
     return TAGGED.get((name, t), PIECE.get(name, "trim"))
+
+
+def face_group_of(name, side, tag):
+    """The drapes (the top, its bands, the skirt): each panel's inner face is seen only at its edges or as it swings:
+    inner density; the bands' and the skirt's channels' (tag 2) faces are white trim; the panels' outer faces main."""
+    if name == "KN_TopBands" or (name == "KN_Skirt" and tag == 2):
+        return "trim"
+    return "inner" if side == 1 else "main"
 
 
 def sharp_seams(faces):
@@ -82,47 +90,13 @@ def between(faces, part):
             and len({val[g] for g in e.link_faces if g in fs}) == 2}
 
 
-def skirt_panels(faces):
-    """{face: panel}: the panels are the skirt's connected parts below APEX; above it each face takes the panel nearest
-    in angle round the body, so the seams run up from the slits to the waist."""
-    low = [f for f in faces if f.calc_center_median().z < APEX]
-    lows = set(low)
-    comp, k = {}, 0
-    for f in low:
-        if f in comp:
-            continue
-        st = [f]
-        comp[f] = k
-        while st:
-            g = st.pop()
-            for e in g.edges:
-                for h in e.link_faces:
-                    if h in lows and h not in comp:
-                        comp[h] = k
-                        st.append(h)
-        k += 1
-    ang = lambda f: math.atan2(f.calc_center_median().x, f.calc_center_median().y)
-    la = np.array([ang(f) for f in low])
-    lc = np.array([comp[f] for f in low])
-    out = dict(comp)
-    for f in faces:
-        if f not in out:
-            d = np.abs((la - ang(f) + math.pi) % (2 * math.pi) - math.pi)
-            out[f] = int(lc[d.argmin()])
-    print(f"OUT skirt: {k} panels below z {APEX:.3f}", flush=True)
-    return out
-
-
 def layout_for(name):
     def fn(bm, faces, co, tag):
         t = (lambda f: f[tag]) if tag is not None else (lambda f: 0)
         groups = {f.index: group_of(name, t(f)) for f in faces}
         seams = between(faces, lambda f: groups[f.index])
         smart = []
-        if name == "KN_Skirt":
-            pan = skirt_panels(faces)
-            seams |= between(faces, lambda f: pan[f])
-        elif name in ("KN_Top", "KN_TopBands"):                 # the made-to-measure top: its pattern pieces, as cut
+        if name in ("KN_Top", "KN_TopBands", "KN_Skirt"):                 # the made-to-measure top: its pattern pieces, as cut
             # Each face knows its MD pattern piece (KN_Piece) and side (KN_Side: 0 outer, 1 inner, 2 the rounded edge,
             # tools/import_kunoichi_made_top.py). Cut between pieces and between sides: each piece's outer face and its
             # inner face are islands of their own, unwrapped from a drape that stretches the pattern less than 3%.
@@ -132,7 +106,7 @@ def layout_for(name):
             pc, sd = bm.faces.layers.int.get("KN_Piece"), bm.faces.layers.int.get("KN_Side")
             seams |= between(faces, lambda f: (f[pc], f[sd] == 1))
             for f in faces:
-                groups[f.index] = "inner" if name == "KN_Top" and f[sd] == 1 else ("main" if name == "KN_Top" else "trim")
+                groups[f.index] = face_group_of(name, f[sd], t(f))
             print(f"OUT {name}: pieces {sorted({f[pc] for f in faces})}, sides {sorted({f[sd] for f in faces})}", flush=True)
         elif name == "KN_Legging":                                # a front and a back half a leg, the seams down its sides
             # each leg's centre at each 1 cm of height: a fixed y (the Harlequin stockings' -0.040) ran across the
@@ -150,7 +124,7 @@ def layout_for(name):
         else:
             seams |= sharp_seams(faces)
             if name in STRIPS:
-                step = CORD_CELL if name == "KN_TopCords" else CELL
+                step = CORD_CELL if name in ("KN_TopCords", "KN_Sash") else CELL   # the sash: one tail unwrapped to a point whole (600 faces, 2026-12-05)
 
                 def cell(f):
                     c = f.calc_center_median()
@@ -208,10 +182,10 @@ def groups_now():
     for o in objs:
         t_ = o.data.attributes.get("KN_Region")
         face_group[o.name] = {i: group_of(o.name, t_.data[i].value if t_ else 0) for i in range(len(o.data.polygons))}
-        sd = o.data.attributes.get("KN_Side") if o.name in ("KN_Top", "KN_TopBands") else None
+        sd = o.data.attributes.get("KN_Side") if o.name in ("KN_Top", "KN_TopBands", "KN_Skirt") else None
         if sd:                                                   # as layout_for: the panels' inner faces are inner
             for i in range(len(o.data.polygons)):
-                face_group[o.name][i] = "inner" if o.name == "KN_Top" and sd.data[i].value == 1 else                     ("main" if o.name == "KN_Top" else "trim")
+                face_group[o.name][i] = face_group_of(o.name, sd.data[i].value, t_.data[i].value if t_ else 0)
     return face_group
 
 
@@ -241,8 +215,9 @@ LAYOUT = ROOT / f"reference/game/workbench/build-kunoichi-uv-{ITEM}-layout.json"
 # label into free room, scaled and moved only (no turn), as tools/uv_harlequin.py --badge does. Every other UV stays
 # (ul.uv_hash). 57 x 24 mm (the Harlequin badge's size), on faces turned to the back.
 # The back panel's side seam runs up to the waist at x -98 (z 1076) to -107 (z 1053), so the patch moved 7 mm in and
-# 8 mm down with a 3 mm margin; the fan's edge is 8.5 mm off.
-BADGE = dict(x=(-0.0955, -0.0385), z=(1.045, 1.069), margin=0.003, texels_per_mm=8.0)   # 8 a mm reads (uv-layout.md)
+# 8 mm down with a 3 mm margin; the fan's edge is 8.5 mm off. Since the skirt was redone (2026-12-05): on the back
+# half-skirt, its top 8 mm under the channel's seam (z 1.065) [mine].
+BADGE = dict(x=(-0.0955, -0.0385), z=(1.033, 1.057), margin=0.003, texels_per_mm=8.0)   # 8 a mm reads (uv-layout.md)
 
 if "--badge" in ARGS:
     assert ITEM == "clothes"

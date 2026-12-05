@@ -4,10 +4,10 @@ headband with its knot and tails (HUM_F).
 The objects (projects/kunoichi/reference/pack/objects.md, #13-#15):
 - The fan is a closed folding fan: a solid tapering from its pivot to its top edge, its guards rounded. It stands
   upright at the back's centre (the only place the hands leave clear, objects.md "Fan placement"), its front face on a
-  straight line that touches, from behind, whatever lies behind it there (the skirt and its belt cord, the bare back).
+  straight line that touches, from behind, whatever lies behind it there (the skirt, its channel and sash, the bare back).
   Ribs, leaves, rivet and binding are painted.
-- The hip cord holds it: a white cord round the hips, a little above the skirt's belt cord and parallel to it, rising
-  over the belt's bow at the front. Pulled taut, it is the convex hull of what it lies on, so it runs straight across
+- The hip cord holds it: a white cord round the hips, level, just over the skirt's channels (since the skirt was redone,
+  2026-12-05; over the first skirt it ran above its belt cord and rose over the belt's bow at the front). Pulled taut, it is the convex hull of what it lies on, so it runs straight across
   the fan's back.
 - The headband is the Aerobics headband's method (passed in game on 31 heads): its inner face off the median head and
   out of the way of the largest. At the back, a knot, and two ribbon tails that hang from it: plumb where nothing is
@@ -48,7 +48,7 @@ FAN_BOT, FAN_TOP = W(98.0), W(120.0)            # [pack: 98.5-122.5; top lowered
 FAN_W, FAN_T = (.032, .060), .020               # width at the pivot and the top edge, thickness [pack: 3.3 and 6 cm; side view]
 FAN_OFF = .002                                  # the fan's front face off what it rests on [mine]
 CORD_R = .0025                                  # hip cord [mine; pack: the skirt's belt cords look alike, a little thinner]
-CORD_ABOVE, CORD_FRONT = .012, .028             # the hip cord above the skirt's belt line; over the bow at the front [mine]
+CORD_ABOVE = .0015                              # the hip cord's underside over the skirt's channels [mine]; .012 over the first skirt's belt line, .028 over its bow
 BELT_FRONT, BELT_BACK, BELT_SIDE, SIDE_X = 1.073 - kl.SOLE, 1.092 - kl.SOLE, 1.115 - kl.SOLE, .185   # as tools/create_kunoichi_skirt.py
 HEADS = ROOT / "reference/game/workbench/build-aerobics-sweatbands/heads"
 CIRC = ROOT / "reference/game/workbench/build-aerobics-sweatbands/vanilla/HUM_F_CLT_Headwear_Circlet_Leather_A.gltf"
@@ -101,7 +101,7 @@ def backmost(tree, x, z, reach=.5):
 
 
 # --- the fan ------------------------------------------------------------------------------------------------------------
-BEHIND = tree_of([body.name, "KN_Skirt", "KN_Belt", "KN_SkirtTassels"])
+BEHIND = tree_of([body.name, "KN_Skirt", "KN_Sash"])
 zz = np.linspace(FAN_BOT, FAN_TOP, 45)
 
 
@@ -149,11 +149,18 @@ print(f"OUT fan: pack {100 * (FAN_BOT + kl.SOLE):.1f}-{100 * (FAN_TOP + kl.SOLE)
 sec = ml.BodySections(body).section(1.10, xlim=.12)
 CYH = float((sec[:, 1].min() + sec[:, 1].max()) / 2)
 fan_ob_part = FAN
-ON = tree_of([body.name, "KN_Skirt", "KN_Belt"], extra=[([tuple(v) for v in FAN.verts], [f for f in FAN.faces])])
+ON = tree_of([body.name, "KN_Skirt", "KN_Sash"], extra=[([tuple(v) for v in FAN.verts], [f for f in FAN.faces])])
 NA = 360
 ANG = 2 * np.pi * np.arange(NA) / NA
-front = ml.smoothstep_array(.80, .97, np.sin(ANG))      # the front centre, over the belt's bow
-ZC = np.array([belt_z(.17 * math.cos(a), math.sin(a)) for a in ANG]) + CORD_ABOVE + (CORD_FRONT - CORD_ABOVE) * front
+# Since the skirt was redone (2026-12-05): level, just above the channels' top fold (the first skirt's belt rose to its
+# sides and had a bow at the front, which the cord rose over). The channels' top: the highest point of KN_Skirt's
+# channel faces.
+_sk = bpy.data.objects["KN_Skirt"]
+_rg = [0] * len(_sk.data.polygons)
+_sk.data.attributes["KN_Region"].data.foreach_get("value", _rg)
+CH_TOP = max((_sk.matrix_world @ _sk.data.vertices[i].co).z for p_, t_ in zip(_sk.data.polygons, _rg) if t_ == 2 for i in p_.vertices)
+ZC = np.full(NA, CH_TOP + CORD_R + CORD_ABOVE)
+print(f"OUT hip cord: the channels' top at pack {100 * (CH_TOP + kl.SOLE):.1f} cm")
 floor = np.zeros(NA)
 for k, a in enumerate(ANG):
     d = Vector((math.cos(a), math.sin(a), 0))
@@ -290,7 +297,7 @@ for name, part in (("KN_Fan", FAN), ("KN_FanCord", CORD), ("KN_Headband", HEADBA
     objs[name] = o
     print(f"OUT {name}: {len(part.verts)} v, {tris} tris")
 meshes = {n: ml.world_mesh(o, True) for n, o in objs.items()}
-others = [n for n in ("KN_Skirt", "KN_Belt", "KN_SkirtTassels", "KN_Top", "KN_TopBands", "KN_TopBow", "KN_TopCords") if n in bpy.data.objects]
+others = [n for n in ("KN_Skirt", "KN_Sash", "KN_Top", "KN_TopBands", "KN_TopBow", "KN_TopCords") if n in bpy.data.objects]
 for n in others:
     meshes[n] = ml.world_mesh(bpy.data.objects[n], True)
 own, pairs = ml.crossings(meshes, against=None)

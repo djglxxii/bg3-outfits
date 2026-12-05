@@ -101,10 +101,14 @@ def cut_laps(reach=.006):
     no doubled layer to thicken through. Welded and thickened together, the two crossed at 160 places; unwelded and
     lifted apart, the band's end stood 13 mm off and hung below the hem. A face is under the other piece when that piece
     is within `reach` [mine: the drape's layers lie 1-4 mm apart] straight out from it, not beside it."""
-    laps = (("Hem band R", "Band and collar L"), ("Band and collar R", "Hem band L"))     # (beneath, on top)
+    # (beneath, on top). Her right hem band is hidden under her left band, her left hem band and her left panel's
+    # corner: in the drape the hem band and the corner lie on it (0.2 and 0.6 mm, median), so it is cut from under all
+    # three. Cut from under the band alone, the corner was lifted 6.5 mm over it and stood out through the band as a
+    # fin at the band's seam corner (1.0.0.7, "crumpled up").
+    laps = (("Hem band R", ("Band and collar L", "Hem band L", "Panel L")), ("Band and collar R", ("Hem band L",)))
     drop = set()
     for under, over in laps:
-        tree = BVHTree.FromPolygons(SHEET.verts, [f for f, n in zip(SHEET.faces, PIECE) if n == over])
+        tree = BVHTree.FromPolygons(SHEET.verts, [f for f, n in zip(SHEET.faces, PIECE) if n in over])
         for k, (f, n) in enumerate(zip(SHEET.faces, PIECE)):
             if n != under:
                 continue
@@ -147,8 +151,10 @@ def cut_laps(reach=.006):
             if len(comp) < KEEP:
                 drop.difference_update(comp)
         kept = sorted(parts([k for k in mine if k not in drop]), key=len)
-        for comp in kept[:-1]:
-            drop.update(comp)
+        print(f"OUT laps: {under} parts left: {[len(c) for c in kept]}", flush=True)
+        for comp in kept[:-1]:                              # scattered faces go; a real part stays: her right hem
+            if len(comp) < 4:                               # band's tail beyond the lap at the side is one, 8 faces
+                drop.update(comp)                           # (the band crosses the hem band's full height before it)
     for under, _ in laps:                                   # each piece beneath must stay a disc (V - E + F = 1)
         F_ = [SHEET.faces[k] for k, n in enumerate(PIECE) if n == under and k not in drop]
         E_ = {frozenset((f[j], f[(j + 1) % len(f)])) for f in F_ for j in range(len(f))}
@@ -174,16 +180,192 @@ def cut_laps(reach=.006):
     return dict(counts)
 
 
+def lay_lap(under="Hem band R", over="Band and collar L", reach=.012, rings=8):
+    """The lapped end of her left band takes the place of her right hem band beneath it: each of its vertices over
+    the hem band goes onto the hem band's surface, and the move fades out along the band over `rings` rings (a
+    cosine). In the drape the end bridged the waist 6.8-9.4 mm off the skin (median), over a hem band at 4.4-4.7 mm.
+    Once the hem band beneath is cut away (cut_laps), that left a single layer standing off with nothing under it,
+    which read in game as a loose flap (the user, 2026-12-04: "the white trim would look detached"). Vertices the band
+    shares with another piece (its seams) stay. Then the end is smoothed, since the drape's pinch where the band's seam
+    turns from one hem band to the other read as crumpled ("crumpled up")."""
+    tree = BVHTree.FromPolygons(SHEET.verts, [f for f, n in zip(SHEET.faces, PIECE) if n == under])
+    mine = sorted({i for f, n in zip(SHEET.faces, PIECE) if n == over for i in f})
+    seam = {i for f, n in zip(SHEET.faces, PIECE) if n != over for i in f}
+    M = set(mine)
+    nb = {i: js & M for i, js in neighbours(SHEET).items() if i in M}
+    D = {}
+    for i in mine:
+        if i in seam:
+            continue
+        v = SHEET.verts[i]
+        hit = tree.find_nearest(v, reach)
+        if hit[0] is None:
+            continue
+        gap = abs((hit[0] - v).dot(hit[1]))
+        if max(hit[3] ** 2 - gap ** 2, 0) ** .5 < .002:
+            D[i] = hit[0] - v
+    lap = set(D)
+    uses = defaultdict(set)
+    for f, n in zip(SHEET.faces, PIECE):
+        for i in f:
+            uses[i].add(n)
+    for i in mine:
+        if len(uses[i]) >= 3:
+            q = SHEET.verts[i]
+            print(f"OUT lap junction {i}: {sorted(uses[i])} at x {100*q.x:+.2f} y {100*q.y:+.2f} z {100*q.z:.2f}", flush=True)
+    ring, frontier = {i: 0 for i in lap}, list(lap)
+    for r in range(1, rings + 1):                     # the fade: ring by ring away from the lap, along the band
+        nxt = []
+        for i in frontier:
+            for j in nb[i]:
+                if j not in ring and j not in seam:
+                    ring[j] = r
+                    D[j] = D[i] * (.5 + .5 * np.cos(np.pi * r / (rings + 1)))
+                    nxt.append(j)
+        frontier = nxt
+    for _ in range(4):                                # even out the fade's ring steps
+        D = {i: (D[i] if ring[i] == 0 else
+                 sum((D.get(j, Vector()) for j in nb[i]), D[i]) / (len(nb[i]) + 1)) for i in D}
+    for i, d in D.items():
+        SHEET.verts[i] = SHEET.verts[i] + d
+    zone = [i for i in D if i not in seam]
+    count = defaultdict(int)                          # the band's open edges: a vertex on one is smoothed along it
+    for f, n in zip(SHEET.faces, PIECE):
+        if n == over:
+            for k in range(len(f)):
+                count[frozenset((f[k], f[(k + 1) % len(f)]))] += 1
+    rim = defaultdict(set)
+    for e, c in count.items():
+        if c == 1:
+            a, b = tuple(e)
+            rim[a].add(b)
+            rim[b].add(a)
+    nb = {i: (rim[i] if i in rim else js) for i, js in nb.items()}
+    for _ in range(10):                               # smooth the end and its fade: the drape's pinch goes
+        P = {i: sum((SHEET.verts[j] for j in nb[i]), Vector()) / len(nb[i]) for i in zone if nb[i]}
+        for i, p in P.items():
+            SHEET.verts[i] = SHEET.verts[i].lerp(p, .5)
+    for i in lap:                                     # and the end lies on the hem band's surface again
+        hit = tree.find_nearest(SHEET.verts[i], reach)
+        if hit[0] is not None:
+            SHEET.verts[i] = hit[0]
+    # Where the band, her left panel and her left hem band are sewn together, the drape pinches: the panel's corner
+    # stood out of the band as a fin 4 mm long, over the hem band ("crumpled up"). Every vertex within 12 mm [mine] of
+    # that corner is smoothed, whatever piece it is on (seams included: the sheet is welded there), open edges along
+    # themselves.
+    corner = [i for i in mine if {"Panel L", "Hem band L"} <= uses[i]]
+    allnb = neighbours(SHEET)
+    used = defaultdict(int)
+    for f in SHEET.faces:
+        for k in range(len(f)):
+            used[frozenset((f[k], f[(k + 1) % len(f)]))] += 1
+    edge = defaultdict(set)
+    for e, c in used.items():
+        if c == 1:
+            x, y = tuple(e)
+            edge[x].add(y)
+            edge[y].add(x)
+    near = [i for i in range(len(SHEET.verts)) if i not in lap and corner and
+            min((SHEET.verts[i] - SHEET.verts[c]).length for c in corner) < .012]
+    before = {i: SHEET.verts[i].copy() for i in near}
+    for _ in range(20):
+        P = {i: sum((SHEET.verts[j] for j in (edge[i] or allnb[i])), Vector()) / len(edge[i] or allnb[i]) for i in near}
+        for i, p in P.items():
+            SHEET.verts[i] = SHEET.verts[i].lerp(p, .5)
+    fin = max(((SHEET.verts[i] - before[i]).length for i in near), default=0)
+    mv = max((d.length for d in D.values()), default=0)
+    return {"on the hem band": len(lap), "fade": len(D) - len(lap), "most moved mm": round(1000 * mv, 1),
+            "smoothed at the corner": len(near), "corner most moved mm": round(1000 * fin, 1)}
+
+
+def square_lap_end(over="Band and collar L", under=("Hem band R", "Panel R"), zone=.025, rise=.008, blend=.008):
+    """Her left band's lapped end runs to the garment's side edge and stops there, squared off, so the lowest eyelet of
+    her right side's lacing goes through it and the lace holds the overlap closed. In the drape it was cut on a slant
+    to a point that touched the side edge only at the hem, leaving the hem band's tail and the panel's corner bare at
+    the laced edge, held by nothing (the user, 1.0.0.10 in game: "what is holding these together here? Velcro?").
+    The band crosses the side edge so steeply that its upper edge, carried straight on, meets that edge at the tip; so
+    the squared end rises along the side edge to `rise` [mine] over the top of the hem band beneath (covering its tail
+    and leaving room for an eyelet 7 mm in), blending over `blend` [mine] into the band's own upper edge above. Each row
+    of the band's end (a height) is stretched round the body, over the last `zone` [mine] of its length, out to that
+    target, and laid on the pieces beneath; lay_lap and the lift then seat it. Angles are her right side's, about the body's section centre (smoothed in height): front pi/2,
+    the side 0."""
+    zs = np.arange(1.20, 1.40, .002)
+    BVA = np.array([tuple(v) for v in BV])
+
+    def raw(z):
+        sel = BVA[(np.abs(BVA[:, 2] - z) < .006) & (np.abs(BVA[:, 0]) < .16)]
+        return (sel[:, 1].min() + sel[:, 1].max()) / 2
+    cyz = np.convolve(np.pad([raw(z) for z in zs], 15, mode="edge"), np.ones(31) / 31, mode="valid")
+
+    def cy(z):
+        return float(np.interp(z, zs, cyz))
+
+    def ang(q):
+        return float(np.arctan2(q.y - cy(q.z), -q.x))
+    uses = defaultdict(set)
+    for f, n in zip(SHEET.faces, PIECE):
+        for i in f:
+            uses[i].add(n)
+    band = [i for i in sorted({i for f, n in zip(SHEET.faces, PIECE) if n == over for i in f})
+            if SHEET.verts[i].x < -.06 and SHEET.verts[i].z < 1.36 and uses[i] <= {over, *under}]
+    low = sorted({i for f, n in zip(SHEET.faces, PIECE) if n in under for i in f})
+    B = np.array([[ang(SHEET.verts[i]), SHEET.verts[i].z] for i in band])
+    U = np.array([[ang(SHEET.verts[i]), SHEET.verts[i].z] for i in low if SHEET.verts[i].x < -.08])
+    end_b = B[:, 0].min()
+    # the band's top edge further in (2-5 cm from its end): the highest point in each 3 mm of angle, a line z(b)
+    r = .12
+    top = []
+    for b0 in np.arange(end_b + .025 / r, end_b + .05 / r, .003 / r):
+        sel = B[(B[:, 0] >= b0) & (B[:, 0] < b0 + .003 / r)]
+        if len(sel):
+            top.append((b0 + .0015 / r, sel[:, 1].max()))
+    top = np.array(top)
+    m, k = np.polyfit(top[:, 0], top[:, 1], 1)
+    hem = np.array([tuple(SHEET.verts[i]) for f, n in zip(SHEET.faces, PIECE) if n == "Hem band R" for i in f])
+    z_top = float(hem[hem[:, 0] < -.105][:, 2].max()) + rise          # the hem band's top at the side, and over it
+    rows = np.arange(B[:, 1].min(), B[:, 1].max() + 1e-9, .002)
+    b_end, b_tgt = [], []
+    for z in rows:
+        sel, sel_u = B[np.abs(B[:, 1] - z) < .003], U[np.abs(U[:, 1] - z) < .003]
+        b_end.append(sel[:, 0].min() if len(sel) else np.nan)
+        side = sel_u[:, 0].min() if len(sel_u) else np.nan
+        w = float(np.clip((z - z_top) / blend, 0, 1))
+        w = w * w * (3 - 2 * w)
+        b_tgt.append(side + (max((z - k) / m, side) - side) * w if m > 0 else side)
+    b_end, b_tgt = np.array(b_end), np.array(b_tgt)
+    ok = ~np.isnan(b_end) & ~np.isnan(b_tgt)
+    b_end = np.interp(rows, rows[ok], b_end[ok])
+    b_tgt = np.interp(rows, rows[ok], b_tgt[ok])
+    sm = np.ones(3) / 3
+    b_end = np.convolve(np.pad(b_end, 1, mode="edge"), sm, mode="valid")
+    b_tgt = np.convolve(np.pad(b_tgt, 1, mode="edge"), sm, mode="valid")
+    tree = BVHTree.FromPolygons(SHEET.verts, [f for f, n in zip(SHEET.faces, PIECE) if n in under])
+    moved, most = 0, 0.0
+    zb = zone / r
+    for i in band:
+        q = SHEET.verts[i]
+        e, t = float(np.interp(q.z, rows, b_end)), float(np.interp(q.z, rows, b_tgt))
+        b = ang(q)
+        if t >= e - 1e-4 or b > e + zb:
+            continue
+        nb_ = (e + zb) - ((e + zb) - b) * ((e + zb) - t) / zb
+        c = Vector((0, cy(q.z), q.z))
+        d = Vector((-np.cos(nb_), np.sin(nb_), 0))
+        h = tree.ray_cast(c + d * .4, -d, .4)
+        rad = Vector((q.x - c.x, q.y - c.y, 0)).length
+        nq = h[0] if h[0] is not None else c + d * rad
+        most = max(most, (nq - q).length)
+        SHEET.verts[i] = nq
+        moved += 1
+    return {"moved": moved, "most mm": round(1000 * most, 1), "end's top (pack cm)": round(100 * z_top + .68, 1),
+            "end widened most mm": round(1000 * r * float(np.max(b_end - b_tgt)), 1)}
+
+
+print(f"OUT lap end squared at the side edge: {square_lap_end()}", flush=True)
+print(f"OUT lap laid: {lay_lap()}", flush=True)
 print(f"OUT laps: faces cut from the piece beneath {cut_laps()}", flush=True)
 turn_out(SHEET)
 print(f"OUT welded sheet: {len(SHEET.verts)} vertices, {len(SHEET.faces)} faces, {len(SEAMS)} seam edges", flush=True)
-
-
-on_band = set()
-for f, n in zip(SHEET.faces, PIECE):
-    if n in BANDS:
-        on_band.update(f)
-THICK = np.array([BAND_T if i in on_band else T_PANEL for i in range(len(SHEET.verts))])
 
 
 # --- the wrap: lift her left side's pieces off the right side's outer face ------------------------------------------
@@ -222,6 +404,105 @@ where = [SHEET.verts[i] for i in np.argsort(-LIFT)[:3]]
 print(f"OUT wrap: her left side lifted at {nl} vertices, most {mx:.2f} mm (at " +
       ", ".join(f"x {100 * q.x:+.1f} y {100 * q.y:+.1f} z {100 * q.z + .68:.1f}" for q in where) + " cm)", flush=True)
 
+
+def turn_lap_edge():
+    """End the neckline binding as a turned edge over the hem binding.
+
+    MD sews the two bindings edge to edge here. A welded shell makes them one continuous white surface.
+    Keep the stitch point at the panel. Tuck the hem under the neckline binding and leave its turned edge visible.
+    """
+    upper, lower, panel = "Band and collar L", "Hem band L", "Panel L"
+    faces = list(zip(SHEET.faces, PIECE))
+    upper_ids = {i for f, piece in faces if piece == upper for i in f}
+    lower_ids = {i for f, piece in faces if piece == lower for i in f}
+    panel_ids = {i for f, piece in faces if piece == panel for i in f}
+    seam = upper_ids & lower_ids
+    anchors = seam & panel_ids
+    if not (seam - anchors) or not anchors:
+        return {}
+
+    # At the three-piece corner MD puts one extra vertex on the binding side of the sewn panel edge.
+    # After smoothing it is less than 1 mm from the other two points. Close the slit before rolling the lip.
+    open_edges = {frozenset(edge) for edge in mdlib.open_edges(SHEET.faces)}
+    adjacent = neighbours(SHEET)
+    for a in sorted(anchors):
+        for i in sorted(adjacent[a] & (upper_ids - seam - panel_ids)):
+            if frozenset((a, i)) not in open_edges:
+                continue
+            candidates = {j for j in adjacent[i] & adjacent[a] & panel_ids
+                          if frozenset((i, j)) in open_edges and frozenset((a, j)) in open_edges
+                          and max((SHEET.verts[i] - SHEET.verts[k]).length for k in (a, j)) < .001}
+            if not candidates:
+                continue
+            j = min(candidates, key=lambda k: ((SHEET.verts[i] - SHEET.verts[k]).length_squared, k))
+            faces = [(tuple(j if k == i else k for k in f), piece) if piece == upper else (f, piece)
+                     for f, piece in faces]
+            faces = [(f, piece) for f, piece in faces if len(set(f)) == len(f)]
+            upper_ids.remove(i)
+
+    SHEET.faces = [f for f, _ in faces]
+    adjacent = neighbours(SHEET)
+    seam_positions = {i: SHEET.verts[i].copy() for i in sorted(seam)}
+    normals = {i: BT.find_nearest(q)[1] for i, q in seam_positions.items()}
+    copies = {}
+    thickness = {}
+    for i, q in seam_positions.items():
+        if i in anchors:
+            continue
+        n = normals[i]
+        across = sum((q - SHEET.verts[j] for j in sorted(adjacent[i] & (lower_ids - seam))), Vector())
+        across = (across - n * across.dot(n)).normalized()
+        j = len(SHEET.verts)
+        copies[i] = j
+        # The concealed hem allowance steps in so the visible shells can stack at the same overall hem height.
+        SHEET.verts.append(q + across * .0014 - n * .0026)
+        thickness[j] = .0007
+
+    for i in sorted((upper_ids | lower_ids) - seam):
+        q = SHEET.verts[i]
+        nearest = min(seam_positions, key=lambda j: (q - seam_positions[j]).length_squared)
+        distance = (q - seam_positions[nearest]).length
+        if i in upper_ids:
+            blend = max(0.0, 1.0 - distance / .013)
+            SHEET.verts[i] = q + normals[nearest] * (.0015 * blend)
+        elif i not in panel_ids:
+            blend = max(0.0, 1.0 - distance / .008)
+            SHEET.verts[i] = q - normals[nearest] * (.0010 * blend)
+    for i, q in seam_positions.items():
+        SHEET.verts[i] = q + normals[i] * .0015
+    SHEET.faces = [tuple(copies.get(i, i) for i in f) if piece == lower else f for f, piece in faces]
+    PIECE[:] = [piece for _, piece in faces]
+    return thickness
+
+
+lap_edge_thickness = turn_lap_edge()
+print(f"OUT overlap: {len(lap_edge_thickness)} vertices freed for the turned edge", flush=True)
+
+
+def open_nape_vent():
+    """Separate the cloth ends under the clasp while keeping the draped collar on the neck."""
+    left, right = ({i for f, name in zip(SHEET.faces, PIECE) if name == panel for i in f} for panel in PANELS)
+    seam = sorted(i for i in left & right if SHEET.verts[i].y < -.02 and SHEET.verts[i].z > 1.48)
+    if not seam:
+        return 0
+    ends = [SHEET.verts[i].copy() for i in seam]
+    copies = {}
+    for i in seam:
+        copies[i] = len(SHEET.verts)
+        SHEET.verts.append(SHEET.verts[i] - Vector((.0015, 0, 0)))
+    for ids, side in ((left, 1), (right - set(seam), -1)):
+        for i in sorted(ids):
+            q = SHEET.verts[i]
+            gap = min((q - end).length for end in ends)
+            if gap < .012:
+                SHEET.verts[i] = q + Vector((side * .0015 * (1 - gap / .012), 0, 0))
+    SHEET.faces = [tuple(copies.get(i, i) for i in f) if name == "Panel R" else f for f, name in zip(SHEET.faces, PIECE)]
+    return len(copies)
+
+
+print(f"OUT nape: {open_nape_vent()} vertices freed at the fastening", flush=True)
+on_band = {i for f, piece in zip(SHEET.faces, PIECE) if piece in BANDS for i in f}
+THICK = np.array([lap_edge_thickness.get(i, BAND_T if i in on_band else T_PANEL) for i in range(len(SHEET.verts))])
 SHEET.tags = [3 if n in BANDS else 1 for n in PIECE]
 def smooth_normals(rounds=4):
     """The sheet's vertex normals, each averaged with its neighbours' `rounds` times: the thickness goes out along

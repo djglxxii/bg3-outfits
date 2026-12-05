@@ -18,7 +18,8 @@ The method is references/marvelous-designer.md §8; the MD 2025.2 quirks behind 
   smaller and splits edges at points of its own; each drafted seam is sewn as the runs of traced lines along it, paired
   by where they lie (0..1 along the seam). A piece the tracer split badly is replaced by MD's mirror of its partner.
 - Measure (`measure_drape`, `measure_lines`): each piece at each saved frame: stretch against its pattern, gap to the
-  skin, how far it moved from where it was placed, its height span.
+  skin, how far it moved from where it was placed, its height span, and how deep it goes inside the body's convex hull
+  at its height (`hull_depth`: loose cloth lies on the tape line, not in the hollows).
 
 Units: MD's 2D board and its OBJ exports are mm; its OBJs are +Y up, +Z front. The workbench is metres, +Z up, +Y front.
 """
@@ -134,6 +135,14 @@ for p in range(pattern_api.GetPatternCount()):
 utility_api.SetSimulationLayerBasedCollisionDetection(True)
 for p in FROZEN:
     pattern_api.SetPatternFreeze(p, True)
+try:
+    SHRINK
+except NameError:
+    SHRINK = []
+for p, w in enumerate(SHRINK):
+    if abs(w - 100) > .05:
+        pattern_api.SetWidthShrinkagePercentage(p, w); pattern_api.SetHeightShrinkagePercentage(p, w)
+log["shrink"] = SHRINK
 utility_api.SetSimulationQuality(0, 0)
 def export(name):
     e = ApiTypes.ImportExportOption()
@@ -149,7 +158,8 @@ for n in STEPS:
 export_api.ExportZPrjW(ZPRJ, False)
 result = log
 """
-"""Sew PAIRS, give every piece FABRIC (a .zfab path), particle distance PD (mm) and its LAYER, freeze FROZEN, then
+"""Sew PAIRS, give every piece FABRIC (a .zfab path), particle distance PD (mm) and its LAYER, freeze FROZEN, set
+SHRINK (optional, % per piece: `shrinkage`), then
 simulate on the CPU solver to each frame count in STEPS, writing the thin drape as DRAPE + "start" / + str(n) + ".obj",
 and save ZPRJ."""
 
@@ -275,6 +285,14 @@ def pair_runs(A, B):
     return pairs, left
 
 
+def shrinkage(fit, order):
+    """Per piece, the shrinkage (%) that brings the simulated cloth back to its drafted size after the traced import
+    rescaled it (`sew_by_position`'s fit): 100 x draft / MD. A piece that can't be placed at its cut area without
+    entering the body (a half-skirt whose cut hangs inside the hips' width until it settles) comes in bigger; shrinkage
+    simulates it at its cut size (the Kunoichi skirt, 2026-12-05)."""
+    return [round(100 * float(np.mean(fit[n]["scale"])), 2) for n in order]
+
+
 def sew_by_position(outlines, placed, order, seams):
     """PAIRS for SIMULATE from the traced pieces. placed: READ_LINES's pieces in MD's `order` (`placed_order`); seams as
     for `build_plan`. Returns (pairs, fit, report): fit has each piece's lines, worst point distance (mm), scale and
@@ -283,6 +301,10 @@ def sew_by_position(outlines, placed, order, seams):
     fit = {}
     for n, pc in zip(order, placed):
         lines, e, sc, total = traced_on_outline(outlines[n], pc)
+        # the importer scales a piece to the area it was placed at (`shrinkage` undoes it in the simulation); compare
+        # its lines with the draft's at the draft's scale
+        k = float(np.mean(sc))
+        lines = [(i, ln * k, s0, s1) for i, ln, s0, s1 in lines]
         fit[n] = dict(lines=lines, worst=e, scale=sc, total=total)
     pairs, report, used = [], [], set()
     for a, a1, a2, b, b1, b2 in seams:
@@ -355,6 +377,51 @@ def clearance(P, B, BN):
     return out
 
 
+def convex_hull_2d(P):
+    """The convex hull of 2D points, counter-clockwise (monotone chain)."""
+    P = sorted(set(map(tuple, np.round(P, 3))))
+    if len(P) < 3:
+        return np.array(P)
+
+    def cross(o, a, b):
+        return (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0])
+    lo, hi = [], []
+    for q in P:
+        while len(lo) >= 2 and cross(lo[-2], lo[-1], q) <= 0:
+            lo.pop()
+        lo.append(q)
+    for q in reversed(P):
+        while len(hi) >= 2 and cross(hi[-2], hi[-1], q) <= 0:
+            hi.pop()
+        hi.append(q)
+    return np.array(lo[:-1] + hi[:-1])
+
+
+def hull_depth(P, B, dz=10.0):
+    """How far each point lies inside the body's convex hull at its height (mm; negative outside): the hull is the
+    tape-measure line round the body's section in a slab dz thick. Loose cloth falls off the body and is taut across
+    hollows: anything that hangs, or is pulled round the body (a drawstring, a waistband), lies on or outside this line.
+    A hanging piece deep inside it follows a contour it should bridge (references/marvelous-designer.md §6; the
+    Kunoichi skirt's channel, drape c: 26 mm into the hollow above the cleft). Give an avatar without the arms, or the
+    hull spans the gap between arm and body."""
+    out = np.full(len(P), -1e9)
+    for z0 in np.arange(np.floor(P[:, 2].min() / dz) * dz, P[:, 2].max() + dz, dz):
+        m = (P[:, 2] >= z0) & (P[:, 2] < z0 + dz)
+        if not m.any():
+            continue
+        sl = B[(B[:, 2] >= z0 - dz / 2) & (B[:, 2] < z0 + 1.5 * dz)][:, :2]
+        if len(sl) < 3:
+            continue
+        H = convex_hull_2d(sl)
+        A, Bq = H, np.roll(H, -1, axis=0)
+        e = Bq - A
+        L = np.maximum(np.linalg.norm(e, axis=1), 1e-9)
+        q = P[m][:, :2]
+        d = (e[None, :, 0] * (q[:, None, 1] - A[None, :, 1]) - e[None, :, 1] * (q[:, None, 0] - A[None, :, 0])) / L
+        out[m] = d.min(1)                       # inside a CCW hull every edge's distance is positive: the nearest edge
+    return out
+
+
 def measure_drape(frames, avatar):
     """frames: [(label, drape OBJ path)], the first as placed (SIMULATE's "start"). Each piece's UV scale is fitted on
     each axis from the piece as placed; then at every frame its stretch against that pattern (p5/p50/p95 %), its gap to
@@ -387,7 +454,7 @@ def measure_drape(frames, avatar):
             st = 100 * (d3 / np.maximum(d2, 1e-9) - 1)
             cl = clearance(V[vi], B, BN)
             mv = np.linalg.norm(V[vi] - D0[0][vi], axis=1)
-            rows.append((fr, name, np.percentile(st, [5, 50, 95]), cl, mv, V[vi]))
+            rows.append((fr, name, np.percentile(st, [5, 50, 95]), cl, mv, V[vi], hull_depth(V[vi], B)))
     return rows
 
 
@@ -399,10 +466,13 @@ def measure_lines(rows, frames, height_offset_cm=0.0):
         for r in rows:
             if r[0] != fr:
                 continue
-            _, name, st, cl, mv, P = r
+            _, name, st, cl, mv, P, hd = r
             out.append(f"  {name:20s} stretch vs pattern p5/p50/p95 {st[0]:+5.1f} {st[1]:+5.1f} {st[2]:+5.1f}%  "
                        f"skin gap p5/p50/p95 {np.percentile(cl, 5):5.1f} {np.percentile(cl, 50):5.1f} "
                        f"{np.percentile(cl, 95):5.1f} mm (inside {100 * np.mean(cl < 0):4.1f}%)  moved p50/p95/max "
                        f"{np.percentile(mv, 50):5.1f} {np.percentile(mv, 95):5.1f} {mv.max():5.1f} mm  "
                        f"z {P[:, 2].min() / 10 + height_offset_cm:5.1f}-{P[:, 2].max() / 10 + height_offset_cm:5.1f} cm")
+            k = int(np.argmax(hd))
+            out.append(f"  {'':20s} inside the body's hull (tape line) p95/max {max(np.percentile(hd, 95), 0):5.1f} "
+                       f"{max(hd[k], 0):5.1f} mm, deepest at z {P[k, 2] / 10 + height_offset_cm:5.1f} cm x {P[k, 0] / 10:+5.1f}")
     return out

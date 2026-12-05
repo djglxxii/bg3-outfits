@@ -8536,3 +8536,197 @@ stood off at its radius.
 - Evidence: `tools/import_kunoichi_made_top.py` (cut_laps), `tools/uv_kunoichi.py` (the not-a-disc report),
   `tools/create_kunoichi_top_cords.py` (NAPE_WIN); `docs/validation.md`, Kunoichi 1.0.0.7
 - Status: open
+
+### 2026-12-04 · Modelling · A hidden layer is cut from under everything that covers it, and what covers it lies where it was (Kunoichi lap fix)
+In game on 1.0.0.7 the band's lapped end looked "detached" from the side and "crumpled up" at its seam corner (the
+user). Three causes, each found by colouring the built top by pattern piece and hiding one piece at a time: (1) the
+hem band beneath was cut from under the band only, so the panel's corner and the other hem band, lying on it in the
+drape (0.2-0.6 mm), were lifted 3.5-6.5 mm over it, and the corner stood out through the band as a fin; (2) the band's
+end stood where MD left it, 3 mm over the hem band, so with the hem band cut it bridged the waist 7-9 mm off the skin
+with nothing under it; (3) the tidy step that keeps a cut piece's largest part dropped the hem band's tail beyond the
+band (8 faces), leaving skin between the panel and the band's tip. Fix: cut the hidden layer from under every piece
+that covers it, lay the covering piece on the hidden layer's surface (fading out over 8 rings), keep any real part
+of the cut piece, and smooth every piece within 12 mm of a three-piece seam corner together. Bands' self-crossings
+83 -> 23, top x bands 108 -> 96. Clay: `projects/kunoichi/review/lap-fix-clay.png`.
+- Evidence: `tools/import_kunoichi_made_top.py` (lay_lap, cut_laps)
+- Status: open (not yet seen in game)
+
+### 2026-12-04 · Working with the user · Skin-tight pieces come out right; pieces that hang off the body read as "off"
+The user's reading of the outfits so far: "clothing that hugs the skin, like the shorts and boots, etc all turn out
+great. but anything that needs to hang off the body always looks 'off'". The exceptions were draped in Marvelous
+Designer: the Pop Princess leg warmers (first drape passed) and the Kunoichi top (1.0.0.5 passed). The Kunoichi faults
+after that were in the import, where the thin drape gets its thickness and overlapping layers are lifted and cut
+apart, not in MD's drape. Proposal [mine, untried]: give each MD fabric its real collision thickness (about 1.5 mm
+panels, 3 mm bands) so layers come out stacked, and the import needs less lifting and cutting.
+- Evidence: this conversation; `docs/validation.md`, Kunoichi 1.0.0.8
+- Status: open
+
+### 2026-12-04 · Modelling · Give the upper binding its own edge at a wrap overlap (Kunoichi)
+
+The 1.0.0.8 in-game screenshot showed the white diagonal trim blending into the white hem. A clay render with each
+pattern piece coloured separately identifies the visible junction as the left neckline binding against the left hem
+band. The position weld and shared thickness leave no turned edge there, so lowering the flap and trimming the hidden
+right hem alone did not resolve the visible join.
+- Evidence: `docs/validation.md`, Kunoichi 1.0.0.8; the user's right three-quarter screenshot and the colour-coded
+  close-up in `reference/game/kunoichi/overlap-baseline/`.
+- Status: open
+
+### 2026-12-04 · Fit · Trace the closures and what they hold before approving a draped top (Kunoichi)
+
+The Kunoichi panels have bust darts and reach the nape, where the straps are sewn together under the bow. The collar
+slit resembles the reference, but there is no working opening in the draft. At the ribs both long cord runs reach the
+centre bow, but each short upper run stops with a 5 mm centreline gap at the side junction and no loop. Right eyelets
+all land on the under-panel; the lowest is 11 mm from the outer binding. The outer corner is held by the drafted seam
+into the opposite hem, not by the lacing. The MD simulation froze the hems and used the since-removed back band, so it
+does not verify support from the current ties. A garment check should trace the fastening points and look with the body
+hidden, then simulate the same closures that will actually ship.
+- Evidence: [sew plan](../tools/kunoichi_md_made.py#L167), [cord routing](../tools/create_kunoichi_top_cords.py#L258),
+  the installed-version views in `reference/game/kunoichi/construction-audit/`, and the local
+  `reference/game/kunoichi/cord-construction-probe.py`.
+- Status: open
+
+### 2026-12-04 · Fit · The Kunoichi hem moves when released without its lacing
+
+Opened a copy of drape d through md-mcp, removed the back band and released all freezes. In 360 CPU simulation frames,
+the left and right hem bands moved a median 29.7 and 20.6 mm, and the outer binding moved up to 54.1 mm. The original
+nape seam stood in for a closed clasp. The test had no lacing tension, so it establishes that the hem needs the ties.
+The live scene was saved to a recovery copy before the test and reloaded afterward.
+- Evidence: `reference/game/kunoichi/closure-drape-check/released-measurements.txt`.
+- Status: open
+
+### 2026-12-04 · Skinning · A small cord junction must not inherit weights from a distant tassel (Kunoichi)
+
+The new side-lace knot has 86 vertices, a count the bow skinner also sees on tassel parts. The first posed export
+moved the knot on the distant bow tail's weights. A component must be near a tail tip before it borrows its weights.
+- Evidence: [bow skinning](../tools/skin_kunoichi.py#L286), `reference/game/kunoichi/poses-closures.log`.
+- Status: open
+
+### 2026-12-04 · Modelling · Check what holds each piece before refining its drape or texture (Kunoichi 1.0.0.9)
+A Codex session, asked by the user to look at the 1.0.0.8 top, found the faults were construction, not drape: the lap's
+binding and hem band shared a welded edge and read as one strip; a short lace ended short of the long run it should
+tie into; the collar slit at the nape had no fastening. It fixed each by giving it what holds it (a turned edge over
+a tucked hem, a knot, a hook-and-eye), and checked the ties matter: hems released in MD without lacing tension moved
+2-3 cm. Before refining a drape or a texture, name for every piece what holds it there and make that visible. The
+user: "good enough".
+- Evidence: `docs/validation.md`, Kunoichi 1.0.0.9; `projects/kunoichi/review/top-closures.png`
+- Status: open
+
+### 2026-12-04 · Working with the user · Audit every change for whether it could exist, before showing it
+The user, after 1.0.0.9: "you absolutely need to audit what you've changed to confirm that it structurally makes
+sense. What you had created previously could not exist in reality." They have raised this before. 1.0.0.8 passed my
+checks (clay renders, crossing counts, skin gaps) and still welded a binding to the hem band it lapped over, left a
+lace ending in the air, and gave the collar no opening. Proposed gate [mine]: with every clay or build, a table of
+each piece: held by (seam, knot, fastener), over or under what, edge finish, how the garment opens; a row with no
+real answer is fixed before anything is shown.
+- Evidence: `docs/validation.md`, Kunoichi 1.0.0.8 and 1.0.0.9; memory `structural-audit`
+- Status: folded into the skill's SKILL.md ("First, every time: the construction audit", at the top) and AGENTS.md (2026-12-04)
+
+### 2026-12-04 · Modelling · Every cord end goes somewhere: an eyelet, a knot, a bead (Kunoichi top, 1.0.0.10 clay)
+The construction audit of the 1.0.0.9 top found every cord end unfinished: laces stopped on the cloth as pegs with cut
+tips, the bows' loops were closed rings cut open by the knot ball with their cut ends standing out of it, tails began
+just outside the ball, and each tassel's ring, bead and skirt were three solids with 1-2 mm gaps. Built as the cord
+each is: a lace turns about the hole's rim and goes in square, its end under the panel (the painted hole must be wider
+than the cord: 2.4 mm against a 2.2 mm cord, not 1.6); a bow's loop is cord folded back with both ends inside the
+knot; tails start inside it; a tassel's head is threaded on the tail's end and its skirt grows out of the head; the
+knot sits on top of the runs it ties and its loops are lifted over them (laid on the skin they passed through the
+runs). Open edges on the top's cords went from 136 to 48, all of them hidden inside tassel heads.
+- Evidence: `tools/create_kunoichi_top_cords.py` (into_eyelet, into_knot, over_runs), `tools/kunoichi_lib.py`
+  (bow ends_in_knot, tassel threaded); `projects/kunoichi/review/top-1010-clay.png`
+- Status: open
+
+### 2026-12-04 · Modelling · A cord laid along facet normals reads as lumpy; smooth the normals along it (Kunoichi)
+Offset point by point along each body facet's own normal, a cord stepped from facet to facet. Offsetting along normals
+smoothed along the cord's length (10 rounds), then pushing out only where it came nearer the surface than its
+clearance (nearest distance to the top and the skin), gives a cord that runs smooth over the facets as one under
+tension does. A bow's loops placed the same way kinked; smoothing them along their length and pushing out again fixed
+them too.
+- Evidence: `tools/create_kunoichi_top_cords.py` relax(); `tools/kunoichi_lib.py` bow()
+- Status: open
+
+### 2026-12-04 · Tooling · A section centre taken from a vertex band jumps at the underbust; smooth it in height
+`cy(z)`, the body's section centre from the vertices within 6 mm of z, jumped by centimetres where the breasts'
+vertices entered and left the band, and every point placed by angle about it jumped too: a back run went 7 mm
+backwards in x and kinked, the kink seen in every earlier render of the back. Smoothed along z (a Gaussian of 1 cm on a
+2 mm grid) the run is monotonic and the eyelets did not move. Any per-height measurement that places geometry should
+be smooth in height before it is used.
+- Evidence: `tools/create_kunoichi_top_cords.py` _cy_raw / cy
+- Status: open
+
+### 2026-12-04 · Modelling · A wrap's lapped end is held by the side closure: run it to the edge and lace through it (Kunoichi)
+In game (1.0.0.10) the user circled the wrap band's end at the laced side: "what is holding these together here?
+Velcro?" The drape cut it on a slant to a point touching the side edge only at the hem, so the lowest eyelet sat above
+it in the panel and nothing joined the two layers. The user's own instinct: "one of the eye hooks/strings should be
+attached here". Squared along the laced edge (rising 8 mm over the hem band beneath, which it now covers), with the
+lowest eyelet through it, the lacing holds the overlap closed. When an overlapping layer ends at an opening, its end
+belongs to that opening's closure. The user then made it an audit question: "If a garment has overlapping pieces,
+always consider what is holding them in place". My audit had passed the corner on layer order alone, so the question
+is now its own rule in the construction audit (AGENTS.md; the skill's SKILL.md, "First, every time").
+Same day, the next build: a side bow placed at a height read off the pack (127 cm) sat 3 cm under the top's hem, on
+bare skin; the audit row said "sewn on at its knot" without naming what it touched. The user: "stray string tie
+stuck to the side". "Held by" must name a piece the part actually meets on the built mesh: measure the nearest
+garment surface from its knot or end before writing the row (1.0.0.12, `docs/validation.md`).
+- Evidence: `tools/import_kunoichi_made_top.py` square_lap_end, `tools/create_kunoichi_top_cords.py` lap_end;
+  `projects/kunoichi/review/lap-end-laced.png`
+- Status: open
+
+### 2026-12-05 · Design · Many pointed tips, each with a tassel, read in game as a jester's costume (Kunoichi)
+The first Kunoichi skirt (four hanging panels, each cut to a point with white binding and a tassel at the tip) matched
+its picture, but in game the user: "it looks like a jester's costume ... in-game it looks silly". The picture showed
+the points half hidden by the pose and the drape; worn and moving, the repeated white-bound zigzag with a bobble on
+every point is the jester's motley. Before building, count the hanging tips and the danglers on them, and ask how
+the piece reads from a game camera, not only whether it matches the picture.
+- Evidence: `docs/validation.md`, Kunoichi 1.0.0.12 in-game note; `tools/create_kunoichi_skirt.py`
+- Status: open
+
+### 2026-12-05 · Marvelous Designer · A gathered seam: place the piece at its cut size; place it clear of the body (Kunoichi skirt)
+Two things the drafted skirt (front panel and back half-skirt on drawstring channels) taught:
+- MD's traced import (`ImportObjectType = 2`) scales a piece to the size it is placed at in 3D. Each panel was cut 15%
+  wider at its top than its channel, to gather [mine], but placed with its top on the channel: MD made the front -5.4% and
+  the back -9.9%, the gather was gone, and `mdsew.sew_by_position` found no run of the right length, so nothing was sewn
+  and the panels fell to the floor (drape b). Placed at full size, the top edge standing out from the channel about the
+  hips' axis, the import is within 0.6% and the seam pulls the edge in and gathers it (drape c).
+- A piece placed through the body comes out drawn into its hollows. The half-skirt ruled straight from channel to hem
+  started 25% inside the seat; MD pushed it out and left it pinched into the cleft (drape a). Placed with every point at
+  least 12 mm off the body under and above it [mine], it hangs from the seat across the hollow, as cloth does.
+- Evidence: `tools/kunoichi_md_skirt.py` (wide, the back's placement), `projects/kunoichi/review/skirt-md-c.png`
+- Status: open
+
+### 2026-12-05 · Audit · Loose cloth lies on the tape-measure line, not in the hollows (Kunoichi skirt)
+The drawstring channel of the new skirt was built 4 mm off the skin at each angle round the hips. It dipped 26 mm into
+the hollow above the cleft, and the gathered half-skirt under it followed the crease down. The user, looking in MD:
+"Why would the rear panel follow the buttocks crease exactly?" A cord pulled round the hips is taut and lies on the
+section's convex hull; the Eternal dress's back dips 11-14 mm there and is flat 5 cm lower. Built on the hull (+4 mm),
+the channel runs straight across (drape d). The user then asked for it as an audit rule: it is in the construction
+audit (SKILL.md, AGENTS.md), and `mdsew.hull_depth` reports each drape's depth inside the hull (drape c: channel 17.6
+mm, half-skirt 24.7; drape d: 0 and 10.4, the 10.4 a gather fold at the centre just under the channel).
+- Evidence: `tools/kunoichi_md_skirt.py` (hull_r), `.claude/skills/bg3-outfit-blender/scripts/mdsew.py` (hull_depth)
+- Status: folded into the outfit skill's SKILL.md ("First, every time") and references/marvelous-designer.md §6, and AGENTS.md (2026-12-05)
+
+### 2026-12-05 · Marvelous Designer · A half-skirt off the seat: flare it, don't gather it, and give it a deep channel (Kunoichi skirt)
+After the channel went onto the hull, the half-skirt still dipped inside the tape line just under the channel at the
+centre back (drape d, gathered 15%, flare 1.15: 10.4 mm, 0.81% of its points over 5 mm). Gathering puts its folds
+exactly there. Ungathered, an annular sector needs a flare of about 1.32 or more for its hem to clear the hips (1.15
+gave a 576 mm hem against about 660 needed); at 1.35 the dip fell to 8.7 mm, 0.29% (drape e). A 30 mm channel instead
+of 20 [mine] holds the top edge flat over a deeper band and leaves 6.0 mm over 4 points (drape f). Also: MD's importer
+rescaled the ungathered piece by +6.15% and the sew failed; `mdsew.shrinkage` now reads each piece's scale and the
+drape sets it back, and `sew_by_position` matches the traced lengths at that scale.
+- Evidence: `tools/kunoichi_md_skirt.py` (back_gather, back_flare, channel_mm), `projects/kunoichi/review/skirt-md-back-de.png`, `projects/kunoichi/review/skirt-md-f.png`
+- Status: open
+
+### 2026-12-05 · Release · Refits for a modded body: how Dulcet installs, and how refits for it ship
+A player asked for Dulcet A refits (Nexus message, 2026-12-05). Dulcet Bodies (Nixmori, Nexus 6368) is a softer
+Body Type 1 ("Shape1": humans, half-elves, elves, drow, githyanki, tieflings) in two shapes, A (pear) and B
+(hourglass), one at a time. It installs in one of two ways. The **standalone pak** replaces the body for every Body Type 1
+character, companions included; it conflicts with other body-shape mods because they edit the same files. The
+**Unique Tavs** version changes only the player's own Tav. Refits ship in two ways on Nexus:
+- **New items in a container** in the Tutorial Chest and at traders (Alvenia's Wardrobe 18915, Edgy Dulcet refits 6920,
+  Dulcet's own clothes). These work with both installs, and companions keep the normal items. Nixmori avoids
+  replacers for exactly this reason: a companion's body may not be Dulcet.
+- **An override patch** loaded after the original outfit (the Dark Consort patch). It's simplest, but under Unique
+  Tavs a companion wearing the outfit gets a Dulcet-shaped mesh on a vanilla body.
+Alvenia's Wardrobe ships two versions, one for Unique Tav body textures and one for vanilla. Visible skin in a refit
+should match the player's body textures.
+- Decided (the user, 2026-12-05): if a Dulcet refit is ever made, it ships as new items, the form players usually
+  prefer, and on Nexus only.
+- Evidence: the Nexus descriptions of 6368, 18915 and 6920, read 2026-12-05
+- Status: open

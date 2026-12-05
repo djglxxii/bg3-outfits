@@ -12,11 +12,6 @@
       "detail": ""
     },
     {
-      "status": "warn",
-      "check": "armature in pose position",
-      "detail": "armature is set to Rest Position; poses were forced for this check only"
-    },
-    {
       "status": "ok",
       "check": "bone export order",
       "detail": "82 bones, unique order"
@@ -54,7 +49,7 @@
     {
       "status": "ok",
       "check": "texel density",
-      "detail": "1737 texels/m at 2048; target at least 1300"
+      "detail": "1438 texels/m at 2048; target at least 1300"
     },
     {
       "status": "ok",
@@ -77,9 +72,9 @@
       "detail": ""
     },
     {
-      "status": "warn",
+      "status": "fail",
       "check": "no self-intersecting faces",
-      "detail": "1811 faces cross other faces of the garment (dark crumples and flicker in game); by design: the 4314 crossing pairs of the model's joints"
+      "detail": "1977 faces cross other faces of the garment (dark crumples and flicker in game)"
     },
     {
       "status": "ok",
@@ -89,34 +84,34 @@
     {
       "status": "warn",
       "check": "faces point away from the body",
-      "detail": "18472 faces within 3 cm of the skin face into it; recalculate normals unless they are a deliberate inner rim or two-sided card"
+      "detail": "17426 faces within 3 cm of the skin face into it; recalculate normals unless they are a deliberate inner rim or two-sided card"
     }
   ],
   "metrics": {
-    "vertices": 48765,
-    "faces": 59440,
+    "vertices": 26758,
+    "faces": 37049,
     "bones": 82,
-    "uv_fill_percent": 48.0,
+    "uv_fill_percent": 14.4,
     "uv_overlap_percent": 0.01,
     "uv_folded_triangles": 0,
     "uv_triangles_wound_against_their_side": 0,
-    "texels_per_metre_at_2048": 1737,
-    "triangles": 95180,
-    "edge_length_p95_mm": 7.6,
-    "edges_over_15mm_percent": 0.1,
-    "self_intersecting_faces": 1811,
+    "texels_per_metre_at_2048": 1438,
+    "triangles": 52108,
+    "edge_length_p95_mm": 6.7,
+    "edges_over_15mm_percent": 0.0,
+    "self_intersecting_faces": 1977,
     "body": "HUM_F_NKD_Body_A_Mesh",
     "rest_offset_mm": {
-      "p5": 2.6,
-      "median": 11.4,
-      "p95": 72.2
+      "p5": 1.6,
+      "median": 7.5,
+      "p95": 18.8
     },
-    "inward_facing_faces_near_body": 18472
+    "inward_facing_faces_near_body": 17426
   },
   "poses": {},
   "summary": {
     "fail": 1,
-    "warn": 2,
+    "warn": 1,
     "ok": 15
   }
 }

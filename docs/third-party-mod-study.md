@@ -610,3 +610,24 @@ Wings (`HUM_F_Crimson_Wings_Body_Queen_02`), Crimson Monarch (`HUM_F_Modokawa_Dr
 - **Neck:** none takes a wide panel round the back of the neck. The panels narrow to a thin strap or cord (Eternal,
   Crimson Wings) or end in a separate collar that covers the join (Tactical's crossing straps into a high collar,
   Crimson Monarch's choker with rings, Secret Therapy's collar with a ribbon tie at the back).
+
+## How Queen's Garments was made: a pattern tool, finished in Blender
+
+Studied on 2026-12-04 at the user's question (did Skirbie use Marvelous Designer?), from the same extract.
+
+- **Exporter** [read from each GR2's ArtToolInfo through LSLib]: 274 of the mod's GR2 records name the BG3 Blender
+  addon's Collada exporter, 18 name no tool, and the one with FBX 7.5 is Larian's own Succubus underwear. So every
+  garment left Blender; the file says nothing about what made the cloth before that.
+- **Mesh signature** [`tools/mesh_signature.py`: the share of triangle corners within 5 deg of 90, within 10 deg of
+  60, and the edge lengths' spread]: our own MD drape (triangle mesh) 0.05-0.07 right, 0.38-0.44 near 60, edge cv
+  0.20; Larian's garments 0.06-0.18 right, 0.17-0.29 near 60; the Queen dresses and skirts 0.12-0.25 right, 0.12-0.30
+  near 60. The angles alone tell quads from MD's default triangles, not one tool from another.
+- **UVs** [`reference/game/mods-gltf/eqlngerie/review/uv-pattern-vs-md.png`]: the Eternal dress's outer layer and the
+  Chic skirt are laid out as flat sewing-pattern pieces (front and back panels, a waistband as a long strip) covered by
+  an even grid that runs with the grain. Larian's Bandit skirt is an unwrap: irregular islands of uneven triangles. A
+  grid that follows a pattern piece's grain is what a pattern tool's quad output gives: MD's (or CLO's) quad mesh, or a
+  Blender pattern add-on that sews and simulates flat grid panels. Which one is not readable from the files.
+- **Kitbashing:** some meshes are Larian's (`HUM_F_ARM_Robe_Umberlee_*`, `OLD_HUM_F_ARM_Nightsong_*`, a dining knife
+  as an accessory); others are named in a scheme of its own (`Body.Skirt.Front.CL`, `.BD`, `Cloak.Fur.LG`).
+- **For us** [mine, untried]: MD can export a quad mesh instead of its triangles; a grain-aligned quad grid would give
+  cleaner UVs and cleaner thickening than the triangle drape the Kunoichi top uses.

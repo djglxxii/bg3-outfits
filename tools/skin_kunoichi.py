@@ -7,19 +7,16 @@ pieces and so drop the weights:
 Method: references/skinning.md of the bg3-outfit-blender skill. Each piece by what it is:
 
 Top and Skirt (KN_Clothes)
-- KN_Skirt hangs from the hips in panels, skinned (no cloth: decided 2026-12-03). The skin's weights at the nearest place,
-  each side reading its own half of the body and never an arm or hand (the hands hang beside the side panels), averaged
-  over SKIRT_SIGMA within each panel below the slits' tops (the panels part at the slits) [example: Dragon Officer tunic's
-  skirt, 35 mm, passed in game]. Toward the centre line the apron and the back panel take the mean of their own weights
-  and the other leg's, half and half at the centre, their own from MID_X out [example: Dragon Officer, 5 cm: "The
-  clipping issue is largely resolved and I'm satisfied"].
-- KN_SkirtPiping: the skirt's weights at its nearest point (a trim follows what it is bound on).
-- KN_SkirtTassels: each tassel rigid, on the skirt's weights where it hangs (its loop's top).
-- KN_Belt: the cord ring on the skirt's weights under it; the bow (knot and loops) rigid on the skirt's weights under the
-  knot; its tails lie on the apron, handed over from the knot's set to the apron's own from TAIL_IN to TAIL_OUT from the
-  knot; each tassel rigid on its tail's end.
-- KN_Brief: the Aerobics leotard's own weights (the shell is its faces, cut; the leotard passed in game). The hip cords lie
-  under the skirt's held part, always covered, so they take the skirt's weights: on the skin's they crossed it in the idle.
+- KN_Skirt (since 2026-12-05, tools/import_kunoichi_md_skirt.py): the channels and the two panels sewn to them, one
+  cloth mesh in game with KN_Skirt_Proxy, its inner face. The skin's weights round each point (20 mm, thighs given to
+  the pelvis) down to the panels' tops, then the hang: SKIRT_LEGS of each thigh by z .80 [example: Mulhorandi's hang].
+  KN_ClothFree: 0 on the channels and above HOLD; the proxy grades to 1 over SKIRT_EASE; the drawn mesh is 0 or 1.
+- KN_Sash: the cord on the channels' weights; the bow rigid on the channel's at its knot; the tails handed over to the
+  skin under them; each end's knot rigid on its tail's end.
+- The first skirt (KN_Skirt's four panels, KN_SkirtPiping, KN_SkirtTassels, KN_Belt) is kept as v1_ in v1_KN_Skirt.
+- KN_Brief: the Aerobics leotard's own weights (the shell is its faces, cut; the leotard passed in game). The hip cords
+  took the first skirt's weights, which always covered them; the new skirt leaves the hips open, so they take the
+  leotard's and the skin's.
 - KN_Top: a close top with no sleeves: skinlib.fitted_top_weights (the Y2K tee's numbers, as the Mosh Pit crop top),
   trims on the shell's surface.
 - KN_TopBands (collar strap with its neck loop, hem band), KN_TopCords (side lacing, the cords across the back) and
@@ -76,6 +73,14 @@ LAYER_R, LAYER_Z, HEM_R = .010, 1.45, .012           # [mine] the panels' overla
 BAND_SIGMA = .006                                   # bands and cords on the skin [example: a neck band, 6 mm]
 CROSS_SIGMA = float(OPT.get("cross-sigma", .012))   # the back's cords, which cross each other: one smoothed field [mine]
 CORD_SIGMA = .008                                   # the belt and hip cords along their run [mine: about 2x their radius]
+SKIRT_NEAR = .020                                   # the skirt's skin weights averaged over this [example: Mulhorandi, 20 mm, passed in game]
+HANG_TOP = (.98, 1.05)                              # the skin's weights above, the hang below [mine: the channels' seam at 1.065]
+SKIRT_LEGS = float(OPT.get("skirt-legs", .5))        # the thighs' share by z .80 [mine]
+HOLD = .97                                          # the panels pinned above this [example: the Mulhorandi wrap's hold, passed in game].
+                                                    # 1.045 (2 cm under the channels' seam) left the rows within two rings of
+                                                    # the simulated cloth 33-48 mm inside the body's colliders at z 1.00-1.06,
+                                                    # a shelf in the making (references/cloth.md §3); at .95-1.00, 18-22 mm
+SKIRT_EASE = (.12, .25)                             # graded to free over this, front panel and back half-skirt [example: Sock Hop 12 cm in front, Mulhorandi 25 behind]
 TAIL_IN, TAIL_OUT = .015, .060                      # bow tails: the knot's set to here, their surface's from here [mine]
 NAPE_TAIL = (.005, .025)                            # the nape bow's tails lie on the upper back from just under the knot:
                                                     # on the knot's set to 60 mm, the back came 16 mm through them with the
@@ -256,8 +261,8 @@ def bows(o, P, base, tail_in=TAIL_IN, tail_out=TAIL_OUT):
     tails = []
     small = []
     for i in rest:
-        if len(i) in (96, 86, 61):
-            small.append(i)
+        if len(i) in (96, 86, 61, 73):                         # 73: a threaded tassel's skirt (kunoichi_lib.tassel,
+            small.append(i)                                    # threaded; its head is the 86-vertex ball)
             continue
         if not knots:
             continue
@@ -284,7 +289,10 @@ def bows(o, P, base, tail_in=TAIL_IN, tail_out=TAIL_OUT):
         ends = [(np.linalg.norm(P[t][np.argmin(P[t][:, 2])] - c), t) for t in tails]
         if not ends:
             continue
-        _, t = min(ends, key=lambda e: e[0])
+        distance, t = min(ends, key=lambda e: e[0])
+        if distance > .045:                                    # a tassel must hang near the end of its cord
+            W[i] = base[i].mean(0)                             # a small fastening follows its own support
+            continue
         lo = t[np.argsort(P[t][:, 2])[:8]]
         W[i] = W[lo].mean(0)
         found["tassels"] += 1
@@ -308,81 +316,72 @@ def edge_lengths(o, P):
 
 # ==================================================================================================== Top and Skirt
 if ONLY in (None, "clothes"):
+    # The skirt since 2026-12-05 (tools/import_kunoichi_md_skirt.py): one cloth mesh, the two channels and the panels
+    # sewn to them, moved in game by KN_Skirt_Proxy (the drape's own sheet: KN_Skirt's inner face, vertex for vertex).
+    # Its weights are what skinning gives the pinned part and the drive's target for the free part (references/cloth.md
+    # §3; tools/mulhorandi_lib.py hang): the skin's weights round each point (SKIRT_NEAR, arms left out, each side its
+    # own half) with the thighs' share given to the pelvis, down to HANG_TOP; under it, more and more of each thigh
+    # (left and right blended across the middle), SKIRT_LEGS of it by z .80, the rest on the pelvis.
+    # The first skirt's weights (four panels, skinned, no cloth) went with it into v1_KN_Skirt.
     sk = bpy.data.objects["KN_Skirt"]
     P = verts(sk)
-    # panels: the parts below the slits' tops, by connectivity
-    below = P[:, 2] < APEX - .001
-    lab = -np.ones(len(P), int)
-    par = np.arange(len(P))
-
-    def fnd(a):
-        while par[a] != a:
-            par[a] = par[par[a]]
-            a = par[a]
-        return a
-    for e in sk.data.edges:
-        a, b = e.vertices
-        if below[a] and below[b]:
-            ra, rb = fnd(a), fnd(b)
-            if ra != rb:
-                par[ra] = rb
-    roots = np.array([fnd(i) for i in range(len(P))])
-    for k, r in enumerate(np.unique(roots[below])):
-        lab[below & (roots == r)] = k
-    sizes = {k: int((lab == k).sum()) for k in np.unique(lab[lab >= 0])}
-    out("skirt panels below the slits' tops:", sizes)
-    SL = skin(lambda t, c: c.x > -.01 and .45 < c.z < 1.25 and arm_ok(t))
-    SR = skin(lambda t, c: c.x < .01 and .45 < c.z < 1.25 and arm_ok(t))
-    W = np.zeros((len(P), len(BONES)))
+    SL = skin(lambda t, c: c.x > -.01 and .80 < c.z < 1.25 and arm_ok(t))
+    SR = skin(lambda t, c: c.x < .01 and .80 < c.z < 1.25 and arm_ok(t))
+    N = np.zeros((len(P), len(BONES)))
     left = P[:, 0] >= 0
-    W[left] = SL.many(P[left])[0]
-    W[~left] = SR.many(P[~left])[0]
-    W = gauss(P, W, SKIRT_SIGMA, lab)
-    # below the hip crease the panels turn with their thigh: the leg bones' share only, from LEG_FROM down, wholly from
-    # LEG_FULL [example: the Pop Princess pleats, passed in game]. On the skin's own weights the apron and side panels went
-    # into the thighs in the crouch and the fall, and their piping and tassels stayed outside in the air.
-    legm = np.array([b.startswith(("Hip", "Knee")) for b in BONES])
-    leg = W * legm
-    ls = leg.sum(1, keepdims=True)
-    leg = np.where(ls > 1e-6, leg / np.maximum(ls, 1e-9), W)
-    g = smooth((LEG_FROM - P[:, 2]) / (LEG_FROM - LEG_FULL))[:, None] * (ls > 1e-6)
-    W = (1 - g) * W + g * leg
-    m = smooth((MID_X - np.abs(P[:, 0])) / (MID_X - .02))[:, None]
-    W = (1 - m / 2) * W + (m / 2) * W[:, SWAP]
+    N[left] = SL.many(P[left])[0]
+    N[~left] = SR.many(P[~left])[0]
+    N = gauss(P, N, SKIRT_NEAR)
+    legm = np.array([b.startswith(("Hip", "Knee", "Ankle", "Toes")) for b in BONES])
+    N[:, IX["Root_M"]] += N[:, legm].sum(1)
+    N[:, legm] = 0
+    top = smooth((P[:, 2] - HANG_TOP[0]) / (HANG_TOP[1] - HANG_TOP[0]))[:, None]
+    f = SKIRT_LEGS * smooth((1.02 - P[:, 2]) / (1.02 - .80))[:, None]
+    lf = smooth((P[:, 0] + .06) / .12)[:, None]
+    one = lambda b: np.eye(len(BONES))[IX[b]]                     # noqa: E731
+    W = top * N + (1 - top) * ((1 - f) * one("Root_M") + f * (lf * one("Hip_L") + (1 - lf) * one("Hip_R")))
     W_SK = bind(sk, W)
-    legs = np.array([b.startswith(("Hip", "Knee")) for b in BONES])
-    for k in sizes:
-        sel = lab == k
-        lo = sel & (P[:, 2] < P[sel, 2].min() + .01)
-        out(f"  panel {k}: centre x {P[sel, 0].mean():+.3f} y {P[sel, 1].mean():+.3f}; its lowest 1 cm {W_SK[lo][:, legs].sum(1).mean() * 100:.0f}% on the legs")
     SKS = Source(sk, W_SK)
+    # the cloth paint (exported as COLOR_0 red, tools/export_kunoichi.py): the channels and the panels' tops pinned down
+    # to HOLD; under it the proxy grades to free over SKIRT_EASE (front panel, back half-skirt); the drawn mesh is 0 or 1,
+    # free where the proxy is a quarter or more (references/cloth.md §4)
+    pc = np.empty(len(sk.data.polygons), np.int32)
+    sk.data.attributes["KN_Region"].data.foreach_get("value", pc)
+    chan = np.zeros(len(P), bool)
+    for poly, t in zip(sk.data.polygons, pc):
+        if t == 2:
+            chan[list(poly.vertices)] = True
+    front = P[:, 1] > .03
+    ease = np.where(front, SKIRT_EASE[0], SKIRT_EASE[1])
+    grade = np.where(chan, 0.0, np.clip((HOLD - P[:, 2]) / ease, 0, 1))
+    free = (grade >= .25).astype(np.float32)
+    a = sk.data.attributes.get("KN_ClothFree") or sk.data.attributes.new("KN_ClothFree", "FLOAT", "POINT")
+    a.data.foreach_set("value", free)
+    px = bpy.data.objects["KN_Skirt_Proxy"]
+    n = len(px.data.vertices)
+    PX = verts(px)
+    assert np.abs(PX - P[:n]).max() < 1e-6, "the proxy is not KN_Skirt's inner face"
+    sl.bind(px, rig, dicts(W_SK[:n]))
+    a = px.data.attributes.get("KN_ClothFree") or px.data.attributes.new("KN_ClothFree", "FLOAT", "POINT")
+    a.data.foreach_set("value", grade[:n].astype(np.float32))
+    out(f"skirt cloth: held above z {HOLD}; drawn {int(free.sum())} of {len(free)} vertices free; proxy {n} particles, "
+        f"{int((grade[:n] >= 1).sum())} wholly free, {int(((grade[:n] > 0) & (grade[:n] < 1)).sum())} graded")
+    report["skirt_cloth"] = dict(hold=HOLD, ease=SKIRT_EASE, legs=SKIRT_LEGS, free=int(free.sum()), particles=n)
 
-    pp = bpy.data.objects["KN_SkirtPiping"]
-    bind(pp, SKS.many(verts(pp))[0])
-
-    ts = bpy.data.objects["KN_SkirtTassels"]
-    TP = verts(ts)
-    W = np.zeros((len(TP), len(BONES)))
-    isl = islands(ts)
-    cent = np.array([TP[i].mean(0)[:2] for i in isl])
-    done = set()
-    for a in range(len(isl)):
-        if a in done:
-            continue
-        grp = [b for b in range(len(isl)) if np.linalg.norm(cent[b] - cent[a]) < .02]
-        done.update(grp)
-        vs = np.concatenate([isl[b] for b in grp])
-        top = TP[vs[np.argmax(TP[vs, 2])]]
-        W[vs] = SKS.at(top)[0]
-    bind(ts, W)
-
-    bt = bpy.data.objects["KN_Belt"]
-    BP = verts(bt)
-    base = gauss(BP, SKS.many(BP)[0], CORD_SIGMA)
-    knot_sets(bt, BP, lambda c: SKS.at(c)[0])
-    W, found, _, _ = bows(bt, BP, base)
-    out("belt bow:", found)
-    W_BELT = bind(bt, W)
+    # The sash (KN_Sash): the cord runs inside the channels and over the open hips on the channels' weights (a taut cord
+    # between two pinned ends); the bow's knot and loops rigid on the channel's weights at the knot; the tails hang from
+    # the knot and lie on her hip and thigh: handed over from the knot's set to the skin's under them (TAIL_IN to
+    # TAIL_OUT); each end's knot rigid on its tail's end.
+    sa = bpy.data.objects["KN_Sash"]
+    SP = verts(sa)
+    chan_src = Source(sk, W_SK, keep=lambda t, c: pc[t.polygon_index] == 2)
+    base = gauss(SP, chan_src.many(SP)[0], CORD_SIGMA)
+    kc = knot_sets(sa, SP, lambda c: chan_src.at(c)[0])
+    low = SP[:, 2] < kc[0][2] - .010
+    base[low] = gauss(SP[low], skin(lambda t, c: c.x > 0 and .85 < c.z < 1.15 and arm_ok(t)).many(SP[low])[0], CORD_SIGMA)
+    W, found, _, _ = bows(sa, SP, base)
+    out("sash bow:", found)
+    bind(sa, W)
 
     br = bpy.data.objects["KN_Brief"]
     before = set(bpy.data.objects)
@@ -395,7 +394,8 @@ if ONLY in (None, "clothes"):
     tags = np.zeros(len(br.data.polygons), int)
     br.data.attributes["KN_Region"].data.foreach_get("value", tags)
     cordv = np.unique(np.concatenate([list(p.vertices) for p, t in zip(br.data.polygons, tags) if t == 6]))
-    W[cordv] = SKS.many(RP[cordv])[0]           # the hip cords lie under the skirt's held part, always covered: they move with it
+    # the hip cords: on the leotard's and the skin's weights. Until 1.0.0.12 they took the first skirt's, which always
+    # covered them; the new skirt leaves the hips open (2026-12-05)
     bind(br, W)
     for o in set(bpy.data.objects) - before:
         bpy.data.objects.remove(o)

@@ -1,13 +1,13 @@
 {
- "KN_Skirt": "KN_Skirt: 11269 verts, influences {2: 3294, 3: 5516, 4: 2459}, Hip_L_Twist_01 0.29, Hip_R_Twist_01 0.29, Root_M 0.28, Hip_L_Twist_02 0.05, Hip_R_Twist_02 0.05, Spine1_M 0.04, Hip_R 0.00, Hip_L 0.00",
+ "KN_Skirt": "KN_Skirt: 7676 verts, influences {1: 1133, 2: 5193, 3: 1350}, Root_M 0.76, Hip_L 0.11, Hip_R 0.11, Spine1_M 0.02, Spine2_M 0.00",
  "KN_SkirtPiping": "KN_SkirtPiping: 6272 verts, influences {2: 2292, 3: 2552, 4: 1428}, Hip_L_Twist_01 0.32, Hip_R_Twist_01 0.32, Hip_L_Twist_02 0.13, Hip_R_Twist_02 0.13, Root_M 0.06, Hip_R 0.02, Hip_L 0.02, Spine1_M 0.00",
  "KN_SkirtTassels": "KN_SkirtTassels: 972 verts, influences {3: 486, 4: 486}, Hip_L_Twist_02 0.27, Hip_R_Twist_02 0.27, Hip_R 0.15, Hip_L 0.15, Hip_R_Twist_01 0.08, Hip_L_Twist_01 0.08",
  "KN_Belt": "KN_Belt: 5822 verts, influences {2: 1330, 3: 3015, 4: 1477}, Root_M 0.61, Spine1_M 0.16, Hip_L_Twist_01 0.11, Hip_R_Twist_01 0.11, Hip_L_Twist_02 0.00, Hip_R_Twist_02 0.00",
- "KN_Brief": "KN_Brief: 1704 verts, influences {2: 20, 3: 1647, 4: 37}, Root_M 0.60, Hip_R_Twist_01 0.18, Hip_L_Twist_01 0.18, Spine1_M 0.03",
- "KN_Top": "KN_Top: 8125 verts, influences {2: 4247, 3: 3765, 4: 113}, Chest_M 0.65, Spine2_M 0.24, Scapula_R 0.05, Scapula_L 0.05, Neck_M 0.01, Spine1_M 0.00, Shoulder_R_Twist_01 0.00, Shoulder_L_Twist_01 0.00",
- "KN_TopBands": "KN_TopBands: 5005 verts, influences {2: 2749, 3: 2256}, Chest_M 0.60, Spine2_M 0.26, Neck_M 0.06, Scapula_L 0.04, Scapula_R 0.04, Spine1_M 0.00",
- "KN_TopBow": "KN_TopBow: 1220 verts, influences {2: 832, 3: 286, 4: 102}, Chest_M 0.81, Neck_M 0.17, Scapula_L 0.01, Scapula_R 0.01",
- "KN_TopCords": "KN_TopCords: 8376 verts, influences {2: 3258, 3: 4542, 4: 576}, Chest_M 0.47, Spine2_M 0.45, Spine1_M 0.05, Scapula_R 0.01, Scapula_L 0.01, Root_M 0.00",
+ "KN_Brief": "KN_Brief: 1704 verts, influences {2: 86, 3: 1587, 4: 31}, Root_M 0.62, Hip_R_Twist_01 0.18, Hip_L_Twist_01 0.18, Spine1_M 0.03",
+ "KN_Top": "KN_Top: 8230 verts, influences {2: 4103, 3: 4014, 4: 113}, Chest_M 0.65, Spine2_M 0.24, Scapula_R 0.05, Scapula_L 0.05, Neck_M 0.01, Spine1_M 0.00, Shoulder_R_Twist_01 0.00, Shoulder_L_Twist_01 0.00",
+ "KN_TopBands": "KN_TopBands: 4358 verts, influences {2: 2106, 3: 2252}, Chest_M 0.62, Spine2_M 0.22, Neck_M 0.07, Scapula_L 0.05, Scapula_R 0.05, Spine1_M 0.00",
+ "KN_TopBow": "KN_TopBow: 1476 verts, influences {2: 1088, 3: 289, 4: 99}, Chest_M 0.80, Neck_M 0.19, Scapula_L 0.01, Scapula_R 0.01",
+ "KN_TopCords": "KN_TopCords: 8500 verts, influences {2: 4604, 3: 3504, 4: 392}, Chest_M 0.52, Spine2_M 0.41, Spine1_M 0.03, Scapula_L 0.02, Scapula_R 0.02, Root_M 0.00",
  "KN_Sandals": "KN_Sandals: 7652 verts, influences {1: 2876, 2: 4776}, Ankle_R 0.20, Ankle_L 0.20, Toes_L 0.17, Toes_R 0.17, Knee_R 0.13, Knee_L 0.13",
  "KN_Legging": "KN_Legging: 5092 verts, influences {1: 1972, 2: 2530, 3: 590}, Knee_R 0.17, Knee_L 0.17, Ankle_R 0.15, Ankle_L 0.15, Toes_L 0.09, Toes_R 0.09, Hip_L 0.05, Hip_R 0.05, Hip_L_Twist_02 0.03, Hip_R_Twist_02 0.03, Hip_L_Twist_01 0.01, Hip_R_Twist_01 0.01",
  "KN_FootSkin": "KN_FootSkin: 6558 verts, influences {1: 4188, 2: 2366, 3: 4}, Toes_L 0.28, Toes_R 0.28, Ankle_L 0.16, Ankle_R 0.16, Knee_R 0.06, Knee_L 0.06",
@@ -17,7 +17,18 @@
   "left": 1.454,
   "right": 1.454
  },
- "KN_HeadbandTails": "KN_HeadbandTails: 4000 verts, influences {1: 242, 2: 2238, 3: 1504, 4: 16}, Chest_M 0.56, Head_M 0.19, Neck_M 0.12, Scapula_L 0.06, Scapula_R 0.06",
- "KN_FanCord": "KN_FanCord: 2880 verts, influences {2: 193, 3: 2095, 4: 592}, Root_M 0.63, Spine1_M 0.23, Hip_L_Twist_01 0.06, Hip_R_Twist_01 0.06, Spine2_M 0.00",
- "KN_Fan": "KN_Fan: 1120 verts, influences {4: 1120}, Root_M 0.73, Hip_L_Twist_01 0.11, Hip_R_Twist_01 0.11, Spine1_M 0.05"
+ "KN_HeadbandTails": "KN_HeadbandTails: 4000 verts, influences {1: 242, 2: 2298, 3: 1444, 4: 16}, Chest_M 0.57, Head_M 0.19, Neck_M 0.11, Scapula_R 0.07, Scapula_L 0.07",
+ "KN_FanCord": "KN_FanCord: 2880 verts, influences {2: 798, 3: 2082}, Root_M 0.68, Spine1_M 0.24, Hip_L_Twist_01 0.04, Hip_R_Twist_01 0.04, Spine2_M 0.00",
+ "KN_Fan": "KN_Fan: 1120 verts, influences {2: 1120}, Root_M 0.98, Spine1_M 0.02",
+ "skirt_cloth": {
+  "hold": 0.97,
+  "ease": [
+   0.12,
+   0.25
+  ],
+  "legs": 0.5,
+  "free": 3623,
+  "particles": 3463
+ },
+ "KN_Sash": "KN_Sash: 2490 verts, influences {2: 1983, 3: 507}, Root_M 0.63, Spine1_M 0.19, Hip_L_Twist_01 0.18, Hip_L_Twist_02 0.00, Hip_R_Twist_01 0.00"
 }

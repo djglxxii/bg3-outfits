@@ -1,0 +1,15 @@
+{
+  "comment": "The area's wind moves both panels (agreed 2026-12-05); the Mulhorandi wrap's drive, which passed in game",
+  "meshes": {
+    "Skirt": {
+      "AnimDriveSpringForce": 25,
+      "StiffnessFrequency": 200,
+      "Damping": [
+        0.02,
+        0.02,
+        0.02
+      ],
+      "AtmosphericWindEnabled": true
+    }
+  }
+}

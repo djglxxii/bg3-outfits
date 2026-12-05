@@ -3480,6 +3480,111 @@ hem band's bottom edge (MD drape d). The back band stays out (1.0.0.6). Sheet: `
   5.9 mm into the body at one frame of inspect (14 triangles, x +3 cm, pack 128.6 cm). Watch for it in game.
 - Installed: the pak matches the build byte for byte, the mod list reads 1.0.0.7. Not committed.
 
+### 1.0.0.8: the lap lies on the body (built, installed and seen in game 2026-12-04)
+
+In game on 1.0.0.7 the user saw the band's lapped end at her right side look "detached" (side view) and "crumpled up"
+(front 3/4). Causes and fix: `docs/developer-handbook.md`, "A hidden layer is cut from under everything that covers it".
+Import only (`tools/import_kunoichi_made_top.py` lay_lap, cut_laps); the MD drape (d) is unchanged.
+- Her right hem band is cut from under her left band, her left hem band and her left panel's corner (all but an
+  8-face tail at the side, which is kept); the band's end lies on that hem band's surface (moved up to 4.4 mm); every
+  piece within 12 mm of the band's seam corner is smoothed together (the fin went; a dimple of about 2 mm stays).
+- Workbench crossings: bands 83 -> 23, top x bands 108 -> 96; export gate 4314 -> 4247.
+- Wrinkles repainted from new bases (3 image calls, $0.21; $1.39 of $10 spent). UV gate clean.
+- Clay, 1.0.0.7 against the fix at the user's two views: `projects/kunoichi/review/lap-fix-clay.png`.
+- Installed pak matches the build; profile version 1.0.0.8. Workbench backup of 1.0.0.7: `kunoichi-1007.blend`.
+- The user showed the diagonal trim blending into the front hem from her right three-quarter view. The two strips
+  share a welded edge there, so the upper binding has no visible finished edge.
+
+### 1.0.0.9: separate overlap and fastenings (2026-12-04)
+
+- The upper binding has its own turned edge. The hem allowance tucks beneath it and stays stitched at the panel corner.
+  The short side laces join the longer back runs at small knots. The nape has a separate strap opening and a metal
+  hook and eye above the red bow. [Before and after](../projects/kunoichi/review/top-closures.png).
+- Released a copy of drape d in Marvelous Designer with the old back band removed and no lacing tension. The hem
+  bands moved a median 20.6–29.7 mm in 360 frames. This checks the need for the ties. The test does not validate a
+  drape held by the finished closures. The seven-piece live scene was restored afterward.
+- The three approved wrinkle paintings were rebaked on the revised UVs at test D's roughness and without a weave.
+  The export checks report zero folded UV triangles and zero degenerate triangles. The close-up mesh has 95,074
+  triangles and the distance meshes were rebuilt. The new cord junctions take the ribcage weights at their own location.
+- Built and verified the 43-file pak. In the pose sweep (idle, walk, inspect and sneak), the repaired junctions follow
+  the ribcage; cord contact with the torso still occurs in some poses. The installed pak and profile were verified at
+  1.0.0.9. The user reviewed it in game on 2026-12-04 and said, "yes that looks much better." Clipping was not reported.
+
+### 1.0.0.9: closures and the turned lap edge (made in a Codex session, installed 2026-12-04, not seen in game yet)
+
+The user had Codex look at the top after 1.0.0.8 and judged its revisions "good enough". Its account: the halter shape
+was sound, but the mesh hid which layer lay on top and what held each piece. Before/after:
+`projects/kunoichi/review/top-closures.png`; also `review/wrap-overlap.png`. Logs: `reference/game/kunoichi/*-1009*`.
+- Right-side lap: the diagonal binding no longer shares a welded edge with the hem band; it ends in its own rounded
+  (turned) edge with the hem band tucked under it, the stitch point kept at the panel corner
+  (`tools/import_kunoichi_made_top.py` `turn_lap_edge`).
+- Side lacing: each short upper lace is knotted round the long run at the turn, its tail tucked into the knot (it
+  had stopped short, leaving the top eyelet with nothing holding it); the knot weighted to the ribcage
+  (`tools/create_kunoichi_top_cords.py`, `tools/skin_kunoichi.py`).
+- Nape: the strap ends are separate under the bow (`open_nape_vent`), and a small metal hook-and-eye above the bow
+  closes the collar slit (new hardware, tag 6 on the bow).
+- Its check: with the hems released in MD and no lacing tension they moved 2-3 cm, so the ties have a job.
+- Installed pak matches the build; profile version 1.0.0.9. Not committed.
+
+### 1.0.0.10: every cord end finished (installed 2026-12-04, not seen in game yet)
+
+The construction audit of 1.0.0.9 (skirt left out: it will be redone) found the top's cord ends unfinished. Fixed, on
+the top only; clay and close-ups: `projects/kunoichi/review/top-1010-clay.png`; logs `reference/game/kunoichi/*-1010*`.
+- Side laces: each turns about its hole's rim and goes in through the eyelet, its end 4.6 mm under the panel's outer
+  face (panel 1.5 mm), hidden from 17-18 of 21 outside directions with the body; the rest look under the edge from
+  behind. Painted holes widened to clear the 2.2 mm cord: 2.4 mm hole, ring to 3.6 mm (were 1.6-2.8).
+- Bows (back, side, nape): loops are cord folded back with both ends inside the knot; tails start inside it. The
+  back knot sits a cord's width over the runs it ties and its loops are lifted over them (they passed through the
+  runs 2-3 cm from the knot). The side bow is a made bow sewn on at its knot; the left upper lace now ends in its
+  eyelet like the right.
+- Tassels threaded: the bead on the tail's end, the skirt growing out of the bead (were ring, bead and skirt with
+  1-2 mm gaps); the skinner takes the 73-vertex skirt with its bead (`tools/skin_kunoichi.py`).
+- Hook-and-eye: the hook's shank sewn 8.8 mm along her left collar (was 2.8).
+- The runs no longer kink: offsets along normals smoothed along the cord, and the body's section centre smoothed in
+  height (it jumped at the underbust; one back run went 7 mm backwards).
+- Open edges on the top's cords 136 -> 48, nape bow 58 -> 24 (left: hidden inside beads and under the metal tips).
+  Triangles 19,680 -> 19,692. Export gate 4937 -> 5017, the +80 accounted for per object (`tools/export_kunoichi.py`).
+- Installed pak matches the build; profile version 1.0.0.10. Not committed.
+
+In game (1.0.0.10) the user passed it ("yes that looks pretty good") apart from the wrap band's end at her right side:
+"what is holding these together here? Velcro?" Nothing was: the end was cut on a slant to a point at the hem, and the
+lowest eyelet sat above it in the panel.
+
+### 1.0.0.11: the lapped end laced closed (installed 2026-12-04, not seen in game yet)
+
+- The left band's lapped end is squared along the laced edge, rising 8 mm over the hem band beneath (now covered):
+  42 vertices moved, most 21.4 mm (`tools/import_kunoichi_made_top.py` square_lap_end).
+- The lowest right eyelet goes through that end, at the band's height (pack 128.6; the end spans 127.7-129.5), so
+  the lacing holds the overlap closed (`tools/create_kunoichi_top_cords.py` lap_end). Its brass ring is painted on
+  the band; the eyelet painter now picks each eyelet's holder piece. Clay before and after:
+  `projects/kunoichi/review/lap-end-laced.png`; textured close-up: `projects/kunoichi/review/top-1011-textured.png`.
+- Known, small: that lace makes a slight S-bend climbing the band's 3 mm edge; the two sides' lowest eyelets differ by
+  about 1.7 cm in height.
+- Export gate 5017 -> 5008, accounted for per object (`tools/export_kunoichi.py`). Installed pak matches the build;
+  profile version 1.0.0.11, 21 other entries kept. Not committed.
+- The user made the question an audit rule: "If a garment has overlapping pieces, always consider what is holding them
+  in place" (AGENTS.md; the outfit skill's SKILL.md, "First, every time").
+
+In game (1.0.0.11) the user: "this looks good enough to pass I think. however, you have this stray string tie stuck to
+the side": the side bow on her left, 3 cm under the top's hem, on bare skin, held by nothing. 1.0.0.10 had cut the
+cord that once led to it and called it "sewn on at its knot"; nothing measured what it was sewn to.
+
+### 1.0.0.12: the side bow tied off at the lowest eyelet (installed 2026-12-04, not seen in game yet)
+
+- The bow is the lowest left lace's tie-off: the lace goes in through its eyelet as before, and the knot rests on the
+  panel's face over the hole (centre one knot radius + 0.3 mm out), its loops and tails tied from it, as the source
+  shows the lacing ending in a bow at its foot. A separate tie through the same hole was tried first: it crossed the
+  lace inside the 2.4 mm hole (223 crossing pairs), so it was dropped.
+- Its loops are lifted a cord's width over the laces beneath (`over_laces`, as the back bow's `over_runs`).
+- Clay beside the source: `projects/kunoichi/review/side-bow-tied.png`.
+- Export gate 5008 -> 5146, all in the cords' own count, accounted for in `tools/export_kunoichi.py`; cords x top
+  unchanged (360). Painted wrinkles reused from 1.0.0.11 (panels unchanged). Installed pak matches the build; profile
+  version 1.0.0.12, 21 other entries kept. Not committed.
+
+In game (1.0.0.12), 2026-12-05, the user: "okay the top looks pretty good now and we can move on." The top passes on
+Body Type 1. The skirt is to be redesigned: "in game, it looks like a jester's costume"; new reference
+`projects/kunoichi/reference/source/source-skirt-2.jpg`.
+
 ## djgLXXII's Outfit Pack on mod.io, 1.0.0.26, published hidden 2026-12-04
 
 - **Publish:** by the user from the Toolkit, kept hidden (the user: "I have kept it as a draft"). mod.io ID 6572657,

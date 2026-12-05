@@ -17,13 +17,13 @@
     {
      "faces": 1118,
      "group": "wood",
-     "min": 0.8,
-     "max": 3.58,
+     "min": 0.81,
+     "max": 3.53,
      "area_share_off_0_8_to_1_25": 0.006,
      "off_faces_centre_mm": [
       0,
-      -158,
-      975
+      -160,
+      976
      ]
     }
    ],
@@ -32,7 +32,7 @@
   },
   "KN_FanCord": {
    "still_not_discs": 0,
-   "seam_edges": 756,
+   "seam_edges": 752,
    "islands": 8,
    "smart_faces": 0
   },
@@ -90,25 +90,25 @@
  },
  "groups": {
   "wood": {
-   "area_cm2": 270.5,
-   "texels_per_m": 3527,
+   "area_cm2": 265.1,
+   "texels_per_m": 3453,
    "face_density_p5": 0.94,
-   "face_density_p95": 1.03
+   "face_density_p95": 1.04
   },
   "trim": {
-   "area_cm2": 137.3,
-   "texels_per_m": 3527,
+   "area_cm2": 136.9,
+   "texels_per_m": 3453,
    "face_density_p5": 0.99,
    "face_density_p95": 1.01
   },
   "main": {
    "area_cm2": 889.2,
-   "texels_per_m": 4409,
+   "texels_per_m": 4315,
    "face_density_p5": 0.97,
    "face_density_p95": 1.03
   }
  },
- "fill_percent": 53.3,
+ "fill_percent": 50.9,
  "left_overlap_cells": 0,
  "zero_area_faces": 0,
  "flipped_faces_left": 0,
@@ -123,11 +123,11 @@
    "faces": 1118,
    "centre_mm": [
     0,
-    -133,
+    -146,
     1070
    ],
-   "min": 0.8,
-   "max": 3.58
+   "min": 0.81,
+   "max": 3.53
   },
   {
    "piece": "KN_HeadbandTails",

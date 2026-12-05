@@ -34,7 +34,7 @@ LOOPS = dict(idle="IDLE_Still_Peace_01", walk="LOCO_Walk_F_Peace_01", run="LOCO_
 TAGS = opts.get("loops", "idle,walk,run,sprint,sneak,sneak_walk,sneak_end,jump,landing,fall,pick_up,assist,corpse,inspect,"
                          "praying,sit_ground,flowers").split(",")
 STEP = float(opts.get("step", .1))
-PIECES = ["KN_Skirt", "KN_SkirtPiping", "KN_SkirtTassels", "KN_Belt", "KN_Brief", "KN_Top", "KN_TopBands", "KN_TopBow",
+PIECES = ["KN_Skirt", "KN_Sash", "KN_Brief", "KN_Top", "KN_TopBands", "KN_TopBow",
           "KN_TopCords", "KN_Legging", "KN_LegPiping", "KN_Sandals", "KN_FootSkin", "KN_Fan", "KN_FanCord", "KN_Headband",
           "KN_HeadbandTails"]
 SKIN_PIECES = {"KN_FootSkin"}                        # the body's own faces: crossings with the body are the body's

@@ -89,7 +89,8 @@ PIECE_MAT = {"KN_Skirt": "satin", "KN_Top": "satin", "KN_TopCords": "satin", "KN
              "KN_HeadbandTails": "satin", "KN_Legging": "stretch", "KN_Fan": "wood"}       # the rest is white
 FLAT = "flat" in OPT
 REGION_MAT = {("KN_Sandals", 3): "sole", ("KN_Sandals", 4): "footbed", ("KN_TopBow", 6): "metal",   # the nape bow's tips
-              ("KN_Top", 7): "white"}           # the collar facing by face; redrawn per texel below ("the collar facing")
+              ("KN_Top", 7): "white",           # the collar facing by face; redrawn per texel below ("the collar facing")
+              ("KN_Skirt", 2): "white"}         # the skirt's channels (2026-12-05); its panels' bound edges per texel below
 
 
 def log(*a):
@@ -155,6 +156,54 @@ for p, name in enumerate(names):
 
 PAINT_H, PAINT_TONE = np.zeros(n, np.float32), np.ones(n, np.float32)
 drawn = {}
+
+# ---------------------------------------------------------------------------------------------------- the skirt's bindings
+# The skirt since 2026-12-05 (tools/import_kunoichi_md_skirt.py): each panel's open edges (sides and hem) are bound in
+# white, BIND_W wide on both faces, round the rounded edge (its lip faces, KN_Side 2). Per texel: each vertex's distance
+# to the nearest open edge (the lips' edges), carried across the drape's triangles by their barycentric weights, so the
+# binding's inner edge is a smooth line and not the faces' steps. At that line a stitched seam, as the collar facing's.
+BIND_W, BIND_SEAM = 8.0, 0.8                         # mm [mine]
+if "KN_Skirt" in names and "KN_Side" in bpy.data.objects["KN_Skirt"].data.attributes:
+    sko = bpy.data.objects["KN_Skirt"]
+    me = sko.data
+    nf = len(me.polygons)
+    SD, RG = np.zeros(nf, np.int64), np.zeros(nf, np.int64)
+    me.attributes["KN_Side"].data.foreach_get("value", SD)
+    me.attributes["KN_Region"].data.foreach_get("value", RG)
+    VW = np.array([tuple(sko.matrix_world @ v.co) for v in me.vertices]) * 1000.0
+    lip = [pl for pl in me.polygons if SD[pl.index] == 2 and RG[pl.index] == 1]
+    segs = np.array([(VW[a], VW[b]) for pl in lip for a, b in pl.edge_keys])
+    a_, ab = segs[:, 0], segs[:, 1] - segs[:, 0]
+    VD = np.zeros(len(VW))
+    for s0 in range(0, len(VW), 400):
+        q = VW[s0:s0 + 400][:, None, :] - a_[None]
+        t = np.clip((q * ab[None]).sum(2) / np.maximum((ab * ab).sum(1), 1e-12)[None], 0, 1)
+        VD[s0:s0 + 400] = np.linalg.norm(q - ab[None] * t[..., None], axis=2).min(1)
+    LS = np.zeros(nf, np.int64)
+    me.polygons.foreach_get("loop_start", LS)
+    LT = np.zeros(nf, np.int64)
+    me.polygons.foreach_get("loop_total", LT)
+    LV = np.zeros(len(me.loops), np.int64)
+    me.loops.foreach_get("vertex_index", LV)
+    ts = np.flatnonzero((piece == names.index("KN_Skirt")) & (region == 1))
+    f_ = face[ts]
+    d = np.full(len(ts), 1e9)
+    tri = LT[f_] == 3
+    c0, c1, c2 = LV[LS[f_]], LV[LS[f_] + 1], LV[LS[f_] + np.minimum(2, LT[f_] - 1)]
+    A, B, C = VW[c0], VW[c1], VW[c2]
+    v0, v1, v2 = B - A, C - A, mm[ts] - A
+    d00, d01, d11 = (v0 * v0).sum(1), (v0 * v1).sum(1), (v1 * v1).sum(1)
+    d20, d21 = (v2 * v0).sum(1), (v2 * v1).sum(1)
+    den = np.maximum(d00 * d11 - d01 * d01, 1e-20)
+    wb, wc = (d11 * d20 - d01 * d21) / den, (d00 * d21 - d01 * d20) / den
+    d = np.where(tri, (1 - wb - wc) * VD[c0] + wb * VD[c1] + wc * VD[c2], d)
+    d = np.where(SD[f_] == 2, 0.0, d)                  # the rounded edge itself
+    white = d < BIND_W
+    mat[ts[white]] = "white"
+    sm = np.abs(d - BIND_W) < BIND_SEAM
+    PAINT_TONE[ts[sm]] *= (0.82 + 0.18 * np.abs(d[sm] - BIND_W) / BIND_SEAM).astype(np.float32)
+    PAINT_H[ts[sm]] -= (0.12 * (1 - np.abs(d[sm] - BIND_W) / BIND_SEAM)).astype(np.float32)
+    drawn["skirt_binding"] = dict(width_mm=BIND_W, texels=int(white.sum()), of=len(ts), edge_segments=len(segs))
 
 # ---------------------------------------------------------------------------------------------------- the collar facing
 # KN_Top is the Marvelous Designer drape (2026-12-04): every corner carries its place in its panel's flat pattern
@@ -237,20 +286,35 @@ if "KN_Fan" in names:
     drawn["fan"] = dict(guard=int(guard.sum()), leaves=int((~guard & ~rib).sum()), ribs=int(rib.sum()), rivet=int(rivet.sum()))
 
 # ---------------------------------------------------------------------------------------------------- the eyelets
-# Where the side lacing's cords end on the top's panel (tools/create_kunoichi_top.py, eyelet(), KN_Eyelets). Each is a brass ring 1.6-2.8 mm round a dark hole [mine].
-EYE_IN, EYE_OUT = 1.6, 2.8
+# Where the side lacing's cords go in through the top's panel (tools/create_kunoichi_top_cords.py, into_eyelet(),
+# KN_Eyelets). Each is a brass ring round a dark hole that clears the 2.2 mm cord: hole 2.4 mm, ring to 3.6 mm [mine].
+# (1.6-2.8 mm while the cords stopped on the cloth; a cord going through needs a hole wider than itself, 2026-12-04.)
+EYE_IN, EYE_OUT = 2.4, 3.6
 if "KN_Top" in names and "KN_TopCords" in names:
-    top = bpy.data.objects["KN_Top"]
-    tv = [top.matrix_world @ v.co for v in top.data.vertices]
-    tt = BVHTree.FromPolygons(tv, [tuple(p.vertices) for p in top.data.polygons])
+    # each eyelet is painted on the piece it goes through: the panel, or (the lowest on her right, since 1.0.0.11) her
+    # left band's lapped end, which the lace holds closed there (tools/create_kunoichi_top_cords.py, lap_end)
+    holders = [n for n in ("KN_Top", "KN_TopBands") if n in names]
+    trees = {}
+    for hn in holders:
+        o_ = bpy.data.objects[hn]
+        trees[hn] = BVHTree.FromPolygons([o_.matrix_world @ v.co for v in o_.data.vertices], [tuple(p.vertices) for p in o_.data.polygons])
     cords = bpy.data.objects["KN_TopCords"]
     # since the drape (2026-12-04) the cords are held CORD_CLEAR off the panels, so they end further than 4.5 mm from
     # them: tools/create_kunoichi_top.py records the six eyelets (KN_Eyelets); each is painted where it meets the panel.
     eyes = np.array(cords["KN_Eyelets"]).reshape(-1, 3)
-    centres = np.array([tuple(tt.find_nearest(Vector(q))[0]) for q in eyes])
-    ts = np.flatnonzero(piece == names.index("KN_Top"))
-    if len(centres):
-        dd = np.min(np.linalg.norm(P[ts][:, None, :] - centres[None], axis=2), axis=1) * 1000.0
+    centres, on = [], []
+    for q in eyes:
+        hits = [(trees[hn].find_nearest(Vector(q)), hn) for hn in holders]
+        h, hn = min(hits, key=lambda t: t[0][3])
+        centres.append(tuple(h[0]))
+        on.append(hn)
+    centres = np.array(centres)
+    for hn in holders:
+        cs = centres[[k for k, m in enumerate(on) if m == hn]]
+        ts = np.flatnonzero(piece == names.index(hn))
+        if not len(cs):
+            continue
+        dd = np.min(np.linalg.norm(P[ts][:, None, :] - cs[None], axis=2), axis=1) * 1000.0
         ring = (dd >= EYE_IN) & (dd < EYE_OUT)
         hole = dd < EYE_IN
         mat[ts[ring]] = "metal"
@@ -258,7 +322,7 @@ if "KN_Top" in names and "KN_TopCords" in names:
         PAINT_TONE[ts[hole]] *= 0.25
         sh = (dd >= EYE_OUT) & (dd < EYE_OUT + 2.0)
         PAINT_TONE[ts[sh]] *= (1 - 0.30 * (1 - (dd[sh] - EYE_OUT) / 2.0)).astype(np.float32)
-    drawn["eyelets"] = dict(holes=len(centres), at_mm=[[round(float(c), 1) for c in x * 1000] for x in centres])
+    drawn["eyelets"] = dict(holes=len(centres), on=on, at_mm=[[round(float(c), 1) for c in x * 1000] for x in centres])
 
 # ---------------------------------------------------------------------------------------------------- the badge
 UVREP = json.loads((ROOT / f"projects/kunoichi/review/stage5-uv-{ITEM}.json").read_text(encoding="utf-8"))
@@ -345,10 +409,8 @@ FANS = {  # piece: [(anchor mm, axis, spacing mm, radius mm, reach (full, gone) 
     # direction off the cloth, where the fan's angle wraps (texlib.fan_folds wraps it along -(axis x z))
     # KN_Top: none since the Marvelous Designer drape (2026-12-04): its folds are in the mesh. The 1.0.0.1 shell had
     # three painted fans (from the wrap's corner over the cups; the halter's gathers at each side of the neck).
-    "KN_Skirt": [((0, 135, 1021), (0, 1, 0), 58.0, 170.0, (240, 360), "front", (0, 0, 1)),  # from the belt knot down the apron
-                 ((150, 40, 1070), (1, 0.3, 0), 58.0, 170.0, (280, 420), "left", (0, 0, 1)),   # from the hips round the sides
-                 ((-150, 40, 1070), (-1, 0.3, 0), 58.0, 170.0, (280, 420), "right", (0, 0, 1)),
-                 ((0, -130, 1030), (0, -1, 0), 58.0, 170.0, (240, 360), "back", (0, 0, 1))],  # the back panel from the belt
+    # KN_Skirt: none since the Marvelous Designer drape (2026-12-05): its folds are in the mesh. The first skirt had
+    # four painted fans (from the belt knot down the apron, round each side, down the back).
 }
 
 

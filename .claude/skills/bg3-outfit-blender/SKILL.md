@@ -18,6 +18,48 @@ description: >-
 This skill sequences the repo's art pipeline and adds a pre-export check. It does not restate the
 repo docs. They are the source of truth, and they are updated after each in-game test.
 
+## First, every time: the construction audit
+
+**After every change to a garment, and before showing any render, clay sheet or build, audit it as a real object.**
+A render that looks right, a clean crossing count or a passing gate is not this check. The user, 2026-12-04: "you
+absolutely need to audit what you've changed to confirm that it structurally makes sense. What you had created
+previously could not exist in reality." They had raised it before.
+
+Write it as a table in the report, one row per piece (panel, band, hem, strap, cord, bow, hardware):
+
+| Piece | Held by (seam, stitch, knot, eyelet, fastener) | Lies over / under at each overlap | Edge finish (turned, bound, rolled) | Ends at (cords, straps, tails) |
+| --- | --- | --- | --- | --- |
+
+and one line for the garment: **how it opens and closes** (where the opening is, what fastens it, how she puts it on).
+
+- Read each row off the built mesh, not off the plan: which pieces share vertices (welded = sewn), which layer is
+  outermost where two overlap, where each cord's ends really are.
+- A row without a real answer is a fault. Fix it before showing anything; don't show it with a caveat.
+- **Wherever two pieces overlap, ask what holds them together there.** Every lap, wrap end, flap and layered edge
+  needs a named fastening at the overlap itself (a seam, stitching, a lace through both layers, a hook, a button, a
+  tie), or the top layer must be held at both ends. "It lies on top" is not an answer; a seam elsewhere on the piece
+  is not either. The user, 2026-12-04, about a wrap band's free end lapped over the hem at her side: "what is holding
+  these together here? Velcro?", then: "If a garment has overlapping pieces, always consider what is holding them in
+  place." The audit had passed it on its layer order alone; in 1.0.0.11 the end was squared to the laced edge and the
+  lowest lace goes through it.
+- **Loose cloth falls off the body; it does not follow its contours.** For every piece that hangs (stage 1 decides
+  which hang and which are skin tight), say where it leaves the body and what it bridges. Across a hollow (the small
+  of the back above the seat, between the breasts, under the bust, between the thighs) hanging cloth, and anything
+  pulled round the body (a drawstring, a waistband, a belt, a strap), lies on the tape-measure line: the body
+  section's convex hull, not the skin. Measure it: `mdsew.hull_depth` (in `measure_drape` for every drape) gives each
+  point's depth inside the hull at its height; a hanging piece more than 5 mm [mine] inside it is a fault, unless the
+  row names what holds it in (a seam, a dart, a tie). Build the support on the hull too: a channel or waistband set a
+  fixed distance off the skin at each angle traces the hollow. The user, 2026-12-05, of the Kunoichi skirt's back:
+  "Why would the rear panel follow the buttocks crease exactly?", then: "make that as a rule or audit check to make
+  sure loose clothing falls off the body naturally and doesn't follow body contours exactly." Its channel had been
+  built 4 mm off the skin: 17.6 mm inside the hull, the half-skirt under it 24.7 mm (drape c); on the hull, 0 and
+  10.4 (drape d; `docs/developer-handbook.md`, 2026-12-05).
+- Faults this has caught: a binding welded into the hem band it should lap over, so the two read as one strip and no
+  layer was on top; a lace that stopped short of the cord it should tie into; a collar with no opening or fastening
+  (Kunoichi 1.0.0.8, fixed in 1.0.0.9: a turned edge over a tucked hem, a knot, a hook-and-eye;
+  `docs/validation.md`).
+- It applies to every session and every outfit, whichever stage you are at, and to changes another tool made.
+
 ## Read before starting
 
 - `AGENTS.md`: the hard rules (preserve UUIDs and handles, no Larian assets in Git, camp clothes have no AC, deploy when the user asks). The user has asked for every checked test build to be installed (stage 9).
@@ -142,7 +184,7 @@ Conventions, which later stages rely on:
 
 ## Stages and their gates
 
-Do not move past a stage until its gate passes.
+Do not move past a stage until its gate passes. Every gate includes the construction audit at the top of this file.
 
 **0. Project.** Run `python outfit.py new <slug> --name "<Name>" --kind <camp|camp-boots|leather|chainmail|plate|robe|gloves|head|cloak|underwear>`. Never write UUIDs or localization handles by hand. For several items in one mod, add a `bundle.json` (see `projects/dorothy`, `projects/primal-furs`).
 
