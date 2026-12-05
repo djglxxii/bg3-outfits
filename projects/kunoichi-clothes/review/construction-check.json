@@ -1,0 +1,183 @@
+{
+  "garment": "construction: KN_Top, KN_TopBands, KN_TopBow, KN_TopCords, KN_Brief, KN_Skirt, KN_Sash",
+  "checks": [
+    {
+      "status": "ok",
+      "check": "KN_Top: thickness",
+      "detail": "99% of the piece has a back layer, median 1.4 mm apart"
+    },
+    {
+      "status": "ok",
+      "check": "KN_Top: edges closed",
+      "detail": "no raw edges; 2677 mm of edge lies on KN_TopBands (a seam: say which is on top)"
+    },
+    {
+      "status": "warn",
+      "check": "KN_Top: on the tape-measure line",
+      "detail": "deepest 16.9 mm inside the body's hull at x +22 y +140 z 1342 mm, p95 3.1 mm, 3% of it past 5 mm; hanging cloth bridges a hollow, it does not follow the skin into it, unless a seam, a dart or a tie holds it there"
+    },
+    {
+      "status": "ok",
+      "check": "KN_TopBands: thickness",
+      "detail": "100% of the piece has a back layer, median 2.9 mm apart"
+    },
+    {
+      "status": "ok",
+      "check": "KN_TopBands: edges closed",
+      "detail": "no raw edges; 2677 mm of edge lies on KN_Top (a seam: say which is on top)"
+    },
+    {
+      "status": "ok",
+      "check": "KN_TopBow: thickness",
+      "detail": "91% of the piece has a back layer, median 3.6 mm apart"
+    },
+    {
+      "status": "warn",
+      "check": "KN_TopBow: edges closed",
+      "detail": "2 open edge loop(s), 16 mm in all: each is a raw cut unless it is turned, bound or hidden under another piece. Longest: 8 mm at x +7 y -97 z 1491 mm; 8 mm at x -7 y -97 z 1491 mm"
+    },
+    {
+      "status": "ok",
+      "check": "KN_TopCords: thickness",
+      "detail": "81% of the piece has a back layer, median 4.0 mm apart"
+    },
+    {
+      "status": "warn",
+      "check": "KN_TopCords: edges closed",
+      "detail": "4 open edge loop(s), 33 mm in all: each is a raw cut unless it is turned, bound or hidden under another piece. Longest: 8 mm at x +9 y -51 z 1246 mm; 8 mm at x -9 y -52 z 1246 mm; 8 mm at x +124 y +71 z 1208 mm; 8 mm at x +124 y +55 z 1208 mm"
+    },
+    {
+      "status": "warn",
+      "check": "KN_TopCords: cord ends",
+      "detail": "10 end(s) reach nothing within 4 mm: each needs a knot, an eyelet, a bow, a tassel or an aglet as its own part, or to run into the piece it ties (a finished end modelled in one piece with the cord also lands here; name it in the review). At x +124 y +67 z 1333 mm; x +124 y +67 z 1365 mm; x +112 y +62 z 1297 mm; x -123 y +64 z 1333 mm; x -124 y +65 z 1365 mm; x -109 y +60 z 1281 mm"
+    },
+    {
+      "status": "ok",
+      "check": "KN_Brief: thickness",
+      "detail": "61% of the piece has a back layer, median 1.8 mm apart"
+    },
+    {
+      "status": "warn",
+      "check": "KN_Brief: edges closed",
+      "detail": "1 open edge loop(s), 961 mm in all: each is a raw cut unless it is turned, bound or hidden under another piece. Longest: 961 mm at x +0 y -20 z 1002 mm"
+    },
+    {
+      "status": "ok",
+      "check": "KN_Skirt: thickness",
+      "detail": "99% of the piece has a back layer, median 1.4 mm apart"
+    },
+    {
+      "status": "ok",
+      "check": "KN_Skirt: edges closed",
+      "detail": "no raw edges"
+    },
+    {
+      "status": "ok",
+      "check": "KN_Skirt: on the tape-measure line",
+      "detail": "deepest 2.0 mm inside the body's hull at x +24 y -127 z 982 mm, p95 -4.5 mm, 0% of it past 5 mm"
+    },
+    {
+      "status": "ok",
+      "check": "KN_Sash: thickness",
+      "detail": "91% of the piece has a back layer, median 3.4 mm apart"
+    },
+    {
+      "status": "ok",
+      "check": "KN_Sash: edges closed",
+      "detail": "no raw edges"
+    },
+    {
+      "status": "warn",
+      "check": "KN_Sash: cord ends",
+      "detail": "2 end(s) reach nothing within 4 mm: each needs a knot, an eyelet, a bow, a tassel or an aglet as its own part, or to run into the piece it ties (a finished end modelled in one piece with the cord also lands here; name it in the review). At x +157 y +72 z 976 mm; x +149 y +77 z 956 mm"
+    }
+  ],
+  "metrics": {},
+  "poses": {},
+  "pieces": {
+    "KN_Top": {
+      "vertices": 8230,
+      "triangles": 15996,
+      "back_layer_percent": 99.2,
+      "thickness_mm_median": 1.4,
+      "open_edge_loops": 0,
+      "open_edge_mm": 0,
+      "edges_meeting_mm": {
+        "KN_TopBands": 2677.0
+      },
+      "hull_depth_mm": {
+        "max": 16.9,
+        "p95": 3.1,
+        "share_over_limit_percent": 3.2
+      }
+    },
+    "KN_TopBands": {
+      "vertices": 4358,
+      "triangles": 8252,
+      "back_layer_percent": 99.6,
+      "thickness_mm_median": 2.9,
+      "open_edge_loops": 0,
+      "open_edge_mm": 0,
+      "edges_meeting_mm": {
+        "KN_Top": 2677.0
+      }
+    },
+    "KN_TopBow": {
+      "vertices": 1476,
+      "triangles": 2900,
+      "back_layer_percent": 91.3,
+      "thickness_mm_median": 3.56,
+      "open_edge_loops": 2,
+      "open_edge_mm": 16.4,
+      "edges_meeting_mm": {}
+    },
+    "KN_TopCords": {
+      "vertices": 8500,
+      "triangles": 16856,
+      "back_layer_percent": 81.0,
+      "thickness_mm_median": 3.96,
+      "open_edge_loops": 4,
+      "open_edge_mm": 32.6,
+      "edges_meeting_mm": {},
+      "cord_ends_free": 10
+    },
+    "KN_Brief": {
+      "vertices": 1704,
+      "triangles": 3164,
+      "back_layer_percent": 60.8,
+      "thickness_mm_median": 1.76,
+      "open_edge_loops": 1,
+      "open_edge_mm": 960.9,
+      "edges_meeting_mm": {}
+    },
+    "KN_Skirt": {
+      "vertices": 8037,
+      "triangles": 16066,
+      "back_layer_percent": 99.4,
+      "thickness_mm_median": 1.4,
+      "open_edge_loops": 0,
+      "open_edge_mm": 0,
+      "edges_meeting_mm": {},
+      "hull_depth_mm": {
+        "max": 2.0,
+        "p95": -4.5,
+        "share_over_limit_percent": 0.0
+      }
+    },
+    "KN_Sash": {
+      "vertices": 2512,
+      "triangles": 4988,
+      "back_layer_percent": 90.9,
+      "thickness_mm_median": 3.41,
+      "open_edge_loops": 0,
+      "open_edge_mm": 0,
+      "edges_meeting_mm": {},
+      "cord_ends_free": 2
+    }
+  },
+  "summary": {
+    "fail": 0,
+    "warn": 6,
+    "ok": 12
+  }
+}

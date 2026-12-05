@@ -3664,6 +3664,15 @@ seat... it should just barely cover the buttocks crack".
   36028797018963982 (1.0.0.14). Workbench backups `kunoichi-1013.blend`, `kunoichi-1014a.blend`, `kunoichi-1014h.blend`.
   Not committed.
 
+### 1.0.0.15: the construction check, and the hip cord's winding (installed 2026-12-05, not seen in game yet)
+
+`check_garment.py --construction` run on every Kunoichi piece; each warning answered in the items' audits
+("Construction check"). It found the fan's hip cord wound inward on the half facing the body (720 edges between
+opposite-facing faces, `tools/kunoichi_lib.py` ring_cord): fixed, the accessories' only change. Left and put to the
+user: the brief's raw pouch edge (961 mm, under the panels at rest), the legging's single surface and raw toe edges,
+and the same winding fault at the sandals' ankle straps (516 edges), the sash's channel ends (32), the top's lacing (46)
+and the nape knot (16). Installed: pak SHA-256 f39cfd5e3b56fd50..., profile 36028797018963983 (1.0.0.15). Not committed.
+
 ## djgLXXII's Outfit Pack on mod.io, 1.0.0.26, published hidden 2026-12-04
 
 - **Publish:** by the user from the Toolkit, kept hidden (the user: "I have kept it as a draft"). mod.io ID 6572657,

@@ -29,6 +29,8 @@ Look at the garment as a garment maker would, off the body and on it.
 - **How does she put it on and take it off?** Where the opening is, what fastens it, and that her head, arms and
   hips pass through.
 - **What happens when she moves?** Whatever is only resting, lapped or tucked stays put for a reason you can name.
+  Check it in the game's loops for every race that wears the mesh: elves idle and run differently from humans, so
+  the pose check runs both (`anim_poses.loop_files`).
 
 ## 2. Fit: does it sit on the body the way this garment would?
 

@@ -8845,3 +8845,34 @@ reference. (3) `.claude/settings.json` runs `.claude/hooks/garment_review.py` on
 puts sections 1-4 of `docs/garment-review.md` back in context. Pipe-tested; not yet seen firing in a real summary.
 - Evidence: `scripts/check_garment.py` (`check_construction`); `references/stages.md`; `.claude/settings.json`
 - Status: folded into docs/garment-review.md §3, the outfit skill's SKILL.md ("Checks", "How this skill is laid out") and handbook-fold's destination table (2026-12-05)
+
+### 2026-12-05 · Modelling · Orient a cord's faces from its own axis, not the body's (Kunoichi hip cord)
+`kunoichi_lib.ring_cord` oriented each face of the tube away from the body's axis, so the half of the tube facing the
+body was wound inward (720 edges between faces facing opposite ways). It showed only as "no back layer" in the
+construction check. A tube's faces point away from the tube's own centre line. Count `not e.is_contiguous` edges on
+every piece: the sandals' ankle straps (516), the sash's channel ends (32), the top's lacing (46) and the nape knot (16)
+have the same fault, left for now as they passed in game.
+- Evidence: `tools/kunoichi_lib.py` ring_cord; `projects/kunoichi-accessories/review/audit.md`, "Construction check"
+- Status: open
+
+### 2026-12-05 · Tooling · What the construction check flags that isn't a fault
+`check_garment.py --construction` on Kunoichi: a solid thicker than its reach (the fan, 19 mm) reads as "no back
+layer"; a closed ring reads as a cord with two ends at its long axis; a lace that ends through its eyelet stops 4.4 mm
+from the panel, past the 4 mm reach; a tassel's thread skirt is a free end; cut cord ends inside a knot are open loops.
+Each still gets its answer in the audit; the check finds candidates.
+- Evidence: `projects/kunoichi-*/review/audit.md`, "Construction check"
+- Status: open
+
+### 2026-12-05 · Skinning · Pose checks run the elf's and the human's loops both, by default
+The user: "elf and human idle poses and run animations are slightly different and can cause clipping. so we need to
+automatically check both elf and human and not just human". Until now the elf's loops were an option (`rig=ELF_F`)
+and a missing animation file was printed and skipped, so the gate could pass on the human's loops alone.
+`tools/anim_poses.py` now has `MOTION_SETS` (HUM_F: HUM_F and ELF_F, the only body recorded), `motion_sets` and
+`loop_files`, which returns each set's idle, walk, run and sprint labelled `run` / `ELF_F:run` and raises when a
+file is missing. `tools/check_kunoichi_poses.py` uses it by default: idle and run at 0.2 s, both sets, 24 s. On
+Kunoichi 1.0.0.15 the elf's idle crossed the sash with the body in 365 triangle pairs where the human's idle
+crossed none; the worst skirt, sash and brief frames against the body were the elf's run. The other outfits' check
+scripts (17 `check_*_poses.py` and the render scripts) still choose one rig: change each when its outfit is next
+worked on. Which sets move the other bodies is not recorded.
+- Evidence: `tools/anim_poses.py` (`loop_files`); `tests/test_outfits.py`; the run above
+- Status: folded into AGENTS.md ("Repository rules"), docs/garment-review.md §1, the outfit skill's SKILL.md (stage 4 gate, Lessons) and references/skinning.md ("Test in poses"), references/stages.md stage 4 (2026-12-05)

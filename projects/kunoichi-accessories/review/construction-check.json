@@ -1,0 +1,112 @@
+{
+  "garment": "construction: KN_Fan, KN_FanCord, KN_Headband, KN_HeadbandTails",
+  "checks": [
+    {
+      "status": "warn",
+      "check": "KN_Fan: thickness",
+      "detail": "1% of the piece has a back layer, median 5.8 mm apart; it reads as a paper-thin sheet: give it an inner face and closed edges"
+    },
+    {
+      "status": "ok",
+      "check": "KN_Fan: edges closed",
+      "detail": "no raw edges"
+    },
+    {
+      "status": "ok",
+      "check": "KN_FanCord: thickness",
+      "detail": "100% of the piece has a back layer, median 4.5 mm apart"
+    },
+    {
+      "status": "ok",
+      "check": "KN_FanCord: edges closed",
+      "detail": "no raw edges"
+    },
+    {
+      "status": "ok",
+      "check": "KN_FanCord: on the tape-measure line",
+      "detail": "deepest 2.4 mm inside the body's hull at x -103 y -76 z 1110 mm, p95 -2.4 mm, 0% of it past 5 mm"
+    },
+    {
+      "status": "warn",
+      "check": "KN_FanCord: cord ends",
+      "detail": "2 end(s) reach nothing within 4 mm: each needs a knot, an eyelet, a bow, a tassel or an aglet as its own part, or to run into the piece it ties (a finished end modelled in one piece with the cord also lands here; name it in the review). At x -157 y +10 z 1101 mm; x +157 y +10 z 1101 mm"
+    },
+    {
+      "status": "ok",
+      "check": "KN_Headband: thickness",
+      "detail": "91% of the piece has a back layer, median 2.8 mm apart"
+    },
+    {
+      "status": "ok",
+      "check": "KN_Headband: edges closed",
+      "detail": "no raw edges"
+    },
+    {
+      "status": "ok",
+      "check": "KN_HeadbandTails: thickness",
+      "detail": "98% of the piece has a back layer, median 1.1 mm apart"
+    },
+    {
+      "status": "ok",
+      "check": "KN_HeadbandTails: edges closed",
+      "detail": "no raw edges"
+    },
+    {
+      "status": "warn",
+      "check": "KN_HeadbandTails: cord ends",
+      "detail": "4 end(s) reach nothing within 4 mm: each needs a knot, an eyelet, a bow, a tassel or an aglet as its own part, or to run into the piece it ties (a finished end modelled in one piece with the cord also lands here; name it in the review). At x +76 y -111 z 1416 mm; x +1 y -107 z 1722 mm; x -76 y -111 z 1416 mm; x -3 y -107 z 1722 mm"
+    }
+  ],
+  "metrics": {},
+  "poses": {},
+  "pieces": {
+    "KN_Fan": {
+      "vertices": 1120,
+      "triangles": 2236,
+      "back_layer_percent": 0.6,
+      "thickness_mm_median": 5.83,
+      "open_edge_loops": 0,
+      "open_edge_mm": 0,
+      "edges_meeting_mm": {}
+    },
+    "KN_FanCord": {
+      "vertices": 2880,
+      "triangles": 5760,
+      "back_layer_percent": 100.0,
+      "thickness_mm_median": 4.52,
+      "open_edge_loops": 0,
+      "open_edge_mm": 0,
+      "edges_meeting_mm": {},
+      "hull_depth_mm": {
+        "max": 2.4,
+        "p95": -2.4,
+        "share_over_limit_percent": 0.0
+      },
+      "cord_ends_free": 2
+    },
+    "KN_Headband": {
+      "vertices": 2120,
+      "triangles": 4236,
+      "back_layer_percent": 91.2,
+      "thickness_mm_median": 2.8,
+      "open_edge_loops": 0,
+      "open_edge_mm": 0,
+      "edges_meeting_mm": {}
+    },
+    "KN_HeadbandTails": {
+      "vertices": 4000,
+      "triangles": 7992,
+      "back_layer_percent": 97.8,
+      "thickness_mm_median": 1.1,
+      "open_edge_loops": 0,
+      "open_edge_mm": 0,
+      "edges_meeting_mm": {},
+      "cord_ends_free": 4
+    }
+  },
+  "summary": {
+    "fail": 0,
+    "warn": 3,
+    "ok": 8
+  }
+}

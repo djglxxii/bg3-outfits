@@ -2,7 +2,7 @@
 numpy (references/skinning.md, "Test in poses"). Never saves.
 
   blender.cmd --background reference/game/workbench/kunoichi.blend --python-exit-code 1
-      --python tools/check_kunoichi_poses.py -- [json=<path>] [loops=walk,run,...] [step=0.1] [synthetic=0|1]
+      --python tools/check_kunoichi_poses.py -- [json=<path>] [loops=walk,run,...] [step=0.1] [synthetic=0|1] [rig=ELF_F]
       [skin=1  (run tools/skin_kunoichi.py's weights first: pass --python tools/skin_kunoichi.py before this script)]
 
 Counts, per pose against rest, the new crossing triangle pairs: within each piece, between pieces that come within 5 cm
@@ -34,6 +34,10 @@ LOOPS = dict(idle="IDLE_Still_Peace_01", walk="LOCO_Walk_F_Peace_01", run="LOCO_
 TAGS = opts.get("loops", "idle,walk,run,sprint,sneak,sneak_walk,sneak_end,jump,landing,fall,pick_up,assist,corpse,inspect,"
                          "praying,sit_ground,flowers").split(",")
 STEP = float(opts.get("step", .1))
+# Every animation set that wears the mesh, by default: the human's and the elf's own idle, walk, run and sprint (Body
+# Type 1 elves move apart from humans; the Kunoichi skirt clipped at the thigh in game on an elf only, 2026-12-05).
+# rig=HUM_F or rig=ELF_F narrows it for a quick look; the gate is the default. Other loops are HUM_F's.
+RIGS = opts["rig"].split(",") if "rig" in opts else list(anim_poses.motion_sets("HUM_F"))
 PIECES = ["KN_Skirt", "KN_Sash", "KN_Brief", "KN_Top", "KN_TopBands", "KN_TopBow",
           "KN_TopCords", "KN_Legging", "KN_LegPiping", "KN_Sandals", "KN_FootSkin", "KN_Fan", "KN_FanCord", "KN_Headband",
           "KN_HeadbandTails"]
@@ -174,9 +178,10 @@ if opts.get("synthetic", "1") == "1":
         out(f"{name:22s}", {k: (v["n"], v.get("mm")) for k, v in row.items()} or "no change")
     out(f"synthetic poses: {time.time() - t0:.0f} s")
 skel = anim_poses.Skeleton("HUM_F")
-for tag in TAGS:
-    f = (ROOT / f"reference/game/anims/HUM_F_Rig_DFLT_{LOOPS[tag]}.dae" if tag in LOOPS else
-         cc.BULK / f"HUM_F_Rig_DFLT_{cc.ANIMS[tag]}.dae")
+RUNS = [(label, f) for label, _, _, f in anim_poses.loop_files("HUM_F", [t for t in TAGS if t in LOOPS], RIGS)]
+RUNS += [(tag, cc.BULK / f"HUM_F_Rig_DFLT_{cc.ANIMS[tag]}.dae") for tag in TAGS if tag not in LOOPS]
+result["rigs"] = RIGS
+for tag, f in RUNS:
     if not f.exists():
         out(f"{tag}: no animation at {f}")
         continue
@@ -191,7 +196,7 @@ for tag in TAGS:
             a[0] += 1
             a[1] = max(a[1], v["n"])
             a[2] = max(a[2], v.get("mm", 0))
-    out(f"{tag:11s} {n} frames:", {k: (f"{a[0]}fr", a[1], a[2] or None) for k, a in sorted(tot.items())} or "no change")
+    out(f"{tag:12s} {n} frames:", {k: (f"{a[0]}fr", a[1], a[2] or None) for k, a in sorted(tot.items())} or "no change")
 out(f"all: {time.time() - t0:.0f} s")
 result["worst"] = worst
 for k, w in sorted(worst.items()):

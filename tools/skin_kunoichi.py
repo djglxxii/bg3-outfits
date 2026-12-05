@@ -75,7 +75,10 @@ BAND_SIGMA = .006                                   # bands and cords on the ski
 CROSS_SIGMA = float(OPT.get("cross-sigma", .012))   # the back's cords, which cross each other: one smoothed field [mine]
 CORD_SIGMA = .008                                   # the belt and hip cords along their run [mine: about 2x their radius]
 SKIRT_NEAR = .020                                   # the skirt's skin weights averaged over this [example: Mulhorandi, 20 mm, passed in game]
-HANG_TOP = tuple(float(x) for x in OPT.get("hang-top", ".86,.93").split(","))                              # the skin's weights above, the hang below [mine: to HOLD]
+HANG_TOP = tuple(float(x) for x in OPT.get("hang-top", ".84,.89").split(","))                              # the skin's weights above, the hang below [mine: to HOLD]
+# .84-.89 since 1.0.0.16: the drawn skirt is held down to about z .907 at the sides; with .86-.93 its lowest held rows
+# blended into the hang, and the elf's idle (ELF_F's own loop) turned the thigh 4 mm through the half-skirt's left end
+# at z .915, seen in game; below .89 the whole held part keeps the skin's weights: elf idle 7 -> 0, human loops unchanged
 SKIRT_LEGS = float(OPT.get("skirt-legs", .5))        # the thighs' share by z .80 [mine]
 HOLD = .97                                          # the panels pinned above this [example: the Mulhorandi wrap's hold, passed in game].
                                                     # 1.045 (2 cm under the channels' seam) left the rows within two rings of

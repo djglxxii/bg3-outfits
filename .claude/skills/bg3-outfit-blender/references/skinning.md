@@ -425,8 +425,17 @@ summaries and fit misfits as `OUT` lines.
      `CUST_InspectingCorpse_01` and `CUST_SittingGround_01` fold it most: found by extracting every
      `HUM_F_Rig_DFLT_*` animation (1,175; 934 convert to DAE) and sorting them by hip bend. `tools/cloth_cover.py`
      lists 17 (`ANIMS`).
-   - **Pose each animation set that wears the mesh.** On Body Type 1 elves have their own locomotion; half-elves and
-     humans use `HUM_F_Rig`'s (`docs/outfit-art-workflow.md`, "Game animations for pose tests").
+   - **Pose every animation set that wears the mesh, in the one run, by default.** On Body Type 1 elves have their
+     own idle, walk, run and sprint (`ELF_F_Rig`); half-elves and humans use `HUM_F_Rig`'s
+     (`docs/outfit-art-workflow.md`, "Game animations for pose tests"). The two differ enough that a garment clean in
+     one clips in the other, and a check that ran the human loops only has let elf-only clipping through to the game
+     more than once (user, 2026-12-05: "we need to automatically check both elf and human and not just human"). Take
+     the loop files from `anim_poses.loop_files("HUM_F", tags)`: it returns each set's files, labelled `run` and
+     `ELF_F:run`, and raises when a set's file is missing; never skip a missing loop. `anim_poses.MOTION_SETS` holds
+     which rigs move each body: only HUM_F (HUM_F, ELF_F) is recorded. For another body, find its sets in the game's
+     files and add them there before its gate. A `rig=` option may narrow a quick look; the gate is the default run.
+     On Kunoichi 1.0.0.15 the elf's idle put 365 sash triangle pairs through the body where the human's put none
+     (`tools/check_kunoichi_poses.py`).
    - **For tight legwear, measure the skin that shows, not just crossings.** Count the visible body
      triangles the garment covers at rest whose posed normal no longer meets it within 30 mm, per
      frame, in mm² (Derethee's stage G, `body-type-2-plan.md` §17; `skin_exposed_mm2`, with the back of

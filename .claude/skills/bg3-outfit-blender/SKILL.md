@@ -116,7 +116,8 @@ Bodies and motion:
 
 Testing:
 - Measure against a baseline, never against zero.
-- Test what the game does (its own loops, per body), not a stand-in for it.
+- Test what the game does (its own loops, per body), not a stand-in for it. Elves and humans share a mesh but not
+  their idle, walk, run or sprint: every pose check runs both, automatically.
 - Reproduce the user's own view before changing anything.
 - Make an A/B in game decide something: extremes first, each named, how to read each outcome written first.
 - Read what the game reads: the built DDS and GR2, not a preview.
@@ -164,7 +165,8 @@ below only name the stage and its gate.
 - **3. Model.** `references/modelling.md`. Gate: each piece's own property measured, zero crossings, clearances in
    range, `check_garment.py` clean, the garment review current, the user approves the clay.
 - **4. Skin.** `references/skinning.md`. Gate: no new clipping or crossings in the pose tests and the game's own
-   loops, against rest.
+   loops, against rest, on every animation set that wears the mesh: the human's and the elf's loops both, in one
+   run (`anim_poses.loop_files`).
 - **5. UV.** `references/uv-layout.md`. Gate: zero overlap, zero-area faces and flips; density at or above the floor.
 - **6. Textures and material.** `references/texturing.md` (or `painted-textures.md`), `art/material.json`. Gate:
    the texture report clean, the NM carries cloth, review renders saved, the user approves.

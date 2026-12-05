@@ -1008,6 +1008,23 @@ class OutfitTests(unittest.TestCase):
         self.assertIn('new treasuretable "TT_Everything_CampwearBag"', treasure)
         self.assertNotIn(data["uuid"], objects + treasure)
 
+    def test_pose_checks_take_the_loops_of_every_animation_set_that_wears_the_mesh(self):
+        import sys
+        sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
+        import anim_poses
+        self.assertEqual(anim_poses.motion_sets("HUM_F"), ("HUM_F", "ELF_F"))
+        self.assertEqual(anim_poses.motion_sets("GNO_F"), ("GNO_F",))
+        with tempfile.TemporaryDirectory() as temporary:
+            folder = Path(temporary)
+            for rig in ("HUM_F", "ELF_F"):
+                for name in ("IDLE_Still_Peace_01", "LOCO_Run_F_Peace_01"):
+                    (folder / f"{rig}_Rig_DFLT_{name}.dae").write_text("", encoding="utf-8")
+            found = anim_poses.loop_files("HUM_F", ["idle", "run", "jump"], folder=folder)
+            self.assertEqual([row[0] for row in found], ["idle", "run", "ELF_F:idle", "ELF_F:run"])
+            (folder / "ELF_F_Rig_DFLT_LOCO_Run_F_Peace_01.dae").unlink()
+            with self.assertRaisesRegex(FileNotFoundError, "ELF_F_Rig_DFLT_LOCO_Run_F_Peace_01"):
+                anim_poses.loop_files("HUM_F", ["idle", "run"], folder=folder)
+
     def test_garment_review_is_due_until_filled_in_and_stamped_and_again_when_the_mesh_changes(self):
         from bg3outfits import audit
         project = self.root / "reviewed"

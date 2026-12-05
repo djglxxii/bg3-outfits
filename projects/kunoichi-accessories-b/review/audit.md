@@ -32,5 +32,5 @@ The same meshes as A, so A's review stands: see its "Independent review" (2026-1
 the user as questions.
 
 <!-- audited-meshes
-HUM_F.glb 0d915863f017afc902ac3ce299177ac0c430ca486fe2dc09520ebae658ec3e5f
+HUM_F.glb 4196ffed1ef824d6d2e0e21e0b1824b07e5735d3dd4fa15a64c13139520c601d
 -->

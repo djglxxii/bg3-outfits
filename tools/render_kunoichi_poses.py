@@ -4,7 +4,7 @@ Run after tools/skin_kunoichi.py in the same Blender session (or on a workbench 
 
   blender.cmd --background reference/game/workbench/kunoichi.blend --python-exit-code 1
       --python tools/render_kunoichi_poses.py -- frames=run@0.3,sprint@0.4,... [shots=front,back,left,right,hips,...]
-      [out=<folder>] [sheet=<png>] [cols=6]
+      [out=<folder>] [sheet=<png>] [cols=6] [rig=ELF_F]
 
 frames: synthetic pose names (skinlib's standard, body, foot and upper poses) or <loop>@<seconds> from the game's loops
 (the tags of tools/check_kunoichi_poses.py). The body's faces in the regions the footwear masks are removed first, as in
@@ -29,10 +29,11 @@ opts = dict(a.split("=", 1) for a in sys.argv[sys.argv.index("--") + 1:] if "=" 
 OUT = Path(opts.get("out", ROOT / "reference/game/workbench/build-kunoichi-poses"))
 FRAMES = opts.get("frames", "run@0.3").split(",")
 SHOTS = opts.get("shots", "front,back,left,right").split(",")
+RIG = opts.get("rig", "HUM_F")      # rig=ELF_F: the elves' own idle, walk, run and sprint (as tools/check_kunoichi_poses.py)
 LOOPS = dict(idle="IDLE_Still_Peace_01", walk="LOCO_Walk_F_Peace_01", run="LOCO_Run_F_Peace_01", sprint="LOCO_Sprint_F_Combat_01")
 RED, WHITE, WOOD = (0.62, 0.08, 0.07), (0.86, 0.85, 0.82), (0.40, 0.22, 0.12)
-COL = {"KN_Top": RED, "KN_Skirt": RED, "KN_TopBands": WHITE, "KN_TopBow": WHITE, "KN_TopCords": RED, "KN_SkirtPiping": WHITE,
-       "KN_SkirtTassels": WHITE, "KN_Belt": WHITE, "KN_Brief": WHITE, "KN_Fan": WOOD, "KN_FanCord": WHITE, "KN_Headband": RED,
+COL = {"KN_Top": RED, "KN_Skirt": RED, "KN_TopBands": WHITE, "KN_TopBow": WHITE, "KN_TopCords": RED, "KN_Sash": WHITE,
+       "KN_Brief": WHITE, "KN_Fan": WOOD, "KN_FanCord": WHITE, "KN_Headband": RED,
        "KN_HeadbandTails": RED, "KN_Legging": RED, "KN_LegPiping": WHITE, "KN_Sandals": WHITE, "KN_FootSkin": pr.SKIN}
 rig = bpy.data.objects["Armature"]
 body = bpy.data.objects["HUM_F_NKD_Body_A_Mesh"]
@@ -54,7 +55,7 @@ def pose(name):
     if "@" not in name:
         return synthetic[name]
     tag, t = name.split("@")
-    f = (ROOT / f"reference/game/anims/HUM_F_Rig_DFLT_{LOOPS[tag]}.dae" if tag in LOOPS else
+    f = (ROOT / f"reference/game/anims/{RIG}_Rig_DFLT_{LOOPS[tag]}.dae" if tag in LOOPS else
          cc.BULK / f"HUM_F_Rig_DFLT_{cc.ANIMS[tag]}.dae")
     return anim_poses.world_deltas(skel, anim_poses.Animation(f), float(t))
 

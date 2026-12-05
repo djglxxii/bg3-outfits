@@ -40,6 +40,9 @@ build` warns and `deploy` refuses while it is missing or older than the mesh; `-
   pixels and colour profile byte for byte. Before a commit, `python outfit.py
   strip-metadata --check projects docs` must report 0. The builder strips the
   publish logo as it copies it into the pak.
+- Pose checks run every animation set that wears the mesh, automatically: on a HUM_F fit, the elf's own idle, walk,
+  run and sprint as well as the human's (`anim_poses.loop_files` in `tools/anim_poses.py`). They differ enough to
+  clip in one and not the other. A human-only result is not a pass, and a missing loop is an error, not a skip.
 - Start with `python outfit.py doctor --run`. For Python/build changes, run
   `python -m unittest tests.test_outfits -v`. For changes involving conversion or
   package formats, run `python tools/smoke_test.py` too.

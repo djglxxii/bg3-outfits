@@ -44,6 +44,20 @@ this is its first review under docs/garment-review.md, written because deploy no
 Measured on the workbench 2026-12-05 (ray cast inward from each vertex): the legging has 655 open edges, 451 of them
 within 3 mm of the piping or the sandal; the sandal and the piping are closed.
 
+Construction check (`check_garment.py --construction`, 2026-12-05, `construction-check.json`), 4 warnings, each
+answered:
+- KN_Legging, no back layer: a single knit surface over the skin, as the row says. A fault under the thickness rule,
+  unchanged since the item passed in game; put to the user (an inner face and turned toe and heel edges).
+- KN_Legging, 2 raw open loops of 227 mm, the toe openings along the toes' bases (x +-107, z 0.03): the same fault, the
+  cut edge at the toes; 976 mm of its edge lies under the piping (the piping on top) and 720 mm under the sandal (the
+  sandal on top).
+- KN_FootSkin, no back layer and 2 open loops of 372 mm at mid-shin (z 0.367): it is the body's own skin from the feet
+  to the shins, lifted onto the sole (the game's method for a flat sandal), not a garment; its top edge is under the
+  legging. Right as it is.
+Also found with it: the sandals have 516 edges between faces wound opposite ways at the ankle straps (z 0.12-0.14),
+the half of each strap facing the leg (the same fault as the fan's hip cord, fixed there in 1.0.0.15). Not fixed, the
+item having passed in game; put to the user.
+
 ## Opening
 
 The legging pulls on over the foot (a stretch tube). The sandal shows no opening: the ankle strap is a closed ring

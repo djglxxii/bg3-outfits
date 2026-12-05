@@ -28,6 +28,41 @@ NS = {"c": "http://www.collada.org/2005/11/COLLADASchema"}
 GLTF_TO_BLENDER = np.array([[1, 0, 0, 0], [0, 0, -1, 0], [0, 1, 0, 0], [0, 0, 0, 1]], float)
 
 
+# The animation sets that move one body mesh (docs/outfit-art-workflow.md, "Game animations for pose tests"). Races that
+# wear one mesh don't all share its loops: on Body Type 1 elves have their own idle and locomotion (ELF_F_Rig), while
+# humans and half-elves move with HUM_F_Rig's. A garment that is clean in the human loops can clip in the elf's, and
+# the other way round, so a pose check runs every set that wears the mesh. Add a body here only once the game's files
+# show which rigs move it (user, 2026-12-05: "automatically check both elf and human and not just human").
+MOTION_SETS = {"HUM_F": ("HUM_F", "ELF_F")}
+# The loops each set has of its own; every other animation is taken from the body's own rig.
+OWN_LOOPS = dict(idle="IDLE_Still_Peace_01", walk="LOCO_Walk_F_Peace_01", run="LOCO_Run_F_Peace_01",
+                 sprint="LOCO_Sprint_F_Combat_01")
+
+
+def motion_sets(body: str) -> tuple:
+    """The rigs whose loops move this body's mesh in game, the body's own first."""
+    return MOTION_SETS.get(body, (body,))
+
+
+def loop_files(body: str, tags=None, rigs=None, folder: Path | None = None) -> list:
+    """[(label, tag, rig, path)] for each own loop of every animation set that wears the body: the label is the tag
+    for the body's own rig and "<rig>:<tag>" for another (ELF_F:run). A missing file is an error, never a skipped
+    loop: a check that quietly ran the human loops only is how elf-only clipping got through."""
+    folder = folder or ROOT / "reference/game/anims"
+    rigs = tuple(rigs) if rigs else motion_sets(body)
+    found, missing = [], []
+    for rig in rigs:
+        for tag in (tags or OWN_LOOPS):
+            if tag not in OWN_LOOPS:
+                continue
+            path = folder / f"{rig}_Rig_DFLT_{OWN_LOOPS[tag]}.dae"
+            (found if path.exists() else missing).append((tag if rig == body else f"{rig}:{tag}", tag, rig, path))
+    if missing:
+        raise FileNotFoundError("Animations missing for a set that wears this mesh (extract and convert them, see this "
+                                "module's docstring): " + ", ".join(str(m[3].name) for m in missing))
+    return found
+
+
 def _quat(m):
     r = m[:3, :3] / np.linalg.norm(m[:3, :3], axis=0)
     w = math.sqrt(max(0, 1 + r[0, 0] + r[1, 1] + r[2, 2])) / 2

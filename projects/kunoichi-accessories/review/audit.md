@@ -2,7 +2,7 @@
 
 The questions and rules: docs/garment-review.md. Replace every TODO, then `python outfit.py audit kunoichi-accessories --stamp`.
 
-Build 1.0.0.14 (2026-12-05). Changed in this build: the hip cord follows the skirt's channels' top, which now rises
+Build 1.0.0.15 (2026-12-05; 1.0.0.14 the same but the hip cord's winding). Changed in 1.0.0.14: the hip cord follows the skirt's channels' top, which now rises
 30 mm to the centre back (tools/create_kunoichi_accessories.py), and the fan was placed again against it. The headband
 and its tails are unchanged.
 
@@ -51,6 +51,20 @@ idle, walk and run as before, but more where the hip flexes at her right open hi
 inspect 86 -> 152, sprint 82 -> 104 (the check's depth stops at 30 mm). Watch it in game. The fan against the held
 skirt: 25 in the sprint, 12-13 in the sneak walk and jump (0 before), where the half-skirt rises behind the fan.
 
+Construction check (`check_garment.py --construction`, 2026-12-05, `construction-check.json`; hanging: the hip cord;
+cords: hip cord and tails). The first run found the hip cord with no back layer: the half of its tube facing the body
+was wound inward (720 edges between opposite-facing faces; `tools/kunoichi_lib.py` ring_cord oriented every face away
+from the body's axis). Fixed in 1.0.0.15: each face points away from the cord's own axis; 0 such edges. Then 3
+warnings, each answered:
+- KN_Fan, 1% back layer: a closed solid 19 mm thick (one part, no open edges, outward volume 177 cm3), thicker than the
+  check's reach. Right as it is.
+- KN_FanCord, 2 cord ends at her open hips (x +-157): the cord is one closed ring (no open edges, Euler number 0); the
+  check takes the two ends of its long axis. Not ends; but a ring with no knot is fault 4 above, put to the user.
+- KN_HeadbandTails, 4 ends: the tails' tips (z 1.416) are cloth points, closed, the tails' own ends; their tops (z
+  1.722) stop short of the knot, reaching nothing within 4 mm: fault 3 above (the raw spikes by the knot), put to the
+  user with the knot's remake.
+The hip cord on the tape-measure line: 2.4 mm inside the hull at most, p95 -2.4.
+
 ## Opening
 
 The headband ties at the back. The hip cord shows no knot (open, independent review): as built it has no opening.
@@ -90,5 +104,5 @@ partly open, tucked into the skirt's waist cord tied in front with tassels); the
 source's band is deeper and lower on the forehead.
 
 <!-- audited-meshes
-HUM_F.glb 30c4eccce31abc0652443ceb1afe71ae8882bd97d8e981ec6b61a105133030c3
+HUM_F.glb 3c58b3269cf351752a5cae61e41fa68a928d373e8368b0e5ccca3e59ff7a8b70
 -->

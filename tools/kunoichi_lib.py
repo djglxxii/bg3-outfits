@@ -55,9 +55,12 @@ def ring_cord(path, r, sides=10, tag=0):
     F = []
     for i in range(n):
         for k in range(sides):
-            F.append((i * sides + k, ((i + 1) % n) * sides + k, ((i + 1) % n) * sides + (k + 1) % sides, i * sides + (k + 1) % sides))
+            f = (i * sides + k, ((i + 1) % n) * sides + k, ((i + 1) % n) * sides + (k + 1) % sides, i * sides + (k + 1) % sides)
+            # outward from the cord's own axis (oriented away from the body's axis, the half facing the body was wound
+            # inward: 720 edges between faces facing opposite ways, check_garment --construction, 2026-12-05)
+            F.append(ml.orient(V, f, sum((V[j] for j in f), Vector()) / 4 - (path[i] + path[(i + 1) % n]) / 2))
     p = ml.Part()
-    p.add(V, [ml.orient(V, f, radial(V[f[0]])) for f in F], [tag] * len(F))
+    p.add(V, F, [tag] * len(F))
     return p
 
 

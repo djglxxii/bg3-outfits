@@ -72,6 +72,29 @@ inspect 617 -> 415, sprint 368 -> 308. The sash against the body 0 in idle (54),
 following the channel's thigh weights; against the brief 12 in idle (105), more in motion. Watch it in game; the next
 thing to try is the sash's open-hip spans on the pelvis's weights.
 
+Construction check (`check_garment.py --construction`, 2026-12-05, `construction-check.json`; hanging: skirt and
+top), 6 warnings, each answered:
+- KN_Top on the tape-measure line, 16.9 mm deep at most, 3% of it past 5 mm: every such point is in the wrap's V
+  between the breasts (x -74..80, z 1.32-1.43, 249 points) or on the collar round the neck (11 points, where the
+  trunk's hull is the shoulders'). The bust part is fitted, not hanging: the crossed bands pull each front to the
+  other side, so its V edge lies on the breastbone, as a surplice neckline does. Right as it is (passed in game).
+- KN_TopBow, 2 open loops (8 mm each) at the nape knot, and KN_TopCords, 4 (8 mm each) at the back knot and the side
+  bow's knot: the cords' cut ends, each enclosed inside its knot (rays from the loop's centre meet the knot in 13-14 of
+  14 directions). Hidden; right as it is.
+- KN_TopCords, 10 cord ends reaching nothing within 4 mm: six are the side laces' ends, 4.4 mm from the panel because
+  they go in through their eyelets and stop under the panel's outer face (1.0.0.10; the lowest right one through the
+  lapped band, 1.0.0.11): ended in an eyelet. Four are the tassels' thread skirts (73-vertex parts), whose tips are the
+  tassel's own fringe. Right as they are.
+- KN_Brief, one open loop, 961 mm: the pouch's whole outline (front and back triangles and the strip between the legs,
+  z 0.945-1.042) is a raw edge between its two faces. It is under the front panel and the half-skirt from every side at
+  rest (234 of 234 points covered), but the panels are cloth and swing. A fault, unchanged since the brief was built:
+  put to the user with the offer to bind it (a rolled edge, 1.5 mm).
+- KN_Sash, 2 cord ends: the bow's two tails end in overhand knots with 10-17 mm of cord below each, cut: a stopper
+  knot's tail. Right as it is.
+Also found with it: the sash has 32 edges between faces wound opposite ways where it enters the channels, the top's
+cords 46 at the side lacing, the nape bow 16 at its knot (face winding, `bmesh` is_contiguous). All are inside knots or
+channels; not fixed in this build, put to the user.
+
 ## Opening
 
 The top opens at the nape (hook and eye, the bow) and by unlacing the sides; it goes on over the head with the back
