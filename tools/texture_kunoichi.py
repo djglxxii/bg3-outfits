@@ -84,11 +84,12 @@ MATS = {
     "leaf":    dict(scan=None, dye="Cloth_Primary", tone=0.55, rough=0.55, target=RED),     # the satin's red, so leaves and ribs part
     "metal":   dict(scan=None, dye="Metal_Primary", tone=0.80, rough=0.30, target=BRASS, metal=1.0),
 }
-SETS = dict(clothes={"satin", "white"}, footwear={"stretch", "sole", "footbed"}, accessories={"satin", "wood"})[ITEM]
+SETS = dict(clothes={"satin", "white"}, footwear={"stretch", "sole", "footbed", "metal"}, accessories={"satin", "wood"})[ITEM]
 PIECE_MAT = {"KN_Skirt": "satin", "KN_Top": "satin", "KN_TopCords": "satin", "KN_Headband": "satin",
              "KN_HeadbandTails": "satin", "KN_Legging": "stretch", "KN_Fan": "wood"}       # the rest is white
 FLAT = "flat" in OPT
-REGION_MAT = {("KN_Sandals", 3): "sole", ("KN_Sandals", 4): "footbed", ("KN_TopBow", 6): "metal",   # the nape bow's tips
+REGION_MAT = {("KN_Sandals", 3): "sole", ("KN_Sandals", 4): "footbed", ("KN_Sandals", 6): "metal",   # the ankle strap's buckle (2026-12-05)
+              ("KN_TopBow", 6): "metal",   # the nape bow's tips
               ("KN_Top", 7): "white",           # the collar facing by face; redrawn per texel below ("the collar facing")
               ("KN_Skirt", 2): "white"}         # the skirt's channels (2026-12-05); its panels' bound edges per texel below
 

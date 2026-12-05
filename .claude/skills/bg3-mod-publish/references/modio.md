@@ -35,6 +35,10 @@ Per-mod tools need a `layers.json` entry first (see SKILL.md).
   `meta.lsx` and the pak's `mod_publish_logo.png` as the logo; no description, no tags, no live file (`modfile` null),
   and the file's changelog "Initial release.". Find it with `GET /me/mods` (token, no platform header), newest first.
 - **Description:** `PUT /games/6715/mods/{id}` with the HTML minus its comment; read back identical.
+- **A change to every live page (tested 2026-12-05, the "Made as a full costume" bullet on eight pages):** read each
+  live description first and compare it with the committed HTML, whitespace ignored. Push the local file only where
+  they match; where they don't (Derethee live is still the 1.0 text; Aerobics and Y2K live lack the appearance
+  credits line), make the change inside the live text, so nothing unreleased goes out with it.
 - **Tags:** `POST /tags` with all eleven at once.
 - **File:** `PUT /games/6715/mods/{id}/files/{file id}` with `changelog` and `active=true` sets the release note and
   makes it the live file, even with the virus scan still pending. It also moves the mod's `status` from 0 to 1

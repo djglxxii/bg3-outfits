@@ -18,6 +18,8 @@ The questions and rules: docs/garment-review.md. Replace every TODO, then `pytho
 ## Design
 
 - What it is, in plain words: TODO
+- Its part of the costume (camp clothes, camp shoes, or an optional Underwear item), and for an optional item why
+  the costume makes sense without it: TODO
 - Could it be cut and sewn; what each piece is made of: TODO
 - Would a garment designer do it this way; what each piece is for: TODO
 - When she moves, what keeps each resting or lapped piece in place: TODO

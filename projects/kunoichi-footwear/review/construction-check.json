@@ -2,19 +2,19 @@
   "garment": "construction: KN_Legging, KN_LegPiping, KN_Sandals, KN_FootSkin",
   "checks": [
     {
-      "status": "warn",
+      "status": "ok",
       "check": "KN_Legging: thickness",
-      "detail": "0% of the piece has a back layer; it reads as a paper-thin sheet: give it an inner face and closed edges"
+      "detail": "100% of the piece has a back layer, median 0.9 mm apart"
     },
     {
-      "status": "warn",
+      "status": "ok",
       "check": "KN_Legging: edges closed",
-      "detail": "2 open edge loop(s), 454 mm in all: each is a raw cut unless it is turned, bound or hidden under another piece. Longest: 227 mm at x -107 y +95 z 31 mm; 227 mm at x +107 y +95 z 31 mm; 976 mm of edge lies on KN_LegPiping (a seam: say which is on top); 720 mm of edge lies on KN_Sandals (a seam: say which is on top)"
+      "detail": "no raw edges"
     },
     {
       "status": "ok",
       "check": "KN_LegPiping: thickness",
-      "detail": "100% of the piece has a back layer, median 4.0 mm apart"
+      "detail": "46% of the piece has a back layer, median 1.7 mm apart"
     },
     {
       "status": "ok",
@@ -24,7 +24,7 @@
     {
       "status": "ok",
       "check": "KN_Sandals: thickness",
-      "detail": "12% of the piece has a back layer, median 4.0 mm apart"
+      "detail": "20% of the piece has a back layer, median 1.7 mm apart"
     },
     {
       "status": "ok",
@@ -37,40 +37,37 @@
       "detail": "0% of the piece has a back layer, median 6.4 mm apart; it reads as a paper-thin sheet: give it an inner face and closed edges"
     },
     {
-      "status": "warn",
+      "status": "ok",
       "check": "KN_FootSkin: edges closed",
-      "detail": "2 open edge loop(s), 743 mm in all: each is a raw cut unless it is turned, bound or hidden under another piece. Longest: 372 mm at x +98 y -59 z 367 mm; 372 mm at x -98 y -59 z 367 mm"
+      "detail": "no raw edges; 743 mm of edge lies on KN_Legging (a seam: say which is on top)"
     }
   ],
   "metrics": {},
   "poses": {},
   "pieces": {
     "KN_Legging": {
-      "vertices": 5092,
-      "triangles": 9533,
-      "back_layer_percent": 0.0,
-      "thickness_mm_median": null,
-      "open_edge_loops": 2,
-      "open_edge_mm": 453.7,
-      "edges_meeting_mm": {
-        "KN_LegPiping": 976.1,
-        "KN_Sandals": 719.8
-      }
+      "vertices": 12129,
+      "triangles": 24266,
+      "back_layer_percent": 100.0,
+      "thickness_mm_median": 0.9,
+      "open_edge_loops": 0,
+      "open_edge_mm": 0,
+      "edges_meeting_mm": {}
     },
     "KN_LegPiping": {
-      "vertices": 1952,
-      "triangles": 3904,
-      "back_layer_percent": 100.0,
-      "thickness_mm_median": 3.96,
+      "vertices": 6912,
+      "triangles": 13824,
+      "back_layer_percent": 46.0,
+      "thickness_mm_median": 1.7,
       "open_edge_loops": 0,
       "open_edge_mm": 0,
       "edges_meeting_mm": {}
     },
     "KN_Sandals": {
-      "vertices": 7652,
-      "triangles": 15248,
-      "back_layer_percent": 11.9,
-      "thickness_mm_median": 3.96,
+      "vertices": 13494,
+      "triangles": 26944,
+      "back_layer_percent": 20.0,
+      "thickness_mm_median": 1.7,
       "open_edge_loops": 0,
       "open_edge_mm": 0,
       "edges_meeting_mm": {}
@@ -80,14 +77,16 @@
       "triangles": 12294,
       "back_layer_percent": 0.0,
       "thickness_mm_median": 6.42,
-      "open_edge_loops": 2,
-      "open_edge_mm": 743.2,
-      "edges_meeting_mm": {}
+      "open_edge_loops": 0,
+      "open_edge_mm": 0,
+      "edges_meeting_mm": {
+        "KN_Legging": 743.2
+      }
     }
   },
   "summary": {
     "fail": 0,
-    "warn": 4,
-    "ok": 4
+    "warn": 1,
+    "ok": 7
   }
 }

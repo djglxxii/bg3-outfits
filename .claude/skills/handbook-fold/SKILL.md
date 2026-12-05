@@ -83,7 +83,8 @@ Then ask of each lesson:
 
 | Kind of lesson | Destination |
 | --- | --- |
-| The method for a stage | the outfit skill's `references/<stage>.md` (modelling, skinning, uv-layout, texturing, folds, other-bodies, release, reference-matching), or by kind of garment: close-fitting, trousers, accessories |
+| The method for a stage | the outfit skill's `references/<stage>.md` (pattern-drafting, marvelous-designer, modelling, skinning, uv-layout, texturing, painted-textures, folds, other-bodies, release, reference-matching, pipeline-scripts), or by kind of garment: close-fitting, trousers, cloth, footwear, accessories; small details that make cloth read as cloth: `garment-details.md` |
+| A check every session must run, whatever the task (the elf's and the human's loops both) | one bullet in `AGENTS.md` "Repository rules" (always loaded), the method in the stage guide, and the default in the tool itself |
 | A general rule across stages | the outfit skill's `references/lessons.md` (full text and evidence), one line under "Lessons that hold on every outfit" in its SKILL.md, plus the stage guide |
 | How the user likes to work | the outfit skill's `references/working-with-the-user.md`, one line under "Working with the user" in its SKILL.md (and memory, if it isn't repo-specific) |
 | A symptom with its cause and fix | the outfit skill's `references/failure-modes.md`, one row, with its source tag |
@@ -92,9 +93,15 @@ Then ask of each lesson:
 | What happened in game for one build | `docs/validation.md` (it should already be there; link it) |
 | What other mods do | `docs/third-party-mod-study.md` and `references/mod-patterns.md` |
 | A gate or a stage step that changed | the stage's section in the outfit skill's `references/stages.md`; its line in SKILL.md only if the gate itself changed |
-| How a garment is judged (construction, fit, thickness, could it exist) | `docs/garment-review.md`, and nowhere else |
+| How a garment is judged (construction, fit, thickness, could it exist, which part of the costume it is) | `docs/garment-review.md`, and nowhere else; a new question also gets its line in the audit form (`TEMPLATE` in `bg3outfits/audit.py`) and, if every session needs it, in `AGENTS.md`'s garment-review questions |
+| Listing text, thumbnails, the mod pages | `docs/modio-listing-template.md` (fixed bullets) or `docs/modio-thumbnail-template.md`, and the outfit skill's `references/release.md` |
+| Publishing on mod.io or Nexus, Patreon, Ko-fi | the `bg3-mod-publish` skill (its SKILL.md route table and `references/`) |
+| Promo renders of a character | the `bg3-character-render` skill |
 
-Keep SKILL.md lean (about 20 KB since 2026-12-05; it was 78 KB): it holds one line per rule and per stage; the full text, the evidence and the method live in the references.
+Keep SKILL.md lean (about 20 KB since 2026-12-05; it was 78 KB): it holds one line per rule and per stage; the full text, the evidence and the method live in the references. Check its size after a fold (`(Get-Item .claude/skills/bg3-outfit-blender/SKILL.md).Length`); when a new line would push it past 20 KB, shorten or merge a line rather than let it grow. Most folds change only a reference.
+`docs/garment-review.md` §1-4 are printed back into every session after a context summary
+(`.claude/hooks/garment_review.py`), so keep what goes there short too: the question and the rule, with the
+evidence in its Evidence list.
 When a theme needs a new reference, add it to SKILL.md's References list and link it from the stage
 that uses it.
 

@@ -8884,3 +8884,51 @@ weights blended into the hang. Run every loop a race has of its own (`rig=ELF_F`
 weights all the way to its foot.
 - Evidence: `docs/validation.md`, Kunoichi "1.0.0.16"; `tools/skin_kunoichi.py` HANG_TOP
 - Status: open
+
+### 2026-12-05 · Modelling · Vanilla examples for a toeless stirrup stocking and a slingback sandal (Kunoichi footwear)
+A sock or legging that leaves the toes out is not new: the game has two. `HUM_F_CLT_Mizora_Footwear_A` is a stocking
+cut away at the heel, the sole and the toes, a stirrup band under the arch, its edge folded back so the rim shows a
+lip; `HUM_F_ARM_Robe_Umberlee_A_Footwear_A` is the same stirrup, its front edge running diagonally across the ball.
+Both are worn over the body's own bare foot, so the toes are the body, not a skin piece. For a sandal with a strap up
+the back of the heel, `HUM_F_CLT_Camp_Deva_A_Footwear`: one strap from the sole's back up to a separate ankle-strap
+mesh (`_Body_straps`, a closed band with no buckle), side straps running into the sole, and the body's feet lifted as
+in the camp sandals. `HUM_F_ARM_Camp_Footwear_Sandals_C_1` has a modelled buckle and a cord round the heel. A survey of
+43 HUM_F footwear meshes, three views each, with the scripts: `reference/game/vanilla/footwear-survey/` (git-ignored).
+- Evidence: `reference/game/vanilla/footwear-survey/renders/` (`fw2/` views on the body)
+- Status: open
+
+### 2026-12-05 · Modelling · Two-faced knit with rolled edges, and a band folded over its top (Kunoichi footwear rebuild)
+A skin-tight knit given an inner face (0.8 mm off the skin), an outer face (1.8 mm) and a rolled edge of 4 rows came
+out clean only after four things. 1. Rolled-edge faces at the sharp corners of a cut fold their UVs (55 triangles);
+smoothing the edge's out direction did not clear them, `ul.detach_folds` on the piece did. 2. A band folded over the
+edge (a U section) must take stations at the edge loop's own corners plus every 4 mm, with slivers under 1.2 mm
+dropped; at even spacing alone it cut its corners through the knit (1389 crossing pairs, then 4). 3. Lay the band on
+smooth normals interpolated over the surface, not the face normals: the game body has a couple of dozen facets round
+a thigh, and a band on face normals spiked out at one station group. 4. Lift the knit under the band 0.6 mm, faded
+over 25-35 mm, not 5: the facets are that coarse. A strap that runs into a sole wants a straight start down behind the
+curve it climbs, and its lowest stations free to lift off the skin: held fixed, they cut the heel. Where a strap turns down
+into a slot, set its thickness direction level and square to the drop: the surface normal at the bottom of the foot's
+side runs along the path there and pinched the band flat (the reviewer: "pinched ... a raw cut"). And an opening's
+edge on a skin-tight piece bridges narrow hollows only, as an elastic edge does. Lifting along the normals to the
+neighbours' mean (120 rounds) changed nothing visible; moving the loop out to its whole section's convex hull
+straightened it, but stood the heel edge 4.2 mm off behind the ankle bone as a fin (the third look) and lifted the toe
+edge's ends off the toes' sides; a hull taken point by point over a 25 mm window went jagged between the small toes.
+What held: the toe edge to the whole hull, upward only; the heel edge to the hull within 12 mm of each point, smoothed
+along the loop; both capped. Smoothing the toe loop's lift folded the rolled corners' UVs (12,606 overlapping
+cells); a face detached for a fold sits on the neighbour it folded over until the atlas is packed again. A buckle with a strap threaded
+through its bars cannot be rigid: one averaged weight set let the strap bend past bars 0.2 mm off it in every idle
+(112 and 215 pairs); each buckle point on the nearest strap point's weights, 48 and 70 (a lapped strap's layers alone).
+- Evidence: `tools/create_kunoichi_footwear.py` (legging, top band, heel strap), `tools/uv_kunoichi.py` (legging
+  branch); `projects/kunoichi-footwear/review/audit.md` (1.0.0.17)
+- Status: open
+
+### 2026-12-05 · Design · An outfit is one costume: top half, bottom half, optional extras
+A Nexus commenter asked for the outfits to be broken into modular parts that mix with other mods. The user's answer,
+now a rule: an outfit is "a full costume piece" split across the camp slots to fill them, "not intended to be modular
+with other outfits". Camp clothes are the top half, camp shoes the bottom half with whatever is fitted over the shoes
+(the Y2K jeans' hems bunch over the sneakers, so the two are one item), and Underwear items are optional extras made
+only "when the body costume doesn't depend on it to make sense". Checked against the shipped outfits: the shoes are
+their own item wherever they stand alone, and legwear goes with the shoes it is fitted over.
+- Evidence: the outfits' `outfit.json` slots; the Sock Hop scarf moved into the dress (2026-11-27)
+- Status: folded into `docs/garment-review.md` §1 (with the audit form's Design line), `AGENTS.md` question 1,
+  `references/stages.md` stage 1 (Slot) and `references/accessories.md`

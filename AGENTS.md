@@ -12,7 +12,10 @@ first. The rules, the table and the record are in `docs/garment-review.md`; read
 of a session and again after a context summary.
 
 1. **Could it exist?** Could it be cut and sewn from real material, and would a garment designer do it this way?
-   Does every piece have a job? Does it read as the garment it is meant to be? How does she put it on?
+   Does every piece have a job? Does it read as the garment it is meant to be? How does she put it on? Which part
+   of the costume is it: an outfit is one costume, not separates for other mods. Camp clothes are the top half,
+   camp shoes the bottom half (with what is fitted over them), Underwear items optional extras that the costume
+   makes sense without.
 2. **Does it fit as this garment would?** Which pieces hang and which are skin tight. Hanging cloth falls from what
    holds it and bridges hollows on the tape-measure line, never following the skin into them; a skin-tight piece
    shows the form under it. Ribbons and ties hang.

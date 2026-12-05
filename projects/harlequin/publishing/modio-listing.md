@@ -60,8 +60,9 @@ All three come in the **Harlequin Pouch**, a drawstring pouch in purple and blac
 ### Good to know
 
 - **Two camp items and a glove.** The motley goes in the camp clothing slot and the heels and stockings in the camp shoes slot. None of the three gives any Armour Class.
+- **Made as a full costume.** The pieces are fitted to each other and meant to be worn together, not mixed with other mods' clothes. Underwear slot items are optional extras.
 - **The glove takes the Underwear slot,** in place of underwear, so it shows with camp clothes on. Wear it with the motley, or with anything else that leaves the right arm bare. Worn without camp clothes, it's all your character has on.
-- **Want to mix and match?** My [Camp Clothes Tailor](https://www.nexusmods.com/baldursgate3/mods/25968) copies a piece's look onto a new item for another slot, so you can wear camp clothes in the armour slot, for example. Or use your favourite transmog mod. The Harlequin Outfit needs neither, but the Tailor needs BG3 Script Extender.
+- **Want a piece in another slot?** My [Camp Clothes Tailor](https://www.nexusmods.com/baldursgate3/mods/25968) copies a piece's look onto a new item for another slot, so you can wear camp clothes in the armour slot, for example. Or use your favourite transmog mod. The Harlequin Outfit needs neither, but the Tailor needs BG3 Script Extender.
 - **Dye them as you like.** Every piece takes the game's dyes.
 - **Fitted for Body Type 1** humans, elves, half-elves, drow and tieflings. Other races and body types wear the game's standard camp clothes, camp shoes and underwear instead.
 - **Existing saves work.** The Harlequin Pouch turns up in the Tutorial Chest of a game already under way, too. For easy access to that chest once you've left the Nautiloid, try my [Tutorial Chest: Camped Out](https://mod.io/g/baldursgate3/m/tutorial-chest-camped-out), which keeps a copy of it in your camp's Traveller's Chest. Take the pouch out of it, because that chest clears whatever is left inside each time you load. It's optional: the Harlequin Outfit doesn't need it.

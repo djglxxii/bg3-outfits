@@ -28,8 +28,9 @@ Leggings and Sandals (KN_Footwear)
 - KN_LegPiping: the legging's under it, as built.
 - KN_Sandals: the sole a Gaussian over the lifted foot and the legging (FOOT_SIGMA), so it bends with the toes as the
   foot does [example: Mulhorandi sandals, 12 mm over the lifted foot, passed in game]; the create script read the legging
-  alone, which ends at the toes' bases. The thong, ankle strap and heel edges lie on the legging and the foot: the
-  weights at their nearest point there, averaged over 3 mm (their cross-sections move as one).
+  alone, which ends at the toes' bases. The thong, ankle strap, heel strap and its keeper lie on the legging and the foot:
+  the weights at their nearest point there, averaged over 3 mm (their cross-sections move as one); the buckle takes the
+  weights of the strap point nearest each of its points (the strap's end is threaded through its bars).
 
 Fan and Headband (KN_Accessories)
 - KN_Headband: Head_M only (Larian's circlets and headbands are; the Aerobics headband passed so). The export joins it
@@ -568,11 +569,21 @@ if ONLY in (None, "footwear"):
     # part on a bending surface (the Gaussian let the instep's bend through the thong in the jump: 922 pairs)
     tags = np.zeros(len(sd.data.polygons), int)
     sd.data.attributes["KN_Region"].data.foreach_get("value", tags)
-    on = np.unique(np.concatenate([list(p.vertices) for p, t in zip(sd.data.polygons, tags) if t in (2, 5)]))
+    on = np.unique(np.concatenate([list(p.vertices) for p, t in zip(sd.data.polygons, tags) if t in (2, 5, 6)]))
     on = on[SP[on, 2] > .014]                      # their ends in the sole stay with it
     srf = [Source(lg, dense(sl.vertex_weights(lg))), Source(fs, dense(sl.vertex_weights(fs)))]
     Wn, _ = nearer(SP[on], srf)
     W[on] = gauss(SP[on], Wn, .003)
+    bk = np.unique(np.concatenate([list(p.vertices) for p, t in zip(sd.data.polygons, tags) if t == 6] or [np.zeros(0, int)]))
+    if len(bk):                                     # the buckle: each point on the weights of the nearest strap point, so the
+        st = np.unique(np.concatenate([list(p.vertices) for p, t in zip(sd.data.polygons, tags) if t == 2]))
+        st = st[SP[st, 2] > .1]                     # threaded end moves with its bars; rigid, the strap bent past them, 0.2 mm
+        kd = KDTree(len(st))                        # off, in every idle (1.0.0.17: 112 pairs in the human's, 215 the elf's)
+        for k_, i_ in enumerate(st):
+            kd.insert(Vector(SP[i_]), k_)
+        kd.balance()
+        for i_ in bk:
+            W[i_] = W[st[kd.find(Vector(SP[i_]))[1]]]
     bind(sd, W)
     for o in (lg, fs, bpy.data.objects["KN_LegPiping"]):
         ws = sl.vertex_weights(o)

@@ -68,7 +68,7 @@ All three come in the **Y2K Street Handbag**, a fuzzy pink-and-white handbag wai
 ### Good to know
 
 - **The tee and jeans are camp clothes.** The tee goes in the camp clothing slot. The jeans and sneakers are one item, in the camp shoes slot. Neither gives any Armour Class.
-- **They're made to be worn together.** The tee covers only the top half and the jeans only the legs and feet. Other camp clothes with their own trousers or skirt will overlap the jeans.
+- **Made as a full costume.** The pieces are fitted to each other and meant to be worn together, not mixed with other mods' clothes. Underwear slot items are optional extras.
 - **The sunglasses and chain take the Underwear slot,** in place of underwear, so they show with camp clothes on. Worn without camp clothes, they're all your character has on.
 - **One pair of sunglasses fits every face.** They're shaped to the middle of the game's range, so on some faces they sit a little closer or farther out.
 - **Dye them as you like.** Every piece takes the game's dyes except the lenses, which stay brown.

@@ -3687,6 +3687,18 @@ loops (idle 365 pairs; the bow itself stays outside the hip in the posed renders
 In game (1.0.0.16), 2026-12-05, the user: "The top and skirt now look excellent." The Top and Skirt pass on Body
 Type 1. Next: the leggings and sandals.
 
+### 1.0.0.17: the leggings and sandals rebuilt (installed 2026-12-05, not seen in game yet)
+
+Rebuilt to the six-piece plan agreed with the user, from vanilla examples (handbook, "Vanilla examples for a toeless
+stirrup stocking and a slingback sandal"): a two-faced stirrup legging with folded-back edges, a 10 mm band folded
+over its top, the toe post and two 8 mm thong straps into the sole, one heel strap from the sole folded over the ankle
+strap, and the ankle strap's end threaded through a slide buckle (tools/create_kunoichi_footwear.py). Garment review:
+`projects/kunoichi-footwear/review/audit.md` (four reviewer looks; three questions put to the user: binding the toe
+and heel edges, the toe post hidden by the touching toes, the buckle's prong and a keeper). Triangles 65,034 + 12,294
+(the lifted feet). Watch in game: the buckle (its two strap layers cross 48-70 times in the idles, 0.2-0.3 mm apart)
+and the top band in the sit, sneak and inspect. Installed: pak SHA-256 c5c181de07ecd24f..., profile 36028797018963985
+(1.0.0.17), 21 entries.
+
 ## djgLXXII's Outfit Pack on mod.io, 1.0.0.26, published hidden 2026-12-04
 
 - **Publish:** by the user from the Toolkit, kept hidden (the user: "I have kept it as a draft"). mod.io ID 6572657,

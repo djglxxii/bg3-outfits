@@ -174,9 +174,14 @@ if ONLY in (None, "clothes"):
 if ONLY in (None, "footwear"):
     out(xl.export_item(ROOT / "projects/kunoichi-footwear", ("KN_Footwear",),
                        [("Body", ["KN_Legging", "KN_LegPiping", "KN_Sandals"]), ("Skin", ["KN_FootSkin"])], body=BODY, material=MAT,
-                       joints=({"Body": 1243, "Skin": 6}, {("Body", "Skin"): 584})))
-    # by design at rest (stage4-poses.json): the sandal's thong and strap knots 703, the thong and strap over the
-    # stirrup legging 540, the skin piece's own 6, and the toes on the footbed 584
+                       joints=({"Body": 2578, "Skin": 6}, {("Body", "Skin"): 584})))
+    # by design at rest, the rebuilt footwear (2026-12-05; 1.0.0.16: 1243). The export counts the joined, triangulated
+    # mesh (2578); create_kunoichi_footwear.py's "where" counts on the workbench pieces, each pair once, say where they
+    # are: the legging's stirrup and the thong, heel strap and toe post ends inside the sole 612 + 212, the thong's two
+    # bands joined in the toe post's boss 706, the ankle strap's end coming up out of the strap into the buckle and
+    # the buckle's bars pressing on it 393. Left, all hidden: the legging's inner face and rolled edge crossing
+    # themselves 43 (inside the toe corners and behind the calf), the top band's inner leg 2. The skin piece's own 6
+    # and the toes on the footbed 584 as before.
 if ONLY in (None, "accessories"):
     A, B = ROOT / "projects/kunoichi-accessories", ROOT / "projects/kunoichi-accessories-b"
     module = json.loads((A / "outfit.json").read_text(encoding="utf-8"))["module"]

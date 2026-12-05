@@ -61,8 +61,9 @@ All three come in the **Mosh Pit Milk Crate**, a scuffed red milk crate with a f
 ### Good to know
 
 - **All three are camp wear.** The crop top and cutoffs go in the camp clothing slot and the boots in the camp shoes slot. None gives any Armour Class.
+- **Made as a full costume.** The pieces are fitted to each other and meant to be worn together, not mixed with other mods' clothes. Underwear slot items are optional extras.
 - **The wraps and glove take the Underwear slot,** in place of underwear, so they show with camp clothes on. Wear them with the crop top and cutoffs, or with anything else that leaves the arms and thighs bare. Worn without camp clothes, they're all your character has on.
-- **Want to mix and match?** My [Camp Clothes Tailor](https://www.nexusmods.com/baldursgate3/mods/25968) copies a piece's look onto a new item for another slot, so you can wear camp clothes in the armour slot, for example. Or use your favourite transmog mod. The Mosh Pit Outfit needs neither, but the Tailor needs BG3 Script Extender.
+- **Want a piece in another slot?** My [Camp Clothes Tailor](https://www.nexusmods.com/baldursgate3/mods/25968) copies a piece's look onto a new item for another slot, so you can wear camp clothes in the armour slot, for example. Or use your favourite transmog mod. The Mosh Pit Outfit needs neither, but the Tailor needs BG3 Script Extender.
 - **Dye them as you like.** Every piece takes the game's dyes.
 - **Fitted for Body Types 1 and 3** humans, elves, half-elves, drow and tieflings, Karlach included. Other races and body types wear the game's standard camp clothes, underwear and camp shoes instead.
 - **Existing saves work.** The Mosh Pit Milk Crate turns up in the Tutorial Chest of a game already under way, too. For easy access to that chest once you've left the Nautiloid, try my [Tutorial Chest: Camped Out](https://mod.io/g/baldursgate3/m/tutorial-chest-camped-out), which keeps a copy of it in your camp's Traveller's Chest. Take the crate out of it, because that chest clears whatever is left inside each time you load. It's optional: the Mosh Pit Outfit doesn't need it.

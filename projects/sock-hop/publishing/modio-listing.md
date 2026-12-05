@@ -69,6 +69,7 @@ Both come in the **Sock Hop Poodle Purse**, a mint-green 1950s handbag with a po
 ### Good to know
 
 - **Both are camp clothes.** The dress goes in the camp clothing slot and the Mary Janes in the camp shoes slot. Neither gives any Armour Class.
+- **Made as a full costume.** The pieces are fitted to each other and meant to be worn together, not mixed with other mods' clothes. Underwear slot items are optional extras.
 - **The skirt is real cloth.** It swings and flares as you walk, run and turn.
 - **Dye them as you like.** Every piece takes the game's dyes.
 - **Fitted for Body Type 1** humans, elves, half-elves, drow and tieflings. Other races and body types wear the game's standard camp clothes and camp shoes instead.

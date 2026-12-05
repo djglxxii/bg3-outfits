@@ -34,8 +34,11 @@ the one-bone trap · 6. UVs · 7. Metal and tinted glass · 8. Crossings by desi
   When a parameter doesn't explain itself, the compiled shader is the authority.
 - **Measure the line before promising a length.** The chain was planned at 0.95 m from the hips' girth and came
   out at 0.69, because it lies round the waist.
-- **Several accessories ship as combination items.** Agree the set with the user: each piece that could go with other
-  outfits alone, plus the combinations a player would want, across the three camp slots. Two pieces in one slot can
+- **An accessory is optional.** An outfit is one costume, not separates for other mods (`docs/garment-review.md`
+  §1): an accessory is its own Underwear item only when the costume makes sense without it; otherwise it goes in the
+  half it sits on.
+- **Several accessories ship as combination items.** Agree the set with the user: each optional piece alone, plus
+  the combinations a player would want, across the three camp slots. Two pieces in one slot can
   only be worn together as one item (a crown and jewels, both Underwear).
 - **Nothing hangs at the side of the hip: the hands own it.** A picture can hang a book or a pouch beside the hip
   because its hands are elsewhere. In the game's idle, walk and run the wrist passes about 12 mm off the hip's skin, so

@@ -59,7 +59,8 @@ Both come in the **Dragon Officer Kit Bag**, a brown leather satchel with a gold
 ### Good to know
 
 - **Both are camp clothes.** The tunic goes in the camp clothing slot and the boots in the camp shoes slot. Neither gives any Armour Class.
-- **Want to mix and match?** My [Camp Clothes Tailor](https://www.nexusmods.com/baldursgate3/mods/25968) copies a piece's look onto a new item for another slot, so you can wear camp clothes in the armour slot, for example. Or use your favourite transmog mod. The Dragon Officer Outfit needs neither, but the Tailor needs BG3 Script Extender.
+- **Made as a full costume.** The pieces are fitted to each other and meant to be worn together, not mixed with other mods' clothes. Underwear slot items are optional extras.
+- **Want a piece in another slot?** My [Camp Clothes Tailor](https://www.nexusmods.com/baldursgate3/mods/25968) copies a piece's look onto a new item for another slot, so you can wear camp clothes in the armour slot, for example. Or use your favourite transmog mod. The Dragon Officer Outfit needs neither, but the Tailor needs BG3 Script Extender.
 - **Dye them as you like.** Every piece takes the game's dyes: the cloth, the leather, the gold and the potion in the vial each have their own colour.
 - **Fitted for Body Types 1 and 3** humans, elves, half-elves, drow and tieflings, Karlach included. Other races and body types wear the game's standard camp clothes and camp shoes instead.
 - **Existing saves work.** The Dragon Officer Kit Bag turns up in the Tutorial Chest of a game already under way, too. For easy access to that chest once you've left the Nautiloid, try my [Tutorial Chest: Camped Out](https://mod.io/g/baldursgate3/m/tutorial-chest-camped-out), which keeps a copy of it in your camp's Traveller's Chest. Take the kit bag out of it, because that chest clears whatever is left inside each time you load. It's optional: the Dragon Officer Outfit doesn't need it.

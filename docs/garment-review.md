@@ -18,6 +18,16 @@ A question without a real answer is a fault. Fix it before showing anything; don
 
 Look at the garment as a garment maker would, off the body and on it.
 
+- **Which part of the costume is it?** An outfit is one costume, split across the character sheet's camp slots so
+  that it fills them. It is not a set of separates meant to mix with other mods' clothes. The camp clothes item is
+  the top half: the costume's main garments. The camp shoes item is the bottom half: the footwear and whatever is
+  fitted with it (leg warmers, stockings, the Y2K jeans whose hems bunch over the sneakers). Underwear-slot items
+  are optional extras: headwear, jewellery, gloves. The two halves are made for each other, and a piece fitted over
+  another goes in that piece's item.
+- **Is the optional piece really optional?** Make a piece an Underwear-slot item only when the costume makes sense
+  without it: nothing in the halves leans on it, ends at it or is covered by it. A piece the costume needs belongs
+  in the half it sits on (the Sock Hop scarf, whose ends lie on the dress's collar, went into the dress). The
+  optional item rests on the body itself, so it doesn't float when worn without the costume.
 - **Could this be cut and sewn from real cloth, leather or cord?** Name what each piece is made of and how it was
   made (cut flat and sewn, knitted, moulded, braided).
 - **Would a garment designer do it this way?** Each piece has a reason to be there: it covers, holds, closes,
@@ -134,6 +144,10 @@ Each rule was asked for by the user after a fault. The detail is in `docs/develo
 - 2026-11-29, the Mosh Pit top: "remember clothing doesn't stick to the skin."
 - 2026-11-27, the Sock Hop scarf: "the ribbons should hang naturally down."
 - 2026-12-01, the Harlequin garters, grown from the piping: "absolutely the way to do straps in the future."
+- 2026-12-05, after a Nexus comment asked for the outfits to be split into modular parts: an outfit is "a full
+  costume piece" broken into a top half (camp clothes), a bottom half (camp shoes) and optional pieces (underwear),
+  "not intended to be modular with other outfits"; accessories only "when the body costume doesn't depend on it to
+  make sense."
 - 2026-12-05, the user asked that these questions not be forgotten in session work: "does this garment make sense
   in the real-world. Could it actually exist, would a garment designer actually do this?", "Does the garment fit
   the body naturally for how it's designed?"

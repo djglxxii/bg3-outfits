@@ -74,8 +74,9 @@ All five come in the **Aerobics Instructor Bag**, a gym bag waiting in the **Tut
 ### Good to know
 
 - **The leotard and high-tops are camp clothes.** They go in the camp clothing and camp shoes slots and give no Armour Class.
+- **Made as a full costume.** The pieces are fitted to each other and meant to be worn together, not mixed with other mods' clothes. Underwear slot items are optional extras.
 - **The headband and wristbands take the Underwear slot,** in place of underwear, so they show with camp clothes on. Wear the set for both, or the Terry Headband or Terry Wristbands for just one. Worn without camp clothes, they're all your character has on.
-- **Want to mix and match?** My [Camp Clothes Tailor](https://www.nexusmods.com/baldursgate3/mods/25968) copies a piece's look onto a new item for another slot, so you can wear camp clothes in the armour slot, for example. Or use your favourite transmog mod. The Aerobics Instructor Outfit needs neither, but the Tailor needs BG3 Script Extender.
+- **Want a piece in another slot?** My [Camp Clothes Tailor](https://www.nexusmods.com/baldursgate3/mods/25968) copies a piece's look onto a new item for another slot, so you can wear camp clothes in the armour slot, for example. Or use your favourite transmog mod. The Aerobics Instructor Outfit needs neither, but the Tailor needs BG3 Script Extender.
 - **Dye them as you like.** Every piece takes the game's dyes, and one dye colours the whole outfit alike: all the pinks change together, and the belt matches the shoes.
 - **Fitted for Body Type 1** humans, elves, half-elves, drow and tieflings. Other races and body types wear the game's standard camp clothes and underwear instead.
 - **Existing saves work.** The Aerobics Instructor Bag turns up in the Tutorial Chest of a game already under way, too. For easy access to that chest once you've left the Nautiloid, try my [Tutorial Chest: Camped Out](https://mod.io/g/baldursgate3/m/tutorial-chest-camped-out), which keeps a copy of it in your camp's Traveller's Chest. Take the bag out of it, because that chest clears whatever is left inside each time you load. It's optional: the Aerobics Instructor Outfit doesn't need it.
@@ -150,7 +151,7 @@ Published 2026-11-29 (the user: "I have published it live"). What went up togeth
   line, as the template asks for the item with the badge.
 - **The description** has changed since the release: the "Want another body type?" section (2026-11-25, the
   user's rule for every outfit's page), the two new items in "What's in the bag" and the Underwear-slot bullet,
-  the "Want to mix and match?" bullet (2026-11-29, the template's, pointing to Camp Clothes Tailor), the badge line
+  the "Want a piece in another slot?" bullet (2026-11-29, the template's, pointing to Camp Clothes Tailor), the badge line
   (2026-11-29), and no
   hairstyle bullet (2026-11-29, the template's rule: no caveats for limits accepted in game). Paste the
   whole HTML from `modio-description.html`.

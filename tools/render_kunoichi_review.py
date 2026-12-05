@@ -136,6 +136,17 @@ def render(opts):
         scene.render.filepath = str(out / f"{name}.png")
         bpy.ops.render.render(write_still=True)
 
+    if any(o.name == "KN_Legging" for o in list(pieces) + list(worn)):      # the game masks feet, shins and knees under the
+        import bmesh                                                          # footwear: so do the renders (never saved)
+        sys.path.insert(0, str(Path(__file__).resolve().parents[1] / ".claude/skills/bg3-outfit-blender/scripts"))
+        import meshlib as ml_
+        code = ml_.body_region_codes(body, 150)
+        hid = {i for i, c in enumerate(code) if any(abs(c - h) <= 2.5 for h in (150, 36, 15))}
+        bm = bmesh.new()
+        bm.from_mesh(body.data)
+        bmesh.ops.delete(bm, geom=[f for f in bm.faces if all(v.index in hid for v in f.verts)], context="FACES")
+        bm.to_mesh(body.data)
+        bm.free()
     on = set(pieces) | set(worn) | {body}
     clay()
     for name, d in (("clay-front", (0, 1, .05)), ("clay-back", (0, -1, .08)), ("clay-her-left", (1, .05, .05)),
@@ -188,7 +199,17 @@ def render(opts):
             close += [(f"sandal-top-{side}", (s * .09, .05, .04), (s * .3, 1, .9), .20),
                       (f"sandal-outside-{side}", (s * .1, 0, .05), (s, 0, .1), .24),
                       (f"sandal-heel-{side}", (s * .09, -.05, .06), (s * .2, -1, .2), .20),
-                      (f"legging-top-{side}", (s * .09, 0, .78), (s * .7, 1, .1), .22)]
+                      (f"legging-top-{side}", (s * .09, 0, .78), (s * .7, 1, .1), .22),
+                      (f"legging-top-inner-thigh-{side}", (s * .06, .01, .76), (-s * .6, .8, .1), .14),
+                      (f"ankle-buckle-{side}", (s * .13, -.049, .133), (s, .25, .15), .06),
+                      (f"heel-strap-keeper-{side}", (s * .094, -.10, .128), (s * .4, -1, .3), .06),
+                      (f"thong-into-sole-outside-{side}", (s * .15, .01, .02), (s, .3, .3), .07),
+                      (f"thong-into-sole-inside-{side}", (s * .06, .06, .025), (-s, .4, .3), .07),
+                      (f"toe-post-{side}", (s * .09, .116, .04), (s * .2, 1, .6), .05)]
+            bare = on - {ob["KN_Sandals"]}                         # the legging's edges and stirrup with the sandal hidden
+            close += [(f"no-sandal-heel-opening-{side}", (s * .09, -.06, .07), (s * .3, -1, .2), .16, bare),
+                      (f"no-sandal-toe-edge-{side}", (s * .1, .09, .035), (s * .2, 1, .7), .14, bare),
+                      (f"no-sandal-stirrup-under-arch-{side}", (s * .09, 0, .02), (s * .3, .2, -1), .28, bare - {body})]
     else:
         fan = mean(ob["KN_Fan"], lambda q: q[:, 2] > 0)
         hz = P(ob["KN_Headband"])[:, 2].mean()
@@ -198,9 +219,9 @@ def render(opts):
                   ("headband-back-knot", (0, -.08, hz), (0, -1, .1), .22), ("headband-front", (0, .08, hz), (0, 1, .05), .24),
                   ("headband-tails", (0, -.1, hz - .12), (.5, -1, 0), .36)]
     clay()
-    for name, t, d, s in close:
+    for name, t, d, s, *shown in close:
         if t is not None:
-            shoot(f"close-{name}", t, d, s, on)
+            shoot(f"close-{name}", t, d, s, shown[0] if shown else on)
     for o in pieces + worn + [body]:
         paint(o, keep[o.name])
     print("OUT rendered", out, flush=True)

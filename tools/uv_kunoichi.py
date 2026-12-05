@@ -117,10 +117,19 @@ def layout_for(name):
                 cen.setdefault((c.x > 0, int(c.z * 100)), []).append(c.y)
             cen = {k: (min(v) + max(v)) / 2 for k, v in cen.items()}
 
+            sdl = bm.faces.layers.int.get("KN_Side")              # since 2026-12-05 two faces and a rolled edge: the inner
+                                                                  # face its own islands at the inner density; the edge stays on the outer
+
             def half(f):
                 c = f.calc_center_median()
-                return (c.x > 0, c.y > cen[(c.x > 0, int(c.z * 100))])
+                if sdl is not None and f[sdl] == 2:               # the rolled edge in 2 cm pieces of its own: laid along the
+                    return ("roll", int(c.x // .02), int(c.y // .02), int(c.z // .02))   # face's outline it folded at
+                return (c.x > 0, c.y > cen[(c.x > 0, int(c.z * 100))], sdl is not None and f[sdl] == 1)   # concave corners
             seams |= between(faces, half)
+            if sdl is not None:
+                for f in faces:
+                    if f[sdl] == 1:
+                        groups[f.index] = "inner"
         else:
             seams |= sharp_seams(faces)
             if name in STRIPS:
@@ -182,7 +191,7 @@ def groups_now():
     for o in objs:
         t_ = o.data.attributes.get("KN_Region")
         face_group[o.name] = {i: group_of(o.name, t_.data[i].value if t_ else 0) for i in range(len(o.data.polygons))}
-        sd = o.data.attributes.get("KN_Side") if o.name in ("KN_Top", "KN_TopBands", "KN_Skirt") else None
+        sd = o.data.attributes.get("KN_Side") if o.name in ("KN_Top", "KN_TopBands", "KN_Skirt", "KN_Legging") else None
         if sd:                                                   # as layout_for: the panels' inner faces are inner
             for i in range(len(o.data.polygons)):
                 face_group[o.name][i] = face_group_of(o.name, sd.data[i].value, t_.data[i].value if t_ else 0)
@@ -281,7 +290,7 @@ face_group, info = ul.lay_out(objs, laid, {o.name: layout_for(o.name) for o in o
 # thick, is cut by piece and side and unwrapped: its pattern coordinates would cover only the outer face)
 for o in objs:      # small folds inside an island (the top by its neckline, the legging at the ankle's back): re-solve them
     if o.name in ("KN_Legging",):
-        r = ul.unfold_islands(o, laid[o.name])
+        r = ul.unfold_islands(o, laid[o.name], rings=4, rounds=8)   # the hulled toe edge (1.0.0.17) folds more
         info[o.name]["unfold"] = {k: (v if not isinstance(v, (list, set)) else len(v)) for k, v in r.items()}
         print("OUT unfold", o.name, info[o.name]["unfold"], flush=True)
 pack_all(objs, SIZE, MARGIN)
@@ -304,8 +313,11 @@ split = {o.name: k for o in objs if (k := ul.split_concave(o))}
 print("OUT concave quads split on their good diagonal", split)
 if split:                                                        # the new faces need their groups for the report
     face_group.update({k: v for k, v in groups_now().items() if k in split})
-detached = {o.name: d for o in objs if o.name in ("KN_TopCords", "KN_TopBow") and (d := ul.detach_folds(o))}
+detached = {o.name: d for o in objs if o.name in ("KN_TopCords", "KN_TopBow", "KN_Legging") and (d := ul.detach_folds(o))}   # the legging: its rolled edge at three corners of each toe cut (plain knit, 2026-12-05)
 print("OUT folded faces given their own UVs (plain cord)", detached)
+if detached and ITEM == "footwear":                              # a detached face shrinks where it was, on the neighbour it folded
+    pack_all(objs, SIZE, MARGIN)                                 # over: packed again, each goes to free space (the legging's toe
+                                                                 # corners, 1.0.0.17)
 report, layout = ul.uv_report(objs, {o.name: (0, 0) for o in objs}, face_group, SIZE, MARGIN, DENSITY, info)
 REPORT.parent.mkdir(parents=True, exist_ok=True)
 REPORT.write_text(json.dumps(report, indent=1, default=str) + "\n", encoding="utf-8")

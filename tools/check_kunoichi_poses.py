@@ -3,7 +3,7 @@ numpy (references/skinning.md, "Test in poses"). Never saves.
 
   blender.cmd --background reference/game/workbench/kunoichi.blend --python-exit-code 1
       --python tools/check_kunoichi_poses.py -- [json=<path>] [loops=walk,run,...] [step=0.1] [synthetic=0|1] [rig=ELF_F]
-      [skin=1  (run tools/skin_kunoichi.py's weights first: pass --python tools/skin_kunoichi.py before this script)]
+      [pieces=KN_Legging,KN_Sandals,...] [skin=1  (run tools/skin_kunoichi.py's weights first: pass --python tools/skin_kunoichi.py before this script)]
 
 Counts, per pose against rest, the new crossing triangle pairs: within each piece, between pieces that come within 5 cm
 of each other at rest, and each piece against the body that shows (the footwear masks the feet, shins and knees). For
@@ -41,6 +41,8 @@ RIGS = opts["rig"].split(",") if "rig" in opts else list(anim_poses.motion_sets(
 PIECES = ["KN_Skirt", "KN_Sash", "KN_Brief", "KN_Top", "KN_TopBands", "KN_TopBow",
           "KN_TopCords", "KN_Legging", "KN_LegPiping", "KN_Sandals", "KN_FootSkin", "KN_Fan", "KN_FanCord", "KN_Headband",
           "KN_HeadbandTails"]
+if "pieces" in opts:                                   # pieces=KN_Legging,... for one item (its baseline: the same on the backup)
+    PIECES = [n for n in PIECES if n in opts["pieces"].split(",")]
 SKIN_PIECES = {"KN_FootSkin"}                        # the body's own faces: crossings with the body are the body's
 HIDDEN = (150, 36, 15)                               # feet, shins, knees (the footwear)
 rig = bpy.data.objects["Armature"]
@@ -83,7 +85,8 @@ B["T"] = B["T"][~hid[B["T"]].all(1)]
 ARMW = B["W"][:, [IX[b] for b in BONES if b.startswith(("Shoulder", "Elbow", "Wrist")) or "Finger" in b]].sum(1)
 arm_tri = ARMW[B["T"]].max(1) > .5                 # the arm and hand, apart from the torso and legs: the arm hangs against the side
 BODY = {"body": B["T"][~arm_tri], "arm": B["T"][arm_tri]}
-_tp = BVHTree.FromPolygons([tuple(p) for p in M["KN_Top"]["P"]], [tuple(t) for t in M["KN_Top"]["T"]])
+_top = M["KN_Top"] if "KN_Top" in M else load(bpy.data.objects["KN_Top"])
+_tp = BVHTree.FromPolygons([tuple(p) for p in _top["P"]], [tuple(t) for t in _top["T"]])
 _c = B["P"][BODY["body"]].mean(1)
 CHEST = BODY["body"][np.array([(_tp.find_nearest(Vector(c), .015)[0] is not None) for c in _c])]
 BARE_LEG = load(body)["T"]                       # baseline for the legging (the body's own faces): the hidden lower legs

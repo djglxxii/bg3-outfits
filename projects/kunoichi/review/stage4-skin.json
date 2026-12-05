@@ -8,10 +8,10 @@
  "KN_TopBands": "KN_TopBands: 4358 verts, influences {2: 2106, 3: 2252}, Chest_M 0.62, Spine2_M 0.22, Neck_M 0.07, Scapula_L 0.05, Scapula_R 0.05, Spine1_M 0.00",
  "KN_TopBow": "KN_TopBow: 1476 verts, influences {2: 1088, 3: 289, 4: 99}, Chest_M 0.80, Neck_M 0.19, Scapula_L 0.01, Scapula_R 0.01",
  "KN_TopCords": "KN_TopCords: 8500 verts, influences {2: 4604, 3: 3504, 4: 392}, Chest_M 0.52, Spine2_M 0.41, Spine1_M 0.03, Scapula_L 0.02, Scapula_R 0.02, Root_M 0.00",
- "KN_Sandals": "KN_Sandals: 7652 verts, influences {1: 2876, 2: 4776}, Ankle_R 0.20, Ankle_L 0.20, Toes_L 0.17, Toes_R 0.17, Knee_R 0.13, Knee_L 0.13",
- "KN_Legging": "KN_Legging: 5092 verts, influences {1: 1972, 2: 2530, 3: 590}, Knee_R 0.17, Knee_L 0.17, Ankle_R 0.15, Ankle_L 0.15, Toes_L 0.09, Toes_R 0.09, Hip_L 0.05, Hip_R 0.05, Hip_L_Twist_02 0.03, Hip_R_Twist_02 0.03, Hip_L_Twist_01 0.01, Hip_R_Twist_01 0.01",
+ "KN_Sandals": "KN_Sandals: 13496 verts, influences {1: 4191, 2: 9305}, Knee_R 0.25, Knee_L 0.25, Ankle_L 0.13, Ankle_R 0.13, Toes_L 0.12, Toes_R 0.12",
+ "KN_Legging": "KN_Legging: 12129 verts, influences {1: 4208, 2: 6369, 3: 1552}, Knee_R 0.15, Knee_L 0.15, Ankle_R 0.15, Ankle_L 0.15, Toes_L 0.11, Toes_R 0.11, Hip_L 0.04, Hip_R 0.04, Hip_L_Twist_02 0.03, Hip_R_Twist_02 0.03, Hip_L_Twist_01 0.02, Hip_R_Twist_01 0.02",
  "KN_FootSkin": "KN_FootSkin: 6558 verts, influences {1: 4188, 2: 2366, 3: 4}, Toes_L 0.28, Toes_R 0.28, Ankle_L 0.16, Ankle_R 0.16, Knee_R 0.06, Knee_L 0.06",
- "KN_LegPiping": "KN_LegPiping: 1952 verts, influences {3: 1952}, Hip_L_Twist_02 0.24, Hip_R_Twist_02 0.24, Hip_L_Twist_01 0.23, Hip_R_Twist_01 0.23, Hip_R 0.03, Hip_L 0.03",
+ "KN_LegPiping": "KN_LegPiping: 6912 verts, influences {3: 6912}, Hip_L_Twist_02 0.25, Hip_R_Twist_02 0.25, Hip_R_Twist_01 0.22, Hip_L_Twist_01 0.22, Hip_R 0.03, Hip_L 0.03",
  "KN_Headband": "KN_Headband: 2120 verts, influences {1: 2120}, Head_M 1.00",
  "tails_land_z": {
   "left": 1.454,
