@@ -10,6 +10,14 @@ thigh sides); the sash's spans over the open hips and its knot stand 2.5 mm off 
 (`tools/kunoichi_md_skirt.py`), imported from its frame 300. The top and brief are unchanged since 1.0.0.12, when the
 top passed in game.
 
+1.0.0.16 (2026-12-05): weights only, the rest mesh unchanged (so the renders and both reviews stand). In game on an
+elf the thigh came through the half-skirt's left end at mid-thigh in the idle; elves have their own idle, walk, run
+and sprint, and the check had run only the human loops. The held part (to z 0.907 at the sides) now keeps the skin's
+weights all the way down (HANG_TOP .84-.89, `tools/skin_kunoichi.py`). Skirt against body, held faces: elf idle 7 -> 0,
+elf walk 0, run 22, sprint 307; human loops: idle/walk/run 0 as before, sit 77 -> 0, landing 139 -> 66, inspect
+415 -> 325, sneak 233 -> 198, the rest unchanged. The sash in the elf loops: 365 in the idle (0 in the human idle),
+behind the bow at her left hip; the bow stays outside the hip in the posed renders. Watch it.
+
 ## Design
 
 - What it is, in plain words: a satin halter crop top that wraps across the front and laces up each side, its collar
@@ -140,5 +148,5 @@ instead of a narrow halter band; crossed lacing instead of plain ties; the half-
 hips.
 
 <!-- audited-meshes
-HUM_F.glb 0780d99b3060f918de8f8446b4ff1c46cd3efad2dca172cb8c0a93a2a503f166
+HUM_F.glb b9d86c2b2f657992403fc54eba9c20ecf14b44e7f191ec9beb953a47e4526612
 -->

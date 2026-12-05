@@ -8876,3 +8876,11 @@ scripts (17 `check_*_poses.py` and the render scripts) still choose one rig: cha
 worked on. Which sets move the other bodies is not recorded.
 - Evidence: `tools/anim_poses.py` (`loop_files`); `tests/test_outfits.py`; the run above
 - Status: folded into AGENTS.md ("Repository rules"), docs/garment-review.md §1, the outfit skill's SKILL.md (stage 4 gate, Lessons) and references/skinning.md ("Test in poses"), references/stages.md stage 4 (2026-12-05)
+
+### 2026-12-05 · Testing · Test each race's own loops: an elf's idle found what the human idle missed (Kunoichi skirt)
+The skirt passed the human idle (0 crossings) and the thigh came through it in game on an elf only. Body Type 1 elves
+have their own idle, walk, run and sprint; their idle turns the thigh out into the held part's lowest rows, where the
+weights blended into the hang. Run every loop a race has of its own (`rig=ELF_F`), and keep a held part on the skin's
+weights all the way to its foot.
+- Evidence: `docs/validation.md`, Kunoichi "1.0.0.16"; `tools/skin_kunoichi.py` HANG_TOP
+- Status: open

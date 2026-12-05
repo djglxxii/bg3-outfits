@@ -3673,6 +3673,20 @@ user: the brief's raw pouch edge (961 mm, under the panels at rest), the legging
 and the same winding fault at the sandals' ankle straps (516 edges), the sash's channel ends (32), the top's lacing (46)
 and the nape knot (16). Installed: pak SHA-256 f39cfd5e3b56fd50..., profile 36028797018963983 (1.0.0.15). Not committed.
 
+### 1.0.0.16: the elf's thigh through the half-skirt's end (installed 2026-12-05, not seen in game yet)
+
+In game the user saw the thigh through the half-skirt's left end at mid-thigh, on an elf only. Elves have their own
+idle, walk, run and sprint (`reference/game/anims/ELF_F_Rig_DFLT_*`); the pose check had run only the human loops
+(`tools/check_kunoichi_poses.py` and `tools/render_kunoichi_poses.py` now take `rig=ELF_F`). In the elf's idle the
+held part's lowest rows (z .907-.93, blended into the hang) crossed the outer thigh 4.2 mm at z .915. HANG_TOP .86-.93
+-> .84-.89: the whole held part keeps the skin's weights. Held skirt against body: elf idle 7 -> 0; human sit 77 -> 0,
+landing 139 -> 66, inspect 415 -> 325, sneak 233 -> 198, the rest unchanged. Watch: the sash behind its bow in the elf
+loops (idle 365 pairs; the bow itself stays outside the hip in the posed renders). Installed: pak SHA-256
+8b91f1e1b0269734..., profile 36028797018963984 (1.0.0.16).
+
+In game (1.0.0.16), 2026-12-05, the user: "The top and skirt now look excellent." The Top and Skirt pass on Body
+Type 1. Next: the leggings and sandals.
+
 ## djgLXXII's Outfit Pack on mod.io, 1.0.0.26, published hidden 2026-12-04
 
 - **Publish:** by the user from the Toolkit, kept hidden (the user: "I have kept it as a draft"). mod.io ID 6572657,
