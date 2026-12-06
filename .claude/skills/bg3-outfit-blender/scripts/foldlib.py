@@ -21,6 +21,8 @@ references/folds.md has the method and the Dorothy numbers. In short:
   From the nearest curve alone it steps where curves crowd; use `fold_heights`.
 - `fold_heights(dA, dB, aA, abar, spacing, bias, soft)`: fold heights for a normal map from the two nearest
   curves, soft or creased, with no steps.
+- `piece_curves`, `texel_folds` (with `curve_samples`, `pair_fields`): the steps between them for a texture
+  script: curves on a mirrored piece, then per texel the two nearest curves' distances, compression and taper.
 
 Only `body_field` needs bpy; the rest is numpy and mathutils.
 """
@@ -67,11 +69,12 @@ def strain(R, Q, T):
 
 
 def body_field(body, rig, weights=None):
-    """The compression field of a skinned body mesh (Blender). Restores the rig's pose."""
+    """The compression field of a skinned body mesh (Blender). Restores the rig's pose. weights (default
+    POSE_WEIGHTS) may also name skinlib.foot_poses' ankle and toe bends, for creases at the ankle."""
     import bpy
     import skinlib as sl
     ns = sl.check_garment()
-    poses = {**sl.standard_poses(rig), **sl.body_poses(rig)}
+    poses = {**sl.standard_poses(rig), **sl.body_poses(rig), **sl.foot_poses(rig)}
     weights = weights or POSE_WEIGHTS
     plist = []
     for name, w in weights.items():
@@ -373,3 +376,107 @@ def fold_heights(dA, dB, aA, abar, spacing, bias=0.45, soft=True):
 def smoothstep(e0, e1, x):
     t = min(1.0, max(0.0, (x - e0) / (e1 - e0)))
     return t * t * (3 - 2 * t)
+
+
+# ------------------------------------------------------------------------------------------ folds in a normal map
+# The steps between trace() and fold_heights() for a texture script, from tools/texture_dorothy_outfit.py (2026-11-19,
+# which keeps its own copy): trace on one half of a mirrored piece, sample the curves densely, and give each texel near
+# them its distances to the two nearest curves, the nearest curve's compression and end taper. First used from here on
+# the Kunoichi leggings' knee and ankle creases (tools/texture_kunoichi.py, 2026-12-06).
+
+def piece_curves(obj, field, spacing, seed_min, stop_min, faces=None, allowed=None):
+    """Fold curves on a mirrored piece (Blender object, world space): traced on its x >= 0 half over the faces
+    where `faces` (bool per polygon, default all) holds, reading the body field on that side, and mirrored.
+    allowed(p) further limits where a curve may run (world point; default: x >= 0). spacing in metres."""
+    from mathutils.bvhtree import BVHTree
+    me = obj.data
+    W = obj.matrix_world
+    V = [W @ v.co for v in me.vertices]
+    keep = [f for f in me.polygons if (faces is None or faces[f.index]) and (W @ f.center).x > 0]
+    bvh = BVHTree.FromPolygons(V, [tuple(f.vertices) for f in keep], all_triangles=False)
+    ok = (lambda q: q.x >= 0 and allowed(q)) if allowed else (lambda q: q.x >= 0)
+    seeds = [V[i] for i in sorted({i for f in keep for i in f.vertices})]
+    curves = trace(bvh, lambda q, n: field.sample(q, n, side=1), seeds, spacing, seed_min, stop_min, allowed=ok)
+    return curves + mirror_curves(curves)
+
+
+def curve_samples(curves, step=0.00025, taper=0.3):
+    """Dense samples along fold curves: position, arc length (m), tangent, compression, end taper, curve."""
+    P, S, T, Cm, Tp, K = [], [], [], [], [], []
+    for k, curve in enumerate(curves):
+        pts = np.array([tuple(q) for q, _ in curve], np.float64)
+        cs = np.array([c for _, c in curve], np.float64)
+        seg = np.diff(pts, axis=0)
+        ln = np.linalg.norm(seg, axis=1)
+        cum = np.concatenate([[0], np.cumsum(ln)])
+        n = max(2, int(cum[-1] / step) + 1)
+        s = np.linspace(0, cum[-1], n)
+        i = np.clip(np.searchsorted(cum, s, side="right") - 1, 0, len(seg) - 1)
+        t = (s - cum[i]) / np.maximum(ln[i], 1e-12)
+        P.append(pts[i] + seg[i] * t[:, None])
+        S.append(s)
+        T.append(seg[i] / np.maximum(ln[i], 1e-12)[:, None])
+        Cm.append(cs[i] + (cs[i + 1] - cs[i]) * t)
+        e = np.clip(np.minimum(s, cum[-1] - s) / (taper * max(cum[-1], 1e-9)), 0, 1)
+        Tp.append(e * e * (3 - 2 * e))
+        K.append(np.full(n, k))
+    return [np.concatenate(x) for x in (P, S, T, Cm, Tp, K)]
+
+
+def pair_fields(SP, SK, SC, ST, Q, kA, reach, twin, sigma=0.010, step=8, chunk=40000):
+    """Per point Q (m) with nearest curve kA: that curve's compression and end taper averaged along it (Gaussian,
+    sigma m, round the nearest point), and the distance (m) to the nearest other curve (not kA, nor its mirror
+    twin[kA], which continues the same fold across the centre seam); inf where none lies within `reach` m. Taken
+    at the nearest point alone, compression and taper jump where that point jumps along a bent curve (its inside),
+    and the fold's depth steps there."""
+    n = len(Q)
+    cA, tA = np.zeros(n, np.float32), np.zeros(n, np.float32)
+    d2 = np.full(n, np.inf)
+    Q = Q.astype(np.float32)
+    for kc in np.unique(SK):
+        m = np.flatnonzero(SK == kc)
+        m = np.concatenate([m[::step], m[-1:]])
+        cp = SP[m].astype(np.float32)
+        cv, tv = SC[m].astype(np.float32), ST[m].astype(np.float32)
+        lo, hi = cp.min(0) - reach, cp.max(0) + reach
+        ii = np.flatnonzero(np.all((Q >= lo) & (Q <= hi), axis=1) & ((kA == kc) | (twin[kA] != kc)))
+        for a in range(0, len(ii), chunk):
+            b = ii[a:a + chunk]
+            dd = ((Q[b, None, :] - cp[None]) ** 2).sum(2)
+            dmin = dd.min(1)
+            own = kA[b] == kc
+            if own.any():
+                w = np.exp(-(dd[own] - dmin[own, None]) / (2 * sigma * sigma))
+                ws = w.sum(1)
+                cA[b[own]], tA[b[own]] = (w * cv).sum(1) / ws, (w * tv).sum(1) / ws
+            d2[b[~own]] = np.minimum(d2[b[~own]], np.sqrt(dmin[~own]))
+    return cA, tA, d2
+
+
+def texel_folds(P, sel, curves, spacing, taper=0.3):
+    """For the points P[sel] (m) within two spacings (m) of a curve: their indices, the distance (mm) to the nearest
+    curve and to the nearest other one (d2, 1e6 where none), the nearest curve's compression and end taper (averaged
+    along it), and its index. The curves are piece_curves()'s (a half and its mirror, in that order). Feed d, d2 and
+    a depth made from c and t to fold_heights()."""
+    import texlib as tl
+    sel = np.asarray(sel, np.int64)
+    empty = dict(i=sel[:0], d=np.zeros(0, np.float32), d2=np.zeros(0, np.float32), c=np.zeros(0, np.float32),
+                 t=np.zeros(0, np.float32), k=np.zeros(0, np.int64))
+    if not curves or not len(sel):
+        return empty
+    SP, SS, ST, SC, STp, SK = curve_samples(curves, taper=taper)
+    cell = 2 * spacing
+    near = set()
+    for key in map(tuple, np.unique(np.floor(SP / cell).astype(np.int64), axis=0).tolist()):
+        near.update((key[0] + a, key[1] + b, key[2] + c) for a in (-1, 0, 1) for b in (-1, 0, 1) for c in (-1, 0, 1))
+    tk = np.floor(P[sel] / cell).astype(np.int64)
+    sel = sel[np.array([tuple(q) in near for q in tk.tolist()], bool)]
+    if not len(sel):
+        return empty
+    dist, _, j = tl.kd_query((SP, SS, ST, np.arange(len(SP)), SK), P[sel].astype(np.float64))
+    j = j.astype(np.int64)
+    n_c = len(curves)
+    twin = np.array([(c_ + n_c // 2) % n_c for c_ in range(n_c)], np.int64)
+    cA, tA, d2 = pair_fields(SP, SK, SC, STp, P[sel], SK[j], 2 * spacing, twin)
+    return dict(i=sel, d=(dist * 1000).astype(np.float32), d2=np.minimum(d2 * 1000, 1e6).astype(np.float32),
+                c=cA, t=tA, k=SK[j].astype(np.int64))

@@ -1680,13 +1680,21 @@ class OutfitTests(unittest.TestCase):
         add_objects(visual, found["objects"], "mat", skin, found["lods"])
         self.assertEqual([attributes(n)["MaterialID"] for n in visual.findall("children/node")],
                          ["mat", "5e46e917-0c94-44ae-a41e-96428aa5ea32"])
-        self.assertEqual(skin_objects(found, None, "GNO_F"), {})
+        self.assertEqual(skin_objects(visual_meshes(self.lod_set(("Shoe", 0, 0)), "G", "HUM_F"), None, "GNO_F"), {})
         for label, (suffix, body, message) in {"another ending": ("_Leg", "HUM_F", "no mesh name ends in it"),
                                                "unrecorded body": ("_Skin", "GNO_F", "not recorded")}.items():
             with self.subTest(label), self.assertRaisesRegex(ValueError, message):
                 skin_objects(found, suffix, body)
         with self.assertRaisesRegex(ValueError, "every mesh is skin"):
             skin_objects(visual_meshes(self.lod_set(("Leg_Skin", 0, 0)), "G", "HUM_F"), "_Skin", "HUM_F")
+
+    def test_a_skin_mesh_without_skin_suffix_is_refused(self):
+        # Without skin_suffix a ..._Skin mesh is drawn in the item's own material and dye (Kunoichi 1.0.0.17's red feet).
+        for rows in ((("Shoe", 0, 0), ("Leg_Skin", 0, 0)),
+                     (("Shoe", 0, 6), ("Leg_Skin", 0, 6), ("Shoe_LOD1", 1, 0), ("Leg_Skin_LOD1", 1, 0))):
+            found = visual_meshes(self.lod_set(*rows), "G", "HUM_F")
+            with self.subTest(meshes=len(rows)), self.assertRaisesRegex(ValueError, 'Leg_Skin.*"skin_suffix": "_Skin"'):
+                skin_objects(found, None, "HUM_F")
 
     def test_a_skin_twin_shares_the_mesh_and_draws_its_own_skin(self):
         # Tiefling Female wears Body Type 1's meshes with her own skin: her visual is a copy on the same GR2.

@@ -651,7 +651,9 @@ back sheet.
 `skin_suffix` gives an item a piece of bare skin, such as a reshaped lower leg above a
 heeled shoe. With `"skin_suffix": "_Skin"`, every mesh in the GLB whose name ends in `_Skin`
 draws on the material of the body it's worn on, so it should take the character's own skin,
-as the shared leg piece of Queen's Garments does; mask the region it replaces. Make it from
+as the shared leg piece of Queen's Garments does; mask the region it replaces. A `_Skin` mesh
+in an item without the setting is refused at build: on the item's own material it is drawn in
+the dye (the Kunoichi feet came out red in game, 1.0.0.17). Make it from
 the local body's own triangles with the body's UVs, and cut it where the hide regions end:
 on HUM_F every triangle belongs to exactly one region (`feet` 150, `shins` 36, `knees` 15,
 `thighs` 185 in COLOR_0's green), so the cut is clean. Compare its UVs with the body's in the

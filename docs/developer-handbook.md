@@ -8477,6 +8477,8 @@ For Kunoichi 1.0.0.4's satin tests (D, E, F) each test project (`outfit.py new`)
 part of its node and mesh names replaced (`KunoichiClothes_` to `KunoichiClothesD_`) in the GLB's JSON chunk, padded to
 4 bytes, the binary chunk untouched; plus the item's `lods.json` and the trial's maps and `material.json`. The build
 accepted them as they were (one GR2 and four DDS per item). Faster than re-running the outfit's export for each test.
+A test item goes in two lists: the bundle's `projects` and the bag owner's `loot.json` `items` (with its bag
+description). Kunoichi 1.0.0.19 had only the first: the item was in the pak but not in the bag (2026-12-06; fixed in 1.0.0.20).
 - Evidence: `projects/kunoichi-clothes-{d,e,f}`; `docs/validation.md`, "Kunoichi" 1.0.0.4
 - Status: open
 
@@ -8932,3 +8934,50 @@ their own item wherever they stand alone, and legwear goes with the shoes it is 
 - Evidence: the outfits' `outfit.json` slots; the Sock Hop scarf moved into the dress (2026-11-27)
 - Status: folded into `docs/garment-review.md` §1 (with the audit form's Design line), `AGENTS.md` question 1,
   `references/stages.md` stage 1 (Slot) and `references/accessories.md`
+
+
+### 2026-12-05 · Publishing · The Nexus search request's shape
+`POST /v3/mods/search` takes `{"query": "dye", "filters": {"games": ["baldursgate3"]}, "pagination": {"type":
+"cursor", "page_size": 50, "cursor": <meta.next_cursor>}}` (leave `cursor` out on the first page; null is refused).
+Results come sorted by endorsements, with `meta.total_count`. An unknown field is refused with a 422 that names it,
+which is how the shape was found. Tested on a dye search: 154 BG3 results over four pages [measured].
+- Evidence: this session's search for make-your-own-dye mods (EasyDye, Nexus 12007)
+- Status: open
+
+### 2026-12-06 · Export and release · A skin piece needs skin_suffix, or it is drawn in the item's dye (Kunoichi footwear)
+The lifted feet of a sandal (a `..._Skin` mesh) showed red in game, toes and all: the item's `art/material.json` had no
+`"skin_suffix": "_Skin"`, so the builder put the skin mesh on the item's own dyed material. Nothing failed: the build,
+the export and the review renders (which draw the skin piece in a skin colour) all passed. Whenever an item exports a
+`_Skin` mesh, set skin_suffix, and read the built Visuals.lsx: its `..._Skin` ObjectID takes the body's skin
+MaterialID (bg3outfits/material.py SKIN_MATERIALS). Since 2026-12-06 the builder refuses a mesh whose name (LOD suffix
+dropped) ends in `_Skin` when skin_suffix is unset (`skin_objects` in bg3outfits/assets.py; the test
+`test_a_skin_mesh_without_skin_suffix_is_refused`); every other item with `_Skin` meshes already set it. Packs are not
+byte-identical from build to build (three Kunoichi builds of the same inputs, three hashes), so compare a pak's
+inputs, not its hash.
+- Evidence: `docs/validation.md`, Kunoichi "1.0.0.17" (in game) and 1.0.0.18; `projects/kunoichi-footwear/art/material.json`
+- Status: folded into docs/windows-workflow.md (the `skin_suffix` paragraph) and the builder check (2026-12-06); the pak-hash note stays open
+
+
+### 2026-12-06 · Textures · Knit creases from the bend field: ankle poses, a window, and the curve-to-texel steps in foldlib (Kunoichi leggings)
+Creases on a skin-tight stocking, placed where the body bends, as Derethee's knee creases were. Three things learned:
+`foldlib.body_field`'s default pose set has no foot bends, so the front of the ankle read 0.017 at most; with
+`skinlib.foot_poses` weighted in (body_field now accepts their names: ankle-up-20 2.0, toe-off 1.0, ankle-down-30 0.5
+[mine]) it reads 0.039-0.046, and above the ankle strap still 0. So a stocking's bunching just above the ankle (the
+Kunoichi source shows it) is slack, not bending, and the field will not draw it. Behind the knee the field is strong
+(p90 0.138, max 0.179) with ridges across the leg; the knee's front and sides (0.03-0.08) have ridges running up the
+leg, which would draw vertical lines over the kneecap: trace only the faces facing back. A z window per crease group,
+each with thresholds from its own distribution (folds.md section 1). The steps from curves to texels (curve samples,
+the two nearest curves' distances, compression and taper) now live in `foldlib.piece_curves` / `texel_folds`;
+`tools/texture_dorothy_outfit.py` keeps its own copy (moving it is separate work: its output must stay identical).
+Painted creases do not move with the leg, so they start shallow. In game the user picked the shallower of two (A: 0.9 mm
+behind the knee, 0.6 at the ankle, p95 about 0.13 mm; B was 1.8 times deeper), 2026-12-06.
+- Evidence: `tools/texture_kunoichi.py` ("knit creases"); `docs/validation.md`, Kunoichi 1.0.0.19-1.0.0.21; `projects/kunoichi/review/leg-creases-ab.png`
+- Status: open
+
+### 2026-12-06 · Tooling · An outfit's texture script rewrites material.json: it must write every setting the build needs
+`tools/texture_kunoichi.py` writes `art/material.json` from scratch (shader, masks, colours) and had no `skin_suffix`,
+so the 1.0.0.18 hand fix would have gone at the next texture run. It now writes it for the footwear; the builder check
+of the same day would have refused the build anyway. Any outfit script that writes material.json must carry every key
+the item needs (skin_suffix, glass/two-sided/layer suffixes, vertex_color_mask).
+- Evidence: `tools/texture_kunoichi.py` (SKIN, before MATJSON.write_text)
+- Status: open

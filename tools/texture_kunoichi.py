@@ -3,7 +3,11 @@
   blender.cmd --background reference/game/workbench/kunoichi.blend --python-exit-code 1
       --python tools/texture_kunoichi.py -- --item=clothes|footwear|accessories [--rebake] [--out=<dir>]
       [--satin-rough=0.55] [--stretch-rough=0.80] [--flat] [--paint=front,...] [--paint-depth=0.5] [--paint-rough=0.85]
-      [--weave=<mm> --weave-deg=45 --weave-amp=0.06 --weave-tone=0.20]
+      [--weave=<mm> --weave-deg=45 --weave-amp=0.06 --weave-tone=0.20] [--creases=0] [--recrease] [--crease-scale=1.0]
+
+--creases=0 leaves out the leggings' knee and ankle creases (see "knit creases"); their curves are cached in the cache
+folder's creases.json and traced again when the .blend or the settings change, or with --recrease; --crease-scale
+multiplies their depth for a trial (1.8 was test item B, 2026-12-06).
 
 --flat: placeholder maps for a fit test (the user, 2026-12-04, while the look is undecided: "Go with option 1"): each
 material one flat tone and roughness, a flat normal map, no AO, no scans, folds or wrinkles; the eyelets stay as flat
@@ -461,6 +465,73 @@ for name in names:
     FOLD_H[ps] = h
     fold_rep[name] = dict(p95_mm=round(float(np.percentile(np.abs(h), 95)), 2), max_mm=round(float(np.abs(h).max()), 2))
 H += FOLD_H
+
+# ---------------------------------------------------------------------------------------------------- knit creases
+# The leggings' creases where the leg bends (the user, 2026-12-06: "giving the leggings some creasings where the legs
+# bend, like behind the knee"; "go ahead with the knee and ankle creases"), in the normal map as Derethee's stockings
+# (references/folds.md, the stockings' 7 mm / 1.4 mm). Placed by the body's bend field (foldlib.body_field) with the
+# ankle's flexion weighted in (CREASE_WEIGHTS), traced on the legging's outer face (KN_Side 0) within each window,
+# soft (the shorts' lesson: sharp valleys read as contour lines). Neither reference shows creases there: the source is
+# a front view, straight legs; the pack's back view is smooth. Measured on the outer face 2026-12-06 (x > 0, these
+# weights): behind the knee (z 0.52-0.60) compression p50 0.085, p90 0.138, max 0.179, ridges across the leg; the front
+# of the ankle (z 0.08-0.12) p50 0.039, max 0.046; above the ankle strap and along the shin 0. The knee's front and
+# sides (0.03-0.08, ridges running up the leg) are left out: the user asked for behind the knee. Painted creases do not
+# move with the leg, so they stay shallow (depth below Derethee's). Spacing, depth, thresholds and weights are [mine].
+CREASE_WEIGHTS = dict(ankle_up_20=2.0, toe_off=1.0, ankle_down_30=0.5)
+CREASES = {   # z window (m), back-facing faces only, spacing mm, seed / stop / full compression, depth mm (ridge to valley)
+    "knee": dict(z=(0.48, 0.64), back=True, spacing=8.0, seed=0.10, stop=0.04, full=0.15, depth=0.9),
+    "ankle": dict(z=(0.05, 0.20), back=False, spacing=6.0, seed=0.035, stop=0.02, full=0.045, depth=0.6),
+}
+CREASE_BIAS, CREASE_TONE = 0.4, (0.02, 0.08)          # valleys' share of the depth; ridge lighter, valley darker [mine]
+CREASE_SCALE = float(OPT.get("crease-scale", 1.0))     # --crease-scale: every crease's depth times this, for a trial
+crease_rep = {}
+if "KN_Legging" in names and not FLAT and OPT.get("creases", "1") == "1":
+    import foldlib as fl
+    lo_ = bpy.data.objects["KN_Legging"]
+    cfg_key = json.dumps(dict(c=CREASES, w=CREASE_WEIGHTS))
+    cache = CACHE / "creases.json"
+    blend_t = Path(bpy.data.filepath).stat().st_mtime
+    old = json.loads(cache.read_text()) if cache.is_file() else None
+    if old and old["key"] == cfg_key and old["blend_mtime"] == blend_t and "recrease" not in OPT:
+        traced = {k: [[(Vector(p[:3]), p[3]) for p in c] for c in cs] for k, cs in old["curves"].items()}
+    else:
+        field = fl.body_field(bpy.data.objects["HUM_F_NKD_Body_A_Mesh"], bpy.data.objects["Armature"],
+                              {**fl.POSE_WEIGHTS, **{k.replace("_", "-"): w for k, w in CREASE_WEIGHTS.items()}})
+        me_ = lo_.data
+        side_ = np.zeros(len(me_.polygons), np.int64)
+        me_.attributes["KN_Side"].data.foreach_get("value", side_)
+        W_, R_ = lo_.matrix_world, lo_.matrix_world.to_3x3()
+        cen = np.array([tuple(W_ @ f.center) for f in me_.polygons])
+        nrm_ = np.array([tuple((R_ @ f.normal).normalized()) for f in me_.polygons])
+        traced = {}
+        for k, c in CREASES.items():
+            faces_ = (side_ == 0) & (cen[:, 2] > c["z"][0]) & (cen[:, 2] < c["z"][1]) & ((nrm_[:, 1] < 0.25) if c["back"] else True)
+            traced[k] = fl.piece_curves(lo_, field, c["spacing"] / 1000, c["seed"], c["stop"], faces=faces_,
+                                        allowed=lambda q, c=c: c["z"][0] < q.z < c["z"][1])
+        cache.write_text(json.dumps(dict(key=cfg_key, blend_mtime=blend_t, curves={
+            k: [[list(map(float, p)) + [float(cv)] for p, cv in cs] for cs in v] for k, v in traced.items()})))
+    lg = np.flatnonzero(piece == names.index("KN_Legging"))
+    for k, c in CREASES.items():
+        f_ = fl.texel_folds(P, lg[(P[lg, 2] > c["z"][0] - .02) & (P[lg, 2] < c["z"][1] + .02)], traced[k], c["spacing"] / 1000)
+        sel = f_["i"]
+        if not len(sel):
+            crease_rep[k] = dict(curves=len(traced[k]), texels=0)
+            continue
+        along = np.clip(1 + 0.3 * tl.fbm(mm[sel], 30.0, 2, 361 + len(k)), 0.5, 1.4)      # each crease's depth varies
+        a = (c["depth"] * CREASE_SCALE * tl.smoothstep(c["stop"], c["full"], f_["c"]) * f_["t"] * along).astype(np.float32)
+        sig = max(c["spacing"] / 4, 3.0)
+        abar = tl.smooth3d(mm[sel], a, cell=sig / 2, sigma=sig)
+        h = fl.fold_heights(f_["d"], f_["d2"], a, abar, c["spacing"], CREASE_BIAS, soft=True).astype(np.float32)
+        H[sel] += h
+        rel = h / (c["depth"] * CREASE_SCALE)
+        tone[sel] *= (1 + CREASE_TONE[0] * np.clip(rel, 0, None) / (1 - CREASE_BIAS)
+                      - CREASE_TONE[1] * np.clip(-rel, 0, None) / CREASE_BIAS).astype(np.float32)
+        lens = [round(sum((b[0] - a_[0]).length for a_, b in zip(cv, cv[1:])) * 1000) for cv in traced[k]]
+        crease_rep[k] = dict(curves=len(traced[k]), length_mm=lens, texels=int(len(sel)),
+                             height_mm_p5_p95=[round(float(np.percentile(h, q)), 2) for q in (5, 95)],
+                             texels_per_spacing=round(float(np.median(tpm[sel])) * c["spacing"] / 1000, 1))
+    log("creases", json.dumps(crease_rep))
+
 # Crests a little lighter and glossier, valleys darker and more matte (folds.md section 5: +3 % / -8 %), so the highlight
 # breaks along the folds the way satin's does; only on the satin.
 sat = (mat == "satin")
@@ -632,8 +703,11 @@ PREV = OUT or CACHE                                                    # a trial
 for k, arr in prev.items():
     tl.write_png(PREV / f"preview_{k}.png", arr)
 tl.write_png(PREV / "preview_pm.png", maps["PM"])
-MATJSON.write_text(json.dumps(dict(shader=SHADER, normal_encoding="bg3-ag", mask_slots=MASKS, colors=colours), indent=2) + "\n",
-                   encoding="utf-8", newline="\n")
+# the footwear's lifted feet are a bare-skin mesh (KN_FootSkin, exported ..._Skin): without skin_suffix they took the
+# item's red dye in game (1.0.0.17); the builder refuses that since 2026-12-06
+SKIN = dict(skin_suffix="_Skin") if ITEM == "footwear" else {}
+MATJSON.write_text(json.dumps(dict(shader=SHADER, normal_encoding="bg3-ag", mask_slots=MASKS, **SKIN, colors=colours), indent=2)
+                   + "\n", encoding="utf-8", newline="\n")
 
 
 def stats(sel):
@@ -643,7 +717,7 @@ def stats(sel):
 
 
 rep = dict(item=ITEM, size=SIZE, texels=n, fill=round(n / SIZE ** 2, 3), clear_block=list(clear), scans=scan_rep, drawn=drawn,
-           badge=badge_rep, folds=fold_rep, painted=paint_rep, weave=weave_rep, colours=colours, solved=solved, tone_over_1_share=clipped, height_steps=steps,
+           badge=badge_rep, folds=fold_rep, creases=crease_rep, painted=paint_rep, weave=weave_rep, colours=colours, solved=solved, tone_over_1_share=clipped, height_steps=steps,
            materials={k: stats(mat == k) for k in sorted(set(mat.tolist()))}, seconds=round(time.time() - T0))
 REPORT.write_text(json.dumps(rep, indent=1) + "\n", encoding="utf-8", newline="\n")
 log(json.dumps({k: rep[k] for k in ("colours", "drawn", "tone_over_1_share", "height_steps", "seconds")}))

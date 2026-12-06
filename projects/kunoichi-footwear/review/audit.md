@@ -112,6 +112,8 @@ Fourth look, put to the user as questions, 2026-12-05 (each differs from what wa
    front of a post do; parting them would mean reshaping the body's feet.
 3. The buckle has no prong, holes or keeper loop. It is a slide buckle (friction across the middle bar, no prong);
    small hardware is painted (house rule). A keeper loop for the end is a possible addition.
+The user's answer, 2026-12-06: keep all three as they are ("these details are so small I doubt anyone would even
+notice the suggested changes").
 Answered here: the stepped top of the heel opening is the cut under the ankle strap's middle, covered by the strap,
 which is on the same skin weights and does not slide.
 

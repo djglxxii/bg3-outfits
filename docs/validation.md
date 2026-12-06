@@ -3699,6 +3699,35 @@ and heel edges, the toe post hidden by the touching toes, the buckle's prong and
 and the top band in the sit, sneak and inspect. Installed: pak SHA-256 c5c181de07ecd24f..., profile 36028797018963985
 (1.0.0.17), 21 entries.
 
+In game (1.0.0.17), 2026-12-06, the user: "This looks pretty good", but the whole feet were red, toes included. The
+lifted foot skin piece (`..._Skin`) was drawn on the item's own dyed material: the footwear's `art/material.json` never
+had `"skin_suffix": "_Skin"` (the Mulhorandi sandals, Mary Janes and Sock Hop shoes have it), so it was so since the
+item was first built. 1.0.0.18 adds it; the built visual now puts the skin mesh on the body's skin material
+(HUM_F 5e46e917..., TIF_F b3b205a0...). Mesh unchanged, audit current. Installed: pak SHA-256 62aa60f8ff6d12d6...,
+profile 36028797018963986 (1.0.0.18), 21 entries. Not seen in game yet.
+
+1.0.0.19 (2026-12-06, the user: "giving the leggings some creasings where the legs bend, like behind the knee"; "go
+ahead with the knee and ankle creases"): creases in the leggings' normal map, placed by the body's bend field
+(`tools/texture_kunoichi.py`, "knit creases"; `foldlib.piece_curves` / `texel_folds`). Neither reference shows them
+(the source is a front view with straight legs; the pack's back view is smooth). Behind each knee 12 creases 8 mm apart,
+on the back-facing outer face, z 0.48-0.64; at the front of each ankle 17, 6 mm apart, where the foot flexes (at and
+under the ankle strap: the field is 0 above it, so the source's bunching there, slack knit, is not drawn). Soft profile;
+heights p5-p95 -0.13..0.13 mm (planned depth 0.9 mm knee, 0.6 ankle, full only where the bend is strongest); no
+height steps. Two in the bag: Leggings and Sandals (that depth) and test item "Leggings and Sandals B" (project
+`kunoichi-footwear-b`: the same GLB, module names renamed, its maps at 1.8 times the depth, p5-p95 -0.24..0.25 mm).
+Close-ups side by side: `projects/kunoichi/review/leg-creases-ab.png`. Both items' skin meshes on the skin materials.
+Mesh unchanged, audits current. Installed: pak SHA-256 32382720d1dbb49a..., profile 36028797018963987 (1.0.0.19).
+Not seen in game yet. To decide in game: A or B (or neither); then drop the test item.
+1.0.0.19 in game, the user: "I only see one version": test item B was in the bundle but not in the bag's list
+(`projects/kunoichi-clothes/loot.json`). 1.0.0.20 adds it there (bag description too). Installed: pak SHA-256
+06fd34577c45509b..., profile 36028797018963988 (1.0.0.20). Not seen in game yet.
+In game (1.0.0.20), 2026-12-06, the user picked A: "Let's go with `A`" (the planned depth: 0.9 mm behind the knee,
+0.6 mm at the ankle). 1.0.0.21 drops test item B (project, bundle entry, bag list and its .gitignore line removed).
+Installed: pak SHA-256 09446263ff86bd61..., profile 36028797018963989 (1.0.0.21).
+The footwear review's three questions (binding the toe and heel edges, the toe post hidden by the touching toes, the
+buckle's prong, holes or keeper), 2026-12-06: the user keeps all three as they are: "these details are so small I
+doubt anyone would even notice the suggested changes".
+
 ## djgLXXII's Outfit Pack on mod.io, 1.0.0.26, published hidden 2026-12-04
 
 - **Publish:** by the user from the Toolkit, kept hidden (the user: "I have kept it as a draft"). mod.io ID 6572657,

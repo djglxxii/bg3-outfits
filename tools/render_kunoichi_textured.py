@@ -140,6 +140,10 @@ SHOTS = {"front": (0, (0, 0, 0.93), 1.0, 1.84, 1.0), "back": (180, (0, 0, 0.93),
          "head_back": (180, (0, 0, 1.55), 0.40, 0.44, 3.0),
          "fan_back": (180, (0, 0, 1.11), 0.14, 0.30, 6.0), "fan_side": (90, (0, -0.1, 1.11), 0.14, 0.30, 6.0),
          "feet": (325, (0, 0, 0.18), 0.50, 0.40, 2.6), "legs": (0, (0, 0, 0.50), 0.50, 1.0, 1.6),
+         # the leggings' creases (texture_kunoichi.py CREASES, 2026-12-06): behind the knees, beside them, the ankles
+         "legs_back": (180, (0, 0, 0.50), 0.50, 1.0, 1.6),
+         "knee_back": (180, (0, 0, 0.56), 0.34, 0.26, 4.0), "knee_side": (250, (0.1, 0, 0.56), 0.22, 0.26, 4.0),
+         "ankle_front": (20, (0, 0, 0.11), 0.34, 0.20, 4.0), "ankle_side": (290, (0.1, 0, 0.11), 0.26, 0.20, 4.0),
          # the top, lit, for the image model to paint its satin's wrinkles over (references/painted-textures.md): 1024 px
          # square at the paint-over scale, 2.4 px a mm
          "paint_top_front": (0, (0, 0, 1.44), 0.4267, 0.4267, 2.4),

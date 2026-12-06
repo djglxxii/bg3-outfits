@@ -6,9 +6,10 @@
     "shins",
     "knees"
   ],
+  "skin_suffix": "_Skin",
   "colors": {
     "Cloth_Primary": [
-      0.2663,
+      0.2664,
       0.0086,
       0.0143
     ],

@@ -224,8 +224,14 @@ def glass_objects(found_meshes: dict, suffix: str | None, body: str) -> set[str]
 
 def skin_objects(found_meshes: dict, suffix: str | None, body: str) -> dict[str, str]:
     """{ObjectID: MaterialID} of the bare-skin meshes: those whose mesh names end in the item's skin_suffix, and their
-    LODs, on the material of the body they are worn on, so they take the character's own skin."""
+    LODs, on the material of the body they are worn on, so they take the character's own skin. With no skin_suffix,
+    a mesh named ..._Skin is refused: it would be drawn in the item's own material and dye (the Kunoichi feet came out
+    red in game, 1.0.0.17)."""
     if not suffix:
+        bare = [name for name in found_meshes["names"] if re.sub(r"_LOD\d+$", "", name).endswith("_Skin")]
+        if bare:
+            raise ValueError(f"{body}: {', '.join(bare)} look like bare skin, but art/material.json sets no "
+                             'skin_suffix; set "skin_suffix": "_Skin", or they are drawn in the item\'s dye')
         return {}
     if body not in SKIN_MATERIALS:
         raise ValueError(f"{body}: the skin material of this body is not recorded (bg3outfits/material.py)")
