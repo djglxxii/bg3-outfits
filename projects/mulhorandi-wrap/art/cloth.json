@@ -1,5 +1,4 @@
 {
-  "comment": "The area's wind moves the skirt (the user, 2026-12-01: 'very slight and looks natural. definitely keep this')",
   "meshes": {
     "Skirt": {
       "AnimDriveSpringForce": 25,
@@ -8,8 +7,7 @@
         0.02,
         0.02,
         0.02
-      ],
-      "AtmosphericWindEnabled": true
+      ]
     }
   }
 }

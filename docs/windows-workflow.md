@@ -674,6 +674,13 @@ pieces aren't refitted. The Queen set (`qmdrss`) does the same; vanilla's tiefli
 its `_Twitch` variant share one GR2 so. Elves and half-elves draw the HUM_F body itself and need
 no twin.
 
+A twin can also have a mesh of its own: `art/mesh/TIF_F.glb` (or `TIF_FS.glb`) beside the base body's GLB. The race then
+draws that GR2 instead of a copy of the human one, with the same material settings, maps (shared DDS) and, unless
+`cloth_collider.json` names the twin, the base body's cloth colliders. Use it for a piece her tail passes through: the
+Kunoichi top's fan, centred on the small of the back, is left out of `TIF_F.glb` (2026-12-06). The builder refuses a
+twin's mesh without its base body's, and lets a twin leave the item's `layer_suffix` meshes out. Not yet seen in game
+(`docs/validation.md`).
+
 `two_sided_suffix` draws some meshes on both sides. With `"two_sided_suffix": "_Skirt"`, every mesh whose name ends in
 `_Skirt` draws on a copy of the item's material (its colours and maps) on `CHAR_BASE_AlphaTest_2S`; the item's own shader
 must be `CHAR_BASE_AlphaTest`, and the rest keep it. Use it on a single cloth layer whose inside can show (a skirt), when

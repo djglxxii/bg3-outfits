@@ -29,7 +29,7 @@
     {
       "status": "ok",
       "check": "cloth paint",
-      "detail": "3971 free, 4066 pinned, 2 parts all pinned somewhere"
+      "detail": "4496 free, 3541 pinned, 2 parts all pinned somewhere"
     },
     {
       "status": "warn",
@@ -106,8 +106,8 @@
     "vertices": 8037,
     "faces": 15078,
     "bones": 82,
-    "cloth_free_vertices": 3971,
-    "cloth_pinned_vertices": 4066,
+    "cloth_free_vertices": 4496,
+    "cloth_pinned_vertices": 3541,
     "uv_fill_percent": 28.3,
     "uv_overlap_percent": 0.0,
     "uv_folded_triangles": 0,

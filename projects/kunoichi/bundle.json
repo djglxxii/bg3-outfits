@@ -2,18 +2,17 @@
   "module": "KunoichiOutfit_313b4eca-1358-47dd-8b94-114f47f2a8a1",
   "name": "Kunoichi Outfit",
   "author": "djgLXXII",
-  "description": "A cross-front halter crop top and open wrap skirt, thigh-high stirrup leggings with flat thong sandals, and a folding war fan with a headband. Body Type 1 (humans, elves, half-elves, drow, tieflings). In a bag in the Tutorial Chest.",
+  "description": "A cross-front halter crop top and open wrap skirt with a folding war fan at the back, thigh-high stirrup leggings with flat thong sandals, and a headband. Body Type 1 (humans, elves, half-elves, drow, tieflings). In a bag in the Tutorial Chest.",
   "uuid": "313b4eca-1358-47dd-8b94-114f47f2a8a1",
   "version": [
     1,
     0,
     0,
-    21
+    30
   ],
   "projects": [
     "kunoichi-clothes",
     "kunoichi-footwear",
-    "kunoichi-accessories",
-    "kunoichi-accessories-b"
+    "kunoichi-accessories"
   ]
 }

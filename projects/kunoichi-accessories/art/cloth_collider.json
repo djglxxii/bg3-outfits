@@ -1,5 +1,5 @@
 {
- "comment": "Kunoichi headband tails' cloth colliders (the tails are cloth: the user, 2026-12-04), fitted by tools/preview_kunoichi_tails.py fit=1: a neck capsule whose back is 2 mm inside the neck's at z 1.56 (Neck_M), to 45 mm at z 1.64 (Head_M); capsules over the upper back and the tops of the shoulders on Chest_M, 2 mm inside the skin (the sneak dropped the tails into them); and a 30 mm sphere over the nape bow on Chest_M [mine]. The body's own set (legs, spine, chest) acts as well. Positions in the game's bone frames (tools/cloth_colliders.py).",
+ "comment": "Kunoichi headband tails' cloth colliders (the tails are cloth: the user, 2026-12-04), fitted by tools/preview_kunoichi_tails.py fit=1: a neck capsule whose back is 2 mm inside the neck's at z 1.56 (Neck_M), to 45 mm at z 1.64 (Head_M); a chain of 45 mm spheres down each tail's line on the upper back on Chest_M, 3 mm outside the skin since 2026-12-06 (three spheres 2 mm inside it until then: the tails rested in her back in game); and a 30 mm sphere over the nape bow on Chest_M [mine]. The body's own set (legs, spine, chest) acts as well. Positions in the game's bone frames (tools/cloth_colliders.py).",
  "bodies": {
   "HUM_F": {
    "spheres": [
@@ -28,42 +28,129 @@
      ]
     },
     {
-     "name": "KN_UpperBack",
+     "name": "KN_Back_L0",
      "bone": "Chest_M",
-     "radius": 0.063,
-     "links": [
-      "KN_Neck_M"
-     ],
+     "radius": 0.045,
+     "links": [],
      "position": [
-      0.186871,
-      -0.030764,
-      -0.0
+      0.248708,
+      -0.032953,
+      -0.026789
      ]
     },
     {
-     "name": "KN_UpperBack_L",
+     "name": "KN_Back_L1",
      "bone": "Chest_M",
-     "radius": 0.07,
+     "radius": 0.045,
      "links": [
-      "KN_UpperBack"
+      "KN_Back_L0"
      ],
      "position": [
-      0.190029,
-      -0.032504,
-      -0.08
+      0.216245,
+      -0.055203,
+      -0.051792
      ]
     },
     {
-     "name": "KN_UpperBack_R",
+     "name": "KN_Back_L2",
      "bone": "Chest_M",
-     "radius": 0.07,
+     "radius": 0.045,
      "links": [
-      "KN_UpperBack"
+      "KN_Back_L1"
      ],
      "position": [
-      0.190029,
-      -0.032504,
-      0.08
+      0.178895,
+      -0.065408,
+      -0.050064
+     ]
+    },
+    {
+     "name": "KN_Back_L3",
+     "bone": "Chest_M",
+     "radius": 0.045,
+     "links": [
+      "KN_Back_L2"
+     ],
+     "position": [
+      0.137153,
+      -0.065773,
+      -0.056032
+     ]
+    },
+    {
+     "name": "KN_Back_L4",
+     "bone": "Chest_M",
+     "radius": 0.045,
+     "links": [
+      "KN_Back_L3"
+     ],
+     "position": [
+      0.094507,
+      -0.055243,
+      -0.056196
+     ]
+    },
+    {
+     "name": "KN_Back_R0",
+     "bone": "Chest_M",
+     "radius": 0.045,
+     "links": [],
+     "position": [
+      0.248696,
+      -0.032805,
+      0.026789
+     ]
+    },
+    {
+     "name": "KN_Back_R1",
+     "bone": "Chest_M",
+     "radius": 0.045,
+     "links": [
+      "KN_Back_R0"
+     ],
+     "position": [
+      0.216248,
+      -0.055238,
+      0.051792
+     ]
+    },
+    {
+     "name": "KN_Back_R2",
+     "bone": "Chest_M",
+     "radius": 0.045,
+     "links": [
+      "KN_Back_R1"
+     ],
+     "position": [
+      0.178897,
+      -0.065433,
+      0.050063
+     ]
+    },
+    {
+     "name": "KN_Back_R3",
+     "bone": "Chest_M",
+     "radius": 0.045,
+     "links": [
+      "KN_Back_R2"
+     ],
+     "position": [
+      0.137158,
+      -0.065829,
+      0.056032
+     ]
+    },
+    {
+     "name": "KN_Back_R4",
+     "bone": "Chest_M",
+     "radius": 0.045,
+     "links": [
+      "KN_Back_R3"
+     ],
+     "position": [
+      0.094512,
+      -0.055304,
+      0.056196
      ]
     },
     {
@@ -72,9 +159,9 @@
      "radius": 0.03,
      "links": [],
      "position": [
-      0.243034,
-      -0.096002,
-      -5e-06
+      0.251072,
+      -0.066385,
+      -0.000159
      ]
     }
    ]

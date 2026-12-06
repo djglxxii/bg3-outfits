@@ -8828,6 +8828,8 @@ contoured waistband does.
 ### 2026-12-05 · Tooling · Blender resolves a relative output path against its own folder, not the repo
 `out=projects/...` passed to a background Blender script wrote the renders to `C:\projects\...`. Resolve relative
 paths against the repo in the script (`Path(__file__).resolve().parents[1] / out`).
+2026-12-06: `tools/render_kunoichi_poses.py` had the same trap (wrote to `C:\reference\...`); fixed the same way. `C:\reference\`
+also holds older stray renders from other outfits (dragon-officer, kunoichi, mulhorandi-priestess), left for the user.
 - Evidence: `tools/render_kunoichi_review.py` render()
 - Status: open
 
@@ -8981,3 +8983,188 @@ of the same day would have refused the build anyway. Any outfit script that writ
 the item needs (skin_suffix, glass/two-sided/layer suffixes, vertex_color_mask).
 - Evidence: `tools/texture_kunoichi.py` (SKIN, before MATJSON.write_text)
 - Status: open
+
+### 2026-12-06 · Cloth · A short back panel needs a short grade too: the seat passes it in the sneak (Kunoichi skirt)
+cloth.md §4 says to keep the proxy's grade short where the body passes the skirt's skinned shape (in front, over the
+thighs) and long behind, where nothing does. That held for Sock Hop's full skirt, whose back hangs clear of the seat. The
+Kunoichi back half-skirt hangs close over the seat, and with a 25 cm grade (Mulhorandi's) it was still held 52-88 % there;
+in the sneak walk the seat and thigh came through it (up to 30 mm through the skinned shape at z .875), seen in game.
+12 cm and 4 cm both fixed it; the user took 12 for its movement. Rule: ask per column whether the body passes the skinned
+shape in a crouch (the pose check's crossings on the held rows say so), not whether it is front or back. Measure with
+`check_kunoichi_poses.py` and the `seat-above` view of `render_kunoichi_poses.py`.
+- Evidence: `docs/validation.md`, "Kunoichi skirt: the thigh through the back in the sneak walk"; `tools/skin_kunoichi.py` SKIRT_EASE
+- Status: open (fold into cloth.md §4)
+
+### 2026-12-06 · Design · Judge each garment without the extras: a gap an Underwear item fills is still a gap (Kunoichi skirt)
+The user, seeing the skirt's back stand out: was it shaped for the fan? It was not: no skirt script reads the fan, and the
+fan was fitted over the channel afterwards (1.0.0.13). But the back channel stands about 2.5-3.5 cm off the small of the
+back (outer face 23-25 mm past the tape line at z 1.10-1.12, with a 6 mm channel), because its seam was put on the hull
+of a band reaching 15 mm under it, and the 30 mm back rise lifted it from the seat onto the hollow above. The fan sat in
+that gap and hid it, so reviews with the fan on missed it. Rule: render and audit each item alone too (the
+`hide=` option of `render_kunoichi_poses.py`); a raised back edge goes on the tape line at its own height.
+- Evidence: `projects/kunoichi/review/skirt-back-standoff.png`; `tools/kunoichi_md_skirt.py` (H_SEAM, BACK_RISE)
+- Status: open
+
+### 2026-12-06 · Tooling · A tiefling can wear her own mesh of an item (TIF_F.glb), to leave out what her tail passes through
+The user made the Kunoichi fan part of the Top, Skirt and Fan and asked to keep it off tieflings, whose tail comes out
+where it hangs. BG3 maps an item's visual per equipment race, and Tiefling Female (cf421f4e) is her own race though she
+wears Body Type 1's meshes; the builder already gave her a copy of the human visual for her skin (skin twins). Now
+`art/mesh/TIF_F.glb` is accepted as her own fit: the item's meshes minus the fan, same maps (shared DDS), the base body's
+colliders, her race's own entry with "no parent". The same works for any race-specific piece (TIF_FS for Body Type 3).
+Also learned: joining two items' meshes into one GLB makes the export's crossing gate count pairs it never saw (the
+fan's hip cord over the brief's hip string, 152 pairs, 0.9 mm), so count the new pairs before trusting the old gate.
+- Evidence: `bg3outfits/assets.py` (meshes, layer_objects, build_assets colliders); `tests/test_outfits.py`
+  test_a_skin_twin_may_have_its_own_mesh; `tools/export_kunoichi.py` (JOINTS_FAN_WITH); docs/windows-workflow.md
+- Status: open
+
+### 2026-12-06 · Skinning · Tails that lie on a garment take that garment's weights below the knot (Kunoichi hip cord)
+The Kunoichi hip cord's new knot sits at her back left with two short tails (4.0 and 5.5 cm) lying on the skirt's
+back. Rigid on the knot's weights (the cord's where it is tied), the skirt came through them in every loop, the idle
+included (35-50 pairs, sprint 576), because the skirt there follows the thighs and the knot follows the hips. Handed
+over from the knot's set to the skirt's under them from 5 to 25 mm below the knot, each stopper knot rigid at its
+centre, they cross nothing in the idle, walk and run, human and elf. Same rule as the sash's tails (TAIL_IN/TAIL_OUT)
+and the headband tails' HANG: what hangs takes its support's weights only until it reaches what it lies on.
+- Evidence: `tools/skin_kunoichi.py` (HIP_TAIL); pose check before/after in `projects/kunoichi-clothes/review/audit.md`
+  (1.0.0.25 note and the "Measured on the workbench 2026-12-06" paragraph)
+- Status: open (fold into skinning.md, "Hanging spans")
+
+### 2026-12-06 · Modelling · A straight part needs only the rows its shape needs: count triangles per part before export
+The opened Kunoichi fan's twelve sticks were built as stadium-section strips with a row every 6 mm, the habit for
+curved bands. A stick is straight and tapers evenly, so a row every 30 mm gives the same shape: 9472 triangles became
+about 4000, the fan 11720 -> 6280, nothing visible changed. Rule: before the export, list triangles per part (by
+KN_Region tag) and ask of each big one whether its rows follow a curve; straight runs, flat panels and plain tapers
+need only their ends.
+- Evidence: `tools/create_kunoichi_accessories.py` (STICK_ROW); audit.md triangle line (fan 6280, Fan mesh 13040)
+- Status: open (fold into modelling.md)
+
+### 2026-12-06 · Modelling · A pleated sheet with thickness: offset each face along the mitre, not sideways (Kunoichi fan leaf)
+The fan's leaf zig-zags between the inner sticks (23 folds, 0.7 mm thick). Thickening it by shifting the second face
+sideways along the arc crossed the sheet with itself at every fold (4125 crossing pairs). Offsetting the middle line
+by half the thickness square to each panel, with the folds mitred (the offset divided by the cosine of half the fold
+angle), keeps both faces apart; the mitre reaches 1.1-2.1 mm, so the middle line's folds sit that far in from the
+stack's faces. Close a strip made with `strip_part(caps=False)` with ladders of quads across each end, wound outward
+(wound inward they gave 96 flipped edges).
+- Evidence: `tools/create_kunoichi_accessories.py` fan() (row, the leaf's caps); create log "the folds' mitre reaches
+  1.1-2.1 mm into the stack"
+- Status: open (fold into garment-details.md or modelling.md)
+
+### 2026-12-06 · Tooling · The clothes export is not byte-repeatable: tangents wobble by 1e-4 (Kunoichi)
+Two exports of `tools/export_kunoichi.py --item clothes` from the same workbench differ in the TANGENT accessor of 3
+vertices (Body and Skirt, 0.0001 at most); everything else is identical. So the audit's mesh hash changes on a
+maps-only re-export. Compare the GLBs' buffers by accessor before calling it a mesh change, note it in audit.md and
+stamp again. A fix would round or recompute tangents deterministically in exportlib.
+- Evidence: `docs/validation.md`, "Kunoichi 1.0.0.26"; `projects/kunoichi-clothes/review/audit.md` (1.0.0.26 note)
+- Status: open
+
+### 2026-12-06 · Review · An after-the-fact garment review of a finished outfit finds what the old checks never asked (Mulhorandi)
+The Mulhorandi Priestess Outfit (finished 2026-12-01) run through `docs/garment-review.md` at the user's request turned
+up three kinds of fault its builds had passed with: no thickness or finished edges on pieces built as one surface (the
+simulated skirt, the collar, the girdle's open-backed discs, the brief's flat-cut top); no opening on rigid closed
+rings (girdle smaller than the seat, bandeau on a continuous chain, wrist cuffs and ankle bands smaller than hand and
+heel); and pieces that touch with nothing joining them (girdle discs, crown plumes' open feet). Every rigid closed
+ring needs a row saying what it passes over (hand, heel, hips, head) or where it opens. Its own pose checks had
+hard-coded the human loops: run with `anim_poses.loop_files`, the elf idle puts the left arm rings 4.3 mm under the
+skin through the whole loop (human idle 0); that turned out to be the chest's skin, which the elf's own arm enters,
+not a fault (see the 1.0.0.25 entry below). Mirror-handed workbench renders mislead the fresh-eyes reviewer (it
+called the skirt's opening the wrong side): say in the brief which way the renders are mirrored.
+- Evidence: `projects/mulhorandi-regalia/review/audit.md`, `-jewels`, `-crown`, `-sandals` (unstamped, faults open);
+  `review/construction-check.json` in each (stamped at 1.0.0.25)
+- Status: open (fold into garment-review.md §3 Opening and the garment-reviewer brief)
+
+### 2026-12-06 · Cloth · A collider inside the skin lets the cloth rest inside the body (Kunoichi headband tails)
+In game both Kunoichi headbands' cloth tails clipped into her back, standing and moving. The skinned shape they are
+driven toward (AnimDriveSpringForce, already Robe_D's 50) crossed nothing in the idle, walk and run, human and elf, so
+the drive was not the cause; the colliders were: A's three upper-back spheres had their backs 2 mm inside the skin, so
+the cloth settled onto a surface under it, and B had no back spheres. Fix: a chain of small spheres (45 mm) down each
+tail's line, each centred along the inward normal so it touches 3 mm outside the skin straight behind it, linked into
+capsules, on the bone that carries that skin (Chest_M) [mine]. Rule: measure each collider's outer surface against the
+skin under it (it must be outside, by a few mm) and the shape the cloth is driven toward, before blaming the drive.
+In Blender's cloth with the chain, the long tails rest 17-20 mm off the back.
+- Evidence: `tools/preview_kunoichi_tails.py` (fit=1, BACK_OUT, BACK_R); `projects/kunoichi-accessories/review/audit.md`
+  (1.0.0.27 note); in game pending (1.0.0.27)
+- Status: open (fold into cloth.md, colliders)
+
+### 2026-12-06 · Modelling · A shorter variant is the same piece cut shorter: shape it by height, not by fraction of its length (Kunoichi headband tails B)
+For the Kunoichi tails A/B the short tails reused the long ones' builder with a shorter end, and its spread and widening
+ran over t = 0..1 of each tail's own length. On the short tails A's whole spread (55 mm off the centre at the end) and
+flare were crowded into the last few cm: the fresh-eyes reviewer saw a sharp crease three-quarters down and the ends
+forking apart in mid-air. Taken from A's curve by height, B is A's ribbon cut shorter and runs straight to the cut.
+Rule: a length test should change only the length; anything parameterised along the piece reads its position in
+absolute terms (height, arc length from the support), not as a fraction of the variant's length.
+- Evidence: `tools/create_kunoichi_accessories.py` (`TAIL_END_A`); `projects/kunoichi-accessories-b/review/audit.md`
+  (1.0.0.27 review)
+- Status: open (fold into modelling.md)
+
+### 2026-12-06 · Cloth · Fixing an after-the-fact audit: what each fix needed (Mulhorandi 1.0.0.25)
+- A clip measured against "the body" can be the body's own: the elf idle's left arm rings measured 4.3 mm under the skin,
+  but the skin was the chest's, where the elf's own arm goes 24 mm into her side. More room round the ring made it 7.3.
+  Before fixing a clip, ask which bone's skin it is in, and whether the limb itself is inside that skin.
+- A cloth's top held under a band moves with the band: give the cloth and the cords under the band the band's weights
+  (blended over 12 mm from the band's lower edge). On the thighs' weights the skirt's top came 0.8-1.1 mm through a band
+  0.7 mm over it in the idle, walk and run; with the band's, 0 in every human and elf loop.
+- A rolled hem on a simulated sheet is a tube joined to the visible mesh only; the proxy stays the plain sheet (the
+  exporter takes different vertex counts, as Kunoichi's thick skirt did). Leave the tube's faces out of the pose check's
+  "held part": they face every way and the outward test counts the body through them, even at rest.
+- A turned edge made by extruding a cut edge inward and down shades the outer face's top edge into scallops: flat-shade
+  the turn's faces so the outer face keeps its own normals.
+- A smooth backing needs few rows: the collar's underside copied the 21 relief rows (+10k triangles); five rows give
+  the same shape for +1.7k.
+- Evidence: `projects/mulhorandi-regalia/review/audit.md`, `projects/mulhorandi-jewels/review/audit.md` (1.0.0.25);
+  `tools/mulhorandi_lib.py` hang() and brief(), `tools/create_mulhorandi_cloth.py` hem()
+- Status: open (fold into cloth.md, accessories.md and the pose-check notes)
+
+### 2026-12-06 · Cloth · Long hair is not cloth: a bone chain on springs, held by joint limits (game data)
+The user asked why ponytails don't clip into the back when the Kunoichi headband's cloth tails do. In the game's hair
+bank (`Shared.pak`, `Public/Shared/Content/Assets/Characters/[PAK]_Hair/_merged.lsf`) the long styles have no cloth:
+each visual has its own skeleton (`SkeletonResource`) with a few hair bones (`Hair_FemStraight_Long_B_0..2`), and that
+skeleton's `SpringResourceID` points to a `_Spring.bin` (SEBD binary: rigid bodies per bone, a constraint between each
+pair, some with Head_M / Socket_Hair_Neck1_M as anchors). The hair is skinned to those bones, so it swings as a few stiff
+segments within each joint's limits; nothing bends it into the back. Larian uses the same thing on clothing:
+`HUM_F_ARM_Headwear_Cloth_Magic_A` has its own skeleton `HUM_F_Headwear_Cloth_Magic_A_Base` (SkeletonSlot "headwear",
+bones Headwear1_M..6_M from Head_M over the crown and down the back, about 19 cm behind the spine line, z 1.80 to 1.31)
+with `HUM_F_Headwear_Cloth_Magic_A_Spring.bin`; also Githyanki half plate, the Bard hat, Mizora's cloak, HUM_F_CLT_Skirt_A.
+The SEBD format isn't decoded here, so a mod can only reference Larian's chains or copy one; our builder has never
+written an attached skeleton. Larian's cloth AnimDriveSpringForce, all banks: 25 (3223 entries), 50 (1963), 75 (1224),
+100 (913), 200-250 (304).
+- Evidence: `reference/game/hair/` (bank, spring .bins, the headwear skeleton as glTF; ignored)
+- Status: open (fold into cloth.md: spring chains as the alternative to cloth for tails and ribbons)
+
+
+### 2026-12-06 · Export · A flat-shaded n-gon split into triangles makes near-equal vertices that LSLib merges (Mulhorandi test B)
+- The hinge barrels' 8-sided pin heads, flat-shaded and triangulated on export, gave each triangle its own face normal,
+  equal to the last bits; Blender's glTF exporter wrote up to four copies of a vertex, LSLib packed them equal and merged
+  them (46,902 → 46,889), and the cloth item's GR2 read-back failed (`Accessor[6] ... Value[164003] is out of bounds
+  46889`). Smooth-shading the barrels (the heads on their own ring of vertices, so the edge stays sharp) fixed it.
+- A check before the build: group the GLB's vertices by position + half-float UV, and count pairs whose normals and
+  tangents agree to 0.999: the test went 860 → 2,004 with the flat heads and back to 860 smooth (the Regalia's own 860
+  pass). An exact packed-key count found nothing: LSLib's tangent packing is coarser than int16 per component.
+- Evidence: `tools/create_mulhorandi_cloth.py` (bandeau, use_smooth), `projects/mulhorandi-regalia-b/review/audit.md`
+- Status: open (fold into the export notes beside the 2026-12-0x "LSLib merges vertices" entry)
+
+### 2026-12-06 · Accessories · What makes a modelled hinge read as one (Mulhorandi test B)
+- The fresh-eyes reviewer took four rounds to pass the bandeau's link hinges: a rod standing in the gap is a loose pin;
+  six-sided knuckles at 2.2 mm read as square tongues; heads with nothing between the knuckles hold nothing. What passed:
+  three knuckles alternating between the two links (each set toward its own link, lapping its end, touching the other's),
+  0.3 mm apart, and one pin through all three that shows in those gaps, its ends past the outer knuckles. 112 triangles a
+  hinge (eight-sided). Its last point, the pin's width against the knuckle (1.3 in 2.2 mm), went to the user.
+- The views that settled each round: a level close-up straight onto one joint's outer face, and one from above;
+  the general clay views never could.
+- Evidence: `projects/mulhorandi-regalia-b/review/audit.md`, `tools/create_mulhorandi_cloth.py` barrel()
+- The user's decision (2026-12-06): "these details are so tiny they aren't worth the triangles. I would paint them
+  on instead". Painted at each link's end in 1.0.0.27 (`tools/texture_mulhorandi.py` hinges()): the hinge is small
+  hardware, like rivets and eyelets; the reviewer rounds above say what the painting has to show.
+- Status: open (fold into accessories.md, real depth)
+
+### 2026-12-06 · Modelling · A tied knot is a wrap of the band round its gathered ends, not a ball (Kunoichi headband)
+The Kunoichi headband's knot was a flattened ball on a closed ring; the fresh-eyes reviewer read it as a bead every time.
+Ridges carved into the ball (four creases, 2-3 mm deep) read as a ribbed bead. What reads as cloth is how a knot or a
+bow's centre is made: a core (the band's two ends gathered) with a loop of the band itself (its own stadium section and
+width) wrapped round it, narrower where it turns over the top and bottom and fuller across the face; the band narrowing
+and standing out a little as it gathers in (here to 55% over 24 degrees); and the tails leaving it gathered (45% of
+their width, open 35 mm below). Keep the old knot's outer size so the pins and weights under it don't move. The core
+needs no exact fit: just inside the wrap, it shows only at the sides. Skinning that found the knot by its vertex count
+broke: find it by shape (every island but the band) instead.
+- Evidence: `tools/create_kunoichi_accessories.py` (GATHER_*, KNOT_WRAP_W, TAIL_GATHER); renders
+  `projects/kunoichi-accessories/review/renders-1030/`; audit 1.0.0.30
+- Status: open (fold into modelling.md or garment-details.md: knots and bow centres)
+

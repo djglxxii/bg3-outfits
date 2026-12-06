@@ -51,6 +51,10 @@ SECONDS = float(opts.get("seconds", 4))
 RAMP = int(opts.get("ramp", 30))                   # frames from rest into the loop's first frame
 DIST = float(opts.get("dist", .002))              # the cloth's distance from the colliders (m)
 INNER = float(opts.get("inner", .05))             # the colliders' inner thickness (m): their push reaches this far in
+BACK_OUT = float(opts.get("back_out", .003))       # the upper-back spheres this far outside the skin [mine; 2026-12-06]
+BACK_R = float(opts.get("back_r", .045))           # their radius [mine]
+BACK_X = .045                                     # down each tail's line: the tails' middles at x +-0.036 (nape) to 0.055 (end) [create's TAIL_SPREAD]
+BACK_Z = (1.56, 1.51, 1.46, 1.41, 1.36)           # from the shoulders' top to below the long tails' end (1.41; 1.32 in the run) [mine]
 BOW_R = float(opts.get("bow_r", .03))             # the nape bow sphere's radius (0: none) [mine]
 BOW_IN = float(opts.get("bow_in", .03))           # its centre this far in front of the bow's back [mine]
 QUALITY = int(opts.get("quality", 12))            # cloth steps per frame
@@ -70,7 +74,10 @@ TAIL_COLOUR = (0.95, 0.58, 0.12)                 # the cloth tails, apart from t
 
 rig = bpy.data.objects["Armature"]
 body = bpy.data.objects["HUM_F_NKD_Body_A_Mesh"]
-tails = bpy.data.objects["KN_HeadbandTails"]
+tails = bpy.data.objects[opts.get("tails", "KN_HeadbandTails")]
+for o_ in bpy.data.objects:
+    if o_.name.startswith("KN_HeadbandTails") and o_ is not tails:
+        o_.hide_render = True
 scene = bpy.context.scene
 BONES = cc.gltf_bones(BODY_GLTF)
 
@@ -109,16 +116,27 @@ def fit_set():
                             position=[round(c, 6) for c in cc.local_position(bone, cc.to_game((0.0, float(cy), z)), BONES)],
                             links=[]))
     spheres[1]["links"] = [spheres[0]["name"]]
-    # The upper back and the tops of the shoulders, which the body's set leaves open above its chest sphere: in the
-    # sneak the torso pitches forward under the tails and they fell into it (1,658 free vertices inside, 2026-12-04).
-    # Measured at z 1.45-1.50: the back at y -0.095 (centre) and -0.100 to -0.108 (x 0.04-0.10); the shoulder tops at
-    # z 1.53-1.555 (x 0.07-0.13, y -0.03). Each sphere's back and top 2 mm inside them [mine: radius 63 and 70 mm].
-    for name, x, y, z, r in (("KN_UpperBack", 0.0, -.030, 1.470, .063), ("KN_UpperBack_L", .08, -.032, 1.473, .070),
-                             ("KN_UpperBack_R", -.08, -.032, 1.473, .070)):
-        spheres.append(dict(name=name, bone="Chest_M", radius=r, links=[],
-                            position=[round(c, 6) for c in cc.local_position("Chest_M", cc.to_game((x, y, z)), BONES)]))
-    spheres[-2]["links"] = spheres[-1]["links"] = ["KN_UpperBack"]
-    spheres[-3]["links"] = [spheres[0]["name"]]
+    # The upper back under the tails, which the body's set leaves open above its chest sphere: in the sneak the torso
+    # pitches forward under the tails and they fell into it (1,658 free vertices inside, 2026-12-04). Until 2026-12-06
+    # three spheres (63 and 70 mm) sat with their backs 2 mm inside the skin: in game the tails came to rest inside her
+    # back, standing and moving, and with no spheres there (Headband B) too (the user, 1.0.0.26). Three spheres fitted
+    # outside the whole patch stood 29-41 mm off the back at their centres (the tails would float). Now a chain down each
+    # tail's line: a sphere of BACK_R at each height, touching BACK_OUT outside the skin straight behind, linked to the
+    # next (the game draws a tapered capsule between linked spheres), on Chest_M [mine].
+    BT_ = BVHTree.FromPolygons([Vector(v) for v in BV], [p_.vertices[:] for p_ in body.data.polygons])
+    for side, sx in (("L", 1), ("R", -1)):
+        prev = None
+        for k, z in enumerate(BACK_Z):
+            hit, nrm, *_ = BT_.ray_cast(Vector((sx * BACK_X, 0.0, z)), Vector((0, -1, 0)), .3)
+            hit = Vector(hit)
+            q, n_, *_ = BT_.find_nearest(hit)
+            c = q - n_.normalized() * (BACK_R - BACK_OUT)
+            name = f"KN_Back_{side}{k}"
+            spheres.append(dict(name=name, bone="Chest_M", radius=BACK_R, links=[prev] if prev else [],
+                                position=[round(x, 6) for x in cc.local_position("Chest_M", cc.to_game(tuple(c)), BONES)]))
+            out(f"{name}: skin at ({q.x:.3f}, {q.y:.3f}, {q.z:.3f}), centre ({c.x:.3f}, {c.y:.3f}, {c.z:.3f}), {BACK_R * 1000:.0f} mm, "
+                f"{BACK_OUT * 1000:.0f} mm off the skin there")
+            prev = name
     bw = bpy.data.objects["KN_TopBow"]
     Q = np.array([tuple(bw.matrix_world @ v.co) for v in bw.data.vertices])
     c = (Q.min(0) + Q.max(0)) / 2
@@ -130,8 +148,9 @@ def fit_set():
     data = {
         "comment": "Kunoichi headband tails' cloth colliders (the tails are cloth: the user, 2026-12-04), fitted by "
                    "tools/preview_kunoichi_tails.py fit=1: a neck capsule whose back is 2 mm inside the neck's at "
-                   "z 1.56 (Neck_M), to 45 mm at z 1.64 (Head_M); capsules over the upper back and the tops of the "
-                   "shoulders on Chest_M, 2 mm inside the skin (the sneak dropped the tails into them); and a 30 mm "
+                   "z 1.56 (Neck_M), to 45 mm at z 1.64 (Head_M); a chain of 45 mm spheres down each tail's "
+                   "line on the upper back on Chest_M, 3 mm outside the skin since 2026-12-06 (three spheres 2 mm "
+                   "inside it until then: the tails rested in her back in game); and a 30 mm "
                    "sphere over the nape bow on Chest_M [mine]. "
                    "The body's own set (legs, spine, chest) acts as well. Positions in the game's bone frames "
                    "(tools/cloth_colliders.py).",

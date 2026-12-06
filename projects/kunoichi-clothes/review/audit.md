@@ -1,4 +1,4 @@
-# Garment review: Kunoichi Top and Skirt
+# Garment review: Kunoichi Top, Skirt and Fan
 
 The questions and rules: docs/garment-review.md. Replace every TODO, then `python outfit.py audit kunoichi-clothes --stamp`.
 
@@ -18,26 +18,56 @@ elf walk 0, run 22, sprint 307; human loops: idle/walk/run 0 as before, sit 77 -
 415 -> 325, sneak 233 -> 198, the rest unchanged. The sash in the elf loops: 365 in the idle (0 in the human idle),
 behind the bow at her left hip; the bow stays outside the hip in the posed renders. Watch it.
 
+1.0.0.24 (2026-12-06): the fan and its hip cord join this item (the user: the fan is part of the costume, "call it Top,
+Skirt and Fan"); until now they were the Fan and Headband, an Underwear item. Nothing of the fan moved: the same mesh,
+weights and maps (its own set, `layer_suffix` "_Fan", the Headband's atlas). Why: without the fan the back channel
+stands 2.5-3.5 cm off the small of the back (its outer face 23-25 mm past the tape line at z 1.10-1.12;
+`projects/kunoichi/review/skirt-back-standoff.png`), a gap the fan fills; as an optional extra the skirt had to look
+right without it. Tieflings draw `TIF_F.glb`, this item without the fan and cord, since her tail would pass through the
+fan; the tail covers the standoff there (the user, 2026-12-06). Pieces other than the fan are unchanged.
+
+1.0.0.25 (2026-12-06): the fan opened and the hip cord tied (the user: "go with A", the fan opened about 15-20 degrees
+so the ribs show as a stepped wedge with the red leaf between them, as in the source; "go ahead with the knot on the
+hip cord"). The fan is rebuilt: 12 sticks (two guards, ten inner sticks) stacked on one rivet and spread 18 degrees,
+with a pleated paper leaf over their upper 60%; painted wood, leaf and metal (its first real texture: until now it
+was one brown fill). The hip cord is tied in an overhand knot at her back just to her left of the fan, with two short
+tails ending in stopper knots. The skirt, top and brief are unchanged.
+
+1.0.0.26 (2026-12-06): maps only. The fan's sticks dark walnut (the user: "make the sticks dark wood so the leaf stands
+out"; `WOOD` in `tools/texture_kunoichi.py`, Leather_Primary 0.063/0.030/0.017). The meshes are 1.0.0.25's: re-exported
+for the maps, the GLBs differ only in the tangents of 3 vertices (0.0001 at most, in Body and Skirt), which the
+exporter does not repeat exactly from one run to the next; positions, normals, UVs, weights and indices identical.
+
 ## Design
 
 - What it is, in plain words: a satin halter crop top that wraps across the front and laces up each side, its collar
   hooked at the nape and its open back tied across with cords; a brief; and a short skirt of two panels, a front
   panel hanging between the legs to the stocking tops and a back half-skirt over the seat, each sewn to a white
-  drawstring channel round the hips, the hips open between them, the cord tied in a bow at her left hip.
+  drawstring channel round the hips, the hips open between them, the cord tied in a bow at her left hip; and a closed
+  folding war fan, opened a little, carried upright at the centre of her back, held by a white cord round her hips and
+  tied in a knot beside it (in this item since 1.0.0.24; opened and tied 1.0.0.25).
+- Which part of the costume it is: the top half, the costume's main garments, the fan with them (an outfit is one
+  costume: the fan is no longer an optional extra). On tieflings without the fan (`TIF_F.glb`).
 - Could it be cut and sewn; what each piece is made of: the top's panels, bands and the skirt's panels are satin,
   cut flat and sewn (drafted and draped in Marvelous Designer); the channels are a folded strip of white cloth with
   the cord inside; the cords are round braided cord with knots and threaded tassels; the eyelets are metal rings
-  (painted), the hook-and-eye metal. The back channel is a contoured strip (its cut unrolled from the placed band,
+  (painted), the hook-and-eye metal. The fan: wooden sticks (lacquered dark red), a brass rivet through their tails,
+  a pleated paper leaf glued over the inner sticks' upper part and to the two guards. The back channel is a contoured strip (its cut unrolled from the placed band,
   area 0.998 of its place) because it climbs to the centre back; the half-skirt is an A-line sector, longer at the
   centre back by the channel's rise.
 - Would a garment designer do it this way; what each piece is for: the wrap and the side lacing shape the top to the
   bust; the collar and nape hook hold it up; the back cords keep the sides from swinging out; the channels carry the
-  panels on the cord; the open hips are the design (the source shows bare hips). A drawstring channel that rises at
+  panels on the cord; the hip cord carries the fan and is tied off in a knot, so it comes off; the open hips are the design (the source shows bare hips). A drawstring channel that rises at
   the back follows a tipped pelvis, as a low-rise waistband does.
 - When she moves, what keeps each resting or lapped piece in place: the top's wrap end is laced through the lowest
   right eyelet (1.0.0.11); the bands are sewn to the panels; the skirt hangs from its channels, which the tied cord
   holds round the hips; below the seam the panels are cloth in game (held to z 0.97 at the sides, rising with the seam
-  to 1.004 at the centre back).
+  to 1.004 at the centre back). The fan is pressed against her back by the taut hip cord that crosses it, and moves on
+  the back channel's weights (rigid: Root_M 0.70, Spine1_M 0.21, the hips' twist bones 0.09); the cord on the
+  channels' and the skin's weights. Open (independent review, 2026-12-05): one pass of the cord would let a real fan
+  turn and slip when she bends or sits. The knot is on the cord's weights where it is tied; its tails lie on the skirt's
+  back and move with it (handed over from the knot's set to the skirt's 5-25 mm below the knot: on the knot's set the
+  skirt came through them in every loop, 35-576 pairs; now 0 in the idle, walk and run, human and elf).
 
 ## Fit
 
@@ -47,6 +77,13 @@ behind the bow at her left hip; the bow stays outside the hip in the posed rende
   (`mdsew.hull_depth`): front channel 0.0 at most, back channel 1.3, front panel 0.0, back half-skirt 3.7 (p95 0.0).
   The back channel bridges the cleft and the small of the back: its seam 38 mm out from the skin at the centre back,
   its top edge 15 mm (prep's ray-cast sections). The half-skirt leaves the body at the seat's widest point and falls clear behind the thighs.
+- The hip cord lies on the hull of what it crosses (body, skirt, sash and fan): over the fan and across the small of
+  the back without dipping, at least 1.7 mm off the skin (2.5 mm off the hull [mine]); 2.4 mm inside the hull at most.
+  The fan pack 98-120 cm, leaning 19.1 degrees top in, its face 14 mm off what it rests on (mean), 42 mm at most;
+  27.4 mm off the skin at least. Opened 18 degrees it is about 8 cm across the guards' tops. The knot at her back left
+  ((0.065, -0.111, 1.125), 62 degrees round from her left side toward the back, clear of where her hands rest; at -8
+  degrees it lay under her resting hand), its ball 5 mm out and 1.5 mm up from the cord's line, clear of the channel's
+  top edge; tails 4.0 and 5.5 cm, 9 mm apart.
 - What each skin-tight piece shows of the form under it: the brief follows the body's surface (unchanged since it
   passed in game). The top shows the bust's form; it was made to measure and seen in game ("resting on the body").
 - Ease, length and where the edges fall: channels 30 mm tall; the back's top at pack 113.2 cm at the centre back,
@@ -54,6 +91,10 @@ behind the bow at her left hip; the bow stays outside the hip in the posed rende
   is level, its lowest point at 76.9-78.1 cm all round (measured every 20 degrees on the workbench). Open hips about 35 degrees each side. Channels' top edge off the hull: 2 mm
   [mine]. At the back channel's side ends the top edge is 10-12 mm off the skin and the seam 11-13 (the first
   1.0.0.14 drape: 13-15 and 8, an outward curl the reviewer read as a cuff); the front channel's ends 6-7 and 11-12.
+- How the cloth is held (1.0.0.23, 2026-12-06): pinned above z 0.97 (rising to 1.007 at the centre back with the
+  channel), then the proxy blends to free over 12 cm all round, front and back. Behind it was 25 cm until 1.0.0.22: the
+  seat and thigh came through the back in the sneak walk, seen in game; the user tried 12 and 4 cm and took 12 ("the
+  best looking physics in the way it moves"). Mesh unchanged; only the proxy's paint and the drawn mesh's free rows.
 
 ## Construction
 
@@ -69,9 +110,35 @@ behind the bow at her left hip; the bow stays outside the hip in the posed rende
 | Back channel | taut on the hull | the sash cord through it | over the brief's back; the half-skirt sewn to its lower edge | folded strip, 6 | folded, closed ends | the open hips, both sides |
 | Front panel | hangs | sewn to the front channel | over the brief, under nothing | 2 layers, 1.5 | bound, white 3 mm | the stocking tops, a straight hem |
 | Back half-skirt | hangs | sewn to the back channel | over the brief and seat; under the fan | 2 layers, 1.5 | bound, white 3 mm | a level hem |
+| Fan sticks (2 guards, 10 inner) | rigid | the rivet through their tails | stacked in layers on the rivet, guards outermost; the leaf glued over the inner sticks' upper part (their tops 1.5 mm inside it) | guards 2.0, inner 1.2; stack 16 | rounded edges (stadium section), round tails below the rivet | the guards at the leaf's top; the inner sticks inside the leaf |
+| Fan leaf | rigid, pleated | glued to the inner sticks and the guards' inner faces | between the guards; 23 folds alternately at the back and the front of the inner stack | 0.7, square to each panel, mitred folds | closed edges top and bottom (the leaf's own thickness, capped) | the guards' inner faces |
+| Rivet | rigid | through the stick stack | its heads stand 0.8 mm proud of each guard | metal, 5 mm across | domed heads | both guards |
+| Fan (as a whole) | rigid | the hip cord across its back | over the back channel and the half-skirt's top, under the hip cord; the cord's tension holds it | 17.6 at the rivet | — | its pivot end, down |
+| Hip cord (the fan's) | taut | its own tension round the hips, tied | over the skirt's channels' top and over the fan; over the brief's hip string at the open hips (sunk 0.9 mm into it at x +-15 cm, z 1.10: 80 crossing pairs, both cords 4-5 mm) | closed cord, 5 mm | round | its two ends meet in the knot |
+| Hip cord knot and tails | knot rigid on the cord; tails hang (straight from the knot to the channel's edge, then plumb: drawn as a hung cord, after the fourth look's Z-bends) | the knot | the ball over the cord's two ends (inside it); the tails over the skirt's back, lying on it | knot 9.5 mm; cord 5 mm | the tails end in stopper knots with a short cut tuft below | the stopper knots, 4.0 and 5.5 cm below the knot |
 | Sash cord | taut | itself, tied; it runs in the channels | in the channels; over the brief at the open hips, 2.5 mm off the tape line (no contact at rest) | closed cord, 4 | round | the bow at her left hip, knotted ends |
 
-Measured on the workbench 2026-12-05: the skirt and sash have no open edges.
+Measured on the workbench 2026-12-06 (1.0.0.25): the fan is 14 closed parts (12 sticks, the leaf, the rivet), 0 open
+edges, 0 faces wound against their neighbours; its own crossings at rest are 2209 triangle pairs, all by design (the
+rivet through the stack, the inner sticks' tops inside the leaf), and the cord's 249 (the ring's ends inside the knot
+ball, the tails' tops inside the ball and their stopper knots); none between fan and cord, none with the skirt. The
+export gate counts these (`JOINTS_FAN` 2458). Triangles: fan 6280 (the sticks' rows every 30 mm; 11720 with rows
+every 6 mm, the same shape), cord with knot 6776; the item's Fan mesh 13056 (1.0.0.24: 7996).
+
+Measured on the workbench 2026-12-05: the skirt and sash have no open edges. The fan and its cord (the Fan and
+Headband's review, 2026-12-05): no open edges; at rest they cross nothing of the skirt or the body. Joined to this item
+(1.0.0.24) the export counts them against the top's other pieces too: 152 triangle pairs, all the hip cord over the
+brief's hip string at the open hips (above); millimetre-sized, left as it is. In the game's loops (1.0.0.14): the cord
+against the skirt 0 in idle, walk, run and sprint, sneak 206, sit 80; against the body more where the hip flexes at her
+right open hip (landing 88, pick-up 116, inspect 152, sprint 104); the fan against the held skirt 25 in the sprint, 12-13
+in the sneak walk and jump. Passed in game with the skirt since 1.0.0.16. Opened (1.0.0.25, human and elf loops): the
+fan against the held skirt 79 (human) and 53 (elf) pairs in 4 frames of the sprint, 35 in the sneak walk, 43-44 in the
+jump and assist, at its right guard where the cord crosses it (the closed fan: 25, 21, 12, 13); the cord against the
+skirt 0 in idle, walk and run, and in the sprint 222 (human) and 310 (elf) in 5-7 frames, all at the front panel's
+lower part (z 0.87-0.93) flying up in the skinned check, which the game moves as cloth; the knot and tails nowhere
+through the skirt in the posed renders (idle, run, sprint, sneak walk). The cord's own crossings rise from 249 at rest
+by 80-100 pairs in motion, all inside the tails where their stopper knots sit (the tails bend between the knot's
+weights and the skirt's); unseen in the posed renders.
 
 In the game's loops (the skirt's held faces only; most pairs per loop, 1.0.0.13 -> 1.0.0.14): the skirt against the
 body 0 in idle, walk and run (88, 86, 47: the idle thigh-side clipping the user saw), sit 395 -> 77, landing 287 -> 139,
@@ -99,6 +166,11 @@ top), 6 warnings, each answered:
   put to the user with the offer to bind it (a rolled edge, 1.5 mm).
 - KN_Sash, 2 cord ends: the bow's two tails end in overhand knots with 10-17 mm of cord below each, cut: a stopper
   knot's tail. Right as it is.
+Construction check of the fan and its cord (2026-12-06, 1.0.0.25, `construction-check-fan.json`), 1 warning,
+answered: KN_FanCord, 3 cord ends reaching nothing within 4 mm, all in the tails below the knot. Two are the tails'
+cut tufts below their stopper knots (z 1.058 and 1.073), a stopper knot's tail as the sash's; the third (z 1.091) is
+the upper stopper knot, a ball threaded on its tail 3.5 mm off its line, read as an end. Right as they are. The fan:
+99% with a back layer (the leaf 0.7 mm and the sticks 1.2-2.0 apart, median 1.1), no raw edges.
 Also found with it: the sash has 32 edges between faces wound opposite ways where it enters the channels, the top's
 cords 46 at the side lacing, the nape bow 16 at its knot (face winding, `bmesh` is_contiguous). All are inside knots or
 channels; not fixed in this build, put to the user.
@@ -107,6 +179,7 @@ channels; not fixed in this build, put to the user.
 
 The top opens at the nape (hook and eye, the bow) and by unlacing the sides; it goes on over the head with the back
 cords untied. The skirt opens by untying the bow at her left hip: the channels slide on the cord. The brief pulls on.
+The fan's hip cord unties at the knot at her back left (1.0.0.25); the fan slides out from under it.
 
 ## Independent review
 
@@ -142,11 +215,45 @@ Sound: it reads as a halter wrap crop top and a two-panel tie skirt over a strin
 lacing, halter and sash hold the pieces; the panels hang and the brief is tight; the back channel spans the small of
 the back; tassels, beads and bow tails hang.
 
+Third look (2026-12-06, build 1.0.0.24, the fan joined to this item): the garment-reviewer saw the 39 renders in
+`renders-1024/` (as the second look's, plus the fan in its hip cord from behind, the side and above, the hip cord at the
+front and her left, and the hip cord over the brief's hip string) and the source pictures. Nothing new in the fan's
+move: its faults are the Fan and Headband's of 2026-12-05, in pieces unchanged since (put to the user then, open):
+1. One pass of the hip cord holds the fan: it would pivot out and slide down; a maker would wrap it twice or tie the
+   fan's pivot end to the cord with a loop.
+2. The hip cord shows no knot or ends: a closed ring she could not put on; a maker would tie it off, for example into
+   the sash bow at her left hip.
+Skirt faults it found again: the half-skirt's centre groove and the hem's arch between the thighs (second look, 1);
+new: sharp creases in the satin just under the back channel (close-back-channel-end-her-left,
+close-fan-in-hip-cord-back), drape h's own, unchanged since 1.0.0.14, and the skirt passed in game in 1.0.0.16. It
+could not judge: the cord inside the channels (a section), the top's side edges and the half-skirt's ends (grazing
+close-ups), the fan's texture, the brief's stretch, the bust points under even light. The tiefling mesh (`TIF_F.glb`)
+is this item without the fan and cord, as the 1.0.0.23 renders showed it (`projects/kunoichi/review/skirt-back-standoff.png`).
+These faults are put to the user with the build (2026-12-06).
+
+Fourth look (2026-12-06, build 1.0.0.25, the opened fan and the tied hip cord): the garment-reviewer saw the 44
+renders in `renders-1025/` (the third look's, plus the rivet from behind and her right, the leaf's top edge, and the
+hip cord's knot from behind and the side) and the source pictures. New faults and what was done:
+1. The hip cord's tails bent in a sharp Z about 1 cm below the knot, like bent wire: each tail was pushed out point by
+   point where the channel's top edge stood out. Now drawn as a hung cord (straight from the knot to the edge it rests
+   on, plumb below it; `hang` in `tools/create_kunoichi_accessories.py`), re-rendered. Follow-up look on the new
+   close-ups and posed frames (idle, run, sprint, sneak walk): the tails "read as cord", curving smoothly over the
+   channel; left, a mild outward turn where each leaves the knot's ball, which a cord coming out of a knot makes.
+2. Asked: where the cord passes the fan's guards it seemed to step. Seen from above (`fan-above`, posed renders): it
+   runs straight across the fan's face and bends only at the two guards, as a taut cord over a rigid object; the
+   reviewer agreed ("sound").
+Standing from before, put to the user (open): the fan held by one pass of the cord (Q6); the half-skirt's valley under
+the fan's pivot and the hem's arch between the thighs (Q8); the headband's ball knot and board-straight tails (Q2, Q9;
+the Headband's review). It could not judge in grey: whether the knot ball reads as a knot and the pointed tail tips as
+cut ends, whether the leaf reads pleated, and the fan's colours (the textured views show sticks and leaf in close
+reds; the source's sticks are dark wood). Its differences from the reference are the third look's.
+
 Differences from the reference it listed: a front panel with a square hem instead of a draped one with pointed hems;
 the sash tied at her left hip with beads (the source: front left, tassels); a standing collar with a hook and bow
 instead of a narrow halter band; crossed lacing instead of plain ties; the half-skirt wraps toward the front of the
 hips.
 
 <!-- audited-meshes
-HUM_F.glb b9d86c2b2f657992403fc54eba9c20ecf14b44e7f191ec9beb953a47e4526612
+HUM_F.glb a6330e4ac7f3652e42e1ce128d54577e4371fa2548f218711fbe7d040c040ad4
+TIF_F.glb f86e259cd72d00e3e794bdf418d92cb01038e9107f58cfe1b11dfe520d4f9703
 -->

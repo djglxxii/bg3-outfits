@@ -30,6 +30,7 @@ HEADS = ROOT / "reference/game/workbench/build-aerobics-sweatbands/heads"
 BAND_H, BAND_T = .030, .0020                                      # the band's height and thickness [source: about 3 cm; thickness mine]
 SEG = 96
 PLUME_H, PLUME_W, PLUME_X = .235, .036, .023                      # a plume's height above the band, its widest, and its middle off the centre line [source: about as tall as the head, side by side; mine]
+FOOT_IN = .0015                                                   # a plume's foot is set this far down into the band, a tab soldered into a slot, and closed; it stood open on the band's top edge (the garment review, 2026-12-06) [mine]
 LEAN_FADE = .25                                                   # a plume leaves the band at the band's lean and is upright by this share of its height [mine]
 PLUME_SPLAY = math.radians(4)                                     # each leans this far outward [source: a slight V; mine]
 
@@ -118,7 +119,7 @@ def crown(name):
             for depth in (BAND_T, 0):
                 for q in range(nw):
                     w = half * (1 - 2 * q / (nw - 1))             # from the side toward -x to the side toward +x at the front
-                    sec = band_at(tc + w / r0, BAND_H / 2, depth) - foot
+                    sec = band_at(tc + w / r0, BAND_H / 2 - (FOOT_IN if k == 0 else 0), depth) - foot
                     V.append(foot + sec + c + np.array((sx * math.tan(PLUME_SPLAY) * t * PLUME_H, 0, 0)))
                     T.append(("plume", t, .5 - w / PLUME_W))
             f = min(t / LEAN_FADE, 1)
@@ -130,6 +131,7 @@ def crown(name):
                 F += [(a0 + q, a0 + q + 1, a1 + q + 1, a1 + q), (a0 + nw + q + 1, a0 + nw + q, a1 + nw + q, a1 + nw + q + 1)]
             F += [(a0 + nw, a0, a1, a1 + nw), (a0 + nw - 1, a0 + 2 * nw - 1, a1 + 2 * nw - 1, a1 + nw - 1)]
         tip = base + rows * 2 * nw
+        F.append(tuple(base + q for q in range(nw)) + tuple(base + nw + q for q in range(nw - 1, -1, -1)))     # the foot closed, inside the band
         F += [(tip + q, tip + q + 1, tip + nw + q + 1, tip + nw + q) for q in range(nw - 1)]
         print(f"OUT plume {'left' if sx > 0 else 'right'}: foot on the band's top edge at {math.degrees(tc - math.pi / 2):+.1f} deg round the head, "
               f"leaning {math.degrees(lean0):+.1f} deg with the band there, upright from {1000 * LEAN_FADE * PLUME_H:.0f} mm up")

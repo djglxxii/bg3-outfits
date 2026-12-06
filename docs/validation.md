@@ -3728,6 +3728,147 @@ The footwear review's three questions (binding the toe and heel edges, the toe p
 buckle's prong, holes or keeper), 2026-12-06: the user keeps all three as they are: "these details are so small I
 doubt anyone would even notice the suggested changes".
 
+### Kunoichi skirt: the thigh through the back in the sneak walk, A/B/C in 1.0.0.22 (2026-12-06)
+
+The user, with a screenshot from behind and above her in the sneak walk: "we have leg clipping when sneaking seen from the
+rear" (skin through the back half-skirt, left of centre, about the seat's height). Measured: the half-skirt's skinned shape
+is crossed at the centre back, z .875, up to 30 mm (capped) in the sneak walk (840 triangle pairs at 7.3 s), and the
+renders with the cloth following the skeleton only show the panel pulled over the seat with the thigh through its lower
+edge (`tools/render_kunoichi_poses.py` view `seat-above`). There the proxy's 25 cm rear grade still holds the cloth: free
+0.12 at z .94-.97, 0.24 at .91, 0.37 at .88, 0.49 at .85 (medians). Same reading as the Sock Hop sneak (references/cloth.md
+§4: keep the grade short where the body passes the skinned shape in crouches).
+- **1.0.0.22** (built and deployed): the bag holds the Top and Skirt as it was (A: 25 cm behind and at the sides) and two
+  test items, B (`kunoichi-clothes-b`, 12 cm: free 0.51 at .91, 0.76 at .88, 1.0 from .85) and C (`kunoichi-clothes-c`,
+  4 cm: free 0.77 at .94, 1.0 from .91), exported from the workbench's weights with `tools/skin_kunoichi.py --only=clothes
+  --skirt-ease=.12,<rear>` and `tools/export_kunoichi.py --clothes-project <slug>` (not saved). The front panel's paint is
+  the same in all three; crossings at rest the same (5257, 108). Installed: pak SHA-256 6facdb31bca72423..., profile
+  36028797018963990 (1.0.0.22).
+- How to read it: B clean and A not, the grade is the cause, take B (it keeps more of the back steady in the run); only C
+  clean, the back wants free cloth at once; all three clip, the cause is the held part's shape or the body's colliders, not
+  the grade. Also watch the run and the idle from behind (the back swinging more) and the sides over the hips.
+- **In game** (1.0.0.22), the user: "Both fix the issue, but I think B has the best looking physics in the way it moves".
+  So the rear grade was the cause; 12 cm it is.
+- **1.0.0.23** (built and deployed): `tools/skin_kunoichi.py` defaults to 12 cm behind (SKIRT_EASE .12,.12), saved to the
+  workbench (backup `kunoichi-pre-rear-grade.blend`), the clothes re-exported: the proxy's paint equals test B's, every
+  other attribute within 1e-4 (tangents). Test items B and C removed (projects, bundle, bag list). Audit updated and
+  stamped. Installed: pak SHA-256 a4de17a24f084467..., profile 36028797018963991 (1.0.0.23).
+
+### Kunoichi 1.0.0.24: the fan joins the Top, Skirt and Fan; tieflings draw it without the fan (2026-12-06)
+
+- **Why:** without the fan the skirt's back channel stands 2.5-3.5 cm off the small of the back (outer face 23-25 mm
+  past the tape line at z 1.10-1.12; `projects/kunoichi/review/skirt-back-standoff.png`); the fan filled the gap. The
+  user made the fan standard ("call it Top, Skirt and Fan") and kept it off tieflings, whose tail passes through it and
+  covers the gap.
+- **Built:** the clothes item's `HUM_F.glb` holds Body, Fan (KN_Fan + KN_FanCord, `layer_suffix` "_Fan", the
+  Headband's 2048 maps as `Fan_*`), Skirt and Skirt_Proxy; `TIF_F.glb` the same without Fan, mapped to Tiefling Female
+  (cf421f4e) with "no parent", both with the skirt's cloth and the arm colliders. Leather_Primary added for the fan's
+  wood. The Underwear items are Headband A and B (the headband alone carries 2/255 of Neck_M on one hidden vertex).
+  Crossings at rest: the fan's hip cord over the brief's hip string, 152 pairs (0.9 mm), counted.
+- **Installed:** pak 50.1 MB, SHA-256 d115a78a064366d7..., equal to the build; profile Version64 36028797018963992.
+- **To see in game:** the fan on Body Type 1 humans and elves as before; a tiefling without it, the tail at the back
+  channel; the headbands still move with the head; the fan's colours under the item's dyes.
+
+### Kunoichi 1.0.0.25: the fan opened and textured; the hip cord tied in a knot (2026-12-06)
+
+- **Why:** the user saw the fan as "a textureless brown triangle" and picked option A, the fan opened about 15-20
+  degrees so the ribs show as a stepped wedge with the leaf between them, as in the source; and asked for the knot on
+  the hip cord (the reviews' open fault: a closed ring she could not put on).
+- **Built:** the fan rebuilt in `tools/create_kunoichi_accessories.py` (`fan()`): 12 sticks on one rivet, spread 18
+  degrees, guards 2.0 mm and inner sticks 1.2 mm thick, a pleated leaf (23 folds, 0.7 mm, mitred) over their upper 60%,
+  painted wood, leaf and brass (`tools/texture_kunoichi.py` FAN_REGION). The hip cord cut at her back left (-62 degrees)
+  into an overhand knot with two tails, 4.0 and 5.5 cm, each with a stopper knot; the tails drawn as a hung cord and
+  skinned from the knot's weights to the skirt's 5-25 mm below it (`tools/skin_kunoichi.py` HIP_TAIL). Fan mesh 13056
+  triangles (1.0.0.24: 7996); the sticks' rows every 30 mm (6 mm cost 5440 more for the same shape). Crossings at
+  rest counted in the export gate: `JOINTS_FAN` 2458, all by design. The headband re-exported for the shared maps,
+  same mesh and weights.
+- **Checked:** pose check in every loop, human and elf: the skirt through the tails 0 in idle, walk and run (35-576
+  pairs before the hand-over); the fan against the held skirt 47-79 pairs in 4 sprint frames (the closed fan 21-25,
+  passed in game). Garment review: `projects/kunoichi-clothes/review/audit.md`, fourth look (the tails' Z-bends fixed).
+- **Installed:** pak 47.5 MB, SHA-256 44ca610a5de82c1d..., equal to the build; profile Version64 36028797018963993.
+- **To see in game:** the opened fan's look and colours under the item's dyes; the knot and tails at her back left in
+  the run and sprint; the skirt round the fan's lower end in the sprint; tieflings still without the fan.
+
+### Kunoichi 1.0.0.26: the fan's sticks dark wood (2026-12-06)
+
+- **Why:** the user, on the 1.0.0.25 renders: "make the sticks dark wood so the leaf stands out" (the source's measured
+  wood was a red-brown close to the leaf's red).
+- **Built:** maps only: `WOOD` dark walnut (linear 0.030/0.0144/0.0080, [mine]), Leather_Primary solved 0.063/0.030/
+  0.017 in both items' material.json. Meshes as 1.0.0.25 (the clothes GLBs differ only in 3 vertices' tangents, 1e-4:
+  the exporter's run-to-run noise).
+- **Installed:** pak 47.5 MB, SHA-256 33cd55d6693c870b..., equal to the build; profile Version64 36028797018963994.
+- **To see in game:** as 1.0.0.25, with the sticks against the leaf.
+- **In game (the user, 2026-12-06):** "This all looks great. I approve of the top piece and bottom piece": the Top,
+  Skirt and Fan (opened fan, knot) and the Leggings and Sandals passed. Next: the headband, whose tails clip inside
+  the back.
+
+### Kunoichi 1.0.0.27: headband tails A/B, long against short, with colliders outside the skin (2026-12-06)
+
+- **Why:** the user, in game on 1.0.0.26: "the headband tassels clipping inside of the back", both tests, standing
+  still and walking or running; picked "Full length vs shorter".
+- **Cause:** the skinned shape the cloth tails are driven toward (AnimDriveSpringForce 50, Robe_D's default, already
+  set) crosses nothing in the idle, walk and run, human and elf. The colliders were the cause: A's three upper-back
+  spheres sat with their backs 2 mm inside the skin, and B had none.
+- **Built:** both headbands share one collider set (13 spheres): the neck capsule, the nape-bow sphere, and a chain of
+  five 45 mm spheres down each tail's line on Chest_M (x +-0.045, z 1.56 to 1.36), each 3 mm outside the skin straight
+  behind it [mine] (`tools/preview_kunoichi_tails.py` fit=1). Test A: the long tails (30.9 cm below the knot's centre,
+  mesh unchanged, new UVs). Test B: the same ribbon cut shorter, ending above the shoulder blades (20.4 cm, z 1.518,
+  `TAIL_END_B` [mine]). The accessories atlas holds both sets of tails (main 2804 texels/m). The clothes item is not
+  re-exported: the passed fan keeps its 1.0.0.26 UVs and maps.
+- **Checked:** in Blender's cloth with the new set, A rests 17-20 mm off the back at rest and standing (its run and
+  sneak tangle there, Blender's limit); B 22-24 mm off at rest, standing and walking, nothing inside the body in the
+  idle and walk loops. Garment review: both audits stamped; the fresh-eyes reviewer's one new fault (B's ends forking
+  apart, its spread crowded into its own short length) fixed before the build. Unit tests 112 pass.
+- **Installed:** pak 46.7 MB, SHA-256 f921014af065b337..., equal to the build; profile Version64 36028797018963995.
+- **To see in game:** both headbands (Test A long tails, Test B short tails) from behind, standing, walking, running
+  and sneaking: do the tails stay out of her back? Which length reads better?
+
+- **In game (the user, 2026-12-06):** "B looks better. the clipping is still there, but since it's shorter it's less
+  often and noticeable". The user then asked why long hair does not clip into the back: in the game data, long hair
+  and some clothing (`HUM_F_ARM_Headwear_Cloth_Magic_A`) hang on a short bone chain driven by a spring file, not cloth
+  (handbook, 2026-12-06, "Long hair is not cloth").
+
+### Kunoichi 1.0.0.28: the short tails in the Headband, a stiffer-tails test beside it (2026-12-06)
+
+- **Why:** the user: "yes, build the B at 200 test" (the tails' pull toward their skinned shape, AnimDriveSpringForce,
+  at 200 against 50; 200 from Larian's cloth range, 25-250 across their banks [mine]).
+- **Built:** the Headband (`kunoichi-accessories`, now named "Kunoichi Headband") has the short tails (formerly test
+  B); the long tails are no longer exported. The test (`kunoichi-accessories-b`, "Kunoichi Headband (Test: stiffer
+  tails)") is the same mesh, maps and colliders with AnimDriveSpringForce 200. Read back from the built visuals:
+  KunoichiAccessories 50, KunoichiAccessoriesB 200. Garment review: both audits stamped (the reviewer's points are the
+  open headband questions, plus the tails' widening from the pack, put to the user).
+- **Installed:** pak 46.7 MB, SHA-256 a4df4792bf38cbcc..., equal to the build; profile Version64 36028797018963996.
+- **To see in game:** the two headbands from behind, standing, walking, running and sneaking: does the stiffer one
+  clip less, and does it still move enough to look like ribbon?
+
+- **In game (the user, 2026-12-06):** "Let's go with the stiffer tails, that all looks good."
+
+### Kunoichi 1.0.0.29: the Headband final, stiffer tails and the clothes' satin (2026-12-06)
+
+- **Why:** the user's pick above, and "paint it the same silk-like texture as the lower pieces".
+- **Built:** one Headband item: the short tails at AnimDriveSpringForce 200 (read back from the built visual); the test
+  item, its project and its bag entry removed (bag text: "...and the Kunoichi Headband."). The long tails are no
+  longer built, and the accessories atlas was laid out without them (main 2804 -> 3423 texels/m). The satin and white
+  as the Top, Skirt and Fan ship them: one tone, roughness 0.80, no scan, folds or AO (`texture_kunoichi.py`
+  SATIN_FLAT); Cloth_Primary 0.2593/0.0083/0.0139 against the clothes' 0.2615/0.0084/0.0140. Mesh and weights equal
+  1.0.0.28's (0.0 mm, 0.0 weight); audit stamped. The clothes item is not re-exported (the fan keeps its maps).
+- **Installed:** pak 37.9 MB, SHA-256 0badc021c2ebb7f9..., equal to the build; profile Version64 36028797018963997.
+- **To see in game:** the headband's satin beside the top and skirt; the tails as in 1.0.0.28's stiffer test.
+
+### Kunoichi 1.0.0.30: the Headband's tied knot (2026-12-06)
+
+- **Why:** the user: "I think the tails width is fine", then "make the tied knot or alternatively, paint the appearance
+  of one if you feel that detail would not be noticed at reasonable distance". Modelled: the ball's outline was what
+  read as a bead.
+- **Built:** as the pack's back view shows it: the band gathers narrower into the knot (55% of its width over 24
+  degrees each side), a loop of the band wraps the gathered ends on a 22-degree slant (30 mm wide, flat where it
+  presses on the band), and the tails leave the knot gathered (45%) and a little apart, open 35 mm below (all [mine]).
+  Same outer size as the ball, so the tails' pin and weights are unchanged. Headband 7744 triangles (4236). A first
+  try with creases carved in the ball read as a ribbed bead; the first wrap, straight, read as "a neat sleeve" and stood
+  1 mm through the band's inner face (fixed). Fresh-eyes review of the final: no faults. Blender cloth: tails clear of
+  the body at rest, idle and walk. Pull 200, flat satin as 1.0.0.29.
+- **Installed:** pak 38.2 MB, SHA-256 d04506f25125f687..., equal to the build; profile Version64 36028797018963998.
+- **To see in game:** the knot from behind and the side, close and at play distance.
+
 ## djgLXXII's Outfit Pack on mod.io, 1.0.0.26, published hidden 2026-12-04
 
 - **Publish:** by the user from the Toolkit, kept hidden (the user: "I have kept it as a draft"). mod.io ID 6572657,

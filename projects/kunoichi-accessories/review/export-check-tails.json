@@ -29,7 +29,7 @@
     {
       "status": "ok",
       "check": "cloth paint",
-      "detail": "3770 free, 230 pinned, 2 parts all pinned somewhere"
+      "detail": "2414 free, 254 pinned, 2 parts all pinned somewhere"
     },
     {
       "status": "warn",
@@ -59,7 +59,7 @@
     {
       "status": "ok",
       "check": "texel density",
-      "detail": "4432 texels/m at 2048; target at least 1300"
+      "detail": "3488 texels/m at 2048; target at least 1300"
     },
     {
       "status": "ok",
@@ -84,7 +84,7 @@
     {
       "status": "fail",
       "check": "no self-intersecting faces",
-      "detail": "61 faces cross other faces of the garment (dark crumples and flicker in game)"
+      "detail": "33 faces cross other faces of the garment (dark crumples and flicker in game)"
     },
     {
       "status": "ok",
@@ -94,31 +94,31 @@
     {
       "status": "warn",
       "check": "faces point away from the body",
-      "detail": "774 faces within 3 cm of the skin face into it; recalculate normals unless they are a deliberate inner rim or two-sided card"
+      "detail": "230 faces within 3 cm of the skin face into it; recalculate normals unless they are a deliberate inner rim or two-sided card"
     }
   ],
   "metrics": {
-    "vertices": 4000,
-    "faces": 4032,
+    "vertices": 2668,
+    "faces": 2702,
     "bones": 82,
-    "cloth_free_vertices": 3770,
-    "cloth_pinned_vertices": 230,
-    "uv_fill_percent": 23.5,
+    "cloth_free_vertices": 2414,
+    "cloth_pinned_vertices": 254,
+    "uv_fill_percent": 8.0,
     "uv_overlap_percent": 0.0,
     "uv_folded_triangles": 0,
     "uv_triangles_wound_against_their_side": 0,
-    "texels_per_metre_at_2048": 4432,
-    "triangles": 7992,
-    "edge_length_p95_mm": 7.5,
-    "edges_over_15mm_percent": 0.1,
-    "self_intersecting_faces": 61,
+    "texels_per_metre_at_2048": 3488,
+    "triangles": 5328,
+    "edge_length_p95_mm": 7.4,
+    "edges_over_15mm_percent": 0.0,
+    "self_intersecting_faces": 33,
     "body": "HUM_F_NKD_Body_A_Mesh",
     "rest_offset_mm": {
-      "p5": 4.4,
-      "median": 39.6,
-      "p95": 113.7
+      "p5": 21.8,
+      "median": 66.2,
+      "p95": 114.7
     },
-    "inward_facing_faces_near_body": 774
+    "inward_facing_faces_near_body": 230
   },
   "poses": {},
   "summary": {

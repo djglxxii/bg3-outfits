@@ -52,7 +52,9 @@ SOLE_OUT = .008                                                   # the sole wid
 SINK, JOIN_R = .0010, .0036                                       # a strap's middle off the skin (it presses 1 mm in: at a bead's radius and more it floated in game), and the bead where straps meet [mine]
 BEAD_R, BEAD_AMP, BEAD_PITCH = .0022, .0007, .0050                # a beaded cord: mean radius, swell, and bead spacing [source: small gold beads; mine]
 STRAP_Z = .097                                                    # the ankle strap's height: the top of the instep where the leg starts [measured]
-BAND_UP, BAND_H, BAND_T = .065, .038, .002                        # the ankle band's middle above the ankle joint, its height and thickness [source: a wide band on the lower shin; mine]
+BAND_UP, BAND_H, BAND_T = .065, .038, .002
+BAND_OPEN = .016                                                  # the ankle band is open at the back by this, so it springs over the ankle; closed it could not pass the heel (the garment review, 2026-12-06) [mine]
+BUCKLE = (.010, .012, .0012)                                      # the ankle strap's buckle: along the strap, across it, the frame's bar [mine]                        # the ankle band's middle above the ankle joint, its height and thickness [source: a wide band on the lower shin; mine]
 
 
 def joint(name):
@@ -160,6 +162,28 @@ def sandal_left():
               for a in range(lat + 1) for b in range(lon)]
         bf = [(a * lon + b, (a + 1) * lon + b, (a + 1) * lon + (b + 1) % lon, a * lon + (b + 1) % lon) for a in range(lat) for b in range(lon)]
         parts.append((bv, bf, [("gold", (b + .5) / lon, a / lat) for a in range(lat + 1) for b in range(lon)]))
+    # The ankle strap closes with a buckle on the outside of the ankle, halfway between the T-strap and the side strap (the
+    # garment review, 2026-12-06: a closed strap with nothing to open it): a gold frame standing on the strap, its bars
+    # BUCKLE[2] thick, and the prong across it.
+    k_out = int(np.argmax(strap[:, 0] + strap[:, 1]))            # front and outside: x is her outside on the left foot (mirrored for the right)
+    bq = strap[k_out]
+    bt = strap[(k_out + 1) % NA] - strap[k_out - 1]
+    bt /= np.linalg.norm(bt)
+    bn = bq - centre
+    bn -= axis * (bn @ axis)
+    bn /= np.linalg.norm(bn)
+    bu = np.cross(bt, bn)
+    lift = bq + bn * (BEAD_R + BEAD_AMP + BUCKLE[2])              # standing on the strap's beads
+    hl, hw, bar = BUCKLE[0] / 2, BUCKLE[1] / 2, BUCKLE[2]
+
+    def gbox(c0, a0, a1, a2):
+        bv = [c0 + sx_ * a0 + sy_ * a1 + sz_ * a2 for sx_ in (-1, 1) for sy_ in (-1, 1) for sz_ in (-1, 1)]
+        bf = [(0, 1, 3, 2), (4, 6, 7, 5), (0, 4, 5, 1), (2, 3, 7, 6), (0, 2, 6, 4), (1, 5, 7, 3)]
+        return (bv, bf, [("gold", .5 + .5 * sx_, .5 + .5 * sy_) for sx_ in (-1, 1) for sy_ in (-1, 1) for sz_ in (-1, 1)])
+    for sgn in (-1, 1):
+        parts.append(gbox(lift + bt * sgn * (hl - bar / 2), bt * bar / 2, bu * hw, bn * bar / 2))                 # the frame's two bars across the strap
+        parts.append(gbox(lift + bu * sgn * (hw - bar / 2), bt * (hl - bar), bu * bar / 2, bn * bar / 2))       # and its two along it
+    parts.append(gbox(lift + bn * bar * .6, bt * (hl - bar / 2), bu * bar * .35, bn * bar * .35))              # the prong
     # the ankle band: one rigid outline for its whole height
     c = ankle - axis * BAND_UP
     secs = []
@@ -171,13 +195,19 @@ def sandal_left():
             r_[i] = np.linalg.norm(np.array(h) - (c + axis * t_)) if h else 0
         secs.append(hull_radii(r_))
     rb = hull_radii(np.max(secs, axis=0))
-    cols_, hs = list(range(0, NA, 2)), np.linspace(-BAND_H / 2, BAND_H / 2, 5)
+    back = math.pi / 2                                            # e2 runs to the back of the leg (e1 x, e2 -y) [the axis points down]
+    half_open = BAND_OPEN / 2 / rb.mean()
+    cols_ = [i for i in range(0, NA, 2) if abs((ANG[i] - back + math.pi) % (2 * math.pi) - math.pi) > half_open]
+    k0 = next(j for j in range(len(cols_)) if (cols_[j] - cols_[j - 1]) % NA > 2)
+    cols_ = cols_[k0:] + cols_[:k0]                               # from one side of the opening round to the other
+    hs = np.linspace(-BAND_H / 2, BAND_H / 2, 5)
     V = [c + axis * h + (math.cos(ANG[i]) * e1 + math.sin(ANG[i]) * e2) * (rb[i] + off) for off in (BAND_T + .0005, .0005) for h in hs for i in cols_]
     n, m = len(cols_), len(hs)
     b = n * m
-    F = [(j * n + i, j * n + (i + 1) % n, (j + 1) * n + (i + 1) % n, (j + 1) * n + i) for j in range(m - 1) for i in range(n)]
-    F += [(b + j * n + i, b + (j + 1) * n + i, b + (j + 1) * n + (i + 1) % n, b + j * n + (i + 1) % n) for j in range(m - 1) for i in range(n)]
-    F += [(e * n + i, b + e * n + i, b + e * n + (i + 1) % n, e * n + (i + 1) % n) for e in (0, m - 1) for i in range(n)]
+    F = [(j * n + i, j * n + i + 1, (j + 1) * n + i + 1, (j + 1) * n + i) for j in range(m - 1) for i in range(n - 1)]
+    F += [(b + j * n + i, b + (j + 1) * n + i, b + (j + 1) * n + i + 1, b + j * n + i + 1) for j in range(m - 1) for i in range(n - 1)]
+    F += [(e * n + i, b + e * n + i, b + e * n + i + 1, e * n + i + 1) for e in (0, m - 1) for i in range(n - 1)]
+    F += [(j * n + i, (j + 1) * n + i, b + (j + 1) * n + i, b + j * n + i) for j in range(m - 1) for i in (0, n - 1)]     # its ends at the opening, closed
     band = (V, F, [("sband", i / NA, j / (m - 1)) for off in (0, 1) for j in range(m) for i in cols_])
     print(f"OUT sandal: sole {1000 * np.ptp(ring[:, 0]):.0f} x {1000 * np.ptp(ring[:, 1]):.0f} mm (the foot {1000 * np.ptp(foot[:, 0]):.0f} x {1000 * np.ptp(foot[:, 1]):.0f}); the post at {WEB}, web height {1000 * web_z:.0f} mm; "
           f"ankle strap at z {STRAP_Z}, {2000 * rr.mean():.0f} mm across; ankle band z {(c - axis * BAND_H / 2)[2]:.3f}..{(c + axis * BAND_H / 2)[2]:.3f}, {2000 * rb.mean():.0f} mm across")

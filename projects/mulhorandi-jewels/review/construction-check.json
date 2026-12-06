@@ -1,0 +1,109 @@
+{
+  "garment": "construction: MP_Collar, MP_ArmRings_L, MP_ArmRings_R, MP_Cuff_L, MP_Cuff_R",
+  "checks": [
+    {
+      "status": "ok",
+      "check": "MP_Collar: thickness",
+      "detail": "96% of the piece has a back layer, median 2.6 mm apart"
+    },
+    {
+      "status": "ok",
+      "check": "MP_Collar: edges closed",
+      "detail": "no raw edges"
+    },
+    {
+      "status": "ok",
+      "check": "MP_ArmRings_L: thickness",
+      "detail": "98% of the piece has a back layer, median 3.2 mm apart"
+    },
+    {
+      "status": "ok",
+      "check": "MP_ArmRings_L: edges closed",
+      "detail": "no raw edges"
+    },
+    {
+      "status": "ok",
+      "check": "MP_ArmRings_R: thickness",
+      "detail": "100% of the piece has a back layer, median 3.2 mm apart"
+    },
+    {
+      "status": "ok",
+      "check": "MP_ArmRings_R: edges closed",
+      "detail": "no raw edges"
+    },
+    {
+      "status": "ok",
+      "check": "MP_Cuff_L: thickness",
+      "detail": "94% of the piece has a back layer, median 1.4 mm apart"
+    },
+    {
+      "status": "ok",
+      "check": "MP_Cuff_L: edges closed",
+      "detail": "no raw edges"
+    },
+    {
+      "status": "ok",
+      "check": "MP_Cuff_R: thickness",
+      "detail": "94% of the piece has a back layer, median 1.4 mm apart"
+    },
+    {
+      "status": "ok",
+      "check": "MP_Cuff_R: edges closed",
+      "detail": "no raw edges"
+    }
+  ],
+  "metrics": {},
+  "poses": {},
+  "pieces": {
+    "MP_Collar": {
+      "vertices": 6792,
+      "triangles": 13576,
+      "back_layer_percent": 95.6,
+      "thickness_mm_median": 2.56,
+      "open_edge_loops": 0,
+      "open_edge_mm": 0,
+      "edges_meeting_mm": {}
+    },
+    "MP_ArmRings_L": {
+      "vertices": 4608,
+      "triangles": 9216,
+      "back_layer_percent": 98.5,
+      "thickness_mm_median": 3.18,
+      "open_edge_loops": 0,
+      "open_edge_mm": 0,
+      "edges_meeting_mm": {}
+    },
+    "MP_ArmRings_R": {
+      "vertices": 4608,
+      "triangles": 9216,
+      "back_layer_percent": 100.0,
+      "thickness_mm_median": 3.18,
+      "open_edge_loops": 0,
+      "open_edge_mm": 0,
+      "edges_meeting_mm": {}
+    },
+    "MP_Cuff_L": {
+      "vertices": 630,
+      "triangles": 1256,
+      "back_layer_percent": 94.5,
+      "thickness_mm_median": 1.39,
+      "open_edge_loops": 0,
+      "open_edge_mm": 0,
+      "edges_meeting_mm": {}
+    },
+    "MP_Cuff_R": {
+      "vertices": 630,
+      "triangles": 1256,
+      "back_layer_percent": 94.5,
+      "thickness_mm_median": 1.39,
+      "open_edge_loops": 0,
+      "open_edge_mm": 0,
+      "edges_meeting_mm": {}
+    }
+  },
+  "summary": {
+    "fail": 0,
+    "warn": 0,
+    "ok": 10
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "garment": "construction: KN_Fan, KN_FanCord",
+  "checks": [
+    {
+      "status": "ok",
+      "check": "KN_Fan: thickness",
+      "detail": "99% of the piece has a back layer, median 1.1 mm apart"
+    },
+    {
+      "status": "ok",
+      "check": "KN_Fan: edges closed",
+      "detail": "no raw edges"
+    },
+    {
+      "status": "ok",
+      "check": "KN_FanCord: thickness",
+      "detail": "95% of the piece has a back layer, median 4.5 mm apart"
+    },
+    {
+      "status": "ok",
+      "check": "KN_FanCord: edges closed",
+      "detail": "no raw edges"
+    },
+    {
+      "status": "warn",
+      "check": "KN_FanCord: cord ends",
+      "detail": "3 end(s) reach nothing within 4 mm: each needs a knot, an eyelet, a bow, a tassel or an aglet as its own part, or to run into the piece it ties (a finished end modelled in one piece with the cord also lands here; name it in the review). At x +66 y -123 z 1073 mm; x +67 y -130 z 1091 mm; x +77 y -124 z 1058 mm"
+    }
+  ],
+  "metrics": {},
+  "poses": {},
+  "pieces": {
+    "KN_Fan": {
+      "vertices": 3153,
+      "triangles": 6280,
+      "back_layer_percent": 99.0,
+      "thickness_mm_median": 1.1,
+      "open_edge_loops": 0,
+      "open_edge_mm": 0,
+      "edges_meeting_mm": {}
+    },
+    "KN_FanCord": {
+      "vertices": 3400,
+      "triangles": 6776,
+      "back_layer_percent": 94.8,
+      "thickness_mm_median": 4.52,
+      "open_edge_loops": 0,
+      "open_edge_mm": 0,
+      "edges_meeting_mm": {},
+      "cord_ends_free": 3
+    }
+  },
+  "summary": {
+    "fail": 0,
+    "warn": 1,
+    "ok": 4
+  }
+}

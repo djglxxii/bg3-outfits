@@ -154,17 +154,24 @@ def collar(name):
             T.append(("collar", c / cols, f))
     n = len(ROWS)
     F = [(c * n + k, ((c + 1) % cols) * n + k, ((c + 1) % cols) * n + k + 1, c * n + k + 1) for c in range(cols) for k in range(n - 1)]
-    top = len(V)
-    for edge_row in (0, n - 1):                                   # the plate's edge, down to its underside
-        for c in range(cols):
-            rho, z, n_r, n_z = base[c, edge_row]
+    # The plate's underside, OFF off the taut surface all over, and its edges closed down to it: the collar's pieces are set
+    # on a backing, so it has an inside face and a thickness (PLATE and the relief), not one sheet with walls (the garment
+    # review, 2026-12-06: 9% of it had a back layer, its inner and outer edges open).
+    under = len(V)
+    UROWS = [0, 5, 10, 15, n - 1]                                 # the underside is smooth: five rows across, not the relief's (a straight part needs only the rows its shape needs)
+    nu_ = len(UROWS)
+    for c in range(cols):
+        for k in UROWS:
+            f = ROWS[k]
+            rho, z, n_r, n_z = base[c, k]
             ln = math.hypot(n_r, n_z)
             rho, z = rho + n_r / ln * OFF, z + n_z / ln * OFF
             V.append((rho * math.sin(PSI[c]), YN + rho * math.cos(PSI[c]), z))
-            reg_v.append(1)
-            T.append(("collar", c / cols, float(edge_row > 0)))
-    F += [(c * n, top + c, top + (c + 1) % cols, ((c + 1) % cols) * n) for c in range(cols)]
-    F += [(c * n + n - 1, ((c + 1) % cols) * n + n - 1, top + cols + (c + 1) % cols, top + cols + c) for c in range(cols)]
+            reg_v.append(0)
+            T.append(("collar", c / cols, f))
+    F += [(under + c * nu_ + k, under + c * nu_ + k + 1, under + ((c + 1) % cols) * nu_ + k + 1, under + ((c + 1) % cols) * nu_ + k) for c in range(cols) for k in range(nu_ - 1)]
+    for edge_row, ue in ((0, 0), (n - 1, nu_ - 1)):               # the plate's edge, down to its underside
+        F += [(c * n + edge_row, under + c * nu_ + ue, under + ((c + 1) % cols) * nu_ + ue, ((c + 1) % cols) * n + edge_row) for c in range(cols)]
     V = np.array(V)
     # the clasp at the nape and the counterweight under it
     nape = int(np.argmin(np.abs(np.abs(PSI) - math.pi)))
@@ -194,6 +201,8 @@ def collar(name):
         for sx, dy in ((-1, 0), (1, 0), (1, -.003), (-1, -.003)):
             pv.append(np.array((sx * half, y + dy, z)))
     pf = [(b0 + i * 4 + k, b0 + (i + 1) * 4 + k, b0 + (i + 1) * 4 + (k + 1) % 4, b0 + i * 4 + (k + 1) % 4) for i in range(len(zs) - 1) for k in range(4)]
+    last = b0 + (len(zs) - 1) * 4
+    pf += [(b0 + 3, b0 + 2, b0 + 1, b0), (last, last + 1, last + 2, last + 3)]     # both ends closed: under the clasp and at the tile's foot
     parts.append((pv, pf, 7, [("drop" if cv[2] - zs[i // 4] >= .060 else "gold", float(i % 4 in (1, 2)), (i // 4) / (len(zs) - 1)) for i in range(len(pv))]))
     regions = []
     for c in range(cols):
@@ -203,7 +212,7 @@ def collar(name):
             if (r == 3 and tile % 3 == 1) or (r == 4 and tile % 3 == 2):
                 r = 5                                             # a carnelian among the turquoise [mine: every third, staggered between the rows]
             regions.append(r)
-    regions += [1] * (2 * cols)
+    regions += [0] * (cols * (len(UROWS) - 1)) + [1] * (2 * cols)     # the underside, then the edges
     allV, allF = [tuple(v) for v in V], list(F)
     for pv, pf, region, pt_ in parts:
         T += pt_
@@ -242,11 +251,13 @@ def collar(name):
 
 COLLAR = collar("MP_Collar")
 # --- arm rings and wrist cuffs -----------------------------------------------------------------------------------------
+RING_ROOM = .0005                                                 # a wire ring's inside off the arm's taut outline. In the elves' idle the left rings measure 4.3 mm under the skin, but it is the chest's: her own arm goes 24 mm into her side there and hides them with it (the garment review, 2026-12-06); more room made it 7.3 [measured]
 WIRE = .0018                                                      # an arm ring's wire radius [source: thin round wires; mine]
 RING_AT, RING_STEPS = .50, (0, .009, .017, .027)                  # the first ring's place along the upper arm (share from shoulder to elbow), and the others below it [source: four, a little apart; mine]
 RING_TILT = {"L": ((2, -3), (-3, 1), (1, 3), (-2, -2)), "R": ((-2, 2), (3, -1), (-1, -3), (2, 3))}   # degrees off square, each ring its own: "not quite level" [mine]
 CUFF_GAP = .0035                                                  # a cuff's inside off the wrist's taut outline: at 0.5 mm it cut into the wrist in game (1.0.0.1, the user: "perhaps not make them so tight") [mine]
-CUFF_H, CUFF_THICK, CUFF_UP = .030, .0015, .018                   # a cuff's height and thickness, and its lower edge above the wrist joint [source: about 3 cm; mine]
+CUFF_H, CUFF_THICK, CUFF_UP = .030, .0015, .018
+CUFF_OPEN = .022                                                  # the gap a cuff is opened by, on the inside of the wrist: an open (C) cuff springs over the wrist; closed, it could not pass the hand (the garment review, 2026-12-06) [mine]                   # a cuff's height and thickness, and its lower edge above the wrist joint [source: about 3 cm; mine]
 
 
 def joint(name):
@@ -292,7 +303,7 @@ def arm_rings(name, side):
         base = len(V)
         for i, t in enumerate(ANG):
             rad = math.cos(t) * e1 + math.sin(t) * e2
-            q = c + rad * (r[i] + WIRE + .0005)
+            q = c + rad * (r[i] + WIRE + RING_ROOM)
             for k in range(sides):
                 f = 2 * math.pi * k / sides
                 V.append(q + WIRE * (math.cos(f) * rad + math.sin(f) * ax))
@@ -314,7 +325,11 @@ def cuff(name, side):
     secs = [limb_section(c + axis * t, axis) for t in (-CUFF_H / 2, 0, CUFF_H / 2)]
     r = hull_radii(np.max([s_[0] for s_ in secs], axis=0))        # a rigid band: one outline for its whole height, the widest
     _, e1, e2, ax = secs[1]
-    cols_ = list(range(0, NA, 2))
+    palm = math.pi if side == "L" else 0.0                        # e1 runs to the back of the hand in the reference pose (the thumb forward, the palm down and in) [measured from the finger bones]
+    half_open = CUFF_OPEN / 2 / (r.mean() + CUFF_GAP)
+    cols_ = [i for i in range(0, NA, 2) if abs((ANG[i] - palm + math.pi) % (2 * math.pi) - math.pi) > half_open]
+    k0 = next(j for j in range(len(cols_)) if (cols_[j] - cols_[j - 1]) % NA > 2)
+    cols_ = cols_[k0:] + cols_[:k0]                               # from one side of the gap round to the other
     hs = np.linspace(-CUFF_H / 2, CUFF_H / 2, 5)
     V, T = [], []
     for off in (CUFF_THICK + CUFF_GAP, CUFF_GAP):
@@ -324,15 +339,16 @@ def cuff(name, side):
                 V.append(c + ax * h + rad * (r[i] + off))
                 T.append(("cuff", i / NA, (h + CUFF_H / 2) / CUFF_H))
     n, m = len(cols_), len(hs)
-    F = [(j * n + i, j * n + (i + 1) % n, (j + 1) * n + (i + 1) % n, (j + 1) * n + i) for j in range(m - 1) for i in range(n)]
+    F = [(j * n + i, j * n + i + 1, (j + 1) * n + i + 1, (j + 1) * n + i) for j in range(m - 1) for i in range(n - 1)]
     b = n * m
-    F += [(b + j * n + i, b + (j + 1) * n + i, b + (j + 1) * n + (i + 1) % n, b + j * n + (i + 1) % n) for j in range(m - 1) for i in range(n)]
-    F += [(e * n + i, b + e * n + i, b + e * n + (i + 1) % n, e * n + (i + 1) % n) for e in (0, m - 1) for i in range(n)]
+    F += [(b + j * n + i, b + (j + 1) * n + i, b + (j + 1) * n + i + 1, b + j * n + i + 1) for j in range(m - 1) for i in range(n - 1)]
+    F += [(e * n + i, b + e * n + i, b + e * n + i + 1, e * n + i + 1) for e in (0, m - 1) for i in range(n - 1)]
+    F += [(j * n + i, (j + 1) * n + i, b + (j + 1) * n + i, b + j * n + i) for j in range(m - 1) for i in (0, n - 1)]     # the ends at the gap, closed
     o = mesh(name, V, F)
     set_uv(o, T)
     used = rigid_weights(o, c, .04, skip="Wrist")               # with a quarter of the hand's bone it cut 4-5 mm into the wrist whenever the wrist bent
     deep = np.array([to_skin(q) for q in co(o)])
-    print(f"OUT {name}: {len(V)} v, {1000 * CUFF_H:.0f} mm tall, lower edge {1000 * CUFF_UP:.0f} mm above the wrist joint, {2000 * r.mean():.0f} mm across; to skin {1000 * deep.min():.1f} mm at the nearest, under 0: {int((deep < 0).sum())}; weights {used}")
+    print(f"OUT {name}: {len(V)} v, open {1000 * CUFF_OPEN:.0f} mm on the palm side, {1000 * CUFF_H:.0f} mm tall, lower edge {1000 * CUFF_UP:.0f} mm above the wrist joint, {2000 * r.mean():.0f} mm across; to skin {1000 * deep.min():.1f} mm at the nearest, under 0: {int((deep < 0).sum())}; weights {used}")
     return o
 
 
@@ -394,7 +410,7 @@ if RENDER:
     scene.render.resolution_x, scene.render.resolution_y = 620, 520
     for o in scene.objects:
         o.hide_render = o not in shown
-    for v, d in dict(front=(0, 1, .15), q=(.7, .7, .3), left=(1, 0, .1), back=(0, -1, .15), above=(0, .25, 1), close=(.25, 1, .35)).items():
+    for v, d in dict(front=(0, 1, .15), q=(.7, .7, .3), left=(1, 0, .1), back=(0, -1, .15), above=(0, .25, 1), close=(.25, 1, .35), below=(.2, 1, -.7)).items():
         cam.data.ortho_scale = .30 if v == "close" else .56
         d = Vector(d).normalized()
         cam.location = Vector((0, .02, 1.47)) + d * 4
@@ -405,7 +421,8 @@ if RENDER:
     for v, (d, target, scale) in dict(front=((0, 1, 0), (0, 0, 1.22), 1.55), back=((0, -1, 0), (0, 0, 1.22), 1.55),
                                       ring=((.3, 1, .4), tuple(joint("Shoulder_L") * .5 + joint("Elbow_L") * .5), .30),
                                       ring_back=((.3, -1, .4), tuple(joint("Shoulder_L") * .5 + joint("Elbow_L") * .5), .30),
-                                      cuff=((.3, 1, .5), tuple(joint("Wrist_L")), .26), cuff_r=((-.3, -1, .5), tuple(joint("Wrist_R")), .26)).items():
+                                      cuff=((.3, 1, .5), tuple(joint("Wrist_L")), .26), cuff_r=((-.3, -1, .5), tuple(joint("Wrist_R")), .26),
+                                      cuff_palm=((-.55, .15, -.82), tuple(joint("Wrist_L")), .20)).items():
         cam.data.ortho_scale = scale
         d = Vector(d).normalized()
         cam.location = Vector(target) + d * 4

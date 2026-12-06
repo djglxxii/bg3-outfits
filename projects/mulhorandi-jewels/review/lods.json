@@ -18,13 +18,13 @@
   "unseen_border_mm": 8
  },
  "close_up": {
-  "HUM_F_ARM_MulhorandiJewels_Body": 32836
+  "HUM_F_ARM_MulhorandiJewels_Body": 34520
  },
  "seen": {
-  "HUM_F_ARM_MulhorandiJewels_Body": 31900
+  "HUM_F_ARM_MulhorandiJewels_Body": 33492
  },
  "kept": {
-  "HUM_F_ARM_MulhorandiJewels_Body": 32836
+  "HUM_F_ARM_MulhorandiJewels_Body": 34520
  },
  "levels": [
   {
@@ -32,8 +32,8 @@
    "tolerance_mm": 0.75,
    "meshes": {
     "HUM_F_ARM_MulhorandiJewels_Body": {
-     "triangles": 10982,
-     "vertices": 9203,
+     "triangles": 12336,
+     "vertices": 10044,
      "surface_mm": [
       0.02,
       0.31,
@@ -41,17 +41,17 @@
      ],
      "texture_mm": [
       0.08,
-      0.59,
-      1.07
+      0.6,
+      1.08
      ],
      "posed_mm": {
       "walk-a": [
-       0.32,
-       0.79
+       0.31,
+       0.76
       ],
       "walk-b": [
-       0.32,
-       0.79
+       0.31,
+       0.75
       ],
       "sprint-a": [
        0.32,
@@ -66,20 +66,20 @@
      "bones": 15
     }
    },
-   "triangles": 10982,
+   "triangles": 12336,
    "come_through": {
-    "rest": 0,
-    "walk-a": 0,
+    "rest": 2,
+    "walk-a": 1,
     "walk-b": 0,
-    "sprint-a": 0,
-    "sprint-b": 0
+    "sprint-a": 4,
+    "sprint-b": 5
    },
    "skin_crossings": {
-    "rest": 2,
-    "walk-a": 13,
-    "walk-b": 10,
-    "sprint-a": 19,
-    "sprint-b": 14
+    "rest": 4,
+    "walk-a": 16,
+    "walk-b": 13,
+    "sprint-a": 22,
+    "sprint-b": 17
    },
    "skin_crossings_close_up_mesh": {
     "rest": 2,
@@ -94,47 +94,47 @@
    "tolerance_mm": 1.75,
    "meshes": {
     "HUM_F_ARM_MulhorandiJewels_Body": {
-     "triangles": 6622,
-     "vertices": 6917,
+     "triangles": 9278,
+     "vertices": 8415,
      "surface_mm": [
-      0.18,
-      1.01,
-      1.44
+      0.11,
+      1.0,
+      1.13
      ],
      "texture_mm": [
-      0.2,
-      1.37,
-      2.25
+      0.15,
+      1.34,
+      2.21
      ],
      "posed_mm": {
       "walk-a": [
-       1.01,
-       1.43
+       1.0,
+       1.13
       ],
       "walk-b": [
-       1.01,
-       1.43
+       1.0,
+       1.14
       ],
       "sprint-a": [
-       1.01,
-       1.42
+       1.0,
+       1.13
       ],
       "sprint-b": [
-       1.01,
-       1.43
+       1.0,
+       1.13
       ]
      },
      "pixels_99": 0.34,
      "bones": 15
     }
    },
-   "triangles": 6622,
+   "triangles": 9278,
    "come_through": {
-    "rest": 0,
-    "walk-a": 0,
-    "walk-b": 0,
-    "sprint-a": 0,
-    "sprint-b": 0
+    "rest": 4,
+    "walk-a": 4,
+    "walk-b": 2,
+    "sprint-a": 5,
+    "sprint-b": 5
    },
    "skin_crossings": {
     "rest": 10,
@@ -156,54 +156,54 @@
    "tolerance_mm": 3,
    "meshes": {
     "HUM_F_ARM_MulhorandiJewels_Body": {
-     "triangles": 5280,
-     "vertices": 6222,
+     "triangles": 7414,
+     "vertices": 7458,
      "surface_mm": [
-      0.28,
-      1.66,
-      2.34
+      0.19,
+      1.01,
+      1.41
      ],
      "texture_mm": [
-      0.28,
-      1.55,
-      2.4
+      0.21,
+      1.49,
+      2.32
      ],
      "posed_mm": {
       "walk-a": [
-       1.68,
-       2.47
+       1.01,
+       1.38
       ],
       "walk-b": [
-       1.67,
-       2.51
+       1.01,
+       1.37
       ],
       "sprint-a": [
-       1.69,
-       2.43
+       1.01,
+       1.43
       ],
       "sprint-b": [
-       1.7,
-       2.4
+       1.01,
+       1.41
       ]
      },
-     "pixels_99": 0.27,
+     "pixels_99": 0.16,
      "bones": 15
     }
    },
-   "triangles": 5280,
+   "triangles": 7414,
    "come_through": {
-    "rest": 0,
-    "walk-a": 0,
-    "walk-b": 0,
-    "sprint-a": 0,
-    "sprint-b": 0
+    "rest": 3,
+    "walk-a": 4,
+    "walk-b": 2,
+    "sprint-a": 5,
+    "sprint-b": 5
    },
    "skin_crossings": {
     "rest": 35,
-    "walk-a": 39,
-    "walk-b": 36,
-    "sprint-a": 48,
-    "sprint-b": 46
+    "walk-a": 40,
+    "walk-b": 37,
+    "sprint-a": 49,
+    "sprint-b": 47
    },
    "skin_crossings_close_up_mesh": {
     "rest": 2,
@@ -222,10 +222,10 @@
   "sprint-b": 0
  },
  "patch_spots": {
-  "rest": 11512,
-  "walk-a": 11508,
-  "walk-b": 11507,
-  "sprint-a": 11507,
-  "sprint-b": 11508
+  "rest": 18315,
+  "walk-a": 18293,
+  "walk-b": 18293,
+  "sprint-a": 18305,
+  "sprint-b": 18308
  }
 }

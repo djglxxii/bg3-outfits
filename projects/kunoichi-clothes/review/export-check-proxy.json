@@ -29,12 +29,12 @@
     {
       "status": "warn",
       "check": "cloth paint grade",
-      "detail": "2159 vertices painted between 0 and 1 on a proxy, as vanilla's skirt proxies are (what the grade does in the engine isn't known; docs/windows-workflow.md)"
+      "detail": "1282 vertices painted between 0 and 1 on a proxy, as vanilla's skirt proxies are (what the grade does in the engine isn't known; docs/windows-workflow.md)"
     },
     {
       "status": "ok",
       "check": "cloth paint",
-      "detail": "1185 free, 2463 pinned, 2 parts all pinned somewhere"
+      "detail": "1729 free, 1919 pinned, 2 parts all pinned somewhere"
     },
     {
       "status": "warn",
@@ -111,8 +111,8 @@
     "vertices": 3648,
     "faces": 7045,
     "bones": 82,
-    "cloth_free_vertices": 1185,
-    "cloth_pinned_vertices": 2463,
+    "cloth_free_vertices": 1729,
+    "cloth_pinned_vertices": 1919,
     "uv_fill_percent": 55.9,
     "uv_overlap_percent": 0.0,
     "uv_folded_triangles": 0,

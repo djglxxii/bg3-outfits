@@ -17,7 +17,7 @@ from unittest.mock import patch
 
 from bg3outfits.cloth import settings as cloth_settings, add_cloth, closest_vertices, particles, slots
 from bg3outfits.assets import (meshes, texture_source, content_dir, alpha_coverage, vertex_color_mask, asset_uuid,
-                               visual_meshes, check_bound, add_objects, glass_objects, skin_objects, skin_twin, skin_twins, cloth_colliders, check_collider, add_cloth_collider,
+                               visual_meshes, check_bound, add_objects, glass_objects, skin_objects, skin_twin, skin_twins, layer_objects, cloth_colliders, check_collider, add_cloth_collider,
                                build_assets)
 from bg3outfits.build import required_paths, verify_pak, source_hash
 from bg3outfits.deploy import enable_profile, disable_profile, renamed_paks
@@ -1735,6 +1735,31 @@ class OutfitTests(unittest.TestCase):
         entries, parents = race_entries(inherited, {"HUM_F": mine, "TIF_F": twin})
         self.assertEqual(entries, [(RACES["HUM_F"], (mine,)), (tiefling_f, (twin,))])
         self.assertEqual(parents, [(tiefling_f, ZERO)])
+
+    def test_a_skin_twin_may_have_its_own_mesh(self):
+        # TIF_F.glb beside HUM_F.glb: Tiefling Female draws it in place of the human fit (the Kunoichi top without the
+        # fan her tail would pass through, 2026-12-06). Alone it is refused, and it may leave the item's layer out.
+        project = create_project(self.root / "coat", self.manifest)
+        folder = project / "art/mesh"
+        (folder / "TIF_F.glb").write_bytes(b"glb")
+        with self.assertRaisesRegex(ValueError, "TIF_F needs HUM_F's mesh"):
+            meshes(project, load_manifest(project))
+        (folder / "HUM_F.glb").write_bytes(b"glb")
+        (folder / "HUM_M.glb").write_bytes(b"glb")
+        self.assertEqual(set(meshes(project, load_manifest(project))), {"HUM_F", "HUM_M", "TIF_F"})
+        (folder / "ELF_F.glb").write_bytes(b"glb")
+        with self.assertRaisesRegex(ValueError, "supported body prefixes: ELF_F.glb"):
+            meshes(project, load_manifest(project))
+        (folder / "ELF_F.glb").unlink()
+        self.assertEqual(skin_twins(project, {"HUM_F": None, "TIF_F": None}), {})
+        rows = (("Top", 0, 0), ("Top_Fan", 0, 0))
+        self.assertEqual(len(layer_objects(visual_meshes(self.lod_set(*rows), "G", "HUM_F"), "_Fan", "HUM_F")), 1)
+        bare = visual_meshes(self.lod_set(("Top", 0, 0)), "G", "TIF_F")
+        self.assertEqual(layer_objects(bare, "_Fan", "TIF_F"), set())
+        with self.assertRaisesRegex(ValueError, "no mesh name ends in it"):
+            layer_objects(visual_meshes(self.lod_set(("Top", 0, 0)), "G", "HUM_F"), "_Fan", "HUM_F")
+        (project / "art/cloth_collider.json").write_text(json.dumps({"bodies": {"TIF_F": {"spheres": self.ARM}}}))
+        self.assertEqual(set(cloth_colliders(project)), {"TIF_F"})
 
     ARM = [{"name": "Shoulder_L", "bone": "Shoulder_L", "position": [0.0, 0.004, -0.002], "radius": 0.054},
            {"name": "Elbow_L", "bone": "Elbow_L", "position": [0.001, 0.0, 0.003], "radius": 0.0396,

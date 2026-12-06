@@ -34,7 +34,7 @@ Cloth_Secondary white (bands, piping, cords, belt, bow, tassels, brief, thong an
 soles and the fan's wood, Metal_Primary the eyelets and the fan's rivet.
 Targets: linear medians of the source's masked parts [measured, 2026-12-04]: red (top 0.168/0.0056/0.0091, skirt
 0.110/0.0033/0.0056, leggings the skirt's), one red for every item so they match under every dye; white (collar band
-0.617/0.571/0.578, piping 0.552/0.479/0.485, sole 0.578/0.491/0.479); the fan's wood 0.067/0.0097/0.0065.
+0.617/0.571/0.578, piping 0.552/0.479/0.485, sole 0.578/0.491/0.479); the fan's wood dark walnut (WOOD, [mine]).
 BM values reach the game as linear (references/texturing.md section 3). Every number without a source is [mine].
 """
 import json
@@ -73,7 +73,9 @@ MASKS = dict(clothes=["Underwear_Bra", "Nipple Covers", "Underwear_Panties", "Un
                       "ModestyLeaf"],                                    # the plan: the underwear the top and thong cover
              footwear=["feet", "shins", "knees"],                        # the leggings hide the legs; toes and heels are a skin piece
              accessories=[])[ITEM]
-RED, WHITE, WOOD = (0.14, 0.0045, 0.0075), (0.60, 0.56, 0.56), (0.067, 0.0097, 0.0065)
+RED, WHITE, WOOD = (0.14, 0.0045, 0.0075), (0.60, 0.56, 0.56), (0.030, 0.0144, 0.0080)
+# WOOD: dark walnut, sRGB about 48/32/22 [mine], since 1.0.0.26 (the user, 2026-12-06: "make the sticks dark wood so the
+# leaf stands out"). The source's measured 0.067/0.0097/0.0065 was a red-brown that read as the leaf's red.
 BRASS = (0.55, 0.42, 0.20)                                               # the eyelets and the rivet [mine]
 SCANS = dict(satin=("polyhaven_crepe_satin/crepe_satin", 263.2 * 2, 2.5),     # stem, tile mm as drawn, tilt degrees
              stretch=("polyhaven_bi_stretch/bi_stretch", 264.6, 3.0))
@@ -92,6 +94,12 @@ SETS = dict(clothes={"satin", "white"}, footwear={"stretch", "sole", "footbed", 
 PIECE_MAT = {"KN_Skirt": "satin", "KN_Top": "satin", "KN_TopCords": "satin", "KN_Headband": "satin",
              "KN_HeadbandTails": "satin", "KN_Legging": "stretch", "KN_Fan": "wood"}       # the rest is white
 FLAT = "flat" in OPT
+# The headband's satin as the Top, Skirt and Fan's (the user, 2026-12-06: "paint it the same silk-like texture as the lower
+# pieces"): those ship with --flat (one tone, roughness 0.80, no scan, no drawn folds, no AO), the top with its painted
+# wrinkles over that. On the accessories the satin and white take that treatment by default; the fan's wood, leaf and
+# rivet (painted here, shipped in the clothes item's Fan_* maps) keep theirs. --satin-scan brings back the crepe scan.
+SATIN_FLAT = FLAT or (ITEM == "accessories" and "satin-scan" not in OPT)
+FLAT_MATS = {"satin", "white"}
 REGION_MAT = {("KN_Sandals", 3): "sole", ("KN_Sandals", 4): "footbed", ("KN_Sandals", 6): "metal",   # the ankle strap's buckle (2026-12-05)
               ("KN_TopBow", 6): "metal",   # the nape bow's tips
               ("KN_Top", 7): "white",           # the collar facing by face; redrawn per texel below ("the collar facing")
@@ -264,31 +272,16 @@ if "KN_Top" in names and "KN_MDUV" in bpy.data.objects["KN_Top"].data.attributes
     drawn["facing"] = dict(texels=int(white.sum()), of=len(ts), by_face_tag=int((region[ts] == 7).sum()))
 
 # ---------------------------------------------------------------------------------------------------- the fan
-# A closed folding fan (tools/create_kunoichi_accessories.py): a solid of stadium section, its faces toward and away from
-# the back the outer guards, its edges the stacked leaves with a rib between each pair (about 12 ribs: objects.md #14).
-FAN_RIBS, RIVET_R, RIVET_Z = 12, 3.2, 0.016 + 0.0                 # rivet mm across; its centre the pivot's round end's centre
+# An opened folding fan since 2026-12-06 (tools/create_kunoichi_accessories.py): its parts are real, so each is drawn by
+# its region: the sticks and guards lacquered wood (7), the pleated leaf red (13), the rivet brass (14). The leaf's folds
+# and the sticks' steps are geometry: the ambient occlusion shades them. (Closed, 2026-12-03 to 12-06, its ribs, leaves
+# and rivet were painted on one solid, which in game read as "a textureless brown triangle".)
+FAN_REGION = {7: "wood", 13: "leaf", 14: "metal"}
 if "KN_Fan" in names:
-    fo = bpy.data.objects["KN_Fan"]
-    FV = np.array([tuple(fo.matrix_world @ v.co) for v in fo.data.vertices])
-    fz0, fz1 = FV[:, 2].min(), FV[:, 2].max()
-    bins = np.linspace(fz0, fz1, 40)
-    cy = np.array([FV[np.abs(FV[:, 2] - z) < (fz1 - fz0) / 40 + 1e-3][:, 1].mean() for z in bins])
-    half = np.array([np.ptp(FV[np.abs(FV[:, 2] - z) < (fz1 - fz0) / 40 + 1e-3][:, 1]) / 2 for z in bins])
     fs = np.flatnonzero(piece == names.index("KN_Fan"))
-    Pf, Nf = P[fs], N[fs]
-    d = (Pf[:, 1] - np.interp(Pf[:, 2], bins, cy)) / np.maximum(np.interp(Pf[:, 2], bins, half), 1e-4)   # -1 front .. 1 back
-    guard = np.abs(Nf[:, 1]) > 0.75
-    k = (d * 0.5 + 0.5) * FAN_RIBS
-    rib = (~guard) & (np.abs(k - np.round(k)) < 0.15)
-    mat[fs[~guard & ~rib]] = "leaf"
-    PAINT_H[fs[~guard]] = (0.10 * np.cos(np.pi * 2 * k[~guard]) * 0.5).astype(np.float32)        # the leaves' folds
-    PAINT_TONE[fs[~guard & ~rib]] *= (0.80 + 0.20 * np.abs(np.cos(np.pi * k[~guard & ~rib])))[:]
-    piv = np.array([0.0, 0.0, fz0 + RIVET_Z])
-    rr = np.hypot(Pf[:, 0] * 1000.0, (Pf[:, 2] - piv[2]) * 1000.0)
-    rivet = guard & (rr < RIVET_R)
-    mat[fs[rivet]] = "metal"
-    PAINT_H[fs[rivet]] += (0.35 * np.sqrt(np.clip(1 - (rr[rivet] / RIVET_R) ** 2, 0, 1))).astype(np.float32)
-    drawn["fan"] = dict(guard=int(guard.sum()), leaves=int((~guard & ~rib).sum()), ribs=int(rib.sum()), rivet=int(rivet.sum()))
+    for tag_, m_ in FAN_REGION.items():
+        mat[fs[region[fs] == tag_]] = m_
+    drawn["fan"] = {m_: int((region[fs] == t_).sum()) for t_, m_ in FAN_REGION.items()}
 
 # ---------------------------------------------------------------------------------------------------- the eyelets
 # Where the side lacing's cords go in through the top's panel (tools/create_kunoichi_top_cords.py, into_eyelet(),
@@ -373,7 +366,7 @@ for key in sorted(set(mat.tolist())):
     dye[sel] = M["dye"]
     rough[sel] = M["rough"]
     metal[sel] = M.get("metal", 0.0)
-    if FLAT:                                         # matte cloth: no sheen to read as satin or leather [mine]
+    if FLAT or (SATIN_FLAT and key in FLAT_MATS):    # matte cloth: no sheen to read as satin or leather [mine]
         tone[sel] = M["tone"]
         rough[sel] = M["rough"] if M.get("metal") else max(M["rough"], 0.80)
     elif M["scan"]:
@@ -442,7 +435,7 @@ WRINKLE = dict(KN_Top=(0.10, 80.0, 30.0, None),   # KN_Top: 0.22 before the drap
 FOLD_H = np.zeros(n, np.float32)
 fold_rep = {}
 for name in names:
-    if FLAT or (name not in FANS and not WRINKLE.get(name)):
+    if FLAT or (name not in FANS and not WRINKLE.get(name)) or (SATIN_FLAT and PIECE_MAT.get(name) in FLAT_MATS):
         continue
     ps = np.flatnonzero(piece == names.index(name))
     pm = mm[ps].astype(np.float32)
@@ -670,6 +663,8 @@ if ITEM == "clothes":
     log("badge", json.dumps(badge_rep) if badge_rep else "off (--badge=1 to draw it)")
 
 # ---------------------------------------------------------------------------------------------------- shade, encode
+if SATIN_FLAT:                                   # the flat cloth has no baked shadow, as the clothes
+    ao = np.where(np.isin(mat, list(FLAT_MATS)), 1.0, ao).astype(np.float32)
 shade = AO_FLOOR + (1 - AO_FLOOR) * ao
 tone *= np.where(mat == "metal", 0.6 + 0.4 * ao, shade)
 rough += 0.10 * (1 - ao)
@@ -706,6 +701,12 @@ tl.write_png(PREV / "preview_pm.png", maps["PM"])
 # the footwear's lifted feet are a bare-skin mesh (KN_FootSkin, exported ..._Skin): without skin_suffix they took the
 # item's red dye in game (1.0.0.17); the builder refuses that since 2026-12-06
 SKIN = dict(skin_suffix="_Skin") if ITEM == "footwear" else {}
+# the Top, Skirt and Fan carries the fan on a second set, the Headband's maps (tools/export_kunoichi.py, 2026-12-06): its
+# layer_suffix, and the fan wood's Leather_Primary from that item
+if ITEM == "clothes":
+    SKIN = dict(layer_suffix="_Fan")
+    colours["Leather_Primary"] = json.loads((ROOT / "projects/kunoichi-accessories/art/material.json")
+                                            .read_text(encoding="utf-8"))["colors"]["Leather_Primary"]
 MATJSON.write_text(json.dumps(dict(shader=SHADER, normal_encoding="bg3-ag", mask_slots=MASKS, **SKIN, colors=colours), indent=2)
                    + "\n", encoding="utf-8", newline="\n")
 

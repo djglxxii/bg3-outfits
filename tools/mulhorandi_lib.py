@@ -212,7 +212,12 @@ def hang(o, legs):
             low = [GI[n] for n in GROUPS if n.startswith(("Knee_" + s, "Ankle_" + s, "Toes")) and n.endswith(s)]
             N[:, GI["Hip_" + s]] += N[:, low].sum(1)
             N[:, low] = 0
-        weight(o, N)
+        G = near(P)                                               # under the girdle the cloth is gripped by its band and moves with it: the band's weights (the thighs' given to the pelvis)
+        thigh = np.array([n.startswith(("Hip_", "Knee_")) for n in GROUPS])
+        G[:, GI["Root_M"]] += G[:, thigh].sum(1)
+        G[:, thigh] = 0
+        grip = ss(BELT_LOW, BELT_LOW + .012, z)[:, None]      # the garment review, 2026-12-06: on the thighs' weights the top came 0.8-1.1 mm through the band in the idle, walk and run
+        weight(o, (1 - grip) * N + grip * G)
         return
     top = ss(.96, 1.03, z)[:, None]
     f = (legs * ss(1.02, .80, z))[:, None]
@@ -289,6 +294,7 @@ def belt(name):
     return o
 
 
+TURN = (.0015, .006)                                              # the brief's turned top: in, and down inside [mine]
 BRIEF_TOP = 1.042                                                 # the brief's level top edge: the elf thong's front middle is at 1.047 [measured]; level round is mine
 
 
@@ -315,6 +321,25 @@ def brief(name):
     bmesh.ops.bisect_plane(bm, geom=bm.verts[:] + bm.edges[:] + bm.faces[:], plane_co=(0, 0, BRIEF_TOP), plane_no=(0, 0, 1), clear_outer=True)
     bmesh.ops.delete(bm, geom=[v for v in bm.verts if not v.link_faces], context="VERTS")
     bmesh.ops.triangulate(bm, faces=[f for f in bm.faces if len(f.verts) > 4])      # the cut leaves n-gons; tangents need tris or quads
+    # The cut top is turned (the garment review, 2026-12-06: it was a raw edge): rolled TURN[0] in toward the body and
+    # TURN[1] down inside the brief, as the leotard's leg edges are.
+    from mathutils.bvhtree import BVHTree as _BVH
+    surf = _BVH.FromBMesh(bm)
+    edge = [e for e in bm.edges if e.is_boundary and all(v.co.z > BRIEF_TOP - .0005 for v in e.verts)]
+    inward = lambda q: -Vector((q.x, q.y + .015, 0)).normalized()          # toward the body's axis [the pelvis' middle is at y -0.015]
+    ret = bmesh.ops.extrude_edge_only(bm, edges=edge)
+    turn_f = [g for g in ret["geom"] if isinstance(g, bmesh.types.BMFace)]
+    new_v = [g for g in ret["geom"] if isinstance(g, bmesh.types.BMVert)]
+    for v in new_v:
+        v.co += inward(v.co) * TURN[0]
+    new_e = [g for g in ret["geom"] if isinstance(g, bmesh.types.BMEdge) and all(x in set(new_v) for x in g.verts)]
+    ret = bmesh.ops.extrude_edge_only(bm, edges=new_e)
+    turn_f += [g for g in ret["geom"] if isinstance(g, bmesh.types.BMFace)]
+    for v in [g for g in ret["geom"] if isinstance(g, bmesh.types.BMVert)]:
+        q = surf.find_nearest(v.co - Vector((0, 0, TURN[1])))[0]
+        v.co = q + inward(q) * TURN[0]
+    bm.faces.index_update()
+    turn_idx = [f.index for f in turn_f]
     bm.to_mesh(o.data)
     bm.free()
     P = co(o)
@@ -349,6 +374,7 @@ def brief(name):
                 V.append(q + rad * (math.cos(c) * side + math.sin(c) * up))
         F += [(base + i * sides + k, base + i * sides + (k + 1) % sides, base + (i + 1) * sides + (k + 1) % sides, base + (i + 1) * sides + k)
               for i in range(m - 1) for k in range(sides)]
+        F += [tuple(base + k for k in range(sides))[::-1], tuple(base + (m - 1) * sides + k for k in range(sides))]     # its ends closed, sewn into the corners
     n_cloth = len(o.data.vertices)
     cord = mesh(name + "_Cord", V, F)
     for ob in bpy.context.view_layer.objects:
@@ -357,13 +383,20 @@ def brief(name):
     bpy.ops.object.join()
     for p_ in o.data.polygons:
         p_.use_smooth = True
+    for i in turn_idx:                                            # the turn is flat-shaded, so the outer face's normals at the top edge stay its own
+        o.data.polygons[i].use_smooth = False
     while len(o.data.color_attributes):
         o.data.color_attributes.remove(o.data.color_attributes[0])
     o.vertex_groups.clear()
     o.modifiers.clear()
     P = co(o)
     set_uv(o, [("brief", (q[0] + .08) / .16 * (.5 if q[1] > -.01 else .5) + (0 if q[1] > -.01 else .5), (q[2] - .94) / .17) for q in P])   # front on the island's left half, back on its right; the cords with them
-    weight(o, near(P, .012))
+    N, G = near(P, .012), near(P)
+    thigh = np.array([n.startswith(("Hip_", "Knee_")) for n in GROUPS])
+    G[:, GI["Root_M"]] += G[:, thigh].sum(1)
+    G[:, thigh] = 0
+    grip = ss(BELT_LOW, BELT_LOW + .012, P[:, 2])[:, None]          # the cords under the girdle's band move with it, as the skirt's top there does
+    weight(o, (1 - grip) * N + grip * G)
     o["part"] = "brief"
     front, back = top[top[:, 1] > 0], top[top[:, 1] < 0]
     low = P[(P[:, 2] < .96)]

@@ -102,10 +102,46 @@ def stone(A, w, tx, shape, dye):
     A.put(w, tx, dye, DYES[dye][0] * (1 + .10 * noise(shape, .004 / tx[0])) * (1 - .35 * np.exp(-(veins / .06) ** 2)), .32, 0, .00004 * noise(shape, .002 / tx[0]))
 
 
+HINGE_K, HINGE_DEPTH, HINGE_SEAM = .0013, .00035, .0003           # the painted hinge at each link end: knuckle width, its roundness, the seam between knuckles (m) [mine]
+
+
+def hinges(A):
+    """Hinges painted on the bandeau's links (the user, 2026-12-06: "these details are so tiny they aren't worth the
+    triangles. I would paint them on instead"; the modelled test, 112 triangles a joint, is in the handbook). Each link
+    face runs u 0 to 1 along the band; its forward end (u 1) carries the top and bottom knuckles and the next link's back
+    end (u 0) the middle one, so across each gap they interleave as the hinge the reviewer passed. A knuckle is a barrel
+    HINGE_K wide; where the other link's knuckle sits, the end is cut back (a notch); the seams between knuckles are dark,
+    the pin glinting in them."""
+    w, U, V, X, Y, tx = A.rect("link")
+    wm, hm = A.isl["link"][5]
+    third = hm / 3
+    zone = np.full(U.shape, -1)                                   # which third of the height: 0 bottom, 1 middle, 2 top
+    zone[:] = np.minimum((Y / third).astype(int), 2)
+    h = np.zeros(U.shape)
+    shade = np.ones(U.shape)
+    for end_x, mine in ((wm - X, (0, 2)), (X, (1,))):              # distance from the forward end (top and bottom), from the back end (middle)
+        inside = end_x < HINGE_K
+        q = np.clip(end_x / HINGE_K, 0, 1)
+        barrel = np.sqrt(np.clip(1 - (2 * q - 1) ** 2, 0, 1))
+        own = np.isin(zone, mine)
+        h += np.where(inside & own, HINGE_DEPTH * barrel, 0)
+        h += np.where(inside & ~own, -HINGE_DEPTH * .6, 0)       # the notch the other link's knuckle sits in
+        shade *= np.where(inside & ~own, .55, 1)
+        shade *= np.where(inside & own, .85 + .15 * barrel, 1)
+        for b in (third, 2 * third):                             # the seams between knuckles, the pin in them
+            seam = inside & (np.abs(Y - b) < HINGE_SEAM / 2)
+            shade *= np.where(seam, .45, 1)
+            h += np.where(seam, -HINGE_DEPTH * .5, 0)
+    A.tone[w] *= shade.astype(np.float32)
+    gy, gx = np.gradient(h, tx[1], tx[0])
+    A.nrm[w] += np.stack([-gx, -gy], -1).astype(np.float32)
+
+
 def body_atlas():
     A = Atlas(2048, ISL)
     for name in ("crown_band", "cuff", "band", "link", "ring", "gold", "cord"):
         gold(A, name)
+    hinges(A)
     gold(A, "plume", mark=.007, depth=.00022)                    # the source's blades are plainly hammered
     # the collar: the same zones and columns as the mesh (tools/create_mulhorandi_jewels.py: ZONES, TILES, SUB)
     w, U, V, X, Y, tx = A.rect("collar")

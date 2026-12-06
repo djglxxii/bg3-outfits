@@ -1,0 +1,71 @@
+{
+  "garment": "construction: MP_Sandal_L, MP_Sandal_R, MP_Foot",
+  "checks": [
+    {
+      "status": "ok",
+      "check": "MP_Sandal_L: thickness",
+      "detail": "34% of the piece has a back layer, median 4.6 mm apart"
+    },
+    {
+      "status": "ok",
+      "check": "MP_Sandal_L: edges closed",
+      "detail": "no raw edges"
+    },
+    {
+      "status": "ok",
+      "check": "MP_Sandal_R: thickness",
+      "detail": "34% of the piece has a back layer, median 4.6 mm apart"
+    },
+    {
+      "status": "ok",
+      "check": "MP_Sandal_R: edges closed",
+      "detail": "no raw edges"
+    },
+    {
+      "status": "warn",
+      "check": "MP_Foot: thickness",
+      "detail": "0% of the piece has a back layer, median 6.4 mm apart; it reads as a paper-thin sheet: give it an inner face and closed edges"
+    },
+    {
+      "status": "warn",
+      "check": "MP_Foot: edges closed",
+      "detail": "2 open edge loop(s), 435 mm in all: each is a raw cut unless it is turned, bound or hidden under another piece. Longest: 217 mm at x -94 y -52 z 97 mm; 217 mm at x +94 y -52 z 97 mm"
+    }
+  ],
+  "metrics": {},
+  "poses": {},
+  "pieces": {
+    "MP_Sandal_L": {
+      "vertices": 10788,
+      "triangles": 21524,
+      "back_layer_percent": 34.5,
+      "thickness_mm_median": 4.63,
+      "open_edge_loops": 0,
+      "open_edge_mm": 0,
+      "edges_meeting_mm": {}
+    },
+    "MP_Sandal_R": {
+      "vertices": 10788,
+      "triangles": 21524,
+      "back_layer_percent": 34.5,
+      "thickness_mm_median": 4.63,
+      "open_edge_loops": 0,
+      "open_edge_mm": 0,
+      "edges_meeting_mm": {}
+    },
+    "MP_Foot": {
+      "vertices": 5458,
+      "triangles": 10886,
+      "back_layer_percent": 0.0,
+      "thickness_mm_median": 6.42,
+      "open_edge_loops": 2,
+      "open_edge_mm": 434.7,
+      "edges_meeting_mm": {}
+    }
+  },
+  "summary": {
+    "fail": 0,
+    "warn": 2,
+    "ok": 4
+  }
+}

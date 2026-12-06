@@ -35,11 +35,13 @@ Leggings and Sandals (KN_Footwear)
 Fan and Headband (KN_Accessories)
 - KN_Headband: Head_M only (Larian's circlets and headbands are; the Aerobics headband passed so). The export joins it
   to the tails, which follow other bones.
-- KN_HeadbandTails hang from the knot: Head_M at the knot, the weights of what they lie on (skin, the top's strap and
+- KN_HeadbandTails (short since 2026-12-06) hang from the knot: Head_M at the knot, the weights of what they lie on (skin, the top's strap and
   bow) from where they first touch it down, blended along the hang (references/skinning.md, "Hanging spans"). They are
   cloth (the user, 2026-12-04): KN_ClothFree is 0 to PIN_DROP below the knot, 1 below (tools/preview_kunoichi_tails.py).
 - KN_FanCord: the nearer of the skirt and the skin, averaged along the cord; over the fan the fan's set, handed back to
   its own from FAN_IN to FAN_OUT off the centre line (a rigid part's hand-over over a wide band: the Sock Hop buckle).
+  Its knot (since 2026-12-06, tag 15) takes the cord's weights where it is tied; its tails, lying on the skirt's back,
+  are handed over from the knot's set to the skirt's (HIP_TAIL), end knots rigid at their centres, as the sash's tails.
 - KN_Fan: rigid, the cord's weights where it crosses the fan's back (what hangs takes its support's weights).
 
 Numbers: [example] a piece that passed in game, [mine] my choice.
@@ -85,11 +87,16 @@ HOLD = .97                                          # the panels pinned above th
                                                     # 1.045 (2 cm under the channels' seam) left the rows within two rings of
                                                     # the simulated cloth 33-48 mm inside the body's colliders at z 1.00-1.06,
                                                     # a shelf in the making (references/cloth.md §3); at .95-1.00, 18-22 mm
-SKIRT_EASE = (.12, .25)                             # graded to free over this, front panel and back half-skirt [example: Sock Hop 12 cm in front, Mulhorandi 25 behind]
+SKIRT_EASE = tuple(float(x) for x in OPT.get("skirt-ease", ".12,.12").split(","))   # graded to free over this, front panel and back half-skirt [example: Sock Hop 12 cm in front]
+# 12 cm behind too since 1.0.0.23 (2026-12-06): with Mulhorandi's 25 cm the seat and thigh came through the back in the
+# sneak walk (z .875, up to 30 mm through the skinned shape, which the grade still held 52-88 %), seen in game. The user
+# tried 12 and 4 cm (1.0.0.22 tests B and C): "Both fix the issue, but I think B has the best looking physics in the
+# way it moves" (references/cloth.md §4)
 TAIL_IN, TAIL_OUT = .015, .060                      # bow tails: the knot's set to here, their surface's from here [mine]
 NAPE_TAIL = (.005, .025)                            # the nape bow's tails lie on the upper back from just under the knot:
                                                     # on the knot's set to 60 mm, the back came 16 mm through them with the
                                                     # head bowed (sneak_end, corpse; made-to-measure top) [mine]
+HIP_TAIL = (.005, .025)                             # the hip cord's tails: the knot's set to here, the skirt's from here [mine; as NAPE_TAIL]
 FAN_IN, FAN_OUT = .035, .090                        # the hip cord: the fan's set within FAN_IN of the centre line, its own past FAN_OUT [mine; Sock Hop buckle 80 mm]
 PANEL_ARM = float(OPT.get("panel-arm", 1.01))        # the top's shell reads skin up to this arm share [mine; the tee's 0.65 had sleeves]
 HANG = float(OPT.get("hang", .09))                  # the headband tails: Head_M to the weights of what lies under them over this [mine]
@@ -598,7 +605,8 @@ if ONLY in (None, "accessories"):
     W = np.zeros((len(HP), len(BONES)))
     W[:, IX["Head_M"]] = 1
     bind(hb, W)
-    knot = [i for i in islands(hb) if len(i) == 200][0]
+    isl = sorted(islands(hb), key=len)
+    knot = np.concatenate(isl[:-1])                 # the knot: everything but the band (the tied knot's core and wrap)
     KC = HP[knot].mean(0)
     KZ = HP[knot, 2].min()                          # the knot's bottom, where the tails come out
 
@@ -608,31 +616,32 @@ if ONLY in (None, "accessories"):
     for n in ("KN_Top", "KN_TopBands", "KN_TopBow"):           # the strap is KN_Top since the drape
         o = bpy.data.objects[n]
         land.append(Source(o, dense(sl.vertex_weights(o))))
-    tl = bpy.data.objects["KN_HeadbandTails"]
-    TP = verts(tl)
-    LW, LD = nearer(TP, land)
-    W = np.zeros((len(TP), len(BONES)))
-    hang = {}
-    for i in islands(tl):
-        touch = i[LD[i] < .004]
-        z_land = TP[touch, 2].max() if len(touch) else TP[i, 2].min()
-        # Head_M at the knot, what lies in front of them (the neck, then the strap, bow and back) by HANG below the knot's bottom (9 cm: 2.5 and 5 crossed the knot more in falls, 895 and 736 pairs against 314). Blended
-        # down to where they first touch (z 1.454), the head swept them through the nape bow in landings and falls (510-550 pairs)
-        t = smooth((KZ - TP[i, 2]) / HANG)[:, None]
-        head = np.zeros(len(BONES))
-        head[IX["Head_M"]] = 1
-        W[i] = (1 - t) * head + t * LW[i]
-        hang["left" if TP[i, 0].mean() > 0 else "right"] = round(float(z_land), 3)
-    out("headband tails first touch at z", hang, "(the knot at", round(float(KC[2]), 3), ")")
-    report["tails_land_z"] = hang
-    bind(tl, gauss(TP, W, .004))
-    # The tails are cloth (the user, 2026-12-04): pinned (KN_ClothFree 0) from the knot to PIN_DROP below its bottom,
-    # free (1) below, nothing in between (references/cloth.md §12). Below the knot nothing is under them for 25 cm, so a
-    # plumb drop clears the body from there. The weights above stay the drive's target for the free part.
-    free = (TP[:, 2] < KZ - PIN_DROP).astype(np.float32)
-    a = tl.data.attributes.get("KN_ClothFree") or tl.data.attributes.new("KN_ClothFree", "FLOAT", "POINT")
-    a.data.foreach_set("value", free)
-    out(f"headband tails: {int(free.sum())} of {len(free)} vertices free below z {KZ - PIN_DROP:.3f}")
+    for tail_name in ("KN_HeadbandTails",):
+        tl = bpy.data.objects[tail_name]
+        TP = verts(tl)
+        LW, LD = nearer(TP, land)
+        W = np.zeros((len(TP), len(BONES)))
+        hang = {}
+        for i in islands(tl):
+            touch = i[LD[i] < .004]
+            z_land = TP[touch, 2].max() if len(touch) else TP[i, 2].min()
+            # Head_M at the knot, what lies in front of them (the neck, then the strap, bow and back) by HANG below the knot's bottom (9 cm: 2.5 and 5 crossed the knot more in falls, 895 and 736 pairs against 314). Blended
+            # down to where they first touch (z 1.454), the head swept them through the nape bow in landings and falls (510-550 pairs)
+            t = smooth((KZ - TP[i, 2]) / HANG)[:, None]
+            head = np.zeros(len(BONES))
+            head[IX["Head_M"]] = 1
+            W[i] = (1 - t) * head + t * LW[i]
+            hang["left" if TP[i, 0].mean() > 0 else "right"] = round(float(z_land), 3)
+        out(tail_name, "first touch at z", hang, "(the knot at", round(float(KC[2]), 3), ")")
+        report["tails_land_z" + ("_b" if tail_name.endswith("B") else "")] = hang
+        bind(tl, gauss(TP, W, .004))
+        # The tails are cloth (the user, 2026-12-04): pinned (KN_ClothFree 0) from the knot to PIN_DROP below its bottom,
+        # free (1) below, nothing in between (references/cloth.md §12). Below the knot nothing is under them for 25 cm, so a
+        # plumb drop clears the body from there. The weights above stay the drive's target for the free part.
+        free = (TP[:, 2] < KZ - PIN_DROP).astype(np.float32)
+        a = tl.data.attributes.get("KN_ClothFree") or tl.data.attributes.new("KN_ClothFree", "FLOAT", "POINT")
+        a.data.foreach_set("value", free)
+        out(f"{tail_name}: {int(free.sum())} of {len(free)} vertices free below z {KZ - PIN_DROP:.3f}")
 
     fc = bpy.data.objects["KN_FanCord"]
     FP = verts(fc)
@@ -642,7 +651,37 @@ if ONLY in (None, "accessories"):
     mid = back & (np.abs(FP[:, 0]) < .006)
     FAN_SET = base[mid].mean(0)
     s = np.where(back, smooth((np.abs(FP[:, 0]) - FAN_IN) / (FAN_OUT - FAN_IN)), 1.0)[:, None]
-    W_CORD = bind(fc, (1 - s) * FAN_SET + s * base)
+    WC = (1 - s) * FAN_SET + s * base
+    # the knot and its tails (KN_Region 15, since 2026-12-06): they hang from the knot, so all take the cord's weights
+    # where it is tied (the cord's vertices within 12 mm of the knot's ball), as the sash's bow and tails do
+    rg = np.zeros(len(fc.data.polygons), np.int32)
+    fc.data.attributes["KN_Region"].data.foreach_get("value", rg)
+    hung = np.zeros(len(FP), bool)
+    for poly, t_ in zip(fc.data.polygons, rg):
+        if t_ == 15:
+            hung[list(poly.vertices)] = True
+    if hung.any():
+        ball = FP[hung][np.argmax(FP[hung][:, 2])]                  # the knot's top
+        near = (~hung) & (np.linalg.norm(FP - ball, axis=1) < .012)
+        KSET = WC[near].mean(0)
+        # The tails lie on the skirt's back from just under the knot: handed over from the knot's set to the skirt's
+        # under them (HIP_TAIL); each end knot and tuft (an island under 12 mm) rigid at its centre. On the knot's set
+        # all the way the skirt came through them in every loop (idle 35-50 pairs, sprint 576, 2026-12-06).
+        isls = islands(fc)
+        top = int(np.flatnonzero(hung)[np.argmax(FP[hung][:, 2])])
+        kz = FP[next(i for i in isls if top in i), 2].min()            # the knot ball's bottom
+        for isl in isls:
+            isl = isl[hung[isl]]
+            if not len(isl):
+                continue
+            Q = FP[isl]
+            small = np.ptp(Q, axis=0).max() < .012
+            Q = np.repeat(Q.mean(0)[None], len(isl), 0) if small else Q
+            t = smooth((kz - Q[:, 2] - HIP_TAIL[0]) / (HIP_TAIL[1] - HIP_TAIL[0]))[:, None]
+            WC[isl] = (1 - t) * KSET + t * SKS.many(Q)[0]
+        out(f"hip cord knot and tails: {int(hung.sum())} vertices, the knot's weights ({int(near.sum())} cord vertices) "
+            f"to the skirt's from {HIP_TAIL[0] * 1000:.0f} to {HIP_TAIL[1] * 1000:.0f} mm under the knot")
+    W_CORD = bind(fc, WC)
     fan = bpy.data.objects["KN_Fan"]
     bind(fan, np.tile(finish(FAN_SET[None])[0], (len(fan.data.vertices), 1)))
     out("fan set:", {BONES[j]: round(float(x), 3) for j, x in enumerate(finish(FAN_SET[None])[0]) if x})

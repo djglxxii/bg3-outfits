@@ -18,13 +18,13 @@
   "unseen_border_mm": 8
  },
  "close_up": {
-  "HUM_F_ARM_MulhorandiCrown_Body": 2896
+  "HUM_F_ARM_MulhorandiCrown_Body": 2912
  },
  "seen": {
   "HUM_F_ARM_MulhorandiCrown_Body": 2886
  },
  "kept": {
-  "HUM_F_ARM_MulhorandiCrown_Body": 2896
+  "HUM_F_ARM_MulhorandiCrown_Body": 2912
  },
  "levels": [
   {
@@ -32,8 +32,8 @@
    "tolerance_mm": 0.75,
    "meshes": {
     "HUM_F_ARM_MulhorandiCrown_Body": {
-     "triangles": 2008,
-     "vertices": 3244,
+     "triangles": 2024,
+     "vertices": 3292,
      "surface_mm": [
       0.0,
       0.57,
@@ -66,7 +66,7 @@
      "bones": 2
     }
    },
-   "triangles": 2008,
+   "triangles": 2024,
    "come_through": {
     "rest": 0,
     "walk-a": 0,
@@ -94,8 +94,8 @@
    "tolerance_mm": 1.75,
    "meshes": {
     "HUM_F_ARM_MulhorandiCrown_Body": {
-     "triangles": 1984,
-     "vertices": 3232,
+     "triangles": 2000,
+     "vertices": 3280,
      "surface_mm": [
       0.0,
       0.71,
@@ -128,7 +128,7 @@
      "bones": 2
     }
    },
-   "triangles": 1984,
+   "triangles": 2000,
    "come_through": {
     "rest": 0,
     "walk-a": 0,
@@ -156,8 +156,8 @@
    "tolerance_mm": 3,
    "meshes": {
     "HUM_F_ARM_MulhorandiCrown_Body": {
-     "triangles": 1952,
-     "vertices": 3216,
+     "triangles": 1968,
+     "vertices": 3264,
      "surface_mm": [
       0.0,
       1.12,
@@ -190,7 +190,7 @@
      "bones": 2
     }
    },
-   "triangles": 1952,
+   "triangles": 1968,
    "come_through": {
     "rest": 0,
     "walk-a": 0,
@@ -222,10 +222,10 @@
   "sprint-b": 0
  },
  "patch_spots": {
-  "rest": 2454,
-  "walk-a": 2454,
-  "walk-b": 2454,
-  "sprint-a": 2454,
-  "sprint-b": 2454
+  "rest": 2444,
+  "walk-a": 2444,
+  "walk-b": 2444,
+  "sprint-a": 2444,
+  "sprint-b": 2444
  }
 }

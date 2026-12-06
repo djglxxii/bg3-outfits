@@ -30,6 +30,9 @@ OUT = ROOT / "reference/game/workbench/mulhorandi-priestess.blend"
 DISC = .035                                                       # a disc's diameter: the belt's height [the test's belt, passed in game]
 PLAQUE_H, PLAQUE_RIM, PLAQUE_STEP = .030, .0030, .0008            # the back clasp: height, its raised border and the border's step [mine; the badge is 57 x 23.5 mm]
 DISC_OFF, DISC_THICK = .0085, .0030                               # its back off the plumb hull (over the skirt's top at 6 mm) and its thickness [mine]
+GIRDLE_STRAP_H, GIRDLE_STRAP_T = .030, .0018                      # the band the discs are riveted to: its height (it covers the skirt's rolled top edge, z 1.1165), and its thickness inward from the discs' backs [mine]
+CLASP_AT, CLASP_GAP, TONGUE = .010, .003, (.010, .012)            # where the band opens under the plaque (in from its end), the opening, and the tongue across it (length, height) [mine]
+HEM_R = .0015                                                     # the skirt's rolled hem: a tube round its four edges [mine]
 HOLD, EASE_FRONT, EASE_REAR = .97, .12, .25                       # the test's hold; 25 cm was the test's ease all round, 12 in front is the Sock Hop skirt's [mine here]
 
 
@@ -77,12 +80,15 @@ def belt(name):
             T.append(("plaque", 1 - u, v))                        # read from behind in game: against the path here (the workbench is mirror-handed)
     F += [(iu * nv + iv, (iu + 1) * nv + iv, (iu + 1) * nv + iv + 1, iu * nv + iv + 1) for iu in range(nu - 1) for iv in range(nv - 1)]
     rim = [(iu, 0) for iu in range(nu)] + [(nu - 1, iv) for iv in range(1, nv)] + [(iu, nv - 1) for iu in range(nu - 2, -1, -1)] + [(0, iv) for iv in range(nv - 2, 0, -1)]
-    wall = len(V)
-    for iu, iv in rim:                                            # the wall down to the cloth; no back, as the discs
-        c, tan, up, out = frame(s_back + (us[iu] - .5) * length)
-        V.append(c + up * (vs[iv] - .5) * PLAQUE_H)
-        T.append(("bronze", .5, .5))
-    F += [(wall + (k + 1) % len(rim), wall + k, rim[k][0] * nv + rim[k][1], rim[(k + 1) % len(rim)][0] * nv + rim[(k + 1) % len(rim)][1]) for k in range(len(rim))]
+    back = len(V)                                                 # its back, closed, on the band, and the wall down to it
+    for iu, u in enumerate(us):
+        c, tan, up, out = frame(s_back + (u - .5) * length)
+        for iv, v in enumerate(vs):
+            V.append(c + up * (v - .5) * PLAQUE_H)
+            T.append(("bronze", .5, .5))
+    F += [(back + iu * nv + iv, back + iu * nv + iv + 1, back + (iu + 1) * nv + iv + 1, back + (iu + 1) * nv + iv) for iu in range(nu - 1) for iv in range(nv - 1)]
+    ix = [iu * nv + iv for iu, iv in rim]
+    F += [(back + ix[(k + 1) % len(ix)], back + ix[k], ix[k], ix[(k + 1) % len(ix)]) for k in range(len(ix))]
     rigid.append((0, len(V)))
     for i in range(count):
         s0 = shift + pitch * (i + .5)
@@ -100,7 +106,34 @@ def belt(name):
         T.append(("disc", .5, .5))
         V.append(c + out * DISC_THICK)                           # the boss's middle: one vertex and a fan (a ring of radius 0 gave zero-area faces, and Divine's GR2 would not read back)
         F += [(len(V) - 1, base + (k + 1) % n, base + k) for k in range(n)]
+        T.append(("disc", .5, .5))                               # the disc's back, closed: it sits on the band (the garment review, 2026-12-06: open backs)
+        V.append(c)
+        last = base + (m - 1) * n
+        F += [(len(V) - 1, last + k, last + (k + 1) % n) for k in range(n)]
         rigid.append((base, len(V)))
+    # The band the discs and the plaque are riveted to (the garment review, 2026-12-06: the discs only touched, nothing
+    # joined them, and nothing held the skirt): a bronze strip under their backs, GIRDLE_STRAP_H tall, lying on the skirt's
+    # top edge and pressing it to the hips. It opens under the plaque, CLASP_AT in from the plaque's end: the plaque is
+    # riveted to one end, and a tongue on it slides into the other end's slot, so the girdle comes off over the hips.
+    s_gap = s_back + length / 2 - CLASP_AT
+    span = arc[-1] - CLASP_GAP
+    ks = max(int(span / .006), 8)
+    ring0 = len(V)
+    for i in range(ks + 1):
+        c, tan, up, out = frame(s_gap + CLASP_GAP / 2 + span * i / ks)
+        for dz, dd in ((.5, 0), (-.5, 0), (-.5, -GIRDLE_STRAP_T), (.5, -GIRDLE_STRAP_T)):
+            V.append(c + up * dz * GIRDLE_STRAP_H + out * dd)
+            T.append(("bronze", .5, .5))
+    F += [(ring0 + i * 4 + k, ring0 + (i + 1) * 4 + k, ring0 + (i + 1) * 4 + (k + 1) % 4, ring0 + i * 4 + (k + 1) % 4) for i in range(ks) for k in range(4)]
+    F += [(ring0 + 3, ring0 + 2, ring0 + 1, ring0), (ring0 + ks * 4, ring0 + ks * 4 + 1, ring0 + ks * 4 + 2, ring0 + ks * 4 + 3)]     # its two ends at the opening
+    c, tan, up, out = frame(s_gap)
+    tb = len(V)
+    for sx in (-1, 1):
+        for sz in (-1, 1):
+            for dd in (-.0003, -GIRDLE_STRAP_T + .0003):
+                V.append(c + tan * sx * TONGUE[0] / 2 + up * sz * TONGUE[1] / 2 + out * dd)
+                T.append(("bronze", .5, .5))
+    F += [(tb, tb + 1, tb + 3, tb + 2), (tb + 4, tb + 6, tb + 7, tb + 5), (tb, tb + 4, tb + 5, tb + 1), (tb + 2, tb + 3, tb + 7, tb + 6), (tb, tb + 2, tb + 6, tb + 4), (tb + 1, tb + 5, tb + 7, tb + 3)]
     o = mesh(name, V, F)
     set_uv(o, T)
     N = near(co(o))
@@ -295,10 +328,17 @@ def bandeau(name):
 
     def on_path(s_):
         return np.array([np.interp(s_, arc, path[:, k_]) for k_ in range(3)])
+    # The band closes at the back centre with a box clasp two links long, a little taller and thicker than the links,
+    # in two halves (the garment review, 2026-12-06: the plates and a closed chain had no way on or off; objects.md row 4
+    # asked for a clasp there).
+    jc = (count - 2) // 2
     for j in range(count):
-        p0, p1 = on_path(j * pitch + .0006), on_path((j + 1) * pitch - .0006)
+        if j == jc + 1:
+            continue
+        clasp = j == jc
+        p0, p1 = on_path(j * pitch + .0006), on_path((j + (2 if clasp else 1)) * pitch - .0006)
         tan = (p1 - p0) / np.linalg.norm(p1 - p0)
-        i_mid = np.interp((j + .5) * pitch, arc, np.arange(m + 1))
+        i_mid = np.interp((j + (1 if clasp else .5)) * pitch, arc, np.arange(m + 1))
         e = min(i_mid, m - i_mid) / K                             # 0 at a plate, 1 where the band is on the chest
         lean = frames[1 if i_mid < m / 2 else -1][2]
         w_ = 1 if e >= 1 else 3 * e * e - 2 * e ** 3
@@ -309,14 +349,18 @@ def bandeau(name):
         nor = nor if nor @ np.array((mid_[0], mid_[1], 0)) > 0 else -nor
         up_i = np.cross(tan, nor)
         up_i = up_i if up_i[2] > 0 else -up_i
-        base = len(V)
-        for q_, x_end in ((p0, 0.0), (p1, 1.0)):
-            for z in (-.0045, .0045):
-                for y in (-STRAP_THICK, .0012):
-                    V.append(q_ + up_i * z + nor * y)
-                    T.append(("link", x_end, float(z > 0)))
-        F += [(base, base + 1, base + 3, base + 2), (base + 4, base + 6, base + 7, base + 5), (base, base + 4, base + 5, base + 1),
-              (base + 2, base + 3, base + 7, base + 6), (base, base + 2, base + 6, base + 4), (base + 1, base + 5, base + 7, base + 3)]
+        pm = (p0 + p1) / 2
+        zh, yo = (.0060, .0020) if clasp else (.0045, .0012)
+        for a_, b_ in (((p0, pm - tan * .0004), (pm + tan * .0004, p1)) if clasp else ((p0, p1),)):
+            base = len(V)
+            for q_, x_end in ((a_, 0.0), (b_, 1.0)):
+                for z in (-zh, zh):
+                    for y in (-STRAP_THICK, yo):
+                        V.append(q_ + up_i * z + nor * y)
+                        T.append(("link", x_end, float(z > 0)))
+            F += [(base, base + 1, base + 3, base + 2), (base + 4, base + 6, base + 7, base + 5), (base, base + 4, base + 5, base + 1),
+                  (base + 2, base + 3, base + 7, base + 6), (base, base + 2, base + 6, base + 4), (base + 1, base + 5, base + 7, base + 3)]
+    print(f"OUT back band: a box clasp at the back centre, {1000 * (2 * pitch - .0012):.1f} mm long, 12 mm tall")
     print(f"OUT back band: {count} links of {1000 * pitch:.1f} mm; the bar between the plates has {links} of {1000 * L / links:.1f} mm")
     o = mesh(name, V, F)
     set_uv(o, T)
@@ -349,19 +393,55 @@ def bandeau(name):
 BELT = belt("MP_Belt")
 BANDEAU = bandeau("MP_Bandeau")
 BRIEF = brief("MP_Brief")
+def hem(sheet, rows):
+    """A rolled hem round the wrap's four edges (the garment review, 2026-12-06: one sheet with raw edges): a tube HEM_R
+    round each edge, the sheet running into it. The linen itself stays one layer: it is a sheer weave, and a second layer
+    would hide what the see-through band shows. The tube takes the sheet's UVs at its edge, so the painted hem lies on it."""
+    n, R = COLUMNS + 1, rows + 1
+    G = co(sheet).reshape(R, n, 3)
+    idx = [(0, k) for k in range(n)] + [(i, n - 1) for i in range(1, R)] + [(R - 1, k) for k in range(n - 2, -1, -1)] + [(i, 0) for i in range(R - 2, 0, -1)]
+    pts = np.array([G[i, k] for i, k in idx])
+    L, sides = len(pts), 6
+    V, UV = [], []
+    for j, (i, k) in enumerate(idx):
+        t = pts[(j + 1) % L] - pts[j - 1]
+        t /= np.linalg.norm(t)
+        nn = np.cross(G[i, min(k + 1, n - 1)] - G[i, max(k - 1, 0)], G[min(i + 1, R - 1), k] - G[max(i - 1, 0), k])
+        nn -= t * (nn @ t)
+        nn /= np.linalg.norm(nn)
+        b = np.cross(t, nn)
+        for q in range(sides):
+            f = 2 * math.pi * q / sides
+            V.append(pts[j] + HEM_R * (math.cos(f) * nn + math.sin(f) * b))
+            UV.append((.02 + .96 * k / COLUMNS, SKIRT_V0 + (.98 - SKIRT_V0) * (G[i, k][2] - LOW) / (TOP - LOW)))
+    F = [(j * sides + q, ((j + 1) % L) * sides + q, ((j + 1) % L) * sides + (q + 1) % sides, j * sides + (q + 1) % sides) for j in range(L) for q in range(sides)]
+    tube = mesh(sheet.name + "_Hem", V, F)
+    uv = tube.data.uv_layers.new(name="UVMap")
+    for li, loop in enumerate(tube.data.loops):
+        uv.data[li].uv = UV[loop.vertex_index]
+    for ob in bpy.context.view_layer.objects:
+        ob.select_set(ob in (sheet, tube))
+    bpy.context.view_layer.objects.active = sheet
+    bpy.ops.object.join()
+    print(f"OUT {sheet.name}: rolled hem, {L} rings of {sides} round its edges, {2000 * HEM_R:.0f} mm across")
+
+
+def skirt_grade(P):
+    a = np.degrees(np.arctan2(P[:, 1], P[:, 0])) % 360
+    front = ss(170, 150, a) * ss(20, 40, a)                       # 1 over the fronts of both thighs, 0 behind and at her sides
+    ease = EASE_REAR + (EASE_FRONT - EASE_REAR) * front
+    return np.clip((HOLD - P[:, 2]) / ease, 0, 1), front
+
+
 SKIRT, _, _ = wrap("MP_Skirt", CLOSE, even_grid(48))
+hem(SKIRT, 48)
 hang(SKIRT, 1.0)
 P = co(SKIRT)
-a = np.degrees(np.arctan2(P[:, 1], P[:, 0])) % 360
-front = ss(170, 150, a) * ss(20, 40, a)                           # 1 over the fronts of both thighs, 0 behind and at her sides
-ease = EASE_REAR + (EASE_FRONT - EASE_REAR) * front
-grade = np.clip((HOLD - P[:, 2]) / ease, 0, 1)
+grade, front = skirt_grade(P)
 paint(SKIRT, grade >= .25)
-PROXY = SKIRT.copy()
-PROXY.data = SKIRT.data.copy()
-PROXY.name = PROXY.data.name = "MP_Skirt_Proxy"
-scene.collection.objects.link(PROXY)
-paint(PROXY, grade, physics=True)
+PROXY, _, _ = wrap("MP_Skirt_Proxy", CLOSE, even_grid(48))       # the simulated sheet: the wrap without its hem
+hang(PROXY, 1.0)
+paint(PROXY, skirt_grade(co(PROXY))[0], physics=True)
 for o in (BELT, BRIEF, SKIRT):
     o.data.calc_loop_triangles()
     Q = co(o)
@@ -437,8 +517,15 @@ if RENDER:
         shoot("cloth_" + v, d, (0, 0, .76), 1.0, (520, 760))
     shoot("cloth_belt_front", (0, 1, .1), (0, 0, 1.09), .30, (900, 420))
     shoot("cloth_belt_side", (1, .6, .15), (0, 0, 1.09), .30, (900, 420))
+    shoot("cloth_belt_back_close", (0, -1, .1), (0, -.11, 1.10), .20, (900, 520))
+    shoot("skirt_opening", (1, .3, 0), (.16, .05, .80), .50, (520, 760))
+    shoot("skirt_hem_close", (.3, 1, -.25), (.05, .10, .47), .22, (620, 520))
     SKIRT.hide_render = True
     shoot("cloth_noskirt_front", (0, 1, 0), (0, 0, 1.03), .50, (620, 520))
     shoot("cloth_noskirt_back", (0, -1, 0), (0, 0, 1.03), .50, (620, 520))
     for v, d in dict(front=(0, 1, 0), q=(.7, .7, .1), left=(1, 0, 0), back=(0, -1, 0), below=(.15, 1, -.75), above=(0, 1, .8)).items():
         shoot("bandeau_" + v, d, (0, .03, 1.385), .46, (620, 520))
+    shoot("bandeau_clasp_back", (0, -1, .1), (0, -.09, 1.388), .14, (620, 520))
+    shoot("bandeau_bar_close", (0, 1, .05), (0, .15, 1.39), .09, (620, 520))          # the links between the plates
+    shoot("bandeau_band_close", (.6, -1, .1), (.08, -.08, 1.39), .09, (620, 520))     # the back band's links, behind her left side
+    shoot("bandeau_band_edge", (.3, -.4, 1), (.10, -.088, 1.388), .04, (620, 520))

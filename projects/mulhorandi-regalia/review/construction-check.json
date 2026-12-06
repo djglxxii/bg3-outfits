@@ -1,0 +1,110 @@
+{
+  "garment": "construction: MP_Bandeau, MP_Belt, MP_Brief, MP_Skirt",
+  "checks": [
+    {
+      "status": "ok",
+      "check": "MP_Bandeau: thickness",
+      "detail": "81% of the piece has a back layer, median 2.9 mm apart"
+    },
+    {
+      "status": "ok",
+      "check": "MP_Bandeau: edges closed",
+      "detail": "no raw edges"
+    },
+    {
+      "status": "ok",
+      "check": "MP_Belt: thickness",
+      "detail": "79% of the piece has a back layer, median 2.5 mm apart"
+    },
+    {
+      "status": "ok",
+      "check": "MP_Belt: edges closed",
+      "detail": "no raw edges"
+    },
+    {
+      "status": "ok",
+      "check": "MP_Belt: on the tape-measure line",
+      "detail": "deepest -0.2 mm inside the body's hull at x -112 y -85 z 1089 mm, p95 -5.1 mm, 0% of it past 5 mm"
+    },
+    {
+      "status": "ok",
+      "check": "MP_Brief: thickness",
+      "detail": "64% of the piece has a back layer, median 1.4 mm apart"
+    },
+    {
+      "status": "warn",
+      "check": "MP_Brief: edges closed",
+      "detail": "1 open edge loop(s), 974 mm in all: each is a raw cut unless it is turned, bound or hidden under another piece. Longest: 974 mm at x +0 y -20 z 1002 mm"
+    },
+    {
+      "status": "warn",
+      "check": "MP_Skirt: thickness",
+      "detail": "4% of the piece has a back layer, median 2.5 mm apart; it reads as a paper-thin sheet: give it an inner face and closed edges"
+    },
+    {
+      "status": "warn",
+      "check": "MP_Skirt: edges closed",
+      "detail": "1 open edge loop(s), 2790 mm in all: each is a raw cut unless it is turned, bound or hidden under another piece. Longest: 2790 mm at x +28 y +4 z 782 mm"
+    },
+    {
+      "status": "ok",
+      "check": "MP_Skirt: on the tape-measure line",
+      "detail": "deepest -0.5 mm inside the body's hull at x -112 y -85 z 1087 mm, p95 -4.6 mm, 0% of it past 5 mm"
+    }
+  ],
+  "metrics": {},
+  "poses": {},
+  "pieces": {
+    "MP_Bandeau": {
+      "vertices": 1324,
+      "triangles": 2352,
+      "back_layer_percent": 80.7,
+      "thickness_mm_median": 2.9,
+      "open_edge_loops": 0,
+      "open_edge_mm": 0,
+      "edges_meeting_mm": {}
+    },
+    "MP_Belt": {
+      "vertices": 4786,
+      "triangles": 9464,
+      "back_layer_percent": 79.5,
+      "thickness_mm_median": 2.46,
+      "open_edge_loops": 0,
+      "open_edge_mm": 0,
+      "edges_meeting_mm": {},
+      "hull_depth_mm": {
+        "max": -0.2,
+        "p95": -5.1,
+        "share_over_limit_percent": 0.0
+      }
+    },
+    "MP_Brief": {
+      "vertices": 1872,
+      "triangles": 3492,
+      "back_layer_percent": 63.8,
+      "thickness_mm_median": 1.43,
+      "open_edge_loops": 1,
+      "open_edge_mm": 974.4,
+      "edges_meeting_mm": {}
+    },
+    "MP_Skirt": {
+      "vertices": 5017,
+      "triangles": 9792,
+      "back_layer_percent": 3.7,
+      "thickness_mm_median": 2.5,
+      "open_edge_loops": 1,
+      "open_edge_mm": 2790.4,
+      "edges_meeting_mm": {},
+      "hull_depth_mm": {
+        "max": -0.5,
+        "p95": -4.6,
+        "share_over_limit_percent": 0.0
+      }
+    }
+  },
+  "summary": {
+    "fail": 0,
+    "warn": 3,
+    "ok": 7
+  }
+}

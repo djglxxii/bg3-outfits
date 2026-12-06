@@ -4,7 +4,7 @@ Run after tools/skin_kunoichi.py in the same Blender session (or on a workbench 
 
   blender.cmd --background reference/game/workbench/kunoichi.blend --python-exit-code 1
       --python tools/render_kunoichi_poses.py -- frames=run@0.3,sprint@0.4,... [shots=front,back,left,right,hips,...]
-      [out=<folder>] [sheet=<png>] [cols=6] [rig=ELF_F]
+      [out=<folder>] [sheet=<png>] [cols=6] [rig=ELF_F] [hide=KN_Fan,KN_FanCord]
 
 frames: synthetic pose names (skinlib's standard, body, foot and upper poses) or <loop>@<seconds> from the game's loops
 (the tags of tools/check_kunoichi_poses.py). The body's faces in the regions the footwear masks are removed first, as in
@@ -26,7 +26,7 @@ import poserender as pr  # noqa: E402
 import skinlib as sl  # noqa: E402
 
 opts = dict(a.split("=", 1) for a in sys.argv[sys.argv.index("--") + 1:] if "=" in a and not a.startswith("--"))
-OUT = Path(opts.get("out", ROOT / "reference/game/workbench/build-kunoichi-poses"))
+OUT = ROOT / opts.get("out", "reference/game/workbench/build-kunoichi-poses")   # relative to the repository, not Blender's folder
 FRAMES = opts.get("frames", "run@0.3").split(",")
 SHOTS = opts.get("shots", "front,back,left,right").split(",")
 RIG = opts.get("rig", "HUM_F")      # rig=ELF_F: the elves' own idle, walk, run and sprint (as tools/check_kunoichi_poses.py)
@@ -35,6 +35,8 @@ RED, WHITE, WOOD = (0.62, 0.08, 0.07), (0.86, 0.85, 0.82), (0.40, 0.22, 0.12)
 COL = {"KN_Top": RED, "KN_Skirt": RED, "KN_TopBands": WHITE, "KN_TopBow": WHITE, "KN_TopCords": RED, "KN_Sash": WHITE,
        "KN_Brief": WHITE, "KN_Fan": WOOD, "KN_FanCord": WHITE, "KN_Headband": RED,
        "KN_HeadbandTails": RED, "KN_Legging": RED, "KN_LegPiping": WHITE, "KN_Sandals": WHITE, "KN_FootSkin": pr.SKIN}
+for n in filter(None, opts.get("hide", "").split(",")):     # hide=KN_Fan,KN_FanCord: a piece left out of every shot
+    COL.pop(n)
 rig = bpy.data.objects["Armature"]
 body = bpy.data.objects["HUM_F_NKD_Body_A_Mesh"]
 codes = ml.body_region_codes(body, 150)
@@ -68,6 +70,7 @@ VIEWS = {  # name: (piece followed, rest target, direction, ortho scale, near)
     "hips": ("KN_Skirt", (0, .05, .90), (.5, 1, .1), .75, 4.0),
     "hips-back": ("KN_Skirt", (0, -.05, .95), (-.4, -1, .1), .75, 4.0),
     "hips-side": ("KN_Skirt", (.18, 0, .90), (1, .1, .05), .75, 4.0),
+    "seat-above": ("KN_Skirt", (0, -.08, .90), (.1, -1, .65), .55, 4.0),   # the game's camera behind and above her (sneak, 2026-12-06)
     "top": ("KN_Top", (0, .05, 1.42), (.4, 1, .05), .55, 4.0),
     "top-above": ("KN_Top", (0, .05, 1.42), (.3, 1, .9), .55, 4.0),     # for loops that pitch the torso forward
     "top-hem": ("KN_Top", (0, .12, 1.29), (.2, 1, -.6), .22, 4.0),        # the wrap's front hem, from below
@@ -78,6 +81,9 @@ VIEWS = {  # name: (piece followed, rest target, direction, ortho scale, near)
     "knot-side": ("KN_HeadbandTails", (0, -.11, 1.68), (1, -.25, .05), .16, 4.0),
     "fan": ("KN_Fan", (0, -.13, 1.08), (-.6, -1, .1), .55, 4.0),
     "fan-side": ("KN_Fan", (0, -.13, 1.08), (1, -.2, .05), .55, 4.0),
+    "hip-knot": ("KN_FanCord", (.07, -.12, 1.09), (.35, -1, .05), .16, 4.0),        # the hip cord's knot and tails, her back left
+    "fan-above": ("KN_Fan", (0, -.13, 1.12), (.05, -.35, 1), .22, 4.0),        # the hip cord over the fan's guards, from above
+    "hip-knot-side": ("KN_FanCord", (.07, -.12, 1.09), (1, -.3, .05), .16, 4.0),
     "feet": ("KN_Sandals", (.09, .03, .06), (.6, 1, .35), .50, 4.0),
     "legs": ("KN_Legging", (0, 0, .45), (.4, 1, .05), 1.0, 4.0),
     "legs-back": ("KN_Legging", (0, 0, .45), (-.4, -1, .05), 1.0, 4.0),

@@ -1,0 +1,33 @@
+{
+  "garment": "construction: MP_Bandeau",
+  "checks": [
+    {
+      "status": "ok",
+      "check": "MP_Bandeau: thickness",
+      "detail": "78% of the piece has a back layer, median 1.9 mm apart"
+    },
+    {
+      "status": "ok",
+      "check": "MP_Bandeau: edges closed",
+      "detail": "no raw edges"
+    }
+  ],
+  "metrics": {},
+  "poses": {},
+  "pieces": {
+    "MP_Bandeau": {
+      "vertices": 5740,
+      "triangles": 10080,
+      "back_layer_percent": 77.7,
+      "thickness_mm_median": 1.93,
+      "open_edge_loops": 0,
+      "open_edge_mm": 0,
+      "edges_meeting_mm": {}
+    }
+  },
+  "summary": {
+    "fail": 0,
+    "warn": 0,
+    "ok": 2
+  }
+}

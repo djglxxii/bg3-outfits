@@ -1,8 +1,0 @@
-{
-  "comment": "The headband tails are cloth (the user, 2026-12-04). Robe_D's values, as Derethee's bow tails shipped and passed in game; the area's wind on, as on the Mulhorandi skirt (the user, 2026-12-01: 'very slight and looks natural'). The export names the cloth mesh ..._Tails (stage 8).",
-  "meshes": {
-    "Tails": {
-      "AtmosphericWindEnabled": true
-    }
-  }
-}

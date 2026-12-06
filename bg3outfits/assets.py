@@ -269,11 +269,14 @@ def skin_twin(visual: ET.Element, visual_id: str, name: str, skin: dict[str, str
 
 def layer_objects(found_meshes: dict, suffix: str | None, body: str) -> set[str]:
     """The ObjectIDs of the item's second garment: the meshes whose names end in its layer_suffix, and their LODs. At
-    least one, and never all of them. Cloth may be a layer; a proxy is never drawn."""
+    least one, and never all of them. Cloth may be a layer; a proxy is never drawn. A skin twin's own mesh may leave the
+    layer out (the Kunoichi fan, which a tiefling's tail would pass through)."""
     if not suffix:
         return set()
     layer = {object_id for (object_id, _), name in zip(found_meshes["objects"], found_meshes["names"])
              if re.sub(r"_LOD\d+$", "", name).endswith(suffix)}
+    if not layer and body in SKIN_TWINS:
+        return set()
     if not layer:
         raise ValueError(f"{body}: layer_suffix is {suffix} but no mesh name ends in it: "
                          + ", ".join(found_meshes["names"]))
@@ -352,7 +355,7 @@ def cloth_colliders(project: Path) -> dict[str, list[dict]]:
     out = {}
     for body, entry in bodies.items():
         where = f"{path.name} {body}"
-        if body not in RACES:
+        if body not in RACES and body not in SKIN_TWINS:
             raise ValueError(f"{where}: unknown body")
         spheres = entry.get("spheres") if isinstance(entry, dict) else None
         if not isinstance(spheres, list) or not spheres:
@@ -414,7 +417,7 @@ def asset_uuid(m: dict, key: str) -> str:
 
 def meshes(project: Path, m: dict) -> dict[str, Path]:
     found = {}
-    for body in RACES:
+    for body in [*RACES, *SKIN_TWINS]:
         matches = [p for p in (project / "art/mesh").glob(body + ".*")
                    if p.suffix.lower() in {".glb", ".gltf", ".dae", ".gr2"}]
         if len(matches) > 1:
@@ -422,11 +425,17 @@ def meshes(project: Path, m: dict) -> dict[str, Path]:
         if matches:
             found[body] = matches[0]
     if found:
+        # A skin twin's own mesh (TIF_F.glb beside HUM_F.glb): the race draws it in place of the human fit, as the
+        # Kunoichi top without the fan a tiefling's tail would pass through (2026-12-06). It needs its base body's fit.
+        orphans = [twin for twin in found if twin in SKIN_TWINS and SKIN_TWINS[twin][0] not in found]
+        if orphans:
+            raise ValueError(", ".join(f"{t} needs {SKIN_TWINS[t][0]}'s mesh too: it replaces that fit for one race"
+                                       for t in orphans))
         missing = set(m["bodies"]) - set(found)
         if missing:
             raise ValueError("Missing required meshes: " + ", ".join(sorted(missing)))
     unexpected = [p.name for p in (project / "art/mesh").glob("*")
-                  if p.suffix.lower() in {".glb", ".gltf", ".dae", ".gr2"} and p.stem not in RACES]
+                  if p.suffix.lower() in {".glb", ".gltf", ".dae", ".gr2"} and p.stem not in RACES and p.stem not in SKIN_TWINS]
     if unexpected:
         raise ValueError("Mesh filenames must use supported body prefixes: " + ", ".join(unexpected))
     if not found and any(p.suffix.lower() in {".png", ".tga"} for p in (project / "art/textures").glob("*")):
@@ -478,6 +487,9 @@ def build_assets(project: Path, m: dict, src: Path, scratch: Path, found: dict) 
                          + ", ".join(sorted(set(colliders) - authored_bodies)))
     # a collection may build fewer bodies than the item has (build.only_bodies); their spheres stay out
     colliders = {body: spheres for body, spheres in colliders.items() if body in found}
+    # a skin twin's own mesh moves on its base body, so it takes the base body's spheres unless it has its own
+    colliders |= {twin: colliders[SKIN_TWINS[twin][0]] for twin in found
+                  if twin in SKIN_TWINS and twin not in colliders and SKIN_TWINS[twin][0] in colliders}
     collider_bank = None
     # Bodies that read the same texture file share one DDS and one texture resource, named after the first
     # body to use it (RACES order), so a body refitted on one UV layout adds no texture weight to the pak and

@@ -14,10 +14,11 @@ import sys
 from pathlib import Path
 
 ITEMS = {
-    "clothes": ["KN_Top", "KN_TopBands", "KN_TopBow", "KN_TopCords", "KN_Brief", "KN_Skirt", "KN_Sash"],
+    "clothes": ["KN_Top", "KN_TopBands", "KN_TopBow", "KN_TopCords", "KN_Brief", "KN_Skirt", "KN_Sash", "KN_Fan", "KN_FanCord"],
     "footwear": ["KN_Legging", "KN_LegPiping", "KN_Sandals", "KN_FootSkin"],
-    "accessories": ["KN_Fan", "KN_FanCord", "KN_Headband", "KN_HeadbandTails"],
+    "accessories": ["KN_Headband", "KN_HeadbandTails"],
 }
+# the fan and its hip cord moved from the accessories to the clothes on 2026-12-06 (the Top, Skirt and Fan)
 # what is worn with the item in its views, so it is seen where it sits (drawn plain grey)
 WITH = {"clothes": ["KN_Legging", "KN_LegPiping", "KN_Sandals", "KN_FootSkin"],
         "footwear": ["KN_Brief"],
@@ -194,6 +195,18 @@ def render(opts):
                   ("top-nape-closure", (0, -.04, topz - .03), (0, -1, .3), .16),
                   ("top-front-lap", (0, .12, 1.30), (0, 1, .05), .30),
                   ("brief-hip-cord-her-right", (-.15, .05, 1.08), (-1, .5, .1), .20)]
+        fan = mean(ob["KN_Fan"], lambda q: q[:, 2] > 0)
+        close += [("fan-in-hip-cord-back", fan, (0, -1, .1), .30), ("fan-side", fan, (1, -.2, .05), .30),
+                  ("fan-top-at-cord", (fan[0], fan[1], fan[2] + .06), (.5, -1, .4), .14),
+                  ("hip-cord-front", (0, .08, 1.10), (0, 1, .1), .30), ("hip-cord-her-left", (.17, 0, 1.10), (1, 0, .1), .26),
+                  ("hip-cord-over-brief-cord-her-right", (-.15, -.007, 1.10), (-1, .2, .3), .08)]
+        # the opened fan (2026-12-06): the rivet and the stick tails at the pivot, the pleated leaf's top edge; the hip
+        # cord's knot and its two tails, her back left beside the fan
+        piv = mean(ob["KN_Fan"], lambda q: q[:, 2] < q[:, 2].min() + .01)
+        close += [("fan-pivot-rivet", piv, (.3, -1, .1), .06), ("fan-pivot-from-her-right", piv, (-1, -.3, .1), .06),
+                  ("fan-leaf-top", (fan[0], fan[1], P(ob["KN_Fan"])[:, 2].max() - .02), (.2, -1, .6), .12),
+                  ("hip-cord-knot", (.07, -.12, 1.10), (.35, -1, .05), .10),
+                  ("hip-cord-knot-side", (.07, -.12, 1.10), (1, -.3, .05), .10)]
     elif item == "footwear":
         for s, side in ((1, "her-left"), (-1, "her-right")):
             close += [(f"sandal-top-{side}", (s * .09, .05, .04), (s * .3, 1, .9), .20),
@@ -211,12 +224,8 @@ def render(opts):
                       (f"no-sandal-toe-edge-{side}", (s * .1, .09, .035), (s * .2, 1, .7), .14, bare),
                       (f"no-sandal-stirrup-under-arch-{side}", (s * .09, 0, .02), (s * .3, .2, -1), .28, bare - {body})]
     else:
-        fan = mean(ob["KN_Fan"], lambda q: q[:, 2] > 0)
         hz = P(ob["KN_Headband"])[:, 2].mean()
-        close += [("fan-in-hip-cord-back", fan, (0, -1, .1), .30), ("fan-side", fan, (1, -.2, .05), .30),
-                  ("fan-top-at-cord", (fan[0], fan[1], fan[2] + .06), (.5, -1, .4), .14),
-                  ("hip-cord-front", (0, .08, 1.10), (0, 1, .1), .30), ("hip-cord-her-left", (.17, 0, 1.10), (1, 0, .1), .26),
-                  ("headband-back-knot", (0, -.08, hz), (0, -1, .1), .22), ("headband-front", (0, .08, hz), (0, 1, .05), .24),
+        close += [("headband-back-knot", (0, -.08, hz), (0, -1, .1), .22), ("headband-front", (0, .08, hz), (0, 1, .05), .24),
                   ("headband-tails", (0, -.1, hz - .12), (.5, -1, 0), .36)]
     clay()
     for name, t, d, s, *shown in close:

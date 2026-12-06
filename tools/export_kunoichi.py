@@ -6,12 +6,16 @@ cloth tails as tools/export_dorothy.py and the A/B test as tools/export_dragon_o
   and hand colliders. No distance versions (a cloth item).
 - The Leggings and Sandals (projects/kunoichi-footwear): Body, and Skin (KN_FootSkin, the body's own feet and shins,
   lifted onto the sole: Larian geometry, so the GLB is git-ignored).
-- The Fan and Headband: Body (fan, its cord, the headband and its knot) and Tails (KN_HeadbandTails), flagged Cloth,
-  COLOR_0 red from KN_ClothFree (0 pinned at the knot, 1 free; tools/skin_kunoichi.py). Exported once and written to
-  both test projects under their own module names: A (projects/kunoichi-accessories) with every collider in
-  art/cloth_collider.json, B (projects/kunoichi-accessories-b) without the upper-back capsules (the user, 2026-12-04:
-  "Go with A": both in one bag, judged by crouching into the sneak in game). Their maps, material.json and cloth.json
-  are A's. Items with a cloth mesh get no distance versions (the builder refuses them).
+- The fan joined the Top and Skirt on 2026-12-06 (the user: the fan is part of the costume, "call it Top, Skirt and
+  Fan"): Fan (KN_Fan and KN_FanCord) on its own maps, the Fan and Headband's (layer_suffix "_Fan", Fan_BM...), and
+  art/mesh/TIF_F.glb, the same item without the Fan, which tieflings draw: her tail would pass through the fan
+  (bg3outfits.assets.meshes, skin twins).
+- The Headband (was the Fan and Headband): Body (the headband and its knot) and Tails (KN_HeadbandTails), flagged Cloth,
+  COLOR_0 red from KN_ClothFree (0 pinned at the knot, 1 free; tools/skin_kunoichi.py). Test items, in one bag:
+  until 2026-12-06 one mesh with and without the upper-back colliders (both rested inside her back in game); in
+  1.0.0.27 long tails against short, and the user picked the short ones; in 1.0.0.28 two pulls toward the skinned
+  shape, and the user picked AnimDriveSpringForce 200 over 50 ("Let's go with the stiffer tails"). One item since
+  1.0.0.29: projects/kunoichi-accessories, KN_HeadbandTails the short tails, cloth.json AnimDriveSpringForce 200. Items with a cloth mesh get no distance versions (the builder refuses them).
 
   blender.cmd --background reference/game/workbench/kunoichi.blend --python-exit-code 1 --python tools/export_kunoichi.py
       -- [--item clothes|footwear|accessories]
@@ -42,7 +46,49 @@ CLOTH_PARAMS = {"AnimDriveSpringForce": 25, "StiffnessFrequency": 200, "Damping"
 # [example: the Mulhorandi wrap's, a close skirt on a graded proxy with the area's wind, passed in game: "very slight
 # and looks natural. definitely keep this"]
 JOINTS_BODY, JOINTS_SKIRT = 5257, 108                   # 1.0.0.14: see the clothes' export below
-UPPER_BACK = ("KN_UpperBack", "KN_UpperBack_L", "KN_UpperBack_R")    # test B goes without these
+FAN = ["KN_Fan", "KN_FanCord"]          # the Top, Skirt and Fan's second set (2026-12-06); kept in KN_Accessories to be painted
+JOINTS_FAN, JOINTS_FAN_WITH = 2458, {"Body": 152}   # the fan's crossings at rest. Its own since the opened fan and the
+# knotted hip cord (1.0.0.25, 2026-12-06): 2209 the fan's (the rivet through the stick stack, the inner sticks' tops
+# inside the pleated leaf) and 249 the cord's (the ring's ends and the tails' tops inside the knot ball, the tails' tops
+# inside their end knots), both as ml.crossings counted them on the workbench; none between the fan and its cord, none
+# with the Skirt (1.0.0.24: none of its own). With the Body 152 (80 pairs on the workbench): its hip cord over the
+# brief's hip string at her open hips (x +-0.15, z 1.10), two cords crossing, sunk 0.9 mm at most. In both items since
+# 1.0.0.14, unseen while they were apart.
+
+
+def second_bone(obj, rig, bone, weight):
+    """A mesh on one bone loses its weights in Divine and stays at rest in game (skinning.md, "Rigid items"); the
+    builder refuses it. Give the hidden vertex, the inner face's furthest back (between the band and the skull, under
+    the hair), `weight` of `bone`: the smallest that survives the byte format with a step to spare, as the Aerobics
+    headband and the Y2K lenses (tools/export_aerobics.py second_bone, which passed in game)."""
+    from mathutils import Vector
+    me = obj.data
+    groups = {g.index: g.name for g in obj.vertex_groups}
+    held = {groups[g.group] for v in me.vertices for g in v.groups if g.weight > 0}
+    if len(held) != 1:
+        raise RuntimeError(f"{obj.name}: expected one bone, found {sorted(held)}")
+    first = held.pop()
+    M = obj.matrix_world
+    P = [M @ v.co for v in me.vertices]
+    centre = sum(P, Vector()) / len(P)
+    N = [(M.to_3x3() @ v.normal).normalized() for v in me.vertices]
+    inner = [i for i in range(len(P)) if N[i].dot(P[i] - centre) < 0]
+    low = min(inner, key=lambda i: P[i].y)
+    g = obj.vertex_groups.get(bone) or obj.vertex_groups.new(name=bone)
+    obj.vertex_groups[first].add([low], 1 - weight, "REPLACE")
+    g.add([low], weight, "REPLACE")
+    r = (P[low] - rig.matrix_world @ rig.data.bones[first].head_local).length
+    out(f"{obj.name}: vertex {low} of {len(P)} at ({P[low].x:.4f}, {P[low].y:.4f}, {P[low].z:.4f}), inner face, "
+        f"{first} {1 - weight:.4f} + {bone} {weight:.4f}; strays at most {weight * r * 1000 * 1.05:.2f} mm (60 deg turn)")
+
+
+def fan_material(mj):
+    """The Top, Skirt and Fan's material settings with the fan's set: layer_suffix, and the fan wood's Leather_Primary,
+    the Headband's (the clothes have no leather of their own). Shared with tools/texture_kunoichi.py."""
+    acc = json.loads((ROOT / "projects/kunoichi-accessories/art/material.json").read_text(encoding="utf-8"))
+    mj["layer_suffix"] = "_Fan"
+    mj["colors"]["Leather_Primary"] = acc["colors"]["Leather_Primary"]
+    return mj
 
 
 def out(*a):
@@ -65,7 +111,9 @@ def cloth_paint(o, attr):
 
 
 if ONLY in (None, "clothes"):
-    P_ = ROOT / "projects/kunoichi-clothes"
+    # --clothes-project=<slug>: write the clothes to a test project under its own module name (an A/B of the skirt's
+    # paint: run tools/skin_kunoichi.py --only=clothes --skirt-ease=... first in the same session, without --save)
+    P_ = ROOT / "projects" / (ARGS[ARGS.index("--clothes-project") + 1] if "--clothes-project" in ARGS else "kunoichi-clothes")
     module = json.loads((P_ / "outfit.json").read_text(encoding="utf-8"))["module"]
     held = {o.name for o in bpy.data.collections["KN_Clothes"].objects if o.type == "MESH"}
     assert held == set(CLOTHES) | {"KN_Skirt"}, held
@@ -75,6 +123,8 @@ if ONLY in (None, "clothes"):
     named = lambda s: f"{BODY}_ARM_{module}_{s}"        # noqa: E731
     body = xl.build(named("Body"), CLOTHES, mat, rig)
     bpy.context.window.scene = main
+    fan = xl.build(named("Fan"), FAN, mat, rig)
+    bpy.context.window.scene = main
     skirt = xl.build(named("Skirt"), ["KN_Skirt"], mat, rig)
     bpy.context.window.scene = main
     free = cloth_paint(skirt, "KN_ClothFree")
@@ -83,7 +133,7 @@ if ONLY in (None, "clothes"):
     grade = cloth_paint(proxy, "KN_ClothFree")
     out(f"Skirt: {int(free.sum())} of {len(free)} vertices free; Skirt_Proxy: {len(grade)} particles, {int((grade >= 1).sum())} free, "
         f"{int(((grade > 0) & (grade < 1)).sum())} graded")
-    built = [(body, False, False), (skirt, True, False), (proxy, True, True)]
+    built = [(body, False, False), (fan, False, False), (skirt, True, False), (proxy, True, True)]
     for order, (o, cloth, physics) in enumerate(built, 1):
         lp = o.data.ls_properties
         lp.rigid, lp.lod, lp.lod_distance, lp.export_order, lp.cloth = False, 0, 0.0, order, cloth
@@ -97,10 +147,11 @@ if ONLY in (None, "clothes"):
     # 1271, the sash's knot on the brief's hip cord 4: 5431 summed, 5379 joined; Body x Skirt 102
     # 1.0.0.14 final (drape h: level hem, tighter channel top; the sash's open-hip spans and knot 2.5 mm out): the sash
     # 1154, none on the brief: 5310 summed, 5257 joined; Body x Skirt 108
-    own, pairs = ml.crossings({o.name: ml.world_mesh(o, True) for o, _, _ in built[:2]})
+    own, pairs = ml.crossings({o.name: ml.world_mesh(o, True) for o, _, _ in built[:3]})
     out("crossing triangle pairs at rest: own", own, "between", pairs)
-    if {k: v for k, v in own.items() if v} != {named("Body"): JOINTS_BODY} or \
-            {frozenset(k): v for k, v in pairs.items() if v} != {frozenset((named("Body"), named("Skirt"))): JOINTS_SKIRT}:
+    if {k: v for k, v in own.items() if v} != {named("Body"): JOINTS_BODY, **({named("Fan"): JOINTS_FAN} if JOINTS_FAN else {})} or \
+            {frozenset(k): v for k, v in pairs.items() if v} != {frozenset((named("Body"), named("Skirt"))): JOINTS_SKIRT,
+                                                                 **{frozenset((named("Fan"), named(k))): v for k, v in JOINTS_FAN_WITH.items()}}:
         raise RuntimeError("the clothes' crossings at rest differ from the workbench's count")
     ns = xl.checks()
     ex = bpy.data.scenes.new("Export_" + module)
@@ -119,7 +170,8 @@ if ONLY in (None, "clothes"):
     for o, cloth, physics in built:
         data = ns["check"](o.name, poses=False, cloth=cloth)
         print("\n".join("OUT " + line for line in ns["format_report"](data).splitlines()))
-        fn = "export-check.json" if not cloth else ("export-check-proxy.json" if physics else "export-check-skirt.json")
+        fn = ("export-check-fan.json" if o is fan else "export-check.json") if not cloth else \
+            ("export-check-proxy.json" if physics else "export-check-skirt.json")
         (P_ / "review" / fn).write_text(json.dumps(data, indent=2), encoding="utf-8")
         for c in data["checks"]:                     # counted above, exactly
             if c["status"] == "fail" and c["check"] == "no self-intersecting faces":
@@ -128,18 +180,28 @@ if ONLY in (None, "clothes"):
         if fails:
             raise RuntimeError(f"{o.name}: check_garment FAIL: {fails}")
     first = P_ / f"art/mesh/{BODY}.glb"
-    assert bpy.ops.export_scene.gltf(filepath=str(first), export_format="GLB", export_materials="NONE", use_selection=True,
-                                     use_active_scene=True, export_tangents=True, export_animations=False,
-                                     export_vertex_color="ACTIVE") == {"FINISHED"}
-    blob = first.read_bytes()
-    g = json.loads(blob[20:20 + int.from_bytes(blob[12:16], "little")])
-    for m in g["meshes"]:
-        pr = m["primitives"][0]
-        nv = g["accessors"][pr["attributes"]["POSITION"]]["count"]
-        colour = "COLOR_0" in pr["attributes"]
-        out(m["name"], nv, "vertices,", g["accessors"][pr["indices"]]["count"] // 3, "triangles, COLOR_0", colour)
-        assert nv <= xl.LIMIT and colour == ("_Skirt" in m["name"]), m["name"]
-    assert [m["name"].rsplit("_", 1)[-1] for m in g["meshes"]][-1] == "Proxy", "the proxy must be last"
+    for glb, with_fan in ((first, True), (P_ / "art/mesh/TIF_F.glb", False)):     # tieflings: the item without the fan
+        fan.select_set(with_fan)
+        assert bpy.ops.export_scene.gltf(filepath=str(glb), export_format="GLB", export_materials="NONE", use_selection=True,
+                                         use_active_scene=True, export_tangents=True, export_animations=False,
+                                         export_vertex_color="ACTIVE") == {"FINISHED"}
+        blob = glb.read_bytes()
+        g = json.loads(blob[20:20 + int.from_bytes(blob[12:16], "little")])
+        for m in g["meshes"]:
+            pr = m["primitives"][0]
+            nv = g["accessors"][pr["attributes"]["POSITION"]]["count"]
+            colour = "COLOR_0" in pr["attributes"]
+            out(glb.name, m["name"], nv, "vertices,", g["accessors"][pr["indices"]]["count"] // 3, "triangles, COLOR_0", colour)
+            assert nv <= xl.LIMIT and colour == ("_Skirt" in m["name"]), m["name"]
+        names = [m["name"].rsplit("_", 1)[-1] for m in g["meshes"]]
+        assert names[-1] == "Proxy" and ("Fan" in names) == with_fan, names
+    # the fan's maps: the Headband's (the fan is painted on that atlas, tools/texture_kunoichi.py --item accessories), and
+    # the material settings the second set needs (the texture script writes the same for the clothes)
+    for k in ("BM", "NM", "PM", "MSK"):
+        shutil.copyfile(ROOT / f"projects/kunoichi-accessories/art/textures/{k}.png", P_ / f"art/textures/Fan_{k}.png")
+    mj = json.loads((P_ / "art/material.json").read_text(encoding="utf-8"))
+    mj = fan_material(mj)
+    (P_ / "art/material.json").write_text(json.dumps(mj, indent=2) + "\n", encoding="utf-8", newline="\n")
     (P_ / "art/cloth.json").write_text(json.dumps({"comment": "The area's wind moves both panels (agreed 2026-12-05); "
                                                    "the Mulhorandi wrap's drive, which passed in game",
                                                    "meshes": {"Skirt": CLOTH_PARAMS}}, indent=2) + "\n", encoding="utf-8")
@@ -183,99 +245,87 @@ if ONLY in (None, "footwear"):
     # themselves 43 (inside the toe corners and behind the calf), the top band's inner leg 2. The skin piece's own 6
     # and the toes on the footbed 584 as before.
 if ONLY in (None, "accessories"):
-    A, B = ROOT / "projects/kunoichi-accessories", ROOT / "projects/kunoichi-accessories-b"
-    module = json.loads((A / "outfit.json").read_text(encoding="utf-8"))["module"]
+    # the Headband: the headband and its knot (Body) and the short tails (Tails, cloth)
+    A = ROOT / "projects/kunoichi-accessories"
     held = {o.name for o in bpy.data.collections["KN_Accessories"].objects if o.type == "MESH"}
-    body_pieces = ["KN_Fan", "KN_FanCord", "KN_Headband"]
-    assert held == set(body_pieces) | {"KN_HeadbandTails"}, held
+    body_pieces = ["KN_Headband"]                        # the fan went to the Top, Skirt and Fan (2026-12-06)
+    assert held == set(body_pieces) | set(FAN) | {"KN_HeadbandTails"}, held
     main = bpy.context.window.scene
     rig = bpy.data.objects["Armature"]
     mat = bpy.data.materials.get(MAT) or bpy.data.materials.new(MAT)
-    named = lambda s: f"{BODY}_ARM_{module}_{s}"        # noqa: E731
-    body = xl.build(named("Body"), body_pieces, mat, rig)
-    bpy.context.window.scene = main
-    src = bpy.data.objects["KN_HeadbandTails"]
-    free = np.empty(len(src.data.vertices), np.float32)
-    src.data.attributes["KN_ClothFree"].data.foreach_get("value", free)
-    assert np.all((free == 0) | (free == 1)), "KN_ClothFree must be 0 or 1"
-    tails = xl.join([xl.prepare("KN_HeadbandTails", mat)], named("Tails"), rig)
-    me = tails.data
-    corner = np.empty(len(me.loops), np.int32)
-    me.loops.foreach_get("vertex_index", corner)
-    cols = np.zeros((len(me.loops), 4), np.float32)
-    cols[:, 0], cols[:, 3] = free[corner], 1.0
-    ca = me.color_attributes.new("Col", "BYTE_COLOR", "CORNER")
-    ca.data.foreach_set("color", cols.ravel())
-    me.color_attributes.active_color = ca
-    me.color_attributes.render_color_index = me.color_attributes.find(ca.name)
-    out(f"Tails: {int(free.sum())} free, {int((free == 0).sum())} pinned vertices")
-    built = [(body, False), (tails, True)]
-    for order, (o, cloth) in enumerate(built, 1):
-        lp = o.data.ls_properties
-        lp.rigid, lp.lod, lp.lod_distance, lp.export_order, lp.cloth = False, 0, 0.0, order, cloth
-    # crossings at rest by design, as stage 4 counted them (stage4-poses.json "rest"): the headband's knot 32, the tails'
-    # own knot 151, and the tails' pinned top inside the knot 263
-    own, pairs = ml.crossings({o.name: ml.world_mesh(o, True) for o, _ in built})
-    out("crossing triangle pairs at rest: own", own, "between", pairs)
-    if own != {named("Body"): 32, named("Tails"): 151} or {frozenset(k): v for k, v in pairs.items()} != {frozenset((named("Body"), named("Tails"))): 263}:
-        raise RuntimeError("the accessories' crossings at rest differ from stage 4's")
-    ns = xl.checks()
-    ex = bpy.data.scenes.new("Export_" + module)
-    for o, _ in built:
-        main.collection.objects.unlink(o)
-        ex.collection.objects.link(o)
-    ex.collection.objects.link(rig)
-    bpy.context.window.scene = ex
-    for o in ex.objects:
-        o.hide_set(False)
-        o.select_set(True)
-    bpy.context.view_layer.objects.active = body
-    lp = ex.ls_properties
-    lp.game, lp.root_model_name, lp.xflip_on_export, lp.metadata_version = "bg3", f"{BODY}_{module}_Rig", False, 3
-    (A / "review").mkdir(exist_ok=True)
-    for o, cloth in built:
-        data = ns["check"](o.name, poses=False, cloth=cloth)
-        print("\n".join("OUT " + line for line in ns["format_report"](data).splitlines()))
-        (A / "review" / ("export-check-tails.json" if cloth else "export-check.json")).write_text(json.dumps(data, indent=2), encoding="utf-8")
-        for c in data["checks"]:                     # counted above, exactly
-            if c["status"] == "fail" and c["check"] == "no self-intersecting faces":
-                c["status"], c["detail"] = "warn", c["detail"] + "; by design: the knot's crossings, counted above"
-        fails = [c for c in data["checks"] if c["status"] == "fail"]
-        if fails:
-            raise RuntimeError(f"{o.name}: check_garment FAIL: {fails}")
-    first = A / f"art/mesh/{BODY}.glb"
-    assert bpy.ops.export_scene.gltf(filepath=str(first), export_format="GLB", export_materials="NONE", use_selection=True,
-                                     use_active_scene=True, export_tangents=True, export_animations=False,
-                                     export_vertex_color="ACTIVE") == {"FINISHED"}
-    blob = first.read_bytes()
-    size = int.from_bytes(blob[12:16], "little")
-    g = json.loads(blob[20:20 + size])
-    for m in g["meshes"]:
-        p = m["primitives"][0]
-        n = g["accessors"][p["attributes"]["POSITION"]]["count"]
-        colour = "COLOR_0" in p["attributes"]
-        out(m["name"], n, "vertices,", g["accessors"][p["indices"]]["count"] // 3, "triangles, COLOR_0", colour)
-        assert n <= xl.LIMIT and colour == m["name"].endswith("_Tails"), m["name"]
-    # test B: the same GLB under its own module's names (the JSON chunk rewritten, padded to four bytes), A's maps and
-    # settings, and A's colliders without the upper back's
-    mod_b = json.loads((B / "outfit.json").read_text(encoding="utf-8"))["module"]
-    text = json.dumps(g, separators=(",", ":")).replace(module, mod_b).encode("utf-8")
-    text += b" " * (-len(text) % 4)
-    rest = blob[20 + size:]
-    (B / "art/mesh").mkdir(parents=True, exist_ok=True)
-    (B / f"art/mesh/{BODY}.glb").write_bytes(blob[:8] + (20 + len(text) + len(rest)).to_bytes(4, "little")
-                                             + len(text).to_bytes(4, "little") + blob[16:20] + text + rest)
-    (B / "art/textures").mkdir(parents=True, exist_ok=True)
-    for f in ("BM.png", "NM.png", "PM.png", "MSK.png"):
-        shutil.copy(A / "art/textures" / f, B / "art/textures" / f)
-    for f in ("material.json", "cloth.json"):
-        shutil.copy(A / "art" / f, B / "art" / f)
-    col = json.loads((A / "art/cloth_collider.json").read_text(encoding="utf-8"))
-    col["comment"] = "Test B: test A's colliders (projects/kunoichi-accessories) without the upper-back capsules. " + col["comment"]
-    for b in col["bodies"].values():
-        b["spheres"] = [s for s in b["spheres"] if s["name"] not in UPPER_BACK]
-        for s in b["spheres"]:
-            s["links"] = [k for k in s["links"] if k not in UPPER_BACK]
-    (B / "art/cloth_collider.json").write_text(json.dumps(col, indent=2) + "\n", encoding="utf-8", newline="\n")
-    out("exported", first, "and", B / f"art/mesh/{BODY}.glb", "B spheres", [s["name"] for s in col["bodies"]["HUM_F"]["spheres"]])
-    bpy.context.window.scene = main
+    # crossings at rest by design, all inside the knot: since the tied knot (1.0.0.30) the band, the gathered core and
+    # the slanted wrap 392 (the ball's 32 before), the tails' gathered tops 62 (151), and the tails' pinned tops in the knot
+    # 266 (265)
+    JOINTS_BODY_HB = 392
+    JOINTS_TAILS = {"KN_HeadbandTails": (62, 266)}
+    for P_, tails_src in ((A, "KN_HeadbandTails"),):
+        module = json.loads((P_ / "outfit.json").read_text(encoding="utf-8"))["module"]
+        named = lambda s, m=module: f"{BODY}_ARM_{m}_{s}"        # noqa: E731
+        body = xl.build(named("Body"), body_pieces, mat, rig)
+        bpy.context.window.scene = main
+        second_bone(body, rig, "Neck_M", 2 / 255)     # the headband alone is all Head_M (the fan carried the other bones)
+        src = bpy.data.objects[tails_src]
+        free = np.empty(len(src.data.vertices), np.float32)
+        src.data.attributes["KN_ClothFree"].data.foreach_get("value", free)
+        assert np.all((free == 0) | (free == 1)), "KN_ClothFree must be 0 or 1"
+        tails = xl.join([xl.prepare(tails_src, mat)], named("Tails"), rig)
+        me = tails.data
+        corner = np.empty(len(me.loops), np.int32)
+        me.loops.foreach_get("vertex_index", corner)
+        cols = np.zeros((len(me.loops), 4), np.float32)
+        cols[:, 0], cols[:, 3] = free[corner], 1.0
+        ca = me.color_attributes.new("Col", "BYTE_COLOR", "CORNER")
+        ca.data.foreach_set("color", cols.ravel())
+        me.color_attributes.active_color = ca
+        me.color_attributes.render_color_index = me.color_attributes.find(ca.name)
+        out(f"{module} Tails ({tails_src}): {int(free.sum())} free, {int((free == 0).sum())} pinned vertices")
+        built = [(body, False), (tails, True)]
+        for order, (o, cloth) in enumerate(built, 1):
+            lp = o.data.ls_properties
+            lp.rigid, lp.lod, lp.lod_distance, lp.export_order, lp.cloth = False, 0, 0.0, order, cloth
+        own, pairs = ml.crossings({o.name: ml.world_mesh(o, True) for o, _ in built})
+        out("crossing triangle pairs at rest: own", own, "between", pairs)
+        j_own, j_knot = JOINTS_TAILS[tails_src]
+        if own != {named("Body"): JOINTS_BODY_HB, named("Tails"): j_own} or \
+                {frozenset(k): v for k, v in pairs.items()} != {frozenset((named("Body"), named("Tails"))): j_knot}:
+            raise RuntimeError("the accessories' crossings at rest differ from stage 4's")
+        ns = xl.checks()
+        ex = bpy.data.scenes.new("Export_" + module)
+        for o, _ in built:
+            main.collection.objects.unlink(o)
+            ex.collection.objects.link(o)
+        ex.collection.objects.link(rig)
+        bpy.context.window.scene = ex
+        for o in ex.objects:
+            o.hide_set(False)
+            o.select_set(True)
+        bpy.context.view_layer.objects.active = body
+        lp = ex.ls_properties
+        lp.game, lp.root_model_name, lp.xflip_on_export, lp.metadata_version = "bg3", f"{BODY}_{module}_Rig", False, 3
+        (P_ / "review").mkdir(exist_ok=True)
+        for o, cloth in built:
+            data = ns["check"](o.name, poses=False, cloth=cloth)
+            print("\n".join("OUT " + line for line in ns["format_report"](data).splitlines()))
+            (P_ / "review" / ("export-check-tails.json" if cloth else "export-check.json")).write_text(json.dumps(data, indent=2), encoding="utf-8")
+            for c in data["checks"]:                     # counted above, exactly
+                if c["status"] == "fail" and c["check"] == "no self-intersecting faces":
+                    c["status"], c["detail"] = "warn", c["detail"] + "; by design: the knot's crossings, counted above"
+            fails = [c for c in data["checks"] if c["status"] == "fail"]
+            if fails:
+                raise RuntimeError(f"{o.name}: check_garment FAIL: {fails}")
+        glb = P_ / f"art/mesh/{BODY}.glb"
+        glb.parent.mkdir(parents=True, exist_ok=True)
+        assert bpy.ops.export_scene.gltf(filepath=str(glb), export_format="GLB", export_materials="NONE", use_selection=True,
+                                         use_active_scene=True, export_tangents=True, export_animations=False,
+                                         export_vertex_color="ACTIVE") == {"FINISHED"}
+        blob = glb.read_bytes()
+        size = int.from_bytes(blob[12:16], "little")
+        g = json.loads(blob[20:20 + size])
+        for m in g["meshes"]:
+            p = m["primitives"][0]
+            n = g["accessors"][p["attributes"]["POSITION"]]["count"]
+            colour = "COLOR_0" in p["attributes"]
+            out(m["name"], n, "vertices,", g["accessors"][p["indices"]]["count"] // 3, "triangles, COLOR_0", colour)
+            assert n <= xl.LIMIT and colour == m["name"].endswith("_Tails"), m["name"]
+        out("exported", glb)
+        bpy.context.window.scene = main

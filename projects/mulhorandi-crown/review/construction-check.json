@@ -1,0 +1,33 @@
+{
+  "garment": "construction: MP_Crown",
+  "checks": [
+    {
+      "status": "ok",
+      "check": "MP_Crown: thickness",
+      "detail": "93% of the piece has a back layer, median 1.9 mm apart"
+    },
+    {
+      "status": "ok",
+      "check": "MP_Crown: edges closed",
+      "detail": "no raw edges"
+    }
+  ],
+  "metrics": {},
+  "poses": {},
+  "pieces": {
+    "MP_Crown": {
+      "vertices": 1460,
+      "triangles": 2912,
+      "back_layer_percent": 93.4,
+      "thickness_mm_median": 1.86,
+      "open_edge_loops": 0,
+      "open_edge_mm": 0,
+      "edges_meeting_mm": {}
+    }
+  },
+  "summary": {
+    "fail": 0,
+    "warn": 0,
+    "ok": 2
+  }
+}

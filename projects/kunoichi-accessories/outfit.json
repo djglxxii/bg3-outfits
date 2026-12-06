@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
   "module": "KunoichiAccessories",
-  "name": "Kunoichi Fan and Headband A",
+  "name": "Kunoichi Headband",
   "author": "djgLXXII",
-  "description": "Test A: the headband tails fall against the neck, the bow and the upper back.",
+  "description": "A headband tied at the back, with ribbon tails.",
   "version": [
     1,
     0,
