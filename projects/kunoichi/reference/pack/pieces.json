@@ -1,234 +1,649 @@
 {
  "outfit": "Kunoichi Outfit",
- "file_version": "trial 1, 2026-12-06: written after the build from objects.md, targets.json and the three audits (build 1.0.0.30), to try the format. A new outfit would write it at intake.",
+ "file_version": "trial 2, 2026-12-06: trial 1 was written after the build from objects.md, targets.json and the three audits (build 1.0.0.30). Trial 2 corrects it from the built mesh (reference/game/workbench/kunoichi.blend) and the build scripts, after a fresh inspector read trial 1. A new outfit would write this file at intake.",
  "source": "../source/source.jpg (front view only) and the pack views beside this file. Where a picture and this file disagree, this file wins; where this file and the user disagree, the user wins.",
- "units": {"heights": "cm above the sole", "sizes": "mm", "sides": "the wearer's left and right"},
- "evidence_key": ["seen", "inferred", "made", "guess", "choice", "user"],
- "fit_key": {"hangs": "falls from what holds it, on the tape-measure line", "tight": "on the skin", "taut": "drawn between two holds", "rigid": "keeps its own shape"},
-
+ "units": {
+  "heights": "cm above the sole",
+  "sizes": "mm",
+  "sides": "the wearer's left and right"
+ },
+ "evidence_key": [
+  "seen",
+  "inferred",
+  "made",
+  "guess",
+  "choice",
+  "user"
+ ],
+ "fit_key": {
+  "hangs": "falls from what holds it, on the tape-measure line",
+  "tight": "on the skin",
+  "taut": "drawn between two holds",
+  "rigid": "keeps its own shape"
+ },
  "stations": {
-  "top_hem_front": [128.2, 130.1],
-  "top_hem_back": [127.0, 128.6],
+  "top_hem_front": [
+   128.2,
+   130.1
+  ],
+  "top_hem_back": [
+   127.0,
+   128.6
+  ],
+  "lacing_eyelets": [
+   137.3,
+   133.8,
+   130.3
+  ],
+  "front_channel_top": 109.8,
+  "back_channel_top": 113.0,
   "skirt_seam_front": 107.3,
-  "skirt_seam_sides": 110.5,
   "skirt_seam_back": 109.2,
+  "skirt_hem_front": 77.9,
+  "skirt_hem_back": 76.2,
   "leggings_top": 77.8,
-  "fan": [98.0, 125.0]
+  "fan": [
+   97.9,
+   119.6
+  ]
  },
-
  "items": {
-  "kunoichi-clothes": {"name": "Kunoichi Top, Skirt and Fan", "slot": "camp clothes", "half": "top", "bodies": ["HUM_F"], "variants": {"TIF_F": "without fan and fan_cord (the tail would pass through the fan)"}},
-  "kunoichi-footwear": {"name": "Kunoichi Leggings and Sandals", "slot": "camp shoes", "half": "bottom", "bodies": ["HUM_F"]},
-  "kunoichi-accessories": {"name": "Kunoichi Headband", "slot": "underwear", "half": "optional extra", "bodies": ["HUM_F"]}
+  "kunoichi-clothes": {
+   "name": "Kunoichi Top, Skirt and Fan",
+   "slot": "camp clothes",
+   "half": "top",
+   "bodies": [
+    "HUM_F"
+   ],
+   "variants": {
+    "TIF_F": "without fan and fan_cord (the tail would pass through the fan)"
+   }
+  },
+  "kunoichi-footwear": {
+   "name": "Kunoichi Leggings and Sandals",
+   "slot": "camp shoes",
+   "half": "bottom",
+   "bodies": [
+    "HUM_F"
+   ]
+  },
+  "kunoichi-accessories": {
+   "name": "Kunoichi Headband",
+   "slot": "underwear",
+   "half": "optional extra",
+   "bodies": [
+    "HUM_F"
+   ]
+  }
  },
-
  "pieces": {
   "top_panels": {
    "what": "Halter wrap crop top: two front panels crossing, her left over her right",
    "object": "a fitted shell over the bust, drafted and draped to measure",
-   "item": "kunoichi-clothes", "mesh": "KN_Top", "evidence": "seen", "fit": "hangs",
+   "item": "kunoichi-clothes",
+   "mesh": "KN_Top",
+   "evidence": "seen",
+   "fit": "hangs",
    "fit_note": "from the bust, taut under it; the V edge lies on the breastbone as a surplice neckline does",
-   "held_by": ["top_bands (sewn to every edge)", "hook_and_eye (the collar at the nape)", "side_lacing"],
-   "thickness": {"layers": 2, "mm": 1.5},
+   "held_by": [
+    "top_bands (sewn to every edge)",
+    "hook_and_eye (the collar at the nape)",
+    "side_lacing"
+   ],
+   "thickness": {
+    "layers": 2,
+    "mm": 1.5
+   },
    "edge": "under the bands",
-   "targets": {"hem": "top_hem_front, top_hem_back"}
+   "targets": {
+    "hem": "top_hem_front, top_hem_back"
+   }
   },
   "top_bands": {
    "what": "White hem band, wrap band and collar band",
    "object": "a folded facing strip sewn to the panels' edges; the collar runs up into the halter",
-   "item": "kunoichi-clothes", "mesh": "KN_TopBands", "evidence": "seen; folded = made", "fit": "tight",
-   "held_by": ["top_panels (sewn)"],
-   "thickness": {"layers": 2, "mm": 3.0},
+   "item": "kunoichi-clothes",
+   "mesh": "KN_TopBands",
+   "evidence": "seen; folded = made",
+   "fit": "tight",
+   "held_by": [
+    "top_panels (sewn)"
+   ],
+   "thickness": {
+    "layers": 2,
+    "mm": 3.0
+   },
    "edge": "turned; the lapped end's edge turned",
-   "ends": ["the lapped end at her right side, laced through the lowest right eyelet", "the collar slit at the nape (hook_and_eye)"]
+   "ends": [
+    "the lapped end at her right side, laced through the lowest right eyelet",
+    "the collar slit at the nape (hook_and_eye)"
+   ]
   },
   "side_lacing": {
-   "what": "Red cords crossing each open side and across the bare back",
+   "what": "Red cords from three eyelets on each panel's side edge, round the bare back to a knot and bow at its centre; a bow at the lowest left eyelet",
    "object": "round cord through eyelets",
-   "item": "kunoichi-clothes", "mesh": "KN_TopCords", "evidence": "seen at her left; her right inferred; the back the user's choice A",
+   "item": "kunoichi-clothes",
+   "mesh": "KN_TopCords",
+   "evidence": "seen at her left; her right inferred; the back the user's choice A",
    "fit": "taut",
-   "held_by": ["eyelets in top_panels", "knots"],
-   "count": {"sides": 2, "eyelets_per_side": null, "crossings_per_side": null},
-   "thickness": {"closed": true, "mm": [2.2, 4.4]},
-   "ends": ["each lace end goes in through an eyelet and stops under the panel", "the back knot", "the side bow at the lowest left eyelet"]
+   "held_by": [
+    "eyelets in top_panels",
+    "knots"
+   ],
+   "count": {
+    "sides": 2,
+    "eyelets_per_side": 3,
+    "laces_per_side": 3,
+    "tassels": 4,
+    "knots": 8
+   },
+   "thickness": {
+    "closed": true,
+    "mm": [
+     2.2,
+     4.4
+    ]
+   },
+   "ends": [
+    "each lace goes in through its eyelet and is knotted under the panel",
+    "two long laces per side run round the back into the back knot; the short top lace ends in a knot on the long run",
+    "back bow: two loops, two tails with tassels",
+    "side bow at the lowest left eyelet: two loops, two tails with tassels"
+   ],
+   "eyelets": "painted on the panel's side edge, 7 mm in; the lowest on her right goes through the lapped band"
   },
   "top_bows": {
-   "what": "Nape bow, back bow, side bow at her left",
+   "what": "Nape bow on the collar",
    "object": "a tied bow on its cord: knot, loops, hanging ends with threaded tassels",
-   "item": "kunoichi-clothes", "mesh": "KN_TopBow", "evidence": "side bow seen; nape and back bows the user's choice A",
+   "item": "kunoichi-clothes",
+   "mesh": "KN_TopBow",
+   "evidence": "side bow seen; nape and back bows the user's choice A",
    "fit": "hangs",
-   "held_by": ["side_lacing (tied on the cords)", "the collar (nape bow)"],
-   "count": {"bows": 3, "tassels": null},
-   "thickness": {"closed": true, "mm": 5.7},
-   "ends": ["knots", "threaded tassels"]
+   "held_by": [
+    "side_lacing (tied on the cords)",
+    "the collar (nape bow)"
+   ],
+   "count": {
+    "bows": 1,
+    "loops": 2,
+    "tails": 2,
+    "tassels": 2
+   },
+   "thickness": {
+    "closed": true,
+    "mm": 5.7
+   },
+   "ends": [
+    "knots",
+    "threaded tassels"
+   ],
+   "note": "The back bow and the side bow are part of side_lacing (KN_TopCords). Six tassels in all."
   },
   "hook_and_eye": {
    "what": "Hook and eye closing the collar at the nape",
    "object": "small metal hardware, modelled",
-   "item": "kunoichi-clothes", "mesh": null, "evidence": "made", "fit": "rigid",
-   "held_by": ["top_bands (shank sewn 8.8 mm along the collar)"],
-   "count": 1
+   "item": "kunoichi-clothes",
+   "mesh": "KN_TopBow",
+   "evidence": "made",
+   "fit": "rigid",
+   "held_by": [
+    "top_bands (shank sewn 8.8 mm along the collar)"
+   ],
+   "count": {
+    "parts": 2
+   }
   },
   "brief": {
    "what": "White string brief under the skirt",
    "object": "front and back triangles, a strip between the legs, hip strings (the Mulhorandi brief)",
-   "item": "kunoichi-clothes", "mesh": "KN_Brief", "evidence": "seen (a little)", "fit": "tight",
-   "held_by": ["its own stretch", "its hip strings"],
-   "thickness": {"layers": 2, "mm": 1.7},
+   "item": "kunoichi-clothes",
+   "mesh": "KN_Brief",
+   "evidence": "seen (a little)",
+   "fit": "tight",
+   "held_by": [
+    "its own stretch",
+    "its hip strings"
+   ],
+   "thickness": {
+    "layers": 2,
+    "mm": 1.7
+   },
    "edge": "bound (in the audit); the construction check found the pouch outline raw, 961 mm, open with the user"
   },
   "skirt_channels": {
    "what": "Front and back drawstring channels",
    "object": "a folded strip, 30 mm deep, the sash running through it",
-   "item": "kunoichi-clothes", "mesh": "KN_Skirt", "evidence": "example: Eternal Queen skirt; the source shows a cord belt", "fit": "taut",
+   "item": "kunoichi-clothes",
+   "mesh": "KN_Skirt",
+   "evidence": "example: Eternal Queen skirt; the source shows a cord belt",
+   "fit": "taut",
    "fit_note": "on the tape-measure line; the back channel bridges the small of the back",
-   "held_by": ["sash (through them)"],
+   "held_by": [
+    "sash (through them)"
+   ],
    "count": 2,
-   "thickness": {"layers": 2, "mm": 6},
-   "edge": "folded, closed ends",
-   "ends": ["the open hips, both sides"],
-   "targets": {"seam": "skirt_seam_front, skirt_seam_sides, skirt_seam_back; the back rises 30 mm to the centre"}
+   "thickness": {
+    "layers": 2,
+    "mm": 6
+   },
+   "edge": "folded; ends open for the sash, turned in",
+   "ends": [
+    "the open hips, both sides"
+   ],
+   "targets": {
+    "front": "skirt_seam_front to front_channel_top",
+    "back": "skirt_seam_back to back_channel_top; rises 30 mm to the centre back"
+   }
   },
   "skirt_front_panel": {
    "what": "Front panel hanging between the legs to the stocking tops",
    "object": "a flat panel hung from a seam, game cloth with wind",
-   "item": "kunoichi-clothes", "mesh": "KN_Skirt", "evidence": "seen (the source's is pointed; built square, the user's redo 2026-12-05)", "fit": "hangs",
-   "held_by": ["skirt_channels (sewn to the front channel's lower edge)"],
-   "thickness": {"layers": 2, "mm": 1.5},
+   "item": "kunoichi-clothes",
+   "mesh": "KN_Skirt",
+   "evidence": "seen (the source's is pointed; built square, the user's redo 2026-12-05)",
+   "fit": "hangs",
+   "held_by": [
+    "skirt_channels (sewn to the front channel's lower edge)"
+   ],
+   "thickness": {
+    "layers": 2,
+    "mm": 1.5
+   },
    "edge": "bound, white, 3 mm",
-   "ends": ["a straight hem at leggings_top"],
+   "ends": [
+    "a straight hem at skirt_hem_front, level with leggings_top"
+   ],
    "cloth": true
   },
   "skirt_back_half": {
    "what": "Ungathered back half-skirt over the seat",
    "object": "a half tube hung from a seam, game cloth with wind",
-   "item": "kunoichi-clothes", "mesh": "KN_Skirt", "evidence": "guess: the user's choice", "fit": "hangs",
-   "held_by": ["skirt_channels (sewn to the back channel's lower edge)"],
-   "thickness": {"layers": 2, "mm": 1.5},
+   "item": "kunoichi-clothes",
+   "mesh": "KN_Skirt",
+   "evidence": "guess: the user's choice",
+   "fit": "hangs",
+   "held_by": [
+    "skirt_channels (sewn to the back channel's lower edge)"
+   ],
+   "thickness": {
+    "layers": 2,
+    "mm": 1.5
+   },
    "edge": "bound, white, 3 mm",
-   "ends": ["a level hem; cut 30 mm longer at the centre back"],
+   "ends": [
+    "a level hem at skirt_hem_back; cut 30 mm longer at the centre back"
+   ],
    "cloth": true
   },
   "sash": {
    "what": "Sash cord through both channels, tied in a bow at her left hip",
    "object": "round cord, 4 mm, with a bow",
-   "item": "kunoichi-clothes", "mesh": "KN_Sash", "evidence": "seen as a cord belt tied at the front; moved to her left hip", "fit": "taut",
-   "held_by": ["itself, tied", "skirt_channels (runs in them)"],
-   "thickness": {"closed": true, "mm": 4},
-   "ends": ["the bow at her left hip", "two tails ending in overhand knots with 10-17 mm cut below"]
+   "item": "kunoichi-clothes",
+   "mesh": "KN_Sash",
+   "evidence": "seen as a cord belt tied at the front; moved to her left hip",
+   "fit": "taut",
+   "held_by": [
+    "itself, tied",
+    "skirt_channels (runs in them)"
+   ],
+   "thickness": {
+    "closed": true,
+    "mm": 4
+   },
+   "ends": [
+    "the bow at her left hip",
+    "two tails ending in overhand knots with 10-17 mm cut below"
+   ]
   },
   "fan": {
    "what": "Folding war fan, opened about 18 degrees, upright at the centre back",
    "object": "12 sticks stacked on one rivet (2 guards, 10 inner), a pleated paper leaf over their upper 60%",
-   "item": "kunoichi-clothes", "mesh": "KN_Fan", "evidence": "seen (at her left front hip; moved: the hand passed through it there, -25 mm)", "fit": "rigid",
-   "held_by": ["fan_cord (across its back, by tension)"],
-   "count": {"sticks": 12, "guards": 2, "rivets": 1, "leaf_folds": 23, "closed_parts": 14},
-   "thickness": {"guards_mm": 2.0, "inner_mm": 1.2, "leaf_mm": 0.7, "at_rivet_mm": 17.6},
-   "targets": {"length_cm": 27, "height": "fan"},
-   "variants_without": ["TIF_F"]
+   "item": "kunoichi-clothes",
+   "mesh": "KN_Fan",
+   "evidence": "seen (at her left front hip; moved: the hand passed through it there, -25 mm)",
+   "fit": "rigid",
+   "held_by": [
+    "fan_cord (across its back, by tension)"
+   ],
+   "count": {
+    "sticks": 12,
+    "guards": 2,
+    "rivets": 1,
+    "leaf_folds": 23,
+    "closed_parts": 14
+   },
+   "thickness": {
+    "guards_mm": 2.0,
+    "inner_mm": 1.2,
+    "leaf_mm": 0.7,
+    "at_rivet_mm": 17.6,
+    "rivet_head_mm": 0.8
+   },
+   "targets": {
+    "height": "fan",
+    "length_cm": 22
+   },
+   "variants_without": [
+    "TIF_F"
+   ],
+   "note": "Trial 1 carried 27 cm and a top at 125 from the block-out (targets.json); the built fan stands 97.9-119.6."
   },
   "fan_cord": {
    "what": "Hip cord holding the fan, knotted at her back left",
    "object": "round cord, 5 mm, an overhand knot, two short tails with stopper knots",
-   "item": "kunoichi-clothes", "mesh": "KN_FanCord", "evidence": "made", "fit": "taut",
-   "held_by": ["its own tension round the hips, tied"],
-   "count": {"knots": 1, "tails": 2, "stopper_knots": 2},
-   "thickness": {"closed": true, "mm": 5},
-   "ends": ["both ends meet in the knot", "tails end in stopper knots 4.0 and 5.5 cm below it"],
-   "variants_without": ["TIF_F"]
+   "item": "kunoichi-clothes",
+   "mesh": "KN_FanCord",
+   "evidence": "made",
+   "fit": "taut",
+   "held_by": [
+    "its own tension round the hips, tied"
+   ],
+   "count": {
+    "knots": 1,
+    "tails": 2,
+    "stopper_knots": 2
+   },
+   "thickness": {
+    "closed": true,
+    "mm": 5
+   },
+   "ends": [
+    "both ends meet in the knot",
+    "tails end in stopper knots 4.0 and 5.5 cm below it"
+   ],
+   "variants_without": [
+    "TIF_F"
+   ],
+   "targets": {
+    "height_cm": [
+     109.9,
+     113.6
+    ]
+   }
   },
   "legging": {
    "what": "Thigh-high stirrup legging, open toes and heel",
    "object": "one tube per leg with three openings: top, toes, heel",
-   "item": "kunoichi-footwear", "mesh": "KN_Legging", "evidence": "seen", "fit": "tight",
-   "held_by": ["its own stretch", "the stirrup under the arch"],
+   "item": "kunoichi-footwear",
+   "mesh": "KN_Legging",
+   "evidence": "seen",
+   "fit": "tight",
+   "held_by": [
+    "its own stretch",
+    "the stirrup under the arch"
+   ],
    "count": 2,
-   "thickness": {"layers": 2, "mm": 0.9},
+   "thickness": {
+    "layers": 2,
+    "mm": 0.9
+   },
    "edge": "every edge turned back over 4 mm",
-   "targets": {"top": "leggings_top"}
+   "targets": {
+    "top": "leggings_top"
+   }
   },
   "legging_band": {
    "what": "White band at the legging's top",
-   "object": "a U-section band folded over the edge, 10 mm deep each face",
-   "item": "kunoichi-footwear", "mesh": "KN_LegPiping", "evidence": "seen", "fit": "tight",
-   "held_by": ["legging (folded over its top edge, both faces)"],
+   "object": "a U-section band folded over the edge, 10 mm deep each face, with an elastic in it (the grip)",
+   "item": "kunoichi-footwear",
+   "mesh": "KN_LegPiping",
+   "evidence": "seen",
+   "fit": "tight",
+   "held_by": [
+    "legging (folded over its top edge, both faces)",
+    "its elastic round the thigh"
+   ],
    "count": 2,
-   "thickness": {"mm": 0.7},
-   "ends": ["a closed ring"]
+   "thickness": {
+    "mm": 0.7
+   },
+   "ends": [
+    "a closed ring"
+   ]
   },
   "sandal_sole": {
    "what": "Flat sandal sole, white with a red footbed",
    "object": "a closed slab, 14 mm, edges rounded 3 mm",
-   "item": "kunoichi-footwear", "mesh": "KN_Sandals", "evidence": "seen (the source's is a thicker platform; kept at 14 mm, the user)", "fit": "rigid",
-   "held_by": ["sandal_straps"],
+   "item": "kunoichi-footwear",
+   "mesh": "KN_Sandals",
+   "evidence": "seen (the source's is a thicker platform; kept at 14 mm, the user)",
+   "fit": "rigid",
+   "held_by": [
+    "sandal_straps"
+   ],
    "count": 2
   },
   "sandal_straps": {
    "what": "Toe post, two thong straps, heel strap, ankle strap",
    "object": "flat closed bands 8-9 mm wide and a 4.4 mm post, each going 4 mm into the sole",
-   "item": "kunoichi-footwear", "mesh": "KN_Sandals", "evidence": "seen; the heel strap: the two feet disagree, built one way", "fit": "rigid",
-   "held_by": ["sandal_sole (ends 4 mm inside it)", "buckle (ankle strap)"],
-   "count": {"per_foot": {"toe_post": 1, "thong_straps": 2, "heel_strap": 1, "ankle_strap": 1}},
-   "thickness": {"mm": [1.6, 1.8]},
+   "item": "kunoichi-footwear",
+   "mesh": "KN_Sandals",
+   "evidence": "seen; the heel strap: the two feet disagree, built one way",
+   "fit": "rigid",
+   "held_by": [
+    "sandal_sole (ends 4 mm inside it)",
+    "buckle (ankle strap)"
+   ],
+   "count": {
+    "per_foot": {
+     "toe_post": 1,
+     "post_boss": 1,
+     "thong_straps": 2,
+     "heel_strap": 1,
+     "ankle_strap": 1,
+     "strap_end_in_buckle": 1
+    }
+   },
+   "thickness": {
+    "mm": [
+     1.6,
+     1.8
+    ]
+   },
    "edge": "rounded long edges, capped ends",
-   "ends": ["thong straps: in the sole at the ball of the big toe and the little toe's side, and in the post's boss", "heel strap: in the sole; its top folded over the ankle strap as a keeper", "ankle strap: threads the buckle and lies on itself"]
+   "ends": [
+    "thong straps: in the sole at the ball of the big toe and the little toe's side, and in the post's boss",
+    "heel strap: in the sole; its top folded over the ankle strap as a keeper",
+    "ankle strap: threads the buckle and lies on itself"
+   ]
   },
   "buckle": {
    "what": "Slide buckle on the outside of the ankle strap",
    "object": "a wire frame 12 x 13 mm with a middle bar, bars 1.5 mm square",
-   "item": "kunoichi-footwear", "mesh": "KN_Sandals", "evidence": "made", "fit": "rigid",
-   "held_by": ["sandal_straps (the ankle strap's end over the middle bar, under the outer bars)"],
+   "item": "kunoichi-footwear",
+   "mesh": "KN_Sandals",
+   "evidence": "made",
+   "fit": "rigid",
+   "held_by": [
+    "sandal_straps (the ankle strap's end over the middle bar, under the outer bars)"
+   ],
    "count": 2
   },
   "foot_skin": {
    "what": "The body's own skin from feet to shins, lifted onto the sole",
    "object": "not a garment: the game's method for a flat sandal",
-   "item": "kunoichi-footwear", "mesh": "KN_FootSkin", "evidence": "made", "fit": "tight",
-   "held_by": ["the body"],
-   "thickness": {"layers": 1, "exempt": "skin"}
+   "item": "kunoichi-footwear",
+   "mesh": "KN_FootSkin",
+   "evidence": "made",
+   "fit": "tight",
+   "held_by": [
+    "the body"
+   ],
+   "thickness": {
+    "layers": 1,
+    "exempt": "skin"
+   }
   },
   "headband": {
    "what": "Satin headband tied in an overhand knot at the back",
    "object": "a band round the head; a knot made of a core and a wrap of the band itself",
-   "item": "kunoichi-accessories", "mesh": "KN_Headband", "evidence": "front seen; the knot the user's choice A", "fit": "tight",
-   "held_by": ["its tension round the head, tied"],
-   "thickness": {"closed": true, "mm": 2.9},
-   "ends": ["the back knot"]
+   "item": "kunoichi-accessories",
+   "mesh": "KN_Headband",
+   "evidence": "front seen; the knot the user's choice A",
+   "fit": "tight",
+   "held_by": [
+    "its tension round the head, tied"
+   ],
+   "thickness": {
+    "closed": true,
+    "mm": 2.9
+   },
+   "ends": [
+    "the back knot"
+   ]
   },
   "headband_tails": {
    "what": "Two tails hanging from the knot",
    "object": "two flat ribbons, 26 mm at the knot widening to 46 mm, game cloth",
-   "item": "kunoichi-accessories", "mesh": "KN_HeadbandTails", "evidence": "guess: the user's choice A; width the user 2026-12-06", "fit": "hangs",
-   "held_by": ["headband (the knot)"],
+   "item": "kunoichi-accessories",
+   "mesh": "KN_HeadbandTails",
+   "evidence": "guess: the user's choice A; width the user 2026-12-06",
+   "fit": "hangs",
+   "held_by": [
+    "headband (the knot)"
+   ],
    "count": 2,
-   "thickness": {"closed": true, "mm": 1.2},
-   "ends": ["slanting points, free, 20.4 cm below the knot's centre"],
+   "thickness": {
+    "closed": true,
+    "mm": 1.2
+   },
+   "ends": [
+    "slanting points, free, 20.4 cm below the knot's centre"
+   ],
    "cloth": true
   }
  },
-
  "joins": [
-  {"over": "top_bands", "under": "top_panels", "held": "sewn along every panel edge"},
-  {"over": "top_bands", "under": "top_bands", "where": "the wrap band's end over the right hem band, her right side", "held": "laced through the lowest right eyelet"},
-  {"over": "side_lacing", "under": "top_panels", "held": "through the eyelets"},
-  {"over": "top_bows", "under": "side_lacing", "held": "tied; lifted a cord's width over the runs"},
-  {"over": "hook_and_eye", "under": "top_bands", "where": "the collar slit at the nape", "held": "shank sewn to the collar"},
-  {"over": "skirt_channels", "under": "brief", "held": "the sash's tension"},
-  {"over": "skirt_front_panel", "under": "brief", "held": "seam to the front channel"},
-  {"over": "skirt_back_half", "under": "brief", "held": "seam to the back channel"},
-  {"over": "fan", "under": "skirt_back_half", "where": "over the back channel and the half-skirt's top", "held": "fan_cord's tension (one pass; the reviewer asked for two, open with the user)"},
-  {"over": "fan_cord", "under": "fan", "held": "tied round the hips"},
-  {"over": "fan_cord", "under": "brief", "where": "the hip string at the open hips", "held": "its tension", "note": "sunk 0.9 mm into it, 80 crossing pairs, left as it is"},
-  {"over": "sash", "under": "brief", "where": "the open hips", "held": "tied; 2.5 mm off the tape line"},
-  {"over": "legging_band", "under": "legging", "held": "folded over the edge, grips both faces"},
-  {"over": "sandal_straps", "under": "legging", "where": "ankle, toe edge, heel opening", "held": "the straps' tension"},
-  {"over": "sandal_straps", "under": "sandal_straps", "where": "the ankle strap over the heel strap's inner run, under its keeper", "held": "the fold"},
-  {"over": "sandal_straps", "under": "sandal_sole", "held": "ends 4 mm inside the sole"},
-  {"over": "buckle", "under": "sandal_straps", "held": "the strap's end threaded through it"},
-  {"over": "legging", "under": "foot_skin", "where": "the skin piece's top edge", "held": "the legging's stretch"},
-  {"over": "headband_tails", "under": "headband", "where": "under the knot's wrap", "held": "the knot"}
+  {
+   "over": "top_panels",
+   "under": "top_panels",
+   "where": "her left panel over her right, centre front to her right side",
+   "held": "the wrap band's lapped end laced through the lowest right eyelet"
+  },
+  {
+   "over": "top_bands",
+   "under": "top_panels",
+   "held": "sewn along every panel edge"
+  },
+  {
+   "over": "top_bands",
+   "under": "top_bands",
+   "where": "the wrap band's end over the right hem band, her right side",
+   "held": "laced through the lowest right eyelet"
+  },
+  {
+   "over": "side_lacing",
+   "under": "top_panels",
+   "held": "through the eyelets"
+  },
+  {
+   "over": "top_bows",
+   "under": "side_lacing",
+   "held": "tied; lifted a cord's width over the runs"
+  },
+  {
+   "over": "hook_and_eye",
+   "under": "top_bands",
+   "where": "the collar slit at the nape",
+   "held": "shank sewn to the collar"
+  },
+  {
+   "over": "skirt_channels",
+   "under": "brief",
+   "held": "the sash's tension"
+  },
+  {
+   "over": "skirt_front_panel",
+   "under": "brief",
+   "held": "seam to the front channel"
+  },
+  {
+   "over": "skirt_back_half",
+   "under": "brief",
+   "held": "seam to the back channel"
+  },
+  {
+   "over": "fan",
+   "under": "skirt_back_half",
+   "where": "over the back channel and the half-skirt's top",
+   "held": "fan_cord's tension (one pass; the reviewer asked for two, open with the user)"
+  },
+  {
+   "over": "fan_cord",
+   "under": "fan",
+   "held": "tied round the hips"
+  },
+  {
+   "over": "fan_cord",
+   "under": "brief",
+   "where": "the hip string at the open hips",
+   "held": "its tension",
+   "note": "sunk 0.9 mm into it, 80 crossing pairs, left as it is"
+  },
+  {
+   "over": "sash",
+   "under": "brief",
+   "where": "the open hips",
+   "held": "tied; 2.5 mm off the tape line"
+  },
+  {
+   "over": "legging_band",
+   "under": "legging",
+   "held": "folded over the edge, grips both faces"
+  },
+  {
+   "over": "sandal_straps",
+   "under": "legging",
+   "where": "ankle, toe edge, heel opening",
+   "held": "the straps' tension"
+  },
+  {
+   "over": "sandal_straps",
+   "under": "sandal_straps",
+   "where": "the ankle strap over the heel strap's inner run, under its keeper",
+   "held": "the fold"
+  },
+  {
+   "over": "sandal_straps",
+   "under": "sandal_sole",
+   "held": "ends 4 mm inside the sole"
+  },
+  {
+   "over": "buckle",
+   "under": "sandal_straps",
+   "held": "the strap's end threaded through it"
+  },
+  {
+   "over": "legging",
+   "under": "foot_skin",
+   "where": "the skin piece's top edge",
+   "held": "the legging's stretch"
+  },
+  {
+   "over": "headband_tails",
+   "under": "headband",
+   "where": "under the knot's wrap",
+   "held": "the knot"
+  },
+  {
+   "over": "skirt_channels",
+   "under": "sash",
+   "where": "inside both channels",
+   "held": "the cord runs through; nothing fixes the channels along it (inspector, trial 1: they could slide and bunch; not raised before)"
+  },
+  {
+   "over": "fan_cord",
+   "under": "skirt_channels",
+   "where": "the channels' top, front and back",
+   "held": "its tension"
+  },
+  {
+   "over": "top_bows",
+   "under": "hook_and_eye",
+   "where": "the nape",
+   "held": "tied on the collar"
+  }
  ],
-
  "opens": {
   "top": "hook and eye at the nape, then unlacing the sides; goes on over the head",
   "skirt": "untying the sash bow at her left hip; the channels slide on the cord",
@@ -238,6 +653,16 @@
   "sandal": "the buckle on the ankle strap",
   "headband": "untying the back knot"
  },
-
- "not_built": ["the ponytail (hair is the player's choice)", "the source's panel tassels and side panels (dropped with the skirt redo, 2026-12-05)"]
+ "not_built": [
+  "the ponytail (hair is the player's choice)",
+  "the source's panel tassels and side panels (dropped with the skirt redo, 2026-12-05)"
+ ],
+ "stations_note": "front_channel_top, back_channel_top, both skirt hems and fan are measured on the mesh. Trial 1's skirt_seam_sides (110.5) was the source's cord belt height at the open hips, where there is no seam; removed.",
+ "open_questions": [
+  "fan held by one pass of fan_cord (reviewer and inspector both; with the user)",
+  "brief: the pouch outline is a raw edge, 961 mm (with the user)",
+  "channels are free to slide along the sash (inspector, new)",
+  "what holds the nape bow, and what it is for when the hook closes the collar (inspector)",
+  "numbers that live only in the build scripts: band widths, panel widths, bow loop and tail lengths, headband width"
+ ]
 }

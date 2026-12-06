@@ -80,6 +80,10 @@ ends really are.
 
 Then one line for the garment: **how it opens and closes.**
 
+An outfit that has a `pieces.json` (`docs/pieces-file.md`) starts this table from its rows, then reads each row off the
+mesh as above; `tools/pieces_vs_mesh.py` lists the loose parts and heights of each named mesh for the comparison. Where
+the mesh and the file differ, say which is right and correct the other.
+
 **Measure the rows that can be measured** before filling them in, on the workbench pieces:
 
     tools\bin\blender.cmd --background reference\game\workbench\<outfit>.blend --python .claude\skills\bg3-outfit-blender\scripts\check_garment.py -- --construction --pieces <A,B,C> --hanging <A> --json projects\<item>\review\construction-check.json

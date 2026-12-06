@@ -111,6 +111,9 @@ the user (i.e. me) to identify objects that should be rendered as separate thing
   which things are separate pieces and which are surface detail only, and how the items are split. Their answers are
   recorded in the file. Nothing in step 2 onward starts without it.
 - Stage 1 of the outfit skill (slot, bodies, dye channels, masks) still applies and is agreed in the same pass.
+- Then write `pieces.json` beside it (`docs/pieces-file.md`; the user, 2026-12-06): every piece with what holds it,
+  its counts, the joins, where each cord ends and how each item opens. Each gap in it is a question for the user in
+  this same pass. Its heights are added at step 7, and a fresh agent checks the file before Blender work starts.
 
 ### 2. Front view on our body
 - Render the bare Body Type 1 body (HUM_F), rest pose, orthographic, front, at the model's output size.
@@ -154,6 +157,8 @@ thick disc edge-on, small rips as star marks.
   scripts read (one JSON per item).
 - One audit sheet for the user: the views, the edge table, what was corrected, what was flagged, what was
   invented. Blender work starts on the user's approval of it.
+- Add the stations and targets to `pieces.json` and run its inspector (`docs/pieces-file.md`, "The inspector"). Its
+  findings are fixed in the file or put to the user with the audit sheet.
 
 ### 8. During modelling
 - Render the model in the pack's views and print each edge's error in cm against the target curves.
@@ -191,7 +196,7 @@ the side views out of anything read from the garment's own surface, such as fold
 ## Where things live
 
 - `projects/<slug>/reference/source/`: the user's source image.
-- `projects/<slug>/reference/pack/`: approved views, traces, edge table, targets JSON, audit sheet,
+- `projects/<slug>/reference/pack/`: `objects.md`, `pieces.json`, approved views, traces, edge table, targets JSON, audit sheet,
   `calls.jsonl` (model, size, prompt, cost per call; never the key).
 - Rejected and intermediate images: `reference/game/<outfit>/` (ignored by Git).
 - Tools: `tools/refpack_*.py` (to be written during the trial). Method notes go to

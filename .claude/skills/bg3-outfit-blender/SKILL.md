@@ -155,7 +155,7 @@ below only name the stage and its gate.
 
 - **0. Project.** `python outfit.py new <slug> --name "<Name>" --kind <kind>`; a `bundle.json` for several items.
    Never write UUIDs or handles by hand.
-- **1. Plan.** The object inventory with the user, hangs or skin tight per garment, bodies, slot, materials, layers,
+- **1. Plan.** The object inventory with the user, then the pieces file written from it and checked by a fresh agent (`docs/pieces-file.md`), hangs or skin tight per garment, bodies, slot, materials, layers,
    dye channels, masks, shader, map size, the route for each cloth garment, an example for each new kind of piece.
    Gate: the user confirms the plan.
 - **2. Reference scene.** `python outfit.py reference --bodies HUM_F --blend`; the workbench in
@@ -240,7 +240,7 @@ Technique:
 - `references/garment-details.md`: the checklist of small details that make clothing read as cloth (stages 1 and 6).
 - `references/folds.md`: creases where the body bunches the cloth, stages 3 to 6.
 - `references/reference-matching.md`: replicating an outfit from a picture; `docs/reference-pack-workflow.md` for
-  the reference pack.
+  the reference pack; `docs/pieces-file.md` for the pieces file written at intake.
 - `references/mod-patterns.md`: what well-made mods do, and which of it needs builder work.
 - `references/blender-recipes.md`: tested bpy snippets (weights, posing, the export scene, LODs).
 - `references/failure-modes.md`: symptom, cause, fix. Read it as soon as something goes wrong.

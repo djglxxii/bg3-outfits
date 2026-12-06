@@ -74,7 +74,20 @@ A/B judging don't suit cloth on a body.
 - Trial (2026-12-06, the user: "Yes, draft it"): `projects/kunoichi/reference/pack/pieces.json`, written after the
   build from the records: 20 pieces, 19 joins, how each item opens. A first check of the file found three counts no
   record holds (eyelets and crossings per side of the lacing, the bows' tassels) and no mesh named for the hook and eye.
-- Status: open (trial drafted; tools and skills unchanged, waiting for the user's decision)
+- Checked (2026-12-06, the user: "proceed to do the check"). A fresh agent given only `pieces.json` and the pack's
+  front and back views returned FIX FIRST with 18 findings. Three are what Kunoichi 1.0.0.9-1.0.0.11 were built to
+  fix (the crossed panels' under end held by nothing, lace ends that only "stop under the panel", the nape closure);
+  two are the open questions already with the user (the fan on one pass of cord, the brief's raw edge); one is new
+  (nothing fixes the channels along the sash). It also caught the file's own contradictions (skirt heights, channels
+  with closed ends that a cord runs through) and listed the numbers that live only in build scripts. Against the
+  mesh (`tools/pieces_vs_mesh.py`: loose parts and height range per named mesh, read-only) the counts agreed (fan 14
+  parts, cord knots and tails, 2 tails, 9 sandal parts a foot) and three file errors showed: the fan is 22 cm, not
+  the block-out's 27 [measured]; two bows are in `KN_TopCords`; the hook and eye is in `KN_TopBow`. The file is
+  corrected (trial 2). Format lessons from the inspector: `held_by` as piece id or body landmark plus a kind, one
+  shape for thickness and count, typed stations, ordered steps for opening, no build history in the file.
+- Status: folded into docs/pieces-file.md (new), docs/reference-pack-workflow.md (steps 1 and 7), docs/garment-review.md
+  (§3), the outfit skill's SKILL.md and references/stages.md (stage 1) (2026-12-06; the user: "Yes, next outfit"). Not
+  built: a gate in `outfit.py audit`, and a script that compares counts by itself; both wait for the first intake.
 
 ### 2026-12-03 · Toolkit and release · The cover composer's 2 × 2 grid: four panels cut from the three-item plate, and a note under a label (Pop Princess)
 `tools/compose_thumbnail.py` now builds four panels when the spec lists four items: the plate's right-hand column (two
