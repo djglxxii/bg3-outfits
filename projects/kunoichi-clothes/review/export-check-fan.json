@@ -54,7 +54,7 @@
     {
       "status": "ok",
       "check": "texel density",
-      "detail": "2622 texels/m at 2048; target at least 1300"
+      "detail": "2790 texels/m at 2048; target at least 1300"
     },
     {
       "status": "ok",
@@ -101,11 +101,11 @@
     "vertices": 6568,
     "faces": 6794,
     "bones": 82,
-    "uv_fill_percent": 15.1,
+    "uv_fill_percent": 16.9,
     "uv_overlap_percent": 0.0,
     "uv_folded_triangles": 0,
     "uv_triangles_wound_against_their_side": 0,
-    "texels_per_metre_at_2048": 2622,
+    "texels_per_metre_at_2048": 2790,
     "triangles": 13056,
     "edge_length_p95_mm": 22.6,
     "edges_over_15mm_percent": 6.5,

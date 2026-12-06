@@ -3869,6 +3869,20 @@ edge (`tools/render_kunoichi_poses.py` view `seat-above`). There the proxy's 25 
 - **Installed:** pak 38.2 MB, SHA-256 d04506f25125f687..., equal to the build; profile Version64 36028797018963998.
 - **To see in game:** the knot from behind and the side, close and at play distance.
 
+### Kunoichi 1.0.0.31 and 1.0.0.32: the fan's maps at 1024, item icons (2026-12-06)
+
+- **1.0.0.31, why:** the user: "let's do the fan maps at 1024". The Top, Skirt and Fan's `Fan_*` maps are now the
+  Headband's 2048 atlas halved at export (`half_png` in `tools/export_kunoichi.py`, 2x2 means; the Headband keeps 2048).
+  Against a Pillow box reduce: 0.5 levels at most. Built `HUM_F_Fan_*.DDS` 1024 x 1024; pak 38.2 -> 33.1 MB.
+- **Found on the way:** the 1.0.0.30 pak carried the fan's UVs from 1.0.0.26 with the 1.0.0.26 maps. The Headband's
+  atlas was reflowed in 1.0.0.29, but the clothes, which copy the fan's maps from it, were not re-exported. The pair
+  still matched, so nothing showed in game. Re-exported now: positions, normals, weights and indices identical; every
+  one of the fan's 13056 triangles samples the same dye channel as before.
+- **1.0.0.32:** the three item icons (`projects/kunoichi/icon-brief.md`). **1.0.0.33:** the bag's icon, a red satin
+  drawstring pouch (the user's pick), in the dusty pink frame.
+- **Installed:** 1.0.0.33, pak hash equal to the build (af5a997...), profile Version64 36028797018964001.
+- **To see in game:** the fan at play distance (any blur against 1.0.0.30); the four icons in the inventory.
+
 ## djgLXXII's Outfit Pack on mod.io, 1.0.0.26, published hidden 2026-12-04
 
 - **Publish:** by the user from the Toolkit, kept hidden (the user: "I have kept it as a draft"). mod.io ID 6572657,

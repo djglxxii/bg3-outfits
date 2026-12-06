@@ -57,6 +57,25 @@ links to them:
 
 ## Entries
 
+### 2026-12-06 · Process · A parts file checked before the build (the blender-by-parts skill, read for ideas)
+The user asked what `github.com/cth9191/blender-to-web` (its `blender-by-parts` skill) could teach the outfit work.
+It writes the object down as one `parts.json` before any modelling: per section its space, its items with counts,
+what it attaches to, and an "interfaces" block with the numbers where two sections meet. A fresh agent checks that
+file by arithmetic before anything is built (their run: 14 clashes found in text), and a script checks the built
+model against the same file. We have the inventory (`objects.md`, prose) and the heights (`targets.json`), but the
+counts, what holds each piece, the top layer at each overlap and where each cord ends are first written in the audit
+after the build, by hand, and nothing reads them back from the mesh. Kunoichi 1.0.0.9-1.0.0.12 were four builds for
+cord ends and a lap end that such a file would have asked about at intake. Proposal [mine], not agreed: one
+`pieces.json` per outfit holding the inventory rows, targets, counts and the construction rows; a check of it before
+modelling; `outfit.py audit` comparing the mesh with it. Their fixed space boxes, one builder per section and blind
+A/B judging don't suit cloth on a body.
+- Evidence: the skill's `references/parts-file.md`, `prompts/parts-inspector.md`, `references/lessons.md`;
+  `projects/kunoichi/reference/pack/objects.md`, `targets.json`; `projects/kunoichi-clothes/review/audit.md`
+- Trial (2026-12-06, the user: "Yes, draft it"): `projects/kunoichi/reference/pack/pieces.json`, written after the
+  build from the records: 20 pieces, 19 joins, how each item opens. A first check of the file found three counts no
+  record holds (eyelets and crossings per side of the lacing, the bows' tassels) and no mesh named for the hook and eye.
+- Status: open (trial drafted; tools and skills unchanged, waiting for the user's decision)
+
 ### 2026-12-03 · Toolkit and release · The cover composer's 2 × 2 grid: four panels cut from the three-item plate, and a note under a label (Pop Princess)
 `tools/compose_thumbnail.py` now builds four panels when the spec lists four items: the plate's right-hand column (two
 stacked panels, x 1189-1809) is copied, evened in height and narrowed, and set down twice; the old left panel is erased
@@ -9168,3 +9187,15 @@ broke: find it by shape (every island but the band) instead.
   `projects/kunoichi-accessories/review/renders-1030/`; audit 1.0.0.30
 - Status: open (fold into modelling.md or garment-details.md: knots and bow centres)
 
+### 2026-12-06 · Export · Maps copied from another item's atlas go stale when that atlas is redone (Kunoichi fan)
+
+The Top, Skirt and Fan ships the fan, which is painted on the Headband's atlas: its export copies that atlas's maps and
+takes the fan's UVs from it. The Headband's atlas was reflowed in 1.0.0.29 and only the Headband was re-exported, so
+the clothes kept the old UVs with the old maps for two builds. It looked right only because the pair was stale
+together. Had a later texture run refreshed the copied maps alone, the fan would have worn the Headband's satin. When
+one item reads another's atlas, re-export both whenever that atlas changes, and check the shipped pair by sampling the
+maps at the shipped UVs (dye channel per triangle), not by looking at the source. Halving a shared atlas for the item
+that needs less (here the fan, 2048 -> 1024, pak 38.2 -> 33.1 MB) is a 2x2 mean at export; Blender's Python has no
+Pillow, so it reads and writes the PNG through bpy with the colour space Non-Color and straight alpha.
+- Evidence: `tools/export_kunoichi.py` (`half_png`); `docs/validation.md`, "Kunoichi 1.0.0.31 and 1.0.0.32"
+- Status: open (fold into release.md or pipeline-scripts.md: items sharing an atlas)

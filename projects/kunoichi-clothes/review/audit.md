@@ -38,6 +38,14 @@ out"; `WOOD` in `tools/texture_kunoichi.py`, Leather_Primary 0.063/0.030/0.017).
 for the maps, the GLBs differ only in the tangents of 3 vertices (0.0001 at most, in Body and Skirt), which the
 exporter does not repeat exactly from one run to the next; positions, normals, UVs, weights and indices identical.
 
+1.0.0.31 (2026-12-06): maps and UVs only. The fan's maps ship at 1024, half the Headband's 2048 atlas they are cut
+from (the user: "let's do the fan maps at 1024"; `half_png` in `tools/export_kunoichi.py`, 2x2 means). Re-exported, so
+the fan's UVs move to the atlas as the Headband reflowed it in 1.0.0.29 (the 1.0.0.30 pak still carried the 1.0.0.26
+UVs with the 1.0.0.26 maps, a matching pair). Positions, normals and weights identical to 1.0.0.30 in both GLBs;
+Body and Skirt differ only in tangents (1e-4); the fan's 13056 triangles have the same corners, some now pointing at
+another copy of a seam vertex, as its UV seams moved. Every one of the fan's 13056 triangles samples the same dye
+channel as before; the 1024 maps against the 2048 at the same UVs: median 0, p95 13 levels. Renders and reviews stand.
+
 ## Design
 
 - What it is, in plain words: a satin halter crop top that wraps across the front and laces up each side, its collar
@@ -254,6 +262,6 @@ instead of a narrow halter band; crossed lacing instead of plain ties; the half-
 hips.
 
 <!-- audited-meshes
-HUM_F.glb a6330e4ac7f3652e42e1ce128d54577e4371fa2548f218711fbe7d040c040ad4
-TIF_F.glb f86e259cd72d00e3e794bdf418d92cb01038e9107f58cfe1b11dfe520d4f9703
+HUM_F.glb 54c88a9035596765ee98da27d37ff987cfe53b631bfd9ca1d35337c27075fac9
+TIF_F.glb da8bfa22a56410d17de162c1f764bfc2da1a9c368ef59e532ebc4a1e2ff3d86e
 -->

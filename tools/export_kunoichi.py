@@ -82,6 +82,30 @@ def second_bone(obj, rig, bone, weight):
         f"{first} {1 - weight:.4f} + {bone} {weight:.4f}; strays at most {weight * r * 1000 * 1.05:.2f} mm (60 deg turn)")
 
 
+def half_png(src, dst):
+    """`src` at half its size in `dst`: each pixel the mean of a 2x2 block, every channel raw (no colour transform),
+    straight alpha. Blender's Python has no Pillow, so its own image I/O."""
+    img = bpy.data.images.load(str(src), check_existing=False)
+    img.colorspace_settings.name = "Non-Color"
+    img.alpha_mode = "STRAIGHT"
+    w, h = img.size
+    px = np.empty(w * h * 4, np.float32)
+    img.pixels.foreach_get(px)
+    bpy.data.images.remove(img)
+    px = px.reshape(h // 2, 2, w // 2, 2, 4).mean(axis=(1, 3))
+    out_ = bpy.data.images.new("half_" + Path(dst).stem, w // 2, h // 2, alpha=True, float_buffer=False)
+    out_.colorspace_settings.name = "Non-Color"
+    out_.alpha_mode = "STRAIGHT"
+    out_.pixels.foreach_set(px.ravel())
+    out_.filepath_raw, out_.file_format = str(dst), "PNG"
+    out_.save()
+    bpy.data.images.remove(out_)
+    # Blender writes eXIf and oFFs chunks: drop them, as for every image in the repo (strip_png is stdlib only)
+    sys.path.insert(0, str(ROOT))
+    from bg3outfits.imagemeta import strip_png
+    Path(dst).write_bytes(strip_png(Path(dst).read_bytes())[0])
+
+
 def fan_material(mj):
     """The Top, Skirt and Fan's material settings with the fan's set: layer_suffix, and the fan wood's Leather_Primary,
     the Headband's (the clothes have no leather of their own). Shared with tools/texture_kunoichi.py."""
@@ -197,8 +221,9 @@ if ONLY in (None, "clothes"):
         assert names[-1] == "Proxy" and ("Fan" in names) == with_fan, names
     # the fan's maps: the Headband's (the fan is painted on that atlas, tools/texture_kunoichi.py --item accessories), and
     # the material settings the second set needs (the texture script writes the same for the clothes)
+    # at half size, 1024 (the user, 2026-12-06: "let's do the fan maps at 1024"): the Headband keeps its 2048 atlas
     for k in ("BM", "NM", "PM", "MSK"):
-        shutil.copyfile(ROOT / f"projects/kunoichi-accessories/art/textures/{k}.png", P_ / f"art/textures/Fan_{k}.png")
+        half_png(ROOT / f"projects/kunoichi-accessories/art/textures/{k}.png", P_ / f"art/textures/Fan_{k}.png")
     mj = json.loads((P_ / "art/material.json").read_text(encoding="utf-8"))
     mj = fan_material(mj)
     (P_ / "art/material.json").write_text(json.dumps(mj, indent=2) + "\n", encoding="utf-8", newline="\n")
