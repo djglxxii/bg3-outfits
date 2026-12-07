@@ -69,7 +69,8 @@ MATS = {
 }
 PIECE_MAT = {"HQ_Motley": "purple", "HQ_Band": "black", "HQ_Piping": "goldleath", "HQ_Straps": "goldleath",
              "HQ_Hardware": "goldmetal", "HQ_Choker": "goldmetal"}
-REGION_MAT = {("HQ_Motley", 4): "lining", ("HQ_Motley", 3): "goldleath"}
+REGION_MAT = {("HQ_Motley", 4): "lining", ("HQ_Motley", 3): "goldleath",
+              ("HQ_Hardware", 14): "black"}            # the stocking pushed over each clip's button, in its window: the stocking's black, not gold (garment review, 2026-12-06)
 # the pattern [measured on the approved front at 1.3 px/mm unless marked]
 DOT_D, DOT_PITCH, DOT_ROW = 11.5, 23.0, 20.0                     # mm: a dot across, centre to centre along a row, row to row
 STRIPE_PITCH, STRIPE_W = 13.0, 0.9                               # mm
@@ -443,6 +444,31 @@ if "HQ_Choker" in names:
     pend_rep = dict(texels=int(len(g)), d20_texels=int((ink > 0.5).sum()), px_per_mm=round(float(np.median(tpm[g])) / 1000, 2), scale=D20_SCALE)
 log("pendant", json.dumps(pend_rep))
 
+# The choker's clasp, painted (garment review fault 8, "a block on an unbroken band"; the user, 2026-12-06: "go ahead with
+# your picks", paint it, as Mulhorandi's hinges): the block at the back is a box clasp's box. A fine split runs through
+# the band at the box's open side (+x), where the other end of the band goes in, and a push tab is engraved on the box's
+# face beside it: an outline 3 x 6 mm. Sizes [mine], after a small box clasp; CLASP_W from tools/create_harlequin_choker.py.
+clasp_rep = None
+if "HQ_Choker" in names:
+    CLASP_HALF = 4.5
+    ich = names.index("HQ_Choker")
+    back_ = (piece == ich) & (P[:, 1] < -0.02)
+    bz = 1000 * (CH["band_z"][0] + CH["band_z"][1]) / 2
+    band_ = np.flatnonzero(back_ & (region == 12))
+    d_split = np.abs(mm[band_, 0] - (CLASP_HALF + 0.35))
+    split = np.exp(-(d_split / 0.22) ** 2).astype(np.float32)
+    H[band_] -= 0.18 * split
+    tone[band_] *= (1 - 0.75 * split)
+    box_ = np.flatnonzero(back_ & (region == 13) & (N[:, 1] < -0.6))                # the box's back face
+    u_, v_ = mm[box_, 0] - (CLASP_HALF - 2.3), mm[box_, 2] - bz
+    edge = np.maximum(np.abs(u_) / 1.5, np.abs(v_) / 3.0)                           # 1 on the tab's outline
+    line = np.exp(-(((edge - 1.0) * 1.5) / 0.22) ** 2).astype(np.float32)
+    H[box_] += (0.06 * (edge < 1) - 0.10 * line).astype(np.float32)
+    tone[box_] *= (1 - 0.55 * line)
+    clasp_rep = dict(split_texels=int((split > 0.5).sum()), tab_texels=int((line > 0.5).sum()), box_face_texels=int(len(box_)),
+                     px_per_mm=round(float(np.median(tpm[box_])) / 1000, 2) if len(box_) else None)
+log("clasp", json.dumps(clasp_rep))
+
 # ---------------------------------------------------------------------------------------------------- shade, encode
 shade = AO_FLOOR + (1 - AO_FLOOR) * ao
 flat = np.zeros(n, bool)
@@ -493,7 +519,7 @@ def stats(sel):
 
 rep = dict(item=ITEM, size=SIZE, texels=n, fill=round(n / SIZE ** 2, 3), clear_block=list(clear), cast=CAST,
            swatches={k: dict(file=f"reference/game/harlequin/refpack/out/swatch-{k}.png", tile_mm=v) for k, v in TILE_MM.items()},
-           pattern=pattern_rep, badge=badge_rep, pendant=pend_rep, colours=colours, solved=solved, tone_over_1_share=clipped, height_steps=steps,
+           pattern=pattern_rep, badge=badge_rep, pendant=pend_rep, clasp=clasp_rep, colours=colours, solved=solved, tone_over_1_share=clipped, height_steps=steps,
            materials={k: stats(mat == k) for k in sorted(set(mat.tolist()))}, seconds=round(time.time() - T0))
 REPORT.write_text(json.dumps(rep, indent=1) + "\n", encoding="utf-8", newline="\n")
 log(json.dumps({k: rep[k] for k in ("colours", "tone_over_1_share", "height_steps", "seconds")}))

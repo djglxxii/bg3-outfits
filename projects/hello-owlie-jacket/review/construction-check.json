@@ -27,14 +27,14 @@
       "detail": "no raw edges; 518 mm of edge lies on HO_Jacket (a seam: say which is on top)"
     },
     {
-      "status": "warn",
+      "status": "ok",
       "check": "HO_CropTop: thickness",
-      "detail": "2% of the piece has a back layer, median 0.5 mm apart; it reads as a paper-thin sheet: give it an inner face and closed edges"
+      "detail": "100% of the piece has a back layer, median 1.2 mm apart"
     },
     {
-      "status": "warn",
+      "status": "ok",
       "check": "HO_CropTop: edges closed",
-      "detail": "4 open edge loop(s), 2768 mm in all: each is a raw cut unless it is turned, bound or hidden under another piece. Longest: 943 mm at x +0 y -18 z 1475 mm; 678 mm at x -0 y +5 z 1270 mm; 574 mm at x +118 y -25 z 1433 mm; 573 mm at x -118 y -24 z 1433 mm"
+      "detail": "no raw edges"
     }
   ],
   "metrics": {},
@@ -66,18 +66,18 @@
       }
     },
     "HO_CropTop": {
-      "vertices": 8717,
-      "triangles": 16702,
-      "back_layer_percent": 2.3,
-      "thickness_mm_median": 0.54,
-      "open_edge_loops": 4,
-      "open_edge_mm": 2768.4,
+      "vertices": 22181,
+      "triangles": 44370,
+      "back_layer_percent": 100.0,
+      "thickness_mm_median": 1.21,
+      "open_edge_loops": 0,
+      "open_edge_mm": 0,
       "edges_meeting_mm": {}
     }
   },
   "summary": {
     "fail": 0,
-    "warn": 5,
-    "ok": 2
+    "warn": 3,
+    "ok": 4
   }
 }

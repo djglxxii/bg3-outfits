@@ -5,24 +5,79 @@
  },
  "points_thinned_between_fingers": 0,
  "points_pushed_clear_of_the_skin": 316,
- "rim_edges": 351,
- "turned_faces_left_out": 5,
+ "taut_knuckles": {
+  "points": 194,
+  "most_mm": 3.0,
+  "line_mm": 197,
+  "line_over_hull_mm": [
+   0.0,
+   1.96
+  ],
+  "capped": 34,
+  "capped_kept": 12
+ },
+ "taut_thumb": {
+  "points": 27,
+  "most_mm": 1.0,
+  "line_mm": 59,
+  "line_over_hull_mm": [
+   0.0,
+   0.61
+  ],
+  "capped": 0,
+  "capped_kept": 0
+ },
+ "cut_slivers_welded": [
+  51,
+  0
+ ],
+ "edge_on_the_line_mm": {
+  "knuckles": {
+   "points": 154,
+   "most_in": -0.68,
+   "most_out": 1.0
+  },
+  "thumb": {
+   "points": 24,
+   "most_in": 0.0,
+   "most_out": 0.11
+  }
+ },
+ "hem_points_thinner_than_HEM_T": 57,
+ "hem_mm": {
+  "thumb": {
+   "points": 56,
+   "min": 0.64,
+   "median": 0.8
+  },
+  "knuckles": {
+   "points": 146,
+   "min": 0.4,
+   "median": 0.8
+  },
+  "top": {
+   "points": 80,
+   "min": 0.72,
+   "median": 0.8
+  }
+ },
+ "hem_faces": 1410,
  "off_skin_mm": {
-  "min": 0.15,
-  "median": 1.08,
-  "max": 2.89
+  "min": 0.22,
+  "median": 1.09,
+  "max": 4.76
  },
  "self_crossings": 0,
  "cut_into_the_skin": 0,
  "top_mm": {
-  "points": 91,
+  "points": 87,
   "across": [
    43.9,
    117.5
   ],
   "z": 1.405
  },
- "length_mm": 487,
- "tris": 6069,
- "seconds": 0.3
+ "length_mm": 482,
+ "tris": 7978,
+ "seconds": 0.4
 }

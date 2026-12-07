@@ -364,6 +364,12 @@ def come_through(i):
 
 
 REPORT["skin_crossings_close_up"] = skin_crossings([(m, m["T"]) for m in MESH], 0)
+if OPT.get("where"):                                              # where=1: where the close-up mesh crosses the skin at rest (mm, workbench axes)
+    st = tree(SKIN[0]["P"], SKIN[0]["T"])
+    for m in MESH:
+        hits = sorted({a for a, _ in tree(m["P"], m["T"]).overlap(st)})
+        cs = m["P"][m["T"][hits]].mean(1) * 1000 if hits else []
+        tick(f"{m['name']}: {len(hits)} triangles cross the skin at rest" + "".join(f"; {np.round(c, 1).tolist()}" for c in cs[:12]))
 REPORT["patch_spots"] = come_through(None)
 tick(f"patches over another layer: {REPORT['patch_spots']} triangles showing close up")
 tick(f"close up: {sum(len(m['T']) for m in MESH):,} triangles; crossing the skin {REPORT['skin_crossings_close_up']}")

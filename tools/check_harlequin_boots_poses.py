@@ -35,7 +35,7 @@ import meshlib as ml  # noqa: E402
 opts = dict(a.split("=", 1) for a in sys.argv[sys.argv.index("--") + 1:] if "=" in a and not a.startswith("--"))
 LOOPS = dict(idle="IDLE_Still_Peace_01", walk="LOCO_Walk_F_Peace_01", run="LOCO_Run_F_Peace_01", sprint="LOCO_Sprint_F_Combat_01")
 DEFAULT_LOOPS = "idle,walk,run,sprint,sneak,sneak_walk,jump,landing,fall,pick_up,corpse,sit_ground"
-PIECES = ["HQ_BootUpper", "HQ_BootSole", "HQ_BootStrap", "HQ_BootBuckle", "HQ_BootZip", "HQ_Stocking"]
+PIECES = ["HQ_BootUpper", "HQ_BootSole", "HQ_BootStrap", "HQ_BootBuckle", "HQ_BootZip", "HQ_Stocking", "HQ_Garter"]
 HIDDEN = (150, 36, 15)          # the masked regions: feet, shins, knees (docs/windows-workflow.md, region codes)
 FLOOR_TOUCH = 0.010             # m: the vanilla foot counts as standing when its lowest point is this close to the floor [mine]
 rig = bpy.data.objects["Armature"]

@@ -2,7 +2,7 @@
 
   blender.cmd --background reference/game/workbench/harlequin.blend --python-exit-code 1
       [--python tools/skin_harlequin_motley.py] --python tools/check_harlequin_motley_poses.py
-      -- json=<path> [poses=a,b,...] [anim=<LSLib DAE> times=t1,t2,... anim_tag=run]
+      -- json=<path> [poses=a,b,...] [anim=<LSLib DAE> times=t1,t2,... anim_tag=run] [pieces=HQ_Glove]
 
 Adapted from tools/check_dorothy_outfit_poses.py, without its stocking measures:
 - check_garment on the item's pieces joined (structure, weights, rest fit), no poses;
@@ -28,7 +28,7 @@ ROOT = Path(__file__).resolve().parents[1]
 ns = {"__name__": "bg3_check_garment"}
 exec(open(ROOT / ".claude/skills/bg3-outfit-blender/scripts/check_garment.py").read(), ns)
 opts = dict(a.split("=", 1) for a in sys.argv[sys.argv.index("--") + 1:] if "=" in a)
-PIECES = ["HQ_Motley", "HQ_Piping", "HQ_Straps", "HQ_Hardware", "HQ_Choker"]
+PIECES = opts.get("pieces", "HQ_Motley,HQ_Piping,HQ_Straps,HQ_Hardware,HQ_Choker").split(",")   # pieces=HQ_Glove for the glove
 rig = bpy.data.objects["Armature"]
 body = bpy.data.objects["HUM_F_NKD_Body_A_Mesh"]
 sc = bpy.context.scene.collection

@@ -64,6 +64,15 @@ Look at the garment as a garment maker would, off the body and on it.
   rises at the back, the back is cut longer by the rise, so the hem stays level.
 - **Ribbons, ties, tails and scarf ends hang** from what holds them and lie only on what they reach.
 - **A piece keeps its own smooth shape.** It does not copy the body's facets or the skin's dips.
+- **Where a piece crosses a joint, say whether it creases there, and show it if it does.** A close or skin-tight
+  piece over a knee, ankle, elbow, wrist, hand or the crook of the hip gathers where the joint bends: stockings and
+  leggings behind the knee and over the front of the ankle, a long glove in the crook of the elbow, at the wrist and
+  across the back of the hand. Name each joint the piece crosses and what it does there (creases, how deep, which
+  side), or why not (a stiff boot shaft, a hanging skirt that folds by its drape). The creases sit where the body
+  folds, found from the bend (`foldlib.body_field`, as the Kunoichi leggings' knit creases in `texture_kunoichi.py`)
+  or painted over a lit render (`references/painted-textures.md` §6). Painted creases do not move with the joint, so
+  keep them soft and shallow (the user picked the Kunoichi leggings' 1x over 1.8x, 2026-12-06). The user, 2026-12-06:
+  "Should a particular piece of clothing show creases around knees, ankles, elbows, hands, etc."
 
 ## 3. Construction: one row per piece
 

@@ -48,7 +48,9 @@ ss = ml.smoothstep_array
 COLL, MAT, ATTR = "HQ_BootsItem", "HQ_Boots", "HQ_Region"
 REGIONS = dict(none=0, upper=90, collar=91, facing=92, edge=93, footbed=94, outsole=95, heel=96, toplift=97, strap=98,
                buckle=99, sock=100, cuff=101, lace=102, welt=103, keeper=104, sidewall=105, stocking=106, band=107, zip=108)
-K = float(OPT.get("calf", .55))  # the calf strength that passed on the Sock Hop heels (the user's "a"); --calf to compare
+K = float(OPT.get("calf", 0.55))  # .55, the Sock Hop heels' reshaped calf: through 1.0.0.19 and again from 1.0.0.22, once the thigh band (1.0.0.21) left
+# nothing of another item below the thigh (the user, 2026-12-07: "with this change they effectively become detached items");
+# 0, the standard leg, in 1.0.0.20-1.0.0.21 (the user: "a version with a standard leg/foot"); --calf to compare
 BOOT_TOP = 0.255                # the boot's rim [source: 25 cm on her left boot, 30 on the nearer one]
 STOCKING_TOP, BAND_Z0 = 0.849, 0.807   # the gold band [reference pack, as the Motley's garter clip is set: CLIP_Z .847]
 TILT = math.radians(3)          # toe up about the ankle joint, as the rough test (temp/poodle/tilt.py)
@@ -251,6 +253,73 @@ sl.configure(**SHOE)
 shoe = sl.Solid(LEG_TREE)
 uv, uf, ut, rows, spine, info_u = sl.build_upper(shoe)
 print("OUT upper rings", info_u)
+
+# The shaft as stiff patent bridges the leg's small hollows (garment review, 2026-12-06, fault 4: "the upper follows the
+# Achilles hollows and the ankle bone like a sock"; the user: "go ahead with your picks", fix the boot back). Measured on
+# 1.0.0.16's upper: round each slice the hollows are under 1 mm at the back, so the sock look is up the leg: the dip above
+# the heel cup and the hollows round the ankle bone. A straight line from the heel to the collar would lift the back
+# 11-20 mm and the instep 30-60 (a stovepipe), and a real ankle boot does narrow from the heel cup to the ankle. So the
+# shell is smoothed on its own mesh, lift only: each vertex may move out along its normal toward its neighbours' average,
+# never in (the welt envelope's rule, on the surface instead of a ring). SHAFT_PASSES sets how wide a hollow it bridges.
+# The lift is capped at SHAFT_CAP, starts above the heel cup (SHAFT_Z) and leaves the instep (faces turned to the front,
+# SHAFT_FRONT on the normal's y) alone. The collar's rows move with the shaft's top row, so the roll and facing keep
+# their shape and thickness. A first try smoothed the radius round the spine in polar coordinates: the spine sits near
+# the front, so every oval section read as hollow at its sides (4 mm lifted there, none at the back). Numbers are [mine].
+# 60 passes, a 4 mm cap from z .115 left the ankle bone's bump and the hollow above it (the reviewer on 1.0.0.19's first
+# renders); 150 passes, 7 mm from z .09 lift round the bump (outer 4-7 mm at z .09-.18, back 4.6) and cross nothing.
+SHAFT_PASSES, SHAFT_CAP, SHAFT_Z, SHAFT_FRONT = 150, 7 * MM, (0.09, 0.115), (0.35, 0.65)
+SHAFT_PASSES = int(OPT.get("shaft-passes", SHAFT_PASSES))                    # to compare settings without editing
+SHAFT_CAP = float(OPT.get("shaft-cap", SHAFT_CAP / MM)) * MM
+SHAFT_Z = tuple(float(x) for x in OPT["shaft-z"].split(",")) if "shaft-z" in OPT else SHAFT_Z
+xs_, ys_ = spine
+_cols = len(rows[0])
+_a_top = 1 + len(sl.ROLL)                                        # rows before it: the facing and the roll
+_nb = [set() for _ in uv]
+for f in uf:
+    for k_ in range(len(f)):
+        _nb[f[k_]].add(f[k_ - 1])
+        _nb[f[k_ - 1]].add(f[k_])
+_P0 = np.array([tuple(v) for v in uv])
+_Nv = np.zeros_like(_P0)
+for f in uf:
+    c_ = _P0[list(f)]
+    nf = np.cross(c_[1] - c_[0], c_[2] - c_[0]) + (np.cross(c_[2] - c_[0], c_[3] - c_[0]) if len(f) == 4 else 0)
+    _Nv[list(f)] += nf
+_Nv /= np.maximum(np.linalg.norm(_Nv, axis=1, keepdims=True), 1e-12)
+_shell = np.zeros(len(uv), bool)
+_shell[_a_top * _cols:len(uv) - 1] = True                       # the outer shell from the collar line down (no apex)
+_rad = _P0[:, :2] - np.array([xs_, ys_])
+if float(np.mean(np.sum(_Nv[_shell, :2] * _rad[_shell], 1))) < 0:
+    _Nv = -_Nv                                                   # outward
+_w = (ss(SHAFT_Z[0], SHAFT_Z[1], _P0[:, 2]) * (1 - ss(SHAFT_FRONT[0], SHAFT_FRONT[1], _Nv[:, 1]))) * _shell
+_nbs = [np.array([j for j in _nb[i] if _shell[j]], np.int64) for i in range(len(uv))]
+_h = np.zeros(len(uv))
+for _ in range(SHAFT_PASSES):
+    P_ = _P0 + _Nv * _h[:, None]
+    avg = np.array([P_[nb].mean(0) if len(nb) else P_[i] for i, nb in enumerate(_nbs)])
+    want = np.sum((avg - _P0) * _Nv, 1)
+    _h = np.where(_shell, np.clip(np.maximum(_h, want), 0, SHAFT_CAP), 0)
+_h *= _w
+_top = _P0[_a_top * _cols:(_a_top + 1) * _cols]
+for a_ in range(_a_top):                                         # the collar's rows ride on the top row's lift
+    for j_ in range(_cols):
+        i_ = a_ * _cols + j_
+        t_ = _a_top * _cols + j_
+        _h[i_] = _h[t_]
+        _Nv[i_] = _Nv[t_]
+for i_, v in enumerate(uv):
+    if _h[i_] > 1e-7:
+        v += Vector(tuple(_Nv[i_] * _h[i_]))
+_ang = np.degrees(np.arctan2(_rad[:, 1], _rad[:, 0])) % 360      # round the spine: 90 front, 270 back, 0 her left's outside
+_rep = {}
+for nm_, lo_, hi_ in (("back", 240, 300), ("outer", 330, 30), ("inner", 150, 210)):
+    sec = (_ang >= lo_) & (_ang < hi_) if lo_ < hi_ else (_ang >= lo_) | (_ang < hi_)
+    sec &= _shell & (_P0[:, 0] > 0)
+    _rep[nm_] = [(round(z0, 2), round(float(_h[sec & (_P0[:, 2] >= z0) & (_P0[:, 2] < z0 + 0.03)].max(initial=0)) / MM, 1))
+                 for z0 in (0.06, 0.09, 0.12, 0.15, 0.18, 0.21, 0.24)]
+_mv = _h[_h > 1e-6]
+print("OUT shaft bridged: vertices moved", len(_mv), "lift mm p50 %.2f p95 %.2f max %.2f" % (
+    np.median(_mv) / MM, np.percentile(_mv, 95) / MM, _mv.max() / MM) if len(_mv) else "none", "| most by sector and height:", _rep)
 upper = ml.Part()
 upper.add(uv, uf, ut)
 xs_, ys_ = spine
@@ -298,6 +367,19 @@ sole.extend(heel)
 up_tree, _ = ml.tree_any(uv, uf)
 
 
+def envelope(row, harmonics=8, passes=60):
+    """A row's own smooth line round the leg that clears it everywhere: smoothed to `harmonics` waves round, lifted to the
+    row wherever it dips under, smoothed again; it touches the facets' corners and bridges their flats."""
+    def lowpass(v):
+        F = np.fft.rfft(v)
+        F[harmonics + 1:] = 0
+        return np.fft.irfft(F, len(v))
+    s = lowpass(row)
+    for _ in range(passes):
+        s = lowpass(np.maximum(s, row))
+    return s + max(float((row - s).max()), 0.0)
+
+
 def wall(z, d, across, ks):
     """The upper's outer wall on rays in toward the spine at height z, direction d (horizontal, unit), at the offsets ks
     along `across`."""
@@ -310,37 +392,162 @@ def wall(z, d, across, ks):
     return out
 
 
-# The strap: a band round the shaft 12 mm wide and 1.5 mm thick, its middle 27 mm under the rim [source: the strap sits just
-# under the rim; sizes mine]
-STRAP_W, STRAP_T, STRAP_Z, STRAP_OFF, STRAP_N = 12 * MM, 1.5 * MM, BOOT_TOP - 0.027, 0.3 * MM, 144
+# The strap (garment review, 2026-12-06: through 1.0.0.15 an endless ring with a frame laid on it: no prong, tip or keeper,
+# nothing holding it to the shaft, and the boot could not open past it). Now a strap as made, 12 mm wide and 1.5 thick: its
+# start sewn under the buckle's back bar on the outer side; round the back of the ankle through a carrier sewn to the shaft;
+# round the inner side over the zip and the front; in under the buckle's front bar, up through the frame over the prong's
+# hinge, the prong through it resting on the front bar; on over its own start to a rounded tip, through a keeper.
+# Unbuckled it comes off the zip [source: a strap and buckle just under the rim; sizes and construction mine].
+STRAP_W, STRAP_T, STRAP_Z, STRAP_OFF = 12 * MM, 1.5 * MM, BOOT_TOP - 0.027, 0.3 * MM
+BK_L, BK_W, BK_B, BK_H = 15 * MM, 17 * MM, 2.2 * MM, 1.6 * MM          # the frame: along the strap, across, bar, thickness
+FRAME_Z0 = STRAP_OFF + STRAP_T + 0.2 * MM                              # the frame's underside over the upper: on the strap's start
+OVER_BAR = FRAME_Z0 + BK_H + 0.2 * MM                                   # the tongue's underside where it passes over the back bar
+LAYER2 = STRAP_OFF + STRAP_T + 0.2 * MM                                 # the tip's underside, over the strap's start
+S_START, S_TIP, TIP_ROUND = -6 * MM, -34 * MM, 5 * MM                  # along the shaft from the buckle's middle, + toward the front
+KEEPER_AT, KEEPER_L, LOOP_T, LOOP_EASE = -15 * MM, 5 * MM, 1.0 * MM, 0.5 * MM
+CARRIER_L = 6 * MM
 ks = np.linspace(-STRAP_W / 2, STRAP_W / 2, 5)
-top, bot = [], []
-for i in range(STRAP_N):
-    a = math.tau * i / STRAP_N
-    d = Vector((math.cos(a), math.sin(a), 0.0))
-    hits = wall(STRAP_Z, d, Vector((0, 0, 1)), ks)
-    bot.append([h + d * STRAP_OFF for h in hits])
-    top.append([h + d * (STRAP_OFF + STRAP_T - (0.35 * MM if k in (0, 4) else 0.0)) for k, h in enumerate(hits)])
-strap = ob.slab(top, bot, REGIONS["strap"], REGIONS["strap"], closed=True)
+UP = Vector((0, 0, 1))
+RING_M = 720
+_ring_d = [Vector((math.cos(math.tau * i / RING_M), math.sin(math.tau * i / RING_M), 0.0)) for i in range(RING_M)]
+_ring_c = [wall(STRAP_Z, d, UP, [0.0])[0] for d in _ring_d]
+# The strap is one smooth curve round the shaft, not the upper's faces at the ankle: through 1.0.0.16's first run it lay
+# on them and read as a polygon from above (the fresh-eyes review, 2026-12-06). Each ray's point is moved out to the
+# envelope of the shaft's section at the strap's middle line
+_ring_r = np.array([math.hypot(c.x - xs_, c.y - ys_) for c in _ring_c])
+_ring_lift = envelope(_ring_r) - _ring_r
+print(f"OUT strap line off the upper's faces: median {np.median(_ring_lift) / MM:.2f}, max {_ring_lift.max() / MM:.2f} mm")
+
+
+def ring_lift(d):
+    a = math.atan2(d.y, d.x) % math.tau
+    return float(np.interp(a / math.tau * RING_M, np.arange(RING_M + 1), np.append(_ring_lift, _ring_lift[0])))
+
+
+_ring_c = [c + d * float(_ring_lift[i]) for i, (c, d) in enumerate(zip(_ring_c, _ring_d))]
+_ring_s = np.concatenate([[0.0], np.cumsum([(_ring_c[(i + 1) % RING_M] - _ring_c[i]).length for i in range(RING_M)])])
+RING_C = float(_ring_s[-1])
+i_bk = max(range(RING_M), key=lambda i: _ring_c[i].x)                  # the buckle: the outer side of the left boot, where the shaft is widest
+i_back = min(range(RING_M), key=lambda i: _ring_c[i].y)                # the carrier: the back of the heel
+
+
+def ring_at(sv):
+    """The angle's direction at sv metres along the strap's line from the buckle's middle (+ toward the front)."""
+    t = (float(_ring_s[i_bk]) + sv) % RING_C
+    a = math.tau * float(np.interp(t, _ring_s, np.arange(RING_M + 1))) / RING_M
+    return Vector((math.cos(a), math.sin(a), 0.0))
+
+
+def surf(sv, bv):
+    """The upper's outer face at sv along the strap and bv above its middle line, and the way out there: square to the
+    face along the strap (the rays from the shaft's middle line meet the outer side's face at a slant, so they won't do)."""
+    d = ring_at(sv)
+    w_ = lambda dd: wall(STRAP_Z, dd, UP, [bv])[0] + dd * ring_lift(dd)   # noqa: E731
+    c = w_(d)
+    t = w_(ring_at(sv + 0.5 * MM)) - w_(ring_at(sv - 0.5 * MM))
+    n = t.cross(UP)
+    n.z = 0.0
+    n.normalize()
+    return c, (n if n.dot(d) > 0 else -n)
+
+
+def tongue_h(st):
+    """The strap's underside over the upper where its tongue end runs, at st along the buckle (m)."""
+    if st >= 4.5 * MM:
+        return STRAP_OFF
+    if st >= -BK_L / 2 + BK_B:
+        return STRAP_OFF + (OVER_BAR - STRAP_OFF) * float(ss(4.5 * MM, -BK_L / 2 + BK_B, st))
+    if st >= -BK_L / 2 - 0.5 * MM:
+        return OVER_BAR
+    return LAYER2 + (OVER_BAR - LAYER2) * float(ss(-11 * MM, -BK_L / 2 - 0.5 * MM, st))
+
+
+_U = RING_C - (-S_START) + (-S_TIP)                                    # the strap's length, start to tip
+# 1 mm stations where the strap bends over the buckle, the keeper and the tongue (its first 40 and last 45 mm), 3 mm
+# round the shaft between (1 mm all along gave 12,160 triangles for the two straps with their undersides) [mine]
+_us = sorted(set(np.round(np.concatenate([np.arange(0.0, 40 * MM, 1.0 * MM), np.arange(40 * MM, _U - 45 * MM, 3.0 * MM),
+                                          np.arange(_U - 45 * MM, _U, 1.0 * MM), np.linspace(_U - TIP_ROUND, _U, 9), [_U]]), 7)))
+st_top, st_bot = [], []
+for u in _us:
+    sv = S_START - u                                                     # the strap runs backward from its start
+    tongue = u > RING_C - 30 * MM
+    st = sv + RING_C if tongue else sv
+    h = tongue_h(st) if tongue else STRAP_OFF
+    wk = 1.0 if u < _U - TIP_ROUND else max(0.22, math.sqrt(max(0.0, 1 - ((u - (_U - TIP_ROUND)) / TIP_ROUND) ** 2)))
+    rt, rb = [], []
+    for k, kv in enumerate(ks):
+        c, d = surf(st if tongue else sv, kv * wk)
+        rb.append(c + d * h)
+        rt.append(c + d * (h + STRAP_T - (0.35 * MM if k in (0, 4) else 0.0)))
+    st_top.append(rt)
+    st_bot.append(rb)
+strap = ob.slab(st_top, st_bot, REGIONS["strap"], REGIONS["strap"])
+strap.extend(ob.slab(st_bot, st_top, REGIONS["strap"], REGIONS["strap"], walls=""))     # its underside
+
+
+def loop_band(sv, length, inner_h, b_half, tag, ends_h=0.1 * MM):
+    """A keeper or carrier: a band LOOP_T thick lapped over the strap (its inner face at inner_h over the upper, b_half to
+    each side of the strap's middle), its two sides running down to the upper (ends_h off it) across the strap's edges."""
+    path = [(-b_half - LOOP_T, ends_h), (-b_half - LOOP_T, inner_h + LOOP_T), (b_half + LOOP_T, inner_h + LOOP_T),
+            (b_half + LOOP_T, ends_h)]
+    path_in = [(-b_half, ends_h), (-b_half, inner_h), (b_half, inner_h), (b_half, ends_h)]
+    # finer rows across the top, so the band follows the shaft's curve
+    def fine(pp):
+        out = [pp[0]]
+        for (b0, h0), (b1, h1) in zip(pp, pp[1:]):
+            n = 6 if abs(b1 - b0) > 1 * MM else 2
+            out += [(b0 + (b1 - b0) * t, h0 + (h1 - h0) * t) for t in np.linspace(0, 1, n + 1)[1:]]
+        return out
+    po, pi = fine(path), fine(path_in)
+    top, bot = [], []
+    for (bo, ho), (bi, hi) in zip(po, pi):
+        rt, rb = [], []
+        for x in np.linspace(sv - length / 2, sv + length / 2, 4):
+            c, d = surf(x, bo)
+            rt.append(c + d * ho)
+            c, d = surf(x, bi)
+            rb.append(c + d * hi)
+        top.append(rt)
+        bot.append(rb)
+    part = ob.slab(top, bot, tag, tag)
+    part.extend(ob.slab(bot, top, tag, tag, walls=""))
+    return part
+
+
+strap.extend(loop_band(KEEPER_AT, KEEPER_L, LAYER2 + STRAP_T + 0.2 * MM, STRAP_W / 2 + LOOP_EASE, REGIONS["keeper"]))
+s_back = -((float(_ring_s[i_bk]) - float(_ring_s[i_back])) % RING_C)    # the back of the heel, going backward from the buckle
+strap.extend(loop_band(s_back, CARRIER_L, STRAP_OFF + STRAP_T + 0.2 * MM, STRAP_W / 2 + LOOP_EASE, REGIONS["keeper"]))
 strap_tree, _ = ml.tree_any(strap.verts, strap.faces)
 
-# The buckle: a rectangular frame with a middle bar on the strap's outer side, 15 x 17 mm [mine]
-BK_L, BK_W, BK_B, BK_H = 15 * MM, 17 * MM, 2.2 * MM, 1.6 * MM
-def buckle_frame(C, T, B, N, lift):
-    A_ = [-BK_L / 2, -BK_L / 2 + BK_B, -BK_B / 2, BK_B / 2, BK_L / 2 - BK_B, BK_L / 2]
-    W_ = [-BK_W / 2, -BK_W / 2 + BK_B, BK_W / 2 - BK_B, BK_W / 2]
-    solid = lambda ia, ic: 0 <= ia < 5 and 0 <= ic < 3 and not (ia in (1, 3) and ic == 1)     # noqa: E731
+# The buckle: a frame without a middle bar, 15 x 17 mm, on the strap's start, and its prong: a rod hinged on the back bar
+# under the tongue, coming up through it and lying on toward the front bar [mine]
+C0, N0 = surf(0.0, 0.0)
+T0 = (surf(1 * MM, 0.0)[0] - surf(-1 * MM, 0.0)[0]).normalized()
+N0 = (N0 - T0 * N0.dot(T0)).normalized()
+B0 = T0.cross(N0).normalized()
+B0 = B0 if B0.z > 0 else -B0
+
+
+def buckle_frame(lift):
+    """The frame curved to the shaft, as a shoe buckle is: each corner on the upper's face along the strap's line."""
+    A_ = [-BK_L / 2, -BK_L / 2 + BK_B, -2.65 * MM, 0.0, 2.65 * MM, BK_L / 2 - BK_B, BK_L / 2]
+    W_ = [-BK_W / 2, -BK_W / 2 + BK_B, 0.0, BK_W / 2 - BK_B, BK_W / 2]
+    na, nc = len(A_) - 1, 4
+    solid = lambda ia, ic: 0 <= ia < na and 0 <= ic < nc and not (0 < ia < na - 1 and ic in (1, 2))     # noqa: E731
     idx, V, F = {}, [], []
+    T, B = T0, B0
 
     def node(ia, ic, lv):
         if (ia, ic, lv) not in idx:
             idx[ia, ic, lv] = len(V)
-            V.append(C + T * A_[ia] + B * W_[ic] + N * (lift + lv * BK_H))
+            c, d = surf(A_[ia], W_[ic])
+            V.append(c + d * (FRAME_Z0 + lift + lv * BK_H))
         return idx[ia, ic, lv]
-    for ia in range(5):
-        for ic in range(3):
+    for ia in range(na):
+        for ic in range(nc):
             if not solid(ia, ic):
                 continue
+            N = surf(A_[ia], W_[ic])[1]
             F.append(ml.orient(V, [node(ia, ic, 1), node(ia + 1, ic, 1), node(ia + 1, ic + 1, 1), node(ia, ic + 1, 1)], N))
             F.append(ml.orient(V, [node(ia, ic, 0), node(ia + 1, ic, 0), node(ia + 1, ic + 1, 0), node(ia, ic + 1, 0)], -N))
             for (da, dc), e0, e1, out in (((-1, 0), (ia, ic), (ia, ic + 1), -T), ((1, 0), (ia + 1, ic), (ia + 1, ic + 1), T),
@@ -350,31 +557,56 @@ def buckle_frame(C, T, B, N, lift):
     return V, F
 
 
-ib = max(range(STRAP_N), key=lambda i: top[i][2].x)                    # the outer side of the left boot, where the shaft is widest
-Cb = top[ib][2].copy()
-Tb = (top[(ib + 2) % STRAP_N][2] - top[ib - 2][2]).normalized()
-Nb = Tb.cross(Vector((0, 0, 1))).normalized()
-Nb = Nb if Nb.x > 0 else -Nb
-Bb = Tb.cross(Nb)
-bk_lift = 0.3 * MM
+PRONG_R = 0.6 * MM
+
+
+def prong(lift):
+    """From where it comes up out of the tongue (1.5 mm behind the buckle's middle) to its tip on the front bar."""
+    sts = []
+    for t in np.linspace(0.0, 1.0, 7):
+        x = -1.5 * MM + (BK_L / 2 - BK_B / 2 + 1.5 * MM) * t
+        c, d = surf(x, 0.0)
+        slope = abs(tongue_h(x + 0.1 * MM) - tongue_h(x - 0.1 * MM)) / (0.2 * MM)
+        clear = tongue_h(x) + STRAP_T + (PRONG_R + 0.15 * MM) * math.sqrt(1 + slope * slope)
+        h0 = tongue_h(-1.5 * MM) + STRAP_T + (PRONG_R + 0.15 * MM) * 1.2
+        h1 = FRAME_Z0 + lift + BK_H + PRONG_R + 0.05 * MM
+        sts.append(c + d * max(h0 + (h1 - h0) * t, clear))
+    st_ = []
+    for i, c in enumerate(sts):
+        along = (sts[min(i + 1, 6)] - sts[max(i - 1, 0)]).normalized()
+        out = (C0 - C0 + N0 - along * N0.dot(along)).normalized()
+        st_.append(dict(c=c, out=out, side=along.cross(out), along=along))
+    return ml.tube(st_, PRONG_R, 8, tip=0.15)
+
+
+bk_lift = 0.0
 for _ in range(40):
-    BV_, BF_ = buckle_frame(Cb, Tb, Bb, Nb, bk_lift)
+    BV_, BF_ = buckle_frame(bk_lift)
+    PV_, PF_ = prong(bk_lift)
     t_, _ = ml.tree_any(BV_, BF_)
-    if not any(t_.overlap(tr) for tr in (strap_tree, up_tree)):
+    tp_, _ = ml.tree_any(PV_, PF_)
+    _hits = {n: len(x.overlap(tr)) for n, x in (("frame", t_), ("prong", tp_)) for tr in (strap_tree, up_tree) if x.overlap(tr)}
+    if not _hits:
         break
-    bk_lift += 0.2 * MM
+    print("OUT buckle lift", round(bk_lift / MM, 1), _hits)
+    bk_lift += 0.1 * MM
 buckle = ml.Part()
 buckle.add(BV_, BF_, [REGIONS["buckle"]] * len(BF_))
-print(f"OUT strap at z {STRAP_Z:.3f}; buckle at ({Cb.x:.4f}, {Cb.y:.4f}, {Cb.z:.4f}), {bk_lift / MM:.1f} mm over the strap")
+buckle.add(PV_, PF_, [REGIONS["buckle"]] * len(PF_))
+_own = ml.crossings({"s": (strap.verts, [t for f in strap.faces for t in ([f] if len(f) == 3 else [(f[0], f[1], f[2]), (f[0], f[2], f[3])])])})[0]
+print(f"OUT strap: {(_U) / MM:.0f} mm long (the shaft {RING_C / MM:.0f} round), z {STRAP_Z:.3f}; the buckle at ({C0.x:.4f}, {C0.y:.4f}, "
+      f"{C0.z:.4f}), lifted {bk_lift / MM:.1f} mm more to clear; the carrier {-s_back / MM:.0f} mm behind it; strap self crossings {_own}")
 
-# The zip: a tape 6 mm wide standing 0.7 mm, down the inner side from under the rim to over the welt, passing under the
-# strap's place (cut there), and a pull tab at its top [source: a zip line on the inner side; sizes mine]
-ZIP_W, ZIP_H, ZIP_TOP, ZIP_LOW = 6 * MM, 0.7 * MM, BOOT_TOP - 0.006, 0.094
+# The zip: a tape 6 mm wide, down the inner side from under the rim to over the welt, passing under the strap's place
+# (cut there), and a pull tab at its top [source: a zip line on the inner side; sizes mine]. Since 1.0.0.19 (garment
+# review fault 3: "a raised strip, not set into a slit"; the user: "go ahead with your picks", paint it) it lies almost
+# flush, 0.35 mm thick and 0.3 mm off the upper, and its maps draw the two leather edges meeting over the teeth (tools/texture_harlequin_boots.py).
+ZIP_W, ZIP_H, ZIP_TOP, ZIP_LOW = 6 * MM, 0.35 * MM, BOOT_TOP - 0.006, 0.094
 d_in = Vector((-1.0, 0.0, 0.0))
 zip_part = ml.Part()
 
 
-def tape(z0, z1, half, height, off=0.35 * MM):
+def tape(z0, z1, half, height, off=0.3 * MM):        # at 0.2 mm the wall, bulging between the 3 rays, crossed it (5 pairs)
     zs = np.linspace(z0, z1, max(2, int(round(abs(z1 - z0) / 0.002)) + 1))
     kk = np.linspace(-half, half, 3)
     t_, b_ = [], []
@@ -385,10 +617,23 @@ def tape(z0, z1, half, height, off=0.35 * MM):
     return ob.slab(t_, b_, REGIONS["zip"], REGIONS["zip"])
 
 
-zip_part.extend(tape(ZIP_TOP - 0.010, STRAP_Z + STRAP_W / 2 + 0.0015, ZIP_W / 2, ZIP_H))
-zip_part.extend(tape(STRAP_Z - STRAP_W / 2 - 0.0015, ZIP_LOW, ZIP_W / 2, ZIP_H))
-zip_part.extend(tape(ZIP_TOP, ZIP_TOP - 0.009, 2.2 * MM, 1.5 * MM, off=0.35 * MM))   # the pull, over the tape's top end
-print(f"OUT zip from z {ZIP_TOP:.3f} to {ZIP_LOW:.3f}")
+# The tape at 0.35 mm still read as laid on (the reviewer: teeth proud, no leather lapping it, a fin edge-on), so since
+# then the chain is no mesh at all: its centre line goes to ZIP_FILE and tools/texture_harlequin_boots.py paints the
+# teeth, the groove, the leather edges and the bottom stop into the upper. Only the pull is built.
+zip_part.extend(tape(ZIP_TOP, ZIP_TOP - 0.009, 2.2 * MM, 1.5 * MM, off=0.35 * MM))   # the pull, at the chain's top
+ZIP_FILE = ROOT / "reference/game/workbench/build-harlequin/boots-zip.json"
+_zc = []
+for z in np.arange(ZIP_LOW, ZIP_TOP + 1e-6, 0.0005):
+    c_, a_, b_ = wall(float(z), d_in, Vector((0, 1, 0)), [0.0, -1 * MM, 1 * MM])
+    _zc.append((c_, b_ - a_))
+_zp = sl.tilt([c for c, _ in _zc], TILT, TILT_AT)                  # in the item's frame, as the upper is tilted below
+_ze = sl.tilt([c + a for c, a in _zc], TILT, TILT_AT)
+ZIP_FILE.parent.mkdir(parents=True, exist_ok=True)
+ZIP_FILE.write_text(json.dumps(dict(note="her left boot's zip centre line (x > 0); mirror x for her right", low=ZIP_LOW, top=ZIP_TOP,
+                                    centre=[[round(float(c), 6) for c in p] for p in _zp],
+                                    across=[[round(float(c), 6) for c in (e - p).normalized()] for p, e in zip(_zp, _ze)])),
+                    encoding="utf-8")
+print(f"OUT zip from z {ZIP_TOP:.3f} to {ZIP_LOW:.3f}: {len(_zp)} centre points to {ZIP_FILE.name}; mesh: the pull only")
 
 # =============================================================================== the stockings (the true frame, not the drawn one)
 # The form: the body's left leg with the reshaped calf (pump moves nothing above z .50), feet left out.
@@ -401,14 +646,21 @@ FORM_FILE = ROOT / "reference/game/workbench/build-harlequin/boots-form.npz"    
 FORM_FILE.parent.mkdir(parents=True, exist_ok=True)
 np.savez_compressed(FORM_FILE, P=FP, calf=K)
 ST_OFF, BAND_OUT, ST_LOW, ST_COLS, ST_STEP = 2.0 * MM, 0.8 * MM, 0.190, 48, 0.0078      # [mine]
-st_z = list(np.linspace(ST_LOW, BAND_Z0, int(round((BAND_Z0 - ST_LOW) / ST_STEP)) + 1))
-st_off = [ST_OFF] * len(st_z)
-for z, o in ((BAND_Z0 + 0.0015, ST_OFF + BAND_OUT), (0.814, ST_OFF + BAND_OUT), (0.821, ST_OFF + BAND_OUT), (0.828, ST_OFF + BAND_OUT),
-             (0.835, ST_OFF + BAND_OUT), (0.842, ST_OFF + BAND_OUT), (STOCKING_TOP - 0.0015, ST_OFF + BAND_OUT),
-             (STOCKING_TOP, ST_OFF + BAND_OUT - 0.4 * MM), (STOCKING_TOP + 0.0004, 1.9 * MM)):
-    st_z.append(z)
-    st_off.append(o)
+# The welt grips (garment review, 2026-12-06: through 1.0.0.15 the band's rim stood 1.6-6.5 mm off the thigh, open, a stiff
+# flared cuff with a hairline edge). It is a doubled knit WELT_T thick: its inner face WELT_IN off the raw form (not the
+# smoothed tube, which stands up to 2.4 mm over the thigh's facets), its top a half round, the fold, turned down inside for
+# WELT_DOWN. The band's outer face eases from 0.8 mm proud of the stocking at its foot to the welt's at the top [mine].
+WELT_T, WELT_IN, WELT_DOWN = 1.8 * MM, 0.4 * MM, 0.006
+Z_ROLL = STOCKING_TOP - WELT_T / 2
+# each row: (z, kind, value): "tube" Rs + value; "band" eased from the tube's band to the welt's outer face; "roll" the fold at
+# angle value (0 outside, pi inside); "inner" the welt's inner face
+st_spec = [(float(z), "tube", ST_OFF) for z in np.linspace(ST_LOW, BAND_Z0, int(round((BAND_Z0 - ST_LOW) / ST_STEP)) + 1)]
+st_spec += [(z, "band", 0.0) for z in (BAND_Z0 + 0.0015, 0.814, 0.821, 0.828, 0.835, 0.841, Z_ROLL - 0.0025)]
+st_spec += [(Z_ROLL + WELT_T / 2 * math.sin(t), "roll", t) for t in np.linspace(0.0, math.pi, 7)]
+st_spec += [(Z_ROLL - 0.002, "inner", 0.0), (Z_ROLL - WELT_DOWN, "inner", 0.0)]
+st_z = [s[0] for s in st_spec]
 n_band0 = int(round((BAND_Z0 - ST_LOW) / ST_STEP))                    # the first band row's index - 1
+n_mono = next(i for i in range(1, len(st_z)) if st_z[i] <= st_z[i - 1])   # rows up to the fold's crown rise; after it they turn down
 # the leg's middle line, smoothed
 cen = []
 o = (0.096, -0.056)
@@ -432,9 +684,10 @@ for r, z in enumerate(st_z):
         hit = FORM.ray_cast(Vector((cen[r][0], cen[r][1], z)), Vector((math.cos(a), math.sin(a), 0.0)), 0.25)
         assert hit[0] is not None, f"no leg at z {z:.3f}, column {j}"
         R[r, j] = hit[3]
+R_RAY = R.copy()                                                      # the rays alone, for the welt's gripping face
 # The rays pass between the form's vertices: where a vertex stands further out than the rays round it found (a ridge of
 # the knee, the thigh's facets), the four rings and columns round it are raised to it, or the skin shows through as slivers.
-_zs, _n = np.array(st_z[:n_band0 + 8]), 0
+_zs, _n = np.array(st_z[:n_mono]), 0
 for _pass in range(2):
     for i in sorted({i for t in FORM_T for i in t}):
         x, y, z = FP[i]
@@ -453,8 +706,8 @@ for _pass in range(2):
                 R[r_, j_] += rr - here
             _n += 1
 print(f"OUT stocking: {_n} ring points raised to a vertex of the form")
-for r in range(len(_zs), len(st_z)):                                  # the rim's rows (their heights turn back): no closer than the row under them
-    R[r] = np.maximum(R[r], R[len(_zs) - 1])
+for r in range(len(_zs), len(st_z)):                                  # the rows past the crown (their heights turn back): the rising rows' form, raised as they are
+    R[r] = np.maximum(R[r], [np.interp(st_z[r], _zs, R[:len(_zs), j]) for j in range(ST_COLS)])
 for r in range(n_band0 - 6, len(st_z)):                                # round the thigh, where the facets are widest: no point under its neighbours less 0.3 mm
     R[r] = np.maximum(R[r], np.maximum(np.roll(R[r], 1), np.roll(R[r], -1)) - 0.3 * MM)
 Rs = R.copy()
@@ -469,22 +722,88 @@ def _smooth(A):
 for _ in range(10):                                                    # its own smooth shape, over the form: a smooth cover, not the form's facets
     Rs = np.maximum(R, _smooth(Rs))
 Rs = np.maximum(_smooth(Rs), R - 0.4 * MM)
-st_rows = [[Vector((cen[r][0] + math.cos(math.tau * j / ST_COLS) * (Rs[r, j] + st_off[r]),
-                    cen[r][1] + math.sin(math.tau * j / ST_COLS) * (Rs[r, j] + st_off[r]), st_z[r])) for j in range(ST_COLS)]
-           for r in range(len(st_z))]
+# The welt's own face (garment review, 2026-12-06): an elastic band round the thigh is one smooth curve. Through 1.0.0.16's
+# first run it was the raw form lightly bridged, so it copied the thigh's two dozen flat faces and its top read as a polygon
+# from above (the fresh-eyes review). Now each welt row is its envelope: on the corners, over the flats
+Rw = R.copy()
+for r in range(n_band0 - 6, len(st_z)):
+    Rw[r] = envelope(R[r], harmonics=16)
+_w = (Rw - R_RAY)[n_mono - 1] / MM
+print(f"OUT welt's own curve off the thigh's rays at the crown: median {np.median(_w):.2f} max {_w.max():.2f} mm")
+R_IN = R_RAY.copy()
+for r in range(n_band0 - 6, len(st_z)):
+    R_IN[r] = Rw[r]
+_d = (Rs[n_mono - 1] - Rw[n_mono - 1]) / MM
+print(f"OUT the tube's smooth face over the welt's at the top: median {np.median(_d):.2f} max {_d.max():.2f} mm")
+_z_band0, _z_band1 = st_spec[n_band0 + 1][0], Z_ROLL
+# The drawn thigh (the body the game shows above the knee) must not come through the welt's inner face: where it does, that
+# column of the welt is lifted 0.2 mm at a time until it clears [mine]. Both thighs: the right stocking is this one
+# mirrored (ml.pair), and the body is not quite symmetric (30 crossings on her right only, 2026-12-06)
+_drawn_t = [tuple(t.vertices) for t in body.data.loop_triangles
+            if all(abs(BV[i][0]) > 0.004 and 0.70 < BV[i][2] < 0.90 and min(abs(CODE[i] - c) for c in (150, 36, 15)) > 2 for i in t.vertices)]
+_drawn_tree = BVHTree.FromPolygons([tuple(p) for p in BV], _drawn_t, all_triangles=True)
+LIFT = np.zeros(ST_COLS)
+
+
+def stocking_rows(lift):
+    rad = np.zeros_like(R)
+    for r, (z, kind, val) in enumerate(st_spec):
+        inner = R_IN[r] + WELT_IN + lift
+        outer = np.maximum(Rw[r] + WELT_IN + lift, inner) + WELT_T
+        if kind == "tube":
+            rad[r] = Rs[r] + val
+        elif kind == "band":
+            f = float(ss(_z_band0, _z_band1, z))
+            rad[r] = (1 - f) * (Rs[r] + ST_OFF + BAND_OUT) + f * outer
+        elif kind == "roll":
+            rad[r] = inner + (outer - inner) * (1 + math.cos(val)) / 2
+        else:
+            rad[r] = inner
+    rows = [[Vector((cen[r][0] + math.cos(math.tau * j / ST_COLS) * rad[r, j],
+                     cen[r][1] + math.sin(math.tau * j / ST_COLS) * rad[r, j], st_z[r])) for j in range(ST_COLS)]
+            for r in range(len(st_z))]
+    return rad, rows
+
+
+for _it in range(40):
+    RAD, st_rows = stocking_rows(LIFT)
+    _r0 = n_band0 + 1
+    _v = [p for row in st_rows[_r0:] for p in row]
+    _f = [(r * ST_COLS + j, r * ST_COLS + (j + 1) % ST_COLS, (r + 1) * ST_COLS + (j + 1) % ST_COLS, (r + 1) * ST_COLS + j)
+          for r in range(len(st_rows) - _r0 - 1) for j in range(ST_COLS)]
+    _tris = [t for q in _f for t in ((q[0], q[1], q[2]), (q[0], q[2], q[3]), (q[0], q[1], q[3]), (q[1], q[2], q[3]))]
+    _hit = BVHTree.FromPolygons(_v, _tris, all_triangles=True).overlap(_drawn_tree)
+    _hit += BVHTree.FromPolygons([Vector((-p.x, p.y, p.z)) for p in _v], _tris, all_triangles=True).overlap(_drawn_tree)
+    cols = {_tris[i][k] % ST_COLS for i, _ in _hit for k in range(3)}
+    if not cols:
+        break
+    for j in cols:
+        LIFT[j] += 0.2 * MM
+print(f"OUT welt lifted off the drawn thigh in {_it} passes: {np.count_nonzero(LIFT)} of {ST_COLS} columns, "
+      f"at most {LIFT.max() / MM:.1f} mm; crossings left {len(_hit)}")
+_top = st_rows[n_mono - 1]
+_rim = st_rows[len(st_z) - 3]                                           # the fold's inner edge, against the drawn thigh
+_rg = [(_drawn_tree.find_nearest(p)[3] or 0) / MM for p in _rim]
+print("OUT welt fold's inner edge off the drawn thigh, by column from +x (her outer side) round:",
+      [round(x, 1) for x in _rg[::3]], f"median {np.median(_rg):.2f} max {max(_rg):.2f}")
+_gap = [ml.clearance([p], FORM)[0] for p in st_rows[-3]]               # the welt's inner face just under the fold, off the form
+print(f"OUT welt: fold crown z {max(p.z for p in _top):.4f}; inner face off the form {min(_gap):.2f}..{max(_gap):.2f} mm "
+      f"(median {np.median(_gap):.2f}); outer face at the fold {np.median((RAD[n_mono - 7] - R[n_mono - 7]) / MM):.2f} mm off the raw form")
 stocking = ml.Part()
 sv_, sf_, stg = [p for row in st_rows for p in row], [], []
+_f0 = [0, 1, ST_COLS + 1, ST_COLS]
+_c0 = sum((sv_[i] for i in _f0), Vector()) / 4
+_flip = ml.newell(sv_, _f0).dot(Vector((_c0.x - cen[0][0], _c0.y - cen[0][1], 0))) < 0
 for r in range(len(st_rows) - 1):
     for j in range(ST_COLS):
         j1 = (j + 1) % ST_COLS
         f = [r * ST_COLS + j, r * ST_COLS + j1, (r + 1) * ST_COLS + j1, (r + 1) * ST_COLS + j]
-        cq = sum((sv_[i] for i in f), Vector()) / 4
-        if ml.newell(sv_, f).dot(Vector((cq.x - cen[r][0], cq.y - cen[r][1], 0))) < 0:
+        if _flip:                                                     # one winding for the whole strip: past the fold it faces the leg
             f.reverse()
         sf_.append(tuple(f))
         stg.append(REGIONS["band"] if r >= n_band0 else REGIONS["stocking"])
 stocking.add(sv_, sf_, stg)
-_cl = ml.clearance([p for row in st_rows[:-2] for p in row], FORM)
+_cl = ml.clearance([p for row in st_rows[:n_mono - 7] for p in row], FORM)
 print(f"OUT stocking: {len(st_rows)} rings of {ST_COLS}, z {ST_LOW:.3f}..{STOCKING_TOP:.3f}; off the form {_cl[0]:.2f} mm at the least; "
       f"round the thigh at the band {sum((st_rows[n_band0 + 3][j] - st_rows[n_band0 + 3][j - 1]).length for j in range(ST_COLS)) * 100:.1f} cm, "
       f"the calf at z .385 {2 * math.pi * float(Rs[int(np.argmin(np.abs(np.array(st_z) - .385)))].mean()) * 100:.1f} cm, "
@@ -518,7 +837,7 @@ for (a, b) in pairs:
     print(f"OUT   {a} x {b} at", [c for c in cen_ if c[0] > 0][:24])
 # the body drawn under the item (everything but the feet, shins and knees it hides) against the stocking
 _drawn = [tuple(t.vertices) for t in body.data.loop_triangles
-          if all(BV[i][0] > 0.004 and BV[i][2] < 0.90 and min(abs(CODE[i] - c) for c in (150, 36, 15)) > 2 for i in t.vertices)]
+          if all(abs(BV[i][0]) > 0.004 and BV[i][2] < 0.90 and min(abs(CODE[i] - c) for c in (150, 36, 15)) > 2 for i in t.vertices)]
 _dt = BVHTree.FromPolygons([tuple(p) for p in BV], _drawn, all_triangles=True)
 skin_x = len(BVHTree.FromPolygons(*meshes["HQ_Stocking"], all_triangles=True).overlap(_dt))
 _sv, _sf = meshes["HQ_Stocking"]

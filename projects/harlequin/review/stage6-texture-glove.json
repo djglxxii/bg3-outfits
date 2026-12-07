@@ -1,10 +1,10 @@
 {
  "item": "glove",
  "size": 2048,
- "texels": 2305186,
- "fill": 0.55,
+ "texels": 2295846,
+ "fill": 0.547,
  "clear_block": [
-  1824,
+  1696,
   1888
  ],
  "cast": 0.12,
@@ -21,16 +21,61 @@
  "pattern": null,
  "badge": null,
  "pendant": null,
+ "paint": {
+  "views": {
+   "front": {
+    "pixels": 167520,
+    "wrinkle_log_p5_50_95": [
+     -0.244,
+     -0.015,
+     0.317
+    ]
+   },
+   "back": {
+    "pixels": 175809,
+    "wrinkle_log_p5_50_95": [
+     -0.228,
+     -0.031,
+     0.311
+    ]
+   },
+   "upper": {
+    "pixels": 210990,
+    "wrinkle_log_p5_50_95": [
+     -0.248,
+     -0.024,
+     0.31
+    ]
+   },
+   "lower": {
+    "pixels": 211008,
+    "wrinkle_log_p5_50_95": [
+     -0.217,
+     -0.015,
+     0.253
+    ]
+   }
+  },
+  "depth_p95_mm": 0.5,
+  "mm_per_log": 2.07,
+  "painted_texels": 2241636,
+  "unpainted_satin": 4,
+  "height_p5_50_95_mm": [
+   -0.38,
+   -0.038,
+   0.423
+  ]
+ },
  "colours": {
   "Cloth_Secondary": [
-   0.0239,
-   0.0239,
-   0.031
+   0.0245,
+   0.0245,
+   0.0318
   ],
   "Leather_Primary": [
-   0.8861,
-   0.4752,
-   0.07
+   0.8872,
+   0.4758,
+   0.0701
   ]
  },
  "solved": {
@@ -41,8 +86,8 @@
     0.01,
     0.013
    ],
-   "mean_tone": 0.419,
-   "texels": 2252433,
+   "mean_tone": 0.409,
+   "texels": 2241640,
    "over_1": false
   },
   "Leather_Primary": {
@@ -53,46 +98,46 @@
     0.0335
    ],
    "mean_tone": 0.497,
-   "texels": 52753,
+   "texels": 54206,
    "over_1": false
   }
  },
  "tone_over_1_share": {
   "black": 0.0,
-  "goldleath": 0.0187
+  "goldleath": 0.0197
  },
- "height_steps": 0,
+ "height_steps": 9,
  "materials": {
   "black": {
-   "texels": 2252433,
+   "texels": 2241640,
    "tone": [
-    0.316,
-    0.41,
-    0.552
+    0.307,
+    0.4,
+    0.54
    ],
    "rough": [
-    0.465,
+    0.466,
     0.523,
     0.566
    ],
-   "tilt_deg": 2.09,
-   "tilt_p99": 7.6
+   "tilt_deg": 4.04,
+   "tilt_p99": 18.8
   },
   "goldleath": {
-   "texels": 52753,
+   "texels": 54206,
    "tone": [
-    0.301,
-    0.459,
-    0.842
+    0.3,
+    0.456,
+    0.849
    ],
    "rough": [
-    0.272,
-    0.346,
-    0.387
+    0.271,
+    0.347,
+    0.388
    ],
-   "tilt_deg": 4.82,
+   "tilt_deg": 4.8,
    "tilt_p99": 21.0
   }
  },
- "seconds": 12
+ "seconds": 13
 }

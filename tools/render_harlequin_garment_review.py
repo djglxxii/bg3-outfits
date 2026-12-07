@@ -15,7 +15,7 @@ from pathlib import Path
 
 ITEMS = {
     "motley": ["HQ_Motley", "HQ_Piping", "HQ_Straps", "HQ_Hardware", "HQ_Choker"],
-    "boots": ["HQ_BootUpper", "HQ_BootSole", "HQ_BootStrap", "HQ_BootBuckle", "HQ_BootZip", "HQ_Stocking"],
+    "boots": ["HQ_BootUpper", "HQ_BootSole", "HQ_BootStrap", "HQ_BootBuckle", "HQ_BootZip", "HQ_Stocking", "HQ_Garter"],
     "glove": ["HQ_Glove"],
 }
 WITH = {"motley": ITEMS["boots"] + ITEMS["glove"], "boots": ITEMS["motley"], "glove": ITEMS["motley"]}
@@ -49,7 +49,18 @@ CLOSE = {
         ("back-edge-low", (0, -.07, 1.18), (.4, -1, .3), .26),
     ],
     "boots": [
+        # the garter, the shoes item's since 1.0.0.20: its loop round the Motley's ring, the connector, the clip
+        ("garter-ring-her-left-front", (.10, .09, .95), (.1, 1, .05), .14),
+        ("garter-ring-her-left-side-on", (.10, .09, .95), (1, .15, .05), .14),
+        ("garter-clip-at-stocking-her-left", (.102, .087, .87), (.2, 1, .1), .12),
+        ("garter-clip-at-stocking-her-left-side-on", (.102, .087, .87), (1, .15, .05), .12),
         ("collar-outer-buckle-her-left", (.135, -.06, .235), (1, .1, .15), .16),
+        ("buckle-her-left", (.134, -.050, .228), (1, .05, .1), .06),
+        ("buckle-her-left-from-front", (.134, -.050, .228), (.7, .8, .25), .06),
+        ("buckle-her-left-from-behind", (.134, -.050, .228), (.6, -.8, .2), .07),
+        ("strap-carrier-back", (.097, -.105, .228), (.1, -1, .1), .07),
+        ("welt-fold-outer-her-left", (.17, .0, .846), (1, .1, .35), .07),
+        ("welt-fold-front-her-left", (.10, .07, .846), (.15, 1, .35), .07),
         ("collar-inner-zip-her-left", (.07, -.03, .19), (-1, .25, .1), .24),
         ("collar-from-above-her-left", (.097, -.06, .25), (.3, .4, 1), .16),
         ("collar-back-her-left", (.097, -.10, .235), (.2, -1, .15), .16),
@@ -67,11 +78,14 @@ CLOSE = {
     "glove": [
         ("top-band-front", (-.26, -.04, 1.40), (0, 1, .1), .18),
         ("top-band-back", (-.26, -.04, 1.40), (0, -1, .1), .18),
-        ("top-band-along-arm", (-.25, -.04, 1.40), (1, .3, .3), .16),
+        ("top-band-from-above", (-.26, -.04, 1.40), (-.45, .2, 1), .16),
+        ("top-band-hem-close", (-.26, .0, 1.405), (-.2, 1, .45), .05),
         ("elbow", (-.40, -.05, 1.30), (0, -1, .1), .26),
         ("knuckle-edge-back-of-hand", (-.64, .04, 1.16), (-.2, .3, 1), .16),
         ("knuckle-edge-palm", (-.64, .04, 1.14), (.2, -.3, -1), .16),
         ("thumb-opening", (-.605, .08, 1.155), (0, 1, .4), .12),
+        ("thumb-opening-from-palm", (-.605, .08, 1.155), (-.3, .4, -1), .12),
+        ("knuckle-hem-close", (-.655, .06, 1.155), (-1, .6, .5), .05),
         ("hand-end-on", (-.66, .04, 1.15), (-1, .2, .1), .14),
     ],
 }
@@ -173,6 +187,14 @@ def render(opts):
         bm.free()
     on = set(pieces) | set(worn) | {body}
     side = (-1, .05, .05) if item == "glove" else (1, .05, .05)
+    match = opts.get("match")
+    if match:                                                    # only the close-ups whose names hold it, for a quick look
+        for name, target, d, width in CLOSE[item]:
+            if match in name:
+                colours(False)
+                shoot(f"close-{name}", target, d, width, on)
+        print("RENDERED", out)
+        return
     colours(False)
     for name, d in (("clay-front", (0, 1, .05)), ("clay-back", (0, -1, .08)), ("clay-her-left", (1, .05, .05)),
                     ("clay-her-right", (-1, .05, .05)), ("clay-three-quarter", (.7, 1, .25)),

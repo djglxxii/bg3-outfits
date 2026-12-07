@@ -1,0 +1,921 @@
+{
+  "check": {
+    "garment": "HQ_Motley_Check",
+    "checks": [
+      {
+        "status": "ok",
+        "check": "one armature modifier",
+        "detail": "Armature"
+      },
+      {
+        "status": "ok",
+        "check": "armature visible",
+        "detail": ""
+      },
+      {
+        "status": "ok",
+        "check": "bone export order",
+        "detail": "82 bones, unique order"
+      },
+      {
+        "status": "ok",
+        "check": "no other unparented meshes on this skeleton",
+        "detail": ""
+      },
+      {
+        "status": "ok",
+        "check": "BG3 mesh properties",
+        "detail": ""
+      },
+      {
+        "status": "warn",
+        "check": "object name",
+        "detail": "HQ_Motley_Check: the docs use {PREFIX}_ARM_{Module}_Body"
+      },
+      {
+        "status": "ok",
+        "check": "one material",
+        "detail": ""
+      },
+      {
+        "status": "ok",
+        "check": "every face has UV area",
+        "detail": ""
+      },
+      {
+        "status": "ok",
+        "check": "no UV overlaps",
+        "detail": ""
+      },
+      {
+        "status": "ok",
+        "check": "no folded UV triangles",
+        "detail": ""
+      },
+      {
+        "status": "ok",
+        "check": "texel density",
+        "detail": "4636 texels/m at 2048; target at least 1300"
+      },
+      {
+        "status": "ok",
+        "check": "every vertex weighted",
+        "detail": ""
+      },
+      {
+        "status": "ok",
+        "check": "at most 4 influences",
+        "detail": ""
+      },
+      {
+        "status": "ok",
+        "check": "normalised weights",
+        "detail": ""
+      },
+      {
+        "status": "ok",
+        "check": "no degenerate triangles",
+        "detail": ""
+      },
+      {
+        "status": "warn",
+        "check": "edge length",
+        "detail": "95% of edges are under 13.2 mm; the repo guideline is about 10 mm at shoulders, elbows, hips and knees (elsewhere longer edges are fine)"
+      },
+      {
+        "status": "ok",
+        "check": "no self-intersecting faces",
+        "detail": ""
+      },
+      {
+        "status": "ok",
+        "check": "rest pose: outside the skin",
+        "detail": ""
+      },
+      {
+        "status": "warn",
+        "check": "faces point away from the body",
+        "detail": "790 faces within 3 cm of the skin face into it; recalculate normals unless they are a deliberate inner rim or two-sided card"
+      }
+    ],
+    "metrics": {
+      "vertices": 4129,
+      "faces": 6433,
+      "bones": 82,
+      "uv_fill_percent": 54.7,
+      "uv_overlap_percent": 0.0,
+      "uv_folded_triangles": 0,
+      "uv_triangles_wound_against_their_side": 0,
+      "texels_per_metre_at_2048": 4636,
+      "triangles": 7978,
+      "edge_length_p95_mm": 13.2,
+      "edges_over_15mm_percent": 1.3,
+      "self_intersecting_faces": 0,
+      "body": "HUM_F_NKD_Body_A_Mesh",
+      "rest_offset_mm": {
+        "p5": 0.3,
+        "median": 1.1,
+        "p95": 2.3
+      },
+      "inward_facing_faces_near_body": 790
+    },
+    "poses": {},
+    "summary": {
+      "fail": 0,
+      "warn": 3,
+      "ok": 16
+    }
+  },
+  "poses": {
+    "rest": {
+      "inside": {},
+      "body_x": {},
+      "pieces_x": {},
+      "self_x": {},
+      "body_self": [
+        0,
+        []
+      ]
+    },
+    "walk-0.00": {
+      "inside": {},
+      "body_x": {
+        "Glove": [
+          64,
+          0.1,
+          [
+            [
+              [
+                -0.26,
+                -0.08,
+                1.42
+              ],
+              22
+            ],
+            [
+              [
+                -0.28,
+                -0.06,
+                1.42
+              ],
+              18
+            ],
+            [
+              [
+                -0.26,
+                -0.06,
+                1.42
+              ],
+              13
+            ]
+          ]
+        ]
+      },
+      "pieces_x": {},
+      "self_x": {},
+      "body_self": [
+        117,
+        [
+          [
+            [
+              -0.2,
+              -0.05,
+              1.4
+            ],
+            29
+          ],
+          [
+            [
+              0.2,
+              -0.05,
+              1.4
+            ],
+            15
+          ],
+          [
+            [
+              -0.05,
+              -0.05,
+              0.6
+            ],
+            8
+          ],
+          [
+            [
+              -0.15,
+              -0.05,
+              1.4
+            ],
+            8
+          ]
+        ]
+      ],
+      "knee_bend": {
+        "L": 18.6,
+        "R": 57.9
+      }
+    },
+    "walk-0.20": {
+      "inside": {},
+      "body_x": {
+        "Glove": [
+          83,
+          0.1,
+          [
+            [
+              [
+                -0.26,
+                -0.08,
+                1.42
+              ],
+              28
+            ],
+            [
+              [
+                -0.28,
+                -0.06,
+                1.42
+              ],
+              25
+            ],
+            [
+              [
+                -0.26,
+                -0.06,
+                1.42
+              ],
+              11
+            ]
+          ]
+        ]
+      },
+      "pieces_x": {},
+      "self_x": {},
+      "body_self": [
+        70,
+        [
+          [
+            [
+              -0.2,
+              -0.05,
+              1.4
+            ],
+            18
+          ],
+          [
+            [
+              0.15,
+              -0.05,
+              1.4
+            ],
+            14
+          ],
+          [
+            [
+              -0.2,
+              0.0,
+              1.4
+            ],
+            9
+          ],
+          [
+            [
+              0.2,
+              -0.05,
+              1.4
+            ],
+            7
+          ]
+        ]
+      ],
+      "knee_bend": {
+        "L": 32.7,
+        "R": 12.9
+      }
+    },
+    "walk-0.40": {
+      "inside": {},
+      "body_x": {
+        "Glove": [
+          62,
+          0.1,
+          [
+            [
+              [
+                -0.26,
+                -0.08,
+                1.42
+              ],
+              20
+            ],
+            [
+              [
+                -0.28,
+                -0.06,
+                1.42
+              ],
+              18
+            ],
+            [
+              [
+                -0.26,
+                -0.06,
+                1.42
+              ],
+              13
+            ]
+          ]
+        ]
+      },
+      "pieces_x": {},
+      "self_x": {},
+      "body_self": [
+        125,
+        [
+          [
+            [
+              -0.2,
+              -0.05,
+              1.4
+            ],
+            26
+          ],
+          [
+            [
+              0.05,
+              -0.05,
+              0.55
+            ],
+            12
+          ],
+          [
+            [
+              0.2,
+              0.0,
+              1.4
+            ],
+            8
+          ],
+          [
+            [
+              -0.1,
+              -0.05,
+              0.6
+            ],
+            7
+          ]
+        ]
+      ],
+      "knee_bend": {
+        "L": 62.3,
+        "R": 33.6
+      }
+    },
+    "walk-0.60": {
+      "inside": {},
+      "body_x": {
+        "Glove": [
+          66,
+          0.0,
+          [
+            [
+              [
+                -0.26,
+                -0.08,
+                1.42
+              ],
+              20
+            ],
+            [
+              [
+                -0.6,
+                0.08,
+                1.14
+              ],
+              14
+            ],
+            [
+              [
+                -0.28,
+                -0.06,
+                1.42
+              ],
+              11
+            ]
+          ]
+        ]
+      },
+      "pieces_x": {},
+      "self_x": {},
+      "body_self": [
+        95,
+        [
+          [
+            [
+              -0.2,
+              -0.05,
+              1.4
+            ],
+            23
+          ],
+          [
+            [
+              -0.15,
+              -0.05,
+              1.4
+            ],
+            13
+          ],
+          [
+            [
+              0.2,
+              -0.05,
+              1.4
+            ],
+            8
+          ],
+          [
+            [
+              0.1,
+              -0.05,
+              1.35
+            ],
+            8
+          ]
+        ]
+      ],
+      "knee_bend": {
+        "L": 30.3,
+        "R": 19.6
+      }
+    },
+    "walk-0.80": {
+      "inside": {},
+      "body_x": {
+        "Glove": [
+          56,
+          0.0,
+          [
+            [
+              [
+                -0.26,
+                -0.08,
+                1.42
+              ],
+              20
+            ],
+            [
+              [
+                -0.28,
+                -0.06,
+                1.42
+              ],
+              15
+            ],
+            [
+              [
+                -0.26,
+                -0.06,
+                1.42
+              ],
+              11
+            ]
+          ]
+        ]
+      },
+      "pieces_x": {},
+      "self_x": {},
+      "body_self": [
+        114,
+        [
+          [
+            [
+              -0.2,
+              -0.05,
+              1.4
+            ],
+            31
+          ],
+          [
+            [
+              0.2,
+              -0.05,
+              1.4
+            ],
+            12
+          ],
+          [
+            [
+              -0.15,
+              -0.05,
+              1.4
+            ],
+            11
+          ],
+          [
+            [
+              -0.1,
+              -0.05,
+              0.6
+            ],
+            8
+          ]
+        ]
+      ],
+      "knee_bend": {
+        "L": 28.6,
+        "R": 48.2
+      }
+    },
+    "walk-1.00": {
+      "inside": {},
+      "body_x": {
+        "Glove": [
+          74,
+          0.1,
+          [
+            [
+              [
+                -0.28,
+                -0.06,
+                1.42
+              ],
+              25
+            ],
+            [
+              [
+                -0.26,
+                -0.08,
+                1.42
+              ],
+              20
+            ],
+            [
+              [
+                -0.26,
+                -0.06,
+                1.42
+              ],
+              14
+            ]
+          ]
+        ]
+      },
+      "pieces_x": {},
+      "self_x": {},
+      "body_self": [
+        108,
+        [
+          [
+            [
+              -0.2,
+              -0.05,
+              1.4
+            ],
+            24
+          ],
+          [
+            [
+              0.2,
+              -0.05,
+              1.4
+            ],
+            9
+          ],
+          [
+            [
+              -0.05,
+              -0.05,
+              0.6
+            ],
+            7
+          ],
+          [
+            [
+              -0.1,
+              -0.05,
+              0.6
+            ],
+            7
+          ]
+        ]
+      ],
+      "knee_bend": {
+        "L": 20.0,
+        "R": 53.8
+      }
+    },
+    "walk-1.20": {
+      "inside": {},
+      "body_x": {
+        "Glove": [
+          80,
+          0.1,
+          [
+            [
+              [
+                -0.26,
+                -0.08,
+                1.42
+              ],
+              26
+            ],
+            [
+              [
+                -0.28,
+                -0.06,
+                1.42
+              ],
+              26
+            ],
+            [
+              [
+                -0.26,
+                -0.06,
+                1.42
+              ],
+              13
+            ]
+          ]
+        ]
+      },
+      "pieces_x": {},
+      "self_x": {},
+      "body_self": [
+        79,
+        [
+          [
+            [
+              0.15,
+              -0.05,
+              1.4
+            ],
+            18
+          ],
+          [
+            [
+              -0.2,
+              -0.05,
+              1.4
+            ],
+            17
+          ],
+          [
+            [
+              -0.2,
+              0.0,
+              1.4
+            ],
+            12
+          ],
+          [
+            [
+              0.1,
+              -0.05,
+              0.55
+            ],
+            7
+          ]
+        ]
+      ],
+      "knee_bend": {
+        "L": 42.4,
+        "R": 14.0
+      }
+    },
+    "walk-1.40": {
+      "inside": {},
+      "body_x": {
+        "Glove": [
+          64,
+          0.1,
+          [
+            [
+              [
+                -0.26,
+                -0.08,
+                1.42
+              ],
+              22
+            ],
+            [
+              [
+                -0.28,
+                -0.06,
+                1.42
+              ],
+              18
+            ],
+            [
+              [
+                -0.26,
+                -0.06,
+                1.42
+              ],
+              13
+            ]
+          ]
+        ]
+      },
+      "pieces_x": {},
+      "self_x": {},
+      "body_self": [
+        123,
+        [
+          [
+            [
+              -0.2,
+              -0.05,
+              1.4
+            ],
+            14
+          ],
+          [
+            [
+              0.05,
+              -0.05,
+              0.55
+            ],
+            11
+          ],
+          [
+            [
+              -0.2,
+              0.0,
+              1.4
+            ],
+            10
+          ],
+          [
+            [
+              0.2,
+              0.0,
+              1.4
+            ],
+            8
+          ]
+        ]
+      ],
+      "knee_bend": {
+        "L": 67.9,
+        "R": 30.8
+      }
+    },
+    "walk-1.60": {
+      "inside": {},
+      "body_x": {
+        "Glove": [
+          54,
+          0.0,
+          [
+            [
+              [
+                -0.26,
+                -0.08,
+                1.42
+              ],
+              22
+            ],
+            [
+              [
+                -0.28,
+                -0.06,
+                1.42
+              ],
+              11
+            ],
+            [
+              [
+                -0.26,
+                -0.06,
+                1.42
+              ],
+              11
+            ]
+          ]
+        ]
+      },
+      "pieces_x": {},
+      "self_x": {},
+      "body_self": [
+        83,
+        [
+          [
+            [
+              -0.15,
+              -0.05,
+              1.4
+            ],
+            17
+          ],
+          [
+            [
+              0.2,
+              -0.05,
+              1.4
+            ],
+            9
+          ],
+          [
+            [
+              0.15,
+              0.0,
+              1.4
+            ],
+            7
+          ],
+          [
+            [
+              0.2,
+              -0.1,
+              1.4
+            ],
+            7
+          ]
+        ]
+      ],
+      "knee_bend": {
+        "L": 23.7,
+        "R": 26.4
+      }
+    },
+    "walk-1.80": {
+      "inside": {},
+      "body_x": {
+        "Glove": [
+          56,
+          0.0,
+          [
+            [
+              [
+                -0.26,
+                -0.08,
+                1.42
+              ],
+              20
+            ],
+            [
+              [
+                -0.28,
+                -0.06,
+                1.42
+              ],
+              15
+            ],
+            [
+              [
+                -0.26,
+                -0.06,
+                1.42
+              ],
+              11
+            ]
+          ]
+        ]
+      },
+      "pieces_x": {},
+      "self_x": {},
+      "body_self": [
+        124,
+        [
+          [
+            [
+              -0.2,
+              -0.05,
+              1.4
+            ],
+            26
+          ],
+          [
+            [
+              0.2,
+              -0.05,
+              1.4
+            ],
+            12
+          ],
+          [
+            [
+              -0.15,
+              -0.05,
+              1.4
+            ],
+            10
+          ],
+          [
+            [
+              -0.05,
+              -0.05,
+              0.6
+            ],
+            8
+          ]
+        ]
+      ],
+      "knee_bend": {
+        "L": 36.5,
+        "R": 57.1
+      }
+    }
+  }
+}

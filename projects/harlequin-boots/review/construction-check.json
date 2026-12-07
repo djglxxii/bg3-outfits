@@ -1,5 +1,5 @@
 {
-  "garment": "construction: HQ_BootUpper, HQ_BootSole, HQ_BootStrap, HQ_BootBuckle, HQ_BootZip, HQ_Stocking",
+  "garment": "construction: HQ_BootUpper, HQ_BootSole, HQ_BootStrap, HQ_BootBuckle, HQ_BootZip, HQ_Stocking, HQ_Garter",
   "checks": [
     {
       "status": "warn",
@@ -9,7 +9,7 @@
     {
       "status": "warn",
       "check": "HQ_BootUpper: edges closed",
-      "detail": "2 open edge loop(s), 509 mm in all: each is a raw cut unless it is turned, bound or hidden under another piece. Longest: 255 mm at x -97 y -59 z 247 mm; 255 mm at x +97 y -59 z 247 mm; 1299 mm of edge lies on HQ_BootSole (a seam: say which is on top)"
+      "detail": "2 open edge loop(s), 510 mm in all: each is a raw cut unless it is turned, bound or hidden under another piece. Longest: 255 mm at x -97 y -59 z 247 mm; 255 mm at x +97 y -59 z 247 mm; 1299 mm of edge lies on HQ_BootSole (a seam: say which is on top)"
     },
     {
       "status": "warn",
@@ -22,19 +22,19 @@
       "detail": "no raw edges"
     },
     {
-      "status": "warn",
+      "status": "ok",
       "check": "HQ_BootStrap: thickness",
-      "detail": "0% of the piece has a back layer; it reads as a paper-thin sheet: give it an inner face and closed edges"
+      "detail": "91% of the piece has a back layer, median 1.3 mm apart"
     },
     {
       "status": "ok",
       "check": "HQ_BootStrap: edges closed",
-      "detail": "no raw edges; 1007 mm of edge lies on HQ_BootUpper (a seam: say which is on top)"
+      "detail": "no raw edges"
     },
     {
-      "status": "ok",
+      "status": "warn",
       "check": "HQ_BootStrap: cord ends",
-      "detail": "every end meets another part or piece"
+      "detail": "1 end(s) reach nothing within 4 mm: each needs a knot, an eyelet, a bow, a tassel or an aglet as its own part, or to run into the piece it ties (a finished end modelled in one piece with the cord also lands here; name it in the review). At x -126 y -91 z 226 mm"
     },
     {
       "status": "ok",
@@ -49,22 +49,32 @@
     {
       "status": "warn",
       "check": "HQ_BootZip: thickness",
-      "detail": "3% of the piece has a back layer, median 0.1 mm apart; it reads as a paper-thin sheet: give it an inner face and closed edges"
+      "detail": "9% of the piece has a back layer, median 0.7 mm apart; it reads as a paper-thin sheet: give it an inner face and closed edges"
     },
     {
       "status": "ok",
       "check": "HQ_BootZip: edges closed",
-      "detail": "no raw edges; 664 mm of edge lies on HQ_BootUpper (a seam: say which is on top)"
+      "detail": "no raw edges; 63 mm of edge lies on HQ_BootUpper (a seam: say which is on top)"
     },
     {
       "status": "warn",
       "check": "HQ_Stocking: thickness",
-      "detail": "0% of the piece has a back layer; it reads as a paper-thin sheet: give it an inner face and closed edges"
+      "detail": "3% of the piece has a back layer, median 1.7 mm apart; it reads as a paper-thin sheet: give it an inner face and closed edges"
     },
     {
       "status": "warn",
       "check": "HQ_Stocking: edges closed",
-      "detail": "4 open edge loop(s), 1518 mm in all: each is a raw cut unless it is turned, bound or hidden under another piece. Longest: 545 mm at x +101 y -3 z 849 mm; 545 mm at x -101 y -3 z 849 mm; 214 mm at x -96 y -57 z 190 mm; 214 mm at x +96 y -57 z 190 mm"
+      "detail": "4 open edge loop(s), 1496 mm in all: each is a raw cut unless it is turned, bound or hidden under another piece. Longest: 534 mm at x -101 y -3 z 842 mm; 534 mm at x +101 y -3 z 842 mm; 214 mm at x -96 y -57 z 190 mm; 214 mm at x +96 y -57 z 190 mm"
+    },
+    {
+      "status": "ok",
+      "check": "HQ_Garter: thickness",
+      "detail": "100% of the piece has a back layer, median 1.1 mm apart"
+    },
+    {
+      "status": "ok",
+      "check": "HQ_Garter: edges closed",
+      "detail": "no raw edges"
     }
   ],
   "metrics": {},
@@ -74,9 +84,9 @@
       "vertices": 13070,
       "triangles": 25598,
       "back_layer_percent": 6.2,
-      "thickness_mm_median": 1.09,
+      "thickness_mm_median": 1.08,
       "open_edge_loops": 2,
-      "open_edge_mm": 509.3,
+      "open_edge_mm": 510.0,
       "edges_meeting_mm": {
         "HQ_BootSole": 1299.4
       }
@@ -91,50 +101,57 @@
       "edges_meeting_mm": {}
     },
     "HQ_BootStrap": {
-      "vertices": 2016,
-      "triangles": 3456,
-      "back_layer_percent": 0.0,
-      "thickness_mm_median": null,
+      "vertices": 3512,
+      "triangles": 7000,
+      "back_layer_percent": 90.8,
+      "thickness_mm_median": 1.29,
       "open_edge_loops": 0,
       "open_edge_mm": 0,
-      "edges_meeting_mm": {
-        "HQ_BootUpper": 1007.0
-      },
-      "cord_ends_free": 0
+      "edges_meeting_mm": {},
+      "cord_ends_free": 1
     },
     "HQ_BootBuckle": {
-      "vertices": 96,
-      "triangles": 200,
-      "back_layer_percent": 93.1,
-      "thickness_mm_median": 1.5,
+      "vertices": 244,
+      "triangles": 480,
+      "back_layer_percent": 93.5,
+      "thickness_mm_median": 1.47,
       "open_edge_loops": 0,
       "open_edge_mm": 0,
       "edges_meeting_mm": {}
     },
     "HQ_BootZip": {
-      "vertices": 742,
-      "triangles": 1168,
-      "back_layer_percent": 3.1,
-      "thickness_mm_median": 0.15,
+      "vertices": 64,
+      "triangles": 96,
+      "back_layer_percent": 9.3,
+      "thickness_mm_median": 0.73,
       "open_edge_loops": 0,
       "open_edge_mm": 0,
       "edges_meeting_mm": {
-        "HQ_BootUpper": 664.3
+        "HQ_BootUpper": 62.6
       }
     },
     "HQ_Stocking": {
-      "vertices": 8544,
-      "triangles": 16896,
-      "back_layer_percent": 0.0,
-      "thickness_mm_median": null,
+      "vertices": 9216,
+      "triangles": 18240,
+      "back_layer_percent": 3.3,
+      "thickness_mm_median": 1.71,
       "open_edge_loops": 4,
-      "open_edge_mm": 1518.1,
+      "open_edge_mm": 1495.7,
+      "edges_meeting_mm": {}
+    },
+    "HQ_Garter": {
+      "vertices": 3186,
+      "triangles": 6348,
+      "back_layer_percent": 99.6,
+      "thickness_mm_median": 1.09,
+      "open_edge_loops": 0,
+      "open_edge_mm": 0,
       "edges_meeting_mm": {}
     }
   },
   "summary": {
     "fail": 0,
     "warn": 7,
-    "ok": 6
+    "ok": 8
   }
 }

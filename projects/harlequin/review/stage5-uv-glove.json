@@ -11,76 +11,26 @@
  "pieces": {
   "HQ_Glove": {
    "still_not_discs": 0,
-   "seam_edges": 576,
-   "uneven_islands": [
-    {
-     "faces": 1298,
-     "group": "main",
-     "min": 0.87,
-     "max": 8.13,
-     "area_share_off_0_8_to_1_25": 0.0,
-     "off_faces_centre_mm": [
-      -632,
-      74,
-      1149
-     ]
-    },
-    {
-     "faces": 1065,
-     "group": "main",
-     "min": 0.93,
-     "max": 4.38,
-     "area_share_off_0_8_to_1_25": 0.0,
-     "off_faces_centre_mm": [
-      -658,
-      9,
-      1143
-     ]
-    },
-    {
-     "faces": 121,
-     "group": "inner",
-     "min": 0.98,
-     "max": 3.26,
-     "area_share_off_0_8_to_1_25": 0.0,
-     "off_faces_centre_mm": [
-      -655,
-      8,
-      1137
-     ]
-    },
-    {
-     "faces": 84,
-     "group": "inner",
-     "min": 0.94,
-     "max": 2.04,
-     "area_share_off_0_8_to_1_25": 0.001,
-     "off_faces_centre_mm": [
-      -648,
-      71,
-      1140
-     ]
-    }
-   ],
-   "islands": 12,
+   "seam_edges": 534,
+   "islands": 9,
    "smart_faces": 0
   }
  },
  "groups": {
   "main": {
-   "area_cm2": 1061.3,
-   "texels_per_m": 4659,
-   "face_density_p5": 0.97,
+   "area_cm2": 1054.4,
+   "texels_per_m": 4661,
+   "face_density_p5": 0.98,
    "face_density_p95": 1.03
   },
   "inner": {
-   "area_cm2": 5.4,
-   "texels_per_m": 1863,
-   "face_density_p5": 1.0,
-   "face_density_p95": 1.0
+   "area_cm2": 14.0,
+   "texels_per_m": 1865,
+   "face_density_p5": 0.99,
+   "face_density_p95": 1.01
   }
  },
- "fill_percent": 55.0,
+ "fill_percent": 54.7,
  "left_overlap_cells": 0,
  "zero_area_faces": 0,
  "flipped_faces_left": 0,
@@ -88,54 +38,5 @@
  "flipped_right": 0,
  "loops_outside_0_1": 0,
  "overlap_pairs": [],
- "stretched_islands": [
-  {
-   "piece": "HQ_Glove",
-   "group": "main",
-   "faces": 1298,
-   "centre_mm": [
-    -617,
-    65,
-    1162
-   ],
-   "min": 0.87,
-   "max": 8.13
-  },
-  {
-   "piece": "HQ_Glove",
-   "group": "main",
-   "faces": 1065,
-   "centre_mm": [
-    -636,
-    15,
-    1164
-   ],
-   "min": 0.93,
-   "max": 4.38
-  },
-  {
-   "piece": "HQ_Glove",
-   "group": "inner",
-   "faces": 121,
-   "centre_mm": [
-    -659,
-    21,
-    1146
-   ],
-   "min": 0.98,
-   "max": 3.26
-  },
-  {
-   "piece": "HQ_Glove",
-   "group": "inner",
-   "faces": 84,
-   "centre_mm": [
-    -651,
-    69,
-    1145
-   ],
-   "min": 0.94,
-   "max": 2.04
-  }
- ]
+ "stretched_islands": []
 }

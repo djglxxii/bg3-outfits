@@ -3,6 +3,10 @@
   "most": 5.0,
   "rings": 11
  },
+ "seam_strip_cm": [
+  18.4,
+  31.3
+ ],
  "sole_cm": {
   "length": 30.2,
   "width": 15.9,
@@ -39,22 +43,24 @@
    945
   ]
  },
- "self_crossings": {},
+ "self_crossings": {
+  "HO_BootCord": 136
+ },
  "crossing_pairs": {},
  "HO_BootUpper_cut_by_the_leg": 0,
- "HO_BootFur_cut_by_the_leg": 52,
+ "HO_BootFur_cut_by_the_leg": 50,
  "top_opening_cm": {
   "across": 14.5,
   "front_to_back": 17.8
  },
  "tris": {
-  "HO_BootUpper": 17952,
+  "HO_BootUpper": 18256,
   "HO_BootSole": 1408,
-  "HO_BootFur": 5440,
-  "HO_BootCord": 2848,
+  "HO_BootFur": 9024,
+  "HO_BootCord": 2896,
   "HO_PomPoms": 1780,
   "HO_BootMascot": 2244
  },
- "tris_total": 31672,
- "seconds": 0.6
+ "tris_total": 35608,
+ "seconds": 0.7
 }

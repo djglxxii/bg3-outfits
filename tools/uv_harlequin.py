@@ -46,7 +46,7 @@ PIECE = {"HQ_Piping": "trim", "HQ_Straps": "trim", "HQ_Hardware": "metal", "HQ_C
          # the boots item: both boots and both stockings have their own texels (her right stocking is purple, her left black);
          # the plain stockings and the soles take fewer texels than the patent upper [mine]
          "HQ_BootUpper": "main", "HQ_BootStrap": "main", "HQ_Stocking": "trim", "HQ_BootSole": "metal", "HQ_BootBuckle": "main",
-         "HQ_BootZip": "main"}
+         "HQ_BootZip": "main", "HQ_Garter": "trim"}
 INNER = {("HQ_Motley", 4), ("HQ_Band", 2), ("HQ_Glove", 72)}                       # the turned edge's facing, the band's walls
 
 
@@ -236,7 +236,39 @@ def pack_all(objs, size, margin_px):
         o.select_set(False)
 
 
-pack_all(objs, SIZE, MARGIN)
+# The badge's patch (--badge, run after this) needs free room at 10 texels a mm: about 1030 x 825 px on 4096. Through
+# 1.0.0.15 the pack happened to leave it; with the straps' undersides and looped ends (garment review, 2026-12-06) it
+# filled the atlas. A placeholder island the patch's size, at the main cloth's scale, is packed with the rest and then
+# removed, so the room is kept [the patch's size measured on 1.0.0.15; 5% over, mine]
+room = None
+if ITEM == "motley":
+    import bmesh
+    sh = bpy.data.objects["HQ_Motley"]
+    uv_ = sh.data.uv_layers.active.data
+    tg_ = sh.data.attributes["HQ_Region"].data
+    a3_ = auv_ = 0.0
+    for pl in sh.data.polygons:
+        if face_group["HQ_Motley"].get(pl.index) == "main":
+            li = list(pl.loop_indices)
+            auv_ += abs(sum(uv_[a_].uv.cross(uv_[b_].uv) for a_, b_ in zip(li, li[1:] + li[:1]))) / 2
+            a3_ += pl.area
+    per_m = math.sqrt(auv_ / a3_)                               # UV units a metre of main cloth, before the pack
+    own_mm = 5.5                                                # the main cloth's texels a mm after the pack [measured: 5.5-5.6]
+    # the patch is 1030 px at 10 a mm = 103 mm of badge texels, which is 103 * 10 / 5.5 mm of main cloth
+    w_ = h_ = 1030 * 1.05 / own_mm * 1e-3 * per_m              # square: the pack may turn it, and the patch is never turned
+    me_ = bpy.data.meshes.new("HQ_BadgeRoom")
+    me_.from_pydata([(0, 0, 0), (0.1, 0, 0), (0.1, 0, 0.1), (0, 0, 0.1)], [], [(0, 1, 2, 3)])
+    me_.uv_layers.new()
+    for l_, (u_, v_) in zip(me_.loops, [(0, 0), (w_, 0), (w_, h_), (0, h_)]):
+        me_.uv_layers.active.data[l_.index].uv = (u_ + 2.0, v_)
+    room = bpy.data.objects.new("HQ_BadgeRoom", me_)
+    bpy.context.scene.collection.objects.link(room)
+pack_all(objs + ([room] if room else []), SIZE, MARGIN)
+if room:
+    ruv = [tuple(d.uv) for d in room.data.uv_layers.active.data]
+    print("OUT badge room kept at", [round(min(c[j] for c in ruv) * SIZE) for j in (0, 1)], "to", [round(max(c[j] for c in ruv) * SIZE) for j in (0, 1)], "px")
+    bpy.data.objects.remove(room, do_unlink=True)
+    bpy.data.meshes.remove(me_)
 unflipped = {}
 for o in objs:                                                   # a quad or a clipped cell that is concave in UV exports a
     moved, left_ = ul.unflip(o, (0, 0), both_diagonals=True)     # flipped triangle: move its reflex corner (uvlib.unflip)

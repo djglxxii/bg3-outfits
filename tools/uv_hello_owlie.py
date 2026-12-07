@@ -36,7 +36,9 @@ COLL = dict(top="HO_Top", jacket="HO_Jacket", boots="HO_Boots")[ITEM]
 objs = list(bpy.data.collections[COLL].objects)
 rig = bpy.data.objects["Armature"]
 J = lambda n: rig.matrix_world @ rig.data.bones[n].head_local
-DENSITY = dict(main=1.0, art=1.5, trim=0.8, metal=0.6, threads=0.7, inner=0.4)
+DENSITY = dict(main=1.0, art=1.5, trim=0.8, metal=0.6, threads=0.7, inner=0.4, inside=0.2)
+# inside: the crop top's inside (tag 45, since the garment review of 2026-12-06), plain knit seen only past its edges;
+# at the inner group's 0.4 it took 1582 cm2 of page and the outside fell 7% in density
 SHARP = math.radians(55.0)
 # Long straps, cut across about every 24 cm: faces per length. A strap's faces are stored station by station along it
 # (4 across its face and its 2 side walls), 4 mm a station for the wraps and 5 mm for the belt. Uncut, the two wound
@@ -48,7 +50,7 @@ SMART = {"HO_GarterMetal", "HO_BootCord", "HO_Eyelets", "HO_Zip", "HO_PomPoms"} 
 PIECE = {"HO_Buckle": "metal", "HO_Eyelets": "metal", "HO_GarterMetal": "metal", "HO_Zip": "metal",
          "HO_Fringe": "threads", "HO_RipThreads": "threads",
          "HO_Yoke": "trim", "HO_PocketEdges": "trim", "HO_CoinPocket": "trim", "HO_Fly": "trim", "HO_Loops": "trim", "HO_BootCord": "trim"}
-INNER_TAGS = {4, 5, 23, 81, 82, 101, 102, 106}                        # turned edges, insides, the jacket's lining and cut edges
+INNER_TAGS = {4, 5, 23, 81, 82, 97, 101, 102, 106}                       # turned edges, insides, the jacket's lining and cut edges
 WALL_TAGS = {11, 13, 15, 17, 19, 31, 51, 36}                     # side walls of raised pieces, a patch's rim, an eyelet's hole
 ART_TAGS = {50}
 
@@ -56,6 +58,8 @@ ART_TAGS = {50}
 def group_of(name, t):
     if t in ART_TAGS:
         return "art"
+    if name == "HO_CropTop" and t == 45:
+        return "inside"
     if t in INNER_TAGS or t in WALL_TAGS or (name == "HO_CropTop" and t == 41):
         return "inner"
     return PIECE.get(name, "main")
@@ -179,17 +183,23 @@ def layout_for(name):
 # The move and the faces go into the report ("badge"), which the texture script reads.
 BADGE = dict(centre_x=-0.055, width=72.0, texels_per_mm=float(opt.get("badge-tpm", 6.0)))    # workbench -X is her right; mm along the belt [mine]
 
-if "--badge" in ARGS:
-    assert ITEM == "top"
+def badge_faces():
     belt = bpy.data.objects["HO_Belt"]
-    me, uvs = belt.data, belt.data.uv_layers.active.data
+    me = belt.data
     tags = me.attributes["HO_Region"].data
     station = {}                                                 # 6 faces a station along the belt: 4 across its face (tag 30), 2 walls
     for p in me.polygons:
         if tags[p.index].value == 30 and (belt.matrix_world @ p.center).y < 0:
             station.setdefault(p.index // 6, []).append(p.index)
     mean_x = lambda fs: sum((belt.matrix_world @ me.polygons[f].center).x for f in fs) / len(fs)
-    faces = sorted(f for fs in station.values() if abs(mean_x(fs) - BADGE["centre_x"]) < BADGE["width"] / 2000 for f in fs)
+    return sorted(f for fs in station.values() if abs(mean_x(fs) - BADGE["centre_x"]) < BADGE["width"] / 2000 for f in fs)
+
+
+if "--badge" in ARGS:
+    assert ITEM == "top"
+    belt = bpy.data.objects["HO_Belt"]
+    me, uvs = belt.data, belt.data.uv_layers.active.data
+    faces = badge_faces()
     assert len(faces) % 4 == 0 and len({f // LONG["HO_Belt"] for f in faces}) == 1, (len(faces), "not whole stations of one length")
     loops = [l for f in faces for l in me.polygons[f].loop_indices]
     at = {}
@@ -245,7 +255,39 @@ laid = {o.name: list(range(len(o.data.polygons))) for o in objs}
 for o in bpy.context.scene.objects:
     o.select_set(False)
 face_group, info = ul.lay_out(objs, laid, {o.name: layout_for(o.name) for o in objs}, "HO_Region", DENSITY)
-ul.pack_item(objs, laid, SIZE, MARGIN)
+# Room for the badge (top item): since the crop top got its inside (2026-12-06) the pack left no free block for it at
+# any readable size (6, 5.5, 5 texels a mm). A placeholder island the badge's size at the full map's scale goes into the
+# pack and is deleted after it, so --badge finds its block free.
+dummy = None
+if ITEM == "top":
+    belt = bpy.data.objects["HO_Belt"]
+    bf = badge_faces()
+    buv = belt.data.uv_layers.active.data
+    pts = [buv[l].uv.copy() for f in bf for l in belt.data.polygons[f].loop_indices]
+    a3 = sum(belt.data.polygons[f].area for f in bf)
+    auv = 0.0
+    for f in bf:
+        li = list(belt.data.polygons[f].loop_indices)
+        auv += abs(sum(buv[a_].uv.cross(buv[b_].uv) for a_, b_ in zip(li, li[1:] + li[:1]))) / 2
+    lo = Vector([min(q[j] for q in pts) for j in (0, 1)])
+    hi = Vector([max(q[j] for q in pts) for j in (0, 1)])
+    # the belt is in the main group, at the main density: the badge wants BADGE texels a mm against the main's ~3.8
+    grow = BADGE["texels_per_mm"] / 3.3                           # 3.3: room too for free_room's 24 px margin
+    wd, ht = (hi.x - lo.x) * grow, (hi.y - lo.y) * grow
+    dm = bpy.data.meshes.new("build_badge_room")
+    dm.from_pydata([(0, 0, 0), (0.01, 0, 0), (0.01, 0.01, 0), (0, 0.01, 0)], [], [(0, 1, 2, 3)])
+    uvl_ = dm.uv_layers.new(name=belt.data.uv_layers.active.name)
+    for l, (u, v) in zip(range(4), ((0, 0), (wd, 0), (wd, ht), (0, ht))):
+        uvl_.data[l].uv = (u, v)
+    dummy = bpy.data.objects.new("build_badge_room", dm)
+    bpy.context.scene.collection.objects.link(dummy)
+    laid[dummy.name] = [0]
+ul.pack_item(objs + ([dummy] if dummy else []), laid, SIZE, MARGIN)
+if dummy:
+    print("OUT badge_room_px", [round(c * SIZE) for c in (wd, ht)])
+    laid.pop(dummy.name)
+    bpy.data.objects.remove(dummy)
+    bpy.data.meshes.remove(dm)
 unflipped = {}
 for o in objs:                                                   # a quad or a clipped cell that is concave in UV exports a
     moved, left_ = ul.unflip(o, (0, 0), both_diagonals=True)     # flipped triangle: move its reflex corner (uvlib.unflip)

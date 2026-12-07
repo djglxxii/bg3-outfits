@@ -443,7 +443,46 @@ for name, part in (("HO_BeltFlat", belt_flat), ("HO_BuckleFlat", buckle_flat)):
     laid.add([Vector((v.x - STRAP * MM / 2, v.y + 0.6, v.z)) for v in part.verts], part.faces, part.tags)
     ml.make_object(name, laid, "HO_Flat", "HO_Top", tag_attr="HO_Region", sharp_angle=50)
 finish("HO_Belt", worn(belt_flat), sharp=50)
-finish("HO_Buckle", worn(buckle_flat), sharp=40)
+# The waistband's button (garment review 2026-12-06, fault 5: the waistband is there, in the shell's region 4 and the
+# texture, but nothing closed it). A jeans tack button: a domed cap 12 mm across, 3 mm proud, on a shank through the
+# denim, in the waistband above the belt at the centre front where the fly ends. Rigid, in the buckle's object (tag 37),
+# so it takes the shorts' weights there and the buckle's steel [size and place mine].
+BTN_R, BTN_V = 6.0, 9.0                                        # mm: radius; down the column from the waist edge
+BTN_PROFILE = [(0.0, -1.6), (2.0, -1.6), (2.0, 0.2), (5.4, 0.2), (5.9, 0.6), (6.0, 1.3), (5.6, 2.1), (4.4, 2.7),
+               (2.4, 3.0), (0.0, 3.1)]                         # (r, height over the cloth), mm; the shank's foot in the denim
+
+
+def revolve(c, axis, profile, tag, seg=32):
+    """A closed solid of revolution about axis through c: profile from the axis's foot to its top, fans at both."""
+    a = axis.normalized()
+    e0 = (a.cross(Vector((0, 0, 1))) if abs(a.z) < 0.9 else a.cross(Vector((1, 0, 0)))).normalized()
+    e1 = a.cross(e0)
+    part = ml.Part()
+    verts, faces = [c + a * (profile[0][1] * MM)], []
+    rings = []
+    for r, h in profile[1:-1]:
+        rings.append(len(verts))
+        for k in range(seg):
+            t = 2 * math.pi * k / seg
+            verts.append(c + a * (h * MM) + (e0 * math.cos(t) + e1 * math.sin(t)) * (r * MM))
+    verts.append(c + a * (profile[-1][1] * MM))
+    top = len(verts) - 1
+    for k in range(seg):
+        faces.append((0, rings[0] + (k + 1) % seg, rings[0] + k))
+        faces.append((top, rings[-1] + k, rings[-1] + (k + 1) % seg))
+    for i in range(len(rings) - 1):
+        for k in range(seg):
+            a0, a1 = rings[i] + k, rings[i] + (k + 1) % seg
+            faces.append((a0, a1, rings[i + 1] + (k + 1) % seg, rings[i + 1] + k))
+    part.add(verts, faces, [tag] * len(faces))
+    return part
+
+
+button = ml.outward(revolve(S(0.0, BTN_V), N(0.0, BTN_V, 8.0), BTN_PROFILE, 37))
+buckle_worn = worn(buckle_flat)
+buckle_worn.add(button.verts, button.faces, button.tags)
+report["button"] = dict(centre_cm=round((S(0.0, BTN_V).z + H0) * 100, 2), radius_mm=BTN_R, proud_mm=BTN_PROFILE[-1][1])
+finish("HO_Buckle", buckle_worn, sharp=40)
 nb = int(round(LB / 5.0))
 _t = np.array([B(i * LB / nb, 0, OUT) for i in range(nb)])
 _b = np.array([B(i * LB / nb, 1, OUT) for i in range(nb)])

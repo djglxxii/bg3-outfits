@@ -136,7 +136,7 @@ if "top" in ITEMS:
     w, _ = rigid_each(ob_("HO_Buckle"), shorts_src.weights_at)
     bind("HO_Buckle", w)
     top = ob_("HO_CropTop")
-    w_top = sl.fitted_top_weights(top, body, "HO_Region", panel_tags=(40,), trims="surface")
+    w_top = sl.fitted_top_weights(top, body, "HO_Region", panel_tags=(40, 42, 43), trims="surface")    # 45, the inside, from the outside
     bind("HO_CropTop", w_top)
     top_src = sl.SkinSource(top, weights=w_top)
     bind("HO_Mascot", from_surface(ob_("HO_Mascot"), top_src))
@@ -177,17 +177,99 @@ if "top" in ITEMS:
             sl.add(acc, ring_at(q, s_, leg[s_]), k)
         return acc
 
+    def tag_verts(obj):
+        t_ = [a.value for a in obj.data.attributes["HO_Region"].data]
+        out = {}
+        for poly in obj.data.polygons:
+            for vi in poly.vertices:
+                out[vi] = t_[poly.index]
+        return out
+
+    # The hanger (garment review 2026-12-06): belt-loop tab, D-ring, eye pins, small and big heart hang as one chain from
+    # the belt loop, and the strap is riveted to the big heart. Each rigid link takes weights blended down the chain,
+    # by height, from the shorts' at the tab to the strap's at the big heart: on the shorts' weights alone the big heart
+    # sank 34 mm into the lifted thigh in the elf's sprint (twice the live build's); blended, neighbouring links move
+    # nearly as one, so the eyes stay through each other. The strap above the big heart's tip blends into the heart's.
+    # The thigh hardware (O-ring, band rivets, charm ring and charm) takes one set per side, the thigh's at the O-ring,
+    # and the band and strap ends wrapped round its wires blend into it: rigid ring and per-vertex band crossed by 0.8
+    # mm wherever the thigh deformed (118 pairs in the human idle).
+    HV, htag = sl.world_verts(ob_("HO_Hearts")), tag_verts(ob_("HO_Hearts"))
+    MV, mtag = sl.world_verts(ob_("HO_GarterMetal")), tag_verts(ob_("HO_GarterMetal"))
+    m_groups, _ = components(ob_("HO_GarterMetal"))
+    hang, oring = {}, {}
+    for s in ("_L", "_R"):
+        big = [HV[i] for i in range(len(HV)) if htag.get(i) == 43 and side_of(HV[i]) == s]
+        tab = [GV[i] for i in range(len(GV)) if vtag.get(i) == 46 and side_of(GV[i]) == s]
+        bc, tc = sum(big, Vector()) / len(big), sum(tab, Vector()) / len(tab)
+        hang[s] = (sl.finish(shorts_src.weights_at(tc)), sl.finish(strap_w(bc)), tc.z, bc.z, min(q.z for q in big))
+        rings_ = [g_ for g_ in m_groups if mtag.get(g_[0]) == 42 and side_of(MV[g_[0]]) == s]
+        o_ring = max(rings_, key=lambda g_: max((MV[i] - MV[j]).length for i, j in ((g_[0], k_) for k_ in g_)))
+        oc = sum((MV[i] for i in o_ring), Vector()) / len(o_ring)
+        oring[s] = (oc, sl.finish(ring_at(oc, s, leg[s])), max(MV[i].z for i in o_ring))
+
+    def chain_w(z, s_):
+        w_tab, w_big, z_tab, z_big, _ = hang[s_]
+        t = min(1.0, max(0.0, (z_tab - z) / (z_tab - z_big)))
+        acc = {}
+        sl.add(acc, w_tab, 1 - t)
+        sl.add(acc, w_big, t)
+        return sl.finish(acc)
+
+    def near_ring(p, w, reach=0.030, fade=0.015):
+        """w blended into the O-ring's weights within reach of its centre."""
+        oc, w_or, _ = oring[side_of(p)]
+        k = sl.smooth(1 - ((p - oc).length - reach) / fade)
+        if k <= 0:
+            return w
+        acc = {}
+        sl.add(acc, w, 1 - k)
+        sl.add(acc, w_or, k)
+        return acc
+
+    def strap_hung(p):
+        s_ = side_of(p)
+        _, w_big, _, z_big, tip = hang[s_]
+        k = sl.smooth((p.z - tip) / (z_big - tip))
+        acc = {}
+        sl.add(acc, strap_w(p), 1 - k)
+        if k > 0:
+            sl.add(acc, w_big, k)
+        return near_ring(p, acc)
+
     w = []
     for i, p in enumerate(GV):
-        w.append(sl.finish(strap_w(p) if vtag.get(i) == 40 else ring_at(p, side_of(p), leg[side_of(p)])))
+        t_ = vtag.get(i)
+        if t_ == 40:
+            w.append(sl.finish(strap_hung(p)))
+        elif t_ == 46:
+            w.append(hang[side_of(p)][0])
+        else:
+            w.append(sl.finish(near_ring(p, ring_at(p, side_of(p), leg[side_of(p)]))))
     bind("HO_Garters", w)
 
-    def hardware(c):
-        zt, zb, wt, wb = ends[side_of(c)]
-        return strap_w(c) if c.z > zb + 0.012 else wb                 # on the strap, or at the thigh band and below it
+    def rigid_tagged(obj, fn):
+        groups, V = components(obj)
+        vt = tag_verts(obj)
+        w = [None] * len(V)
+        for g_ in groups:
+            c = sum((V[i] for i in g_), Vector()) / len(g_)
+            wc = sl.finish(fn(c, vt.get(g_[0])))
+            for i in g_:
+                w[i] = dict(wc)
+        return w, len(groups)
+
+    def hardware(c, t_):
+        s_ = side_of(c)
+        if t_ in (43, 44, 47):
+            return chain_w(c.z, s_)                                   # the hanger chain
+        if t_ == 48:
+            return near_ring(c, strap_w(c))                           # the keepers, as the strap there
+        if t_ == 49:
+            return oring[s_][1]                                       # the charm hangs from the O-ring
+        return near_ring(c, ring_at(c, s_, leg[s_]))                  # 42: O-ring, band rivets, charm ring
 
     for n in ("HO_GarterMetal", "HO_Hearts"):
-        w, k = rigid_each(ob_(n), hardware)
+        w, k = rigid_tagged(ob_(n), hardware)
         bind(n, w)
         report[f"{n}_rigid_parts"] = k
     report["garter_strap_ends"] = {s: dict(top_cm=round((v[0] + H0) * 100, 1), foot_cm=round((v[1] + H0) * 100, 1),

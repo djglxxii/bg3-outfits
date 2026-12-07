@@ -35,6 +35,14 @@ BAND_Z = float(OPT.get("band-z", 1.574))
 BAND_H, BAND_T, GAP = 18.0 * MM, 1.8 * MM, 1.5 * MM
 BEVEL = 0.5 * MM
 RING_R, RING_WIRE = 5.0 * MM, 1.0 * MM
+# How the pendant hangs (garment review, 2026-12-06: through 1.0.0.15 the ring only touched the band's lower edge and
+# the link was a rod ending 1.9 mm short of the diamond). Now each part hangs through the one above it: a bail soldered
+# under the band's front edge, the ring through the bail, an oval link through the ring, a small bail through the link
+# with the diamond's top set in it. Each pair interlocks square to each other, 0.2 mm apart at the least [sizes mine].
+BAIL_R, BAIL_WIRE = 2.0 * MM, 0.6 * MM       # small enough to stay off the neck behind the band's front
+LINK_ARC, LINK_WIRE = 2.0 * MM, 0.6 * MM
+GBAIL_R, GBAIL_WIRE = 1.8 * MM, 0.6 * MM
+HANG_GAP = 0.2 * MM
 LINK = 14.0 * MM                # from the ring down to the diamond's tip [source: about 23 mm from band to diamond]
 GEM_OFF = 2.0 * MM              # the diamond's back off the largest neck and the chest [mine]
 GEM_W, GEM_H, GEM_T = 27.0 * MM, 30.0 * MM, 5.0 * MM
@@ -148,10 +156,15 @@ def solid(vs, fs, o, r, u, n, tag):
 
 R, U, Nn = Vector((1, 0, 0)), Vector((0, 0, 1)), Vector((0, 1, 0))
 front_o = at_band(0, BAND_T, -h2)
-# the ring under the band's lower edge, hanging in the frontal plane just in front of the band
-ring_c = front_o + U * (-RING_R - RING_WIRE - 0.2 * MM) + Nn * (-BAND_T / 2)       # hangs under the band's lower edge
+# the bail: a small loop square to the band's front (its plane the body's middle plane), its top just under the band's
+# lower edge, where it is soldered
+band_low = at_band(0, BAND_T / 2 + 0.4 * MM, -h2)          # under the band's lower face, a little toward its front
+bail_c = band_low - U * (BAIL_R + BAIL_WIRE + 0.05 * MM)
+part.extend(ml.torus(bail_c, R, U, BAIL_R, BAIL_WIRE, n=20, m=8, tag=13))
+# the ring hangs through it in the frontal plane, the bail's middle at the ring's top
+ring_c = bail_c - U * RING_R
 part.extend(ml.torus(ring_c, Nn, R, RING_R, RING_WIRE, n=24, m=8, tag=13))
-# the diamond: a flat double pyramid with a table front and back, on a link under the ring, resting GEM_OFF off the
+# the diamond: a flat double pyramid with a table front and back, hanging under the ring, resting GEM_OFF off the
 # front of the largest neck (and the chest below it) over its whole height
 def front_y(z):
     return max(cy_at(z) + rad_at(z, a) * math.cos(math.radians(a)) for a in (-14.0, -7.0, 0.0, 7.0, 14.0))
@@ -171,15 +184,46 @@ gem_c = (g_top + g_bot) / 2
 G_UP = (g_top - g_bot).normalized()
 G_OUT = Vector((1, 0, 0)).cross(G_UP).normalized()
 G_OUT = G_OUT if G_OUT.y > 0 else -G_OUT
-a_ = ring_c - U * (RING_R + RING_WIRE + 0.15 * MM)
-b_l = g_top + G_UP * (0.2 * MM)
-axis_l = (b_l - a_).normalized()
-side_l = Vector((1, 0, 0))
-out_l = side_l.cross(axis_l).normalized()
-lv, lf = ml.tube([dict(c=a_.lerp(b_l, k / 6), out=out_l, side=side_l, along=axis_l) for k in range(7)], 0.8 * MM, 8, tip=0.1)
-link = ml.Part()
-link.add(lv, lf, [13] * len(lf))
-part.extend(link)
+# the oval link and the diamond's bail, on the line from the ring's bottom to the diamond's top
+Pr = ring_c - U * RING_R
+DN = (g_top - Pr).normalized()
+reach = (g_top - Pr).length
+d_rl = RING_WIRE + LINK_WIRE + HANG_GAP                    # the link's top wire this far inside the ring
+d_lb = LINK_WIRE + GBAIL_WIRE + HANG_GAP                   # the diamond's bail's top wire this far inside the link
+arc_top = Pr - DN * d_rl + DN * LINK_ARC
+span = reach + d_rl - 2 * LINK_ARC + d_lb - 2 * GBAIL_R - GBAIL_WIRE - 0.05 * MM
+assert span > 0, "the link has no length"
+arc_bot = arc_top + DN * span
+side = R.cross(DN).normalized()                            # across the link, in its plane (the body's middle plane)
+oval = []
+for k in range(13):                                        # top arc, from one side over the top to the other
+    a = math.pi * k / 12
+    oval.append(arc_top + side * (LINK_ARC * math.cos(a)) - DN * (LINK_ARC * math.sin(a)))
+for k in range(1, 6):
+    oval.append(arc_top - side * LINK_ARC + DN * (span * k / 6))
+for k in range(13):                                        # bottom arc
+    a = math.pi * k / 12
+    oval.append(arc_bot - side * (LINK_ARC * math.cos(a)) + DN * (LINK_ARC * math.sin(a)))
+for k in range(1, 6):
+    oval.append(arc_bot + side * LINK_ARC - DN * (span * k / 6))
+link_grid = []
+for i, c in enumerate(oval):
+    tg = (oval[(i + 1) % len(oval)] - oval[i - 1]).normalized()
+    nrm = tg.cross(R).normalized()
+    link_grid.append([tuple(c + (nrm * math.cos(math.tau * j / 8) + R * math.sin(math.tau * j / 8)) * LINK_WIRE) for j in range(8)])
+part.extend(ml.outward(ml.ring_part(link_grid, 13)))
+gbail_c = arc_bot + DN * (LINK_ARC - d_lb) + DN * GBAIL_R
+gbail_n = R.cross(DN).normalized()                         # its plane holds the across direction and the hang
+part.extend(ml.torus(gbail_c, gbail_n, R, GBAIL_R, GBAIL_WIRE, n=20, m=8, tag=13))
+g_top_set = gbail_c + DN * (GBAIL_R + GBAIL_WIRE + 0.05 * MM)      # the diamond's top, set just under its bail's wire
+_shift = g_top_set - g_top
+g_top = g_top + _shift
+# the diamond is GEM_H along its own axis, which leans; centred on the midpoint of g_top-g_bot (through 1.0.0.16's first
+# run) its tip stopped 2.1 mm short of its bail (garment review, 2026-12-06). Hang it from its tip
+gem_c = g_top - G_UP * (GEM_H / 2)
+g_bot = g_top - G_UP * GEM_H
+print(f"OUT pendant: bail at z {bail_c.z:.4f}, ring {ring_c.z:.4f}, link {LINK_ARC * 2 / MM + span / MM:.1f} mm long, "
+      f"diamond's top moved {_shift.length / MM:.2f} mm to sit in its bail")
 w2, hh, t2 = GEM_W / 2, GEM_H / 2, GEM_T / 2
 gv = [(0, hh, 0), (w2, 0, 0), (0, -hh, 0), (-w2, 0, 0)]
 TABLE = 0.75                    # the flat front's share of the diamond: room for the maker's d20 (the user, 2026-12-01) [mine; 0.5 before]

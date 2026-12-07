@@ -204,7 +204,12 @@ WIDEN = float(OPT.get("widen", 0.0))
 if "crease-in" in OPT:      # a trial: one inset everywhere
     CREASE_IN_AT = {y: float(OPT["crease-in"]) for y in CREASE_IN_AT}
 CREASE_IN_AT = {y: max(CREASE_IN, (mm - WIDEN) * MM) for y, mm in CREASE_IN_AT.items()}
-RIDGE_DROP, RIDGE_IN, RIDGE_MIN = 6 * MM, 1.5 * MM, 3 * MM   # lip: the first x where the underside falls 6 mm
+RIDGE_DROP, RIDGE_IN = 6 * MM, 1.5 * MM   # lip: the first x where the underside falls 6 mm
+# The gusset's least half-width behind, on the ridge. 3 mm through 1.0.0.15 necked the gusset to 8 mm across at
+# y -0.06, narrower than between the legs (15-19 mm), and it stood 6 mm off the skin there: a twisted knot where it
+# entered the seat (garment review, 2026-12-06). A gusset is narrowest between the legs and widens into the seat;
+# 8.5 mm keeps the width there no less than in front [mine].
+RIDGE_MIN = float(OPT.get("ridge-min", 8.5)) * MM
 REGION = dict(shell=1, band=2, rim=3, facing=4)
 
 body = bpy.data.objects["HUM_F_NKD_Body_A_Mesh"]

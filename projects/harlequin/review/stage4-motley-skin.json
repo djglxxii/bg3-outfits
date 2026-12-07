@@ -1,7 +1,8 @@
 {
- "HQ_Motley": "HQ_Motley: 7340 verts, influences {2: 1442, 3: 5352, 4: 546}, Root_M 0.28, Spine1_M 0.20, Chest_M 0.20, Spine2_M 0.16, Hip_R_Twist_01 0.06, Hip_L_Twist_01 0.06, Scapula_L 0.02, Scapula_R 0.02, Shoulder_R_Twist_01 0.00, Shoulder_L_Twist_01 0.00",
- "HQ_Piping": "HQ_Piping: 4488 verts, influences {2: 1253, 3: 2842, 4: 393}, Root_M 0.24, Chest_M 0.23, Spine1_M 0.22, Spine2_M 0.18, Scapula_L 0.03, Scapula_R 0.03, Hip_R_Twist_01 0.03, Hip_L_Twist_01 0.03, Shoulder_R_Twist_01 0.00, Shoulder_L_Twist_01 0.00",
- "HQ_Straps": "HQ_Straps: 7950 verts, influences {2: 3516, 3: 3564, 4: 870}, Chest_M 0.29, Root_M 0.16, Spine2_M 0.15, Hip_L_Twist_01 0.09, Hip_R_Twist_01 0.09, Scapula_L 0.06, Scapula_R 0.06, Spine1_M 0.06, Hip_R_Twist_02 0.00, Hip_L_Twist_02 0.00, Neck_M 0.00, Shoulder_R_Twist_01 0.00, Shoulder_L_Twist_01 0.00",
- "HQ_Hardware": "HQ_Hardware: 1076 verts, influences {2: 340, 3: 736}, Hip_L_Twist_01 0.38, Hip_R_Twist_01 0.38, Chest_M 0.06, Scapula_R 0.05, Scapula_L 0.04, Root_M 0.04, Hip_R_Twist_02 0.03, Hip_L_Twist_02 0.03, Shoulder_L_Twist_01 0.00, Shoulder_R_Twist_01 0.00",
- "HQ_Choker": "HQ_Choker: 1422 verts, influences {2: 100, 3: 1322}, Neck_M 0.57, Chest_M 0.32, Head_M 0.10, Scapula_L 0.00, Scapula_R 0.00"
+ "HQ_Motley": "HQ_Motley: 7356 verts, influences {2: 1433, 3: 5351, 4: 572}, Root_M 0.28, Spine1_M 0.20, Chest_M 0.19, Spine2_M 0.16, Hip_R_Twist_01 0.06, Hip_L_Twist_01 0.06, Scapula_L 0.02, Scapula_R 0.02, Shoulder_R_Twist_01 0.00, Shoulder_L_Twist_01 0.00",
+ "HQ_Piping": "HQ_Piping: 4488 verts, influences {2: 1243, 3: 2865, 4: 380}, Root_M 0.24, Chest_M 0.23, Spine1_M 0.22, Spine2_M 0.18, Scapula_L 0.03, Scapula_R 0.03, Hip_R_Twist_01 0.03, Hip_L_Twist_01 0.03, Shoulder_R_Twist_01 0.00, Shoulder_L_Twist_01 0.00",
+ "HQ_Straps": "HQ_Straps: 13105 verts, influences {2: 3946, 3: 8261, 4: 898}, Hip_L_Twist_01 0.23, Hip_R_Twist_01 0.23, Chest_M 0.19, Root_M 0.11, Spine2_M 0.08, Scapula_L 0.06, Scapula_R 0.06, Spine1_M 0.03, Hip_L_Twist_02 0.01, Hip_R_Twist_02 0.01, Shoulder_L_Twist_01 0.00, Shoulder_R_Twist_01 0.00, Neck_M 0.00",
+ "HQ_Hardware": "HQ_Hardware: 672 verts, influences {3: 672}, Hip_R_Twist_01 0.27, Hip_L_Twist_01 0.27, Chest_M 0.16, Scapula_R 0.13, Scapula_L 0.13, Root_M 0.02, Hip_R_Twist_02 0.01, Hip_L_Twist_02 0.01, Shoulder_L_Twist_01 0.00, Shoulder_R_Twist_01 0.00",
+ "HQ_Garter": "HQ_Garter: 3187 verts, influences {2: 2567, 3: 620}, Hip_R_Twist_01 0.44, Hip_L_Twist_01 0.44, Hip_R_Twist_02 0.06, Hip_L_Twist_02 0.06, Root_M 0.01",
+ "HQ_Choker": "HQ_Choker: 1972 verts, influences {2: 100, 3: 1872}, Neck_M 0.59, Chest_M 0.26, Head_M 0.14, Scapula_L 0.00, Scapula_R 0.00"
 }

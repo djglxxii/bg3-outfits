@@ -2,148 +2,176 @@
 
 The questions and rules: docs/garment-review.md. Replace every TODO, then `python outfit.py audit hello-owlie-top --stamp`.
 
-Live build 1.0.0.25 (mod.io, 2026-11-30; this item 1.0.0.6), reviewed after the fact on 2026-12-06 at the user's
-request: the outfit passed in game on half-elves, elves, drow, humans and tieflings before the garment review existed.
-Nothing was changed for this review. Not stamped: the faults below marked OPEN wait for the user's word (fix, or leave
-as passed in game).
+Build 1.0.0.26 (this item 1.0.0.7), 2026-12-06. The live build 1.0.0.25 (item 1.0.0.6) passed in game on half-elves,
+elves, drow, humans and tieflings before the garment review existed. Its after-the-fact review found 11 faults; the
+user asked for four fixes before the Body Type 2 refit ("proceed with 1-4", 2026-12-06): the crop top lined and bound
+with a hem band, the garter hardware with real joins and thickness, a button on the shorts (and fault 5 corrected: the
+waistband was there all along), and the boots' cuff (the boots' audit). Those are done in this build. The other
+faults stay OPEN for the user's word; two of the reviewer's points are questions for the user (Faults, below).
 
 Evidence: `construction-check.json` (`check_garment.py --construction`, `--hanging HO_CropTop,HO_Cutoffs,HO_Belt`),
-`renders-1025/` (68 views, `tools/render_hello_owlie_garment_review.py`), `audit-poses-HUM_F.json` and
-`audit-poses-ELF_F.json` (the human's and the elf's idle, walk, run and sprint, 8 frames each, plus the synthetic poses
-on the human; `tools/check_hello_owlie_poses.py`), and measurements on the workbench pieces (hull depth with the arms
-removed, offsets from the skin, end-to-piece distances, 2026-12-06).
+`renders-1026/` (92 views of 1.0.0.26, `tools/render_hello_owlie_garment_review.py item=top`, with views that hide
+pieces and cut-away sections coloured by region), `audit-poses-HUM_F.json` and `audit-poses-ELF_F.json` (the human's
+and the elf's idle, walk, run and sprint, 8 frames each, plus the synthetic poses on the human;
+`tools/check_hello_owlie_poses.py`), `stage3-crop-top.json`, `stage3-garters.json`, `stage3a-shorts-details.json`, and
+measurements on the workbench pieces (2026-12-06).
 
-The renders cull back faces; this item draws both sides in game (`CHAR_BASE_AlphaTest_2S`), so a piece whose outer
-face points at the body (the garter straps) shows in game where the renders lose it.
+The renders cull back faces; this item draws both sides in game (`CHAR_BASE_AlphaTest_2S`).
 
 ## Design
 
-- What it is, in plain words: a scoop-neck knit crop top with a mascot patch on the chest; white denim cutoffs with
-  pockets, a fly, a back yoke and patch pockets, two small heart cut-outs with pink behind, and frayed leg hems; a
-  pink belt with two rows of eyelets and a two-bar buckle; and on each side a D-ring hanging from a belt loop, a small
-  heart and a large puffy heart under it, a flat garter strap with two sliders down the front of the thigh to a
-  thigh band, which has an O-ring at the front, a ring and heart charm under it, and an adjuster slider at the back.
+- What it is, in plain words: a scoop-neck knit crop top, lined, with bound neck and armholes, a hem band and a
+  mascot patch on the chest; white denim cutoffs with a 40 mm waistband and a button, a fly, front pockets, a back yoke,
+  back patch pockets, two small heart cut-outs with pink behind, and frayed leg hems; a pink belt with two rows of
+  eyelets and a two-bar buckle; and on each side a garter: a denim tab riveted over the front belt loop's end and
+  folded round a D-ring's bar, a small heart on an eye pin from the D-ring, a large puffy heart on an eye pin from the
+  small heart's tip, the strap riveted to the back of the large heart and running down the front of the thigh through
+  two wire keepers to an O-ring, round it and back up over itself; the elastic thigh band turned round the O-ring's
+  side wires and riveted; a small ring and a heart charm under the O-ring.
 - Its part of the costume: the top half, the camp clothes; worn alone or under the jacket (the item Hello Owlie Top,
   Shorts and Jacket is this item plus the jacket). The garters end on the thigh, not in the boots: the two halves
   meet at the bare leg.
-- Could it be cut and sewn; what each piece is made of: the crop top is stretch knit, the shorts denim, the belt
-  leather, the straps and thigh bands elastic, the rings, sliders and buckle metal, the hearts moulded. Built as
-  sheets, most of them could not be made as they are: the crop top, belt, garter straps, thigh bands and belt loops are
-  single sheets with raw edges (faults 1, 3, 4, 9); the shorts have no waistband (fault 5).
+- Could it be cut and sewn; what each piece is made of: the crop top is stretch knit with a knit lining and rib
+  binding, the shorts denim, the belt leather, the straps and thigh bands elastic, the rings, keepers, rivets and eye
+  pins metal, the hearts moulded. The crop top and the garters are now made as they would be; the belt, belt loops and
+  back pockets are still single sheets (faults 9, 11, 13).
 - Would a garment designer do it this way; what each piece is for: the top covers; the shorts cover; the belt holds
   the garters; the garters, hearts and charms decorate (the straps hold nothing up, as on a fashion garter). The
-  thigh band's back slider adjusts nothing (fault 4).
-- When she moves, what keeps each resting or lapped piece in place: every piece is on the body's weights; the hearts,
-  D-rings and the garter metal ride rigid on the pelvis and the thigh's twist bones (Root_M, Spine1_M,
-  Hip_L_Twist_01). In the game's loops, human and elf (most pairs per loop; the body's own self-crossings in the same
-  frames beside them): idle 0 against the body (elf: the crop top's side 95 pairs, 3.9 mm, where the elf's own arm
-  enters her side; body self 130); walk 0 (elf 60 pairs, 2.8 mm, the same place); run: the hearts 22/46 pairs, 2.0/2.8
-  mm; sprint: everything on the front of the hip goes into the lifted thigh: garter metal 22.6/15.5 mm, belt 13.8/17.5,
-  belt loops 15.2/17.3, hearts 8.8/17.5, fly 15.9/4.8, shorts 15.0/14.2 (body self 1121/157; fault 7). The hearts also
-  cross each other in every loop (126-227 pairs), the small heart sinking into the large one.
+  garter's load runs D-ring, small heart, large heart, strap, as in the source picture; the reviewer would hang the
+  strap from the D-ring instead (question A, below).
+- When she moves, what keeps each resting or lapped piece in place: every piece is on the body's weights. The hearts
+  blend from the tab's weights to the strap's by height, so they ride the thigh as it lifts; the hardware near each
+  ring takes the ring's weights. In the game's loops, human and elf (deepest vertex inside the body): idle and walk 0
+  on the human; the elf's crop top 6.8 mm idle and 4.1 walk at her side under the arm, where her own arm enters her
+  side (5.3 and 2.8 in 1.0.0.25: the lining and binding add depth); run, the large heart's back 5.1/5.8 mm into the
+  lifting thigh (2.0/4.1 before), inside the heart's own 18 mm depth, so nothing shows through it; sprint: everything
+  on the front of the hip goes into the lifted thigh: the garter tab 27.4/25.3 mm, metal 21.5/25.7, belt 13.8/17.5,
+  loops 15.2/17.3, hearts 18.7 (elf), shorts 15.0/14.2 (fault 7: the body crosses itself 1121 times in the human
+  sprint). The eye pins' stems sit in the hearts by design (225 crossing pairs at rest, declared in
+  `tools/export_hello_owlie.py`).
 
 ## Fit
 
 - Which pieces hang and which are skin tight: the crop top is snug knit hung from the shoulders and meant to span the
   cleavage (inventory row 1); the shorts fit the hips and seat; the belt is pulled round the hips; the hearts, D-rings
   and charms hang; the garter straps are taut; the thigh bands are tight.
-- Where each hanging or taut piece leaves the body and what it bridges (hull depth, mm, on the trunk with the arms
-  removed): crop top median 5.1 mm off the skin (p95 13.0), 11% of it more than 5 mm inside the tape line: between
-  the breasts 14.8 mm (z 1.38-1.40) and down the spine groove 15.0 mm (z 1.35; 11 at 1.30): it follows both hollows
-  where a knit pulled round the body bridges them (fault 2). The shoulder straps read 20-24 mm inside at z 1.55, on the
-  slope from neck to shoulder they rest on: right as it is. Belt on or outside the line (deepest -7.8 mm), 13.7 mm off
-  the skin, 4.5 mm over the shorts. Shorts, back centre: 11-15 mm off the skin; inside the line by 0.5-3.7 mm from z
-  1.00 up, 6.4 mm at 0.98 and 18.2 mm at 0.96 where the seat seam turns into the crotch (fault 6). The garter strap
-  stands 10-20 mm off the shorts and thigh between the heart and the band, taut.
-- What each skin-tight piece shows of the form under it: thigh bands 4.4 mm off the skin (p5 2.3, p95 5.5), level.
-  The shorts show the seat's cleft and the crotch from below (fault 6).
-- Ease, length and where the edges fall: crop top hem at z 1.27-1.28, above the navel; shorts top at 1.163 front and
-  1.176 back, 20 mm above the belt; leg hems at z 0.90-0.94; thigh bands 42 mm tall at z 0.75-0.79.
+- Where each hanging or taut piece leaves the body and what it bridges (hull depth, mm): the crop top median 4.9 mm
+  off the skin; p95 8.6 mm inside the tape line, 11% past 5 mm: between the breasts and down the spine groove it still
+  follows both hollows (fault 2); its deepest, 27.2 mm at the shoulder (x -99, z 1.54), is the strap on the slope from
+  neck to shoulder it rests on, right as it is. The belt on or outside the line, 13.7 mm off the skin, 4.5 mm over the
+  shorts. The shorts' seat dips into the cleft at its foot (fault 6). The garter strap stands 10-20 mm off the shorts
+  and thigh between the heart and the band, taut.
+- What each skin-tight piece shows of the form under it: the thigh bands rest on the thigh (4.4 mm off the skin,
+  level; the reviewer read the section as sound). The shorts show the seat's cleft and the crotch from below
+  (fault 6).
+- Ease, length and where the edges fall: crop top hem band 27 mm deep, its foot at z 1.276; shorts waistband top at
+  1.163 front and 1.176 back, 20 mm above the belt; leg hems at z 0.90-0.94; thigh bands 42 mm tall at z 0.75-0.79.
 
 ## Construction
 
 | Piece | Hangs or tight | Held by | Over / under at each overlap, and what holds the two there | Thickness (layers, mm) | Edge finish | Ends at |
 | --- | --- | --- | --- | --- | --- | --- |
-| Crop top (HO_CropTop) | snug, hung from the shoulders | its own stretch; the shoulder straps | under the mascot patch (the patch's edge lies on it, 339 mm: sewn) | one sheet: 2% with a back layer, 0.5 mm (fault 1) | raw: neck and back scoop 943 mm, hem 678, armholes 574 and 573; thin side slivers stand off at the underarms and hang below the hem at the sides; front strap wider than the back strap, a step at each shoulder seam (fault 8) | - |
-| Mascot patch | tight | sewn on (edge on the top) | over the crop top | flat plate, no back layer | closed on the top, but a stiff plate: its upper and lower edges sink into the top and its sides stand off it (fault 10) | - |
-| Shorts (HO_Cutoffs) | fitted | the belt; its own fit at the hips | under the belt, pockets, yoke, fly, back pockets, loops, fringe | one sheet: 6% with a back layer, 1.3 mm | waist edge raw, 724 mm, standing 20 mm above the belt, no waistband or button (fault 5); leg edges raw under the fringe band | - |
-| Pocket edges, coin pocket, fly, yoke, back pockets | tight | sewn (each edge on the shorts: 642, 209, 238, 905, 833 mm) | over the shorts | patches laid on the cloth; fly 26% back layer, the others none; back pockets flush with the seat, no double thickness (fault 11) | closed on the shorts | - |
+| Crop top (HO_CropTop) | snug, hung from the shoulders | its own stretch; the shoulder straps | under the mascot patch (sewn, its edge on the top, 339 mm) | knit and lining, 100% with a back layer, 1.2 mm; binding 2.6 mm; hem band 2.4 mm | neck, back scoop and armholes bound (8 mm binding over the edge, its lip closed); hem band 27 mm, folded; no raw edges | - |
+| Mascot patch | tight | sewn on (edge on the top) | over the crop top | flat plate, 1.6 mm proud, no back layer | closed on the top, but a stiff plate: its upper and lower edges sink into the top and its sides stand off it (fault 10) | - |
+| Shorts (HO_Cutoffs) | fitted | the belt; its own fit at the hips | under the belt, pockets, yoke, fly, back pockets, loops, fringe | 6% with a back layer, 1.3 mm; the waistband's top turned in 8 mm (the reviewer's section: solid, closed at the top) | waistband's top turned, its inner end (724 mm) inside the shorts; leg edges under the fringe band | - |
+| Button | rigid | its shank, 1.6 mm into the waistband | over the waistband at the centre front, 116.1 cm | a turned metal button, 12 mm across, 3.1 mm proud | closed | - |
+| Fly (HO_Fly) | tight | sewn (its edge on the shorts, 238 mm) | over the shorts: the fly's lap | 26% back layer | closed on the shorts; the stitching painted | no opening under it (question B) |
+| Pocket edges, coin pocket, yoke, back pockets | tight | sewn (each edge on the shorts: 642, 209, 905, 833 mm) | over the shorts | patches laid on the cloth; back pockets flush with the seat, no double thickness (fault 11) | closed on the shorts | - |
 | Pocket bags (behind the heart cut-outs) | tight | the shorts round the cut-out | under the shorts | one sheet each | two raw loops, 148 mm, hidden behind the shorts | - |
-| Fringe (leg hems) | hangs | sewn along the leg's cut edge (1224 mm on the shorts) | over the leg edge | one flat band, no back layer; the threads are painted (alpha test), so in clay it reads as a neat turned-up cuff | raw: one loop a leg, 597 mm; 2 "cord ends" are the band's own corners | - |
-| Belt | pulled round the hips | the buckle; the loops | over the shorts; under the loops, eyelets, buckle | one sheet: 2% with a back layer, 2.7 mm | raw both edges, one loop 1885 mm (fault 9) | the tail lies past the buckle with no holes for the bars and stops short of a loop (fault 9) |
-| Buckle | rigid | the belt | over the belt | closed, 4.4 mm (99%) | closed | its two bars stand forward past the frame instead of passing through the tail (fault 9) |
-| Eyelets | rigid | on the belt | over the belt | flat rings laid on it, no back layer | closed on the belt (1011 mm) | - |
-| Belt loops (HO_Loops) | tight | sewn to the shorts | over the belt | one sheet each, 3% back layer | raw, 7 loops; the front loop that carries the D-ring stops square above its bar (fault 3) | - |
-| D-ring (HO_GarterMetal) | hangs | the belt loop, without wrapping it (fault 3) | over the shorts | frame, 2.7 mm | - | - |
-| Small and large hearts | hang | the small heart touches the D-ring at most, nothing through it; the large heart sits on the small one | over the shorts; in every loop the small heart sinks into the large one (126-227 pairs) | closed solids (the check's 5% is their depth, 8-18 mm, past its reach) | closed | - |
-| Garter straps (2) | taut | top end butts the large heart (1.9 mm) | over the shorts' leg and the thigh, standing off both | one sheet, no back layer, 26 mm wide, its outer face toward the body (fault 3) | raw, two loops 566 mm | bottom end 3.1 mm from the O-ring, not round it (fault 3) |
-| Sliders (2 per strap) | rigid | laid on the strap, open frames | over the strap | 1.5-2 mm frames, open at the back | open against the strap | - |
-| Thigh bands (2) | tight | its own stretch | under the O-ring and the back slider | one sheet, no back layer, 42 mm tall (fault 4) | raw, two loops 984 mm | front ends cut square either side of the O-ring, 4-8.7 mm short of it (a 5.7 mm gap); the ring stands 9.6 mm off the skin, the band 4.4 (fault 4) |
-| O-ring, charm ring, heart charm | hang | the band ends butt the O-ring; the charm ring and the charm hang with gaps between them | over the thigh | closed | closed | the heart charm (fault 3) |
-| Back slider on the thigh band | rigid | laid on an unbroken band | over the band | frame | - | adjusts nothing (fault 4) |
+| Heart cut-outs | - | cut in the shorts' front | over the pocket bags | - | raw cut; the denim puckers at the lower edge (fault 12) | - |
+| Fringe (leg hems) | hangs | sewn along the leg's cut edge (1224 mm on the shorts) | over the leg edge | one flat band; the threads are painted (alpha test), so in clay it reads as a neat turned-up cuff | raw: one loop a leg, 597 mm | - |
+| Belt | pulled round the hips | the buckle; the loops | over the shorts; under the loops, eyelets, buckle | 2% with a back layer, 2.7 mm | raw both edges, one loop 1885 mm (fault 9) | the tail stops short of a loop (fault 9) |
+| Buckle | rigid | the belt | over the belt | closed, 4.4 mm (99%) | closed | its two prongs stand forward past the frame instead of passing through the tail (fault 9) |
+| Eyelets | rigid | on the belt | over the belt | flat rings laid on it | closed on the belt (1011 mm) | - |
+| Belt loops (HO_Loops) | tight | sewn to the shorts | over the belt | one sheet each, 3% back layer | raw, 7 loops; the side loops stand off and rise above the waistband (fault 13) | the front loops' ends under the garter tabs |
+| Garter tab (HO_Garters 46) | tight, then hangs | a rivet through both its layers and the belt loop's foot, 2.5 mm under its top | over the loop's end: its top 3 mm flat on the loop (0.5-0.7 mm off), its 8 mm lap covering the loop's cut end, where the loop's foot curves back up to 2.9 mm behind it | denim, two layers folded round the D-ring's bar, 1.8 mm each | closed; its two ends together under the rivet | folded round the D-ring's bar |
+| D-ring | hangs | the tab's fold round its bar | over the shorts | closed wire, 2.6 mm | closed | - |
+| Eye pins (3 a side) | hang | each eye through the ring or eye above it, square to it; each stem set 3 mm into its heart | - | closed wire, 1 mm | closed | stems inside the hearts (by design) |
+| Small and large hearts | hang | their eye pins | over the shorts; the large heart 19-20 mm off the cloth | closed solids (the check's 24% is their depth, past its reach) | closed | - |
+| Garter straps (2) | taut | riveted to the back of the large heart (the rivet's head on the strap's back, shown with the hearts hidden) | over the shorts' leg and the thigh, standing off both | a closed bar, 96% with a back layer, 2.0 mm | closed | round the O-ring's top wire and back up over itself through the lower keeper, its end 8 mm past it |
+| Keepers (2 per strap) | rigid | round the strap | over the strap | closed wire frames round one turn (91 cm) and two turns (81 cm) | closed | - |
+| Thigh bands (2) | tight | their own stretch | under the O-ring's side wires | a closed bar | closed | each end round an O-ring side wire, back over itself, riveted |
+| O-ring, charm ring, heart charm | hang | the bands and the strap; the charm ring through the O-ring's bottom wire; the charm on it by its bail | over the thigh | closed | closed | the heart charm |
 
-Construction check (`construction-check.json`), 26 warnings, each answered in the table: the crop top, shorts, belt,
-loops, garters, fringe and pocket bags as single sheets with raw edges (faults 1, 3, 4, 5, 9); the patches (mascot,
-coin pocket, yoke, back pockets, pocket edges) report no back layer because they are laid on the cloth, their edges
-closed on it: right as patches, apart from the back pockets' missing edge thickness; the eyelets likewise; the hearts'
-"5%" is their depth beyond the check's 8 mm reach; the garter metal's 12 open loops are the sliders' open backs; the
-garters' 4 "cord ends" are the band ends short of the O-ring (fault 4); the fringe's 2 are its band corners; the crop
-top's and shorts' hull warnings are answered under Fit.
-
-Faults (OPEN: none fixed, the outfit passed in game as it is; most visible first):
-1. The crop top is one sheet, 0.5 mm, with every edge raw: neck, back scoop, armholes and hem. Inventory row 1 had a
-   wide hem band. A knit top has a bound neck and armholes and a band or turned hem. The slivers at the underarms,
-   standing off the body and hanging below the hem at the sides, are its raw side edges.
-2. The crop top follows the hollow between the breasts (14.8 mm inside the tape line) and the spine groove (15 mm),
-   where a knit pulled round the body bridges both. (The reviewer judged the front sound from the pictures; the
-   measurement says otherwise.)
-3. The garter assembly connects only in projection: the strap's top butts the large heart and its foot stops 3 mm
-   short of the O-ring; the belt loop stops above the D-ring's bar; the small heart touches the D-ring with nothing
-   through it; the charm ring and heart charm hang with gaps. The strap is a single sheet facing the body.
-4. The thigh band is a single sheet cut square either side of the O-ring (no loop round it), and its back slider lies
-   on an unbroken band: no opening, nothing adjusted.
-5. The shorts have no waistband and no button: the waist edge is a raw single sheet standing 20 mm above the belt.
-6. The shorts' seat dips into the cleft at its foot (6.4 mm at z 0.98, 18 mm at 0.96) and the crotch shows the body's
-   shape from below; denim bridges the cleft and has a crotch seam of real width. Minor: low and between the legs.
-7. Rigid hardware on the front of the hip sinks into the lifted thigh in the sprint (garter metal 22.6 mm, hearts
-   17.5, belt and loops 14-17). Hanging hearts would swing clear. Mostly the pose's (the body crosses itself there
-   1121 times in the human sprint); seen at speed only.
-8. The crop top's front strap is wider than its back strap: a step at each shoulder seam.
-9. The belt is a single sheet with raw edges; the buckle's bars stand forward instead of passing through holes in the
-   tail, and the tail stops short of a loop.
-10. The mascot patch is a stiff plate whose edges sink into and stand off the top, not a sewn patch.
-11. The back pockets are flush with the seat, without the double denim's edge.
+Construction check (`construction-check.json`), 18 warnings, each answered: the crop top's hull (under Fit; its
+thickness and edges now pass); the shorts' thickness and open loops (the waistband's turned inner end and the leg
+edges under the fringe, hidden); the patches (mascot, coin pocket, yoke, back pockets, pocket edges, eyelets) report
+no back layer because they are laid on the cloth, their edges closed on it: right as patches, apart from the back
+pockets (fault 11) and the mascot (fault 10); the pocket bags' raw loops (hidden behind the shorts); the fringe band
+(painted threads); the belt's raw edges and the loops' raw ends (faults 9 and 13). The garters, garter metal and
+hearts now pass: closed, thick, no raw edges.
 
 ## Opening
 
-The crop top pulls on over the head (stretch knit, no fastening). The shorts have a fly strip but no waistband or
-button (fault 5), so how they close is not shown; the zip, if any, is painted. The belt opens at the buckle, though
-its tail does not pass the bars (fault 9). The thigh bands have no opening: as elastic they would step on over the
-foot, but the back slider suggests a fastening that is not there (fault 4).
+The crop top pulls on over the head (stretch knit, no fastening). The shorts close with the waistband button over the
+fly's lap; the opening under the lap is not modelled (question B). The belt opens at the buckle, though its prongs do
+not pass through the tail (fault 9). The thigh bands are elastic and step on over the foot.
+
+## Faults
+
+Fixed in 1.0.0.26 (2026-12-06, the user's "proceed with 1-4"):
+1. The crop top was one 0.5 mm sheet with every edge raw. Now it is knit with a lining (1.2 mm), its neck, back scoop
+   and armholes bound with an 8 mm binding (2.6 mm), and a 27 mm hem band (2.4 mm). The raw side slivers are gone.
+3. The garter assembly connected only in projection. Now every join is made: the tab riveted over the belt loop's end
+   and folded round the D-ring's bar; eye pins through the D-ring and through each other, square to each other, their
+   stems in the hearts; the strap riveted to the large heart, looped round the O-ring and back through its keeper; the
+   strap a closed bar, its face outward.
+4. The thigh band was a single sheet cut square at the O-ring, with an adjuster that adjusted nothing. Now it is a
+   closed elastic band turned round the O-ring's side wires and riveted; the adjuster is gone.
+5. Corrected: the shorts always had a 40 mm waistband with its top turned 8 mm in (the 1.0.0.25 review misread it as
+   a raw edge). A 12 mm button now sits at its centre front, its shank in the denim.
+8. The step at each shoulder seam where the front strap was wider than the back went with the raw edge: the binding
+   runs evenly over the shoulder (`close-croptop-shoulder-from-above`); the reviewer no longer reports it.
+
+OPEN (passed in game as they are; for the user's word, most visible first):
+2. The crop top follows the hollow between the breasts and the spine groove, where a knit pulled round the body
+   bridges both.
+9. The belt is a single sheet with raw edges; the buckle's prongs stand forward instead of passing through holes in
+   the tail, and the tail stops about 5 cm short of a loop.
+10. The mascot patch is a stiff plate whose edges sink into and stand off the top, not a sewn patch.
+13. The side belt loops stand away from the body and rise above the waistband's top; the loops are single sheets with
+    raw ends.
+12. The heart cut-outs have a raw edge and the denim puckers at the lower edge of her left one.
+11. The back pockets are flush with the seat, without the double denim's edge.
+6. The shorts' seat dips into the cleft at its foot and the crotch follows the body's crease; denim bridges both.
+7. Rigid hardware on the front of the hip sinks into the lifted thigh in the sprint (tab 27 mm, metal 21-26, belt and
+   loops 14-17). Mostly the pose's (the body crosses itself 1121 times in the human sprint); seen at speed only.
+
+Questions for the user (reviewer's faults read differently):
+- A. The garter's load path. The reviewer would fold the strap through the D-ring and hang the hearts as charms, and
+  read the source that way. The source picture shows the chain as built: belt loop, D-ring, a small framed heart, the
+  large heart, and the strap coming out from under the large heart. Built as the source shows.
+- B. The fly has a lap and a button but no opening or zip under the lap. A fly's zip and shield sit hidden under the
+  lap; its stitching is painted. Modelling the opening means cutting the shorts' front under the fly.
 
 ## Independent review
 
-2026-12-06, the garment-reviewer agent, the 68 renders of 1.0.0.25 (`renders-1025/`) and the source picture. Its faults,
-and what was done (nothing is changed yet; each waits for the user):
-1. Leg hems read as a neat turned-up cuff, not a fringe. The fringe is a flat band whose threads are painted (alpha
-   test), which clay cannot show; the user saw the fringe in game. Put to the user only if the in-game look disagrees.
-2. Crop top has no inner layer or finished edges. Confirmed: fault 1.
-3. Garter straps show only as a hairline from the front: the outer face is turned toward the leg. Confirmed as a single
-   sheet facing the body (fault 3); it draws in game because the item is two-sided.
-4. Back pockets flush with the seat. Confirmed: fault 11.
-5. Front strap wider than the back strap, a step at the shoulder. Confirmed: fault 8.
-6. Thin crop-top strips stand off at the underarms and hang below the hem at the sides. Confirmed: fault 1.
-7. The belt loop stops square above the D-ring. Confirmed: fault 3.
-8. Gap between the D-ring and the small heart. Confirmed: fault 3.
-9. The garter strap's top joins neither heart nor ring. Confirmed (it butts the heart, 1.9 mm): fault 3.
-10. Thigh band ends cut square at the O-ring. Confirmed: fault 4.
-11. Gaps between the O-ring, charm ring and heart charm. Confirmed: fault 3.
-12. Back slider on an unbroken band, no opening. Confirmed: fault 4.
-13. Buckle bars stick forward, tail has no holes and stops short of a loop. Confirmed: fault 9.
-14. Mascot patch a stiff plate. Confirmed: fault 10.
-15. Shorts follow the cleft and the crotch. Measured: fault 6, smaller than it looks (0.5-3.7 mm above z 1.00).
-Could not judge: the inside of the shorts, the heart cut-outs' edges, a waistband button under the buckle (none: fault
-5), the strap through its sliders, and slack in the straps when she moves (pose checks above).
-Differences from the source it listed: a D-ring where the source has a snap hook; two bars where the source has one
-prong; cut-out hearts where the source has embroidered ones (the user's choice, 2026-11-30); straight legs where the
-source's flare; the mascot a little lower; sliders higher on the strap.
+2026-12-06, the garment-reviewer agent, the renders of 1.0.0.26 (`renders-1026/`) and the source picture, in four
+rounds: the full set, then the views it asked for (pieces hidden, sections by region), then the tab twice after it
+was changed. Its findings, and what was done:
+1. The crop top's neck, armholes and hem are bound and it has real thickness (section): sound (fault 1, fixed).
+2. The waistband has real depth, closed at the top, the button's shank in it (section): sound (fault 5, corrected).
+3. The thigh band rests on the thigh with a finished edge, its ends riveted round the ring: sound (fault 4, fixed).
+   It withdrew the stand-off it first read at the band's back.
+4. The strap folds back round the O-ring through its keepers; the charms and straps hang straight: sound (fault 3).
+5. The garter tab first hung 1.4 mm under the belt loop, then caught only a sliver of the loop's square end, then lay
+   over the loop with nothing fastening it. Fixed: an 8 mm lap over the loop's end and a rivet through it. Its last
+   word: "sound"; a nit left, the tab's two cut ends stand slightly apart at the top under the rivet.
+6. The binding shaded as a sawtooth at the step from the body (the first round): fixed with a 3 mm ramp.
+7. The strap hangs from the hearts' eye pins; a maker would fold it through the D-ring. Question A (the source shows
+   the chain as built).
+8. The fly has no opening under its lap. Question B.
+9. Still standing from 1.0.0.25: the mascot patch (fault 10), the back pockets (11), the heart cut-outs' raw edge and
+   pucker, their backing "with no job" (12; the pink behind the hearts was the user's choice, 2026-11-30), the
+   buckle's prongs and the belt's tail (9), the side belt loop (13), the seat and crotch (6), and the leg hems read as
+   clean cuffs (the fringe threads are painted; the user saw them in game).
+Could not judge: the leg hem's construction (the section showed the thigh, not the cut; the fringe is one band sewn
+on the leg edge, its threads painted), whether the crop top's outer and inner faces are separate layers (they are:
+tags 40 and 45, `stage3-crop-top.json`), and the bar tack under the rivet (texture).
+Differences from the source it listed: the crop top's colour (dyed in game), the thigh bands twice the source's width
+(the pack's 3.4 cm read), the shorts' legs closer to the thigh, heart cut-outs where the source has small embroidered
+motifs (the user's choice, 2026-11-30), the square ring on the band (as in the source).
+
+<!-- audited-meshes
+HUM_F.glb 9a2369fa527e084409ea288da78ba8dfdfe9b988184112561a40b03fd2651417
+-->

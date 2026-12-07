@@ -102,7 +102,8 @@ PIECE_MAT = {"HO_Cutoffs": "denim", "HO_Yoke": "denim", "HO_BackPockets": "denim
              "HO_BootMascot": "art"}
 REGION_MAT = {("HO_Eyelets", 36): "hole", ("HO_BootUpper", 82): "lining", ("HO_Jacket", 101): "lining", ("HO_Jacket", 106): "collarin",
               ("HO_BootFur", 93): "shell", ("HO_BootFur", 94): "shell", ("HO_JacketFur", 111): "shell", ("HO_JacketFur", 112): "shell",
-              ("HO_PomPoms", 95): "pshell", ("HO_PomPoms", 96): "pshell"}
+              ("HO_PomPoms", 95): "pshell", ("HO_PomPoms", 96): "pshell",
+              ("HO_CropTop", 42): "rib", ("HO_CropTop", 43): "rib", ("HO_CropTop", 46): "rib", ("HO_CropTop", 47): "rib", ("HO_Garters", 46): "denim"}   # the top's binding and hem band; the belt-loop tab
 EDGE_STITCH = {"HO_Yoke": (2.5, 4.0, 1.1, None), "HO_BackPockets": (2.5, 4.0, 1.1, None), "HO_PocketEdges": (2.5, 4.0, 1.1, None),
                "HO_CoinPocket": (2.2, 4.0, 1.0, None), "HO_Fly": (2.5, 4.0, 1.1, None), "HO_Loops": (2.0, 4.0, 1.0, None),
                "HO_Belt": (3.0, 3.4, 0.9, None), "HO_Garters": (2.2, 3.2, 0.8, None)}
@@ -634,7 +635,7 @@ for p, (o, m, name) in enumerate(zip(objs, meshes, names)):
         thread, rows = None, (3.0, 4.0, 1.1)
     elif name == "HO_CropTop":                                   # side and shoulder seams: front from back
         ctr = np.add.reduceat(m["co"][m["lv"]], m["ls"]) / m["lt"][:, None]
-        main = np.flatnonzero(m["region"] == 40)
+        main = np.flatnonzero(np.isin(m["region"], (40, 42, 43)))
         seams = border_lines(m, (ctr[:, 1] > -0.012).astype(np.int32), main)
         thread, rows = None, (2.5, 3.6, 0.8)
     elif name == "HO_BootUpper":                                 # where the upper's parts are sewn: its UV seams

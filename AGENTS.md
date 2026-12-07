@@ -18,7 +18,8 @@ of a session and again after a context summary.
    makes sense without.
 2. **Does it fit as this garment would?** Which pieces hang and which are skin tight. Hanging cloth falls from what
    holds it and bridges hollows on the tape-measure line, never following the skin into them; a skin-tight piece
-   shows the form under it. Ribbons and ties hang.
+   shows the form under it. Ribbons and ties hang. Where a piece crosses a joint (knee, ankle, elbow, wrist, hand),
+   does it crease there, and does the texture show it?
 3. **Is each piece constructed?** One row per piece: what holds it, which layer is on top at each overlap and what
    holds the two together there, its thickness (never a paper-thin sheet), how each edge is finished, where each
    cord ends. Then how the garment opens.

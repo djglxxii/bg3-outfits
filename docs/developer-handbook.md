@@ -9299,3 +9299,196 @@ belt, straps) and a fur cuff never joined to its boot. Three lessons for the met
 - Evidence: `projects/hello-owlie-{top,jacket,boots}/review/audit.md`, `renders-1025/`;
   `tools/render_hello_owlie_garment_review.py`, `tools/check_hello_owlie_poses.py`
 - Status: open (fold into garment-review.md §4 and the check_garment hull notes)
+
+### 2026-12-06 · Review · Fixing Harlequin's after-the-fact faults: three were mismeasured, and how the rest were built
+Before fixing a review fault, measure it again a second way: three of Harlequin's 15 were partly or wholly the measure.
+- The "1 mm crotch" was the facing ends measured instead of the outer edge. The real fault was a neck to 8 mm at y -0.06
+  standing 6 mm off the skin (fixed by a ridge minimum, `RIDGE_MIN` 8.5 mm in `create_harlequin_motley.py`).
+- The back straps "standing off" came from a horizontal-slab hull. A diagonal strap crosses many slabs, and each one
+  reads its edge as far off. Measure a strap square to its own path.
+- The "floating" pendant: the body mesh has no neck above z 1.515, so every offset above it reads as air. The real
+  faults were a missing bail and a gap in the link.
+How the rest were built (techniques worth reusing):
+- A strap end is looped round its bar and stitched back on itself, and each piece of hardware is a wire loop
+  (`loop_end`, `Hoop` in `create_harlequin_straps.py`). Two 8 mm straps looped on an 11 mm ring need about 55 degrees
+  between them; at 31 their loops overlapped (the hip strap rerouted, psi 112).
+- Laying a strap along radial rays from an axis errs where the surface is oblique. Use the face's own normal
+  (`surf()` in `create_harlequin_boots.py`).
+- Cutting a triangulated surface with a plane field leaves slivers (323 edges under 0.4 mm on the glove), and they show
+  as puckers. Weld them before building the edge (`ml.tidy(part, weld=0.35 mm)`). Then take each cut face's normal by
+  Newell's sum: its first three points can lie in a line.
+- An even hem is a profile (lip, inner face) at each edge point, plus a flap that follows the cloth's own surface back
+  under it, thinned only where the skin leaves no room (`create_harlequin_glove.py`).
+- Cloth round an opening is taut round the hoop. Lifting each point to its neighbours' average does nothing in hollows
+  that also curve down along the limb. Lift it out to one smooth line round the section: its convex hull as a radius
+  round the hull's centre, smoothed to about 10 waves. Do it radially from that centre, capped at 3 mm and eased in
+  over 10 mm. Taking the hull slab by slab gave a "lettuce edge"; a 6 mm cap crossed the cloth 49 times.
+- A smoothed line undershoots the bumps (the knuckles' tops), and there the edge kept the skin's wobble. Use the
+  smoothed envelope instead: lift the line to the raw one wherever it dips under, smooth again, and repeat about 60
+  times (`envelope()` in `create_harlequin_boots.py`, the same loop in the glove's `taut`).
+- A plane cut averages each edge point between a vertex on the line and one behind it, so the edge still wavers. After
+  the cut, move the edge's points onto the line in the cut's plane, at most 1 mm (more crossed the cloth behind it in
+  the palm's deep hollows, 120 crossings).
+- A band round a faceted limb (a stocking welt, an ankle strap on a coarse boot upper) copies the facets and reads as
+  a polygon from above. Give it the envelope of its section: at 16 waves the welt touches the thigh's corners and
+  bridges its flats (median 1.4 mm off, 3.5 where the thigh itself dips in). At 8 waves it bridged too much (4.2).
+- Something leaning is shorter along its own axis than the line between its ends. A diamond 30 mm along its axis,
+  centred on the midpoint of a 28-degree line, stopped 2.1 mm short of its bail. Hang it from its tip.
+- A mirrored piece (`ml.pair`) must clear both sides of the body: the body is not symmetric. The stocking welt lifted
+  against her left thigh still crossed her right 30 times. Test the mirrored copy against the drawn body too.
+- When the badge finds no free room, reserve it with a placeholder quad in the pack, as on Hello Owlie below. Make it
+  square: the packer may turn it, and the patch never turns.
+- Cost: undersides and looped ends nearly doubled the motley (38.6k to 71.7k triangles). Five lanes across a strap
+  instead of nine, six-sided wire and 3 mm stations brought it back. Bend stations of 1 mm only where a strap bends
+  over hardware.
+- Before choosing a cut, check that the section there is one clean loop: the thumb's plane took in the web at 5 and
+  8 mm past the joint, and gave a clean 62 mm ring from 11.
+- Evidence: `projects/harlequin-*/review/audit.md` (rewritten after the fixes), the scripts named above
+- Status: open
+
+### 2026-12-06 · Review · Fixing Hello Owlie's after-the-fact faults: hardware chains, folded layers and the badge
+What the crop top, garter, button and boot-cuff fixes needed (Hello Owlie 1.0.0.26), as techniques worth reusing:
+- A part placed with `placed(part, o, r, u, n)` in a mirrored frame (r × u pointing against n) comes out inside out.
+  Run `orient_closed` on every closed part after building, and don't fix the normals one part at a time.
+- A chain of eye pins alternates planes: each eye stands square to the loop it hangs from. Place each eye from the
+  lowest point of the ring above it, measured along the chain's own line. Don't use the ring's nominal foot: a D-ring
+  leaning 4.5 degrees put its curve 12 crossings into the first eye (`create_hello_owlie_garters.py`, `d_pts`).
+- A band wrapped round a ring is built in the ring's own frame. Its folded-back layer is an offset of the main layer
+  along the main layer's normal, eased out to the ring's radius only at the wrap. A copy shifted in z crossed the main
+  layer 96 times. Put rivets on the flat, not on the curve of the fold.
+- A tab pushed out along a leaning normal also drops. Put its height back after the push (it hung 1.4 mm below the
+  belt loop, joined to nothing: the reviewer saw it).
+- Thickness that steps between a binding (8 mm) and the body shades as a sawtooth when the step is one face wide. Ramp
+  it over 3 mm on three cut lines (at 1.5 and 3 mm). Four lines opened a hole.
+- Low-density UV groups (the inside layer at 0.2) turn tiny faces into zero UV area, and the export gate fails them.
+  Collapse faces under 0.05 mm² by their shortest edge before UV, but skip any edge that touches the rim.
+- Give each lip of a bound edge its own region tag, so UV cuts the outer face, the lip and the inside apart. Without
+  that the lip folds over the shoulder and overlaps itself.
+- When the badge finds no free room in a full atlas, reserve it: add a placeholder quad the badge's size to the pack,
+  then delete it and put the badge there. Here that cost about 8% of the main density (3936 to 3608 texels/m).
+- A cut-away render shows a join that no outside view can: set the orthographic camera's near clip at the target and
+  turn off back-face culling (`render_hello_owlie_garment_review.py`, `cut=True`). Hiding pieces lets a view show what
+  sits behind them (`hide=[...]`), for example the rivet on the back of the strap behind the heart.
+- Colour section renders by region (layer), not by piece. In one-colour sections the reviewer read the boot's cuff as
+  loose with a slot into it, because the backing lies 0.6 mm off the shaft and merges with it. With each layer
+  coloured, it withdrew the fault (`tags=True` in the render script).
+- A strap tab lapped over a belt loop: lap it about 8 mm, past the loop's cut end, and rivet it through. At 3 mm the
+  reviewer saw "a sliver under a raw end", and with no fastening modelled it could not judge. A tab bent to follow the
+  loop's curved foot crossed itself at the fold. A straight tab that touches over its top 3 mm, riveted there, is
+  clean.
+- Cost: the top item went from 47,408 to 86,372 triangles. Most of that is the crop top's inside, binding and band,
+  and the garter hardware. The fur cuff went from 7,220 to 10,804. Far distance version of the top: 7,554 to 12,095.
+- Evidence: `projects/hello-owlie-{top,boots,jacket}/review/audit.md`, `renders-1026/`, `tools/create_hello_owlie_*.py`,
+  `tools/export_hello_owlie.py` (JOINTS)
+- Status: open
+
+### 2026-12-06 · Review · Creases at the joints are a garment-review question
+The user, while adding knee creases to the Harlequin stockings: "Should a particular piece of clothing show creases
+around knees, ankles, elbows, hands, etc." Added to `docs/garment-review.md` §2, the audit form
+(`bg3outfits/audit.py`, Fit) and AGENTS.md's question 2: name each joint a piece crosses and whether it creases there.
+Close and skin-tight pieces do (stockings behind the knee, a long glove in the elbow's crook and at the wrist);
+hanging pieces fold by their drape, rigid ones not at all. Methods: the bend-traced knit creases
+(`texture_kunoichi.py`, "knit creases") and painted wrinkles (`references/painted-textures.md` §6).
+- Evidence: Kunoichi leggings 1.0.0.19-1.0.0.21 (user picked 1x over 1.8x); Harlequin 1.0.0.17
+- Status: open
+
+### 2026-12-06 · Texturing · Painted wrinkles on a slanted limb: a camera across it, kept with the picture
+The Kunoichi top's paint read-back turns round the vertical axis, which suits a torso. The Harlequin glove runs down
+and out along the arm (axis -0.82, 0.23, -0.52; 496 mm), so each view's camera looks across the arm: the arm's
+principal axis runs left to right at 2.4 px/mm, in four views (front, back, upper, lower). Each camera's centre, right,
+up and toward are saved beside the renders (`cameras.json`), and the read-back uses that frame, so any limb or prop
+works the same way. A mask render (glove white, the rest black) picks the cloth's pixels, so no colour threshold is
+needed and the mannequin can be any colour. Render the cloth mid grey (0.22), not pale: at 0.55 the satin read near
+white and left the model no room for highlights. Leave the body out of views where it fills the background (the arm
+seen from above has the legs behind it).
+The read-back drew 429 height steps, all at the rolled top hem: the cloth turns 180° within a millimetre, and
+neighbouring texels there take opposite views. Fading the painting out over 20 mm under the band left 9 (the knuckle
+hem's lip). Fade a painting out before any rolled or turned edge.
+- Evidence: `tools/render_harlequin_glove_paint.py`, `tools/texture_harlequin_glove.py --paint`,
+  `projects/harlequin/review/glove-wrinkles-ab.png`; four 1536 x 1024 high calls, $0.06 each
+- Status: open
+
+### 2026-12-06 · Texturing · Knee creases carry from one outfit to the next unchanged
+The Kunoichi leggings' knee creases (bend field, back-facing faces, z 0.48-0.64, 8 mm spacing, 0.9 mm depth) ported to
+the Harlequin stockings with only the piece and the face filter changed (`HQ_Region` 106 for the knit, instead of
+`KN_Side` 0). They came out at the same depth (±0.14 mm against ±0.13-0.14) and texel density (26 a spacing), with
+6 longer creases per leg against 12 on the leggings, because the stocking is a smoother tube. Same body, same field:
+the settings belong in the library as the knee's default.
+- Evidence: `tools/texture_harlequin_boots.py` "knit creases"; `stage6-texture-boots.json` and Kunoichi's
+  `stage6-texture-footwear.json`
+- Status: open
+
+### 2026-12-06 · Tooling · Dropping a test item leaves its files in the Toolkit folder
+`outfit.py toolkit --apply` copies new files and never removes any. After the Harlequin glove's test item B was dropped
+(1.0.0.18), its 16 files stayed in the Toolkit workspace, listed as EXTRA, and Publish Local would have packed them.
+After dropping a test item, run `outfit.py toolkit <outfit>` and move every EXTRA file out (they went to
+`projects/harlequin/toolkit-backup/20261206-glove-b-removed/`) until it reports 0.
+- Evidence: the dry run after 1.0.0.18's sync
+- Status: open
+
+### 2026-12-06 · Modelling · A stiff shell over the leg's hollows: lift-only smoothing on its own mesh
+The Harlequin boot's upper followed the Achilles dip and the ankle bones "like a sock" (garment review fault 4). Round
+each slice the hollows were under 1 mm; the sock look was up the leg. A straight line from heel to collar (the tape line
+up the leg) would have lifted the back 11-20 mm and the instep 30-60: a stovepipe, where a real ankle boot narrows from
+the heel cup. What worked: smooth the shell on its own mesh, lift only. Each vertex may move out along its normal
+toward its neighbours' average, never in (the welt envelope's rule on a surface), for a fixed number of passes (which
+sets the widest hollow bridged), with a cap, a start height and the instep left out. 60 passes, 4 mm cap: back 3.9 mm,
+below the outer ankle bone 4.0, inner 2.1, 0.5 at most above the ankle. Dead end first: smoothing the radius round the
+shoe's spine in polar coordinates. The spine sits near the front, so every oval section read as hollow at its sides
+(4 mm lifted on both sides at every height, none at the back). Smooth the surface itself, not a radius about a point.
+Second step: 60 passes from z 0.115 started above the ankle bone, so its bump stayed (the reviewer). Measure where the
+hollows are before choosing the start height: uncapped (200 passes, 10 mm, from z 0.04) the outer side wanted 4-10 mm
+at z 0.09-0.18, on a platform-heeled foot higher than the bare ankle. 150 passes, 7 mm cap, from z 0.09: outer 4-7 mm,
+back 4.6, no crossings. Starting at z 0.04 crossed the sole (39 pairs).
+- Evidence: `tools/create_harlequin_boots.py`, "The shaft as stiff patent" (`--shaft-passes/-cap/-z` to compare);
+  `projects/harlequin-boots/review/audit.md`
+- Status: open
+
+### 2026-12-06 · Texturing · A flush zip is paint on the upper, not a thin tape
+The Harlequin boot's zip as a tape 0.35 mm proud, with the slit drawn on its maps, still read as laid on to fresh eyes
+(teeth proud, a fin edge-on, no stop). What worked: no chain mesh at all. The create script saves the zip's centre line
+(rays to the upper at 0.5 mm steps, with the across direction, tilted into the item's frame) to a workbench JSON, and
+the texture script paints the upper's texels by their distance across that line: gold teeth, a dark groove, the leather
+rounding down into it, a stop at the low end, every change eased over 0.45 mm (0 height steps). Only the pull is
+modelled. It saved 1,072 triangles. The same applies to any small hardware set into a surface (the user's rule,
+2026-12-03: paint small hardware, model what is large and detachable).
+- Evidence: `tools/create_harlequin_boots.py` ZIP_FILE; `tools/texture_harlequin_boots.py`, "The zip set into its slit";
+  `projects/harlequin-boots/review/renders-1019/textured-zip-inner-side.png`
+- Status: open
+
+### 2026-12-06 · Tooling · Export rewrites every item's GLB; the LODs are not byte-repeatable
+`export_harlequin.py` rewrites all three items' GLBs without their distance versions, so `make_lods.py` must run for
+every item after any export, not only the one changed. Run twice on the same mesh, `make_lods.py` gives the same file
+for the glove but not for the Motley or the boots (the base mesh is identical; the LOD bytes differ). So their audit
+stamp goes stale with no mesh change. Before re-reviewing, check the pieces themselves: hash each piece's positions and
+weights in the workbench before and after (the Motley's five were identical in 1.0.0.19), and restamp with that noted.
+- Evidence: 1.0.0.19 run, `projects/harlequin-motley/review/audit.md` fault 8
+- Status: open
+
+### 2026-12-07 · Items · Moving a piece between items: what was never compared now is
+The Harlequin garter (drop strap, connector, clip, button) moved from the Motley to the Heels and Stockings, so the
+Motley works alone (the user: "make some minimal effort to help our outfits be possibly compatible"). Two things the
+per-item checks had never compared showed up once the garter shared a mesh with the stocking: the clip's button crossed
+the welt at rest (45 pairs; the export refused) and the clip met the welt in the human idle (4-6 pairs). Fixes: lift the
+button until it clears; hardware that grips cloth takes that cloth's weights (the clip and its button share the welt's
+skin weights at their joint centre; at their own centres they drifted apart and crossed each other). Also: a body
+reshaped for one item (the heels' calf) can't be shared by another item, since items mask body parts, not each other's
+meshes; that is what decides which item a piece belongs to.
+Follow-up (1.0.0.22): once every piece over the lower leg was in the shoes item and the Motley ended at its own thigh
+band, the reshaped calf came back (the user: "they effectively become detached items"). A reshaped region is fine as
+long as one item owns everything that lies on it.
+- Evidence: `tools/create_harlequin_straps.py` (HQ_Garter), `tools/skin_harlequin_motley.py` (CLIP_BELOW),
+  `projects/harlequin-boots/review/audit.md` (1.0.0.20)
+- Status: open
+
+### 2026-12-07 · Modelling · A strap looped round a tilted hoop: find the bar along the strap's normal
+The Harlequin thigh band (1.0.0.21) loops both ends round the garter ring. Its inner loop went through the ring's wire
+(74-82 pairs) while its outer loop, built the same way, was clear. Cause: `bar_on` found where a lane meets the bar by
+projecting the skin point straight onto the ring's plane. The ring sits 3.7 mm up and tilts away from the inner thigh,
+so that projection put the bar mm off where the strap meets it. Going up the path's normal to the ring's plane fixed it
+(now per path, `path.lifted_bars`, so the straps already passed in game kept their geometry). Also: where a hoop
+crosses a strap's edge lanes at an angle (30 degrees on an 8 mm band at a 22 mm ring) its wire is wider along the lane;
+0.3 mm more clearance cleared the last pairs. And a strap riding "over every strap built so far" rode over the other
+leg's band, 30 mm off the skin: keep a strap's own family out of what it rides over.
+- Evidence: `tools/create_harlequin_straps.py` (`bar_on`, `band_trees`, `extra_clr`, BAND_DROP)
+- Status: open

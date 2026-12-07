@@ -1,29 +1,66 @@
 {
  "left": {
   "band_mm": 471.4,
-  "strap_mm": 260.1,
-  "small_heart_mm": 25.5,
+  "strap_mm": 299.5,
+  "small_heart_mm": [
+   25.2,
+   23.3
+  ],
+  "chain_closes_mm": 0.11,
+  "d_ring_lean_deg": 2.0,
   "loop_bottom_cm": 110.4,
-  "o_ring_cm": 77.2,
-  "hang_line_lifted_mm": 0.0,
-  "heart_off_cloth_mm": 19.8
+  "o_ring_cm": 77.0,
+  "o_ring_let_out_mm": 0.0,
+  "band_wraps_mm": {
+   "at": [
+    13.0,
+    458.4
+   ],
+   "out": [
+    7.7,
+    7.8
+   ]
+  },
+  "heart_off_cloth_mm": 19.4
  },
  "right": {
   "band_mm": 471.5,
-  "strap_mm": 260.2,
-  "small_heart_mm": 25.5,
+  "strap_mm": 299.7,
+  "small_heart_mm": [
+   25.3,
+   23.3
+  ],
+  "chain_closes_mm": 0.11,
+  "d_ring_lean_deg": 1.5,
   "loop_bottom_cm": 110.4,
-  "o_ring_cm": 77.2,
-  "hang_line_lifted_mm": 0.0,
-  "heart_off_cloth_mm": 20.7
+  "o_ring_cm": 77.0,
+  "o_ring_let_out_mm": 0.0,
+  "band_wraps_mm": {
+   "at": [
+    13.0,
+    458.5
+   ],
+   "out": [
+    7.8,
+    7.7
+   ]
+  },
+  "heart_off_cloth_mm": 20.1
+ },
+ "turned_outward_faces": {
+  "HO_Garters": 0,
+  "HO_GarterMetal": 624,
+  "HO_Hearts": 1616
  },
  "self_crossings": {},
- "crossing_pairs": {},
+ "crossing_pairs": {
+  "HO_GarterMetal x HO_Hearts": 225
+ },
  "vertices_inside_skin": 0,
  "tris": {
-  "HO_Garters": 4312,
-  "HO_GarterMetal": 2664,
+  "HO_Garters": 12288,
+  "HO_GarterMetal": 5472,
   "HO_Hearts": 2864
  },
- "seconds": 0.2
+ "seconds": 0.4
 }

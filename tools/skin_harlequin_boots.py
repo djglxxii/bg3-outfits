@@ -34,7 +34,7 @@ Z0, Z1 = 0.25, 0.40             # rigid below Z0 of the unshaped leg, the body's
 rig = bpy.data.objects["Armature"]
 body = bpy.data.objects["HUM_F_NKD_Body_A_Mesh"]
 listed = {o.name for o in bpy.data.collections[COLL].objects if o.type == "MESH"}
-assert listed == set(RIGID) | {STOCKING, FORM_OBJ}, f"{COLL} holds {sorted(listed)}"
+assert listed == set(RIGID) | {STOCKING, FORM_OBJ, "HQ_Garter"}, f"{COLL} holds {sorted(listed)}"     # the garter: tools/skin_harlequin_motley.py
 
 for name in RIGID:
     o = bpy.data.objects[name]

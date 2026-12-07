@@ -25,7 +25,7 @@ import texlib as tl  # noqa: E402
 ARGS = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
 OPT = dict(a[2:].split("=", 1) if "=" in a else (a[2:], "1") for a in ARGS if a.startswith("--"))
 ITEMS = OPT.get("items", "motley").split(",")
-COLL = dict(motley="HQ_Motley")
+COLL = dict(motley="HQ_Motley", boots="HQ_BootsItem", glove="HQ_GloveItem")
 OUT = Path(OPT["out"]).resolve() if "out" in OPT else ROOT / "reference/game/workbench/build-harlequin-tex-review"
 OUT.mkdir(parents=True, exist_ok=True)
 scene = bpy.context.scene
@@ -83,10 +83,22 @@ for item in ITEMS:
     if "flat" not in OPT:
         nt.links.new(nm.outputs["Normal"], bsdf.inputs["Normal"])
     for o in bpy.data.collections[COLL[item]].objects:
+        if o.name == "HQ_Leg_Form":                              # the boots' fitting form, not a piece
+            continue
         o.data.materials.clear()
         o.data.materials.append(m)
         o.hide_viewport = False
         pieces.append(o)
+if "boots" in ITEMS:                                             # the boots hide the feet, shins and knees in game
+    import bmesh
+    import meshlib as ml_
+    code_ = ml_.body_region_codes(body, 150)
+    hid_ = {i for i, c in enumerate(code_) if any(abs(c - h) <= 2.5 for h in (150, 36, 15))}
+    bm_ = bmesh.new()
+    bm_.from_mesh(body.data)
+    bmesh.ops.delete(bm_, geom=[f for f in bm_.faces if all(v.index in hid_ for v in f.verts)], context="FACES")
+    bm_.to_mesh(body.data)
+    bm_.free()
 mb = bpy.data.materials.new("tex_body")
 mb.use_nodes = True
 b = next(x for x in mb.node_tree.nodes if x.type == "BSDF_PRINCIPLED")
@@ -129,8 +141,14 @@ SHOTS = {"front": (0, (0, 0, 0.93), 1.56, 1.84, 1.0), "back": (180, (0, 0, 0.93)
          "torso": (0, (0, 0, 1.19), 0.60, 0.84, 2.2), "torso_back": (180, (0, 0, 1.19), 0.60, 0.84, 2.2),
          "hips_q": (325, (0, 0, 0.99), 0.60, 0.46, 2.6), "seat": (180, (0, 0, 0.99), 0.60, 0.46, 2.6),
          "boots": (325, (0, 0, 0.24), 0.62, 0.54, 2.4), "boots_side": (90, (0, 0, 0.24), 0.62, 0.54, 2.4),
+         "zip": (270, (0.085, 0, 0.17), 0.14, 0.20, 6.0, 0, 0.07),     # from between the legs (7th: camera distance, m)
+         "boot_backs": (180, (0, 0, 0.16), 0.36, 0.28, 3.0),
+         "clasp": (180, (0, 0, 1.574), 0.06, 0.04, 20.0),
          "arm_a": (0, (0.38, 0, 1.33), 0.62, 0.50, 2.4), "arm_b": (180, (0.38, 0, 1.33), 0.62, 0.50, 2.4), "arm_top": (20, (0.38, 0, 1.33), 0.62, 0.50, 2.4),
          "thighs": (0, (0, 0, 0.74), 0.60, 0.46, 2.6),
+         "knees_back": (180, (0, 0, 0.56), 0.50, 0.30, 3.0), "knees_q": (145, (0, 0, 0.56), 0.50, 0.30, 3.0),     # the stockings' knee creases
+         "glove_a": (0, (-0.45, 0, 1.27), 0.56, 0.36, 3.0), "glove_b": (180, (-0.45, 0, 1.27), 0.56, 0.36, 3.0),
+         "glove_up": (0, (-0.45, 0, 1.27), 0.56, 0.36, 3.0, 50), "glove_down": (0, (-0.45, 0, 1.27), 0.56, 0.36, 3.0, -50),
          "badge": (180, (-0.045, 0, 1.19), 0.16, 0.09, 8.0), "neck": (20, (0, 0, 1.50), 0.36, 0.30, 4.0), "pendant": (0, (0, 0, 1.5316), 0.07, 0.07, 14.0, 20), "torso_q": (325, (0, 0, 1.19), 0.60, 0.84, 2.2), "garter": (20, (0.10, 0, 0.95), 0.30, 0.40, 4.0),     # the maker's badge on the belt's back, beside the centre loop
          # the views a wear painting is made on and read back from (tools/texture_harlequin.py, WEAR_VIEWS)
          "wear_front": (0, (0, 0, 0.99), 0.64, 0.48, 2.4), "wear_back": (180, (0, 0, 0.99), 0.64, 0.48, 2.4),
@@ -143,7 +161,8 @@ for name in OPT.get("shots", ",".join(SHOTS)).split(","):
     r = math.radians(deg)
     e_ = math.radians(el_[0]) if el_ else 0.0                   # a sixth value: the camera's elevation (degrees, negative from below)
     d = Vector((math.sin(r) * math.cos(e_), math.cos(r) * math.cos(e_), math.sin(e_)))
-    cam.location = Vector((c[0], c[1], sole + c[2])) + d * 5
+    cam.location = Vector((c[0], c[1], sole + c[2])) + d * (el_[1] if len(el_) > 1 else 5)
+    cd.clip_start = 0.001
     cam.rotation_euler = (-d).to_track_quat("-Z", "Y").to_euler()
     cd.ortho_scale = max(w, h)
     scene.render.resolution_x, scene.render.resolution_y, scene.render.resolution_percentage = int(w * 1000 * pxmm), int(h * 1000 * pxmm), 100

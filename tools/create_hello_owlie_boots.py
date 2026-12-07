@@ -20,7 +20,7 @@ in the fur, taken as 37; fur from 31.5 to 40.5, about 3 thick; cord at 30.3, kno
 4.4 across at 22.3 and 21.3; mascot head 7.2 wide, centre 15.2.
 
 Objects (collection HO_Boots, material HO_Boots, tags in HO_Region): HO_BootUpper 80 (turned top 81, inside 82, seam
-strip 88), HO_BootSole 83, HO_BootFur 90, HO_BootCord 91, HO_PomPoms 92, HO_BootMascot 50 (rim 51). Left first, then
+strip 88), HO_BootSole 83, HO_BootFur 90 (its backing over the shaft's top 97), HO_BootCord 91, HO_PomPoms 92, HO_BootMascot 50 (rim 51). Left first, then
 the same mirrored.
 
   blender.cmd --background reference/game/workbench/hello-owlie.blend --python-exit-code 1
@@ -125,21 +125,45 @@ for j in range(NR):
     ob.quad(upper, [top[j], top[k], inner[0][k], inner[0][j]], Vector((0, 0, 1)), 81)
     for r in range(len(inner) - 1):
         ob.quad(upper, [inner[r][j], inner[r][k], inner[r + 1][k], inner[r + 1][j]], ctop - inner[r][j], 82)
-# the seam strip up the centre front of the shaft: a flat band 16 mm wide, 1.4 mm proud
-rows_s = [i for i, h in enumerate(ZS) if 19.0 <= h <= 29.2]
-s_top, s_bot = [], []
-for i in rows_s:
-    row_t, row_b = [], []
-    for c in np.linspace(-0.125, 0.125, 3):
+def shaft_ring(h):
+    """The shaft's ring and centre at height h (cm), between its rows by straight lines (the quads' own surface); above
+    the top it carries straight up."""
+    hh = min(max(h, ZS[0]), TOP_H)
+    i = max(0, min(len(ZS) - 2, int(np.searchsorted(ZS, hh)) - 1))
+    f = (hh - ZS[i]) / (ZS[i + 1] - ZS[i])
+    row = [a.lerp(b, f) for a, b in zip(rings[i], rings[i + 1])]
+    c = cent[i].lerp(cent[i + 1], f)
+    dz = Vector((0, 0, Z(h) - Z(hh)))
+    return [q + dz for q in row], c + dz
+
+
+# The seam strip up the centre front of the shaft: a closed bar 16 mm wide, 1.4 mm proud of a 0.2 mm gap. Since the
+# garment review (2026-12-06, fault 3: it started under the cuff and stopped in the air above the patch, its back open)
+# it runs from the mascot patch's top edge to under the cuff's roll, closed all round.
+S_LO, S_HI = 18.4, 31.3                                         # cm: the patch's top (15.2 + 62.7 mm / 2); under the roll
+hs = [S_LO] + [h for h in ZS if S_LO < h < S_HI] + [S_HI]
+sec_ = []
+for h in hs:
+    row_, c_ = shaft_ring(h)
+    pts_ = []
+    for c in (-0.125, 0.0, 0.125):
         x_ = (c % math.tau) / math.tau * NR
         j_, f_ = int(x_) % NR, x_ - int(x_)
-        base = rings[i][j_].lerp(rings[i][(j_ + 1) % NR], f_)
-        d = ((base - cent[i]) * Vector((1, 1, 0))).normalized()
-        row_t.append(base + d * (1.6 * MM))
-        row_b.append(base + d * (0.2 * MM))
-    s_top.append(row_t)
-    s_bot.append(row_b)
-upper.extend(ob.slab(s_top, s_bot, 88, 88))
+        base = row_[j_].lerp(row_[(j_ + 1) % NR], f_)
+        d = ((base - c_) * Vector((1, 1, 0))).normalized()
+        pts_.append((base + d * (0.2 * MM), base + d * (1.6 * MM)))
+    # round the section: left foot, left top, middle top, right top, right foot, middle foot
+    sec_.append([pts_[0][0], pts_[0][1], pts_[1][1], pts_[2][1], pts_[2][0], pts_[1][0]])
+strip = ml.Part()
+for a in range(len(sec_) - 1):
+    for k in range(6):
+        m = (k + 1) % 6
+        strip.add([sec_[a][k], sec_[a][m], sec_[a + 1][m], sec_[a + 1][k]], [(0, 1, 2, 3)], [88])
+for row_ in (sec_[0], sec_[-1]):
+    strip.add(row_, [(0, 1, 2, 5), (2, 3, 4, 5)], [88, 88])
+ob.weld(strip)
+upper.extend(ml.outward(strip))
+report["seam_strip_cm"] = [S_LO, S_HI]
 
 # ---- the sole: a thick plain slab, wider than the upper, rounded under ---------------------------------------------
 out_dir = [((p - cent[0]) * Vector((1, 1, 0))).normalized() for p in rings[0]]
@@ -160,34 +184,49 @@ report["sole_cm"] = dict(length=round((max(p.y for p in edge) - min(p.y for p in
 
 # ---- the fur cuff: a thick roll over the shaft's top edge ----------------------------------------------------------
 # its section, as (mm outward of the shaft's own ring, cm above the ground), from inside the top round to the outside
-FUR = ((-LIP - 1.5, 35.5), (-LIP - 2.5, 38.5), (-2.0, 40.3), (8.0, 41.0), (20.0, 40.0), (28.0, 37.5), (29.0, 35.0), (24.0, 32.6), (13.0, 31.4), (2.0, 31.6))
+# Since the garment review (2026-12-06, fault 1: the roll stood 5-8 mm off the shaft's top edge, joined to nothing) the
+# cuff is a sheepskin band folded over the shaft's top and sewn through it on both sides: the roll's two feet come
+# onto the shaft (0.6 mm off its outside and its inside), and its backing (tag 97) lies 0.6 mm over the shaft from the
+# outer foot, over the top edge, down to the inner foot. Roll and backing make one closed tube round the top edge.
+FUR = ((-LIP - 0.6, 35.5), (-LIP - 2.5, 38.5), (-2.0, 40.3), (8.0, 41.0), (20.0, 40.0), (28.0, 37.5), (29.0, 35.0), (24.0, 32.6), (13.0, 31.4), (0.6, 31.6))
+TOP_UP = 0.06                                                   # cm: the backing over the shaft's turned top
+BACKING = ((0.6, 32.6), (0.6, 33.6), (0.6, 34.6), (0.6, 35.6), (0.6, 36.4), (0.5, TOP_H + TOP_UP - 0.02), (-0.3, TOP_H + TOP_UP),
+           (-1.5, TOP_H + TOP_UP), (-2.5, TOP_H + TOP_UP), (-3.5, TOP_H + TOP_UP), (-LIP + 0.3, TOP_H + TOP_UP),
+           (-LIP - 0.5, TOP_H + TOP_UP - 0.02), (-LIP - 0.6, 36.4))  # (mm out, cm up): the outer foot up, over, down inside
 fur = ml.Part()
 
 
 def shaft_at(h, j):
-    """The shaft's own point at height h (cm), column j, and the level outward direction there; above the top it
-    carries straight up."""
-    hh = min(h, TOP_H)
-    i = int(np.argmin([abs(z_ - hh) for z_ in ZS]))
-    p = rings[i][j]
-    d = ((p - cent[i]) * Vector((1, 1, 0))).normalized()
-    return Vector((p.x, p.y, Z(h))), d
+    """The shaft's own point at height h (cm), column j, between its rows by straight lines (the quads' own surface:
+    snapped to the nearest row, the feet stood up to 2 mm off it), and the level outward direction there; above the
+    top it carries straight up."""
+    row_, c_ = shaft_ring(h)
+    p = row_[j]
+    d = ((p - c_) * Vector((1, 1, 0))).normalized()
+    return p, d
 
 
+SECTION = list(FUR) + list(BACKING)                             # a closed loop: the roll, then its backing back to the start
+area2 = sum(o1 * h2 * 10 - o2 * h1 * 10 for (o1, h1), (o2, h2) in zip(SECTION, SECTION[1:] + SECTION[:1]))
 fur_rows = []
-for o, h in FUR:
+for o, h in SECTION:
     row = []
     for j in range(NR):
         p, d = shaft_at(h, j)
         q = p + d * (o * MM)
         row.append(Vector((max(q.x, 0.004), q.y, q.z)))          # the two cuffs meet at the mid line: flat there
     fur_rows.append(row)
-for a in range(len(FUR) - 1):
+for a in range(len(SECTION)):
+    b_ = (a + 1) % len(SECTION)
+    (o1, h1), (o2, h2) = SECTION[a], SECTION[b_]
+    n_o, n_h = (h2 - h1) * 10, -(o2 - o1)                        # the section's outward normal (mm), for a loop turning
+    if area2 < 0:                                                # one way; flipped for the other
+        n_o, n_h = -n_o, -n_h
     for j in range(NR):
         k = (j + 1) % NR
-        mid = (fur_rows[a][j] + fur_rows[a + 1][j]) / 2
-        want = mid - Vector((cent[-1].x, cent[-1].y, Z(36.0))) - ((mid - cent[-1]) * Vector((1, 1, 0))).normalized() * 0.075
-        ob.quad(fur, [fur_rows[a][j], fur_rows[a][k], fur_rows[a + 1][k], fur_rows[a + 1][j]], want, 90)
+        d = shaft_at((h1 + h2) / 2, j)[1]
+        ob.quad(fur, [fur_rows[a][j], fur_rows[a][k], fur_rows[b_][k], fur_rows[b_][j]], d * n_o + Vector((0, 0, n_h)),
+                90 if a < len(FUR) - 1 else 97)
 
 # The fur's fibres: two see-through shells standing off the roll, their fibres drawn into their alpha at the texture
 # stage (shell fur). Tags 93 (4 mm off) and 94 (8 mm off). They leave out the roll's two feet, where it meets the boot.
@@ -254,7 +293,9 @@ ringc = []
 for j in range(NR):
     p = rings[i_c][j]
     d = ((p - cent[i_c]) * Vector((1, 1, 0))).normalized()
-    ringc.append(p + d * ((CORD_R + 0.4) * MM))
+    th_ = math.atan2(math.sin(TH[j]), math.cos(TH[j]))
+    lift = 1.6 * ss(0.32, 0.15, abs(th_))                       # over the seam strip (16 mm wide, 1.6 mm proud) at the front
+    ringc.append(p + d * ((CORD_R + 0.4 + lift) * MM))
 cord.extend(tube(ringc, CORD_R, 91, Vector((0, 0, 1)), closed=True))
 K = outer_x(KNOT_Y * CM, Z(CORD_Z), 2 * CORD_R + 0.4 + 4.2 + 0.5)   # clear of the cord it ties
 knot = ml.Part()
@@ -284,7 +325,8 @@ for dy, zc in ((2.3, 22.3), (-2.3, 21.3)):
                                                  math.cos(math.pi * aa / 8))) * (POM_R * MM)
             ob.quad(poms, [f(a, b), f(a, b + 1), f(a + 1, b + 1), f(a + 1, b)], f(a + 0.5, b + 0.5) - c, 92)
     top_p = c + Vector((0, 0, (POM_R + 0.7) * MM))
-    pts = [K.lerp(top_p, t) for t in np.linspace(0.14, 1.0, 9)]
+    # the tails come out of the knot (garment review 2026-12-06, fault 4: they started 2 mm below it)
+    pts = [K + (top_p - K).normalized() * (2.0 * MM)] + [K.lerp(top_p, t) for t in np.linspace(0.14, 1.0, 9)]
     pts = [Vector((max(p.x, outer_x(p.y, p.z, CORD_R + 0.8).x), p.y, p.z)) for p in pts]   # never inside the boot
     cord.extend(tube(pts, CORD_R, 91, Vector((1, 0, 0))))
 # the pom-poms' fibres: two see-through shells, left out where they would meet the boot, the other pom-pom or the cord

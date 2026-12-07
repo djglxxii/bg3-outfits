@@ -12,9 +12,10 @@ faired (so it does not carry the body's facets), a cloth's thickness outside the
   joint, so each finger and the thumb come out of their own opening;
 - no gathered folds (satin, drawn smooth in the source but for creases at the elbow, which the arm's own bend gives);
 - the top GOLD_W is the gold band, standing GOLD_OUT prouder;
-- every cut edge is turned in toward the skin.
+- every opening is a turned hem of one even thickness, rolled over a round lip and run back under the cloth, and the
+  cloth before the hand's two openings is drawn taut across the hollows there (garment review, 2026-12-06).
 
-Object (collection HQ_GloveItem, material HQ_Glove, HQ_Region): HQ_Glove 70, its gold band 71, the turned edges 72.
+Object (collection HQ_GloveItem, material HQ_Glove, HQ_Region): HQ_Glove 70, its gold band 71, the hems 72.
 
   blender.cmd --background reference/game/workbench/harlequin.blend --python-exit-code 1
       --python tools/create_harlequin_glove.py -- [--save]
@@ -46,7 +47,18 @@ CLOTH, TOP_T, GOLD_W, GOLD_OUT = 1.0, 0.47, 8.0, 0.0             # mm off the sk
 # GOLD_OUT is 0 since 1.0.0.9: raised 0.5 mm in the mesh, whose triangles there are 4 to 13 mm, the band's rounded top caught
 # the light in facets and its highlight ended on a slant (the user's close-up, 2026-12-01: "is this a defect?"). The band's
 # relief is in the normal map now (tools/texture_harlequin_glove.py), even all the way round.
-KNUCKLE_PAST, THUMB_PAST = 9.0, 5.0                              # mm past the knuckles' line and the thumb's middle joint [mine]
+KNUCKLE_PAST, THUMB_PAST = 4.0, 11.0                             # mm past the knuckles' line and the thumb's middle joint [mine]: 9 and 5 through
+# 1.0.0.15 put both cuts in a web (the fingers' start about 6 past the knuckles; the thumb's cut is a clean 62 mm ring
+# from 11, 8.8-10.9 mm off its axis, and took in the web at 5 and 8)
+# the openings (garment review, 2026-12-06) [mine]: the cloth runs straight across the hollows of the section in the last
+# BRIDGE_ZONE / THUMB_ZONE mm before the knuckle and thumb cuts (the thumb's within THUMB_TUBE of its axis); the thumb's
+# cut reaches THUMB_R round its axis; the cloth lifts LIFT_MAX at most (the palm's hollow by the
+# thumb is 11 mm deep, and a glove bridges it only in part); every
+# opening is a turned hem HEM_T thick that runs HEM_BACK back under the cloth and stays HEM_SKIN off the skin; a cut point
+# under SLIVER mm from a vertex is welded to it
+BRIDGE_ZONE, THUMB_ZONE, THUMB_R, THUMB_TUBE, LIFT_MAX = 10.0, 6.0, 16.0, 16.0, 3.0
+HEM_T, HEM_BACK, HEM_SKIN, SLIVER = 0.8, 1.5, 0.25, 0.35
+SNAP_MAX = 1.0                  # the most an edge point moves onto the taut line (mm) [mine: the waver the review saw]
 
 body = bpy.data.objects["HUM_F_NKD_Body_A_Mesh"]
 rig = bpy.data.objects["Armature"]
@@ -101,8 +113,8 @@ for i in range(len(G)):                                          # fairing round
         pushed += 1
 report["points_pushed_clear_of_the_skin"] = pushed
 
-# the cuts, as one field (> 0 kept): the top, square to the upper arm; across the fingers, a plane through the index and
-# little fingers' knuckles, square to the hand, KNUCKLE_PAST beyond them; across the thumb past its middle joint
+# the cuts, as one field (> 0 kept): the top, square to the upper arm; across the hand, a plane square to it through the
+# knuckles; across the thumb, a plane square to it past its middle joint, only within THUMB_R of the thumb's axis
 k_i, k_p = J("IndexFinger1_R"), J("PinkyFinger1_R")
 k_line = (k_i - k_p) / np.linalg.norm(k_i - k_p)
 hand = (k_i + k_p) / 2 - W
@@ -110,17 +122,88 @@ n_f = hand - (hand @ k_line) * k_line
 n_f /= np.linalg.norm(n_f)
 t2, t3 = J("ThumbFinger2_R"), J("ThumbFinger3_R")
 n_t = (t3 - t2) / np.linalg.norm(t3 - t2)
-# each glove point's thumb share, from the nearest body vertex
 from mathutils.kdtree import KDTree  # noqa: E402
+from mathutils.geometry import convex_hull_2d  # noqa: E402
 kd = KDTree(len(P))
 for i, p in enumerate(P):
     kd.insert(p, i)
 kd.balance()
 near = np.array([kd.find(p)[1] for p in Pf])
-is_thumb = wt[near] >= 0.5
+w_thumb = wt[near]
+
+
+LINES = {}
+
+
+def taut(origin, normal, e1, zone, use, what, harmonics=10):
+    """Cloth round an opening is taut round it, as a hem is: the opening is one smooth line, the convex hull of the
+    section at the cut (the cloth within 1 mm of it) as a radius round its middle, smoothed to `harmonics` waves round
+    the opening. In the last `zone` mm before the cut each point moves straight out from that middle to the line (never
+    in, LIFT_MAX at most), fully at the cut and past it, so the hem crosses the hollows between the knuckles straight.
+    Garment review, 2026-12-06: through 1.0.0.15 the edge followed the skin down into each finger web; a hull taken slab
+    by slab left it wavering in and out (the fresh-eyes review of 1.0.0.16: "a lettuce edge")."""
+    global G
+    e1 = e1 - (e1 @ normal) * normal
+    e1 = e1 / np.linalg.norm(e1)
+    e2 = np.cross(normal, e1)
+    d = G - origin
+    sv, xy = d @ normal / MM, np.stack([d @ e1, d @ e2], 1)
+    w = ml.smoothstep_array(-zone, 0.0, sv) * use * (sv <= 3.0)            # what lies further past the cut is cut away
+    ring = np.where(use & (np.abs(sv) <= 1.0))[0]
+    H = xy[[ring[k] for k in convex_hull_2d([tuple(q) for q in xy[ring]])]]
+    A, B = H, np.roll(H, -1, 0)
+    cr = A[:, 0] * B[:, 1] - B[:, 0] * A[:, 1]
+    c = ((A + B) * cr[:, None]).sum(0) / (3 * cr.sum())
+    th = np.linspace(0, math.tau, 720, endpoint=False)
+    r_h = np.zeros(len(th))
+    E = B - A
+    AC = A - c
+    for k, t0 in enumerate(th):
+        u = np.array([math.cos(t0), math.sin(t0)])
+        den = u[0] * E[:, 1] - u[1] * E[:, 0]
+        ok = np.abs(den) > 1e-12
+        t_ = np.where(ok, (AC[:, 0] * E[:, 1] - AC[:, 1] * E[:, 0]) / np.where(ok, den, 1), -1)
+        s_ = np.where(ok, (AC[:, 0] * u[1] - AC[:, 1] * u[0]) / np.where(ok, den, 1), -1)
+        r_h[k] = t_[(t_ > 0) & (s_ >= -1e-9) & (s_ <= 1 + 1e-9)].max()
+    def lowpass(v):
+        F = np.fft.rfft(v)
+        F[harmonics + 1:] = 0
+        return np.fft.irfft(F, len(th))
+    # A smoothed line undershoots the knuckles' tops, and there the edge kept the skin's own wobble between stretches of
+    # the smooth line (the fresh-eyes review of 1.0.0.16's second run: "kinks and slack ripples"). Smooth the line's
+    # envelope instead: lift it to the hull wherever it dips under, smooth again, until it clears the hull everywhere
+    r_s = lowpass(r_h)
+    for _ in range(60):
+        r_s = lowpass(np.maximum(r_s, r_h))
+    r_s = r_s + max(float((r_h - r_s).max()), 0.0)
+    q = xy - c
+    r = np.hypot(q[:, 0], q[:, 1])
+    ang = np.mod(np.arctan2(q[:, 1], q[:, 0]), math.tau)
+    target = np.interp(ang, np.append(th, math.tau), np.append(r_s, r_s[0]))
+    lift = np.minimum(np.maximum(target - r, 0.0), LIFT_MAX * MM) * w
+    u = q / np.maximum(r, 1e-12)[:, None]
+    D = (u[:, :1] * e1 + u[:, 1:] * e2) * lift[:, None]
+    G = G + D
+    LINES[what] = (origin, normal, c, e1, e2, th, r_s)
+    moved = lift / MM
+    loop = np.stack([np.cos(th) * r_s, np.sin(th) * r_s], 1)
+    line = float(np.linalg.norm(loop - np.roll(loop, 1, 0), axis=1).sum())
+    report[f"taut_{what}"] = dict(points=int((moved > 0.05).sum()), most_mm=round(float(moved.max()), 2), line_mm=round(line / MM),
+                                  line_over_hull_mm=[round(float((r_s - r_h).min()) / MM, 2), round(float((r_s - r_h).max()) / MM, 2)],
+                                  capped=int(((target - r) * w > LIFT_MAX * MM).sum()), capped_kept=int((((target - r) * w > LIFT_MAX * MM) & (sv <= -0.5)).sum()))
+
+
+K_C = k_i + n_f * KNUCKLE_PAST * MM
+T_C = t2 + n_t * THUMB_PAST * MM
+_dt = G - t2
+r_thumb = np.linalg.norm(_dt - np.outer(_dt @ n_t, n_t), axis=1)
+taut(K_C, n_f, k_line, BRIDGE_ZONE, w_thumb < 0.2, "knuckles")
+taut(T_C, n_t, k_line, THUMB_ZONE, r_thumb < THUMB_TUBE * MM, "thumb")
+_dt = G - t2
+r_thumb = np.linalg.norm(_dt - np.outer(_dt @ n_t, n_t), axis=1)
 f_top = (G - TOP_C) @ axu
-f_fing = np.where(is_thumb, 1.0, -((G - (k_i + n_f * KNUCKLE_PAST * MM)) @ n_f))
-f_thumb = np.where(is_thumb, -((G - (t2 + n_t * THUMB_PAST * MM)) @ n_t), 1.0)
+f_fing = np.where(w_thumb >= 0.5, 1.0, -((G - K_C) @ n_f))
+f_thumb = np.maximum(-((G - T_C) @ n_t), r_thumb - THUMB_R * MM)
 keep_v = np.minimum(np.minimum(f_top, f_fing), f_thumb)
 band_v = top_mm < GOLD_W
 glove = ml.Part()
@@ -158,8 +241,13 @@ for tri in Ts:
     if len(poly) >= 3:
         glove.faces.append(tuple(poly))
         glove.tags.append(71 if band_v[tri].all() else 70)
+# a cut through a point a hair from a vertex leaves a sliver: the puckers in the top rim through 1.0.0.15 (garment review,
+# 2026-12-06: 323 edges under 0.4 mm). Weld them first
+report["cut_slivers_welded"] = ml.tidy(glove, weld=SLIVER * MM)
 
-# the cut edges, turned in toward the skin
+# every opening a turned hem of one even thickness (garment review, 2026-12-06: through 1.0.0.15 each edge was turned
+# straight to the skin, so its thickness followed the gap and pinched where the glove came close): the cloth rolls over
+# a round lip at the cut and runs back HEM_BACK under itself, HEM_T in from the outside
 count, owner = {}, {}
 for fi, f in enumerate(glove.faces):
     for a, b in zip(f, f[1:] + f[:1]):
@@ -167,39 +255,104 @@ for fi, f in enumerate(glove.faces):
         count[k] = count.get(k, 0) + 1
         owner[k] = fi
 rim = [(a, b) for f in glove.faces for a, b in zip(f, f[1:] + f[:1]) if count[(min(a, b), max(a, b))] == 1]
-inner = {}
-for a, b in rim:
-    for v in (a, b):
-        if v not in inner:
-            p = glove.verts[v]
-            hit = SKIN.find_nearest(p)
-            d = (p - hit[0]).dot(hit[1])
-            inner[v] = len(glove.verts)
-            glove.verts.append(p - hit[1] * max(d - 0.15 * MM, 0.0))
-n_rim = 0
+# Each cut point is averaged between a point on the taut line and one behind it that kept the skin's bumps, so the edge
+# still wavered by about a millimetre (the fresh-eyes review of 1.0.0.16's second run). Put the edge's points on the
+# line itself: in the cut's plane, at the line's radius for their angle
+snapped = {}
+for what, (o_, n_, c_, e1_, e2_, th_, r_s_) in LINES.items():
+    for v in {k for e in rim for k in e}:
+        p = np.array(glove.verts[v])
+        if abs(float((p - o_) @ n_)) > 0.3 * MM:
+            continue
+        q = np.array([(p - o_) @ e1_, (p - o_) @ e2_]) - c_
+        a_ = math.atan2(q[1], q[0]) % math.tau
+        r_new = float(np.interp(a_, np.append(th_, math.tau), np.append(r_s_, r_s_[0])))
+        r_old = float(np.hypot(*q))
+        if what == "thumb" and r_new < r_old:              # the thumb's opening is also cut round, past the plane
+            continue
+        # no more than the waver: where the line bridges a deep hollow (the palm side's finger bases, up to 6.7 mm) the
+        # cloth keeps the capped lift; moved further, the edge crossed the cloth behind it (120 crossings)
+        r_new = min(r_new, r_old + SNAP_MAX * MM)
+        glove.verts[v] = glove.verts[v] + Vector(tuple((e1_ * q[0] + e2_ * q[1]) / max(r_old, 1e-12) * (r_new - r_old)))
+        snapped.setdefault(what, []).append((r_new - r_old) / MM)
+report["edge_on_the_line_mm"] = {k: dict(points=len(x), most_in=round(min(x), 2), most_out=round(max(x), 2)) for k, x in snapped.items()}
+
+
+def fnorm(f):
+    """A face's normal by Newell's sum: a cut face can start with three points nearly in a line."""
+    n_ = Vector()
+    for a, b in zip(f, f[1:] + f[:1]):
+        n_ += glove.verts[a].cross(glove.verts[b])
+    return n_.normalized()
+
+
+nrm, out = {}, {}
 for a, b in rim:
     fo = glove.faces[owner[(min(a, b), max(a, b))]]
+    n_ = fnorm(fo)
     c_own = sum((glove.verts[k] for k in fo), Vector()) / len(fo)
-    face = (a, b, inner[b], inner[a])
-    pa, pb, pc = (glove.verts[k] for k in face[:3])
-    away = (pa + pb) / 2 - c_own                                 # the open side: away from the face the edge belongs to
-    glove.faces.append(face if (pb - pa).cross(pc - pa).dot(away) >= 0 else face[::-1])
-    glove.tags.append(72)
-    n_rim += 1
-report["rim_edges"] = n_rim
+    e_ = (glove.verts[b] - glove.verts[a]).normalized()
+    u_ = e_.cross(n_)
+    if u_.dot((glove.verts[a] + glove.verts[b]) / 2 - c_own) < 0:
+        u_ = -u_
+    for v in (a, b):
+        nrm[v] = nrm.get(v, Vector()) + n_
+        out[v] = out.get(v, Vector()) + u_
+for v in nrm:
+    n_ = nrm[v].normalized()
+    u_ = out[v] - n_ * out[v].dot(n_)
+    nrm[v], out[v] = n_, u_.normalized()
+# the hem's section, from the outer face at the cut round the lip to the inner face under it: (along the outward edge,
+# along the normal), in units of the hem's thickness; then back under the cloth, following it, HEM_BACK mm
+PROFILE = [(0.30, -0.10), (0.50, -0.50), (0.30, -0.90), (0.0, -1.0)]
+BACK = (HEM_BACK,)
+_outer = [f for f, tg in zip(glove.faces, glove.tags) if tg != 72]
+CLOTH_T = BVHTree.FromPolygons([tuple(v) for v in glove.verts], [tuple(f) for f in _outer])
 
-ml.tidy(glove)
-# in the thumb's web two turned edges meet at a sharp angle and their faces cross: those few turned faces are left out
-_tr, _own = ml.tree_any(glove.verts, glove.faces)
-_k = ml.keyed(glove.verts, [tuple(f) for f in glove.faces])
-_bad = set()
-for p_, q_ in _tr.overlap(_tr):
-    a_, b_ = _own[p_], _own[q_]
-    if a_ < b_ and not (_k[a_] & _k[b_]):
-        _bad |= {f for f in (a_, b_) if glove.tags[f] == 72}
-glove.faces = [f for i, f in enumerate(glove.faces) if i not in _bad]
-glove.tags = [t_ for i, t_ in enumerate(glove.tags) if i not in _bad]
-report["turned_faces_left_out"] = len(_bad)
+
+def room(p, n):
+    """Space under the cloth at p along -n, less HEM_SKIN: the nearest skin, or the skin straight under it if further."""
+    hit = SKIN.find_nearest(p)
+    d = (p - hit[0]).dot(hit[1])
+    ray = SKIN.ray_cast(p, -n, 0.01)
+    if ray[0] is not None:
+        d = max(d, min((p - ray[0]).length, 2 * d + HEM_T * MM))
+    return d - HEM_SKIN * MM
+
+
+rings = {}
+thin_hem = 0
+hem_t = {}
+for v in nrm:
+    p = glove.verts[v]
+    t_ = min(HEM_T * MM, max(room(p, nrm[v]), 0.1 * MM))
+    under = []
+    for back in BACK:
+        q, n_q = CLOTH_T.find_nearest(p - out[v] * back * MM)[:2]
+        n_q = n_q if n_q.dot(nrm[v]) > 0 else -n_q
+        under.append((q, n_q))
+        t_ = min(t_, max(room(q, n_q), 0.1 * MM))
+    thin_hem += t_ < HEM_T * MM - 1e-6
+    which = "top" if abs(float((np.array(p) - TOP_C) @ axu)) < 2 * MM else ("thumb" if abs(float((np.array(p) - T_C) @ n_t)) < 2 * MM else "knuckles")
+    hem_t.setdefault(which, []).append(t_ / MM)
+    rows = []
+    for du, dn in PROFILE:
+        rows.append(len(glove.verts))
+        glove.verts.append(p + out[v] * du * t_ + nrm[v] * dn * t_)
+    for q, n_q in under:
+        rows.append(len(glove.verts))
+        glove.verts.append(q - n_q * t_)
+    rings[v] = rows
+report["hem_points_thinner_than_HEM_T"] = int(thin_hem)
+report["hem_mm"] = {k: dict(points=len(x), min=round(min(x), 2), median=round(float(np.median(x)), 2)) for k, x in hem_t.items()}
+n_rim = 0
+for a, b in rim:
+    ra, rb = [a] + rings[a], [b] + rings[b]
+    for k in range(len(ra) - 1):
+        glove.faces.append((rb[k], ra[k], ra[k + 1], rb[k + 1]))       # the owner face runs a -> b: the hem continues it
+        glove.tags.append(72)
+        n_rim += 1
+report["hem_faces"] = n_rim
 ml.tidy(glove)
 obj, tris = ml.make_object("HQ_Glove", glove, "HQ_GloveItem", "HQ_Glove", tag_attr="HQ_Region")
 

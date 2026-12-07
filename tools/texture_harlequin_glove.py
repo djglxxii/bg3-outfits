@@ -215,6 +215,9 @@ _len = float(np.linalg.norm(_w - _e))
 _env = np.exp(-(_s / 28.0) ** 2) + 0.8 * np.exp(-((_s - _len) / 20.0) ** 2)
 _wob = tl.fbm(mm / 18.0, 1.0, 2, seed=11)
 crease = (np.sin((_s + 7.0 * _wob) * (math.tau / 6.0)) * _env).astype(np.float32)
+PAINT = "" if OPT.get("paint") == "0" else OPT.get("paint", "front,back,upper,lower")   # the user picked B, 2026-12-06
+if PAINT:
+    crease[:] = 0                                                # the painted wrinkles replace these rings
 H += 0.12 * crease
 # the band's own thickness, in the normal map: 0.3 mm, flat on top, eased over 1.2 mm at its lower edge (the mesh is flat there)
 H += np.where(mat == "goldleath", 0.30 * tl.smoothstep(0.0, 1.2, BAND_EDGE), 0.0).astype(np.float32)
@@ -222,6 +225,66 @@ H += np.where(mat == "goldleath", 0.30 * tl.smoothstep(0.0, 1.2, BAND_EDGE), 0.0
 tone *= np.where(mat == "black", 1 - 0.35 * np.exp(-BAND_EDGE / 1.8), 1.0).astype(np.float32)
 tone *= (1 + 0.05 * crease).astype(np.float32)
 pattern_rep = badge_rep = pend_rep = None
+
+# ---------------------------------------------------------------------------------------------------- painted wrinkles
+# Painted by default since 1.0.0.18 (the user, 2026-12-06, of the A/B: "B looks better, use it for the glove");
+# --paint=0 for the old rings. The image model's paint-over of the glove (the user, 2026-12-06: the Kunoichi
+# "wrinkle" painting "for the stockings behind the knee and perhaps the glove too"; "yes, go ahead with both"). The
+# renders and their cameras are tools/render_harlequin_glove_paint.py's: each looks across the arm, so the read-back
+# uses each camera's own frame (centre, right, up) instead of the Kunoichi top's turn round the vertical axis. The rest
+# is the Kunoichi top's method (tools/texture_kunoichi.py "painted wrinkles", references/painted-textures.md §6):
+# log(painting / render) on the glove's own pixels (the mask render), the broad part dropped (box PAINT_BROAD px,
+# twice), smoothed (PAINT_SMOOTH px, twice), each texel taking the views it faces (cos^2), scaled to a p95 of
+# PAINT_DEPTH mm, the creases a little darker. The satin's roughness stays the glove's 0.52, which passed in game, so
+# the A/B shows the wrinkles alone. The gold band at the top is left as it is. Numbers are the Kunoichi top's [mine].
+PAINT_DIR = ROOT / "reference/game/harlequin/refpack"
+PAINT_BROAD, PAINT_SMOOTH = 30, int(OPT.get("paint-smooth", 4))
+PAINT_DEPTH = float(OPT.get("paint-depth", 0.5))
+paint_rep = None
+if PAINT:
+    cams = json.loads((PAINT_DIR / "paint" / "cameras.json").read_text(encoding="utf-8"))["views"]
+    ts_ = np.flatnonzero(mat == "black")
+    num, wsum = np.zeros(len(ts_)), np.zeros(len(ts_))
+    paint_rep = dict(views={})
+    near = lambda a_, r_: tl.box_blur(a_, r_)                    # noqa: E731
+    for view in PAINT.split(","):
+        cam_ = cams[view]
+        base = tl.load_png(PAINT_DIR / "paint" / f"paint_glove_{view}.png")[..., :3].astype(np.float64)
+        pnt = tl.load_png(PAINT_DIR / "out" / f"paint-glove-{view}.png")[..., :3].astype(np.float64)
+        msk = tl.load_png(PAINT_DIR / "paint" / f"paint_glove_{view}_mask.png")[..., 0].astype(np.float64)
+        assert base.shape == pnt.shape, (base.shape, pnt.shape)
+        lb, lp = tl.lin(base) @ LUM, tl.lin(pnt) @ LUM
+        is_k = (msk > 0.5).astype(np.float64)
+        L = np.log(np.clip(lp, 1e-4, None) / np.clip(lb, 1e-4, None)) * is_k
+        cov2 = near(near(is_k, PAINT_BROAD), PAINT_BROAD)
+        covs = near(near(is_k, PAINT_SMOOTH), PAINT_SMOOTH) if PAINT_SMOOTH else near(is_k, 1)
+        fine_ = (near(near(L, PAINT_SMOOTH), PAINT_SMOOTH) if PAINT_SMOOTH else near(L, 1)) / np.maximum(covs, 1e-5)
+        broad = near(near(L, PAINT_BROAD), PAINT_BROAD) / np.maximum(cov2, 1e-5)
+        wr = (fine_ - broad) * tl.smoothstep(0.5, 0.9, covs) * tl.smoothstep(0.15, 0.35, cov2)
+        hgt, wid = lb.shape
+        c_, r_, u_, d_ = (np.array(cam_[k]) for k in ("centre", "right", "up", "toward"))
+        pxm = cam_["px_per_mm"] * 1000
+        x = wid / 2 - 0.5 + ((P[ts_] - c_) @ r_) * pxm
+        y = hgt / 2 - 0.5 + ((P[ts_] - c_) @ u_) * pxm              # load_png's rows run from the bottom
+        inside = (x > 0) & (x < wid - 1) & (y > 0) & (y < hgt - 1)
+        w = np.clip(N[ts_].astype(np.float64) @ d_, 0, 1) ** 2 * inside
+        num += w * tl.bilinear(wr, x, y, wrap=False)
+        wsum += w
+        paint_rep["views"][view] = dict(pixels=int(is_k.sum()),
+                                        wrinkle_log_p5_50_95=[round(float(v), 3) for v in np.percentile(wr[is_k > 0], (5, 50, 95))])
+    band = np.zeros(n, np.float64)
+    band[ts_] = num / (wsum + 0.15)
+    # faded out over the 20 mm under the gold band: the source's upper arm is smooth there, and at the rolled top hem the
+    # cloth turns 180 degrees within a millimetre, so neighbouring texels read opposite views (429 height steps unfaded)
+    band *= tl.smoothstep(GOLD_W, GOLD_W + 20.0, top_mm)
+    painted = np.abs(band) > 0
+    scale = PAINT_DEPTH / max(float(np.percentile(np.abs(band[painted]), 95)), 1e-6)
+    H[ts_] += (scale * band[ts_]).astype(np.float32)
+    tone[ts_] *= np.clip(np.exp(0.5 * np.minimum(band[ts_], 0)), 0.80, 1.0).astype(np.float32)    # creases a little darker
+    paint_rep.update(depth_p95_mm=PAINT_DEPTH, mm_per_log=round(scale, 3), painted_texels=int(painted.sum()),
+                     unpainted_satin=int(len(ts_) - painted[ts_].sum()),
+                     height_p5_50_95_mm=[round(float(v), 3) for v in np.percentile(scale * band[painted], (5, 50, 95))])
+    log("painted wrinkles", json.dumps(paint_rep))
 
 # ---------------------------------------------------------------------------------------------------- shade, encode
 shade = AO_FLOOR + (1 - AO_FLOOR) * ao
@@ -234,7 +297,11 @@ clipped = {k: round(float((tone[mat == k] > 1).mean()), 4) for k in sorted(set(m
 tone, rough = np.clip(tone, 0.02, 1).astype(np.float32), np.clip(rough, 0.15, 0.97).astype(np.float32)
 nrm = tl.height_to_normal(SIZE, idx, H, P, (1.0 / tpm).astype(np.float32))
 tilt = tl.tilt_degrees(nrm)
-steps = len(tl.height_steps(SIZE, idx, H, P))
+step_i = tl.height_steps(SIZE, idx, H, P)
+steps = len(step_i)
+if steps:                                                        # where they are: mm along the forearm from the elbow
+    log("height steps along the arm (mm from the elbow, p5 50 95)", [round(float(v)) for v in np.percentile(_s[step_i], (5, 50, 95))],
+        "z", [round(float(v), 3) for v in np.percentile(P[step_i, 2], (5, 50, 95))], "y", [round(float(v), 3) for v in np.percentile(P[step_i, 1], (5, 50, 95))])
 log("normals %.0f s" % (time.time() - T0))
 
 seen = (ao > 0.3) & (alpha > 0.5)
@@ -273,7 +340,7 @@ def stats(sel):
 
 rep = dict(item=ITEM, size=SIZE, texels=n, fill=round(n / SIZE ** 2, 3), clear_block=list(clear), cast=CAST,
            swatches={k: dict(file=f"reference/game/harlequin/refpack/out/swatch-{k}.png", tile_mm=v) for k, v in TILE_MM.items()},
-           pattern=pattern_rep, badge=badge_rep, pendant=pend_rep, colours=colours, solved=solved, tone_over_1_share=clipped, height_steps=steps,
+           pattern=pattern_rep, badge=badge_rep, pendant=pend_rep, paint=paint_rep, colours=colours, solved=solved, tone_over_1_share=clipped, height_steps=steps,
            materials={k: stats(mat == k) for k in sorted(set(mat.tolist()))}, seconds=round(time.time() - T0))
 REPORT.write_text(json.dumps(rep, indent=1) + "\n", encoding="utf-8", newline="\n")
 log(json.dumps({k: rep[k] for k in ("colours", "tone_over_1_share", "height_steps", "seconds")}))

@@ -18,13 +18,13 @@
   "unseen_border_mm": 8
  },
  "close_up": {
-  "HUM_F_ARM_HarlequinBoots_Body": 63270
+  "HUM_F_ARM_HarlequinBoots_Body": 73714
  },
  "seen": {
-  "HUM_F_ARM_HarlequinBoots_Body": 59359
+  "HUM_F_ARM_HarlequinBoots_Body": 68123
  },
  "kept": {
-  "HUM_F_ARM_HarlequinBoots_Body": 61875
+  "HUM_F_ARM_HarlequinBoots_Body": 72323
  },
  "levels": [
   {
@@ -32,61 +32,61 @@
    "tolerance_mm": 0.75,
    "meshes": {
     "HUM_F_ARM_HarlequinBoots_Body": {
-     "triangles": 12128,
-     "vertices": 8004,
+     "triangles": 14719,
+     "vertices": 10262,
      "surface_mm": [
-      0.1,
-      0.63,
-      1.22
+      0.09,
+      0.62,
+      1.23
      ],
      "texture_mm": [
-      0.07,
-      0.42,
-      0.69
+      0.06,
+      0.44,
+      0.77
      ],
      "posed_mm": {
       "walk-a": [
-       0.63,
+       0.62,
        1.22
       ],
       "walk-b": [
        0.63,
-       1.21
-      ],
-      "sprint-a": [
-       0.63,
        1.22
       ],
+      "sprint-a": [
+       0.62,
+       1.23
+      ],
       "sprint-b": [
-       0.64,
+       0.63,
        1.22
       ]
      },
      "pixels_99": 0.42,
-     "bones": 10
+     "bones": 11
     }
    },
-   "triangles": 12128,
+   "triangles": 14719,
    "come_through": {
-    "rest": 2,
-    "walk-a": 2,
-    "walk-b": 2,
-    "sprint-a": 2,
+    "rest": 3,
+    "walk-a": 3,
+    "walk-b": 3,
+    "sprint-a": 3,
     "sprint-b": 3
    },
    "skin_crossings": {
     "rest": 0,
     "walk-a": 0,
     "walk-b": 0,
-    "sprint-a": 273,
-    "sprint-b": 270
+    "sprint-a": 287,
+    "sprint-b": 289
    },
    "skin_crossings_close_up_mesh": {
     "rest": 0,
     "walk-a": 0,
     "walk-b": 0,
-    "sprint-a": 355,
-    "sprint-b": 337
+    "sprint-a": 395,
+    "sprint-b": 385
    }
   },
   {
@@ -94,61 +94,61 @@
    "tolerance_mm": 1.75,
    "meshes": {
     "HUM_F_ARM_HarlequinBoots_Body": {
-     "triangles": 6170,
-     "vertices": 4636,
+     "triangles": 8064,
+     "vertices": 6399,
      "surface_mm": [
-      0.27,
-      1.45,
-      2.44
+      0.24,
+      1.42,
+      2.8
      ],
      "texture_mm": [
-      0.15,
-      0.96,
-      1.88
+      0.13,
+      1.02,
+      363.55
      ],
      "posed_mm": {
       "walk-a": [
-       1.45,
-       2.44
+       1.42,
+       2.79
       ],
       "walk-b": [
-       1.46,
-       2.44
+       1.42,
+       2.79
       ],
       "sprint-a": [
-       1.48,
+       1.45,
        3.49
       ],
       "sprint-b": [
-       1.49,
+       1.46,
        3.44
       ]
      },
-     "pixels_99": 0.49,
-     "bones": 10
+     "pixels_99": 0.48,
+     "bones": 11
     }
    },
-   "triangles": 6170,
+   "triangles": 8064,
    "come_through": {
-    "rest": 42,
-    "walk-a": 42,
-    "walk-b": 42,
-    "sprint-a": 47,
-    "sprint-b": 43
+    "rest": 18,
+    "walk-a": 18,
+    "walk-b": 18,
+    "sprint-a": 24,
+    "sprint-b": 19
    },
    "skin_crossings": {
-    "rest": 0,
-    "walk-a": 0,
-    "walk-b": 0,
-    "sprint-a": 174,
-    "sprint-b": 172
+    "rest": 1,
+    "walk-a": 1,
+    "walk-b": 1,
+    "sprint-a": 189,
+    "sprint-b": 196
    },
    "skin_crossings_close_up_mesh": {
     "rest": 0,
     "walk-a": 0,
     "walk-b": 0,
-    "sprint-a": 355,
-    "sprint-b": 337
+    "sprint-a": 395,
+    "sprint-b": 385
    }
   },
   {
@@ -156,61 +156,61 @@
    "tolerance_mm": 3,
    "meshes": {
     "HUM_F_ARM_HarlequinBoots_Body": {
-     "triangles": 4552,
-     "vertices": 3617,
+     "triangles": 5998,
+     "vertices": 5006,
      "surface_mm": [
-      0.45,
-      2.62,
-      3.45
+      0.39,
+      2.52,
+      4.43
      ],
      "texture_mm": [
-      0.26,
-      1.89,
-      645.2
+      0.23,
+      2.11,
+      579.12
      ],
      "posed_mm": {
       "walk-a": [
-       2.64,
-       3.48
+       2.52,
+       4.42
       ],
       "walk-b": [
-       2.71,
-       4.04
+       2.56,
+       4.42
       ],
       "sprint-a": [
-       2.66,
-       3.49
+       2.54,
+       4.42
       ],
       "sprint-b": [
-       2.73,
+       2.61,
        4.48
       ]
      },
-     "pixels_99": 0.42,
-     "bones": 10
+     "pixels_99": 0.41,
+     "bones": 11
     }
    },
-   "triangles": 4552,
+   "triangles": 5998,
    "come_through": {
-    "rest": 379,
-    "walk-a": 379,
-    "walk-b": 379,
-    "sprint-a": 389,
-    "sprint-b": 381
+    "rest": 185,
+    "walk-a": 175,
+    "walk-b": 186,
+    "sprint-a": 211,
+    "sprint-b": 169
    },
    "skin_crossings": {
-    "rest": 0,
-    "walk-a": 3,
-    "walk-b": 3,
-    "sprint-a": 162,
-    "sprint-b": 161
+    "rest": 16,
+    "walk-a": 19,
+    "walk-b": 19,
+    "sprint-a": 189,
+    "sprint-b": 192
    },
    "skin_crossings_close_up_mesh": {
     "rest": 0,
     "walk-a": 0,
     "walk-b": 0,
-    "sprint-a": 355,
-    "sprint-b": 337
+    "sprint-a": 395,
+    "sprint-b": 385
    }
   }
  ],
@@ -218,14 +218,14 @@
   "rest": 0,
   "walk-a": 0,
   "walk-b": 0,
-  "sprint-a": 376,
-  "sprint-b": 359
+  "sprint-a": 416,
+  "sprint-b": 407
  },
  "patch_spots": {
-  "rest": 14571,
-  "walk-a": 14570,
-  "walk-b": 14569,
-  "sprint-a": 14546,
-  "sprint-b": 14544
+  "rest": 16078,
+  "walk-a": 16077,
+  "walk-b": 16076,
+  "sprint-a": 16053,
+  "sprint-b": 16050
  }
 }

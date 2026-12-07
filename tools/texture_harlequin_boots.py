@@ -56,9 +56,10 @@ MATS = {
     "rubber":    dict(sw=None, dye="Cloth_Secondary", tone=0.40, rough=0.78, target=(0.010, 0.010, 0.013)),
 }
 PIECE_MAT = {"HQ_BootUpper": "patent", "HQ_BootSole": "patent", "HQ_BootStrap": "goldleath", "HQ_BootBuckle": "goldmetal",
-             "HQ_BootZip": "goldmetal", "HQ_Stocking": "purple"}
+             "HQ_BootZip": "goldmetal", "HQ_Stocking": "purple", "HQ_Garter": "goldleath"}
 # the outsole and the heel's top-lift are black rubber; the stocking's band is the Motley's gold leather
-REGION_MAT = {("HQ_BootSole", 95): "rubber", ("HQ_BootSole", 97): "rubber", ("HQ_Stocking", 107): "goldleath"}
+REGION_MAT = {("HQ_BootSole", 95): "rubber", ("HQ_BootSole", 97): "rubber", ("HQ_Stocking", 107): "goldleath",
+              ("HQ_Garter", 11): "goldmetal", ("HQ_Garter", 14): "purple"}     # the garter (since 1.0.0.20): strap, wire, the stocking over the button
 XLIM = 0.16
 
 
@@ -146,7 +147,48 @@ for p, name in enumerate(names):
 # her left stocking is black (workbench +x is her left), her right purple [source]
 ist = names.index("HQ_Stocking")
 mat[(piece == ist) & (region == 106) & (P[:, 0] > 0)] = "black"
+if "HQ_Garter" in names:                                         # the stocking over the clip's button, by side as the stocking
+    mat[(piece == names.index("HQ_Garter")) & (region == 14) & (P[:, 0] > 0)] = "black"
 log("stocking texels", {k: int(((piece == ist) & (mat == k)).sum()) for k in ("purple", "black", "goldleath")})
+
+# The zip set into its slit, painted (garment review fault 3; the user, 2026-12-06: "go ahead with your picks"): across the
+# tape, the outer ZIP_LIP mm each side is the boot's patent, the two leather edges meeting over the tape; then a dark
+# groove ZIP_GROOVE mm wide; the teeth in the middle. The pull at the top stays gold. Measured across from the tape's own
+# centre line, found per millimetre of height on each boot. Sizes [mine], after a 5 mm coil zip's 2.5 mm chain.
+# Since the reviewer's look at 1.0.0.19's first renders (a tape 0.35 mm proud still read as laid on) the chain is painted
+# into the upper itself along the centre line tools/create_harlequin_boots.py saves (no tape mesh; HQ_BootZip is the pull):
+# the teeth gold metal, a dark groove, the leather's edges rounding down into it, and a bottom stop at the low end.
+ZIP_TEETH, ZIP_GROOVE, ZIP_LIP, ZIP_STOP = 1.25, 0.55, 1.0, 2.5   # half the teeth; groove; lip; the stop's height (mm)
+from mathutils import kdtree as _kd                              # noqa: E402
+_zj = json.loads((ROOT / "reference/game/workbench/build-harlequin/boots-zip.json").read_text(encoding="utf-8"))
+_zc, _za = np.array(_zj["centre"]) * 1000.0, np.array(_zj["across"])
+iup = names.index("HQ_BootUpper")
+zip_across = np.full(n, 99.0, np.float32)                         # mm across the chain from its centre line
+zip_from_low = np.zeros(n, np.float32)                            # mm above the chain's low end
+for sgn in (1, -1):
+    c_ = _zc * [sgn, 1, 1]
+    a_ = _za * [sgn, 1, 1]
+    lo_, hi_ = c_.min(0) - 6, c_.max(0) + 6
+    cand = np.flatnonzero((piece == iup) & np.all((mm > lo_) & (mm < hi_), 1) & (N[:, 0] * -sgn > 0.3))
+    tr = _kd.KDTree(len(c_))
+    for i_, p_ in enumerate(c_):
+        tr.insert(p_, i_)
+    tr.balance()
+    for t_ in cand:
+        _, j_, _ = tr.find(mm[t_])
+        d_ = mm[t_] - c_[j_]
+        zip_across[t_] = abs(float(d_ @ a_[j_]))
+        zip_from_low[t_] = mm[t_, 2] - c_[0, 2]
+on_zip = (zip_across < ZIP_TEETH + ZIP_GROOVE + ZIP_LIP) & (zip_from_low > -0.5) & (zip_from_low < (_zc[-1, 2] - _zc[0, 2]) + 0.5)
+is_stop = on_zip & (zip_from_low < ZIP_STOP) & (zip_across < ZIP_TEETH + 0.4)
+mat[on_zip & (zip_across <= ZIP_TEETH)] = "goldmetal"
+mat[is_stop] = "goldmetal"
+zip_pull = np.zeros(n, bool)                                     # kept for the height-step log
+on_tape = on_zip
+log("zip texels", dict(teeth=int((on_zip & (zip_across <= ZIP_TEETH)).sum()),
+                       groove=int((on_zip & (zip_across > ZIP_TEETH) & (zip_across <= ZIP_TEETH + ZIP_GROOVE)).sum()),
+                       lips=int((on_zip & (zip_across > ZIP_TEETH + ZIP_GROOVE)).sum()), stop=int(is_stop.sum()),
+                       pull=int((piece == names.index("HQ_BootZip")).sum())))
 
 ao_file = CACHE / "ao.npy"
 if "rebake" in OPT or not ao_file.exists() or ao_file.stat().st_mtime < Path(bpy.data.filepath).stat().st_mtime:
@@ -201,10 +243,83 @@ for key in sorted(set(mat.tolist())):
         target[M["dye"]] = (np.asarray(tgt, np.float64), key)
 log("materials", {k: int((mat == k).sum()) for k in sorted(set(mat.tolist()))}, "%.0f s" % (time.time() - T0))
 
-# the zip's teeth: ridges across the tape every 2 mm, 0.12 mm high [mine]
-zp = np.flatnonzero((piece == names.index("HQ_BootZip")))
-H[zp] += 0.12 * (np.sin(mm[zp, 2] * (math.tau / 2.0)) > 0)
+# the zip's teeth: ridges across the chain every 2 mm, 0.08 mm high, between two grooves 0.15 mm deep and dark, the leather's
+# edges rounding down into them; every change eased over ZIP_EASE mm so the height never steps (2718 steps with hard
+# edges; 304 at 0.12 and 0.25 mm; 1 now) [mine]
+ZIP_EASE = 0.45
+zo = np.flatnonzero(on_tape)
+a_ = zip_across[zo]
+teeth_w = 1 - tl.smoothstep(ZIP_TEETH - ZIP_EASE / 2, ZIP_TEETH + ZIP_EASE / 2, a_)
+lip_w = tl.smoothstep(ZIP_TEETH + ZIP_GROOVE - ZIP_EASE / 2, ZIP_TEETH + ZIP_GROOVE + ZIP_EASE, a_)
+groove_w = (1 - teeth_w) * (1 - lip_w)
+edge = 1 - tl.smoothstep(ZIP_TEETH + ZIP_GROOVE, ZIP_TEETH + ZIP_GROOVE + ZIP_LIP, a_)   # the leather rounding down
+f_ = zip_from_low[zo]
+end_w = tl.smoothstep(-0.5, ZIP_EASE, f_)                        # the slit ends at the stop
+stop_w = (1 - tl.smoothstep(ZIP_STOP - ZIP_EASE / 2, ZIP_STOP + ZIP_EASE / 2, f_)) * teeth_w
+ridge = 0.5 + 0.5 * np.sin(mm[zo, 2] * (math.tau / 2.0))
+H[zo] += (end_w * (0.08 * ridge * teeth_w * (1 - stop_w) + 0.10 * stop_w - 0.15 * groove_w - 0.06 * lip_w * edge)).astype(np.float32)
+tone[zo] *= (1 - 0.75 * groove_w * end_w).astype(np.float32)
+rough[zo] += (0.7 - rough[zo]) * groove_w * end_w
 pattern_rep = badge_rep = pend_rep = None
+
+# ---------------------------------------------------------------------------------------------------- knit creases
+# The stockings' creases behind the knee (the user, 2026-12-06: "use the Kunoichi Outfit 'wrinkle' painting effect for
+# the stockings behind the knee"; "yes, go ahead with both"). The Kunoichi leggings' knee creases, ported as they passed
+# in game (tools/texture_kunoichi.py "knit creases"; the user picked their 1x depth over 1.8x): placed by the body's bend
+# field (foldlib.body_field), traced on the stocking's knit (HQ_Region 106) behind the knee only. The ankle is inside the
+# boot, so it gets none. Painted creases do not move with the leg, so they stay shallow. Numbers are Kunoichi's [mine].
+CREASE_WEIGHTS = dict(ankle_up_20=2.0, toe_off=1.0, ankle_down_30=0.5)
+CREASES = {"knee": dict(z=(0.48, 0.64), back=True, spacing=8.0, seed=0.10, stop=0.04, full=0.15, depth=0.9)}
+CREASE_BIAS, CREASE_TONE = 0.4, (0.02, 0.08)
+CREASE_SCALE = float(OPT.get("crease-scale", 1.0))
+crease_rep = {}
+if OPT.get("creases", "1") == "1":
+    import foldlib as fl
+    from mathutils import Vector
+    so_ = bpy.data.objects["HQ_Stocking"]
+    cfg_key = json.dumps(dict(c=CREASES, w=CREASE_WEIGHTS))
+    cache = CACHE / "creases.json"
+    blend_t = Path(bpy.data.filepath).stat().st_mtime
+    old = json.loads(cache.read_text()) if cache.is_file() else None
+    if old and old["key"] == cfg_key and old["blend_mtime"] == blend_t and "recrease" not in OPT:
+        traced = {k: [[(Vector(p[:3]), p[3]) for p in c] for c in cs] for k, cs in old["curves"].items()}
+    else:
+        field = fl.body_field(bpy.data.objects["HUM_F_NKD_Body_A_Mesh"], bpy.data.objects["Armature"],
+                              {**fl.POSE_WEIGHTS, **{k.replace("_", "-"): w for k, w in CREASE_WEIGHTS.items()}})
+        me_ = so_.data
+        reg_ = np.zeros(len(me_.polygons), np.int64)
+        me_.attributes["HQ_Region"].data.foreach_get("value", reg_)
+        W_, R_ = so_.matrix_world, so_.matrix_world.to_3x3()
+        cen = np.array([tuple(W_ @ f.center) for f in me_.polygons])
+        nrm_ = np.array([tuple((R_ @ f.normal).normalized()) for f in me_.polygons])
+        traced = {}
+        for k, c in CREASES.items():
+            faces_ = (reg_ == 106) & (cen[:, 2] > c["z"][0]) & (cen[:, 2] < c["z"][1]) & ((nrm_[:, 1] < 0.25) if c["back"] else True)
+            traced[k] = fl.piece_curves(so_, field, c["spacing"] / 1000, c["seed"], c["stop"], faces=faces_,
+                                        allowed=lambda q, c=c: c["z"][0] < q.z < c["z"][1])
+        cache.write_text(json.dumps(dict(key=cfg_key, blend_mtime=blend_t, curves={
+            k: [[list(map(float, p)) + [float(cv)] for p, cv in cs] for cs in v] for k, v in traced.items()})))
+    st_ = np.flatnonzero((piece == ist) & (region == 106))
+    for k, c in CREASES.items():
+        f_ = fl.texel_folds(P, st_[(P[st_, 2] > c["z"][0] - .02) & (P[st_, 2] < c["z"][1] + .02)], traced[k], c["spacing"] / 1000)
+        sel = f_["i"]
+        if not len(sel):
+            crease_rep[k] = dict(curves=len(traced[k]), texels=0)
+            continue
+        along = np.clip(1 + 0.3 * tl.fbm(mm[sel], 30.0, 2, 361 + len(k)), 0.5, 1.4)
+        a = (c["depth"] * CREASE_SCALE * tl.smoothstep(c["stop"], c["full"], f_["c"]) * f_["t"] * along).astype(np.float32)
+        sig = max(c["spacing"] / 4, 3.0)
+        abar = tl.smooth3d(mm[sel], a, cell=sig / 2, sigma=sig)
+        h = fl.fold_heights(f_["d"], f_["d2"], a, abar, c["spacing"], CREASE_BIAS, soft=True).astype(np.float32)
+        H[sel] += h
+        rel = h / (c["depth"] * CREASE_SCALE)
+        tone[sel] *= (1 + CREASE_TONE[0] * np.clip(rel, 0, None) / (1 - CREASE_BIAS)
+                      - CREASE_TONE[1] * np.clip(-rel, 0, None) / CREASE_BIAS).astype(np.float32)
+        lens = [round(sum((b[0] - a_[0]).length for a_, b in zip(cv, cv[1:])) * 1000) for cv in traced[k]]
+        crease_rep[k] = dict(curves=len(traced[k]), length_mm=lens, texels=int(len(sel)),
+                             height_mm_p5_p95=[round(float(np.percentile(h, q)), 2) for q in (5, 95)],
+                             texels_per_spacing=round(float(np.median(tpm[sel])) * c["spacing"] / 1000, 1))
+    log("creases", json.dumps(crease_rep))
 
 # ---------------------------------------------------------------------------------------------------- shade, encode
 shade = AO_FLOOR + (1 - AO_FLOOR) * ao
@@ -217,7 +332,13 @@ clipped = {k: round(float((tone[mat == k] > 1).mean()), 4) for k in sorted(set(m
 tone, rough = np.clip(tone, 0.02, 1).astype(np.float32), np.clip(rough, 0.15, 0.97).astype(np.float32)
 nrm = tl.height_to_normal(SIZE, idx, H, P, (1.0 / tpm).astype(np.float32))
 tilt = tl.tilt_degrees(nrm)
-steps = len(tl.height_steps(SIZE, idx, H, P))
+step_i = tl.height_steps(SIZE, idx, H, P)
+steps = len(step_i)
+if steps:
+    log("height steps by piece", {names[k]: int((piece[step_i] == k).sum()) for k in np.unique(piece[step_i])},
+        "zip: teeth/groove/lips/pull", [int(x.sum()) for x in (on_tape[step_i] & (zip_across[step_i] <= ZIP_TEETH),
+                                                                on_tape[step_i] & (zip_across[step_i] > ZIP_TEETH) & (zip_across[step_i] <= ZIP_TEETH + ZIP_GROOVE),
+                                                                on_tape[step_i] & (zip_across[step_i] > ZIP_TEETH + ZIP_GROOVE), zip_pull[step_i])])
 log("normals %.0f s" % (time.time() - T0))
 
 seen = (ao > 0.3) & (alpha > 0.5)
@@ -256,7 +377,7 @@ def stats(sel):
 
 rep = dict(item=ITEM, size=SIZE, texels=n, fill=round(n / SIZE ** 2, 3), clear_block=list(clear), cast=CAST,
            swatches={k: dict(file=f"reference/game/harlequin/refpack/out/swatch-{k}.png", tile_mm=v) for k, v in TILE_MM.items()},
-           pattern=pattern_rep, badge=badge_rep, pendant=pend_rep, colours=colours, solved=solved, tone_over_1_share=clipped, height_steps=steps,
+           pattern=pattern_rep, badge=badge_rep, pendant=pend_rep, creases=crease_rep, colours=colours, solved=solved, tone_over_1_share=clipped, height_steps=steps,
            materials={k: stats(mat == k) for k in sorted(set(mat.tolist()))}, seconds=round(time.time() - T0))
 REPORT.write_text(json.dumps(rep, indent=1) + "\n", encoding="utf-8", newline="\n")
 log(json.dumps({k: rep[k] for k in ("colours", "tone_over_1_share", "height_steps", "seconds")}))

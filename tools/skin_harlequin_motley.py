@@ -43,6 +43,7 @@ HEAD = ROOT / "reference/game/workbench/build-aerobics-sweatbands/heads/HUM_F_NK
 ARM_BONES = ("Shoulder", "Elbow", "Wrist", "Finger")
 LIMB = ("Shoulder", "Elbow", "Wrist", "Finger", "Thumb", "Cup")
 STRAP_SIGMA = 0.005
+CLIP_BELOW = 0.88                 # the garter's hardware below this height is on the welt (the clips at z .84-.87, the connectors at .895)
 PENDANT_CHEST = float(OPT.get("pendant-chest", 0.0))
 FACE_MAX = 0.05
 BAND_SIGMA = 0.006
@@ -179,10 +180,60 @@ for c in sorted(set(vcomp.values())):
     pieces.append((centre, radius, wc))
     for i in ids:
         hwW[i] = dict(wc)
+# The garter (the drop straps, their connector rings, clips and buttons) is the shoes item's since 1.0.0.20 (the user,
+# 2026-12-07) but is made by the straps script and weighted here, as the straps it hangs from: its straps on the skin,
+# its hardware rigid on them, and the loop round the Motley's thigh ring stiffened to the ring's weights as before.
+go = bpy.data.objects.get("HQ_Garter")
+if go is not None:
+    GV = sl.world_verts(go)
+    gtag = go.data.attributes["HQ_Region"].data
+    gfaces = [tuple(p.vertices) for p in go.data.polygons]
+    gcomp = ml.mesh_components(gfaces, len(GV))
+    gmetal = set()
+    for k_, f in enumerate(gfaces):
+        if gtag[k_].value != 10:
+            gmetal.update(f)
+    gw = sl.spatial_smooth(GV, [sl.finish(SKIN.weights_at(p)) for p in GV], STRAP_SIGMA)
+    g_src = sl.SkinSource(go, keep=lambda t_, c_: gtag[t_.polygon_index].value == 10, weights=gw, verts=GV)
+    gpieces = []
+    gvc = {}
+    for f, c in zip(gfaces, gcomp):
+        for i in f:
+            gvc[i] = int(c)
+    _low = [i for i in gmetal if GV[i].z < CLIP_BELOW]              # each leg's clip and button: one rigid thing, one set of weights
+    _welt = {s_: sum((GV[i] for i in _low if (GV[i].x > 0) == s_), Vector()) / max(1, sum(1 for i in _low if (GV[i].x > 0) == s_))
+             for s_ in (True, False)}
+    for c in sorted({gvc[i] for i in gmetal}):
+        ids = [i for i in gmetal if gvc[i] == c]
+        centre = sum((GV[i] for i in ids), Vector()) / len(ids)
+        radius = max((GV[i] - centre).length for i in ids)
+        if centre.z < CLIP_BELOW:
+            centre = _welt[centre.x > 0]
+            radius = max((GV[i] - centre).length for i in ids)
+        # the clip and its button grip the stocking's welt, so they move as the welt does: the skin's own weights there,
+        # as the stocking takes them above z .40 (tools/skin_harlequin_boots.py); on the strap's (smoothed over
+        # STRAP_SIGMA) they met the welt in the human idle (4-6 pairs, z .84) [mine]
+        wc = sl.finish(SKIN.weights_at(centre) if centre.z < CLIP_BELOW else g_src.weights_at(centre))
+        gpieces.append((centre, radius, wc))
+        for i in ids:
+            gw[i] = dict(wc)
+    _gs = [i for i in range(len(GV)) if i not in gmetal]
+    _gsv = [GV[i] for i in _gs]
+    _gsw = [gw[i] for i in _gs]
+    for centre, radius, wc in pieces + gpieces:                  # the Motley's thigh rings too: the drop strap loops round them
+        far = 25 * MM if centre.z < CLIP_BELOW else 10 * MM     # the clip's loop eased over more strap: at 10 mm it crossed the clip (idle, 3 pairs)
+        _gsw = sl.stiff_patch(_gsv, _gsw, centre, wc, radius + (8 * MM if centre.z < CLIP_BELOW else 0), radius + far)
+    for i, w_ in zip(_gs, _gsw):
+        gw[i] = w_
+    for centre, radius, wc in gpieces:                           # the Motley's straps near the garter's hardware, as before
+        sw = sl.stiff_patch(SV, sw, centre, wc, radius, radius + 10 * MM)
 for centre, radius, wc in pieces:
     sw = sl.stiff_patch(SV, sw, centre, wc, radius, radius + 10 * MM)
 bind("HQ_Straps", sw)
 bind("HQ_Hardware", hwW)
+if go is not None:
+    bind("HQ_Garter", gw)
+    print(f"OUT HQ_Garter: {len(GV)} vertices, {len(gpieces)} rigid pieces")
 print(f"OUT HQ_Hardware: {len(pieces)} rigid pieces, radii {sorted(round(r / MM) for _, r, _ in pieces)} mm")
 
 # ---- the choker on the neck
@@ -231,8 +282,15 @@ for i, c in vc.items():
     if vt[i] != 12:
         groups.setdefault(c, []).append(i)
 front = sorted((g for g in groups.values() if sum(CV[i].y for i in g) > 0), key=lambda g: -sum(CV[i].z for i in g) / len(g))
-assert len(front) == 3, f"{len(front)} front pieces on the choker (ring, link, pendant expected)"
-ring_g, link_g, gem_g = front
+# since the garment review (2026-12-06) the ring hangs from a bail under the band, and the diamond from its own bail on
+# the link: five pieces, the bail and the ring on top, then the link (the tallest of the rest), the diamond's bail, and
+# the diamond (the lowest)
+assert len(front) == 5, f"{len(front)} front pieces on the choker (bail, ring, link, diamond's bail, diamond expected)"
+bail_g, ring_g = front[0], front[1]
+_low = front[2:]
+gem_g = min(_low, key=lambda g: min(CV[i].z for i in g))
+link_g = max((g for g in _low if g is not gem_g), key=lambda g: max(CV[i].z for i in g) - min(CV[i].z for i in g))
+gbail_g = next(g for g in _low if g is not gem_g and g is not link_g)
 gem_low = min((CV[i] for i in gem_g), key=lambda p: p.z)
 chest_w = sl.finish(SKIN.weights_at(gem_low))
 front_w = None                                              # the band's weights where the ring hangs: its front middle
@@ -257,12 +315,12 @@ cw = [dict(band_w) for _ in CV]
 for k, i in enumerate(band_ids):
     cw[i] = band_sm[k]
 for g in groups.values():
-    if g is not link_g and g is not gem_g:
+    if g is not link_g and g is not gem_g and g is not gbail_g:
         c = sum((CV[i] for i in g), Vector()) / len(g)
         wg = band_sm[bkd.find(c)[1]]
         for i in g:
             cw[i] = dict(wg)
-for i in gem_g:
+for i in gem_g + gbail_g:                                  # the diamond and its bail move as one
     cw[i] = dict(pend_w)
 z_hi, z_lo = max(CV[i].z for i in link_g), min(CV[i].z for i in link_g)
 for i in link_g:

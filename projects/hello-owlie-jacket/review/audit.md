@@ -2,15 +2,19 @@
 
 The questions and rules: docs/garment-review.md. Replace every TODO, then `python outfit.py audit hello-owlie-jacket --stamp`.
 
-Live build 1.0.0.25 (mod.io, 2026-11-30; this item 1.0.0.23), reviewed after the fact on 2026-12-06 at the user's
-request: the outfit passed in game on half-elves, elves, drow, humans and tieflings before the garment review existed.
-Nothing was changed for this review. Not stamped: the faults below marked OPEN wait for the user's word.
+Build 1.0.0.26 (this item 1.0.0.24), 2026-12-06. The live build 1.0.0.25 (item 1.0.0.23) passed in game on
+half-elves, elves, drow, humans and tieflings before the garment review existed. Its after-the-fact review found the
+faults below. The jacket's mesh is unchanged in 1.0.0.26: the user chose to try a Marvelous Designer jacket as a
+separate test item instead ("I'm wondering if a MD rework of that item might work trying", 2026-12-06), keeping this
+one until the new one passes in game. The top's pieces in this item changed (the crop top lined and bound, the garter
+hardware rebuilt, the shorts' button): those are reviewed in the top's audit. The faults below stay OPEN for the MD
+jacket to answer.
 
 This item is the top item's pieces (reviewed in `projects/hello-owlie-top/review/audit.md`, whose faults all apply
 here too) plus the jacket: HO_Jacket and HO_JacketMascot. This file covers the jacket.
 
 Evidence: `construction-check.json` (`--pieces HO_Jacket,HO_JacketMascot,HO_CropTop --hanging HO_Jacket`),
-`renders-1025/` (46 views, `tools/render_hello_owlie_garment_review.py item=jacket`; the arms inside the sleeves
+`renders-1026/` (46 views of 1.0.0.26, `tools/render_hello_owlie_garment_review.py item=jacket`; the arms inside the sleeves
 removed, as the item masks upperarm and lowerarm), `audit-poses-HUM_F.json` and `audit-poses-ELF_F.json`
 (`tools/check_hello_owlie_poses.py item=jacket`: the human's and the elf's idle, walk, run and sprint), and
 measurements on the workbench (2026-12-06). The jacket draws one-sided in game (`CHAR_BASE_AlphaTest`, the top's
@@ -36,7 +40,10 @@ pieces two-sided through `two_sided_suffix`), so the renders' culled back faces 
   down (idle 21.0/37.4 mm, walk 23.7/30.7, run 24.8/23.9, sprint 25.0/24.0; already 25.5 mm at two vertices at rest)
   and the crop top's side passes through the sleeve near the armpit (idle 153/258 pairs, up to 6 mm). The armpit was
   the user's subject from 1.0.0.12 to 1.0.0.18 and passed in game ("it looks good", 1.0.0.18; all five races,
-  1.0.0.21); not a fault unless seen again. The back patch crosses the jacket in every loop (up to 136 pairs, 1.8 mm:
+  1.0.0.21); not a fault unless seen again. In 1.0.0.26 the crop top there is two layers and a binding, so more of it
+  crosses the sleeve (idle 373/609 pairs, up to 4.9/5.9 mm, against 153/258 and 6 mm in 1.0.0.25): no deeper, but to
+  look at in game. At rest the crop top's binding grazes the jacket's lining at the back of each shoulder by 0.12 mm
+  (23 pairs, under the jacket; declared in `tools/export_hello_owlie.py` JOINTS). The back patch crosses the jacket in every loop (up to 136 pairs, 1.8 mm:
   fault 5).
 
 ## Fit
@@ -87,6 +94,11 @@ no slider or pull, so it cannot be closed. She puts it on as any jacket, arms in
 
 ## Independent review
 
+1.0.0.26: the jacket's own mesh is unchanged, so its review stands (below). The top's pieces in this item were
+reviewed again in `projects/hello-owlie-top/review/audit.md`; the renders here (`renders-1026/`, 46 views) were made
+again from 1.0.0.26.
+
+
 2026-12-06, the garment-reviewer agent, the 46 renders of 1.0.0.25 (`renders-1025/`) and the source picture. Its faults,
 and what was done (nothing is changed yet; each waits for the user):
 1. The back and sleeves have no inside: a hole in the alone views. Confirmed: fault 2.
@@ -101,3 +113,7 @@ not confirmed); the notch high on the shoulder and long narrow lapels; smooth tu
 ribbed cuffs; no ribbed hem band; close-fitting where the source is a padded bomber with full sleeves (the user's
 choice to drop the padding, 2026-11-30); one large back patch where the source has many small mascots (the user's
 choice, 2026-11-29).
+
+<!-- audited-meshes
+HUM_F.glb d5999ea7a40f777248330b539fc945ee3a1cacf21b2f6121a7a3e3629e1a8c57
+-->

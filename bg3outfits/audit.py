@@ -31,6 +31,7 @@ The questions and rules: docs/garment-review.md. Replace every TODO, then `pytho
 - Where each hanging piece leaves the body and what it bridges (hull depth, mm): TODO
 - What each skin-tight piece shows of the form under it: TODO
 - Ease, length and where the edges fall: TODO
+- Each joint a piece crosses (knee, ankle, elbow, wrist, hand, hip), and whether it creases there and how: TODO
 
 ## Construction
 

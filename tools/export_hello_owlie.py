@@ -36,6 +36,12 @@ ITEMS["jacket"] = ("hello-owlie-jacket", ("HO_Top", "HO_Jacket"),
                     ("Jacket", [n_ for n_ in ("HO_Jacket", "HO_JacketFur", "HO_JacketMascot", "HO_Zip") if n_ in bpy.data.objects])])
 if ONLY not in (None, *ITEMS):
     raise SystemExit(f"--item {ONLY}: items: {', '.join(ITEMS)}")
+# Crossing pairs at rest, counted by the model scripts, there by design since the garment review (2026-12-06): the
+# eye pins' stems set into the hearts (225) and the waistband button's shank through the denim (95); the cord's tails
+# coming out of the knot (136). In the jacket item, the crop top's thicker binding grazes the jacket's lining at the
+# back of each shoulder by 0.12 mm, under the jacket (23): left as it is while an MD jacket is tried (the jacket's
+# review/audit.md).
+JOINTS = {"boots": ({"Body": 136}, {}), "top": ({"Body": 320}, {}), "jacket": ({"Body": 320}, {("Body", "Jacket"): 23})}
 for key, (slug, collections, meshes) in ITEMS.items():
     if ONLY in (None, key):
-        xl.export_item(ROOT / "projects" / slug, collections, meshes, body="HUM_F", material="HO_Export")
+        xl.export_item(ROOT / "projects" / slug, collections, meshes, body="HUM_F", material="HO_Export", joints=JOINTS[key])

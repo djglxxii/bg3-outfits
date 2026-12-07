@@ -10,8 +10,8 @@ hem 127.6, its band 2.7 deep; front scoop lowest 144.5 at the centre, meeting th
 155.5; back scoop lowest 138.8, 9.7 out at 155; strap's outer edge 12.2 out at 154; the armhole's foot 13.6 out at
 138. The mascot patch: 7.6 wide, 8.8 tall, centred on the chest at 138.4.
 
-Objects (collection HO_Top, material HO_Top, tags in HO_Region): HO_CropTop 40 (its cut edge 41), HO_Mascot (face 50,
-rim 51). The patch's place and size are in the report for the texture stage.
+Objects (collection HO_Top, material HO_Top, tags in HO_Region): HO_CropTop 40 (the body's outside), 42 (the binding
+round the neck and armholes), 43 (the hem band), 45 (the inside of all of it), 46 and 47 (the binding's and the hem band's folded edges); HO_Mascot (face 50, rim 51). The patch's place and size are in the report for the texture stage.
 
   blender.cmd --background reference/game/workbench/hello-owlie.blend --python-exit-code 1
       --python tools/create_hello_owlie_crop_top.py -- [--save]
@@ -168,6 +168,9 @@ BACK_NECK, BACK_Y, BACK_LEAN = 154.5, -95.0, 0.0467          # the back neck: on
 # 13.2 cm out at 153.5 in front and about 11.6 at 148 on the back; 15 cm from front to back in the left view]
 ARM_X, ARM_Z, ARM_DZ, ARM_DY, ARM_Y0 = 13.6, 138.0, -0.0875, 0.0154, 50.0   # cm out at the foot; per cm up; per mm forward
 Y_RIDGE = -0.02                                                # the shoulder's ridge
+# the strap's inner edge, the same front and back [pack: 9.4 in front, 9.7 behind; the 3 mm between them was a step
+# where front met back over the shoulder, garment review 2026-12-06, fault 8]
+SCOOP_X = 9.55
 
 
 def keep(p):
@@ -175,9 +178,9 @@ def keep(p):
     hem = (h - HEM) * CM
     arm = (ARM_X + ARM_DZ * (h - ARM_Z) + ARM_DY * (y - ARM_Y0) - x) * CM
     if p.y > Y_RIDGE:                                          # the front scoop: half an ellipse, 144.5 to 155.5, 9.4 out
-        edge = 155.5 - 11.0 * math.sqrt(max(0.0, 1 - (x / 9.4) ** 2)) if x < 9.4 else 400.0
+        edge = 155.5 - 11.0 * math.sqrt(max(0.0, 1 - (x / SCOOP_X) ** 2)) if x < SCOOP_X else 400.0
     else:                                                      # the back scoop: 138.8 to 155.0, 9.7 out
-        edge = 155.0 - 16.2 * math.sqrt(max(0.0, 1 - (x / 9.7) ** 2)) if x < 9.7 else 400.0
+        edge = 155.0 - 16.2 * math.sqrt(max(0.0, 1 - (x / SCOOP_X) ** 2)) if x < SCOOP_X else 400.0
     neck = (edge - h) * CM
     return min(hem, arm, neck)
 
@@ -246,85 +249,226 @@ for i in range(NP - 1):
                 top.faces.append(tuple(part_))
                 top.tags.append(40)
 
-# ---- the frayed edges: thread pieces along every cut ---------------------------------------------------------
-THREAD = 9.0                                                   # mm [pack: frayed 0.5-1.5 cm]
+# ---- the bands and the cloth's thickness ------------------------------------------------------------------------
+# The garment review (2026-12-06, projects/hello-owlie-top/review/audit.md, fault 1): the top was one 0.5 mm sheet
+# with raw cut edges. A knit tank is two things the source shows: a binding folded over the neck and armhole edges,
+# and a wide ribbed band sewn to the hem. Each band is cut out of the sheet along a line a set distance from its edge
+# (the binding 8 mm from the neck and armhole cut, measured in space; the hem band level, 2.7 cm deep [pack]), so the
+# band's seam is one clean line. The cloth then takes real thickness (meshlib.thick_sheet): the sheet as built stays
+# the outside of the body cloth, its inside 1.2 mm in; a binding is cloth folded on itself over the edge, 2.6 mm, and
+# the hem band a doubled rib, 2.4 mm, so each stands proud of the body by a step that rises over 1.5 mm at its seam.
+# Every open edge is then a band's folded edge, closed by thick_sheet's rounded lip.
+from mathutils.kdtree import KDTree  # noqa: E402
+
+BIND_W, BAND_D, RAMP = 8.0, 27.0, 3.0                          # mm [binding mine; band pack: 2.7 cm]
+# RAMP: the step from the body cloth up onto a band, over 3 mm and cut at three lines. Over 1.5 mm and two lines it
+# rose 1.4 mm at 43 degrees and shaded as a sawtooth along the neck (the garment reviewer, 2026-12-06).
+T_BODY, T_BIND, T_BAND = 1.2, 2.6, 2.4                         # mm [mine: "this material is rather thick", the user]
 count = {}
 for f in top.faces:
-    for a, b in zip(f, f[1:] + f[:1]):
-        count[(min(a, b), max(a, b))] = count.get((min(a, b), max(a, b)), 0) + 1
-threads = ml.Part()
-edge_len = 0.0
-out_dir, bedges = {}, []
-for f in top.faces:
-    cen = sum((top.verts[v] for v in f), Vector()) / len(f)
-    for a, b in zip(f, f[1:] + f[:1]):
-        if count[(min(a, b), max(a, b))] != 1:
-            continue
-        pa, pb = top.verts[a], top.verts[b]
-        edge_len += (pa - pb).length
-        along = (pb - pa).normalized()
-        out = ((pa + pb) / 2 - cen)
-        out = (out - along * out.dot(along)).normalized()       # away from the cloth, in its plane
-        for v in (a, b):
-            out_dir[v] = out_dir.get(v, Vector()) + out
-        bedges.append((a, b))
-# one thread direction per edge point, evened along the edge so neighbouring cards never cross, shorter where the
-# edge turns sharply (the point of the V, the strap's corners)
-nbrs = {}
-for a_, b_ in bedges:
-    nbrs.setdefault(a_, []).append(b_)
-    nbrs.setdefault(b_, []).append(a_)
-disp = {}
-for v, o in out_dir.items():
-    p_ = top.verts[v]
-    nrm = (p_ - C).normalized()
-    sharp = o.length / 2.0                                       # 1 on a straight edge, less at a corner
-    droop = (o.normalized() + Vector((0, 0, -0.35)) + nrm * 0.05).normalized()
-    disp[v] = droop * (THREAD * MM * max(0.35, sharp))
-for _ in range(6):
-    disp = {v: (d * 2 + sum((disp[n] for n in nbrs[v]), Vector())) / (2 + len(nbrs[v])) for v, d in disp.items()}
-tip = {}
-for v, d in disp.items():
-    p_ = top.verts[v]
-    nrm = (p_ - C).normalized()
-    q = p_ + d + nrm * (1.2 * MM)
-    hit = SKIN.find_nearest(q)
-    if hit[0] is not None and (q - hit[0]).dot(hit[1]) < 1.5 * MM:
-        q = q + hit[1] * (1.5 * MM - (q - hit[0]).dot(hit[1]))
-    tip[v] = (len(threads.verts), len(threads.verts) + 1)
-    threads.verts += [p_ + nrm * (0.8 * MM), q]
-for a_, b_ in bedges:
-    face = (tip[a_][0], tip[b_][0], tip[b_][1], tip[a_][1])
-    pa, pb, qb = (threads.verts[k] for k in face[:3])
-    if (pb - pa).cross(qb - pa).dot(pa - C) < 0:
-        face = face[::-1]
-    threads.faces.append(face)
-    threads.tags.append(44)
+    for a_, b_ in zip(f, f[1:] + f[:1]):
+        count[(min(a_, b_), max(a_, b_))] = count.get((min(a_, b_), max(a_, b_)), 0) + 1
+samples, hem_len, edge_len = [], 0.0, 0.0
+for (a_, b_), c_ in count.items():
+    if c_ != 1:
+        continue
+    pa, pb = top.verts[a_], top.verts[b_]
+    edge_len += (pa - pb).length
+    if abs(((pa + pb).z / 2 + H0) / CM - HEM) < 0.1:          # the hem's own edge (within 1 mm of the level cut)
+        hem_len += (pa - pb).length
+        continue
+    n_ = max(1, int((pa - pb).length / (0.5 * MM)))
+    samples += [pa.lerp(pb, k / n_) for k in range(n_ + 1)]
+KD = KDTree(len(samples))
+for k, q in enumerate(samples):
+    KD.insert(q, k)
+KD.balance()
+band_f = lambda p: ((p.z + H0) / CM - HEM) * CM - BAND_D * MM   # below 0: in the hem band
+bind_f = lambda p: KD.find(p)[2] - BIND_W * MM                  # below 0: in the binding
 
-# the cloth's thickness at every cut: the edge turned in, so a cut shows a thick cloth's edge and not a sheet's
-CLOTH_T = 1.2                                                    # mm [mine: "this material is rather thick", the user]
-lipv = {}
-for v, o in out_dir.items():
-    p_ = top.verts[v]
-    nrm = (p_ - C).normalized()
-    lipv[v] = len(top.verts)
-    top.verts.append(p_ - nrm * (CLOTH_T * MM) - o.normalized() * (0.4 * MM))
-for a_, b_ in bedges:
-    face = (a_, b_, lipv[b_], lipv[a_])
-    pa, pb, pc = (top.verts[k] for k in face[:3])
-    want = out_dir[a_] + out_dir[b_]                             # the edge's face looks away from the cloth
-    top.faces.append(face if (pb - pa).cross(pc - pa).dot(want) >= 0 else face[::-1])
-    top.tags.append(41)
-# a thread card that would cut through another, or through the cloth, is left out (a few at the sharpest corners)
-_tv = [tuple(v) for v in threads.verts]
-_tt = BVHTree.FromPolygons(_tv, threads.faces)
-_ct = BVHTree.FromPolygons([tuple(v) for v in top.verts], top.faces)
-drop = {j for i, j in _tt.overlap(_tt) if i < j and not set(threads.faces[i]) & set(threads.faces[j])}
-drop |= {i for i, _ in _tt.overlap(_ct)}
-threads.faces = [f for k, f in enumerate(threads.faces) if k not in drop]
-threads.tags = threads.tags[:len(threads.faces)]
-report["thread_cards"] = dict(kept=len(threads.faces), left_out=len(drop))
-report["cut_edges_mm"] = round(edge_len / MM, 1)
+
+def split(part, g, retag, snap=0.06):
+    """Cut every face of part along the line g = 0 (g a function of a point), the way the top's own cuts are made:
+    the crossing found on each edge by halving, shared by the faces on both sides, snapped to a corner within 6% of
+    it. retag(old_tag, below) gives the tag of each piece."""
+    val = [g(v) for v in part.verts]
+    cache = {}
+
+    def cross(a, b):
+        key = (min(a, b), max(a, b))
+        if key not in cache:
+            pa, pb = part.verts[a], part.verts[b]
+            sa, lo, hi = val[a] >= 0, 0.0, 1.0
+            for _ in range(22):
+                mid = (lo + hi) / 2
+                if (g(pa.lerp(pb, mid)) >= 0) == sa:
+                    lo = mid
+                else:
+                    hi = mid
+            t = (lo + hi) / 2
+            if t < snap:
+                cache[key] = a
+            elif t > 1 - snap:
+                cache[key] = b
+            else:
+                cache[key] = len(part.verts)
+                part.verts.append(pa.lerp(pb, t))
+                val.append(0.0)
+        return cache[key]
+
+    def clip(poly, keep_above):
+        out = []
+        for k in range(len(poly)):
+            a, b = poly[k], poly[(k + 1) % len(poly)]
+            ina, inb = (val[a] >= 0) == keep_above, (val[b] >= 0) == keep_above
+            if ina:
+                out.append(a)
+            if ina != inb:
+                out.append(cross(a, b))
+        out = [v for n, v in enumerate(out) if v != out[n - 1]]
+        return out if len(set(out)) >= 3 else None
+
+    faces, tags = [], []
+    for f, t in zip(list(part.faces), list(part.tags)):
+        vs = [val[i] >= 0 for i in f]
+        pieces = [(list(f), not vs[0])] if all(v == vs[0] for v in vs) else [(clip(list(f), True), False), (clip(list(f), False), True)]
+        for poly, below in pieces:
+            if poly is None:
+                continue
+            for part_ in ([poly] if len(poly) <= 4 else [poly[:4]] + [[poly[0], poly[k], poly[k + 1]] for k in range(3, len(poly) - 1)]):
+                faces.append(tuple(part_))
+                tags.append(retag(t, below))
+    part.faces, part.tags = faces, tags
+
+
+# the side and shoulder seams, front from back at y -12 mm (the UV layout's and the texture's own line): cut as edges, so
+# the narrow binding is not split face by face in a zigzag (its slivers overlapped in the UV pack, 2026-12-06)
+split(top, lambda p: p.y + 0.012, lambda t, below: t)
+split(top, band_f, lambda t, below: 43 if below else t)
+for k_ in (1.5, 3):                                              # a fourth line (at 1 and 2) opened a hole where the neck and armhole bindings meet on the strap
+    split(top, lambda p, k_=k_: band_f(p) + RAMP * MM * k_ / 3, lambda t, below: t)
+split(top, bind_f, lambda t, below: 42 if below and t == 40 else t)
+for k_ in (1.5, 3):                                              # a fourth line (at 1 and 2) opened a hole where the neck and armhole bindings meet on the strap
+    split(top, lambda p, k_=k_: bind_f(p) + RAMP * MM * k_ / 3, lambda t, below: t)
+ml.tidy(top)
+# An open edge under 0.3 mm (where a cut passed a grid corner) is closed up, its two ends one point: the lips of the
+# edges either side of it crossed each other at the armhole's foot (8 crossings, 2026-12-06).
+count = {}
+for f in top.faces:
+    for a_, b_ in zip(f, f[1:] + f[:1]):
+        count[(min(a_, b_), max(a_, b_))] = count.get((min(a_, b_), max(a_, b_)), 0) + 1
+root = list(range(len(top.verts)))
+for (a_, b_), c_ in count.items():
+    if c_ == 1 and (top.verts[a_] - top.verts[b_]).length < 0.3 * MM and root[a_] == a_ and root[b_] == b_:
+        top.verts[a_] = (top.verts[a_] + top.verts[b_]) / 2
+        root[b_] = a_
+faces_, tags_ = [], []
+for f, t in zip(top.faces, top.tags):
+    g_ = [root[i] for i in f]
+    g_ = [v for k, v in enumerate(g_) if v != g_[k - 1]]
+    if len(set(g_)) >= 3:
+        faces_.append(tuple(g_))
+        tags_.append(t)
+report["short_open_edges_closed"] = sum(1 for i, r in enumerate(root) if r != i)
+top.faces, top.tags = faces_, tags_
+ml.tidy(top)
+# Slivers the cuts left (faces under 0.05 mm2, down to 0.001): on the inside, at its low texel density, they held no UV
+# area and the export refused them (14 faces, 2026-12-06). Each loses its shortest edge; an edge with one end on an
+# open edge is collapsed along it; an inside edge with an end on the rim is left alone (it would pinch or fold it).
+def _area(f):
+    a = Vector()
+    for k in range(1, len(f) - 1):
+        a += (top.verts[f[k]] - top.verts[f[0]]).cross(top.verts[f[k + 1]] - top.verts[f[0]])
+    return a.length / 2
+
+
+collapsed = 0
+for _ in range(6):
+    count = {}
+    for f in top.faces:
+        for a_, b_ in zip(f, f[1:] + f[:1]):
+            count[(min(a_, b_), max(a_, b_))] = count.get((min(a_, b_), max(a_, b_)), 0) + 1
+    rim = {v for (a_, b_), c_ in count.items() if c_ == 1 for v in (a_, b_)}
+    root = list(range(len(top.verts)))
+    moved = set()
+    for f in sorted((f for f in top.faces if _area(f) < 0.05 * MM * MM), key=_area):
+        if moved & set(f):
+            continue
+        a_, b_ = min(((a_, b_) for a_, b_ in zip(f, f[1:] + f[:1])), key=lambda e: (top.verts[e[0]] - top.verts[e[1]]).length)
+        open_ = count.get((min(a_, b_), max(a_, b_))) == 1
+        if (a_ in rim or b_ in rim) and not open_:               # an inside edge reaching the rim: pulling its inner end
+            continue                                             # out to the rim folded the cloth at the shoulder strap
+        if b_ in rim and a_ not in rim:
+            a_, b_ = b_, a_
+        if not (a_ in rim and b_ not in rim):
+            top.verts[a_] = (top.verts[a_] + top.verts[b_]) / 2
+        root[b_] = a_
+        moved |= {a_, b_}
+        collapsed += 1
+    if not moved:
+        break
+    faces_, tags_ = [], []
+    for f, t in zip(top.faces, top.tags):
+        g_ = [root[i] for i in f]
+        g_ = [v for k, v in enumerate(g_) if v != g_[k - 1]]
+        if len(set(g_)) >= 3:
+            faces_.append(tuple(g_))
+            tags_.append(t)
+    top.faces, top.tags = faces_, tags_
+    ml.tidy(top)
+report["slivers_collapsed"] = dict(count=collapsed, left=sum(1 for f in top.faces if _area(f) < 0.05 * MM * MM))
+# every open edge left must be the neck, an armhole or the hem: an open edge inside the cloth would get a lip of its own
+count = {}
+for f in top.faces:
+    for a_, b_ in zip(f, f[1:] + f[:1]):
+        count[(min(a_, b_), max(a_, b_))] = count.get((min(a_, b_), max(a_, b_)), 0) + 1
+holes = []
+for (a_, b_), c_ in count.items():
+    if c_ == 1:
+        m_ = (top.verts[a_] + top.verts[b_]) / 2
+        if KD.find(m_)[2] > 0.5 * MM and abs((m_.z + H0) / CM - HEM) > 0.1:
+            holes.append([round(c / MM, 1) for c in m_])
+report["open_edges_inside_the_cloth"] = dict(count=len(holes), at_mm=holes[:12])
+
+
+def thickness(p):
+    tk = T_BODY
+    bf, bd = band_f(p), bind_f(p)
+    if bf < 0:
+        tk = max(tk, T_BODY + (T_BAND - T_BODY) * ml.smoothstep(0.0, 1.0, -bf / (RAMP * MM)))
+    if bd < 0:
+        tk = max(tk, T_BODY + (T_BIND - T_BODY) * ml.smoothstep(0.0, 1.0, -bd / (RAMP * MM)))
+    return tk * MM
+
+
+N_ = ml.sheet_normals(top.verts, top.faces)
+TK = [thickness(v) for v in top.verts]
+inside = ml.Part()
+# The inside lies T_BODY under the outside, but never nearer the skin than 0.6 mm: where the outside is close (under the
+# bust, at the foot of the back scoop: 1.0 mm) the cloth keeps its thickness by standing that much further out.
+def inset(v, n):
+    hit = SKIN.find_nearest(v)
+    room = (v - hit[0]).dot(hit[1]) - 0.6 * MM
+    return min(T_BODY * MM, max(0.0, room))
+
+
+SHIFT = [inset(v, n) for v, n in zip(top.verts, N_)]
+report["inside_let_out"] = dict(vertices=sum(1 for x in SHIFT if x < T_BODY * MM - 1e-6), most_mm=round((T_BODY * MM - min(SHIFT)) / MM, 2))
+inside.verts = [v - n * x for v, n, x in zip(top.verts, N_, SHIFT)]
+inside.faces, inside.tags = list(top.faces), list(top.tags)
+top, side_ = ml.thick_sheet(inside, TK, lip=4, normals=N_)
+top.tags = [45 if s == 1 else t for t, s in zip(top.tags, side_)]   # the inside one tag (the UV's inner group)
+lip_tags = {}
+for t, s in zip(top.tags, side_):
+    if s == 2:
+        lip_tags[t] = lip_tags.get(t, 0) + 1
+# the folded edges (lips) their own tags, 46 the binding's and 47 the hem band's: unwrapped with the band's face they
+# bunched where the armhole binding turns at the shoulder and overlapped in the UV pack (2026-12-06)
+top.tags = [{42: 46, 43: 47}.get(t, t) if s == 2 else t for t, s in zip(top.tags, side_)]
+report["bands"] = dict(binding_mm=BIND_W, hem_band_mm=BAND_D, thickness_mm=dict(body=T_BODY, binding=T_BIND, hem_band=T_BAND),
+                       faces={str(t): top.tags.count(t) for t in sorted(set(top.tags))}, lip_faces_by_tag=lip_tags,
+                       raw_edges_left=lip_tags.get(40, 0))
+report["cut_edges_mm"] = dict(all=round(edge_len / MM, 1), hem=round(hem_len / MM, 1))
 
 made, tris = {}, {}
 
@@ -332,7 +476,7 @@ made, tris = {}, {}
 def finish(name, part, coll="HO_Top", sharp=None, extra=None):
     ob.weld(part)
     ml.tidy(part)
-    obj, n = ml.make_object(name, part, coll, "HO_Top", tag_attr="HO_Region", sharp_angle=sharp, sharp_tags=((40, 41),))
+    obj, n = ml.make_object(name, part, coll, "HO_Top", tag_attr="HO_Region", sharp_angle=sharp)
     made[name], tris[name] = part, n
     return obj
 

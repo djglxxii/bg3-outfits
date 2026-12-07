@@ -1,33 +1,43 @@
 {
- "triangles": 14002,
- "vertices": 7340,
- "left_shell_triangles": 3601,
+ "triangles": 14034,
+ "vertices": 7356,
+ "left_shell_triangles": 3617,
  "self_crossings": 0,
  "shell_skin_offset_mm": {
   "min": 0.95,
   "p5": 3.0,
-  "median": 4.08,
-  "p95": 7.62,
-  "max": 19.36
+  "median": 4.12,
+  "p95": 7.6,
+  "max": 19.55
  },
  "vertices_under_their_least_offset": 0,
  "nipple_vertices_under_1mm": 2,
- "facing_skin_offset_min_mm": 1.36,
+ "facing_skin_offset_min_mm": 1.16,
  "facing_skin_offset_mm": {
-  "p1": 1.63,
+  "p1": 1.54,
   "p5": 1.85,
-  "median": 2.4
+  "median": 2.41
  },
  "facing_under_1_5mm_at": [
   [
-   94,
-   -29,
-   1194
+   98,
+   82,
+   1253
+  ],
+  [
+   64,
+   155,
+   1392
+  ],
+  [
+   69,
+   150,
+   1399
   ]
  ],
- "rim_skin_offset_min_mm": 1.65,
+ "rim_skin_offset_min_mm": 1.3,
  "turn_depth_mm": {
-  "min": 2.44,
+  "min": 3.58,
   "max": 8.0
  },
  "edge_mm": {
@@ -123,27 +133,27 @@
    "85": [
     0.003,
     0.9527,
-    3.0
+    3.1
    ],
    "90": [
     -0.007,
     0.9531,
-    6.2
+    6.6
    ],
    "95": [
     -0.016,
     0.9535,
-    9.0
+    9.7
    ],
    "100": [
     -0.025,
     0.954,
-    11.4
+    12.5
    ],
    "105": [
     -0.035,
     0.9548,
-    16.8
+    18.5
    ]
   },
   "profile_beta_8deg (alpha deg: y, skin z, envelope over skin mm)": {
@@ -219,18 +229,18 @@
    ]
   },
   "sigma_cells": 11.9,
-  "lift_max_mm": 17.39,
+  "lift_max_mm": 19.1,
   "env_over_skin_mm": {
-   "p50": 3.23,
-   "p95": 6.73,
-   "max": 16.79
+   "p50": 3.24,
+   "p95": 6.97,
+   "max": 18.48
   },
   "body_vertices_moved": 67,
-  "moved_max_mm": 6.04
+  "moved_max_mm": 6.62
  },
  "belt_cinch": {
-  "vertices": 171,
-  "in_band": 118,
+  "vertices": 170,
+  "in_band": 125,
   "moved_mm": {
    "min": 0.0,
    "max": 0.0
@@ -238,7 +248,7 @@
   "band_skin_offset_mm": {
    "min": 3.0,
    "median": 4.5,
-   "max": 7.41
+   "max": 7.37
   }
  },
  "body_points_through_shell": 0,
@@ -250,7 +260,7 @@
    1.4761
   ],
   "leg_line_z": [
-   0.945,
+   0.9427,
    1.148
   ],
   "leg_crossings_psi_deg": [
@@ -260,17 +270,17 @@
   "gusset_ridge": {
    "-0.060": {
     "lip_mm": 3.5,
-    "edge_mm": 3.0,
+    "edge_mm": 8.5,
     "z": 0.9633
    },
    "-0.045": {
     "lip_mm": 6.5,
-    "edge_mm": 5.0,
+    "edge_mm": 8.5,
     "z": 0.9569
    },
    "-0.030": {
     "lip_mm": 9.5,
-    "edge_mm": 8.0,
+    "edge_mm": 8.5,
     "z": 0.9544
    }
   },
@@ -517,19 +527,19 @@
     0.98
    ],
    [
-    0.003,
+    0.0085,
     -0.06,
-    0.9589
+    0.9506
    ],
    [
-    0.005,
+    0.0085,
     -0.045,
-    0.9522
+    0.9494
    ],
    [
-    0.008,
+    0.0085,
     -0.03,
-    0.9497
+    0.9493
    ],
    [
     0.0066,
@@ -571,17 +581,17 @@
  "crossings_where": [],
  "nipple_cloth_rise_mm_every_4mm": {
   "across": [
-   1.04,
-   1.23,
-   1.52,
-   1.86,
-   1.97,
+   1.0,
+   1.28,
+   1.51,
+   1.83,
+   1.9,
    2.23,
-   2.36,
-   2.36,
-   1.86,
-   1.76,
-   1.97
+   2.41,
+   2.32,
+   2.06,
+   1.62,
+   1.81
   ],
   "across real skin": [
    0.32,
@@ -610,17 +620,17 @@
    -0.26
   ],
   "down": [
-   2.53,
-   2.18,
-   2.19,
-   2.63,
-   2.41,
+   2.48,
+   2.03,
+   2.29,
+   2.66,
+   2.52,
    2.23,
-   1.37,
-   1.02,
-   0.77,
-   0.83,
-   0.69
+   1.48,
+   1.12,
+   0.93,
+   0.88,
+   0.68
   ],
   "down real skin": [
    0.05,
@@ -661,9 +671,9 @@
   "pressed_in_mm": 3.32,
   "cloth_off_tip_mm": 1.32,
   "cloth_off_skin_around_mm": [
-   3.07,
-   4.39,
-   3.29
+   3.03,
+   4.26,
+   3.25
   ]
  }
 }

@@ -1,10 +1,10 @@
 {
  "item": "top",
  "size": 4096,
- "texels": 8720312,
- "fill": 0.52,
+ "texels": 8251925,
+ "fill": 0.492,
  "clear_block": [
-  3552,
+  1536,
   3648
  ],
  "cast": 0.1,
@@ -45,35 +45,35 @@
  "mascot_art": {
   "HO_Mascot": {
    "file": "projects/hello-owlie/art/mascot/owlie-full.png",
-   "texels": 221395,
+   "texels": 185097,
    "covered": 0.974
   }
  },
  "colours": {
   "Accent_Color": [
    1.0,
-   0.7509,
-   0.9364
+   0.7505,
+   0.9359
   ],
   "Cloth_Primary": [
    1.0,
-   0.5955,
-   0.7426
+   0.5958,
+   0.7429
   ],
   "Cloth_Secondary": [
-   0.9931,
-   0.9623,
-   0.963
+   0.9929,
+   0.9621,
+   0.9628
   ],
   "Leather_Primary": [
    1.0,
-   0.5642,
-   0.6884
+   0.5614,
+   0.6851
   ],
   "Leather_Tertiary": [
-   1.0,
-   0.3048,
-   0.5029
+   0.9338,
+   0.2394,
+   0.3951
   ],
   "Metal_Primary": [
    1.0,
@@ -94,8 +94,8 @@
     0.5243,
     0.6537
    ],
-   "mean_tone": 0.725,
-   "texels": 45494,
+   "mean_tone": 0.726,
+   "texels": 37965,
    "over_1": true
   },
   "Cloth_Primary": {
@@ -105,8 +105,8 @@
     0.5243,
     0.6537
    ],
-   "mean_tone": 0.897,
-   "texels": 2219864,
+   "mean_tone": 0.896,
+   "texels": 2076240,
    "over_1": true
   },
   "Cloth_Secondary": {
@@ -116,8 +116,8 @@
     0.8414,
     0.842
    ],
-   "mean_tone": 0.874,
-   "texels": 4588370,
+   "mean_tone": 0.875,
+   "texels": 3856303,
    "over_1": false
   },
   "Leather_Primary": {
@@ -127,8 +127,8 @@
     0.4769,
     0.5819
    ],
-   "mean_tone": 0.878,
-   "texels": 1386844,
+   "mean_tone": 0.882,
+   "texels": 1884462,
    "over_1": true
   },
   "Leather_Tertiary": {
@@ -138,9 +138,9 @@
     0.2,
     0.33
    ],
-   "mean_tone": 0.685,
-   "texels": 183119,
-   "over_1": true
+   "mean_tone": 0.871,
+   "texels": 153568,
+   "over_1": false
   },
   "Metal_Primary": {
    "sets": "hole",
@@ -150,7 +150,7 @@
     0.64
    ],
    "mean_tone": 0.048,
-   "texels": 75226,
+   "texels": 58290,
    "over_1": true
   },
   "Metal_Tertiary": {
@@ -161,7 +161,7 @@
     1.0
    ],
    "mean_tone": 0.999,
-   "texels": 221395,
+   "texels": 185097,
    "over_1": true
   }
  },
@@ -169,14 +169,15 @@
   "art": 0.0,
   "bag": 0.0,
   "denim": 0.0006,
-  "fringe": 0.2739,
+  "fringe": 0.2727,
   "gloss": 0.0,
   "hole": 0.0,
-  "knit": 0.0426,
-  "leather": 0.0907,
+  "knit": 0.0392,
+  "leather": 0.086,
+  "rib": 0.3305,
   "steel": 0.0
  },
- "height_steps": 91,
+ "height_steps": 3554,
  "lines": {
   "HO_BackPockets": {
    "edges": 16,
@@ -203,8 +204,8 @@
    "length_m": 0.24
   },
   "HO_Garters": {
-   "edges": 32,
-   "length_m": 3.16
+   "edges": 28,
+   "length_m": 1.04
   },
   "HO_Loops": {
    "edges": 49,
@@ -221,19 +222,19 @@
  },
  "cards": {
   "HO_Fringe": {
-   "texels": 178470,
+   "texels": 148029,
    "opaque_share": 0.284,
-   "texel_mm": 0.364
+   "texel_mm": 0.398
   }
  },
  "badge": {
   "press": 0.17,
   "rough": 0.14,
   "darker": 0.14,
-  "texels": 105031,
+  "texels": 105025,
   "reading_corr": 0.999,
   "up_corr": 0.998,
-  "letters_texels": 7002,
+  "letters_texels": 6993,
   "px_per_mm": 6.0,
   "span_mm": [
    82.3,
@@ -242,7 +243,7 @@
  },
  "materials": {
   "art": {
-   "texels": 221395,
+   "texels": 185097,
    "tone": [
     0.998,
     1.0,
@@ -253,29 +254,29 @@
     0.86,
     0.861
    ],
-   "tilt_deg": 2.92,
-   "tilt_p99": 9.2
+   "tilt_deg": 2.78,
+   "tilt_p99": 8.8
   },
   "bag": {
-   "texels": 45494,
+   "texels": 37965,
    "tone": [
     0.45,
     0.523,
     0.775
    ],
    "rough": [
-    0.917,
+    0.918,
     0.97,
     0.97
    ],
-   "tilt_deg": 1.57,
-   "tilt_p99": 5.0
+   "tilt_deg": 1.41,
+   "tilt_p99": 4.5
   },
   "denim": {
-   "texels": 4409900,
+   "texels": 3708274,
    "tone": [
-    0.485,
-    0.861,
+    0.484,
+    0.86,
     0.959
    ],
    "rough": [
@@ -283,14 +284,14 @@
     0.907,
     0.97
    ],
-   "tilt_deg": 5.77,
-   "tilt_p99": 19.1
+   "tilt_deg": 5.59,
+   "tilt_p99": 18.6
   },
   "fringe": {
-   "texels": 178470,
+   "texels": 148029,
    "tone": [
-    0.817,
-    0.96,
+    0.813,
+    0.961,
     1.0
    ],
    "rough": [
@@ -302,80 +303,95 @@
    "tilt_p99": 0.0
   },
   "gloss": {
-   "texels": 183119,
+   "texels": 153568,
    "tone": [
-    0.516,
-    0.643,
-    0.717
+    0.541,
+    0.893,
+    0.966
    ],
    "rough": [
-    0.253,
-    0.297,
-    0.339
+    0.193,
+    0.241,
+    0.322
    ],
-   "tilt_deg": 0.55,
+   "tilt_deg": 0.53,
    "tilt_p99": 1.4
   },
   "hole": {
-   "texels": 1194,
+   "texels": 984,
    "tone": [
     0.046,
     0.048,
-    0.05
+    0.049
    ],
    "rough": [
     0.878,
     0.91,
-    0.942
+    0.944
    ],
-   "tilt_deg": 0.39,
-   "tilt_p99": 1.0
+   "tilt_deg": 0.38,
+   "tilt_p99": 1.1
   },
   "knit": {
-   "texels": 2219864,
+   "texels": 1457758,
    "tone": [
-    0.681,
-    0.902,
-    0.996
+    0.533,
+    0.899,
+    0.994
    ],
    "rough": [
-    0.83,
-    0.877,
-    0.963
+    0.831,
+    0.878,
+    0.966
    ],
-   "tilt_deg": 2.73,
-   "tilt_p99": 7.6
+   "tilt_deg": 2.49,
+   "tilt_p99": 6.6
   },
   "leather": {
-   "texels": 1386844,
+   "texels": 1884462,
    "tone": [
-    0.498,
-    0.86,
+    0.486,
+    0.863,
     1.0
    ],
    "rough": [
-    0.463,
-    0.543,
-    0.652
+    0.46,
+    0.537,
+    0.648
    ],
-   "tilt_deg": 4.25,
-   "tilt_p99": 22.8
+   "tilt_deg": 3.46,
+   "tilt_p99": 19.7
   },
-  "steel": {
-   "texels": 74032,
+  "rib": {
+   "texels": 618482,
    "tone": [
-    0.349,
-    0.548,
-    0.799
+    0.633,
+    0.933,
+    1.0
    ],
    "rough": [
-    0.32,
-    0.548,
-    0.725
+    0.837,
+    0.895,
+    0.97
    ],
-   "tilt_deg": 0.37,
+   "tilt_deg": 14.94,
+   "tilt_p99": 35.4
+  },
+  "steel": {
+   "texels": 57306,
+   "tone": [
+    0.392,
+    0.646,
+    0.795
+   ],
+   "rough": [
+    0.324,
+    0.454,
+    0.691
+   ],
+   "tilt_deg": 0.35,
    "tilt_p99": 2.6
   }
  },
- "seconds": 49
+ "seconds": 52
 }

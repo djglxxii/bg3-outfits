@@ -9,7 +9,7 @@
     {
       "status": "warn",
       "check": "HQ_Motley: edges closed",
-      "detail": "3 open edge loop(s), 3180 mm in all: each is a raw cut unless it is turned, bound or hidden under another piece. Longest: 1658 mm at x -0 y +59 z 1306 mm; 761 mm at x -71 y -13 z 1040 mm; 761 mm at x +71 y -13 z 1040 mm"
+      "detail": "3 open edge loop(s), 3180 mm in all: each is a raw cut unless it is turned, bound or hidden under another piece. Longest: 1658 mm at x -0 y +59 z 1306 mm; 761 mm at x -72 y -13 z 1040 mm; 761 mm at x +72 y -13 z 1040 mm"
     },
     {
       "status": "ok",
@@ -19,37 +19,37 @@
     {
       "status": "ok",
       "check": "HQ_Piping: edges closed",
-      "detail": "no raw edges; 5138 mm of edge lies on HQ_Motley (a seam: say which is on top)"
+      "detail": "no raw edges; 5134 mm of edge lies on HQ_Motley (a seam: say which is on top)"
     },
     {
       "status": "ok",
       "check": "HQ_Straps: thickness",
-      "detail": "18% of the piece has a back layer, median 7.9 mm apart"
+      "detail": "99% of the piece has a back layer, median 1.1 mm apart"
     },
     {
-      "status": "warn",
+      "status": "ok",
       "check": "HQ_Straps: edges closed",
-      "detail": "10 open edge loop(s), 4465 mm in all: each is a raw cut unless it is turned, bound or hidden under another piece. Longest: 1090 mm at x -25 y -55 z 1416 mm; 1089 mm at x +25 y -55 z 1416 mm; 466 mm at x -131 y +65 z 1056 mm; 465 mm at x +131 y +65 z 1056 mm"
+      "detail": "no raw edges"
     },
     {
       "status": "warn",
       "check": "HQ_Straps: cord ends",
-      "detail": "3 end(s) reach nothing within 4 mm: each needs a knot, an eyelet, a bow, a tassel or an aglet as its own part, or to run into the piece it ties (a finished end modelled in one piece with the cord also lands here; name it in the review). At x +101 y +87 z 934 mm; x -99 y +87 z 955 mm; x -107 y +87 z 934 mm"
-    },
-    {
-      "status": "ok",
-      "check": "HQ_Hardware: thickness",
-      "detail": "14% of the piece has a back layer, median 1.9 mm apart"
+      "detail": "7 end(s) reach nothing within 4 mm: each needs a knot, an eyelet, a bow, a tassel or an aglet as its own part, or to run into the piece it ties (a finished end modelled in one piece with the cord also lands here; name it in the review). At x +97 y +50 z 1482 mm; x +101 y +37 z 1493 mm; x +87 y +88 z 948 mm; x +120 y +91 z 946 mm; x -102 y +50 z 1481 mm; x -107 y +36 z 1491 mm"
     },
     {
       "status": "warn",
+      "check": "HQ_Hardware: thickness",
+      "detail": "0% of the piece has a back layer; it reads as a paper-thin sheet: give it an inner face and closed edges"
+    },
+    {
+      "status": "ok",
       "check": "HQ_Hardware: edges closed",
-      "detail": "8 open edge loop(s), 318 mm in all: each is a raw cut unless it is turned, bound or hidden under another piece. Longest: 47 mm at x +101 y +87 z 853 mm; 47 mm at x -101 y +87 z 853 mm; 44 mm at x +102 y +47 z 1483 mm; 44 mm at x -102 y +47 z 1483 mm; 51 mm of edge lies on HQ_Straps (a seam: say which is on top)"
+      "detail": "no raw edges"
     },
     {
       "status": "ok",
       "check": "HQ_Choker: thickness",
-      "detail": "98% of the piece has a back layer, median 1.7 mm apart"
+      "detail": "98% of the piece has a back layer, median 1.6 mm apart"
     },
     {
       "status": "ok",
@@ -61,51 +61,49 @@
   "poses": {},
   "pieces": {
     "HQ_Motley": {
-      "vertices": 7340,
-      "triangles": 14002,
-      "back_layer_percent": 23.0,
+      "vertices": 7356,
+      "triangles": 14034,
+      "back_layer_percent": 23.3,
       "thickness_mm_median": 1.9,
       "open_edge_loops": 3,
-      "open_edge_mm": 3179.9,
+      "open_edge_mm": 3180.1,
       "edges_meeting_mm": {}
     },
     "HQ_Piping": {
       "vertices": 3334,
       "triangles": 5556,
-      "back_layer_percent": 13.2,
+      "back_layer_percent": 13.3,
       "thickness_mm_median": 3.9,
       "open_edge_loops": 0,
       "open_edge_mm": 0,
       "edges_meeting_mm": {
-        "HQ_Motley": 5138.1
+        "HQ_Motley": 5134.3
       }
     },
     "HQ_Straps": {
-      "vertices": 7950,
-      "triangles": 14320,
-      "back_layer_percent": 18.0,
-      "thickness_mm_median": 7.9,
-      "open_edge_loops": 10,
-      "open_edge_mm": 4465.4,
+      "vertices": 13100,
+      "triangles": 26152,
+      "back_layer_percent": 99.4,
+      "thickness_mm_median": 1.09,
+      "open_edge_loops": 0,
+      "open_edge_mm": 0,
       "edges_meeting_mm": {},
-      "cord_ends_free": 3
+      "cord_ends_free": 7
     },
     "HQ_Hardware": {
-      "vertices": 1076,
-      "triangles": 1928,
-      "back_layer_percent": 14.2,
-      "thickness_mm_median": 1.9,
-      "open_edge_loops": 8,
-      "open_edge_mm": 318.0,
-      "edges_meeting_mm": {
-        "HQ_Straps": 51.2
-      }
+      "vertices": 672,
+      "triangles": 1344,
+      "back_layer_percent": 0.0,
+      "thickness_mm_median": null,
+      "open_edge_loops": 0,
+      "open_edge_mm": 0,
+      "edges_meeting_mm": {}
     },
     "HQ_Choker": {
-      "vertices": 1422,
-      "triangles": 2832,
+      "vertices": 1972,
+      "triangles": 3936,
       "back_layer_percent": 98.0,
-      "thickness_mm_median": 1.75,
+      "thickness_mm_median": 1.6,
       "open_edge_loops": 0,
       "open_edge_mm": 0,
       "edges_meeting_mm": {}
@@ -113,7 +111,7 @@
   },
   "summary": {
     "fail": 0,
-    "warn": 4,
-    "ok": 7
+    "warn": 3,
+    "ok": 8
   }
 }

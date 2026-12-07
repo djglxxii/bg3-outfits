@@ -1,33 +1,33 @@
 {
- "HO_GarterMetal_rigid_parts": 16,
+ "HO_GarterMetal_rigid_parts": 26,
  "HO_Hearts_rigid_parts": 6,
  "garter_strap_ends": {
   "_L": {
-   "top_cm": 104.2,
-   "foot_cm": 78.2,
+   "top_cm": 104.6,
+   "foot_cm": 78.4,
    "top": {
-    "Root_M": 0.7656832954105091,
-    "Hip_L_Twist_01": 0.21987454688740787,
-    "Spine1_M": 0.014442157702083104
+    "Root_M": 0.7829916424492293,
+    "Hip_L_Twist_01": 0.19038760681176206,
+    "Spine1_M": 0.026620750739008527
    },
    "foot": {
-    "Hip_L_Twist_01": 0.4859496764181663,
-    "Hip_L_Twist_02": 0.4716324147915305,
-    "Hip_L": 0.042417908790303084
+    "Hip_L_Twist_01": 0.4895781428298942,
+    "Hip_L_Twist_02": 0.4691613534741385,
+    "Hip_L": 0.041260503695967204
    }
   },
   "_R": {
-   "top_cm": 104.2,
-   "foot_cm": 78.2,
+   "top_cm": 104.6,
+   "foot_cm": 78.4,
    "top": {
-    "Root_M": 0.7846997167101517,
-    "Hip_R_Twist_01": 0.19846957115183358,
-    "Spine1_M": 0.01683071213801477
+    "Root_M": 0.8014120587039725,
+    "Hip_R_Twist_01": 0.16974202822193177,
+    "Spine1_M": 0.028845913074095585
    },
    "foot": {
-    "Hip_R_Twist_01": 0.4851243291237984,
-    "Hip_R_Twist_02": 0.4722753562923493,
-    "Hip_R": 0.04260031458385235
+    "Hip_R_Twist_01": 0.48939583745431825,
+    "Hip_R_Twist_02": 0.46931186958228055,
+    "Hip_R": 0.041292292963401166
    }
   }
  },
@@ -43,12 +43,51 @@
   "HO_Fly": "HO_Fly: 80 verts, influences {2: 16, 3: 52, 4: 12}, Root_M 0.77, Spine1_M 0.14, Hip_L_Twist_01 0.06, Hip_R_Twist_01 0.03, Spine2_M 0.00",
   "HO_PocketBags": "HO_PocketBags: 254 verts, influences {2: 45, 3: 209}, Hip_R_Twist_01 0.45, Hip_L_Twist_01 0.45, Root_M 0.08, Hip_R_Twist_02 0.01, Hip_L_Twist_02 0.01",
   "HO_Fringe": "HO_Fringe: 308 verts, influences {2: 96, 3: 180, 4: 32}, Hip_L_Twist_01 0.45, Hip_R_Twist_01 0.45, Root_M 0.06, Hip_R_Twist_02 0.02, Hip_L_Twist_02 0.02",
-  "HO_Buckle": "HO_Buckle: 964 verts, influences {3: 964}, Spine1_M 0.67, Root_M 0.27, Spine2_M 0.06",
-  "HO_CropTop": "HO_CropTop: 8717 verts, influences {1: 5, 2: 3656, 3: 4764, 4: 292}, Chest_M 0.60, Spine2_M 0.25, Scapula_R 0.07, Scapula_L 0.07, Spine1_M 0.00, Shoulder_R_Twist_01 0.00, Shoulder_L_Twist_01 0.00, Neck_M 0.00",
+  "HO_Buckle": "HO_Buckle: 1222 verts, influences {3: 1222}, Spine1_M 0.68, Root_M 0.24, Spine2_M 0.08",
+  "HO_CropTop": "HO_CropTop: 22181 verts, influences {1: 23, 2: 9103, 3: 12154, 4: 901}, Chest_M 0.58, Spine2_M 0.23, Scapula_L 0.09, Scapula_R 0.09, Spine1_M 0.00, Shoulder_R_Twist_01 0.00, Shoulder_L_Twist_01 0.00, Neck_M 0.00",
   "HO_Mascot": "HO_Mascot: 1186 verts, influences {2: 922, 3: 264}, Chest_M 0.78, Spine2_M 0.22, Scapula_R 0.00, Scapula_L 0.00",
-  "HO_Garters": "HO_Garters: 2530 verts, influences {2: 574, 3: 1956}, Hip_L_Twist_01 0.28, Hip_R_Twist_01 0.28, Hip_L_Twist_02 0.17, Hip_R_Twist_02 0.17, Root_M 0.06, Hip_R 0.02, Hip_L 0.02, Spine1_M 0.00",
-  "HO_GarterMetal": "HO_GarterMetal: 1476 verts, influences {2: 336, 3: 1140}, Hip_L_Twist_01 0.22, Hip_R_Twist_01 0.22, Hip_R_Twist_02 0.15, Hip_L_Twist_02 0.15, Root_M 0.15, Spine1_M 0.08, Hip_R 0.01, Hip_L 0.01",
-  "HO_Hearts": "HO_Hearts: 1444 verts, influences {3: 1444}, Root_M 0.59, Hip_L_Twist_01 0.10, Hip_R_Twist_01 0.10, Spine1_M 0.06, Hip_R_Twist_02 0.06, Hip_L_Twist_02 0.06, Hip_R 0.01, Hip_L 0.01"
+  "HO_Garters": "HO_Garters: 6156 verts, influences {2: 1355, 3: 4801}, Hip_L_Twist_01 0.24, Hip_R_Twist_01 0.23, Hip_L_Twist_02 0.18, Hip_R_Twist_02 0.18, Root_M 0.09, Spine1_M 0.03, Hip_R 0.02, Hip_L 0.02",
+  "HO_GarterMetal": "HO_GarterMetal: 2760 verts, influences {2: 100, 3: 2660}, Root_M 0.31, Hip_L_Twist_01 0.17, Hip_R_Twist_01 0.17, Hip_L_Twist_02 0.11, Hip_R_Twist_02 0.11, Spine1_M 0.10, Hip_R 0.01, Hip_L 0.01",
+  "HO_Hearts": "HO_Hearts: 1444 verts, influences {3: 1444}, Root_M 0.55, Hip_L_Twist_01 0.11, Hip_R_Twist_01 0.11, Hip_R_Twist_02 0.07, Hip_L_Twist_02 0.07, Spine1_M 0.07, Hip_R 0.01, Hip_L 0.01"
  },
- "seconds": 1.3
+ "pose_crossings_top": {
+  "total_by_pose": {
+   "walk": 636,
+   "stride": 906,
+   "sit": 2239,
+   "arms-raised": 323,
+   "arms-forward": 323,
+   "pelvis-tilt": 468,
+   "pelvis-twist": 506,
+   "contrapposto": 494
+  },
+  "worst": "sit",
+  "worst_detail": {
+   "self": {
+    "HO_Cutoffs": 246,
+    "HO_Garters": 90,
+    "HO_GarterMetal": 104
+   },
+   "pairs": {
+    "HO_Belt x HO_Eyelets": 41,
+    "HO_Buckle x HO_Cutoffs": 95,
+    "HO_PocketEdges x HO_Cutoffs": 37,
+    "HO_PocketEdges x HO_PocketBags": 14,
+    "HO_PocketEdges x HO_Garters": 27,
+    "HO_CoinPocket x HO_Cutoffs": 24,
+    "HO_CoinPocket x HO_PocketBags": 17,
+    "HO_Fly x HO_Cutoffs": 17,
+    "HO_Cutoffs x HO_PocketBags": 62,
+    "HO_Cutoffs x HO_Fringe": 3,
+    "HO_Cutoffs x HO_Garters": 318,
+    "HO_Cutoffs x HO_GarterMetal": 71,
+    "HO_Cutoffs x HO_Hearts": 383,
+    "HO_Fringe x HO_Garters": 33,
+    "HO_Fringe x HO_GarterMetal": 30,
+    "HO_Garters x HO_GarterMetal": 276,
+    "HO_GarterMetal x HO_Hearts": 351
+   }
+  }
+ },
+ "seconds": 3.8
 }

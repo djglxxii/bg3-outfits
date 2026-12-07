@@ -32,7 +32,7 @@ ITEMS = {
     # reshaped leg (HQ_Leg_Form) is a form only and is not exported
     # the glove (tools/create_harlequin_glove.py, skin_harlequin_glove.py, texture_harlequin_glove.py)
     "glove": ("harlequin-glove", ("HQ_GloveItem",), [("Body", ["HQ_Glove"])]),
-    "boots": ("harlequin-boots", ("HQ_BootsItem",), [("Body", ["HQ_BootUpper", "HQ_BootSole", "HQ_BootStrap", "HQ_BootBuckle", "HQ_BootZip", "HQ_Stocking"])]),
+    "boots": ("harlequin-boots", ("HQ_BootsItem",), [("Body", ["HQ_BootUpper", "HQ_BootSole", "HQ_BootStrap", "HQ_BootBuckle", "HQ_BootZip", "HQ_Stocking", "HQ_Garter"])]),
 }
 if ONLY not in (None, *ITEMS):
     raise SystemExit(f"--item {ONLY}: items: {', '.join(ITEMS)}")

@@ -51,6 +51,23 @@ CLOSE = {
         ("thigh-band-back-her-left", (.10, -.09, .77), (0, -1, .05), .16),
         ("thigh-band-from-below-her-left", (.10, 0, .75), (.2, .3, -1), .22),
         ("shorts-front-pockets-fly", (0, .11, 1.05), (0, 1, 0), .30),
+        ("shorts-fly-close", (0, .118, 1.06), (.15, 1, .05), .12),
+        ("shorts-fly-side-on", (0, .118, 1.06), (1, .35, .05), .12),
+        # the strap's top behind the large heart: the hearts and the chain hidden (a 5th field: what to hide)
+        ("garter-strap-top-hearts-hidden-front", (.09, .11, 1.03), (.1, 1, .05), .10, dict(hide=["HO_Hearts"])),
+        ("garter-strap-top-hearts-hidden-side-on", (.09, .11, 1.03), (1, .1, .05), .10, dict(hide=["HO_Hearts"])),
+        ("garter-tab-belt-hidden-side-on", (.09, .115, 1.08), (1, .1, .05), .08,
+         dict(hide=["HO_Belt", "HO_Eyelets", "HO_Buckle"])),
+        ("garter-tab-belt-hidden-front", (.09, .115, 1.08), (.1, 1, .05), .08, dict(hide=["HO_Belt", "HO_Eyelets", "HO_Buckle"])),
+        # sections (the camera's near plane through the target), coloured by region in the -pieces twin
+        ("section-waist-front-side-on", (0, .10, 1.13), (1, 0, 0), .10, dict(cut=True, tags=True)),
+        ("section-fly-from-above", (0, .10, 1.05), (0, .05, 1), .14, dict(cut=True, tags=True)),
+        ("section-leg-hem-her-left", (.10, 0, .93), (0, 1, 0), .18, dict(cut=True, tags=True)),
+        ("section-thigh-band-her-left", (.10, 0, .775), (0, 1, 0), .16, dict(cut=True, tags=True)),
+        ("section-croptop-side-her-left", (.10, 0, 1.40), (0, 1, 0), .34, dict(cut=True, tags=True)),
+        ("garter-strap-top-from-behind-shorts-hidden", (.09, .10, 1.03), (.15, -1, .05), .10,
+         dict(hide=["HUM_F_NKD_Body_A_Mesh", "HO_Cutoffs", "HO_PocketBags", "HO_PocketEdges", "HO_CoinPocket", "HO_Fly",
+                    "HO_Fringe", "HO_Yoke", "HO_BackPockets", "HO_Belt", "HO_Loops", "HO_Eyelets", "HO_Buckle"])),
         ("shorts-heart-cutout-her-left", (.142, .085, .968), (.3, 1, 0), .12),
         ("shorts-leg-hem-her-left", (.10, 0, .92), (1, .3, -.1), .26),
         ("shorts-leg-openings-from-below", (0, 0, .90), (0, .3, -1), .38),
@@ -92,6 +109,12 @@ CLOSE = {
         ("sole-from-below", (.10, 0, 0), (0, .3, -1), .36),
         ("heel-back", (.10, -.10, .10), (0, -1, .1), .30),
         ("inner-side-her-left", (.10, -.02, .18), (-1, .1, .05), .36),
+        # cut-aways: the camera's near plane through the target, back faces drawn, to show how the cuff meets the shaft
+        ("section-cuff-front-to-back", (.10, -.02, .36), (1, 0, 0), .20, dict(cut=True, tags=True, hide=["HUM_F_NKD_Body_A_Mesh"])),
+        ("section-cuff-side-to-side", (.10, -.02, .36), (0, 1, 0), .20, dict(cut=True, tags=True, hide=["HUM_F_NKD_Body_A_Mesh"])),
+        ("section-cuff-side-to-side-close", (.165, -.02, .345), (0, 1, 0), .07, dict(cut=True, tags=True, hide=["HUM_F_NKD_Body_A_Mesh"])),
+        ("strip-under-patch-grazing", (.10, .06, .22), (.9, .35, -.1), .16),
+        ("strip-top-under-cuff-grazing", (.10, .06, .30), (.9, .35, .05), .14),
     ],
 }
 
@@ -140,8 +163,29 @@ def render(opts):
         o.data.polygons.foreach_set("material_index", [0] * len(o.data.polygons))
         o.data.update()
 
-    def colours(piece_colours):
+    TAGMATS = {}
+
+    def paint_tags(o):
+        # one colour per region tag (HO_Region), so a section shows each layer of a piece apart
+        at = o.data.attributes.get("HO_Region")
+        if at is None or at.domain != "FACE":
+            return False
+        vals = [0] * len(o.data.polygons)
+        at.data.foreach_get("value", vals)
+        tags = sorted(set(vals))
+        o.data.materials.clear()
+        for t in tags:
+            if t not in TAGMATS:
+                TAGMATS[t] = mat(f"RV_T{t}", PALETTE[(t * 7) % len(PALETTE)])
+            o.data.materials.append(TAGMATS[t])
+        o.data.polygons.foreach_set("material_index", [tags.index(v) for v in vals])
+        o.data.update()
+        return True
+
+    def colours(piece_colours, by_tag=False):
         for i, o in enumerate(pieces):
+            if piece_colours and by_tag and paint_tags(o):
+                continue
             paint(o, COLS[i % len(COLS)] if piece_colours else CLAY)
         for o in worn:
             paint(o, GREY)
@@ -168,14 +212,15 @@ def render(opts):
     centre = (lo + hi) / 2
     span = float(max(hi[2] - lo[2], hi[0] - lo[0]) * 1.15 + .05)
 
-    def shoot(name, target, d, scale, shown):
+    def shoot(name, target, d, scale, shown, cut=False):
         for o in scene.objects:
             o.hide_render = o not in shown and o is not cam
         d = Vector(d).normalized()
         cam.location = Vector(target) + d * 3
         cam.rotation_euler = (-d).to_track_quat("-Z", "Y").to_euler()
         cam.data.ortho_scale = scale
-        cam.data.clip_start, cam.data.clip_end = .1, 10
+        cam.data.clip_start, cam.data.clip_end = (3.0 if cut else .1), 10
+        sh.show_backface_culling = not cut         # a section shows the cut walls' insides
         cam.scale = (-1, 1, 1)                                   # the game's handedness
         scene.render.filepath = str(out / f"{name}.png")
         bpy.ops.render.render(write_still=True)
@@ -210,11 +255,15 @@ def render(opts):
     colours(True)
     shoot("pieces-front", centre, (.35, 1, .1), span, on)
     shoot("pieces-back", centre, (-.35, -1, .1), span, on)
-    for name, target, d, width in CLOSE[item]:
+    for name, target, d, width, *extra in CLOSE[item]:
+        if opts.get("only") and opts["only"] not in name:
+            continue
+        o_ = extra[0] if extra else {}
+        shown = on - {bpy.data.objects[n] for n in o_.get("hide", ())}
         colours(False)
-        shoot(f"close-{name}", target, d, width, on)
-        colours(True)
-        shoot(f"close-{name}-pieces", target, d, width, on)
+        shoot(f"close-{name}", target, d, width, shown, o_.get("cut", False))
+        colours(True, o_.get("tags", False))
+        shoot(f"close-{name}-pieces", target, d, width, shown, o_.get("cut", False))
     print("RENDERED", out)
 
 

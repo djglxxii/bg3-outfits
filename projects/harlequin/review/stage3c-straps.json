@@ -5,7 +5,12 @@
    1.2,
    1.8
   ],
-  "top_z": 1.5377
+  "top_z": 1.5377,
+  "cup_ring_from_piping_mm": 14.0,
+  "leads_mm": [
+   4.0,
+   4.0
+  ]
  },
  "side left": {
   "length_mm": 142,
@@ -14,18 +19,52 @@
    1.51
   ]
  },
+ "thigh band left": {
+  "length_mm": 567,
+  "lift_mm": [
+   1.2,
+   1.98
+  ],
+  "z_range": [
+   0.905,
+   0.944
+  ],
+  "leads_mm": [
+   4.0,
+   4.0
+  ],
+  "ring_angles_deg": [
+   -6.2,
+   -170.0
+  ]
+ },
  "garter left": {
   "ring": [
    0.104,
-   0.0897,
+   0.0902,
    0.9453
   ],
+  "angles_deg": {
+   "front": 104.6,
+   "hip": 49.1,
+   "drop": -90.0,
+   "band": [
+    -6.2,
+    -170.0
+   ]
+  },
   "front_mm": 133,
-  "hip_mm": 247,
-  "drop_mm": 98,
+  "hip_mm": 244,
+  "drop_mm": 118,
+  "leads_mm": [
+   4.0,
+   4.0,
+   4.0,
+   9.0
+  ],
   "hip_lift_mm": [
    1.2,
-   4.27
+   1.48
   ]
  },
  "shoulder right": {
@@ -34,7 +73,12 @@
    1.2,
    3.91
   ],
-  "top_z": 1.5376
+  "top_z": 1.5376,
+  "cup_ring_from_piping_mm": 14.0,
+  "leads_mm": [
+   4.0,
+   4.0
+  ]
  },
  "side right": {
   "length_mm": 141,
@@ -43,40 +87,87 @@
    1.51
   ]
  },
+ "thigh band right": {
+  "length_mm": 567,
+  "lift_mm": [
+   1.2,
+   1.97
+  ],
+  "z_range": [
+   0.905,
+   0.944
+  ],
+  "leads_mm": [
+   4.0,
+   4.0
+  ],
+  "ring_angles_deg": [
+   -6.2,
+   -170.1
+  ]
+ },
  "garter right": {
   "ring": [
    -0.104,
-   0.0897,
+   0.0902,
    0.9453
   ],
+  "angles_deg": {
+   "front": 104.6,
+   "hip": 49.1,
+   "drop": -90.0,
+   "band": [
+    -6.2,
+    -170.1
+   ]
+  },
   "front_mm": 133,
-  "hip_mm": 246,
-  "drop_mm": 98,
+  "hip_mm": 243,
+  "drop_mm": 118,
+  "leads_mm": [
+   4.0,
+   4.0,
+   4.0,
+   8.5
+  ],
   "hip_lift_mm": [
    1.2,
-   4.26
+   1.48
   ]
  },
  "hardware_lifts_mm": {
-  "cup ring left": 2.4,
-  "garter ring left": 3.6,
-  "slider left": 0.0,
-  "clip left": 0.0,
-  "cup ring right": 2.4,
-  "garter ring right": 3.6,
-  "slider right": 0.0,
-  "clip right": 0.0
+  "cup ring left": 3.23,
+  "garter ring left": 3.66,
+  "slider left": 2.26,
+  "clip left": {
+   "lift_mm": 2.85,
+   "tilt_deg": 3,
+   "off_welt_mm": 0.18
+  },
+  "button left": 0.35,
+  "cup ring right": 3.31,
+  "garter ring right": 3.66,
+  "slider right": 2.28,
+  "clip right": {
+   "lift_mm": 2.85,
+   "tilt_deg": 4,
+   "off_welt_mm": 0.22
+  },
+  "button right": 0.4
  },
  "triangles": {
-  "straps": 14320,
-  "hardware": 1928
+  "straps": 26152,
+  "hardware": 1344,
+  "garter": 6348
  },
  "self_crossings": {
   "HQ_Motley": 0,
   "HQ_Piping": 0,
   "HQ_Straps": 0,
-  "HQ_Hardware": 0
+  "HQ_Hardware": 0,
+  "HQ_Garter": 0,
+  "HQ_Stocking": 0
  },
  "crossings_between": {},
- "crossings_with_body": "{'HQ_Straps': 0, 'HQ_Hardware': 0}"
+ "crossings_with_body": "{'HQ_Straps': 0, 'HQ_Hardware': 0, 'HQ_Garter': 0}"
 }

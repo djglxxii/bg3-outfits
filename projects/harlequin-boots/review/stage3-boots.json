@@ -3,12 +3,12 @@
  "tris": {
   "HQ_BootUpper": 25598,
   "HQ_BootSole": 15952,
-  "HQ_BootStrap": 3456,
-  "HQ_BootBuckle": 200,
-  "HQ_BootZip": 1168,
-  "HQ_Stocking": 16896
+  "HQ_BootStrap": 7000,
+  "HQ_BootBuckle": 480,
+  "HQ_BootZip": 96,
+  "HQ_Stocking": 18240
  },
- "total_tris": 63270,
+ "total_tris": 67366,
  "crossings_self": {
   "HQ_BootUpper": 0,
   "HQ_BootSole": 0,
@@ -20,7 +20,7 @@
  "crossings_pairs": {},
  "gaps": {
   "stocking_form_mm": 1.27,
-  "upper_stocking_mm": 1.63
+  "upper_stocking_mm": 1.75
  },
  "sole": {
   "edge_sag_mm": 0.05,
@@ -64,7 +64,7 @@
  },
  "strap": {
   "z": 0.228,
-  "buckle_lift_mm": 0.5
+  "buckle_lift_mm": 0.0
  },
  "length": {
   "shoe_y_mm": [

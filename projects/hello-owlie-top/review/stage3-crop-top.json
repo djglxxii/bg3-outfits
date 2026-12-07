@@ -1,11 +1,45 @@
 {
  "tube_cells_closed_over_the_arms": 3599,
  "nipple_bump_removed_mm": 6.6,
- "thread_cards": {
-  "kept": 736,
-  "left_out": 0
+ "short_open_edges_closed": 17,
+ "slivers_collapsed": {
+  "count": 56,
+  "left": 2
  },
- "cut_edges_mm": 2781.3,
+ "open_edges_inside_the_cloth": {
+  "count": 0,
+  "at_mm": []
+ },
+ "inside_let_out": {
+  "vertices": 9,
+  "most_mm": 0.81
+ },
+ "bands": {
+  "binding_mm": 8.0,
+  "hem_band_mm": 27.0,
+  "thickness_mm": {
+   "body": 1.2,
+   "binding": 2.6,
+   "hem_band": 2.4
+  },
+  "faces": {
+   "40": 5726,
+   "42": 2995,
+   "43": 2133,
+   "45": 10854,
+   "46": 2120,
+   "47": 748
+  },
+  "lip_faces_by_tag": {
+   "43": 748,
+   "42": 2120
+  },
+  "raw_edges_left": 0
+ },
+ "cut_edges_mm": {
+  "all": 2778.7,
+  "hem": 683.0
+ },
  "mascot_patch": {
   "art": "projects/hello-owlie/art/mascot/owlie-full.png",
   "centre_cm": [
@@ -23,15 +57,15 @@
   ]
  },
  "top_off_skin_mm": {
-  "min": 1.0,
-  "median": 5.1,
+  "min": 0.6,
+  "median": 4.9,
   "max": 29.1
  },
  "self_crossings": {},
  "crossing_pairs": {},
  "tris": {
-  "HO_CropTop": 16702,
+  "HO_CropTop": 44370,
   "HO_Mascot": 2220
  },
- "seconds": 0.6
+ "seconds": 1.6
 }
