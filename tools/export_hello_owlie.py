@@ -6,6 +6,7 @@ saved. Then tools/make_lods.py gives the item its distance versions.
       -- [--item boots|top|jacket]
   blender.cmd --background --python-exit-code 1 --python tools/make_lods.py -- project=hello-owlie-<boots|top|jacket> write=1
 """
+import os
 import sys
 
 import bpy
@@ -31,7 +32,9 @@ ITEMS = {
 # The item "top, shorts and jacket" (project hello-owlie-jacket, since 2026-11-30): the top's pieces as its Body mesh on
 # the top's maps, the jacket's as its Jacket mesh on the Jacket_ maps (material.json layer_suffix).
 ITEMS["top"][2][0][1][:] = [n_ for n_ in ITEMS["top"][2][0][1] if n_ in bpy.data.objects]     # no rip threads since the openings are hearts
-ITEMS["jacket"] = ("hello-owlie-jacket", ("HO_Top", "HO_Jacket"),
+# HO_JACKET_PROJECT: hello-owlie-jacket-md for the Marvelous Designer test item, exported from its own workbench copy
+# (tools/make_hello_owlie_mdtest_workbench.py, 2026-12-07)
+ITEMS["jacket"] = (os.environ.get("HO_JACKET_PROJECT", "hello-owlie-jacket"), ("HO_Top", "HO_Jacket"),
                    [("Body", ITEMS["top"][2][0][1]),
                     ("Jacket", [n_ for n_ in ("HO_Jacket", "HO_JacketFur", "HO_JacketMascot", "HO_Zip") if n_ in bpy.data.objects])])
 if ONLY not in (None, *ITEMS):
@@ -41,7 +44,9 @@ if ONLY not in (None, *ITEMS):
 # coming out of the knot (136). In the jacket item, the crop top's thicker binding grazes the jacket's lining at the
 # back of each shoulder by 0.12 mm, under the jacket (23): left as it is while an MD jacket is tried (the jacket's
 # review/audit.md).
-JOINTS = {"boots": ({"Body": 136}, {}), "top": ({"Body": 320}, {}), "jacket": ({"Body": 320}, {("Body", "Jacket"): 23})}
+# The Marvelous Designer test jacket (hello-owlie-jacket-md) is clear of the crop top at rest: none (2026-12-07).
+JOINTS = {"boots": ({"Body": 136}, {}), "top": ({"Body": 320}, {}),
+          "jacket": ({"Body": 320}, {} if ITEMS["jacket"][0] == "hello-owlie-jacket-md" else {("Body", "Jacket"): 23})}
 for key, (slug, collections, meshes) in ITEMS.items():
     if ONLY in (None, key):
         xl.export_item(ROOT / "projects" / slug, collections, meshes, body="HUM_F", material="HO_Export", joints=JOINTS[key])

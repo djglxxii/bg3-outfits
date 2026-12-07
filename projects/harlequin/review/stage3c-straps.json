@@ -19,25 +19,6 @@
    1.51
   ]
  },
- "thigh band left": {
-  "length_mm": 567,
-  "lift_mm": [
-   1.2,
-   1.98
-  ],
-  "z_range": [
-   0.905,
-   0.944
-  ],
-  "leads_mm": [
-   4.0,
-   4.0
-  ],
-  "ring_angles_deg": [
-   -6.2,
-   -170.0
-  ]
- },
  "garter left": {
   "ring": [
    0.104,
@@ -47,11 +28,7 @@
   "angles_deg": {
    "front": 104.6,
    "hip": 49.1,
-   "drop": -90.0,
-   "band": [
-    -6.2,
-    -170.0
-   ]
+   "drop": -90.0
   },
   "front_mm": 133,
   "hip_mm": 244,
@@ -87,25 +64,6 @@
    1.51
   ]
  },
- "thigh band right": {
-  "length_mm": 567,
-  "lift_mm": [
-   1.2,
-   1.97
-  ],
-  "z_range": [
-   0.905,
-   0.944
-  ],
-  "leads_mm": [
-   4.0,
-   4.0
-  ],
-  "ring_angles_deg": [
-   -6.2,
-   -170.1
-  ]
- },
  "garter right": {
   "ring": [
    -0.104,
@@ -115,11 +73,7 @@
   "angles_deg": {
    "front": 104.6,
    "hip": 49.1,
-   "drop": -90.0,
-   "band": [
-    -6.2,
-    -170.1
-   ]
+   "drop": -90.0
   },
   "front_mm": 133,
   "hip_mm": 243,
@@ -156,7 +110,7 @@
   "button right": 0.4
  },
  "triangles": {
-  "straps": 26152,
+  "straps": 16880,
   "hardware": 1344,
   "garter": 6348
  },

@@ -8,11 +8,12 @@
     1,
     0,
     0,
-    26
+    27
   ],
   "projects": [
     "hello-owlie-top",
     "hello-owlie-jacket",
+    "hello-owlie-jacket-md",
     "hello-owlie-boots"
   ]
 }

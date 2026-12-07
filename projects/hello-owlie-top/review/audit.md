@@ -18,6 +18,11 @@ measurements on the workbench pieces (2026-12-06).
 
 The renders cull back faces; this item draws both sides in game (`CHAR_BASE_AlphaTest_2S`).
 
+Build 1.0.0.28, 2026-12-07: the belt's eyelets run through the maker's badge (the user: "I'd prefer the rivet holes
+punching through the badge"). Six eyelets added in the gap the badge left, the same rings as the rest
+(`tools/create_hello_owlie_shorts_details.py`); every old eyelet is where it was (0 mm) and nothing else in the mesh
+changed. Seen: `eyelets-through-badge/badge.png`. The rest of this review stands.
+
 ## Design
 
 - What it is, in plain words: a scoop-neck knit crop top, lined, with bound neck and armholes, a hem band and a
@@ -173,5 +178,5 @@ Differences from the source it listed: the crop top's colour (dyed in game), the
 motifs (the user's choice, 2026-11-30), the square ring on the band (as in the source).
 
 <!-- audited-meshes
-HUM_F.glb 9a2369fa527e084409ea288da78ba8dfdfe9b988184112561a40b03fd2651417
+HUM_F.glb 7dcb484e92451818b9536829065ca8d2db86f2666547e80a0aa62eda24c2b1f5
 -->

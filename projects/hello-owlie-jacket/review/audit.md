@@ -20,6 +20,10 @@ removed, as the item masks upperarm and lowerarm), `audit-poses-HUM_F.json` and 
 measurements on the workbench (2026-12-06). The jacket draws one-sided in game (`CHAR_BASE_AlphaTest`, the top's
 pieces two-sided through `two_sided_suffix`), so the renders' culled back faces are what the game shows.
 
+Build 1.0.0.28, 2026-12-07: the jacket is unchanged; the item's top pieces changed only by six belt eyelets added
+through the maker's badge (the user's request; `projects/hello-owlie-top/review/audit.md`). The rest of this review
+stands.
+
 ## Design
 
 - What it is, in plain words: a cropped jacket worn open, cut from Larian's HUM_F_CLT_Jacket_C at its own thickness
@@ -115,5 +119,5 @@ choice to drop the padding, 2026-11-30); one large back patch where the source h
 choice, 2026-11-29).
 
 <!-- audited-meshes
-HUM_F.glb d5999ea7a40f777248330b539fc945ee3a1cacf21b2f6121a7a3e3629e1a8c57
+HUM_F.glb 9e137190ff90ae5f8f38c384bd6e22a3ca3bcd92a3892d39ea502134a7be0234
 -->

@@ -46,6 +46,7 @@ and "Pop Princess Marvelous Designer warmers 1.0.0.8".
 - `import_avatar` refuses on 2025.2; `ImportOBJ` with scale 1000 and axes 0/1/2 takes the +z HUM_F OBJ.
 - The API can't press a fold (Fold Arrangement and fold angle are GUI-only), can't set fabric physics (presets only)
   and moves vertices but not curve handles. A pressed fold survives later point moves, new pieces and a fabric change.
+- **Dialogs no longer hold the bridge** (2026-12-07): `scripts/md_dialog_watch.py` closes any window MD opens owned by its main window (MD titles its message boxes like the main window; the "Information" heading is drawn by Qt), saves a picture of it (PrintWindow: a screen grab of Qt's window came out black), and `mdsew.md` runs it around every call, returning what it closed as reply["dialogs"]. A provoked tracer refusal: closed in about a second, the call back in 0.5 s instead of 600. Calls made through the md-mcp tools directly are not covered: run `python .claude/skills/bg3-outfit-blender/scripts/md_dialog_watch.py` in the background for those.
 - Calls that open a dialog block the bridge: `ExportFabric`, `ImportPatternJSON` (it crashed MD), a pattern outline
   that crosses itself. Use `ImportZprj`, not `ImportFile`, for a project.
 - A mirrored piece needs a mirrored partner (cuff and sleeve, sleeve and body), or the seam stands up as a ridge.

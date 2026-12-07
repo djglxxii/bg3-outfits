@@ -1,5 +1,5 @@
 {
-  "garment": "construction: HQ_BootUpper, HQ_BootSole, HQ_BootStrap, HQ_BootBuckle, HQ_BootZip, HQ_Stocking, HQ_Garter",
+  "garment": "construction: HQ_BootUpper, HQ_BootSole, HQ_BootStrap, HQ_BootBuckle, HQ_BootZip, HQ_Stocking",
   "checks": [
     {
       "status": "warn",
@@ -65,16 +65,6 @@
       "status": "warn",
       "check": "HQ_Stocking: edges closed",
       "detail": "4 open edge loop(s), 1496 mm in all: each is a raw cut unless it is turned, bound or hidden under another piece. Longest: 534 mm at x -101 y -3 z 842 mm; 534 mm at x +101 y -3 z 842 mm; 214 mm at x -96 y -57 z 190 mm; 214 mm at x +96 y -57 z 190 mm"
-    },
-    {
-      "status": "ok",
-      "check": "HQ_Garter: thickness",
-      "detail": "100% of the piece has a back layer, median 1.1 mm apart"
-    },
-    {
-      "status": "ok",
-      "check": "HQ_Garter: edges closed",
-      "detail": "no raw edges"
     }
   ],
   "metrics": {},
@@ -138,20 +128,11 @@
       "open_edge_loops": 4,
       "open_edge_mm": 1495.7,
       "edges_meeting_mm": {}
-    },
-    "HQ_Garter": {
-      "vertices": 3186,
-      "triangles": 6348,
-      "back_layer_percent": 99.6,
-      "thickness_mm_median": 1.09,
-      "open_edge_loops": 0,
-      "open_edge_mm": 0,
-      "edges_meeting_mm": {}
     }
   },
   "summary": {
     "fail": 0,
     "warn": 7,
-    "ok": 8
+    "ok": 6
   }
 }

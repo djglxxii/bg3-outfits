@@ -52,7 +52,7 @@
   }
  },
  "eyelets": {
-  "count": 34,
+  "count": 40,
   "across_mm": 9.2,
   "proud_mm": 1.0
  },
@@ -87,7 +87,7 @@
   "HO_Belt": 2116,
   "HO_Buckle": 2432,
   "HO_Loops": 728,
-  "HO_Eyelets": 2380,
+  "HO_Eyelets": 2800,
   "HO_Yoke": 640,
   "HO_BackPockets": 3412,
   "HO_PocketEdges": 240,
@@ -97,6 +97,6 @@
   "HO_PocketBags": 432,
   "HO_Fringe": 308
  },
- "tris_total": 19158,
- "seconds": 0.8
+ "tris_total": 19578,
+ "seconds": 1.1
 }

@@ -2,7 +2,14 @@
 
 The questions and rules: docs/garment-review.md. Replace every TODO, then `python outfit.py audit harlequin-boots --stamp`.
 
-Build 1.0.0.22, 2026-12-07: the reshaped calf again (`pump` at 0.55, as through 1.0.0.19). The user: "With the new
+Build 1.0.0.23, 2026-12-07: the garter (drop strap, connector ring, clip and button per leg) is the Motley's again,
+as through 1.0.0.19, and the Motley's thigh band is gone. The user: "remove the extra garter hardware and revert back
+to what matched the original source image ... we'll accept that these items go together and aren't meant to split
+apart". No piece of this item reshaped: the boot and stocking are as in 1.0.0.22 (reshaped calf, knee creases). The
+garter's clip still sits on this item's welt; its rows are in `projects/harlequin-motley/review/audit.md`. At rest: no
+crossings. Poses on both rigs: the stocking's pairs as in 1.0.0.22; the garter's crossings left with it.
+
+Before that: build 1.0.0.22, 2026-12-07: the reshaped calf again (`pump` at 0.55, as through 1.0.0.19). The user: "With the new
 garter clip strap in place, we can actually go back to the original modified lower leg, couldn't we? Because with this
 change they effectively become detached items." Since 1.0.0.21 the Motley ends at its thigh band, so nothing of another
 item lies below the thigh; the stocking, boot and garter are all this item's and are built on the one leg. `pump` moves
@@ -25,7 +32,7 @@ faults. The user said "go ahead with your recommended fixes": the welt (fault 1)
 leg's hollows. Both are in 1.0.0.19. 1.0.0.17 added the stockings' knee creases (maps only). The 1.0.0.15 record is in
 git (`21a1321`).
 
-Evidence: `construction-check.json`, `renders-1020/` (60 views, the garter's four close-ups new; `renders-1019/` 52 views and two textured ones, `tools/render_harlequin_garment_review.py`),
+Evidence: `construction-check.json`, `renders-1023/` (60 views; the garter's close-ups show the Motley's garter on the welt; `renders-1020/` and `renders-1022/` before; `renders-1019/` 52 views and two textured ones, `tools/render_harlequin_garment_review.py`),
 `audit-poses-HUM_F.json` and `audit-poses-ELF_F.json` (`tools/check_harlequin_boots_poses.py`, the human's and the
 elf's idle, walk, run and sprint), `lods.json`, and the build report of `tools/create_harlequin_boots.py`.
 
@@ -34,9 +41,9 @@ elf's idle, walk, run and sprint), `lods.json`, and the build report of `tools/c
 - What it is, in plain words: patent ankle boots on a low platform and a stiletto heel, worn over opaque thigh-high
   stockings, each topped with a folded welt. Each boot has a buckled strap round the ankle (with a keeper and a back
   carrier) and a zip on the inner side.
-- Its part of the costume: the bottom half, the camp shoes: the footwear, the stockings fitted inside it and the
-  garter that holds each stocking (since 1.0.0.20). The garter's drop strap loops round the Motley's thigh ring; worn
-  with another top, it hangs from its own loop.
+- Its part of the costume: the bottom half, the camp shoes: the footwear and the stockings fitted inside it. The
+  Motley's garter clips each stocking at the front; the two items are one costume (the user, 2026-12-07), and worn
+  without the Motley the stockings stay up by their welts.
 - Could it be cut and sewn; what each piece is made of: the upper is patent leather lasted to a moulded sole with a
   platform and heel. The strap is leather, the buckle metal, and the zip is set in the inner side. The stockings are
   an opaque knit, the welt doubled and folded.
@@ -45,9 +52,8 @@ elf's idle, walk, run and sprint), `lods.json`, and the build report of `tools/c
   does, and the garter clips it at the front.
 - When she moves, what keeps each resting or lapped piece in place: the boot is rigid on the foot (ankle and toe
   bones), its collar on the shin. The stocking keeps the leg's weights (the body's own leg since 1.0.0.20: Knee 0.8,
-  Ankle 0.2 in the boot), and the strap and buckle keep the boot's. The garter is weighted as the Motley's straps it
-  hangs from (`tools/skin_harlequin_motley.py`): its strap on the skin, its connector, clip and button rigid on it, its
-  loop stiffened to the ring's weights. The game hides the feet, shins and knees under this
+  Ankle 0.2 in the boot), and the strap and buckle keep the boot's. The Motley's garter clip
+  takes the welt's own weights, so it moves with it. The game hides the feet, shins and knees under this
   item.
 - In the game's loops, human and elf (most new crossing pairs per loop), the same as 1.0.0.15 in every loop (and
   1.0.0.19's identical to 1.0.0.16's: the boot is rigid on the ankle and moved only outward, away from the stocking):
@@ -102,7 +108,6 @@ elf's idle, walk, run and sprint), `lods.json`, and the build report of `tools/c
 | Ankle strap (HQ_BootStrap) | rigid | its start sewn under the buckle's back bar on the outer side; a carrier sewn to the shaft 64 mm behind the buckle | over the upper and the zip; the tongue end in under the buckle's front bar, up through the frame over the prong's hinge, then over its own start through a keeper | closed, 1.5 mm (91% with a back layer), 12 mm wide, 280 mm long | rounded long edges; a rounded tip | the tip, past the keeper |
 | Buckle (HQ_BootBuckle) | rigid | the strap's start, sewn round its back bar | over the strap's start | closed frame 15 x 17 mm, 1.6 mm, with a prong through the strap resting on the front bar | round | - |
 | Zip (HQ_BootZip) | rigid | the chain is set in the upper, inner side, z 0.094-0.250, painted (no mesh since 1.0.0.19); the pull tab, the only modelled part, at the chain's top, 0.35 mm off the upper | the chain under the strap; the pull over the upper | the pull a closed tab 4.4 x 9 mm, 1.5 mm; the chain in the maps: gold teeth 2.5 mm across, a dark groove 0.55 mm each side, the patent's edges rounding down into it over 1 mm, a gold bottom stop 2.5 mm tall (fault 3) | the pull closed; the chain flush | the bottom stop, 94 mm above the floor; the pull at the top |
-| Garter (HQ_Garter), since 1.0.0.20 | hangs, taut | per leg: its top loop round the Motley's thigh ring; its clip on the stocking's welt | over the welt (the clip tilted out 3-4 degrees to clear it by 0.18-0.22 mm; its button lifted 0.35 mm over the band); the drop strap under the connector ring's bars, looped and stitched back at each | strap closed, with an underside; wire loops 1.6-2 mm | the strap's loops stitched back on themselves | the clip on the welt; the loop round the ring |
 | Stocking (HQ_Stocking) | tight | its own stretch and the welt's grip; the Motley's garter clip at the front | under the boot's collar (1.63 mm inside it) and running down inside the boot to z 0.190; under the garter clip's loop at the front of the welt | one knit layer; the welt doubled, 1.8 mm, folded over a half-round crown and turned down 6 mm inside | the welt's fold at the top; its turned-down inner end lies against the thigh; bottom inside the boot | the welt's fold at z 0.849 |
 
 Construction check (`construction-check.json`), 7 warnings, each answered:
@@ -142,6 +147,12 @@ The boot opens at the zip on the inner side, from 94 mm above the floor to the c
 pulled out of the keeper, off the prong and back through the frame, so it comes off the zip. The stockings pull on.
 
 ## Independent review
+
+2026-12-07, the garment-reviewer agent on 1.0.0.23 (`renders-1023/`, the garter gone back to the Motley). Nothing
+new to this change: the welt standing off the thigh at its top (the welt's flare, unchanged since 1.0.0.16), the prong
+over the strap and the strap off the shaft at the buckle, the carrier: each answered in the reviews below and passed
+in game through 1.0.0.19. Knee creases are in the maps (1.0.0.17), not in the clay. The drop strap standing up with
+its loop round nothing, raised on 1.0.0.22, is gone with the garter.
 
 2026-12-07, the garment-reviewer agent on 1.0.0.22 (`renders-1022/`, the reshaped calf again). Its faults, and the
 answers: the clip's button bare inside the loop (in the clay it is the garter's mesh; it is painted as the stocking
@@ -224,5 +235,5 @@ collar's top; a thinner platform; creased vamps; a different colour on each stoc
 at the clay stage (the user, 2026-12-01: "I kinda like the clay model as shown").
 
 <!-- audited-meshes
-HUM_F.glb c3c2c08454eb8239954d862ad1382884d2b074a1ba19a73a6bc35b10eee5ac27
+HUM_F.glb 3ce31e0487be47fee104e5bd83d6ddd2bad685b38536fac878f29b4cf9993d0f
 -->

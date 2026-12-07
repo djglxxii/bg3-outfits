@@ -1,5 +1,5 @@
 {
-  "garment": "construction: HQ_Motley, HQ_Piping, HQ_Straps, HQ_Hardware, HQ_Choker",
+  "garment": "construction: HQ_Motley, HQ_Piping, HQ_Straps, HQ_Hardware, HQ_Garter, HQ_Choker",
   "checks": [
     {
       "status": "ok",
@@ -34,7 +34,7 @@
     {
       "status": "warn",
       "check": "HQ_Straps: cord ends",
-      "detail": "7 end(s) reach nothing within 4 mm: each needs a knot, an eyelet, a bow, a tassel or an aglet as its own part, or to run into the piece it ties (a finished end modelled in one piece with the cord also lands here; name it in the review). At x +97 y +50 z 1482 mm; x +101 y +37 z 1493 mm; x +87 y +88 z 948 mm; x +120 y +91 z 946 mm; x -102 y +50 z 1481 mm; x -107 y +36 z 1491 mm"
+      "detail": "3 end(s) reach nothing within 4 mm: each needs a knot, an eyelet, a bow, a tassel or an aglet as its own part, or to run into the piece it ties (a finished end modelled in one piece with the cord also lands here; name it in the review). At x +97 y +50 z 1482 mm; x +101 y +37 z 1493 mm; x -103 y +37 z 1492 mm"
     },
     {
       "status": "warn",
@@ -44,6 +44,16 @@
     {
       "status": "ok",
       "check": "HQ_Hardware: edges closed",
+      "detail": "no raw edges"
+    },
+    {
+      "status": "ok",
+      "check": "HQ_Garter: thickness",
+      "detail": "100% of the piece has a back layer, median 1.1 mm apart"
+    },
+    {
+      "status": "ok",
+      "check": "HQ_Garter: edges closed",
       "detail": "no raw edges"
     },
     {
@@ -81,20 +91,29 @@
       }
     },
     "HQ_Straps": {
-      "vertices": 13100,
-      "triangles": 26152,
-      "back_layer_percent": 99.4,
+      "vertices": 8460,
+      "triangles": 16880,
+      "back_layer_percent": 99.1,
       "thickness_mm_median": 1.09,
       "open_edge_loops": 0,
       "open_edge_mm": 0,
       "edges_meeting_mm": {},
-      "cord_ends_free": 7
+      "cord_ends_free": 3
     },
     "HQ_Hardware": {
       "vertices": 672,
       "triangles": 1344,
       "back_layer_percent": 0.0,
       "thickness_mm_median": null,
+      "open_edge_loops": 0,
+      "open_edge_mm": 0,
+      "edges_meeting_mm": {}
+    },
+    "HQ_Garter": {
+      "vertices": 3186,
+      "triangles": 6348,
+      "back_layer_percent": 99.6,
+      "thickness_mm_median": 1.09,
       "open_edge_loops": 0,
       "open_edge_mm": 0,
       "edges_meeting_mm": {}
@@ -112,6 +131,6 @@
   "summary": {
     "fail": 0,
     "warn": 3,
-    "ok": 8
+    "ok": 10
   }
 }

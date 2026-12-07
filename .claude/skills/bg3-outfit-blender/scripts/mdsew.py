@@ -24,27 +24,50 @@ The method is references/marvelous-designer.md §8; the MD 2025.2 quirks behind 
 Units: MD's 2D board and its OBJ exports are mm; its OBJs are +Y up, +Z front. The workbench is metres, +Z up, +Y front.
 """
 import json
+import os
 import socket
+import tempfile
 import uuid
+from pathlib import Path
 
 import numpy as np
 
 PORT = 7421
 
 
-def md(code, timeout=600, port=PORT):
+def md(code, timeout=600, port=PORT, watch=True):
     """Run `code` in Marvelous Designer through the md-mcp listener; what the code leaves in `result` comes back as
-    reply["result"], an exception as reply["error"]. A timeout does not cancel the run in MD."""
-    s = socket.create_connection(("127.0.0.1", port), timeout=timeout)
-    s.sendall((json.dumps({"id": uuid.uuid4().hex, "method": "execute_python", "params": {"code": code}}) + "\n").encode())
-    buf = b""
-    while not buf.endswith(b"\n"):
-        c = s.recv(1 << 20)
-        if not c:
-            break
-        buf += c
+    reply["result"], an exception as reply["error"]. A timeout does not cancel the run in MD.
+
+    While it runs, `md_dialog_watch` closes any pop-up MD opens (the UV tracer's "Could not recognize UV borderline" and
+    the like hold the bridge until someone clicks OK; the user, 2026-12-07: "I might be away and fear you'll be stuck").
+    What it closed comes back as reply["dialogs"], each with a picture in MD_DIALOG_LOG (default: <temp>/md-dialogs)."""
+    w = None
+    if watch:
+        try:
+            import md_dialog_watch
+            w = md_dialog_watch.Watch(os.environ.get("MD_DIALOG_LOG") or Path(tempfile.gettempdir()) / "md-dialogs")
+        except Exception:                   # not on Windows: run without it
+            w = None
+    if w:
+        w.__enter__()
+    try:
+        s = socket.create_connection(("127.0.0.1", port), timeout=timeout)
+        s.sendall((json.dumps({"id": uuid.uuid4().hex, "method": "execute_python", "params": {"code": code}}) + "\n").encode())
+        buf = b""
+        while not buf.endswith(b"\n"):
+            c = s.recv(1 << 20)
+            if not c:
+                break
+            buf += c
+    finally:
+        if w:
+            w.__exit__(None, None, None)
     r = json.loads(buf)
-    return r.get("result", r)
+    r = r.get("result", r)
+    if w and w.closed and isinstance(r, dict):
+        r["dialogs"] = w.closed
+    return r
 
 
 def md_vars(**names):
@@ -241,7 +264,55 @@ def traced_on_outline(outline, piece):
     return [(i, piece["lens"][i], pr[i][1], pr[(i + 1) % n][1]) for i in range(n)], max(d for d, _ in pr), scale, cum[-1]
 
 
-def seam_runs(lines, total, corners, c1, c2):
+def uv_winding(obj_path):
+    """+1 or -1: which way round a piece OBJ's faces run in its UVs (the median over its faces). MD's tracer lists the
+    piece's lines the same way round as this: the Hello Owlie jacket's fronts (+1) read forwards against their drafted
+    outlines and its sleeves (-1) backwards (2026-12-07). `sew_by_position(..., prefer=...)` takes it per piece for
+    the pieces that read the same either way (a cuff, a band, a back that is its own mirror)."""
+    VT, F = [], []
+    for line in open(obj_path, encoding="utf-8", errors="replace"):
+        if line.startswith("vt "):
+            VT.append([float(t) for t in line.split()[1:3]])
+        elif line.startswith("f "):
+            F.append([int(t.split("/")[1]) - 1 for t in line.split()[1:]])
+    VT = np.array(VT)
+    s = [np.sign((VT[f[1]][0] - VT[f[0]][0]) * (VT[f[2]][1] - VT[f[0]][1]) -
+                 (VT[f[2]][0] - VT[f[0]][0]) * (VT[f[1]][1] - VT[f[0]][1])) for f in F]
+    return int(np.sign(np.median(s)) or 1)
+
+
+def traced_by_arc(outline, piece, tol=4.0, prefer=0):
+    """`traced_on_outline` without the 2D fit: each MD line placed along the drafted outline by distance alone. MD's
+    piece is the draft scaled evenly (the tracer keeps the shape, `shrinkage`), so its points' distances round the
+    outline, scaled to the draft's length, line up with the draft's corners whatever way MD turned or mirrored the piece
+    on its board. The direction and starting place are the ones that put the most MD points on draft corners (within
+    `tol` mm). For pieces the box fit misplaces (the Hello Owlie jacket's fronts, 16 mm off, 2026-12-07)."""
+    ring, cum, cpos = edge_params(outline)
+    T = cum[-1]
+    lens = np.array(piece["lens"], float)
+    k = T / lens.sum()
+    u = np.concatenate([[0], np.cumsum(lens * k)])[:-1]
+    C = np.array(sorted(cpos.values()))
+
+    def circ(d):
+        return np.abs((d + T / 2) % T - T / 2)
+    best = None
+    for sgn in (1, -1):
+        p = sgn * u
+        for o in {float((c - q) % T) for c in C for q in p}:
+            r = circ((p + o)[:, None] - C[None, :]).min(axis=0)      # each draft corner's nearest MD point
+            score = (int((r < tol).sum()), int(sgn == prefer), -float(np.sort(r)[:len(C)].sum()))
+            if best is None or score > best[0]:
+                best = (score, sgn, o, r)
+    _, sgn, o, r = best
+    piece["_arc_sign"] = sgn
+    s = (sgn * u + o) % T
+    n = len(s)
+    lines = [(i, piece["lens"][i], float(s[i]), float(s[(i + 1) % n])) for i in range(n)]
+    return lines, float(r.max()), np.array([k, k]), T
+
+
+def seam_runs(lines, total, corners, c1, c2, slack=4.0):
     """The traced lines lying along the drafted edge c1 -> c2, each as (index, length, t0, t1) with t from 0 at c1 to 1
     at c2, in the line's own direction; and the edge's length."""
     a, b = corners[c1], corners[c2]
@@ -259,7 +330,7 @@ def seam_runs(lines, total, corners, c1, c2):
     out = []
     for i, n, s0, s1 in lines:
         t0, t1 = t_of(s0), t_of(s1)
-        if -1e-3 <= min(t0, t1) and max(t0, t1) <= 1 + 4 / L and abs(abs(t1 - t0) * L - n) < max(3.0, .05 * n):
+        if -slack / L + 4 / L - 1e-3 <= min(t0, t1) and max(t0, t1) <= 1 + slack / L and abs(abs(t1 - t0) * L - n) < max(3.0, .05 * n):
             out.append((i, n, t0, t1))
     return out, L
 
@@ -293,14 +364,22 @@ def shrinkage(fit, order):
     return [round(100 * float(np.mean(fit[n]["scale"])), 2) for n in order]
 
 
-def sew_by_position(outlines, placed, order, seams):
+def sew_by_position(outlines, placed, order, seams, by="box", slack=4.0, prefer=None):
     """PAIRS for SIMULATE from the traced pieces. placed: READ_LINES's pieces in MD's `order` (`placed_order`); seams as
     for `build_plan`. Returns (pairs, fit, report): fit has each piece's lines, worst point distance (mm), scale and
     outline length; report one line per seam with how much of each side was sewn and the lines left (the 2-5 mm bits
     at corners stay unsewn). No traced line goes into two seams."""
     fit = {}
+    prefer = prefer or {}
     for n, pc in zip(order, placed):
-        lines, e, sc, total = traced_on_outline(outlines[n], pc)
+        if by == "arc":
+            # a piece that reads the same mirrored (a cuff: a symmetric trapezoid) ties both ways round: prefer[n] (its
+            # OBJ's `uv_winding`) says which (two identical cuffs were read opposite ways and one was sewn on turned,
+            # 2026-12-07)
+            lines, e, sc, total = traced_by_arc(outlines[n], pc, prefer=prefer.get(n, 0))
+            pc.pop("_arc_sign", None)
+        else:
+            lines, e, sc, total = traced_on_outline(outlines[n], pc)
         # the importer scales a piece to the area it was placed at (`shrinkage` undoes it in the simulation); compare
         # its lines with the draft's at the draft's scale
         k = float(np.mean(sc))
@@ -308,8 +387,10 @@ def sew_by_position(outlines, placed, order, seams):
         fit[n] = dict(lines=lines, worst=e, scale=sc, total=total)
     pairs, report, used = [], [], set()
     for a, a1, a2, b, b1, b2 in seams:
-        A, La = seam_runs(fit[a]["lines"], fit[a]["total"], edge_params(outlines[a])[2], a1, a2)
-        B, Lb = seam_runs(fit[b]["lines"], fit[b]["total"], edge_params(outlines[b])[2], b1, b2)
+        # slack: how far (mm) a traced line may run past the seam's ends (a notch's short lines shift MD's line ends
+        # 7-8 mm, so the jacket's lines ran past them, 2026-12-07)
+        A, La = seam_runs(fit[a]["lines"], fit[a]["total"], edge_params(outlines[a])[2], a1, a2, slack)
+        B, Lb = seam_runs(fit[b]["lines"], fit[b]["total"], edge_params(outlines[b])[2], b1, b2, slack)
         pp, (la, lb) = pair_runs(A, B)
         for x, y, _ in pp:
             for key in ((a, x[0]), (b, y[0])):

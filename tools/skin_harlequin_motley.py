@@ -180,9 +180,9 @@ for c in sorted(set(vcomp.values())):
     pieces.append((centre, radius, wc))
     for i in ids:
         hwW[i] = dict(wc)
-# The garter (the drop straps, their connector rings, clips and buttons) is the shoes item's since 1.0.0.20 (the user,
-# 2026-12-07) but is made by the straps script and weighted here, as the straps it hangs from: its straps on the skin,
-# its hardware rigid on them, and the loop round the Motley's thigh ring stiffened to the ring's weights as before.
+# The garter (the drop straps, their connector rings, clips and buttons): its own object, exported with the Motley (in
+# the shoes item 1.0.0.20-1.0.0.22, the Motley's again from 1.0.0.23): its straps on the skin, its hardware rigid on
+# them, the clips with the welt, and the loop round the thigh ring stiffened to the ring's weights.
 go = bpy.data.objects.get("HQ_Garter")
 if go is not None:
     GV = sl.world_verts(go)

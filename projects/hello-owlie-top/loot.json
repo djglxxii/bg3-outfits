@@ -1,13 +1,14 @@
 {
   "delivery": "container",
   "name": "Hello Owlie Gift Bag",
-  "description": "Open this bag to find the Hello Owlie Top and Shorts, the Top, Shorts and Jacket, and the Boots.",
+  "description": "Open this bag to find the Hello Owlie Top and Shorts, the Top, Shorts and Jacket (and its test version B), and the Boots.",
   "template_uuid": "8d1d43c7-dc9f-4cf5-a616-158e451ce713",
   "display_handle": "h809e09b6gc036g49c4gaa3cgde1b0fdff02f",
   "description_handle": "h58393320gd59bg49ccg8e32gc7ea2f1ea8c3",
   "items": [
     "ARM_HelloOwlieTop",
     "ARM_HelloOwlieJacket",
+    "ARM_HelloOwlieJacketB",
     "ARM_HelloOwlieBoots"
   ],
   "icon_frame": "#CE84A2"

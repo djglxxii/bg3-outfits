@@ -36,3 +36,4 @@ projects/pop-princess-test-hike990/art/mesh/HUM_F.glb
 # Rebuild with tools/create_kunoichi_footwear.py, the skin, UV and texture stages, tools/export_kunoichi.py --item footwear
 # and tools/make_lods.py.
 projects/kunoichi-footwear/art/mesh/HUM_F.glb
+projects/hello-owlie-jacket-md/art/mesh/HUM_F.glb

@@ -2,14 +2,22 @@
 
 The questions and rules: docs/garment-review.md. Replace every TODO, then `python outfit.py audit harlequin-motley --stamp`.
 
-Build 1.0.0.21, 2026-12-07: a thigh band round each thigh, both ends looped round the garter ring (the user, of the
+Build 1.0.0.23, 2026-12-07: back to the source's harness. The user: "I think I prefer our original version of the
+leggings / bottom and top instead of having to create all this extra hardware ... remove the extra garter hardware and
+revert back to what matched the original source image", then "we'll accept that these items go together and aren't
+meant to split apart". The thigh bands are gone and the garter (drop strap, connector ring, clip and button per leg) is
+this item's again, as through 1.0.0.19; the strap script makes it exactly as then (`--thigh-band=1` would bring the
+band back). Every other fix of the reviews stays. Worn without the Heels and Stockings, the clips hang free at the
+thigh: accepted, the two items are one costume.
+
+Before that: build 1.0.0.21, 2026-12-07: a thigh band round each thigh, both ends looped round the garter ring (the user, of the
 harness worn without the stockings: "this bothers me. I think we need to add a thigh band to mask this"). Nothing else
 moved: the ring's lift (3.66 mm) and every other strap are as in 1.0.0.20. Before that: build 1.0.0.20, 2026-12-07: the garter's drop straps, connector rings, clips and buttons moved to the Heels and Stockings item (the user: "the stockings/garter/boot go to camp shoes"); this item keeps the front and hip garter straps and the thigh rings. Before that: build 1.0.0.16, 2026-12-06 (mesh); 1.0.0.19 painted the choker's clasp (fault 8, maps only); its GLB was restamped twice in 1.0.0.19 after the boots' export rewrote it and the distance versions were rebuilt (not byte-repeatable), with no Motley piece changed. The after-the-fact review
 of 1.0.0.15 (passed in game on every Body Type 1 race) found eight faults. The user said "go ahead with your recommended
 fixes": every fault except the choker's clasp (fault 8, left by my recommendation, then painted on the user's word). Measured again before fixing, two were not what the first measure said (fault 5 wholly,
 fault 4 partly); see below. The 1.0.0.15 record is in git (`21a1321`).
 
-Evidence: `construction-check.json` (`check_garment.py --construction`), `renders-1016/` (58 views,
+Evidence: `construction-check.json` (`check_garment.py --construction`), `renders-1023/` (58 views; `renders-1016/` to `renders-1021/` before,
 `tools/render_harlequin_garment_review.py`), `audit-poses-<rig>-<loop>.json` (the human's and the elf's idle, walk,
 run and sprint, `tools/check_harlequin_motley_poses.py`), `lods.json`, and the build reports of
 `tools/create_harlequin_motley.py`, `create_harlequin_straps.py` and `create_harlequin_choker.py`.
@@ -18,24 +26,19 @@ run and sprint, `tools/check_harlequin_motley_poses.py`), `lods.json`, and the b
 
 - What it is, in plain words: a high-cut stretch-satin bodysuit with a deep V neck, open sides and a low back, piped
   in gold on every edge. Thin gold shoulder straps cross once at the back and run down to the top of the seat, and one
-  strap crosses each open side. Garter straps run from the hips and the front to a ring on each thigh, and a band of the same strap round the
-  thigh holds the ring (since 1.0.0.21); the drop strap
-  from the ring to the stocking's clip belongs to the stockings item since 1.0.0.20. A gold choker carries a diamond pendant. The pattern, the slanted band, its
+  strap crosses each open side. Garter straps run from the hips and the front to a ring on each thigh, and a drop strap from the ring, through a
+  connector ring, to a clip on the stocking's top band (as in the source; in the stockings item 1.0.0.20-1.0.0.22). A gold choker carries a diamond pendant. The pattern, the slanted band, its
   edging and the centre seams are painted in the texture (the user, 2026-12-01: "paint the interior lines and the
   band").
-- Its part of the costume: the top half, the camp clothes. Since 1.0.0.20 it stands on its own: worn without the Heels
-  and Stockings, its garter harness ends at the thigh rings, each held by its thigh band, so the straps pull against the band and
-  stay taut with nothing below them (1.0.0.20 left them with nothing to pull against: the reviewer's point, which the
-  user agreed with). The
-  stockings item hangs its drop straps from those rings.
+- Its part of the costume: the top half, the camp clothes, worn with the Heels and Stockings, whose stockings its
+  garter holds up. The two are one costume (the user, 2026-12-07); worn alone its clips hang free on the thigh.
 - Could it be cut and sewn; what each piece is made of: the bodysuit is stretch satin, cut in two halves and seamed
   down the centre front and back. Its edges are turned under and piped, and the crotch is a gusset between the legs.
   The straps are flat gold elastic, 8 mm wide (the side straps 6), 1.1 mm thick. The rings and connectors are metal
   wire, and the choker is a stiff gold band with a clasp.
 - Would a garment designer do it this way; what each piece is for: the shoulder straps hold the cups up and, crossed,
   keep the low back from gaping. The side straps hold the front and back together across the open sides, and the
-  garters hold the stockings. The thigh bands anchor the rings, so the
-  harness is taut without the stockings. The piping finishes and stiffens the edges. The connector rings let a strap be changed
+  garters hold the stockings. The piping finishes and stiffens the edges. The connector rings let a strap be changed
   or lengthened, as a lingerie maker uses them.
 - When she moves, what keeps each resting or lapped piece in place: the bodysuit is skin tight and keeps the body's
   weights. The piping is on the bodysuit's weights. Every strap grows out of the piping and takes its weights there
@@ -53,6 +56,11 @@ run and sprint, `tools/check_harlequin_motley_poses.py`), `lods.json`, and the b
 
 ## Fit
 
+- 1.0.0.23, the garter back on the Motley, against 1.0.0.22 (human / elf, deepest): the drop strap into the body,
+  walk 0.8/1.0 mm, run 1.8/2.0, sprint 3.5/3.1, the same as through 1.0.0.19 (above); the band's crossings are gone
+  (straps into the body in the walk none, was 1.0/1.2; the bodysuit and straps in the sprint 0.7/0.0, was 2.0/2.1);
+  the ring into the bodysuit in the elf's sprint 3.0 mm, was 5.7. The bodysuit against the garter in the sprint
+  1.0/2.8, as the straps through 1.0.0.19. Idle unchanged. At rest: no crossings.
 - 1.0.0.21, the thigh band in the game's loops against 1.0.0.20 (human / elf, deepest): straps into the body, walk
   1.0/1.2 mm (was none; the band's inner side where the thighs touch), run 1.6/1.7 (was 0.9/1.1, at the ring), sprint
   2.4/2.7 (was 2.4/2.2). The bodysuit and straps in the sprint 2.0/2.1 mm (was 0.7/0.0): the band's inner side against
@@ -99,19 +107,18 @@ run and sprint, `tools/check_harlequin_motley_poses.py`), `lods.json`, and the b
 | Shoulder and back straps (2) | taut | grown from the piping at the cup's top and at the back edge by the seat; at each cup a connector ring 14 mm along the strap from the piping, the strap looped round both its bars | over bare skin; the two cross once at the back, one over the other: two taut straps held at both ends | closed, 1.1 mm (99% with a back layer), 8 mm wide | rounded long edges; each end at a ring looped round its bar and stitched back 5 mm on itself | the piping at both ends |
 | Side straps (2) | taut | grown from the piping at both ends | over bare skin | as above, 6 mm wide | as above | the piping at both ends |
 | Front and hip garter straps (4) | taut | grown from the piping at the top; looped round the garter ring at the bottom and stitched back on themselves | over bare skin, standing off it toward the ring | as above, 8 mm | as above | the ring: the front strap at 105 degrees round it, the hip strap at 49 (56 apart, room for two 8 mm loops) |
-| Thigh bands (2) | snug (an elastic band) | its own grip round the thigh; the three straps pull up on the ring it holds | over bare skin, 1.2-2.0 mm off it, taut over the hollow under the seat and between the thighs; at the ring under the front and hip straps' loops, 6 and 170 degrees round it (the hip strap's at 49, the drop strap's at the bottom) | closed, 1.1 mm, 8 mm wide | rounded long edges; both ends looped round the ring and stitched back 5 mm on themselves | the ring, both ends: 567 mm round, in the plane through the ring and z 0.905 under the seat |
-| Drop straps (2) | moved to the Heels and Stockings item in 1.0.0.20 (`projects/harlequin-boots/review/audit.md`) | | | | | |
-| Garter rings (2) | rigid | the thigh band's two ends and the front and hip straps looped round it (the stockings item's drop strap too, when worn) | over the thigh | closed wire ring, 22 mm across, 2 mm wire | round | - |
-| Connector rings (2 here; the drop straps' 2 moved with them in 1.0.0.20) | rigid | the straps looped round its two bars | over the strap | closed wire loop, 14 x 7 mm, 1.8 mm wire | round | - |
-| Garter clips (2) | moved to the Heels and Stockings item in 1.0.0.20 (`projects/harlequin-boots/review/audit.md`) | | | | | |
+| Drop straps (2) | taut | looped round the garter ring at the top; through a connector ring; looped round the clip's top bar | over bare skin, then over the stocking's band to the clip | as above, 8 mm | as above; each end looped round its bar and stitched back 5 mm | the clip on the stocking's band |
+| Garter rings (2) | rigid | the front, hip and drop straps looped round it | over the thigh | closed wire ring, 22 mm across, 2 mm wire | round | - |
+| Connector rings (4: one at each cup, one on each drop strap) | rigid | the straps looped round its two bars | over the strap | closed wire loop, 14 x 7 mm, 1.8 mm wire | round | - |
+| Garter clips (2) | rigid | the drop strap looped round its top bar; the stocking pushed over its button in the loop's window | over the stocking's band, tilted out to clear it by about 0.2 mm | closed wire loop, 14 x 13 mm, 1.6 mm wire; the button a dome under the stocking, painted as the stocking | round | - |
 | Choker band | rigid | its clasp | round the neck | closed, 1.6 mm (98% with a back layer) | closed | the clasp at the back: a box clasp, its box the plate on the band, the split and push tab painted (fault 8, 1.0.0.19) |
 | Pendant (bail, ring, link, diamond's bail, diamond) | hangs | a wire bail soldered under the band's lower edge at the front; the ring through it; an oval link 13 mm long through the ring; the diamond's own bail through the link | in front of the throat and chest | closed wire parts; the diamond a solid | - | the diamond, hung from its tip in its bail, tilted 28 degrees where the chest stops it |
 
 Construction check (`construction-check.json`), 2 warnings, each answered:
 - HQ_Motley, 3 open loops (1658, 761, 761 mm): the ends of the turned hems, under the cloth. Right as it is.
-- HQ_Straps, 7 "cord ends reaching nothing" (1.0.0.21; 10 before the garter moved): the stitched-back ends of the looped straps. Each end runs round its
-  bar and lies back on its own strap for 5 mm, as one piece with it, so the check finds a free end. Two are at each
-  cup's ring (z 1.48-1.49), and the rest at the garter rings, where the thigh bands and garter straps loop (z 0.93-0.95). Finished ends, right as
+- HQ_Straps, 3 "cord ends reaching nothing" (1.0.0.23; the drop straps' ends are in HQ_Garter, which has none): the stitched-back ends of the looped straps. Each end runs round its
+  bar and lies back on its own strap for 5 mm, as one piece with it, so the check finds a free end. All three are at the
+  cups' rings (z 1.48-1.49): two at her left cup, one at her right. Finished ends, right as
   they are.
 At rest: no crossings between pieces or with the body.
 
@@ -145,13 +152,23 @@ the back of the neck (fault 8: since 1.0.0.19 the join is painted: the band's en
 
 ## Independent review
 
+2026-12-07, the garment-reviewer agent on 1.0.0.23 (`renders-1023/`, the garter back on the Motley, no thigh band),
+with the source picture. It read the garment as meant and found the drop straps, rings, connector loops and pendant
+finished. Nothing it raised is new to this change; each was answered below and passed in game: the leg piping
+stopping at z 1.00 (the user's choice) and the gusset (see Fit); the cup tab's flared join with the piping (the user's
+rule for straps); the hip strap's bends on the hip bone (Fit); the clip on the welt without a pinch (the stocking
+pushed over its button, painted); the satin under the bust (skin tight by design); the choker's clasp (painted,
+fault 8); the back cross untacked (the user, 2026-12-07). Differences from the source it listed: a ring at mid-thigh
+(the source's garter has one at the hip crease, moved down so it doesn't sink into the body in sit, stage 3); the
+pendant's shape (agreed at stage 3). The thigh band is no longer a difference.
+
 2026-12-07, the garment-reviewer agent on 1.0.0.21 (`renders-1021/`). It read the garment as meant, the garter straps
 to a ring on each thigh band, and found the bands sound: she steps into the bodysuit and bands together, and the
 garter straps keep the bands from sliding down. New: the crossed back straps have nothing holding them where they
 cross (common in swimwear, it says; a bar tack would hold it), and it could not judge the bands where the thighs touch
 (they bridge the gap between them taut; see Fit for the walk). Its other findings (the leg piping stopping at z 1.00,
 the gusset, the cup strap's flared join, the choker's clasp) were answered in the reviews below and passed in game.
-Differences from the source: the source has no thigh band or ring (the user's choice, 2026-12-07).
+Differences from the source: the source has no thigh band or ring (the user's choice, 2026-12-07; the band removed in 1.0.0.23).
 
 2026-12-07, the garment-reviewer agent on 1.0.0.20 (`renders-1020/`, the drop straps and clips moved to the stockings
 item). New to this change: worn without the stockings, nothing below the thigh rings pulls the front and hip garter
@@ -196,5 +213,5 @@ here; a triangular pendant; a narrower choker; panels and zigzag seams (painted)
 round the leg. All were agreed with the user at stages 1-3.
 
 <!-- audited-meshes
-HUM_F.glb bb4b26d7bc9760ce83f1e4a3d4b808561e4a26ea6289976dbce8fb0eef752106
+HUM_F.glb 94f5259589b23ef7ee86390a193c9683eea45c713d427908db50eb7ccc72e4ae
 -->

@@ -283,11 +283,23 @@ if "jacket" in ITEMS:
     pts = sl.world_verts(jk)
     no_head = lambda w_: {k: v for k, v in w_.items() if not any(h in k for h in ("Head", "Neck", "Jaw", "Eye"))} or w_
     w_j = [sl.finish(no_head(whole.weights_at(p))) for p in pts]
+    # --jk-from=live (the MD test jacket's workbench copy, 2026-12-07): the weights of the live jacket (Larian's coat's,
+    # hidden there as live_HO_Jacket) at the nearest point of its surface, instead of the bare body's.
+    # The default where the copy has it: the elf's and the human's loops (idle, walk, run, sprint), worst frame, jacket
+    # x crop top crossings, body's weights at 50 mm -> live jacket's at 30 mm: HUM idle 1,513 -> 808, walk 1,820 -> 912;
+    # ELF idle 2,787 -> 1,161; the jacket's own 1,050 -> 832 (HUM idle). All under the arm, inside the jacket; the
+    # posed renders show none of it (projects/hello-owlie-jacket-md/review/audit.md).
+    JK_FROM = next((a.split("=", 1)[1] for a in ARGS if a.startswith("--jk-from=")),
+                   "live" if jk.data.attributes.get("HO_MDPiece") is not None and "live_HO_Jacket" in bpy.data.objects else "body")
+    if JK_FROM == "live" and "live_HO_Jacket" in bpy.data.objects:
+        live_src = sl.SkinSource(bpy.data.objects["live_HO_Jacket"])
+        w_j = [sl.finish(no_head(live_src.weights_at(p))) for p in pts]
     # The MD jacket is evened over 50 mm, not 15: crossings with the arms forward (check_garment's pose) fell 4,296
     # (15 mm), 1,611 (30), 690 (50), 911 (70); arms raised 6-20; the other six poses none. Keeping the body panels on
     # the torso's bones made it worse (3,795 at 30 mm, 1,304 at 50): their fold is at the armhole seam (2026-11-30).
     md_ = jk.data.attributes.get("HO_MDPiece") is not None
-    JK_SIGMA = float(next((a.split("=", 1)[1] for a in ARGS if a.startswith("--jk-sigma=")), "0.05" if md_ else "0.015"))
+    JK_SIGMA = float(next((a.split("=", 1)[1] for a in ARGS if a.startswith("--jk-sigma=")),
+                          "0.03" if JK_FROM == "live" else "0.05" if md_ else "0.015"))
     JK_TORSO = next((a.split("=", 1)[1] for a in ARGS if a.startswith("--jk-torso=")), "0") == "1"
     if JK_TORSO and jk.data.attributes.get("HO_MDPiece") is not None:
         # --jk-torso=1 (a trial, not the default): every vertex of the fronts, back and bands follows the torso only;

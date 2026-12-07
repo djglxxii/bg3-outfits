@@ -70,35 +70,29 @@
    "seam_edges": 426,
    "islands": 4,
    "smart_faces": 0
-  },
-  "HQ_Garter": {
-   "still_not_discs": 0,
-   "seam_edges": 1689,
-   "islands": 52,
-   "smart_faces": 0
   }
  },
  "groups": {
   "main": {
    "area_cm2": 1736.0,
-   "texels_per_m": 4169,
+   "texels_per_m": 4133,
    "face_density_p5": 0.96,
    "face_density_p95": 1.04
   },
   "metal": {
    "area_cm2": 1516.4,
-   "texels_per_m": 2501,
+   "texels_per_m": 2480,
    "face_density_p5": 0.96,
    "face_density_p95": 1.04
   },
   "trim": {
-   "area_cm2": 5128.0,
-   "texels_per_m": 3335,
+   "area_cm2": 5074.7,
+   "texels_per_m": 3307,
    "face_density_p5": 0.96,
    "face_density_p95": 1.03
   }
  },
- "fill_percent": 57.6,
+ "fill_percent": 56.3,
  "left_overlap_cells": 0,
  "zero_area_faces": 0,
  "flipped_faces_left": 0,

@@ -28,7 +28,7 @@ ROOT = Path(__file__).resolve().parents[1]
 ns = {"__name__": "bg3_check_garment"}
 exec(open(ROOT / ".claude/skills/bg3-outfit-blender/scripts/check_garment.py").read(), ns)
 opts = dict(a.split("=", 1) for a in sys.argv[sys.argv.index("--") + 1:] if "=" in a)
-PIECES = opts.get("pieces", "HQ_Motley,HQ_Piping,HQ_Straps,HQ_Hardware,HQ_Choker").split(",")   # pieces=HQ_Glove for the glove
+PIECES = opts.get("pieces", "HQ_Motley,HQ_Piping,HQ_Straps,HQ_Hardware,HQ_Garter,HQ_Choker").split(",")   # pieces=HQ_Glove for the glove
 rig = bpy.data.objects["Armature"]
 body = bpy.data.objects["HUM_F_NKD_Body_A_Mesh"]
 sc = bpy.context.scene.collection

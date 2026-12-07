@@ -29,8 +29,8 @@
   },
   "HQ_Straps": {
    "still_not_discs": 0,
-   "seam_edges": 5662,
-   "islands": 148,
+   "seam_edges": 3730,
+   "islands": 119,
    "smart_faces": 0
   },
   "HQ_Hardware": {
@@ -38,41 +38,47 @@
    "seam_edges": 696,
    "islands": 24,
    "smart_faces": 0
+  },
+  "HQ_Garter": {
+   "still_not_discs": 0,
+   "seam_edges": 1689,
+   "islands": 52,
+   "smart_faces": 0
   }
  },
  "groups": {
   "main": {
    "area_cm2": 2015.1,
-   "texels_per_m": 4985,
+   "texels_per_m": 5198,
    "face_density_p5": 0.95,
    "face_density_p95": 1.04
   },
   "inner": {
    "area_cm2": 240.6,
-   "texels_per_m": 1994,
+   "texels_per_m": 2079,
    "face_density_p5": 0.99,
    "face_density_p95": 1.01
   },
   "trim": {
-   "area_cm2": 696.9,
-   "texels_per_m": 3988,
+   "area_cm2": 540.4,
+   "texels_per_m": 4159,
    "face_density_p5": 0.99,
-   "face_density_p95": 1.0
+   "face_density_p95": 1.01
   },
   "metal": {
    "area_cm2": 164.9,
-   "texels_per_m": 2991,
+   "texels_per_m": 3119,
    "face_density_p5": 0.9,
    "face_density_p95": 1.06
   },
   "badge": {
    "area_cm2": 2.3,
-   "texels_per_m": 9472,
+   "texels_per_m": 9877,
    "face_density_p5": 1.0,
    "face_density_p95": 1.0
   }
  },
- "fill_percent": 38.0,
+ "fill_percent": 39.7,
  "left_overlap_cells": 0,
  "zero_area_faces": 0,
  "flipped_faces_left": 0,

@@ -1,10 +1,10 @@
 {
  "item": "motley",
  "size": 4096,
- "texels": 6379029,
- "fill": 0.38,
+ "texels": 6666618,
+ "fill": 0.397,
  "clear_block": [
-  3264,
+  3392,
   3936
  ],
  "cast": 0.12,
@@ -20,24 +20,24 @@
  },
  "pattern": {
   "dot_centres": 184,
-  "dots_texels": 460100,
-  "stripe_texels": 145039,
-  "hip_band_texels": 49126,
-  "plain_panel_texels": 243184,
+  "dots_texels": 500299,
+  "stripe_texels": 158052,
+  "hip_band_texels": 53444,
+  "plain_panel_texels": 264515,
   "band_width_mm": 77.3
  },
  "badge": null,
  "pendant": {
-  "texels": 22414,
-  "d20_texels": 3768,
-  "px_per_mm": 9.47,
+  "texels": 24528,
+  "d20_texels": 4097,
+  "px_per_mm": 9.88,
   "scale": 0.9
  },
  "clasp": {
-  "split_texels": 147,
-  "tab_texels": 74,
-  "box_face_texels": 822,
-  "px_per_mm": 2.99
+  "split_texels": 158,
+  "tab_texels": 84,
+  "box_face_texels": 880,
+  "px_per_mm": 3.12
  },
  "colours": {
   "Accent_Color": [
@@ -61,14 +61,14 @@
    1.0
   ],
   "Leather_Primary": [
-   0.8916,
-   0.4782,
+   0.8912,
+   0.478,
    0.0704
   ],
   "Metal_Primary": [
-   0.9502,
-   0.6203,
-   0.1716
+   0.9529,
+   0.622,
+   0.1721
   ]
  },
  "solved": {
@@ -80,7 +80,7 @@
     0.0335
    ],
    "mean_tone": 0.509,
-   "texels": 145039,
+   "texels": 158052,
    "over_1": false
   },
   "Cloth_Primary": {
@@ -91,7 +91,7 @@
     0.1638
    ],
    "mean_tone": 0.412,
-   "texels": 1765510,
+   "texels": 1920398,
    "over_1": false
   },
   "Cloth_Secondary": {
@@ -102,7 +102,7 @@
     0.013
    ],
    "mean_tone": 0.413,
-   "texels": 2255776,
+   "texels": 2453127,
    "over_1": false
   },
   "Cloth_Tertiary": {
@@ -113,7 +113,7 @@
     0.82
    ],
    "mean_tone": 0.689,
-   "texels": 440410,
+   "texels": 478906,
    "over_1": true
   },
   "Leather_Primary": {
@@ -123,8 +123,8 @@
     0.2276,
     0.0335
    ],
-   "mean_tone": 0.494,
-   "texels": 1604287,
+   "mean_tone": 0.495,
+   "texels": 1458222,
    "over_1": false
   },
   "Metal_Primary": {
@@ -134,24 +134,24 @@
     0.47,
     0.13
    ],
-   "mean_tone": 0.787,
-   "texels": 168007,
+   "mean_tone": 0.785,
+   "texels": 197913,
    "over_1": false
   }
  },
  "tone_over_1_share": {
   "black": 0.0,
-  "dots": 0.0195,
-  "goldleath": 0.023,
+  "dots": 0.0196,
+  "goldleath": 0.0227,
   "goldmetal": 0.0,
   "lining": 0.0,
   "purple": 0.0,
-  "stripe": 0.028
+  "stripe": 0.0277
  },
- "height_steps": 1706,
+ "height_steps": 2081,
  "materials": {
   "black": {
-   "texels": 2160117,
+   "texels": 2349136,
    "tone": [
     0.253,
     0.4,
@@ -162,56 +162,56 @@
     0.526,
     0.586
    ],
-   "tilt_deg": 1.98,
-   "tilt_p99": 5.2
+   "tilt_deg": 2.1,
+   "tilt_p99": 5.5
   },
   "dots": {
-   "texels": 440410,
+   "texels": 478906,
    "tone": [
     0.471,
     0.672,
     0.919
    ],
    "rough": [
-    0.445,
+    0.444,
     0.505,
-    0.557
+    0.558
    ],
-   "tilt_deg": 1.97,
-   "tilt_p99": 5.3
+   "tilt_deg": 2.08,
+   "tilt_p99": 5.6
   },
   "goldleath": {
-   "texels": 1604287,
+   "texels": 1458222,
    "tone": [
-    0.269,
-    0.447,
-    0.866
+    0.263,
+    0.446,
+    0.864
    ],
    "rough": [
-    0.269,
-    0.35,
-    0.402
+    0.27,
+    0.351,
+    0.406
    ],
-   "tilt_deg": 4.72,
-   "tilt_p99": 24.9
+   "tilt_deg": 5.08,
+   "tilt_p99": 26.9
   },
   "goldmetal": {
-   "texels": 168007,
+   "texels": 197913,
    "tone": [
-    0.42,
-    0.811,
+    0.419,
+    0.809,
     0.832
    ],
    "rough": [
     0.28,
-    0.284,
+    0.285,
     0.643
    ],
-   "tilt_deg": 1.65,
-   "tilt_p99": 30.1
+   "tilt_deg": 1.58,
+   "tilt_p99": 29.9
   },
   "lining": {
-   "texels": 95659,
+   "texels": 103991,
    "tone": [
     0.27,
     0.351,
@@ -219,14 +219,14 @@
    ],
    "rough": [
     0.745,
-    0.803,
+    0.804,
     0.847
    ],
-   "tilt_deg": 0.54,
-   "tilt_p99": 1.5
+   "tilt_deg": 0.55,
+   "tilt_p99": 1.6
   },
   "purple": {
-   "texels": 1765510,
+   "texels": 1920398,
    "tone": [
     0.241,
     0.399,
@@ -237,24 +237,24 @@
     0.526,
     0.591
    ],
-   "tilt_deg": 1.96,
-   "tilt_p99": 5.3
+   "tilt_deg": 2.08,
+   "tilt_p99": 5.6
   },
   "stripe": {
-   "texels": 145039,
+   "texels": 158052,
    "tone": [
-    0.265,
+    0.264,
     0.456,
-    0.895
+    0.894
    ],
    "rough": [
     0.288,
     0.37,
     0.427
    ],
-   "tilt_deg": 1.28,
-   "tilt_p99": 3.6
+   "tilt_deg": 1.32,
+   "tilt_p99": 3.7
   }
  },
- "seconds": 48
+ "seconds": 59
 }

@@ -68,9 +68,9 @@ MATS = {
     "goldmetal": dict(sw=None, dye="Metal_Primary", tone=0.82, rough=0.28, metal=1.0, target=(0.72, 0.47, 0.13)),
 }
 PIECE_MAT = {"HQ_Motley": "purple", "HQ_Band": "black", "HQ_Piping": "goldleath", "HQ_Straps": "goldleath",
-             "HQ_Hardware": "goldmetal", "HQ_Choker": "goldmetal"}
+             "HQ_Hardware": "goldmetal", "HQ_Choker": "goldmetal", "HQ_Garter": "goldleath"}
 REGION_MAT = {("HQ_Motley", 4): "lining", ("HQ_Motley", 3): "goldleath",
-              ("HQ_Hardware", 14): "black"}            # the stocking pushed over each clip's button, in its window: the stocking's black, not gold (garment review, 2026-12-06)
+              ("HQ_Hardware", 14): "black", ("HQ_Garter", 11): "goldmetal", ("HQ_Garter", 14): "purple"}            # the stocking pushed over each clip's button, in its window: the stocking's black, not gold (garment review, 2026-12-06)
 # the pattern [measured on the approved front at 1.3 px/mm unless marked]
 DOT_D, DOT_PITCH, DOT_ROW = 11.5, 23.0, 20.0                     # mm: a dot across, centre to centre along a row, row to row
 STRIPE_PITCH, STRIPE_W = 13.0, 0.9                               # mm
@@ -159,6 +159,8 @@ for p, name in enumerate(names):
     for (nm_, reg), key in REGION_MAT.items():
         if nm_ == name:
             mat[sel & (region == reg)] = key
+if "HQ_Garter" in names:                                         # the stocking over each clip's button, by side as the stocking (her left black, +x)
+    mat[(piece == names.index("HQ_Garter")) & (region == 14) & (P[:, 0] > 0)] = "black"
 
 # ---------------------------------------------------------------------------------------------------- the pattern by place
 import meshlib as ml  # noqa: E402

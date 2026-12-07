@@ -20,9 +20,10 @@ TOP = ["HO_CropTop", "HO_Mascot", "HO_Cutoffs", "HO_PocketEdges", "HO_CoinPocket
 ITEMS = {
     "top": TOP,
     "jacket": ["HO_Jacket", "HO_JacketMascot"],
+    "jacketmd": ["HOM_Jacket", "HOM_JacketMascot"],      # the MD test item (tools/create_hello_owlie_jacket_mdtest.py)
     "boots": ["HO_BootUpper", "HO_BootSole", "HO_BootCord", "HO_BootMascot", "HO_BootFur", "HO_PomPoms"],
 }
-WITH = {"top": ITEMS["boots"], "jacket": TOP + ITEMS["boots"], "boots": TOP}
+WITH = {"top": ITEMS["boots"], "jacket": TOP + ITEMS["boots"], "jacketmd": TOP + ITEMS["boots"], "boots": TOP}
 PALETTE = [(.35, .3, .7), (.95, .75, .15), (.85, .25, .2), (.2, .75, .8), (.3, .75, .35), (.95, .5, .75),
            (.6, .45, .25), (.9, .9, .9), (.15, .4, .2), (.7, .2, .6), (.5, .7, .95), (.95, .55, .2)]
 # close-ups: name, target (x, y, z), view direction (from the target toward the camera), width in metres
@@ -92,6 +93,33 @@ CLOSE = {
         ("back-mascot", (0, -.12, 1.35), (0, -1, 0), .36),
         ("back-mascot-side-on", (0, -.12, 1.35), (1, -.4, 0), .30),
         ("inside-front-her-left", (.06, .06, 1.38), (-.6, 1, .2), .32),
+    ],
+    "jacketmd": [
+        ("collar-front", (0, .08, 1.55), (0, 1, .2), .32),
+        ("collar-her-left", (.08, 0, 1.56), (1, .3, .2), .30),
+        ("collar-from-above", (0, 0, 1.62), (0, .3, 1), .42),
+        ("collar-back", (0, -.08, 1.57), (0, -1, .2), .30),
+        ("collar-ends-and-zip-top", (0, .09, 1.52), (.2, 1, .3), .16),
+        ("front-edge-her-left", (.06, .10, 1.36), (.3, 1, 0), .32),
+        ("front-edge-her-left-side-on", (.06, .10, 1.36), (1, .2, 0), .32),
+        ("hem-band-front", (0, .10, 1.20), (0, 1, -.2), .40),
+        ("hem-band-end-her-left", (.06, .10, 1.20), (.4, 1, -.3), .14),
+        ("hem-from-below", (0, 0, 1.17), (0, .3, -1), .50),
+        ("hem-back", (0, -.10, 1.20), (0, -1, -.1), .40),
+        ("armpit-her-left-front", (.17, .02, 1.42), (.5, 1, -.3), .22),
+        ("armpit-her-left-from-below", (.17, 0, 1.40), (.3, .3, -1), .22),
+        ("side-her-left-under-arm", (.16, -.02, 1.33), (1, -.3, 0), .26),
+        ("shoulder-her-left", (.20, 0, 1.50), (.3, .3, 1), .30),
+        ("cuff-her-left", (.57, 0, 1.21), (.4, 1, 0), .18),
+        ("cuff-her-left-end-on", (.60, 0, 1.20), (1, 0, -.1), .16),
+        ("cuff-her-right", (-.57, 0, 1.21), (-.4, 1, 0), .18),
+        ("back-mascot", (0, -.12, 1.35), (0, -1, 0), .36),
+        ("back-mascot-side-on", (0, -.12, 1.35), (1, -.4, 0), .30),
+        ("back-upper-her-left", (.08, -.12, 1.45), (.2, -1, .1), .26),
+        ("inside-front-her-left", (.06, .06, 1.38), (-.6, 1, .2), .32),
+        ("section-front-edge-her-left", (.06, .08, 1.36), (0, 0, 1), .18, {"cut": True, "tags": True}),
+        ("section-collar-her-left", (.05, 0, 1.56), (1, 0, 0), .20, {"cut": True, "tags": True}),
+        ("section-hem-band-front", (.08, .08, 1.20), (1, 0, 0), .14, {"cut": True, "tags": True}),
     ],
     "boots": [
         ("fur-cuff-her-left", (.10, -.04, .36), (1, 0, .1), .30),
@@ -182,9 +210,25 @@ def render(opts):
         o.data.update()
         return True
 
+    def paint_md_pieces(o):
+        # one colour per Marvelous Designer pattern piece (HO_MDPiece), for an MD garment's pieces views
+        at = o.data.attributes.get("HO_MDPiece")
+        if at is None or at.domain != "FACE":
+            return False
+        vals = [0] * len(o.data.polygons)
+        at.data.foreach_get("value", vals)
+        o.data.materials.clear()
+        for k in range(max(vals) + 1):
+            o.data.materials.append(COLS[k % len(COLS)])
+        o.data.polygons.foreach_set("material_index", vals)
+        o.data.update()
+        return True
+
     def colours(piece_colours, by_tag=False):
         for i, o in enumerate(pieces):
             if piece_colours and by_tag and paint_tags(o):
+                continue
+            if piece_colours and not by_tag and paint_md_pieces(o):
                 continue
             paint(o, COLS[i % len(COLS)] if piece_colours else CLAY)
         for o in worn:
@@ -235,7 +279,7 @@ def render(opts):
         bmesh.ops.delete(bm, geom=[f for f in bm.faces if all(v.index in hid for v in f.verts)], context="FACES")
         bm.to_mesh(body.data)
         bm.free()
-    if item == "jacket":            # the item masks upperarm and lowerarm in game: drop the arm inside each sleeve
+    if item in ("jacket", "jacketmd"):            # the item masks upperarm and lowerarm in game: drop the arm inside each sleeve
         bm = bmesh.new()
         bm.from_mesh(body.data)
         bmesh.ops.delete(bm, geom=[f for f in bm.faces if all(.16 < abs(v.co.x) < .50 and v.co.z > 1.15 for v in f.verts)],

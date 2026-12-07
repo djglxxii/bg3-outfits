@@ -25,6 +25,7 @@ printed hearts and the rips' backing. BM values reach the game as linear (refere
 without a source is [mine].
 """
 import json
+import os
 import math
 import sys
 import time
@@ -41,7 +42,10 @@ import texlib as tl  # noqa: E402
 ARGS = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
 OPT = dict(a[2:].split("=", 1) if "=" in a else (a[2:], "1") for a in ARGS if a.startswith("--"))
 ITEM, SIZE = OPT.get("item", "top"), int(OPT.get("size", "4096"))
-COLL, PROJECT = dict(top=("HO_Top", "hello-owlie-top"), jacket=("HO_Jacket", "hello-owlie-jacket"), boots=("HO_Boots", "hello-owlie-boots"))[ITEM]
+# HO_JACKET_PROJECT: the project the jacket's maps and stage-3 record belong to; hello-owlie-jacket-md for the Marvelous
+# Designer test item, run on its own workbench copy (tools/make_hello_owlie_mdtest_workbench.py, 2026-12-07)
+JPROJ = os.environ.get("HO_JACKET_PROJECT", "hello-owlie-jacket")
+COLL, PROJECT = dict(top=("HO_Top", "hello-owlie-top"), jacket=("HO_Jacket", JPROJ), boots=("HO_Boots", "hello-owlie-boots"))[ITEM]
 PROJECT = ROOT / "projects" / PROJECT
 CACHE = ROOT / f"reference/game/workbench/build-hello-owlie-tex-{ITEM}"
 SWATCH = ROOT / "reference/game/hello-owlie/refpack/out"
@@ -220,7 +224,23 @@ if ITEM == "jacket" and "HO_Jacket" in names:
     if md_names:
         is_md = lambda *pre: (piece == pj) & np.isin(mdpiece, [i_ for i_, nm_ in enumerate(md_names) if nm_.startswith(pre)])
         md_sleeve, md_cuff, md_band = is_md("Sleeve", "Cuff"), is_md("Cuff"), is_md("Band")
+        md_collar = is_md("Collar")         # the MD jacket's stand collar is rib all round (garment review, 2026-12-07)
         arm_share = np.where(md_sleeve, 1.0, 0.0)
+    # The sleeve's white panel is a band of angle round the arm. Read at each texel's own place, on a drape of 18 mm
+    # triangles, that angle jumps at every fold and the panel's edge came out jagged (the MD test jacket, 2026-12-07); so
+    # it is read on the cloth smoothed (40 passes over its edges, a fold's few cm evened out, the tube kept).
+    Pang = P
+    if md_names:
+        co_s = mj_["co"].copy()
+        ev_ = mj_["ev"].reshape(-1, 2) if "ev" in mj_ else np.array([[e.vertices[0], e.vertices[1]] for e in oj.data.edges])
+        deg_ = np.bincount(ev_.ravel(), minlength=len(co_s)).astype(float)[:, None]
+        for _ in range(40):
+            acc_ = np.zeros_like(co_s)
+            np.add.at(acc_, ev_[:, 0], co_s[ev_[:, 1]])
+            np.add.at(acc_, ev_[:, 1], co_s[ev_[:, 0]])
+            co_s = 0.5 * co_s + 0.5 * acc_ / np.maximum(deg_, 1)
+        Pang = P.copy()
+        Pang[tsel] = np.einsum("nk,nkj->nj", bary[tsel], co_s[mj_["lv"][mj_["tl"][btri[tsel]]]])
     # On the jacket built on Larian's coat the white runs right round the torso as one band, level at armpit height
     # (the user, 2026-11-30: "lower the white heart pattern so that it wraps aroud the torso, under the arms and around
     # the back? I don't like how it just cuts off"). Larian's shoulder weights reach down the body's sides, so below
@@ -249,7 +269,7 @@ if ITEM == "jacket" and "HO_Jacket" in names:
         frames = [limb.frame(min(float(c_), limb.length - 1e-6)) for c_ in cum_]
         A_ = np.array([tuple(f[1]) for f in frames]); E1 = np.array([tuple(f[2]) for f in frames]); E2 = np.array([tuple(f[3]) for f in frames])
         mine_ = np.flatnonzero(sel_side & (arm_share > 0.5) & out_ & ~torso_low)
-        Q = P[mine_]
+        Q = Pang[mine_]
         best_d, best_s, best_i, best_f = np.full(len(Q), np.inf), np.zeros(len(Q)), np.zeros(len(Q), int), np.zeros(len(Q))
         for i_ in range(len(pts_) - 1):
             seg = pts_[i_ + 1] - pts_[i_]
@@ -287,6 +307,8 @@ if ITEM == "jacket" and "HO_Jacket" in names:
     white = (body_ & ~band & ~yoke) | panel_arm
     mat[out_ & (white)] = "panel"
     mat[band | cuff] = "rib"
+    if md_names:
+        mat[md_collar & np.isin(region, (100, 101, 102))] = "rib"
     if not BASE_J:
         mat[(piece == pj) & (region == 103)] = "fleece"
     if md_names:
@@ -314,7 +336,7 @@ if ITEM == "jacket" and "HO_Jacket" in names:
     gg = np.linspace(-1.6, 1.6, 321)
     X_, Y_ = np.meshgrid(gg, gg)
     UNIT = float(((X_ * X_ + (1.15 * Y_ - np.sqrt(np.abs(X_))) ** 2) < 1.0).sum()) * (gg[1] - gg[0]) ** 2     # the heart's area, in half-sizes squared
-    rj = json.loads((ROOT / "projects/hello-owlie-jacket/review/stage3-jacket.json").read_text(encoding="utf-8"))["mascot_patch"]
+    rj = json.loads((ROOT / "projects" / JPROJ / "review/stage3-jacket.json").read_text(encoding="utf-8"))["mascot_patch"]
     inside_all, keys_all, sizes_all = [], [], []
     for dx in (-1, 0, 1):
         for dy in (-1, 0, 1):
@@ -355,24 +377,26 @@ if ITEM == "jacket" and "HO_Jacket" in names:
 # ZIP_TAPE mm the tape (the rib cloth). Sizes mine, from the source's zip: teeth about 2.5 mm, tape about 4.
 ZIP_TEETH, ZIP_TAPE, ZIP_PITCH = 2.6, 6.6, 2.4
 zip_sel = None
-if ITEM == "jacket" and "HO_Jacket" in names and BASE_J:
-    zpath = json.loads((ROOT / "projects/hello-owlie-jacket/review/stage3-jacket.json").read_text(encoding="utf-8")).get("zip_path")
+if ITEM == "jacket" and "HO_Jacket" in names and (BASE_J or md_names):
+    zpath = json.loads((ROOT / "projects" / JPROJ / "review/stage3-jacket.json").read_text(encoding="utf-8")).get("zip_path")
     if zpath:
         cz = np.flatnonzero((piece == pj) & (P[:, 1] > 0.02) & (np.abs(P[:, 0]) < 0.17))
-        best_d, best_s = np.full(len(cz), np.inf), np.zeros(len(cz))
+        best_d, best_s, best_side = np.full(len(cz), np.inf), np.zeros(len(cz)), np.empty(len(cz), "U1")
         Q = P[cz]
         for side_, parts in zpath.items():
             s0 = 0.0
             for key_ in ("front", "lapel"):
+                if not parts.get(key_):
+                    continue                                   # the MD test jacket: a stand collar, no lapel (2026-12-07)
                 pts_ = np.array(parts[key_], float)
                 # The user on 1.0.0.11 (a screenshot from under the lapel): "the zipper is running up the chest and not
                 # the edge of the lappel". In the front view the chest under the flap has the same x and z as the flap,
                 # and a 3 cm window in depth took both. So: the front edge's length stops 4 mm under the lapel's
                 # corner; the lapel's length ends 6 mm short of the tip (past it the path runs onto the chest) and
                 # takes only texels no more than 3.5 mm behind the flap's own face.
-                if key_ == "front":
+                if key_ == "front" and parts.get("lapel"):
                     pts_ = pts_[pts_[:, 2] <= float(parts["lapel"][0][2]) - 0.004]
-                else:
+                elif key_ == "lapel":
                     pts_ = pts_[:-2]
                 for i_ in range(len(pts_) - 1):
                     seg = pts_[i_ + 1] - pts_[i_]
@@ -394,14 +418,112 @@ if ITEM == "jacket" and "HO_Jacket" in names and BASE_J:
                         d_ = np.where(Q[:, 2] < (pts_[i_] + f_[:, None] * seg)[:, 2] - 0.001, np.inf, d_)
                         d_ = np.where(Q[:, 1] < near_[:, 1] - 0.0035, np.inf, d_)
                     take = d_ < best_d
-                    best_d[take], best_s[take] = d_[take], (s0 + f_ * L_)[take]
+                    best_d[take], best_s[take], best_side[take] = d_[take], (s0 + f_ * L_)[take], side_
                     s0 += L_
+        if md_names:
+            # The MD jacket: the distance is to the cloth's own front edge, not to the smoothed path. The user, in game
+            # (2026-12-07): "The zip disappears around the bust area and then resume ... I think you mis-judged where
+            # the edge is. The zipper as it goes up the collar also looks off": the path, smoothed and measured across
+            # (x, z) only, drifted off the edge where it curves over the bust and up the collar's end. The edge is
+            # every edge between the outside (100) and the rim (102), kept where it lies within 10 mm of the path
+            # (the front opening: not the hem band's foot or the collar's top); the path still gives the length
+            # along it, for the teeth.
+            regf = np.zeros(len(oj.data.polygons), np.int32)
+            oj.data.attributes["HO_Region"].data.foreach_get("value", regf)
+            e_reg = {}
+            for poly in oj.data.polygons:
+                for ek in poly.edge_keys:
+                    e_reg.setdefault(ek, set()).add(int(regf[poly.index]))
+            Mw = np.array(oj.matrix_world)
+            cw = np.array([tuple(v.co) for v in oj.data.vertices]) @ Mw[:3, :3].T + Mw[:3, 3]
+            E_ = np.array([ek for ek, rs in e_reg.items() if rs >= {100, 102}])
+            # each side's front edge: the shortest way along that boundary from the corner at the hem band's foot to the
+            # collar's top corner (the path's two ends), so it is the front opening and nothing else (a filter by
+            # distance to the path lost the edge over the bust, where the path is 10+ mm off it)
+            import heapq
+            segs = []
+            for side_, parts in zpath.items():
+                pts_ = np.array(parts["front"], float)
+                # only this side's front (the shortest way once ran round the hem band to the other side, 1274 mm, where
+                # the collar's end met the front edge through a gap), and gaps along the edge bridged up to 8 mm, at
+                # three times their length (2026-12-07)
+                sg_ = 1.0 if np.mean(pts_[:, 0]) > 0 else -1.0
+                mid_ = (cw[E_[:, 0]] + cw[E_[:, 1]]) / 2
+                Es_ = E_[(sg_ * mid_[:, 0] > -0.005) & (np.abs(mid_[:, 0]) < 0.10)]
+                adj = {}
+                for a_, b_ in Es_:
+                    w_ = float(np.linalg.norm(cw[a_] - cw[b_]))
+                    adj.setdefault(int(a_), []).append((int(b_), w_))
+                    adj.setdefault(int(b_), []).append((int(a_), w_))
+                bv = np.array(sorted(adj))
+                Dv_ = np.linalg.norm(cw[bv][:, None] - cw[bv][None], axis=2)
+                for i_, j_ in zip(*np.nonzero(np.triu(Dv_ < 0.008, 1))):
+                    a_, b_ = int(bv[i_]), int(bv[j_])
+                    if all(v_ != b_ for v_, _ in adj[a_]):
+                        w_ = 3.0 * float(np.linalg.norm(cw[a_] - cw[b_]))
+                        adj[a_].append((b_, w_))
+                        adj[b_].append((a_, w_))
+                s_, e_ = (int(bv[np.argmin(np.linalg.norm(cw[bv] - q_, axis=1))]) for q_ in (pts_[0], pts_[-1]))
+                dist_, prev_, heap_ = {s_: 0.0}, {}, [(0.0, s_)]
+                while heap_:
+                    d0, u_ = heapq.heappop(heap_)
+                    if u_ == e_:
+                        break
+                    if d0 > dist_.get(u_, np.inf):
+                        continue
+                    for v_, w_ in adj[u_]:
+                        if d0 + w_ < dist_.get(v_, np.inf):
+                            dist_[v_], prev_[v_] = d0 + w_, u_
+                            heapq.heappush(heap_, (d0 + w_, v_))
+                if e_ not in dist_:
+                    r_ = np.array(list(dist_))
+                    k_ = r_[np.argmin(np.linalg.norm(cw[r_] - cw[e_], axis=1))]
+                    log("zip edge", side_, "UNREACHED: nearest reached %.1f mm from the end, at z %.0f; end z %.0f; start z %.0f" % (
+                        1000 * np.linalg.norm(cw[k_] - cw[e_]), 1000 * cw[k_, 2], 1000 * cw[e_, 2], 1000 * cw[s_, 2]))
+                    raise SystemExit(1)
+                chain = [e_]
+                while chain[-1] != s_:
+                    chain.append(prev_[chain[-1]])
+                segs += [(chain[k_], chain[k_ + 1]) for k_ in range(len(chain) - 1)]
+                log("zip edge", side_, "%.0f mm" % (1000 * dist_[e_]), "x %.0f..%.0f mm, z %.0f..%.0f mm" % (1000 * cw[chain, 0].min(), 1000 * cw[chain, 0].max(), 1000 * cw[chain, 2].min(), 1000 * cw[chain, 2].max()))
+            segs = np.array(segs)
+            Aa, Bb = cw[segs[:, 0]], cw[segs[:, 1]]
+            ed = np.full(len(cz), np.inf)
+            for a_, b_ in zip(Aa, Bb):
+                sg = b_ - a_
+                f_ = np.clip(((Q - a_) @ sg) / max(float(sg @ sg), 1e-12), 0, 1)
+                ed = np.minimum(ed, np.linalg.norm(Q - (a_ + f_[:, None] * sg), axis=1))
+            log("zip edge", json.dumps(dict(edge_segments=int(len(Aa)), texels_within_tape=int((ed < ZIP_TAPE / 1000).sum()))))
+            best_d = ed
+            # the length along the zip and its side, by the nearest point of each side's path in 3D
+            pd_ = np.full(len(cz), np.inf)
+            for side_, parts in zpath.items():
+                pts_ = np.array(parts["front"], float)
+                cum = np.concatenate([[0.0], np.cumsum(np.linalg.norm(np.diff(pts_, axis=0), axis=1))])
+                for i_ in range(len(pts_) - 1):
+                    sg = pts_[i_ + 1] - pts_[i_]
+                    L2 = max(float(sg @ sg), 1e-12)
+                    f_ = np.clip(((Q - pts_[i_]) @ sg) / L2, 0, 1)
+                    d3 = np.linalg.norm(Q - (pts_[i_] + f_[:, None] * sg), axis=1)
+                    take = d3 < pd_
+                    pd_[take], best_s[take], best_side[take] = d3[take], (cum[i_] + f_ * np.sqrt(L2))[take], side_
         dmm, smm = best_d * 1000.0, best_s * 1000.0
         teeth_zone = dmm < ZIP_TEETH
         tape_zone = (dmm >= ZIP_TEETH) & (dmm < ZIP_TAPE) & (N[cz, 1] > 0.1)
         tooth = teeth_zone & ((smm / ZIP_PITCH) % 1.0 < 0.62)
         mat[cz[teeth_zone]] = "steel"
         mat[cz[tape_zone]] = "rib"
+        # The MD jacket's zip is open-ended (garment review, 2026-12-07: "an open-ended zip needs a slider on one side and
+        # a pin and box at the hem"): at the foot of the path, across teeth and tape, her left side the box with the
+        # slider parked on it (ZIP_BOX mm), her right the pin (ZIP_PIN mm). Plain steel, no teeth. Sizes mine.
+        stop = np.zeros(len(cz), bool)
+        if md_names:
+            ZIP_BOX, ZIP_PIN = 26.0, 10.0
+            stop = (dmm < ZIP_TAPE) & (((best_side == "L") & (smm < ZIP_BOX)) | ((best_side == "R") & (smm < ZIP_PIN)))
+            mat[cz[stop]] = "steel"
+            teeth_zone &= ~stop
+            tape_zone &= ~stop
+            tooth &= ~stop
         zip_sel = dict(teeth=cz[tooth], gaps=cz[teeth_zone & ~tooth], tape=cz[tape_zone], tape_d=dmm[tape_zone], tooth_s=smm[tooth], tooth_d=dmm[tooth])
         log("zip painted", json.dumps(dict(teeth_texels=int(tooth.sum()), gap_texels=int((teeth_zone & ~tooth).sum()), tape_texels=int(tape_zone.sum()))))
 ART_AT = []
@@ -410,7 +532,7 @@ if ITEM == "top" and "HO_Mascot" in names:
     r_ = json.loads((ROOT / "projects/hello-owlie-top/review/stage3-crop-top.json").read_text(encoding="utf-8"))["mascot_patch"]
     ART_AT.append(("HO_Mascot", r_, np.array([1.0, 0, 0]), r_["centre_cm"][0] / 100.0, None))
 if ITEM == "jacket" and "HO_JacketMascot" in names:
-    r_ = json.loads((ROOT / "projects/hello-owlie-jacket/review/stage3-jacket.json").read_text(encoding="utf-8"))["mascot_patch"]
+    r_ = json.loads((ROOT / "projects" / JPROJ / "review/stage3-jacket.json").read_text(encoding="utf-8"))["mascot_patch"]
     ART_AT.append(("HO_JacketMascot", r_, np.array([-1.0, 0, 0]), r_["centre_cm"][0] / 100.0, None))
 if ITEM == "boots" and "HO_BootMascot" in names:
     r_ = json.loads((ROOT / "projects/hello-owlie-boots/review/stage3-boots.json").read_text(encoding="utf-8"))["mascot_patch"]
@@ -680,6 +802,35 @@ for p, (o, m, name) in enumerate(zip(objs, meshes, names)):
         d, s = near(seams, sel, 8.0)
         sew(sel, d, s, *rows, thread, groove=0.30)
         lines_drawn[name + " seams"] = dict(lines=len(seams), length_m=round(float(sum(np.linalg.norm(np.diff(c, axis=0), axis=1).sum() for c in seams)), 2))
+if ITEM == "jacket" and "HO_Jacket" in names:
+    # The MD jacket's stand collar: rib wales straight up from the neckline seam, spaced along the collar, and a stitched
+    # seam where it is sewn on. Read in world space the rib "fans and crosses" on the curved band, and the collar faded
+    # into the body with no seam (garment review of 1.0.0.28, 2026-12-07). Along the collar: the angle round a vertical
+    # axis through the neck (0 at the centre back, the open front at +-pi) times the band's mean radius. Pitch [mine].
+    if md_names and "Collar" in md_names:
+        cs_ = np.flatnonzero(md_collar & (mat == "rib") & (region == 100))
+        zs_ = globals().get("zip_sel")
+        if zs_:
+            cs_ = np.setdiff1d(cs_, np.concatenate([zs_["tape"], zs_["teeth"], zs_["gaps"]]))
+        yc_ = (P[cs_, 1].min() + P[cs_, 1].max()) / 2
+        r_ = float(np.median(np.hypot(P[cs_, 0], P[cs_, 1] - yc_)))
+        s_ = np.arctan2(P[cs_, 0], -(P[cs_, 1] - yc_)) * r_ * 1000.0
+        WALE = 3.0
+        c_ = np.cos(2 * math.pi * s_ / WALE).astype(np.float32)
+        tone[cs_] = float(np.mean(tone[cs_])) * (1 + 0.12 * c_) * (1 + 0.03 * fine[cs_])
+        H[cs_] = MATS["rib"]["relief"] * c_
+        cast[cs_] = cast[cs_].mean(0)
+        m_j = meshes[pj]
+        ci_ = md_names.index("Collar")
+        f100 = np.flatnonzero(m_j["region"] == 100)
+        neck_seam = border_lines(m_j, np.where(m_j["mdpiece"] == ci_, 1, 0).astype(np.int32), f100)
+        if neck_seam:
+            sel_ = np.flatnonzero((piece == pj) & (region == 100) & (mat != "steel"))
+            d_, s2_ = near(neck_seam, sel_, 8.0)
+            sew(sel_, d_, s2_, 2.6, 3.4, 0.8, None, groove=0.30)
+            lines_drawn["HO_Jacket collar seam"] = dict(lines=len(neck_seam), length_m=round(float(sum(
+                np.linalg.norm(np.diff(c, axis=0), axis=1).sum() for c in neck_seam)), 2))
+        log("md collar rib", json.dumps(dict(texels=int(len(cs_)), radius_mm=round(r_ * 1000, 1), wale_mm=WALE)))
 log("lines", json.dumps(lines_drawn), "%.0f s" % (time.time() - T0))
 
 # ---------------------------------------------------------------------------------------------------- the maker's badge

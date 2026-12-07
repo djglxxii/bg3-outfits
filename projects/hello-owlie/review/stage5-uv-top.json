@@ -9,7 +9,7 @@
   "threads": 0.7,
   "inner": 0.4,
   "inside": 0.2,
-  "badge": 1.667
+  "badge": 1.662
  },
  "pieces": {
   "HO_Belt": {
@@ -32,9 +32,9 @@
   },
   "HO_Eyelets": {
    "still_not_discs": 0,
-   "seam_edges": 340,
-   "islands": 232,
-   "smart_faces": 1360
+   "seam_edges": 400,
+   "islands": 248,
+   "smart_faces": 1600
   },
   "HO_Yoke": {
    "still_not_discs": 0,
@@ -434,13 +434,13 @@
  "groups": {
   "main": {
    "area_cm2": 5804.3,
-   "texels_per_m": 3599,
+   "texels_per_m": 3610,
    "face_density_p5": 0.96,
    "face_density_p95": 1.04
   },
   "inner": {
-   "area_cm2": 170.3,
-   "texels_per_m": 1440,
+   "area_cm2": 171.2,
+   "texels_per_m": 1444,
    "face_density_p5": 1.0,
    "face_density_p95": 1.0
   },
@@ -451,37 +451,37 @@
    "face_density_p95": 1.01
   },
   "metal": {
-   "area_cm2": 123.1,
-   "texels_per_m": 2159,
+   "area_cm2": 127.1,
+   "texels_per_m": 2166,
    "face_density_p5": 0.89,
    "face_density_p95": 1.11
   },
   "trim": {
    "area_cm2": 159.7,
-   "texels_per_m": 2879,
+   "texels_per_m": 2888,
    "face_density_p5": 0.99,
    "face_density_p95": 1.01
   },
   "threads": {
    "area_cm2": 236.5,
-   "texels_per_m": 2519,
+   "texels_per_m": 2527,
    "face_density_p5": 0.99,
    "face_density_p95": 1.02
   },
   "inside": {
    "area_cm2": 1411.8,
-   "texels_per_m": 720,
+   "texels_per_m": 722,
    "face_density_p5": 0.89,
    "face_density_p95": 1.07
   },
   "art": {
    "area_cm2": 63.2,
-   "texels_per_m": 5398,
+   "texels_per_m": 5415,
    "face_density_p5": 0.99,
    "face_density_p95": 1.01
   }
  },
- "fill_percent": 49.2,
+ "fill_percent": 49.5,
  "left_overlap_cells": 57,
  "zero_area_faces": 0,
  "flipped_faces_left": 0,
@@ -574,26 +574,6 @@
     "HO_CropTop",
     "main",
     [
-     -106,
-     -9,
-     1531
-    ]
-   ],
-   [
-    "HO_CropTop",
-    "main",
-    [
-     -101,
-     -9,
-     1534
-    ]
-   ]
-  ],
-  [
-   [
-    "HO_CropTop",
-    "main",
-    [
      -104,
      -10,
      1532
@@ -646,6 +626,26 @@
      -102,
      -10,
      1533
+    ]
+   ]
+  ],
+  [
+   [
+    "HO_CropTop",
+    "main",
+    [
+     -108,
+     -10,
+     1532
+    ]
+   ],
+   [
+    "HO_CropTop",
+    "main",
+    [
+     -101,
+     -9,
+     1534
     ]
    ]
   ]
@@ -912,19 +912,19 @@
    566,
    567
   ],
-  "scale": 1.66685,
-  "belt_texels_per_mm": 3.6,
+  "scale": 1.66168,
+  "belt_texels_per_mm": 3.611,
   "from_centre_px": [
-   765.968,
-   2815.284
+   2895.757,
+   2121.654
   ],
   "to_centre_px": [
-   2995.453,
-   3605.857
+   3641.858,
+   2575.456
   ],
   "size_px": [
-   494.9,
-   243.7
+   243.7,
+   494.9
   ],
   "centres_x_mm": [
    -96.4,

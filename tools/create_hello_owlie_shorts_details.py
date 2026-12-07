@@ -528,7 +528,6 @@ finish("HO_Loops", loops)
 # ---- eyelets: raised metal rings on the belt, two rows; the hole inside each is a dark disc -----------------------
 # The user, 2026-11-29: "any item that somewhat sits out from the shorts or whatever has real depth and not 'painted
 # on' look". Made on the flat strap and worn with it. None under a loop, the buckle or the tail [mine].
-BADGE_X, BADGE_HALF = -0.055, 0.041                                          # m: tools/uv_hello_owlie.py --badge (BADGE), and half its width plus a ring
 EY_STEP, EY_ROW, EY_OUT, EY_IN, EY_H, EY_SEG = 25.0, 9.5, 4.6, 2.4, 1.0, 10   # mm [pack: about 9 mm across, 25 apart]
 eyelets_flat = ml.Part()
 n_eye = 0
@@ -537,9 +536,8 @@ for x0 in np.arange(TAIL + 12.0, STRAP - TIP - 4.0, EY_STEP):
         continue
     if any(abs((x0 - s0 + LB / 2) % LB - LB / 2) < LOOP_W / 2 + EY_OUT + 1 for s0 in LOOPS_S):
         continue
-    _w = wear(Vector((x0, 0.0, 0.0)) * MM)
-    if _w.y < 0 and abs(_w.x - BADGE_X) < BADGE_HALF:                        # the maker's badge is pressed into the belt here
-        continue
+    # The eyelets run on through the maker's badge (the user, 2026-12-07: "The marker's badge is covering up the belt
+    # rivet holes ... I'd prefer the rivet holes punching through the badge"); until 1.0.0.27 none were made over it.
     for y0 in (-EY_ROW, EY_ROW):
         prof = ((EY_IN - 0.3, 0.3), (EY_IN + 0.4, EY_H), (EY_OUT - 0.9, EY_H), (EY_OUT, 0.15))   # (radius, height)
         rings_ = [[Vector((x0 + r * math.cos(math.tau * k / EY_SEG), y0 + r * math.sin(math.tau * k / EY_SEG), BELT_T + h)) * MM

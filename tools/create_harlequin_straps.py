@@ -16,10 +16,12 @@ Pieces (collection HQ_Motley, material HQ_Motley, tags in HQ_Region):
   garter ring, and a drop strap from the ring through a connector ring to the clip, looped at each. Every strap has
   an underside; every loop wraps its bar and is stitched back on itself (since 2026-12-06, the garment review).
 - HQ_Hardware (tag 11): wire loops: a connector ring at each cup and a round ring on each thigh.
-- HQ_Garter (collection HQ_BootsItem, material HQ_Boots: the shoes item since 1.0.0.20): per leg the drop strap from
-  the thigh ring (its loop round the ring) through a connector ring to the clip on the stocking's welt, the connector
-  ring, the clip and the clip's button under the stocking (tags 10, 11, 14 as above). The user, 2026-12-07: "the
-  stockings/garter/boot go to camp shoes", so the Motley stands on its own and the garter travels with the stockings.
+- HQ_Garter (collection HQ_Motley, material HQ_Motley): per leg the drop strap from the thigh ring (its loop round
+  the ring) through a connector ring to the clip on the stocking's welt, the connector ring, the clip and the clip's
+  button under the stocking (tags 10, 11, 14 as above). A separate object only so that skin_harlequin_motley.py can
+  weight the clips to the welt; exported with the Motley. In the shoes item 1.0.0.20-1.0.0.22 (with a thigh band
+  1.0.0.21-22 to hold the harness without the stockings); back in the Motley from 1.0.0.23, the user, 2026-12-07: "we'll
+  accept that these items go together and aren't meant to split apart". --thigh-band=1 builds the band again.
 Sizes are read from the painted views at 1.3 px/mm [measured] or are mine where marked.
 
   blender.cmd --background reference/game/workbench/harlequin.blend --python-exit-code 1
@@ -85,6 +87,7 @@ HIP_PSI, HIP_Z = float(_OPT.get("hip-psi", 112)), float(_OPT.get("hip-z", 1.06))
 # think we need to add a thigh band"): with the drop strap gone to the stockings item, nothing held the ring down. A
 # strap GARTER_W wide round the thigh, both ends looped round the ring, in the plane through the ring and a point under
 # the seat (BAND_BACK_Z, below the buttock's fold) [mine]; the thighs are 20-26 mm apart at the ring's height.
+THIGH_BAND = _OPT.get("thigh-band", "0") == "1"                 # off from 1.0.0.23 (the garter is back in the Motley)
 BAND_BACK_Z = float(_OPT.get("band-back-z", 0.905))
 BAND_DROP = float(_OPT.get("band-drop", 1.5))   # the band's centre line under the ring's centre (mm): its ends meet the ring at about -6 and -170 degrees, clear of the hip strap's loop at 49 (at 0 their loops crossed; at 6 the band ran over the drop strap; 1.5 is the least with neither) [mine]
 TAG_STRAP, TAG_METAL = 10, 11
@@ -673,7 +676,7 @@ def dome(C, n, r, h, seg=16, rings=4, tag=TAG_METAL):
 
 SETTLED = {}
 straps, metal = ml.Part(), ml.Part()
-garter = ml.Part()                                                 # the drop straps and their hardware: the shoes item
+garter = ml.Part()                                                 # the drop straps and their hardware (HQ_Garter, in the Motley)
 report = {}
 over = []                                                          # straps no longer lie on the cloth: they end at its piping
 built = []                                                         # trees of straps already made, for later ones to ride over
@@ -776,8 +779,8 @@ for sgn, side in ((1, "left"), (-1, "right")):
     btd1 = prov(dp, GARTER_W, x0=(RING_R + LEAD) * MM, x1=sb1 - LEAD * MM, open0=True, open1=True)
     btd2 = prov(dp, GARTER_W, x0=sb2 + LEAD * MM, x1=xcb - LEAD * MM, open0=True, open1=True)
     ring, rlift = place_hoop(make_ring, [(fp, ring_bar, GARTER_W, RING_R * MM, btf), (hpth, ring_bar, GARTER_W, RING_R * MM, bth),
-                                         (dp, ring_bar, GARTER_W, RING_R * MM, btd1), (bp, ring_bar, GARTER_W, xs_nom, btb),
-                                         (bp, ring_bar, GARTER_W, xe_nom, btb)])
+                                         (dp, ring_bar, GARTER_W, RING_R * MM, btd1)]
+                             + ([(bp, ring_bar, GARTER_W, xs_nom, btb), (bp, ring_bar, GARTER_W, xe_nom, btb)] if THIGH_BAND else []))
     SETTLED[f"garter ring {side}"] = round(rlift / MM, 2)
     ang = {}
     for nm, pth in (("front", fp), ("hip", hpth), ("drop", dp)):
@@ -794,33 +797,34 @@ for sgn, side in ((1, "left"), (-1, "right")):
         add_strap(part)
         add_strap(loop_end(pth, ring, ring_bar, GARTER_W, gw, g0, RING_R * MM + ld, RING_R * MM, 1, f"garter {nm} {side}"))
     metal.extend(ring.part())
-    l0 = lead_for(bp, ring, ring_bar, GARTER_W, xs_nom, 1, btb)
-    l1 = lead_for(bp, ring, ring_bar, GARTER_W, xe_nom, -1, btb)
-    part, (g0, g1), gw = strap_on(bp, GARTER_W, x0=xs_nom + l0, x1=xe_nom - l1, open0=True, open1=True)
-    _bt = [add_strap(part, band=True),
-           add_strap(loop_end(bp, ring, ring_bar, GARTER_W, gw, g0, xs_nom + l0, xs_nom, 1, f"thigh band {side} start"), band=True),
-           add_strap(loop_end(bp, ring, ring_bar, GARTER_W, gw, g0, xe_nom - l1, xe_nom, -1, f"thigh band {side} end"), band=True)]
-    if "debug-band" in _OPT:
-        _rp = ring.part()
-        _rt = BVHTree.FromPolygons([tuple(v) for v in _rp.verts], [t for f in _rp.faces for t in ([f] if len(f) == 3 else [(f[0], f[1], f[2]), (f[0], f[2], f[3])])], all_triangles=True)
-        _el = _bt[1]
-        _ep = loop_end(bp, ring, ring_bar, GARTER_W, gw, g0, xs_nom + l0, xs_nom, 1, "dbg")
-        _loc = {}
-        _tris = [t for f in _ep.faces for t in ([f] if len(f) == 3 else [(f[0], f[1], f[2]), (f[0], f[2], f[3])])]
-        for i_, j_ in _el.overlap(_rt):
-            _c = sum((Vector(_ep.verts[k]) for k in _tris[i_]), Vector()) / 3
-            a_, b_ = ring.local(_c)
-            k_ = (round(a_ * sgn), round(b_), round((_c - ring.O).dot(ring.n) / MM, 1))
-            _loc[k_] = _loc.get(k_, 0) + 1
-        print("OUT start loop x ring (a lateral+, b, height over ring plane mm)", side, sorted(_loc.items(), key=lambda kv: -kv[1])[:14], "xe", round(xe_nom / MM, 1), "l1", round(l1 / MM, 1))
-        print("OUT band x ring", side, {nm: len(tr.overlap(_rt)) for nm, tr in zip(("main", "start loop", "end loop"), _bt)},
-              "x each other", len(_bt[0].overlap(_bt[1])), len(_bt[0].overlap(_bt[2])), "x earlier straps", [len(_bt[k].overlap(b_)) for k in range(3) for b_ in built[:-3][-8:]])
-    xb0, _ = bar_on(bp, ring, ring_bar, 0.0, xs_nom - 6 * MM, xs_nom + 6 * MM)
-    xb1, _ = bar_on(bp, ring, ring_bar, 0.0, xe_nom - 6 * MM, xe_nom + 6 * MM)
-    ang["band"] = [round(math.degrees(math.atan2(*(lambda ab: (ab[1], ab[0] * sgn))(ring.local(bp.at(x_)[0])))), 1) for x_ in (xb0, xb1)]
-    report[f"thigh band {side}"] = {"length_mm": round(bp.length / MM), "lift_mm": [round(float(bp.lift.min()) / MM, 2), round(float(bp.lift.max()) / MM, 2)],
-                                    "z_range": [round(min(q.z for q in bp.c), 3), round(max(q.z for q in bp.c), 3)], "leads_mm": [round(l0 / MM, 1), round(l1 / MM, 1)],
-                                    "ring_angles_deg": ang["band"]}
+    if THIGH_BAND:
+        l0 = lead_for(bp, ring, ring_bar, GARTER_W, xs_nom, 1, btb)
+        l1 = lead_for(bp, ring, ring_bar, GARTER_W, xe_nom, -1, btb)
+        part, (g0, g1), gw = strap_on(bp, GARTER_W, x0=xs_nom + l0, x1=xe_nom - l1, open0=True, open1=True)
+        _bt = [add_strap(part, band=True),
+               add_strap(loop_end(bp, ring, ring_bar, GARTER_W, gw, g0, xs_nom + l0, xs_nom, 1, f"thigh band {side} start"), band=True),
+               add_strap(loop_end(bp, ring, ring_bar, GARTER_W, gw, g0, xe_nom - l1, xe_nom, -1, f"thigh band {side} end"), band=True)]
+        if "debug-band" in _OPT:
+            _rp = ring.part()
+            _rt = BVHTree.FromPolygons([tuple(v) for v in _rp.verts], [t for f in _rp.faces for t in ([f] if len(f) == 3 else [(f[0], f[1], f[2]), (f[0], f[2], f[3])])], all_triangles=True)
+            _el = _bt[1]
+            _ep = loop_end(bp, ring, ring_bar, GARTER_W, gw, g0, xs_nom + l0, xs_nom, 1, "dbg")
+            _loc = {}
+            _tris = [t for f in _ep.faces for t in ([f] if len(f) == 3 else [(f[0], f[1], f[2]), (f[0], f[2], f[3])])]
+            for i_, j_ in _el.overlap(_rt):
+                _c = sum((Vector(_ep.verts[k]) for k in _tris[i_]), Vector()) / 3
+                a_, b_ = ring.local(_c)
+                k_ = (round(a_ * sgn), round(b_), round((_c - ring.O).dot(ring.n) / MM, 1))
+                _loc[k_] = _loc.get(k_, 0) + 1
+            print("OUT start loop x ring (a lateral+, b, height over ring plane mm)", side, sorted(_loc.items(), key=lambda kv: -kv[1])[:14], "xe", round(xe_nom / MM, 1), "l1", round(l1 / MM, 1))
+            print("OUT band x ring", side, {nm: len(tr.overlap(_rt)) for nm, tr in zip(("main", "start loop", "end loop"), _bt)},
+                  "x each other", len(_bt[0].overlap(_bt[1])), len(_bt[0].overlap(_bt[2])), "x earlier straps", [len(_bt[k].overlap(b_)) for k in range(3) for b_ in built[:-3][-8:]])
+        xb0, _ = bar_on(bp, ring, ring_bar, 0.0, xs_nom - 6 * MM, xs_nom + 6 * MM)
+        xb1, _ = bar_on(bp, ring, ring_bar, 0.0, xe_nom - 6 * MM, xe_nom + 6 * MM)
+        ang["band"] = [round(math.degrees(math.atan2(*(lambda ab: (ab[1], ab[0] * sgn))(ring.local(bp.at(x_)[0])))), 1) for x_ in (xb0, xb1)]
+        report[f"thigh band {side}"] = {"length_mm": round(bp.length / MM), "lift_mm": [round(float(bp.lift.min()) / MM, 2), round(float(bp.lift.max()) / MM, 2)],
+                                        "z_range": [round(min(q.z for q in bp.c), 3), round(max(q.z for q in bp.c), 3)], "leads_mm": [round(l0 / MM, 1), round(l1 / MM, 1)],
+                                        "ring_angles_deg": ang["band"]}
 
     # the drop strap: ring -> connector ring (where the slider was) -> clip
     s_bars = [(straight_bar(CONN_H / 2), sb1, -1, btd1), (straight_bar(-CONN_H / 2), sb2, 1, btd2)]
@@ -892,7 +896,7 @@ ob.weld(metal)
 ob.weld(garter)
 s_obj, s_tris = ml.make_object("HQ_Straps", straps, "HQ_Motley", "HQ_Motley", tag_attr="HQ_Region", sharp_angle=50)
 m_obj, m_tris = ml.make_object("HQ_Hardware", metal, "HQ_Motley", "HQ_Motley", tag_attr="HQ_Region", sharp_angle=50)
-g_obj, g_tris = ml.make_object("HQ_Garter", garter, "HQ_BootsItem", "HQ_Boots", tag_attr="HQ_Region", sharp_angle=50)
+g_obj, g_tris = ml.make_object("HQ_Garter", garter, "HQ_Motley", "HQ_Motley", tag_attr="HQ_Region", sharp_angle=50)
 
 meshes = {n: ml.world_mesh(bpy.data.objects[n], triangles=True) for n in ("HQ_Motley", "HQ_Band", "HQ_Piping", "HQ_Straps", "HQ_Hardware", "HQ_Garter", "HQ_Stocking") if n in bpy.data.objects}
 own, between = ml.crossings(meshes)

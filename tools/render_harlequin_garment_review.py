@@ -14,8 +14,8 @@ import sys
 from pathlib import Path
 
 ITEMS = {
-    "motley": ["HQ_Motley", "HQ_Piping", "HQ_Straps", "HQ_Hardware", "HQ_Choker"],
-    "boots": ["HQ_BootUpper", "HQ_BootSole", "HQ_BootStrap", "HQ_BootBuckle", "HQ_BootZip", "HQ_Stocking", "HQ_Garter"],
+    "motley": ["HQ_Motley", "HQ_Piping", "HQ_Straps", "HQ_Hardware", "HQ_Garter", "HQ_Choker"],
+    "boots": ["HQ_BootUpper", "HQ_BootSole", "HQ_BootStrap", "HQ_BootBuckle", "HQ_BootZip", "HQ_Stocking"],
     "glove": ["HQ_Glove"],
 }
 WITH = {"motley": ITEMS["boots"] + ITEMS["glove"], "boots": ITEMS["motley"], "glove": ITEMS["motley"]}

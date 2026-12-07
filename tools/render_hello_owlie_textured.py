@@ -135,6 +135,7 @@ SHOTS = {"front": (0, (0, 0, 0.93), 1.56, 1.84, 1.0), "back": (180, (0, 0, 0.93)
          # the views a wear painting is made on and read back from (tools/texture_hello_owlie.py, WEAR_VIEWS)
          "wear_front": (0, (0, 0, 0.99), 0.64, 0.48, 2.4), "wear_back": (180, (0, 0, 0.99), 0.64, 0.48, 2.4),
          "lapels_under": (0, (0, 0.10, 1.445), 0.30, 0.16, 6.0, -35), "lapels": (0, (0, 0.10, 1.445), 0.30, 0.16, 6.0),
+         "collar": (0, (0, 0, 1.50), 0.32, 0.26, 4.0), "collar_q": (35, (0, 0, 1.50), 0.32, 0.26, 4.0), "collar_back": (180, (0, 0, 1.50), 0.32, 0.26, 4.0, 25),     # the MD jacket's stand collar and the zip up it
          "wear_top_front": (0, (0, 0, 1.37), 0.64, 0.48, 2.4), "wear_top_back": (180, (0, 0, 1.37), 0.64, 0.48, 2.4),
          "wear_boots_front": (0, (0, 0, 0.24), 0.64, 0.48, 2.4), "wear_boots_left": (90, (0, 0, 0.24), 0.64, 0.48, 2.4),
          "wear_boots_back": (180, (0, 0, 0.24), 0.64, 0.48, 2.4), "wear_boots_right": (270, (0, 0, 0.24), 0.64, 0.48, 2.4)}

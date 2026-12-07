@@ -9492,3 +9492,109 @@ crosses a strap's edge lanes at an angle (30 degrees on an 8 mm band at a 22 mm 
 leg's band, 30 mm off the skin: keep a strap's own family out of what it rides over.
 - Evidence: `tools/create_harlequin_straps.py` (`bar_on`, `band_trees`, `extra_clr`, BAND_DROP)
 - Status: open
+
+### 2026-12-07 · Drafting · A Larian garment's UV islands are its pattern; flattened seams need relaxing to match
+- Larian's HUM_F_CLT_Jacket_C has its UV islands cut as a tailor cuts pieces: two fronts, a back in two halves, a
+  one-piece sleeve in an upper and a lower island, the collar in two halves, facings and linings apart. So an example
+  garment gives its seam lines for free: weld the islands by position, cut at our own lines, take each piece off flat.
+- Flattened alone, the two sides of one seam came out up to 13% apart (a sleeve's cap 30 mm short of its armhole, the
+  underarm seam 32-38 mm apart): the coat's surface is not developable at the bust, the shoulder and the elbow. Pulling
+  the outline's edges to their 3D lengths with springs (the inside at a quarter of the stiffness) brought the seams
+  within about 2%, the bodies' cloth within +/-4%; the difference stays inside the piece, where cloth takes it up.
+- Marvelous Designer's UV tracer refuses a piece with even one folded-over triangle ("Could not recognize UV
+  borderline", a modal that holds the bridge until someone clicks OK). The springs folded slivers along Larian's coarse
+  hems; subdividing each piece once before the unwrap and refusing any step that folds a triangle left one or two,
+  from the unwrap itself. A second truing of the outline after the relax undid the seams (up to 32 mm off): don't.
+- Larian's collar is a fold (stand and fall in one island, both layers), and flattens badly (area -28% to +11%, a
+  ragged outline). A folded piece wants drafting, not flattening.
+- Evidence: `tools/hello_owlie_md_jacket_prep.py` (`relax`, `subdivide`, the underarm `slit`),
+  `tools/hello_owlie_md_jacket_strain.py`, `projects/hello-owlie-jacket-md/pattern/sheet.png`
+- Status: open
+
+### 2026-12-07 · Tooling · Marvelous Designer's pop-ups closed by a watcher, not by the user
+- MD's UV tracer refuses a piece with a modal "Could not recognize UV borderline correctly" that holds the md-mcp bridge
+  until someone clicks OK (twice on the Hello Owlie MD jacket, the second time on a cuff that imported cleanly alone). The
+  user: "I might be away and fear you'll be stuck".
+- The box is a Qt window owned by MD's main window and titled like it, so look for ownership, not a title; close it with
+  WM_CLOSE; take its picture with PrintWindow (PW_RENDERFULLCONTENT), since a screen grab of a Qt window is black; call
+  SetProcessDPIAware first or the picture is cropped at 125% scaling.
+- Evidence: `.claude/skills/bg3-outfit-blender/scripts/md_dialog_watch.py`, `mdsew.md` (reply["dialogs"]),
+  `docs/drape-tools.md`
+- Status: open
+- 2026-12-07 · Marvelous Designer · MD's tracer starts a new pattern line wherever a UV outline turns sharply, and MD
+  2025.2 has no partial sewing (`AddSeamlinePairGroupPartial` is missing at runtime), so a seam edge must come in as one
+  line on each side. Flattened pieces had zigzag outlines (edges 0.2 mm beside 21 mm, turns up to 117 deg) and traced
+  as 19-76 lines; half the jacket's seams could not be sewn one to one. Fix: re-cut each flat piece (each run between
+  corners resampled, Gaussian-smoothed with its ends held, a fresh constrained-Delaunay mesh inside, 3D read back from
+  the old flat mesh), and notch every corner 1.5 mm so the tracer splits there. Then all 23 seams sewed at 95-100%.
+  Match MD's lines to the draft by distance round the outline (`mdsew.sew_by_position(..., by="arc")`), not a 2D box
+  fit: the box fit put the fronts' corners 200 mm off. A flattened sleeve's cap came out 38 mm shorter than its
+  armhole: draft the sleeve (cap = armhole + ease, `draft_sleeve` in tools/hello_owlie_md_jacket_prep.py) and place it
+  by a thin-plate map onto the old sleeve. Rib bands (collar, hem) drafted as rectangles on their seam line import
+  every time; a flattened curved hem strip never did.
+- 2026-12-07 · Drafting · A Larian lapel jacket's fronts don't make a stand-collar jacket: HUM_F_CLT_Jacket_C's front is
+  cut in a deep V (collar seam 208 mm, down to the bust) and stops 43-51 mm short of the centre front, so a rib collar
+  sewn to it fell open like a lapel. Build the missing cloth in 3D on the body before flattening (crew neckline from the
+  shoulder's neck point, 75 mm drop; centre front at x = 0 on the bust's tape line; the hem carried across), lofted from
+  the old edge; extrapolating the flat piece's 3D past its edge flew 60-110 mm off. Place the two zip edges 12 mm apart
+  (placement only): placed meeting, the collar's two ends coincided and MD welded them into a ring. MD's Strengthen
+  (`pattern_api.SetPatternStrengthen`) stands a one-layer rib collar the way a folded-double one does; without it the
+  back slumped. Evidence: tools/hello_owlie_md_jacket_prep.py `extend_front`, drapes c-e in
+  reference/game/hello-owlie/md-jacket/.
+- 2026-12-07 · Marvelous Designer · `mdsew.measure_lines`' stretch column compares each piece with itself as placed, not
+  with the draft: to check shrinkage, compare each draped piece's 3D area with its drafted outline's. The Hello Owlie
+  jacket came out at the draft's size (+0-1%) with `mdsew.shrinkage` and 5-17% big without it. MD's progress bars are
+  owned windows titled "Dialog": md_dialog_watch now leaves them alone.
+- 2026-12-07 · Marvelous Designer · Rib cuffs: cut them to the wrist, not to the sleeve. Cut at 175 mm round on a
+  117-140 mm wrist, the Hello Owlie cuffs stood off it and slid onto the hand. Width shrinkage to 145 mm (they are
+  placed at 175: MD's tracer refuses a piece placed far bigger round than its pattern) plus Strengthen gives a cuff
+  that grips at the wrist edge (118-134 mm) and opens to the sleeve's end, which blouses over it as the source's does.
+  Measure a draped band by its area against the draft's, not by slicing it: oblique slices read 170 mm on a cuff whose
+  area says 156 mean. Dead ends: MD elastic on the sleeve's cuff line (`SetPatternPieceElastic`, total length 145,
+  strength 100) gathered nothing and let the cuff slide onto the hand; a sleeve end drafted at 165 mm made a plain
+  tapered tube with no blouse. Evidence: drapes k, n, p-t in reference/game/hello-owlie/md-jacket/.
+- 2026-12-07 · Drafting · A front with no bust dart can't take a high crew neck: at a 30 mm front drop the cloth above
+  the bust crumpled at the neck and its flat neckline came out an S-bend that MD traced as five lines (53-58% sewn).
+  42 mm hangs clean. Redraw a flattened neckline as one cubic, square to the shoulder and the centre front, at its
+  length on the body (`neck_curve`), and snap a lofted strip's corners by spreading the columns between them, not by
+  moving the nearest one (two columns met and folded). A band that looks twice as tall at the front is often the same
+  band seen face-on down a sloping neckline: measure it before cutting it shorter.
+- 2026-12-07 · Marvelous Designer · MD writes each pattern piece with either winding: in the Hello Owlie jacket's OBJ
+  the fronts, collar and cuffs came opposite to the back, band and sleeves. Turning the welded sheet by its majority left
+  them inside out, so the thickness went outward and the lining was painted on the outside (dark patches, a chest
+  band). `mdlib.garment` now turns each piece on its own and drops faces whose corners all weld onto another face (one
+  did, and Blender's validator refused the export). Check: per piece, the outer layer's mean normal against the outward
+  direction (+0.8 front and back alike).
+- 2026-12-07 · Marvelous Designer · The particle distance is the game mesh's triangle budget when the drape is the mesh:
+  at 6 mm everywhere the jacket came to 122k triangles; `SetParticleDistanceOfPattern` per piece, 18 mm for the body and
+  8 for the narrow rib pieces, gave 13k (22.7k thickened). A coarse drape needs two things after it: paint by pattern
+  piece, not by place (the HO_MDPiece attribute), and anything read as an angle round a limb read on the cloth
+  smoothed first (40 passes): at the texel's own place it jumps at every fold and the stripe's edge came out jagged.
+- 2026-12-07 · Skinning · A jacket draped in the A-pose takes the weights of a coat made for the game, not the bare
+  body's: the Hello Owlie MD jacket weighted from the live jacket's surface (Larian's coat, nearest point, evened over
+  30 mm) halved its crossings with the crop top in the elf's and human's idle and walk (HUM idle 1,513 to 808, ELF 2,787
+  to 1,161). The synthetic poses showed no difference (0-30 either way): only the game's loops told them apart.
+- 2026-12-07 · Tooling · A test item made in another tool, run through the outfit's own stages: a copy of the workbench
+  in which the new garment takes the old one's object names (the old kept hidden as live_*), and an env var
+  (HO_JACKET_PROJECT) that sends the stages' maps, records and GLB to the test project. Nothing in the outfit's stages
+  forks. Evidence: tools/make_hello_owlie_mdtest_workbench.py.
+- 2026-12-07 · Marvelous Designer · A stand collar on a jacket worn open lies flat at the front unless its ends are drafted
+  to rise: the open fronts carry the band's ends about 50 mm forward of the neck and it leans out with them. On the Hello
+  Owlie MD jacket a 20 mm rise changed nothing, 20 mm plus a neoprene (scuba) fabric barely; a 40 mm rise (quadratic
+  toward the ends), the top edge 0.75 of the neckline's length and the front neckline dropped 35 mm instead of 42 stood
+  it round the neck (drape x; `tools/hello_owlie_md_jacket_prep.py` collar-rise, collar-top, front-drop). The user had
+  seen the flat one in game as "no actual collar ... no physical collar flap": a band that lies flat reads as paint.
+- 2026-12-07 · Texturing · Paint a zip from the mesh's real edge, not from the nearest point of a line guessed from the
+  pattern: on the MD jacket the guessed line left the edge over the bust and the zip vanished there in game ("The zip
+  disappears around the bust area and then resume"). Found as the shortest path along the boundary edges between the
+  outside and the rim, from the hem band's foot to the collar's top, and measured along it in 3D
+  (`tools/texture_hello_owlie.py`). Evidence: projects/hello-owlie-jacket-md/review/textured-5/collar.png.
+- 2026-12-07 · Hardware · A maker's badge on a studded belt goes under the hardware: the user wanted the eyelets "punching
+  through the badge" rather than the badge leaving a gap in the row (Hello Owlie 1.0.0.28).
+- 2026-12-07 · Working with the user · Splitting one costume into items that work apart cost more than it gave: on
+  Harlequin, moving the garter to the shoes (1.0.0.20) left the harness slack without the stockings, which needed a
+  thigh band (1.0.0.21), which left the shoes' strap looped round nothing (1.0.0.22). The user: "I prefer our original
+  version ... instead of having to create all this extra hardware"; 1.0.0.23 put the garter back in the Motley, as in
+  the source, and accepted that the items go together. When a split needs new parts to stand alone, name that cost
+  before building it. Evidence: projects/harlequin-motley/review/audit.md (1.0.0.23); `create_harlequin_straps.py
+  --thigh-band=1` keeps the band.

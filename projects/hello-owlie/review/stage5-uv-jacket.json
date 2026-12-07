@@ -7,94 +7,75 @@
   "trim": 0.8,
   "metal": 0.6,
   "threads": 0.7,
-  "inner": 0.4
+  "inner": 0.4,
+  "inside": 0.2
  },
  "pieces": {
   "HO_Jacket": {
    "still_not_discs": 0,
-   "seam_edges": 553,
+   "seam_edges": 894,
+   "reunwrapped_angle_based": 7691,
+   "reunwrapped_smart": 7691,
    "uneven_islands": [
     {
-     "faces": 32,
+     "faces": 13031,
      "group": "main",
-     "min": 0.58,
-     "max": 1.47,
-     "area_share_off_0_8_to_1_25": 0.034,
+     "min": 0.38,
+     "max": 1.42,
+     "area_share_off_0_8_to_1_25": 0.015,
      "off_faces_centre_mm": [
-      -51,
-      125,
-      1186
-     ]
-    },
-    {
-     "faces": 150,
-     "group": "main",
-     "min": 0.92,
-     "max": 1.9,
-     "area_share_off_0_8_to_1_25": 0.008,
-     "off_faces_centre_mm": [
-      555,
-      15,
-      1238
-     ]
-    },
-    {
-     "faces": 150,
-     "group": "main",
-     "min": 0.91,
-     "max": 1.92,
-     "area_share_off_0_8_to_1_25": 0.008,
-     "off_faces_centre_mm": [
-      -555,
-      15,
-      1238
-     ]
-    },
-    {
-     "faces": 32,
-     "group": "main",
-     "min": 0.58,
-     "max": 1.47,
-     "area_share_off_0_8_to_1_25": 0.034,
-     "off_faces_centre_mm": [
-      51,
-      125,
-      1186
+      31,
+      -35,
+      1363
      ]
     }
    ],
-   "islands": 33,
+   "islands": 233,
    "smart_faces": 0
   },
   "HO_JacketMascot": {
    "still_not_discs": 0,
-   "seam_edges": 210,
-   "islands": 3,
+   "seam_edges": 162,
+   "uneven_islands": [
+    {
+     "faces": 1061,
+     "group": "art",
+     "min": 1.0,
+     "max": 2.12,
+     "area_share_off_0_8_to_1_25": 0.0,
+     "off_faces_centre_mm": [
+      45,
+      -108,
+      1346
+     ]
+    }
+   ],
+   "islands": 6,
    "smart_faces": 0
   }
  },
  "groups": {
   "main": {
-   "area_cm2": 8000.2,
-   "texels_per_m": 2999,
+   "area_cm2": 6614.2,
+   "texels_per_m": 2831,
    "face_density_p5": 0.91,
-   "face_density_p95": 1.13
+   "face_density_p95": 1.12
   },
   "inner": {
-   "area_cm2": 1600.8,
-   "texels_per_m": 1200,
-   "face_density_p5": 0.94,
-   "face_density_p95": 1.07
+   "area_cm2": 3664.3,
+   "texels_per_m": 1132,
+   "face_density_p5": 0.96,
+   "face_density_p95": 1.04
   },
   "art": {
-   "area_cm2": 150.2,
-   "texels_per_m": 4499,
+   "area_cm2": 146.2,
+   "texels_per_m": 4246,
    "face_density_p5": 1.0,
    "face_density_p95": 1.0
   }
  },
- "fill_percent": 46.1,
- "left_overlap_cells": 213,
+ "fill_percent": 36.0,
+ "left_overlap_cells": 16,
  "zero_area_faces": 0,
  "flipped_faces_left": 0,
  "flipped_triangles_left": 0,
@@ -104,40 +85,20 @@
   [
    [
     "HO_Jacket",
-    "inner",
+    "main",
     [
-     -113,
-     86,
-     1461
+     -82,
+     -28,
+     1552
     ]
    ],
    [
     "HO_Jacket",
-    "inner",
+    "main",
     [
-     -108,
-     91,
-     1460
-    ]
-   ]
-  ],
-  [
-   [
-    "HO_Jacket",
-    "inner",
-    [
-     -108,
-     91,
-     1460
-    ]
-   ],
-   [
-    "HO_Jacket",
-    "inner",
-    [
-     -113,
-     86,
-     1461
+     -77,
+     -22,
+     1556
     ]
    ]
   ],
@@ -146,18 +107,18 @@
     "HO_Jacket",
     "main",
     [
-     112,
-     90,
-     1455
+     -82,
+     -28,
+     1552
     ]
    ],
    [
     "HO_Jacket",
     "main",
     [
-     113,
-     87,
-     1461
+     -78,
+     -24,
+     1555
     ]
    ]
   ],
@@ -166,18 +127,18 @@
     "HO_Jacket",
     "main",
     [
-     -94,
-     -18,
-     1567
+     59,
+     -5,
+     1585
     ]
    ],
    [
     "HO_Jacket",
     "main",
     [
-     -99,
-     -15,
-     1564
+     62,
+     -8,
+     1577
     ]
    ]
   ],
@@ -186,18 +147,18 @@
     "HO_Jacket",
     "main",
     [
-     -97,
-     -20,
-     1566
+     60,
+     -5,
+     1579
     ]
    ],
    [
     "HO_Jacket",
     "main",
     [
-     -99,
-     -15,
-     1564
+     64,
+     -8,
+     1570
     ]
    ]
   ],
@@ -206,18 +167,18 @@
     "HO_Jacket",
     "main",
     [
-     152,
-     -100,
-     1471
+     60,
+     -7,
+     1582
     ]
    ],
    [
     "HO_Jacket",
     "main",
     [
-     262,
-     -94,
-     1419
+     63,
+     -9,
+     1574
     ]
    ]
   ],
@@ -226,18 +187,18 @@
     "HO_Jacket",
     "main",
     [
-     158,
-     -103,
-     1457
+     60,
+     -7,
+     1582
     ]
    ],
    [
     "HO_Jacket",
     "main",
     [
-     262,
-     -94,
-     1419
+     62,
+     -8,
+     1577
     ]
    ]
   ],
@@ -246,18 +207,18 @@
     "HO_Jacket",
     "main",
     [
-     -256,
-     -44,
-     1455
+     60,
+     -7,
+     1582
     ]
    ],
    [
     "HO_Jacket",
     "main",
     [
-     -215,
-     -40,
-     1488
+     64,
+     -8,
+     1570
     ]
    ]
   ],
@@ -266,18 +227,18 @@
     "HO_Jacket",
     "main",
     [
-     -267,
-     -51,
-     1447
+     62,
+     -8,
+     1577
     ]
    ],
    [
     "HO_Jacket",
     "main",
     [
-     -204,
-     -47,
-     1498
+     60,
+     -5,
+     1583
     ]
    ]
   ],
@@ -286,18 +247,18 @@
     "HO_Jacket",
     "main",
     [
-     -267,
-     -51,
-     1447
+     62,
+     -6,
+     1575
     ]
    ],
    [
     "HO_Jacket",
     "main",
     [
-     -215,
-     -40,
-     1488
+     64,
+     -8,
+     1570
     ]
    ]
   ]
@@ -306,50 +267,26 @@
   {
    "piece": "HO_Jacket",
    "group": "main",
-   "faces": 32,
+   "faces": 13031,
    "centre_mm": [
-    -67,
-    119,
-    1191
+    2,
+    -8,
+    1342
    ],
-   "min": 0.57,
-   "max": 2.08
+   "min": 0.38,
+   "max": 1.42
   },
   {
-   "piece": "HO_Jacket",
-   "group": "main",
-   "faces": 150,
+   "piece": "HO_JacketMascot",
+   "group": "art",
+   "faces": 1061,
    "centre_mm": [
-    543,
-    7,
-    1216
+    0,
+    -109,
+    1355
    ],
-   "min": 0.92,
-   "max": 1.9
-  },
-  {
-   "piece": "HO_Jacket",
-   "group": "main",
-   "faces": 150,
-   "centre_mm": [
-    -543,
-    7,
-    1216
-   ],
-   "min": 0.91,
-   "max": 1.92
-  },
-  {
-   "piece": "HO_Jacket",
-   "group": "main",
-   "faces": 32,
-   "centre_mm": [
-    67,
-    119,
-    1191
-   ],
-   "min": 0.57,
-   "max": 2.08
+   "min": 1.0,
+   "max": 2.12
   }
  ]
 }

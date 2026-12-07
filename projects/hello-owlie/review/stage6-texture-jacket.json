@@ -1,10 +1,10 @@
 {
  "item": "jacket",
  "size": 4096,
- "texels": 7730653,
- "fill": 0.461,
+ "texels": 6033352,
+ "fill": 0.36,
  "clear_block": [
-  3872,
+  3808,
   3936
  ],
  "cast": 0.1,
@@ -45,30 +45,30 @@
  "mascot_art": {
   "HO_JacketMascot": {
    "file": "projects/hello-owlie/art/mascot/owlie-full.png",
-   "texels": 305232,
-   "covered": 0.984
+   "texels": 264667,
+   "covered": 0.985
   }
  },
  "colours": {
   "Cloth_Primary": [
    1.0,
-   0.6294,
-   0.7854
+   0.6254,
+   0.7804
   ],
   "Cloth_Secondary": [
-   0.9861,
-   0.9586,
-   0.9538
+   0.9866,
+   0.9592,
+   0.9543
   ],
   "Leather_Primary": [
    1.0,
-   0.6128,
-   0.7641
+   0.6116,
+   0.7626
   ],
   "Metal_Primary": [
-   1.0,
-   1.0,
-   1.0
+   0.9165,
+   0.9165,
+   0.9461
   ],
   "Metal_Tertiary": [
    1.0,
@@ -84,8 +84,8 @@
     0.5458,
     0.6811
    ],
-   "mean_tone": 0.883,
-   "texels": 5184020,
+   "mean_tone": 0.889,
+   "texels": 3608930,
    "over_1": true
   },
   "Cloth_Secondary": {
@@ -95,8 +95,8 @@
     0.8492,
     0.8449
    ],
-   "mean_tone": 0.886,
-   "texels": 2112869,
+   "mean_tone": 0.885,
+   "texels": 2049734,
    "over_1": false
   },
   "Leather_Primary": {
@@ -106,8 +106,8 @@
     0.5243,
     0.6537
    ],
-   "mean_tone": 0.889,
-   "texels": 94117,
+   "mean_tone": 0.89,
+   "texels": 84393,
    "over_1": true
   },
   "Metal_Primary": {
@@ -117,9 +117,9 @@
     0.62,
     0.64
    ],
-   "mean_tone": 0.58,
-   "texels": 34415,
-   "over_1": true
+   "mean_tone": 0.703,
+   "texels": 25628,
+   "over_1": false
   },
   "Metal_Tertiary": {
    "sets": "art",
@@ -129,106 +129,127 @@
     1.0
    ],
    "mean_tone": 1.0,
-   "texels": 305232,
+   "texels": 264667,
    "over_1": true
   }
  },
  "tone_over_1_share": {
   "art": 0.0,
-  "bag": 0.0364,
-  "fleece": 0.0578,
+  "bag": 0.0371,
+  "collarin": 0.0,
+  "fleece": 0.0607,
   "lining": 0.0,
   "panel": 0.0001,
-  "rib": 0.3134,
+  "rib": 0.288,
   "steel": 0.0
  },
- "height_steps": 15961,
- "lines": {},
+ "height_steps": 7697,
+ "lines": {
+  "HO_Jacket collar seam": {
+   "lines": 3,
+   "length_m": 0.46
+  }
+ },
  "cards": {
   "HO_Fringe": null
  },
  "badge": null,
  "materials": {
   "art": {
-   "texels": 305232,
+   "texels": 264667,
    "tone": [
-    0.999,
+    1.0,
     1.0,
     1.0
    ],
    "rough": [
     0.86,
     0.86,
-    0.861
+    0.86
    ],
-   "tilt_deg": 2.27,
-   "tilt_p99": 6.8
+   "tilt_deg": 2.17,
+   "tilt_p99": 6.5
   },
   "bag": {
-   "texels": 94117,
+   "texels": 84393,
    "tone": [
-    0.765,
-    0.896,
+    0.768,
+    0.898,
     0.993
    ],
    "rough": [
     0.85,
-    0.896,
-    0.967
+    0.895,
+    0.966
    ],
-   "tilt_deg": 4.04,
-   "tilt_p99": 10.2
+   "tilt_deg": 3.74,
+   "tilt_p99": 14.3
+  },
+  "collarin": {
+   "texels": 36,
+   "tone": [
+    0.659,
+    0.797,
+    0.861
+   ],
+   "rough": [
+    0.872,
+    0.916,
+    0.97
+   ],
+   "tilt_deg": 1.17,
+   "tilt_p99": 2.6
   },
   "fleece": {
-   "texels": 4024141,
+   "texels": 2691145,
    "tone": [
-    0.591,
-    0.889,
+    0.754,
+    0.898,
     1.0
    ],
    "rough": [
-    0.844,
-    0.902,
+    0.843,
+    0.898,
     0.97
    ],
-   "tilt_deg": 3.15,
-   "tilt_p99": 14.8
+   "tilt_deg": 3.04,
+   "tilt_p99": 15.0
   },
   "lining": {
-   "texels": 226068,
+   "texels": 431075,
    "tone": [
-    0.446,
-    0.716,
-    0.818
+    0.624,
+    0.739,
+    0.827
    ],
    "rough": [
-    0.868,
-    0.932,
+    0.863,
+    0.918,
     0.97
    ],
    "tilt_deg": 0.71,
-   "tilt_p99": 2.0
+   "tilt_p99": 1.9
   },
   "panel": {
-   "texels": 2112869,
+   "texels": 2049734,
    "tone": [
-    0.691,
+    0.527,
     0.887,
-    0.953
+    0.952
    ],
    "rough": [
-    0.801,
-    0.861,
-    0.945
+    0.802,
+    0.862,
+    0.946
    ],
-   "tilt_deg": 5.04,
-   "tilt_p99": 19.9
+   "tilt_deg": 4.69,
+   "tilt_p99": 18.3
   },
   "rib": {
-   "texels": 933811,
+   "texels": 486674,
    "tone": [
-    0.634,
-    0.928,
+    0.669,
+    0.926,
     1.0
    ],
    "rough": [
@@ -236,24 +257,24 @@
     0.896,
     0.97
    ],
-   "tilt_deg": 12.11,
-   "tilt_p99": 31.7
+   "tilt_deg": 10.3,
+   "tilt_p99": 30.1
   },
   "steel": {
-   "texels": 34415,
+   "texels": 25628,
    "tone": [
-    0.245,
-    0.733,
-    0.81
+    0.275,
+    0.792,
+    0.813
    ],
    "rough": [
     0.32,
-    0.323,
-    0.483
+    0.32,
+    0.389
    ],
-   "tilt_deg": 26.75,
-   "tilt_p99": 58.7
+   "tilt_deg": 11.04,
+   "tilt_p99": 54.9
   }
  },
- "seconds": 52
+ "seconds": 86
 }

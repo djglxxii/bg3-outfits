@@ -70,8 +70,10 @@ def garment(V, pieces, body, digits=5):
     """One welded sheet: (part, piece_of_face, names, flipped, seams). seams: the sheet's edges (a, b), a < b, where MD
     had two vertices (a seam between pieces, or a piece sewn to itself, as a sleeve along its underarm), so the UV
     stage can open each pattern piece as it was cut (mark them with `mark_seams`). Vertices at the same position (to `digits` decimals
-    of a metre, 0.01 mm) become one. Faces whose corners collapse are dropped. Turned so the area-weighted majority
-    faces away from the nearest body surface (`body`: a BVHTree)."""
+    of a metre, 0.01 mm) become one. Faces whose corners collapse are dropped. Each PIECE is turned so its area-weighted
+    majority faces away from the nearest body surface (`body`: a BVHTree): MD writes pieces with either winding (the
+    Hello Owlie jacket's fronts and collar came opposite to its back and band, 2026-12-07, and a turn of the whole
+    sheet by its majority left them inside out). flipped: the names of the pieces turned."""
     key_of, verts, remap = {}, [], np.empty(len(V), int)
     for i, p in enumerate(V):
         k = tuple(np.round(p, digits))
@@ -81,11 +83,14 @@ def garment(V, pieces, body, digits=5):
         remap[i] = key_of[k]
     part, piece_of, names = ml.Part(), [], []
     faces, orig = [], []
-    for pi, (name, F) in enumerate(pieces):
+    seen = set()                               # a face whose corners all weld onto another's is dropped (the Hello Owlie
+    for pi, (name, F) in enumerate(pieces):    # MD jacket had one, 2026-12-07: Blender's validator refused the mesh)
         names.append(name)
         for f in F:
             g = [int(remap[i]) for i in f]
-            if len(set(g)) == len(g):
+            key = frozenset(g)
+            if len(set(g)) == len(g) and key not in seen:
+                seen.add(key)
                 faces.append(tuple(g))
                 orig.append(tuple(f))
                 piece_of.append(pi)
@@ -97,16 +102,16 @@ def garment(V, pieces, body, digits=5):
             corner[(min(a, b), max(a, b))].add((oa, ob) if a < b else (ob, oa))
     seams = {e for e, pairs in corner.items() if len(pairs) > 1}
     part.verts = verts
-    s = 0.0
-    for f in faces:
+    s = np.zeros(len(names))
+    for f, pi in zip(faces, piece_of):
         a, b, c = (verts[i] for i in f[:3])
         n = (b - a).cross(c - a)
         ctr = (a + b + c) / 3
         q = body.find_nearest(ctr)[0]
         if q is not None:
-            s += n.dot(ctr - q) / max((ctr - q).length, 1e-9)
-    flipped = s < 0
-    part.faces = [tuple(reversed(f)) for f in faces] if flipped else faces
+            s[pi] += n.dot(ctr - q) / max((ctr - q).length, 1e-9)
+    flipped = [names[i] for i in range(len(names)) if s[i] < 0]
+    part.faces = [tuple(reversed(f)) if s[pi] < 0 else f for f, pi in zip(faces, piece_of)]
     part.tags = [0] * len(faces)
     return part, piece_of, names, flipped, seams
 
