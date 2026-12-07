@@ -2,7 +2,8 @@
 
 The running record of what we learn while making outfits: discoveries, tips and tricks, dead
 ends, tooling quirks, and how the user likes to work. It is the inbox for revising the skills
-(`.claude/skills/bg3-outfit-blender/`, `.claude/skills/bg3-character-render/`) and the docs. It
+(`.claude/skills/bg3-outfit-blender/`, `.claude/skills/bg3-character-render/`,
+`.claude/skills/bg3-ingame-photos/`) and the docs. It
 started on 2026-11-20. Lessons from before then, through Derethee, were already folded into the
 skill and docs that day. The `handbook-fold` skill folds entries into the skills as general rules;
 `python .claude/skills/handbook-fold/scripts/handbook.py list` shows what is still open.
@@ -530,6 +531,7 @@ each run [my reading]. So a sync or audit that flags many `.lsf` files after a r
 anyone worries: convert both sides with `divine -a convert-resource -o lsx` and diff. Only a rebuild that skips
 conversion (unchanged source hash) gives byte-identical LSF. Evidence: this rename's audit run in
 `reference/game/workbench/build-audit/outfit-pack` and the Toolkit backup `projects/outfit-pack/toolkit-backup/20261204-083918`.
+- Status: folded into the skill's references/failure-modes.md (Toolkit row: sync lists every LSF as changed, compare as LSX) (2026-12-06). Still open there as a tool idea: the audit tool could compare .lsf as LSX itself
 
 ### 2026-12-04 · Release · A new mod.io page can be finished entirely through the API, but setting the live file changes its status (Outfit Pack 6572657)
 
@@ -538,7 +540,7 @@ else. The API then wrote the description, all eleven tags and the file's changel
 are going public. Setting the file `active` (the live file) moved the mod from `status` 0 to 1 while it stayed hidden
 (`visible 0`), the "live but private" state, so ask first when the user wants the page kept as a pure draft.
 Evidence: `docs/validation.md`, "djgLXXII's Outfit Pack on mod.io, 1.0.0.26".
-- Status: written into bg3-mod-publish `references/modio.md` ("A new page finished by the API") the same day.
+- Status: folded into the bg3-mod-publish skill's `references/modio.md` ("A new page finished by the API") (2026-12-04)
 
 ### 2026-12-04 · Release · The Outfit Pack's size: 4K textures are 94% of it, and mod.io's plain upload stops at 500 MB
 
@@ -548,6 +550,7 @@ outfits the most. mod.io's add-modfile endpoint takes up to 500 MB (docs.mod.io/
 through multipart); whether the Toolkit uses multipart is unknown, so a pack upload past ~450 MB is a risk. Options
 told to the user: 2K textures (about a quarter of the texture data, my estimate ~110 MB pack, needs an in-game look)
 before a "Vol. 2". The user: "Not now" (2026-12-04). Revisit when the next outfit joins the pack.
+- Status: folded into docs/windows-workflow.md (the max_texture paragraph: why, and the 500 MB limit) (2026-12-06); answered by the 2K pack file (max_texture 2048, 1.0.0.27 on)
 
 ### 2026-12-04 · Tooling · Downsizing a texture is free when it has mips: drop the top level (Outfit Pack 2K)
 
@@ -559,6 +562,7 @@ DXT1/DXT5 and DX10 BC formats and refuses uncompressed, cube or mipless files. T
 header as DXT5 to view it. Most of the outfits made since Derethee ship 4K maps even on boots and wraps; whether 2K
 shows in game is still to be judged.
 Publish Local 1.0.0.23 then matched byte for byte: the Toolkit packs the files the sync copied, so only our build-to-build comparison sees the churn. Status: open (the audit tool could compare `.lsf` as LSX itself).
+- Status: folded into docs/windows-workflow.md (Outfit Pack, max_texture paragraph: mip-level cut, cap_texture formats, DXGI 78 viewing trick) (2026-12-06)
 
 ### 2026-12-03 · Release · A wide banner from a 3:2 cover painting: outpaint the side, then put the original back (Outfit Pack Nexus header)
 
@@ -8047,7 +8051,7 @@ Evidence: [garter construction](../tools/create_hello_owlie_garters.py#L3).
   At a slit's top, both tubes are moved into the notch, towards each other, so stop at (2r + 1.5 mm) / sin(angle / 2).
 - A cord on a seat that slopes out under it: take the largest radius over the cord's own height, or its lower side
   sits inside the skirt (79 vertices at the back).
-- Status: open
+- Status: folded into the skill's references/garment-details.md ("2. Seams, edges and hems", "6. Worked examples") (2026-12-06)
 
 ### 2026-12-03 · Modelling · A halter wrap top: taut only where the cloth is, snug at the neck, rows for steep edges (Kunoichi, stage 3)
 - **Hull each column only between the cloth's own edges.** A column hull from the hem up to the neck put the upper chest
@@ -8064,6 +8068,7 @@ Evidence: [garter construction](../tools/create_hello_owlie_garters.py#L3).
   back through its first rows (28 crossings). A square cut at the middle line's crossing cleared them, and the corners
   stay 7 mm inside the band above.
 - Measure the side edge in the side views. Mine read y 0.5 cm; the painted red ends at y 5.3-5.8 cm in both views.
+- Status: folded into the skill's references/garment-details.md ("2. Seams, edges and hems": an end hidden under a band is cut square; "6. Worked examples": halter wrap top) (2026-12-06)
 
 ### 2026-12-03 · Modelling · Side lacing and cords on a taut hull (Kunoichi top, stage 3)
 - Cords laid on the taut shell, lifted over the bands' thickness, bridge the spine hollow as a tied cord does. Where
@@ -8077,6 +8082,7 @@ Evidence: [garter construction](../tools/create_hello_owlie_garters.py#L3).
 - The painted side views open the hem band at each side (front piece to the panel's edge, back band ending at
   y -2.5 cm), with the lacing across the 8.4 cm gap; made as two band pieces.
 - Remaining cord crossings are all within 3 cm of a knot (the cords and loops meeting at the tie), by design.
+- Status: folded into the skill's references/garment-details.md ("3. Gathers, ties and pulls", Cords) (2026-12-06)
 
 ### 2026-12-03 · Modelling · A fan at the back on a hip cord; a headband's tails (Kunoichi accessories, stage 3)
 - **Fan:** a stadium loft (widths 3.2 to 6.0 cm, 2 cm thick) set on a tangent line behind the back's outermost
@@ -8091,6 +8097,7 @@ Evidence: [garter construction](../tools/create_hello_owlie_garters.py#L3).
   folded over itself; narrowing the ribbon over its last 3.5 cm gives the same point with no fold.
 - **Tails leave the knot already apart** (1.35 cm either side of centre); closer, they crossed each other below the
   knot. All remaining crossings are inside the knot (z 1.707-1.731, knot 1.708-1.736).
+- Status: folded into the skill's references/accessories.md ("1. Plan": rear centre; "4. Chains and ropes": a holding cord is the hull of what is under it) and references/garment-details.md ("3. Gathers, ties and pulls": tails apart, tapered point; "6. Worked examples") (2026-12-06)
 
 ### 2026-12-04 · Modelling · Stirrup leggings from the body's own faces; a thong sandal over them (Kunoichi footwear, stage 3)
 - **A skin-tight legging is the body's own leg faces pushed out** (`tools/create_kunoichi_footwear.py`): `ml.skin_piece`
@@ -8110,6 +8117,7 @@ Evidence: [garter construction](../tools/create_hello_owlie_garters.py#L3).
   11 mm in a few mm of run and folded.
 - **Clay needs the item's masks** (`refpack_clay.py --clay-mask=150,36,15`): without them, the bare feet and ankles
   showed through as pale blotches that were not in the model.
+- Status: folded into the skill's references/footwear.md ("1. Plan" table row, "3. Model": skin-tight legging, straps laid by rays) (2026-12-06)
 
 ### 2026-12-04, Kunoichi stage 4: skinning all three items (`tools/skin_kunoichi.py`, `tools/check_kunoichi_poses.py`)
 
@@ -8183,6 +8191,7 @@ the cover without launching the page. Evidence: docs/patreon-page.md, docs/patre
   2.5 mm search found none; at 4.5 mm, six holes at the three planned heights a side.
 - Leaves and ribs of a closed fan need a clear tone step: on the same dark red they read as one striped stick; leaves
   at the satin's red, ribs 30% of each pitch.
+- Status: folded into the skill's references/pipeline-scripts.md (trial previews beside the maps), references/texturing.md ("Painted hardware found from the mesh", tone step between parts of one colour); mirrored lettering already in references/painted-textures.md §3 (2026-12-06)
 
 ### 2026-12-04 · Texture · Satin folds on Kunoichi: fan seams, crowding at the anchor, wrinkles that crumple
 - The user found the plain satin "plain" and asked for folds from the source and the Sock Hop scarf. Folds fan from the
@@ -8199,6 +8208,7 @@ the cover without launching the page. Evidence: docs/patreon-page.md, docs/patre
   from the side panel to the back of her right hip under the belt, darker tone on tone as on Pop Princess. A panel's
   seam carried up to the waist bounds the patch: find the UV seam's x at the label's height before choosing its place
   (here x -98 to -107, so the label went 7 mm in). `projects/kunoichi/review/stage6-badge-right-hip.png`.
+- Status: folded into the skill's references/folds.md §5 step 3 (where a fan steps and the fix; satin fans) and references/painted-textures.md §3 (badge between seams) and §6 (wrinkle scale for big panels, not yet seen in game) (2026-12-06)
 
 ### 2026-12-04 · Export · Kunoichi 1.0.0.1: rest joints, a skin piece's toe UVs, an A/B by a second project
 - `tools/export_kunoichi.py`. The export refused the clothes on 3732 crossing pairs at rest: the knots and tied cords
@@ -8214,6 +8224,7 @@ the cover without launching the page. Evidence: docs/patreon-page.md, docs/patre
 - The A/B of the tails' colliders is a second project (`kunoichi-accessories-b`) with the same GLB under its module's
   names and A's colliders minus the upper-back capsules, as the Dragon Officer swing test. The built visuals hold
   6 and 3 spheres. Installed 2026-12-04; not seen in game yet.
+- Status: folded into the skill's references/failure-modes.md (crossing gate from the joined mesh and the stage 4 rest baseline; 16-bit vertex limit; skin piece toe UVs and lods.json keep Skin; container icon_frame on a test build) and references/pipeline-scripts.md (A/B by a second project) (2026-12-06)
 
 ### 2026-12-04 · Modelling · A halter wrap top sewn and draped in Marvelous Designer (Kunoichi top after 1.0.0.1)
 - The user, after the 1.0.0.1 neck: "I feel like you're trying to "paint" the outfit on the character rather than
@@ -8445,9 +8456,7 @@ the cover without launching the page. Evidence: docs/patreon-page.md, docs/patre
   skirt, sleeve, collar...), a flat-pattern and sewing-map sheet the user reviews, sewn in MD in the game's rest pose,
   the garment alone, then on the body; adjustments go to the block's numbers. GarmentCode (open-source parametric
   patterns) is a candidate source for blocks: licence and fit to BG3 bodies unchecked.
-- Status: folded 2026-12-04 (user: "Apply it") into the skill: SKILL.md lessons and stage 2b,
-  `references/pattern-drafting.md`, `references/marvelous-designer.md` §1 and §8, `scripts/patternlib.py`;
-  `docs/drape-tools.md`. GarmentCode is MIT; the rest of it is still unchecked.
+- Status: folded into the skill (SKILL.md lessons and stage 2b, `references/pattern-drafting.md`, `references/marvelous-designer.md` §1 and §8, `scripts/patternlib.py`) and `docs/drape-tools.md` (2026-12-04, user: "Apply it"). GarmentCode is MIT; the rest of it is still unchecked.
 - 2026-12-04, scope narrowed by the user: "MD isn't required, I think it should only be used when we have no real
   reference clothing." Real reference clothing (Larian's or a well-made mod's garment of a similar shape) is cut as
   before; drafting and MD are only for a garment nothing existing resembles, and for tubes whose folds are the look.
@@ -8484,7 +8493,7 @@ the cover without launching the page. Evidence: docs/patreon-page.md, docs/patre
   0.5 mm; roughness 0.55 softens the highlight (`paint-trial-b.png`). Not yet seen in game; only the front view painted.
 - Trial b, the user: "the wrinkles look great. but the material itself looks, again, like leather." It was the flat build
   (no weave) at roughness 0.40-0.55: a smooth surface with a mid gloss is the leather look, whatever the folds.
-- Status: open
+- Status: folded into the skill's references/painted-textures.md §6 ("Painted wrinkles") (2026-12-06)
 
 ### 2026-12-04 · Texture · A satin mod's look is in its maps: a 1 mm twill and roughness 0.89, on the plain shader
 SLGerie's camisole (`CMS_Cami_v2`, `CHAR_BASE_AlphaTest`, nothing special in its material) measured over HUM_F's upper
@@ -8502,7 +8511,7 @@ highlight on the wrinkles. The twill shows only in the close-up.
   So for satin: painted soft folds over a smooth surface at roughness 0.85, as the Sock Hop scarf; no drawn weave.
 - The user, the same day: "the way you're doing the painting looks fantastic. I really would like to use this technique
   going forward". To fold into references/painted-textures.md as a section on wrinkles, beside wear.
-- Status: open
+- Status: folded into the skill's references/painted-textures.md §6 (gloss decides the material; satin roughness 0.85 no weave, picked in game on Kunoichi 1.0.0.4) (2026-12-06)
 
 ### 2026-12-04 · Tooling · A maps-only test item: copy the GLB with its mesh names changed, no Blender export
 For Kunoichi 1.0.0.4's satin tests (D, E, F) each test project (`outfit.py new`) took the clothes GLB with the module
@@ -8512,7 +8521,7 @@ accepted them as they were (one GR2 and four DDS per item). Faster than re-runni
 A test item goes in two lists: the bundle's `projects` and the bag owner's `loot.json` `items` (with its bag
 description). Kunoichi 1.0.0.19 had only the first: the item was in the pak but not in the bag (2026-12-06; fixed in 1.0.0.20).
 - Evidence: `projects/kunoichi-clothes-{d,e,f}`; `docs/validation.md`, "Kunoichi" 1.0.0.4
-- Status: open
+- Status: folded into the skill's references/pipeline-scripts.md ("Test items without a re-export", including the two lists a test item goes in; 1.0.0.19 fixed in 1.0.0.20) (2026-12-06)
 
 ### 2026-12-04 · Design · A piece that nothing holds reads as nonsense in game (Kunoichi back band)
 The Kunoichi top had a white band across the bare back between the side lacings, sewn in Marvelous Designer to its hem
@@ -8521,7 +8530,7 @@ Seen from behind, its ends stopped at the sides with the lacing in front of them
 1.0.0.6. Same lesson as the straps that grow from piping: every visible piece needs a visible means of being held (sewn to,
 tied to, growing from). Ask of each piece in the review renders, from every side: what holds this?
 - Evidence: `docs/validation.md`, Kunoichi 1.0.0.5 and 1.0.0.6; `tools/kunoichi_drop_back_band.py`
-- Status: open
+- Status: folded into docs/garment-review.md ("3. Construction": Held by; Evidence) (2026-12-06); back band removed in 1.0.0.6
 
 ### 2026-12-04 · Modelling · A wrap's outer edge ends at the far side: the pack's painted end point was a guess (Kunoichi drape b)
 The Kunoichi top's outer band reached the hem 9 cm right of centre, 7 cm round the body short of her right side, where the
@@ -8536,7 +8545,7 @@ against its evidence before building: an end the source cannot show is a guess, 
 suspect (the back band entry above).
 - Evidence: `projects/kunoichi/review/wrap-b-clay.png`; `reference/game/kunoichi/md-made/drape-b-600.obj`; backups
   `reference/game/kunoichi/md-made-pre-wrap/`, `reference/game/workbench/kunoichi-pre-wrap.blend`
-- Status: open
+- Status: folded into docs/garment-review.md ("1. Design": where each piece ends; Evidence) and the audit form's Design list (2026-12-06)
 
 ### 2026-12-04 · Modelling · A wrap's overlap laps over the hem and is caught in it (Kunoichi drapes c and d)
 On drape b the outer band stopped on the hem band's top edge with the hem band running on past it. The user: "the top half
@@ -8557,7 +8566,7 @@ went to 4 crossings, as game meshes drop hidden faces.
 - Evidence: `tools/kunoichi_md_pattern.py` (band_on_form, lap_on_hem), `tools/kunoichi_md_made.py` (seam_spec),
   `tools/import_kunoichi_made_top.py` (cut_laps); `projects/kunoichi/review/wrap-d-clay.png`;
   `reference/game/kunoichi/wrap-c/clay/side_right.png` (the curl); `reference/game/kunoichi/md-place-d.log`
-- Status: open
+- Status: folded into the skill's references/marvelous-designer.md §8 ("A wrap's overlap runs over the hem and is caught in it"; the import half in "Bring it in", "Laps") (2026-12-06)
 
 ### 2026-12-04 · Modelling · Laps in a thick drape: cut what lies beneath, and split single-point contacts (Kunoichi 1.0.0.7)
 Two side effects of sewing a lap in Marvelous Designer showed only after the import. The two hem bands, sewn nowhere to
@@ -8569,7 +8578,7 @@ height window, as the back bow does, but only downward: a window reaching up cau
 stood off at its radius.
 - Evidence: `tools/import_kunoichi_made_top.py` (cut_laps), `tools/uv_kunoichi.py` (the not-a-disc report),
   `tools/create_kunoichi_top_cords.py` (NAPE_WIN); `docs/validation.md`, Kunoichi 1.0.0.7
-- Status: open
+- Status: folded into the skill's references/marvelous-designer.md §8 ("Bring it in": "Laps", "Split a point two pieces share without a seam") (2026-12-06)
 
 ### 2026-12-04 · Modelling · A hidden layer is cut from under everything that covers it, and what covers it lies where it was (Kunoichi lap fix)
 In game on 1.0.0.7 the band's lapped end looked "detached" from the side and "crumpled up" at its seam corner (the
@@ -8583,7 +8592,7 @@ that covers it, lay the covering piece on the hidden layer's surface (fading out
 of the cut piece, and smooth every piece within 12 mm of a three-piece seam corner together. Bands' self-crossings
 83 -> 23, top x bands 108 -> 96. Clay: `projects/kunoichi/review/lap-fix-clay.png`.
 - Evidence: `tools/import_kunoichi_made_top.py` (lay_lap, cut_laps)
-- Status: open (not yet seen in game)
+- Status: folded into the skill's references/marvelous-designer.md §8 ("Bring it in", "Laps: cut what lies beneath, and lay what covers it where it was"); the 1.0.0.7 fix was not yet seen in game when written (2026-12-06)
 
 ### 2026-12-04 · Working with the user · Skin-tight pieces come out right; pieces that hang off the body read as "off"
 The user's reading of the outfits so far: "clothing that hugs the skin, like the shorts and boots, etc all turn out
@@ -8593,7 +8602,7 @@ after that were in the import, where the thin drape gets its thickness and overl
 apart, not in MD's drape. Proposal [mine, untried]: give each MD fabric its real collision thickness (about 1.5 mm
 panels, 3 mm bands) so layers come out stacked, and the import needs less lifting and cutting.
 - Evidence: this conversation; `docs/validation.md`, Kunoichi 1.0.0.8
-- Status: open
+- Status: folded into the skill's references/marvelous-designer.md §8 ("Give each fabric its real collision thickness", still [mine, untried]) (2026-12-06)
 
 ### 2026-12-04 · Modelling · Give the upper binding its own edge at a wrap overlap (Kunoichi)
 
@@ -8603,7 +8612,7 @@ band. The position weld and shared thickness leave no turned edge there, so lowe
 right hem alone did not resolve the visible join.
 - Evidence: `docs/validation.md`, Kunoichi 1.0.0.8; the user's right three-quarter screenshot and the colour-coded
   close-up in `reference/game/kunoichi/overlap-baseline/`.
-- Status: open
+- Status: folded into the skill's references/marvelous-designer.md §8 ("Bring it in", "The upper binding at an overlap gets its own turned edge"; fixed in 1.0.0.9 by turn_lap_edge) (2026-12-06)
 
 ### 2026-12-04 · Fit · Trace the closures and what they hold before approving a draped top (Kunoichi)
 
@@ -8617,7 +8626,7 @@ hidden, then simulate the same closures that will actually ship.
 - Evidence: [sew plan](../tools/kunoichi_md_made.py#L167), [cord routing](../tools/create_kunoichi_top_cords.py#L258),
   the installed-version views in `reference/game/kunoichi/construction-audit/`, and the local
   `reference/game/kunoichi/cord-construction-probe.py`.
-- Status: open
+- Status: folded into docs/garment-review.md ("3. Construction", how it opens and closes: trace with the body hidden, simulate with the closure) (2026-12-06)
 
 ### 2026-12-04 · Fit · The Kunoichi hem moves when released without its lacing
 
@@ -8626,14 +8635,14 @@ the left and right hem bands moved a median 29.7 and 20.6 mm, and the outer bind
 nape seam stood in for a closed clasp. The test had no lacing tension, so it establishes that the hem needs the ties.
 The live scene was saved to a recovery copy before the test and reloaded afterward.
 - Evidence: `reference/game/kunoichi/closure-drape-check/released-measurements.txt`.
-- Status: open
+- Status: folded into docs/garment-review.md ("3. Construction", how it opens and closes; Evidence: 21-30 mm [measured]) (2026-12-06)
 
 ### 2026-12-04 · Skinning · A small cord junction must not inherit weights from a distant tassel (Kunoichi)
 
 The new side-lace knot has 86 vertices, a count the bow skinner also sees on tassel parts. The first posed export
 moved the knot on the distant bow tail's weights. A component must be near a tail tip before it borrows its weights.
 - Evidence: [bow skinning](../tools/skin_kunoichi.py#L286), `reference/game/kunoichi/poses-closures.log`.
-- Status: open
+- Status: folded into the skill's references/skinning.md ("A standing bow moves as one": find a bow's parts by where they are, never by a shape statistic) (2026-12-06)
 
 ### 2026-12-04 · Modelling · Check what holds each piece before refining its drape or texture (Kunoichi 1.0.0.9)
 A Codex session, asked by the user to look at the 1.0.0.8 top, found the faults were construction, not drape: the lap's
@@ -8643,7 +8652,7 @@ a tucked hem, a knot, a hook-and-eye), and checked the ties matter: hems release
 2-3 cm. Before refining a drape or a texture, name for every piece what holds it there and make that visible. The
 user: "good enough".
 - Evidence: `docs/validation.md`, Kunoichi 1.0.0.9; `projects/kunoichi/review/top-closures.png`
-- Status: open
+- Status: folded into docs/garment-review.md ("3. Construction": Held by, answer before refining a drape or a texture) (2026-12-06)
 
 ### 2026-12-04 · Working with the user · Audit every change for whether it could exist, before showing it
 The user, after 1.0.0.9: "you absolutely need to audit what you've changed to confirm that it structurally makes
@@ -8666,7 +8675,7 @@ knot sits on top of the runs it ties and its loops are lifted over them (laid on
 runs). Open edges on the top's cords went from 136 to 48, all of them hidden inside tassel heads.
 - Evidence: `tools/create_kunoichi_top_cords.py` (into_eyelet, into_knot, over_runs), `tools/kunoichi_lib.py`
   (bow ends_in_knot, tassel threaded); `projects/kunoichi/review/top-1010-clay.png`
-- Status: open
+- Status: folded into the skill's references/garment-details.md ("3. Gathers, ties and pulls", Cords) (2026-12-06)
 
 ### 2026-12-04 · Modelling · A cord laid along facet normals reads as lumpy; smooth the normals along it (Kunoichi)
 Offset point by point along each body facet's own normal, a cord stepped from facet to facet. Offsetting along normals
@@ -8675,7 +8684,7 @@ clearance (nearest distance to the top and the skin), gives a cord that runs smo
 tension does. A bow's loops placed the same way kinked; smoothing them along their length and pushing out again fixed
 them too.
 - Evidence: `tools/create_kunoichi_top_cords.py` relax(); `tools/kunoichi_lib.py` bow()
-- Status: open
+- Status: folded into the skill's references/garment-details.md ("3. Gathers, ties and pulls", Cords) (2026-12-06)
 
 ### 2026-12-04 · Tooling · A section centre taken from a vertex band jumps at the underbust; smooth it in height
 `cy(z)`, the body's section centre from the vertices within 6 mm of z, jumped by centimetres where the breasts'
@@ -8684,7 +8693,7 @@ backwards in x and kinked, the kink seen in every earlier render of the back. Sm
 2 mm grid) the run is monotonic and the eyelets did not move. Any per-height measurement that places geometry should
 be smooth in height before it is used.
 - Evidence: `tools/create_kunoichi_top_cords.py` _cy_raw / cy
-- Status: open
+- Status: folded into the skill's references/modelling.md ("Building blocks": "Smooth any per-height measurement in height") (2026-12-06)
 
 ### 2026-12-04 · Modelling · A wrap's lapped end is held by the side closure: run it to the edge and lace through it (Kunoichi)
 In game (1.0.0.10) the user circled the wrap band's end at the laced side: "what is holding these together here?
@@ -8701,7 +8710,7 @@ stuck to the side". "Held by" must name a piece the part actually meets on the b
 garment surface from its knot or end before writing the row (1.0.0.12, `docs/validation.md`).
 - Evidence: `tools/import_kunoichi_made_top.py` square_lap_end, `tools/create_kunoichi_top_cords.py` lap_end;
   `projects/kunoichi/review/lap-end-laced.png`
-- Status: open
+- Status: folded into docs/garment-review.md ("3. Construction": Overlaps, a layer ending at an opening is held by its closure; Held by, measure to the piece it meets) (2026-12-06); fixed in 1.0.0.11 and 1.0.0.12
 
 ### 2026-12-05 · Design · Many pointed tips, each with a tassel, read in game as a jester's costume (Kunoichi)
 The first Kunoichi skirt (four hanging panels, each cut to a point with white binding and a tassel at the tip) matched
@@ -8710,7 +8719,7 @@ the points half hidden by the pose and the drape; worn and moving, the repeated 
 every point is the jester's motley. Before building, count the hanging tips and the danglers on them, and ask how
 the piece reads from a game camera, not only whether it matches the picture.
 - Evidence: `docs/validation.md`, Kunoichi 1.0.0.12 in-game note; `tools/create_kunoichi_skirt.py`
-- Status: open
+- Status: folded into docs/garment-review.md ("1. Design": reads as the garment, judged from a game camera, count the tips and danglers; Evidence) (2026-12-06)
 
 ### 2026-12-05 · Marvelous Designer · A gathered seam: place the piece at its cut size; place it clear of the body (Kunoichi skirt)
 Two things the drafted skirt (front panel and back half-skirt on drawstring channels) taught:
@@ -8723,7 +8732,7 @@ Two things the drafted skirt (front panel and back half-skirt on drawstring chan
   started 25% inside the seat; MD pushed it out and left it pinched into the cleft (drape a). Placed with every point at
   least 12 mm off the body under and above it [mine], it hangs from the seat across the hollow, as cloth does.
 - Evidence: `tools/kunoichi_md_skirt.py` (wide, the back's placement), `projects/kunoichi/review/skirt-md-c.png`
-- Status: open
+- Status: folded into the skill's references/marvelous-designer.md §8 ("Place each piece at its cut size, clear of the body") (2026-12-06)
 
 ### 2026-12-05 · Audit · Loose cloth lies on the tape-measure line, not in the hollows (Kunoichi skirt)
 The drawstring channel of the new skirt was built 4 mm off the skin at each angle round the hips. It dipped 26 mm into
@@ -8745,7 +8754,7 @@ of 20 [mine] holds the top edge flat over a deeper band and leaves 6.0 mm over 4
 rescaled the ungathered piece by +6.15% and the sew failed; `mdsew.shrinkage` now reads each piece's scale and the
 drape sets it back, and `sew_by_position` matches the traced lengths at that scale.
 - Evidence: `tools/kunoichi_md_skirt.py` (back_gather, back_flare, channel_mm), `projects/kunoichi/review/skirt-md-back-de.png`, `projects/kunoichi/review/skirt-md-f.png`
-- Status: open
+- Status: folded into the skill's references/marvelous-designer.md §8 ("A skirt hung from a channel"; the shrinkage fix in "Place each piece at its cut size") (2026-12-06)
 
 ### 2026-12-05 · Release · Refits for a modded body: how Dulcet installs, and how refits for it ship
 A player asked for Dulcet A refits (Nexus message, 2026-12-05). Dulcet Bodies (Nixmori, Nexus 6368) is a softer
@@ -8763,14 +8772,14 @@ should match the player's body textures.
 - Decided (the user, 2026-12-05): if a Dulcet refit is ever made, it ships as new items, the form players usually
   prefer, and on Nexus only.
 - Evidence: the Nexus descriptions of 6368, 18915 and 6920, read 2026-12-05
-- Status: open
+- Status: folded into the skill's references/other-bodies.md ("Modded bodies", before the contents) (2026-12-06); decided: new items, Nexus only
 
 ### 2026-12-05 · Cloth · Set a skirt's hold height by how deep its held edge sits in the colliders (Kunoichi skirt)
 Held to z 1.045 (2 cm under the channels' seam), the rows within two rings of the free cloth stood 33-48 mm inside the
 body's colliders at z 1.00-1.06: a shelf in the making (references/cloth.md §3). Lowered to 0.97 (Mulhorandi's hold, passed
 in game with up to 53 mm), the deepest is 23.3 mm. Measure the depth of the last held rows before choosing the height.
 - Evidence: `tools/skin_kunoichi.py` HOLD comment; `docs/validation.md`, Kunoichi "1.0.0.13"
-- Status: open
+- Status: folded into the skill's references/cloth.md ("3. The held part", hold height by the held rows' depth in the colliders) (2026-12-06)
 
 ### 2026-12-05 · Skinning · A cloth skirt's held part keeps the thighs' share where the seat moves under it (Kunoichi skirt)
 Mulhorandi's hang moves the thighs' share of the skin's weights to the pelvis down to the hang's top. On a half-skirt
@@ -8780,33 +8789,33 @@ where the thigh lifts into the front panel, went 280 -> 368. Pop Princess found 
 weights). Counted with only the held faces in the game's loops (`pinned_only.py` with `check_kunoichi_poses.py`): the
 free cloth is the solver's, so count what skinning alone moves.
 - Evidence: `docs/validation.md`, Kunoichi "1.0.0.13" (Weights); `tools/skin_kunoichi.py` options skirt-thighs, hang-top
-- Status: open
+- Status: folded into the skill's references/cloth.md ("3. The held part", which contradicted it before and now splits by clear of or close over the seat) and references/skinning.md (the kinds table) (2026-12-06)
 
 ### 2026-12-05 · Skinning · A bow over the hip crease: the skin's weights under it made it worse (Kunoichi sash)
 The sash bow at the front of her left hip is on the channel's weights, and the thigh comes through it as the hip flexes
 (run 168 pairs, sprint 403). On the skin's weights at the knot (rigid) it was worse in every loop (run 314, sprint 618):
 one point's skin doesn't follow the crease round it. Untested: the knot further back toward the side seam.
 - Evidence: `tools/skin_kunoichi.py` option bow-on; `docs/validation.md`, Kunoichi "1.0.0.13"
-- Status: open
+- Status: folded into the skill's references/skinning.md ("A standing bow moves as one": over a crease, keep the bow on its garment; the knot moved back toward the side seam is still untested) (2026-12-06)
 
 ### 2026-12-05 · UV · A thin cord unwraps to a point; cut it into short cells first (Kunoichi sash)
 One sash tail came out of the unwrap as 600 zero-area faces. Cut into 4 cm cells (`CORD_CELL`, as the other cords) it
 unwrapped cleanly.
 - Evidence: `tools/uv_kunoichi.py` STRIPS, KN_Sash
-- Status: open
+- Status: folded into the skill's references/uv-layout.md (Pitfalls) (2026-12-06)
 
 ### 2026-12-05 · Export · The joined mesh counts fewer self-crossings than its pieces summed (Kunoichi)
 The clothes' export gate counted 5,376 self-crossings on the joined Body against 5,428 summed per piece: 52 pairs
 touch at the top's seams and join into one. Same 52 in 1.0.0.12. Set the gate from the joined count.
 - Evidence: `tools/export_kunoichi.py` JOINTS_BODY
-- Status: open
+- Status: folded into the skill's references/failure-modes.md (Divine and the builder: crossing gate after joining) (2026-12-06)
 
 ### 2026-12-05 · Accessories · A hip accessory reads the garment under it: refit it when that garment changes (Kunoichi fan)
 The new skirt's channels stand higher and further out than the old skirt's band, and the fan and its hip cord crossed
 it at rest (523 and 114 pairs). The cord now rides on the channel's top (+1.5 mm) and the fan leans to it. List what
 reads a piece before rebuilding it (SKILL.md, "Finished items that read this one").
 - Evidence: `tools/create_kunoichi_accessories.py` docstring; `docs/validation.md`, Kunoichi "1.0.0.13"
-- Status: open
+- Status: folded into the skill's references/accessories.md ("1. Plan") (2026-12-06)
 
 ### 2026-12-05 · Working with the user · The garment review lives in one file, and the build checks for it
 The user asked for an audit of the instructions so the garment rules "don't get forgotten about" in session work:
@@ -8832,14 +8841,14 @@ the hull, then a Gaussian of 6 degrees [mine]) and give any rise a smooth profil
 `max(0,-sin a)` kinks at the side lines). Then unroll a leaning channel triangle by triangle, so its cut is its placed
 size (area 0.996-0.998; a straight strip was 0.92-1.22).
 - Evidence: `tools/kunoichi_md_skirt.py` smooth_deg, lift, the channels' unroll; drapes g12 and h sewn 99%/100%
-- Status: open
+- Status: folded into the skill's references/marvelous-designer.md §8 ("Sewing joins whole lines only") (2026-12-06)
 
 ### 2026-12-05 · Modelling · A hull taken from a thin band of body vertices dips under the skin; ray-cast the section (Kunoichi skirt)
 The channel's top edge on the hull of the body's vertices in a 4 mm band went wavy (the front channel's cut 33 -> 51 mm
 tall) and dipped 5 mm under the skin: a band that thin holds too few vertices. Ray-cast the outer surface every half
 degree at a few heights and take the hull of those points.
 - Evidence: `tools/kunoichi_md_skirt.py` hull_of
-- Status: open
+- Status: folded into the skill's references/modelling.md ("Building blocks": "Take a hull from rays, not from a thin band of vertices") (2026-12-06)
 
 ### 2026-12-05 · Design · When a waistline rises at the back, lengthen the back so the hem stays level (Kunoichi skirt)
 Raising the back channel 30 mm (the user: "it should just barely cover the buttocks crack") lifted the half-skirt's
@@ -8847,7 +8856,7 @@ hem with it, and the reviewer saw a valley at the centre back and a peak in the 
 the back longer by the rise: the sector's radius grows by the lift at each angle, the hem stays level (76.9-78.1 cm
 round the back).
 - Evidence: `tools/kunoichi_md_skirt.py` b_flat, b_bot; `projects/kunoichi-clothes/review/audit.md`
-- Status: open
+- Status: folded into docs/garment-review.md ("2. Fit": ease and proportion; Evidence) (2026-12-06)
 
 ### 2026-12-05 · Modelling · A channel's top edge on the hull of a band below it stands off the hip like a cuff (Kunoichi skirt)
 With the top edge on the hull of the band from 10 mm under it, plus 4 mm, the back channel's side ends stood 13-15 mm
@@ -8855,7 +8864,7 @@ off the hip at the top and 8 at the seam: an outward curl the reviewer read as "
 height (4 mm under to 3 over) plus 2 mm [mine], the top is 10-12 mm off and the seam 11-13: the band leans in, as a
 contoured waistband does.
 - Evidence: `tools/kunoichi_md_skirt.py` OFF_TOP, TOP_BAND
-- Status: open
+- Status: folded into the skill's references/modelling.md ("Building blocks": "Take an edge's hull at its own height") (2026-12-06)
 
 ### 2026-12-05 · Tooling · Blender resolves a relative output path against its own folder, not the repo
 `out=projects/...` passed to a background Blender script wrote the renders to `C:\projects\...`. Resolve relative
@@ -8863,7 +8872,7 @@ paths against the repo in the script (`Path(__file__).resolve().parents[1] / out
 2026-12-06: `tools/render_kunoichi_poses.py` had the same trap (wrote to `C:\reference\...`); fixed the same way. `C:\reference\`
 also holds older stray renders from other outfits (dragon-officer, kunoichi, mulhorandi-priestess), left for the user.
 - Evidence: `tools/render_kunoichi_review.py` render()
-- Status: open
+- Status: folded into the skill's references/failure-modes.md (Blender: relative paths) and references/pipeline-scripts.md (conventions) (2026-12-06). Stray older renders in the reference folder on C: left for the user
 
 ### 2026-12-05 · Tools · The review's measurable rows are a check; SKILL.md is a 20 KB map; a hook restores the review after a summary
 Follow-up to the entry above, at the user's word. (1) `check_garment.py --construction --pieces ... --hanging ...`
@@ -8889,7 +8898,7 @@ construction check. A tube's faces point away from the tube's own centre line. C
 every piece: the sandals' ankle straps (516), the sash's channel ends (32), the top's lacing (46) and the nape knot (16)
 have the same fault, left for now as they passed in game.
 - Evidence: `tools/kunoichi_lib.py` ring_cord; `projects/kunoichi-accessories/review/audit.md`, "Construction check"
-- Status: open
+- Status: folded into the skill's references/garment-details.md ("3. Gathers, ties and pulls", Cords); the ankle straps (516), sash channel ends (32), top lacing (46) and nape knot (16) keep the fault, left as they passed in game (2026-12-06)
 
 ### 2026-12-05 · Tooling · What the construction check flags that isn't a fault
 `check_garment.py --construction` on Kunoichi: a solid thicker than its reach (the fan, 19 mm) reads as "no back
@@ -8897,7 +8906,7 @@ layer"; a closed ring reads as a cord with two ends at its long axis; a lace tha
 from the panel, past the 4 mm reach; a tassel's thread skirt is a free end; cut cord ends inside a knot are open loops.
 Each still gets its answer in the audit; the check finds candidates.
 - Evidence: `projects/kunoichi-*/review/audit.md`, "Construction check"
-- Status: open
+- Status: folded into docs/garment-review.md ("3. Construction", the construction check's known false alarms) (2026-12-06)
 
 ### 2026-12-05 · Skinning · Pose checks run the elf's and the human's loops both, by default
 The user: "elf and human idle poses and run animations are slightly different and can cause clipping. so we need to
@@ -8919,7 +8928,7 @@ have their own idle, walk, run and sprint; their idle turns the thigh out into t
 weights blended into the hang. Run every loop a race has of its own (`rig=ELF_F`), and keep a held part on the skin's
 weights all the way to its foot.
 - Evidence: `docs/validation.md`, Kunoichi "1.0.0.16"; `tools/skin_kunoichi.py` HANG_TOP
-- Status: open
+- Status: folded into AGENTS.md (pose checks) and the skill's references/skinning.md ("Test in poses", every animation set by default via anim_poses.loop_files, already in place); the held part on the skin's weights to its foot into references/cloth.md ("3. The held part") (2026-12-06)
 
 ### 2026-12-05 · Modelling · Vanilla examples for a toeless stirrup stocking and a slingback sandal (Kunoichi footwear)
 A sock or legging that leaves the toes out is not new: the game has two. `HUM_F_CLT_Mizora_Footwear_A` is a stocking
@@ -8931,7 +8940,7 @@ mesh (`_Body_straps`, a closed band with no buckle), side straps running into th
 in the camp sandals. `HUM_F_ARM_Camp_Footwear_Sandals_C_1` has a modelled buckle and a cord round the heel. A survey of
 43 HUM_F footwear meshes, three views each, with the scripts: `reference/game/vanilla/footwear-survey/` (git-ignored).
 - Evidence: `reference/game/vanilla/footwear-survey/renders/` (`fw2/` views on the body)
-- Status: open
+- Status: folded into the skill's references/footwear.md ("1. Plan" table row, "3. Model": look up the game's own version first) (2026-12-06)
 
 ### 2026-12-05 · Modelling · Two-faced knit with rolled edges, and a band folded over its top (Kunoichi footwear rebuild)
 A skin-tight knit given an inner face (0.8 mm off the skin), an outer face (1.8 mm) and a rolled edge of 4 rows came
@@ -8956,7 +8965,7 @@ through its bars cannot be rigid: one averaged weight set let the strap bend pas
 (112 and 215 pairs); each buckle point on the nearest strap point's weights, 48 and 70 (a lapped strap's layers alone).
 - Evidence: `tools/create_kunoichi_footwear.py` (legging, top band, heel strap), `tools/uv_kunoichi.py` (legging
   branch); `projects/kunoichi-footwear/review/audit.md` (1.0.0.17)
-- Status: open
+- Status: folded into the skill's references/footwear.md ("3. Model": two faces and a rolled edge, straps into a sole) and references/garment-details.md ("2. Seams, edges and hems": a band folded over an edge; "4. Hardware and closures": a threaded buckle takes the strap's weights, the method left to skinning.md) (2026-12-06)
 
 ### 2026-12-05 · Design · An outfit is one costume: top half, bottom half, optional extras
 A Nexus commenter asked for the outfits to be broken into modular parts that mix with other mods. The user's answer,
@@ -8976,7 +8985,7 @@ their own item wherever they stand alone, and legwear goes with the shoes it is 
 Results come sorted by endorsements, with `meta.total_count`. An unknown field is refused with a 422 that names it,
 which is how the shape was found. Tested on a dye search: 154 BG3 results over four pages [measured].
 - Evidence: this session's search for make-your-own-dye mods (EasyDye, Nexus 12007)
-- Status: open
+- Status: folded into the bg3-mod-publish skill's references/nexus.md ("What helps a page be found") (2026-12-06)
 
 ### 2026-12-06 · Export and release · A skin piece needs skin_suffix, or it is drawn in the item's dye (Kunoichi footwear)
 The lifted feet of a sandal (a `..._Skin` mesh) showed red in game, toes and all: the item's `art/material.json` had no
@@ -9006,7 +9015,7 @@ the two nearest curves' distances, compression and taper) now live in `foldlib.p
 Painted creases do not move with the leg, so they start shallow. In game the user picked the shallower of two (A: 0.9 mm
 behind the knee, 0.6 at the ankle, p95 about 0.13 mm; B was 1.8 times deeper), 2026-12-06.
 - Evidence: `tools/texture_kunoichi.py` ("knit creases"); `docs/validation.md`, Kunoichi 1.0.0.19-1.0.0.21; `projects/kunoichi/review/leg-creases-ab.png`
-- Status: open
+- Status: folded into the skill's references/folds.md §1 (foot poses, a window per crease group, slack isn't compression, start shallow) and §5 (curves to texels in foldlib.piece_curves / texel_folds; Dorothy's copy still to move) (2026-12-06)
 
 ### 2026-12-06 · Tooling · An outfit's texture script rewrites material.json: it must write every setting the build needs
 `tools/texture_kunoichi.py` writes `art/material.json` from scratch (shader, masks, colours) and had no `skin_suffix`,
@@ -9014,7 +9023,7 @@ so the 1.0.0.18 hand fix would have gone at the next texture run. It now writes 
 of the same day would have refused the build anyway. Any outfit script that writes material.json must carry every key
 the item needs (skin_suffix, glass/two-sided/layer suffixes, vertex_color_mask).
 - Evidence: `tools/texture_kunoichi.py` (SKIN, before MATJSON.write_text)
-- Status: open
+- Status: folded into the skill's references/pipeline-scripts.md (conventions) and references/failure-modes.md (Divine and the builder) (2026-12-06)
 
 ### 2026-12-06 · Cloth · A short back panel needs a short grade too: the seat passes it in the sneak (Kunoichi skirt)
 cloth.md §4 says to keep the proxy's grade short where the body passes the skirt's skinned shape (in front, over the
@@ -9025,7 +9034,7 @@ in the sneak walk the seat and thigh came through it (up to 30 mm through the sk
 shape in a crouch (the pose check's crossings on the held rows say so), not whether it is front or back. Measure with
 `check_kunoichi_poses.py` and the `seat-above` view of `render_kunoichi_poses.py`.
 - Evidence: `docs/validation.md`, "Kunoichi skirt: the thigh through the back in the sneak walk"; `tools/skin_kunoichi.py` SKIRT_EASE
-- Status: open (fold into cloth.md §4)
+- Status: folded into the skill's references/cloth.md ("4. Paint", the grade decided per column by whether the body passes in a crouch; Kunoichi rear grade 12 cm, 1.0.0.23) (2026-12-06)
 
 ### 2026-12-06 · Design · Judge each garment without the extras: a gap an Underwear item fills is still a gap (Kunoichi skirt)
 The user, seeing the skirt's back stand out: was it shaped for the fan? It was not: no skirt script reads the fan, and the
@@ -9035,7 +9044,7 @@ of a band reaching 15 mm under it, and the 30 mm back rise lifted it from the se
 that gap and hid it, so reviews with the fan on missed it. Rule: render and audit each item alone too (the
 `hide=` option of `render_kunoichi_poses.py`); a raised back edge goes on the tape line at its own height.
 - Evidence: `projects/kunoichi/review/skirt-back-standoff.png`; `tools/kunoichi_md_skirt.py` (H_SEAM, BACK_RISE)
-- Status: open
+- Status: folded into docs/garment-review.md ("1. Design": optional piece, render and review each item alone; Evidence) (2026-12-06)
 
 ### 2026-12-06 · Tooling · A tiefling can wear her own mesh of an item (TIF_F.glb), to leave out what her tail passes through
 The user made the Kunoichi fan part of the Top, Skirt and Fan and asked to keep it off tieflings, whose tail comes out
@@ -9047,7 +9056,7 @@ Also learned: joining two items' meshes into one GLB makes the export's crossing
 fan's hip cord over the brief's hip string, 152 pairs, 0.9 mm), so count the new pairs before trusting the old gate.
 - Evidence: `bg3outfits/assets.py` (meshes, layer_objects, build_assets colliders); `tests/test_outfits.py`
   test_a_skin_twin_may_have_its_own_mesh; `tools/export_kunoichi.py` (JOINTS_FAN_WITH); docs/windows-workflow.md
-- Status: open
+- Status: folded into docs/windows-workflow.md (already there: "A twin can also have a mesh of its own") and the skill's references/failure-modes.md (crossing gate counts new pairs after joining items' meshes) (2026-12-06)
 
 ### 2026-12-06 · Skinning · Tails that lie on a garment take that garment's weights below the knot (Kunoichi hip cord)
 The Kunoichi hip cord's new knot sits at her back left with two short tails (4.0 and 5.5 cm) lying on the skirt's
@@ -9058,7 +9067,7 @@ centre, they cross nothing in the idle, walk and run, human and elf. Same rule a
 and the headband tails' HANG: what hangs takes its support's weights only until it reaches what it lies on.
 - Evidence: `tools/skin_kunoichi.py` (HIP_TAIL); pose check before/after in `projects/kunoichi-clothes/review/audit.md`
   (1.0.0.25 note and the "Measured on the workbench 2026-12-06" paragraph)
-- Status: open (fold into skinning.md, "Hanging spans")
+- Status: folded into the skill's references/skinning.md ("Hanging spans": what hangs takes its support's weights until it reaches what it lies on) (2026-12-06)
 
 ### 2026-12-06 · Modelling · A straight part needs only the rows its shape needs: count triangles per part before export
 The opened Kunoichi fan's twelve sticks were built as stadium-section strips with a row every 6 mm, the habit for
@@ -9067,7 +9076,7 @@ about 4000, the fan 11720 -> 6280, nothing visible changed. Rule: before the exp
 KN_Region tag) and ask of each big one whether its rows follow a curve; straight runs, flat panels and plain tapers
 need only their ends.
 - Evidence: `tools/create_kunoichi_accessories.py` (STICK_ROW); audit.md triangle line (fan 6280, Fan mesh 13040)
-- Status: open (fold into modelling.md)
+- Status: folded into the skill's references/modelling.md ("Checks after every rebuild", "Triangles") (2026-12-06)
 
 ### 2026-12-06 · Modelling · A pleated sheet with thickness: offset each face along the mitre, not sideways (Kunoichi fan leaf)
 The fan's leaf zig-zags between the inner sticks (23 folds, 0.7 mm thick). Thickening it by shifting the second face
@@ -9078,7 +9087,7 @@ stack's faces. Close a strip made with `strip_part(caps=False)` with ladders of 
 (wound inward they gave 96 flipped edges).
 - Evidence: `tools/create_kunoichi_accessories.py` fan() (row, the leaf's caps); create log "the folds' mitre reaches
   1.1-2.1 mm into the stack"
-- Status: open (fold into garment-details.md or modelling.md)
+- Status: folded into the skill's references/garment-details.md ("2. Seams, edges and hems") (2026-12-06)
 
 ### 2026-12-06 · Tooling · The clothes export is not byte-repeatable: tangents wobble by 1e-4 (Kunoichi)
 Two exports of `tools/export_kunoichi.py --item clothes` from the same workbench differ in the TANGENT accessor of 3
@@ -9086,7 +9095,7 @@ vertices (Body and Skirt, 0.0001 at most); everything else is identical. So the 
 maps-only re-export. Compare the GLBs' buffers by accessor before calling it a mesh change, note it in audit.md and
 stamp again. A fix would round or recompute tangents deterministically in exportlib.
 - Evidence: `docs/validation.md`, "Kunoichi 1.0.0.26"; `projects/kunoichi-clothes/review/audit.md` (1.0.0.26 note)
-- Status: open
+- Status: folded into the skill's references/failure-modes.md (Divine and the builder: mesh hash after a maps-only re-export) (2026-12-06). A deterministic tangent fix in exportlib is still open as code work
 
 ### 2026-12-06 · Review · An after-the-fact garment review of a finished outfit finds what the old checks never asked (Mulhorandi)
 The Mulhorandi Priestess Outfit (finished 2026-12-01) run through `docs/garment-review.md` at the user's request turned
@@ -9101,7 +9110,7 @@ not a fault (see the 1.0.0.25 entry below). Mirror-handed workbench renders misl
 called the skirt's opening the wrong side): say in the brief which way the renders are mirrored.
 - Evidence: `projects/mulhorandi-regalia/review/audit.md`, `-jewels`, `-crown`, `-sandals` (unstamped, faults open);
   `review/construction-check.json` in each (stamped at 1.0.0.25)
-- Status: open (fold into garment-review.md §3 Opening and the garment-reviewer brief)
+- Status: folded into docs/garment-review.md ("3. Construction": rigid closed rings in how it opens; "4. Fresh eyes": say which way renders are mirrored; Evidence) and the audit form's Opening line (2026-12-06)
 
 ### 2026-12-06 · Cloth · A collider inside the skin lets the cloth rest inside the body (Kunoichi headband tails)
 In game both Kunoichi headbands' cloth tails clipped into her back, standing and moving. The skinned shape they are
@@ -9114,7 +9123,7 @@ skin under it (it must be outside, by a few mm) and the shape the cloth is drive
 In Blender's cloth with the chain, the long tails rest 17-20 mm off the back.
 - Evidence: `tools/preview_kunoichi_tails.py` (fit=1, BACK_OUT, BACK_R); `projects/kunoichi-accessories/review/audit.md`
   (1.0.0.27 note); in game pending (1.0.0.27)
-- Status: open (fold into cloth.md, colliders)
+- Status: folded into the skill's references/cloth.md ("7. Colliders", outer surface outside the skin; in game less clipping but not gone, the short tails at spring 200 passed in 1.0.0.28) (2026-12-06)
 
 ### 2026-12-06 · Modelling · A shorter variant is the same piece cut shorter: shape it by height, not by fraction of its length (Kunoichi headband tails B)
 For the Kunoichi tails A/B the short tails reused the long ones' builder with a shorter end, and its spread and widening
@@ -9125,7 +9134,7 @@ Rule: a length test should change only the length; anything parameterised along 
 absolute terms (height, arc length from the support), not as a fraction of the variant's length.
 - Evidence: `tools/create_kunoichi_accessories.py` (`TAIL_END_A`); `projects/kunoichi-accessories-b/review/audit.md`
   (1.0.0.27 review)
-- Status: open (fold into modelling.md)
+- Status: folded into the skill's references/modelling.md ("A shorter or longer variant changes only the length") (2026-12-06)
 
 ### 2026-12-06 · Cloth · Fixing an after-the-fact audit: what each fix needed (Mulhorandi 1.0.0.25)
 - A clip measured against "the body" can be the body's own: the elf idle's left arm rings measured 4.3 mm under the skin,
@@ -9143,7 +9152,7 @@ absolute terms (height, arc length from the support), not as a fraction of the v
   the same shape for +1.7k.
 - Evidence: `projects/mulhorandi-regalia/review/audit.md`, `projects/mulhorandi-jewels/review/audit.md` (1.0.0.25);
   `tools/mulhorandi_lib.py` hang() and brief(), `tools/create_mulhorandi_cloth.py` hem()
-- Status: open (fold into cloth.md, accessories.md and the pose-check notes)
+- Status: folded into the skill's references/cloth.md ("5. Proxies and linings": rolled hem on a simulated sheet), references/skinning.md ("Layered cloth from a drape": cloth under a band takes the band's weights; "What the counts don't tell": the body's own clip) and references/modelling.md ("Turned edges": flat-shade an extruded turn; a smooth backing needs few rows) (2026-12-06)
 
 ### 2026-12-06 · Cloth · Long hair is not cloth: a bone chain on springs, held by joint limits (game data)
 The user asked why ponytails don't clip into the back when the Kunoichi headband's cloth tails do. In the game's hair
@@ -9159,7 +9168,7 @@ The SEBD format isn't decoded here, so a mod can only reference Larian's chains 
 written an attached skeleton. Larian's cloth AnimDriveSpringForce, all banks: 25 (3223 entries), 50 (1963), 75 (1224),
 100 (913), 200-250 (304).
 - Evidence: `reference/game/hair/` (bank, spring .bins, the headwear skeleton as glTF; ignored)
-- Status: open (fold into cloth.md: spring chains as the alternative to cloth for tails and ribbons)
+- Status: folded into the skill's references/cloth.md ("12. Tails and ribbons", spring chains as the alternative, Larian's AnimDriveSpringForce range) (2026-12-06)
 
 
 ### 2026-12-06 · Export · A flat-shaded n-gon split into triangles makes near-equal vertices that LSLib merges (Mulhorandi test B)
@@ -9171,7 +9180,7 @@ written an attached skeleton. Larian's cloth AnimDriveSpringForce, all banks: 25
   tangents agree to 0.999: the test went 860 → 2,004 with the flat heads and back to 860 smooth (the Regalia's own 860
   pass). An exact packed-key count found nothing: LSLib's tangent packing is coarser than int16 per component.
 - Evidence: `tools/create_mulhorandi_cloth.py` (bandeau, use_smooth), `projects/mulhorandi-regalia-b/review/audit.md`
-- Status: open (fold into the export notes beside the 2026-12-0x "LSLib merges vertices" entry)
+- Status: folded into the skill's references/failure-modes.md (row beside the MD-seam LSLib merge row) (2026-12-06)
 
 ### 2026-12-06 · Accessories · What makes a modelled hinge read as one (Mulhorandi test B)
 - The fresh-eyes reviewer took four rounds to pass the bandeau's link hinges: a rod standing in the gap is a loose pin;
@@ -9185,7 +9194,7 @@ written an attached skeleton. Larian's cloth AnimDriveSpringForce, all banks: 25
 - The user's decision (2026-12-06): "these details are so tiny they aren't worth the triangles. I would paint them
   on instead". Painted at each link's end in 1.0.0.27 (`tools/texture_mulhorandi.py` hinges()): the hinge is small
   hardware, like rivets and eyelets; the reviewer rounds above say what the painting has to show.
-- Status: open (fold into accessories.md, real depth)
+- Status: folded into the skill's references/accessories.md ("10. Rigid plates, bands and joins") and references/garment-details.md ("4. Hardware and closures": small hardware is painted); painted in 1.0.0.27 on the user's word (2026-12-06)
 
 ### 2026-12-06 · Modelling · A tied knot is a wrap of the band round its gathered ends, not a ball (Kunoichi headband)
 The Kunoichi headband's knot was a flattened ball on a closed ring; the fresh-eyes reviewer read it as a bead every time.
@@ -9198,7 +9207,7 @@ needs no exact fit: just inside the wrap, it shows only at the sides. Skinning t
 broke: find it by shape (every island but the band) instead.
 - Evidence: `tools/create_kunoichi_accessories.py` (GATHER_*, KNOT_WRAP_W, TAIL_GATHER); renders
   `projects/kunoichi-accessories/review/renders-1030/`; audit 1.0.0.30
-- Status: open (fold into modelling.md or garment-details.md: knots and bow centres)
+- Status: folded into the skill's references/garment-details.md ("3. Gathers, ties and pulls") (2026-12-06)
 
 ### 2026-12-06 · Export · Maps copied from another item's atlas go stale when that atlas is redone (Kunoichi fan)
 
@@ -9211,4 +9220,82 @@ maps at the shipped UVs (dye channel per triangle), not by looking at the source
 that needs less (here the fan, 2048 -> 1024, pak 38.2 -> 33.1 MB) is a 2x2 mean at export; Blender's Python has no
 Pillow, so it reads and writes the PNG through bpy with the colour space Non-Color and straight alpha.
 - Evidence: `tools/export_kunoichi.py` (`half_png`); `docs/validation.md`, "Kunoichi 1.0.0.31 and 1.0.0.32"
-- Status: open (fold into release.md or pipeline-scripts.md: items sharing an atlas)
+- Status: folded into the skill's references/pipeline-scripts.md ("Items that read one atlas are exported together") and references/failure-modes.md (2026-12-06)
+
+### 2026-12-06 · Review · An outfit that passed in game still fails the garment review up close (Harlequin, after the fact)
+
+The Harlequin Outfit passed in game on all five races and was reviewed afterwards. The review found 15 faults across
+its three items that no in-game look, crossing count or export gate had caught, all of one kind: things that connect
+only in projection. A crotch 1 mm wide hidden between the thighs; a garter strap 4-5 mm short of its ring, hidden by
+the ring from the front; a clip that stops at the stocking's edge; a pendant floating off its link; a stocking welt
+standing 1.6-6.5 mm off the thigh; a strap that is an endless ring under a buckle frame. What found them: the
+construction check's "cord ends reach nothing" and open loops, a cross-section cut at each open edge (plane across the
+edge, heights off the skin: it tells a turned hem from a raw sheet in one line), side-on and from-above close-ups of
+every join, and the fresh-eyes reviewer. The check's open-loop warning alone misleads: 3 of the bodysuit's loops were
+the hidden ends of turned hems. Render the close-ups with back-face culling on, as the game draws: an open underside
+then shows as a hole. Old per-outfit pose checks ran the human loops only; give them a `rig=` option and run the elf's.
+- Evidence: `projects/harlequin-*/review/audit.md`, `renders-1015/`; `tools/render_harlequin_garment_review.py`;
+  `tools/check_harlequin_boots_poses.py` (`rig=`)
+- Status: folded into docs/garment-review.md ("3. Construction": Joins, side-on and from above, sections at open edges; "4. Fresh eyes": back-face culling; Evidence) (2026-12-06)
+
+### 2026-12-06 · Release · In-game outfit photos from a script: Photo Mode, a placed camera and a DPI-aware capture (Derethee)
+
+First test of real in-game promo shots, Derethee on Shadowheart in camp, eight views round her at 2.4 m, 3840x2160.
+What worked: Script Extender's client Lua opens Photo Mode through the HUD's view model (`HotBar` DataContext
+`TogglePhotoModeOnCommand`), which hides the HUD and pauses the world; the P key hides the Photo Mode panel. The camera
+is placed by writing `PhotoModeCameraTransformRequests.SetTransform[camera] = {Translate, RotationQuat, Scale}`; the
+Photo Mode camera looks along its local +Z, a character faces along her local -Z. The `GameCameraBehavior` fields
+(Zoom, PitchDegrees) are reset by the game every frame: don't drive the normal camera. A Tick handler reads commands
+from a file in the Script Extender IO folder and acks each placement, so a PowerShell capture loop drives it shot by
+shot without the MCP: only one process can attach to the game's SE console, so a second Python process can't run Lua
+while the MCP holds it. `bg3_screenshot` is not DPI-aware: on the user's scaled 4K screen it captured only the top-left
+quarter; set per-monitor DPI awareness before `CopyFromScreen`. Traps: a capture while the user is typing grabs the
+Claude window (the game can't come to the front), so the user keeps hands off during a run; place the character in an
+open spot first (bushes and the camp chest blocked views); the controller left installed after a run made the game look
+frozen to the user, so stop it and leave Photo Mode when done (`PHOTO.stop()`, then Esc if the panel is still up).
+Second run (Aerobics, same day): Photo Mode pauses the world, so equipment changed while it is open doesn't show
+until you leave it: equip first, then open Photo Mode. The preview setting (P, `PhotoPreviewOn` on the PhotoMode
+widget's DataContext) carries over between sessions, so pressing P blindly can show the panel and burn "Take Photo"
+into the shots: read `PhotoPreviewOn` and want it true. Neither the HUD's `TogglePhotoModeCommand` nor Esc leaves
+Photo Mode (Esc opens the game menu); show the panel (preview off) and click its close button: `bg3_click` x 1890,
+y 28, `shot=False`, then check the HotBar widget is Visible. `tools/ingame_photo/crop.py` makes the 1920x1080 views
+and the four-panel turnaround.
+Simulated cloth (Sock Hop skirt) starts collapsed when equipped and only springs out once she moves; Photo Mode then
+freezes it with her hand sunk in the skirt. Walk her 1.5 m back and return (`Osi.CharacterMoveToPosition`, "Walk",
+about 4 s each way) so she ends on her spot facing the same way, check a capture, then open Photo Mode. Crops are
+lifted (gamma 0.85) by default since the user found the camp shots dark.
+If the game has switched to its controller layout (LT/RB prompts), the HotBar widget is gone: open Photo Mode through
+any widget whose DataContext has `TogglePhotoModeOnCommand` (HudIndicator works), and the Photo Mode widget is
+`PhotoMode_c`. The first key press only switches the UI back to keyboard (`PhotoMode`), so re-read `PhotoPreviewOn`
+after every P.
+A second model on the same spot (Mosh Pit, Echo Karlach for Body Type 3): a companion who isn't the controlled
+character walks off to her own camp place, even after a teleport. Take control of her (click her portrait), teleport
+her to the spot in `spots.json`, then face her the same way with `Osi.SteerTo(her, other, 1)` against a character
+teleported 4 m in front of the spot, and send that one 14 m away. A taller model needs the camera farther back: at
+2.4 m Karlach's horns touched the frame top; `-Dist 2.7 -CamH 1.05 -TgtH 0.95` fits the same crop band. Equipping
+moved items off Shadowheart with `Osi.Unequip`, `Osi.ToInventory`, then `Osi.Equip` on the new model.
+Facing (Dragon Officer, same day): steering at a companion fails as soon as she wanders, and writing
+`Steering.TargetRotation` on the server turns only the server's copy (the client and the orbit still saw the old
+facing). What works: drop a temporary item 4 m in front of the spot (`Osi.CreateAt(Osi.GetTemplate(<any outfit
+item>), x, y, z, 1, 0, "")`), `Osi.SteerTo(model, item, 1)`, check the client Transform reads yaw 69.2, then
+`Osi.RequestDelete(item)`. Only one model needs control at a time: click her portrait before teleporting her.
+- Evidence: `tools/ingame_photo/controller.lua`, `tools/ingame_photo/orbit.ps1`,
+  `projects/dorothy/publishing/ingame-test-2026-12-06/` (the eight views), `tools/ingame_photo/crop.py`,
+  `projects/aerobics/publishing/ingame-2026-12-06/`
+- Status: folded into the new bg3-ingame-photos skill (SKILL.md), tools/ingame_photo/spots.json, the skill's references/release.md §1 ("Gallery pictures and the turnaround are in-game shots"), the bg3-character-render SKILL.md and the bg3-mod-publish references patreon.md, kofi.md, browser-fallback.md (2026-12-06); a bg3_photo MCP tool is not built
+
+### 2026-12-06 · Review · After-the-fact review of Hello Owlie: what the review renders and the hull check miss
+The Hello Owlie Outfit (live 1.0.0.25) run through `docs/garment-review.md` found the Harlequin pattern again (garter
+parts that meet only in projection, closed bands with a decorative slider) plus raw single-sheet clothing (crop top,
+belt, straps) and a fur cuff never joined to its boot. Three lessons for the method:
+- Cull back faces in review renders only when the item draws one-sided. A `_2S` item (the top, the boots) shows its
+  inner faces in game; culled, a strap whose outer face points at the body vanishes and the reviewer calls it missing,
+  and a two-sided boot shaft reads as a void. Read the shader from `art/material.json` first.
+- `mdsew.hull_depth` with only the arms cut away still counts the A-pose hands at hip height (z 1.08-1.16): every
+  point there reads 30-56 mm inside. Cut the hands too, or ignore those slabs.
+- The per-slab hull passes an open jacket front that tucks back under the bust (43 mm, bust to hem) because the front
+  lies on the rib section's hull. "Falls plumb from what holds it" needs its own measure: the edge's y against the
+  bust point's.
+- Evidence: `projects/hello-owlie-{top,jacket,boots}/review/audit.md`, `renders-1025/`;
+  `tools/render_hello_owlie_garment_review.py`, `tools/check_hello_owlie_poses.py`
+- Status: open (fold into garment-review.md §4 and the check_garment hull notes)

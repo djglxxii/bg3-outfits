@@ -124,3 +124,9 @@ writes into the workspace's `meta.lsx`.
 6. **Wording.** Mine: the opener and its heading ("Dressed to command", the cover's tagline), the two bullets, the dye
    bullet's second half and the release note. The summary names the default colours; the in-game tooltips name none
    (the user, 2026-12-02).
+
+- **Live gallery, 2026-12-06** (read back from the API): 1. `dragonofficeroutfit-items-1920x.png`,
+  2. `dragonofficeroutfit-maddaladead.png`, 3. `dragon-officer-bt1-turnaround.jpg` (Shadowheart at camp, Body Type 1),
+  4. `dragon-officer-bt3-turnaround.jpg` (Echo Karlach on the same spot, Body Type 3). The two in-game turnarounds
+  (front, side, back, side, gamma 0.85 lift; `publishing/ingame-2026-12-06/`) were added on the user's word; nothing
+  removed.

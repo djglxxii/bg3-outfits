@@ -27,7 +27,27 @@ Conventions, which later stages rely on:
 - Results print as `OUT ...` lines. Gate numbers go to JSON in `projects/<slug>/review/`.
 - Symmetric garments are built left first (`meshlib.pair`): left faces `0..n-1`, then the same faces mirrored. UVs, bakes and checks rely on that order.
 - Place and test against every triangulation of each face (`meshlib.tree_any`), and gate on the exporter's triangles. A mirrored quad splits along the other diagonal.
+- Resolve every path argument against the repo (`Path(__file__).resolve().parents[1] / out`): background Blender
+  resolves a relative path against its own folder and wrote Kunoichi renders to `C:\projects\` and `C:\reference\`.
+- A texture script's trial run (`--out`) writes its previews beside its maps, never to the shared cache, where they
+  overwrote the built previews (`PREV = OUT or CACHE` in `tools/texture_kunoichi.py`).
+- A script that writes `art/material.json` writes every key the item needs (`skin_suffix`, the glass, two-sided and
+  layer suffixes, `vertex_color_mask`): the next texture run otherwise drops a hand fix (`failure-modes.md`).
+- **Items that read one atlas are exported together.** When an item copies another item's maps and UVs (the Kunoichi
+  fan on the Headband's atlas), re-export both whenever that atlas changes, and check the shipped pair by sampling the
+  maps at the shipped UVs (`failure-modes.md`).
 - Heavy intermediate data is cached in `reference/game/workbench/build-<outfit>-*/`. LSLib skips dot-prefixed folders, so use the `build-` prefix.
 - **One piece list per item.** Each item's pieces live in one workbench collection (Dorothy's `DOR_Garment` and `DOR_Footwear`). Every script that walks pieces must agree with it. `DOR_GarterHardware` was added in the Dorothy redo, and the skin, UV and texture scripts got it, but the export list didn't. It was caught at stage 7; `export_dorothy.py` now refuses when its list and the collection differ.
+
+**Test items without a re-export.** An A/B in game is a second project (`outfit.py new`) beside the item:
+- **Other maps, same mesh:** copy the GLB with the module part of its node and mesh names replaced
+  (`KunoichiClothes_` to `KunoichiClothesD_`) in the GLB's JSON chunk, padded to 4 bytes, the binary chunk untouched;
+  add the item's `lods.json`, the trial's maps and `material.json`. The build took them as they were
+  (Kunoichi 1.0.0.4's `kunoichi-clothes-{d,e,f}`, since removed; `docs/validation.md`, "Kunoichi").
+- **Other settings, same mesh:** the same GLB under the second module's names with the setting changed (the
+  Kunoichi tails' colliders without the upper-back capsules, `kunoichi-accessories-b`, since removed, as the Dragon Officer
+  swing test).
+- A test item goes in two lists: the bundle's `projects` and the bag owner's `loot.json` `items`, with its bag
+  description. With only the first, Kunoichi 1.0.0.19's test was in the pak but not in the bag.
 
 **Starting a new outfit.** Copy each stage's script from the outfit nearest in kind and rename it. Replace the constants, the piece names, the object prefix (`DOR_`, `Y2K_`) and the face attributes (`DOR_Region`, `DOR_UVGroup`). Keep what isn't specific to the garment in the libraries. When code is copied a second time, move it into its library first: the line fields and chart drawing in `texture_dorothy_outfit.py` are the next candidates.

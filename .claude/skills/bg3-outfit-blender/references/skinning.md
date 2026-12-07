@@ -43,7 +43,7 @@ Library: `scripts/skinlib.py` (`import skinlib as sl`). Worked examples:
 | On a bending surface, touching it | lace facings, straps, eyelets, appliqués | That surface's, then fitted (`sl.fit_to_surface`) |
 | Strands that touch | laces, fringe, tassels | Fitted or copied, then `sl.spatial_smooth` |
 | Hanging | skirts, flaps, coat tails | The body's, then smoothed across the panel (recipes §2) |
-| Cloth | ribbon tails, loose parts and full skirts that should swing | Skinned like what they hang from (a skirt's held part: the skin's, by distance, with the thighs' share on the pelvis), in their own mesh flagged Cloth, with pin paint (`cloth.md`) |
+| Cloth | ribbon tails, loose parts and full skirts that should swing | Skinned like what they hang from (a skirt's held part: the skin's, by distance; the thighs' share kept where the held part lies close over the seat, `cloth.md` §3), in their own mesh flagged Cloth, with pin paint (`cloth.md`) |
 | Rigid | soles, heels, hat brims, buckles, plates | One bone, one influence per vertex (recipes §2a), or a position function that comes out single-bone there. Never a whole mesh on one bone ("Rigid items", below) |
 | Over a masked region | a boot's foot, a glove's hand | A position function by bone heads and measured blends; nearest-face copies hit the wrong part |
 
@@ -362,6 +362,10 @@ its own and crosses the next (`tools/skin_kunoichi.py`; poses `projects/kunoichi
   pairs) on the skin's weights; with the blend, 912 pairs. The bands that overlap at the front take the same blend.
 - **A band sewn to a panel takes the panel's weights** at its nearest point, not the skin's: hem bands on the skin's
   crossed the hems 15,165 times in 780 poses; on the panel's, none.
+- **Cloth held under a band takes the band's weights,** and so do the cords under it: blend from the band's lower edge
+  over about 12 mm [mine]. On the thighs' weights the Mulhorandi skirt's top came 0.8–1.1 mm through a band 0.7 mm over
+  it in the idle, walk and run; on the band's, 0 in every human and elf loop (`hang()` in `tools/mulhorandi_lib.py`;
+  `projects/mulhorandi-regalia/review/audit.md`, 1.0.0.25).
 - **Tails take the weights of what they lie on, a little below the knot:** the nape bow's tails hand over from the
   knot's weights to the back's from 5 mm below it, fully by 25 mm [mine]. With the hand-over over 15-60 mm, the back
   came 16 mm through them with the head bowed (82 pairs); after, none. Compare "Hanging spans".
@@ -551,6 +555,15 @@ sneak. Hung, and blended by a share the model writes per vertex (`SH_Hang`), the
 20 mm into her chest when she prays; moved 30% toward its landing's weights [mine], it crossed nothing (`KNOT_CHEST` in
 `tools/skin_sock_hop_scarf.py`). The scarf passed in game (1.0.0.27).
 
+**What hangs takes its support's weights only until it reaches what it lies on, and then that thing's, not the skin's.**
+A tail lying on a garment hands over to the garment's weights a little below the knot; the skin under the garment moves
+differently. The Kunoichi hip cord's knot at her back left has two short tails (4.0 and 5.5 cm) on the skirt's back.
+Rigid on the knot's weights, the skirt came through them in every loop, the idle included (35–50 pairs, sprint 576),
+because the skirt there follows the thighs and the knot the hips. Handed over to the skirt's weights from 5 to 25 mm
+below the knot [mine], each stopper knot rigid at its centre, they crossed nothing in the idle, walk and run, human and
+elf (`HIP_TAIL` in `tools/skin_kunoichi.py`; `projects/kunoichi-clothes/review/audit.md`, 1.0.0.25). The nape bow's
+tails ("Layered cloth from a drape") and the sash's (`TAIL_IN`, `TAIL_OUT`) follow the same rule.
+
 From the Dorothy clothes' v2 redo (54.4k triangles, 15 pieces; numbers in docs §5, "The v2 redo"):
 - **Compare depths, not counts, across rebuilds.** Crossing counts grow with triangle density; the
   deepest crossing per pose is what tells you whether a rebuild got better.
@@ -586,6 +599,15 @@ From the Dorothy clothes' v2 redo (54.4k triangles, 15 pieces; numbers in docs �
 - **A standing bow moves as one.** A rigid knot and loops (one copy of the piece under the knot's
   centre). Weight tails that lie on something to it (vest, then upper arm), smoothed along the tail and
   blended from the knot's weights; a tail that hangs takes a hanging span's weights (above).
+  - **Over a crease, keep the bow on the garment it is tied to.** The Kunoichi sash bow sits at the front of her left
+    hip, and the thigh comes through it as the hip flexes on the channel's weights (run 168 pairs, sprint 403). Rigid on
+    the skin's weights at the knot it was worse in every loop (run 314, sprint 618): one point's skin doesn't follow the
+    crease round it (`tools/skin_kunoichi.py` option `bow-on`). Untested: placing the knot back toward the side seam,
+    off the crease; prefer that at design time.
+  - **Find a bow's parts by where they are, never by a shape statistic.** A small knot borrows a tail's weights only
+    when it lies near that tail's tip. The Kunoichi side-lace knot had 86 vertices, the count the bow skinner also used
+    to find tassel parts, and moved on a distant bow tail's weights in the first posed export
+    (`tools/skin_kunoichi.py`, bow skinning; `reference/game/kunoichi/poses-closures.log`).
 - **Frill blends get narrower when the shell is smoothed** (1 to 8 mm on Dorothy, from 2 to 12 mm).
 - **Sub-millimetre layers cross on facet differences, not weights.** The placket's edge wall,
   0.25 mm off the front panel, crosses it in bends where nobody sees it. Smoothing the fly to "fix"
@@ -594,6 +616,11 @@ From the Dorothy clothes' v2 redo (54.4k triangles, 15 pieces; numbers in docs �
   boots' 18-pose check was rerun and matched exactly.
 
 ### What the counts don't tell
+
+- **A clip measured against the body can be the body's own.** Before fixing one, ask which bone's skin the garment is
+  in, and whether the limb itself is inside that skin in the same frame. The Mulhorandi left arm rings measured 4.3 mm
+  under the skin in the elf idle, but the skin was the chest's, where the elf's own arm goes 24 mm into her side. More
+  room round the ring made it 7.3 (`projects/mulhorandi-jewels/review/audit.md`, 1.0.0.25).
 
 - **A total says nothing about the few that show.** 340 own crossings in the idle hid the 26 that showed at the front of
   an armpit, and 154 were invisible on the right shader. List crossings by layer pair and by place, and look first at

@@ -97,6 +97,7 @@ Then ask of each lesson:
 | Listing text, thumbnails, the mod pages | `docs/modio-listing-template.md` (fixed bullets) or `docs/modio-thumbnail-template.md`, and the outfit skill's `references/release.md` |
 | Publishing on mod.io or Nexus, Patreon, Ko-fi | the `bg3-mod-publish` skill (its SKILL.md route table and `references/`) |
 | Promo renders of a character | the `bg3-character-render` skill |
+| In-game photos of an outfit (gallery shots, turnarounds) | the `bg3-ingame-photos` skill |
 
 Keep SKILL.md lean (about 20 KB since 2026-12-05; it was 78 KB): it holds one line per rule and per stage; the full text, the evidence and the method live in the references. Check its size after a fold (`(Get-Item .claude/skills/bg3-outfit-blender/SKILL.md).Length`); when a new line would push it past 20 KB, shorten or merge a line rather than let it grow. Most folds change only a reference.
 `docs/garment-review.md` §1-4 are printed back into every session after a context summary

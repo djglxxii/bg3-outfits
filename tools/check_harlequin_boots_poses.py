@@ -2,7 +2,9 @@
 
   blender.cmd --background reference/game/workbench/harlequin.blend --python-exit-code 1
       [--python tools/skin_harlequin_boots.py] --python tools/check_harlequin_boots_poses.py
-      -- json=<path> [loops=idle,walk,...] [step=0.1] [synthetic=1]
+      -- json=<path> [loops=idle,walk,...] [step=0.1] [synthetic=1] [rig=ELF_F]
+
+rig=ELF_F runs the elf's own idle, walk, run and sprint on the same mesh (elves wear HUM_F: tools/anim_poses.py).
 
 Deformed in numpy (the game's linear blend skinning) on the exporter's triangles. Per pose, against rest:
 - one_foot: new crossings within a piece or between two pieces (the shoe's, the sock and the leg piece under them) on the
@@ -79,7 +81,7 @@ skel = anim_poses.Skeleton("HUM_F")
 for tag in opts.get("loops", DEFAULT_LOOPS).split(","):
     if not tag:
         continue
-    an = anim_poses.Animation(ROOT / f"reference/game/anims/HUM_F_Rig_DFLT_{LOOPS[tag]}.dae" if tag in LOOPS else
+    an = anim_poses.Animation(ROOT / f"reference/game/anims/{opts.get('rig', 'HUM_F')}_Rig_DFLT_{LOOPS[tag]}.dae" if tag in LOOPS else
                               cc.BULK / f"HUM_F_Rig_DFLT_{cc.ANIMS[tag]}.dae")
     step = float(opts.get("step", 0.1)) * (5 if tag == "idle" else 1)
     for t in np.arange(0, an.length, step):

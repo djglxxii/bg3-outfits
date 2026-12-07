@@ -47,6 +47,15 @@ the one-bone trap · 6. UVs · 7. Metal and tinted glass · 8. Crossings by desi
   loop by 28 mm or more, and the front between the thighs' middles clears the hands by 9 mm, on a thigh that lifts.
   Run `tools/check_hip_gear_hands.py` on every belt-hung piece before the plan promises it. Relocate once; if it is
   still in the way, drop it (the user: "don't try and force it"). The Dragon Officer book and satchel were dropped so.
+- **The rear centre is the place for a carried piece.** The Kunoichi fan sits there on a hip cord, leaning to the back's
+  profile (a stadium loft 3.2-6.0 cm wide, 2 cm thick, 17.7° top-in); the lower back curves in, so its top stands off
+  the back (3.5 cm against the painting's 1.5). Shorten it until what hangs above (the top's tassels) clears it
+  (`tools/create_kunoichi_accessories.py`, `fan()`; passed in game 1.0.0.26).
+- **An accessory reads the garment under it: refit it whenever that garment changes.** The Kunoichi skirt's new
+  drawstring channels stood higher and further out than the old band, and the fan and its hip cord crossed it at rest
+  (523 and 114 pairs). The cord now rides on the channel's top (+1.5 mm) and the fan leans to it. List what reads a
+  piece before rebuilding it (SKILL.md, "Finished items that read this one"; `tools/create_kunoichi_accessories.py`
+  docstring).
 
 ## 2. Fit something on the face
 
@@ -83,6 +92,9 @@ numbers say what moving a part costs, and on which head.
 - **Weights: one set per ring,** copied from the skin under the ring's centre, averaged along the length
   (Gaussian 20 mm [mine]). Copied vertex by vertex, they bend it again. The shipped chain crosses nothing in 92
   poses and stretches 0.82–1.24 at most, which doesn't show on 1 mm segments.
+- **A cord that holds something is the convex hull of everything under it,** the thing it carries included
+  (`ml.hull_radii`). The Kunoichi hip cord rides 1.2 cm over the belt and 2.8 cm over the belt bow in front, and
+  crosses nothing. How a cord's ends, crossings and normals are made: `garment-details.md` §3, "Cords".
 - **A rope is geometry.** Two twisted strands with 12 sides a ring read as a rope; 8 sides read as beads.
   Compare a few before choosing.
 - **Choose the diagonal of a twisted tube's quads.** One diagonal lies on the surface, the other cuts into it:
@@ -196,6 +208,13 @@ Worked example: the Mulhorandi Priestess top, collar, cuffs and crown (`tools/cr
   about 1.5 cm between the navel and the waistband's top (Pop Princess: pit 1.1648, waistband 1.155; Sugewa's piercing,
   an Underwear-slot barbell, ends at 1.155) [measured]. Test it against the skirts in the game's loops: it stayed 2.5 mm
   or more off both (`projects/pop-princess-choker/review/stage4-poses.json`).
+- **Hinges between links are painted, not modelled** (the user, 2026-12-06: "these details are so tiny they aren't
+  worth the triangles"; `garment-details.md` §4). What the painting must show, from four fresh-eyes rounds on a
+  modelled one: three knuckles alternating between the two links, each lapping its own link's end and touching the
+  other's, a hair apart, and one pin through all three that shows in the gaps and stands past the outer knuckles. A rod
+  standing in the gap reads as a loose pin; six-sided knuckles at 2.2 mm as square tongues. Judge it in a level
+  close-up straight onto the joint and one from above; general clay views never settled it (Mulhorandi test B,
+  `projects/mulhorandi-regalia-b/review/audit.md`; painted in 1.0.0.27, `tools/texture_mulhorandi.py`, `hinges()`).
 - **Size small hardware from the source's own proportions:** a painted pack view shrank a choker (14 mm against 18) and
   its pendant (13 x 18 against 27 x 30).
 - **Hardware over strap ends is lifted until it cuts nothing** (`settle` in `tools/create_harlequin_straps.py`): 0.3 to

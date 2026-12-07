@@ -20,6 +20,13 @@ All five passed in game (Derethee 1.1.0.3, 1.1.0.6, 1.1.0.10, 1.1.0.15 and 1.1.0
 `docs/validation.md`). The githyanki female is next (the user, 2026-11-24). Sort each new body against
 the finished ones with §1's questions before anything moves.
 
+**Modded bodies** (Dulcet Bodies, Nexus 6368, asked for 2026-12-05): a body mod replaces the vanilla body for every
+Body Type 1 character (standalone) or only the player's Tav (its Unique Tavs version). A refit for one ships as **new
+items** beside the originals, not as an override patch: under Unique Tavs a patched outfit puts the modded shape on
+companions' vanilla bodies. That is how Nexus refit packs and the body's own author ship them; visible skin should
+match the player's body textures. Decided (the user, 2026-12-05): a Dulcet refit, if made, is new items on Nexus only.
+Evidence: the Nexus pages of 6368, 18915 and 6920, read 2026-12-05.
+
 Contents: the principles · 1. Plan and classify the body · 2. Map the bodies · 3. A rule for each piece
 · 4. The field and its corrections · 5. Check and review · 6. Skin on the new body · 7. Cloth on the new
 body · 8. Export and build · 9. In game

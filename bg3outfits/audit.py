@@ -23,6 +23,7 @@ The questions and rules: docs/garment-review.md. Replace every TODO, then `pytho
 - Could it be cut and sewn; what each piece is made of: TODO
 - Would a garment designer do it this way; what each piece is for: TODO
 - When she moves, what keeps each resting or lapped piece in place: TODO
+- Where each piece ends, and whether the source shows that end or it is a guess: TODO
 
 ## Fit
 
@@ -39,7 +40,8 @@ The questions and rules: docs/garment-review.md. Replace every TODO, then `pytho
 
 ## Opening
 
-TODO: where it opens, what fastens it, how she puts it on.
+TODO: where it opens, what fastens it, how she puts it on; each rigid closed ring: what it passes over or where
+it opens.
 
 ## Independent review
 

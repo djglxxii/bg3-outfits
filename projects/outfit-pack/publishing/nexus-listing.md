@@ -62,6 +62,13 @@ for body type requests (the user, 2026-12-03).
   description credits Elven Head Pack, Faces of Faerun and Tav's Hair Salon (Nexus pages 23654, 429, 213), as the
   single listings do. A new outfit adds its two pictures to the gallery when it joins the pack.
 
+  **2026-12-06, on the user's word:** the seven generated T-pose turnarounds were deleted from the Nexus gallery and
+  replaced by the in-game turnarounds (`projects/<outfit>/publishing/ingame-2026-12-06/*-turnaround.jpg`; Derethee's
+  is `dorothy/publishing/ingame-test-2026-12-06/gallery/derethee-turnaround.jpg`), each placed right after its outfit's
+  items picture; Mosh Pit and Dragon Officer have two (Body Type 1 on Shadowheart, then Body Type 3 on Echo Karlach).
+  17 pictures now: the cover, then items + in-game turnaround(s) per outfit. A new outfit adds its items picture and its
+  in-game turnaround. The 8 images other users added (the page allows it) sit in their own list and were not touched.
+
 ## Main file
 
 - **File:** a zip holding the pak that went live on mod.io (the Toolkit's published build, not a dev build from

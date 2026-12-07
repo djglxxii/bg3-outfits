@@ -112,6 +112,10 @@ Hirelings 2 found this):
 - **Gallery:** none yet. In-game screenshots would show what the thumbnail can't prove: the outfit
   at camp from the front and back, and the bag open in the inventory. Strip each one's metadata
   before uploading it.
+- **Live gallery, 2026-12-06** (read back from the API): 1. `aerobicsinstructoroutfit-items-.png`,
+  2. `aerobics-ingame-turnaround.jpg`, the real in-game turnaround (Shadowheart at camp, front, side, back, side, gamma
+  0.85 lift; `publishing/ingame-2026-12-06/aerobics-turnaround.jpg`). It replaced the generated
+  `aerobics-serelith-360-tpose-192.png` on the user's word (POST /media, then DELETE /media).
 
 ## First release note
 

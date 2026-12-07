@@ -1,10 +1,10 @@
-# Textures from the image model: swatches, painted wear, artwork, frayed edges
+# Textures from the image model: swatches, painted wear, artwork, frayed edges, wrinkles
 
 Stage 6 with the user's image model as the source of the look. The stage guide is still `texturing.md`: the bake, the
 construction lines from the mesh, the encoding and the review are the same. This guide covers what changes when the
 materials and the wear are painted from the source picture instead of taken from CC0 scans.
 
-Used on two outfits: the Dragon Officer Outfit (2026-12-02; §5, painted embroidery, three rounds in game to "looks good"), and first Mosh Pit (2026-11-29), which passed in game on four races ("this all looks great";
+Used on three outfits: Kunoichi (2026-12-04; §6, painted satin wrinkles, the top passed in game), the Dragon Officer Outfit (2026-12-02; §5, painted embroidery, three rounds in game to "looks good"), and first Mosh Pit (2026-11-29), which passed in game on four races ("this all looks great";
 `docs/validation.md`, "Mosh Pit Outfit: rebuilt from nothing"). Before it the user had put generated textures on the back
 burner; for this outfit they asked to "explore using the image API for texturing", and of the result: "the painted wear
 looks fantastic. keep it". Ask at stage 1 which source an outfit uses; CC0 scans remain the other one.
@@ -92,6 +92,11 @@ flipped). The art sits in a channel whose dye is white, as full colour in the BM
   turned a white channel orange-gold). The builder can lock a channel (`locked_colors` in `material.json`), not yet
   proven in game (handbook 2026-12-03, "Dyes on our outfits").
 
+- **A badge goes between seams.** Where a panel's seam runs up to the waist it bounds the patch: find the UV seam's x at
+  the label's height before choosing the place (Kunoichi: x -98 to -107 mm, so the label went 7 mm in;
+  `projects/kunoichi/review/stage6-badge-right-hip.png`). The user wants it "discretely on the right hip", darker tone on
+  tone (2026-12-04).
+
 A face attribute that numbers such parts can come back all 0 after a weld. Find each part by its centre from the build
 report instead.
 
@@ -138,6 +143,35 @@ world (`tools/texture_dragon_officer.py`, "painted detail"; three in-game rounds
   gold discs. A keep-zone given as a height band also holds whatever else is at that height (a collar band took in
   the shoulders behind the plates).
 - Find a reported mark by rendering the user's own view of it and reading its place off that render.
+
+## 6. Painted wrinkles: paint over a lit render, read the change back as relief
+
+The standard way to give cloth its folds and wrinkles since 2026-12-04 (the user: "the way you're doing the painting
+looks fantastic. I really would like to use this technique going forward"). §2 reads the painting back as colour;
+here it is read back as shape. Worked example: `tools/texture_kunoichi.py` (`--paint`), shots in
+`tools/render_kunoichi_textured.py`.
+
+1. **Render the drape lit, not flat** (shot `paint_top_front`, 2.4 px/mm), so the model sees the drape's own folds and
+   paints wrinkles that follow them. Image 2 is the source's crop. About $0.07 a view (prompt kept as in "The calls").
+2. **Read it back as height:** log(painting / render) per kind of cloth (each colour on its own), with the broad part
+   (about 25 mm) dropped, because the game's light makes the sheen from the drape's real shape. What is left is height
+   (luminance as height) and a little crease darkening.
+3. **Smooth it** over about 1.5 mm (a 4 px box twice) and fade it at the cloth's edge. Unsmoothed, the model's faint
+   grain over the bust became pebbles; smoothed, height steps fell from 2,598 to 243 at 0.5 mm deep [measured,
+   `projects/kunoichi/review/paint-trial-a.png`, `paint-trial-b.png`].
+
+**The gloss decides the material, not the folds.** A smooth surface at a mid gloss reads as leather or vinyl whatever
+the wrinkles (the user, at roughness 0.40-0.55: "the wrinkles look great. but the material itself looks, again, like
+leather"). For satin: painted soft folds over a smooth surface at roughness 0.85, no drawn weave. That is what the user
+picked in game from three tests (Kunoichi 1.0.0.4, D: "closest to what I imagine the source picture looks like"); a
+1 mm twill at 0.85 or 0.70 was not better. The Sock Hop scarf passed at 0.85 too. Evidence for the number: a satin
+camisole from another mod measured roughness 0.89 (p5-p95 0.83-0.95), metal 0, and a 0.82 mm twill that is gone by the
+first mips [measured, `scripts/nm_region.py`; `docs/validation.md`, "Kunoichi" 1.0.0.4]. So at play distance only the
+roughness is left of a weave.
+
+**Scale wrinkles to the panel.** Small-cloth wrinkles (the scarf's 0.5 mm, 9-15 mm across) spread over a big panel
+crumple it like crinkled leather, and on narrow tails read as wood grain. Large satin panels want broad folds and
+faint long wrinkles (0.25 mm, 35 mm across) [mine; `folds.md` §5 for drawn fold fans].
 
 ## Review
 

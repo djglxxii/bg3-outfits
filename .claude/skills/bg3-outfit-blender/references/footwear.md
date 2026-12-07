@@ -33,6 +33,7 @@ on the leg in the idle, 16 mm at most in the walk [measured in the side plane]. 
 | Heel over a sock | `feet`; `shins` and `knees` too if the calf changes | shoe and sock; a reshaped lower leg only if the leg above the sock should change shape | Sock Hop Mary Janes (calf slimmed lightly: the user's "a") |
 | Bare open heel or sandal | `feet`, `shins`, `knees` | shoe and a posed-leg skin piece (`modelling.md`, "Skin pieces") | Serenity, Queen's Garments; Greco-Roman's sandals next |
 | Flat sandal | `feet` | the body's own feet as a skin piece lifted onto a real sole (§3) | the game's `HUM_F_ARM_Camp_Footwear_Sandals_A_1`, `B_1`, `C_1`; Mulhorandi Priestess |
+| Toeless stirrup legging and a thong sandal | `feet`, `shins`, `knees` | the legging (the body's own leg faces pushed out) and the sandal; the toes are the body's | the game's `HUM_F_CLT_Mizora_Footwear_A`, `HUM_F_ARM_Robe_Umberlee_A_Footwear_A`; Kunoichi (§3) |
 
 Over a sock, HUM_F's leg above `feet` (z 0.10 up) lies inside a drawn 10 cm heel's sock and shoe in side view, and the
 raised ankle falls where the leg is narrowest (54 × 77 mm at z 0.14) [measured]. An open shoe shows the foot, so the foot
@@ -145,6 +146,37 @@ The method is `modelling.md`'s "Solids sampled in rings" on `shoelib` (`sl.Solid
   strap from the sole's rim to the ankle strap each side of the heel, and put a bead where straps meet (Mulhorandi
   1.0.0.7, passed). HUM_F's toes don't part: a toe post sits 6 mm in them.
 
+- **Look up the game's own version first** (`modelling.md`, "Start from a garment the game already wears"). A survey of
+  43 HUM_F footwear meshes, three views each on the body, with its scripts, is in `reference/game/vanilla/footwear-survey/`
+  (git-ignored). Toeless stockings: `HUM_F_CLT_Mizora_Footwear_A` (cut away at heel, sole and toes, a stirrup band under
+  the arch, its edge folded back so the rim shows a lip) and `HUM_F_ARM_Robe_Umberlee_A_Footwear_A` (the same, its front
+  edge diagonal across the ball); both are worn over the body's bare foot. A strap up the back of the heel:
+  `HUM_F_CLT_Camp_Deva_A_Footwear` (one strap from the sole's back to a separate closed ankle band, side straps into the
+  sole, the feet lifted as in the camp sandals). A modelled buckle and a cord round the heel:
+  `HUM_F_ARM_Camp_Footwear_Sandals_C_1`.
+- **A skin-tight legging is the body's own leg faces pushed out** (`ml.skin_piece` on thighs, knees, shins and feet,
+  Phong-tessellated once, welded by place, 2 mm out along smooth normals). It keeps the body's weights, so it can't part
+  from the leg (Kunoichi: 0 self-crossings; `tools/create_kunoichi_footwear.py`). Openings are plane cuts that split
+  triangles, both sides kept, faces chosen by centroid; a heel opening below the ankle strap's plane lets the strap hide
+  the corner. An open heel shows the ankle above `feet`, so the shins join the lifted piece and its lift fades out
+  higher (z .20, not .095); mask `feet`, `shins`, `knees`. Render clay with the item's masks
+  (`tools/refpack_clay.py --clay-mask=150,36,15`) or bare skin shows through as pale blotches.
+- **Give a skin-tight knit two faces and a rolled edge** (inner 0.8 mm off the skin, outer 1.8 mm, a 4-row roll
+  [mine]; `garment-details.md` §2 for a band folded over its top). Rolled-edge faces at a cut's sharp corners fold their
+  UVs: `ul.detach_folds` on the piece clears them (55 triangles), smoothing the edge's direction does not. An opening's
+  edge bridges narrow hollows only, as an elastic edge does: the toe edge to the whole section's convex hull, upward
+  only; the heel edge to the hull within 12 mm of each point, smoothed along the loop. The whole hull behind the ankle
+  stood the heel edge 4.2 mm off as a fin; a hull over a 25 mm window went jagged between the toes [measured, Kunoichi
+  1.0.0.17; `projects/kunoichi-footwear/review/audit.md`].
+- **Lay a strap with rays from outside, never by nearest points.** Nearest points bunched eight stations on the
+  legging's cut edge and the strap folded (142 self-crossings). Rays from above, tilting out as the strap runs down the
+  foot, give one point each; smooth, re-lay, resample to even 3 mm stations, smooth the normals, then settle: 0
+  crossings, lift 0.9-1.5 mm. A thong's knot sits level with the toes' tops, not down in the web (from the web floor
+  the strap climbed 11 mm in a few mm and folded). A strap that runs into a sole starts straight down behind the curve
+  it climbs, its lowest stations free to lift off the skin; where it turns down into a slot, set its thickness
+  direction level and square to the drop, or the band pinches flat (the reviewer: "pinched ... a raw cut"). A buckle
+  threaded on a strap takes the strap's weights point by point (`garment-details.md` §4). Kunoichi Leggings and
+  Sandals passed in game (1.0.0.26).
 - **An ankle boot and a stiletto from the heel that passed** (`tools/create_harlequin_boots.py`, a fork of the Sock Hop
   heels; "The legs look great", 1.0.0.4). The closed boot is `shoelib`'s own collar at the rim in place of the cut
   opening. The stiletto is `sl.build_heel`'s block drawn in below its seat: each vertex scaled toward the heel's back

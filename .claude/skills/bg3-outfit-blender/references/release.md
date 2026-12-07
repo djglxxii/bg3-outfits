@@ -193,6 +193,10 @@ brief: what to deliver, what to attach, a shared prompt, and the checks after ge
   (read from a copy of the save; find components by name, their indexes differ between saves). The first candidate was
   usable. The user: "these thumbnails don't have to be accurate." The full reconstruction is the `bg3-character-render`
   skill (`projects/mulhorandi-priestess/thumbnail-brief.md`, `reference/game/mulhorandi-priestess/naeris/`).
+- **Gallery pictures and the turnaround are in-game shots** since 2026-12-06: the `bg3-ingame-photos` skill (Photo
+  Mode driven by Script Extender, Shadowheart for Body Type 1, Echo Karlach for Body Type 3, the same camp spot for
+  every outfit). Generated T-pose turnarounds read as fake to players and were replaced on every live page. The
+  render routes below stay for icon references and covers only.
 - **A turnaround from renders alone.** Four renders of the dressed body (front, both sides, back) plus the painted cover
   figure as the identity picture gave a clean four-view sheet in one call at 2560 × 1024. Look at which way each side
   render faces before labelling it (`docs/screenshot-turnaround-workflow.md`).

@@ -79,11 +79,24 @@ and ribbons
   1.0.0.3, a "bustle" on 1.0.0.4. Find the edge per column. On HUM_F a full skirt from the waist clears them only below
   z 1.00–1.01 at the rear, 1.09–1.10 in front and 1.13–1.15 at the sides [measured]. `full_skirt` finds the edge, runs
   the rows along it and makes the two rings 10 mm each; held so, 1.0.0.5 passed ("everything looks great right now").
+- **Choose the hold height by how deep the last held rows sit in the colliders.** Measure every vertex within two rings
+  of the free cloth against the body's colliders before choosing the height, and lower the hold until the deepest is
+  small. The Kunoichi half-skirt held at z 1.045 had those rows 33–48 mm inside the colliders; held at 0.97 (Mulhorandi's
+  hold, passed in game with up to 53 mm) the deepest was 23.3 mm [measured], and it passed in game (`HOLD` in
+  `tools/skin_kunoichi.py`; `docs/validation.md`, Kunoichi 1.0.0.13 and 1.0.0.16).
 - **Weight the held part from the skin under it, by distance in space.** Smoothing over its own mesh bends a coarse and a
-  dense mesh differently. Move the thighs' share to the pelvis: with it the held part bulges with the buttock in a crouch,
-  and the free cloth breaks at its edge [solver]. Under the held edge blend to the pelvis, with a small thigh share at
-  the hem. Sock Hop: a 20 mm Gaussian, an 8 cm blend, 30% of the thighs by the hem (B1's, passed in game), the held part
-  9 mm off the skin [mine] (`tools/skin_sock_hop_dress.py`).
+  dense mesh differently. Whether the thighs' share goes to the pelvis depends on what moves under the held part:
+  - **Held part clear of the seat** (a full skirt standing off the body): move the thighs' share to the pelvis. With it
+    the held part bulges with the buttock in a crouch, and the free cloth breaks at its edge [solver]. Under the held
+    edge blend to the pelvis, with a small thigh share at the hem. Sock Hop: a 20 mm Gaussian, an 8 cm blend, 30% of
+    the thighs by the hem (B1's, passed in game), the held part 9 mm off the skin [mine] (`tools/skin_sock_hop_dress.py`).
+  - **Held part close over the seat or thighs** (a half-skirt, a wrap): keep the thighs' share, and keep the skin's
+    weights all the way to the held part's foot; start the hang only at the hold. Moved to the pelvis, the seat came
+    through the Kunoichi back half-skirt's held part in the idle (200 pairs) and the run (341); kept, 88 and 47, and the
+    sprint rose 280 -> 368 where the thigh lifts into the front panel [measured]. The elf's idle found the thigh in the
+    held part's lowest rows where its weights blended into the hang, after the human idle measured 0 (Kunoichi 1.0.0.16).
+    Pop Princess found the same. Count these with only the held faces in the loops: the free cloth is the solver's
+    (`tools/skin_kunoichi.py` options `skirt-thighs`, `hang-top`, `HANG_TOP`; `tools/check_kunoichi_poses.py`).
 - **Model the folds from the waist down through the held part.** A smooth held part over folded free cloth reads as a
   yoke with a seam.
 - Don't swell the shape to clear the colliders higher up: that brings back the bustle [reasoning]. A small ease where
@@ -111,11 +124,18 @@ and ribbons
   20 and 30 cm the user took 30 (1.0.0.18). The game's skirt proxies are free from z 1.08, half at 1.0 and wholly from
   0.87 [medians, doc]. `check_garment.py --cloth` warns on a graded proxy.
 - **A grade holds the cloth nearer its skinned shape, so whatever passes that shape shows there.** Keep the grade short
-  where the body passes the skirt's skinned shape in crouches, in front over the thighs, and long where nothing does,
-  behind. The Sock Hop skirt grades 12 cm in front and 30 behind, by each column's angle (60° and 120° [mine];
-  `export_sock_hop.py --graded=<slug>:<front>/<rear>`): "There is still some slight clipping but its good enouhg.
-  regular running movement looks natural" (1.0.0.23). What red under 1 does in the engine isn't known; this is the
-  reading that fits.
+  in every column the body passes the skirt's skinned shape in a crouch, and long where nothing does. Ask it per column,
+  not by front and back: the pose check's crossings on the held rows in the sneak and crouch say which columns. A full
+  skirt's back hangs clear of the seat; a close one doesn't.
+  - The Sock Hop skirt grades 12 cm in front and 30 behind, by each column's angle (60° and 120° [mine];
+    `export_sock_hop.py --graded=<slug>:<front>/<rear>`): "There is still some slight clipping but its good enouhg.
+    regular running movement looks natural" (1.0.0.23).
+  - The Kunoichi back half-skirt hangs close over the seat. With a 25 cm grade there it was still held 52–88 %, and in
+    the sneak walk the seat and thigh came up to 30 mm through its skinned shape, seen in game. 12 cm and 4 cm both
+    fixed it; the user took 12 for its movement (1.0.0.23; `SKIRT_EASE` in `tools/skin_kunoichi.py`, the `seat-above`
+    view of `tools/render_kunoichi_poses.py`; `docs/validation.md`, "Kunoichi skirt: the thigh through the back in the
+    sneak walk").
+  - What red under 1 does in the engine isn't known; this is the reading that fits.
 
 ## 5. Proxies and linings
 
@@ -123,6 +143,10 @@ and ribbons
   "Cloth settings and proxies"). **Put it after every drawn mesh in the GLB.** The game hands the visual's Objects to
   the GR2's meshes in turn and the proxy has none, so a mesh after it draws with the wrong material (1.0.0.14's thigh
   skin, a white grid). The builder refuses that order.
+- **A rolled hem on a simulated sheet belongs to the drawn mesh only.** Join the tube to the visible mesh and keep the
+  proxy the plain sheet; the exporter takes a drawn mesh and a proxy with different vertex counts. Leave the tube's
+  faces out of the pose check's held part: they face every way, so the outward test counts the body through them even
+  at rest (Mulhorandi 1.0.0.25, `hem()` in `tools/create_mulhorandi_cloth.py`).
 - **Carry a lining in the outer layer's own cloth mesh,** the same faces wound inward, **and let a proxy made of the
   outer layer alone move both.** Each lining vertex then follows the particle outside it. Two sheets simulated apart
   pass through each other: "a vertical line of white popping in and out" (1.0.0.13). One proxy: "I think you got it"
@@ -176,6 +200,15 @@ and ribbons
   0.9 mm, with the idle tails 11 mm off the skin (median) against 7.4 before. Meeting the rule isn't proof, and a sweep
   isn't smooth: the halfling met 8 mm as fitted and still dipped 3 mm, and some larger sizes made it worse. Compare the
   sweep's clean ends and the resting tails (`other-bodies.md` §7).
+- **Every collider's outer surface must stand outside the skin under it, by a few mm.** Cloth settles on the collider,
+  so a sphere whose back is inside the skin lets the cloth rest inside the body. When cloth clips at rest, measure the
+  colliders against the skin and the shape the cloth is driven toward before blaming the drive. The Kunoichi headband
+  tails clipped into her back standing and moving; their skinned shape crossed nothing in any loop, human or elf, but
+  the upper-back spheres sat 2 mm inside the skin. A chain of 45 mm spheres down each tail's line on Chest_M, each
+  touching 3 mm outside the skin straight behind it [mine], kept the tails 17–24 mm off the back in Blender's cloth
+  (`tools/preview_kunoichi_tails.py`, `fit=1`, `BACK_OUT`, `BACK_R`). In game the clipping was less but still there;
+  shorter tails and a stiffer drive (`AnimDriveSpringForce` 200 against 50) passed: "that all looks good"
+  (`docs/validation.md`, Kunoichi 1.0.0.27 and 1.0.0.28). So the collider is necessary, not enough (§12).
 - **Fit circles robustly.** A slice that holds only part of a limb's ring fits a wider circle (one forearm slice of
   67 mm among 49–53). The fitter drops slices more than 4 mm and 3× the median off the radius line [mine].
 - **A collider pushes each particle out of itself the shortest way, and nothing pushes back.** Once a hand's centre
@@ -310,3 +343,15 @@ Dorothy's bow tails were tried in game from Derethee 1.0.0.8 to 1.0.0.12; `docs/
   within 0.2%, but a fast-tapering thigh stretched the halfling's pin row up to 6.8% (`other-bodies.md` §7).
 - **Preview the drop in the body's own idle,** not only a stand-in pose (`preview_dorothy_cloth.py anim_idle=<dae>`):
   the gnome's still idle holds a hand on the hip.
+- **Long tails that must stay off the body: cloth is not the game's only way.** Larian hangs long hair and some
+  clothing on a short bone chain driven by springs, held by joint limits, so it swings as a few stiff segments and
+  nothing bends it into the back. Each such visual has its own skeleton (`SkeletonResource`, a few bones from the head
+  or neck down) whose `SpringResourceID` points to a `_Spring.bin`; the mesh is skinned to those bones. Hair:
+  `Hair_FemStraight_Long_B_0..2` in `Shared.pak`, `[PAK]_Hair/_merged.lsf`. Clothing:
+  `HUM_F_ARM_Headwear_Cloth_Magic_A` (SkeletonSlot "headwear", bones Headwear1_M..6_M about 19 cm behind the spine
+  line), also Githyanki half plate, the Bard hat, Mizora's cloak and `HUM_F_CLT_Skirt_A` [doc]. The `_Spring.bin`
+  format (SEBD) isn't decoded and the builder has never written an attached skeleton, so for now a mod can only
+  reference Larian's chains or copy one. Until then, cloth tails that clip get colliders outside the skin (§7), a
+  shorter length and a stiffer drive: Larian's `AnimDriveSpringForce` runs 25 (3,223 cloth entries), 50 (1,963), 75
+  (1,224), 100 (913), 200–250 (304) [doc]; the Kunoichi headband's short tails at 200 passed in game (1.0.0.28).
+  Extracts in `reference/game/hair/` (ignored).

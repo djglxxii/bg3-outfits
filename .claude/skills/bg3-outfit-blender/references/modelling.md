@@ -201,6 +201,12 @@ read row by row from painted views comes out wavy (draw one smooth line).
   between two runs is a clean delta to apply to the shipped mesh (`tools/create_pop_princess_covered_tee.py`: 831
   vertices, at most 4.6 mm; 0 crossings). Check the weights the same way: `skinlib.fitted_top_weights` gave the shipped
   weights back.
+- **A shorter or longer variant changes only the length.** Anything shaped along a piece (spread, widening, curl)
+  reads its position in absolute terms, height or arc length from the support, not as a fraction of the variant's own
+  length. The Kunoichi headband's short tails reused the long tails' builder over t = 0..1 of their own length, so the
+  whole spread and flare were crowded into the last few centimetres: the fresh-eyes reviewer saw a sharp crease and
+  the ends forking in mid-air. Taken from the long tails' curve by height, the short tails are the long ribbon cut
+  shorter (`TAIL_END_A` in `tools/create_kunoichi_accessories.py`; `docs/validation.md`, "Kunoichi 1.0.0.27: headband tails A/B").
 - **A new hem on a garment that passed: move its rows, don't rebuild it.** A hem that rises toward the back is one tilted
   plane through the level hem; below the last fixed row each column's rows are stretched to that column's new hem, so
   the pleat count, depth and face list stay as passed and the variant takes the passed UVs and maps loop for loop
@@ -253,7 +259,9 @@ Choose the route by what makes the garment's look (`marvelous-designer.md` §1):
 - **Blender's own cloth** settles tails and stacked hems resting on a shoe (`trousers.md`), but didn't bunch a knit
   tube on a limb.
 The method, the checks a drape needs before it is a game mesh, and its maps are in `marvelous-designer.md`; the tools'
-quirks in `docs/drape-tools.md`. What the jacket trial taught about construction is in "First: what object is it?".
+quirks in `docs/drape-tools.md`. Bringing a sewn drape in (one welded sheet thickened per vertex; laps cut beneath and
+laid where they were; points shared without a seam split; the upper binding at an overlap with its own turned edge)
+is in `marvelous-designer.md` §8, "Bring it in". What the jacket trial taught about construction is in "First: what object is it?".
 
 ## Why generators
 
@@ -303,6 +311,20 @@ length round the outline rather than equal angles (equal angles bunch on a flat 
 straight edges show as facets on a snug cuff. Averaging the radius round the limb (±8°) removes them but
 dips under the bulges (lining 2.4 → 1.1 mm off the skin): raise it back to the hull wherever it fell short,
 then smooth lightly (±4°; 1.8 mm).
+
+**Take a hull from rays, not from a thin band of vertices.** A hull of the body's vertices within 4 mm of a height
+holds too few points: a channel's edge built on it went wavy (its cut 33 → 51 mm tall) and dipped 5 mm under the skin.
+Ray-cast the outer surface every half degree at a few heights and take the hull of those points (`hull_of` in
+`tools/kunoichi_md_skirt.py`). **Take an edge's hull at its own height.** The same channel's top edge, on the hull of
+a band reaching 10 mm under it plus 4 mm, stood 13-15 mm off the hip at the sides and curled out like a cuff (the
+fresh-eyes reviewer: "a stiff cuff"). On the hull from 4 mm under to 3 mm over its own height, plus 2 mm [mine]
+(`OFF_TOP`, `TOP_BAND`), the band leans in as a contoured waistband does.
+
+**Smooth any per-height measurement in height before placing geometry with it.** A section centre taken from the
+vertices within 6 mm of each height jumped by centimetres where the breasts entered and left the band, and every point
+placed by angle about it jumped too: a back lacing run went 7 mm backwards and kinked, in every earlier render.
+Smoothed along z (a Gaussian of 1 cm on a 2 mm grid) the run is monotonic (`_cy_raw` / `cy` in
+`tools/create_kunoichi_top_cords.py`).
 
 A band laid on a hull keeps the hull's corners the same way. HUM_F's waist hull has a corner of 10–15° every 10–18 mm,
 and one 78 mm edge bridges the spine [measured]. Smooth the band's radius along the ring (a Gaussian over about 10 mm,
@@ -570,6 +592,12 @@ normal, not the body's.
 - **Split the normals where a bound edge folds over the cut.** Shared rim vertices bleed the bead's normals into the row of
   faces under the cut, and where the cut slopes across the rings that row shows as a light sawtooth band (8 mm deep on a
   shoe). `ml.make_object(sharp_tags=[(upper, collar)])` marks the edges between two tagged regions sharp.
+- **Flat-shade a turn made by extruding a cut edge inward.** Smooth-shaded, the turn's normals bleed into the outer
+  face's top row and it shades into scallops; flat turn faces leave the outer face its own normals (Mulhorandi collar,
+  1.0.0.25, `projects/mulhorandi-jewels/review/audit.md`).
+- **A smooth backing needs few rows.** Copying a relief face's rows for its underside copies its cost: a collar's
+  underside with all 21 relief rows added 10k triangles; five rows gave the same shape for 1.7k [measured, Mulhorandi
+  1.0.0.25].
 
 **Straps on a surface** (facings, belts over cloth, boot straps). Give each section three points across
 (an 11 mm chord across a curved vamp dips 0.4 mm into it), then `ml.lay_strap(secs, trees, thick)`:
@@ -813,7 +841,11 @@ Print these from the generator itself, and fix them before showing anything:
   neighbours.
 - **Triangles:** report per piece and in total, as information. There is no cap, not even the example
   mods' counts (SKILL.md stage 1): match the reference. If a detail comes out faceted or flat, give it
-  more triangles where it is modelled. Y2K's first cargo pockets and hem were drawn flat and saw-toothed
+  more triangles where it is modelled. The other way round, a part needs only the rows its shape needs: before the
+  export, list triangles per part (by its region tag) and ask of each big one whether its rows follow a curve.
+  Straight runs, flat panels and even tapers need only their ends. The Kunoichi fan's sticks, built with a row every
+  6 mm out of habit from curved bands, gave the same shape with a row every 30 mm: the fan 11,720 → 6,280 triangles,
+  nothing visible changed (`STICK_ROW` in `tools/create_kunoichi_accessories.py`). Y2K's first cargo pockets and hem were drawn flat and saw-toothed
   to stay under a cap (2,552 triangles; 26,432 once the cap was lifted).
 - **Landmarks** when matching a photo: `--landmarks=<json>` writes named model points for
   `photo_match.py solve` (reference-matching.md §5).

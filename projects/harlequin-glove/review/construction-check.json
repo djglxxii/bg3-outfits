@@ -1,0 +1,33 @@
+{
+  "garment": "construction: HQ_Glove",
+  "checks": [
+    {
+      "status": "warn",
+      "check": "HQ_Glove: thickness",
+      "detail": "0% of the piece has a back layer, median 3.4 mm apart; it reads as a paper-thin sheet: give it an inner face and closed edges"
+    },
+    {
+      "status": "warn",
+      "check": "HQ_Glove: edges closed",
+      "detail": "3 open edge loop(s), 546 mm in all: each is a raw cut unless it is turned, bound or hidden under another piece. Longest: 260 mm at x -253 y -43 z 1397 mm; 206 mm at x -656 y +41 z 1146 mm; 80 mm at x -604 y +80 z 1154 mm"
+    }
+  ],
+  "metrics": {},
+  "poses": {},
+  "pieces": {
+    "HQ_Glove": {
+      "vertices": 3212,
+      "triangles": 6067,
+      "back_layer_percent": 0.0,
+      "thickness_mm_median": 3.41,
+      "open_edge_loops": 3,
+      "open_edge_mm": 545.5,
+      "edges_meeting_mm": {}
+    }
+  },
+  "summary": {
+    "fail": 0,
+    "warn": 2,
+    "ok": 0
+  }
+}

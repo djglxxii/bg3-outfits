@@ -426,6 +426,13 @@ over the bust and carry on across UV seams (`tools/texture_harlequin.py`; about 
 - A trim drawn from tagged faces is as ragged as the mesh: a glove's band came out a sliver. Draw it by place.
 - Look at each join in a close-up crop at the game's zoom before the build, not only the whole item.
 
+**Painted hardware found from the mesh.** Painted eyelets go where the lacing cords end on the panel; measure that gap
+before searching for them. The Kunoichi cords stopped 3.8 mm off the panel, so a 2.5 mm search found none; at 4.5 mm it
+found six at the three planned heights a side (`tools/texture_kunoichi.py`, 2026-12-04).
+
+**Parts of one colour need a tone step to read apart.** The leaves and ribs of a closed fan on the same dark red read as
+one striped stick; with the leaves at the satin's red and the ribs a darker stripe taking 30% of each pitch, they did (Kunoichi stage 6).
+
 ## 3. Encode and solve the dye defaults
 
 ```python

@@ -114,6 +114,9 @@ None. djgLXXII's Outfit Pack uses Larian's own mod system and nothing else: **no
   listing's order, 14 pictures; the files are in `nexus-listing.md`'s gallery table. Uploaded through the API
   2026-12-04 as one `images.zip`, numbered 01-14 to keep the order. The pictures show the user's characters, so
   Credits names the head and hair mods, as on Nexus. When an outfit joins the pack, add its two pictures.
+  **2026-12-06, on the user's word:** replaced by 16 pictures, `g01`-`g16`: each outfit's items picture, then its
+  in-game turnaround (Shadowheart; Mosh Pit and Dragon Officer also Echo Karlach for Body Type 3), the same set and
+  order as the Nexus gallery. The generated T-poses are gone. A new outfit adds its items picture and in-game turnaround.
 
 ## First release note
 

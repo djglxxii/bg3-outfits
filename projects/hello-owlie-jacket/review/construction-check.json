@@ -1,0 +1,83 @@
+{
+  "garment": "construction: HO_Jacket, HO_JacketMascot, HO_CropTop",
+  "checks": [
+    {
+      "status": "ok",
+      "check": "HO_Jacket: thickness",
+      "detail": "55% of the piece has a back layer, median 4.9 mm apart"
+    },
+    {
+      "status": "warn",
+      "check": "HO_Jacket: edges closed",
+      "detail": "3 open edge loop(s), 2318 mm in all: each is a raw cut unless it is turned, bound or hidden under another piece. Longest: 1905 mm at x -0 y +23 z 1242 mm; 206 mm at x +523 y +1 z 1229 mm; 206 mm at x -523 y +1 z 1229 mm"
+    },
+    {
+      "status": "warn",
+      "check": "HO_Jacket: on the tape-measure line",
+      "detail": "deepest 21.7 mm inside the body's hull at x +141 y -27 z 1529 mm, p95 -7.0 mm, 0% of it past 5 mm; hanging cloth bridges a hollow, it does not follow the skin into it, unless a seam, a dart or a tie holds it there"
+    },
+    {
+      "status": "warn",
+      "check": "HO_JacketMascot: thickness",
+      "detail": "0% of the piece has a back layer; it reads as a paper-thin sheet: give it an inner face and closed edges"
+    },
+    {
+      "status": "ok",
+      "check": "HO_JacketMascot: edges closed",
+      "detail": "no raw edges; 518 mm of edge lies on HO_Jacket (a seam: say which is on top)"
+    },
+    {
+      "status": "warn",
+      "check": "HO_CropTop: thickness",
+      "detail": "2% of the piece has a back layer, median 0.5 mm apart; it reads as a paper-thin sheet: give it an inner face and closed edges"
+    },
+    {
+      "status": "warn",
+      "check": "HO_CropTop: edges closed",
+      "detail": "4 open edge loop(s), 2768 mm in all: each is a raw cut unless it is turned, bound or hidden under another piece. Longest: 943 mm at x +0 y -18 z 1475 mm; 678 mm at x -0 y +5 z 1270 mm; 574 mm at x +118 y -25 z 1433 mm; 573 mm at x -118 y -24 z 1433 mm"
+    }
+  ],
+  "metrics": {},
+  "poses": {},
+  "pieces": {
+    "HO_Jacket": {
+      "vertices": 2948,
+      "triangles": 5708,
+      "back_layer_percent": 55.0,
+      "thickness_mm_median": 4.87,
+      "open_edge_loops": 3,
+      "open_edge_mm": 2317.8,
+      "edges_meeting_mm": {},
+      "hull_depth_mm": {
+        "max": 21.7,
+        "p95": -7.0,
+        "share_over_limit_percent": 0.2
+      }
+    },
+    "HO_JacketMascot": {
+      "vertices": 2076,
+      "triangles": 3942,
+      "back_layer_percent": 0.0,
+      "thickness_mm_median": null,
+      "open_edge_loops": 0,
+      "open_edge_mm": 0,
+      "edges_meeting_mm": {
+        "HO_Jacket": 518.0
+      }
+    },
+    "HO_CropTop": {
+      "vertices": 8717,
+      "triangles": 16702,
+      "back_layer_percent": 2.3,
+      "thickness_mm_median": 0.54,
+      "open_edge_loops": 4,
+      "open_edge_mm": 2768.4,
+      "edges_meeting_mm": {}
+    }
+  },
+  "summary": {
+    "fail": 0,
+    "warn": 5,
+    "ok": 2
+  }
+}

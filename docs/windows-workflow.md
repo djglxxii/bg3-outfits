@@ -198,6 +198,13 @@ backpack's.
 is built: a larger one keeps only its mip levels that fit, byte for byte, with no re-encoding
 (`bg3outfits/dds.py`; icons under `Mods/` are left alone). The Outfit Pack ships 2K this way and the single
 outfit mods keep their full-size textures (the user, 2026-12-04): 407 MB down to 171 MB at 1.0.0.27.
+A DDS with a full mip chain already holds every smaller size, so the cap cuts the top levels' bytes and rewrites
+width, height, mip count and linear size in the header: no decode, no second compression, the same pixels the game
+shows from a distance. `cap_texture` handles DXT1/DXT5 and the DX10 BC formats and refuses uncompressed, cube and
+mipless files. PIL can't read DXGI 78 (BC3 sRGB): relabel a copy's header as DXT5 to look at it.
+Why: textures were 94% of the 4K pack (407 MB), each outfit adds 25-100 MB, and mod.io's plain upload stops at
+500 MB (larger goes multipart, which the Toolkit may not use) [doc, measured 2026-12-04]. Watch the 2K pack's size
+as outfits join it.
 
 After an outfit goes live (a new one or an update), run `python outfit.py pack-release outfit-pack <bundle>
 <live version>`. It takes the pak installed in the game's Mods folder (or `--pak <file>`), checks it is that

@@ -36,6 +36,13 @@ ToolSearch). It acts in the user's real, signed-in tab.
    menu with only **Delete** (menuitem, then a "Delete header image" dialog); then "Add image" appears, `upload` to it
    and **Confirm**: the header saves at once. A new thumbnail: `upload` it to "Add image(s)" (it lands last), `drag` its
    card onto the first card, **Save**, reload to check, then delete the old card ("Delete image" in its `li`, confirm).
+   **Reordering (2026-12-06, Outfit Pack turnarounds):** the grid is three cards wide and scrolls inside the page.
+   `drag` is reliable only upward over a short distance (the dragged card takes the target's place); long or downward
+   drags landed in the wrong place because the page scrolls mid-drag. To move a card down, drag each card that belongs
+   before it up onto it instead. Scroll the cards into view first (`eval` `scrollIntoView({block:'center'})`): the
+   sticky header blocks cards near the top. Read the order after every move (`li img` srcs), Save, reload, check.
+   Delete: each card's `button[aria-label="Delete image"]`, then the dialog's Delete; it saves at once. Images other
+   users add (when "Allow users to add images" is on) are a separate list below; leave them alone.
    The mod's name is the General step's `#mod-name` field (then Save, `.first()`: two Save buttons); the API can't rename.
 6. **Requirements:** nothing to set until a file exists. **Permissions:** "Import permissions" is not built
    ("coming soon"); pick each by hand ("Pick your own", then each "Change ... permission" menu), then Save.

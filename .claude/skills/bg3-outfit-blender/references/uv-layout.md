@@ -381,7 +381,16 @@ Lettering or a badge on an item whose maps are approved can go in without touchi
   - A ring of vertices at radius 0 makes zero-area faces with the same result; use one middle vertex and a fan.
   - A closed ring's last face runs past u 1.
 - Leave a free block for the maker's badge (700 × 300 texels at 10 a mm). Making room later moved a skirt's strip and
-  cost it 13% of its texels down its height.
+  cost it 13% of its texels down its height. Reserve it in the first pack, not after: at 64% fill the Kunoichi clothes
+  atlas had no room even at 8 texels a mm (593 × 337 px), and scaling the packed atlas to 0.9 to open two edge strips
+  cost 10% of the density (4,693 to 4,224 texels/m [measured], `tools/uv_kunoichi.py`, 2026-12-04).
+- **A thin cord unwraps to a point.** One Kunoichi sash tail came out of the unwrap as 600 zero-area faces. Cut every
+  cord into short cells first (4 cm, `CORD_CELL` and `STRIPS` in `tools/uv_kunoichi.py`) and it unwraps cleanly.
+- **Cut a legging into front and back down each leg's own sides.** A fixed y (the Harlequin stockings' -0.040) crossed
+  the Achilles at a slant on a leg made of the body's faces and folded there (18 cells at 2048). The centre of each
+  leg's section at every 1 cm, front and back of it, gave 0 (`tools/uv_kunoichi.py`, `projects/kunoichi/review/
+  stage5-uv-*.json`). A thigh-high legging needs 4096: 5,334 cm² got 1,881 texels/m at 2048 and 4,251 at 4096
+  [measured].
 - **`uvlib.pack_item` can leave each piece packed on its own** (79,805 overlapping cells, fill 23%, on the Harlequin
   workbench; the same call packed Mosh Pit and Hello Owlie). Selecting every UV loop (`select`, `select_edge`) as well as
   every face before `bpy.ops.uv.pack_islands` packed them as one (`pack_all` in `tools/uv_harlequin.py`). Gate on

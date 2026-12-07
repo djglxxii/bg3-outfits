@@ -3952,3 +3952,50 @@ private. `collection.json` gained `"max_texture": 2048`; the build drops each la
   version 1.0.0.29, tags include AI Assisted and AI Media, 15 gallery images, file 137074 (153,604,825 bytes) scan
   cleared. The Nexus link was added to the Patreon post (seen on the post page), the Patreon About (re-read after
   Save changes), the Ko-fi post (seen on the post) and the pinned Ko-fi list (re-read in the editor).
+- **Derethee mod.io gallery, in-game turnaround, 2026-12-06:** first real in-game shots (Photo Mode driven by
+  `tools/ingame_photo/`, Shadowheart at camp, 4K, cropped to 1920x1080). On the user's word the generated
+  `derethee-360-tpose-1920x1080.png` was replaced on mod 6541643: `POST /media` (201) with
+  `derethee-ingame-turnaround.jpg`, then `DELETE /media` of the old file. Re-read: items picture first, the in-game
+  turnaround second; the CDN serves it at 1920x1080. Shots: `projects/dorothy/publishing/ingame-test-2026-12-06/`.
+  Then, the user finding it dark, replaced by `derethee-ingame-lighter.jpg` (gamma 0.85 lift); re-read: items
+  picture, then the lighter turnaround, served at 1920x1080.
+- **Aerobics mod.io gallery, in-game turnaround, 2026-12-06:** on the user's word the generated
+  `aerobics-serelith-360-tpose-192.png` on mod 6549683 was replaced by `aerobics-ingame-turnaround.jpg` (POST 201, then
+  DELETE). Re-read: items picture first, the in-game turnaround second, served at 1920x1080. Shots:
+  `projects/aerobics/publishing/ingame-2026-12-06/`.
+- **Y2K Street mod.io gallery, in-game turnaround, 2026-12-06:** on the user's word the generated
+  `y2k-street-360-tpose-1920x1080.png` on mod 6552733 was replaced by `y2k-ingame-turnaround.jpg` (POST 201, then
+  DELETE). Re-read: items picture first, the in-game turnaround second, served at 1920x1080. Shots:
+  `projects/y2k/publishing/ingame-2026-12-06/`.
+- **Sock Hop mod.io gallery, in-game turnaround, 2026-12-06:** on the user's word the generated
+  `sockhopoutfit-360-tpose-1920x10.png` on mod 6558386 was replaced by `sock-hop-ingame-turnaround.jpg` (POST 201, then
+  DELETE). Re-read: items picture first, the in-game turnaround second, served at 1920x1080. Shots:
+  `projects/sock-hop/publishing/ingame-2026-12-06/`.
+- **Hello Owlie mod.io gallery, in-game turnaround, 2026-12-06:** on the user's word the generated
+  `helloowlieoutfit-360-tpose-1920.png` on mod 6565762 was replaced by `hello-owlie-ingame-turnaround.jpg` (POST 201,
+  then DELETE). Re-read: items picture first, the in-game turnaround second, served at 1920x1080. Shots:
+  `projects/hello-owlie/publishing/ingame-2026-12-06/`.
+- **Mosh Pit mod.io gallery, in-game turnarounds added, 2026-12-06:** on the user's word ("Yes, add both")
+  `mosh-pit-bt1-turnaround.jpg` (Shadowheart, Body Type 1) and `mosh-pit-bt3-turnaround.jpg` (Echo Karlach, Body
+  Type 3, camera at 2.7 m) were added to mod 6563990 (POST /media 201; the zip must be named `images.zip`, a 422 said
+  so). Nothing deleted: the items picture and the Shyndra Starchant picture stay first and second. Re-read: four
+  images, both new ones served at 1920x1080. Shots: `projects/mosh-pit/publishing/ingame-2026-12-06/`.
+- **Dragon Officer mod.io gallery, in-game turnarounds added, 2026-12-06:** on the user's word ("Yes, add both")
+  `dragon-officer-bt1-turnaround.jpg` (Shadowheart, Body Type 1) and `dragon-officer-bt3-turnaround.jpg` (Echo
+  Karlach, Body Type 3, camera at 2.7 m) were added to mod 6572306 (POST /media 201). Nothing deleted: the items
+  picture and the Maddala picture stay first and second. Re-read: four images, both new ones served at 1920x1080.
+  Shots: `projects/dragon-officer/publishing/ingame-2026-12-06/`.
+- **Outfit Pack Nexus gallery (27167), in-game turnarounds, 2026-12-06:** on the user's word the nine in-game
+  turnarounds were uploaded in the Media step (user's Edge, browsermcp), each moved right after its outfit's items
+  picture, saved ("Mod saved successfully."), and the seven generated T-pose turnarounds deleted. After a reload: 17
+  images in the right order (contact sheet of the served files checked), the 8 user-added images unchanged.
+- **Outfit Pack mod.io gallery (6572657), in-game turnarounds, 2026-12-06:** on the user's word ("Yes, swap mod.io
+  too") a 16-image `images.zip` (g01-g16: each outfit's items picture, then its in-game turnaround(s), Mosh Pit and
+  Dragon Officer with Body Types 1 and 3) was added (POST 201), then the old 14 (01-14, items + generated T-poses)
+  deleted (DELETE). Re-read: g01-g16 in order, each served at 1920x1080.
+- **Patreon and Ko-fi outfit posts, in-game turnarounds, 2026-12-06:** on the user's word the generated turnaround in
+  the text of the seven outfit posts on Patreon (177249717, 177249885, 177249983, 177250067, 177250153, 177250243,
+  177276654) and on Ko-fi (`docs/kofi-page.md` list) was swapped for the in-game one; Mosh Pit and Dragon Officer get
+  Body Type 1 then Body Type 3 (order checked by matching the served pictures to the files). Each Patreon post was
+  updated (Next -> Update) and the live Derethee post read back; each Ko-fi editor was reopened and its saved HTML
+  names the new files; the Dragon Officer Ko-fi post was checked on screen. Covers, text and the pack posts unchanged.

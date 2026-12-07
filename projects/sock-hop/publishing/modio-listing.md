@@ -105,6 +105,10 @@ Hirelings 2 found this):
 - **Gallery:** none yet. The user's screenshot (`projects/sock-hop/reference/front.png`) shows the front only, with the
   game's button prompts in it. New shots without the prompts, at camp, from the side and back (the skirt's swing), and one
   of the open purse, would serve better. Strip each one's metadata before uploading it.
+- **Live gallery, 2026-12-06** (read back from the API): 1. `sockhopoutfit-items-1920x1080.1.png`,
+  2. `sock-hop-ingame-turnaround.jpg`, the real in-game turnaround (Shadowheart at camp, front, side, back, side, gamma
+  0.85 lift, walked out and back first so the skirt settled; `publishing/ingame-2026-12-06/sock-hop-turnaround.jpg`).
+  It replaced the generated `sockhopoutfit-360-tpose-1920x10.png` on the user's word (POST /media, then DELETE /media).
 
 ## First release note
 

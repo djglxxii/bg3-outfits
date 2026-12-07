@@ -44,7 +44,11 @@ Nothing reads or writes the page, so every change goes through the user's Edge w
 - **Pictures in a post** (tested 2026-12-04):
   - The **cover goes in "Featured image"** (`upload "#featuredImage" ...`), not in the text: Ko-fi shows the
     featured image at the top of the post and on the feed card, so a cover in the text appears twice.
-  - **The turnaround goes in the text.** The editor's Insert Image takes one picture, then breaks (a Froala script
+  - **The turnaround goes in the text**: the in-game one, both body types when there are two (as on Patreon,
+    `references/patreon.md`). To swap it in a published post (2026-12-06): open `/blog/editor/<slug>?mode=edit`,
+    upload as below, replace the `<img>` in `FroalaEditor.INSTANCES[0].html.get()` with the new link(s), `html.set`,
+    trigger `contentChanged`, then "Update and view post"; reopen the editor to check the saved HTML.
+    The editor's Insert Image takes one picture, then breaks (a Froala script
     error, `e.addClass is not a function`; no limit message). Upload through the same endpoint instead: add a hidden
     `<input type=file id=kfT>`, `upload "#kfT" ...`, then in an async eval `POST /api/media/post-embedded-image/upload`
     with FormData `file`; it answers `{"link": ...}`. Put `<img src=link class='fr-fic fr-dib'>` in the HTML passed

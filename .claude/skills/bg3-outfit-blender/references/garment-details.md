@@ -83,6 +83,27 @@ Dolphin Shorts (`docs/third-party-mod-study.md`, "Soft cloth folds"), and read f
 - **An edge cord lies wholly beyond its edge.** A tube swept along each free-edge loop and mitred at corners; touching
   the edge exactly counted as 45 crossings, 0.4 mm beyond it none. Two cords in a slit need the slit at least two
   cords and a gap wide just under its apex (`tools/create_dragon_officer_dress_details.py`).
+  Move it off the edge within the cloth's own surface, by its radius: centred on the Kunoichi skirt's edge, piping
+  crossed it 3,413 times; moved so, none. One tube per edge, stopped short of each corner: at a point, stop at
+  r / tan(angle / 2); at a slit's top both tubes move into the notch, so stop at (2r + 1.5 mm) / sin(angle / 2). On a
+  seat that slopes out under the cord, take the largest radius over the cord's own height [measured;
+  `tools/create_kunoichi_skirt.py`].
+- **A skirt with slits is one cloth with one hem.** An apron, side panels and a back panel are one tube run down from
+  the belt, with one closed hem curve that rises to each slit's top. Each column ends exactly on its top edge and its
+  hem, so both edges are clean lines and nothing is clipped (`tools/create_kunoichi_skirt.py`).
+- **An end hidden under another band is cut square,** at the middle line's crossing, its corners inside the band on
+  top. A slanted end cut along the band folded its cap back through its first rows (Kunoichi top: 28 crossings, then
+  0; `tools/create_kunoichi_top.py`).
+- **A band folded over an edge (a U section)** takes stations at the edge loop's own corners plus every 4 mm, slivers
+  under 1.2 mm dropped; at even spacing alone it cut its corners through the knit (1,389 crossing pairs, then 4). Lay
+  it on smooth normals interpolated over the surface, not the face normals, and lift the cloth under it 0.6 mm faded
+  over 25-35 mm: the game body has a couple of dozen facets round a thigh [measured, Kunoichi leggings;
+  `tools/create_kunoichi_footwear.py`]. A two-faced knit and its rolled edge are in `footwear.md` §3.
+- **A pleated or zig-zag sheet with thickness:** offset the middle line by half the thickness square to each panel,
+  mitred at each fold (the offset divided by the cosine of half the fold angle). Shifting the second face sideways
+  crossed the sheet with itself at every fold (Kunoichi fan leaf, 23 folds, 0.7 mm: 4,125 pairs, then 0; the mitre
+  reached 1.1-2.1 mm). Close an open strip (`ml.strip_part(caps=False)`) with ladders of quads across each end,
+  wound outward; wound inward they gave 96 flipped edges (`tools/create_kunoichi_accessories.py`, `fan()`).
 
 ## 3. Gathers, ties and pulls
 
@@ -98,6 +119,37 @@ Dolphin Shorts (`docs/third-party-mod-study.md`, "Soft cloth folds"), and read f
 - [ ] **Bows, ties and scarf ends:** loops stand or puff, tails at the reference's length, rigid knots (`skinning.md`).
   Ends hang from the knot to where they first land, and have bulk where they fold and knot: a single sheet reads as paper
   (`modelling.md`, "Scarves, sashes and ribbons with bulk").
+- [ ] **A knot is a wrap, not a ball.** Build a knot or a bow's centre as it is tied: a core (the band's two ends
+  gathered) with a loop of the band itself (its own section and width) wrapped round it, narrower where it turns over
+  the top and bottom; the band narrowing and standing out a little as it gathers in; the tails leaving it gathered and
+  opening below. A flattened ball read as a bead every time, and ridges carved into it as a ribbed bead (Kunoichi
+  headband 1.0.0.30, passed in game; gather 55% over 24°, tails 45% opening over 35 mm [mine];
+  `tools/create_kunoichi_accessories.py`, `GATHER_*`, `KNOT_WRAP_W`, `TAIL_GATHER`). Keep the old knot's outer size so
+  what sits under it doesn't move.
+- [ ] **Tails leave the knot already apart** (1.35 cm either side of centre on the headband); closer, they crossed below
+  it. **A ribbon's slanted point is a taper of its width** from the inner edge over its last few cm (3.5), not a cut
+  end: a slanted end cap folded over itself.
+
+**Cords** (Kunoichi top, accessories and skirt, 1.0.0.9-1.0.0.30; `tools/create_kunoichi_top_cords.py`,
+`tools/kunoichi_lib.py`):
+- [ ] **Every cord end goes somewhere: an eyelet, a knot, a bead.** A lace turns about the hole's rim and goes in
+  square, its end under the panel; the painted hole is wider than the cord (2.4 mm for a 2.2 mm cord). A bow's loop is
+  cord folded back with both ends inside the knot, and tails start inside it. A tassel's head is threaded on the tail's
+  end and its skirt grows out of the head. The knot sits on top of the runs it ties, its loops lifted over them
+  (`into_eyelet`, `into_knot`, `over_runs`; `bow(ends_in_knot=True)`). The 1.0.0.9 audit found every end cut off; open
+  edges went from 136 to 48, all hidden in tassel heads.
+- [ ] **A cord that runs on past an eyelet is one tube.** Two pieces meeting at the eyelet crossed each other there.
+  Where one cord crosses another it rides over it with a smooth lift of 2r + 0.6 mm (`tools/create_kunoichi_top.py`).
+- [ ] **Lay a cord on normals smoothed along its length,** then push out only where it comes nearer than its clearance.
+  Offset along each body facet's own normal, it stepped from facet to facet and read as lumpy; a bow's loops kinked
+  the same way (`relax()` in `tools/create_kunoichi_top_cords.py`, 10 rounds).
+- [ ] **A tube's faces point away from its own centre line,** not the body's axis. Oriented from the body, half the
+  hip cord was wound inward (720 edges between faces facing opposite ways) and showed only as "no back layer" in the
+  construction check. Count `not e.is_contiguous` edges on every piece (`kunoichi_lib.ring_cord`).
+- [ ] **A cord over a hollow is taut.** Cords on the taut shell bridge the spine as a tied cord does. A cord that holds
+  something (a hip cord carrying a fan) is the convex hull of everything under it, the thing it carries included
+  (`ml.hull_radii`). Tassels below the waist aim at a point a few cm lower pushed clear of the body: a plumb tassel ran
+  15 mm into the hip (`clear_body`, `bow(tassel_down=)`).
 
 ## 4. Hardware and closures
 
@@ -113,6 +165,13 @@ Dolphin Shorts (`docs/third-party-mod-study.md`, "Soft cloth folds"), and read f
   texture,** teeth and tape with relief. Three builds of a separate zip object showed gaps in game; the user: "can we
   simply 'paint it on'?" (Hello Owlie 1.0.0.11). It is the user's exception to real depth, for a thing ON an edge.
   Measure the band in the view it is seen from, on the edge's own faces (`texturing.md`, Pitfalls).
+- [ ] **Small hardware is painted: laces, eyelets, rivets, hinges** (the user: laces 2026-12-03, hinges 2026-12-06:
+  "these details are so tiny they aren't worth the triangles. I would paint them on instead"). A modelled hinge took
+  four fresh-eyes rounds and 112 triangles each; what it had to show is now what the painting shows (`accessories.md`
+  §10; `tools/texture_mulhorandi.py`, `hinges()`, Mulhorandi 1.0.0.27).
+- [ ] **A buckle with a strap threaded through it is not rigid:** each buckle point takes the nearest strap point's
+  weights (`skinning.md`). One averaged set let the strap bend through bars 0.2 mm off it in every idle (Kunoichi
+  sandals: 112 and 215 pairs, then 48 and 70, the lapped strap's own layers).
 - [ ] **Hardware and trim sizes checked against the source before the first build.** A zip tape carried over at
   11.5 mm read as "huge"; the source's was about a quarter of that (2.9 mm).
 - [ ] **A path on a garment that could run two ways is shown on a picture first.** "To the end of the collar" was the
@@ -128,7 +187,21 @@ Dolphin Shorts (`docs/third-party-mod-study.md`, "Soft cloth folds"), and read f
 - [ ] **AO where layers meet:** under the belt, frills and trims, between the legs and in creases.
   Bake it with mirrored halves as occluders only (`texturing.md`).
 
-## 6. Checking it
+## 6. Worked examples
+
+The Kunoichi outfit (2026-12-03 to 12-06, every item passed in game) built most of the details above from scratch:
+- **Slit skirt with piping** (`tools/create_kunoichi_skirt.py`): one tube, one hem, piping beside the edge (§2).
+- **Halter wrap top** (`tools/create_kunoichi_top.py`, `VH`, `shell_left`, `angle_ladder`). Taut only where the cloth
+  is: hull each column between the cloth's own edges (hem band to neckline), not from the hem to the neck; that put the
+  upper chest 17-34 mm off and lifted the band off the ribs. Near the neck, blend from the hull to the snug body/neck
+  surface, or the neck loop stands out like a collar (z 1.47-1.53). Where an edge runs almost parallel to the columns
+  (an armhole near the shoulder), use level rows that end exactly on it. Read side edges in the side views.
+- **Side lacing and cords** (`tools/create_kunoichi_top_cords.py`): §3, "Cords".
+- **Fan on a hip cord, headband tails** (`tools/create_kunoichi_accessories.py`): `accessories.md` §4; knot and tails
+  in §3. The headband reuses the Aerobics sweatband fit (`accessories.md`, intro).
+- **Stirrup leggings and a thong sandal** (`tools/create_kunoichi_footwear.py`): `footwear.md` §3.
+
+## 7. Checking it
 
 - [ ] A neutral-grey render beside the model mod, from the same cameras. Compare the fold pattern, not the
   colour.

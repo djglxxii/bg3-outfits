@@ -62,6 +62,10 @@ Wider than 3:1 (the API's limit), widen each side in its own call: `references/p
   page by the same author and name, usually updated within two months of each other; the mod.io copy had more
   downloads in 105 of them (median 2.5x). Only 13% of those cross-posts need something off-site, against 21% of the
   top 2,000: authors cross-post for reach, while Script Extender mods stay Nexus-only.
+- The search body's shape (found from the 422s, which name an unknown field): `{"query": "dye", "filters":
+  {"games": ["baldursgate3"]}, "pagination": {"type": "cursor", "page_size": 50, "cursor": <meta.next_cursor>}}`.
+  Leave `cursor` out on the first page (null is refused). Results come by endorsements, with `meta.total_count`; a
+  dye search gave 154 BG3 results over four pages [measured, 2026-12-05].
 - One page per mod. Nexus discourages a new page per update and splitting one mod across pages (its 2024
   Donation Points post), so the pack is one page with one main file, updated in place.
 

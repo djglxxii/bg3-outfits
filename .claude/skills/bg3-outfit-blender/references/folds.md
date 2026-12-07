@@ -86,6 +86,19 @@ stretch's direction, weighted by compression. Fold ridges run across the compres
   carry over:
   - Shorts: median 0.008, p90 0.147, p99 0.197. Folds seed at 0.10.
   - Vest: p95 0.013, p99 0.019, about 10 times weaker. Folds seed at 0.008.
+- **Bring in the poses the piece bends in.** `fl.POSE_WEIGHTS` has no foot bends, so the front of the ankle read
+  0.017 at most. With `skinlib.foot_poses` weighted in by name (`fl.body_field(..., weights=)`: ankle-up-20 2.0,
+  toe-off 1.0, ankle-down-30 0.5 [mine]) it read 0.039-0.046 (Kunoichi leggings, `tools/texture_kunoichi.py`,
+  "knit creases").
+- **A window per crease group,** each with thresholds from its own distribution, and only the faces that face the
+  bend. Behind the knee the field is strong (p90 0.138) with ridges across the leg; the knee's front and sides
+  (0.03-0.08) have ridges running up the leg, which would draw lines over the kneecap: trace only the faces facing
+  back.
+- **Bunching the body doesn't bend is slack, not compression.** A stocking's wrinkles just above the ankle (in the
+  Kunoichi source) read 0 in the field; the field won't draw them.
+- **Painted creases don't move with the limb, so start them shallow.** In game the user picked the shallower of two
+  (0.9 mm behind the knee, 0.6 mm at the ankle, p95 about 0.13 mm; the other was 1.8 times deeper; `docs/validation.md`,
+  Kunoichi 1.0.0.19-1.0.0.21, `projects/kunoichi/review/leg-creases-ab.png`).
 - **Don't invent folds where the field has none.** Waistband buckling and boot-collar bunching were left
   out of Dorothy for that reason, and the user was told why. If the user wants them as a style choice,
   that is their call. A high-cut leotard sits where the body barely bends: everything from the waist up is
@@ -253,6 +266,18 @@ Dorothy v4's shorts carry three layers, all in the NM, measured against the Dolp
    - `side_mm` to fade it out toward the back.
 
    Noise stretched along the fan instead of cosine ridges came out as broad blobs, not folds.
+
+   **A fan steps in two places** (Kunoichi satin, 1,157 then 2,530 stepped texels): where its angle wraps (the
+   ridge and its fade noise both jump), and near the anchor, where straight folds crowd (slope about
+   π × depth / spacing × r0 / r, past 45° inside about 0.8 r0). Fix: a whole number of folds round the anchor, the
+   start fade at 0.5-1.0 r0, and the points turned so the wrap points off the cloth (`turn_to` and `FANS` in
+   `tools/texture_kunoichi.py`). 0 steps after. Satin folds fan from what pulls: a belt knot, the hips, the back
+   centre, a wrap's corner, a halter neck; depth 0.078 of their spacing, as the Sock Hop scarf's 0.7 mm over 9 mm
+   (`projects/kunoichi/review/stage6-satin-folds.png`). Painted wrinkles over the fans: `painted-textures.md` §6.
+
+   **From curves to texels** (curve samples, the two nearest curves' distances, compression and taper) is in
+   `fl.piece_curves` and `fl.texel_folds`. `tools/texture_dorothy_outfit.py` keeps its own copy; moving it is separate
+   work, since its output must stay identical.
 4. **Wrinkles everywhere** (`tl.drape_wrinkles`, `SHORTS_WRINKLES`): ±0.7 mm (95% under), 90 mm round the
    body by 28 mm up, warped so they wander into diagonals. Half that on the waistband and placket. Close
    cloth on a torso takes far less (below).

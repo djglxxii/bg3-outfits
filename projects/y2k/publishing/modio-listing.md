@@ -107,6 +107,10 @@ Hirelings 2 found this):
   every side, but with the game's button prompts and menu swirls in them. New ones without the
   prompts, at camp, and one of the open handbag would serve better. Strip each one's metadata before
   uploading it.
+- **Live gallery, 2026-12-06** (read back from the API): 1. `y2kstreetoutfit-items-1920x1080.png`,
+  2. `y2k-ingame-turnaround.jpg`, the real in-game turnaround (Shadowheart at camp, front, side, back, side, gamma
+  0.85 lift; `publishing/ingame-2026-12-06/y2k-turnaround.jpg`). It replaced the generated
+  `y2k-street-360-tpose-1920x1080.png` on the user's word (POST /media, then DELETE /media).
 
 ## First release note
 

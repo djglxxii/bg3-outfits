@@ -159,6 +159,12 @@ More Hirelings 2 found this):
   the road scene with the witch. In-game screenshots would add what the painted
   images can't prove: Derethee at camp from the front and back, the bag open in the
   inventory, and the bow tails moving.
+- **Live gallery, 2026-12-06** (read back from the API): 1. `derethee-items-explained-1920x1.png`,
+  2. `derethee-ingame-turnaround.jpg`, the real in-game turnaround (Shadowheart at camp, front, side, back, side;
+  `publishing/ingame-test-2026-12-06/gallery/derethee-turnaround.jpg`). It replaced the generated
+  `derethee-360-tpose-1920x1080.png` on the user's word (POST /media, then DELETE /media).
+  Same day, on the user's word, swapped for `derethee-ingame-lighter.jpg`: the same turnaround with a gamma 0.85
+  midtone lift (`tools/ingame_photo/crop.py`), because the camp shots read dark.
 - Neither image carries text metadata since 2026-11-20 (review question 7). Check any
   new gallery image the same way before uploading it.
 

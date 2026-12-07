@@ -97,6 +97,12 @@ live has one more step: once `publish_status.py` shows the mod live and public, 
   bands around a 16:9 picture with a gradient from its colours (brown behind the gold-framed covers). One 16:9
   picture fills the frame exactly (728 x 410). Put the turnaround inside the text after the first paragraph: put the
   caret at the end of that paragraph, "Click to add below" -> Image, `upload "input[type=file] >> nth=-1" <path>`.
+  **The turnaround is the in-game one** (`projects/<outfit>/publishing/ingame-<date>/<prefix>-turnaround.jpg`, made
+  with `tools/ingame_photo`), never a generated T-pose (2026-12-06, after Nexus players called the generated ones
+  fake). An outfit that fits Body Type 3 gets both, Body Type 1 first: insert the Body Type 3 picture, then put the
+  caret back at the end of the first paragraph and insert Body Type 1, which lands above it. To swap a picture in a
+  published post: click its `figure div[role=button]`, press Delete, insert the new one as above, Next -> Update.
+  An upload can take over 10 s; read the image count before the next step.
   To take a picture out of an existing post's gallery, click its visible "button to dismiss media" (the hidden
   duplicate makes the role selector ambiguous; click the visible one with `eval`). Then Next -> Update.
 - **Settings:** Free access (everyone), comments from anyone with access. Add it to a "Releases" collection if the

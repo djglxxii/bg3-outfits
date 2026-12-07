@@ -25,6 +25,10 @@ A render is a Blender reconstruction. It shows the outfit's art on a real charac
 capture, and it is never evidence of fit, skinning, cloth or body coverage in game. Say so in every
 record, and don't present it as a screenshot.
 
+**Gallery pictures and turnarounds are in-game shots now** (the `bg3-ingame-photos` skill, 2026-12-06). The user
+found the Blender faces looked wrong, and players read generated pictures as fake: don't offer a render with a face
+for a mod page unless the user asks for one.
+
 ## Working with the user
 
 - Agree first on: the character, the outfit items and their dyes, the pose (camp idle, or a neutral

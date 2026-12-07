@@ -8,6 +8,12 @@ own post when it goes live). Facts come from each mod's **live** mod.io page, no
 ahead of the release (Derethee's source lists bodies that 1.0.0.31 doesn't have). Written with the human-prose skill.
 Rule and method: the `bg3-mod-publish` skill's `references/patreon.md`.
 
+**2026-12-06, on the user's word ("Yes, swap them"):** the turnaround in the text of all seven outfit posts, on
+Patreon and on Ko-fi, was replaced by the in-game turnaround (`projects/<outfit>/publishing/ingame-2026-12-06/`;
+Derethee's in `dorothy/publishing/ingame-test-2026-12-06/gallery/`); Mosh Pit and Dragon Officer show Body Type 1
+then Body Type 3. Covers and text unchanged. The "Pictures:" lines below name the old generated T-poses; new posts
+use the in-game turnaround.
+
 ## Template (outfit release)
 
 - **Title:** the mod's name, e.g. "Derethee Outfit".

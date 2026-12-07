@@ -1,0 +1,226 @@
+"""The Hello Owlie garment review's renders (docs/garment-review.md §4), after the fact (2026-12-06): for one item,
+clay views on the body (front, back, both sides, three-quarter), views with a colour per piece, close-ups of every
+overlap, closure and strap end, and the garment alone off the body; each picture labelled with the build. Never saves
+the workbench. After tools/render_harlequin_garment_review.py.
+
+  tools\bin\blender.cmd --background reference/game/workbench/hello-owlie.blend --python-exit-code 1
+      --python tools/render_hello_owlie_garment_review.py -- item=top|jacket|boots out=<folder> [res=900]
+
+Then the labels (the system Python, with PIL):  python tools/render_hello_owlie_garment_review.py label <folder> <build>
+
+Renders are flipped to the game's handedness: her left is on the picture's right in a front view. Blender axes in the
+workbench: +x her left, +y front, z up, metres.
+"""
+import sys
+from pathlib import Path
+
+TOP = ["HO_CropTop", "HO_Mascot", "HO_Cutoffs", "HO_PocketEdges", "HO_CoinPocket", "HO_Fly", "HO_Yoke", "HO_BackPockets",
+       "HO_Loops", "HO_PocketBags", "HO_Fringe", "HO_Belt", "HO_Buckle", "HO_Eyelets", "HO_Garters", "HO_GarterMetal",
+       "HO_Hearts"]
+ITEMS = {
+    "top": TOP,
+    "jacket": ["HO_Jacket", "HO_JacketMascot"],
+    "boots": ["HO_BootUpper", "HO_BootSole", "HO_BootCord", "HO_BootMascot", "HO_BootFur", "HO_PomPoms"],
+}
+WITH = {"top": ITEMS["boots"], "jacket": TOP + ITEMS["boots"], "boots": TOP}
+PALETTE = [(.35, .3, .7), (.95, .75, .15), (.85, .25, .2), (.2, .75, .8), (.3, .75, .35), (.95, .5, .75),
+           (.6, .45, .25), (.9, .9, .9), (.15, .4, .2), (.7, .2, .6), (.5, .7, .95), (.95, .55, .2)]
+# close-ups: name, target (x, y, z), view direction (from the target toward the camera), width in metres
+CLOSE = {
+    "top": [
+        ("croptop-neck-front", (0, .07, 1.46), (0, 1, .15), .30),
+        ("croptop-cleavage-and-mascot", (0, .1, 1.38), (0, 1, 0), .20),
+        ("croptop-mascot-side-on", (0, .1, 1.38), (1, .25, 0), .20),
+        ("croptop-armhole-her-left", (.13, 0, 1.44), (1, .1, .1), .24),
+        ("croptop-shoulder-from-above", (0, 0, 1.54), (0, .3, 1), .42),
+        ("croptop-back", (0, -.08, 1.42), (0, -1, .1), .36),
+        ("croptop-hem-front-from-below", (0, .08, 1.28), (0, .8, -.5), .34),
+        ("croptop-hem-side-her-left", (.13, 0, 1.29), (1, .1, -.1), .24),
+        ("belt-buckle-front", (0, .12, 1.13), (0, 1, .1), .22),
+        ("belt-buckle-side-on", (0, .12, 1.13), (1, .3, .1), .22),
+        ("belt-tail-and-loops-her-left", (.10, .09, 1.13), (.7, 1, .1), .22),
+        ("belt-back", (0, -.09, 1.14), (0, -1, .1), .32),
+        ("belt-from-above", (0, 0, 1.17), (0, .3, 1), .40),
+        ("shorts-waist-from-above-front", (0, .08, 1.17), (0, .5, 1), .30),
+        ("garter-hanger-her-left-front", (.09, .115, 1.05), (.1, 1, .05), .14),
+        ("garter-hanger-her-left-side-on", (.09, .115, 1.05), (1, .1, .05), .14),
+        ("garter-strap-mid-her-left-side-on", (.09, .095, .90), (1, .1, .05), .20),
+        ("garter-oring-her-left-front", (.09, .085, .765), (.1, 1, .05), .14),
+        ("garter-oring-her-left-side-on", (.09, .085, .765), (1, .1, .05), .14),
+        ("garter-oring-her-left-from-above", (.09, .085, .765), (.3, .6, 1), .14),
+        ("thigh-band-back-her-left", (.10, -.09, .77), (0, -1, .05), .16),
+        ("thigh-band-from-below-her-left", (.10, 0, .75), (.2, .3, -1), .22),
+        ("shorts-front-pockets-fly", (0, .11, 1.05), (0, 1, 0), .30),
+        ("shorts-heart-cutout-her-left", (.142, .085, .968), (.3, 1, 0), .12),
+        ("shorts-leg-hem-her-left", (.10, 0, .92), (1, .3, -.1), .26),
+        ("shorts-leg-openings-from-below", (0, 0, .90), (0, .3, -1), .38),
+        ("shorts-back-seat", (0, -.10, 1.0), (0, -1, 0), .36),
+        ("shorts-crotch-from-below-front", (0, .02, .93), (0, .6, -1), .22),
+    ],
+    "jacket": [
+        ("collar-front", (0, .08, 1.53), (0, 1, .2), .32),
+        ("collar-her-left", (.08, 0, 1.55), (1, .3, .2), .30),
+        ("collar-from-above", (0, 0, 1.60), (0, .3, 1), .42),
+        ("collar-back", (0, -.08, 1.56), (0, -1, .2), .30),
+        ("front-edge-her-left", (.06, .10, 1.36), (.3, 1, 0), .32),
+        ("front-edge-her-left-side-on", (.06, .10, 1.36), (1, .2, 0), .32),
+        ("hem-band-front", (0, .10, 1.20), (0, 1, -.2), .40),
+        ("hem-from-below", (0, 0, 1.17), (0, .3, -1), .50),
+        ("hem-back", (0, -.10, 1.20), (0, -1, -.1), .40),
+        ("armpit-her-left-front", (.17, .02, 1.42), (.5, 1, -.3), .22),
+        ("armpit-her-left-from-below", (.17, 0, 1.40), (.3, .3, -1), .22),
+        ("shoulder-her-left", (.20, 0, 1.50), (.3, .3, 1), .30),
+        ("cuff-her-left", (.50, 0, 1.23), (.4, 1, 0), .18),
+        ("cuff-her-left-end-on", (.52, 0, 1.23), (1, 0, -.1), .16),
+        ("back-mascot", (0, -.12, 1.35), (0, -1, 0), .36),
+        ("back-mascot-side-on", (0, -.12, 1.35), (1, -.4, 0), .30),
+        ("inside-front-her-left", (.06, .06, 1.38), (-.6, 1, .2), .32),
+    ],
+    "boots": [
+        ("fur-cuff-her-left", (.10, -.04, .36), (1, 0, .1), .30),
+        ("fur-cuff-from-above", (.10, -.04, .40), (.3, .3, 1), .30),
+        ("fur-cuff-front", (.10, .05, .36), (0, 1, .1), .30),
+        ("cord-knot-her-left", (.172, -.025, .29), (1, 0, 0), .12),
+        ("cord-knot-her-left-from-front", (.172, -.025, .29), (.4, 1, .1), .12),
+        ("cord-under-cuff-back", (.10, -.10, .29), (0, -1, .1), .24),
+        ("pom-poms-her-left", (.19, -.02, .21), (1, .2, 0), .14),
+        ("pom-poms-from-behind", (.19, -.02, .21), (.3, -1, 0), .14),
+        ("toe-mascot-front", (.10, .07, .15), (0, 1, .2), .16),
+        ("toe-mascot-side-on", (.10, .07, .15), (1, .3, 0), .16),
+        ("toe-front", (.10, .15, .05), (0, 1, .2), .26),
+        ("sole-side-her-left", (.10, 0, .02), (1, 0, .05), .36),
+        ("sole-from-below", (.10, 0, 0), (0, .3, -1), .36),
+        ("heel-back", (.10, -.10, .10), (0, -1, .1), .30),
+        ("inner-side-her-left", (.10, -.02, .18), (-1, .1, .05), .36),
+    ],
+}
+
+
+def label(folder, build):
+    from PIL import Image, ImageDraw
+    folder = Path(folder)
+    shots = sorted(folder.glob("*.png"))
+    for p in shots:
+        im = Image.open(p).convert("RGB")
+        d = ImageDraw.Draw(im)
+        d.rectangle((0, 0, im.width, 28), fill=(0, 0, 0))
+        d.text((8, 8), f"Hello Owlie {build} - {folder.name} - {p.stem}", fill=(255, 255, 255))
+        im.save(p)
+    print("labelled", len(shots))
+
+
+def render(opts):
+    import bmesh
+    import bpy
+    import numpy as np
+    from mathutils import Vector
+
+    item, out = opts["item"], Path(opts["out"])
+    if not out.is_absolute():
+        out = Path(__file__).resolve().parents[1] / out
+    out.mkdir(parents=True, exist_ok=True)
+    scene = bpy.context.scene
+    for o in bpy.data.objects:
+        if o.type == "ARMATURE":
+            o.data.pose_position = "REST"
+    body = bpy.data.objects["HUM_F_NKD_Body_A_Mesh"]
+    pieces = [bpy.data.objects[n] for n in ITEMS[item]]
+    worn = [bpy.data.objects[n] for n in WITH[item]]
+
+    def mat(name, rgb):
+        m = bpy.data.materials.new(name)
+        m.diffuse_color = (*rgb, 1)
+        return m
+    CLAY, SKIN, GREY = mat("RV_Clay", (.82, .80, .76)), mat("RV_Skin", (.72, .58, .50)), mat("RV_Grey", (.45, .45, .47))
+    COLS = [mat(f"RV_C{i}", c) for i, c in enumerate(PALETTE)]
+
+    def paint(o, m):
+        o.data.materials.clear()
+        o.data.materials.append(m)
+        o.data.polygons.foreach_set("material_index", [0] * len(o.data.polygons))
+        o.data.update()
+
+    def colours(piece_colours):
+        for i, o in enumerate(pieces):
+            paint(o, COLS[i % len(COLS)] if piece_colours else CLAY)
+        for o in worn:
+            paint(o, GREY)
+        paint(body, SKIN)
+
+    scene.render.engine = "BLENDER_WORKBENCH"
+    sh = scene.display.shading
+    sh.light, sh.color_type = "STUDIO", "MATERIAL"
+    sh.show_cavity = True
+    sh.show_shadows = False
+    sh.show_backface_culling = True            # the game culls back faces: an open underside shows as a hole
+    res = int(opts.get("res", 900))
+    scene.render.resolution_x = scene.render.resolution_y = res
+    scene.view_settings.view_transform = "Standard"
+    cam = bpy.data.objects.new("RV_Cam", bpy.data.cameras.new("RV_Cam"))
+    scene.collection.objects.link(cam)
+    scene.camera = cam
+    cam.data.type = "ORTHO"
+
+    def P(o):
+        return np.array([tuple(o.matrix_world @ v.co) for v in o.data.vertices])
+    allp = np.vstack([P(o) for o in pieces])
+    lo, hi = allp.min(0), allp.max(0)
+    centre = (lo + hi) / 2
+    span = float(max(hi[2] - lo[2], hi[0] - lo[0]) * 1.15 + .05)
+
+    def shoot(name, target, d, scale, shown):
+        for o in scene.objects:
+            o.hide_render = o not in shown and o is not cam
+        d = Vector(d).normalized()
+        cam.location = Vector(target) + d * 3
+        cam.rotation_euler = (-d).to_track_quat("-Z", "Y").to_euler()
+        cam.data.ortho_scale = scale
+        cam.data.clip_start, cam.data.clip_end = .1, 10
+        cam.scale = (-1, 1, 1)                                   # the game's handedness
+        scene.render.filepath = str(out / f"{name}.png")
+        bpy.ops.render.render(write_still=True)
+
+    if True:                       # every item is worn with the boots, which mask the feet in game (material.json)
+        sys.path.insert(0, str(Path(__file__).resolve().parents[1] / ".claude/skills/bg3-outfit-blender/scripts"))
+        import meshlib as ml_
+        code = ml_.body_region_codes(body, 150)
+        hid = {i for i, c in enumerate(code) if any(abs(c - h) <= 2.5 for h in (150,))}
+        bm = bmesh.new()
+        bm.from_mesh(body.data)
+        bmesh.ops.delete(bm, geom=[f for f in bm.faces if all(v.index in hid for v in f.verts)], context="FACES")
+        bm.to_mesh(body.data)
+        bm.free()
+    if item == "jacket":            # the item masks upperarm and lowerarm in game: drop the arm inside each sleeve
+        bm = bmesh.new()
+        bm.from_mesh(body.data)
+        bmesh.ops.delete(bm, geom=[f for f in bm.faces if all(.16 < abs(v.co.x) < .50 and v.co.z > 1.15 for v in f.verts)],
+                         context="FACES")
+        bm.to_mesh(body.data)
+        bm.free()
+    on = set(pieces) | set(worn) | {body}
+    side = (1, .05, .05)
+    colours(False)
+    for name, d in (("clay-front", (0, 1, .05)), ("clay-back", (0, -1, .08)), ("clay-her-left", (1, .05, .05)),
+                    ("clay-her-right", (-1, .05, .05)), ("clay-three-quarter", (.7, 1, .25)),
+                    ("clay-three-quarter-back", (-.7, -1, .25))):
+        shoot(name, centre, d, span, on)
+    for name, d in (("alone-front", (0, 1, .05)), ("alone-back", (0, -1, .08)), ("alone-side", side),
+                    ("alone-from-above", (.2, .5, 1))):
+        shoot(name, centre, d, span, set(pieces))
+    colours(True)
+    shoot("pieces-front", centre, (.35, 1, .1), span, on)
+    shoot("pieces-back", centre, (-.35, -1, .1), span, on)
+    for name, target, d, width in CLOSE[item]:
+        colours(False)
+        shoot(f"close-{name}", target, d, width, on)
+        colours(True)
+        shoot(f"close-{name}-pieces", target, d, width, on)
+    print("RENDERED", out)
+
+
+if __name__ == "__main__":
+    if len(sys.argv) > 1 and sys.argv[1] == "label":
+        label(sys.argv[2], sys.argv[3])
+    else:
+        args = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
+        render(dict(a.split("=", 1) for a in args))

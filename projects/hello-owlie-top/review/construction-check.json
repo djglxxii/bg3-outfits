@@ -1,0 +1,397 @@
+{
+  "garment": "construction: HO_CropTop, HO_Mascot, HO_Cutoffs, HO_PocketEdges, HO_CoinPocket, HO_Fly, HO_Yoke, HO_BackPockets, HO_Loops, HO_PocketBags, HO_Fringe, HO_Belt, HO_Buckle, HO_Eyelets, HO_Garters, HO_GarterMetal, HO_Hearts",
+  "checks": [
+    {
+      "status": "warn",
+      "check": "HO_CropTop: thickness",
+      "detail": "2% of the piece has a back layer, median 0.5 mm apart; it reads as a paper-thin sheet: give it an inner face and closed edges"
+    },
+    {
+      "status": "warn",
+      "check": "HO_CropTop: edges closed",
+      "detail": "4 open edge loop(s), 2768 mm in all: each is a raw cut unless it is turned, bound or hidden under another piece. Longest: 943 mm at x +0 y -18 z 1475 mm; 678 mm at x -0 y +5 z 1270 mm; 574 mm at x +118 y -25 z 1433 mm; 573 mm at x -118 y -24 z 1433 mm"
+    },
+    {
+      "status": "warn",
+      "check": "HO_CropTop: on the tape-measure line",
+      "detail": "deepest 23.5 mm inside the body's hull at x +104 y -35 z 1539 mm, p95 8.2 mm, 11% of it past 5 mm; hanging cloth bridges a hollow, it does not follow the skin into it, unless a seam, a dart or a tie holds it there"
+    },
+    {
+      "status": "warn",
+      "check": "HO_Mascot: thickness",
+      "detail": "0% of the piece has a back layer; it reads as a paper-thin sheet: give it an inner face and closed edges"
+    },
+    {
+      "status": "ok",
+      "check": "HO_Mascot: edges closed",
+      "detail": "no raw edges; 339 mm of edge lies on HO_CropTop (a seam: say which is on top)"
+    },
+    {
+      "status": "warn",
+      "check": "HO_Cutoffs: thickness",
+      "detail": "6% of the piece has a back layer, median 1.3 mm apart; it reads as a paper-thin sheet: give it an inner face and closed edges"
+    },
+    {
+      "status": "warn",
+      "check": "HO_Cutoffs: edges closed",
+      "detail": "5 open edge loop(s), 2049 mm in all: each is a raw cut unless it is turned, bound or hidden under another piece. Longest: 724 mm at x +0 y +25 z 1167 mm; 607 mm at x +93 y -5 z 932 mm; 607 mm at x -93 y -5 z 932 mm; 56 mm at x +144 y +90 z 968 mm"
+    },
+    {
+      "status": "warn",
+      "check": "HO_Cutoffs: on the tape-measure line",
+      "detail": "deepest 102.2 mm inside the body's hull at x -2 y -16 z 941 mm, p95 63.9 mm, 19% of it past 5 mm; hanging cloth bridges a hollow, it does not follow the skin into it, unless a seam, a dart or a tie holds it there"
+    },
+    {
+      "status": "warn",
+      "check": "HO_PocketEdges: thickness",
+      "detail": "8% of the piece has a back layer, median 3.0 mm apart; it reads as a paper-thin sheet: give it an inner face and closed edges"
+    },
+    {
+      "status": "ok",
+      "check": "HO_PocketEdges: edges closed",
+      "detail": "no raw edges; 642 mm of edge lies on HO_Cutoffs (a seam: say which is on top)"
+    },
+    {
+      "status": "warn",
+      "check": "HO_CoinPocket: thickness",
+      "detail": "0% of the piece has a back layer, median 4.4 mm apart; it reads as a paper-thin sheet: give it an inner face and closed edges"
+    },
+    {
+      "status": "ok",
+      "check": "HO_CoinPocket: edges closed",
+      "detail": "no raw edges; 209 mm of edge lies on HO_Cutoffs (a seam: say which is on top)"
+    },
+    {
+      "status": "ok",
+      "check": "HO_Fly: thickness",
+      "detail": "26% of the piece has a back layer, median 3.0 mm apart"
+    },
+    {
+      "status": "ok",
+      "check": "HO_Fly: edges closed",
+      "detail": "no raw edges; 238 mm of edge lies on HO_Cutoffs (a seam: say which is on top)"
+    },
+    {
+      "status": "warn",
+      "check": "HO_Yoke: thickness",
+      "detail": "0% of the piece has a back layer; it reads as a paper-thin sheet: give it an inner face and closed edges"
+    },
+    {
+      "status": "ok",
+      "check": "HO_Yoke: edges closed",
+      "detail": "no raw edges; 905 mm of edge lies on HO_Cutoffs (a seam: say which is on top)"
+    },
+    {
+      "status": "warn",
+      "check": "HO_BackPockets: thickness",
+      "detail": "0% of the piece has a back layer, median 4.9 mm apart; it reads as a paper-thin sheet: give it an inner face and closed edges"
+    },
+    {
+      "status": "ok",
+      "check": "HO_BackPockets: edges closed",
+      "detail": "no raw edges; 833 mm of edge lies on HO_Cutoffs (a seam: say which is on top)"
+    },
+    {
+      "status": "warn",
+      "check": "HO_Loops: thickness",
+      "detail": "3% of the piece has a back layer, median 1.7 mm apart; it reads as a paper-thin sheet: give it an inner face and closed edges"
+    },
+    {
+      "status": "warn",
+      "check": "HO_Loops: edges closed",
+      "detail": "7 open edge loop(s), 1156 mm in all: each is a raw cut unless it is turned, bound or hidden under another piece. Longest: 171 mm at x +0 y -82 z 1146 mm; 165 mm at x +127 y -44 z 1143 mm; 165 mm at x -127 y -44 z 1143 mm; 164 mm at x +147 y -11 z 1140 mm"
+    },
+    {
+      "status": "warn",
+      "check": "HO_PocketBags: thickness",
+      "detail": "0% of the piece has a back layer; it reads as a paper-thin sheet: give it an inner face and closed edges"
+    },
+    {
+      "status": "warn",
+      "check": "HO_PocketBags: edges closed",
+      "detail": "2 open edge loop(s), 296 mm in all: each is a raw cut unless it is turned, bound or hidden under another piece. Longest: 148 mm at x -143 y +85 z 967 mm; 148 mm at x +142 y +85 z 968 mm"
+    },
+    {
+      "status": "warn",
+      "check": "HO_Fringe: thickness",
+      "detail": "0% of the piece has a back layer; it reads as a paper-thin sheet: give it an inner face and closed edges"
+    },
+    {
+      "status": "warn",
+      "check": "HO_Fringe: edges closed",
+      "detail": "2 open edge loop(s), 1194 mm in all: each is a raw cut unless it is turned, bound or hidden under another piece. Longest: 597 mm at x +96 y -3 z 909 mm; 597 mm at x -96 y -3 z 909 mm; 1224 mm of edge lies on HO_Cutoffs (a seam: say which is on top)"
+    },
+    {
+      "status": "warn",
+      "check": "HO_Fringe: cord ends",
+      "detail": "2 end(s) reach nothing within 4 mm: each needs a knot, an eyelet, a bow, a tassel or an aglet as its own part, or to run into the piece it ties (a finished end modelled in one piece with the cord also lands here; name it in the review). At x +153 y -88 z 918 mm; x -39 y +59 z 900 mm"
+    },
+    {
+      "status": "warn",
+      "check": "HO_Belt: thickness",
+      "detail": "2% of the piece has a back layer, median 2.7 mm apart; it reads as a paper-thin sheet: give it an inner face and closed edges"
+    },
+    {
+      "status": "warn",
+      "check": "HO_Belt: edges closed",
+      "detail": "1 open edge loop(s), 1885 mm in all: each is a raw cut unless it is turned, bound or hidden under another piece. Longest: 1885 mm at x +5 y +34 z 1130 mm"
+    },
+    {
+      "status": "ok",
+      "check": "HO_Belt: on the tape-measure line",
+      "detail": "deepest -7.8 mm inside the body's hull at x +20 y +126 z 1142 mm, p95 -10.3 mm, 0% of it past 5 mm"
+    },
+    {
+      "status": "ok",
+      "check": "HO_Buckle: thickness",
+      "detail": "99% of the piece has a back layer, median 4.4 mm apart"
+    },
+    {
+      "status": "ok",
+      "check": "HO_Buckle: edges closed",
+      "detail": "no raw edges"
+    },
+    {
+      "status": "warn",
+      "check": "HO_Eyelets: thickness",
+      "detail": "0% of the piece has a back layer; it reads as a paper-thin sheet: give it an inner face and closed edges"
+    },
+    {
+      "status": "ok",
+      "check": "HO_Eyelets: edges closed",
+      "detail": "no raw edges; 1011 mm of edge lies on HO_Belt (a seam: say which is on top)"
+    },
+    {
+      "status": "warn",
+      "check": "HO_Garters: thickness",
+      "detail": "0% of the piece has a back layer; it reads as a paper-thin sheet: give it an inner face and closed edges"
+    },
+    {
+      "status": "warn",
+      "check": "HO_Garters: edges closed",
+      "detail": "4 open edge loop(s), 3101 mm in all: each is a raw cut unless it is turned, bound or hidden under another piece. Longest: 984 mm at x -99 y -7 z 769 mm; 984 mm at x +99 y -7 z 769 mm; 566 mm at x -90 y +95 z 906 mm; 566 mm at x +91 y +95 z 906 mm"
+    },
+    {
+      "status": "warn",
+      "check": "HO_Garters: cord ends",
+      "detail": "4 end(s) reach nothing within 4 mm: each needs a knot, an eyelet, a bow, a tassel or an aglet as its own part, or to run into the piece it ties (a finished end modelled in one piece with the cord also lands here; name it in the review). At x +82 y +75 z 773 mm; x +104 y +72 z 748 mm; x +87 y +85 z 776 mm; x -83 y +71 z 757 mm"
+    },
+    {
+      "status": "ok",
+      "check": "HO_GarterMetal: thickness",
+      "detail": "19% of the piece has a back layer, median 2.7 mm apart"
+    },
+    {
+      "status": "warn",
+      "check": "HO_GarterMetal: edges closed",
+      "detail": "12 open edge loop(s), 1097 mm in all: each is a raw cut unless it is turned, bound or hidden under another piece. Longest: 139 mm at x +105 y -87 z 773 mm; 139 mm at x -105 y -87 z 773 mm; 117 mm at x +105 y -88 z 773 mm; 117 mm at x -105 y -88 z 773 mm; 92 mm of edge lies on HO_Garters (a seam: say which is on top)"
+    },
+    {
+      "status": "warn",
+      "check": "HO_Hearts: thickness",
+      "detail": "5% of the piece has a back layer, median 0.7 mm apart; it reads as a paper-thin sheet: give it an inner face and closed edges"
+    },
+    {
+      "status": "ok",
+      "check": "HO_Hearts: edges closed",
+      "detail": "no raw edges"
+    }
+  ],
+  "metrics": {},
+  "poses": {},
+  "pieces": {
+    "HO_CropTop": {
+      "vertices": 8717,
+      "triangles": 16702,
+      "back_layer_percent": 2.3,
+      "thickness_mm_median": 0.54,
+      "open_edge_loops": 4,
+      "open_edge_mm": 2768.4,
+      "edges_meeting_mm": {},
+      "hull_depth_mm": {
+        "max": 23.5,
+        "p95": 8.2,
+        "share_over_limit_percent": 10.7
+      }
+    },
+    "HO_Mascot": {
+      "vertices": 1184,
+      "triangles": 2217,
+      "back_layer_percent": 0.0,
+      "thickness_mm_median": null,
+      "open_edge_loops": 0,
+      "open_edge_mm": 0,
+      "edges_meeting_mm": {
+        "HO_CropTop": 338.7
+      }
+    },
+    "HO_Cutoffs": {
+      "vertices": 3176,
+      "triangles": 6080,
+      "back_layer_percent": 5.6,
+      "thickness_mm_median": 1.27,
+      "open_edge_loops": 5,
+      "open_edge_mm": 2049.1,
+      "edges_meeting_mm": {},
+      "hull_depth_mm": {
+        "max": 102.2,
+        "p95": 63.9,
+        "share_over_limit_percent": 19.3
+      }
+    },
+    "HO_PocketEdges": {
+      "vertices": 168,
+      "triangles": 240,
+      "back_layer_percent": 7.7,
+      "thickness_mm_median": 3.01,
+      "open_edge_loops": 0,
+      "open_edge_mm": 0,
+      "edges_meeting_mm": {
+        "HO_Cutoffs": 641.5
+      }
+    },
+    "HO_CoinPocket": {
+      "vertices": 157,
+      "triangles": 272,
+      "back_layer_percent": 0.3,
+      "thickness_mm_median": 4.4,
+      "open_edge_loops": 0,
+      "open_edge_mm": 0,
+      "edges_meeting_mm": {
+        "HO_Cutoffs": 209.1
+      }
+    },
+    "HO_Fly": {
+      "vertices": 80,
+      "triangles": 118,
+      "back_layer_percent": 26.2,
+      "thickness_mm_median": 2.99,
+      "open_edge_loops": 0,
+      "open_edge_mm": 0,
+      "edges_meeting_mm": {
+        "HO_Cutoffs": 238.1
+      }
+    },
+    "HO_Yoke": {
+      "vertices": 405,
+      "triangles": 640,
+      "back_layer_percent": 0.0,
+      "thickness_mm_median": null,
+      "open_edge_loops": 0,
+      "open_edge_mm": 0,
+      "edges_meeting_mm": {
+        "HO_Cutoffs": 905.2
+      }
+    },
+    "HO_BackPockets": {
+      "vertices": 1794,
+      "triangles": 3412,
+      "back_layer_percent": 0.1,
+      "thickness_mm_median": 4.9,
+      "open_edge_loops": 0,
+      "open_edge_mm": 0,
+      "edges_meeting_mm": {
+        "HO_Cutoffs": 832.8
+      }
+    },
+    "HO_Loops": {
+      "vertices": 469,
+      "triangles": 728,
+      "back_layer_percent": 2.7,
+      "thickness_mm_median": 1.66,
+      "open_edge_loops": 7,
+      "open_edge_mm": 1155.7,
+      "edges_meeting_mm": {}
+    },
+    "HO_PocketBags": {
+      "vertices": 254,
+      "triangles": 432,
+      "back_layer_percent": 0.0,
+      "thickness_mm_median": null,
+      "open_edge_loops": 2,
+      "open_edge_mm": 295.9,
+      "edges_meeting_mm": {}
+    },
+    "HO_Fringe": {
+      "vertices": 308,
+      "triangles": 308,
+      "back_layer_percent": 0.0,
+      "thickness_mm_median": null,
+      "open_edge_loops": 2,
+      "open_edge_mm": 1194.2,
+      "edges_meeting_mm": {
+        "HO_Cutoffs": 1223.8
+      },
+      "cord_ends_free": 2
+    },
+    "HO_Belt": {
+      "vertices": 1238,
+      "triangles": 2116,
+      "back_layer_percent": 2.2,
+      "thickness_mm_median": 2.71,
+      "open_edge_loops": 1,
+      "open_edge_mm": 1884.8,
+      "edges_meeting_mm": {},
+      "hull_depth_mm": {
+        "max": -7.8,
+        "p95": -10.3,
+        "share_over_limit_percent": 0.0
+      }
+    },
+    "HO_Buckle": {
+      "vertices": 964,
+      "triangles": 1920,
+      "back_layer_percent": 99.3,
+      "thickness_mm_median": 4.43,
+      "open_edge_loops": 0,
+      "open_edge_mm": 0,
+      "edges_meeting_mm": {}
+    },
+    "HO_Eyelets": {
+      "vertices": 1394,
+      "triangles": 2380,
+      "back_layer_percent": 0.0,
+      "thickness_mm_median": null,
+      "open_edge_loops": 0,
+      "open_edge_mm": 0,
+      "edges_meeting_mm": {
+        "HO_Belt": 1011.0
+      }
+    },
+    "HO_Garters": {
+      "vertices": 2530,
+      "triangles": 4312,
+      "back_layer_percent": 0.0,
+      "thickness_mm_median": null,
+      "open_edge_loops": 4,
+      "open_edge_mm": 3101.0,
+      "edges_meeting_mm": {},
+      "cord_ends_free": 4
+    },
+    "HO_GarterMetal": {
+      "vertices": 1476,
+      "triangles": 2664,
+      "back_layer_percent": 19.2,
+      "thickness_mm_median": 2.68,
+      "open_edge_loops": 12,
+      "open_edge_mm": 1097.3,
+      "edges_meeting_mm": {
+        "HO_Garters": 91.6
+      }
+    },
+    "HO_Hearts": {
+      "vertices": 1444,
+      "triangles": 2864,
+      "back_layer_percent": 5.1,
+      "thickness_mm_median": 0.74,
+      "open_edge_loops": 0,
+      "open_edge_mm": 0,
+      "edges_meeting_mm": {}
+    }
+  },
+  "summary": {
+    "fail": 0,
+    "warn": 26,
+    "ok": 13
+  }
+}

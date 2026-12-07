@@ -27,15 +27,20 @@ Look at the garment as a garment maker would, off the body and on it.
 - **Is the optional piece really optional?** Make a piece an Underwear-slot item only when the costume makes sense
   without it: nothing in the halves leans on it, ends at it or is covered by it. A piece the costume needs belongs
   in the half it sits on (the Sock Hop scarf, whose ends lie on the dress's collar, went into the dress). The
-  optional item rests on the body itself, so it doesn't float when worn without the costume.
+  optional item rests on the body itself, so it doesn't float when worn without the costume. Render and review each
+  item alone as well: a gap an optional piece happens to cover is still a gap in the item under it.
 - **Could this be cut and sewn from real cloth, leather or cord?** Name what each piece is made of and how it was
   made (cut flat and sewn, knitted, moulded, braided).
 - **Would a garment designer do it this way?** Each piece has a reason to be there: it covers, holds, closes,
   supports or decorates. A piece with no job, a seam where no maker would put one, a strap that carries nothing, a
   shape that only exists to hide a fault: say so and fix the design.
 - **Does it read as the garment it is meant to be?** Name the garment in plain words (a wrap skirt, a halter top)
-  and check that someone seeing only the render would say the same. The first Kunoichi skirt passed its checks and
-  read as a jester's costume.
+  and check that someone seeing only the render would say the same. Judge it as a game camera sees it, worn and
+  moving, not only against the picture: count the hanging tips and what dangles from them. The first Kunoichi skirt
+  matched its picture and read as a jester's costume.
+- **Where does each piece end, and on what evidence?** An end the source picture cannot show is a guess: say so, and
+  end it where the garment's kind does (a wrap's outer panel crosses to the far side and ends there). An end with
+  nothing to hold it is suspect.
 - **How does she put it on and take it off?** Where the opening is, what fastens it, and that her head, arms and
   hips pass through.
 - **What happens when she moves?** Whatever is only resting, lapped or tucked stays put for a reason you can name.
@@ -55,7 +60,8 @@ Look at the garment as a garment maker would, off the body and on it.
 - **A piece that is skin tight** shows the form under it. Measure what the cloth does over the body part beneath,
   at its design offset: a check that finds no hollow can still pass cloth that bridges a form it should follow.
 - **Ease and proportion suit the garment.** The amount of room, the length and where the edges fall are what this
-  kind of garment has on a person of this build, not whatever the construction happened to give.
+  kind of garment has on a person of this build, not whatever the construction happened to give. Where a waistline
+  rises at the back, the back is cut longer by the rise, so the hem stays level.
 - **Ribbons, ties, tails and scarf ends hang** from what holds them and lie only on what they reach.
 - **A piece keeps its own smooth shape.** It does not copy the body's facets or the skin's dips.
 
@@ -68,17 +74,25 @@ ends really are.
 | Piece | Hangs or tight | Held by (seam, stitch, knot, eyelet, fastener) | Over / under at each overlap, and what holds the two there | Thickness (layers, mm) | Edge finish (turned, bound, rolled) | Ends at (cords, straps, tails) |
 | --- | --- | --- | --- | --- | --- | --- |
 
-- **Held by.** Something real holds every piece. "It sits there" is not an answer.
+- **Held by.** Something real holds every piece, and it shows from every side. "It sits there" is not an answer.
+  The holder is a piece the part really meets on the built mesh: measure from its knot or end to the nearest garment
+  surface before writing the row. Answer this before refining a drape or a texture.
 - **Overlaps.** Wherever two pieces overlap, name what fastens them at the overlap itself (a seam, stitching, a lace
   through both layers, a hook, a button, a tie), or the top layer is held at both ends. Layer order alone is not an
-  answer; a seam elsewhere on the piece is not either.
+  answer; a seam elsewhere on the piece is not either. A layer that ends at an opening is held by that opening's
+  closure: run it to the edge and fasten through it.
+- **Joins.** Look at every join side-on and from above, not only from the front. A strap short of its ring, a
+  pendant off its link or a clip that stops at an edge can meet only in projection. Cut a section across each open
+  edge (heights off the skin): it tells a turned hem from a raw sheet in one line.
 - **Thickness.** Every cloth piece has an outer face, an inner face and a closed edge. Give the measured thickness
   and the share of the piece with a back layer. A single zero-thickness sheet is a fault.
 - **Edge finish.** Every edge is turned, bound, rolled or piped, and closed. A strap that meets a garment grows out
   of that garment's edge piping; it is not laid on the cloth or hidden by a clasp.
 - **Ends.** Every cord, lace, strap and tail ends somewhere: a knot, an eyelet, a bow, a tassel, a buckle.
 
-Then one line for the garment: **how it opens and closes.**
+Then one line for the garment: **how it opens and closes.** Trace every fastening point with the body hidden. A
+rigid closed ring (a girdle, a cuff, a band on a chain) says what it passes over (hand, heel, hips, head) or where it
+opens. Where the closure holds the drape, simulate with that closure in place, not with the hems frozen.
 
 An outfit that has a `pieces.json` (`docs/pieces-file.md`) starts this table from its rows, then reads each row off the
 mesh as above; `tools/pieces_vs_mesh.py` lists the loose parts and heights of each named mesh for the comparison. Where
@@ -93,7 +107,10 @@ is reported as a seam), how far each `--hanging` piece lies inside the tape-meas
 nothing. Every warning gets an answer in the table: fixed, or why it is right as it is. Its limits (10% back layer,
 5 mm hull depth, 4 mm cord reach, 1 mm seam reach) are [mine]. It cannot tell a cord finished in one piece with its
 knot from a cord cut off in the air, and it does not measure a piece round one limb against the hull. It finds
-candidates; the questions above are still yours to answer.
+candidates; the questions above are still yours to answer. Known false alarms: a solid thicker than the reach (a
+fan's sticks) reads as no back layer; a closed ring reads as a cord with two ends; a lace ending through its eyelet
+can sit just past the cord reach; a tassel's threads are free ends; cut cord ends inside a knot and the hidden ends
+of turned hems are open loops. Each still gets its answer in the table.
 
 ## 4. Fresh eyes
 
@@ -103,8 +120,11 @@ agent given that file as its brief). Give it:
 
 - review renders of the current build only, each labelled with its build: clay, front, back, both sides, one view
   with a colour per piece (so it can see what is a separate piece), a close-up of every overlap, closure and cord
-  end, and the garment alone off the body where one exists. No older builds and no before/after sheets: in the
-  first trial, mixed builds left the reviewer unable to say which cord ends were current;
+  end (side-on and from above as well as from the front), and the garment alone off the body where one exists.
+  Render the close-ups with back-face culling on, as the game draws, so an open underside shows as a hole. No older
+  builds and no before/after sheets: in the first trial, mixed builds left the reviewer unable to say which cord
+  ends were current;
+- which way the renders are mirrored, if they are (workbench renders can be mirror-handed);
 - which pieces to review, when the pictures show others too;
 - the source reference picture and one line saying what the garment is meant to be.
 
@@ -152,6 +172,23 @@ Each rule was asked for by the user after a fault. The detail is in `docs/develo
   costume piece" broken into a top half (camp clothes), a bottom half (camp shoes) and optional pieces (underwear),
   "not intended to be modular with other outfits"; accessories only "when the body costume doesn't depend on it to
   make sense."
+- 2026-12-04, the Kunoichi back band: "it's not really attached to anything." Its ends stopped at the sides behind
+  the lacing; removed in 1.0.0.6. Same day, the wrap band's end: "the source side is not visible is the problem so we
+  invented that attachment site" (redraped to end at the far side). A side bow placed at a height read off the pack
+  sat 3 cm under the hem, on skin: "stray string tie stuck to the side" (1.0.0.12). The hem bands, released in MD
+  without their lacing, moved 21-30 mm [measured]: the closures hold the drape. Handbook 2026-12-04, Design, Fit
+  and Modelling entries; `docs/validation.md`, Kunoichi 1.0.0.5-1.0.0.12.
+- 2026-12-05, the first Kunoichi skirt (four points, a tassel on each): "it looks like a jester's costume ... in-game
+  it looks silly." Its back, raised 30 mm, then needed a longer back to keep the hem level (76.9-78.1 cm round the
+  back [measured]).
+- 2026-12-06, the Kunoichi skirt's back channel stood 23-25 mm past the tape line [measured]; the fan sat in the gap
+  and hid it from every review with the fan on (`tools/render_kunoichi_poses.py`, `hide=`).
+- 2026-12-06, after-the-fact reviews of two outfits that had passed in game. Mulhorandi: pieces built as one
+  surface, rigid closed rings with no opening, pieces that touch with nothing joining them, and a reviewer misled by
+  mirror-handed renders (`projects/mulhorandi-*/review/audit.md`). Harlequin: 15 faults that meet only in
+  projection (a strap 4-5 mm short of its ring, a pendant off its link, a welt 1.6-6.5 mm off the thigh), found by
+  side-on close-ups, sections at open edges and back-face culling (`projects/harlequin-*/review/audit.md`,
+  `tools/render_harlequin_garment_review.py`).
 - 2026-12-05, the user asked that these questions not be forgotten in session work: "does this garment make sense
   in the real-world. Could it actually exist, would a garment designer actually do this?", "Does the garment fit
   the body naturally for how it's designed?"

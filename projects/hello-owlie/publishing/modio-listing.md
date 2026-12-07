@@ -93,6 +93,10 @@ Each image has two copies, and changing one does not change the other:
 - **mod.io page logo:** uploaded on the website and stored there. A new package does not change it. Upload the same
   image.
 - **Gallery:** in-game shots without the game's button prompts, stripped of metadata.
+- **Live gallery, 2026-12-06** (read back from the API): 1. `helloowlieoutfit-items-1920x108.png`,
+  2. `hello-owlie-ingame-turnaround.jpg`, the real in-game turnaround (Shadowheart at camp in the jacket version,
+  front, side, back, side, gamma 0.85 lift; `publishing/ingame-2026-12-06/hello-owlie-turnaround.jpg`). It replaced
+  the generated `helloowlieoutfit-360-tpose-1920.png` on the user's word (POST /media, then DELETE /media).
 
 ## First release note
 

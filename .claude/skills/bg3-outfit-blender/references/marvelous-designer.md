@@ -153,9 +153,43 @@ the top's pieces, seams and settings. Add each result here.
   splits edges at points of its own. Sew each drafted seam as the runs of traced lines along it, paired by where they
   lie (0..1 along the seam); the 2-5 mm bits left at corners stay unsewn. Where the tracer split one side badly, make
   that piece `SymmetryPatternPiece` of the other: the mirror lands in the mirrored 3D place, with the same splits.
-- **Sewing joins whole lines only** (no `AddSeamlinePairGroupPartial` in 2025.2), and an outline splits into lines only
-  at corners. Put a corner wherever a seam starts or stops; a side edge that runs smoothly into the armhole is one
-  line, and a 6 mm step made it two.
+- **Place each piece at its cut size, clear of the body.** The traced import scales a piece to the size it is placed
+  at in 3D. A piece cut wider than its seam (to gather) but placed with its edge on that seam comes in shrunk to fit,
+  the gather is gone and no traced run matches the seam's length, so nothing sews: the Kunoichi skirt's panels came in
+  5.4% and 9.9% small and fell to the floor (drape b). Placed full size, the gathered edge standing out from the seam
+  about the body's axis, the import was within 0.6% and the seam gathered it (drape c). A piece placed through the
+  body comes out drawn into its hollows: keep every point at least 12 mm [mine] off the body, so the piece starts
+  where it will hang, across the hollow. The importer can still rescale a piece (+6.15% on the ungathered back):
+  `mdsew.shrinkage` reads each piece's scale, the drape sets it back, and `sew_by_position` matches the traced lengths
+  at that scale. Evidence: `tools/kunoichi_md_skirt.py`, `projects/kunoichi/review/skirt-md-c.png`.
+- **Sewing joins whole lines only** (no `AddSeamlinePairGroupPartial` in 2025.2, so no one-line-to-three sewing
+  either), and an outline splits into lines only at corners. Put a corner wherever a seam starts or stops; a side edge
+  that runs smoothly into the armhole is one line, and a 6 mm step made it two. Where a seam sews only part of a
+  straight edge, mark its end with a notch in the draft: the tracer splits a line at a notch (`true_outline(...,
+  notches=)` in `scripts/patternlib.py`). The other way round, a corner you didn't mean splits a line you need whole.
+  A channel built on the body's convex hull got corners where the hull leaves the seat to bridge the cleft; its seam
+  traced as three lines and the half-skirt's one top line could not sew to them. Smooth such an edge along the angle
+  (a running maximum over half the width first, so it stays outside the hull, then a Gaussian of 6 degrees [mine]),
+  give any rise a smooth profile (`RISE*max(0,-sin a)**2`; plain `max(0,-sin a)` kinks at the sides), and unroll a
+  leaning band triangle by triangle so its cut is its placed size (area 0.996-0.998; a straight strip was 0.92-1.22).
+  Evidence: `tools/kunoichi_md_skirt.py` (`smooth_deg`, `lift`, the channels' unroll); drapes g12 and h sewed
+  99% and 100%.
+- **A wrap's overlap runs over the hem and is caught in it.** The outer band of a wrap runs down over the other side's
+  hem band to the garment's bottom edge and is sewn along that hem band's bottom edge, as a maker catches it in the
+  hem binding. Stopped on the hem band's top edge it read as two halves (the user: "the top half needs to completely
+  overlap the bottom"); left free at the bottom, its end curled out at the side (Kunoichi drapes b, c, d). Check each
+  drafted band by its flat length: a band trimmed along a hem that falls toward the back ran on round the side (+25%);
+  a pchip curve held constant past its last key and the band went vertical (+12.5%); a line drawn past the form's side
+  edge where the body narrows jumped round the side. Cut a band's end level, and clamp a drawn line inside the form's
+  side edge. Evidence: `tools/kunoichi_md_pattern.py` (`band_on_form`, `lap_on_hem`), `tools/kunoichi_md_made.py`
+  (`seam_spec`), `projects/kunoichi/review/wrap-d-clay.png`.
+- **A skirt hung from a channel.** Gather a full skirt; flare a half-skirt that hangs off the seat instead, because a
+  gather puts its folds just under the channel, where the seat pushes them inside the tape line (§6). Ungathered, an
+  annular sector needs a flare (hem over top) of about 1.32 or more for its hem to clear the hips [measured]; at 1.35
+  the dip under the channel fell from 10.4 to 8.7 mm. A deeper channel holds the top edge flat over a deeper band:
+  30 mm instead of 20 [mine] left 6.0 mm over 4 points (drape f). When the waistline rises at the back, cut the back
+  longer by the rise at each angle so the hem stays level (`docs/garment-review.md`). Evidence:
+  `tools/kunoichi_md_skirt.py` (`back_gather`, `back_flare`, `channel_mm`), `projects/kunoichi/review/skirt-md-f.png`.
 - **Find the lines by where they are, not by number.** `GetPatternInputInformation` gives each line's ends in 2D; match
   them to `patternlib`'s named edges by position. Never try mirrors to match: a near-symmetric piece matches a mirror as
   well, and the Kunoichi panels were sewn to the far end of the back piece (stretched 30-40%, slumped).
@@ -175,6 +209,10 @@ the top's pieces, seams and settings. Add each result here.
   right) settled by frame 100.
 - **Look at it alone, then on the body,** and measure it as `pattern-drafting.md` §7 says. MD's render styles 0-2
   colour each piece its own way and ignore the fabric's colour; style 3 is see-through.
+- **Give each fabric its real collision thickness** [mine, untried]: about 1.5 mm for panels and 3 mm for bands, so
+  layers come out of MD already stacked and the import needs less lifting and cutting. Why: the garments that hang
+  off the body read as "off" in game while skin-tight ones came out right (the user, 2026-12-04), and the Kunoichi
+  faults after the drape passed were all in the import, where layers are thickened, lifted and cut apart.
 - **Bring it in: one welded sheet, thickened per vertex** (`tools/import_kunoichi_made_top.py`, `mdlib.read_obj` and
   `mdlib.garment`, then `meshlib.thick_sheet`). Weld the drape where MD sewed it and give each vertex its piece's
   thickness (panels 1.5 mm, bands 3 mm on the Kunoichi top), so a lip forms only on the true open edges. Each piece
@@ -182,8 +220,30 @@ the top's pieces, seams and settings. Add each result here.
   - Push the thickness out along normals averaged over 4 rounds of neighbours: raw normals swing where the cloth
     crumples a little against a frozen band, and the step from 1.5 to 3 mm showed as a ridge of spikes. Smoothing the
     seam line itself (3.4 mm moves) made it worse.
-  - In a wrap, lift the outer side's pieces off the inner side's outer face (thickness + 0.5 mm, fading over 6 rings),
-    but not off a piece beside it across a shared seam: the nearest point there is sideways, not under.
+  - **Laps: cut what lies beneath, and lay what covers it where it was.** A lap sewn edge to edge welds into one
+    edge, and both pieces thickened out from it crossed 160 times; lifted apart, the band's end stood 13 mm off and
+    hung below the hem. Game meshes drop hidden faces, so do the same:
+    - Cut the hidden layer's faces from under every piece that covers it, not only the one you meant (`cut_laps`, 6 mm
+      reach). Cut from under the band alone, the Kunoichi hem band lifted the panel's corner and the other hem band
+      3.5-6.5 mm, and the corner stood out through the band as a fin.
+    - Lay the covering piece onto the hidden layer's surface, fading over 8 rings (`lay_lap`). Left where MD put it,
+      3 mm over, the band's end bridged the waist 7-9 mm off the skin once the layer under it was cut.
+    - Keep every real part of the cut piece: a tidy step that keeps only the largest part dropped the hem band's tail
+      and left skin showing between panel and band.
+    - Smooth every piece within 12 mm of a corner where three pieces meet, together.
+    - Elsewhere in a wrap, lift the outer side's pieces off the inner side's outer face (thickness + 0.5 mm, fading
+      over 6 rings), but not off a piece beside it across a shared seam: the nearest point there is sideways, not under.
+    Result on the Kunoichi top: lap crossings 160 -> 4, the bands' self-crossings 83 -> 23 (`docs/validation.md`,
+    Kunoichi 1.0.0.7 to 1.0.0.9). Find such faults by colouring the built mesh by pattern piece and hiding one piece
+    at a time.
+  - **Split a point two pieces share without a seam.** Two hem bands sewn to nothing came to share one vertex at the
+    corner where the lap seam starts; the weld by position kept it, and the UV stage read both as one island that was
+    not a disc (65 islands where 10 were).
+  - **The upper binding at an overlap gets its own turned edge.** Welded and thickened together, the diagonal binding
+    and the hem band under it left no edge between them, and in game the white trim ran into the white hem (1.0.0.8).
+    End the upper binding in its own rounded edge with the lower piece tucked under it (`turn_lap_edge`; 1.0.0.9,
+    judged "good enough"). Evidence for this group: `tools/import_kunoichi_made_top.py` (`cut_laps`, `lay_lap`,
+    `turn_lap_edge`).
   - Tag each face with its pattern piece and its side (outer, inner, lip) as it is made (`part.src` gives each face's
     sheet face): the UVs, the texture and the skinning all read them.
   - MD crumples a corner where two seams meet (a side edge and a hem band): 8 faces folded back on the 1.0.0.2 drape; a
