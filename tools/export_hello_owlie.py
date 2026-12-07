@@ -44,9 +44,11 @@ if ONLY not in (None, *ITEMS):
 # coming out of the knot (136). In the jacket item, the crop top's thicker binding grazes the jacket's lining at the
 # back of each shoulder by 0.12 mm, under the jacket (23): left as it is while an MD jacket is tried (the jacket's
 # review/audit.md).
-# The Marvelous Designer test jacket (hello-owlie-jacket-md) is clear of the crop top at rest: none (2026-12-07).
+# The Marvelous Designer jacket (the outfit's jacket since 1.0.0.29, the user: "I want to go with the new jacket",
+# 2026-12-07; it carries md_pieces) is clear of the crop top at rest: none.
+MD_JACKET = "HO_Jacket" in bpy.data.objects and "md_pieces" in bpy.data.objects["HO_Jacket"]
 JOINTS = {"boots": ({"Body": 136}, {}), "top": ({"Body": 320}, {}),
-          "jacket": ({"Body": 320}, {} if ITEMS["jacket"][0] == "hello-owlie-jacket-md" else {("Body", "Jacket"): 23})}
+          "jacket": ({"Body": 320}, {} if MD_JACKET else {("Body", "Jacket"): 23})}
 for key, (slug, collections, meshes) in ITEMS.items():
     if ONLY in (None, key):
         xl.export_item(ROOT / "projects" / slug, collections, meshes, body="HUM_F", material="HO_Export", joints=JOINTS[key])

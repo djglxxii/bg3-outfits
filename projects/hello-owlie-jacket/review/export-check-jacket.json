@@ -54,7 +54,7 @@
     {
       "status": "ok",
       "check": "texel density",
-      "detail": "1408 texels/m at 2048; target at least 1300"
+      "detail": "1360 texels/m at 2048; target at least 1300"
     },
     {
       "status": "ok",
@@ -78,8 +78,13 @@
     },
     {
       "status": "warn",
+      "check": "no loose vertices",
+      "detail": "1934 vertices belong to no face"
+    },
+    {
+      "status": "warn",
       "check": "edge length",
-      "detail": "95% of edges are under 40.4 mm; the repo guideline is about 10 mm at shoulders, elbows, hips and knees (elsewhere longer edges are fine)"
+      "detail": "95% of edges are under 17.7 mm; the repo guideline is about 10 mm at shoulders, elbows, hips and knees (elsewhere longer edges are fine)"
     },
     {
       "status": "ok",
@@ -87,41 +92,41 @@
       "detail": ""
     },
     {
-      "status": "warn",
+      "status": "ok",
       "check": "rest pose: outside the skin",
-      "detail": "26 vertices are more than 1.5 mm inside the body (fine only where a mask slot hides it)"
+      "detail": ""
     },
     {
       "status": "warn",
       "check": "faces point away from the body",
-      "detail": "1268 faces within 3 cm of the skin face into it; recalculate normals unless they are a deliberate inner rim or two-sided card"
+      "detail": "7502 faces within 3 cm of the skin face into it; recalculate normals unless they are a deliberate inner rim or two-sided card"
     }
   ],
   "metrics": {
-    "vertices": 5024,
-    "faces": 6756,
+    "vertices": 14615,
+    "faces": 23683,
     "bones": 82,
-    "uv_fill_percent": 46.1,
-    "uv_overlap_percent": 0.01,
+    "uv_fill_percent": 45.9,
+    "uv_overlap_percent": 0.0,
     "uv_folded_triangles": 0,
     "uv_triangles_wound_against_their_side": 0,
-    "texels_per_metre_at_2048": 1408,
-    "triangles": 9650,
-    "edge_length_p95_mm": 40.4,
-    "edges_over_15mm_percent": 44.2,
+    "texels_per_metre_at_2048": 1360,
+    "triangles": 25099,
+    "edge_length_p95_mm": 17.7,
+    "edges_over_15mm_percent": 16.8,
     "self_intersecting_faces": 0,
     "body": "HUM_F_NKD_Body_A_Mesh",
     "rest_offset_mm": {
-      "p5": 4.8,
-      "median": 19.0,
-      "p95": 33.5
+      "p5": 1.2,
+      "median": 12.9,
+      "p95": 44.7
     },
-    "inward_facing_faces_near_body": 1268
+    "inward_facing_faces_near_body": 7502
   },
   "poses": {},
   "summary": {
     "fail": 0,
     "warn": 4,
-    "ok": 15
+    "ok": 16
   }
 }

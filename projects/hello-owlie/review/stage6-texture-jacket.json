@@ -1,10 +1,10 @@
 {
  "item": "jacket",
  "size": 4096,
- "texels": 6033352,
- "fill": 0.36,
+ "texels": 7704712,
+ "fill": 0.459,
  "clear_block": [
-  3808,
+  2304,
   3936
  ],
  "cast": 0.1,
@@ -45,30 +45,30 @@
  "mascot_art": {
   "HO_JacketMascot": {
    "file": "projects/hello-owlie/art/mascot/owlie-full.png",
-   "texels": 264667,
-   "covered": 0.985
+   "texels": 337487,
+   "covered": 0.986
   }
  },
  "colours": {
   "Cloth_Primary": [
    1.0,
-   0.6254,
-   0.7804
+   0.6256,
+   0.7808
   ],
   "Cloth_Secondary": [
-   0.9866,
-   0.9592,
-   0.9543
+   0.9873,
+   0.9598,
+   0.9549
   ],
   "Leather_Primary": [
    1.0,
-   0.6116,
-   0.7626
+   0.612,
+   0.7631
   ],
   "Metal_Primary": [
-   0.9165,
-   0.9165,
-   0.9461
+   1.0,
+   1.0,
+   1.0
   ],
   "Metal_Tertiary": [
    1.0,
@@ -85,7 +85,7 @@
     0.6811
    ],
    "mean_tone": 0.889,
-   "texels": 3608930,
+   "texels": 4594774,
    "over_1": true
   },
   "Cloth_Secondary": {
@@ -96,7 +96,7 @@
     0.8449
    ],
    "mean_tone": 0.885,
-   "texels": 2049734,
+   "texels": 2625895,
    "over_1": false
   },
   "Leather_Primary": {
@@ -107,7 +107,7 @@
     0.6537
    ],
    "mean_tone": 0.89,
-   "texels": 84393,
+   "texels": 117416,
    "over_1": true
   },
   "Metal_Primary": {
@@ -117,9 +117,9 @@
     0.62,
     0.64
    ],
-   "mean_tone": 0.703,
-   "texels": 25628,
-   "over_1": false
+   "mean_tone": 0.611,
+   "texels": 29140,
+   "over_1": true
   },
   "Metal_Tertiary": {
    "sets": "art",
@@ -129,21 +129,20 @@
     1.0
    ],
    "mean_tone": 1.0,
-   "texels": 264667,
+   "texels": 337487,
    "over_1": true
   }
  },
  "tone_over_1_share": {
   "art": 0.0,
-  "bag": 0.0371,
-  "collarin": 0.0,
-  "fleece": 0.0607,
+  "bag": 0.0362,
+  "fleece": 0.0616,
   "lining": 0.0,
   "panel": 0.0001,
-  "rib": 0.288,
+  "rib": 0.2798,
   "steel": 0.0
  },
- "height_steps": 7697,
+ "height_steps": 15194,
  "lines": {
   "HO_Jacket collar seam": {
    "lines": 3,
@@ -156,7 +155,7 @@
  "badge": null,
  "materials": {
   "art": {
-   "texels": 264667,
+   "texels": 337487,
    "tone": [
     1.0,
     1.0,
@@ -167,13 +166,13 @@
     0.86,
     0.86
    ],
-   "tilt_deg": 2.17,
-   "tilt_p99": 6.5
+   "tilt_deg": 2.34,
+   "tilt_p99": 7.0
   },
   "bag": {
-   "texels": 84393,
+   "texels": 117416,
    "tone": [
-    0.768,
+    0.767,
     0.898,
     0.993
    ],
@@ -182,29 +181,14 @@
     0.895,
     0.966
    ],
-   "tilt_deg": 3.74,
-   "tilt_p99": 14.3
-  },
-  "collarin": {
-   "texels": 36,
-   "tone": [
-    0.659,
-    0.797,
-    0.861
-   ],
-   "rough": [
-    0.872,
-    0.916,
-    0.97
-   ],
-   "tilt_deg": 1.17,
-   "tilt_p99": 2.6
+   "tilt_deg": 3.86,
+   "tilt_p99": 15.4
   },
   "fleece": {
-   "texels": 2691145,
+   "texels": 3404166,
    "tone": [
-    0.754,
-    0.898,
+    0.753,
+    0.897,
     1.0
    ],
    "rough": [
@@ -212,11 +196,11 @@
     0.898,
     0.97
    ],
-   "tilt_deg": 3.04,
-   "tilt_p99": 15.0
+   "tilt_deg": 3.54,
+   "tilt_p99": 15.2
   },
   "lining": {
-   "texels": 431075,
+   "texels": 551158,
    "tone": [
     0.624,
     0.739,
@@ -224,32 +208,32 @@
    ],
    "rough": [
     0.863,
-    0.918,
+    0.917,
     0.97
    ],
-   "tilt_deg": 0.71,
-   "tilt_p99": 1.9
+   "tilt_deg": 0.79,
+   "tilt_p99": 2.1
   },
   "panel": {
-   "texels": 2049734,
+   "texels": 2625895,
    "tone": [
-    0.527,
-    0.887,
+    0.524,
+    0.886,
     0.952
    ],
    "rough": [
     0.802,
     0.862,
-    0.946
+    0.947
    ],
-   "tilt_deg": 4.69,
+   "tilt_deg": 4.91,
    "tilt_p99": 18.3
   },
   "rib": {
-   "texels": 486674,
+   "texels": 639450,
    "tone": [
-    0.669,
-    0.926,
+    0.671,
+    0.923,
     1.0
    ],
    "rough": [
@@ -257,24 +241,24 @@
     0.896,
     0.97
    ],
-   "tilt_deg": 10.3,
-   "tilt_p99": 30.1
+   "tilt_deg": 11.52,
+   "tilt_p99": 32.6
   },
   "steel": {
-   "texels": 25628,
+   "texels": 29140,
    "tone": [
-    0.275,
-    0.792,
-    0.813
+    0.263,
+    0.783,
+    0.811
    ],
    "rough": [
     0.32,
     0.32,
-    0.389
+    0.397
    ],
-   "tilt_deg": 11.04,
-   "tilt_p99": 54.9
+   "tilt_deg": 22.55,
+   "tilt_p99": 56.7
   }
  },
- "seconds": 86
+ "seconds": 108
 }

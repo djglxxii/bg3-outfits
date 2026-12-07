@@ -1,7 +1,7 @@
 {
  "bound": {
-  "HO_Jacket": "HO_Jacket: 13314 verts, influences {1: 170, 2: 2492, 3: 7418, 4: 3234}, Chest_M 0.24, Spine2_M 0.15, Spine1_M 0.09, Elbow_Twist_L 0.05, Elbow_Twist_R 0.05, Scapula_L 0.05, Scapula_R 0.05, Elbow_L 0.04, Elbow_R 0.04, Shoulder_L_Twist_01 0.04, Shoulder_R_Twist_01 0.04, Shoulder_L_Twist_02 0.03, Shoulder_R_Twist_02 0.03, Shoulder_R 0.03, Shoulder_L 0.02, Wrist_L 0.01, Wrist_R 0.01, Root_M 0.00",
-  "HO_JacketMascot": "HO_JacketMascot: 1257 verts, influences {2: 277, 3: 859, 4: 121}, Chest_M 0.75, Spine2_M 0.19, Scapula_L 0.03, Scapula_R 0.03, Spine1_M 0.00"
+  "HO_Jacket": "HO_Jacket: 13358 verts, influences {1: 169, 2: 2484, 3: 7378, 4: 3327}, Chest_M 0.24, Spine2_M 0.15, Spine1_M 0.09, Elbow_Twist_R 0.06, Elbow_Twist_L 0.06, Scapula_L 0.05, Scapula_R 0.05, Elbow_L 0.04, Elbow_R 0.04, Shoulder_L_Twist_01 0.04, Shoulder_R_Twist_01 0.04, Shoulder_R_Twist_02 0.03, Shoulder_L_Twist_02 0.03, Shoulder_R 0.03, Shoulder_L 0.02, Wrist_R 0.01, Wrist_L 0.01, Root_M 0.00",
+  "HO_JacketMascot": "HO_JacketMascot: 1257 verts, influences {2: 279, 3: 884, 4: 94}, Chest_M 0.75, Spine2_M 0.19, Scapula_R 0.03, Scapula_L 0.03, Spine1_M 0.00"
  },
  "pose_crossings_jacket": {
   "total_by_pose": {
@@ -9,18 +9,16 @@
    "stride": 0,
    "sit": 0,
    "arms-raised": 0,
-   "arms-forward": 4,
+   "arms-forward": 0,
    "pelvis-tilt": 0,
    "pelvis-twist": 0,
    "contrapposto": 0
   },
-  "worst": "arms-forward",
+  "worst": "walk",
   "worst_detail": {
-   "self": {
-    "HO_Jacket": 4
-   },
+   "self": {},
    "pairs": {}
   }
  },
- "seconds": 7.9
+ "seconds": 7.4
 }

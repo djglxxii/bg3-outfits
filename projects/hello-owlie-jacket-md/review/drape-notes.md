@@ -51,3 +51,5 @@ whose rib stand collar stands round the neck with the zip running up it):
 - z: front drop 28 mm: the same (`drape-z/`). No bust dart, so 35 mm is the shallowest neckline these fronts take.
 - xc (current): x with cuffs 155 mm, snug at the wrist (`drape-xc/`). The collar's end moved flush with the front's
   edge in Blender (`create_hello_owlie_jacket_mdtest.py`, collar_ends).
+- xd (current): xc with the cuffs' wrist edge 0.85 of their top, not 0.96: the third review saw the cuff's
+  opening flare off the wrist (`drape-xd/`).

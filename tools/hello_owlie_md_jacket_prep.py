@@ -1544,8 +1544,8 @@ CUFF_FACING = None                  # the left cuff's face direction (+1 out fro
 CUFF_PLACE = None                   # set per cuff: its cut size round the bone (MD's tracer refused a cuff placed
                                     # 28% bigger round than its pattern, 2026-12-07)
 CUFF_CIRC = float(OPT.get("cuff-circ", 0.155))     # a rib cuff's cut round, wrist and a little [mine]: cut at 0.9 of
-                                                    # the sleeve's end (201 mm) it stood off the wrist (review, 2026-12-07); 175 stood clear as a tube (review of 1.0.0.28): 155, snug (drape xc)
-CUFF_TAPER = float(OPT.get("cuff-taper", 0.96))    # the cuff's wrist edge / its top [mine]: a rib cuff hugs the
+                                                    # the sleeve's end (201 mm) it stood off the wrist (review, 2026-12-07); 175 stood clear as a tube (review of 1.0.0.28): 155, snug (drape xc); its wrist edge 0.85 of its top, not 0.96, closing on the wrist (drape xd)
+CUFF_TAPER = float(OPT.get("cuff-taper", 0.85))    # the cuff's wrist edge / its top [mine]: a rib cuff hugs the
                                                     # wrist, and a rectangle reads the same turned over, so MD's lines
                                                     # were matched top for bottom on one cuff (2026-12-07)
 CUFF_GATHER = float(OPT.get("cuff-gather", 0.90))   # the cuff's length / the sleeve's end [mine: rib cut 10% short]

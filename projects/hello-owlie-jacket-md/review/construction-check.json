@@ -9,12 +9,12 @@
     {
       "status": "warn",
       "check": "HO_Jacket: edges closed",
-      "detail": "5 open edge loop(s), 1295 mm in all: each is a raw cut unless it is turned, bound or hidden under another piece. Longest: 468 mm at x +174 y -41 z 1441 mm; 466 mm at x -173 y -42 z 1437 mm; 174 mm at x -538 y +6 z 1225 mm; 173 mm at x +539 y +3 z 1225 mm"
+      "detail": "5 open edge loop(s), 1298 mm in all: each is a raw cut unless it is turned, bound or hidden under another piece. Longest: 469 mm at x +174 y -42 z 1440 mm; 467 mm at x -173 y -43 z 1437 mm; 174 mm at x -536 y +3 z 1224 mm; 173 mm at x +536 y +3 z 1224 mm"
     },
     {
       "status": "warn",
       "check": "HO_Jacket: on the tape-measure line",
-      "detail": "deepest 24.7 mm inside the body's hull at x -138 y -29 z 1529 mm, p95 -2.6 mm, 1% of it past 5 mm; hanging cloth bridges a hollow, it does not follow the skin into it, unless a seam, a dart or a tie holds it there"
+      "detail": "deepest 24.4 mm inside the body's hull at x +125 y -43 z 1529 mm, p95 -2.6 mm, 1% of it past 5 mm; hanging cloth bridges a hollow, it does not follow the skin into it, unless a seam, a dart or a tie holds it there"
     },
     {
       "status": "warn",
@@ -41,15 +41,15 @@
   "poses": {},
   "pieces": {
     "HO_Jacket": {
-      "vertices": 13257,
-      "triangles": 22557,
+      "vertices": 13350,
+      "triangles": 22743,
       "back_layer_percent": 70.6,
       "thickness_mm_median": 4.86,
       "open_edge_loops": 5,
-      "open_edge_mm": 1295.0,
+      "open_edge_mm": 1297.7,
       "edges_meeting_mm": {},
       "hull_depth_mm": {
-        "max": 24.7,
+        "max": 24.4,
         "p95": -2.6,
         "share_over_limit_percent": 0.7
       }
@@ -62,7 +62,7 @@
       "open_edge_loops": 0,
       "open_edge_mm": 0,
       "edges_meeting_mm": {
-        "HO_Jacket": 505.7
+        "HO_Jacket": 505.6
       }
     },
     "HO_CropTop": {

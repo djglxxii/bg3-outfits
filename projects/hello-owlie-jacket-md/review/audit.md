@@ -16,14 +16,20 @@ straight up the front and on up the collar's front end. The collar is redrafted 
 its top edge 0.75 of the neck's, the front neckline dropped 35 mm, not 42; MD's neoprene scuba for the collar so it
 stands; `tools/hello_owlie_md_jacket_prep.py` collar-rise, collar-top, front-drop, `hello_owlie_md_jacket.py`
 collarfab=scuba). Drapes v (rise 20) and w (rise 20 + scuba) still lay flat at the front (`drape-v/`, `drape-w/`);
-x stands (`drape-x/`). The zip is painted from the real front edge: the shortest path along the edge between the
-outside and the rim, from the hem band's foot to the collar's top, not the nearest point of a guessed line
+x stands (`drape-x/`). After the review of x (below): a shallower front neckline to bring the collar's seam up
+the neck folded the fronts over at the neck (drapes y, 20 mm; z, 28 mm: `drape-y/`, `drape-z/`; the fronts have no bust
+dart), so x's 35 mm stays; drape xd is x with cuffs cut 155 mm, not 175, their wrist edge 0.85 of their top, not 0.96. In Blender the tab MD left at her left collar end (one vertex 4 mm past the corner the collar shares with the front)
+is laid back on the end edge (`create_hello_owlie_jacket_mdtest.py`, collar_ends; moving the whole end across instead
+opened MD's unsewn seam end into a 21.5 mm slit). The collar's rib is painted along the collar, outside and inside
+(wales straight up from the seam, 3 mm apart), with a stitched seam at the neckline. The zip is painted from the real front edge: the shortest path along the edge between the
+outside and the rim, from the hem band's foot to the collar's top, not the nearest point of a guessed line, each side kept to its own
+half, 627 and 629 mm, the edge continuous on both
 (`tools/texture_hello_owlie.py`).
 
 Evidence: the drape notes (`drape-notes.md`: drapes k, n, t reviewed in MD), `stage3-jacket.json` (the Blender stage,
 `tools/create_hello_owlie_jacket_mdtest.py`), `construction-check.json` (`--pieces HO_Jacket,HO_JacketMascot,HO_CropTop
---hanging HO_Jacket`), `renders-mesh-3/` (62 views, `tools/render_hello_owlie_garment_review.py item=jacketmd`; the arms
-inside the sleeves removed, as the item masks upperarm and lowerarm), `textured-5/` (textured, at rest; `collar.png`, `collar_q.png` the collar and the zip up it), `posed-ELF_F-sprint-2/`
+--hanging HO_Jacket`), `renders-mesh-7/` (62 views, `tools/render_hello_owlie_garment_review.py item=jacketmd`; the arms
+inside the sleeves removed, as the item masks upperarm and lowerarm), `textured-8/` (textured, at rest; `collar.png`, `collar_q.png` the collar and the zip up it), `posed-ELF_F-sprint-5/`
 (textured, the elf's sprint: the collar from behind), the 1.0.0.27 posed folders `posed-ELF_F-idle/`, `posed-HUM_F-walk/`,
 `posed-HUM_F-sprint/` (the body and sleeves are the same drape below the neck), `audit-poses-HUM_F.json` and
 `audit-poses-ELF_F.json` (`tools/check_hello_owlie_poses.py item=jacket`: the human's and the elf's idle, walk, run and
@@ -34,7 +40,7 @@ culled back faces are what the game shows.
 
 - What it is, in plain words: a cropped bomber jacket worn open: two fronts, a one-piece back, set-in sleeves, a rib
   stand collar, a rib hem band and rib cuffs, drafted as a pattern and sewn and draped in Marvelous Designer on her
-  body (`tools/hello_owlie_md_jacket_prep.py`, `tools/hello_owlie_md_jacket.py`, drape x). A mascot patch on the back.
+  body (`tools/hello_owlie_md_jacket_prep.py`, `tools/hello_owlie_md_jacket.py`, drape xd). A mascot patch on the back.
   The zip is painted along each front edge from the hem band to the collar's top (as on the live jacket, the user's
   choice 2026-11-30); quilting, hearts and stitching are painted. Colours by the source: pink yoke, sleeves, collar
   and rib; white quilted body panels with pink hearts below the yoke, front and back; a white stripe down the outer arm.
@@ -47,15 +53,16 @@ culled back faces are what the game shows.
 - Would a garment designer do it this way; what each piece is for: a standard bomber block: fronts and back for the
   body, set-in sleeves, a stand collar finishing the neck, a hem band and cuffs gathering the hem and the wrist. The
   collar stands round the neck as the user's example, its ends rising up the front edges to the top with the zip
-  on them; worn open, the ends stand apart (`textured-5/collar.png`).
+  on them; worn open, the ends stand apart (`textured-8/collar.png`).
 - When she moves, what keeps each resting or lapped piece in place: the jacket hangs from the shoulders, the collar
-  sits on the neckline it is sewn to, the hem band and cuffs grip by their own cut (145 mm cuffs on a 117-140 mm
+  sits on the neckline it is sewn to, the hem band and cuffs grip by their own cut (155 mm cuffs on a 117-140 mm
   wrist). Weights: the live jacket's (Larian's coat's) at the nearest point of its surface, evened over 30 mm
   (`tools/skin_hello_owlie.py`, default for the MD jacket since 2026-12-07). In the game's loops the sleeves' underarm and
-  the body's lining under the arm cross the crop top's sides and each other (worst frame: HUM idle 914 pairs with the
-  top, ELF idle 1,280; the live jacket 373 and 609). In the elf's sprint the collar's back lining also crosses the
-  crop top's back straps at the nape (1,837 pairs, 1.9 mm deep), inside the collar: nothing shows from behind
-  (`posed-ELF_F-sprint-2/`), all under the arm and inside the jacket, up to 6 mm. The posed
+  the body's lining under the arm cross the crop top's sides and each other (worst frame: HUM idle 880 pairs with the
+  top, ELF idle 1,206; the live jacket 373 and 609), all under the arm and inside the jacket, up to 6 mm. In the elf's
+  sprint the collar's back lining also crosses the crop top's back straps at the nape (1,683 pairs, 1.9 mm deep), inside
+  the collar: nothing shows from behind (`posed-ELF_F-sprint-5/`). The cuffs cross the wrist in every loop (up to
+  125 pairs in a frame; drape x's 175 mm cuffs about 100): `posed-ELF_F-sprint-5/torso-0.3.png` shows none of it. The posed
   renders show none of it from outside. With the arm down the sleeve's underside passes into her side under the
   jacket's own side panel (ELF idle up to 42.7 mm, 283 vertices; the live jacket 37.4 mm, 43), hidden by it. The patch
   crosses the jacket in no frame.
@@ -67,7 +74,7 @@ culled back faces are what the game shows.
 
 - Which pieces hang and which are skin tight: the body and sleeves hang; the collar, hem band and cuffs grip.
 - Where each hanging piece leaves the body and what it bridges (hull depth, mm): on or outside the tape line nearly
-  everywhere: p95 -2.6 mm, 0.7% past 5 mm, deepest 24.7 mm at the upper back by her right shoulder blade (x -138, z
+  everywhere: p95 -2.6 mm, 1% past 5 mm, deepest 24.4 mm at the upper back by her left shoulder blade (x +125, z
   1529), where the back rests on the shoulder it hangs from. Off the skin p5 4.5 mm, median 13.6. The back's dimple
   over the crop top's back strap (the user, 2026-12-07) is filled: 2 pits, deepest 3.3 mm, now 0.
 - What each skin-tight piece shows of the form under it: the rib pieces show the neck, the wrist and the top of the
@@ -85,21 +92,21 @@ culled back faces are what the game shows.
 | Fronts (2) | hang | the shoulder seams to the back, the collar | over the crop top; worn open, nothing fastens | shell + lining, 5 mm | front edge: shell and lining joined by a rim, the zip tape painted on it | hem band seam |
 | Back | hangs | the shoulder seams | over the crop top's back; the patch over it, sewn | shell + lining, 5 mm | - (all seamed) | hem band seam |
 | Sleeves (2) | hang | the armhole seam | over the arm (masked in game) | shell only (unlined; see Design) | sleeve end inside the cuff, seamed to it | cuff seam |
-| Collar | tight (stands) | the neckline seam; neoprene-stiff rib | stands round the neck; its ends carry on the fronts' edges, the zip on them | rib, shell + lining 5 mm | top edge a closed fold (rim) | the front edges, at z 1.61 |
+| Collar | tight (stands) | the neckline seam (stitched); neoprene-stiff rib, wales straight up from the seam | stands round the neck; its ends flush with the fronts' edges, the zip running on up them | rib, shell + lining 5 mm | top edge a closed fold (rim) | the front edges, at z 1.61 |
 | Hem band | tight | the hem seam | above the belt, nothing under it but the bare waist | rib, Strengthened, shell + lining 5 mm | lower edge a closed fold (rim) | the front edges |
-| Cuffs (2) | tight | the sleeve-end seam | over the wrist | rib, Strengthened, shell + lining 5 mm | wrist edge a closed fold (rim) | - |
+| Cuffs (2) | tight | the sleeve-end seam; cut 155 mm round, snug on the wrist | over the wrist | rib, Strengthened, shell + lining 5 mm | wrist edge a closed fold (rim) | - |
 | Back patch | tight | sewn on all round (506 mm of edge on the jacket) | over the back | a plate 1.8 mm proud, its wall a rim; no back layer, its back is the jacket | a wall; the merrowed border painted | - |
-| Zip | - | painted along each front edge as found on the mesh, 622 and 621 mm, hem band foot to collar top; box and slider at her left, pin at her right | - | - | - | no slider or pull: worn open |
+| Zip | - | painted along each front edge as found on the mesh, 627 and 629 mm, hem band foot to collar top; box and slider at her left, pin at her right | - | - | - | no slider or pull: worn open |
 
-Construction check (`construction-check.json`), 3 warnings, each answered: 5 open edge loops on HO_Jacket (1295 mm):
-the lining's ends at each armhole (468, 466 mm; the sleeves are unlined) and the sleeve ends inside each cuff (174,
+Construction check (`construction-check.json`), 3 warnings, each answered: 5 open edge loops on HO_Jacket (1298 mm):
+the lining's ends at each armhole (469, 467 mm; the sleeves are unlined) and the sleeve ends inside each cuff (174,
 173 mm), all inside the jacket; the hull depth (under Fit); the patch has no back layer (it is sewn flat on the
 jacket; its back is the cloth).
 
 ## Opening
 
 Worn open, as the live jacket: the painted zip has no slider or pull, so it cannot be done up. She puts it on as any
-jacket, arms into the sleeves; the cuffs (145 mm round) pass over the hand as rib stretches.
+jacket, arms into the sleeves; the cuffs (155 mm round) pass over the hand as rib stretches.
 
 ## Against the live jacket's faults
 
@@ -121,18 +128,51 @@ in the sprint, the zip running up each front edge. Its faults, and what was done
 1. The collar's front ends: neck height at the back, but at the front its seam sweeps down onto the chest (the front
    neckline is dropped 35 mm) and its top edge slopes down and out, so the front reads as a funnel on the collarbones
    rather than a stand; zipped it would close in a V (`close-collar-front-pieces.png`, `clay-her-left.png`). OPEN:
-   put to the user.
+   put to the user, who asked for all four to be fixed. Tried: the front neckline at 20 and 28 mm (drapes y, z)
+   folded the fronts over at the neck, as these fronts have no bust dart; kept at 35 mm. My own estimate, not
+   measured: a real bomber's front neck drops about 7-9 cm below the shoulder's neck point, so its collar too sits
+   lower at the front, and worn open its ends part.
 2. The collar's end and the front edge meet with a step (her left, about 10 mm; a smaller kink at her right), and
-   the painted zip jogs there (`close-collar-ends-and-zip-top-pieces.png`, `textured-5/lapels.png`, `collar.png`).
-   OPEN: put to the user.
+   the painted zip jogs there (`close-collar-ends-and-zip-top-pieces.png`, `textured-5/lapels.png`, `collar.png`). Fixed: the tab at her left laid back on the end edge
+   (collar_ends); her right shares its corner with the front. Where the front's edge turns up into the collar the zip
+   bends, a few mm sideways on each side (`textured-8/collar.png`): left for the user to judge in game.
 3. The collar's rib lines fan and cross low on the collar, and no seam line is painted where it joins the neckline
-   (`textured-5/collar.png`). OPEN, texture.
+   (`textured-5/collar.png`). Fixed: wales painted along the collar, straight up from
+   the seam, inside and out, and a stitched seam at the neckline (`textured-7/collar.png`).
 4. The cuffs are straight tubes as wide as the sleeve's end, standing clear of the wrist; a rib cuff is cut smaller
-   and snug (`close-cuff-her-right.png`). OPEN (unchanged since 1.0.0.27).
+   and snug (`close-cuff-her-right.png`). Fixed: cut 155 mm (drape xc), then its wrist
+   edge tapered to 0.85 of its top (drape xd, `drape-xd/cuff_l.png`).
 Could not judge: a separating zip's box at the hem (it is painted: `textured-5/torso.png`), the hem band's fold, the
 lining's join at the front edge, the patch's stitching.
 Differences from the source it listed: one owl on the back where the source has several; a narrower white sleeve
 stripe; the collar splaying at the front; the jacket ending a little above the belt; slimmer sleeves.
+
+Fourth pass, on drape xd as built (`renders-mesh-7/`, `textured-8/`, `posed-ELF_F-sprint-5/`), the build stamped below.
+Sound: what it is, the opening (the painted box and pin seen), no cords, the fronts bridging under the bust, nothing
+shifting in the sprint. OPEN, for the user to judge in game (the user asked for the first review's four faults to be
+fixed; what is left of them and what is new):
+1. The collar's top slopes down to the front, its front ends lower than its back: the front neckline sits 35 mm down
+   because shallower ones fold the fronts (drapes y, z), so the band is lower there.
+2. The zip bends a few mm sideways where the front's edge turns up into the collar, both sides.
+3. The cuff still reads as a tube from the sleeve, slightly open at the wrist end (`close-cuff-her-left-end-on.png`);
+   the sleeve's 223 mm end is gathered into its 155 mm top.
+4. New: the cuffs' and hem band's lower edges end in a square ring where a folded rib is rounded (the rim is `shell`'s
+   flat wall; the collar's top reads rounded).
+5. Still open from 1.0.0.27: the sleeve stripe's ragged edges; the point at her left sleeve head.
+Could not judge: the collar's fold (a section at the nape), its front-top corners (the zip's painted top or mesh),
+specks near the collar seam, the front edge's finish inside, the patch's stitching.
+
+Second pass, on drape xc with the collar's end shifted 3.7 mm (`renders-mesh-5/`, `textured-6/`,
+`posed-ELF_F-sprint-3/`): the zip broke sideways at the collar seam with "a small pink tab" at her left (the shift had
+opened MD's unsewn seam end; replaced by laying the tab back, below); the cuffs still a tube off the wrist (tapered,
+drape xd); no slider or pin seen at the hem (they are painted: a 26 mm steel box at her left, a 10 mm pin at her right,
+on the hem band's front ends); the collar's inside coarse knit where the outside is rib (fixed: rib inside too). Could
+not judge: the sleeve stripe's ragged edges (OPEN since 1.0.0.27, for the user in game).
+
+Third pass, on the tab fix and the rib inside (`renders-mesh-6/`, `textured-7/`, `posed-ELF_F-sprint-4/`): the zip still
+bends a few mm at the collar seam on both sides (the front's edge turning up into the collar; OPEN, small, for the user
+in game); the cuff's opening still flared (drape xd); the point at her left sleeve head (OPEN since 1.0.0.27). Sound: the
+collar stands clear of the neck, the hem band ends cleanly, every edge has thickness.
 
 The 1.0.0.27 review:
 
@@ -161,5 +201,5 @@ Differences from the source it listed: one patch on the back where the source ha
 where the source has a broad front panel; the source's collar taller and softer.
 
 <!-- audited-meshes
-HUM_F.glb fd78659f02349e66fbb7f0943f54d3407b799e804337e5279efd8fcd3d26c469
+HUM_F.glb 52391b52bfa575e38c6eb94973643700429e4d79401fb416bf2d124d7d1f5d3d
 -->

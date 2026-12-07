@@ -46,10 +46,10 @@ import ho_patch  # noqa: E402
 ARGS = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
 OPT = dict(a[2:].split("=", 1) for a in ARGS if a.startswith("--") and "=" in a)
 SAVE = "--save" in ARGS
-MD_OBJ = Path(OPT.get("md-obj", str(ROOT / "reference/game/hello-owlie/md-jacket/drape-xc-600.obj")))
+MD_OBJ = Path(OPT.get("md-obj", str(ROOT / "reference/game/hello-owlie/md-jacket/drape-xd-600.obj")))
 T0 = time.time()
 MM, CM, H0 = 0.001, 0.01, 0.0068
-REVIEW = ROOT / "projects/hello-owlie-jacket-md/review"
+REVIEW = ROOT / "projects/hello-owlie-jacket/review"     # the outfit's jacket since 1.0.0.29 (the user, 2026-12-07); the trials in hello-owlie-jacket-md/review
 Z = lambda h_cm: h_cm * CM - H0
 report = dict(md_obj=MD_OBJ.name)
 
@@ -133,13 +133,12 @@ report["back_pits"] = fill_pits(sheet, piece_of, names)
 
 
 # ---- the collar's ends flush with the front edges -------------------------------------------------------------------
-def align_collar_ends(sheet, piece_of, names, fade=50 * MM):
-    """A maker sews the collar's end flush with the front's edge, so the zip tape runs on in one line. MD left each end
-    a few mm off its front's edge (a seam end unsewn: the garment review, 2026-12-07, "the collar end ... sticks out past
-    the body's front edge, leaving a notch and step"). Per side: the front edge's top point T and its direction over the
-    top 30 mm; the collar's end edge (its open edge nearest the centre front, per 4 mm of height) and its foot B; the
-    collar moved across (x, y) by T's line minus B, in full along the end edge, fading to nothing `fade` into the collar.
-    Only vertices of the collar alone move."""
+def align_collar_ends(sheet, piece_of, names):
+    """A maker sews the collar's end flush with the front's edge, so the zip tape runs on in one line. MD left a tab: at
+    her left the collar's end edge runs on past the corner it shares with the front, a vertex 4 mm out and below it (the
+    garment review, 2026-12-07: "a small pink tab sticking out", the zip line breaking there). Per side, every vertex of
+    the collar alone on its end edge lower than 3 mm above that corner is laid on the line from the corner to the end
+    edge's first vertex above that. (Moving the whole end across instead opened MD's unsewn seam end into a slit.)"""
     fo_ = {}
     for fi, f in enumerate(sheet.faces):
         for k in range(len(f)):
@@ -157,29 +156,23 @@ def align_collar_ends(sheet, piece_of, names, fade=50 * MM):
     for sgn, front in ((1, "Front L"), (-1, "Front R")):
         fe = [v for v, n in ov.items() if front in n and abs(P[v][0]) < 0.08]
         T = max(fe, key=lambda v: P[v][2])
-        below = [v for v in fe if P[T][2] - 0.035 < P[v][2] < P[T][2] - 0.025]
-        Lw = P[below].mean(0) if below else P[T] - np.array([0, 0, 0.03])
-        d = (P[T] - Lw) / np.linalg.norm(P[T] - Lw)
-        ce = [v for v, n in ov.items() if "Collar" in n and sgn * P[v][0] > 0 and abs(P[v][0]) < 0.08]
-        zs = [P[v][2] for v in ce]
-        end = []
-        for zb in np.arange(min(zs), max(zs) + 1e-9, 4 * MM):
-            inbin = [v for v in ce if zb <= P[v][2] < zb + 4 * MM]
-            if inbin:
-                end.append(min(inbin, key=lambda v: sgn * P[v][0]))
-        B = min(end, key=lambda v: P[v][2])
-        tgt = P[T] + d * (P[B][2] - P[T][2]) / max(d[2], 1e-6)
-        delta = tgt - P[B]
-        delta[2] = 0.0
-        E = P[end]
-        moved = 0
-        for v in range(len(P)):
-            if vp[v] == {"Collar"} and sgn * P[v][0] > 0:
-                w = max(0.0, 1 - float(np.min(np.linalg.norm(E - P[v], axis=1))) / fade)
-                if w > 0:
-                    sheet.verts[v] = Vector(P[v] + delta * w)
-                    moved += 1
-        out[front] = dict(step_mm=round(float(np.linalg.norm(delta)) / MM, 1), moved=moved, end_vertices=len(end))
+        ends = [v for v, n in ov.items() if vp[v] == {"Collar"} and sgn * P[v][0] > -0.005 and np.linalg.norm(P[v] - P[T]) < 0.04]
+        low = [v for v in ends if P[v][2] < P[T][2] + 3 * MM]
+        up = [v for v in ends if P[v][2] >= P[T][2] + 3 * MM]
+        moved = []
+        if low and up:
+            U = P[min(up, key=lambda v: P[v][2])]
+            for v in sorted(low, key=lambda v: P[v][2]):
+                t = 0.5 if len(low) == 1 else 0.25 + 0.5 * sorted(low, key=lambda w: P[w][2]).index(v) / (len(low) - 1)
+                q = P[T] + t * (U - P[T])
+                # off the line 1.5 mm, toward the nearest inner vertex of the collar: on it, the tab's one face
+                # (corner, tab, next) is flat, and the export refuses a zero-area triangle
+                inner = np.array([w for w in range(len(P)) if vp[w] == {"Collar"} and w not in ov])
+                k_ = inner[np.argmin(np.linalg.norm(P[inner] - q, axis=1))]
+                q = q + 1.5 * MM * (P[k_] - q) / np.linalg.norm(P[k_] - q)
+                moved.append(round(float(np.linalg.norm(q - P[v])) / MM, 1))
+                sheet.verts[v] = Vector(q)
+        out[front] = dict(tab_vertices=len(low), moved_mm=moved)
     return out
 
 

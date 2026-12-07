@@ -315,7 +315,7 @@ if ITEM == "jacket" and "HO_Jacket" in names:
         # the shawl collar turned down shows its lining: lining texels high up that face away from the body
         radial = np.stack([P[:, 0], P[:, 1] + 0.012, np.zeros(n)], 1)
         radial /= np.maximum(np.linalg.norm(radial, axis=1), 1e-9)[:, None]
-        turned = (piece == pj) & (region == 101) & (zc > 138.0) & ((N * radial).sum(1) > 0.2)
+        turned = (piece == pj) & (region == 101) & (zc > 138.0) & ((N * radial).sum(1) > 0.2) & ~md_collar   # the stand collar is rib inside too
         mat[turned] = "collarin"
         log("MD pieces: sleeve %d cuff %d band %d turned collar %d texels" % (md_sleeve.sum(), md_cuff.sum(), md_band.sum(), turned.sum()))
     # Small pink hearts scattered on the white. Only WHOLE hearts: the first print (1.0.0.1) was cut at every edge of a
@@ -464,28 +464,41 @@ if ITEM == "jacket" and "HO_Jacket" in names and (BASE_J or md_names):
                         adj[a_].append((b_, w_))
                         adj[b_].append((a_, w_))
                 s_, e_ = (int(bv[np.argmin(np.linalg.norm(cw[bv] - q_, axis=1))]) for q_ in (pts_[0], pts_[-1]))
-                dist_, prev_, heap_ = {s_: 0.0}, {}, [(0.0, s_)]
-                while heap_:
-                    d0, u_ = heapq.heappop(heap_)
-                    if u_ == e_:
-                        break
-                    if d0 > dist_.get(u_, np.inf):
-                        continue
-                    for v_, w_ in adj[u_]:
-                        if d0 + w_ < dist_.get(v_, np.inf):
-                            dist_[v_], prev_[v_] = d0 + w_, u_
-                            heapq.heappush(heap_, (d0 + w_, v_))
-                if e_ not in dist_:
-                    r_ = np.array(list(dist_))
-                    k_ = r_[np.argmin(np.linalg.norm(cw[r_] - cw[e_], axis=1))]
-                    log("zip edge", side_, "UNREACHED: nearest reached %.1f mm from the end, at z %.0f; end z %.0f; start z %.0f" % (
-                        1000 * np.linalg.norm(cw[k_] - cw[e_]), 1000 * cw[k_, 2], 1000 * cw[e_, 2], 1000 * cw[s_, 2]))
-                    raise SystemExit(1)
-                chain = [e_]
-                while chain[-1] != s_:
-                    chain.append(prev_[chain[-1]])
+                def walk_(src_, stop_):
+                    dist_, prev_, heap_ = {src_: 0.0}, {}, [(0.0, src_)]
+                    while heap_:
+                        d0, u_ = heapq.heappop(heap_)
+                        if u_ == stop_:
+                            break
+                        if d0 > dist_.get(u_, np.inf):
+                            continue
+                        for v_, w_ in adj[u_]:
+                            if d0 + w_ < dist_.get(v_, np.inf):
+                                dist_[v_], prev_[v_] = d0 + w_, u_
+                                heapq.heappush(heap_, (d0 + w_, v_))
+                    return dist_, prev_
+
+                def back_(prev_, src_, v_):
+                    c_ = [v_]
+                    while c_[-1] != src_:
+                        c_.append(prev_[c_[-1]])
+                    return c_
+
+                dist_, prev_ = walk_(s_, e_)
+                if e_ in dist_:
+                    chain = back_(prev_, s_, e_)
+                    gap_ = 0.0
+                else:
+                    # the edge broken somewhere (where the collar's end meets the front): walk from both ends and join
+                    # the two at their nearest points with a straight piece
+                    dist2_, prev2_ = walk_(e_, -1)
+                    r1_, r2_ = np.array(list(dist_)), np.array(list(dist2_))
+                    D_ = np.linalg.norm(cw[r1_][:, None] - cw[r2_][None], axis=2)
+                    i_, j_ = np.unravel_index(np.argmin(D_), D_.shape)
+                    gap_ = float(D_[i_, j_])
+                    chain = back_(prev2_, e_, int(r2_[j_]))[::-1] + back_(prev_, s_, int(r1_[i_]))
                 segs += [(chain[k_], chain[k_ + 1]) for k_ in range(len(chain) - 1)]
-                log("zip edge", side_, "%.0f mm" % (1000 * dist_[e_]), "x %.0f..%.0f mm, z %.0f..%.0f mm" % (1000 * cw[chain, 0].min(), 1000 * cw[chain, 0].max(), 1000 * cw[chain, 2].min(), 1000 * cw[chain, 2].max()))
+                log("zip edge", side_, "%.0f mm, joined over %.1f mm" % (1000 * float(np.linalg.norm(np.diff(cw[chain], axis=0), axis=1).sum()), 1000 * gap_), "x %.0f..%.0f mm, z %.0f..%.0f mm" % (1000 * cw[chain, 0].min(), 1000 * cw[chain, 0].max(), 1000 * cw[chain, 2].min(), 1000 * cw[chain, 2].max()))
             segs = np.array(segs)
             Aa, Bb = cw[segs[:, 0]], cw[segs[:, 1]]
             ed = np.full(len(cz), np.inf)
@@ -808,7 +821,7 @@ if ITEM == "jacket" and "HO_Jacket" in names:
     # into the body with no seam (garment review of 1.0.0.28, 2026-12-07). Along the collar: the angle round a vertical
     # axis through the neck (0 at the centre back, the open front at +-pi) times the band's mean radius. Pitch [mine].
     if md_names and "Collar" in md_names:
-        cs_ = np.flatnonzero(md_collar & (mat == "rib") & (region == 100))
+        cs_ = np.flatnonzero(md_collar & (mat == "rib") & np.isin(region, (100, 101, 102)))     # outside, inside and fold: rib folded double
         zs_ = globals().get("zip_sel")
         if zs_:
             cs_ = np.setdiff1d(cs_, np.concatenate([zs_["tape"], zs_["teeth"], zs_["gaps"]]))

@@ -19,15 +19,15 @@
  },
  "close_up": {
   "HUM_F_ARM_HelloOwlieJacket_Body": 86792,
-  "HUM_F_ARM_HelloOwlieJacket_Jacket": 9650
+  "HUM_F_ARM_HelloOwlieJacket_Jacket": 25099
  },
  "seen": {
-  "HUM_F_ARM_HelloOwlieJacket_Body": 46128,
-  "HUM_F_ARM_HelloOwlieJacket_Jacket": 9034
+  "HUM_F_ARM_HelloOwlieJacket_Body": 44108,
+  "HUM_F_ARM_HelloOwlieJacket_Jacket": 19624
  },
  "kept": {
-  "HUM_F_ARM_HelloOwlieJacket_Body": 55089,
-  "HUM_F_ARM_HelloOwlieJacket_Jacket": 9513
+  "HUM_F_ARM_HelloOwlieJacket_Body": 50754,
+  "HUM_F_ARM_HelloOwlieJacket_Jacket": 21950
  },
  "levels": [
   {
@@ -35,8 +35,8 @@
    "tolerance_mm": 0.75,
    "meshes": {
     "HUM_F_ARM_HelloOwlieJacket_Body": {
-     "triangles": 20087,
-     "vertices": 18643,
+     "triangles": 18720,
+     "vertices": 17596,
      "surface_mm": [
       0.07,
       0.55,
@@ -45,11 +45,11 @@
      "texture_mm": [
       0.03,
       0.34,
-      0.66
+      0.65
      ],
      "posed_mm": {
       "walk-a": [
-       0.55,
+       0.56,
        0.94
       ],
       "walk-b": [
@@ -57,11 +57,11 @@
        0.93
       ],
       "sprint-a": [
-       0.63,
+       0.64,
        1.18
       ],
       "sprint-b": [
-       0.61,
+       0.62,
        1.06
       ]
      },
@@ -69,61 +69,61 @@
      "bones": 15
     },
     "HUM_F_ARM_HelloOwlieJacket_Jacket": {
-     "triangles": 5619,
-     "vertices": 3639,
+     "triangles": 10788,
+     "vertices": 7296,
      "surface_mm": [
-      0.0,
-      0.28,
-      0.65
+      0.05,
+      0.54,
+      0.92
      ],
      "texture_mm": [
-      0.0,
-      0.05,
-      0.16
+      0.01,
+      0.28,
+      0.58
      ],
      "posed_mm": {
       "walk-a": [
-       0.29,
-       0.65
+       0.58,
+       0.92
       ],
       "walk-b": [
-       0.3,
-       0.65
+       0.58,
+       0.92
       ],
       "sprint-a": [
-       0.3,
-       0.65
+       0.55,
+       0.95
       ],
       "sprint-b": [
-       0.3,
-       0.65
+       0.56,
+       0.94
       ]
      },
-     "pixels_99": 0.19,
-     "bones": 19
+     "pixels_99": 0.36,
+     "bones": 18
     }
    },
-   "triangles": 25706,
+   "triangles": 29508,
    "come_through": {
-    "rest": 64,
-    "walk-a": 61,
-    "walk-b": 64,
-    "sprint-a": 79,
-    "sprint-b": 77
+    "rest": 83,
+    "walk-a": 82,
+    "walk-b": 83,
+    "sprint-a": 97,
+    "sprint-b": 97
    },
    "skin_crossings": {
-    "rest": 159,
-    "walk-a": 195,
-    "walk-b": 185,
-    "sprint-a": 287,
-    "sprint-b": 233
+    "rest": 6,
+    "walk-a": 114,
+    "walk-b": 120,
+    "sprint-a": 335,
+    "sprint-b": 266
    },
    "skin_crossings_close_up_mesh": {
-    "rest": 167,
+    "rest": 17,
     "walk-a": 210,
-    "walk-b": 196,
-    "sprint-a": 350,
-    "sprint-b": 240
+    "walk-b": 202,
+    "sprint-a": 531,
+    "sprint-b": 394
    }
   },
   {
@@ -131,95 +131,95 @@
    "tolerance_mm": 1.75,
    "meshes": {
     "HUM_F_ARM_HelloOwlieJacket_Body": {
-     "triangles": 13893,
-     "vertices": 14402,
+     "triangles": 13055,
+     "vertices": 13686,
      "surface_mm": [
       0.15,
-      1.09,
+      1.12,
       2.18
      ],
      "texture_mm": [
       0.06,
-      0.64,
-      266.52
+      0.61,
+      266.18
      ],
      "posed_mm": {
       "walk-a": [
-       1.11,
+       1.14,
        2.12
       ],
       "walk-b": [
-       1.11,
+       1.13,
        2.14
       ],
       "sprint-a": [
-       1.25,
+       1.29,
        3.07
       ],
       "sprint-b": [
-       1.21,
+       1.24,
        2.32
       ]
      },
-     "pixels_99": 0.37,
+     "pixels_99": 0.38,
      "bones": 15
     },
     "HUM_F_ARM_HelloOwlieJacket_Jacket": {
-     "triangles": 4713,
-     "vertices": 3097,
+     "triangles": 7195,
+     "vertices": 5321,
      "surface_mm": [
-      0.02,
-      0.55,
-      0.96
+      0.16,
+      1.31,
+      2.6
      ],
      "texture_mm": [
-      0.01,
-      0.31,
-      0.89
+      0.07,
+      0.72,
+      1.35
      ],
      "posed_mm": {
       "walk-a": [
-       0.55,
-       0.96
+       1.31,
+       2.51
       ],
       "walk-b": [
-       0.55,
-       0.96
+       1.31,
+       2.48
       ],
       "sprint-a": [
-       0.55,
-       0.96
+       1.31,
+       2.7
       ],
       "sprint-b": [
-       0.55,
-       0.96
+       1.31,
+       2.55
       ]
      },
-     "pixels_99": 0.18,
-     "bones": 19
+     "pixels_99": 0.44,
+     "bones": 18
     }
    },
-   "triangles": 18606,
+   "triangles": 20250,
    "come_through": {
-    "rest": 104,
-    "walk-a": 115,
-    "walk-b": 115,
-    "sprint-a": 141,
-    "sprint-b": 139
+    "rest": 111,
+    "walk-a": 124,
+    "walk-b": 120,
+    "sprint-a": 145,
+    "sprint-b": 146
    },
    "skin_crossings": {
-    "rest": 150,
-    "walk-a": 186,
-    "walk-b": 176,
-    "sprint-a": 265,
-    "sprint-b": 223
+    "rest": 6,
+    "walk-a": 114,
+    "walk-b": 113,
+    "sprint-a": 302,
+    "sprint-b": 251
    },
    "skin_crossings_close_up_mesh": {
-    "rest": 167,
+    "rest": 17,
     "walk-a": 210,
-    "walk-b": 196,
-    "sprint-a": 350,
-    "sprint-b": 240
+    "walk-b": 202,
+    "sprint-a": 531,
+    "sprint-b": 394
    }
   },
   {
@@ -227,110 +227,110 @@
    "tolerance_mm": 3,
    "meshes": {
     "HUM_F_ARM_HelloOwlieJacket_Body": {
-     "triangles": 10940,
-     "vertices": 12099,
+     "triangles": 10309,
+     "vertices": 11513,
      "surface_mm": [
-      0.23,
-      1.66,
-      3.74
+      0.24,
+      1.78,
+      3.1
      ],
      "texture_mm": [
-      0.09,
-      1.51,
-      746.52
+      0.1,
+      1.52,
+      750.81
      ],
      "posed_mm": {
       "walk-a": [
-       1.72,
-       3.68
+       1.76,
+       3.06
       ],
       "walk-b": [
-       1.7,
-       3.67
+       1.75,
+       3.03
       ],
       "sprint-a": [
-       1.87,
+       2.02,
        6.58
       ],
       "sprint-b": [
-       1.82,
+       1.97,
        6.21
       ]
      },
-     "pixels_99": 0.27,
+     "pixels_99": 0.29,
      "bones": 15
     },
     "HUM_F_ARM_HelloOwlieJacket_Jacket": {
-     "triangles": 4040,
-     "vertices": 2692,
+     "triangles": 5269,
+     "vertices": 4230,
      "surface_mm": [
-      0.09,
-      1.03,
-      2.1
+      0.29,
+      1.77,
+      3.19
      ],
      "texture_mm": [
-      0.02,
-      0.63,
-      902.95
+      0.12,
+      1.01,
+      2.04
      ],
      "posed_mm": {
       "walk-a": [
-       1.05,
-       2.05
+       1.82,
+       3.23
       ],
       "walk-b": [
-       1.04,
-       2.04
+       1.82,
+       3.15
       ],
       "sprint-a": [
-       1.05,
-       1.96
+       1.89,
+       3.84
       ],
       "sprint-b": [
-       1.04,
-       1.98
+       1.86,
+       3.8
       ]
      },
-     "pixels_99": 0.17,
-     "bones": 19
+     "pixels_99": 0.29,
+     "bones": 18
     }
    },
-   "triangles": 14980,
+   "triangles": 15578,
    "come_through": {
-    "rest": 306,
-    "walk-a": 320,
-    "walk-b": 319,
-    "sprint-a": 339,
-    "sprint-b": 331
+    "rest": 290,
+    "walk-a": 307,
+    "walk-b": 299,
+    "sprint-a": 324,
+    "sprint-b": 316
    },
    "skin_crossings": {
-    "rest": 145,
-    "walk-a": 181,
-    "walk-b": 171,
-    "sprint-a": 256,
-    "sprint-b": 217
+    "rest": 16,
+    "walk-a": 119,
+    "walk-b": 118,
+    "sprint-a": 282,
+    "sprint-b": 226
    },
    "skin_crossings_close_up_mesh": {
-    "rest": 167,
+    "rest": 17,
     "walk-a": 210,
-    "walk-b": 196,
-    "sprint-a": 350,
-    "sprint-b": 240
+    "walk-b": 202,
+    "sprint-a": 531,
+    "sprint-b": 394
    }
   }
  ],
  "skin_crossings_close_up": {
-  "rest": 154,
-  "walk-a": 198,
-  "walk-b": 183,
-  "sprint-a": 340,
-  "sprint-b": 227
+  "rest": 6,
+  "walk-a": 154,
+  "walk-b": 166,
+  "sprint-a": 432,
+  "sprint-b": 293
  },
  "patch_spots": {
-  "rest": 27355,
-  "walk-a": 27255,
-  "walk-b": 27270,
-  "sprint-a": 27087,
-  "sprint-b": 27102
+  "rest": 33557,
+  "walk-a": 33478,
+  "walk-b": 33492,
+  "sprint-a": 33292,
+  "sprint-b": 33263
  }
 }

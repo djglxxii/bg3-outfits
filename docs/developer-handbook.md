@@ -9598,3 +9598,17 @@ leg's band, 30 mm off the skin: keep a strap's own family out of what it rides o
   the source, and accepted that the items go together. When a split needs new parts to stand alone, name that cost
   before building it. Evidence: projects/harlequin-motley/review/audit.md (1.0.0.23); `create_harlequin_straps.py
   --thigh-band=1` keeps the band.
+- 2026-12-07 · Marvelous Designer · Without a bust dart, a jacket front can't take a high neckline under a stand collar
+  either: on the Hello Owlie MD jacket a front drop of 20 or 28 mm folded the fronts over at the neck (drapes y, z); 35
+  mm held. Bring the collar's seam up the neck with a dart or a shaped front, not with the drop alone.
+- 2026-12-07 · Marvelous Designer · Look at where MD left a seam end unsewn before moving cloth near it: a collar end 3.7
+  mm proud of the front was a one-vertex tab beside an unsewn 8 mm seam end; shifting the whole collar end opened that
+  into a 21.5 mm slit in the edge (a painted zip lost its path there). Laying the one vertex back on the edge fixed it,
+  1.5 mm off the line, as a vertex on the line makes a zero-area face that the export refuses
+  (`create_hello_owlie_jacket_mdtest.py`, collar_ends).
+- 2026-12-07 · Texturing · Rib on a curved band (a stand collar) painted from world space fans and crosses; paint it
+  along the band instead: the angle round the neck's axis times the band's radius, the wales straight up from the seam,
+  inside as well as out (rib is folded double), with a stitched seam where it is sewn on (`texture_hello_owlie.py`).
+- 2026-12-07 · Review · Each fresh-eyes pass on the Hello Owlie MD jacket (four on 1.0.0.28) found the last round's
+  faults fixed and a new, smaller set; after the user's four were fixed, the rest went to the user for the game
+  (projects/hello-owlie-jacket-md/review/audit.md, Independent review).

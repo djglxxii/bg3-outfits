@@ -52,9 +52,9 @@
       "detail": ""
     },
     {
-      "status": "warn",
+      "status": "ok",
       "check": "texel density",
-      "detail": "1203 texels/m at 2048; target at least 1300"
+      "detail": "1360 texels/m at 2048; target at least 1300"
     },
     {
       "status": "ok",
@@ -99,34 +99,34 @@
     {
       "status": "warn",
       "check": "faces point away from the body",
-      "detail": "7476 faces within 3 cm of the skin face into it; recalculate normals unless they are a deliberate inner rim or two-sided card"
+      "detail": "7502 faces within 3 cm of the skin face into it; recalculate normals unless they are a deliberate inner rim or two-sided card"
     }
   ],
   "metrics": {
-    "vertices": 14571,
-    "faces": 23590,
+    "vertices": 14615,
+    "faces": 23683,
     "bones": 82,
-    "uv_fill_percent": 36.0,
+    "uv_fill_percent": 45.9,
     "uv_overlap_percent": 0.0,
     "uv_folded_triangles": 0,
     "uv_triangles_wound_against_their_side": 0,
-    "texels_per_metre_at_2048": 1203,
-    "triangles": 25009,
+    "texels_per_metre_at_2048": 1360,
+    "triangles": 25099,
     "edge_length_p95_mm": 17.7,
-    "edges_over_15mm_percent": 16.9,
+    "edges_over_15mm_percent": 16.8,
     "self_intersecting_faces": 0,
     "body": "HUM_F_NKD_Body_A_Mesh",
     "rest_offset_mm": {
-      "p5": 1.1,
+      "p5": 1.2,
       "median": 12.9,
-      "p95": 43.8
+      "p95": 44.7
     },
-    "inward_facing_faces_near_body": 7476
+    "inward_facing_faces_near_body": 7502
   },
   "poses": {},
   "summary": {
     "fail": 0,
-    "warn": 5,
-    "ok": 15
+    "warn": 4,
+    "ok": 16
   }
 }
