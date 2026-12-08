@@ -11,6 +11,10 @@ fabrics and settings.
   python tools/hello_owlie_md_jacket.py measure [tag=a]
       each piece at each saved frame: stretch against the pattern, gap to the skin, how far it moved
 
+  ... body=m: on Body Type 2 (stage D, 2026-12-08): the pieces and avatar from tools/hello_owlie_md_jacket_prep_m.py
+      (reference/game/hello-owlie/md-jacket-m/), the same pattern simulated at its grade (grade.json: each piece's
+      width and height shrinkage multiplied by its across and up grade)
+
 MD (2025.2) must be open with the md-mcp listener on (port 7421).
 """
 import json
@@ -23,7 +27,10 @@ import mdsew  # noqa: E402
 from mdsew import md  # noqa: E402
 
 D = ROOT / "reference/game/hello-owlie/md-jacket"
+if any(a == "body=m" for a in sys.argv[2:]):
+    D = ROOT / "reference/game/hello-owlie/md-jacket-m"
 AVATAR = D / "avatar.obj"
+GRADE = json.loads((D / "grade.json").read_text()) if (D / "grade.json").exists() else {}
 ORDER = ["cuff_l", "cuff_r", "back", "front_l", "front_r", "sleeve_l", "sleeve_r", "collar", "hem_band",
          ]
 NAMES = {n: n.replace("_", " ").title() for n in ORDER}
@@ -117,7 +124,9 @@ def shrink_wh(fit, o):
         if n.startswith("cuff"):
             xs = [q[0] for q in O[n]["points"]]
             k = cut * 1000 / (max(xs) - min(xs))
-        out.append((round(w * k, 2), w) if o.get("cuffaxis", "w") == "w" else (w, round(w * k, 2)))
+        g = GRADE.get(n, {"u": 1.0, "v": 1.0})
+        wh = (w * k, w) if o.get("cuffaxis", "w") == "w" else (w, w * k)
+        out.append((round(wh[0] * g["u"], 2), round(wh[1] * g["v"], 2)))
     return out
 
 

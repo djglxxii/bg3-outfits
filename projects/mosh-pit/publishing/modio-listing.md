@@ -145,4 +145,4 @@ the same PublishHandle; its content is build 1.0.0.16's (`docs/validation.md`). 
 - **Live gallery, 2026-12-06** (read back from the API): 1. `moshpitoutfit-items-1920x1080.png`,
   2. `moshpitoutfit-shyndrastarchant-.png`, 3. `mosh-pit-bt1-turnaround.jpg` (Shadowheart at camp, Body Type 1),
   4. `mosh-pit-bt3-turnaround.jpg` (Echo Karlach on the same spot, Body Type 3). The two in-game turnarounds (front,
-  side, back, side, gamma 0.85 lift; `publishing/ingame-2026-12-06/`) were added on the user's word; nothing removed.
+  side, back, side, gamma 0.85 lift; `publishing/ingame-2026-12-06/`) were added on the user's word; nothing removed. If none of them is quite the colour you're after, my [Roll a Dye](https://www.nexusmods.com/baldursgate3/mods/27293) lets you mix your own and watch it on the outfit as you go. It needs BG3 Script Extender; the Mosh Pit Outfit doesn't.

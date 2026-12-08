@@ -1,4 +1,4 @@
-"""Hello Owlie Outfit, stage 7: export each item as one skinned GLB (HUM_F) (after tools/export_mosh_pit.py; the steps
+"""Hello Owlie Outfit, stage 7: export each item as one skinned GLB (the workbench's body: HUM_F, or HUM_M from hello-owlie-m.blend) (after tools/export_mosh_pit.py; the steps
 are exportlib's, which says what the export refuses). Each item is one mesh on one material. The workbench is never
 saved. Then tools/make_lods.py gives the item its distance versions.
 
@@ -46,9 +46,14 @@ if ONLY not in (None, *ITEMS):
 # review/audit.md).
 # The Marvelous Designer jacket (the outfit's jacket since 1.0.0.29, the user: "I want to go with the new jacket",
 # 2026-12-07; it carries md_pieces) is clear of the crop top at rest: none.
+# The body is the workbench's own: hello-owlie(-mdtest).blend wears HUM_F, hello-owlie-m.blend HUM_M (Body Type 2, stage E,
+# 2026-12-08), each writing art/mesh/<body>.glb beside the other
+BODY = next(o.name.split("_NKD_")[0] for o in bpy.data.objects if o.name.endswith("_NKD_Body_A_Mesh"))
 MD_JACKET = "HO_Jacket" in bpy.data.objects and "md_pieces" in bpy.data.objects["HO_Jacket"]
-JOINTS = {"boots": ({"Body": 136}, {}), "top": ({"Body": 320}, {}),
-          "jacket": ({"Body": 320}, {} if MD_JACKET else {("Body", "Jacket"): 23})}
+# Body Type 2 (hello-owlie-m.blend, 2026-12-08): the same two joints, fewer pairs as refitted: button shank 82, eye pins 150
+TOP_J = {"HUM_F": 320, "HUM_M": 232}[BODY]
+JOINTS = {"boots": ({"Body": 136}, {}), "top": ({"Body": TOP_J}, {}),
+          "jacket": ({"Body": TOP_J}, {} if MD_JACKET else {("Body", "Jacket"): 23})}
 for key, (slug, collections, meshes) in ITEMS.items():
     if ONLY in (None, key):
-        xl.export_item(ROOT / "projects" / slug, collections, meshes, body="HUM_F", material="HO_Export", joints=JOINTS[key])
+        xl.export_item(ROOT / "projects" / slug, collections, meshes, body=BODY, material="HO_Export", joints=JOINTS[key])

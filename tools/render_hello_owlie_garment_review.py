@@ -4,7 +4,12 @@ overlap, closure and strap end, and the garment alone off the body; each picture
 the workbench. After tools/render_harlequin_garment_review.py.
 
   tools\bin\blender.cmd --background reference/game/workbench/hello-owlie.blend --python-exit-code 1
-      --python tools/render_hello_owlie_garment_review.py -- item=top|jacket|boots out=<folder> [res=900]
+      --python tools/render_hello_owlie_garment_review.py -- item=top|jacket|boots out=<folder> [res=900] [with=0]
+
+On another body's workbench (hello-owlie-m.blend, Body Type 2, 2026-12-07) the body is whichever *_NKD_Body_A_Mesh the
+file holds; with=0 leaves out the pieces worn with the item (not yet fitted there). The top's and jacket's close-ups follow
+the garment (each target's nearest item vertex on the source workbench, source=<blend>, read at its new place). The boots' close-ups are placed
+through the boot refit's foot fit there (x' = 1.079 x - 0.012 y, y' = 0.071 x + 1.212 y + 0.014, its left foot).
 
 Then the labels (the system Python, with PIL):  python tools/render_hello_owlie_garment_review.py label <folder> <build>
 
@@ -174,9 +179,49 @@ def render(opts):
     for o in bpy.data.objects:
         if o.type == "ARMATURE":
             o.data.pose_position = "REST"
-    body = bpy.data.objects["HUM_F_NKD_Body_A_Mesh"]
+    body = next(o for o in bpy.data.objects if o.name.endswith("_NKD_Body_A_Mesh") and o.type == "MESH"
+                and not o.name.startswith("live_"))
     pieces = [bpy.data.objects[n] for n in ITEMS[item]]
-    worn = [bpy.data.objects[n] for n in WITH[item]]
+    worn = [bpy.data.objects[n] for n in WITH[item]] if opts.get("with", "1") != "0" else []
+    other = not body.name.startswith("HUM_F_")
+
+    # On another body, the top's and jacket's close-ups move with the garment: each target's nearest vertex of the item
+    # on Body Type 1 (the source workbench, same topology), then that vertex's offset kept on its new place.
+    src_pts = None
+    carry_map = None
+    if other and item == "jacket":
+        # the jacket is draped again on the other body (stage D, 2026-12-08): new triangles, so no vertex pairs; each
+        # target is carried by the body map instead (its closest body point carried, the offset turned)
+        import sys as _sys
+        _sys.path.insert(0, str(Path(__file__).resolve().parent))
+        import refit_to_body as _rb
+        _d = np.load(Path(__file__).resolve().parents[1] / opts.get("map", "reference/game/bodies/map_HUM_F_HUM_M.npz"))
+        _s, _t = _rb.Surface(_rb.to_blender(_d["pos_a"]), _d["tris"]), _rb.Surface(_rb.to_blender(_d["pos_b"]), _d["tris"])
+        carry_map = lambda p_: tuple(_rb.carry(np.array([p_]), _s, _t)[0][0])
+    elif other and item != "boots":
+        import numpy as _np
+        src = Path(__file__).resolve().parents[1] / opts.get("source", "reference/game/workbench/hello-owlie-mdtest.blend")
+        with bpy.data.libraries.load(str(src)) as (_a, _b):
+            _b.objects = list(ITEMS[item])
+        src_pts, new_pts = [], []
+        for o in _b.objects:
+            n_ = o.name.rsplit(".", 1)[0] if o.name not in ITEMS[item] else o.name
+            src_pts.append(_np.array([tuple(o.matrix_world @ v.co) for v in o.data.vertices]))
+            new_pts.append(_np.array([tuple(bpy.data.objects[n_].matrix_world @ v.co) for v in bpy.data.objects[n_].data.vertices]))
+            bpy.data.objects.remove(o)
+        src_pts, new_pts = _np.concatenate(src_pts), _np.concatenate(new_pts)
+
+    def placed(target):
+        if carry_map is not None:
+            return carry_map(target)
+        if src_pts is not None:
+            i = int(np.argmin(np.linalg.norm(src_pts - np.array(target), axis=1)))
+            return tuple(new_pts[i] + (np.array(target) - src_pts[i]))
+        if not (other and item == "boots"):
+            return target
+        x, y, z = target
+        s = 1 if x >= 0 else -1
+        return (s * (1.0791 * x * s - 0.0117 * y - 0.0023), 0.0707 * x * s + 1.2118 * y + 0.0144, z + 0.006)
 
     def mat(name, rgb):
         m = bpy.data.materials.new(name)
@@ -303,7 +348,8 @@ def render(opts):
         if opts.get("only") and opts["only"] not in name:
             continue
         o_ = extra[0] if extra else {}
-        shown = on - {bpy.data.objects[n] for n in o_.get("hide", ())}
+        shown = on - {body if n == "HUM_F_NKD_Body_A_Mesh" else bpy.data.objects[n] for n in o_.get("hide", ())}
+        target = placed(target)
         colours(False)
         shoot(f"close-{name}", target, d, width, shown, o_.get("cut", False))
         colours(True, o_.get("tags", False))

@@ -134,11 +134,14 @@ OPEN (passed in game as they are; for the user's word, most visible first):
 9. The belt is a single sheet with raw edges; the buckle's prongs stand forward instead of passing through holes in
    the tail, and the tail stops about 5 cm short of a loop.
 10. The mascot patch is a stiff plate whose edges sink into and stand off the top, not a sewn patch.
+14. The shorts' cut: a narrow crotch strip with no inseam; the leg openings rise to it and the turn-ups taper to
+    nothing there (garment-reviewer, 2026-12-07; "Crotch and seat").
 13. The side belt loops stand away from the body and rise above the waistband's top; the loops are single sheets with
     raw ends.
 12. The heart cut-outs have a raw edge and the denim puckers at the lower edge of her left one.
 11. The back pockets are flush with the seat, without the double denim's edge.
-6. The shorts' seat dips into the cleft at its foot and the crotch follows the body's crease; denim bridges both.
+6. FIXED 2026-12-07 (the user: "Yes fix the crotch for both"): the shorts' seat dipped into the cleft at its foot and
+   the front followed the body's crease in a V; both now span ("Crotch and seat", below).
 7. Rigid hardware on the front of the hip sinks into the lifted thigh in the sprint (tab 27 mm, metal 21-26, belt and
    loops 14-17). Mostly the pose's (the body crosses itself 1121 times in the human sprint); seen at speed only.
 
@@ -177,6 +180,168 @@ Differences from the source it listed: the crop top's colour (dyed in game), the
 (the pack's 3.4 cm read), the shorts' legs closer to the thigh, heart cut-outs where the source has small embroidered
 motifs (the user's choice, 2026-11-30), the square ring on the band (as in the source).
 
+## Crotch and seat (fault 6), 2026-12-07
+
+The user: "Yes fix the crotch for both. The male genitalia should be evident in such tight shorts". `tools/fit_hello_owlie_crotch.py`
+on `hello-owlie.blend` and `hello-owlie-mdtest.blend` (identical shorts), then `skin_hello_owlie.py --items=top`.
+Evidence: `renders-crotch/` (92 views plus six `close-crotch-*` views of the shorts alone), `construction-check.json`,
+`audit-poses-HUM_F.json`, `audit-poses-ELF_F.json`, `projects/hello-owlie/review/stage4-weights.json`.
+
+- What was wrong, measured: in horizontal sections the front dipped in a V at the centre from 10 to 40 mm above the
+  crotch's lowest point (up to 33 mm inside the span across it), following the body's own notch; the seat's foot dipped
+  into the cleft (20 mm). Front-to-back sections showed the gusset itself was right.
+- The fix: the front and back panels are read as height fields and each row comes out to its convex hull across the
+  centre line (the tape line), in six passes, never past it. Rows through the fork, where a ray down the centre line
+  passes between the thighs, are left: there the front really turns into the gap (spanning them pulled the walls into
+  a cupped dimple). The hems hold still (the fringe is sewn on them); the moved cloth is relaxed. The shorts moved up to
+  13.4 mm (335 vertices); fly, back pockets and yoke ride the panel (up to 3.7 mm).
+- After: no V at the front, the seat spans the cleft to the hems (`close-crotch-front`, `-back`, `-backbelow`); what is
+  left at the bottom is the fork itself, the cloth turning in between the thighs.
+- Checks: 0 faces through the body, smallest gap 1.97 mm (unchanged); between pieces only the 8 fringe faces on the
+  hem that were there before; construction check 0 fail, 18 warn, 19 ok (unchanged). Synthetic poses: walk 631, stride
+  922, sit 2255 crossing pairs (1.0.0.26: 636, 906, 2239). Loops: unchanged but the sprint, where the lifted thigh
+  meets the front of the shorts (fault 7): human 15.0 -> 16.1 mm, elf 14.2 -> 15.7.
+- Independent review (garment-reviewer, `renders-crotch/`, the source picture, one line): it still reads "a groove at the
+  bottom of the fly" and the seat "at the bottom" following the cleft. Both are the fork rows, left on purpose (above).
+  New, about the cut, not this fix: the crotch is a narrow strip with no inseam, the leg openings rise in a curve to
+  meet it and the turn-ups taper to nothing there; a maker would give a flat crotch several cm wide and a 3-5 cm
+  inseam so the leg openings stay level (fault 14, for the user's word: it means recutting the shorts, and with it
+  their UVs and maps). Repeated from before: back pockets flush (11), patch edge (10), heart cut-outs (12), the fly
+  without an opening (question B).
+
+## Body Type 2 (HUM_M), stage C, 2026-12-07
+
+The same item carried to Body Type 2 (`projects/hello-owlie/review/body-type-m-plan.md`; the user: "Independent
+reviewer acceptance is encouraging. Proceed"). `reference/game/workbench/hello-owlie-m.blend` is now made in one run of
+`tools/refit_to_body.py` carrying the boots and this item from `hello-owlie-mdtest.blend` (options and numbers:
+`body-type-m-refit.json`; the boots come out identical to stage B, 0.0000 mm), then two corrections,
+`tools/fit_hello_owlie_garter_ends.py` and `tools/fit_hello_owlie_top_m.py`, then `skin_hello_owlie.py --items=top,boots`.
+Evidence: `body-type-m-C1/` (92 views, `render_hello_owlie_garment_review.py item=top`, the close-ups following the
+garment), `body-type-m-C1-compare.png` (Body Type 1 above, 2 below), `body-type-m/construction-check.json`,
+`body-type-m/audit-poses-HUM_M.json` and `audit-poses-ELF_M.json`, `projects/hello-owlie/review/stage4-weights-HUM_M.json`,
+and measurements on the workbench.
+
+**How it was carried.** The cloth by the body map, smoothed over 8 mm and pushed back to its own clearance
+(`--spatial --body-clear`); the shorts' waist facing as a layer on the shorts (`--layers=HO_Cutoffs:4`: one face
+crossed the waistband otherwise); belt and garter straps keep their width (`--ribbons`); pockets, fly, yoke, fringe on
+the shorts, loops on belt and shorts, eyelets and buckle on the belt; the garter metal and hearts rigid and carried on
+the strap they are threaded on (on the body's field the hanger's metal crossed the strap in 320 faces). The patch is
+carried as cloth on the knit (held rigid it cut the flatter chest, 385 faces). Then:
+- the garters' ring ends (`fit_hello_owlie_garter_ends.py`): the elastic band, carried round the thicker thigh (22 mm
+  wider), grew and pulled its looped ends 3 mm off the rigid O-ring (206 faces through it). Each end now moves from its
+  Body Type 1 places as a hinge: ring, strap's turned end and charm as one solid, each loop and its rivet turned about
+  its own side wire (8 deg) to meet the carried band, blended back over 35-50 mm (strap 55-70); the lower keeper takes
+  the strap's motion; the whole end lifted 2 mm along the ring's normal so the keeper's back wire clears the thigh.
+- the crop top (`fit_hello_owlie_top_m.py`): the hem kept the bust's lower curve, 16 mm higher at the front; it is
+  levelled at Body Type 1's distance over the navel (93 mm: navel 1.176 -> 1.219 m), the shift smoothed round the body
+  and faded out 60 mm above the band, the gap off the body restored as a smoothed field. The patch, grown with the knit
+  to 72.9 x 104.5 mm, is scaled back to Body Type 1's 66.5 x 91.0 on the chest and laid over the knit by the knit's
+  height under it.
+At rest every piece is clear of the body (smallest gaps: crop top 0.65 mm, garters 1.31, garter metal 1.70, shorts
+2.61) and of each other, but for the declared crossings: the button's shank in the waistband (82 pairs) and the eye
+pins' stems in the hearts (150).
+
+### Design (Body Type 2)
+- What it is and its part of the costume: unchanged (Design, above): the top half, the camp clothes; the same design
+  on the masculine body, as the plan says (question 1), not a men's cut.
+- Could it be made, what each piece is for: unchanged; every piece, count and size kept. Hardware keeps its size
+  (rigid); the patch is 66.5 x 91.0 mm as on Body Type 1; the belt keeps its width and eyelet count, longer round the
+  hips; the straps keep their width, top 106.9 cm and foot 79.6 cm (Body Type 1 104.6 and 78.4).
+- When he moves (the game's loops, deepest vertex inside the body; Body Type 1 in brackets, which passed in game):
+  human idle, the crop top 5.9 mm at the side under the arm, where the arm enters the side (0); elf idle 6.9 (6.8);
+  walk 1.8 / 5.6 (0 / 4.1); run, the large heart 6.4 / 8.6 into the lifting thigh (5.1 / 5.8), inside its own 18 mm;
+  sprint: the hearts 28.8 / 28.4 (9.7 / 18.7), garters 6.9 / 13.0 (27.4 / 25.3), metal 15.7 / 12.1 (21.5 / 25.7), shorts
+  10.4 / 11.4 (15.0 / 14.2), belt 17.6 elf (13.8 / 17.5): fault 7, the lifted thigh crossing the front of the hip.
+  The same class and size as Body Type 1; not changed [mine], to be seen in game.
+
+### Fit (Body Type 2)
+- What hangs and what is tight: unchanged.
+- Hull depth: at the front the knit now bridges the sternum (front centre 2.3 mm outside the tape line): the chest half
+  of fault 2 is gone. At the back it follows the spine's groove between the shoulder blades, deepest 20.0 mm at 1.44 m
+  (Body Type 1 15.0): the back half of fault 2, open for the user's word. The construction check's deepest, 22.5 mm,
+  is that point. The knit shows the chest's form, the nipples included, as it shows the bust on Body Type 1.
+- Hem: level, its foot at 1.309-1.314 m all round, 93 mm over the navel (Body Type 1 1.269-1.271, 93 mm).
+- Shorts: room at the crotch, smallest gap 3.4 mm, median 9.5 within 30 mm of the centre line (Body Type 1 2.8, 9.4);
+  the crotch from below follows the crease as on Body Type 1 (fault 6). Leg hems at 0.93 m (0.91).
+- Belt: on the tape line (8.6 mm outside), 17.7 mm higher at the back than the front, as on Body Type 1 (18.3).
+- Thigh bands: level on the thigh, 1.3 mm off the skin at least; straps taut.
+- Joints: unchanged; the knee is below the band.
+
+### Construction (Body Type 2)
+The rows of the Body Type 1 table hold unchanged: the same pieces, joins and finishes, carried. The ring ends were put
+back together as built (loops round the side wires, rivets through both layers, strap round the top wire and back up
+through the lower keeper). `body-type-m/construction-check.json`: 0 fail, 18 warn, 19 ok, the same checks as Body Type
+1's, each answered there (patches on the cloth, the shorts' turned waistband, the fringe, faults 9, 10, 11, 13). The
+patch now lies on the knit as a sewn patch would (fault 10's plate edges no longer sink in or stand off).
+
+### Opening (Body Type 2)
+Unchanged.
+
+### Independent review (Body Type 2)
+2026-12-07, the garment-reviewer agent, the 92 renders of `body-type-m-C1/` beside fresh Body Type 1 renders of the same
+views and the source picture, without this record. It called three findings new on Body Type 2; checked on the mesh:
+1. The shoulder straps sit near the outer point of the broader shoulders and could slide off. Measured: the strap's
+   centre is at the same share of the way to the shoulder joint as on Body Type 1 (0.67, Body Type 1 0.66: x 137 of 204
+   mm, 101 of 152), but Body Type 2's shoulder top is broader and flatter, so its outer edge is about 25 mm from where
+   the shoulder turns down (Body Type 1 about 57). A design point: for the user (bring the straps 15-20 mm in toward the
+   neck, or keep the proportion). The user: "I'll go with your recommendations as long as it looks natural". Done
+   (`fit_hello_owlie_top_m.py` step 3): the top's upper part slides 18 mm toward the neck over each shoulder, fading
+   out 120 mm below the strap's top and within 30-80 mm of the centre line, then back to its gap off the body (a
+   smoothed field). The strap's centre is now 122 mm out (was 137), its outer edge about 39 mm from where the
+   shoulder turns down; the neckline and armholes narrow with it. 0 crossings, crop top 0.65 mm off the body at
+   least, the loops unchanged (idle 5.9 / 6.9 mm at the armpit), construction check the same. Renders redone.
+2. The patch "partly sunk", edges fading: not so. Its face stands 1.52-1.62 mm over the knit all round (Body Type 1
+   1.58-1.62); on the flatter chest the clay light gives its edge less shadow. Not changed.
+3. The front hem "ripples" seen from above: the hem's fold is smooth across the front, 3 mm off the body and 10 at the
+   centre line (Body Type 1 3 and 9); the waviness from above is the knit's outline over the bottom of the pecs and the
+   ribs, which a snug knit shows. Not changed.
+Shared with Body Type 1 (OPEN faults there, for the user's word): the garter strap's top held by the eye pin (question
+A), the seat in the cleft and the crotch in the crease (fault 6, the crotch a little narrower here), the belt tail and
+buckle prongs (fault 9), the heart cut-outs (fault 12). Could not judge: back pockets, pocket bags, the fly, the
+armhole lining's thickness (sections too oblique), nipples under a textured knit. Differences from the source: as Body
+Type 1's, plus a neckline closer to a V on the broader chest.
+
+Second pass, 2026-12-07, after the straps moved in (the same agent brief, fresh, the redone renders): the straps "sit
+on the slope of the shoulder muscle and would stay up"; the neckline and armholes "look natural on this body". New
+findings, checked:
+1. The crotch pulled into a groove between the thighs, reading worse on a masculine body: fault 6 (shared, narrower
+   here; smallest gap 3.4 mm, median 9.5). Open for the user's word, as on Body Type 1.
+2. The knit between chest and hem band "lumpy, sinking under the pecs": not so. From the hem band's top to 95 mm above
+   it the front lies wholly outside the tape line (median 8 mm outside, deepest point 3.4 mm outside; Body Type 1 up to
+   8 mm inside). The waviness from above is shading on the knit. Not changed.
+The rest it found is shared with Body Type 1 and open there (patch edge, fault 10; buckle prongs, fault 9; the cuff's
+sliver at the side seam, the fringe band; the upper keeper round one layer of strap, as built). Could not judge: the
+lining's thickness, the tab's top, the fly, the straps with the arms raised (the synthetic arms-raised pose: 232
+crossing pairs on Body Type 2, 323 on Body Type 1).
+
+### Crotch and pouch (Body Type 2), 2026-12-07
+The workbench made again from the fixed Body Type 1 shorts (refit, garter ends, top, then `fit_hello_owlie_crotch.py`,
+then `skin_hello_owlie.py --items=top,boots`). Evidence: `body-type-m-C2/` (92 views plus six `close-crotch-*`),
+`body-type-m/construction-check.json`, `body-type-m/audit-poses-HUM_M.json`, `-ELF_M.json`, `stage4-weights-HUM_M.json`.
+- Bridge: carried through the map the front came over with a 6.6 mm dip and the seat 17.3 mm; the same pass spans both.
+- Pouch: the base body has none (the game's genitals are a separate mesh). Larian's Body Type 2 underwear
+  (HUM_M_CLT_Humans_Underwear_A) stands only 5-10 mm proud of where the shorts lay; laid under the denim it read as a
+  swollen lower belly, and following its facets made lumps. So a mound of its own, centred: 84 mm wide, 67 mm tall
+  (18 to 85 mm above the crotch's lowest point), fullest at 38 mm and 16 mm proud of the denim there, its lower half
+  rounding under, the gusset's floor held still [mine, for the user's look]. The fly rides it (up to 6.2 mm).
+- Checks: 0 faces through the body, smallest gap 2.61 mm (unchanged); between pieces one fringe face on its seam with
+  the hem (shared vertex positions, a touch); construction check 0 fail, 19 warn, 18 ok: the new warning is the fly's
+  edge, which lies 0.7-1.2 mm on the denim (before: up to 1.19) but only 88% of it within the check's 1 mm seam reach
+  (93% before). Synthetic poses: walk 735, stride 1258, sit 2554 crossing pairs.
+- Loops: human unchanged from stage C (sprint shorts 10.4 mm). Elf sprint: the lifted thigh rises into the pouch's lower
+  side, 18.5 mm deep in two of eight frames (stage C 11.4, elsewhere on the shorts). Fault 7's class, seen at speed
+  only; to be looked at in game. Dead end: blending the pouch's weights to the pelvis's on the centre line made it worse
+  (human 13.4, elf 19.4).
+- Independent review (garment-reviewer, `body-type-m-C2/`, the source picture, one line): "The bulge at the front is
+  right for denim this tight." It reads the same cut point as on Body Type 1 (fault 14: narrow crotch, no inseam; the
+  back hem rises in an arch and the denim turns in above it, the fork) and the open faults shared with Body Type 1
+  (patch edge 10, buckle prongs and tail 9, belt loop ends 13, heart cut-outs 12, garter strap top question A, the cuff's
+  side seam, the knit above the hem band read before as shading, stage C).
+
+Not stamped yet: the Body Type 2 mesh file (`art/mesh/HUM_M.glb`) is written at export, stage E; Body Type 1's
+`HUM_F.glb` changes with the crotch fix and is stamped again then.
+
 <!-- audited-meshes
-HUM_F.glb 7dcb484e92451818b9536829065ca8d2db86f2666547e80a0aa62eda24c2b1f5
+HUM_F.glb 55f1ac0df04164099b27b2063a26bfc3ff499959945015d7a789059e60784d68
+HUM_M.glb 27d14220851b4fb47c109f589d115ae9cc206cd3bd2c5d9da2d103e0dddaae72
 -->

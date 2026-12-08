@@ -1,5 +1,5 @@
 {
-  "garment": "HUM_F_ARM_HelloOwlieBoots_Fur",
+  "garment": "HUM_M_ARM_HelloOwlieBoots_Fur",
   "checks": [
     {
       "status": "ok",
@@ -29,7 +29,7 @@
     {
       "status": "warn",
       "check": "object name",
-      "detail": "HUM_F_ARM_HelloOwlieBoots_Fur: the docs use {PREFIX}_ARM_{Module}_Body"
+      "detail": "HUM_M_ARM_HelloOwlieBoots_Fur: the docs use {PREFIX}_ARM_{Module}_Body"
     },
     {
       "status": "ok",
@@ -52,9 +52,9 @@
       "detail": ""
     },
     {
-      "status": "ok",
+      "status": "warn",
       "check": "texel density",
-      "detail": "1328 texels/m at 2048; target at least 1300"
+      "detail": "1228 texels/m at 2048; target at least 1300"
     },
     {
       "status": "ok",
@@ -79,7 +79,7 @@
     {
       "status": "warn",
       "check": "edge length",
-      "detail": "95% of edges are under 27.7 mm; the repo guideline is about 10 mm at shoulders, elbows, hips and knees (elsewhere longer edges are fine)"
+      "detail": "95% of edges are under 27.5 mm; the repo guideline is about 10 mm at shoulders, elbows, hips and knees (elsewhere longer edges are fine)"
     },
     {
       "status": "ok",
@@ -87,14 +87,14 @@
       "detail": ""
     },
     {
-      "status": "ok",
+      "status": "warn",
       "check": "rest pose: outside the skin",
-      "detail": ""
+      "detail": "4 vertices are more than 1.5 mm inside the body (fine only where a mask slot hides it)"
     },
     {
       "status": "warn",
       "check": "faces point away from the body",
-      "detail": "1082 faces within 3 cm of the skin face into it; recalculate normals unless they are a deliberate inner rim or two-sided card"
+      "detail": "990 faces within 3 cm of the skin face into it; recalculate normals unless they are a deliberate inner rim or two-sided card"
     }
   ],
   "metrics": {
@@ -105,23 +105,23 @@
     "uv_overlap_percent": 0.0,
     "uv_folded_triangles": 0,
     "uv_triangles_wound_against_their_side": 0,
-    "texels_per_metre_at_2048": 1328,
+    "texels_per_metre_at_2048": 1228,
     "triangles": 10804,
-    "edge_length_p95_mm": 27.7,
-    "edges_over_15mm_percent": 19.7,
+    "edge_length_p95_mm": 27.5,
+    "edges_over_15mm_percent": 21.9,
     "self_intersecting_faces": 0,
-    "body": "HUM_F_NKD_Body_A_Mesh",
+    "body": "HUM_M_NKD_Body_A_Mesh",
     "rest_offset_mm": {
-      "p5": 7.6,
-      "median": 37.7,
-      "p95": 75.6
+      "p5": 9.9,
+      "median": 42.9,
+      "p95": 84.8
     },
-    "inward_facing_faces_near_body": 1082
+    "inward_facing_faces_near_body": 990
   },
   "poses": {},
   "summary": {
     "fail": 0,
-    "warn": 3,
-    "ok": 16
+    "warn": 5,
+    "ok": 14
   }
 }

@@ -1,0 +1,202 @@
+{
+  "HO_BootUpper": {
+    "vertices": 9260,
+    "moved_mm_median": 20.052363019821495,
+    "moved_mm_max": 59.826217168013464,
+    "edge_stretch_median": 1.1161376278750992,
+    "edge_stretch_5_95": [
+      0.9662353441405647,
+      1.216790854212899
+    ],
+    "clearance_change_mm_median": 6.4573027193546295,
+    "clearance_change_mm_95": 13.374182861298323,
+    "inside_before": 0,
+    "inside_after": 0,
+    "rigid": false,
+    "rigid_regions": null,
+    "rigid_scale": null,
+    "across_edge_length": null,
+    "moved_by": "foot",
+    "own_faces_crossing": [
+      0,
+      0
+    ]
+  },
+  "HO_BootSole": {
+    "vertices": 770,
+    "moved_mm_median": 31.15508352352398,
+    "moved_mm_max": 60.178405894359734,
+    "edge_stretch_median": 1.1461736002241398,
+    "edge_stretch_5_95": [
+      1.0,
+      1.218012073021756
+    ],
+    "clearance_change_mm_median": 3.830546513199806,
+    "clearance_change_mm_95": 5.256999982520938,
+    "inside_before": 0,
+    "inside_after": 0,
+    "rigid": false,
+    "rigid_regions": null,
+    "rigid_scale": null,
+    "across_edge_length": null,
+    "moved_by": "sole (heights kept)",
+    "own_faces_crossing": [
+      0,
+      0
+    ]
+  },
+  "HO_BootFur": {
+    "vertices": 4804,
+    "moved_mm_median": 16.827075506028784,
+    "moved_mm_max": 40.18392484697455,
+    "edge_stretch_median": 1.1033527533420222,
+    "edge_stretch_5_95": [
+      0.9776431874267038,
+      1.2166183001220328
+    ],
+    "clearance_change_mm_median": 6.356818601489067,
+    "clearance_change_mm_95": 14.01602467522025,
+    "inside_before": 0,
+    "inside_after": 4,
+    "rigid": false,
+    "rigid_regions": null,
+    "rigid_scale": null,
+    "across_edge_length": null,
+    "moved_by": "foot",
+    "own_faces_crossing": [
+      0,
+      0
+    ]
+  },
+  "HO_BootCord": {
+    "vertices": 1468,
+    "moved_mm_median": 23.98915105233073,
+    "moved_mm_max": 32.87217203578325,
+    "edge_stretch_median": 1.0891562600478253,
+    "edge_stretch_5_95": [
+      0.9921776436689327,
+      1.2136376674098839
+    ],
+    "clearance_change_mm_median": 5.7030534371733665,
+    "clearance_change_mm_95": 13.110053725540638,
+    "inside_before": 0,
+    "inside_after": 0,
+    "rigid": false,
+    "rigid_regions": null,
+    "rigid_scale": null,
+    "across_edge_length": null,
+    "moved_by": "foot",
+    "own_faces_crossing": [
+      136,
+      136
+    ]
+  },
+  "HO_PomPoms": {
+    "vertices": 1036,
+    "moved_mm_median": 27.583169593062312,
+    "moved_mm_max": 36.742602517037575,
+    "edge_stretch_median": 1.0842818272616352,
+    "edge_stretch_5_95": [
+      0.9726818141301308,
+      1.2187691581274638
+    ],
+    "clearance_change_mm_median": null,
+    "clearance_change_mm_95": null,
+    "inside_before": 0,
+    "inside_after": 0,
+    "rigid": false,
+    "rigid_regions": null,
+    "rigid_scale": null,
+    "across_edge_length": null,
+    "moved_by": "foot",
+    "own_faces_crossing": [
+      0,
+      0
+    ]
+  },
+  "HO_BootMascot": {
+    "vertices": 1218,
+    "moved_mm_median": 36.81980252890675,
+    "moved_mm_max": 41.18747916343179,
+    "edge_stretch_median": 1.0,
+    "edge_stretch_5_95": [
+      0.9999999999999932,
+      1.0000000000000064
+    ],
+    "clearance_change_mm_median": null,
+    "clearance_change_mm_95": null,
+    "inside_before": 0,
+    "inside_after": 0,
+    "rigid": true,
+    "rigid_regions": null,
+    "rigid_scale": null,
+    "across_edge_length": null,
+    "moved_by": "on HO_BootUpper",
+    "own_faces_crossing": [
+      0,
+      0
+    ]
+  },
+  "_crossings": {
+    "HO_BootUpper x HO_BootSole": [
+      0,
+      0
+    ],
+    "HO_BootUpper x HO_BootFur": [
+      0,
+      0
+    ],
+    "HO_BootUpper x HO_BootCord": [
+      0,
+      0
+    ],
+    "HO_BootUpper x HO_PomPoms": [
+      0,
+      0
+    ],
+    "HO_BootUpper x HO_BootMascot": [
+      0,
+      0
+    ],
+    "HO_BootSole x HO_BootFur": [
+      0,
+      0
+    ],
+    "HO_BootSole x HO_BootCord": [
+      0,
+      0
+    ],
+    "HO_BootSole x HO_PomPoms": [
+      0,
+      0
+    ],
+    "HO_BootSole x HO_BootMascot": [
+      0,
+      0
+    ],
+    "HO_BootFur x HO_BootCord": [
+      0,
+      0
+    ],
+    "HO_BootFur x HO_PomPoms": [
+      0,
+      0
+    ],
+    "HO_BootFur x HO_BootMascot": [
+      0,
+      0
+    ],
+    "HO_BootCord x HO_PomPoms": [
+      0,
+      0
+    ],
+    "HO_BootCord x HO_BootMascot": [
+      0,
+      0
+    ],
+    "HO_PomPoms x HO_BootMascot": [
+      0,
+      0
+    ]
+  }
+}

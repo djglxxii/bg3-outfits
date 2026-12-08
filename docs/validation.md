@@ -3999,3 +3999,15 @@ private. `collection.json` gained `"max_texture": 2048`; the build drops each la
   Body Type 1 then Body Type 3 (order checked by matching the served pictures to the files). Each Patreon post was
   updated (Next -> Update) and the live Derethee post read back; each Ko-fi editor was reopened and its saved HTML
   names the new files; the Dragon Officer Ko-fi post was checked on screen. Covers, text and the pack posts unchanged.
+- **Roll a Dye in every outfit listing, 2026-12-08:** on the user's word ("Yes, as proposed") the "Dye them as you
+  like" bullet gained one sentence pointing to Roll a Dye (Nexus 27293, needs Script Extender) for a colour the game's
+  dyes don't have. Live: the seven outfit pages and the Outfit Pack on mod.io (`PUT` description, each live text read
+  first and changed in place, read back equal) and the pack's Nexus page (`PATCH /v3/mods/14920716413471`; live matched
+  the committed BBCode, read back equal). Local: each listing's `modio-listing.md` and `modio-description.html`
+  (Harlequin and Mulhorandi drafts too), the pack's `nexus-description.bbcode` and `docs/modio-listing-template.md`.
+  The in-game Mod Manager text is unchanged.
+- **Outfit Pack Nexus page, links to the single outfits, 2026-12-08:** after a Nexus comment asked for each set as a
+  separate download, on the user's word ("Yes, Nexus only") each outfit's name in "What's in the wardrobe" now links
+  its own mod.io page (all seven public), and the "Use this or the separate outfit mods" bullet points to those links
+  instead of the mod.io profile. Live text matched the local file before the edit; `PATCH` description, read back
+  equal. The pack's mod.io page is unchanged.

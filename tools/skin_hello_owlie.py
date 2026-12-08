@@ -35,7 +35,8 @@ SAVE = "--save" in ARGS
 ITEMS = next((a.split("=", 1)[1] for a in ARGS if a.startswith("--items=")), "top,jacket,boots").split(",")
 T0 = time.time()
 MM, H0 = 0.001, 0.0068
-body = bpy.data.objects["HUM_F_NKD_Body_A_Mesh"]
+body = next(o for o in bpy.data.objects if o.type == "MESH" and o.name.endswith("_NKD_Body_A_Mesh")
+            and not o.name.startswith("live_"))   # HUM_F, or HUM_M on hello-owlie-m.blend (2026-12-07)
 rig = bpy.data.objects["Armature"]
 BW, BV = sl.vertex_weights(body), sl.world_verts(body)
 J = lambda n: rig.matrix_world @ rig.data.bones[n].head_local
@@ -292,7 +293,21 @@ if "jacket" in ITEMS:
     JK_FROM = next((a.split("=", 1)[1] for a in ARGS if a.startswith("--jk-from=")),
                    "live" if jk.data.attributes.get("HO_MDPiece") is not None and "live_HO_Jacket" in bpy.data.objects else "body")
     if JK_FROM == "live" and "live_HO_Jacket" in bpy.data.objects:
-        live_src = sl.SkinSource(bpy.data.objects["live_HO_Jacket"])
+        live_o = bpy.data.objects["live_HO_Jacket"]
+        live_v = None
+        if not body.name.startswith("HUM_F_"):
+            # another body (Body Type 2, stage D, 2026-12-08): the live coat in this workbench still stands where Body
+            # Type 1 wears it (only the top and boots were refitted), so its points are carried by the body map first,
+            # its weights kept (the bones share their names)
+            sys.path.insert(0, str(ROOT / "tools"))
+            import refit_to_body as rb_
+            m_ = np.load(ROOT / next((a.split("=", 1)[1] for a in ARGS if a.startswith("--map=")),
+                                     f"reference/game/bodies/map_HUM_F_{body.name.split('_NKD')[0]}.npz"))
+            s_, t_ = rb_.Surface(rb_.to_blender(m_["pos_a"]), m_["tris"]), rb_.Surface(rb_.to_blender(m_["pos_b"]), m_["tris"])
+            lv = np.array([tuple(v) for v in sl.world_verts(live_o)])
+            live_v = [Vector(q) for q in rb_.carry(lv, s_, t_)[0]]
+            report["jacket_weights_from"] = f"live_HO_Jacket carried by the body map ({len(live_v)} vertices)"
+        live_src = sl.SkinSource(live_o, verts=live_v)
         w_j = [sl.finish(no_head(live_src.weights_at(p))) for p in pts]
     # The MD jacket is evened over 50 mm, not 15: crossings with the arms forward (check_garment's pose) fell 4,296
     # (15 mm), 1,611 (30), 690 (50), 911 (70); arms raised 6-20; the other six poses none. Keeping the body panels on
@@ -315,7 +330,111 @@ if "jacket" in ITEMS:
         torso = lambda w_: {k: v for k, v in w_.items() if not any(a in k for a in ARM)} or w_
         w_j = [sl.finish(torso(w_)) if on_body[i] and not on_arm[i] else w_ for i, w_ in enumerate(w_j)]
         report["jacket_torso_only_vertices"] = sum(1 for i in range(len(w_j)) if on_body[i] and not on_arm[i])
+    # --jk-cuff=1 (Body Type 2, 2026-12-08): the cuffs take the bare body's weights (the wrist's), not the carried
+    # coat's; the smoothing below blends them into the sleeve. With the coat's, Body Type 2's cuffs crossed the wrist in
+    # every loop frame (1,700-2,000 per loop at x 0.6-0.7, z 1.3), Body Type 1's none
+    if next((a.split("=", 1)[1] for a in ARGS if a.startswith("--jk-cuff=")), "0") == "1" and md_:
+        pieces_ = json.loads(jk["md_pieces"])
+        mdp = jk.data.attributes["HO_MDPiece"].data
+        cuff_v = set()
+        for poly in jk.data.polygons:
+            if pieces_[mdp[poly.index].value].startswith("Cuff"):
+                cuff_v.update(poly.vertices)
+        for i in cuff_v:
+            w_j[i] = sl.finish(no_head(whole.weights_at(pts[i])))
+        report["jacket_cuff_body_weights"] = len(cuff_v)
     w_j = [sl.finish(w_) for w_ in sl.spatial_smooth(pts, w_j, JK_SIGMA)]
+    # --jk-under=near,far (metres; Body Type 2, 2026-12-08): where the jacket lies over the crop top it moves with it,
+    # taking the crop top's own weights at its nearest point, in full within `near` of it, blending out to `far`. Body
+    # Type 2's fronts lie on a flat chest, 4-10 mm over the crop top, and with the coat's weights the two crossed in
+    # every loop frame (1,500-4,100 face pairs against Body Type 1's 75-600)
+    JK_UNDER = next((a.split("=", 1)[1] for a in ARGS if a.startswith("--jk-under=")), "")
+    if JK_UNDER:
+        near_, far_ = (float(x) for x in JK_UNDER.split(","))
+        top_o = ob_("HO_CropTop")
+        top_src = sl.SkinSource(top_o)
+        moved_ = 0
+        for i, p in enumerate(pts):
+            q, _, _, d = top_src.tree.find_nearest(p)
+            if d >= far_:
+                continue
+            k = 1.0 if d <= near_ else (far_ - d) / (far_ - near_)
+            k = k * k * (3 - 2 * k)
+            wt = top_src.weights_at(p)
+            w_j[i] = sl.finish({b: (1 - k) * w_j[i].get(b, 0) + k * wt.get(b, 0) for b in set(w_j[i]) | set(wt)})
+            moved_ += 1
+        report["jacket_under_croptop"] = dict(near_mm=near_ * 1000, far_mm=far_ * 1000, vertices=moved_)
+    # --jk-skin=near,far,ztop (metres; Body Type 2, 2026-12-08): below ztop, where the jacket lies on bare skin it
+    # moves with the skin, blending to the body's own weights as --jk-under does to the crop top's. The elf's sprint
+    # bends Body Type 2's belly forward through the coat-weighted front hem (335-389 vertices 24-30 mm inside at
+    # z 1.21, two frames of eight); Body Type 1's hem never went in
+    JK_SKIN = next((a.split("=", 1)[1] for a in ARGS if a.startswith("--jk-skin=")), "")
+    if JK_SKIN:
+        near_, far_, ztop_ = (float(x) for x in JK_SKIN.split(","))
+        moved_ = 0
+        for i, p in enumerate(pts):
+            if p.z > ztop_:
+                continue
+            _, _, _, d = whole.tree.find_nearest(p)
+            if d >= far_:
+                continue
+            k = 1.0 if d <= near_ else (far_ - d) / (far_ - near_)
+            k = k * k * (3 - 2 * k)
+            wb = no_head(whole.weights_at(p))
+            w_j[i] = sl.finish({b: (1 - k) * w_j[i].get(b, 0) + k * wb.get(b, 0) for b in set(w_j[i]) | set(wb)})
+            moved_ += 1
+        report["jacket_on_skin"] = dict(near_mm=near_ * 1000, far_mm=far_ * 1000, z_top=ztop_, vertices=moved_)
+    # --jk-underarm=near,far (metres; Body Type 2, 2026-12-08): round each armpit (the lowest point where a sleeve meets
+    # the body pieces) the cloth follows the torso: the body's weights at its nearest point with the arm's bones taken
+    # out, in full within `near`, blending out to `far`. The user in game, 1.0.0.31, elf and human, idle and running:
+    # skin through the jacket at the bottom of each armhole, seen from behind. With the arm down the torso's side
+    # pushes out through the underarm seam; the arm under the sleeve is masked, so cloth that follows the torso and
+    # dips into the arm instead shows nothing
+    JK_UA = next((a.split("=", 1)[1] for a in ARGS if a.startswith("--jk-underarm=")), "")
+    if JK_UA and md_:
+        near_, far_ = (float(x) for x in JK_UA.split(","))
+        pieces_ = json.loads(jk["md_pieces"])
+        mdp = jk.data.attributes["HO_MDPiece"].data
+        vp_ = {}
+        for poly in jk.data.polygons:
+            for v_ in poly.vertices:
+                vp_.setdefault(v_, set()).add(pieces_[mdp[poly.index].value].split()[0])
+        pits = []
+        for sgn in (1, -1):
+            seam = [i for i, ps in vp_.items() if "Sleeve" in ps and ps & {"Back", "Front"} and sgn * pts[i].x > 0]
+            pits.append(min((pts[i] for i in seam), key=lambda p: p.z))
+        torso_ = lambda w_: {k: v for k, v in w_.items() if not any(a in k for a in ARM)} or w_
+        moved_ = 0
+        for i, p in enumerate(pts):
+            d = min((p - q).length for q in pits)
+            if d >= far_:
+                continue
+            k = 1.0 if d <= near_ else (far_ - d) / (far_ - near_)
+            k = k * k * (3 - 2 * k)
+            wt = sl.finish(torso_(no_head(whole.weights_at(p))))
+            w_j[i] = sl.finish({b: (1 - k) * w_j[i].get(b, 0) + k * wt.get(b, 0) for b in set(w_j[i]) | set(wt)})
+            moved_ += 1
+        report["jacket_underarm_torso"] = dict(near_mm=near_ * 1000, far_mm=far_ * 1000, vertices=moved_,
+                                               armpits=[[round(c, 3) for c in q] for q in pits])
+    # --jk-thigh=share,band,zthigh (Body Type 2, 2026-12-08): the fronts' lowest `band` metres take up to `share` of
+    # the thigh's weights below them (the body's at the same x, y, height zthigh), so the hem lifts a little with the
+    # knee. The elf's sprint drives Body Type 2's thigh (rest z 0.83-0.86) up into the front hem (z 1.21), 24-30 mm.
+    # A dead end, not used: share 0.3 raised body crossings in every loop (ELF sprint 753 -> 1,071, HUM idle 154 -> 218)
+    # and 0.6 pushed the thighs 50 mm into the hem when running (w-thigh-0.3/0.6 trials)
+    JK_THIGH = next((a.split("=", 1)[1] for a in ARGS if a.startswith("--jk-thigh=")), "")
+    if JK_THIGH:
+        share_, band_, zth_ = (float(x) for x in JK_THIGH.split(","))
+        hem_ = min(p.z for p in pts)
+        moved_ = 0
+        for i, p in enumerate(pts):
+            if p.y <= 0.02 or p.z >= hem_ + band_:
+                continue
+            k = (hem_ + band_ - p.z) / band_
+            k = share_ * k * k * (3 - 2 * k)
+            wt = whole.weights_at(Vector((p.x, p.y, zth_)))
+            w_j[i] = sl.finish({b: (1 - k) * w_j[i].get(b, 0) + k * wt.get(b, 0) for b in set(w_j[i]) | set(wt)})
+            moved_ += 1
+        report["jacket_thigh_share"] = dict(share=share_, band_mm=band_ * 1000, z_thigh=zth_, hem_z=round(hem_, 3), vertices=moved_)
     bind("HO_Jacket", w_j)
     j_src = sl.SkinSource(jk, weights=w_j)
     for n in ("HO_JacketMascot", "HO_Zip", "HO_JacketFur"):
@@ -345,7 +464,9 @@ if "--no-poses" not in ARGS:
 report["seconds"] = round(time.time() - T0, 1)
 out = ROOT / "projects/hello-owlie/review"
 out.mkdir(parents=True, exist_ok=True)
-(out / "stage4-weights.json").write_text(json.dumps(report, indent=1, default=str) + "\n", encoding="utf-8")
+# Body Type 1 keeps stage4-weights.json; another body writes its own (stage B's boots overwrote Body Type 1's, 2026-12-07)
+_bt = body.name.split("_NKD_")[0]
+(out / ("stage4-weights.json" if _bt == "HUM_F" else f"stage4-weights-{_bt}.json")).write_text(json.dumps(report, indent=1, default=str) + "\n", encoding="utf-8")
 for k, v in report.items():
     print(f"OUT {k}: {json.dumps(v, default=str)[:900]}")
 if SAVE:

@@ -207,6 +207,146 @@ Differences from the source it listed: one patch on the back where the source ha
 2026-11-29); the pink yoke over white quilted fronts; quilting and hearts; a narrower white stripe on top of the sleeve
 where the source has a broad front panel; the source's collar taller and softer.
 
+## Body Type 2 (HUM_M), stage D, 2026-12-08
+
+The same jacket on the masculine body (`projects/hello-owlie/review/body-type-m-plan.md`, stage D; the user: "Yes,
+proceed with stage D"). Not built yet: HUM_M.glb comes in stage E. Workbench `reference/game/workbench/hello-owlie-m.blend`.
+
+How it was made: the same nine-piece pattern, graded, sewn and draped again in Marvelous Designer on a Body Type 2 avatar
+with the refitted top on it (`tools/hello_owlie_md_jacket_prep_m.py`, `tools/hello_owlie_md_jacket.py place body=m
+tag=m1`, drape m1). Each placed piece was carried from her body to his through the body map; its grade is the
+area-weighted stretch of that carry along the pattern's width (u) and length (v), and Marvelous Designer simulated each
+piece at that size (`reference/game/hello-owlie/md-jacket-m/grade.json`):
+
+| Piece | Width x | Length x |
+| --- | --- | --- |
+| Back | 1.281 | 1.180 |
+| Fronts | 1.116 | 1.091 |
+| Sleeves | 1.123 | 1.079 |
+| Collar | 1.200 | 1.000 |
+| Hem band | 1.186 | 1.000 |
+| Cuffs | 1.164 | 1.000 |
+
+The rib pieces keep their length (their depth); only their round grows. Then the Blender stage as on her
+(`tools/create_hello_owlie_jacket_mdtest.py --body=HUM_M --span=1.30,sleeves --junctions=1`,
+`stage3-jacket-HUM_M.json`): lining, rims, the patch; above z 1.30 the body pieces and the sleeves span the hollows under them, and the points where three pieces meet
+are relaxed (both after the fresh reviews, below).
+
+The same maps: his jacket uses Body Type 1's textures unchanged. Its UVs come through the pattern
+(`tools/hello_owlie_jacket_uv_transfer.py`, `body-type-m/uv-transfer.json`): each face's place on its MD piece, scaled
+back to her piece's size (scale 0.83-0.91 by piece), takes the UV of the face of her jacket at that place; rims by their
+place along the edge; her texture's slits cut into his mesh (311 edges) so no face spans two islands. His texels are
+0.76 of hers per mm [measured: the same maps over a larger jacket]. The patch is drawn 142.5 mm wide (hers 113) at
+z 1.435 so it covers the grey patch shape painted under it in the shared maps [mine: the scale that hid the halo].
+
+### Design
+
+- What it is, his part of the costume, could it be cut and sewn, would a designer do it this way: as hers (above): the
+  same pattern, graded as a pattern maker grades a size, the same fabrics. He puts it on as any jacket.
+- Where each piece ends: hem band at z 1.21-1.24 above his belt; cuffs at the wrist; collar standing round the neck
+  (`review-D2/clay-front.png`, `textured-D2/front.png`).
+- Weights: the live coat's carried to his body (as hers), except the cuffs, which take the wrist's; where the jacket lies
+  within 10-25 mm of the crop top it takes the top's weights, and within 10-30 mm of bare skin below z 1.30 the skin's
+  (`tools/skin_hello_owlie.py --jk-cuff=1 --jk-under=0.010,0.025 --jk-skin=0.010,0.030,1.30`). The game's loops, worst
+  frame per loop, body crossings / jacket x crop top face pairs:
+
+  | Weights | HUM idle | HUM walk-sprint | ELF idle | ELF walk-sprint |
+  | --- | --- | --- | --- | --- |
+  | coat's only (as hers) | 553-613 / 1,436-1,522 | 633-1,003 / 1,529-2,276 | 337-430 / 2,251-2,768 | 462-1,360 / 2,064-4,153 |
+  | body's, 30 mm | 128-186 / 891-1,039 | 191-493 / 564-1,303 | 282-327 / 1,227-1,475 | 171-843 / 1,012-2,239 |
+  | chosen (D5, as built) | 115-147 / 348-463 | 208-406 / 8-345 | 103-118 / 520-616 | 73-732 / 18-387 |
+  | hers (Body Type 1) | | | 128-276 crossings / 75-609 pairs, all loops | |
+
+  With the coat's only, his cuffs crossed his wrist in every frame (1,700-2,000 per loop), and his fronts, lying 4-10 mm
+  over the crop top on a flat chest, crossed it. Left: in the elf's sprint, two frames of eight, his thigh comes up into
+  the front hem (up to 30 mm, z 1.21, ELF sprint 705-732 crossings; her hem ends higher and never meets it). Giving the hem a
+  share of the thigh's weights made every loop worse (0.3: ELF sprint 1,071, HUM idle 218; 0.6: thighs 50 mm into the hem
+  running), so it stays for the in-game check. Under the arm the sleeve passes into his side up to 37 mm under the
+  jacket's own side panel, as on hers (42.7 mm), hidden by it. The patch crosses the jacket in no frame.
+  Evidence: `body-type-m/audit-poses-HUM_M.json`, `audit-poses-ELF_M.json`.
+
+### Fit
+
+- Which pieces hang and which are tight: as hers.
+- Hull (`body-type-m/construction-check.json`): p95 -1.2 mm, 1% past 5 mm, deepest 22.5 mm on top of his left shoulder
+  (x -190, z 1610), where the jacket rests on the shoulder it hangs from (the slab there spans neck to shoulder point) (hers: 24.4 mm at the
+  shoulder blade). Off the skin p1 4.3 mm, median 11.0 (hers p5 4.5, median 13.6). The back's dimple over the crop top's
+  strap: 8 pits, deepest 5.2 mm, filled to 0. Above z 1.30 the body pieces, and the sleeves, span what is under them (`--span`, 4,446
+  vertices, up to 11.6 mm out, p95 6.0): the V below the collar and the hollow before the armpit, the first review's
+  faults (`review-D5/close-collar-back.png`; `body-type-m/neck-span-compare.png`). Left: the fold at the armhole seam.
+- Ease and the edges: the sleeves blouse over the cuffs; the fronts hang open, wider at the hem
+  (`review-D2/clay-front.png`).
+- Joints: as hers (the drape's own folds at the inner elbow; the cuff at the wrist).
+
+### Construction
+
+As hers, piece for piece (the table above): the same shell and lining (5 mm; median 4.9, p5 3.4), the same rims on
+every edge, the patch sewn on all round (639 mm of edge on the jacket), the zip painted along each front edge (the shared
+maps' zip, on the transferred UVs). Construction check: fail 0, warn 3, the same three as hers: 4 open loops (the lining's
+ends at each armhole, 543 mm each, and the sleeve ends inside each cuff, 204 and 203 mm, all inside the jacket);
+the hull (Fit); the patch has no back layer (sewn flat; its back is the cloth).
+
+### Export (stage E, build 1.0.0.31)
+
+HUM_M.glb from `hello-owlie-m.blend` (`tools/export_hello_owlie.py`, the body is the workbench's). The export refused
+the transferred UVs at first: 23 triangles folded, 8 quads with three corners in a line (zero-area triangles), 8 of the
+patch's rim faces flat in UV. `tools/hello_owlie_jacket_uv_transfer.py` now moves each fold's corners to their island
+neighbours' mean (31 -> 19), gives what is left and concave n-gons a 1-texel triangle of their own (39 faces of 31,000:
+each shows one texel's colour), splits the knife's slivers along their other diagonal (44) and drops its 2,314 loose
+vertices; no shape changed. Rest crossings: the top's two joints by design, fewer on this body (button shank 82, eye
+pins 150; hers 95 and 225), jacket 0. Close up: Body 86,792 triangles, Jacket 33,353 (hers 25,099); LODs from
+`tools/make_lods.py body=HUM_M`. HUM_F.glb is re-exported in the same build for the top's crotch fix (the top's audit).
+
+### Cost
+
+30,997 triangles in the jacket and 2,356 in the patch (hers 22,743 in the jacket): the graded pieces are larger at the
+same MD particle spacing, and the slit cuts add 622. LODs as hers, in stage E.
+
+### Independent review
+
+First pass, 2026-12-08, the garment-reviewer agent on `review-D2/` and `textured-D2/` (drape m1 before `--span`), the
+source picture and one line. Sound: a cropped bomber as meant, thickness at the collar, cuffs and front edges, opening
+and putting on, the shoulders holding it, ease and length. Its faults, and what was done:
+1. The back dips into the V at the base of the neck between the trapezius ridges, and follows the ridge along the top
+   of the shoulder (`review-D2/close-collar-back.png`, `close-collar-her-left.png`). Fixed: `--span=1.40`.
+2. The front follows the chest and sinks into the hollow before the armpit (`review-D2/close-inside-front-her-left.png`).
+   Fixed above the armhole fold (`--span`); the fold where the sleeve leaves the A-pose arm stays (the drape's own).
+   Pushing the cloth to the horizontal hull first (12.2 -> 2.6 mm) changed neither in the renders.
+3. The cuffs stand clear of the wrist, a short tube as wide as the sleeve: hers too, OPEN since 1.0.0.28 for the user
+   in game (fourth pass, fault 3).
+4. The hem band's front ends step out from the front edge (`review-D2/close-hem-band-front.png`): hers too (1.0.0.27
+   review, fault 4: the band's end 3-6 mm inside the painted line), OPEN, small.
+5. No slider on the painted zip: hers is painted (box and slider at her left on the hem band, the same maps); at this
+   view's scale it does not read. 6. The wavy yoke line and stepped sleeve stripe edges: the shared maps, OPEN since
+   1.0.0.27 on hers.
+
+Second pass, on `review-D3/` and `textured-D3/` (with `--span`). Sound: the back and fronts now named as hanging
+straight from the chest, clear of the stomach. Faults: small triangular spikes where front, back and sleeve meet at the
+shoulder (`review-D3/close-shoulder-her-left.png`, `alone-side.png`; in D1 already, MD's seam junction, as Body Type 1's
+OPEN point at her left sleeve head). Fixed: `--junctions=1` relaxes the six vertices where three pieces meet and two
+rings round them (`review-D4/close-shoulder-her-left.png`). Again: the cuffs (3 above), the hem band's end (4), the
+stripe (6), OPEN as on hers. Could not judge: the underarm fold with the arms down (the loops: the sleeve under the side
+panel, as hers), the zip's halves lining up closed (worn open; no slider or pull by design), the lining at the hem and
+collar, the patch's stitching.
+
+Third pass, on `review-D4/` and `textured-D4/` (with `--junctions`): the shoulder spikes not seen again. Faults: the
+sleeves showing biceps and forearm, the back the shoulder blades (`review-D4/close-cuff-her-left.png`, `alone-back.png`).
+Fixed: the sleeves in `--span` too, and the zone from z 1.30 (`review-D5/close-cuff-her-left.png`). A groove along the
+front's armhole and side seams (`close-armpit-her-left-from-below-pieces.png`) runs on the seam, which `--span` holds:
+MD's seam line, left. Again OPEN as on hers: the cuffs, the stripe's edges (and a white fleck by the cuff,
+`textured-D4/arm_a.png`), the zip's slider, the hem band's ends. Could not judge: dark nicks at the collar-to-front
+join (as hers: the tab and zip bend there, OPEN since 1.0.0.28), the quilting's bulk (painted), the lining's finish.
+
+Fourth pass, on `review-D5/` and `textured-D5/`: the spikes, the neck V and the shoulder-blade ridges not seen again.
+OPEN, put to the user: the sleeves and fronts still read as a shell that shows the arm and chest under it
+(`review-D5/alone-front.png`, `close-armpit-her-left-front.png`, `clay-three-quarter.png`): the reviewer asks for loft and
+ease, a padded tube. More `--span` rounds only inflate; the real answer is a re-drape with more ease or a thicker
+shell in MD. Her jacket is the same drape and passed in game. Again as on hers: the stripe's edges, the yoke line, the
+cuffs; marks inside the back collar and on the back yoke (`textured-D5/collar.png`, `collar_back.png`; the shared
+maps). Could not judge: the zip closing (worn open), the front edge's join, the collar's distance from the neck with
+the neck shown, movement (the loops above).
+
 <!-- audited-meshes
-HUM_F.glb d400f71a9f9f5ab2af010261a040e4cd9b31c42b46fbf6043fb8a4d31272fa2b
+HUM_F.glb c8d6aae73bd40965bd493945f1c67ca5a436a185c015800eac06802c2e005b2c
+HUM_M.glb 8197c2471c1176955701c7575965e822f5ef59bb7d9e66e1f3fac12dc75d8b05
 -->

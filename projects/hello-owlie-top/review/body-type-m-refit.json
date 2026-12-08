@@ -1,0 +1,1155 @@
+{
+  "_clearance": {
+    "HO_Top": {
+      "short": 16260,
+      "worst_mm": 4.859511740505695,
+      "push_mm": 5.205806416578556,
+      "left_mm": 2.2396184504032135
+    }
+  },
+  "HO_BootUpper": {
+    "vertices": 9260,
+    "moved_mm_median": 20.052363019821495,
+    "moved_mm_max": 59.826217168013464,
+    "edge_stretch_median": 1.1161376278750992,
+    "edge_stretch_5_95": [
+      0.9662353441405647,
+      1.216790854212899
+    ],
+    "clearance_change_mm_median": 6.4573027193546295,
+    "clearance_change_mm_95": 13.374182861298323,
+    "inside_before": 0,
+    "inside_after": 0,
+    "rigid": false,
+    "rigid_regions": null,
+    "rigid_scale": null,
+    "across_edge_length": null,
+    "moved_by": "foot",
+    "own_faces_crossing": [
+      0,
+      0
+    ]
+  },
+  "HO_BootSole": {
+    "vertices": 770,
+    "moved_mm_median": 31.15508352352398,
+    "moved_mm_max": 60.178405894359734,
+    "edge_stretch_median": 1.1461736002241398,
+    "edge_stretch_5_95": [
+      1.0,
+      1.218012073021756
+    ],
+    "clearance_change_mm_median": 3.830546513199806,
+    "clearance_change_mm_95": 5.256999982520938,
+    "inside_before": 0,
+    "inside_after": 0,
+    "rigid": false,
+    "rigid_regions": null,
+    "rigid_scale": null,
+    "across_edge_length": null,
+    "moved_by": "sole (heights kept)",
+    "own_faces_crossing": [
+      0,
+      0
+    ]
+  },
+  "HO_BootFur": {
+    "vertices": 4804,
+    "moved_mm_median": 16.827075506028784,
+    "moved_mm_max": 40.18392484697455,
+    "edge_stretch_median": 1.1033527533420222,
+    "edge_stretch_5_95": [
+      0.9776431874267038,
+      1.2166183001220328
+    ],
+    "clearance_change_mm_median": 6.356818601489067,
+    "clearance_change_mm_95": 14.01602467522025,
+    "inside_before": 0,
+    "inside_after": 4,
+    "rigid": false,
+    "rigid_regions": null,
+    "rigid_scale": null,
+    "across_edge_length": null,
+    "moved_by": "foot",
+    "own_faces_crossing": [
+      0,
+      0
+    ]
+  },
+  "HO_BootCord": {
+    "vertices": 1468,
+    "moved_mm_median": 23.98915105233073,
+    "moved_mm_max": 32.87217203578325,
+    "edge_stretch_median": 1.0891562600478253,
+    "edge_stretch_5_95": [
+      0.9921776436689327,
+      1.2136376674098839
+    ],
+    "clearance_change_mm_median": 5.7030534371733665,
+    "clearance_change_mm_95": 13.110053725540638,
+    "inside_before": 0,
+    "inside_after": 0,
+    "rigid": false,
+    "rigid_regions": null,
+    "rigid_scale": null,
+    "across_edge_length": null,
+    "moved_by": "foot",
+    "own_faces_crossing": [
+      136,
+      136
+    ]
+  },
+  "HO_PomPoms": {
+    "vertices": 1036,
+    "moved_mm_median": 27.583169593062312,
+    "moved_mm_max": 36.742602517037575,
+    "edge_stretch_median": 1.0842818272616352,
+    "edge_stretch_5_95": [
+      0.9726818141301308,
+      1.2187691581274638
+    ],
+    "clearance_change_mm_median": null,
+    "clearance_change_mm_95": null,
+    "inside_before": 0,
+    "inside_after": 0,
+    "rigid": false,
+    "rigid_regions": null,
+    "rigid_scale": null,
+    "across_edge_length": null,
+    "moved_by": "foot",
+    "own_faces_crossing": [
+      0,
+      0
+    ]
+  },
+  "HO_Belt": {
+    "vertices": 1238,
+    "moved_mm_median": 32.71944551441606,
+    "moved_mm_max": 40.92876395987133,
+    "edge_stretch_median": 1.0516832148874904,
+    "edge_stretch_5_95": [
+      0.9973065157007005,
+      1.125992977917776
+    ],
+    "clearance_change_mm_median": 0.4972419701516628,
+    "clearance_change_mm_95": 1.9503790885210033,
+    "inside_before": 0,
+    "inside_after": 0,
+    "rigid": false,
+    "rigid_regions": null,
+    "rigid_scale": null,
+    "across_edge_length": [
+      1.0689466747378504,
+      1.0003025905467886,
+      0.9952115470355632,
+      1.0084013366043805
+    ],
+    "moved_by": "body, smoothed in space (8 mm); widths kept; sides kept",
+    "own_faces_crossing": [
+      0,
+      0
+    ]
+  },
+  "HO_Cutoffs": {
+    "vertices": 3176,
+    "moved_mm_median": 29.329390405360762,
+    "moved_mm_max": 45.62645262179733,
+    "edge_stretch_median": 1.054597276276012,
+    "edge_stretch_5_95": [
+      0.9410073193247688,
+      1.1920156315392394
+    ],
+    "clearance_change_mm_median": 0.5895642098039389,
+    "clearance_change_mm_95": 2.416566130705178,
+    "inside_before": 0,
+    "inside_after": 0,
+    "rigid": false,
+    "rigid_regions": null,
+    "rigid_scale": null,
+    "across_edge_length": null,
+    "moved_by": "body, smoothed in space (8 mm); regions 4 on the rest of it; sides kept",
+    "own_faces_crossing": [
+      0,
+      0
+    ]
+  },
+  "HO_CropTop": {
+    "vertices": 22181,
+    "moved_mm_median": 60.60523415038143,
+    "moved_mm_max": 105.7585091888741,
+    "edge_stretch_median": 1.1781192792638029,
+    "edge_stretch_5_95": [
+      0.9735351942127525,
+      1.4588594973400812
+    ],
+    "clearance_change_mm_median": 0.5462371045723557,
+    "clearance_change_mm_95": 1.7024622182361782,
+    "inside_before": 0,
+    "inside_after": 0,
+    "rigid": false,
+    "rigid_regions": null,
+    "rigid_scale": null,
+    "across_edge_length": null,
+    "moved_by": "body, smoothed in space (8 mm); sides kept",
+    "own_faces_crossing": [
+      0,
+      0
+    ]
+  },
+  "HO_Garters": {
+    "vertices": 6156,
+    "moved_mm_median": 31.321001621196206,
+    "moved_mm_max": 36.57386426210045,
+    "edge_stretch_median": 1.007271007877189,
+    "edge_stretch_5_95": [
+      0.9913140820115535,
+      1.1486184166991888
+    ],
+    "clearance_change_mm_median": 0.5164954345673323,
+    "clearance_change_mm_95": 2.02097340952605,
+    "inside_before": 0,
+    "inside_after": 0,
+    "rigid": false,
+    "rigid_regions": null,
+    "rigid_scale": null,
+    "across_edge_length": [
+      1.0141828297171673,
+      1.0001315778619153,
+      0.9899225727226483,
+      1.0181571182612998
+    ],
+    "moved_by": "body, smoothed in space (8 mm); widths kept",
+    "own_faces_crossing": [
+      0,
+      6
+    ]
+  },
+  "HO_BootMascot": {
+    "vertices": 1218,
+    "moved_mm_median": 36.81980252890675,
+    "moved_mm_max": 41.18747916343179,
+    "edge_stretch_median": 1.0,
+    "edge_stretch_5_95": [
+      0.9999999999999932,
+      1.0000000000000064
+    ],
+    "clearance_change_mm_median": null,
+    "clearance_change_mm_95": null,
+    "inside_before": 0,
+    "inside_after": 0,
+    "rigid": true,
+    "rigid_regions": null,
+    "rigid_scale": null,
+    "across_edge_length": null,
+    "moved_by": "on HO_BootUpper",
+    "own_faces_crossing": [
+      0,
+      0
+    ]
+  },
+  "HO_Buckle": {
+    "vertices": 1222,
+    "moved_mm_median": 38.75527491220169,
+    "moved_mm_max": 41.91612865685078,
+    "edge_stretch_median": 1.0000000000000002,
+    "edge_stretch_5_95": [
+      0.999999999999933,
+      1.0000000000000728
+    ],
+    "clearance_change_mm_median": 0.1991167664527893,
+    "clearance_change_mm_95": 1.1301774065941572,
+    "inside_before": 0,
+    "inside_after": 0,
+    "rigid": true,
+    "rigid_regions": null,
+    "rigid_scale": null,
+    "across_edge_length": null,
+    "moved_by": "on HO_Belt",
+    "own_faces_crossing": [
+      0,
+      0
+    ]
+  },
+  "HO_Loops": {
+    "vertices": 469,
+    "moved_mm_median": 32.35860041554286,
+    "moved_mm_max": 44.23908557067757,
+    "edge_stretch_median": 1.0125021461417307,
+    "edge_stretch_5_95": [
+      0.9937884704444852,
+      1.2548016096153103
+    ],
+    "clearance_change_mm_median": 0.6625717505812645,
+    "clearance_change_mm_95": 1.6835068352520464,
+    "inside_before": 0,
+    "inside_after": 0,
+    "rigid": false,
+    "rigid_regions": null,
+    "rigid_scale": null,
+    "across_edge_length": null,
+    "moved_by": "on HO_Belt+HO_Cutoffs",
+    "own_faces_crossing": [
+      0,
+      0
+    ]
+  },
+  "HO_Eyelets": {
+    "vertices": 1640,
+    "moved_mm_median": 31.530767064571926,
+    "moved_mm_max": 37.16726491834133,
+    "edge_stretch_median": 1.0000000000000002,
+    "edge_stretch_5_95": [
+      0.9999999999999328,
+      1.0000000000000684
+    ],
+    "clearance_change_mm_median": 0.5939146503806114,
+    "clearance_change_mm_95": 2.210920676589012,
+    "inside_before": 0,
+    "inside_after": 0,
+    "rigid": true,
+    "rigid_regions": null,
+    "rigid_scale": null,
+    "across_edge_length": null,
+    "moved_by": "on HO_Belt",
+    "own_faces_crossing": [
+      0,
+      0
+    ]
+  },
+  "HO_Yoke": {
+    "vertices": 405,
+    "moved_mm_median": 23.252131326579555,
+    "moved_mm_max": 25.353403920959035,
+    "edge_stretch_median": 1.0556819589684576,
+    "edge_stretch_5_95": [
+      0.9921189602005391,
+      1.0984800378752548
+    ],
+    "clearance_change_mm_median": 1.0428112000226974,
+    "clearance_change_mm_95": 2.450137166306376,
+    "inside_before": 0,
+    "inside_after": 0,
+    "rigid": false,
+    "rigid_regions": null,
+    "rigid_scale": null,
+    "across_edge_length": null,
+    "moved_by": "on HO_Cutoffs",
+    "own_faces_crossing": [
+      0,
+      0
+    ]
+  },
+  "HO_BackPockets": {
+    "vertices": 1794,
+    "moved_mm_median": 21.573694026204475,
+    "moved_mm_max": 27.644733758529664,
+    "edge_stretch_median": 0.9818768857218929,
+    "edge_stretch_5_95": [
+      0.9415832666564887,
+      1.0246717520925355
+    ],
+    "clearance_change_mm_median": 0.4034601151943207,
+    "clearance_change_mm_95": 0.8851389167830348,
+    "inside_before": 0,
+    "inside_after": 0,
+    "rigid": false,
+    "rigid_regions": null,
+    "rigid_scale": null,
+    "across_edge_length": null,
+    "moved_by": "on HO_Cutoffs",
+    "own_faces_crossing": [
+      0,
+      0
+    ]
+  },
+  "HO_PocketEdges": {
+    "vertices": 168,
+    "moved_mm_median": 25.703386551152633,
+    "moved_mm_max": 30.12744567787966,
+    "edge_stretch_median": 1.0240305415201743,
+    "edge_stretch_5_95": [
+      0.9632827907524386,
+      1.0749509856928043
+    ],
+    "clearance_change_mm_median": 0.7760538719594479,
+    "clearance_change_mm_95": 2.3660472128540277,
+    "inside_before": 0,
+    "inside_after": 0,
+    "rigid": false,
+    "rigid_regions": null,
+    "rigid_scale": null,
+    "across_edge_length": null,
+    "moved_by": "on HO_Cutoffs",
+    "own_faces_crossing": [
+      0,
+      0
+    ]
+  },
+  "HO_CoinPocket": {
+    "vertices": 157,
+    "moved_mm_median": 24.498535175123042,
+    "moved_mm_max": 26.262250693039952,
+    "edge_stretch_median": 1.046837725300247,
+    "edge_stretch_5_95": [
+      0.9997877970259492,
+      1.0879531151155184
+    ],
+    "clearance_change_mm_median": 0.8952552452683449,
+    "clearance_change_mm_95": 2.1664164960384364,
+    "inside_before": 0,
+    "inside_after": 0,
+    "rigid": false,
+    "rigid_regions": null,
+    "rigid_scale": null,
+    "across_edge_length": null,
+    "moved_by": "on HO_Cutoffs",
+    "own_faces_crossing": [
+      0,
+      0
+    ]
+  },
+  "HO_Fly": {
+    "vertices": 80,
+    "moved_mm_median": 31.076216596597554,
+    "moved_mm_max": 35.5176810523968,
+    "edge_stretch_median": 1.1134646925390341,
+    "edge_stretch_5_95": [
+      0.9987974301673458,
+      1.2165595802361666
+    ],
+    "clearance_change_mm_median": 0.7504038512706757,
+    "clearance_change_mm_95": 2.572360262274742,
+    "inside_before": 0,
+    "inside_after": 0,
+    "rigid": false,
+    "rigid_regions": null,
+    "rigid_scale": null,
+    "across_edge_length": null,
+    "moved_by": "on HO_Cutoffs",
+    "own_faces_crossing": [
+      0,
+      0
+    ]
+  },
+  "HO_PocketBags": {
+    "vertices": 254,
+    "moved_mm_median": 31.166352647873964,
+    "moved_mm_max": 33.029995551586914,
+    "edge_stretch_median": 1.018872353679715,
+    "edge_stretch_5_95": [
+      0.9772844735718712,
+      1.1091213610879187
+    ],
+    "clearance_change_mm_median": 0.5898016970604658,
+    "clearance_change_mm_95": 1.9549268297851083,
+    "inside_before": 0,
+    "inside_after": 0,
+    "rigid": false,
+    "rigid_regions": null,
+    "rigid_scale": null,
+    "across_edge_length": null,
+    "moved_by": "on HO_Cutoffs",
+    "own_faces_crossing": [
+      0,
+      0
+    ]
+  },
+  "HO_Fringe": {
+    "vertices": 308,
+    "moved_mm_median": 29.41518352823047,
+    "moved_mm_max": 36.949936483697925,
+    "edge_stretch_median": 1.007465707063511,
+    "edge_stretch_5_95": [
+      0.9217793519276638,
+      1.141363850254807
+    ],
+    "clearance_change_mm_median": 1.1146930046379566,
+    "clearance_change_mm_95": 5.779875372536468,
+    "inside_before": 0,
+    "inside_after": 0,
+    "rigid": false,
+    "rigid_regions": null,
+    "rigid_scale": null,
+    "across_edge_length": null,
+    "moved_by": "on HO_Cutoffs; gap floor",
+    "own_faces_crossing": [
+      0,
+      0
+    ]
+  },
+  "HO_Mascot": {
+    "vertices": 1186,
+    "moved_mm_median": 62.4540091909368,
+    "moved_mm_max": 73.99888781063657,
+    "edge_stretch_median": 1.0220370286444393,
+    "edge_stretch_5_95": [
+      0.8885889475432944,
+      1.1772416872731444
+    ],
+    "clearance_change_mm_median": 0.5476027727127075,
+    "clearance_change_mm_95": 2.8686953242868065,
+    "inside_before": 0,
+    "inside_after": 0,
+    "rigid": false,
+    "rigid_regions": null,
+    "rigid_scale": null,
+    "across_edge_length": null,
+    "moved_by": "on HO_CropTop; sides kept",
+    "own_faces_crossing": [
+      0,
+      0
+    ]
+  },
+  "HO_GarterMetal": {
+    "vertices": 2760,
+    "moved_mm_median": 31.704329502929312,
+    "moved_mm_max": 36.62437268067622,
+    "edge_stretch_median": 1.0000000000000002,
+    "edge_stretch_5_95": [
+      0.9999999999999241,
+      1.0000000000000795
+    ],
+    "clearance_change_mm_median": 1.4942716807127,
+    "clearance_change_mm_95": 3.2115191454067826,
+    "inside_before": 0,
+    "inside_after": 0,
+    "rigid": true,
+    "rigid_regions": null,
+    "rigid_scale": null,
+    "across_edge_length": null,
+    "moved_by": "on HO_Garters",
+    "own_faces_crossing": [
+      0,
+      28
+    ]
+  },
+  "HO_Hearts": {
+    "vertices": 1444,
+    "moved_mm_median": 32.5156556349922,
+    "moved_mm_max": 35.986957648205326,
+    "edge_stretch_median": 1.0,
+    "edge_stretch_5_95": [
+      0.9999999999999509,
+      1.0000000000000475
+    ],
+    "clearance_change_mm_median": 2.762892981991172,
+    "clearance_change_mm_95": 3.165914327837527,
+    "inside_before": 0,
+    "inside_after": 0,
+    "rigid": true,
+    "rigid_regions": null,
+    "rigid_scale": null,
+    "across_edge_length": null,
+    "moved_by": "on HO_Garters",
+    "own_faces_crossing": [
+      0,
+      0
+    ]
+  },
+  "_crossings": {
+    "HO_BootUpper x HO_BootSole": [
+      0,
+      0
+    ],
+    "HO_BootUpper x HO_BootFur": [
+      0,
+      0
+    ],
+    "HO_BootUpper x HO_BootCord": [
+      0,
+      0
+    ],
+    "HO_BootUpper x HO_PomPoms": [
+      0,
+      0
+    ],
+    "HO_BootUpper x HO_BootMascot": [
+      0,
+      0
+    ],
+    "HO_BootSole x HO_BootFur": [
+      0,
+      0
+    ],
+    "HO_BootSole x HO_BootCord": [
+      0,
+      0
+    ],
+    "HO_BootSole x HO_PomPoms": [
+      0,
+      0
+    ],
+    "HO_BootSole x HO_BootMascot": [
+      0,
+      0
+    ],
+    "HO_BootFur x HO_BootCord": [
+      0,
+      0
+    ],
+    "HO_BootFur x HO_PomPoms": [
+      0,
+      0
+    ],
+    "HO_BootFur x HO_BootMascot": [
+      0,
+      0
+    ],
+    "HO_BootCord x HO_PomPoms": [
+      0,
+      0
+    ],
+    "HO_BootCord x HO_BootMascot": [
+      0,
+      0
+    ],
+    "HO_PomPoms x HO_BootMascot": [
+      0,
+      0
+    ],
+    "HO_Belt x HO_Cutoffs": [
+      0,
+      0
+    ],
+    "HO_Belt x HO_CropTop": [
+      0,
+      0
+    ],
+    "HO_Belt x HO_Garters": [
+      0,
+      0
+    ],
+    "HO_Belt x HO_Buckle": [
+      0,
+      0
+    ],
+    "HO_Belt x HO_Loops": [
+      0,
+      0
+    ],
+    "HO_Belt x HO_Eyelets": [
+      0,
+      0
+    ],
+    "HO_Belt x HO_Yoke": [
+      0,
+      0
+    ],
+    "HO_Belt x HO_BackPockets": [
+      0,
+      0
+    ],
+    "HO_Belt x HO_PocketEdges": [
+      0,
+      0
+    ],
+    "HO_Belt x HO_CoinPocket": [
+      0,
+      0
+    ],
+    "HO_Belt x HO_Fly": [
+      0,
+      0
+    ],
+    "HO_Belt x HO_PocketBags": [
+      0,
+      0
+    ],
+    "HO_Belt x HO_Fringe": [
+      0,
+      0
+    ],
+    "HO_Belt x HO_Mascot": [
+      0,
+      0
+    ],
+    "HO_Belt x HO_GarterMetal": [
+      0,
+      0
+    ],
+    "HO_Belt x HO_Hearts": [
+      0,
+      0
+    ],
+    "HO_Cutoffs x HO_CropTop": [
+      0,
+      0
+    ],
+    "HO_Cutoffs x HO_Garters": [
+      0,
+      0
+    ],
+    "HO_Cutoffs x HO_Buckle": [
+      95,
+      82
+    ],
+    "HO_Cutoffs x HO_Loops": [
+      0,
+      0
+    ],
+    "HO_Cutoffs x HO_Eyelets": [
+      0,
+      0
+    ],
+    "HO_Cutoffs x HO_Yoke": [
+      0,
+      0
+    ],
+    "HO_Cutoffs x HO_BackPockets": [
+      0,
+      0
+    ],
+    "HO_Cutoffs x HO_PocketEdges": [
+      0,
+      0
+    ],
+    "HO_Cutoffs x HO_CoinPocket": [
+      0,
+      0
+    ],
+    "HO_Cutoffs x HO_Fly": [
+      0,
+      0
+    ],
+    "HO_Cutoffs x HO_PocketBags": [
+      0,
+      0
+    ],
+    "HO_Cutoffs x HO_Fringe": [
+      0,
+      0
+    ],
+    "HO_Cutoffs x HO_Mascot": [
+      0,
+      0
+    ],
+    "HO_Cutoffs x HO_GarterMetal": [
+      0,
+      0
+    ],
+    "HO_Cutoffs x HO_Hearts": [
+      0,
+      0
+    ],
+    "HO_CropTop x HO_Garters": [
+      0,
+      0
+    ],
+    "HO_CropTop x HO_Buckle": [
+      0,
+      0
+    ],
+    "HO_CropTop x HO_Loops": [
+      0,
+      0
+    ],
+    "HO_CropTop x HO_Eyelets": [
+      0,
+      0
+    ],
+    "HO_CropTop x HO_Yoke": [
+      0,
+      0
+    ],
+    "HO_CropTop x HO_BackPockets": [
+      0,
+      0
+    ],
+    "HO_CropTop x HO_PocketEdges": [
+      0,
+      0
+    ],
+    "HO_CropTop x HO_CoinPocket": [
+      0,
+      0
+    ],
+    "HO_CropTop x HO_Fly": [
+      0,
+      0
+    ],
+    "HO_CropTop x HO_PocketBags": [
+      0,
+      0
+    ],
+    "HO_CropTop x HO_Fringe": [
+      0,
+      0
+    ],
+    "HO_CropTop x HO_Mascot": [
+      0,
+      0
+    ],
+    "HO_CropTop x HO_GarterMetal": [
+      0,
+      0
+    ],
+    "HO_CropTop x HO_Hearts": [
+      0,
+      0
+    ],
+    "HO_Garters x HO_Buckle": [
+      0,
+      0
+    ],
+    "HO_Garters x HO_Loops": [
+      0,
+      0
+    ],
+    "HO_Garters x HO_Eyelets": [
+      0,
+      0
+    ],
+    "HO_Garters x HO_Yoke": [
+      0,
+      0
+    ],
+    "HO_Garters x HO_BackPockets": [
+      0,
+      0
+    ],
+    "HO_Garters x HO_PocketEdges": [
+      0,
+      0
+    ],
+    "HO_Garters x HO_CoinPocket": [
+      0,
+      0
+    ],
+    "HO_Garters x HO_Fly": [
+      0,
+      0
+    ],
+    "HO_Garters x HO_PocketBags": [
+      0,
+      0
+    ],
+    "HO_Garters x HO_Fringe": [
+      0,
+      0
+    ],
+    "HO_Garters x HO_Mascot": [
+      0,
+      0
+    ],
+    "HO_Garters x HO_GarterMetal": [
+      0,
+      370
+    ],
+    "HO_Garters x HO_Hearts": [
+      0,
+      0
+    ],
+    "HO_Buckle x HO_Loops": [
+      0,
+      0
+    ],
+    "HO_Buckle x HO_Eyelets": [
+      0,
+      0
+    ],
+    "HO_Buckle x HO_Yoke": [
+      0,
+      0
+    ],
+    "HO_Buckle x HO_BackPockets": [
+      0,
+      0
+    ],
+    "HO_Buckle x HO_PocketEdges": [
+      0,
+      0
+    ],
+    "HO_Buckle x HO_CoinPocket": [
+      0,
+      0
+    ],
+    "HO_Buckle x HO_Fly": [
+      0,
+      0
+    ],
+    "HO_Buckle x HO_PocketBags": [
+      0,
+      0
+    ],
+    "HO_Buckle x HO_Fringe": [
+      0,
+      0
+    ],
+    "HO_Buckle x HO_Mascot": [
+      0,
+      0
+    ],
+    "HO_Buckle x HO_GarterMetal": [
+      0,
+      0
+    ],
+    "HO_Buckle x HO_Hearts": [
+      0,
+      0
+    ],
+    "HO_Loops x HO_Eyelets": [
+      0,
+      0
+    ],
+    "HO_Loops x HO_Yoke": [
+      0,
+      0
+    ],
+    "HO_Loops x HO_BackPockets": [
+      0,
+      0
+    ],
+    "HO_Loops x HO_PocketEdges": [
+      0,
+      0
+    ],
+    "HO_Loops x HO_CoinPocket": [
+      0,
+      0
+    ],
+    "HO_Loops x HO_Fly": [
+      0,
+      0
+    ],
+    "HO_Loops x HO_PocketBags": [
+      0,
+      0
+    ],
+    "HO_Loops x HO_Fringe": [
+      0,
+      0
+    ],
+    "HO_Loops x HO_Mascot": [
+      0,
+      0
+    ],
+    "HO_Loops x HO_GarterMetal": [
+      0,
+      0
+    ],
+    "HO_Loops x HO_Hearts": [
+      0,
+      0
+    ],
+    "HO_Eyelets x HO_Yoke": [
+      0,
+      0
+    ],
+    "HO_Eyelets x HO_BackPockets": [
+      0,
+      0
+    ],
+    "HO_Eyelets x HO_PocketEdges": [
+      0,
+      0
+    ],
+    "HO_Eyelets x HO_CoinPocket": [
+      0,
+      0
+    ],
+    "HO_Eyelets x HO_Fly": [
+      0,
+      0
+    ],
+    "HO_Eyelets x HO_PocketBags": [
+      0,
+      0
+    ],
+    "HO_Eyelets x HO_Fringe": [
+      0,
+      0
+    ],
+    "HO_Eyelets x HO_Mascot": [
+      0,
+      0
+    ],
+    "HO_Eyelets x HO_GarterMetal": [
+      0,
+      0
+    ],
+    "HO_Eyelets x HO_Hearts": [
+      0,
+      0
+    ],
+    "HO_Yoke x HO_BackPockets": [
+      0,
+      0
+    ],
+    "HO_Yoke x HO_PocketEdges": [
+      0,
+      0
+    ],
+    "HO_Yoke x HO_CoinPocket": [
+      0,
+      0
+    ],
+    "HO_Yoke x HO_Fly": [
+      0,
+      0
+    ],
+    "HO_Yoke x HO_PocketBags": [
+      0,
+      0
+    ],
+    "HO_Yoke x HO_Fringe": [
+      0,
+      0
+    ],
+    "HO_Yoke x HO_Mascot": [
+      0,
+      0
+    ],
+    "HO_Yoke x HO_GarterMetal": [
+      0,
+      0
+    ],
+    "HO_Yoke x HO_Hearts": [
+      0,
+      0
+    ],
+    "HO_BackPockets x HO_PocketEdges": [
+      0,
+      0
+    ],
+    "HO_BackPockets x HO_CoinPocket": [
+      0,
+      0
+    ],
+    "HO_BackPockets x HO_Fly": [
+      0,
+      0
+    ],
+    "HO_BackPockets x HO_PocketBags": [
+      0,
+      0
+    ],
+    "HO_BackPockets x HO_Fringe": [
+      0,
+      0
+    ],
+    "HO_BackPockets x HO_Mascot": [
+      0,
+      0
+    ],
+    "HO_BackPockets x HO_GarterMetal": [
+      0,
+      0
+    ],
+    "HO_BackPockets x HO_Hearts": [
+      0,
+      0
+    ],
+    "HO_PocketEdges x HO_CoinPocket": [
+      0,
+      0
+    ],
+    "HO_PocketEdges x HO_Fly": [
+      0,
+      0
+    ],
+    "HO_PocketEdges x HO_PocketBags": [
+      0,
+      0
+    ],
+    "HO_PocketEdges x HO_Fringe": [
+      0,
+      0
+    ],
+    "HO_PocketEdges x HO_Mascot": [
+      0,
+      0
+    ],
+    "HO_PocketEdges x HO_GarterMetal": [
+      0,
+      0
+    ],
+    "HO_PocketEdges x HO_Hearts": [
+      0,
+      0
+    ],
+    "HO_CoinPocket x HO_Fly": [
+      0,
+      0
+    ],
+    "HO_CoinPocket x HO_PocketBags": [
+      0,
+      0
+    ],
+    "HO_CoinPocket x HO_Fringe": [
+      0,
+      0
+    ],
+    "HO_CoinPocket x HO_Mascot": [
+      0,
+      0
+    ],
+    "HO_CoinPocket x HO_GarterMetal": [
+      0,
+      0
+    ],
+    "HO_CoinPocket x HO_Hearts": [
+      0,
+      0
+    ],
+    "HO_Fly x HO_PocketBags": [
+      0,
+      0
+    ],
+    "HO_Fly x HO_Fringe": [
+      0,
+      0
+    ],
+    "HO_Fly x HO_Mascot": [
+      0,
+      0
+    ],
+    "HO_Fly x HO_GarterMetal": [
+      0,
+      0
+    ],
+    "HO_Fly x HO_Hearts": [
+      0,
+      0
+    ],
+    "HO_PocketBags x HO_Fringe": [
+      0,
+      0
+    ],
+    "HO_PocketBags x HO_Mascot": [
+      0,
+      0
+    ],
+    "HO_PocketBags x HO_GarterMetal": [
+      0,
+      0
+    ],
+    "HO_PocketBags x HO_Hearts": [
+      0,
+      0
+    ],
+    "HO_Fringe x HO_Mascot": [
+      0,
+      0
+    ],
+    "HO_Fringe x HO_GarterMetal": [
+      0,
+      0
+    ],
+    "HO_Fringe x HO_Hearts": [
+      0,
+      0
+    ],
+    "HO_Mascot x HO_GarterMetal": [
+      0,
+      0
+    ],
+    "HO_Mascot x HO_Hearts": [
+      0,
+      0
+    ],
+    "HO_GarterMetal x HO_Hearts": [
+      225,
+      185
+    ]
+  }
+}

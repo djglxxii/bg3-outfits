@@ -9612,3 +9612,88 @@ leg's band, 30 mm off the skin: keep a strap's own family out of what it rides o
 - 2026-12-07 · Review · Each fresh-eyes pass on the Hello Owlie MD jacket (four on 1.0.0.28) found the last round's
   faults fixed and a new, smaller set; after the user's four were fixed, the rest went to the user for the game
   (projects/hello-owlie-jacket-md/review/audit.md, Independent review).
+- 2026-12-07 · Game data · Body Type 2 (HUM_M) is not Body Type 1's base mesh: 11,108 welded vertices and 27,934
+  triangles against 9,562 and 24,100, and only 29% of HUM_F's UV positions recur, so body_map.py's vertex-for-vertex
+  pairing can't carry a garment across; the same bone names, though. Elf/Drow, Half-Elf, Tiefling and Githyanki Male
+  all fall back to Human Male, but the camp race maps give Githyanki Male its own vanilla visual. No HUM_M or ELF_M
+  loops are extracted yet (projects/hello-owlie/review/body-type-m-plan.md §2, §3, §5).
+- 2026-12-07 · Refit · A body that is not the source's base mesh (HUM_F -> HUM_M) maps by warp and settle: the
+  skeleton warp with --bone-scale, then rounds of closest-point projection whose displacement is smoothed over the
+  source mesh before each move (body_map.py --surface). Hold the projection to hide regions only where their borders
+  agree: held to its own region, HUM_F's neckline band squeezed to 0.08 and the waist sheared under the waistband;
+  joined (torso, neckline, legs), median 0.59 mm off the target, 3 turned triangles above the soles. The output feeds
+  refit_to_body.py unchanged (projects/hello-owlie/review/body-type-m-plan.md §9).
+- 2026-12-07 · Game data · Masculine loops bend the knee further: HUM_M run up to 120 deg, ELF_M sprint 128 (HUM_F run
+  95-101, sprint 117). HUM_M is moved by HUM_M_Rig and ELF_M_Rig, as HUM_F by its pair (anim_poses.MOTION_SETS).
+- 2026-12-07 · Refit · A stiff boot on a larger foot moves as one larger size: the foot's straight-line fit across
+  (x, y) all the way up (--foot-blend above the boot), heights handing over from the foot's growth to the leg's own
+  smoothed map (--foot-shaft=0.10,0.17 --shaft-heights=leg:0.05). Every piece is then a function of one transform, so
+  nothing crosses (Hello Owlie boots on HUM_M: 0 pairs). Carrying fur and cord on the upper instead crossed (464 pairs),
+  and letting the shaft out round the leg crossed the fur roll (65-86). Where the shin is the same length the shaft
+  keeps its height on the leg (projects/hello-owlie-boots/review/audit.md, Body Type 2).
+- 2026-12-07 · Tooling · refit_to_body.sole_rim read a slab sole with few rings as 33.2 and -6.8 mm in turn (slices
+  holding only the underside), bending the upper 5 mm a slice; such dips now take their neighbours' height (RIM_DIP).
+- 2026-12-07 · Refit · An elastic band carried onto a thicker limb grows in length, and its looped ends spread off
+  the rigid ring they are sewn round (Hello Owlie's thigh band on HUM_M: 22 mm wider, ends 3 mm apart, 206 faces
+  through the O-ring). Move the ring end as a hinge from its source places: ring, strap's turn and charm as one solid
+  (Kabsch on the cloth round the ring), each loop and its rivet turned about its own wire's axis to meet the carried
+  band, then blended back; keepers on the strap take the strap's best-fit motion; the whole end lifted along the ring's
+  normal until nothing crosses the body (2 mm, the keeper's back wire). A rigid end with no hinge sank the band's
+  corners 1 mm into the rounder thigh. Find the ring as its own island: region 42 also holds the rivets, and its PCA
+  axes came out sideways (tools/fit_hello_owlie_garter_ends.py).
+- 2026-12-07 · Refit · Hardware threaded on a strap (rings, hearts) rides the strap (--carriers=metal:strap with
+  --rigid), not the body field: on the body field the hanger end's metal crossed the strap in 320 faces, carried 0.
+- 2026-12-07 · Refit · A sewn-on patch over a bust held rigid cuts a flatter chest (385 faces); carried as cloth it
+  grows with the knit (66.5 x 91 -> 72.9 x 104.5 mm). Carry it, scale it back in the chest's plane about its centre, then
+  move it along the chest's normal by the knit's height change under it (a ray onto the outer layer). Putting each
+  vertex back at its own nearest-point gap crossed the knit (332 faces): the nearest point jumps between the knit's two
+  layers (tools/fit_hello_owlie_top_m.py).
+- 2026-12-07 · Refit · A hem carried from a bust to a flat chest keeps the bust's lower curve (16 mm higher at the
+  front). Level it by the hem's foot (each 5 degree column's lowest point), the shift smoothed round the body over 30
+  degrees and faded out above the band; read from each column's median height the shift jumped 5 mm between neighbours
+  and the fold went ragged. Correct the gap afterwards as a smoothed field, never point by point (neighbours under the
+  ribs share a nearest point). The navel is the front centre profile's one local minimum (HUM_F 1.176 m, HUM_M 1.219).
+- 2026-12-07 · Tooling · refit_to_body.face_regions read only DOR_Region, so --layers on another outfit (HO_Region) took
+  the whole piece and failed; it now reads the face attribute named *_Region. skin_hello_owlie wrote stage4-weights.json
+  for any body, so the HUM_M boots run overwrote Body Type 1's report; another body now writes stage4-weights-<body>.json.
+- 2026-12-07 · Fit · Tight shorts followed the body's front notch at the crotch (a V up the centre, 10-35 mm deep)
+  and the seat's foot dipped into the cleft. Read horizontal sections, not front-to-back ones (the gusset itself was
+  right there). The fix spans each row to its convex hull across the centre line, front and back panels as height
+  fields y = f(x, z), in passes, never past the hull. Leave the fork rows alone: where a ray down the centre line misses
+  the body (it passes between the thighs) the front really turns into the gap; spanning those pulled the walls into a
+  cupped dimple. A slice-by-slice 3D hull push left bumps; a one-sided Laplacian fill barely moved (2 mm). Hold the hems
+  still (mesh rings from the boundary) or the fringe sewn on them comes through (tools/fit_hello_owlie_crotch.py).
+- 2026-12-07 · Fit · Body Type 2 in tight shorts needs a modelled pouch: the base body has none (genitals are a separate
+  mesh). Larian's HUM_M underwear stands only 5-10 mm proud of where the shorts lay; laid under the denim it read as a
+  swollen lower belly, and following its facets made lumps. A smooth mound of its own reads right: 84 mm wide, 67 tall,
+  16 mm proud at its fullest, its lower half rounding under, the gusset's floor held still [mine, the user's look pending].
+- 2026-12-08 · Refit · An MD garment moves to another body by grading its pattern, not by refitting its mesh. Carry
+  each placed piece through the body map; its grade is the area-weighted stretch of that carry along the pattern's
+  width and length (the triangle Jacobian against the pattern's u, v); MD simulates the piece at that size (shrinkage x
+  grade) and drapes it again on the new avatar. Rib pieces keep their depth, only their round grows. Hello Owlie's jacket
+  on Body Type 2: back 1.28 x 1.18, fronts 1.12 x 1.09, ribs 1.16-1.20 round; it read as the same jacket at once
+  (tools/hello_owlie_md_jacket_prep_m.py, projects/hello-owlie-jacket/review/audit.md "Body Type 2").
+- 2026-12-08 · UVs · The graded drape keeps the original's maps when its UVs come through the pattern: each face's place
+  on its own MD piece (MD's per-vertex pattern coordinates), scaled back to the original piece's size by a similarity,
+  takes the UV of the original face at that place. Self-sewn seams (a sleeve's underarm) need the face centre as a ref
+  or the nearest pattern point jumps sides (401 flipped triangles); rims take an affine along the edge; knife the new mesh
+  along the original's texture slits or faces span two islands (white flecks). A patch painted over a silhouette must
+  grow with the grade (113 -> 142.5 mm) or the silhouette shows round it (tools/hello_owlie_jacket_uv_transfer.py).
+- 2026-12-08 · Weights · Carried weights fail where the new body differs most. Hello Owlie's jacket on Body Type 2,
+  the live coat's weights carried by the body map: the cuffs crossed the wrist in every loop frame (fix: the cuffs take
+  the bare body's), and fronts lying 4-10 mm over the crop top on a flat chest crossed it (fix: within 10-25 mm of the
+  top, blend to the top's own weights). Jacket x top pairs 1,400-4,100 -> 11-660, body crossings 550-1,360 -> 94-813.
+  A thigh share in the hem to follow the elf's sprint knee made every loop worse (skin_hello_owlie --jk-cuff, --jk-under,
+  --jk-skin, --jk-thigh notes).
+- 2026-12-08 · Fit · A drape on a muscled body sinks into hollows that run up and down it: the V between the trapezius
+  ridges below the collar, the hollow before the armpit. A push to the horizontal convex hull (the tape-measure check)
+  barely touched them (12.2 -> 2.6 mm hull depth, no change in the renders). An outward-only membrane does it: each
+  vertex moves toward its neighbours' mean only where that is outward, 40 rounds, open edges and seams held, on the
+  body pieces above the bust (create_hello_owlie_jacket_mdtest.py --span; review-D2 vs review-D3 close-collar-back).
+- 2026-12-08 · Export · UVs carried onto a re-draped mesh pass the transfer's own checks and still fail the export's:
+  folds at self-sewn seams and rims (corners already agree with their neighbours, so snapping does nothing; moving each
+  corner to its island neighbours' mean opened 12 of 31), near-flat triangles whose sign the export reads (area 1e-11),
+  n-gons concave in UV that the exporter's own split folds, and quads the knife left with three corners in a line (a
+  zero-area triangle). Give the stubborn ones a 1-texel triangle of their own, split slivers on their other diagonal,
+  drop loose vertices (tools/hello_owlie_jacket_uv_transfer.py, uv_unfold). The rest-crossing count the export expects
+  is per body: the same by-design joints counted 320 pairs on HUM_F, 232 on HUM_M (export_hello_owlie.py TOP_J).

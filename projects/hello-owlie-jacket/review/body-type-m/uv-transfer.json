@@ -1,0 +1,145 @@
+{
+ "pattern_frames": {
+  "Cuff L": {
+   "scale": 0.8865,
+   "offset_vs_size": 0.001,
+   "nearest_vertex_p95": 0.0336,
+   "nearest_vertex_max": 0.0436
+  },
+  "Cuff R": {
+   "scale": 0.8932,
+   "offset_vs_size": 0.001,
+   "nearest_vertex_p95": 0.0344,
+   "nearest_vertex_max": 0.0433
+  },
+  "Back": {
+   "scale": 0.8336,
+   "offset_vs_size": 0.001,
+   "nearest_vertex_p95": 0.0218,
+   "nearest_vertex_max": 0.0294
+  },
+  "Front L": {
+   "scale": 0.8735,
+   "offset_vs_size": 0.014,
+   "nearest_vertex_p95": 0.0294,
+   "nearest_vertex_max": 0.0372
+  },
+  "Front R": {
+   "scale": 0.8694,
+   "offset_vs_size": 0.016,
+   "nearest_vertex_p95": 0.0304,
+   "nearest_vertex_max": 0.0401
+  },
+  "Sleeve L": {
+   "scale": 0.91,
+   "offset_vs_size": 0.002,
+   "nearest_vertex_p95": 0.0206,
+   "nearest_vertex_max": 0.0261
+  },
+  "Sleeve R": {
+   "scale": 0.9123,
+   "offset_vs_size": 0.002,
+   "nearest_vertex_p95": 0.0203,
+   "nearest_vertex_max": 0.0276
+  },
+  "Collar": {
+   "scale": 0.8494,
+   "offset_vs_size": 0.003,
+   "nearest_vertex_p95": 0.0219,
+   "nearest_vertex_max": 0.0268
+  },
+  "Hem Band": {
+   "scale": 0.8464,
+   "offset_vs_size": 0.0,
+   "nearest_vertex_p95": 0.0193,
+   "nearest_vertex_max": 0.0246
+  }
+ },
+ "uv_layer": "UVMap",
+ "knife": {
+  "edges_cut": 308,
+  "faces_split": 279,
+  "slit_segments": {
+   "Cuff L": 10,
+   "Cuff R": 12,
+   "Back": 24,
+   "Sleeve L": 28,
+   "Sleeve R": 40,
+   "Collar": 37
+  }
+ },
+ "uv_unfold": {
+  "rounds": 10,
+  "moved": 884,
+  "before": 42,
+  "collapsed_faces": 50,
+  "after": 0
+ },
+ "export_vertices": {
+  "bt1": 13522,
+  "bt1_mesh": 13358,
+  "bt2": 18652,
+  "bt2_mesh": 17872,
+  "loops_welded": 90405
+ },
+ "faces": {
+  "faces": 30341,
+  "held": 29928,
+  "nearest": 90,
+  "rim": 323,
+  "missing_group": 0,
+  "across_cut": 3564,
+  "across_cut 100 Cuff R": 61,
+  "across_cut 100 Back": 137,
+  "across_cut 100 Sleeve L": 52,
+  "across_cut 100 Sleeve R": 209,
+  "across_cut 100 Collar": 192,
+  "across_cut 101 Cuff L": 38,
+  "across_cut 101 Cuff R": 36,
+  "across_cut 101 Back": 796,
+  "across_cut 101 Front L": 522,
+  "across_cut 101 Front R": 435,
+  "across_cut 101 Collar": 394,
+  "across_cut 101 Hem Band": 692,
+  "rim_reversed": 34
+ },
+ "flipped_by_tag_method": {},
+ "density_vs_bt1_median": {
+  "bt1": [
+   0.166,
+   0.177,
+   1.0,
+   1.334,
+   1.691
+  ],
+  "bt2": [
+   0.054,
+   0.103,
+   0.72,
+   1.107,
+   1.457
+  ],
+  "note": "UV area per 3D area, as a share of Body Type 1's median; percentiles 1/5/50/95/99"
+ },
+ "uv_winding_flipped_tris": {
+  "bt1": 0,
+  "bt2": 0,
+  "of": [
+   22743,
+   30999
+  ]
+ },
+ "uv_outside_0_1": 0,
+ "mascot_faces": [
+  1219,
+  1218
+ ],
+ "mascot_match_worst": 0.0164,
+ "loose_vertices_removed": 2314,
+ "quads_split_by_diagonal": 40,
+ "uv_thin_faces_opened": 12,
+ "objects": [
+  "HO_Jacket",
+  "HO_JacketMascot"
+ ]
+}

@@ -930,6 +930,9 @@ Only the Outfit Pack (`projects/outfit-pack`) goes to Nexus Mods; the single out
 2026-12-01). Besides the thumbnail, a Nexus page takes a wide header banner: **1300 × 372 px** (the user, 2026-12-01).
 Keep the banner's art generic, like the pack's thumbnail and wardrobe icon, so new outfits never make it out of date.
 Save it in `projects/outfit-pack/art/nexus/`, strip its metadata, and check it at half size.
+The Nexus description links every outfit in its wardrobe list to that outfit's own mod.io page, so players who want
+one set can get it on its own (the user, 2026-12-08). Keep the links when an outfit joins or changes
+(`bg3-mod-publish` `references/update-checklist.md`, Nexus).
 
 ### Vanilla references
 

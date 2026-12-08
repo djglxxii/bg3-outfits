@@ -144,6 +144,8 @@ for name in OPT.get("shots", ",".join(SHOTS)).split(","):
     r = math.radians(deg)
     e_ = math.radians(el_[0]) if el_ else 0.0                   # a sixth value: the camera's elevation (degrees, negative from below)
     d = Vector((math.sin(r) * math.cos(e_), math.cos(r) * math.cos(e_), math.sin(e_)))
+    # --dz=<m> --sx=<k>: another body (Body Type 2, 2026-12-08: dz 0.10, sx 1.2): close shots raised, side targets out
+    c = (c[0] * float(OPT.get("sx", 1)), c[1], c[2] + (float(OPT.get("dz", 0)) if c[2] > 0.5 else 0))
     cam.location = Vector((c[0], c[1], sole + c[2])) + d * 5
     cam.rotation_euler = (-d).to_track_quat("-Z", "Y").to_euler()
     cd.ortho_scale = max(w, h)

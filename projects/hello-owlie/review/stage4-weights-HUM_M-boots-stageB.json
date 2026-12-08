@@ -1,0 +1,32 @@
+{
+ "pom_poms_rigid_parts": 12,
+ "bound": {
+  "HO_BootUpper": "HO_BootUpper: 9260 verts, influences {1: 4066, 2: 4724, 3: 470}, Knee_L 0.34, Knee_R 0.34, Ankle_R 0.12, Ankle_L 0.12, Toes_L 0.04, Toes_R 0.04",
+  "HO_BootSole": "HO_BootSole: 770 verts, influences {1: 572, 2: 198}, Ankle_R 0.33, Ankle_L 0.33, Toes_L 0.17, Toes_R 0.17",
+  "HO_BootFur": "HO_BootFur: 4804 verts, influences {1: 3246, 2: 1558}, Knee_L 0.49, Knee_R 0.49, Ankle_R 0.01, Ankle_L 0.01",
+  "HO_BootCord": "HO_BootCord: 1468 verts, influences {1: 1142, 2: 326}, Knee_L 0.49, Knee_R 0.49, Ankle_R 0.01, Ankle_L 0.01",
+  "HO_BootMascot": "HO_BootMascot: 1218 verts, influences {2: 702, 3: 516}, Ankle_L 0.30, Ankle_R 0.30, Knee_L 0.16, Knee_R 0.16, Toes_R 0.04, Toes_L 0.04",
+  "HO_PomPoms": "HO_PomPoms: 1036 verts, influences {1: 506, 2: 530}, Knee_L 0.48, Knee_R 0.48, Ankle_R 0.02, Ankle_L 0.02"
+ },
+ "pose_crossings_boots": {
+  "total_by_pose": {
+   "walk": 136,
+   "stride": 136,
+   "sit": 136,
+   "arms-raised": 136,
+   "arms-forward": 136,
+   "pelvis-tilt": 136,
+   "pelvis-twist": 188,
+   "contrapposto": 136
+  },
+  "worst": "pelvis-twist",
+  "worst_detail": {
+   "self": {
+    "HO_BootFur": 52,
+    "HO_BootCord": 136
+   },
+   "pairs": {}
+  }
+ },
+ "seconds": 0.8
+}

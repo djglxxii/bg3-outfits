@@ -25,6 +25,7 @@ Output (derived from the local Larian extracts, so it stays in the ignored refer
 
   python tools/body_map.py HUM_F HUM_FS
   python tools/body_map.py HUM_F GNO_F --bone-scale
+  python tools/body_map.py HUM_F HUM_M --surface      (not one base mesh: build_surface, 2026-12-07)
 
 It takes exactly two body names, both extracted to reference/game/bodies/, and --bone-scale; anything else
 stops with the usage before any file is written (--help prints it).
@@ -392,6 +393,132 @@ def closest_on_triangle(p, a, b, c):
     return a + ab * (vb * denom) + ac * (vc * denom)
 
 
+def closest_batch(points, pos, tris, code_pts=None, code_tris=None, k=8):
+    """Closest point on a triangle mesh for many points at once (numpy, no scipy): the triangles round each
+    point's k nearest vertices are the candidates, and Ericson's region test runs on all of them together.
+    With codes, a point only takes triangles of its own hide region (code_tris: a code per triangle), unless
+    its region has none near it. Returns the points and the chosen triangle per point."""
+    vt = [[] for _ in pos]
+    for i, t in enumerate(tris):
+        for v in t:
+            vt[v].append(i)
+    width = max(len(x) for x in vt)
+    vt_pad = np.array([x + [x[0]] * (width - len(x)) for x in vt], int)
+    out, chosen = np.empty_like(points), np.empty(len(points), int)
+    vcode = None
+    if code_tris is not None:
+        vcode = np.full(len(pos), -1)
+        vcode[tris.ravel()] = np.repeat(code_tris, 3)
+    for s in range(0, len(points), 512):
+        p = points[s:s + 512]
+        d = ((p[:, None, :] - pos[None]) ** 2).sum(-1)
+        if vcode is not None:
+            own = vcode[None] == code_pts[s:s + 512, None]
+            has = own.any(1)
+            d = np.where(own | ~has[:, None], d, np.inf)
+        near = np.argsort(d, 1)[:, :k]
+        cand = vt_pad[near].reshape(len(p), -1)
+        if code_tris is not None:
+            ok = code_tris[cand] == code_pts[s:s + 512, None]
+            ok |= ~ok.any(1, keepdims=True)
+            cand = np.where(ok, cand, cand[np.arange(len(p)), ok.argmax(1)][:, None])
+        a, b, c = (pos[tris[cand, i]] for i in range(3))
+        q = _closest_tri_vec(p[:, None, :], a, b, c)
+        dist = ((q - p[:, None, :]) ** 2).sum(-1)
+        j = dist.argmin(1)
+        out[s:s + 512] = q[np.arange(len(p)), j]
+        chosen[s:s + 512] = cand[np.arange(len(p)), j]
+    return out, chosen
+
+
+def _closest_tri_vec(p, a, b, c):
+    """closest_on_triangle over broadcast arrays (Ericson 5.1.5, every region at once)."""
+    ab, ac, ap = b - a, c - a, p - a
+    d1, d2 = (ab * ap).sum(-1), (ac * ap).sum(-1)
+    bp = p - b
+    d3, d4 = (ab * bp).sum(-1), (ac * bp).sum(-1)
+    cp = p - c
+    d5, d6 = (ab * cp).sum(-1), (ac * cp).sum(-1)
+    va, vb, vc = d3 * d6 - d5 * d4, d5 * d2 - d1 * d6, d1 * d4 - d3 * d2
+    den = np.where(va + vb + vc == 0, 1e-30, va + vb + vc)
+    res = a + ab * (vb / den)[..., None] + ac * (vc / den)[..., None]
+    safe = lambda x, y: x / np.where(y == 0, 1e-30, y)
+    e_bc = b + (c - b) * safe(d4 - d3, (d4 - d3) + (d5 - d6))[..., None]
+    e_ac = a + ac * safe(d2, d2 - d6)[..., None]
+    e_ab = a + ab * safe(d1, d1 - d3)[..., None]
+    sel = lambda m, x, r: np.where(m[..., None], x, r)
+    res = sel((va <= 0) & (d4 - d3 >= 0) & (d5 - d6 >= 0), e_bc, res)
+    res = sel((vb <= 0) & (d2 >= 0) & (d6 <= 0), e_ac, res)
+    res = sel((vc <= 0) & (d1 >= 0) & (d3 <= 0), e_ab, res)
+    res = sel((d6 >= 0) & (d5 <= d6), np.broadcast_to(c, res.shape), res)
+    res = sel((d3 >= 0) & (d4 <= d3), np.broadcast_to(b, res.shape), res)
+    res = sel((d1 <= 0) & (d2 <= 0), np.broadcast_to(a, res.shape), res)
+    return res
+
+
+SURF_ROUNDS, SURF_SMOOTH = 12, 25  # projection rounds; Jacobi passes smoothing the displacement each round [mine]
+# Hide regions a point may cross into on the target: the neckline bands (decolletage 110 and 130) are far smaller
+# on HUM_M (36 vertices to HUM_F's 111), and held to them HUM_F's band squeezed to 0.08 of its size; they join
+# the torso (50). The knee band (15) sits at other heights against the shins (36) and thighs (185), and held to it
+# HUM_F's knees came 28 mm off HUM_M before the last projection: the leg regions are one group. The torso's border with
+# the thighs (185) is at another height too, and held to it the waist sheared into a band of triangles (0.3-1.9 x)
+# right under a waistband: torso and legs are one group as well [measured, 2026-12-07].
+SURF_GROUPS = {110: 50, 130: 50, 15: 50, 36: 50, 185: 50}
+
+
+def build_surface(pa, pb):
+    """A map between two bodies that are not one base mesh (HUM_F -> HUM_M: 29% of the UV positions shared, so
+    nothing pairs vertex for vertex). A is warped onto B's skeleton (stretched along each bone), then pulled onto
+    B's surface in rounds: each round every vertex finds its closest point on B in its own hide region, and A
+    moves by that displacement smoothed over A's own mesh, so a region with no counterpart (the bust on a flat
+    chest) settles as a whole instead of each vertex snapping to its own nearest point. A last round puts every
+    vertex on the surface. The output has the shape refit_to_body.py reads: pos_b per A vertex."""
+    a, b = Body(pa), Body(pb)
+    warped = skeleton_warp(a, b, bone_scale=True)
+    group = np.vectorize(lambda c: SURF_GROUPS.get(c, c))
+    code_tris, code_a = group(b.code[b.tris[:, 0]]), group(a.code)
+    ring = [np.array(sorted(r), int) for r in a.ring]
+    x = warped.copy()
+    for r in range(SURF_ROUNDS):
+        q, _ = closest_batch(x, b.pos, b.tris, code_a, code_tris)
+        d = q - x
+        for _ in range(SURF_SMOOTH):
+            d = 0.5 * d + 0.5 * np.array([d[n].mean(0) for n in ring])
+        x = x + d
+        gap = np.linalg.norm(q - x + d, axis=1) * 1000
+        print(f"OUT round {r + 1}: distance to {pb} before the move median {np.median(gap):.2f} mm, 99% "
+              f"{np.percentile(gap, 99):.2f}, max {gap.max():.2f}")
+    target, tri = closest_batch(x, b.pos, b.tris, code_a, code_tris)
+    last = np.linalg.norm(target - x, axis=1) * 1000
+    na = np.cross(a.pos[a.tris[:, 1]] - a.pos[a.tris[:, 0]], a.pos[a.tris[:, 2]] - a.pos[a.tris[:, 0]])
+    nt = np.cross(target[a.tris[:, 1]] - target[a.tris[:, 0]], target[a.tris[:, 2]] - target[a.tris[:, 0]])
+    la, lt = np.linalg.norm(na, axis=1), np.linalg.norm(nt, axis=1)
+    turned = np.einsum("ij,ij->i", na, nt) < 0
+    stretch = np.sqrt(lt / np.maximum(la, 1e-12))
+    region = code_tris[tri] == code_a
+    warp_move = np.linalg.norm(target - warped, axis=1) * 1000
+    print(f"OUT {pa}: {len(a.pos)} welded vertices, {len(a.tris)} triangles; {pb}: {len(b.pos)}, {len(b.tris)}")
+    print(f"OUT last projection: median {np.median(last):.2f} mm, 99% {np.percentile(last, 99):.2f}, max {last.max():.2f}")
+    print(f"OUT from the skeleton warp to {pb}'s surface: median {np.median(warp_move):.1f} mm, 95% "
+          f"{np.percentile(warp_move, 95):.1f}, max {warp_move.max():.1f}")
+    print(f"OUT vertices landing in their own hide region (grouped as SURF_GROUPS): {region.mean():.2%}")
+    far = np.argsort(last)[-5:]
+    print("OUT farthest from the surface before the last projection (mm, A position):",
+          [(round(float(last[i]), 1), tuple(np.round(a.pos[i], 3).tolist()), int(a.code[i])) for i in far])
+    print(f"OUT linear stretch per triangle ({pb} / {pa}): median {np.median(stretch):.3f}, 1% "
+          f"{np.percentile(stretch, 1):.3f}, 99% {np.percentile(stretch, 99):.3f}; collapsed (< 0.2) "
+          f"{int((stretch < 0.2).sum())}; triangles turned over: {int(turned.sum())}")
+    for c in sorted(set(a.code.tolist())):
+        sel = np.isin(a.tris, np.flatnonzero(a.code == c)).all(1)
+        if sel.any():
+            print(f"OUT   region {c:3d}: {sel.sum():5d} triangles, stretch median {np.median(stretch[sel]):.3f}, "
+                  f"1% {np.percentile(stretch[sel], 1):.3f}, turned {int(turned[sel].sum())}")
+    out = BODIES / f"map_{pa}_{pb}.npz"
+    np.savez_compressed(out, pos_a=a.pos, pos_b=target, tris=a.tris, code=a.code, anchor=np.zeros(len(a.pos), bool))
+    print("OUT wrote", out.relative_to(ROOT))
+    return a, b, warped, target
+
+
 def parse_args(argv=None):
     """Exactly two body names and --bone-scale. Anything else (a typo, a missing name, --help) stops
     here, before any file is written: the old loose parsing rebuilt the default HUM_F -> HUM_FS map
@@ -408,6 +535,9 @@ def parse_args(argv=None):
     p.add_argument("--bone-scale", action="store_true",
                    help="stretch the skeleton warp along each bone, for a body whose limbs are a different "
                         "length (the gnome and halfling); HUM_FS is mapped without it, as released")
+    p.add_argument("--surface", action="store_true",
+                   help="for two bodies that are not one base mesh (HUM_F -> HUM_M): warp, then settle onto the "
+                        "target's surface (build_surface) instead of pairing vertices")
     args = p.parse_args(argv)
     if args.source == args.target:
         p.error("the source and target must be different bodies")
@@ -421,7 +551,10 @@ def parse_args(argv=None):
 
 def main(argv=None):
     args = parse_args(argv)
-    build(args.source, args.target, bone_scale=args.bone_scale)
+    if args.surface:
+        build_surface(args.source, args.target)
+    else:
+        build(args.source, args.target, bone_scale=args.bone_scale)
 
 
 if __name__ == "__main__":

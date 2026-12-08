@@ -127,6 +127,76 @@ the patch on the instep where the source's sits lower on the toe; the pom-poms a
 the ankle; the knot at the outer side, the source's toward the front; even quilting where the source's is puffier; the
 second mascot left out (the user's choice, 2026-11-29).
 
+
+## Body Type 2 (HUM_M), stage B, 2026-12-07
+
+The same boots carried to Body Type 2 (`projects/hello-owlie/review/body-type-m-plan.md`; the user: "Proceed"). Built on
+`reference/game/workbench/hello-owlie-m.blend` by `tools/refit_to_body.py` (options and numbers:
+`body-type-m-refit.json`), weighted by `tools/skin_hello_owlie.py --items=boots` on that workbench. Evidence:
+`body-type-m-B1/` (52 views, `render_hello_owlie_garment_review.py item=boots with=0`), `body-type-m-B1-compare.png`
+(Body Type 1 above, 2 below), `body-type-m/construction-check.json`, `body-type-m/audit-poses-HUM_M.json` and
+`audit-poses-ELF_M.json`, and measurements on the workbench.
+
+**How it was carried.** A boot is a stiff object standing on its sole, so it moves as one larger size, not by the body's
+field: across (x, y), the foot's straight-line fit all the way up (x1.08 wide, x1.21 long, `--foot-blend=0.55,0.65`);
+in height, the foot's own growth (x1.13 over the sole's rim) handing over between 0.10 and 0.17 m to the leg's own
+height map smoothed over 50 mm (`--foot-shaft=0.10,0.17 --shaft-heights=leg:0.05`), because Body Type 2's shin is
+Body Type 1's length (knee 568 against 563 mm): the cuff stays at mid-calf instead of climbing from 72% to 81% of
+knee height. The sole keeps its heights (33.2 mm rim, flat on the ground); the patch is rigid on the upper. Every
+piece is a function of the same transform, so none crosses another: 0 pairs between pieces at rest, the cord's knot
+136 as built. Two dead ends: carrying fur, cord and pom-poms on the upper (464 crossing pairs once lifted) and letting
+the shaft out round the leg (the fur roll crossed itself, 65-86 pairs). A tool fix on the way: the sole's rim read
+33.2 and -6.8 mm in turn along a slab sole with few rings, bending the upper 5 mm a slice (`sole_rim`, gaps filled).
+
+### Design (Body Type 2)
+- What it is and its part of the costume: unchanged, the bottom half, the camp shoes.
+- Could it be made, what each piece is for: unchanged; every piece kept its shape, size ratio and count (two
+  pom-poms, one bow, one patch per boot). Sizes: the pair is a larger size, 8% wider and 21% longer; pom-poms and cord
+  grow with it (x1.08-1.13), the patch keeps its size.
+- When he moves: all pieces on the leg's weights, the boot as one (skinlib.FootwearWeights). In the game's loops,
+  human and elf: idle and walk clean but for the cuff's inner fold at the calf (below); the elf's walk 32 boot pairs,
+  run 281, sprint 57; the human's walk 70, sprint 74. The human run's frame 0.00, legs passing, puts one cuff 16.6 mm
+  into the other leg and the boots through each other (721 pairs, up to 5.9 mm), the other seven frames 0-42 pairs
+  under 2 mm. Body Type 1 has the same in its elf walk (20.5 mm, 993 pairs): fault 2, with the user.
+
+### Fit (Body Type 2)
+- What hangs and what is tight: unchanged; the upper stands off the leg (smallest gap 3.0 mm, at the back of the
+  shaft's top), the pom-poms hang on their tails.
+- At rest the fur roll's inner fold sits up to 2.4 mm into the back of the calf at 0.39 m (4 vertices, 30 crossing
+  faces); on Body Type 1 the same fold touches the calf by 1.3 mm (50 pairs) and passed in game. It is inside the
+  boot's opening, under the roll: not changed [mine], to be seen in game.
+- The two cuffs are 4.1 mm apart at rest between the legs (Body Type 1: 8.0).
+- Joints: the ankle crease is the upper's own quilting, unchanged; the knee is above the cuff.
+
+### Construction (Body Type 2)
+The rows of the Body Type 1 table hold unchanged: the same pieces, joins and finishes carried by one transform.
+`body-type-m/construction-check.json`: 0 fail, 8 warn, 5 ok, the same as Body Type 1's, each warning answered there
+(the sole a solid slab, the patch's back on the upper, the fur and pom-poms cores with fibre cards, the cord's end in
+its knot).
+
+### Opening (Body Type 2)
+Unchanged: pulled on over the foot through the shaft's top.
+### Independent review (Body Type 2)
+2026-12-07, the garment-reviewer agent, the 52 renders of `body-type-m-B1/` beside Body Type 1's `renders-1026/` and the
+source picture, without this record. It found the boots sound as snow boots and nothing the refit caused: "The Body
+Type 1 renders show the same faults below, so they were not caused by the refit." Its findings, and what was done:
+1. The bow's loops pass up under the cuff's overhang: Body Type 1's finding 6 (behind it, not through it; 0 crossings at
+   rest here too). Not changed.
+2. The patch's top edge is nicked: Body Type 1's finding 7, a texture and fit point from 1.0.0.25. Not changed.
+3. The front strip kinks at each quilting channel and its end is ragged at the patch: on Body Type 1 too (it follows
+   the quilting it is sewn over), passed in game. Not changed [mine]; for the user.
+4. Could not judge: the cuff's and pom-poms' stepped shells (the fibre cards, passed in game), the tread and the patch's
+   face (texture), and whether the larger heel passes the shaft (the game needs no dressing). Its "inner side" view
+   shows the bow because the camera there looks through to the other boot's outer side.
+5. Sound: the cuff a closed lined roll over the shaft's finished top, the cord's tails ending in the pom-poms, the shaft
+   standing off the leg, and on the larger foot the toe box, heel and sole edge "in proportion with the Body Type 1
+   boots that passed".
+Differences from the source: as Body Type 1's (cord through eyelets in the source, shaggy cuff, the owl on the toe,
+a slight taper, a paler sole band).
+
+Not stamped yet: the Body Type 2 mesh file (`art/mesh/HUM_M.glb`) is written at export, stage E.
+
 <!-- audited-meshes
 HUM_F.glb 4a15158ec00307534e8cc211fc621143ee21a88032683f3a2205ae360ecc98da
+HUM_M.glb 222c11f8b840548e1344546d2feaf8129936134bf838f6106315b5b527766ebf
 -->

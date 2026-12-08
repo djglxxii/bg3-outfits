@@ -33,7 +33,9 @@ GLTF_TO_BLENDER = np.array([[1, 0, 0, 0], [0, 0, -1, 0], [0, 1, 0, 0], [0, 0, 0,
 # humans and half-elves move with HUM_F_Rig's. A garment that is clean in the human loops can clip in the elf's, and
 # the other way round, so a pose check runs every set that wears the mesh. Add a body here only once the game's files
 # show which rigs move it (user, 2026-12-05: "automatically check both elf and human and not just human").
-MOTION_SETS = {"HUM_F": ("HUM_F", "ELF_F")}
+# Body Type 2 (HUM_M) the same way: ELF_M_Rig has its own idle and LOCO loops; half-elf and tiefling men have none
+# (TIF_M_Rig holds one NPC's walk only) and move with HUM_M_Rig's (Models.listing.txt, 2026-12-07).
+MOTION_SETS = {"HUM_F": ("HUM_F", "ELF_F"), "HUM_M": ("HUM_M", "ELF_M")}
 # The loops each set has of its own; every other animation is taken from the body's own rig.
 OWN_LOOPS = dict(idle="IDLE_Still_Peace_01", walk="LOCO_Walk_F_Peace_01", run="LOCO_Run_F_Peace_01",
                  sprint="LOCO_Sprint_F_Combat_01")

@@ -1,0 +1,138 @@
+{
+  "garment": "construction: HO_BootUpper, HO_BootSole, HO_BootCord, HO_BootMascot, HO_BootFur, HO_PomPoms",
+  "checks": [
+    {
+      "status": "ok",
+      "check": "HO_BootUpper: thickness",
+      "detail": "17% of the piece has a back layer, median 5.3 mm apart"
+    },
+    {
+      "status": "warn",
+      "check": "HO_BootUpper: edges closed",
+      "detail": "2 open edge loop(s), 1097 mm in all: each is a raw cut unless it is turned, bound or hidden under another piece. Longest: 548 mm at x -103 y -30 z 334 mm; 548 mm at x +103 y -30 z 334 mm; 1739 mm of edge lies on HO_BootSole (a seam: say which is on top)"
+    },
+    {
+      "status": "warn",
+      "check": "HO_BootSole: thickness",
+      "detail": "0% of the piece has a back layer; it reads as a paper-thin sheet: give it an inner face and closed edges"
+    },
+    {
+      "status": "ok",
+      "check": "HO_BootSole: edges closed",
+      "detail": "no raw edges; 1739 mm of edge lies on HO_BootUpper (a seam: say which is on top)"
+    },
+    {
+      "status": "ok",
+      "check": "HO_BootCord: thickness",
+      "detail": "97% of the piece has a back layer, median 3.0 mm apart"
+    },
+    {
+      "status": "ok",
+      "check": "HO_BootCord: edges closed",
+      "detail": "no raw edges"
+    },
+    {
+      "status": "warn",
+      "check": "HO_BootCord: cord ends",
+      "detail": "1 end(s) reach nothing within 4 mm: each needs a knot, an eyelet, a bow, a tassel or an aglet as its own part, or to run into the piece it ties (a finished end modelled in one piece with the cord also lands here; name it in the review). At x +184 y -4 z 306 mm"
+    },
+    {
+      "status": "warn",
+      "check": "HO_BootMascot: thickness",
+      "detail": "0% of the piece has a back layer, median 0.7 mm apart; it reads as a paper-thin sheet: give it an inner face and closed edges"
+    },
+    {
+      "status": "warn",
+      "check": "HO_BootMascot: edges closed",
+      "detail": "2 open edge loop(s), 554 mm in all: each is a raw cut unless it is turned, bound or hidden under another piece. Longest: 277 mm at x +102 y +95 z 159 mm; 277 mm at x -102 y +95 z 159 mm"
+    },
+    {
+      "status": "warn",
+      "check": "HO_BootFur: thickness",
+      "detail": "5% of the piece has a back layer, median 1.4 mm apart; it reads as a paper-thin sheet: give it an inner face and closed edges"
+    },
+    {
+      "status": "warn",
+      "check": "HO_BootFur: edges closed",
+      "detail": "8 open edge loop(s), 6138 mm in all: each is a raw cut unless it is turned, bound or hidden under another piece. Longest: 1024 mm at x -85 y -31 z 331 mm; 1024 mm at x +85 y -31 z 331 mm; 1008 mm at x -84 y -31 z 331 mm; 1008 mm at x +84 y -31 z 331 mm"
+    },
+    {
+      "status": "warn",
+      "check": "HO_PomPoms: thickness",
+      "detail": "0% of the piece has a back layer; it reads as a paper-thin sheet: give it an inner face and closed edges"
+    },
+    {
+      "status": "warn",
+      "check": "HO_PomPoms: edges closed",
+      "detail": "12 open edge loop(s), 2260 mm in all: each is a raw cut unless it is turned, bound or hidden under another piece. Longest: 322 mm at x -195 y +19 z 232 mm; 322 mm at x +195 y +19 z 232 mm; 255 mm at x -197 y -30 z 218 mm; 255 mm at x +197 y -30 z 218 mm"
+    }
+  ],
+  "metrics": {},
+  "poses": {},
+  "pieces": {
+    "HO_BootUpper": {
+      "vertices": 9260,
+      "triangles": 18256,
+      "back_layer_percent": 17.4,
+      "thickness_mm_median": 5.25,
+      "open_edge_loops": 2,
+      "open_edge_mm": 1096.8,
+      "edges_meeting_mm": {
+        "HO_BootSole": 1738.7
+      }
+    },
+    "HO_BootSole": {
+      "vertices": 770,
+      "triangles": 1408,
+      "back_layer_percent": 0.0,
+      "thickness_mm_median": null,
+      "open_edge_loops": 0,
+      "open_edge_mm": 0,
+      "edges_meeting_mm": {
+        "HO_BootUpper": 1738.7
+      }
+    },
+    "HO_BootCord": {
+      "vertices": 1468,
+      "triangles": 2896,
+      "back_layer_percent": 97.5,
+      "thickness_mm_median": 3.04,
+      "open_edge_loops": 0,
+      "open_edge_mm": 0,
+      "edges_meeting_mm": {},
+      "cord_ends_free": 1
+    },
+    "HO_BootMascot": {
+      "vertices": 1218,
+      "triangles": 2244,
+      "back_layer_percent": 0.0,
+      "thickness_mm_median": 0.66,
+      "open_edge_loops": 2,
+      "open_edge_mm": 553.5,
+      "edges_meeting_mm": {}
+    },
+    "HO_BootFur": {
+      "vertices": 4804,
+      "triangles": 9024,
+      "back_layer_percent": 4.5,
+      "thickness_mm_median": 1.44,
+      "open_edge_loops": 8,
+      "open_edge_mm": 6138.4,
+      "edges_meeting_mm": {}
+    },
+    "HO_PomPoms": {
+      "vertices": 1036,
+      "triangles": 1780,
+      "back_layer_percent": 0.0,
+      "thickness_mm_median": null,
+      "open_edge_loops": 12,
+      "open_edge_mm": 2260.4,
+      "edges_meeting_mm": {}
+    }
+  },
+  "summary": {
+    "fail": 0,
+    "warn": 9,
+    "ok": 4
+  }
+}

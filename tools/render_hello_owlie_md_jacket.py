@@ -24,7 +24,7 @@ scene = bpy.context.scene
 for o in scene.objects:
     if o.type == "ARMATURE":
         o.data.pose_position = "REST"
-body = bpy.data.objects["HUM_F_NKD_Body_A_Mesh"]
+body = next(o for o in bpy.data.objects if o.type == "MESH" and o.name.endswith("_NKD_Body_A_Mesh") and not o.name.startswith(("BT1", "live", "v1", "md_")))
 V, pieces = mdlib.read_obj(opts["obj"])
 COL = {"Back": (0.30, 0.42, 0.62, 1), "Front": (0.62, 0.30, 0.30, 1), "Sleeve": (0.35, 0.58, 0.35, 1),
        "Collar": (0.85, 0.75, 0.30, 1), "Hem": (0.80, 0.55, 0.20, 1), "Cuff": (0.55, 0.35, 0.65, 1)}
@@ -87,6 +87,10 @@ for nm, (name, faces) in [(n, pc) for pc in pieces for n in [pc[0]]]:
         key = "cuff_l" if nm.endswith("L") else "cuff_r"
         t, d, s_ = VIEWS[key]
         VIEWS[key] = (tuple(c), (0.35 * (1 if key == "cuff_l" else -1), 1, -0.25), s_)
+# Body Type 2 (2026-12-08): dz=<m> raises every view, sc=<k> widens the frames and spreads the side targets
+DZ, SC = float(opts.get("dz", 0)), float(opts.get("sc", 1))
+VIEWS = {k: ((t[0] * (SC if not k.startswith("cuff") else 1), t[1], t[2] + (DZ if not k.startswith("cuff") else 0)), d, s_ * SC)
+         for k, (t, d, s_) in VIEWS.items()}
 only = set(opts["views"].split(",")) if "views" in opts else None
 for name, (t, d, s) in VIEWS.items():
     if only and name not in only:

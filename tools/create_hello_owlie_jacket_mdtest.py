@@ -23,6 +23,10 @@ HOM_JacketMascot (50, rim 51).
 
   blender.cmd --background reference/game/workbench/hello-owlie.blend --python-exit-code 1
       --python tools/create_hello_owlie_jacket_mdtest.py -- [--md-obj=<drape.obj>] [--save]
+
+Body Type 2 (stage D, 2026-12-08), on hello-owlie-m.blend with its own drape (tools/hello_owlie_md_jacket.py body=m):
+  --body=HUM_M --report=stage3-jacket-HUM_M.json --mascot-z=143.5 --mascot-w=142.5 (the patch's centre and width, from where the maps' patch
+  silhouette lands on Body Type 2's back)
 """
 import json
 import sys
@@ -50,6 +54,8 @@ MD_OBJ = Path(OPT.get("md-obj", str(ROOT / "reference/game/hello-owlie/md-jacket
 T0 = time.time()
 MM, CM, H0 = 0.001, 0.01, 0.0068
 REVIEW = ROOT / "projects/hello-owlie-jacket/review"     # the outfit's jacket since 1.0.0.29 (the user, 2026-12-07); the trials in hello-owlie-jacket-md/review
+BODY = OPT.get("body", "HUM_F")
+REPORT = OPT.get("report", "stage3-jacket.json")
 Z = lambda h_cm: h_cm * CM - H0
 report = dict(md_obj=MD_OBJ.name)
 
@@ -60,7 +66,7 @@ PIT = 3.0 * MM              # a vertex this far below its neighbours' mean, on t
 PIT_R = 30 * MM             # and the cloth within this of it is evened out [mine]
 COLL = "HOM_Jacket"
 
-body = bpy.data.objects["HUM_F_NKD_Body_A_Mesh"]
+body = bpy.data.objects[f"{BODY}_NKD_Body_A_Mesh"]
 BV, BF = ml.world_mesh(body, True)
 SKIN = BVHTree.FromPolygons([tuple(v) for v in BV], BF, all_triangles=True)
 
@@ -130,6 +136,127 @@ def fill_pits(sheet, piece_of, names, keep="Back"):
 
 
 report["back_pits"] = fill_pits(sheet, piece_of, names)
+
+
+# ---- across the upper body's hollows -------------------------------------------------------------------------------
+def span_hollows(sheet, piece_of, names, zmin, rounds=40, keep=("Back", "Front L", "Front R")):
+    """--span=<z metres> (Body Type 2, 2026-12-08): above zmin the body pieces span the hollows under them, as padded
+    cloth does: each vertex not on an open edge or a seam is moved toward its neighbours' mean wherever that moves it
+    outward (a membrane: concave places fill, convex ones stay), `rounds` rounds. The fresh review of Body Type 2's
+    drape m1: the back dipping into the V between the trapezius ridges below the collar, the front sinking into the
+    hollow before the armpit. Pushing the cloth out to the trunk's horizontal convex hull first (12.2 -> 2.6 mm deep)
+    changed neither in the renders: those hollows run up and down the body, not round it."""
+    nb = defaultdict(set)
+    vp = defaultdict(set)
+    for f, p in zip(sheet.faces, piece_of):
+        for k in range(len(f)):
+            nb[f[k]].update((f[k - 1], f[(k + 1) % len(f)]))
+            vp[f[k]].add(names[p])
+    held = {v for e in mdlib.open_edges(sheet.faces) for v in e} | {v for e in seams for v in e}
+    P = np.array([tuple(v) for v in sheet.verts])
+    N = np.array([tuple(n) for n in mdlib.vertex_normals(sheet.verts, sheet.faces)])
+    zone = [i for i in range(len(P)) if vp[i] and vp[i] <= set(keep) and i not in held and nb[i]
+            and (P[i][2] > zmin or vp[i] <= {"Sleeve L", "Sleeve R"})]
+    P0 = P.copy()
+    for _ in range(rounds):
+        Q = P.copy()
+        for i in zone:
+            d = P[list(nb[i])].mean(0) - P[i]
+            if d @ N[i] > 0:
+                Q[i] = P[i] + 0.7 * d
+        P = Q
+    for i in zone:
+        sheet.verts[i] = Vector(P[i])
+    mv = np.linalg.norm(P[zone] - P0[zone], axis=1) / MM
+    return dict(z_min=zmin, rounds=rounds, vertices=len(zone), moved_mm=dict(max=round(float(mv.max()), 1),
+                p95=round(float(np.percentile(mv, 95)), 1), over_1mm=int((mv > 1).sum())))
+
+
+if "span" in OPT:
+    # --span=<z>[,sleeves] : with "sleeves" the sleeves span the arm's muscles too, at any height (the third fresh review
+    # of drape m1, D4: the sleeves showing biceps and forearm, the back the shoulder blades)
+    z_, *more_ = OPT["span"].split(",")
+    keep_ = ("Back", "Front L", "Front R") + (("Sleeve L", "Sleeve R") if "sleeves" in more_ else ())
+    report["span_hollows"] = span_hollows(sheet, piece_of, names, float(z_), keep=keep_)
+
+
+def relax_junctions(sheet, piece_of, names, rings=2, rounds=10):
+    """--junctions=1 (Body Type 2, 2026-12-08): where three pieces meet (front, back and sleeve at the shoulder point;
+    the collar's ends) MD leaves a small point standing out of the surface. The vertices there and `rings` rings round
+    them are moved to their neighbours' mean, half a step a round (open edges held). The fresh review of drape m1:
+    "small triangular spikes" at the shoulder seam crossing; Body Type 1 has the same at her left sleeve head."""
+    nb = defaultdict(set)
+    vp = defaultdict(set)
+    for f, p in zip(sheet.faces, piece_of):
+        for k in range(len(f)):
+            nb[f[k]].update((f[k - 1], f[(k + 1) % len(f)]))
+            vp[f[k]].add(names[p])
+    held = {v for e in mdlib.open_edges(sheet.faces) for v in e}
+    zone = {v for v, ps in vp.items() if len(ps) >= 3 and v not in held}
+    core = len(zone)
+    for _ in range(rings):
+        zone |= {w for v in zone for w in nb[v] if w not in held}
+    P = np.array([tuple(v) for v in sheet.verts])
+    P0 = P.copy()
+    for _ in range(rounds):
+        Q = P.copy()
+        for i in zone:
+            Q[i] = P[i] + 0.5 * (P[list(nb[i])].mean(0) - P[i])
+        P = Q
+    for i in zone:
+        sheet.verts[i] = Vector(P[i])
+    mv = np.linalg.norm(P[list(zone)] - P0[list(zone)], axis=1) / MM
+    return dict(junction_vertices=core, zone=len(zone), moved_mm_max=round(float(mv.max()), 2))
+
+
+if OPT.get("junctions") == "1":
+    report["junctions"] = relax_junctions(sheet, piece_of, names)
+
+
+def ease_armpit_backs(sheet, gap_mm, x=(0.15, 0.34), z=(1.34, 1.60), fade_mm=40.0, sigma_mm=20.0):
+    """--armpit-ease=<mm> (Body Type 2, 2026-12-08): the back of each armhole stands at least gap_mm off the skin. The
+    user in game, 1.0.0.31, elf and human, idle and running: skin through the jacket behind each armpit. The drape lay
+    4-6 mm off the back of his shoulder there (x 0.24-0.27, z 1.48-1.52); with the arm down the skin there swings back
+    about 20 mm, and no weights kept up (the coat's, the body's at 30 or 10 mm: 22-30 mm through). A jacket has ease
+    across the back for the arm to move. Each vertex behind the body (y < 0) in the box moves out along its normal by
+    what it lacks of gap_mm, faded to nothing fade_mm outside the box, the move smoothed over sigma_mm (Gaussian)."""
+    from mathutils.kdtree import KDTree
+    P = np.array([tuple(v) for v in sheet.verts])
+    N = np.array([tuple(n) for n in mdlib.vertex_normals(sheet.verts, sheet.faces)])
+    f = fade_mm * MM
+    ax = np.abs(P[:, 0])
+    out_x = np.maximum(np.maximum(x[0] - ax, ax - x[1]), 0)
+    out_z = np.maximum(np.maximum(z[0] - P[:, 2], P[:, 2] - z[1]), 0)
+    out_y = np.maximum(P[:, 1] - 0.0, 0)
+    t = np.clip(1 - np.sqrt(out_x ** 2 + out_z ** 2 + out_y ** 2) / f, 0, 1)
+    w = t * t * (3 - 2 * t)
+    ids = np.nonzero(w > 0)[0]
+    lack = np.zeros(len(P))
+    for i in ids:
+        _, _, _, d = SKIN.find_nearest(Vector(P[i]))
+        lack[i] = max(gap_mm * MM - d, 0) * w[i]
+    kd = KDTree(len(ids))
+    for k, i in enumerate(ids):
+        kd.insert(P[i], k)
+    kd.balance()
+    s = sigma_mm * MM
+    moved = []
+    for i in ids:
+        acc = ws = 0.0
+        for co, k, dist in kd.find_range(P[i], 2.5 * s):
+            g = np.exp(-0.5 * (dist / s) ** 2)
+            acc += g * lack[ids[k]]
+            ws += g
+        m = max(acc / ws if ws else 0.0, lack[i] * 0.5)
+        sheet.verts[i] = Vector(P[i] + m * N[i])
+        moved.append(m / MM)
+    moved = np.array(moved)
+    return dict(gap_mm=gap_mm, vertices=int((moved > 0.1).sum()), moved_mm=dict(max=round(float(moved.max()), 1),
+                p95=round(float(np.percentile(moved, 95)), 1)))
+
+
+if "armpit-ease" in OPT:
+    report["armpit_ease"] = ease_armpit_backs(sheet, float(OPT["armpit-ease"]))
 
 
 # ---- the collar's ends flush with the front edges -------------------------------------------------------------------
@@ -324,10 +451,13 @@ def finish(name, part, sharp=None):
 
 # ---- the mascot on the back (as on the live jacket: 11.3 cm wide, centred 136 cm up, 1.8 mm proud) -----------------
 ART = ROOT / "projects/hello-owlie/art/mascot/owlie-full.png"
-M_W, M_Z, M_T = 113.0, 136.0, 1.8
+M_W, M_Z, M_T = float(OPT.get("mascot-w", 113.0)), float(OPT.get("mascot-z", 136.0)), 1.8
+# --mascot-w: on Body Type 2 the maps' grey silhouette under the patch (painted where Body Type 1's patch sits) is graded
+# with the back, 138 x 168 mm against the patch's 109 x 146 (measured 2026-12-08): the patch is scaled to cover it, its
+# grid with it (cell_mm), so its topology and UVs stay Body Type 1's
 BACK_OUT = outer_of(lambda nm: nm == "Back")
 mascot, m_h, m_box = ho_patch.patch(ART, BACK_OUT, Vector((0.0, 0.0, Z(M_Z))), Vector((-1, 0, 0)), Vector((0, 0, 1)), Vector((0, -1, 0)),
-                                     M_W, M_T, cell_mm=4.0)
+                                     M_W, M_T, cell_mm=4.0 * M_W / 113.0)
 report["mascot_patch"] = dict(art=ART.relative_to(ROOT).as_posix(), centre_cm=[0.0, M_Z], width_mm=M_W, height_mm=round(m_h, 1),
                               proud_mm=M_T, art_crop_px=list(m_box), on="back")
 finish("HOM_JacketMascot", mascot, sharp=50)
@@ -356,7 +486,7 @@ report["crossing_pairs"] = {f"{a} x {b}": v for (a, b), v in pairs.items() if a 
 report["tris"] = tris
 report["seconds"] = round(time.time() - T0, 1)
 REVIEW.mkdir(parents=True, exist_ok=True)
-(REVIEW / "stage3-jacket.json").write_text(json.dumps(report, indent=1, default=str) + "\n", encoding="utf-8")
+(REVIEW / REPORT).write_text(json.dumps(report, indent=1, default=str) + "\n", encoding="utf-8")
 for k, v in report.items():
     print(f"OUT {k}: {json.dumps(v, default=str)[:700]}")
 if SAVE:

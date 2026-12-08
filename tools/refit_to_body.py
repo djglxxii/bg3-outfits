@@ -108,7 +108,7 @@ How a vertex moves (the method: .claude/skills/bg3-outfit-blender/references/oth
       --carriers=DOR_BootFacings:DOR_BootUpper,DOR_BootLaces:DOR_BootUpper,DOR_BootEyelets:DOR_BootFacings
       --foot=DOR_Footwear:DOR_BootSole,DOR_RedBoots:DOR_RedBootSole [--foot-blend=0.10,0.17]
       --drop=DOR_Garment_v1,DOR_Guides --out=reference/game/workbench/dorothy-fs.blend
-      [--report=<json>] [--rigid-scale=local|piece[:<collection>+<collection>]] [--foot-height=0.6[:sole]] [--shaft-heights=leg[:0.03]] [--foot-clear=DOR_Footwear:DOR_Stockings]
+      [--report=<json>] [--rigid-scale=local|piece[:<collection>+<collection>]] [--foot-height=0.6[:sole]] [--shaft-heights=leg[:0.03]] [--foot-shaft=0.10,0.17] [--foot-clear=DOR_Footwear:DOR_Stockings]
       [--foot-clear-sigma=<m>] [--foot-clear-passes=<n>] [--untangle=DOR_Shorts]
       [--carriers=...,DOR_BeltLoops:DOR_Belt+DOR_Shorts]
 """
@@ -129,6 +129,7 @@ opts = dict(a[2:].split("=", 1) for a in sys.argv[sys.argv.index("--") + 1:] if 
 SMOOTH_FROM, SMOOTH_TO, SMOOTH_ITERS = 0.008, 0.030, 30     # metres off the body; Jacobi rounds
 FOOT_CODE = 150                 # the map's code (body COLOR_0 green) of the feet hide region
 RIM_STEP = 0.005                # the sole's rim is measured in steps of this much length
+RIM_DIP = 0.002                 # a slice this much under both sides' highest is a gap in the sole's rings (sole_rim)
 RIGID_GROUP = 0.0006            # rigid islands closer than this share one rotation [mine]: the lace-up's top
                                 # eyelet and hook sit 0.43 mm apart and touched when fitted apart
 LIFT_STEP, LIFT_MAX = 0.0001, 0.001   # a carried piece crossing its carrier is lifted off it in these steps
@@ -180,6 +181,15 @@ SHAFT_HEIGHTS = SHAFT_HEIGHTS or None                                       # se
 SHAFT_SIGMA = float(_SH_SIGMA) if _SH_SIGMA else 0.0
 if SHAFT_HEIGHTS not in (None, "leg"):
     raise SystemExit(f"--shaft-heights={SHAFT_HEIGHTS}: use leg[:sigma]")
+# --foot-shaft=z0,z1 (HUM_M stage B, 2026-12-07): a stiff boot keeps the foot's straight-line fit across (x, y) all
+# the way up (with --foot-blend above the boot), while its heights hand over from the foot's (the rim plus x kz) to
+# the leg's own map (--shaft-heights=leg) between z0 and z1, original heights. Both are functions of height alone,
+# so no part of the boot can cross another; the shaft keeps its share of the shin on a body whose foot is taller
+# but whose shin is not (HUM_M: foot heights x1.13, knee 5 mm higher).
+_FS = opts.get("foot-shaft")
+FOOT_SHAFT = tuple(float(v) for v in _FS.split(",")) if _FS else None
+if FOOT_SHAFT and SHAFT_HEIGHTS != "leg":
+    raise SystemExit("--foot-shaft needs --shaft-heights=leg")
 
 
 def leg_heights(a, b, step=0.005, top=0.50, sigma=0.0):
@@ -889,7 +899,17 @@ def sole_rim(co):
         for i in np.unique(k):
             ys.append(lo + (i + 0.5) * RIM_STEP)
             zs.append(s[k == i, 2].max())
-        tables[side] = (np.array(ys), np.array(zs))
+        zs = np.array(zs)
+        # A slice holding only the sole's underside (a sole with few rings along its length) is a dip, not the rim:
+        # it takes the lower of the highest points two slices either side. Hello Owlie's slab sole read 33.2 and
+        # -6.8 mm in turn, and the upper above it bent by up to 5 mm a slice (HUM_M stage B, 2026-12-07). A real
+        # change of height (a heel's breast) has the same height on one side, so it is no dip and stays.
+        fill = zs.copy()
+        for i in range(len(zs)):
+            before, after = zs[max(0, i - 2):i], zs[i + 1:i + 3]
+            if len(before) and len(after) and zs[i] < min(before.max(), after.max()) - RIM_DIP:
+                fill[i] = min(before.max(), after.max())
+        tables[side] = (np.array(ys), fill)
 
     def rim(p):
         out = np.empty(len(p))
@@ -908,10 +928,12 @@ def object_tris(obj):
 
 
 def face_regions(obj):
-    """DOR_Region per polygon and per loop triangle (None if the piece has no face tags)."""
+    """The face tags (DOR_Region, HO_Region...: the face attribute named *_Region) per polygon and per loop triangle
+    (None if the piece has none). Only DOR_Region was read until Hello Owlie's Body Type 2 refit (2026-12-07): its
+    --layers then took the whole piece and failed."""
     me = obj.data
-    a = me.attributes.get("DOR_Region")
-    if a is None or a.domain != "FACE":
+    a = next((a_ for a_ in me.attributes if a_.name.endswith("_Region") and a_.domain == "FACE"), None)
+    if a is None:
         return None, None
     poly = np.array([d.value for d in a.data])
     me.calc_loop_triangles()
@@ -1244,6 +1266,12 @@ def main():
             if leg_z is not None and not is_sole:      # --shaft-heights=leg: heights from the leg's own map
                 moved = moved.copy()
                 moved[:, 2] = np.interp(co[:, 2], *leg_z)
+            if FOOT_SHAFT and not is_sole:             # --foot-shaft: heights from the foot's to the leg's
+                ws = smoothstep((co[:, 2] - FOOT_SHAFT[0]) / (FOOT_SHAFT[1] - FOOT_SHAFT[0]))
+                f = f.copy()
+                f[:, 2] = f[:, 2] * (1 - ws) + np.interp(co[:, 2], *leg_z) * ws
+                if not np.all(np.diff(f[np.argsort(co[:, 2]), 2]) >= -1e-6):
+                    print(f"OUT {obj.name:20} WARNING --foot-shaft: heights are not kept in order")
             w = smoothstep((co[:, 2] - z0) / (z1 - z0))[:, None]
             if is_sole:                        # the sole stays on the foot transform, flat on the ground, even
                 w = np.zeros_like(w)           # where a low --foot-blend reaches it (the dwarf's 0.06 m)

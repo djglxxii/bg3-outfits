@@ -39,7 +39,7 @@
     {
       "status": "warn",
       "check": "HO_Cutoffs: on the tape-measure line",
-      "detail": "deepest 102.2 mm inside the body's hull at x -2 y -16 z 941 mm, p95 63.9 mm, 19% of it past 5 mm; hanging cloth bridges a hollow, it does not follow the skin into it, unless a seam, a dart or a tie holds it there"
+      "detail": "deepest 102.3 mm inside the body's hull at x +1 y -16 z 940 mm, p95 64.0 mm, 19% of it past 5 mm; hanging cloth bridges a hollow, it does not follow the skin into it, unless a seam, a dart or a tie holds it there"
     },
     {
       "status": "warn",
@@ -64,12 +64,12 @@
     {
       "status": "ok",
       "check": "HO_Fly: thickness",
-      "detail": "26% of the piece has a back layer, median 3.0 mm apart"
+      "detail": "27% of the piece has a back layer, median 3.0 mm apart"
     },
     {
       "status": "ok",
       "check": "HO_Fly: edges closed",
-      "detail": "no raw edges; 238 mm of edge lies on HO_Cutoffs (a seam: say which is on top)"
+      "detail": "no raw edges; 241 mm of edge lies on HO_Cutoffs (a seam: say which is on top)"
     },
     {
       "status": "warn",
@@ -89,7 +89,7 @@
     {
       "status": "ok",
       "check": "HO_BackPockets: edges closed",
-      "detail": "no raw edges; 833 mm of edge lies on HO_Cutoffs (a seam: say which is on top)"
+      "detail": "no raw edges; 829 mm of edge lies on HO_Cutoffs (a seam: say which is on top)"
     },
     {
       "status": "warn",
@@ -154,7 +154,7 @@
     {
       "status": "ok",
       "check": "HO_Eyelets: edges closed",
-      "detail": "no raw edges; 1011 mm of edge lies on HO_Belt (a seam: say which is on top)"
+      "detail": "no raw edges; 1195 mm of edge lies on HO_Belt (a seam: say which is on top)"
     },
     {
       "status": "ok",
@@ -218,15 +218,15 @@
     "HO_Cutoffs": {
       "vertices": 3176,
       "triangles": 6080,
-      "back_layer_percent": 5.6,
+      "back_layer_percent": 5.7,
       "thickness_mm_median": 1.27,
       "open_edge_loops": 5,
       "open_edge_mm": 2049.1,
       "edges_meeting_mm": {},
       "hull_depth_mm": {
-        "max": 102.2,
-        "p95": 63.9,
-        "share_over_limit_percent": 19.3
+        "max": 102.3,
+        "p95": 64.0,
+        "share_over_limit_percent": 18.9
       }
     },
     "HO_PocketEdges": {
@@ -254,12 +254,12 @@
     "HO_Fly": {
       "vertices": 80,
       "triangles": 118,
-      "back_layer_percent": 26.2,
+      "back_layer_percent": 26.5,
       "thickness_mm_median": 2.99,
       "open_edge_loops": 0,
       "open_edge_mm": 0,
       "edges_meeting_mm": {
-        "HO_Cutoffs": 238.1
+        "HO_Cutoffs": 240.9
       }
     },
     "HO_Yoke": {
@@ -281,7 +281,7 @@
       "open_edge_loops": 0,
       "open_edge_mm": 0,
       "edges_meeting_mm": {
-        "HO_Cutoffs": 832.8
+        "HO_Cutoffs": 829.4
       }
     },
     "HO_Loops": {
@@ -337,14 +337,14 @@
       "edges_meeting_mm": {}
     },
     "HO_Eyelets": {
-      "vertices": 1394,
-      "triangles": 2380,
+      "vertices": 1640,
+      "triangles": 2800,
       "back_layer_percent": 0.0,
       "thickness_mm_median": null,
       "open_edge_loops": 0,
       "open_edge_mm": 0,
       "edges_meeting_mm": {
-        "HO_Belt": 1011.0
+        "HO_Belt": 1195.0
       }
     },
     "HO_Garters": {

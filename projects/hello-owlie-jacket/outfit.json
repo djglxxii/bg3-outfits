@@ -8,7 +8,7 @@
     1,
     0,
     0,
-    26
+    27
   ],
   "uuid": "e6f2fa3a-a72d-43ac-a8e5-9a53a289e6ec",
   "template_uuid": "de7763fb-ff15-4b9e-99fa-e3cce7f1ec70",
@@ -25,6 +25,7 @@
   "icon": "Item_ARM_Leather_3",
   "treasure_table": "TUT_Chest_Potions",
   "bodies": [
-    "HUM_F"
+    "HUM_F",
+    "HUM_M"
   ]
 }

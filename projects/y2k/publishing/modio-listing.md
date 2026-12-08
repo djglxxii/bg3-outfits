@@ -71,7 +71,7 @@ All three come in the **Y2K Street Handbag**, a fuzzy pink-and-white handbag wai
 - **Made as a full costume.** The pieces are fitted to each other and meant to be worn together, not mixed with other mods' clothes. Underwear slot items are optional extras.
 - **The sunglasses and chain take the Underwear slot,** in place of underwear, so they show with camp clothes on. Worn without camp clothes, they're all your character has on.
 - **One pair of sunglasses fits every face.** They're shaped to the middle of the game's range, so on some faces they sit a little closer or farther out.
-- **Dye them as you like.** Every piece takes the game's dyes except the lenses, which stay brown.
+- **Dye them as you like.** Every piece takes the game's dyes except the lenses, which stay brown. If none of them is quite the colour you're after, my [Roll a Dye](https://www.nexusmods.com/baldursgate3/mods/27293) lets you mix your own and watch it on the outfit as you go. It needs BG3 Script Extender; the Y2K Street Outfit doesn't.
 - **Fitted for Body Type 1** humans, elves, half-elves, drow and tieflings. Other races and body types wear the game's standard camp clothes, camp shoes and underwear instead.
 - **Existing saves work.** The Y2K Street Handbag turns up in the Tutorial Chest of a game already under way, too. For easy access to that chest once you've left the Nautiloid, try my [Tutorial Chest: Camped Out](https://mod.io/g/baldursgate3/m/tutorial-chest-camped-out), which keeps a copy of it in your camp's Traveller's Chest. Take the handbag out of it, because that chest clears whatever is left inside each time you load. It's optional: the Y2K Street Outfit doesn't need it.
 - **Removing the mod from a campaign in progress** is at your own risk, as the game warns.

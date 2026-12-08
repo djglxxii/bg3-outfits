@@ -18,6 +18,11 @@
 - Updates: zip the pack as the page expects, dry-run `bg3data.nexus upload`, show it, apply on a yes, then check
   the page and add the changelog.
 - Every member-outfit update needs a pack rebuild too (`docs/windows-workflow.md`, Outfit Pack).
+- **Every pack update links each outfit to its single mod.io page** (the user, 2026-12-08). In "What's in the
+  wardrobe" each bag's outfit name is `([url=<mod.io page>]<Outfit name>[/url] on mod.io)`, and the "Use this or the
+  separate outfit mods" bullet points to those links. A new outfit joins the list with its link once its mod.io page
+  is public (`profile_url` from `GET /games/6715/mods/{id}`). Players asked for each set as its own download;
+  the links answer that without separate Nexus files. Source: `projects/outfit-pack/publishing/nexus-description.bbcode`.
 
 ## After
 - [ ] `publish_status.py` shows the new version on the site; the registry check says ok.

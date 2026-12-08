@@ -31,7 +31,9 @@ ITEM = opts["item"]
 PIECES = {"top": TOP, "jacket": ["HO_Jacket", "HO_JacketMascot", "HO_CropTop", "HO_Cutoffs", "HO_Belt"],
           "boots": ["HO_BootUpper", "HO_BootSole", "HO_BootCord", "HO_BootMascot", "HO_BootFur", "HO_PomPoms"]}[ITEM]
 rig = bpy.data.objects["Armature"]
-body = bpy.data.objects["HUM_F_NKD_Body_A_Mesh"]
+body = next(o for o in bpy.data.objects if o.type == "MESH" and o.name.endswith("_NKD_Body_A_Mesh")
+            and not o.name.startswith("live_"))   # HUM_F, or HUM_M on hello-owlie-m.blend (2026-12-07)
+BODY = body.name.split("_NKD_")[0]
 sc = bpy.context.scene.collection
 
 
@@ -59,8 +61,16 @@ vis = copy(body, "HO_CheckBody")
 bm = bmesh.new()
 bm.from_mesh(vis.data)
 if ITEM == "jacket":            # upperarm + lowerarm masked: the arm inside each sleeve is not drawn
-    bmesh.ops.delete(bm, geom=[f for f in bm.faces if all(.16 < abs(v.co.x) < .50 and v.co.z > 1.15 for v in f.verts)],
-                     context="FACES")
+    # by the body's region codes (COLOR_0 green), not a box: the box (.16 < |x| < .50, z > 1.15) also hid the shoulder
+    # region (code 30), which the game draws, and with it the back of Body Type 2's armpit coming through the jacket
+    # (the user in game, 1.0.0.31, 2026-12-08). Along the arm: 30 shoulder (drawn), 65 upper arm, 80 elbow, 58 forearm
+    # (hidden: under the sleeve), 95 hand (drawn) [measured, HUM_F and HUM_M, centroids out from the shoulder]
+    sys.path.insert(0, str(ROOT / ".claude/skills/bg3-outfit-blender/scripts"))
+    import meshlib as ml_
+    code = ml_.body_region_codes(body, 65)
+    hid = {i for i, c in enumerate(code) if any(abs(c - h) <= 2.5 for h in (65, 80, 58))}
+    bm.verts.ensure_lookup_table()
+    bmesh.ops.delete(bm, geom=[f for f in bm.faces if all(v.index in hid for v in f.verts)], context="FACES")
 if ITEM == "boots":             # the boots mask the feet only (region code 150; art/material.json)
     sys.path.insert(0, str(ROOT / ".claude/skills/bg3-outfit-blender/scripts"))
     import meshlib as ml_
@@ -103,10 +113,10 @@ if opts.get("synthetic"):
     })
 sys.path.insert(0, str(ROOT / "tools"))
 import anim_poses  # noqa: E402
-_skel = anim_poses.Skeleton("HUM_F")
-RIG_OF = {k: "HUM_F" for k in POSES}
+_skel = anim_poses.Skeleton(BODY)
+RIG_OF = {k: BODY for k in POSES}
 NF = int(opts.get("frames", 8))
-for _label, _tag, _rig, _path in anim_poses.loop_files("HUM_F"):
+for _label, _tag, _rig, _path in anim_poses.loop_files(BODY):
     _anim = anim_poses.Animation(_path)
     for _k in range(NF):
         _t = _anim.length * _k / NF
@@ -237,6 +247,6 @@ out_dir = Path(opts["json"])
 out_dir.mkdir(parents=True, exist_ok=True)
 for _r in sorted(set(RIG_OF.values())):
     with open(out_dir / f"audit-poses-{_r}.json", "w", encoding="utf-8") as fh:
-        json.dump({"item": ITEM, "pieces": PIECES, "check": data if _r == "HUM_F" else None,
+        json.dump({"item": ITEM, "pieces": PIECES, "check": data if _r == BODY else None,
                    "poses": {k: v for k, v in results.items() if RIG_OF[k] == _r or k == "rest"}}, fh, indent=1)
 print("WROTE", out_dir)
