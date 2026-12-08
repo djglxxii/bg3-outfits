@@ -84,7 +84,7 @@ which has headings and links; a "quick update" is plain text), pinned with the f
 > ### Camp and party
 >
 > - [Camp Clothes Tailor](https://www.nexusmods.com/baldursgate3/mods/25968): copies the look of any armour or clothing onto a camp clothes item.
-> - [Dye Workshop](https://www.nexusmods.com/baldursgate3/mods/27293): mix your own dyes in a window, with a live preview (needs Script Extender).
+> - [Roll a Dye](https://www.nexusmods.com/baldursgate3/mods/27293): mix your own dyes in a window, with a live preview (needs Script Extender).
 > - [More Hirelings](https://mod.io/g/baldursgate3/m/more-hirelings): 14 more hirelings at Withers.
 > - [More Hirelings 2](https://mod.io/g/baldursgate3/m/more-hirelings-2): the modular version. Add the race packs, plus Echo packs of companions, heroes, villains and otherworldly characters.
 > - [Hireplicity](https://www.nexusmods.com/baldursgate3/mods/25309): hire the same hireling more than once.
