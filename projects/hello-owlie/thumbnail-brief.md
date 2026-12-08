@@ -23,3 +23,11 @@ The user on the thumbnail, 2026-11-30: "Yes, keep it".
 - The boot soles have a lugged tread and a small heel; the model's sole is a plain thick slab (the screenshot's soles
   were under the button prompts, so the painting had nothing to copy there).
 - The item pictures' differences are in `icon-brief.md`.
+
+## The Marvelous Designer jacket (1.0.0.30, 2026-12-07)
+
+Only the jacket was repainted: one masked edit of `thumbnail-hero.png` (torso and sleeves; prompt
+`prompts/thumb-hero-jacket-md.txt`) with the jacket's textured front render as the second image, two candidates for
+$0.13, the second blended back into the old painting through the mask feathered 10 px, so her face, the boots and the
+backdrop keep their pixels. The curls below her ears came back looser than the tight spirals above. Then the cover was
+set again by `tools/compose_thumbnail.py` with the new jacket icon. $2.50 of the outfit's $10 spent.

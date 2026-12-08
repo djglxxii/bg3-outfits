@@ -42,3 +42,10 @@ The user on the sheet, 2026-11-30: "Yes, keep them".
 - The bag's contents show a pink laced shoe; the outfit's boots have no laces. At 64 px it reads as pink cloth.
 - The icons' jacket has a plain collar and its heart panels sit a little differently from the model's; the top's
   garter charms are single hearts where the model has double hearts.
+
+## The Marvelous Designer jacket (1.0.0.30, 2026-12-07)
+
+The user: "redo the icon and thumbnail with the new jacket". The jacket item's reference was rendered again from the MD
+workbench (`tools/render_hello_owlie_icon_refs.py --item=jacket` on `hello-owlie-mdtest.blend`); prompt
+`prompts/icon-jacket-md.txt` (the stand collar, the zip up it, no lapels); two candidates for $0.13, the second fitted
+(fill 0.920). Its stripes carry no hearts, as on the model.
