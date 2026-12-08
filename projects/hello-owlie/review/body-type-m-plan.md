@@ -163,3 +163,12 @@ the top and jacket re-exported for the crotch fix, `bodies` HUM_F + HUM_M in eac
 1.0.0.31 installed and the Toolkit synced on 2026-12-08. The root templates map Human Male to the HUM_M visual. Next: your
 look in game on Astarion and Wyll or Gale (§8 Q3). The Mod Manager description still says Body Type 1; it changes with
 the release (F).
+
+## 11. In game and release documents (2026-12-08)
+
+1.0.0.31 in game: "nearly perfect", but skin showed behind each armpit. 1.0.0.32 has the jacket masking `Shoulders`
+(jacket `review/audit.md`, "1.0.0.32"). It passed: "I've checked Astarion, Wyll, and a tiefling male and all look
+correct." The release is on the Friday cadence (the user). The documents were updated ahead of it, with nothing
+published: the listing (summary, tags, fit lines, update note, review questions 8-10) and its HTML, the Mod Manager
+text (`bundle.json`), the Patreon and Ko-fi post draft (`docs/patreon-posts.md`, 6a), and the pack's pending changes
+(`projects/outfit-pack/publishing/modio-listing.md`, "Pending").

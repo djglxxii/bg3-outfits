@@ -64,11 +64,13 @@ if ITEM == "jacket":            # upperarm + lowerarm masked: the arm inside eac
     # by the body's region codes (COLOR_0 green), not a box: the box (.16 < |x| < .50, z > 1.15) also hid the shoulder
     # region (code 30), which the game draws, and with it the back of Body Type 2's armpit coming through the jacket
     # (the user in game, 1.0.0.31, 2026-12-08). Along the arm: 30 shoulder (drawn), 65 upper arm, 80 elbow, 58 forearm
-    # (hidden: under the sleeve), 95 hand (drawn) [measured, HUM_F and HUM_M, centroids out from the shoulder]
+    # (hidden: under the sleeve), 95 hand (drawn) [measured, HUM_F and HUM_M, centroids out from the shoulder].
+    # Since 1.0.0.32 the jacket masks `Shoulders` (30) too, as Larian's clothing does: the region lies wholly under the
+    # jacket on both bodies, and it was its skin, half on the shoulder twist bone, that came through
     sys.path.insert(0, str(ROOT / ".claude/skills/bg3-outfit-blender/scripts"))
     import meshlib as ml_
     code = ml_.body_region_codes(body, 65)
-    hid = {i for i, c in enumerate(code) if any(abs(c - h) <= 2.5 for h in (65, 80, 58))}
+    hid = {i for i, c in enumerate(code) if any(abs(c - h) <= 2.5 for h in (30, 65, 80, 58))}
     bm.verts.ensure_lookup_table()
     bmesh.ops.delete(bm, geom=[f for f in bm.faces if all(v.index in hid for v in f.verts)], context="FACES")
 if ITEM == "boots":             # the boots mask the feet only (region code 150; art/material.json)

@@ -214,6 +214,32 @@ Pictures: `projects/hello-owlie/art/modio/HelloOwlieOutfit-items-1920x1080.png`,
 > The character in the pictures has a face from Faces of Faerun by Aloija and hair from Tav's Hair Salon by Toarie.
 > Neither is needed for the outfit.
 
+### 6a. Hello Owlie Outfit now fits Body Type 2 (draft, 2026-12-08; for the Friday release)
+
+A content update, so it gets a post here and the same on Ko-fi (`bg3-mod-publish` `references/patreon.md`, content
+update template). Publish it once the mod.io update is live and public; the pack update that carries it goes in the
+same post. Picture: the cover (`projects/hello-owlie/art/modio/HelloOwlieOutfit-items-1920x1080.png`), and in the text
+the in-game turnarounds, Body Type 1 first (`projects/hello-owlie/publishing/ingame-2026-12-06/hello-owlie-turnaround.jpg`),
+then Body Type 2 (Astarion, `projects/hello-owlie/publishing/ingame-2026-12-08/hello-owlie-bt2-turnaround.jpg`). Settings and tags as the template.
+At go-live also change "Body Type 1." to "Body Types 1 and 2." in the Hello Owlie line of `docs/patreon-page.md`
+(About) and `docs/kofi-page.md` (pinned post), on both sites.
+
+> **Hello Owlie Outfit now fits Body Type 2**
+>
+> Owlie's outfit now fits Body Type 2 as well: humans, elves, half-elves, drow and tieflings of that build, Astarion
+> and Wyll included. All three items come with it, the top and shorts, the same with the jacket, and the boots.
+>
+> The jacket is new for everyone, too. It was re-cut and sewn again so it hangs from the shoulders like a real quilted
+> jacket, with a standing collar, and it no longer lets skin show behind the arms. The shorts sit better at the crotch.
+>
+> Update it in the game's Mod Manager, or get it free on mod.io: https://mod.io/g/baldursgate3/m/hello-owlie-outfit
+>
+> It's in djgLXXII's Outfit Pack too, on mod.io and on Nexus: https://www.nexusmods.com/baldursgate3/mods/27167
+> Use the pack or the separate outfits, not both. No Script Extender and no other mods needed.
+>
+> Want another body type? Say which one in the comments here or in the mod's Discussion on mod.io. If enough people
+> ask for it, I'll add it.
+
 ## 7. Dragon Officer Outfit
 
 **Published 2026-12-04:** https://www.patreon.com/posts/dragon-officer-177276654 (free, comments from anyone,

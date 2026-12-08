@@ -346,6 +346,26 @@ cuffs; marks inside the back collar and on the back yoke (`textured-D5/collar.pn
 maps). Could not judge: the zip closing (worn open), the front edge's join, the collar's distance from the neck with
 the neck shown, movement (the loops above).
 
+### 1.0.0.32 (2026-12-08): the back of the armpit, Body Type 2
+
+The user in game, 1.0.0.31, elf and human, idle and running: skin through the jacket behind each armpit. The skin
+was the body's `Shoulders` region (30), weighted half to the shoulder twist bone and half to the scapula, which the
+loops swing out through cloth weighted to the chest as well. The pose check's old arm box hid that region, and so hid
+the fault (the check now masks by region codes). Weight blends round the armpit made it worse: skin pixels showing
+above z 1.30 in posed back and side views (every loop, elf and human, 4 times, 5 views) went from 2,598 to 15,234
+(the skin's own weights) and 25,612 (torso only).
+
+Fix, no mesh change: the jacket masks `Shoulders` too (`art/material.json`), as Larian's clothing does. The region
+lies wholly under the jacket on both bodies (ray along each vertex normal: the only misses are in the armpit hollow,
+under the sleeve). Skin pixels: Body Type 2 2,598 -> 162, Body Type 1 47 -> 0; what is left is the neck in the
+collar and the open front, which are meant to show. Holes: none in the posed sheets, idle and run, elf and human,
+five angles, both bodies. Pose check with the new mask (`body-type-m/poses-1.0.0.32/`): the jacket's remaining
+"inside" points lie on the now-hidden shoulder and upper-arm seam (x 0.27, z 1.41), where the cut-open body's inside
+test no longer holds; the elf's sprint touch at the front hem (two frames of eight) is as in 1.0.0.31. The mesh is
+the one audited above, so no new reviewer pass.
+
+In game, 2026-12-08: the user checked Astarion, Wyll and a male tiefling. "All look correct."
+
 <!-- audited-meshes
 HUM_F.glb c8d6aae73bd40965bd493945f1c67ca5a436a185c015800eac06802c2e005b2c
 HUM_M.glb 8197c2471c1176955701c7575965e822f5ef59bb7d9e66e1f3fac12dc75d8b05

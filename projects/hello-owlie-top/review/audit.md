@@ -136,6 +136,8 @@ OPEN (passed in game as they are; for the user's word, most visible first):
 10. The mascot patch is a stiff plate whose edges sink into and stand off the top, not a sewn patch.
 14. The shorts' cut: a narrow crotch strip with no inseam; the leg openings rise to it and the turn-ups taper to
     nothing there (garment-reviewer, 2026-12-07; "Crotch and seat").
+    Left as it is (the user, 2026-12-08, with the fork groove and Body Type 2's elf-sprint bulge touch): "none of
+    these are worth addressing. if a player brings it up I'll look at correcting it".
 13. The side belt loops stand away from the body and rise above the waistband's top; the loops are single sheets with
     raw ends.
 12. The heart cut-outs have a raw edge and the denim puckers at the lower edge of her left one.

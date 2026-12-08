@@ -130,6 +130,25 @@ For the 2K file's changelog on mod.io (replacing 1.0.0.26, which had 4K textures
 
 > Textures are now 2K, so the download is less than half the size. The outfits and items are unchanged. For full-size textures (up to 4K), use the separate outfit mods.
 
+## Pending: Hello Owlie on Body Type 2 (Friday release, drafted 2026-12-08)
+
+Apply after Hello Owlie's own update is live (order: outfit live, `outfit.py pack-release`, pack publish). The pack
+then has a Body Type 2 outfit for the first time. Text changes, here and in `nexus-description.bbcode` /
+`nexus-listing.md` alike [wording mine, for the user's look]:
+
+- Fit line (What it is; bbcode line 6): "Fitted for Body Type 1. Some outfits also fit Body Type 2 or 3: Hello Owlie
+  fits Body Type 2, Mosh Pit and Dragon Officer fit Body Type 3."
+- Good to know bullet: "...humans, elves, half-elves, drow and tieflings. The Hello Owlie outfit also fits Body Type 2,
+  Astarion and Wyll included, and the Mosh Pit and Dragon Officer outfits fit Body Type 3, Karlach included. Other
+  races and body types..."
+- Want another body type: "...so these outfits start with Body Type 1. Hello Owlie adds Body Type 2, and Mosh Pit and
+  Dragon Officer add Body Type 3. If you'd like..."
+- Nexus summary: "Body Type 1; Body Types 2 and 3 for some."
+- Tags: add Body Type 2 on both sites (the page says only some outfits fit it, as for Body Type 3).
+- Update note: "Hello Owlie now fits Body Type 2 (humans, elves, half-elves, drow and tieflings), and its jacket is
+  new for everyone."
+- One Patreon and Ko-fi post covers this and the outfit's update (`docs/patreon-posts.md`, 6a).
+
 ## Release record
 
 | mod.io ID | Version uploaded | Date | Live file | Public |

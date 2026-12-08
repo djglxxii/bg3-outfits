@@ -389,10 +389,16 @@ if "jacket" in ITEMS:
     # out, in full within `near`, blending out to `far`. The user in game, 1.0.0.31, elf and human, idle and running:
     # skin through the jacket at the bottom of each armhole, seen from behind. With the arm down the torso's side
     # pushes out through the underarm seam; the arm under the sleeve is masked, so cloth that follows the torso and
-    # dips into the arm instead shows nothing
+    # dips into the arm instead shows nothing. `near,far,skin` blends to the skin's own weights instead.
+    # A dead end, not used: posed back views, skin pixels above z 1.30 over every loop (elf + human, 4 times, 5 views):
+    # 2,598 without it, torso 0.04,0.09 25,612, skin 0.05,0.10 15,234. The skin there is the `Shoulders` region (30),
+    # weighted half to the shoulder twist bone; the jacket now masks it (art/material.json), which takes it to 162,
+    # all neck and the open front (scratchpad trials, 2026-12-08)
     JK_UA = next((a.split("=", 1)[1] for a in ARGS if a.startswith("--jk-underarm=")), "")
     if JK_UA and md_:
-        near_, far_ = (float(x) for x in JK_UA.split(","))
+        ua_ = JK_UA.split(",")
+        near_, far_ = float(ua_[0]), float(ua_[1])
+        skin_ = len(ua_) > 2 and ua_[2] == "skin"
         pieces_ = json.loads(jk["md_pieces"])
         mdp = jk.data.attributes["HO_MDPiece"].data
         vp_ = {}
@@ -411,10 +417,10 @@ if "jacket" in ITEMS:
                 continue
             k = 1.0 if d <= near_ else (far_ - d) / (far_ - near_)
             k = k * k * (3 - 2 * k)
-            wt = sl.finish(torso_(no_head(whole.weights_at(p))))
+            wt = sl.finish(no_head(whole.weights_at(p))) if skin_ else sl.finish(torso_(no_head(whole.weights_at(p))))
             w_j[i] = sl.finish({b: (1 - k) * w_j[i].get(b, 0) + k * wt.get(b, 0) for b in set(w_j[i]) | set(wt)})
             moved_ += 1
-        report["jacket_underarm_torso"] = dict(near_mm=near_ * 1000, far_mm=far_ * 1000, vertices=moved_,
+        report["jacket_underarm_" + ("skin" if skin_ else "torso")] = dict(near_mm=near_ * 1000, far_mm=far_ * 1000, vertices=moved_,
                                                armpits=[[round(c, 3) for c in q] for q in pits])
     # --jk-thigh=share,band,zthigh (Body Type 2, 2026-12-08): the fronts' lowest `band` metres take up to `share` of
     # the thigh's weights below them (the body's at the same x, y, height zthigh), so the hem lifts a little with the

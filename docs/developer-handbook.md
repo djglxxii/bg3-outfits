@@ -9697,3 +9697,17 @@ leg's band, 30 mm off the skin: keep a strap's own family out of what it rides o
   zero-area triangle). Give the stubborn ones a 1-texel triangle of their own, split slivers on their other diagonal,
   drop loose vertices (tools/hello_owlie_jacket_uv_transfer.py, uv_unfold). The rest-crossing count the export expects
   is per body: the same by-design joints counted 320 pairs on HUM_F, 232 on HUM_M (export_hello_owlie.py TOP_J).
+- 2026-12-08 · Fit · A jacket with long sleeves masks `Shoulders` (30) as well as `upperarm` and `lowerarm`, as Larian's
+  clothing does. Hello Owlie's jacket left it drawn and Body Type 2's shoulder skin (half on the shoulder twist bone)
+  came through behind each armpit in every loop (the user in game, 1.0.0.31). Weight blends round the armpit only made
+  it worse (skin pixels 2,598 -> 15,234 and 25,612); the mask took it to 162, all neck and open front, both bodies, with
+  no holes. Check first that the region lies wholly under the garment (ray along each vertex normal). And a pose
+  checker's mask must be the game's: a box round the arms also hid region 30 and showed the fault as nothing
+  (check_hello_owlie_poses.py now masks by region code; a cut-open body's inside test misreads points on the cut).
+  Evidence: projects/hello-owlie-jacket/review/audit.md, "1.0.0.32".
+- 2026-12-08 · Release · In-game photos on Body Type 2: Echo Astarion (hireling, uuid in tools/ingame_photo/spots.json)
+  on the camp spot, Karlach's orbit (2.7 / 1.05 / 0.95): at 2.4 m his hair touched the top of the crop band. Two run
+  notes: the temporary facing item goes at spot - 4 * (sin yaw, 0, cos yaw), since + turned him to yaw -110.8; and the
+  controller can be sent by copying controller.lua into the SE IO folder (bg3photo/) and running
+  `load(Ext.IO.LoadFile("bg3photo/controller.lua"))()`, with `hotbar().DataContext` swapped for the HudIndicator
+  widget when the controller layout is on. Evidence: projects/hello-owlie/publishing/ingame-2026-12-08/.
