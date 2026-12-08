@@ -29,7 +29,7 @@
     {
       "status": "ok",
       "check": "cloth paint",
-      "detail": "4496 free, 3541 pinned, 2 parts all pinned somewhere"
+      "detail": "4512 free, 3525 pinned, 2 parts all pinned somewhere"
     },
     {
       "status": "warn",
@@ -59,7 +59,7 @@
     {
       "status": "ok",
       "check": "texel density",
-      "detail": "1431 texels/m at 2048; target at least 1300"
+      "detail": "1425 texels/m at 2048; target at least 1300"
     },
     {
       "status": "ok",
@@ -84,7 +84,7 @@
     {
       "status": "warn",
       "check": "edge length",
-      "detail": "95% of edges are under 13.4 mm; the repo guideline is about 10 mm at shoulders, elbows, hips and knees (elsewhere longer edges are fine)"
+      "detail": "95% of edges are under 13.7 mm; the repo guideline is about 10 mm at shoulders, elbows, hips and knees (elsewhere longer edges are fine)"
     },
     {
       "status": "ok",
@@ -99,31 +99,31 @@
     {
       "status": "warn",
       "check": "faces point away from the body",
-      "detail": "4442 faces within 3 cm of the skin face into it; recalculate normals unless they are a deliberate inner rim or two-sided card"
+      "detail": "4201 faces within 3 cm of the skin face into it; recalculate normals unless they are a deliberate inner rim or two-sided card"
     }
   ],
   "metrics": {
     "vertices": 8037,
     "faces": 15078,
     "bones": 82,
-    "cloth_free_vertices": 4496,
-    "cloth_pinned_vertices": 3541,
+    "cloth_free_vertices": 4512,
+    "cloth_pinned_vertices": 3525,
     "uv_fill_percent": 28.3,
     "uv_overlap_percent": 0.0,
     "uv_folded_triangles": 0,
     "uv_triangles_wound_against_their_side": 0,
-    "texels_per_metre_at_2048": 1431,
+    "texels_per_metre_at_2048": 1425,
     "triangles": 16066,
-    "edge_length_p95_mm": 13.4,
-    "edges_over_15mm_percent": 0.8,
+    "edge_length_p95_mm": 13.7,
+    "edges_over_15mm_percent": 1.3,
     "self_intersecting_faces": 0,
     "body": "HUM_F_NKD_Body_A_Mesh",
     "rest_offset_mm": {
-      "p5": 5.0,
-      "median": 21.7,
-      "p95": 80.8
+      "p5": 6.0,
+      "median": 25.4,
+      "p95": 84.1
     },
-    "inward_facing_faces_near_body": 4442
+    "inward_facing_faces_near_body": 4201
   },
   "poses": {},
   "summary": {

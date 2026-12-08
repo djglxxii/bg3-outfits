@@ -3883,6 +3883,72 @@ edge (`tools/render_kunoichi_poses.py` view `seat-above`). There the proxy's 25 
 - **Installed:** 1.0.0.33, pak hash equal to the build (af5a997...), profile Version64 36028797018964001.
 - **To see in game:** the fan at play distance (any blur against 1.0.0.30); the four icons in the inventory.
 
+### Kunoichi 1.0.0.34: the skirt's back held halfway down the seat, A against C1-C3 (2026-12-08)
+
+- **Why:** the user: "the bottom rear looks pinned to the character's butt about half way down", then "build an A/B and
+  maybe even C if you can keep raising it up perhaps 3 steps worth".
+- **Measured on 1.0.0.33:** her seat is fullest at z .99-1.00 with its fold at about .88; the back hangs straight down
+  from the fullest point at rest (y -.130 to -.134, about 4 cm off the hollow under it). The proxy holds the back above
+  .99 and grades to free over 12 cm, half free at .93, wholly free from .87: the held part ends halfway down the seat.
+  Over the seat its weights are 73% the two hip twist bones (the thighs' share, kept since 1.0.0.16), so it rides each
+  buttock.
+- **B, dropped before building:** the back's thigh share moved to the pelvis (`--skirt-back=pelvis` in
+  `tools/skin_kunoichi.py`, full behind, none at the sides). The held and graded back against the body
+  (`tools/check_kunoichi_seat.py`, pairs over rest, most in a frame): idle 13 -> 150, walk 106 -> 170, run 0 -> 199,
+  sprint 0 -> 92, elf walk 14 -> 220, elf sprint 1 -> 164. Riding the seat is what keeps it out of the cloth (as on
+  1.0.0.13, where the pelvis-only hold let the seat through in the idle).
+- **1.0.0.34** (built and installed): the bag holds the Top, Skirt and Fan as it is (A) and three test items with the
+  back's grade shortened, everything else the same (GLBs differ only in COLOR_0 of the skirt and its proxy):
+  C1 `kunoichi-clothes-c1` 8 cm, wholly free from .91; C2 `kunoichi-clothes-c2` 4 cm, from .95; C3 `kunoichi-clothes-c3`
+  1 cm, from .98 (the channel's foot). Made with `tools/skin_kunoichi.py --skirt-ease=.12,<rear>` and
+  `tools/export_kunoichi.py --clothes-project <slug>` (not saved). C2 is about 1.0.0.22's C (4 cm), which fixed the
+  sneak-walk clipping but moved less well than B to the user's eye. Pak 53.3 MB (the tests carry their own maps), SHA-256
+  552686b9257a709a..., equal to the build; profile Version64 36028797018964002.
+- **How to read it:** look from behind in the idle, the walk and the run, then the sneak walk (where 25 cm clipped).
+  The step where the pinned look goes and the seat stays out of the cloth is the pick. If every C that loses the pinned
+  look clips in the sneak, the line has to move a different way (a longer drop behind, or the seat's collider).
+- **In game** (1.0.0.34), the user, with a screenshot from behind (lines at the bottom of each buttock): "All of the C's
+  made the effect more noticeable. The \"now\" version still behaves the most realistic ... the back half seems to cup her
+  buttocks but in reality the garment should just hang." Measured: the back lies inside the body's own cloth colliders
+  everywhere (14-16 mm over the seat, 20-31 mm below it); free cloth is pushed out onto them below the held edge
+  (`projects/kunoichi/review/seat-colliders-section.png`). The C items go; A stays.
+
+### Kunoichi 1.0.0.35: test D, the back half-skirt hung on the body's colliders (2026-12-08)
+
+- **Why:** the user, on 1.0.0.34's C items: "the back half seems to cup her buttocks but in reality the garment should
+  just hang", and asked whether it is a limitation of the clipping work. It is the game's own body colliders (1.0.0.34,
+  above). The user: "yes, build D".
+- **D** (`kunoichi-clothes-d`, module KunoichiClothesD, new UUIDs and handles): the Top, Skirt and Fan with the back
+  half-skirt's mesh and proxy reshaped by `tools/kunoichi_skirt_back_d.py`, then skinned and painted by
+  `tools/skin_kunoichi.py` and exported with `tools/export_kunoichi.py --clothes-project kunoichi-clothes-d` (not saved
+  to the workbench). Behind the thighs the back is pushed horizontally to 3 mm outside the colliders, faded in from the
+  channel seam to the seat's fullest point (z 1.00), full within 50 degrees of the centre back and none past 75, and kept
+  as it is within 6 mm of the fan and its cord's tails. At 6.5 cm off the centre line: y -13.3 -> -15.2 cm at z 1.00,
+  -12.3 -> -14.8 at 0.88, -11.3 -> -14.4 at the hem; the centre fold unchanged. Inner face 23 mm off the skin at the
+  seat's fullest point (4 mm before). Vertices inside the colliders by more than 1 mm (below z 1.00, within 50 degrees):
+  475 (31.6 mm at most) -> 10 (5.9 mm, beside the fan).
+- **Tries before it:** pushed from the seat's fullest point down only, the cloth stepped outward under the seat (a shelf
+  in the clay); pushed at the sides too, the elf walk's hand crossed the half-skirt's right end (14 -> 104 pairs);
+  pushed under the fan, the fan and the cord's tails went through the skirt (773, then 71 pairs at rest).
+- **Checks:** at rest the export's crossing gate as the Top, Skirt and Fan's (Body 5257, Fan 2458, Body x Fan 152,
+  Body x Skirt 108, nothing else). `tools/check_kunoichi_seat.py` (held and graded back faces against the body, most
+  pairs in a frame), A -> D: idle 13 -> 13, walk 106 -> 106, run 0, sprint 0, elf idle 7 -> 7, elf walk 14 -> 14, elf
+  run 0, elf sprint 1 -> 1, sneak 20 -> 20, sneak walk 80 -> 83, sneak end 28, sit 45, pick-up 39 -> 33, landing 44:
+  the same places (the half-skirt's ends at her sides, the centre fold), none on the moved cloth.
+- **1.0.0.35** (built and installed 2026-12-08, pak SHA-256 ca9a9c1b304a0576..., equal to the build; profile Version64
+  36028797018964003): the bag holds the Top, Skirt and Fan (A) and D; C1-C3 are gone (projects removed, bundle and
+  bag lists updated). Garment review: `projects/kunoichi-clothes-d/review/audit.md`, renders `renders-1035/`.
+- **How to read it:** from behind and the side, in the idle, then the walk and the run. If D's back hangs straight
+  from the seat with no line at the bottom of each buttock, the reshape is the fix and goes into the Top, Skirt and Fan.
+  If it still cups, the cause is in the simulation's motion (the drive pulling the cloth toward its skinned shape), not
+  the rest shape. If it hangs but stands too far off her seat, the colliders' size is the limit.
+- **In game** (1.0.0.35), the user: "yes D is better. let's switch to that. I also tested with elf and tiefling and it
+  looks good".
+- **1.0.0.36** (built and installed 2026-12-08, pak SHA-256 999a8c3227251e20..., equal to the build; profile Version64
+  36028797018964004): the Top, Skirt and Fan ships D's back. The workbench is saved with the reshape (backup
+  `kunoichi-pre-backD.blend`); the item's GLBs equal D's in positions, weights and cloth paint (HUM_F and TIF_F).
+  The test project is gone, the bag back to three items; D's review is in the item's audit, renders `renders-1035/`.
+
 ## djgLXXII's Outfit Pack on mod.io, 1.0.0.26, published hidden 2026-12-04
 
 - **Publish:** by the user from the Toolkit, kept hidden (the user: "I have kept it as a draft"). mod.io ID 6572657,

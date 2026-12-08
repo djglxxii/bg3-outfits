@@ -9711,3 +9711,47 @@ leg's band, 30 mm off the skin: keep a strap's own family out of what it rides o
   controller can be sent by copying controller.lua into the SE IO folder (bg3photo/) and running
   `load(Ext.IO.LoadFile("bg3photo/controller.lua"))()`, with `hotbar().DataContext` swapped for the HudIndicator
   widget when the controller layout is on. Evidence: projects/hello-owlie/publishing/ingame-2026-12-08/.
+
+### 2026-12-08 · Cloth · A held band that rides the seat is what keeps the seat out of it (Kunoichi skirt)
+
+The Kunoichi skirt's back read in game as "pinned to the character's butt about half way down": the proxy's held and
+graded band ended halfway down the seat, on weights 73% the hip twist bones. Anchoring that band to the pelvis, so it
+hangs from the waist, multiplied the body crossings in every loop (run 0 -> 199 pairs), as a pelvis-only hold did on
+1.0.0.13. So the anchor can't move; only where the band ends can. Put the end of the grade above the seat's fullest
+point or below its fold, never across the middle of the buttock, and measure a variant offline before building it:
+`tools/check_kunoichi_seat.py` counts the held and graded faces against the body in every loop.
+- Evidence: `docs/validation.md`, "Kunoichi 1.0.0.34"
+- Status: open (fold into cloth.md §4, the grade: where it ends on the body; in-game pick pending)
+
+### 2026-12-08 · Cloth · A free back that lies inside the body's colliders gets pushed out into pouches below the held edge (Kunoichi skirt)
+
+In game the Kunoichi half-skirt's back "seems to cup her buttocks" with a line at the bottom of each (the user's
+screenshot, 1.0.0.34). Shortening the held band (C1-C3) made it worse, and the user kept the 12 cm grade as "the most
+realistic". The cause, measured at rest: the whole back lies 14-16 mm inside HUM_F's own cloth colliders over the seat
+and 20-31 mm inside them below it (the colliders' back stands at y -14.4 to -14.6 cm from z 1.04 down to .76; the cloth
+at -13.3 on the seat, -11.6 at the hem). Held cloth isn't simulated, so it stays in; free cloth is pushed out onto the
+leg capsules. The step at the held edge and the two capsules under it read as cupping. More free cloth, more pouch. The
+fix to try is the drawn shape, not the paint: from the seat's fullest point down, the back on the colliders' surface (a
+plumb line, only about 12 mm further out than a real skirt's), so the game has nothing to push. Section drawing:
+`projects/kunoichi/review/seat-colliders-section.png`. §3 of cloth.md says end the held part where the shape clears the
+colliders; a close back half-skirt never clears them, so its shape has to be moved to them.
+- Evidence: `docs/validation.md`, "Kunoichi 1.0.0.34"; the section drawing
+- Status: open (fold into cloth.md §3 and §7); the reshaped back (test D) passed in game 2026-12-08, human, elf and
+  tiefling, and ships from 1.0.0.36
+
+### 2026-12-08 · Cloth · Moving a hanging panel onto the colliders: where the push starts, where it stops (Kunoichi skirt, test D)
+
+To draw the Kunoichi half-skirt's back where the game's colliders would put it (`tools/kunoichi_skirt_back_d.py`), each
+inner-face vertex inside the colliders is pushed out horizontally to 3 mm outside them, smoothed, and faded in. Three
+things the first tries taught:
+- Start the fade where the panel leaves its support, not at the seat. The colliders stood 13-17 mm out from her seat
+  even at its fullest point, so a push faded in only from the fullest point down made the cloth step outward under the
+  seat: a shelf, a light band across the clay's back. Faded in from the channel seam to the fullest point, the back runs
+  out from the waistband like an A-line and hangs straight; its cost is 23 mm off the skin at the seat (4 before).
+- Keep it where the problem is. Pushed out at the sides too, the half-skirt's ends met her swinging hand in the elf walk
+  (14 -> 104 pairs, every body face the hand's); faded out by angle round the body (full within 50 degrees of the
+  centre back, none past 75), every loop matched the shape the game had already passed.
+- Leave what lies on the cloth alone. The fan's foot and its cord's tails rest on the panel's top: pushed under them the
+  cloth went through them (773, then 71 pairs). The cloth within 6 mm of them stays and the push fades in over 20 mm.
+- Evidence: `docs/validation.md`, "Kunoichi 1.0.0.35"; `projects/kunoichi-clothes-d/review/audit.md`
+- Status: open (fold into cloth.md §3 with the entry above); D passed in game 2026-12-08 ("yes D is better")

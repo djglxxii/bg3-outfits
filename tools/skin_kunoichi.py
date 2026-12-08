@@ -353,6 +353,14 @@ if ONLY in (None, "clothes"):
     if OPT.get("skirt-thighs", "keep") == "pelvis":       # until 2026-12-05: the seat came through the held part in idle
         N[:, IX["Root_M"]] += N[:, legm].sum(1)
         N[:, legm] = 0
+    if OPT.get("skirt-back") == "pelvis":
+        # --skirt-back=pelvis (test, 2026-12-08): the back's thigh share (73% on the hip twist bones over the seat) on the
+        # pelvis, so the held part hangs from the waist instead of riding each buttock (the user: "looks pinned to the
+        # character's butt about half way down"); full behind (y < -.07), none at the sides (y > -.02), where the elf
+        # idle's thigh needs it (1.0.0.16)
+        bk = smooth((-.02 - P[:, 1]) / .05)
+        N[:, IX["Root_M"]] += bk * N[:, legm].sum(1)
+        N[:, legm] *= (1 - bk)[:, None]
     top = smooth((P[:, 2] - HANG_TOP[0]) / (HANG_TOP[1] - HANG_TOP[0]))[:, None]
     f = SKIRT_LEGS * smooth((1.02 - P[:, 2]) / (1.02 - .80))[:, None]
     lf = smooth((P[:, 0] + .06) / .12)[:, None]

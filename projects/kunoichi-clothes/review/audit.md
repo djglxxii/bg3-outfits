@@ -46,6 +46,39 @@ Body and Skirt differ only in tangents (1e-4); the fan's 13056 triangles have th
 another copy of a seam vertex, as its UV seams moved. Every one of the fan's 13056 triangles samples the same dye
 channel as before; the 1024 maps against the 2048 at the same UVs: median 0, p95 13 levels. Renders and reviews stand.
 
+1.0.0.36 (2026-12-08): the back half-skirt reshaped onto the game's body colliders, as test D of 1.0.0.35, which the user picked in game ("yes D is better. let's switch to that"; seen on elf and tiefling too). The meshes are D's, byte for byte in positions, weights and cloth paint; the workbench is saved with the reshape (backup `kunoichi-pre-backD.blend`). D's review, as it was written for the test item:
+
+**Seat test D (2026-12-08, build 1.0.0.35):** the user, on 1.0.0.34: the back "seems to cup her buttocks but in
+reality the garment should just hang". This item is the Top, Skirt and Fan with one change: the back half-skirt's
+mesh (and its proxy, vertex for vertex) reshaped by `tools/kunoichi_skirt_back_d.py` so that from the seat down it
+hangs on the game's own body cloth colliders (+3 mm) instead of 13-32 mm inside them. Why: the game pushes free cloth
+out of those colliders, which put a step at the held edge and a pouch over each thigh; drawn where the game would put
+it, there is nothing to push. The push is horizontal, fades in from the channel seam (none) to the seat's fullest point
+(z 1.00, all), is full within 50 degrees of the centre back and gone by 75 (the half-skirt's sides, where her hands
+pass, keep their shape), and leaves the cloth within 6 mm of the fan and its cord's tails as it is (fading in over the
+next 20 mm). Weights and cloth paint are made by `tools/skin_kunoichi.py` on the new shape, as for the Top, Skirt and
+Fan (the paint is by height, and the push changes no heights). Everything else is that item's, so the review below is
+that item's, with these answers for the changed piece:
+
+- Design: unchanged; the back half-skirt is the same cut, hung differently.
+- Fit: the back half-skirt hangs. It runs out from the back channel like an A-line and falls straight from the seat's
+  fullest point: at 6.5 cm off the centre line y -13.3 -> -15.2 cm at z 1.00, -12.3 -> -14.8 at 0.88, -11.3 -> -14.4 at
+  the hem (0.76); at 10 cm -12.8 -> -14.9 at 0.88; at the centre back (the fold) unchanged, -18.4 at 0.88. Its inner face
+  stands 23 mm off the skin at the seat's fullest point (4 mm on the Top, Skirt and Fan), 26 mm at z 0.97: the cost of
+  the game's colliders, which stand 13-17 mm out from her seat there. It no longer follows the underside of the seat
+  inward (the cupping). Inside the colliders by more than 1 mm, below z 1.00 and within 50 degrees of the centre back:
+  475 vertices (31.6 mm at most) -> 10 (5.9 mm), all beside the fan, where it holds the cloth.
+- Construction: unchanged (the same piece, layers, 1.5 mm thickness, bound edges, channel seam); the outer face and
+  binding move with the inner face, so the thickness is kept. At rest the skirt crosses nothing of its own, the fan or
+  the cord, and the body's pieces 108 pairs as on the Top, Skirt and Fan (the export's gate).
+- In the game's loops (`tools/check_kunoichi_seat.py`, the held and graded back against the body, most pairs in a frame,
+  human and elf): idle 13, walk 106, run 0, sprint 0, elf idle 7, elf walk 14, elf run 0, elf sprint 1, sneak 20, sneak
+  walk 83 (80), sneak end 28, sit 45, pick-up 33 (39), landing 44: the same as the Top, Skirt and Fan's, at the same
+  places (the half-skirt's ends at her sides and the centre fold, which did not move). A first try that pushed the sides
+  out too made the elf walk's hand cross the half-skirt's right end, 14 -> 104 pairs, all the hand's faces: hence the
+  fade by angle.
+- Renders: `renders-1035/` (moved here from the test project).
+
 ## Design
 
 - What it is, in plain words: a satin halter crop top that wraps across the front and laces up each side, its collar
@@ -261,7 +294,22 @@ the sash tied at her left hip with beads (the source: front left, tassels); a st
 instead of a narrow halter band; crossed lacing instead of plain ties; the half-skirt wraps toward the front of the
 hips.
 
+Fifth look (2026-12-08, test D, build 1.0.0.35): the garment-reviewer saw the 44 renders in `renders-1035/` and the
+source pictures, without this table. It found nothing new in the reshaped back; its faults are earlier looks' in parts
+D did not move, each put to the user before:
+1. A vertical valley down the half-skirt's centre back and the hem arched up between the thighs (second look, 1).
+   Measured on D's proxy: the centre is a fold that stands out, not a valley that sinks in: y -20.5 cm at the centre at
+   z 0.80 against -14.2 beside it (A: -12.6), -17.9 against -14.1 at 0.90. D brings the flanks out toward the fold, so
+   the shadow at each side of it is shallower than A's. The hem's heights are unchanged (the push is horizontal).
+2. A horizontal roll about 3 cm under the back channel (third look, "sharp creases just under the back channel"): drape
+   h's own, above where D's push starts to matter; unchanged.
+3. The half-skirt's top corners stand about 1 cm past the channel ends at both open hips (second look, 2): unchanged.
+4. The fan held by one pass of the hip cord (Q6): unchanged.
+Could not judge: the crease's spikes at the back channel's left end (drape h's, as 2), the top's side edges and lap end
+(made-to-measure top, passed in game), the brief's stretch and strings at the open hips, the channel ends where the cord
+comes out: all unchanged by D. Differences from the reference: as before.
+
 <!-- audited-meshes
-HUM_F.glb 54c88a9035596765ee98da27d37ff987cfe53b631bfd9ca1d35337c27075fac9
-TIF_F.glb da8bfa22a56410d17de162c1f764bfc2da1a9c368ef59e532ebc4a1e2ff3d86e
+HUM_F.glb 645b439c7627189d415aa2fa995c3844770003ad2c94ae8a6239d9c0edaa7b14
+TIF_F.glb fa447ef5c900c2a296fddf8d8eb559b808c826c16dd7881cc7da32b48788fce5
 -->
