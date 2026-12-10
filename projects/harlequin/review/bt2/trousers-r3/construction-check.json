@@ -1,0 +1,110 @@
+{
+  "garment": "construction: HQM_Trousers, HQM_Waistband, HQM_Belt, HQM_Buckle",
+  "checks": [
+    {
+      "status": "warn",
+      "check": "HQM_Trousers: thickness",
+      "detail": "3% of the piece has a back layer, median 1.8 mm apart; it reads as a paper-thin sheet: give it an inner face and closed edges"
+    },
+    {
+      "status": "warn",
+      "check": "HQM_Trousers: edges closed",
+      "detail": "3 open edge loop(s), 1474 mm in all: each is a raw cut unless it is turned, bound or hidden under another piece. Longest: 877 mm at x -1 y +32 z 1142 mm; 300 mm at x +103 y -42 z 132 mm; 298 mm at x -101 y -42 z 132 mm"
+    },
+    {
+      "status": "ok",
+      "check": "HQM_Waistband: thickness",
+      "detail": "100% of the piece has a back layer, median 2.7 mm apart"
+    },
+    {
+      "status": "ok",
+      "check": "HQM_Waistband: edges closed",
+      "detail": "no raw edges"
+    },
+    {
+      "status": "ok",
+      "check": "HQM_Waistband: on the tape-measure line",
+      "detail": "deepest -3.2 mm inside the body's hull at x +163 y +9 z 1145 mm, p95 -6.0 mm, 0% of it past 5 mm"
+    },
+    {
+      "status": "ok",
+      "check": "HQM_Belt: thickness",
+      "detail": "98% of the piece has a back layer, median 3.2 mm apart"
+    },
+    {
+      "status": "ok",
+      "check": "HQM_Belt: edges closed",
+      "detail": "no raw edges"
+    },
+    {
+      "status": "ok",
+      "check": "HQM_Belt: on the tape-measure line",
+      "detail": "deepest -6.3 mm inside the body's hull at x +163 y +41 z 1149 mm, p95 -11.5 mm, 0% of it past 5 mm"
+    },
+    {
+      "status": "ok",
+      "check": "HQM_Buckle: thickness",
+      "detail": "100% of the piece has a back layer, median 3.3 mm apart"
+    },
+    {
+      "status": "ok",
+      "check": "HQM_Buckle: edges closed",
+      "detail": "no raw edges"
+    }
+  ],
+  "metrics": {},
+  "poses": {},
+  "pieces": {
+    "HQM_Trousers": {
+      "vertices": 1484,
+      "triangles": 2850,
+      "back_layer_percent": 3.4,
+      "thickness_mm_median": 1.8,
+      "open_edge_loops": 3,
+      "open_edge_mm": 1474.2,
+      "edges_meeting_mm": {}
+    },
+    "HQM_Waistband": {
+      "vertices": 1152,
+      "triangles": 2304,
+      "back_layer_percent": 100.0,
+      "thickness_mm_median": 2.75,
+      "open_edge_loops": 0,
+      "open_edge_mm": 0,
+      "edges_meeting_mm": {},
+      "hull_depth_mm": {
+        "max": -3.2,
+        "p95": -6.0,
+        "share_over_limit_percent": 0.0
+      }
+    },
+    "HQM_Belt": {
+      "vertices": 2282,
+      "triangles": 4536,
+      "back_layer_percent": 97.6,
+      "thickness_mm_median": 3.18,
+      "open_edge_loops": 0,
+      "open_edge_mm": 0,
+      "edges_meeting_mm": {},
+      "hull_depth_mm": {
+        "max": -6.3,
+        "p95": -11.5,
+        "share_over_limit_percent": 0.0
+      }
+    },
+    "HQM_Buckle": {
+      "vertices": 506,
+      "triangles": 1008,
+      "back_layer_percent": 100.0,
+      "thickness_mm_median": 3.28,
+      "open_edge_loops": 0,
+      "open_edge_mm": 0,
+      "edges_meeting_mm": {}
+    }
+  },
+  "summary": {
+    "fail": 0,
+    "warn": 2,
+    "ok": 8
+  }
+}

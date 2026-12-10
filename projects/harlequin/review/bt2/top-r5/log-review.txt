@@ -1,0 +1,148 @@
+Blender 4.5.14 LTS (hash 62c1db4208e8 built 2026-09-15 01:33:49)
+Read blend: "C:\src\Outfits\reference\game\workbench\harlequin-m.blend"
+Saved: 'C:\src\Outfits\projects\harlequin\review\bt2\top-r5\review\clay-front.png'
+Time: 00:00.27 (Saving: 00:00.04)
+
+Saved: 'C:\src\Outfits\projects\harlequin\review\bt2\top-r5\review\clay-back.png'
+Time: 00:00.04 (Saving: 00:00.02)
+
+Saved: 'C:\src\Outfits\projects\harlequin\review\bt2\top-r5\review\clay-his-left.png'
+Time: 00:00.04 (Saving: 00:00.02)
+
+Saved: 'C:\src\Outfits\projects\harlequin\review\bt2\top-r5\review\clay-his-right.png'
+Time: 00:00.04 (Saving: 00:00.02)
+
+Saved: 'C:\src\Outfits\projects\harlequin\review\bt2\top-r5\review\clay-three-quarter.png'
+Time: 00:00.04 (Saving: 00:00.03)
+
+Saved: 'C:\src\Outfits\projects\harlequin\review\bt2\top-r5\review\clay-three-quarter-back.png'
+Time: 00:00.04 (Saving: 00:00.03)
+
+Saved: 'C:\src\Outfits\projects\harlequin\review\bt2\top-r5\review\alone-front.png'
+Time: 00:00.03 (Saving: 00:00.02)
+
+Saved: 'C:\src\Outfits\projects\harlequin\review\bt2\top-r5\review\alone-back.png'
+Time: 00:00.03 (Saving: 00:00.02)
+
+Saved: 'C:\src\Outfits\projects\harlequin\review\bt2\top-r5\review\alone-side.png'
+Time: 00:00.03 (Saving: 00:00.02)
+
+Saved: 'C:\src\Outfits\projects\harlequin\review\bt2\top-r5\review\alone-from-above.png'
+Time: 00:00.03 (Saving: 00:00.02)
+
+Saved: 'C:\src\Outfits\projects\harlequin\review\bt2\top-r5\review\pieces-front.png'
+Time: 00:00.04 (Saving: 00:00.03)
+
+Saved: 'C:\src\Outfits\projects\harlequin\review\bt2\top-r5\review\pieces-back.png'
+Time: 00:00.04 (Saving: 00:00.02)
+
+Saved: 'C:\src\Outfits\projects\harlequin\review\bt2\top-r5\review\close-knot-front.png'
+Time: 00:00.06 (Saving: 00:00.04)
+
+Saved: 'C:\src\Outfits\projects\harlequin\review\bt2\top-r5\review\close-knot-front-pieces.png'
+Time: 00:00.06 (Saving: 00:00.05)
+
+Saved: 'C:\src\Outfits\projects\harlequin\review\bt2\top-r5\review\close-knot-from-his-left.png'
+Time: 00:00.05 (Saving: 00:00.04)
+
+Saved: 'C:\src\Outfits\projects\harlequin\review\bt2\top-r5\review\close-knot-from-his-left-pieces.png'
+Time: 00:00.05 (Saving: 00:00.04)
+
+Saved: 'C:\src\Outfits\projects\harlequin\review\bt2\top-r5\review\close-knot-from-above.png'
+Time: 00:00.06 (Saving: 00:00.05)
+
+Saved: 'C:\src\Outfits\projects\harlequin\review\bt2\top-r5\review\close-knot-from-above-pieces.png'
+Time: 00:00.06 (Saving: 00:00.05)
+
+Saved: 'C:\src\Outfits\projects\harlequin\review\bt2\top-r5\review\close-band-and-collar-back.png'
+Time: 00:00.05 (Saving: 00:00.03)
+
+Saved: 'C:\src\Outfits\projects\harlequin\review\bt2\top-r5\review\close-band-and-collar-back-pieces.png'
+Time: 00:00.05 (Saving: 00:00.03)
+
+Saved: 'C:\src\Outfits\projects\harlequin\review\bt2\top-r5\review\close-band-and-collar-his-left.png'
+Time: 00:00.05 (Saving: 00:00.04)
+
+Saved: 'C:\src\Outfits\projects\harlequin\review\bt2\top-r5\review\close-band-and-collar-his-left-pieces.png'
+Time: 00:00.05 (Saving: 00:00.04)
+
+Saved: 'C:\src\Outfits\projects\harlequin\review\bt2\top-r5\review\close-band-and-collar-his-right.png'
+Time: 00:00.05 (Saving: 00:00.04)
+
+Saved: 'C:\src\Outfits\projects\harlequin\review\bt2\top-r5\review\close-band-and-collar-his-right-pieces.png'
+Time: 00:00.05 (Saving: 00:00.04)
+
+Saved: 'C:\src\Outfits\projects\harlequin\review\bt2\top-r5\review\close-collar-front-ends-under-knot.png'
+Time: 00:00.05 (Saving: 00:00.03)
+
+Saved: 'C:\src\Outfits\projects\harlequin\review\bt2\top-r5\review\close-collar-front-ends-under-knot-pieces.png'
+Time: 00:00.05 (Saving: 00:00.04)
+
+Saved: 'C:\src\Outfits\projects\harlequin\review\bt2\top-r5\review\close-tails-ends.png'
+Time: 00:00.06 (Saving: 00:00.04)
+
+Saved: 'C:\src\Outfits\projects\harlequin\review\bt2\top-r5\review\close-tails-ends-pieces.png'
+Time: 00:00.06 (Saving: 00:00.04)
+
+Saved: 'C:\src\Outfits\projects\harlequin\review\bt2\top-r5\review\close-tails-overlap-from-below.png'
+Time: 00:00.05 (Saving: 00:00.04)
+
+Saved: 'C:\src\Outfits\projects\harlequin\review\bt2\top-r5\review\close-tails-overlap-from-below-pieces.png'
+Time: 00:00.05 (Saving: 00:00.04)
+
+Saved: 'C:\src\Outfits\projects\harlequin\review\bt2\top-r5\review\close-waistcoat-v-and-buttons.png'
+Time: 00:00.06 (Saving: 00:00.04)
+
+Saved: 'C:\src\Outfits\projects\harlequin\review\bt2\top-r5\review\close-waistcoat-v-and-buttons-pieces.png'
+Time: 00:00.06 (Saving: 00:00.04)
+
+Saved: 'C:\src\Outfits\projects\harlequin\review\bt2\top-r5\review\close-waistcoat-lap-from-his-right.png'
+Time: 00:00.06 (Saving: 00:00.04)
+
+Saved: 'C:\src\Outfits\projects\harlequin\review\bt2\top-r5\review\close-waistcoat-lap-from-his-right-pieces.png'
+Time: 00:00.05 (Saving: 00:00.04)
+
+Saved: 'C:\src\Outfits\projects\harlequin\review\bt2\top-r5\review\close-waistcoat-hem-points-over-belt.png'
+Time: 00:00.06 (Saving: 00:00.04)
+
+Saved: 'C:\src\Outfits\projects\harlequin\review\bt2\top-r5\review\close-waistcoat-hem-points-over-belt-pieces.png'
+Time: 00:00.06 (Saving: 00:00.04)
+
+Saved: 'C:\src\Outfits\projects\harlequin\review\bt2\top-r5\review\close-waistcoat-armhole-his-left.png'
+Time: 00:00.06 (Saving: 00:00.04)
+
+Saved: 'C:\src\Outfits\projects\harlequin\review\bt2\top-r5\review\close-waistcoat-armhole-his-left-pieces.png'
+Time: 00:00.06 (Saving: 00:00.05)
+
+Saved: 'C:\src\Outfits\projects\harlequin\review\bt2\top-r5\review\close-waistcoat-shoulder-and-neck-his-left.png'
+Time: 00:00.08 (Saving: 00:00.06)
+
+Saved: 'C:\src\Outfits\projects\harlequin\review\bt2\top-r5\review\close-waistcoat-shoulder-and-neck-his-left-pieces.png'
+Time: 00:00.06 (Saving: 00:00.05)
+
+Saved: 'C:\src\Outfits\projects\harlequin\review\bt2\top-r5\review\close-waistcoat-back.png'
+Time: 00:00.07 (Saving: 00:00.05)
+
+Saved: 'C:\src\Outfits\projects\harlequin\review\bt2\top-r5\review\close-waistcoat-back-pieces.png'
+Time: 00:00.06 (Saving: 00:00.04)
+
+Saved: 'C:\src\Outfits\projects\harlequin\review\bt2\top-r5\review\close-cuff-his-left.png'
+Time: 00:00.04 (Saving: 00:00.03)
+
+Saved: 'C:\src\Outfits\projects\harlequin\review\bt2\top-r5\review\close-cuff-his-left-pieces.png'
+Time: 00:00.03 (Saving: 00:00.02)
+
+Saved: 'C:\src\Outfits\projects\harlequin\review\bt2\top-r5\review\cut-neck-centre-from-his-left.png'
+Time: 00:00.05 (Saving: 00:00.04)
+
+Saved: 'C:\src\Outfits\projects\harlequin\review\bt2\top-r5\review\cut-neck-side-his-left-from-front.png'
+Time: 00:00.05 (Saving: 00:00.04)
+
+Saved: 'C:\src\Outfits\projects\harlequin\review\bt2\top-r5\review\cut-waistcoat-front-from-his-left.png'
+Time: 00:00.05 (Saving: 00:00.04)
+
+BlenderMCP addon registered
+RENDERED C:\src\Outfits\projects\harlequin\review\bt2\top-r5\review
+BlenderMCP addon unregistered
+
+Blender quit
