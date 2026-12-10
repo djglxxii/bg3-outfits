@@ -126,22 +126,23 @@ Testing:
 
 ## Tools
 
-- **Blender**: the portable 4.5 LTS only. Run `python outfit.py blender <file.blend>` (interactive) or `tools\bin\blender.cmd --background <file.blend> --python-exit-code 1 --python <script.py> -- <args>` (headless). The wrapper sets repo-local config, so the BG3 addon (`io_scene_dos2de`) and its native Divine path are present. Don't use `--factory-startup`; if you have to, rerun `tools/configure_blender.py` afterwards.
+- **Blender**: portable 4.5 LTS only. Run `python outfit.py blender <file.blend>` (interactive) or `tools\bin\blender.cmd --background <file.blend> --python-exit-code 1 --python <script.py> -- <args>` (headless). The wrapper sets repo-local config, so the BG3 addon (`io_scene_dos2de`) and its native Divine path are present. Don't use `--factory-startup`; if you have to, rerun `tools/configure_blender.py` afterwards.
 - **Blender MCP** (`mcp__blender__*`): drives the user's open Blender. The user must start it from the N panel ("MCP for Blender" tab, then "Start MCP Server"). `execute_blender_code` runs arbitrary Python in their session, so save before using it. Follow the server's own instructions: look nodes up by type, read enum values before setting them, take a viewport screenshot after changes.
 - **bg3-data MCP**: use it for vanilla lookups (stats parents, root templates, equipment races). Don't use its deploy or game-restart tools here; they rewrite `modsettings.lsx`. Use `python outfit.py deploy`.
 - **Vanilla assets**: `python outfit.py reference --package Models --search HUM_F_ARM_Leather` lists them. Extracts stay under `reference/game/`.
 
 ## Scripts and libraries
 
-Stages 3 to 7 are headless scripts under `tools/` (`create_`, `skin_`, `uv_`, `texture_`, `export_<outfit>...`) on
-the shared libraries in `scripts/`. The library for each stage, the conventions later stages rely on (always pass
+Stages 3 to 7 are headless scripts under `tools/` (`create_`, `skin_`, `uv_`, `texture_`, `export_`) on
+the libraries in `scripts/`. The library for each stage, the conventions later stages rely on (always pass
 `--`, `--save`, left-first pairs, `build-` caches, one piece list per item) and how to start a new outfit from the
-nearest one: `references/pipeline-scripts.md`. Read it before writing or copying a stage script.
+nearest one: `references/pipeline-scripts.md`. Read it before writing one.
 
 | Stage | Library | Guide |
 |---|---|---|
 | 2b Draft | `patternlib.py`, `mdsew.py`, `mdlib.py` | `pattern-drafting.md`, `marvelous-designer.md` |
 | 3 Model | `meshlib.py`, `toplib.py`, `shoelib.py` | `modelling.md` |
+| 3-4 Layers | `layerlib.py` | `modelling.md` |
 | 4 Skin | `skinlib.py` | `skinning.md` |
 | 5 UV | `uvlib.py` | `uv-layout.md` |
 | 6 Texture | `texlib.py`, `foldlib.py` | `texturing.md`, `folds.md` |

@@ -30,12 +30,13 @@ import bpy
 import numpy as np
 from mathutils import Vector
 from mathutils.bvhtree import BVHTree
-from mathutils.kdtree import KDTree
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / ".claude/skills/bg3-outfit-blender/scripts"))
 sys.path.insert(0, str(ROOT / "tools"))
+import layerlib as ll  # noqa: E402
 import meshlib as ml  # noqa: E402
+import skinlib as sl  # noqa: E402
 
 ARGS = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
 OPT = dict(a[2:].split("=", 1) for a in ARGS if a.startswith("--") and "=" in a)
@@ -140,25 +141,6 @@ KEEP_BACK, KEEP_INNER = 0.8, 0.5                           # [mine], see below
 NT, DZB = 48, 0.01                                          # angle bins, height bins (m)
 
 
-def _upper_env(zr):
-    """Upper concave envelope of (z, r) points, sorted by z: the tape stretched down the leg's side."""
-    H = []
-    for q in sorted(zr):
-        while len(H) >= 2 and (H[-1][0] - H[-2][0]) * (q[1] - H[-2][1]) - (H[-1][1] - H[-2][1]) * (q[0] - H[-2][0]) >= 0:
-            H.pop()
-        H.append(q)
-    return H
-
-
-def _interp(H, z):
-    if z <= H[0][0]:
-        return H[0][1]
-    for (z0, r0), (z1, r1) in zip(H, H[1:]):
-        if z <= z1:
-            return r0 + (r1 - r0) * (z - z0) / max(z1 - z0, 1e-9)
-    return H[-1][1]
-
-
 def _smooth01(a, b, x):
     t = min(max((x - a) / (b - a), 0.0), 1.0)
     return t * t * (3 - 2 * t)
@@ -183,24 +165,12 @@ for sign in (1, -1):
         a_ = axis_at(v.co.z)
         dx, dy = v.co.x - a_.x, v.co.y - a_.y
         polar[v] = (math.atan2(dx, dy), math.hypot(dx, dy))
-    env = []
-    for k in range(NT):
-        th = -math.pi + 2 * math.pi * (k + 0.5) / NT
-        best = {}
-        for v, (t_, r_) in polar.items():
-            dth = (t_ - th + math.pi) % (2 * math.pi) - math.pi
-            if abs(dth) < 2 * math.pi / NT and v.co.z <= COL_TOP + 0.02:
-                zb = round(v.co.z / DZB)
-                best[zb] = max(best.get(zb, 0.0), r_)
-        env.append(_upper_env([(zb * DZB, r_) for zb, r_ in best.items()]) if best else None)
+    env = ll.column_envelopes([(t_, r_, v.co.z) for v, (t_, r_) in polar.items()], NT, DZB, top=COL_TOP + 0.02)
     for v, (t_, r_) in polar.items():
-        x = (t_ + math.pi) / (2 * math.pi) * NT - 0.5
-        k0 = int(math.floor(x)) % NT
-        k1, f = (k0 + 1) % NT, x - math.floor(x)
-        if env[k0] is None or env[k1] is None:
-            continue
         z = v.co.z
-        R = _interp(env[k0], min(z, COL_TOP)) * (1 - f) + _interp(env[k1], min(z, COL_TOP)) * f
+        R = ll.column_radius(env, t_, min(z, COL_TOP))
+        if R is None:
+            continue
         R += EASE_KNEE + (EASE_HEM - EASE_KNEE) * (1 - _smooth01(0.12, 0.57, z)) if z < 0.57 else             EASE_KNEE * (1 - _smooth01(0.57, COL_TOP, z))
         w = 1 - _smooth01(COL_TOP, COL_FADE, z)
         if R > r_ and w > 0:
@@ -379,22 +349,13 @@ tr["base"] = SRC_MESH
 
 TV = [tr.matrix_world @ v.co for v in tr.data.vertices]
 TW = [{tr.vertex_groups[g.group].name: g.weight for g in v.groups} for v in tr.data.vertices]
-TKD = KDTree(len(TV))
-for i, v in enumerate(TV):
-    TKD.insert(v, i)
-TKD.balance()
+TSRC = sl.PointWeights(TV, TW)
 tris = {"HQM_Trousers": sum(len(p.vertices) - 2 for p in tr.data.polygons)}
 
 
 def idw(p, k=4):
     """The trousers' weights at p: the nearest k vertices, by inverse distance."""
-    acc, tot = {}, 0.0
-    for _, idx, d in TKD.find_n(p, k):
-        w_ = 1.0 / max(d, 1e-4)
-        tot += w_
-        for g, w in TW[idx].items():
-            acc[g] = acc.get(g, 0.0) + w * w_
-    return {g: w / tot for g, w in acc.items()}
+    return TSRC.at(p, k)
 
 
 def top4(acc):
@@ -447,13 +408,7 @@ def _phi(p):
     return math.atan2(p.x - ORIGIN.x, p.y - ORIGIN.y) % (2 * math.pi)
 
 
-FIELD = []
-for k in range(NPHI):
-    ph = 2 * math.pi * k / NPHI
-    FIELD.append(idw(ml.band_at(wb, ph, 0.0, -BAND_GAP), 6))
-for _ in range(3):
-    FIELD = [{g: (FIELD[k - 1].get(g, 0) + 2 * FIELD[k].get(g, 0) + FIELD[(k + 1) % NPHI].get(g, 0)) / 4
-              for g in set(FIELD[k - 1]) | set(FIELD[k]) | set(FIELD[(k + 1) % NPHI])} for k in range(NPHI)]
+RING = sl.RingField(lambda ph: idw(ml.band_at(wb, ph, 0.0, -BAND_GAP), 6), n=NPHI, smooth=3)
 
 
 # The belt's front (buckle, tip, keeper, first loop) is stiff leather and metal: the field is held at its front value
@@ -461,20 +416,12 @@ for _ in range(3):
 # lies on move as one. Without it the rigid buckle crossed the belt in every idle frame (0.2-0.3 mm), the tip the belt
 # in the run (pose check r2, 2026-12-08).
 FLAT, BLEND_PHI = math.radians(35), math.radians(25)   # the tip runs to 54 deg since r4
-_front = dict(FIELD[0])
-for k in range(NPHI):
-    ph = 2 * math.pi * k / NPHI
-    d_ = min(ph, 2 * math.pi - ph)
-    q = min(max((d_ - FLAT) / BLEND_PHI, 0.0), 1.0)
-    if q < 1:
-        FIELD[k] = {g: _front.get(g, 0) * (1 - q) + FIELD[k].get(g, 0) * q for g in set(_front) | set(FIELD[k])}
+RING.hold(FLAT, BLEND_PHI)
+FIELD = RING.field
 
 
 def field_at(p):
-    x = _phi(p) / (2 * math.pi) * NPHI
-    k0 = int(math.floor(x)) % NPHI
-    k1, f = (k0 + 1) % NPHI, x - math.floor(x)
-    return {g: FIELD[k0].get(g, 0) * (1 - f) + FIELD[k1].get(g, 0) * f for g in set(FIELD[k0]) | set(FIELD[k1])}
+    return RING.at(_phi(p))
 
 
 wbo = finish("HQM_Waistband", wb["part"], weights=field_at)
@@ -496,21 +443,11 @@ for _o in [o for o in bpy.data.objects if o not in _lc_before]:
 for _a in list(bpy.data.armatures):
     if _a.users == 0:
         bpy.data.armatures.remove(_a)
-_LKD = KDTree(len(_LV))
-for _i, _v in enumerate(_LV):
-    if _v.z < 0.45:                                         # its shaft and foot, not its own strap pieces' far ends
-        _LKD.insert(_v, _i)
-_LKD.balance()
+_LSRC = sl.PointWeights(_LV, _LW, keep=lambda v: v.z < 0.45)   # its shaft and foot, not its own strap pieces' far ends
 
 
 def boot_w(p, k=10):
-    acc, tot = {}, 0.0
-    for _, idx, d in _LKD.find_n(p, k):
-        w_ = 1.0 / max(d, 1e-4)
-        tot += w_
-        for g, w in _LW[idx].items():
-            acc[g] = acc.get(g, 0.0) + w * w_
-    return {g: w / tot for g, w in acc.items()}
+    return _LSRC.at(p, k)
 
 
 def trousers_w(p, own):

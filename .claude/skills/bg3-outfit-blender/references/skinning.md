@@ -392,7 +392,8 @@ differences in their weights carry one through the other in every frame.
   band's centre line, 96 bins, smoothed round) and let every layer read it by angle. Hold it at its front value over
   the stiff part (+-25 degrees, blending back over 20 more) and give the rigid buckle that one set. Blend the
   trousers from their own weights to the field over 15 mm under the band. After it the trousers' own crossings equalled
-  the untouched game pair's, pose for pose (`tools/create_harlequin_m_trousers.py`, `field_at`).
+  the untouched game pair's, pose for pose (`skinlib.RingField` with `hold`, read through `at`; `skinlib.PointWeights`
+  for the weights under the band; worked example `tools/create_harlequin_m_trousers.py`).
 - **One set of weights per section of a folded band.** A rolled neckband whose vertices each interpolated the collar's
   weights crossed itself at the nape in the sprint. Every vertex of one section sharing one set cleared it in every
   frame. Anchor a tail in the knot it comes out of with the knot's weights.

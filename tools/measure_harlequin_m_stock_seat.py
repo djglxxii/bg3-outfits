@@ -34,6 +34,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / ".claude/skills/bg3-outfit-blender/scripts"))
 sys.path.insert(0, str(ROOT / "tools"))
 import anim_poses  # noqa: E402
+import layerlib as ll  # noqa: E402
 import meshlib as ml  # noqa: E402
 
 OPT = dict(a.split("=", 1) for a in sys.argv[sys.argv.index("--") + 1:] if "=" in a)
@@ -119,14 +120,11 @@ def measure(spec):
     pb = rig.pose.bones["Neck_M"]
     D = rig.matrix_world @ pb.matrix @ pb.bone.matrix_local.inverted() @ rig.matrix_world.inverted()
     c0, up = D @ Vector((0, CY, 1.60)), (D.to_3x3() @ Vector((0, 0, 1))).normalized()
-    slot = {}
+    slot, near = {}, {}
     for a, c in zip(COL_AZ, COLS):
-        P = cV[c]
-        h = P @ np.array(up)
-        base, top = P[np.argmin(h)], P[np.argmax(h)]
-        u = Vector(base - top).normalized()
-        hit = tsh.ray_cast(Vector(base) + u * 0.0002, u, 0.04)
-        slot[a] = round((hit[3] + 0.0002) * 1000, 2) if hit[0] is not None else "open"
+        s_, n_ = ll.band_slot(cV[c], np.array(up), tsh)
+        slot[a] = round(s_ * 1000, 2) if s_ is not None else "open"
+        near[a] = round(n_ * 1000, 2)
     # cover
     W = [M[n] for n in WORN]
     WV = np.vstack([w[0] for w in W])
@@ -148,52 +146,20 @@ def measure(spec):
     radial = rel - np.outer(hz, np.array(up))
     paz = np.degrees(np.arctan2(radial[:, 0], radial[:, 1]))
     # the stock's top and base line and its outer radius by azimuth, posed (per column, interpolated round the neck)
-    ch = (cV - np.array(c0)) @ np.array(up)
-    crad = np.linalg.norm((cV - np.array(c0)) - np.outer(ch, np.array(up)), axis=1)
-    tops = np.array([ch[c].max() for c in COLS])
-    bases = np.array([ch[c].min() for c in COLS])
-    rads = np.array([crad[c].max() for c in COLS])
     # each column at its posed azimuth round the posed neck (the elf idle moves the neck 17 mm sideways)
-    caz = np.degrees(np.arctan2(cV[:, 0] - c0.x, cV[:, 1] - c0.y))
-    az = np.array([float(np.median(caz[c])) for c in COLS])
-    o_ = np.argsort(az)
-    ext = np.concatenate([az[o_] - 360, az[o_], az[o_] + 360])
-
-    def line(a, vals):
-        return np.interp(a, ext, np.tile(np.asarray(vals)[o_], 3))
-    tz, bz = line(paz, tops), line(paz, bases)
+    frame = ll.BandFrame(cV, COLS, np.array(c0), np.array(up))
+    tz, bz = frame.line(paz, frame.tops), frame.line(paz, frame.bases)
     r = np.linalg.norm(radial, axis=1)
     zone = (hz < tz - 0.002) & (hz > bz - 0.030) & (r < 0.12) & (np.linalg.norm(rel, axis=1) < 0.13)
     cover = {}
-    steps = np.arange(0, 0.15, 0.0005)
     for name, (va, ve) in VIEWS.items():
         a_, e_ = math.radians(va), math.radians(ve)
         d = np.array([math.sin(a_) * math.cos(e_), math.cos(a_) * math.cos(e_), math.sin(e_)])
         cand = zone & (nrm @ d > 0.05)
-        n_cov = n_top = n_band = 0
-        where = []
-        for p in pts[cand]:
-            o = Vector(p + d * 0.0003)
-            if tskin.ray_cast(o, Vector(d), 1.0)[0] is not None:
-                continue
-            if tworn.ray_cast(o, Vector(d), 1.0)[0] is not None:
-                n_cov += 1
-                continue
-            # not hidden: where does the ray leave the stock's outer radius? Above its top: the neck seen over a collar
-            # that stands off it (not a fault). Under its base (1 mm [mine] tolerance): through the slot between the
-            # stock and the shirt (the fault). Between: past the band's edge (counted on its own).
-            q = p + np.outer(steps, d) - np.array(c0)
-            qh = q @ np.array(up)
-            qr = np.linalg.norm(q - np.outer(qh, np.array(up)), axis=1)
-            qa = np.degrees(np.arctan2(q[:, 0], q[:, 1]))
-            k = np.where(qr > line(qa, rads) + 0.0005)[0]
-            k = k[0] if len(k) else len(steps) - 1
-            if qh[k] >= line(qa[k], tops) - 0.001:
-                n_top += 1
-            elif qh[k] <= line(qa[k], bases) + 0.001:
-                where.append(p)
-            else:
-                n_band += 1
+        # not hidden: above the stock's top the neck is seen over a collar that stands off it (not a fault); under its
+        # base (1 mm [mine] tolerance) it shows through the slot between the stock and the shirt (the fault)
+        cv_ = ll.band_cover(pts[cand], d, tskin, tworn, frame)
+        n_cov, n_top, n_band, where = cv_["covered"], cv_["over_top"], cv_["past_edge"], cv_["slot"]
         wh = np.array(where)
         n_c = n_cov + len(where)
         cover[name] = dict(points=n_c, covered=round(n_cov / n_c, 4) if n_c else None, slot=len(where),
@@ -201,12 +167,6 @@ def measure(spec):
                            slot_z=[round(float(wh[:, 2].min()), 4), round(float(wh[:, 2].max()), 4)] if len(wh) else None,
                            slot_az=[round(float(x), 1) for x in np.percentile(
                                np.degrees(np.arctan2(wh[:, 0] - c0.x, wh[:, 1] - c0.y)), [0, 50, 100])] if len(wh) else None)
-    # the stock's base off the shirt: per column, the nearest distance from its lowest point to the shirt
-    near = {}
-    for a, c in zip(COL_AZ, COLS):
-        P = cV[c]
-        base = P[np.argmin(P @ np.array(up))]
-        near[a] = round(tsh.find_nearest(Vector(base))[3] * 1000, 2)
     return dict(slot_mm=slot, base_to_shirt_mm=near, cover=cover)
 
 

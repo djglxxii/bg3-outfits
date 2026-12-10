@@ -2506,5 +2506,68 @@ class DentLibTests(unittest.TestCase):
         self.assertEqual((coarse["dense"], coarse["clusters"]), (0, []))
 
 
+class LayerLibTests(unittest.TestCase):
+    """layerlib's plain-numpy parts (.claude/skills/bg3-outfit-blender/scripts/layerlib.py): the hanging column and the
+    band placed by section."""
+
+    @classmethod
+    def setUpClass(cls):
+        import sys
+        sys.path.insert(0, str(Path(__file__).resolve().parents[1] / ".claude/skills/bg3-outfit-blender/scripts"))
+        import layerlib
+        cls.ll = layerlib
+
+    def test_the_upper_envelope_bridges_a_hollow_and_keeps_the_bulges(self):
+        ll = self.ll
+        # a leg's side: thigh 0.09, a hollow behind the knee 0.05, calf 0.07, ankle 0.04
+        H = ll.upper_envelope([(0.1, 0.04), (0.3, 0.07), (0.5, 0.05), (0.7, 0.09)])
+        self.assertEqual(H, [(0.1, 0.04), (0.3, 0.07), (0.7, 0.09)])
+        self.assertAlmostEqual(ll.envelope_at(H, 0.5), 0.08)          # the tape line over the hollow, not 0.05
+        self.assertEqual((ll.envelope_at(H, 0.0), ll.envelope_at(H, 0.9)), (0.04, 0.09))
+
+    def test_a_column_is_never_inside_the_limb_it_was_read_from(self):
+        import math
+        ll = self.ll
+        polar = [(-math.pi + 2 * math.pi * (k + 0.5) / 12, 0.06 + 0.02 * math.sin(9 * z), z)
+                 for k in range(12) for z in [0.1 + 0.01 * i for i in range(60)]]
+        env = ll.column_envelopes(polar, n=12, dz=0.01)
+        for t, r, z in polar:
+            self.assertGreaterEqual(ll.column_radius(env, t, z), r - 1e-9)
+        self.assertIsNone(ll.column_radius([None] * 12, 0.0, 0.3))
+
+    def test_a_section_is_cut_where_the_half_plane_meets_the_triangles(self):
+        import numpy as np
+        ll = self.ll
+        tri = np.array([[[-10.0, 0.08, 1.60], [10.0, 0.08, 1.60], [10.0, 0.08, 1.62]],      # crosses azimuth 0
+                        [[20.0, 0.09, 1.60], [30.0, 0.09, 1.60], [30.0, 0.09, 1.62]]])      # does not
+        segs, labs = ll.cut_section(tri, np.array([2, 0]), 0.0)
+        self.assertEqual((segs.shape, list(labs)), ((1, 2, 2), [2]))
+        self.assertTrue(np.allclose(sorted(segs[0][:, 1]), [1.60, 1.61]) and np.allclose(segs[0][:, 0], 0.08))
+        self.assertTrue(np.allclose(ll.segment_distance(segs, np.array([[0.09, 1.605], [0.08, 1.70]])), [0.01, 0.09]))
+
+    def test_a_band_section_is_placed_clear_of_the_surfaces_and_in_the_open(self):
+        import numpy as np
+        ll = self.ll
+        GR, GZ = np.arange(0.05, 0.12, 0.0005), np.arange(1.58, 1.70, 0.0005)
+        # a collar's wall at r 0.07 from z 1.60 to 1.66, and a fall lying out over it from its top
+        segs = np.array([[[0.07, 1.60], [0.07, 1.66]], [[0.07, 1.66], [0.10, 1.64]]])
+        labs = np.array([2, 0])
+        RR, ZZ = np.meshgrid(GR, GZ, indexing="ij")
+        D = ll.segment_distance(segs, np.stack([RR.ravel(), ZZ.ravel()], 1)).reshape(RR.shape)
+        first = ll.first_above(segs, labs, GR, GZ)
+        self.assertEqual(first[np.searchsorted(GR, 0.085), np.searchsorted(GZ, 1.62)], 0)     # under the fall
+        self.assertEqual(first[np.searchsorted(GR, 0.11), np.searchsorted(GZ, 1.62)], -1)     # in the open
+        ok = (first == -1) & (RR > 0.07)
+        thetas = np.radians(np.arange(-104.0, -3.0, 4.0))
+        fit = ll.place_section(D, ok, GR, GZ, (0.02, 0.014), 0.006, 0.002, thetas, lambda C: C[:, 0], step=0.0005)
+        r, z, th, L = fit
+        self.assertEqual(L, 0.02)
+        for s in np.linspace(-0.007, 0.007, 9):                        # its core is clear by half its thickness + the gap
+            p = np.array([[r + s * np.cos(th), z + s * np.sin(th)]])
+            self.assertGreaterEqual(ll.segment_distance(segs, p)[0], 0.005 - 0.0006)
+        self.assertGreater(r, 0.07)
+        self.assertIsNone(ll.place_section(D, np.zeros_like(ok), GR, GZ, (0.02,), 0.006, 0.002, thetas, lambda C: C[:, 0]))
+
+
 if __name__ == "__main__":
     unittest.main()

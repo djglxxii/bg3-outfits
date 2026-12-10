@@ -136,6 +136,7 @@ from mathutils.kdtree import KDTree
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / ".claude/skills/bg3-outfit-blender/scripts"))
+import layerlib as ll  # noqa: E402
 import meshlib as ml  # noqa: E402
 
 MM = 0.001
@@ -197,23 +198,11 @@ def coat_place(p):
     return f"body {'front' if p.y > 0 else 'back'} {side}"
 
 
-def cell(p, size=0.02):
-    return tuple(round(round(c / size) * size, 2) for c in p)
+cell = ll.cell
 
 
 # ---- meshes as arrays ---------------------------------------------------------------------------------------------
-def mesh_now(o, dg=None):
-    """World vertices and loop triangles, posed when dg is given (the armature modifier), at rest otherwise."""
-    if dg is None:
-        V, T = ml.world_mesh(o, True)
-        return [Vector(v) for v in V], T
-    e = o.evaluated_get(dg)
-    m = e.to_mesh()
-    m.calc_loop_triangles()
-    V = [o.matrix_world @ v.co for v in m.vertices]
-    T = [tuple(t.vertices) for t in m.loop_triangles]
-    e.to_mesh_clear()
-    return V, T
+mesh_now = ll.posed_mesh          # world vertices and loop triangles, posed when a depsgraph is given
 
 
 def vertex_regions(o):
@@ -235,99 +224,15 @@ def visible_body(body, codes=SUIT_MASK):
 
 
 # ---- the measure: suit vertices outside the coat's inner face ---------------------------------------------------
-def anchors(suit_objs, body):
-    """Per suit vertex at rest, its own skin: the nearest body triangle and the point on it. In a pose the vertex's
-    outward direction is taken from that same skin, moved with the body, not from whatever skin is nearest then: with
-    the arm against the side, the nearest skin to the waistcoat's side is the arm's, and the ray went into the arm
-    through the coat's sleeve (a poke that was not there; HUM_M idle, 2026-12-10)."""
-    bV, bT = mesh_now(body)
-    skin = BVHTree.FromPolygons(bV, bT, all_triangles=True)
-    out = {}
-    for o in suit_objs:
-        rows = []
-        for p in mesh_now(o)[0]:
-            q, _, k, _ = skin.find_nearest(p, 0.3)
-            rows.append(None if q is None else (k, q))
-        out[o.name] = rows
-    return out, bV
+anchors = ll.anchors              # each suit vertex's own skin, from rest
 
 
 def poke(coatV, coatT, bodyV, bodyT, suit, clear=0.0, anchor=None):
-    """For each suit vertex under the coat: how far it is OUTSIDE the coat's inner face (mm, > 0 pokes through), and,
-    with clear > 0, the needs: (point on the coat's inner face, outward direction, how far the coat must move out so
-    the vertex sits `clear` inside it, the vertex's place).
-
-    The outward direction is the line from the nearest skin point to the vertex (the skin's normal within NEAR of
-    it). A ray goes INWARD from the vertex: every coat face it meets before the skin (within REACH) lies inside the
-    vertex, whichever way the face points (the coat is double-walled on the body, single-walled in places), so the
-    vertex is outside the coat's innermost face by the distance to the last of them. If the skin comes first, the
-    vertex is under the coat or not covered by it at all. A second ray goes outward to the first coat face, for the
-    clearance.
-    suit: {name: (V, T, places)}; returns {name: [(depth_m, vertex, place)]}, needs."""
-    nc = len(coatT)
-    tree = BVHTree.FromPolygons(list(coatV) + list(bodyV), list(coatT) + [tuple(i + len(coatV) for i in t) for t in bodyT],
-                                all_triangles=True)
-    skin = BVHTree.FromPolygons(bodyV, bodyT, all_triangles=True)
-    coat = BVHTree.FromPolygons(coatV, coatT, all_triangles=True)
-    out, needs = {}, []
-    for name, (V, T, places) in suit.items():
-        res = []
-        for i, p in enumerate(V):
-            if coat.find_nearest(p, REACH + 0.01)[0] is None:
-                continue
-            if anchor is not None:                            # its own skin, carried into the pose
-                a = anchor[0][name][i]
-                if a is None:
-                    continue
-                k, q0 = a
-                t = bodyT[k]
-                A = [anchor[1][j] for j in t]
-                B = [bodyV[j] for j in t]
-                q = geometry.barycentric_transform(q0, A[0], A[1], A[2], B[0], B[1], B[2])
-                n = (B[1] - B[0]).cross(B[2] - B[0]).normalized()
-                dist = (p - q).length
-            else:
-                q, n, _, dist = skin.find_nearest(p, 0.3)
-                if q is None:
-                    continue
-            d = (p - q).normalized() if dist > NEAR and (p - q).dot(n) > 0 else n
-            o, travelled, depth = p.copy(), 0.0, None
-            while travelled < REACH:                          # inward, to the skin
-                h = tree.ray_cast(o, -d, REACH - travelled)
-                if h[0] is None or h[2] >= nc:
-                    break
-                travelled += h[3]
-                depth = travelled                             # a coat face between this vertex and the skin
-                o = h[0] - d * 1e-5
-            if depth is not None:
-                res.append((depth, i, places[i]))
-                if clear:
-                    needs.append((p - d * depth, d, depth + clear, places[i]))
-                continue
-            if clear:                                        # under the coat: is it at least `clear` inside it?
-                h = coat.ray_cast(p + d * 1e-5, d, clear)
-                if h[0] is not None:
-                    needs.append((h[0], d, clear - h[3], places[i]))
-        out[name] = res
-    return out, needs
+    """layerlib.poke with this coat's REACH and NEAR: suit vertices outside the coat's inner face."""
+    return ll.poke(coatV, coatT, bodyV, bodyT, suit, clear=clear, anchor=anchor, reach=REACH, near=NEAR)
 
 
-def summarize(res, V0=None):
-    """{name: {count, max_mm, worst place, by place}} from poke() results."""
-    s = {}
-    for name, rows in res.items():
-        if not rows:
-            continue
-        by = {}
-        for dep, i, pl in rows:
-            e = by.setdefault(pl, [0, 0.0])
-            e[0] += 1
-            e[1] = max(e[1], round(dep / MM, 1))
-        w = max(rows)
-        s[name] = dict(vertices=len(rows), max_mm=round(w[0] / MM, 1), worst=w[2],
-                       worst_at=cell(V0[name][w[1]]) if V0 else None,
-                       by_place=dict(sorted(by.items(), key=lambda e: -e[1][1])))
-    return s
+summarize = ll.summarize
 
 
 def keyed(V, T):

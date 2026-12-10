@@ -140,7 +140,7 @@ original over the top of the thigh. The leg reads as a tapering column. At full 
 folded into itself when the knee bent and the inner calves met in the run (76 to 183 crossings). Keep 80% of the push
 off behind the knee and 50% off the inner side [mine]: totals came back near the game pair's own (1,387 against
 1,215). The whole-pelvis hull above the fork can go only 5 mm before the crotch folds
-(`tools/create_harlequin_m_trousers.py`, `leg_column`).
+(`layerlib.column_envelopes` and `layerlib.column_radius`; worked example `tools/create_harlequin_m_trousers.py`).
 
 **Tucked into boots.** A shaft standing 6 mm over the eased column read as a bucket on a narrow ankle. Below the boot
 top, draw the leg in to 4 mm off the shin and blend back to the column over 10 cm above it; the shaft then stands
@@ -205,7 +205,7 @@ function of place** (`tools/skin_y2k_jeans.py`, §15):
 
 **Inside a boot the legs move with the boot.** Give the tucked part the boot's weights, blended back above its top:
 on their own the hem followed the shin and the heel counter the foot, and the hem came 5.8 mm through the shaft's back
-in the run. Read the boot's weights from 10 nearest points, not 4: with 4, the hem's turned facing and the wall read
+in the run. Read the boot's weights from 10 nearest points (`skinlib.PointWeights.at(p, 10)`), not 4: with 4, the hem's turned facing and the wall read
 different weights where the game's change fast, and crossed each other (+94 in the elf run).
 
 **A belt, its buckle, keeper and loops, and the waistband under them move as one** (`skinning.md`, "Stacked layers

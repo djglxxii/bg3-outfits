@@ -44,6 +44,7 @@ from mathutils.bvhtree import BVHTree
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / ".claude/skills/bg3-outfit-blender/scripts"))
+import layerlib as ll  # noqa: E402
 import meshlib as ml  # noqa: E402
 
 ARGS = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
@@ -167,34 +168,7 @@ GZ = np.arange(1.570, 1.712, 0.0005)
 
 def section(A):
     """Segments (k, 2, 2) of (r, z) and their labels where the half-plane at azimuth A cuts the shirt and waistcoat."""
-    d = (_TRI_ARZ[:, :, 0] - A + 180.0) % 360.0 - 180.0
-    segs, labs = [], []
-    for i in np.nonzero((d.min(1) < 0) & (d.max(1) > 0) & (np.abs(d).max(1) < 60))[0]:
-        pts = []
-        for e0, e1 in ((0, 1), (1, 2), (2, 0)):
-            a0, a1 = d[i, e0], d[i, e1]
-            if (a0 < 0) != (a1 < 0):
-                f = a0 / (a0 - a1)
-                p0, p1 = _TRI_ARZ[i, e0, 1:], _TRI_ARZ[i, e1, 1:]
-                pts.append(p0 + (p1 - p0) * f)
-        if len(pts) == 2:
-            segs.append(pts)
-            labs.append(_TRI_L[i])
-    return np.array(segs).reshape(-1, 2, 2), np.array(labs, dtype=int)
-
-
-def _dist_field(segs, P):
-    """Distance from each point P (m, 2) to the nearest segment."""
-    out = np.full(len(P), 1.0)
-    for c in range(0, len(segs), 64):
-        A_, B_ = segs[c:c + 64, 0], segs[c:c + 64, 1]
-        AB = B_ - A_
-        L2 = np.maximum((AB ** 2).sum(1), 1e-12)
-        AP = P[:, None, :] - A_[None]
-        t = np.clip((AP * AB[None]).sum(2) / L2[None], 0, 1)
-        q = A_[None] + t[..., None] * AB[None]
-        out = np.minimum(out, np.sqrt(((P[:, None, :] - q) ** 2).sum(2)).min(1))
-    return out
+    return ll.cut_section(_TRI_ARZ, _TRI_L, A)
 
 
 THETAS = np.radians(np.arange(-104.0, -3.0, 4.0))       # the band's tilt in its section: out and down (never flat: its faces keep their side)
@@ -207,59 +181,22 @@ def band_fit(A, target=None):
     segs_all = np.concatenate([segs, np.stack([neck[:-1], neck[1:]], 1)])
     RR, ZZ = np.meshgrid(GR, GZ, indexing="ij")
     P = np.stack([RR.ravel(), ZZ.ravel()], 1)
-    D = _dist_field(segs_all, P).reshape(RR.shape)
-    # the first surface straight up from each cell
-    first = np.full(RR.shape, -1)
-    best = np.full(RR.shape, 9.0)
-    for (p0, p1), lab in zip(segs, labs):
-        if abs(p1[0] - p0[0]) < 1e-9:
-            continue
-        lo, hi = sorted((p0[0], p1[0]))
-        i0, i1 = np.searchsorted(GR, lo), np.searchsorted(GR, hi)
-        for i in range(i0, i1):
-            zs = p0[1] + (p1[1] - p0[1]) * (GR[i] - p0[0]) / (p1[0] - p0[0])
-            m = (GZ < zs) & (zs < best[i])
-            best[i, m] = zs
-            first[i, m] = lab
+    D = ll.segment_distance(segs_all, P).reshape(RR.shape)
+    first = ll.first_above(segs, labs, GR, GZ)             # the first surface straight up from each cell
     nr = np.array([nf.rad_at(z, A) for z in GZ])
-    masks = [(first == -1) & (RR > nr[None, :])]       # in the open: nothing above it, outside the neck
+    ok = (first == -1) & (RR > nr[None, :])                # in the open: nothing above it, outside the neck
     zc_want = interp(ZC, A)
     L0 = interp(HB, A)
-    need = T_BAND / 2 + GAP
-    for ok in masks:
-        for L in (L0, 0.85 * L0, 0.7 * L0, 0.55 * L0):
-            core = max(L - T_BAND, 0.0)
-            cand = []
-            for th in (THETAS if core > 0 else THETAS[-1:]):     # a round band has no tilt
-                u = np.array([math.cos(th), math.sin(th)])
-                src = (D >= need) & ok
-                good = src.copy()
-                for s in np.linspace(-core / 2, core / 2, 9) if core > 0 else ():
-                    di, dj = int(round(s * u[0] / 0.0005)), int(round(s * u[1] / 0.0005))
-                    sh = np.zeros_like(good)
-                    xs, xe = max(0, -di), min(len(GR), len(GR) - di)
-                    ys, ye = max(0, -dj), min(len(GZ), len(GZ) - dj)
-                    if xs >= xe or ys >= ye:
-                        good[:] = False
-                        break
-                    sh[xs:xe, ys:ye] = src[xs + di:xe + di, ys + dj:ye + dj]
-                    good &= sh
-                ii, jj = np.nonzero(good)
-                for i, j in zip(ii, jj):
-                    cand.append((GR[i], GZ[j], th))
-            if cand:
-                C = np.array(cand)
-                if target is None:
-                    # wrapped snug: as near the neck's axis as it will go, at its height (under the fall: up against
-                    # the stand)
-                    cost = C[:, 0] + 2.0 * np.abs(C[:, 1] - zc_want)
-                else:
-                    cost = np.hypot(C[:, 0] - target[0], C[:, 1] - target[1]) + 0.01 * np.abs(C[:, 2] - target[2])
-                k = int(np.argmin(cost))
-                return float(C[k, 0]), float(C[k, 1]), float(C[k, 2]), L
-            if core == 0:
-                break
-    raise RuntimeError(f"no room for the band at azimuth {A:.0f}")
+
+    def cost(C):
+        if target is None:
+            # wrapped snug: as near the neck's axis as it will go, at its height (under the fall: up against the stand)
+            return C[:, 0] + 2.0 * np.abs(C[:, 1] - zc_want)
+        return np.hypot(C[:, 0] - target[0], C[:, 1] - target[1]) + 0.01 * np.abs(C[:, 2] - target[2])
+    fit = ll.place_section(D, ok, GR, GZ, (L0, 0.85 * L0, 0.7 * L0, 0.55 * L0), T_BAND, GAP, THETAS, cost, step=0.0005)
+    if fit is None:
+        raise RuntimeError(f"no room for the band at azimuth {A:.0f}")
+    return fit
 
 
 # the knot's frame: centred on the throat, in front of it

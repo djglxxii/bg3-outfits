@@ -219,11 +219,13 @@ glance misled.
   (`references/working-with-the-user.md`, the screenshot's camera and pose).
 - **Classify what each ray sees first.** Skin seen under the band's base is the fault; skin over its top is the neck.
 - **Seat a band by moving its base down the garment below,** each column drawn back until it crosses nothing at rest
-  and keeps 0.5 mm [mine] clear (`tools/seat_harlequin_m_stock.py`, `tools/measure_harlequin_m_stock_seat.py`).
+  and keeps 0.5 mm [mine] clear (`tools/seat_harlequin_m_stock.py`). The measure is `layerlib.BandFrame`,
+  `layerlib.band_slot` and `layerlib.band_cover` (worked example `tools/measure_harlequin_m_stock_seat.py`).
 - **Place a band round a neck by section, not by rays.** Rays from the neck's axis meet a collar's layers in an order
   that changes with height. Cut the layers with the half-plane at each azimuth, mark each cell of a radius-height grid
   with the first surface above it, and search the band section's placement (centre, tilt, length) clear of every
-  segment; smooth round the neck with the same test (`tools/create_harlequin_m_cravat.py`, `section`, `band_fit`). A
+  segment; smooth round the neck with the same test (`layerlib.cut_section`, `segment_distance`, `first_above` and
+  `place_section`; worked example `band_fit` in `tools/create_harlequin_m_cravat.py`). A
   knot's back must clear the fullest neck over its whole height and +-15 degrees.
 - **When a band keeps crossing the collar, make the collar the band.** A cravat band over a stand collar failed three
   weight schemes and a partial delete. The collar itself, unchanged, given the stock's material, added no pose

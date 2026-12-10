@@ -66,6 +66,19 @@ links to them:
 
 ## Entries
 
+### 2026-12-10 · Tooling · The Harlequin Body Type 2 measures and fits moved into the libraries (layerlib, skinlib)
+
+The fold of 2026-12-10 named five methods that lived in Harlequin scripts. They are now library code, and the scripts
+call it: `layerlib.py` (new: the hanging column, a band placed by section, what comes through an outer layer, what
+shows between two pieces, a band's seat) and `skinlib.py` (`PointWeights`, `RingField`, `mix`). How it was checked:
+- The stock-seat, back-neck and coat pose reports came out byte for byte as before (rest plus one frame per idle).
+- The trousers' vertices and weights match to 3e-8; the old script differs from itself by 6e-8 between two runs, so a
+  hash of a rebuilt mesh is not a fair test. Compare arrays with a tolerance.
+- The cravat script can't run on today's workbench (its `shirt_built.npy` is older than the shirt), so its
+  section placement was compared with the old code on synthetic triangles: 14 placements, all equal.
+- Evidence: `tests/test_outfits.py` (`LayerLibTests`), `.claude/skills/bg3-outfit-blender/scripts/layerlib.py`
+- Status: folded into the skill's scripts/layerlib.py, scripts/skinlib.py and references/pipeline-scripts.md, modelling.md, skinning.md, close-fitting.md §6 and trousers.md (2026-12-10)
+
 ### 2026-12-10 · Drafting and draping · One continuous tapered stand can be sewn to four neckline panels
 
 Develop the stand flat as a shallow annular sector, leave a gap at the centre back for arrangement, then trace the single placed piece in Marvelous Designer. The tracer retained the three neckline match points but made extra corners on each side of their shallow notches. Delete only those extra points before sewing each complete lower edge. The one continuous stand removes the side seams that puckered on both previous fits.

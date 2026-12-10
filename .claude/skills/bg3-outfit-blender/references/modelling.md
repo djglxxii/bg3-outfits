@@ -326,7 +326,8 @@ a shirt, a coat built into a suit). They were learned on that coat and on the su
   vertex's own skin from rest (nearest body triangle at rest, carried with
   `mathutils.geometry.barycentric_transform`); with the arm at the side the nearest skin is the arm and the ray runs
   through the sleeve (30-36 mm "through" against 16-17 anchored). Let the reach grow until the depths stop changing
-  (`tools/check_harlequin_m_coat_poses.py`).
+  (`layerlib.anchors`, `layerlib.poke`, `layerlib.summarize`; `tools/check_harlequin_m_coat_poses.py` is the worked
+  example).
 - **A move field: blur each round's envelope over space and let rounds add up.** Scaling one round up to meet the
   peak overshot (26 mm for a 17 mm need). A 45 mm spread [mine] kept the walls' spacing better than 30 mm.
 - **Let a sleeve out by an offset from the arm's axis, not by a scale.** A scale sized to each station's need read as
@@ -342,7 +343,8 @@ a shirt, a coat built into a suit). They were learned on that coat and on the su
   promising a tuck: a 3.6-5.7 mm waistcoat can't go into a 2.5-4.7 mm gap without thinning. Slide the edge along the
   surface it lies on, keeping its offset, not up in z (a straight guide crossed the shirt 183 times). Back off per
   bin next to a crossing, limit the step between neighbouring bins (1.5 mm [mine]) and smooth only where the back-off
-  cut the edge (`tools/raise_harlequin_m_waistcoat_neck.py`, `tools/measure_harlequin_m_back_neck.py`).
+  cut the edge (the measure: `layerlib.owned_tree` and `layerlib.seen_strip`, as `tools/measure_harlequin_m_back_neck.py`
+  uses them; the slide: `tools/raise_harlequin_m_waistcoat_neck.py`).
 - **Slide a front edge along a smoothed tangent field.** Per-vertex tangents parted a collar point's layers by 50 mm.
   Leave the rim faces out and average the direction over 25 mm [mine], so every layer at one place slides alike.
 - **A following layer needs its own pass.** After one layer moves, run the outward pass again on what follows it (483

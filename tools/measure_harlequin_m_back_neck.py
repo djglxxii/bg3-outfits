@@ -19,7 +19,6 @@ from pathlib import Path
 import bpy
 import numpy as np
 from mathutils import Quaternion, Vector
-from mathutils.bvhtree import BVHTree
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
@@ -32,6 +31,7 @@ GRID = 0.5e-3
 PIECES = ["HQM_Collar", "HQM_Waistcoat", "HQM_Shirt", "HQM_Cravat", "HQM_Buttons", "HUM_M_NKD_Body_A_Mesh"]
 rig = bpy.data.objects["Armature"]
 sys.path.insert(0, str(ROOT / ".claude/skills/bg3-outfit-blender/scripts"))
+import layerlib as ll  # noqa: E402
 import meshlib as ml  # noqa: E402
 MASK = (50, 30, 65, 80, 110, 130, 185, 15, 36, 150)   # the suit's and boots' hidden body regions (as the coat's checks)
 _body = bpy.data.objects["HUM_M_NKD_Body_A_Mesh"]
@@ -39,58 +39,13 @@ _code = ml.body_region_codes(_body, MASK[0])
 HIDDEN = {i for i, c in enumerate(_code) if any(abs(c - h) <= 2.5 for h in MASK)}
 
 
-def posed_tree(dg):
-    V, T, owner = [], [], []
-    for n in PIECES:
-        o = bpy.data.objects[n]
-        e = o.evaluated_get(dg)
-        m = e.to_mesh()
-        m.calc_loop_triangles()
-        base = len(V)
-        V += [o.matrix_world @ v.co for v in m.vertices]
-        for t in m.loop_triangles:
-            if n == _body.name and all(i in HIDDEN for i in t.vertices):
-                continue                                   # not drawn in game under the suit
-            T.append(tuple(base + i for i in t.vertices))
-            owner.append(n)
-        e.to_mesh_clear()
-    return BVHTree.FromPolygons(V, T, all_triangles=True), owner
-
-
 def strip(dg, tilt):
-    tree, owner = posed_tree(dg)
+    tree, owner = ll.owned_tree([bpy.data.objects[n] for n in PIECES], dg, hidden={_body.name: HIDDEN})
     nk = rig.matrix_world @ rig.pose.bones["Neck_M"].head
     d = Vector((0, math.cos(math.radians(tilt)), -math.sin(math.radians(tilt))))   # from behind, looking forward
     up = Vector((0, math.sin(math.radians(tilt)), math.cos(math.radians(tilt))))
-    xs = np.arange(-0.07, 0.0701, 1e-3)
-    vs = np.arange(-0.06, 0.06, GRID)
-    worst, cols = (0.0, None), 0
-    for x in xs:
-        col = []
-        for v in vs:
-            p = nk + Vector((x, 0, 0)) + up * v - d * 0.4
-            h = tree.ray_cast(p, d, 0.8)
-            col.append(owner[h[2]] if h[0] is not None else None)
-        wc = [k for k, c in enumerate(col) if c == "HQM_Waistcoat"]
-        if not wc:
-            continue
-        top = max(k for k in wc if k < len(col) - 1)
-        st = [k for k, c in enumerate(col) if c == "HQM_Collar" and k > top]
-        if not st:
-            continue
-        # the waistcoat's top just under the stock: the highest waistcoat hit below the stock's lowest
-        lo = min(st)
-        below = [k for k in wc if k < lo]
-        if not below:
-            continue
-        gap = lo - max(below) - 1
-        n = sum(1 for k in range(max(below) + 1, lo) if col[k] not in ("HQM_Waistcoat", "HQM_Collar"))
-        if n > 0:
-            cols += 1
-            if n * GRID > worst[0]:
-                worst = (n * GRID, round(float(x) * 1000, 1), [c for c in col[max(below) + 1:lo]][:3])
-    return dict(largest_strip_mm=round(worst[0] * 1000, 1), at_x_mm=worst[1], shows=worst[2] if worst[1] is not None else None,
-                columns_showing=cols)
+    return ll.seen_strip(tree, owner, nk, d, up, np.arange(-0.07, 0.0701, 1e-3), np.arange(-0.06, 0.06, GRID),
+                         "HQM_Waistcoat", "HQM_Collar")
 
 
 def zero():

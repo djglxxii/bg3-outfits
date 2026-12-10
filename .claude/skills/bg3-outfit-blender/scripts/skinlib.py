@@ -29,7 +29,12 @@ heights and ball position are the boots' own choices; everything here is not).
   check_garment's inside counts: triangle crossings between pieces and with the visible body in each
   pose, on the exporter's triangles. `edge_stretch`: edge lengths in a pose against rest (p1, p99, the
   largest, and where the worst edges are).
+- `PointWeights`: the weights at a point from the nearest k vertices of a skinned mesh, by inverse distance (a
+  layer lying a few mm off the piece it reads). `RingField`: one weight field by angle round an axis, so every
+  layer of a stack at one place (a waistband, belt, tip, keeper, loops, buckle) moves with the same transform
+  (references/skinning.md, "Stacked layers at one place"). `mix`: two weight dicts blended.
 """
+import math
 from contextlib import contextmanager
 from pathlib import Path
 
@@ -104,6 +109,75 @@ def hidden_by_code(mesh, codes, tol=2.5, attribute="Color"):
     def hidden(tri):
         return any(all(abs(col.data[li].color[1] * 255 - code) < tol for li in tri.loops) for code in codes)
     return hidden
+
+
+def mix(a, b, q):
+    """Weights a blended toward b by q (0 = a, 1 = b), over the bones of both."""
+    return {g: a.get(g, 0) * (1 - q) + b.get(g, 0) * q for g in set(a) | set(b)}
+
+
+class PointWeights:
+    """The weights of a skinned mesh at a point: its nearest k vertices, by inverse distance.
+
+    points: world positions; weights: one {bone: weight} per point; keep(point) leaves points out of the search (a
+    boot's far strap ends). Read 10 points, not 4, where the source's weights change fast: with 4, a hem's turned
+    facing and its wall read different weights and crossed (Harlequin Body Type 2 trousers in their boots, +94 pairs
+    in the elf run) [measured]."""
+
+    def __init__(self, points, weights, keep=None):
+        self.weights = weights
+        self.kd = KDTree(len(points))
+        for i, p in enumerate(points):
+            if keep is None or keep(p):
+                self.kd.insert(p, i)
+        self.kd.balance()
+
+    def at(self, p, k=4):
+        acc, tot = {}, 0.0
+        for _, idx, d in self.kd.find_n(p, k):
+            w_ = 1.0 / max(d, 1e-4)
+            tot += w_
+            for g, w in self.weights[idx].items():
+                acc[g] = acc.get(g, 0.0) + w * w_
+        return {g: w / tot for g, w in acc.items()}
+
+
+class RingField:
+    """One weight field by angle round an axis, read by every layer of a stack there.
+
+    sample(phi) gives the weights at angle phi (radians, 0..2 pi) on the stack's centre line, e.g. the garment under a
+    waistband. The field holds n samples, smoothed round `smooth` times (each the mean of itself twice and its two
+    neighbours). Layers weighted each from the garment a few mm under them read slightly different weights and cross
+    in every frame: a rigid buckle through its belt, 68 triangles in the idle [measured, Harlequin Body Type 2]."""
+
+    def __init__(self, sample, n=96, smooth=3):
+        self.n = n
+        F = [sample(2 * math.pi * k / n) for k in range(n)]
+        for _ in range(smooth):
+            F = [{g: (F[k - 1].get(g, 0) + 2 * F[k].get(g, 0) + F[(k + 1) % n].get(g, 0)) / 4
+                  for g in set(F[k - 1]) | set(F[k]) | set(F[(k + 1) % n])} for k in range(n)]
+        self.field = F
+
+    def hold(self, flat, blend):
+        """Hold the field at its value at angle 0 over +-flat and blend back to its own over the next `blend`
+        (radians): a stiff part of the stack (a belt's front, with its buckle and tip) then moves as one."""
+        front = dict(self.field[0])
+        for k in range(self.n):
+            ph = 2 * math.pi * k / self.n
+            d_ = min(ph, 2 * math.pi - ph)
+            q = min(max((d_ - flat) / blend, 0.0), 1.0)
+            if q < 1:
+                self.field[k] = {g: front.get(g, 0) * (1 - q) + self.field[k].get(g, 0) * q
+                                 for g in set(front) | set(self.field[k])}
+        return self
+
+    def at(self, phi):
+        """The field at angle phi (radians), blended between its two nearest samples."""
+        x = (phi % (2 * math.pi)) / (2 * math.pi) * self.n
+        k0 = int(math.floor(x)) % self.n
+        k1, f = (k0 + 1) % self.n, x - math.floor(x)
+        A, B = self.field[k0], self.field[k1]
+        return {g: A.get(g, 0) * (1 - f) + B.get(g, 0) * f for g in set(A) | set(B)}
 
 
 class SkinSource:
