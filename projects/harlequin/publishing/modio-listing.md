@@ -126,8 +126,8 @@ writes into the workspace's `meta.lsx`.
    line in the listing.
 5. **The pouch.** The user picked the drawstring pouch (2026-12-01); the container is the Harlequin Pouch.
 6. **Credits.** None, so there is no Credits section. No CC0 scans went in. The cover and the turnarounds show Echo
-   Minthara and Echo Wyll, not the user's own character, so the appearance-mod line is gone. **Open if either wears a
-   modded head or hair.**
+   Minthara and Echo Wyll, not the user's own character, so the appearance-mod line is gone. Both are on the game's own heads and
+   hair (the user, 2026-12-10: "all visuals are Vanilla assets").
 7. **Wording.** Mine: the opener and its heading, the bullets, "One set for both bodies" and the release note. The
    summary is `bundle.json`'s, word for word (the user's OK, 2026-12-10). The names avoid "Harley", "Quinn" and
    "Joker" throughout (my rule, to keep clear of the character).
