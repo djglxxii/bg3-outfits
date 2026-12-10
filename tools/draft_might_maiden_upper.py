@@ -52,7 +52,7 @@ def side_curve(waist, bust, arm, height):
     return lower + upper[1:]
 
 
-def draft(data, fit):
+def draft(data, fit, side_intake=0):
     torso = data["torso_girth_mm"]
     arm = data["arm_girth_mm"]
     shoulder = (data["shoulder_half_span_mm"] + 14, (data["shoulder_world_z_m"] - 1.200) * 1000)
@@ -68,7 +68,7 @@ def draft(data, fit):
     back_waist = (torso["waist_join"] / 4) * .978 - 3
     front_arm = torso["top_of_chest"] * .246
     back_arm = front_arm + back_waist - front_waist
-    front_bust = torso["bust"] * .24 + 3
+    front_bust = torso["bust"] * .24 + 3 - side_intake
     front_height = 143.0
     front_side = side_curve(front_waist, front_bust, front_arm, front_height)
     back_height = front_height
@@ -119,21 +119,30 @@ def draft(data, fit):
         f, b, s = (f"{name} {side}" for name in ("Front", "Back", "Sleeve"))
         difference = sleeve.edge_length("cap front") - front.edge_length("armhole")
         front_fit = f"Front armhole {side}, {difference:+.1f} mm ease"
-        pairs.extend([pl.Seam((f, "side"), (b, "side"), name=f"Side {side}"),
-                      pl.Seam((f, "shoulder"), (b, "shoulder"), name=f"Shoulder {side}"),
-                      pl.Seam((f, "armhole"), (s, "cap front"), name=front_fit),
+        pairs.extend([pl.Seam((f, "side"), (b, "side"), reverse=False, name=f"Side {side}"),
+                      pl.Seam((f, "shoulder"), (b, "shoulder"), reverse=False, name=f"Shoulder {side}"),
+                      pl.Seam((f, "armhole"), (s, "cap front"), reverse=False, name=front_fit),
                       pl.Seam((b, "armhole"), (s, "cap back"), name=f"Back armhole {side}"),
                       pl.Seam((s, "inner front"), (s, "inner back"), name=f"Sleeve underarm {side}"),
-                      pl.Seam((f, "neck"), ("Stand collar", f"front {side}"), name=f"Front collar {side}"),
+                      pl.Seam((f, "neck"), ("Stand collar", f"front {side}"), reverse=False, name=f"Front collar {side}"),
                       pl.Seam((b, "neck"), ("Stand collar", f"back {side}"), name=f"Back collar {side}")])
     for edge in ("front upper", "front lower"):
         pairs.append(pl.Seam(("Front left", edge), ("Front right", edge), name=edge.capitalize()))
     pairs.append(pl.Seam(("Back left", "back zip"), ("Back right", "back zip"), name="Centre back, closed zip for drape"))
+    pairs.append(pl.Seam(("Stand collar", "zip end right"), ("Stand collar", "zip end left"),
+                         name="Collar ends, closed zip for drape"))
     if abs(difference) > 5:
         raise ValueError(f"Front sleeve cap would need {difference:+.1f} mm of ease")
 
-    return pl.Pattern(f"Might Maiden • {fit.title()} upper draft", [front, back, sleeve, collar,
-                      reflect(front, "Front right"), reflect(back, "Back right"), reflect(sleeve, "Sleeve right")], pairs,
+    # The back is viewed from behind in MD. The sleeve's outer arrangement also
+    # reverses which edge faces forward. Mirror their layouts and invert the
+    # applicable seam directions so the drafted endpoints keep their partners.
+    mirrored_in_md = {"Back left", "Back right", "Sleeve left", "Sleeve right"}
+    pairs = [pl.Seam(s.a, s.b, s.reverse ^ ((s.a[0] in mirrored_in_md) != (s.b[0] in mirrored_in_md)), s.name)
+             for s in pairs]
+    return pl.Pattern(f"Might Maiden • {fit.title()} upper draft", [front, reflect(back, "Back left"),
+                      reflect(sleeve, "Sleeve left"), collar, reflect(front, "Front right"),
+                      pl.Piece("Back right", back.points, back.edges), pl.Piece("Sleeve right", sleeve.points, sleeve.edges)], pairs,
                       {"Draft": "Body Type 1 measurements, stretch knit and set-in sleeve",
                        "Collar": "Fold to 35 mm; external edges of the inner layer are finished after drape",
                        "Chest": "175 × 70 mm initial opening; stabilise and bind the cut edge",

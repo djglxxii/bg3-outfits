@@ -377,3 +377,8 @@ Keep the body in the ignored workbench.
   objects' extents settled it.
 - **Skin, then check poses in a second run.** Chained in one Blender run after a skin script that removes helper
   objects, the pose check crashed (`NoneType.select_set`): save the weights, then run the check on the saved file.
+- **Read a face attribute before the first render, and cache it.** Read after a render, a face attribute came back
+  empty (IndexError in `tools/render_harlequin_m_review.py`, `paint_regions`).
+- **Test triangles, not faces, for zero area,** and split a quad with three corners in a line from its middle corner
+  (`modelling.md`, "Working on the game's mesh").
+- **`tools/make_lods.py` needs `body=HUM_M` for a Body Type 2 item;** it defaults to HUM_F.

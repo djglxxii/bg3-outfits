@@ -243,6 +243,124 @@ read row by row from painted views comes out wavy (draw one smooth line).
   many columns each side (12 here). Splitting vertices afterwards left spikes, and moving only the slit's own column
   folded the strip beside it.
 
+### Finding a game garment by the item's name
+
+Cutting from a game garment is the first route for every piece, and the search is by item, not by file name. Larian
+names its files by mesh type: a Models search for Cravat, Ascot, Jabot, Neckcloth and Necktie found nothing, though the
+game has two cravats.
+
+- **Use FearTaylor's Camp Clothes as the catalogue.** It names vanilla NPC outfits after their wearers ("Magpie
+  Davys", "Lady Whitburn"). Read its names (`english.xml`), find the template by its DisplayName handle, take the
+  race's visual ID from Equipment/Visuals, resolve it in the male or female clothing visual bank to its GR2, extract
+  it and render a contact sheet. A sweep of every HUM_M coat took one job: 60 units on one sheet
+  (`projects/harlequin/review/bt2/vanilla-coats/`; the converted templates are in `reference/game/mods-lsx/ftcc/`,
+  ignored).
+- **Why cutting wins.** The sculpted detail is in the mesh. The hard places (collar, armhole, sleeve) already deform
+  in the game's animations with Larian's weights. Most vanilla visuals exist for every race and body, so a refit
+  starts from Larian's version for that body. The meshes are budgeted and come with LODs.
+- **What it costs.** Joins where two sources meet: bridge them, or let one piece lap over the join (a jabot covers a
+  band's front join). Only what exists: no vanilla long coat has lapels. Detail and texel density differ between
+  sources; repainting hides most of it.
+- **The order, per piece, at intake:** a game garment that has the piece or its hard part; then Marvelous Designer for
+  the missing pieces that are plain panels; never cloth generated in code (AGENTS.md). Small, tight forms made by
+  tying or gathering (a knot, a bow, a ruffle) don't come out of a drape: find them on a game mesh
+  (`marvelous-designer.md` §1).
+- **Offer the vanilla piece unchanged first.** When a vanilla piece is wanted as it is, a body can wear the game's own
+  visual by reference (`vanilla_visuals` in `outfit.json`, `docs/windows-workflow.md`): nothing of Larian's is packed
+  and there is no mesh to review. Change the mesh only for what shows in game. The Harlequin monocle went this way
+  after a full refit had been briefed (the user: "is all that necessary?"), then got small touches of its own.
+
+### Working on the game's mesh
+
+A game garment is not a clean mesh. Read these before the first pass over one.
+
+- **Pose-check the untouched original first, and keep it as the baseline.** Larian's trousers cross themselves in hip
+  flexion (sit 126, run 76 pairs [measured, HUM_M Pants_D]); ours read 138 and 76, which is Larian's residue and not
+  a fault of ours. Run the baseline whenever a piece starts from a game mesh
+  (`tools/check_harlequin_m_poses.py item=baseline`).
+- **Its loose parts lie through each other at rest.** Larian's Shirt_B crosses itself in 229 pairs, 173 of them its
+  placket strips sunk through the front. Stepping the whole mesh back made it worse (318 to 2,669). What works:
+  `ml.order_layers` puts each loose part wholly on one side of the part under it, `ml.untangle_parts` steps apart
+  folds inside one part, `ml.smooth_crossings` relaxes the rest; alternated, 270 to 0.
+- **Its vertices are split along UV seams, and the copies drift apart.** Any per-vertex pass (layer ordering,
+  untangling, smoothing, shrink-wrap) moves each copy on its own: a sleeve-to-cuff join opened 4.35 mm and showed as a
+  slit at the wrist in game. After every such pass, count the open edges away from hems and openings and compare them
+  with the game mesh's own seam chains; sew them back with `ml.split_seams` and `ml.sew_seams` (each pair welded at its
+  midpoint with the mean of the weights; faces and UVs kept). A mirror check can't show this on an asymmetric mesh.
+  Rule and method [mine], gap 4.35 to 0.0 mm in every loop frame [measured, `tools/fix_harlequin_m_cuffs.py`].
+- **Quads with three corners in a line export as zero-area triangles.** An earlier edge split leaves its midpoint as
+  a corner. Split each such quad from its middle corner before export. Test triangles, not faces: a quad with one
+  zero-length edge passes a face-area test and fails `check_garment` (10 triangles on five button shanks). Weld exact
+  duplicates at the stage that makes them.
+- **Measure the point density of a region before trying to smooth it.** A boot's heel counter at 1-3 points per
+  45 degrees x 1 cm stayed lumpy through two reviews; pushing it onto a smooth field fixed the shape, not the shading,
+  and splitting its long edges then smoothing crumpled it. Sparse regions are rebuilt (`footwear.md` §3).
+- **Thickening a frilled mesh: taper to zero at its folds.** Frills fold back on themselves almost flat, and an
+  offset of any thickness passes through the fold (`ml.thick_sheet`: 330 self-crossings at 0.3 mm, 315 at 0.8 mm).
+  Taper the thickness to 0 where the fold is sharp (the least of N · face normal under 0.3 [mine]). `ml.tidy` then
+  welds the zero-thickness vertices, so remap the weights by position afterwards. Where every corner of a face is at
+  0, keep one face: a doubled face folds the UV layout. Build a two-sided sheet from triangles: on a twisted quad the
+  two faces split along different diagonals and cross (`tools/fit_harlequin_m_vanilla_cravat.py`).
+- **Tell hardware from cloth by its size in mm, not its vertex count.** A 90-vertex cuff lining read as "rigid" under
+  a 100-vertex rule and the shirt came through it by 37 mm. Rigid only under 25 mm across [mine].
+- **Blender 4.5 custom normals follow vertex moves:** corner-to-face angles were unchanged after moves of up to
+  107 mm [measured]. There is no need to turn them.
+- **Before touching the mesh for a line the user dislikes, check whether the texture script draws it** (a groove
+  painted wherever two pattern pieces meet was removed from the waistcoat's back with no mesh change).
+
+### One garment over another, inside one item
+
+**The rule (the user, 2026-12-10): an outer garment is never an item of its own fitted over another slot's item.**
+A coat, greatcoat or jacket is built into the same item as what it is worn over, as one integrated garment, with the
+layer under it cut away or thinned where it is hidden. Evidence: the Harlequin Body Type 2 coat, Larian's
+`HUM_M_CLT_Jacket_C` in the Underwear slot over the camp-clothes suit, had to clear every layer under it, needed its
+sleeves let out 15-38 mm [measured] and read "far too bulky"; it was dropped (`projects/harlequin/retired/coat-1.0.0.37/`).
+The game cannot hide another item's under-layer. The techniques below are for layers inside one item (a waistcoat over
+a shirt, a coat built into a suit). They were learned on that coat and on the suit under it.
+
+- **Check the under-layer's bulk against the outer piece before choosing it.** A full shirt sleeve stood 36-39 mm
+  outside the coat's fitted sleeve; the torso needed 12-18 mm and the collar 26 mm. Change the under-layer (a plain
+  sleeve under a coat) before letting the outer one out.
+- **Finding what comes through.** Count every outer face between an under-layer vertex and the skin, whichever way it
+  faces: looking only for the back of an inner face missed single-walled sleeves. In a pose, aim each ray at the
+  vertex's own skin from rest (nearest body triangle at rest, carried with
+  `mathutils.geometry.barycentric_transform`); with the arm at the side the nearest skin is the arm and the ray runs
+  through the sleeve (30-36 mm "through" against 16-17 anchored). Let the reach grow until the depths stop changing
+  (`tools/check_harlequin_m_coat_poses.py`).
+- **A move field: blur each round's envelope over space and let rounds add up.** Scaling one round up to meet the
+  peak overshot (26 mm for a 17 mm need). A 45 mm spread [mine] kept the walls' spacing better than 30 mm.
+- **Let a sleeve out by an offset from the arm's axis, not by a scale.** A scale sized to each station's need read as
+  a forearm tube telescoped into the upper sleeve, and doubled the cuff's flare. Choose the offset on the result: the
+  game sleeve's median radius plus the need, never rising toward the wrist, no steeper than the sleeve's own taper,
+  smoothed. One offset across a whole turned-back cuff, or its layers shear through each other (cuff crossings
+  115 + 132 varying, 84 + 65 flat; Larian's own 78 + 78). Leave out the small disc that closes a game sleeve inside
+  the cuff when measuring the need. Move buttons by the offset at their own centre.
+- **Don't divide a need by a small blend weight.** Inside a fade, need / weight took an upper arm to 1.5 times. Count
+  only stations where the fade is nearly full and report the rest.
+- **Tucking one layer's edge under another.** Measure the strip as it is seen (parallel rays from the viewing side,
+  first hit per ray, per column, in every loop; drop the body regions the item hides). Measure the slot before
+  promising a tuck: a 3.6-5.7 mm waistcoat can't go into a 2.5-4.7 mm gap without thinning. Slide the edge along the
+  surface it lies on, keeping its offset, not up in z (a straight guide crossed the shirt 183 times). Back off per
+  bin next to a crossing, limit the step between neighbouring bins (1.5 mm [mine]) and smooth only where the back-off
+  cut the edge (`tools/raise_harlequin_m_waistcoat_neck.py`, `tools/measure_harlequin_m_back_neck.py`).
+- **Slide a front edge along a smoothed tangent field.** Per-vertex tangents parted a collar point's layers by 50 mm.
+  Leave the rim faces out and average the direction over 25 mm [mine], so every layer at one place slides alike.
+- **A following layer needs its own pass.** After one layer moves, run the outward pass again on what follows it (483
+  vertices came through a front that had slid out).
+- **When a piece is replaced, refit every neighbour to it.** A waistcoat draped clear of the shirt met the cravat in
+  748 triangle pairs, because the drape's avatar had no cravat. The old piece's fit is not evidence for the new one.
+- **Don't delete a layer hidden under another unless the top one covers it to its edges everywhere.** A partial
+  delete leaves thin open pieces in the sandwich: they crossed the band in 32 of 65 frames and their cut edges let
+  rays see inside.
+- **A band laid over a low-poly garment is cut by its facet ridges.** A 0.4 mm gap over columns of facets 13 degrees
+  apart left 245 crossings at rest; a 1.0 mm gap, and drawing in the few garment vertices still within 0.5 mm of the
+  band (hidden under it), cleared them. Pick a cut's edges by where they are: "all boundary edges" caught the ankle
+  hems as well as the waist.
+- **Read a floor off the under-layer without its sleeves, and look at a section before guessing.** A sleeve's inner
+  side is within 3 cm of the body's side, and a panel read off the whole shirt stood 2-3 cm out there. A plane through
+  the armpit, plotted, showed in one picture what two rounds of guesses had missed. (The panel this was learned on was
+  generated in code, a route no longer used.)
+
 ### Draped from a pattern
 
 Choose the route by what makes the garment's look (`marvelous-designer.md` §1):

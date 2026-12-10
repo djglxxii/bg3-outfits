@@ -71,6 +71,24 @@ and ribbons
 - **An example picked for one property can be withdrawn after a test** ("recommending sock hop dress was probably a
   mistake"). Record the withdrawal where the example was written down.
 
+### A long back that hangs to the calf: how two mods build it
+
+Measured on Eternal Queen's Artoria Dress and Frost Queen Outfit (the `eqlngerie` pak; extract in
+`reference/game/mods/eqlngerie-1207/`, ignored; `projects/harlequin/reference/bt2/pack/example-long-backs.png`). Not
+built here yet.
+
+- The long back is its own mesh, apart from the fitted bodice, and open at the front: one sheet round about 250
+  degrees with a back slit, or four separate panels with gaps. The legs never push on one closed tube.
+- Free from the hip down: paint ramps 0 to 1 over about 7 cm at the hip joint, or steps 13-23 cm below it. Above
+  that, skinned only.
+- Room for the legs at rest: about 5 cm off the body at the hip, 8-13 at mid-thigh, 13-16 at the knee, 19 at the hem.
+- Weights spread over both legs evenly: root and upper hip twist at the hip, the two lower hip twists about half
+  each at mid-thigh, the two knees about half each at the hem. No extra bones, no colliders of their own.
+- Settings, identical in both: AnimDriveSpringForce 25, AnimDriveDampingForce 0, Damping 0.02, Friction 0.1,
+  stiffness 1, SolverFrequency 30, StiffnessFrequency 200, no wind. One uses the drawn mesh as its proxy, the other
+  single sheets at half the vertices.
+- Both hems sit at mid-calf as built (z 0.27-0.31); neither reaches the ankle.
+
 ## 3. The held part
 
 - **End the held part where the skirt's own shape clears the body's colliders, and no higher.** The game simulates the

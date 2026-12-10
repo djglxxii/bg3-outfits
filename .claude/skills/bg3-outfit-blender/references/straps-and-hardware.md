@@ -34,6 +34,13 @@ Contents: 1. A strap's end · 2. Rings and what hangs from them · 3. A band fol
 - **A taut strap is measured square to its own path,** not against the body's hull at each height
   (`docs/garment-review.md` §2).
 
+**A buckle must fasten.** A frame lying on an unbroken strap fastens nothing, and the reviewer says so. As made: the
+chape (tab) folds round the bar the prong hinges on. The strap comes in under the far bar, rises through the frame,
+goes over the chape's bar and the chape, and into the keeper. The prong shows from the strap's hole to its one tip on
+the far bar; its hinge end is hidden under the strap. Build the prong as a straight rod in space (following the
+band's curve, it bowed). The keeper is a closed loop round strap and tab, not a folded sheet
+(`tools/create_harlequin_m_boots.py`, `strap_lift`; `projects/harlequin/review/bt2/audit-boots.md`).
+
 ## 2. Rings and what hangs from them
 
 - **A chain of eye pins alternates planes:** each eye stands square to the loop it hangs from.

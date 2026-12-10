@@ -794,6 +794,25 @@ far enough to sink the bow knots 30 mm into her shoulders, which no synthetic po
   costs only its GR2s (Derethee: 110 MB before the builder fix, 59.2 MB after, with two bodies).
 - Raise the version before any sync or deploy (SKILL.md, stage 8).
 
+### One item, a different garment per body
+
+A body type can wear its own design under the same item, so the bag holds one camp clothes piece and one camp shoes
+piece (the user, 2026-12-09). Harlequin 1.0.0.33 merged Body Type 2's suit and riding boots into Body Type 1's items;
+passed in game as 1.0.0.47.
+
+- **Textures need nothing new:** the builder takes `<BODY>_<map>.png` before the shared `<map>.png`. The pak's DDS and
+  GR2 files came out byte for byte as before the merge.
+- **Material settings are per body where the garments differ:** `"bodies": {"HUM_M": {"mask_slots": [...],
+  "colors": {...}}}` in `art/material.json`, those two fields only (`docs/windows-workflow.md`, "Paint textures"). The
+  item has one dye preset, so plan the second body's channels against the first's (`texturing.md` §3).
+- **One garment review per body:** `review/audit-<BODY>.md` covers `art/mesh/<BODY>.*`
+  (`python outfit.py audit <item> --body HUM_M --new`, then `--stamp`).
+- **Identity is kept.** The first body's module, template and preset UUIDs, handles, stats names, bag and loot stay,
+  so saves keep their items. The retired items' `outfit.json` files go to `projects/<outfit>/retired/`.
+- **An item fitted for one body only:** the other bodies draw the parent template's visual for their race. For an
+  Underwear item that is the default underwear, as with nothing in the slot. A body can instead wear a vanilla visual
+  by reference (`vanilla_visuals`), as Body Type 2's monocle does where Body Type 1 has a glove.
+
 ## 9. In game
 
 Test each body with the characters named in the plan; one character per equipment race is enough,

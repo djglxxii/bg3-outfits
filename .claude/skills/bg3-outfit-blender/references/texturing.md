@@ -450,6 +450,25 @@ stitched slit; the user's rule of 2026-12-03: paint small hardware, build what i
 **Parts of one colour need a tone step to read apart.** The leaves and ribs of a closed fan on the same dark red read as
 one striped stick; with the leaves at the satin's red and the ribs a darker stripe taking 30% of each pitch, they did (Kunoichi stage 6).
 
+**A lattice that narrows with a limb.** For diamonds that run round a leg and narrow toward the ankle, build the
+lattice in each leg's own cylinder: the angle round the leg's axis (8 diamonds round) and a height v = the integral of
+dz / h(z), where h is the diamond's height at that level (10:6 tall to wide x girth / 8). Draw lines where u +- v is a
+whole number, by distance (frac / |gradient|), so they keep one width. Mirror the legs and the lattice meets itself at
+the centre front and back, and runs across the seams with no UV-space join. Fit the leg's axis as a parabola through
+ankle, knee and hip: straight lines between the bones kinked the lattice at the knee (widths 7.1 cm at the thigh,
+3.3 at the ankle [measured]).
+
+**A seam or zip down a tube follows one straight axis.** Placed at a fixed angle round each ring's centre it
+zigzagged, because the centres wander; a straight axis from a polyfit of the centres fixed it. Measure a strap along
+its arc length round the tube: a PCA of its texels gave 704 x 403 mm for a 24.4 mm strap.
+
+**Small bright hardware shows its texels.** Two gold hooks 10 x 3.4 mm at 1.4 texels a mm came out stair-stepped and
+read as "stickers". Painted dark and glossy (relief, metal 0.85, lower roughness, no dye) with rounded ends, they read
+as hooks: dark hardware shows its shape by its gloss.
+
+**Before changing a mesh for a line, check whether the texture script draws it** (`modelling.md`, "Working on the
+game's mesh").
+
 ## 3. Encode and solve the dye defaults
 
 ```python
@@ -493,6 +512,13 @@ preview = tl.preview_maps(atlas, tone, nrm, dye, colours, as_built=True)      # 
   and a `review/texture-report.json` (region stats, tilt per material, the clear block, the sources).
 
 Script convention: `tools/texture_<outfit>_<item>.py -- [--rebake]`. It never saves the workbench.
+
+**A worn accessory that is a garment of its own gets its own dye channel** (a cravat, scarf or sash), with the same
+default colour when the design wants them alike [mine, from the user's request for the Harlequin cravat: "I want
+players to have the options of having it a different color from the shirt"]. When two bodies' garments share one
+item, it has one set of defaults: choose a channel neither body uses for something else, and keep the shared
+channels' defaults identical (the builder refuses a channel two bodies give different defaults). All 108 vanilla dyes
+set Custom_1, Custom_2 and the Metal channels, so those dye like any other.
 
 ## 4. Review and gate
 

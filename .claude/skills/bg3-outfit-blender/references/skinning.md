@@ -381,6 +381,42 @@ its own and crosses the next (`tools/skin_kunoichi.py`; poses `projects/kunoichi
 - **Render a crossing count before chasing it.** The wrap bands' crossings fell only from 686 to 593 with the blend,
   and a render from below showed nothing: they sit between hidden layers.
 
+## Stacked layers at one place
+
+**Everything at one place moves alike.** Layers that lie on each other must take the same transform, or the small
+differences in their weights carry one through the other in every frame.
+
+- **One weight field for a stack.** A belt, its tip, buckle, keeper and loops lie 5-8 mm and more off the trousers.
+  Each took its weights from the trouser vertices nearest it and read slightly different ones: the buckle crossed the
+  belt in every idle frame (68 triangles). Build one field by angle round the waist (the trousers' weights under the
+  band's centre line, 96 bins, smoothed round) and let every layer read it by angle. Hold it at its front value over
+  the stiff part (+-25 degrees, blending back over 20 more) and give the rigid buckle that one set. Blend the
+  trousers from their own weights to the field over 15 mm under the band. After it the trousers' own crossings equalled
+  the untouched game pair's, pose for pose (`tools/create_harlequin_m_trousers.py`, `field_at`).
+- **One set of weights per section of a folded band.** A rolled neckband whose vertices each interpolated the collar's
+  weights crossed itself at the nape in the sprint. Every vertex of one section sharing one set cleared it in every
+  frame. Anchor a tail in the knot it comes out of with the knot's weights.
+- **Read the weights across an edge before laying a sheet over it.** A stand collar's weights changed from chest,
+  scapula and neck in thirds to neck 0.65 within its lowest 0.2 mm; a band whose hem lay on that step crossed collar
+  and waistcoat by up to 2.1 mm in every loop and nothing at rest. Keep the sheet's edge off the step, or spread the
+  step in both garments.
+- **A thin shell wants one set of weights per height.** A collar's outer face carried the chest's thirds and its inner
+  face neck 0.5 at the same height; a band folded over its top met both. Give both faces their mean. Spread every
+  step (a mean over the 5 mm below each vertex), not only the one at the base. Smoothing a game collar's weights has
+  a cost: its own crossings fell (228 to 20) and one new shirt crossing appeared in a sprint frame.
+- **A layer between two others takes a share of each by where it lies between them,** not a fixed half.
+- **When a holder moves or its weights change, hold again whatever is pinned to it,** from the pinned piece's
+  original weights, not on top of an earlier hold. A jabot weighted from a collar's old front crossed it by 1.5 mm
+  (138 pairs) in the walk until it took the new weights.
+- **Bin a profile by rays, not by height.** A section profile binned by height mixed in the inner face where a bin
+  had no outer point; rays from outside and from inside fixed it (first-try hits 668 to 42).
+- **A weight change can keep a shape and still leave a collision.** Where two shapes need more room, narrow the
+  piece: shortening the straight part of a rolled section gave 4.75 mm of relief where three weight schemes had not.
+- **Cap at four bones after blending another garment's weights in.** A tucked shirt tail blended with the trousers'
+  weights ended with 5-6 bones on 154 vertices, which Divine drops. Cap each vertex at its 4 strongest and renormalise
+  as the last step of the last script that blends, not at export, and read the influence line on the joined item.
+  Blended weights also drift off 1 (0.9987-0.999 on 9 vertices failed the check).
+
 ## Cloth parts
 
 A cloth part is still skinned, like what it hangs from. The method for tails, panels and skirts, the colliders
@@ -623,6 +659,12 @@ From the Dorothy clothes' v2 redo (54.4k triangles, 15 pieces; numbers in docs Â
   it made a button cross by 1.8 mm. Name it as residue.
 - **Check finished items that sit over the rebuilt pieces.** After the stockings were rebuilt, the
   boots' 18-pose check was rerun and matched exactly.
+
+**A piece cut from a game garment is read against that garment as it ships.** Run the same poses on the untouched
+original first (`modelling.md`, "Working on the game's mesh"): its own residue is the baseline, not zero.
+
+**A tool that measures one region against each neighbour in every loop frame, and says where** (azimuth and height),
+finds a fault faster than a total: the `bandposes` mode of `tools/fit_harlequin_m_vanilla_cravat.py`.
 
 ### What the counts don't tell
 

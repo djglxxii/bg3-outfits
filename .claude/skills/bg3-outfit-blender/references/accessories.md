@@ -57,6 +57,19 @@ the one-bone trap · 6. UVs · 7. Metal and tinted glass · 8. Crossings by desi
   piece before rebuilding it (SKILL.md, "Finished items that read this one"; `tools/create_kunoichi_accessories.py`
   docstring).
 
+- **An Underwear-slot extra is never a garment layered over the costume.** A coat, greatcoat or jacket belongs in the
+  same item as what it is worn over (`modelling.md`, "One garment over another, inside one item"; the user,
+  2026-12-10). Extras are things that rest on the body: a glove, a monocle, a headband, jewellery.
+- **Headwear with a camp costume has only the Underwear slot, and hair is the problem.** With camp clothes on, the
+  game draws only the underwear, camp clothes and camp shoes [the user, 2026-12-10], so a Helmet-slot hat never shows.
+  A hat in the Underwear slot with the vanilla `Hair` entry left the character bald: the per-hairstyle HelmetHair
+  maps did not bring hair back there. Without the entry (`equipment_keep_hair`) the hair pokes through the hat [both
+  seen in game, Harlequin 1.0.0.39-1.0.0.41]. A hat was dropped for this; a headband or a piece that clears the hair
+  works.
+- **A vanilla accessory wanted as it is: wear it by reference first** (`vanilla_visuals`, `docs/windows-workflow.md`).
+  A game cord made of alpha cards maps each card to the full 0-1 square, so on a one-material item of ours the cards
+  need their own UV tile; `glass_suffix` can be set per body in `material.json`.
+
 ## 2. Fit something on the face
 
 **Fit one rigid pair on depth maps of every head that wears it, not on one head**

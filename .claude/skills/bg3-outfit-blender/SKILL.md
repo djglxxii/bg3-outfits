@@ -16,13 +16,13 @@ description: >-
 # BG3 outfit art in Blender
 
 This skill sequences the repo's art pipeline and adds a pre-export check. It does not restate the
-repo docs. They are the source of truth, and they are updated after each in-game test.
+repo docs, which are the source of truth and are updated after each in-game test.
 
 ## First, every time: the garment review
 
 **After every change to a garment's mesh, and before showing any render, clay sheet or build, review it as a real
 garment.** The rules, the table, the record and the evidence are in `docs/garment-review.md`: read that file now, and
-again after a context summary. They are written there and nowhere else. A render that looks right, a clean crossing
+again after a context summary. A render that looks right, a clean crossing
 count or a passing gate is not this review.
 
 1. **Design: could it exist?** Could it be cut and sewn, would a garment designer do it this way, does every piece
@@ -38,11 +38,11 @@ count or a passing gate is not this review.
 
 Write it in `projects/<item>/review/audit.md`: `python outfit.py audit <item> --new` for the form, `--stamp` when
 every heading is answered. `outfit.py build` warns and `deploy` refuses while it is missing, unfinished or older than
-the mesh. A question without a real answer is a fault. Fix it before showing anything; don't show it with a caveat.
+the mesh. A question without a real answer is a fault: fix it before showing anything.
 
 ## Read before starting
 
-- `AGENTS.md`: the hard rules (preserve UUIDs and handles, no Larian assets in Git, camp clothes have no AC, deploy when the user asks). The user has asked for every checked test build to be installed (stage 9).
+- `AGENTS.md`: the hard rules (preserve UUIDs and handles, no Larian assets in Git, camp clothes have no AC, deploy when the user asks).
 - `docs/outfit-art-workflow.md`: the stage checklist, map conventions, see-through materials, the Primal Furs skinning lessons.
 - `docs/windows-workflow.md`, the "Fit and skin original art" and "Paint textures" sections: export names, settings, body prefixes, `material.json`.
 - `docs/validation.md`: what has been proven in game and what has not. Read the section for the outfit you're touching.
@@ -56,7 +56,7 @@ If this skill and the docs disagree, follow the docs and fix the skill.
 This file is the map: each rule in one line, each stage in a few. The full text, the numbers and the evidence are in
 `references/`. Before a stage, read its section in `references/stages.md` and the stage guide it names. When a rule
 here is not enough to act on, open the file it points to; don't work from the one line alone. After a context
-summary, read `docs/garment-review.md` and this file again.
+summary, read this file again.
 
 ## Working with the user
 
@@ -75,9 +75,9 @@ Full text, with the user's words: `references/working-with-the-user.md`.
 - Record what the user said, and only that. "Let's move on" is not a pass.
 - Write a technique into the skill or a library, not only the outfit's script.
 - Redoing an item: back up the workbench, keep the old pieces as `v1_`, freeze what reads them, keep the UUIDs.
-- When a property the user asked for keeps causing faults, say so and offer to drop it.
-- When the user says a fix made no difference, believe them: prove it shipped, reproduce their picture first.
-- Don't add a part the user didn't ask for to hide a fault.
+- When a property keeps causing faults, or the base can't hold a detail, say so and offer the design change.
+- When the user says a fix made no difference, believe them: prove it shipped, reproduce their picture (camera, pose).
+- Don't add a part the user didn't ask for to hide a fault. Offer the smallest route first.
 - Ask again how the pieces should be offered once the first build has been worn in game.
 - When splitting a costume into items that work apart needs new parts, name that cost before building it.
 - An outfit is finished only when checked in game on every body it supports.
@@ -89,8 +89,9 @@ Full text and evidence: `references/lessons.md`. Read it at stage 1 of every out
 
 Making the garment:
 - Name the 3D object first: say what object the piece is and its few numbers, build that, then fit it.
-- Find an existing example (Larian's or a mod's) before building a new kind of garment.
+- Find an existing example (Larian's or a mod's, searched by item name) before building a new kind of garment.
 - A real garment first; draft and drape (Marvelous Designer) only when there is none.
+- An outer garment (coat, jacket) is part of the item it is worn over, never its own item in another slot.
 - Fix the pattern, not the vertices.
 - Drape in the pose you skin: the game's rest pose, arms down.
 - When the folds are the look, let a cloth tool make them.
@@ -98,8 +99,7 @@ Making the garment:
 - Cloth hangs; it does not stick to the skin. Whole tube first, then flat-cut openings.
 - A worn piece keeps its own smooth shape, not the body's facets.
 - Measure a piece's own property on the built mesh before calling it right.
-- What hangs, hangs: ribbons, ties and tails fall from what holds them.
-- A thing that hangs from another moves with what it hangs from.
+- What hangs falls from what holds it and moves with it: ribbons, ties, tails.
 - A strap grows out of the edge piping it meets.
 - Build what is detachable as its own object; paint what lies in the surface.
 - Every cloth piece has thickness and closed edges (`docs/garment-review.md` §3).
@@ -113,13 +113,13 @@ Reading the reference:
 Bodies and motion:
 - Everything follows what it sits on, part by part (weights and, on another body, motion).
 - What must stay under a surface is built from that surface's own vertices.
+- Everything at one place moves alike: stacked layers share one weight field and one move.
 - Things with their own size keep it on a body of about the same size; on a much smaller body they scale together.
 - A body isn't a scaled copy of another: measure each region.
 
 Testing:
 - Measure against a baseline, never against zero.
-- Test what the game does (its own loops, per body), not a stand-in for it. Elves and humans share a mesh but not
-  their idle, walk, run or sprint: every pose check runs both, automatically.
+- Test what the game does, not a stand-in for it: its own loops, the elf's and the human's both.
 - Reproduce the user's own view before changing anything.
 - Make an A/B in game decide something: extremes first, each named, how to read each outcome written first.
 - Read what the game reads: the built DDS and GR2, not a preview.
@@ -167,8 +167,8 @@ below only name the stage and its gate.
 - **3. Model.** `references/modelling.md`. Gate: each piece's own property measured, zero crossings, clearances in
    range, `check_garment.py` clean, the garment review current, the user approves the clay.
 - **4. Skin.** `references/skinning.md`. Gate: no new clipping or crossings in the pose tests and the game's own
-   loops, against rest, on every animation set that wears the mesh: the human's and the elf's loops both, in one
-   run (`anim_poses.loop_files`).
+   loops, against rest, on the human's and the elf's loops both, in one run
+   (`anim_poses.loop_files`).
 - **5. UV.** `references/uv-layout.md`. Gate: zero overlap, zero-area faces and flips; density at or above the floor.
 - **6. Textures and material.** `references/texturing.md` (or `painted-textures.md`), `art/material.json`. Gate:
    the texture report clean, the NM carries cloth, review renders saved, the user approves.

@@ -148,6 +148,12 @@ Where each fact comes from:
 | A painted zip vanishes over the bust and resumes | It was painted from a line guessed from the pattern, and the draped edge left that line | Find the zip on the mesh's own boundary edge (`texturing.md`, "Small hardware set into a surface") | in game |
 | Dark patches or a band on a draped garment, as if its lining were outside | Marvelous Designer wrote some pattern pieces with the opposite winding, and the sheet was turned by its majority | Turn each piece on its own (`mdlib.garment`; `marvelous-designer.md` §9) | in game |
 | A stand collar reads as painted on | The band lies flat: open fronts carry its ends forward and it leans out with them | Draft its ends to rise (`pattern-drafting.md` §4) | in game |
+| A slit opens in a sleeve or cuff cut from a game garment | The game mesh's vertices are split along UV seams, and a per-vertex pass moved each copy on its own | Count open edges against the game mesh's seam chains; `ml.split_seams` + `ml.sew_seams` (`modelling.md`, "Working on the game's mesh") | in game (Harlequin 1.0.0.27, fixed 1.0.0.28) |
+| Skin shows beside a collar or under a band, from the side, in the idle | An opening a cover piece was meant to hide, or a band never seated on the garment below | Close the garment; measure the slot round the whole neck from the user's camera and pose (`close-fitting.md` §6) | in game (Harlequin 1.0.0.28-1.0.0.30) |
+| An over-garment in another slot looks bulky | It has to clear every layer of the item under it | Build the outer garment into the same item (`modelling.md`, "One garment over another, inside one item") | user (Harlequin coat, dropped) |
+| A hat with camp clothes: the character is bald, or the hair pokes through | The Underwear slot is the only one drawn in camp; its `Hair` entry removes the hair and no HelmetHair swap happens | No full hat on a camp costume; a piece that clears the hair (`accessories.md` §1) | in game (Harlequin 1.0.0.39-1.0.0.41) |
+| Gold or metallic cloth reads as crumpled foil | A crinkle relief and sharp painted folds on a low-roughness metallic material | Drop the crinkle, raise the roughness, smooth the folds (`painted-textures.md` §6) | in game |
+| Black satin reads as plastic, or as matte cotton | Roughness too low, or too high, on a large plain black area | Between the two; 0.70 [mine] (`painted-textures.md` §6) | in game |
 
 ## Divine and the builder
 
@@ -313,6 +319,16 @@ Where each fact comes from:
 | A fault found by the review can't be reproduced, or its fix changes nothing | The measure made it: the wrong edge measured, a diagonal strap against the hull at each height, a place where the body mesh stops | Measure it a second way before fixing (`docs/garment-review.md` §4) | measured |
 | Marvelous Designer stops answering during an import | A modal "Could not recognize UV borderline correctly": the piece has a folded-over triangle | Run `scripts/md_dialog_watch.py`; subdivide and relax without folding (`marvelous-designer.md` §9) | tested |
 | A boot's stiff shaft reads as a sock | It was built at an offset from the leg, so it follows the Achilles dip and ankle bones | Smooth it outward only on its own mesh (`modelling.md`, "Bridging hollows on a finished shell") | render |
+| Cloth in Marvelous Designer is thrown out through a garment it should lie under | Both layers are in the collision avatar | Append the outer garment as frozen cloth on an outer layer (`marvelous-designer.md` §8) | measured |
+| A placed band or gathered end springs back to flat size | It was placed shorter than its cut | Gathers come from a seam, a tack, an elastic or shrinkage (`marvelous-designer.md` §8) | measured |
+| `Simulate` raises an NVIDIA dialog after a project is reloaded, and nothing moves | The reload put the project on the GPU solver | Set the CPU solver after every load; settle before saving (`marvelous-designer.md` §8) | measured |
+| A piece drapes in the wrong fabric | `AddFabric` did not add at the end, so the old count named another fabric | Find the new fabric by name; check `GetFabricIndexForPattern` | measured |
+| The export fails on zero-area triangles in a game mesh or a thickened shank | A quad with three corners in a line, or one zero-length edge | Split from the middle corner; weld exact duplicates; test triangles (`modelling.md`, "Working on the game's mesh") | tested |
+| Divine drops weights on a tucked or blended part | Blending another garment's weights left 5-6 bones on a vertex | Cap at 4 and renormalise in the last script that blends (`skinning.md`, "Stacked layers at one place") | tested |
+| A rigid buckle crosses its belt in every frame | Each layer of the stack read slightly different weights | One weight field for the whole stack (`skinning.md`, "Stacked layers at one place") | measured |
+| A let-out sleeve reads as one tube telescoped into another | A radial scale sized per station | An offset from the arm's axis, chosen on the resulting radius (`modelling.md`, "One garment over another, inside one item") | review |
+| A frill thickened into a shell crosses itself everywhere | The offset passes through folds that lie almost flat | Taper the thickness to zero at sharp folds (`modelling.md`, "Working on the game's mesh") | measured |
+| A painted wrinkle from the front view shows on the back of the far leg | Occlusion judged by angle alone | A position pass (`painted-textures.md` §6) | measured |
 
 ## Refit to another body
 

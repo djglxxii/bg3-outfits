@@ -533,6 +533,15 @@ python outfit.py reference --root-templates
   Shared one). A MapKey not in them is an error. It cannot be combined with meshes, needs no art, and has no garment
   review (the review only covers items with a mesh). `projects/harlequin-hattest` uses it to put the vanilla
   `ARM_Hat_Circushat` (`545faeb8-78a1-447c-9a75-f1c23683e599`) in the Underwear slot.
+  `"equipment_keep_hair": true` with it drops the copied `Hair` body-part entry, so the wearer's own hair stays.
+  In game (Harlequin 1.0.0.39-1.0.0.41): the hat drew in the Underwear slot; with the `Hair` entry the character
+  was bald (the per-hairstyle HelmetHair maps brought nothing back in that slot), and without it the hair poked
+  through the hat. With camp clothes toggled on the game draws only the underwear, camp clothes and camp shoes, so
+  a Helmet-slot hat never shows with a camp outfit [the user, 2026-12-10].
+- **A body that wears one of the game's own visuals.** `"vanilla_visuals": {"HUM_M": "<visual resource ID>"}` in
+  `outfit.json` puts that visual in the template's race map for a body with no mesh of ours. Nothing of Larian's
+  is packed and there is nothing to review; a body named both here and in `art/mesh` is an error. The vanilla
+  monocle (`HUM_M_CLT_Headwear_Monocle`) looked right in game this way (Harlequin 1.0.0.42).
 - **Races on a human body.** Tieflings, elves and half-elves have no body of their own: they wear a human
   body's meshes through `DefaultParent` (`SAME_BODY` in `bg3outfits/model.py`). Where the parent lists one
   of them with its own visual, it takes the fitted human body's visual too. The underwear parent lists the

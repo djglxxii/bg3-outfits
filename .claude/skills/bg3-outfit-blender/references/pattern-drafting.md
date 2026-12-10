@@ -153,6 +153,17 @@ between and a corner at every edge's ends (MD sews whole lines only, and splits 
 - `Pattern.check` reports each seam's two lengths. A difference is a problem unless the seam is named as eased or
   gathered, and then the sheet shows how much.
 
+**Subtract arcs the short way round.** A tape loop's origin can lie between two landmarks: direct subtraction put a
+back's neck and shoulder tip at -738 and -641 mm; the signed shortest arc gave +314 and +273
+(`tools/harlequin_m_md_waistcoat_pattern.py`). Sampling an under-layer from the side also catches the torso where a
+sleeve ends: check the armhole curve where the sample changes surface.
+
+**Take the cut from the placement when the piece wraps something curved.** A drawn flat placed on the body was
+squeezed 13-57%. Lay the piece in 3D uncompressed, then flatten that (ARAP: each triangle's best rotation, then a
+Laplacian solve by conjugate gradients in numpy, started from the drawn flat; about 2 minutes for 4,000 points;
+`flatten_grid` in `tools/harlequin_m_md_cravat_pattern.py`). What is left is the surface's own double curvature
+(strain p5 -4.7%, p95 +5.0%). A turn tighter than half the piece's width folds its inner edge over itself.
+
 ## 5. The pattern sheet
 
 `patternlib.sheet(pattern, path)` draws every piece at 1 px per mm, each seam's two edges in one colour with its
@@ -181,6 +192,17 @@ The Kunoichi top's drape a, for scale: panels moved a median 4 mm, at most 12-14
 inside the skin; the collar 4.5 mm off the neck behind and its top at 160.4 cm (drafted 160.1). The largest move, 28 mm,
 was the under band at the cleavage, pushed in under the other panel (`mdsew.measure_drape`, run by
 `tools/kunoichi_md_made.py measure`; sheet `projects/kunoichi/review/made-on-body-a.png`).
+
+**Recut at the stations the drape shows.** Trace the settled edge back to its flat UVs and change the cut there: a
+5-6 mm pinch 50 mm from the underarm and a 6 mm bulge at 145 mm were two faults, each fixed at its own station, with
+the shoulder ends, seam lengths and back pieces unchanged. A third cut that moved only the upper back armholes made
+things no better: stop and look at what the remaining high point rests on.
+
+**Measure a seam in both directions and trim its ends.** A registered edge that runs past its partner reads as a gap
+(3.75 mm at one end; 0 mm throughout after 5 mm was trimmed from each end).
+
+**The user's look at the drape in Marvelous Designer is a gate of its own** ("Looks natural. I see no obvious
+problems.", 2026-12-09): carry that outline into the finished garment, and narrow a neighbour before changing it.
 
 ## 8. Into the game
 

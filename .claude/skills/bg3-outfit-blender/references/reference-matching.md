@@ -88,6 +88,13 @@ what the sheet's views disagreed on (the bows' angle and loops, 2026-11-18).
   of a portrait one. Use scale ÷ max(width, height) when compositing. A portrait panel scaled by its
   width put the floor 8 cm off.
 
+- **A head for the male body views.** The HUM_M reference body stops at the neck. The game ships a faceless head, the
+  character-creation mannequin (`HUM_M_NKD_Head_Mannequin.GR2` in Models, under
+  `_Anims/_SharedAssets/SHARED_CC_Mannequin/_Male/Resources/`); converted to
+  `reference/game/bodies/HUM_M/HUM_M_NKD_Head_Mannequin.glb` it sits on the body with no moving.
+  `tools/refpack_body_views.py --head=<glb>` adds it. At 2048 x 2560 use 1.2 px/mm with the middle at 94 cm: the
+  fingers were cut at 1.25 [measured].
+
 ## 1. Inventory the image
 
 **Work from the original file, composited on white.** An image pasted into a chat can arrive downscaled

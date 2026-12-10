@@ -181,9 +181,28 @@ camisole from another mod measured roughness 0.89 (p5-p95 0.83-0.95), metal 0, a
 first mips [measured, `scripts/nm_region.py`; `docs/validation.md`, "Kunoichi" 1.0.0.4]. So at play distance only the
 roughness is left of a weave.
 
+**On a large plain black area the number moves.** On the Harlequin Body Type 2 shirt, 0.85 read matte in game
+("raise the satin shine") and 0.52 read as plastic ("the texture needs to be rougher") [both seen in game]. The
+shirt shipped at 0.70 [mine; in the build that passed, not singled out by the user]. Patterned or coloured satin on
+the same item stayed at 0.52. A plain black area shows the specular most. Painted creases and stitching barely show
+on black: darken creases further (to 60% at the deepest, from 72%), lift thread tone by about 110% (35% did not
+show), and sink a row of topstitching in a channel. Contrast between neighbouring black pieces comes from their
+roughness (a matte jabot at 0.90 against the satin shirt, the user's choice).
+
 **Scale wrinkles to the panel.** Small-cloth wrinkles (the scarf's 0.5 mm, 9-15 mm across) spread over a big panel
 crumple it like crinkled leather, and on narrow tails read as wood grain. Large satin panels want broad folds and
 faint long wrinkles (0.25 mm, 35 mm across) [mine; `folds.md` §5 for drawn fold fans].
+
+**Test occlusion with a position pass.** Weighting by the angle to the camera alone let a front painting land on the
+back of the far leg and inside the sleeves. Render a `_pos` pass with the lit and mask passes (an emission of
+Geometry > Position, 32-bit EXR) and keep a texel only where the pass's position at its pixel is within 8 mm of the
+texel's own (`tools/render_harlequin_m_paint.py --passes=lit,_mask,_pos`, `tools/texture_harlequin_m_painted.py`).
+
+**Copy a source's material, not its photo lighting.** A "foil" or "lame" look in a costume photo is studio light on
+flat cloth. A crinkled relief tile and sharply read-back folds on a metallic, low-roughness cloth made every small
+normal change a hard highlight (the user: "hard creases which makes it look like foil"). No crinkle tile, roughness
+0.34 to 0.42, folds smoothed to 4 mm at half strength [mine]. Smooth painted folds more on metallic cloth than on
+matte.
 
 ## Review
 

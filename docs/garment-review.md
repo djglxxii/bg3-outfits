@@ -32,6 +32,9 @@ Look at the garment as a garment maker would, off the body and on it.
   in the half it sits on (the Sock Hop scarf, whose ends lie on the dress's collar, went into the dress). The
   optional item rests on the body itself, so it doesn't float when worn without the costume. Render and review each
   item alone as well: a gap an optional piece happens to cover is still a gap in the item under it.
+- **Is an outer garment in the same item as what it is worn over?** A coat, greatcoat or jacket is built into the
+  item with the layer under it, never made as a separate item in another slot and fitted over: the game cannot
+  hide the other item's layer, and the outer piece comes out bulky.
 - **Could this be cut and sewn from real cloth, leather or cord?** Name what each piece is made of and how it was
   made (cut flat and sewn, knitted, moulded, braided).
 - **Would a garment designer do it this way?** Each piece has a reason to be there: it covers, holds, closes,
@@ -77,6 +80,9 @@ Look at the garment as a garment maker would, off the body and on it.
   kind of garment has on a person of this build, not whatever the construction happened to give. Where a waistline
   rises at the back, the back is cut longer by the rise, so the hem stays level.
 - **Ribbons, ties, tails and scarf ends hang** from what holds them and lie only on what they reach.
+- **A collar, stock or band sits on the garment below it.** Measure the slot under its base round the whole neck,
+  from profile as well as the front, and in the idle of every race that wears it: skin seen under the base is a
+  fault (the skill's `references/close-fitting.md` §6).
 - **A piece keeps its own smooth shape.** It does not copy the body's facets or the skin's dips.
 - **Where a piece crosses a joint, say whether it creases there, and show it if it does.** A close or skin-tight
   piece over a knee, ankle, elbow, wrist, hand or the crook of the hip gathers where the joint bends: stockings and
@@ -104,6 +110,8 @@ ends really are.
   through both layers, a hook, a button, a tie), or the top layer is held at both ends. Layer order alone is not an
   answer; a seam elsewhere on the piece is not either. A layer that ends at an opening is held by that opening's
   closure: run it to the edge and fasten through it.
+- **Openings.** An opening that another piece has to cover is a fault of the garment. Close it the way a real one
+  closes; don't move the cover.
 - **Joins.** Look at every join side-on and from above, not only from the front. A strap short of its ring, a
   pendant off its link or a clip that stops at an edge can meet only in projection. Cut a section across each open
   edge (heights off the skin): it tells a turned hem from a raw sheet in one line.
@@ -242,3 +250,10 @@ Each rule was asked for by the user after a fault. The detail is in `docs/develo
 - 2026-12-05, the user asked that these questions not be forgotten in session work: "does this garment make sense
   in the real-world. Could it actually exist, would a garment designer actually do this?", "Does the garment fit
   the body naturally for how it's designed?"
+- 2026-12-10, the Harlequin Body Type 2 coat, Larian's jacket in the Underwear slot over the suit, sleeves let out
+  15-38 mm [measured]: "trying to fit it over top of existing worn clothing is making it look far too bulky." Dropped.
+  The user, the same day: build a coat, greatcoat or jacket as a single item with what it is worn over.
+- 2026-12-09 and 10, the Harlequin Body Type 2 stock: skin showed beside the jabot (the collar's ends were 24 degrees
+  off the centre and the jabot was lifted to cover them), then under the stock's base from the side in the elf idle (a
+  slot of 3.8-8.7 mm [measured]). Handbook 2026-12-09, "Close the garment, don't cover the hole", and 2026-12-10,
+  "reproduce the user's camera and pose".

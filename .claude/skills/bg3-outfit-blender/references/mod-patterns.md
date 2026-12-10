@@ -43,6 +43,13 @@ starting choice, and record the in-game result in `docs/validation.md`.
   to a strap or end in a collar (`docs/third-party-mod-study.md`, "Thickness, bust and neck"; `modelling.md`, "Cloth
   has two faces").
 
+- **A catalogue of the game's own garments by wearer:** FearTaylor's Camp Clothes ships templates for vanilla NPC
+  outfits under the NPCs' names. Search it for an example or a garment to cut from
+  (`modelling.md`, "Finding a game garment by the item's name").
+- **One camp outfit can equip a different body shape with its garment:** EQLngerie's `CAMP_EQL_Pillar_Queen` equips a
+  body visual that draws its own skin meshes and masks the vanilla torso, thighs and shoulders (handbook 2026-12-10,
+  Game data; still open there with the Might Maiden work).
+
 ### Model
 
 - **Triangles.** Char's pieces use 3,000–9,000 triangles each: Apron body 5.5k, Witching

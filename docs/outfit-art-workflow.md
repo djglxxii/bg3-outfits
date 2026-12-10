@@ -92,6 +92,14 @@ from `reference/game/HumanArmor.lsx` and meshes extracted to
   exporting it again loses the bone data LSLib needs. Divine then fails in
   `ImportSkeleton`.
 
+### What the camp view draws
+
+With camp clothes toggled on, the game draws only the underwear, camp clothes and camp shoes slots; every other item
+is switched out [the user, 2026-12-10]. Headwear for a camp costume can therefore only be an Underwear-slot item, and
+a hat there leaves the wearer bald or with hair through it (`docs/windows-workflow.md`, "Race map in the generated
+root template"; the skill's `references/accessories.md` §1). An outer garment does not go in the Underwear slot over
+the camp clothes: it is built into the camp clothes item (`docs/garment-review.md` §1).
+
 ### Body landmarks (HUM_F)
 
 Measured on the rest-pose reference body on 2026-11-15, while fitting Dorothy's

@@ -51,3 +51,8 @@ Conventions, which later stages rely on:
   description. With only the first, Kunoichi 1.0.0.19's test was in the pak but not in the bag.
 
 **Starting a new outfit.** Copy each stage's script from the outfit nearest in kind and rename it. Replace the constants, the piece names, the object prefix (`DOR_`, `Y2K_`) and the face attributes (`DOR_Region`, `DOR_UVGroup`). Keep what isn't specific to the garment in the libraries. When code is copied a second time, move it into its library first: the line fields and chart drawing in `texture_dorothy_outfit.py` are the next candidates.
+
+**Two bodies' garments in one item.** Each body's scripts write only their own outputs: `<BODY>_<map>.png` and the
+`bodies` block of `material.json` from the texture script, `export-check*-<BODY>.json` from exportlib and
+`lods-<BODY>.json` from make_lods for every body but HUM_F. Before 2026-12-10 a second body's run wrote over the
+first body's reports (`other-bodies.md` §8, "One item, a different garment per body").

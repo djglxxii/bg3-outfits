@@ -223,6 +223,34 @@ The method is `modelling.md`'s "Solids sampled in rings" on `shoelib` (`sl.Solid
     toe it left the outline ray nothing to hit (356 crossings). Take groove and step heights from the underside where
     the wall stands, not under the station: at the rising heel and toe they folded by up to 2.5 mm.
 
+### A game boot whose upper folds over itself: keep the foot, loft a new shaft
+
+Larian's `HUM_M_ARM_Footwear_Leather_C` folds over itself at the instep and laps a vamp overlay over the toe. Moving
+its vertices out (a radial let-out, then a hull) kept the folds and creased the shaft. What worked
+(`tools/create_harlequin_m_boots.py`):
+
+- Cut it, keep the foot (Taubin-smoothed, 12 passes, to melt the overlay's step), and loft the shaft as rings at even
+  angles round the leg's axis. Each radius is the largest of the old upper's outer surface (ray cast inward from
+  outside, so folds vanish), the trousers + 6 mm and the body + 5 mm. Then `ml.fit_above` with few passes: 24 passes
+  carried the instep's radius up the shaft (12-26 mm off the trousers), 4 kept it 6-13 mm.
+- Zip the first even ring to the cut edge's own points by angle. Rings at the cut edge's uneven angles showed as
+  vertical creases.
+- Cut on a plane tilted down to the back (7.5 cm at the instep, 2 cm at the heel): below a level cut the heel counter
+  was still the game's, too sparse to smooth (`modelling.md`, "Working on the game's mesh").
+
+### A heel under a flat game foot
+
+The body's foot stays flat on the floor, so a heel comes out of the heel cup (35 mm on the Harlequin riding boots).
+
+- Lift the shell's bottom edge onto the sole's top, faded out over 9 cm.
+- The sole is a loft along the foot from the shell's bottom edge plus a welt. Take that outline from the edge's own
+  segments: sorted by angle round its middle, the arch's outline crossed itself and the sole came out narrower than
+  the shell.
+- A game shell's bottom edges run up to 28 mm and cut a curved sole top as chords. Don't split them (fans of dents in
+  the heel cup). Set the sole's top at each station under the lowest edge chord there, 0.4 mm off.
+- Wind a loft's two end caps opposite ways: one wound inward showed as a slit up the back of the heel.
+- Keep the welt off the heel block (0.6 mm there, 3 mm from 25 mm in front): a 3 mm welt round the heel read as a ledge.
+
 ## 4. Skin
 
 - A shoe over the masked foot: `skinning.md`, "Closed footwear" (weights by the angle round the joint;
@@ -248,6 +276,11 @@ The method is `modelling.md`'s "Solids sampled in rings" on `shoelib` (`sl.Solid
   shin forward. Toe as built / +25 / +35 mm: sneak 47 / 55 / 64 mm, run 32 / 43 / 48, jump 71 / 91 / 99 [measured] (the
   bare foot 11, 11, 45). Tell the user before the build. Bending the front at the ball would cure it but the pieces would
   no longer move as one: not tried.
+
+**A sole under a game shell.** Weight each sole point from the nearest point on the shell's bottom edge (its two ends
+blended), not from the nearest three edge points: those parted the sole from the long edges' middles over the forefoot
+in the sprint (a line of daylight; crossings 54 to 6). Smooth the shell's own weights over the foot and ankle (6
+passes) and the instep's folds in the run went (`tools/create_harlequin_m_boots.py`, `sole_w`, `WSMOOTH`).
 
 ## 5. Check and show
 

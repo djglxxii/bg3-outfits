@@ -42,7 +42,9 @@ the method's history is the handbook entry "In-game outfit photos from a script"
   - Body Type 3: **Echo Karlach** (a hireling in the user's party, Tiefling_Zariel, BodyShape 1).
   - Body Type 2: **Echo Astarion** (a hireling; uuid in `spots.json`), at Karlach's orbit, 2.7 / 1.05 / 0.95: at
     2.4 m his hair touched the top of the crop band [measured, Hello Owlie 2026-12-08]. To face him, the temporary
-    item goes at the spot minus 4 × (sin yaw, 0, cos yaw); plus turned him to yaw −110.8.
+    item goes at the spot minus 4 × (sin yaw, 0, cos yaw); plus turned him to yaw −110.8. Minus was right for Echo
+    Minthara (Body Type 1) and Echo Wyll (Body Type 2) as well (Harlequin, 2026-12-10), so try minus first on a new
+    model.
   - Another body only when an outfit needs one; add it to `models` with its own orbit.
 
 ## The run
@@ -54,7 +56,8 @@ front capture first and check her front is lit before the orbit.
 
 1. **Take control of the model**: click her portrait with `bg3_click ... shot=False` (Shadowheart at 50,620,
    Karlach at 50,730 on the user's screen). A companion who isn't controlled walks off to her own camp place, even
-   after a teleport.
+   after a teleport. `Osi.MakePlayerActive(uuid)` from the server context takes control without a click (used for
+   the Harlequin shoot, 2026-12-10).
 2. **Put her on the spot**: `Osi.TeleportToPosition` to the spot's position.
 3. **Face her the same way**: create a temporary item 4 m in front of the spot (`Osi.CreateAt(Osi.GetTemplate(<any
    outfit item>), x, y, z, 1, 0, "")`, at home + front x 4), `Osi.SteerTo(model, item, 1)`, check her client
@@ -120,3 +123,10 @@ Each upload is outward-facing: the user's word first, per page.
 
 - The mod.io covers (thumbnails) are still painted art; the user hasn't asked for in-game covers.
 - A `bg3_photo` MCP tool could run steps 6-9 in one call; not built.
+- `controller.lua` opens Photo Mode through the HotBar widget only; with the controller layout on, "HotBar" has to be
+  replaced by "HudIndicator" by hand. It should try both.
+- When the bg3-data connector will not start (its `layers.json` named a Divine.exe that no longer existed, and that
+  value outranks `BG3_DIVINE`), a script can import the connector's own `bg3data.se` and `bg3data.gameui` with
+  `sources.CONFIG` pointed at a temporary copy of the file (`uv run --directory C:\src\bg3-data-mcp python <script>`).
+  The path in `layers.json` is the user's to fix.
+- A camp companion can stand in the background of the 90-degree view (by the boat): check that view before cropping.

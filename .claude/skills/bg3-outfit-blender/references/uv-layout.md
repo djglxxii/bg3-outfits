@@ -367,6 +367,12 @@ Lettering or a badge on an item whose maps are approved can go in without touchi
   pieces then; one object can't hold two UV layouts. Where both items read the same maps, link the objects instead
   (`modelling.md`, "Fork the nearest item that passed in game").
 
+**A badge or patch added late.** Scale only its own faces up in free room, with no repack, and hash-check every other
+UV (26 belt faces from 1.4 to 8 texels a mm, `tools/uv_harlequin_m_badge.py`). Lay the art by 3D position (arc length
+round the body and height off the piece's own middle line), so it reads the right way round in a mirrored render.
+Before choosing the place, check what covers it: a belt loop sat exactly at the side, and a hem covered the belt's top
+in front of it. Not every body needs the badge; the user decides per garment.
+
 ## Pitfalls
 
 - Extrapolating a single left face's UVs to a right face of a different shape sent one quad across

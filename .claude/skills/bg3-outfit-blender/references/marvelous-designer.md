@@ -37,6 +37,11 @@ and "Hello Owlie jacket from Marvelous Designer, 1.0.0.7".
 - **MD is also a construction check:** a collar cut in one with the front stands until its roll line is pressed;
   fabric decides the hang (`modelling.md`, "First: what object is it?"). Judge a drape by how it hangs, not by its
   distance from the picture.
+- **What a drape won't make: small, tight forms made by tying or gathering** (a knot, a bow, a ruffle). A cravat's
+  knot took nine drapes over four constructions and none read as a knot: a flat cover hung as a flap, a tube read
+  as a sausage, a ring drawn tight made a smooth sleeve, a padded form gathered but pulled the band up the collar
+  by 7-26 mm. Larian's jabot already had the folds. Look for such a piece on a game mesh
+  (`modelling.md`, "Finding a game garment by the item's name"); MD makes the plain panels round it.
 - **Not Blender's own cloth for bunched knit.** A tube dropped onto the shoe with the Y2K jeans' settings crumpled into
   1-2 cm wrinkles clinging to the shin; a stiffer second round was still moving 18-46 mm a frame after 20 minutes
   (handbook 2026-12-02, "Slouched knit rolls are an object, not a cloth drop"). The jeans' stacked hem worked because it
@@ -49,6 +54,20 @@ and "Hello Owlie jacket from Marvelous Designer, 1.0.0.7".
 The drape is made over the limb as it is worn: the skin piece, the sock, the shoe and their weights. Finish those before
 draping. A later change to any of them means a new drape. `tools/md_tube_drape.py avatar` exports one side of the worn
 limb and the body above it from the workbench, and prints the room round the limb's axis at each height.
+
+- **A drape copies the layer under it.** At 3 mm collision distance a waistcoat took its shirt's asymmetry (armholes
+  2.1 mm apart at the median, 6.8 at worst, where the game shirt was 7.2 mm off its own mirror) and the flat strips of
+  its back. Before draping over a generated or game layer, check that layer's symmetry and smoothness where the new
+  garment will rest.
+- **Judge left against right by mirroring one onto the other,** not by fitting a target shape. An armhole need not be
+  a true oval (the user, 2026-12-09); two holes that differ are suspect.
+- **Put everything the garment will touch in the avatar, and check each layer before choosing the spacing.** A
+  drape that cleared the shirt crossed the belt in 92 pairs at the hem. Lower spacing (avatar 3.00 to 0.55 mm, cloth
+  0.75 to 0.50) brought the chest in and added crossings with every layer (shirt 98, collar 231, belt 563): fix the
+  fit in the pattern, not in the spacing.
+- **Pad a hard edge in the collider, and measure against the real piece.** Cloth faces crossed a belt's edge with
+  their vertices still outside. The upper 12 mm of the belt's collision copy, padded up to 1.7 mm up and 2.1 mm out,
+  cut the crossings from 97 pairs to 26. Finer particles did not (8 to 5 mm: 25,317 to 64,707 triangles, 70 pairs).
 
 ## 3. Make the folds by constraint, not by gravity
 
@@ -265,6 +284,40 @@ the top's pieces, seams and settings. Add each result here.
   as a 3D attribute and laid out with `uvlib.lay_out(..., given=)` (the 1.0.0.2 drape: 2 islands, density 0.98-1.02).
 - **Weights:** a band sewn to a panel takes the panel's weights; overlapping layers share one set of weights near each
   other (`skinning.md`, "Layered cloth from a drape").
+
+### Layers, colliders and the solver (MD 2025.2, learned on a cravat)
+
+- **Collide against outer faces only.** A thin closed shell in the avatar (a 2 mm collar) lets cloth through: points
+  that sank a millimetre lay behind both faces and were pushed out through the inner one (399 crossings, then 0 with
+  the inward faces left out). Measure against the full piece.
+- **Cloth can't lie between two avatar layers.** Placed between a shirt and a waistcoat that were both avatar, it was
+  pushed out through the outer one by frame 100, at two spacings, and never settled.
+- **To tuck cloth under a garment, append that garment as frozen cloth on an outer layer.** `ImportZprj` with
+  `ImportZPRJOption` (`bAppend` and `bLoadGarment` True, `bLoadAvatar` False), `SetPatternFreeze`, layer 1 for the
+  outer garment and 0 for the new one, `SetAddlThicknessCollision` 1.0 mm. The appended pieces came in where the
+  approved drape had them (0.001 mm at worst), the hidden parts cleared by 1.11 mm and the drape settled to 0.0005 mm
+  per 300 frames (`tools/harlequin_m_md_cravat.py`, `MD_FINISH_PLACEMENT`).
+- **Cloth placed compressed springs open; it doesn't gather.** A band placed 13% shorter than its cut, and ends
+  squeezed from 46 to 18-20 mm, were back at flat size within 100 frames. Gathers need a longer edge sewn or tacked to
+  a shorter one, an elastic, or shrinkage. A ring looser than what it holds slides down it.
+- **Elastic draws in a free edge.** `SetPatternPieceElastic` with `SetPatternPieceElasticTotalLength` took a 120 mm
+  edge to about 60 in 60 frames; on a sewn cuff line it gathered nothing. There are no getters: record what you set.
+  Probe on a scratch rectangle, then reload the saved project.
+- **Small curved pieces trace into many short lines.** A 34 x 21 mm oval traced into 20 lines of 3-6 mm that
+  `sew_by_position` could not pair. Close a small opening with an elastic line, or sew to an internal line.
+- **A bias-cut band on a cone stretches down it.** Straight grain with `SetPatternStrengthen` held.
+- **MD can't tack cloth to an OBJ avatar.** Sew to a small frozen pattern standing in for the place instead.
+- **A reloaded project is on the GPU solver.** After `ImportZprj`, `GetSimulationQuality()` read (0, 1), and
+  `Simulate` raised the NVIDIA dialog and moved nothing. Set the CPU solver after every load, and settle in the
+  session that drapes, before saving: further `Simulate` calls on a reloaded drape left every vertex where it was.
+- **`AddFabric` doesn't add at the end.** With a fabric already in the scene the old count named the wrong one, and a
+  satin piece was draped in brocade. Compare the names before and after, and check `GetFabricIndexForPattern`.
+- **MD can split a sewing line on import.** Mirroring the intact half in MD gave the full centre-back join. Short
+  internal tacks hold button positions through a simulation.
+- **With the dialog watcher already running, call `mdsew.md(code, timeout, watch=False)`** and read the watcher's log
+  before and after for the dialogs closed. Refuse to call MD when no watcher is found. Settle inside the draping
+  call: export every 300 frames, compare, and stop under the limit or at a cap. A drape still moving 0.2-0.8 mm per
+  300 frames at frame 4500 is fighting its collider.
 
 ## 9. A garment taken from an example's pattern, and what MD does with it
 

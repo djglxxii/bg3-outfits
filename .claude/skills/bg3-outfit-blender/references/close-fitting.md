@@ -207,6 +207,39 @@ glance misled.
   frame the belt runs through must be. The user chose centred. A slider wrapped round the band gets its
   thickness from its drawn height: band + 2 × (gap + thickness).
 
+### A collar, stock or band at the neck
+
+- **Close the garment; don't cover the hole.** An opening that a covering piece has to hide is a fault of the garment
+  (`docs/garment-review.md` §3). A stand collar built with its ends 24 degrees off the centre showed skin beside the
+  jabot in game; lifting the jabot covered 0.983 of it. Re-spreading the last columns at each end to meet at the
+  centre, drawn to mirror images, closed it; welded into one band, it fastens at the back with painted hooks.
+- **Measure the slot under every collar or band, round the whole neck:** the distance from its base to the garment
+  below, not only at the opening it was built to close. A stock laid over a shirt but never seated on it left a slot
+  of 3.8-8.7 mm at 29-77 degrees on one side. It shows only near profile and in the idle
+  (`references/working-with-the-user.md`, the screenshot's camera and pose).
+- **Classify what each ray sees first.** Skin seen under the band's base is the fault; skin over its top is the neck.
+- **Seat a band by moving its base down the garment below,** each column drawn back until it crosses nothing at rest
+  and keeps 0.5 mm [mine] clear (`tools/seat_harlequin_m_stock.py`, `tools/measure_harlequin_m_stock_seat.py`).
+- **Place a band round a neck by section, not by rays.** Rays from the neck's axis meet a collar's layers in an order
+  that changes with height. Cut the layers with the half-plane at each azimuth, mark each cell of a radius-height grid
+  with the first surface above it, and search the band section's placement (centre, tilt, length) clear of every
+  segment; smooth round the neck with the same test (`tools/create_harlequin_m_cravat.py`, `section`, `band_fit`). A
+  knot's back must clear the fullest neck over its whole height and +-15 degrees.
+- **When a band keeps crossing the collar, make the collar the band.** A cravat band over a stand collar failed three
+  weight schemes and a partial delete. The collar itself, unchanged, given the stock's material, added no pose
+  crossings at all, because nothing new sits on it.
+- **A detail the base mesh can't hold is a design question.** A cravat could not pass between the stand and fall of a
+  game shirt's open spread collar (about 300 crossings however it was placed). Replacing the two collar parts with a
+  plain standing collar cleared it in two runs. Offer the design change after the third failed fix.
+- **Stacked frills move by column.** Moving a frill's vertices one by one folded its layers through each other
+  (1,087 self-crossings). Make every move a function of the place on the body only (arc at a fixed radius, and
+  height). Min/max-filter bounds before smoothing them, so they stay bounds. Then scale the piece's width to the room
+  it has, rather than squeeze it: 56 left. Squeezed frills go sharp: smooth an edge vertex only along the edge, and
+  soften flat slivers instead of cutting them.
+- **Asymmetry inherited from a game mesh's neckline is a fault on a symmetric garment.** Mirror-check it.
+- **Moving a hanging piece down moves it into the body's hollows.** Re-check hull depth after any shift (4.5 to 6.0 mm
+  over the pecs after a 4 mm drop).
+
 ## 7. Solver notes
 
 - **Relax along the cloth's normal.** A membrane step that moves each vertex along its ray by the umbrella

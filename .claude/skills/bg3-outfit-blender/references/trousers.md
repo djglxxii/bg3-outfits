@@ -133,6 +133,19 @@ weights and textures stay.
   and look at the weave and the old AO close up (22% narrower on the calf, and neither showed). Backup to built
   pak took about ten minutes.
 
+**Trousers that hang, from a slim game pair.** Larian's slim trousers follow the knee's hollows and the calf like
+leggings. Round each leg's own straight axis, in 48 angle bins, take the upper envelope of radius over height from the
+hem to mid-thigh, add ease (4 mm at the knee, 7 at the hem [mine]), move vertices only outward and fade back to the
+original over the top of the thigh. The leg reads as a tapering column. At full push the bridged cloth behind the knee
+folded into itself when the knee bent and the inner calves met in the run (76 to 183 crossings). Keep 80% of the push
+off behind the knee and 50% off the inner side [mine]: totals came back near the game pair's own (1,387 against
+1,215). The whole-pelvis hull above the fork can go only 5 mm before the crotch folds
+(`tools/create_harlequin_m_trousers.py`, `leg_column`).
+
+**Tucked into boots.** A shaft standing 6 mm over the eased column read as a bucket on a narrow ankle. Below the boot
+top, draw the leg in to 4 mm off the shin and blend back to the column over 10 cm above it; the shaft then stands
+6-13 mm off it. The weights for the tucked part are in §7.
+
 ## 5. Stacked hems: a cloth drop
 
 A long leg tube with its top pinned and its last row pinned too folds into stacked rolls on the shoe by itself
@@ -189,6 +202,19 @@ function of place** (`tools/skin_y2k_jeans.py`, §15):
   Gaussian in space removed them. Folds at the pocket mouths in the run: 117 pairs, then 1.
 - Trims follow the shell, fitted as it bends; the button and rivets take the weights right under each vertex
   (`skinning.md`, "Give one weight function").
+
+**Inside a boot the legs move with the boot.** Give the tucked part the boot's weights, blended back above its top:
+on their own the hem followed the shin and the heel counter the foot, and the hem came 5.8 mm through the shaft's back
+in the run. Read the boot's weights from 10 nearest points, not 4: with 4, the hem's turned facing and the wall read
+different weights where the game's change fast, and crossed each other (+94 in the elf run).
+
+**A belt, its buckle, keeper and loops, and the waistband under them move as one** (`skinning.md`, "Stacked layers
+at one place").
+
+**A shirt tucked into trousers** is held inside their facing at its own height and up to 2 cm above (the wall slopes
+in toward the top); probes lower down let it out through the rim (313 crossings to 0). Read the trousers' top per bin
+as the highest of three neighbouring bins, not their mean (1.4 cm low). Cap the blended weights at four bones
+(`skinning.md`, same section).
 
 ## 8. UVs and textures
 
