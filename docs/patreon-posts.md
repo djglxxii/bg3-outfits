@@ -314,3 +314,47 @@ outfit, camp clothes, BG3. The same text goes on Ko-fi. Nexus went public later 
 > Get it free on mod.io: https://mod.io/g/baldursgate3/m/djglxxiis-outfit-pack
 > Or search for "djgLXXII's Outfit Pack" in the game's Mod Manager. No Script Extender and no other mods needed.
 > Also on Nexus Mods: https://www.nexusmods.com/baldursgate3/mods/27167
+
+## 9. Harlequin Outfit (draft, 2026-12-10; for the Friday release, 2026-12-11)
+
+A new mod, so it gets a post here and the same on Ko-fi (`bg3-mod-publish` `references/patreon.md`, `kofi.md`).
+Publish it once the mod.io page is live and public. No credits: the pictures use the game's own heads and hair.
+The mod.io link below assumes the usual slug; read it off the live page before posting.
+
+Pictures: the cover `projects/harlequin/art/modio/HarlequinOutfit-items-1920x1080.png` (the only gallery picture);
+in the text, after the first paragraph, the turnarounds from `projects/harlequin/publishing/ingame-20261210/`:
+`harlequin-bt1-turnaround.jpg` (Echo Minthara), then `harlequin-bt2-turnaround.jpg` (Echo Wyll). Settings and tags as
+the template.
+
+At go-live also add this line to the lists in `docs/patreon-page.md` (About) and `docs/kofi-page.md` (pinned post),
+on both sites:
+
+- [Harlequin Outfit](https://mod.io/g/baldursgate3/m/harlequin-outfit): a harlequin costume in purple, black and gold: a split bodysuit and heels, or a waistcoat suit, riding boots and a monocle. Body Types 1 and 2.
+
+> **Harlequin Outfit**
+>
+> A harlequin never matches, and neither does this outfit. It comes in two versions that share the purple, black and
+> gold and nothing else. Body Type 1 gets a split bodysuit, pinstripes down one side and polka dots down the other,
+> over odd stockings and gold heels. Body Type 2 gets a gold waistcoat and a ruffled cravat over diamond-patterned
+> trousers, with riding boots and a monocle.
+>
+> What's in the pouch:
+> **Harlequin Costume** (camp clothes): on Body Type 1, a high-cut satin bodysuit, black with gold pinstripes on one
+> half and purple with white polka dots on the other, with gold piping, garters and a gold choker. On Body Type 2, a
+> gold waistcoat over a black satin shirt and a ruffled cravat, with slim trousers in purple and black diamonds and a
+> black belt. Look for the natural 20 on her pendant and on his belt.
+> **Harlequin Boots** (camp shoes): gold patent heels over thigh-high stockings, one purple and one black, or black
+> leather riding boots with a gold buckle.
+> **Harlequin Finery** (Underwear slot): one long fingerless glove in black satin, or a gold-rimmed monocle on a black
+> cord.
+>
+> It's one set of items for both bodies: each piece changes with whoever puts it on. All three come in the Harlequin
+> Pouch, a drawstring pouch in purple and black diamonds, in the Tutorial Chest, and it turns up in games already
+> under way too. Every piece takes the game's dyes.
+>
+> It fits Body Types 1 and 2 humans, elves, half-elves, drow and tieflings, Minthara, Astarion and Wyll included. Want
+> another body type? Say which one in the comments here or in the mod's Discussion on mod.io. If enough people ask
+> for it, I'll add it.
+>
+> Get it free on mod.io: https://mod.io/g/baldursgate3/m/harlequin-outfit
+> Or search for "Harlequin Outfit" in the game's Mod Manager. No Script Extender and no other mods needed.

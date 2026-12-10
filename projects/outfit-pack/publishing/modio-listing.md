@@ -200,3 +200,16 @@ release: publish the outfit, then `pack-release` it, rebuild, sync, Publish Loca
 6. **Dyes and existing saves.** Carried over from the single listings; not checked on the pack's build.
 
 2026-12-04: the Patreon link, at the user's request, is one italic line after Requirements, the same on all 25 live pages: "Follow me on Patreon (free) to hear about my new mod releases and updates. Tips are welcome on [Ko-fi](https://ko-fi.com/djglxxii)." (the user: keep it discreet, "I dont want to make it look like Im begging"). It replaced a "Support" section with tip-jar wording. mod.io's Terms of Use and Acceptable Use Policy say nothing about donation links (checked 2026-12-04).
+
+## Pending: Harlequin Outfit joins the pack (Friday release 2026-12-11, drafted 2026-12-10)
+
+Apply after the Harlequin Outfit is live on mod.io (order: outfit live, `outfit.py pack-release`, pack publish), in
+the same pack update as Hello Owlie's Body Type 2 above. Text changes, here and in the Nexus description alike
+[wording mine, for the user's look]:
+
+- Outfit count: "all seven outfits" becomes "all eight outfits", on the pack's pages and in the Patreon and Ko-fi lists.
+- Outfit list: add "Harlequin Outfit: a split bodysuit, heels and a long glove on Body Type 1; a waistcoat suit,
+  riding boots and a monocle on Body Type 2", linked to its mod.io page on the Nexus description.
+- Fit lines: Harlequin fits Body Types 1 and 2, so name it beside Hello Owlie wherever Body Type 2 is listed
+  ("Hello Owlie and Harlequin fit Body Type 2").
+- Gallery: the Harlequin cover followed by its two turnarounds, Body Type 1 first.
