@@ -4077,3 +4077,11 @@ private. `collection.json` gained `"max_texture": 2048`; the build drops each la
   its own mod.io page (all seven public), and the "Use this or the separate outfit mods" bullet points to those links
   instead of the mod.io profile. Live text matched the local file before the edit; `PATCH` description, read back
   equal. The pack's mod.io page is unchanged.
+
+## Harlequin Outfit 1.0.0.47 (2026-12-10)
+
+In game, the user: "The dimple, belt badge, icons, and tootips checked out good". That covers the waistcoat's smoothed
+hem dimple, the maker's badge on the Body Type 2 belt, the three generic icons and the reworded tooltips. Earlier the
+same day: the waistcoat ("looks really good now. I don't see any further faults") and the monocle ("looks good").
+Body Type 2 was seen on a human (Echo Wyll), an elf (Astarion) and tieflings; drow and half-elf men wear the same
+mesh and were not looked at separately. Not published.
