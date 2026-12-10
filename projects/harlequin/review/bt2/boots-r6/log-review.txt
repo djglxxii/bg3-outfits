@@ -1,0 +1,137 @@
+Blender 4.5.14 LTS (hash 62c1db4208e8 built 2026-09-15 01:33:49)
+Read blend: "C:\src\Outfits\reference\game\workbench\harlequin-m.blend"
+Saved: 'C:\src\Outfits\projects\harlequin\review\bt2\boots-r6\review\clay-front.png'
+Time: 00:00.33 (Saving: 00:00.06)
+
+Saved: 'C:\src\Outfits\projects\harlequin\review\bt2\boots-r6\review\clay-back.png'
+Time: 00:00.05 (Saving: 00:00.04)
+
+Saved: 'C:\src\Outfits\projects\harlequin\review\bt2\boots-r6\review\clay-his-left.png'
+Time: 00:00.05 (Saving: 00:00.04)
+
+Saved: 'C:\src\Outfits\projects\harlequin\review\bt2\boots-r6\review\clay-his-right.png'
+Time: 00:00.05 (Saving: 00:00.04)
+
+Saved: 'C:\src\Outfits\projects\harlequin\review\bt2\boots-r6\review\clay-three-quarter.png'
+Time: 00:00.05 (Saving: 00:00.04)
+
+Saved: 'C:\src\Outfits\projects\harlequin\review\bt2\boots-r6\review\clay-three-quarter-back.png'
+Time: 00:00.05 (Saving: 00:00.04)
+
+Saved: 'C:\src\Outfits\projects\harlequin\review\bt2\boots-r6\review\alone-front.png'
+Time: 00:00.05 (Saving: 00:00.04)
+
+Saved: 'C:\src\Outfits\projects\harlequin\review\bt2\boots-r6\review\alone-back.png'
+Time: 00:00.04 (Saving: 00:00.04)
+
+Saved: 'C:\src\Outfits\projects\harlequin\review\bt2\boots-r6\review\alone-side.png'
+Time: 00:00.04 (Saving: 00:00.03)
+
+Saved: 'C:\src\Outfits\projects\harlequin\review\bt2\boots-r6\review\alone-from-above.png'
+Time: 00:00.05 (Saving: 00:00.04)
+
+Saved: 'C:\src\Outfits\projects\harlequin\review\bt2\boots-r6\review\pieces-front.png'
+Time: 00:00.05 (Saving: 00:00.04)
+
+Saved: 'C:\src\Outfits\projects\harlequin\review\bt2\boots-r6\review\pieces-back.png'
+Time: 00:00.06 (Saving: 00:00.04)
+
+Saved: 'C:\src\Outfits\projects\harlequin\review\bt2\boots-r6\review\close-buckle-outer-side.png'
+Time: 00:00.06 (Saving: 00:00.05)
+
+Saved: 'C:\src\Outfits\projects\harlequin\review\bt2\boots-r6\review\close-buckle-outer-side-pieces.png'
+Time: 00:00.07 (Saving: 00:00.05)
+
+Saved: 'C:\src\Outfits\projects\harlequin\review\bt2\boots-r6\review\close-buckle-from-front.png'
+Time: 00:00.05 (Saving: 00:00.04)
+
+Saved: 'C:\src\Outfits\projects\harlequin\review\bt2\boots-r6\review\close-buckle-from-front-pieces.png'
+Time: 00:00.05 (Saving: 00:00.04)
+
+Saved: 'C:\src\Outfits\projects\harlequin\review\bt2\boots-r6\review\close-buckle-from-above.png'
+Time: 00:00.06 (Saving: 00:00.05)
+
+Saved: 'C:\src\Outfits\projects\harlequin\review\bt2\boots-r6\review\close-buckle-from-above-pieces.png'
+Time: 00:00.06 (Saving: 00:00.05)
+
+Saved: 'C:\src\Outfits\projects\harlequin\review\bt2\boots-r6\review\close-tab-keeper-tip-from-behind.png'
+Time: 00:00.06 (Saving: 00:00.05)
+
+Saved: 'C:\src\Outfits\projects\harlequin\review\bt2\boots-r6\review\close-tab-keeper-tip-from-behind-pieces.png'
+Time: 00:00.07 (Saving: 00:00.06)
+
+Saved: 'C:\src\Outfits\projects\harlequin\review\bt2\boots-r6\review\close-strap-front.png'
+Time: 00:00.07 (Saving: 00:00.06)
+
+Saved: 'C:\src\Outfits\projects\harlequin\review\bt2\boots-r6\review\close-strap-front-pieces.png'
+Time: 00:00.07 (Saving: 00:00.05)
+
+Saved: 'C:\src\Outfits\projects\harlequin\review\bt2\boots-r6\review\close-strap-anchor-inner-side.png'
+Time: 00:00.07 (Saving: 00:00.06)
+
+Saved: 'C:\src\Outfits\projects\harlequin\review\bt2\boots-r6\review\close-strap-anchor-inner-side-pieces.png'
+Time: 00:00.08 (Saving: 00:00.06)
+
+Saved: 'C:\src\Outfits\projects\harlequin\review\bt2\boots-r6\review\close-top-edge-from-above.png'
+Time: 00:00.07 (Saving: 00:00.06)
+
+Saved: 'C:\src\Outfits\projects\harlequin\review\bt2\boots-r6\review\close-top-edge-from-above-pieces.png'
+Time: 00:00.07 (Saving: 00:00.05)
+
+Saved: 'C:\src\Outfits\projects\harlequin\review\bt2\boots-r6\review\close-top-edge-front.png'
+Time: 00:00.07 (Saving: 00:00.06)
+
+Saved: 'C:\src\Outfits\projects\harlequin\review\bt2\boots-r6\review\close-top-edge-front-pieces.png'
+Time: 00:00.07 (Saving: 00:00.05)
+
+Saved: 'C:\src\Outfits\projects\harlequin\review\bt2\boots-r6\review\close-heel-outer-side.png'
+Time: 00:00.06 (Saving: 00:00.05)
+
+Saved: 'C:\src\Outfits\projects\harlequin\review\bt2\boots-r6\review\close-heel-outer-side-pieces.png'
+Time: 00:00.06 (Saving: 00:00.04)
+
+Saved: 'C:\src\Outfits\projects\harlequin\review\bt2\boots-r6\review\close-heel-from-behind.png'
+Time: 00:00.06 (Saving: 00:00.05)
+
+Saved: 'C:\src\Outfits\projects\harlequin\review\bt2\boots-r6\review\close-heel-from-behind-pieces.png'
+Time: 00:00.06 (Saving: 00:00.05)
+
+Saved: 'C:\src\Outfits\projects\harlequin\review\bt2\boots-r6\review\close-toe-from-front.png'
+Time: 00:00.06 (Saving: 00:00.05)
+
+Saved: 'C:\src\Outfits\projects\harlequin\review\bt2\boots-r6\review\close-toe-from-front-pieces.png'
+Time: 00:00.06 (Saving: 00:00.04)
+
+Saved: 'C:\src\Outfits\projects\harlequin\review\bt2\boots-r6\review\close-sole-underside.png'
+Time: 00:00.07 (Saving: 00:00.06)
+
+Saved: 'C:\src\Outfits\projects\harlequin\review\bt2\boots-r6\review\close-sole-underside-pieces.png'
+Time: 00:00.07 (Saving: 00:00.05)
+
+Saved: 'C:\src\Outfits\projects\harlequin\review\bt2\boots-r6\review\close-boot-alone-his-left-outer.png'
+Time: 00:00.06 (Saving: 00:00.05)
+
+Saved: 'C:\src\Outfits\projects\harlequin\review\bt2\boots-r6\review\close-boot-alone-his-left-outer-pieces.png'
+Time: 00:00.06 (Saving: 00:00.04)
+
+Saved: 'C:\src\Outfits\projects\harlequin\review\bt2\boots-r6\review\close-boot-alone-his-left-inner.png'
+Time: 00:00.06 (Saving: 00:00.04)
+
+Saved: 'C:\src\Outfits\projects\harlequin\review\bt2\boots-r6\review\close-boot-alone-his-left-inner-pieces.png'
+Time: 00:00.05 (Saving: 00:00.04)
+
+Saved: 'C:\src\Outfits\projects\harlequin\review\bt2\boots-r6\review\cut-shaft-his-left-from-his-left.png'
+Time: 00:00.07 (Saving: 00:00.05)
+
+Saved: 'C:\src\Outfits\projects\harlequin\review\bt2\boots-r6\review\cut-shaft-his-left-from-front.png'
+Time: 00:00.05 (Saving: 00:00.04)
+
+Saved: 'C:\src\Outfits\projects\harlequin\review\bt2\boots-r6\review\cut-foot-his-left-from-his-left.png'
+Time: 00:00.05 (Saving: 00:00.04)
+
+BlenderMCP addon registered
+RENDERED C:\src\Outfits\projects\harlequin\review\bt2\boots-r6\review
+BlenderMCP addon unregistered
+
+Blender quit
+labelled 43

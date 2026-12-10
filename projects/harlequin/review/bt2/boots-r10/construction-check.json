@@ -1,0 +1,96 @@
+{
+  "garment": "construction: HQM_BootShell, HQM_BootSole, HQM_BootStrap, HQM_BootBuckle",
+  "checks": [
+    {
+      "status": "warn",
+      "check": "HQM_BootShell: thickness",
+      "detail": "10% of the piece has a back layer, median 2.3 mm apart; it reads as a paper-thin sheet: give it an inner face and closed edges"
+    },
+    {
+      "status": "warn",
+      "check": "HQM_BootShell: edges closed",
+      "detail": "4 open edge loop(s), 2163 mm in all: each is a raw cut unless it is turned, bound or hidden under another piece. Longest: 752 mm at x +108 y +52 z 22 mm; 752 mm at x -108 y +52 z 22 mm; 329 mm at x +99 y -42 z 205 mm; 329 mm at x -99 y -44 z 205 mm"
+    },
+    {
+      "status": "warn",
+      "check": "HQM_BootSole: thickness",
+      "detail": "0% of the piece has a back layer; it reads as a paper-thin sheet: give it an inner face and closed edges"
+    },
+    {
+      "status": "ok",
+      "check": "HQM_BootSole: edges closed",
+      "detail": "no raw edges"
+    },
+    {
+      "status": "ok",
+      "check": "HQM_BootStrap: thickness",
+      "detail": "90% of the piece has a back layer, median 2.7 mm apart"
+    },
+    {
+      "status": "ok",
+      "check": "HQM_BootStrap: edges closed",
+      "detail": "no raw edges"
+    },
+    {
+      "status": "warn",
+      "check": "HQM_BootStrap: cord ends",
+      "detail": "1 end(s) reach nothing within 4 mm: each needs a knot, an eyelet, a bow, a tassel or an aglet as its own part, or to run into the piece it ties (a finished end modelled in one piece with the cord also lands here; name it in the review). At x +148 y -69 z 147 mm"
+    },
+    {
+      "status": "ok",
+      "check": "HQM_BootBuckle: thickness",
+      "detail": "99% of the piece has a back layer, median 2.6 mm apart"
+    },
+    {
+      "status": "ok",
+      "check": "HQM_BootBuckle: edges closed",
+      "detail": "no raw edges"
+    }
+  ],
+  "metrics": {},
+  "poses": {},
+  "pieces": {
+    "HQM_BootShell": {
+      "vertices": 1820,
+      "triangles": 3500,
+      "back_layer_percent": 9.6,
+      "thickness_mm_median": 2.33,
+      "open_edge_loops": 4,
+      "open_edge_mm": 2162.7,
+      "edges_meeting_mm": {}
+    },
+    "HQM_BootSole": {
+      "vertices": 820,
+      "triangles": 1632,
+      "back_layer_percent": 0.0,
+      "thickness_mm_median": null,
+      "open_edge_loops": 0,
+      "open_edge_mm": 0,
+      "edges_meeting_mm": {}
+    },
+    "HQM_BootStrap": {
+      "vertices": 1176,
+      "triangles": 2336,
+      "back_layer_percent": 89.5,
+      "thickness_mm_median": 2.66,
+      "open_edge_loops": 0,
+      "open_edge_mm": 0,
+      "edges_meeting_mm": {},
+      "cord_ends_free": 1
+    },
+    "HQM_BootBuckle": {
+      "vertices": 788,
+      "triangles": 1568,
+      "back_layer_percent": 98.7,
+      "thickness_mm_median": 2.62,
+      "open_edge_loops": 0,
+      "open_edge_mm": 0,
+      "edges_meeting_mm": {}
+    }
+  },
+  "summary": {
+    "fail": 0,
+    "warn": 4,
+    "ok": 5
+  }
+}

@@ -1,0 +1,99 @@
+{
+ "armpit_z": 1.4686,
+ "shirt_b_collar_removed": [
+  154,
+  391
+ ],
+ "shirt_b_own_crossings": 193,
+ "shirt_off_tape_mm_before": {
+  "median": 17.6
+ },
+ "trousers_top_cm": {
+  "front": 113.7,
+  "side": 115.6,
+  "back": 117.2
+ },
+ "shirt_moved": 1806,
+ "shirt_tucked": 988,
+ "neck_y": -0.0488,
+ "armhole": {
+  "y": -0.0128,
+  "bottom_z": 1.3986,
+  "depth_half_mm": 115.0
+ },
+ "waistcoat_ray_misses": 0,
+ "waistcoat_shoulder_kept_off_mm": {
+  "points": 146,
+  "most": 6.0
+ },
+ "shirt_edges_subdivided_by_panel_edges": 468,
+ "collar_lifted_over_waistcoat": 0,
+ "shirt_pressed_under_waistcoat": 331,
+ "shirt_layers_ordered": [
+  3
+ ],
+ "shirt_folds_untangled": [
+  0
+ ],
+ "shirt_crossings_relaxed": [
+  0
+ ],
+ "shirt_stepped_under_waistcoat": {
+  "rounds": 2,
+  "vertices_first": 4,
+  "left": 0
+ },
+ "collar_neckline_missing_deg": [
+  124,
+  163,
+  170,
+  197
+ ],
+ "collar": {
+  "neckline_z_front_side_back": [
+   1.591,
+   1.651,
+   1.662
+  ],
+  "top_z_back": 1.696
+ },
+ "shirt_collinear_quads_split": 44,
+ "shirt_weights_limited_to_4": 154,
+ "crossings": {
+  "own": {
+   "HQM_Shirt": 0,
+   "HQM_Waistcoat": 0,
+   "HQM_Buttons": 0,
+   "HQM_Collar": 0
+  },
+  "pairs": {},
+  "with_trousers": {}
+ },
+ "clearance_to_body_mm": {
+  "HQM_Shirt": 0.0,
+  "HQM_Waistcoat": 6.92,
+  "HQM_Buttons": 16.61,
+  "HQM_Collar": 1.38
+ },
+ "waistcoat_inner_over_tape_mm": {
+  "min": 7.42,
+  "p10": 9.69,
+  "median": 17.5
+ },
+ "triangles": {
+  "HQM_Shirt": 6595,
+  "HQM_Waistcoat": 20582,
+  "HQM_Buttons": 1070,
+  "HQM_Collar": 1536
+ },
+ "where": {
+  "HQM_Shirt|HQM_Shirt": [],
+  "HQM_Shirt|HQM_Waistcoat": [],
+  "HQM_Shirt|HQM_Collar": [],
+  "HQM_Collar|HQM_Waistcoat": [],
+  "HQM_Waistcoat|HQM_Waistcoat": [],
+  "HQM_Shirt|HQM_Trousers": [],
+  "HQM_Waistcoat|HQM_Belt": [],
+  "HQM_Waistcoat|HQM_Buckle": []
+ }
+}

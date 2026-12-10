@@ -1,0 +1,126 @@
+{
+ "step": "import",
+ "source": "reference/game/vanilla/monocles/HUM_M_CLT_Headwear_Monocle/HUM_M_CLT_Headwear_Monocle.gltf",
+ "bind_vs_workbench_rest": {
+  "bones": 7,
+  "largest_mm": 0.0,
+  "bone": "Spine2_M"
+ },
+ "parts": {
+  "HQM_Monocle": {
+   "larian": "HUM_M_CLT_Headwear_Monocle_Mesh",
+   "vertices": 885,
+   "triangles": 1500,
+   "bones": [
+    "Head_M"
+   ],
+   "uv": [
+    "UVMap"
+   ],
+   "custom_normals": true,
+   "size_mm": [
+    42.8,
+    8.7,
+    34.0
+   ]
+  },
+  "HQM_Monocle_Lens": {
+   "larian": "HUM_M_CLT_Headwear_Monocle_Glass_Mesh",
+   "vertices": 49,
+   "triangles": 80,
+   "bones": [
+    "Head_M"
+   ],
+   "uv": [
+    "UVMap"
+   ],
+   "custom_normals": true,
+   "size_mm": [
+    32.1,
+    4.5,
+    31.9
+   ]
+  },
+  "HQM_MonocleCord": {
+   "larian": "HUM_M_CLT_Headwear_Monocle_Rope_Mesh",
+   "vertices": 1344,
+   "triangles": 672,
+   "bones": [
+    "Head_M",
+    "Chest_M",
+    "Neck_M"
+   ],
+   "uv": [
+    "UVMap"
+   ],
+   "custom_normals": true,
+   "size_mm": [
+    18.5,
+    35.8,
+    216.6
+   ]
+  },
+  "HQM_MonocleKnot": {
+   "larian": "HUM_M_CLT_Headwear_Monocle_Knot_Mesh",
+   "vertices": 171,
+   "triangles": 252,
+   "bones": [
+    "Head_M",
+    "Chest_M",
+    "Neck_M"
+   ],
+   "uv": [
+    "UVMap"
+   ],
+   "custom_normals": true,
+   "size_mm": [
+    5.2,
+    4.1,
+    4.4
+   ]
+  },
+  "HQM_MonocleEnd": {
+   "larian": "HUM_M_CLT_Headwear_Monocle_Rope_End_Mesh",
+   "vertices": 112,
+   "triangles": 194,
+   "bones": [
+    "Head_M",
+    "Chest_M",
+    "Neck_M"
+   ],
+   "uv": [
+    "UVMap"
+   ],
+   "custom_normals": true,
+   "size_mm": [
+    3.8,
+    3.3,
+    5.5
+   ]
+  }
+ },
+ "cord_cards": {
+  "triangles_long_in_u": 3,
+  "triangles_long_in_v": 669,
+  "card_mm_u": 1.06,
+  "card_mm_v": 10.08
+ },
+ "cord_uv_tile": {
+  "u": [
+   0.02,
+   0.2
+  ],
+  "v": [
+   0.3,
+   0.98
+  ],
+  "note": "each card's 0-1 square, scaled and moved"
+ },
+ "lens_second_bone": {
+  "vertex": 29,
+  "bone": "Neck_M",
+  "weight": 0.0078,
+  "inside_rim_mm": 0.52,
+  "edge_vertices": 16
+ }
+}

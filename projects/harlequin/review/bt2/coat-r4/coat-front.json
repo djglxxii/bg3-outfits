@@ -1,0 +1,816 @@
+{
+ "source": "reference\\game\\vanilla\\ftcc-ramona\\HUM_M_CLT_Jacket_C\\HUM_M_CLT_Jacket_C.gltf",
+ "clear_mm": 1.5,
+ "sigma_mm": 45.0,
+ "reach_mm": 45.0,
+ "left_front": {
+  "rounds": [
+   {
+    "round": 0,
+    "edge_move_mm_max": 34.9,
+    "still_short_mm_max": 6.0
+   },
+   {
+    "round": 1,
+    "edge_move_mm_max": 36.4,
+    "still_short_mm_max": 4.0
+   },
+   {
+    "round": 2,
+    "edge_move_mm_max": 36.8,
+    "still_short_mm_max": 2.5
+   }
+  ],
+  "fade_mm": 220.0,
+  "z_sigma_mm": 10.0,
+  "z_range": [
+   1.4,
+   1.7
+  ],
+  "vertices_moved_over_0_1mm": 396,
+  "largest_move_mm": 36.8,
+  "largest_at": [
+   0.04,
+   0.14,
+   1.58
+  ],
+  "edge_length_ratio": {
+   "min": 0.677,
+   "p1": 0.741,
+   "p99": 1.294,
+   "max": 1.519
+  },
+  "steepest_move_change_mm_per_cm": {
+   "max": 6.23,
+   "p99": 3.26
+  },
+  "worst_edges": [
+   {
+    "ratio": 1.52,
+    "length_mm": 2.4,
+    "at": [
+     0.14,
+     0.1,
+     1.6
+    ],
+    "moves_mm": [
+     22.4,
+     22.2
+    ],
+    "parts_big": [
+     true,
+     true
+    ]
+   },
+   {
+    "ratio": 0.68,
+    "length_mm": 2.2,
+    "at": [
+     0.12,
+     0.13,
+     1.55
+    ],
+    "moves_mm": [
+     20.9,
+     20.4
+    ],
+    "parts_big": [
+     true,
+     true
+    ]
+   },
+   {
+    "ratio": 0.69,
+    "length_mm": 30.9,
+    "at": [
+     0.07,
+     0.14,
+     1.53
+    ],
+    "moves_mm": [
+     18.1,
+     29.4
+    ],
+    "parts_big": [
+     true,
+     true
+    ]
+   },
+   {
+    "ratio": 1.44,
+    "length_mm": 18.7,
+    "at": [
+     0.12,
+     0.06,
+     1.66
+    ],
+    "moves_mm": [
+     21.1,
+     17.6
+    ],
+    "parts_big": [
+     true,
+     true
+    ]
+   },
+   {
+    "ratio": 0.7,
+    "length_mm": 5.1,
+    "at": [
+     0.12,
+     0.14,
+     1.55
+    ],
+    "moves_mm": [
+     20.2,
+     21.9
+    ],
+    "parts_big": [
+     true,
+     true
+    ]
+   },
+   {
+    "ratio": 0.7,
+    "length_mm": 5.1,
+    "at": [
+     0.12,
+     0.14,
+     1.55
+    ],
+    "moves_mm": [
+     21.9,
+     20.2
+    ],
+    "parts_big": [
+     true,
+     true
+    ]
+   },
+   {
+    "ratio": 0.7,
+    "length_mm": 4.5,
+    "at": [
+     0.12,
+     0.14,
+     1.55
+    ],
+    "moves_mm": [
+     22.0,
+     20.3
+    ],
+    "parts_big": [
+     true,
+     true
+    ]
+   },
+   {
+    "ratio": 0.7,
+    "length_mm": 4.7,
+    "at": [
+     0.12,
+     0.14,
+     1.56
+    ],
+    "moves_mm": [
+     22.4,
+     20.8
+    ],
+    "parts_big": [
+     true,
+     true
+    ]
+   },
+   {
+    "ratio": 1.42,
+    "length_mm": 6.8,
+    "at": [
+     0.04,
+     0.12,
+     1.58
+    ],
+    "moves_mm": [
+     35.9,
+     35.3
+    ],
+    "parts_big": [
+     true,
+     true
+    ]
+   },
+   {
+    "ratio": 1.4,
+    "length_mm": 13.1,
+    "at": [
+     0.07,
+     0.07,
+     1.65
+    ],
+    "moves_mm": [
+     26.9,
+     26.3
+    ],
+    "parts_big": [
+     true,
+     true
+    ]
+   },
+   {
+    "ratio": 1.39,
+    "length_mm": 32.6,
+    "at": [
+     0.1,
+     0.07,
+     1.65
+    ],
+    "moves_mm": [
+     25.9,
+     17.6
+    ],
+    "parts_big": [
+     true,
+     true
+    ]
+   },
+   {
+    "ratio": 0.72,
+    "length_mm": 23.5,
+    "at": [
+     0.17,
+     0.07,
+     1.59
+    ],
+    "moves_mm": [
+     14.9,
+     9.6
+    ],
+    "parts_big": [
+     true,
+     true
+    ]
+   }
+  ],
+  "by_height": [
+   {
+    "z": 1.43,
+    "his_left_edge_mm": {
+     "before": 52.5,
+     "after": 52.5
+    },
+    "his_right_edge_mm": 47.0,
+    "jabot_extent_mm": {
+     "his_left": 7.9,
+     "his_right": -0.2
+    },
+    "clear_of_jabot_mm": {
+     "his_left_before": 44.6,
+     "his_left_after": 44.6,
+     "his_right": 47.2
+    }
+   },
+   {
+    "z": 1.44,
+    "his_left_edge_mm": {
+     "before": 51.5,
+     "after": 51.5
+    },
+    "his_right_edge_mm": 47.0,
+    "jabot_extent_mm": {
+     "his_left": 8.0,
+     "his_right": 6.9
+    },
+    "clear_of_jabot_mm": {
+     "his_left_before": 43.5,
+     "his_left_after": 43.5,
+     "his_right": 40.1
+    }
+   },
+   {
+    "z": 1.45,
+    "his_left_edge_mm": {
+     "before": 50.5,
+     "after": 50.5
+    },
+    "his_right_edge_mm": 47.0,
+    "jabot_extent_mm": {
+     "his_left": 9.3,
+     "his_right": 8.8
+    },
+    "clear_of_jabot_mm": {
+     "his_left_before": 41.2,
+     "his_left_after": 41.2,
+     "his_right": 38.2
+    }
+   },
+   {
+    "z": 1.46,
+    "his_left_edge_mm": {
+     "before": 49.5,
+     "after": 50.5
+    },
+    "his_right_edge_mm": 47.0,
+    "jabot_extent_mm": {
+     "his_left": 11.8,
+     "his_right": 14.2
+    },
+    "clear_of_jabot_mm": {
+     "his_left_before": 37.7,
+     "his_left_after": 38.7,
+     "his_right": 32.8
+    }
+   },
+   {
+    "z": 1.47,
+    "his_left_edge_mm": {
+     "before": 48.5,
+     "after": 50.0
+    },
+    "his_right_edge_mm": 46.5,
+    "jabot_extent_mm": {
+     "his_left": 14.9,
+     "his_right": 15.2
+    },
+    "clear_of_jabot_mm": {
+     "his_left_before": 33.6,
+     "his_left_after": 35.1,
+     "his_right": 31.3
+    }
+   },
+   {
+    "z": 1.48,
+    "his_left_edge_mm": {
+     "before": 47.5,
+     "after": 49.5
+    },
+    "his_right_edge_mm": 46.5,
+    "jabot_extent_mm": {
+     "his_left": 16.1,
+     "his_right": 18.4
+    },
+    "clear_of_jabot_mm": {
+     "his_left_before": 31.4,
+     "his_left_after": 33.4,
+     "his_right": 28.1
+    }
+   },
+   {
+    "z": 1.49,
+    "his_left_edge_mm": {
+     "before": 46.5,
+     "after": 49.0
+    },
+    "his_right_edge_mm": 46.5,
+    "jabot_extent_mm": {
+     "his_left": 19.8,
+     "his_right": 23.2
+    },
+    "clear_of_jabot_mm": {
+     "his_left_before": 26.7,
+     "his_left_after": 29.2,
+     "his_right": 23.3
+    }
+   },
+   {
+    "z": 1.5,
+    "his_left_edge_mm": {
+     "before": 44.0,
+     "after": 50.5
+    },
+    "his_right_edge_mm": 46.5,
+    "jabot_extent_mm": {
+     "his_left": 23.3,
+     "his_right": 34.2
+    },
+    "clear_of_jabot_mm": {
+     "his_left_before": 20.7,
+     "his_left_after": 27.2,
+     "his_right": 12.3
+    }
+   },
+   {
+    "z": 1.51,
+    "his_left_edge_mm": {
+     "before": 41.5,
+     "after": 51.5
+    },
+    "his_right_edge_mm": 46.5,
+    "jabot_extent_mm": {
+     "his_left": 29.5,
+     "his_right": 35.8
+    },
+    "clear_of_jabot_mm": {
+     "his_left_before": 12.0,
+     "his_left_after": 22.0,
+     "his_right": 10.7
+    }
+   },
+   {
+    "z": 1.52,
+    "his_left_edge_mm": {
+     "before": 39.5,
+     "after": 53.0
+    },
+    "his_right_edge_mm": 46.0,
+    "jabot_extent_mm": {
+     "his_left": 36.7,
+     "his_right": 37.3
+    },
+    "clear_of_jabot_mm": {
+     "his_left_before": 2.8,
+     "his_left_after": 16.3,
+     "his_right": 8.7
+    }
+   },
+   {
+    "z": 1.53,
+    "his_left_edge_mm": {
+     "before": 36.5,
+     "after": 54.5
+    },
+    "his_right_edge_mm": 48.0,
+    "jabot_extent_mm": {
+     "his_left": 29.7,
+     "his_right": 36.5
+    },
+    "clear_of_jabot_mm": {
+     "his_left_before": 6.8,
+     "his_left_after": 24.8,
+     "his_right": 11.5
+    }
+   },
+   {
+    "z": 1.54,
+    "his_left_edge_mm": {
+     "before": 31.5,
+     "after": 55.5
+    },
+    "his_right_edge_mm": 49.5,
+    "jabot_extent_mm": {
+     "his_left": 37.5,
+     "his_right": 43.0
+    },
+    "clear_of_jabot_mm": {
+     "his_left_before": -6.0,
+     "his_left_after": 18.0,
+     "his_right": 6.5
+    }
+   },
+   {
+    "z": 1.55,
+    "his_left_edge_mm": {
+     "before": 29.5,
+     "after": 59.0
+    },
+    "his_right_edge_mm": 53.5,
+    "jabot_extent_mm": {
+     "his_left": 37.4,
+     "his_right": 47.3
+    },
+    "clear_of_jabot_mm": {
+     "his_left_before": -7.9,
+     "his_left_after": 21.6,
+     "his_right": 6.2
+    }
+   },
+   {
+    "z": 1.56,
+    "his_left_edge_mm": {
+     "before": 29.0,
+     "after": 63.0
+    },
+    "his_right_edge_mm": 60.0,
+    "jabot_extent_mm": {
+     "his_left": 32.6,
+     "his_right": 35.9
+    },
+    "clear_of_jabot_mm": {
+     "his_left_before": -3.6,
+     "his_left_after": 30.4,
+     "his_right": 24.1
+    }
+   },
+   {
+    "z": 1.57,
+    "his_left_edge_mm": {
+     "before": 31.0,
+     "after": 66.0
+    },
+    "his_right_edge_mm": 66.0,
+    "jabot_extent_mm": {
+     "his_left": 54.7,
+     "his_right": 56.2
+    },
+    "clear_of_jabot_mm": {
+     "his_left_before": -23.7,
+     "his_left_after": 11.3,
+     "his_right": 9.8
+    }
+   },
+   {
+    "z": 1.58,
+    "his_left_edge_mm": {
+     "before": 36.0,
+     "after": 71.0
+    },
+    "his_right_edge_mm": 70.5,
+    "jabot_extent_mm": {
+     "his_left": 59.7,
+     "his_right": 56.1
+    },
+    "clear_of_jabot_mm": {
+     "his_left_before": -23.7,
+     "his_left_after": 11.3,
+     "his_right": 14.4
+    }
+   },
+   {
+    "z": 1.59,
+    "his_left_edge_mm": {
+     "before": 42.5,
+     "after": 76.0
+    },
+    "his_right_edge_mm": 74.5,
+    "jabot_extent_mm": {
+     "his_left": 62.1,
+     "his_right": 50.8
+    },
+    "clear_of_jabot_mm": {
+     "his_left_before": -19.6,
+     "his_left_after": 13.9,
+     "his_right": 23.7
+    }
+   },
+   {
+    "z": 1.6,
+    "his_left_edge_mm": {
+     "before": 49.5,
+     "after": 80.5
+    },
+    "his_right_edge_mm": 78.0,
+    "jabot_extent_mm": {
+     "his_left": 61.7,
+     "his_right": 64.5
+    },
+    "clear_of_jabot_mm": {
+     "his_left_before": -12.2,
+     "his_left_after": 18.8,
+     "his_right": 13.5
+    }
+   },
+   {
+    "z": 1.61,
+    "his_left_edge_mm": {
+     "before": 55.0,
+     "after": 83.5
+    },
+    "his_right_edge_mm": 81.5,
+    "jabot_extent_mm": {
+     "his_left": 60.9,
+     "his_right": 67.1
+    },
+    "clear_of_jabot_mm": {
+     "his_left_before": -5.9,
+     "his_left_after": 22.6,
+     "his_right": 14.4
+    }
+   },
+   {
+    "z": 1.62,
+    "his_left_edge_mm": {
+     "before": 60.0,
+     "after": 85.0
+    },
+    "his_right_edge_mm": 84.0,
+    "jabot_extent_mm": {
+     "his_left": 57.5,
+     "his_right": 71.8
+    },
+    "clear_of_jabot_mm": {
+     "his_left_before": 2.5,
+     "his_left_after": 27.5,
+     "his_right": 12.2
+    }
+   },
+   {
+    "z": 1.63,
+    "his_left_edge_mm": {
+     "before": 65.5,
+     "after": 85.5
+    },
+    "his_right_edge_mm": 87.0,
+    "jabot_extent_mm": {
+     "his_left": -48.8,
+     "his_right": 72.1
+    },
+    "clear_of_jabot_mm": {
+     "his_left_before": 114.3,
+     "his_left_after": 134.3,
+     "his_right": 14.9
+    }
+   }
+  ],
+  "wall_gap": {
+   "faces": 3117,
+   "lost": 8,
+   "change_max_mm": 10.28,
+   "change_p95_mm": 0.54,
+   "change_p99_mm": 3.92,
+   "over_1mm_by_place_count_maxmm_maxratio": {
+    "collar": [
+     99,
+     10.3,
+     2.63
+    ],
+    "body back his left": [
+     1,
+     0.0,
+     0.71
+    ],
+    "body front his left": [
+     5,
+     3.6,
+     1.6
+    ],
+    "sleeve his left": [
+     6,
+     3.0,
+     1.68
+    ]
+   }
+  }
+ },
+ "fix_after_front": {
+  "rounds": [
+   {
+    "round": 0,
+    "poking": 633,
+    "needs": 765,
+    "largest_need_mm": 7.78,
+    "vertices_moved_over_0_1mm": 492
+   },
+   {
+    "round": 1,
+    "poking": 159,
+    "needs": 108,
+    "largest_need_mm": 2.0,
+    "vertices_moved_over_0_1mm": 357
+   },
+   {
+    "round": 2,
+    "poking": 149,
+    "needs": 12,
+    "largest_need_mm": 0.71,
+    "vertices_moved_over_0_1mm": 191
+   },
+   {
+    "round": 3,
+    "poking": 149,
+    "needs": 0,
+    "largest_need_mm": 0.0
+   }
+  ],
+  "clear_mm": 1.5,
+  "sigma_mm": 45.0,
+  "blur_mm": 22.5,
+  "left_unfixed": {
+   "words": [
+    "shirt sleeve",
+    "shirt cuff",
+    "shirt armpit"
+   ],
+   "largest_need_mm_by_place": {
+    "shirt cuff his right": 24.7,
+    "shirt sleeve his left": 28.2,
+    "shirt armpit his left": 23.4,
+    "shirt cuff his left": 1.2,
+    "shirt sleeve his right": 32.3,
+    "shirt armpit his right": 24.2
+   }
+  },
+  "vertices_moved_over_0_1mm": 498,
+  "vertices_moved_over_1mm": 347,
+  "largest_mm": 8.2,
+  "largest_at": [
+   0.1,
+   0.04,
+   1.62
+  ],
+  "largest_place": "collar",
+  "largest_by_place": {
+   "collar": 8.2,
+   "body front his left": 4.7,
+   "sleeve his left": 3.9
+  },
+  "steepest_move_change_mm_per_cm": 1.25,
+  "buttons_and_ornaments": {
+   "parts": 18,
+   "farthest_off_the_coat_mm": {
+    "before": 6.96,
+    "after": 6.96
+   }
+  },
+  "move_change_p99_mm_per_cm": 0.62,
+  "wall_gap": {
+   "inner_faces_with_outer_behind": 3127,
+   "gap_before_mm_median": 4.86,
+   "change_max_mm": 3.25,
+   "change_p95_mm": 0.06,
+   "change_p99_mm": 0.41,
+   "faces_changed_over_1mm_by_place": {
+    "collar": [
+     9,
+     3.2
+    ]
+   },
+   "worst_at": [
+    0.16,
+    0.08,
+    1.62
+   ],
+   "lost_outer_behind": 0
+  }
+ },
+ "rest_after_front": {
+  "suit_outside_coat_inner_face": {
+   "HQM_Shirt": {
+    "vertices": 149,
+    "max_mm": 30.8,
+    "worst": "shirt sleeve his right",
+    "worst_at": [
+     -0.22,
+     0.0,
+     1.42
+    ],
+    "by_place": {
+     "shirt sleeve his right": [
+      17,
+      30.8
+     ],
+     "shirt sleeve his left": [
+      15,
+      26.7
+     ],
+     "shirt cuff his right": [
+      1,
+      23.2
+     ],
+     "shirt armpit his right": [
+      61,
+      22.7
+     ],
+     "shirt armpit his left": [
+      55,
+      21.9
+     ]
+    }
+   }
+  },
+  "coat_x_suit_triangle_pairs": {
+   "HQM_Shirt": {
+    "pairs": 595,
+    "where": {
+     "sleeve his left": 206,
+     "sleeve his right": 198,
+     "sleeve his left cuff": 54,
+     "sleeve his right cuff": 53,
+     "body back his right": 35,
+     "body back his left": 25,
+     "body front his right": 13,
+     "body front his left": 11
+    }
+   }
+  },
+  "skirt_x_trousers_boots_pairs": {},
+  "skirt_legs_outside_coat": {},
+  "coat_self_pairs": {
+   "pairs": 471,
+   "where": {
+    "skirt front his right": 174,
+    "body front his right": 107,
+    "sleeve his left cuff": 84,
+    "sleeve his right cuff": 65,
+    "collar": 29,
+    "sleeve his right": 7,
+    "sleeve his left": 5
+   }
+  },
+  "coat_x_visible_body": {
+   "pairs": 94,
+   "where": {
+    "sleeve his left cuff": 47,
+    "sleeve his right cuff": 47
+   },
+   "inside": {
+    "vertices": 2,
+    "max_mm": 27.2,
+    "worst": "sleeve his right cuff",
+    "worst_at": [
+     -0.58,
+     0.04,
+     1.3
+    ]
+   }
+  }
+ },
+ "seconds": 2.6
+}

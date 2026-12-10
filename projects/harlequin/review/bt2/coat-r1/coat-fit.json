@@ -1,0 +1,583 @@
+{
+ "source": "reference\\game\\vanilla\\ftcc-ramona\\HUM_M_CLT_Jacket_C\\HUM_M_CLT_Jacket_C.gltf",
+ "clear_mm": 1.5,
+ "sigma_mm": 45.0,
+ "reach_mm": 45.0,
+ "bind_vs_workbench_rest": {
+  "bones": 35,
+  "largest_mm": 2.41,
+  "bone": "RingFinger0_L"
+ },
+ "coat": {
+  "vertices": 5988,
+  "triangles": 10082,
+  "joints": 35,
+  "uv": [
+   "UVMap"
+  ],
+  "colours": [
+   "Color"
+  ],
+  "custom_normals": true,
+  "hem_z": 0.278,
+  "top_z": 1.738
+ },
+ "rest_larian": {
+  "suit_outside_coat_inner_face": {
+   "HQM_Shirt": {
+    "vertices": 1315,
+    "max_mm": 37.3,
+    "worst": "shirt sleeve his right",
+    "worst_at": [
+     -0.22,
+     0.0,
+     1.42
+    ],
+    "by_place": {
+     "shirt sleeve his right": [
+      145,
+      37.3
+     ],
+     "shirt sleeve his left": [
+      158,
+      34.9
+     ],
+     "shirt cuff his left": [
+      253,
+      31.1
+     ],
+     "shirt cuff his right": [
+      229,
+      30.2
+     ],
+     "shirt armpit his right": [
+      150,
+      26.8
+     ],
+     "shirt armpit his left": [
+      161,
+      24.9
+     ],
+     "shirt body": [
+      172,
+      10.2
+     ],
+     "shirt neck": [
+      47,
+      5.7
+     ]
+    }
+   },
+   "HQM_Collar": {
+    "vertices": 141,
+    "max_mm": 15.7,
+    "worst": "stock (shirt collar)",
+    "worst_at": [
+     0.04,
+     -0.06,
+     1.7
+    ],
+    "by_place": {
+     "stock (shirt collar)": [
+      141,
+      15.7
+     ]
+    }
+   },
+   "HQM_Waistcoat": {
+    "vertices": 13385,
+    "max_mm": 15.3,
+    "worst": "waistcoat front",
+    "worst_at": [
+     0.08,
+     0.14,
+     1.12
+    ],
+    "by_place": {
+     "waistcoat front": [
+      4502,
+      15.3
+     ],
+     "waistcoat back": [
+      6473,
+      15.3
+     ],
+     "waistcoat side his right": [
+      1042,
+      10.9
+     ],
+     "waistcoat side his left": [
+      1368,
+      10.6
+     ]
+    }
+   },
+   "HQM_Cravat": {
+    "vertices": 88,
+    "max_mm": 38.9,
+    "worst": "jabot",
+    "worst_at": [
+     0.02,
+     0.16,
+     1.56
+    ],
+    "by_place": {
+     "jabot": [
+      88,
+      38.9
+     ]
+    }
+   },
+   "HQM_Trousers": {
+    "vertices": 13,
+    "max_mm": 5.6,
+    "worst": "trousers waist his left",
+    "worst_at": [
+     0.12,
+     -0.06,
+     1.16
+    ],
+    "by_place": {
+     "trousers waist his left": [
+      6,
+      5.6
+     ],
+     "trousers waist his right": [
+      6,
+      2.2
+     ],
+     "trousers seat/hips his left": [
+      1,
+      0.4
+     ]
+    }
+   },
+   "HQM_Waistband": {
+    "vertices": 387,
+    "max_mm": 8.5,
+    "worst": "trousers waist his left",
+    "worst_at": [
+     0.14,
+     -0.06,
+     1.16
+    ],
+    "by_place": {
+     "trousers waist his left": [
+      222,
+      8.5
+     ],
+     "trousers waist his right": [
+      165,
+      5.5
+     ]
+    }
+   },
+   "HQM_Belt": {
+    "vertices": 1017,
+    "max_mm": 15.7,
+    "worst": "belt",
+    "worst_at": [
+     0.0,
+     -0.1,
+     1.16
+    ],
+    "by_place": {
+     "belt": [
+      1017,
+      15.7
+     ]
+    }
+   }
+  },
+  "coat_x_suit_triangle_pairs": {
+   "HQM_Shirt": {
+    "pairs": 4294,
+    "where": {
+     "sleeve his right cuff": 983,
+     "sleeve his left cuff": 791,
+     "sleeve his right": 709,
+     "sleeve his left": 642,
+     "body back his left": 321,
+     "body front his left": 308,
+     "body back his right": 270,
+     "collar": 202,
+     "body front his right": 68
+    }
+   },
+   "HQM_Collar": {
+    "pairs": 230,
+    "where": {
+     "collar": 230
+    }
+   },
+   "HQM_Waistcoat": {
+    "pairs": 7522,
+    "where": {
+     "collar": 2074,
+     "body front his left": 1560,
+     "body front his right": 1540,
+     "body back his right": 1232,
+     "body back his left": 1116
+    }
+   },
+   "HQM_Cravat": {
+    "pairs": 226,
+    "where": {
+     "collar": 226
+    }
+   },
+   "HQM_Trousers": {
+    "pairs": 96,
+    "where": {
+     "body back his right": 40,
+     "body back his left": 38,
+     "body front his left": 10,
+     "skirt front his left": 8
+    }
+   },
+   "HQM_Waistband": {
+    "pairs": 567,
+    "where": {
+     "body back his left": 257,
+     "body back his right": 226,
+     "body front his left": 84
+    }
+   },
+   "HQM_Belt": {
+    "pairs": 895,
+    "where": {
+     "body front his left": 317,
+     "body back his right": 272,
+     "body back his left": 261,
+     "body front his right": 42,
+     "skirt front his left": 3
+    }
+   }
+  },
+  "skirt_x_trousers_boots_pairs": {
+   "HQM_Trousers": 8
+  },
+  "skirt_legs_outside_coat": {
+   "HQM_Trousers": {
+    "vertices": 13,
+    "max_mm": 5.6,
+    "worst": "trousers waist his left",
+    "worst_at": [
+     0.12,
+     -0.06,
+     1.16
+    ],
+    "by_place": {
+     "trousers waist his left": [
+      6,
+      5.6
+     ],
+     "trousers waist his right": [
+      6,
+      2.2
+     ],
+     "trousers seat/hips his left": [
+      1,
+      0.4
+     ]
+    }
+   },
+   "HQM_Waistband": {
+    "vertices": 387,
+    "max_mm": 8.5,
+    "worst": "trousers waist his left",
+    "worst_at": [
+     0.14,
+     -0.06,
+     1.16
+    ],
+    "by_place": {
+     "trousers waist his left": [
+      222,
+      8.5
+     ],
+     "trousers waist his right": [
+      165,
+      5.5
+     ]
+    }
+   }
+  },
+  "coat_self_pairs": {
+   "pairs": 439,
+   "where": {
+    "skirt front his right": 174,
+    "body front his right": 109,
+    "sleeve his left cuff": 78,
+    "sleeve his right cuff": 78
+   }
+  },
+  "coat_x_visible_body": {
+   "pairs": 202,
+   "where": {
+    "sleeve his left cuff": 142,
+    "sleeve his right cuff": 60
+   },
+   "inside": {
+    "vertices": 11,
+    "max_mm": 28.3,
+    "worst": "sleeve his right cuff",
+    "worst_at": [
+     -0.58,
+     0.06,
+     1.3
+    ]
+   }
+  }
+ },
+ "left_unfixed": [
+  "shirt sleeve",
+  "shirt cuff",
+  "shirt armpit",
+  "jabot"
+ ],
+ "fix": {
+  "rounds": [
+   {
+    "round": 0,
+    "poking": 16346,
+    "needs": 17276,
+    "largest_need_mm": 17.23,
+    "vertices_moved_over_0_1mm": 2333
+   },
+   {
+    "round": 1,
+    "poking": 1591,
+    "needs": 1933,
+    "largest_need_mm": 11.9,
+    "vertices_moved_over_0_1mm": 1956
+   },
+   {
+    "round": 2,
+    "poking": 994,
+    "needs": 207,
+    "largest_need_mm": 4.56,
+    "vertices_moved_over_0_1mm": 1485
+   },
+   {
+    "round": 3,
+    "poking": 960,
+    "needs": 39,
+    "largest_need_mm": 2.51,
+    "vertices_moved_over_0_1mm": 728
+   },
+   {
+    "round": 4,
+    "poking": 954,
+    "needs": 6,
+    "largest_need_mm": 1.43,
+    "vertices_moved_over_0_1mm": 163
+   },
+   {
+    "round": 5,
+    "poking": 954,
+    "needs": 3,
+    "largest_need_mm": 0.81,
+    "vertices_moved_over_0_1mm": 40
+   },
+   {
+    "round": 6,
+    "poking": 954,
+    "needs": 2,
+    "largest_need_mm": 0.46,
+    "vertices_moved_over_0_1mm": 28
+   },
+   {
+    "round": 7,
+    "poking": 954,
+    "needs": 0,
+    "largest_need_mm": 0.0
+   }
+  ],
+  "clear_mm": 1.5,
+  "sigma_mm": 45.0,
+  "blur_mm": 22.5,
+  "left_unfixed": {
+   "words": [
+    "shirt sleeve",
+    "shirt cuff",
+    "shirt armpit",
+    "jabot"
+   ],
+   "largest_need_mm_by_place": {
+    "shirt cuff his right": 31.7,
+    "shirt sleeve his right": 38.8,
+    "shirt cuff his left": 32.6,
+    "shirt armpit his left": 26.4,
+    "shirt sleeve his left": 36.4,
+    "shirt armpit his right": 28.3,
+    "jabot": 40.4
+   }
+  },
+  "vertices_moved_over_0_1mm": 2340,
+  "vertices_moved_over_1mm": 2057,
+  "largest_mm": 26.3,
+  "largest_at": [
+   0.04,
+   -0.06,
+   1.68
+  ],
+  "largest_place": "collar",
+  "largest_by_place": {
+   "collar": 26.3,
+   "body back his right": 17.6,
+   "body front his left": 17.2,
+   "body back his left": 15.4,
+   "sleeve his left": 13.3,
+   "body front his right": 12.3,
+   "sleeve his right": 7.7,
+   "skirt front his left": 7.6,
+   "skirt back his left": 2.9,
+   "skirt front his right": 2.2,
+   "skirt back his right": 2.2
+  },
+  "steepest_move_change_mm_per_cm": 5.64,
+  "buttons_and_ornaments": {
+   "parts": 18,
+   "farthest_off_the_coat_mm": {
+    "before": 3.84,
+    "after": 3.84
+   }
+  },
+  "move_change_p99_mm_per_cm": 1.98,
+  "wall_gap": {
+   "inner_faces_with_outer_behind": 3144,
+   "gap_before_mm_median": 4.88,
+   "change_max_mm": 6.84,
+   "change_p95_mm": 0.39,
+   "change_p99_mm": 1.23,
+   "faces_changed_over_1mm_by_place": {
+    "collar": [
+     23,
+     6.8
+    ],
+    "body front his right": [
+     4,
+     5.0
+    ],
+    "body front his left": [
+     7,
+     2.5
+    ]
+   },
+   "worst_at": [
+    -0.06,
+    -0.04,
+    1.72
+   ],
+   "lost_outer_behind": 6
+  }
+ },
+ "rest_after_fix": {
+  "suit_outside_coat_inner_face": {
+   "HQM_Shirt": {
+    "vertices": 897,
+    "max_mm": 31.1,
+    "worst": "shirt cuff his left",
+    "worst_at": [
+     0.64,
+     0.04,
+     1.34
+    ],
+    "by_place": {
+     "shirt cuff his left": [
+      253,
+      31.1
+     ],
+     "shirt sleeve his right": [
+      144,
+      30.8
+     ],
+     "shirt cuff his right": [
+      229,
+      30.2
+     ],
+     "shirt sleeve his left": [
+      153,
+      26.7
+     ],
+     "shirt armpit his right": [
+      62,
+      22.7
+     ],
+     "shirt armpit his left": [
+      56,
+      21.9
+     ]
+    }
+   },
+   "HQM_Cravat": {
+    "vertices": 57,
+    "max_mm": 27.8,
+    "worst": "jabot",
+    "worst_at": [
+     0.02,
+     0.16,
+     1.56
+    ],
+    "by_place": {
+     "jabot": [
+      57,
+      27.8
+     ]
+    }
+   }
+  },
+  "coat_x_suit_triangle_pairs": {
+   "HQM_Shirt": {
+    "pairs": 3252,
+    "where": {
+     "sleeve his right cuff": 983,
+     "sleeve his left cuff": 791,
+     "sleeve his right": 744,
+     "sleeve his left": 650,
+     "body back his right": 35,
+     "body back his left": 25,
+     "body front his right": 13,
+     "body front his left": 11
+    }
+   },
+   "HQM_Cravat": {
+    "pairs": 156,
+    "where": {
+     "collar": 140,
+     "body front his left": 16
+    }
+   }
+  },
+  "skirt_x_trousers_boots_pairs": {},
+  "skirt_legs_outside_coat": {},
+  "coat_self_pairs": {
+   "pairs": 437,
+   "where": {
+    "skirt front his right": 174,
+    "body front his right": 107,
+    "sleeve his left cuff": 78,
+    "sleeve his right cuff": 78
+   }
+  },
+  "coat_x_visible_body": {
+   "pairs": 202,
+   "where": {
+    "sleeve his left cuff": 142,
+    "sleeve his right cuff": 60
+   },
+   "inside": {
+    "vertices": 11,
+    "max_mm": 28.3,
+    "worst": "sleeve his right cuff",
+    "worst_at": [
+     -0.58,
+     0.06,
+     1.3
+    ]
+   }
+  }
+ },
+ "seconds": 4.3
+}

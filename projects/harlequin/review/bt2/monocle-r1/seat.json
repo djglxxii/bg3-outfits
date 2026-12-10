@@ -1,0 +1,1845 @@
+{
+ "monocle": "reference/game/vanilla/monocles/HUM_M_CLT_Headwear_Monocle/HUM_M_CLT_Headwear_Monocle.gltf",
+ "lens_centre_m": [
+  -0.0337,
+  0.1255,
+  1.8147
+ ],
+ "lens_normal": [
+  -0.038,
+  0.994,
+  -0.106
+ ],
+ "targets_mm": {
+  "embed_max": 2.0,
+  "float_max": 8.0
+ },
+ "heads": 28,
+ "before": {
+  "by_race": {
+   "human": {
+    "heads": 9,
+    "worst_embed_mm": 5.9,
+    "worst_float_mm": 0.4,
+    "worst_hold_gap_mm": 4.2,
+    "lens_centre_off_pupil_axis_mm": [
+     3.3,
+     7.0
+    ],
+    "median_clearance_mm": 5.4,
+    "heads_embedding": 7,
+    "brow_gap_mm": [
+     -5.9,
+     4.2
+    ],
+    "cheek_gap_mm": [
+     -0.1,
+     3.8
+    ],
+    "lens_to_eyeball_mm": [
+     6.5,
+     11.4
+    ],
+    "lens_to_lashes_mm": [
+     -10.8,
+     3.6
+    ],
+    "lash_vertices_past_lens_back": 66
+   },
+   "half-elf": {
+    "heads": 6,
+    "worst_embed_mm": 5.7,
+    "worst_float_mm": 0.0,
+    "worst_hold_gap_mm": 4.2,
+    "lens_centre_off_pupil_axis_mm": [
+     2.1,
+     5.8
+    ],
+    "median_clearance_mm": 6.2,
+    "heads_embedding": 6,
+    "brow_gap_mm": [
+     -5.7,
+     -0.9
+    ],
+    "cheek_gap_mm": [
+     1.4,
+     4.2
+    ],
+    "lens_to_eyeball_mm": [
+     9.2,
+     11.2
+    ],
+    "lens_to_lashes_mm": [
+     -8.7,
+     3.4
+    ],
+    "lash_vertices_past_lens_back": 10
+   },
+   "elf (and drow)": {
+    "heads": 7,
+    "worst_embed_mm": 8.8,
+    "worst_float_mm": 1.1,
+    "worst_hold_gap_mm": 4.0,
+    "lens_centre_off_pupil_axis_mm": [
+     1.7,
+     8.2
+    ],
+    "median_clearance_mm": 4.2,
+    "heads_embedding": 6,
+    "brow_gap_mm": [
+     -8.8,
+     1.6
+    ],
+    "cheek_gap_mm": [
+     -3.9,
+     4.0
+    ],
+    "lens_to_eyeball_mm": [
+     2.9,
+     11.7
+    ],
+    "lens_to_lashes_mm": [
+     -18.9,
+     4.4
+    ],
+    "lash_vertices_past_lens_back": 185
+   },
+   "tiefling": {
+    "heads": 6,
+    "worst_embed_mm": 8.8,
+    "worst_float_mm": 0.0,
+    "worst_hold_gap_mm": 2.7,
+    "lens_centre_off_pupil_axis_mm": [
+     1.2,
+     3.8
+    ],
+    "median_clearance_mm": 4.1,
+    "heads_embedding": 6,
+    "brow_gap_mm": [
+     -8.8,
+     -3.1
+    ],
+    "cheek_gap_mm": [
+     -0.5,
+     2.7
+    ],
+    "lens_to_eyeball_mm": [
+     5.9,
+     9.9
+    ],
+    "lens_to_lashes_mm": [
+     -13.4,
+     -9.7
+    ],
+    "lash_vertices_past_lens_back": 93
+   }
+  },
+  "heads": {
+   "ELF_M_NKD_Head_B": {
+    "race": "ELF_M",
+    "embed": 8.75954981893301,
+    "float": 0.0,
+    "least": -8.75954981893301,
+    "median": 4.155268426984549,
+    "inside_share": 0.279,
+    "least_at_mm": [
+     9.7,
+     -2.3,
+     14.9
+    ],
+    "brow": -8.75954981893301,
+    "cheek": 0.6461709272116423,
+    "lens_to_eyeball": 7.1,
+    "lens_to_lashes": -12.8,
+    "lashes_past_lens_back": 65,
+    "eye_centre_to_lens_centre": 18.5,
+    "lens_off_eye_axis": 3.0,
+    "lens_off_eye_xz_mm": [
+     -3.0,
+     -0.2
+    ]
+   },
+   "ELF_M_NKD_Head_C": {
+    "race": "ELF_M",
+    "embed": 4.403826780617237,
+    "float": 0.0,
+    "least": -4.403826780617237,
+    "median": 6.146440748125315,
+    "inside_share": 0.201,
+    "least_at_mm": [
+     9.8,
+     -2.0,
+     15.0
+    ],
+    "brow": -4.403826780617237,
+    "cheek": 3.266508225351572,
+    "lens_to_eyeball": 10.5,
+    "lens_to_lashes": -7.1,
+    "lashes_past_lens_back": 7,
+    "eye_centre_to_lens_centre": 22.3,
+    "lens_off_eye_axis": 5.4,
+    "lens_off_eye_xz_mm": [
+     -1.9,
+     -5.1
+    ]
+   },
+   "ELF_M_NKD_Head_D": {
+    "race": "ELF_M",
+    "embed": 5.067541729658842,
+    "float": 0.0,
+    "least": -5.067541729658842,
+    "median": 3.8496002089232206,
+    "inside_share": 0.184,
+    "least_at_mm": [
+     11.2,
+     -2.6,
+     14.2
+    ],
+    "brow": -5.067541729658842,
+    "cheek": -0.031047205993672833,
+    "lens_to_eyeball": 7.2,
+    "lens_to_lashes": -11.3,
+    "lashes_past_lens_back": 42,
+    "eye_centre_to_lens_centre": 19.4,
+    "lens_off_eye_axis": 5.0,
+    "lens_off_eye_xz_mm": [
+     -2.2,
+     -4.5
+    ]
+   },
+   "ELF_M_NKD_Head_E": {
+    "race": "ELF_M",
+    "embed": 0.0,
+    "float": 1.0658552637323737,
+    "least": 1.0658552637323737,
+    "median": 5.778608378022909,
+    "inside_share": 0.0,
+    "least_at_mm": [
+     5.7,
+     -6.4,
+     -13.2
+    ],
+    "brow": 1.579650561325252,
+    "cheek": 1.0658552637323737,
+    "lens_to_eyeball": 9.7,
+    "lens_to_lashes": -6.0,
+    "lashes_past_lens_back": 5,
+    "eye_centre_to_lens_centre": 22.1,
+    "lens_off_eye_axis": 8.2,
+    "lens_off_eye_xz_mm": [
+     -2.8,
+     -7.7
+    ]
+   },
+   "ELF_M_NKD_Head_F": {
+    "race": "ELF_M",
+    "embed": 5.78415347263217,
+    "float": 0.0,
+    "least": -5.78415347263217,
+    "median": 6.43222825601697,
+    "inside_share": 0.195,
+    "least_at_mm": [
+     11.2,
+     -2.6,
+     14.2
+    ],
+    "brow": -5.78415347263217,
+    "cheek": 4.006585571914911,
+    "lens_to_eyeball": 11.7,
+    "lens_to_lashes": 4.4,
+    "lashes_past_lens_back": 0,
+    "eye_centre_to_lens_centre": 23.1,
+    "lens_off_eye_axis": 3.5,
+    "lens_off_eye_xz_mm": [
+     -2.9,
+     -1.9
+    ]
+   },
+   "ELF_M_NKD_Head_G": {
+    "race": "ELF_M",
+    "embed": 5.404834635555744,
+    "float": 0.0,
+    "least": -5.404834635555744,
+    "median": 1.2604115763679147,
+    "inside_share": 0.365,
+    "least_at_mm": [
+     11.2,
+     -2.6,
+     14.2
+    ],
+    "brow": -5.404834635555744,
+    "cheek": -3.9267539978027344,
+    "lens_to_eyeball": 2.9,
+    "lens_to_lashes": -13.7,
+    "lashes_past_lens_back": 185,
+    "eye_centre_to_lens_centre": 14.4,
+    "lens_off_eye_axis": 1.7,
+    "lens_off_eye_xz_mm": [
+     -1.0,
+     1.4
+    ]
+   },
+   "ELF_M_NKD_Head_H": {
+    "race": "ELF_M",
+    "embed": 6.635977886617184,
+    "float": 0.0,
+    "least": -6.635977886617184,
+    "median": 3.6333317402750254,
+    "inside_share": 0.238,
+    "least_at_mm": [
+     12.1,
+     -2.5,
+     13.3
+    ],
+    "brow": -6.635977886617184,
+    "cheek": -0.3576906456146389,
+    "lens_to_eyeball": 7.0,
+    "lens_to_lashes": -18.9,
+    "lashes_past_lens_back": 48,
+    "eye_centre_to_lens_centre": 21.0,
+    "lens_off_eye_axis": 7.2,
+    "lens_off_eye_xz_mm": [
+     -3.9,
+     6.1
+    ]
+   },
+   "HEL_M_NKD_Head_A": {
+    "race": "HEL_M",
+    "embed": 3.2355107832700014,
+    "float": 0.0,
+    "least": -3.2355107832700014,
+    "median": 6.197609473019838,
+    "inside_share": 0.146,
+    "least_at_mm": [
+     9.8,
+     -2.0,
+     15.0
+    ],
+    "brow": -3.2355107832700014,
+    "cheek": 2.8668935410678387,
+    "lens_to_eyeball": 10.0,
+    "lens_to_lashes": 2.7,
+    "lashes_past_lens_back": 1,
+    "eye_centre_to_lens_centre": 21.5,
+    "lens_off_eye_axis": 4.3,
+    "lens_off_eye_xz_mm": [
+     -2.7,
+     -3.3
+    ]
+   },
+   "HEL_M_NKD_Head_B": {
+    "race": "HEL_M",
+    "embed": 2.056027529761195,
+    "float": 0.0,
+    "least": -2.056027529761195,
+    "median": 7.007451727986336,
+    "inside_share": 0.069,
+    "least_at_mm": [
+     11.3,
+     -2.3,
+     14.3
+    ],
+    "brow": -2.056027529761195,
+    "cheek": 3.475140081718564,
+    "lens_to_eyeball": 10.3,
+    "lens_to_lashes": 2.5,
+    "lashes_past_lens_back": 0,
+    "eye_centre_to_lens_centre": 21.7,
+    "lens_off_eye_axis": 4.5,
+    "lens_off_eye_xz_mm": [
+     -2.1,
+     -4.0
+    ]
+   },
+   "HEL_M_NKD_Head_C": {
+    "race": "HEL_M",
+    "embed": 3.746571484953165,
+    "float": 0.0,
+    "least": -3.746571484953165,
+    "median": 5.286648869514465,
+    "inside_share": 0.12,
+    "least_at_mm": [
+     11.2,
+     -2.6,
+     14.2
+    ],
+    "brow": -3.746571484953165,
+    "cheek": 1.435107085853815,
+    "lens_to_eyeball": 9.8,
+    "lens_to_lashes": -8.7,
+    "lashes_past_lens_back": 4,
+    "eye_centre_to_lens_centre": 21.2,
+    "lens_off_eye_axis": 4.0,
+    "lens_off_eye_xz_mm": [
+     -1.2,
+     -3.8
+    ]
+   },
+   "HEL_M_NKD_Head_D": {
+    "race": "HEL_M",
+    "embed": 3.0021488200873137,
+    "float": 0.0,
+    "least": -3.0021488200873137,
+    "median": 5.157266277819872,
+    "inside_share": 0.16,
+    "least_at_mm": [
+     7.5,
+     -2.0,
+     15.5
+    ],
+    "brow": -3.0021488200873137,
+    "cheek": 2.0617840345948935,
+    "lens_to_eyeball": 9.2,
+    "lens_to_lashes": -7.0,
+    "lashes_past_lens_back": 10,
+    "eye_centre_to_lens_centre": 20.6,
+    "lens_off_eye_axis": 5.8,
+    "lens_off_eye_xz_mm": [
+     -2.1,
+     -5.4
+    ]
+   },
+   "HEL_M_NKD_Head_E": {
+    "race": "HEL_M",
+    "embed": 0.8822047966532409,
+    "float": 0.0,
+    "least": -0.8822047966532409,
+    "median": 7.645624224096537,
+    "inside_share": 0.035,
+    "least_at_mm": [
+     11.3,
+     -2.3,
+     14.3
+    ],
+    "brow": -0.8822047966532409,
+    "cheek": 4.037755075842142,
+    "lens_to_eyeball": 11.2,
+    "lens_to_lashes": 3.4,
+    "lashes_past_lens_back": 0,
+    "eye_centre_to_lens_centre": 22.6,
+    "lens_off_eye_axis": 4.8,
+    "lens_off_eye_xz_mm": [
+     -2.4,
+     -4.2
+    ]
+   },
+   "HEL_M_NKD_Head_F": {
+    "race": "HEL_M",
+    "embed": 5.655768793076277,
+    "float": 0.0,
+    "least": -5.655768793076277,
+    "median": 6.2494720332324505,
+    "inside_share": 0.212,
+    "least_at_mm": [
+     11.2,
+     -2.6,
+     14.2
+    ],
+    "brow": -5.655768793076277,
+    "cheek": 4.213412292301655,
+    "lens_to_eyeball": 11.0,
+    "lens_to_lashes": 2.9,
+    "lashes_past_lens_back": 0,
+    "eye_centre_to_lens_centre": 22.4,
+    "lens_off_eye_axis": 2.1,
+    "lens_off_eye_xz_mm": [
+     1.7,
+     -1.2
+    ]
+   },
+   "HUM_M_NKD_Head_A": {
+    "race": "HUM_M",
+    "embed": 2.2935019806027412,
+    "float": 0.0,
+    "least": -2.2935019806027412,
+    "median": 5.3652687929570675,
+    "inside_share": 0.112,
+    "least_at_mm": [
+     9.8,
+     -2.0,
+     15.0
+    ],
+    "brow": -2.2935019806027412,
+    "cheek": 2.4639975745230913,
+    "lens_to_eyeball": 8.9,
+    "lens_to_lashes": -8.3,
+    "lashes_past_lens_back": 25,
+    "eye_centre_to_lens_centre": 20.3,
+    "lens_off_eye_axis": 5.0,
+    "lens_off_eye_xz_mm": [
+     -3.4,
+     -3.7
+    ]
+   },
+   "HUM_M_NKD_Head_B": {
+    "race": "HUM_M",
+    "embed": 0.0,
+    "float": 0.37802421138621867,
+    "least": 0.37802421138621867,
+    "median": 7.9435789957642555,
+    "inside_share": 0.0,
+    "least_at_mm": [
+     9.5,
+     -5.4,
+     -12.7
+    ],
+    "brow": 4.219616763293743,
+    "cheek": 0.37802421138621867,
+    "lens_to_eyeball": 9.9,
+    "lens_to_lashes": -4.8,
+    "lashes_past_lens_back": 8,
+    "eye_centre_to_lens_centre": 21.7,
+    "lens_off_eye_axis": 6.5,
+    "lens_off_eye_xz_mm": [
+     -1.7,
+     -6.3
+    ]
+   },
+   "HUM_M_NKD_Head_C": {
+    "race": "HUM_M",
+    "embed": 3.5364485811442137,
+    "float": 0.0,
+    "least": -3.5364485811442137,
+    "median": 4.052344709634781,
+    "inside_share": 0.119,
+    "least_at_mm": [
+     11.2,
+     -2.6,
+     14.2
+    ],
+    "brow": -3.5364485811442137,
+    "cheek": 0.11467970762168989,
+    "lens_to_eyeball": 6.5,
+    "lens_to_lashes": -9.5,
+    "lashes_past_lens_back": 66,
+    "eye_centre_to_lens_centre": 17.9,
+    "lens_off_eye_axis": 4.0,
+    "lens_off_eye_xz_mm": [
+     -2.7,
+     -2.9
+    ]
+   },
+   "HUM_M_NKD_Head_D": {
+    "race": "HUM_M",
+    "embed": 0.0,
+    "float": 0.32492520404048264,
+    "least": 0.32492520404048264,
+    "median": 5.653316155076027,
+    "inside_share": 0.0,
+    "least_at_mm": [
+     5.6,
+     -6.5,
+     -12.9
+    ],
+    "brow": 0.48446477740071714,
+    "cheek": 0.32492520404048264,
+    "lens_to_eyeball": 8.4,
+    "lens_to_lashes": -5.9,
+    "lashes_past_lens_back": 28,
+    "eye_centre_to_lens_centre": 20.4,
+    "lens_off_eye_axis": 7.0,
+    "lens_off_eye_xz_mm": [
+     -2.2,
+     -6.6
+    ]
+   },
+   "HUM_M_NKD_Head_E": {
+    "race": "HUM_M",
+    "embed": 5.90531574562192,
+    "float": 0.0,
+    "least": -5.90531574562192,
+    "median": 4.594286438077688,
+    "inside_share": 0.211,
+    "least_at_mm": [
+     7.5,
+     -2.0,
+     15.5
+    ],
+    "brow": -5.90531574562192,
+    "cheek": 1.6031740233302116,
+    "lens_to_eyeball": 7.4,
+    "lens_to_lashes": -10.1,
+    "lashes_past_lens_back": 47,
+    "eye_centre_to_lens_centre": 19.3,
+    "lens_off_eye_axis": 6.1,
+    "lens_off_eye_xz_mm": [
+     -5.2,
+     -3.1
+    ]
+   },
+   "HUM_M_NKD_Head_F": {
+    "race": "HUM_M",
+    "embed": 3.9119767025113106,
+    "float": 0.0,
+    "least": -3.9119767025113106,
+    "median": 6.305409129709005,
+    "inside_share": 0.14,
+    "least_at_mm": [
+     11.2,
+     -2.6,
+     14.2
+    ],
+    "brow": -3.9119767025113106,
+    "cheek": 3.4001197200268507,
+    "lens_to_eyeball": 11.4,
+    "lens_to_lashes": 3.6,
+    "lashes_past_lens_back": 0,
+    "eye_centre_to_lens_centre": 22.8,
+    "lens_off_eye_axis": 4.5,
+    "lens_off_eye_xz_mm": [
+     -2.8,
+     -3.5
+    ]
+   },
+   "HUM_M_NKD_Head_G": {
+    "race": "HUM_M",
+    "embed": 5.254526622593403,
+    "float": 0.0,
+    "least": -5.254526622593403,
+    "median": 3.730395110324025,
+    "inside_share": 0.249,
+    "least_at_mm": [
+     9.7,
+     -2.3,
+     14.9
+    ],
+    "brow": -5.254526622593403,
+    "cheek": -0.13039796613156796,
+    "lens_to_eyeball": 6.8,
+    "lens_to_lashes": -10.8,
+    "lashes_past_lens_back": 48,
+    "eye_centre_to_lens_centre": 18.2,
+    "lens_off_eye_axis": 3.3,
+    "lens_off_eye_xz_mm": [
+     -3.1,
+     -1.2
+    ]
+   },
+   "HUM_M_NKD_Head_H": {
+    "race": "HUM_M",
+    "embed": 0.07642066339030862,
+    "float": 0.0,
+    "least": -0.07642066339030862,
+    "median": 7.391412742435932,
+    "inside_share": 0.001,
+    "least_at_mm": [
+     11.2,
+     -2.6,
+     14.2
+    ],
+    "brow": -0.07642066339030862,
+    "cheek": 3.8484223186969757,
+    "lens_to_eyeball": 9.5,
+    "lens_to_lashes": -9.4,
+    "lashes_past_lens_back": 22,
+    "eye_centre_to_lens_centre": 21.9,
+    "lens_off_eye_axis": 4.3,
+    "lens_off_eye_xz_mm": [
+     -3.7,
+     -2.2
+    ]
+   },
+   "HUM_M_NKD_Head_I": {
+    "race": "HUM_M",
+    "embed": 5.421209614723921,
+    "float": 0.0,
+    "least": -5.421209614723921,
+    "median": 4.240321461111307,
+    "inside_share": 0.229,
+    "least_at_mm": [
+     9.7,
+     -2.3,
+     14.9
+    ],
+    "brow": -5.421209614723921,
+    "cheek": 0.2833950857166201,
+    "lens_to_eyeball": 7.0,
+    "lens_to_lashes": -10.6,
+    "lashes_past_lens_back": 45,
+    "eye_centre_to_lens_centre": 18.9,
+    "lens_off_eye_axis": 3.8,
+    "lens_off_eye_xz_mm": [
+     -3.4,
+     -1.6
+    ]
+   },
+   "TIF_M_NKD_Head_A": {
+    "race": "TIF_M",
+    "embed": 5.166745278984308,
+    "float": 0.0,
+    "least": -5.166745278984308,
+    "median": 3.7160133942961693,
+    "inside_share": 0.284,
+    "least_at_mm": [
+     9.7,
+     -2.3,
+     14.9
+    ],
+    "brow": -5.166745278984308,
+    "cheek": 1.0459894547238946,
+    "lens_to_eyeball": 6.9,
+    "lens_to_lashes": -11.3,
+    "lashes_past_lens_back": 53,
+    "eye_centre_to_lens_centre": 18.3,
+    "lens_off_eye_axis": 1.2,
+    "lens_off_eye_xz_mm": [
+     -1.2,
+     -0.0
+    ]
+   },
+   "TIF_M_NKD_Head_B": {
+    "race": "TIF_M",
+    "embed": 7.7902101911604404,
+    "float": 0.0,
+    "least": -7.7902101911604404,
+    "median": 4.513745196163654,
+    "inside_share": 0.297,
+    "least_at_mm": [
+     9.8,
+     -2.0,
+     15.0
+    ],
+    "brow": -7.7902101911604404,
+    "cheek": 0.5508791073225439,
+    "lens_to_eyeball": 6.7,
+    "lens_to_lashes": -13.4,
+    "lashes_past_lens_back": 61,
+    "eye_centre_to_lens_centre": 18.1,
+    "lens_off_eye_axis": 1.2,
+    "lens_off_eye_xz_mm": [
+     -1.2,
+     0.2
+    ]
+   },
+   "TIF_M_NKD_Head_C": {
+    "race": "TIF_M",
+    "embed": 7.529031950980425,
+    "float": 0.0,
+    "least": -7.529031950980425,
+    "median": 2.8461008332669735,
+    "inside_share": 0.338,
+    "least_at_mm": [
+     4.5,
+     -1.3,
+     16.3
+    ],
+    "brow": -7.529031950980425,
+    "cheek": -0.15541916945949197,
+    "lens_to_eyeball": 6.5,
+    "lens_to_lashes": -9.7,
+    "lashes_past_lens_back": 66,
+    "eye_centre_to_lens_centre": 17.9,
+    "lens_off_eye_axis": 2.1,
+    "lens_off_eye_xz_mm": [
+     -1.1,
+     -1.8
+    ]
+   },
+   "TIF_M_NKD_Head_D": {
+    "race": "TIF_M",
+    "embed": 3.1203138642013073,
+    "float": 0.0,
+    "least": -3.1203138642013073,
+    "median": 4.57390584051609,
+    "inside_share": 0.192,
+    "least_at_mm": [
+     4.5,
+     -1.3,
+     16.3
+    ],
+    "brow": -3.1203138642013073,
+    "cheek": 1.3221505796536803,
+    "lens_to_eyeball": 6.5,
+    "lens_to_lashes": -9.8,
+    "lashes_past_lens_back": 72,
+    "eye_centre_to_lens_centre": 17.9,
+    "lens_off_eye_axis": 2.1,
+    "lens_off_eye_xz_mm": [
+     -1.1,
+     -1.8
+    ]
+   },
+   "TIF_M_NKD_Head_E": {
+    "race": "TIF_M",
+    "embed": 8.752061985433102,
+    "float": 0.0,
+    "least": -8.752061985433102,
+    "median": 3.0407188460230827,
+    "inside_share": 0.36,
+    "least_at_mm": [
+     -2.8,
+     -1.8,
+     16.7
+    ],
+    "brow": -8.752061985433102,
+    "cheek": -0.5326107493601739,
+    "lens_to_eyeball": 5.9,
+    "lens_to_lashes": -12.9,
+    "lashes_past_lens_back": 93,
+    "eye_centre_to_lens_centre": 17.7,
+    "lens_off_eye_axis": 3.8,
+    "lens_off_eye_xz_mm": [
+     -3.6,
+     1.4
+    ]
+   },
+   "TIF_M_NKD_Head_F": {
+    "race": "TIF_M",
+    "embed": 5.00835943967104,
+    "float": 0.0,
+    "least": -5.00835943967104,
+    "median": 5.7890694588422775,
+    "inside_share": 0.227,
+    "least_at_mm": [
+     9.7,
+     -2.3,
+     14.9
+    ],
+    "brow": -5.00835943967104,
+    "cheek": 2.691016299650073,
+    "lens_to_eyeball": 9.9,
+    "lens_to_lashes": -12.2,
+    "lashes_past_lens_back": 6,
+    "eye_centre_to_lens_centre": 21.3,
+    "lens_off_eye_axis": 3.7,
+    "lens_off_eye_xz_mm": [
+     -3.6,
+     -0.6
+    ]
+   }
+  }
+ },
+ "tradeoff_least_embed_by_float_mm": {
+  "0": [
+   5.12,
+   0.0,
+   4.62,
+   15.7,
+   [
+    3.0,
+    0.0,
+    -8.0,
+    0.0,
+    -4.0
+   ]
+  ],
+  "1": [
+   4.07,
+   0.99,
+   5.64,
+   15.7,
+   [
+    3.0,
+    2.0,
+    -8.0,
+    -6.0,
+    -2.0
+   ]
+  ],
+  "2": [
+   2.83,
+   1.97,
+   5.41,
+   15.7,
+   [
+    3.0,
+    3.0,
+    -8.0,
+    -2.0,
+    -6.0
+   ]
+  ],
+  "3": [
+   1.49,
+   3.0,
+   6.78,
+   15.7,
+   [
+    3.0,
+    5.0,
+    -8.0,
+    -2.0,
+    -6.0
+   ]
+  ],
+  "4": [
+   0.23,
+   3.93,
+   8.62,
+   14.7,
+   [
+    3.0,
+    7.0,
+    -7.0,
+    -8.0,
+    -8.0
+   ]
+  ],
+  "5": [
+   0.0,
+   4.98,
+   9.67,
+   15.7,
+   [
+    2.0,
+    8.0,
+    -8.0,
+    -8.0,
+    -8.0
+   ]
+  ],
+  "6": [
+   0.0,
+   5.71,
+   9.76,
+   15.9,
+   [
+    0.0,
+    7.0,
+    -8.0,
+    -8.0,
+    -8.0
+   ]
+  ],
+  "7": [
+   0.0,
+   6.93,
+   11.71,
+   16.7,
+   [
+    -3.0,
+    7.0,
+    -8.0,
+    -8.0,
+    -8.0
+   ]
+  ],
+  "8": [
+   0.0,
+   7.17,
+   11.7,
+   15.8,
+   [
+    -3.0,
+    7.0,
+    -7.0,
+    -8.0,
+    -8.0
+   ]
+  ],
+  "9": [
+   0.0,
+   8.05,
+   12.15,
+   15.8,
+   [
+    -3.0,
+    8.0,
+    -7.0,
+    -8.0,
+    -8.0
+   ]
+  ],
+  "10": [
+   0.0,
+   9.17,
+   11.82,
+   14.8,
+   [
+    -3.0,
+    9.0,
+    -6.0,
+    -8.0,
+    -8.0
+   ]
+  ],
+  "11": [
+   0.0,
+   10.41,
+   13.5,
+   16.7,
+   [
+    -3.0,
+    11.0,
+    -8.0,
+    -8.0,
+    -8.0
+   ]
+  ],
+  "12": [
+   0.0,
+   11.14,
+   14.44,
+   16.7,
+   [
+    -3.0,
+    12.0,
+    -8.0,
+    -8.0,
+    -8.0
+   ]
+  ],
+  "13": [
+   0.0,
+   12.01,
+   14.44,
+   13.9,
+   [
+    -3.0,
+    12.0,
+    -5.0,
+    -8.0,
+    -4.0
+   ]
+  ],
+  "14": [
+   0.0,
+   13.04,
+   15.05,
+   12.1,
+   [
+    -3.0,
+    12.0,
+    -3.0,
+    -8.0,
+    4.0
+   ]
+  ],
+  "15": [
+   0.0,
+   14.07,
+   14.87,
+   13.0,
+   [
+    -3.0,
+    12.0,
+    -4.0,
+    -2.0,
+    8.0
+   ]
+  ]
+ },
+ "search": {
+  "seats": 89577,
+  "x_range_mm": [
+   -3.0,
+   3.0
+  ],
+  "z_range_mm": [
+   -8.0,
+   3.0
+  ],
+  "y_max_mm": 12.0,
+  "tilt_max_deg": 8.0,
+  "embed_limit_mm": 2.0,
+  "float_limit_mm": 8.0,
+  "tilt_cost_mm_per_deg": 0.3,
+  "rule": "least worst lens-off-pupil (1 mm steps), then the least worst hold gap (0.5 mm steps), then the smallest move, among seats within the limits"
+ },
+ "seat": {
+  "offset_mm": [
+   0.5,
+   7.0,
+   -4.5
+  ],
+  "pitch_deg": -7.0,
+  "yaw_deg": -2.0,
+  "pivot": "the lens centre",
+  "axes": "workbench: +x his left, +y forward, z up; pitch about x, yaw about z"
+ },
+ "after": {
+  "by_race": {
+   "human": {
+    "heads": 9,
+    "worst_embed_mm": 0.0,
+    "worst_float_mm": 6.5,
+    "worst_hold_gap_mm": 9.0,
+    "lens_centre_off_pupil_axis_mm": [
+     6.3,
+     11.3
+    ],
+    "median_clearance_mm": 10.8,
+    "heads_embedding": 0,
+    "brow_gap_mm": [
+     2.6,
+     9.0
+    ],
+    "cheek_gap_mm": [
+     3.3,
+     6.5
+    ],
+    "lens_to_eyeball_mm": [
+     14.2,
+     19.1
+    ],
+    "lens_to_lashes_mm": [
+     6.1,
+     11.3
+    ],
+    "lash_vertices_past_lens_back": 0
+   },
+   "half-elf": {
+    "heads": 6,
+    "worst_embed_mm": 0.0,
+    "worst_float_mm": 6.3,
+    "worst_hold_gap_mm": 7.2,
+    "lens_centre_off_pupil_axis_mm": [
+     6.1,
+     10.0
+    ],
+    "median_clearance_mm": 11.5,
+    "heads_embedding": 0,
+    "brow_gap_mm": [
+     2.6,
+     6.3
+    ],
+    "cheek_gap_mm": [
+     4.2,
+     7.2
+    ],
+    "lens_to_eyeball_mm": [
+     16.9,
+     19.0
+    ],
+    "lens_to_lashes_mm": [
+     9.2,
+     11.6
+    ],
+    "lash_vertices_past_lens_back": 0
+   },
+   "elf (and drow)": {
+    "heads": 7,
+    "worst_embed_mm": 0.3,
+    "worst_float_mm": 5.0,
+    "worst_hold_gap_mm": 8.9,
+    "lens_centre_off_pupil_axis_mm": [
+     3.1,
+     12.4
+    ],
+    "median_clearance_mm": 10.3,
+    "heads_embedding": 1,
+    "brow_gap_mm": [
+     -0.3,
+     8.9
+    ],
+    "cheek_gap_mm": [
+     1.1,
+     6.7
+    ],
+    "lens_to_eyeball_mm": [
+     10.1,
+     19.2
+    ],
+    "lens_to_lashes_mm": [
+     3.0,
+     11.8
+    ],
+    "lash_vertices_past_lens_back": 0
+   },
+   "tiefling": {
+    "heads": 6,
+    "worst_embed_mm": 2.0,
+    "worst_float_mm": 3.3,
+    "worst_hold_gap_mm": 6.2,
+    "lens_centre_off_pupil_axis_mm": [
+     4.4,
+     6.3
+    ],
+    "median_clearance_mm": 8.6,
+    "heads_embedding": 2,
+    "brow_gap_mm": [
+     -2.0,
+     3.3
+    ],
+    "cheek_gap_mm": [
+     2.7,
+     6.2
+    ],
+    "lens_to_eyeball_mm": [
+     13.0,
+     17.1
+    ],
+    "lens_to_lashes_mm": [
+     5.7,
+     9.9
+    ],
+    "lash_vertices_past_lens_back": 0
+   }
+  },
+  "heads": {
+   "ELF_M_NKD_Head_B": {
+    "race": "ELF_M",
+    "embed": 0.30960116419009864,
+    "float": 0.0,
+    "least": -0.30960116419009864,
+    "median": 8.983294479548931,
+    "inside_share": 0.005,
+    "least_at_mm": [
+     11.7,
+     5.7,
+     9.9
+    ],
+    "brow": -0.30960116419009864,
+    "cheek": 5.558873526751995,
+    "lens_to_eyeball": 14.4,
+    "lens_to_lashes": 6.2,
+    "lashes_past_lens_back": 0,
+    "eye_centre_to_lens_centre": 25.8,
+    "lens_off_eye_axis": 5.4,
+    "lens_off_eye_xz_mm": [
+     -2.5,
+     -4.7
+    ]
+   },
+   "ELF_M_NKD_Head_C": {
+    "race": "ELF_M",
+    "embed": 0.0,
+    "float": 3.2377068419009447,
+    "least": 3.2377068419009447,
+    "median": 10.859848000109196,
+    "inside_share": 0.0,
+    "least_at_mm": [
+     11.7,
+     5.7,
+     9.9
+    ],
+    "brow": 3.2377068419009447,
+    "cheek": 5.459693260490894,
+    "lens_to_eyeball": 18.4,
+    "lens_to_lashes": 9.7,
+    "lashes_past_lens_back": 0,
+    "eye_centre_to_lens_centre": 30.2,
+    "lens_off_eye_axis": 9.7,
+    "lens_off_eye_xz_mm": [
+     -1.4,
+     -9.6
+    ]
+   },
+   "ELF_M_NKD_Head_D": {
+    "race": "ELF_M",
+    "embed": 0.0,
+    "float": 3.0858765821903944,
+    "least": 3.0858765821903944,
+    "median": 10.322807356715202,
+    "inside_share": 0.0,
+    "least_at_mm": [
+     9.8,
+     -0.0,
+     -16.7
+    ],
+    "brow": 3.6728892009705305,
+    "cheek": 3.0858765821903944,
+    "lens_to_eyeball": 15.0,
+    "lens_to_lashes": 7.6,
+    "lashes_past_lens_back": 0,
+    "eye_centre_to_lens_centre": 27.3,
+    "lens_off_eye_axis": 9.1,
+    "lens_off_eye_xz_mm": [
+     -1.7,
+     -9.0
+    ]
+   },
+   "ELF_M_NKD_Head_E": {
+    "race": "ELF_M",
+    "embed": 0.0,
+    "float": 4.97004296630621,
+    "least": 4.97004296630621,
+    "median": 12.699967250227928,
+    "inside_share": 0.0,
+    "least_at_mm": [
+     9.8,
+     -0.2,
+     -16.4
+    ],
+    "brow": 8.8789789006114,
+    "cheek": 4.97004296630621,
+    "lens_to_eyeball": 17.8,
+    "lens_to_lashes": 9.6,
+    "lashes_past_lens_back": 0,
+    "eye_centre_to_lens_centre": 30.2,
+    "lens_off_eye_axis": 12.4,
+    "lens_off_eye_xz_mm": [
+     -2.3,
+     -12.2
+    ]
+   },
+   "ELF_M_NKD_Head_F": {
+    "race": "ELF_M",
+    "embed": 0.0,
+    "float": 2.700970508158207,
+    "least": 2.700970508158207,
+    "median": 11.686504818499088,
+    "inside_share": 0.0,
+    "least_at_mm": [
+     11.7,
+     5.7,
+     9.9
+    ],
+    "brow": 2.700970508158207,
+    "cheek": 6.745050195604563,
+    "lens_to_eyeball": 19.2,
+    "lens_to_lashes": 11.8,
+    "lashes_past_lens_back": 0,
+    "eye_centre_to_lens_centre": 30.6,
+    "lens_off_eye_axis": 6.9,
+    "lens_off_eye_xz_mm": [
+     -2.4,
+     -6.4
+    ]
+   },
+   "ELF_M_NKD_Head_G": {
+    "race": "ELF_M",
+    "embed": 0.0,
+    "float": 1.1120748240500689,
+    "least": 1.1120748240500689,
+    "median": 8.17177165299654,
+    "inside_share": 0.0,
+    "least_at_mm": [
+     5.9,
+     -1.2,
+     -16.9
+    ],
+    "brow": 3.340595168992877,
+    "cheek": 1.1120748240500689,
+    "lens_to_eyeball": 10.1,
+    "lens_to_lashes": 3.0,
+    "lashes_past_lens_back": 0,
+    "eye_centre_to_lens_centre": 21.5,
+    "lens_off_eye_axis": 3.1,
+    "lens_off_eye_xz_mm": [
+     -0.5,
+     -3.1
+    ]
+   },
+   "ELF_M_NKD_Head_H": {
+    "race": "ELF_M",
+    "embed": 0.0,
+    "float": 1.485497341491282,
+    "least": 1.485497341491282,
+    "median": 9.306451305747032,
+    "inside_share": 0.0,
+    "least_at_mm": [
+     12.5,
+     5.8,
+     9.0
+    ],
+    "brow": 1.485497341491282,
+    "cheek": 4.746992606669664,
+    "lens_to_eyeball": 13.4,
+    "lens_to_lashes": 6.6,
+    "lashes_past_lens_back": 0,
+    "eye_centre_to_lens_centre": 27.0,
+    "lens_off_eye_axis": 3.7,
+    "lens_off_eye_xz_mm": [
+     -3.4,
+     1.6
+    ]
+   },
+   "HEL_M_NKD_Head_A": {
+    "race": "HEL_M",
+    "embed": 0.0,
+    "float": 3.945145756006241,
+    "least": 3.945145756006241,
+    "median": 11.303732171654701,
+    "inside_share": 0.0,
+    "least_at_mm": [
+     11.7,
+     5.7,
+     9.9
+    ],
+    "brow": 3.945145756006241,
+    "cheek": 6.810568738728762,
+    "lens_to_eyeball": 17.8,
+    "lens_to_lashes": 10.3,
+    "lashes_past_lens_back": 0,
+    "eye_centre_to_lens_centre": 29.2,
+    "lens_off_eye_axis": 8.1,
+    "lens_off_eye_xz_mm": [
+     -2.2,
+     -7.8
+    ]
+   },
+   "HEL_M_NKD_Head_B": {
+    "race": "HEL_M",
+    "embed": 0.0,
+    "float": 6.0662333853542805,
+    "least": 6.0662333853542805,
+    "median": 12.577075511217117,
+    "inside_share": 0.0,
+    "least_at_mm": [
+     11.7,
+     5.7,
+     9.9
+    ],
+    "brow": 6.0662333853542805,
+    "cheek": 6.525498814880848,
+    "lens_to_eyeball": 18.1,
+    "lens_to_lashes": 10.6,
+    "lashes_past_lens_back": 0,
+    "eye_centre_to_lens_centre": 29.5,
+    "lens_off_eye_axis": 8.7,
+    "lens_off_eye_xz_mm": [
+     -1.6,
+     -8.5
+    ]
+   },
+   "HEL_M_NKD_Head_C": {
+    "race": "HEL_M",
+    "embed": 0.0,
+    "float": 4.178847651928663,
+    "least": 4.178847651928663,
+    "median": 11.426806449890137,
+    "inside_share": 0.0,
+    "least_at_mm": [
+     10.8,
+     0.6,
+     -16.5
+    ],
+    "brow": 4.491004161536694,
+    "cheek": 4.178847651928663,
+    "lens_to_eyeball": 17.6,
+    "lens_to_lashes": 10.1,
+    "lashes_past_lens_back": 0,
+    "eye_centre_to_lens_centre": 29.1,
+    "lens_off_eye_axis": 8.4,
+    "lens_off_eye_xz_mm": [
+     -0.7,
+     -8.3
+    ]
+   },
+   "HEL_M_NKD_Head_D": {
+    "race": "HEL_M",
+    "embed": 0.0,
+    "float": 4.359633196145296,
+    "least": 4.359633196145296,
+    "median": 10.466653853654861,
+    "inside_share": 0.0,
+    "least_at_mm": [
+     10.8,
+     0.6,
+     -16.5
+    ],
+    "brow": 5.02617796882987,
+    "cheek": 4.359633196145296,
+    "lens_to_eyeball": 16.9,
+    "lens_to_lashes": 9.2,
+    "lashes_past_lens_back": 0,
+    "eye_centre_to_lens_centre": 28.6,
+    "lens_off_eye_axis": 10.0,
+    "lens_off_eye_xz_mm": [
+     -1.6,
+     -9.9
+    ]
+   },
+   "HEL_M_NKD_Head_E": {
+    "race": "HEL_M",
+    "embed": 0.0,
+    "float": 6.256578024476767,
+    "least": 6.256578024476767,
+    "median": 13.145452365279198,
+    "inside_share": 0.0,
+    "least_at_mm": [
+     11.7,
+     5.7,
+     9.9
+    ],
+    "brow": 6.256578024476767,
+    "cheek": 7.157377433031797,
+    "lens_to_eyeball": 19.0,
+    "lens_to_lashes": 11.6,
+    "lashes_past_lens_back": 0,
+    "eye_centre_to_lens_centre": 30.4,
+    "lens_off_eye_axis": 8.9,
+    "lens_off_eye_xz_mm": [
+     -1.9,
+     -8.7
+    ]
+   },
+   "HEL_M_NKD_Head_F": {
+    "race": "HEL_M",
+    "embed": 0.0,
+    "float": 2.643866231665015,
+    "least": 2.643866231665015,
+    "median": 11.647751554846764,
+    "inside_share": 0.0,
+    "least_at_mm": [
+     11.7,
+     5.7,
+     9.9
+    ],
+    "brow": 2.643866231665015,
+    "cheek": 6.670028902590275,
+    "lens_to_eyeball": 18.5,
+    "lens_to_lashes": 10.6,
+    "lashes_past_lens_back": 0,
+    "eye_centre_to_lens_centre": 29.9,
+    "lens_off_eye_axis": 6.1,
+    "lens_off_eye_xz_mm": [
+     2.2,
+     -5.7
+    ]
+   },
+   "HUM_M_NKD_Head_A": {
+    "race": "HUM_M",
+    "embed": 0.0,
+    "float": 4.112193826586008,
+    "least": 4.112193826586008,
+    "median": 10.826973244547844,
+    "inside_share": 0.0,
+    "least_at_mm": [
+     15.9,
+     3.9,
+     -11.3
+    ],
+    "brow": 4.772100131958723,
+    "cheek": 4.112193826586008,
+    "lens_to_eyeball": 16.6,
+    "lens_to_lashes": 8.6,
+    "lashes_past_lens_back": 0,
+    "eye_centre_to_lens_centre": 28.1,
+    "lens_off_eye_axis": 8.7,
+    "lens_off_eye_xz_mm": [
+     -2.9,
+     -8.2
+    ]
+   },
+   "HUM_M_NKD_Head_B": {
+    "race": "HUM_M",
+    "embed": 0.0,
+    "float": 3.8503329269587994,
+    "least": 3.8503329269587994,
+    "median": 14.810769818723202,
+    "inside_share": 0.0,
+    "least_at_mm": [
+     9.8,
+     -0.2,
+     -16.4
+    ],
+    "brow": 9.014858864247799,
+    "cheek": 3.8503329269587994,
+    "lens_to_eyeball": 17.9,
+    "lens_to_lashes": 9.2,
+    "lashes_past_lens_back": 0,
+    "eye_centre_to_lens_centre": 29.8,
+    "lens_off_eye_axis": 10.9,
+    "lens_off_eye_xz_mm": [
+     -1.2,
+     -10.8
+    ]
+   },
+   "HUM_M_NKD_Head_C": {
+    "race": "HUM_M",
+    "embed": 0.0,
+    "float": 3.4773615188896656,
+    "least": 3.4773615188896656,
+    "median": 10.323522612452507,
+    "inside_share": 0.0,
+    "least_at_mm": [
+     10.8,
+     0.6,
+     -16.5
+    ],
+    "brow": 5.130301229655743,
+    "cheek": 3.4773615188896656,
+    "lens_to_eyeball": 14.2,
+    "lens_to_lashes": 6.1,
+    "lashes_past_lens_back": 0,
+    "eye_centre_to_lens_centre": 25.6,
+    "lens_off_eye_axis": 7.7,
+    "lens_off_eye_xz_mm": [
+     -2.2,
+     -7.4
+    ]
+   },
+   "HUM_M_NKD_Head_D": {
+    "race": "HUM_M",
+    "embed": 0.0,
+    "float": 3.263169666752219,
+    "least": 3.263169666752219,
+    "median": 12.673450633883476,
+    "inside_share": 0.0,
+    "least_at_mm": [
+     9.8,
+     -0.2,
+     -16.4
+    ],
+    "brow": 8.798765949904919,
+    "cheek": 3.263169666752219,
+    "lens_to_eyeball": 16.4,
+    "lens_to_lashes": 7.8,
+    "lashes_past_lens_back": 0,
+    "eye_centre_to_lens_centre": 28.5,
+    "lens_off_eye_axis": 11.3,
+    "lens_off_eye_xz_mm": [
+     -1.7,
+     -11.1
+    ]
+   },
+   "HUM_M_NKD_Head_E": {
+    "race": "HUM_M",
+    "embed": 0.0,
+    "float": 3.023832105100155,
+    "least": 3.023832105100155,
+    "median": 10.171118192374706,
+    "inside_share": 0.0,
+    "least_at_mm": [
+     11.7,
+     5.7,
+     9.9
+    ],
+    "brow": 3.023832105100155,
+    "cheek": 3.4523874055594206,
+    "lens_to_eyeball": 14.9,
+    "lens_to_lashes": 7.1,
+    "lashes_past_lens_back": 0,
+    "eye_centre_to_lens_centre": 26.8,
+    "lens_off_eye_axis": 9.0,
+    "lens_off_eye_xz_mm": [
+     -4.7,
+     -7.6
+    ]
+   },
+   "HUM_M_NKD_Head_F": {
+    "race": "HUM_M",
+    "embed": 0.0,
+    "float": 4.513818304985762,
+    "least": 4.513818304985762,
+    "median": 11.667012237012386,
+    "inside_share": 0.0,
+    "least_at_mm": [
+     11.7,
+     5.7,
+     9.9
+    ],
+    "brow": 4.513818304985762,
+    "cheek": 6.110365502536297,
+    "lens_to_eyeball": 19.1,
+    "lens_to_lashes": 11.3,
+    "lashes_past_lens_back": 0,
+    "eye_centre_to_lens_centre": 30.5,
+    "lens_off_eye_axis": 8.3,
+    "lens_off_eye_xz_mm": [
+     -2.3,
+     -8.0
+    ]
+   },
+   "HUM_M_NKD_Head_G": {
+    "race": "HUM_M",
+    "embed": 0.0,
+    "float": 3.104447154328227,
+    "least": 3.104447154328227,
+    "median": 9.340970776975155,
+    "inside_share": 0.0,
+    "least_at_mm": [
+     11.7,
+     5.7,
+     9.9
+    ],
+    "brow": 3.104447154328227,
+    "cheek": 4.546112380921841,
+    "lens_to_eyeball": 14.2,
+    "lens_to_lashes": 7.1,
+    "lashes_past_lens_back": 0,
+    "eye_centre_to_lens_centre": 25.7,
+    "lens_off_eye_axis": 6.3,
+    "lens_off_eye_xz_mm": [
+     -2.6,
+     -5.7
+    ]
+   },
+   "HUM_M_NKD_Head_H": {
+    "race": "HUM_M",
+    "embed": 0.0,
+    "float": 6.504018325358629,
+    "least": 6.504018325358629,
+    "median": 14.005791395902634,
+    "inside_share": 0.0,
+    "least_at_mm": [
+     9.8,
+     -0.2,
+     -16.4
+    ],
+    "brow": 9.030151180922985,
+    "cheek": 6.504018325358629,
+    "lens_to_eyeball": 17.0,
+    "lens_to_lashes": 8.8,
+    "lashes_past_lens_back": 0,
+    "eye_centre_to_lens_centre": 29.4,
+    "lens_off_eye_axis": 7.5,
+    "lens_off_eye_xz_mm": [
+     -3.2,
+     -6.7
+    ]
+   },
+   "HUM_M_NKD_Head_I": {
+    "race": "HUM_M",
+    "embed": 0.0,
+    "float": 2.5957589969038963,
+    "least": 2.5957589969038963,
+    "median": 9.479821659624577,
+    "inside_share": 0.0,
+    "least_at_mm": [
+     11.7,
+     5.7,
+     9.9
+    ],
+    "brow": 2.5957589969038963,
+    "cheek": 5.238066893070936,
+    "lens_to_eyeball": 14.4,
+    "lens_to_lashes": 6.2,
+    "lashes_past_lens_back": 0,
+    "eye_centre_to_lens_centre": 26.4,
+    "lens_off_eye_axis": 6.7,
+    "lens_off_eye_xz_mm": [
+     -2.9,
+     -6.1
+    ]
+   },
+   "TIF_M_NKD_Head_A": {
+    "race": "TIF_M",
+    "embed": 0.0,
+    "float": 2.6974596548825502,
+    "least": 2.6974596548825502,
+    "median": 8.216946385800838,
+    "inside_share": 0.0,
+    "least_at_mm": [
+     10.8,
+     0.6,
+     -16.5
+    ],
+    "brow": 3.116382984444499,
+    "cheek": 2.6974596548825502,
+    "lens_to_eyeball": 14.3,
+    "lens_to_lashes": 7.0,
+    "lashes_past_lens_back": 0,
+    "eye_centre_to_lens_centre": 25.7,
+    "lens_off_eye_axis": 4.6,
+    "lens_off_eye_xz_mm": [
+     -0.7,
+     -4.5
+    ]
+   },
+   "TIF_M_NKD_Head_B": {
+    "race": "TIF_M",
+    "embed": 0.8343903464265168,
+    "float": 0.0,
+    "least": -0.8343903464265168,
+    "median": 9.077268652617931,
+    "inside_share": 0.031,
+    "least_at_mm": [
+     11.8,
+     6.0,
+     10.0
+    ],
+    "brow": -0.8343903464265168,
+    "cheek": 6.203080527484417,
+    "lens_to_eyeball": 14.0,
+    "lens_to_lashes": 6.6,
+    "lashes_past_lens_back": 0,
+    "eye_centre_to_lens_centre": 25.4,
+    "lens_off_eye_axis": 4.4,
+    "lens_off_eye_xz_mm": [
+     -0.7,
+     -4.3
+    ]
+   },
+   "TIF_M_NKD_Head_C": {
+    "race": "TIF_M",
+    "embed": 0.0,
+    "float": 1.1034131748601794,
+    "least": 1.1034131748601794,
+    "median": 6.985750049352646,
+    "inside_share": 0.0,
+    "least_at_mm": [
+     8.0,
+     6.7,
+     11.1
+    ],
+    "brow": 1.1034131748601794,
+    "cheek": 2.822953276336193,
+    "lens_to_eyeball": 14.1,
+    "lens_to_lashes": 6.3,
+    "lashes_past_lens_back": 0,
+    "eye_centre_to_lens_centre": 25.6,
+    "lens_off_eye_axis": 6.3,
+    "lens_off_eye_xz_mm": [
+     -0.6,
+     -6.3
+    ]
+   },
+   "TIF_M_NKD_Head_D": {
+    "race": "TIF_M",
+    "embed": 0.0,
+    "float": 3.2189132180064917,
+    "least": 3.2189132180064917,
+    "median": 9.767129085958004,
+    "inside_share": 0.0,
+    "least_at_mm": [
+     8.0,
+     7.0,
+     11.3
+    ],
+    "brow": 3.2189132180064917,
+    "cheek": 4.577829502522945,
+    "lens_to_eyeball": 14.1,
+    "lens_to_lashes": 6.2,
+    "lashes_past_lens_back": 0,
+    "eye_centre_to_lens_centre": 25.6,
+    "lens_off_eye_axis": 6.3,
+    "lens_off_eye_xz_mm": [
+     -0.6,
+     -6.3
+    ]
+   },
+   "TIF_M_NKD_Head_E": {
+    "race": "TIF_M",
+    "embed": 1.9963278900831938,
+    "float": 0.0,
+    "least": -1.9963278900831938,
+    "median": 7.0488969795405865,
+    "inside_share": 0.086,
+    "least_at_mm": [
+     10.3,
+     6.5,
+     10.7
+    ],
+    "brow": -1.9963278900831938,
+    "cheek": 4.272818099707365,
+    "lens_to_eyeball": 13.0,
+    "lens_to_lashes": 5.7,
+    "lashes_past_lens_back": 0,
+    "eye_centre_to_lens_centre": 24.7,
+    "lens_off_eye_axis": 4.4,
+    "lens_off_eye_xz_mm": [
+     -3.1,
+     -3.1
+    ]
+   },
+   "TIF_M_NKD_Head_F": {
+    "race": "TIF_M",
+    "embed": 0.0,
+    "float": 3.2707308419048786,
+    "least": 3.2707308419048786,
+    "median": 10.188212618231773,
+    "inside_share": 0.0,
+    "least_at_mm": [
+     11.7,
+     5.7,
+     9.9
+    ],
+    "brow": 3.2707308419048786,
+    "cheek": 6.072118412703276,
+    "lens_to_eyeball": 17.1,
+    "lens_to_lashes": 9.9,
+    "lashes_past_lens_back": 0,
+    "eye_centre_to_lens_centre": 28.6,
+    "lens_off_eye_axis": 6.0,
+    "lens_off_eye_xz_mm": [
+     -3.1,
+     -5.1
+    ]
+   }
+  }
+ },
+ "meets_targets": true
+}

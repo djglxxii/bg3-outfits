@@ -1,0 +1,43 @@
+{
+ "step": "cord",
+ "source": "reference/game/vanilla/monocles/HUM_M_CLT_Headwear_Monocle/HUM_M_CLT_Headwear_Monocle.gltf",
+ "seat": {
+  "offset_mm": [
+   0.5,
+   7.0,
+   -4.5
+  ],
+  "pitch_deg": -7.0,
+  "yaw_deg": -2.0,
+  "pivot": "the lens centre",
+  "axes": "workbench: +x his left, +y forward, z up; pitch about x, yaw about z"
+ },
+ "lug_m": [
+  -0.0586,
+  0.1237,
+  1.815
+ ],
+ "lug_move_mm": [
+  0.45,
+  7.92,
+  -4.28
+ ],
+ "lens_second_bone": {
+  "vertex": 29,
+  "bone": "Neck_M",
+  "weight": 0.0078,
+  "inside_rim_mm": 0.52,
+  "edge_vertices": 16
+ },
+ "cord_route": {
+  "out_mm": 4.0,
+  "fwd_mm": 0.0,
+  "fades_over_mm": 60.0,
+  "foot_z": 1.598,
+  "length_mm": [
+   230.6,
+   231.1
+  ],
+  "note": "centre line by height, 40 bands; Larian's weights kept per vertex"
+ }
+}

@@ -1,0 +1,132 @@
+{
+ "size": 2048,
+ "margin_px": 8,
+ "density_relative": {
+  "main": 1.0,
+  "trim": 0.8,
+  "metal": 0.6,
+  "inner": 0.4
+ },
+ "pieces": {
+  "HQM_BootShell": {
+   "still_not_discs": 0,
+   "seam_edges": 185,
+   "islands": 8,
+   "smart_faces": 0
+  },
+  "HQM_BootSole": {
+   "still_not_discs": 0,
+   "seam_edges": 178,
+   "islands": 4,
+   "smart_faces": 0
+  },
+  "HQM_BootStrap": {
+   "still_not_discs": 0,
+   "seam_edges": 618,
+   "islands": 28,
+   "smart_faces": 0
+  },
+  "HQM_BootBuckle": {
+   "still_not_discs": 2,
+   "seam_edges": 63,
+   "islands": 26,
+   "smart_faces": 640
+  }
+ },
+ "groups": {
+  "main": {
+   "area_cm2": 2004.2,
+   "texels_per_m": 2717,
+   "face_density_p5": 0.96,
+   "face_density_p95": 1.04
+  },
+  "inner": {
+   "area_cm2": 117.5,
+   "texels_per_m": 1087,
+   "face_density_p5": 0.99,
+   "face_density_p95": 1.0
+  },
+  "trim": {
+   "area_cm2": 1843.7,
+   "texels_per_m": 2174,
+   "face_density_p5": 0.94,
+   "face_density_p95": 1.04
+  },
+  "metal": {
+   "area_cm2": 43.0,
+   "texels_per_m": 1630,
+   "face_density_p5": 0.87,
+   "face_density_p95": 1.04
+  }
+ },
+ "fill_percent": 56.6,
+ "left_overlap_cells": 9,
+ "zero_area_faces": 0,
+ "flipped_faces_left": 0,
+ "flipped_triangles_left": 0,
+ "flipped_right": 0,
+ "loops_outside_0_1": 0,
+ "overlap_pairs": [
+  [
+   [
+    "HQM_BootSole",
+    "trim",
+    [
+     152,
+     -46,
+     17
+    ]
+   ],
+   [
+    "HQM_BootSole",
+    "trim",
+    [
+     152,
+     -39,
+     26
+    ]
+   ]
+  ],
+  [
+   [
+    "HQM_BootSole",
+    "trim",
+    [
+     153,
+     -42,
+     24
+    ]
+   ],
+   [
+    "HQM_BootSole",
+    "trim",
+    [
+     152,
+     -39,
+     26
+    ]
+   ]
+  ],
+  [
+   [
+    "HQM_BootSole",
+    "trim",
+    [
+     -58,
+     -42,
+     24
+    ]
+   ],
+   [
+    "HQM_BootSole",
+    "trim",
+    [
+     -58,
+     -39,
+     26
+    ]
+   ]
+  ]
+ ],
+ "stretched_islands": []
+}

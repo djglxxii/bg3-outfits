@@ -1,0 +1,44 @@
+{
+ "knot_centre": [
+  0.0,
+  0.0899,
+  1.606
+ ],
+ "knot_end_azimuth": 16.3,
+ "band_width_mm_min": 20.0,
+ "knot_end_tilt_deg": 6.0,
+ "tail_points_lifted_over": 191,
+ "crossings": {
+  "own": {
+   "HQM_Cravat": 0,
+   "HQM_Shirt": 0
+  },
+  "with_suit": {}
+ },
+ "where": {
+  "HQM_Cravat|HQM_Cravat": [],
+  "HQM_Cravat|HQM_Shirt": [],
+  "HQM_Cravat|HQM_Collar": [],
+  "HQM_Cravat|HQM_Waistcoat": [],
+  "HQM_Cravat|HQM_Buttons": []
+ },
+ "crossings_by_part": {
+  "own": {},
+  "pairs": {}
+ },
+ "where_band_own_mm": [],
+ "triangles": 11288,
+ "neck_clearance_mm_min": {
+  "mm": 3.21,
+  "at_cm": [
+   9.2,
+   3.3,
+   162.7
+  ]
+ },
+ "tail_lowest_z": 1.4784,
+ "band_z_back": [
+  1.6571,
+  1.6768
+ ]
+}

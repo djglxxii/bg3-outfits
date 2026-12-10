@@ -1,0 +1,95 @@
+BlenderMCP addon registered
+Garment check: HQM_Item_Check  fail=3  warn=6  ok=11
+  FAIL BG3 mesh properties: lod_distance=12.0 (a non-zero LOD0 distance with no next tier vanishes at range)
+  FAIL one material: faces use 2 material slots; the builder accepts one primitive per body. Merge to one material (opaque parts can be solid alpha in an alpha-tested material)
+  FAIL every face has UV area: 1852 faces collapse to a point or line in UV space
+  WARN object name: HQM_Item_Check: the docs use {PREFIX}_ARM_{Module}_Body
+  WARN no UV overlaps: 79.47% of used texels are shared by two faces; baked detail needs unique UVs
+  WARN UV winding by side: 2638 triangles are wound against the majority on their side of the body: fine for islands mirrored on purpose, a bug for a stray face
+  WARN edge length: 95% of edges are under 44.8 mm; the repo guideline is about 10 mm at shoulders, elbows, hips and knees (elsewhere longer edges are fine)
+  WARN rest pose: outside the skin: 156 vertices are more than 1.5 mm inside the body (fine only where a mask slot hides it)
+  WARN faces point away from the body: 1109 faces within 3 cm of the skin face into it; recalculate normals unless they are a deliberate inner rim or two-sided card
+  OK   one armature modifier: Armature
+  OK   armature visible
+  OK   bone export order: 82 bones, unique order
+  OK   no other unparented meshes on this skeleton
+  OK   no folded UV triangles
+  OK   texel density: 2459 texels/m at 2048; target at least 1300
+  OK   every vertex weighted
+  OK   at most 4 influences
+  OK   normalised weights
+  OK   no degenerate triangles
+  OK   no self-intersecting faces
+  metrics: {"vertices": 6236, "faces": 7566, "bones": 82, "uv_fill_percent": 88.5, "uv_overlap_percent": 79.47, "uv_folded_triangles": 0, "uv_triangles_wound_against_their_side": 2638, "texels_per_metre_at_2048": 2459, "triangles": 12182, "edge_length_p95_mm": 44.8, "edges_over_15mm_percent": 35.7, "self_intersecting_faces": 0, "body": "HUM_M_NKD_Body_A_Mesh", "rest_offset_mm": {"p5": 2.3, "median": 15.6, "p95": 28.6}, "inward_facing_faces_near_body": 1109}
+OUT visible body faces 9942, on open edges 52
+OUT rest: inside {} | body x {} | pieces x {} | self {} | body self 0
+OUT HUM_M:idle-0.00: inside {} | body x {} | pieces x {} | self {} | body self 131
+OUT HUM_M:idle-1.44: inside {} | body x {} | pieces x {} | self {} | body self 153
+OUT HUM_M:idle-2.87: inside {} | body x {} | pieces x {} | self {} | body self 145
+OUT HUM_M:idle-4.31: inside {} | body x {} | pieces x {} | self {} | body self 137
+OUT HUM_M:idle-5.74: inside {} | body x {} | pieces x {} | self {} | body self 150
+OUT HUM_M:idle-7.18: inside {} | body x {} | pieces x {} | self {} | body self 136
+OUT HUM_M:idle-8.61: inside {} | body x {} | pieces x {} | self {} | body self 137
+OUT HUM_M:idle-10.05: inside {} | body x {} | pieces x {} | self {} | body self 141
+OUT HUM_M:walk-0.00: inside {} | body x {} | pieces x {} | self {'Trousers': (23, [((-0.1, -0.08, 0.6), 4), ((-0.08, -0.08, 0.54), 4), ((-0.14, -0.06, 0.54), 3)], {'10-10': 23})} | body self 144
+OUT HUM_M:walk-0.25: inside {} | body x {} | pieces x {} | self {'Trousers': (12, [((0.0, 0.04, 0.92), 4), ((0.0, -0.04, 0.94), 3), ((0.0, -0.06, 0.96), 3)], {'10-10': 12})} | body self 70
+OUT HUM_M:walk-0.50: inside {} | body x {} | pieces x {} | self {'Trousers': (21, [((0.14, -0.08, 0.54), 3), ((0.1, -0.08, 0.52), 3), ((0.16, -0.06, 0.56), 3)], {'10-10': 21})} | body self 112
+OUT HUM_M:walk-0.75: inside {} | body x {} | pieces x {} | self {'Trousers': (5, [((0.0, -0.04, 0.94), 3), ((0.0, -0.06, 0.92), 1), ((0.0, -0.08, 0.94), 1)], {'10-10': 5})} | body self 111
+OUT HUM_M:walk-1.00: inside {} | body x {} | pieces x {} | self {'Trousers': (23, [((-0.1, -0.08, 0.6), 4), ((-0.08, -0.08, 0.54), 4), ((-0.14, -0.06, 0.54), 3)], {'10-10': 23})} | body self 143
+OUT HUM_M:walk-1.25: inside {} | body x {} | pieces x {} | self {'Trousers': (10, [((0.0, -0.04, 0.94), 3), ((0.0, 0.02, 0.94), 2), ((0.0, -0.06, 0.96), 2)], {'10-10': 10})} | body self 103
+OUT HUM_M:walk-1.50: inside {} | body x {} | pieces x {} | self {'Trousers': (21, [((0.14, -0.08, 0.54), 3), ((0.16, -0.06, 0.56), 3), ((0.08, -0.08, 0.54), 3)], {'10-10': 21})} | body self 121
+OUT HUM_M:walk-1.75: inside {} | body x {} | pieces x {} | self {'Trousers': (7, [((0.0, -0.04, 0.94), 4), ((0.0, -0.06, 0.96), 1), ((0.0, -0.08, 0.94), 1)], {'10-10': 7})} | body self 71
+OUT HUM_M:run-0.00: inside {} | body x {'Trousers': (3, 0.0, [((0.08, -0.08, 1.16), 3)])} | pieces x {'BootShell x BootSole': (4, 0.0, [((0.18, 0.1, 0.02), 1), ((0.16, 0.08, 0.02), 1), ((0.18, 0.06, 0.02), 1)])} | self {'Trousers': (63, [((0.02, 0.04, 0.74), 5), ((-0.06, -0.06, 0.54), 3), ((-0.16, -0.06, 0.52), 3)], {'10-10': 63})} | body self 358
+OUT HUM_M:run-0.17: inside {} | body x {} | pieces x {} | self {'Trousers': (10, [((0.14, -0.08, 0.56), 4), ((0.1, -0.08, 0.6), 3), ((0.12, -0.08, 0.56), 3)], {'10-10': 10})} | body self 281
+OUT HUM_M:run-0.35: inside {} | body x {} | pieces x {} | self {'Trousers': (68, [((0.1, -0.08, 0.7), 7), ((0.06, -0.06, 0.48), 5), ((0.16, -0.06, 0.52), 4)], {'10-10': 68})} | body self 371
+OUT HUM_M:run-0.52: inside {} | body x {} | pieces x {} | self {'Trousers': (6, [((-0.12, -0.08, 0.56), 3), ((-0.1, -0.08, 0.58), 1), ((-0.1, -0.08, 0.56), 1)], {'10-10': 6})} | body self 317
+OUT HUM_M:run-0.70: inside {} | body x {'Trousers': (3, 0.0, [((0.08, -0.08, 1.16), 3)])} | pieces x {} | self {'Trousers': (82, [((-0.06, -0.1, 0.44), 5), ((-0.16, -0.06, 0.5), 4), ((-0.16, -0.06, 0.48), 4)], {'10-10': 82})} | body self 390
+OUT HUM_M:run-0.88: inside {} | body x {'Trousers': (3, 0.0, [((0.08, -0.08, 1.16), 3)])} | pieces x {} | self {'Trousers': (9, [((0.12, -0.08, 0.56), 2), ((0.14, -0.08, 0.56), 2), ((0.1, -0.08, 0.6), 2)], {'10-10': 9})} | body self 309
+OUT HUM_M:run-1.05: inside {} | body x {} | pieces x {} | self {'Trousers': (76, [((0.1, -0.08, 0.74), 5), ((0.16, -0.06, 0.5), 4), ((0.14, -0.1, 0.44), 4)], {'10-10': 76})} | body self 369
+OUT HUM_M:run-1.22: inside {} | body x {} | pieces x {} | self {'Trousers': (16, [((0.0, -0.04, 0.9), 3), ((0.02, -0.04, 0.92), 2), ((-0.1, -0.08, 0.56), 2)], {'10-10': 16})} | body self 323
+OUT HUM_M:sprint-0.00: inside {} | body x {} | pieces x {} | self {'BootStrap': (8, [((-0.14, -0.08, 0.14), 8)], {'23-25': 8}), 'Trousers': (28, [((-0.08, -0.08, 0.54), 4), ((-0.1, -0.08, 0.6), 3), ((-0.12, -0.08, 0.54), 3)], {'10-10': 28})} | body self 711
+OUT HUM_M:sprint-0.15: inside {} | body x {} | pieces x {} | self {'Trousers': (82, [((-0.16, -0.06, 0.5), 5), ((-0.06, -0.1, 0.44), 5), ((-0.1, -0.12, 0.44), 5)], {'10-10': 82})} | body self 794
+OUT HUM_M:sprint-0.31: inside {} | body x {} | pieces x {} | self {'Trousers': (37, [((0.08, -0.08, 0.52), 6), ((0.14, -0.08, 0.52), 4), ((0.08, -0.08, 0.54), 4)], {'10-10': 37})} | body self 741
+OUT HUM_M:sprint-0.46: inside {} | body x {} | pieces x {} | self {'Trousers': (67, [((0.16, -0.06, 0.52), 5), ((0.16, 0.1, 1.0), 3), ((0.14, 0.1, 1.02), 3)], {'10-10': 67})} | body self 692
+OUT HUM_M:sprint-0.62: inside {} | body x {} | pieces x {} | self {'Trousers': (60, [((-0.16, -0.06, 0.52), 4), ((-0.08, -0.1, 0.44), 3), ((-0.12, -0.08, 0.7), 3)], {'10-10': 60})} | body self 686
+OUT HUM_M:sprint-0.77: inside {} | body x {} | pieces x {'BootStrap x BootBuckle': (6, 0.0, [((0.16, -0.02, 0.14), 3), ((0.16, -0.04, 0.14), 3)])} | self {'Trousers': (91, [((-0.1, 0.14, 0.98), 5), ((-0.06, -0.1, 0.44), 5), ((-0.08, 0.14, 1.0), 4)], {'10-10': 91})} | body self 754
+OUT HUM_M:sprint-0.92: inside {} | body x {} | pieces x {} | self {'Trousers': (45, [((0.08, -0.08, 0.52), 4), ((0.1, -0.08, 0.52), 4), ((0.14, -0.08, 0.52), 4)], {'10-10': 45})} | body self 719
+OUT HUM_M:sprint-1.08: inside {} | body x {} | pieces x {'BootShell x BootSole': (2, 0.1, [((-0.18, 0.1, 0.02), 1), ((-0.16, 0.12, 0.02), 1)])} | self {'Trousers': (48, [((0.16, -0.06, 0.52), 5), ((0.12, 0.0, 0.14), 4), ((0.12, 0.0, 0.12), 4)], {'10-11': 8, '10-10': 40})} | body self 765
+OUT ELF_M:idle-0.00: inside {} | body x {} | pieces x {} | self {} | body self 158
+OUT ELF_M:idle-0.49: inside {} | body x {} | pieces x {} | self {} | body self 148
+OUT ELF_M:idle-0.98: inside {} | body x {} | pieces x {} | self {} | body self 164
+OUT ELF_M:idle-1.48: inside {} | body x {} | pieces x {} | self {} | body self 160
+OUT ELF_M:idle-1.97: inside {} | body x {} | pieces x {} | self {} | body self 163
+OUT ELF_M:idle-2.46: inside {} | body x {} | pieces x {} | self {} | body self 286
+OUT ELF_M:idle-2.95: inside {} | body x {} | pieces x {} | self {} | body self 262
+OUT ELF_M:idle-3.44: inside {} | body x {} | pieces x {} | self {} | body self 158
+OUT ELF_M:walk-0.00: inside {} | body x {} | pieces x {} | self {'Trousers': (18, [((-0.08, -0.08, 0.54), 4), ((-0.1, -0.08, 0.6), 3), ((-0.12, -0.08, 0.54), 3)], {'10-10': 18})} | body self 123
+OUT ELF_M:walk-0.28: inside {} | body x {} | pieces x {} | self {} | body self 126
+OUT ELF_M:walk-0.57: inside {} | body x {} | pieces x {} | self {'Trousers': (24, [((0.14, -0.08, 0.52), 4), ((0.08, -0.08, 0.52), 4), ((0.1, -0.08, 0.52), 3)], {'10-10': 24})} | body self 129
+OUT ELF_M:walk-0.85: inside {} | body x {} | pieces x {} | self {'Trousers': (5, [((0.0, -0.04, 0.94), 3), ((0.0, -0.08, 0.94), 1), ((0.0, -0.06, 0.92), 1)], {'10-10': 5})} | body self 116
+OUT ELF_M:walk-1.13: inside {} | body x {} | pieces x {} | self {'Trousers': (23, [((-0.1, -0.08, 0.6), 4), ((-0.14, -0.06, 0.54), 4), ((-0.08, -0.08, 0.54), 4)], {'10-10': 23})} | body self 113
+OUT ELF_M:walk-1.42: inside {} | body x {} | pieces x {} | self {} | body self 125
+OUT ELF_M:walk-1.70: inside {} | body x {} | pieces x {} | self {'Trousers': (25, [((0.14, -0.08, 0.54), 3), ((0.16, -0.06, 0.56), 3), ((0.1, -0.08, 0.52), 3)], {'10-10': 25})} | body self 139
+OUT ELF_M:walk-1.98: inside {} | body x {} | pieces x {} | self {} | body self 120
+OUT ELF_M:run-0.00: inside {} | body x {} | pieces x {'BootShell x BootStrap': (4, 0.0, [((0.1, 0.02, 0.16), 2), ((0.1, 0.02, 0.14), 2)])} | self {'Trousers': (54, [((0.12, 0.0, 0.14), 4), ((0.12, 0.0, 0.12), 4), ((-0.16, -0.06, 0.52), 4)], {'10-11': 8, '10-10': 46})} | body self 245
+OUT ELF_M:run-0.21: inside {} | body x {} | pieces x {} | self {'Trousers': (10, [((0.0, -0.04, 0.94), 3), ((0.0, 0.0, 0.92), 2), ((0.0, -0.08, 0.94), 2)], {'10-10': 10})} | body self 375
+OUT ELF_M:run-0.42: inside {} | body x {} | pieces x {'BootShell x BootStrap': (8, 0.1, [((-0.1, 0.02, 0.16), 5), ((-0.1, 0.02, 0.14), 3)])} | self {'Trousers': (54, [((0.1, -0.08, 0.7), 6), ((0.16, -0.06, 0.52), 4), ((0.14, -0.08, 0.48), 4)], {'10-10': 54})} | body self 224
+OUT ELF_M:run-0.64: inside {} | body x {} | pieces x {} | self {} | body self 315
+OUT ELF_M:run-0.85: inside {} | body x {} | pieces x {} | self {'Trousers': (59, [((-0.12, -0.08, 0.66), 5), ((-0.16, -0.06, 0.52), 4), ((0.12, -0.08, 0.56), 3)], {'10-10': 55, '10-11': 4})} | body self 280
+OUT ELF_M:run-1.06: inside {} | body x {} | pieces x {} | self {'Trousers': (10, [((0.0, -0.04, 0.94), 3), ((0.0, 0.0, 0.92), 2), ((0.0, -0.06, 0.96), 2)], {'10-10': 10})} | body self 379
+OUT ELF_M:run-1.27: inside {} | body x {} | pieces x {} | self {'Trousers': (53, [((0.1, -0.08, 0.7), 6), ((0.16, -0.06, 0.52), 4), ((0.14, -0.08, 0.48), 4)], {'10-10': 53})} | body self 233
+OUT ELF_M:run-1.49: inside {} | body x {} | pieces x {} | self {} | body self 309
+OUT ELF_M:sprint-0.00: inside {} | body x {} | pieces x {} | self {'Trousers': (92, [((-0.16, -0.06, 0.5), 6), ((-0.08, -0.1, 0.44), 4), ((0.12, 0.12, 1.04), 4)], {'10-10': 92})} | body self 41
+OUT ELF_M:sprint-0.15: inside {'Trousers': (4, 27.9, (-0.09, 0.14, 0.95))} | body x {'Trousers': (34, 1.9, [((-0.06, 0.14, 0.9), 6), ((-0.1, 0.14, 0.92), 4), ((-0.12, 0.12, 0.92), 4)])} | pieces x {} | self {'Trousers': (91, [((-0.04, 0.12, 0.9), 11), ((-0.02, 0.12, 0.96), 8), ((0.0, 0.06, 0.92), 8)], {'10-10': 78, '10-11': 13})} | body self 43
+OUT ELF_M:sprint-0.31: inside {} | body x {} | pieces x {} | self {'Trousers': (91, [((0.16, -0.06, 0.52), 6), ((-0.08, -0.08, 0.54), 4), ((0.06, -0.06, 0.52), 4)], {'10-10': 91})} | body self 38
+OUT ELF_M:sprint-0.46: inside {'Trousers': (7, 44.9, (0.09, 0.13, 0.91))} | body x {'Trousers': (41, 0.0, [((0.16, 0.1, 0.9), 5), ((0.1, 0.12, 0.86), 4), ((0.12, 0.12, 0.84), 3)])} | pieces x {} | self {'Trousers': (100, [((0.02, 0.1, 0.9), 10), ((0.02, 0.08, 0.88), 7), ((0.0, 0.06, 0.94), 7)], {'10-10': 90, '10-11': 10})} | body self 46
+OUT ELF_M:sprint-0.62: inside {} | body x {} | pieces x {} | self {'Trousers': (56, [((-0.16, -0.06, 0.52), 5), ((0.14, -0.08, 0.54), 3), ((0.16, -0.06, 0.56), 3)], {'10-10': 56})} | body self 35
+OUT ELF_M:sprint-0.77: inside {'Trousers': (4, 30.6, (-0.09, 0.14, 0.95))} | body x {'Trousers': (33, 0.0, [((-0.06, 0.14, 0.9), 6), ((-0.14, 0.12, 0.94), 4), ((-0.12, 0.12, 0.92), 4)])} | pieces x {} | self {'Trousers': (86, [((-0.04, 0.12, 0.9), 11), ((-0.02, 0.12, 0.96), 7), ((0.0, 0.06, 0.92), 7)], {'10-10': 75, '10-11': 11})} | body self 34
+OUT ELF_M:sprint-0.92: inside {} | body x {} | pieces x {} | self {'Trousers': (111, [((0.0, 0.06, 0.94), 6), ((0.0, 0.02, 0.94), 6), ((0.16, -0.06, 0.52), 5)], {'10-10': 111})} | body self 31
+OUT ELF_M:sprint-1.08: inside {'Trousers': (4, 37.7, (0.09, 0.13, 0.91))} | body x {'Trousers': (38, 4.0, [((0.1, 0.12, 0.88), 4), ((0.08, 0.12, 0.88), 4), ((0.04, 0.12, 0.9), 4)])} | pieces x {} | self {'Trousers': (88, [((0.04, 0.12, 0.9), 10), ((0.18, 0.08, 0.96), 6), ((0.0, 0.06, 0.94), 6)], {'10-11': 13, '10-10': 75})} | body self 46
+WROTE projects\harlequin\review\bt2\boots-r6
+BlenderMCP addon unregistered
+Blender 4.5.14 LTS (hash 62c1db4208e8 built 2026-09-15 01:33:49)
+Read blend: "C:\src\Outfits\reference\game\workbench\harlequin-m.blend"
+
+Blender quit
