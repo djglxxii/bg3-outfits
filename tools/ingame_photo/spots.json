@@ -8,7 +8,8 @@
       -0.025390625,
       -185.59390258789062
     ],
-    "yaw_deg": 69.21891021728516,
+    "yaw_deg": -110.78,
+    "yaw_note": "Facing the sun (the user, 2026-12-10): at the old yaw 69.2 the sun was behind her, the front view was in shade and the sets came out dark. The front camera now looks away from the sun. Sets taken before 2026-12-10 used 69.2. To face her, the temporary item goes at position + 4 * (sin 69.2, 0, cos 69.2), i.e. the old minus rule reversed.",
     "quat_xyzw": [
       0.0,
       0.5679795742034912,

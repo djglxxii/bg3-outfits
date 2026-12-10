@@ -37,7 +37,7 @@ the method's history is the handbook entry "In-game outfit photos from a script"
 - The game is running with Script Extender, in a camp save, and the bg3-data MCP is connected (`bg3_se_status`).
 - **The user keeps hands off during a run.** A capture while they type grabs the wrong window.
 - The spot and the models are in `tools/ingame_photo/spots.json`: the Act 1 camp clearing (no bushes in the orbit),
-  its position, yaw 69.2 and the orbit for each body. Use it for every outfit, so the backgrounds match.
+  its position, yaw −110.8 and the orbit for each body. Use it for every outfit, so the backgrounds match.
   - Body Type 1: **Shadowheart** (the default model; the user, 2026-12-06).
   - Body Type 3: **Echo Karlach** (a hireling in the user's party, Tiefling_Zariel, BodyShape 1).
   - Body Type 2: **Echo Astarion** (a hireling; uuid in `spots.json`), at Karlach's orbit, 2.7 / 1.05 / 0.95: at
@@ -47,13 +47,18 @@ the method's history is the handbook entry "In-game outfit photos from a script"
 
 ## The run
 
+**She faces the sun, so the front camera looks away from it** (the user, 2026-12-10: "make sure the camera is
+facing away from the sun"). Until then the model stood at yaw 69.2 with the sun behind her; her front was in shade,
+which is why the earlier sets looked dark and needed the gamma lift. On a new spot or at another time of day, take one
+front capture first and check her front is lit before the orbit.
+
 1. **Take control of the model**: click her portrait with `bg3_click ... shot=False` (Shadowheart at 50,620,
    Karlach at 50,730 on the user's screen). A companion who isn't controlled walks off to her own camp place, even
    after a teleport.
 2. **Put her on the spot**: `Osi.TeleportToPosition` to the spot's position.
 3. **Face her the same way**: create a temporary item 4 m in front of the spot (`Osi.CreateAt(Osi.GetTemplate(<any
    outfit item>), x, y, z, 1, 0, "")`, at home + front x 4), `Osi.SteerTo(model, item, 1)`, check her client
-   Transform reads yaw 69.2, then `Osi.RequestDelete(item)`. What fails: steering at another companion (she
+   Transform reads yaw −110.8, then `Osi.RequestDelete(item)`. What fails: steering at another companion (she
    wanders off) and writing `Steering.TargetRotation` (it turns only the server's copy).
 4. **Equip the outfit before Photo Mode.** Photo Mode pauses the world: a change made while it is open shows only
    after leaving it. To move items from one model to another: `Osi.Unequip`, `Osi.ToInventory`, then `Osi.Equip`.
