@@ -1,0 +1,753 @@
+[
+ {
+  "unit": "Cult_Robe_A_Set",
+  "visuals": [
+   "HUM_M_ARM_Cult_Absolute_Robe_Body_A",
+   "HUM_M_ARM_Cult_Absolute_Collar_A",
+   "HUM_M_ARM_Cult_Absolute_Skirt_A"
+  ],
+  "items": [
+   "Cult of the Absolute"
+  ],
+  "hem_cm": {
+   "front": 0.043,
+   "side": 0.053,
+   "back": 0.042
+  },
+  "tris": 18343,
+  "cloth": true
+ },
+ {
+  "unit": "Cult_Robe_C_Set",
+  "visuals": [
+   "HUM_M_ARM_Cult_Absolute_Robe_Body_C",
+   "HUM_M_ARM_Cult_Absolute_Collar_C",
+   "HUM_M_ARM_Cult_Absolute_Tabard_A"
+  ],
+  "items": [
+   "True Soul Nere"
+  ],
+  "hem_cm": {
+   "front": 0.043,
+   "side": 0.053,
+   "back": 0.042
+  },
+  "tris": 64826,
+  "cloth": true
+ },
+ {
+  "unit": "MMY_M_ARM_Father_Carrion_Dress_A",
+  "visuals": [
+   "MMY_M_ARM_Father_Carrion_Dress_A"
+  ],
+  "items": [
+   "Mystic Carrion"
+  ],
+  "hem_cm": {
+   "front": 0.042,
+   "side": 0.042,
+   "back": 0.248
+  },
+  "tris": 46770,
+  "cloth": true
+ },
+ {
+  "unit": "CLT_Daisy_Dress_Gale_God",
+  "visuals": [
+   "HUM_M_CLT_Daisy_Dress_Gale_God"
+  ],
+  "items": [
+   "God Gale"
+  ],
+  "hem_cm": {
+   "front": 0.049,
+   "side": 0.055,
+   "back": 0.058
+  },
+  "tris": 6366,
+  "cloth": true
+ },
+ {
+  "unit": "CLT_Daisy_Dress_White_A",
+  "visuals": [
+   "HUM_M_CLT_Daisy_Dress_White_A"
+  ],
+  "items": [
+   "Elegant Robe"
+  ],
+  "hem_cm": {
+   "front": 0.049,
+   "side": 0.055,
+   "back": 0.058
+  },
+  "tris": 6366,
+  "cloth": true
+ },
+ {
+  "unit": "Shar_EPI_Robe_Skirt",
+  "visuals": [
+   "HUM_M_ARM_EPI_Robe_Shar_Body_A",
+   "HUM_M_ARM_Robe_Shar_Skirt"
+  ],
+  "items": [
+   "Sharran Shadowheart",
+   "Viconia DeVir"
+  ],
+  "hem_cm": {
+   "front": 0.072,
+   "side": 0.065,
+   "back": 0.082
+  },
+  "tris": 27763,
+  "cloth": true
+ },
+ {
+  "unit": "Shar_Robe_Skirt",
+  "visuals": [
+   "HUM_M_ARM_Robe_Shar_Body_A",
+   "HUM_M_ARM_Robe_Shar_Skirt"
+  ],
+  "items": [
+   "Sharran Shadowheart",
+   "Viconia DeVir"
+  ],
+  "hem_cm": {
+   "front": 0.072,
+   "side": 0.065,
+   "back": 0.082
+  },
+  "tris": 29959,
+  "cloth": true
+ },
+ {
+  "unit": "ARM_Robe_Umberlee_A_Body",
+  "visuals": [
+   "HUM_M_ARM_Robe_Umberlee_A_Body"
+  ],
+  "items": [
+   "Wavemother's Robe"
+  ],
+  "hem_cm": {
+   "front": 0.066,
+   "side": 0.07,
+   "back": 0.075
+  },
+  "tris": 30098,
+  "cloth": true
+ },
+ {
+  "unit": "Jaheira_Robe_Skirt",
+  "visuals": [
+   "HUM_M_ARM_Jaheira_Robe",
+   "HUM_M_ARM_Jaheira_Skirt"
+  ],
+  "items": [
+   "FearTaylor",
+   "Harper Finery",
+   "Jaheira's Skirt"
+  ],
+  "hem_cm": {
+   "front": 0.445,
+   "side": 0.66,
+   "back": 0.076
+  },
+  "tris": 8798,
+  "cloth": true
+ },
+ {
+  "unit": "CLT_Camp_Deva_A_Body_A",
+  "visuals": [
+   "HUM_M_CLT_Camp_Deva_A_Body_A"
+  ],
+  "items": [
+   "Angelic Scion Outfit"
+  ],
+  "hem_cm": {
+   "front": 0.354,
+   "side": 0.094,
+   "back": 0.077
+  },
+  "tris": 18505,
+  "cloth": true
+ },
+ {
+  "unit": "ARM_Ravengard_A_Body",
+  "visuals": [
+   "HUM_M_ARM_Ravengard_A_Body"
+  ],
+  "items": [
+   "Emblazoned Plate of the Marshal"
+  ],
+  "hem_cm": {
+   "front": 0.401,
+   "side": 0.083,
+   "back": 0.082
+  },
+  "tris": 23953,
+  "cloth": true
+ },
+ {
+  "unit": "Bane_Robe_Sleeves",
+  "visuals": [
+   "HUM_M_ARM_Bane_Robe_Body_A",
+   "HUM_M_ARM_Bane_Robe_Body_A_Sleeves"
+  ],
+  "items": [
+   "Banite Robe"
+  ],
+  "hem_cm": {
+   "front": 0.085,
+   "side": 0.087,
+   "back": 0.087
+  },
+  "tris": 39570,
+  "cloth": true
+ },
+ {
+  "unit": "Gortash_Jacket_Skirt",
+  "visuals": [
+   "HUM_M_ARM_Gortash_Body_Jacket_A_1",
+   "HUM_M_ARM_Gortash_Body_Skirt"
+  ],
+  "items": [
+   "Banite Skirt",
+   "Gortash",
+   "Gortash Shirt / Alternative Pants",
+   "Gortash Shirt / Alternative Pants V2"
+  ],
+  "hem_cm": {
+   "front": 0.23,
+   "side": 0.09,
+   "back": 0.09
+  },
+  "tris": 47780,
+  "cloth": true
+ },
+ {
+  "unit": "ARM_Nightsong_Body",
+  "visuals": [
+   "HUM_M_ARM_Nightsong_Body"
+  ],
+  "items": [
+   "Nightsong Armor"
+  ],
+  "hem_cm": {
+   "front": 0.373,
+   "side": 0.098,
+   "back": 0.098
+  },
+  "tris": 21744,
+  "cloth": true
+ },
+ {
+  "unit": "ARM_Robe_E_SpiderQueen_Body",
+  "visuals": [
+   "HUM_M_ARM_Robe_E_SpiderQueen_Body"
+  ],
+  "items": [
+   "Poisoner's Robe"
+  ],
+  "hem_cm": {
+   "front": 0.158,
+   "side": 0.147,
+   "back": 0.147
+  },
+  "tris": 19824,
+  "cloth": true
+ },
+ {
+  "unit": "ARM_Robe_Lorroakan_Body",
+  "visuals": [
+   "HUM_M_ARM_Robe_Lorroakan_Body"
+  ],
+  "items": [
+   "FT_Robe_Athkatla",
+   "Potent Robe",
+   "Shelter of Athkatla"
+  ],
+  "hem_cm": {
+   "front": 0.152,
+   "side": 0.147,
+   "back": 0.147
+  },
+  "tris": 23024,
+  "cloth": true
+ },
+ {
+  "unit": "CLT_Priest_Of_Loviatar_Body",
+  "visuals": [
+   "HUM_M_CLT_Priest_Of_Loviatar_Body"
+  ],
+  "items": [
+   "Loviatar"
+  ],
+  "hem_cm": {
+   "front": 0.14,
+   "side": 0.156,
+   "back": 0.15
+  },
+  "tris": 25314,
+  "cloth": true
+ },
+ {
+  "unit": "ARM_Dark_Justiciar_A_0_Body",
+  "visuals": [
+   "HUM_M_ARM_Dark_Justiciar_A_0_Body"
+  ],
+  "items": [
+   "Justiciar"
+  ],
+  "hem_cm": {
+   "front": 0.192,
+   "side": 0.152,
+   "back": 0.42
+  },
+  "tris": 29127,
+  "cloth": true
+ },
+ {
+  "unit": "ARM_Myrkul_A_Body",
+  "visuals": [
+   "HUM_M_ARM_Myrkul_A_Body"
+  ],
+  "items": [
+   "Myrkul"
+  ],
+  "hem_cm": {
+   "front": 0.879,
+   "side": 0.189,
+   "back": 0.153
+  },
+  "tris": 27489,
+  "cloth": true
+ },
+ {
+  "unit": "ARM_Myrkul_B_Body",
+  "visuals": [
+   "HUM_M_ARM_Myrkul_B_Body"
+  ],
+  "items": [
+   "Myrkul is Scandelous"
+  ],
+  "hem_cm": {
+   "front": 0.508,
+   "side": 0.189,
+   "back": 0.153
+  },
+  "tris": 28656,
+  "cloth": true
+ },
+ {
+  "unit": "ARM_Robe_EndGame_A_Body",
+  "visuals": [
+   "HUM_M_ARM_Robe_EndGame_A_Body"
+  ],
+  "items": [
+   "Elminster"
+  ],
+  "hem_cm": {
+   "front": 0.163,
+   "side": 0.162,
+   "back": 0.167
+  },
+  "tris": 38007,
+  "cloth": true
+ },
+ {
+  "unit": "ARM_Robe_SpellResistance_Body",
+  "visuals": [
+   "HUM_M_ARM_Robe_SpellResistance_Body"
+  ],
+  "items": [
+   "Sorcerer Robe"
+  ],
+  "hem_cm": {
+   "front": 0.173,
+   "side": 0.173,
+   "back": 0.173
+  },
+  "tris": 28462,
+  "cloth": true
+ },
+ {
+  "unit": "Robe_C_3_Set",
+  "visuals": [
+   "HUM_M_ARM_Robe_C_3_Body",
+   "HUM_M_ARM_Robe_C_UnderShirt"
+  ],
+  "items": [
+   "Sorcerer Robe",
+   "Sorcerer Robes"
+  ],
+  "hem_cm": {
+   "front": 0.173,
+   "side": 0.173,
+   "back": 0.173
+  },
+  "tris": 28862,
+  "cloth": true
+ },
+ {
+  "unit": "CLT_Robe_Caretaker_Body",
+  "visuals": [
+   "HUM_M_CLT_Robe_Caretaker_Body"
+  ],
+  "items": [
+   "Varsh Caretaker Robe"
+  ],
+  "hem_cm": {
+   "front": 0.178,
+   "side": 0.178,
+   "back": 0.178
+  },
+  "tris": 19065,
+  "cloth": true
+ },
+ {
+  "unit": "ARM_FlamingFist_Robe_Body",
+  "visuals": [
+   "HUM_M_ARM_FlamingFist_Robe_Body"
+  ],
+  "items": [
+   "Flaming Fist Robe"
+  ],
+  "hem_cm": {
+   "front": 0.23,
+   "side": 0.23,
+   "back": 0.23
+  },
+  "tris": 6573,
+  "cloth": true
+ },
+ {
+  "unit": "ARM_Infernal_Robe_Body",
+  "visuals": [
+   "HUM_M_ARM_Infernal_Robe_Body"
+  ],
+  "items": [
+   "Infernal Robe"
+  ],
+  "hem_cm": {
+   "front": 0.182,
+   "side": 0.242,
+   "back": 0.318
+  },
+  "tris": 26720,
+  "cloth": true
+ },
+ {
+  "unit": "Isobel_Robe_Skirt",
+  "visuals": [
+   "HUM_M_ARM_Isobel_A_Robe_Body",
+   "HUM_M_ARM_Isobel_A_Robe_Skirt_B"
+  ],
+  "items": [
+   "Moon Devotion Robe"
+  ],
+  "hem_cm": {
+   "front": 0.182,
+   "side": 0.242,
+   "back": 0.318
+  },
+  "tris": 27460,
+  "cloth": true
+ },
+ {
+  "unit": "ARM_Robe_B_2_Body",
+  "visuals": [
+   "HUM_M_ARM_Robe_B_2_Body"
+  ],
+  "items": [
+   "Mage V5",
+   "Robe of Summer"
+  ],
+  "hem_cm": {
+   "front": 0.319,
+   "side": 0.263,
+   "back": 0.243
+  },
+  "tris": 10987,
+  "cloth": true
+ },
+ {
+  "unit": "ARM_Robe_B_Body",
+  "visuals": [
+   "HUM_M_ARM_Robe_B_Body"
+  ],
+  "items": [
+   "Dannis",
+   "Mage V3"
+  ],
+  "hem_cm": {
+   "front": 0.319,
+   "side": 0.264,
+   "back": 0.243
+  },
+  "tris": 6857,
+  "cloth": true
+ },
+ {
+  "unit": "ARM_Robe_B_Undead_Body",
+  "visuals": [
+   "HUM_M_ARM_Robe_B_Undead_Body"
+  ],
+  "items": [
+   "Mage V4",
+   "Veil of the Morning"
+  ],
+  "hem_cm": {
+   "front": 0.32,
+   "side": 0.264,
+   "back": 0.244
+  },
+  "tris": 7355,
+  "cloth": true
+ },
+ {
+  "unit": "ARM_Robe_D_Body",
+  "visuals": [
+   "HUM_M_ARM_Robe_D_Body"
+  ],
+  "items": [
+   "Mage V6"
+  ],
+  "hem_cm": {
+   "front": 0.32,
+   "side": 0.264,
+   "back": 0.244
+  },
+  "tris": 10765,
+  "cloth": true
+ },
+ {
+  "unit": "ARM_Druid_C_2_Body",
+  "visuals": [
+   "HUM_M_ARM_Druid_C_2_Body"
+  ],
+  "items": [
+   "Armour of Landfall",
+   "Armour of Moonbasking",
+   "Armour of the Sporekeeper",
+   "Druidic Armour"
+  ],
+  "hem_cm": {
+   "front": 0.273,
+   "side": 0.251,
+   "back": 0.45
+  },
+  "tris": 22418,
+  "cloth": true
+ },
+ {
+  "unit": "ARM_Robe_A_Body",
+  "visuals": [
+   "HUM_M_ARM_Robe_A_Body"
+  ],
+  "items": [
+   "Gale's Robe"
+  ],
+  "hem_cm": {
+   "front": 0.26,
+   "side": 0.265,
+   "back": 0.273
+  },
+  "tris": 6770,
+  "cloth": true
+ },
+ {
+  "unit": "ARM_Robe_A_Body_Satin",
+  "visuals": [
+   "HUM_M_ARM_Robe_A_Body_Satin"
+  ],
+  "items": [
+   "Mage V1"
+  ],
+  "hem_cm": {
+   "front": 0.26,
+   "side": 0.265,
+   "back": 0.273
+  },
+  "tris": 6770,
+  "cloth": true
+ },
+ {
+  "unit": "ARM_Robe_Fire_A_Body",
+  "visuals": [
+   "HUM_M_ARM_Robe_Fire_A_Body"
+  ],
+  "items": [
+   "Obsidian Laced Robe"
+  ],
+  "hem_cm": {
+   "front": 0.26,
+   "side": 0.265,
+   "back": 0.273
+  },
+  "tris": 6770,
+  "cloth": true
+ },
+ {
+  "unit": "ARM_Robe_Frost_A_Body",
+  "visuals": [
+   "HUM_M_ARM_Robe_Frost_A_Body"
+  ],
+  "items": [
+   "Icebite Robe"
+  ],
+  "hem_cm": {
+   "front": 0.26,
+   "side": 0.265,
+   "back": 0.273
+  },
+  "tris": 6770,
+  "cloth": true
+ },
+ {
+  "unit": "ARM_Robe_A_CloseQuarter",
+  "visuals": [
+   "HUM_M_ARM_Robe_A_CloseQuarter"
+  ],
+  "items": [
+   "Bided Time",
+   "Mage V2"
+  ],
+  "hem_cm": {
+   "front": 0.267,
+   "side": 0.266,
+   "back": 0.274
+  },
+  "tris": 7227,
+  "cloth": true
+ },
+ {
+  "unit": "ARM_Daisy_Body",
+  "visuals": [
+   "HUM_M_ARM_Daisy_Body"
+  ],
+  "items": [
+   "Dreamwalker Plate"
+  ],
+  "hem_cm": {
+   "front": 0.242,
+   "side": null,
+   "back": 0.269
+  },
+  "tris": 16674,
+  "cloth": true
+ },
+ {
+  "unit": "CLT_Jacket_C",
+  "visuals": [
+   "HUM_M_CLT_Jacket_C"
+  ],
+  "items": [
+   "Bosun Gannet",
+   "Ramona Flintsplitter"
+  ],
+  "hem_cm": {
+   "front": 0.294,
+   "side": 0.331,
+   "back": 0.278
+  },
+  "tris": 12715,
+  "cloth": false
+ },
+ {
+  "unit": "ARM_FlamingFist_Halfplate_A_0_Tabard",
+  "visuals": [
+   "HUM_M_ARM_FlamingFist_Halfplate_A_0_Tabard"
+  ],
+  "items": [
+   "Flaming Fist Half Plate"
+  ],
+  "hem_cm": {
+   "front": 0.31,
+   "side": 0.31,
+   "back": 0.306
+  },
+  "tris": 15261,
+  "cloth": true
+ },
+ {
+  "unit": "ARM_Cloth_Magic_A_Pieces",
+  "visuals": [
+   "HUM_M_ARM_Cloth_Magic_A_Pieces"
+  ],
+  "items": [
+   "Soul Rejuvenation"
+  ],
+  "hem_cm": {
+   "front": 0.336,
+   "side": null,
+   "back": 0.326
+  },
+  "tris": 6438,
+  "cloth": true
+ },
+ {
+  "unit": "RichC_Robe_V1",
+  "visuals": [
+   "HUM_M_CLT_Doublet_Rich_C_Body_1",
+   "HUM_M_CLT_Doublet_Rich_C_Skirt_B_1"
+  ],
+  "items": [
+   "Baldur's Gate Robe V1"
+  ],
+  "hem_cm": {
+   "front": 0.311,
+   "side": 0.327,
+   "back": 0.331
+  },
+  "tris": 37541,
+  "cloth": true
+ },
+ {
+  "unit": "RichC_Robe_V2",
+  "visuals": [
+   "HUM_M_CLT_Doublet_Rich_C_Body",
+   "HUM_M_CLT_Doublet_Rich_C_Skirt_B"
+  ],
+  "items": [
+   "Baldur's Gate Robe V2"
+  ],
+  "hem_cm": {
+   "front": 0.311,
+   "side": 0.327,
+   "back": 0.331
+  },
+  "tris": 37541,
+  "cloth": true
+ },
+ {
+  "unit": "ARM_Society_Of_Brilliance_A_Tabard_A",
+  "visuals": [
+   "HUM_M_ARM_Society_Of_Brilliance_A_Tabard_A"
+  ],
+  "items": [
+   "Society of Brilliance"
+  ],
+  "hem_cm": {
+   "front": 0.268,
+   "side": null,
+   "back": 0.369
+  },
+  "tris": 5966,
+  "cloth": true
+ },
+ {
+  "unit": "CLT_Robe_Ilmater",
+  "visuals": [
+   "HUM_M_CLT_Robe_Ilmater"
+  ],
+  "items": [
+   "Cleric of Ilmater"
+  ],
+  "hem_cm": {
+   "front": 0.373,
+   "side": 0.436,
+   "back": 0.477
+  },
+  "tris": 6988,
+  "cloth": false
+ }
+]

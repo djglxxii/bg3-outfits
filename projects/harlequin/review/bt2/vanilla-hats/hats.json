@@ -1,0 +1,2732 @@
+{
+ "notes": {
+  "coordinates": "bbox_min_m/bbox_max_m are the GR2 positions from tools/dump_gr2.ps1 (metres, Divine glTF axes, Y up, head top of HUM_M mannequin at about y=1.93); size_m = [x,y,z] extent",
+  "lod": "LOD meshes are separate meshes in the same GR2 (names with _LOD1..3); has_lod true when any exist; counts below list every mesh",
+  "bones": "every hat is rigid, bound to Head_M only (bone_weights false)",
+  "hair_mechanism": {
+   "item_root_template": "Equipment node of the item RootTemplate (reference/game/RootTemplatesDev.lsx, e.g. ARM_Hat_Circushat MapKey 545faeb8-78a1-447c-9a75-f1c23683e599, lines 94314-95090)",
+   "slots": "<node id=\"Slot\"><attribute id=\"Object\" value=\"Headwear\"/> and a second <node id=\"Slot\"> with value \"Hair\": item occupies Headwear and Hair visual slots",
+   "visuals_map": "<node id=\"Visuals\"> MapKey=EquipmentRace GUID -> MapValue Object=visual resource ID (the hat; visual Slot \"Headwear\", HairType 0)",
+   "per_hairstyle_maps": "sibling nodes ShortHair, LongHair, WavyShortHair, WavyLongHair, CurlyShortHair, CurlyLongHair, DreadShortHair, DreadLongHair, AfroShortHair, AfroLongHair: MapKey=EquipmentRace GUID -> MapValue=visual resource ID of a \"HelmetHair\" visual (the character hair swapped for a hat-fitted version)",
+   "helmet_hair_visual": "VisualBank Resource with attribute Slot=\"HelmetHair\", HairType=1..10 (1 Straight Long, 2 Straight Short, 3 Wavy Long, 4 Wavy Short, 5 Curly Long, 6 Curly Short, 7 Dreads Long, 8 Dreads Short, 9 Afro Long, 10 Afro Short), HairPresetResourceId, ScalpMaterialId, SourceFile Generated/Public/Shared/Assets/Characters/_Models/_Hair/Helmet_Hair/Resources/HUM_M_HAIR_Helmet_<Style>_<A|B|C>.GR2 (vanilla/banks/Shared/.../[PAK]_Male_Armor/_merged.lsx etc.)",
+   "parent_race": "node ParentRace maps race GUIDs to parents; githyanki/dragonborn/half-orc entries only",
+   "elf_halfelf_tiefling": "Equipment visuals have no Elf/Drow Male (7dd0aa66-...), Half-Elf Male (a0737289-...) or Tiefling Male (6503c830-...) entries for any ARM_Hat_* item: they use the Human Male visuals. Tiefling Male has its own visual only for circlets, Drow leather cowl, some cloth hoods (templates with 17-18 race entries) and Bard hats are not item-linked at all.",
+   "stats_slot": "Armor.txt: _Head has data \"Slot\" \"Helmet\"; ARM_Hat uses _Head (ArmorType Cloth). The ARM_Hat_Circushat stats entry itself was not found in Armor.txt (not resolved; bg3-data MCP unusable: Divine path points at another repo)",
+   "undetermined": "Which exact behaviour (hide vs swap) the engine applies for items with no per-hairstyle map (circlets, metal helmets): not determinable from the data; no HideHair-type flag exists in the Equipment node or the visual attributes. Visual attribute HairType is 0 on all hats."
+  }
+ },
+ "hats": {
+  "HUM_M_ARM_Headwear_Cloth_A": {
+   "meshes": [
+    {
+     "name": "HUM_M_ARM_Headwear_Cloth_A_Mesh_LOD2",
+     "lod": true,
+     "vertices": 309,
+     "triangles": 354,
+     "bones": [
+      "Neck_M",
+      "Head_M",
+      "Chest_M",
+      "Scapula_L",
+      "Scapula_R"
+     ],
+     "bone_weights": true,
+     "bbox_min_m": [
+      -0.1139,
+      1.5799,
+      -0.1411
+     ],
+     "bbox_max_m": [
+      0.1215,
+      1.9401,
+      0.1048
+     ],
+     "size_m": [
+      0.235,
+      0.36,
+      0.246
+     ]
+    },
+    {
+     "name": "HUM_M_ARM_Headwear_Cloth_A_Mesh_LOD1",
+     "lod": true,
+     "vertices": 983,
+     "triangles": 1426,
+     "bones": [
+      "Neck_M",
+      "Head_M",
+      "Chest_M",
+      "Scapula_L",
+      "Scapula_R"
+     ],
+     "bone_weights": true,
+     "bbox_min_m": [
+      -0.1225,
+      1.5793,
+      -0.1425
+     ],
+     "bbox_max_m": [
+      0.1278,
+      1.9401,
+      0.1054
+     ],
+     "size_m": [
+      0.25,
+      0.361,
+      0.248
+     ]
+    },
+    {
+     "name": "HUM_M_ARM_Headwear_Cloth_A_Mesh",
+     "lod": false,
+     "vertices": 1788,
+     "triangles": 2856,
+     "bones": [
+      "Neck_M",
+      "Head_M",
+      "Scapula_L",
+      "Chest_M",
+      "Scapula_R"
+     ],
+     "bone_weights": true,
+     "bbox_min_m": [
+      -0.1235,
+      1.5777,
+      -0.143
+     ],
+     "bbox_max_m": [
+      0.1277,
+      1.9414,
+      0.1047
+     ],
+     "size_m": [
+      0.251,
+      0.364,
+      0.248
+     ]
+    }
+   ],
+   "has_lod": true,
+   "total_triangles_lod0": 2856,
+   "template_items": [
+    "ARM_Hat_A"
+   ],
+   "visual_races": [
+    "Human Male",
+    "Tiefling Male"
+   ],
+   "item_template": "ARM_Hat_A",
+   "template_mapkey": "d6c7172f-ac08-4be2-9bdf-cf38feae2bb3",
+   "slots": [
+    "Headwear",
+    "Hair"
+   ],
+   "human_male_visual": [
+    "ebe9c77d-da6f-536e-f588-73732dcade69",
+    "HUM_M_ARM_Headwear_Cloth_A"
+   ],
+   "races_with_own_visual": [
+    "6dd3db4f-e2db-4097-b82e-12f379f94c2e",
+    "9a8bbeba-850c-402f-bac5-ff15696e6497",
+    "Dwarf Female",
+    "Dwarf Male",
+    "Githyanki Female",
+    "Githyanki Male",
+    "Gnome Female",
+    "Gnome Male",
+    "Halfling Female",
+    "Halfling Male",
+    "Human Female",
+    "Human Male",
+    "Human Strong Female",
+    "Human Strong Male",
+    "Tiefling Female",
+    "Tiefling Male",
+    "a5789cd3-ecd6-411b-a53a-368b659bc04a",
+    "eb81b1de-985e-4e3a-8573-5717dc1fa15c"
+   ],
+   "elf_halfelf_tiefling_own_visual": {
+    "Elf/Drow Male": false,
+    "Half-Elf Male": false,
+    "Tiefling Male": true
+   },
+   "hat_hair_visuals_human_male": {}
+  },
+  "HUM_M_CLT_Headwear_A": {
+   "meshes": [
+    {
+     "name": "HUM_M_CLT_Headwear_A_Mesh",
+     "lod": false,
+     "vertices": 1566,
+     "triangles": 2584,
+     "bones": [
+      "Head_M"
+     ],
+     "bone_weights": false,
+     "bbox_min_m": [
+      -0.0954,
+      1.6493,
+      -0.1395
+     ],
+     "bbox_max_m": [
+      0.0973,
+      1.9592,
+      0.0995
+     ],
+     "size_m": [
+      0.193,
+      0.31,
+      0.239
+     ]
+    }
+   ],
+   "has_lod": false,
+   "total_triangles_lod0": 2584,
+   "template_items": [],
+   "visual_races": [],
+   "item_template": null,
+   "note": "visual/GR2 exists but no item RootTemplate references it (unused or not found)"
+  },
+  "HUM_M_CLT_Headwear_B": {
+   "meshes": [
+    {
+     "name": "HUM_M_CLT_Headwear_B_Mesh",
+     "lod": false,
+     "vertices": 1219,
+     "triangles": 2092,
+     "bones": [
+      "Head_M"
+     ],
+     "bone_weights": false,
+     "bbox_min_m": [
+      -0.0962,
+      1.8262,
+      -0.1418
+     ],
+     "bbox_max_m": [
+      0.1024,
+      1.9841,
+      0.1117
+     ],
+     "size_m": [
+      0.199,
+      0.158,
+      0.254
+     ]
+    }
+   ],
+   "has_lod": false,
+   "total_triangles_lod0": 2092,
+   "template_items": [],
+   "visual_races": [],
+   "item_template": null,
+   "note": "visual/GR2 exists but no item RootTemplate references it (unused or not found)"
+  },
+  "HUM_M_CLT_Headwear_Bard_A": {
+   "meshes": [
+    {
+     "name": "HUM_M_CLT_Headwear_Bard_A_Mesh",
+     "lod": false,
+     "vertices": 2594,
+     "triangles": 4490,
+     "bones": [
+      "Chest_M",
+      "Scapula_R",
+      "Neck_M",
+      "Head_M",
+      "Bangle1_L",
+      "Bangle2_L",
+      "Bangle3_L",
+      "Bangle5_M",
+      "Bangle6_M",
+      "Bangle7_M",
+      "Bangle1_R",
+      "Bangle2_R",
+      "Bangle3_R",
+      "Bangle1_M",
+      "Bangle2_M",
+      "Bangle3_M",
+      "Bangle5_R",
+      "Bangle6_R",
+      "Bangle7_R",
+      "Bangle5_L",
+      "Bangle6_L",
+      "Bangle7_L",
+      "Scapula_L"
+     ],
+     "bone_weights": true,
+     "bbox_min_m": [
+      -0.2162,
+      1.568,
+      -0.1903
+     ],
+     "bbox_max_m": [
+      0.1976,
+      2.0047,
+      0.2259
+     ],
+     "size_m": [
+      0.414,
+      0.437,
+      0.416
+     ]
+    }
+   ],
+   "has_lod": false,
+   "total_triangles_lod0": 4490,
+   "template_items": [],
+   "visual_races": [],
+   "item_template": null,
+   "note": "visual/GR2 exists but no item RootTemplate references it (unused or not found)"
+  },
+  "HUM_M_CLT_Headwear_ButlerHat": {
+   "meshes": [
+    {
+     "name": "HUM_M_CLT_Headwear_ButlerHat_Mesh_LOD1",
+     "lod": true,
+     "vertices": 4028,
+     "triangles": 5015,
+     "bones": [
+      "Head_M"
+     ],
+     "bone_weights": false,
+     "bbox_min_m": [
+      -0.1337,
+      1.8148,
+      -0.194
+     ],
+     "bbox_max_m": [
+      0.1367,
+      2.0372,
+      0.191
+     ],
+     "size_m": [
+      0.27,
+      0.222,
+      0.385
+     ]
+    },
+    {
+     "name": "HUM_M_CLT_Headwear_ButlerHat_Mesh",
+     "lod": false,
+     "vertices": 7208,
+     "triangles": 10034,
+     "bones": [
+      "Head_M"
+     ],
+     "bone_weights": false,
+     "bbox_min_m": [
+      -0.1337,
+      1.8148,
+      -0.194
+     ],
+     "bbox_max_m": [
+      0.1367,
+      2.0372,
+      0.191
+     ],
+     "size_m": [
+      0.27,
+      0.222,
+      0.385
+     ]
+    }
+   ],
+   "has_lod": true,
+   "total_triangles_lod0": 10034,
+   "template_items": [
+    "ARM_Hat_Butler",
+    "MAG_Hat_Butler"
+   ],
+   "visual_races": [
+    "Human Male"
+   ],
+   "item_template": "ARM_Hat_Butler",
+   "template_mapkey": "198e801b-b91e-4b78-b8a6-4fe630a6a3f1",
+   "slots": [
+    "Headwear",
+    "Hair"
+   ],
+   "human_male_visual": [
+    "c55e2a37-42b1-a511-d111-fdd28834934a",
+    "HUM_M_CLT_Headwear_ButlerHat"
+   ],
+   "races_with_own_visual": [
+    "6dd3db4f-e2db-4097-b82e-12f379f94c2e",
+    "9a8bbeba-850c-402f-bac5-ff15696e6497",
+    "Dwarf Female",
+    "Dwarf Male",
+    "Githyanki Female",
+    "Githyanki Male",
+    "Gnome Female",
+    "Gnome Male",
+    "Halfling Female",
+    "Halfling Male",
+    "Human Female",
+    "Human Male",
+    "Human Strong Female",
+    "Human Strong Male",
+    "eb81b1de-985e-4e3a-8573-5717dc1fa15c"
+   ],
+   "elf_halfelf_tiefling_own_visual": {
+    "Elf/Drow Male": false,
+    "Half-Elf Male": false,
+    "Tiefling Male": false
+   },
+   "hat_hair_visuals_human_male": {
+    "AfroLongHair": [
+     "HUM_M_HAIR_Helmet_Afro_Long_C",
+     "HelmetHair",
+     "9"
+    ],
+    "AfroShortHair": [
+     "HUM_M_HAIR_Helmet_Afro_Short_C",
+     "HelmetHair",
+     "10"
+    ],
+    "CurlyLongHair": [
+     "HUM_M_HAIR_Helmet_Curly_Long_C",
+     "HelmetHair",
+     "5"
+    ],
+    "CurlyShortHair": [
+     "HUM_M_HAIR_Helmet_Curly_Short_C",
+     "HelmetHair",
+     "6"
+    ],
+    "DreadLongHair": [
+     "HUM_M_HAIR_Helmet_Dreads_Long_C",
+     "HelmetHair",
+     "7"
+    ],
+    "DreadShortHair": [
+     "HUM_M_HAIR_Helmet_Dreads_Short_C",
+     "HelmetHair",
+     "8"
+    ],
+    "LongHair": [
+     "HUM_M_HAIR_Helmet_Straight_Long_C",
+     "HelmetHair",
+     "1"
+    ],
+    "ShortHair": [
+     "HUM_M_HAIR_Helmet_Straight_Short_C",
+     "HelmetHair",
+     "2"
+    ],
+    "WavyLongHair": [
+     "HUM_M_HAIR_Helmet_Wavy_Long_C",
+     "HelmetHair",
+     "3"
+    ],
+    "WavyShortHair": [
+     "HUM_M_HAIR_Helmet_Wavy_Short_C",
+     "HelmetHair",
+     "4"
+    ]
+   }
+  },
+  "HUM_M_CLT_Headwear_C": {
+   "meshes": [
+    {
+     "name": "HUM_M_CLT_Headwear_C_Mesh",
+     "lod": false,
+     "vertices": 1359,
+     "triangles": 2316,
+     "bones": [
+      "Head_M"
+     ],
+     "bone_weights": false,
+     "bbox_min_m": [
+      -0.1118,
+      1.8219,
+      -0.1458
+     ],
+     "bbox_max_m": [
+      0.1157,
+      2.0067,
+      0.127
+     ],
+     "size_m": [
+      0.227,
+      0.185,
+      0.273
+     ]
+    }
+   ],
+   "has_lod": false,
+   "total_triangles_lod0": 2316,
+   "template_items": [],
+   "visual_races": [],
+   "item_template": null,
+   "note": "visual/GR2 exists but no item RootTemplate references it (unused or not found)"
+  },
+  "HUM_M_CLT_Headwear_Circus_Hat": {
+   "meshes": [
+    {
+     "name": "HUM_M_CLT_CircusHat_Headwear_Mesh_LOD1",
+     "lod": true,
+     "vertices": 498,
+     "triangles": 620,
+     "bones": [
+      "Head_M"
+     ],
+     "bone_weights": false,
+     "bbox_min_m": [
+      -0.1152,
+      1.8168,
+      -0.1662
+     ],
+     "bbox_max_m": [
+      0.114,
+      1.969,
+      0.1164
+     ],
+     "size_m": [
+      0.229,
+      0.152,
+      0.283
+     ]
+    },
+    {
+     "name": "HUM_M_CLT_CircusHat_Headwear_Mesh",
+     "lod": false,
+     "vertices": 874,
+     "triangles": 1244,
+     "bones": [
+      "Head_M"
+     ],
+     "bone_weights": false,
+     "bbox_min_m": [
+      -0.1159,
+      1.8168,
+      -0.1661
+     ],
+     "bbox_max_m": [
+      0.1143,
+      1.969,
+      0.1161
+     ],
+     "size_m": [
+      0.23,
+      0.152,
+      0.282
+     ]
+    }
+   ],
+   "has_lod": true,
+   "total_triangles_lod0": 1244,
+   "template_items": [
+    "ARM_Hat_Circushat"
+   ],
+   "visual_races": [
+    "Human Male"
+   ],
+   "item_template": "ARM_Hat_Circushat",
+   "template_mapkey": "545faeb8-78a1-447c-9a75-f1c23683e599",
+   "slots": [
+    "Headwear",
+    "Hair"
+   ],
+   "human_male_visual": [
+    "697bccba-99da-11eb-131b-a9703b0da915",
+    "HUM_M_CLT_Headwear_Circus_Hat"
+   ],
+   "races_with_own_visual": [
+    "6dd3db4f-e2db-4097-b82e-12f379f94c2e",
+    "9a8bbeba-850c-402f-bac5-ff15696e6497",
+    "Dwarf Female",
+    "Dwarf Male",
+    "Githyanki Female",
+    "Githyanki Male",
+    "Gnome Female",
+    "Gnome Male",
+    "Halfling Female",
+    "Halfling Male",
+    "Human Female",
+    "Human Male",
+    "Human Strong Female",
+    "Human Strong Male",
+    "eb81b1de-985e-4e3a-8573-5717dc1fa15c"
+   ],
+   "elf_halfelf_tiefling_own_visual": {
+    "Elf/Drow Male": false,
+    "Half-Elf Male": false,
+    "Tiefling Male": false
+   },
+   "hat_hair_visuals_human_male": {
+    "AfroLongHair": [
+     "HUM_M_HAIR_Helmet_Afro_Long_C",
+     "HelmetHair",
+     "9"
+    ],
+    "AfroShortHair": [
+     "HUM_M_HAIR_Helmet_Afro_Short_C",
+     "HelmetHair",
+     "10"
+    ],
+    "CurlyLongHair": [
+     "HUM_M_HAIR_Helmet_Curly_Long_C",
+     "HelmetHair",
+     "5"
+    ],
+    "CurlyShortHair": [
+     "HUM_M_HAIR_Helmet_Curly_Short_C",
+     "HelmetHair",
+     "6"
+    ],
+    "DreadLongHair": [
+     "HUM_M_HAIR_Helmet_Dreads_Long_C",
+     "HelmetHair",
+     "7"
+    ],
+    "DreadShortHair": [
+     "HUM_M_HAIR_Helmet_Dreads_Short_C",
+     "HelmetHair",
+     "8"
+    ],
+    "LongHair": [
+     "HUM_M_HAIR_Helmet_Straight_Long_C",
+     "HelmetHair",
+     "1"
+    ],
+    "ShortHair": [
+     "HUM_M_HAIR_Helmet_Straight_Short_C",
+     "HelmetHair",
+     "2"
+    ],
+    "WavyLongHair": [
+     "HUM_M_HAIR_Helmet_Wavy_Long_C",
+     "HelmetHair",
+     "3"
+    ],
+    "WavyShortHair": [
+     "HUM_M_HAIR_Helmet_Wavy_Short_C",
+     "HelmetHair",
+     "4"
+    ]
+   }
+  },
+  "HUM_M_CLT_Headwear_D": {
+   "meshes": [
+    {
+     "name": "HUM_M_CLT_Headwear_D_Mesh",
+     "lod": false,
+     "vertices": 1710,
+     "triangles": 3007,
+     "bones": [
+      "Head_M"
+     ],
+     "bone_weights": false,
+     "bbox_min_m": [
+      -0.0941,
+      1.8264,
+      -0.1414
+     ],
+     "bbox_max_m": [
+      0.1009,
+      1.9693,
+      0.1069
+     ],
+     "size_m": [
+      0.195,
+      0.143,
+      0.248
+     ]
+    }
+   ],
+   "has_lod": false,
+   "total_triangles_lod0": 3007,
+   "template_items": [],
+   "visual_races": [],
+   "item_template": null,
+   "note": "visual/GR2 exists but no item RootTemplate references it (unused or not found)"
+  },
+  "HUM_M_CLT_Headwear_E": {
+   "meshes": [
+    {
+     "name": "HUM_M_CLT_Headwear_E_Mesh",
+     "lod": false,
+     "vertices": 698,
+     "triangles": 1284,
+     "bones": [
+      "Head_M"
+     ],
+     "bone_weights": false,
+     "bbox_min_m": [
+      -0.0911,
+      1.8265,
+      -0.1404
+     ],
+     "bbox_max_m": [
+      0.0924,
+      1.9689,
+      0.0939
+     ],
+     "size_m": [
+      0.183,
+      0.142,
+      0.234
+     ]
+    }
+   ],
+   "has_lod": false,
+   "total_triangles_lod0": 1284,
+   "template_items": [],
+   "visual_races": [],
+   "item_template": null,
+   "note": "visual/GR2 exists but no item RootTemplate references it (unused or not found)"
+  },
+  "HUM_M_CLT_Headwear_F": {
+   "meshes": [
+    {
+     "name": "HUM_M_CLT_Headwear_F_Mesh",
+     "lod": false,
+     "vertices": 2626,
+     "triangles": 3908,
+     "bones": [
+      "Head_M"
+     ],
+     "bone_weights": false,
+     "bbox_min_m": [
+      -0.1539,
+      1.7993,
+      -0.2094
+     ],
+     "bbox_max_m": [
+      0.1538,
+      2.0661,
+      0.1331
+     ],
+     "size_m": [
+      0.308,
+      0.267,
+      0.343
+     ]
+    }
+   ],
+   "has_lod": false,
+   "total_triangles_lod0": 3908,
+   "template_items": [
+    "ARM_Hat_B"
+   ],
+   "visual_races": [
+    "Human Male"
+   ],
+   "item_template": "ARM_Hat_B",
+   "template_mapkey": "a911cda7-16b2-40d1-9f39-8c2616df1bdb",
+   "slots": [
+    "Headwear",
+    "Hair"
+   ],
+   "human_male_visual": [
+    "686ed1c2-6cce-1139-5877-b2572c0e814a",
+    "HUM_M_CLT_Headwear_F"
+   ],
+   "races_with_own_visual": [
+    "6dd3db4f-e2db-4097-b82e-12f379f94c2e",
+    "9a8bbeba-850c-402f-bac5-ff15696e6497",
+    "Dwarf Female",
+    "Dwarf Male",
+    "Githyanki Female",
+    "Githyanki Male",
+    "Gnome Female",
+    "Gnome Male",
+    "Halfling Female",
+    "Halfling Male",
+    "Human Female",
+    "Human Male",
+    "Human Strong Female",
+    "Human Strong Male",
+    "eb81b1de-985e-4e3a-8573-5717dc1fa15c"
+   ],
+   "elf_halfelf_tiefling_own_visual": {
+    "Elf/Drow Male": false,
+    "Half-Elf Male": false,
+    "Tiefling Male": false
+   },
+   "hat_hair_visuals_human_male": {
+    "AfroLongHair": [
+     "HUM_M_HAIR_Helmet_Afro_Long_C",
+     "HelmetHair",
+     "9"
+    ],
+    "AfroShortHair": [
+     "HUM_M_HAIR_Helmet_Afro_Short_C",
+     "HelmetHair",
+     "10"
+    ],
+    "CurlyLongHair": [
+     "HUM_M_HAIR_Helmet_Curly_Long_C",
+     "HelmetHair",
+     "5"
+    ],
+    "CurlyShortHair": [
+     "HUM_M_HAIR_Helmet_Curly_Short_C",
+     "HelmetHair",
+     "6"
+    ],
+    "DreadLongHair": [
+     "HUM_M_HAIR_Helmet_Dreads_Long_C",
+     "HelmetHair",
+     "7"
+    ],
+    "DreadShortHair": [
+     "HUM_M_HAIR_Helmet_Dreads_Short_C",
+     "HelmetHair",
+     "8"
+    ],
+    "LongHair": [
+     "HUM_M_HAIR_Helmet_Straight_Long_C",
+     "HelmetHair",
+     "1"
+    ],
+    "ShortHair": [
+     "HUM_M_HAIR_Helmet_Straight_Short_C",
+     "HelmetHair",
+     "2"
+    ],
+    "WavyLongHair": [
+     "HUM_M_HAIR_Helmet_Wavy_Long_C",
+     "HelmetHair",
+     "3"
+    ],
+    "WavyShortHair": [
+     "HUM_M_HAIR_Helmet_Wavy_Short_C",
+     "HelmetHair",
+     "4"
+    ]
+   }
+  },
+  "HUM_M_CLT_Headwear_FloppyHat_A": {
+   "meshes": [
+    {
+     "name": "HUM_M_CLT_Headwear_FloppyHat_A_Mesh",
+     "lod": false,
+     "vertices": 1496,
+     "triangles": 2572,
+     "bones": [
+      "Head_M"
+     ],
+     "bone_weights": false,
+     "bbox_min_m": [
+      -0.1975,
+      1.7552,
+      -0.2503
+     ],
+     "bbox_max_m": [
+      0.1901,
+      1.9507,
+      0.1662
+     ],
+     "size_m": [
+      0.388,
+      0.196,
+      0.416
+     ]
+    }
+   ],
+   "has_lod": false,
+   "total_triangles_lod0": 2572,
+   "template_items": [],
+   "visual_races": [],
+   "item_template": null,
+   "note": "visual/GR2 exists but no item RootTemplate references it (unused or not found)"
+  },
+  "HUM_M_CLT_Headwear_FloppyHat_B": {
+   "meshes": [
+    {
+     "name": "HUM_M_CLT_Headwear_FloppyHat_B_Mesh",
+     "lod": false,
+     "vertices": 1267,
+     "triangles": 2134,
+     "bones": [
+      "Head_M"
+     ],
+     "bone_weights": false,
+     "bbox_min_m": [
+      -0.2219,
+      1.7677,
+      -0.26
+     ],
+     "bbox_max_m": [
+      0.22,
+      1.9587,
+      0.1989
+     ],
+     "size_m": [
+      0.442,
+      0.191,
+      0.459
+     ]
+    }
+   ],
+   "has_lod": false,
+   "total_triangles_lod0": 2134,
+   "template_items": [],
+   "visual_races": [],
+   "item_template": null,
+   "note": "visual/GR2 exists but no item RootTemplate references it (unused or not found)"
+  },
+  "HUM_M_CLT_Headwear_G": {
+   "meshes": [
+    {
+     "name": "HUM_M_CLT_Headwear_G_Mesh",
+     "lod": false,
+     "vertices": 1089,
+     "triangles": 1802,
+     "bones": [
+      "Head_M"
+     ],
+     "bone_weights": false,
+     "bbox_min_m": [
+      -0.1061,
+      1.7843,
+      -0.1372
+     ],
+     "bbox_max_m": [
+      0.1082,
+      1.9473,
+      0.0997
+     ],
+     "size_m": [
+      0.214,
+      0.163,
+      0.237
+     ]
+    }
+   ],
+   "has_lod": false,
+   "total_triangles_lod0": 1802,
+   "template_items": [],
+   "visual_races": [],
+   "item_template": null,
+   "note": "visual/GR2 exists but no item RootTemplate references it (unused or not found)"
+  },
+  "HUM_M_CLT_Headwear_H": {
+   "meshes": [
+    {
+     "name": "HUM_M_CLT_Headwear_H_Mesh",
+     "lod": false,
+     "vertices": 1991,
+     "triangles": 3566,
+     "bones": [
+      "Head_M"
+     ],
+     "bone_weights": false,
+     "bbox_min_m": [
+      -0.1407,
+      1.8141,
+      -0.2146
+     ],
+     "bbox_max_m": [
+      0.1496,
+      2.0309,
+      0.1288
+     ],
+     "size_m": [
+      0.29,
+      0.217,
+      0.343
+     ]
+    }
+   ],
+   "has_lod": false,
+   "total_triangles_lod0": 3566,
+   "template_items": [
+    "ARM_Hat",
+    "ARM_Hat_Leather_A"
+   ],
+   "visual_races": [
+    "Human Male"
+   ],
+   "item_template": "ARM_Hat",
+   "template_mapkey": "4d2e0931-3a01-4759-834b-8ae36749daab",
+   "slots": [
+    "Headwear",
+    "Hair"
+   ],
+   "human_male_visual": [
+    "b6ecc969-6a9a-8fe3-a8c3-9575c43bb368",
+    "HUM_M_CLT_Headwear_H"
+   ],
+   "races_with_own_visual": [
+    "6dd3db4f-e2db-4097-b82e-12f379f94c2e",
+    "9a8bbeba-850c-402f-bac5-ff15696e6497",
+    "Dwarf Female",
+    "Dwarf Male",
+    "Githyanki Female",
+    "Githyanki Male",
+    "Gnome Female",
+    "Gnome Male",
+    "Halfling Female",
+    "Halfling Male",
+    "Human Female",
+    "Human Male",
+    "Human Strong Female",
+    "Human Strong Male",
+    "eb81b1de-985e-4e3a-8573-5717dc1fa15c"
+   ],
+   "elf_halfelf_tiefling_own_visual": {
+    "Elf/Drow Male": false,
+    "Half-Elf Male": false,
+    "Tiefling Male": false
+   },
+   "hat_hair_visuals_human_male": {
+    "AfroLongHair": [
+     "HUM_M_HAIR_Helmet_Afro_Long_C",
+     "HelmetHair",
+     "9"
+    ],
+    "AfroShortHair": [
+     "HUM_M_HAIR_Helmet_Afro_Short_C",
+     "HelmetHair",
+     "10"
+    ],
+    "CurlyLongHair": [
+     "HUM_M_HAIR_Helmet_Curly_Long_C",
+     "HelmetHair",
+     "5"
+    ],
+    "CurlyShortHair": [
+     "HUM_M_HAIR_Helmet_Curly_Short_C",
+     "HelmetHair",
+     "6"
+    ],
+    "DreadLongHair": [
+     "HUM_M_HAIR_Helmet_Dreads_Long_C",
+     "HelmetHair",
+     "7"
+    ],
+    "DreadShortHair": [
+     "HUM_M_HAIR_Helmet_Dreads_Short_C",
+     "HelmetHair",
+     "8"
+    ],
+    "LongHair": [
+     "HUM_M_HAIR_Helmet_Straight_Long_C",
+     "HelmetHair",
+     "1"
+    ],
+    "ShortHair": [
+     "HUM_M_HAIR_Helmet_Straight_Short_C",
+     "HelmetHair",
+     "2"
+    ],
+    "WavyLongHair": [
+     "HUM_M_HAIR_Helmet_Wavy_Long_C",
+     "HelmetHair",
+     "3"
+    ],
+    "WavyShortHair": [
+     "HUM_M_HAIR_Helmet_Wavy_Short_C",
+     "HelmetHair",
+     "4"
+    ]
+   }
+  },
+  "HUM_M_CLT_Headwear_I": {
+   "meshes": [
+    {
+     "name": "HUM_M_CLT_Headwear_I_Mesh",
+     "lod": false,
+     "vertices": 1784,
+     "triangles": 3150,
+     "bones": [
+      "Head_M",
+      "Neck_M",
+      "Chest_M"
+     ],
+     "bone_weights": true,
+     "bbox_min_m": [
+      -0.1011,
+      1.5878,
+      -0.1418
+     ],
+     "bbox_max_m": [
+      0.1004,
+      1.9562,
+      0.1035
+     ],
+     "size_m": [
+      0.202,
+      0.368,
+      0.245
+     ]
+    }
+   ],
+   "has_lod": false,
+   "total_triangles_lod0": 3150,
+   "template_items": [],
+   "visual_races": [],
+   "item_template": null,
+   "note": "visual/GR2 exists but no item RootTemplate references it (unused or not found)"
+  },
+  "HUM_M_CLT_Headwear_J": {
+   "meshes": [
+    {
+     "name": "HUM_M_CLT_Headwear_J_Mesh",
+     "lod": false,
+     "vertices": 1892,
+     "triangles": 3200,
+     "bones": [
+      "Head_M"
+     ],
+     "bone_weights": false,
+     "bbox_min_m": [
+      -0.151,
+      1.8002,
+      -0.1912
+     ],
+     "bbox_max_m": [
+      0.2034,
+      2.0861,
+      0.1544
+     ],
+     "size_m": [
+      0.354,
+      0.286,
+      0.346
+     ]
+    }
+   ],
+   "has_lod": false,
+   "total_triangles_lod0": 3200,
+   "template_items": [
+    "ARM_Hat_C"
+   ],
+   "visual_races": [
+    "Human Male"
+   ],
+   "item_template": "ARM_Hat_C",
+   "template_mapkey": "d52c88a2-285d-4fa0-8f99-1c62b5cac167",
+   "slots": [
+    "Headwear",
+    "Hair"
+   ],
+   "human_male_visual": [
+    "646f4c2d-2173-6954-0670-db32784978fa",
+    "HUM_M_CLT_Headwear_J"
+   ],
+   "races_with_own_visual": [
+    "6dd3db4f-e2db-4097-b82e-12f379f94c2e",
+    "9a8bbeba-850c-402f-bac5-ff15696e6497",
+    "Dwarf Female",
+    "Dwarf Male",
+    "Githyanki Female",
+    "Githyanki Male",
+    "Gnome Female",
+    "Gnome Male",
+    "Halfling Female",
+    "Halfling Male",
+    "Human Female",
+    "Human Male",
+    "Human Strong Female",
+    "Human Strong Male",
+    "eb81b1de-985e-4e3a-8573-5717dc1fa15c"
+   ],
+   "elf_halfelf_tiefling_own_visual": {
+    "Elf/Drow Male": false,
+    "Half-Elf Male": false,
+    "Tiefling Male": false
+   },
+   "hat_hair_visuals_human_male": {
+    "AfroLongHair": [
+     "HUM_M_HAIR_Helmet_Afro_Long_C",
+     "HelmetHair",
+     "9"
+    ],
+    "AfroShortHair": [
+     "HUM_M_HAIR_Helmet_Afro_Short_C",
+     "HelmetHair",
+     "10"
+    ],
+    "CurlyLongHair": [
+     "HUM_M_HAIR_Helmet_Curly_Long_C",
+     "HelmetHair",
+     "5"
+    ],
+    "CurlyShortHair": [
+     "HUM_M_HAIR_Helmet_Curly_Short_C",
+     "HelmetHair",
+     "6"
+    ],
+    "DreadLongHair": [
+     "HUM_M_HAIR_Helmet_Dreads_Long_C",
+     "HelmetHair",
+     "7"
+    ],
+    "DreadShortHair": [
+     "HUM_M_HAIR_Helmet_Dreads_Short_C",
+     "HelmetHair",
+     "8"
+    ],
+    "LongHair": [
+     "HUM_M_HAIR_Helmet_Straight_Long_C",
+     "HelmetHair",
+     "1"
+    ],
+    "ShortHair": [
+     "HUM_M_HAIR_Helmet_Straight_Short_C",
+     "HelmetHair",
+     "2"
+    ],
+    "WavyLongHair": [
+     "HUM_M_HAIR_Helmet_Wavy_Long_C",
+     "HelmetHair",
+     "3"
+    ],
+    "WavyShortHair": [
+     "HUM_M_HAIR_Helmet_Wavy_Short_C",
+     "HelmetHair",
+     "4"
+    ]
+   }
+  },
+  "HUM_M_CLT_Headwear_MuffinHat_A": {
+   "meshes": [
+    {
+     "name": "HUM_M_CLT_Headwear_MuffinHat_A_Mesh",
+     "lod": false,
+     "vertices": 525,
+     "triangles": 894,
+     "bones": [
+      "Head_M"
+     ],
+     "bone_weights": false,
+     "bbox_min_m": [
+      -0.1623,
+      1.8161,
+      -0.1511
+     ],
+     "bbox_max_m": [
+      0.1165,
+      1.9823,
+      0.1351
+     ],
+     "size_m": [
+      0.279,
+      0.166,
+      0.286
+     ]
+    }
+   ],
+   "has_lod": false,
+   "total_triangles_lod0": 894,
+   "template_items": [],
+   "visual_races": [],
+   "item_template": null,
+   "note": "visual/GR2 exists but no item RootTemplate references it (unused or not found)"
+  },
+  "HUM_M_CLT_Headwear_MuffinHat_B": {
+   "meshes": [
+    {
+     "name": "HUM_M_CLT_Headwear_MuffinHat_B_Mesh",
+     "lod": false,
+     "vertices": 3320,
+     "triangles": 5973,
+     "bones": [
+      "Head_M"
+     ],
+     "bone_weights": false,
+     "bbox_min_m": [
+      -0.1406,
+      1.8262,
+      -0.1409
+     ],
+     "bbox_max_m": [
+      0.109,
+      1.9835,
+      0.1296
+     ],
+     "size_m": [
+      0.25,
+      0.157,
+      0.27
+     ]
+    }
+   ],
+   "has_lod": false,
+   "total_triangles_lod0": 5973,
+   "template_items": [],
+   "visual_races": [],
+   "item_template": null,
+   "note": "visual/GR2 exists but no item RootTemplate references it (unused or not found)"
+  },
+  "HUM_M_CLT_Headwear_MuffinHat_C": {
+   "meshes": [
+    {
+     "name": "HUM_M_CLT_Headwear_MuffinHat_C_Mesh",
+     "lod": false,
+     "vertices": 4094,
+     "triangles": 7307,
+     "bones": [
+      "Head_M"
+     ],
+     "bone_weights": false,
+     "bbox_min_m": [
+      -0.1655,
+      1.7434,
+      -0.2024
+     ],
+     "bbox_max_m": [
+      0.1472,
+      2.0103,
+      0.167
+     ],
+     "size_m": [
+      0.313,
+      0.267,
+      0.369
+     ]
+    }
+   ],
+   "has_lod": false,
+   "total_triangles_lod0": 7307,
+   "template_items": [
+    "ARM_Hat_MuffinHat_A"
+   ],
+   "visual_races": [
+    "Human Male"
+   ],
+   "item_template": "ARM_Hat_MuffinHat_A",
+   "template_mapkey": "90008c9b-ca19-46c1-9c2b-7164983de6da",
+   "slots": [
+    "Headwear",
+    "Hair"
+   ],
+   "human_male_visual": [
+    "da62893f-0d37-54df-4b55-4db1e0ad8f54",
+    "HUM_M_CLT_Headwear_MuffinHat_C"
+   ],
+   "races_with_own_visual": [
+    "6dd3db4f-e2db-4097-b82e-12f379f94c2e",
+    "9a8bbeba-850c-402f-bac5-ff15696e6497",
+    "Dwarf Female",
+    "Dwarf Male",
+    "Githyanki Female",
+    "Githyanki Male",
+    "Gnome Female",
+    "Gnome Male",
+    "Halfling Female",
+    "Halfling Male",
+    "Human Female",
+    "Human Male",
+    "Human Strong Female",
+    "Human Strong Male",
+    "eb81b1de-985e-4e3a-8573-5717dc1fa15c"
+   ],
+   "elf_halfelf_tiefling_own_visual": {
+    "Elf/Drow Male": false,
+    "Half-Elf Male": false,
+    "Tiefling Male": false
+   },
+   "hat_hair_visuals_human_male": {
+    "AfroLongHair": [
+     "HUM_M_HAIR_Helmet_Afro_Long_C",
+     "HelmetHair",
+     "9"
+    ],
+    "AfroShortHair": [
+     "HUM_M_HAIR_Helmet_Afro_Short_C",
+     "HelmetHair",
+     "10"
+    ],
+    "CurlyLongHair": [
+     "HUM_M_HAIR_Helmet_Curly_Long_C",
+     "HelmetHair",
+     "5"
+    ],
+    "CurlyShortHair": [
+     "HUM_M_HAIR_Helmet_Curly_Short_C",
+     "HelmetHair",
+     "6"
+    ],
+    "DreadLongHair": [
+     "HUM_M_HAIR_Helmet_Dreads_Long_C",
+     "HelmetHair",
+     "7"
+    ],
+    "DreadShortHair": [
+     "HUM_M_HAIR_Helmet_Dreads_Short_C",
+     "HelmetHair",
+     "8"
+    ],
+    "LongHair": [
+     "HUM_M_HAIR_Helmet_Straight_Long_C",
+     "HelmetHair",
+     "1"
+    ],
+    "ShortHair": [
+     "HUM_M_HAIR_Helmet_Straight_Short_C",
+     "HelmetHair",
+     "2"
+    ],
+    "WavyLongHair": [
+     "HUM_M_HAIR_Helmet_Wavy_Long_C",
+     "HelmetHair",
+     "3"
+    ],
+    "WavyShortHair": [
+     "HUM_M_HAIR_Helmet_Wavy_Short_C",
+     "HelmetHair",
+     "4"
+    ]
+   }
+  },
+  "HUM_M_CLT_Headwear_MuffinHat_Volo": {
+   "meshes": [
+    {
+     "name": "HUM_M_CLT_Headwear_MuffinHat_Hair_Volo_Mesh",
+     "lod": false,
+     "vertices": 15607,
+     "triangles": 19662,
+     "bones": [
+      "Chest_M",
+      "Scapula_R",
+      "Neck_M",
+      "Head_M",
+      "Scapula_L"
+     ],
+     "bone_weights": true,
+     "bbox_min_m": [
+      -0.1252,
+      1.6518,
+      -0.1477
+     ],
+     "bbox_max_m": [
+      0.1237,
+      1.9039,
+      0.1245
+     ],
+     "size_m": [
+      0.249,
+      0.252,
+      0.272
+     ]
+    },
+    {
+     "name": "HUM_M_CLT_Headwear_MuffinHat_Volo_Mesh",
+     "lod": false,
+     "vertices": 3432,
+     "triangles": 6251,
+     "bones": [
+      "Chest_M",
+      "Neck_M",
+      "Head_M"
+     ],
+     "bone_weights": true,
+     "bbox_min_m": [
+      -0.1441,
+      1.6977,
+      -0.1845
+     ],
+     "bbox_max_m": [
+      0.1821,
+      1.993,
+      0.1414
+     ],
+     "size_m": [
+      0.326,
+      0.295,
+      0.326
+     ]
+    }
+   ],
+   "has_lod": false,
+   "total_triangles_lod0": 25913,
+   "template_items": [],
+   "visual_races": [],
+   "item_template": null,
+   "note": "visual/GR2 exists but no item RootTemplate references it (unused or not found)"
+  },
+  "HUM_M_CLT_Headwear_MuffinHat_Volo_B": {
+   "meshes": [
+    {
+     "name": "HUM_M_CLT_Headwear_MuffinHat_Volo__B_Mesh_LOD1",
+     "lod": true,
+     "vertices": 1810,
+     "triangles": 3125,
+     "bones": [
+      "Head_M"
+     ],
+     "bone_weights": false,
+     "bbox_min_m": [
+      -0.1467,
+      1.7445,
+      -0.209
+     ],
+     "bbox_max_m": [
+      0.1834,
+      1.9763,
+      0.1637
+     ],
+     "size_m": [
+      0.33,
+      0.232,
+      0.373
+     ]
+    },
+    {
+     "name": "HUM_M_CLT_Headwear_MuffinHat_Volo__B_Mesh",
+     "lod": false,
+     "vertices": 3432,
+     "triangles": 6251,
+     "bones": [
+      "Head_M"
+     ],
+     "bone_weights": false,
+     "bbox_min_m": [
+      -0.1467,
+      1.7445,
+      -0.2084
+     ],
+     "bbox_max_m": [
+      0.1838,
+      1.9761,
+      0.1631
+     ],
+     "size_m": [
+      0.331,
+      0.232,
+      0.371
+     ]
+    }
+   ],
+   "has_lod": true,
+   "total_triangles_lod0": 6251,
+   "template_items": [
+    "ARM_Hat_MuffinHat_B"
+   ],
+   "visual_races": [
+    "Human Male"
+   ],
+   "item_template": "ARM_Hat_MuffinHat_B",
+   "template_mapkey": "3d3c949f-8fff-4133-b12e-3c739dbd6428",
+   "slots": [
+    "Headwear",
+    "Hair"
+   ],
+   "human_male_visual": [
+    "ce930bf1-d003-d71b-bda0-26f191388e40",
+    "HUM_M_CLT_Headwear_MuffinHat_Volo_B"
+   ],
+   "races_with_own_visual": [
+    "6dd3db4f-e2db-4097-b82e-12f379f94c2e",
+    "9a8bbeba-850c-402f-bac5-ff15696e6497",
+    "Dwarf Female",
+    "Dwarf Male",
+    "Githyanki Female",
+    "Githyanki Male",
+    "Gnome Female",
+    "Gnome Male",
+    "Halfling Female",
+    "Halfling Male",
+    "Human Female",
+    "Human Male",
+    "Human Strong Female",
+    "Human Strong Male",
+    "eb81b1de-985e-4e3a-8573-5717dc1fa15c"
+   ],
+   "elf_halfelf_tiefling_own_visual": {
+    "Elf/Drow Male": false,
+    "Half-Elf Male": false,
+    "Tiefling Male": false
+   },
+   "hat_hair_visuals_human_male": {
+    "AfroLongHair": [
+     "HUM_M_HAIR_Helmet_Afro_Long_C",
+     "HelmetHair",
+     "9"
+    ],
+    "AfroShortHair": [
+     "HUM_M_HAIR_Helmet_Afro_Short_C",
+     "HelmetHair",
+     "10"
+    ],
+    "CurlyLongHair": [
+     "HUM_M_HAIR_Helmet_Curly_Long_C",
+     "HelmetHair",
+     "5"
+    ],
+    "CurlyShortHair": [
+     "HUM_M_HAIR_Helmet_Curly_Short_C",
+     "HelmetHair",
+     "6"
+    ],
+    "DreadLongHair": [
+     "HUM_M_HAIR_Helmet_Dreads_Long_C",
+     "HelmetHair",
+     "7"
+    ],
+    "DreadShortHair": [
+     "HUM_M_HAIR_Helmet_Dreads_Short_C",
+     "HelmetHair",
+     "8"
+    ],
+    "LongHair": [
+     "HUM_M_HAIR_Helmet_Straight_Long_C",
+     "HelmetHair",
+     "1"
+    ],
+    "ShortHair": [
+     "HUM_M_HAIR_Helmet_Straight_Short_C",
+     "HelmetHair",
+     "2"
+    ],
+    "WavyLongHair": [
+     "HUM_M_HAIR_Helmet_Wavy_Long_C",
+     "HelmetHair",
+     "3"
+    ],
+    "WavyShortHair": [
+     "HUM_M_HAIR_Helmet_Wavy_Short_C",
+     "HelmetHair",
+     "4"
+    ]
+   }
+  },
+  "HUM_M_CLT_Headwear_Wizard_A": {
+   "meshes": [
+    {
+     "name": "HUM_M_CLT_Headwear_Wizard_A_Mesh_LOD2",
+     "lod": true,
+     "vertices": 312,
+     "triangles": 434,
+     "bones": [
+      "Head_M"
+     ],
+     "bone_weights": false,
+     "bbox_min_m": [
+      -0.1594,
+      1.7865,
+      -0.2389
+     ],
+     "bbox_max_m": [
+      0.161,
+      1.9709,
+      0.1621
+     ],
+     "size_m": [
+      0.32,
+      0.184,
+      0.401
+     ]
+    },
+    {
+     "name": "HUM_M_CLT_Headwear_Wizard_A_Mesh_LOD1",
+     "lod": true,
+     "vertices": 568,
+     "triangles": 872,
+     "bones": [
+      "Head_M"
+     ],
+     "bone_weights": false,
+     "bbox_min_m": [
+      -0.1594,
+      1.7876,
+      -0.2386
+     ],
+     "bbox_max_m": [
+      0.1595,
+      1.9706,
+      0.1609
+     ],
+     "size_m": [
+      0.319,
+      0.183,
+      0.399
+     ]
+    },
+    {
+     "name": "HUM_M_CLT_Headwear_Wizard_A_Mesh",
+     "lod": false,
+     "vertices": 1016,
+     "triangles": 1746,
+     "bones": [
+      "Head_M"
+     ],
+     "bone_weights": false,
+     "bbox_min_m": [
+      -0.1587,
+      1.7873,
+      -0.2391
+     ],
+     "bbox_max_m": [
+      0.1589,
+      1.9706,
+      0.161
+     ],
+     "size_m": [
+      0.318,
+      0.183,
+      0.4
+     ]
+    }
+   ],
+   "has_lod": true,
+   "total_triangles_lod0": 1746,
+   "template_items": [
+    "ARM_Hat_Wizard_A"
+   ],
+   "visual_races": [
+    "Human Male"
+   ],
+   "item_template": "ARM_Hat_Wizard_A",
+   "template_mapkey": "07ad0e9f-7fb4-418f-a1ef-06b431c252be",
+   "slots": [
+    "Headwear",
+    "Hair"
+   ],
+   "human_male_visual": [
+    "7e2de929-73d2-5832-f0e2-a2040da44460",
+    "HUM_M_CLT_Headwear_Wizard_A"
+   ],
+   "races_with_own_visual": [
+    "6dd3db4f-e2db-4097-b82e-12f379f94c2e",
+    "9a8bbeba-850c-402f-bac5-ff15696e6497",
+    "Dwarf Female",
+    "Dwarf Male",
+    "Githyanki Female",
+    "Githyanki Male",
+    "Gnome Female",
+    "Gnome Male",
+    "Halfling Female",
+    "Halfling Male",
+    "Human Female",
+    "Human Male",
+    "Human Strong Female",
+    "Human Strong Male",
+    "eb81b1de-985e-4e3a-8573-5717dc1fa15c"
+   ],
+   "elf_halfelf_tiefling_own_visual": {
+    "Elf/Drow Male": false,
+    "Half-Elf Male": false,
+    "Tiefling Male": false
+   },
+   "hat_hair_visuals_human_male": {
+    "AfroLongHair": [
+     "HUM_M_HAIR_Helmet_Afro_Long_C",
+     "HelmetHair",
+     "9"
+    ],
+    "AfroShortHair": [
+     "HUM_M_HAIR_Helmet_Afro_Short_C",
+     "HelmetHair",
+     "10"
+    ],
+    "CurlyLongHair": [
+     "HUM_M_HAIR_Helmet_Curly_Long_C",
+     "HelmetHair",
+     "5"
+    ],
+    "CurlyShortHair": [
+     "HUM_M_HAIR_Helmet_Curly_Short_C",
+     "HelmetHair",
+     "6"
+    ],
+    "DreadLongHair": [
+     "HUM_M_HAIR_Helmet_Dreads_Long_C",
+     "HelmetHair",
+     "7"
+    ],
+    "DreadShortHair": [
+     "HUM_M_HAIR_Helmet_Dreads_Short_C",
+     "HelmetHair",
+     "8"
+    ],
+    "LongHair": [
+     "HUM_M_HAIR_Helmet_Straight_Long_C",
+     "HelmetHair",
+     "1"
+    ],
+    "ShortHair": [
+     "HUM_M_HAIR_Helmet_Straight_Short_C",
+     "HelmetHair",
+     "2"
+    ],
+    "WavyLongHair": [
+     "HUM_M_HAIR_Helmet_Wavy_Long_C",
+     "HelmetHair",
+     "3"
+    ],
+    "WavyShortHair": [
+     "HUM_M_HAIR_Helmet_Wavy_Short_C",
+     "HelmetHair",
+     "4"
+    ]
+   }
+  },
+  "HUM_M_CLT_Headwear_Wizard_B": {
+   "meshes": [
+    {
+     "name": "HUM_M_CLT_Headwear_Wizard_B_Mesh_LOD2",
+     "lod": true,
+     "vertices": 369,
+     "triangles": 498,
+     "bones": [
+      "Head_M"
+     ],
+     "bone_weights": false,
+     "bbox_min_m": [
+      -0.1932,
+      1.7698,
+      -0.2395
+     ],
+     "bbox_max_m": [
+      0.1931,
+      2.0043,
+      0.1906
+     ],
+     "size_m": [
+      0.386,
+      0.235,
+      0.43
+     ]
+    },
+    {
+     "name": "HUM_M_CLT_Headwear_Wizard_B_Mesh_LOD1",
+     "lod": true,
+     "vertices": 756,
+     "triangles": 1000,
+     "bones": [
+      "Head_M"
+     ],
+     "bone_weights": false,
+     "bbox_min_m": [
+      -0.1931,
+      1.7698,
+      -0.2387
+     ],
+     "bbox_max_m": [
+      0.1931,
+      2.0043,
+      0.1902
+     ],
+     "size_m": [
+      0.386,
+      0.235,
+      0.429
+     ]
+    },
+    {
+     "name": "HUM_M_CLT_Headwear_Wizard_B_Mesh",
+     "lod": false,
+     "vertices": 1363,
+     "triangles": 2004,
+     "bones": [
+      "Head_M"
+     ],
+     "bone_weights": false,
+     "bbox_min_m": [
+      -0.1939,
+      1.7683,
+      -0.2396
+     ],
+     "bbox_max_m": [
+      0.1937,
+      2.0043,
+      0.1894
+     ],
+     "size_m": [
+      0.388,
+      0.236,
+      0.429
+     ]
+    }
+   ],
+   "has_lod": true,
+   "total_triangles_lod0": 2004,
+   "template_items": [
+    "ARM_Hat_Wizard_B"
+   ],
+   "visual_races": [
+    "Human Male"
+   ],
+   "item_template": "ARM_Hat_Wizard_B",
+   "template_mapkey": "65f78de8-f6aa-4080-84de-73e654b02883",
+   "slots": [
+    "Headwear",
+    "Hair"
+   ],
+   "human_male_visual": [
+    "017e6468-ca15-4122-1ef3-b983eb71e732",
+    "HUM_M_CLT_Headwear_Wizard_B"
+   ],
+   "races_with_own_visual": [
+    "6dd3db4f-e2db-4097-b82e-12f379f94c2e",
+    "9a8bbeba-850c-402f-bac5-ff15696e6497",
+    "Dwarf Female",
+    "Dwarf Male",
+    "Githyanki Female",
+    "Githyanki Male",
+    "Gnome Female",
+    "Gnome Male",
+    "Halfling Female",
+    "Halfling Male",
+    "Human Female",
+    "Human Male",
+    "Human Strong Female",
+    "Human Strong Male",
+    "eb81b1de-985e-4e3a-8573-5717dc1fa15c"
+   ],
+   "elf_halfelf_tiefling_own_visual": {
+    "Elf/Drow Male": false,
+    "Half-Elf Male": false,
+    "Tiefling Male": false
+   },
+   "hat_hair_visuals_human_male": {
+    "AfroLongHair": [
+     "HUM_M_HAIR_Helmet_Afro_Long_C",
+     "HelmetHair",
+     "9"
+    ],
+    "AfroShortHair": [
+     "HUM_M_HAIR_Helmet_Afro_Short_C",
+     "HelmetHair",
+     "10"
+    ],
+    "CurlyLongHair": [
+     "HUM_M_HAIR_Helmet_Curly_Long_C",
+     "HelmetHair",
+     "5"
+    ],
+    "CurlyShortHair": [
+     "HUM_M_HAIR_Helmet_Curly_Short_C",
+     "HelmetHair",
+     "6"
+    ],
+    "DreadLongHair": [
+     "HUM_M_HAIR_Helmet_Dreads_Long_C",
+     "HelmetHair",
+     "7"
+    ],
+    "DreadShortHair": [
+     "HUM_M_HAIR_Helmet_Dreads_Short_C",
+     "HelmetHair",
+     "8"
+    ],
+    "LongHair": [
+     "HUM_M_HAIR_Helmet_Straight_Long_C",
+     "HelmetHair",
+     "1"
+    ],
+    "ShortHair": [
+     "HUM_M_HAIR_Helmet_Straight_Short_C",
+     "HelmetHair",
+     "2"
+    ],
+    "WavyLongHair": [
+     "HUM_M_HAIR_Helmet_Wavy_Long_C",
+     "HelmetHair",
+     "3"
+    ],
+    "WavyShortHair": [
+     "HUM_M_HAIR_Helmet_Wavy_Short_C",
+     "HelmetHair",
+     "4"
+    ]
+   }
+  },
+  "HUM_M_CLT_Headwear_Wizard_C": {
+   "meshes": [
+    {
+     "name": "HUM_M_CLT_Headwear_Wizard_C_Mesh_LOD3",
+     "lod": true,
+     "vertices": 176,
+     "triangles": 218,
+     "bones": [
+      "Head_M"
+     ],
+     "bone_weights": false,
+     "bbox_min_m": [
+      -0.1561,
+      1.8185,
+      -0.2991
+     ],
+     "bbox_max_m": [
+      0.154,
+      2.0389,
+      0.187
+     ],
+     "size_m": [
+      0.31,
+      0.22,
+      0.486
+     ]
+    },
+    {
+     "name": "HUM_M_CLT_Headwear_Wizard_C_Mesh_LOD2",
+     "lod": true,
+     "vertices": 306,
+     "triangles": 438,
+     "bones": [
+      "Head_M"
+     ],
+     "bone_weights": false,
+     "bbox_min_m": [
+      -0.1581,
+      1.8186,
+      -0.3007
+     ],
+     "bbox_max_m": [
+      0.158,
+      2.0384,
+      0.187
+     ],
+     "size_m": [
+      0.316,
+      0.22,
+      0.488
+     ]
+    },
+    {
+     "name": "HUM_M_CLT_Headwear_Wizard_C_Mesh_LOD1",
+     "lod": true,
+     "vertices": 567,
+     "triangles": 880,
+     "bones": [
+      "Head_M"
+     ],
+     "bone_weights": false,
+     "bbox_min_m": [
+      -0.1579,
+      1.8185,
+      -0.3047
+     ],
+     "bbox_max_m": [
+      0.158,
+      2.0384,
+      0.1887
+     ],
+     "size_m": [
+      0.316,
+      0.22,
+      0.493
+     ]
+    },
+    {
+     "name": "HUM_M_CLT_Headwear_Wizard_C_Mesh",
+     "lod": false,
+     "vertices": 1042,
+     "triangles": 1764,
+     "bones": [
+      "Head_M"
+     ],
+     "bone_weights": false,
+     "bbox_min_m": [
+      -0.1578,
+      1.8188,
+      -0.3032
+     ],
+     "bbox_max_m": [
+      0.1579,
+      2.037,
+      0.1887
+     ],
+     "size_m": [
+      0.316,
+      0.218,
+      0.492
+     ]
+    }
+   ],
+   "has_lod": true,
+   "total_triangles_lod0": 1764,
+   "template_items": [
+    "ARM_Hat_Wizard_C",
+    "MAG_Fire_BonusActionOnFireSpell_Circlet"
+   ],
+   "visual_races": [
+    "Human Male"
+   ],
+   "item_template": "ARM_Hat_Wizard_C",
+   "template_mapkey": "a05f4468-4e26-4856-b996-ba8ab8e55a14",
+   "slots": [
+    "Headwear",
+    "Hair"
+   ],
+   "human_male_visual": [
+    "2022a672-1763-3f57-9f47-6f59587a7814",
+    "HUM_M_CLT_Headwear_Wizard_C"
+   ],
+   "races_with_own_visual": [
+    "6dd3db4f-e2db-4097-b82e-12f379f94c2e",
+    "9a8bbeba-850c-402f-bac5-ff15696e6497",
+    "Dwarf Female",
+    "Dwarf Male",
+    "Githyanki Female",
+    "Githyanki Male",
+    "Gnome Female",
+    "Gnome Male",
+    "Halfling Female",
+    "Halfling Male",
+    "Human Female",
+    "Human Male",
+    "Human Strong Female",
+    "Human Strong Male",
+    "eb81b1de-985e-4e3a-8573-5717dc1fa15c"
+   ],
+   "elf_halfelf_tiefling_own_visual": {
+    "Elf/Drow Male": false,
+    "Half-Elf Male": false,
+    "Tiefling Male": false
+   },
+   "hat_hair_visuals_human_male": {
+    "AfroLongHair": [
+     "HUM_M_HAIR_Helmet_Afro_Long_C",
+     "HelmetHair",
+     "9"
+    ],
+    "AfroShortHair": [
+     "HUM_M_HAIR_Helmet_Afro_Short_C",
+     "HelmetHair",
+     "10"
+    ],
+    "CurlyLongHair": [
+     "HUM_M_HAIR_Helmet_Curly_Long_C",
+     "HelmetHair",
+     "5"
+    ],
+    "CurlyShortHair": [
+     "HUM_M_HAIR_Helmet_Curly_Short_C",
+     "HelmetHair",
+     "6"
+    ],
+    "DreadLongHair": [
+     "HUM_M_HAIR_Helmet_Dreads_Long_C",
+     "HelmetHair",
+     "7"
+    ],
+    "DreadShortHair": [
+     "HUM_M_HAIR_Helmet_Dreads_Short_C",
+     "HelmetHair",
+     "8"
+    ],
+    "LongHair": [
+     "HUM_M_HAIR_Helmet_Straight_Long_C",
+     "HelmetHair",
+     "1"
+    ],
+    "ShortHair": [
+     "HUM_M_HAIR_Helmet_Straight_Short_C",
+     "HelmetHair",
+     "2"
+    ],
+    "WavyLongHair": [
+     "HUM_M_HAIR_Helmet_Wavy_Long_C",
+     "HelmetHair",
+     "3"
+    ],
+    "WavyShortHair": [
+     "HUM_M_HAIR_Helmet_Wavy_Short_C",
+     "HelmetHair",
+     "4"
+    ]
+   }
+  },
+  "HUM_M_CLT_Headwear_Wizard_D": {
+   "meshes": [
+    {
+     "name": "HUM_M_CLT_Headwear_Wizard_D_Mesh_LOD2",
+     "lod": true,
+     "vertices": 306,
+     "triangles": 438,
+     "bones": [
+      "Head_M"
+     ],
+     "bone_weights": false,
+     "bbox_min_m": [
+      -0.1917,
+      1.7661,
+      -0.2422
+     ],
+     "bbox_max_m": [
+      0.1917,
+      2.0393,
+      0.1822
+     ],
+     "size_m": [
+      0.383,
+      0.273,
+      0.424
+     ]
+    },
+    {
+     "name": "HUM_M_CLT_Headwear_Wizard_D_Mesh_LOD1",
+     "lod": true,
+     "vertices": 561,
+     "triangles": 880,
+     "bones": [
+      "Head_M"
+     ],
+     "bone_weights": false,
+     "bbox_min_m": [
+      -0.191,
+      1.7641,
+      -0.2388
+     ],
+     "bbox_max_m": [
+      0.1912,
+      2.0362,
+      0.1829
+     ],
+     "size_m": [
+      0.382,
+      0.272,
+      0.422
+     ]
+    },
+    {
+     "name": "HUM_M_CLT_Headwear_Wizard_D_Mesh",
+     "lod": false,
+     "vertices": 1034,
+     "triangles": 1764,
+     "bones": [
+      "Head_M"
+     ],
+     "bone_weights": false,
+     "bbox_min_m": [
+      -0.191,
+      1.7639,
+      -0.2388
+     ],
+     "bbox_max_m": [
+      0.1912,
+      2.0366,
+      0.1817
+     ],
+     "size_m": [
+      0.382,
+      0.273,
+      0.42
+     ]
+    }
+   ],
+   "has_lod": true,
+   "total_triangles_lod0": 1764,
+   "template_items": [
+    "ARM_Hat_Wizard_D"
+   ],
+   "visual_races": [
+    "Human Male"
+   ],
+   "item_template": "ARM_Hat_Wizard_D",
+   "template_mapkey": "b8bd447c-eef3-441e-9fb8-303b5b926432",
+   "slots": [
+    "Headwear",
+    "Hair"
+   ],
+   "human_male_visual": [
+    "ae2b460f-1d47-5241-98a8-c95e981c6faf",
+    "HUM_M_CLT_Headwear_Wizard_D"
+   ],
+   "races_with_own_visual": [
+    "6dd3db4f-e2db-4097-b82e-12f379f94c2e",
+    "9a8bbeba-850c-402f-bac5-ff15696e6497",
+    "Dwarf Female",
+    "Dwarf Male",
+    "Githyanki Female",
+    "Githyanki Male",
+    "Gnome Female",
+    "Gnome Male",
+    "Halfling Female",
+    "Halfling Male",
+    "Human Female",
+    "Human Male",
+    "Human Strong Female",
+    "Human Strong Male",
+    "eb81b1de-985e-4e3a-8573-5717dc1fa15c"
+   ],
+   "elf_halfelf_tiefling_own_visual": {
+    "Elf/Drow Male": false,
+    "Half-Elf Male": false,
+    "Tiefling Male": false
+   },
+   "hat_hair_visuals_human_male": {
+    "AfroLongHair": [
+     "HUM_M_HAIR_Helmet_Afro_Long_C",
+     "HelmetHair",
+     "9"
+    ],
+    "AfroShortHair": [
+     "HUM_M_HAIR_Helmet_Afro_Short_C",
+     "HelmetHair",
+     "10"
+    ],
+    "CurlyLongHair": [
+     "HUM_M_HAIR_Helmet_Curly_Long_C",
+     "HelmetHair",
+     "5"
+    ],
+    "CurlyShortHair": [
+     "HUM_M_HAIR_Helmet_Curly_Short_C",
+     "HelmetHair",
+     "6"
+    ],
+    "DreadLongHair": [
+     "HUM_M_HAIR_Helmet_Dreads_Long_C",
+     "HelmetHair",
+     "7"
+    ],
+    "DreadShortHair": [
+     "HUM_M_HAIR_Helmet_Dreads_Short_C",
+     "HelmetHair",
+     "8"
+    ],
+    "LongHair": [
+     "HUM_M_HAIR_Helmet_Straight_Long_C",
+     "HelmetHair",
+     "1"
+    ],
+    "ShortHair": [
+     "HUM_M_HAIR_Helmet_Straight_Short_C",
+     "HelmetHair",
+     "2"
+    ],
+    "WavyLongHair": [
+     "HUM_M_HAIR_Helmet_Wavy_Long_C",
+     "HelmetHair",
+     "3"
+    ],
+    "WavyShortHair": [
+     "HUM_M_HAIR_Helmet_Wavy_Short_C",
+     "HelmetHair",
+     "4"
+    ]
+   }
+  },
+  "HUM_M_CLT_Headwear_Wizard_D_Elminster": {
+   "meshes": [
+    {
+     "name": "HUM_M_CLT_Headwear_Wizard_D_Mesh1_LOD1",
+     "lod": true,
+     "vertices": 563,
+     "triangles": 880,
+     "bones": [
+      "Head_M"
+     ],
+     "bone_weights": false,
+     "bbox_min_m": [
+      -0.2254,
+      1.7028,
+      -0.2444
+     ],
+     "bbox_max_m": [
+      0.2194,
+      2.0273,
+      0.1838
+     ],
+     "size_m": [
+      0.445,
+      0.324,
+      0.428
+     ]
+    },
+    {
+     "name": "HUM_M_CLT_Headwear_Wizard_D_Mesh1",
+     "lod": false,
+     "vertices": 1034,
+     "triangles": 1764,
+     "bones": [
+      "Head_M"
+     ],
+     "bone_weights": false,
+     "bbox_min_m": [
+      -0.2267,
+      1.7027,
+      -0.2433
+     ],
+     "bbox_max_m": [
+      0.2176,
+      2.0277,
+      0.1838
+     ],
+     "size_m": [
+      0.444,
+      0.325,
+      0.427
+     ]
+    }
+   ],
+   "has_lod": true,
+   "total_triangles_lod0": 1764,
+   "template_items": [],
+   "visual_races": [],
+   "item_template": null,
+   "note": "visual/GR2 exists but no item RootTemplate references it (unused or not found)"
+  },
+  "HUM_M_HAIR_Helmet_Straight_Long_C": {
+   "meshes": [
+    {
+     "name": "HAIR_Helmet_C_HUM_M_Straight_Long_C_Mesh",
+     "lod": false,
+     "vertices": 14200,
+     "triangles": 17992,
+     "bones": [
+      "Chest_M",
+      "Neck_M",
+      "Head_M",
+      "Scapula_R",
+      "Scapula_L"
+     ],
+     "bone_weights": true,
+     "bbox_min_m": [
+      -0.1345,
+      1.5154,
+      -0.1438
+     ],
+     "bbox_max_m": [
+      0.1345,
+      1.8683,
+      0.1769
+     ],
+     "size_m": [
+      0.269,
+      0.353,
+      0.321
+     ]
+    }
+   ],
+   "has_lod": false,
+   "total_triangles_lod0": 17992,
+   "template_items": [],
+   "visual_races": [],
+   "item_template": null,
+   "note": "visual/GR2 exists but no item RootTemplate references it (unused or not found)"
+  },
+  "HUM_M_HAIR_Helmet_Straight_Short_C": {
+   "meshes": [
+    {
+     "name": "HAIR_Helmet_C_HUM_M_Straight_Short_B_Mesh",
+     "lod": false,
+     "vertices": 9070,
+     "triangles": 10856,
+     "bones": [
+      "Chest_M",
+      "Neck_M",
+      "Head_M",
+      "Scapula_R",
+      "Scapula_L"
+     ],
+     "bone_weights": true,
+     "bbox_min_m": [
+      -0.0979,
+      1.731,
+      -0.0919
+     ],
+     "bbox_max_m": [
+      0.0948,
+      1.8645,
+      0.0925
+     ],
+     "size_m": [
+      0.193,
+      0.133,
+      0.184
+     ]
+    }
+   ],
+   "has_lod": false,
+   "total_triangles_lod0": 10856,
+   "template_items": [],
+   "visual_races": [],
+   "item_template": null,
+   "note": "visual/GR2 exists but no item RootTemplate references it (unused or not found)"
+  },
+  "TIF_M_CLT_Bard_Headwear_A": {
+   "meshes": [
+    {
+     "name": "TIF_M_CLT_Bard_Headwear_A_Mesh_LOD3",
+     "lod": true,
+     "vertices": 659,
+     "triangles": 788,
+     "bones": [
+      "Head_M"
+     ],
+     "bone_weights": false,
+     "bbox_min_m": [
+      -0.2651,
+      1.5222,
+      -0.2326
+     ],
+     "bbox_max_m": [
+      0.2732,
+      2.0368,
+      0.2913
+     ],
+     "size_m": [
+      0.538,
+      0.515,
+      0.524
+     ]
+    },
+    {
+     "name": "TIF_M_CLT_Bard_Headwear_A_Mesh_LOD2",
+     "lod": true,
+     "vertices": 1176,
+     "triangles": 1580,
+     "bones": [
+      "Head_M"
+     ],
+     "bone_weights": false,
+     "bbox_min_m": [
+      -0.2753,
+      1.526,
+      -0.2326
+     ],
+     "bbox_max_m": [
+      0.2746,
+      2.0366,
+      0.2937
+     ],
+     "size_m": [
+      0.55,
+      0.511,
+      0.526
+     ]
+    },
+    {
+     "name": "TIF_M_CLT_Bard_Headwear_A_Mesh_LOD1",
+     "lod": true,
+     "vertices": 2178,
+     "triangles": 3162,
+     "bones": [
+      "Head_M"
+     ],
+     "bone_weights": false,
+     "bbox_min_m": [
+      -0.2731,
+      1.5252,
+      -0.2353
+     ],
+     "bbox_max_m": [
+      0.2793,
+      2.0354,
+      0.2931
+     ],
+     "size_m": [
+      0.552,
+      0.51,
+      0.528
+     ]
+    },
+    {
+     "name": "TIF_M_CLT_Bard_Headwear_A_Mesh",
+     "lod": false,
+     "vertices": 4015,
+     "triangles": 6326,
+     "bones": [
+      "Head_M"
+     ],
+     "bone_weights": false,
+     "bbox_min_m": [
+      -0.2739,
+      1.5252,
+      -0.2352
+     ],
+     "bbox_max_m": [
+      0.2788,
+      2.0353,
+      0.2924
+     ],
+     "size_m": [
+      0.553,
+      0.51,
+      0.528
+     ]
+    }
+   ],
+   "has_lod": true,
+   "total_triangles_lod0": 6326,
+   "template_items": [],
+   "visual_races": [],
+   "item_template": null,
+   "note": "visual/GR2 exists but no item RootTemplate references it (unused or not found)"
+  },
+  "TIF_M_CLT_Headwear_CircusHat": {
+   "meshes": [
+    {
+     "name": "TIF_M_CLT_Headwear_CircusHat_Mesh_LOD1",
+     "lod": true,
+     "vertices": 498,
+     "triangles": 620,
+     "bones": [
+      "Head_M"
+     ],
+     "bone_weights": false,
+     "bbox_min_m": [
+      -0.1046,
+      1.8436,
+      -0.1654
+     ],
+     "bbox_max_m": [
+      0.1033,
+      1.9842,
+      0.0964
+     ],
+     "size_m": [
+      0.208,
+      0.141,
+      0.262
+     ]
+    },
+    {
+     "name": "TIF_M_CLT_Headwear_CircusHat_Mesh",
+     "lod": false,
+     "vertices": 874,
+     "triangles": 1244,
+     "bones": [
+      "Head_M"
+     ],
+     "bone_weights": false,
+     "bbox_min_m": [
+      -0.1041,
+      1.8436,
+      -0.1655
+     ],
+     "bbox_max_m": [
+      0.1032,
+      1.9842,
+      0.0961
+     ],
+     "size_m": [
+      0.207,
+      0.141,
+      0.262
+     ]
+    }
+   ],
+   "has_lod": true,
+   "total_triangles_lod0": 1244,
+   "template_items": [],
+   "visual_races": [],
+   "item_template": null,
+   "note": "visual/GR2 exists but no item RootTemplate references it (unused or not found)"
+  },
+  "ELF_M_CLT_Bard_Headwear_A@ELF_h": {
+   "meshes": [
+    {
+     "name": "ELF_M_CLT_Bard_Headwear_A_Mesh_LOD2",
+     "lod": true,
+     "vertices": 982,
+     "triangles": 1482,
+     "bones": [
+      "Head_M"
+     ],
+     "bone_weights": false,
+     "bbox_min_m": [
+      -0.2698,
+      1.5249,
+      -0.2475
+     ],
+     "bbox_max_m": [
+      0.249,
+      2.0175,
+      0.2579
+     ],
+     "size_m": [
+      0.519,
+      0.493,
+      0.505
+     ]
+    },
+    {
+     "name": "ELF_M_CLT_Bard_Headwear_A_Mesh_LOD1",
+     "lod": true,
+     "vertices": 1799,
+     "triangles": 2966,
+     "bones": [
+      "Head_M"
+     ],
+     "bone_weights": false,
+     "bbox_min_m": [
+      -0.2679,
+      1.5235,
+      -0.2478
+     ],
+     "bbox_max_m": [
+      0.2483,
+      2.018,
+      0.2573
+     ],
+     "size_m": [
+      0.516,
+      0.494,
+      0.505
+     ]
+    },
+    {
+     "name": "ELF_M_CLT_Bard_Headwear_A_Mesh",
+     "lod": false,
+     "vertices": 3413,
+     "triangles": 5934,
+     "bones": [
+      "Head_M"
+     ],
+     "bone_weights": false,
+     "bbox_min_m": [
+      -0.2686,
+      1.5235,
+      -0.2477
+     ],
+     "bbox_max_m": [
+      0.2491,
+      2.018,
+      0.259
+     ],
+     "size_m": [
+      0.518,
+      0.494,
+      0.507
+     ]
+    }
+   ],
+   "has_lod": true,
+   "total_triangles_lod0": 5934,
+   "template_items": [],
+   "visual_races": [],
+   "item_template": null,
+   "note": "visual/GR2 exists but no item RootTemplate references it (unused or not found)"
+  },
+  "ELF_M_CLT_Bard_Headwear_A@ELF_e": {
+   "meshes": [
+    {
+     "name": "ELF_M_CLT_Bard_Headwear_A_Mesh",
+     "lod": false,
+     "vertices": 3413,
+     "triangles": 5934,
+     "bones": [
+      "Chest_M",
+      "Neck_M",
+      "Head_M",
+      "Scapula_R",
+      "Scapula_L"
+     ],
+     "bone_weights": true,
+     "bbox_min_m": [
+      -0.2686,
+      1.5235,
+      -0.2477
+     ],
+     "bbox_max_m": [
+      0.2491,
+      2.0179,
+      0.259
+     ],
+     "size_m": [
+      0.518,
+      0.494,
+      0.507
+     ]
+    }
+   ],
+   "has_lod": false,
+   "total_triangles_lod0": 5934,
+   "template_items": [],
+   "visual_races": [],
+   "item_template": null,
+   "note": "visual/GR2 exists but no item RootTemplate references it (unused or not found)"
+  }
+ }
+}
