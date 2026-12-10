@@ -120,9 +120,10 @@ writes into the workspace's `meta.lsx`.
    and the half-elf through the human's.
 2. **Dyes.** Body Type 2's waistcoat was looked at with contrasting dyes (2026-12-10). Not confirmed item by item.
 3. **Existing saves.** Inferred from the shared treasure table, not seen for this outfit.
-4. **The maker's badge.** Not mentioned anywhere in the public text (the user, 2026-12-10: "the listing doesn't have to
-   mention the D20 markers mark. never mention that"). On the items: a d20 on Body Type 1's choker pendant, the badge
-   pressed into Body Type 2's belt.
+4. **The maker's badge.** Body Type 1: a d20 engraved on the choker's pendant (the user, 2026-12-01; "the D20 pendant
+   is fine", 2026-12-10). Body Type 2: the badge pressed into the belt on his right (passed in game, 1.0.0.47). Both
+   bullets keep their "look for the natural 20" line, as on the other listings (the user, 2026-12-10: "leave the
+   'look for the natural 20' lines").
 5. **The pouch.** The user picked the drawstring pouch (2026-12-01); the container is the Harlequin Pouch.
 6. **Credits.** None, so there is no Credits section. No CC0 scans went in. The cover and the turnarounds show Echo
    Minthara and Echo Wyll, not the user's own character, so the appearance-mod line is gone. Both are on the game's own heads and
