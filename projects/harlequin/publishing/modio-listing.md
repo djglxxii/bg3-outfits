@@ -122,8 +122,8 @@ writes into the workspace's `meta.lsx`.
 3. **Existing saves.** Inferred from the shared treasure table, not seen for this outfit.
 4. **The maker's badge.** Body Type 1: a d20 engraved on the choker's pendant (the user, 2026-12-01), still in its
    textures. Body Type 2: the badge pressed into the belt on his right, midway between the side and centre-back loops
-   (the user, 2026-12-10; 1.0.0.47, not yet seen in game). The user said on 2026-12-10 they would leave Body Type 1
-   without a badge; the pendant's d20 predates that and was not removed. **Open: keep the pendant line or not.**
+   (the user, 2026-12-10; 1.0.0.47, not yet seen in game). The user, 2026-12-10: "the D20 pendant is fine"; it stays, with its
+   line in the listing.
 5. **The pouch.** The user picked the drawstring pouch (2026-12-01); the container is the Harlequin Pouch.
 6. **Credits.** None, so there is no Credits section. No CC0 scans went in. The cover and the turnarounds show Echo
    Minthara and Echo Wyll, not the user's own character, so the appearance-mod line is gone. **Open if either wears a
