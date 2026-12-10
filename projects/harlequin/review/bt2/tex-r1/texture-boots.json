@@ -1,0 +1,166 @@
+{
+ "item": "boots",
+ "size": 2048,
+ "texels": 2375998,
+ "fill": 0.566,
+ "tpm_p5_50_95": [
+  2099,
+  2663,
+  2806
+ ],
+ "boots": {
+  "his left": {
+   "top_z": 0.22,
+   "toe_y": 0.2121,
+   "zip_texels": 6175,
+   "cap_texels": 3338,
+   "side_seam_texels": 4343
+  },
+  "his right": {
+   "top_z": 0.22,
+   "toe_y": 0.2121,
+   "zip_texels": 6185,
+   "cap_texels": 3340,
+   "side_seam_texels": 4343
+  }
+ },
+ "strap": {
+  "his left": {
+   "arc_mm": [
+    -84.1,
+    147.3
+   ],
+   "width_mm": 24.4,
+   "frame_arc_mm": 92.1,
+   "keeper_arc_mm": 134.1,
+   "holes_at_mm": [
+    104.1,
+    116.1
+   ],
+   "holes_texels": 46,
+   "box_texels": 208
+  },
+  "his right": {
+   "arc_mm": [
+    -86.7,
+    149.4
+   ],
+   "width_mm": 24.4,
+   "frame_arc_mm": 95.5,
+   "keeper_arc_mm": 136.9,
+   "holes_at_mm": [
+    107.5,
+    119.5
+   ],
+   "holes_texels": 48,
+   "box_texels": 212
+  }
+ },
+ "clear_block": [
+  288,
+  1824
+ ],
+ "paint": null,
+ "colours": {
+  "Leather_Secondary": [
+   0.025,
+   0.025,
+   0.027
+  ],
+  "Leather_Tertiary": [
+   0.09,
+   0.045,
+   0.027
+  ],
+  "Metal_Primary": [
+   1.0,
+   0.6556,
+   0.1813
+  ]
+ },
+ "mean_tone_by_dye": {
+  "Leather_Secondary": 0.395,
+  "Leather_Tertiary": 0.435,
+  "Metal_Primary": 0.737
+ },
+ "tone_over_1_share": {
+  "blackleath": 0.0001,
+  "goldmetal": 0.001,
+  "sole": 0.0
+ },
+ "height_steps": {
+  "total": 0,
+  "by_material": {},
+  "by_piece": {}
+ },
+ "materials": {
+  "blackleath": {
+   "texels": 1630303,
+   "tone": [
+    0.179,
+    0.369,
+    0.54
+   ],
+   "rough": [
+    0.351,
+    0.433,
+    0.522
+   ],
+   "tilt_deg": 0.94,
+   "tilt_p99": 5.9
+  },
+  "goldmetal": {
+   "texels": 17388,
+   "tone": [
+    0.352,
+    0.655,
+    0.826
+   ],
+   "rough": [
+    0.28,
+    0.388,
+    0.673
+   ],
+   "tilt_deg": 2.45,
+   "tilt_p99": 17.1
+  },
+  "sole": {
+   "texels": 728307,
+   "tone": [
+    0.351,
+    0.446,
+    0.462
+   ],
+   "rough": [
+    0.588,
+    0.624,
+    0.667
+   ],
+   "tilt_deg": 0.54,
+   "tilt_p99": 4.6
+  }
+ },
+ "tpm_by_piece": {
+  "HQM_BootBuckle": [
+   1447,
+   1659,
+   1699
+  ],
+  "HQM_BootShell": [
+   2614,
+   2718,
+   2813
+  ],
+  "HQM_BootSole": [
+   2039,
+   2180,
+   2284
+  ],
+  "HQM_BootStrap": [
+   2134,
+   2173,
+   2216
+  ]
+ },
+ "seconds": 9
+}
