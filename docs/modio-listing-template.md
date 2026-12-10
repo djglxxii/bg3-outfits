@@ -26,7 +26,7 @@ This file has two parts:
 | `{{SUMMARY_LENGTH}}` | The summary's length in characters, counted. | 244 |
 | `{{CONTAINER_SHORT}}` | What players open, in one word, for the heading. | purse |
 | `{{CONTAINER_NAME}}` | The container's in-game name. | Sock Hop Poodle Purse |
-| `{{ITEM_BULLETS}}` | One bullet per item, in the bag's order: `**<in-game name>** (<slot>): <description>.` The description names materials, colours and details concretely. The item with the maker's badge ends with one sentence on where to look for it. | `**Sock Hop Dress** (camp clothes): a pink angora off-shoulder top with ... Look for the natural 20 pressed into the back of the belt.` |
+| `{{ITEM_BULLETS}}` | One bullet per item, in the bag's order: `**<in-game name>** (<slot>): <description>.` The description names materials, colours and details concretely. Never mention the maker's badge or its d20 (the user, 2026-12-10). | `**Sock Hop Dress** (camp clothes): a pink angora off-shoulder top with ... Look for the natural 20 pressed into the back of the belt.` |
 | `{{CONTAINER_LINE}}` | One sentence: the items come in the container (its in-game name in bold, and what it looks like), in the **Tutorial Chest**. | Both come in the **Sock Hop Poodle Purse**, a mint-green 1950s handbag with a poodle on the front, waiting in the **Tutorial Chest**. |
 | `{{SLOT_BULLET}}` | Which slot each item takes, and the Armour Class: "Neither gives any Armour Class" for camp clothes, or what armour inherits. | **Both are camp clothes.** The dress goes in the camp clothing slot and the Mary Janes in the camp shoes slot. Neither gives any Armour Class. |
 | `{{EXTRA_BULLETS}}` | Optional. Something a player gains from knowing, said as a plus: cloth that moves, a piece that can be worn alone. Delete the line if there is none. | **The skirt is real cloth.** It swings and flares as you walk, run and turn. |
@@ -50,6 +50,9 @@ This file has two parts:
 - **Never say how the art was made.** No listing text, release note or credit mentions it.
 - **Number bodies as the character creator does:** Body Type 1 feminine, 2 masculine, 3 strong feminine, 4 strong
   masculine.
+- **Never mention the maker's badge.** No listing, summary, tooltip or release note says the items carry a d20 or a
+  maker's mark, or where to look for it (the user, 2026-12-10: "never mention that"). Pages published before that
+  date still carry a "look for the natural 20" line.
 - **Don't explain a joke the art makes.** Name what the item is and leave the rest for players to find.
 - **Another slot.** Every listing's "Good to know" points to the user's Camp Clothes Tailor on Nexus Mods
   (`https://www.nexusmods.com/baldursgate3/mods/25968`) for wearing a piece in another slot, and to transmog mods
@@ -192,4 +195,4 @@ writes into the workspace's `meta.lsx`.
 1. **Races seen in game.** Which of the races in the tags and the text were looked at in game, and on which build.
 2. **Dyes.** Seen in game on every item?
 3. **Existing saves.** Seen, or inferred from the shared treasure table?
-4. **Wording.** Mine: the opener, its heading and the badge line. Change anything you like.
+4. **Wording.** Mine: the opener and its heading. Change anything you like.

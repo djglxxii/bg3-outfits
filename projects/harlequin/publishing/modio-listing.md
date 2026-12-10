@@ -53,7 +53,7 @@ A harlequin never matches, and neither does this outfit. It comes in two version
 
 ### What's in the pouch
 
-- **Harlequin Costume** (camp clothes). **Body Type 1:** a high-cut satin bodysuit with a deep V neck and open sides. Her right half is black with gold pinstripes and her left half purple with white polka dots, with a pinstriped band slanting across the front. Gold piping runs round every edge, thin gold straps cross at the back, and garter straps hang from the hips to a gold ring on each thigh. It comes with a gold choker; look for the natural 20 on its pendant. **Body Type 2:** a gold waistcoat with five buttons and two welt pockets, black across the back, over a black satin shirt with full sleeves. A black ruffled cravat fills the neck. Below it are slim trousers in purple and black diamonds with a thin gold line between them, held by a black belt with a gold buckle. Look for the natural 20 pressed into the belt, round the back on his right.
+- **Harlequin Costume** (camp clothes). **Body Type 1:** a high-cut satin bodysuit with a deep V neck and open sides. Her right half is black with gold pinstripes and her left half purple with white polka dots, with a pinstriped band slanting across the front. Gold piping runs round every edge, thin gold straps cross at the back, and garter straps hang from the hips to a gold ring on each thigh. It comes with a gold choker and pendant. **Body Type 2:** a gold waistcoat with five buttons and two welt pockets, black across the back, over a black satin shirt with full sleeves. A black ruffled cravat fills the neck. Below it are slim trousers in purple and black diamonds with a thin gold line between them, held by a black belt with a gold buckle.
 - **Harlequin Boots** (camp shoes). **Body Type 1:** gold patent ankle boots on a platform and a stiletto heel, with a buckled strap at the ankle. Under them are thigh-high stockings, purple on her right leg and black on her left, each topped with a wide gold band. **Body Type 2:** black leather riding boots cut at the ankle, with a strap and a gold buckle.
 - **Harlequin Finery** (Underwear slot). **Body Type 1:** one long fingerless glove in black satin for the right arm, from the middle of the upper arm to the knuckles, with a gold band at the top. **Body Type 2:** a gold-rimmed monocle on a black cord that hangs loose.
 
@@ -120,10 +120,9 @@ writes into the workspace's `meta.lsx`.
    and the half-elf through the human's.
 2. **Dyes.** Body Type 2's waistcoat was looked at with contrasting dyes (2026-12-10). Not confirmed item by item.
 3. **Existing saves.** Inferred from the shared treasure table, not seen for this outfit.
-4. **The maker's badge.** Body Type 1: a d20 engraved on the choker's pendant (the user, 2026-12-01), still in its
-   textures. Body Type 2: the badge pressed into the belt on his right, midway between the side and centre-back loops
-   (the user, 2026-12-10; 1.0.0.47, not yet seen in game). The user, 2026-12-10: "the D20 pendant is fine"; it stays, with its
-   line in the listing.
+4. **The maker's badge.** Not mentioned anywhere in the public text (the user, 2026-12-10: "the listing doesn't have to
+   mention the D20 markers mark. never mention that"). On the items: a d20 on Body Type 1's choker pendant, the badge
+   pressed into Body Type 2's belt.
 5. **The pouch.** The user picked the drawstring pouch (2026-12-01); the container is the Harlequin Pouch.
 6. **Credits.** None, so there is no Credits section. No CC0 scans went in. The cover and the turnarounds show Echo
    Minthara and Echo Wyll, not the user's own character, so the appearance-mod line is gone. Both are on the game's own heads and
