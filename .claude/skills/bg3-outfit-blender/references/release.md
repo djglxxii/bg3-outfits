@@ -365,6 +365,10 @@ mod.io takes mods only from Larian's Toolkit. Once a mod has a Toolkit project:
      The user ran it after testing Aerobics 1.0.0.27, which had been deployed and never synced, and
      got the 2026-11-25 content back as 1.0.0.26 (`docs/validation.md`, "Aerobics Instructor Outfit
      in game, 1.0.0.26 and 1.0.0.27").
+   - **After dropping an item, clear its files out of the workspace.** `--apply` copies new files and never removes
+     any. After the Harlequin glove's test item was dropped, its 16 files stayed, listed as EXTRA, and Publish Local
+     would have packed them. Run the dry run and move every EXTRA file out (into
+     `projects/<slug>/toolkit-backup/<date>-<what>/`) until it reports 0.
 3. **The user runs Publish Local. Then audit its pak:**
    - Extract it and our pak with Divine `extract-package`, using absolute paths. Extract to a
      short folder, or compare with `find` and `sha256sum`: Python's `rglob` and `is_file`

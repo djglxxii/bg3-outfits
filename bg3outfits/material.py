@@ -40,10 +40,10 @@ def settings(project: Path) -> dict:
     if not path.is_file():
         return {"normal_encoding": "rg", "colors": {}, "mask_slots": [], "shader": "CHAR_BASE",
                 "vertex_color_mask": False, "glass_suffix": None, "skin_suffix": None, "two_sided_suffix": None,
-                "layer_suffix": None, "locked_colors": []}
+                "layer_suffix": None, "locked_colors": [], "bodies": {}}
     data = json.loads(path.read_text(encoding="utf-8-sig"))
     if set(data) - {"normal_encoding", "colors", "mask_slots", "shader", "vertex_color_mask", "glass_suffix",
-                  "skin_suffix", "two_sided_suffix", "layer_suffix", "locked_colors"}:
+                  "skin_suffix", "two_sided_suffix", "layer_suffix", "locked_colors", "bodies"}:
         raise ValueError("Unknown art/material.json fields")
     # True: the mesh carries COLOR_0 hide codes that other items' mask slots act on, as vanilla
     # trousers paint G = 20 under the boot line for footwear's Pants slot.
@@ -80,20 +80,84 @@ def settings(project: Path) -> dict:
     data.setdefault("mask_slots", [])
     if data["normal_encoding"] not in {"rg", "bg3-ag"}:
         raise ValueError("normal_encoding must be rg (BC5) or bg3-ag (BC3, X in alpha and Y in green)")
-    if not isinstance(data["colors"], dict) or set(data["colors"]) - COLOR_PARAMETERS:
-        raise ValueError("Unsupported material colour parameter")
-    for name, color in data["colors"].items():
-        if not isinstance(color, list) or len(color) != 3 or any(
-                type(c) not in (int, float) or not math.isfinite(c) or c < 0 or c > 1 for c in color):
-            raise ValueError(f"{name} must be three linear colour values between 0 and 1")
-    if not isinstance(data["mask_slots"], list) or any(not isinstance(s, str) or s not in MASK_SLOTS for s in data["mask_slots"]):
-        raise ValueError("Unsupported vertex colour mask slot")
+    check_colors(data["colors"], "")
+    check_mask_slots(data["mask_slots"], "")
+    # "bodies": {"HUM_M": {"mask_slots": [...], "colors": {...}, "glass_suffix": "_Lens"}}: what one body's visual does
+    # differently, when an item
+    # carries two garments cut for different bodies (the Harlequin Costume: Body Type 1's bodysuit, Body Type 2's suit,
+    # 2026-12-10). A field set here replaces the item's own for that body's visual and material; the rest are shared.
+    # The item has one dye preset, so a channel two bodies both set must have one default colour.
+    data.setdefault("bodies", {})
+    if not isinstance(data["bodies"], dict):
+        raise ValueError('bodies must be {"<body>": {"mask_slots": [...], "colors": {...}}}')
+    from .model import RACES, SKIN_TWINS
+    for body, own in data["bodies"].items():
+        if body not in RACES and body not in SKIN_TWINS:
+            raise ValueError(f"bodies: {body} is not a supported body prefix")
+        if not isinstance(own, dict) or not own or set(own) - set(PER_BODY):
+            raise ValueError(f"bodies {body}: may set only " + ", ".join(PER_BODY))
+        if "colors" in own:
+            check_colors(own["colors"], f"bodies {body}: ")
+        if "mask_slots" in own:
+            check_mask_slots(own["mask_slots"], f"bodies {body}: ")
+        if "glass_suffix" in own:
+            glass = own["glass_suffix"]
+            if glass is not None and (not isinstance(glass, str) or not re.fullmatch(r"_[A-Za-z0-9]+", glass)):
+                raise ValueError(f"bodies {body}: glass_suffix must be an underscore and letters or digits, like _Lens")
+            if glass is not None and glass in [data[f] for f in ("skin_suffix", "two_sided_suffix", "layer_suffix")]:
+                raise ValueError(f"bodies {body}: glass_suffix must differ from the item's other suffixes")
+    every = dye_colors(data)
     # Colours a dye must not change (a full-colour print on a channel whose colour is white): ExportAsPreset is off on
     # them and they stay out of the default preset. Unproven in game when added (Pop Princess 1.0.0.11, 2026-12-03).
     data.setdefault("locked_colors", [])
-    if not isinstance(data["locked_colors"], list) or any(c not in data["colors"] for c in data["locked_colors"]):
+    if not isinstance(data["locked_colors"], list) or any(c not in every for c in data["locked_colors"]):
         raise ValueError("locked_colors must list parameters that colors sets")
     return data
+
+
+# The fields art/material.json's "bodies" may set for one body. "glass_suffix" there gives only that body's visual a
+# glass lens (the Harlequin Finery: Body Type 2's monocle beside Body Type 1's glove, 2026-12-10); a body without one,
+# here or at the item's level, needs no glass mesh and no Glass_ maps.
+PER_BODY = ("colors", "mask_slots", "glass_suffix")
+
+
+def check_colors(colors, where: str) -> None:
+    if not isinstance(colors, dict) or set(colors) - COLOR_PARAMETERS:
+        raise ValueError(f"{where}Unsupported material colour parameter")
+    for name, color in colors.items():
+        if not isinstance(color, list) or len(color) != 3 or any(
+                type(c) not in (int, float) or not math.isfinite(c) or c < 0 or c > 1 for c in color):
+            raise ValueError(f"{where}{name} must be three linear colour values between 0 and 1")
+
+
+def check_mask_slots(slots, where: str) -> None:
+    if not isinstance(slots, list) or any(not isinstance(s, str) or s not in MASK_SLOTS for s in slots):
+        raise ValueError(f"{where}Unsupported vertex colour mask slot")
+
+
+def for_body(data: dict, body: str) -> dict:
+    """The settings one body's visual and material use: the item's own, with that body's "bodies" entry over them. A skin
+    twin (TIF_F) without an entry of its own takes its base body's."""
+    from .model import SKIN_TWINS
+    own = data.get("bodies", {}).get(body)
+    if own is None and body in SKIN_TWINS:
+        own = data.get("bodies", {}).get(SKIN_TWINS[body][0])
+    return {**data, **(own or {})}
+
+
+def dye_colors(data: dict) -> dict:
+    """Every dye channel the item's materials set, with its default: the item's one dye preset. Refuses a channel that two
+    bodies give different defaults, since the preset can hold only one."""
+    out = dict(data["colors"])
+    where = dict.fromkeys(out, "the item")
+    for body, own in data.get("bodies", {}).items():
+        for name, color in own.get("colors", {}).items():
+            if name in out and list(out[name]) != list(color):
+                raise ValueError(f"{name} has two default colours, {out[name]} ({where[name]}) and {color} ({body}); "
+                                 "the item has one dye preset, so give the channel one default or use another channel")
+            out.setdefault(name, color)
+            where.setdefault(name, body)
+    return out
 
 
 def shader_file(shader: str) -> str:

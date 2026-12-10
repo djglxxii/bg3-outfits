@@ -27,7 +27,7 @@ from bg3outfits.generate import (write_generated, root_template, race_entries, l
                                  gustav_dependency)
 from bg3outfits.model import (new_manifest, validate, version64, create_project, load as load_manifest, RACES, SLOTS,
                               SAME_BODY, SKIN_TWINS, DEFAULT_PARENT_RACES)
-from bg3outfits.reference import race_map, RaceMap, ZERO
+from bg3outfits.reference import race_map, RaceMap, ZERO, equipment_node
 import bg3outfits.reference as reference_module
 from bg3outfits.icons import (icon_source, icon_files, icon_name, load_icon, scaled, sheet_index, sheet_bank,
                                build_icon, LOOSE, container_icon_source, container_icon_name, icon_cells)
@@ -245,6 +245,54 @@ class OutfitTests(unittest.TestCase):
         generated = ET.parse(src / f'Public/AshCourtCoat/RootTemplates/{self.manifest["template_uuid"]}.lsx')
         for name in ("Visuals", "ParentRace"):
             self.assertIsNone(generated.find(f".//node[@id='{name}']"))
+
+    HAT = "545faeb8-78a1-447c-9a75-f1c23683e599"
+
+    def write_hat_templates(self) -> Path:
+        hat = ('<node id="Slot"><attribute id="Object" type="FixedString" value="Headwear" /></node>'
+               '<node id="Slot"><attribute id="Object" type="FixedString" value="Hair" /></node>'
+               '<node id="ShortHair"><children><node id="Object">'
+               '<attribute id="MapKey" type="guid" value="7d73f501-f65e-46af-a13b-2cacf3985d05" />'
+               '<attribute id="MapValue" type="FixedString" value="bd0513ae-dd7d-2af7-87db-9069da0c28f1" />'
+               '</node></children></node>' + fixture_map("Visuals", FIXTURE_VISUALS, many=True))
+        return write_templates(self.root / "Hats.lsx", [fixture_template("ARM_Hat_Fixture", self.HAT, "", hat),
+                                                        fixture_template("ARM_Fixture_NoEquipment", fake("noeq"))])
+
+    def test_equipment_from_copies_the_vanilla_equipment_node_verbatim(self):
+        path = self.write_hat_templates()
+        self.manifest["equipment_from"] = self.HAT
+        validate(self.manifest)
+        project = create_project(self.root / "hat", self.manifest)
+        src = write_generated(project, self.manifest, DEP, root_templates=path)
+        generated = ET.parse(src / f'Public/AshCourtCoat/RootTemplates/{self.manifest["template_uuid"]}.lsx')
+        equipment = generated.findall(".//node[@id='Equipment']")
+        self.assertEqual(len(equipment), 1)
+        source = ET.parse(path).getroot().find(".//node[@id='Equipment']")
+        def shape(e):
+            return (e.tag, sorted(e.attrib.items()), [shape(c) for c in e])
+        self.assertEqual(shape(equipment[0]), shape(source))
+        self.assertEqual([attributes(n)["Object"] for n in equipment[0].findall("children/node[@id='Slot']")],
+                         ["Headwear", "Hair"])
+        self.assertIsNotNone(equipment[0].find("children/node[@id='ShortHair']"))
+        fields = attributes(generated.find(".//node[@id='GameObjects']"))
+        self.assertEqual(fields["MapKey"], self.manifest["template_uuid"])
+        self.assertEqual(fields["ParentTemplateId"], self.manifest["parent_template"])
+
+    def test_equipment_from_failures_name_the_problem(self):
+        path = self.write_hat_templates()
+        with self.assertRaisesRegex(ValueError, "not the MapKey"):
+            equipment_node(fake("absent"), path)
+        with self.assertRaisesRegex(ValueError, "no Equipment node"):
+            equipment_node(fake("noeq"), path)
+        with self.assertRaisesRegex(ValueError, "Missing"):
+            equipment_node(self.HAT, self.root / "absent.lsx")
+        self.manifest["equipment_from"] = "not-a-guid"
+        with self.assertRaisesRegex(ValueError, "equipment_from"):
+            validate(self.manifest)
+        self.manifest["equipment_from"] = self.HAT
+        project = create_project(self.root / "hat2", self.manifest)
+        with self.assertRaisesRegex(ValueError, "no mesh"):
+            write_generated(project, self.manifest, DEP, {"HUM_F": self.manifest["uuid"]}, root_templates=path)
 
     def test_equipment_mapping_matches_vanilla_shape(self):
         inherited = race_map(MAPPED, write_root_templates(self.root / "RootTemplates.lsx"))
@@ -1200,6 +1248,118 @@ class OutfitTests(unittest.TestCase):
         self.assertEqual(used, {f"HUM_F_ARM_{module}_Body_Material": {**shared, "physicalmap": textures["HUM_F_PM"]},
                                 f"HUM_FS_ARM_{module}_Body_Material": {**shared, "physicalmap": textures["HUM_FS_PM"]}})
 
+    def test_a_body_may_set_its_own_mask_slots_and_colours(self):
+        """Two garments in one item, cut for different bodies (the Harlequin Costume: Body Type 1's bodysuit, Body Type
+        2's suit, 2026-12-10): material.json "bodies" gives one body's visual its own mask slots and its material its
+        own colours; the item's one dye preset holds every body's channels."""
+        from PIL import Image
+        self.manifest["bodies"] = ["HUM_F", "HUM_M"]
+        project = create_project(self.root / "coat", self.manifest)
+        for name in ("BM", "NM", "PM", "HUM_M_BM", "HUM_M_NM", "HUM_M_PM"):
+            Image.new("RGBA", (8, 8)).save(project / f"art/textures/{name}.png")
+        for body in self.manifest["bodies"]:
+            (project / f"art/mesh/{body}.glb").write_bytes(b"glb")
+        (project / "art/material.json").write_text(json.dumps({
+            "mask_slots": ["Underwear_Bra"], "colors": {"Cloth_Primary": [0.5, 0.2, 0.3], "Cloth_Tertiary": [1, 1, 1]},
+            "bodies": {"HUM_M": {"mask_slots": ["Torso", "Thighs"],
+                                 "colors": {"Cloth_Primary": [0.5, 0.2, 0.3], "Custom_1": [0.1, 0.1, 0.1]}}}}))
+
+        def divine(*args):
+            target = Path(args[args.index("-d") + 1])
+            if args[args.index("-o") + 1] == "gr2":
+                target.write_bytes(b"gr2")
+                return
+            target.write_text(json.dumps({
+                "meshes": [{"name": "Body", "primitives": [{"attributes": {"POSITION": 0, "JOINTS_0": 1, "WEIGHTS_0": 2}}]}],
+                "accessors": [{"min": [0, 0, 0], "max": [1, 1, 1]}, {}, {}], "skins": [{}], "nodes": [],
+                "scenes": [{"extensions": {"EXT_lslib_profile": {"ModelName": "Rig"}}}]}), encoding="utf-8")
+
+        def texconv(command):
+            texture = Path(command[-1])
+            with Image.open(texture) as image:
+                fake_dds(image, Path(command[command.index("-o") + 1]) / (texture.stem + ".DDS"), None, None)
+
+        src, scratch = self.root / "src", self.root / "scratch"
+        scratch.mkdir()
+        with patch("bg3outfits.assets.divine", side_effect=divine), patch("bg3outfits.assets.run", side_effect=texconv), \
+                patch("bg3outfits.assets.check_bound"):
+            build_assets(project, self.manifest, src, scratch, meshes(project, self.manifest))
+        module = self.manifest["module"]
+        content = src / content_dir(module)
+        visuals = {attributes(r)["Name"]: [attributes(s)["Object"] for s in r.findall("children/node[@id='VertexColorMaskSlots']")]
+                   for r in ET.parse(content / "Visuals.lsx").iter("node") if r.get("id") == "Resource"}
+        self.assertEqual(visuals, {f"HUM_F_ARM_{module}_Body": ["Underwear_Bra"],
+                                   f"HUM_M_ARM_{module}_Body": ["Torso", "Thighs"]})
+        bank = ET.parse(content / "Materials.lsx")
+        colours = {attributes(r)["Name"]: {attributes(v)["ParameterName"] for v in r.findall("children/node[@id='Vector3Parameters']")}
+                   for r in bank.iter("node") if r.get("id") == "Resource" and attributes(r).get("SourceFile")}
+        self.assertEqual(colours, {f"HUM_F_ARM_{module}_Body_Material": {"Cloth_Primary", "Cloth_Tertiary"},
+                                   f"HUM_M_ARM_{module}_Body_Material": {"Cloth_Primary", "Custom_1"}})
+        textures = {attributes(r)["Name"]: {attributes(t)["ParameterName"]: attributes(t)["ID"]
+                                            for t in r.findall("children/node[@id='Texture2DParameters']")}
+                    for r in bank.iter("node") if r.get("id") == "Resource" and attributes(r).get("SourceFile")}
+        for body in ("HUM_F", "HUM_M"):              # each body on its own maps
+            self.assertEqual(textures[f"{body}_ARM_{module}_Body_Material"]["basecolor"],
+                             asset_uuid(self.manifest, f"texture:{body}:BM"))
+        preset = next(r for r in bank.iter("node") if r.get("id") == "Resource" and not attributes(r).get("SourceFile"))
+        self.assertEqual({attributes(v)["Parameter"] for v in preset.iter("node") if v.get("id") == "Vector3Parameters"},
+                         {"Cloth_Primary", "Cloth_Tertiary", "Custom_1"})
+
+    def test_per_body_material_settings_validate_and_refuse_two_defaults_for_one_channel(self):
+        from bg3outfits.material import for_body, dye_colors
+        project = create_project(self.root / "coat", self.manifest)
+        path = project / "art/material.json"
+        self.assertEqual(material_settings(project)["bodies"], {})
+        path.write_text(json.dumps({"mask_slots": ["feet", "shins"], "colors": {"Metal_Primary": [1, 0.6, 0.2]},
+                                    "bodies": {"HUM_M": {"mask_slots": ["feet"]}}}))
+        data = material_settings(project)
+        self.assertEqual(for_body(data, "HUM_M")["mask_slots"], ["feet"])
+        self.assertEqual(for_body(data, "HUM_M")["colors"], {"Metal_Primary": [1, 0.6, 0.2]})     # not set: the item's
+        self.assertEqual(for_body(data, "HUM_F")["mask_slots"], ["feet", "shins"])
+        path.write_text(json.dumps({"mask_slots": ["feet"], "bodies": {"HUM_F": {"mask_slots": ["knees"]}}}))
+        self.assertEqual(for_body(material_settings(project), "TIF_F")["mask_slots"], ["knees"])   # a twin: its base's
+        path.write_text(json.dumps({"colors": {"Cloth_Primary": [1, 0, 0]},
+                                    "bodies": {"HUM_M": {"colors": {"Leather_Tertiary": [0, 0, 1]}}},
+                                    "locked_colors": ["Leather_Tertiary"]}))
+        self.assertEqual(set(dye_colors(material_settings(project))), {"Cloth_Primary", "Leather_Tertiary"})
+        for label, bodies, message in (
+                ("clash", {"HUM_M": {"colors": {"Cloth_Primary": [0, 1, 0]}}}, "two default colours"),
+                ("unknown body", {"ELF_Q": {"mask_slots": []}}, "not a supported body"),
+                ("shared field", {"HUM_M": {"shader": "CHAR_BASE"}}, "may set only"),
+                ("empty", {"HUM_M": {}}, "may set only"),
+                ("bad slot", {"HUM_M": {"mask_slots": ["torso"]}}, "mask slot"),
+                ("bad colour", {"HUM_M": {"colors": {"Color01": [1, 0, 0]}}}, "colour parameter")):
+            with self.subTest(label), self.assertRaisesRegex(ValueError, message):
+                path.write_text(json.dumps({"colors": {"Cloth_Primary": [1, 0, 0]}, "bodies": bodies}))
+                material_settings(project)
+
+    def test_a_body_may_keep_its_own_garment_review(self):
+        from bg3outfits import audit
+        project = self.root / "reviewed"
+        (project / "art/mesh").mkdir(parents=True)
+        (project / "art/mesh/HUM_F.glb").write_bytes(b"female")
+        male = project / "art/mesh/HUM_M.glb"
+        male.write_bytes(b"male")
+        main = audit.new(project, "Reviewed")
+        main.write_text(main.read_text(encoding="utf-8").replace("TODO", "answered"), encoding="utf-8")
+        audit.stamp(project)
+        self.assertEqual(audit.problems(project), [])               # one review may cover both meshes
+        own = audit.new(project, "Reviewed", "HUM_M")
+        self.assertEqual(own.name, "audit-HUM_M.md")
+        self.assertIn("Reviewed (HUM_M)", own.read_text(encoding="utf-8"))
+        self.assertIn("audit-HUM_M.md: HUM_M.glb is not stamped", audit.problems(project))
+        own.write_text(own.read_text(encoding="utf-8").replace("TODO", "answered"), encoding="utf-8")
+        audit.stamp(project, "HUM_M")
+        audit.stamp(project)                                        # audit.md now stamps HUM_F.glb alone
+        self.assertEqual(audit.problems(project), [])
+        self.assertNotIn("HUM_M.glb", main.read_text(encoding="utf-8"))
+        male.write_bytes(b"changed")
+        self.assertEqual(audit.problems(project), ["audit-HUM_M.md: HUM_M.glb changed since the review was stamped"])
+        male.unlink()
+        self.assertEqual(audit.problems(project), ["audit-HUM_M.md reviews HUM_M, which has no mesh"])
+        with self.assertRaisesRegex(ValueError, "no mesh for audit-HUM_M.md"):
+            audit.stamp(project, "HUM_M")
+
     def build_glass(self, lens_alpha=160, textures=("BM", "NM", "PM", "Glass_BM", "Glass_NM", "Glass_PM"),
                     names=("Frame", "Glasses_Lens"), settings=None, cloth=()):
         """Build a two-mesh item (a frame and a see-through lens) with stand-ins for Divine and texconv."""
@@ -1290,6 +1450,72 @@ class OutfitTests(unittest.TestCase):
                 self.build_glass(**options)
         _, resources = self.build_glass(settings={}, textures=("BM", "NM", "PM"), names=("Frame", "Glasses_Lens"))
         self.assertEqual(len(resources("Materials")), 1)
+
+    def test_one_body_may_have_glass_the_other_none(self):
+        """material.json "bodies" may give one body's visual a glass lens (the Harlequin Finery: Body Type 2's monocle
+        beside Body Type 1's glove, 2026-12-10): that body needs its lens mesh and Glass_ maps, the other neither."""
+        from PIL import Image
+        self.manifest["bodies"] = ["HUM_F", "HUM_M"]
+        project = create_project(self.root / "coat", self.manifest)
+        for name in ("BM", "NM", "PM", "HUM_M_Glass_BM", "HUM_M_Glass_NM", "HUM_M_Glass_PM"):
+            Image.new("RGBA", (8, 8), (120, 90, 60, 160 if name.endswith("Glass_BM") else 255)).save(
+                project / f"art/textures/{name}.png")
+        for body in self.manifest["bodies"]:
+            (project / f"art/mesh/{body}.glb").write_bytes(b"glb")
+        path = project / "art/material.json"
+        path.write_text(json.dumps({"bodies": {"HUM_M": {"glass_suffix": "_Lens"}}}), encoding="utf-8")
+        names = {"HUM_F": ("Glove",), "HUM_M": ("Monocle", "Monocle_Lens")}
+
+        def divine(*args):
+            target = Path(args[args.index("-d") + 1])
+            if args[args.index("-o") + 1] == "gr2":
+                target.write_bytes(b"gr2")
+                return
+            body = Path(args[args.index("-s") + 1]).stem[:5]
+            gltf = self.readback(*[(n, self.SKINNED, {"Cloth": False}, [0, 0, 0], [1, 1, 1]) for n in names[body]])
+            gltf["scenes"] = [{"extensions": {"EXT_lslib_profile": {"ModelName": "Rig"}}}]
+            gltf["nodes"] = []
+            target.write_text(json.dumps(gltf), encoding="utf-8")
+
+        def texconv(command):
+            texture = Path(command[-1])
+            with Image.open(texture) as image:
+                target = Path(command[command.index("-o") + 1]) / (texture.stem + ".DDS")
+                fake_dds(image, target, None, None)
+                if command[command.index("-f") + 1] == "R8G8B8A8_UNORM":
+                    target.write_bytes(target.read_bytes() + image.convert("RGBA").tobytes())
+
+        def build():
+            scratch = Path(tempfile.mkdtemp(dir=self.root))
+            with patch("bg3outfits.assets.divine", side_effect=divine), patch("bg3outfits.assets.run", side_effect=texconv), \
+                    patch("bg3outfits.assets.check_bound"):
+                build_assets(project, self.manifest, scratch / "src", scratch, meshes(project, self.manifest))
+            return scratch / "src" / content_dir(self.manifest["module"])
+        content = build()
+        materials = {attributes(r)["ID"] for r in ET.parse(content / "Materials.lsx").iter("node")
+                     if r.get("id") == "Resource" and attributes(r).get("SourceFile")}
+        main = {b: asset_uuid(self.manifest, "material:" + b) for b in ("HUM_F", "HUM_M")}
+        glass = asset_uuid(self.manifest, "glass-material:HUM_M")
+        self.assertEqual(materials, {*main.values(), glass})
+        self.assertNotIn(asset_uuid(self.manifest, "glass-material:HUM_F"), materials)
+        visuals = {attributes(r)["Name"]: [attributes(o)["MaterialID"] for o in r.findall("children/node[@id='Objects']")]
+                   for r in ET.parse(content / "Visuals.lsx").iter("node") if r.get("id") == "Resource"}
+        module = self.manifest["module"]
+        self.assertEqual(visuals, {f"HUM_F_ARM_{module}_Body": [main["HUM_F"]],
+                                   f"HUM_M_ARM_{module}_Body": [main["HUM_M"], glass]})
+        names["HUM_M"] = ("Monocle",)                    # the body that has the setting needs its lens mesh
+        with self.assertRaisesRegex(ValueError, "HUM_M: glass_suffix is _Lens but no mesh name ends in it"):
+            build()
+        names["HUM_M"] = ("Monocle", "Monocle_Lens")
+        for kind in ("BM", "NM", "PM"):                  # and its Glass_ maps
+            (project / f"art/textures/HUM_M_Glass_{kind}.png").unlink()
+        with self.assertRaisesRegex(ValueError, "HUM_M has glass meshes"):
+            build()
+        for label, glass_suffix, message in (("not a word", "Lens", "underscore"),
+                                             ("another suffix's", "_Skin", "differ")):
+            with self.subTest(label), self.assertRaisesRegex(ValueError, message):
+                path.write_text(json.dumps({"skin_suffix": "_Skin", "bodies": {"HUM_M": {"glass_suffix": glass_suffix}}}))
+                material_settings(project)
 
     def test_a_two_sided_mesh_draws_on_the_items_material_with_the_two_sided_shader(self):
         """A mesh named for two_sided_suffix takes a copy of the item's material (its colours and maps) on
@@ -2225,6 +2451,59 @@ class BodyReferenceToolTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, "fix or delete it"):
                     reference_module.bodies(["GNO_F"], convert=False)
                 extract.assert_not_called()
+
+
+class DentLibTests(unittest.TestCase):
+    """dentlib.find_dents on a flat grid and a curved one (the rule: .claude/skills/bg3-outfit-blender/scripts/dentlib.py)."""
+
+    @staticmethod
+    def grid(n, step, bump=0.0, radius=None):
+        import numpy as np
+        xs = np.arange(n) * step
+        X, Y = np.meshgrid(xs, xs)
+        Z = np.zeros_like(X) if radius is None else radius - np.sqrt(radius ** 2 - (X - xs.mean()) ** 2)
+        c = n // 2
+        Z[c, c] -= bump
+        co = np.c_[X.ravel(), Y.ravel(), Z.ravel()]
+        idx = lambda i, j: i * n + j     # noqa: E731
+        quads = [(idx(i, j), idx(i, j + 1), idx(i + 1, j + 1), idx(i + 1, j)) for i in range(n - 1) for j in range(n - 1)]
+        q = np.array(quads)
+        p = co[q]
+        fnormal = np.cross(p[:, 1] - p[:, 0], p[:, 3] - p[:, 0])
+        farea = np.linalg.norm(fnormal, axis=1)
+        fnormal /= farea[:, None]
+        edges = {}
+        loop_vert, loop_face, loop_edge = [], [], []
+        for f, quad in enumerate(quads):
+            for k in range(4):
+                a, b = quad[k], quad[(k + 1) % 4]
+                e = edges.setdefault((min(a, b), max(a, b)), len(edges))
+                loop_vert.append(a)
+                loop_face.append(f)
+                loop_edge.append(e)
+        return (co, np.array(sorted(edges, key=edges.get)), fnormal, farea, np.array(loop_vert), np.array(loop_face),
+                np.array(loop_edge))
+
+    def test_a_dimple_on_dense_cloth_is_found_and_flat_cloth_is_not(self):
+        import sys
+        sys.path.insert(0, str(Path(__file__).resolve().parents[1] / ".claude/skills/bg3-outfit-blender/scripts"))
+        import dentlib
+        flat = dentlib.find_dents(*self.grid(21, 0.004))
+        self.assertEqual(flat["clusters"], [])
+        self.assertGreater(flat["dense"], 100)
+        dimple = dentlib.find_dents(*self.grid(21, 0.004, bump=0.0055))
+        self.assertEqual(len(dimple["clusters"]), 1)
+        self.assertGreater(dimple["clusters"][0]["depth_mm"], 5.0)
+        self.assertAlmostEqual(dimple["clusters"][0]["centre"][0], 0.04, places=3)
+
+    def test_ordinary_curvature_and_coarse_meshes_are_not_dents(self):
+        import sys
+        sys.path.insert(0, str(Path(__file__).resolve().parents[1] / ".claude/skills/bg3-outfit-blender/scripts"))
+        import dentlib
+        curved = dentlib.find_dents(*self.grid(21, 0.004, radius=0.1))
+        self.assertEqual(curved["clusters"], [])
+        coarse = dentlib.find_dents(*self.grid(21, 0.04, bump=0.02))
+        self.assertEqual((coarse["dense"], coarse["clusters"]), (0, []))
 
 
 if __name__ == "__main__":

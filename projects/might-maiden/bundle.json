@@ -1,0 +1,18 @@
+{
+  "module": "MightMaiden",
+  "name": "Might Maiden",
+  "author": "djgLXXII",
+  "description": "An ivory high-neck leotard in two fits with a red belt, gold buckle and blue gauntlets, paired with cuffed blue heeled boots.",
+  "uuid": "92f50da6-5912-48cf-8abd-f93cabc727f5",
+  "version": [
+    1,
+    0,
+    0,
+    0
+  ],
+  "projects": [
+    "might-maiden-bodysuit",
+    "might-maiden-bodysuit-fuller",
+    "might-maiden-boots"
+  ]
+}

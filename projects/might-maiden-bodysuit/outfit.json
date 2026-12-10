@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "module": "MightMaidenBodysuit",
+  "name": "Might Maiden Bodysuit",
+  "author": "djgLXXII",
+  "description": "A fitted ivory high-neck leotard with a red belt, gold buckle and blue gauntlets.",
+  "version": [
+    1,
+    0,
+    0,
+    0
+  ],
+  "uuid": "909bd444-f601-4473-86ac-97ffdaa0d79b",
+  "template_uuid": "b786544e-2918-4c34-9530-92abcb0f16dc",
+  "display_handle": "h8a8d3441gce82g4a52g9e9fg9dc81e9000a2",
+  "description_handle": "h46a98607gbcedg4191g839dg485eb1a3f9be",
+  "kind": "camp",
+  "slot": "body",
+  "using": "ARM_Camp_Body",
+  "parent_template": "f369f4fa-2da7-4693-a147-16cfaf02bca5",
+  "rarity": "Common",
+  "value": 1,
+  "weight": 1,
+  "armor_class": null,
+  "icon": "Item_ARM_Leather_3",
+  "treasure_table": "TUT_Chest_Potions",
+  "bodies": [
+    "HUM_F",
+    "HUM_M"
+  ]
+}

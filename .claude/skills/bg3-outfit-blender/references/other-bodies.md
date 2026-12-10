@@ -16,9 +16,24 @@ Body numbers are the character creator's (`release.md` §2): `HUM_FS` is Body Ty
 | Dwarf female (DWR_F) | Her own skeleton: Body Type 1's torso length, Body Type 3's girth, legs two-thirds as long, larger feet | `projects/dorothy/review/dwarf-plan.md` |
 | Half-orc female (HRC_F) | Body Type 3 reshaped by muscle (up to 19.5 mm), with vanilla shoulder collider spheres and a deeper sprint | `projects/dorothy/review/halforc-plan.md` |
 
-All five passed in game (Derethee 1.1.0.3, 1.1.0.6, 1.1.0.10, 1.1.0.15 and 1.1.0.23,
-`docs/validation.md`). The githyanki female is next (the user, 2026-11-24). Sort each new body against
-the finished ones with §1's questions before anything moves.
+| Body Type 2 (HUM_M, Hello Owlie) | Not Body Type 1's base mesh; no bust, shoulders 34% wider, feet 23% longer; one garment draped in Marvelous Designer | `projects/hello-owlie/review/body-type-m-plan.md` |
+
+All five Derethee fits passed in game (1.1.0.3, 1.1.0.6, 1.1.0.10, 1.1.0.15 and 1.1.0.23,
+`docs/validation.md`), and Hello Owlie passed on Body Type 2 (1.0.0.32). The githyanki female is next (the user,
+2026-11-24). Sort each new body against the finished ones with §1's questions before anything moves.
+
+**Each body at a glance.** The class decides the method; the traps are what is odd about that body alone. The method
+below is by step and by kind of piece, because most of it holds for every body. A body's measured facts have their
+own section in `docs/outfit-art-workflow.md` §1.
+
+| Body | Class | Map from | Its own traps | Facts |
+| --- | --- | --- | --- | --- |
+| Body Type 3 (HUM_FS) | Body Type 1's mesh, reshaped | `body_map.py HUM_F HUM_FS` | No shoulder twist bones; the deltoid stands out of its collider sphere (§7); strong tieflings draw their own skin under the fit (§1) | "Body Type 3 (HUM_FS) against HUM_F" |
+| Gnome (GNO_F) | Body Type 1's mesh on a much shorter skeleton | HUM_F, `--bone-scale` | Shins half as long but feet as tall; Body Type 1's chest collider on a body 0.68 as tall; the run bends the knee 142° | "Gnome and halfling females" |
+| Halfling (HFL_F) | The gnome's skeleton, part of the base mesh (71% of the UVs) | HUM_F, `--bone-scale`, the gnome's options | More girth on the gnome's height; the `knees` mask ends 7 mm below the joint | "Gnome and halfling females" |
+| Dwarf (DWR_F) | Body Type 1's mesh on her own skeleton | HUM_F, `--bone-scale` (88.7% anchored) | Body Type 3's girth on legs two-thirds as long; larger feet; the waist folds a belt | "Dwarf and half-orc females" |
+| Half-orc (HRC_F) | Body Type 3's near twin | HUM_FS (99.6% anchored) | Muscle fills the fold under the bust; her own painted areola; the sprint flexes the ankle 51° | "Dwarf and half-orc females" |
+| Body Type 2 (HUM_M) | Another base mesh, the same bone names | HUM_F, `--bone-scale --surface` (§2) | No pouch on the base body; long sleeves must mask `Shoulders`; no bust, so hems and patches carried from a bust need levelling; knees bend to 120–128° | "Body Type 2 (HUM_M) against HUM_F" |
 
 **Modded bodies** (Dulcet Bodies, Nexus 6368, asked for 2026-12-05): a body mod replaces the vanilla body for every
 Body Type 1 character (standalone) or only the player's Tav (its Unique Tavs version). A refit for one ships as **new
@@ -163,7 +178,8 @@ This holds for any piece over unmasked skin, not only skin pieces.
 Two bodies that share a base mesh can be paired vertex for vertex. HUM_F and HUM_FS do: the same
 vertex and triangle counts and the same 12 hide codes, but a different vertex order and about 2,100
 quads split along the other diagonal. HUM_M and HUM_MS share 95% of their UV positions, so they
-probably map too. HUM_F and HUM_M share 34%; a map between them would need another method. A body
+probably map too. HUM_F and HUM_M share about a third and take another method ("A body that is not the
+source's base mesh", below). A body
 with only part of the base mesh can still map: the halfling's feet have 742 vertices whose UVs
 neither Body Type 1 nor the gnome has, and the map filled them instead of anchoring them.
 
@@ -197,6 +213,16 @@ median 3.7% of the shin's length, against 2.1%). No UV pins the legs, so surface
 Measure each vertex's place along and around its bone, and look at where the turned triangles are. Score
 the surface fit off the feet when boots take the foot rule: the direct map's worst faces (6.7 mm) were
 all on the feet. The direct map was accepted under the 90% bar for those reasons (dwarf plan §5, §11).
+
+**A body that is not the source's base mesh maps by warp and settle.** Body Type 2 has 11,108 welded vertices and
+27,934 triangles against Body Type 1's 9,562 and 24,100, and only 29% of Body Type 1's UV positions recur on it
+[measured], so nothing pairs vertex for vertex. The bone names are the same. `body_map.py --bone-scale --surface`
+warps by the skeleton, then runs rounds of closest-point projection onto the target, smoothing the displacement over
+the source mesh before each move. Hold the projection to hide regions only where their borders agree on the two
+bodies: held each to its own region, Body Type 1's neckline band squeezed to 0.08 of its width and the waist sheared
+under the waistband. With torso, neckline and legs joined, the map lies a median 0.59 mm off the target, with 3
+turned triangles, all above the soles. The output feeds `refit_to_body.py` unchanged
+(`projects/hello-owlie/review/body-type-m-plan.md` §9).
 
 The turned triangles so far lie on fingertips, under the toes (the boots take the foot rule there),
 and as slivers at the front of the crotch. Check the crotch seam when the lower clothes are carried
@@ -331,6 +357,14 @@ On a foot as tall or taller over a shorter leg (the dwarf: foot ×1.11, shin ×0
 Gate for footwear: lowest point at z 0, the same contact points as the source, the same platform and
 heel heights (or Larian's ratio of them), and no boot point inside the visible leg.
 
+On a larger foot over a leg of the same length (Body Type 2: foot 23% longer, knee at the same height):
+- **A stiff boot moves as one larger size.** Take the foot's straight-line fit across (x, y) all the way up the boot
+  (`--foot-blend` above the boot's top), with heights handing over from the foot's growth to the leg's own smoothed
+  map (`--foot-shaft=0.10,0.17 --shaft-heights=leg:0.05`). Every piece is then a function of one transform, so
+  nothing crosses: Hello Owlie's boots, 0 pairs. Carrying the fur and cord on the upper instead crossed (464 pairs),
+  and letting the shaft out round the leg crossed the fur roll (65–86). Where the shin is the same length the shaft
+  keeps its height on the leg (`projects/hello-owlie-boots/review/audit.md`, "Body Type 2").
+
 **Bands, rows and crowding.** Where a body's regions shrink by different amounts, pieces that keep
 their size crowd the ones that don't.
 - **Bands keep their size; the rows beside them give it back.** Larian's gnome clothes keep torso
@@ -396,6 +430,45 @@ Body Type 3):
   226 crossing pairs to 0.
 - Per-body reports need the body in their names: the export and LOD scripts write `export-check.json` and `lods.json`
   whatever the body, so a second body overwrites the first's.
+
+**Pieces that keep a size the body no longer has** (from Body Type 2, a body of another shape and not only another
+size):
+- **Hardware threaded on a strap rides the strap,** not the body's field: `--carriers=metal:strap` with `--rigid`.
+  On the body's field a hanger end's metal crossed its strap in 320 faces; carried, 0.
+- **An elastic band on a thicker limb grows, and its looped ends spread off the rigid ring they are sewn round**
+  (a thigh band 22 mm wider, its ends 3 mm apart, 206 faces through the O-ring). Move the ring end as a hinge: ring,
+  strap's turn and charm as one solid, fitted to the cloth round the ring (Kabsch); each loop and its rivet turned
+  about its own wire's axis to meet the carried band, then blended back; keepers on the strap take the strap's
+  best-fit motion; the whole end lifted along the ring's normal until nothing crosses the body (2 mm). A rigid end
+  with no hinge sank the band's corners 1 mm into the rounder thigh. Find the ring as its own island: a region that
+  also holds the rivets gave sideways axes (`tools/fit_hello_owlie_garter_ends.py`).
+- **A sewn-on patch is carried as cloth, then given its size back.** Held rigid over a bust that is no longer there
+  it cut into the flatter chest (385 faces); carried, it grew with the knit (66.5 × 91 to 72.9 × 104.5 mm). Carry it,
+  scale it back in the chest's plane about its centre, then move it along the chest's normal by the knit's height
+  change under it, found by a ray onto the outer layer. Putting each vertex back at its own nearest-point gap crossed
+  the knit (332 faces): the nearest point jumps between the knit's two layers (`tools/fit_hello_owlie_top_m.py`).
+- **A hem carried from a bust to a flat chest keeps the bust's curve** (16 mm higher at the front). Level it by the
+  hem's foot, each 5° column's lowest point, with the shift smoothed round the body over 30° and faded out above the
+  band. Read from each column's median height the shift jumped 5 mm between neighbours and the fold went ragged.
+  Correct the gap afterwards as a smoothed field, never point by point: neighbours under the ribs share a nearest
+  point. A cropped hem stays at the same place on the body, measured from the navel, which is the front centre
+  profile's one local minimum (HUM_F 1.176 m, HUM_M 1.219).
+- **A patch painted over a printed shape grows with the garment** (113 to 142.5 mm), or the shape shows round it.
+
+**A garment draped in Marvelous Designer moves by grading its pattern, not by refitting its mesh.** Carry each placed
+pattern piece through the body map. Its grade is the area-weighted stretch of that carry along the pattern's width
+and length (each triangle's Jacobian against the pattern's u and v). MD simulates the piece at that size (shrinkage ×
+grade) and drapes it again on the new body as the avatar. Rib pieces keep their depth; only their length round
+grows. Hello Owlie's jacket on Body Type 2: back 1.28 × 1.18, fronts 1.12 × 1.09, ribs 1.16–1.20 round, and it read
+as the same jacket at once (`tools/hello_owlie_md_jacket_prep_m.py`).
+- **Its maps survive if the UVs come through the pattern.** Each face's place on its own MD piece (MD's per-vertex
+  pattern coordinates), scaled back to the original piece's size by a similarity, takes the UV of the original face at
+  that place. Self-sewn seams (a sleeve's underarm) need the face's centre as a reference, or the nearest pattern
+  point jumps sides (401 flipped triangles). Rims take an affine along the edge. Knife the new mesh along the
+  original's texture slits, or faces span two islands and show as white flecks
+  (`tools/hello_owlie_jacket_uv_transfer.py`). The export's checks on such UVs: §8.
+- **After the new drape, lift it out of the hollows a muscled body has** (`modelling.md`, "Bridging hollows on a
+  finished shell").
 
 ## 4. The field and its corrections
 
@@ -513,6 +586,10 @@ The gnome's boots stage judged 262 lacing pairs at rest (up to 1.9 mm) like the 
 1's lacing has in motion, and her export then stopped on 149 faces (gnome plan §9, §14). Count on the
 item's pieces joined, as the exporter joins them. Crossings in poses may stay if they look right.
 
+**A pose check masks the body as the game does, by hide region.** A box round the arms also hid the `Shoulders`
+region, and the check showed nothing where the game showed skin behind each armpit. Mask by region code
+(`tools/check_hello_owlie_poses.py`). A cut-open body's inside test misreads points on the cut.
+
 **When a check fails only on the new body, test the check first.** Three false alarms on the gnome,
 each fixed without changing Body Types 1 and 3's results (gnome plan §10):
 - Self-intersection tested on quads: a twisted quad's own split can cross a surface the exported
@@ -544,6 +621,19 @@ Rerun the skin scripts with `--body=<BODY>` against the new body and its own arm
 - **Weights come from the body wearing the piece.** Copying Body Type 1's tested weights into the
   crotch zone cleared the pelvis poses, but walk, stride and sit then pushed the body 2–17 mm
   through the shorts. Smoothing harder changed nothing.
+- **Carried weights fail where the new body differs most.** A jacket's weights, taken from a coat made for the game
+  and carried by the body map, crossed the wrist at the cuffs in every loop frame on Body Type 2, and the fronts lying
+  4–10 mm over the top on a flat chest crossed it. The cuffs took the bare body's weights; within 10–25 mm of the top
+  the fronts blend to the top's own. Jacket and top pairs 1,400–4,100 fell to 11–660, body crossings 550–1,360 to
+  94–813 [measured]. A thigh share in the hem to follow the sprint's knee made every loop worse
+  (`skin_hello_owlie.py`, the `--jk-*` options).
+- **Check what the garment masks against the new body's skin.** A jacket with long sleeves masks `Shoulders` (30) as
+  well as the upper and lower arm, as Larian's clothing does. Left drawn, Body Type 2's shoulder skin, half on the
+  shoulder twist bone, came through behind each armpit in every loop (seen in game, Hello Owlie 1.0.0.31). Weight
+  blends round the armpit made it worse (skin pixels 2,598 to 15,234 and 25,612); the mask took it to 162, all neck and
+  open front, on both bodies. First check the region lies wholly under the garment: a ray along each vertex normal.
+- **A report written per body.** A skin script that writes one report file overwrites the source body's when run for
+  another: name it by body (`stage4-weights-<body>.json`).
 - **Read every rule at the same place, not the same height.** Test a garment rule (smoothing zones,
   tail blends, a frill's blend) at the source rest position of the same vertex; the refit keeps the
   mesh, so the vertex is the same. Test a body rule at the source point of the same skin spot,
@@ -676,6 +766,14 @@ far enough to sink the bow knots 30 mm into her shoulders, which no synthetic po
 - **Check no UV moved, per triangle.** The exporter orders vertices differently for each body, so
   compare each triangle's three UV corners as a set, not arrays index by index. Expect only n-gons
   split along the other diagonal, with the same corners and area (6 triangles per mesh on Derethee).
+- **UVs carried onto a re-draped mesh pass the transfer's checks and still fail the export's.** What it refused on
+  the graded jacket: folds at self-sewn seams and rims; near-flat triangles whose sign the export reads (area 1e-11);
+  n-gons concave in UV that the exporter's own split folds; quads the knife left with three corners in a line. Give
+  the stubborn ones a 1-texel triangle of their own, split slivers on their other diagonal, drop loose vertices
+  (`uv_unfold` in `tools/hello_owlie_jacket_uv_transfer.py`). Moving each corner to its island neighbours' mean opened
+  only 12 of 31.
+- **The expected rest crossings are per body.** The same by-design joints counted 320 pairs on HUM_F and 232 on HUM_M
+  (`TOP_J` in `tools/export_hello_owlie.py`).
 - **Leave the source body's files alone.** A re-export of an unchanged mesh differs only in tangents
   (1e-4, solver noise). Keep the committed GLB, so the release stays what was tested.
 - Add the body to `bodies` in each `outfit.json`, and its collider set to `art/cloth_collider.json`

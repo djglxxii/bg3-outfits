@@ -450,7 +450,21 @@ def thicken(ob, thick, smooth=0.5, rounds=3):
     ob.modifiers.clear()
     ob.data = solid
     bpy.data.meshes.remove(old)
+    check_dents(ob)
     return solid
+
+
+def check_dents(ob):
+    """Print the dents and bumps on `ob`'s dense cloth (`dentlib`: 2026-12-10, a dimple at a dart's foot MD left in the
+    Harlequin BT2 waistcoat, 5.5 mm, seen only in game). `thicken` calls it, so every MD import checks its drape before
+    the first look; call it again after any later step that moves vertices. Returns the `meshlib.dents` result."""
+    import dentlib
+    res = ml.dents(ob)
+    state = f"{len(res['clusters'])} spots" if res["clusters"] else "none"
+    print(f"DENTS {ob.name}: {state} out of line on dense cloth ({res['dense']} dense vertices judged)")
+    for line in dentlib.format_clusters(res):
+        print("DENTS WARN " + line)
+    return res
 
 
 def fix_thick_uvs(me, u_span, v_mid, v_step):

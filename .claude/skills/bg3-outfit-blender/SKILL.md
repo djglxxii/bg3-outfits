@@ -32,7 +32,8 @@ count or a passing gate is not this review.
    under them; ribbons and ties hang.
 3. **Construction: one row per piece.** Held by, over/under at each overlap and what holds the two there, thickness,
    edge finish, where each cord ends; then how the garment opens. Read each row off the built mesh.
-4. **Fresh eyes.** The `garment-reviewer` agent looks at the renders without your table or your opinion
+4. **Fresh eyes.** The `garment-reviewer` agent looks at the renders (with raking-light glossy close-ups of every dense
+   cloth piece: `tools/render_raking.py`) without your table or your opinion
    (`docs/garment-review.md` §4).
 
 Write it in `projects/<item>/review/audit.md`: `python outfit.py audit <item> --new` for the form, `--stamp` when
@@ -78,6 +79,7 @@ Full text, with the user's words: `references/working-with-the-user.md`.
 - When the user says a fix made no difference, believe them: prove it shipped, reproduce their picture first.
 - Don't add a part the user didn't ask for to hide a fault.
 - Ask again how the pieces should be offered once the first build has been worn in game.
+- When splitting a costume into items that work apart needs new parts, name that cost before building it.
 - An outfit is finished only when checked in game on every body it supports.
 - Review a garment against the form it should show, not only against defects (`docs/garment-review.md` §2).
 
@@ -234,6 +236,7 @@ By kind of garment (read at stage 1 when the outfit has one):
 - `references/cloth.md`: parts the game simulates, from tails to full skirts.
 - `references/footwear.md`: shoes, boots and heels.
 - `references/accessories.md`: glasses, chains, headwear, jewellery, hip-hung gear.
+- `references/straps-and-hardware.md`: straps looped on rings, chains of eye pins, clips and tabs, and what they cost.
 - `references/other-bodies.md`: carrying a finished outfit to another body.
 
 Technique:

@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "module": "MightMaidenBodysuitFuller",
+  "name": "Might Maiden Bodysuit (Fuller Fit)",
+  "author": "djgLXXII",
+  "description": "An ivory high-neck leotard cut for a fuller bust and hips, with a red belt, gold buckle and blue gauntlets.",
+  "version": [
+    1,
+    0,
+    0,
+    0
+  ],
+  "uuid": "b20efbe4-a4bd-421f-bcc1-b8b91734fe0a",
+  "template_uuid": "129deb19-088c-45e2-b941-22ccf18544a5",
+  "display_handle": "h5227191eg5a09g4d6cgbacbg3c330b8ea458",
+  "description_handle": "hc3874310g1d5ag4216g8d59gf96beec6cd44",
+  "kind": "camp",
+  "slot": "body",
+  "using": "ARM_Camp_Body",
+  "parent_template": "f369f4fa-2da7-4693-a147-16cfaf02bca5",
+  "rarity": "Common",
+  "value": 1,
+  "weight": 1,
+  "armor_class": null,
+  "icon": "Item_ARM_Leather_3",
+  "treasure_table": "TUT_Chest_Potions",
+  "bodies": [
+    "HUM_F",
+    "HUM_M"
+  ]
+}

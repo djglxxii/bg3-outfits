@@ -1,0 +1,1425 @@
+{
+ "outfit": "Harlequin Outfit, Body Type 2 (HUM_M)",
+ "file_version": "6: second inspector's fixes (V point, belt line, coat waist seam, boot strap, joins, sizes from the views); 5: stations from the HUM_M skeleton and the painted views (2026-12-08); 4: backs picked by the user (coat B: half-belt + vent; waistcoat A: gold all round); 3: coat hem on the lower shin; 2: inspector fixes",
+ "source": [
+  "../source/outfit.png (front only)",
+  "objects.md",
+  "example-long-backs.png (Eternal Queen Artoria Dress, Frost Queen Outfit)"
+ ],
+ "stations": {
+  "_source": "body: HUM_M reference skeleton/mesh (bone heads); garment: read off the approved front.png, left.png, right.png, back.png at 1.2 px/mm, mid 94 cm (approximate, +-1 cm)",
+  "head_top": 193.0,
+  "neck_base": 165.8,
+  "shoulder_joint": 154.6,
+  "chest": 140,
+  "spine2": 124.6,
+  "waist_natural": [
+   118,
+   123
+  ],
+  "root": 106.3,
+  "hip_joint": 104.3,
+  "seat": 102.9,
+  "crotch": 87.5,
+  "knee": 56.8,
+  "ankle": 8.2,
+  "coat_collar_top": {
+   "front": 172.5,
+   "back": 176.5
+  },
+  "cravat_end": 148.5,
+  "waistcoat_v_point": 142.3,
+  "coat_cuff_piping": [
+   124.2,
+   130.9
+  ],
+  "coat_half_belt": [
+   120.3,
+   124.0
+  ],
+  "coat_vent_top": 119.8,
+  "waistcoat_points": 110.7,
+  "belt": {
+   "front": [
+    110.7,
+    114.4
+   ],
+   "back": [
+    114.7,
+    118.3
+   ]
+  },
+  "coat_hem": [
+   27.3,
+   30.3
+  ],
+  "boot_top": 22,
+  "trouser_hem": [
+   10,
+   14
+  ],
+  "coat_free_from": "hip_joint, blend over about 7 cm (Artoria)",
+  "waistcoat_buttons": [
+   119.2,
+   139.8
+  ],
+  "waistcoat_welts": 123.5,
+  "waistcoat_back_hem": 118.7,
+  "coat_notch": 161,
+  "coat_buttons": [
+   101,
+   131
+  ],
+  "coat_waist_seam": {
+   "side": 119.8,
+   "back": 124.0
+  },
+  "boot_strap": [
+   14,
+   17
+  ],
+  "coat_standoff_cm": {
+   "hip_97": 4.5,
+   "mid_thigh_76": 10.5,
+   "knee_59": 16,
+   "hem": {
+    "side": 21,
+    "front": 14,
+    "back": 16.5
+   }
+  },
+  "coat_hem_projection_cm": [
+   74,
+   43
+  ]
+ },
+ "items": {
+  "harlequin-greatcoat": {
+   "name": "Harlequin Suit and Greatcoat",
+   "slot": "camp clothes",
+   "half": "top",
+   "bodies": [
+    "HUM_M"
+   ],
+   "variants": "with the coat; shares every suit piece with harlequin-suit except the shirt's sleeves"
+  },
+  "harlequin-suit": {
+   "name": "Harlequin Suit",
+   "slot": "camp clothes",
+   "half": "top",
+   "bodies": [
+    "HUM_M"
+   ],
+   "variants": "without the coat; the shirt's full sleeves show"
+  },
+  "harlequin-riding-boots": {
+   "name": "Harlequin Riding Boots",
+   "slot": "camp shoes",
+   "half": "bottom",
+   "bodies": [
+    "HUM_M"
+   ],
+   "variants": null
+  }
+ },
+ "pieces": {
+  "shirt_body": {
+   "what": "Black shirt, seen only at the collar and between the waistcoat's V and the cravat",
+   "object": "a tube on the torso from the shoulders to below the waist, tucked into the trousers",
+   "item": [
+    "harlequin-greatcoat",
+    "harlequin-suit"
+   ],
+   "mesh": null,
+   "evidence": "inferred",
+   "evidence_note": "the body is hidden by the waistcoat; a shirt is what the collar and cuffs belong to",
+   "fit": "hangs",
+   "fit_note": "from the shoulders; tucked at the waist, held there by the trousers' waistband",
+   "held_by": [
+    {
+     "by": "tension",
+     "to": "body:shoulders"
+    },
+    {
+     "by": "tension",
+     "to": "trousers_waistband"
+    }
+   ],
+   "count": {
+    "front_buttons": 6
+   },
+   "thickness": {
+    "layers": 2,
+    "mm": 1.5
+   },
+   "edge": "turned",
+   "ends": [],
+   "targets": {}
+  },
+  "shirt_collar": {
+   "what": "The shirt's turn-down collar standing high round the neck, under the cravat",
+   "object": "a band round the neck (stand) with a folded fall over it",
+   "item": [
+    "harlequin-greatcoat",
+    "harlequin-suit"
+   ],
+   "mesh": null,
+   "evidence": "partly seen",
+   "fit": "taut",
+   "held_by": [
+    {
+     "by": "seam",
+     "to": "shirt_body"
+    }
+   ],
+   "count": {},
+   "thickness": {
+    "layers": 2,
+    "mm": 2
+   },
+   "edge": "folded",
+   "ends": [],
+   "targets": {},
+   "evidence_note": "the cravat covers most of it"
+  },
+  "shirt_sleeves": {
+   "what": "Long black sleeves to the wrist; in harlequin-greatcoat only a 6 cm stub above each cuff is modelled (the rest is hidden in the coat's sleeve)",
+   "object": "two set-in tubes from the armhole to the wrist",
+   "item": [
+    "harlequin-greatcoat",
+    "harlequin-suit"
+   ],
+   "mesh": null,
+   "evidence": "inferred",
+   "evidence_note": "the cuffs show below the coat's",
+   "fit": "hangs",
+   "held_by": [
+    {
+     "by": "seam",
+     "to": "shirt_body"
+    }
+   ],
+   "count": {
+    "sleeves": 2
+   },
+   "thickness": {
+    "layers": 2,
+    "mm": 1.5
+   },
+   "edge": "turned",
+   "ends": [],
+   "targets": {}
+  },
+  "shirt_cuffs": {
+   "what": "Black shirt cuffs showing about 3 cm below the coat's cuffs (painted 4-6)",
+   "object": "a band round each wrist",
+   "item": [
+    "harlequin-greatcoat",
+    "harlequin-suit"
+   ],
+   "mesh": null,
+   "evidence": "seen",
+   "fit": "taut",
+   "held_by": [
+    {
+     "by": "tension",
+     "to": "body:wrists"
+    },
+    {
+     "by": "seam",
+     "to": "shirt_sleeves"
+    }
+   ],
+   "fit_note": "in harlequin-greatcoat the shirt sleeve is real but only a stub about 6 cm long is modelled, ending inside the coat's sleeve",
+   "count": {
+    "cuffs": 2,
+    "buttons_per_cuff": 1
+   },
+   "thickness": {
+    "layers": 2,
+    "mm": 2
+   },
+   "edge": "folded",
+   "ends": [],
+   "targets": {}
+  },
+  "cravat": {
+   "what": "Black silk cravat wrapped once round the collar, tied in one knot at the throat, two loose ends hanging 12-15 cm, ending on the shirt about 4 cm above the waistcoat's V point (not tucked under it)",
+   "object": "a band round the neck, a knot, two hanging tails",
+   "item": [
+    "harlequin-greatcoat",
+    "harlequin-suit"
+   ],
+   "mesh": null,
+   "evidence": "seen",
+   "fit": "hangs",
+   "fit_note": "the band is taut round the collar; the tails hang from the knot and rest on the shirt",
+   "held_by": [
+    {
+     "by": "knot",
+     "to": "cravat"
+    },
+    {
+     "by": "tension",
+     "to": "shirt_collar"
+    }
+   ],
+   "count": {
+    "knots": 1,
+    "tails": 2,
+    "wraps": 1
+   },
+   "thickness": {
+    "layers": 2,
+    "mm": 1
+   },
+   "edge": "rolled",
+   "ends": [
+    "each end of the band passes through the knot and continues as a tail ending in a rolled hem, free, 12-15 cm below the knot"
+   ],
+   "targets": {
+    "tail_end": "cravat_end"
+   }
+  },
+  "waistcoat_fronts": {
+   "what": "Gold metallic waistcoat fronts: deep V to mid-chest, single-breasted, his left front laps over his right (buttons on the right front, buttonholes in the left), pointed front hem each side of the buttons, two front darts",
+   "object": "two fitted front panels with a V neckline and a pointed hem",
+   "item": [
+    "harlequin-greatcoat",
+    "harlequin-suit"
+   ],
+   "mesh": null,
+   "evidence": "seen",
+   "fit": "taut",
+   "fit_note": "fitted but spanning the chest's hollows on the tape line",
+   "held_by": [
+    {
+     "by": "seam",
+     "to": "waistcoat_back"
+    },
+    {
+     "by": "fastener",
+     "to": "waistcoat_buttons"
+    }
+   ],
+   "count": {
+    "darts_per_front": 1
+   },
+   "thickness": {
+    "layers": 2,
+    "mm": 2
+   },
+   "edge": "piped",
+   "ends": [],
+   "targets": {
+    "v_point": "waistcoat_v_point",
+    "points": "waistcoat_points"
+   }
+  },
+  "waistcoat_back": {
+   "what": "Waistcoat back in the same gold metallic as the fronts, a centre-back seam, gold piping on the armholes and hem (the user's pick A, 2026-12-08; back-suit.png)",
+   "object": "a fitted back panel from the shoulder seams to the waist",
+   "item": [
+    "harlequin-greatcoat",
+    "harlequin-suit"
+   ],
+   "mesh": null,
+   "evidence": "user",
+   "fit": "taut",
+   "held_by": [
+    {
+     "by": "seam",
+     "to": "waistcoat_fronts"
+    },
+    {
+     "by": "tension",
+     "to": "body:shoulders"
+    }
+   ],
+   "count": {
+    "centre_back_seams": 1
+   },
+   "thickness": {
+    "layers": 2,
+    "mm": 2
+   },
+   "edge": "piped",
+   "ends": [],
+   "targets": {}
+  },
+  "waistcoat_buttons": {
+   "what": "Domed gold buttons down his right front, through buttonholes in his left front (painted)",
+   "object": "domed discs with a shank",
+   "item": [
+    "harlequin-greatcoat",
+    "harlequin-suit"
+   ],
+   "mesh": null,
+   "evidence": "seen",
+   "fit": "rigid",
+   "held_by": [
+    {
+     "by": "stitch",
+     "to": "waistcoat_fronts"
+    }
+   ],
+   "count": {
+    "buttons": 5,
+    "buttonholes": 5
+   },
+   "thickness": {
+    "closed": true,
+    "mm": 6
+   },
+   "edge": "round",
+   "ends": [],
+   "targets": {
+    "diameter_mm": 16,
+    "span": "waistcoat_buttons"
+   }
+  },
+  "waistcoat_welts": {
+   "what": "Two welt pockets at the natural waist",
+   "object": "a narrow raised strip sewn across each front",
+   "item": [
+    "harlequin-greatcoat",
+    "harlequin-suit"
+   ],
+   "mesh": null,
+   "evidence": "seen",
+   "fit": "rigid",
+   "held_by": [
+    {
+     "by": "seam",
+     "to": "waistcoat_fronts"
+    }
+   ],
+   "count": {
+    "welts": 2
+   },
+   "thickness": {
+    "layers": 2,
+    "mm": 2
+   },
+   "edge": "folded",
+   "ends": [],
+   "targets": {
+    "height": "waistcoat_welts",
+    "length_mm": 75
+   }
+  },
+  "trousers": {
+   "what": "Slim trousers in purple and black diamond motley, the gold piping painted along every diamond seam, tucked into the boots; full length to the ankle with a narrow plain hem, so they read without the boots",
+   "object": "two tubes from a waistband, joined at the crotch, a fly at the front",
+   "item": [
+    "harlequin-greatcoat",
+    "harlequin-suit"
+   ],
+   "mesh": null,
+   "evidence": "seen",
+   "fit": "hangs",
+   "fit_note": "from the hips; slim on the thigh but bridging the crotch, seat cleft and backs of the knees; a modest fullness at the fly (not a pouch)",
+   "held_by": [
+    {
+     "by": "tension",
+     "to": "body:hips"
+    },
+    {
+     "by": "fastener",
+     "to": "belt"
+    }
+   ],
+   "count": {
+    "diamonds_tall_cm": 10,
+    "diamond_width_on_thigh_cm": 6,
+    "diamond_columns_per_leg": null
+   },
+   "thickness": {
+    "layers": 2,
+    "mm": 1.5
+   },
+   "edge": "turned",
+   "ends": [],
+   "targets": {
+    "hem": "trouser_hem"
+   },
+   "count_note": "[mine] the column count stays fixed down the leg and the diamonds narrow toward the ankle, as pieced motley tights do; the count is read from the front view when the pattern is drawn"
+  },
+  "trousers_waistband": {
+   "what": "Black waistband with belt loops and a fly placket closing with one button (hidden under the belt)",
+   "object": "a band round the hips sewn to the trousers' top edge",
+   "item": [
+    "harlequin-greatcoat",
+    "harlequin-suit"
+   ],
+   "mesh": null,
+   "evidence": "partly seen",
+   "fit": "taut",
+   "held_by": [
+    {
+     "by": "seam",
+     "to": "trousers"
+    },
+    {
+     "by": "fastener",
+     "to": "trousers_waistband"
+    }
+   ],
+   "count": {
+    "fly_buttons": 1
+   },
+   "thickness": {
+    "layers": 2,
+    "mm": 3
+   },
+   "edge": "folded",
+   "ends": [
+    "the band's two ends meet at the fly, closed by the button"
+   ],
+   "targets": {
+    "height_mm": 40,
+    "line": "belt"
+   }
+  },
+  "belt": {
+   "what": "Black leather belt with a gold buckle at the front, through the belt loops, under the waistcoat's points",
+   "object": "a strap of one width round the hips, a frame buckle with a prong, a keeper",
+   "item": [
+    "harlequin-greatcoat",
+    "harlequin-suit"
+   ],
+   "mesh": null,
+   "evidence": "inferred",
+   "evidence_note": "a dark band at the waist under the waistcoat's points; no buckle is clear in the source",
+   "fit": "taut",
+   "held_by": [
+    {
+     "by": "tension",
+     "to": "body:hips"
+    },
+    {
+     "by": "fastener",
+     "to": "belt_buckle"
+    },
+    {
+     "by": "eyelet",
+     "to": "belt_loops"
+    }
+   ],
+   "count": {
+    "buckles": 1,
+    "keepers": 1,
+    "holes": 5,
+    "prongs": 1,
+    "tip_overhang_mm": 60
+   },
+   "thickness": {
+    "closed": true,
+    "mm": 3.5
+   },
+   "edge": "folded",
+   "ends": [
+    "the buckle end folds round the buckle's bar and is stitched back on itself",
+    "the tip end passes through the buckle and the keeper and lies flat over the belt, at his left"
+   ],
+   "targets": {
+    "width_mm": 35,
+    "height": "belt",
+    "note": "dips toward the front"
+   }
+  },
+  "belt_buckle": {
+   "what": "Gold frame buckle",
+   "object": "a rectangular frame with a centre bar and a prong",
+   "item": [
+    "harlequin-greatcoat",
+    "harlequin-suit"
+   ],
+   "mesh": null,
+   "evidence": "inferred",
+   "fit": "rigid",
+   "held_by": [
+    {
+     "by": "fold",
+     "to": "belt"
+    }
+   ],
+   "count": {
+    "prongs": 1
+   },
+   "thickness": {
+    "closed": true,
+    "mm": 3
+   },
+   "edge": "round",
+   "ends": [],
+   "targets": {
+    "inside_width_mm": 38,
+    "outside_width_mm": 42
+   }
+  },
+  "coat_upper": {
+   "what": "Greatcoat from the shoulders to the hip: fronts, back and side panels, fitted at the chest, worn open; glossy purple; the part that follows the body",
+   "object": "a tube of panels hung from the shoulders, open down the front",
+   "item": [
+    "harlequin-greatcoat"
+   ],
+   "mesh": null,
+   "evidence": "seen",
+   "evidence_note": "back not seen (step 4)",
+   "fit": "hangs",
+   "fit_note": "from the shoulders; spans the chest and the small of the back",
+   "held_by": [
+    {
+     "by": "tension",
+     "to": "body:shoulders"
+    }
+   ],
+   "count": {
+    "panels": null,
+    "waist_seams": 1
+   },
+   "thickness": {
+    "layers": 2,
+    "mm": 2.5
+   },
+   "edge": "piped",
+   "ends": [],
+   "targets": {
+    "front_edge_gap_at_hem_cm": 37.5,
+    "notch": "coat_notch",
+    "break": "coat_buttons"
+   }
+  },
+  "coat_skirt": {
+   "what": "The coat's skirt, cut separately and seamed to coat_upper at the waist seam (painted in the picked back, sloping from 119.8 at the side to 124 at the back); free and simulated from the hip joint down, blended over about 7 cm (Artoria); hem on the lower shin (the user)",
+   "object": "an open-front flared skirt with a centre-back vent",
+   "item": [
+    "harlequin-greatcoat"
+   ],
+   "mesh": null,
+   "cloth": true,
+   "evidence": "seen",
+   "evidence_note": "front seen; the vent is made (how such coats are made, and Artoria's slit)",
+   "fit": "hangs",
+   "fit_note": "free from the hip; stand-off measured on the views: 4.5 cm at the hip, 10.5 mid-thigh, 16 knee, hem 21 at the sides, 14 front, 16.5 back",
+   "held_by": [
+    {
+     "by": "seam",
+     "to": "coat_upper"
+    }
+   ],
+   "count": {
+    "vents": 1
+   },
+   "thickness": {
+    "layers": 2,
+    "mm": 2.5
+   },
+   "edge": "piped",
+   "ends": [],
+   "targets": {
+    "hem": "coat_hem",
+    "seam": "coat_waist_seam",
+    "free_from": "hip_joint",
+    "standoff": "coat_standoff_cm",
+    "projection": "coat_hem_projection_cm"
+   }
+  },
+  "coat_vent": {
+   "what": "Centre-back vent from the waist seam to the hem, his left back panel lapping over his right, edges piped; the lap tacked 5 cm below its top, and both edges collide in the simulation",
+   "object": "an overlap of the two back skirt panels, stitched closed above its top",
+   "item": [
+    "harlequin-greatcoat"
+   ],
+   "mesh": null,
+   "cloth": true,
+   "evidence": "user",
+   "fit": "hangs",
+   "held_by": [
+    {
+     "by": "stitch",
+     "to": "coat_skirt"
+    }
+   ],
+   "count": {
+    "overlap_mm": 40
+   },
+   "thickness": {
+    "layers": 2,
+    "mm": 2.5
+   },
+   "edge": "piped",
+   "ends": [],
+   "targets": {
+    "top": "coat_vent_top",
+    "bottom": "coat_hem",
+    "overlap_mm": 40,
+    "tack_below_top_mm": 50
+   }
+  },
+  "coat_collar": {
+   "what": "Collar standing up behind the neck and rolling over at the front into the lapels' notch",
+   "object": "a curved band sewn to the neckline (stand and fall), undercollar inside",
+   "item": [
+    "harlequin-greatcoat"
+   ],
+   "mesh": null,
+   "evidence": "seen",
+   "fit": "rigid",
+   "held_by": [
+    {
+     "by": "seam",
+     "to": "coat_upper"
+    }
+   ],
+   "count": {},
+   "thickness": {
+    "layers": 2,
+    "mm": 3
+   },
+   "edge": "piped",
+   "ends": [],
+   "targets": {
+    "top": "coat_collar_top"
+   }
+  },
+  "coat_lapels": {
+   "what": "Notched lapels, cut in one with the fronts and folded back along a roll line (the facing shows)",
+   "object": "the fronts' top edges folded outward",
+   "item": [
+    "harlequin-greatcoat"
+   ],
+   "mesh": null,
+   "evidence": "seen",
+   "fit": "rigid",
+   "held_by": [
+    {
+     "by": "fold",
+     "to": "coat_upper"
+    }
+   ],
+   "count": {
+    "notches": 2
+   },
+   "thickness": {
+    "layers": 2,
+    "mm": 3
+   },
+   "edge": "piped",
+   "ends": [],
+   "targets": {}
+  },
+  "coat_sleeves": {
+   "what": "Long fitted set-in sleeves with a turned cuff about 8 cm deep, gold-piped",
+   "object": "two two-piece tubes from the armhole to the wrist, the cuff a band folded back over the sleeve end",
+   "item": [
+    "harlequin-greatcoat"
+   ],
+   "mesh": null,
+   "evidence": "seen",
+   "fit": "hangs",
+   "held_by": [
+    {
+     "by": "seam",
+     "to": "coat_upper"
+    }
+   ],
+   "count": {
+    "sleeves": 2,
+    "cuffs": 2
+   },
+   "thickness": {
+    "layers": 2,
+    "mm": 2.5
+   },
+   "edge": "piped",
+   "ends": [],
+   "targets": {
+    "cuff_depth_cm": 8
+   }
+  },
+  "coat_breast_pocket": {
+   "what": "A welt or flap pocket on his left chest",
+   "object": "a flap sewn along its top edge, hanging over a slit",
+   "item": [
+    "harlequin-greatcoat"
+   ],
+   "mesh": null,
+   "evidence": "seen",
+   "fit": "rigid",
+   "held_by": [
+    {
+     "by": "seam",
+     "to": "coat_upper"
+    }
+   ],
+   "count": {
+    "pockets": 1
+   },
+   "thickness": {
+    "layers": 2,
+    "mm": 2.5
+   },
+   "edge": "piped",
+   "ends": [],
+   "targets": {}
+  },
+  "coat_buttons": {
+   "what": "Small buttons down his right front edge; buttonholes painted on his left front; the coat is never closed",
+   "object": "domed discs with a shank",
+   "item": [
+    "harlequin-greatcoat"
+   ],
+   "mesh": null,
+   "evidence": "seen",
+   "evidence_note": "count not readable in the source",
+   "fit": "rigid",
+   "held_by": [
+    {
+     "by": "stitch",
+     "to": "coat_upper"
+    }
+   ],
+   "count": {
+    "buttons": 6,
+    "buttonholes": 6
+   },
+   "thickness": {
+    "closed": true,
+    "mm": 5
+   },
+   "edge": "round",
+   "ends": [],
+   "targets": {
+    "diameter_mm": 18,
+    "span": "coat_buttons"
+   }
+  },
+  "coat_lining": {
+   "what": "Purple lining: the coat's inner layer (counted in coat_upper's and coat_skirt's 2 layers), bagged to the facing and the hem, sleeves included; simulated as one with coat_skirt; no free edges (left out of stack-thickness sums: it is one of the coat's two layers)",
+   "object": "the coat's inner layer, sewn to the facing and hem",
+   "item": [
+    "harlequin-greatcoat"
+   ],
+   "mesh": null,
+   "evidence": "seen",
+   "fit": "hangs",
+   "held_by": [
+    {
+     "by": "seam",
+     "to": "coat_upper"
+    },
+    {
+     "by": "seam",
+     "to": "coat_skirt"
+    },
+    {
+     "by": "seam",
+     "to": "coat_sleeves"
+    },
+    {
+     "by": "seam",
+     "to": "coat_facing"
+    }
+   ],
+   "count": {},
+   "thickness": {
+    "layers": 1,
+    "mm": 1
+   },
+   "edge": "turned (bagged)",
+   "ends": [],
+   "targets": {}
+  },
+  "coat_piping": {
+   "what": "Gold piping along every coat edge: lapels, collar, front edges, hem, vent, cuffs, pocket",
+   "object": "a round cord sewn into each edge",
+   "item": [
+    "harlequin-greatcoat"
+   ],
+   "mesh": null,
+   "evidence": "seen",
+   "fit": "rigid",
+   "held_by": [
+    {
+     "by": "seam",
+     "to": "coat_upper"
+    },
+    {
+     "by": "seam",
+     "to": "coat_skirt"
+    }
+   ],
+   "count": {},
+   "thickness": {
+    "closed": true,
+    "mm": 4
+   },
+   "edge": "round",
+   "ends": [
+    "runs continuously round the outer edge (hem, fronts, lapels, collar); separate closed loops round each cuff and the pocket; the vent's piping ends where the vent's top is stitched"
+   ],
+   "targets": {}
+  },
+  "boot_shell": {
+   "what": "Black leather ankle boot: shaft ending on the lower shin (height from the measured views), almond toe with a toe-cap seam (painted), low stacked block heel",
+   "object": "a shell over the foot and lower leg on a sole",
+   "item": [
+    "harlequin-riding-boots"
+   ],
+   "mesh": null,
+   "evidence": "seen",
+   "fit": "rigid",
+   "fit_note": "the shaft stands off the calf enough to take the trouser leg inside",
+   "held_by": [
+    {
+     "by": "tension",
+     "to": "body:feet"
+    },
+    {
+     "by": "fastener",
+     "to": "boot_zip"
+    }
+   ],
+   "count": {
+    "boots": 2
+   },
+   "thickness": {
+    "layers": 2,
+    "mm": 3
+   },
+   "edge": "turned",
+   "ends": [],
+   "targets": {
+    "heel_mm": 35,
+    "shaft_to_trouser_gap_mm": 6,
+    "top": "boot_top"
+   }
+  },
+  "boot_sole": {
+   "what": "Sole and stacked heel",
+   "object": "a solid under the boot",
+   "item": [
+    "harlequin-riding-boots"
+   ],
+   "mesh": null,
+   "evidence": "seen",
+   "fit": "rigid",
+   "held_by": [
+    {
+     "by": "glue",
+     "to": "boot_shell"
+    }
+   ],
+   "count": {},
+   "thickness": {
+    "closed": true,
+    "mm": [
+     8,
+     35
+    ]
+   },
+   "edge": "round",
+   "ends": [],
+   "targets": {}
+  },
+  "boot_zip": {
+   "what": "Zip up the inner side of the shaft, painted flush (as the Motley boots' zip)",
+   "object": "a line on the shaft with a small pull at the top",
+   "item": [
+    "harlequin-riding-boots"
+   ],
+   "mesh": null,
+   "evidence": "seen on his right boot",
+   "fit": "rigid",
+   "held_by": [
+    {
+     "by": "stitch",
+     "to": "boot_shell"
+    }
+   ],
+   "count": {
+    "zips_per_boot": 1,
+    "pulls_per_boot": 1
+   },
+   "thickness": {
+    "closed": true,
+    "mm": 2
+   },
+   "edge": "round",
+   "ends": [
+    "the zip runs from the shaft's top edge down to the ankle; the pull hangs at the top"
+   ],
+   "targets": {}
+  },
+  "boot_ankle_strap": {
+   "what": "Strap round the front of the lower shaft, 14-17 cm up, from a stitched anchor on the inner side 20 mm forward of the zip to a buckle on the outer side",
+   "object": "a strap of one width with a frame buckle, a prong and a keeper",
+   "item": [
+    "harlequin-riding-boots"
+   ],
+   "mesh": null,
+   "evidence": "buckle seen on his left boot, strap on his right",
+   "fit": "taut",
+   "held_by": [
+    {
+     "by": "stitch",
+     "to": "boot_shell"
+    },
+    {
+     "by": "fastener",
+     "to": "boot_ankle_strap"
+    }
+   ],
+   "count": {
+    "straps_per_boot": 1,
+    "buckles_per_boot": 1,
+    "keepers_per_boot": 1,
+    "holes": 3
+   },
+   "thickness": {
+    "closed": true,
+    "mm": 3
+   },
+   "edge": "folded",
+   "ends": [
+    "the inner end is stitched to the shaft 20 mm forward of the zip line",
+    "the buckle is on a short tab stitched to the outer side",
+    "the tip passes through the buckle and the keeper and ends pointing back"
+   ],
+   "targets": {
+    "height": "boot_strap",
+    "width_mm": 25,
+    "buckle_inside_mm": 28,
+    "buckle_outside_mm": 42
+   }
+  },
+  "trousers_fly": {
+   "what": "Zip fly under a placket, painted, from the waistband to the crotch; his left side laps over his right",
+   "object": "a placket line on the front with a zip under it",
+   "item": [
+    "harlequin-greatcoat",
+    "harlequin-suit"
+   ],
+   "mesh": null,
+   "evidence": "seen",
+   "fit": "taut",
+   "held_by": [
+    {
+     "by": "stitch",
+     "to": "trousers"
+    }
+   ],
+   "count": {
+    "zips": 1
+   },
+   "thickness": {
+    "layers": 2,
+    "mm": 3
+   },
+   "edge": "folded",
+   "ends": [
+    "the zip's top ends under the waistband; its bottom is bar-tacked at the crotch"
+   ],
+   "targets": {}
+  },
+  "belt_loops": {
+   "what": "Belt loops on the waistband",
+   "object": "short folded strips stitched at both ends",
+   "item": [
+    "harlequin-greatcoat",
+    "harlequin-suit"
+   ],
+   "mesh": null,
+   "evidence": "made",
+   "fit": "taut",
+   "held_by": [
+    {
+     "by": "stitch",
+     "to": "trousers_waistband"
+    }
+   ],
+   "count": {
+    "loops": 5
+   },
+   "thickness": {
+    "closed": true,
+    "mm": 2.5
+   },
+   "edge": "folded",
+   "ends": [
+    "each loop's top end is stitched under the waistband's top edge, its bottom end at the waistband's seam"
+   ],
+   "targets": {
+    "width_mm": 10,
+    "inside_height_mm": 40,
+    "clearance_mm": 5
+   }
+  },
+  "coat_facing": {
+   "what": "Purple facing inside each front from the hem to the collar; the lapels' top side is the facing",
+   "object": "a strip sewn to the front edge, folded inside",
+   "item": [
+    "harlequin-greatcoat"
+   ],
+   "mesh": null,
+   "evidence": "seen",
+   "fit": "hangs",
+   "held_by": [
+    {
+     "by": "seam",
+     "to": "coat_upper"
+    },
+    {
+     "by": "seam",
+     "to": "coat_lining"
+    }
+   ],
+   "count": {
+    "facings": 2
+   },
+   "thickness": {
+    "layers": 1,
+    "mm": 1.5
+   },
+   "edge": "piped",
+   "ends": [],
+   "targets": {}
+  },
+  "coat_half_belt": {
+   "what": "Purple half-belt across the back on the waist seam, each end under a domed gold button on the side-back seams",
+   "object": "a short flat strap of the coat's leather, piped, buttoned at both ends",
+   "item": [
+    "harlequin-greatcoat"
+   ],
+   "mesh": null,
+   "evidence": "user",
+   "fit": "taut",
+   "held_by": [
+    {
+     "by": "fastener",
+     "to": "coat_half_belt_buttons"
+    },
+    {
+     "by": "seam",
+     "to": "coat_upper"
+    }
+   ],
+   "count": {
+    "half_belts": 1
+   },
+   "thickness": {
+    "layers": 2,
+    "mm": 3
+   },
+   "edge": "piped",
+   "ends": [
+    "each end lies under a button, sewn into the back's side-back seam under it"
+   ],
+   "targets": {
+    "height": "coat_half_belt",
+    "length_mm": 172,
+    "height_mm": 40
+   }
+  },
+  "coat_half_belt_buttons": {
+   "what": "Two domed gold buttons, one on each end of the half-belt",
+   "object": "domed discs with a shank",
+   "item": [
+    "harlequin-greatcoat"
+   ],
+   "mesh": null,
+   "evidence": "user",
+   "fit": "rigid",
+   "held_by": [
+    {
+     "by": "stitch",
+     "to": "coat_half_belt"
+    }
+   ],
+   "count": {
+    "buttons": 2
+   },
+   "thickness": {
+    "closed": true,
+    "mm": 6
+   },
+   "edge": "round",
+   "ends": [],
+   "targets": {
+    "diameter_mm": 22,
+    "spacing_mm": 137
+   }
+  }
+ },
+ "joins": [
+  {
+   "over": "cravat",
+   "under": "shirt_collar.stand",
+   "where": "round the neck",
+   "held": {
+    "by": "tension",
+    "to": "cravat"
+   }
+  },
+  {
+   "over": "cravat",
+   "under": "shirt_body",
+   "where": "the tails over the shirt front inside the waistcoat's V",
+   "held": {
+    "by": "tension",
+    "to": "cravat"
+   }
+  },
+  {
+   "over": "waistcoat_fronts",
+   "under": "shirt_body",
+   "where": "the whole torso",
+   "held": {
+    "by": "fastener",
+    "to": "waistcoat_buttons"
+   }
+  },
+  {
+   "over": "belt",
+   "under": "trousers_waistband",
+   "where": "round the hips through the loops",
+   "held": {
+    "by": "eyelet",
+    "to": "trousers_waistband"
+   }
+  },
+  {
+   "over": "trousers_waistband",
+   "under": "shirt_body",
+   "where": "the shirt tucked in at the waist",
+   "held": {
+    "by": "tension",
+    "to": "belt"
+   }
+  },
+  {
+   "over": "coat_upper",
+   "under": "waistcoat_fronts",
+   "where": "shoulders, sides and back",
+   "held": {
+    "by": "tension",
+    "to": "body:shoulders"
+   }
+  },
+  {
+   "over": "waistcoat_fronts.left",
+   "under": "waistcoat_fronts.right",
+   "where": "the button overlap down the front",
+   "held": {
+    "by": "fastener",
+    "to": "waistcoat_buttons"
+   }
+  },
+  {
+   "over": "waistcoat_fronts",
+   "under": "belt",
+   "where": "the pointed hem over the belt and buckle at the front",
+   "held": {
+    "by": "fastener",
+    "to": "waistcoat_buttons"
+   }
+  },
+  {
+   "over": "waistcoat_back",
+   "under": "belt",
+   "where": "the back hem over the belt; no shirt shows between them",
+   "held": {
+    "by": "tension",
+    "to": "body:shoulders"
+   }
+  },
+  {
+   "over": "coat_sleeves",
+   "under": "shirt_cuffs",
+   "where": "at each wrist, the shirt cuff 1-2 cm past the coat's",
+   "held": {
+    "by": "tension",
+    "to": "body:wrists"
+   }
+  },
+  {
+   "over": "boot_shell",
+   "under": "trousers",
+   "where": "the trouser legs inside the shafts",
+   "held": {
+    "by": "tension",
+    "to": "boot_shell"
+   }
+  },
+  {
+   "over": "coat_skirt.back_left",
+   "under": "coat_skirt.back_right",
+   "where": "the vent, centre back, seat to hem",
+   "held": {
+    "by": "stitch",
+    "to": "coat_skirt"
+   }
+  },
+  {
+   "over": "coat_collar",
+   "under": "shirt_collar",
+   "where": "back of the neck, over the cravat band",
+   "held": {
+    "by": "tension",
+    "to": "body:shoulders"
+   }
+  },
+  {
+   "over": "coat_upper",
+   "under": "waistcoat_back",
+   "where": "back and sides, over the belt too",
+   "held": {
+    "by": "tension",
+    "to": "body:shoulders"
+   }
+  },
+  {
+   "over": "belt_loops",
+   "under": "belt",
+   "where": "five places round the waistband",
+   "held": {
+    "by": "stitch",
+    "to": "trousers_waistband"
+   }
+  },
+  {
+   "over": "coat_half_belt",
+   "under": "coat_upper",
+   "where": "across the small of the back at the waist, above the vent's top",
+   "held": {
+    "by": "fastener",
+    "to": "coat_half_belt_buttons"
+   }
+  },
+  {
+   "over": "shirt_collar.fall",
+   "under": "cravat",
+   "where": "round the neck and over the knot's sides",
+   "held": {
+    "by": "tension",
+    "to": "shirt_collar"
+   }
+  },
+  {
+   "over": "coat_collar",
+   "under": "shirt_collar.fall",
+   "where": "back of the neck: stand, cravat, fall, coat collar from the inside out",
+   "held": {
+    "by": "tension",
+    "to": "body:shoulders"
+   }
+  },
+  {
+   "over": "coat_sleeves",
+   "under": "shirt_sleeves",
+   "where": "the 6 cm stubs inside the coat sleeves (harlequin-greatcoat)",
+   "held": {
+    "by": "tension",
+    "to": "body:wrists"
+   }
+  },
+  {
+   "over": "coat_upper",
+   "under": "shirt_body",
+   "where": "shoulders and armholes",
+   "held": {
+    "by": "tension",
+    "to": "body:shoulders"
+   }
+  },
+  {
+   "over": "waistcoat_back",
+   "under": "shirt_body",
+   "where": "the back and the armholes, where the shirt sleeves come out",
+   "held": {
+    "by": "tension",
+    "to": "body:shoulders"
+   }
+  },
+  {
+   "over": "shirt_collar",
+   "under": "waistcoat_back",
+   "where": "the back of the neck: the waistcoat's back neckline tucks up under the stock's lower edge (fix-r4, 2026-12-10)",
+   "held": {
+    "by": "tension",
+    "to": "body:shoulders"
+   },
+   "note": "the waistcoat's back neckline was brought up along the shirt and under the stock's roll, faded over 186-200 mm of the back (tools/raise_harlequin_m_waistcoat_neck.py): seen from behind, the shirt strip between them went from 10.5 mm (level) and 14 mm (30 degrees above) to 1.5 and 3.5 mm at rest; at most 3.5 / 7 mm in the loops, at the sides (57-66 mm off the centre) where the slot under the stock is thinner than the waistcoat"
+  },
+  {
+   "over": "coat_lapels",
+   "under": "coat_upper",
+   "where": "folded along the roll line, from the notch down to the break at the top coat button",
+   "held": {
+    "by": "fold",
+    "to": "coat_upper"
+   }
+  },
+  {
+   "over": "coat_collar",
+   "under": "coat_lapels",
+   "where": "meet at the notch, seamed (gorge seam)",
+   "held": {
+    "by": "seam",
+    "to": "coat_lapels"
+   }
+  },
+  {
+   "over": "coat_half_belt",
+   "under": "coat_vent",
+   "where": "over the vent's stitched top on the waist seam",
+   "held": {
+    "by": "fastener",
+    "to": "coat_half_belt_buttons"
+   }
+  },
+  {
+   "over": "belt_buckle",
+   "under": "trousers_fly",
+   "where": "front, over the waistband and the fly's top",
+   "held": {
+    "by": "fastener",
+    "to": "belt"
+   }
+  }
+ ],
+ "opens": {
+  "harlequin-greatcoat": [
+   "take the coat off the shoulders and pull the arms out of the sleeves",
+   "then as harlequin-suit"
+  ],
+  "harlequin-suit": [
+   "untie the cravat's knot and unwrap it",
+   "unbutton the waistcoat's 5 buttons and take it off",
+   "unbuckle the belt",
+   "undo the fly button and unzip the fly",
+   "take the boots off (their item) and step out of the trousers",
+   "unbutton the cuffs and the shirt's front and take it off"
+  ],
+  "harlequin-riding-boots": [
+   "unbuckle the ankle strap",
+   "unzip the inner zip",
+   "pull the boot off"
+  ]
+ },
+ "open_questions": [
+  "Coat front buttons: 6 at 18 mm from 101 to 131 cm [mine; the paintings show 7-9 irregular]",
+  "Diamond motley: fixed column count narrowing toward the ankle [mine]",
+  "Maker's badge: none for now; remind the user after the first in-game look"
+ ],
+ "not_built": [
+  "His hands gripping the lapels: pose, not garment",
+  "The lining painted between his legs below the crotch: the coat hangs open at the sides; nothing hangs there",
+  "Hip flap pockets on the coat: hidden by the hands in the source; breast pocket only (the user's pick)",
+  "Raised piping on the trousers' diamonds: painted instead (the user's pick)",
+  "The shirt sleeves under the coat's sleeves, except a 6 cm stub above each cuff: hidden, and two layers there would cross",
+  "Inspector 2's lap finding rejected: buttons on the wearer's right with the left front over is the men's convention for waistcoats and coats, as for the fly"
+ ]
+}

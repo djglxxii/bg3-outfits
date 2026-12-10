@@ -1,1 +1,20 @@
-{"levels": [{"from": 6, "tolerance_mm": 0.75}, {"from": 12, "tolerance_mm": 1.75}, {"from": 25, "tolerance_mm": 3}], "unseen_border_mm": 8}
+{
+  "levels": [
+    {
+      "from": 6,
+      "tolerance_mm": 0.75
+    },
+    {
+      "from": 12,
+      "tolerance_mm": 1.75
+    },
+    {
+      "from": 25,
+      "tolerance_mm": 3
+    }
+  ],
+  "unseen_border_mm": 8,
+  "keep": [
+    "Lens"
+  ]
+}

@@ -5,7 +5,8 @@ measurements, sewn, put on a body and settled by the fabric. It is not required:
 reference clothing to start from (drafted at stage 2b, `pattern-drafting.md`) and for a tube whose folds are the look.
 The user, 2026-12-04: "MD isn't required, I think it should only be used when we have no real reference clothing." Its
 folds read as cloth: uneven, stacked, each one different. A bunched tube has passed in game this way; a jacket failed,
-by how it was made, not by the tool (§1). This guide says how to drape, and the checks a drape needs before it is a game
+by how it was made, not by the tool (§1); the same jacket made from an example's pattern passed on Body Types 1 and 2
+(§9). This guide says how to drape, and the checks a drape needs before it is a game
 mesh. The tool's quirks (the md-mcp bridge, API calls, what blocks) are in `docs/drape-tools.md`. The full record:
 `docs/developer-handbook.md`, 2026-12-03 "Bunched tubes" and "Bunching a tube in Marvelous Designer", 2026-12-04 the
 Kunoichi top entries and "No drafting layer"; `docs/validation.md`, "Pop Princess Marvelous Designer warmers 1.0.0.8"
@@ -92,6 +93,14 @@ into the library (2026-12-03).
   the circumference a whole number of the material's repeat, so a rib meets itself at the back seam.
 - **Weld, smooth, thicken** (`drape_object`, `thicken`). Weld at MD's seams (sewn vertices sit exactly on their partners), smooth (0.5 × 3 rounds
   here, as in the approved render), and give it thickness with Solidify (10 mm here).
+- **Dent check on every import** (`mdlib.check_dents`, rule in `dentlib.py`). `thicken` runs it, so an import that uses
+  `thicken` prints `DENTS` lines for any spot on the dense drape that stands 2.5 mm or more [mine] out of line with the
+  cloth round it. Imports that thicken with `meshlib.thick_sheet` (the made top, the skirt: there is no one shared
+  import entry, each item script builds its own object) must call `mdlib.check_dents(obj)` on the finished object, and
+  again after any step that moves vertices. Why: MD left a 5.5 mm dimple at a dart's foot in the Harlequin BT2
+  waistcoat that only the game's moving highlight on glossy cloth showed (2026-12-10). Fix a real one with
+  `tools/smooth_harlequin_m_waistcoat_dimple.py`'s method (a normal-only Laplacian step, fading to nothing at its
+  rim). Also look at `tools/render_raking.py` close-ups of the piece before the first in-game look.
 - **Mirror before clearing** (`mirror_x`, then `keep_off`). Clear both sides off what is under them afterwards (2.5 mm [mine]): cleared on one leg and
   then mirrored, the other warmer crossed its sole and upper by 5.4 mm, because the shoes aren't exact mirrors.
 - **Lift over small hardware by its height** (`lift_over`). A buckle's corners reach between the drape's vertices: a 6 mm margin off
@@ -256,3 +265,52 @@ the top's pieces, seams and settings. Add each result here.
   as a 3D attribute and laid out with `uvlib.lay_out(..., given=)` (the 1.0.0.2 drape: 2 islands, density 0.98-1.02).
 - **Weights:** a band sewn to a panel takes the panel's weights; overlapping layers share one set of weights near each
   other (`skinning.md`, "Layered cloth from a drape").
+
+## 9. A garment taken from an example's pattern, and what MD does with it
+
+From the Hello Owlie jacket (2026-12-07), whose pieces came off Larian's coat (`pattern-drafting.md` §4, "From an
+example garment") and which the user chose over the hand-built one (1.0.0.29). These add to §8.
+- **Run the pop-up watcher whenever nobody is at the screen.** MD's tracer refuses a piece with even one folded-over
+  triangle ("Could not recognize UV borderline correctly"), in a modal box that holds the md-mcp bridge until someone
+  clicks OK. `scripts/md_dialog_watch.py` closes such boxes and saves a picture of each; `mdsew` reports them in
+  `reply["dialogs"]` (`docs/drape-tools.md`). The box is a Qt window owned by MD's main window and titled like it, so
+  the watcher looks for ownership, not a title, and leaves progress bars alone.
+- **One line a side for every seam.** The tracer starts a new line wherever an outline turns sharply, and there is no
+  partial sewing (§8), so a zigzag outline can't be sewn. Re-cut and notch the pieces first (`pattern-drafting.md`
+  §4). Match MD's lines to the draft by distance round the outline (`mdsew.sew_by_position(..., by="arc")`), not by a
+  2D box fit, which put the fronts' corners 200 mm off.
+- **Look at an unsewn seam end before moving cloth near it.** A collar end 3.7 mm proud of the front was one vertex
+  beside an 8 mm seam end MD had left unsewn. Shifting the whole collar end opened that into a 21.5 mm slit. Lay the
+  one vertex back by the edge, 1.5 mm off the line: on the line it makes a zero-area face the export refuses.
+- **Placing two meeting edges:** put a zip's two edges 12 mm apart. Placed touching, a collar's two ends coincided and
+  MD welded them into a ring.
+- **Strengthen stands a single-layer rib collar** as a folded-double one stands (`SetPatternStrengthen`); without it
+  the back slumped. A neoprene preset barely helped. With width shrinkage it also makes a cuff grip: MD's tracer
+  refuses a piece placed far bigger round than its pattern, so place the cuff at the sleeve's size and shrink its
+  width to the wrist's.
+- **Dead ends for a gathered sleeve end:** MD's elastic on the cuff line (`SetPatternPieceElastic`) gathered nothing,
+  and a sleeve drafted narrow at its end made a plain tapered tube with no blouse.
+- **Check shrinkage against the draft, by area.** `mdsew.measure_lines`' stretch column compares each piece with
+  itself as placed. Compare each draped piece's 3D area with its drafted outline's: the jacket came out at the draft's
+  size (+0–1%) with `mdsew.shrinkage` and 5–17% big without it. Measure a draped band the same way; oblique slices
+  read 170 mm round on a cuff whose area says 156.
+- **The particle distance is the triangle budget when the drape is the mesh.** At 6 mm everywhere the jacket came to
+  122k triangles. Set it per piece (`SetParticleDistanceOfPattern`): 18 mm for the body and 8 for narrow rib pieces
+  gave 13k, 22.7k thickened. A coarse drape then needs paint by pattern piece, not by place, and any angle round a limb
+  read on the cloth smoothed first (40 passes), or a stripe's edge comes out jagged at every fold.
+- **MD writes each piece with either winding.** In the jacket's OBJ the fronts, collar and cuffs came opposite to the
+  back, band and sleeves. Turned by the sheet's majority, those pieces were inside out: the thickness went outward and
+  the lining was painted on the outside (dark patches in game). `mdlib.garment` turns each piece on its own and drops
+  faces whose corners all weld onto another face. Check per piece: the outer layer's mean normal against the outward
+  direction.
+- **A drape on a muscled body, or between any two ridges, sinks into hollows that run up and down.** Lift it with
+  outward-only smoothing (`modelling.md`, "Bridging hollows on a finished shell").
+- **Weights for a draped jacket come from a coat made for the game,** not from the bare body (`skinning.md`).
+- **A test garment runs through the outfit's own stages.** Make a copy of the workbench in which the new garment takes
+  the old one's object names (the old kept hidden as `live_*`), and send the stages' output to a test project with an
+  environment variable. Nothing in the stages forks (`tools/make_hello_owlie_mdtest_workbench.py`,
+  `HO_JACKET_PROJECT`).
+- **On another body, grade the pattern and drape again** (`other-bodies.md` §3).
+
+Evidence: `tools/hello_owlie_md_jacket_prep.py`, `tools/create_hello_owlie_jacket_mdtest.py`, the drapes under
+`reference/game/hello-owlie/md-jacket/`, `projects/hello-owlie-jacket/review/audit.md`.

@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
   "module": "HarlequinGlove",
-  "name": "Harlequin Glove",
+  "name": "Harlequin Finery",
   "author": "djgLXXII",
-  "description": "One long fingerless glove in black satin with a gold band at the top, for the right arm.",
+  "description": "A finishing touch for the harlequin costume: a long fingerless glove or a monocle, depending on who wears it.",
   "version": [
     1,
     0,
@@ -25,6 +25,7 @@
   "icon": "Item_ARM_Leather_3",
   "treasure_table": "TUT_Chest_Potions",
   "bodies": [
-    "HUM_F"
+    "HUM_F",
+    "HUM_M"
   ]
 }

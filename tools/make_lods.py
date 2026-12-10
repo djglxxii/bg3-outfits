@@ -20,7 +20,7 @@ scripts/lodlib.py holds the method. What this adds:
   bent, twisted spine, so joints keep their loops. With the run alone the seat of the Y2K jeans lost 3 mm in the sprint.
 - **Layers:** near another layer (a patch, the far side of a thick edge, the skin) a level may stray by half the gap only, or half
   its tolerance where that is more, so nothing comes through. The report counts the spots where a layer does.
-- **The measure** (review/lods.json, and printed): for each level, how far the seen close-up surface lies from it at rest
+- **The measure** (review/lods.json, lods-<BODY>.json for a body other than HUM_F, and printed): for each level, how far the seen close-up surface lies from it at rest
   and in game poses it was not made with (walk, sprint), how far the texture slid, and what that is in pixels at the distance where the
   level starts (lodlib.pixels: 2160 lines, 30 degrees).
 - **Skin:** triangles of the item's level that cross the drawn skin, at rest and in those poses, beside the close-up mesh's own.
@@ -46,6 +46,9 @@ PROJECT = ROOT / "projects" / SLUG
 GLB = PROJECT / f"art/mesh/{BODY}.glb"
 SET = json.loads((PROJECT / "art/lods.json").read_text(encoding="utf-8"))
 MATERIAL = json.loads((PROJECT / "art/material.json").read_text(encoding="utf-8"))
+# a body's own mask slots (material.json "bodies", bg3outfits/material.py): the Harlequin Costume's suit hides more skin
+# than its bodysuit
+MATERIAL["mask_slots"] = MATERIAL.get("bodies", {}).get(BODY, {}).get("mask_slots", MATERIAL.get("mask_slots", []))
 LEVELS = SET["levels"]
 RAYS = int(OPT.get("rays", 24))
 # body hide regions by COLOR_0 green x 255 (docs/outfit-art-workflow.md, "Body hide regions"); the other slots are separate meshes
@@ -413,6 +416,7 @@ if "out" in OPT:
 for t in targets:
     ll.write_glb(t, gltf, binary)
     tick(f"wrote {t}")
-report = (PROJECT / "review/lods.json") if OPT.get("write") == "1" else Path(OPT.get("out", ROOT / "temp")).resolve() / f"{SLUG}-lods.json"
+# every body but HUM_F has its own report, so a second body's run leaves the first's alone
+report = (PROJECT / f"review/lods{'' if BODY == 'HUM_F' else '-' + BODY}.json") if OPT.get("write") == "1" else Path(OPT.get("out", ROOT / "temp")).resolve() / f"{SLUG}-lods.json"
 report.write_text(json.dumps(REPORT, indent=1) + "\n", encoding="utf-8", newline="\n")
 tick(f"report {report}")

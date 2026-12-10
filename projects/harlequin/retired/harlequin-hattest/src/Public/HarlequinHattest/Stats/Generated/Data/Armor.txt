@@ -1,0 +1,7 @@
+new entry "ARM_HarlequinHattest"
+type "Armor"
+using "ARM_Underwear"
+data "RootTemplate" "6d30f99e-74f6-4249-8a12-8194e22ff70b"
+data "ValueOverride" "1"
+data "Rarity" "Common"
+data "Weight" "0.1"

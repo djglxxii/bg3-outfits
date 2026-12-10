@@ -6,7 +6,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-from .model import PRESETS, RACES, new_manifest, create_project, project_path, load
+from .model import PRESETS, RACES, SKIN_TWINS, new_manifest, create_project, project_path, load
 from .tools import ROOT, BLENDER, DIVINE, TEXCONV, config, divine, run, blender_env, package_paths
 from .reference import ROOT_TEMPLATE_FILES
 
@@ -81,6 +81,8 @@ def parser() -> argparse.ArgumentParser:
     audit.add_argument("project", help="Item or bundle slug or directory")
     audit.add_argument("--new", action="store_true", help="Write the blank review form")
     audit.add_argument("--stamp", action="store_true", help="Record the meshes a finished review covers")
+    audit.add_argument("--body", choices=sorted([*RACES, *SKIN_TWINS]),
+                       help="One body's own review (review/audit-<BODY>.md), for an item with garments cut per body")
     toolkit = sub.add_parser("toolkit", help="Copy a verified build into its Larian Toolkit project (dry run without --apply)")
     toolkit.add_argument("project")
     toolkit.add_argument("--apply", action="store_true", help="Write into the game's Data folder")
@@ -136,9 +138,9 @@ def main(argv=None) -> int:
             from .model import load
             project = project_path(args.project).resolve()
             if args.new:
-                print(audit.new(project, load(project)["name"]))
+                print(audit.new(project, load(project)["name"], args.body))
             elif args.stamp:
-                print(audit.stamp(project))
+                print(audit.stamp(project, args.body))
             else:
                 lines = audit.report(project)
                 print("\n".join(lines) if lines else "Garment review is current")

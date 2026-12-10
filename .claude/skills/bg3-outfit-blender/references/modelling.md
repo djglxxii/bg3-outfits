@@ -427,6 +427,24 @@ from it (2026-11-18):
 - Stiff cloth on this shell (denim shorts) needs a fall below each bulge, a seam that falls with it and a
   fairing pass: `trousers.md` §3, "Shorts in stiff cloth".
 
+**Bridging hollows on a finished shell** (a stiff boot shaft over the Achilles dip and the ankle bones, a drape sunk
+between the muscles of a broad back). Smooth the shell on its own mesh, outward only: each vertex may move along its
+normal toward its neighbours' average where that is outward, never in. The number of passes sets the widest hollow
+bridged; add a cap, a start height and the places to leave alone (open edges, seams, a boot's instep).
+- **Find the hollows before choosing the start.** Run it once uncapped and read where it wants to move. On the
+  Harlequin boot the outer side wanted 4–10 mm at z 0.09–0.18; a start at 0.115 left the ankle bone's bump, and a start
+  at 0.04 crossed the sole (39 pairs). It shipped 150 passes, a 7 mm cap, from z 0.09: outer 4–7 mm, back 4.6, no
+  crossings [measured] (`tools/create_harlequin_boots.py`, "The shaft as stiff patent").
+- **On a draped jacket:** 40 rounds, on the body pieces above the bust, edges and seams held, lifted it out of the V
+  between the trapezius ridges and the hollow before the armpit (`create_hello_owlie_jacket_mdtest.py --span`).
+- **Why not the hull.** These hollows run up and down the body, so no horizontal section shows them. A push to the
+  hull at each height took the jacket's hull depth from 12.2 to 2.6 mm and changed nothing in the renders. A straight
+  tape line up the leg would have lifted the boot's back 11–20 mm and its instep 30–60: a stovepipe.
+- Dead ends: smoothing a radius round an axis instead of the surface. The boot's spine sits near the front, so every
+  oval section read as hollow at its sides. A hull pushed slab by slab leaves bumps; a one-sided Laplacian fill barely
+  moves (2 mm). The crotch notch of tight shorts is a hollow across the body and takes the hull, row by row:
+  `close-fitting.md` §3.
+
 **A fitted top that bridges** (a tee, a blouse, a jersey dress). Cut one connected shell like the garment, front,
 back and sleeve grids sharing their seam vertices. Start it on the body, then relax it in numpy as a membrane with
 the body as an obstacle and a weak pull toward it (`tools/create_y2k_tee.py`: 8,340 vertices and 900 passes in 40 s, 0
@@ -598,6 +616,32 @@ normal, not the body's.
 - **A smooth backing needs few rows.** Copying a relief face's rows for its underside copies its cost: a collar's
   underside with all 21 relief rows added 10k triangles; five rows gave the same shape for 1.7k [measured, Mulhorandi
   1.0.0.25].
+
+**Edges round an opening** (a glove's knuckle hem, a boot's collar, a stocking welt, a thumb hole). Cloth round an
+opening is pulled taut round it, so its edge is one smooth line and not the skin's.
+- **Lift the edge to its section's smoothed envelope.** Take the section's convex hull as a radius round the hull's
+  centre and smooth it to about 10 waves. A smoothed line undershoots the bumps (the knuckles' tops), and there the
+  edge keeps the skin's wobble. So lift the line to the raw one wherever it dips under, smooth again, and repeat about
+  60 times (`envelope()` in `tools/create_harlequin_boots.py`, `taut` in `create_harlequin_glove.py`). Move the cloth
+  out to it radially, capped at 3 mm and eased in over 10 mm. Lifting each point to its neighbours' average does
+  nothing in hollows that also curve down along the limb. The hull taken slab by slab gave a "lettuce edge"; a 6 mm
+  cap crossed the cloth 49 times.
+- **A band round a coarse limb takes the envelope too,** or it copies the facets and reads as a polygon from above.
+  At 16 waves a stocking welt touched the thigh's corners and bridged its flats (median 1.4 mm off); at 8 it bridged
+  too much (4.2 mm).
+- **Before choosing a cut, check its section is one clean loop.** A thumb's plane took in the web at 5 and 8 mm past
+  the joint and gave a clean 62 mm ring from 11.
+- **Tidy a cut before building the edge on it.** A plane field cut through a triangulated surface leaves slivers (323
+  edges under 0.4 mm on the glove), and they show as puckers. Weld them (`ml.tidy(part, weld=...)`, 0.35 mm), then take
+  each cut face's normal by Newell's sum, since its first three points can lie in a line. The cut still wavers, as it
+  averages each edge point between a vertex on the line and one behind it: move the edge's points onto the line in the
+  cut's plane, at most 1 mm (more crossed the cloth behind it in the palm's hollows, 120 crossings).
+- **An even hem is a profile** (lip, inner face) at each edge point, plus a flap that follows the cloth's own surface
+  back under it, thinned only where the skin leaves no room.
+- **Ramp a step in thickness** between a binding and the body over 3 mm, on three cut lines (at 1.5 and 3 mm). One
+  face wide, it shades as a sawtooth; four lines opened a hole.
+
+**Straps looped on hardware** (garters, harness straps, D-rings, chains of eye pins): `straps-and-hardware.md`.
 
 **Straps on a surface** (facings, belts over cloth, boot straps). Give each section three points across
 (an 11 mm chord across a curved vamp dips 0.4 mm into it), then `ml.lay_strap(secs, trees, thick)`:
@@ -797,6 +841,12 @@ copies UVs face by face from left to right (`uvlib.mirror_uvs`), and stage 6 bak
 When the two sides of the body differ (legs aren't exactly mirrored), build each side in a side-local
 frame (x mirrored for the right) and mirror the result back, keeping the face order, as
 `create_dorothy_boots.py` does.
+
+**Test the mirrored copy against the body too.** The body is not symmetric: a stocking welt lifted clear of her left
+thigh still crossed her right 30 times.
+
+**A part placed in a mirrored frame comes out inside out** (`placed(part, o, r, u, n)` with r × u pointing against
+n). Run `orient_closed` on every closed part after building, not a fix to one part's normals at a time.
 
 **Weld a mirrored piece at the middle by vertex pairs, not by distance** (index and index + half): `ml.pair_welded` does
 it. `ml.pair` leaves each half its own middle vertices and `ml.tidy` welds only along an edge, so each half shades on its

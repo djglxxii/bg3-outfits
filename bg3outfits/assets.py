@@ -13,7 +13,7 @@ from .model import RACES, SLOTS, SKIN_TWINS
 from .tools import TEXCONV, divine, run
 from .xmlio import save, node, attr, write
 from .material import (settings as material_settings, default_preset, SHADERS, shader_file,
-                       GLASS_SHADER, GLASS_MATERIAL_TYPE, SKIN_MATERIALS)
+                       GLASS_SHADER, GLASS_MATERIAL_TYPE, SKIN_MATERIALS, for_body, dye_colors)
 from .cloth import settings as cloth_settings, proxies, closest_vertices, add_cloth
 
 FORMATS = {"BM": "BC3_UNORM_SRGB", "NM": "BC5_UNORM", "PM": "BC1_UNORM", "MSK": "BC1_UNORM"}
@@ -459,16 +459,17 @@ def build_assets(project: Path, m: dict, src: Path, scratch: Path, found: dict) 
         return
     authored = material_settings(project)
     for body in found:
+        glass_suffix = for_body(authored, body)["glass_suffix"]      # the item's, or the body's own ("bodies")
         for kind in ("BM", "NM", "PM"):
             if texture_source(project, body, kind) is None:
                 raise ValueError(f"{body} needs {kind}.png/.tga (or a shared {kind}.png/.tga)")
-            if authored["glass_suffix"] and texture_source(project, body, "Glass_" + kind) is None:
-                raise ValueError(f"{body} has glass meshes ({authored['glass_suffix']}) and needs "
+            if glass_suffix and texture_source(project, body, "Glass_" + kind) is None:
+                raise ValueError(f"{body} has glass meshes ({glass_suffix}) and needs "
                                  f"Glass_{kind}.png/.tga (or a shared one)")
             if authored["layer_suffix"] and texture_source(project, body, authored["layer_suffix"][1:] + "_" + kind) is None:
                 raise ValueError(f"{body} has a second garment ({authored['layer_suffix']}) and needs "
                                  f"{authored['layer_suffix'][1:]}_{kind}.png/.tga (or a shared one)")
-    if not authored["glass_suffix"]:
+    if not authored["glass_suffix"] and not any(own.get("glass_suffix") for own in authored["bodies"].values()):
         stray = [p.name for p in (project / "art/textures").glob("*Glass_*") if p.suffix.lower() in {".png", ".tga"}]
         if stray:
             raise ValueError("Glass textures are present but material.json has no glass_suffix: " + ", ".join(stray))
@@ -495,11 +496,13 @@ def build_assets(project: Path, m: dict, src: Path, scratch: Path, found: dict) 
     # body to use it (RACES order), so a body refitted on one UV layout adds no texture weight to the pak and
     # the first body's names and IDs stay as a one-body build makes them (Derethee Body Type 3, 2026-11-20).
     shared_textures: dict[tuple[Path, str], str] = {}
-    if authored["colors"]:
+    preset = dye_colors(authored)          # one dye preset for the item: every body's channels (material.json "bodies")
+    if preset:
         region = ET.SubElement(material_doc, "region", id="MaterialPresetBank")
         preset_bank = ET.SubElement(region, "node", id="MaterialPresetBank")
-        default_preset(preset_bank, m, {k: c for k, c in authored["colors"].items() if k not in authored["locked_colors"]})
+        default_preset(preset_bank, m, {k: c for k, c in preset.items() if k not in authored["locked_colors"]})
     for body, source in found.items():
+        own_settings = for_body(authored, body)
         label = f"{body}_ARM_{module}_Body"
         gr2 = assets / (label + ".GR2")
         if source.suffix.lower() == ".gr2":
@@ -544,7 +547,7 @@ def build_assets(project: Path, m: dict, src: Path, scratch: Path, found: dict) 
             collider_id = asset_uuid(m, "cloth-collider:" + body)
             add_cloth_collider(collider_bank, collider_id, label + "_ClothCollider", colliders[body])
             attr(v, "ClothColliderResourceID", collider_id)
-        glass = glass_objects(found_meshes, authored["glass_suffix"], body)
+        glass = glass_objects(found_meshes, own_settings["glass_suffix"], body)
         glass_id = asset_uuid(m, "glass-material:" + body)
         two_sided = two_sided_objects(found_meshes, authored["two_sided_suffix"], body)
         two_sided_id = asset_uuid(m, "two-sided-material:" + body)
@@ -557,7 +560,7 @@ def build_assets(project: Path, m: dict, src: Path, scratch: Path, found: dict) 
                     {found_meshes["objects"][i][0] for i in found_meshes["proxies"].values()})
         add_cloth(v, found_meshes["objects"], found_meshes["proxies"], cloth_tables(gltf, info.parent, found_meshes, body),
                   found_meshes["names"], cloth_params, body)
-        for slot in authored["mask_slots"]:
+        for slot in own_settings["mask_slots"]:
             attr(node(v, "VertexColorMaskSlots"), "Object", slot)
         for twin in [t for t, base in skin_twins(project, found).items() if base == body]:
             visual_bank.find("children").append(
@@ -569,7 +572,7 @@ def build_assets(project: Path, m: dict, src: Path, scratch: Path, found: dict) 
             attr(material, "Name", name, "LSString")
             attr(material, "MaterialType", 4, "uint8")
             attr(material, "SourceFile", shader_file(authored["shader"]), "LSString")
-            for parameter, color in authored["colors"].items():
+            for parameter, color in own_settings["colors"].items():
                 param = node(material, "Vector3Parameters")
                 attr(param, "ParameterName", parameter)
                 attr(param, "Value", " ".join(map(str, color)), "fvec3")

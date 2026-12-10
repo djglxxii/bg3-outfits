@@ -90,6 +90,12 @@ stretch's direction, weighted by compression. Fold ridges run across the compres
   0.017 at most. With `skinlib.foot_poses` weighted in by name (`fl.body_field(..., weights=)`: ankle-up-20 2.0,
   toe-off 1.0, ankle-down-30 0.5 [mine]) it read 0.039-0.046 (Kunoichi leggings, `tools/texture_kunoichi.py`,
   "knit creases").
+- **The knee's settings carry from one outfit to the next unchanged.** The Kunoichi leggings' knee creases (bend
+  field, back-facing faces, z 0.48–0.64, 8 mm spacing, 0.9 mm deep) went onto the Harlequin stockings with only the
+  piece and the face filter changed, and came out at the same depth (±0.14 mm against ±0.13–0.14) and texel density
+  (26 a spacing) [measured]; a smoother tube gave 6 longer creases a leg against 12. Same body, same field: start any
+  close legwear on HUM_F from these (`tools/texture_harlequin_boots.py`, "knit creases";
+  `projects/harlequin/review/stage6-texture-boots.json`). The user picked this depth over 1.8× on the leggings.
 - **A window per crease group,** each with thresholds from its own distribution, and only the faces that face the
   bend. Behind the knee the field is strong (p90 0.138) with ridges across the leg; the knee's front and sides
   (0.03-0.08) have ridges running up the leg, which would draw lines over the kneecap: trace only the faces facing

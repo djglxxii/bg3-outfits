@@ -195,6 +195,8 @@ zone = np.zeros((H, W), bool)
 zone[:14, :960] = zone[-14:, :960] = True
 zone[:, :14] = True
 zone[:125, :125] = zone[-125:, :125] = True
+for x0, y0, x1, y1 in SPEC.get("border_clear", []):                # boxes where a loose stroke of the corner scrollwork is left off
+    zone[y0:y1, x0:x1] = False                                    # (it read as a stray line on a gold boot: Harlequin, 2026-12-10)
 gold = np.clip(mirror - np.array([16, 12, 6], np.float32), 0, 255)
 img[zone] = np.maximum(img[zone], gold[zone])
 

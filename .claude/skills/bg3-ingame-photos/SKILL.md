@@ -40,6 +40,9 @@ the method's history is the handbook entry "In-game outfit photos from a script"
   its position, yaw 69.2 and the orbit for each body. Use it for every outfit, so the backgrounds match.
   - Body Type 1: **Shadowheart** (the default model; the user, 2026-12-06).
   - Body Type 3: **Echo Karlach** (a hireling in the user's party, Tiefling_Zariel, BodyShape 1).
+  - Body Type 2: **Echo Astarion** (a hireling; uuid in `spots.json`), at Karlach's orbit, 2.7 / 1.05 / 0.95: at
+    2.4 m his hair touched the top of the crop band [measured, Hello Owlie 2026-12-08]. To face him, the temporary
+    item goes at the spot minus 4 × (sin yaw, 0, cos yaw); plus turned him to yaw −110.8.
   - Another body only when an outfit needs one; add it to `models` with its own orbit.
 
 ## The run
@@ -62,6 +65,8 @@ the method's history is the handbook entry "In-game outfit photos from a script"
    that places the Photo Mode camera from `Script Extender\bg3photo\cmd.txt` and acknowledges each placement.
    - With the controller layout on (LT/RB prompts) the HotBar widget is gone: open Photo Mode through any widget whose
      DataContext has `TogglePhotoModeOnCommand` (HudIndicator works); the Photo Mode widget is then `PhotoMode_c`.
+   - The controller can also be sent as a file: copy `controller.lua` into the Script Extender IO folder
+     (`bg3photo\`) and run `load(Ext.IO.LoadFile("bg3photo/controller.lua"))()`.
 7. **Hide the Photo Mode panel**: read `PhotoPreviewOn` on the Photo Mode widget's DataContext and want it true.
    P toggles it, and the setting carries over between sessions, so never press P blindly (the panel burned "Take
    Photo" into a set once). The first key press after the controller layout only switches the UI back: read it

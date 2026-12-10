@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
   "module": "HarlequinBoots",
-  "name": "Harlequin Heels and Stockings",
+  "name": "Harlequin Boots",
   "author": "djgLXXII",
-  "description": "Gold patent ankle boots with stiletto heels, over thigh-high stockings, one purple and one black, each with a gold band and a garter clip.",
+  "description": "Footwear to go with the harlequin costume.",
   "version": [
     1,
     0,
@@ -25,6 +25,7 @@
   "icon": "Item_ARM_Leather_3",
   "treasure_table": "TUT_Chest_Potions",
   "bodies": [
-    "HUM_F"
+    "HUM_F",
+    "HUM_M"
   ]
 }

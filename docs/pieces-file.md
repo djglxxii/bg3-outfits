@@ -18,6 +18,9 @@ file is written from it once it is agreed. Where the two differ after that, fix 
 1. **Intake** (`docs/reference-pack-workflow.md`, step 1). After the user agrees the inventory, write the pieces
    file: pieces, `held_by`, `count`, `joins`, `ends`, `opens`. A `null` is a question. Put every `null` and every
    construction question to the user in the same pass ("how many eyelets a side?", "what holds the fan?").
+   For a drafted garment of a kind we have not made, a real pattern or tailoring reference answers some of them
+   first: its fixed sizes go in `targets`, each with its source in `evidence_note` (the outfit skill's
+   `references/pattern-drafting.md` §2).
 2. **Pack** (step 7). Add `stations` and each piece's `targets` from the traced edges, by script where one writes
    the targets JSON.
 3. **Before Blender.** Run the inspector (below). Fix the file with its findings, raise `file_version` with a line

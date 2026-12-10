@@ -3,15 +3,91 @@
   "act1-camp-clearing": {
     "region": "WLD_Main_A",
     "description": "Act 1 camp (Campsite), the open dirt clearing between the campfire and the boulders; no bushes in the 2.4 m orbit",
-    "position": [-645.4888305664062, -0.025390625, -185.59390258789062],
+    "position": [
+      -645.4888305664062,
+      -0.025390625,
+      -185.59390258789062
+    ],
     "yaw_deg": 69.21891021728516,
-    "quat_xyzw": [0.0, 0.5679795742034912, 0.0, 0.823042631149292],
-    "orbit": {"dist": 2.4, "cam_h": 1.0, "tgt_h": 0.9},
-    "used_for": ["derethee", "aerobics", "y2k", "sock-hop", "hello-owlie", "hello-owlie (Body Type 2)"]
+    "quat_xyzw": [
+      0.0,
+      0.5679795742034912,
+      0.0,
+      0.823042631149292
+    ],
+    "orbit": {
+      "dist": 2.4,
+      "cam_h": 1.0,
+      "tgt_h": 0.9
+    },
+    "used_for": [
+      "derethee",
+      "aerobics",
+      "y2k",
+      "sock-hop",
+      "hello-owlie",
+      "hello-owlie (Body Type 2)",
+      "harlequin (Body Type 1, Echo Minthara)",
+      "harlequin (Body Type 2, Echo Wyll)"
+    ]
   },
   "models": {
-    "body-type-1": {"name": "Shadowheart", "uuid": "3ed74f06-3c60-42dc-83f6-f034cb47c679", "race": "HalfElf_High", "body_type": 1, "body_shape": 0},
-    "body-type-2": {"name": "Echo Astarion", "uuid": "45b3f7b0-0daf-5947-ae2e-dced53cca3d2", "template": "S_GLO_MoreHirelingsCompanions_Companion_Astarion", "race": "a43491e7-d9cc-5c85-ab2c-b534e62481f9", "orbit": {"dist": 2.7, "cam_h": 1.05, "tgt_h": 0.95}, "note": "First used 2026-12-08 (Hello Owlie). At 2.4 m his hair touched the top of the crop band; Karlach's orbit fits. Facing: the temporary item goes at position - 4 * (sin yaw, 0, cos yaw); at + he faced the other way (yaw -110.8)."},
-    "body-type-3": {"name": "Echo Karlach", "uuid": "a7f902b4-d58b-566c-92a7-1c8454db37a3", "template": "S_GLO_MoreHirelingsCompanions_Companion_Karlach", "race": "Tiefling_Zariel", "body_type": 1, "body_shape": 1, "orbit": {"dist": 2.7, "cam_h": 1.05, "tgt_h": 0.95}, "note": "Take control of her (portrait click) before teleporting, or she walks off to her camp place; face her with Osi.SteerTo against a temporary item (Osi.CreateAt) 4 m in front of the spot, then Osi.RequestDelete it; a companion as the target wanders off."}
+    "body-type-1": {
+      "name": "Shadowheart",
+      "uuid": "3ed74f06-3c60-42dc-83f6-f034cb47c679",
+      "race": "HalfElf_High",
+      "body_type": 1,
+      "body_shape": 0
+    },
+    "body-type-2": {
+      "name": "Echo Astarion",
+      "uuid": "45b3f7b0-0daf-5947-ae2e-dced53cca3d2",
+      "template": "S_GLO_MoreHirelingsCompanions_Companion_Astarion",
+      "race": "a43491e7-d9cc-5c85-ab2c-b534e62481f9",
+      "orbit": {
+        "dist": 2.7,
+        "cam_h": 1.05,
+        "tgt_h": 0.95
+      },
+      "note": "First used 2026-12-08 (Hello Owlie). At 2.4 m his hair touched the top of the crop band; Karlach's orbit fits. Facing: the temporary item goes at position - 4 * (sin yaw, 0, cos yaw); at + he faced the other way (yaw -110.8)."
+    },
+    "body-type-3": {
+      "name": "Echo Karlach",
+      "uuid": "a7f902b4-d58b-566c-92a7-1c8454db37a3",
+      "template": "S_GLO_MoreHirelingsCompanions_Companion_Karlach",
+      "race": "Tiefling_Zariel",
+      "body_type": 1,
+      "body_shape": 1,
+      "orbit": {
+        "dist": 2.7,
+        "cam_h": 1.05,
+        "tgt_h": 0.95
+      },
+      "note": "Take control of her (portrait click) before teleporting, or she walks off to her camp place; face her with Osi.SteerTo against a temporary item (Osi.CreateAt) 4 m in front of the spot, then Osi.RequestDelete it; a companion as the target wanders off."
+    },
+    "body-type-1-echo-minthara": {
+      "name": "Echo Minthara",
+      "uuid": "9dda83f6-a812-5512-92a9-99f1dc11ea99",
+      "template": "S_GLO_MoreHirelingsCompanions_Companion_Minthara",
+      "body_type": 1,
+      "orbit": {
+        "dist": 2.4,
+        "cam_h": 1.0,
+        "tgt_h": 0.9
+      },
+      "note": "The user's pick for the Harlequin Outfit (2026-12-10). Facing: the temporary item at position - 4 * (sin yaw, 0, cos yaw), as for Astarion; at + she faced yaw -110.8."
+    },
+    "body-type-2-echo-wyll": {
+      "name": "Echo Wyll",
+      "uuid": "f56a8cf3-88aa-53c3-b1eb-de0b1af9ad0e",
+      "template": "S_GLO_MoreHirelingsCompanions_Companion_Wyll",
+      "body_type": 2,
+      "orbit": {
+        "dist": 2.7,
+        "cam_h": 1.05,
+        "tgt_h": 0.95
+      },
+      "note": "Wore the Harlequin Outfit in the user's save, 2026-12-10. Osi.MakePlayerActive(uuid) takes control without a portrait click."
+    }
   }
 }

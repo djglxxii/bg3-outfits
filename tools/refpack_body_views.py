@@ -9,6 +9,9 @@ picture's left is the viewer's left of a character facing the camera (her right 
       --python tools/refpack_body_views.py -- --out=reference/game/mosh-pit/refpack/body
       --size=1024x1536 --pxmm=0.68 [--views=front,left,back,right] [--mid=91.65] [--no-arms=1]
 
+--head=<glb> adds a head mesh in the body's frame (HUM_M: reference/game/bodies/HUM_M/HUM_M_NKD_Head_Mannequin.glb,
+the game's faceless character-creation head, extracted 2026-12-08). Without it the body stops at the neck.
+
 --no-arms=1 leaves out the arms and hands (side views, so the near hand doesn't hide the hip). The workbench body
 has no head; add it afterwards (tools/refpack_add_head.py, or the head rows of an earlier render of the same view).
 
@@ -35,6 +38,15 @@ scene = bpy.context.scene
 body = next(o for o in scene.objects if o.type == "MESH" and o.name.endswith("_NKD_Body_A_Mesh"))
 for o in scene.objects:
     o.hide_render = o is not body
+extras = []
+if "head" in opts:
+    before = set(scene.objects)
+    bpy.ops.import_scene.gltf(filepath=str((ROOT / opts["head"]).resolve()))
+    extras = [o for o in scene.objects if o not in before and o.type == "MESH" and "LOD" not in o.name]
+    for o in scene.objects:
+        if o not in before:
+            o.hide_render = o not in extras
+    print("OUT head", [o.name for o in extras])
 if opts.get("no-arms", "0") == "1":
     # Side views: the near hand lies over the hip and hides what a skirt or belt does there (Mosh Pit trial,
     # docs/reference-pack-workflow.md). Drop every vertex weighted more than half to the arm, hand or fingers.
@@ -64,8 +76,9 @@ sole = min(zs)
 
 mat = bpy.data.materials.new("refpack_clay")
 mat.diffuse_color = (0.62, 0.62, 0.62, 1.0)
-body.data.materials.clear()
-body.data.materials.append(mat)
+for o in [body] + extras:
+    o.data.materials.clear()
+    o.data.materials.append(mat)
 
 scene.render.engine = "BLENDER_WORKBENCH"
 sh = scene.display.shading

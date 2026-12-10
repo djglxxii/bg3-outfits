@@ -13,5 +13,23 @@
       0.4758,
       0.0701
     ]
+  },
+  "bodies": {
+    "HUM_M": {
+      "mask_slots": [],
+      "colors": {
+        "Cloth_Secondary": [
+          0.0245,
+          0.0245,
+          0.0318
+        ],
+        "Metal_Primary": [
+          0.9529,
+          0.622,
+          0.1721
+        ]
+      },
+      "glass_suffix": "_Lens"
+    }
   }
 }

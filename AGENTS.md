@@ -4,6 +4,14 @@ This is a native Windows BG3 outfit workshop. Read README.md and
 docs/windows-workflow.md before changing the build or art pipeline. The older
 setting-up-a-repo.md describes Linux; its Wine/Proton advice does not apply here.
 
+## Building a garment piece: cut it from a real garment, or make it in Marvelous Designer
+
+Before modelling any piece, name its route and say it to the user: cut from a similar existing garment (Larian's or
+another mod's, named), or, when none exists, drafted, sewn and draped in Marvelous Designer first, then fitted. Never
+generate a cloth piece in code around the body (a grid pushed off the skin, openings cut by fields), and don't rule MD
+out to save time (the user, 2026-12-08, after the Harlequin Body Type 2 waistcoat). Methods:
+`.claude/skills/bg3-outfit-blender/references/marvelous-designer.md` and `pattern-drafting.md`.
+
 ## Garment review: before showing any change to a garment
 
 After every change to a garment's mesh, and before showing a render, a clay sheet or a build, answer these from the
@@ -23,8 +31,8 @@ of a session and again after a context summary.
 3. **Is each piece constructed?** One row per piece: what holds it, which layer is on top at each overlap and what
    holds the two together there, its thickness (never a paper-thin sheet), how each edge is finished, where each
    cord ends. Then how the garment opens.
-4. **Fresh eyes.** Have the `garment-reviewer` agent look at the renders without your table or your opinion, and
-   record what it found.
+4. **Fresh eyes.** Have the `garment-reviewer` agent look at the renders (with raking-light glossy close-ups of every
+   dense cloth piece, `tools/render_raking.py`) without your table or your opinion, and record what it found.
 
 Write it in `projects/<item>/review/audit.md` (`python outfit.py audit <item> --new`, then `--stamp`). `outfit.py
 build` warns and `deploy` refuses while it is missing or older than the mesh; `--skip-audit` only on the user's word.

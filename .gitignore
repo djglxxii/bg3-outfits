@@ -38,3 +38,10 @@ projects/pop-princess-test-hike990/art/mesh/HUM_F.glb
 projects/kunoichi-footwear/art/mesh/HUM_F.glb
 projects/hello-owlie-jacket-md/art/mesh/HUM_F.glb
 projects/hello-owlie-jacket/art/mesh/HUM_M.glb
+# Harlequin's Body Type 2 meshes hold edited Larian meshes (HUM_M_CLT_Shirt_B, Pants_D, a vanilla cravat, Leather_C boots,
+# Headwear_Monocle; the retired coat is HUM_M_CLT_Jacket_C): not in Git (AGENTS.md). Rebuild with the tools/*_harlequin_m_*.py
+# stages, tools/export_harlequin_m.py, tools/export_harlequin_m_monocle.py and tools/make_lods.py.
+projects/harlequin-motley/art/mesh/HUM_M.glb
+projects/harlequin-boots/art/mesh/HUM_M.glb
+projects/harlequin-glove/art/mesh/HUM_M.glb
+projects/harlequin/retired/*/HUM_M.glb

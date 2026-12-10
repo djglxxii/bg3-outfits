@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "module": "HarlequinHattest",
+  "name": "TEST Hat in Underwear slot",
+  "author": "djgLXXII",
+  "description": "Test item: a vanilla hat worn in the underwear slot.",
+  "version": [
+    1,
+    0,
+    0,
+    0
+  ],
+  "uuid": "68fe2ef1-edfe-4cf7-b31b-48edcd4e005f",
+  "template_uuid": "6d30f99e-74f6-4249-8a12-8194e22ff70b",
+  "display_handle": "h2d79390egf501g4cd2gb21dgfb5d3eac8bbd",
+  "description_handle": "he7e777c7g90c0g444bga707g7c20cb413519",
+  "kind": "underwear",
+  "slot": "underwear",
+  "using": "ARM_Underwear",
+  "parent_template": "d40b567d-6b66-447e-8923-2bbd0d7aea00",
+  "rarity": "Common",
+  "value": 1,
+  "weight": 0.1,
+  "armor_class": null,
+  "icon": "Item_ARM_Hat_Circushat",
+  "treasure_table": "TUT_Chest_Potions",
+  "bodies": [
+    "HUM_F"
+  ],
+  "equipment_from": "545faeb8-78a1-447c-9a75-f1c23683e599"
+}

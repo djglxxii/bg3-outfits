@@ -143,6 +143,11 @@ Where each fact comes from:
 | Flat gold discs or a ghost ring where hardware used to be | The paint-overs were made with the piece there | Clear the paint round a moved or removed piece (`painted-textures.md` §5) | render |
 | A booted foot looks lifted or tipped in the idle | The boot is rigid on the shin and the idle bends the ankle | By design for a tall shaft; say so at the plan (`footwear.md` §1) | in game |
 | The pack leaves one piece's islands piled up (millions of overlapping cells) | An imported mesh's UV loops are not selected | UV select sync before the pack (`uv-layout.md`) | measured |
+| A hanging skirt's back "cups" the buttocks, with a line under each | The free cloth lies inside the body's colliders and is pushed out below the held edge; shortening the held band makes it worse | Draw the panel on the colliders, faded in from where it leaves its support (`cloth.md` §3) | in game |
+| Skin shows behind the armpit of a long-sleeved jacket in every loop | The jacket leaves `Shoulders` (30) drawn; weight blends make it worse | Mask the region, after a ray check that it lies wholly under the garment (`other-bodies.md` §6) | in game |
+| A painted zip vanishes over the bust and resumes | It was painted from a line guessed from the pattern, and the draped edge left that line | Find the zip on the mesh's own boundary edge (`texturing.md`, "Small hardware set into a surface") | in game |
+| Dark patches or a band on a draped garment, as if its lining were outside | Marvelous Designer wrote some pattern pieces with the opposite winding, and the sheet was turned by its majority | Turn each piece on its own (`mdlib.garment`; `marvelous-designer.md` §9) | in game |
+| A stand collar reads as painted on | The band lies flat: open fronts carry its ends forward and it leans out with them | Draft its ends to rise (`pattern-drafting.md` §4) | in game |
 
 ## Divine and the builder
 
@@ -213,6 +218,8 @@ Where each fact comes from:
 | A Publish Local brings back old content under a new build number, and the tested work is gone from the Mods folder | A test build of a published mod was deployed but never synced: Publish Local packs the Toolkit workspace and writes over the deployed pak of the same name (Aerobics 1.0.0.27 became the 2026-11-25 content as 1.0.0.26) | Sync (`outfit.py toolkit <slug> --apply`, game and Toolkit closed) in the same step as every deploy of a mod with a Toolkit identity (`release.md` §3) | tested |
 | The profile raise's line-ending check refuses to write | The game rewrites `modsettings.lsx` with its own line endings (CRLF at one raise, LF at the next) | Keep whatever endings the file has; check that only the one entry's three values change and that the line count and endings are the same before and after (`release.md` §3) | tested |
 | A retouched thumbnail comes back at another size | The image tool returned 1671 × 941 for a pass on a 1920 × 1080 picture | Check the canvas after every retouch and resize once; keep the number of passes low, since detail degrades with each (`release.md` §1) | tested |
+| Publish Local would pack files of an item that was dropped | `outfit.py toolkit --apply` copies and never removes | Move every EXTRA file out of the workspace until the dry run reports 0 (`release.md` §3) | tested |
+| An item's audit stamp goes stale though its mesh did not change | The outfit's export rewrote every item's GLB without distance versions, and `make_lods.py` isn't byte-repeatable on every mesh | Run `make_lods.py` for every item after any export; hash each piece's positions and weights in the workbench before and after, and restamp with that noted | tested |
 
 ## Blender
 
@@ -303,6 +310,9 @@ Where each fact comes from:
 | A texture or metadata step fails once with `OSError 22` on a PNG just written, and passes on a rerun | Another process, probably the virus scanner, holds the new file open | `texlib` retries the rewrite six times with growing pauses; retry the same way in any script that rewrites a file Blender just saved | tested |
 | Thousands of height steps along a turned edge, a seam or past a seam's end | Relief on one face of a fold only; ridges phased by the arc length of a traced seam that jogs; a one-sided feature past the line's end, where the side is noise | Raise both faces by distance from the fold; draw a straight seam straight; fade one-sided features at the line's ends (`texturing.md` §2) | tested |
 | A distance version reports a texture slide of hundreds of millimetres at 25 m | The slide is read at the level's nearest surface, which near a facing, a raised panel or a stack of strips is another layer | Read it beside the surface distance (under 3 mm there) before treating it as a fault (`blender-recipes.md` §4) | tested |
+| A fault found by the review can't be reproduced, or its fix changes nothing | The measure made it: the wrong edge measured, a diagonal strap against the hull at each height, a place where the body mesh stops | Measure it a second way before fixing (`docs/garment-review.md` §4) | measured |
+| Marvelous Designer stops answering during an import | A modal "Could not recognize UV borderline correctly": the piece has a folded-over triangle | Run `scripts/md_dialog_watch.py`; subdivide and relax without folding (`marvelous-designer.md` §9) | tested |
+| A boot's stiff shaft reads as a sock | It was built at an offset from the leg, so it follows the Achilles dip and ankle bones | Smooth it outward only on its own mesh (`modelling.md`, "Bridging hollows on a finished shell") | render |
 
 ## Refit to another body
 
@@ -352,3 +362,6 @@ Method: `other-bodies.md`. Evidence: the plans in `projects/dorothy/review/`, ci
 | Painted wear read back shows only broad fades, or only dark streaks | Both pictures were blurred alike and the scratches went; or the fade's cast darkens instead of greying | Blur the painting 0.4 mm over the render's 2.5 mm mean; cast toward grey at the same brightness (`painted-textures.md` §2) | in game |
 | Pale threads or wear come out teal or stay as dark as the cloth | A texel's tone stops at 1 inside the cloth's dye | Give far paler threads another channel, or halve the cloth's tone and double its dye (`painted-textures.md` §1, §4) | in game |
 | Frayed edges read as a comb or as hair | One straight thin thread a cell; or a painted strip of fine threads | A painted strip that states how sparse and how thick: a few short thick tufts (`painted-textures.md` §4) | in game |
+| A band's looped ends pull off their ring on a thicker limb | The elastic band grew with the body and the rigid ring did not | Move the ring end as a hinge (`other-bodies.md` §3) | measured |
+| A sewn-on patch cuts into the chest, or grows, on a body without a bust | Held rigid, or carried as cloth and left at that size | Carry it, then scale it back about its centre (`other-bodies.md` §3) | measured |
+| The export refuses UVs that the transfer onto a re-draped mesh passed | Folds at self-sewn seams, near-flat triangles, concave n-gons | `uv_unfold` (`other-bodies.md` §8) | tested |

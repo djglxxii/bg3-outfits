@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "module": "MightMaidenBoots",
+  "name": "Might Maiden Boots",
+  "author": "djgLXXII",
+  "description": "Cuffed blue heeled boots to match the Might Maiden Bodysuit.",
+  "version": [
+    1,
+    0,
+    0,
+    0
+  ],
+  "uuid": "f23bd1ca-6234-4699-abe1-c32a5b4b5069",
+  "template_uuid": "8c839ecb-fb8f-4353-9d0d-4da146606b06",
+  "display_handle": "hec074995g3861g48adgbc1dg3b408798e2ef",
+  "description_handle": "hfd66501cg4257g4e2dgbcd9g0cd1d2babf85",
+  "kind": "camp-boots",
+  "slot": "boots",
+  "using": "ARM_Camp_Shoes",
+  "parent_template": "6bb7a595-7646-48a9-9c44-d39f16c1c5cb",
+  "rarity": "Common",
+  "value": 1,
+  "weight": 1,
+  "armor_class": null,
+  "icon": "Item_ARM_Leather_3",
+  "treasure_table": "TUT_Chest_Potions",
+  "bodies": [
+    "HUM_F",
+    "HUM_M"
+  ]
+}

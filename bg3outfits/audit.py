@@ -1,6 +1,9 @@
 """The garment review record: projects/<item>/review/audit.md (docs/garment-review.md).
 
 An item with its own mesh needs an audit whose stamp matches the mesh files. Build warns, deploy refuses.
+
+An item that carries garments cut for different bodies (the Harlequin Costume: Body Type 1's bodysuit, Body Type 2's suit)
+may keep a review per body: review/audit-<BODY>.md covers art/mesh/<BODY>.* and review/audit.md the other meshes.
 """
 import hashlib
 import re
@@ -50,8 +53,22 @@ TODO: the garment-reviewer's findings (date, which pictures it saw), and what wa
 """
 
 
-def audit_path(project: Path) -> Path:
-    return project / "review" / "audit.md"
+def audit_path(project: Path, body: str | None = None) -> Path:
+    """review/audit.md, or one body's own review/audit-<BODY>.md."""
+    return project / "review" / (f"audit-{body}.md" if body else "audit.md")
+
+
+def body_audits(project: Path) -> dict[str, Path]:
+    """{body: its own review}: the review/audit-<BODY>.md files."""
+    return {p.stem[len("audit-"):]: p for p in sorted((project / "review").glob("audit-*.md"))}
+
+
+def covered(project: Path, body: str | None) -> dict[str, str]:
+    """The meshes (name: sha256) one review covers: a body's own, or, for review/audit.md, those with no review of their
+    own."""
+    own = body_audits(project)
+    return {name: digest for name, digest in mesh_hashes(project).items()
+            if (Path(name).stem == body if body else Path(name).stem not in own)}
 
 
 def mesh_hashes(project: Path) -> dict[str, str]:
@@ -92,20 +109,28 @@ def unfinished(text: str) -> list[str]:
 
 def problems(project: Path) -> list[str]:
     """Why this item's garment review is not current; empty when it is, or when the item has no mesh."""
-    meshes = mesh_hashes(project)
-    if not meshes:
+    if not mesh_hashes(project):
         return []
-    path = audit_path(project)
-    if not path.is_file():
-        return [f"no garment review ({path.relative_to(project).as_posix()})"]
-    text = path.read_text(encoding="utf-8")
-    found = unfinished(text)
-    stamped = _stamped(text)
-    for name, digest in meshes.items():
-        if name not in stamped:
-            found.append(f"{name} is not stamped")
-        elif stamped[name].strip() != digest:
-            found.append(f"{name} changed since the review was stamped")
+    bodies = {Path(name).stem for name in mesh_hashes(project)}
+    found = [f"{path.name} reviews {body}, which has no mesh" for body, path in body_audits(project).items()
+             if body not in bodies]
+    for body in [None, *body_audits(project)]:
+        meshes = covered(project, body)
+        if not meshes:
+            continue
+        path = audit_path(project, body)
+        if not path.is_file():
+            found.append(f"no garment review ({path.relative_to(project).as_posix()})")
+            continue
+        text = path.read_text(encoding="utf-8")
+        tag = f"{path.name}: " if body else ""
+        found += [tag + line for line in unfinished(text)]
+        stamped = _stamped(text)
+        for name, digest in meshes.items():
+            if name not in stamped:
+                found.append(f"{tag}{name} is not stamped")
+            elif stamped[name].strip() != digest:
+                found.append(f"{tag}{name} changed since the review was stamped")
     return found
 
 
@@ -123,22 +148,24 @@ def report(project: Path) -> list[str]:
             for item in item_projects(project) if (found := problems(item))]
 
 
-def new(project: Path, name: str) -> Path:
-    path = audit_path(project)
+def new(project: Path, name: str, body: str | None = None) -> Path:
+    path = audit_path(project, body)
     if path.exists():
         raise ValueError(f"{path} already exists")
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(TEMPLATE.format(name=name, slug=project.name), encoding="utf-8", newline="\n")
+    slug = project.name + (f" --body {body}" if body else "")
+    path.write_text(TEMPLATE.format(name=name + (f" ({body})" if body else ""), slug=slug), encoding="utf-8", newline="\n")
     return path
 
 
-def stamp(project: Path) -> Path:
-    path = audit_path(project)
+def stamp(project: Path, body: str | None = None) -> Path:
+    path = audit_path(project, body)
+    flag = f" --body {body}" if body else ""
     if not path.is_file():
-        raise ValueError(f"No garment review at {path}; write it first (outfit.py audit {project.name} --new)")
-    meshes = mesh_hashes(project)
+        raise ValueError(f"No garment review at {path}; write it first (outfit.py audit {project.name} --new{flag})")
+    meshes = covered(project, body)
     if not meshes:
-        raise ValueError(f"{project.name} has no mesh to review")
+        raise ValueError(f"{project.name} has no mesh for {path.name} to review")
     text = path.read_text(encoding="utf-8")
     found = unfinished(text)
     if found:

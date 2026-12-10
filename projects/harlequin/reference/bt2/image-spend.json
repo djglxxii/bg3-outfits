@@ -1,0 +1,73 @@
+{
+ "job": "Body Type 2 suit and boots texturing (painted wrinkles), 2026-12-09",
+ "cap_usd": 10.0,
+ "calls": 8,
+ "total_usd": 0.498,
+ "note": "Earlier Body Type 2 reference-pack spend ($1.01, reference/game/harlequin-bt2/refpack/calls.jsonl) is separate.",
+ "log": [
+  {
+   "time": "2026-12-09 22:19:50",
+   "name": "paint-suit_front",
+   "model": "gpt-image-2.6-sunburst",
+   "size": "1536x1024",
+   "quality": "high",
+   "usd": 0.0632
+  },
+  {
+   "time": "2026-12-09 22:19:50",
+   "name": "paint-suit_back",
+   "model": "gpt-image-2.6-sunburst",
+   "size": "1536x1024",
+   "quality": "high",
+   "usd": 0.067
+  },
+  {
+   "time": "2026-12-09 22:19:50",
+   "name": "paint-legs_right",
+   "model": "gpt-image-2.6-sunburst",
+   "size": "1024x1536",
+   "quality": "high",
+   "usd": 0.0596
+  },
+  {
+   "time": "2026-12-09 22:19:51",
+   "name": "paint-legs_back",
+   "model": "gpt-image-2.6-sunburst",
+   "size": "1024x1536",
+   "quality": "high",
+   "usd": 0.0656
+  },
+  {
+   "time": "2026-12-09 22:19:51",
+   "name": "paint-vest_front",
+   "model": "gpt-image-2.6-sunburst",
+   "size": "1024x1536",
+   "quality": "high",
+   "usd": 0.0607
+  },
+  {
+   "time": "2026-12-09 22:19:51",
+   "name": "paint-legs_front",
+   "model": "gpt-image-2.6-sunburst",
+   "size": "1024x1536",
+   "quality": "high",
+   "usd": 0.0596
+  },
+  {
+   "time": "2026-12-09 22:19:54",
+   "name": "paint-legs_left",
+   "model": "gpt-image-2.6-sunburst",
+   "size": "1024x1536",
+   "quality": "high",
+   "usd": 0.0596
+  },
+  {
+   "time": "2026-12-09 22:19:55",
+   "name": "paint-vest_back",
+   "model": "gpt-image-2.6-sunburst",
+   "size": "1024x1536",
+   "quality": "high",
+   "usd": 0.0624
+  }
+ ]
+}

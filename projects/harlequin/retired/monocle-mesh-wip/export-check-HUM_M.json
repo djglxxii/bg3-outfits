@@ -1,0 +1,117 @@
+{
+  "garment": "HUM_M_ARM_HarlequinGlove_Body",
+  "checks": [
+    {
+      "status": "ok",
+      "check": "one armature modifier",
+      "detail": "Armature"
+    },
+    {
+      "status": "ok",
+      "check": "armature visible",
+      "detail": ""
+    },
+    {
+      "status": "warn",
+      "check": "armature in pose position",
+      "detail": "armature is set to Rest Position; poses were forced for this check only"
+    },
+    {
+      "status": "ok",
+      "check": "bone export order",
+      "detail": "82 bones, unique order"
+    },
+    {
+      "status": "ok",
+      "check": "no other unparented meshes on this skeleton",
+      "detail": ""
+    },
+    {
+      "status": "ok",
+      "check": "BG3 mesh properties",
+      "detail": ""
+    },
+    {
+      "status": "ok",
+      "check": "one material",
+      "detail": ""
+    },
+    {
+      "status": "ok",
+      "check": "every face has UV area",
+      "detail": ""
+    },
+    {
+      "status": "warn",
+      "check": "no UV overlaps",
+      "detail": "18.87% of used texels are shared by two faces; baked detail needs unique UVs"
+    },
+    {
+      "status": "ok",
+      "check": "no folded UV triangles",
+      "detail": ""
+    },
+    {
+      "status": "ok",
+      "check": "texel density",
+      "detail": "212956 texels/m at 2048; target at least 1300"
+    },
+    {
+      "status": "ok",
+      "check": "every vertex weighted",
+      "detail": ""
+    },
+    {
+      "status": "ok",
+      "check": "at most 4 influences",
+      "detail": ""
+    },
+    {
+      "status": "ok",
+      "check": "normalised weights",
+      "detail": ""
+    },
+    {
+      "status": "ok",
+      "check": "no degenerate triangles",
+      "detail": ""
+    },
+    {
+      "status": "warn",
+      "check": "no self-intersecting faces",
+      "detail": "544 faces cross other faces of the garment (dark crumples and flicker in game); by design: the 792 crossing pairs of the model's joints"
+    },
+    {
+      "status": "ok",
+      "check": "rest pose: outside the skin",
+      "detail": ""
+    }
+  ],
+  "metrics": {
+    "vertices": 2512,
+    "faces": 2618,
+    "bones": 82,
+    "uv_fill_percent": 71.4,
+    "uv_overlap_percent": 18.87,
+    "uv_folded_triangles": 0,
+    "uv_triangles_wound_against_their_side": 0,
+    "texels_per_metre_at_2048": 212956,
+    "triangles": 2618,
+    "edge_length_p95_mm": 10.2,
+    "edges_over_15mm_percent": 0.0,
+    "self_intersecting_faces": 544,
+    "body": "HUM_M_NKD_Body_A_Mesh",
+    "rest_offset_mm": {
+      "p5": 33.8,
+      "median": 146.2,
+      "p95": 174.4
+    },
+    "inward_facing_faces_near_body": 0
+  },
+  "poses": {},
+  "summary": {
+    "fail": 1,
+    "warn": 2,
+    "ok": 14
+  }
+}

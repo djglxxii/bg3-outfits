@@ -32,7 +32,11 @@ What was learned, in a sentence or three.
 - Status: open | folded into <path> (YYYY-MM-DD) | nothing to fold: <why> (YYYY-MM-DD)
 ```
 
-Areas: Planning, Reference, Modelling, Fitting (carrying an outfit to another body), Skinning, UVs,
+Every entry has this heading and a Status line, however short it is: `handbook.py list` can't see a plain bullet, so
+a note without them is never folded (36 notes of 2026-12-07 and 08 were given headings at the 2026-12-08 fold).
+
+Areas: Planning, Reference, Modelling, Drafting and draping (pattern drafting and Marvelous Designer), Fitting
+(carrying an outfit to another body), Skinning, UVs,
 Textures, Cloth, Review (renders, posed shots and what they show), Export, Builder, Game data, Toolkit
 and release, Character renders (promotional renders, character materials and save references too),
 Tooling, Working with the user. Use one of these instead of inventing one: Bodies, Fit and Refit are
@@ -41,7 +45,9 @@ Dyes, Texture and Texturing are Textures; UV is UVs; Footwear is Modelling, Refe
 Skin pieces is Modelling or Builder; Release, Icons and Thumbnails are Toolkit and release; Promotional
 images, Promotional references and Save references are Character renders; Turnarounds are Reference; Distance
 versions are Export; Packaging is Builder; Workflow and Working method are
-Tooling or Working with the user; User is Working with the user. Give an entry one area, not two.
+Tooling or Working with the user; User is Working with the user; Drafting and Marvelous Designer are Drafting and
+draping; Hardware is Modelling; Weights is Skinning; Plan is Planning; Reference pack is Reference. Give an entry one
+area, not two.
 
 ## Where else things go
 
@@ -57,6 +63,20 @@ links to them:
 | The method, stage by stage | the skill's `SKILL.md` and `references/` |
 
 ## Entries
+
+### 2026-12-10 · Fit · Might Maiden's upper bodysuit needs its own stretch-knit pattern
+
+Trimming the Rich Doublet for a snug long-sleeved top left clipping at its shoulders, bust and cuff transitions. Cutting a new shoulder join also made long, distorted seam triangles. Draft the upper as a set-in sleeve leotard bodice and join it to the Aerobics-derived lower section at the waist. The locally reshaped full bust measures 1,014 mm, up 88 mm from standard, while the sleeve and neckline sections measure the same on both forms.
+
+- Evidence: [Might Maiden draft measurements](../projects/might-maiden/pattern/measurements.json) and `reference/game/workbench/build-might-maiden/suit/standard-fit.json` in the ignored workbench. Jalie's published descriptions support the mock neck, concealed back zip and set-in sleeve construction. [Fiona](https://jalie.com/products/4237-fiona-raglan-sleeve-leotards) · [Set-in sleeve variation](https://jalie.com/products/4237a4-set-in-sleeve-bodice-variation-pattern-add-on)
+- Status: open
+
+### 2026-12-10 · Game data · EQLngerie equips the fuller Pillar shape with its outfit
+
+`CAMP_EQL_Pillar_Queen` equips a Queen garment and the `HUM_F_Queen_Lingerie_Queen_v2_Body` visual (`0764d34a-783d-4872-8a15-894a16b099d5`), which draws two skin mesh objects and masks the vanilla torso, thighs, décolletage and shoulders. `CAMP_EQL_Pillar` is a separate item with the base garment visual. Modokawa Queen's measured body slices also show a fuller bust, seat and thighs with a near-vanilla profile around the knee and neck.
+
+- Evidence: `reference/game/mods-lsx/eqlngerie/Public/EQLngerie_7b25c953-f727-cab3-38eb-edad099baf4b/RootTemplates/` in the ignored local extract, templates `80d5b818-1f97-45ca-ae69-df0fb7520204.lsx` and `9926804a-26d5-448e-a110-756a2f9123bd.lsx`. [Might Maiden Stage 1 inventory](../projects/might-maiden/reference/pack/objects.md#fit-variants-and-eqlngerie-precedent)
+- Status: open
 
 ### 2026-12-06 · Process · A parts file checked before the build (the blender-by-parts skill, read for ideas)
 The user asked what `github.com/cth9191/blender-to-web` (its `blender-by-parts` skill) could teach the outfit work.
@@ -8025,7 +8045,7 @@ Evidence: [garter construction](../tools/create_hello_owlie_garters.py#L3).
   (0 and 3 mm). Upright at the back's centre (|x| ≤ 0.04), it clears every loop by 98 mm or more. Boxes and numbers:
   `projects/kunoichi/reference/pack/objects.md`, "Fan placement".
 - The user put it in its own Underwear item with the headband, so it needs its own holder when worn without the skirt.
-- Status: open (the sit is not checked yet)
+- Status: folded into the skill's references/accessories.md §1 ("Nothing hangs at the side of the hip", "The rear centre is the place for a carried piece"), written there during the build; the fan on its hip cord passed in game in 1.0.0.26 (2026-12-08)
 
 ### 2026-12-03 · Reference pack · The body renders' centre row is 91.65 cm (Kunoichi, step 2)
 
@@ -8035,7 +8055,7 @@ Evidence: [garter construction](../tools/create_hello_owlie_garters.py#L3).
   anything: `tools/refpack_drift.py` must print the body's bottom at 0.0 cm.
 - A tracer for a red-and-white outfit: `tools/refpack_trace_red.py`. The existing `refpack_trace.py` and
   `refpack_side_heights.py` only know blue, dark and cream.
-- Status: open
+- Status: folded into docs/reference-pack-workflow.md (steps 2 and 5) (2026-12-08)
 
 ### 2026-12-03 · Modelling · A slit skirt as one tube with one hem; piping beside the edge, not on it (Kunoichi, stage 3)
 
@@ -9298,7 +9318,7 @@ belt, straps) and a fur cuff never joined to its boot. Three lessons for the met
   bust point's.
 - Evidence: `projects/hello-owlie-{top,jacket,boots}/review/audit.md`, `renders-1025/`;
   `tools/render_hello_owlie_garment_review.py`, `tools/check_hello_owlie_poses.py`
-- Status: open (fold into garment-review.md §4 and the check_garment hull notes)
+- Status: folded into docs/garment-review.md §2 (what the hull at each height gets wrong) and §4 (render as the game draws the item) (2026-12-08)
 
 ### 2026-12-06 · Review · Fixing Harlequin's after-the-fact faults: three were mismeasured, and how the rest were built
 Before fixing a review fault, measure it again a second way: three of Harlequin's 15 were partly or wholly the measure.
@@ -9344,7 +9364,7 @@ How the rest were built (techniques worth reusing):
 - Before choosing a cut, check that the section there is one clean loop: the thumb's plane took in the web at 5 and
   8 mm past the joint, and gave a clean 62 mm ring from 11.
 - Evidence: `projects/harlequin-*/review/audit.md` (rewritten after the fixes), the scripts named above
-- Status: open
+- Status: folded into docs/garment-review.md §4 ("measure it again a second way"), the skill's references/straps-and-hardware.md §1, §2 and §6, references/modelling.md ("Edges round an opening", "Symmetry: left first") and references/uv-layout.md (the badge's placeholder) (2026-12-08)
 
 ### 2026-12-06 · Review · Fixing Hello Owlie's after-the-fact faults: hardware chains, folded layers and the badge
 What the crop top, garter, button and boot-cuff fixes needed (Hello Owlie 1.0.0.26), as techniques worth reusing:
@@ -9380,7 +9400,7 @@ What the crop top, garter, button and boot-cuff fixes needed (Hello Owlie 1.0.0.
   and the garter hardware. The fur cuff went from 7,220 to 10,804. Far distance version of the top: 7,554 to 12,095.
 - Evidence: `projects/hello-owlie-{top,boots,jacket}/review/audit.md`, `renders-1026/`, `tools/create_hello_owlie_*.py`,
   `tools/export_hello_owlie.py` (JOINTS)
-- Status: open
+- Status: folded into the skill's references/straps-and-hardware.md §2 to §4 and §6, references/modelling.md ("Edges round an opening", "Symmetry: left first"), references/uv-layout.md (badge placeholder, tiny faces, lip tags) and docs/garment-review.md §4 (cut-away, colour by layer) (2026-12-08)
 
 ### 2026-12-06 · Review · Creases at the joints are a garment-review question
 The user, while adding knee creases to the Harlequin stockings: "Should a particular piece of clothing show creases
@@ -9390,7 +9410,7 @@ Close and skin-tight pieces do (stockings behind the knee, a long glove in the e
 hanging pieces fold by their drape, rigid ones not at all. Methods: the bend-traced knit creases
 (`texture_kunoichi.py`, "knit creases") and painted wrinkles (`references/painted-textures.md` §6).
 - Evidence: Kunoichi leggings 1.0.0.19-1.0.0.21 (user picked 1x over 1.8x); Harlequin 1.0.0.17
-- Status: open
+- Status: folded into docs/garment-review.md §2, AGENTS.md (question 2) and bg3outfits/audit.py when it was written (2026-12-06); marked 2026-12-08
 
 ### 2026-12-06 · Texturing · Painted wrinkles on a slanted limb: a camera across it, kept with the picture
 The Kunoichi top's paint read-back turns round the vertical axis, which suits a torso. The Harlequin glove runs down
@@ -9406,7 +9426,7 @@ neighbouring texels there take opposite views. Fading the painting out over 20 m
 hem's lip). Fade a painting out before any rolled or turned edge.
 - Evidence: `tools/render_harlequin_glove_paint.py`, `tools/texture_harlequin_glove.py --paint`,
   `projects/harlequin/review/glove-wrinkles-ab.png`; four 1536 x 1024 high calls, $0.06 each
-- Status: open
+- Status: folded into the skill's references/painted-textures.md §6 (2026-12-08)
 
 ### 2026-12-06 · Texturing · Knee creases carry from one outfit to the next unchanged
 The Kunoichi leggings' knee creases (bend field, back-facing faces, z 0.48-0.64, 8 mm spacing, 0.9 mm depth) ported to
@@ -9416,7 +9436,7 @@ the Harlequin stockings with only the piece and the face filter changed (`HQ_Reg
 the settings belong in the library as the knee's default.
 - Evidence: `tools/texture_harlequin_boots.py` "knit creases"; `stage6-texture-boots.json` and Kunoichi's
   `stage6-texture-footwear.json`
-- Status: open
+- Status: folded into the skill's references/folds.md §1 (2026-12-08); moving the settings into a library is separate code work
 
 ### 2026-12-06 · Tooling · Dropping a test item leaves its files in the Toolkit folder
 `outfit.py toolkit --apply` copies new files and never removes any. After the Harlequin glove's test item B was dropped
@@ -9424,7 +9444,7 @@ the settings belong in the library as the knee's default.
 After dropping a test item, run `outfit.py toolkit <outfit>` and move every EXTRA file out (they went to
 `projects/harlequin/toolkit-backup/20261206-glove-b-removed/`) until it reports 0.
 - Evidence: the dry run after 1.0.0.18's sync
-- Status: open
+- Status: folded into the skill's references/release.md §3 and references/failure-modes.md (Icons, the Toolkit and release) (2026-12-08)
 
 ### 2026-12-06 · Modelling · A stiff shell over the leg's hollows: lift-only smoothing on its own mesh
 The Harlequin boot's upper followed the Achilles dip and the ankle bones "like a sock" (garment review fault 4). Round
@@ -9442,7 +9462,7 @@ at z 0.09-0.18, on a platform-heeled foot higher than the bare ankle. 150 passes
 back 4.6, no crossings. Starting at z 0.04 crossed the sole (39 pairs).
 - Evidence: `tools/create_harlequin_boots.py`, "The shaft as stiff patent" (`--shaft-passes/-cap/-z` to compare);
   `projects/harlequin-boots/review/audit.md`
-- Status: open
+- Status: folded into the skill's references/modelling.md ("Bridging hollows on a finished shell"), references/footwear.md §3 and references/failure-modes.md (Blender) (2026-12-08)
 
 ### 2026-12-06 · Texturing · A flush zip is paint on the upper, not a thin tape
 The Harlequin boot's zip as a tape 0.35 mm proud, with the slit drawn on its maps, still read as laid on to fresh eyes
@@ -9454,7 +9474,7 @@ modelled. It saved 1,072 triangles. The same applies to any small hardware set i
 2026-12-03: paint small hardware, model what is large and detachable).
 - Evidence: `tools/create_harlequin_boots.py` ZIP_FILE; `tools/texture_harlequin_boots.py`, "The zip set into its slit";
   `projects/harlequin-boots/review/renders-1019/textured-zip-inner-side.png`
-- Status: open
+- Status: folded into the skill's references/texturing.md ("Small hardware set into a surface") and references/footwear.md §3 (2026-12-08)
 
 ### 2026-12-06 · Tooling · Export rewrites every item's GLB; the LODs are not byte-repeatable
 `export_harlequin.py` rewrites all three items' GLBs without their distance versions, so `make_lods.py` must run for
@@ -9463,7 +9483,7 @@ for the glove but not for the Motley or the boots (the base mesh is identical; t
 stamp goes stale with no mesh change. Before re-reviewing, check the pieces themselves: hash each piece's positions and
 weights in the workbench before and after (the Motley's five were identical in 1.0.0.19), and restamp with that noted.
 - Evidence: 1.0.0.19 run, `projects/harlequin-motley/review/audit.md` fault 8
-- Status: open
+- Status: folded into the skill's references/failure-modes.md (Icons, the Toolkit and release) (2026-12-08)
 
 ### 2026-12-07 · Items · Moving a piece between items: what was never compared now is
 The Harlequin garter (drop strap, connector, clip, button) moved from the Motley to the Heels and Stockings, so the
@@ -9479,7 +9499,7 @@ band, the reshaped calf came back (the user: "they effectively become detached i
 long as one item owns everything that lies on it.
 - Evidence: `tools/create_harlequin_straps.py` (HQ_Garter), `tools/skin_harlequin_motley.py` (CLIP_BELOW),
   `projects/harlequin-boots/review/audit.md` (1.0.0.20)
-- Status: open
+- Status: folded into the skill's references/straps-and-hardware.md §5 and references/stages.md (stage 1, Slot) (2026-12-08)
 
 ### 2026-12-07 · Modelling · A strap looped round a tilted hoop: find the bar along the strap's normal
 The Harlequin thigh band (1.0.0.21) loops both ends round the garter ring. Its inner loop went through the ring's wire
@@ -9491,7 +9511,7 @@ crosses a strap's edge lanes at an angle (30 degrees on an 8 mm band at a 22 mm 
 0.3 mm more clearance cleared the last pairs. And a strap riding "over every strap built so far" rode over the other
 leg's band, 30 mm off the skin: keep a strap's own family out of what it rides over.
 - Evidence: `tools/create_harlequin_straps.py` (`bar_on`, `band_trees`, `extra_clr`, BAND_DROP)
-- Status: open
+- Status: folded into the skill's references/straps-and-hardware.md §1 (2026-12-08)
 
 ### 2026-12-07 · Drafting · A Larian garment's UV islands are its pattern; flattened seams need relaxing to match
 - Larian's HUM_F_CLT_Jacket_C has its UV islands cut as a tailor cuts pieces: two fronts, a back in two halves, a
@@ -9509,7 +9529,7 @@ leg's band, 30 mm off the skin: keep a strap's own family out of what it rides o
   ragged outline). A folded piece wants drafting, not flattening.
 - Evidence: `tools/hello_owlie_md_jacket_prep.py` (`relax`, `subdivide`, the underarm `slit`),
   `tools/hello_owlie_md_jacket_strain.py`, `projects/hello-owlie-jacket-md/pattern/sheet.png`
-- Status: open
+- Status: folded into the skill's references/pattern-drafting.md §4 ("From an example garment") (2026-12-08)
 
 ### 2026-12-07 · Tooling · Marvelous Designer's pop-ups closed by a watcher, not by the user
 - MD's UV tracer refuses a piece with a modal "Could not recognize UV borderline correctly" that holds the md-mcp bridge
@@ -9520,197 +9540,305 @@ leg's band, 30 mm off the skin: keep a strap's own family out of what it rides o
   SetProcessDPIAware first or the picture is cropped at 125% scaling.
 - Evidence: `.claude/skills/bg3-outfit-blender/scripts/md_dialog_watch.py`, `mdsew.md` (reply["dialogs"]),
   `docs/drape-tools.md`
-- Status: open
-- 2026-12-07 · Marvelous Designer · MD's tracer starts a new pattern line wherever a UV outline turns sharply, and MD
-  2025.2 has no partial sewing (`AddSeamlinePairGroupPartial` is missing at runtime), so a seam edge must come in as one
-  line on each side. Flattened pieces had zigzag outlines (edges 0.2 mm beside 21 mm, turns up to 117 deg) and traced
-  as 19-76 lines; half the jacket's seams could not be sewn one to one. Fix: re-cut each flat piece (each run between
-  corners resampled, Gaussian-smoothed with its ends held, a fresh constrained-Delaunay mesh inside, 3D read back from
-  the old flat mesh), and notch every corner 1.5 mm so the tracer splits there. Then all 23 seams sewed at 95-100%.
-  Match MD's lines to the draft by distance round the outline (`mdsew.sew_by_position(..., by="arc")`), not a 2D box
-  fit: the box fit put the fronts' corners 200 mm off. A flattened sleeve's cap came out 38 mm shorter than its
-  armhole: draft the sleeve (cap = armhole + ease, `draft_sleeve` in tools/hello_owlie_md_jacket_prep.py) and place it
-  by a thin-plate map onto the old sleeve. Rib bands (collar, hem) drafted as rectangles on their seam line import
-  every time; a flattened curved hem strip never did.
-- 2026-12-07 · Drafting · A Larian lapel jacket's fronts don't make a stand-collar jacket: HUM_F_CLT_Jacket_C's front is
-  cut in a deep V (collar seam 208 mm, down to the bust) and stops 43-51 mm short of the centre front, so a rib collar
-  sewn to it fell open like a lapel. Build the missing cloth in 3D on the body before flattening (crew neckline from the
-  shoulder's neck point, 75 mm drop; centre front at x = 0 on the bust's tape line; the hem carried across), lofted from
-  the old edge; extrapolating the flat piece's 3D past its edge flew 60-110 mm off. Place the two zip edges 12 mm apart
-  (placement only): placed meeting, the collar's two ends coincided and MD welded them into a ring. MD's Strengthen
-  (`pattern_api.SetPatternStrengthen`) stands a one-layer rib collar the way a folded-double one does; without it the
-  back slumped. Evidence: tools/hello_owlie_md_jacket_prep.py `extend_front`, drapes c-e in
-  reference/game/hello-owlie/md-jacket/.
-- 2026-12-07 · Marvelous Designer · `mdsew.measure_lines`' stretch column compares each piece with itself as placed, not
-  with the draft: to check shrinkage, compare each draped piece's 3D area with its drafted outline's. The Hello Owlie
-  jacket came out at the draft's size (+0-1%) with `mdsew.shrinkage` and 5-17% big without it. MD's progress bars are
-  owned windows titled "Dialog": md_dialog_watch now leaves them alone.
-- 2026-12-07 · Marvelous Designer · Rib cuffs: cut them to the wrist, not to the sleeve. Cut at 175 mm round on a
-  117-140 mm wrist, the Hello Owlie cuffs stood off it and slid onto the hand. Width shrinkage to 145 mm (they are
-  placed at 175: MD's tracer refuses a piece placed far bigger round than its pattern) plus Strengthen gives a cuff
-  that grips at the wrist edge (118-134 mm) and opens to the sleeve's end, which blouses over it as the source's does.
-  Measure a draped band by its area against the draft's, not by slicing it: oblique slices read 170 mm on a cuff whose
-  area says 156 mean. Dead ends: MD elastic on the sleeve's cuff line (`SetPatternPieceElastic`, total length 145,
-  strength 100) gathered nothing and let the cuff slide onto the hand; a sleeve end drafted at 165 mm made a plain
-  tapered tube with no blouse. Evidence: drapes k, n, p-t in reference/game/hello-owlie/md-jacket/.
-- 2026-12-07 · Drafting · A front with no bust dart can't take a high crew neck: at a 30 mm front drop the cloth above
-  the bust crumpled at the neck and its flat neckline came out an S-bend that MD traced as five lines (53-58% sewn).
-  42 mm hangs clean. Redraw a flattened neckline as one cubic, square to the shoulder and the centre front, at its
-  length on the body (`neck_curve`), and snap a lofted strip's corners by spreading the columns between them, not by
-  moving the nearest one (two columns met and folded). A band that looks twice as tall at the front is often the same
-  band seen face-on down a sloping neckline: measure it before cutting it shorter.
-- 2026-12-07 · Marvelous Designer · MD writes each pattern piece with either winding: in the Hello Owlie jacket's OBJ
-  the fronts, collar and cuffs came opposite to the back, band and sleeves. Turning the welded sheet by its majority left
-  them inside out, so the thickness went outward and the lining was painted on the outside (dark patches, a chest
-  band). `mdlib.garment` now turns each piece on its own and drops faces whose corners all weld onto another face (one
-  did, and Blender's validator refused the export). Check: per piece, the outer layer's mean normal against the outward
-  direction (+0.8 front and back alike).
-- 2026-12-07 · Marvelous Designer · The particle distance is the game mesh's triangle budget when the drape is the mesh:
-  at 6 mm everywhere the jacket came to 122k triangles; `SetParticleDistanceOfPattern` per piece, 18 mm for the body and
-  8 for the narrow rib pieces, gave 13k (22.7k thickened). A coarse drape needs two things after it: paint by pattern
-  piece, not by place (the HO_MDPiece attribute), and anything read as an angle round a limb read on the cloth
-  smoothed first (40 passes): at the texel's own place it jumps at every fold and the stripe's edge came out jagged.
-- 2026-12-07 · Skinning · A jacket draped in the A-pose takes the weights of a coat made for the game, not the bare
-  body's: the Hello Owlie MD jacket weighted from the live jacket's surface (Larian's coat, nearest point, evened over
-  30 mm) halved its crossings with the crop top in the elf's and human's idle and walk (HUM idle 1,513 to 808, ELF 2,787
-  to 1,161). The synthetic poses showed no difference (0-30 either way): only the game's loops told them apart.
-- 2026-12-07 · Tooling · A test item made in another tool, run through the outfit's own stages: a copy of the workbench
-  in which the new garment takes the old one's object names (the old kept hidden as live_*), and an env var
-  (HO_JACKET_PROJECT) that sends the stages' maps, records and GLB to the test project. Nothing in the outfit's stages
-  forks. Evidence: tools/make_hello_owlie_mdtest_workbench.py.
-- 2026-12-07 · Marvelous Designer · A stand collar on a jacket worn open lies flat at the front unless its ends are drafted
-  to rise: the open fronts carry the band's ends about 50 mm forward of the neck and it leans out with them. On the Hello
-  Owlie MD jacket a 20 mm rise changed nothing, 20 mm plus a neoprene (scuba) fabric barely; a 40 mm rise (quadratic
-  toward the ends), the top edge 0.75 of the neckline's length and the front neckline dropped 35 mm instead of 42 stood
-  it round the neck (drape x; `tools/hello_owlie_md_jacket_prep.py` collar-rise, collar-top, front-drop). The user had
-  seen the flat one in game as "no actual collar ... no physical collar flap": a band that lies flat reads as paint.
-- 2026-12-07 · Texturing · Paint a zip from the mesh's real edge, not from the nearest point of a line guessed from the
-  pattern: on the MD jacket the guessed line left the edge over the bust and the zip vanished there in game ("The zip
-  disappears around the bust area and then resume"). Found as the shortest path along the boundary edges between the
-  outside and the rim, from the hem band's foot to the collar's top, and measured along it in 3D
-  (`tools/texture_hello_owlie.py`). Evidence: projects/hello-owlie-jacket-md/review/textured-5/collar.png.
-- 2026-12-07 · Hardware · A maker's badge on a studded belt goes under the hardware: the user wanted the eyelets "punching
-  through the badge" rather than the badge leaving a gap in the row (Hello Owlie 1.0.0.28).
-- 2026-12-07 · Working with the user · Splitting one costume into items that work apart cost more than it gave: on
-  Harlequin, moving the garter to the shoes (1.0.0.20) left the harness slack without the stockings, which needed a
-  thigh band (1.0.0.21), which left the shoes' strap looped round nothing (1.0.0.22). The user: "I prefer our original
-  version ... instead of having to create all this extra hardware"; 1.0.0.23 put the garter back in the Motley, as in
-  the source, and accepted that the items go together. When a split needs new parts to stand alone, name that cost
-  before building it. Evidence: projects/harlequin-motley/review/audit.md (1.0.0.23); `create_harlequin_straps.py
-  --thigh-band=1` keeps the band.
-- 2026-12-07 · Marvelous Designer · Without a bust dart, a jacket front can't take a high neckline under a stand collar
-  either: on the Hello Owlie MD jacket a front drop of 20 or 28 mm folded the fronts over at the neck (drapes y, z); 35
-  mm held. Bring the collar's seam up the neck with a dart or a shaped front, not with the drop alone.
-- 2026-12-07 · Marvelous Designer · Look at where MD left a seam end unsewn before moving cloth near it: a collar end 3.7
-  mm proud of the front was a one-vertex tab beside an unsewn 8 mm seam end; shifting the whole collar end opened that
-  into a 21.5 mm slit in the edge (a painted zip lost its path there). Laying the one vertex back on the edge fixed it,
-  1.5 mm off the line, as a vertex on the line makes a zero-area face that the export refuses
-  (`create_hello_owlie_jacket_mdtest.py`, collar_ends).
-- 2026-12-07 · Texturing · Rib on a curved band (a stand collar) painted from world space fans and crosses; paint it
-  along the band instead: the angle round the neck's axis times the band's radius, the wales straight up from the seam,
-  inside as well as out (rib is folded double), with a stitched seam where it is sewn on (`texture_hello_owlie.py`).
-- 2026-12-07 · Review · Each fresh-eyes pass on the Hello Owlie MD jacket (four on 1.0.0.28) found the last round's
-  faults fixed and a new, smaller set; after the user's four were fixed, the rest went to the user for the game
-  (projects/hello-owlie-jacket-md/review/audit.md, Independent review).
-- 2026-12-07 · Game data · Body Type 2 (HUM_M) is not Body Type 1's base mesh: 11,108 welded vertices and 27,934
-  triangles against 9,562 and 24,100, and only 29% of HUM_F's UV positions recur, so body_map.py's vertex-for-vertex
-  pairing can't carry a garment across; the same bone names, though. Elf/Drow, Half-Elf, Tiefling and Githyanki Male
-  all fall back to Human Male, but the camp race maps give Githyanki Male its own vanilla visual. No HUM_M or ELF_M
-  loops are extracted yet (projects/hello-owlie/review/body-type-m-plan.md §2, §3, §5).
-- 2026-12-07 · Refit · A body that is not the source's base mesh (HUM_F -> HUM_M) maps by warp and settle: the
-  skeleton warp with --bone-scale, then rounds of closest-point projection whose displacement is smoothed over the
-  source mesh before each move (body_map.py --surface). Hold the projection to hide regions only where their borders
-  agree: held to its own region, HUM_F's neckline band squeezed to 0.08 and the waist sheared under the waistband;
-  joined (torso, neckline, legs), median 0.59 mm off the target, 3 turned triangles above the soles. The output feeds
-  refit_to_body.py unchanged (projects/hello-owlie/review/body-type-m-plan.md §9).
-- 2026-12-07 · Game data · Masculine loops bend the knee further: HUM_M run up to 120 deg, ELF_M sprint 128 (HUM_F run
-  95-101, sprint 117). HUM_M is moved by HUM_M_Rig and ELF_M_Rig, as HUM_F by its pair (anim_poses.MOTION_SETS).
-- 2026-12-07 · Refit · A stiff boot on a larger foot moves as one larger size: the foot's straight-line fit across
-  (x, y) all the way up (--foot-blend above the boot), heights handing over from the foot's growth to the leg's own
-  smoothed map (--foot-shaft=0.10,0.17 --shaft-heights=leg:0.05). Every piece is then a function of one transform, so
-  nothing crosses (Hello Owlie boots on HUM_M: 0 pairs). Carrying fur and cord on the upper instead crossed (464 pairs),
-  and letting the shaft out round the leg crossed the fur roll (65-86). Where the shin is the same length the shaft
-  keeps its height on the leg (projects/hello-owlie-boots/review/audit.md, Body Type 2).
-- 2026-12-07 · Tooling · refit_to_body.sole_rim read a slab sole with few rings as 33.2 and -6.8 mm in turn (slices
-  holding only the underside), bending the upper 5 mm a slice; such dips now take their neighbours' height (RIM_DIP).
-- 2026-12-07 · Refit · An elastic band carried onto a thicker limb grows in length, and its looped ends spread off
-  the rigid ring they are sewn round (Hello Owlie's thigh band on HUM_M: 22 mm wider, ends 3 mm apart, 206 faces
-  through the O-ring). Move the ring end as a hinge from its source places: ring, strap's turn and charm as one solid
-  (Kabsch on the cloth round the ring), each loop and its rivet turned about its own wire's axis to meet the carried
-  band, then blended back; keepers on the strap take the strap's best-fit motion; the whole end lifted along the ring's
-  normal until nothing crosses the body (2 mm, the keeper's back wire). A rigid end with no hinge sank the band's
-  corners 1 mm into the rounder thigh. Find the ring as its own island: region 42 also holds the rivets, and its PCA
-  axes came out sideways (tools/fit_hello_owlie_garter_ends.py).
-- 2026-12-07 · Refit · Hardware threaded on a strap (rings, hearts) rides the strap (--carriers=metal:strap with
-  --rigid), not the body field: on the body field the hanger end's metal crossed the strap in 320 faces, carried 0.
-- 2026-12-07 · Refit · A sewn-on patch over a bust held rigid cuts a flatter chest (385 faces); carried as cloth it
-  grows with the knit (66.5 x 91 -> 72.9 x 104.5 mm). Carry it, scale it back in the chest's plane about its centre, then
-  move it along the chest's normal by the knit's height change under it (a ray onto the outer layer). Putting each
-  vertex back at its own nearest-point gap crossed the knit (332 faces): the nearest point jumps between the knit's two
-  layers (tools/fit_hello_owlie_top_m.py).
-- 2026-12-07 · Refit · A hem carried from a bust to a flat chest keeps the bust's lower curve (16 mm higher at the
-  front). Level it by the hem's foot (each 5 degree column's lowest point), the shift smoothed round the body over 30
-  degrees and faded out above the band; read from each column's median height the shift jumped 5 mm between neighbours
-  and the fold went ragged. Correct the gap afterwards as a smoothed field, never point by point (neighbours under the
-  ribs share a nearest point). The navel is the front centre profile's one local minimum (HUM_F 1.176 m, HUM_M 1.219).
-- 2026-12-07 · Tooling · refit_to_body.face_regions read only DOR_Region, so --layers on another outfit (HO_Region) took
-  the whole piece and failed; it now reads the face attribute named *_Region. skin_hello_owlie wrote stage4-weights.json
-  for any body, so the HUM_M boots run overwrote Body Type 1's report; another body now writes stage4-weights-<body>.json.
-- 2026-12-07 · Fit · Tight shorts followed the body's front notch at the crotch (a V up the centre, 10-35 mm deep)
-  and the seat's foot dipped into the cleft. Read horizontal sections, not front-to-back ones (the gusset itself was
-  right there). The fix spans each row to its convex hull across the centre line, front and back panels as height
-  fields y = f(x, z), in passes, never past the hull. Leave the fork rows alone: where a ray down the centre line misses
-  the body (it passes between the thighs) the front really turns into the gap; spanning those pulled the walls into a
-  cupped dimple. A slice-by-slice 3D hull push left bumps; a one-sided Laplacian fill barely moved (2 mm). Hold the hems
-  still (mesh rings from the boundary) or the fringe sewn on them comes through (tools/fit_hello_owlie_crotch.py).
-- 2026-12-07 · Fit · Body Type 2 in tight shorts needs a modelled pouch: the base body has none (genitals are a separate
-  mesh). Larian's HUM_M underwear stands only 5-10 mm proud of where the shorts lay; laid under the denim it read as a
-  swollen lower belly, and following its facets made lumps. A smooth mound of its own reads right: 84 mm wide, 67 tall,
-  16 mm proud at its fullest, its lower half rounding under, the gusset's floor held still [mine, the user's look pending].
-- 2026-12-08 · Refit · An MD garment moves to another body by grading its pattern, not by refitting its mesh. Carry
-  each placed piece through the body map; its grade is the area-weighted stretch of that carry along the pattern's
-  width and length (the triangle Jacobian against the pattern's u, v); MD simulates the piece at that size (shrinkage x
-  grade) and drapes it again on the new avatar. Rib pieces keep their depth, only their round grows. Hello Owlie's jacket
-  on Body Type 2: back 1.28 x 1.18, fronts 1.12 x 1.09, ribs 1.16-1.20 round; it read as the same jacket at once
-  (tools/hello_owlie_md_jacket_prep_m.py, projects/hello-owlie-jacket/review/audit.md "Body Type 2").
-- 2026-12-08 · UVs · The graded drape keeps the original's maps when its UVs come through the pattern: each face's place
-  on its own MD piece (MD's per-vertex pattern coordinates), scaled back to the original piece's size by a similarity,
-  takes the UV of the original face at that place. Self-sewn seams (a sleeve's underarm) need the face centre as a ref
-  or the nearest pattern point jumps sides (401 flipped triangles); rims take an affine along the edge; knife the new mesh
-  along the original's texture slits or faces span two islands (white flecks). A patch painted over a silhouette must
-  grow with the grade (113 -> 142.5 mm) or the silhouette shows round it (tools/hello_owlie_jacket_uv_transfer.py).
-- 2026-12-08 · Weights · Carried weights fail where the new body differs most. Hello Owlie's jacket on Body Type 2,
-  the live coat's weights carried by the body map: the cuffs crossed the wrist in every loop frame (fix: the cuffs take
-  the bare body's), and fronts lying 4-10 mm over the crop top on a flat chest crossed it (fix: within 10-25 mm of the
-  top, blend to the top's own weights). Jacket x top pairs 1,400-4,100 -> 11-660, body crossings 550-1,360 -> 94-813.
-  A thigh share in the hem to follow the elf's sprint knee made every loop worse (skin_hello_owlie --jk-cuff, --jk-under,
-  --jk-skin, --jk-thigh notes).
-- 2026-12-08 · Fit · A drape on a muscled body sinks into hollows that run up and down it: the V between the trapezius
-  ridges below the collar, the hollow before the armpit. A push to the horizontal convex hull (the tape-measure check)
-  barely touched them (12.2 -> 2.6 mm hull depth, no change in the renders). An outward-only membrane does it: each
-  vertex moves toward its neighbours' mean only where that is outward, 40 rounds, open edges and seams held, on the
-  body pieces above the bust (create_hello_owlie_jacket_mdtest.py --span; review-D2 vs review-D3 close-collar-back).
-- 2026-12-08 · Export · UVs carried onto a re-draped mesh pass the transfer's own checks and still fail the export's:
-  folds at self-sewn seams and rims (corners already agree with their neighbours, so snapping does nothing; moving each
-  corner to its island neighbours' mean opened 12 of 31), near-flat triangles whose sign the export reads (area 1e-11),
-  n-gons concave in UV that the exporter's own split folds, and quads the knife left with three corners in a line (a
-  zero-area triangle). Give the stubborn ones a 1-texel triangle of their own, split slivers on their other diagonal,
-  drop loose vertices (tools/hello_owlie_jacket_uv_transfer.py, uv_unfold). The rest-crossing count the export expects
-  is per body: the same by-design joints counted 320 pairs on HUM_F, 232 on HUM_M (export_hello_owlie.py TOP_J).
-- 2026-12-08 · Fit · A jacket with long sleeves masks `Shoulders` (30) as well as `upperarm` and `lowerarm`, as Larian's
-  clothing does. Hello Owlie's jacket left it drawn and Body Type 2's shoulder skin (half on the shoulder twist bone)
-  came through behind each armpit in every loop (the user in game, 1.0.0.31). Weight blends round the armpit only made
-  it worse (skin pixels 2,598 -> 15,234 and 25,612); the mask took it to 162, all neck and open front, both bodies, with
-  no holes. Check first that the region lies wholly under the garment (ray along each vertex normal). And a pose
-  checker's mask must be the game's: a box round the arms also hid region 30 and showed the fault as nothing
-  (check_hello_owlie_poses.py now masks by region code; a cut-open body's inside test misreads points on the cut).
-  Evidence: projects/hello-owlie-jacket/review/audit.md, "1.0.0.32".
-- 2026-12-08 · Release · In-game photos on Body Type 2: Echo Astarion (hireling, uuid in tools/ingame_photo/spots.json)
-  on the camp spot, Karlach's orbit (2.7 / 1.05 / 0.95): at 2.4 m his hair touched the top of the crop band. Two run
-  notes: the temporary facing item goes at spot - 4 * (sin yaw, 0, cos yaw), since + turned him to yaw -110.8; and the
-  controller can be sent by copying controller.lua into the SE IO folder (bg3photo/) and running
-  `load(Ext.IO.LoadFile("bg3photo/controller.lua"))()`, with `hotbar().DataContext` swapped for the HudIndicator
-  widget when the controller layout is on. Evidence: projects/hello-owlie/publishing/ingame-2026-12-08/.
+- Status: folded into the skill's references/marvelous-designer.md §9 and references/failure-modes.md (Blender) (2026-12-08)
+
+### 2026-12-07 · Drafting and draping · MD's tracer starts a new line at every sharp turn, and a seam needs one line a side
+MD's tracer starts a new pattern line wherever a UV outline turns sharply, and MD
+2025.2 has no partial sewing (`AddSeamlinePairGroupPartial` is missing at runtime), so a seam edge must come in as one
+line on each side. Flattened pieces had zigzag outlines (edges 0.2 mm beside 21 mm, turns up to 117 deg) and traced
+as 19-76 lines; half the jacket's seams could not be sewn one to one. Fix: re-cut each flat piece (each run between
+corners resampled, Gaussian-smoothed with its ends held, a fresh constrained-Delaunay mesh inside, 3D read back from
+the old flat mesh), and notch every corner 1.5 mm so the tracer splits there. Then all 23 seams sewed at 95-100%.
+Match MD's lines to the draft by distance round the outline (`mdsew.sew_by_position(..., by="arc")`), not a 2D box
+fit: the box fit put the fronts' corners 200 mm off. A flattened sleeve's cap came out 38 mm shorter than its
+armhole: draft the sleeve (cap = armhole + ease, `draft_sleeve` in tools/hello_owlie_md_jacket_prep.py) and place it
+by a thin-plate map onto the old sleeve. Rib bands (collar, hem) drafted as rectangles on their seam line import
+every time; a flattened curved hem strip never did.
+- Status: folded into the skill's references/pattern-drafting.md §4 ("From an example garment") and references/marvelous-designer.md §9 (2026-12-08)
+
+### 2026-12-07 · Drafting and draping · A Larian lapel jacket's fronts don't make a stand-collar jacket
+A Larian lapel jacket's fronts don't make a stand-collar jacket: HUM_F_CLT_Jacket_C's front is
+cut in a deep V (collar seam 208 mm, down to the bust) and stops 43-51 mm short of the centre front, so a rib collar
+sewn to it fell open like a lapel. Build the missing cloth in 3D on the body before flattening (crew neckline from the
+shoulder's neck point, 75 mm drop; centre front at x = 0 on the bust's tape line; the hem carried across), lofted from
+the old edge; extrapolating the flat piece's 3D past its edge flew 60-110 mm off. Place the two zip edges 12 mm apart
+(placement only): placed meeting, the collar's two ends coincided and MD welded them into a ring. MD's Strengthen
+(`pattern_api.SetPatternStrengthen`) stands a one-layer rib collar the way a folded-double one does; without it the
+back slumped. Evidence: tools/hello_owlie_md_jacket_prep.py `extend_front`, drapes c-e in
+reference/game/hello-owlie/md-jacket/.
+- Status: folded into the skill's references/pattern-drafting.md §4 ("An example's panels carry its design") and references/marvelous-designer.md §9 (zip edges 12 mm apart, Strengthen) (2026-12-08)
+
+### 2026-12-07 · Drafting and draping · measure_lines' stretch compares a piece with itself: check shrinkage by area
+`mdsew.measure_lines`' stretch column compares each piece with itself as placed, not
+with the draft: to check shrinkage, compare each draped piece's 3D area with its drafted outline's. The Hello Owlie
+jacket came out at the draft's size (+0-1%) with `mdsew.shrinkage` and 5-17% big without it. MD's progress bars are
+owned windows titled "Dialog": md_dialog_watch now leaves them alone.
+- Status: folded into the skill's references/marvelous-designer.md §9 (2026-12-08)
+
+### 2026-12-07 · Drafting and draping · Rib cuffs are cut to the wrist, not to the sleeve
+Rib cuffs: cut them to the wrist, not to the sleeve. Cut at 175 mm round on a
+117-140 mm wrist, the Hello Owlie cuffs stood off it and slid onto the hand. Width shrinkage to 145 mm (they are
+placed at 175: MD's tracer refuses a piece placed far bigger round than its pattern) plus Strengthen gives a cuff
+that grips at the wrist edge (118-134 mm) and opens to the sleeve's end, which blouses over it as the source's does.
+Measure a draped band by its area against the draft's, not by slicing it: oblique slices read 170 mm on a cuff whose
+area says 156 mean. Dead ends: MD elastic on the sleeve's cuff line (`SetPatternPieceElastic`, total length 145,
+strength 100) gathered nothing and let the cuff slide onto the hand; a sleeve end drafted at 165 mm made a plain
+tapered tube with no blouse. Evidence: drapes k, n, p-t in reference/game/hello-owlie/md-jacket/.
+- Status: folded into the skill's references/pattern-drafting.md §4 and references/marvelous-designer.md §9 (2026-12-08)
+
+### 2026-12-07 · Drafting and draping · A front with no bust dart can't take a high crew neck
+A front with no bust dart can't take a high crew neck: at a 30 mm front drop the cloth above
+the bust crumpled at the neck and its flat neckline came out an S-bend that MD traced as five lines (53-58% sewn).
+42 mm hangs clean. Redraw a flattened neckline as one cubic, square to the shoulder and the centre front, at its
+length on the body (`neck_curve`), and snap a lofted strip's corners by spreading the columns between them, not by
+moving the nearest one (two columns met and folded). A band that looks twice as tall at the front is often the same
+band seen face-on down a sloping neckline: measure it before cutting it shorter.
+- Status: folded into the skill's references/pattern-drafting.md §4 (2026-12-08)
+
+### 2026-12-07 · Drafting and draping · MD writes each pattern piece with either winding
+MD writes each pattern piece with either winding: in the Hello Owlie jacket's OBJ
+the fronts, collar and cuffs came opposite to the back, band and sleeves. Turning the welded sheet by its majority left
+them inside out, so the thickness went outward and the lining was painted on the outside (dark patches, a chest
+band). `mdlib.garment` now turns each piece on its own and drops faces whose corners all weld onto another face (one
+did, and Blender's validator refused the export). Check: per piece, the outer layer's mean normal against the outward
+direction (+0.8 front and back alike).
+- Status: folded into the skill's references/marvelous-designer.md §9 and references/failure-modes.md (In game) (2026-12-08)
+
+### 2026-12-07 · Drafting and draping · The particle distance is the triangle budget when the drape is the mesh
+The particle distance is the game mesh's triangle budget when the drape is the mesh:
+at 6 mm everywhere the jacket came to 122k triangles; `SetParticleDistanceOfPattern` per piece, 18 mm for the body and
+8 for the narrow rib pieces, gave 13k (22.7k thickened). A coarse drape needs two things after it: paint by pattern
+piece, not by place (the HO_MDPiece attribute), and anything read as an angle round a limb read on the cloth
+smoothed first (40 passes): at the texel's own place it jumps at every fold and the stripe's edge came out jagged.
+- Status: folded into the skill's references/marvelous-designer.md §9 (2026-12-08)
+
+### 2026-12-07 · Skinning · A draped jacket takes the weights of a coat made for the game
+A jacket draped in the A-pose takes the weights of a coat made for the game, not the bare
+body's: the Hello Owlie MD jacket weighted from the live jacket's surface (Larian's coat, nearest point, evened over
+30 mm) halved its crossings with the crop top in the elf's and human's idle and walk (HUM idle 1,513 to 808, ELF 2,787
+to 1,161). The synthetic poses showed no difference (0-30 either way): only the game's loops told them apart.
+- Status: folded into the skill's references/skinning.md ("Sleeved tops") (2026-12-08)
+
+### 2026-12-07 · Tooling · A test item made in another tool, run through the outfit's own stages
+A test item made in another tool, run through the outfit's own stages: a copy of the workbench
+in which the new garment takes the old one's object names (the old kept hidden as live_*), and an env var
+(HO_JACKET_PROJECT) that sends the stages' maps, records and GLB to the test project. Nothing in the outfit's stages
+forks. Evidence: tools/make_hello_owlie_mdtest_workbench.py.
+- Status: folded into the skill's references/marvelous-designer.md §9 (2026-12-08)
+
+### 2026-12-07 · Drafting and draping · A stand collar on a jacket worn open is drafted to rise at its ends
+A stand collar on a jacket worn open lies flat at the front unless its ends are drafted
+to rise: the open fronts carry the band's ends about 50 mm forward of the neck and it leans out with them. On the Hello
+Owlie MD jacket a 20 mm rise changed nothing, 20 mm plus a neoprene (scuba) fabric barely; a 40 mm rise (quadratic
+toward the ends), the top edge 0.75 of the neckline's length and the front neckline dropped 35 mm instead of 42 stood
+it round the neck (drape x; `tools/hello_owlie_md_jacket_prep.py` collar-rise, collar-top, front-drop). The user had
+seen the flat one in game as "no actual collar ... no physical collar flap": a band that lies flat reads as paint.
+- Status: folded into the skill's references/pattern-drafting.md §4 and references/failure-modes.md (In game) (2026-12-08)
+
+### 2026-12-07 · Textures · Paint a zip from the mesh's real edge
+Paint a zip from the mesh's real edge, not from the nearest point of a line guessed from the
+pattern: on the MD jacket the guessed line left the edge over the bust and the zip vanished there in game ("The zip
+disappears around the bust area and then resume"). Found as the shortest path along the boundary edges between the
+outside and the rim, from the hem band's foot to the collar's top, and measured along it in 3D
+(`tools/texture_hello_owlie.py`). Evidence: projects/hello-owlie-jacket-md/review/textured-5/collar.png.
+- Status: folded into the skill's references/texturing.md ("Small hardware set into a surface") and references/failure-modes.md (In game) (2026-12-08)
+
+### 2026-12-07 · Modelling · A maker's badge on a studded belt goes under the hardware
+A maker's badge on a studded belt goes under the hardware: the user wanted the eyelets "punching
+through the badge" rather than the badge leaving a gap in the row (Hello Owlie 1.0.0.28).
+- Status: folded into the skill's references/straps-and-hardware.md §6 (2026-12-08)
+
+### 2026-12-07 · Working with the user · Splitting one costume into items that work apart cost more than it gave
+Splitting one costume into items that work apart cost more than it gave: on
+Harlequin, moving the garter to the shoes (1.0.0.20) left the harness slack without the stockings, which needed a
+thigh band (1.0.0.21), which left the shoes' strap looped round nothing (1.0.0.22). The user: "I prefer our original
+version ... instead of having to create all this extra hardware"; 1.0.0.23 put the garter back in the Motley, as in
+the source, and accepted that the items go together. When a split needs new parts to stand alone, name that cost
+before building it. Evidence: projects/harlequin-motley/review/audit.md (1.0.0.23); `create_harlequin_straps.py
+--thigh-band=1` keeps the band.
+- Status: folded into the skill's references/working-with-the-user.md and SKILL.md ("Working with the user") (2026-12-08)
+
+### 2026-12-07 · Drafting and draping · Without a bust dart, no high neckline under a stand collar either
+Without a bust dart, a jacket front can't take a high neckline under a stand collar
+either: on the Hello Owlie MD jacket a front drop of 20 or 28 mm folded the fronts over at the neck (drapes y, z); 35
+mm held. Bring the collar's seam up the neck with a dart or a shaped front, not with the drop alone.
+- Status: folded into the skill's references/pattern-drafting.md §4 (2026-12-08)
+
+### 2026-12-07 · Drafting and draping · Look at an unsewn seam end before moving cloth near it
+Look at where MD left a seam end unsewn before moving cloth near it: a collar end 3.7
+mm proud of the front was a one-vertex tab beside an unsewn 8 mm seam end; shifting the whole collar end opened that
+into a 21.5 mm slit in the edge (a painted zip lost its path there). Laying the one vertex back on the edge fixed it,
+1.5 mm off the line, as a vertex on the line makes a zero-area face that the export refuses
+(`create_hello_owlie_jacket_mdtest.py`, collar_ends).
+- Status: folded into the skill's references/marvelous-designer.md §9 (2026-12-08)
+
+### 2026-12-07 · Textures · Rib on a curved band is painted along the band
+Rib on a curved band (a stand collar) painted from world space fans and crosses; paint it
+along the band instead: the angle round the neck's axis times the band's radius, the wales straight up from the seam,
+inside as well as out (rib is folded double), with a stitched seam where it is sewn on (`texture_hello_owlie.py`).
+- Status: folded into the skill's references/texturing.md §2 (2026-12-08)
+
+### 2026-12-07 · Review · Each fresh-eyes pass finds the last faults fixed and a new, smaller set
+Each fresh-eyes pass on the Hello Owlie MD jacket (four on 1.0.0.28) found the last round's
+faults fixed and a new, smaller set; after the user's four were fixed, the rest went to the user for the game
+(projects/hello-owlie-jacket-md/review/audit.md, Independent review).
+- Status: folded into docs/garment-review.md §4 (2026-12-08)
+
+### 2026-12-07 · Game data · Body Type 2 (HUM_M) is not Body Type 1's base mesh
+Body Type 2 (HUM_M) is not Body Type 1's base mesh: 11,108 welded vertices and 27,934
+triangles against 9,562 and 24,100, and only 29% of HUM_F's UV positions recur, so body_map.py's vertex-for-vertex
+pairing can't carry a garment across; the same bone names, though. Elf/Drow, Half-Elf, Tiefling and Githyanki Male
+all fall back to Human Male, but the camp race maps give Githyanki Male its own vanilla visual. No HUM_M or ELF_M
+loops are extracted yet (projects/hello-owlie/review/body-type-m-plan.md §2, §3, §5).
+- Status: folded into docs/outfit-art-workflow.md ("Body Type 2 (HUM_M) against HUM_F") and the skill's references/other-bodies.md ("Each body at a glance", §2) (2026-12-08)
+
+### 2026-12-07 · Fitting · A body that is not the source's base mesh maps by warp and settle
+A body that is not the source's base mesh (HUM_F -> HUM_M) maps by warp and settle: the
+skeleton warp with --bone-scale, then rounds of closest-point projection whose displacement is smoothed over the
+source mesh before each move (body_map.py --surface). Hold the projection to hide regions only where their borders
+agree: held to its own region, HUM_F's neckline band squeezed to 0.08 and the waist sheared under the waistband;
+joined (torso, neckline, legs), median 0.59 mm off the target, 3 turned triangles above the soles. The output feeds
+refit_to_body.py unchanged (projects/hello-owlie/review/body-type-m-plan.md §9).
+- Status: folded into the skill's references/other-bodies.md §2 (2026-12-08)
+
+### 2026-12-07 · Game data · Masculine loops bend the knee further
+Masculine loops bend the knee further: HUM_M run up to 120 deg, ELF_M sprint 128 (HUM_F run
+95-101, sprint 117). HUM_M is moved by HUM_M_Rig and ELF_M_Rig, as HUM_F by its pair (anim_poses.MOTION_SETS).
+- Status: folded into docs/outfit-art-workflow.md ("Body Type 2 (HUM_M) against HUM_F") (2026-12-08)
+
+### 2026-12-07 · Fitting · A stiff boot on a larger foot moves as one larger size
+A stiff boot on a larger foot moves as one larger size: the foot's straight-line fit across
+(x, y) all the way up (--foot-blend above the boot), heights handing over from the foot's growth to the leg's own
+smoothed map (--foot-shaft=0.10,0.17 --shaft-heights=leg:0.05). Every piece is then a function of one transform, so
+nothing crosses (Hello Owlie boots on HUM_M: 0 pairs). Carrying fur and cord on the upper instead crossed (464 pairs),
+and letting the shaft out round the leg crossed the fur roll (65-86). Where the shin is the same length the shaft
+keeps its height on the leg (projects/hello-owlie-boots/review/audit.md, Body Type 2).
+- Status: folded into the skill's references/other-bodies.md §3 (Footwear) (2026-12-08)
+
+### 2026-12-07 · Tooling · refit_to_body.sole_rim misread a slab sole with few rings
+refit_to_body.sole_rim read a slab sole with few rings as 33.2 and -6.8 mm in turn (slices
+holding only the underside), bending the upper 5 mm a slice; such dips now take their neighbours' height (RIM_DIP).
+- Status: nothing to fold: fixed in the tool (RIM_DIP in tools/refit_to_body.py) (2026-12-08)
+
+### 2026-12-07 · Fitting · An elastic band on a thicker limb: its ring end moves as a hinge
+An elastic band carried onto a thicker limb grows in length, and its looped ends spread off
+the rigid ring they are sewn round (Hello Owlie's thigh band on HUM_M: 22 mm wider, ends 3 mm apart, 206 faces
+through the O-ring). Move the ring end as a hinge from its source places: ring, strap's turn and charm as one solid
+(Kabsch on the cloth round the ring), each loop and its rivet turned about its own wire's axis to meet the carried
+band, then blended back; keepers on the strap take the strap's best-fit motion; the whole end lifted along the ring's
+normal until nothing crosses the body (2 mm, the keeper's back wire). A rigid end with no hinge sank the band's
+corners 1 mm into the rounder thigh. Find the ring as its own island: region 42 also holds the rivets, and its PCA
+axes came out sideways (tools/fit_hello_owlie_garter_ends.py).
+- Status: folded into the skill's references/other-bodies.md §3 and references/failure-modes.md (Refit) (2026-12-08)
+
+### 2026-12-07 · Fitting · Hardware threaded on a strap rides the strap
+Hardware threaded on a strap (rings, hearts) rides the strap (--carriers=metal:strap with
+--rigid), not the body field: on the body field the hanger end's metal crossed the strap in 320 faces, carried 0.
+- Status: folded into the skill's references/other-bodies.md §3 and references/straps-and-hardware.md §5 (2026-12-08)
+
+### 2026-12-07 · Fitting · A sewn-on patch from a bust to a flat chest: carry it, then scale it back
+A sewn-on patch over a bust held rigid cuts a flatter chest (385 faces); carried as cloth it
+grows with the knit (66.5 x 91 -> 72.9 x 104.5 mm). Carry it, scale it back in the chest's plane about its centre, then
+move it along the chest's normal by the knit's height change under it (a ray onto the outer layer). Putting each
+vertex back at its own nearest-point gap crossed the knit (332 faces): the nearest point jumps between the knit's two
+layers (tools/fit_hello_owlie_top_m.py).
+- Status: folded into the skill's references/other-bodies.md §3 and references/failure-modes.md (Refit) (2026-12-08)
+
+### 2026-12-07 · Fitting · A hem carried from a bust to a flat chest keeps the bust's curve
+A hem carried from a bust to a flat chest keeps the bust's lower curve (16 mm higher at the
+front). Level it by the hem's foot (each 5 degree column's lowest point), the shift smoothed round the body over 30
+degrees and faded out above the band; read from each column's median height the shift jumped 5 mm between neighbours
+and the fold went ragged. Correct the gap afterwards as a smoothed field, never point by point (neighbours under the
+ribs share a nearest point). The navel is the front centre profile's one local minimum (HUM_F 1.176 m, HUM_M 1.219).
+- Status: folded into the skill's references/other-bodies.md §3; the navel heights in docs/outfit-art-workflow.md ("Body Type 2 (HUM_M) against HUM_F") (2026-12-08)
+
+### 2026-12-07 · Tooling · refit_to_body.face_regions read only DOR_Region; one weights report per body
+refit_to_body.face_regions read only DOR_Region, so --layers on another outfit (HO_Region) took
+the whole piece and failed; it now reads the face attribute named *_Region. skin_hello_owlie wrote stage4-weights.json
+for any body, so the HUM_M boots run overwrote Body Type 1's report; another body now writes stage4-weights-<body>.json.
+- Status: folded into the skill's references/other-bodies.md §6 (a report per body); the face_regions fix is in the tool (2026-12-08)
+
+### 2026-12-07 · Fitting · Tight shorts span the crotch notch row by row
+Tight shorts followed the body's front notch at the crotch (a V up the centre, 10-35 mm deep)
+and the seat's foot dipped into the cleft. Read horizontal sections, not front-to-back ones (the gusset itself was
+right there). The fix spans each row to its convex hull across the centre line, front and back panels as height
+fields y = f(x, z), in passes, never past the hull. Leave the fork rows alone: where a ray down the centre line misses
+the body (it passes between the thighs) the front really turns into the gap; spanning those pulled the walls into a
+cupped dimple. A slice-by-slice 3D hull push left bumps; a one-sided Laplacian fill barely moved (2 mm). Hold the hems
+still (mesh rings from the boundary) or the fringe sewn on them comes through (tools/fit_hello_owlie_crotch.py).
+- Status: folded into the skill's references/close-fitting.md §3 (2026-12-08)
+
+### 2026-12-07 · Fitting · Body Type 2 in tight shorts needs a modelled pouch
+Body Type 2 in tight shorts needs a modelled pouch: the base body has none (genitals are a separate
+mesh). Larian's HUM_M underwear stands only 5-10 mm proud of where the shorts lay; laid under the denim it read as a
+swollen lower belly, and following its facets made lumps. A smooth mound of its own reads right: 84 mm wide, 67 tall,
+16 mm proud at its fullest, its lower half rounding under, the gusset's floor held still [mine, the user's look pending].
+- Status: folded into the skill's references/close-fitting.md §3 and docs/outfit-art-workflow.md ("Body Type 2 (HUM_M) against HUM_F"); its size is still [mine] (2026-12-08)
+
+### 2026-12-08 · Fitting · An MD garment moves to another body by grading its pattern
+An MD garment moves to another body by grading its pattern, not by refitting its mesh. Carry
+each placed piece through the body map; its grade is the area-weighted stretch of that carry along the pattern's
+width and length (the triangle Jacobian against the pattern's u, v); MD simulates the piece at that size (shrinkage x
+grade) and drapes it again on the new avatar. Rib pieces keep their depth, only their round grows. Hello Owlie's jacket
+on Body Type 2: back 1.28 x 1.18, fronts 1.12 x 1.09, ribs 1.16-1.20 round; it read as the same jacket at once
+(tools/hello_owlie_md_jacket_prep_m.py, projects/hello-owlie-jacket/review/audit.md "Body Type 2").
+- Status: folded into the skill's references/other-bodies.md §3 (2026-12-08)
+
+### 2026-12-08 · UVs · A graded drape keeps its maps when the UVs come through the pattern
+The graded drape keeps the original's maps when its UVs come through the pattern: each face's place
+on its own MD piece (MD's per-vertex pattern coordinates), scaled back to the original piece's size by a similarity,
+takes the UV of the original face at that place. Self-sewn seams (a sleeve's underarm) need the face centre as a ref
+or the nearest pattern point jumps sides (401 flipped triangles); rims take an affine along the edge; knife the new mesh
+along the original's texture slits or faces span two islands (white flecks). A patch painted over a silhouette must
+grow with the grade (113 -> 142.5 mm) or the silhouette shows round it (tools/hello_owlie_jacket_uv_transfer.py).
+- Status: folded into the skill's references/other-bodies.md §3 (2026-12-08)
+
+### 2026-12-08 · Skinning · Carried weights fail where the new body differs most
+Carried weights fail where the new body differs most. Hello Owlie's jacket on Body Type 2,
+the live coat's weights carried by the body map: the cuffs crossed the wrist in every loop frame (fix: the cuffs take
+the bare body's), and fronts lying 4-10 mm over the crop top on a flat chest crossed it (fix: within 10-25 mm of the
+top, blend to the top's own weights). Jacket x top pairs 1,400-4,100 -> 11-660, body crossings 550-1,360 -> 94-813.
+A thigh share in the hem to follow the elf's sprint knee made every loop worse (skin_hello_owlie --jk-cuff, --jk-under,
+--jk-skin, --jk-thigh notes).
+- Status: folded into the skill's references/other-bodies.md §6 (2026-12-08)
+
+### 2026-12-08 · Fitting · A drape on a muscled body sinks into hollows that run up and down
+A drape on a muscled body sinks into hollows that run up and down it: the V between the trapezius
+ridges below the collar, the hollow before the armpit. A push to the horizontal convex hull (the tape-measure check)
+barely touched them (12.2 -> 2.6 mm hull depth, no change in the renders). An outward-only membrane does it: each
+vertex moves toward its neighbours' mean only where that is outward, 40 rounds, open edges and seams held, on the
+body pieces above the bust (create_hello_owlie_jacket_mdtest.py --span; review-D2 vs review-D3 close-collar-back).
+- Status: folded into the skill's references/modelling.md ("Bridging hollows on a finished shell"), references/marvelous-designer.md §9 and docs/garment-review.md §2 (2026-12-08)
+
+### 2026-12-08 · Export · UVs carried onto a re-draped mesh still fail the export's checks
+UVs carried onto a re-draped mesh pass the transfer's own checks and still fail the export's:
+folds at self-sewn seams and rims (corners already agree with their neighbours, so snapping does nothing; moving each
+corner to its island neighbours' mean opened 12 of 31), near-flat triangles whose sign the export reads (area 1e-11),
+n-gons concave in UV that the exporter's own split folds, and quads the knife left with three corners in a line (a
+zero-area triangle). Give the stubborn ones a 1-texel triangle of their own, split slivers on their other diagonal,
+drop loose vertices (tools/hello_owlie_jacket_uv_transfer.py, uv_unfold). The rest-crossing count the export expects
+is per body: the same by-design joints counted 320 pairs on HUM_F, 232 on HUM_M (export_hello_owlie.py TOP_J).
+- Status: folded into the skill's references/other-bodies.md §8 and references/failure-modes.md (Refit) (2026-12-08)
+
+### 2026-12-08 · Fitting · A long-sleeved jacket masks Shoulders; a pose check masks as the game does
+A jacket with long sleeves masks `Shoulders` (30) as well as `upperarm` and `lowerarm`, as Larian's
+clothing does. Hello Owlie's jacket left it drawn and Body Type 2's shoulder skin (half on the shoulder twist bone)
+came through behind each armpit in every loop (the user in game, 1.0.0.31). Weight blends round the armpit only made
+it worse (skin pixels 2,598 -> 15,234 and 25,612); the mask took it to 162, all neck and open front, both bodies, with
+no holes. Check first that the region lies wholly under the garment (ray along each vertex normal). And a pose
+checker's mask must be the game's: a box round the arms also hid region 30 and showed the fault as nothing
+(check_hello_owlie_poses.py now masks by region code; a cut-open body's inside test misreads points on the cut).
+Evidence: projects/hello-owlie-jacket/review/audit.md, "1.0.0.32".
+- Status: folded into the skill's references/other-bodies.md §5 and §6, references/skinning.md ("Sleeved tops"), references/failure-modes.md (In game) and docs/outfit-art-workflow.md (2026-12-08)
+
+### 2026-12-08 · Toolkit and release · In-game photos on Body Type 2: Echo Astarion
+In-game photos on Body Type 2: Echo Astarion (hireling, uuid in tools/ingame_photo/spots.json)
+on the camp spot, Karlach's orbit (2.7 / 1.05 / 0.95): at 2.4 m his hair touched the top of the crop band. Two run
+notes: the temporary facing item goes at spot - 4 * (sin yaw, 0, cos yaw), since + turned him to yaw -110.8; and the
+controller can be sent by copying controller.lua into the SE IO folder (bg3photo/) and running
+`load(Ext.IO.LoadFile("bg3photo/controller.lua"))()`, with `hotbar().DataContext` swapped for the HudIndicator
+widget when the controller layout is on. Evidence: projects/hello-owlie/publishing/ingame-2026-12-08/.
+- Status: folded into .claude/skills/bg3-ingame-photos/SKILL.md (models, step 6) (2026-12-08)
 
 ### 2026-12-08 · Cloth · A held band that rides the seat is what keeps the seat out of it (Kunoichi skirt)
 
@@ -9721,7 +9849,7 @@ hangs from the waist, multiplied the body crossings in every loop (run 0 -> 199 
 point or below its fold, never across the middle of the buttock, and measure a variant offline before building it:
 `tools/check_kunoichi_seat.py` counts the held and graded faces against the body in every loop.
 - Evidence: `docs/validation.md`, "Kunoichi 1.0.0.34"
-- Status: open (fold into cloth.md §4, the grade: where it ends on the body; in-game pick pending)
+- Status: folded into the skill's references/cloth.md §4 ("End a grade above the seat's fullest point or below its fold") (2026-12-08); the user kept the 12 cm grade, and the reshaped back (test D) ships from 1.0.0.36
 
 ### 2026-12-08 · Cloth · A free back that lies inside the body's colliders gets pushed out into pouches below the held edge (Kunoichi skirt)
 
@@ -9736,8 +9864,7 @@ plumb line, only about 12 mm further out than a real skirt's), so the game has n
 `projects/kunoichi/review/seat-colliders-section.png`. §3 of cloth.md says end the held part where the shape clears the
 colliders; a close back half-skirt never clears them, so its shape has to be moved to them.
 - Evidence: `docs/validation.md`, "Kunoichi 1.0.0.34"; the section drawing
-- Status: open (fold into cloth.md §3 and §7); the reshaped back (test D) passed in game 2026-12-08, human, elf and
-  tiefling, and ships from 1.0.0.36
+- Status: folded into the skill's references/cloth.md §3 ("A close panel that never clears the colliders is drawn on them") and §7, and references/failure-modes.md (In game) (2026-12-08); the reshaped back (test D) passed in game 2026-12-08, human, elf and tiefling, and ships from 1.0.0.36
 
 ### 2026-12-08 · Cloth · Moving a hanging panel onto the colliders: where the push starts, where it stops (Kunoichi skirt, test D)
 
@@ -9754,4 +9881,1039 @@ things the first tries taught:
 - Leave what lies on the cloth alone. The fan's foot and its cord's tails rest on the panel's top: pushed under them the
   cloth went through them (773, then 71 pairs). The cloth within 6 mm of them stays and the push fades in over 20 mm.
 - Evidence: `docs/validation.md`, "Kunoichi 1.0.0.35"; `projects/kunoichi-clothes-d/review/audit.md`
-- Status: open (fold into cloth.md §3 with the entry above); D passed in game 2026-12-08 ("yes D is better")
+- Status: folded into the skill's references/cloth.md §3 (2026-12-08); D passed in game 2026-12-08 ("yes D is better")
+
+### 2026-12-08 · Cloth · How a long back that hangs to the calf is built (Eternal Queen's Artoria Dress and Frost Queen Outfit)
+The user's examples for the Harlequin Body Type 2 greatcoat ("a long back end dress that drapes to the ankles"). Both are
+in the `eqlngerie` pak, not `qmdrss`. Measured on the meshes (rest pose, z above the floor):
+- The long back is its own mesh, apart from the fitted bodice, and open at the front. Artoria's cape is one sheet round
+  about 250 degrees with a back slit to z 0.85; Frost's skirt is four separate panels with gaps between them. The legs
+  never push on one closed tube.
+- Free from the hip down: Artoria's paint ramps 0 > 0.5 > 1 over z 1.079 > 1.055 > 1.005 (hip joint 1.015, level all
+  round); Frost's is a hard 0/1 step 13-23 cm below the hip. Above that, skinned only.
+- Room for the legs at rest: about 5 cm off the body at the hip, 8-13 at mid-thigh, 13-16 at the knee, 19 at the hem;
+  Artoria's back is 0.70 m wide at the hem.
+- Weights spread over both legs evenly: Root_M + hip twist 01 at the hip, hip twist 02 L/R about half each at mid-thigh,
+  Knee L/R about half each at the hem. No extra bones, no colliders of their own.
+- Cloth settings, identical in both mods and every panel: AnimDriveSpringForce 25, AnimDriveDampingForce 0, Damping 0.02,
+  Friction 0.1, stiffness 1, SolverFrequency 30, StiffnessFrequency 200, no wind. Artoria's proxy is the drawn mesh;
+  Frost's are single sheets at half the vertices.
+- Both hems sit at mid-calf (z 0.27-0.31) as built; neither reaches the ankle in the mesh.
+- Evidence: `projects/harlequin/reference/bt2/pack/example-long-backs.png`; numbers in the scratchpad study reports (not
+  kept); extract in `reference/game/mods/eqlngerie-1207/` (ignored)
+- Status: open
+
+### 2026-12-08 · Tooling · A faceless head for the male body views: the game's character-creation mannequin
+The HUM_M reference body stops at the neck (168.4 cm) and there is no body sheet with a head, as HUM_F has. The game
+ships a faceless head: `Generated/Public/Shared/Assets/Characters/_Anims/_SharedAssets/SHARED_CC_Mannequin/_Male/
+Resources/HUM_M_NKD_Head_Mannequin.GR2` (Models). Extracted and converted to
+`reference/game/bodies/HUM_M/HUM_M_NKD_Head_Mannequin.glb`, it sits on the body in its own frame with no moving.
+`tools/refpack_body_views.py --head=<glb>` adds it. At 2048 x 2560, 1.2 px/mm, mid 94 cm the arms fit (the fingers
+were cut at 1.25). The first painted front kept the crown, sole and hand tips within 4 mm.
+- Evidence: `reference/game/harlequin-bt2/refpack/in/body-front-2048x2560.png`, `projects/harlequin/reference/bt2/pack/front-on-body.png`
+- Status: open
+
+### 2026-12-08 · Skinning · A belt stack moves as one: one weight field round the waist, the buckle rigid
+On the Body Type 2 trousers each new piece first took its weights from the four trouser vertices nearest it. The belt
+lies 5-8 mm out, its tip and the buckle further, so each layer read slightly different weights: the rigid buckle
+crossed the belt in every idle frame (68 triangles), the tip crossed the belt through the run. The fix: one field by
+angle round the waist, the trousers' weights under the band's centre line in 96 bins, smoothed round. The waistband,
+belt, tip, keeper and loops all read it by angle, so layers at one angle move with the same transform and keep their
+spacing. The field is held at its front value over +-25 deg and blends back over 20 more (stiff leather and the
+buckle). The buckle takes that one set. The trousers blend from their own weights to the field over 15 mm under the
+band. After it: belt x buckle none, belt's own crossings only in two sprint frames per rig, and the trousers' own
+crossings equal those of Larian's untouched Pants_D, pose for pose.
+- Evidence: `tools/create_harlequin_m_trousers.py` (FIELD, field_at), `projects/harlequin/review/bt2/trousers-r2` (before) and `trousers-r3` (after), `baseline-pants-d/`
+- Status: open
+
+### 2026-12-08 · Fitting · A band over a low-poly garment: its chords cut the garment's facet ridges
+`ml.limb_band` reads the surface under it along rays and sets its inner face `gap` off. Over Larian's trousers (columns
+of facets about 13 deg apart) the band's flat faces between two rays cut through the ridge where two facets meet: a
+0.4 mm gap left 245 crossings at rest, at the sides. Two things cleared them: a 1.0 mm gap, and drawing the 18 trouser
+vertices that still reached within 0.5 mm of the band's inner face in to it (hidden under the band, which holds the
+top in anyway). Also: extruding "all boundary edges" for a turned waist facing caught the ankle hems as well; pick a
+cut's edges by where they are.
+- Evidence: `tools/create_harlequin_m_trousers.py` (BAND_GAP, trousers_drawn_in_under_band), `projects/harlequin/review/bt2/stage3-trousers.json`
+- Status: open
+
+### 2026-12-08 · Tooling · Pose-check a garment cut from Larian's against Larian's as it ships
+The Body Type 2 trousers carry Larian's Pants_D below the belt. `tools/check_harlequin_m_poses.py item=baseline` runs the
+same poses on the unmodified Pants_D, so the trousers' own crossings in hip flexion (sit 138, run 76) read as Larian's
+residue (126, 76), not as a fault of ours, and the body crossings as fewer than the original's. Run the baseline whenever
+a piece starts from a game mesh.
+- Evidence: `projects/harlequin/review/bt2/baseline-pants-d/`, `trousers-r3/audit-poses-*.json`
+- Status: open
+
+### 2026-12-08 · Fitting · Trousers that hang: each leg as the upper envelope of its profile, eased, kept back behind the knee
+Larian's slim HUM_M Pants_D follows the knee's hollows and the calf like leggings (two garment reviews). The user picked
+"ease below the thigh" (B). What worked: round each leg's own straight axis, in 48 angle bins, take the upper envelope
+(concave hull) of radius over height from the hem to mid-thigh, add ease (4 mm at the knee, 7 at the hem), move vertices
+only outward, and fade back to the original over the top of the thigh. The leg reads as a tapering column. At full push
+the bridged cloth behind the knee folded into itself when the knee bent, and the inner calves met in the run: crossings
+in the run rose from 76 to 183. Keeping 80% of the push off behind the knee and 50% off the inner side brought the totals
+back near Larian's (1,387 against 1,215). The whole-pelvis hull above the fork can go only 5 mm before the crotch folds.
+- Evidence: `tools/create_harlequin_m_trousers.py` (leg_column, KEEP_BACK, KEEP_INNER), `projects/harlequin/review/bt2/trousers-r6/`
+- Status: open
+
+### 2026-12-08 · Fitting · Trousers tucked into boots: taper the leg inside the shaft, and let it move with the boot
+On the Body Type 2 riding boots the shaft stood 6 mm over the eased trouser column (the user's B) and read as a bucket on
+Larian's narrow ankle (boots r3). The source shows the legs tapering into the shafts. What worked: below the boot top the
+trouser leg is drawn in to 4 mm off the shin, blended back to the column over 10 cm above it; the shaft then stands 6-13
+mm off it at the sides and back. Inside the boot the legs take the boot's weights (the pieces file holds them by the
+shaft), blended back above its top: on their own the hem followed the shin, the heel counter the foot, and the hem came
+5.8 mm through the shaft's back in the run. Read the boot's weights from 10 nearest points, not 4: with 4, the hem's
+turned facing and the wall read different weights where Larian's change fast and crossed each other (+94 in the elf run).
+- Evidence: `tools/create_harlequin_m_trousers.py` (tuck, boot_w), `projects/harlequin/review/bt2/boots-r4/trousers-poses/`
+- Status: open
+
+### 2026-12-08 · Modelling · A game boot whose upper folds over itself: keep its foot, loft a new shaft from the cut
+Larian's HUM_M_ARM_Footwear_Leather_C folds over itself at the instep (13-14.5 cm, where its own strap sat) and laps a
+vamp overlay to a lip over the toe. Moving its vertices out (a radial let-out, then a hull) left the folds and creased the
+shaft. What worked: cut it level at 7.5 cm, keep the foot (Taubin-smoothed, 12 passes, to melt the overlay's step), and
+loft the shaft as rings at even angles round the leg's axis, each radius the largest of the old upper's outer surface
+(ray cast inward from outside, so folds vanish), the trousers + 6 mm and the body + 5 mm; then `ml.fit_above` with few
+passes. Zip the first even ring to the cut edge's own points by angle. 24 passes of `fit_above` carried the instep's large
+radius up the shaft and rounded it out to 12-26 mm off the trousers; 4 passes kept it 6-13 mm. Rings at the cut edge's
+uneven angles showed as vertical creases. Update (r7): cut on a plane tilted down to the back (7.5 cm at the instep, 2
+cm at the heel), each ring's heights from the cut edge's own: below a level cut the counter was still Larian's, 1-3
+points per 45 deg x 1 cm, and stayed lumpy through two reviews. Pushing it out onto a smooth field (`fit_above` round the
+axis) bridged the hollows but not the shading; splitting its long edges, then smoothing, crumpled it. Measure the point
+density of a kept region before trying to smooth it.
+- Evidence: `tools/create_harlequin_m_boots.py` (Z_JOIN, Z_JOIN_BACK, join_d, RING, SHAFT_PASSES), `projects/harlequin/review/bt2/boots-r4/`, `boots-r7/`
+- Status: open
+
+### 2026-12-08 · Footwear · A heel under a flat game foot: lift the shell onto the sole, and lay the sole under the shell's chords
+The body's foot stays flat on the floor, so a 35 mm heel comes out of the heel cup: the shell's bottom edge is lifted
+onto the sole's top, faded out over 9 cm. The sole is a loft along the foot from the shell's bottom edge plus a 3 mm
+welt: take that outline from the edge's own segments (sorted by angle round its middle, the arch's outline crossed
+itself and the sole came out narrower than the shell). Larian's bottom edges run up to 28 mm and cut the sole's curved
+top as chords by 0.7 mm; splitting them left fans of dents in the heel cup. Instead set the sole's top at each station
+under the lowest edge chord there, 0.4 mm off. Weight the sole from the shell's bottom edge, nearest in plan, and smooth
+the shell's weights over the foot and ankle (6 passes): the instep's folds in the run and the strap's crossings went.
+Wind a loft's two end caps opposite ways: one wound inward showed as a slit up the back of the heel. Update (r6): weight
+each sole point from the nearest point on the bottom edge (its two ends blended), not the nearest 3 edge points: those
+parted the sole from the long edges' middles over the forefoot in the sprint (a line of daylight; crossings 54 to 6).
+Keep the welt off the heel block (0.6 mm there, 3 mm from 25 mm in front): a 3 mm welt round the heel read as a ledge.
+- Evidence: `tools/create_harlequin_m_boots.py` (z_top, sole_part, sole_w, WSMOOTH, HEEL_WELT), `projects/harlequin/review/bt2/boots-r4/audit-poses-*.json`, `baseline-leather-c/`
+- Status: open
+
+### 2026-12-08 · Hardware · A buckle must fasten: the strap rises through the frame and over the chape's bar
+Two reviews of the Body Type 2 boots' ankle buckle: first the prong bowed (it followed the band's curve: build it as a
+straight rod in space) and the keeper read as a folded sheet with wings (make it a closed loop round strap and tab, its
+underside in the gap under the tab); then "nothing fastens": the frame lay on an unbroken strap. As made: the chape (tab)
+folds round the bar the prong hinges on; the strap comes in under the far bar, rises through the frame, goes over the
+chape's bar and the chape, and into the keeper; the prong shows from the strap's hole to its one tip on the far bar, its
+hinge end hidden under the strap (a flat end there, not a second point). In lift terms: strap at 0 under the far bar,
+up to the frame's top + 0.4 mm by the chape bar, down onto the chape before the keeper. Rest crossings 0.
+- Evidence: `tools/create_harlequin_m_boots.py` (strap_lift, PRONG_HOLE, the keeper's rect), `projects/harlequin/review/bt2/audit-boots.md` (passes 1-2)
+- Status: open
+
+### 2026-12-08 · Modelling · A waistcoat over Larian's shirt: its own panel, the shirt pressed under it
+The Body Type 2 Harlequin waistcoat is its own panel (a grid round a smooth torso axis, cut by fields: pointed hem, U
+armholes, back neck, V fronts), not Larian's shirt grown outward: grown, it copied every fold of the shirt. Its floor is
+the tape line + 1.5 mm over the shirt, the trousers, the belt + 1.5 mm, and by its edges the shirt itself, so the shirt
+comes out from under an edge without a step. The shirt is pressed 1 mm under the panel's inner face. Five things it
+took: (1) read the floor off the shirt *without its sleeves* below the armpit: the sleeve's inner side is within 3 cm of
+the body's side, and the waistcoat stood 2-3 cm off the shirt there; (2) put the armhole's bottom under the shirt's
+underarm (5.5 cm under the body's armpit; Shirt_B's underarm hangs 2.5-3 cm under it) and make it a U (z to the 4th),
+not an oval: an oval's narrow bottom reached into the armpit hollow (601 crossings to 28); (3) over the shoulders keep the
+panel off the shirt's nearest face, not along rays from the axis, which run along the shoulder and miss Shirt_B's sharp
+crease there; (4) smooth the torso axis over about 4 cm: over 1.5 cm it wobbled 8 mm and the back rippled by as much;
+(5) look at sections (a plane through the armpit, plotted) before guessing: two rounds of guesses missed what one
+section showed.
+- Evidence: `tools/create_harlequin_m_shirt.py` (shirt_nosleeve, f_arm, ARMHOLE_DROP, the shoulder keep-off, cy smoothing), `projects/harlequin/review/bt2/stage3-shirt.json`
+- Status: open
+
+### 2026-12-08 · Tooling · Larian's garments cross themselves: order the loose parts (ml.order_layers)
+Shirt_B crosses itself in 229 pairs at rest, 173 of them its two placket strips sunk through the front; cuffs and collar
+are layers laid through each other too. `mdlib.step_back` on the whole shirt made it worse (318 to 2,669). What worked
+(`meshlib`): `order_layers` puts each loose part wholly on the side of the part under it that most of it is already on
+(the side decided once; the round with the fewest kept), `untangle_parts` steps apart folds within one part, and
+`smooth_crossings` relaxes what neither clears; alternated, 270 to 0. Also: a shirt tucked into trousers must be held
+inside their facing at its own height and up to 2 cm above (the wall slopes in toward the top); probes lower down let it
+out through the rim (313 crossings to 0). Read the trousers' top per bin as the highest of three neighbouring bins, not
+their mean (1.4 cm low).
+- Evidence: `.claude/skills/bg3-outfit-blender/scripts/meshlib.py` (loose_parts, order_layers, untangle_parts, smooth_crossings, cut_by_field), `tools/create_harlequin_m_shirt.py`
+- Status: open
+
+### 2026-12-08 · Design · A cravat can't go under a game shirt's open spread collar: give the shirt a standing collar
+Larian's `HUM_M_CLT_Shirt_B` has an open spread collar: a stand and a fall in two low-poly loose parts (154 and 391
+vertices) whose points run down a narrow V. A cravat band has to pass between the stand and the fall, and there was no
+room: every placement (lifted, pressed, cut away under the fall, a round cord in place of a folded band) left about 300
+crossings or fins at the V's edges, and the fall's faces each span the whole fall, so it can't be cut by faces. After a
+long grind the user said "just do whatever you feel is easier". Dropping the two collar parts and sewing on a plain
+standing collar (`HQM_Collar`: a band 3 mm thick, 22-34 mm tall, on a straight inner line 2 mm off the largest neck)
+cleared it in two runs: the band wraps over the collar with nothing above it. Lessons: (1) a design detail the base mesh
+can't hold is a design question, not a fitting one; offer the change after the third failed fix (memory: stop and
+report when grinding); (2) at the back the shirt's neckline lies on the neck while the collar's base is a few mm higher,
+and from behind the gap shows the inside of the shirt (the body is masked there): sewing the collar over the outside of
+the edge crossed the shirt in front, while lowering the band 6 mm to cover the seam worked (sections at 90-225°).
+- Evidence: `tools/create_harlequin_m_shirt.py` (the collar block, SEAM, SEAM_IN), `tools/create_harlequin_m_cravat.py` (ZC, section/band_fit), `projects/harlequin/review/bt2/top-r2/`
+- Status: open
+
+### 2026-12-08 · Fitting · Place a band round a neck by section, not by rays
+Rays out from the neck's axis meet the collar's layers in an order that changes with height, so the "first gap wide
+enough" rule put the band between layers or inside them. What worked: for each column cut the shirt, collar and
+waistcoat triangles with the half-plane at its azimuth (a, r, z about the neck's centre), mark each cell of an (r, z) grid
+with the first surface straight above it, and search placements of the band's section (centre, tilt, length) that are
+GAP clear of every segment and lie in the cells allowed (here: nothing above, outside the neck); score by radius plus
+distance from the wanted height, then smooth round the neck with the same test. The knot's back must clear the fullest
+neck over its whole height and ±15°, not the neck at its centre (a 3.5 mm dig at the throat's side).
+- Evidence: `tools/create_harlequin_m_cravat.py` (section, band_fit, yk_front)
+- Status: open
+
+### 2026-12-08 · Tooling · Cap weights at 4 after blending another garment's in
+The shirt's tucked tail blends the trousers' weights into Shirt_B's: 154 vertices ended with 5-6 bones, which Divine
+drops. Cap each vertex at its 4 strongest and renormalise at the end of the script that blends (`create_harlequin_m_shirt.py`,
+`shirt_weights_limited_to_4`), and read the garment check's influence line on the joined item, not on the pieces.
+- Evidence: `projects/harlequin/review/bt2/top-r2/log-check.txt`
+- Status: open
+
+### 2026-12-08 · Tooling · Larian meshes split by subdivision can export zero-area triangles; blended weights drift off 1
+
+Harlequin Suit, Body Type 2, first export: the garment check failed on 6 zero-area triangles in Larian's shirt cuff and
+on 9 vertices whose weights summed to 0.9987-0.999. The triangles were quads with three corners in a line (an edge split
+earlier, its midpoint now a corner); the exporter split them through the straight corner. Split each such quad from its
+middle corner before export (`tools/create_harlequin_m_shirt.py`, "collinear"). The weights: renormalise every piece as
+the last step of the last script that blends weights (`tools/create_harlequin_m_cravat.py`, "renormalised"), not at
+export. Also: `tools/make_lods.py` needs `body=HUM_M` for a Body Type 2 item (it defaults to HUM_F).
+
+### 2026-12-08 · Working with the user · No garment to cut from: build it in MD first (standing rule)
+
+The user's rule: when neither the game nor a mod has a similar garment to start from, draft, sew and drape the piece in
+Marvelous Designer, then fit it. Don't generate it in code round the body. Evidence: the Harlequin Body Type 2
+waistcoat (`tools/create_harlequin_m_shirt.py`, a grid of rays off the shirt, armholes and neck cut by fields) came out in
+game 1.0.0.24 with squared armholes, a thin shoulder strap and the chest standing off the shirt. Each fix for
+pose crossings narrowed the strap further. At intake, name the route for each piece (cut from Larian's X, cut from
+mod Y, or MD) and don't rule MD out to save time. Memory: md-for-construction. To fold into `references/stages.md`
+(intake) and `marvelous-designer.md`.
+
+### 2026-12-09 · Drafting · Take shoulder balance across the tape loop's origin
+
+The first Harlequin BT2 waistcoat draft put the back's neck and shoulder tip at −738 and −641 mm on the flat
+pattern. The ring's origin lay between the chest and shoulder, so direct arc subtraction counted the long way
+around. Signed shortest-arc subtraction gave +314 and +273 mm. Four flat pieces then passed the crossing and
+seam-length checks, with 100.3 mm shoulders and at most 1.0 mm between seam partners. Sampling through the shirt
+from the side also caught the torso where the sleeve ended and kinked the front armhole. Use a cubic square to
+the side and shoulder seams, sized from the measured shoulder balance and sleeve clearance.
+- Evidence: [drafting code](../tools/harlequin_m_md_waistcoat_pattern.py#L291), [pattern sheet](../projects/harlequin/review/bt2/wc-md-r1/pattern-sheet.png)
+- Status: open
+
+### 2026-12-09 · Harlequin BT2 waistcoat · First sewn MD fitting
+
+MD split one centre-back sewing line during import. Mirroring the intact back half in MD gave a full 474 mm join. Five short internal tacks held the button positions through simulation. Between frames 300 and 600 the most any vertex moved was 0.08 mm.
+
+Stopped at the first sewn fitting. The shoulder seams measured 95.3 and 96.5 mm. The armholes missed their fitted ovals by 6.0 and 6.4 mm at worst. The central upper chest stood up to 10.1 mm off the shirt. The avatar collision offset was 3 mm. For the second fitting, reduce the collision spacing, true the armhole curves against the settled cloth, then remeasure the chest, strap widths and hem points. The proposed recut and lower spacing still need a trial. Build 1.0.0.24 contains the previous waistcoat.
+- Evidence: [local MD project](../reference/game/harlequin-bt2/md-waistcoat/run-mirror-back/waistcoat-md-mirror-back.zprj), [frame 600 measurements](../reference/game/harlequin-bt2/md-waistcoat/run-mirror-back/drape-mirror-back-600-fit.json)
+
+### 2026-12-09 · Fitting · Check side-seam ends and the belt separately
+
+In the first Harlequin BT2 waistcoat drape, the side-seam distance peaked at 3.75–3.76 mm where the registered
+back edge ran past the front at one end. Measuring nearest points in both directions gave 0 mm at the 95th
+percentile and throughout the seam after trimming 5 mm from each end. The thin cloth had no triangle crossings
+with the shirt, collar, body, trousers, waistband, buckle or neck. It crossed the belt in 92 triangle pairs,
+concentrated at the hem. Check the belt when choosing collision spacing and lowering the front points.
+- Evidence: [first fitted OBJ](../reference/game/harlequin-bt2/md-waistcoat/run-mirror-back/drape-mirror-back-600.obj), [seam measurements](../reference/game/harlequin-bt2/md-waistcoat/run-mirror-back/drape-mirror-back-600-fit.json)
+
+Lowering the avatar offset from 3.00 to 0.55 mm and the cloth collision thickness from 0.75 to 0.50 mm on the
+same cut brought median chest clearance from 4.04 to 1.59 mm, but caused crossings with the shirt (98 triangle
+pairs), collar (231), waistband (14) and belt (563). The waistcoat still missed the fitted armhole ovals by up to
+6.2–6.5 mm. Use the pattern to fix the armholes and check all the collision layers before choosing the spacing.
+- Evidence: [saved low-spacing project](../reference/game/harlequin-bt2/md-waistcoat/run-clearance-r2/low/waistcoat-low.zprj), [fit measurements](../reference/game/harlequin-bt2/md-waistcoat/run-clearance-r2/low/drape-600-fit.json)
+
+### 2026-12-09 · Drafting · Recut the front armhole at its measured pattern stations
+
+Tracing the settled armhole back to its flat UVs exposed two separate faults in side profile: a 5–6 mm pinch
+near 50 mm from the underarm and a 6 mm bulge near 145 mm. The second cut adds cloth approaching the front
+shoulder, reshapes those two stretches, lifts the bottom of the V by 5 mm on the flat cut and lowers each flat
+tip by 5.5 mm. Shoulder endpoints and the 100.3 mm shoulder seams stayed fixed, the back pieces stayed identical,
+and the nine structural seams and five closure tacks kept their matches. The first drape's front dart legs had
+coincident vertices through the hem. The dark spot by the seam is too small to be an open dart or a hem notch.
+- Evidence: [recut code](../tools/harlequin_m_md_waistcoat_pattern.py#L688), [draft measurements](../reference/game/harlequin-bt2/md-waistcoat/pattern-r2/measurements.json)
+
+At the original 3.00/0.75 mm collision spacing and 8 mm particle distance, the second cut put both V edges and
+both front points within 5 mm of the pack and kept all five button tacks aligned. The front shoulder sections
+became wider than the seam in all six measured planes. The largest oval errors moved from the fronts to the
+backs and measured 4.84 mm on the left and 6.15 mm on the right. The shirt and collar cleared, but 17 cloth
+triangles met the belt in 97 pairs, concentrated in the left front and right back near the hem. The trial at
+2.50/0.75 mm on the first cut also crossed the shirt and belt.
+- Evidence: [second cut MD project](../reference/game/harlequin-bt2/md-waistcoat/run-recut-r2/waistcoat-md-recut-r2.zprj), [fit](../reference/game/harlequin-bt2/md-waistcoat/run-recut-r2/drape-600-fit.json), [intersections](../reference/game/harlequin-bt2/md-waistcoat/run-recut-r2/drape-600-details.json)
+
+Dropping the second cut's particle distance from 8 to 5 mm increased the cloth from 25,317 to 64,707 triangles.
+Belt crossings went from 97 pairs on 17 cloth triangles to 70 pairs on 24 triangles. The cloth began clear at
+both resolutions. Each set of contacts appeared by frame 100 and held through 600. The sewn dart lips stayed
+coincident while the nearby pucker shifted side and height. Keep the darts and test the belt edge in the solver.
+- Evidence: [5 mm trial](../reference/game/harlequin-bt2/md-waistcoat/run-recut-r2-pd5/trial.json), [intersections](../reference/game/harlequin-bt2/md-waistcoat/run-recut-r2-pd5/drape-600-details.json)
+
+On three of the belt's closed components, cloth faces crossed the hard edge with their vertices still outside.
+Padding the upper 12 mm of the belt collision mesh by up to 1.7 mm up and 2.1 mm out kept the actual belt as
+the measurement surface. At 8 mm particle distance it cleared the right back and the keeper and reduced belt
+crossings to 26 pairs on six cloth triangles by the left front loop and free tip. Chest and armhole measurements
+were nearly identical to those from the unpadded trial. The remaining dimple is at that left-front contact.
+- Evidence: [collider dimensions](../reference/game/harlequin-bt2/md-waistcoat/run-recut-r2-belt/belt-proxy.json), [belt contacts by piece](../reference/game/harlequin-bt2/md-waistcoat/run-recut-r2-belt/belt-hit-components.json)
+
+The third cut shifted only the upper back armholes, peaking just over 31 mm behind each shoulder seam and
+tapering over 68 mm. With the same padded collider it left the maximum oval errors at 4.90/6.18 mm and raised
+the belt count to 50 pairs, including contact near the rear loop. Keep the second cut with the padded belt as
+the fitting checkpoint. Measure the remaining high point on the right against the actual sleeve before another
+recut. The concentrated left-front pucker also needs
+to clear against the real belt before turning the thin drape into a finished garment.
+- Evidence: [third cut fit](../reference/game/harlequin-bt2/md-waistcoat/run-recut-r3/drape-600-fit.json), [contacts by piece](../reference/game/harlequin-bt2/md-waistcoat/run-recut-r3/belt-hit-components.json)
+
+The user looked at the second cut in Marvelous Designer on 2026-12-09 and said, "Looks natural. I see no
+obvious problems." Carry that outline and drape into the finished waistcoat. Check sleeve and belt clearance
+as part of fitting the game mesh to the approved shape.
+- Evidence: [visual approval in the fitting audit](../projects/harlequin-suit/review/audit.md#marvelous-designer-waistcoat-fitting-2026-12-09)
+
+### 2026-12-09 · Fitting · Check the cravat when replacing the waistcoat
+
+The approved thin MD drape cleared the workbench shirt and standing collar at rest. The MD avatar did not
+include the cravat. In the actual suit, the cravat met all four panels at its band (748 triangle pairs) and
+one front at the tail (34 pairs). Fit the cravat to the replacement waistcoat before taking the old top's fit
+as evidence. The belt still meets the left front in 26 pairs on the thin export.
+- Evidence: [approved drape export](../reference/game/harlequin-bt2/md-waistcoat/run-recut-r2-belt/drape-recut-r2-belt-600.obj), [original suit audit](../projects/harlequin-suit/review/audit.md)
+
+The first Blender import welded the named MD seam edges and kept the front lap separate, with 2 mm cloth
+and closed turned edges. More than 95% of the cloth sample points kept their original positions. Local lifts
+at the belt and lap reached 4.18 mm and 2.32 mm. The finished shells cleared the belt at rest, and the five
+button shanks reached through to the underlap while the domes stood clear. Use a section to distinguish a
+button's intended join from clipping. The trial cravat still crossed the shell and needed refitting.
+- Evidence: [first Blender fit](../reference/game/harlequin-bt2/md-waistcoat/fit-game-r1/fit-evidence-r1.json), [button and hem sections](../reference/game/harlequin-bt2/md-waistcoat/fit-game-review/section-gaps-r1.log)
+
+Raising the cravat band cleared most of the new waistcoat but left 68 crossing pairs. Keeping its section angle
+fixed while shifting radially and vertically left one section with no fit. Tilting its existing rolled sections
+cleared all 1,526 rest pairs with the waistcoat while keeping the 6 mm band, and bringing both tails forward
+cleared the V. The knot stayed fixed. The band now sits a median 5.0 mm off the collar, up from 2.6 mm, so
+check its support and its remaining rear-neck contact under the game's animation.
+- Evidence: [translation fit](../reference/game/harlequin-bt2/md-waistcoat/fit-game-r1/fit-evidence-r2.json), [rolled-section fit](../reference/game/harlequin-bt2/md-waistcoat/fit-game-r1/fit-evidence-r4.json)
+
+In the 64 game samples, the rolled-section fit cleared both tails and left neckband contact in 18 frames. The
+visible sprint nick at the nape came with self-crossings in the band. Giving each 26-vertex band section a
+single shared set of weights cleared its self-crossings in every tested frame. Taking weights from the collar
+alone increased contact with the waistcoat. The tails and knot also had separate weights across a visible
+attachment gap: the tail ends stopped 0.56–0.59 mm short even on the original suit.
+- Evidence: [pose report](../reference/game/harlequin-bt2/md-waistcoat/fit-game-r1/motion-r4), [band weight trials](../reference/game/harlequin-bt2/md-waistcoat/fit-game-r1/band-motion-variants.log), [cravat sections](../reference/game/harlequin-bt2/md-waistcoat/fit-game-review/r4/cravat-attachments-r4.log)
+
+The fifth Blender trial shares one weight set across each folded band section and anchors both tails in the
+knot with its weights. The two tail joins stay seated in all 81 checks. The sharper nape crease is gone in the
+sprint close-ups. The remaining contacts are on the band alone in sprint, up to 2.4 mm at the human collar and
+1.4 mm at the human waistcoat. The worst elf waistcoat reading is 0.7 mm. Keep the settled waistcoat as the
+reference when adjusting the cravat's cut. A weight change can preserve the roll's profile and still leave a
+collision where two shapes need more room.
+- Evidence: [game pose results](../reference/game/harlequin-bt2/md-waistcoat/fit-game-r1/motion-r5), [independent join and crossing probe](../reference/game/harlequin-bt2/md-waistcoat/fit-game-motion/cravat-independent/r5-probe/r5.json)
+
+The user chose a local narrowing of the cravat at the crossing to preserve the approved waistcoat outline.
+- Evidence: [fitting audit and posed sections](../projects/harlequin-suit/review/audit.md#fifth-blender-trial)
+
+Humans and elves caught opposite edges of the same rolled section. Shortening the straight part of the cloth
+between the two rounded ends gave 4.75 mm of relief on the lower edge and 1.50 mm on the upper edge at the right
+shoulder. Two separate upper-edge tapers of 3.75 mm and 3.25 mm cleared the collar. The folded thickness stayed
+6 mm. All 81 samples cleared the other layers and kept both tails in the knot. The former human sprint crossing
+now has 0.23 mm of measured clearance in the section, so check that spot again when the mesh is in game.
+- Evidence: [taper script](../tools/fit_harlequin_m_cravat_motion.py), [posed sections and measurements](../reference/game/harlequin-bt2/md-waistcoat/fit-game-motion/cravat-independent/verify-narrow/r6/strain-clearance.txt)
+
+### 2026-12-09 · Fitting · Judge an MD drape's symmetry by mirroring, and look at what is under it
+
+The user on the Harlequin BT2 waistcoat: armholes need not be "true ovals" (that was my target, not theirs); the
+point is a garment made as its own object, and left and right holes that differ are suspect. Mirror one hole onto the
+other instead of fitting ellipses. The flat pattern's armholes were identical; the draped ones differed by median
+2.1 mm, worst 6.8 mm, right where the shirt under it was 7.2 mm off its own mirror (Larian's HUM_M_CLT_Shirt_B: up to
+12.8 mm). An MD drape at 3 mm collision distance copies the layer under it: the same shirt's back, laid on the tape
+line in flat rows, gave the waistcoat's back near-flat strips with soft turns at 144, 150 and 156 cm, read as light
+bands in every clay view (face and shading normals agree, so it is geometry). Before draping over a generated or
+game layer, check that layer's symmetry and smoothness where the new garment will rest. The user chose to judge both
+in game ("small imperfections are fine if they look natural").
+- Evidence: [garment review, build 1.0.0.25](../projects/harlequin-suit/review/audit.md), [renders](../projects/harlequin/review/bt2/top-r6/clay-back.png)
+- Status: open
+
+### 2026-12-09 · Export · Collapsed quads in a thickened shank fail the zero-area check
+
+Five button shanks from the Blender fit each held a quad with one exactly zero-length edge: one of its two loop
+triangles had zero area, so `check_garment` failed the export with "10 zero-area triangles", while the quads' own
+area passed a sliver test. Merging vertices at 0.001 mm (5 pairs, exact zero distance) cleared it without moving
+anything. Test triangles, not faces, for degeneracy, and weld exact duplicates at the stage that makes the shank.
+- Evidence: [export script joints comment](../tools/export_harlequin_m.py)
+- Status: open
+
+### 2026-12-09 · MD · A thin closed shell in the avatar lets cloth through: keep its outer face only
+
+The shirt's standing collar is a closed shell about 2 mm thick. Draped on it, the cravat band's points that sank a
+millimetre into it lay behind both faces, and MD pushed them out through the inner face: 399 band triangles crossed the
+collar (run-a). The collision avatar written without the collar's inward-facing faces (and without the waistcoat's
+below the neck) left 2, then none (run-b, run-c). Measure against the full avatar; collide against the outer faces.
+- Evidence: `write_collider` in [tools/harlequin_m_md_cravat.py](../tools/harlequin_m_md_cravat.py); run-a/run-c `measure-900.json` under reference/game/harlequin-bt2/md-cravat/
+- Status: open
+
+### 2026-12-09 · MD · A reloaded project is on the GPU solver: set the CPU one after every load
+
+After `ImportZprj`, `GetSimulationQuality()` read (0, 1). `Simulate` then raised the modal "only works with a NVIDIA
+GeForce GTX 750" dialog on this machine, blocked 94 s, and nothing moved. Even with (0, 0) set again, further
+`Simulate` calls on the reloaded cravat drape left every vertex exactly where frame 900 had it: settle within the
+session that drapes, before saving, not after a reload. The raw `execute_python` call ran without the dialog watcher.
+- Evidence: reference/game/harlequin-bt2/md-cravat/dialogs/md-dialogs.jsonl; `load_project` in [tools/harlequin_m_md_cravat.py](../tools/harlequin_m_md_cravat.py)
+- Status: open
+
+### 2026-12-09 · MD · Small curved pieces trace into many short lines; a 25 mm notch can't be sewn
+
+A 34 x 21 mm oval cap for the cravat's knot traced into 20 lines of 3-6 mm, and `sew_by_position` could not pair them
+(a knot fragment landed in two seams). Close a small opening with an elastic line instead
+(`SetPatternPieceElastic` + `SetPatternPieceElasticTotalLength`), or sew to an internal line (the overload
+`AddSeamlinePairGroup(pA, lineA, pB, childB, lineB, dirA, dirB)` with spline points (type 2) between the ends gives one
+line). A bias-cut band on a cone-shaped collar stretched down it (run-a); straight grain plus `SetPatternStrengthen`
+held it (run-c), at a 3.2 mm median gap instead of 1.5.
+- Evidence: run-b/placement.json and run-d/trial.json under reference/game/harlequin-bt2/md-cravat/
+- Status: open
+
+### 2026-12-09 · Drafting · Cravat knot: three constructions failed in MD, stopped for a decision
+
+Four drapes (run-a to run-d). A flat knot cover sewn to the band's upper edge hung as a flap. An interfaced barrel tube
+read as an upright sausage (44 mm), then as a bell with a frill where the blades' gathers stood out under it (38 mm,
+elastic top). With the blades stitched to lines inside the tube, his right blade swung across to his left (tip x
+-35 at placing, +20 at frame 900). The band, the collision and the triangle count are good. Escalated per the 3-attempt rule.
+- Evidence: [run-d renders](../projects/harlequin/review/bt2/cravat-md-r1/run-d/), [pattern sheet](../projects/harlequin/review/bt2/cravat-md-r1/pattern-sheet.png)
+- Status: open
+
+### 2026-12-09 · MD · Cloth can't lie between two avatar layers: it is pushed out through the outer one
+
+The cravat's blades were placed between the shirt and the waistcoat, both part of the collision avatar, with the
+waistcoat's inner faces kept. The gap measured straight ahead was 3.5-6 mm. By frame 100 MD had pushed the hidden
+parts out to the waistcoat's outer face: about 250 triangles per blade crossed it. This happened with skin offset 1 mm
+and collision 0.5 mm (run-e), and again with 0.5 and 0.3 (run-f). The band's lower edge, tucked under the waistcoat's
+neck edge, was thrown up off the collar the same way. Probable cause: MD takes a point a few mm behind the outer face as
+gone through it, whatever the inner face says. Runs b-d avoided this only because no cloth went under the waistcoat.
+To tuck cloth under a garment, bring that garment into MD as frozen cloth on a higher layer, not as avatar [mine,
+untried].
+- Evidence: [run-e/run-f renders](../projects/harlequin/review/bt2/cravat-md-r2/), `measure-4500.json` in reference/game/harlequin-bt2/md-cravat/run-f/
+- Status: open
+
+### 2026-12-09 · MD · Cloth placed compressed springs open; it doesn't gather
+
+A cravat band placed on the collar 13% shorter than its cut, and blade ends squeezed from 46 to 18-20 mm inside the
+knot's ring, both opened back to their flat size within 100 frames. The band stood up to 28 mm off the collar and into
+the jaw, and the ends spread flat and pushed the ring aside (run-e, run-f). This is "tension is in the pattern"
+(marvelous-designer.md) seen from the other side. Gathers need a longer edge sewn or tacked to a shorter one, an
+elastic, or shrinkage. A placement shorter than the cut won't hold them. A ring looser than what it holds slides down
+it even when tacked on one side (run-e: wrap 104 mm round a bundle about 66 mm round).
+- Evidence: [run-e frames start/100/300](../projects/harlequin/review/bt2/cravat-md-r2/run-e-failed/frames/), `tie_edge_strain_pct` in reference/game/harlequin-bt2/md-cravat/run-f/measurements.json
+- Status: open
+
+### 2026-12-09 · MD · Use the main session's dialog watcher from a script: watch=False and read its log
+
+With `md_dialog_watch.py` already running, `mdsew.md(code, timeout, watch=False)` stops a second watcher starting. The
+dialogs closed during the call are the new lines in its log, read before and after (`md_call` in
+`tools/harlequin_m_md_cravat.py`, which also refuses to call MD when no watcher process is found). Settle inside the
+draping call: export every 300 frames, compare the OBJ's `v` lines in MD's Python, and stop below the limit or at a cap.
+Runs e and f never got below 0.1 mm: 0.2-0.8 mm per 300 frames to frame 4500 while the cloth fought the collider.
+- Evidence: [tools/harlequin_m_md_cravat.py](../tools/harlequin_m_md_cravat.py) (`md_call`, `MD_DRAPE`), run-e/run-f `trial.json`
+- Status: open
+
+### 2026-12-09 · MD · Tuck cloth under a garment: append that garment's project as frozen cloth on an outer layer
+
+The cravat's blades go under the waistcoat. With the waistcoat out of the avatar and its approved MD project appended,
+the blades stayed under it with no crossings (run-g2). Append with `ImportZprj` and `ImportZPRJOption`: `bAppend`,
+`bLoadGarment` True, `bLoadAvatar` False. Then `SetPatternFreeze`, layer 1 for the waistcoat and 0 for the cravat,
+and `SetAddlThicknessCollision` 1.0 mm on the waistcoat.
+- The appended pieces came in exactly where the approved drape had them: 0.0 mm median, 0.001 mm max.
+- The workbench shell's inner face is the MD drape's surface: 0 mm median, p5-p95 0. Its outer face is 2 mm outside,
+  with lifts up to 8.8 mm only at the fronts' lap. So clearance to the frozen surface is clearance to the inner face.
+- The hidden blade parts cleared it by at least 1.11 mm (p5 1.14).
+- The drape settled to 0.0005 mm over 300 frames by frame 2100. In runs e-f, with cloth sandwiched between two avatar
+  layers, it never settled.
+- Evidence: run-g2 `measure-2100.json` and `trial.json` under reference/game/harlequin-bt2/md-cravat/; `MD_FINISH_PLACEMENT` in [tools/harlequin_m_md_cravat.py](../tools/harlequin_m_md_cravat.py)
+- Status: open
+
+### 2026-12-09 · MD · AddFabric doesn't add at the end: find the new fabric by name and check each pattern
+
+With the waistcoat's fabric already in the scene, `AddFabric` put the satin at another index. The old count, used as
+the new index, named the brocade, so the cravat was draped in brocade (run-g). MD then dropped the unused satin on
+save. Compare the names before and after `AddFabric`, and check `GetFabricIndexForPattern` after assigning. Run-g2
+does both and raises if a cravat pattern is on the wrong fabric.
+- Evidence: run-g and run-g2 `trial.json` (`fabric`, `fabric_by_pattern`) under reference/game/harlequin-bt2/md-cravat/
+- Status: open
+
+### 2026-12-09 · Drafting · Take the cut from the placement: flatten it (ARAP), don't place a drawn flat
+
+Placing a drawn flat on the body squeezed the cravat by 13-57% (runs e-f). Run-g lays the tie in 3D, uncompressed,
+then flattens that placement to get the cut. The method is ARAP: each triangle's best rotation, then a Laplacian solve
+by conjugate gradients in numpy (no scipy in Blender or the system Python), started from the drawn flat. 150
+iterations take about 2 minutes for 4,000 points.
+- What is left is the surface's own double curvature at the neck and chest: placed strain p5 -4.7%, p95 +5.0%,
+  median 0.
+- A turn placed tighter than half the tie's width folds its inner edge over itself (20 folded cells at R 10 mm on a
+  27 mm end). R 17 mm left 3.
+- Evidence: `flatten_grid` in [tools/harlequin_m_md_cravat_pattern.py](../tools/harlequin_m_md_cravat_pattern.py); `tie.flattened` in run-g2/measurements.json
+- Status: open
+
+### 2026-12-09 · Drafting · Cravat knot: a wrap drawn tight round flat ends makes a smooth sleeve, not a knot
+
+Last approved attempt (run-g2): the ends laid flat at 27 mm through the crossing, and a 132 mm ring placed loose round
+them. The ring was drawn to 68% by width shrinkage, after frame 100 and then 300, and tacked to both ends. It
+held, centred (3.9 mm), 39.5 x 39.7 mm. But it reads as a smooth cylindrical sleeve round the crossing, a necktie's
+knot cover, not the board's compact rounded knot with gathers running into it. Seven drapes, four constructions:
+none read as a knot. Stopped for the user.
+- Evidence: [run-g2 renders](../projects/harlequin/review/bt2/cravat-md-r3/run-g2/) (close-knot-front.png, on-000-front.png)
+- Status: open
+
+### 2026-12-09 · MD · Elastic does draw in a free edge; probe it on a scratch rectangle first
+
+A scratch probe in MD 2025.2 (CPU solver): a 120 x 40 mm rectangle made with `CreatePatternWithPoints`, with line 0 set
+by `SetPatternPieceElastic` and `SetPatternPieceElasticTotalLength(p, 0, 60)`. After 60 frames its edge loop went from
+320 to 260 mm, so the edge drew in to about 60 mm. Hello Owlie's elastic on a sewn cuff line gathered nothing, so it
+seems to work on a free edge only. The `GetPatternPieceElastic*` getters don't exist; record what you set. After a
+probe, reload a saved project: the probe leaves unsaved changes, and `check_scene` refuses to go on.
+- Evidence: scratch probe script and OBJs (session scratchpad, `elastic_probe.py`); used for the wrap in run-h, `MD_DRAPE` in [tools/harlequin_m_md_cravat.py](../tools/harlequin_m_md_cravat.py)
+- Status: open
+
+### 2026-12-09 · Drafting · Cravat knot on a padded form: the gathers read, the band rides up the collar
+
+Run-h put a 40 x 40 x 20 mm pillow (288 triangles) in the collider over the crossing. The wrap, cut 137 mm round (the
+pillow's girth is 99), had elastics on its top and bottom edges drawn to 45% and 50%. The top now gathers into a pinch
+over a rounded knot, 43.8 x 43.4 mm, 0.4 mm off centre. Three things went wrong:
+- The bottom elastic slid up the pillow's front and showed it (58-68% covered).
+- The band climbed the collar's cone all round: 7 mm at the back and up to 17 mm at the front sides.
+- The settle stalled at 0.116 mm.
+
+Run-i (one fix pass) cut the wrap 60 mm tall and tacked its lower front edge to the over end under the pad. That hid the
+pad (100% covered from the front, both 45° views and below). It also tacked the band's lower edge to two frozen strips
+standing in for the collar's base at ±27-60°. MD can't tack to an OBJ avatar: no avatar measures and no pin API. A
+scratch probe showed cloth sewn to a frozen pattern hangs from it. The front then held, but the pull moved to the
+back: the band rode 20-26 mm up the neck there, and the blades rose 18 mm. Settling got worse (1.4 mm per 300 frames
+at frame 9000) and the ends crossed themselves in the knot.
+
+So the band is pulled tight round the neck by the knot standing proud of the throat. A tie whose band is only tacked
+at the front transfers that tension to the back. The band needs to be held all round, or the knot nearer the throat.
+- Evidence: run-h and run-i `measure-*.json` and `trial.json` under reference/game/harlequin-bt2/md-cravat/; [renders](../projects/harlequin/review/bt2/cravat-md-r4/)
+- Status: open
+
+### 2026-12-09 · Route · Cut from game garments first; MD only for the plain pieces nothing has; search by item name
+
+The user asked whether stitching pieces of in-game garments together is easier than making them from scratch, since
+from-scratch results are hit or miss. The record says yes, for most pieces:
+- **Cut from Larian's, passed:** the Hello Owlie jacket (`HUM_F_CLT_Jacket_C`) after built pieces and a pattern drape
+  failed; the Dragon Officer tunic dress from Larian's doublet.
+- **MD from scratch, passed:** plain hanging panels: the Kunoichi top and skirt, the Harlequin BT2 waistcoat.
+- **MD from scratch, failed:** the Harlequin BT2 cravat's knot, after nine drapes over four constructions (entries
+  above). Small, tight, manipulated forms (knots, bows, ruffles, anything made by tying) don't come out of a drape.
+  Larian's jabot (`HUM_M_CLT_MiddleClass_Body_A_1`, island 0) already has the folds.
+
+Why cutting wins:
+- The sculpted detail is in the mesh.
+- The hard places (collar, armhole, sleeve) already deform in the game's own animations with Larian's weights.
+- Most vanilla visuals exist for every race and body, so a refit starts from Larian's version for that body.
+- The meshes are budgeted and come with LODs.
+
+What it costs:
+- Joins where two sources meet: bridge them, or let one piece overlap and hide the join (the jabot covers the
+  band's front join).
+- Only what exists: no vanilla long coat has lapels.
+- Detail level and texel density differ between sources; repainting the textures hides most of it.
+
+The rule, per piece, at intake:
+1. Look for a game garment that has the piece, or the hard part of it. Cut and combine.
+2. Draft in MD only the missing pieces that are plain panels (the Harlequin coat's lapels and collar on Ramona's
+   `HUM_M_CLT_Jacket_C`).
+3. Never generate cloth in code.
+
+**Search by item, not file name.** Larian names files by mesh type, so a Models search for Cravat, Ascot, Jabot,
+Neckcloth and Necktie found nothing. The user found two cravats in "FearTaylor's Camp Clothes (No Spells)", which
+names vanilla NPC outfits after their wearers ("Magpie Davys", "Lady Whitburn"). The method:
+- Read the mod's names (`english.xml`).
+- Find the template by DisplayName handle.
+- Take the race's visual ID from Equipment/Visuals (HUM_M `7d73f501-…`).
+- Resolve it in the male or female clothing visual bank to its GR2.
+- Extract it, and render a contact sheet.
+
+A full sweep of its HUM_M coats took one job: 60 units on one sheet.
+- Evidence: [vanilla cravats](../projects/harlequin/review/bt2/vanilla-cravat/), [Ramona coat](../projects/harlequin/review/bt2/vanilla-ramona/), [coat sweep](../projects/harlequin/review/bt2/vanilla-coats/) (`long_coats.json`, `contact_long_coats.png`); FTCC templates converted in reference/game/mods-lsx/ftcc/
+- Status: open (fold into the skill's "Find an example before building" and `modelling.md`, "Start from a garment the game already wears")
+
+### 2026-12-09 · Modelling · Thickening a frilled game mesh: taper to zero at its folds, build from triangles
+Larian's frills (Magpie Davys's jabot) fold back on themselves almost flat. An offset of any thickness at such a fold
+passes through the fold: `ml.thick_sheet` gave 330 self-crossings at 0.3 mm and 315 at 0.8 mm. Taper the thickness to
+0 where the fold is sharp (min of N · face normal below 0.3). `ml.tidy` then welds the zero-thickness vertices, so
+remap the weights by position afterwards. Where every corner of a face is at 0, keep one face, not two lying on each
+other: a doubled face folds the UV layout (8 overlap cells, then 0). Build a two-sided sheet from triangles, not quads.
+On a twisted quad the outer and inner faces split along different diagonals and cross (the band: 0 after the change).
+- Evidence: `tools/fit_harlequin_m_vanilla_cravat.py` (`CREASE`, `jabot_pressed_single`, `build_band`); `reference/game/harlequin-bt2/vanilla-cravat/build.json`
+- Status: open (fold into `modelling.md`, "Start from a garment the game already wears")
+
+### 2026-12-09 · Fitting · Move stacked frills by column, and narrow a piece rather than squeeze it
+Moving a frill's vertices one by one in 3D (push out of the layer under it, squeeze under the waistcoat) folded the
+stacked layers through each other: 1,087 self-crossings. Make every move a function of the place on the body only (arc
+at a fixed radius, and height), so layers at one place move alike and keep their order. Min/max-filter the bounds before
+smoothing them, so they stay bounds. Then scale the piece's width to the room it has (the V's half-width − 3 mm, per
+side and height). That removed most of what squeezing had left: 56 left, all frill on frill.
+- Evidence: `jabot_fit` in `tools/fit_harlequin_m_vanilla_cravat.py`; `build.json` → `jabot_fit.width`
+- Status: open (fold into `close-fitting.md`)
+
+### 2026-12-09 · Skinning · A band over a collar's base is swept by the collar's weight hinge (open)
+In every human and elf loop, the cravat band crossed the shirt collar and the waistcoat by up to 2.1 mm. At rest it
+crossed neither. The band's weights were the collar's, interpolated at each vertex. The collar's weights change from
+chest, scapula and neck in thirds to neck 0.65 within its lowest 0.2 mm, and the band's hem lay on that hinge.
+
+Three tries, none enough:
+1. Three rows on the collar's face, each with the collar's weights. The collar crossings halved in places.
+2. Weights mixed from the layers each side by inverse distance. The waistcoat crossings came down a little.
+3. The hem lifted 2.5 mm off the base. The rest crossings came back.
+
+Before you lay a sheet over another garment's edge, read that garment's weights across the edge. A sharp step there
+needs the sheet's edge off the step, or the step smoothed in both garments.
+- Evidence: `projects/harlequin-suit/review/audit.md` ("Build 1.0.0.26"); `reference/game/harlequin-bt2/vanilla-cravat/poses-r1/`; options `mid`, `layers`, `hem_above` in the script
+- Status: open
+
+### 2026-12-09 · Tooling · Review renders: read a face attribute before rendering, not after
+In `tools/render_harlequin_m_review.py`, reading the `HQM_Region` face attribute after a render returned an empty
+array (IndexError), so the region colours failed. Read the values once before the first render and cache them.
+Whitburn's stand band is four islands (4-7), and its halves together are already a closed ring of 21 columns each.
+- Evidence: `paint_regions` in `tools/render_harlequin_m_review.py`
+- Status: open
+
+### 2026-12-09 · Skinning · Option A on the cravat band: smoothing the collar's weights (stopped)
+This is the r2 follow-up to the weight-hinge entry above. Smoothing the collar's own weight step and giving the band
+the collar's weights brought the band's posed crossings down. They did not reach the target, and the collar now
+crosses the shirt in one sprint frame. What was learned:
+- **Bin profiles by rays.** A section profile binned by height mixed in the inner face where a bin had no outer
+  point. The band's top row sat 1 mm inside the collar and crossed in every frame. Rays from outside (outer face)
+  and from inside (inner face) fixed it: first-try hits fell from 668 to 42.
+- **One set of weights per height for a thin collar.** The collar's outer face carried the chest's thirds and its
+  inner face neck 0.5 at the same height. A band folded over its top met both and crossed. Giving the two faces the
+  mean of their weights removed the az 280-300 crossings.
+- **Spread every step, not only the base step.** Blending from the base's weights left a 3 mm step 13 mm up at
+  az 100. A mean over the 5 mm below each vertex, on the outer face, spread every step.
+- **Share the waistcoat's weights by position.** In the loops the waistcoat closes on the collar by 2.6 mm
+  (median), and by up to 8 mm. A band between them takes a share of the waistcoat's weights equal to its place
+  between the two, not a fixed half.
+- **Smoothing the collar has a cost.** It brought the collar's own crossings down (self 228 to 20 in HUM_M), but it
+  added Shirt x Collar 11 pairs at 4.4 mm in HUM_M sprint-0.46, at the left back base where the step was within
+  0.2 mm of the base.
+- **Tool.** The `bandposes` mode of the script measures one region against each neighbour in every loop frame, and
+  says where (az, z).
+- Evidence: `tools/fit_harlequin_m_vanilla_cravat.py` (`collar_weight_ramp`, `COLLAR_THROUGH`, `WC_SHARE`, `bandposes`); `reference/game/harlequin-bt2/vanilla-cravat/band-poses-t*.json`
+- Status: open
+
+### 2026-12-09 · Fitting · Removing the shirt collar under a stock leaves pieces that cross it (stopped)
+The user's route for the Harlequin BT2 cravat band: the band is the collar, and the collar faces it hides are deleted.
+The band's inner layer was taken down the collar's inner face to its base. Faces were kept when seen from any of 145
+views (every 15 degrees round, from 15 below to 60 above, with any of the 32 male heads on). That deleted 663 of 784
+faces. The 121 left are scattered pieces: the outer face below the band's hem under the waistcoat edge (az 54-306),
+inner faces at the front sides, and base faces.
+- **The pieces cross the band in poses.** Band × collar pieces reached about 4.9 mm in 32 of 65 frames, mostly at
+  az 100-130, z 1.666-1.672.
+- **Their cut edges let rays see their insides.** The posed ray check found gaps in 56 frames.
+- **Hem to the base: no room.** Taking the hem down over the collar's base all round (so the whole collar could go)
+  left the hem crossing the waistcoat at rest at az 89-126. The waistcoat sits 1.8 mm off the collar there.
+- **Lesson.** Before deleting a layer under another, check that the top layer covers it to its edges everywhere.
+  A partial delete leaves thin open pieces sandwiched in the cloth, and those cross in every loop.
+- Evidence: `reference/game/harlequin-bt2/vanilla-cravat/` `band-poses-t45.json`, `neck-gap-t45.json`, `build.json`; `tools/fit_harlequin_m_vanilla_cravat.py` modes `neckgap`, options `collar`, `hem`, `posekeep`
+- Status: open
+
+### 2026-12-09 · Design · When a stock keeps crossing the collar, make the collar the stock
+The Harlequin BT2 cravat (r2, the user's route): Whitburn's band was dropped, and the shirt's stand collar, unchanged,
+became the black satin stock. Only its material changed: one `MATS` line in `tools/texture_harlequin_m.py`
+(`Cloth_Tertiary`, as the cravat). The collar's pose pairs match 1.0.0.25 exactly, because nothing new sits on it.
+- **A jabot covers the collar's front opening.** It was raised 4 mm so the opening is covered from 30° above too (0.86 →
+  0.96 of 406 sample points). The jabot's top takes the collar's weights within 3 mm, fading to its own by 12 mm. In the
+  pose check, jabot × collar is 12 pairs at 0.0 mm in one pose.
+- **Larian frills squeezed into a V go sharp.** Taubin smoothing (λ 0.5, μ −0.53) helped, weighted by how hard the squeeze
+  pressed each vertex. On its own it drew a narrow tip into a needle. Two fixes: smooth an edge vertex only along the
+  edge, and cut the last tucked centimetre.
+- **Soften flat slivers; don't cut them.** Cutting the top's flat side wings left ragged ends.
+- **The garment reviewer still asks for a closure, a gathered head and rolled hems.** Hooks are painted hardware; the
+  rest is the user's accepted look.
+- **Tooling.** The review renderer's `stock` item renders the collar and the cravat as one garment.
+- Evidence: `projects/harlequin-suit/review/audit.md` (Build 1.0.0.26), `reference/game/harlequin-bt2/vanilla-cravat/`
+  `measure-r2/`, `poses-r2/`, `build-r2.json`; `projects/harlequin/review/bt2/cravat-vanilla-r2/`
+- Status: open
+
+### 2026-12-09 · Texturing · Painted wrinkles: test occlusion with a position pass, not a depth guess
+
+The painted-wrinkle read-back (painted-textures.md §6) projects each painting back onto the texels its camera sees.
+Weighting by cos²(N·toward) alone let the front painting land on the back of the far leg and the inside of the sleeves.
+Fix: render a `_pos` pass with the lit and mask passes (an emission of Geometry > Position, saved as 32-bit EXR) and keep
+a texel only where the pass's position at its pixel is within 8 mm of the texel's own. The band is then
+num / (wsum + 0.15), faded near free edges, scaled to a p95 depth per piece group (shirt 0.6, waistcoat 0.45, legs 0.7 mm).
+- Evidence: `tools/render_harlequin_m_paint.py` (`--passes=lit,_mask,_pos`), `tools/texture_harlequin_m_painted.py`
+- Status: open
+
+### 2026-12-09 · Texturing · A diamond motley that narrows with the leg: a lattice by girth, per leg
+
+To make harlequin diamonds run round a trouser leg and narrow toward the ankle, build the lattice in each leg's own
+cylinder: angle φ round the leg's axis (8 diamonds round), and height v = ∫dz / h(z), where h is the diamond's height at
+that level (10:6 tall to wide × girth / 8). Lines where u ± v is a whole number, drawn by distance (frac / |∇|), so they
+keep one width. Mirror the legs and the lattice meets itself at the centre front and back; it runs across the outseam
+and inseam without a UV-space join. Fit the leg's axis as a parabola through the ankle, knee and hip: straight lines
+between the bones turned at the knee and kinked the lattice there.
+- Evidence: Harlequin Body Type 2 suit, `tex-r1/front.png`, `seat.png`, `outseam.png`; widths 7.1 cm thigh, 3.3 ankle
+- Status: open
+
+### 2026-12-09 · Texturing · Seams on a boot shaft: fit one straight axis; measure straps by arc length
+
+A zip or side seam placed at a fixed angle round the shaft's ring centres zigzagged, because the centres wander slice to
+slice. A straight axis from a polyfit of the centres above the ankle fixed it. A strap's length and width read from a
+PCA of its texels gave nonsense (704 × 403 mm); measuring along it as arc length round the shaft gave 24.4 mm, its real
+width, and put the holes where the prong is.
+- Evidence: Harlequin riding boots, `tex-r1/boot_inner.png`, `strap_buckle.png`, `texture-boots.json`
+- Status: open
+
+### 2026-12-09 · Texturing · On black, satin at 0.85 hides painted creases and stitching
+
+Black satin at roughness 0.85 (painted-textures.md §6) reads matte charcoal in the look-dev light, and painted creases
+barely show in colour though the clay render shows them clearly; the garment reviewer called the shirt "matte charcoal
+cotton". Body Type 1's Harlequin used 0.52. Stitches on black need much more lift than on colours: +35% thread tone did
+not show on the boots, +110% does; a fly's topstitching shows only when its row is sunk in a channel. Darken painted
+creases more on dark cloth (trousers: to 60% at the deepest, from 72%). Whether 0.85 is right on black is for the user
+in game.
+- Evidence: `projects/harlequin-suit/review/audit.md` (Build 1.0.0.27), `tex-r1/elbow.png`, clay
+  `reference/game/workbench/build-harlequin-m-clay/`
+- Status: open
+
+### 2026-12-09 · Texturing · Small hardware at 1.4 texels a mm: dark and glossy, not gold
+
+Two gold stock hooks 10 × 3.4 mm, at the stock's 1,370 texels a metre, came out with stair-stepped outlines; the
+reviewer read them as "stickers". Painted black japanned (relief, metal 0.85 and lower roughness in the maps, no dye)
+with rounded ends, they read as hooks. Bright small hardware on a dark cloth shows its texels; dark hardware shows its
+shape by its gloss.
+- Evidence: `tex-r1/stock_back.png`
+- Status: open
+
+### 2026-12-09 · Brief: wrinkle paintings of side views and legs
+
+Brief: on the side views (legs_left, legs_right) the image model added a hand at the hip that is not in the render; it
+was masked out by the mask pass, but the brief should say "add nothing that is not in the picture; no hands or
+props". The legs paintings came back slightly leathery (sharp, glossy creases); the brief should ask for soft satin
+folds, not leather.
+- Evidence: `projects/harlequin/reference/bt2/wrinkles/`, `reference/game/harlequin-bt2/refpack-tex/calls.jsonl`
+- Status: open
+
+### 2026-12-09 · Texturing: the user's satin is glossy; give each worn accessory its own dye channel
+
+After 1.0.0.27 in game the user asked to "raise the satin shine": painted-textures.md section 6's 0.85 read matte on
+black satin. Body Type 2 now uses Body Type 1's 0.52, so the two bodies match once the items merge. The user also asked
+for the cravat on its own dye channel ("I want players to have the options of having it a different color from the
+shirt"). Default rule [mine, from this]: a worn accessory that is a garment of its own (cravat, scarf, sash) gets a
+channel of its own, with the same default colour if the design wants them alike. When two bodies' versions will share
+one item, choose a channel neither body uses for something else, since the item has one set of defaults: Cloth_Tertiary
+was the Motley's white dots, so the cravat went on Custom_1. All 108 vanilla dyes set Custom_1, Custom_2 and the
+Metal_* channels (reference/game/dyes/DYE_Colors.lsx), so those dye like any other.
+- Evidence: `tools/texture_harlequin_m_painted.py` (SATIN_ROUGH, "cravat"), the user's message 2026-12-09
+- Status: open (fold: painted-textures.md section 6 roughness; texturing.md dye-channel plan)
+
+### 2026-12-09 · Fitting · A game mesh's split UV seams open when its copies are moved apart: sew them back
+
+The Harlequin Body Type 2 shirt showed an open slit at the left wrist in game, 2-4 cm above the cuff. Larian's Shirt_B
+splits its vertices along UV seams: the cuff's layers, its slit, the sleeve-to-cuff join, and two forearm seams. The
+copies sit on top of each other, so the game's shirt has no gap. `create_harlequin_m_shirt.py` then ran
+`order_layers`, untangle and smoothing on each copy separately, and the seams opened by up to 4.35 mm at the join and
+8.78 mm between the cuff's layers. The right arm opened in other places (7.95 mm on the inner side). Larian's shirt is
+asymmetric, so a mirror check can't show this kind of fault; the open-edge count does.
+
+Rule [mine, from this]: after any per-vertex pass on a game mesh (layer ordering, untangling, smoothing, shrink-wrap),
+count the open edges away from the hems and openings, and compare them with the game mesh's own seam chains. Sew every
+split seam back with `ml.split_seams` and `ml.sew_seams`: weld each pair at its midpoint, and give the welded vertex the
+mean of their weights. Faces and UVs are kept. Not every open edge is a split seam: 58 open edges at the armholes and
+shoulders follow no Shirt_B chain, and they are symmetric.
+- Evidence: `tools/fix_harlequin_m_cuffs.py`, `reference/game/harlequin-bt2/fix-r1/cuffs.json`, `cuff-poses-before.json`
+  and `cuff-poses-after.json` (sleeve-to-cuff gap 4.35 → 0.0 mm in every human and elf loop frame),
+  `projects/harlequin-suit/review/audit.md` (Build 1.0.0.28)
+- Status: open (fold: modelling.md, cutting from game garments; failure-modes.md)
+
+### 2026-12-09 · Design · Close the garment, don't cover the hole: the stand collar is one band
+
+Skin showed at the throat in game, on his right, between the jabot and the stock. The stock (the shirt's stand collar)
+was built with its two front ends ±24° off the centre. Lifting the jabot 4 mm to cover that slot covered only 0.983 of
+it from 45° on one side. Larian's neckline also put one end 5 mm higher than the other, which widened the gap on that
+side. Re-spreading the last 8 columns at each end to meet at the centre front fixed it:
+- turn them about the neck's axis, keeping each point's offset off the neck;
+- resample the built heights at each column's new place;
+- draw the moved columns to mirror images, fading out by the 8th;
+- blend the two ends' weights to half and half at the centre.
+
+The garment reviewer then said a stock fastens at the back, so the butted ends were welded into one band (it closes
+with painted hooks at the back).
+
+Rules [mine, from this]:
+- An opening that a covering piece has to hide is a fault of the garment. Close the garment the way a real one closes,
+  instead of moving the cover.
+- When a holder moves or its weights change, hold again whatever is pinned to it. The jabot, weighted from the stock's
+  old front, crossed it by 1.5 mm (138 pairs) in the human walk and run until it took the stock's new weights. Hold once
+  from the cover's original weights, not on top of an earlier hold.
+- Moving a hanging piece down moves it into the body's hollows. Re-check hull depth after any shift; the lowered jabot
+  went from 4.5 to 6.0 mm deep over the pecs.
+- Asymmetry that a garment inherits from a game mesh's neckline is a fault on a symmetric garment. Mirror-check it
+  (the armholes rule, 2026-12-09).
+- Evidence: `tools/close_harlequin_m_collar.py`, `tools/lower_harlequin_m_jabot.py`, `fix-r1/collar-close.json`,
+  `collar-close-weld.json`, `jabot-hold.json`, `jabot-hollow.json`; coverage from 45° on his right 0.986 → 1.0; audit
+  Build 1.0.0.28
+- Status: open (fold: garment-review.md §3 construction, openings; modelling.md collars; skinning.md holds)
+
+### 2026-12-10 · Texturing: gold "foil" came from my brief, not the cloth
+
+The Body Type 2 waistcoat read as crumpled foil in game (the user: "these hard creases which makes it look like
+foil"). The waistcoat is a 2 mm, two-layer MD drape and its mesh is smooth. The crinkles were all in the maps: the
+brief asked for the source's "crinkled foil-like sheen", so the gold got a crinkled relief tile (relief 0.022), and its
+painted folds were read back at 1.0 mm smoothing, which kept the image model's sharp creases. On a metallic, low
+roughness material every small normal change becomes a sharp highlight. Fix for 1.0.0.29: no crinkle tile, roughness
+0.34 -> 0.42, vest folds smoothed to 4 mm at half strength [mine]. Rule: copy a source's material, not its photo
+lighting. A "foil" or "lame" look in a costume photo is studio light on flat cloth, so don't put it in the relief, and
+smooth painted folds more on metallic cloth than on matte. The user also asked for a matte jabot (roughness 0.90)
+against the satin shirt: contrast between neighbouring black pieces comes from their roughness.
+- Evidence: `tools/texture_harlequin_m_painted.py` ("goldleath", PAINT_SMOOTH, "jabot"); tex-r2 vs tex-r3
+- Status: open (fold: painted-textures.md section 6, texturing.md)
+
+### 2026-12-10 · Texturing: black satin sits between plastic and matte
+
+On the Body Type 2 shirt, roughness 0.85 read matte in game and the user asked for more shine. At 0.52 (Body Type 1's
+satin) the user said "the shininess of the shirt is making it look like plastic ... the texture needs to be rougher".
+The shirt and stock are now at 0.70 [mine, to be confirmed in game]. The trousers' purple and black satin stays at 0.52;
+the user hasn't flagged it. A large, plain black area shows the specular most, so it wants more roughness than a
+patterned or coloured satin.
+- Evidence: `tools/texture_harlequin_m_painted.py` (SHIRT_ROUGH); the user's screenshots 2026-12-09 and 2026-12-10
+- Status: open (fold: painted-textures.md section 6 once confirmed in game)
+
+### 2026-12-10 · Fitting: reproduce the user's camera and pose before measuring a fix
+
+1.0.0.28 closed the stock at the front and reported the neck under the jabot 1.0 covered. The user still saw a light
+sliver on his right, from the side, in the elf idle. The first fix missed it for three reasons:
+- *Where it measured.* The cover check looked only in a window round the old opening at the centre front. The new
+  sliver was a slot under the stock's base, 3.8-8.7 mm between it and the shirt's neckline at 29-77° on his right. The
+  stock had been laid over the shirt but never seated on it.
+- *From where.* It measured from the front, from 45° either side, and from 30° above and below. From those angles the
+  slot is hidden behind the stock's own face. It shows only near profile (70-90°), level with the collarbone: the
+  user's camera.
+- *In what pose.* It measured at rest, where the neck stands behind the slot, so the slot showed nothing from the side
+  either. In the idles the neck moves forward into the line of sight (HUM idle about 28 mm² of skin from 90° on his
+  right).
+
+It was worse on his right because Larian's shirt neckline is asymmetric. On his left an inner layer rises to 70-73 mm
+off the neck axis and blocks the view; on his right the top stays at 82-85 mm.
+
+Rules:
+- Before fixing a fault the user saw, put the camera and pose of their screenshot in the check: the profile and its
+  neighbours (±70°, ±90°), and the idle of the race in the picture as well as the human's.
+- Measure the slot under every collar or band, not only the opening it was built to close: the distance from its base
+  to the garment below, round the whole neck.
+- Classify what each ray sees first: skin seen under the band's base is the fault; skin over the top is the neck. Count
+  this, rather than asking "is skin visible", which flags the neck above every collar.
+- Seat a band by moving its base down the garment below. Draw each column back until it crosses nothing at rest and
+  keeps 0.5 mm [mine] clear, so the export gate's crossing count stays.
+
+- Evidence: `tools/render_harlequin_m_fix30.py`, `tools/measure_harlequin_m_stock_seat.py`,
+  `tools/seat_harlequin_m_stock.py`, `reference/game/harlequin-bt2/fix-r2/`; audit Build 1.0.0.30
+- Status: open (fold: garment-review.md §2 cover check, close-fitting.md collars, working-with-the-user.md screenshots)
+
+### 2026-12-10 · Release · One item, a different garment per body: merging two items' versions
+
+The user (2026-12-09): one camp chest piece and one camp shoes piece that give each body type its own version, not
+extra items in the bag. The Harlequin Body Type 2 suit and riding boots had been built as items of their own
+(`harlequin-suit`, `harlequin-riding-boots`) beside Body Type 1's motley and heels. Merging them, build 1.0.0.33:
+- **Textures needed nothing new.** The builder already takes `<BODY>_<map>.png` before the shared `<map>.png`
+  (`assets.texture_source`), so the Body Type 2 maps went in as `HUM_M_BM.png` and so on beside Body Type 1's
+  `BM.png`. The pak's DDS and GR2 files came out byte for byte as 1.0.0.32's (only the Body Type 2 file names moved
+  from HarlequinSuit/ to HarlequinMotley/).
+- **Material settings did.** `art/material.json` was one per item, but the two garments hide different skin (the
+  bodysuit the underwear regions; the suit the torso, arms and legs) and use different dye channels. New:
+  `"bodies": {"HUM_M": {"mask_slots": [...], "colors": {...}}}` (`bg3outfits/material.py` `for_body`, `dye_colors`).
+  Only those two fields: the shader, normal encoding and suffixes were the same on both bodies. The item has one dye
+  preset, so it holds every body's channels and the build refuses a channel two bodies give different defaults. Plan
+  the second body's channels against the first's: the Body Type 2 texture script kept the shared channels' defaults
+  exactly and put the cravat on Custom_1, since Cloth_Tertiary is the motley's white dots.
+- **The garment review per body.** `review/audit-<BODY>.md` covers `art/mesh/<BODY>.*`, `audit.md` the rest
+  (`outfit.py audit <item> --body HUM_M --new|--stamp`). The Body Type 2 reviews moved in unchanged, so their stamps
+  still matched.
+- **Two bodies' scripts in one project overwrite each other's outputs.** Fixed: the texture script writes
+  `HUM_M_<map>.png` and the `bodies` block only; exportlib writes `export-check*-<BODY>.json` and make_lods
+  `lods-<BODY>.json` for every body but HUM_F (before this, a second body's run wrote over the first body's
+  reports: Hello Owlie's HUM_M and Mosh Pit's HUM_FS exports, by reading the code); make_lods reads the body's own mask slots. A rerun of the export names the meshes after the
+  merged item; the GLBs moved in keep the old names, which the builder doesn't mind.
+- **Identity kept.** Body Type 1's module, template and preset UUIDs, handles, stats names, bag and loot stay, so
+  saves keep their items; the Body Type 2 visual and material get new IDs (they derive from the merged item's UUID).
+  The race map is Body Type 1's with HUM_M's entry replaced, as the suit's had been. The retired items' templates and
+  stats left the pak; their `outfit.json` files are kept in `projects/harlequin/retired/`, and their Toolkit files in
+  `projects/harlequin/toolkit-backup/20261210-merge-retired/`.
+- **An item fitted for one body only** (the Finery: Body Type 1's glove, Body Type 2's greatcoat not made): other
+  bodies draw the parent template's visual for their race. For an Underwear item that is Underwear_Humans_A's own
+  underwear (HUM_M: vanilla c82d0672), i.e. what Body Type 2 wears with nothing in the slot. Not yet seen in game.
+
+- Evidence: build 1.0.0.33 (`projects/harlequin/dist/build.json`), the 1.0.0.32 pak kept in
+  `projects/harlequin/dist/before-merge-1.0.0.32/`; tests `test_a_body_may_set_its_own_mask_slots_and_colours`,
+  `test_per_body_material_settings_validate_and_refuse_two_defaults_for_one_channel`,
+  `test_a_body_may_keep_its_own_garment_review`
+- Status: open (fold: other-bodies.md, release.md, pipeline-scripts.md)
+
+### 2026-12-10 · Testing · An under-layer through a game coat: any coat face before its own skin
+
+Fitting Larian's HUM_M_CLT_Jacket_C (Ramona's coat) over the Harlequin Body Type 2 suit, changed as little as possible:
+- **Count every coat face between a suit vertex and the skin, whichever way it faces.** Looking only for the back of an
+  inner face missed the single-walled sleeves (shirt sleeves read 0, then up to 37 mm on 1,315 vertices).
+- **In a pose, aim each ray at the vertex's own skin from rest** (nearest body triangle at rest, carried with
+  `mathutils.geometry.barycentric_transform`). With the arm against the side, the nearest skin to the waistcoat's
+  side was the arm and the ray went through the sleeve: 30-36 mm "through", against 16-17 mm anchored (as Larian's).
+- **Let the reach grow until the depths stop.** At 30 mm the worst read 30 (capped); 45 and 60 mm read the same.
+- **A move field: blur each round's envelope over space and let rounds add up.** Scaling a round up to meet the
+  peak overshot (26 mm for a 17 mm need). A wider spread (45 mm [mine]) kept the walls' spacing better than 30 mm
+  (p99 change 1.2 against 2.1 mm) for the same largest move.
+- **Check the under-layer's sleeve against the coat's before choosing a coat.** The suit's poet sleeve stands 36-39 mm
+  outside Larian's fitted sleeve. Moving the coat out for it took the cuffs out 55 mm and changed the walls by up to
+  19 mm, so it was left for the user. The torso needed 12-18 mm and the collar 26 mm.
+- Evidence: `tools/create_harlequin_m_coat.py`, `tools/check_harlequin_m_coat_poses.py`,
+  `projects/harlequin/review/bt2/coat-r1/` (`coat-fit.json`, `coat-poses.json`)
+- Status: open (fold: skinning.md "Test in poses"; modelling.md "Start from a garment the game already wears")
+
+### 2026-12-10 · Textures · A seam the user didn't want was painted, not built (Harlequin BT2 waistcoat back)
+The user asked to remove the vertical line down the waistcoat's back. It was the groove `texture_harlequin_m_painted.py`
+draws wherever two MD pieces meet; the two back panels meet at the centre back. Dropping that pair from `PART` removed
+it with no mesh change (1.0.0.36). Before touching a mesh for a line, check whether the texture script draws it.
+Evidence: projects/harlequin/review/bt2/fix-r3/torso_back.png.
+
+### 2026-12-10 · Modelling · Widening a game coat's sleeve: a radial scale about the arm, measured per direction
+Harlequin Body Type 2, Larian's coat over the suit's poet shirt (coat-r2; the user chose wider coat sleeves).
+- **Measure the factor in the shirt vertex's own direction from the arm's axis** (bone lines, blended over the elbow):
+  ray from the axis through the vertex to the coat's first face, (shirt radius + gap) / coat radius. Scaling about
+  the same axis then clears it exactly, even with the axis off the sleeve's centre (5-30 mm here). One factor per
+  1 cm station, the same curve on both arms; smooth it upward (running maximum, then a gaussian).
+- **Don't divide the need by a small blend weight.** Inside the armhole fade, need / weight took the whole upper arm
+  to 1.5 (139 mm against the shirt's 110). Count only stations where the fade is nearly full; report the rest.
+- **Tell buttons from cloth by size in mm, not vertex count.** Larian's sleeve has a 90-vertex cuff lining and an
+  18-vertex disc closing the sleeve inside the cuff. With "under 100 vertices = rigid", the lining stayed put and
+  the shirt came through it by 37 mm. Rigid only under 25 mm across [mine] (the buttons, 15-19 mm).
+- **Blender 4.5 custom normals follow vertex moves** (`custom_normal` is CORNER INT16_2D, stored in each corner's
+  own normal space): corner-to-face angles were unchanged after moves of up to 107 mm. There is no need to turn them.
+- **What a poet sleeve costs:** 1.24 on the upper arm, 1.1-1.35 on the forearm, 2.0 at the cuff (the shirt's
+  wrist ruffle is wider than Larian's cuff all round). Self-crossings at rest fell (437 to 403). In the idles and
+  walks they rose by about 300 (842 to 1,138): the wider sleeve creases deeper at the elbow and presses into the
+  side.
+- Evidence: `tools/create_harlequin_m_coat.py` (`--step=sleeves`), `projects/harlequin/review/bt2/coat-r2/`
+  (`coat-fit.json`, `coat-poses.json`)
+- Status: open (fold: modelling.md "Start from a garment the game already wears")
+
+### 2026-12-10 · Modelling · Tucking one layer's neckline under another: slide along the layer below, then back off
+
+- **Measure the strip as it is seen.** Parallel rays from behind (level and 30 degrees above), first hit per ray, the
+  shirt rows between the waistcoat's top and the stock's lowest hit above it, per column, in every loop
+  (`tools/measure_harlequin_m_back_neck.py`). Drop the body regions the suit hides in game, or bare neck counts as
+  a strip. Rest went from 10.5 / 14 mm to 1.5 / 3.5 mm.
+- **Slide the band along the surface it lies on, not up in z.** In polar half-planes about the neck, the band moves
+  along the shirt's arc length and keeps its offset off it, so both walls and the bound edge travel together. A
+  straight guide curve turned up into the stock (first try) crossed the shirt 183 times and the stock 235 times.
+- **Back off per bin, then limit the step between bins.** Bins next to a crossing give up 15% of their slide each
+  pass. Unlimited, one bin drawn back alone left a 7 mm step in the neckline and a 1.9 stretch below it. A 1.5 mm
+  limit between neighbours [mine] fixed that, but the edge was still a saw. Eroding and smoothing only where the
+  back-off cut it fixed the saw. Doing that everywhere also lowered the side ramps and opened a 7 mm strip there.
+- **The slot decides the residue.** Under the stock's roll the gap between shirt and stock is 6 mm at the back
+  centre and 2.5-4.7 mm toward the shoulders on his right. The waistcoat is 3.6-5.7 mm thick there, so it can't
+  tuck at the sides without thinning. Measure the slot (`least_slot_mm`) before promising a tuck.
+- **A following layer needs its own pass.** After the coat's left front slid out (36.8 mm), 483 waistcoat vertices
+  poked through it (up to 6.3 mm), and the raised neckline came 1.7 mm through the back collar. Stage 1's outward
+  field, run once more, cleared both (at most 8.2 mm).
+- **Slide a game coat's front edge along a smoothed tangent field.** A per-vertex tangent from normals parted the
+  collar point's layers by 50 mm, because the rim faces point along the move. Leave the rim faces out and average
+  the direction over 25 mm [mine], so every layer at one place slides alike.
+- Evidence: `tools/raise_harlequin_m_waistcoat_neck.py`, `tools/measure_harlequin_m_back_neck.py`,
+  `tools/create_harlequin_m_coat.py` (`--step=front`), `projects/harlequin/review/bt2/fix-r4/`,
+  `projects/harlequin/review/bt2/coat-r3/`
+- Status: open (fold: close-fitting.md, modelling.md "Start from a garment the game already wears")
+
+### 2026-12-10 · Drafting and draping · A kind of garment we have not made: look up how it is really cut before drafting
+- The user asked whether real-world details would help when a piece must be made in Marvelous Designer with no
+  example. Agreed: before writing the construction, find a real pattern or tailoring reference and take its piece
+  shapes, ease, fullness, fixed sizes, stiffened pieces and fabric weight from it, each number with its source.
+- It ranks below an existing game garment, and it is graded to the game's body. Not yet tried on an outfit.
+- The sources the user pasted (museum pattern projects, open DXF pattern libraries, parametric tools) are not
+  checked: formats and licences are to be recorded at first use.
+- Status: folded into the skill's references/pattern-drafting.md §2 ("A kind of garment we have not made"),
+  references/stages.md (stage 1, route) and docs/pieces-file.md ("When", step 1) (2026-12-10)
+
+### 2026-12-10 · Modelling · Letting out a game sleeve: an offset chosen on the radius, not a scale (Harlequin BT2 coat-r4)
+
+- Supersedes the radial-scale method in "Widening a game coat's sleeve" above. A scale sized to each station's need
+  read as a forearm tube telescoped into the upper sleeve: the need dipped at the elbow (1.12 between 1.35 and 1.57),
+  and the reviewer saw the step at once. Its x2 at the cuff also doubled Larian's cuff flare (190-212 mm off the axis).
+- Instead, move each sleeve vertex out from the arm's axis by an offset d(s). Choose d(s) on the result: Larian's
+  median radius plus the need, made non-rising toward the wrist, no steeper than the sleeve's own steepest taper, then
+  smoothed and lifted back to the need. An offset keeps both walls' spacing and the cuff's own shape.
+- One offset across a whole turned-back cuff. Its layers lie a few mm apart along the arm, so an offset that varies
+  there shears one through the other (cuff crossings 115 + 132 varying, 84 + 65 flat; Larian's own 78 + 78).
+- Leave out the small disc that closes a game sleeve inside the cuff when you measure the need. The hand end of the
+  sleeve under it passes through it whatever you do, and counting it ran the cuff's offset from 37 to 142 mm.
+- Move buttons by the offset at their own centre, along their own direction from the axis. The nearest cloth
+  vertex's move points elsewhere on a cone and sank the cuff buttons into the cuff.
+- Evidence: projects/harlequin/review/bt2/coat-r4/coat-sleeves.json (radius table Larian / stage 2 / after),
+  coat-poses.json; tools/create_harlequin_m_coat.py --step=sleeves-smooth.
+
+### 2026-12-10 · Design · A coat fitted over an already-fitted suit came out too bulky; dropped (Harlequin BT2)
+The user, after seeing the Body Type 2 coat (Larian's `HUM_M_CLT_Jacket_C`, sleeves let out 15-38 mm to clear a full
+shirt sleeve): "trying to fit it over top of existing worn clothing is making it look far too bulky." An Underwear-slot
+garment worn OVER the camp clothes has to clear every layer under it, and the game cannot hide the under-layer. Check
+the under-layer's bulk (sleeve radius, cuffs) against the outer garment at intake, before fitting; if the outer piece
+needs letting out by more than a few mm, offer a non-layered accessory (hat, monocle, glove) instead. Files kept in
+`projects/harlequin/retired/coat-1.0.0.37/`. Also: vanilla hat items swap the wearer's hair for per-hairstyle
+"HelmetHair" visuals (ten hair-type maps in the item's Equipment node); survey in
+`projects/harlequin/review/bt2/vanilla-hats/hats.json`.
+
+### 2026-12-10 · Tooling · Probe: does a hat in the Underwear slot get the HelmetHair swap? (`equipment_from`)
+- Question for the game: vanilla hats swap the hair through ten per-hairstyle maps in their Equipment node; another
+  project found an Underwear-slot item draws its helmet visual and that `Equipment.Slot` `Hair` hides hair, but not
+  whether the per-hairstyle swap happens in that slot.
+- Built `"equipment_from": "<MapKey>"` (outfit.json): a mesh-less item whose root template's Equipment node is a
+  verbatim copy of a vanilla template's. `projects/harlequin-hattest` (ARM_HarlequinHattest, Underwear, copy of
+  `ARM_Hat_Circushat`) is in the Harlequin pouch in 1.0.0.39. The built template carries Slot Headwear + Hair, the
+  Visuals and ParentRace maps and the ten hair maps. Not deployed or tested in game yet; result goes here.
+- No garment review applies (`audit.problems` returns nothing without a mesh).
+- Evidence: `bg3outfits/reference.py` `equipment_node`, tests `test_equipment_from_*`, docs/windows-workflow.md.
+- Status: open
+
+### 2026-12-10 · In game · A hat in the Underwear slot: the Hair entry hides the hair, no HelmetHair swap (Harlequin 1.0.0.39)
+The probe (`equipment_from` copy of `ARM_Hat_Circushat`'s Equipment node on an Underwear item): the hat drew, and the
+user's character was bald under it. So `Slot=Hair` removes the hair in that slot, and the ten per-hairstyle maps did
+not bring a HelmetHair visual back. Not yet known whether that is the slot or the character's hairstyle (a modded hair
+may have no helmet variant): 1.0.0.40 adds the same Equipment node on a Helmet-slot item to tell the two apart.
+Also 2026-12-10: the BT2 waistcoat (back neck under the stock, back edge binding on Custom_2, no centre-back seam)
+passed in game: "the waistcoat looks really good now. I don't see any further faults."
+
+### 2026-12-10 · In game · Camp view draws only underwear, camp clothes and camp shoes: no helmet-slot hats for a camp outfit
+The user, 2026-12-10: "when you have camp clothes toggled on, only the underwear, camp clothes, and camp shoes are
+visible. all other items are switched out." So headwear for a camp costume goes in the Underwear slot, where a `Hair`
+body-part entry leaves the wearer bald (entry above). `equipment_keep_hair` (outfit.json, with `equipment_from`) drops
+that entry so the wearer's own hair stays; Harlequin 1.0.0.41 carries both hats as test items to compare.
+
+### 2026-12-10 · Builder · `vanilla_visuals`: a body wears one of the game's own visuals by reference (Harlequin Finery BT2 monocle)
+I had briefed a full refit of Larian's monocle (seat over 28 heads, cord checks, own textures, LODs). The user: "is all
+that necessary? Couldn't we lift the existing Vanilla version with tiny changes?" Yes: `"vanilla_visuals": {"HUM_M":
+"<visual resource ID>"}` in outfit.json puts the game's visual in the template's race map for a body with no mesh of
+ours; nothing of Larian's is packed, and there is nothing to audit. Offer this first when a vanilla piece is wanted as
+it is, and change the mesh only for what shows in game. Also in outfit.json since today: `equipment_from` (copy a
+vanilla template's whole Equipment node) and `equipment_keep_hair`. The stopped refit is in
+`projects/harlequin/retired/monocle-mesh-wip/`. Not yet seen in game (1.0.0.42).
+
+### 2026-12-10 · Modelling · A dimple in an MD piece at a dart's foot: find it as a Laplacian outlier, smooth along normals
+The user circled a dimple above the BT2 waistcoat's front hem in game. Per-vertex distance from the mean of its
+neighbours found it at once: 5.5 mm at one point against 3.1-3.5 mm at the mirrored place and a 0.9 mm median. Moving
+245 vertices within 35 mm along their normals toward that mean (30 half-steps, fading to zero at the rim) took it to
+2.4 mm with no new crossings and no UV change (`tools/smooth_harlequin_m_waistcoat_dimple.py`). Worth running this
+outlier check on every MD import before the first in-game look. Also learned today (monocle, by the subagent): Larian's
+monocle cord is alpha cards each mapped to the full 0-1 square, so on a one-material item they need their own UV tile;
+`glass_suffix` can now be set per body in material.json.
+- Evidence: `dentlib.py` calibration on `reference/game/workbench/harlequin-m-pre-dimple.blend` (flags the dimple, 7.0 mm out of line at (0.093, 0.136, 1.143)) and `harlequin-m.blend` (nothing there); raking close-ups of both in `projects/harlequin/review/bt2/raking-demo/`. Learned on the way: the dimple tilts its own faces 48-60 degrees from its vertex normal, so a crease filter of 40 degrees hid it; and a steady curve (the cravat) must cancel by taking each vertex's offset against its neighbours' own.
+- Status: folded into the skill's scripts/dentlib.py, rakelib.py, check_garment.py ("no local dents on dense cloth"), mdlib.thicken, references/marvelous-designer.md (dent check on every import), references/stages.md, docs/garment-review.md (§3 and §4), the garment-reviewer agent (question 11) and AGENTS.md (2026-12-10)
+
+### 2026-12-10 · Texturing · A badge added late: move its faces to free room, lay the art by position
+Harlequin BT2's belt had 1.4 texels a mm. `tools/uv_harlequin_m_badge.py` scales 26 outer belt faces to 8 a mm in free
+room without a repack (every other UV hash-checked), and the texture script lays the art by 3D position: arc length
+round the waist, reading toward the front on his right side, height off the belt's sloping middle line. It read the
+right way round first time in the flipped render. Check where the belt loops and the garment's hem are before choosing
+the place: a loop sat exactly at his side, and the waistcoat's hem covers the belt's top in front of it. Not every
+body needs the badge: the user left it off BT1 ("I don't want to take away from the costume").
+
+### 2026-12-10 · In-game photos · A shoot without the bg3-data connector; controller layout; taking control by script
+Harlequin turnarounds (Echo Minthara BT1, Echo Wyll BT2; `projects/harlequin/publishing/ingame-20261210/`).
+- The bg3-data connector would not start: its `layers.json` names a Divine.exe that no longer exists
+  (`C:\src\BountyBoard\tools\external\...`), and the file's value outranks `BG3_DIVINE`. Worked round without touching
+  it: a small script imports the connector's own `bg3data.se` / `bg3data.gameui` with `sources.CONFIG` pointed at a
+  temporary copy that names this repo's Divine (`uv run --directory C:\src\bg3-data-mcp python <script>`). The user
+  should fix the path in `layers.json`.
+- With the controller layout on there is no HotBar: `controller.lua` with "HotBar" replaced by "HudIndicator" opened
+  Photo Mode. Worth making the controller try both.
+- `Osi.MakePlayerActive(uuid)` takes control of a party member: no portrait click needed.
+- Facing: the temporary item went at the spot MINUS 4 x (sin yaw, 0, cos yaw) for Minthara and Wyll too (plus gave
+  yaw -110.8), so minus is probably the rule and the skill's "plus" the exception.
+- A camp companion stands by the boat in the 90-degree view's background in both sets.

@@ -320,6 +320,15 @@ every idle frame on the nearest vertex's (257 pairs), and came at most 1 mm out 
   found the smoothing (`tools/check_y2k_tee_poses.py`).
 - Pose the arms and neck too: `sl.upper_poses` (raised forward and to the side, a T pose through the shoulder
   blades, the neck turned and bowed), beside `sl.standard_poses`.
+- **A loose jacket takes the weights of a coat made for the game, not the bare body's.** The Hello Owlie jacket,
+  draped in the A-pose and weighted from Larian's coat (nearest point on its surface, evened over 30 mm), halved its
+  crossings with the crop top under it in the elf's and human's idle and walk (HUM idle 1,513 to 808, ELF 2,787 to
+  1,161) [measured]. The synthetic poses showed no difference (0–30 either way): only the game's loops told the two
+  apart. On another body those carried weights need two corrections (`other-bodies.md` §6).
+- **A long-sleeved garment masks `Shoulders` (30)** as well as the upper and lower arm, once a ray check shows the
+  region lies wholly under it. Skin behind the armpit is a mask fault, not a weight fault (`other-bodies.md` §6).
+- **Hardware that grips cloth takes that cloth's weights** at their joint centre (a garter clip and its button on a
+  stocking welt): `straps-and-hardware.md` §5.
 
 ## Short skinned skirts
 

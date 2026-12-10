@@ -1,0 +1,51 @@
+{
+  "method": "Girths trace the convex hull of each body section in rest pose. Heights are measured in Blender world metres. The shoulder and sleeve length follow the HUM_F bones. The cuff station is 40% of the elbow-to-wrist length, under the Mosh Pit glove donor's cuff.",
+  "torso_station_world_z_m": {
+    "neckline": 1.548,
+    "top_of_chest": 1.465,
+    "bust": 1.377,
+    "underbust": 1.334,
+    "waist_join": 1.2,
+    "hip": 1.05
+  },
+  "fit": {
+    "standard": {
+      "reference": "might-maiden-reference-standard.blend",
+      "torso_girth_mm": {
+        "neckline": 395.4,
+        "top_of_chest": 812.1,
+        "bust": 926.4,
+        "underbust": 815.2,
+        "waist_join": 637.1,
+        "hip": 911.3
+      },
+      "shoulder_half_span_mm": 152.0,
+      "shoulder_world_z_m": 1.47631,
+      "sleeve_axis_mm": 367.3,
+      "arm_girth_mm": {
+        "upper_arm": 257.6,
+        "elbow": 226.6,
+        "under_gauntlet": 224.2
+      }
+    },
+    "fuller": {
+      "reference": "might-maiden-reference-fuller.blend",
+      "torso_girth_mm": {
+        "neckline": 395.4,
+        "top_of_chest": 812.1,
+        "bust": 1014.1,
+        "underbust": 866.0,
+        "waist_join": 638.2,
+        "hip": 1019.1
+      },
+      "shoulder_half_span_mm": 152.0,
+      "shoulder_world_z_m": 1.47631,
+      "sleeve_axis_mm": 367.3,
+      "arm_girth_mm": {
+        "upper_arm": 257.6,
+        "elbow": 226.6,
+        "under_gauntlet": 224.2
+      }
+    }
+  }
+}

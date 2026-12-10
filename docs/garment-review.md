@@ -8,7 +8,10 @@ every outfit, at every stage, and to changes another tool or session made. A ren
 crossing count or a passing gate is not this review.
 
 **Where it is written:** `projects/<item>/review/audit.md`, one per item that has its own mesh. `python outfit.py
-audit <item> --new` writes the blank form, `--stamp` records the meshes it covers. `outfit.py build` warns and
+audit <item> --new` writes the blank form, `--stamp` records the meshes it covers. An item that carries garments cut
+for different bodies (the Harlequin Costume: Body Type 1's bodysuit, Body Type 2's suit) may keep one review per body:
+`--body HUM_M` with `--new` or `--stamp` works on `review/audit-HUM_M.md`, which covers `art/mesh/HUM_M.*`, and
+`audit.md` covers the other meshes. `outfit.py build` warns and
 `outfit.py deploy` refuses when the file is missing, unfinished or older than the mesh (see "The record", below). After
 a context summary a hook (`.claude/hooks/garment_review.py`) prints sections 1 to 4 of this file back into the session.
 
@@ -56,7 +59,18 @@ Look at the garment as a garment maker would, off the body and on it.
   a belt, a strap), lies on the tape-measure line: the body section's convex hull, not the skin. Measure it:
   `mdsew.hull_depth` gives each point's depth inside the hull at its height. More than 5 mm [mine] inside is a
   fault, unless the row names what holds it in (a seam, a dart, a tie). Build the support on the hull too: a channel
-  or waistband set a fixed distance off the skin traces the hollow.
+  or waistband set a fixed distance off the skin traces the hollow. What the hull at each height gets wrong:
+  - With only the arms cut away, the A-pose hands still stand at hip height (z 1.08–1.16), and every point there reads
+    30–56 mm inside. Cut the hands away too, or ignore those heights.
+  - A strap running diagonally crosses many heights, and each reads its edge as far off. Measure a strap square to its
+    own path.
+  - An open front that tucks back under the bust passes, because it lies on the hull of the ribs below (43 mm on Hello
+    Owlie's jacket). "Falls plumb from what holds it" is its own measure: the edge's depth (y) against the bust
+    point's.
+  - Hollows that run up and down the body (between the trapezius ridges, before the armpit, the Achilles dip) are
+    not hollows in any one section. Look for them in the renders; the fix is in the skill's `references/modelling.md`,
+    "Bridging hollows".
+  - Where the body mesh stops (no neck above z 1.515 on HUM_F), every offset reads as air.
 - **A piece that is skin tight** shows the form under it. Measure what the cloth does over the body part beneath,
   at its design offset: a check that finds no hollow can still pass cloth that bridges a form it should follow.
 - **Ease and proportion suit the garment.** The amount of room, the length and where the edges fall are what this
@@ -111,6 +125,11 @@ the mesh and the file differ, say which is right and correct the other.
 
     tools\bin\blender.cmd --background reference\game\workbench\<outfit>.blend --python .claude\skills\bg3-outfit-blender\scripts\check_garment.py -- --construction --pieces <A,B,C> --hanging <A> --json projects\<item>\review\construction-check.json
 
+The `no local dents on dense cloth` row of `check_garment` (a WARN; `tools/check_dents.py` runs it alone, rule and numbers
+[mine] in `dentlib.py`) lists spots out of line with the cloth round them, 2.5 mm or more on a mesh with edges under
+8 mm; each gets an answer in the table (fixed, or why it is the garment's own shape). Marvelous Designer imports run it
+from `mdlib.thicken`.
+
 It reports, per piece, the share with a back layer and its thickness, raw open edges (an edge lying on another piece
 is reported as a seam), how far each `--hanging` piece lies inside the tape-measure line, and cord ends that reach
 nothing. Every warning gets an answer in the table: fixed, or why it is right as it is. Its limits (10% back layer,
@@ -129,10 +148,24 @@ agent given that file as its brief). Give it:
 
 - review renders of the current build only, each labelled with its build: clay, front, back, both sides, one view
   with a colour per piece (so it can see what is a separate piece), a close-up of every overlap, closure and cord
-  end (side-on and from above as well as from the front), and the garment alone off the body where one exists.
-  Render the close-ups with back-face culling on, as the game draws, so an open underside shows as a hole. No older
-  builds and no before/after sheets: in the first trial, mixed builds left the reviewer unable to say which cord
-  ends were current;
+  end (side-on and from above as well as from the front), the garment alone off the body where one exists, and
+  raking-light glossy close-ups of every dense cloth piece (the next to last bullet).
+  Render the close-ups as the game draws the item, so read its shader from `art/material.json` first. A one-sided
+  item is rendered with back-face culling on, and an open underside shows as a hole. A two-sided (`_2S`) item shows
+  its inner faces in game: culled, a strap whose outer face points at the body vanishes and the reviewer calls it
+  missing, and a boot shaft reads as a void. No older builds and no before/after sheets: in the first trial, mixed
+  builds left the reviewer unable to say which cord ends were current;
+- a cut-away of any join that no outside view can show: the orthographic camera's near clip set at the join, culling
+  off; or the pieces in front hidden (`cut=True` and `hide=[...]` in `tools/render_hello_owlie_garment_review.py`).
+  Colour a section by layer, not by piece: in one colour the reviewer read a boot cuff's backing, 0.6 mm off the
+  shaft, as a loose cuff with a slot into it, and withdrew the fault once each layer had its colour;
+- **raking-light glossy close-ups of every dense cloth piece**, front, back and both sides, in 28 cm tiles: a glossy
+  mid-grey material, one low light (17 degrees off the surface) from above and then from the side, the mesh's own
+  normals (`python tools\\bin\\blender.cmd --background <blend> --python tools\\render_raking.py -- objects=A,B
+  out=projects\\<item>\\review\\raking`; `rakelib.py`, 48 tiles of the Harlequin waistcoat in 7 s). Even-lit clay at
+  whole-garment scale hid a 5.5 mm dimple at a dart's foot on the Harlequin BT2 waistcoat; the game's moving highlight
+  on glossy cloth showed it (2026-12-10), and in these tiles it is a dark crack with a bright rim. The reviewer is told
+  to look for dents, dimples, puckers and ridges in them, and to say when they are missing;
 - which way the renders are mirrored, if they are (workbench renders can be mirror-handed);
 - which pieces to review, when the pictures show others too;
 - the source reference picture and one line saying what the garment is meant to be.
@@ -142,6 +175,14 @@ and this file's evidence list would tell it where the builder has gone wrong bef
 alone and lists what it could not judge. A "could not judge" means a missing view: render it and ask again. Copy its
 faults into the audit under "Independent review", with what was done about each. A fault you disagree with goes to
 the user as a question; it is not dropped.
+
+**Before fixing a fault, measure it again a second way.** Three of Harlequin's 15 after-the-fact faults were partly
+or wholly the measure: a "1 mm crotch" was the facing's ends measured instead of the outer edge, straps "standing
+off" came from the hull at each height (§2), and a "floating" pendant hung where the body mesh has no neck. The real
+faults behind them were different ones (a neck in the cloth standing 6 mm off the skin, a missing bail).
+
+Each pass finds the last round's faults fixed and a new, smaller set: four passes on the Hello Owlie jacket. Fix what
+the user named and what could not exist; once only small things are left, they go to the user for the look in game.
 
 The reviewer judges pictures. It does not replace the measurements above or the look in game.
 

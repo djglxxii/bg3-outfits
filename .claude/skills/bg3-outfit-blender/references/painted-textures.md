@@ -160,6 +160,18 @@ here it is read back as shape. Worked example: `tools/texture_kunoichi.py` (`--p
    grain over the bust became pebbles; smoothed, height steps fell from 2,598 to 243 at 0.5 mm deep [measured,
    `projects/kunoichi/review/paint-trial-a.png`, `paint-trial-b.png`].
 
+**On a limb or a prop, the camera looks across it, and its frame is saved with the picture.** A read-back that turns
+round the vertical axis suits a torso. A long glove runs down and out along the arm, so each view's camera looks
+across the arm with the arm's principal axis left to right (2.4 px/mm, four views: front, back, upper, lower). Save
+each camera's centre, right, up and toward beside the renders (`cameras.json`) and read back in that frame; then any
+limb or prop works the same way (`tools/render_harlequin_glove_paint.py`, `tools/texture_harlequin_glove.py --paint`).
+- Pick the cloth's pixels with a mask render (the piece white, the rest black), not a colour threshold.
+- Render the cloth mid grey (0.22), not pale. At 0.55 satin read near white and left the model no room for
+  highlights.
+- Leave the body out of views where it fills the background (the arm from above has the legs behind it).
+- **Fade the painting out before any rolled or turned edge.** There the cloth turns 180° within a millimetre and
+  neighbouring texels take opposite views: 429 height steps at a rolled top hem, 9 after a 20 mm fade under the band.
+
 **The gloss decides the material, not the folds.** A smooth surface at a mid gloss reads as leather or vinyl whatever
 the wrinkles (the user, at roughness 0.40-0.55: "the wrinkles look great. but the material itself looks, again, like
 leather"). For satin: painted soft folds over a smooth surface at roughness 0.85, no drawn weave. That is what the user

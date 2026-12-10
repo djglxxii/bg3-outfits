@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import copy
 import hashlib
 import json
 import re
@@ -205,6 +206,37 @@ def _index(path: str, mtime_ns: int, size: int) -> dict[str, tuple]:
         templates[key] = None if key in templates else entry  # None marks an ambiguous duplicate
         element.clear()
     return templates
+
+
+def equipment_node(map_key: str, path: Path | tuple[Path, ...] = ROOT_TEMPLATE_FILES) -> ET.Element:
+    """A verbatim copy of the Equipment node of the vanilla root template with this MapKey.
+
+    Everything inside it comes across (Slot nodes, the Visuals map, per-hairstyle maps, whatever else). With several
+    files (Shared, then SharedDev) a template in a later file replaces one with the same MapKey, as the game's load
+    order does. Raises ValueError if the file is missing, the MapKey is not found or the template has no Equipment.
+    """
+    paths = [Path(path)] if isinstance(path, (str, Path)) else [Path(p) for p in path]
+    missing = [str(p) for p in paths if not p.is_file()]
+    if missing:
+        raise ValueError(f"Missing {', '.join(missing)}. equipment_from copies the vanilla template's Equipment node "
+                         f"from this local extract. {EXTRACT_HINT}")
+    wanted = _guid(map_key, "equipment_from")
+    found = None
+    for p in paths:
+        with p.open("rb") as handle:
+            for _, element in ET.iterparse(handle, events=("end",)):
+                if element.tag != "node" or element.get("id") != "GameObjects":
+                    continue
+                if _key(_values(element).get("MapKey")) == wanted:
+                    equipment = element.find("children/node[@id='Equipment']")
+                    found = (copy.deepcopy(equipment) if equipment is not None else False)
+                element.clear()
+    if found is None:
+        raise ValueError(f"equipment_from {wanted} is not the MapKey of any root template in "
+                         f"{' + '.join(p.name for p in paths)}. {EXTRACT_HINT}")
+    if found is False:
+        raise ValueError(f"The root template {wanted} has no Equipment node to copy")
+    return found
 
 
 def race_map(parent_template: str, path: Path | tuple[Path, ...] = ROOT_TEMPLATE_FILES) -> RaceMap:

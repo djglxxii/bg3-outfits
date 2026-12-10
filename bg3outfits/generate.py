@@ -1,14 +1,15 @@
 from __future__ import annotations
 
+import copy
 import shutil
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
 from .model import validate, version64, race_of, SAME_BODY, DEFAULT_PARENT_RACES
 from .xmlio import save, node, attr, translated, write, attributes
-from .material import assign_preset, settings as material_settings
+from .material import assign_preset, settings as material_settings, dye_colors
 from .loot import settings as loot_settings, container_template, container_stats, treasure_tables
-from .reference import ROOT_TEMPLATE_FILES, ZERO, RaceMap, race_map
+from .reference import ROOT_TEMPLATE_FILES, ZERO, RaceMap, race_map, equipment_node
 from .icons import icon_source, icon_name, container_icon_source, container_icon_name
 from .logo import logo_source, NAME as LOGO_NAME
 from .imagemeta import clean_bytes
@@ -115,7 +116,8 @@ def race_entries(inherited: RaceMap, visuals: dict[str, str], keep_parent: bool 
 
 
 def root_template(m: dict, visuals: dict[str, str] | None = None, *, dye_preset=False,
-                  inherited: RaceMap | None = None, icon: str | None = None) -> ET.Element:
+                  inherited: RaceMap | None = None, icon: str | None = None,
+                  equipment_copy: ET.Element | None = None) -> ET.Element:
     if visuals and inherited is None:
         raise ValueError("Custom visuals need the parent template's race map (reference.race_map)")
     document, root = save("Templates")
@@ -126,6 +128,15 @@ def root_template(m: dict, visuals: dict[str, str] | None = None, *, dye_preset=
         attr(item, field, value, "LSString" if field == "Name" else "FixedString")
     translated(item, "DisplayName", m["display_handle"])
     translated(item, "Description", m["description_handle"])
+    if equipment_copy is not None:
+        # An item with no mesh of its own that takes a vanilla template's Equipment node whole (equipment_from).
+        if visuals:
+            raise ValueError("equipment_from and custom visuals are exclusive: the copied Equipment node is the whole map")
+        children = item.find("children")
+        if children is None:
+            children = ET.SubElement(item, "children")
+        children.append(copy.deepcopy(equipment_copy))
+        return document
     equipment = node(item, "Equipment")
     if dye_preset:
         assign_preset(equipment, m)
@@ -160,7 +171,28 @@ def stats(m: dict) -> str:
 def write_generated(project: Path, m: dict, dep: dict, visuals: dict | None = None, *,
                     root_templates: Path | tuple[Path, ...] = ROOT_TEMPLATE_FILES) -> Path:
     validate(m)
+    # vanilla_visuals: a body with no mesh of ours wears one of the game's own visuals, named by its resource ID
+    # (Harlequin Finery, Body Type 2: Larian's monocle beside our Body Type 1 glove). Nothing of Larian's is packed.
+    if m.get("vanilla_visuals"):
+        clash = sorted(set(m["vanilla_visuals"]) & set(visuals or {}))
+        if clash:
+            raise ValueError(f"vanilla_visuals and art/mesh both give a visual for {', '.join(clash)}")
+        visuals = {**(visuals or {}), **m["vanilla_visuals"]}
     # Look the parent map up before touching src/, so a missing extract leaves it as it was.
+    equipment_copy = None
+    if m.get("equipment_from"):
+        if visuals:
+            raise ValueError("equipment_from is for an item with no mesh of its own; remove art/mesh or equipment_from")
+        equipment_copy = equipment_node(m["equipment_from"], root_templates)
+        # equipment_keep_hair: drop the copied node's "Hair" body part, so the wearer's own hair stays. In the Underwear
+        # slot a Hair entry leaves the character bald: the per-hairstyle HelmetHair swap does not happen there
+        # (Harlequin 1.0.0.39, in game 2026-12-10).
+        if m.get("equipment_keep_hair"):
+            for slot in [n for n in equipment_copy.iter("node") if n.get("id") == "Slot"]:
+                if any(a.get("id") == "Object" and a.get("value") == "Hair" for a in slot.iter("attribute")):
+                    for parent in equipment_copy.iter():
+                        if slot in list(parent):
+                            parent.remove(slot)
     inherited = race_map(m["parent_template"], root_templates) if visuals else None
     project = project.resolve()
     loot = loot_settings(project)
@@ -186,8 +218,8 @@ def write_generated(project: Path, m: dict, dep: dict, visuals: dict | None = No
     write(mods / "Localization/English/english.xml", localization(m, loot))
     write(src / f"Localization/English/{module}.xml", localization(m, loot))
     write(public / f'RootTemplates/{m["template_uuid"]}.lsx',
-          root_template(m, visuals, dye_preset=bool(material_settings(project)["colors"]), inherited=inherited,
-                        icon=icon_name(m) if icon_source(project) else None))
+          root_template(m, visuals, dye_preset=bool(dye_colors(material_settings(project))), inherited=inherited,
+                        icon=icon_name(m) if icon_source(project) else None, equipment_copy=equipment_copy))
     data = public / "Stats/Generated/Data/Armor.txt"
     data.parent.mkdir(parents=True, exist_ok=True)
     data.write_text(stats(m), encoding="utf-8")

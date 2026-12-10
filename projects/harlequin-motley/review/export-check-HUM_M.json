@@ -1,0 +1,133 @@
+{
+  "garment": "HUM_M_ARM_HarlequinMotley_Body",
+  "checks": [
+    {
+      "status": "ok",
+      "check": "one armature modifier",
+      "detail": "Armature"
+    },
+    {
+      "status": "ok",
+      "check": "armature visible",
+      "detail": ""
+    },
+    {
+      "status": "warn",
+      "check": "armature in pose position",
+      "detail": "armature is set to Rest Position; poses were forced for this check only"
+    },
+    {
+      "status": "ok",
+      "check": "bone export order",
+      "detail": "82 bones, unique order"
+    },
+    {
+      "status": "ok",
+      "check": "no other unparented meshes on this skeleton",
+      "detail": ""
+    },
+    {
+      "status": "ok",
+      "check": "BG3 mesh properties",
+      "detail": ""
+    },
+    {
+      "status": "ok",
+      "check": "one material",
+      "detail": ""
+    },
+    {
+      "status": "ok",
+      "check": "every face has UV area",
+      "detail": ""
+    },
+    {
+      "status": "ok",
+      "check": "no UV overlaps",
+      "detail": ""
+    },
+    {
+      "status": "ok",
+      "check": "no folded UV triangles",
+      "detail": ""
+    },
+    {
+      "status": "warn",
+      "check": "texel density",
+      "detail": "853 texels/m at 2048; target at least 1300"
+    },
+    {
+      "status": "ok",
+      "check": "every vertex weighted",
+      "detail": ""
+    },
+    {
+      "status": "ok",
+      "check": "at most 4 influences",
+      "detail": ""
+    },
+    {
+      "status": "ok",
+      "check": "normalised weights",
+      "detail": ""
+    },
+    {
+      "status": "ok",
+      "check": "no degenerate triangles",
+      "detail": ""
+    },
+    {
+      "status": "warn",
+      "check": "edge length",
+      "detail": "95% of edges are under 17.4 mm; the repo guideline is about 10 mm at shoulders, elbows, hips and knees (elsewhere longer edges are fine)"
+    },
+    {
+      "status": "warn",
+      "check": "no local dents on dense cloth",
+      "detail": "4 spots out of line with the cloth round them (they show as dimples under the game's moving highlight): bump 3.0 mm out of line, 2 mm across, 2 vertices, at (0.089, -0.046, 1.663); bump 2.8 mm out of line, 6 mm across, 2 vertices, at (-0.003, -0.083, 1.658); dent 2.7 mm out of line, 0 mm across, 1 vertices, at (0.610, 0.091, 1.236); dent 2.5 mm out of line, 0 mm across, 1 vertices, at (0.023, 0.103, 1.579)"
+    },
+    {
+      "status": "warn",
+      "check": "no self-intersecting faces",
+      "detail": "521 faces cross other faces of the garment (dark crumples and flicker in game); by design: the 1283 crossing pairs of the model's joints"
+    },
+    {
+      "status": "warn",
+      "check": "rest pose: outside the skin",
+      "detail": "285 vertices are more than 1.5 mm inside the body (fine only where a mask slot hides it)"
+    },
+    {
+      "status": "warn",
+      "check": "faces point away from the body",
+      "detail": "27660 faces within 3 cm of the skin face into it; recalculate normals unless they are a deliberate inner rim or two-sided card"
+    }
+  ],
+  "metrics": {
+    "vertices": 35188,
+    "faces": 65265,
+    "bones": 82,
+    "uv_fill_percent": 38.0,
+    "uv_overlap_percent": 0.0,
+    "uv_folded_triangles": 0,
+    "uv_triangles_wound_against_their_side": 0,
+    "texels_per_metre_at_2048": 853,
+    "triangles": 69599,
+    "edge_length_p95_mm": 17.4,
+    "edges_over_15mm_percent": 6.5,
+    "dense_vertices_judged_for_dents": 28861,
+    "self_intersecting_faces": 521,
+    "body": "HUM_M_NKD_Body_A_Mesh",
+    "rest_offset_mm": {
+      "p5": 4.7,
+      "median": 14.3,
+      "p95": 28.0
+    },
+    "inward_facing_faces_near_body": 27660
+  },
+  "poses": {},
+  "summary": {
+    "fail": 1,
+    "warn": 6,
+    "ok": 13
+  }
+}

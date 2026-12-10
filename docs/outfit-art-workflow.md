@@ -331,6 +331,44 @@ vertices by more than 0.05, at most 0.21). Her race is `eb81b1de-985e-4e3a-8573-
 - **Her body's own MSK paints an areola disc** 40 mm across, which Body Type 3's doesn't: compare a new body's
   MSK before carrying a neckline over.
 
+### Body Type 2 (HUM_M) against HUM_F
+
+Measured 2026-12-07 and 08 for Hello Owlie's Body Type 2 fit (`projects/hello-owlie/review/body-type-m-plan.md` §2,
+§3, §9; passed in game as 1.0.0.32 on Astarion, Wyll and a tiefling). It is not in the table above yet: that table is
+Derethee's fits, measured one way, and this body was measured for another outfit.
+
+**It is another base mesh on the same bone names.** 11,108 welded vertices and 27,934 triangles against Body Type
+1's 9,562 and 24,100 (counted as the plan counts them, which is not how the table above counts), and only 29% of Body
+Type 1's UV positions recur on it. `body_map.py` can't pair it vertex for vertex; `--bone-scale --surface` maps it
+(the skill's `references/other-bodies.md` §2): a median 0.59 mm off the target, 3 turned triangles above the soles.
+
+| | Body Type 1 | Body Type 2 | Change |
+| --- | --- | --- | --- |
+| Mesh height | 1.580 m | 1.691 m | +7% |
+| Neck joint height | 1.561 m | 1.658 m | +6% |
+| Shoulder joint, out from centre | 15.2 cm | 20.4 cm | +34% |
+| Elbow joint, out | 37.8 cm | 45.3 cm | +20% |
+| Hip joint, out / height | 9.9 cm / 1.015 m | 10.4 cm / 1.043 m | +5% / +3% |
+| Knee joint height | 0.563 m | 0.568 m | +1% |
+| Ankle joint height | 0.073 m | 0.082 m | +12% |
+| Foot, lowest 5 cm, heel to toe | 24.9 cm | 30.7 cm | +23% |
+| Navel (the front centre profile's one local minimum) | 1.176 m | 1.219 m | |
+
+- **The torso changes most:** no bust, a broader chest and shoulders, longer arms, another crotch. The legs change
+  least. A drape sinks into the V between the trapezius ridges below the collar and the hollow before the armpit.
+- **The base body has no genitals** (they are a separate mesh), so tight shorts need a modelled pouch (the skill's
+  `references/close-fitting.md` §3).
+- **Its loops bend the knee further:** HUM_M's run up to 120°, ELF_M's sprint 128° (HUM_F: run 95–101°, sprint 117°).
+  HUM_M is moved by the `HUM_M_Rig` and `ELF_M_Rig` sets, as HUM_F is by its pair (`MOTION_SETS` in
+  `tools/anim_poses.py`).
+- **Its shoulder skin sits half on the shoulder twist bone** and comes through behind the armpit of a long-sleeved
+  garment that leaves `Shoulders` (30) drawn. Mask it, as Larian's clothing does.
+- **Who reaches a fitted HUM_M:** Body Type 2 humans by name; elf and drow, half-elf and tiefling men through
+  `DefaultParent` Human Male. Githyanki men have Human Male as their default parent, but the camp race maps give them
+  their own vanilla visual, so they keep the vanilla look. Body Type 4, dwarf, halfling and gnome men have their own
+  visuals and no parent.
+- **In-game photos:** Echo Astarion on the camp spot, at Karlach's orbit (the `bg3-ingame-photos` skill).
+
 ## 2. Model
 
 Fit the garment on the reference body from `reference/game/bodies/`. Then check:

@@ -196,6 +196,11 @@ The method is `modelling.md`'s "Solids sampled in rings" on `shoelib` (`sl.Solid
   of the ankle (the high heel's rule, end it above the arch, is for a steep foot). `SHAFT_N` is the number of shaft
   sections, not a density: set it from the rim's height, and raise the leg's ray tree with it.
 - **Measure a boot's length over the foot only:** over the whole boot the calf's back read as the heel.
+- **A stiff shaft bridges the Achilles dip and the ankle bones.** Built at an offset it follows them "like a sock".
+  Smooth the shell outward only, on its own mesh (`modelling.md`, "Bridging hollows on a finished shell"); a straight
+  line from heel to collar makes a stovepipe.
+- **A flush zip is paint on the upper,** with only the pull modelled (`texturing.md`, "Small hardware set into a
+  surface"). A tape 0.35 mm proud still read as laid on.
 - **Laces are laid on the wall point by point and end at the eyelets' rims.** A straight chord between eyelets dives
   into a round shaft (926 crossings); through the rings' middles the cords and the ring all cross (1,792).
 - **Paint laces, eyelets, eyestays and small rivets from the start; build only hardware that comes off and reads at play

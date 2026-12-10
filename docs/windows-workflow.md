@@ -526,6 +526,13 @@ python outfit.py reference --root-templates
   every other race keeps the parent's vanilla visuals (often 2–4 per race). A fitted
   race the parent doesn't list is appended. With `"keep_parent_visuals": true` in
   `outfit.json`, a fitted race lists the outfit's visual and then the parent's.
+- **An item with no mesh that wears a vanilla template's Equipment.** `"equipment_from": "<MapKey>"` in
+  `outfit.json` (a probe, not a garment): the generated root template keeps our own MapKey, name, description, icon,
+  stats and parent, and its `Equipment` node is a verbatim copy of the named vanilla template's (Slot nodes, Visuals,
+  per-hairstyle maps, ParentRace, anything else), read from the same two extracts (a SharedDev template wins over a
+  Shared one). A MapKey not in them is an error. It cannot be combined with meshes, needs no art, and has no garment
+  review (the review only covers items with a mesh). `projects/harlequin-hattest` uses it to put the vanilla
+  `ARM_Hat_Circushat` (`545faeb8-78a1-447c-9a75-f1c23683e599`) in the Underwear slot.
 - **Races on a human body.** Tieflings, elves and half-elves have no body of their own: they wear a human
   body's meshes through `DefaultParent` (`SAME_BODY` in `bg3outfits/model.py`). Where the parent lists one
   of them with its own visual, it takes the fitted human body's visual too. The underwear parent lists the
@@ -628,7 +635,12 @@ shader parameters (for example `Cloth_Secondary`). With colours present, the
 builder emits a default MaterialPresetBank and assigns the item's `02 Colour`
 group without forcing it, so dyes can replace the group. Dye-ready BM textures
 should be neutral rather than permanently pink/teal. Mask slots use exact strings
-from game data. Derethee's [material.json](../projects/dorothy-outfit/art/material.json)
+from game data. An item that carries garments cut for different bodies sets what one body's visual does differently in
+`"bodies": {"HUM_M": {"mask_slots": [...], "colors": {...}}}`: those two fields only, each replacing the item's own for
+that body's visual and material (a skin twin takes its base body's). The item still has one dye preset, holding every
+body's channels, so the build refuses a channel two bodies give different defaults. The Harlequin Costume is the worked
+example: Body Type 1's bodysuit hides the underwear regions, Body Type 2's suit the torso, arms and legs too
+(`projects/harlequin-motley/art/material.json`, 2026-12-10). Derethee's [material.json](../projects/dorothy-outfit/art/material.json)
 is a complete example from a released outfit.
 
 A mesh must follow at least two bones. Divine writes a mesh whose vertices all follow one

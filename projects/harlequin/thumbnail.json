@@ -4,7 +4,7 @@
  "hero": "projects/harlequin/art/promo/thumbnail-hero.png",
  "out": "projects/harlequin/art/modio/HarlequinOutfit-items-1920x1080.png",
  "small": "projects/harlequin/review/thumbnail-320.png",
- "dot": "330,470",
+ "dot": "250,350",
  "glow": [
   30,
   8,
@@ -19,17 +19,25 @@
   [
    "harlequin-motley",
    "HarlequinMotley",
-   "Harlequin Motley"
+   "Harlequin Costume"
   ],
   [
    "harlequin-boots",
    "HarlequinBoots",
-   "Harlequin Heels\nand Stockings"
+   "Harlequin Boots"
   ],
   [
    "harlequin-glove",
    "HarlequinGlove",
-   "Harlequin Glove"
+   "Harlequin Finery"
+  ]
+ ],
+ "border_clear": [
+  [
+   100,
+   950,
+   126,
+   1014
   ]
  ]
 }

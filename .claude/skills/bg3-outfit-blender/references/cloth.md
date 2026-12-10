@@ -101,6 +101,25 @@ and ribbons
   yoke with a seam.
 - Don't swell the shape to clear the colliders higher up: that brings back the bustle [reasoning]. A small ease where
   something under the skirt needs room is fine (§8).
+- **A close panel that never clears the colliders is drawn on them.** The rule above ends the held part where the
+  shape clears the colliders; a half-skirt hanging close over the seat never does. Held cloth isn't simulated, so it
+  stays inside them, and the free cloth below is pushed out onto the leg capsules: a step at the held edge with a pouch
+  under each buttock, "cupping". More free cloth makes more pouch, so shortening the held band makes it worse. Measure
+  the whole panel against the colliders at rest first. The Kunoichi back lay 14–16 mm inside them over the seat and
+  20–31 mm below it [measured]. Then move the drawn shape, not the paint: push each vertex inside the colliders out
+  horizontally to 3 mm outside them [mine], and smooth. Three things decide whether it reads as a skirt:
+  - Fade the push in from where the panel leaves its support (the waistband seam), not from the seat. Faded in from
+    the seat's fullest point it made a shelf under the seat. From the seam the back runs out like an A-line and hangs
+    straight; it stood 23 mm off the skin at the seat against 4 before.
+  - Keep it to the columns with the fault. Pushed out at the sides too, the panel's ends met the swinging hand in the
+    elf's walk (14 -> 104 pairs). Full within 50° of the centre back and none past 75° matched the loops already passed.
+  - Leave the cloth under anything that rests on it (a fan's foot, cord tails): keep it within 6 mm of them and fade
+    the push in over 20 mm, or the cloth goes through them.
+
+  Passed in game on human, elf and tiefling: "yes D is better" (Kunoichi 1.0.0.36; `tools/kunoichi_skirt_back_d.py`;
+  `docs/validation.md`, "Kunoichi 1.0.0.34" and "1.0.0.35"; `projects/kunoichi/review/seat-colliders-section.png`).
+  This is not the bustle below: that swelled a full skirt at the waist, this lays a close panel where the game would
+  put it anyway.
 - Dead ends: pinning only what lies deeper than 8 mm [mine] inside the colliders made the shelf sharper (1.0.0.4).
   Vanilla's way, the skin's weights with the thighs' share and a coarse proxy (Robe_D, Robe_A, the Desire Dress, the
   Wavemother), clipped when built for this skirt (1.0.0.3). Use the game's skirts as evidence, not as the recipe.
@@ -136,6 +155,11 @@ and ribbons
     view of `tools/render_kunoichi_poses.py`; `docs/validation.md`, "Kunoichi skirt: the thigh through the back in the
     sneak walk").
   - What red under 1 does in the engine isn't known; this is the reading that fits.
+- **End a grade above the seat's fullest point or below its fold, never across the middle of the buttock.** A held and
+  graded band that stops halfway down the seat reads as cloth "pinned to the character's butt about half way down".
+  Its anchor can't move instead: a band over the seat hung from the pelvis crossed the body in every loop (run 0 ->
+  199 pairs), as §3 says. Count a variant's held and graded faces against the body in every loop before building it
+  (`tools/check_kunoichi_seat.py`; `docs/validation.md`, "Kunoichi 1.0.0.34").
 
 ## 5. Proxies and linings
 
@@ -234,7 +258,8 @@ and ribbons
   above and below. On HUM_F a skirt 8 mm off the plumb hull is pushed 10–14 mm over the front of the thigh at z
   0.75–0.90, where the colliders stand 22–46 mm off the skin; above 0.94 and below 0.70 it is outside them [measured].
   No ease or weight change removes it, and the body's set can't be changed. The choices are to leave it or to hold the
-  cloth there (less swing, more clipping in a crouch); tell the user at the rough test. The user left it.
+  cloth there (less swing, more clipping in a crouch); tell the user at the rough test. The user left it. Where the
+  push shows as pouches under a held edge, the third choice is to draw the panel on the colliders (§3).
 
 ## 8. What lies under the cloth
 

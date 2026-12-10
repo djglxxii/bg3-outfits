@@ -118,6 +118,9 @@ the user (i.e. me) to identify objects that should be rendered as separate thing
 ### 2. Front view on our body
 - Render the bare Body Type 1 body (HUM_F), rest pose, orthographic, front, at the model's output size.
   One view per image, for the most pixels per centimetre.
+- Check the scale before reading any height: `tools/refpack_drift.py` must print the body's bottom at 0.0 cm. The
+  2048 × 2560 HUM_F views (`tools/refpack_body_views.py`) put z 91.65 cm at the centre row, at 1.3 px/mm; guessed
+  from the picture as 95.2, every height on Kunoichi was read 3.55 cm high and had to be corrected.
 - Send the source and that render: dress this body, do not move or reshape it.
 - Measure: register the result to our render; where skin shows, check the body has not drifted; trace each
   edge and read it in cm against the body.
@@ -139,6 +142,8 @@ thick disc edge-on, small rips as star marks.
 
 ### 5. Measure and correct
 - Trace every edge in every view. Compare where views meet (front/side, side/back).
+- The tracers know certain colours: `tools/refpack_trace.py` and `refpack_side_heights.py` read blue, dark and cream;
+  `tools/refpack_trace_red.py` reads a red-and-white outfit. A new palette needs its own tracer.
 - Three kinds of fault, each handled its own way:
   - **Strays from the source:** remake with the source and a marked guide.
   - **Views disagree:** each edge is taken from the view that faces it; a worn view beats a piece drawn

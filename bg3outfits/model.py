@@ -89,7 +89,7 @@ SLOTS = {"body": "Body", "boots": "Footwear", "gloves": "Gloves", "head": "Helme
 # Fields an outfit.json may leave out, with what leaving them out means.
 # keep_parent_visuals: each fitted race draws the parent's own visuals beside the item's mesh (an Underwear-slot
 # accessory keeps the vanilla underwear under it); unfitted races always draw the parent's.
-OPTIONAL = {"keep_parent_visuals": False}
+OPTIONAL = {"keep_parent_visuals": False, "equipment_from": None, "equipment_keep_hair": False, "vanilla_visuals": None}
 NO_ARMOR_CLASS = {"camp", "camp-boots", "gloves", "head", "cloak", "underwear"}
 SLUG = re.compile(r"[a-z][a-z0-9]*(?:-[a-z0-9]+)*\Z")
 SYMBOL = re.compile(r"[A-Za-z][A-Za-z0-9_]*\Z")
@@ -180,6 +180,16 @@ def validate(m: dict) -> dict:
             raise ValueError(f"{field} must be a finite nonnegative number")
     if type(m.get("keep_parent_visuals", False)) is not bool:
         raise ValueError("keep_parent_visuals must be true or false")
+    if m.get("equipment_from") is not None:
+        try:
+            m["equipment_from"] = str(uuid.UUID(m["equipment_from"]))
+        except (ValueError, TypeError, AttributeError) as exc:
+            raise ValueError("equipment_from must be a vanilla root template MapKey (a UUID)") from exc
+    if m.get("vanilla_visuals") is not None:
+        try:
+            m["vanilla_visuals"] = {str(body): str(uuid.UUID(v)) for body, v in dict(m["vanilla_visuals"]).items()}
+        except (ValueError, TypeError, AttributeError) as exc:
+            raise ValueError("vanilla_visuals maps a body (HUM_M) to a vanilla visual resource ID (a UUID)") from exc
     if m["armor_class"] is not None:
         if m["kind"] in NO_ARMOR_CLASS:
             raise ValueError("armor_class overrides are supported only on combat body armour/robes")

@@ -227,6 +227,14 @@ below say what each does.
 - **The badge's patch takes what the atlas has room for.** Moved to free room after the pack, 10 and 9 texels a mm
   found no free rectangle in a 50%-full atlas; 8 did and reads (`--badge-texels`). If the badge sits where a long
   strap is cut for packing, move the cuts so it lies inside one length.
+- **When the badge finds no free room in a full atlas, reserve it in the pack.** Add a placeholder quad the badge's
+  size to the pack, then delete it and put the badge there. Make it square: the packer may turn it, and the patch never
+  turns. On Hello Owlie that cost about 8% of the main density (3,936 to 3,608 texels a metre).
+- **Collapse tiny faces before UV on a low-density group.** At 0.2 density (an inside layer) tiny faces come to zero
+  UV area and the export gate fails them. Collapse faces under 0.05 mm² by their shortest edge, skipping any edge
+  that touches the rim.
+- **Give each lip of a bound edge its own region tag,** so UV cuts the outer face, the lip and the inside apart.
+  Without it the lip folds over the shoulder and overlaps itself.
 - **A thick drape** (a drafted garment thickened with `meshlib.thick_sheet`, `marvelous-designer.md` §8): cut between
   pattern pieces and between the outer and inner faces, by the face tags written at the import (piece, and side: outer,
   inner, lip). A lip stays on its outer face as a fringe; cut off into its own cells it made 98 islands. The drape

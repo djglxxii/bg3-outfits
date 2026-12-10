@@ -251,6 +251,10 @@ material:
     steps (6,025 step texels); a cosine rib with a softer groove (sigma 0.09 of the pitch) at the swatch's own phase,
     with the rib's section taken out of the stitch layer, stepped on 205. The painted groove stays in the tone.
   - A draped tube takes its rib from the pattern's own UVs (`marvelous-designer.md` §7).
+  - **Rib on a curved band (a stand collar) is painted along the band,** not from world space, where it fans and
+    crosses. Across: the angle round the neck's axis times the band's radius. The wales run straight up from the seam,
+    inside as well as out (rib is folded double), with a stitched seam where the band is sewn on
+    (`tools/texture_hello_owlie.py`).
 - **A print on a piece cut once round closes only at a multiple of its symmetry.** Laid flat, a circle skirt
   (or a flared sleeve, a cone hat) is a slice of a ring, and one straight lattice meets itself across the seam
   turned by the slice's angle: the dots there come out cut or doubled. Cutting them at the seam was rejected
@@ -429,6 +433,19 @@ over the bust and carry on across UV seams (`tools/texture_harlequin.py`; about 
 **Painted hardware found from the mesh.** Painted eyelets go where the lacing cords end on the panel; measure that gap
 before searching for them. The Kunoichi cords stopped 3.8 mm off the panel, so a 2.5 mm search found none; at 4.5 mm it
 found six at the three planned heights a side (`tools/texture_kunoichi.py`, 2026-12-04).
+
+**Small hardware set into a surface is painted from a line the model saved** (a flush zip, a row of eyelets, a
+stitched slit; the user's rule of 2026-12-03: paint small hardware, build what is large and comes off).
+- **A flush zip:** the create script saves the zip's centre line to a workbench JSON (rays to the surface at 0.5 mm
+  steps, each with its across direction, in the item's frame). The texture script paints the surface's texels by
+  their distance across that line: teeth, a dark groove, the leather rounding down into it, a stop at the low end,
+  every change eased over 0.45 mm (0 height steps). Only the pull is modelled. A tape 0.35 mm proud, with the slit
+  drawn on its maps, still read as laid on to fresh eyes, and cost 1,072 triangles more
+  (`ZIP_FILE` in `tools/create_harlequin_boots.py`; `tools/texture_harlequin_boots.py`, "The zip set into its slit").
+- **A zip along an open edge is found on the mesh's real edge,** not the nearest point of a line guessed from the
+  pattern. On a draped jacket the guessed line left the edge over the bust and the zip vanished there in game ("The
+  zip disappears around the bust area and then resume"). Take the shortest path along the boundary edges from the hem
+  band's foot to the collar's top, and measure along it in 3D (`tools/texture_hello_owlie.py`).
 
 **Parts of one colour need a tone step to read apart.** The leaves and ribs of a closed fan on the same dark red read as
 one striped stick; with the leaves at the satin's red and the ribs a darker stripe taking 30% of each pitch, they did (Kunoichi stage 6).

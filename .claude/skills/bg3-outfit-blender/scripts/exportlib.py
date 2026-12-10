@@ -143,12 +143,15 @@ def build(name, pieces, material, rig, skin=False, unique=(), apart=(), against=
 
 
 def export_item(project, collections, meshes, *, body="HUM_F", material="Export", unique=(), apart=(),
-                joints=({}, {}), against=None, rig="Armature"):
+                joints=({}, {}), against=None, rig="Armature", larian_uv=False):
     """Export the item of `project` (a projects/<slug> path): `meshes` is [(suffix, [piece names in order]), ...], each
     becoming <body>_ARM_<Module>_<suffix>, in that order in the GR2. `joints` = ({suffix: n}, {(suffix, suffix): n}) are
     crossing pairs at rest that are there by design, as the model script counted them; `against` = {suffix: n} triangles
     wound against their side by design, as the UV script counted them. Writes art/mesh/<body>.glb and
-    review/export-check[-<suffix>].json; returns {mesh name: (GLB vertices, triangles)}."""
+    review/export-check[-<suffix>][-<body>].json (the body named for every body but HUM_F, so a second body's export
+    leaves the first's checks alone); returns {mesh name: (GLB vertices, triangles)}. `larian_uv`: the mesh keeps a Larian
+    garment's own UV layout (the Harlequin coat, 2026-12-10: 6 of its faces collapse in Larian's layout too), so the
+    check's "every face has UV area" fail is a warning, as for a skin piece."""
     project = Path(project)
     if f"{body}_NKD_Body_A_Mesh" not in bpy.data.objects:
         raise RuntimeError(f"{body}: not this workbench's body")
@@ -199,12 +202,16 @@ def export_item(project, collections, meshes, *, body="HUM_F", material="Export"
             if c["status"] == "fail" and c["check"] == "no self-intersecting faces" and suffix in own_ok:
                 c["status"], c["detail"] = "warn", c["detail"] + f"; by design: the {own_ok[suffix]} crossing pairs of the model's joints"
                 print(f"OUT {mesh.name}: self-intersections are its joints (by design)")
+            if c["status"] == "fail" and c["check"] == "every face has UV area" and larian_uv and suffix != SKIN:
+                c["status"], c["detail"] = "warn", c["detail"] + "; Larian's own UV layout, kept"
+                print(f"OUT {mesh.name}: faces without UV area are Larian's own")
             if c["status"] == "fail" and c["check"] == "every face has UV area" and suffix == SKIN:
                 # a skin piece keeps the body's own UV layout (not gated, above): HUM_F's toe tips collapse to one UV
                 # point in Larian's layout (Kunoichi's lifted feet, 2026-12-04)
                 c["status"], c["detail"] = "warn", c["detail"] + "; the body's own UV layout (a skin piece)"
                 print(f"OUT {mesh.name}: faces without UV area are the body's own")
-        name = "export-check.json" if suffix == "Body" else f"export-check-{suffix.lower()}.json"
+        name = ("export-check" + ("" if suffix == "Body" else f"-{suffix.lower()}")
+                + ("" if body == "HUM_F" else f"-{body}") + ".json")
         (review / name).write_text(json.dumps(data, indent=2), encoding="utf-8")
         fails = [c for c in data["checks"] if c["status"] == "fail"]
         if fails:

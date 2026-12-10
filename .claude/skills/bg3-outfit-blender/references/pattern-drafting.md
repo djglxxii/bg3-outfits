@@ -41,6 +41,32 @@ For each cloth garment, write its construction under its entry in `objects.md`, 
 
 Rate each point by its evidence as for the object inventory (seen, inferred, how such garments are made, a guess).
 
+### A kind of garment we have not made: look up how it is really cut
+
+Do this before writing the construction, when the garment has no game example and none of ours resembles it (the
+user, 2026-12-10; not yet tried on an outfit). Marvelous Designer drapes whatever pattern it gets, so a guessed
+pattern gives a guessed garment. Find a real pattern or a tailoring reference for that kind of garment, and take
+from it what would otherwise be a guess:
+- **the piece shapes**, above all the curves: sleeve head, armhole, a collar's neck edge, the flare of a coat skirt;
+- **the ease** at chest, waist, hip and upper arm, as a difference from the body's girth;
+- **where the fullness goes**: darts, pleats, gathers, a vent, and where each sits;
+- **the fixed sizes**: collar stand height, lapel width, cuff depth, button overlap, hem depth;
+- **what is stiffened** (a collar stand, a lapel, a placket): those pieces take a stiffer fabric in MD;
+- **the fabric's weight and thickness**: the MD preset to start from and the shell's thickness.
+
+Leave out seam allowances, the sewing order, linings and pockets that never show, and size tables (§3 measures the
+game's body). Write the fixed sizes as each piece's `targets` in `pieces.json` and the rest in the construction, each
+number with its source: the pattern's name and where it was read. A number from memory is [mine].
+
+The pattern is where the draft starts, not the result. It was cut for a real body with real ease, and the game's
+bodies are stylised: grade it to §3's measurements, and let the drape and the game decide. It ranks below an
+existing game garment, which is already fitted, skinned and proven in game (§1).
+
+Places to look, none checked yet [mine]: museum pattern projects that publish patterns taken from surviving garments,
+open pattern libraries with DXF files (MD imports DXF), parametric pattern tools that draft from measurements, period
+tailoring manuals. At first use, record here what the source gave, its file format and its licence. Before anything
+from it ships, confirm the licence covers a mesh made from the pattern and whether it asks for a credit line.
+
 ## 3. Measure
 
 Measure the body the garment is made for, in the game's rest pose, and write `projects/<slug>/pattern/
@@ -77,6 +103,42 @@ between and a corner at every edge's ends (MD sews whole lines only, and splits 
     form (`panel_on_form`, `band_on_form`) and their corners (sheet `projects/kunoichi/review/made-pattern-sheet.png`).
   - **Flatten with Blender's minimum-stretch unwrap at `iterations=400`.** It stops at 10 by default: the same panel
     then read ±6.5% with blobs that looked like a fault of the dart.
+- **From an example garment: its UV islands are its pattern.** Larian cuts a garment's UV islands as a tailor cuts
+  pieces: `HUM_F_CLT_Jacket_C` has two fronts, a back in two halves, a one-piece sleeve in an upper and a lower island,
+  the collar in two halves, facings and linings apart. Weld the islands by position, cut at your own lines, and take
+  each piece off flat (`tools/hello_owlie_md_jacket_prep.py`).
+  - **Relax the flat piece to its 3D lengths.** Flattened alone, the two sides of one seam came out up to 13% apart
+    (a sleeve's cap 30 mm short of its armhole): a coat is not developable at the bust, the shoulder and the elbow.
+    Springs pulling the outline's edges to their 3D lengths, the inside at a quarter of the stiffness, brought the
+    seams within about 2% and the cloth within ±4% (`relax`). Subdivide each piece once first and refuse any step
+    that folds a triangle. Don't true the outline again after the relax: it undid the seams (up to 32 mm).
+  - **Re-cut the outline before MD sees it.** A flattened outline zigzags (edges 0.2 mm beside 21 mm, turns up to
+    117°) and MD's tracer starts a new line at every sharp turn: 19–76 lines a piece, and half the seams could not sew
+    one to one. Resample each run between corners, smooth it with its ends held, mesh the inside afresh, and notch
+    every corner 1.5 mm so the tracer splits there and nowhere else. Then all 23 seams sewed at 95–100%.
+  - **Draft what flattening can't give.** A set-in sleeve: cap = armhole + ease (`draft_sleeve`), placed by a
+    thin-plate map onto the old sleeve; the flattened one stayed 38 mm short. A folded piece (a collar with stand and
+    fall in one island) flattens with area errors of −28% to +11%: draft it. Rib bands (collar, hem, cuffs) drafted
+    as rectangles on their seam line import every time; a flattened curved strip never did.
+  - **An example's panels carry its design.** A lapel jacket's fronts don't make a stand-collar jacket: the fronts are
+    cut in a deep V and stop 43–51 mm short of the centre front, so a rib collar sewn to them fell open like a lapel.
+    Build the missing cloth in 3D on the body before flattening (the neckline from the shoulder's neck point, the
+    centre front on the bust's tape line, the hem carried across), lofted from the old edge (`extend_front`).
+    Extending the flat piece past its edge flew 60–110 mm off.
+- **A front with no bust dart can't take a high neck.** At a 30 mm front drop the cloth above the bust crumpled at the
+  neck; 42 mm hangs clean for a crew neck, and under a stand collar 20 and 28 mm folded the fronts over where 35 held
+  [measured, Hello Owlie jacket]. Bring a collar's seam up the neck with a dart or a shaped front, not with the drop
+  alone. Redraw a flattened neckline as one cubic, square to the shoulder and the centre front, at its length on the
+  body (`neck_curve`).
+- **A stand collar on a jacket worn open is drafted to rise at its ends.** The open fronts carry the band's ends about
+  50 mm forward of the neck, and a straight band leans out with them and lies flat: in game "no actual collar ... no
+  physical collar flap". A band that lies flat reads as paint. What stood it round the neck: a 40 mm rise toward the
+  ends (quadratic), the top edge 0.75 of the neckline's length, the front drop at 35 mm. A 20 mm rise changed nothing.
+- **Cut a rib cuff to the wrist, not to the sleeve.** Cut at the sleeve's 175 mm on a 117–140 mm wrist it stood off and
+  slid onto the hand. At 145 mm it grips at the wrist edge and the sleeve blouses over it, as the source's does
+  (`marvelous-designer.md` §9 for how MD takes the smaller size).
+- **A band that looks twice as tall at the front** is often the same band seen face-on down a sloping neckline.
+  Measure it before cutting it shorter.
 - **A collar drafted from measurements leans in.** The Kunoichi half collar (nape to the neckline) came out 14.4 cm on
   its lower edge, 13.0 on its upper, 2.7 cm high. Laid on a field round the neck, the same collar flared like a funnel:
   the flare came from the field, not from the necks (the largest of the 31 heads' necks and the median agree within

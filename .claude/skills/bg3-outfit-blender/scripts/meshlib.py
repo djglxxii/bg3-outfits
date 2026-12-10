@@ -258,6 +258,546 @@ def strip_part(grid, tag=0, caps=True):
     return part
 
 
+def loose_parts(me):
+    """Per vertex, the index of the loose part (connected by edges) it belongs to; and the number of parts."""
+    nbr = [[] for _ in me.vertices]
+    for e in me.edges:
+        a, b = e.vertices
+        nbr[a].append(b)
+        nbr[b].append(a)
+    comp, n = [-1] * len(me.vertices), 0
+    for s in range(len(comp)):
+        if comp[s] >= 0:
+            continue
+        comp[s], stack = n, [s]
+        while stack:
+            v = stack.pop()
+            for o in nbr[v]:
+                if comp[o] < 0:
+                    comp[o] = n
+                    stack.append(o)
+        n += 1
+    return comp, n
+
+
+def order_layers(me, clear=0.0004, rounds=12, reach=0.01):
+    """([crossing pairs between loose parts per round], cleared). A Larian garment is often several loose parts laid
+    through each other: a placket strip, a cuff's two layers, a collar's stand and fall, sunk into the panel under
+    them along their edges (Shirt_B: 229 crossing pairs at rest, 173 of them its two placket strips through the
+    front). Each crossing pair of parts is an overlay (the smaller) on a base; the overlay lies on the side of the
+    base that most of its nearby corners are already on, and every corner of it within `reach` of the base that is
+    not at least `clear` on that side goes there, along the base's nearest face's normal. Rounds until none cross.
+    Crossings within one part are left alone (they need another fix)."""
+    comp, n = loose_parts(me)
+    size = [0] * n
+    for c in comp:
+        size[c] += 1
+    log, sides, best = [], {}, None
+    for r in range(rounds + 1):
+        me.calc_loop_triangles()
+        V = [v.co.copy() for v in me.vertices]
+        T = [tuple(t.vertices) for t in me.loop_triangles]
+        tree = BVHTree.FromPolygons(V, T, all_triangles=True)
+        pairs, hit = {}, set()
+        for i, j in tree.overlap(tree):
+            a, b = comp[T[i][0]], comp[T[j][0]]
+            if a != b:
+                key = (a, b) if (size[a], a) < (size[b], b) else (b, a)     # (overlay, base)
+                pairs[key] = pairs.get(key, 0) + 1
+                hit.update(T[i] if a == key[0] else T[j])
+        log.append(sum(pairs.values()) // 2)
+        if not pairs:
+            return log, True
+        if best is None or log[-1] < best[0]:
+            best = (log[-1], V)
+        if r == rounds:
+            break
+        c_r = clear * (1.0 + 0.5 * r)       # a corner pulled back by another pair is pushed a little further each round
+        moves = {}
+        for (ov, base) in pairs:
+            bt = BVHTree.FromPolygons(V, [t for t in T if comp[t[0]] == base], all_triangles=True)
+            near = []
+            for k, c in enumerate(comp):
+                if c != ov:
+                    continue
+                q, nrm, _f, d = bt.find_nearest(V[k], reach)
+                if q is not None:
+                    near.append((k, q, nrm, (V[k] - q).dot(nrm)))
+            if not near:
+                continue
+            if (ov, base) not in sides:      # decided once, on the first round it crosses
+                sides[(ov, base)] = 1.0 if sum(1 for *_x, h in near if h > 0) >= len(near) / 2 else -1.0
+            side = sides[(ov, base)]
+            for k, q, nrm, h in near:
+                need = c_r if k in hit else clear
+                if h * side < need:
+                    moves.setdefault(k, Vector())
+                    moves[k] += nrm * side * (need - h * side)
+        for k, d in moves.items():
+            me.vertices[k].co = V[k] + d
+        me.update()
+    for k, v in enumerate(best[1]):           # the round with the fewest crossings
+        me.vertices[k].co = v
+    me.update()
+    log.append(best[0])
+    return log, False
+
+
+def untangle_parts(me, step=0.0002, rounds=20):
+    """([crossing pairs within one loose part per round], cleared). The corners of each crossing pair of triangles of
+    the same part (a tight fold through itself: an armpit's) step apart, each along its own triangle's normal away from
+    the other's centre, `step` a round; the round with the fewest is kept. Pairs between parts: `order_layers`."""
+    comp, _n = loose_parts(me)
+    log, best = [], None
+    for r in range(rounds + 1):
+        me.calc_loop_triangles()
+        V = [v.co.copy() for v in me.vertices]
+        T = [tuple(t.vertices) for t in me.loop_triangles]
+        tree = BVHTree.FromPolygons(V, T, all_triangles=True)
+        pairs = [(i, j) for i, j in tree.overlap(tree)
+                 if i < j and comp[T[i][0]] == comp[T[j][0]] and not set(T[i]) & set(T[j])]
+        log.append(len(pairs))
+        if best is None or len(pairs) < best[0]:
+            best = (len(pairs), V)
+        if not pairs or r == rounds:
+            break
+        move = {}
+        for i, j in pairs:
+            for a, b in ((i, j), (j, i)):
+                A = [V[k] for k in T[a]]
+                n = (A[1] - A[0]).cross(A[2] - A[0]).normalized()
+                cb = sum((V[k] for k in T[b]), Vector()) / 3
+                sgn = 1.0 if (sum(A, Vector()) / 3 - cb).dot(n) >= 0 else -1.0
+                for k in T[a]:
+                    move.setdefault(k, Vector())
+                    move[k] += n * sgn
+        for k, d in move.items():
+            me.vertices[k].co = V[k] + d.normalized() * step
+        me.update()
+    for k, v in enumerate(best[1]):
+        me.vertices[k].co = v
+    me.update()
+    return log, best[0] == 0
+
+
+def smooth_crossings(me, rounds=10, ring=2, factor=0.5):
+    """([own crossing pairs per round], cleared). What `order_layers` and `untangle_parts` leave (a fold too tight to
+    step apart: an armpit's) is relaxed: the corners of the crossing triangles and `ring` rings of their part round them
+    move `factor` of the way to their neighbours' mean, a round at a time; the round with the fewest is kept."""
+    nbr = [[] for _ in me.vertices]
+    for e in me.edges:
+        a, b = e.vertices
+        nbr[a].append(b)
+        nbr[b].append(a)
+    log, best = [], None
+    for r in range(rounds + 1):
+        me.calc_loop_triangles()
+        V = [v.co.copy() for v in me.vertices]
+        T = [tuple(t.vertices) for t in me.loop_triangles]
+        tree = BVHTree.FromPolygons(V, T, all_triangles=True)
+        pairs = [(i, j) for i, j in tree.overlap(tree) if i < j and not set(T[i]) & set(T[j])]
+        log.append(len(pairs))
+        if best is None or len(pairs) < best[0]:
+            best = (len(pairs), V)
+        if not pairs or r == rounds:
+            break
+        sel = {k for i, j in pairs for k in T[i] + T[j]}
+        for _ in range(ring):
+            sel |= {o for k in sel for o in nbr[k]}
+        for k in sel:
+            if nbr[k]:
+                m = sum((V[o] for o in nbr[k]), Vector()) / len(nbr[k])
+                me.vertices[k].co = V[k] + (m - V[k]) * factor
+        me.update()
+    for k, v in enumerate(best[1]):
+        me.vertices[k].co = v
+    me.update()
+    return log, best[0] == 0
+
+
+# A game mesh read through glTF is split at every UV seam: the vertices along it are duplicated at exactly one place,
+# so one surface comes in as several loose parts (Larian's Shirt_B: a sleeve, a cuff's outer and inner faces, a ring
+# inside its top, as separate parts). `order_layers`, `untangle_parts` and `smooth_crossings` treat loose parts as
+# layers and can move them apart, which opens the seam into a slit (the Harlequin Body Type 2 shirt's cuffs, 2026-12-09:
+# up to 8.8 mm on the left wrist, seen in game). `split_seams` finds the seams again from the untouched source mesh,
+# however far the parts have moved; `sew_seams` closes them.
+
+def _boundary_chains(me):
+    """Chains of boundary edges (an edge with one face), each a list of vertex indices in order."""
+    cnt = {}
+    for f in me.polygons:
+        for ek in f.edge_keys:
+            cnt[ek] = cnt.get(ek, 0) + 1
+    adj = {}
+    for (a, b), k in cnt.items():
+        if k == 1:
+            adj.setdefault(a, []).append(b)
+            adj.setdefault(b, []).append(a)
+    seen, chains = set(), []
+    for s in adj:
+        if s in seen:
+            continue
+        chain, prev, cur = [s], None, s
+        seen.add(s)
+        while True:
+            nxt = [o for o in adj[cur] if o != prev and o not in seen]
+            if not nxt:
+                break
+            prev, cur = cur, nxt[0]
+            chain.append(cur)
+            seen.add(cur)
+        chains.append(chain)
+    return chains
+
+
+def _align_in_order(Bp, Wp):
+    """Monotonic alignment of the m points Bp into the n >= m points Wp, Bp[0] -> Wp[0] (extra Wp points are skipped:
+    midpoints a subdivision put on the boundary). Returns (summed distance, index into Wp for each Bp)."""
+    m, n = len(Bp), len(Wp)
+    D = np.linalg.norm(Bp[:, None, :] - Wp[None, :, :], axis=2)
+    cost = np.full((m, n), 1e9)
+    arg = np.zeros((m, n), int)
+    cost[0, 0] = D[0, 0]
+    for i in range(1, m):
+        best, bk = 1e9, -1
+        for j in range(i, n - (m - 1 - i)):
+            if cost[i - 1, j - 1] < best:
+                best, bk = cost[i - 1, j - 1], j - 1
+            cost[i, j] = D[i, j] + best
+            arg[i, j] = bk
+    j = int(np.argmin(cost[m - 1]))
+    total, path = cost[m - 1, j], [j]
+    for i in range(m - 1, 0, -1):
+        j = arg[i, j]
+        path.append(j)
+    return total, path[::-1]
+
+
+def split_seams(obj, source, keep=None, fit=0.003, inserted=None):
+    """(groups, report): groups of `obj`'s vertex indices that were at one place in `source` (the game mesh `obj` was
+    cut from, as imported) and now belong to the seam's two (or more) sides. Each boundary chain of `source` is matched
+    to `obj`'s by shape (chamfer distance), then aligned vertex by vertex in order (`obj` may have more: midpoints a
+    subdivision inserted pair up across the seam too), so it does not matter how far a part has moved. Chains whose
+    mean fit is worse than `fit` (m) are left out and listed: the parts there were rebuilt, not moved. keep(co) -> bool
+    limits the groups by place (world). Positions are world positions; both objects' frames are taken into account.
+    inserted(p0, p1) -> the number of vertices a later subdivision put on the source edge p0-p1 (world positions), when
+    it is known: the alignment is then exact. Without it the alignment is searched (in place, then through a fitted
+    affine map), which can slide a part moved several mm one vertex along (the Harlequin shirt's left cuff ring)."""
+    W = [np.array(obj.matrix_world @ v.co) for v in obj.data.vertices]
+    me = source.data
+    Bm = source.matrix_world
+    B = [np.array(Bm @ v.co) for v in me.vertices]
+    key = {}
+    for i, p in enumerate(B):
+        key.setdefault(tuple(np.round(p, 6)), []).append(i)
+    gid = {}
+    for g_i, g in enumerate(g for g in key.values() if len(g) > 1):
+        for k in g:
+            gid[k] = g_i
+    b_chains = [c for c in _boundary_chains(me) if any(k in gid for k in c)]
+    w_chains = _boundary_chains(obj.data)
+    w_pts = [np.array([W[k] for k in c]) for c in w_chains]
+    maps, skips, used = {}, [], set()
+    report = {"source_chains": len(b_chains), "chains": len(w_chains), "fit_mm": [], "left_out": []}
+    for bc in b_chains:
+        Bp = np.array([B[k] for k in bc])
+        cands = sorted((float(np.linalg.norm(Bp[:, None, :] - wp[None, :, :], axis=2).min(1).mean()), wi)
+                       for wi, wp in enumerate(w_pts)
+                       if wi not in used and len(bc) <= len(wp) <= 2 * len(bc) + 4)
+        best = None
+        ins = None if inserted is None else [int(inserted(Bp[i], Bp[(i + 1) % len(bc)])) for i in range(len(bc))]
+        for _c, wi in cands[:3]:
+            wc, Wp = w_chains[wi], w_pts[wi]
+            n = len(wc)
+            if ins is not None and len(bc) + sum(ins) == n:
+                # the subdivision is known: the source vertex i sits at its own place in the chain, every shift tried
+                at = np.cumsum([0] + [1 + s for s in ins[:-1]])
+                for j0 in range(n):
+                    for rev in (False, True):
+                        order = [(j0 + (-k if rev else k)) % n for k in range(n)]
+                        js = [order[a] for a in at]
+                        total = float(np.linalg.norm(Bp - Wp[js], axis=1).sum())
+                        if best is None or total < best[0]:
+                            best = (total, wi, js, order)
+                continue
+            # matched in place first, then again through the affine map that best carries the matched source points
+            # onto these: a part pushed in or out as a whole (a ring shrunk 7 mm inside a cuff) keeps its shape, and a
+            # match in place alone can slide its vertices one step along, onto the midpoints a subdivision inserted
+            Bt, cbest = Bp, None
+            for _it in range(3):
+                for j0 in np.argsort(np.linalg.norm(Wp - Bt[0], axis=1))[:4]:
+                    for rev in (False, True):
+                        order = [(int(j0) + (-k if rev else k)) % n for k in range(n)]
+                        total, path = _align_in_order(Bt, Wp[order])
+                        if cbest is None or total < cbest[0] or _it and (cbest[4] != _it):
+                            cbest = (total, wi, [order[p] for p in path], order, _it)
+                if len(bc) < 8:
+                    break
+                X = np.hstack([Bp, np.ones((len(Bp), 1))])
+                A, *_r = np.linalg.lstsq(X, Wp[cbest[2]], rcond=None)
+                Bt = X @ A
+            cand = (float(np.linalg.norm(Bp - Wp[cbest[2]], axis=1).sum()),) + cbest[1:4]
+            if best is None or cand[0] < best[0]:
+                best = cand
+        if best is None or best[0] / len(bc) > fit:
+            report["left_out"].append(dict(vertices=len(bc), fit_mm=None if best is None else
+                                           round(best[0] / len(bc) / MM, 1)))
+            continue
+        total, wi, js, order = best
+        used.add(wi)
+        wc = w_chains[wi]
+        report["fit_mm"].append(round(total / len(bc) / MM, 2))
+        for i, j in enumerate(js):
+            maps[bc[i]] = wc[j]
+        pos = {j: i for i, j in enumerate(order)}
+        mapped = sorted((pos[j], i) for i, j in enumerate(js))
+        n = len(wc)
+        for a in range(len(mapped)):
+            p0, i0 = mapped[a]
+            p1, i1 = mapped[(a + 1) % len(mapped)]
+            gap = (p1 - p0) % n
+            for g in range(1, gap):
+                skips.append((wc[order[(p0 + g) % n]], bc[i0], bc[i1], g, gap))
+    groups = {}
+    for b, w in maps.items():
+        if b in gid:
+            groups.setdefault(("v", gid[b]), []).append(w)
+    for w, b0, b1, g, gap in skips:
+        if b0 in gid and b1 in gid:
+            groups.setdefault(("e", frozenset((gid[b0], gid[b1])), g if gid[b0] < gid[b1] else gap - g, gap),
+                              []).append(w)
+    out = [sorted(set(g)) for g in groups.values() if len(set(g)) > 1]
+    out = [g for g in out if keep is None or keep(W[g[0]])]
+    report["groups"] = len(out)
+    return out, report
+
+
+def sew_seams(obj, groups, reach=20 * MM, max_bones=4):
+    """Close split seams (`split_seams`): each group's vertices go to their mean place and are welded into one, so the
+    surface is continuous there, as a sewn seam is. The rest of each loose part follows its seam's move, fading out over
+    `reach` (inverse-distance mean of its seam vertices' moves, times 1 - smoothstep(0, reach, distance)), so no step is
+    left beside the seam. The welded vertex takes the mean of the group's weights (at most `max_bones`, summing to 1),
+    so the seam cannot open in motion; its corners take the mean of the group's corner normals (custom normals kept
+    everywhere else). UVs are per corner and do not change. obj's frame must be the world's. Returns a report."""
+    me = obj.data
+    assert obj.matrix_world == obj.matrix_world.Identity(4), "sew_seams needs the object's frame to be the world's"
+    comp, _n = loose_parts(me)
+    V = np.array([v.co for v in me.vertices])
+    old_normals = [tuple(n.vector) for n in me.corner_normals] if me.has_custom_normals else None
+    old_faces = [(p.loop_start, p.loop_total) for p in me.polygons]
+    face_verts = [tuple(p.vertices) for p in me.polygons]
+    moves = {}
+    spread = []
+    for g in groups:
+        c = V[g].mean(0)
+        spread.append(float(np.max(np.linalg.norm(V[g][:, None, :] - V[g][None, :, :], axis=2))))
+        for k in g:
+            moves[k] = c - V[k]
+    # each loose part follows its seam vertices' moves
+    by_part = {}
+    for k, d in moves.items():
+        by_part.setdefault(comp[k], []).append(k)
+    newV = V.copy()
+    for part, seam in by_part.items():
+        S = V[seam]
+        Dm = np.array([moves[k] for k in seam])
+        idx = np.array([k for k in range(len(V)) if comp[k] == part and k not in moves])
+        if len(idx):
+            P = V[idx]
+            d = np.linalg.norm(P[:, None, :] - S[None, :, :], axis=2)
+            w = 1.0 / (d ** 2 + (1 * MM) ** 2)
+            w[d > reach] = 0.0
+            ws = w.sum(1)
+            ok = ws > 0
+            avg = np.zeros_like(P)
+            avg[ok] = (w[ok] @ Dm) / ws[ok, None]
+            fall = 1.0 - smoothstep_array(0.0, reach, d.min(1))
+            newV[idx] = P + avg * fall[:, None]
+        for k in seam:
+            newV[k] = V[k] + moves[k]
+    # weights: the mean of each group's
+    vgn = {g.index: g.name for g in obj.vertex_groups}
+    wts = [{vgn[e.group]: e.weight for e in v.groups if e.weight > 0} for v in me.vertices]
+    target_w = {}
+    for g in groups:
+        acc = {}
+        for k in g:
+            for b, w in wts[k].items():
+                acc[b] = acc.get(b, 0.0) + w / len(g)
+        top = sorted(acc.items(), key=lambda e: -e[1])[:max_bones]
+        tot = sum(w for _b, w in top) or 1.0
+        target_w[g[0]] = {b: w / tot for b, w in top}
+    w_step = max((max(abs(wts[a].get(b, 0) - wts[g[0]].get(b, 0)) for a in g for b in set(wts[a]) | set(wts[g[0]]))
+                  for g in groups), default=0.0)
+    for k in range(len(V)):
+        me.vertices[k].co = Vector(newV[k])
+    # corner normals: the group's mean at its welded vertex, unchanged elsewhere
+    gmap = {k: g[0] for g in groups for k in g}
+    if old_normals is not None:
+        acc = {}
+        for (ls, lt), fv in zip(old_faces, face_verts):
+            for j in range(lt):
+                k = fv[j]
+                if k in gmap:
+                    acc[gmap[k]] = acc.get(gmap[k], Vector()) + Vector(old_normals[ls + j])
+    bm = bmesh.new()
+    bm.from_mesh(me)
+    bm.verts.ensure_lookup_table()
+    deform = bm.verts.layers.deform.active
+    name_idx = {g.name: g.index for g in obj.vertex_groups}
+    for t, wd in target_w.items():
+        dv = bm.verts[t][deform]
+        dv.clear()
+        for b, w in wd.items():
+            dv[name_idx[b]] = w
+    fid = bm.faces.layers.int.new("_sew_fid")
+    for f in bm.faces:
+        f[fid] = f.index
+    targetmap = {bm.verts[k]: bm.verts[g[0]] for g in groups for k in g[1:]}
+    bmesh.ops.weld_verts(bm, targetmap=targetmap)
+    bm.to_mesh(me)
+    bm.free()
+    me.update()
+    assert len(me.polygons) == len(old_faces), "a weld removed faces: a group held two corners of one face"
+    if old_normals is not None:
+        # faces may be reordered and vertex indices shift: find each corner by its face and its vertex's place
+        fids = [a.value for a in me.attributes["_sew_fid"].data]
+        new_normals = []
+        for p in me.polygons:
+            ls, lt = old_faces[fids[p.index]]
+            fv = face_verts[fids[p.index]]
+            assert p.loop_total == lt
+            for v in p.vertices:
+                co = me.vertices[v].co
+                j = min(range(lt), key=lambda q: (Vector(newV[fv[q]]) - co).length)
+                k = fv[j]
+                new_normals.append(tuple(acc[gmap[k]].normalized()) if k in gmap else old_normals[ls + j])
+        me.normals_split_custom_set(new_normals)
+    me.attributes.remove(me.attributes["_sew_fid"])
+    cnt = {}
+    for p in me.polygons:
+        for ek in p.edge_keys:
+            cnt[ek] = cnt.get(ek, 0) + 1
+    return dict(groups=len(groups), welded_away=sum(len(g) - 1 for g in groups),
+                opened_before_mm=round(max(spread, default=0.0) / MM, 2),
+                opened_over_0_1mm=sum(s > 0.1 * MM for s in spread),
+                weight_step_before=round(w_step, 3),
+                moved_mm=round(float(np.max(np.linalg.norm(newV - V, axis=1))) / MM, 2),
+                parts_moved=len(by_part), edges_over_two_faces=sum(1 for k in cnt.values() if k > 2))
+
+
+def make_room(me, others, movable, step=0.0004, rounds=40, spread=0.5, cap=None):
+    """([crossing pairs per round], cleared). Where `me` (a mesh, its own frame the world's) crosses `others` (a BVH of
+    a piece laid in or under it: a cravat's band under a shirt collar's fall), the corners of `me`'s crossing triangles
+    step away from the other piece, `step` a round: out along the other's nearest face's normal for a corner outside it
+    (the fall over the band), in for one inside it (the stand under it); their neighbours go `spread` as far. Only the
+    vertices in `movable` (a set of indices) move, each at most `cap` from where it started (None: no limit; uncapped,
+    the Harlequin shirt's collar crumpled 24 mm round a cravat). The other piece stays where it is."""
+    nbr = [[] for _ in me.vertices]
+    for e in me.edges:
+        a, b = e.vertices
+        nbr[a].append(b)
+        nbr[b].append(a)
+    log = []
+    start = {k: me.vertices[k].co.copy() for k in movable}
+    for _ in range(rounds):
+        me.calc_loop_triangles()
+        V = [v.co.copy() for v in me.vertices]
+        T = [tuple(t.vertices) for t in me.loop_triangles]
+        tree = BVHTree.FromPolygons(V, T, all_triangles=True)
+        hit = {k for i, _j in tree.overlap(others) for k in T[i] if k in movable}
+        log.append(len(tree.overlap(others)))
+        if not log[-1]:
+            return log, True
+        move = {}
+        for k in hit:
+            q, n, _f, _d = others.find_nearest(V[k])
+            if q is None:
+                continue
+            d = n * (step if (V[k] - q).dot(n) >= 0 else -step)
+            move[k] = move.get(k, Vector()) + d
+            for o in nbr[k]:
+                if o in movable and o not in hit:
+                    move[o] = move.get(o, Vector()) + d * spread
+        for k, d in move.items():
+            p = V[k] + d
+            if cap is not None and (p - start[k]).length > cap:
+                p = start[k] + (p - start[k]).normalized() * cap
+            me.vertices[k].co = p
+        me.update()
+    return log, False
+
+
+def cut_by_field(part, f):
+    """Keep the part where f(point) <= 0, cutting each triangle along the zero line (marching triangles): a curved cut
+    edge (an armhole's oval, a scooped neckline) that follows the curve between grid lines instead of a face-by-face
+    staircase, and needs no plane. The part is triangulated; new vertices on a cut edge are shared by both triangles of
+    that edge, so the result is one sheet. Tags carry over. Returns the new Part. Made for the Harlequin Body Type 2
+    waistcoat's armholes and back neck (2026-12-08), where flat planes could not scoop."""
+    V = [Vector(v) for v in part.verts]
+    fv = [float(f(v)) for v in V]
+    # a cut that passes within `snap` of an edge's end moves that vertex onto the line (f = 0, kept): without it the cut
+    # leaves slivers, and the thick sheet's lip on them reads as a ragged edge
+    snap = 0.2
+    for face in part.faces:
+        for a_, b_ in zip(face, face[1:] + face[:1]):
+            fa, fb = fv[a_], fv[b_]
+            if fa == 0 or fb == 0 or (fa > 0) == (fb > 0):
+                continue
+            t = fa / (fa - fb)
+            if t < snap:
+                V[a_] = V[a_].lerp(V[b_], t)
+                fv[a_] = 0.0
+            elif t > 1 - snap:
+                V[b_] = V[a_].lerp(V[b_], t)
+                fv[b_] = 0.0
+    out = Part()
+    out.verts = [Vector(v) for v in V]
+    cache = {}
+
+    def mid(a, b):
+        fa, fb = fv[a], fv[b]
+        if fa == 0:
+            return a
+        if fb == 0:
+            return b
+        key = (min(a, b), max(a, b))
+        if key not in cache:
+            t = fa / (fa - fb)
+            out.verts.append(V[a].lerp(V[b], t))
+            cache[key] = len(out.verts) - 1
+        return cache[key]
+    for face, tag in zip(part.faces, part.tags):
+        for k in range(1, len(face) - 1):
+            tri = (face[0], face[k], face[k + 1])
+            ins = [fv[i] <= 0 for i in tri]
+            n_in = sum(ins)
+            if n_in == 0:
+                continue
+            if n_in == 3:
+                out.faces.append(tri)
+                out.tags.append(tag)
+                continue
+            # rotate so the odd one out is first
+            for r in range(3):
+                t3 = tri[r:] + tri[:r]
+                i3 = ins[r:] + ins[:r]
+                if (n_in == 1 and i3[0]) or (n_in == 2 and not i3[0]):
+                    break
+            a, b, c = t3
+            if n_in == 1:                                   # a inside: one triangle
+                new = [(a, mid(a, b), mid(a, c))]
+            else:                                           # a outside: a quad as two triangles
+                ab, ac = mid(a, b), mid(a, c)
+                new = [(ab, b, c), (ab, c, ac)]
+            for t_ in new:
+                if len(set(t_)) == 3:
+                    out.faces.append(t_)
+                    out.tags.append(tag)
+    tidy(out)
+    return out
+
+
 def outward(part):
     """Flip the part's faces if its closed surface faces in (signed volume)."""
     mid = sum(part.verts, Vector()) / len(part.verts)
@@ -2345,3 +2885,10 @@ def gltf_mesh(path, suffixes):
             verts.append(np.c_[P[:, 0], -P[:, 2], P[:, 1]])
             tris.append(read(prim["indices"], 1).reshape(-1, 3).astype(int) + base)
     return np.vstack(verts), np.vstack(tris)
+
+
+def dents(obj, world=True, **rule):
+    """Local dents and bumps on dense, smooth cloth: `dentlib.object_dents` (the rule, its numbers and where they come
+    from are in dentlib's docstring). Returns {"judged", "dense", "p50_mm", "p99_mm", "clusters": [...]}."""
+    import dentlib
+    return dentlib.object_dents(obj, world, **rule)

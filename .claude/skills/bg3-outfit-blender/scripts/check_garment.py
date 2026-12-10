@@ -367,6 +367,8 @@ def _check_geometry(r: Report, garment) -> None:
             r.add("warn", "edge length", f"95% of edges are under {p95 * 1000:.1f} mm; the repo guideline is about 10 mm "
                   "at shoulders, elbows, hips and knees (elsewhere longer edges are fine)")
 
+    _check_dents(r, garment)
+
     # The exported triangles (loop triangles, as the glTF exporter splits faces), reported as their faces. The BVH's
     # own split of a twisted quad can differ: Derethee's shorts on the gnome (2026-11-21) crossed twice as quads
     # where a placket wall touches the shell, and not at all as exported.
@@ -384,6 +386,24 @@ def _check_geometry(r: Report, garment) -> None:
     r.metric("self_intersecting_faces", len(crossing))
     r.add("fail" if crossing else "ok", "no self-intersecting faces",
           f"{len(crossing)} faces cross other faces of the garment (dark crumples and flicker in game)" if crossing else "")
+
+
+def _check_dents(r: Report, garment) -> None:
+    """A WARN row: local dents and bumps on dense cloth (dentlib.py has the rule and its numbers, all [mine])."""
+    try:
+        import dentlib
+    except ImportError:
+        sys.path.insert(0, str(Path(__file__).resolve().parent) if "__file__" in globals() else ".")
+        import dentlib
+    res = dentlib.object_dents(garment)
+    r.metric("dense_vertices_judged_for_dents", res["dense"])
+    if not res["dense"]:
+        r.add("ok", "no local dents on dense cloth", "mesh too coarse to judge (no vertex with edges under 8 mm)")
+    elif res["clusters"]:
+        r.add("warn", "no local dents on dense cloth", f"{len(res['clusters'])} spots out of line with the cloth round them "
+              "(they show as dimples under the game's moving highlight): " + "; ".join(dentlib.format_clusters(res, 6)))
+    else:
+        r.add("ok", "no local dents on dense cloth", f"{res['dense']} dense vertices judged")
 
 
 # --------------------------------------------------------------------------- body fit and poses

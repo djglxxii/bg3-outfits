@@ -129,6 +129,22 @@ The crease is the last skin point before the rays pass over it into the thigh (`
   between the legs. A check that pushes cloth out over body points must count only skin facing out along
   its ray (n·d ≥ 0.2), or it reads the thigh as skin under the cloth.
 
+**Tight shorts span the notch at the front and the cleft at the back.** Laid at an offset, denim followed the body's
+front notch (a V up the centre, 10–35 mm deep) and its seat dipped into the cleft. Read horizontal sections to see
+it: front-to-back ones looked right. Span each row to its convex hull across the centre line, the front and back
+panels as height fields y = f(x, z), in passes, never past the hull.
+- Leave the fork rows alone. Where a ray down the centre line misses the body (it passes between the thighs), the
+  front really turns into the gap; spanning those rows pulled the walls into a cupped dimple.
+- Hold the hems still (mesh rings from the boundary), or fringe sewn on them comes through.
+- Dead ends: a 3D hull pushed slice by slice left bumps; a one-sided Laplacian fill moved 2 mm
+  (`tools/fit_hello_owlie_crotch.py`).
+
+**On a masculine body, tight shorts need a modelled pouch.** The base body has none: the genitals are a separate
+mesh. Larian's HUM_M underwear stands only 5–10 mm proud of where the shorts lay; laid under the denim it read as a
+swollen lower belly, and following its facets made lumps. A smooth mound of its own reads right: 84 mm wide, 67 tall,
+16 mm proud at its fullest, its lower half rounding under, the gusset's floor held still [mine; passed in game with
+Hello Owlie 1.0.0.32 on Body Type 2].
+
 **A one-piece needs two charts.** Horizontal rays from the torso axis, with a fan over the shoulders, hold
 the torso. Rays from an axis at the crotch, swept under it, hold the strip below. They share one junction
 row, and each is triangulated with a constrained Delaunay in its own coordinates. HUM_F's crotch is a narrow

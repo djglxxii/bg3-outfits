@@ -5,7 +5,7 @@ description: >-
   after every change to a garment's mesh and before the garment is shown to the user (docs/garment-review.md, section
   4). Give it the paths of the review renders, all of the current build and nothing older (clay, front, back, both sides,
   a view with one colour per piece, close-ups of every overlap, closure and cord end, the garment alone off the
-  body), which pieces to review, the source reference picture and one line saying what the garment is meant to be. Do not give it the audit table, the plan or an opinion of the result.
+  body, raking-light glossy close-ups of every dense cloth piece), which pieces to review, the source reference picture and one line saying what the garment is meant to be. Do not give it the audit table, the plan or an opinion of the result.
 tools: Read, Glob, Grep
 ---
 
@@ -37,6 +37,12 @@ Fit: does it sit on the body the way this garment would?
    the skin, painted on, or floating with nothing holding it?
 9. Do ribbons, ties and tails hang as cloth under gravity?
 10. Are the ease, the length and the edge positions what this garment would have on a person of this build?
+
+Surface: is the cloth clean?
+11. In the raking-light glossy close-ups (one low light, glossy grey, 28 cm of surface a tile), do you see any dent,
+    dimple, pucker, ridge, crater or tear that smooth cloth would not have? Give the piece, the tile file and the place
+    in it. Fine, even folds are not faults. If the close-ups are missing for a dense cloth piece, or do not cover all
+    of its front, back and sides, say so as "could not judge" and name the piece: a clean result needs them.
 
 Rules for your report:
 - Judge the garment, not the render: something that may be a lighting, camera or painted-texture effect is "could not

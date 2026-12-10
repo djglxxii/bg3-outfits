@@ -1,0 +1,116 @@
+{
+ "outfit": "Harlequin Outfit, Body Type 2 (HUM_M): the monocle, the Harlequin Finery's HUM_M visual (Body Type 1's visual is the glove, art/source pieces of its own)",
+ "file_version": "1 (2026-12-10): written from Larian's HUM_M_CLT_Headwear_Monocle as read off the mesh (tools/create_harlequin_m_monocle.py, monocle-r1), not from a design; every piece, count, join and end is Larian's. It replaces the dropped coat's file (the user, 2026-12-10: 'go with the monocle only'; the coat's is kept in projects/harlequin/retired/coat-1.0.0.37/). Our changes: one rigid seat of rim and lens (0.5, 7.0, -4.5 mm, pitch -7 deg, yaw -2 deg about the lens centre; projects/harlequin/review/bt2/monocle-r1/seat.json), the cord's top following the lug; the cord's lowest 60 mm eased 4 mm outward (away from the jabot), knot and end with it (create-cord.json).",
+ "source": [
+  "reference/game/vanilla/monocles/ (Larian's HUM_M_CLT_Headwear_Monocle, GR2 and glTF; 59 player heads)",
+  "projects/harlequin/review/bt2/vanilla-monocles/monocles.json and contact_monocles.png (the survey)",
+  "projects/harlequin/review/bt2/monocle-r1/ (seat.json, create-*.json, cord-poses, renders)"
+ ],
+ "stations": {
+  "lug": 181.5,
+  "rim": [179.4, 182.7],
+  "lens_centre": 181.0,
+  "cord_top": 181.5,
+  "knot": [159.6, 160.1],
+  "free_end": [159.3, 159.8],
+  "stock_top": 173.8
+ },
+ "items": {
+  "harlequin-glove": {
+   "name": "Harlequin Finery",
+   "slot": "underwear",
+   "half": "optional extra",
+   "bodies": ["HUM_F", "HUM_M"],
+   "variants": "HUM_F: the glove (its own pieces); HUM_M: this monocle, worn on the eye Larian's head rig names eye_r (x < 0 in the workbench)"
+  }
+ },
+ "pieces": {
+  "rim": {
+   "what": "The monocle's frame: a round gold rim with a fine wire gallery bow above and below the glass and a cord lug on the temple side",
+   "object": "a rigid metal ring 42.8 x 34 x 8.7 mm (Larian's), two wire bows, a pierced lug",
+   "item": "harlequin-glove",
+   "mesh": "HQM_Monocle",
+   "evidence": "seen", "evidence_note": "Larian's mesh, unchanged in shape; seated once for all masculine heads",
+   "fit": "rigid",
+   "held_by": [{"by": "tension", "to": "body:eye socket, between brow and cheek"}],
+   "count": {"rims": 1, "gallery_bows": 2, "lugs": 1},
+   "thickness": {"closed": true, "mm": 8.7},
+   "edge": "round",
+   "ends": [],
+   "targets": {"height": "rim", "width_mm": 42.8, "height_mm": 34}
+  },
+  "lens": {
+   "what": "The glass, seated in the rim's groove",
+   "object": "a round sheet of clear glass, about 32 mm across",
+   "item": "harlequin-glove",
+   "mesh": "HQM_Monocle_Lens",
+   "evidence": "seen", "evidence_note": "Larian's lens, one sheet facing out (the back is never seen against the face); exported as the item's glass mesh (_Lens)",
+   "fit": "rigid",
+   "held_by": [{"by": "fastener", "to": "rim"}],
+   "count": {"lenses": 1},
+   "thickness": {"closed": true, "mm": null},
+   "edge": "round",
+   "ends": [],
+   "targets": {"height": "lens_centre", "diameter_mm": 32}
+  },
+  "cord": {
+   "what": "A black silk cord, doubled: looped through the lug, its two strands come down together and twist about each other in front of the shoulder",
+   "object": "a doubled twisted cord, 216 mm (Larian's), about 1 mm a strand",
+   "item": "harlequin-glove",
+   "mesh": "HQM_MonocleCord",
+   "evidence": "seen", "evidence_note": "Larian's 336 cards; weights Larian's per vertex (Head_M at the top, Neck_M and Chest_M lower)",
+   "fit": "hangs",
+   "fit_note": "hangs from the lug, clear of the face (15 mm), the stock (34 mm) and the jabot (7 mm) at rest",
+   "held_by": [{"by": "knot", "to": "rim"}],
+   "count": {"strands": 2, "loops_through_lug": 1},
+   "thickness": {"closed": true, "mm": 1.1},
+   "edge": "round",
+   "ends": ["the top is a loop through the rim's lug", "both strands end in the knot at the foot"],
+   "targets": {"height": ["knot", "cord_top"], "length_mm": 216}
+  },
+  "knot": {
+   "what": "A gold whipping that binds the cord's two strands together at its foot",
+   "object": "a crossed wrap about 5 x 4 x 4 mm",
+   "item": "harlequin-glove",
+   "mesh": "HQM_MonocleKnot",
+   "evidence": "seen", "evidence_note": "Larian's three-part wrap",
+   "fit": "rigid",
+   "held_by": [{"by": "tension", "to": "cord"}],
+   "count": {"knots": 1},
+   "thickness": {"closed": true, "mm": 4},
+   "edge": "round",
+   "ends": [],
+   "targets": {"height": "knot"}
+  },
+  "free_end": {
+   "what": "The cord's frayed end below the whipping",
+   "object": "a short frayed tuft",
+   "item": "harlequin-glove",
+   "mesh": "HQM_MonocleEnd",
+   "evidence": "seen", "evidence_note": "Larian's; the cord's free end, as on Larian's (a monocle cord is often pinned to a lapel or buttonhole; Larian's hangs free and so does ours)",
+   "fit": "hangs",
+   "held_by": [{"by": "knot", "to": "knot"}],
+   "count": {"tufts": 1},
+   "thickness": {"closed": true, "mm": 4},
+   "edge": "round",
+   "ends": ["the frayed tuft hangs free below the knot"],
+   "targets": {"height": "free_end"}
+  }
+ },
+ "joins": [
+  {"over": "lens", "under": "rim", "where": "the lens's edge sits inside the rim's groove", "held": {"by": "fastener", "to": "rim"}},
+  {"over": "cord", "under": "rim", "where": "the cord's loop passes through the lug", "held": {"by": "knot", "to": "rim"}},
+  {"over": "knot", "under": "cord", "where": "the whipping wraps both strands at the foot", "held": {"by": "tension", "to": "cord"}},
+  {"over": "free_end", "under": "knot", "where": "the strands' ends come out of the whipping", "held": {"by": "knot", "to": "knot"}}
+ ],
+ "opens": {
+  "harlequin-glove": ["take the monocle out of the eye socket (lift the brow); the cord comes with it"]
+ },
+ "open_questions": [
+  "Side: the survey and the brief call it the left eye; Larian's head rig names that eye eye_r, and it is at x < 0 in the workbench (his right, by the workbench's +x = his left). Larian's side is kept; the user may want to confirm which side it shows on in game."
+ ],
+ "not_built": [
+  "A pin or button at the cord's lower end: Larian's cord hangs free; nothing in our suit's front would hold it without new geometry.",
+  "The dropped coat and hat (the user, 2026-12-10)."
+ ]
+}
