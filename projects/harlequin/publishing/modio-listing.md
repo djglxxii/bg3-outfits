@@ -114,8 +114,10 @@ writes into the workspace's `meta.lsx`.
 ## Review questions
 
 1. **Races seen in game.** Body Type 1: all five (the user, 2026-12-01, on Publish Local 1.0.0.15: "I've checked all
-   compatible races. they all look fine"). Body Type 2: seen on a human (Echo Wyll, 2026-12-10). Elf, half-elf, drow
-   and tiefling men have not been recorded as seen; the listing and the tags claim them. **Open.**
+   compatible races. they all look fine"). Body Type 2: a human (Echo Wyll), an elf (Astarion) and tieflings (the
+   user, 2026-12-10: "I have looked at Astarion and tieflings. I assume drow will be no different than elf"). Drow and
+   half-elf men are claimed without a look of their own: they wear the same mesh, the drow through the elf's entry
+   and the half-elf through the human's.
 2. **Dyes.** Body Type 2's waistcoat was looked at with contrasting dyes (2026-12-10). Not confirmed item by item.
 3. **Existing saves.** Inferred from the shared treasure table, not seen for this outfit.
 4. **The maker's badge.** Body Type 1: a d20 engraved on the choker's pendant (the user, 2026-12-01), still in its
