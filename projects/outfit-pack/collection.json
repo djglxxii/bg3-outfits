@@ -2,13 +2,13 @@
   "module": "OutfitPack_d75db774-a05e-0415-ab40-570968b1eae2",
   "name": "djgLXXII's Outfit Pack",
   "author": "djgLXXII",
-  "description": "Every djgLXXII outfit in one mod: Derethee, Aerobics Instructor, Y2K Street, Sock Hop, Mosh Pit, Hello Owlie and Dragon Officer. A wardrobe in the Tutorial Chest holds each outfit in its own bag.",
+  "description": "Every djgLXXII outfit in one mod: Derethee, Aerobics Instructor, Y2K Street, Sock Hop, Mosh Pit, Hello Owlie, Dragon Officer and Harlequin. A wardrobe in the Tutorial Chest holds each outfit in its own bag.",
   "uuid": "d75db774-a05e-0415-ab40-570968b1eae2",
   "version": [
     1,
     0,
     0,
-    29
+    30
   ],
   "max_texture": 2048,
   "bundles": [
@@ -18,7 +18,8 @@
     "sock-hop",
     "mosh-pit",
     "hello-owlie",
-    "dragon-officer"
+    "dragon-officer",
+    "harlequin"
   ],
   "container": {
     "name": "djgLXXII Wardrobe",
@@ -55,14 +56,19 @@
       "sha256": "2ac7ff77b74d98b9ae66dce8e44ede692a87ec13e73b908e81b81c79d2e504dd"
     },
     "hello-owlie": {
-      "version": "1.0.0.25",
-      "pak": "releases/hello-owlie-1.0.0.25.pak",
-      "sha256": "124f1d7ca2ff54fb232721ac6333b721b0667c9290e0be24bc69ec5f652c953e"
+      "version": "1.0.0.32",
+      "pak": "releases/hello-owlie-1.0.0.32.pak",
+      "sha256": "195c0a59e43cee7c4651ec707ec8c6e91071502624eeaf4aabc00ea4018f58ef"
     },
     "dragon-officer": {
       "version": "1.0.0.23",
       "pak": "releases/dragon-officer-1.0.0.23.pak",
       "sha256": "d5f19032eeb78b5be9ca57236a5d10ec0c19cb5315aff99c0332a27cd5a95bf1"
+    },
+    "harlequin": {
+      "version": "1.0.0.47",
+      "pak": "releases/harlequin-1.0.0.47.pak",
+      "sha256": "562bdd6c820eddce6f41627db15848750a44a71c133478c63286f97c977ec018"
     }
   }
 }
