@@ -1,0 +1,1120 @@
+{
+ "outfit": "Gladiatrix Outfit",
+ "file_version": "6 (2026-12-10): APPROVED by the user with the audit sheet; mini skirt: Modest fit, our hem, soft gathers",
+ "source": "Front: reference/source/source.png (0 degree view only) and reference/game/gladiatrix/refpack/out/front.png (approved). Back: refpack/out/back-b.png (chosen). The sheet's other views are not evidence.",
+ "stations": {
+  "circlet_front": 179,
+  "circlet_back": 175,
+  "plate_top_sides": 136,
+  "plate_bottom_sides": 130,
+  "plate_v_point": 129.5,
+  "drop_tip": 125.5,
+  "back_band": [
+   132.6,
+   134.3
+  ],
+  "sleeve_low": [
+   117,
+   119
+  ],
+  "belt_centre_front": [
+   106.5,
+   110
+  ],
+  "belt_sides": [
+   110,
+   114
+  ],
+  "belt_centre_back": [
+   110.5,
+   115.5
+  ],
+  "hip_plate_point": 98,
+  "mini_hem_centre_front": 88.5,
+  "mini_hem_sides": [
+   92,
+   93
+  ],
+  "mini_hem_centre_back": 92.5,
+  "drape_points": [
+   26,
+   27
+  ],
+  "lacing_top_ring": [
+   34,
+   36.5
+  ],
+  "shin_strap": {
+   "front": 17.5,
+   "sides": 14,
+   "back": 13
+  },
+  "toe_strap": [
+   1.5,
+   3
+  ],
+  "_note": "cm above the sole, from pack/edges.json (pack step 5, each edge from the view that faces it). Circlet front read from the side view (the front view's arc reads 181.5)."
+ },
+ "items": {
+  "gladiatrix-costume": {
+   "name": "Gladiatrix Costume",
+   "slot": "camp clothes",
+   "half": "top",
+   "bodies": [
+    "HUM_F"
+   ],
+   "variants": {
+    "fit": "Body Type 1 only; a Body Type 3 version perhaps later (the user, 2026-12-10)."
+   }
+  },
+  "gladiatrix-sandals": {
+   "name": "Gladiatrix Sandals",
+   "slot": "camp shoes",
+   "half": "bottom",
+   "bodies": [
+    "HUM_F"
+   ],
+   "variants": {
+    "fit": "Body Type 1 only."
+   }
+  },
+  "gladiatrix-finery": {
+   "name": "Gladiatrix Laurel and Cuffs",
+   "slot": "underwear",
+   "half": "optional extra",
+   "bodies": [
+    "HUM_F"
+   ],
+   "variants": {
+    "fit": "Circlet and both cuffs as one item (the user, 2026-12-10). Draws only itself; can be worn alone."
+   }
+  }
+ },
+ "pieces": {
+  "bra_cups": {
+   "what": "Two balconette cups of ivory satin",
+   "object": "a shaped shell over each breast, lower edge on the fold under the breast, top edge a low curve",
+   "item": "gladiatrix-costume",
+   "evidence": "seen",
+   "fit": "tight",
+   "fit_note": "Shows the bust; spans the cleavage at the centre gore without following into it.",
+   "held_by": [
+    {
+     "by": "seam",
+     "to": "underbust_band"
+    },
+    {
+     "by": "stitch",
+     "to": "shoulder_straps"
+    },
+    {
+     "by": "tension",
+     "to": "body:bust"
+    }
+   ],
+   "count": {
+    "cups": 2
+   },
+   "thickness": {
+    "layers": 2,
+    "mm": 2
+   },
+   "edge": "bound by cup_rims along the top and outer sides; lower edge into the band seam",
+   "ends": []
+  },
+  "cup_rims": {
+   "what": "Thin gold metal rims along each cup's top and outer edge, meeting at the centre gore",
+   "object": "a round wire of one thickness bent to each cup's edge",
+   "item": "gladiatrix-costume",
+   "evidence": "seen",
+   "fit": "rigid",
+   "held_by": [
+    {
+     "by": "stitch",
+     "to": "bra_cups"
+    }
+   ],
+   "count": {
+    "rims": 2
+   },
+   "thickness": {
+    "closed": true,
+    "mm": 3
+   },
+   "edge": "round",
+   "ends": [
+    "each rim's centre end meets the other at the gore, on the band's V point",
+    "each rim's outer end meets the band at the side, below the strap"
+   ]
+  },
+  "underbust_band": {
+   "what": "The band under the bust: a gold filigree plate at the front with a shallow V point and a long drop at the V point and a small drop either side; a plain gold band round the back closing with a small clasp at centre back",
+   "object": "a 2 cm gold leather band round the ribcage; the filigree front plate (6.5 cm deep at the sides, V point at 129.5) riveted onto it at the front",
+   "item": "gladiatrix-costume",
+   "evidence": "seen",
+   "evidence_note": "Front seen; back from the chosen back B. A rigid metal band cannot close round a breathing ribcage, so the front plate is riveted onto a gold leather band that goes round [choice].",
+   "fit": "tight",
+   "held_by": [
+    {
+     "by": "tension",
+     "to": "body:underbust"
+    },
+    {
+     "by": "fastener",
+     "to": "band_clasp"
+    }
+   ],
+   "count": {
+    "front_plates": 1,
+    "drops": 3,
+    "rivets_front_plate": 4,
+    "jump_rings": 1
+   },
+   "thickness": {
+    "layers": 2,
+    "mm": [
+     2,
+     4
+    ]
+   },
+   "edge": "bound gold edge top and bottom",
+   "ends": [
+    "both ends of the back band meet in band_clasp at centre back",
+    "the drop hangs from a jump ring through the front plate's V point"
+   ]
+  },
+  "band_clasp": {
+   "what": "A small gold clasp closing the band at centre back",
+   "object": "a hook plate and a bar plate, each riveted to one end of the band",
+   "item": "gladiatrix-costume",
+   "evidence": "seen",
+   "evidence_note": "Back B.",
+   "fit": "rigid",
+   "held_by": [
+    {
+     "by": "rivet",
+     "to": "underbust_band"
+    }
+   ],
+   "count": {
+    "parts": 2
+   },
+   "thickness": {
+    "closed": true,
+    "mm": 3
+   },
+   "edge": "round"
+  },
+  "shoulder_straps": {
+   "what": "Two thin sky-blue straps from each cup's outer top, over the shoulder under the pauldron, straight down the back to the band",
+   "object": "a flat strap of one width",
+   "item": "gladiatrix-costume",
+   "evidence": "seen",
+   "evidence_note": "Front seen; back from back B.",
+   "fit": "taut",
+   "held_by": [
+    {
+     "by": "stitch",
+     "to": "bra_cups"
+    },
+    {
+     "by": "stitch",
+     "to": "underbust_band"
+    },
+    {
+     "by": "tension",
+     "to": "body:shoulder"
+    }
+   ],
+   "count": {
+    "straps": 2
+   },
+   "thickness": {
+    "closed": true,
+    "mm": 2
+   },
+   "edge": "folded, both long edges turned in",
+   "ends": [
+    "front end stitched to the cup's outer top, under the rim",
+    "back end stitched to the back band, either side of the spine"
+   ],
+   "targets": {
+    "width_mm": 12
+   }
+  },
+  "pauldron_saddles": {
+   "what": "A leather yoke under each pauldron running along the shoulder strap over the top of the shoulder, from about 4 cm out from the neck [mine]; the strap runs through its loop and is stitched at both its ends; the pauldron is riveted along its inner rim to the yoke and rests on the deltoid; the sleeve head is gathered along the yoke's outer edge",
+   "object": "a curved leather strip the length of the pauldron's rim, with a loop on its underside",
+   "item": "gladiatrix-costume",
+   "evidence": "made",
+   "evidence_note": "Hidden under the pauldron; needed to hold it and the sleeve [inspector's fix, choice].",
+   "fit": "rigid",
+   "held_by": [
+    {
+     "by": "stitch",
+     "to": "shoulder_straps"
+    }
+   ],
+   "count": {
+    "saddles": 2
+   },
+   "thickness": {
+    "closed": true,
+    "mm": 3
+   },
+   "edge": "folded"
+  },
+  "pauldrons": {
+   "what": "One gold shell over each shoulder, embossed all over, with a cast rosette at the front point and one on the upper back; the front rosette's cord to the cup stops it sliding back, the back rosette is ornament only",
+   "object": "a shell over the shoulder cap, front and back halves",
+   "item": "gladiatrix-costume",
+   "evidence": "seen",
+   "evidence_note": "Front and back B.",
+   "fit": "rigid",
+   "held_by": [
+    {
+     "by": "rivet",
+     "to": "pauldron_saddles"
+    },
+    {
+     "by": "knot",
+     "to": "rosette_cords"
+    }
+   ],
+   "count": {
+    "pauldrons": 2,
+    "rosettes_each": 2,
+    "rivets_each": 3
+   },
+   "thickness": {
+    "closed": true,
+    "mm": [
+     3,
+     5
+    ]
+   },
+   "edge": "rolled rim"
+  },
+  "sleeves": {
+   "what": "Sheer ivory chiffon flutter sleeves, one per arm, hanging loose from under each pauldron to about the elbow, open under the arm, faint gold painted edges",
+   "object": "a part-circle of cloth gathered along its straight edge onto the pauldron saddle, falling free",
+   "item": "gladiatrix-costume",
+   "evidence": "seen",
+   "evidence_note": "Front seen; separate per arm (back B).",
+   "fit": "hangs",
+   "held_by": [
+    {
+     "by": "seam",
+     "to": "pauldron_saddles"
+    }
+   ],
+   "count": {
+    "sleeves": 2
+   },
+   "thickness": {
+    "layers": 2,
+    "mm": 1
+   },
+   "edge": "rolled hem",
+   "ends": []
+  },
+  "belt": {
+   "what": "A sky-blue sash belt low on the hips, dipping to a V below the navel at the front, level round the back",
+   "object": "a band of one width round the hips, gathered sash cloth over a stiff waistband",
+   "item": "gladiatrix-costume",
+   "evidence": "seen",
+   "fit": "taut",
+   "held_by": [
+    {
+     "by": "tension",
+     "to": "body:hips"
+    },
+    {
+     "by": "fastener",
+     "to": "belt_hooks"
+    }
+   ],
+   "count": {
+    "bands": 1
+   },
+   "thickness": {
+    "layers": 2,
+    "mm": [
+     4,
+     8
+    ]
+   },
+   "edge": "folded sash edges",
+   "ends": [
+    "both ends meet in belt_hooks"
+   ]
+  },
+  "belt_hooks": {
+   "what": "Hooks closing the belt and the mini skirt's placket, hidden under the hip plate at her left side; the mini skirt's placket opens 10 cm down from the belt there [mine]",
+   "object": "hook-and-eye pairs on the waistband",
+   "item": "gladiatrix-costume",
+   "evidence": "made",
+   "evidence_note": "Not seen; a closure is needed [choice]. 3 pairs [mine].",
+   "fit": "rigid",
+   "held_by": [
+    {
+     "by": "stitch",
+     "to": "belt"
+    }
+   ],
+   "count": {
+    "pairs": 3
+   },
+   "thickness": {
+    "closed": true,
+    "mm": 2
+   },
+   "edge": "round"
+  },
+  "hip_plates": {
+   "what": "Embossed gold plates over each hip on the belt; the left plate is riveted to the belt's back end only and lifts to reach the hooks",
+   "object": "a curved plate following the hip, riveted to the waistband",
+   "item": "gladiatrix-costume",
+   "evidence": "seen",
+   "fit": "rigid",
+   "held_by": [
+    {
+     "by": "rivet",
+     "to": "belt"
+    }
+   ],
+   "count": {
+    "plates": 2,
+    "rivets_each": 3
+   },
+   "thickness": {
+    "closed": true,
+    "mm": [
+     3,
+     4
+    ]
+   },
+   "edge": "rolled rim"
+  },
+  "knot_ornaments": {
+   "what": "A large gold knot ornament at the front of each hip, where each drape's front corner meets the belt",
+   "object": "a cast gold four-loop knot",
+   "item": "gladiatrix-costume",
+   "evidence": "seen",
+   "fit": "rigid",
+   "held_by": [
+    {
+     "by": "rivet",
+     "to": "belt"
+    }
+   ],
+   "count": {
+    "knots": 2,
+    "loops_each": 4
+   },
+   "thickness": {
+    "closed": true,
+    "mm": [
+     8,
+     15
+    ]
+   },
+   "edge": "round"
+  },
+  "mini_skirt": {
+   "what": "A short ivory skirt from the belt to the upper thigh, level at 92-93 round the sides and back and dipping to a shallow point at 88.5 at the centre front, all the way round, lightly sheer with small gold flecks; hem: gold edge, sky-blue band, gold trim",
+   "object": "cut from our Pop Princess Modest skirt (PP_SkirtCovered, tools/create_pop_princess_skirt.py; passed in game): same close fit, weights (follow the legs, top held), 3 mm thick one-sided; pleats and its own waistband left out (our belt covers the top); hem cut to ours",
+   "item": "gladiatrix-costume",
+   "evidence": "seen",
+   "evidence_note": "\"we have a mini skirt and the drape things\"; all round is back B. Route: the user, 2026-12-10: start from the Pop Princess Modest mini, without the pleats.",
+   "fit": "hangs",
+   "fit_note": "The Pop Princess Modest close fit (1-3 cm off below the hip, 1 cm A-line at the hem), not the painted 4-6 cm flare (the user, 2026-12-10: my pick). Bridges the hollow between the thighs.",
+   "held_by": [
+    {
+     "by": "seam",
+     "to": "belt"
+    }
+   ],
+   "count": {
+    "hem_bands": 3,
+    "placket": 1
+   },
+   "thickness": {
+    "layers": 2,
+    "mm": 1.5
+   },
+   "edge": "bound hem: gold edge, blue band, gold trim",
+   "ends": [],
+   "targets": {
+    "hem_z": {
+     "centre_front": 88.5,
+     "sides": 92.5,
+     "back": 92.5
+    },
+    "fit": "PP_SkirtCovered tables"
+   },
+   "example": {
+    "project": "pop-princess-covered",
+    "object": "PP_SkirtCovered",
+    "measured": "top 116.2, hem 88.7 level; 0.5 cm off at the hip, 1-3 cm at the sides and back at 95, 1 cm A-line flare at the hem; 13,056 triangles with pleats",
+    "comparison": "projects/gladiatrix/reference/pp-skirt-vs-mini.png"
+   },
+   "folds": {
+    "what": "soft gathers, not pleats: fullness gathered into the waistband under the belt, soft rounded folds hanging from it and easing out toward the hem; the hem band stays smooth with a gentle wave",
+    "evidence": "seen (source front crop and the approved front: about 10-12 folds across the front)",
+    "proposed": "in the geometry: about 30 rounded folds round the skirt, irregular spacing, 4-6 mm deep under the belt fading to 2-3 mm at the hem band [mine]; finer creases painted (painted-wrinkles technique)"
+   }
+  },
+  "drapes": {
+   "what": "Two long sky-blue drapes hung from the belt, one per side: from the knot ornament at the front of the hip round over the side to the back of the hip, leaving the seat and the backs of the thighs open; open the whole way down the front; the front edge turns outward showing a gold-bordered, gold-embroidered face; each ends in a point at mid-calf; the left drape is sewn to the belt's back end only, its front corner hanging from the knot ornament on the belt's front end, so the belt opens between them under the left hip plate",
+   "object": "a long panel per side, hung along its top edge, handkerchief-cut hem; cut from Larian's HUM_F_ARM_Nightsong_A_Body_OLD side drapes",
+   "item": "gladiatrix-costume",
+   "mesh": null,
+   "cloth": true,
+   "evidence": "seen",
+   "evidence_note": "Front seen; back B, with the gap set as Larian's Nightsong side drapes so they stay clear of the seat and the backs of the legs (the user, 2026-12-10: \"similar to our example garments ... to prevent clipping\"). Nightsong measured on HUM_F: back inner edges at |x| 18.6 cm (z 1.0), 17.4 (z 0.8), 16.0 (z 0.6), 15.1 (z 0.5). Back inner edges are a choice: back.png reads 14.5-16 cm from the spine, 2-4 cm inside Nightsong's.",
+   "fit": "hangs",
+   "held_by": [
+    {
+     "by": "seam",
+     "to": "belt"
+    },
+    {
+     "by": "rivet",
+     "to": "knot_ornaments"
+    }
+   ],
+   "count": {
+    "drapes": 2,
+    "points_each": 1
+   },
+   "thickness": {
+    "layers": 2,
+    "mm": 1.5
+   },
+   "edge": "bound gold border; the front edge's turn-back is the facing folded out",
+   "ends": [],
+   "targets": {
+    "inner_edge_from_spine_cm_at_hips": [
+     17,
+     19
+    ],
+    "inner_edge_from_spine_cm_at_knee": [
+     15,
+     17
+    ],
+    "points_z_cm": [
+     26,
+     27
+    ],
+    "inner_front_edge_x_cm": {
+     "z88": 15,
+     "z100": 17.5,
+     "z50": 19
+    }
+   }
+  },
+  "brief": {
+   "what": "A tiny brief: a small triangle front and back with thin strings at the hips",
+   "object": "two small triangles joined at the crotch, string ties at each hip",
+   "item": "gladiatrix-costume",
+   "evidence": "user",
+   "evidence_note": "\"something tiny like in our Mulhorandi Priestess Outfit\"",
+   "fit": "tight",
+   "held_by": [
+    {
+     "by": "knot",
+     "to": "body:hips"
+    }
+   ],
+   "count": {
+    "triangles": 2,
+    "ties": 2,
+    "tails": 4
+   },
+   "thickness": {
+    "layers": 2,
+    "mm": 1
+   },
+   "edge": "bound",
+   "ends": [
+    "each front string and back string meet in a knot at the hip",
+    "two short tails, about 40 mm, hang from each knot under the belt (the user: hanging)"
+   ],
+   "targets": {
+    "hip_strings_z": 104,
+    "front_triangle": {
+     "top_z": 101,
+     "top_width_cm": 11
+    },
+    "back_triangle": {
+     "top_z": 103,
+     "top_width_cm": 13
+    },
+    "_note": "[mine]: under the belt and the mini skirt, never seen"
+   }
+  },
+  "posed_legs": {
+   "what": "Each lower leg and foot redrawn standing on the raised heel, in the body's own skin",
+   "object": "the vanilla HUM_F leg from below the knee, re-posed: heel about 10 cm up, ball about 1 cm up (Eternal's stance, measured as the example only)",
+   "item": "gladiatrix-sandals",
+   "evidence": "user",
+   "evidence_note": "Our own mesh from the vanilla body, never Skirbie's (the user, 2026-12-10).",
+   "fit": "tight",
+   "held_by": [
+    {
+     "by": "stretch",
+     "to": "body:knee"
+    }
+   ],
+   "count": {
+    "legs": 2
+   },
+   "thickness": {
+    "closed": true,
+    "mm": null
+   },
+   "edge": "joins the drawn leg under the knee (masks feet, shins, knees)"
+  },
+  "sandal_soles": {
+   "what": "A thin sole under each foot rising to a chunky block heel at the full raised height",
+   "object": "a sole in the foot's outline, bent at the ball, with a block heel post tapering a little to the floor",
+   "item": "gladiatrix-sandals",
+   "evidence": "user",
+   "evidence_note": "\"a chunkier heel instead of a stiletto. but I want the raised heel look\" The approved views show flat soles: do not trace the soles or heel from them; the raised heel is the user's (2026-12-10).",
+   "fit": "rigid",
+   "held_by": [
+    {
+     "by": "tension",
+     "to": "sandal_straps"
+    },
+    {
+     "by": "tension",
+     "to": "posed_legs"
+    }
+   ],
+   "count": {
+    "soles": 2,
+    "heels": 2
+   },
+   "thickness": {
+    "closed": true,
+    "mm": [
+     6,
+     10
+    ]
+   },
+   "edge": "rounded"
+  },
+  "sandal_straps": {
+   "what": "A strap across the toes, and a gold strap round the lower shin (level at about 14 at the sides and the buckle, rising to 17.5 at the front where it meets the cords, 13 behind) closed by a small buckle on the outer side",
+   "object": "flat straps of one width, ends set into the sole's sides",
+   "item": "gladiatrix-sandals",
+   "evidence": "seen",
+   "fit": "taut",
+   "held_by": [
+    {
+     "by": "glue",
+     "to": "sandal_soles"
+    },
+    {
+     "by": "tension",
+     "to": "body:shin"
+    },
+    {
+     "by": "tension",
+     "to": "body:foot"
+    },
+    {
+     "by": "stitch",
+     "to": "sandal_cords"
+    }
+   ],
+   "count": {
+    "toe_straps_per_foot": 1,
+    "shin_straps_per_leg": 1
+   },
+   "thickness": {
+    "closed": true,
+    "mm": 2
+   },
+   "edge": "folded",
+   "ends": [
+    "toe strap: both ends set into the sole's sides",
+    "shin strap: one end stitched to the cords at the inner side, the other closing in ankle_buckle on the outer side"
+   ]
+  },
+  "sandal_cords": {
+   "what": "Thin round gold cords crossing up the front and the back of the leg from the sole's sides, through the shin strap, to the top ring; the cord's middle runs through a channel under the sole at the arch and through two anchor loops a side (heel and arch)",
+   "object": "one cord per leg laced in crossings round the leg",
+   "item": "gladiatrix-sandals",
+   "evidence": "seen",
+   "evidence_note": "Front seen (crossings counted on the approved front); back from back B.",
+   "fit": "taut",
+   "held_by": [
+    {
+     "by": "tension",
+     "to": "body:shin"
+    },
+    {
+     "by": "eyelet",
+     "to": "sandal_straps"
+    },
+    {
+     "by": "eyelet",
+     "to": "lacing_rings"
+    }
+   ],
+   "count": {
+    "crossings_front_above_strap": 3,
+    "crossings_front_below_strap": 2,
+    "crossings_back_above_strap": 3,
+    "crossings_back_below_strap": 1
+   },
+   "thickness": {
+    "closed": true,
+    "mm": 3
+   },
+   "edge": "round",
+   "ends": [
+    "the cord's middle under the sole; both ends pass through the top ring's gap and tie under the front leaf, closing the ring"
+   ]
+  },
+  "leaf_ornaments": {
+   "what": "A small gold leaf at the top front and the top back of each sandal's lacing, on the top ring",
+   "object": "a flat leaf with a raised midrib, over the cords' knot",
+   "item": "gladiatrix-sandals",
+   "evidence": "seen",
+   "fit": "rigid",
+   "held_by": [
+    {
+     "by": "rivet",
+     "to": "lacing_rings"
+    }
+   ],
+   "count": {
+    "per_leg": 2
+   },
+   "thickness": {
+    "closed": true,
+    "mm": 3
+   },
+   "edge": "rounded"
+  },
+  "circlet": {
+   "what": "A thin gold band of laurel leaves round the head, tied at the back with a small gold bow",
+   "object": "a ring of wire round the head with leaves along it, open at the back where the bow ties it",
+   "item": "gladiatrix-finery",
+   "evidence": "seen",
+   "evidence_note": "Front seen; the bow is back B. About 16 leaves a side, read off front and back by eye [mine]; tilts from 179 at the brow to 175 behind.",
+   "fit": "rigid",
+   "held_by": [
+    {
+     "by": "tension",
+     "to": "body:head"
+    },
+    {
+     "by": "fastener",
+     "to": "circlet_bow"
+    }
+   ],
+   "count": {
+    "leaves_per_side": 16,
+    "bows": 1
+   },
+   "thickness": {
+    "closed": true,
+    "mm": [
+     2,
+     4
+    ]
+   },
+   "edge": "round",
+   "ends": [
+    "the wire's two ends finish in small loops behind the head, joined by the hook behind circlet_bow"
+   ]
+  },
+  "cuffs": {
+   "what": "A gold embossed cuff round each forearm, wrist to mid-forearm",
+   "object": "a tapered open C-shell round the forearm, sprung on, the opening on the inner arm",
+   "item": "gladiatrix-finery",
+   "evidence": "seen",
+   "evidence_note": "Seen front and back; the open inner side is how such cuffs are made [made].",
+   "fit": "rigid",
+   "held_by": [
+    {
+     "by": "tension",
+     "to": "body:forearm"
+    }
+   ],
+   "count": {
+    "cuffs": 2
+   },
+   "thickness": {
+    "closed": true,
+    "mm": [
+     2,
+     3
+    ]
+   },
+   "edge": "rolled rim",
+   "targets": {
+    "length_cm": 14,
+    "from": "just above the wrist bone"
+   }
+  },
+  "ankle_buckle": {
+   "what": "A small gold buckle closing each shin strap on the outer side of the leg, about 15 cm up",
+   "object": "a rectangular frame with a prong",
+   "item": "gladiatrix-sandals",
+   "evidence": "seen",
+   "evidence_note": "Both side views show it; the user agreed a buckle (2026-12-10).",
+   "fit": "rigid",
+   "held_by": [
+    {
+     "by": "stitch",
+     "to": "sandal_straps"
+    }
+   ],
+   "count": {
+    "per_foot": 1
+   },
+   "thickness": {
+    "closed": true,
+    "mm": 2
+   },
+   "edge": "round"
+  },
+  "rosette_cords": {
+   "what": "A twisted gold cord from each pauldron's front rosette down to the top of the cup",
+   "object": "a short twisted cord of one thickness",
+   "item": "gladiatrix-costume",
+   "evidence": "seen",
+   "evidence_note": "Front view, zoomed. It also keeps the pauldron from rocking back.",
+   "fit": "taut",
+   "held_by": [
+    {
+     "by": "knot",
+     "to": "pauldrons"
+    },
+    {
+     "by": "stitch",
+     "to": "bra_cups"
+    }
+   ],
+   "count": {
+    "cords": 2
+   },
+   "thickness": {
+    "closed": true,
+    "mm": 3
+   },
+   "edge": "round",
+   "ends": [
+    "top end knotted behind the front rosette",
+    "bottom end stitched to the cup's top point at the rim"
+   ]
+  },
+  "lacing_rings": {
+   "what": "An open gold ring round each leg at the top of the lacing, its gap at the front under the leaf, closed by the cords' tie",
+   "object": "a closed round ring of one thickness round the leg",
+   "item": "gladiatrix-sandals",
+   "evidence": "seen",
+   "evidence_note": "Front, back and both sides. Open so it passes the heel (inspector).",
+   "fit": "taut",
+   "held_by": [
+    {
+     "by": "tension",
+     "to": "body:calf"
+    },
+    {
+     "by": "tension",
+     "to": "sandal_cords"
+    }
+   ],
+   "count": {
+    "per_leg": 1
+   },
+   "thickness": {
+    "closed": true,
+    "mm": 3
+   },
+   "edge": "round"
+  },
+  "circlet_bow": {
+   "what": "A small bow behind the head tying the circlet's two end loops",
+   "object": "a small cast gold bow with two short tails, a hidden hook behind it joining the circlet's end loops",
+   "item": "gladiatrix-finery",
+   "evidence": "user",
+   "evidence_note": "Back B; cast with a hidden hook (the user, 2026-12-10).",
+   "fit": "rigid",
+   "held_by": [
+    {
+     "by": "fastener",
+     "to": "circlet"
+    }
+   ],
+   "count": {
+    "bows": 1,
+    "tails": 2
+   },
+   "thickness": {
+    "closed": true,
+    "mm": 3
+   },
+   "edge": "round",
+   "ends": [
+    "both tails are cast, short, ending free behind the head"
+   ]
+  }
+ },
+ "joins": [
+  {
+   "over": "cup_rims",
+   "under": "bra_cups",
+   "where": "each cup's top and outer edge",
+   "held": {
+    "by": "stitch",
+    "to": "bra_cups"
+   }
+  },
+  {
+   "over": "underbust_band",
+   "under": "bra_cups",
+   "where": "the cups' lower edge along the band's top",
+   "held": {
+    "by": "seam",
+    "to": "bra_cups"
+   }
+  },
+  {
+   "over": "pauldrons",
+   "under": "pauldron_saddles",
+   "where": "shoulder top",
+   "held": {
+    "by": "rivet",
+    "to": "pauldron_saddles"
+   }
+  },
+  {
+   "over": "pauldron_saddles",
+   "under": "shoulder_straps",
+   "where": "shoulder top; the strap runs through the saddle's loop",
+   "held": {
+    "by": "stitch",
+    "to": "shoulder_straps"
+   }
+  },
+  {
+   "over": "pauldron_saddles",
+   "under": "sleeves",
+   "where": "the sleeve's gathered top edge under the saddle",
+   "held": {
+    "by": "seam",
+    "to": "pauldron_saddles"
+   }
+  },
+  {
+   "over": "belt",
+   "under": "mini_skirt",
+   "where": "the skirt's gathered top inside the waistband, all round",
+   "held": {
+    "by": "seam",
+    "to": "belt"
+   }
+  },
+  {
+   "over": "belt",
+   "under": "drapes",
+   "where": "each drape's top edge under the sash, from the knot ornament at the front of the hip round to the back of the hip, ending 17-19 cm from the spine",
+   "held": {
+    "by": "seam",
+    "to": "belt"
+   }
+  },
+  {
+   "over": "drapes",
+   "under": "mini_skirt",
+   "where": "at each hip and the back sides, the drape hangs outside the skirt",
+   "held": {
+    "by": "seam",
+    "to": "belt"
+   }
+  },
+  {
+   "over": "knot_ornaments",
+   "under": "drapes",
+   "where": "each drape's front top corner at the front of the hip",
+   "held": {
+    "by": "rivet",
+    "to": "belt"
+   }
+  },
+  {
+   "over": "hip_plates",
+   "under": "belt",
+   "where": "over each hip",
+   "held": {
+    "by": "rivet",
+    "to": "belt"
+   }
+  },
+  {
+   "over": "hip_plates",
+   "under": "belt_hooks",
+   "where": "her left hip, hiding the closure",
+   "held": {
+    "by": "rivet",
+    "to": "belt"
+   }
+  },
+  {
+   "over": "mini_skirt",
+   "under": "brief",
+   "where": "the brief lies under the skirt",
+   "held": {
+    "by": "knot",
+    "to": "body:hips"
+   }
+  },
+  {
+   "over": "sandal_cords",
+   "under": "posed_legs",
+   "where": "round the shin to mid-calf",
+   "held": {
+    "by": "tension",
+    "to": "body:shin"
+   }
+  },
+  {
+   "over": "leaf_ornaments",
+   "under": "sandal_cords",
+   "where": "top front of the lacing",
+   "held": {
+    "by": "rivet",
+    "to": "lacing_rings"
+   }
+  },
+  {
+   "over": "cup_rims",
+   "under": "shoulder_straps",
+   "where": "the strap's front end at the cup's outer top",
+   "held": {
+    "by": "stitch",
+    "to": "bra_cups"
+   }
+  },
+  {
+   "over": "shoulder_straps",
+   "under": "underbust_band",
+   "where": "the straps' back ends on the back band",
+   "held": {
+    "by": "stitch",
+    "to": "underbust_band"
+   }
+  },
+  {
+   "over": "band_clasp",
+   "under": "underbust_band",
+   "where": "centre back",
+   "held": {
+    "by": "rivet",
+    "to": "underbust_band"
+   }
+  },
+  {
+   "over": "rosette_cords",
+   "under": "bra_cups",
+   "where": "cup top point",
+   "held": {
+    "by": "stitch",
+    "to": "bra_cups"
+   }
+  },
+  {
+   "over": "hip_plates",
+   "under": "drapes",
+   "where": "each hip, over the drape's top",
+   "held": {
+    "by": "rivet",
+    "to": "belt"
+   }
+  },
+  {
+   "over": "knot_ornaments",
+   "under": "belt",
+   "where": "front of each hip",
+   "held": {
+    "by": "rivet",
+    "to": "belt"
+   }
+  },
+  {
+   "over": "belt",
+   "under": "brief",
+   "where": "the brief's hip knots under the belt",
+   "held": {
+    "by": "knot",
+    "to": "brief"
+   }
+  },
+  {
+   "over": "sandal_straps",
+   "under": "sandal_soles",
+   "where": "strap ends set into the sole's sides",
+   "held": {
+    "by": "glue",
+    "to": "sandal_soles"
+   }
+  },
+  {
+   "over": "posed_legs",
+   "under": "sandal_soles",
+   "where": "the foot stands on the sole",
+   "held": {
+    "by": "tension",
+    "to": "sandal_straps"
+   }
+  },
+  {
+   "over": "circlet_bow",
+   "under": "circlet",
+   "where": "behind the head, over the wire's end loops",
+   "held": {
+    "by": "fastener",
+    "to": "circlet"
+   }
+  },
+  {
+   "over": "lacing_rings",
+   "under": "posed_legs",
+   "where": "top of the lacing",
+   "held": {
+    "by": "tension",
+    "to": "sandal_cords"
+   }
+  }
+ ],
+ "opens": {
+  "gladiatrix-costume": [
+   "Lift the left hip plate and unhook the belt; the mini skirt's placket opens with it. Step out of skirt, drapes and belt together.",
+   "Untie the brief at each hip.",
+   "Open the band clasp at centre back; slip the straps off the shoulders: cups, band, straps, pauldrons and sleeves come off together."
+  ],
+  "gladiatrix-sandals": [
+   "Unbuckle each shin strap, untie the cords under the front leaf (the top ring opens with them), loosen the crossings, step out."
+  ],
+  "gladiatrix-finery": [
+   "Unhook the circlet behind the bow and lift it off.",
+   "Spring each cuff open at the inner arm and slide it off the forearm."
+  ]
+ },
+ "open_questions": [],
+ "not_built": [
+  "Hair and braids (the player's own).",
+  "The turnaround's side, back, top and bottom views and its back-detail close-up: the sheet's own guesses, set aside by the user 2026-12-10.",
+  "The sleeves joined across the back (the sheet's back view): not in the chosen back B.",
+  "The two small rings on the sandal cords that only the side views show (the user, 2026-12-10: leave them out).",
+  "The small diamond at the belt's V crossing: painted on the sash, not a separate piece."
+ ]
+}

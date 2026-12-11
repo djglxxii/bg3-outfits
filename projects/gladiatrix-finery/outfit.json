@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "module": "GladiatrixFinery",
+  "name": "Gladiatrix Laurel and Cuffs",
+  "author": "djgLXXII",
+  "description": "An original underwear outfit.",
+  "version": [
+    1,
+    0,
+    0,
+    0
+  ],
+  "uuid": "877ac655-0916-49be-a426-5d3de4c66921",
+  "template_uuid": "570bdb8c-b5b7-4f69-9552-031ff5a660ce",
+  "display_handle": "h2b54f9bcg2cfag41bdga660g429485966424",
+  "description_handle": "he864ebc2g33bcg421ega3a5g402d6ffd604a",
+  "kind": "underwear",
+  "slot": "underwear",
+  "using": "ARM_Underwear",
+  "parent_template": "d40b567d-6b66-447e-8923-2bbd0d7aea00",
+  "rarity": "Common",
+  "value": 1,
+  "weight": 0.1,
+  "armor_class": null,
+  "icon": "Item_ARM_Leather_3",
+  "treasure_table": "TUT_Chest_Potions",
+  "bodies": [
+    "HUM_F"
+  ]
+}

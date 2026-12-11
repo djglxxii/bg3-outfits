@@ -1,0 +1,21 @@
+{
+ "_about": "Heights cm above the sole, x cm from the centre line (front view, + = her left), from pack/edges.json. Angle 0 = centre front, 90 = her side. Read by angle round the body or limb, never as front and back outlines.",
+ "circlet": {
+  "front": 179,
+  "back": 175,
+  "bow_tails_low": 168,
+  "leaves_per_side": 16
+ },
+ "cuffs": {
+  "wrist_end": {
+   "x": -47,
+   "z": 121
+  },
+  "elbow_end": {
+   "x": -37,
+   "z": 130
+  },
+  "length_along_arm_cm": 13,
+  "opening": "inner arm"
+ }
+}

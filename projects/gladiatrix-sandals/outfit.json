@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "module": "GladiatrixSandals",
+  "name": "Gladiatrix Sandals",
+  "author": "djgLXXII",
+  "description": "An original camp-boots outfit.",
+  "version": [
+    1,
+    0,
+    0,
+    0
+  ],
+  "uuid": "46ff09e8-1fc9-4cc1-99e5-3d5c53903b8b",
+  "template_uuid": "8ff65501-867d-40a5-a99a-4d03b84688f7",
+  "display_handle": "hd4177730gdbb2g42b8g93c7g7be0392c5832",
+  "description_handle": "hc42ecd4cg3c3ag451bg8eeeg4b1d4da6288b",
+  "kind": "camp-boots",
+  "slot": "boots",
+  "using": "ARM_Camp_Shoes",
+  "parent_template": "6bb7a595-7646-48a9-9c44-d39f16c1c5cb",
+  "rarity": "Common",
+  "value": 1,
+  "weight": 1,
+  "armor_class": null,
+  "icon": "Item_ARM_Leather_3",
+  "treasure_table": "TUT_Chest_Potions",
+  "bodies": [
+    "HUM_F"
+  ]
+}

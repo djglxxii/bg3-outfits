@@ -1,0 +1,43 @@
+{
+  "garment": "construction: GX_Drapes",
+  "checks": [
+    {
+      "status": "ok",
+      "check": "GX_Drapes: thickness",
+      "detail": "100% of the piece has a back layer, median 1.4 mm apart"
+    },
+    {
+      "status": "ok",
+      "check": "GX_Drapes: edges closed",
+      "detail": "no raw edges"
+    },
+    {
+      "status": "ok",
+      "check": "GX_Drapes: on the tape-measure line",
+      "detail": "deepest -8.5 mm inside the body's hull at x +157 y +60 z 1086 mm, p95 -19.3 mm, 0% of it past 5 mm"
+    }
+  ],
+  "metrics": {},
+  "poses": {},
+  "pieces": {
+    "GX_Drapes": {
+      "vertices": 19002,
+      "triangles": 37996,
+      "back_layer_percent": 100.0,
+      "thickness_mm_median": 1.39,
+      "open_edge_loops": 0,
+      "open_edge_mm": 0,
+      "edges_meeting_mm": {},
+      "hull_depth_mm": {
+        "max": -8.5,
+        "p95": -19.3,
+        "share_over_limit_percent": 0.0
+      }
+    }
+  },
+  "summary": {
+    "fail": 0,
+    "warn": 0,
+    "ok": 3
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "garment": "construction: GX_Mini",
+  "checks": [
+    {
+      "status": "ok",
+      "check": "GX_Mini: thickness",
+      "detail": "100% of the piece has a back layer, median 1.4 mm apart"
+    },
+    {
+      "status": "ok",
+      "check": "GX_Mini: edges closed",
+      "detail": "no raw edges"
+    },
+    {
+      "status": "ok",
+      "check": "GX_Mini: on the tape-measure line",
+      "detail": "deepest 3.9 mm inside the body's hull at x -63 y -88 z 1108 mm, p95 -3.6 mm, 0% of it past 5 mm"
+    }
+  ],
+  "metrics": {},
+  "poses": {},
+  "pieces": {
+    "GX_Mini": {
+      "vertices": 14739,
+      "triangles": 29468,
+      "back_layer_percent": 100.0,
+      "thickness_mm_median": 1.39,
+      "open_edge_loops": 0,
+      "open_edge_mm": 0,
+      "edges_meeting_mm": {},
+      "hull_depth_mm": {
+        "max": 3.9,
+        "p95": -3.6,
+        "share_over_limit_percent": 0.0
+      }
+    }
+  },
+  "summary": {
+    "fail": 0,
+    "warn": 0,
+    "ok": 3
+  }
+}

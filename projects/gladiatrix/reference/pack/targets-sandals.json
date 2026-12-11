@@ -1,0 +1,44 @@
+{
+ "_about": "Heights cm above the sole, x cm from the centre line (front view, + = her left), from pack/edges.json. Angle 0 = centre front, 90 = her side. Read by angle round the body or limb, never as front and back outlines.",
+ "lacing_top_ring": {
+  "by_angle": {
+   "0": 36,
+   "90": 35,
+   "180": 34.5
+  }
+ },
+ "leaf": {
+  "z": [
+   32,
+   39
+  ],
+  "front_and_back": true
+ },
+ "shin_strap": {
+  "by_angle": {
+   "0": 17.5,
+   "90": 15,
+   "180": 13
+  },
+  "buckle": "outer side"
+ },
+ "crossings": {
+  "front_above_strap": 3,
+  "front_below_strap": 2,
+  "back_above_strap": 3,
+  "back_below_strap": 1
+ },
+ "toe_strap": [
+  1.5,
+  3
+ ],
+ "heel": {
+  "foot_heel_up_cm": 10,
+  "ball_up_cm": [
+   0.7,
+   1.0
+  ],
+  "block_heel": true,
+  "from": "the user (Eternal's stance as the example only)"
+ }
+}

@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "module": "GladiatrixCostume",
+  "name": "Gladiatrix Costume",
+  "author": "djgLXXII",
+  "description": "An original camp outfit.",
+  "version": [
+    1,
+    0,
+    0,
+    0
+  ],
+  "uuid": "b9a9a0b9-d074-4604-a338-ef3e9ee6b50d",
+  "template_uuid": "265cbf71-1be1-462a-87b1-0bca58fad361",
+  "display_handle": "h3e81fe53gb392g475bga60eg4c1f28040ad1",
+  "description_handle": "h3857d547g79c3g4527g8343g67d263c1b13e",
+  "kind": "camp",
+  "slot": "body",
+  "using": "ARM_Camp_Body",
+  "parent_template": "f369f4fa-2da7-4693-a147-16cfaf02bca5",
+  "rarity": "Common",
+  "value": 1,
+  "weight": 1,
+  "armor_class": null,
+  "icon": "Item_ARM_Leather_3",
+  "treasure_table": "TUT_Chest_Potions",
+  "bodies": [
+    "HUM_F"
+  ]
+}

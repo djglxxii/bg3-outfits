@@ -66,6 +66,29 @@ links to them:
 
 ## Entries
 
+### 2026-12-10 · Block-out · Hull rings need the arms dropped and a smoothed radius table
+
+Gladiatrix block-out (`tools/create_gladiatrix_blockout.py`). Hull slices of the workbench body at one height
+(6 mm slab) tore the skirt into shreds: the A-pose arms reach the hip and bust slices, and a 9k-vertex body is too
+sparse for one slice to give a smooth ring. Fix: drop vertices weighted over half to the arm groups, then build one
+radius table by (height, angle) from a fixed centre, 1 cm slabs, smoothed over 3 cm and 15 degrees. Drapes hung from
+the hip hull flare sideways only (the side views show them 1-5 cm off front-to-back). Status: open.
+
+### 2026-12-10 · Examples · A mod's mesh names can lead to the Larian garment it was cut from
+Looking at the Queen's Garments drapes the user named for Gladiatrix, the Nightsong Dress's meshes are called
+`OLD_HUM_F_ARM_Nightsong_A_*`. The base game ships that garment: `HUM_F_ARM_Nightsong_A_Body_OLD.GR2` (Models,
+`Shared/.../Humans/Resources`), one 55,826-triangle mesh fitted to the vanilla HUM_F body. Its hip belt, pointed
+loincloth panels and side drapes to the ankle match the Gladiatrix overskirt, so the skirt can be cut from a Larian
+garment instead of drafted in MD. The `_OLD` and `SharedDev` names don't show up in a search for the item's name.
+- Also learned: these four outfits' simulated pieces are each a drawn mesh plus a coarser proxy (or a duplicate at
+  0 mm). Drive springs are 25-30, apart from Chic's fitted skirt at 225 with damping 75. None turns area wind on.
+- Tooling: `bg3outfits.reference.extract` needs the destination *file* path, and Divine's `convert-resources` needs
+  absolute paths. Relative output paths in a headless Blender script resolve against `C:\`, not the repo (a stray
+  `C:\reference\game\...` folder already holds older renders).
+- Evidence: `projects/gladiatrix/reference/pack/objects.md` ("Drape examples"); renders in
+  `reference/game/mods-gltf/eqlngerie-1207/review/` and `reference/game/nightsong/review/sheet.png` (ignored)
+- Status: open
+
 ### 2026-12-10 · Tooling · The Harlequin Body Type 2 measures and fits moved into the libraries (layerlib, skinlib)
 
 The fold of 2026-12-10 named five methods that lived in Harlequin scripts. They are now library code, and the scripts
@@ -10975,3 +10998,76 @@ Harlequin turnarounds (Echo Minthara BT1, Echo Wyll BT2; `projects/harlequin/pub
 - A camp companion stands by the boat in the 90-degree view's background in both sets.
 - Status: folded into the bg3-ingame-photos skill's SKILL.md (Before a run, step 1, Open) (2026-12-10)
 
+
+### 2026-12-10 · Cloth · Pushing generated gathers off the skin irons them flat
+Gladiatrix mini skirt (`tools/create_gladiatrix_mini.py`, cut from the Pop Princess fit tables with gathers added in code).
+Pushing each column out to a minimum skin offset, or onto the tape-measure line, lifts the valleys more than the crests,
+and the gathers vanish wherever the push is large (the sides of the hips, review mini-v2). Take the largest push across a
+fold's width (`fold_max`, 11 columns) so each fold moves out whole. Three review rounds still left a waistband that didn't
+read, a placket too flush to see (2.8 mm lap) and kinks under the band. Stopped there with an alternate route for the
+user (rule: stop after about 3 tries). Evidence: `projects/gladiatrix-costume/review/` mini-v1..v3 and the reviewer's notes.
+
+### 2026-12-10 · Marvelous Designer · A gathered mini: fill the cleft in the collider, not under the seat
+Gladiatrix mini skirt (`tools/gladiatrix_md_mini.py`, the Kunoichi skirt's route: frozen band halves on the hips' hull,
+gathered panels placed at cut size, clear of the body). On the bare body the back panel sank 17-25 mm into the cleft
+(drape a). Filling the collider to each slice's convex hull fixed it, but only once the fill was limited to the cleft
+(above the seat crease, within 7 cm of the midline): filled down to 86 cm it webbed the backs of the thighs together and
+the hem caught under the seat like a bubble skirt (drapes b-d), at 1.3x and 1.5x gathering alike. Place each panel point
+clear of all the body between it and the seam, not only at its own height. 9 mm particles kept the look at 25k
+triangles thickened (6 mm: 59k). Import (`tools/import_gladiatrix_md_mini.py`): MD crushes a 1.5x gather into the seam
+as spikes, so smooth 20 mm under the seam with the seam row held. A lapped placket built by moving the back edge out
+2.3 mm crossed the front's gathers about 200 times; edge to edge with bound lips and a hidden underlap was clean.
+`mdlib.step_back` and `untangle` on the thick part ran away (65 to 1,788 pairs); thinning the cloth round each crossing
+and thickening again, then smoothing what thinning can't clear (pleats MD folded flat, and the corner where band, panel
+and side seam meet), reached 0. Fresh eyes on drape f: satin stood out as a stiff bell and the back hem folded to a
+point between the thighs; crepe de chine (drape h) fell in fine straight gathers, and a 4 cm strip of fill between the
+thighs under the seat kept the back hem level. A sin^2 front V hung as a flat U: sin^6 gave a V. Split a placket only
+from a seam row clear of its foot (a vertex 1 mm over it couldn't part, 6 crossings), and stitch remeshed band ends
+with a zipper strip of faces, not a gap (the reviewer saw a slit). The gather line drew pits and slits in all five
+reviews (three code, two MD); the user chose to smooth the top 30 mm radially (ring-average radius, seam held) and paint
+the small gathers there, real folds below. An underlap goes 1 mm inside the inner face (THICK + 1 mm), not 1 mm inside
+the middle sheet, or it crosses the skirt's own inner layer; built from the panels after the seam is split it came out
+as two strips with the gap open behind the opening (join each split pair into one underlap vertex), and it needs 2 mm
+behind the bound edges' rims. MD's cleft-filled collider overshot at the band's height (band 3.8 cm off the centre back,
+a real tape 2.0-2.8): seat a band on the body's own horizontal slice hull. Taubin smoothing (0.5/-0.53, 12 rounds, open
+edges along themselves) cleared MD's crease slits and cut the thickness crossings from 125 to 13. bmesh.bisect_plane
+crashed Blender (access violation) slicing the body at some heights: slice triangles with numpy instead.
+
+### 2026-12-10 · Marvelous Designer · A cascade drape is a ring sector; build one side and mirror it
+The Gladiatrix drapes (tools/gladiatrix_md_drapes.py, tools/import_gladiatrix_md_drapes.py) hang from a casing along
+the belt and fall in flutes to a point. Larian's Nightsong side drapes were too narrow to cut them from (4-7 cm at the
+top), so they were made in MD.
+- The pattern is a ring sector whose inner arc is the casing's length. The outer/inner ratio sets the flare: at 3.5
+  (a 32 degree sector) crepe hung as a flat sheet. At 7 (77 degrees), satin stood out to the pack's flare: outer edge
+  21.6/26.1/29.2/30.7 cm at 100/80/60/50 cm, against 21.5/24.5/29/31. Crepe at 7 still clung to the leg.
+- Each column cut to its own drop gives the handkerchief point (rounded over 10% of the span; the hem is not sewn, so
+  the corner does no harm).
+- `sew_by_position(..., by="arc")` traced the sector right. The default box fit was 122 mm out (28% "up") and sewed
+  nothing.
+- MD's right cascade, placed as the left's mirror, came out wound against its casing and folded back on itself along
+  a quarter of its top (183 crossings at the seam). The pair is symmetric, so the import keeps the left drape and
+  mirrors it (x to -x, faces reversed). It reduces half the budget first, so both sides keep the same mesh.
+- A mirrored piece meets an asymmetric layer under it. The mini's right side stands further out than its placket side
+  (519 crossings). Each drape vertex is eased out along its radius to 4 mm off the mini's outer face, sampled 8 mm
+  above and below so a face spanning the mini's hem lip clears it, and the push is spread to its neighbours.
+- Evidence: projects/gladiatrix-costume/review/drapes-md1-clay.png, stage3-drapes-md.json
+- Status: open
+
+### 2026-12-10 · Review · Raking close-ups find grain the game camera won't show
+After five fresh-eyes rounds on the Gladiatrix MD mini, the user looked at the clay and asked whether the remaining
+faults (1-3 mm pits at fold heads, faceted valleys, a 3 mm spike under where the sash goes) would be visible at all.
+They wouldn't: the raking tiles are glossy, low-lit and about 10x game size. The fix that did help was the cause, not
+the symptoms: drape at 5 mm particles and collapse-decimate to the budget with seams and open edges held (vertex group
+weight 0), `tools/import_gladiatrix_md_mini.py` reduce step (39,789 to 12,500 faces). Brief the reviewer to judge at
+game distance and say which findings only show in close-ups, and stop chasing those (memory: fix only in-game issues).
+
+### 2026-12-10 · Cut drapes · Widening a skinned side drape puts it under the idle hands; turn it back instead
+
+Gladiatrix's drapes, cut from Larian's Nightsong side drapes (`tools/cut_gladiatrix_ns_drapes.py`), spread 1.6x and set
+out to the painting's flare: the idle hands (human and elf) hang 7-42 deg in front of her side at 80-95 cm and sat
+~20 mm inside the drape (2,317 pairs; Larian's shipped drape: 364, 9.5 mm). Turning the drape 30 deg toward the back
+from the belt to 97 cm, then forward again below 78 cm, cleared every idle frame below 98 cm and kept the run's thigh
+contacts at Larian's level (the user's idea, 2026-12-10). Push a widened strip off the skirt under it with a smooth field
+of height and angle, never per vertex: per-vertex or per-cell pushes crossed Larian's tight folds (1,152 pairs). The
+reviewer twice read a fluted hem as "two layers parting": measure the layers' edge gap before acting (0 mm here).
+Evidence: projects/gladiatrix-costume/review/audit.md, poses-drapes-ns3.json.

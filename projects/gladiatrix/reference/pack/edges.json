@@ -1,0 +1,22 @@
+{
+ "_about": "Gladiatrix pack step 5 (2026-12-10): edges read off the four painted views on a 2 cm grid (13 px/cm, z = cm above the sole, x = cm from the centre line, + = her left in the front view). Each edge is taken from the view that faces it. Views: refpack/out/front.png (approved), back-b2.png, left.png, right.png.",
+ "circlet": {"front_z": [177, 181], "back_band_z": [174, 176], "bow_tails_low_z": 168, "source": "front, back-b2; left agrees (180 at the brow, 174 behind)"},
+ "underbust_band": {"front_plate_top_z_at_sides": 136, "front_plate_bottom_z_at_sides": 130, "v_point_z": 129.5, "drop_tip_z": 125.5, "back_band_z": [132.6, 134.3], "source": "front for the plate, back-b2 for the band; left agrees (132.4-134.0); right 1.3 cm low behind, ignored"},
+ "cups": {"lower_edge_centre_z": 134, "source": "front"},
+ "sleeves": {"top": "under the pauldron, about 146", "lowest_point_z": [117, 119], "source": "front, back-b2"},
+ "cuffs": {"wrist_end": {"x": -47, "z": 121}, "elbow_end": {"x": -37, "z": 130}, "length_along_arm_cm": 13, "source": "front, back-b2 (A-pose arm)"},
+ "belt": {"centre_front_top_z": 110, "centre_front_v_bottom_z": 106.5, "sides_z": [110, 114], "centre_back_z": [110.5, 115.5], "source": "front, back-b2; sides from left/right (112 front rising to 115 behind)"},
+ "knot_ornaments": {"x": [-10, 10], "z": [108, 116], "source": "front"},
+ "hip_plates": {"top_z": 116, "point_z": 98, "source": "left/right face them (97-99); front and back see them edge-on (100-104)"},
+ "mini_skirt": {"hem_centre_front_z": 88.5, "hem_front_x10_z": 92, "hem_sides_z": [92, 93], "hem_centre_back_z": 92.5, "hem_bands_cm": {"gold_edge": 0.5, "blue": 1.2, "gold_trim": 0.5}, "stand_off_at_hem_cm": {"front": [4.2, 5.5], "back": [4.7, 6.2]}, "source": "front for the centre front, left/right for the sides, back-b2 for the back; stand-off from the side views against the body view"},
+ "drapes": {"inner_front_edge_x": [-17.5, 17.5], "inner_back_edge_x_hips": [-17.5, 18], "inner_back_edge_x_knee": [-19, 19], "outer_edge_x": {"z100": 21.5, "z80": 24.5, "z60": 29, "z50": 31}, "points_z": [26, 27], "stand_off_sideways_cm": {"z100": 3, "z80": 7.4, "z60": 15.7, "z50": 17}, "stand_off_front_back_cm": [1, 5], "source": "front for the front edges and points, back-b2 for the back edges and points, right agrees (26.0); left 19.4 ignored"},
+ "sandals": {"lacing_top_ring_z": {"front": 36, "back": 36.5, "sides": [34, 36]}, "leaf_z": [32, 39], "shin_strap_buckle_z": {"front": 17.5, "back": 13, "outer_side": [14, 16]}, "crossings": {"front_above_strap": 3, "front_below_strap": 2, "back_above_strap": 3, "back_below_strap": 1}, "toe_strap_z": [1.5, 3], "source": "front, back-b2, left, right"},
+ "faults": [
+  "Mini hem: the front view dips 4 cm to 88.5 at the centre front; the side views draw the front at 92. Taken from the front (it faces the centre front): level at 92-93 round the sides and back, a shallow dip to 88.5 at the centre front.",
+  "Left view: the drape point hangs at 19.4, 7 cm under the other three views (26-27). Taken from front and back.",
+  "Right view: the back band 1.3 cm under the back view. Taken from the back.",
+  "What the file called a lacing ring halfway up the shin is a strap with a buckle on the outer side (the side views show the buckle): front 17.5, back 13. The ankle strap and the mid ring are one piece.",
+  "Side views only: two small rings on the cords at the outer side (about 19 and 28). Not in front or back.",
+  "Drapes flare sideways faster than Larian's Nightsong (15.7 cm off the thigh at z 60 here, about 9 there); front-to-back they stand only 1-5 cm off. The cut follows Nightsong; the simulated cloth decides the final flare."
+ ]
+}

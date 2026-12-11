@@ -1,0 +1,18 @@
+{
+  "module": "GladiatrixOutfit_912837d6-8d87-4293-b8dd-36f28bad6937",
+  "name": "Gladiatrix Outfit",
+  "author": "djgLXXII",
+  "description": "A Greco-Roman warrior costume. Body Type 1 (humans, elves, half-elves, drow, tieflings).",
+  "uuid": "912837d6-8d87-4293-b8dd-36f28bad6937",
+  "version": [
+    1,
+    0,
+    0,
+    2
+  ],
+  "projects": [
+    "gladiatrix-costume",
+    "gladiatrix-sandals",
+    "gladiatrix-finery"
+  ]
+}

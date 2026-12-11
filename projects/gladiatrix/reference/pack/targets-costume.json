@@ -1,0 +1,105 @@
+{
+ "_about": "Heights cm above the sole, x cm from the centre line (front view, + = her left), from pack/edges.json. Angle 0 = centre front, 90 = her side. Read by angle round the body or limb, never as front and back outlines.",
+ "underbust_band": {
+  "top_by_angle": {
+   "0": 136,
+   "90": 135,
+   "180": 134.3
+  },
+  "bottom_by_angle": {
+   "0": 129.5,
+   "60": 130,
+   "90": 131.5,
+   "180": 132.6
+  },
+  "drop_tip": 125.5
+ },
+ "cups": {
+  "lower_edge_centre": 134,
+  "top": "low curve, about 139 at the gore to 144 at the outer top"
+ },
+ "belt": {
+  "top_by_angle": {
+   "0": 110,
+   "90": 114,
+   "180": 115.5
+  },
+  "bottom_by_angle": {
+   "0": 106.5,
+   "90": 110,
+   "180": 110.5
+  },
+  "stand_off_cm": 0.7
+ },
+ "knot_ornaments": {
+  "x": [
+   -10,
+   10
+  ],
+  "z": 112
+ },
+ "hip_plates": {
+  "top": 116,
+  "point": 98,
+  "half_width_deg": 28
+ },
+ "mini_skirt": {
+  "top": "belt bottom",
+  "hem_by_angle": {
+   "0": 88.5,
+   "30": 91,
+   "60": 92,
+   "90": 92.5,
+   "180": 92.5
+  },
+  "stand_off_at_hem_cm": [
+   4,
+   6
+  ]
+ },
+ "drapes": {
+  "top": "under the sash, front of the hip to the back of the hip",
+  "inner_front_edge_x": 17.5,
+  "inner_back_edge_x": {
+   "hips": 17.75,
+   "knee": 19
+  },
+  "points_z": [
+   26,
+   27
+  ],
+  "outer_edge_x": {
+   "z100": 21.5,
+   "z80": 24.5,
+   "z60": 29,
+   "z50": 31
+  },
+  "stand_off_sideways_cm": {
+   "z100": 3,
+   "z80": 7.4,
+   "z60": 15.7,
+   "z50": 17
+  },
+  "stand_off_front_back_cm": [
+   1,
+   5
+  ],
+  "cut_from": "Larian HUM_F_ARM_Nightsong_A_Body_OLD side drapes"
+ },
+ "sleeves": {
+  "top": "under the pauldron",
+  "lowest_point": [
+   117,
+   119
+  ],
+  "route": "Marvelous Designer"
+ },
+ "pauldrons": {
+  "over": "shoulder cap",
+  "stand_off_cm": [
+   2,
+   3
+  ],
+  "rosettes_each": 2
+ }
+}

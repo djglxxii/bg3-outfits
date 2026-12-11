@@ -1,0 +1,13 @@
+{
+ "drape": "drape-h-600.obj",
+ "triangles": 39628,
+ "crossings_self": {
+  "GX_Drapes": 36,
+  "body": 0,
+  "GX_Mini": 0
+ },
+ "crossings_other": {
+  "GX_Drapes+GX_Mini": 8
+ },
+ "skin_min_mm": 9.63
+}

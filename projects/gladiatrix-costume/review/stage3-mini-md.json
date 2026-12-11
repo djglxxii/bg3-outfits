@@ -1,0 +1,15 @@
+{
+ "drape": "drape-l-600.obj",
+ "triangles": 29478,
+ "crossings_self": {
+  "GX_Mini": 0,
+  "body": 0
+ },
+ "crossings_body": {},
+ "skin_min_mm": 1.09,
+ "hull_depth_max_mm": 1.4,
+ "placket_cm": [
+  102.1,
+  112.1
+ ]
+}
