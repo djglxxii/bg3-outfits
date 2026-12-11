@@ -84,9 +84,16 @@ def item_icon(idx, items, out: Path):
     return None
 
 
+RENAME: dict = {}
+
+
 def do_visual(idx, vid, mod_key, force) -> dict | None:
     t0 = time.time()
     vrec = F.visual_record(idx, vid)
+    if vid in RENAME:
+        # two visuals of one mod share a Name (Phantom of Ruins: HUM_F_Phan_Body from Body.GR2 and Body_2.GR2);
+        # the later ones are filed under their GR2's name
+        vrec["bank_name"], vrec["name"] = vrec["name"], RENAME[vid]
     name = vrec["name"]
     vdir = CATALOG / mod_key / safe_name(name)
     if (vdir / "facts.json").is_file() and (vdir / "sheet.png").is_file() and not force:
@@ -112,6 +119,13 @@ def do_visual(idx, vid, mod_key, force) -> dict | None:
     for k, m in enumerate(bundle["meshes"]):
         oid = f"{gr2.stem}.{m['name']}.{m['export_order']}"
         obj = objects.get(oid)
+        if obj is None:
+            # Collada writes a space in a mesh name as "_" (Witching Hour: bank "Witching Hour_Body", DAE
+            # "Witching_Hour_Body"), so match again with spaces folded
+            fold = {k.replace(" ", "_"): k for k in objects}
+            if oid.replace(" ", "_") in fold:
+                oid = fold[oid.replace(" ", "_")]
+                obj = objects[oid]
         mid = obj["material_id"] if obj else None
         if mid and mid not in mats:
             mats[mid] = F.material_record(idx, mid, work / "tex")
@@ -198,7 +212,7 @@ def do_visual(idx, vid, mod_key, force) -> dict | None:
         "totals": {"triangles_drawn": sum(m["triangles"] for m in meshes if m["object_id"] or not objects),
                    "triangles_all_meshes": sum(m["triangles"] for m in meshes)},
         "conventions": {
-            "frame": "game frame from the DAE: +Y up, metres, she faces -Z (measured on the HUM_F body: " + body["front"] + ")",
+            "frame": "game frame from the DAE, x mirrored at read (convert.py notes): +Y up, metres, x > 0 is her right, she faces -Z (measured on the HUM_F body: " + body["front"] + ")",
             "bounding_box": "min/max per axis in that game frame",
             "vertices": "position entries in Divine's DAE (one per GR2 vertex as exported); triangles do not depend on splits",
             "off_skin_mm": "signed distance from each vertex to the nearest point on the full HUM_F body (LOD0, rest pose), "
@@ -555,6 +569,14 @@ def main():
     vids = [vid for vid, v in idx.visuals.items() if rx.search(v["attrs"].get("Name") or "")]
     vids.sort(key=lambda v: idx.visuals[v]["attrs"].get("Name"))
     log(f"{len(vids)} visuals match {a.match!r}")
+    from collections import Counter
+    names = Counter(idx.visuals[v]["attrs"].get("Name") for v in vids)
+    for vid in vids:
+        nm = idx.visuals[vid]["attrs"].get("Name")
+        stem = Path(idx.visuals[vid]["attrs"].get("SourceFile") or "").stem
+        if names[nm] > 1 and stem and stem != nm and stem not in names:
+            RENAME[vid] = stem
+            log(f"visual name {nm} is used {names[nm]} times: filing the one from {stem}.GR2 as {stem}")
     t0 = time.time()
     done, entries, failed = {}, [], []
     for vid in vids:
@@ -582,7 +604,7 @@ def main():
     update_index(entries, [{"mod": o["mod"], "name": o["name"], "sheet": o["sheet"], "visuals": o["visuals_worn"]} for o in outfits])
     if DO_PARTS:
         update_parts_index(mod_key, done)
-    r = run([sys.executable, ROOT / "outfit.py", "strip-metadata", CATALOG / mod_key])
+    r = run([sys.executable, ROOT / "outfit.py", "strip-metadata", CATALOG / mod_key, WORK / mod_key])
     log(r.stdout.strip()[-300:])
     log(f"done {len(done)} visuals in {time.time() - t0:.0f} s; failed: {failed or 'none'}")
 

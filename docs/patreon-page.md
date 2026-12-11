@@ -24,14 +24,15 @@ I make Baldur's Gate 3 mods: quality-of-life fixes, new gameplay options, and ou
 
 Camp clothes, free on mod.io and in the game's Mod Manager.
 
-- [djgLXXII's Outfit Pack](https://mod.io/g/baldursgate3/m/djglxxiis-outfit-pack): all seven outfits in one mod, in a wardrobe in the Tutorial Chest. Body Type 1; Mosh Pit and Dragon Officer also Body Type 3. Also on [Nexus Mods](https://www.nexusmods.com/baldursgate3/mods/27167).
+- [djgLXXII's Outfit Pack](https://mod.io/g/baldursgate3/m/djglxxiis-outfit-pack): all eight outfits in one mod, in a wardrobe in the Tutorial Chest. Body Type 1; Hello Owlie also Body Type 2; Mosh Pit and Dragon Officer also Body Type 3. Also on [Nexus Mods](https://www.nexusmods.com/baldursgate3/mods/27167).
 - [Derethee Outfit](https://mod.io/g/baldursgate3/m/derethee-outfit): Derethee's corset and denim from The Wizard of Odd's shorts. Body Type 1.
 - [Aerobics Instructor Outfit](https://mod.io/g/baldursgate3/m/aerobics-instructor-outfit): a 1980s leotard, leg warmers and high-tops. Body Type 1.
 - [Y2K Street Outfit](https://mod.io/g/baldursgate3/m/y2k-street-outfit): a cropped tee, cargo jeans and chunky sneakers. Body Type 1.
 - [Sock Hop Outfit](https://mod.io/g/baldursgate3/m/sock-hop-outfit): a 1950s poodle skirt and Mary Janes. Body Type 1.
 - [Mosh Pit Outfit](https://mod.io/g/baldursgate3/m/mosh-pit-outfit): a punk crop top, ripped cutoffs and buckle boots. Body Types 1 and 3.
-- [Hello Owlie Outfit](https://mod.io/g/baldursgate3/m/hello-owlie-outfit): pink and white, starring Owlie the owlbear cub. Body Type 1.
+- [Hello Owlie Outfit](https://mod.io/g/baldursgate3/m/hello-owlie-outfit): pink and white, starring Owlie the owlbear cub. Body Types 1 and 2.
 - [Dragon Officer Outfit](https://mod.io/g/baldursgate3/m/dragon-officer-outfit): an officer's tunic dress, shoulder guards and laced knee boots. Body Types 1 and 3.
+- [Harlequin Outfit](https://mod.io/g/baldursgate3/m/harlequin-outfit): a two-tone harlequin bodysuit with gold heels, a long glove and a choker. Body Type 1.
 
 ### Camp and party
 

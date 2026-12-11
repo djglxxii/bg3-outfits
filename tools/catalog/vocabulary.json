@@ -1,4 +1,716 @@
 {
-  "_comment": "Garment-part vocabulary for the catalogue (tools/catalog). Filled by the naming pass. Each term: {\"term\": \"cravat\", \"synonyms\": [\"jabot\", \"neck tie\"], \"zone\": \"neck\", \"category\": \"neckwear\"}. term is lower case and singular; synonyms are other words a person might search with; zone is one of head, neck, chest, upper back, shoulders, upper arm, forearm, hand, arm, waist, hips, thigh, knee, shin, foot, or null when it can sit anywhere; category groups terms (neckwear, closure, trim, strap, bow, hem, sleeve, bodice, skirt, footwear, jewellery, hardware, ...). names.json fields type, also and features[].type use terms from this list.",
-  "terms": []
+ "_comment": "Garment-part vocabulary for the catalogue (tools/catalog). Filled by the naming pass. Each term: {\"term\": \"cravat\", \"synonyms\": [\"jabot\", \"neck tie\"], \"zone\": \"neck\", \"category\": \"neckwear\"}. term is lower case and singular; synonyms are other words a person might search with; zone is one of head, neck, chest, upper back, shoulders, upper arm, forearm, hand, arm, waist, hips, thigh, knee, shin, foot, or null when it can sit anywhere; category groups terms (neckwear, closure, trim, strap, bow, hem, sleeve, bodice, skirt, footwear, jewellery, hardware, ...). names.json fields type, also and features[].type use terms from this list.",
+ "terms": [
+  {
+   "term": "apron",
+   "synonyms": [
+    "pinafore",
+    "half apron"
+   ],
+   "zone": "waist",
+   "category": "garment"
+  },
+  {
+   "term": "armband",
+   "synonyms": [
+    "arm band",
+    "arm ring",
+    "upper arm band"
+   ],
+   "zone": "upper arm",
+   "category": "armwear"
+  },
+  {
+   "term": "bead strand",
+   "synonyms": [
+    "disc strand",
+    "dangle",
+    "drop strand",
+    "beaded string"
+   ],
+   "zone": "hips",
+   "category": "jewellery"
+  },
+  {
+   "term": "belt",
+   "synonyms": [
+    "girdle",
+    "waist belt",
+    "chain belt"
+   ],
+   "zone": "waist",
+   "category": "waist"
+  },
+  {
+   "term": "bodice",
+   "synonyms": [
+    "top",
+    "torso piece"
+   ],
+   "zone": "chest",
+   "category": "garment"
+  },
+  {
+   "term": "bolero",
+   "synonyms": [
+    "shrug",
+    "cropped jacket",
+    "cropped cardigan"
+   ],
+   "zone": "upper arm",
+   "category": "garment"
+  },
+  {
+   "term": "bow",
+   "synonyms": [
+    "ribbon bow",
+    "sash bow"
+   ],
+   "zone": null,
+   "category": "trim"
+  },
+  {
+   "term": "bracelet",
+   "synonyms": [
+    "bangle",
+    "wristlet",
+    "coil bracelet"
+   ],
+   "zone": "forearm",
+   "category": "jewellery"
+  },
+  {
+   "term": "braid",
+   "synonyms": [
+    "plait",
+    "twisted cord",
+    "braided"
+   ],
+   "zone": null,
+   "category": "trim"
+  },
+  {
+   "term": "briefs",
+   "synonyms": [
+    "panties",
+    "thong",
+    "knickers",
+    "underwear"
+   ],
+   "zone": "hips",
+   "category": "garment"
+  },
+  {
+   "term": "buckle",
+   "synonyms": [
+    "belt buckle",
+    "buckle plate"
+   ],
+   "zone": "waist",
+   "category": "closure"
+  },
+  {
+   "term": "chain",
+   "synonyms": [
+    "chain strand",
+    "links"
+   ],
+   "zone": null,
+   "category": "jewellery"
+  },
+  {
+   "term": "charm",
+   "synonyms": [
+    "trinket",
+    "dangle charm",
+    "heart"
+   ],
+   "zone": null,
+   "category": "jewellery"
+  },
+  {
+   "term": "choker",
+   "synonyms": [
+    "neckband"
+   ],
+   "zone": "neck",
+   "category": "neckwear"
+  },
+  {
+   "term": "circle skirt",
+   "synonyms": [
+    "skater skirt",
+    "flared skirt"
+   ],
+   "zone": "hips",
+   "category": "garment"
+  },
+  {
+   "term": "circlet",
+   "synonyms": [
+    "diadem",
+    "tiara",
+    "crown",
+    "headband"
+   ],
+   "zone": "head",
+   "category": "headwear"
+  },
+  {
+   "term": "clasp",
+   "synonyms": [
+    "fastener",
+    "clip",
+    "strap-end clip"
+   ],
+   "zone": null,
+   "category": "closure"
+  },
+  {
+   "term": "closure",
+   "synonyms": [
+    "back fastening",
+    "opening",
+    "fastening"
+   ],
+   "zone": null,
+   "category": "closure"
+  },
+  {
+   "term": "collar",
+   "synonyms": [
+    "neck collar"
+   ],
+   "zone": "neck",
+   "category": "neckwear"
+  },
+  {
+   "term": "cord",
+   "synonyms": [
+    "string",
+    "tie",
+    "thong",
+    "aglet"
+   ],
+   "zone": null,
+   "category": "trim"
+  },
+  {
+   "term": "corset",
+   "synonyms": [
+    "bustier",
+    "stays"
+   ],
+   "zone": "chest",
+   "category": "garment"
+  },
+  {
+   "term": "cuff",
+   "synonyms": [
+    "wristband",
+    "sleeve cuff"
+   ],
+   "zone": "forearm",
+   "category": "armwear"
+  },
+  {
+   "term": "d-ring",
+   "synonyms": [
+    "d ring",
+    "dee ring"
+   ],
+   "zone": null,
+   "category": "hardware"
+  },
+  {
+   "term": "dress",
+   "synonyms": [
+    "mini dress",
+    "frock",
+    "gown"
+   ],
+   "zone": "hips",
+   "category": "garment"
+  },
+  {
+   "term": "eyelet",
+   "synonyms": [
+    "grommet",
+    "lace hole"
+   ],
+   "zone": null,
+   "category": "hardware"
+  },
+  {
+   "term": "garter",
+   "synonyms": [
+    "thigh band",
+    "leg ring",
+    "thigh garter"
+   ],
+   "zone": "thigh",
+   "category": "legwear"
+  },
+  {
+   "term": "glove",
+   "synonyms": [
+    "gloves",
+    "opera glove",
+    "gauntlet"
+   ],
+   "zone": "hand",
+   "category": "handwear"
+  },
+  {
+   "term": "greave",
+   "synonyms": [
+    "shin guard",
+    "shin plate",
+    "leg plate"
+   ],
+   "zone": "shin",
+   "category": "legwear"
+  },
+  {
+   "term": "halter",
+   "synonyms": [
+    "halter top",
+    "halter neck",
+    "plunge top"
+   ],
+   "zone": "chest",
+   "category": "garment"
+  },
+  {
+   "term": "heel",
+   "synonyms": [
+    "stiletto",
+    "heel block",
+    "sole"
+   ],
+   "zone": "foot",
+   "category": "footwear"
+  },
+  {
+   "term": "hem",
+   "synonyms": [
+    "turned hem",
+    "hem facing",
+    "hem edge"
+   ],
+   "zone": null,
+   "category": "hem"
+  },
+  {
+   "term": "hook",
+   "synonyms": [
+    "hook end",
+    "catch"
+   ],
+   "zone": null,
+   "category": "closure"
+  },
+  {
+   "term": "knot",
+   "synonyms": [
+    "knot wrap",
+    "tie knot",
+    "bow knot",
+    "ribbon knot"
+   ],
+   "zone": "any",
+   "category": "trim"
+  },
+  {
+   "term": "lace",
+   "synonyms": [
+    "lace band",
+    "lace top"
+   ],
+   "zone": null,
+   "category": "trim"
+  },
+  {
+   "term": "link",
+   "synonyms": [
+    "chain link",
+    "slider",
+    "connector",
+    "toggle bar"
+   ],
+   "zone": null,
+   "category": "hardware"
+  },
+  {
+   "term": "loincloth",
+   "synonyms": [
+    "tabard",
+    "front drape"
+   ],
+   "zone": "hips",
+   "category": "panel"
+  },
+  {
+   "term": "medallion",
+   "synonyms": [
+    "disc",
+    "boss",
+    "rosette",
+    "concho"
+   ],
+   "zone": null,
+   "category": "jewellery"
+  },
+  {
+   "term": "necklace",
+   "synonyms": [
+    "neck chain",
+    "neck cord",
+    "torc"
+   ],
+   "zone": "neck",
+   "category": "jewellery"
+  },
+  {
+   "term": "panel",
+   "synonyms": [
+    "cloth panel",
+    "drape"
+   ],
+   "zone": null,
+   "category": "panel"
+  },
+  {
+   "term": "panel skirt",
+   "synonyms": [
+    "tabard skirt",
+    "split skirt",
+    "apron panel"
+   ],
+   "zone": "hips",
+   "category": "panel"
+  },
+  {
+   "term": "pendant",
+   "synonyms": [
+    "drop",
+    "hanging ornament"
+   ],
+   "zone": null,
+   "category": "jewellery"
+  },
+  {
+   "term": "piping",
+   "synonyms": [
+    "edge piping",
+    "welt"
+   ],
+   "zone": null,
+   "category": "trim"
+  },
+  {
+   "term": "plate",
+   "synonyms": [
+    "armour plate",
+    "metal plate"
+   ],
+   "zone": null,
+   "category": "hardware"
+  },
+  {
+   "term": "pleat",
+   "synonyms": [
+    "pleats",
+    "box pleat",
+    "knife pleat"
+   ],
+   "zone": null,
+   "category": "trim"
+  },
+  {
+   "term": "puff sleeve",
+   "synonyms": [
+    "gathered sleeve",
+    "bubble sleeve",
+    "short sleeve"
+   ],
+   "zone": "upper arm",
+   "category": "armwear"
+  },
+  {
+   "term": "quilting",
+   "synonyms": [
+    "quilted",
+    "diamond quilting",
+    "padding"
+   ],
+   "zone": null,
+   "category": "trim"
+  },
+  {
+   "term": "ribbon",
+   "synonyms": [
+    "tail",
+    "streamer",
+    "sash"
+   ],
+   "zone": null,
+   "category": "trim"
+  },
+  {
+   "term": "ring",
+   "synonyms": [
+    "o-ring",
+    "loop",
+    "hoop",
+    "jump ring",
+    "ring chain"
+   ],
+   "zone": null,
+   "category": "hardware"
+  },
+  {
+   "term": "ruffle",
+   "synonyms": [
+    "frill",
+    "flounce",
+    "ruche"
+   ],
+   "zone": null,
+   "category": "trim"
+  },
+  {
+   "term": "sandal",
+   "synonyms": [
+    "strappy sandal",
+    "gladiator sandal"
+   ],
+   "zone": "foot",
+   "category": "footwear"
+  },
+  {
+   "term": "seam",
+   "synonyms": [
+    "stitching",
+    "panel seam",
+    "top-stitch"
+   ],
+   "zone": null,
+   "category": "trim"
+  },
+  {
+   "term": "shoe",
+   "synonyms": [
+    "pump",
+    "court shoe",
+    "shoes"
+   ],
+   "zone": "foot",
+   "category": "footwear"
+  },
+  {
+   "term": "skirt",
+   "synonyms": [
+    "mini skirt",
+    "pleated skirt"
+   ],
+   "zone": "hips",
+   "category": "garment"
+  },
+  {
+   "term": "sleeve",
+   "synonyms": [
+    "sleeves"
+   ],
+   "zone": "upper arm",
+   "category": "armwear"
+  },
+  {
+   "term": "stocking",
+   "synonyms": [
+    "thigh-high",
+    "hose",
+    "stockings",
+    "tights"
+   ],
+   "zone": "thigh",
+   "category": "legwear"
+  },
+  {
+   "term": "strap",
+   "synonyms": [
+    "band",
+    "strapping",
+    "shoulder strap"
+   ],
+   "zone": null,
+   "category": "closure"
+  },
+  {
+   "term": "stud",
+   "synonyms": [
+    "snap",
+    "rivet",
+    "press stud"
+   ],
+   "zone": null,
+   "category": "hardware"
+  },
+  {
+   "term": "trim",
+   "synonyms": [
+    "edging",
+    "hem strip",
+    "binding"
+   ],
+   "zone": null,
+   "category": "trim"
+  },
+  {
+   "term": "waistband",
+   "synonyms": [
+    "waist band"
+   ],
+   "zone": "waist",
+   "category": "waist"
+  },
+  {
+   "term": "wedge",
+   "synonyms": [
+    "wedge heel",
+    "platform",
+    "wedge sole",
+    "platform shoe"
+   ],
+   "zone": "foot",
+   "category": "footwear"
+  },
+  {
+   "term": "zip",
+   "synonyms": [
+    "zipper",
+    "zip fastener"
+   ],
+   "zone": null,
+   "category": "closure"
+  },
+  {
+   "term": "wrap",
+   "synonyms": [
+    "bandage",
+    "bandage wrap",
+    "binding",
+    "criss-cross wrap",
+    "spiral wrap",
+    "leg wrap",
+    "arm wrap",
+    "hand wrap",
+    "hip wrap"
+   ],
+   "zone": "any",
+   "category": "garment"
+  },
+  {
+   "term": "bandeau",
+   "synonyms": [
+    "tube top",
+    "boob tube",
+    "strapless band top",
+    "chest wrap"
+   ],
+   "zone": "chest",
+   "category": "garment"
+  },
+  {
+   "term": "hat",
+   "synonyms": [
+    "witch hat",
+    "brim",
+    "hat crown"
+   ],
+   "zone": "head",
+   "category": "headwear"
+  },
+  {
+   "term": "petticoat",
+   "synonyms": [
+    "underskirt",
+    "crinoline",
+    "slip"
+   ],
+   "zone": "hips",
+   "category": "garment"
+  },
+  {
+   "term": "lacing",
+   "synonyms": [
+    "laces",
+    "criss-cross lacing",
+    "corset lacing"
+   ],
+   "zone": null,
+   "category": "closure"
+  },
+  {
+   "term": "boot",
+   "synonyms": [
+    "combat boot",
+    "ankle boot",
+    "upper",
+    "shaft"
+   ],
+   "zone": "foot",
+   "category": "footwear"
+  },
+  {
+   "term": "shoelace",
+   "synonyms": [
+    "laces",
+    "boot laces",
+    "shoe laces"
+   ],
+   "zone": "foot",
+   "category": "closure"
+  },
+  {
+   "term": "sole",
+   "synonyms": [
+    "platform",
+    "tread",
+    "lug",
+    "outsole"
+   ],
+   "zone": "foot",
+   "category": "footwear"
+  },
+  {
+   "term": "tunic",
+   "synonyms": [
+    "asymmetric tunic",
+    "shift",
+    "top"
+   ],
+   "zone": "chest",
+   "category": "garment"
+  },
+  {
+   "term": "fishnet",
+   "synonyms": [
+    "fishnets",
+    "net",
+    "mesh tights"
+   ],
+   "zone": "thigh",
+   "category": "legwear"
+  },
+  {
+   "term": "suspenders",
+   "synonyms": [
+    "braces",
+    "harness"
+   ],
+   "zone": "shoulders",
+   "category": "garment"
+  }
+ ]
 }

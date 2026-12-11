@@ -7,6 +7,12 @@ Divine refuses glTF for vertex formats it has no builder for (the Maid meshes ca
 the skin and LSLib's own extras (ExportOrder, DivModelType) for all of them. One reader for every mesh keeps counts
 comparable across mods.
 
+Handedness: Divine writes the GR2's coordinates unchanged to both DAE and glTF, and they are mirrored for a
+right-handed viewer: Knee_L sits at x = +0.099 while she faces -Z (DAE and the HUM_F glTF agree, checked
+2026-12-11), so read as-is her left leg showed as her right. Every reader here negates x (positions and normals)
+and reverses the triangle winding (corner data reordered with it), so the bundles are a true right-handed game
+frame: +Y up, she faces -Z, x > 0 is her right (Knee_R at +0.099).
+
   python tools/catalog/convert.py <file.GR2> <out dir>     (writes <stem>.dae, <stem>.npz, <stem>.json)
 """
 from __future__ import annotations
@@ -21,6 +27,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from common import DIVINE, BODY_GLTF, WORK, log, run, write_json, read_json  # noqa: E402
 
 NS = "{http://www.collada.org/2005/11/COLLADASchema}"
+MIRROR_X = np.array([-1.0, 1.0, 1.0])     # see the module notes on handedness
+WIND = [0, 2, 1]
 
 
 def divine_convert(src: Path, dst: Path) -> tuple[bool, str]:
@@ -174,12 +182,16 @@ def _mesh(geom, skin, world, node_name) -> dict:
         infl_hist = {str(k): int((infl == k).sum()) for k in range(0, int(infl.max()) + 1)} if len(infl) else {}
     M = world @ bind
     P = np.c_[positions, np.ones(len(positions))] @ M.T
-    positions = P[:, :3]
-    corner_normals = np.concatenate(nrm_parts) @ M[:3, :3].T if nrm_parts else None
+    positions = P[:, :3] * MIRROR_X
+    corner_normals = np.concatenate(nrm_parts) @ M[:3, :3].T * MIRROR_X if nrm_parts else None
     if corner_normals is not None:
         corner_normals /= np.maximum(np.linalg.norm(corner_normals, axis=1, keepdims=True), 1e-12)
     corner_uv0 = np.concatenate(uv_parts) if uv_parts else None
     corner_col = np.concatenate(col_parts) if col_parts else None
+    # mirrored in x (module notes): reverse the winding so faces stay outward, corner data in the same new order
+    tris = tris[:, WIND]
+    corner_normals, corner_uv0, corner_col = (None if a is None else a.reshape(len(tris), 3, -1)[:, WIND].reshape(len(a), -1)
+                                              for a in (corner_normals, corner_uv0, corner_col))
     colour = colour_summary(corner_col)
     return {
         "name": geom.get("name") or node_name,
@@ -234,7 +246,7 @@ WIDTHS = {"SCALAR": 1, "VEC2": 2, "VEC3": 3, "VEC4": 4, "MAT4": 16}
 
 def body_bundle(force=False) -> Path:
     """The HUM_F body (LOD0) as positions, triangles, normals and the hide code per vertex (COLOR_0 green x 255),
-    in the same game frame (Y up, metres) as the garments' DAE."""
+    in the same game frame (Y up, metres, x mirrored to right-handed) as the garments' DAE."""
     out = WORK / "body_HUM_F.npz"
     if out.is_file() and not force:
         return out
@@ -260,7 +272,8 @@ def body_bundle(force=False) -> Path:
     P = acc(prim["attributes"]["POSITION"]).astype(np.float64)
     N = acc(prim["attributes"]["NORMAL"]).astype(np.float64)
     C = acc(prim["attributes"]["COLOR_0"]).astype(np.float64)
-    T = acc(prim["indices"]).reshape(-1, 3).astype(np.int64)
+    T = acc(prim["indices"]).reshape(-1, 3).astype(np.int64)[:, WIND]
+    P, N = P * MIRROR_X, N * MIRROR_X          # the same x mirror as the garments (module notes)
     code = np.round(C[:, 1] * 255).astype(np.int32)
     # Which way does she face? The feet (code 150) reach further forward than the shins (36) above them.
     feet, shins = P[code == 150], P[code == 36]
@@ -270,7 +283,7 @@ def body_bundle(force=False) -> Path:
     np.savez_compressed(out, positions=P.astype(np.float32), normals=N.astype(np.float32), tris=T.astype(np.int32),
                         code=code)
     write_json(out.with_suffix(".json"), {"source": str(BODY_GLTF), "front": front, "vertices": int(len(P)),
-                                          "triangles": int(len(T)), "frame": "game (glTF) frame, +Y up, metres"})
+                                          "triangles": int(len(T)), "frame": "game frame, +Y up, metres, x negated from Divine's glTF: x > 0 is her right"})
     log(f"body bundle: {len(P)} vertices, {len(T)} triangles, she faces {front}")
     return out
 

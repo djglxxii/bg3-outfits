@@ -4095,3 +4095,82 @@ Audited the Toolkit's pak in the Mods folder (ours, 1.0.0.58, is 73,074,183 byte
 - Contents: five items (Motley, Heels and Stockings, Glove, Choker, Choker and Glove) and the pouch; no `HUM_M` (Body Type 2) or test-item files; `TIF_F_ARM_HarlequinMotley_Body.GR2` present; the choker BM/NM/PM/MSK DDS (`HarlequinChoker/` and `HarlequinChokerGlove/HUM_F_Choker_*`) are byte-identical to ours. `mod_publish_logo.png` is byte-identical to ours and pixel-identical to `art/modio/HarlequinOutfit-items-1920x1080.png`. Tooltips read from `english.xml`: material and shape only, no colours.
 - Profile raised (game and Toolkit closed): Version64 36028797018964026 -> 36028797018964027 and MD5 "" -> 9d464f39...; 23 entries before and after, 197 CRLF lines before and after, only those two values changed. Backup `projects/harlequin/dist/deployment-backups/20261211-135948-publish-local-1.0.0.59/`.
 - Not done: seen in game; the pak is not backed up as a release (not published).
+
+## Harlequin Outfit published to mod.io as 1.0.0.60 (2026-12-11)
+
+- **Publish** (the user, in the Toolkit): mod.io ID (PublishHandle) 6586926, file 8598415 (67,121,038 bytes on mod.io), Version64 36028797018964028 = 1.0.0.60, MD5 9d464f39698ac1fc3a9e8b7ee6fc580c. `tools/audit_publish_local.py harlequin` passed: 95 files identical, only the `.loca`, `GUI/metadata.lsf` and `meta.lsx` differ, logo identical. Pak backed up (sha1 a7938ae5...) to `projects/harlequin/dist/deployment-backups/20261211-160649-published-1.0.0.60/`; `registry.json` has the ID.
+- **Page, by API on the user's word ("finish it up"):** description = `modio-description.html` (read back identical, whitespace ignored); ten tags (Equipment, For Fun, Other, Body Type 1, Human, Elf, Half-Elf, Drow, Tiefling, English); the file's changelog from the listing's release note and `active=true`; gallery = items picture, then the 2026-12-11 Body Type 1 turnaround (Varanna). Logo = the Toolkit's `mod_publish_logo.png`.
+- **Live:** set by the user on the site; read back through the public API: visible, accepted, Windows' live file 8598415 (1.0.0.60), virus scan done. Profile entry raised 36028797018964027 -> ...028 (MD5 already matched; 19 entries, 166 LF lines before and after, one line changed), Toolkit and game closed; backup `projects/harlequin/dist/deployment-backups/20261211-161004-raise-1.0.0.60/`.
+## Hello Owlie Outfit 1.0.0.37 live on mod.io: Body Type 2 and the jacket's painted wear (2026-12-11)
+
+- **Content:** bundle 1.0.0.35 (commit 1936326): the Body Type 2 fit, the Marvelous Designer jacket, the jacket's
+  image-model wear (passed in game on 1.0.0.33). Wear on the shorts, top and boots was tried in 1.0.0.34, rejected in
+  game ("melted wax") and undone; those maps equal 1.0.0.33's by hash.
+- **Publish Local 1.0.0.36:** `tools/audit_publish_local.py hello-owlie` passed (65 files equal; only the top-level
+  `.loca`, `GUI/metadata.lsf` and `meta.lsx` differ; logo identical). Profile entry raised (three values, backup in
+  `projects/hello-owlie/dist/deployment-backups/20261211-150907-profile-raise`). The user: "everything checks out in-game".
+- **Publish 1.0.0.37** (the user, in the Toolkit): file 8598389, Version64 36028797018964005, MD5
+  894282e908fac212bc89e8bf9a70a422, PublishHandle 6565762. Audited the same way, passed; pak kept in
+  `projects/hello-owlie/dist/published/` (sha256 d307bc50318d2b1f0c00ff49d74b8704402620e525b4d7f3cc52d3fc0985c137).
+- **Page, by API on the user's word:** description (Body Types 1 and 2), tag Body Type 2, the file's changelog, gallery
+  = items picture + `ingame-2026-12-11` turnarounds for both bodies (the 2026-12-06 turnaround removed). Details in
+  `projects/hello-owlie/publishing/modio-listing.md`.
+- **Live:** set by the user on the site; read back through the public API: Windows' live file is 8598389 (1.0.0.37).
+- **Open:** the profile entry still reads 1.0.0.36 (the Toolkit was open); the Outfit Pack's re-record from this pak
+  (`outfit.py pack-release outfit-pack hello-owlie 1.0.0.37`) and the Patreon and Ko-fi posts are with another session.
+
+## djgLXXII's Outfit Pack 1.0.0.31: Harlequin joins, Hello Owlie on Body Type 2 (2026-12-11)
+
+- **Members re-recorded from the live paks:** `outfit.py pack-release outfit-pack harlequin 1.0.0.60` (the published
+  pak in `projects/harlequin/dist/deployment-backups/20261211-160649-published-1.0.0.60/`, sha256 387af439...) and
+  `hello-owlie 1.0.0.37` (`projects/hello-owlie/dist/published/HelloOwlieOutfit-1.0.0.37.pak`, sha256 d307bc50...,
+  the audited hash). Replaces the pre-release 1.0.0.47 (two-body Harlequin) and 1.0.0.32 records of pack 1.0.0.30.
+- **Build 1.0.0.31:** 219,787,390 bytes (2K textures, `max_texture` 2048), 492 paths. Every `Public/` file of both live
+  paks is in it (Harlequin 69, Hello Owlie 47); Harlequin has its five items and no `HUM_M` or test files; Hello Owlie
+  carries its `HUM_M` meshes. Installed.
+- **Toolkit sync:** applied (backup `projects/outfit-pack/toolkit-backup/20261211-161349`). 18 stale Harlequin
+  Body Type 2 files from 1.0.0.30 (`HUM_M` meshes and textures of the Motley, Boots and Glove) were in the workspace
+  and would have been packed by Publish Local; moved to `projects/outfit-pack/toolkit-backup/20261211-harlequin-bt2-extras/`.
+  A dry run after: 491 files match, no extras.
+- **Listing text** (mod.io and Nexus): eight outfits, 26 items, the Harlequin Pouch line, Hello Owlie named for Body
+  Type 2, Body Type 2 tags, update note (`projects/outfit-pack/publishing/modio-listing.md`). Not pushed yet.
+- **Next:** the user's Publish Local (-> 1.0.0.32), audit, Publish (-> 1.0.0.33); then the page edits, the Nexus file
+  and description, the galleries and the release posts, each on the user's word.
+- **Publish Local 1.0.0.32** (the user): `tools/audit_publish_local.py outfit-pack` passed: ours 492 files, the
+  Toolkit's 491, 489 identical; only the top-level `.loca`, `GUI/metadata.lsf` and `meta.lsx` differ; logo identical.
+  Version64 36028797018964000, MD5 9dfc58353c973b5dec59effb0cb07c46, PublishHandle 6572657, 217,428,708 bytes.
+  Profile entry raised from 1.0.0.31 / empty MD5 / handle 0 to those three values (19 entries, 18 unchanged, 165 CRLF
+  lines before and after; backup `projects/outfit-pack/dist/deployment-backups/20261211-162352-profile-1.0.0.32/`).
+  Passed in game (the user, 2026-12-11: "in-game checks out"). Next: the user's Publish (-> 1.0.0.33).
+- **Publish 1.0.0.33** (the user, in the Toolkit): mod.io file 8598508 (196,966,772 bytes), Version64
+  36028797018964001, MD5 9dfc5835... (the same content as the in-game 1.0.0.32), PublishHandle 6572657.
+  `tools/audit_publish_local.py outfit-pack` passed (489 identical, only the usual three differ, logo identical). Pak
+  backed up to `projects/outfit-pack/dist/published/OutfitPack-1.0.0.33-modio-6572657.pak` (sha256 6085ab58...).
+- **mod.io page, by API** (the user: "if you want to fill it out"): description = `modio-description.html` (read back
+  equal, whitespace ignored); tag Body Type 2 added (12 tags; `POST /tags` with `tags[]` gave HTTP 500, `tags` worked);
+  file 8598508's changelog = the listing's update note (read back equal), not set active (the user's step); gallery 19
+  pictures: g01-g12 kept, g13/g14 Hello Owlie's 2026-12-11 Body Type 1 and 2 turnarounds, g15-g17 Dragon Officer
+  re-uploaded unchanged, g18/g19 Harlequin's items picture and 2026-12-11 turnaround (new uploaded before the old
+  g13-g16 were deleted). The Toolkit had set the summary.
+- **Nexus 27167, by API on the user's word ("Yes, do Nexus"):** `dist/nexus/djgLXXIIs-Outfit-Pack-1.0.0.33.zip`
+  (the published pak, 196,966,772 bytes) uploaded as version 1.0.0.33 of main file 8524929 (version id 14920716524059,
+  game-scoped 137755, primary, scan "unverified" at first); 1.0.0.29 archived; mod version 1.0.0.33; changelog added.
+  Description = `nexus-description.bbcode` (read back equal) and summary (read back through v1, equal). The file
+  version's description is empty: the v3 API takes it only when a version is created (`CreateModFileVersionRequest`),
+  `UpdateModFileRequest` has only `name`, and `bg3data.nexus.upload` sends none.
+- **Profile** raised to 1.0.0.33 (Version64 36028797018964001; MD5 and handle already set) with the Toolkit closed: 17 entries (the game had rewritten the file since: LF now, 2 fewer entries, the user's), 16 unchanged, 150 lines before and after; backup `projects/outfit-pack/dist/deployment-backups/20261211-163508-profile-1.0.0.33/`.
+- **Nexus in the user's Edge** (the user: "Edge browser is up if you need it for Nexus"): gallery now 20 of ours
+  (+ the 8 other users added, untouched): Hello Owlie's 2026-12-06 turnaround deleted, its 2026-12-11 Body Type 1 and 2
+  turnarounds uploaded and dragged before Dragon Officer, Harlequin's items picture and turnaround last; saved, order
+  read after a reload. Tag Body Type 2 added (General, Save; API shows 13 tags, description unchanged). The file
+  description could not be set: the Files page's Edit dialog sent `"description": ""` from `edit-file` even with the
+  text typed in (React state not updated), and the next try met a Cloudflare challenge (403). Left for the user:
+  Files -> More actions -> Edit -> File options -> "Eight outfits, 26 camp items. No Script Extender needed." Set by
+  the user 2026-12-11; read back through v1 (file 137755).
+- **Release posts** (the user: "Yes, post both"), made by a subagent in the user's Edge and read back by me:
+  Patreon 177978420 (Harlequin Outfit) and 177978568 (Hello Owlie Outfit now fits Body Type 2), text equal to
+  `docs/patreon-posts.md` 9 and 6a, tags outfit / camp clothes / BG3, free; Ko-fi
+  `Harlequin-Outfit-V3N52C96G4` and `Hello-Owlie-Outfit-now-fits-Body-Type-2-O6A42C96I3` (saved body read back, 2
+  pictures in the Hello Owlie text). Patreon About and the pinned Ko-fi post: pack line "all eight outfits ... Hello
+  Owlie also Body Type 2", Hello Owlie "Body Types 1 and 2", a new Harlequin line, as in `docs/patreon-page.md` and
+  `docs/kofi-page.md`.

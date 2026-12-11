@@ -38,6 +38,7 @@ main{display:grid;grid-template-columns:repeat(auto-fill,minmax(460px,1fr));gap:
 <select id="mod"><option value="">any mod</option></select>
 <select id="kind"><option value="">rigid / skinned / cloth</option><option>rigid</option><option>skinned</option><option>cloth</option></select>
 <label><input id="sep" type="checkbox"> separable only</label>
+<label><input id="all" type="checkbox"> show duplicates</label>
 <span id="count"></span>
 </header>
 <main id="grid"></main>
@@ -58,6 +59,7 @@ function card(p){
   <div>${p.name?esc(p.name):'<span class="null">unnamed</span>'} &middot; ${p.type?esc(p.type):'<span class="null">no type</span>'}</div>
   <div class="f">${esc(p.zone)} &middot; ${esc(p.side)} &middot; layer ${esc(p.layer)} &middot; ${p.tris.toLocaleString()} tris &middot; ${esc(p.size)} cm &middot; ${esc(p.kind)} &middot; ${p.separable?'separable':'not separable'}${p.group?' &middot; group of '+p.members:''}</div>
   <div class="f">${esc(p.author||p.mod)} &middot; ${esc(p.visual)} &middot; ${esc(p.items)}</div>
+  ${p.also_in.length?`<div class="f">also in: ${esc(p.also_in.join(', '))}</div>`:''}
   <div>${links}</div></div></div>`;
 }
 function matches(p, words){
@@ -67,11 +69,11 @@ function matches(p, words){
 function render(){
   const words = $('q').value.toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
   const z=$('zone').value, t=$('type').value, m=$('mod').value, k=$('kind').value, s=$('sep').checked;
-  const hits = PARTS.filter(p => (!z||p.zone===z)&&(!t||p.type===t)&&(!m||p.mod===m)&&(!k||p.kind===k)&&(!s||p.separable)&&matches(p, words));
+  const hits = PARTS.filter(p => (!z||p.zone===z)&&(!t||p.type===t)&&(!m||p.mod===m)&&(!k||p.kind===k)&&(!s||p.separable)&&($('all').checked||p.primary)&&matches(p, words));
   $('grid').innerHTML = hits.map(card).join('');
   $('count').textContent = `${hits.length} of ${PARTS.length} parts`;
 }
-for (const id of ['q','zone','type','mod','kind','sep']) $(id).addEventListener('input', render);
+for (const id of ['q','zone','type','mod','kind','sep','all']) $(id).addEventListener('input', render);
 render();
 </script></body></html>
 """
@@ -103,7 +105,8 @@ def main():
                      "visual": p["visual"], "items": ", ".join(p.get("items") or []),
                      "image": rel(p.get("image")), "visual_sheet": rel(p.get("visual_sheet")),
                      "parts_sheet": rel(p.get("parts_sheet")), "outfit_sheets": [rel(o) for o in p.get("outfit_sheets") or []],
-                     "terms": terms, "hay": hay})
+                     "primary": bool(p.get("primary", True)), "also_in": p.get("also_in") or [],
+                     "facing": p.get("facing"), "terms": terms, "hay": hay})
     html = PAGE.replace("__DATA__", json.dumps(rows).replace("</", "<\\/")).replace("__VOCAB__", json.dumps(vocab))
     out = CATALOG / "index.html"
     out.write_text(html, encoding="utf-8")

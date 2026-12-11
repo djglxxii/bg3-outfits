@@ -6,7 +6,9 @@ render_sheet.py saved). Writes catalog/<mod>/<visual>/parts/{parts.json, <nn>.pn
 
 Segmentation, in order:
  1. connected components of the mesh's triangles after welding vertices that share a position (UV seams split them);
- 2. a component holding over 60% of a mesh above 3,000 triangles is split by UV islands (triangles that share an
+ 2. a component holding over 60% of a mesh above 3,000 triangles is split by UV islands, unless it is a
+    welded band (under 30 cm across and its thinnest side under 30% of its longest: a circlet, a garter), which stays
+    whole (triangles that share an
     edge with the same UVs on both ends); UV islands under 80 triangles join the neighbouring island they share
     the most edges with; if that leaves one island the component stays whole with "fused": true;
  3. parts under 15 triangles or 2 cm join the nearest larger part of the same mesh;
@@ -160,7 +162,9 @@ def segment(meshes_data):
         comps = components(T, inv)
         F = len(T)
         for c in comps:
-            if F > 3000 and len(c) > 0.6 * F and uv is not None:
+            ext_c = np.sort(np.ptp(P[np.unique(T[c])], 0))
+            band = ext_c[2] < 0.30 and ext_c[0] < 0.3 * ext_c[2]     # a welded ring or band: circlet, garter
+            if F > 3000 and len(c) > 0.6 * F and uv is not None and not band:
                 isl = uv_islands(c, T, inv, uv)
                 if len(isl) > 1:
                     for s in isl:
@@ -195,6 +199,7 @@ def segment(meshes_data):
             parts = [x for x in parts if x is not p]
             changed = True
             break
+    parts = intertwine(parts, pos, tri)
     # mirror twins: same mesh, centroids mirrored across x = 0 within 1.5 cm, bounding-box sizes within 5% (or 5 mm)
     # and surface area within 5%; triangle counts may differ (a stocking with and without its heart band)
     def area(p):
@@ -261,7 +266,8 @@ def segment(meshes_data):
             q = min(touching or cands, key=lambda q: d[id(q)])
             q["tris"] = np.concatenate([q["tris"], p["tris"]])
             q["members"] = q["members"] + p["members"]
-            q["group"] = "touching" if touching else "nearest"
+            if q.get("group") != "intertwined":
+                q["group"] = "touching" if touching else "nearest"
             q["separable"] = q["separable"] and p["separable"]
             parts = [x for x in parts if x is not p]
             merged = True
@@ -270,6 +276,100 @@ def segment(meshes_data):
             break
     parts.sort(key=lambda p: (-pts(p)[:, 1].mean()))      # top (game y) first
     return parts
+
+
+def strand(P, T):
+    """(length, tube thickness): length is the longest bounding-box side, thickness = surface area / (pi x length),
+    which is about the diameter of a tube (a curved cord's bounding box says nothing about how thick it is)."""
+    L = float(np.ptp(P[np.unique(T)], 0).max())
+    A = float(0.5 * np.linalg.norm(np.cross(P[T[:, 1]] - P[T[:, 0]], P[T[:, 2]] - P[T[:, 0]]), axis=1).sum())
+    return L, A / (np.pi * max(L, 1e-6))
+
+
+def boundary_points(P, T):
+    W = weld(P)
+    e = np.sort(np.concatenate([W[T][:, [0, 1]], W[T][:, [1, 2]], W[T][:, [2, 0]]]), axis=1)
+    u, c = np.unique(e, axis=0, return_counts=True)
+    first = {}
+    for vi, w in enumerate(W):
+        first.setdefault(w, vi)
+    ids = np.unique(u[c == 1].ravel())
+    return P[[first[w] for w in ids]] if len(ids) else np.zeros((0, 3))
+
+
+def near_share(a, B, r=0.005):
+    near = np.zeros(len(a), bool)
+    for i in range(0, len(B), 4000):
+        near |= np.sqrt(((a[:, None, :] - B[None, i:i + 4000, :]) ** 2).sum(-1)).min(1) < r
+    return near
+
+
+def intertwined(pa, pb, seams=False):
+    """Two pieces of one mesh are one braided or woven object when:
+     - the smaller is a strand (at least 4 cm long and 5 times longer than its tube thickness, see strand());
+     - their bounding boxes overlap by more than half the smaller box's volume;
+     - at least 70% of the smaller one's vertices (up to 300 sampled) lie within 5 mm of the other's vertices;
+     - and fewer than half of those near vertices sit within 5 mm of the larger one's open edge (a trim sewn along a
+       hem or edge runs beside it; braided strands wrap round each other, away from any edge).
+    UV-island pieces of one welded mesh (the Eternal braids, garters and circlet are single meshes cut by UV islands)
+    are tested with seams=True: their open edges are the UV seams they share, so the edge test is skipped, 50% of
+    the smaller one's vertices within 5 mm is enough, both pieces must be strands, and 30% of the larger one's
+    vertices must also be within 5 mm of the smaller (a strap and its UV-cut end piece meet only at the cut). A pendant on a cord or a bow on a belt touches only where it hangs and fails the 70% test; a ring linked
+    through a buckle is short and compact and fails the strand test."""
+    (A, TA), (B, TB) = pa, pb
+    if len(np.unique(TA)) > len(np.unique(TB)):
+        (A, TA), (B, TB) = (B, TB), (A, TA)
+    L, t = strand(A, TA)
+    if L < 0.04 or L < 5 * t:
+        return False
+    if seams:
+        Lb, tb = strand(B, TB)
+        if Lb < 0.04 or Lb < 5 * tb:
+            return False             # both UV-island pieces must be strands (a panel and its trim are not)
+    PA_, PB_ = A[np.unique(TA)], B[np.unique(TB)]
+    lo, hi = np.maximum(PA_.min(0), PB_.min(0)), np.minimum(PA_.max(0), PB_.max(0))
+    if np.any(hi <= lo):
+        return False
+    if np.prod(np.maximum(hi - lo, 1e-3)) < 0.5 * min(np.prod(np.maximum(np.ptp(PA_, 0), 1e-3)),
+                                                      np.prod(np.maximum(np.ptp(PB_, 0), 1e-3))):
+        return False
+    a = PA_[np.linspace(0, len(PA_) - 1, min(300, len(PA_))).astype(int)]
+    near = near_share(a, PB_)
+    if near.mean() < (0.5 if seams else 0.7):
+        return False
+    if seams:
+        b = PB_[np.linspace(0, len(PB_) - 1, min(300, len(PB_))).astype(int)]
+        return bool(near_share(b, PA_).mean() >= 0.3)   # braided strands are near each other both ways
+    edge = boundary_points(B, TB)
+    if len(edge) and near_share(a[near], edge).mean() >= 0.5:
+        return False
+    return True
+
+
+def intertwine(parts, pos, tri):
+    n = len(parts)
+    if n < 2:
+        return parts
+    geo = [(pos[p["mesh"]], tri[p["mesh"]][p["tris"]]) for p in parts]
+    uf = UF(n)
+    for i in range(n):
+        for j in range(i + 1, n):
+            seams = parts[i].get("split_by") == "uv island" and parts[j].get("split_by") == "uv island"
+            if parts[i]["mesh"] == parts[j]["mesh"] and intertwined(geo[i], geo[j], seams):
+                uf.union(i, j)
+    groups = {}
+    for i in range(n):
+        groups.setdefault(uf.find(i), []).append(i)
+    out = []
+    for g in groups.values():
+        if len(g) == 1:
+            out.append(parts[g[0]])
+            continue
+        mem = [{"triangles": int(len(parts[i]["tris"])),
+                "centroid_game_cm": [round(float(x) * 100, 1) for x in geo[i][0][np.unique(geo[i][1])].mean(0)]} for i in g]
+        out.append({**parts[g[0]], "tris": np.concatenate([parts[i]["tris"] for i in g]), "group": "intertwined",
+                    "members": mem, "separable": all(parts[i]["separable"] for i in g)})
+    return out
 
 
 def cone_of(rgb):
@@ -436,13 +536,20 @@ def do_parts(vdir: Path, facts: dict, mod_key: str, block: dict | None) -> list[
                     cn = cone_of(im[y, x])
                     dye_share[cn] = dye_share.get(cn, 0) + a / tot
                 dye_share = {kk: round(float(v), 3) for kk, v in sorted(dye_share.items(), key=lambda kv: -kv[1]) if v >= 0.005}
+        # x > 0 is her right in the bundles (convert.py mirrors Divine's x; Knee_R at x = +0.099)
         side = "pair" if p.get("mirrored_pair") else ("centre" if abs(c[0]) < 0.02 else ("her right" if c[0] > 0 else "her left"))
+        bone_side = side_of_bones(bone_counts)
+        side_check = None
+        if bone_side and side in ("her left", "her right"):
+            side_check = "agrees with bones" if bone_side == side else "disagrees with bones"
+            if bone_side != side:
+                log(f"   WARNING {name}#{n:02d}: side '{side}' disagrees with its bones ({bone_side})")
         rec = {"id": f"{name}#{n:02d}", "n": n, "mesh": m["name"], "mesh_index": k,
                "triangles": int(len(S)), "vertices": int(len(vids)),
                "bbox_game_m": {"min": [round(float(x), 4) for x in lo], "max": [round(float(x), 4) for x in hi]},
                "size_cm": [round(float(x) * 100, 1) for x in hi - lo],
                "z_range_m": [round(float(lo[1]), 3), round(float(hi[1]), 3)],
-               "side": side, "layer": m["name"], "body_zone": zone, "body_zone_from": zone_from,
+               "side": side, "side_check": side_check, "layer": m["name"], "body_zone": zone, "body_zone_from": zone_from,
                "bone_zone": bone_zone, "height_zone": hz, "zone_votes": zc,
                "bones": dict(sorted(bone_counts.items(), key=lambda kv: -kv[1])[:8]),
                "max_influences": int(infl.max()) if infl is not None and len(infl) else None,
@@ -485,7 +592,8 @@ def do_parts(vdir: Path, facts: dict, mod_key: str, block: dict | None) -> list[
         del r["_tris"], r["_centre"]
     compose_parts_sheet(name, recs, pdir / "sheet.png")
     write_json(pdir / "parts.json", {"visual": name, "segmentation": __doc__.split("Segmentation, in order:")[1].strip(),
-                                     "frame": "game frame: +Y up, metres, she faces -Z; x > 0 is her right",
+                                     "frame": "game frame: +Y up, metres, she faces -Z; x > 0 is her right (Divine's x mirrored at read, convert.py)",
+                                     "side_check_rule": "when at least half the vertices' dominant bones are side-specific (_L/_R) and 80% of those are one side, that side is compared with `side`",
                                      "body_zone_rule": "majority of the vertices' dominant bones, mapped by bone name "
                                                        "(tools/catalog/parts.py ZONES); replaced by the zone from the "
                                                        "centroid's height (height_zone, game y in m: head >= 1.60, "
@@ -499,13 +607,118 @@ def do_parts(vdir: Path, facts: dict, mod_key: str, block: dict | None) -> list[
                                               "with the most visible pixels of the part; framed on the part's "
                                               "projected bounding box",
                                      "parts": recs, "seconds": round(time.time() - t0, 1)})
-    names_path = pdir / "names.json"
-    if not names_path.is_file():
-        write_json(names_path, {"visual": name, "_comment": "Filled by a naming pass; never rewritten by parts.py. "
-                                "Each entry is joined to parts.json by id, else by match (mesh, triangles, centroid_cm).",
-                                "entries": [{"id": r["id"], "match": r["match"], **NAME_FIELDS} for r in recs]})
+    add_hints(vdir, mod_key)
+    carry_names(pdir, name, recs)
+    inherit_names(pdir)
     log(f"   parts {name}: {len(recs)} in {time.time() - t0:.0f} s")
     return recs
+
+
+def side_of_bones(bone_counts):
+    """'her left'/'her right' when the dominant bones are side-specific (_L/_R tokens) and one side clearly leads."""
+    import re
+    tot = sum(bone_counts.values())
+    L = sum(v for b, v in bone_counts.items() if re.search(r"(^|_)L(_|$)", b))
+    R = sum(v for b, v in bone_counts.items() if re.search(r"(^|_)R(_|$)", b))
+    if not tot or (L + R) < 0.5 * tot:
+        return None
+    if L >= 0.8 * (L + R):
+        return "her left"
+    if R >= 0.8 * (L + R):
+        return "her right"
+    return None
+
+
+def carry_names(pdir, name, recs):
+    """names.json is the naming pass's work: never lose it. A new file gets null entries; an existing one is rewritten
+    only to follow the parts: each new part takes the old entry with the same match signature (mesh, triangles,
+    centroid within 1 cm), else a null entry; old entries that match no part move to "retired" (kept, not deleted)."""
+    import names as NAMES
+    path = pdir / "names.json"
+    old = read_json(path)
+    if old is None:
+        write_json(path, {"visual": name, "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+                          "entries": [{"id": r["id"], "match": r["match"], **NAME_FIELDS} for r in recs]})
+        return
+    pool = list(old.get("entries", []))
+    used, entries = set(), []
+    for r in recs:
+        k = next((i for i, e in enumerate(pool) if i not in used and NAMES.same_match(e.get("match"), r["match"])), None)
+        if k is None:
+            entries.append({"id": r["id"], "match": r["match"], **NAME_FIELDS})
+        else:
+            used.add(k)
+            entries.append({**pool[k], "id": r["id"], "match": r["match"]})
+    retired = old.get("retired", []) + [{**e, "retired": time.strftime("%Y-%m-%d")} for i, e in enumerate(pool) if i not in used]
+    write_json(path, {**{k: v for k, v in old.items() if k not in ("entries", "retired")}, "entries": entries,
+                      "retired": retired})
+
+
+def inherit_names(pdir):
+    """A part rebuilt by regrouping (no entry with its match) inherits the fields of the retired entries it absorbed:
+    same mesh, old centroid inside the new part's bounding box (1 cm margin). The largest absorbed entry with a name
+    is used; the entry is marked needs_review with inherited_from listing the old ids. Own filled entries never change."""
+    import names as NAMES
+    nj, pj = read_json(pdir / "names.json"), read_json(pdir / "parts.json")
+    if not nj or not pj:
+        return 0
+    parts = {r["id"]: r for r in pj["parts"]}
+    n = 0
+    for e in nj["entries"]:
+        r = parts.get(e["id"])
+        if r is None or not NAMES.is_blank(e):
+            continue
+        lo = np.array(r["bbox_game_m"]["min"]) * 100 - 1
+        hi = np.array(r["bbox_game_m"]["max"]) * 100 + 1
+        src = [o for o in nj.get("retired", []) if not NAMES.is_blank(o) and o["match"]["mesh"] == r["match"]["mesh"]
+               and np.all(np.array(o["match"]["centroid_cm"]) >= lo) and np.all(np.array(o["match"]["centroid_cm"]) <= hi)
+               and o["match"]["triangles"] <= r["triangles"]]
+        if not src:
+            continue
+        best = max(src, key=lambda o: o["match"]["triangles"])
+        e.update({k: best.get(k) for k in NAMES.NAME_KEYS})
+        e["inherited_from"] = sorted({o["id"] for o in src})
+        e["needs_review"] = True
+        n += 1
+    write_json(pdir / "names.json", nj)
+    return n
+
+
+def add_hints(vdir, mod_key):
+    """Measured hints added to parts.json (no Blender needed):
+    facing: where the part's surface area sits round the body's vertical axis (game x = 0, z = 0; she faces -z):
+      each triangle's area goes to front (within 50 degrees of straight ahead), back (within 50 degrees of straight
+      behind) or side; the part is the bucket holding 60% or more of its area, else "all round".
+    hangs_from: the one touching part (within 3 mm) whose centroid is higher than this part's top, when there is
+      exactly one; else null. Intertwined pieces are already one part, so they never count."""
+    pj_path = vdir / "parts" / "parts.json"
+    pj = read_json(pj_path)
+    if not pj or not pj.get("parts"):
+        return
+    f = read_json(vdir / "facts.json")
+    stem = Path(f["visual"]["gr2"]["used"]).stem
+    npz = np.load(WORK / mod_key / "dae" / f"{stem}.npz")
+    tris = np.load(WORK / mod_key / "tiles" / safe_name(f["visual"]["name"]) / "parts_tris.npz")
+    cent = {}
+    for r in pj["parts"]:
+        k = r["mesh_index"]
+        P, T = npz[f"m{k}_positions"].astype(np.float64), npz[f"m{k}_tris"][tris[f"p{r['n']}"]]
+        V = P[T]
+        A = 0.5 * np.linalg.norm(np.cross(V[:, 1] - V[:, 0], V[:, 2] - V[:, 0]), axis=1)
+        C = V.mean(1)
+        ang = np.degrees(np.arctan2(C[:, 0], -C[:, 2]))          # 0 = straight ahead of her, +-180 = behind
+        tot = A.sum() or 1
+        share = {"front": A[np.abs(ang) <= 50].sum() / tot, "back": A[np.abs(ang) >= 130].sum() / tot}
+        share["side"] = 1 - share["front"] - share["back"]
+        best = max(share, key=share.get)
+        r["facing"] = best if share[best] >= 0.6 else "all round"
+        r["facing_share"] = {k_: round(float(v), 2) for k_, v in share.items()}
+        cent[r["id"]] = (float((C * A[:, None]).sum(0)[1] / tot), r["z_range_m"][1])
+    for r in pj["parts"]:
+        up = [t for t in r.get("touches", []) if t in cent and cent[t][0] > r["z_range_m"][1]]
+        r["hangs_from"] = up[0] if len(up) == 1 else None
+    pj["hints"] = {"_comment": "facing and hangs_from are measured hints, not judgements", "facing": add_hints.__doc__}
+    write_json(pj_path, pj)
 
 
 def font(size):
@@ -562,3 +775,14 @@ def compose_parts_sheet(name, recs, out):
     for i, t in enumerate(tiles):
         sheet.paste(t, ((i % cols) * W, 60 + (i // cols) * 350))
     sheet.save(out)
+
+
+if __name__ == "__main__":
+    # python tools/catalog/parts.py --hints <mod_key> <visual dir> ...   (adds facing / hangs_from without re-rendering)
+    if len(sys.argv) > 2 and sys.argv[1] == "--inherit":
+        for v in sys.argv[2:]:
+            print("inherited:", v, inherit_names(Path(v) / "parts"))
+    if len(sys.argv) > 3 and sys.argv[1] == "--hints":
+        for v in sys.argv[3:]:
+            add_hints(Path(v), sys.argv[2])
+            print("hints:", v)

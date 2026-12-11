@@ -120,7 +120,7 @@ For the file's changelog on mod.io:
 | mod.io ID | Version uploaded | Date | Live file | Public |
 | --- | --- | --- | --- | --- |
 | 6565762 | 1.0.0.25 | 2026-11-30 | not read | not read |
-| 6565762 | (Body Type 2, Friday release; Publish Local from 1.0.0.32 up) | | | |
+| 6565762 | 1.0.0.37 (file 8598389; Body Type 2, MD jacket with painted wear) | 2026-12-11 | 1.0.0.37 (file 8598389), read through the public API after the user set it live | yes |
 
 Publish adds one to the build number, as Publish Local does. The mod.io ID will be the `PublishHandle` the Toolkit
 writes into the workspace's `meta.lsx`.
@@ -150,3 +150,12 @@ writes into the workspace's `meta.lsx`.
 10. **What the update note claims for the jacket.** Live is 1.0.0.25. Since then: the garment-review fixes (1.0.0.26),
    the Marvelous Designer jacket (1.0.0.29) with its standing collar and new icon (1.0.0.30), the crotch fix on both
    bodies (1.0.0.31) and the `Shoulders` mask (1.0.0.32). The note says it in players' words.
+
+## Page edits, 2026-12-11 (API, on the user's word while publishing)
+
+- Description: the Body Type 2 text, read back equal to `modio-description.html`. The summary already carried it (from `meta.lsx`).
+- Tag added: Body Type 2 (eleven tags now).
+- File 8598389's changelog: the update note above.
+- Gallery now: `helloowlieoutfit-items-1920x108.png`, `hello-owlie-bt1-turnaround.jpg`, `hello-owlie-bt2-turnaround.jpg` (from `publishing/ingame-2026-12-11/`); `hello-owlie-ingame-turnaround.jpg` (2026-12-06, old jacket) removed.
+- Live file: the user made 8598389 live on the site ("it's now live"); read back as Windows' live file with the eleven tags, the three gallery pictures and the note intact.
+- Published pak audited against `dist/` (65 files equal, the Toolkit's three differences only; sha256 d307bc50...c137) and kept in `dist/published/HelloOwlieOutfit-1.0.0.37.pak`.

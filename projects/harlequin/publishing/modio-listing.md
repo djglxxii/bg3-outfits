@@ -1,6 +1,6 @@
 # Harlequin Outfit: mod.io listing
 
-**Draft, 2026-12-01; back to Body Type 1 only on 2026-12-11 (the Body Type 2 version was dropped; its listing is in git history at commit 66de530). Not published.** Filled in from `docs/modio-listing-template.md`. The public text was written with
+**Draft, 2026-12-01; back to Body Type 1 only on 2026-12-11 (the Body Type 2 version was dropped; its listing is in git history at commit 66de530). Published to mod.io 2026-12-11 as 1.0.0.60, live since that day.** Filled in from `docs/modio-listing-template.md`. The public text was written with
 the human-prose skill.
 
 This file is the source of the copy. Run `python tools/build_listing_html.py
@@ -116,7 +116,7 @@ For the file's changelog on mod.io:
 
 | mod.io ID | Version uploaded | Date | Live file | Public |
 | --- | --- | --- | --- | --- |
-| not yet | — | — | — | — |
+| 6586926 | 1.0.0.60 (file 8598415, Toolkit Publish) | 2026-12-11 | 8598415 (1.0.0.60) | yes, 2026-12-11 (set live by the user); Patreon post 177978420, Ko-fi post Harlequin-Outfit-V3N52C96G4 |
 
 Publish adds one to the build number, as Publish Local does. The mod.io ID will be the `PublishHandle` the Toolkit
 writes into the workspace's `meta.lsx`.

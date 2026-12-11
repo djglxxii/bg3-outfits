@@ -99,7 +99,8 @@ def contact_sheet(hits, out, title):
         n = p.get("names") or {}
         d.text((x + 6, y + 2), f"{p['id']}", fill=(0, 0, 0), font=font(15))
         d.text((x + 6, y + 22), f"{n.get('name') or '-'} | {p.get('body_zone')} | {p.get('author') or p['mod']} | "
-               f"{p['triangles']:,} tris | {kind(p)}", fill=(70, 70, 70), font=font(14))
+               f"{p['triangles']:,} tris | {kind(p)}" + (f" | also in {len(p['also_in'])} more" if p.get("also_in") else ""),
+               fill=(70, 70, 70), font=font(14))
     out.parent.mkdir(parents=True, exist_ok=True)
     sheet.save(out)
 
@@ -116,6 +117,7 @@ def main():
     g.add_argument("--cloth", action="store_true")
     ap.add_argument("--top", type=int, default=24)
     ap.add_argument("--terms", action="store_true")
+    ap.add_argument("--all", action="store_true", help="every row, not one per shape group")
     a = ap.parse_args()
     parts = read_json(CATALOG / "parts_index.json", {"parts": []})["parts"]
     if a.terms:
@@ -143,6 +145,8 @@ def main():
     for p in parts:
         if a.zone and (p.get("body_zone") or "").lower() != a.zone.lower():
             continue
+        if not a.all and not p.get("primary", True):
+            continue
         if a.mod and p["mod"] != a.mod:
             continue
         if a.separable and not p.get("separable"):
@@ -161,8 +165,8 @@ def main():
         print(f"{p['id'][:52]:52} {(n.get('name') or '-')[:18]:18} {(n.get('type') or '-')[:12]:12} {p['mod'][:16]:16} "
               f"{(p.get('author') or '-')[:10]:10} {', '.join(p.get('items') or [])[:22]:22} {p['triangles']:7,} "
               f"{'x'.join(f'{v:.0f}' for v in p['size_cm']):16} {kind(p):7} {'yes' if p.get('separable') else 'no':4} "
-              f"{p.get('image')}")
-    slug = re.sub(r"[^a-z0-9]+", "-", " ".join(query + ([f"zone {a.zone}"] if a.zone else []) +
+              f"{p.get('image')}" + (f"  also in: {', '.join(p['also_in'])}" if p.get("also_in") and not a.all else ""))
+    slug = re.sub(r"[^a-z0-9]+", "-", " ".join(query + ([f"zone {a.zone}"] if a.zone else []) + (["all"] if a.all else []) +
                                                  ([a.mod] if a.mod else [])).lower()).strip("-") or "all"
     out = CATALOG / "_find" / f"{slug}.png"
     title = f"find: {a.words or ''} {('zone ' + a.zone) if a.zone else ''}  ({len(hits)} hits)"

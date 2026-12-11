@@ -216,11 +216,16 @@ Pictures: `projects/hello-owlie/art/modio/HelloOwlieOutfit-items-1920x1080.png`,
 
 ### 6a. Hello Owlie Outfit now fits Body Type 2 (draft, 2026-12-08; for the Friday release)
 
+**Published 2026-12-11** (the user: "Yes, post both"): Patreon https://www.patreon.com/djgLXXII/posts/hello-owlie-now-177978568
+(177978568), Ko-fi https://ko-fi.com/post/Hello-Owlie-Outfit-now-fits-Body-Type-2-O6A42C96I3. Cover as the gallery
+(featured) picture, the 2026-12-11 Body Type 1 and 2 turnarounds in the text. About and pinned Ko-fi lists updated.
+
 A content update, so it gets a post here and the same on Ko-fi (`bg3-mod-publish` `references/patreon.md`, content
 update template). Publish it once the mod.io update is live and public; the pack update that carries it goes in the
 same post. Picture: the cover (`projects/hello-owlie/art/modio/HelloOwlieOutfit-items-1920x1080.png`), and in the text
-the in-game turnarounds, Body Type 1 first (`projects/hello-owlie/publishing/ingame-2026-12-06/hello-owlie-turnaround.jpg`),
-then Body Type 2 (Astarion, `projects/hello-owlie/publishing/ingame-2026-12-08/hello-owlie-bt2-turnaround.jpg`). Settings and tags as the template.
+the in-game turnarounds, Body Type 1 first (`projects/hello-owlie/publishing/ingame-2026-12-11/hello-owlie-bt1-turnaround.jpg`),
+then Body Type 2 (Echo Astarion, `projects/hello-owlie/publishing/ingame-2026-12-11/hello-owlie-bt2-turnaround.jpg`; the 2026-12-11 sets
+on build 1.0.0.35 replace the 12-06 and 12-08 ones). Settings and tags as the template.
 At go-live also change "Body Type 1." to "Body Types 1 and 2." in the Hello Owlie line of `docs/patreon-page.md`
 (About) and `docs/kofi-page.md` (pinned post), on both sites.
 
@@ -230,7 +235,8 @@ At go-live also change "Body Type 1." to "Body Types 1 and 2." in the Hello Owli
 > and Wyll included. All three items come with it, the top and shorts, the same with the jacket, and the boots.
 >
 > The jacket is new for everyone, too. It was re-cut and sewn again so it hangs from the shoulders like a real quilted
-> jacket, with a standing collar, and it no longer lets skin show behind the arms. The shorts sit better at the crotch.
+> jacket, with a standing collar, and it no longer lets skin show behind the arms. Its quilting puckers now and the
+> sleeves crease at the elbow. The shorts sit better at the crotch.
 >
 > Update it in the game's Mod Manager, or get it free on mod.io: https://mod.io/g/baldursgate3/m/hello-owlie-outfit
 >
@@ -315,13 +321,17 @@ outfit, camp clothes, BG3. The same text goes on Ko-fi. Nexus went public later 
 > Or search for "djgLXXII's Outfit Pack" in the game's Mod Manager. No Script Extender and no other mods needed.
 > Also on Nexus Mods: https://www.nexusmods.com/baldursgate3/mods/27167
 
-## 9. Harlequin Outfit (Body Type 1 only; draft, 2026-12-11, not posted)
+## 9. Harlequin Outfit (Body Type 1 only; draft, 2026-12-11)
+
+**Published 2026-12-11** (the user: "Yes, post both"): Patreon https://www.patreon.com/djgLXXII/posts/harlequin-outfit-177978420
+(177978420), Ko-fi https://ko-fi.com/post/Harlequin-Outfit-V3N52C96G4. Its line is in the Patreon About and the pinned
+Ko-fi list.
 
 A new mod, so it gets a post here and the same on Ko-fi (`bg3-mod-publish` `references/patreon.md`, `kofi.md`; the
 Ko-fi post is this text as HTML, as for the earlier outfits). Rewritten 2026-12-11 for the Body Type 1 release: the
 Body Type 2 version was dropped. Publish it once the mod.io page is live and public. Replace [MODIO LINK] with the
-live page's URL (read it off the page; the usual slug would be `harlequin-outfit`). Not on Nexus (only the Outfit
-Pack is), so no Nexus line. The Outfit Pack does not carry it yet, so no pack line.
+live page's URL (read it off the page; the usual slug would be `harlequin-outfit`). Not on Nexus on its own (only the
+Outfit Pack is). The pack carries it from the 2026-12-11 update, so the pack line is in (added 2026-12-11).
 
 Pictures: the cover `projects/harlequin/art/modio/HarlequinOutfit-items-1920x1080.png` (the only gallery picture; on
 Ko-fi the featured image); in the text, after the first paragraph, the turnaround
@@ -357,7 +367,10 @@ on both sites (Patreon About: link the name as the page describes):
 > It fits Body Type 1 humans, elves, half-elves, drow and tieflings. Want another body type? Say which one in the
 > comments here or in the mod's Discussion on mod.io. If enough people ask for it, I'll consider adding it.
 >
-> Get it free on mod.io: [MODIO LINK]
+> Get it free on mod.io: https://mod.io/g/baldursgate3/m/harlequin-outfit
 > Or search for "Harlequin Outfit" in the game's Mod Manager. No Script Extender and no other mods needed.
+>
+> It's in djgLXXII's Outfit Pack too, on mod.io and on Nexus: https://www.nexusmods.com/baldursgate3/mods/27167
+> Use the pack or the separate outfits, not both.
 >
 > The character in the pictures has a face from Faces of Faerun by Aloija. It isn't needed for the outfit.

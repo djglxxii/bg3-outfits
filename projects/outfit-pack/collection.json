@@ -8,7 +8,7 @@
     1,
     0,
     0,
-    30
+    31
   ],
   "max_texture": 2048,
   "bundles": [
@@ -56,9 +56,9 @@
       "sha256": "2ac7ff77b74d98b9ae66dce8e44ede692a87ec13e73b908e81b81c79d2e504dd"
     },
     "hello-owlie": {
-      "version": "1.0.0.32",
-      "pak": "releases/hello-owlie-1.0.0.32.pak",
-      "sha256": "195c0a59e43cee7c4651ec707ec8c6e91071502624eeaf4aabc00ea4018f58ef"
+      "version": "1.0.0.37",
+      "pak": "releases/hello-owlie-1.0.0.37.pak",
+      "sha256": "d307bc50318d2b1f0c00ff49d74b8704402620e525b4d7f3cc52d3fc0985c137"
     },
     "dragon-officer": {
       "version": "1.0.0.23",
@@ -66,9 +66,9 @@
       "sha256": "d5f19032eeb78b5be9ca57236a5d10ec0c19cb5315aff99c0332a27cd5a95bf1"
     },
     "harlequin": {
-      "version": "1.0.0.47",
-      "pak": "releases/harlequin-1.0.0.47.pak",
-      "sha256": "562bdd6c820eddce6f41627db15848750a44a71c133478c63286f97c977ec018"
+      "version": "1.0.0.60",
+      "pak": "releases/harlequin-1.0.0.60.pak",
+      "sha256": "387af4392b41b32c4a217343df2d823632d20b0582da2d2c76dc63693c29850d"
     }
   }
 }

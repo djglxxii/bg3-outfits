@@ -18,7 +18,9 @@ Upload -> Upload content -> Upload mod opens "Create your draft mod page":
 
 ## Summary
 
-Every one of my outfits in one mod: Derethee, Aerobics Instructor, Y2K Street, Sock Hop, Mosh Pit, Hello Owlie and Dragon Officer. A wardrobe in the Tutorial Chest holds each outfit in its own bag. Body Type 1; Body Type 3 for some. No Script Extender needed.
+Every one of my outfits in one mod: Derethee, Aerobics Instructor, Y2K Street, Sock Hop, Mosh Pit, Hello Owlie, Dragon Officer and Harlequin. A wardrobe in the Tutorial Chest holds each outfit in its own bag. Body Type 1; Body Types 2 and 3 for some. No Script Extender needed.
+
+(2026-12-11 update: Harlequin added, Body Types 2 and 3; 277 of 350 characters.)
 
 ## Description
 
@@ -32,7 +34,7 @@ for body type requests (the user, 2026-12-03).
 
 - **Version:** the same as the mod.io release, e.g. 1.0.0.21. Author: djgLXXII.
 - **Language:** English. Not a translation.
-- **Tags** (the list is fixed): Patch 8 Compatible, English, Body Type 1, Body Type 3, Human, Elf, Half-Elf, Drow,
+- **Tags** (the list is fixed): Patch 8 Compatible, English, Body Type 1, Body Type 2 (from the 2026-12-11 update), Body Type 3, Human, Elf, Half-Elf, Drow,
   Tiefling, Armour. Body Type 3 at the user's word (2026-12-03), with the page saying only some outfits fit it. "Patch 8 Compatible" stays: Patch 8 is BG3's final patch (the user, 2026-12-04).
 - **Generative AI usage:** the user ticks these (review question 3).
 - **Requirements:** none on Nexus, none off-site. Script Extender is not needed.
@@ -73,7 +75,8 @@ for body type requests (the user, 2026-12-03).
 
 - **File:** a zip holding the pak that went live on mod.io (the Toolkit's published build, not a dev build from
   `dist/`), so both sites ship the same bytes. Name: `djgLXXII's Outfit Pack`, category Main, version as above.
-- **File description:** "Seven outfits, 21 camp items. No Script Extender needed."
+- **File description:** "Seven outfits, 21 camp items. No Script Extender needed." From the 2026-12-11 update:
+  "Eight outfits, 26 camp items. No Script Extender needed."
 - **Changelog (first release):** "First release. Seven outfits, 21 camp items: Derethee, Aerobics Instructor, Y2K
   Street, Sock Hop, Mosh Pit, Hello Owlie and Dragon Officer, in the djgLXXII Wardrobe in the Tutorial Chest. All fit
   Body Type 1; the Mosh Pit and Dragon Officer outfits also fit Body Type 3. Textures are 2K to keep the download small; the separate outfit mods have the full-size ones."
@@ -85,6 +88,7 @@ for body type requests (the user, 2026-12-03).
 | Nexus ID | Version | Date | Status |
 | --- | --- | --- | --- |
 | 27167 (v3 id 14920716413471) | 1.0.0.29 (file 137074, mod file 8524929, 153,604,825 bytes) | 2026-12-04 | published by the user 2026-12-04 (AI Assisted and AI Media tags, the user's declaration); file scan cleared |
+| 27167 | 1.0.0.33 (file 137755, version 14920716524059, 196,966,772 bytes; 1.0.0.29 archived) | 2026-12-11 | by API on the user's word: file, changelog, description, summary; file description empty (API cannot set it after creation; the browser dialog sent it empty, then a Cloudflare challenge; the user sets it by hand); Body Type 2 tag and gallery (20 pictures) done in the browser |
 
 Draft created 2026-12-03 in the user's Edge: General (name, summary, Clothing, BBCode description via the API, English,
 the ten tags), Media (banner as the header; cover first as the thumbnail, then each outfit's thumbnail and turnaround,

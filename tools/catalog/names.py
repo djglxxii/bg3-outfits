@@ -46,6 +46,15 @@ def is_blank(entry):
     return all(blank(entry.get(k)) for k in NAME_KEYS)
 
 
+def shape_key(r):
+    """Geometry only, independent of visual and part number: triangle count | bounding-box sides sorted, to 1 mm |
+    centroid in the game frame, to 1 cm. Two different objects would need the same triangle count AND the same box to
+    the millimetre AND the same place on the body to the centimetre to collide; a mirrored pair and its single side,
+    or a left and a right piece, differ in centroid; identical medallions at different places differ in centroid."""
+    size = sorted(round(float(x) * 10) for x in r["size_cm"])
+    return f"{r['triangles']}|{size[0]}x{size[1]}x{size[2]}mm|{','.join(str(int(c)) for c in r['match']['centroid_cm'])}cm"
+
+
 def visual_dirs():
     for facts in sorted(CATALOG.glob("*/*/facts.json")):
         if facts.parent.parent.name.startswith("_"):
@@ -92,25 +101,48 @@ def rebuild(quiet=False):
                         hit, how = i, "id"
                         break
             names = {k: None for k in NAME_KEYS}
+            review = {}
             if hit is not None:
                 used.add(hit)
                 names.update({k: entries[hit].get(k) for k in NAME_KEYS})
-            rec = {"mod": mod, "mod_name": f["mod"].get("name"), "author": f["mod"].get("author"),
+                if entries[hit].get("needs_review"):
+                    review = {"needs_review": True, "inherited_from": entries[hit].get("inherited_from")}
+            rec = {"worn": bool(f.get("items")), "mod": mod, "mod_name": f["mod"].get("name"), "author": f["mod"].get("author"),
                    "visual": f["visual"]["name"], "items": items, "slot": f["visual"].get("slot"),
                    "visual_sheet": str(vdir / "sheet.png"), "parts_sheet": str(vdir / "parts" / "sheet.png"),
                    "outfit_sheets": osheets.get((mod, f["visual"]["name"]), []),
-                   **r, "names": names, "names_matched_by": how}
+                   **r, "shape_key": shape_key(r), "names": names, "names_matched_by": how, **review}
             parts_out.append(rec)
-            if hit is None or is_blank(names):
-                unnamed.append({"id": r["id"], "mod": mod, "reason": "no names entry" if hit is None else "fields all null"})
         for i, e in enumerate(entries):
             if i not in used:
                 unmatched_names.append({"mod": mod, "visual": f["visual"]["name"], **e})
+    # shape groups: same mod + same shape_key. One primary (a visual an item wears first, then the lowest id); the
+    # group's name applies to members whose own entry is blank (a member's own filled entry wins)
+    groups = {}
+    for rec in parts_out:
+        groups.setdefault((rec["mod"], rec["shape_key"]), []).append(rec)
+    for (mod, key), g in groups.items():
+        g.sort(key=lambda r: (not r["worn"], r["id"]))
+        named = next((r for r in g if not is_blank(r["names"])), None)
+        for r in g:
+            r["shape_group"] = f"{mod}|{key}"
+            r["primary"] = r is g[0]
+            r["same_as"] = [x["id"] for x in g if x is not r]
+            r["also_in"] = sorted({x["visual"] for x in g if x["visual"] != r["visual"]})
+            if is_blank(r["names"]) and named is not None:
+                r["names"] = dict(named["names"])
+                r["names_from"] = named["id"]
+            if is_blank(r["names"]):
+                unnamed.append({"id": r["id"], "mod": mod, "shape_group": r["shape_group"],
+                                "reason": "no names entry" if r["names_matched_by"] is None else "fields all null"})
+            elif r.get("needs_review"):
+                unnamed.append({"id": r["id"], "mod": mod, "shape_group": r["shape_group"],
+                                "reason": "name inherited after regrouping, review it", "inherited_from": r["inherited_from"]})
     write_json(CATALOG / "parts_index.json", {"updated": time.strftime("%Y-%m-%d %H:%M"), "parts": parts_out})
     write_json(CATALOG / "_unmatched.json", {"updated": time.strftime("%Y-%m-%d %H:%M"),
                                              "names_without_a_part": unmatched_names, "parts_without_a_name": unnamed})
     if not quiet:
-        print(f"{len(parts_out)} parts; {len(unmatched_names)} names entries match no part; "
+        print(f"{len(parts_out)} parts in {len(groups)} shape groups; {len(unmatched_names)} names entries match no part; "
               f"{len(unnamed)} parts unnamed")
     return parts_out
 

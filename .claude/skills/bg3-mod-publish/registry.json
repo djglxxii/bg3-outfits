@@ -7,7 +7,7 @@
     "sock-hop":      {"name": "Sock Hop Outfit",             "modio": 6558386, "nexus": null},
     "mosh-pit":      {"name": "Mosh Pit Outfit",             "modio": 6563990, "nexus": null},
     "hello-owlie":   {"name": "Hello Owlie Outfit",          "modio": 6565762, "nexus": null},
-    "harlequin":     {"name": "Harlequin Outfit",            "modio": null,    "nexus": null},
+    "harlequin":     {"name": "Harlequin Outfit",            "modio": 6586926,    "nexus": null},
     "mulhorandi-priestess": {"name": "Mulhorandi Priestess Outfit", "modio": null, "nexus": null},
     "dragon-officer": {"name": "Dragon Officer Outfit",      "modio": 6572306, "nexus": null},
     "outfit-pack":   {"name": "djgLXXII's Outfit Pack",        "modio": 6572657, "nexus": 27167}

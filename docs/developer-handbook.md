@@ -11633,3 +11633,16 @@ next time: ask the user to bring one model to camp at a time, or dismiss the oth
   Open list; done in a copy in the Script Extender folder again).
 - With the sun on the front, the gamma lift is barely needed; a no-lift copy is in `no-lift/`. The user accepted the
   standard set ("these photos are fine"), with a bedroll and pack behind her in the 90-degree view.
+
+### 2026-12-11 · Publishing · A Nexus file version's description is set only at upload; mod.io tags want `tags`, not `tags[]`
+
+Pack 1.0.0.33 (`docs/validation.md`, "djgLXXII's Outfit Pack 1.0.0.31"): `bg3data.nexus.upload` sends no
+`description`, and the v3 API takes one only in `CreateModFileVersionRequest`; `UpdateModFileRequest` has just `name`.
+So the new version's file description came out empty and can only be set in the browser. Pass `description` in the
+version request next time (the tool needs the option). On mod.io, `POST /tags` with `data={"tags[]": [...]}` answered
+HTTP 500; `data={"tags": [...]}` (as `bg3data.modio.tags` sends) worked. Also: with no `layers.json` entry for the pack,
+replacing `bg3data.nexus.nexus_entry` in the calling script ran the tool's dry run and upload unchanged.
+- Status: open
+- Also (same day): in Nexus's Files editor the file description box takes typed text visually, but the dialog's
+  `edit-file` request still sent `"description": ""` (twice), and a third save met a Cloudflare challenge (403). Don't
+  automate that box; ask the user, or send `description` in the version request at upload.
