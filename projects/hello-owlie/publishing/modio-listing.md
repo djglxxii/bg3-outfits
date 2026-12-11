@@ -111,7 +111,9 @@ For the file's changelog on mod.io:
 
 For the file's changelog on mod.io:
 
-> Adds Body Type 2. Humans, elves, half-elves, drow and tieflings of that build, Astarion and Wyll included, now wear all three items. The jacket is new for everyone: it was re-cut and sewn again so it hangs from the shoulders like a real quilted jacket, with a standing collar, and it no longer lets skin show behind the arms. The shorts sit better at the crotch.
+> Adds Body Type 2. Humans, elves, half-elves, drow and tieflings of that build, Astarion and Wyll included, now wear all three items. The jacket is new for everyone: it was re-cut and sewn again so it hangs from the shoulders like a real quilted jacket, with a standing collar, and it no longer lets skin show behind the arms. Its quilting now puckers and the sleeves crease at the elbow. The shorts sit better at the crotch.
+
+(The quilting sentence was added 2026-12-11 for the jacket's painted wear; the user: "the update note looks good".)
 
 ## Release record
 

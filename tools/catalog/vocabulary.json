@@ -1,0 +1,4 @@
+{
+  "_comment": "Garment-part vocabulary for the catalogue (tools/catalog). Filled by the naming pass. Each term: {\"term\": \"cravat\", \"synonyms\": [\"jabot\", \"neck tie\"], \"zone\": \"neck\", \"category\": \"neckwear\"}. term is lower case and singular; synonyms are other words a person might search with; zone is one of head, neck, chest, upper back, shoulders, upper arm, forearm, hand, arm, waist, hips, thigh, knee, shin, foot, or null when it can sit anywhere; category groups terms (neckwear, closure, trim, strap, bow, hem, sleeve, bodice, skirt, footwear, jewellery, hardware, ...). names.json fields type, also and features[].type use terms from this list.",
+  "terms": []
+}

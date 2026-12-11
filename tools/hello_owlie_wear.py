@@ -41,7 +41,7 @@ def near(a_, r_):
 
 
 def read(P, N, ts_, folder, code, views, kind, smooth_mm, broad_mm, handover=None, outlier=(0.5, 0.9), keep=None, fill_mm=0.0,
-         grazing=None, segments=False):
+         grazing=None, segments=False, margin_mm=0.0):
     """Per texel ts_ (indices into P, N, metres): the weighted mean over the views of the painting's fine log ratio to
     the render. kind "lit" or "flat". handover(view, ts_) -> extra weight per texel, or None. Returns (band, weight sum,
     report). fill_mm > 0: small holes the outlier test cut (the dark core of a deep painted crease, 2026-12-11: each left a
@@ -53,7 +53,11 @@ def read(P, N, ts_, folder, code, views, kind, smooth_mm, broad_mm, handover=Non
     (each pocket, the yoke, the stitching, a binding); the model evened some of them out (the back pockets came back as
     white as the seat), which reads back as a bright patch the size of the pocket. Each flat tone's median change is
     taken out first, so only the variation inside a feature is read; the anti-aliased edge pixels between tones (any
-    tone with under 400 pixels in the view) are left out."""
+    tone with under 400 pixels in the view) are left out.
+    margin_mm (2026-12-11, the shorts): leave out the group's pixels within this distance of another group's pixels
+    (the garter straps and the belt lie flat on the shorts, so no depth jump marks them; their edges and shadows, a pixel
+    or two off in the painting, read back as a groove beside each strap), and fade the reading in over about 0.9 to 3 x
+    margin_mm. The body and the pieces outside every group are black in the mask and do not count."""
     folder = Path(folder)
     cams = json.loads((folder / "cameras.json").read_text(encoding="utf-8"))["views"]
     num, wsum = np.zeros(len(ts_)), np.zeros(len(ts_))
@@ -73,6 +77,14 @@ def read(P, N, ts_, folder, code, views, kind, smooth_mm, broad_mm, handover=Non
         lb, lp = tl.lin(base) @ LUM, tl.lin(pnt) @ LUM
         is_k = (np.abs(msk - np.array(code)) < 0.5).all(-1).astype(np.float64)
         L = np.log(np.clip(lp, 1e-4, None) / np.clip(lb, 1e-4, None))
+        mramp = None
+        if margin_mm > 0:
+            other_ = ((msk.sum(-1) > 0.5) & (is_k < 0.5)).astype(np.float64)
+            is_k = is_k * (1 - tl.smoothstep(0.0, 0.02, near(other_, margin_mm * pxmm)))
+            # and the reading itself fades in from about 0.9 to 3 x margin_mm: cut off short, a raised band next to the strap
+            # ends in a step that shades as a groove beside it
+            rr_ = 1.5 * margin_mm * pxmm
+            mramp = 1 - tl.smoothstep(0.0, 0.25, near(near(other_, rr_), rr_))
         seg_rep = None
         if segments:
             q_ = np.round(np.clip(base, 0, 1) * 63).astype(np.int64)
@@ -97,6 +109,8 @@ def read(P, N, ts_, folder, code, views, kind, smooth_mm, broad_mm, handover=Non
         broad = near(near(L, rb), rb) / np.maximum(cov2, 1e-5)
         conf = tl.smoothstep(0.5, 0.9, covs)
         wr = (fine_ - broad) * conf * tl.smoothstep(0.005, 0.03, cov2)
+        if mramp is not None:
+            wr = wr * mramp
         okw = near(ok, 1)
         if fill_mm > 0:
             rf = fill_mm * pxmm

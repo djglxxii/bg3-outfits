@@ -1223,9 +1223,9 @@ if ITEM in ("top", "boots") and (WEAR_DIR or WEAR_PREP):
         SV_ = ("shorts_front", "shorts_back", "shorts_left", "shorts_right")
         TPV_ = ("top_front", "top_back")
         WGROUPS = {1: ("denim", (1, 0, 0), {**{p_: None for p_ in SHORTS}, "HO_Cutoffs": (1, 2, 3)}, SV_, SV_,
-                       (1.2, 40.0, 0.75, (0.5, 0.93), (2.0, 6.0)), (0.5, 0.08, (0.95, 1.03), 30.0, (0.5, 2.0))),
+                       (1.8, 40.0, 0.75, (0.5, 0.93), (2.0, 6.0)), (0.5, 0.08, (0.95, 1.03), 30.0, (0.5, 2.0))),
                    2: ("knit", (0, 1, 0), {"HO_CropTop": (40,)}, TPV_, TPV_,
-                       (1.0, 30.0, 0.5, (0.6, 0.88), (3.0, 8.0)), (0.5, 0.08, (0.93, 1.04), 30.0, (0.5, 2.0))),
+                       (2.5, 30.0, 0.5, (1.8, 0.88), (3.0, 8.0)), (0.5, 0.08, (0.93, 1.04), 30.0, (0.5, 2.0))),
                    3: ("rib", (0, 0, 1), {"HO_CropTop": (42, 43)}, TPV_, TPV_,
                        (0.8, 15.0, 0.3, (0.5, 0.90), (0.5, 2.0)), (0.5, 0.08, (0.93, 1.04), 30.0, (0.5, 2.0))),
                    4: ("leather", (1, 1, 0), {"HO_Belt": None, "HO_Garters": (40, 41)}, None, SV_,
@@ -1233,7 +1233,7 @@ if ITEM in ("top", "boots") and (WEAR_DIR or WEAR_PREP):
     else:
         BV_ = ("boot_front", "boot_back", "boot_outer", "boot_inner")
         WGROUPS = {1: ("nylon", (1, 0, 0), {"HO_BootUpper": (80,)}, BV_, BV_,
-                       (1.5, 50.0, 1.2, (0.6, 0.88), (3.0, 8.0)), (0.5, 0.08, (0.92, 1.04), 30.0, (0.5, 2.0)))}
+                       (3.0, 50.0, 1.2, (0.6, 0.88), (3.0, 8.0)), (0.5, 0.08, (0.92, 1.04), 30.0, (0.5, 2.0)))}
     pair_ = lambda s_: tuple(float(v_) for v_ in s_.split(","))           # noqa: E731
     for g_, (gn_, code_, parts_, lv_, fv_, rel_, ton_) in list(WGROUPS.items()):
         if rel_ is not None:
@@ -1271,6 +1271,17 @@ if ITEM in ("top", "boots") and (WEAR_DIR or WEAR_PREP):
         d_, _, _ = tl.kd_near((pb_, np.zeros(k_b), np.zeros((k_b, 3)), np.zeros(k_b, np.int64), np.zeros(k_b, np.int64)), P[lt_], 0.01)
         badge_keep[lt_] = tl.smoothstep(1.0, 4.0, np.where(np.isfinite(d_), d_ * 1000.0, 1e3))
         wgrp[badge_ink] = 0
+    # the shorts under and beside the belt, garters and hearts: the painted field fades out over 3-9 mm toward them (cut
+    # off at the strap's own edge, the raised band beside a garter ended in a step that shaded as a groove; 2026-12-11)
+    strap_keep = np.ones(n, np.float32)
+    if ITEM == "top":
+        on_ = np.flatnonzero(np.isin(piece, [names.index(p_) for p_ in ("HO_Belt", "HO_Garters", "HO_GarterMetal", "HO_Hearts", "HO_Buckle")
+                                             if p_ in names]))[::3]
+        sh_ = np.flatnonzero(wgrp == 1)
+        if len(on_) and len(sh_):
+            k_o = len(on_)
+            d_, _, _ = tl.kd_near((P[on_], np.zeros(k_o), np.zeros((k_o, 3)), np.zeros(k_o, np.int64), np.zeros(k_o, np.int64)), P[sh_], 0.012)
+            strap_keep[sh_] = tl.smoothstep(*pair_(OPT.get("wear-strap-fade", "3,9")), np.where(np.isfinite(d_), d_ * 1000.0, 1e3))
     # the boots: each texel read at her left boot's place
     Pw, Nw = P, N
     if ITEM == "boots":
@@ -1286,22 +1297,24 @@ if ITEM in ("top", "boots") and WEAR_DIR:
     WDIR_ = Path(WEAR_DIR) if Path(WEAR_DIR).is_absolute() else ROOT / WEAR_DIR
     W_LIT_OUT = pair_(OPT.get("lit-outlier", "1.0,1.6"))            # the jacket's fix from the start
     W_GRAZE = pair_(OPT.get("wear-graze", "0.08,0.25"))
+    W_MARGIN = float(OPT.get("wear-margin", 2.0))                   # mm off the garters and belt (hw.read margin_mm)
     H_wear = np.zeros(n, np.float32)
     tone_f = np.ones(n, np.float32)
     wear_tone = np.ones(n, np.float32)
     wear_rep = dict(folder=str(WDIR_.relative_to(ROOT)) if WDIR_.is_relative_to(ROOT) else str(WDIR_), relief={}, tone={},
-                    lit_outlier=list(W_LIT_OUT), graze=list(W_GRAZE))
+                    lit_outlier=list(W_LIT_OUT), graze=list(W_GRAZE), margin_mm=W_MARGIN)
     for g_, (gn_, code_, parts_, lv_, fv_, rel_, ton_) in WGROUPS.items():
         ts_ = np.flatnonzero(wgrp == g_)
         if rel_ is not None and lv_:
             sm, broad_mm, depth, (k_, lo_), fade = rel_
             keep_ = {} if "wear-debug" in OPT else None
-            band, wsum, r_ = hw.read(Pw, Nw, ts_, WDIR_, code_, lv_, "lit", sm, broad_mm, None, keep=keep_, grazing=W_GRAZE, outlier=W_LIT_OUT)
+            band, wsum, r_ = hw.read(Pw, Nw, ts_, WDIR_, code_, lv_, "lit", sm, broad_mm, None, keep=keep_, grazing=W_GRAZE, outlier=W_LIT_OUT,
+                                     margin_mm=W_MARGIN)
             if keep_ is not None:
                 np.savez_compressed(CACHE / f"wear_debug_{gn_}.npz", ts=ts_, band=band, wsum=wsum, edge_mm=edge_mm[ts_],
                                     P=Pw[ts_].astype(np.float32), N=Nw[ts_].astype(np.float32),
                                     **{f"{v}__{k}": a for v, d in keep_.items() for k, a in d.items()})
-            band = band * tl.smoothstep(*fade, edge_mm[ts_])
+            band = band * tl.smoothstep(*fade, edge_mm[ts_]) * strap_keep[ts_]
             painted = np.abs(band) > 1e-6
             if painted.any():
                 scale = depth / max(float(np.percentile(np.abs(band[painted]), 95)), 1e-6)
@@ -1316,8 +1329,10 @@ if ITEM in ("top", "boots") and WEAR_DIR:
                 wear_rep["relief"][gn_] = r_
                 log("wear relief", gn_, json.dumps({k: v for k, v in r_.items() if k != "views"}), "%.0f s" % (time.time() - T0))
         amp, ramp, clip_, tbroad, tfade = ton_
-        band, wsum, r_ = hw.read(Pw, Nw, ts_, WDIR_, code_, fv_, "flat", 0.5, tbroad, None, segments="wear-no-segments" not in OPT)
-        band = band * tl.smoothstep(*tfade, edge_mm[ts_]) * badge_keep[ts_]
+        band, wsum, r_ = hw.read(Pw, Nw, ts_, WDIR_, code_, fv_, "flat", 0.5, tbroad, None, segments="wear-no-segments" not in OPT,
+                                 margin_mm=W_MARGIN)
+        # the code-drawn stitches keep their own tone (the flat paintings redrew some dashes a little off ours)
+        band = band * tl.smoothstep(*tfade, edge_mm[ts_]) * badge_keep[ts_] * strap_keep[ts_] * ~stitch_mark[ts_]
         f_ = np.clip(np.exp(amp * band), *clip_).astype(np.float32)
         tone[ts_] *= f_
         tone_f[ts_] = f_

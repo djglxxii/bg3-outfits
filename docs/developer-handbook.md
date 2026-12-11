@@ -11561,3 +11561,75 @@ user's word, "do a painted hinge and let's leave it at that": maps only, `tools/
 Evidence: `projects/harlequin/review/bt1-1058/` (hinges.json, before/after renders by `tools/render_harlequin_1058.py`),
 `projects/harlequin-choker/review/audit.md` (Opening, 1.0.0.58).
 - Status: open
+
+### 2026-12-11 · Textures · Painted wear trial on the shorts, crop top, belt and boot shell (Hello Owlie Body Type 1, not built)
+
+The jacket's method (entry above) on the other two items, light wear, a trial for the user to judge; nothing in `art/`
+changed. Renders, paintings and registration in `reference/game/hello-owlie/wear-items/` (maps `maps-top/`, `maps-boots/`,
+earlier tries `maps-*-t1`, `maps-top-t3`; git-ignored), sheets in `projects/hello-owlie-top/review/wear/` and
+`projects/hello-owlie-boots/review/wear/`. 10 views (shorts front, back, both sides; top front, back; four sides of her
+left boot), 20 calls, $1.20, no repaints (log `reference/game/hello-owlie/refpack/calls.jsonl`, now $5.13).
+Scripts: `tools/render_hello_owlie_wear_items.py` (guide renders), `tools/texture_hello_owlie.py --item=top|boots
+--wear=<renders> --out --cache --colours-from` (off: maps byte-identical by sha256; top, boots and the jacket re-checked),
+`tools/check_hello_owlie_wear_items.py` (MSK, max difference outside the worn groups and per material),
+`tools/render_hello_owlie_wear_items_compare.py` (either body), `tools/wear_registration.py --edges`.
+- **Registration on lit paint-overs: check edge to edge, not only tiles.** Phase correlation failed on 5 of 10 lit views
+  (structured-tile p90 up to 23.6 px) because the model added folds and channel lines; for each strong render edge the
+  distance to the nearest strong painted edge was p90 1-2 px, p99 2-7 px on every view (`--edges`), so no outline moved.
+  Blur 3x3 first, or the render's own grain counts as edges (boot_inner p99 40 px from nylon speckle).
+- **Brief:** the boots' lit paint-overs drew horizontal quilt channels with dashed stitching on the shaft, where the mesh
+  has puffed channels and no code-drawn stitching. They sit on the geometric valleys (within 4 px), so as relief they only
+  deepen the real channels; the dashes are lost at 3 mm smoothing. Say "the channels are puffed, not stitched" next time.
+- **Flat paintings evened out real features**: the back pockets came back as white as the seat, read as a bright patch
+  the size of the pocket. `hw.read(segments=True)`: each flat tone of the guide render is a feature; take out each
+  feature's median change and read only the variation inside it.
+- **Smoothing by texel density was not enough; it is by how fine the painted grain is.** 1.0 mm on the knit and 1.5 mm on
+  the nylon read the painted knit grain and nylon crinkle as relief (the top's back crumpled, the boot ankle pockmarked
+  under raking light). Used: denim 0.75 mm p95 at smoothing 1.8 mm, knit 0.5 mm at 2.5 mm (crease k 1.8, deepest 0.89),
+  rib 0.3 mm at 0.8 mm, nylon 1.2 mm at 3.0 mm (deepest crease 0.88). Steps from the painted field alone: top 171 -> 33,
+  boots 544 -> 140.
+- **Code-drawn stitching keeps its tone**: the flat paintings redrew some dashes a little off ours (stitch tone p1 0.967
+  against 0.985 elsewhere); the tone reading is zeroed on stitch texels.
+- **Open fault: a thin groove beside each garter strap on the shorts front**, about 4 mm off the strap, at 6 px a mm only.
+  It is in the normal map: the painted height is ~0.3 mm where the reading stops beside the strap (the margin left out
+  for the strap's own edge), and the last 1.5 mm drop shades as a line. Three tries left it: an image-space margin
+  (`--wear-margin`), a ramp on the reading, a 3-9 mm fade on 3D distance to the straps (`--wear-strap-fade`; the strap
+  stands too far off the cloth for it to reach). Next to try: fade the height by 3D distance to the unseen texels (where
+  any view's reading ends), which would cover every such edge.
+- Leather tone from the flat views (0.986-1.015) does not show; whatever wear the belt gets would have to be drawn.
+- Applied and built as test bundle 1.0.0.34 (top 1.0.0.9, jacket 1.0.0.30 with the top's maps, boots 1.0.0.11; not
+  deployed); 1.0.0.33's maps kept with sha256 in `reference/game/hello-owlie/maps-1.0.0.33/`.
+- **Check a regenerated map set against the shipped mesh before applying it.** The top's 1.0.0.33 maps (2026-12-07 13:27)
+  predate the crotch and garter-end refits; the shipped GLBs match today's workbench (every vertex within 0.003 mm, atlas
+  UVs identical, both bodies), so the regenerated crotch islands (baked shading and twill phase, nothing misplaced) are
+  the right ones. Evidence `projects/hello-owlie-top/review/wear/pre-existing-islands.png`. A map set that is older than
+  its mesh's last fit should be re-baked when the fit lands.
+- Status: open
+
+### 2026-12-11 · Working with the user · Painted relief on skin-tight pieces read as melted wax in game (Hello Owlie 1.0.0.34, undone in 1.0.0.35)
+
+The same light painted-wear method that passed on the hanging jacket (1.0.0.33: "I think the jacket looks great") failed
+in game on the skin-tight crop top and shorts. The user on 1.0.0.34: "no this doesn't look good. the crop top and shorts
+ended up looking like melted wax", then "undo this, keep the jacket and stop here". Settings that failed: denim relief
+p95 0.75 mm smoothed 1.8 mm, knit 0.5 mm smoothed 2.5 mm, nylon boot shell 1.2 mm smoothed 3.0 mm (the boots were
+undone with them; the user did not single them out). 1.0.0.35 = 1.0.0.33's maps for top, shorts and boots (hashes
+equal), the jacket's wear kept.
+- The Blender sheets did not predict it: they showed plausible denim whiskers (`projects/hello-owlie-top/review/wear/`).
+  My reading, not measured: broad smoothed relief on cloth that follows the body reads as the surface itself flowing,
+  where on hanging cloth the same relief reads as folds. A sheet that passes is not a pass for a tight garment.
+- Before proposing painted relief on a skin-tight piece again: ask first, and try one piece as a test item beside the
+  shipped one, not the whole outfit's maps.
+- Evidence: maps kept in `reference/game/hello-owlie/maps-1.0.0.33/` (restored) and `maps-1.0.0.34/` (the rejected set).
+
+### 2026-12-11 · In-game photos · Two models in one camp: the other one walks into frame (Hello Owlie reshoot)
+
+Shooting Shadowheart and Echo Astarion in one session (`projects/hello-owlie/publishing/ingame-2026-12-11/`, fronts
+sunlit at yaw −110.8) took four tries at her set. A party member who is not controlled walks back to their own camp
+spot after a teleport, and setting one off-stage hid them unreliably: once he was stacked on the active character,
+once she had been moved off the spot and the set was empty scenery. What worked: teleport the other model away right
+before opening Photo Mode (it pauses the world) and check all eight raw captures for people before cropping. Simpler
+next time: ask the user to bring one model to camp at a time, or dismiss the other to their camp place first.
+- With the controller layout on, `controller.lua` needs "HudIndicator" in place of "HotBar" (already in the skill's
+  Open list; done in a copy in the Script Extender folder again).
+- With the sun on the front, the gamma lift is barely needed; a no-lift copy is in `no-lift/`. The user accepted the
+  standard set ("these photos are fine"), with a bedroll and pack behind her in the 90-degree view.
