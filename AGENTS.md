@@ -4,6 +4,16 @@ This is a native Windows BG3 outfit workshop. Read README.md and
 docs/windows-workflow.md before changing the build or art pipeline. The older
 setting-up-a-repo.md describes Linux; its Wine/Proton advice does not apply here.
 
+## The reference image is a guide, not a spec to copy 1-to-1
+
+The reference image supplied for an outfit is a rough guideline. A strict 1-to-1 replication may not be compatible
+with Baldur's Gate 3's body models and animations, so it is not the goal. Match the look and spirit as closely as the
+game allows. It is fine to drop a piece or change it substantially when the reference can't work in game (it clips
+through the animations, fights the body's hidden regions, or can't be skinned). **Check with the user first**: say
+which piece, why it can't work, and what you propose instead, then wait. Never drop or substantially change a piece
+on your own. Where the reference can be matched, still build to it, and to the user's source image over the painted
+reference pack (`source-outranks-pack`).
+
 ## How the main session works: plan, delegate, check
 
 The user, 2026-12-08: the main session's job is not to do the work itself.
