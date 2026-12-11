@@ -1,0 +1,158 @@
+{
+ "az0": {
+  "uncovered_roll_share": 0.436,
+  "outside and top": {
+   "points": 1114,
+   "fringed_8mm_share": 0.703,
+   "median_mm": 18.0,
+   "p10_mm": 0.9
+  },
+  "underside": {
+   "points": 627,
+   "fringed_8mm_share": 0.842,
+   "median_mm": 16.5,
+   "p10_mm": 6.6
+  }
+ },
+ "az45": {
+  "uncovered_roll_share": 0.391,
+  "outside and top": {
+   "points": 1190,
+   "fringed_8mm_share": 0.929,
+   "median_mm": 19.2,
+   "p10_mm": 9.6
+  },
+  "underside": {
+   "points": 704,
+   "fringed_8mm_share": 0.973,
+   "median_mm": 18.3,
+   "p10_mm": 11.1
+  }
+ },
+ "az90": {
+  "uncovered_roll_share": 0.428,
+  "outside and top": {
+   "points": 1224,
+   "fringed_8mm_share": 0.948,
+   "median_mm": 19.6,
+   "p10_mm": 11.1
+  },
+  "underside": {
+   "points": 741,
+   "fringed_8mm_share": 0.835,
+   "median_mm": 16.8,
+   "p10_mm": 5.7
+  }
+ },
+ "az135": {
+  "uncovered_roll_share": 0.402,
+  "outside and top": {
+   "points": 1181,
+   "fringed_8mm_share": 0.923,
+   "median_mm": 19.2,
+   "p10_mm": 8.7
+  },
+  "underside": {
+   "points": 697,
+   "fringed_8mm_share": 0.894,
+   "median_mm": 15.3,
+   "p10_mm": 7.8
+  }
+ },
+ "az180": {
+  "uncovered_roll_share": 0.49,
+  "outside and top": {
+   "points": 1114,
+   "fringed_8mm_share": 0.703,
+   "median_mm": 18.0,
+   "p10_mm": 0.9
+  },
+  "underside": {
+   "points": 627,
+   "fringed_8mm_share": 0.842,
+   "median_mm": 16.5,
+   "p10_mm": 6.6
+  }
+ },
+ "az225": {
+  "uncovered_roll_share": 0.687,
+  "outside and top": {
+   "points": 1190,
+   "fringed_8mm_share": 0.93,
+   "median_mm": 19.2,
+   "p10_mm": 9.6
+  },
+  "underside": {
+   "points": 704,
+   "fringed_8mm_share": 0.973,
+   "median_mm": 18.3,
+   "p10_mm": 11.1
+  }
+ },
+ "az270": {
+  "uncovered_roll_share": 0.785,
+  "outside and top": {
+   "points": 1224,
+   "fringed_8mm_share": 0.948,
+   "median_mm": 19.6,
+   "p10_mm": 11.1
+  },
+  "underside": {
+   "points": 741,
+   "fringed_8mm_share": 0.835,
+   "median_mm": 16.8,
+   "p10_mm": 5.7
+  }
+ },
+ "az315": {
+  "uncovered_roll_share": 0.697,
+  "outside and top": {
+   "points": 1181,
+   "fringed_8mm_share": 0.923,
+   "median_mm": 18.9,
+   "p10_mm": 8.7
+  },
+  "underside": {
+   "points": 697,
+   "fringed_8mm_share": 0.895,
+   "median_mm": 15.3,
+   "p10_mm": 7.8
+  }
+ },
+ "above": {
+  "uncovered_roll_share": 0.678,
+  "outer ring": {
+   "points": 2098,
+   "fringed_8mm_share": 0.733,
+   "median_mm": 20.4,
+   "p10_mm": 0.9
+  },
+  "mouth ring": {
+   "points": 1444,
+   "fringed_8mm_share": 0.019,
+   "median_mm": 3.3,
+   "p10_mm": 0.9
+  }
+ },
+ "below": {
+  "uncovered_roll_share": 0.726,
+  "outer ring": {
+   "points": 2098,
+   "fringed_8mm_share": 0.735,
+   "median_mm": 20.4,
+   "p10_mm": 0.9
+  },
+  "mouth ring": {
+   "points": 1444,
+   "fringed_8mm_share": 0.025,
+   "median_mm": 3.3,
+   "p10_mm": 0.9
+  }
+ },
+ "summary": {
+  "side_views_outside_and_top_fringed_8mm_share": 0.876,
+  "side_views_outside_and_top_median_mm": 19.2,
+  "side_views_outside_and_top_p10_mm": 9.1,
+  "uncovered_roll_share_mean_10_views": 0.572
+ }
+}

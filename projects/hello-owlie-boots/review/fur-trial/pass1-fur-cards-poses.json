@@ -1,0 +1,66 @@
+{
+ "idle": {
+  "cuff_cards_mm": 0.0,
+  "pom_cards_mm": 0.0,
+  "roll_mm": 0.0,
+  "card_verts_inside": 0,
+  "frame_s": null,
+  "knee_L_max": 14.7
+ },
+ "walk": {
+  "cuff_cards_mm": 0.0,
+  "pom_cards_mm": 0.0,
+  "roll_mm": 0.0,
+  "card_verts_inside": 0,
+  "frame_s": null,
+  "knee_L_max": 57.4
+ },
+ "run": {
+  "cuff_cards_mm": 0.0,
+  "pom_cards_mm": 0.0,
+  "roll_mm": 0.0,
+  "card_verts_inside": 0,
+  "frame_s": null,
+  "knee_L_max": 101.2
+ },
+ "sprint": {
+  "cuff_cards_mm": 51.6,
+  "pom_cards_mm": 0.0,
+  "roll_mm": 33.6,
+  "card_verts_inside": 111,
+  "frame_s": 0.08,
+  "knee_L_max": 135.9
+ },
+ "ELF_F:idle": {
+  "cuff_cards_mm": 0.0,
+  "pom_cards_mm": 0.0,
+  "roll_mm": 0.0,
+  "card_verts_inside": 0,
+  "frame_s": null,
+  "knee_L_max": 18.1
+ },
+ "ELF_F:walk": {
+  "cuff_cards_mm": 19.2,
+  "pom_cards_mm": 0.0,
+  "roll_mm": 20.5,
+  "card_verts_inside": 93,
+  "frame_s": 1.45,
+  "knee_L_max": 76.3
+ },
+ "ELF_F:run": {
+  "cuff_cards_mm": 0.0,
+  "pom_cards_mm": 0.0,
+  "roll_mm": 0.0,
+  "card_verts_inside": 0,
+  "frame_s": null,
+  "knee_L_max": 110.2
+ },
+ "ELF_F:sprint": {
+  "cuff_cards_mm": 29.3,
+  "pom_cards_mm": 0.0,
+  "roll_mm": 8.4,
+  "card_verts_inside": 47,
+  "frame_s": 0.08,
+  "knee_L_max": 126.5
+ }
+}

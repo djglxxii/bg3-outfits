@@ -11,6 +11,7 @@ flipped left to right as the workbench is mirror-handed. Raking tiles: 0.24 m sq
 with the set's normal map and no colour, one sun 17 degrees off the surface plane from above (rakelib's numbers), a dim
 world. Writes <out>/<set>_<shot>.png and <out>/<set>_rake_<tile>.png. Saves nothing in the .blend. Numbers [mine].
 """
+import json
 import math
 import sys
 from pathlib import Path
@@ -63,7 +64,15 @@ def jacket_point(x, z, toward):
     return best
 
 
-RAKE = {"sleeve": (d_arm, el, -A), "panel": (F, None, None)}
+# her other arm (the "_R" bones), for the mirror spot
+sh_r, el_r, wr_r = J("Shoulder_R"), J("Elbow_R"), J("Wrist_R")
+A_r = (wr_r - sh_r).normalized()
+up_r = (U_ - A_r * U_.dot(A_r)).normalized()
+d_arm_r = (F - A_r * F.dot(A_r)).normalized()
+d_arm_r = (math.cos(math.radians(35)) * d_arm_r + math.sin(math.radians(35)) * up_r).normalized()
+SHOTS["elbow_r"] = (d_arm_r, el_r, 0.30, 0.20, 3.2, A_r)
+RAKE = {"sleeve": (d_arm, el, -A), "sleeve_r": (d_arm_r, el_r, A_r), "panel": (F, None, None)}
+CAMS = {}
 
 
 def image(nt, path, colour):
@@ -204,7 +213,10 @@ for set_name, folder in SETS.items():
         if c is None:
             c = jacket_point(0.105, zc - 0.03, d)
         right, up = frame(d, c, 0.24, 0.24, 1024 / 240, rgt)
+        CAMS[f"rake_{tile}"] = dict(centre=list(c), right=list(right), up=list(up), toward=list(d.normalized()), size_m=0.24, px=1024,
+                                    saved_flipped_left_right=True)
         ld = (math.sin(math.radians(17)) * d.normalized() + math.cos(math.radians(17)) * up).normalized()
         sun.rotation_euler = ld.to_track_quat("Z", "Y").to_euler()
         shoot(OUT / f"{set_name}_rake_{tile}.png")
     body.hide_render = False
+(OUT / "cameras.json").write_text(json.dumps(dict(views=CAMS), indent=1), encoding="utf-8")

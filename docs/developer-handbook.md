@@ -11312,6 +11312,27 @@ sha256), `tools/hello_owlie_wear.py` (read-back), `tools/render_hello_owlie_wear
 - Pass the base run's dye colours (`--colours-from`): worn tone moves the colour solve slightly otherwise.
 - Used: fleece relief p95 0.8 mm (smooth 1.8 mm), panel 0.7 mm (smooth 2.5 mm; 0.4 mm was invisible on the white),
   rib 0.3 mm. Height steps over 0.5 mm 15,194 before, 15,477 after (27 from the painted field alone).
+- Strength sets from the same paintings, no new calls (`reference/game/hello-owlie/wear-trial/maps-{light-fixed,A,B}`,
+  sheets `projects/hello-owlie-jacket/review/wear-trial/strength-compare*.png`). All: `--lit-outlier=1.0,1.6
+  --wear-graze=0.08,0.25 --fleece-tone-broad=10 --panel-smooth=2.5`. Light: fleece 0.8 mm, panel 0.7, rib 0.3, fleece
+  amp 0.5. A: fleece 1.2 (smooth 2.4), panel 1.05 (2.8), rib 0.4, amp 0.65, fleece crease k x1.2. B: fleece 1.8
+  (smooth 3.2), panel 1.55 (3.2), rib 0.5, amp 0.8, fleece crease k x1.5, floor 0.82. Steep steps in the painted field
+  alone: 56 / 295 / 1,598; at the light smoothing B had 8,676, so stronger relief needs wider smoothing.
+- The lit read-back's outlier test (0.5-0.9 on the log ratio) cut the dark cores of the deepest painted creases, and
+  each cut left a raised island ringed by its crease (a pinched oval dimple at the elbow). Filling the holes did not
+  help; widening the test to 1.0-1.6 for lit paintings did. Found by dumping each view's weight terms per texel
+  (`--wear-debug`) and imaging them in the atlas.
+- A soft smear under the sleeve seam (raking light) came from one view's painting alone: soft shading the model
+  painted, read back as height. It is not a hand-over seam; a dominance render (each texel coloured by its strongest
+  view) showed it. Hole fill, the grazing fade and a narrower band (broad 20 mm) left it as it was; not fixed.
+- Fleece tone blotches on the yoke: reading the flat paintings fine minus a 10 mm mean (not 120 mm) keeps the nap and
+  drops patches a few cm across.
+- Test build 1.0.0.33 (jacket item 1.0.0.29) carries a mix, now in `projects/hello-owlie-jacket/art/textures/Jacket_*`
+  (1.0.0.32's maps kept in `reference/game/hello-owlie/maps-1.0.0.32/` with sha256): fleece and rib at A, panels at
+  B's 1.55 mm with smoothing 4.5 mm (`--panel-smooth=4.5`; 3.2 read crinkled like nylon), the white sleeve strip at
+  0.65 of that (`--panel-sleeve-scale=0.65`; it read lumpy), and the seam smear left out on both sleeves
+  (`--wear-blank=fleece:x,y,z,28,18`, centres found by projecting texels into the raking camera). Painted-field steps
+  846. Sheets in `projects/hello-owlie-jacket/review/wear-trial/mix/`.
 
 ### 2026-12-11 · Fitting · A tiefling's back ridge through a low-backed bodysuit: her own fit, not a looser human one (Harlequin Body Type 1, 1.0.0.54)
 The user, in game on a Body Type 1 tiefling: the gold binding at the bodysuit's centre back looked broken, skin showed
@@ -11371,3 +11392,60 @@ gone by 0.305; the collar tops out at 0.259; no tone, no roughness change, the k
   Renders: `projects/harlequin/review/bt1-1055/` (`stockings_*` original vs final, `raking_*` with the silk test as well,
   `outfit_*`); the render tool takes `--sun-up --sun-side --sky` for raking light.
 - Status: open
+
+### 2026-12-11 · Modelling · Fur cards cut from Larian's barbarian ruff, refit round the Hello Owlie cuff (stage 1 trial)
+Trial for the "styrofoam" cuff (fur study: `projects/hello-owlie-boots/review/fur-study/notes.md`). `tools/create_hello_owlie_boot_fur.py`
+cuts the 726 cards of `HUM_F_ARM_Barbarian_A_Footwear_Fur_Mesh` (local extract only) into a normalised library and lays
+them, scaled down, on the cuff roll and the pom-pom cores of a workbench copy (`reference/game/workbench/hello-owlie-fur.blend`);
+the two see-through shells go. Renders and numbers: `projects/hello-owlie-boots/review/fur-trial/` (`compare.png`,
+`fur-cards.json`, `fur-cards-poses.json`); trial textures in `reference/game/hello-owlie/fur-trial/` (git-ignored).
+- Larian's own ruff breaks the rules we hold ours to: 15,976 card-card crossing triangle pairs (86 % of its triangles) and
+  card roots floating a median 10 mm off the boot. Zero card crossings (`--strict`) is not compatible with fur that points
+  many ways; the rule that worked is "no card crosses another within 2 mm of the roll; tips may cross" (Larian's practice).
+- Placement that worked: Poisson-disc roots (12 mm), a flow field round the roll's section with a parting at the outer
+  waist, root row snapped 0.2 mm onto the surface and the root edge drawn in to 45 % (a fanning tuft), then a ladder: shorter,
+  steeper, then laid almost flat ALONG the roll (where it is nearly straight) with the tent fold opened out. Without the flat
+  steps the cuff's inner side, where the two cuffs come within ~1 cm of the mid line, was bald (a 5 x 3 cm patch).
+- A code-drawn strand atlas needs per-texel tip fades and each fibre rasterised on its own canvas before compositing, or
+  tips bead and joins double; a solid root band reads as a hard leaf outline at a 0.5 cut, so start fibres up the lower third.
+- Render gotcha: a material assigned after swapping an object's mesh datablock is lost (assign after `obj.data = ...`); the
+  first symptom was untextured tiles.
+- Cards crossing roots are measured only at rest; in sprint the cards reach 52 mm (HUM_F) and 29 mm (ELF_F) into the folded
+  leg against the roll's own 34 / 8 mm (already accepted for the roll).
+- Status: open (trial; not seen in game)
+
+### 2026-12-11 · Fitting · A roll in a stocking's top under its band was the ring rules, not the maps (Harlequin Body Type 1, 1.0.0.56)
+The user, in game on a drow at the character sheet: "odd lumps at the upper leg", a raised ring under the gold band, "like
+there is a band underneath the stocking" (also behind 1.0.0.54's "odd bulges at the top"). Cause [measured, built GR2 and
+workbench]: over the front half of the thigh the stocking's offset off the skin climbed from about 3.0 mm at z 0.70 to
+4.4-5.5 mm at z 0.768-0.807, and its radius bent out then back in (+0.28 then -0.37 mm second difference a row): a soft roll
+5-8 cm tall that a grazing light reads as a ridge. It came from `create_harlequin_boots.py`'s rules round the thigh ("no
+point under its neighbours less 0.3 mm" from six rows under the band, then the max-smoothing that spreads each raised point
+down the leg), there since the welt rework of 2026-12-06, so 1.0.0.23 had it too (mesh byte-identical since). It showed
+with the band hidden and with the maps off, and the normal map alone did not add it; nothing of the Motley lies under the
+stocking (lowest point z 0.838).
+- Fix (`tools/smooth_harlequin_stocking_top.py`): inward moves only, capped at each column's offset below the roll + 0.3 mm,
+  eased in over z 0.705-0.737; smooth the RADIUS along the leg (not the offset, which carries the thigh's facets), with the
+  foot row held (the thigh widens upward, so a free end is pulled in and leaves a groove under the band); smooth the MOVE
+  round the ring (smoothing the radius round it flattens the ring); band rows take the foot's move eased out toward the
+  welt, so the lip and the garter's seat stay. Max 2.0 mm, p50 0.3; front offset now 3.4-3.8 mm; pose checks identical
+  (human and elf, one sprint frame 281 -> 279 self-pairs).
+- Lesson: a ring rule that only raises points (neighbour floors, max-smoothing) adds offset wherever the form's facets are
+  widest and never takes it back; profile the offset up the limb at four azimuths (front, sides, back) after it, and look
+  for an out-and-in bend, not only the least clearance. The user's own reading ("a band underneath") was the cause.
+- Evidence: `tools/render_harlequin_stocking_top.py` (the built GR2 and DDS on the workbench rig, game normals, the drow's
+  and the human's idle, layers full/mesh/nm/noband), `projects/harlequin/review/bt1-1056/` (`diagnosis/`, `pairs/`),
+  the dated note in `projects/harlequin-boots/review/audit.md`.
+- Status: open
+- Pass 2 (same day, coordinator's brief): fins of edge-to-edge pile (2 triangles each, 65-90 degrees off the roll, any
+  azimuth), 1,592 a boot, 13,040 fur triangles for the pair. The outline got its fringe (side views 88 % fringed by at
+  least 8 mm, median 19 mm: `review/fur-trial/outline.png`, `fur-outline.json`), but face-on the roll stays 57 % bare at a
+  0.5 cut: fins standing out are seen end-on there, so standing fins cannot hide the face. The look is tinsel or a sea
+  urchin, not plush: each fin is a hard-edged blade at a binary alpha cut. Lesson: the outline and the face need different
+  cards (lying pile for the face, fins only round the silhouette), and the softness of the source's fur is partial
+  transparency that a hard alpha cut cannot give.
+- Grey fur in Cycles was the renderer, not the texture: a white matte ball reads 0.94 in the same light; the fur's face read
+  0.48, and 0.83 with path-traced occlusion and fin self-shadowing off (`noao=1 noshadow=1` in
+  `tools/render_hello_owlie_boot_fur.py`) and a brighter sky; a flat white albedo changed it by 0.01. Fins whose custom
+  normals are 90 degrees off their faces also shade unreliably; how the game's two-sided alpha material treats them is
+  unmeasured. Larian's own cards carry face normals (dot 0.98), on cards that lie nearly flat.

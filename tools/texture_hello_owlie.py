@@ -1011,6 +1011,13 @@ if ITEM == "jacket" and WEAR_DIR:
     # 2026-12-11 fixes, defaults off so the first trial's maps can be remade: fill the outlier test's small holes
     # (--wear-fill=<mm>), fade texels seen only edge-on (--wear-graze=lo,hi on the summed view weight)
     W_FILL = float(OPT.get("wear-fill", 0.0))
+    # spots left out of the lit read-back (--wear-blank=group:x,y,z,radius_mm,ramp_mm[;...], metres for the centre): a
+    # smear one view's soft painted shading made, 2026-12-11; the spot keeps the code-drawn surface, faded over the ramp
+    W_BLANK = []
+    for b_ in [b_ for b_ in OPT.get("wear-blank", "").split(";") if b_]:
+        gname_, nums_ = b_.split(":")
+        x_, y_, z_, r_b, ramp_b = (float(v_) for v_ in nums_.split(","))
+        W_BLANK.append((gname_, np.array([x_, y_, z_]), r_b, ramp_b))
     # the lit read-back's outlier ramp on |log ratio - broad mean| (--lit-outlier=lo,hi; 0.5,0.9 = the first trial's). At
     # 0.5 it cut the dark cores of the deepest painted creases (their log ratio reaches -0.5 to -1 in a lit render), and
     # each cut left a raised island ringed by its crease: the pinched dimple at her right elbow
@@ -1027,13 +1034,20 @@ if ITEM == "jacket" and WEAR_DIR:
                                  fill_mm=W_FILL, grazing=W_GRAZE, outlier=W_LIT_OUT)
         if keep_ is not None:
             np.savez_compressed(CACHE / f"wear_debug_{GNAME[g]}.npz", ts=ts_, band=band, wsum=wsum, edge_mm=edge_mm[ts_],
+                                P=P[ts_].astype(np.float32), N=N[ts_].astype(np.float32),
                                 **{f"{v}__{k}": a for v, d in keep_.items() for k, a in d.items()})
         band = band * tl.smoothstep(*fade, edge_mm[ts_])
+        for (bg_, bc_, br_, bramp_) in W_BLANK:
+            if bg_ == GNAME[g]:
+                band = band * tl.smoothstep(br_, br_ + bramp_, np.linalg.norm(P[ts_] - bc_, axis=1) * 1000.0)
         painted = np.abs(band) > 1e-6
         if not painted.any():
             continue
         scale = depth / max(float(np.percentile(np.abs(band[painted]), 95)), 1e-6)
-        H_wear[ts_] = (scale * band).astype(np.float32)
+        # the white quilted strip down each sleeve (panel texels on the sleeves) can take less than the body panels
+        # (--panel-sleeve-scale): at the body panels' 1.55 mm it read lumpy (2026-12-11)
+        sscale_ = np.where(sleeve[ts_], float(OPT.get("panel-sleeve-scale", 1.0)), 1.0) if g == 2 else 1.0
+        H_wear[ts_] = (scale * band * sscale_).astype(np.float32)
         lo_ = W_CREASE_LO[g]
         crease_ = np.clip(np.exp(W_CREASE[g] * k_ * np.minimum(band, 0)), lo_, 1.0)
         tone[ts_] *= np.where(mat[ts_] == "bag", 1.0, crease_).astype(np.float32)     # the printed hearts' colour stays exact

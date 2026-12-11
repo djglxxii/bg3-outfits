@@ -5,7 +5,17 @@
   "roll_mm": 0.0,
   "card_verts_inside": 0,
   "frame_s": null,
-  "knee_L_max": 14.7
+  "knee_L_max": 14.7,
+  "by_boot": {
+   "left": {
+    "cuff_cards_mm": 0.0,
+    "roll_mm": 0.0
+   },
+   "right": {
+    "cuff_cards_mm": 0.0,
+    "roll_mm": 0.0
+   }
+  }
  },
  "walk": {
   "cuff_cards_mm": 0.0,
@@ -13,7 +23,17 @@
   "roll_mm": 0.0,
   "card_verts_inside": 0,
   "frame_s": null,
-  "knee_L_max": 57.4
+  "knee_L_max": 57.4,
+  "by_boot": {
+   "left": {
+    "cuff_cards_mm": 0.0,
+    "roll_mm": 0.0
+   },
+   "right": {
+    "cuff_cards_mm": 0.0,
+    "roll_mm": 0.0
+   }
+  }
  },
  "run": {
   "cuff_cards_mm": 0.0,
@@ -21,15 +41,40 @@
   "roll_mm": 0.0,
   "card_verts_inside": 0,
   "frame_s": null,
-  "knee_L_max": 101.2
+  "knee_L_max": 101.2,
+  "by_boot": {
+   "left": {
+    "cuff_cards_mm": 0.0,
+    "roll_mm": 0.0
+   },
+   "right": {
+    "cuff_cards_mm": 0.0,
+    "roll_mm": 0.0
+   }
+  }
  },
  "sprint": {
-  "cuff_cards_mm": 53.7,
+  "cuff_cards_mm": 56.8,
   "pom_cards_mm": 0.0,
   "roll_mm": 33.6,
-  "card_verts_inside": 118,
+  "card_verts_inside": 259,
   "frame_s": 0.39,
-  "knee_L_max": 135.9
+  "knee_L_max": 135.9,
+  "by_boot": {
+   "left": {
+    "cuff_cards_mm": 56.8,
+    "roll_mm": 32.3
+   },
+   "right": {
+    "cuff_cards_mm": 56.7,
+    "roll_mm": 33.6
+   }
+  },
+  "deepest_card_vertex_rest_cm": [
+   8.5,
+   -18.4,
+   40.2
+  ]
  },
  "ELF_F:idle": {
   "cuff_cards_mm": 0.0,
@@ -37,15 +82,40 @@
   "roll_mm": 0.0,
   "card_verts_inside": 0,
   "frame_s": null,
-  "knee_L_max": 18.1
+  "knee_L_max": 18.1,
+  "by_boot": {
+   "left": {
+    "cuff_cards_mm": 0.0,
+    "roll_mm": 0.0
+   },
+   "right": {
+    "cuff_cards_mm": 0.0,
+    "roll_mm": 0.0
+   }
+  }
  },
  "ELF_F:walk": {
-  "cuff_cards_mm": 21.2,
+  "cuff_cards_mm": 22.6,
   "pom_cards_mm": 0.0,
   "roll_mm": 20.5,
-  "card_verts_inside": 26,
+  "card_verts_inside": 254,
   "frame_s": 1.45,
-  "knee_L_max": 76.3
+  "knee_L_max": 76.3,
+  "by_boot": {
+   "left": {
+    "cuff_cards_mm": 22.6,
+    "roll_mm": 17.3
+   },
+   "right": {
+    "cuff_cards_mm": 22.3,
+    "roll_mm": 20.5
+   }
+  },
+  "deepest_card_vertex_rest_cm": [
+   0.2,
+   0.1,
+   33.0
+  ]
  },
  "ELF_F:run": {
   "cuff_cards_mm": 0.0,
@@ -53,14 +123,39 @@
   "roll_mm": 0.0,
   "card_verts_inside": 0,
   "frame_s": null,
-  "knee_L_max": 110.2
+  "knee_L_max": 110.2,
+  "by_boot": {
+   "left": {
+    "cuff_cards_mm": 0.0,
+    "roll_mm": 0.0
+   },
+   "right": {
+    "cuff_cards_mm": 0.0,
+    "roll_mm": 0.0
+   }
+  }
  },
  "ELF_F:sprint": {
-  "cuff_cards_mm": 24.6,
+  "cuff_cards_mm": 36.3,
   "pom_cards_mm": 0.0,
   "roll_mm": 8.4,
-  "card_verts_inside": 70,
+  "card_verts_inside": 136,
   "frame_s": 1.0,
-  "knee_L_max": 126.5
+  "knee_L_max": 126.5,
+  "by_boot": {
+   "left": {
+    "cuff_cards_mm": 36.3,
+    "roll_mm": 8.4
+   },
+   "right": {
+    "cuff_cards_mm": 12.6,
+    "roll_mm": 0.0
+   }
+  },
+  "deepest_card_vertex_rest_cm": [
+   10.3,
+   -17.9,
+   40.8
+  ]
  }
 }

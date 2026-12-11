@@ -48,6 +48,7 @@ TILE_SPECS = {
     "pieces_tq": (35, 12, 0.55, 900, CUFF, {"mode": "pieces"}),
     "pieces_inner": (-90, 6, 0.55, 900, CUFF, {"mode": "pieces"}),
 }
+global_prefix = [""]
 OLD_TILES = ("front", "side", "tq", "play", "pom", "below")
 
 
@@ -78,8 +79,9 @@ def blender_main():
     nm = img(ART / "NM.png", "Non-Color")
     pm = img(ART / "PM.png", "Non-Color")
     hgt = img(TRIAL / "boots_furheight_trial.png", "Non-Color") if state == "new" else None
-    atl = img(TRIAL / "fur_cards_BM.png", "Non-Color") if state == "new" else None
-    atl_n = img(TRIAL / "fur_cards_NM.png", "Non-Color") if state == "new" else None
+    kind = args.get("atlas", "pile")                     # pass 2: pile strips; pass 1: "cards"
+    atl = img(TRIAL / f"fur_{kind}_BM.png", "Non-Color") if state == "new" else None
+    atl_n = img(TRIAL / f"fur_{kind}_NM.png", "Non-Color") if state == "new" else None
 
     # the colour the BM gives each fur region (the cards take it)
     def region_colour(obj_name, tag):
@@ -191,11 +193,17 @@ def blender_main():
         nt.links.new(c, bs.inputs["Base Color"])
         nt.links.new(cut_node(nt, t.outputs[1], cut), bs.inputs["Alpha"])
         bs.inputs["Roughness"].default_value = 0.95
-        n = tex(nt, atl_n)
-        nn = nt.nodes.new("ShaderNodeNormalMap")
-        nn.uv_map = "UVMap"
-        nt.links.new(n.outputs[0], nn.inputs[1])
-        nt.links.new(nn.outputs[0], bs.inputs["Normal"])
+        if not args.get("nonormal"):
+            n = tex(nt, atl_n)
+            nn = nt.nodes.new("ShaderNodeNormalMap")
+            nn.uv_map = "UVMap"
+            nt.links.new(n.outputs[0], nn.inputs[1])
+            nt.links.new(nn.outputs[0], bs.inputs["Normal"])
+        if args.get("flatwhite"):
+            bs.inputs["Base Color"].default_value = (1, 1, 1, 1)
+            for l_ in list(nt.links):
+                if l_.to_socket == bs.inputs["Base Color"]:
+                    nt.links.remove(l_)
         return m
 
     def mat_flat(name, col, rough=0.6):
@@ -280,7 +288,7 @@ def blender_main():
             bmx = bmesh.new()
             bmx.from_mesh(half)
             M = o.matrix_world
-            gone = [f for f in bmx.faces if (M @ f.calc_center_median()).x < -0.01]
+            gone = [f for f in bmx.faces if (M @ f.calc_center_median()).x < 0.0]   # the cuffs come within ~1 cm of the mid line
             bmesh.ops.delete(bmx, geom=gone, context="FACES")
             bmx.to_mesh(half)
             bmx.free()
@@ -305,11 +313,25 @@ def blender_main():
     sc.view_settings.view_transform = "Standard"
     w = bpy.data.worlds.new("w")
     w.use_nodes = True
-    w.node_tree.nodes["Background"].inputs[0].default_value = (0.55, 0.58, 0.62, 1)
-    w.node_tree.nodes["Background"].inputs[1].default_value = 0.8
+    wn = w.node_tree
+    seen = wn.nodes["Background"]                          # what the camera sees behind: the pass 1 grey
+    seen.inputs[0].default_value = (0.55, 0.58, 0.62, 1)
+    seen.inputs[1].default_value = 0.8
+    if args.get("light", "bright") == "bright":
+        # pass 2: a brighter neutral sky lights the scene (the camera still sees the same grey), as a studio's soft
+        # fill does; pass 1's light made a white matte ball read 0.6-0.8 and the source photo's white cuff reads 0.94
+        lit = wn.nodes.new("ShaderNodeBackground")
+        lit.inputs[0].default_value = (0.92, 0.92, 0.92, 1)
+        lit.inputs[1].default_value = 1.0
+        lp = wn.nodes.new("ShaderNodeLightPath")
+        mix = wn.nodes.new("ShaderNodeMixShader")
+        wn.links.new(lp.outputs["Is Camera Ray"], mix.inputs[0])
+        wn.links.new(lit.outputs[0], mix.inputs[1])
+        wn.links.new(seen.outputs[0], mix.inputs[2])
+        wn.links.new(mix.outputs[0], wn.nodes["World Output"].inputs[0])
     sc.world = w
     sun = bpy.data.lights.new("sun", "SUN")
-    sun.energy = 3.5
+    sun.energy = 3.5 if args.get("light", "bright") != "bright" else 2.5
     so = bpy.data.objects.new("sun", sun)
     sc.collection.objects.link(so)
     so.rotation_euler = (math.radians(50), 0, math.radians(-35))
@@ -334,11 +356,103 @@ def blender_main():
         bpy.ops.render.render(write_still=True)
         print("OUT tile", sc.render.filepath, flush=True)
 
+    if args.get("noshadow") and bpy.data.objects.get("HO_BootFurCards"):
+        bpy.data.objects["HO_BootFurCards"].visible_shadow = False
+    if args.get("noao") and bpy.data.objects.get("HO_BootFurCards"):
+        # a rasteriser's light, as the game draws it: the cards cast sun shadows but don't occlude the sky light or each
+        # other's bounce light (no path-traced ambient occlusion inside the pile)
+        o_ = bpy.data.objects["HO_BootFurCards"]
+        o_.visible_diffuse = False
+        o_.visible_glossy = False
+    if args.get("facenormals") and bpy.data.objects.get("HO_BootFurCards"):
+        me_ = bpy.data.objects["HO_BootFurCards"].data
+        with bpy.context.temp_override(object=bpy.data.objects["HO_BootFurCards"], active_object=bpy.data.objects["HO_BootFurCards"]):
+            bpy.ops.mesh.customdata_custom_splitnormals_clear()
+    if args.get("prefix"):
+        global_prefix[0] = args["prefix"]
     if args.get("poses"):
         return poses(bpy, np, shoot, args)
+    if args.get("outline"):
+        # alpha silhouettes of the left cuff alone (roll + backing, and its cuff fins at a 0.5 cut), orthographic, from 8
+        # azimuths plus above and below: one render with the fins (roll red, fins green), one without
+        solo(True)
+        for o in bpy.data.objects:
+            if o.type == "MESH":
+                o.hide_render = o.name not in ("HO_BootFur", "HO_BootFurCards")
+        def emis(name, col, cut_alpha=False):
+            m = bpy.data.materials.new(name)
+            m.use_nodes = True
+            nt = m.node_tree
+            nt.nodes.clear()
+            out = nt.nodes.new("ShaderNodeOutputMaterial")
+            em = nt.nodes.new("ShaderNodeEmission")
+            em.inputs[0].default_value = (*col, 1)
+            if not cut_alpha:
+                nt.links.new(em.outputs[0], out.inputs[0])
+                return m
+            tr = nt.nodes.new("ShaderNodeBsdfTransparent")
+            mx = nt.nodes.new("ShaderNodeMixShader")
+            t = tex(nt, atl)
+            nt.links.new(cut_node(nt, t.outputs[1], 0.5), mx.inputs[0])
+            nt.links.new(tr.outputs[0], mx.inputs[1])
+            nt.links.new(em.outputs[0], mx.inputs[2])
+            nt.links.new(mx.outputs[0], out.inputs[0])
+            return m
+        red, green, none_ = emis("o_roll", (1, 0, 0)), emis("o_fin", (0, 1, 0), True), bpy.data.materials.new("o_none")
+        none_.use_nodes = True
+        none_.node_tree.nodes.clear()
+        o_none = none_.node_tree.nodes.new("ShaderNodeOutputMaterial")
+        none_.node_tree.links.new(none_.node_tree.nodes.new("ShaderNodeBsdfTransparent").outputs[0], o_none.inputs[0])
+        assign(bpy.data.objects["HO_BootFur"], {None: red})
+        assign(bpy.data.objects["HO_BootFurCards"], {None: green, 99: none_})
+        sc.render.film_transparent = True
+        sc.cycles.samples = 1
+        sc.cycles.use_denoising = False
+        sc.cycles.filter_width = 0.01
+        sc.cycles.max_bounces = 0
+        sc.cycles.transparent_max_bounces = 128
+        ca.type = "ORTHO"
+        ca.ortho_scale = 0.30
+        sc.render.resolution_x = sc.render.resolution_y = 1000
+        centre = Vector((0.0972, -0.0432, 0.352))
+        views = [(f"az{a}", a, 0) for a in range(0, 360, 45)] + [("above", 0, 89.9), ("below", 0, -89.9)]
+        cards_obj = bpy.data.objects["HO_BootFurCards"]
+        for name, az, el in views:
+            a_, e_ = math.radians(az), math.radians(el)
+            co.location = centre + Vector((math.sin(a_) * math.cos(e_), -math.cos(a_) * math.cos(e_), math.sin(e_))) * D
+            co.rotation_euler = (centre - co.location).to_track_quat("-Z", "Y").to_euler()
+            for with_fins in (True, False):
+                cards_obj.hide_render = not with_fins
+                sc.render.filepath = str(TILES / f"outline_{name}_{'all' if with_fins else 'roll'}.png")
+                bpy.ops.render.render(write_still=True)
+        (TILES / "outline_views.json").write_text(json.dumps(dict(views=views, mm_per_px=0.30, px=1000)) + "\n")
+        print("OUT outline renders done")
+        return
+    if args.get("whiteball"):
+        # a white matte ball (albedo 1, roughness 1) where the cuff is, everything else hidden: what white reads as here
+        for o in bpy.data.objects:
+            if o.type == "MESH":
+                o.hide_render = True
+        bpy.ops.mesh.primitive_uv_sphere_add(radius=0.07, location=CUFF, segments=64, ring_count=32)
+        ball = bpy.context.active_object
+        bpy.ops.object.shade_smooth()
+        ball.data.materials.append(mat_flat("white", (1, 1, 1), 1.0))
+        ball.hide_render = False
+        orig = set_mode
+        globals_ = {"done": False}
+        az, el, frame, res, centre, opt = TILE_SPECS["tq"]
+        ca.lens = 36 * D / frame
+        a_, e_ = math.radians(az), math.radians(el)
+        c_ = Vector(centre)
+        co.location = c_ + Vector((math.sin(a_) * math.cos(e_), -math.cos(a_) * math.cos(e_), math.sin(e_))) * D
+        co.rotation_euler = (c_ - co.location).to_track_quat("-Z", "Y").to_euler()
+        sc.render.resolution_x = sc.render.resolution_y = 600
+        sc.render.filepath = str(TILES / f"whiteball_{args.get('light', 'bright')}.png")
+        bpy.ops.render.render(write_still=True)
+        return
     for name in want:
         az, el, frame, res, centre, opt = TILE_SPECS[name]
-        shoot(name, az, el, frame, res, centre, opt, f"{state}_")
+        shoot(name, az, el, frame, res, centre, opt, f"{global_prefix[0]}{state}_")
 
 
 def dye_sum(bpy, np):
@@ -393,6 +507,76 @@ def poses(bpy, np, shoot, args):
             ank = rig.matrix_world @ rig.pose.bones["Ankle_L"].head
             opt = {"both": True} if view != "clay" else {"both": True, "mode": "clay"}
             shoot(f"{rname}_sprint_{view}", az, el, 0.8, 900, (ank.x + 0.02, ank.y, ank.z + 0.2), opt, "pose_")
+
+
+def outline_measure():
+    """From the outline_* renders: per view, the roll's silhouette (no fins) and the cuff's (fins at a 0.5 cut). Fringe
+    depth at each point of the roll's outline: from it outward along the outline's normal, how far the fins' coverage
+    (blurred 1 mm) stays above 0.35. Uncovered roll: roll pixels still seen with the fins on / all roll pixels."""
+    import numpy as np
+    from PIL import Image, ImageFilter
+    meta = json.loads((TILES / "outline_views.json").read_text())
+    mm = meta["mm_per_px"]
+    res, sheets = {}, []
+    for name, az, el in meta["views"]:
+        allp = np.asarray(Image.open(TILES / f"outline_{name}_all.png").convert("RGBA")).astype(np.float32) / 255
+        rollp = np.asarray(Image.open(TILES / f"outline_{name}_roll.png").convert("RGBA")).astype(np.float32) / 255
+        R = rollp[..., 3] > 0.5
+        F = allp[..., 3] > 0.5
+        seen_roll = R & (allp[..., 0] > 0.5) & (allp[..., 1] < 0.5)
+        blur = lambda m, s: np.asarray(Image.fromarray((m * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(s))).astype(np.float32) / 255
+        Rb = blur(R.astype(np.float32), 3)
+        C = blur(F.astype(np.float32), 1.0 / mm)
+        gy, gx = np.gradient(Rb)
+        inner = np.zeros_like(R)
+        inner[1:-1, 1:-1] = R[1:-1, 1:-1] & ~(R[:-2, 1:-1] & R[2:, 1:-1] & R[1:-1, :-2] & R[1:-1, 2:])
+        ys, xs = np.nonzero(inner)
+        nx, ny = -gx[ys, xs], -gy[ys, xs]
+        nl = np.hypot(nx, ny) + 1e-9
+        nx, ny = nx / nl, ny / nl
+        depth = np.zeros(len(ys))
+        alive = np.ones(len(ys), bool)
+        H, W = R.shape
+        for step in range(1, int(50 / mm)):
+            px_ = np.clip(np.round(xs + nx * step).astype(int), 0, W - 1)
+            py_ = np.clip(np.round(ys + ny * step).astype(int), 0, H - 1)
+            ok = alive & (C[py_, px_] > 0.35)
+            depth[ok] = step * mm
+            alive &= ok
+            if not alive.any():
+                break
+        cy_, cx_ = np.nonzero(R)
+        ctr = np.array([cx_.mean(), cy_.mean()])
+        if name in ("above", "below"):
+            outward = ((xs - ctr[0]) * nx + (ys - ctr[1]) * ny) > 0
+            groups = {"outer ring": outward, "mouth ring": ~outward}
+        else:
+            under = ny > 0.6
+            groups = {"outside and top": ~under, "underside": under}
+        r_ = dict(uncovered_roll_share=round(float(seen_roll.sum() / max(R.sum(), 1)), 3))
+        for g, sel in groups.items():
+            d = depth[sel]
+            if len(d):
+                r_[g] = dict(points=int(len(d)), fringed_8mm_share=round(float((d >= 8).mean()), 3),
+                             median_mm=round(float(np.median(d)), 1), p10_mm=round(float(np.percentile(d, 10)), 1))
+        res[name] = r_
+        # a picture: fins grey, roll red outline, outline points coloured by depth (red < 8 mm, yellow 8-15, green > 15)
+        img = np.full((H, W, 3), 255, np.uint8)
+        img[F] = (170, 170, 170)
+        img[seen_roll] = (240, 170, 170)
+        col = np.where(depth[:, None] < 8, [220, 30, 30], np.where(depth[:, None] < 15, [230, 180, 0], [20, 160, 60]))
+        for dy in (-1, 0, 1):
+            for dx in (-1, 0, 1):
+                img[np.clip(ys + dy, 0, H - 1), np.clip(xs + dx, 0, W - 1)] = col
+        sheets.append((name, Image.fromarray(img)))
+    allv = [v for k, v in res.items()]
+    side = [v["outside and top"] for k, v in res.items() if "outside and top" in v]
+    res["summary"] = dict(
+        side_views_outside_and_top_fringed_8mm_share=round(float(np.mean([v["fringed_8mm_share"] for v in side])), 3),
+        side_views_outside_and_top_median_mm=round(float(np.median([v["median_mm"] for v in side])), 1),
+        side_views_outside_and_top_p10_mm=round(float(np.median([v["p10_mm"] for v in side])), 1),
+        uncovered_roll_share_mean_10_views=round(float(np.mean([v["uncovered_roll_share"] for v in allv])), 3))
+    return res, sheets
 
 
 # ======================================================================================================================
@@ -455,10 +639,11 @@ def compose():
          ("new, play distance (3 m frame, 1 m crop)", tile(t("new_play"), play_crop)),
          ("source picture, both boots", sq(src_both)), ("new, three-quarter, cut 0.5", tile(t("new_tq")))],
     ]
-    sheet(rows, "Hello Owlie boots, fur trial stage 1 (Body Type 1): current cuff | new cards | source | user's photo",
-          REVIEW / "compare.png", "Cycles, alpha cut at 0.5 unless marked; neutral sun from the upper front-left; the game's fur cut-off is unmeasured.")
+    sheet(rows, "Hello Owlie boots, fur trial pass 2 (Body Type 1): current cuff | new fins | source | user's photo",
+          REVIEW / "compare.png", "Cycles, alpha cut at 0.5 unless marked; sun from the upper front-left with a bright neutral sky (pass 2); fins don't "
+          "occlude sky or bounce light (as a rasteriser); the game's fur cut-off is unmeasured.")
     sheet([[("current pom-poms", tile(t("old_pom"))), ("new pom-poms", tile(t("new_pom"))),
-            ("source picture: pom-poms", sq(src.crop((790, 1640, 980, 1830)) if src.size[1] >= 1830 else src.crop((770, 1600, 970, 1792))))]],
+            ("source picture: pom-poms", sq(src.crop((610, 1470, 790, 1650))))]],
           "Pom-poms, close (0.17 m frame), from the boot's outer side", REVIEW / "pompom.png")
     sheet([[("down into the mouth (new)", tile(t("new_mouth"))), ("from below the cuff (new)", tile(t("new_below"))),
             ("from below the cuff (current)", tile(t("old_below")))]],
@@ -476,8 +661,29 @@ def compose():
     if pf:
         sheet([[(f"{r} sprint t={pf[r][0]:.2f} s, knee {pf[r][1]} deg, {v}", tile(t(f"pose_{r}_sprint_{v}"))) for v in ("side", "back", "clay")]
                for r in sorted(pf)], "The cuff in the sprint frame with the left knee bent furthest", REVIEW / "poses.png")
-    atlas = Image.open(TRIAL / "fur_cards_preview.png").convert("RGB").resize((T, T), Image.LANCZOS)
-    sheet([[("trial card atlas (16 tufts), on grey", atlas)]], "Card atlas, drawn by code", REVIEW / "atlas.png")
+    atlas = Image.open(TRIAL / "fur_pile_preview.png").convert("RGB").resize((T, T), Image.LANCZOS)
+    sheet([[("pile-strip atlas (8 strips, root at the bottom), on grey", atlas)]], "Fin atlas, drawn by code", REVIEW / "atlas.png")
+    if (TILES / "outline_views.json").exists():
+        res, pics = outline_measure()
+        (REVIEW / "fur-outline.json").write_text(json.dumps(res, indent=1) + "\n", encoding="utf-8")
+        rows, row = [], []
+        for name, im in pics:
+            r_ = res[name]
+            g = next(k for k in r_ if k != "uncovered_roll_share")
+            label = f"{name}: {g} {r_[g]['fringed_8mm_share']:.0%} >= 8 mm, median {r_[g]['median_mm']} mm; roll bare {r_['uncovered_roll_share']:.0%}"
+            row.append((label, im.resize((T, T), Image.LANCZOS)))
+            if len(row) == 5:
+                rows.append(row)
+                row = []
+        if row:
+            rows.append(row)
+        sm = res["summary"]
+        sheet(rows, "Outline: the left cuff's alpha silhouette (0.5 cut) from 8 sides, above and below (orthographic, 0.3 m)",
+              REVIEW / "outline.png",
+              f"Fins grey, roll seen between them pink; outline points: red < 8 mm of fringe, amber 8-15, green > 15. Side views, "
+              f"outside and top: {sm['side_views_outside_and_top_fringed_8mm_share']:.0%} fringed >= 8 mm, median "
+              f"{sm['side_views_outside_and_top_median_mm']} mm, p10 {sm['side_views_outside_and_top_p10_mm']} mm; roll bare at a 0.5 cut, "
+              f"mean of 10 views {sm['uncovered_roll_share_mean_10_views']:.0%}.")
 
 
 if __name__ == "__main__":
