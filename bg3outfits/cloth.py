@@ -151,9 +151,11 @@ def packed(table: list[int]) -> str:
 
 
 def add_cloth(visual: ET.Element, objects: list[tuple[str, bool]], pairs: dict[int, int], tables: dict[int, list[int]],
-              names: list[str], params: dict[str, dict], body: str) -> None:
+              names: list[str], params: dict[str, dict], body: str) -> set[str]:
     """ClothParams for the simulated meshes art/cloth.json names, then a ClothProxyMapping: a cloth mesh alone by its own
-    ObjectID (the Deathstalker's form), one with a proxy by the proxy's, which lists the mesh it moves."""
+    ObjectID (the Deathstalker's form), one with a proxy by the proxy's, which lists the mesh it moves. Returns the
+    art/cloth.json entries this body used: an item may have cloth on one body only (the Harlequin Costume's coat
+    skirts on Body Type 2, none on Body Type 1), so build_assets checks the entries against all bodies together."""
     driven = set(pairs.values())
     used = set()
     for i, (object_id, cloth) in enumerate(objects):
@@ -167,8 +169,6 @@ def add_cloth(visual: ET.Element, objects: list[tuple[str, bool]], pairs: dict[i
                 value = params[ending].get(name, value)
                 attr(entry, name, " ".join(map(str, value)) if kind == "fvec3" else value, kind)
             attr(entry, "UUID", simulated)
-    if set(params) - used:
-        raise ValueError(f"{body}: art/cloth.json names meshes that are not cloth here: {', '.join(sorted(set(params) - used))}")
     for i, (object_id, cloth) in enumerate(objects):
         if not cloth or i in driven:
             continue
@@ -181,3 +181,4 @@ def add_cloth(visual: ET.Element, objects: list[tuple[str, bool]], pairs: dict[i
         attr(moved, "ClosestVertices", packed(tables[i]), "ScratchBuffer")
         attr(moved, "Name", object_id)
         attr(moved, "NbClosestVertices", len(tables[i]), "int32")
+    return used

@@ -1,0 +1,23 @@
+{
+  "comment": "Body Type 2 only (1.0.0.48): the Whitburn frock coat's skirts below the belt are cloth (the user, 2026-12-10: 'go with knee length V1 and cloth skirts'). Settings from Larian's Gortash coat skirt (HUM_M_ARM_Gortash_Body_Skirt, Humans Male Armor bank), a man's knee-length coat skirt over trousers on the same body colliders: spring 125, no damping force, damping .015, angular inertia .7, linear inertia .6, no virtual particles, wind off. Body Type 1's bodysuit has no cloth.",
+  "meshes": {
+    "CoatSkirt": {
+      "AnimDriveSpringForce": 125,
+      "AnimDriveDampingForce": 0,
+      "Damping": [0.015, 0.015, 0.015],
+      "AngularInertia": [0.7, 0.7, 0.7],
+      "LinearInertia": [0.6, 0.6, 0.6],
+      "CentrifugalInertia": [0.5, 0.5, 0.5],
+      "EnableVirtualParticles": false,
+      "StiffnessFrequency": 200,
+      "SolverFrequency": 30,
+      "CompressionLimit": 0.8,
+      "StretchLimit": 1.2,
+      "DragCoefficient": 0.4,
+      "Friction": 0.1,
+      "LiftCoefficient": 0.01,
+      "FluidDensity": 0.1,
+      "AtmosphericWindEnabled": false
+    }
+  }
+}

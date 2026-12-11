@@ -1842,8 +1842,11 @@ class OutfitTests(unittest.TestCase):
         for name, (gltf, message) in cases.items():
             with self.subTest(name), self.assertRaisesRegex(ValueError, message):
                 visual_meshes(gltf, "G", "HUM_F")
-        with self.assertRaisesRegex(ValueError, "not cloth here: Cape"):
-            add_cloth(ET.Element("node", id="Resource"), [("G.Skirt.0", True)], {}, {}, ["Skirt"], {"Cape": {}}, "HUM_F")
+        # an entry no mesh of this body takes is left for build_assets to check across all bodies (cloth on one body only)
+        self.assertEqual(add_cloth(ET.Element("node", id="Resource"), [("G.Skirt.0", True)], {}, {}, ["Skirt"],
+                                   {"Cape": {}, "Skirt": {}}, "HUM_F"), {"Skirt"})
+        self.assertEqual(add_cloth(ET.Element("node", id="Resource"), [("G.Body.0", False)], {}, {}, ["Body"],
+                                   {"Skirt": {}}, "HUM_F"), set())
 
     def test_cloth_settings_take_only_the_games_parameters(self):
         project = create_project(self.root / "coat", self.manifest)

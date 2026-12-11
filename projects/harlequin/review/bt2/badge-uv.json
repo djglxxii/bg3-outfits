@@ -40,15 +40,15 @@
  "centre_deg": -139.0,
  "radius_mm": 124.7,
  "half_deg": 12.86,
- "belt_texels_per_mm": 1.37,
+ "belt_texels_per_mm": 1.05,
  "texels_per_mm": 8.0,
  "size_px": [
   600.1,
   291.7
  ],
  "corner_px": [
-  28.0,
-  3508.0
+  3308.0,
+  3772.0
  ],
  "z_mm": [
   1143.2,

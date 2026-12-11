@@ -6,7 +6,11 @@ leaving Body Type 1's own (bg3outfits/material.py; the builder refuses a channel
 placeholder it was for the first look in game; this script replaces its output.
 
   blender.cmd --background reference/game/workbench/harlequin-m.blend --python-exit-code 1
-      --python tools/texture_harlequin_m_painted.py -- --item=suit|boots [--rebake] [--paint=0] [--out=<dir>]
+      --python tools/texture_harlequin_m_painted.py -- --item=suit|boots [--rebake] [--paint=0] [--out=<dir>] [--report=<dir>]
+
+1.0.0.48: the suit's top is Lady Whitburn's frock coat (HQM_WBCoat, HQM_WBShell, HQM_WBCollar, HQM_WBJabot; painted by
+part, see "the Whitburn frock coat" below); 1.0.0.47's shirt, waistcoat and cravat blocks run only while those objects
+are in the item's collections, and their painted wrinkles with them. Cloth proxies (*_Proxy) are left out.
 
 The house style is the Body Type 1 items' (tools/texture_harlequin.py, texture_harlequin_boots.py,
 texture_harlequin_glove.py): the same swatches, tones, painted-line depth and aged hardware, and their dye channels, so a
@@ -55,9 +59,19 @@ COLLS = dict(suit=("HQM_Top", "HQM_Neck", "HQM_Suit"), boots=("HQM_Boots",))[ITE
 CACHE = ROOT / f"reference/game/workbench/build-harlequin-m-tex-{ITEM}"
 SWATCH = ROOT / "reference/game/harlequin/refpack/out"
 WRINKLES = ROOT / "projects/harlequin/reference/bt2/wrinkles"
+# 1.0.0.49: the image model's swatches and paint-overs of the Whitburn coat, the trousers and the boots
+# (tools/render_harlequin_m_wear.py; the user, 2026-12-11: "it's too clean ... can't we use our image API to create the
+# necessary texturing and patterns?"). --wear=0 leaves them out (1.0.0.48's look).
+WEAR = ROOT / "projects/harlequin/reference/bt2/wear-1049"
+USE_WEAR = OPT.get("wear") != "0"
+# Body Type 2's own swatches (painted-textures.md section 1): name: (tile mm, tone amplitude, relief mm a std, roughness
+# a std). The amplitudes set each swatch's tone spread to about 5% [mine; measured spreads 9-40%, the lame's widest, so
+# it is cut hardest: a crinkled gold read as foil in 1.0.0.28]
+BT2_SW = dict(coat=(200.0, 0.40, 0.012, 0.05), trouser=(200.0, 0.50, 0.010, 0.04), lame=(150.0, 0.12, 0.003, 0.03),
+              cotton=(150.0, 0.25, 0.008, 0.04), leather=(150.0, 0.30, 0.010, 0.05), metal=(100.0, 0.50, 0.004, 0.06))
 OUT = Path(OPT["out"]).resolve() if "out" in OPT else None
 TEX, MATJSON = (OUT, OUT / "material.json") if OUT else (PROJECT / "art/textures", PROJECT / "art/material.json")
-REPORT = (OUT or ROOT / "projects/harlequin/review/bt2/tex-r1") / f"texture-{ITEM}.json"
+REPORT = (Path(OPT["report"]).resolve() if "report" in OPT else OUT or ROOT / "projects/harlequin/review/bt2/tex-r1") / f"texture-{ITEM}.json"
 for d in (TEX, CACHE, REPORT.parent):
     d.mkdir(parents=True, exist_ok=True)
 T0 = time.time()
@@ -123,11 +137,11 @@ def log(*a):
 
 
 # ---------------------------------------------------------------------------------------------------- swatches
-def swatch(name):
+def swatch(name, src=None):
     """Body Type 1's swatch reader (tools/texture_harlequin_glove.py): linear RGB over its mean luminance, relief in
-    standard deviations, cross-faded so it tiles."""
+    standard deviations, cross-faded so it tiles. src: another picture (Body Type 2's own, 1.0.0.49)."""
     f = ROOT / f"reference/game/workbench/build-harlequin-swatch-{name}.npz"
-    src = SWATCH / f"swatch-{name}.png"
+    src = src or SWATCH / f"swatch-{name}.png"
     if f.exists() and f.stat().st_mtime > src.stat().st_mtime and "rebake" not in OPT:
         z = np.load(f)
         return z["img"], z["mean"]
@@ -162,12 +176,14 @@ def triplanar(img, mm_, N_, tile_mm, full_px):
 
 
 # ---------------------------------------------------------------------------------------------------- the bake
-objs = sorted((o for c in COLLS for o in bpy.data.collections[c].objects if o.type == "MESH"), key=lambda o: o.name)
+# a cloth proxy (*_Proxy: the Whitburn skirt's simulation cage, 1.0.0.48) is never drawn and has no laid-out UVs
+objs = sorted((o for c in COLLS for o in bpy.data.collections[c].objects if o.type == "MESH" and not o.name.endswith("_Proxy")),
+              key=lambda o: o.name)
 names = [o.name for o in objs]
 meshes = [tl.mesh_arrays(o, {"region": "HQM_Region", "mdpiece": "HQM_MDPiece", "mdlayer": "HQM_MDLayer"}, split=(0, 0))
           for o in objs]
 bake = tl.bake_texels(meshes, SIZE)
-idx, piece, face, P, N = (bake[k] for k in ("idx", "piece", "face", "P", "N"))
+idx, piece, face, P, N, TRI, BARY = (bake[k] for k in ("idx", "piece", "face", "P", "N", "tri", "bary"))
 n = len(idx)
 mm = P * 1000.0
 log("pieces", names, "texels", n, "fill %.1f%%" % (100 * n / SIZE ** 2), "bake %.0f s" % (time.time() - T0))
@@ -216,6 +232,7 @@ PH, PT = np.zeros(n, np.float32), np.ones(n, np.float32)
 MO, RO = np.full(n, np.nan, np.float32), np.full(n, np.nan, np.float32)
 RADD = np.zeros(n, np.float32)                                   # added to the roughness after everything else (the badge)
 mat = np.empty(n, "U10")
+part = np.full(n, "", "U20")                                     # the Whitburn pieces' part names ("" elsewhere)
 rig = bpy.data.objects["Armature"]
 J = lambda b: np.array(rig.matrix_world @ rig.data.bones[b].head_local)          # noqa: E731
 rep = dict(item=ITEM, size=SIZE, texels=n, fill=round(n / SIZE ** 2, 3), tpm_p5_50_95=[round(float(v)) for v in np.percentile(tpm, (5, 50, 95))])
@@ -227,26 +244,125 @@ def groove(d, depth, width, shade):
     return -depth * g, 1 - shade * g
 
 
+def motley(t_, u, v, g_mm, line_w, lift=0.30, shade_mm=1.6, parity=None):
+    """The motley's diamonds on texels t_ (the trousers' lattice, 1.0.0.33; shared with the Whitburn coat's lapels, cuffs
+    and shoulder flaps since 1.0.0.48): u, v in diamonds (columns round, rows along; a diamond's middle at u = 0.5),
+    g_mm the lattice's gradient (diamonds a mm, |grad(u + v)|). Lines on u + v and u - v whole, line_w mm wide, Accent_Color;
+    the diamonds one parity black (Cloth_Secondary), the other left as they are (purple, Cloth_Primary). BT1's painted
+    depth on its lines: a rounded ridge `lift` mm high, a soft shadow beside it (1/e at shade_mm), the crest a little
+    lighter. Returns (black, line, mm to the nearest line)."""
+    a_, b_ = u + v, u - v
+    d_line = np.minimum(np.abs(a_ - np.round(a_)), np.abs(b_ - np.round(b_))) / g_mm      # mm to the nearest line
+    par = (np.floor(a_) + np.floor(b_)).astype(np.int64) % 2
+    blk = par == (int(OPT.get("parity", 1)) if parity is None else parity)
+    mat[t_[blk]] = "black"
+    line = d_line < line_w / 2
+    mat[t_[line]] = "stripe"
+    ridge = np.clip(1 - (d_line / (line_w / 2)) ** 2, 0, 1)
+    shadow = np.where(line, 0.0, np.exp(-np.clip(d_line - line_w / 2, 0, None) / shade_mm))
+    PH[t_] += (lift * ridge).astype(np.float32)
+    PT[t_] *= ((1 - 0.38 * shadow) * (1 + 0.10 * ridge)).astype(np.float32)
+    return blk, line, d_line
+
+
+def face_centres(m):
+    return np.add.reduceat(m["co"][m["lv"]], m["ls"]) / m["lt"][:, None]
+
+
+def flat_frame(nm, faces, tall, across):
+    """A piece's own surface frame (1.0.0.48): the given faces of object nm unwrapped on their own, as one sheet (a
+    temporary copy with every seam cleared, angle-based; the workbench's UVs are not touched), scaled to mm by area,
+    turned so the 3D direction `tall` runs up the sheet (+v) and flipped so +u runs along `across`. Returns per-vertex
+    (u, v) mm (NaN off the faces) and a dict of how true it is: the scale's spread over the triangles (a sheet that
+    bends without stretching keeps 1.0)."""
+    import bmesh
+    o = bpy.data.objects[nm]
+    m = meshes[names.index(nm)]
+    keep = set(int(f) for f in faces)
+    bm = bmesh.new()
+    bm.from_mesh(o.data)
+    bm.faces.ensure_lookup_table()
+    bmesh.ops.delete(bm, geom=[f for f in bm.faces if f.index not in keep], context="FACES_ONLY")
+    for e in bm.edges:
+        e.seam = False
+    me = bpy.data.meshes.new("tmp_flat")
+    bm.to_mesh(me)
+    bm.free()
+    ob = bpy.data.objects.new("tmp_flat", me)
+    bpy.context.scene.collection.objects.link(ob)
+    bpy.context.view_layer.objects.active = ob
+    for x in bpy.context.view_layer.objects:
+        x.select_set(x is ob)
+    bpy.ops.object.mode_set(mode="EDIT")
+    bpy.ops.mesh.select_all(action="SELECT")
+    bpy.ops.uv.unwrap(method="ANGLE_BASED", fill_holes=False, correct_aspect=True, margin=0.0)
+    bpy.ops.object.mode_set(mode="OBJECT")
+    nl_ = len(me.loops)
+    uv = np.empty(nl_ * 2)
+    me.uv_layers.active.data.foreach_get("uv", uv)
+    uv = uv.reshape(-1, 2)
+    lv = np.empty(nl_, np.int32)
+    me.loops.foreach_get("vertex_index", lv)
+    F = np.full((len(me.vertices), 2), np.nan)
+    F[lv] = uv
+    split_ = float(np.abs(F[lv] - uv).max())                 # > 0: the unwrap cut the sheet somewhere
+    bpy.data.objects.remove(ob)
+    bpy.data.meshes.remove(me)
+    tri = np.flatnonzero(np.isin(m["tp"], list(keep)))
+    vt = m["lv"][m["tl"][tri]]
+    Pa, Pb, Pc = (m["co"][vt[:, k]] for k in range(3))
+    Fa, Fb, Fc = (F[vt[:, k]] for k in range(3))
+    E = np.stack([Pb - Pa, Pc - Pa], 2)                      # (t, 3, 2)
+    D = np.stack([Fb - Fa, Fc - Fa], 2)                      # (t, 2, 2)
+    a3 = np.linalg.norm(np.cross(Pb - Pa, Pc - Pa), axis=1) / 2
+    af = np.abs(np.linalg.det(D)) / 2
+    ok = (af > 1e-14) & (a3 > 1e-12)
+    scale = math.sqrt(a3[ok].sum() / af[ok].sum())           # m a flat unit
+    Jm = E[ok] @ np.linalg.inv(D[ok])                         # flat -> 3D, (t, 3, 2)
+    d2 = np.einsum("tij,j->ti", np.linalg.pinv(Jm), np.asarray(tall, np.float64))
+    d2 /= np.maximum(np.linalg.norm(d2, axis=1, keepdims=True), 1e-12)
+    dv = (d2 * a3[ok, None]).sum(0)
+    th = math.atan2(dv[0], dv[1])                            # turn dv onto +v
+    R = np.array([[math.cos(th), -math.sin(th)], [math.sin(th), math.cos(th)]])
+    X = (F @ R.T) * scale * 1000.0
+    ux = (Jm @ np.linalg.inv(R)[:, 0] * a3[ok, None]).sum(0)  # the 3D direction of +u
+    flip = float(ux @ np.asarray(across, np.float64)) < 0
+    if flip:
+        X[:, 0] *= -1
+    ratio = np.sqrt(a3[ok] / af[ok]) / scale
+    return X, dict(faces=len(keep), split=round(split_, 6), flipped=bool(flip),
+                   scale_p5_50_95=[round(float(q), 3) for q in np.percentile(ratio, (5, 50, 95))],
+                   tall_agreement=round(float(np.linalg.norm(dv) / a3[ok].sum()), 3))
+
+
+def at_texels(nm, sel, X):
+    """Per-vertex values X (n_verts, k) of object nm at texels sel, by the bake's barycentrics."""
+    m = meshes[names.index(nm)]
+    vt = m["lv"][m["tl"][TRI[sel]]]
+    return np.einsum("nk,nkj->nj", BARY[sel].astype(np.float64), X[vt])
+
+
 # ================================================================================================= the suit
 if ITEM == "suit":
     for nm, key in dict(HQM_Shirt="shirt", HQM_Collar="cravat", HQM_Cravat="jabot", HQM_Waistcoat="goldleath",
                         HQM_Buttons="goldmetal", HQM_Trousers="purple", HQM_Waistband="black", HQM_Belt="blackleath",
                         HQM_Buckle="goldmetal").items():
         mat[is_(nm)] = key
-    wc = is_("HQM_Waistcoat")
-    mat[wc & (mdlayer == 1)] = "vestback"                        # the lining
-    # the back: black satin, as a waistcoat's back is the lining fabric (the user, 2026-12-09: "paint the waistcoat back
-    # black"). The MD pieces whose outer texels lie behind the body's mid-plane (y < 0) are the back panels.
-    w_out = np.flatnonzero(wc & (mdlayer == 0))
-    back_pieces = [int(pc) for pc in np.unique(mdpiece[w_out]) if P[w_out[mdpiece[w_out] == pc], 1].mean() < 0]
-    assert len(back_pieces) in (1, 2), f"waistcoat back pieces: {back_pieces}"
-    mat[w_out[np.isin(mdpiece[w_out], back_pieces)]] = "vestback"
-    log("waistcoat back pieces (black):", back_pieces)
-    # the bound edge (MD layer 2) of the back panels is the back's cloth too, not the fronts' gold (the user, 2026-12-10,
-    # from behind in game: gold lines round the back's armholes and neck "should match the back panel")
-    w_edge = np.flatnonzero(wc & (mdlayer == 2))
-    log("waistcoat edge band pieces:", {int(pc): int((mdpiece[w_edge] == pc).sum()) for pc in np.unique(mdpiece[w_edge])})
-    mat[w_edge[np.isin(mdpiece[w_edge], back_pieces)]] = "vestback"
+    if "HQM_Waistcoat" in names:                       # 1.0.0.47's top (moved to v1_1047_HQM_Top for 1.0.0.48)
+        wc = is_("HQM_Waistcoat")
+        mat[wc & (mdlayer == 1)] = "vestback"                        # the lining
+        # the back: black satin, as a waistcoat's back is the lining fabric (the user, 2026-12-09: "paint the waistcoat back
+        # black"). The MD pieces whose outer texels lie behind the body's mid-plane (y < 0) are the back panels.
+        w_out = np.flatnonzero(wc & (mdlayer == 0))
+        back_pieces = [int(pc) for pc in np.unique(mdpiece[w_out]) if P[w_out[mdpiece[w_out] == pc], 1].mean() < 0]
+        assert len(back_pieces) in (1, 2), f"waistcoat back pieces: {back_pieces}"
+        mat[w_out[np.isin(mdpiece[w_out], back_pieces)]] = "vestback"
+        log("waistcoat back pieces (black):", back_pieces)
+        # the bound edge (MD layer 2) of the back panels is the back's cloth too, not the fronts' gold (the user, 2026-12-10,
+        # from behind in game: gold lines round the back's armholes and neck "should match the back panel")
+        w_edge = np.flatnonzero(wc & (mdlayer == 2))
+        log("waistcoat edge band pieces:", {int(pc): int((mdpiece[w_edge] == pc).sum()) for pc in np.unique(mdpiece[w_edge])})
+        mat[w_edge[np.isin(mdpiece[w_edge], back_pieces)]] = "vestback"
     tr = is_("HQM_Trousers")
     mat[tr & (region == 11)] = "black"                           # the facing at the waist and the hems
 
@@ -281,17 +397,7 @@ if ITEM == "suit":
     gu = NCOL / (2 * math.pi * np.maximum(rad, 0.03))              # per metre
     gv = 1 / np.where(z < zb[-1], np.interp(z, zb, hgt), hgt[-1])
     ga = np.sqrt(gu ** 2 + gv ** 2)
-    d_line = np.minimum(np.abs(a_ - np.round(a_)), np.abs(b_ - np.round(b_))) / ga * 1000.0      # mm to the nearest line
-    par = (np.floor(a_) + np.floor(b_)).astype(np.int64) % 2
-    blk = par == int(OPT.get("parity", 1))
-    mat[t_[blk]] = "black"
-    line = d_line < LINE_W / 2
-    mat[t_[line]] = "stripe"
-    # BT1's painted depth on its lines: a rounded ridge, a soft shadow beside it, the ridge's crest a little lighter
-    ridge = np.clip(1 - (d_line / (LINE_W / 2)) ** 2, 0, 1)
-    shadow = np.where(line, 0.0, np.exp(-np.clip(d_line - LINE_W / 2, 0, None) / 1.6))
-    PH[t_] += 0.30 * ridge
-    PT[t_] *= (1 - 0.38 * shadow) * (1 + 0.10 * ridge)
+    blk, line, d_line = motley(t_, u, v, ga / 1000.0, LINE_W)
     # the seams: centre front (below the fly) and centre back, the outseams and inseams; a fine groove each
     # the fly: his left front laps over his right (pieces.json), its edge on the centre front from the waist down to
     # FLY_LOW, a J of topstitching FLY_W in from it whose foot curves (radius FLY_R) into the centre front
@@ -332,169 +438,173 @@ if ITEM == "suit":
     log("diamonds", json.dumps(rep["diamonds"]), "%.0f s" % (time.time() - T0))
     TR_T, TR_PHI, TR_RAD, TR_Z = t_, phi, rad, z
 
-    # ---- the waistcoat: seams where its MD pieces meet (sides, shoulders, centre back), a dart down each front, bound
-    # buttonholes on his left front, the welt pockets' openings and bar tacks
-    wm = meshes[names.index("HQM_Waistcoat")]
-    outer = np.flatnonzero(wm["mdlayer"] == 0)
-    smp = {}
-    for pc in range(4):
-        fs = outer[wm["mdpiece"][outer] == pc]
-        polys = tl.lines_of(wm, tl.edge_kinds(wm, faces=fs), lambda kind, r1, r2, mid, d: kind == "free")
-        smp[pc] = tl.line_samples(polys, 0.001)
-    # no centre-back seam: the back is cut on the fold (the user, 2026-12-10); pieces 2 and 3 meet there unmarked
-    PART = {0: (2,), 1: (3,), 2: (0,), 3: (1,)}
-    w_ = np.flatnonzero(wc & (mdlayer == 0))
-    d_seam = np.full(len(w_), 1e3)
-    for pc, qs in PART.items():
-        s_ = np.flatnonzero(mdpiece[w_] == pc)
-        for q in qs:
-            d, _, _ = tl.kd_near(smp[q], P[w_[s_]], 0.01)
-            d_seam[s_] = np.minimum(d_seam[s_], np.where(np.isfinite(d), d * 1000.0, 1e3))
-    wx, wy, wz = P[w_, 0], P[w_, 1], P[w_, 2]
-    # darts: one down each front from the hem, through the pocket, fading out at DART_TOP [pieces.json: one per front]
-    DART_X0, DART_X1, DART_TOP = 0.098, 0.090, 1.33
-    dart_x = DART_X0 + (DART_X1 - DART_X0) * np.clip((wz - 1.10) / (DART_TOP - 1.10), 0, 1)
-    fade = 1 - tl.smoothstep(DART_TOP - 0.05, DART_TOP, wz)
-    d_dart = np.where((wy > 0.04) & (wz < DART_TOP), np.abs(np.abs(wx) - dart_x) * 1000.0 / np.maximum(fade, 1e-3), 1e3)
-    g_h, g_t = groove(np.minimum(d_seam, d_dart), 0.28, 0.9, 0.30)
-    PH[w_] += g_h
-    PT[w_] *= g_t
-    # bound buttonholes on his left front (MD piece 0), one at each button: horizontal, from BH_IN mm toward the edge
-    # past the button's middle to BH_LEN beyond, BH_H tall: a dark slit between two piped lips, bar-tacked ends
-    bm_ = meshes[names.index("HQM_Buttons")]
-    bco = bm_["co"]
-    bz = np.unique(np.round(bco[:, 2], 3))
-    centres = []
-    for zz in np.sort(bco[:, 2]):
-        if not centres or zz - centres[-1][-1] > 0.02:
-            centres.append([zz])
-        else:
-            centres[-1].append(zz)
-    btn = []
-    for grp in centres:
-        sel = (bco[:, 2] >= min(grp) - 1e-4) & (bco[:, 2] <= max(grp) + 1e-4)
-        btn.append(bco[sel].mean(0))
-    BH_IN, BH_LEN, BH_H, BH_SLIT = 3.0, 22.0, 4.4, 0.8              # r2: 19 mm read as a pin beside the button
-    lf = np.flatnonzero((mdpiece[w_] == 0) & (wy > 0.10))
-    bh_any = np.zeros(len(w_), bool)
-    for c in btn:
-        X = (wx[lf] - c[0]) * 1000.0 + BH_IN                       # mm from the hole's edge-side end, toward his left
-        Y = (wz[lf] - c[2]) * 1000.0
-        inside = (X > -1.5) & (X < BH_LEN + 1.5) & (np.abs(Y) < BH_H / 2 + 1.5)
-        k = lf[inside]
-        Xi, Yi = X[inside], Y[inside]
-        bh_any[k] = True
-        ends = np.minimum(Xi, BH_LEN - Xi)                         # mm in from the nearer end
-        slit = np.exp(-(Yi / BH_SLIT) ** 2) * tl.smoothstep(0.0, 1.2, ends)
-        lips = np.clip(1 - ((np.abs(Yi) - BH_H / 4) / (BH_H / 4)) ** 2, 0, 1) * tl.smoothstep(-1.0, 0.5, ends)
-        rim = np.exp(-(np.clip(np.abs(Yi) - BH_H / 2, 0, None) / 0.6) ** 2) * (np.abs(Yi) > BH_H / 2)
-        tack = np.exp(-(np.minimum(np.abs(Xi), np.abs(BH_LEN - Xi)) / 0.5) ** 2) * (np.abs(Yi) < BH_H / 2)
-        PH[w_[k]] += (0.25 * lips - 0.40 * slit + 0.08 * tack).astype(np.float32)
-        PT[w_[k]] *= ((1 - 0.88 * slit) * (1 - 0.45 * rim) * (1 + 0.12 * lips)).astype(np.float32)
-    # the welts (MD layer 3) are real pieces; their openings are painted: a dark slit along each welt's top on the front,
-    # the welt's own top edge a little proud, and a bar tack at each end
-    welt_faces = np.flatnonzero(wm["mdlayer"] == 3)
-    wv = np.unique(wm["lv"][np.concatenate([wm["tl"][np.isin(wm["tp"], welt_faces)].ravel()])])
-    wco = wm["co"][wv]
-    welt_rep, welt_top = [], {}
-    for sgn in (1, -1):
-        c_ = wco[np.sign(wco[:, 0]) == sgn]
-        if not len(c_):
-            continue
-        x0, x1 = np.abs(c_[:, 0]).min(), np.abs(c_[:, 0]).max()
-        bins = np.linspace(x0, x1, 9)
-        mids, tops, bots = [], [], []
-        for b0, b1 in zip(bins[:-1], bins[1:]):
-            s_ = (np.abs(c_[:, 0]) >= b0) & (np.abs(c_[:, 0]) <= b1)
-            if s_.any():
-                mids.append((b0 + b1) / 2)
-                tops.append(c_[s_, 2].max())
-                bots.append(c_[s_, 2].min())
-        welt_top[sgn] = (mids, tops)
-        sel = np.flatnonzero((np.sign(wx) == sgn) & (wy > 0.05) & (np.abs(wx) > x0 - 0.004) & (np.abs(wx) < x1 + 0.004))
-        ax = np.abs(wx[sel])
-        zt, zb_ = np.interp(ax, mids, tops), np.interp(ax, mids, bots)
-        along = np.minimum(ax - x0, x1 - ax) * 1000.0               # mm in from the nearer end
-        dz = (wz[sel] - zt) * 1000.0                                  # mm above the welt's top
-        on_body = mdlayer[w_[sel]] == 0
-        slit = np.exp(-((dz - 0.6) / 0.7) ** 2) * tl.smoothstep(0.0, 1.5, along)
-        tack = np.exp(-(np.abs(along) / 0.6) ** 2) * (wz[sel] > zb_ - 0.001) * (wz[sel] < zt + 0.002)
-        PH[w_[sel]] += (-0.30 * slit + 0.08 * tack).astype(np.float32)
-        PT[w_[sel]] *= ((1 - 0.75 * slit) * (1 + 0.20 * tack)).astype(np.float32)
-        welt_rep.append(dict(side="his left" if sgn > 0 else "his right", x_mm=[round(x0 * 1000), round(x1 * 1000)],
-                             top_z=[round(float(min(tops)), 4), round(float(max(tops)), 4)]))
-    # the welt pieces themselves: their top edge rolled, a little lighter
-    wl = np.flatnonzero(wc & (mdlayer == 3))
-    if len(wl):
-        zt_w = np.zeros(len(wl))
-        for sgn, (mids, tops) in welt_top.items():
-            s_ = np.sign(P[wl, 0]) == sgn
-            zt_w[s_] = np.interp(np.abs(P[wl[s_], 0]), mids, tops)
-        top = np.exp(-(((zt_w - P[wl, 2]) * 1000.0 - 0.8) / 0.8) ** 2)
-        PH[wl] += (0.15 * top).astype(np.float32)
-        PT[wl] *= (1 + 0.12 * top).astype(np.float32)
-    # the piped edges (the MD edge band, layer 2) a little deeper in tone than the cloth, so they read as a separate
-    # piping as the source's do, and a row of stitching 3 mm inside them on the fronts and back
-    eb = np.flatnonzero(wc & (mdlayer == 2))
-    PT[eb] *= 0.82
-    d_out, _ = free_edge_dist("HQM_Waistcoat", faces=np.flatnonzero(wm["mdlayer"] == 0), radius=0.012)
-    d_e = np.where(d_seam > 3.0, d_out[w_], 1e3)                  # the outline, not the seams between pieces
-    th, ho = tl.stitch(d_e, (wx + wz) * 1000.0 + np.abs(wy) * 1000.0, 3.0, 2.8, 0.5)
-    PH[w_] += 0.05 * th - 0.03 * ho - 0.08 * np.exp(-((d_e - 3.0) / 0.9) ** 2) * (1 - th)
-    PT[w_] *= (1 + 0.30 * th) * (1 - 0.30 * ho)
-    rep["waistcoat"] = dict(buttons=[[round(float(v), 4) for v in c] for c in btn], buttonholes=int(bh_any.sum()),
-                            seam_texels=int((d_seam < 1.5).sum()), dart_texels=int((d_dart < 1.5).sum()), welts=welt_rep)
-    log("waistcoat", json.dumps(rep["waistcoat"]), "%.0f s" % (time.time() - T0))
+    if "HQM_Waistcoat" in names:                       # 1.0.0.47's top (moved to v1_1047_HQM_Top for 1.0.0.48)
+        # ---- the waistcoat: seams where its MD pieces meet (sides, shoulders, centre back), a dart down each front, bound
+        # buttonholes on his left front, the welt pockets' openings and bar tacks
+        wm = meshes[names.index("HQM_Waistcoat")]
+        outer = np.flatnonzero(wm["mdlayer"] == 0)
+        smp = {}
+        for pc in range(4):
+            fs = outer[wm["mdpiece"][outer] == pc]
+            polys = tl.lines_of(wm, tl.edge_kinds(wm, faces=fs), lambda kind, r1, r2, mid, d: kind == "free")
+            smp[pc] = tl.line_samples(polys, 0.001)
+        # no centre-back seam: the back is cut on the fold (the user, 2026-12-10); pieces 2 and 3 meet there unmarked
+        PART = {0: (2,), 1: (3,), 2: (0,), 3: (1,)}
+        w_ = np.flatnonzero(wc & (mdlayer == 0))
+        d_seam = np.full(len(w_), 1e3)
+        for pc, qs in PART.items():
+            s_ = np.flatnonzero(mdpiece[w_] == pc)
+            for q in qs:
+                d, _, _ = tl.kd_near(smp[q], P[w_[s_]], 0.01)
+                d_seam[s_] = np.minimum(d_seam[s_], np.where(np.isfinite(d), d * 1000.0, 1e3))
+        wx, wy, wz = P[w_, 0], P[w_, 1], P[w_, 2]
+        # darts: one down each front from the hem, through the pocket, fading out at DART_TOP [pieces.json: one per front]
+        DART_X0, DART_X1, DART_TOP = 0.098, 0.090, 1.33
+        dart_x = DART_X0 + (DART_X1 - DART_X0) * np.clip((wz - 1.10) / (DART_TOP - 1.10), 0, 1)
+        fade = 1 - tl.smoothstep(DART_TOP - 0.05, DART_TOP, wz)
+        d_dart = np.where((wy > 0.04) & (wz < DART_TOP), np.abs(np.abs(wx) - dart_x) * 1000.0 / np.maximum(fade, 1e-3), 1e3)
+        g_h, g_t = groove(np.minimum(d_seam, d_dart), 0.28, 0.9, 0.30)
+        PH[w_] += g_h
+        PT[w_] *= g_t
+        # bound buttonholes on his left front (MD piece 0), one at each button: horizontal, from BH_IN mm toward the edge
+        # past the button's middle to BH_LEN beyond, BH_H tall: a dark slit between two piped lips, bar-tacked ends
+        bm_ = meshes[names.index("HQM_Buttons")]
+        bco = bm_["co"]
+        bz = np.unique(np.round(bco[:, 2], 3))
+        centres = []
+        for zz in np.sort(bco[:, 2]):
+            if not centres or zz - centres[-1][-1] > 0.02:
+                centres.append([zz])
+            else:
+                centres[-1].append(zz)
+        btn = []
+        for grp in centres:
+            sel = (bco[:, 2] >= min(grp) - 1e-4) & (bco[:, 2] <= max(grp) + 1e-4)
+            btn.append(bco[sel].mean(0))
+        BH_IN, BH_LEN, BH_H, BH_SLIT = 3.0, 22.0, 4.4, 0.8              # r2: 19 mm read as a pin beside the button
+        lf = np.flatnonzero((mdpiece[w_] == 0) & (wy > 0.10))
+        bh_any = np.zeros(len(w_), bool)
+        for c in btn:
+            X = (wx[lf] - c[0]) * 1000.0 + BH_IN                       # mm from the hole's edge-side end, toward his left
+            Y = (wz[lf] - c[2]) * 1000.0
+            inside = (X > -1.5) & (X < BH_LEN + 1.5) & (np.abs(Y) < BH_H / 2 + 1.5)
+            k = lf[inside]
+            Xi, Yi = X[inside], Y[inside]
+            bh_any[k] = True
+            ends = np.minimum(Xi, BH_LEN - Xi)                         # mm in from the nearer end
+            slit = np.exp(-(Yi / BH_SLIT) ** 2) * tl.smoothstep(0.0, 1.2, ends)
+            lips = np.clip(1 - ((np.abs(Yi) - BH_H / 4) / (BH_H / 4)) ** 2, 0, 1) * tl.smoothstep(-1.0, 0.5, ends)
+            rim = np.exp(-(np.clip(np.abs(Yi) - BH_H / 2, 0, None) / 0.6) ** 2) * (np.abs(Yi) > BH_H / 2)
+            tack = np.exp(-(np.minimum(np.abs(Xi), np.abs(BH_LEN - Xi)) / 0.5) ** 2) * (np.abs(Yi) < BH_H / 2)
+            PH[w_[k]] += (0.25 * lips - 0.40 * slit + 0.08 * tack).astype(np.float32)
+            PT[w_[k]] *= ((1 - 0.88 * slit) * (1 - 0.45 * rim) * (1 + 0.12 * lips)).astype(np.float32)
+        # the welts (MD layer 3) are real pieces; their openings are painted: a dark slit along each welt's top on the front,
+        # the welt's own top edge a little proud, and a bar tack at each end
+        welt_faces = np.flatnonzero(wm["mdlayer"] == 3)
+        wv = np.unique(wm["lv"][np.concatenate([wm["tl"][np.isin(wm["tp"], welt_faces)].ravel()])])
+        wco = wm["co"][wv]
+        welt_rep, welt_top = [], {}
+        for sgn in (1, -1):
+            c_ = wco[np.sign(wco[:, 0]) == sgn]
+            if not len(c_):
+                continue
+            x0, x1 = np.abs(c_[:, 0]).min(), np.abs(c_[:, 0]).max()
+            bins = np.linspace(x0, x1, 9)
+            mids, tops, bots = [], [], []
+            for b0, b1 in zip(bins[:-1], bins[1:]):
+                s_ = (np.abs(c_[:, 0]) >= b0) & (np.abs(c_[:, 0]) <= b1)
+                if s_.any():
+                    mids.append((b0 + b1) / 2)
+                    tops.append(c_[s_, 2].max())
+                    bots.append(c_[s_, 2].min())
+            welt_top[sgn] = (mids, tops)
+            sel = np.flatnonzero((np.sign(wx) == sgn) & (wy > 0.05) & (np.abs(wx) > x0 - 0.004) & (np.abs(wx) < x1 + 0.004))
+            ax = np.abs(wx[sel])
+            zt, zb_ = np.interp(ax, mids, tops), np.interp(ax, mids, bots)
+            along = np.minimum(ax - x0, x1 - ax) * 1000.0               # mm in from the nearer end
+            dz = (wz[sel] - zt) * 1000.0                                  # mm above the welt's top
+            on_body = mdlayer[w_[sel]] == 0
+            slit = np.exp(-((dz - 0.6) / 0.7) ** 2) * tl.smoothstep(0.0, 1.5, along)
+            tack = np.exp(-(np.abs(along) / 0.6) ** 2) * (wz[sel] > zb_ - 0.001) * (wz[sel] < zt + 0.002)
+            PH[w_[sel]] += (-0.30 * slit + 0.08 * tack).astype(np.float32)
+            PT[w_[sel]] *= ((1 - 0.75 * slit) * (1 + 0.20 * tack)).astype(np.float32)
+            welt_rep.append(dict(side="his left" if sgn > 0 else "his right", x_mm=[round(x0 * 1000), round(x1 * 1000)],
+                                 top_z=[round(float(min(tops)), 4), round(float(max(tops)), 4)]))
+        # the welt pieces themselves: their top edge rolled, a little lighter
+        wl = np.flatnonzero(wc & (mdlayer == 3))
+        if len(wl):
+            zt_w = np.zeros(len(wl))
+            for sgn, (mids, tops) in welt_top.items():
+                s_ = np.sign(P[wl, 0]) == sgn
+                zt_w[s_] = np.interp(np.abs(P[wl[s_], 0]), mids, tops)
+            top = np.exp(-(((zt_w - P[wl, 2]) * 1000.0 - 0.8) / 0.8) ** 2)
+            PH[wl] += (0.15 * top).astype(np.float32)
+            PT[wl] *= (1 + 0.12 * top).astype(np.float32)
+        # the piped edges (the MD edge band, layer 2) a little deeper in tone than the cloth, so they read as a separate
+        # piping as the source's do, and a row of stitching 3 mm inside them on the fronts and back
+        eb = np.flatnonzero(wc & (mdlayer == 2))
+        PT[eb] *= 0.82
+        d_out, _ = free_edge_dist("HQM_Waistcoat", faces=np.flatnonzero(wm["mdlayer"] == 0), radius=0.012)
+        d_e = np.where(d_seam > 3.0, d_out[w_], 1e3)                  # the outline, not the seams between pieces
+        th, ho = tl.stitch(d_e, (wx + wz) * 1000.0 + np.abs(wy) * 1000.0, 3.0, 2.8, 0.5)
+        PH[w_] += 0.05 * th - 0.03 * ho - 0.08 * np.exp(-((d_e - 3.0) / 0.9) ** 2) * (1 - th)
+        PT[w_] *= (1 + 0.30 * th) * (1 - 0.30 * ho)
+        rep["waistcoat"] = dict(buttons=[[round(float(v), 4) for v in c] for c in btn], buttonholes=int(bh_any.sum()),
+                                seam_texels=int((d_seam < 1.5).sum()), dart_texels=int((d_dart < 1.5).sum()), welts=welt_rep)
+        log("waistcoat", json.dumps(rep["waistcoat"]), "%.0f s" % (time.time() - T0))
 
-    # ---- the shirt: every outline a soft fold (a seam or a turned edge), the cuffs topstitched; the free edges also
-    # fade the painted wrinkles (below)
-    d_shirt, _ = free_edge_dist("HQM_Shirt")
-    s_ = np.flatnonzero(is_("HQM_Shirt"))
-    ax_ = np.abs(P[s_, 0])
-    keep = (ax_ > 0.60) | (ax_ < 0.22)        # r2: not where Larian's upper and lower sleeve meet mid-forearm ("no shirt has a seam there")
-    g_h, g_t = groove(d_shirt[s_], 0.20, 0.9, 0.25)
-    PH[s_] += g_h * keep
-    PT[s_] *= np.where(keep, g_t, 1.0).astype(np.float32)
-    cuff = np.abs(P[s_, 0]) > 0.61
-    th, hole = tl.stitch(d_shirt[s_], (P[s_, 1] + P[s_, 2]) * 1000.0, 4.0, 2.6, 0.45)
-    th, hole = th * cuff, hole * cuff
-    PH[s_] += 0.05 * th - 0.03 * hole
-    PT[s_] *= (1 + 0.30 * th) * (1 - 0.25 * hole)
-    # ---- the stock: opens at the back (the jabot is sewn to its front ends), closed by two hooks and bars, painted:
-    # the slit at the centre back and two hooks across it [the brief, 2026-12-09; sizes mine]. r2: black japanned
-    # hooks, as period stocks used, in relief and gloss on the black (no dye change): in gold at 1.4 texels a mm their
-    # outlines stair-stepped ("gold blocks ... read as stickers", the reviewer)
-    st = np.flatnonzero(is_("HQM_Collar"))
-    sx, sy, sz = P[st, 0] * 1000.0, P[st, 1], P[st, 2] * 1000.0
-    back = (sy < -0.05) & (N[st, 1] < -0.3)                        # the outside at the back
-    z_lo, z_hi = float(sz[back].min()), float(sz[back].max())
-    HOOK_W, HOOK_H = 10.0, 3.4
-    hooks = np.zeros(len(st), bool)
-    hook_z = [z_lo + (z_hi - z_lo) * f for f in (0.32, 0.70)]
-    for hz in hook_z:
-        # the hook's bar across the slit, rounded ends, and its bill turned back at his left end
-        r_ = np.hypot(np.clip(np.abs(sx) - (HOOK_W / 2 - HOOK_H / 2), 0, None), sz - hz) / (HOOK_H / 2)
-        bill = np.hypot(sx - (HOOK_W / 2 - 0.6), (sz - hz) - 0.9) / 1.3
-        e = np.minimum(r_, bill)
-        on = back & (e < 1.15)
-        hooks |= on
-        dome = tl.smoothstep(1.15, 0.6, e)
-        PH[st[on]] += (0.30 * dome[on]).astype(np.float32)
-        MO[st[on]] = (0.85 * dome[on]).astype(np.float32)
-        RO[st[on]] = (0.85 - 0.50 * dome[on]).astype(np.float32)
-        hs = back & ~on & (sz < hz) & (np.abs(sx) < HOOK_W / 2 + 1) & (sz > hz - HOOK_H / 2 - 2.0)
-        PT[st[hs]] *= 0.65                                         # its shadow below it
-    slit = np.exp(-(sx / 0.45) ** 2) * back * ~hooks
-    PH[st] += (-0.25 * slit).astype(np.float32)
-    PT[st] *= (1 - 0.70 * slit).astype(np.float32)
-    rep["stock"] = dict(z_mm=[round(z_lo, 1), round(z_hi, 1)], hook_z_mm=[round(v, 1) for v in hook_z], hook_texels=int(hooks.sum()),
-                        slit_texels=int((slit > 0.5).sum()))
-    # ---- the jabot: its free edges a narrow rolled hem, a little proud and lighter
-    d_jab, _ = free_edge_dist("HQM_Cravat")
-    j_ = np.flatnonzero(is_("HQM_Cravat"))
-    hem = np.exp(-((d_jab[j_] - 0.8) / 0.9) ** 2)
-    PH[j_] += (0.20 * hem).astype(np.float32)
-    PT[j_] *= (1 + 0.30 * hem).astype(np.float32)
+    if "HQM_Shirt" in names:                       # 1.0.0.47's top (moved to v1_1047_HQM_Top for 1.0.0.48)
+        # ---- the shirt: every outline a soft fold (a seam or a turned edge), the cuffs topstitched; the free edges also
+        # fade the painted wrinkles (below)
+        d_shirt, _ = free_edge_dist("HQM_Shirt")
+        s_ = np.flatnonzero(is_("HQM_Shirt"))
+        ax_ = np.abs(P[s_, 0])
+        keep = (ax_ > 0.60) | (ax_ < 0.22)        # r2: not where Larian's upper and lower sleeve meet mid-forearm ("no shirt has a seam there")
+        g_h, g_t = groove(d_shirt[s_], 0.20, 0.9, 0.25)
+        PH[s_] += g_h * keep
+        PT[s_] *= np.where(keep, g_t, 1.0).astype(np.float32)
+        cuff = np.abs(P[s_, 0]) > 0.61
+        th, hole = tl.stitch(d_shirt[s_], (P[s_, 1] + P[s_, 2]) * 1000.0, 4.0, 2.6, 0.45)
+        th, hole = th * cuff, hole * cuff
+        PH[s_] += 0.05 * th - 0.03 * hole
+        PT[s_] *= (1 + 0.30 * th) * (1 - 0.25 * hole)
+    if "HQM_Collar" in names:                       # 1.0.0.47's top (moved to v1_1047_HQM_Top for 1.0.0.48)
+        # ---- the stock: opens at the back (the jabot is sewn to its front ends), closed by two hooks and bars, painted:
+        # the slit at the centre back and two hooks across it [the brief, 2026-12-09; sizes mine]. r2: black japanned
+        # hooks, as period stocks used, in relief and gloss on the black (no dye change): in gold at 1.4 texels a mm their
+        # outlines stair-stepped ("gold blocks ... read as stickers", the reviewer)
+        st = np.flatnonzero(is_("HQM_Collar"))
+        sx, sy, sz = P[st, 0] * 1000.0, P[st, 1], P[st, 2] * 1000.0
+        back = (sy < -0.05) & (N[st, 1] < -0.3)                        # the outside at the back
+        z_lo, z_hi = float(sz[back].min()), float(sz[back].max())
+        HOOK_W, HOOK_H = 10.0, 3.4
+        hooks = np.zeros(len(st), bool)
+        hook_z = [z_lo + (z_hi - z_lo) * f for f in (0.32, 0.70)]
+        for hz in hook_z:
+            # the hook's bar across the slit, rounded ends, and its bill turned back at his left end
+            r_ = np.hypot(np.clip(np.abs(sx) - (HOOK_W / 2 - HOOK_H / 2), 0, None), sz - hz) / (HOOK_H / 2)
+            bill = np.hypot(sx - (HOOK_W / 2 - 0.6), (sz - hz) - 0.9) / 1.3
+            e = np.minimum(r_, bill)
+            on = back & (e < 1.15)
+            hooks |= on
+            dome = tl.smoothstep(1.15, 0.6, e)
+            PH[st[on]] += (0.30 * dome[on]).astype(np.float32)
+            MO[st[on]] = (0.85 * dome[on]).astype(np.float32)
+            RO[st[on]] = (0.85 - 0.50 * dome[on]).astype(np.float32)
+            hs = back & ~on & (sz < hz) & (np.abs(sx) < HOOK_W / 2 + 1) & (sz > hz - HOOK_H / 2 - 2.0)
+            PT[st[hs]] *= 0.65                                         # its shadow below it
+        slit = np.exp(-(sx / 0.45) ** 2) * back * ~hooks
+        PH[st] += (-0.25 * slit).astype(np.float32)
+        PT[st] *= (1 - 0.70 * slit).astype(np.float32)
+        rep["stock"] = dict(z_mm=[round(z_lo, 1), round(z_hi, 1)], hook_z_mm=[round(v, 1) for v in hook_z], hook_texels=int(hooks.sum()),
+                            slit_texels=int((slit > 0.5).sum()))
+    if "HQM_Cravat" in names:                       # 1.0.0.47's top (moved to v1_1047_HQM_Top for 1.0.0.48)
+        # ---- the jabot: its free edges a narrow rolled hem, a little proud and lighter
+        d_jab, _ = free_edge_dist("HQM_Cravat")
+        j_ = np.flatnonzero(is_("HQM_Cravat"))
+        hem = np.exp(-((d_jab[j_] - 0.8) / 0.9) ** 2)
+        PH[j_] += (0.20 * hem).astype(np.float32)
+        PT[j_] *= (1 + 0.30 * hem).astype(np.float32)
     # 1.0.0.29: no glossy hem; the jabot is matte all over (the user, 2026-12-10). Was SATIN_ROUGH - 0.12.
     # ---- the belt (as modelled): its punched holes on the tip, from the prong's toward the first loop [pieces.json:
     # 35 mm belt, 5 holes; pitch mine], measured round the waist (arc length about the vertical axis) and across
@@ -555,6 +665,157 @@ if ITEM == "suit":
                          ink_x_mm=[round(float(Xb[ink > 0.5].min()), 1), round(float(Xb[ink > 0.5].max()), 1)] if (ink > 0.5).any() else None)
     rep["badge"] = badge_rep
     log("badge", json.dumps(badge_rep))
+
+    # ---- 1.0.0.48: Lady Whitburn's frock coat (Larian's HUM_M_CLT_MiddleClass_Body_A_2, lengthened to the knee), worn
+    # over the trousers in place of 1.0.0.47's shirt, waistcoat and cravat: HQM_WBCoat (the top, sleeves, cuffs, flaps,
+    # lapels, the waistcoat fronts and shirt front, the belt), HQM_WBShell (the skirt: shell, lining, vent underlap and
+    # bindings), HQM_WBCollar (the shirt's stand collar), HQM_WBJabot. Each piece's FACE attribute HQM_Region is its part's
+    # index into the object's "part_names". The coat is the Motley's purple satin, every edge bound in its gold, the
+    # motley's diamonds (0.6 of the trousers') on the lapels, cuffs and shoulder flaps, the waistcoat in the gold lame.
+    # No painted wrinkles yet: there are no paint-overs of the coat.
+    WB = [nm for nm in names if "part_names" in bpy.data.objects[nm]]
+    wb_rep = None
+    if WB:
+        PART_MAT = dict(
+            coat_shell="purple", sleeve="purple", back_yoke="purple", collar="purple", lapel="purple",
+            shoulder_flap="purple", cuff="purple", coat_vent_underlap="purple",       # self fabric, both faces
+            front_edge_binding="stripe", hem_binding="stripe", side_slit_binding="stripe", vent_binding="stripe",
+            lapel_binding="stripe", cuff_binding="stripe", back_yoke_binding="stripe", shoulder_flap_trim="stripe",
+            waistcoat_binding="stripe", waistcoat="goldleath", waistcoat_button="goldmetal", cuff_button="goldmetal",
+            buckle="goldmetal", shirt_front="shirt", shirt_collar_band="shirt", stand_collar="shirt", jabot="jabot",
+            belt="blackleath", belt_loop="blackleath", coat_lining="vestback")
+        tside = np.zeros(n, np.int8)                             # his left (+1) or right (-1), by the face's centre
+        for nm in WB:
+            m = meshes[names.index(nm)]
+            sel = np.flatnonzero(is_(nm))
+            part[sel] = np.array(list(bpy.data.objects[nm]["part_names"]))[region[sel]]
+            tside[sel] = np.where(face_centres(m)[face[sel], 0] >= 0, 1, -1)
+        missing = sorted(set(part[part != ""].tolist()) - set(PART_MAT))
+        assert not missing, f"Whitburn parts with no material: {missing}"
+        for k, key in PART_MAT.items():
+            mat[part == k] = key
+
+        def pfaces(nm, pt, sgn):
+            m = meshes[names.index(nm)]
+            fs = m["region"] == list(bpy.data.objects[nm]["part_names"]).index(pt)
+            return np.flatnonzero(fs & ((face_centres(m)[:, 0] >= 0) == (sgn > 0)))
+
+        # the diamonds: the trousers' [pack: 6 x 10 cm] at 0.6 (the brief, 2026-12-10), lines, ridge and shadow likewise
+        DW, DH = 0.6 * 60.0, 0.6 * 100.0
+        D_LINE, D_LIFT, D_SHADE = 0.6 * LINE_W, 0.6 * 0.30, 0.6 * 1.6
+        wb_rep = dict(diamond_mm=[DW, DH], line_mm=round(D_LINE, 2), frames={})
+        co_ = "HQM_WBCoat"
+        arm = J("Elbow_L") - J("Shoulder_L")
+        # lapels and shoulder flaps: each side's piece unwrapped on its own (its own surface frame), the lapel's length
+        # up its sheet, the flap's along the arm (it hangs down the arm in game); a diamond's middle on the piece's middle
+        for pt, tall, across in (("lapel", lambda s: (0.0, 0.0, 1.0), lambda s: (float(s), 0.0, 0.0)),
+                                 ("shoulder_flap", lambda s: (s * arm[0], arm[1], arm[2]), lambda s: (0.0, 1.0, 0.0))):
+            for sgn in (1, -1):
+                fs = pfaces(co_, pt, sgn)
+                sel = np.flatnonzero(is_(co_) & (part == pt) & (tside == sgn))
+                if not len(fs) or not len(sel):
+                    continue
+                X, info = flat_frame(co_, fs, tall(sgn), across(sgn))
+                uv_ = at_texels(co_, sel, X)
+                assert np.isfinite(uv_).all(), (pt, sgn)
+                u0, v0 = np.median(uv_, 0)
+                blk, ln, _ = motley(sel, (uv_[:, 0] - u0) / DW + 0.5, (uv_[:, 1] - v0) / DH, math.hypot(1 / DW, 1 / DH),
+                                    D_LINE, D_LIFT, D_SHADE)
+                info.update(size_mm=[round(float(np.ptp(uv_[:, 0])), 1), round(float(np.ptp(uv_[:, 1])), 1)],
+                            texels=dict(purple=int((~blk & ~ln).sum()), black=int((blk & ~ln).sum()), lines=int(ln.sum())))
+                wb_rep["frames"][f"{pt} {'his left' if sgn > 0 else 'his right'}"] = info
+        # the cuffs: rings round the forearm (the rig's elbow to wrist), a whole number of diamonds round, as the trousers
+        elb, wri = J("Elbow_L"), J("Wrist_L")
+        mc = meshes[names.index(co_)]
+        for sgn in (1, -1):
+            fs = pfaces(co_, "cuff", sgn)
+            sel = np.flatnonzero(is_(co_) & (part == "cuff") & (tside == sgn))
+            if not len(fs) or not len(sel):
+                continue
+            vs = np.unique(np.concatenate([mc["lv"][mc["ls"][f]:mc["ls"][f] + mc["lt"][f]] for f in fs]))
+            c0 = mc["co"][vs].mean(0)
+            ax = (wri - elb) * np.array([sgn, 1, 1])
+            ax /= np.linalg.norm(ax)
+            q = P[sel] - c0
+            along = q @ ax
+            rr = q - along[:, None] * ax
+            e1 = np.array([0.0, 1.0, 0.0]) - ax[1] * ax
+            e1 /= np.linalg.norm(e1)
+            e2 = np.cross(ax, e1)
+            phi = np.arctan2(sgn * (rr @ e2), rr @ e1)              # 0 at the front, mirrored on his right
+            rad = np.linalg.norm(rr, axis=1)
+            R0 = float(np.median(rad)) * 1000.0
+            NC = max(4, int(round(2 * math.pi * R0 / DW)))
+            Wc = 2 * math.pi * R0 / NC
+            Hc = Wc * DH / DW
+            g = np.hypot(NC / (2 * math.pi * np.maximum(rad, 0.01) * 1000.0), 1 / Hc)
+            blk, ln, _ = motley(sel, NC * phi / (2 * math.pi) + 0.5, along * 1000.0 / Hc, g, D_LINE, D_LIFT, D_SHADE)
+            wb_rep["frames"][f"cuff {'his left' if sgn > 0 else 'his right'}"] = dict(
+                radius_mm=round(R0, 1), columns=NC, diamond_mm=[round(Wc, 1), round(Hc, 1)],
+                length_mm=round(float(np.ptp(along)) * 1000.0, 1),
+                texels=dict(purple=int((~blk & ~ln).sum()), black=int((blk & ~ln).sum()), lines=int(ln.sum())))
+        # where two parts meet (a binding on the cloth, the collar on the lapel): a fine sewn line
+        for nm in WB:
+            m = meshes[names.index(nm)]
+            polys = tl.lines_of(m, tl.edge_kinds(m), lambda kind, r1, r2, mid, d: kind == "border")
+            if not polys:
+                continue
+            sel = np.flatnonzero(is_(nm) & (mat != "goldmetal"))
+            d, s_arc, _ = tl.kd_near(tl.line_samples(polys, 0.001), P[sel], 0.006)
+            dmm_ = np.where(np.isfinite(d), d * 1000.0, 1e3)
+            g_h, g_t = groove(dmm_, 0.15, 0.7, 0.20)
+            PH[sel] += g_h.astype(np.float32)
+            PT[sel] *= g_t.astype(np.float32)
+            if USE_WEAR and OPT.get("stitch") != "0":
+                # 1.0.0.49: a row of topstitching on the coat's plain cloth beside each binding, the thread a self colour
+                # a little lighter, sunk in a faint channel (the black-shirt lesson: thread alone barely shows) [2.4 mm
+                # in, 3.0 mm pitch: mine]. Measured from the bindings' own edges only (r1 ran it along every border of
+                # the mesh, and a row of dots showed mid-panel); not on the diamond pieces, so their lines stay whole.
+                pn_ = list(bpy.data.objects[nm]["part_names"])
+                bnd = [i for i, p_ in enumerate(pn_) if "binding" in p_ or "trim" in p_]
+                bf_ = np.flatnonzero(np.isin(m["region"], bnd))
+                spolys = tl.lines_of(m, tl.edge_kinds(m, faces=bf_), lambda kind, r1, r2, mid, d: kind == "free") if len(bf_) else []
+                plain = np.isin(part[sel], ("coat_shell", "sleeve", "back_yoke", "collar", "coat_vent_underlap")) & (mat[sel] == "purple")
+                if not spolys or not plain.any():
+                    continue
+                d2, s_arc, _ = tl.kd_near(tl.line_samples(spolys, 0.001), P[sel], 0.006)
+                d2 = np.where(np.isfinite(d2) & plain, d2 * 1000.0, 1e3)
+                th, ho = tl.stitch(d2, s_arc * 1000.0, 2.4, 3.0, 0.5)
+                dmm_ = d2
+                PH[sel] += (0.04 * th - 0.03 * ho - 0.06 * np.exp(-((dmm_ - 2.4) / 0.8) ** 2) * plain * (1 - th)).astype(np.float32)
+                PT[sel] *= ((1 + 0.45 * th) * (1 - 0.30 * ho)).astype(np.float32)
+        # the lining: black (Custom_2, the old waistcoat back's channel) but for a self-fabric purple facing FACING mm wide
+        # along its edges at the fronts, the side slits and the vent, so no dark wedge shows where they open [60 mm: the
+        # brief]; the facing's seam onto the lining a fine sewn line. r2: the hem too (a turned-up hem, as a tailor faces
+        # it): in r1 the lining showed black at the hem's corners, where the hem binding runs up the slits' and the
+        # fronts' curved corners (whitburn-1048 wb_slit_q, wb_hem_low). Every lining edge but its top at the waist.
+        FACING = 60.0
+        sh = "HQM_WBShell"
+        if sh in names:
+            ms = meshes[names.index(sh)]
+            pns = list(bpy.data.objects[sh]["part_names"])
+            lf = np.flatnonzero(ms["region"] == pns.index("coat_lining"))
+            smp = tl.line_samples(tl.lines_of(ms, tl.edge_kinds(ms, faces=lf), lambda kind, r1, r2, mid, d: kind == "free"), 0.001)
+            bf = np.flatnonzero(np.isin(ms["region"], [pns.index(k) for k in ("front_edge_binding", "side_slit_binding", "vent_binding", "hem_binding")]))
+            bv = np.unique(np.concatenate([ms["lv"][ms["ls"][f]:ms["ls"][f] + ms["lt"][f]] for f in bf]))
+            bco = ms["co"][bv]
+            bsmp = (bco, np.zeros(len(bco)), np.zeros_like(bco), np.zeros(len(bco), np.int64), np.zeros(len(bco), np.int64))
+            db, _, _ = tl.kd_near(bsmp, smp[0], 0.012)
+            keep_ = np.isfinite(db)
+            smp = tuple(x[keep_] for x in smp)
+            li = np.flatnonzero(part == "coat_lining")
+            d, _, _ = tl.kd_near(smp, P[li], FACING / 1000.0 + 0.01)
+            dmm = np.where(np.isfinite(d), d * 1000.0, 1e3)
+            mat[li[dmm < FACING]] = "purple"
+            g_h, g_t = groove(np.abs(dmm - FACING), 0.15, 0.7, 0.20)
+            PH[li] += g_h.astype(np.float32)
+            PT[li] *= g_t.astype(np.float32)
+            wb_rep["lining"] = dict(edge_samples=int(keep_.sum()), of=int(len(keep_)), facing_mm=FACING,
+                                    facing_texels=int((dmm < FACING).sum()), black_texels=int((dmm >= FACING).sum()))
+        wb_rep["parts"] = {k: dict(texels=int((part == k).sum()), mats={mm_: int(((part == k) & (mat == mm_)).sum()) for mm_ in sorted(set(mat[part == k].tolist()))})
+                           for k in sorted(set(part[part != ""].tolist()))}
+        log("whitburn", json.dumps({k: v for k, v in wb_rep.items() if k != "parts"}), "%.0f s" % (time.time() - T0))
+    rep["whitburn"] = wb_rep
 
 # ================================================================================================= the boots
 if ITEM == "boots":
@@ -746,6 +1007,36 @@ for key in sorted(set(mat.tolist())):
         rough[sel] += 0.07 * grain[sel] + 0.04 * fine[sel]
         H[sel] = 0.004 * fine[sel] if M.get("metal") else 0.03 * grain[sel] + 0.012 * fine[sel]
 log("materials", {k: int((mat == k).sum()) for k in sorted(set(mat.tolist()))}, "%.0f s" % (time.time() - T0))
+
+# 1.0.0.49: Body Type 2's own swatches (BT2_SW) in place of the shared ones: the coat's wool-silk satin, the trousers'
+# silk satin (and the lining's), the shirt's and jabot's cotton lawn, the waistcoat's lame, the black leather, and the
+# hardware's gilded brass over its aged metal. Each gives luminance only (its colour is the dye's), relief and a little
+# roughness, read in world space from three sides.
+sw_rep = {}
+if USE_WEAR:
+    on_tr = is_("HQM_Trousers")
+    SW_USE = [("trouser", np.isin(mat, ("purple", "black")) & on_tr), ("coat", np.isin(mat, ("purple", "black")) & ~on_tr),
+              ("trouser", mat == "vestback"), ("cotton", np.isin(mat, ("shirt", "cravat", "jabot"))),
+              ("lame", mat == "goldleath"), ("leather", mat == "blackleath"), ("metal", mat == "goldmetal")]
+    for k, s_ in SW_USE:
+        sel = np.flatnonzero(s_)
+        if not len(sel):
+            continue
+        tile, amp, relief, ramp = BT2_SW[k]
+        img, mean = swatch("bt2-" + k, WEAR / f"swatch-{k}.png")
+        s = triplanar(img, mm[sel], N[sel], tile, img.shape[0] + FADE_PX)
+        l_ = np.clip(s[:, :3], 0, None) @ LUM.astype(np.float32)
+        if k == "metal":                                         # over the aged metal: its tone and roughness vary
+            tone[sel] *= (1 + amp * (l_ - 1)).astype(np.float32)
+            rough[sel] += (ramp * np.clip(-s[:, 3], -2, 2)).astype(np.float32)
+            H[sel] += (relief * s[:, 3]).astype(np.float32)
+        else:
+            base = np.array([MATS[x]["tone"] for x in mat[sel]], np.float32)
+            tone[sel] = base * (1 + amp * (l_ - 1))
+            H[sel] = relief * s[:, 3]
+            rough[sel] = np.array([MATS[x]["rough"] for x in mat[sel]], np.float32) + ramp * np.clip(-s[:, 3], -2, 2)
+        sw_rep[k] = dict(texels=int(len(sel)), tone_factor_p5_95=[round(float(v), 3) for v in np.percentile(1 + amp * (l_ - 1), (5, 95))])
+    log("bt2 swatches", json.dumps(sw_rep), "%.0f s" % (time.time() - T0))
 H += PH
 tone *= PT
 metal = np.where(np.isfinite(MO), MO, metal).astype(np.float32)
@@ -767,6 +1058,7 @@ GROUPS = {
     "vest": (is_("HQM_Waistcoat") & (mdlayer == 0), ("vest_front", "vest_back"), 1, 0.22),
     "legs": (is_("HQM_Trousers") & (region == 10), ("legs_front", "legs_back", "legs_left", "legs_right"), 2, 0.7),
 }
+GROUPS = {g: v for g, v in GROUPS.items() if v[0].any()}        # 1.0.0.48: the shirt and waistcoat are gone (the coat)
 paint_rep = None
 
 
@@ -786,9 +1078,11 @@ if PAINT:
     near = lambda a_, r_: tl.box_blur(a_, max(1, int(round(r_))))    # noqa: E731
     fade_edges = {}
     for nm in ("HQM_Shirt", "HQM_Trousers"):
-        fade_edges[nm] = free_edge_dist(nm, radius=0.02)[0]
-    wcm = meshes[names.index("HQM_Waistcoat")]
-    fade_edges["HQM_Waistcoat"] = free_edge_dist("HQM_Waistcoat", faces=np.flatnonzero(wcm["mdlayer"] == 0), radius=0.02)[0]
+        if nm in names:
+            fade_edges[nm] = free_edge_dist(nm, radius=0.02)[0]
+    if "HQM_Waistcoat" in names:
+        wcm = meshes[names.index("HQM_Waistcoat")]
+        fade_edges["HQM_Waistcoat"] = free_edge_dist("HQM_Waistcoat", faces=np.flatnonzero(wcm["mdlayer"] == 0), radius=0.02)[0]
     for g, (gsel, views, ch, depth) in GROUPS.items():
         ts_ = np.flatnonzero(gsel)
         num, wsum = np.zeros(len(ts_)), np.zeros(len(ts_))
@@ -819,7 +1113,7 @@ if PAINT:
             yy = hgt / 2 - 0.5 + ((P[ts_] - c_) @ u_) * pxm
             inside = (xx > 0) & (xx < wid - 1) & (yy > 0) & (yy < hgt - 1)
             xi, yi = np.clip(np.round(xx).astype(int), 0, wid - 1), np.clip(np.round(yy).astype(int), 0, hgt - 1)
-            seen_ = np.linalg.norm(pos[yi, xi] - P[ts_], axis=1) < 0.008           # this texel is what the pixel shows
+            seen_ = 1 - tl.smoothstep(0.004, 0.010, np.linalg.norm(pos[yi, xi] - P[ts_], axis=1))           # this texel is what the pixel shows
             w = np.clip(N[ts_].astype(np.float64) @ d_, 0, 1) ** 2 * inside * seen_
             num += w * tl.bilinear(wr, xx, yy, wrap=False)
             wsum += w
@@ -840,6 +1134,181 @@ if PAINT:
                                       height_p5_50_95_mm=[round(float(v_), 3) for v_ in np.percentile(scale * band[painted], (5, 50, 95))])
         log("painted", g, json.dumps(paint_rep["groups"][g]), "%.0f s" % (time.time() - T0))
 
+# ---------------------------------------------------------------------------------------------------- 1.0.0.49 painted wear
+# The image model's paint-overs of tools/render_harlequin_m_wear.py's renders (painted-textures.md sections 2 and 6):
+# the lit ones read back as relief (folds and creases, as the trousers' above), the flat ones as tone (rubbing, grime,
+# uneven dye: wear). Each group's pixels are picked by the mask's bit code, and only where the painting still shows cloth
+# (a pixel whose ratio to the render is past e^0.9 is the background or a moved outline; then the pick is eroded 2 px).
+# Each texel takes the views that see it (the position pass) and face it (cos^2). The drawn lines, diamonds and bindings
+# are not in any group, so they stay as drawn. Every number is [mine] unless it says otherwise.
+WEAR_CODE = dict(coat=(1, 0, 0), vest=(0, 1, 0), shirt=(0, 0, 1), jabot=(1, 1, 0), belt=(1, 0, 1), legs=(0, 1, 1), boots=(1, 1, 1))
+WEAR_PARTS = dict(coat=("coat_shell", "sleeve", "back_yoke", "collar", "lapel", "shoulder_flap", "cuff", "coat_vent_underlap"),
+                  vest=("waistcoat",), shirt=("shirt_front", "shirt_collar_band", "stand_collar"), belt=("belt", "belt_loop"))
+CV = ("coat_front", "coat_back", "coat_left", "coat_right")
+AV = ("arm_l_front", "arm_l_back", "arm_r_front", "arm_r_back")
+# relief: group: (views, smooth mm, broad mm, depth p95 mm, crease darkening (k, floor), edge fade mm). The coat's folds
+# smoothed to 4 mm so the skirt's folds of hang stay soft when the cloth swings (the brief), and only what is broader
+# than 150 mm dropped: its folds of hang are 60-100 mm apart, and r1's 60 mm (the trousers') took most of them out. Its
+# depth is set for slope, not height: wide folds need mm of depth to tilt the normals a few degrees. The waistcoat at
+# the 1.0.0.29 depth (0.22, smoothed 4 mm: sharper read as foil on the gold)
+RELIEF = dict(suit=dict(coat=(CV + AV + ("arms_top",), float(OPT.get("coat-smooth", 5.0)), 150.0, float(OPT.get("coat-depth", 1.6)), (0.8, 0.75), None),
+                        vest=(("coat_front", "coat_left", "coat_right"), 4.0, 60.0, 0.22, (0.3, 0.90), (2.0, 8.0)),
+                        shirt=(("coat_front", "coat_left", "coat_right", "arms_top"), 3.0, 60.0, 0.40, (0.8, 0.72), (1.5, 6.0)),
+                        belt=(CV, 2.0, 60.0, 0.25, (0.6, 0.80), (1.0, 4.0))),
+              boots=dict(boots=(("boots_front", "boots_left", "boots_right"), 1.5, 60.0, 0.25, (0.8, 0.75), (1.0, 4.0))))
+# wear: group: (views, tone amplitude, roughness change a log unit (paler = rubbed = smoother), clip of the log ratio).
+# The jabot is in none: the flat front view redrew its outline.
+WEARS = dict(suit=dict(coat=(CV + AV, 1.0, 0.15), vest=(("coat_front", "coat_left", "coat_right"), 0.6, 0.10),
+                       shirt=(("coat_front", "coat_left", "coat_right"), 0.6, 0.10), belt=(CV, 0.8, 0.15),
+                       legs=(("legs_front", "legs_back", "legs_left", "legs_right"), 1.0, 0.15)),
+             boots=dict(boots=(("boots_front", "boots_back", "boots_left", "boots_right", "boots_inner_l", "boots_inner_r"), 0.8, 0.15)))
+if OPT.get("wear-part") == "relief":                            # look-dev: one half alone
+    WEARS = {k: {} for k in WEARS}
+elif OPT.get("wear-part") == "tone":
+    RELIEF = {k: {} for k in RELIEF}
+WEAR_FINE, WEAR_BROAD, WEAR_CLIP = 0.5, 120.0, (-0.5, 0.4)
+OCC_JUMP, OCC_MM = 0.005, 6.0                                    # a depth jump (m) between pixels; the fade beside it (mm)
+wear_rep = None
+
+
+def group_texels(g):
+    if g in WEAR_PARTS:
+        return np.isin(part, WEAR_PARTS[g])
+    return is_(dict(legs="HQM_Trousers", boots="HQM_BootShell")[g])
+
+
+def group_edge_mm(g):
+    """mm from each texel to the outline of the group's own faces, per object (where the group meets anything else)."""
+    out = np.full(n, 1e3, np.float32)
+    for nm in names:
+        m = meshes[names.index(nm)]
+        if g in WEAR_PARTS:
+            if "part_names" not in bpy.data.objects[nm]:
+                continue
+            pn = np.array(list(bpy.data.objects[nm]["part_names"]))
+            fs = np.flatnonzero(np.isin(pn[m["region"]], WEAR_PARTS[g]))
+        else:
+            if nm != dict(legs="HQM_Trousers", boots="HQM_BootShell")[g]:
+                continue
+            fs = np.arange(len(m["ls"]))
+        if len(fs):
+            out = np.minimum(out, free_edge_dist(nm, faces=fs, radius=0.02)[0])
+    return out
+
+
+def read_group(g, views, kind, smooth_mm, broad_mm):
+    """Per texel of group g: the weighted mean over the views of the painting's log ratio to the render, its fine part
+    (smoothed smooth_mm, less the broad_mm mean); and per view its values and weights (for the agreement check)."""
+    cams_ = json.loads((WEAR / "cameras.json").read_text(encoding="utf-8"))["views"]
+    ts_ = np.flatnonzero(group_texels(g))
+    num, wsum = np.zeros(len(ts_)), np.zeros(len(ts_))
+    per, vrep = {}, {}
+
+    def near(a_, r_):
+        """tl.box_blur (wrapping, 2r + 1 wide) by running sums: its cost does not grow with r"""
+        r_ = max(1, int(round(r_)))
+        for ax in (0, 1):
+            c = np.cumsum(np.concatenate([np.take(a_, range(-r_ - 1, 0), ax), a_, np.take(a_, range(0, r_), ax)], ax), ax)
+            a_ = (np.take(c, range(2 * r_ + 1, c.shape[ax]), ax) - np.take(c, range(0, c.shape[ax] - 2 * r_ - 1), ax)) / (2 * r_ + 1)
+        return a_
+    for view in views:
+        cam_ = cams_[view]
+        pxmm = cam_["px_per_mm"]
+        pre = "paint" if kind == "lit" else "flat"
+        base = tl.load_png(WEAR / f"{pre}_{view}.png")[..., :3].astype(np.float64)
+        pnt = tl.load_png(WEAR / f"painted_{'' if kind == 'lit' else 'flat_'}{view}.png")[..., :3].astype(np.float64)
+        msk = tl.load_png(WEAR / f"paint_{view}_mask.png")[..., :3].astype(np.float64)
+        pos = load_exr(WEAR / f"paint_{view}_pos.exr")
+        assert base.shape == pnt.shape == msk.shape, (view, base.shape, pnt.shape, msk.shape)
+        lb, lp = tl.lin(base) @ LUM, tl.lin(pnt) @ LUM
+        is_k = (np.abs(msk - np.array(WEAR_CODE[g])) < 0.5).all(-1)
+        L = np.log(np.clip(lp, 1e-4, None) / np.clip(lb, 1e-4, None))
+        # r6: every weight soft, so the views' blend can't step between neighbouring texels (a step of 0.02 in the band
+        # is invisible as tone but a hard line in the normals at these depths): the outlier cut, the erosion, the
+        # position test and the coverage below are all ramps
+        ok = is_k * (1 - tl.smoothstep(0.7, 1.0, np.abs(L)))
+        ok = tl.smoothstep(0.6, 1.0, near(ok, 2))                         # eroded about 2 px, softly
+        L = L * ok
+        rb, rs = broad_mm * pxmm, smooth_mm * pxmm
+        cov2, covs = near(near(ok, rb), rb), near(near(ok, rs), rs)
+        fine_ = near(near(L, rs), rs) / np.maximum(covs, 1e-5)
+        broad = near(near(L, rb), rb) / np.maximum(cov2, 1e-5)
+        # the broad mean is a mean over the group's own pixels, so a small piece (the belt, the waistcoat's strip) only
+        # needs a few percent of the window (the trousers' 0.15-0.35 zeroed them)
+        wr = (fine_ - broad) * tl.smoothstep(0.5, 0.9, covs) * tl.smoothstep(0.005, 0.03, cov2)
+        hgt, wid = lb.shape
+        c_, r_, u_, d_ = (np.array(cam_[k]) for k in ("centre", "right", "up", "toward"))
+        pxm = pxmm * 1000
+        xx = wid / 2 - 0.5 + ((P[ts_] - c_) @ r_) * pxm
+        yy = hgt / 2 - 0.5 + ((P[ts_] - c_) @ u_) * pxm                 # load_png's rows run from the bottom
+        inside = (xx > 0) & (xx < wid - 1) & (yy > 0) & (yy < hgt - 1)
+        xi, yi = np.clip(np.round(xx).astype(int), 0, wid - 1), np.clip(np.round(yy).astype(int), 0, hgt - 1)
+        seen_ = 1 - tl.smoothstep(0.004, 0.010, np.linalg.norm(pos[yi, xi] - P[ts_], axis=1))
+        # r1: where a view's occlusion boundary (a jump in depth: the shell's edge over the vent, the cuff over the sleeve,
+        # the arm over the chest) crossed the cloth, texels on one side took the painting and those on the other did not,
+        # a hard-edged patch; and the painting's outlines had moved most there. So each view fades out within OCC_MM of
+        # its own depth jumps, and the next view (or nothing) takes over gradually [4 mm jump, 6 mm fade: mine].
+        jump = np.zeros(pos.shape[:2], bool)
+        dv = np.linalg.norm(np.diff(pos, axis=0), axis=-1) > OCC_JUMP
+        dh = np.linalg.norm(np.diff(pos, axis=1), axis=-1) > OCC_JUMP
+        jump[:-1] |= dv
+        jump[1:] |= dv
+        jump[:, :-1] |= dh
+        jump[:, 1:] |= dh
+        occ = 1 - tl.smoothstep(0.0, 0.02, near(jump.astype(np.float64), OCC_MM * pxmm))
+        occ = near(occ, OCC_MM * pxmm / 2)
+        w = (np.clip(N[ts_].astype(np.float64) @ d_, 0, 1) ** 2 * inside * seen_ * np.clip(tl.bilinear(near(ok, 1), xx, yy, wrap=False), 0, 1)
+             * np.clip(tl.bilinear(occ, xx, yy, wrap=False), 0, 1))
+        v_ = tl.bilinear(wr, xx, yy, wrap=False)
+        num += w * v_
+        wsum += w
+        per[view] = (v_, w)
+        vrep[view] = dict(pixels=int(is_k.sum()), kept=round(float(ok.sum() / max(is_k.sum(), 1)), 3), texels_seen=int((w > 0.05).sum()),
+                          log_p5_50_95=[round(float(q), 3) for q in np.percentile(wr[ok > 0], (5, 50, 95))] if ok.any() else None)
+    # agreement: where two views both see a texel well, the correlation of what they read
+    agree = {}
+    vs = list(per)
+    for i in range(len(vs)):
+        for j in range(i + 1, len(vs)):
+            (a, wa), (b, wb) = per[vs[i]], per[vs[j]]
+            both = (wa > 0.25) & (wb > 0.25)
+            if both.sum() > 2000:
+                agree[f"{vs[i]}~{vs[j]}"] = dict(texels=int(both.sum()), r=round(float(np.corrcoef(a[both], b[both])[0, 1]), 3))
+    return ts_, num / (wsum + 0.15), wsum, dict(views=vrep, agreement=agree, unseen=int((wsum < 0.05).sum()), of=int(len(ts_)))
+
+
+if USE_WEAR:
+    wear_rep = dict(relief={}, wear={})
+    for g, (views, sm, broad_mm, depth, (k_, lo_), fade) in RELIEF[ITEM].items():
+        ts_, band, wsum, r_ = read_group(g, views, "lit", sm, broad_mm)
+        if fade:                                                 # r3: not on the coat: Larian's mesh is split in pieces,
+            band = band * tl.smoothstep(*fade, group_edge_mm(g)[ts_])   # and fading at every split drew a valley line
+        if g == "coat":
+            # r7: no relief on the vent's underlap. Its layers lie within a few mm of the shell's flaps, and four tries
+            # (occlusion fade, no edge fade, an orthogonal normal frame, soft weights) left faint straight lines on it;
+            # its edges are hidden under the flaps, so it is left out (the brief: where the views don't agree, leave
+            # it out). It keeps its painted wear.
+            band = np.where(part[ts_] == "coat_vent_underlap", 0.0, band)
+        painted = np.abs(band) > 1e-6
+        scale = depth / max(float(np.percentile(np.abs(band[painted]), 95)), 1e-6)
+        H[ts_] += (scale * band).astype(np.float32)
+        tone[ts_] *= np.clip(np.exp(k_ * np.minimum(band, 0)), lo_, 1.0).astype(np.float32)
+        if OPT.get("debug-band") == g:                           # look-dev: the band as tone, no relief
+            H[ts_] -= (scale * band).astype(np.float32)
+            tone[ts_] = (0.40 * np.exp(3.0 * band)).astype(np.float32)
+        r_.update(depth_p95_mm=depth, mm_per_log=round(scale, 3), height_p5_50_95_mm=[round(float(v_), 3) for v_ in np.percentile(scale * band[painted], (5, 50, 95))])
+        wear_rep["relief"][g] = r_
+        log("relief", g, json.dumps({k: v for k, v in r_.items() if k != "views"}), "%.0f s" % (time.time() - T0))
+    for g, (views, amp, ramp) in WEARS[ITEM].items():
+        ts_, band, wsum, r_ = read_group(g, views, "flat", WEAR_FINE, WEAR_BROAD)
+        band = np.clip(band, *WEAR_CLIP) * tl.smoothstep(0.5, 2.0, group_edge_mm(g)[ts_])
+        f_ = np.exp(amp * band).astype(np.float32)
+        tone[ts_] *= f_
+        rough[ts_] -= (ramp * band).astype(np.float32)
+        r_.update(amp=amp, tone_factor_p1_5_50_95_99=[round(float(v_), 3) for v_ in np.percentile(f_, (1, 5, 50, 95, 99))])
+        wear_rep["wear"][g] = r_
+        log("wear", g, json.dumps({k: v for k, v in r_.items() if k != "views"}), "%.0f s" % (time.time() - T0))
+
 # ---------------------------------------------------------------------------------------------------- shade, encode
 shade = AO_FLOOR + (1 - AO_FLOOR) * ao
 is_metal = mat == "goldmetal"
@@ -848,7 +1317,59 @@ rough += 0.10 * (1 - ao)
 tl.check_finite(tone=tone, rough=rough, H=H, cast=cast)
 clipped = {k: round(float((tone[mat == k] > 1).mean()), 4) for k in sorted(set(mat.tolist()))}
 tone, rough = np.clip(tone, 0.02, 1).astype(np.float32), np.clip(rough, 0.15, 0.97).astype(np.float32)
-nrm = tl.height_to_normal(SIZE, idx, H, P, (1.0 / tpm).astype(np.float32))
+
+
+def height_to_normal_ortho(size, idx, H, P, texel_m, Nw):
+    """tl.height_to_normal with the slope resolved into an orthogonal tangent frame (1.0.0.49). The library reads the
+    slope along +U and along +V and writes them as the tangent and bitangent components; where an island is sheared
+    (+U and +V not at right angles on the surface) that is wrong, by a different amount on each island, and broad
+    painted folds drew a line along every island border (r3 to r5, the vent and the back). Here the tangent T is +U's
+    direction in the surface, the bitangent B the surface direction at right angles to it on +V's side (what a
+    MikkTSpace frame is), and the slope along B is solved from the two measured ones. Neighbours as the library's: the
+    next texel along the row or column, if it is laid and within 3 texels in 3D."""
+    n_ = len(idx)
+    pos = np.full(size * size, -1, np.int64)
+    pos[idx] = np.arange(n_)
+    Hm = H.astype(np.float64) / 1000.0
+    col = idx % size
+    out = {}
+    for name, step, lo_ok, hi_ok in (("u", 1, col > 0, col < size - 1), ("v", size, idx >= size, idx < size * size - size)):
+        nf = np.where(hi_ok, pos[np.clip(idx + step, 0, size * size - 1)], -1)
+        nb = np.where(lo_ok, pos[np.clip(idx - step, 0, size * size - 1)], -1)
+        vf = np.where((nf >= 0)[:, None], P[np.maximum(nf, 0)] - P, 0.0)
+        vb = np.where((nb >= 0)[:, None], P - P[np.maximum(nb, 0)], 0.0)
+        df, db = np.linalg.norm(vf, axis=1), np.linalg.norm(vb, axis=1)
+        f = (nf >= 0) & (df < 3 * texel_m) & (df > 0)
+        b = (nb >= 0) & (db < 3 * texel_m) & (db > 0)
+        hf = np.where(f, Hm[np.maximum(nf, 0)] - Hm, 0.0)
+        hb = np.where(b, Hm - Hm[np.maximum(nb, 0)], 0.0)
+        num = np.where(f & b, hf + hb, np.where(f, hf, np.where(b, hb, 0.0)))
+        den = np.where(f & b, df + db, np.where(f, df, np.where(b, db, 1.0)))
+        vec = np.where((f & b)[:, None], vf + vb, np.where(f[:, None], vf, np.where(b[:, None], vb, 0.0)))
+        out[name] = (num / den, vec)
+    (su, vu), (sv, vv) = out["u"], out["v"]
+    n3 = Nw.astype(np.float64)
+    n3 /= np.maximum(np.linalg.norm(n3, axis=1, keepdims=True), 1e-9)
+    T = vu - (vu * n3).sum(1, keepdims=True) * n3
+    tl_ = np.linalg.norm(T, axis=1)
+    T /= np.maximum(tl_, 1e-12)[:, None]
+    Bp = np.cross(n3, T)
+    vvn = vv / np.maximum(np.linalg.norm(vv, axis=1, keepdims=True), 1e-12)
+    cos_, sin_ = (vvn * T).sum(1), (vvn * Bp).sum(1)
+    ok = (tl_ > 0) & (np.abs(sin_) > 0.25) & (np.linalg.norm(vv, axis=1) > 0)
+    gB = np.where(ok, (sv - cos_ * su) / np.where(ok, np.abs(sin_), 1.0), sv)
+    nrm_ = np.stack([-su, -gB, np.ones_like(su)], axis=1)
+    nrm_ /= np.linalg.norm(nrm_, axis=1, keepdims=True)
+    rep["normal_frame"] = dict(sheared_over_10deg=round(float((np.abs(cos_[ok]) > math.sin(math.radians(10))).mean()), 3),
+                               no_frame=int((~ok).sum()))
+    return nrm_.astype(np.float32)
+
+
+if USE_WEAR:
+    nrm = height_to_normal_ortho(SIZE, idx, H, P, (1.0 / tpm), N)
+    log("normal frame", json.dumps(rep["normal_frame"]))
+else:
+    nrm = tl.height_to_normal(SIZE, idx, H, P, (1.0 / tpm).astype(np.float32))
 tilt = tl.tilt_degrees(nrm)
 step_i = tl.height_steps(SIZE, idx, H, P)
 steps = {k: int((mat[step_i] == k).sum()) for k in sorted(set(mat[step_i].tolist()))} if len(step_i) else {}
@@ -880,7 +1401,7 @@ def stats(sel):
                 tilt_deg=round(float(tilt[sel].mean()), 2), tilt_p99=round(float(np.percentile(tilt[sel], 99)), 1))
 
 
-rep.update(clear_block=list(clear), paint=paint_rep, colours=colours, mean_tone_by_dye=mean_tones, tone_over_1_share=clipped,
+rep.update(clear_block=list(clear), paint=paint_rep, bt2_swatches=sw_rep, painted_wear=wear_rep, colours=colours, mean_tone_by_dye=mean_tones, tone_over_1_share=clipped,
            height_steps=dict(total=int(len(step_i)), by_material=steps, by_piece=steps_by_piece),
            materials={k: stats(mat == k) for k in sorted(set(mat.tolist()))},
            tpm_by_piece={nm: [round(float(v)) for v in np.percentile(tpm[piece == k], (5, 50, 95))] for k, nm in enumerate(names)},

@@ -8,102 +8,36 @@
   "inner": 0.4
  },
  "pieces": {
-  "HQM_Shirt": {
+  "HQM_WBCoat": {
+   "still_not_discs": 1,
+   "seam_edges": 710,
+   "reunwrapped_angle_based": 733,
+   "reunwrapped_smart": 733,
+   "islands": 229,
+   "smart_faces": 86
+  },
+  "HQM_WBShell": {
    "still_not_discs": 0,
-   "seam_edges": 287,
-   "uneven_islands": [
-    {
-     "faces": 404,
-     "group": "main",
-     "min": 0.97,
-     "max": 3.01,
-     "area_share_off_0_8_to_1_25": 0.0,
-     "off_faces_centre_mm": [
-      -12,
-      125,
-      1063
-     ]
-    },
-    {
-     "faces": 383,
-     "group": "main",
-     "min": 0.99,
-     "max": 3.65,
-     "area_share_off_0_8_to_1_25": 0.0,
-     "off_faces_centre_mm": [
-      32,
-      121,
-      1064
-     ]
-    }
-   ],
-   "islands": 51,
+   "seam_edges": 71,
+   "reunwrapped_angle_based": 4175,
+   "reunwrapped_smart": 3157,
+   "islands": 118,
    "smart_faces": 0
   },
-  "HQM_Collar": {
+  "HQM_WBCollar": {
    "still_not_discs": 0,
-   "seam_edges": 89,
-   "islands": 1,
+   "seam_edges": 2,
+   "reunwrapped_angle_based": 160,
+   "reunwrapped_smart": 160,
+   "islands": 23,
    "smart_faces": 0
   },
-  "HQM_Waistcoat": {
-   "still_not_discs": 0,
-   "seam_edges": 1302,
-   "reunwrapped_angle_based": 14877,
-   "reunwrapped_smart": 14877,
-   "islands": 105,
-   "smart_faces": 0
-  },
-  "HQM_Buttons": {
-   "still_not_discs": 0,
-   "seam_edges": 370,
-   "uneven_islands": [
-    {
-     "faces": 120,
-     "group": "metal",
-     "min": 0.96,
-     "max": 2.26,
-     "area_share_off_0_8_to_1_25": 0.001,
-     "off_faces_centre_mm": [
-      0,
-      159,
-      1190
-     ]
-    },
-    {
-     "faces": 120,
-     "group": "metal",
-     "min": 0.96,
-     "max": 2.26,
-     "area_share_off_0_8_to_1_25": 0.001,
-     "off_faces_centre_mm": [
-      -1,
-      161,
-      1247
-     ]
-    },
-    {
-     "faces": 120,
-     "group": "metal",
-     "min": 0.96,
-     "max": 1.86,
-     "area_share_off_0_8_to_1_25": 0.001,
-     "off_faces_centre_mm": [
-      -3,
-      163,
-      1299
-     ]
-    }
-   ],
-   "islands": 20,
-   "smart_faces": 0
-  },
-  "HQM_Cravat": {
+  "HQM_WBJabot": {
    "still_not_discs": 0,
    "seam_edges": 795,
-   "reunwrapped_angle_based": 1653,
-   "reunwrapped_smart": 1653,
-   "islands": 480,
+   "reunwrapped_angle_based": 1733,
+   "reunwrapped_smart": 1733,
+   "islands": 528,
    "smart_faces": 0
   },
   "HQM_Trousers": {
@@ -133,99 +67,59 @@
   }
  },
  "groups": {
-  "main": {
-   "area_cm2": 32087.4,
-   "texels_per_m": 1716,
-   "face_density_p5": 0.95,
-   "face_density_p95": 1.04
-  },
   "trim": {
-   "area_cm2": 2001.8,
-   "texels_per_m": 1372,
+   "area_cm2": 5978.7,
+   "texels_per_m": 1046,
    "face_density_p5": 0.98,
    "face_density_p95": 1.02
   },
   "metal": {
-   "area_cm2": 43.1,
-   "texels_per_m": 1029,
-   "face_density_p5": 0.9,
-   "face_density_p95": 1.08
+   "area_cm2": 214.6,
+   "texels_per_m": 784,
+   "face_density_p5": 0.95,
+   "face_density_p95": 1.03
+  },
+  "main": {
+   "area_cm2": 34205.9,
+   "texels_per_m": 1307,
+   "face_density_p5": 0.96,
+   "face_density_p95": 1.04
   },
   "inner": {
-   "area_cm2": 189.6,
-   "texels_per_m": 686,
-   "face_density_p5": 1.0,
-   "face_density_p95": 1.0
+   "area_cm2": 6537.4,
+   "texels_per_m": 523,
+   "face_density_p5": 0.95,
+   "face_density_p95": 1.06
   }
  },
- "fill_percent": 58.6,
- "left_overlap_cells": 0,
+ "fill_percent": 39.9,
+ "left_overlap_cells": 33,
  "zero_area_faces": 0,
  "flipped_faces_left": 0,
  "flipped_triangles_left": 0,
  "flipped_right": 0,
  "loops_outside_0_1": 0,
- "overlap_pairs": [],
- "stretched_islands": [
-  {
-   "piece": "HQM_Shirt",
-   "group": "main",
-   "faces": 404,
-   "centre_mm": [
-    -18,
-    131,
-    1248
+ "overlap_pairs": [
+  [
+   [
+    "HQM_WBCollar",
+    "trim",
+    [
+     -49,
+     -42,
+     1719
+    ]
    ],
-   "min": 0.7,
-   "max": 3.01
-  },
-  {
-   "piece": "HQM_Shirt",
-   "group": "main",
-   "faces": 383,
-   "centre_mm": [
-    42,
-    128,
-    1256
-   ],
-   "min": 0.99,
-   "max": 3.65
-  },
-  {
-   "piece": "HQM_Buttons",
-   "group": "metal",
-   "faces": 120,
-   "centre_mm": [
-    -2,
-    161,
-    1194
-   ],
-   "min": 0.96,
-   "max": 2.26
-  },
-  {
-   "piece": "HQM_Buttons",
-   "group": "metal",
-   "faces": 120,
-   "centre_mm": [
-    -1,
-    163,
-    1246
-   ],
-   "min": 0.96,
-   "max": 2.27
-  },
-  {
-   "piece": "HQM_Buttons",
-   "group": "metal",
-   "faces": 120,
-   "centre_mm": [
-    -1,
-    165,
-    1298
-   ],
-   "min": 0.97,
-   "max": 1.86
-  }
- ]
+   [
+    "HQM_WBCollar",
+    "trim",
+    [
+     -49,
+     -42,
+     1719
+    ]
+   ]
+  ]
+ ],
+ "stretched_islands": []
 }

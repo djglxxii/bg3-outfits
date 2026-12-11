@@ -11,6 +11,7 @@ The questions and rules: docs/garment-review.md. Replace every TODO, then `pytho
 - Drapes: each a ring sector of satin (inner arc 19 cm sewn to its casing, the outer arc 7 times that at the point), so it falls in flutes; cut longest at the side (the point), shorter at the front (40 cm) and back (45 cm) edges; bound all round with the gold border (painted); the reverse is the same cloth (seen where the front edge turns). Larian's Nightsong drapes were too narrow to cut from (4-7 cm at the top), so made in MD (user 2026-12-10).
 - Would a garment designer do it this way; what each piece is for: the drapes give the long blue line and the swing the source shows while leaving the legs free at the front and back; the mini skirt covers the hips and the brief under the drapes; the gathers give the fullness the source shows; the waistband seam sits under the belt, which hides it.
 - When she moves, what keeps each resting or lapped piece in place: skinned to the hips and legs (weights at stage 4); the placket's two edges meet edge to edge, held by hooks and eyes, the underlap behind.
+- Hip plates (GX_HipPlates, hip-plates5, 2026-12-10): one shield of pressed sheet metal over each hip (gold; engraving and border detail painted, user 2026-12-10), broad round top, point at the foot, 3 mm sheet with a rolled bead round the edge, a 7 mm swell in its middle. Modelled to the pack (tools/cut_gladiatrix_hip_plates.py): a rigid metal piece, not cloth; Larian's PlateMail A tasset, HalfPlate A shoulder pad and Githyanki HalfPlate B lame were tried and dropped (handbook 2026-12-10, user chose ours). A real plate armourer would raise it from one sheet and roll its edge; its job is the hip armour line of the source. Held on the sash belt (built next) by its top edge; until the sash exists it rides the mini's weights.
 - Where each piece ends, and whether the source shows that end or it is a guess: top at the belt's middle (108.2 front to 113 back, under the belt: seen); hem 92.5 sides and back, 88.5 centre front (seen, pack/edges.json).
 
 ## Fit
@@ -19,6 +20,7 @@ The questions and rules: docs/garment-review.md. Replace every TODO, then `pytho
 - Where each hanging piece leaves the body and what it bridges (hull depth, mm): the skirt falls from the band over the hips and the seat and bridges the cleft (draped on a collider with the cleft filled to the tape line: on the bare body drape a sank 17-25 mm into it); deepest 3.9 mm inside the hull, p95 -3.7 mm; the back band seated on the body's own slice hull (a tape at the band: 0.7-2.8 cm off the centre back) (check_garment construction).
 - What each skin-tight piece shows of the form under it: no skin-tight piece in this item yet (the bra and band come later).
 - Ease, length and where the edges fall: band 4 mm off the hip line; gathers 1.5x; hem level at the back (about 92 cm), coming down from each side seam in one smooth arc to 85.9 at the centre front (user 2026-12-10: no tongue), soft flare.
+- Hip plates: rigid, laid on one smooth surface fitted to the mini and drape tops under them (quadratic in height and angle), 3 mm clear plus a whole-plate push to clear every crossing (2 mm); top 116, point 98.5 (pack), centred 12 deg behind her side line so the idle forearm, which hangs against the hip about 5 deg behind the side at 106 cm, misses it (centred on the side it went 18-24 mm in; poses below). The tops stand a little off the waist where they cover the drape tops; the sash fills behind them.
 - Each joint a piece crosses (knee, ankle, elbow, wrist, hand, hip), and whether it creases there and how: the hip: a hanging skirt folds by its drape and its weights (Pop Princess's follow the legs); no painted creases.
 
 ## Construction
@@ -31,6 +33,7 @@ The questions and rules: docs/garment-review.md. Replace every TODO, then `pytho
 | Drapes (GX_DrapesNS, drapes-ns3: Larian's Nightsong side drapes, reshaped, turned back) | hangs (skinned: the mini's weights over it, eased to Larian's Hip/Knee/Root below its hem; no game cloth) | their tops under the belt and hip plates (not built), as on Nightsong's belt | over the mini skirt, 4 mm clear of it; no crossings at rest | 2 layers (face and back, one-sided, edges coincide) | Larian's edges (fluted handkerchief hem); gold border painted later | the point at 26.5 cm |
 | (retired) Drape casings (GX_Drapes, pieces Casing left/right) | tight | sewn into the belt along its lower edge (belt not built) | over the mini's band, 3 mm off it; under the belt and hip plates | 2 layers, 3 mm | top bound under the belt | - |
 | (retired) Drapes (GX_Drapes, pieces Drape left/right) | hangs (game cloth) | sewn to its casing (welded seam) | over the mini skirt, 4-9 mm clear of it; the front corner under the knot ornament (not built) | 2 layers, 1.5 mm | bound all round (rounded lip), gold border painted | the point at 26.3 cm, front edge 40, back 45 |
+| Hip plates (GX_HipPlates, left and right, mirrored) | rigid | its top edge riveted to the sash belt (not built yet; until then skinned with the mini's weights, smoothed 6 cm across the plate so it moves as one) | over the mini and the drape tops, 3-5 mm clear; the sash will pass under its top | 3 mm sheet, 7 mm swell | rolled bead 4 mm proud, closed between face and back | its point at 98.5 cm |
 | Not built yet: bra, band, pauldrons, sleeves, belt, brief (rows added as each is built) | | | | | | |
 
 ## Opening
@@ -117,6 +120,56 @@ Drapes round 2 (2026-12-10, user: "go ahead, keep the flare as painted"), not ye
   game (1.0.0.2); the belt and hip plates come over this place.
 - Not judged: motion (skinned as Larian's), the texture.
 
+
+### Reviewer, hip-plates2 (2026-12-10, fresh eyes, renders only)
+
+Read as the right idea, not yet as pressed metal: tops stood off the hips like fins (height-dilated hull); square-cut edge, no
+rolled rim; the profile kinked near the top and stepped at mid-height, the back face lumpy (it followed every bump of the
+drape tops); a dimple at the point; nothing holds the plates yet (sash not built). Fixed in hip-plates3: laid on one
+smooth quadratic fit of what is under it, a rolled bead round the edge; the tops still lean out where they cover the
+drape tops (the sash fills behind them).
+
+### Poses, hip-plate placement (2026-12-10, elf and human idle/walk/run/sprint)
+
+Centred on her side, the idle forearm (5 deg behind the side line, 106 cm) went 18-24 mm into the plate in every idle frame,
+human and elf. 25 deg back: idle arms clear, elf walk swing 19.6 mm, body under 10 mm, but the plates left the front view.
+25 deg forward: the thigh in the sprint, 30 mm. 12 deg back (chosen): idle arms clear bar one elf frame (7.2 mm), walk swing
+21 mm (elf, 14 frames), the plates still read at her sides.
+
+### Reviewer, hip-plates5 (2026-12-10, fresh eyes, renders only)
+
+Reads as intended (shield plates over each hip, a little behind the side). Faults: creases into the point and a small
+spike at its tip; an even shadow gap along the inner edge (lower half standing off the skirt); a sharpish corner where
+the top meets the side; nothing holds the plates (sash not built); no opening shown (belongs to the sash). Differences
+from the reference: the painted plates are wider lozenges and wrap further forward (the shape the user approved, kept);
+the bow knots (next, with the sash). Fixed in hip-plates6: blunt point, the bead half as proud there; the plate drawn
+75% of the way down to the skirt; the top edge's corners rounded down. Holding: the sash belt, next piece.
+
+
+### Drapes as game cloth, Larian's way (2026-12-10, 1.0.0.4; user: "just let them hang like they do with the nightsong's")
+
+The drawn drapes are unchanged (Larian's, verbatim; crossings as before). What changed is what the game simulates:
+Larian's HUM_F_ARM_Nightsong_Body moves its drawn drape and skirt meshes (up to 45 mm inside the leg colliders) with a
+coarse Skirt_Cloth_Mesh of 126 particles that hangs 17-64 mm outside them below the hip, AnimDriveSpringForce 25. Ours
+now does the same: GX_DrapesNS_Proxy is the drapes' outer layer smoothed of its flutes, decimated to 264 particles and
+hung 3 mm or more outside the colliders (0 particles inside at rest, the held rings too; mostly 1-2 cm off the drawn
+drape, 8 cm at most), held above 95 cm and graded free by 70 cm (`tools/cloth_gladiatrix_drapes.py fit=1 hold=.95
+pfadetop=1.12 pfadelen=.08`). The two earlier tries moved the drawn drapes themselves out of the colliders: a per-point
+push tangled Larian's flutes (5,062 self-crossings), a smooth push kinked them out like wings below the mini (not
+shipped). Drawn shape unchanged, so no new reviewer pass; the pose loops don't apply to the free cloth (the solver's).
+
+
+### Drapes as cloth after Skirbie's Nightsong Dress (2026-12-10, 1.0.0.5)
+
+1.0.0.4's proxy (smoothed, 264 particles, pushed outside the colliders) distorted the drapes in game (user: "all
+distorted looking"). The user pointed to Skirbie's Nightsong Dress (Queen's Garments), whose skirt is the same Larian
+drapes and swings in game. Studied, not reused: its proxy is a plain coarse copy of every drape layer (822 particles,
+edges ~27 mm, median 6 mm off the drawn drape, up to 45 mm inside the colliders), red graded 0 at 1.00 m to 1 by
+~0.82 m on the drawn mesh and the proxy alike, AnimDriveSpringForce 30, StiffnessFrequency 300, Damping .015, no wind.
+Ours now: the drawn drapes unchanged; the proxy every layer of them, collapsed to 3,146 particles (edges 27 mm, 0.8 mm
+median off), the same grade and settings (`tools/cloth_gladiatrix_drapes.py coarse=1`; `CLOTH` in
+`tools/export_gladiatrix.py`). Drawn shape unchanged; no new reviewer pass.
+
 <!-- audited-meshes
-HUM_F.glb 5aec7e9cc514f6fd613626b6e9f40f73ed82230c6e92cd95b27478faabaa5761
+HUM_F.glb 3ee46c9310e6756aed6f39d7b4a4dfa6a9ea7aa1884e2820161e548c501460a3
 -->

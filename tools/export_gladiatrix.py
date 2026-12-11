@@ -25,13 +25,15 @@ from texlib import CONES, lin, cone_weight, write_png  # noqa: E402
 
 SIZE = 512
 SLUG = "gladiatrix-costume"
-PIECES = ["GX_Mini", "GX_DrapesNS", "GX_DrapesNS_Proxy"]
+PIECES = ["GX_Mini", "GX_DrapesNS", "GX_DrapesNS_Proxy", "GX_HipPlates"]
 # flat-colour blocks along the bottom strip: (dye channel, tone, sRGB target, metal, roughness) [pack: front.png]
 BLOCKS = [("Cloth_Primary", .70, (.93, .88, .80), 0, .80),        # the mini's ivory
-          ("Cloth_Secondary", .55, (.52, .65, .80), 0, .55)]      # the drapes' sky blue (satin)
-BLOCK_OF = {"GX_Mini": 0, "GX_DrapesNS": 1, "GX_DrapesNS_Proxy": 1}
-CLOTH = {"Drapes": {"AtmosphericWindEnabled": True, "AnimDriveSpringForce": 25, "StiffnessFrequency": 200,
-                    "Damping": [.02] * 3}}   # the Mulhorandi wrap's drive, passed in game; the area's wind (cloth.md §6)
+          ("Cloth_Secondary", .55, (.52, .65, .80), 0, .55),      # the drapes' sky blue (satin)
+          ("Metal_Primary", .60, (.83, .64, .24), 1, .40)]        # the hip plates' gold (Mulhorandi's gold)
+BLOCK_OF = {"GX_Mini": 0, "GX_DrapesNS": 1, "GX_DrapesNS_Proxy": 1, "GX_HipPlates": 2}
+BW = 1 / 3                     # each block a third of the width
+CLOTH = {"Drapes": {"AtmosphericWindEnabled": False, "AnimDriveSpringForce": 30, "StiffnessFrequency": 300,
+                    "Damping": [.015] * 3}}  # Skirbie's Nightsong Dress skirt (Queen's Garments), the same drapes, swings in game
 MASKS = ["Underwear_Panties", "Underwear_Panties_Tail", "Private_Parts", "ModestyLeaf"]
 
 scene = bpy.context.scene
@@ -61,10 +63,10 @@ def copy_of(name, keep_paint=False):
     while len(c.data.uv_layers):
         c.data.uv_layers.remove(c.data.uv_layers[0])
     uv = c.data.uv_layers.new(name="UVMap")
-    u0 = .02 + .45 * BLOCK_OF[name]
+    u0 = .02 + BW * BLOCK_OF[name]
     for p in c.data.polygons:
         for li, vi in zip(p.loop_indices, p.vertices):
-            uv.data[li].uv = (u0 + .43 * (.05 + .9 * fu[vi]), .03 + .90 * (.05 + .9 * fv[vi]))
+            uv.data[li].uv = (u0 + (BW - .04) * (.05 + .9 * fu[vi]), .03 + .90 * (.05 + .9 * fv[vi]))
     while not keep_paint and len(c.data.color_attributes):
         c.data.color_attributes.remove(c.data.color_attributes[0])
     for m in c.modifiers:
@@ -77,7 +79,7 @@ def copy_of(name, keep_paint=False):
 # Larian's side drapes exactly as they hang, skinned as Larian ships them (as cloth they would lie up to 72 mm inside the
 # leg colliders). "cloth" in the arguments ships the earlier swinging version (1.0.0.1).
 CLOTH_ON = "cloth" in (sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else [])
-built = [(copy_of("GX_Mini"), "Body"), (copy_of("GX_DrapesNS", CLOTH_ON), "Drapes")]
+built = [(copy_of("GX_Mini"), "Body"), (copy_of("GX_DrapesNS", CLOTH_ON), "Drapes"), (copy_of("GX_HipPlates"), "HipPlates")]
 if CLOTH_ON:
     built.append((copy_of("GX_DrapesNS_Proxy", True), "Drapes_Proxy"))
 tris = 0
@@ -124,7 +126,7 @@ nm[:] = (0, .5, 1, .5)
 yy, xx = np.mgrid[0:SIZE, 0:SIZE] / SIZE
 colors = {}
 for i, (dye, tone, target, metal, rough) in enumerate(BLOCKS):
-    sel = (xx >= .45 * i) & (xx < .45 * i + .47) if i == 0 else (xx >= .45)
+    sel = (xx >= BW * i) & (xx < BW * (i + 1)) if i < len(BLOCKS) - 1 else (xx >= BW * i)
     bm_[sel] = (tone, tone, tone, 1)
     pm[sel] = (metal, rough, 1, 1)
     msk[sel] = (*CONES[dye], 1)

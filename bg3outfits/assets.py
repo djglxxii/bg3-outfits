@@ -501,6 +501,7 @@ def build_assets(project: Path, m: dict, src: Path, scratch: Path, found: dict) 
         region = ET.SubElement(material_doc, "region", id="MaterialPresetBank")
         preset_bank = ET.SubElement(region, "node", id="MaterialPresetBank")
         default_preset(preset_bank, m, {k: c for k, c in preset.items() if k not in authored["locked_colors"]})
+    cloth_used: set[str] = set()          # art/cloth.json entries some body's cloth meshes took
     for body, source in found.items():
         own_settings = for_body(authored, body)
         label = f"{body}_ARM_{module}_Body"
@@ -558,8 +559,8 @@ def build_assets(project: Path, m: dict, src: Path, scratch: Path, found: dict) 
                | {object_id: layer_id for object_id in layer})
         add_objects(v, found_meshes["objects"], mat_id, own, found_meshes["lods"],
                     {found_meshes["objects"][i][0] for i in found_meshes["proxies"].values()})
-        add_cloth(v, found_meshes["objects"], found_meshes["proxies"], cloth_tables(gltf, info.parent, found_meshes, body),
-                  found_meshes["names"], cloth_params, body)
+        cloth_used |= add_cloth(v, found_meshes["objects"], found_meshes["proxies"],
+                                cloth_tables(gltf, info.parent, found_meshes, body), found_meshes["names"], cloth_params, body)
         for slot in own_settings["mask_slots"]:
             attr(node(v, "VertexColorMaskSlots"), "Object", slot)
         for twin in [t for t, base in skin_twins(project, found).items() if base == body]:
@@ -661,5 +662,8 @@ def build_assets(project: Path, m: dict, src: Path, scratch: Path, found: dict) 
             attr(param, "ExportAsPreset", "True", "bool")
             attr(param, "IsColor", "True", "bool")
             attr(param, "GroupName", "")
+    if set(cloth_params) - cloth_used:
+        raise ValueError("art/cloth.json names meshes that are cloth on no body: "
+                         + ", ".join(sorted(set(cloth_params) - cloth_used)))
     for name, doc in (("Visuals", visual_doc), ("Materials", material_doc), ("Textures", texture_doc)):
         write(src / content_dir(module) / f"{name}.lsx", doc)

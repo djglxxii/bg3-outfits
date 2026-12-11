@@ -54,7 +54,7 @@
     {
       "status": "warn",
       "check": "texel density",
-      "detail": "853 texels/m at 2048; target at least 1300"
+      "detail": "630 texels/m at 2048; target at least 1300"
     },
     {
       "status": "ok",
@@ -79,50 +79,50 @@
     {
       "status": "warn",
       "check": "edge length",
-      "detail": "95% of edges are under 17.4 mm; the repo guideline is about 10 mm at shoulders, elbows, hips and knees (elsewhere longer edges are fine)"
+      "detail": "95% of edges are under 47.3 mm; the repo guideline is about 10 mm at shoulders, elbows, hips and knees (elsewhere longer edges are fine)"
     },
     {
       "status": "warn",
       "check": "no local dents on dense cloth",
-      "detail": "4 spots out of line with the cloth round them (they show as dimples under the game's moving highlight): bump 3.0 mm out of line, 2 mm across, 2 vertices, at (0.089, -0.046, 1.663); bump 2.8 mm out of line, 6 mm across, 2 vertices, at (-0.003, -0.083, 1.658); dent 2.7 mm out of line, 0 mm across, 1 vertices, at (0.610, 0.091, 1.236); dent 2.5 mm out of line, 0 mm across, 1 vertices, at (0.023, 0.103, 1.579)"
+      "detail": "1 spots out of line with the cloth round them (they show as dimples under the game's moving highlight): dent 2.5 mm out of line, 0 mm across, 1 vertices, at (0.023, 0.103, 1.579)"
     },
     {
-      "status": "warn",
+      "status": "fail",
       "check": "no self-intersecting faces",
-      "detail": "521 faces cross other faces of the garment (dark crumples and flicker in game); by design: the 1283 crossing pairs of the model's joints"
+      "detail": "644 faces cross other faces of the garment (dark crumples and flicker in game)"
     },
     {
       "status": "warn",
       "check": "rest pose: outside the skin",
-      "detail": "285 vertices are more than 1.5 mm inside the body (fine only where a mask slot hides it)"
+      "detail": "76 vertices are more than 1.5 mm inside the body (fine only where a mask slot hides it)"
     },
     {
       "status": "warn",
       "check": "faces point away from the body",
-      "detail": "27660 faces within 3 cm of the skin face into it; recalculate normals unless they are a deliberate inner rim or two-sided card"
+      "detail": "1248 faces within 3 cm of the skin face into it; recalculate normals unless they are a deliberate inner rim or two-sided card"
     }
   ],
   "metrics": {
-    "vertices": 35188,
-    "faces": 65265,
+    "vertices": 5019,
+    "faces": 7503,
     "bones": 82,
-    "uv_fill_percent": 38.0,
-    "uv_overlap_percent": 0.0,
+    "uv_fill_percent": 14.8,
+    "uv_overlap_percent": 0.01,
     "uv_folded_triangles": 0,
     "uv_triangles_wound_against_their_side": 0,
-    "texels_per_metre_at_2048": 853,
-    "triangles": 69599,
-    "edge_length_p95_mm": 17.4,
-    "edges_over_15mm_percent": 6.5,
-    "dense_vertices_judged_for_dents": 28861,
-    "self_intersecting_faces": 521,
+    "texels_per_metre_at_2048": 630,
+    "triangles": 7597,
+    "edge_length_p95_mm": 47.3,
+    "edges_over_15mm_percent": 54.6,
+    "dense_vertices_judged_for_dents": 216,
+    "self_intersecting_faces": 644,
     "body": "HUM_M_NKD_Body_A_Mesh",
     "rest_offset_mm": {
-      "p5": 4.7,
-      "median": 14.3,
-      "p95": 28.0
+      "p5": 6.6,
+      "median": 27.9,
+      "p95": 52.0
     },
-    "inward_facing_faces_near_body": 27660
+    "inward_facing_faces_near_body": 1248
   },
   "poses": {},
   "summary": {

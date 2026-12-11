@@ -1,0 +1,8 @@
+{
+ "drive_pin": 0.25,
+ "loop": "walk",
+ "frame": 50,
+ "t_s": 1.3,
+ "simulated": 3461,
+ "hem_lowest": 0.445
+}

@@ -74,7 +74,7 @@ for item in ITEMS:
     nt.links.new(nm.outputs["Normal"], bsdf.inputs["Normal"])
     for c in COLLS[item]:
         for o in bpy.data.collections[c].objects:
-            if o.type != "MESH":
+            if o.type != "MESH" or o.name.endswith("_Proxy"):   # a cloth proxy (1.0.0.48's skirt cage) is never drawn
                 continue
             o.data.materials.clear()
             o.data.materials.append(m)
@@ -143,6 +143,16 @@ SHOTS = {
     "boots": (325, (0, 0, 0.13), 0.54, 0.30, 2.4), "boot_outer": (90, (0.10, 0, 0.12), 0.40, 0.26, 3.0),
     "boot_inner": (270, (0.10, 0, 0.12), 0.40, 0.26, 3.0, 0, 0.09), "boot_back": (180, (0, 0, 0.12), 0.40, 0.26, 3.0),
     "strap_buckle": (90, (0.16, -0.04, 0.155), 0.10, 0.07, 10.0),
+    # 1.0.0.48, the Whitburn coat: lapels, cuffs, shoulder flaps, the side slits and the vent, the lining from below
+    "wb_lapels": (0, (0, 0, 1.45), 0.44, 0.56, 3.0), "wb_cuff": (0, (0.64, 0, 1.27), 0.22, 0.20, 5.0),
+    "wb_cuff_back": (180, (0.64, 0, 1.27), 0.22, 0.20, 5.0), "wb_cuff_end": (60, (0.62, 0, 1.27), 0.24, 0.22, 5.0, -10),
+    "wb_flap": (0, (0.30, 0, 1.49), 0.36, 0.30, 4.0), "wb_flap_back": (180, (0.30, 0, 1.49), 0.36, 0.30, 4.0),
+    "wb_flap_top": (60, (0.30, 0, 1.49), 0.36, 0.30, 4.0, 45),
+    "wb_slit": (90, (0, 0.03, 0.82), 0.50, 0.46, 2.6), "wb_slit_q": (125, (0.20, 0, 0.80), 0.50, 0.50, 2.6, -15),
+    "wb_vent": (180, (0, 0, 0.84), 0.44, 0.72, 2.2), "wb_vent_q": (205, (0, 0, 0.80), 0.50, 0.60, 2.2, -20),
+    "wb_hem_low": (20, (0, 0, 0.80), 0.80, 0.70, 1.6, -35),
+    # from inside the coat (the camera between the leg and the cloth): the lining and its facing at the slit and the vent
+    "wb_inside_left": (270, (0.23, 0, 0.84), 0.50, 0.70, 2.0, 0, 0.02), "wb_inside_back": (0, (0, -0.17, 0.84), 0.50, 0.70, 2.0, 0, 0.03),
     "game_front": (0, (0, 0, 0.95), 1.60, 1.92, 0.2), "game_q": (35, (0, 0, 0.95), 1.30, 1.92, 0.2),
 }
 for name in OPT.get("shots", ",".join(SHOTS)).split(","):

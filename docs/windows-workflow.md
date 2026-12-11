@@ -377,7 +377,9 @@ tails have none, and the game simulates the drawn mesh with its own defaults. Th
 - `art/cloth.json` sets a mesh's `ClothParams`: `{"meshes": {"Skirt": {"AnimDriveSpringForce": 225,
   "AnimDriveDampingForce": 75}}}` is for the cloth mesh whose name ends in `_Skirt`. The builder writes all 38
   parameters, Robe_D's values with those changed (`bg3outfits/cloth.py` `DEFAULTS`), and refuses an unknown name,
-  a wrong type or a mesh that isn't cloth.
+  a wrong type or an entry that is cloth on no body. The file covers the whole item, so cloth on one body only works:
+  each body takes the entries its own cloth meshes match (the Harlequin Costume's coat skirts on Body Type 2, none on
+  Body Type 1; 2026-12-10).
 - `AnimDriveSpringForce` pulls each particle back to where skinning puts it, which is what keeps a form. Robe_D has
   50. Studied mods use 25-30 for plain skirts and cloaks, 100 for the Maid's skirt, 225 with damping force 75 and
   stiffness frequency 350 for dresses that keep a shape, and 500/200 or 1000/500 for whole simulated bodies. For the

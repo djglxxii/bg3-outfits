@@ -1,0 +1,15 @@
+{
+  "comment": "The drapes are cloth (the user, 2026-12-10: 'they should fall naturally'): the Mulhorandi wrap's drive (graded proxy, spring 25), the area's wind on.",
+  "meshes": {
+    "Drapes": {
+      "AtmosphericWindEnabled": false,
+      "AnimDriveSpringForce": 30,
+      "StiffnessFrequency": 300,
+      "Damping": [
+        0.015,
+        0.015,
+        0.015
+      ]
+    }
+  }
+}

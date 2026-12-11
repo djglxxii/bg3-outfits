@@ -1,7 +1,7 @@
 """Pose tests for the Harlequin Body Type 2 (HUM_M) items (garment review, 2026-12-08). Never saves.
 
   blender.cmd --background reference/game/workbench/harlequin-m.blend --python-exit-code 1
-      --python tools/check_harlequin_m_poses.py -- item=trousers json=<folder> [synthetic=1] [frames=8]
+      --python tools/check_harlequin_m_poses.py -- item=trousers json=<folder> [synthetic=1] [frames=8 | fps=30]
 
 Adapted from tools/check_hello_owlie_poses.py: the item's pieces each on their own; per pose, vertices > 1.5 mm inside
 the visible body, crossings with it, between pieces and within each piece, and the visible body's own self-crossings.
@@ -20,6 +20,7 @@ from mathutils import Quaternion, Vector
 from mathutils.bvhtree import BVHTree
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / ".claude/skills/bg3-outfit-blender/scripts"))   # check_garment imports dentlib from there
 ns = {"__name__": "bg3_check_garment"}
 exec(open(ROOT / ".claude/skills/bg3-outfit-blender/scripts/check_garment.py").read(), ns)
 opts = dict(a.split("=", 1) for a in sys.argv[sys.argv.index("--") + 1:] if "=" in a)
@@ -43,13 +44,19 @@ PIECES = {"trousers": ["HQM_Trousers", "HQM_Waistband", "HQM_Belt", "HQM_Buckle"
           "boots": ["HQM_BootShell", "HQM_BootSole", "HQM_BootStrap", "HQM_BootBuckle", "HQM_Trousers"],
           "baseline": ["HUM_M_CLT_Pants_D_Mesh"], "baseline-boots": ["HUM_M_ARM_Footwear_Leather_C_Mesh"],
           "top": ["HQM_Shirt", "HQM_Collar", "HQM_Waistcoat", "HQM_Buttons", "HQM_Cravat"],
+          # 1.0.0.48: the Whitburn coat's drawn, skinned top (its cloth skirts: tools/check_harlequin_m_whitburn_skirt.py),
+          # and 1.0.0.47's top, kept hidden on the workbench, as the baseline it replaces
+          "coat": ["HQM_WBCoat", "HQM_WBCollar", "HQM_WBJabot"],
+          "v1top": ["v1_1047_HQM_Shirt", "v1_1047_HQM_Collar", "v1_1047_HQM_Waistcoat", "v1_1047_HQM_Buttons",
+                    "v1_1047_HQM_Cravat"],
           # the Harlequin Suit item: the top and the trousers, worn together (one item in game)
           "suit": ["HQM_Shirt", "HQM_Collar", "HQM_Waistcoat", "HQM_Buttons", "HQM_Cravat",
                    "HQM_Trousers", "HQM_Waistband", "HQM_Belt", "HQM_Buckle"]}[ITEM]
 # the body regions each item hides in game (docs/outfit-art-workflow.md, "Body hide regions"): Thighs 185, knees 15,
 # shins 36, feet 150; the top: Torso 50, Shoulders 30, upper and lower arms 65 and 80, decolletage 110 and 130
 MASK = {"trousers": (185, 15, 36), "boots": (150, 185, 15, 36), "baseline": (185, 15, 36),
-        "baseline-boots": (150, 36), "top": (50, 30, 65, 80, 110, 130),
+        "baseline-boots": (150, 36), "top": (50, 30, 65, 80, 110, 130), "coat": (50, 30, 65, 80, 110, 130),
+        "v1top": (50, 30, 65, 80, 110, 130),
         "suit": (50, 30, 65, 80, 110, 130, 185, 15, 36)}[ITEM]
 rig = bpy.data.objects["Armature"]
 body = next(o for o in bpy.data.objects if o.type == "MESH" and o.name.endswith("_NKD_Body_A_Mesh")
@@ -127,8 +134,9 @@ RIG_OF = {k: BODY for k in POSES}
 NF = int(opts.get("frames", 8))
 for _label, _tag, _rig, _path in anim_poses.loop_files(BODY):
     _anim = anim_poses.Animation(_path)
-    for _k in range(NF):
-        _t = _anim.length * _k / NF
+    _nf = int(round(_anim.length * float(opts["fps"]))) if "fps" in opts else NF    # fps=30: every frame of the loop
+    for _k in range(_nf):
+        _t = _anim.length * _k / _nf
         POSES[f"{_rig}:{_tag}-{_t:.2f}"] = anim_poses.world_deltas(_skel, _anim, _t)
         RIG_OF[f"{_rig}:{_tag}-{_t:.2f}"] = _rig
 

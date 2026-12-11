@@ -56,11 +56,174 @@
    "box_texels": 212
   }
  },
+ "normal_frame": {
+  "sheared_over_10deg": 0.015,
+  "no_frame": 483
+ },
  "clear_block": [
   288,
   1824
  ],
  "paint": null,
+ "bt2_swatches": {
+  "leather": {
+   "texels": 1630303,
+   "tone_factor_p5_95": [
+    0.944,
+    1.075
+   ]
+  },
+  "metal": {
+   "texels": 17388,
+   "tone_factor_p5_95": [
+    0.943,
+    1.071
+   ]
+  }
+ },
+ "painted_wear": {
+  "relief": {
+   "boots": {
+    "views": {
+     "boots_front": {
+      "pixels": 269750,
+      "kept": 0.976,
+      "texels_seen": 498906,
+      "log_p5_50_95": [
+       -0.273,
+       -0.029,
+       0.308
+      ]
+     },
+     "boots_left": {
+      "pixels": 223352,
+      "kept": 0.974,
+      "texels_seen": 249832,
+      "log_p5_50_95": [
+       -0.272,
+       -0.011,
+       0.336
+      ]
+     },
+     "boots_right": {
+      "pixels": 223031,
+      "kept": 0.955,
+      "texels_seen": 243530,
+      "log_p5_50_95": [
+       -0.263,
+       -0.009,
+       0.3
+      ]
+     }
+    },
+    "agreement": {
+     "boots_front~boots_left": {
+      "texels": 11998,
+      "r": 0.076
+     },
+     "boots_front~boots_right": {
+      "texels": 11765,
+      "r": -0.301
+     }
+    },
+    "unseen": 645870,
+    "of": 1493571,
+    "depth_p95_mm": 0.25,
+    "mm_per_log": 1.041,
+    "height_p5_50_95_mm": [
+     -0.174,
+     -0.001,
+     0.24
+    ]
+   }
+  },
+  "wear": {
+   "boots": {
+    "views": {
+     "boots_front": {
+      "pixels": 269750,
+      "kept": 0.231,
+      "texels_seen": 116742,
+      "log_p5_50_95": [
+       -0.193,
+       0.0,
+       0.439
+      ]
+     },
+     "boots_back": {
+      "pixels": 262223,
+      "kept": 0.436,
+      "texels_seen": 161219,
+      "log_p5_50_95": [
+       -0.232,
+       -0.0,
+       0.446
+      ]
+     },
+     "boots_left": {
+      "pixels": 223352,
+      "kept": 0.53,
+      "texels_seen": 181314,
+      "log_p5_50_95": [
+       -0.147,
+       0.0,
+       0.429
+      ]
+     },
+     "boots_right": {
+      "pixels": 223031,
+      "kept": 0.311,
+      "texels_seen": 105560,
+      "log_p5_50_95": [
+       -0.186,
+       0.0,
+       0.488
+      ]
+     },
+     "boots_inner_l": {
+      "pixels": 234508,
+      "kept": 0.281,
+      "texels_seen": 92067,
+      "log_p5_50_95": [
+       -0.192,
+       0.0,
+       0.417
+      ]
+     },
+     "boots_inner_r": {
+      "pixels": 233990,
+      "kept": 0.423,
+      "texels_seen": 129964,
+      "log_p5_50_95": [
+       -0.231,
+       0.0,
+       0.342
+      ]
+     }
+    },
+    "agreement": {
+     "boots_back~boots_left": {
+      "texels": 8763,
+      "r": -0.195
+     },
+     "boots_back~boots_right": {
+      "texels": 11664,
+      "r": 0.724
+     }
+    },
+    "unseen": 809227,
+    "of": 1493571,
+    "amp": 0.8,
+    "tone_factor_p1_5_50_95_99": [
+     0.863,
+     0.906,
+     1.0,
+     1.139,
+     1.356
+    ]
+   }
+  }
+ },
  "colours": {
   "Leather_Secondary": [
    0.025,
@@ -79,13 +242,13 @@
   ]
  },
  "mean_tone_by_dye": {
-  "Leather_Secondary": 0.395,
+  "Leather_Secondary": 0.389,
   "Leather_Tertiary": 0.435,
-  "Metal_Primary": 0.737
+  "Metal_Primary": 0.738
  },
  "tone_over_1_share": {
-  "blackleath": 0.0001,
-  "goldmetal": 0.001,
+  "blackleath": 0.0,
+  "goldmetal": 0.0023,
   "sole": 0.0
  },
  "height_steps": {
@@ -97,31 +260,31 @@
   "blackleath": {
    "texels": 1630303,
    "tone": [
-    0.179,
-    0.369,
-    0.54
+    0.183,
+    0.385,
+    0.453
    ],
    "rough": [
-    0.351,
-    0.433,
-    0.522
+    0.355,
+    0.43,
+    0.52
    ],
-   "tilt_deg": 0.94,
-   "tilt_p99": 5.9
+   "tilt_deg": 1.48,
+   "tilt_p99": 8.2
   },
   "goldmetal": {
    "texels": 17388,
    "tone": [
     0.352,
-    0.655,
-    0.826
+    0.65,
+    0.858
    ],
    "rough": [
-    0.28,
-    0.388,
-    0.673
+    0.235,
+    0.395,
+    0.697
    ],
-   "tilt_deg": 2.45,
+   "tilt_deg": 2.56,
    "tilt_p99": 17.1
   },
   "sole": {
@@ -136,8 +299,8 @@
     0.624,
     0.667
    ],
-   "tilt_deg": 0.54,
-   "tilt_p99": 4.6
+   "tilt_deg": 0.55,
+   "tilt_p99": 4.7
   }
  },
  "tpm_by_piece": {
@@ -162,5 +325,5 @@
    2216
   ]
  },
- "seconds": 9
+ "seconds": 24
 }

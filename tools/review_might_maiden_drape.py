@@ -152,6 +152,83 @@ def press_fitted_cloth(sheet, owners, labels, names, body):
             "largest_total_adjustment_mm": np.linalg.norm(V - base, axis=1).max().item() * 1000}
 
 
+def finish_stand_bodice(sheet, owners, labels, names, body):
+    """Press the top of the window binding and ease the back between its sewn joins."""
+    original = np.array(sheet.verts)
+    positions = original.copy()
+    window = sorted({i for edge, refs in owners.items() if len(refs) == 1
+                     and names[labels[refs[0]]].startswith("Front ")
+                     for i in edge if original[i, 2] > 1.51 and abs(original[i, 0]) < .040})
+
+    def front_depth(tree, p, rise=0):
+        hit, _, _, _ = tree.ray_cast(Vector((p[0], .33, p[2] + rise)), Vector((0, -1, 0)), .34)
+        if hit is None:
+            raise RuntimeError("The upper window measurement missed the fitting form")
+        return hit.y
+
+    def window_profile(points):
+        surface = BVHTree.FromPolygons(points, tris(sheet.faces), all_triangles=True)
+        center = points[min(window, key=lambda i: abs(points[i, 0]))]
+        return dict(center_ray_gap_mm=round((center[1] - front_depth(body, center)) * 1000, 2),
+                    center_projection_at_4mm_rise_mm=round((center[1] - front_depth(surface, center, .004)) * 1000, 2),
+                    center_projection_at_8mm_rise_mm=round((center[1] - front_depth(surface, center, .008)) * 1000, 2),
+                    max_ray_gap_mm=round(max(points[i, 1] - front_depth(body, points[i]) for i in window) * 1000, 2))
+
+    before_window = window_profile(original)
+    # Press the middle of the bridge as a whole. The slight lift takes up the
+    # slack at the rim and lets the return follow the rake of the upper panel.
+    for i, p in enumerate(original):
+        if abs(p[0]) >= .057 or p[1] < .010 or p[2] < 1.51 or p[2] >= 1.535:
+            continue
+        edge_dist = np.linalg.norm(original[window] - p, axis=1).min()
+        lateral = max(0, 1 - (p[0] / .057) ** 2) ** 2
+        across = max(0, 1 - (edge_dist / .018) ** 2) ** 2
+        if not across:
+            continue
+        influence = lateral * across
+        positions[i, 2] += .0030 * influence
+        positions[i, 1] = max(p[1] - .0053 * influence, front_depth(body, positions[i]) + .0026)
+
+    # Hold the collar seam, armhole and zip line. A normal-only pass takes out
+    # the small ripples without shrinking the panels toward the spine.
+    edges = np.array(list(owners))
+    src, adj = np.vstack((edges, edges[:, ::-1])).T
+    degree = np.bincount(src, minlength=len(positions)).clip(1)
+    anchored = {i for edge, refs in owners.items()
+                if len(refs) != 2 or labels[refs[0]] != labels[refs[1]] for i in edge}
+    back = {i for face, label in zip(sheet.faces, labels) if names[label].startswith("Back ") for i in face}
+    x, y, z = original.T
+    distance = ((abs(x) - .097) / .084) ** 2 + ((y + .062) / .070) ** 2 + ((z - 1.485) / .079) ** 2
+    weight = np.maximum(0, 1 - distance) ** 2
+    patch = np.array(sorted(i for i in back - anchored if weight[i] > 0))
+    normals = np.array(ml.sheet_normals(sheet.verts, sheet.faces))[patch]
+
+    def deviations():
+        mean = np.stack([np.bincount(src, weights=positions[adj, axis], minlength=len(positions)) / degree
+                         for axis in range(3)], axis=1)
+        return np.einsum("ij,ij->i", mean[patch] - positions[patch], normals)
+
+    before_back = np.abs(deviations())
+    for _ in range(28):
+        delta = deviations() * .65 * weight[patch]
+        positions[patch] += normals * delta[:, None]
+    for i in patch:
+        p = Vector(positions[i])
+        hit, normal, _, _ = body.find_nearest(p)
+        gap = (p - hit).dot(normal)
+        if gap < .0022:
+            positions[i] = p + (.0022 - gap) * normal
+    after_back = np.abs(deviations())
+    sheet.verts = [Vector(p) for p in positions]
+    return {
+        "upper_window_before": before_window,
+        "upper_window_after": window_profile(positions),
+        "upper_window_largest_adjustment_mm": round(np.linalg.norm(positions[window] - original[window], axis=1).max() * 1000, 2),
+        "back_patch_normal_deviation_p95_mm": np.round(np.percentile([before_back, after_back], 95, axis=1) * 1000, 2).tolist(),
+        "back_patch_largest_adjustment_mm": round(np.linalg.norm(positions[patch] - original[patch], axis=1).max() * 1000, 2),
+    }
+
+
 def close_zip(sheet, owners, names, labels, welded):
     """Open the simulated centre-back seam and keep the two finished lips close over the coil."""
     back = {name: k for k, name in enumerate(names) if name.startswith(("Back ", "Collar Back "))}
@@ -248,8 +325,9 @@ def render_views(out, shell, mannequin, closure, zip_rows):
     scene.camera = cam
 
     def shoot(name, view, hide_form=False, dep=None):
-        t, direction, scale = VIEWS[view]
+        t, direction, scale = VIEWS[view] if isinstance(view, str) else view
         d = Vector(direction).normalized()
+        cam.data.type = "ORTHO"
         cam.location = Vector(t) + d * 3
         cam.rotation_euler = (-d).to_track_quat("-Z", "Y").to_euler()
         cam.data.ortho_scale = scale
@@ -274,21 +352,41 @@ def render_views(out, shell, mannequin, closure, zip_rows):
         shoot(f"inside-{view}", view, hide_form=True)
     before = [v.co.copy() for v in shell.data.vertices]
     top = zip_rows[-1].z
+    zip_path = np.array(zip_rows)
     for v in shell.data.vertices:
         p = v.co
-        if p.y < -.034 and abs(p.x) < .125:
-            sign = 1 if p.x >= 0 else -1
-            strength = max(0, 1 - abs(p.x) / .125) ** 2
+        delta = p.x - np.interp(p.z, zip_path[:, 2], zip_path[:, 0])
+        if p.y < -.034 and abs(delta) < .125 and p.z > top - .107:
+            sign = 1 if delta >= 0 else -1
+            strength = max(0, 1 - max(0, abs(delta) - .008) / .117) ** 2
             p.x += sign * opening_amount(p, top) * strength
     shell.data.update()
     opened = zipper(zip_rows, opened=True)
     closure.hide_render = True
-    shoot("partly-open-closure", "collar", hide_form=True)
+    for prop in scene.render.bl_rna.properties:
+        if prop.identifier.startswith("use_stamp_") and prop.type == "BOOLEAN":
+            setattr(scene.render, prop.identifier, prop.identifier == "use_stamp_note")
+    scene.render.use_stamp = True
+    scene.render.stamp_note_text = "Partly open zipper (illustrative fitting)"
+    scene.render.stamp_font_size = 22
+    shoot("partly-open-closure", ((0, -.055, top - .062), (.18, -1, .29), .30), hide_form=True)
+    scene.render.use_stamp = False
     bpy.data.objects.remove(opened, do_unlink=True)
     closure.hide_render = False
     for v, p in zip(shell.data.vertices, before):
         v.co = p
     shell.data.update()
+    sh.light, sh.show_shadows = "FLAT", False
+    for side in (-1, 1):
+        handed = "left" if side == 1 else "right"
+        target = Vector((side * .162, -.034, 1.430))
+        cam.location = Vector((side * .439, -.015, 1.270))
+        cam.rotation_euler = (target - cam.location).to_track_quat("-Z", "Y").to_euler()
+        cam.data.type, cam.data.lens, cam.data.clip_start = "PERSP", 42, .012
+        mannequin.hide_render = True
+        scene.render.filepath = str(out / f"inside-{handed}-sleeve-to-armhole.png")
+        bpy.ops.render.render(write_still=True)
+    sh.light, sh.show_shadows = "STUDIO", True
     original_slots = [p.material_index for p in shell.data.polygons]
     n = len(shell.material_slots)
     shell.data.materials.append(material("Outer cloth", (.51, .34, .29, 1)))
@@ -319,6 +417,8 @@ def make_fit(fit, trial, frame, review):
     if "Collar stand" not in names:
         settle_collar(sheet, owners, names, labels, body)
     finishing = press_fitted_cloth(sheet, owners, labels, names, body)
+    if "Collar stand" in names:
+        finishing.update(finish_stand_bodice(sheet, owners, labels, names, body))
     zip_rows = close_zip(sheet, owners, names, labels, seams)
     faces = sheet.faces
     owners = edge_owners(faces)

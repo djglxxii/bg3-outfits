@@ -1,0 +1,667 @@
+{
+ "item": "suit",
+ "size": 4096,
+ "texels": 6928001,
+ "fill": 0.413,
+ "tpm_p5_50_95": [
+  1048,
+  1314,
+  1375
+ ],
+ "diamonds": {
+  "columns": 8,
+  "aspect": 1.667,
+  "line_w_mm": 3.0,
+  "black_parity": 1,
+  "width_cm_at": {
+   "thigh_z70": 7.2,
+   "knee_z57": 5.9,
+   "calf_z35": 5.6,
+   "ankle_z15": 3.3
+  },
+  "texels": {
+   "purple": 816682,
+   "black": 825221,
+   "lines": 196492
+  }
+ },
+ "belt": {
+  "tip_arc_mm": [
+   -13.8,
+   128.9
+  ],
+  "frame_arc_mm": -0.4,
+  "holes_at_mm": [
+   -0.4,
+   21.6,
+   43.6,
+   65.6,
+   87.6
+  ],
+  "hole_texels": 64
+ },
+ "badge": {
+  "texels": 156215,
+  "ink_texels": 10540,
+  "scale": 0.85,
+  "slope": -0.0967,
+  "x_mm": [
+   -32.1,
+   30.8
+  ],
+  "y_mm": [
+   -17.0,
+   16.9
+  ],
+  "ink_x_mm": [
+   -19.5,
+   19.9
+  ]
+ },
+ "whitburn": {
+  "diamond_mm": [
+   36.0,
+   60.0
+  ],
+  "line_mm": 1.8,
+  "frames": {
+   "lapel his left": {
+    "faces": 164,
+    "split": 0.0,
+    "flipped": true,
+    "scale_p5_50_95": [
+     0.94,
+     0.986,
+     1.082
+    ],
+    "tall_agreement": 0.964,
+    "size_mm": [
+     265.1,
+     690.3
+    ],
+    "texels": {
+     "purple": 37357,
+     "black": 38076,
+     "lines": 9670
+    }
+   },
+   "lapel his right": {
+    "faces": 164,
+    "split": 0.0,
+    "flipped": false,
+    "scale_p5_50_95": [
+     0.937,
+     0.987,
+     1.083
+    ],
+    "tall_agreement": 0.964,
+    "size_mm": [
+     264.8,
+     691.8
+    ],
+    "texels": {
+     "purple": 37265,
+     "black": 38052,
+     "lines": 9609
+    }
+   },
+   "shoulder_flap his left": {
+    "faces": 214,
+    "split": 0.0,
+    "flipped": true,
+    "scale_p5_50_95": [
+     0.973,
+     0.991,
+     1.059
+    ],
+    "tall_agreement": 0.999,
+    "size_mm": [
+     394.7,
+     231.5
+    ],
+    "texels": {
+     "purple": 44184,
+     "black": 48655,
+     "lines": 11787
+    }
+   },
+   "shoulder_flap his right": {
+    "faces": 214,
+    "split": 0.0,
+    "flipped": false,
+    "scale_p5_50_95": [
+     0.975,
+     0.992,
+     1.058
+    ],
+    "tall_agreement": 0.999,
+    "size_mm": [
+     395.8,
+     229.7
+    ],
+    "texels": {
+     "purple": 44094,
+     "black": 48482,
+     "lines": 11759
+    }
+   },
+   "cuff his left": {
+    "radius_mm": 49.7,
+    "columns": 9,
+    "diamond_mm": [
+     34.7,
+     57.8
+    ],
+    "length_mm": 97.2,
+    "texels": {
+     "purple": 31176,
+     "black": 32036,
+     "lines": 8943
+    }
+   },
+   "cuff his right": {
+    "radius_mm": 50.2,
+    "columns": 9,
+    "diamond_mm": [
+     35.1,
+     58.4
+    ],
+    "length_mm": 98.7,
+    "texels": {
+     "purple": 32151,
+     "black": 32627,
+     "lines": 9086
+    }
+   }
+  },
+  "lining": {
+   "edge_samples": 4314,
+   "of": 5524,
+   "facing_mm": 60.0,
+   "facing_texels": 74163,
+   "black_texels": 81976
+  },
+  "parts": {
+   "back_yoke": {
+    "texels": 163171,
+    "mats": {
+     "purple": 163171
+    }
+   },
+   "back_yoke_binding": {
+    "texels": 9652,
+    "mats": {
+     "stripe": 9652
+    }
+   },
+   "belt": {
+    "texels": 114780,
+    "mats": {
+     "blackleath": 114780
+    }
+   },
+   "belt_loop": {
+    "texels": 23693,
+    "mats": {
+     "blackleath": 23693
+    }
+   },
+   "buckle": {
+    "texels": 4297,
+    "mats": {
+     "goldmetal": 4297
+    }
+   },
+   "coat_lining": {
+    "texels": 156139,
+    "mats": {
+     "purple": 74163,
+     "vestback": 81976
+    }
+   },
+   "coat_shell": {
+    "texels": 1971363,
+    "mats": {
+     "purple": 1971363
+    }
+   },
+   "coat_vent_underlap": {
+    "texels": 20475,
+    "mats": {
+     "purple": 20475
+    }
+   },
+   "collar": {
+    "texels": 10510,
+    "mats": {
+     "purple": 10510
+    }
+   },
+   "cuff": {
+    "texels": 146019,
+    "mats": {
+     "black": 64663,
+     "purple": 63327,
+     "stripe": 18029
+    }
+   },
+   "cuff_binding": {
+    "texels": 49522,
+    "mats": {
+     "stripe": 49522
+    }
+   },
+   "cuff_button": {
+    "texels": 4000,
+    "mats": {
+     "goldmetal": 4000
+    }
+   },
+   "front_edge_binding": {
+    "texels": 29850,
+    "mats": {
+     "stripe": 29850
+    }
+   },
+   "hem_binding": {
+    "texels": 37182,
+    "mats": {
+     "stripe": 37182
+    }
+   },
+   "jabot": {
+    "texels": 149330,
+    "mats": {
+     "jabot": 149330
+    }
+   },
+   "lapel": {
+    "texels": 170029,
+    "mats": {
+     "black": 76128,
+     "purple": 74622,
+     "stripe": 19279
+    }
+   },
+   "lapel_binding": {
+    "texels": 20148,
+    "mats": {
+     "stripe": 20148
+    }
+   },
+   "shirt_collar_band": {
+    "texels": 43971,
+    "mats": {
+     "shirt": 43971
+    }
+   },
+   "shirt_front": {
+    "texels": 74820,
+    "mats": {
+     "shirt": 74820
+    }
+   },
+   "shoulder_flap": {
+    "texels": 208961,
+    "mats": {
+     "black": 97137,
+     "purple": 88278,
+     "stripe": 23546
+    }
+   },
+   "shoulder_flap_trim": {
+    "texels": 29714,
+    "mats": {
+     "stripe": 29714
+    }
+   },
+   "side_slit_binding": {
+    "texels": 22611,
+    "mats": {
+     "stripe": 22611
+    }
+   },
+   "sleeve": {
+    "texels": 695524,
+    "mats": {
+     "purple": 695524
+    }
+   },
+   "stand_collar": {
+    "texels": 19792,
+    "mats": {
+     "shirt": 19792
+    }
+   },
+   "vent_binding": {
+    "texels": 30510,
+    "mats": {
+     "stripe": 30510
+    }
+   },
+   "waistcoat": {
+    "texels": 500440,
+    "mats": {
+     "goldleath": 500440
+    }
+   },
+   "waistcoat_binding": {
+    "texels": 34630,
+    "mats": {
+     "stripe": 34630
+    }
+   },
+   "waistcoat_button": {
+    "texels": 3984,
+    "mats": {
+     "goldmetal": 3984
+    }
+   }
+  }
+ },
+ "clear_block": [
+  2208,
+  3936
+ ],
+ "paint": {
+  "groups": {
+   "legs": {
+    "views": {
+     "legs_front": {
+      "pixels": 472922,
+      "texels_seen": 689768,
+      "wrinkle_log_p5_50_95": [
+       -0.314,
+       -0.036,
+       0.42
+      ]
+     },
+     "legs_back": {
+      "pixels": 491932,
+      "texels_seen": 707949,
+      "wrinkle_log_p5_50_95": [
+       -0.369,
+       -0.034,
+       0.433
+      ]
+     },
+     "legs_left": {
+      "pixels": 306618,
+      "texels_seen": 429869,
+      "wrinkle_log_p5_50_95": [
+       -0.271,
+       -0.041,
+       0.462
+      ]
+     },
+     "legs_right": {
+      "pixels": 306616,
+      "texels_seen": 431597,
+      "wrinkle_log_p5_50_95": [
+       -0.21,
+       -0.024,
+       0.373
+      ]
+     }
+    },
+    "depth_p95_mm": 0.7,
+    "mm_per_log": 2.122,
+    "painted_texels": 1652045,
+    "unpainted": 186350,
+    "height_p5_50_95_mm": [
+     -0.495,
+     -0.027,
+     0.598
+    ]
+   }
+  }
+ },
+ "colours": {
+  "Accent_Color": [
+   0.8663,
+   0.4646,
+   0.0684
+  ],
+  "Cloth_Primary": [
+   0.1515,
+   0.0164,
+   0.4046
+  ],
+  "Cloth_Secondary": [
+   0.0242,
+   0.0242,
+   0.0315
+  ],
+  "Custom_1": [
+   0.0242,
+   0.0242,
+   0.0315
+  ],
+  "Custom_2": [
+   0.0242,
+   0.0242,
+   0.0315
+  ],
+  "Leather_Primary": [
+   0.8912,
+   0.478,
+   0.0704
+  ],
+  "Leather_Secondary": [
+   0.025,
+   0.025,
+   0.027
+  ],
+  "Metal_Primary": [
+   0.9529,
+   0.622,
+   0.1721
+  ]
+ },
+ "mean_tone_by_dye": {
+  "Accent_Color": 0.504,
+  "Cloth_Primary": 0.4,
+  "Cloth_Secondary": 0.37,
+  "Custom_1": 0.344,
+  "Custom_2": 0.386,
+  "Leather_Primary": 0.437,
+  "Leather_Secondary": 0.337,
+  "Metal_Primary": 0.732
+ },
+ "tone_over_1_share": {
+  "black": 0.0,
+  "blackleath": 0.0,
+  "goldleath": 0.0,
+  "goldmetal": 0.0,
+  "jabot": 0.0,
+  "purple": 0.0,
+  "shirt": 0.0,
+  "stripe": 0.0,
+  "vestback": 0.0
+ },
+ "height_steps": {
+  "total": 0,
+  "by_material": {},
+  "by_piece": {}
+ },
+ "materials": {
+  "black": {
+   "texels": 1153975,
+   "tone": [
+    0.178,
+    0.351,
+    0.51
+   ],
+   "rough": [
+    0.469,
+    0.533,
+    0.626
+   ],
+   "tilt_deg": 1.6,
+   "tilt_p99": 9.0
+  },
+  "blackleath": {
+   "texels": 391084,
+   "tone": [
+    0.149,
+    0.199,
+    0.391
+   ],
+   "rough": [
+    0.412,
+    0.51,
+    0.57
+   ],
+   "tilt_deg": 1.54,
+   "tilt_p99": 22.3
+  },
+  "goldleath": {
+   "texels": 500440,
+   "tone": [
+    0.227,
+    0.345,
+    0.507
+   ],
+   "rough": [
+    0.582,
+    0.653,
+    0.716
+   ],
+   "tilt_deg": 0.07,
+   "tilt_p99": 0.2
+  },
+  "goldmetal": {
+   "texels": 13333,
+   "tone": [
+    0.398,
+    0.619,
+    0.827
+   ],
+   "rough": [
+    0.28,
+    0.458,
+    0.655
+   ],
+   "tilt_deg": 0.13,
+   "tilt_p99": 0.9
+  },
+  "jabot": {
+   "texels": 149330,
+   "tone": [
+    0.183,
+    0.297,
+    0.466
+   ],
+   "rough": [
+    0.876,
+    0.95,
+    0.97
+   ],
+   "tilt_deg": 0.55,
+   "tilt_p99": 1.8
+  },
+  "purple": {
+   "texels": 3978115,
+   "tone": [
+    0.212,
+    0.386,
+    0.539
+   ],
+   "rough": [
+    0.468,
+    0.529,
+    0.609
+   ],
+   "tilt_deg": 0.81,
+   "tilt_p99": 7.0
+  },
+  "shirt": {
+   "texels": 138583,
+   "tone": [
+    0.186,
+    0.348,
+    0.501
+   ],
+   "rough": [
+    0.663,
+    0.73,
+    0.81
+   ],
+   "tilt_deg": 0.47,
+   "tilt_p99": 1.4
+  },
+  "stripe": {
+   "texels": 521165,
+   "tone": [
+    0.267,
+    0.516,
+    0.571
+   ],
+   "rough": [
+    0.33,
+    0.368,
+    0.45
+   ],
+   "tilt_deg": 4.12,
+   "tilt_p99": 15.0
+  },
+  "vestback": {
+   "texels": 81976,
+   "tone": [
+    0.235,
+    0.377,
+    0.529
+   ],
+   "rough": [
+    0.474,
+    0.536,
+    0.607
+   ],
+   "tilt_deg": 0.24,
+   "tilt_p99": 2.1
+  }
+ },
+ "tpm_by_piece": {
+  "HQM_Belt": [
+   1045,
+   7903,
+   8115
+  ],
+  "HQM_Buckle": [
+   698,
+   790,
+   855
+  ],
+  "HQM_Trousers": [
+   1268,
+   1317,
+   1356
+  ],
+  "HQM_WBCoat": [
+   1050,
+   1311,
+   1366
+  ],
+  "HQM_WBCollar": [
+   1052,
+   1052,
+   1052
+  ],
+  "HQM_WBJabot": [
+   1262,
+   1315,
+   1357
+  ],
+  "HQM_WBShell": [
+   527,
+   1315,
+   1369
+  ],
+  "HQM_Waistband": [
+   1036,
+   1051,
+   1069
+  ]
+ },
+ "seconds": 47
+}

@@ -54,6 +54,21 @@ generate a cloth piece in code around the body (a grid pushed off the skin, open
 out to save time (the user, 2026-12-08, after the Harlequin Body Type 2 waistcoat). Methods:
 `.claude/skills/bg3-outfit-blender/references/marvelous-designer.md` and `pattern-drafting.md`.
 
+## Textures: prefer the image model, and ask first
+
+The user, 2026-12-11: garments textured only by our code look flat and plain, too clean beside Larian's own clothes
+(the Harlequin suits against Lady Whitburn's coat). The ones that read as real cloth (Mosh Pit, Kunoichi) had
+image-model textures. So prefer image-model textures to improve a garment's appearance: material swatches with grain,
+small flaws and uneven sheen, and painted wear over the whole garment (creases, folds at the joints, rubbed edges,
+slight grime in hollows, stitching). Not only a few folds at the joints. Patterns, piping and lines stay drawn by our
+code so they stay exact. Method: `.claude/skills/bg3-outfit-blender/references/painted-textures.md`.
+
+**Discuss it with the user first; never apply it on your own.** At the texturing stage (or when proposing a refresh of
+an existing outfit), suggest it: which pieces, what kind of wear and how much (worn-in, not battered, unless the outfit
+calls for it), what stays drawn by code, the estimated image-call cost, and any alternative. Wait for the user's word
+before making calls or changing maps. Words: "painted on" means flat detail drawn into the texture instead of
+modelled; "image-model textures" means surfaces the image model produces.
+
 ## Garment review: before showing any change to a garment
 
 After every change to a garment's mesh, and before showing a render, a clay sheet or a build, answer these from the

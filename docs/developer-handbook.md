@@ -11071,3 +11071,97 @@ contacts at Larian's level (the user's idea, 2026-12-10). Push a widened strip o
 of height and angle, never per vertex: per-vertex or per-cell pushes crossed Larian's tight folds (1,152 pairs). The
 reviewer twice read a fluted hem as "two layers parting": measure the layers' edge gap before acting (0 mm here).
 Evidence: projects/gladiatrix-costume/review/audit.md, poses-drapes-ns3.json.
+
+- 2026-12-10 · Rigid hip plates · Three routes tried for the Gladiatrix hip plates (pack: shield, top 116, point 98).
+  Larian's PlateMail A tasset lame is built to flare over a full armour skirt: laid onto a close mini it stood off
+  like a wing or crumpled. A shoulder pad (HalfPlate A) is a cap curved for an 8 cm arm and cannot lie on a 16 cm hip
+  without losing its shape. A plate modelled to the pack outline and laid on ONE smooth quadratic fit of what is under
+  it (not on every bump of the drape tops, which kinked its profile) came out clean. The idle forearm hangs against the
+  hip about 5 deg behind the side line at 106 cm: a plate centred on the side takes it 18-24 mm deep (human and elf
+  idle); turned 25 deg back it clears the idle arms (elf walk swing 19.6 mm left), turned 25 deg forward it meets the
+  thigh in the sprint (30 mm). Larian's Githyanki HalfPlate B (found through FearTaylor's camp clothes, user's tip) has
+  a real shield hip lame, but it is made for the bare body: over the mini and drapes it must stand 41 mm out and wraps
+  across the front. Evidence: tools/cut_gladiatrix_hip_plates.py, projects/gladiatrix-costume/review/hip-plates3-clay.png.
+
+
+### 2026-12-10 · Drawn cloth may lie inside the colliders when its proxy hangs outside them (Larian's way)
+
+Gladiatrix's verbatim Nightsong drapes lie up to 71 mm inside HUM_F's leg colliders. Moving the drawn mesh out failed
+twice (a per-point push tangled the flutes, 5,062 self-crossings; a smooth push kinked them out like wings). Larian's
+HUM_F_ARM_Nightsong_Body shows the way: its drawn waist and skirt meshes lie up to 45 mm inside the colliders, moved by a
+126-particle Skirt_Cloth_Mesh that hangs 17-64 mm outside them below the hip (AnimDriveSpringForce 25,
+ClothProxyMapping ClosestVertices). So keep the drawn shape, and make the proxy coarse, smoothed and outside the colliders
+(`tools/cloth_gladiatrix_drapes.py fit=1`: outer layer smoothed 40x, decimated to 264, pushed 3 mm outside, push capped
+at 8 cm; the push ran away to 18 cm where the top rows could move only partway). Build 1.0.0.4; in-game result pending.
+Candidate for cloth.md §1 and §5 once it passes.
+
+### 2026-12-10 · Cloth drapes: copy a working mod's proxy recipe, not the game's leftover mesh (Gladiatrix 1.0.0.4-1.0.0.5)
+
+The drapes came from Larian's `HUM_F_ARM_Nightsong_A_Body_OLD`, a leftover with no cloth setup; the shipped Nightsong
+armour has other drapes. A home-made proxy pushed outside the colliders (264 particles, smoothed) distorted the drapes
+in game (1.0.0.4). The user pointed to Skirbie's Nightsong Dress (Queen's Garments), the same drapes as working cloth:
+its proxy is a plain coarse copy of every layer (edges ~27 mm, on the drawn surface, inside the colliders up to 45 mm),
+red graded 1.00 -> 0.82 m on drawn and proxy alike, AnimDriveSpringForce 30, StiffnessFrequency 300, Damping .015.
+1.0.0.5 copies the recipe (`cloth_gladiatrix_drapes.py coarse=1`); in-game result pending. Lesson: when a piece is cut
+from a game mesh, check whether that mesh ever shipped with cloth, and look for a mod that ships it as cloth first.
+
+### 2026-12-10 · A Larian coat lengthened into cloth skirts (Harlequin Body Type 2, 1.0.0.48)
+
+Larian's Whitburn frock coat (HUM_M_CLT_MiddleClass_Body_A_2) taken to knee length with its skirts as game cloth
+(`tools/create_harlequin_m_whitburn.py`, `cloth_harlequin_m_whitburn.py`, `export_harlequin_m_whitburn.py`; numbers in
+`reference/game/harlequin-bt2/whitburn-coat/`). In-game result pending. What it took:
+- **Settings example:** Larian's Gortash coat skirt (`HUM_M_ARM_Gortash_Body_Skirt`, Humans Male Armor bank): spring 125,
+  damping .015, angular inertia .7, linear inertia .6, no virtual particles, no own colliders; its proxy red 0 above
+  z 1.05, 1 below 0.78; weights by height per leg (Hip_Twist then Knee), the centre back half each. Its GR2 fails
+  Divine's glTF conversion ("Accessor out of bounds"): convert it to DAE instead.
+- **Back weights:** sharing both legs only at the vent (Gortash) beat spreading them wide: half each within 8 cm put
+  the skinned shape 80 mm into the legs in every walk, run and sprint, against 3-66 mm.
+- **Lengthening a Larian panel:** cut rows with a smoothstep drop (a linear ramp kinks at the band ends), rows uniform
+  after the stretch, the flare fitted in a few harmonics round the hips (per-sector flare facets). Then weld coincident
+  vertices within each part (Larian's charts are split; 285), weld again at 2 mm after the cuts (slivers beside Larian's
+  vertices; the first weld at 0.05 mm left them), dissolve the zero-area faces a weld leaves (glTF read-back), and
+  relax the panels' inner vertices in x, y and z (x, y only did nothing: the sawtooth runs along the rows; 10 passes at
+  half took the band's dihedral p99 from 31 to 12 degrees).
+- **Coincident layers under the two-sided shader:** Larian's lining lies exactly on the shell (0.0 mm) and each
+  binding is two opposite-wound strips on one another: both fight in a two-sided render. Inset the lining 3 mm, part
+  each binding's strips 0.5 mm each way.
+- **Rest shape out of the colliders:** Larian's coat sits up to 18 mm inside the HUM_M pelvis capsule and the lengthened
+  skirt 9 mm inside the thigh capsules; pushed the outer shell out 3 mm past them (the move smoothed over 4 cm, faded
+  above the hold), the other layers following their nearest shell vertex. Then the trousers' belt came through the
+  coat's waist (test both ways: Larian's waist triangles are large, so the belt's vertices poke through between the
+  shell's), and the coat's own belt had to be eased out over the shell in turn.
+- **Cost:** no LODs on a visual with cloth: 28,314 drawn triangles at every distance against 1.0.0.47's 80,437
+  close-up / 16,759 at LOD3. The badge on the trousers' belt is now under the coat.
+- **Offline stand-in:** simulate the proxy (pinned where red is 0, a partial pin as the drive), the drawn skirt
+  following by Surface Deform weighted by its red (`tools/preview_harlequin_m_whitburn_cloth.py`): the drawn mesh has
+  islands wholly below the hold (bindings, slit edges) that fall away when simulated on their own.
+
+### 2026-12-11 · Textures · Painted wear on a Larian coat from several views (Harlequin Body Type 2, 1.0.0.49)
+
+Evidence: `tools/render_harlequin_m_wear.py`, the "1.0.0.49 painted wear" block in
+`tools/texture_harlequin_m_painted.py`, renders in `projects/harlequin/review/bt2/textures-1049/pairs/`, prompts and
+paintings in `projects/harlequin/reference/bt2/wear-1049/`. Cost: 40 image calls, $2.25.
+
+- **Two paint-overs per view, read for different things:** a lit grey render (cloth at 0.22) painted with folds, read back
+  as relief (log ratio, broad part dropped), and a flat emission render in the outfit's colours painted with wear, read
+  back as tone and roughness only. Flat views agree between views far better (coat r 0.4-0.67) than lit folds (r -0.1 to
+  0.3: each view invents its own folds), so tone is the safer half; the relief is blended with cos² view weights and kept
+  shallow.
+- **Folds of hang need a wide broad window:** with the broad part taken over 60 mm the coat's folds were washed out;
+  150 mm, depth p95 1.6 mm, smoothed 5 mm gave soft hanging folds on the skirts with height steps 0.
+- **Small pieces need a low coverage guard:** a guard of smoothstep(0.15, 0.35) on the 120 mm window read the belt,
+  waistcoat and shirt as empty; (0.005, 0.03) keeps them.
+- **Every per-view weight soft:** hard cuts (outlier, erosion, position test, mask) made the blend step between
+  neighbouring texels; a 0.02 step is invisible in tone but a line in the normals. Ramps everywhere.
+- **Normals in an orthogonal frame:** `tl.height_to_normal` writes the +U and +V slopes as tangent and bitangent; on
+  sheared islands that is wrong by a different amount per island. `height_to_normal_ortho` (in the script) solves the
+  bitangent slope; 3 % of the coat's texels are sheared over 10°. Candidate for texlib.
+- **Do not fade relief at the group's own outline on a Larian mesh:** the coat is split in many pieces, and a fade at
+  each split drew a valley line.
+- **Dead end, left in:** faint straight lines at the top of the back vent (shell flaps over the underlap) survive five
+  fixes (occlusion fade near depth jumps, no edge fade, orthogonal frame, soft weights, no relief on the underlap);
+  absent with `--wear=0`. Stopped at the attempt limit.
+- **Brief:** the arm lit prompts let the model move the cuff and sleeve outline (IoU 0.87-0.94, per-tile shifts p90
+  16-26 px); repainting with "stay exactly where they are, pixel for pixel" and `complexity=low` brought p90 to 10-14 px.
+  Measure per-tile registration (phase correlation of gradients), not only silhouette IoU.
+- **Brief:** the flat front painting redrew the jabot's outline; the jabot is left out of the wear read-back.

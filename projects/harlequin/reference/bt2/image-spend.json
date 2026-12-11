@@ -1,8 +1,8 @@
 {
  "job": "Body Type 2 suit and boots texturing (painted wrinkles), 2026-12-09",
  "cap_usd": 10.0,
- "calls": 8,
- "total_usd": 0.498,
+ "calls": 48,
+ "total_usd": 2.745,
  "note": "Earlier Body Type 2 reference-pack spend ($1.01, reference/game/harlequin-bt2/refpack/calls.jsonl) is separate.",
  "log": [
   {
@@ -68,6 +68,338 @@
    "size": "1024x1536",
    "quality": "high",
    "usd": 0.0624
+  },
+  {
+   "time": "2026-12-11 08:25:52",
+   "name": "wear-swatch-coat",
+   "model": "gpt-image-2.6-sunburst",
+   "size": "1024x1024",
+   "quality": "high",
+   "usd": 0.0617
+  },
+  {
+   "time": "2026-12-11 08:25:53",
+   "name": "wear-lit-coat_front",
+   "model": "gpt-image-2.6-sunburst",
+   "size": "1024x1536",
+   "quality": "high",
+   "usd": 0.0556
+  },
+  {
+   "time": "2026-12-11 08:25:58",
+   "name": "wear-flat-coat_front",
+   "model": "gpt-image-2.6-sunburst",
+   "size": "1024x1536",
+   "quality": "high",
+   "usd": 0.0555
+  },
+  {
+   "time": "2026-12-11 08:26:46",
+   "name": "wear-lit-arm_l_front",
+   "model": "gpt-image-2.6-sunburst",
+   "size": "1536x1024",
+   "quality": "high",
+   "usd": 0.0554
+  },
+  {
+   "time": "2026-12-11 08:26:47",
+   "name": "wear-lit-arm_r_front",
+   "model": "gpt-image-2.6-sunburst",
+   "size": "1536x1024",
+   "quality": "high",
+   "usd": 0.0554
+  },
+  {
+   "time": "2026-12-11 08:26:49",
+   "name": "wear-lit-arm_l_back",
+   "model": "gpt-image-2.6-sunburst",
+   "size": "1536x1024",
+   "quality": "high",
+   "usd": 0.0553
+  },
+  {
+   "time": "2026-12-11 08:26:49",
+   "name": "wear-lit-coat_right",
+   "model": "gpt-image-2.6-sunburst",
+   "size": "1024x1536",
+   "quality": "high",
+   "usd": 0.0553
+  },
+  {
+   "time": "2026-12-11 08:26:51",
+   "name": "wear-lit-coat_back",
+   "model": "gpt-image-2.6-sunburst",
+   "size": "1024x1536",
+   "quality": "high",
+   "usd": 0.0555
+  },
+  {
+   "time": "2026-12-11 08:27:19",
+   "name": "wear-lit-boots_front",
+   "model": "gpt-image-2.6-sunburst",
+   "size": "1536x1024",
+   "quality": "high",
+   "usd": 0.055
+  },
+  {
+   "time": "2026-12-11 08:27:20",
+   "name": "wear-lit-coat_left",
+   "model": "gpt-image-2.6-sunburst",
+   "size": "1024x1536",
+   "quality": "high",
+   "usd": 0.0553
+  },
+  {
+   "time": "2026-12-11 08:27:22",
+   "name": "wear-lit-arms_top",
+   "model": "gpt-image-2.6-sunburst",
+   "size": "1536x1024",
+   "quality": "high",
+   "usd": 0.0551
+  },
+  {
+   "time": "2026-12-11 08:27:22",
+   "name": "wear-lit-boots_left",
+   "model": "gpt-image-2.6-sunburst",
+   "size": "1536x1024",
+   "quality": "high",
+   "usd": 0.055
+  },
+  {
+   "time": "2026-12-11 08:27:23",
+   "name": "wear-lit-arm_r_back",
+   "model": "gpt-image-2.6-sunburst",
+   "size": "1536x1024",
+   "quality": "high",
+   "usd": 0.0553
+  },
+  {
+   "time": "2026-12-11 08:27:23",
+   "name": "wear-lit-boots_right",
+   "model": "gpt-image-2.6-sunburst",
+   "size": "1536x1024",
+   "quality": "high",
+   "usd": 0.055
+  },
+  {
+   "time": "2026-12-11 08:27:51",
+   "name": "wear-flat-arm_l_back",
+   "model": "gpt-image-2.6-sunburst",
+   "size": "1536x1024",
+   "quality": "high",
+   "usd": 0.0551
+  },
+  {
+   "time": "2026-12-11 08:27:52",
+   "name": "wear-flat-coat_back",
+   "model": "gpt-image-2.6-sunburst",
+   "size": "1024x1536",
+   "quality": "high",
+   "usd": 0.0552
+  },
+  {
+   "time": "2026-12-11 08:27:53",
+   "name": "wear-flat-arm_l_front",
+   "model": "gpt-image-2.6-sunburst",
+   "size": "1536x1024",
+   "quality": "high",
+   "usd": 0.0552
+  },
+  {
+   "time": "2026-12-11 08:27:55",
+   "name": "wear-flat-coat_right",
+   "model": "gpt-image-2.6-sunburst",
+   "size": "1024x1536",
+   "quality": "high",
+   "usd": 0.0553
+  },
+  {
+   "time": "2026-12-11 08:27:55",
+   "name": "wear-flat-arm_r_front",
+   "model": "gpt-image-2.6-sunburst",
+   "size": "1536x1024",
+   "quality": "high",
+   "usd": 0.0552
+  },
+  {
+   "time": "2026-12-11 08:27:56",
+   "name": "wear-flat-coat_left",
+   "model": "gpt-image-2.6-sunburst",
+   "size": "1024x1536",
+   "quality": "high",
+   "usd": 0.0553
+  },
+  {
+   "time": "2026-12-11 08:28:20",
+   "name": "wear-flat-arm_r_back",
+   "model": "gpt-image-2.6-sunburst",
+   "size": "1536x1024",
+   "quality": "high",
+   "usd": 0.0551
+  },
+  {
+   "time": "2026-12-11 08:28:21",
+   "name": "wear-flat-legs_front",
+   "model": "gpt-image-2.6-sunburst",
+   "size": "1024x1536",
+   "quality": "high",
+   "usd": 0.055
+  },
+  {
+   "time": "2026-12-11 08:28:23",
+   "name": "wear-flat-legs_back",
+   "model": "gpt-image-2.6-sunburst",
+   "size": "1024x1536",
+   "quality": "high",
+   "usd": 0.055
+  },
+  {
+   "time": "2026-12-11 08:28:24",
+   "name": "wear-flat-boots_front",
+   "model": "gpt-image-2.6-sunburst",
+   "size": "1536x1024",
+   "quality": "high",
+   "usd": 0.055
+  },
+  {
+   "time": "2026-12-11 08:28:24",
+   "name": "wear-flat-legs_right",
+   "model": "gpt-image-2.6-sunburst",
+   "size": "1024x1536",
+   "quality": "high",
+   "usd": 0.0549
+  },
+  {
+   "time": "2026-12-11 08:28:25",
+   "name": "wear-flat-legs_left",
+   "model": "gpt-image-2.6-sunburst",
+   "size": "1024x1536",
+   "quality": "high",
+   "usd": 0.0549
+  },
+  {
+   "time": "2026-12-11 08:28:49",
+   "name": "wear-flat-boots_back",
+   "model": "gpt-image-2.6-sunburst",
+   "size": "1536x1024",
+   "quality": "high",
+   "usd": 0.055
+  },
+  {
+   "time": "2026-12-11 08:28:50",
+   "name": "wear-flat-boots_left",
+   "model": "gpt-image-2.6-sunburst",
+   "size": "1536x1024",
+   "quality": "high",
+   "usd": 0.055
+  },
+  {
+   "time": "2026-12-11 08:28:54",
+   "name": "wear-flat-boots_inner_r",
+   "model": "gpt-image-2.6-sunburst",
+   "size": "1536x1024",
+   "quality": "high",
+   "usd": 0.0551
+  },
+  {
+   "time": "2026-12-11 08:28:54",
+   "name": "wear-flat-boots_right",
+   "model": "gpt-image-2.6-sunburst",
+   "size": "1536x1024",
+   "quality": "high",
+   "usd": 0.055
+  },
+  {
+   "time": "2026-12-11 08:28:54",
+   "name": "wear-swatch-trouser",
+   "model": "gpt-image-2.6-sunburst",
+   "size": "1024x1024",
+   "quality": "high",
+   "usd": 0.0616
+  },
+  {
+   "time": "2026-12-11 08:28:56",
+   "name": "wear-flat-boots_inner_l",
+   "model": "gpt-image-2.6-sunburst",
+   "size": "1536x1024",
+   "quality": "high",
+   "usd": 0.0551
+  },
+  {
+   "time": "2026-12-11 08:29:20",
+   "name": "wear-swatch-cotton",
+   "model": "gpt-image-2.6-sunburst",
+   "size": "1024x1024",
+   "quality": "high",
+   "usd": 0.0616
+  },
+  {
+   "time": "2026-12-11 08:29:21",
+   "name": "wear-swatch-lame",
+   "model": "gpt-image-2.6-sunburst",
+   "size": "1024x1024",
+   "quality": "high",
+   "usd": 0.0617
+  },
+  {
+   "time": "2026-12-11 08:29:34",
+   "name": "wear-swatch-leather",
+   "model": "gpt-image-2.6-sunburst",
+   "size": "1024x1024",
+   "quality": "high",
+   "usd": 0.0616
+  },
+  {
+   "time": "2026-12-11 08:29:39",
+   "name": "wear-swatch-metal",
+   "model": "gpt-image-2.6-sunburst",
+   "size": "1024x1024",
+   "quality": "high",
+   "usd": 0.0616
+  },
+  {
+   "time": "2026-12-11 08:48:39",
+   "name": "wear-lit2-arm_r_front",
+   "model": "gpt-image-2.6-sunburst",
+   "size": "1536x1024",
+   "quality": "high",
+   "usd": 0.0556,
+   "complexity": "low"
+  },
+  {
+   "time": "2026-12-11 08:48:39",
+   "name": "wear-lit2-arm_r_back",
+   "model": "gpt-image-2.6-sunburst",
+   "size": "1536x1024",
+   "quality": "high",
+   "usd": 0.0555,
+   "complexity": "low"
+  },
+  {
+   "time": "2026-12-11 08:48:40",
+   "name": "wear-lit2-arm_l_back",
+   "model": "gpt-image-2.6-sunburst",
+   "size": "1536x1024",
+   "quality": "high",
+   "usd": 0.0555,
+   "complexity": "low"
+  },
+  {
+   "time": "2026-12-11 08:48:40",
+   "name": "wear-lit2-arm_l_front",
+   "model": "gpt-image-2.6-sunburst",
+   "size": "1536x1024",
+   "quality": "high",
+   "usd": 0.0556,
+   "complexity": "low"
+  }
+ ],
+ "jobs": [
+  {
+   "job": "1.0.0.49 painted wear on the Whitburn coat, trousers and boots (2026-12-11)",
+   "cap_usd": 3.0,
+   "calls": 40,
+   "usd": 2.247
   }
  ]
 }

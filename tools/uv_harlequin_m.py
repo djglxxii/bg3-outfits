@@ -35,7 +35,19 @@ SIZE = int(opt.get("size", "4096" if ITEM == "suit" else "2048"))
 MARGIN = 8
 T0 = time.time()
 COLLS = dict(suit=("HQM_Top", "HQM_Neck", "HQM_Suit"), boots=("HQM_Boots",))[ITEM]
-objs = [o for c in COLLS for o in bpy.data.collections[c].objects if o.type == "MESH"]
+objs = [o for c in COLLS for o in bpy.data.collections[c].objects if o.type == "MESH" and not o.name.endswith("_Proxy")]
+# 1.0.0.48, the Whitburn coat: its pieces carry the point attribute HQM_Part (create_harlequin_m_whitburn.py); each face
+# takes its first vertex's part as its region, so every part is its own island and finds its group by name below.
+# The cloth proxy is never drawn and takes no layout.
+for o in objs:
+    if "HQM_Part" in o.data.attributes:
+        pa = [0] * len(o.data.vertices)
+        o.data.attributes["HQM_Part"].data.foreach_get("value", pa)
+        reg = o.data.attributes.get("HQM_Region") or o.data.attributes.new("HQM_Region", "INT", "FACE")
+        reg.data.foreach_set("value", [pa[p.vertices[0]] for p in o.data.polygons])
+WB_GROUP = {"cuff_button": "metal", "waistcoat_button": "metal", "buckle": "metal",
+            "coat_lining": "inner", "coat_vent_underlap": "inner"}
+WB_TRIM = ("binding", "_trim", "belt", "belt_loop", "collar", "shirt_collar_band")
 DENSITY = dict(main=1.0, trim=0.8, metal=0.6, inner=0.4)
 SHARP = math.radians(55.0)
 PIECE = {"HQM_Buttons": "metal", "HQM_Buckle": "metal", "HQM_BootBuckle": "metal", "HQM_Belt": "trim",
@@ -46,6 +58,10 @@ INNER = {("HQM_Trousers", 11), ("HQM_BootShell", 21)}            # the trousers'
 def group_of(name, t):
     if (name, t) in INNER:
         return "inner"
+    o = bpy.data.objects[name]
+    if "part_names" in o:                              # a Whitburn coat piece: by its part
+        part = o["part_names"][t]
+        return WB_GROUP.get(part) or ("trim" if part.endswith(WB_TRIM) else "main")
     return PIECE.get(name, "main")
 
 
@@ -135,7 +151,7 @@ def island_overlaps(bm, isl, uvl):
     return bad
 
 
-def fix_island_overlaps(objs, laid, groups_of, density, max_rounds=3):
+def fix_island_overlaps(objs, laid, groups_of, density, max_rounds=5):
     """Faces that overlap inside their island, with their ring of neighbours in that island, are cut loose (a seam round
     them) and unwrapped again as islands of their own, smart-projected (the method for the odd components), at their
     group's density. Generic: found from the UVs, never by face number. Everything else is left as it is.
@@ -172,6 +188,8 @@ def fix_island_overlaps(objs, laid, groups_of, density, max_rounds=3):
                 f.select_set(f.index in loose)
             bmesh.update_edit_mesh(me)
             angle = 66.0 - 12.0 * rnd                                 # a lower limit each round: more, simpler islands
+            if rnd == max_rounds - 1:                                 # last: nearly a face an island (the Whitburn
+                angle = 1.0                                           # stand collar and belt kept folding, 1.0.0.48)
             bpy.ops.uv.smart_project(angle_limit=math.radians(angle), margin_method="FRACTION", island_margin=0.0,
                                      area_weight=0.0, correct_aspect=True, scale_to_bounds=False)
             bm = bmesh.from_edit_mesh(me)
@@ -223,6 +241,16 @@ def pack_all(objs, size, margin_px):
 overlap_fix = fix_island_overlaps(objs, laid, face_group, DENSITY)
 print("OUT overlap fix (round, faces, islands)", overlap_fix)
 pack_all(objs, SIZE, MARGIN)
+# room for the maker's badge (tools/uv_harlequin_m_badge.py needs a free 292 x 600 px patch): with the Whitburn coat
+# the packer fills the square and leaves none (1.0.0.48), so the whole layout shrinks toward the origin, freeing a band
+# along the top and the right [0.92 mine: a 328 px band]
+RESERVE = float(opt.get("reserve", "0.92" if ITEM == "suit" else "1"))
+if RESERVE < 1:
+    for o in objs:
+        uv = o.data.uv_layers.active.data
+        co = [0.0] * (2 * len(uv))
+        uv.foreach_get("uv", co)
+        uv.foreach_set("uv", [c * RESERVE for c in co])
 unflipped = {}
 for o in objs:
     moved, left_ = ul.unflip(o, (0, 0), both_diagonals=True)
