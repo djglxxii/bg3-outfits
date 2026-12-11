@@ -368,57 +368,7 @@
   3936
  ],
  "paint": {
-  "groups": {
-   "legs": {
-    "views": {
-     "legs_front": {
-      "pixels": 472922,
-      "texels_seen": 682124,
-      "wrinkle_log_p5_50_95": [
-       -0.314,
-       -0.036,
-       0.42
-      ]
-     },
-     "legs_back": {
-      "pixels": 491932,
-      "texels_seen": 702579,
-      "wrinkle_log_p5_50_95": [
-       -0.369,
-       -0.034,
-       0.433
-      ]
-     },
-     "legs_left": {
-      "pixels": 306618,
-      "texels_seen": 429795,
-      "wrinkle_log_p5_50_95": [
-       -0.271,
-       -0.041,
-       0.462
-      ]
-     },
-     "legs_right": {
-      "pixels": 306616,
-      "texels_seen": 430618,
-      "wrinkle_log_p5_50_95": [
-       -0.21,
-       -0.024,
-       0.373
-      ]
-     }
-    },
-    "depth_p95_mm": 0.7,
-    "mm_per_log": 2.123,
-    "painted_texels": 1638024,
-    "unpainted": 180426,
-    "height_p5_50_95_mm": [
-     -0.495,
-     -0.026,
-     0.598
-    ]
-   }
-  }
+  "groups": {}
  },
  "bt2_swatches": {
   "trouser": {
@@ -797,6 +747,77 @@
      -0.218,
      0.004,
      0.185
+    ]
+   },
+   "legs": {
+    "views": {
+     "legs_front": {
+      "pixels": 485275,
+      "kept": 0.978,
+      "texels_seen": 577513,
+      "log_p5_50_95": [
+       -0.158,
+       0.0,
+       0.149
+      ]
+     },
+     "legs_back": {
+      "pixels": 491932,
+      "kept": 0.982,
+      "texels_seen": 580426,
+      "log_p5_50_95": [
+       -0.225,
+       0.015,
+       0.167
+      ]
+     },
+     "legs_left": {
+      "pixels": 306618,
+      "kept": 0.986,
+      "texels_seen": 369547,
+      "log_p5_50_95": [
+       -0.116,
+       0.006,
+       0.078
+      ]
+     },
+     "legs_right": {
+      "pixels": 306615,
+      "kept": 0.986,
+      "texels_seen": 358832,
+      "log_p5_50_95": [
+       -0.161,
+       0.007,
+       0.106
+      ]
+     }
+    },
+    "agreement": {
+     "legs_front~legs_left": {
+      "texels": 58326,
+      "r": -0.179
+     },
+     "legs_front~legs_right": {
+      "texels": 62454,
+      "r": 0.006
+     },
+     "legs_back~legs_left": {
+      "texels": 74403,
+      "r": -0.134
+     },
+     "legs_back~legs_right": {
+      "texels": 68572,
+      "r": 0.021
+     }
+    },
+    "unseen": 388965,
+    "of": 1823630,
+    "depth_p95_mm": 0.7,
+    "mm_per_log": 4.526,
+    "height_p5_50_95_mm": [
+     -0.572,
+     0.038,
+     0.467
     ]
    }
   },
@@ -1203,9 +1224,9 @@
   ]
  },
  "mean_tone_by_dye": {
-  "Accent_Color": 0.504,
-  "Cloth_Primary": 0.392,
-  "Cloth_Secondary": 0.368,
+  "Accent_Color": 0.511,
+  "Cloth_Primary": 0.395,
+  "Cloth_Secondary": 0.379,
   "Custom_1": 0.344,
   "Custom_2": 0.382,
   "Leather_Primary": 0.438,
@@ -1232,17 +1253,17 @@
   "black": {
    "texels": 1141415,
    "tone": [
-    0.188,
-    0.367,
-    0.446
+    0.19,
+    0.382,
+    0.452
    ],
    "rough": [
     0.471,
     0.533,
     0.629
    ],
-   "tilt_deg": 2.05,
-   "tilt_p99": 10.6
+   "tilt_deg": 1.89,
+   "tilt_p99": 10.7
   },
   "blackleath": {
    "texels": 235458,
@@ -1307,17 +1328,17 @@
   "purple": {
    "texels": 3928434,
    "tone": [
-    0.218,
-    0.394,
-    0.464
+    0.22,
+    0.396,
+    0.465
    ],
    "rough": [
     0.458,
     0.532,
     0.613
    ],
-   "tilt_deg": 2.62,
-   "tilt_p99": 14.2
+   "tilt_deg": 2.61,
+   "tilt_p99": 14.5
   },
   "shirt": {
    "texels": 137213,
@@ -1337,17 +1358,17 @@
   "stripe": {
    "texels": 515117,
    "tone": [
-    0.267,
-    0.513,
-    0.579
+    0.27,
+    0.517,
+    0.587
    ],
    "rough": [
     0.328,
     0.368,
     0.45
    ],
-   "tilt_deg": 4.2,
-   "tilt_p99": 15.4
+   "tilt_deg": 4.22,
+   "tilt_p99": 15.7
   },
   "vestback": {
    "texels": 80696,
@@ -1407,5 +1428,5 @@
    1063
   ]
  },
- "seconds": 103
+ "seconds": 99
 }

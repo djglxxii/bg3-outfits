@@ -56,7 +56,7 @@ SLUG = dict(suit="harlequin-motley", boots="harlequin-boots")[ITEM]      # the m
 PROJECT = ROOT / "projects" / SLUG
 SIZE = dict(suit=4096, boots=2048)[ITEM]
 COLLS = dict(suit=("HQM_Top", "HQM_Neck", "HQM_Suit"), boots=("HQM_Boots",))[ITEM]
-CACHE = ROOT / f"reference/game/workbench/build-harlequin-m-tex-{ITEM}"
+CACHE = Path(OPT["cache"]).resolve() if "cache" in OPT else ROOT / f"reference/game/workbench/build-harlequin-m-tex-{ITEM}"
 SWATCH = ROOT / "reference/game/harlequin/refpack/out"
 WRINKLES = ROOT / "projects/harlequin/reference/bt2/wrinkles"
 # 1.0.0.49: the image model's swatches and paint-overs of the Whitburn coat, the trousers and the boots
@@ -64,6 +64,14 @@ WRINKLES = ROOT / "projects/harlequin/reference/bt2/wrinkles"
 # necessary texturing and patterns?"). --wear=0 leaves them out (1.0.0.48's look).
 WEAR = ROOT / "projects/harlequin/reference/bt2/wear-1049"
 USE_WEAR = OPT.get("wear") != "0"
+# 1.0.0.51: the paintings of 1.0.0.47's suit (tools/render_harlequin_m_suit_wear.py) and the trousers' lit paintings
+# (relief), shared by both versions: the trousers are the same mesh in both workbenches, so they were painted over
+# 1.0.0.49's legs renders. --set=suit1051 runs on the suit's workbench copy (harlequin-m-suit-test.blend) for the test
+# item; --legs-relief=0 leaves the trousers' new relief out (then 1.0.0.30's painted wrinkles stay on them, as before).
+WEAR51 = ROOT / "projects/harlequin/reference/bt2/wear-1051"
+SET = OPT.get("set", "")
+assert SET in ("", "suit1051"), SET
+LEGS_RELIEF = USE_WEAR and ITEM == "suit" and OPT.get("legs-relief") != "0"
 # Body Type 2's own swatches (painted-textures.md section 1): name: (tile mm, tone amplitude, relief mm a std, roughness
 # a std). The amplitudes set each swatch's tone spread to about 5% [mine; measured spreads 9-40%, the lame's widest, so
 # it is cut hardest: a crinkled gold read as foil in 1.0.0.28]
@@ -160,6 +168,25 @@ def swatch(name, src=None):
         img = np.concatenate([w * head + (1 - w) * tail, body], axis)
     np.savez(f, img=img.astype(np.float32), mean=mean)
     return img.astype(np.float32), mean
+
+
+LP_SIGMA = float(OPT.get("lp-sigma", 0.6))       # --lp-sigma=0 leaves the swatches as they were (1.0.0.51)
+
+
+def lowpass_tile(img, sigma_px):
+    """A Gaussian low-pass of a tiling swatch (wraps round, so the tile stays seamless) with sigma sigma_px swatch px,
+    done in the frequency domain on every channel. Returns the image and its before/after spread (tone = luminance of
+    the first three channels, relief = the fourth) for the report."""
+    if sigma_px <= 0.05:
+        return img, dict(sigma_px=0.0)
+    fy, fx = np.fft.fftfreq(img.shape[0])[:, None], np.fft.rfftfreq(img.shape[1])[None]
+    g = np.exp(-2 * math.pi ** 2 * sigma_px ** 2 * (fy ** 2 + fx ** 2)).astype(np.float32)
+    out = np.stack([np.fft.irfft2(np.fft.rfft2(img[..., c]) * g, s=img.shape[:2]) for c in range(img.shape[2])], 2)
+    out = out.astype(np.float32)
+    lum = lambda a: np.clip(a[..., :3], 0, None) @ LUM.astype(np.float32)           # noqa: E731
+    rep = dict(sigma_px=round(float(sigma_px), 2), tone_std=[round(float(lum(img).std()), 4), round(float(lum(out).std()), 4)],
+               relief_std=[round(float(img[..., 3].std()), 3), round(float(out[..., 3].std()), 3)])
+    return out, rep
 
 
 def triplanar(img, mm_, N_, tile_mm, full_px):
@@ -1024,6 +1051,15 @@ if USE_WEAR:
             continue
         tile, amp, relief, ramp = BT2_SW[k]
         img, mean = swatch("bt2-" + k, WEAR / f"swatch-{k}.png")
+        # 2026-12-11 (1.0.0.52): the user in game on 1.0.0.51, "an odd moire pattern or something on the arms". The
+        # swatches' weave has a period of 2-5 swatch px (0.3-0.7 mm), well under two texels of this map (1.3-1.7 texels
+        # a mm), so reading them point-wise aliased into moire in tone, relief and roughness. Low-pass each swatch to the
+        # density of the coarsest texels it lands on (p5 of the texels a metre) before it is read; the broader grain stays.
+        px_mm = (img.shape[0] + FADE_PX) / tile                              # swatch px a mm
+        tex_mm = float(np.percentile(tpm[sel], 5)) / 1000.0                  # texels a mm, the coarsest 5%
+        sig = LP_SIGMA * px_mm / tex_mm                                      # px: 0.6 of a texel
+        img, lp_rep = lowpass_tile(img, sig)
+        lp_rep.update(swatch_px_mm=round(px_mm, 2), texels_mm_p5=round(tex_mm, 3))
         s = triplanar(img, mm[sel], N[sel], tile, img.shape[0] + FADE_PX)
         l_ = np.clip(s[:, :3], 0, None) @ LUM.astype(np.float32)
         if k == "metal":                                         # over the aged metal: its tone and roughness vary
@@ -1035,7 +1071,7 @@ if USE_WEAR:
             tone[sel] = base * (1 + amp * (l_ - 1))
             H[sel] = relief * s[:, 3]
             rough[sel] = np.array([MATS[x]["rough"] for x in mat[sel]], np.float32) + ramp * np.clip(-s[:, 3], -2, 2)
-        sw_rep[k] = dict(texels=int(len(sel)), tone_factor_p5_95=[round(float(v), 3) for v in np.percentile(1 + amp * (l_ - 1), (5, 95))])
+        sw_rep[k] = dict(lowpass=lp_rep, texels=int(len(sel)),tone_factor_p5_95=[round(float(v), 3) for v in np.percentile(1 + amp * (l_ - 1), (5, 95))])
     log("bt2 swatches", json.dumps(sw_rep), "%.0f s" % (time.time() - T0))
 H += PH
 tone *= PT
@@ -1059,6 +1095,11 @@ GROUPS = {
     "legs": (is_("HQM_Trousers") & (region == 10), ("legs_front", "legs_back", "legs_left", "legs_right"), 2, 0.7),
 }
 GROUPS = {g: v for g, v in GROUPS.items() if v[0].any()}        # 1.0.0.48: the shirt and waistcoat are gone (the coat)
+if LEGS_RELIEF:                                                  # 1.0.0.51: the trousers' new lit paintings replace these
+    GROUPS.pop("legs", None)
+if SET == "suit1051" and USE_WEAR:                               # and the suit's own replace the shirt's and waistcoat's
+    GROUPS.pop("shirt", None)
+    GROUPS.pop("vest", None)
 paint_rep = None
 
 
@@ -1141,7 +1182,8 @@ if PAINT:
 # (a pixel whose ratio to the render is past e^0.9 is the background or a moved outline; then the pick is eroded 2 px).
 # Each texel takes the views that see it (the position pass) and face it (cos^2). The drawn lines, diamonds and bindings
 # are not in any group, so they stay as drawn. Every number is [mine] unless it says otherwise.
-WEAR_CODE = dict(coat=(1, 0, 0), vest=(0, 1, 0), shirt=(0, 0, 1), jabot=(1, 1, 0), belt=(1, 0, 1), legs=(0, 1, 1), boots=(1, 1, 1))
+WEAR_CODE = dict(coat=(1, 0, 0), vest=(0, 1, 0), shirt=(0, 0, 1), jabot=(1, 1, 0), belt=(1, 0, 1), legs=(0, 1, 1), boots=(1, 1, 1),
+                 stock=(1, 0, 0))                               # stock: 1.0.0.51's suit renders (no coat in them)
 WEAR_PARTS = dict(coat=("coat_shell", "sleeve", "back_yoke", "collar", "lapel", "shoulder_flap", "cuff", "coat_vent_underlap"),
                   vest=("waistcoat",), shirt=("shirt_front", "shirt_collar_band", "stand_collar"), belt=("belt", "belt_loop"))
 CV = ("coat_front", "coat_back", "coat_left", "coat_right")
@@ -1166,20 +1208,70 @@ if OPT.get("wear-part") == "relief":                            # look-dev: one 
     WEARS = {k: {} for k in WEARS}
 elif OPT.get("wear-part") == "tone":
     RELIEF = {k: {} for k in RELIEF}
+# 1.0.0.51: the trousers' relief from their lit paintings, on both versions: 1.0.0.30's depth, smoothing and crease
+# darkening for the trousers (PAINT_SMOOTH, PAINT_FADE above), the broad part over 60 mm
+LV = ("legs_front", "legs_back", "legs_left", "legs_right")
+RDIR, WDIR = {}, {}                                              # group: the paintings' folder (default WEAR)
+if LEGS_RELIEF:
+    RELIEF["suit"]["legs"] = (LV, 3.0, 60.0, 0.7, (1.3, 0.60), (3.0, 12.0))
+    RDIR["legs"] = WEAR51
+# 1.0.0.51 test item: 1.0.0.47's suit, painted from its own renders: the shirt from the torso's and the arms' views (each
+# texel's views by how far out it is: SHIRT_XW), the waistcoat, stock and belt from the torso's, the trousers as above,
+# their tone from 1.0.0.49's flat paintings (same mesh). Depths as 1.0.0.47's painted wrinkles (shirt 0.6, waistcoat
+# 0.22 smoothed 4 mm: sharper read as foil); the stock and belt a little wear only (the user's plan, 2026-12-11).
+TV = ("torso_front", "torso_back")
+SUIT_OBJ = dict(shirt="HQM_Shirt", stock="HQM_Collar", jabot="HQM_Cravat", belt="HQM_Belt", vest="HQM_Waistcoat")
+SHIRT_XW = {v: (0.19, 0.24, True) for v in TV} | {v: (0.15, 0.21, False) for v in AV}    # |x| m: ramp, fade out past it
+if SET == "suit1051":
+    RELIEF["suit"] = dict(shirt=(TV + AV, 3.0, 60.0, 0.6, (0.8, 0.72), (1.5, 6.0)),
+                          vest=(TV, 4.0, 60.0, 0.22, (0.3, 0.90), (2.0, 8.0)),
+                          stock=(TV, 2.0, 40.0, 0.15, (0.6, 0.85), (1.0, 4.0)),
+                          belt=(TV, 2.0, 60.0, 0.25, (0.6, 0.80), (1.0, 4.0)))
+    WEARS["suit"] = dict(shirt=(TV, 0.6, 0.10), vest=(TV, 0.6, 0.10), stock=(TV, 0.5, 0.10), belt=(TV, 0.8, 0.15),
+                         legs=(LV, 1.0, 0.15))
+    # the jabot: tone from the flat front only (its r2, with the jabot drawn dark grey, kept its outline); the lit front
+    # redrew it (the 1.0.0.49 Brief note again), so it takes no painted relief
+    WEARS["suit"]["jabot"] = (("torso_front",), 0.4, 0.08)
+    if LEGS_RELIEF:
+        RELIEF["suit"]["legs"] = (LV, 3.0, 60.0, 0.7, (1.3, 0.60), (3.0, 12.0))
+    RDIR.update({g: WEAR51 for g in ("shirt", "vest", "stock", "belt", "jabot", "legs")})
+    WDIR.update({g: WEAR51 for g in ("shirt", "vest", "stock", "belt", "jabot")})
+    if OPT.get("arms-flat") == "1":                              # the arms' flat paintings, if made
+        WEARS["suit"]["shirt"] = (TV + AV, 0.6, 0.10)
+if OPT.get("wear-part") == "relief":                            # look-dev: one half alone
+    WEARS = {k: {} for k in WEARS}
+elif OPT.get("wear-part") == "tone":
+    RELIEF = {k: {} for k in RELIEF}
 WEAR_FINE, WEAR_BROAD, WEAR_CLIP = 0.5, 120.0, (-0.5, 0.4)
 OCC_JUMP, OCC_MM = 0.005, 6.0                                    # a depth jump (m) between pixels; the fade beside it (mm)
 wear_rep = None
 
 
-def group_texels(g):
+def suit_faces(g, kind, m):
+    """1.0.0.51's suit: the faces of group g's object; the waistcoat's outer cloth (MD layer 0) for relief, everything
+    but its lining for wear"""
+    if g != "vest":
+        return np.arange(len(m["ls"]))
+    return np.flatnonzero(m["mdlayer"] == 0) if kind == "lit" else np.flatnonzero(m["mdlayer"] != 1)
+
+
+def group_texels(g, kind="lit"):
+    if SET == "suit1051" and g in SUIT_OBJ:
+        t = is_(SUIT_OBJ[g])
+        if g == "vest":
+            t &= (mdlayer == 0) if kind == "lit" else (mdlayer != 1)
+        return t
     if g in WEAR_PARTS:
         return np.isin(part, WEAR_PARTS[g])
     return is_(dict(legs="HQM_Trousers", boots="HQM_BootShell")[g])
 
 
-def group_edge_mm(g):
+def group_edge_mm(g, kind="lit"):
     """mm from each texel to the outline of the group's own faces, per object (where the group meets anything else)."""
     out = np.full(n, 1e3, np.float32)
+    if SET == "suit1051" and g in SUIT_OBJ:
+        nm = SUIT_OBJ[g]
+        return free_edge_dist(nm, faces=suit_faces(g, kind, meshes[names.index(nm)]), radius=0.02)[0]
     for nm in names:
         m = meshes[names.index(nm)]
         if g in WEAR_PARTS:
@@ -1199,8 +1291,9 @@ def group_edge_mm(g):
 def read_group(g, views, kind, smooth_mm, broad_mm):
     """Per texel of group g: the weighted mean over the views of the painting's log ratio to the render, its fine part
     (smoothed smooth_mm, less the broad_mm mean); and per view its values and weights (for the agreement check)."""
-    cams_ = json.loads((WEAR / "cameras.json").read_text(encoding="utf-8"))["views"]
-    ts_ = np.flatnonzero(group_texels(g))
+    wdir = (RDIR if kind == "lit" else WDIR).get(g, WEAR)
+    cams_ = json.loads((wdir / "cameras.json").read_text(encoding="utf-8"))["views"]
+    ts_ = np.flatnonzero(group_texels(g, kind))
     num, wsum = np.zeros(len(ts_)), np.zeros(len(ts_))
     per, vrep = {}, {}
 
@@ -1215,10 +1308,10 @@ def read_group(g, views, kind, smooth_mm, broad_mm):
         cam_ = cams_[view]
         pxmm = cam_["px_per_mm"]
         pre = "paint" if kind == "lit" else "flat"
-        base = tl.load_png(WEAR / f"{pre}_{view}.png")[..., :3].astype(np.float64)
-        pnt = tl.load_png(WEAR / f"painted_{'' if kind == 'lit' else 'flat_'}{view}.png")[..., :3].astype(np.float64)
-        msk = tl.load_png(WEAR / f"paint_{view}_mask.png")[..., :3].astype(np.float64)
-        pos = load_exr(WEAR / f"paint_{view}_pos.exr")
+        base = tl.load_png(wdir / f"{pre}_{view}.png")[..., :3].astype(np.float64)
+        pnt = tl.load_png(wdir / f"painted_{'' if kind == 'lit' else 'flat_'}{view}.png")[..., :3].astype(np.float64)
+        msk = tl.load_png(wdir / f"paint_{view}_mask.png")[..., :3].astype(np.float64)
+        pos = load_exr(wdir / f"paint_{view}_pos.exr")
         assert base.shape == pnt.shape == msk.shape, (view, base.shape, pnt.shape, msk.shape)
         lb, lp = tl.lin(base) @ LUM, tl.lin(pnt) @ LUM
         is_k = (np.abs(msk - np.array(WEAR_CODE[g])) < 0.5).all(-1)
@@ -1259,6 +1352,15 @@ def read_group(g, views, kind, smooth_mm, broad_mm):
         occ = near(occ, OCC_MM * pxmm / 2)
         w = (np.clip(N[ts_].astype(np.float64) @ d_, 0, 1) ** 2 * inside * seen_ * np.clip(tl.bilinear(near(ok, 1), xx, yy, wrap=False), 0, 1)
              * np.clip(tl.bilinear(occ, xx, yy, wrap=False), 0, 1))
+        if wdir == WEAR51:
+            # 1.0.0.51: no view ends in a hard line: each fades out over its frame's outer 30 px, and the shirt's torso
+            # and arm views hand over to each other across the shoulder (SHIRT_XW)
+            FF = 30.0
+            w = w * tl.smoothstep(0, FF, xx) * tl.smoothstep(0, FF, wid - 1 - xx) * tl.smoothstep(0, FF, yy) * tl.smoothstep(0, FF, hgt - 1 - yy)
+            if SET == "suit1051" and g == "shirt" and view in SHIRT_XW:
+                lo, hi, out_ = SHIRT_XW[view]
+                r_x = tl.smoothstep(lo, hi, np.abs(P[ts_, 0]))
+                w = w * ((1 - r_x) if out_ else r_x)
         v_ = tl.bilinear(wr, xx, yy, wrap=False)
         num += w * v_
         wsum += w
@@ -1282,7 +1384,7 @@ if USE_WEAR:
     for g, (views, sm, broad_mm, depth, (k_, lo_), fade) in RELIEF[ITEM].items():
         ts_, band, wsum, r_ = read_group(g, views, "lit", sm, broad_mm)
         if fade:                                                 # r3: not on the coat: Larian's mesh is split in pieces,
-            band = band * tl.smoothstep(*fade, group_edge_mm(g)[ts_])   # and fading at every split drew a valley line
+            band = band * tl.smoothstep(*fade, group_edge_mm(g, "lit")[ts_])   # and fading at every split drew a valley line
         if g == "coat":
             # r7: no relief on the vent's underlap. Its layers lie within a few mm of the shell's flaps, and four tries
             # (occlusion fade, no edge fade, an orthogonal normal frame, soft weights) left faint straight lines on it;
@@ -1301,7 +1403,7 @@ if USE_WEAR:
         log("relief", g, json.dumps({k: v for k, v in r_.items() if k != "views"}), "%.0f s" % (time.time() - T0))
     for g, (views, amp, ramp) in WEARS[ITEM].items():
         ts_, band, wsum, r_ = read_group(g, views, "flat", WEAR_FINE, WEAR_BROAD)
-        band = np.clip(band, *WEAR_CLIP) * tl.smoothstep(0.5, 2.0, group_edge_mm(g)[ts_])
+        band = np.clip(band, *WEAR_CLIP) * tl.smoothstep(0.5, 2.0, group_edge_mm(g, "flat")[ts_])
         f_ = np.exp(amp * band).astype(np.float32)
         tone[ts_] *= f_
         rough[ts_] -= (ramp * band).astype(np.float32)

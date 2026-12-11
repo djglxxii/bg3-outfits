@@ -11183,3 +11183,29 @@ Evidence: `projects/harlequin-motley/art/cloth.json` ("CoatSkirt" comment), the 
   the old positions exactly. The hold also moves the collider push-out (shell moved up to 18 mm between 0.8 and 1.1 m).
 - **Skinned shape unchanged:** skirt-in-leg 5/4, 57/57, 60/66, 0/0 mm (walk, run, sprint, idle; human/elf), the weights did
   not change with the paint.
+
+### 2026-12-11 · Textures · Painted wear on fully visible pieces: 1.0.0.47's suit as a test item (Harlequin Body Type 2, 1.0.0.51)
+
+Evidence: `tools/render_harlequin_m_suit_wear.py`, `tools/texture_harlequin_m_painted.py --set=suit1051`, paintings
+and prompts in `projects/harlequin/reference/bt2/wear-1051/`, renders in `projects/harlequin/review/bt2/suit-test-1051/`
+(`pairs/`, `coat-pairs/`, `suit-vs-coat.png`). Cost: 13 calls, $0.72 (`image-spend.json`).
+- **Open pieces paint far better than covered ones.** On the suit (nothing over it) every painting kept the outline:
+  silhouette IoU 0.990-0.999, the render's outline to the painting's p90 1-2 px, p99 2-9 px (the coat's arms were IoU
+  0.87-0.94). Buttons and welts stayed put on the lit front. Lit prompts with "pixel for pixel" and `complexity=low`
+  from the start; no lit repaint was needed.
+- **A mesh shared by two versions is painted once.** The trousers are the same mesh in both workbenches (vertex for
+  vertex), so one set of lit paintings over 1.0.0.49's legs renders gives both versions their relief (it replaces
+  1.0.0.30's painted wrinkles on them), and 1.0.0.49's flat legs paintings gave the suit its tone. Check vertex
+  equality before re-rendering.
+- **Fade every view out over its frame's edge** (30 px) and hand a piece seen by two framings (shirt: torso views and
+  arm views) over with a ramp by position (|x| 0.15-0.24 m). Height steps 0.
+- **The suit's back and sides take little paint:** the waistcoat covers the shirt's body, so the shirt's tone wear
+  reaches almost nothing (p1-p99 0.98-1.02) and 70 % of its texels take no relief (under the waistcoat, the sleeves'
+  undersides); the black shirt's look comes from the relief and the cotton swatch. Flat arm paintings were skipped.
+- **The waistcoat's pull lines stay faint** at 1.0.0.29's depth (0.22 mm, smoothed 4 mm, the foil lesson): bagging and
+  pull lines read in the painting but soften to a hint on the gold. Left as is for the in-game look.
+- **Brief:** on one flat colour the model draws what it cannot see. The flat front (gold fronts, black shirt and jabot)
+  came back with pocket slits 15 mm above the real welts and a jabot of its own over the shirt. Drawing the welts a
+  darker gold and the jabot dark grey in the flat render, and naming them in the prompt ("the pocket welts are only
+  the two darker gold strips"), fixed it in one repaint. Give every real feature its own flat tone.
+- **Brief:** the lit front redrew the jabot again (the 1.0.0.49 note); it takes flat tone only, no painted relief.

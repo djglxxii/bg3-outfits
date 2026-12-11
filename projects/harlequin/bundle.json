@@ -8,11 +8,12 @@
     1,
     0,
     0,
-    50
+    51
   ],
   "projects": [
     "harlequin-motley",
     "harlequin-boots",
-    "harlequin-glove"
+    "harlequin-glove",
+    "harlequin-suit-test"
   ]
 }

@@ -1,8 +1,8 @@
 {
  "job": "Body Type 2 suit and boots texturing (painted wrinkles), 2026-12-09",
  "cap_usd": 10.0,
- "calls": 48,
- "total_usd": 2.745,
+ "calls": 61,
+ "total_usd": 3.4666,
  "note": "Earlier Body Type 2 reference-pack spend ($1.01, reference/game/harlequin-bt2/refpack/calls.jsonl) is separate.",
  "log": [
   {
@@ -392,6 +392,120 @@
    "quality": "high",
    "usd": 0.0556,
    "complexity": "low"
+  },
+  {
+   "time": "2026-12-11 09:31:01",
+   "name": "wear51-lit-torso_front",
+   "model": "gpt-image-2.6-sunburst",
+   "size": "1024x1536",
+   "quality": "high",
+   "usd": 0.0557,
+   "complexity": "low"
+  },
+  {
+   "time": "2026-12-11 09:31:02",
+   "name": "wear51-lit-torso_back",
+   "model": "gpt-image-2.6-sunburst",
+   "size": "1024x1536",
+   "quality": "high",
+   "usd": 0.0556,
+   "complexity": "low"
+  },
+  {
+   "time": "2026-12-11 09:31:14",
+   "name": "wear51-flat-torso_back",
+   "model": "gpt-image-2.6-sunburst",
+   "size": "1024x1536",
+   "quality": "high",
+   "usd": 0.0553
+  },
+  {
+   "time": "2026-12-11 09:31:16",
+   "name": "wear51-flat-torso_front",
+   "model": "gpt-image-2.6-sunburst",
+   "size": "1024x1536",
+   "quality": "high",
+   "usd": 0.0555
+  },
+  {
+   "time": "2026-12-11 09:31:21",
+   "name": "wear51-lit-legs_front",
+   "model": "gpt-image-2.6-sunburst",
+   "size": "1024x1536",
+   "quality": "high",
+   "usd": 0.0553,
+   "complexity": "low"
+  },
+  {
+   "time": "2026-12-11 09:31:21",
+   "name": "wear51-lit-legs_back",
+   "model": "gpt-image-2.6-sunburst",
+   "size": "1024x1536",
+   "quality": "high",
+   "usd": 0.0553,
+   "complexity": "low"
+  },
+  {
+   "time": "2026-12-11 09:31:33",
+   "name": "wear51-lit-legs_left",
+   "model": "gpt-image-2.6-sunburst",
+   "size": "1024x1536",
+   "quality": "high",
+   "usd": 0.0553,
+   "complexity": "low"
+  },
+  {
+   "time": "2026-12-11 09:31:35",
+   "name": "wear51-lit-legs_right",
+   "model": "gpt-image-2.6-sunburst",
+   "size": "1024x1536",
+   "quality": "high",
+   "usd": 0.0553,
+   "complexity": "low"
+  },
+  {
+   "time": "2026-12-11 09:31:41",
+   "name": "wear51-lit-arm_l_front",
+   "model": "gpt-image-2.6-sunburst",
+   "size": "1536x1024",
+   "quality": "high",
+   "usd": 0.0557,
+   "complexity": "low"
+  },
+  {
+   "time": "2026-12-11 09:31:51",
+   "name": "wear51-lit-arm_r_front",
+   "model": "gpt-image-2.6-sunburst",
+   "size": "1536x1024",
+   "quality": "high",
+   "usd": 0.0557,
+   "complexity": "low"
+  },
+  {
+   "time": "2026-12-11 09:31:52",
+   "name": "wear51-lit-arm_l_back",
+   "model": "gpt-image-2.6-sunburst",
+   "size": "1536x1024",
+   "quality": "high",
+   "usd": 0.0557,
+   "complexity": "low"
+  },
+  {
+   "time": "2026-12-11 09:31:56",
+   "name": "wear51-lit-arm_r_back",
+   "model": "gpt-image-2.6-sunburst",
+   "size": "1536x1024",
+   "quality": "high",
+   "usd": 0.0557,
+   "complexity": "low"
+  },
+  {
+   "time": "2026-12-11 09:33:58",
+   "name": "wear51-flat-torso_front",
+   "model": "gpt-image-2.6-sunburst",
+   "size": "1024x1536",
+   "quality": "high",
+   "usd": 0.0557
   }
  ],
  "jobs": [
@@ -400,6 +514,13 @@
    "cap_usd": 3.0,
    "calls": 40,
    "usd": 2.247
+  },
+  {
+   "job": "1.0.0.51 image-model textures on 1.0.0.47's suit (test item) and the trousers' relief on both versions (2026-12-11)",
+   "cap_usd": 1.5,
+   "calls": 13,
+   "usd": 0.7218,
+   "note": "13 calls: 12 paint-overs + 1 repaint of the flat front (r1 added pocket slits 15 mm above the welts and its own jabot). Swatches reused from wear-1049; the trousers' flat wear reused from 1.0.0.49 (same mesh)."
   }
  ]
 }

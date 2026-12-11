@@ -8,7 +8,8 @@
   "items": [
     "ARM_HarlequinMotley",
     "ARM_HarlequinBoots",
-    "ARM_HarlequinGlove"
+    "ARM_HarlequinGlove",
+    "ARM_HarlequinSuitTest"
   ],
   "icon_frame": "#CE84A2"
 }

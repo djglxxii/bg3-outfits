@@ -45,5 +45,6 @@ projects/harlequin-motley/art/mesh/HUM_M.glb
 projects/harlequin-boots/art/mesh/HUM_M.glb
 projects/harlequin-glove/art/mesh/HUM_M.glb
 projects/harlequin/retired/*/HUM_M.glb
+projects/harlequin-suit-test/art/mesh/HUM_M.glb
 # Gladiatrix's costume mesh holds Larian's Nightsong side drapes (HUM_F_ARM_Nightsong_A_Body_OLD): not in Git (AGENTS.md).
 projects/gladiatrix-costume/art/mesh/HUM_F.glb
