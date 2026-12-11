@@ -1,0 +1,114 @@
+{
+ "glb_to_workbench_max_mm": 0.0004,
+ "check_garment_fails": [],
+ "crossings_at_rest": {
+  "choker": {
+   "LOD0": [
+    {
+     "HUM_F_ARM_HarlequinChoker_Body": 0
+    },
+    {}
+   ],
+   "LOD1": [
+    {
+     "HUM_F_ARM_HarlequinChoker_Body_LOD1": 32
+    },
+    {}
+   ],
+   "LOD2": [
+    {
+     "HUM_F_ARM_HarlequinChoker_Body_LOD2": 63
+    },
+    {}
+   ],
+   "LOD3": [
+    {
+     "HUM_F_ARM_HarlequinChoker_Body_LOD3": 114
+    },
+    {}
+   ]
+  },
+  "choker_and_glove": {
+   "LOD0": [
+    {
+     "HUM_F_ARM_HarlequinChokerGlove_Body": 0,
+     "HUM_F_ARM_HarlequinChokerGlove_Choker": 0
+    },
+    {}
+   ],
+   "LOD1": [
+    {
+     "HUM_F_ARM_HarlequinChokerGlove_Body_LOD1": 0,
+     "HUM_F_ARM_HarlequinChokerGlove_Choker_LOD1": 32
+    },
+    {}
+   ],
+   "LOD2": [
+    {
+     "HUM_F_ARM_HarlequinChokerGlove_Body_LOD2": 4,
+     "HUM_F_ARM_HarlequinChokerGlove_Choker_LOD2": 63
+    },
+    {}
+   ],
+   "LOD3": [
+    {
+     "HUM_F_ARM_HarlequinChokerGlove_Body_LOD3": 13,
+     "HUM_F_ARM_HarlequinChokerGlove_Choker_LOD3": 114
+    },
+    {}
+   ]
+  },
+  "motley_HUM_F": {
+   "LOD0": [
+    {
+     "HUM_F_ARM_HarlequinMotley_Body": 0
+    },
+    {}
+   ],
+   "LOD1": [
+    {
+     "HUM_F_ARM_HarlequinMotley_Body_LOD1": 103
+    },
+    {}
+   ],
+   "LOD2": [
+    {
+     "HUM_F_ARM_HarlequinMotley_Body_LOD2": 372
+    },
+    {}
+   ],
+   "LOD3": [
+    {
+     "HUM_F_ARM_HarlequinMotley_Body_LOD3": 638
+    },
+    {}
+   ]
+  },
+  "motley_TIF_F": {
+   "LOD0": [
+    {
+     "HUM_F_ARM_HarlequinMotley_Body": 0
+    },
+    {}
+   ],
+   "LOD1": [
+    {
+     "HUM_F_ARM_HarlequinMotley_Body_LOD1": 95
+    },
+    {}
+   ],
+   "LOD2": [
+    {
+     "HUM_F_ARM_HarlequinMotley_Body_LOD2": 389
+    },
+    {}
+   ],
+   "LOD3": [
+    {
+     "HUM_F_ARM_HarlequinMotley_Body_LOD3": 649
+    },
+    {}
+   ]
+  }
+ }
+}

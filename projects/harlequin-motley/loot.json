@@ -1,14 +1,16 @@
 {
   "delivery": "container",
   "name": "Harlequin Pouch",
-  "description": "Open this pouch to find the Harlequin Motley, the Heels and Stockings, and the Glove.",
+  "description": "Open this pouch to find the Harlequin Motley, the Heels and Stockings, the Glove, the Choker, and the Choker and Glove.",
   "template_uuid": "b22f0079-3516-4b6a-9e25-901782e635d3",
   "display_handle": "h4944da21g5be8g4a41gba42g38d1adc474f1",
   "description_handle": "h73d93e15g15ceg4322g977bgd7b22df3c188",
   "items": [
     "ARM_HarlequinMotley",
     "ARM_HarlequinBoots",
-    "ARM_HarlequinGlove"
+    "ARM_HarlequinGlove",
+    "ARM_HarlequinChoker",
+    "ARM_HarlequinChokerGlove"
   ],
   "icon_frame": "#CE84A2"
 }

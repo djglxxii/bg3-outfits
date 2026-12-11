@@ -9,6 +9,7 @@ PublishHandle for the profile entry.
 """
 import hashlib
 import json
+import os
 import re
 import shutil
 import sys
@@ -26,16 +27,28 @@ ours = project / "dist" / f"{module}.pak"
 mods = Path(json.loads((ROOT / "dirs.json").read_text(encoding="utf-8"))["profile_dir"]).parents[1] / "Mods"
 theirs = mods / f"{module}.pak"
 work = ROOT / "reference/game/workbench/build-audit" / slug
-shutil.rmtree(work, ignore_errors=True)
+shutil.rmtree("\\\\?\\" + str(work.resolve()), ignore_errors=True)   # long-path form: plain rmtree left 260+ char icon paths behind
 trees = {}
+
+
+def tree(top: Path) -> dict[str, str]:
+    """Every file under top, relative path -> SHA-256. Walks the extended-length form of the path (the \\?\\ prefix),
+    because Path.rglob/is_file silently skipped icon paths of 260 characters or more and reported them missing."""
+    long = "\\\\?\\" + str(top.resolve())
+    out = {}
+    for folder, _, files in os.walk(long):
+        for name in files:
+            full = os.path.join(folder, name)
+            with open(full, "rb") as fh:
+                out[os.path.relpath(full, long).replace(os.sep, "/")] = hashlib.sha256(fh.read()).hexdigest()
+    return out
+
+
 for tag, pak in (("a", ours), ("b", theirs)):
     dest = work / tag
     dest.mkdir(parents=True)
     divine("-a", "extract-package", "-s", pak.resolve(), "-d", dest.resolve())
-    trees[tag] = {}
-    for f in dest.rglob("*"):
-        if f.is_file():
-            trees[tag][f.relative_to(dest).as_posix()] = hashlib.sha256(f.read_bytes()).hexdigest()
+    trees[tag] = tree(dest)
 a, b = trees["a"], trees["b"]
 only_a, only_b = sorted(set(a) - set(b)), sorted(set(b) - set(a))
 changed = sorted(k for k in set(a) & set(b) if a[k] != b[k])
@@ -45,7 +58,9 @@ for label, items in (("only in ours", only_a), ("only in the Toolkit's", only_b)
     for k in items:
         print(f"OUT   {label}: {k}{'' if ok(k) else '   <-- NOT an allowed difference'}")
 bad = [k for k in only_a + only_b + changed if not ok(k)]
-meta = next((work / "b").rglob("meta.lsx")).read_text(encoding="utf-8")
+meta_key = next(k for k in b if k.endswith("/meta.lsx"))
+with open("\\\\?\\" + str((work / "b").resolve() / meta_key), encoding="utf-8") as fh:
+    meta = fh.read()
 info = meta[meta.index('id="ModuleInfo"'):]
 get = lambda name: (re.search(rf'id="{name}"[^>]*value="([^"]*)"', info) or [None, None])[1]
 v = int(get("Version64"))

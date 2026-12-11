@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "module": "HarlequinChokerGlove",
+  "name": "Harlequin Choker and Glove",
+  "author": "djgLXXII",
+  "description": "The choker with its diamond pendant, and one long fingerless satin glove with a band at the top, for the right arm.",
+  "version": [
+    1,
+    0,
+    0,
+    57
+  ],
+  "uuid": "24d3f4cb-a529-4eb4-bb40-f0678f26bd11",
+  "template_uuid": "cee98947-27c1-448a-9a33-1ac39faf67e2",
+  "display_handle": "hdf2c188cgfa57g4c2fga775gb2e88624d4c5",
+  "description_handle": "h94189660g540cg4787ga718g0240f51e0c4e",
+  "kind": "underwear",
+  "slot": "underwear",
+  "using": "ARM_Underwear",
+  "parent_template": "d40b567d-6b66-447e-8923-2bbd0d7aea00",
+  "rarity": "Common",
+  "value": 1,
+  "weight": 0.1,
+  "armor_class": null,
+  "icon": "Item_ARM_Leather_3",
+  "treasure_table": "TUT_Chest_Potions",
+  "bodies": [
+    "HUM_F"
+  ]
+}

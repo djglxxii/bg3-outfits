@@ -1,0 +1,89 @@
+{
+ "tiefling_choker_move_mm": 0.121,
+ "motley": {
+  "HUM_F_ARM_HarlequinMotley_Body": {
+   "triangles": 48098,
+   "choker_triangles": 3936
+  },
+  "HUM_F_ARM_HarlequinMotley_Body_LOD1": {
+   "triangles": 14710,
+   "choker_triangles": 1258
+  },
+  "HUM_F_ARM_HarlequinMotley_Body_LOD2": {
+   "triangles": 9936,
+   "choker_triangles": 1086
+  },
+  "HUM_F_ARM_HarlequinMotley_Body_LOD3": {
+   "triangles": 7632,
+   "choker_triangles": 916
+  }
+ },
+ "msk_metal_share": {
+  "rows_from_top": 1.0,
+  "rows_from_bottom": 0.0782520325203252
+ },
+ "atlas": {
+  "size": 1024,
+  "islands": 131,
+  "boxes": 22,
+  "gutter_px": 8,
+  "clear_block": [
+   960,
+   960,
+   64
+  ],
+  "filled": 0.5960092544555664,
+  "background": {
+   "BM": [
+    203,
+    203,
+    203,
+    255
+   ],
+   "NM": [
+    0,
+    127,
+    255,
+    128
+   ],
+   "PM": [
+    250,
+    75,
+    255,
+    255
+   ],
+   "MSK": [
+    0,
+    255,
+    128,
+    255
+   ]
+  }
+ },
+ "choker": {
+  "LOD0": {
+   "vertices": 4162,
+   "triangles": 3936
+  },
+  "LOD1": {
+   "vertices": 1484,
+   "triangles": 1258
+  },
+  "LOD2": {
+   "vertices": 1312,
+   "triangles": 1086
+  },
+  "LOD3": {
+   "vertices": 1142,
+   "triangles": 916
+  }
+ },
+ "uv_drift_texels": 3.0517578125e-05,
+ "texel_check": "every close-up triangle's centre reads the same texel in all four maps",
+ "lod_distances": [
+  6,
+  12,
+  25,
+  0
+ ]
+}

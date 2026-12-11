@@ -373,7 +373,8 @@ mod.io takes mods only from Larian's Toolkit. Once a mod has a Toolkit project:
    - Extract it and our pak with Divine `extract-package`, using absolute paths. Extract to a
      short folder, or compare with `find` and `sha256sum`: Python's `rglob` and `is_file`
      silently skipped icon paths of 260 characters or more and reported a file "missing" that
-     was there.
+     was there. `tools/audit_publish_local.py <slug>` does all of this and walks the `\\?\` long-path form
+     (since 2026-12-11), so its list is complete; it matched the hand audit of Harlequin 1.0.0.59 file for file.
    - The only allowed differences: no top-level `.loca`, a re-saved `GUI/metadata.lsf`, and
      `meta.lsx`. `meta.lsx` gains the next build number, the pak's MD5, two `Script` entries and
      `PublishHandle`. Its `FileSize` is the previous pak's size, not this one's.

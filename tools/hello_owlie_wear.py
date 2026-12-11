@@ -41,14 +41,19 @@ def near(a_, r_):
 
 
 def read(P, N, ts_, folder, code, views, kind, smooth_mm, broad_mm, handover=None, outlier=(0.5, 0.9), keep=None, fill_mm=0.0,
-         grazing=None):
+         grazing=None, segments=False):
     """Per texel ts_ (indices into P, N, metres): the weighted mean over the views of the painting's fine log ratio to
     the render. kind "lit" or "flat". handover(view, ts_) -> extra weight per texel, or None. Returns (band, weight sum,
     report). fill_mm > 0: small holes the outlier test cut (the dark core of a deep painted crease, 2026-12-11: each left a
     raised island ringed by the crease, a pinched dimple) are filled from the reading within about 2 x fill_mm round them
     instead of left at zero; a hole wider than that (a redrawn object) stays out. grazing=(lo, hi): fade the result where
     the summed view weight is under hi (texels only seen edge-on, whose reading is stretched across the surface).
-    keep: a dict to receive each view's value and weight terms per texel (for diagnosis)."""
+    keep: a dict to receive each view's value and weight terms per texel (for diagnosis).
+    segments (flat paintings; 2026-12-11, the shorts, top and boots): the render's own flat tones mark the real features
+    (each pocket, the yoke, the stitching, a binding); the model evened some of them out (the back pockets came back as
+    white as the seat), which reads back as a bright patch the size of the pocket. Each flat tone's median change is
+    taken out first, so only the variation inside a feature is read; the anti-aliased edge pixels between tones (any
+    tone with under 400 pixels in the view) are left out."""
     folder = Path(folder)
     cams = json.loads((folder / "cameras.json").read_text(encoding="utf-8"))["views"]
     num, wsum = np.zeros(len(ts_)), np.zeros(len(ts_))
@@ -68,6 +73,19 @@ def read(P, N, ts_, folder, code, views, kind, smooth_mm, broad_mm, handover=Non
         lb, lp = tl.lin(base) @ LUM, tl.lin(pnt) @ LUM
         is_k = (np.abs(msk - np.array(code)) < 0.5).all(-1).astype(np.float64)
         L = np.log(np.clip(lp, 1e-4, None) / np.clip(lb, 1e-4, None))
+        seg_rep = None
+        if segments:
+            q_ = np.round(np.clip(base, 0, 1) * 63).astype(np.int64)
+            lab_ = np.where(is_k > 0.5, (q_[..., 0] * 64 + q_[..., 1]) * 64 + q_[..., 2], -1).ravel()
+            u_, inv_, cnt_ = np.unique(lab_, return_inverse=True, return_counts=True)
+            med_ = np.zeros(len(u_))
+            Lf_ = L.ravel()
+            big_ = np.flatnonzero((cnt_ >= 400) & (u_ >= 0))
+            for i_ in big_:
+                med_[i_] = np.median(Lf_[inv_ == i_])
+            L = L - med_[inv_].reshape(L.shape)
+            is_k = is_k * ((cnt_ >= 400)[inv_].reshape(L.shape))
+            seg_rep = dict(tones=int(len(big_)), offsets_p5_95=[round(float(v_), 3) for v_ in np.percentile(med_[big_], (5, 95))] if len(big_) else None)
         rb, rs = broad_mm * pxmm, smooth_mm * pxmm
         cov0 = near(near(is_k, rb), rb)
         dL = L - near(near(L * is_k, rb), rb) / np.maximum(cov0, 1e-5)
@@ -122,6 +140,8 @@ def read(P, N, ts_, folder, code, views, kind, smooth_mm, broad_mm, handover=Non
         vrep[view] = dict(pixels=int(is_k.sum()), kept=round(float(ok.sum() / max(is_k.sum(), 1)), 3), texels_seen=int((w > 0.05).sum()),
                           pos_err_mm_p50_90=[round(float(q) * 1000, 2) for q in np.percentile(dpos[w > 0.05], (50, 90))] if (w > 0.05).any() else None,
                           log_p5_50_95=[round(float(q), 3) for q in np.percentile(wr[ok > 0.5], (5, 50, 95))] if (ok > 0.5).any() else None)
+        if seg_rep is not None:
+            vrep[view]["segments"] = seg_rep
     agree = {}
     vs = list(per)
     for i in range(len(vs)):

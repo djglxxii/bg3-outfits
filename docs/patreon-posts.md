@@ -315,50 +315,49 @@ outfit, camp clothes, BG3. The same text goes on Ko-fi. Nexus went public later 
 > Or search for "djgLXXII's Outfit Pack" in the game's Mod Manager. No Script Extender and no other mods needed.
 > Also on Nexus Mods: https://www.nexusmods.com/baldursgate3/mods/27167
 
-## 9. Harlequin Outfit (draft, 2026-12-10; for the Friday release, 2026-12-11)
+## 9. Harlequin Outfit (Body Type 1 only; draft, 2026-12-11, not posted)
 
-**Needs rewriting for Body Type 1 only (2026-12-11).** The Body Type 2 version was dropped and the outfit is back to
-the Body Type 1 items (Harlequin Motley, Heels and Stockings, Glove), the Body Type 1 cover and its credits. The draft
-below still describes both bodies; do not post it as it is.
+A new mod, so it gets a post here and the same on Ko-fi (`bg3-mod-publish` `references/patreon.md`, `kofi.md`; the
+Ko-fi post is this text as HTML, as for the earlier outfits). Rewritten 2026-12-11 for the Body Type 1 release: the
+Body Type 2 version was dropped. Publish it once the mod.io page is live and public. Replace [MODIO LINK] with the
+live page's URL (read it off the page; the usual slug would be `harlequin-outfit`). Not on Nexus (only the Outfit
+Pack is), so no Nexus line. The Outfit Pack does not carry it yet, so no pack line.
 
-A new mod, so it gets a post here and the same on Ko-fi (`bg3-mod-publish` `references/patreon.md`, `kofi.md`).
-Publish it once the mod.io page is live and public. No credits: the pictures use the game's own heads and hair.
-The mod.io link below assumes the usual slug; read it off the live page before posting.
-
-Pictures: the cover `projects/harlequin/art/modio/HarlequinOutfit-items-1920x1080.png` (the only gallery picture);
-in the text, after the first paragraph, the turnarounds from `projects/harlequin/publishing/ingame-20261210/`:
-`harlequin-bt1-turnaround.jpg` (Echo Minthara), then `harlequin-bt2-turnaround.jpg` (Echo Wyll). Settings and tags as
-the template.
+Pictures: the cover `projects/harlequin/art/modio/HarlequinOutfit-items-1920x1080.png` (the only gallery picture; on
+Ko-fi the featured image); in the text, after the first paragraph, the turnaround
+`projects/harlequin/publishing/ingame-20261211/harlequin-bt1-turnaround.jpg` (Varanna Sunblossom, build 1.0.0.56).
+Settings and tags as the template. Strip metadata first.
 
 At go-live also add this line to the lists in `docs/patreon-page.md` (About) and `docs/kofi-page.md` (pinned post),
-on both sites:
+on both sites (Patreon About: link the name as the page describes):
 
-- [Harlequin Outfit](https://mod.io/g/baldursgate3/m/harlequin-outfit): a harlequin costume in purple, black and gold: a split bodysuit and heels, or a waistcoat suit, riding boots and a monocle. Body Types 1 and 2.
+- [Harlequin Outfit](https://mod.io/g/baldursgate3/m/harlequin-outfit): a two-tone harlequin bodysuit with gold heels, a long glove and a choker. Body Type 1.
 
 > **Harlequin Outfit**
 >
-> A harlequin never matches, and neither does this outfit. It comes in two versions that share the purple, black and
-> gold and nothing else. Body Type 1 gets a split bodysuit, pinstripes down one side and polka dots down the other,
-> over odd stockings and gold heels. Body Type 2 gets a gold waistcoat and a ruffled cravat over diamond-patterned
-> trousers, with riding boots and a monocle.
+> A harlequin never matches, and neither does this outfit. The bodysuit is black with gold pinstripes down one half
+> and purple with white polka dots down the other, over stockings that swap the two colours, with gold heels, one
+> long glove and a choker to finish.
 >
 > What's in the pouch:
-> **Harlequin Costume** (camp clothes): on Body Type 1, a high-cut satin bodysuit, black with gold pinstripes on one
-> half and purple with white polka dots on the other, with gold piping, garters and a gold choker. On Body Type 2, a
-> gold waistcoat over a black satin shirt and a ruffled cravat, with slim trousers in purple and black diamonds and a
-> black belt. Look for the natural 20 on her pendant and on his belt.
-> **Harlequin Boots** (camp shoes): gold patent heels over thigh-high stockings, one purple and one black, or black
-> leather riding boots with a gold buckle.
-> **Harlequin Finery** (Underwear slot): one long fingerless glove in black satin, or a gold-rimmed monocle on a black
-> cord.
+> **Harlequin Motley** (camp clothes): a high-cut satin bodysuit with a deep V neck and open sides, gold piping on
+> every edge, thin gold straps crossing at the back, and garter straps hanging from the hips to a gold ring on each
+> thigh.
+> **Harlequin Heels and Stockings** (camp shoes): gold patent ankle boots on a platform and a stiletto heel, over
+> thigh-high stockings, purple on one leg and black on the other, each with a wide gold band at the top.
+> **Harlequin Glove** (underwear slot): one long fingerless satin glove for the right arm, with a gold band at the top.
+> **Harlequin Choker** (underwear slot): a stiff, polished choker with a small diamond pendant. Look for the natural
+> 20 engraved on the pendant.
+> **Harlequin Choker and Glove** (underwear slot): both as one item, since that slot holds only one.
 >
-> It's one set of items for both bodies: each piece changes with whoever puts it on. All three come in the Harlequin
-> Pouch, a drawstring pouch in purple and black diamonds, in the Tutorial Chest, and it turns up in games already
-> under way too. Every piece takes the game's dyes.
+> All five come in the Harlequin Pouch, a drawstring pouch in purple and black diamonds, in the Tutorial Chest, and it
+> turns up in games already under way too. The underwear items show with camp clothes on. Every piece takes the
+> game's dyes.
 >
-> It fits Body Types 1 and 2 humans, elves, half-elves, drow and tieflings, Minthara, Astarion and Wyll included. Want
-> another body type? Say which one in the comments here or in the mod's Discussion on mod.io. If enough people ask
-> for it, I'll add it.
+> It fits Body Type 1 humans, elves, half-elves, drow and tieflings. Want another body type? Say which one in the
+> comments here or in the mod's Discussion on mod.io. If enough people ask for it, I'll consider adding it.
 >
-> Get it free on mod.io: https://mod.io/g/baldursgate3/m/harlequin-outfit
+> Get it free on mod.io: [MODIO LINK]
 > Or search for "Harlequin Outfit" in the game's Mod Manager. No Script Extender and no other mods needed.
+>
+> The character in the pictures has a face from Faces of Faerun by Aloija. It isn't needed for the outfit.

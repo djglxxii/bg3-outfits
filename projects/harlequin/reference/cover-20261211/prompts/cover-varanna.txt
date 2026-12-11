@@ -1,0 +1,20 @@
+Paint finished, high-quality, semi-realistic fantasy game key art: one full-length portrait of one woman standing, like a polished in-game character render with natural skin, real cloth and accurate materials.
+
+The first image is a game screenshot of her from three-quarters in front: it gives her pose, the turn of her body and head, her build and every piece of her outfit. The second image shows the same woman from straight in front, only so you can see the outfit's front clearly; do not use its pose. The third image is a close-up of her face: it gives her face, eyes, make-up, hair and earrings. Keep all of those exactly as the screenshots show them: do not redesign, add or remove anything, do not mirror her, and do not change which side each colour is on.
+
+Pose and framing: exactly the pose of the first image, a relaxed standing pose, arms down by her sides, her head turned toward the picture's right. Full length, her head close to the top edge and her soles close to the bottom edge with a small margin, centred.
+
+The woman: a half-elf with fair skin and a faint flush on the cheeks, pointed ears, rose-pink eyes with bold black winged eyeliner, full lips, a calm, slightly haughty expression. Bright copper-orange hair, short, swept back from the face and falling to the nape in loose waves, a few short strands by the temples. Small gold drop earrings. Slim build.
+
+Her outfit, exactly as shown in the screenshots:
+- A high-cut satin bodysuit with a deep V neckline and open sides, split down the middle: the half on her right side black with thin vertical gold pinstripes, the half on her left side royal purple with round white polka dots, a black pinstriped band with gold edging zigzagging across the front from her left hip up to her right side. Gold piping on every edge, thin gold shoulder straps, thin gold garter straps with small gold rings running down to the stockings.
+- A gold choker with a small gold diamond-shaped pendant.
+- One long black satin fingerless glove on her right arm only, from above the elbow to the knuckles, a thin gold band round its top; her left arm bare.
+- Thigh-high satin stockings, royal purple on her right leg and black on her left leg, each topped with a wide gold band.
+- Shiny gold ankle boots with a thin stiletto heel.
+
+No other clothing, no hats, no masks, no face paint, no canes, no cards, no bags, no weapons, no extra jewellery, no tail, no horns.
+
+Behind her: the wings of an old theatre at night, in soft focus and low light so she stands out sharply against it: heavy deep-purple velvet curtains with gold fringe, a row of small warm footlights along worn stage boards, a rope and a painted flat in the shadows. The scene darkens to plain near-black purple (#0D0812) toward the right edge of the picture. Soft warm key light from the upper left, a faint cool violet rim light. Keep the gold warm and bright, the purple rich and the black satin readable.
+
+No text, no logo, no frame, no border, no watermark, no user-interface buttons, no other people, no animals, no playing-card symbols.

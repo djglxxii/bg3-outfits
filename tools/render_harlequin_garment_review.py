@@ -3,7 +3,7 @@ back, both sides, three-quarter), views with a colour per piece, close-ups of ev
 the garment alone off the body; each picture labelled with the build. Never saves the workbench.
 
   tools\\bin\\blender.cmd --background reference/game/workbench/harlequin.blend --python-exit-code 1
-      --python tools/render_harlequin_garment_review.py -- item=motley|boots|glove out=<folder> [res=900]
+      --python tools/render_harlequin_garment_review.py -- item=motley|boots|glove|choker out=<folder> [res=900]
 
 Then the labels (the system Python, with PIL):  python tools/render_harlequin_garment_review.py label <folder> <build>
 
@@ -14,11 +14,12 @@ import sys
 from pathlib import Path
 
 ITEMS = {
-    "motley": ["HQ_Motley", "HQ_Piping", "HQ_Straps", "HQ_Hardware", "HQ_Garter", "HQ_Choker"],
+    "motley": ["HQ_Motley", "HQ_Piping", "HQ_Straps", "HQ_Hardware", "HQ_Garter"],      # the choker its own item since 1.0.0.57
     "boots": ["HQ_BootUpper", "HQ_BootSole", "HQ_BootStrap", "HQ_BootBuckle", "HQ_BootZip", "HQ_Stocking"],
     "glove": ["HQ_Glove"],
+    "choker": ["HQ_Choker"],
 }
-WITH = {"motley": ITEMS["boots"] + ITEMS["glove"], "boots": ITEMS["motley"], "glove": ITEMS["motley"]}
+WITH = {"motley": ITEMS["boots"] + ITEMS["glove"], "boots": ITEMS["motley"], "glove": ITEMS["motley"], "choker": []}
 PALETTE = [(.35, .3, .7), (.95, .75, .15), (.85, .25, .2), (.2, .75, .8), (.3, .75, .35), (.95, .5, .75),
            (.6, .45, .25), (.9, .9, .9)]
 # close-ups: name, target (x, y, z), view direction (from the target toward the camera), width in metres
@@ -39,9 +40,6 @@ CLOSE = {
         ("garter-ring-her-left-from-above", (.10, .09, .95), (.3, .6, 1), .14),
         ("garter-clip-at-stocking-her-left", (.102, .087, .87), (.2, 1, .1), .12),
         ("garter-clip-at-stocking-side-on", (.102, .087, .87), (1, .2, .05), .12),
-        ("choker-front", (0, .04, 1.55), (0, 1, .05), .16),
-        ("choker-side", (0, 0, 1.56), (1, .2, .05), .18),
-        ("choker-back-clasp", (0, -.07, 1.575), (0, -1, .1), .12),
         ("leg-opening-hip-her-left", (.13, 0, 1.10), (1, .3, .1), .24),
         ("leg-opening-front-low", (0, .07, .99), (0, 1, -.35), .22),
         ("leg-opening-from-below-front", (0, .02, .95), (0, .6, -1), .22),
@@ -74,6 +72,15 @@ CLOSE = {
         ("stocking-top-inner-thighs", (0, .05, .84), (0, 1, .3), .24),
         ("stocking-into-boot-her-left", (.097, -.05, .25), (.7, 1, .5), .18),
         ("knee-her-left", (.09, .03, .50), (.5, 1, 0), .30),
+    ],
+    "choker": [
+        ("choker-front", (0, .04, 1.55), (0, 1, .05), .16),
+        ("choker-side", (0, 0, 1.56), (1, .2, .05), .18),
+        ("choker-back-clasp", (0, -.07, 1.575), (0, -1, .1), .12),
+        ("pendant-side-on", (0, .042, 1.53), (1, .1, .05), .07),
+        ("pendant-from-above", (0, .042, 1.53), (.2, .5, 1), .08),
+        ("bail-under-band", (0, .04, 1.56), (.3, 1, -.4), .05),
+        ("choker-from-above", (0, 0, 1.57), (0, .2, 1), .16),
     ],
     "glove": [
         ("top-band-front", (-.26, -.04, 1.40), (0, 1, .1), .18),

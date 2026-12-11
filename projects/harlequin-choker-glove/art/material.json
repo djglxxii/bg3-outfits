@@ -1,0 +1,23 @@
+{
+  "shader": "CHAR_BASE_AlphaTest_2S",
+  "normal_encoding": "bg3-ag",
+  "mask_slots": [],
+  "colors": {
+    "Cloth_Secondary": [
+      0.0245,
+      0.0245,
+      0.0318
+    ],
+    "Leather_Primary": [
+      0.8872,
+      0.4758,
+      0.0701
+    ],
+    "Metal_Primary": [
+      0.9529,
+      0.622,
+      0.1721
+    ]
+  },
+  "layer_suffix": "_Choker"
+}

@@ -41,29 +41,31 @@ What the in-game Mod Manager shows, from `meta.lsx`. `bundle.json`'s `descriptio
 
 ## Short summary
 
-A harlequin outfit in purple, black and gold: a split bodysuit with garters and a choker, gold heels over thigh-high stockings, and one long glove. For Body Type 1 (humans, elves, half-elves, drow and tieflings). In a pouch in the Tutorial Chest.
+A harlequin outfit in purple, black and gold: a split bodysuit with garters, gold heels over thigh-high stockings, a long glove and a choker. For Body Type 1 (humans, elves, half-elves, drow and tieflings). In a pouch in the Tutorial Chest.
 
-(246 characters; mod.io allows 250.)
+(240 characters; mod.io allows 250.)
 
 ## Full description
 
 ### Half and half
 
-Nothing on this outfit matches its other side. The bodysuit is black with gold pinstripes down one half and purple with white polka dots down the other, and the stockings swap the two colours over. Gold holds it together: piping on every edge, garters, a choker and a pair of patent heels. There's one glove, and it goes on the right arm.
+Nothing on this outfit matches its other side. The bodysuit is black with gold pinstripes down one half and purple with white polka dots down the other, and the stockings swap the two colours over. Gold holds it together: piping on every edge, garters and a pair of patent heels. There's one glove, and it goes on the right arm. A choker with a diamond pendant is a separate item, so you can wear it with the glove or without.
 
 ### What's in the pouch
 
-- **Harlequin Motley** (camp clothes): a high-cut satin bodysuit with a deep V neck and open sides. Her right half is black with gold pinstripes and her left half purple with white polka dots, with a pinstriped band slanting across the front. Gold piping runs round every edge, thin gold straps cross at the back, and garter straps hang from the hips to a gold ring on each thigh. It comes with a gold choker; look for the natural 20 on its pendant.
+- **Harlequin Motley** (camp clothes): a high-cut satin bodysuit with a deep V neck and open sides. Her right half is black with gold pinstripes and her left half purple with white polka dots, with a pinstriped band slanting across the front. Gold piping runs round every edge, thin gold straps cross at the back, and garter straps hang from the hips to a gold ring on each thigh.
 - **Harlequin Heels and Stockings** (camp shoes): gold patent ankle boots on a platform and a stiletto heel, with a buckled strap at the ankle. Under them are thigh-high stockings, purple on her right leg and black on her left, each topped with a wide gold band.
 - **Harlequin Glove** (Underwear slot): one long fingerless glove in black satin for the right arm, from the middle of the upper arm to the knuckles, with a gold band at the top.
+- **Harlequin Choker** (Underwear slot): a stiff, polished choker band with a small diamond pendant hanging from a ring at the front. Look for the natural 20 engraved on the pendant.
+- **Harlequin Choker and Glove** (Underwear slot): the choker and the glove as one item. The Underwear slot holds a single item, so this is how you wear both.
 
-All three come in the **Harlequin Pouch**, a drawstring pouch in purple and black diamonds tied with a gold cord, waiting in the **Tutorial Chest**.
+All five come in the **Harlequin Pouch**, a drawstring pouch in purple and black diamonds tied with a gold cord, waiting in the **Tutorial Chest**.
 
 ### Good to know
 
-- **Two camp items and a glove.** The motley goes in the camp clothing slot and the heels and stockings in the camp shoes slot. None of the three gives any Armour Class.
+- **Two camp items and three Underwear items.** The motley goes in the camp clothing slot and the heels and stockings in the camp shoes slot. The glove, the choker and the choker and glove all take the Underwear slot. None of the five gives any Armour Class.
 - **Made as a full costume.** The pieces are fitted to each other and meant to be worn together, not mixed with other mods' clothes. Underwear slot items are optional extras.
-- **The glove takes the Underwear slot,** in place of underwear, so it shows with camp clothes on. Wear it with the motley, or with anything else that leaves the right arm bare. Worn without camp clothes, it's all your character has on.
+- **The Underwear items replace underwear,** so they show with camp clothes on, and the slot holds one at a time. Pick the glove, the choker, or the choker and glove together. The glove suits the motley or anything else that leaves the right arm bare. Worn without camp clothes, whichever you pick is all your character wears.
 - **Want a piece in another slot?** My [Camp Clothes Tailor](https://www.nexusmods.com/baldursgate3/mods/25968) copies a piece's look onto a new item for another slot, so you can wear camp clothes in the armour slot, for example. Or use your favourite transmog mod. The Harlequin Outfit needs neither, but the Tailor needs BG3 Script Extender.
 - **Dye them as you like.** Every piece takes the game's dyes. If none of them is quite the colour you're after, my [Roll a Dye](https://www.nexusmods.com/baldursgate3/mods/27293) lets you mix your own and watch it on the outfit as you go. It needs BG3 Script Extender; the Harlequin Outfit doesn't.
 - **Fitted for Body Type 1** humans, elves, half-elves, drow and tieflings. Other races and body types wear the game's standard camp clothes, camp shoes and underwear instead.
@@ -76,7 +78,7 @@ Every body type needs its own fitting, and doing them all up front is too much w
 
 ### Credits
 
-The character in the pictures has a head from [Elven Head Pack](https://mod.io/g/baldursgate3/m/elven-head-pack) by ManuliParoni and hair from [Tav's Hair Salon](https://mod.io/g/baldursgate3/m/tavs-hair-salon) by Toarie. Neither is needed for the outfit.
+The character in the pictures has a face from [Faces of Faerun](https://mod.io/g/baldursgate3/m/faces-of-faerun) by Aloija. It isn't needed for the outfit.
 
 ### Requirements
 
@@ -94,16 +96,21 @@ Each image has two copies, and changing one does not change the other:
   320 × 180.
 - **mod.io page logo:** uploaded on the website and stored there. A new package does not change it. Upload the same
   image.
-- **Gallery:** the cover, then the plain Body Type 1 turnaround
-  `projects/harlequin/publishing/ingame-20261210/harlequin-bt1-turnaround.jpg` (Echo Minthara, the game's own head and
-  hair). The `arms-crossed/` sets in that folder are not gallery pictures (the user, 2026-12-10: "the arms-crossed was
-  just for the thumbnail pose"), and the `harlequin-bt2-*` shots belong to the dropped Body Type 2 version.
+- **Gallery:** the cover, then the Body Type 1 turnaround
+  `projects/harlequin/publishing/ingame-20261211/harlequin-bt1-turnaround.jpg` (2026-12-11, build 1.0.0.56, on the
+  user's character Varanna Sunblossom, a half-elf hireling; she faces the sun at the Act 1 camp spot). The single views
+  `harlequin-bt1-000.jpg` ... `-315.jpg` are beside it. A camp companion and a training dummy stand small by the boat
+  in the 270 view's background. The 2026-12-10 set (`ingame-20261210/`: Echo Minthara, the arms-crossed sets and the
+  dropped Body Type 2 shots) is superseded and not for the gallery.
+- **Cover character:** Varanna Sunblossom, painted in one image-model pass from the 2026-12-11 in-game shots
+  (`art/promo/thumbnail-hero-varanna.png`; prompt and spend in `projects/harlequin/reference/cover-20261211/`). The
+  previous cover (TestTav) is kept in `projects/harlequin/retired/thumbnail-bt1-1210/`.
 
 ## First release note
 
 For the file's changelog on mod.io:
 
-> First release. A two-tone harlequin outfit as three items in a pouch in the Tutorial Chest: the Harlequin Motley, the Harlequin Heels and Stockings and the Harlequin Glove. For Body Type 1.
+> First release. A two-tone harlequin outfit as five items in a pouch in the Tutorial Chest: the Harlequin Motley, the Harlequin Heels and Stockings, and three Underwear items, the Harlequin Glove, the Harlequin Choker and the Harlequin Choker and Glove. For Body Type 1.
 
 ## Release record
 
@@ -121,14 +128,13 @@ writes into the workspace's `meta.lsx`.
    with the glove ("gloves looks fine on tiefling. no prbolems").
 2. **Dyes.** Not confirmed in game on these items. The line is the template's.
 3. **Existing saves.** Inferred from the shared treasure table, not seen for this outfit.
-4. **The maker's badge.** A d20 engraved on the choker's pendant (the user, 2026-12-01: "a simple d20 on the pendant's
+4. **The maker's badge.** A d20 engraved on the choker's pendant (the Choker items; it left the Motley in 1.0.0.57) (the user, 2026-12-01: "a simple d20 on the pendant's
    front and that's it"); the pendant shows it in the user's 1.0.0.4 screenshot. The bullet says "natural 20" as the
    other listings do.
 5. **The pouch.** The user picked the drawstring pouch (2026-12-01: "Go with the drawstring pouch"); the container is
    the Harlequin Pouch, in the dusty pink slot frame.
-6. **Credits.** Elven Head Pack (ManuliParoni) and Tav's Hair Salon (Toarie), at the user's word (2026-12-01: "for
-   credits we are using the Elven Heads mod and tav's hair salon"); the line is the one on the earlier pages, word for
-   word. The cover shows TestTav, the user's tiefling from the `TestTav` save, painted from her saved portrait. There is
-   no texture line: no CC0 scans went in.
-7. **Wording.** Mine: the opener and its heading ("Half and half"), the three bullets, the slot bullets and the
+6. **Credits.** The cover and the turnaround show Varanna Sunblossom, the user's half-elf hireling (2026-12-11):
+   face from Faces of Faerun (Aloija, mod.io ID 4134411), hair vanilla (the user, 2026-12-11), so only Faces of Faerun
+   is credited. There is no texture line: no CC0 scans went in.
+7. **Wording.** Mine: the opener and its heading ("Half and half"), the five bullets, the slot bullets and the
    release note. The names avoid "Harley", "Quinn" and "Joker" throughout (my rule, to keep clear of the character).

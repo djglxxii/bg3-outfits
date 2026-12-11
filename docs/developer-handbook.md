@@ -11333,6 +11333,10 @@ sha256), `tools/hello_owlie_wear.py` (read-back), `tools/render_hello_owlie_wear
   0.65 of that (`--panel-sleeve-scale=0.65`; it read lumpy), and the seam smear left out on both sleeves
   (`--wear-blank=fleece:x,y,z,28,18`, centres found by projecting texels into the raking camera). Painted-field steps
   846. Sheets in `projects/hello-owlie-jacket/review/wear-trial/mix/`.
+- The dark tick the user saw in game on top of each shoulder below the collar (1.0.0.33) is in the mesh: a small pinched
+  wedge that shows the same with no maps at all (`render_hello_owlie_wear_compare.py --sets=clay=<any>`), already there
+  in 1.0.0.32. Evidence `projects/hello-owlie-jacket/review/wear-trial/speck/`. Left as it is (user: only visible very
+  close up). Quickest test for "map or mesh": the clay render of the same close-up.
 
 ### 2026-12-11 · Fitting · A tiefling's back ridge through a low-backed bodysuit: her own fit, not a looser human one (Harlequin Body Type 1, 1.0.0.54)
 The user, in game on a Body Type 1 tiefling: the gold binding at the bodysuit's centre back looked broken, skin showed
@@ -11449,3 +11453,111 @@ stocking (lowest point z 0.838).
   `tools/render_hello_owlie_boot_fur.py`) and a brighter sky; a flat white albedo changed it by 0.01. Fins whose custom
   normals are 90 degrees off their faces also shade unreliably; how the game's two-sided alpha material treats them is
   unmeasured. Larian's own cards carry face normals (dot 0.98), on cards that lie nearly flat.
+
+### 2026-12-11 · In-game photos · A new cover from the user's own character: plain turnaround, face close-up, one paint pass (Harlequin Body Type 1)
+The user picked the character by having her selected and dressed in game: Varanna Sunblossom, a half-elf hireling
+(Body Type 1; found as the `ClientControl` entity in the client context, outfit checked with `Osi.GetEquippedItem` and
+`ArmorSetState.State == "Vanity"`).
+- Facing: the temporary item at the spot MINUS 4 x (sin yaw, 0, cos yaw) gave client yaw -110.78 at once for a
+  hireling too (after Minthara, Wyll, Astarion). Front lit, shadow behind her; Body Type 1 orbit 2.4 / 1.0 / 0.9 fit.
+- With the controller layout on, the first P only switched the UI back (`PhotoMode_c` became `PhotoMode`); the second
+  set `PhotoPreviewOn` true; one P on the way out set it false. As the skill says: read it after every press.
+- A face close-up for likeness costs nothing while Photo Mode is open: the same controller at `-Dist 0.75 -CamH 1.6
+  -TgtH 1.58`, angles 0 and 315. The painting kept her hair colour, eyes, liner, earrings and choker from it.
+- Returning her afterwards: teleport back and steer at a second temporary item; yaw back to within 0.01 degree.
+- Brief: one call ($0.064) with the 315 view as the pose, the front view for the outfit and the face close-up gave a
+  usable hero with every side right (black half, glove, purple stocking on her right). Where it fell short: her hair
+  came out fuller and more tousled than the game's smooth swept-back cut, the boot shafts a little taller, the legs a
+  little longer. Next time say "smooth, sleek" for slicked hair and "the boot top just above the ankle".
+- The compose spec's leader dot (330,470) fell on her crotch with a new hero; set it per painting (402,372 here).
+- Evidence: `projects/harlequin/publishing/ingame-20261211/`, `projects/harlequin/thumbnail-brief.md`,
+  `projects/harlequin/reference/cover-20261211/`
+- Status: open
+
+### 2026-12-11 · Textures · Image-model fur on the shipped Hello Owlie cuff: the speckle is the shells' own shadows (trial, not built)
+The user: the boots' white fur reads "sort of like styrofoam"; mesh card rebuilds abandoned, "do an image model paint on it
+instead". Textures only, the shipped mesh; nothing in `art/` changed. Sheet `projects/hello-owlie-boots/review/fur-paint-trial/compare.png`,
+numbers beside it (`numbers-swatch.json`, `numbers-maps.json`, `numbers-render.json`); maps in
+`reference/game/hello-owlie/fur-paint-trial/maps-{,b,c,d}/` (git-ignored). 4 image calls, $0.23 (log total 49 calls, $3.93).
+Scripts: `tools/texture_hello_owlie.py --fur-swatch= --fur-fibres=<inner|none>,<outer|none> --fur-ao-floor= [--fur-report]`
+(off: the four maps byte-identical by sha256), `tools/hello_owlie_fur_paint.py prep|measure` (keying, tiling, cuff frame),
+`tools/render_hello_owlie_fur_paint.py` (renders, sheet).
+- The old swatch was not the speckle: it has none (p5/p50/p95 luminance 0.863/0.902/0.936, nothing 15% under its median
+  at texel size). The grit came from code noise (streak and clump tone and relief: roll normals 7.2 degrees mean tilt,
+  now 2.4) and above all from the two cut-out shells' sun shadows on the layers below them. Rendered with the shells
+  casting no shadow, trial C reads as soft white plush; with them, grey flecks return (pixels 15% under their 8 mm
+  surroundings: current 18%, C 8%, D with the outer shell clear 2%, the source 5%). A texture can only trade fuzz for
+  flecks; how sharp the game's shadows are at 4 mm is unmeasured.
+- Shells parallel to the surface show their alpha face-on: painted "locks" (3-6 mm) read as white feathers or scales.
+  Fine wisps (1.5-3 mm, 10% at a 0.5 cut) are near invisible face-on and still fringe the outline edge-on.
+- Read the cuff's tiles in its own frame (round the ring x round the section, `ring_coords`), a whole number of tiles
+  round it; three-sided blending averages two alpha patterns into noise.
+- Make a keyed tile repeat along a least-different seam (image quilting's cut), never a cross-fade (a band of
+  half-clear haze) or a random patchwork (beads along the join).
+- Key: cover = 1 - (G - max(R, B)) holds for any neutral fibre over pure green; floor the green's own noise first and set
+  the solid share with a power on the cover, or a sparse tile's whole background lifts to 0.2 alpha.
+- The baked AO counts the shells as occluders, so roll < inner < outer shell in tone: bright cut-outs over grey. Floor
+  0.92 (from 0.8) for the trial.
+- Brief: "dense, three quarters" came back 99.7% solid (its gaps are green-tinted fibre, not green); "a third" came back
+  2.5% (single hairs); "about 40 percent, solid white in its middle, roughly 60 to 80 locks, locks touching all four
+  edges, no empty band" came back 58% and tiled. A dense strip left a green band top and bottom: ask for "no empty band".
+- Status: open (trial; not seen in game)
+
+### 2026-12-11 · Packaging · Moving a piece out of an item into its own Underwear item, texel for texel (Harlequin Choker, 1.0.0.57)
+
+The user approved taking the choker out of the Harlequin Motley into two Underwear items: the Choker alone, and the Choker
+and Glove. `tools/split_harlequin_choker.py` does the cut and is a pattern for any such move.
+- **Find the piece in the built GLB, not the .blend.** Connected components above a line (y > 1.38, |x| < 0.085) at
+  every level, so the Motley's own distance versions carry over untouched. Assert the close-up count (3,936 triangles)
+  and that the TIF_F fit has the same triangles and UVs. The script refuses to run twice.
+- **Give the piece its own maps without resampling.** Its 131 UV islands are moved by whole texels from the 4096 atlas
+  into a 1024 one: 22 boxes, because islands whose boxes overlap move together; 8 px gutters of the source's own texels;
+  skyline packing, 60% full. A shelf packer did not fit. Because nothing rotates or scales, tangents and normal maps hold,
+  and the check is exact: every triangle centre reads the same texel in all four maps. Compare integer texel indices,
+  not re-floored UVs: a centre at x = 161.99983 floors differently.
+- **The cut-out shader check needs a clear block.** The new BM had no transparent texels, so it gets a 64 px clear corner.
+- **The combined item is two materials.** Glove arrays as `_Body`, the piece as `_Choker` with `layer_suffix` "_Choker"
+  and `Choker_*.png` maps, interleaved level by level. Assert the joints and inverse bind matrices match first.
+- **The source item keeps its vertex bytes.** Only the triangle indices are renumbered, and its maps stay as they were.
+- **Blender's glTF import adds bone-shape "Icosphere" meshes.** Keep only the `HUM_F_ARM_*` objects when checking.
+- **mod.io's summary limit is 250 characters.** Listing a new item in the bundle description can push past it. The
+  build warns.
+- **Fresh eyes found a new fault:** a rigid closed band with only a back clasp has no hinge to open round a neck. Earlier
+  reviews missed it. It went to the user (paint a hinge, or call the band springy).
+Evidence: `projects/harlequin/review/bt1-1057/` (split.json, split-checks.json, renders, icons.png),
+`projects/harlequin-choker/review/audit.md`.
+
+### 2026-12-11 · Release · Motley icon without the choker, listing and cover for the five-item Harlequin (1.0.0.57)
+- **Icon.** `tools/render_harlequin_icon_refs.py --item=motley` took in `HQ_Choker` (it sits in the HQ_Motley collection),
+  so the old icon showed it floating above the neckline. The script now leaves it out. Reference flattened on the same
+  grey (150,150,155) as the two new icons' references (`refpack/in/icon-motley-ref-grey.png`), the old prompt with the
+  choker bullet replaced by "no choker, no necklace, nothing floating above the neckline"
+  (`prompts/icon-motley2.txt`), `--background=transparent`, quality medium, then `tools/fit_icons.py`. One call,
+  $0.054 (log: 28 calls, $2.10 of $10). Came back clean at once; the first try is the icon. Old beside new:
+  `projects/harlequin/review/bt1-1057/icons-motley.png`; the built DDS checked to show no choker.
+- **Listing.** Five items now: short summary = the bundle description word for word (240 characters); the choker items'
+  text names no colours; the Underwear slot holds one item, so the combined item is how to wear both.
+- **Cover.** `compose_thumbnail.py` already takes a per-item note (Pop Princess), so no code changed: the third panel is
+  "Harlequin Choker and Glove" with "(also on their own)"; the leader dot (402,372) still lands on the belt band.
+
+### 2026-12-11 · Accessories · A rigid collar with a back clasp and a front pendant hinges at the sides (Harlequin Choker, 1.0.0.58)
+
+The fresh-eyes fault on 1.0.0.57 (a closed rigid band with only a back clasp cannot open round a neck) answered on the
+user's word, "do a painted hinge and let's leave it at that": maps only, `tools/paint_harlequin_choker_hinges.py`.
+- **Where a jeweller puts it.** Clasp at the back centre, pendant at the front centre: the band is a front arc and two
+  back quarters hinged at the sides (here at the band's widest point, 90 degrees from the clasp), so the bail and
+  pendant never move. A single hinge opposite the clasp would sit under the bail or lopsided beside it.
+- **What reads as a hinge, painted** (the Mulhorandi reviewer's points, at the clasp's scale): a barrel 2.2 mm wide and
+  0.25 mm proud, three knuckles with fine seams, a split each side through the whole band, the pin's end on the rims.
+  Multiply the maps' own tone, roughness and normal (slopes added to the decoded normal, not replaced), so the
+  aged-metal grime runs on across it; change only the texels the hinge touches, so the rest of each map keeps its bytes.
+- **Painting into an atlas that was moved, not baked:** rasterise the shipped GLB's own UVs for per-texel 3D positions
+  and normals, find faces by normal (outer, inner, rims), and spread each change into the gutters from the nearest island
+  texel (`texlib.Atlas`), so island edges show no seam. bg3-ag in PNG rows from the top: x = 2A - 1, y = 2G - 1 along
+  +rows; checked against the clasp's painted split groove (walls tilt toward it with this sign, ~0 with the other).
+- **Rerun safety:** the standalone tool paints only maps whose sha256 is the split's (PRE), and the split tool calls the
+  same paint() before it writes, so either route gives the same maps.
+- At game size (~400 px a metre) it shows as a fine line at most; the close-ups read as a hinge.
+Evidence: `projects/harlequin/review/bt1-1058/` (hinges.json, before/after renders by `tools/render_harlequin_1058.py`),
+`projects/harlequin-choker/review/audit.md` (Opening, 1.0.0.58).
+- Status: open

@@ -1,0 +1,126 @@
+{
+ "front": {
+  "white_ball_p90": 0.823,
+  "current": {
+   "pixels": 40350,
+   "mean": 0.484,
+   "p5_p50_p95": [
+    0.326,
+    0.471,
+    0.683
+   ],
+   "mean_over_ball": 0.588,
+   "p5_over_ball": 0.396,
+   "fine_contrast_8mm": 0.178,
+   "dark_speck_share": 0.179
+  },
+  "trialb": {
+   "pixels": 40594,
+   "mean": 0.548,
+   "p5_p50_p95": [
+    0.388,
+    0.56,
+    0.718
+   ],
+   "mean_over_ball": 0.665,
+   "p5_over_ball": 0.471,
+   "fine_contrast_8mm": 0.137,
+   "dark_speck_share": 0.128
+  },
+  "trialc": {
+   "pixels": 41218,
+   "mean": 0.561,
+   "p5_p50_p95": [
+    0.388,
+    0.579,
+    0.725
+   ],
+   "mean_over_ball": 0.682,
+   "p5_over_ball": 0.471,
+   "fine_contrast_8mm": 0.111,
+   "dark_speck_share": 0.079
+  },
+  "triald": {
+   "pixels": 41211,
+   "mean": 0.571,
+   "p5_p50_p95": [
+    0.389,
+    0.587,
+    0.719
+   ],
+   "mean_over_ball": 0.693,
+   "p5_over_ball": 0.472,
+   "fine_contrast_8mm": 0.061,
+   "dark_speck_share": 0.022
+  }
+ },
+ "tq": {
+  "white_ball_p90": 0.799,
+  "current": {
+   "pixels": 47645,
+   "mean": 0.427,
+   "p5_p50_p95": [
+    0.32,
+    0.395,
+    0.634
+   ],
+   "mean_over_ball": 0.535,
+   "p5_over_ball": 0.4,
+   "fine_contrast_8mm": 0.145,
+   "dark_speck_share": 0.123
+  },
+  "trialb": {
+   "pixels": 48521,
+   "mean": 0.485,
+   "p5_p50_p95": [
+    0.377,
+    0.441,
+    0.683
+   ],
+   "mean_over_ball": 0.607,
+   "p5_over_ball": 0.472,
+   "fine_contrast_8mm": 0.108,
+   "dark_speck_share": 0.081
+  },
+  "trialc": {
+   "pixels": 50049,
+   "mean": 0.495,
+   "p5_p50_p95": [
+    0.377,
+    0.463,
+    0.69
+   ],
+   "mean_over_ball": 0.62,
+   "p5_over_ball": 0.472,
+   "fine_contrast_8mm": 0.09,
+   "dark_speck_share": 0.052
+  },
+  "triald": {
+   "pixels": 50032,
+   "mean": 0.501,
+   "p5_p50_p95": [
+    0.377,
+    0.481,
+    0.69
+   ],
+   "mean_over_ball": 0.627,
+   "p5_over_ball": 0.472,
+   "fine_contrast_8mm": 0.052,
+   "dark_speck_share": 0.013
+  }
+ },
+ "source_cuff": {
+  "box_xyxy": [
+   560,
+   1395,
+   700,
+   1470
+  ],
+  "median": 0.565,
+  "dark_speck_share": 0.046,
+  "fine_contrast_8mm": 0.098,
+  "p99_image": 0.968,
+  "median_over_image_white": 0.583,
+  "p5_over_median": 0.356
+ }
+}

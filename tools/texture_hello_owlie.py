@@ -3,6 +3,8 @@ world-space reading, construction-line and encoding code this keeps; references/
 
   blender.cmd --background reference/game/workbench/hello-owlie.blend --python-exit-code 1
       --python tools/texture_hello_owlie.py -- --item=top|jacket|boots [--size=4096] [--rebake] [--out=<dir>]
+  Boots only, the fur paint trial of 2026-12-11 (all off by default; see "fur paint trial" below): [--fur-swatch=<png>]
+      [--fur-fibres=<inner.png|none>,<outer.png|none>] [--fur-map=ring|tri] [--fur-ao-floor=0.92] [--fur-report]
 
 It never saves the .blend. Writes projects/<item>/art/textures/{BM,NM,PM,MSK}.png, the dye defaults into art/material.json
 and projects/hello-owlie/review/stage6-texture-<item>.json; previews and caches go to
@@ -632,6 +634,127 @@ for key, cut_by_tag in (("shell", {93: -0.25, 94: 0.08, 111: -0.25, 112: 0.08}),
         tone[f_] *= 1 + 0.08 * streak[f_]
         dye[f_] = MATS[key]["dye"]
 
+# ---------------------------------------------------------------------------------------------------- fur paint trial
+# The boots only, opt-in (2026-12-11: the user, of the "styrofoam" cuff, "do an image model paint on it instead"; the
+# mesh stays as shipped). With none of these options the maps are byte-identical to the ones before (sha256).
+#   --fur-swatch=<png>        an image-model fur swatch for the roll, the pom-pom cores and the shells' colour (its tone,
+#                             cast, default dye and a small relief); the code-drawn streak and clump are dropped
+#   --fur-tile-mm=120         the swatch's frame as asked in its prompt
+#   --fur-fibres=<inner.png>,<outer.png>   painted fibre tiles keyed off green (tools/hello_owlie_fur_paint.py prep:
+#                             RGB the fibre value, A its cover) for the inner and outer shells' alpha and tone
+#   --fur-fibre-px-mm=0.0781  the tiles' mm a pixel (as painted: an 8 cm frame in 1024 px)
+#   --fur-map=ring|tri        the cuff read in its own frame (round the ring x round the roll's section, the pile running
+#                             from the mouth over the top and down the outside) or from three sides as before
+#   --fur-tone=0.94 --fur-relief=0.03 (mm, one std of the swatch's 0.7-6 mm band) --fur-shell-tone=0.94
+#   --fur-ao-floor=0.8        the fur's baked-AO floor (0.8 as before: 0.8 + 0.2 AO)
+# Every number is [mine].
+FUR_TRIAL = ITEM == "boots" and any(k_ in OPT for k_ in ("fur-swatch", "fur-fibres"))
+fur_trial_rep = None
+if FUR_TRIAL:
+    sys.path.insert(0, str(ROOT / "tools"))
+    import hello_owlie_fur_paint as fp
+    rpath = lambda s_: Path(s_) if Path(s_).is_absolute() else ROOT / s_
+    FT_TONE, FT_SHELL_TONE = float(OPT.get("fur-tone", 0.94)), float(OPT.get("fur-shell-tone", 0.94))
+    FT_RELIEF, FT_MAP = float(OPT.get("fur-relief", 0.03)), OPT.get("fur-map", "ring")
+    ft_all = np.flatnonzero(np.isin(mat, ("fur", "pom", "shell", "pshell")))
+    fur_trial_rep = dict(map=FT_MAP, tone=FT_TONE, shell_tone=FT_SHELL_TONE, relief_mm=FT_RELIEF)
+    # where each fur texel reads its tiles: ring (cuff) or three sides (pom-poms, and the cuff with --fur-map=tri)
+    pcuff = names.index("HO_BootFur") if "HO_BootFur" in names else -1
+    cuff_ = (piece == pcuff) & np.isin(mat, ("fur", "shell"))
+    ring_phi, ring_th = np.zeros(n), np.zeros(n)                  # angle round the ring, angle round the section (rad)
+    if FT_MAP == "ring" and cuff_.any():
+        rings = {}
+        for sg_ in (1, -1):
+            sel_ = np.flatnonzero(cuff_ & (np.sign(P[:, 0]) == sg_))
+            phi_, th_, R_, hh_ = fp.ring_coords(P[sel_], region[sel_] == 90)
+            ring_phi[sel_], ring_th[sel_] = phi_, th_
+            rings["L" if sg_ > 0 else "R"] = dict(ring_radius_mm=round(R_ * 1000, 1), section_half_height_mm=round(hh_ * 1000, 1),
+                                                   theta_deg_p1_p99=[round(float(x), 1) for x in np.degrees(np.percentile(th_, (1, 99)))])
+        fur_trial_rep["rings"] = rings
+        R_mm = float(np.mean([r_["ring_radius_mm"] for r_ in rings.values()]))
+        r0_mm = float(np.mean([r_["section_half_height_mm"] for r_ in rings.values()]))
+
+    def ring_read(img, px_mm, sel_, offset=(0.0, 0.0)):
+        """img (rows from the bottom) at the cuff texels sel_: across the image is round the ring (a whole number of
+        tiles round it, so it closes), down the image is round the section from the mouth over the top and down the
+        outside (theta increasing), so the pile hangs on the outside face."""
+        w_mm = img.shape[1] * px_mm
+        k_ = max(1, int(round(2 * math.pi * R_mm / w_mm)))
+        x_ = (ring_phi[sel_] + math.pi) / (2 * math.pi) * k_ * img.shape[1] + offset[0]
+        y_ = -(ring_th[sel_] * r0_mm) / px_mm + offset[1]
+        return tl.bilinear(img, x_, y_), k_
+
+    # the swatch: flattened and made to tile as swatch() does; then a texel-wide box to keep sub-texel fibres from
+    # aliasing, and relief from its 0.7-6 mm band only (tufts, not single fibres: the old 7 deg mean tilt read as grit)
+    if "fur-swatch" in OPT:
+        sw_src = rpath(OPT["fur-swatch"])
+        TILE_MM["fur_trial"] = float(OPT.get("fur-tile-mm", 120.0))
+        rgb_ = tl.lin(tl.load_png(sw_src)[..., :3]).astype(np.float32)
+        mean_ = rgb_.reshape(-1, 3).mean(0)
+        rgb_ = rgb_ / np.maximum(tl.box_blur(rgb_, FLAT_PX), 1e-4) * mean_
+        sw_px_mm = TILE_MM["fur_trial"] / rgb_.shape[1]
+        l_ = rgb_ @ LUM.astype(np.float32)
+        hgt_ = tl.box_blur(l_[..., None], max(1, round(0.35 / sw_px_mm)))[..., 0] - tl.box_blur(l_[..., None], round(3.0 / sw_px_mm))[..., 0]
+        hgt_ = np.clip(hgt_ / max(float(hgt_.std()), 1e-6), -3, 3)
+        rgb_ = tl.box_blur(rgb_, max(1, round(0.18 / sw_px_mm)))
+        img_ = np.concatenate([rgb_ / float(mean_ @ LUM), hgt_[..., None]], 2)
+        for axis in (0, 1):                                       # cross-fade the last FADE_PX into the first (as swatch())
+            n_ = img_.shape[axis]
+            w_ = np.linspace(0, 1, FADE_PX, dtype=np.float32).reshape((-1, 1, 1) if axis == 0 else (1, -1, 1))
+            head_, tail_ = np.take(img_, range(FADE_PX), axis), np.take(img_, range(n_ - FADE_PX, n_), axis)
+            img_ = np.concatenate([w_ * head_ + (1 - w_) * tail_, np.take(img_, range(FADE_PX, n_ - FADE_PX), axis)], axis)
+        img_ = img_.astype(np.float32)
+        s_all = np.zeros((n, 4), np.float32)
+        tri_ = np.setdiff1d(ft_all, np.flatnonzero(cuff_)) if FT_MAP == "ring" else ft_all
+        if len(tri_):
+            s_all[tri_] = triplanar(img_, mm[tri_], N[tri_], img_.shape[1] * sw_px_mm, img_.shape[1])
+        if FT_MAP == "ring":
+            cs_ = np.flatnonzero(cuff_)
+            s_all[cs_], k_sw = ring_read(img_, sw_px_mm, cs_)
+            fur_trial_rep["swatch_tiles_round_ring"] = k_sw
+        rel_ = np.clip(s_all[ft_all, :3], 0, None)
+        l_rel = rel_ @ LUM.astype(np.float32)
+        chroma_ = mean_ / float(mean_ @ LUM)
+        cast[ft_all] = np.clip(rel_ / np.maximum(l_rel, 1e-4)[:, None] / chroma_, 1 - CAST, 1 + CAST)
+        is_shell = np.isin(mat[ft_all], ("shell", "pshell"))
+        tone[ft_all] = np.where(is_shell, FT_SHELL_TONE, FT_TONE) * l_rel
+        H[ft_all] = np.where(is_shell, 0.0, FT_RELIEF * s_all[ft_all, 3])
+        rough[ft_all] = 0.95 + 0.02 * np.clip(-s_all[ft_all, 3], -1, 1) * ~is_shell
+        target["Cloth_Tertiary"] = (np.asarray(mean_, np.float64), "fur")
+        fur_trial_rep["swatch"] = dict(file=str(sw_src.relative_to(ROOT)) if sw_src.is_relative_to(ROOT) else str(sw_src),
+                                       tile_mm=TILE_MM["fur_trial"], mean_linear=[round(float(x), 4) for x in mean_],
+                                       relief_band_mm=[0.7, 6.0], prefilter_mm=round(2 * max(1, round(0.18 / sw_px_mm)) * sw_px_mm + sw_px_mm, 2))
+    # the fibres: painted tiles keyed to cover; cover blurred about a texel; under clear texels the fibre colour
+    if "fur-fibres" in OPT:
+        # "none" for a shell: wholly clear (it draws nothing and casts no shadow; the mesh is unchanged)
+        f_in, f_out = (None if s_ == "none" else rpath(s_) for s_ in OPT["fur-fibres"].split(","))
+        fpx = float(OPT.get("fur-fibre-px-mm", 0.0781))
+        tex_px = 0.36 / fpx
+        fur_trial_rep["fibres"] = dict(inner=str(f_in.relative_to(ROOT)) if f_in else "none", outer=str(f_out.relative_to(ROOT)) if f_out else "none", px_mm=fpx)
+        for tile_path, tags_, offs_ in ((f_in, (93, 95), (0.0, 0.0)), (f_out, (94, 96), (311.0, 177.0))):
+            if tile_path is None:
+                alpha[np.isin(mat, ("shell", "pshell")) & np.isin(region, tags_)] = 0.0
+                continue
+            t_img = tl.load_png(tile_path).astype(np.float32)          # RGB the fibre value, A the cover; rows from the bottom
+            r_b = max(1, int(round(tex_px / 2 - 0.5)))
+            t_img = tl.box_blur(t_img, r_b)
+            for tag_ in tags_:
+                sel_ = np.flatnonzero(np.isin(mat, ("shell", "pshell")) & (region == tag_))
+                if not len(sel_):
+                    continue
+                on_ring = cuff_[sel_] if FT_MAP == "ring" else np.zeros(len(sel_), bool)
+                got = np.zeros((len(sel_), 4), np.float32)
+                if on_ring.any():
+                    got[on_ring], k_f = ring_read(t_img, fpx, sel_[on_ring], offs_)
+                    fur_trial_rep["fibres"][f"tiles_round_ring_{tag_}"] = k_f
+                if (~on_ring).any():
+                    got[~on_ring] = triplanar(t_img, mm[sel_[~on_ring]] + np.array(offs_[:1] * 3) * fpx, N[sel_[~on_ring]],
+                                              t_img.shape[1] * fpx, t_img.shape[1])
+                alpha[sel_] = np.clip(got[:, 3], 0, 1)
+                vmean = float(np.median(got[got[:, 3] > 0.5, 0])) if (got[:, 3] > 0.5).any() else 1.0
+                tone[sel_] *= np.clip(got[:, 0] / max(vmean, 1e-3), 0.90, 1.05)
+            fur_trial_rep["fibres"][f"blur_px_{tags_[0]}"] = r_b
+
 # ---------------------------------------------------------------------------------------------------- the jacket's quilting and seams
 if ITEM == "jacket" and "HO_Jacket" in names:
     # the white panels are quilted in diamonds [source]: a soft pillow between stitched lines 48 mm apart
@@ -733,9 +856,13 @@ def near(lines, sel, radius):
     return d * 1000.0, s * 1000.0
 
 
+stitch_mark = np.zeros(n, bool)                                  # the stitches' texels (the wear trial's flat guide render)
+
+
 def sew(sel, d, s, offset, pitch, width, thread, groove=0.0):
     """A row of stitches at `offset` mm either side of a line, on the texels sel."""
     th, hole = tl.stitch(d, s, offset, pitch, width)
+    stitch_mark[sel[th > 0.35]] = True
     if thread:                                                   # its own dye: the denim's gold topstitching
         tone[sel] = tone[sel] * (1 - th) + thread["tone"] * th * (0.85 + 0.15 * ao[sel])
         dye[sel[th > 0.45]] = thread["dye"]
@@ -860,6 +987,7 @@ log("lines", json.dumps(lines_drawn), "%.0f s" % (time.time() - T0))
 BADGE_ART, BADGE_PX = ROOT / "shared/badge/badge-natural20.png", 40.0      # 57 x 23.5 mm at 40 px a mm
 BADGE_ = dict(press=0.17, rough=0.14, darker=0.14)               # a pale pink belt: lighter than on black leather [mine]
 badge_rep = None
+badge_ink = np.zeros(n, bool)                                    # the lettering's texels (kept out of the wear trial)
 UVREP = json.loads((ROOT / f"projects/hello-owlie/review/stage5-uv-{ITEM}.json").read_text(encoding="utf-8"))
 if "badge" in UVREP:
     mv = UVREP["badge"]
@@ -872,6 +1000,7 @@ if "badge" in UVREP:
     upc = np.corrcoef(back[:, 1 - ax], P[pb, 2])[0, 1]
     X, Y = np.sign(rd) * back[:, ax], np.sign(upc) * back[:, 1 - ax]
     ink, deep, _ = tl.decal(BADGE_ART, BADGE_PX, X, Y)
+    badge_ink[pb[(ink > 0.05) | (deep > 0.05)]] = True
     H[pb] -= (BADGE_["press"] * deep).astype(np.float32)
     rough[pb] += BADGE_["rough"] * ink
     tone[pb] *= 1 - BADGE_["darker"] * ink
@@ -1074,11 +1203,144 @@ if ITEM == "jacket" and WEAR_DIR:
                                                 for k in ("fleece", "panel", "bag", "rib")}
     np.savez_compressed(CACHE / "wear_fields.npz", H_wear=H_wear, tone_f=tone_f, wear_tone=wear_tone)
 
+# ---------------------------------------------------------------------------------------------------- painted wear: shorts, top, boots
+# The jacket's method on the other two items, opt-in (2026-12-11, the user after the jacket's 1.0.0.33: "go ahead with the
+# shorts, boots and top wear"; LIGHT wear). --wear-prep writes the guide atlases for tools/render_hello_owlie_wear_items.py,
+# --wear=<dir> reads its paintings back. Groups: top 1 the shorts' white denim (outside only: not the waist facing, the hem
+# lip or the rips' lips), 2 the crop top's knit (its outside), 3 its binding and hem band (rib), 4 the belt and garter
+# straps' faux leather (tone only, from the shorts' flat paintings; the badge's lettering and 1-4 mm round it stay
+# exact); boots 1 the padded shell (HO_BootUpper's outside, not its seam strip, turned top or inside). Everything else
+# (metal, hearts, eyelets, pocket bags, fringe, rip threads, mascots, fur, pom-poms, cord, sole) is left out and keeps
+# its texels exactly. The boots are exact mirrors (vertex for vertex, 0.0 mm): the paintings show her left boot, and the
+# right boot's texels are read at their mirrored place. Per-group overrides: --<group>-depth, -smooth, -broad,
+# -crease-k, -crease-floor, -amp, -tone-broad, -clip=lo,hi, -fade=a,b. Every number is [mine].
+if ITEM in ("top", "boots") and (WEAR_DIR or WEAR_PREP):
+    assert OUT is not None, "the wear trial writes only with --out (never into art/)"
+    if ITEM == "top":
+        SHORTS = ("HO_Cutoffs", "HO_Yoke", "HO_BackPockets", "HO_PocketEdges", "HO_CoinPocket", "HO_Fly", "HO_Loops")
+        # group: (name, mask code, {piece: regions or None for all}, lit views or None, flat views,
+        #         relief (smooth, broad, depth p95, (crease k, floor), fade mm) or None, tone (amp, rough a log unit, clip, broad, fade))
+        SV_ = ("shorts_front", "shorts_back", "shorts_left", "shorts_right")
+        TPV_ = ("top_front", "top_back")
+        WGROUPS = {1: ("denim", (1, 0, 0), {**{p_: None for p_ in SHORTS}, "HO_Cutoffs": (1, 2, 3)}, SV_, SV_,
+                       (1.2, 40.0, 0.75, (0.5, 0.93), (2.0, 6.0)), (0.5, 0.08, (0.95, 1.03), 30.0, (0.5, 2.0))),
+                   2: ("knit", (0, 1, 0), {"HO_CropTop": (40,)}, TPV_, TPV_,
+                       (1.0, 30.0, 0.5, (0.6, 0.88), (3.0, 8.0)), (0.5, 0.08, (0.93, 1.04), 30.0, (0.5, 2.0))),
+                   3: ("rib", (0, 0, 1), {"HO_CropTop": (42, 43)}, TPV_, TPV_,
+                       (0.8, 15.0, 0.3, (0.5, 0.90), (0.5, 2.0)), (0.5, 0.08, (0.93, 1.04), 30.0, (0.5, 2.0))),
+                   4: ("leather", (1, 1, 0), {"HO_Belt": None, "HO_Garters": (40, 41)}, None, SV_,
+                       None, (0.5, 0.10, (0.92, 1.04), 30.0, (0.5, 2.0)))}
+    else:
+        BV_ = ("boot_front", "boot_back", "boot_outer", "boot_inner")
+        WGROUPS = {1: ("nylon", (1, 0, 0), {"HO_BootUpper": (80,)}, BV_, BV_,
+                       (1.5, 50.0, 1.2, (0.6, 0.88), (3.0, 8.0)), (0.5, 0.08, (0.92, 1.04), 30.0, (0.5, 2.0)))}
+    pair_ = lambda s_: tuple(float(v_) for v_ in s_.split(","))           # noqa: E731
+    for g_, (gn_, code_, parts_, lv_, fv_, rel_, ton_) in list(WGROUPS.items()):
+        if rel_ is not None:
+            sm_, br_, dp_, (ck_, cf_), fd_ = rel_
+            rel_ = (float(OPT.get(f"{gn_}-smooth", sm_)), float(OPT.get(f"{gn_}-broad", br_)), float(OPT.get(f"{gn_}-depth", dp_)),
+                    (float(OPT.get(f"{gn_}-crease-k", ck_)), float(OPT.get(f"{gn_}-crease-floor", cf_))),
+                    pair_(OPT[f"{gn_}-fade"]) if f"{gn_}-fade" in OPT else fd_)
+        am_, rr_, cl_, tb_, tf_ = ton_
+        ton_ = (float(OPT.get(f"{gn_}-amp", am_)), rr_, pair_(OPT[f"{gn_}-clip"]) if f"{gn_}-clip" in OPT else cl_,
+                float(OPT.get(f"{gn_}-tone-broad", tb_)), tf_)
+        WGROUPS[g_] = (gn_, code_, parts_, lv_, fv_, rel_, ton_)
+    wgrp = np.zeros(n, np.int8)
+    edge_mm = np.full(n, 1e3, np.float32)                        # mm to the group's own outline on its piece (turned edges, rips, borders)
+    for g_, (gn_, code_, parts_, *_r) in WGROUPS.items():
+        for pn_, regs_ in parts_.items():
+            if pn_ not in names:
+                continue
+            p_ = names.index(pn_)
+            m_ = meshes[p_]
+            fin_ = np.ones(len(m_["ls"]), bool) if regs_ is None else np.isin(m_["region"], regs_)
+            tin_ = (piece == p_) & (np.ones(n, bool) if regs_ is None else np.isin(region, regs_)) & np.isin(mat, ("denim", "knit", "rib", "leather", "nylon"))
+            wgrp[tin_] = g_
+            lines_ = border_lines(m_, fin_.astype(np.int32), np.arange(len(fin_))) if not fin_.all() else []
+            lines_ += tl.lines_of(m_, tl.edge_kinds(m_, faces=np.flatnonzero(fin_)), lambda kind, r1, r2, mid, d: kind == "free")
+            ts0_ = np.flatnonzero(tin_)
+            if lines_ and len(ts0_):
+                d_, _, _ = tl.kd_near(tl.line_samples(lines_, 0.001), P[ts0_], 0.04)
+                edge_mm[ts0_] = np.minimum(edge_mm[ts0_], np.where(np.isfinite(d_), d_ * 1000.0, 1e3))
+    # the badge's lettering: out, with a ramp from 1 to 4 mm round it
+    badge_keep = np.ones(n, np.float32)
+    if badge_ink.any():
+        lt_ = np.flatnonzero(wgrp == 4)
+        pb_ = P[badge_ink]
+        k_b = len(pb_)
+        d_, _, _ = tl.kd_near((pb_, np.zeros(k_b), np.zeros((k_b, 3)), np.zeros(k_b, np.int64), np.zeros(k_b, np.int64)), P[lt_], 0.01)
+        badge_keep[lt_] = tl.smoothstep(1.0, 4.0, np.where(np.isfinite(d_), d_ * 1000.0, 1e3))
+        wgrp[badge_ink] = 0
+    # the boots: each texel read at her left boot's place
+    Pw, Nw = P, N
+    if ITEM == "boots":
+        flip_ = P[:, 0] < 0
+        Pw, Nw = P.copy(), N.copy()
+        Pw[flip_, 0] *= -1
+        Nw[flip_, 0] *= -1
+    log("wear groups", json.dumps({gn_: int((wgrp == g_).sum()) for g_, (gn_, *_r) in WGROUPS.items()}), "badge lettering texels", int(badge_ink.sum()))
+
+if ITEM in ("top", "boots") and WEAR_DIR:
+    sys.path.insert(0, str(ROOT / "tools"))
+    import hello_owlie_wear as hw
+    WDIR_ = Path(WEAR_DIR) if Path(WEAR_DIR).is_absolute() else ROOT / WEAR_DIR
+    W_LIT_OUT = pair_(OPT.get("lit-outlier", "1.0,1.6"))            # the jacket's fix from the start
+    W_GRAZE = pair_(OPT.get("wear-graze", "0.08,0.25"))
+    H_wear = np.zeros(n, np.float32)
+    tone_f = np.ones(n, np.float32)
+    wear_tone = np.ones(n, np.float32)
+    wear_rep = dict(folder=str(WDIR_.relative_to(ROOT)) if WDIR_.is_relative_to(ROOT) else str(WDIR_), relief={}, tone={},
+                    lit_outlier=list(W_LIT_OUT), graze=list(W_GRAZE))
+    for g_, (gn_, code_, parts_, lv_, fv_, rel_, ton_) in WGROUPS.items():
+        ts_ = np.flatnonzero(wgrp == g_)
+        if rel_ is not None and lv_:
+            sm, broad_mm, depth, (k_, lo_), fade = rel_
+            keep_ = {} if "wear-debug" in OPT else None
+            band, wsum, r_ = hw.read(Pw, Nw, ts_, WDIR_, code_, lv_, "lit", sm, broad_mm, None, keep=keep_, grazing=W_GRAZE, outlier=W_LIT_OUT)
+            if keep_ is not None:
+                np.savez_compressed(CACHE / f"wear_debug_{gn_}.npz", ts=ts_, band=band, wsum=wsum, edge_mm=edge_mm[ts_],
+                                    P=Pw[ts_].astype(np.float32), N=Nw[ts_].astype(np.float32),
+                                    **{f"{v}__{k}": a for v, d in keep_.items() for k, a in d.items()})
+            band = band * tl.smoothstep(*fade, edge_mm[ts_])
+            painted = np.abs(band) > 1e-6
+            if painted.any():
+                scale = depth / max(float(np.percentile(np.abs(band[painted]), 95)), 1e-6)
+                H_wear[ts_] = (scale * band).astype(np.float32)
+                crease_ = np.clip(np.exp(k_ * np.minimum(band, 0)), lo_, 1.0).astype(np.float32)
+                tone[ts_] *= crease_
+                wear_tone[ts_] *= crease_
+                r_.update(texels_per_mm_p50=round(float(np.median(tpm[ts_])) / 1000, 2), smooth_mm=sm, broad_mm=broad_mm, edge_fade_mm=list(fade),
+                          depth_p95_mm=depth, mm_per_log=round(scale, 3), crease_k=k_, crease_floor=lo_,
+                          crease_tone_p01_1_5=[round(float(v_), 3) for v_ in np.percentile(crease_, (0.1, 1, 5))],
+                          height_p5_50_95_mm=[round(float(v_), 3) for v_ in np.percentile(scale * band[painted], (5, 50, 95))])
+                wear_rep["relief"][gn_] = r_
+                log("wear relief", gn_, json.dumps({k: v for k, v in r_.items() if k != "views"}), "%.0f s" % (time.time() - T0))
+        amp, ramp, clip_, tbroad, tfade = ton_
+        band, wsum, r_ = hw.read(Pw, Nw, ts_, WDIR_, code_, fv_, "flat", 0.5, tbroad, None, segments="wear-no-segments" not in OPT)
+        band = band * tl.smoothstep(*tfade, edge_mm[ts_]) * badge_keep[ts_]
+        f_ = np.clip(np.exp(amp * band), *clip_).astype(np.float32)
+        tone[ts_] *= f_
+        tone_f[ts_] = f_
+        wear_tone[ts_] *= f_
+        rough[ts_] -= (ramp * np.log(f_) / max(amp, 1e-6)).astype(np.float32)
+        r_.update(amp=amp, clip=list(clip_), broad_mm=tbroad, tone_factor_p1_5_50_95_99=[round(float(v_), 3) for v_ in np.percentile(f_, (1, 5, 50, 95, 99))])
+        wear_rep["tone"][gn_] = r_
+        log("wear tone", gn_, json.dumps({k: v for k, v in r_.items() if k != "views"}), "%.0f s" % (time.time() - T0))
+    wear_rep["wear_tone_p1_p99_by_group"] = {gn_: [round(float(v_), 3) for v_ in np.percentile(wear_tone[wgrp == g_], (1, 99))]
+                                             for g_, (gn_, *_r) in WGROUPS.items() if (wgrp == g_).any()}
+    np.savez_compressed(CACHE / "wear_fields.npz", H_wear=H_wear, tone_f=tone_f, wear_tone=wear_tone, wgrp=wgrp)
+
 # ---------------------------------------------------------------------------------------------------- shade, encode
 shade = AO_FLOOR + (1 - AO_FLOOR) * ao
 flat = np.isin(mat, ("fringe", "art", "shell", "pshell", "fur", "pom"))    # fur under its own shells is not in shadow
 is_metal = np.isin(mat, ("steel",))                    # their grime is already in (aged_metal)
 tone *= np.where(flat, 0.8 + 0.2 * ao, np.where(is_metal, 1.0, shade))
+if FUR_TRIAL and "fur-ao-floor" in OPT:
+    # the trial: the fur's own layers less apart in tone (the AO bake counts the shells as occluders, so the roll read
+    # darker than the inner shell and that darker than the outer one: bright cut-outs over a grey ground)
+    fl_ = float(OPT["fur-ao-floor"])
+    ff_ = np.isin(mat, ("shell", "pshell", "fur", "pom"))
+    tone[ff_] *= ((fl_ + (1 - fl_) * ao[ff_]) / (0.8 + 0.2 * ao[ff_])).astype(np.float32)
 rough += 0.10 * (1 - ao)
 # the top's turned cut edge: 1.8 mm of cloth seen edge-on. Left at the cloth's tone it caught the light as a pale line
 # along every armhole and the neck (first textured renders, 2026-11-29): it is the shaded inside of a cut.
@@ -1162,6 +1424,22 @@ rep = dict(item=ITEM, size=SIZE, texels=n, fill=round(n / SIZE ** 2, 3), clear_b
            materials={k: stats(mat == k) for k in sorted(set(mat.tolist()))}, seconds=round(time.time() - T0))
 if wear_rep is not None:
     rep["painted_wear"] = wear_rep
+if ITEM == "boots" and (FUR_TRIAL or "fur-report" in OPT):
+    # the fur's alpha as stored (8 bit): clear / graded / solid and the share opaque at a 0.5 cut, per shell; and the fur
+    # texels as a mask in the atlas (gutters included, as the maps fill them) for the texel-by-texel comparison
+    q8 = np.round(np.clip(alpha, 0, 1) * 255)
+    shares = {}
+    for nm_, tag_ in (("cuff_inner_93", 93), ("cuff_outer_94", 94), ("pom_inner_95", 95), ("pom_outer_96", 96)):
+        s_ = np.isin(mat, ("shell", "pshell")) & (region == tag_)
+        if s_.any():
+            shares[nm_] = dict(texels=int(s_.sum()), clear=round(float((q8[s_] == 0).mean()) * 100, 1),
+                               graded=round(float(((q8[s_] > 0) & (q8[s_] < 255)).mean()) * 100, 1),
+                               solid=round(float((q8[s_] == 255).mean()) * 100, 1),
+                               opaque_at_cut={str(c_): round(float((alpha[s_] > c_).mean()) * 100, 1) for c_ in (0.3, 0.5, 0.7)})
+    fmask = np.isin(mat, ("fur", "pom", "shell", "pshell")).astype(np.float32)
+    tl.write_png(CACHE / "fur_mask.png", atlas.full(np.stack([fmask] * 3 + [np.ones(n, np.float32)], 1), (0, 0, 0, 1)))
+    rep["fur_paint_trial"] = dict(fur_trial_rep or {}, alpha_shares_percent=shares, fur_mask=str(CACHE / "fur_mask.png"))
+    log("fur trial", json.dumps(rep["fur_paint_trial"]))
 REPORT.write_text(json.dumps(rep, indent=1) + "\n", encoding="utf-8", newline="\n")
 log(json.dumps({k: rep[k] for k in ("colours", "tone_over_1_share", "height_steps", "seconds")}))
 if ITEM == "jacket" and WEAR_PREP:
@@ -1185,5 +1463,36 @@ if ITEM == "jacket" and WEAR_PREP:
     tl.write_png(CACHE / "preview_group.png", atlas.full(gim, (0, 0, 0, 1)))
     np.savez_compressed(CACHE / "wear_features.npz", idx=idx, wgrp=wgrp, qline=qline, heart=(mat == "bag"), zip=zipm, art=(mat == "art"),
                         mat=mat)
+    log("wear prep", CACHE)
+if ITEM in ("top", "boots") and WEAR_PREP:
+    # every real feature its own flat tone (the Harlequin 1.0.0.51 lesson): each pocket, the yoke, fly, loops and
+    # waistband a different white; the stitching, the badge's letters and the boot's seam strip darker
+    FLAT_TONE = dict(denim=0.90, knit=0.90, rib=0.80, leather=0.90, steel=0.62, hole=0.05, gloss=0.95, bag=0.90, fringe=0.97,
+                     art=1.0, nylon=0.90, lining=0.70, rubber=0.80, fur=0.90, pom=0.90, shell=0.92, pshell=0.92, cord=0.90)
+    keys_, inv_ = np.unique(mat, return_inverse=True)
+    tone_fl = np.array([FLAT_TONE.get(k, 0.9) for k in keys_], np.float32)[inv_]
+    for pn_, f_ in dict(HO_Yoke=0.95, HO_BackPockets=0.92, HO_PocketEdges=0.92, HO_CoinPocket=0.89, HO_Fly=0.93, HO_Loops=0.87).items():
+        if pn_ in names:
+            tone_fl[(piece == names.index(pn_)) & (mat == "denim")] *= f_
+    if "HO_Cutoffs" in names:
+        pc_ = piece == names.index("HO_Cutoffs")
+        tone_fl[pc_ & (region == 1)] *= 0.95                      # the waistband
+        tone_fl[pc_ & np.isin(region, (4, 5, 23))] *= 0.85         # the facing, the hem's lip, the rips' lips
+    if "HO_BootUpper" in names:
+        tone_fl[(piece == names.index("HO_BootUpper")) & (region == 88)] *= 0.86      # the seam strip
+    tone_fl[stitch_mark] *= 0.82
+    tone_fl[badge_ink] *= 0.80
+    cast_fl = np.ones((n, 3), np.float32)
+    cast_fl[mat == "art"] = cast[mat == "art"]
+    # solid: the guide render's emission ignores alpha, and the fur shells' clear texels read as black noise
+    prev_fl = tl.preview_maps(atlas, tone_fl, nrm, dye, colours, alpha=np.ones(n, np.float32), cast=cast_fl, as_built=True)
+    tl.write_png(CACHE / "preview_flat.png", prev_fl["albedo"])
+    gim = np.zeros((n, 4), np.float32)
+    gim[:, 3] = 1
+    for g_, (gn_, code_, *_r) in WGROUPS.items():
+        gim[wgrp == g_, :3] = code_
+    tl.write_png(CACHE / "preview_group.png", atlas.full(gim, (0, 0, 0, 1)))
+    np.savez_compressed(CACHE / "wear_features.npz", idx=idx, wgrp=wgrp, mat=mat, piece=piece, region=region, stitch=stitch_mark,
+                        badge=badge_ink, edge_mm=edge_mm)
     log("wear prep", CACHE)
 log(json.dumps(rep["materials"]))

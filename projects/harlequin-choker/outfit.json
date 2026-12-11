@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "module": "HarlequinChoker",
+  "name": "Harlequin Choker",
+  "author": "djgLXXII",
+  "description": "A stiff choker band with a small diamond pendant hanging from a ring at the front.",
+  "version": [
+    1,
+    0,
+    0,
+    57
+  ],
+  "uuid": "50ba063e-f765-4632-9871-a0377335cf50",
+  "template_uuid": "414ac30c-ae9d-42c6-88e8-28997eb7ae8a",
+  "display_handle": "h61a1d28bg2af4g483eg97b6g8f798e52fe66",
+  "description_handle": "ha657425cg312ag4d77g9c0fg9f52f532e96f",
+  "kind": "underwear",
+  "slot": "underwear",
+  "using": "ARM_Underwear",
+  "parent_template": "d40b567d-6b66-447e-8923-2bbd0d7aea00",
+  "rarity": "Common",
+  "value": 1,
+  "weight": 0.1,
+  "armor_class": null,
+  "icon": "Item_ARM_Leather_3",
+  "treasure_table": "TUT_Chest_Potions",
+  "bodies": [
+    "HUM_F"
+  ]
+}

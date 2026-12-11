@@ -71,6 +71,9 @@ up_r = (U_ - A_r * U_.dot(A_r)).normalized()
 d_arm_r = (F - A_r * F.dot(A_r)).normalized()
 d_arm_r = (math.cos(math.radians(35)) * d_arm_r + math.sin(math.radians(35)) * up_r).normalized()
 SHOTS["elbow_r"] = (d_arm_r, el_r, 0.30, 0.20, 3.2, A_r)
+# the top of each shoulder beside the collar, from her side and above (the 1.0.0.33 speck, 2026-12-11)
+SHOTS["neck_r"] = (Vector((-1, 0.1, 0.6)).normalized(), Vector((-0.09, 0.0, 1.45)), 0.16, 0.12, 8.0, None)
+SHOTS["neck_l"] = (Vector((1, 0.1, 0.6)).normalized(), Vector((0.09, 0.0, 1.45)), 0.16, 0.12, 8.0, None)
 RAKE = {"sleeve": (d_arm, el, -A), "sleeve_r": (d_arm_r, el_r, A_r), "panel": (F, None, None)}
 CAMS = {}
 
@@ -186,7 +189,15 @@ def shoot(path):
 
 for set_name, folder in SETS.items():
     folder = Path(folder).resolve()
-    mt, mg = textured(folder), glossy(folder)
+    if set_name == "clay":            # no maps at all: what the mesh alone shows (the 1.0.0.33 speck, 2026-12-11)
+        mt = bpy.data.materials.new("cmp_clay")
+        mt.use_nodes = True
+        bsdf_ = next(nd for nd in mt.node_tree.nodes if nd.type == "BSDF_PRINCIPLED")
+        bsdf_.inputs["Base Color"].default_value = (0.8, 0.55, 0.62, 1)
+        bsdf_.inputs["Roughness"].default_value = 0.8
+        mg = mt
+    else:
+        mt, mg = textured(folder), glossy(folder)
     for o in JACKET:
         o.data.materials.clear()
         o.data.materials.append(mt)

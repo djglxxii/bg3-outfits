@@ -1,0 +1,227 @@
+{
+ "texel_mm": 0.36,
+ "swatch_old": {
+  "file": "reference/game/hello-owlie/refpack/out/swatch-fur.png",
+  "frame_mm": 120.0,
+  "mm_per_px": 0.1172,
+  "lum_p5_p50_p95": [
+   0.863,
+   0.902,
+   0.936
+  ],
+  "lum_mean": 0.902,
+  "lum_std": 0.022,
+  "rel_p5_p95_over_median": [
+   0.957,
+   1.038
+  ],
+  "at_texel_lum_p5_p50_p95": [
+   0.874,
+   0.902,
+   0.927
+  ],
+  "at_texel_share_below_085_median": 0.0,
+  "at_texel_speck_share": 0.0,
+  "feature_halfwidth_mm_across_along": [
+   0.23,
+   1.05
+  ],
+  "feature_texels_across_along": [
+   0.6,
+   2.9
+  ],
+  "at_texel_feature_halfwidth_mm_across_along": [
+   0.59,
+   2.46
+  ],
+  "at_texel_feature_texels_across_along": [
+   1.6,
+   6.8
+  ],
+  "at_texel_lum_std": 0.0161,
+  "mean_rgb": [
+   0.914,
+   0.897,
+   0.89
+  ]
+ },
+ "swatch_new": {
+  "file": "reference/game/hello-owlie/refpack/out/fur-swatch-2.png",
+  "frame_mm": 120.0,
+  "mm_per_px": 0.1172,
+  "lum_p5_p50_p95": [
+   0.908,
+   0.943,
+   0.972
+  ],
+  "lum_mean": 0.941,
+  "lum_std": 0.02,
+  "rel_p5_p95_over_median": [
+   0.963,
+   1.031
+  ],
+  "at_texel_lum_p5_p50_p95": [
+   0.915,
+   0.942,
+   0.965
+  ],
+  "at_texel_share_below_085_median": 0.0,
+  "at_texel_speck_share": 0.0,
+  "feature_halfwidth_mm_across_along": [
+   0.23,
+   1.17
+  ],
+  "feature_texels_across_along": [
+   0.6,
+   3.2
+  ],
+  "at_texel_feature_halfwidth_mm_across_along": [
+   0.82,
+   2.11
+  ],
+  "at_texel_feature_texels_across_along": [
+   2.3,
+   5.9
+  ],
+  "at_texel_lum_std": 0.0152,
+  "mean_rgb": [
+   0.944,
+   0.938,
+   0.939
+  ]
+ },
+ "tiles": {
+  "inner": {
+   "source": "reference/game/hello-owlie/refpack/out/fur-fibres-inner.png",
+   "frame_mm": 80.0,
+   "rows_kept": [
+    60,
+    858
+   ],
+   "tile_px": [
+    702,
+    928
+   ],
+   "tile_mm": [
+    72.5,
+    54.8
+   ],
+   "mm_per_px": 0.0781,
+   "cover_as_painted_over_half": 0.997,
+   "solid_wanted": 0.8,
+   "green_cover_level": 0.0,
+   "cover_power": 19.291,
+   "cover_mean": 0.806,
+   "share_over_half": 0.832,
+   "green_spill_max": 0.0,
+   "value_p5_p50_solid": [
+    0.874,
+    0.918
+   ],
+   "value_p5_p50_keyed_edge": [
+    0.839,
+    0.883
+   ],
+   "value_p5_under_clear": 0.828
+  },
+  "outer": {
+   "source": "reference/game/hello-owlie/refpack/out/fur-fibres-outer-2.png",
+   "frame_mm": 80.0,
+   "rows_kept": [
+    0,
+    1024
+   ],
+   "tile_px": [
+    928,
+    928
+   ],
+   "tile_mm": [
+    72.5,
+    72.5
+   ],
+   "mm_per_px": 0.0781,
+   "cover_as_painted_over_half": 0.578,
+   "solid_wanted": 0.42,
+   "green_cover_level": 0.149,
+   "cover_power": 2.983,
+   "cover_mean": 0.406,
+   "share_over_half": 0.418,
+   "green_spill_max": 0.0,
+   "value_p5_p50_solid": [
+    0.85,
+    0.909
+   ],
+   "value_p5_p50_keyed_edge": [
+    0.802,
+    0.882
+   ],
+   "value_p5_under_clear": 0.872
+  },
+  "outer_fine": {
+   "source": "reference/game/hello-owlie/refpack/out/fur-fibres-outer.png",
+   "frame_mm": 80.0,
+   "rows_kept": [
+    37,
+    964
+   ],
+   "tile_px": [
+    831,
+    928
+   ],
+   "tile_mm": [
+    72.5,
+    64.9
+   ],
+   "mm_per_px": 0.0781,
+   "cover_as_painted_over_half": 0.028,
+   "solid_wanted": 0.15,
+   "green_cover_level": 0.137,
+   "cover_power": 0.177,
+   "cover_mean": 0.104,
+   "share_over_half": 0.132,
+   "green_spill_max": 0.0,
+   "value_p5_p50_solid": [
+    0.867,
+    0.92
+   ],
+   "value_p5_p50_keyed_edge": [
+    0.902,
+    0.922
+   ],
+   "value_p5_under_clear": 0.904
+  },
+  "inner95": {
+   "source": "reference/game/hello-owlie/refpack/out/fur-fibres-inner.png",
+   "frame_mm": 80.0,
+   "rows_kept": [
+    60,
+    858
+   ],
+   "tile_px": [
+    702,
+    928
+   ],
+   "tile_mm": [
+    72.5,
+    54.8
+   ],
+   "mm_per_px": 0.0781,
+   "cover_as_painted_over_half": 0.997,
+   "solid_wanted": 0.95,
+   "green_cover_level": 0.0,
+   "cover_power": 3.851,
+   "cover_mean": 0.928,
+   "share_over_half": 0.964,
+   "green_spill_max": 0.0,
+   "value_p5_p50_solid": [
+    0.863,
+    0.914
+   ],
+   "value_p5_p50_keyed_edge": [
+    0.826,
+    0.886
+   ],
+   "value_p5_under_clear": 0.87
+  }
+ }
+}

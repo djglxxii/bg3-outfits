@@ -1,0 +1,17 @@
+{
+ "job": "Harlequin cover hero: Varanna Sunblossom from the 2026-12-11 in-game shots (Body Type 1, build 1.0.0.56), 2026-12-11",
+ "cap_usd": 1.0,
+ "calls": 1,
+ "total_usd": 0.0644,
+ "note": "Log: reference/game/harlequin/cover-20261211/calls.jsonl. Inputs: the 315 and 000 in-game views (660 x 1080 crops) and a face close-up from Photo Mode. One candidate, used as projects/harlequin/art/promo/thumbnail-hero-varanna.png.",
+ "log": [
+  {
+   "time": "2026-12-11 13:18:40",
+   "name": "cover-varanna-1",
+   "model": "gpt-image-2.6-sunburst",
+   "size": "1024x1536",
+   "quality": "high",
+   "usd": 0.0644
+  }
+ ]
+}

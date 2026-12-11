@@ -1,0 +1,49 @@
+{
+ "her_left": {
+  "hinge_x_mm": 60.65,
+  "hinge_z_mm": 25.46,
+  "outer_face_y_mm": [
+   1565.52,
+   1582.49
+  ],
+  "barrel_texels": 475,
+  "split_texels": 359,
+  "knuckle_seam_texels": 17,
+  "pin_texels": 12,
+  "px_per_mm": 3.29
+ },
+ "her_right": {
+  "hinge_x_mm": -60.61,
+  "hinge_z_mm": 25.46,
+  "outer_face_y_mm": [
+   1565.51,
+   1582.48
+  ],
+  "barrel_texels": 461,
+  "split_texels": 349,
+  "knuckle_seam_texels": 15,
+  "pin_texels": 12,
+  "px_per_mm": 3.18
+ },
+ "changed_texels": 8061,
+ "tilt_deg_p99": 33.8,
+ "sizes_mm": {
+  "knuckle_w": 2.2,
+  "barrel_h": 0.25,
+  "split": [
+   0.25,
+   0.18
+  ],
+  "knuckle_seam": [
+   0.2,
+   0.1
+  ],
+  "pin_r": 0.45
+ },
+ "sha256": {
+  "BM": "3ef440ace84f95581e1e1868cc581ca04ee699c3dd46b78601a34372ab291fe1",
+  "NM": "cb46a93e19009c55b5f167dfeed4aa7dca14cbfe3600d9f2a47f2cf04c310c28",
+  "PM": "71307070e00f3337bdd4dee8c2f72d666b00715e6302c30f8b269bf9f162bee7",
+  "MSK": "1cfe02cfcfce9fec6ea2ab51527fe25174b9e8d4259ae412892dcbbbf4fded41"
+ }
+}

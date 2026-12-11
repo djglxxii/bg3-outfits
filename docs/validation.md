@@ -4085,3 +4085,13 @@ hem dimple, the maker's badge on the Body Type 2 belt, the three generic icons a
 same day: the waistcoat ("looks really good now. I don't see any further faults") and the monocle ("looks good").
 Body Type 2 was seen on a human (Echo Wyll), an elf (Astarion) and tieflings; drow and half-elf men wear the same
 mesh and were not looked at separately. Not published.
+
+
+## Harlequin Outfit: Publish Local 1.0.0.59 (2026-12-11)
+
+Audited the Toolkit's pak in the Mods folder (ours, 1.0.0.58, is 73,074,183 bytes; the Toolkit's is 71,930,095) against `projects/harlequin/dist/`, both extracted with Divine to `dist/build-pl-audit/` and compared with `find` + `sha256sum`: 97 files in the Toolkit's pak, 98 in ours, 95 identical.
+
+- Differences, all allowed: no top-level `Localization/English/*.loca` in the Toolkit's pak (only ours); `GUI/metadata.lsf` re-saved; `meta.lsx` (Version64 36028797018964027 = 1.0.0.59, MD5 9d464f39698ac1fc3a9e8b7ee6fc580c, PublishHandle 0, FileSize 60041999 = the earlier pak's size, two Script entries).
+- Contents: five items (Motley, Heels and Stockings, Glove, Choker, Choker and Glove) and the pouch; no `HUM_M` (Body Type 2) or test-item files; `TIF_F_ARM_HarlequinMotley_Body.GR2` present; the choker BM/NM/PM/MSK DDS (`HarlequinChoker/` and `HarlequinChokerGlove/HUM_F_Choker_*`) are byte-identical to ours. `mod_publish_logo.png` is byte-identical to ours and pixel-identical to `art/modio/HarlequinOutfit-items-1920x1080.png`. Tooltips read from `english.xml`: material and shape only, no colours.
+- Profile raised (game and Toolkit closed): Version64 36028797018964026 -> 36028797018964027 and MD5 "" -> 9d464f39...; 23 entries before and after, 197 CRLF lines before and after, only those two values changed. Backup `projects/harlequin/dist/deployment-backups/20261211-135948-publish-local-1.0.0.59/`.
+- Not done: seen in game; the pak is not backed up as a release (not published).

@@ -1,0 +1,775 @@
+{
+ "note": "alpha shares (% of each shell's texels, BM alpha as stored): clear = 0, graded = 1-254, solid = 255; opaque_at_cut = share over 0.3/0.5/0.7. Roll and pom-pom tone and tilt from the texture report.",
+ "command_C": "tools/bin/blender.cmd --background reference/game/workbench/hello-owlie-mdtest.blend --python-exit-code 1 --python tools/texture_hello_owlie.py -- --item=boots --out=reference/game/hello-owlie/fur-paint-trial/maps-c --cache=reference/game/hello-owlie/fur-paint-trial/cache-c --fur-swatch=reference/game/hello-owlie/refpack/out/fur-swatch-2.png --fur-fibres=reference/game/hello-owlie/fur-paint-trial/tiles/fibres-inner95.png,reference/game/hello-owlie/fur-paint-trial/tiles/fibres-outer_fine.png --fur-ao-floor=0.92",
+ "current (art/textures)": {
+  "alpha_shares_percent": {
+   "cuff_inner_93": {
+    "texels": 1259173,
+    "clear": 20.5,
+    "graded": 0.0,
+    "solid": 79.5,
+    "opaque_at_cut": {
+     "0.3": 79.5,
+     "0.5": 79.5,
+     "0.7": 79.5
+    }
+   },
+   "cuff_outer_94": {
+    "texels": 1333169,
+    "clear": 60.3,
+    "graded": 0.0,
+    "solid": 39.7,
+    "opaque_at_cut": {
+     "0.3": 39.7,
+     "0.5": 39.7,
+     "0.7": 39.7
+    }
+   },
+   "pom_inner_95": {
+    "texels": 163632,
+    "clear": 21.2,
+    "graded": 0.0,
+    "solid": 78.8,
+    "opaque_at_cut": {
+     "0.3": 78.8,
+     "0.5": 78.8,
+     "0.7": 78.8
+    }
+   },
+   "pom_outer_96": {
+    "texels": 177401,
+    "clear": 61.1,
+    "graded": 0.0,
+    "solid": 38.9,
+    "opaque_at_cut": {
+     "0.3": 38.9,
+     "0.5": 38.9,
+     "0.7": 38.9
+    }
+   }
+  },
+  "materials": {
+   "fur": {
+    "texels": 1763071,
+    "tone": [
+     0.673,
+     0.744,
+     0.919
+    ],
+    "rough": [
+     0.928,
+     0.97,
+     0.97
+    ],
+    "tilt_deg": 7.19,
+    "tilt_p99": 20.2
+   },
+   "pom": {
+    "texels": 182533,
+    "tone": [
+     0.671,
+     0.735,
+     0.828
+    ],
+    "rough": [
+     0.966,
+     0.97,
+     0.97
+    ],
+    "tilt_deg": 9.82,
+    "tilt_p99": 27.8
+   },
+   "shell": {
+    "texels": 2592342,
+    "tone": [
+     0.694,
+     0.851,
+     0.979
+    ],
+    "rough": [
+     0.95,
+     0.951,
+     0.97
+    ],
+    "tilt_deg": 0.0,
+    "tilt_p99": 0.0
+   },
+   "pshell": {
+    "texels": 341033,
+    "tone": [
+     0.698,
+     0.851,
+     0.976
+    ],
+    "rough": [
+     0.95,
+     0.97,
+     0.97
+    ],
+    "tilt_deg": 0.0,
+    "tilt_p99": 0.0
+   }
+  },
+  "Cloth_Tertiary_default": [
+   0.992,
+   0.954,
+   0.9375
+  ],
+  "height_steps": 337,
+  "options": {}
+ },
+ "A (inner 80%, outer locks 42%)": {
+  "alpha_shares_percent": {
+   "cuff_inner_93": {
+    "texels": 1259173,
+    "clear": 5.2,
+    "graded": 81.8,
+    "solid": 13.0,
+    "opaque_at_cut": {
+     "0.3": 87.5,
+     "0.5": 83.4,
+     "0.7": 77.2
+    }
+   },
+   "cuff_outer_94": {
+    "texels": 1333169,
+    "clear": 41.2,
+    "graded": 40.7,
+    "solid": 18.1,
+    "opaque_at_cut": {
+     "0.3": 45.0,
+     "0.5": 40.4,
+     "0.7": 35.3
+    }
+   },
+   "pom_inner_95": {
+    "texels": 163632,
+    "clear": 1.7,
+    "graded": 90.0,
+    "solid": 8.3,
+    "opaque_at_cut": {
+     "0.3": 89.0,
+     "0.5": 84.3,
+     "0.7": 76.7
+    }
+   },
+   "pom_outer_96": {
+    "texels": 177401,
+    "clear": 24.8,
+    "graded": 66.6,
+    "solid": 8.6,
+    "opaque_at_cut": {
+     "0.3": 47.1,
+     "0.5": 39.9,
+     "0.7": 32.9
+    }
+   }
+  },
+  "materials": {
+   "fur": {
+    "texels": 1763071,
+    "tone": [
+     0.715,
+     0.773,
+     0.953
+    ],
+    "rough": [
+     0.943,
+     0.97,
+     0.97
+    ],
+    "tilt_deg": 2.42,
+    "tilt_p99": 6.9
+   },
+   "pom": {
+    "texels": 182533,
+    "tone": [
+     0.719,
+     0.766,
+     0.859
+    ],
+    "rough": [
+     0.97,
+     0.97,
+     0.97
+    ],
+    "tilt_deg": 2.11,
+    "tilt_p99": 6.4
+   },
+   "shell": {
+    "texels": 2592342,
+    "tone": [
+     0.716,
+     0.875,
+     0.983
+    ],
+    "rough": [
+     0.95,
+     0.951,
+     0.97
+    ],
+    "tilt_deg": 0.0,
+    "tilt_p99": 0.0
+   },
+   "pshell": {
+    "texels": 341033,
+    "tone": [
+     0.721,
+     0.873,
+     0.976
+    ],
+    "rough": [
+     0.95,
+     0.97,
+     0.97
+    ],
+    "tilt_deg": 0.0,
+    "tilt_p99": 0.0
+   }
+  },
+  "Cloth_Tertiary_default": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "height_steps": 0,
+  "options": {
+   "map": "ring",
+   "tone": 0.94,
+   "shell_tone": 0.94,
+   "relief_mm": 0.03,
+   "rings": {
+    "L": {
+     "ring_radius_mm": 91.4,
+     "section_half_height_mm": 48.0,
+     "theta_deg_p1_p99": [
+      -177.4,
+      178.1
+     ]
+    },
+    "R": {
+     "ring_radius_mm": 91.4,
+     "section_half_height_mm": 48.0,
+     "theta_deg_p1_p99": [
+      -177.4,
+      178.1
+     ]
+    }
+   },
+   "swatch_tiles_round_ring": 5,
+   "swatch": {
+    "file": "reference\\game\\hello-owlie\\refpack\\out\\fur-swatch-2.png",
+    "tile_mm": 120.0,
+    "mean_linear": [
+     0.8836,
+     0.8682,
+     0.8716
+    ],
+    "relief_band_mm": [
+     0.7,
+     6.0
+    ],
+    "prefilter_mm": 0.59
+   },
+   "fibres": {
+    "inner": "reference\\game\\hello-owlie\\fur-paint-trial\\tiles\\fibres-inner.png",
+    "outer": "reference\\game\\hello-owlie\\fur-paint-trial\\tiles\\fibres-outer.png",
+    "px_mm": 0.0781,
+    "tiles_round_ring_93": 8,
+    "blur_px_93": 2,
+    "tiles_round_ring_94": 8,
+    "blur_px_94": 2
+   }
+  }
+ },
+ "B (inner 80%, outer fine wisps, AO floor 0.92)": {
+  "alpha_shares_percent": {
+   "cuff_inner_93": {
+    "texels": 1259173,
+    "clear": 0.7,
+    "graded": 87.7,
+    "solid": 11.6,
+    "opaque_at_cut": {
+     "0.3": 90.0,
+     "0.5": 84.2,
+     "0.7": 76.1
+    }
+   },
+   "cuff_outer_94": {
+    "texels": 1333169,
+    "clear": 74.2,
+    "graded": 25.8,
+    "solid": 0.0,
+    "opaque_at_cut": {
+     "0.3": 13.6,
+     "0.5": 9.9,
+     "0.7": 6.6
+    }
+   },
+   "pom_inner_95": {
+    "texels": 163632,
+    "clear": 0.2,
+    "graded": 92.6,
+    "solid": 7.2,
+    "opaque_at_cut": {
+     "0.3": 91.3,
+     "0.5": 85.2,
+     "0.7": 75.8
+    }
+   },
+   "pom_outer_96": {
+    "texels": 177401,
+    "clear": 61.6,
+    "graded": 38.4,
+    "solid": 0.0,
+    "opaque_at_cut": {
+     "0.3": 13.7,
+     "0.5": 9.1,
+     "0.7": 5.1
+    }
+   }
+  },
+  "materials": {
+   "fur": {
+    "texels": 1763071,
+    "tone": [
+     0.82,
+     0.88,
+     0.959
+    ],
+    "rough": [
+     0.943,
+     0.97,
+     0.97
+    ],
+    "tilt_deg": 2.42,
+    "tilt_p99": 6.9
+   },
+   "pom": {
+    "texels": 182533,
+    "tone": [
+     0.824,
+     0.872,
+     0.926
+    ],
+    "rough": [
+     0.97,
+     0.97,
+     0.97
+    ],
+    "tilt_deg": 2.11,
+    "tilt_p99": 6.4
+   },
+   "shell": {
+    "texels": 2592342,
+    "tone": [
+     0.816,
+     0.909,
+     0.995
+    ],
+    "rough": [
+     0.95,
+     0.951,
+     0.97
+    ],
+    "tilt_deg": 0.0,
+    "tilt_p99": 0.0
+   },
+   "pshell": {
+    "texels": 341033,
+    "tone": [
+     0.822,
+     0.91,
+     0.989
+    ],
+    "rough": [
+     0.95,
+     0.97,
+     0.97
+    ],
+    "tilt_deg": 0.0,
+    "tilt_p99": 0.0
+   }
+  },
+  "Cloth_Tertiary_default": [
+   0.9988,
+   0.9815,
+   0.9853
+  ],
+  "height_steps": 0,
+  "options": {
+   "map": "ring",
+   "tone": 0.94,
+   "shell_tone": 0.94,
+   "relief_mm": 0.03,
+   "rings": {
+    "L": {
+     "ring_radius_mm": 91.4,
+     "section_half_height_mm": 48.0,
+     "theta_deg_p1_p99": [
+      -177.4,
+      178.1
+     ]
+    },
+    "R": {
+     "ring_radius_mm": 91.4,
+     "section_half_height_mm": 48.0,
+     "theta_deg_p1_p99": [
+      -177.4,
+      178.1
+     ]
+    }
+   },
+   "swatch_tiles_round_ring": 5,
+   "swatch": {
+    "file": "reference\\game\\hello-owlie\\refpack\\out\\fur-swatch-2.png",
+    "tile_mm": 120.0,
+    "mean_linear": [
+     0.8836,
+     0.8682,
+     0.8716
+    ],
+    "relief_band_mm": [
+     0.7,
+     6.0
+    ],
+    "prefilter_mm": 0.59
+   },
+   "fibres": {
+    "inner": "reference\\game\\hello-owlie\\fur-paint-trial\\tiles\\fibres-inner.png",
+    "outer": "reference\\game\\hello-owlie\\fur-paint-trial\\tiles\\fibres-outer_fine.png",
+    "px_mm": 0.0781,
+    "tiles_round_ring_93": 8,
+    "blur_px_93": 2,
+    "tiles_round_ring_94": 8,
+    "blur_px_94": 2
+   }
+  }
+ },
+ "C (inner 95%, outer fine wisps, AO floor 0.92)": {
+  "alpha_shares_percent": {
+   "cuff_inner_93": {
+    "texels": 1259173,
+    "clear": 0.0,
+    "graded": 68.1,
+    "solid": 31.9,
+    "opaque_at_cut": {
+     "0.3": 98.9,
+     "0.5": 96.7,
+     "0.7": 92.5
+    }
+   },
+   "cuff_outer_94": {
+    "texels": 1333169,
+    "clear": 74.2,
+    "graded": 25.8,
+    "solid": 0.0,
+    "opaque_at_cut": {
+     "0.3": 13.6,
+     "0.5": 9.9,
+     "0.7": 6.6
+    }
+   },
+   "pom_inner_95": {
+    "texels": 163632,
+    "clear": 0.0,
+    "graded": 76.6,
+    "solid": 23.4,
+    "opaque_at_cut": {
+     "0.3": 99.2,
+     "0.5": 97.3,
+     "0.7": 93.3
+    }
+   },
+   "pom_outer_96": {
+    "texels": 177401,
+    "clear": 61.6,
+    "graded": 38.4,
+    "solid": 0.0,
+    "opaque_at_cut": {
+     "0.3": 13.7,
+     "0.5": 9.1,
+     "0.7": 5.1
+    }
+   }
+  },
+  "materials": {
+   "fur": {
+    "texels": 1763071,
+    "tone": [
+     0.82,
+     0.88,
+     0.959
+    ],
+    "rough": [
+     0.943,
+     0.97,
+     0.97
+    ],
+    "tilt_deg": 2.42,
+    "tilt_p99": 6.9
+   },
+   "pom": {
+    "texels": 182533,
+    "tone": [
+     0.824,
+     0.872,
+     0.926
+    ],
+    "rough": [
+     0.97,
+     0.97,
+     0.97
+    ],
+    "tilt_deg": 2.11,
+    "tilt_p99": 6.4
+   },
+   "shell": {
+    "texels": 2592342,
+    "tone": [
+     0.819,
+     0.911,
+     0.995
+    ],
+    "rough": [
+     0.95,
+     0.951,
+     0.97
+    ],
+    "tilt_deg": 0.0,
+    "tilt_p99": 0.0
+   },
+   "pshell": {
+    "texels": 341033,
+    "tone": [
+     0.825,
+     0.911,
+     0.989
+    ],
+    "rough": [
+     0.95,
+     0.97,
+     0.97
+    ],
+    "tilt_deg": 0.0,
+    "tilt_p99": 0.0
+   }
+  },
+  "Cloth_Tertiary_default": [
+   0.9988,
+   0.9815,
+   0.9853
+  ],
+  "height_steps": 0,
+  "options": {
+   "map": "ring",
+   "tone": 0.94,
+   "shell_tone": 0.94,
+   "relief_mm": 0.03,
+   "rings": {
+    "L": {
+     "ring_radius_mm": 91.4,
+     "section_half_height_mm": 48.0,
+     "theta_deg_p1_p99": [
+      -177.4,
+      178.1
+     ]
+    },
+    "R": {
+     "ring_radius_mm": 91.4,
+     "section_half_height_mm": 48.0,
+     "theta_deg_p1_p99": [
+      -177.4,
+      178.1
+     ]
+    }
+   },
+   "swatch_tiles_round_ring": 5,
+   "swatch": {
+    "file": "reference\\game\\hello-owlie\\refpack\\out\\fur-swatch-2.png",
+    "tile_mm": 120.0,
+    "mean_linear": [
+     0.8836,
+     0.8682,
+     0.8716
+    ],
+    "relief_band_mm": [
+     0.7,
+     6.0
+    ],
+    "prefilter_mm": 0.59
+   },
+   "fibres": {
+    "inner": "reference\\game\\hello-owlie\\fur-paint-trial\\tiles\\fibres-inner95.png",
+    "outer": "reference\\game\\hello-owlie\\fur-paint-trial\\tiles\\fibres-outer_fine.png",
+    "px_mm": 0.0781,
+    "tiles_round_ring_93": 8,
+    "blur_px_93": 2,
+    "tiles_round_ring_94": 8,
+    "blur_px_94": 2
+   }
+  }
+ },
+ "D (inner 95%, outer clear, AO floor 0.92)": {
+  "alpha_shares_percent": {
+   "cuff_inner_93": {
+    "texels": 1259173,
+    "clear": 0.0,
+    "graded": 68.1,
+    "solid": 31.9,
+    "opaque_at_cut": {
+     "0.3": 98.9,
+     "0.5": 96.7,
+     "0.7": 92.5
+    }
+   },
+   "cuff_outer_94": {
+    "texels": 1333169,
+    "clear": 100.0,
+    "graded": 0.0,
+    "solid": 0.0,
+    "opaque_at_cut": {
+     "0.3": 0.0,
+     "0.5": 0.0,
+     "0.7": 0.0
+    }
+   },
+   "pom_inner_95": {
+    "texels": 163632,
+    "clear": 0.0,
+    "graded": 76.6,
+    "solid": 23.4,
+    "opaque_at_cut": {
+     "0.3": 99.2,
+     "0.5": 97.3,
+     "0.7": 93.3
+    }
+   },
+   "pom_outer_96": {
+    "texels": 177401,
+    "clear": 100.0,
+    "graded": 0.0,
+    "solid": 0.0,
+    "opaque_at_cut": {
+     "0.3": 0.0,
+     "0.5": 0.0,
+     "0.7": 0.0
+    }
+   }
+  },
+  "materials": {
+   "fur": {
+    "texels": 1763071,
+    "tone": [
+     0.82,
+     0.88,
+     0.959
+    ],
+    "rough": [
+     0.943,
+     0.97,
+     0.97
+    ],
+    "tilt_deg": 2.42,
+    "tilt_p99": 6.9
+   },
+   "pom": {
+    "texels": 182533,
+    "tone": [
+     0.824,
+     0.872,
+     0.926
+    ],
+    "rough": [
+     0.97,
+     0.97,
+     0.97
+    ],
+    "tilt_deg": 2.11,
+    "tilt_p99": 6.4
+   },
+   "shell": {
+    "texels": 2592342,
+    "tone": [
+     0.819,
+     0.909,
+     0.983
+    ],
+    "rough": [
+     0.95,
+     0.951,
+     0.97
+    ],
+    "tilt_deg": 0.0,
+    "tilt_p99": 0.0
+   },
+   "pshell": {
+    "texels": 341033,
+    "tone": [
+     0.825,
+     0.909,
+     0.978
+    ],
+    "rough": [
+     0.95,
+     0.97,
+     0.97
+    ],
+    "tilt_deg": 0.0,
+    "tilt_p99": 0.0
+   }
+  },
+  "Cloth_Tertiary_default": [
+   0.9988,
+   0.9815,
+   0.9853
+  ],
+  "height_steps": 0,
+  "options": {
+   "map": "ring",
+   "tone": 0.94,
+   "shell_tone": 0.94,
+   "relief_mm": 0.03,
+   "rings": {
+    "L": {
+     "ring_radius_mm": 91.4,
+     "section_half_height_mm": 48.0,
+     "theta_deg_p1_p99": [
+      -177.4,
+      178.1
+     ]
+    },
+    "R": {
+     "ring_radius_mm": 91.4,
+     "section_half_height_mm": 48.0,
+     "theta_deg_p1_p99": [
+      -177.4,
+      178.1
+     ]
+    }
+   },
+   "swatch_tiles_round_ring": 5,
+   "swatch": {
+    "file": "reference\\game\\hello-owlie\\refpack\\out\\fur-swatch-2.png",
+    "tile_mm": 120.0,
+    "mean_linear": [
+     0.8836,
+     0.8682,
+     0.8716
+    ],
+    "relief_band_mm": [
+     0.7,
+     6.0
+    ],
+    "prefilter_mm": 0.59
+   },
+   "fibres": {
+    "inner": "reference\\game\\hello-owlie\\fur-paint-trial\\tiles\\fibres-inner95.png",
+    "outer": "none",
+    "px_mm": 0.0781,
+    "tiles_round_ring_93": 8,
+    "blur_px_93": 2
+   }
+  }
+ }
+}
