@@ -1,12 +1,12 @@
 {
  "item": "suit",
  "size": 4096,
- "texels": 6928001,
- "fill": 0.413,
+ "texels": 6694138,
+ "fill": 0.399,
  "tpm_p5_50_95": [
-  1048,
-  1314,
-  1375
+  1042,
+  1306,
+  1355
  ],
  "diamonds": {
   "columns": 8,
@@ -20,42 +20,42 @@
    "ankle_z15": 3.3
   },
   "texels": {
-   "purple": 816682,
-   "black": 825221,
-   "lines": 196492
+   "purple": 807951,
+   "black": 816143,
+   "lines": 194356
   }
  },
  "belt": {
   "tip_arc_mm": [
-   -13.8,
-   128.9
+   -14.0,
+   128.7
   ],
-  "frame_arc_mm": -0.4,
+  "frame_arc_mm": 0.7,
   "holes_at_mm": [
-   -0.4,
-   21.6,
-   43.6,
-   65.6,
-   87.6
+   0.7,
+   22.7,
+   44.7,
+   66.7,
+   88.7
   ],
-  "hole_texels": 64
+  "hole_texels": 61
  },
  "badge": {
-  "texels": 156215,
-  "ink_texels": 10540,
+  "texels": 2662,
+  "ink_texels": 189,
   "scale": 0.85,
-  "slope": -0.0967,
+  "slope": -0.0979,
   "x_mm": [
-   -32.1,
-   30.8
+   -31.9,
+   30.7
   ],
   "y_mm": [
-   -17.0,
-   16.9
+   -16.6,
+   16.8
   ],
   "ink_x_mm": [
    -19.5,
-   19.9
+   19.5
   ]
  },
  "whitburn": {
@@ -76,13 +76,13 @@
     ],
     "tall_agreement": 0.964,
     "size_mm": [
-     265.1,
-     690.3
+     265.4,
+     690.4
     ],
     "texels": {
-     "purple": 37357,
-     "black": 38076,
-     "lines": 9670
+     "purple": 36896,
+     "black": 37628,
+     "lines": 9592
     }
    },
    "lapel his right": {
@@ -96,13 +96,13 @@
     ],
     "tall_agreement": 0.964,
     "size_mm": [
-     264.8,
+     265.1,
      691.8
     ],
     "texels": {
-     "purple": 37265,
-     "black": 38052,
-     "lines": 9609
+     "purple": 36899,
+     "black": 37585,
+     "lines": 9513
     }
    },
    "shoulder_flap his left": {
@@ -116,13 +116,13 @@
     ],
     "tall_agreement": 0.999,
     "size_mm": [
-     394.7,
-     231.5
+     394.6,
+     231.4
     ],
     "texels": {
-     "purple": 44184,
-     "black": 48655,
-     "lines": 11787
+     "purple": 43709,
+     "black": 48113,
+     "lines": 11689
     }
    },
    "shoulder_flap his right": {
@@ -137,12 +137,12 @@
     "tall_agreement": 0.999,
     "size_mm": [
      395.8,
-     229.7
+     229.5
     ],
     "texels": {
-     "purple": 44094,
-     "black": 48482,
-     "lines": 11759
+     "purple": 43588,
+     "black": 47990,
+     "lines": 11599
     }
    },
    "cuff his left": {
@@ -152,11 +152,11 @@
      34.7,
      57.8
     ],
-    "length_mm": 97.2,
+    "length_mm": 97.1,
     "texels": {
-     "purple": 31176,
-     "black": 32036,
-     "lines": 8943
+     "purple": 30834,
+     "black": 31689,
+     "lines": 8877
     }
    },
    "cuff his right": {
@@ -166,205 +166,205 @@
      35.1,
      58.4
     ],
-    "length_mm": 98.7,
+    "length_mm": 98.8,
     "texels": {
-     "purple": 32151,
-     "black": 32627,
-     "lines": 9086
+     "purple": 31851,
+     "black": 32286,
+     "lines": 8973
     }
    }
   },
   "lining": {
-   "edge_samples": 4314,
-   "of": 5524,
+   "edge_samples": 4309,
+   "of": 5518,
    "facing_mm": 60.0,
-   "facing_texels": 74163,
-   "black_texels": 81976
+   "facing_texels": 73061,
+   "black_texels": 80696
   },
   "parts": {
    "back_yoke": {
-    "texels": 163171,
+    "texels": 161399,
     "mats": {
-     "purple": 163171
+     "purple": 161399
     }
    },
    "back_yoke_binding": {
-    "texels": 9652,
+    "texels": 9562,
     "mats": {
-     "stripe": 9652
+     "stripe": 9562
     }
    },
    "belt": {
-    "texels": 114780,
+    "texels": 113513,
     "mats": {
-     "blackleath": 114780
+     "blackleath": 113513
     }
    },
    "belt_loop": {
-    "texels": 23693,
+    "texels": 23429,
     "mats": {
-     "blackleath": 23693
+     "blackleath": 23429
     }
    },
    "buckle": {
-    "texels": 4297,
+    "texels": 4313,
     "mats": {
-     "goldmetal": 4297
+     "goldmetal": 4313
     }
    },
    "coat_lining": {
-    "texels": 156139,
+    "texels": 153757,
     "mats": {
-     "purple": 74163,
-     "vestback": 81976
+     "purple": 73061,
+     "vestback": 80696
     }
    },
    "coat_shell": {
-    "texels": 1971363,
+    "texels": 1943921,
     "mats": {
-     "purple": 1971363
+     "purple": 1943921
     }
    },
    "coat_vent_underlap": {
-    "texels": 20475,
+    "texels": 19932,
     "mats": {
-     "purple": 20475
+     "purple": 19932
     }
    },
    "collar": {
-    "texels": 10510,
+    "texels": 10397,
     "mats": {
-     "purple": 10510
+     "purple": 10397
     }
    },
    "cuff": {
-    "texels": 146019,
+    "texels": 144510,
     "mats": {
-     "black": 64663,
-     "purple": 63327,
-     "stripe": 18029
+     "black": 63975,
+     "purple": 62685,
+     "stripe": 17850
     }
    },
    "cuff_binding": {
-    "texels": 49522,
+    "texels": 48960,
     "mats": {
-     "stripe": 49522
+     "stripe": 48960
     }
    },
    "cuff_button": {
-    "texels": 4000,
+    "texels": 4071,
     "mats": {
-     "goldmetal": 4000
+     "goldmetal": 4071
     }
    },
    "front_edge_binding": {
-    "texels": 29850,
+    "texels": 29460,
     "mats": {
-     "stripe": 29850
+     "stripe": 29460
     }
    },
    "hem_binding": {
-    "texels": 37182,
+    "texels": 36661,
     "mats": {
-     "stripe": 37182
+     "stripe": 36661
     }
    },
    "jabot": {
-    "texels": 149330,
+    "texels": 147469,
     "mats": {
-     "jabot": 149330
+     "jabot": 147469
     }
    },
    "lapel": {
-    "texels": 170029,
+    "texels": 168113,
     "mats": {
-     "black": 76128,
-     "purple": 74622,
-     "stripe": 19279
+     "black": 75213,
+     "purple": 73795,
+     "stripe": 19105
     }
    },
    "lapel_binding": {
-    "texels": 20148,
+    "texels": 20027,
     "mats": {
-     "stripe": 20148
+     "stripe": 20027
     }
    },
    "shirt_collar_band": {
-    "texels": 43971,
+    "texels": 43453,
     "mats": {
-     "shirt": 43971
+     "shirt": 43453
     }
    },
    "shirt_front": {
-    "texels": 74820,
+    "texels": 74070,
     "mats": {
-     "shirt": 74820
+     "shirt": 74070
     }
    },
    "shoulder_flap": {
-    "texels": 208961,
+    "texels": 206688,
     "mats": {
-     "black": 97137,
-     "purple": 88278,
-     "stripe": 23546
+     "black": 96103,
+     "purple": 87297,
+     "stripe": 23288
     }
    },
    "shoulder_flap_trim": {
-    "texels": 29714,
+    "texels": 29377,
     "mats": {
-     "stripe": 29714
+     "stripe": 29377
     }
    },
    "side_slit_binding": {
-    "texels": 22611,
+    "texels": 22347,
     "mats": {
-     "stripe": 22611
+     "stripe": 22347
     }
    },
    "sleeve": {
-    "texels": 695524,
+    "texels": 687996,
     "mats": {
-     "purple": 695524
+     "purple": 687996
     }
    },
    "stand_collar": {
-    "texels": 19792,
+    "texels": 19690,
     "mats": {
-     "shirt": 19792
+     "shirt": 19690
     }
    },
    "vent_binding": {
-    "texels": 30510,
+    "texels": 29863,
     "mats": {
-     "stripe": 30510
+     "stripe": 29863
     }
    },
    "waistcoat": {
-    "texels": 500440,
+    "texels": 494986,
     "mats": {
-     "goldleath": 500440
+     "goldleath": 494986
     }
    },
    "waistcoat_binding": {
-    "texels": 34630,
+    "texels": 34261,
     "mats": {
-     "stripe": 34630
+     "stripe": 34261
     }
    },
    "waistcoat_button": {
-    "texels": 3984,
+    "texels": 3927,
     "mats": {
-     "goldmetal": 3984
+     "goldmetal": 3927
     }
    }
   }
  },
  "normal_frame": {
-  "sheared_over_10deg": 0.031,
-  "no_frame": 5596
+  "sheared_over_10deg": 0.023,
+  "no_frame": 5693
  },
  "clear_block": [
-  2208,
+  3936,
   3936
  ],
  "paint": {
@@ -373,7 +373,7 @@
     "views": {
      "legs_front": {
       "pixels": 472922,
-      "texels_seen": 689623,
+      "texels_seen": 682124,
       "wrinkle_log_p5_50_95": [
        -0.314,
        -0.036,
@@ -382,7 +382,7 @@
      },
      "legs_back": {
       "pixels": 491932,
-      "texels_seen": 710355,
+      "texels_seen": 702579,
       "wrinkle_log_p5_50_95": [
        -0.369,
        -0.034,
@@ -391,7 +391,7 @@
      },
      "legs_left": {
       "pixels": 306618,
-      "texels_seen": 434488,
+      "texels_seen": 429795,
       "wrinkle_log_p5_50_95": [
        -0.271,
        -0.041,
@@ -400,7 +400,7 @@
      },
      "legs_right": {
       "pixels": 306616,
-      "texels_seen": 435403,
+      "texels_seen": 430618,
       "wrinkle_log_p5_50_95": [
        -0.21,
        -0.024,
@@ -409,9 +409,9 @@
      }
     },
     "depth_p95_mm": 0.7,
-    "mm_per_log": 2.124,
-    "painted_texels": 1656140,
-    "unpainted": 182255,
+    "mm_per_log": 2.123,
+    "painted_texels": 1638024,
+    "unpainted": 180426,
     "height_p5_50_95_mm": [
      -0.495,
      -0.026,
@@ -422,45 +422,45 @@
  },
  "bt2_swatches": {
   "trouser": {
-   "texels": 81976,
+   "texels": 80696,
    "tone_factor_p5_95": [
     0.954,
-    1.05
+    1.051
    ]
   },
   "coat": {
-   "texels": 3484931,
+   "texels": 3440575,
    "tone_factor_p5_95": [
-    0.936,
+    0.937,
     1.074
    ]
   },
   "cotton": {
-   "texels": 287913,
+   "texels": 284682,
    "tone_factor_p5_95": [
     0.936,
-    1.079
+    1.078
    ]
   },
   "lame": {
-   "texels": 500440,
+   "texels": 494986,
    "tone_factor_p5_95": [
     0.949,
     1.074
    ]
   },
   "leather": {
-   "texels": 391084,
+   "texels": 235458,
    "tone_factor_p5_95": [
-    0.942,
+    0.943,
     1.076
    ]
   },
   "metal": {
-   "texels": 13333,
+   "texels": 13350,
    "tone_factor_p5_95": [
     0.941,
-    1.067
+    1.069
    ]
   }
  },
@@ -471,7 +471,7 @@
      "coat_front": {
       "pixels": 585609,
       "kept": 0.945,
-      "texels_seen": 730400,
+      "texels_seen": 713278,
       "log_p5_50_95": [
        -0.305,
        0.001,
@@ -481,7 +481,7 @@
      "coat_back": {
       "pixels": 807640,
       "kept": 0.977,
-      "texels_seen": 1045125,
+      "texels_seen": 999284,
       "log_p5_50_95": [
        -0.216,
        0.001,
@@ -491,7 +491,7 @@
      "coat_left": {
       "pixels": 446930,
       "kept": 0.944,
-      "texels_seen": 701408,
+      "texels_seen": 672484,
       "log_p5_50_95": [
        -0.292,
        0.0,
@@ -501,7 +501,7 @@
      "coat_right": {
       "pixels": 443395,
       "kept": 0.923,
-      "texels_seen": 679800,
+      "texels_seen": 673330,
       "log_p5_50_95": [
        -0.264,
        0.0,
@@ -511,7 +511,7 @@
      "arm_l_front": {
       "pixels": 340483,
       "kept": 0.955,
-      "texels_seen": 265470,
+      "texels_seen": 262990,
       "log_p5_50_95": [
        -0.249,
        0.005,
@@ -521,7 +521,7 @@
      "arm_l_back": {
       "pixels": 462974,
       "kept": 0.968,
-      "texels_seen": 367856,
+      "texels_seen": 361414,
       "log_p5_50_95": [
        -0.264,
        0.031,
@@ -531,7 +531,7 @@
      "arm_r_front": {
       "pixels": 341634,
       "kept": 0.94,
-      "texels_seen": 263926,
+      "texels_seen": 260649,
       "log_p5_50_95": [
        -0.263,
        0.006,
@@ -541,7 +541,7 @@
      "arm_r_back": {
       "pixels": 464781,
       "kept": 0.971,
-      "texels_seen": 360811,
+      "texels_seen": 356952,
       "log_p5_50_95": [
        -0.241,
        0.011,
@@ -551,7 +551,7 @@
      "arms_top": {
       "pixels": 152590,
       "kept": 0.94,
-      "texels_seen": 425840,
+      "texels_seen": 417898,
       "log_p5_50_95": [
        -0.284,
        -0.0,
@@ -561,98 +561,98 @@
     },
     "agreement": {
      "coat_front~coat_left": {
-      "texels": 86898,
-      "r": -0.05
+      "texels": 81689,
+      "r": -0.026
      },
      "coat_front~coat_right": {
-      "texels": 74109,
-      "r": 0.238
+      "texels": 66219,
+      "r": 0.207
      },
      "coat_front~arm_l_front": {
-      "texels": 145521,
-      "r": 0.29
+      "texels": 144674,
+      "r": 0.289
      },
      "coat_front~arm_r_front": {
-      "texels": 145722,
+      "texels": 144008,
       "r": 0.284
      },
      "coat_front~arms_top": {
-      "texels": 56314,
-      "r": 0.179
+      "texels": 55706,
+      "r": 0.178
      },
      "coat_back~coat_left": {
-      "texels": 104786,
-      "r": -0.05
+      "texels": 89266,
+      "r": -0.299
      },
      "coat_back~coat_right": {
-      "texels": 94485,
-      "r": -0.078
+      "texels": 92154,
+      "r": -0.054
      },
      "coat_back~arm_l_back": {
-      "texels": 285026,
-      "r": 0.294
+      "texels": 279632,
+      "r": 0.295
      },
      "coat_back~arm_r_back": {
-      "texels": 277801,
+      "texels": 274673,
       "r": 0.439
      },
      "coat_back~arms_top": {
-      "texels": 41660,
-      "r": 0.089
+      "texels": 42069,
+      "r": 0.077
      },
      "coat_left~arm_l_front": {
-      "texels": 10409,
-      "r": 0.406
+      "texels": 10147,
+      "r": 0.392
      },
      "coat_left~arm_l_back": {
-      "texels": 37655,
-      "r": 0.14
+      "texels": 38073,
+      "r": 0.138
      },
      "coat_left~arms_top": {
-      "texels": 47421,
+      "texels": 46932,
       "r": 0.25
      },
      "coat_right~arm_r_front": {
-      "texels": 9391,
-      "r": 0.186
+      "texels": 9275,
+      "r": 0.197
      },
      "coat_right~arm_r_back": {
-      "texels": 36289,
-      "r": -0.38
+      "texels": 37861,
+      "r": -0.382
      },
      "coat_right~arms_top": {
-      "texels": 49561,
+      "texels": 49012,
       "r": -0.257
      },
      "arm_l_front~arms_top": {
-      "texels": 38933,
+      "texels": 38506,
       "r": -0.27
      },
      "arm_l_back~arm_r_back": {
-      "texels": 47399,
-      "r": -0.005
+      "texels": 45863,
+      "r": -0.002
      },
      "arm_l_back~arms_top": {
-      "texels": 25049,
-      "r": 0.232
+      "texels": 24976,
+      "r": 0.236
      },
      "arm_r_front~arms_top": {
-      "texels": 38970,
+      "texels": 38547,
       "r": -0.206
      },
      "arm_r_back~arms_top": {
-      "texels": 24911,
-      "r": 0.244
+      "texels": 25300,
+      "r": 0.242
      }
     },
-    "unseen": 950251,
-    "of": 3386052,
+    "unseen": 962099,
+    "of": 3342956,
     "depth_p95_mm": 1.6,
-    "mm_per_log": 7.093,
+    "mm_per_log": 7.118,
     "height_p5_50_95_mm": [
-     -1.344,
+     -1.346,
      -0.0,
-     1.235
+     1.238
     ]
    },
    "vest": {
@@ -660,7 +660,7 @@
      "coat_front": {
       "pixels": 54024,
       "kept": 0.905,
-      "texels_seen": 50531,
+      "texels_seen": 49969,
       "log_p5_50_95": [
        -0.182,
        0.0,
@@ -681,12 +681,12 @@
      }
     },
     "agreement": {},
-    "unseen": 449909,
-    "of": 500440,
+    "unseen": 445017,
+    "of": 494986,
     "depth_p95_mm": 0.22,
-    "mm_per_log": 1.315,
+    "mm_per_log": 1.317,
     "height_p5_50_95_mm": [
-     -0.196,
+     -0.197,
      0.001,
      0.164
     ]
@@ -696,7 +696,7 @@
      "coat_front": {
       "pixels": 46356,
       "kept": 0.891,
-      "texels_seen": 40607,
+      "texels_seen": 40132,
       "log_p5_50_95": [
        -0.263,
        0.001,
@@ -706,7 +706,7 @@
      "coat_left": {
       "pixels": 10609,
       "kept": 0.926,
-      "texels_seen": 5487,
+      "texels_seen": 5427,
       "log_p5_50_95": [
        -0.101,
        -0.006,
@@ -716,7 +716,7 @@
      "coat_right": {
       "pixels": 10581,
       "kept": 0.932,
-      "texels_seen": 4865,
+      "texels_seen": 4823,
       "log_p5_50_95": [
        -0.101,
        0.0,
@@ -726,7 +726,7 @@
      "arms_top": {
       "pixels": 9191,
       "kept": 0.813,
-      "texels_seen": 6605,
+      "texels_seen": 6557,
       "log_p5_50_95": [
        -0.154,
        0.0,
@@ -735,12 +735,12 @@
      }
     },
     "agreement": {},
-    "unseen": 89260,
-    "of": 138583,
+    "unseen": 88449,
+    "of": 137213,
     "depth_p95_mm": 0.4,
-    "mm_per_log": 2.448,
+    "mm_per_log": 2.449,
     "height_p5_50_95_mm": [
-     -0.32,
+     -0.321,
      0.002,
      0.325
     ]
@@ -750,7 +750,7 @@
      "coat_front": {
       "pixels": 25910,
       "kept": 0.897,
-      "texels_seen": 19649,
+      "texels_seen": 19392,
       "log_p5_50_95": [
        -0.322,
        0.011,
@@ -760,7 +760,7 @@
      "coat_back": {
       "pixels": 20679,
       "kept": 0.913,
-      "texels_seen": 12917,
+      "texels_seen": 12758,
       "log_p5_50_95": [
        -0.221,
        -0.021,
@@ -770,7 +770,7 @@
      "coat_left": {
       "pixels": 18835,
       "kept": 0.899,
-      "texels_seen": 10876,
+      "texels_seen": 10760,
       "log_p5_50_95": [
        -0.17,
        0.017,
@@ -780,7 +780,7 @@
      "coat_right": {
       "pixels": 19108,
       "kept": 0.868,
-      "texels_seen": 10933,
+      "texels_seen": 10812,
       "log_p5_50_95": [
        -0.165,
        0.004,
@@ -789,12 +789,12 @@
      }
     },
     "agreement": {},
-    "unseen": 96117,
-    "of": 138473,
+    "unseen": 95090,
+    "of": 136942,
     "depth_p95_mm": 0.25,
-    "mm_per_log": 1.427,
+    "mm_per_log": 1.428,
     "height_p5_50_95_mm": [
-     -0.217,
+     -0.218,
      0.004,
      0.185
     ]
@@ -806,7 +806,7 @@
      "coat_front": {
       "pixels": 585609,
       "kept": 0.952,
-      "texels_seen": 734008,
+      "texels_seen": 716795,
       "log_p5_50_95": [
        -0.166,
        -0.032,
@@ -816,7 +816,7 @@
      "coat_back": {
       "pixels": 807640,
       "kept": 0.973,
-      "texels_seen": 1044526,
+      "texels_seen": 998638,
       "log_p5_50_95": [
        -0.158,
        -0.005,
@@ -826,7 +826,7 @@
      "coat_left": {
       "pixels": 446930,
       "kept": 0.961,
-      "texels_seen": 709094,
+      "texels_seen": 680369,
       "log_p5_50_95": [
        -0.129,
        -0.012,
@@ -836,7 +836,7 @@
      "coat_right": {
       "pixels": 443395,
       "kept": 0.961,
-      "texels_seen": 698267,
+      "texels_seen": 691604,
       "log_p5_50_95": [
        -0.13,
        -0.009,
@@ -846,7 +846,7 @@
      "arm_l_front": {
       "pixels": 340483,
       "kept": 0.959,
-      "texels_seen": 265263,
+      "texels_seen": 262775,
       "log_p5_50_95": [
        -0.172,
        -0.0,
@@ -856,7 +856,7 @@
      "arm_l_back": {
       "pixels": 462974,
       "kept": 0.97,
-      "texels_seen": 367959,
+      "texels_seen": 361527,
       "log_p5_50_95": [
        -0.111,
        -0.003,
@@ -866,7 +866,7 @@
      "arm_r_front": {
       "pixels": 341634,
       "kept": 0.958,
-      "texels_seen": 264952,
+      "texels_seen": 261681,
       "log_p5_50_95": [
        -0.151,
        -0.004,
@@ -876,7 +876,7 @@
      "arm_r_back": {
       "pixels": 464781,
       "kept": 0.971,
-      "texels_seen": 360684,
+      "texels_seen": 356857,
       "log_p5_50_95": [
        -0.124,
        -0.001,
@@ -886,66 +886,66 @@
     },
     "agreement": {
      "coat_front~coat_left": {
-      "texels": 86925,
-      "r": 0.413
+      "texels": 81711,
+      "r": 0.426
      },
      "coat_front~coat_right": {
-      "texels": 74179,
-      "r": 0.629
+      "texels": 66287,
+      "r": 0.645
      },
      "coat_front~arm_l_front": {
-      "texels": 146341,
-      "r": 0.121
+      "texels": 145519,
+      "r": 0.123
      },
      "coat_front~arm_r_front": {
-      "texels": 146480,
+      "texels": 144684,
       "r": 0.051
      },
      "coat_back~coat_left": {
-      "texels": 104730,
-      "r": 0.519
+      "texels": 89209,
+      "r": 0.492
      },
      "coat_back~coat_right": {
-      "texels": 94438,
-      "r": 0.62
+      "texels": 92097,
+      "r": 0.626
      },
      "coat_back~arm_l_back": {
-      "texels": 284952,
-      "r": -0.046
+      "texels": 279561,
+      "r": -0.045
      },
      "coat_back~arm_r_back": {
-      "texels": 277529,
-      "r": 0.01
+      "texels": 274422,
+      "r": 0.015
      },
      "coat_left~arm_l_front": {
-      "texels": 10458,
-      "r": -0.254
+      "texels": 10192,
+      "r": -0.272
      },
      "coat_left~arm_l_back": {
-      "texels": 37640,
-      "r": -0.066
+      "texels": 38059,
+      "r": -0.068
      },
      "coat_right~arm_r_front": {
-      "texels": 9443,
-      "r": -0.018
+      "texels": 9327,
+      "r": -0.014
      },
      "coat_right~arm_r_back": {
-      "texels": 36554,
-      "r": 0.12
+      "texels": 38134,
+      "r": 0.116
      },
      "arm_l_back~arm_r_back": {
-      "texels": 47375,
-      "r": 0.124
+      "texels": 45844,
+      "r": 0.123
      }
     },
-    "unseen": 947436,
-    "of": 3386052,
+    "unseen": 959100,
+    "of": 3342956,
     "amp": 1.0,
     "tone_factor_p1_5_50_95_99": [
-     0.867,
-     0.914,
+     0.87,
+     0.915,
      1.0,
-     1.125,
+     1.12,
      1.274
     ]
    },
@@ -954,7 +954,7 @@
      "coat_front": {
       "pixels": 54024,
       "kept": 0.9,
-      "texels_seen": 50629,
+      "texels_seen": 50068,
       "log_p5_50_95": [
        -0.142,
        0.0,
@@ -975,14 +975,14 @@
      }
     },
     "agreement": {},
-    "unseen": 449811,
-    "of": 500440,
+    "unseen": 444918,
+    "of": 494986,
     "amp": 0.6,
     "tone_factor_p1_5_50_95_99": [
      0.963,
      1.0,
      1.0,
-     1.007,
+     1.006,
      1.065
     ]
    },
@@ -991,7 +991,7 @@
      "coat_front": {
       "pixels": 46356,
       "kept": 0.893,
-      "texels_seen": 40560,
+      "texels_seen": 40067,
       "log_p5_50_95": [
        -0.323,
        -0.028,
@@ -1001,7 +1001,7 @@
      "coat_left": {
       "pixels": 10609,
       "kept": 0.929,
-      "texels_seen": 5487,
+      "texels_seen": 5427,
       "log_p5_50_95": [
        -0.037,
        0.0,
@@ -1011,7 +1011,7 @@
      "coat_right": {
       "pixels": 10581,
       "kept": 0.93,
-      "texels_seen": 4865,
+      "texels_seen": 4823,
       "log_p5_50_95": [
        -0.036,
        -0.002,
@@ -1020,15 +1020,15 @@
      }
     },
     "agreement": {},
-    "unseen": 91342,
-    "of": 138583,
+    "unseen": 90517,
+    "of": 137213,
     "amp": 0.6,
     "tone_factor_p1_5_50_95_99": [
      0.835,
      0.913,
      1.0,
-     1.062,
-     1.242
+     1.061,
+     1.241
     ]
    },
    "belt": {
@@ -1036,7 +1036,7 @@
      "coat_front": {
       "pixels": 25910,
       "kept": 0.811,
-      "texels_seen": 19218,
+      "texels_seen": 18984,
       "log_p5_50_95": [
        -0.199,
        -0.004,
@@ -1046,7 +1046,7 @@
      "coat_back": {
       "pixels": 20679,
       "kept": 0.785,
-      "texels_seen": 12553,
+      "texels_seen": 12437,
       "log_p5_50_95": [
        -0.13,
        -0.043,
@@ -1056,7 +1056,7 @@
      "coat_left": {
       "pixels": 18835,
       "kept": 0.823,
-      "texels_seen": 10662,
+      "texels_seen": 10558,
       "log_p5_50_95": [
        -0.097,
        -0.014,
@@ -1066,7 +1066,7 @@
      "coat_right": {
       "pixels": 19108,
       "kept": 0.814,
-      "texels_seen": 10722,
+      "texels_seen": 10594,
       "log_p5_50_95": [
        -0.193,
        0.0,
@@ -1075,12 +1075,12 @@
      }
     },
     "agreement": {},
-    "unseen": 97208,
-    "of": 138473,
+    "unseen": 96111,
+    "of": 136942,
     "amp": 0.8,
     "tone_factor_p1_5_50_95_99": [
      0.9,
-     0.941,
+     0.94,
      1.0,
      1.031,
      1.094
@@ -1091,7 +1091,7 @@
      "legs_front": {
       "pixels": 485275,
       "kept": 0.981,
-      "texels_seen": 584365,
+      "texels_seen": 578023,
       "log_p5_50_95": [
        -0.155,
        -0.014,
@@ -1101,7 +1101,7 @@
      "legs_back": {
       "pixels": 491932,
       "kept": 0.984,
-      "texels_seen": 586793,
+      "texels_seen": 580397,
       "log_p5_50_95": [
        -0.147,
        -0.029,
@@ -1111,7 +1111,7 @@
      "legs_left": {
       "pixels": 306618,
       "kept": 0.986,
-      "texels_seen": 373536,
+      "texels_seen": 369475,
       "log_p5_50_95": [
        -0.087,
        -0.013,
@@ -1121,7 +1121,7 @@
      "legs_right": {
       "pixels": 306615,
       "kept": 0.985,
-      "texels_seen": 362706,
+      "texels_seen": 358789,
       "log_p5_50_95": [
        -0.136,
        -0.014,
@@ -1131,24 +1131,24 @@
     },
     "agreement": {
      "legs_front~legs_left": {
-      "texels": 59076,
+      "texels": 58431,
       "r": 0.311
      },
      "legs_front~legs_right": {
-      "texels": 63101,
+      "texels": 62454,
       "r": 0.14
      },
      "legs_back~legs_left": {
-      "texels": 75205,
+      "texels": 74402,
       "r": 0.235
      },
      "legs_back~legs_right": {
-      "texels": 69332,
-      "r": 0.344
+      "texels": 68572,
+      "r": 0.343
      }
     },
-    "unseen": 392988,
-    "of": 1843651,
+    "unseen": 388721,
+    "of": 1823630,
     "amp": 1.0,
     "tone_factor_p1_5_50_95_99": [
      0.877,
@@ -1203,14 +1203,14 @@
   ]
  },
  "mean_tone_by_dye": {
-  "Accent_Color": 0.505,
-  "Cloth_Primary": 0.393,
-  "Cloth_Secondary": 0.369,
+  "Accent_Color": 0.504,
+  "Cloth_Primary": 0.392,
+  "Cloth_Secondary": 0.368,
   "Custom_1": 0.344,
-  "Custom_2": 0.386,
-  "Leather_Primary": 0.437,
-  "Leather_Secondary": 0.331,
-  "Metal_Primary": 0.732
+  "Custom_2": 0.382,
+  "Leather_Primary": 0.438,
+  "Leather_Secondary": 0.338,
+  "Metal_Primary": 0.734
  },
  "tone_over_1_share": {
   "black": 0.0,
@@ -1230,67 +1230,67 @@
  },
  "materials": {
   "black": {
-   "texels": 1153975,
+   "texels": 1141415,
    "tone": [
     0.188,
-    0.37,
-    0.447
+    0.367,
+    0.446
    ],
    "rough": [
-    0.47,
-    0.532,
-    0.628
+    0.471,
+    0.533,
+    0.629
    ],
    "tilt_deg": 2.05,
    "tilt_p99": 10.6
   },
   "blackleath": {
-   "texels": 391084,
+   "texels": 235458,
    "tone": [
-    0.173,
-    0.198,
-    0.386
+    0.174,
+    0.206,
+    0.398
    ],
    "rough": [
-    0.414,
-    0.508,
-    0.574
+    0.403,
+    0.499,
+    0.562
    ],
-   "tilt_deg": 2.0,
-   "tilt_p99": 22.3
+   "tilt_deg": 0.65,
+   "tilt_p99": 4.9
   },
   "goldleath": {
-   "texels": 500440,
+   "texels": 494986,
    "tone": [
     0.224,
-    0.344,
+    0.338,
     0.52
    ],
    "rough": [
-    0.572,
-    0.651,
-    0.719
+    0.573,
+    0.652,
+    0.72
    ],
-   "tilt_deg": 0.27,
+   "tilt_deg": 0.26,
    "tilt_p99": 2.6
   },
   "goldmetal": {
-   "texels": 13333,
+   "texels": 13350,
    "tone": [
-    0.391,
-    0.617,
-    0.845
+    0.393,
+    0.619,
+    0.847
    ],
    "rough": [
-    0.246,
-    0.459,
+    0.243,
+    0.46,
     0.686
    ],
    "tilt_deg": 0.21,
-   "tilt_p99": 1.0
+   "tilt_p99": 0.9
   },
   "jabot": {
-   "texels": 149330,
+   "texels": 147469,
    "tone": [
     0.202,
     0.303,
@@ -1298,29 +1298,29 @@
    ],
    "rough": [
     0.88,
-    0.949,
+    0.95,
     0.97
    ],
-   "tilt_deg": 0.43,
-   "tilt_p99": 1.5
+   "tilt_deg": 0.44,
+   "tilt_p99": 1.6
   },
   "purple": {
-   "texels": 3978115,
+   "texels": 3928434,
    "tone": [
-    0.219,
+    0.218,
     0.394,
-    0.466
+    0.464
    ],
    "rough": [
     0.458,
-    0.531,
-    0.612
+    0.532,
+    0.613
    ],
-   "tilt_deg": 2.6,
-   "tilt_p99": 14.1
+   "tilt_deg": 2.62,
+   "tilt_p99": 14.2
   },
   "shirt": {
-   "texels": 138583,
+   "texels": 137213,
    "tone": [
     0.193,
     0.356,
@@ -1331,35 +1331,35 @@
     0.73,
     0.808
    ],
-   "tilt_deg": 1.06,
-   "tilt_p99": 7.0
+   "tilt_deg": 1.05,
+   "tilt_p99": 7.1
   },
   "stripe": {
-   "texels": 521165,
+   "texels": 515117,
    "tone": [
     0.267,
-    0.514,
-    0.58
+    0.513,
+    0.579
    ],
    "rough": [
     0.328,
     0.368,
     0.45
    ],
-   "tilt_deg": 4.21,
-   "tilt_p99": 15.5
+   "tilt_deg": 4.2,
+   "tilt_p99": 15.4
   },
   "vestback": {
-   "texels": 81976,
+   "texels": 80696,
    "tone": [
-    0.256,
-    0.408,
+    0.239,
+    0.404,
     0.436
    ],
    "rough": [
-    0.483,
-    0.535,
-    0.604
+    0.485,
+    0.539,
+    0.613
    ],
    "tilt_deg": 0.22,
    "tilt_p99": 2.1
@@ -1367,45 +1367,45 @@
  },
  "tpm_by_piece": {
   "HQM_Belt": [
-   1045,
-   7903,
-   8115
+   1034,
+   1046,
+   1059
   ],
   "HQM_Buckle": [
-   698,
-   790,
-   855
+   692,
+   785,
+   850
   ],
   "HQM_Trousers": [
-   1268,
-   1317,
-   1356
+   1261,
+   1310,
+   1349
   ],
   "HQM_WBCoat": [
-   1050,
-   1311,
-   1366
+   1044,
+   1304,
+   1358
   ],
   "HQM_WBCollar": [
-   1052,
-   1052,
-   1052
+   1046,
+   1046,
+   1046
   ],
   "HQM_WBJabot": [
-   1262,
-   1315,
-   1357
+   1256,
+   1308,
+   1350
   ],
   "HQM_WBShell": [
-   527,
-   1315,
-   1369
+   524,
+   1307,
+   1358
   ],
   "HQM_Waistband": [
-   1036,
-   1051,
-   1069
+   1031,
+   1045,
+   1063
   ]
  },
- "seconds": 98
+ "seconds": 103
 }

@@ -11165,3 +11165,21 @@ paintings in `projects/harlequin/reference/bt2/wear-1049/`. Cost: 40 image calls
   16-26 px); repainting with "stay exactly where they are, pixel for pixel" and `complexity=low` brought p90 to 10-14 px.
   Measure per-tile registration (phase correlation of gradients), not only silhouette IoU.
 - **Brief:** the flat front painting redrew the jabot's outline; the jabot is left out of the wear read-back.
+
+### 2026-12-11 · Cloth · Gortash's settings were too loose for the Whitburn coat (Harlequin Body Type 2, 1.0.0.50)
+
+Evidence: `projects/harlequin-motley/art/cloth.json` ("CoatSkirt" comment), the 2026-12-11 note in
+`projects/harlequin-motley/review/audit-HUM_M.md`, `reference/game/harlequin-bt2/whitburn-coat/cloth-1050.json` and
+`poses-1050-skirt.json`. Build pending in game.
+- **User's verdict on 1.0.0.49 in game:** "the lower part of the greatcloak is far too loose. it's flapping around like
+  thin cloth". Larian's own Gortash coat-skirt settings (spring 125, no damping force, damping .015) read as thin cloth on
+  our heavier, longer coat. Copying a vanilla example's numbers is not enough when the garment's length and weight differ.
+- **Changed:** hold .98 -> .87, ease .22 -> .20 (red 0 above 0.87 m, free from 0.67 m; simulated drawn vertices 3,461 ->
+  2,126), and the settings to Sock Hop's felt set that passed in game: spring 100, AnimDriveDampingForce 500, Damping .10,
+  StiffnessFrequency 100, LinearStiffness 5; inertias and limits kept.
+- **Tooling:** the cloth script refuses a second run, so a hold change means rerunning create, cloth and uv_harlequin_m
+  (UVs are laid out again; same code gives the same layout, but the maps must be rewritten:
+  `texture_harlequin_m_painted.py` reuses the saved paintings, no image calls). A rerun at the old hold reproduces
+  the old positions exactly. The hold also moves the collider push-out (shell moved up to 18 mm between 0.8 and 1.1 m).
+- **Skinned shape unchanged:** skirt-in-leg 5/4, 57/57, 60/66, 0/0 mm (walk, run, sprint, idle; human/elf), the weights did
+  not change with the paint.

@@ -107,6 +107,28 @@ the walking cloth stand-in), with the one-line source description.
   drive (not calibrated); the game's own run decides.
 - Badge: the trousers' belt with the d20 badge is covered by the coat (not moved, per the brief).
 
+## 2026-12-11 · 1.0.0.50: the skirts held higher and heavier
+
+The user saw 1.0.0.49 in game: "the lower part of the greatcloak is far too loose. it's flapping around like thin
+cloth"; approved "go ahead with the cloth fix". Changed: the cloth paint and the weights' consequences only, plus the
+settings. Hold .98 -> .87 and ease .22 -> .20 (tools/cloth_harlequin_m_whitburn.py): the proxy's red is 0 above 0.870 m
+(its held rings reach 0.969), graded to 1 at 0.671 m, 491 of its 731 vertices free or graded; the drawn shell is red 1 below 0.819 m
+(2,126 simulated vertices of 5,981, was 3,461). Settings (art/cloth.json "CoatSkirt"): spring 100, AnimDriveDampingForce
+500, Damping .10 x3, StiffnessFrequency 100, LinearStiffness 5, copied from Sock Hop's felt skirt (passed in game); the
+rest as 1.0.0.48.
+- Geometry: the chain was rerun from create (it refuses a second cloth run). A rerun at the old hold reproduced
+  1.0.0.49's positions exactly (0.0 mm). At the new hold the shell moves only between 0.80 and 1.10 m, by up to 18 mm
+  (the collider push-out now fades in from the new hold: the rows the game no longer simulates need none); the coat's
+  belt and waistcoat by under 1 mm. The UVs were laid out again (same layout code), so the maps were rewritten from the
+  saved paintings of 1.0.0.49 (no image calls).
+- Held rows at rest: no held ring inside the colliders; graded rows 0 mm inside, deepest 0 (free cloth clear of them).
+- Skinned shape against the legs (anim_poses loops, human and elf), skirt in leg, mm: walk 5.1 / 4.2, run 57.1 / 57.1,
+  sprint 60.0 / 65.6, idle 0 / 0: identical to 1.0.0.48 (5/4, 57/57, 60/66, 0/0); the weights did not change, so the
+  legs do not go through the held part by any more than before. Legs through the shape: unchanged (walk 117, run 135,
+  sprint 149 human).
+- Construction, fit and design rows: unchanged. The simulated rows now begin 11 cm lower; nothing in the
+  rows above the old hold is free any more, so the hanging cloth hangs from the belt line as a coat skirt does.
+
 <!-- audited-meshes
-HUM_M.glb 786d5eb2f51f08ad265346c330a05602f9332af685299dee8939300a5a3c873d
+HUM_M.glb b3c371972f9f26c5a5d5f7ec77c6a513e2360ed6ac1bbf8a9cdd325157e94782
 -->
