@@ -1,0 +1,232 @@
+{
+  "fit_body": "HUM_F_NKD_Body_A_Mesh",
+  "rest_pose": true,
+  "source_image": "projects/tangerine-tide/reference/source/outfit.png",
+  "donor_mapping": "tools/export_pop_princess.py / covered / PP_SkirtCovered",
+  "reference_read": {
+    "center_front_waist_px_y": 575,
+    "near_top_width_px_at_y590": 221,
+    "hem_width_px_at_y862": 427,
+    "front_hem_lowest_px_y": 893,
+    "waist_placement": "Raised from donor towards the reference's fitted waist. The 2D reference supplies a ratio and fold pattern.",
+    "hem_placement": "Above-knee world plane, inferred from knee-to-belt proportions; front image has perspective."
+  },
+  "donor": {
+    "vertices": 6528,
+    "triangles": 13056,
+    "connected_components": 1,
+    "edge_face_incidence": {
+      "2": 13088
+    },
+    "loose_vertices": 0,
+    "triangle_area_min_mm2": 8.822025,
+    "triangles_below_0_001_mm2": 0,
+    "self_crossing_pairs": 0,
+    "body_crossing_pairs_by_region": {
+      "waistband": 0,
+      "pleated shell": 0,
+      "lining": 1436,
+      "turned edges": 244
+    },
+    "body_signed_clearance_mm": {
+      "waistband": {
+        "min": 1.146,
+        "median": 2.663,
+        "max": 6.955
+      },
+      "pleated shell": {
+        "min": 1.146,
+        "median": 10.843,
+        "max": 93.341
+      },
+      "lining": {
+        "min": -1.94,
+        "median": 2.25,
+        "max": 81.474
+      },
+      "turned edges": {
+        "min": -1.597,
+        "median": 12.643,
+        "max": 93.341
+      }
+    },
+    "body_hull_depth_mm_positive_inside": {
+      "min": -63.554,
+      "median": -6.997,
+      "max": -1.302
+    },
+    "samples_more_than_5_mm_inside_body_hull": 0,
+    "nearest_lining_mm_for_all_outer_vertices": {
+      "min": 1.931,
+      "median": 4.423,
+      "max": 15.542
+    },
+    "radial_waistband_lining_gap_mm": {
+      "min": 1.946,
+      "median": 4.0,
+      "max": 4.0
+    },
+    "hem_z_m": {
+      "min": 0.88,
+      "median": 0.88,
+      "max": 0.88
+    },
+    "hem_spread_mm": 0.0,
+    "hem_width_mm": 418.97,
+    "hem_front_back_mm": 294.48,
+    "hem_lining_edge_above_outer_mm": {
+      "min": 3.0,
+      "median": 3.0,
+      "max": 3.0
+    },
+    "band_top_z_m": 1.1549999713897705,
+    "band_seam_z_m": 1.1239999532699585,
+    "band_top_circumference_mm": 744.8,
+    "band_seam_width_mm": 292.04,
+    "hem_over_band_seam_width_ratio": 1.435,
+    "pleats": 32,
+    "hem_pleat_root_to_root_chord_mm": {
+      "min": 23.349,
+      "median": 36.102,
+      "max": 40.789
+    },
+    "hem_perimeter_mm": 1568.49,
+    "minimum_outer_signed_clearance_mm": 1.146
+  },
+  "fit": {
+    "vertices": 6528,
+    "triangles": 13056,
+    "connected_components": 1,
+    "edge_face_incidence": {
+      "2": 13088
+    },
+    "loose_vertices": 0,
+    "triangle_area_min_mm2": 6.251957,
+    "triangles_below_0_001_mm2": 0,
+    "self_crossing_pairs": 0,
+    "body_crossing_pairs_by_region": {
+      "waistband": 0,
+      "pleated shell": 0,
+      "lining": 0,
+      "turned edges": 0,
+      "closed side seam": 0
+    },
+    "body_signed_clearance_mm": {
+      "waistband": {
+        "min": 4.996,
+        "median": 5.927,
+        "max": 10.594
+      },
+      "pleated shell": {
+        "min": 4.776,
+        "median": 22.991,
+        "max": 115.557
+      },
+      "lining": {
+        "min": 0.713,
+        "median": 11.584,
+        "max": 100.3
+      },
+      "turned edges": {
+        "min": 0.713,
+        "median": 43.444,
+        "max": 115.557
+      },
+      "closed side seam": {
+        "min": 5.36,
+        "median": 10.357,
+        "max": 21.564
+      }
+    },
+    "body_hull_depth_mm_positive_inside": {
+      "min": -88.358,
+      "median": -17.732,
+      "max": -5.183
+    },
+    "samples_more_than_5_mm_inside_body_hull": 0,
+    "nearest_lining_mm_for_all_outer_vertices": {
+      "min": 2.116,
+      "median": 5.428,
+      "max": 17.48
+    },
+    "radial_waistband_lining_gap_mm": {
+      "min": 3.0,
+      "median": 3.0,
+      "max": 3.8
+    },
+    "hem_z_m": {
+      "min": 0.845,
+      "median": 0.845,
+      "max": 0.845
+    },
+    "hem_spread_mm": 0.0,
+    "hem_width_mm": 502.93,
+    "hem_front_back_mm": 340.74,
+    "hem_lining_edge_above_outer_mm": {
+      "min": 3.0,
+      "median": 3.0,
+      "max": 3.0
+    },
+    "band_top_z_m": 1.205,
+    "band_seam_z_m": 1.178,
+    "band_top_circumference_mm": 667.49,
+    "band_seam_width_mm": 263.34,
+    "hem_over_band_seam_width_ratio": 1.91,
+    "pleats": 16,
+    "hem_pleat_root_to_root_chord_mm": {
+      "min": 55.894,
+      "median": 86.746,
+      "max": 92.908
+    },
+    "hem_perimeter_mm": 1560.01,
+    "minimum_outer_signed_clearance_mm": 5.231
+  },
+  "pleat_cut": {
+    "basis": "Retained every second knife return. Back count inferred; user supplied one front view.",
+    "donor_fold_depth_at_hem_mm": 12.0,
+    "fit_fold_depth_at_hem_mm": 13.8
+  },
+  "belt_guide": {
+    "bounds_z_m": [
+      1.17,
+      1.208
+    ],
+    "top_of_band_below_guide_top_mm": 2.9999999999998916,
+    "guide_overlaps_shell_below_band_mm": 8.000000000000007,
+    "band_to_guide_inner_radial_gap_mm": {
+      "min": 1.999,
+      "median": 2.0,
+      "max": 2.827
+    },
+    "min_top_band_radial_gap_mm": 2.0,
+    "guide_skirt_crossing_pairs": 0
+  },
+  "closure": {
+    "side": "wearer's left, +x, at an existing knife return",
+    "type": "proposed closed concealed side zip behind a pressed cloth lap",
+    "visually_modeled": "Closed raised lip on existing waistband and upper underfold, with integral backing. No slider or open state.",
+    "top_z_m": 1.205,
+    "end_z_m": 1.025,
+    "vertical_opening_mm": 180,
+    "lining_tape_mm_at_zip_bottom": 1022.29,
+    "maximum_body_hip_tape_mm": 996.02,
+    "free_edge_budget_mm": 1027.49,
+    "flow": "Step into the skirt with belt and side zip open, pull it over the hips, close the side zip, then fasten the belt."
+  },
+  "regions": {
+    "70": "waistband",
+    "71": "pleated shell",
+    "72": "lining",
+    "73": "turned edges",
+    "74": "closed side seam"
+  },
+  "weights": {
+    "method": "Raised waist blended to current HUM_F body weights; lining reads the outer roots.",
+    "blend_z_m": [
+      1.04,
+      1.17
+    ],
+    "donor_weight_rows_kept": 3360,
+    "max_influences": 4
+  }
+}

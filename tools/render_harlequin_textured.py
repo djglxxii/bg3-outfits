@@ -32,6 +32,35 @@ scene = bpy.context.scene
 body = next(o for o in scene.objects if o.type == "MESH" and o.name.endswith("_NKD_Body_A_Mesh"))
 sole = min((body.matrix_world @ v.co).z for v in body.data.vertices)
 pieces = []
+# --body=TIF_F (1.0.0.54): the tiefling's own body (TIF_F_NKD_Body_A, rest pose; her tail, which rests straight back, is
+# left out) in place of HUM_F, in a pale skin tone; --tif-fit moves the Motley's pieces by her fit's field
+# (tools/fit_harlequin_motley_tiefling.py, reference/game/harlequin/tif-field.npz), as art/mesh/TIF_F.glb has them.
+if OPT.get("body") == "TIF_F":
+    before_ = set(bpy.data.objects)
+    bpy.ops.import_scene.gltf(filepath=str(ROOT / "reference/game/bodies/TIF_F/TIF_F_NKD_Body_A.gltf"))
+    new_ = [o for o in bpy.data.objects if o not in before_]
+    tif_ = next(o for o in new_ if o.name == "TIF_F_NKD_Body_A_Mesh")
+    for o in new_:
+        if o is not tif_ and o.type == "MESH":
+            bpy.data.objects.remove(o, do_unlink=True)
+    body.hide_render = True
+    body = tif_
+    if "tail" in OPT:                                            # --tail: her tail too, at rest (straight back from its root)
+        before_ = set(bpy.data.objects)
+        bpy.ops.import_scene.gltf(filepath=str(ROOT / "reference/game/bodies/TIF_F/TIF_F_Tail_A.gltf"))
+        for o in [o for o in bpy.data.objects if o not in before_]:
+            if o.type == "MESH" and o.name != "TIF_F_NKD_Tail_A_Mesh":
+                bpy.data.objects.remove(o, do_unlink=True)
+if "tif-fit" in OPT:
+    F_ = np.load(ROOT / "reference/game/harlequin/tif-field.npz")
+    i_ = 0
+    for n_, k_ in zip(F_["pieces"], F_["counts"]):
+        o_ = bpy.data.objects[str(n_)]
+        inv_ = o_.matrix_world.inverted().to_3x3()
+        for j_, v_ in enumerate(o_.data.vertices):
+            v_.co += inv_ @ Vector(F_["D"][i_ + j_])
+        o_.data.update()
+        i_ += int(k_)
 
 
 def image(nt, path, colour):
@@ -102,7 +131,7 @@ if "boots" in ITEMS:                                             # the boots hid
 mb = bpy.data.materials.new("tex_body")
 mb.use_nodes = True
 b = next(x for x in mb.node_tree.nodes if x.type == "BSDF_PRINCIPLED")
-b.inputs["Base Color"].default_value = (0.42, 0.42, 0.43, 1)
+b.inputs["Base Color"].default_value = (0.42, 0.42, 0.43, 1) if OPT.get("body") != "TIF_F" else (0.62, 0.42, 0.38, 1)
 if "flat" in OPT:
     b.inputs["Emission Color"].default_value = (0.42, 0.42, 0.43, 1)
     b.inputs["Emission Strength"].default_value = 1.0
@@ -110,8 +139,12 @@ if "flat" in OPT:
 b.inputs["Roughness"].default_value = 0.7
 body.data.materials.clear()
 body.data.materials.append(mb)
+tail_ = bpy.data.objects.get("TIF_F_NKD_Tail_A_Mesh")
+if tail_ is not None:
+    tail_.data.materials.clear()
+    tail_.data.materials.append(mb)
 for o in scene.objects:
-    o.hide_render = (o not in pieces and o is not body) or o.type == "LIGHT"
+    o.hide_render = (o not in pieces and o is not body and o is not tail_) or o.type == "LIGHT"
 scene.render.engine = "CYCLES"
 tl.cycles_device(scene)
 scene.cycles.samples = int(OPT.get("samples", 96))
@@ -122,7 +155,7 @@ world = bpy.data.worlds.new("tex_world")
 world.use_nodes = True
 bg = next(x for x in world.node_tree.nodes if x.type == "BACKGROUND")
 bg.inputs[0].default_value = (0.9, 0.9, 0.9, 1)
-bg.inputs[1].default_value = 0.55 if "flat" not in OPT else 0.0
+bg.inputs[1].default_value = float(OPT.get("sky", 0.55)) if "flat" not in OPT else 0.0
 scene.world = world
 sd = bpy.data.lights.new("tex_sun", "SUN")
 sd.energy, sd.angle = (3.2 if "flat" not in OPT else 0.0), math.radians(4)
@@ -155,7 +188,32 @@ SHOTS = {"front": (0, (0, 0, 0.93), 1.56, 1.84, 1.0), "back": (180, (0, 0, 0.93)
          "lapels_under": (0, (0, 0.10, 1.445), 0.30, 0.16, 6.0, -35), "lapels": (0, (0, 0.10, 1.445), 0.30, 0.16, 6.0),
          "wear_top_front": (0, (0, 0, 1.37), 0.64, 0.48, 2.4), "wear_top_back": (180, (0, 0, 1.37), 0.64, 0.48, 2.4),
          "wear_boots_front": (0, (0, 0, 0.24), 0.64, 0.48, 2.4), "wear_boots_left": (90, (0, 0, 0.24), 0.64, 0.48, 2.4),
-         "wear_boots_back": (180, (0, 0, 0.24), 0.64, 0.48, 2.4), "wear_boots_right": (270, (0, 0, 0.24), 0.64, 0.48, 2.4)}
+         "wear_boots_back": (180, (0, 0, 0.24), 0.64, 0.48, 2.4), "wear_boots_right": (270, (0, 0, 0.24), 0.64, 0.48, 2.4),
+         # 1.0.0.52 Body Type 1 wear test (tools/render_harlequin_bt1_wear.py): before/after pairs
+         "side_left": (90, (0, 0, 0.93), 0.80, 1.84, 1.0), "side_right": (270, (0, 0, 0.93), 0.80, 1.84, 1.0),
+         "waist_side": (90, (0, 0, 1.12), 0.36, 0.40, 3.0), "leg_open": (325, (0.07, 0, 0.97), 0.26, 0.24, 4.0),
+         "piping": (0, (0.0, 0, 1.24), 0.18, 0.16, 6.0), "heel_ankle": (90, (0.10, 0, 0.19), 0.26, 0.18, 5.0),
+         "heel_toe": (30, (0.10, 0.06, 0.07), 0.20, 0.14, 6.0, 25), "ankle_above": (325, (0, 0, 0.30), 0.44, 0.18, 4.0),
+         "game_front": (0, (0, 0, 0.93), 0.90, 1.84, 0.45), "game_q": (35, (0, 0, 0.93), 0.90, 1.84, 0.45),
+         # 1.0.0.53: matte stockings (knee, shins, the back of her left (black) leg) and the choker's crease (the user's
+         # view: her left side, a little behind the ear; front; back; her right side)
+         "knee_front": (0, (0, 0, 0.53), 0.40, 0.26, 3.5), "shins": (20, (0, 0, 0.40), 0.40, 0.30, 3.0),
+         "black_back": (180, (0.085, 0, 0.56), 0.20, 0.62, 2.5), "legs_side": (90, (0, 0, 0.52), 0.30, 0.66, 2.0),
+         "choker_user": (100, (0, -0.017, 1.574), 0.16, 0.07, 10.0, 8), "choker_q": (130, (0, -0.017, 1.574), 0.16, 0.07, 10.0, 8),
+         "choker_front": (0, (0, -0.017, 1.574), 0.16, 0.07, 10.0, 8), "choker_back": (180, (0, -0.017, 1.574), 0.16, 0.07, 10.0, 8),
+         "choker_right": (260, (0, -0.017, 1.574), 0.16, 0.07, 10.0, 8),
+         # 1.0.0.54: the tiefling's back (the user's character-sheet back view; the binding at the spine, the points
+         # either side, the ease over her ridge seen side-on)
+         "tif_back": (180, (0, 0, 1.12), 0.56, 0.56, 2.0), "tif_spine": (180, (0, 0, 1.18), 0.14, 0.12, 8.0, 10),
+         "tif_side_l": (150, (0.10, 0, 1.165), 0.14, 0.12, 8.0), "tif_side_r": (210, (-0.10, 0, 1.165), 0.14, 0.12, 8.0),
+         "tif_profile": (90, (0, -0.05, 1.16), 0.18, 0.18, 5.0, 0, 0.004),     # cut at the spine
+         # 1.0.0.54: the stockings from the user's front three-quarter (their circled thighs), at the game's pixel size and close
+         "thighs_q_game": (35, (0, 0, 0.70), 0.56, 0.50, 0.45), "thighs_q": (35, (0, 0, 0.70), 0.56, 0.50, 2.0),
+         "thighs_front": (0, (0, 0, 0.70), 0.56, 0.50, 2.0),
+         # 1.0.0.55: the stockings back to the original satin with only the ankle's painted gathering: the ankle above the
+         # boot's collar (z 0.259) front and back, and the top band (the stocking's top at z 0.85) close, for raking light
+         "ankle_front": (0, (0, 0, 0.29), 0.40, 0.16, 5.0), "ankle_back": (180, (0, 0, 0.29), 0.40, 0.16, 5.0),
+         "top_band": (0, (0, 0, 0.80), 0.40, 0.16, 5.0), "top_band_q": (35, (0, 0, 0.80), 0.40, 0.16, 5.0)}
 for name in OPT.get("shots", ",".join(SHOTS)).split(","):
     deg, c, w, h, pxmm, *el_ = SHOTS[name]
     r = math.radians(deg)
@@ -166,7 +224,8 @@ for name in OPT.get("shots", ",".join(SHOTS)).split(","):
     cam.rotation_euler = (-d).to_track_quat("-Z", "Y").to_euler()
     cd.ortho_scale = max(w, h)
     scene.render.resolution_x, scene.render.resolution_y, scene.render.resolution_percentage = int(w * 1000 * pxmm), int(h * 1000 * pxmm), 100
-    rs, up = r + math.radians(30), math.radians(35)
+    # --sun-side/--sun-up (degrees; default 30 and 35): --sun-up=8 --sun-side=75 rakes across the cloth (with --sky=0.2)
+    rs, up = r + math.radians(float(OPT.get("sun-side", 30))), math.radians(float(OPT.get("sun-up", 35)))
     ld = Vector((math.sin(rs) * math.cos(up), math.cos(rs) * math.cos(up), math.sin(up)))
     sun.rotation_euler = ld.to_track_quat("Z", "Y").to_euler()
     f = OUT / f"{name}.png"

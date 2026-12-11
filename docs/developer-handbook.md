@@ -11209,3 +11209,165 @@ and prompts in `projects/harlequin/reference/bt2/wear-1051/`, renders in `projec
   darker gold and the jabot dark grey in the flat render, and naming them in the prompt ("the pocket welts are only
   the two darker gold strips"), fixed it in one repaint. Give every real feature its own flat tone.
 - **Brief:** the lit front redrew the jabot again (the 1.0.0.49 note); it takes flat tone only, no painted relief.
+
+### 2026-12-11 · Harlequin back to Body Type 1 only (1.0.0.52)
+
+The user did not like the Body Type 2 version as a whole and asked to go back to the Body Type 1-only build, with the old
+names. Done in the working tree, not committed: every HUM_M file removed from the three items (ignored meshes kept in
+`projects/harlequin/retired/bt2-1.0.0.51/`), `harlequin-suit-test` removed, names, icons, material.json, lods.json,
+thumbnail, hero, cover and listing restored from 9c11142 / before c3531ea. UUIDs and handles never changed, so the
+revert was file restores only. Kept from later builds: Common rarity, the d20 pendant, and tooltips without colours
+(the 1.0.0.23 descriptions named colours; they were reworded, not restored). Icons are byte-identical to 01083d3.
+Lesson: keeping every per-body file under a `HUM_M_` prefix (textures, audits, export checks) made a body removable
+with one glob; keep that naming on every multi-body item.
+
+### 2026-12-11 · Textures · Painted creases on a satin bodysuit, patent heels and stockings (Harlequin Body Type 1, 1.0.0.52 test items)
+
+Evidence: `tools/render_harlequin_bt1_wear.py` (14 lit views + mask + position pass), `tools/harlequin_bt1_wear.py`
+(read-back), `--wear` in `tools/texture_harlequin.py` and `tools/texture_harlequin_boots.py`; prompts and views in
+`projects/harlequin/reference/bt1-wear/`, paintings in `reference/game/harlequin/refpack-tex-bt1/out/`, renders in
+`projects/harlequin/review/bt1-wear/` (`before/`, `after/`, `pairs/`). Cost: 14 calls, $0.90 (`image-spend.json`).
+- **On satin the relief alone barely shows; keep the painting's shade as tone too.** 0.8-1.4 mm of read-back relief
+  changed a side render by at most 7 % (p90 under 1 %) under the review light: the satin's smooth specular hides
+  soft slopes. Multiplying tone by `exp(k * band)` (k 2.0 on the bodysuit, 1.5 knit, 0.5 patent; clipped 0.72-1.12)
+  made the gathering at the waist and the tension lines read, still subtle. A look-dev switch (`--wear-debug`) paints
+  the band as white tone with no relief: use it to see what the read-back holds before tuning depth.
+- **Smooth the read-back to the texel density, not past it.** At 2.5 mm smoothing the bodysuit's creases blurred into
+  blotches; 1.0 mm (shell 5 texels/mm) kept the fold lines. Registration was checked first (front view: 96 % of facing
+  texels inside the painted mask, position pass p90 0.3 mm), so the blur was the smoothing, not misregistration.
+- **Side views of a stocking add streaks.** The stockings' left/right views disagreed with front/back and added vertical
+  sheen streaks down the black stocking; front, back and the boot front/back views alone give the knee creases and
+  ankle gathering with fewer streaks (some remain on the black stocking's back).
+- **A glossy lit painting puts its highlights in as bumps.** The first patent boot painting came back shiny; read back
+  as log(painting/render) its reflections became ridges. Asking for "matte clay shading, no shiny reflections, no bright
+  highlights" gave crinkles only, and the patent's own gloss then breaks the reflections over them (heel_ankle pair).
+- **Moiré:** no fine-weave swatch was used (the BT2 sleeve lesson: a weave sampled below the texel spacing moirés);
+  game-size renders (`game_front`, `game_q`, 0.45 px/mm) show none.
+- 25 height steps remain on the patent at one height (z 90 mm), all inside the painted patent (cause not traced; likely a
+  painted crease steepening an existing slope); no line shows in the heel renders.
+- **Brief:** the image service refused `torso_left` (a side view of the bodysuit) at moderation, output stage. The
+  bodysuit's mask is mirror-symmetric (IoU 0.99989), so `torso_right`'s painting and render mirrored stand in for it.
+  For a revealing garment, ask for side views last and plan the mirror before spending on a retry.
+
+### 2026-12-11 · Textures · Matte opaque tights (Harlequin Body Type 1, 1.0.0.53 test item)
+
+Evidence: `--matte` in `tools/texture_harlequin_boots.py` (report `matte` block), renders in
+`projects/harlequin/review/bt1-1053/stockings/` (`pairs/`). The user, in game: the stockings in the bodysuit's satin
+(roughness 0.52) read as thick leather or latex. Recipe for opaque tights [mine, not yet judged in game]:
+- **No satin swatch, no colour cast:** one flat tone (0.42) and roughness 0.80 base; with the grain and the AO's
+  roughening the knit measures p5/50/95 0.75/0.80/0.88. The dye targets stay the satin's, so the solve only rescales
+  the channel (Cloth_Primary 0.1494 -> 0.1473 blue 0.3992 -> 0.3935) and MSK is byte-identical.
+- **Grain coarse enough for the texel:** value noise stretched up the leg, finest lattice 1.0 mm across, 3.0 mm up, at
+  3.19-3.42 texels/mm (3.2 texels a lattice cell). Measured on a flat patch sampled 4x finer: 1.1 % of its variance is
+  beyond the texel grid's Nyquist, 2.6 % finer than 4 texels. Tone ±2.5 %, 0.006 mm relief, roughness ±0.03 per sd.
+  No moire in the game-size renders (0.45 px/mm).
+- **Stretch lightening as tone only:** share = 0.65 x forward-facing + 0.6 x local bulge (offset from the surface's 8 mm
+  smoothing along the normal, minus that offset's 25 mm smoothing, so the leg's plain roundness doesn't count; p95
+  0.27 mm), full below the knee, half by the thigh top, smoothed 6 mm; tone x (1 + 0.06 x share), median share 0.14.
+- The black stocking's vertical sheen streaks went with the gloss: they were the satin's specular on the read-back
+  relief, not the relief itself. The knee creases and ankle gathering (painted wear) stay and still read.
+
+### 2026-12-11 · Mesh · A crease in a metal band was its sharp-edge angle, not geometry (Harlequin choker, 1.0.0.53)
+
+Evidence: `tools/fix_harlequin_choker_normals.py`, `projects/harlequin/review/bt1-1053/choker/` (`diagnosis/`: built GR2
+before/after with the built maps decoded from the DDS; `pairs/`), the dated note in
+`projects/harlequin-motley/review/audit.md`. The user saw a vertical light/dark step across the choker's full height
+behind the ear. Read from the built GR2 (Divine back to glTF): the band's rim vertices had normals split on some
+stretches of the ring and shared with the 0.5 mm chamfer on others. The band is a cone, so the face-to-chamfer angle
+runs 25-64 degrees round it, and `make_object(sharp_angle=40)` split only part of the ring (switching at az ±30 and
+±100, and edge by edge on the back half). Where shared, the whole one-quad-tall face shades as tilted, so each switch
+is a full-height step. Fix: split every band edge over 18 degrees (the band's edges fall in 0-10 and 25-64, nothing
+between), smooth the rest; no vertex moved (24,981 unique positions before and after, 210 more split vertices).
+- **Lesson:** a single sharp-angle threshold on a curved, chamfered part can fall inside the range its rim angle sweeps.
+  Look at the histogram of the part's dihedral angles and put the threshold in the gap; a step that runs the full
+  height of a one-quad strip is a normal switch, not a texture or a kink.
+- Ruled out on the way: UV seams (none at the step), the painted clasp (it sits at the back centre), the maps (step
+  present with no maps), and a geometric kink at az ±121 (an 8 degree turn against 2.5; no line in the renders).
+  The patchy tone left on the band is `tl.aged_metal`'s grime, there on purpose since the user's "too perfect".
+
+### 2026-12-11 · Textures · Painted wear trial on a quilted Marvelous Designer jacket (Hello Owlie Body Type 1, not built)
+
+Light wear on the jacket only, a trial for the user to judge; nothing in `art/` changed. Maps and renders in
+`reference/game/hello-owlie/wear-trial/` (maps 50 MB, so git-ignored), sheets in
+`projects/hello-owlie-jacket/review/wear-trial/`. 20 image calls, $1.20 (log `reference/game/hello-owlie/refpack/calls.jsonl`).
+Scripts: `tools/texture_hello_owlie.py --wear=<renders> [--cache --out --colours-from]` (off: maps byte-identical by
+sha256), `tools/hello_owlie_wear.py` (read-back), `tools/render_hello_owlie_wear.py` (guide renders),
+`tools/wear_registration.py` (IoU and tile shifts for any view set), `tools/render_hello_owlie_wear_compare.py` and
+`tools/compose_hello_owlie_wear_sheet.py` (the sheets).
+- 0.9 mm code-drawn quilting does not show in a lit guide render at the normal map's own strength: render the guide
+  with NormalMap strength 4 (6 on a side view), or the model paints its own quilt.
+- **Brief:** with image 2 (the source or pack crop, which shows a regular diamond grid) the lit paint-over redrew our
+  curved quilting as a straight grid (front tile shift p90 19 px). Drop image 2 from the lit prompts and say "keep each
+  stitched line where it is, curve for curve"; on faint side views add that the faint lines are the only lines. Repaints
+  then registered (p90 on structured tiles 4-10 px).
+- **Brief:** a sleeve seen from behind came back puffier, with the top seam straightened; naming "keep every wave of the
+  top seams and the sleeve's outline" fixed it in one repaint.
+- Look across the arm tilted 35 degrees toward its top, or the top quilted strip of a raglan-style sleeve is edge-on.
+- On lit paint-overs, phase correlation on smooth tiles locks onto the new folds and reads them as shift: report tiles
+  with gradient structure (`--min-edge`) beside the all-tiles number.
+- Flat paint-overs of a pink fleece came back with a strong fuzzy nap; read back at amp 0.6 and clipped to 0.93-1.05 it
+  is a faint mottle, not dirt. Several flat views moved small shapes (hearts, the mascot's edge): tile p90 by group up
+  to 68 px on the fleece of the arm views. Tone read-back is broad-smoothed so it did not matter; keep hearts, zip and
+  patch out of the read-back (BM identical there, checked texel by texel).
+- Pass the base run's dye colours (`--colours-from`): worn tone moves the colour solve slightly otherwise.
+- Used: fleece relief p95 0.8 mm (smooth 1.8 mm), panel 0.7 mm (smooth 2.5 mm; 0.4 mm was invisible on the white),
+  rib 0.3 mm. Height steps over 0.5 mm 15,194 before, 15,477 after (27 from the painted field alone).
+
+### 2026-12-11 · Fitting · A tiefling's back ridge through a low-backed bodysuit: her own fit, not a looser human one (Harlequin Body Type 1, 1.0.0.54)
+The user, in game on a Body Type 1 tiefling: the gold binding at the bodysuit's centre back looked broken, skin showed
+below it and pale points came through the back panel to either side. Cause [measured]: tieflings wear HUM_F's meshes
+but draw `TIF_F_NKD_Body_A`, which has a ridge up the lower spine (19 mm outside the human back just above the tail's
+hole, 9 mm at the bodysuit's top edge, z 1.21), a flare round the tail's root (9-10 mm at x ±0.02-0.04) and small bony
+points (3-4 mm at x ±0.05 and ±0.12, z 1.14-1.17). The Motley sat up to 8.4 mm inside it at the spine and ~0 over the
+points, in every frame of the idle, walk, run and sprint. Tieflings have no idle or locomotion of their own
+(`TIF_F_Rig_DFLT` holds NPC and character-creation clips only), so they move with HUM_F_Rig's loops.
+- **Fix with her own fit, so the human bodies keep theirs byte for byte.** The builder's skin-twin mesh
+  (`art/mesh/TIF_F.glb`, Kunoichi's precedent) carries `HUM_F.glb`, its distance versions included, moved by one smooth
+  push field (`clear_second_body.py`'s method: each vertex keeps its HUM_F gap over her body, 4 mm at most, sigma 20 mm),
+  normals and tangents turned with their faces; UVs, weights and triangles untouched (`tools/fit_harlequin_motley_tiefling.py`).
+  Easing the HUM_F fit instead would have left the human back standing 9-13 mm off the spine. Larian ships 42 `TIF_F_`
+  clothing models of its own (`Models.listing.txt`), so a tiefling variant is their practice too.
+- **Leave free only what the tail itself covers, and only its core.** Freeing every cloth vertex near the hole's rim left
+  a chevron of her root's flare inside the cloth, right up to the tail's edge; freeing only cloth deeper than 8 mm
+  inside the tail at rest (`TIF_F_Tail_A`, extracted beside her body) clears the flare too, so a swaying tail can't
+  show it. Up to 13.4 mm of push there, hidden by the tail; 9.3 mm at the binding.
+- Result: back crossings 0 in all 40 loop frames (was 8.4 mm in all), rest crossings between pieces 0; elsewhere no worse
+  than before (her sprint's hip crease, 9.4 mm, is the same before and after; the human's is 6.0)
+  (`tools/check_harlequin_motley_tiefling.py`, `projects/harlequin-motley/review/tiefling-poses.json`).
+- Renders: `projects/harlequin/review/bt1-1054/tiefling/` (`before/`, `after/`, `after-tail/`, `human/`, `raking/`); the
+  render tool takes `--body=TIF_F --tif-fit --tail`. Lesson for every low-backed or backless top over Body Type 1: measure
+  it over `TIF_F_NKD_Body_A` at stage 3, not only over HUM_F (other-bodies.md §1 says it for TIF_FS; it holds for TIF_F).
+- Status: open
+
+### 2026-12-11 · Textures · Silk-smooth stockings: find the splotch by turning layers off (Harlequin Body Type 1, 1.0.0.54 test item)
+The user, of the matte stockings in game: "slightly splotchy ... picturing a very smooth silk-like appearance". The diagnosis, one
+layer off per run (`texture_harlequin_boots.py --diag=grain,stretch,wtone,wrelief,ao,ctone`), measured with
+`tools/mottle_index.py` (band-passed luminance, 3-30 mm, as a log ratio over the same render with every layer off, so the leg's
+own shading drops out; a plain std is all leg shading and useless) [measured, purple/black thigh]: matte 2.3/2.0; without
+the painted wear tone 1.2/1.2; without the painted relief 1.9/1.5; without the knit grain 2.2/1.9; stretch, AO and the scripted
+crease tone under 0.05 each. So the splotch was the image-model wear (its tone above all), not the knit.
+- Silk recipe (`--silk --silk-rough=R`): no grain, stretch, wear tone or crease tone; painted relief kept only at the knee
+  (z 0.44-0.66 m) and ankle (below 0.34), eased 30 mm; AO smoothed (15 mm); roughness R everywhere, +0.10 in deep hollows.
+  Mottle 0.58/0.56 at R 0.60, 0.52/0.62 at 0.68. 0.60 gives a soft long highlight down the calf that reads as silk; 0.68 is
+  calmer. Knee creases still read in both.
+- Renders: `projects/harlequin/review/bt1-1054/stockings/` (pairs) and `diag/`.
+- Status: open
+
+### 2026-12-11 · Textures · Verdicts on the Body Type 1 wear tests: bodysuit and boots kept, stockings back to satin (Harlequin, 1.0.0.55)
+The user, in game on the 1.0.0.54 test items: "The body suit, boots, and glove look great. but the stockings I am not happy
+with", too much splotchiness at the front of the knees and odd bulges at the top; "I do like the slight creasing around the
+boots". Kept: the bodysuit's image-model wear (relief plus fold shade, `texture_harlequin.py --wear`) and the boots'
+crinkled patent. Rejected: matte tights (1.0.0.53) and silk (1.0.0.54). The stockings are the original satin again, with only
+the ankle's painted gathering as relief (`texture_harlequin_boots.py --wear=<dir> --wear-boots-only`: full below z 0.275 m,
+gone by 0.305; the collar tops out at 0.259; no tone, no roughness change, the knit's test-item scale kept).
+- Both texture scripts reproduce their shipped maps byte for byte with the options off and with the test options on, so
+  every revert and merge was checked texel by texel: boots BM/PM differ from the original only on the patent, NM also on
+  235,940 ankle texels; MSK and dye defaults byte-identical. The Motley took the test's dye defaults (the worn tone moves
+  the solve 1-2 %).
+- Lesson: on a large plain, smooth, glossy stocking even read-back relief alone and a painted tone read as blotches in game;
+  painted wear suits the folds at joints and patterned or crinkled surfaces. Keep it where the cloth gathers (ankle above a
+  boot), not on the open leg.
+- Test items retired (UUIDs and handles leave the mod): art and review in `projects/harlequin/retired/bt1-wear-tests-1.0.0.54/`.
+  Renders: `projects/harlequin/review/bt1-1055/` (`stockings_*` original vs final, `raking_*` with the silk test as well,
+  `outfit_*`); the render tool takes `--sun-up --sun-side --sky` for raking light.
+- Status: open

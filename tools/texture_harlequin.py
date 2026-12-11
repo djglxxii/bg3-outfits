@@ -2,6 +2,7 @@
 
   blender.cmd --background reference/game/workbench/harlequin.blend --python-exit-code 1
       --python tools/texture_harlequin.py -- --item=motley [--size=4096] [--rebake] [--out=<dir>]
+      [--wear=<dir of painted_<view>.png> [--wear-depth=0.90] [--wear-smooth=1.0] [--wear-tone=2.0] [--wear-broad=50]]  (the 1.0.0.52 test maps)
 
 A fork of tools/texture_mosh_pit.py (its swatch, world-space reading and encoding code; references/painted-textures.md).
 It never saves the .blend. Writes projects/<item>/art/textures/{BM,NM,PM,MSK}.png, the dye defaults into
@@ -471,6 +472,47 @@ if "HQ_Choker" in names:
                      px_per_mm=round(float(np.median(tpm[box_])) / 1000, 2) if len(box_) else None)
 log("clasp", json.dumps(clasp_rep))
 
+# ---------------------------------------------------------------------------------------------------- painted creases
+# --wear=<dir> (1.0.0.52 test item "Harlequin Motley (test)"; the user, 2026-12-11: "add some natural creases", plan
+# approved): the image model's paint-overs of tools/render_harlequin_bt1_wear.py's lit renders of the shell, read back
+# as relief by tools/harlequin_bt1_wear.py (references/painted-textures.md section 6): tension lines from the bust toward
+# the hips, gathering at the waist, pull at the leg openings, puckering at the piping. The pattern (dots, stripes, band,
+# lines) is drawn above and does not move; the relief and a little crease shade lie over it. A soft, uneven sheen: the
+# roughness follows the relief (raised folds a little glossier, creases a little more matte). Faint puckering beside the
+# drawn gold lines, which the lit renders cannot show. Without --wear nothing here runs and the maps are as before.
+wear_rep = None
+if OPT.get("wear"):
+    sys.path.insert(0, str(ROOT / "tools"))
+    import harlequin_bt1_wear as bw
+    WEAR_VIEWS = OPT.get("wear-views", "torso_front,torso_back,torso_left,torso_right").split(",")
+    W_SMOOTH, W_BROAD = float(OPT.get("wear-smooth", 1.0)), float(OPT.get("wear-broad", 50.0))
+    W_DEPTH = float(OPT.get("wear-depth", 0.90))
+    band_, wsum_, wear_rep = bw.read(P, N, shell, OPT["wear"], "suit", WEAR_VIEWS, W_SMOOTH, W_BROAD)
+    # fade out within a few mm of the neck and leg edges, where the cloth rolls under the piping (the glove's lesson)
+    e_ = np.minimum(edge_dist("neck", Ps), edge_dist("leg", Ps))
+    band_ = band_ * tl.smoothstep(1.0, 4.0, e_)
+    painted_ = np.abs(band_) > 1e-6
+    scale_ = W_DEPTH / max(float(np.percentile(np.abs(band_[painted_]), 95)), 1e-6)
+    h_ = (scale_ * band_).astype(np.float32)
+    H[shell] += h_
+    # the painting's own shade of each fold, kept as tone (the relief alone barely shows on satin under the game's soft
+    # light: 1.4 mm of it changed a side render by 7 % at most): creases darker, ridges a touch lighter
+    W_TONE, W_TONE_LO = float(OPT.get("wear-tone", 2.0)), float(OPT.get("wear-tone-lo", 0.72))
+    tone[shell] *= np.clip(np.exp(W_TONE * band_), W_TONE_LO, 1.12).astype(np.float32)
+    rough[shell] -= (float(OPT.get("wear-rough", 0.08)) * np.clip(h_ / W_DEPTH, -1.5, 1.5)).astype(np.float32)
+    if OPT.get("wear-debug"):                                    # look-dev: the band as tone, no relief
+        H[shell] -= h_
+        tone[shell] = (0.40 * np.exp(3.0 * band_)).astype(np.float32)
+        dye[shell] = "Cloth_Tertiary"                             # all white, so the tone shows undyed
+    # puckering beside the drawn lines and the band's edging: a faint ripple of noise within ~3 mm of each
+    pk_d = np.minimum(np.maximum(d_line - LINE_W / 2, 0), np.where(front, np.abs(d_edge), 1e3))
+    pk = (tl.fbm(mm[shell] / 2.2, 1.0, 2, seed=91) * np.exp(-pk_d / 2.5)).astype(np.float32)
+    H[shell] += np.where((d_line < LINE_W / 2) | edging, 0.0, 0.05 * pk).astype(np.float32)   # `line` is the clasp's by now
+    wear_rep.update(views=wear_rep["views"], depth_p95_mm=W_DEPTH, tone=[W_TONE, W_TONE_LO], mm_per_log=round(scale_, 3), smooth_mm=W_SMOOTH, broad_mm=W_BROAD,
+                    height_p5_50_95_mm=[round(float(v_), 3) for v_ in np.percentile(h_[painted_], (5, 50, 95))],
+                    shell_texels_per_mm_p5_50_95=[round(float(v_) / 1000, 2) for v_ in np.percentile(tpm[shell], (5, 50, 95))])
+    log("painted creases", json.dumps({k: v for k, v in wear_rep.items() if k != "views"}))
+
 # ---------------------------------------------------------------------------------------------------- shade, encode
 shade = AO_FLOOR + (1 - AO_FLOOR) * ao
 flat = np.zeros(n, bool)
@@ -505,8 +547,8 @@ prev = tl.preview_maps(atlas, tone, nrm, dye, colours, alpha=alpha, cast=cast, a
 for k, arr in maps.items():
     tl.write_png(TEX / f"{k}.png", arr)
 for k, arr in prev.items():
-    tl.write_png(CACHE / f"preview_{k}.png", arr)
-tl.write_png(CACHE / "preview_pm.png", maps["PM"])
+    tl.write_png((OUT or CACHE) / f"preview_{k}.png", arr)
+tl.write_png((OUT or CACHE) / "preview_pm.png", maps["PM"])
 
 mj = json.loads((PROJECT / "art/material.json").read_text(encoding="utf-8"))
 mj["colors"] = colours
@@ -521,7 +563,7 @@ def stats(sel):
 
 rep = dict(item=ITEM, size=SIZE, texels=n, fill=round(n / SIZE ** 2, 3), clear_block=list(clear), cast=CAST,
            swatches={k: dict(file=f"reference/game/harlequin/refpack/out/swatch-{k}.png", tile_mm=v) for k, v in TILE_MM.items()},
-           pattern=pattern_rep, badge=badge_rep, pendant=pend_rep, clasp=clasp_rep, colours=colours, solved=solved, tone_over_1_share=clipped, height_steps=steps,
+           pattern=pattern_rep, badge=badge_rep, pendant=pend_rep, clasp=clasp_rep, wear=wear_rep, colours=colours, solved=solved, tone_over_1_share=clipped, height_steps=steps,
            materials={k: stats(mat == k) for k in sorted(set(mat.tolist()))}, seconds=round(time.time() - T0))
 REPORT.write_text(json.dumps(rep, indent=1) + "\n", encoding="utf-8", newline="\n")
 log(json.dumps({k: rep[k] for k in ("colours", "tone_over_1_share", "height_steps", "seconds")}))

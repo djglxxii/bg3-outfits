@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
   "module": "HarlequinMotley",
-  "name": "Harlequin Costume",
+  "name": "Harlequin Motley",
   "author": "djgLXXII",
-  "description": "A harlequin's costume in satin motley.",
+  "description": "A satin bodysuit split down the middle: pinstripes on one side, polka dots on the other. It has piping, garter straps and a choker.",
   "version": [
     1,
     0,
@@ -25,7 +25,6 @@
   "icon": "Item_ARM_Leather_3",
   "treasure_table": "TUT_Chest_Potions",
   "bodies": [
-    "HUM_F",
-    "HUM_M"
+    "HUM_F"
   ]
 }

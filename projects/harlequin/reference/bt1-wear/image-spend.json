@@ -1,0 +1,121 @@
+{
+ "job": "Body Type 1 bodysuit, heels and stockings: painted creases for the test items (build 1.0.0.52), 2026-12-11",
+ "cap_usd": 1.3,
+ "calls": 14,
+ "total_usd": 0.9011,
+ "note": "Log: reference/game/harlequin/refpack-tex-bt1/calls.jsonl. One more call, painted_torso_left, was refused by the image service's moderation at the output stage and is not in the log; whether it was charged is unknown (at most about $0.06, so the worst case is about $0.96). torso_left is the torso_right painting mirrored (the bodysuit's mask is mirror-symmetric, IoU 0.99989). The first painted_boot_l_outer came back glossy (highlights read back as bumps) and was redone with a matte-clay prompt; both calls are logged.",
+ "log": [
+  {
+   "time": "2026-12-11 10:15:56",
+   "name": "painted_legs_back",
+   "model": "gpt-image-2.6-sunburst",
+   "size": "1024x1536",
+   "quality": "high",
+   "usd": 0.0621
+  },
+  {
+   "time": "2026-12-11 10:15:58",
+   "name": "painted_torso_front",
+   "model": "gpt-image-2.6-sunburst",
+   "size": "1024x1536",
+   "quality": "high",
+   "usd": 0.0599
+  },
+  {
+   "time": "2026-12-11 10:16:04",
+   "name": "painted_boot_l_outer",
+   "model": "gpt-image-2.6-sunburst",
+   "size": "1024x1024",
+   "quality": "high",
+   "usd": 0.0673
+  },
+  {
+   "time": "2026-12-11 10:17:02",
+   "name": "painted_torso_back",
+   "model": "gpt-image-2.6-sunburst",
+   "size": "1024x1536",
+   "quality": "high",
+   "usd": 0.0599
+  },
+  {
+   "time": "2026-12-11 10:17:02",
+   "name": "painted_legs_front",
+   "model": "gpt-image-2.6-sunburst",
+   "size": "1024x1536",
+   "quality": "high",
+   "usd": 0.0621
+  },
+  {
+   "time": "2026-12-11 10:17:08",
+   "name": "painted_boot_l_outer",
+   "model": "gpt-image-2.6-sunburst",
+   "size": "1024x1024",
+   "quality": "high",
+   "usd": 0.0676
+  },
+  {
+   "time": "2026-12-11 10:17:10",
+   "name": "painted_boot_r_outer",
+   "model": "gpt-image-2.6-sunburst",
+   "size": "1024x1024",
+   "quality": "high",
+   "usd": 0.0676
+  },
+  {
+   "time": "2026-12-11 10:17:21",
+   "name": "painted_legs_left",
+   "model": "gpt-image-2.6-sunburst",
+   "size": "1024x1536",
+   "quality": "high",
+   "usd": 0.0621
+  },
+  {
+   "time": "2026-12-11 10:17:36",
+   "name": "painted_boot_l_inner",
+   "model": "gpt-image-2.6-sunburst",
+   "size": "1024x1024",
+   "quality": "high",
+   "usd": 0.0676
+  },
+  {
+   "time": "2026-12-11 10:17:37",
+   "name": "painted_boots_front",
+   "model": "gpt-image-2.6-sunburst",
+   "size": "1024x1024",
+   "quality": "high",
+   "usd": 0.0676
+  },
+  {
+   "time": "2026-12-11 10:17:38",
+   "name": "painted_legs_right",
+   "model": "gpt-image-2.6-sunburst",
+   "size": "1024x1536",
+   "quality": "high",
+   "usd": 0.0621
+  },
+  {
+   "time": "2026-12-11 10:17:43",
+   "name": "painted_torso_right",
+   "model": "gpt-image-2.6-sunburst",
+   "size": "1024x1536",
+   "quality": "high",
+   "usd": 0.06
+  },
+  {
+   "time": "2026-12-11 10:18:02",
+   "name": "painted_boots_back",
+   "model": "gpt-image-2.6-sunburst",
+   "size": "1024x1024",
+   "quality": "high",
+   "usd": 0.0676
+  },
+  {
+   "time": "2026-12-11 10:18:02",
+   "name": "painted_boot_r_inner",
+   "model": "gpt-image-2.6-sunburst",
+   "size": "1024x1024",
+   "quality": "high",
+   "usd": 0.0676
+  }
+ ]
+}

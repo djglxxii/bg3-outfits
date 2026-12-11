@@ -1,0 +1,17 @@
+{
+  "module": "TangerineTideOutfit",
+  "name": "Tangerine Tide Outfit",
+  "author": "djgLXXII",
+  "description": "Campwear with a green and gold striped knit jersey, a crimson pleated skirt, a brass-buckled belt, and brown leather boots with crossed straps.",
+  "uuid": "49c7286b-5abe-4070-b23d-2a909b389dcb",
+  "version": [
+    1,
+    0,
+    0,
+    0
+  ],
+  "projects": [
+    "tangerine-tide-clothes",
+    "tangerine-tide-boots"
+  ]
+}

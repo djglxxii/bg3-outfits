@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "module": "HarlequinMotleyTest",
+  "name": "Harlequin Motley (test)",
+  "author": "djgLXXII",
+  "description": "Test version of the Harlequin Motley.",
+  "version": [
+    1,
+    0,
+    0,
+    1
+  ],
+  "uuid": "1e6fe470-f785-4b97-afc8-0084936fb386",
+  "template_uuid": "374bf05d-e145-46d9-8c90-85ab6dcdeb50",
+  "display_handle": "hb6872846g7e13g4984ga4aeg552cea99e337",
+  "description_handle": "h05642761g2a4fg469cg95d6g7c1d6d5db65f",
+  "kind": "camp",
+  "slot": "body",
+  "using": "ARM_Camp_Body",
+  "parent_template": "f369f4fa-2da7-4693-a147-16cfaf02bca5",
+  "rarity": "Common",
+  "value": 1,
+  "weight": 1,
+  "armor_class": null,
+  "icon": "Item_ARM_Leather_3",
+  "treasure_table": "TUT_Chest_Potions",
+  "bodies": [
+    "HUM_F"
+  ]
+}

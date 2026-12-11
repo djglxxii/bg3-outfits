@@ -32,8 +32,8 @@
    "tolerance_mm": 0.75,
    "meshes": {
     "HUM_F_ARM_HarlequinMotley_Body": {
-     "triangles": 14728,
-     "vertices": 12775,
+     "triangles": 14710,
+     "vertices": 12804,
      "surface_mm": [
       0.04,
       0.43,
@@ -66,7 +66,7 @@
      "bones": 14
     }
    },
-   "triangles": 14728,
+   "triangles": 14710,
    "come_through": {
     "rest": 1,
     "walk-a": 7,
@@ -94,8 +94,8 @@
    "tolerance_mm": 1.75,
    "meshes": {
     "HUM_F_ARM_HarlequinMotley_Body": {
-     "triangles": 9934,
-     "vertices": 9212,
+     "triangles": 9936,
+     "vertices": 9256,
      "surface_mm": [
       0.08,
       0.92,
@@ -104,7 +104,7 @@
      "texture_mm": [
       0.05,
       0.45,
-      103.12
+      102.26
      ],
      "posed_mm": {
       "walk-a": [
@@ -128,7 +128,7 @@
      "bones": 14
     }
    },
-   "triangles": 9934,
+   "triangles": 9936,
    "come_through": {
     "rest": 31,
     "walk-a": 40,
@@ -157,7 +157,7 @@
    "meshes": {
     "HUM_F_ARM_HarlequinMotley_Body": {
      "triangles": 7632,
-     "vertices": 7299,
+     "vertices": 7334,
      "surface_mm": [
       0.12,
       1.06,
@@ -165,8 +165,8 @@
      ],
      "texture_mm": [
       0.08,
-      1.01,
-      642.62
+      1.09,
+      648.27
      ],
      "posed_mm": {
       "walk-a": [
@@ -222,10 +222,10 @@
   "sprint-b": 168
  },
  "patch_spots": {
-  "rest": 23776,
-  "walk-a": 23763,
-  "walk-b": 23763,
-  "sprint-a": 23748,
-  "sprint-b": 23742
+  "rest": 23812,
+  "walk-a": 23799,
+  "walk-b": 23799,
+  "sprint-a": 23784,
+  "sprint-b": 23778
  }
 }

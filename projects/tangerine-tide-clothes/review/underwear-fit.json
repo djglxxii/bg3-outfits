@@ -1,0 +1,219 @@
+{
+  "source": "HUM_F_CLT_Humans_Underwear_A",
+  "fit_body": "HUM_F_NKD_Body_A_Mesh",
+  "rest_pose": true,
+  "donor_cloth": {
+    "vertices": 902,
+    "triangles": 1602,
+    "z_m": [
+      0.93981,
+      1.21245
+    ],
+    "triangle_edge_face_incidence": {
+      "2": 2289,
+      "1": 228
+    },
+    "samples": "all vertices, triangle centers and edge midpoints",
+    "body_signed_gap_mm": {
+      "min": -2.409,
+      "p05": 1.3,
+      "median": 3.546,
+      "p95": 9.105,
+      "max": 22.917
+    },
+    "body_crossing_pairs": 95,
+    "self_crossing_pairs": 0,
+    "self_crossing_pairs_between_disconnected_components": 0,
+    "inside_lining_signed_gap_mm": {
+      "min": -6.924,
+      "p05": -3.231,
+      "median": 1.611,
+      "p95": 78.002,
+      "max": 139.395
+    },
+    "skirt_crossing_pairs": 1548
+  },
+  "donor_lacing": {
+    "vertices": 3029,
+    "triangles": 5576,
+    "z_m": [
+      1.07592,
+      1.1971
+    ],
+    "triangle_edge_face_incidence": {
+      "2": 8110,
+      "1": 490,
+      "3": 6
+    },
+    "samples": "all vertices, triangle centers and edge midpoints",
+    "body_signed_gap_mm": {
+      "min": 1.024,
+      "p05": 2.005,
+      "median": 4.196,
+      "p95": 7.145,
+      "max": 8.026
+    },
+    "body_crossing_pairs": 0,
+    "self_crossing_pairs": 555,
+    "self_crossing_pairs_between_disconnected_components": 316,
+    "inside_lining_signed_gap_mm": {
+      "min": -4.333,
+      "p05": -2.739,
+      "median": 0.882,
+      "p95": 16.874,
+      "max": 18.556
+    },
+    "skirt_crossing_pairs": 703
+  },
+  "waist_drop_mm": 50.0,
+  "cloth_thickness_mm": {
+    "outer_to_inner_wall_mm_before_weld": {
+      "min": 0.0,
+      "p05": 0.055,
+      "median": 0.6,
+      "p95": 0.6,
+      "max": 0.6
+    },
+    "vertices_on_tapered_folds": 808,
+    "vertices_welded_at_zero_thickness_folds": 91,
+    "collapsed_lining_edge_count": 15,
+    "collapsed_lining_edge_length_mm": 120.943
+  },
+  "closure": "Centre-front lace-up fly, tied after stepping in.",
+  "facing": "Fly tongue, sewn under the wearer's right lip and lapped behind the other.",
+  "fit": {
+    "TT_Undershorts": {
+      "vertices": 6747,
+      "triangles": 13617,
+      "z_m": [
+        0.93911,
+        1.16249
+      ],
+      "triangle_edge_face_incidence": {
+        "2": 20302,
+        "3": 72,
+        "1": 15,
+        "4": 4
+      },
+      "samples": "all vertices, triangle centers and edge midpoints",
+      "body_signed_gap_mm": {
+        "min": 0.394,
+        "p05": 0.981,
+        "median": 3.327,
+        "p95": 8.498,
+        "max": 22.917
+      },
+      "body_crossing_pairs": 0,
+      "self_crossing_pairs": 0,
+      "self_crossing_pairs_between_disconnected_components": 0,
+      "inside_lining_signed_gap_mm": {
+        "min": 0.858,
+        "p05": 1.434,
+        "median": 3.357,
+        "p95": 78.2,
+        "max": 139.379
+      },
+      "skirt_crossing_pairs": 0
+    },
+    "TT_UndershortsLacing": {
+      "vertices": 3029,
+      "triangles": 5576,
+      "z_m": [
+        1.07592,
+        1.14872
+      ],
+      "triangle_edge_face_incidence": {
+        "2": 8110,
+        "1": 490,
+        "3": 6
+      },
+      "samples": "all vertices, triangle centers and edge midpoints",
+      "body_signed_gap_mm": {
+        "min": 1.28,
+        "p05": 1.724,
+        "median": 4.012,
+        "p95": 5.597,
+        "max": 6.562
+      },
+      "body_crossing_pairs": 0,
+      "self_crossing_pairs": 584,
+      "self_crossing_pairs_between_disconnected_components": 345,
+      "inside_lining_signed_gap_mm": {
+        "min": 1.568,
+        "p05": 1.764,
+        "median": 3.039,
+        "p95": 15.499,
+        "max": 17.256
+      },
+      "skirt_crossing_pairs": 0
+    },
+    "TT_UndershortsFacing": {
+      "vertices": 624,
+      "triangles": 1244,
+      "z_m": [
+        1.055,
+        1.155
+      ],
+      "triangle_edge_face_incidence": {
+        "2": 1866
+      },
+      "samples": "all vertices, triangle centers and edge midpoints",
+      "body_signed_gap_mm": {
+        "min": 0.709,
+        "p05": 0.957,
+        "median": 1.454,
+        "p95": 1.795,
+        "max": 2.792
+      },
+      "body_crossing_pairs": 0,
+      "self_crossing_pairs": 0,
+      "self_crossing_pairs_between_disconnected_components": 0,
+      "inside_lining_signed_gap_mm": {
+        "min": 1.494,
+        "p05": 2.344,
+        "median": 10.281,
+        "p95": 27.351,
+        "max": 29.052
+      },
+      "skirt_crossing_pairs": 0
+    }
+  },
+  "fly_coverage": {
+    "tested_rays": 3854,
+    "through_donor_outer_cloth": 471,
+    "through_fitted_cloth_and_facing": 0,
+    "x_range_m": [
+      -0.02,
+      0.02
+    ],
+    "z_range_m": [
+      1.061,
+      1.154
+    ]
+  },
+  "attachment_checks": {
+    "donor_cloth_to_lace_pairs": 1165,
+    "fitted_cloth_to_lace_pairs": 2403,
+    "facing_to_lace_pairs": 186,
+    "facing_to_cloth_pairs": 524,
+    "facing_to_cloth_pairs_wearer_right": 264
+  },
+  "weights": {
+    "TT_Undershorts": {
+      "maximum_influences": 4,
+      "maximum_sum_error": 4.470348358154297e-08,
+      "bound_to": "Armature"
+    },
+    "TT_UndershortsLacing": {
+      "maximum_influences": 4,
+      "maximum_sum_error": 3.725290298461914e-08,
+      "bound_to": "Armature"
+    },
+    "TT_UndershortsFacing": {
+      "maximum_influences": 4,
+      "maximum_sum_error": 4.563480615615845e-08,
+      "bound_to": "Armature"
+    }
+  },
+  "removed_wire_only_skirt_edges": 16
+}

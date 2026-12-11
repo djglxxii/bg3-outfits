@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "module": "HarlequinBootsTest",
+  "name": "Harlequin Heels and Stockings (test)",
+  "author": "djgLXXII",
+  "description": "Test version of the Harlequin Heels and Stockings.",
+  "version": [
+    1,
+    0,
+    0,
+    1
+  ],
+  "uuid": "e272a7d1-4441-401f-b7e7-d084accf2182",
+  "template_uuid": "7188abec-9c43-4666-917f-cf29858384cc",
+  "display_handle": "h2da62810gacb6g44e4g84a8g983652d1683f",
+  "description_handle": "hf1fd0440ged3dg4b3fgb395ge415bbfd094e",
+  "kind": "camp-boots",
+  "slot": "boots",
+  "using": "ARM_Camp_Shoes",
+  "parent_template": "6bb7a595-7646-48a9-9c44-d39f16c1c5cb",
+  "rarity": "Common",
+  "value": 1,
+  "weight": 1,
+  "armor_class": null,
+  "icon": "Item_ARM_Leather_3",
+  "treasure_table": "TUT_Chest_Potions",
+  "bodies": [
+    "HUM_F"
+  ]
+}

@@ -2,7 +2,9 @@
 
 The questions and rules: docs/garment-review.md. Replace every TODO, then `python outfit.py audit harlequin-boots --stamp`.
 
-Build 1.0.0.23, 2026-12-07: the garter (drop strap, connector ring, clip and button per leg) is the Motley's again,
+Build 1.0.0.55, 2026-12-11: maps only. The user, in game on the 1.0.0.54 test items: the boots look great; "the stockings I am not happy with ... revert the stockings back to the pre-model painting? Although I do like the slight creasing around the boots", too much splotchiness at the front of the knees and odd bulges at the top. `tools/texture_harlequin_boots.py --wear=reference/game/harlequin/refpack-tex-bt1/out --wear-boots-only`: the boot upper's painted crinkled patent exactly as the test item's (BM and PM texel for texel); the stockings the original satin (swatch, roughness 0.52, the scripted knee creases behind the knee as since 1.0.0.17), with no matte, silk, knit grain or wear tone, and of the painted wear only the ankle's gathering above the boot as relief (full below z 0.275 m, gone by 0.305; the collar tops out at 0.259), no tone and no roughness change. Outside the boot upper and that ankle band every map texel is the original's (BM and PM differ from the original only on the patent; NM also on 235,940 ankle texels). MSK and the dye defaults byte-identical to the original's. Mesh unchanged (`HUM_F.glb` the 1.0.0.54 bytes), so every row below holds. The test item is retired (`projects/harlequin/retired/bt1-wear-tests-1.0.0.54/`). Renders: `projects/harlequin/review/bt1-1055/`.
+
+Before that: Build 1.0.0.23, 2026-12-07: the garter (drop strap, connector ring, clip and button per leg) is the Motley's again,
 as through 1.0.0.19, and the Motley's thigh band is gone. The user: "remove the extra garter hardware and revert back
 to what matched the original source image ... we'll accept that these items go together and aren't meant to split
 apart". No piece of this item reshaped: the boot and stocking are as in 1.0.0.22 (reshaped calf, knee creases). The

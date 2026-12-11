@@ -1,0 +1,31 @@
+{
+  "shader": "CHAR_BASE_AlphaTest_2S",
+  "normal_encoding": "bg3-ag",
+  "mask_slots": [
+    "feet",
+    "shins",
+    "knees"
+  ],
+  "colors": {
+    "Cloth_Primary": [
+      0.1499,
+      0.0162,
+      0.4003
+    ],
+    "Cloth_Secondary": [
+      0.024,
+      0.024,
+      0.0312
+    ],
+    "Leather_Primary": [
+      0.9004,
+      0.4829,
+      0.0711
+    ],
+    "Metal_Primary": [
+      1.0,
+      0.6556,
+      0.1813
+    ]
+  }
+}

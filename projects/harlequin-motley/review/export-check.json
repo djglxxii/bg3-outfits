@@ -73,6 +73,11 @@
     },
     {
       "status": "ok",
+      "check": "no local dents on dense cloth",
+      "detail": "19986 dense vertices judged"
+    },
+    {
+      "status": "ok",
       "check": "no self-intersecting faces",
       "detail": ""
     },
@@ -99,6 +104,7 @@
     "triangles": 48098,
     "edge_length_p95_mm": 9.2,
     "edges_over_15mm_percent": 0.6,
+    "dense_vertices_judged_for_dents": 19986,
     "self_intersecting_faces": 0,
     "body": "HUM_F_NKD_Body_A_Mesh",
     "rest_offset_mm": {
@@ -112,6 +118,6 @@
   "summary": {
     "fail": 0,
     "warn": 1,
-    "ok": 16
+    "ok": 17
   }
 }

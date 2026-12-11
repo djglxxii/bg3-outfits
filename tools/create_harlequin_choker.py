@@ -244,6 +244,10 @@ up_b = (at_band(N // 2, BAND_T, h2) - at_band(N // 2, BAND_T, -h2)).normalized()
 right_b = Vector((-1, 0, 0))
 part.extend(solid(cv, cf, back_o, right_b, up_b, right_b.cross(up_b).normalized() * (1 if right_b.cross(up_b).y < 0 else -1), 13))
 obj, tris = ml.make_object("HQ_Choker", part, "HQ_Motley", "HQ_Motley", tag_attr="HQ_Region", sharp_angle=40)
+# the band's rims split all round, whatever their angle (the 1.0.0.53 crease: tools/fix_harlequin_choker_normals.py)
+sys.path.insert(0, str(ROOT / "tools"))
+import fix_harlequin_choker_normals as _fcn  # noqa: E402
+print("OUT band normals: sharp/smooth/changed", _fcn.band_sharp(obj))
 
 # checks: against the body in the scene and against the neck field
 body = bpy.data.objects["HUM_F_NKD_Body_A_Mesh"]

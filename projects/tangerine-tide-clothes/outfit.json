@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "module": "TangerineTideClothes",
+  "name": "Tangerine Tide Jersey and Skirt",
+  "author": "djgLXXII",
+  "description": "A green knit jersey with gold stripes, a crimson pleated skirt, and a brown leather belt with a brass buckle.",
+  "version": [
+    1,
+    0,
+    0,
+    0
+  ],
+  "uuid": "accb2a46-e986-4e41-a343-d4302687f4dc",
+  "template_uuid": "a88a5129-830a-4ccc-8029-138e2224d1c8",
+  "display_handle": "h17cf69f9gb16eg4aefg8976g58cd28d9cf88",
+  "description_handle": "hcc24b33cg385dg4dd5g9f4dg9bfd17ef4230",
+  "kind": "camp",
+  "slot": "body",
+  "using": "ARM_Camp_Body",
+  "parent_template": "f369f4fa-2da7-4693-a147-16cfaf02bca5",
+  "rarity": "Common",
+  "value": 1,
+  "weight": 1,
+  "armor_class": null,
+  "icon": "Item_ARM_Leather_3",
+  "treasure_table": "TUT_Chest_Potions",
+  "bodies": [
+    "HUM_F"
+  ]
+}

@@ -48,6 +48,10 @@ JPROJ = os.environ.get("HO_JACKET_PROJECT", "hello-owlie-jacket")
 COLL, PROJECT = dict(top=("HO_Top", "hello-owlie-top"), jacket=("HO_Jacket", JPROJ), boots=("HO_Boots", "hello-owlie-boots"))[ITEM]
 PROJECT = ROOT / "projects" / PROJECT
 CACHE = ROOT / f"reference/game/workbench/build-hello-owlie-tex-{ITEM}"
+SWCACHE = CACHE.parent                                          # the swatches' prepared caches, shared by the items
+# --cache=<dir>: previews, AO and the wear trial's extra outputs go there instead (the 2026-12-11 wear trial: the shared
+# cache is left alone). Copy ao.npy in first to reuse the bake the maps were made with.
+CACHE = Path(OPT["cache"]).resolve() if "cache" in OPT else CACHE
 SWATCH = ROOT / "reference/game/hello-owlie/refpack/out"
 OUT = Path(OPT["out"]).resolve() if "out" in OPT else None
 TEX, MATJSON = (OUT, OUT / "material.json") if OUT else (PROJECT / "art/textures", PROJECT / "art/material.json")
@@ -122,7 +126,7 @@ def log(*a):
 def swatch(name):
     """(h, w, 4) float32: linear RGB over the swatch's mean luminance (so its luminance averages 1), and its relief in
     standard deviations; and the swatch's mean linear colour. Flattened, then cross-faded at the edges so it tiles."""
-    f = CACHE.parent / f"build-hello-owlie-swatch-{name}.npz"
+    f = SWCACHE / f"build-hello-owlie-swatch-{name}.npz"
     src = SWATCH / f"swatch-{name}.png"
     if f.exists() and f.stat().st_mtime > src.stat().st_mtime and "rebake" not in OPT:
         z = np.load(f)
@@ -927,6 +931,135 @@ card_stats = {"HO_Fringe": cards("HO_Fringe", "HO_Cutoffs", 1.5, 1.0, 0.08, (0.2
 log("cards", json.dumps(card_stats))
 DEFAULT_MATERIAL = dict(shader="CHAR_BASE_AlphaTest_2S", normal_encoding="bg3-ag", mask_slots=[], colors={})
 
+# ---------------------------------------------------------------------------------------------------- painted wear trial
+# The jacket only, opt-in (2026-12-11, the user approved a trial at LIGHT wear; references/painted-textures.md sections 2
+# and 6, the Harlequin lessons of 2026-12-11 in the handbook). --wear-prep writes what tools/render_hello_owlie_wear.py
+# renders from (a flat feature albedo and a group mask, in the atlas); --wear=<dir> reads the paintings in <dir> back:
+# lit ones as relief, flat ones as tone and roughness. Groups (the outside cloth only, region 100): 1 the pink fleece,
+# 2 the white quilted panels (with the printed hearts), 3 the rib (cuffs, hem band, collar). Left out: the zip (teeth,
+# gaps, tape and stop), the mascot patch, the lining. The hearts take relief (the print puckers with its cloth) but no
+# tone, so the print stays exact. The code-drawn relief (quilting, seams, zip, wales) stays in H; the painted relief goes
+# into its own height field and its slopes are added to the code-drawn normals, so a texel with no painted relief keeps
+# its normal exactly. Every number below is [mine].
+WEAR_DIR = OPT.get("wear")
+WEAR_PREP = "wear-prep" in OPT
+wear_rep, H_wear = None, None
+if ITEM == "jacket" and (WEAR_DIR or WEAR_PREP):
+    zipm = np.zeros(n, bool)
+    if zip_sel is not None:
+        for k_ in ("teeth", "gaps", "tape"):
+            zipm[zip_sel[k_]] = True
+    zipm |= (piece == pj) & (mat == "steel")
+    out100 = (piece == pj) & (region == 100)
+    wgrp = np.zeros(n, np.int8)
+    wgrp[out100 & (mat == "fleece")] = 1
+    wgrp[out100 & np.isin(mat, ("panel", "bag"))] = 2
+    wgrp[out100 & (mat == "rib")] = 3
+    wgrp[zipm] = 0
+    qline = np.zeros(n, bool)
+    qline[q_[dq < 1.5]] = True
+    # mm from each texel of the jacket to where its outside meets the rim or the lining (a turned edge: the front opening,
+    # the hem band's foot, the cuffs' ends, the collar's top); 1e3 beyond 40 mm
+    mJ = meshes[pj]
+    f100 = np.flatnonzero(mJ["region"] == 100)
+    ekJ = tl.edge_kinds(mJ, faces=np.flatnonzero(np.isin(mJ["region"], (100, 101, 102))))
+    turn_lines = tl.lines_of(mJ, ekJ, lambda kind, r1, r2, mid, d: kind == "border" and 100 in (r1, r2))
+    free_lines = tl.lines_of(mJ, tl.edge_kinds(mJ, faces=f100), lambda kind, r1, r2, mid, d: kind == "free")
+    edge_mm = np.full(n, 1e3, np.float32)
+    selJ = np.flatnonzero(piece == pj)
+    if turn_lines:
+        d_, _, _ = tl.kd_near(tl.line_samples(turn_lines, 0.001), P[selJ], 0.04)
+        edge_mm[selJ] = np.where(np.isfinite(d_), d_ * 1000.0, 1e3)
+    log("wear groups", json.dumps(dict(fleece=int((wgrp == 1).sum()), panel=int((wgrp == 2).sum()), rib=int((wgrp == 3).sum()),
+                                       zip=int(zipm.sum()), turned_edge_lines=len(turn_lines), free_lines_of_outside=len(free_lines))))
+
+if ITEM == "jacket" and WEAR_DIR:
+    import hello_owlie_wear as hw
+    WDIR_ = Path(WEAR_DIR) if Path(WEAR_DIR).is_absolute() else ROOT / WEAR_DIR
+    TV_ = ("torso_front", "torso_back", "torso_left", "torso_right")
+    AV_ = ("arm_l_front", "arm_l_back", "arm_r_front", "arm_r_back")
+    CODE_ = {1: (1, 0, 0), 2: (0, 1, 0), 3: (0, 0, 1)}
+    GNAME = {1: "fleece", 2: "panel", 3: "rib"}
+    # the sleeves are read from the arm views past the armhole and from the torso views at it: a ramp along the arm
+    slv_s = np.where(sleeve, arm_s, 0.0)
+
+    def handover(view, ts_):
+        on_sleeve = sleeve[ts_]
+        if view.startswith("arm_"):
+            side_ok = (P[ts_, 0] > 0) if view.startswith("arm_l") else (P[ts_, 0] < 0)
+            return on_sleeve * side_ok * tl.smoothstep(0.02, 0.08, slv_s[ts_])
+        return np.where(on_sleeve, 1 - tl.smoothstep(0.02, 0.08, slv_s[ts_]), 1.0)
+    # relief: group: (smooth mm, broad mm, depth p95 mm, crease darkening (k, floor), fade from a turned edge (mm: none,
+    # all)). Smoothing near the texel spacing keeps a crease's shape (the BT1 bodysuit lesson: smooth to the texel
+    # density, not past it); the panels' 3 mm because the front painting's quilting grooves sit up to about 5 mm off the
+    # drawn ones (tile shifts p90 18 px on the panel), and a sharper read-back would draw a second line beside each.
+    W_RELIEF = {1: (float(OPT.get("fleece-smooth", 1.8)), float(OPT.get("fleece-broad", 60.0)), float(OPT.get("fleece-depth", 0.8)), (0.6, 0.85), (8.0, 18.0)),
+                2: (float(OPT.get("panel-smooth", 3.0)), 60.0, float(OPT.get("panel-depth", 0.4)), (0.5, 0.88), (8.0, 18.0)),
+                3: (1.5, 40.0, float(OPT.get("rib-depth", 0.3)), (0.5, 0.88), (4.0, 10.0))}
+    # tone: group: (amplitude on the log ratio, roughness change a log unit (paler = rubbed = smoother), clip of the
+    # factor). LIGHT wear: the white held to 0.94-1.04 (the brief's starting limit)
+    W_TONE = {1: (float(OPT.get("fleece-amp", 0.6)), 0.10, (0.93, 1.05)),
+              2: (float(OPT.get("panel-amp", 0.5)), 0.08, (0.94, 1.04)),
+              3: (0.5, 0.08, (0.93, 1.05))}
+    # the tone read-back's band (smooth, broad mm); the fleece's broad can be cut (--fleece-tone-broad) so only the nap's
+    # fine variation stays, not blotches a few cm across (2026-12-11, "could read as blotchy")
+    W_TONE_BAND = {1: (0.5, float(OPT.get("fleece-tone-broad", 120.0))), 2: (0.5, 120.0), 3: (0.5, 120.0)}
+    # scales each group's crease darkening k (1: the light trial's) and its floor
+    W_CREASE = {1: float(OPT.get("fleece-crease-k", 1.0)), 2: float(OPT.get("panel-crease-k", 1.0)), 3: float(OPT.get("rib-crease-k", 1.0))}
+    W_CREASE_LO = {1: float(OPT.get("fleece-crease-floor", 0.85)), 2: float(OPT.get("panel-crease-floor", 0.88)),
+                   3: float(OPT.get("rib-crease-floor", 0.88))}
+    # 2026-12-11 fixes, defaults off so the first trial's maps can be remade: fill the outlier test's small holes
+    # (--wear-fill=<mm>), fade texels seen only edge-on (--wear-graze=lo,hi on the summed view weight)
+    W_FILL = float(OPT.get("wear-fill", 0.0))
+    # the lit read-back's outlier ramp on |log ratio - broad mean| (--lit-outlier=lo,hi; 0.5,0.9 = the first trial's). At
+    # 0.5 it cut the dark cores of the deepest painted creases (their log ratio reaches -0.5 to -1 in a lit render), and
+    # each cut left a raised island ringed by its crease: the pinched dimple at her right elbow
+    W_LIT_OUT = tuple(float(v_) for v_ in OPT.get("lit-outlier", "0.5,0.9").split(","))
+    W_GRAZE = tuple(float(v_) for v_ in OPT["wear-graze"].split(",")) if "wear-graze" in OPT else None
+    H_wear = np.zeros(n, np.float32)
+    tone_f = np.ones(n, np.float32)
+    wear_tone = np.ones(n, np.float32)          # crease darkening x flat tone: the whole change of tone the wear makes
+    wear_rep = dict(folder=str(WDIR_.relative_to(ROOT)) if WDIR_.is_relative_to(ROOT) else str(WDIR_), relief={}, tone={})
+    for g, (sm, broad_mm, depth, (k_, lo_), fade) in W_RELIEF.items():
+        ts_ = np.flatnonzero(wgrp == g)
+        keep_ = {} if "wear-debug" in OPT else None
+        band, wsum, r_ = hw.read(P, N, ts_, WDIR_, CODE_[g], TV_ + AV_, "lit", sm, broad_mm, handover, keep=keep_,
+                                 fill_mm=W_FILL, grazing=W_GRAZE, outlier=W_LIT_OUT)
+        if keep_ is not None:
+            np.savez_compressed(CACHE / f"wear_debug_{GNAME[g]}.npz", ts=ts_, band=band, wsum=wsum, edge_mm=edge_mm[ts_],
+                                **{f"{v}__{k}": a for v, d in keep_.items() for k, a in d.items()})
+        band = band * tl.smoothstep(*fade, edge_mm[ts_])
+        painted = np.abs(band) > 1e-6
+        if not painted.any():
+            continue
+        scale = depth / max(float(np.percentile(np.abs(band[painted]), 95)), 1e-6)
+        H_wear[ts_] = (scale * band).astype(np.float32)
+        lo_ = W_CREASE_LO[g]
+        crease_ = np.clip(np.exp(W_CREASE[g] * k_ * np.minimum(band, 0)), lo_, 1.0)
+        tone[ts_] *= np.where(mat[ts_] == "bag", 1.0, crease_).astype(np.float32)     # the printed hearts' colour stays exact
+        wear_tone[ts_] *= np.where(mat[ts_] == "bag", 1.0, crease_).astype(np.float32)
+        r_.update(texels_per_mm_p50=round(float(np.median(tpm[ts_])) / 1000, 2), smooth_mm=sm, broad_mm=broad_mm, edge_fade_mm=list(fade),
+                  depth_p95_mm=depth, mm_per_log=round(scale, 3), crease_k=round(W_CREASE[g] * k_, 3), crease_floor=lo_,
+                  crease_tone_p01_1_5=[round(float(v_), 3) for v_ in np.percentile(crease_[mat[ts_] != "bag"], (0.1, 1, 5))], height_p5_50_95_mm=[round(float(v_), 3) for v_ in np.percentile(scale * band[painted], (5, 50, 95))])
+        wear_rep["relief"][GNAME[g]] = r_
+        log("wear relief", GNAME[g], json.dumps({k: v for k, v in r_.items() if k != "views"}), "%.0f s" % (time.time() - T0))
+    for g, (amp, ramp, clip_) in W_TONE.items():
+        ts_ = np.flatnonzero(wgrp == g)
+        band, wsum, r_ = hw.read(P, N, ts_, WDIR_, CODE_[g], TV_ + AV_, "flat", *W_TONE_BAND[g], handover)
+        band = band * tl.smoothstep(0.5, 2.0, edge_mm[ts_])
+        f_ = np.clip(np.exp(amp * band), *clip_).astype(np.float32)
+        f_ = np.where(mat[ts_] == "bag", 1.0, f_).astype(np.float32)     # the printed hearts stay exact
+        tone[ts_] *= f_
+        tone_f[ts_] = f_
+        wear_tone[ts_] *= f_
+        rough[ts_] -= (ramp * np.log(f_) / max(amp, 1e-6)).astype(np.float32)
+        r_.update(amp=amp, clip=list(clip_), tone_factor_p1_5_50_95_99=[round(float(v_), 3) for v_ in np.percentile(f_, (1, 5, 50, 95, 99))])
+        wear_rep["tone"][GNAME[g]] = r_
+        log("wear tone", GNAME[g], json.dumps({k: v for k, v in r_.items() if k != "views"}), "%.0f s" % (time.time() - T0))
+    wear_rep["wear_tone_p1_p99_by_material"] = {k: [round(float(v_), 3) for v_ in np.percentile(wear_tone[(mat == k) & (wgrp > 0)], (1, 99))]
+                                                for k in ("fleece", "panel", "bag", "rib")}
+    np.savez_compressed(CACHE / "wear_fields.npz", H_wear=H_wear, tone_f=tone_f, wear_tone=wear_tone)
+
 # ---------------------------------------------------------------------------------------------------- shade, encode
 shade = AO_FLOOR + (1 - AO_FLOOR) * ao
 flat = np.isin(mat, ("fringe", "art", "shell", "pshell", "fur", "pom"))    # fur under its own shells is not in shadow
@@ -942,8 +1075,32 @@ tl.check_finite(tone=tone, rough=rough, H=H, cast=cast)
 clipped = {k: round(float((tone[mat == k] > 1).mean()), 4) for k in sorted(set(mat.tolist()))}
 tone, rough = np.clip(tone, 0.02, 1).astype(np.float32), np.clip(rough, 0.15, 0.97).astype(np.float32)
 nrm = tl.height_to_normal(SIZE, idx, H, P, (1.0 / tpm).astype(np.float32))
-tilt = tl.tilt_degrees(nrm)
 steps = len(tl.height_steps(SIZE, idx, H, P))
+if H_wear is not None:
+    # the painted relief's slopes in an orthogonal tangent frame (the Harlequin 1.0.0.49 lesson), added to the code-drawn
+    # normals' slopes; where the painted field is flat the normal is left exactly as it was
+    sw_, frame_ = hw.height_to_normal_ortho(SIZE, idx, H_wear, P, (1.0 / tpm), N)
+    has_ = np.abs(sw_).sum(1) > 0
+    sb_ = nrm[:, :2].astype(np.float64) / np.maximum(nrm[:, 2:3].astype(np.float64), 1e-6)
+    nn_ = np.concatenate([sb_ + sw_, np.ones((n, 1))], 1)
+    nn_ /= np.linalg.norm(nn_, axis=1, keepdims=True)
+    nrm = np.where(has_[:, None], nn_, nrm).astype(np.float32)
+    st_all = tl.height_steps(SIZE, idx, H + H_wear, P)
+    st_w = tl.height_steps(SIZE, idx, H_wear, P)
+    wear_rep["normal_frame"] = frame_
+    st_b = tl.height_steps(SIZE, idx, H, P)
+    wear_rep["height_steps"] = dict(before=steps, after=int(len(st_all)), painted_field_alone=int(len(st_w)),
+                                    painted_field_alone_near_1mm=int(len(tl.height_steps(SIZE, idx, H_wear, P, near_mm=1.0))),
+                                    painted_field_alone_slope_half=int(len(tl.height_steps(SIZE, idx, H_wear, P, max_slope=0.5))),
+                                    painted_slope_deg_p99_max=[round(float(v_), 1) for v_ in np.degrees(np.arctan(np.percentile(np.linalg.norm(sw_[has_], axis=1), (99, 100))))],
+                                    before_by_material={k: int((mat[st_b] == k).sum()) for k in sorted(set(mat[st_b].tolist()))},
+                                    after_by_material={k: int((mat[st_all] == k).sum()) for k in sorted(set(mat[st_all].tolist()))})
+    wear_rep["relief_p95_mm_by_material"] = {k: round(float(np.percentile(np.abs(H_wear[(mat == k) & (H_wear != 0)]), 95)), 3)
+                                             for k in sorted(set(mat.tolist())) if ((mat == k) & (H_wear != 0)).sum() > 100}
+    wear_rep["tone_factor_p1_p99_by_material"] = {k: [round(float(v_), 3) for v_ in np.percentile(tone_f[(mat == k) & (wgrp > 0)], (1, 99))]
+                                                  for k in sorted(set(mat.tolist())) if ((mat == k) & (wgrp > 0)).sum() > 100}
+    log("wear", json.dumps({k: wear_rep[k] for k in ("height_steps", "relief_p95_mm_by_material", "tone_factor_p1_p99_by_material", "normal_frame")}))
+tilt = tl.tilt_degrees(nrm)
 log("normals %.0f s" % (time.time() - T0))
 
 seen = (ao > 0.3) & (alpha > 0.5)
@@ -955,6 +1112,10 @@ for name, (tgt, key) in sorted(target.items()):
     solved[name] = dict(sets=key, target_linear=[round(float(x), 4) for x in tgt], mean_tone=round(mean_tone, 3),
                         texels=int((dye == name).sum()), over_1=bool((c > 1).any()))
     colours[name] = [round(float(x), 4) for x in np.clip(c, 0, 1)]
+if "colours-from" in OPT:
+    # the wear trial: the dye colours of another run's report, so its previews compare like for like (worn tone would
+    # move the solve; in game the jacket takes the item's shared colours from material.json either way)
+    colours = json.loads(Path(OPT["colours-from"]).read_text(encoding="utf-8"))["colours"]
 undyed = sorted(set(dye.tolist()) - set(colours))
 assert not undyed, undyed
 
@@ -985,6 +1146,30 @@ rep = dict(item=ITEM, size=SIZE, texels=n, fill=round(n / SIZE ** 2, 3), clear_b
            swatches={k: dict(file=f"reference/game/hello-owlie/refpack/out/swatch-{k}.png", tile_mm=v) for k, v in TILE_MM.items()},
            mascot_art=art_used, colours=colours, solved=solved, tone_over_1_share=clipped, height_steps=steps, lines=lines_drawn, cards=card_stats, badge=badge_rep,
            materials={k: stats(mat == k) for k in sorted(set(mat.tolist()))}, seconds=round(time.time() - T0))
+if wear_rep is not None:
+    rep["painted_wear"] = wear_rep
 REPORT.write_text(json.dumps(rep, indent=1) + "\n", encoding="utf-8", newline="\n")
 log(json.dumps({k: rep[k] for k in ("colours", "tone_over_1_share", "height_steps", "seconds")}))
+if ITEM == "jacket" and WEAR_PREP:
+    # what the wear renders are made from: a flat albedo with every real feature in its own flat tone (the Harlequin
+    # 1.0.0.51 brief lesson: on one flat colour the model draws what it cannot see), and the groups' mask
+    FLAT_TONE = dict(fleece=0.90, panel=0.90, bag=0.90, rib=0.80, lining=0.70, collarin=0.90, steel=0.62, art=1.0)
+    keys_, inv_ = np.unique(mat, return_inverse=True)
+    tone_fl = np.array([FLAT_TONE.get(k, 0.9) for k in keys_], np.float32)[inv_]
+    tone_fl[qline] *= 0.84                                        # the quilting's stitched lines
+    if zip_sel is not None:
+        tone_fl[zip_sel["gaps"]] = 0.25
+        tone_fl[zip_sel["tape"]] = 0.72
+    cast_fl = np.ones((n, 3), np.float32)
+    cast_fl[mat == "art"] = cast[mat == "art"]
+    prev_fl = tl.preview_maps(atlas, tone_fl, nrm, dye, colours, alpha=alpha, cast=cast_fl, as_built=True)
+    tl.write_png(CACHE / "preview_flat.png", prev_fl["albedo"])
+    gim = np.zeros((n, 4), np.float32)
+    gim[:, 3] = 1
+    for g_, c_ in {1: (1, 0, 0), 2: (0, 1, 0), 3: (0, 0, 1)}.items():
+        gim[wgrp == g_, :3] = c_
+    tl.write_png(CACHE / "preview_group.png", atlas.full(gim, (0, 0, 0, 1)))
+    np.savez_compressed(CACHE / "wear_features.npz", idx=idx, wgrp=wgrp, qline=qline, heart=(mat == "bag"), zip=zipm, art=(mat == "art"),
+                        mat=mat)
+    log("wear prep", CACHE)
 log(json.dumps(rep["materials"]))

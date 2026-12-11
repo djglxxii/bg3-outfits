@@ -317,6 +317,10 @@ outfit, camp clothes, BG3. The same text goes on Ko-fi. Nexus went public later 
 
 ## 9. Harlequin Outfit (draft, 2026-12-10; for the Friday release, 2026-12-11)
 
+**Needs rewriting for Body Type 1 only (2026-12-11).** The Body Type 2 version was dropped and the outfit is back to
+the Body Type 1 items (Harlequin Motley, Heels and Stockings, Glove), the Body Type 1 cover and its credits. The draft
+below still describes both bodies; do not post it as it is.
+
 A new mod, so it gets a post here and the same on Ko-fi (`bg3-mod-publish` `references/patreon.md`, `kofi.md`).
 Publish it once the mod.io page is live and public. No credits: the pictures use the game's own heads and hair.
 The mod.io link below assumes the usual slug; read it off the live page before posting.

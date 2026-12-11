@@ -27,29 +27,5 @@
       0.6556,
       0.1813
     ]
-  },
-  "bodies": {
-    "HUM_M": {
-      "mask_slots": [
-        "feet"
-      ],
-      "colors": {
-        "Leather_Secondary": [
-          0.025,
-          0.025,
-          0.027
-        ],
-        "Leather_Tertiary": [
-          0.09,
-          0.045,
-          0.027
-        ],
-        "Metal_Primary": [
-          1.0,
-          0.6556,
-          0.1813
-        ]
-      }
-    }
   }
 }
