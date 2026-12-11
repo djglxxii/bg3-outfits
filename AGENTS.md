@@ -4,6 +4,38 @@ This is a native Windows BG3 outfit workshop. Read README.md and
 docs/windows-workflow.md before changing the build or art pipeline. The older
 setting-up-a-repo.md describes Linux; its Wine/Proton advice does not apply here.
 
+## How the main session works: plan, delegate, check
+
+The user, 2026-12-08: the main session's job is not to do the work itself.
+
+- **Plan** the stage, then break it into bounded pieces: one goal each, its inputs, what done looks like and how it is
+  measured, and what it may not touch. Brief each subagent completely (it sees only the brief): the files, the rules
+  that apply (this file, `docs/garment-review.md`, the skill's references), the numbers to hit and where they come
+  from, and what was already tried.
+- **Pick the model and effort for each piece.** Use the defaults for the active provider.
+
+  | Work | Anthropic | OpenAI (Codex) |
+  | --- | --- | --- |
+  | Design and pattern work, Marvelous Designer drafting and draping, fault diagnosis | Opus 5.5 High | GPT-6.2-Sol High |
+  | Scripted pipeline runs (UVs, maps, export, LODs, renders, pose checks, build and deploy) | Sonnet Medium | GPT-6.2-Sol Medium |
+  | Lookups and searches | Haiku Low | GPT-6.2-Sol Low |
+
+  Anthropic is capped at Opus 5.5 (`model: "opus"`) at its highest effort unless the user changes the cap.
+  OpenAI is capped at GPT-6.2-Sol Extra high (`model: "gpt-6.2-sol"`, `reasoning_effort: "xhigh"`).
+  Use `fork_turns: "none"` when specifying the model or effort in Codex.
+  Give the dedicated `garment-reviewer` agent only the renders for fresh-eyes review.
+- **Check every result yourself** before it reaches the user: read the numbers, look at the renders, run the garment
+  review. A subagent's report is a claim, not proof. Send it back with what is wrong, or fix the brief. Show the user
+  only work you judge right, or a question that is the user's to answer.
+- **When a subagent fails, find out why before retrying.** Try a new route if the method was wrong. Fix the brief
+  if it left something out. If the model or effort level was insufficient, move to a stronger model or higher
+  effort within the active provider's cap. Ask the user before going beyond that cap. Log each piece that needed
+  an escalation in the handbook so the defaults improve.
+- **Stop at 3 failed attempts** on one fault, by one subagent or across several: stop, and tell the user the status,
+  what was tried, and the options (an alternate design or route), then wait.
+- Pieces that touch the same files run one after another, never at once. Saving the workbench `.blend` is one writer at
+  a time.
+
 ## Building a garment piece: cut it from a real garment, or make it in Marvelous Designer
 
 Before modelling any piece, name its route and say it to the user: cut from a similar existing garment (Larian's or
