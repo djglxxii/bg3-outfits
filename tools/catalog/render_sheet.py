@@ -41,6 +41,17 @@ def clear():
 
 
 def make_mesh(name, verts, tris, corner_normals=None, corner_uv=None):
+    # A triangle with two corners on one vertex crashes normals_split_custom_set (access violation, Vampiress set,
+    # 2026-12-11). Give the repeated corner its own copy of the vertex: the triangle and every later corner stay in step.
+    tris = np.array(tris, dtype=np.int64)
+    verts = np.asarray(verts)
+    extra = []
+    for a, b in ((0, 1), (1, 2), (0, 2)):
+        for row in np.nonzero(tris[:, a] == tris[:, b])[0]:
+            extra.append(verts[tris[row, b]])
+            tris[row, b] = len(verts) + len(extra) - 1
+    if extra:
+        verts = np.vstack([verts, np.array(extra, dtype=verts.dtype)])
     me = bpy.data.meshes.new(name)
     me.vertices.add(len(verts))
     me.vertices.foreach_set("co", verts.astype(np.float32).ravel())

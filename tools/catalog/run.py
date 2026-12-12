@@ -126,6 +126,14 @@ def do_visual(idx, vid, mod_key, force) -> dict | None:
             if oid.replace(" ", "_") in fold:
                 oid = fold[oid.replace(" ", "_")]
                 obj = objects[oid]
+        if obj is None:
+            # the bank names the mesh differently from the GR2 (Cursed Apron shoes: bank "...Apron_Shoes.0", GR2
+            # "GF_Apron_02_Boots"): fall back to the object with the same export order, and say so
+            by_order = [k for k in objects if k.rsplit(".", 1)[-1] == str(m["export_order"])]
+            if len(by_order) == 1 and not any(k.split(".")[1] == m["name"] for k in objects if k.count(".") >= 2):
+                log(f"   mesh {m['name']} matched to bank object {by_order[0]} by export order (names differ)")
+                oid = by_order[0]
+                obj = objects[oid]
         mid = obj["material_id"] if obj else None
         if mid and mid not in mats:
             mats[mid] = F.material_record(idx, mid, work / "tex")

@@ -11646,3 +11646,41 @@ replacing `bg3data.nexus.nexus_entry` in the calling script ran the tool's dry r
 - Also (same day): in Nexus's Files editor the file description box takes typed text visually, but the dialog's
   `edit-file` request still sent `"description": ""` (twice), and a third save met a Cloudflare challenge (403). Don't
   automate that box; ask the user, or send `description` in the version request at upload.
+
+### 2026-12-11 · Textures · Where other makers put folds and creases: big ones in the mesh, fine ones baked into the normal map
+
+From the parts catalogue of eight clothing mods (Char, Luminiari, Obscen1ty, Skirbie, Ayuro's Black Desert port;
+`reference/game/catalog/`, each garment's `construction.md`). The split is the same in all of them.
+- **In the mesh:** the large folds of skinned cloth, which gets none from simulation. Witching Hour's four ruffle
+  tiers and Alee Serenity's circle skirt have modelled waves; bow loops, puffed sleeves and the Sugewa bikini's
+  crumpled strings are modelled too.
+- **In the normal map:** everything fine. Creases on bows and knots, the creases and weave on Ribbon Requiem's wraps,
+  the ruching on the Serenity dress's sides, the bolero's rib knit, seams, stitching, boning lines, pockets.
+- **How their maps differ from ours [mine, inferred from the renders; their source files are not visible]:** the
+  relief follows the form under it, as a bake from a detailed sculpt or a Marvelous Designer drape would. Ours is
+  painted by the image model over a render and read back as relief. That may be why ours passed on a hanging jacket
+  and read as melted wax on skin-tight pieces (the 2026-12-11 Hello Owlie entry above).
+- **Route to try [mine, not tested]:** for a tight piece, drape it in Marvelous Designer at higher detail and bake
+  that to the game mesh's normal map; keep the image model for grain and wear.
+- **Not checked:** whether their skin-tight pieces (stockings, fishnets, lace sleeve) carry creases at the knee, elbow
+  or hip. The naming passes were not asked. None of the eight mods has a bodysuit, so there is no outside example of
+  creases on one yet; Queen's Garments' two "Bunny" outfits may be the first (file names only, meshes not read).
+- Evidence: `python tools/catalog/find.py "ruffle"`, `"knot"`, `"lace"`; rest-pose renders only, nothing seen in game
+- Status: open
+
+### 2026-12-11 · Reference · The parts catalogue covers all nine studied mods; what to look up first
+
+`reference/game/catalog/` now holds 177 Body Type 1 visuals and 1,954 named parts from nine clothing mods (Queen's
+Garments is 1,558 of them). Each visual has a `construction.md`; `python tools/catalog/find.py "<word>"` makes a contact
+sheet. Rest-pose renders only: nothing here was seen in game. Look-ups that paid off while naming, as starting points:
+
+- Knots and bows: `"knot"`, `"bow"`. Every maker uses a knot block with loops pushed in. The one modelled woven knot
+  button is Crimson Wings' gold frog closure (`"frog"`, about 1,550 triangles a half).
+- Tailoring: `"waistcoat"`, `"collar"` (Scarlet: under-collar, collar fall and lapels as separate folded layers).
+- Pleats: `"pleat"` (Duskraven: 12 modelled knife-pleat units of about 1,200 triangles on a standard body; Maid Skirt).
+- Fur: `"fur"` (Regal: about ten layered alpha-cut sheets, 6,400 triangles; Artoria: hair cards, 50,300).
+- Draped and ruched skirts: `"cowl"`, `"ruch"`, `"gown"` (Secret Therapy, Chic, Loveless: single sheets, simulated
+  with a same-size or reduced proxy; Skirbie's firm setting is AnimDrive spring 225, the soft one 25).
+- Chains: `"chain"` (flat alpha strips in most; modelled links in Scarlet and Modokawa).
+- Known gaps: the search matches parts of words and stops at 24 hits; no per-height off-skin figures; bust-fit visuals
+  measure wrongly near the bust.
