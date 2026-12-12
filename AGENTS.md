@@ -4,6 +4,13 @@ This is a native Windows BG3 outfit workshop. Read README.md and
 docs/windows-workflow.md before changing the build or art pipeline. The older
 setting-up-a-repo.md describes Linux; its Wine/Proton advice does not apply here.
 
+## First question, every time: have we made something like this before?
+
+Ask it before starting any piece, texture, tool or page, and again whenever something goes wrong. Then look, don't
+answer from memory: `.claude/skills/bg3-outfit-blender/references/made-before.md` for garment pieces, the skill's
+references and `tools/` for methods and scripts, `docs/developer-handbook.md` for faults. If we have, start from that
+and say which one. If we have not, say so, and say what you searched. (The user, 2026-12-12.)
+
 ## The reference image is a guide, not a spec to copy 1-to-1
 
 The reference image supplied for an outfit is a rough guideline. A strict 1-to-1 replication may not be compatible
@@ -41,18 +48,32 @@ The user, 2026-12-08: the main session's job is not to do the work itself.
   if it left something out. If the model or effort level was insufficient, move to a stronger model or higher
   effort within the active provider's cap. Ask the user before going beyond that cap. Log each piece that needed
   an escalation in the handbook so the defaults improve.
+- **Before a second attempt at a fault**, look up how an earlier outfit of ours solved it (`references/made-before.md`
+  in the outfit skill).
 - **Stop at 3 failed attempts** on one fault, by one subagent or across several: stop, and tell the user the status,
   what was tried, and the options (an alternate design or route), then wait.
 - Pieces that touch the same files run one after another, never at once. Saving the workbench `.blend` is one writer at
   a time.
 
-## Building a garment piece: cut it from a real garment, or make it in Marvelous Designer
+## Building a garment piece: our own passed recipe, a real garment, or Marvelous Designer
 
-Before modelling any piece, name its route and say it to the user: cut from a similar existing garment (Larian's or
-another mod's, named), or, when none exists, drafted, sewn and draped in Marvelous Designer first, then fitted. Never
-generate a cloth piece in code around the body (a grid pushed off the skin, openings cut by fields), and don't rule MD
-out to save time (the user, 2026-12-08, after the Harlequin Body Type 2 waistcoat). Methods:
-`.claude/skills/bg3-outfit-blender/references/marvelous-designer.md` and `pattern-drafting.md`.
+Before modelling any piece, name its route and say it to the user. In this order:
+
+1. **A recipe from one of our publicly released outfits for this kind of piece** (the user, 2026-12-12, after the Tangerine Tide tee:
+   "if we have successfully created a particular piece before, we should automatically know how to re-create it").
+   Look the piece up in `.claude/skills/bg3-outfit-blender/references/made-before.md` first. A new design of that kind
+   reruns the recipe (a copy of its script) with new numbers; a variant of the same garment lifts the shipped mesh.
+   Name the outfit and the script. Each piece's route goes in the pieces file, and `python outfit.py made-before
+   --pieces <pieces.json>` must pass before any piece is modelled (`docs/pieces-file.md`).
+2. Cut from a similar existing garment (Larian's or another mod's, named).
+3. When neither exists, drafted, sewn and draped in Marvelous Designer first, then fitted.
+
+Never invent a new way to generate a cloth piece in code around the body (a grid pushed off the skin, openings cut by
+fields); a recipe in `made-before.md` is not that. An outfit that is only in the repo, unreleased, is not an approved recipe
+(the user, 2026-12-12). Don't rule MD out to save time (the user,
+2026-12-08, after the Harlequin Body Type 2 waistcoat). When a fault appears, check how the outfits in `made-before.md`
+solved it before changing route. Methods: `.claude/skills/bg3-outfit-blender/references/marvelous-designer.md` and
+`pattern-drafting.md`.
 
 ## Textures: prefer the image model, and ask first
 

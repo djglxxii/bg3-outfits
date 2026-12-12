@@ -571,6 +571,10 @@ def build_bundle(project: Path, *, source_only=False, settings=None) -> Path:
     with tempfile.TemporaryDirectory(prefix="build-", dir=project) as temporary:
         scratch = Path(temporary)
         if is_collection(project):
+            from .madebefore import owed, notice
+            pairs = owed(project)
+            if pairs:
+                print(f"Warning: {notice(pairs)}", file=sys.stderr)
             # A collection builds nothing from its outfits' sources: it takes each one's released pak.
             releases = {name: open_release(pak, scratch / "releases")
                         for name, pak in release_paks(project, m).items()}

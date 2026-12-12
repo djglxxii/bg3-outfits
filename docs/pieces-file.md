@@ -16,14 +16,18 @@ file is written from it once it is agreed. Where the two differ after that, fix 
 ## When
 
 1. **Intake** (`docs/reference-pack-workflow.md`, step 1). After the user agrees the inventory, write the pieces
-   file: pieces, `held_by`, `count`, `joins`, `ends`, `opens`. A `null` is a question. Put every `null` and every
+   file: pieces, `route`, `held_by`, `count`, `joins`, `ends`, `opens`. A `null` is a question. Each piece's `route`
+   is written with the made-before table open (the outfit skill's `references/made-before.md`): find the piece's kind
+   there first, and say the routes to the user with the inventory. Put every `null` and every
    construction question to the user in the same pass ("how many eyelets a side?", "what holds the fan?").
    For a drafted garment of a kind we have not made, a real pattern or tailoring reference answers some of them
    first: its fixed sizes go in `targets`, each with its source in `evidence_note` (the outfit skill's
    `references/pattern-drafting.md` §2).
 2. **Pack** (step 7). Add `stations` and each piece's `targets` from the traced edges, by script where one writes
    the targets JSON.
-3. **Before Blender.** Run the inspector (below). Fix the file with its findings, raise `file_version` with a line
+3. **Before Blender.** Run `python outfit.py made-before --pieces <the file>`: it must report no fault (a piece with
+   no route, a recipe the table does not hold, a kind the table holds passed over without a reason). No modelling,
+   drafting or Marvelous Designer work starts on a piece before that. Then run the inspector (below). Fix the file with its findings, raise `file_version` with a line
    saying what changed, and put what only the user can decide in `open_questions` and to the user.
 4. **During the build.** A change of design changes the file first.
 5. **After the build.** `tools/pieces_vs_mesh.py` lists what the workbench holds for each named mesh; compare counts
@@ -54,6 +58,7 @@ A piece:
  "item": "kunoichi-clothes",
  "mesh": "KN_FanCord",
  "evidence": "made", "evidence_note": "needed to wear the fan",
+ "route": {"by": "ours", "kind": "Belts, straps and hardware", "from": "tools/create_harlequin_straps.py"},
  "fit": "taut",
  "held_by": [{"by": "tension", "to": "body:hips"}, {"by": "knot", "to": "fan_cord"}],
  "count": {"knots": 1, "tails": 2, "stopper_knots": 2},
@@ -66,6 +71,12 @@ A piece:
 
 - `evidence`: one of seen, inferred, made (how such garments are made), guess, choice, user. Anything more goes in
   `evidence_note`.
+- `route`: how the piece will be made, decided with the made-before table open (the user, 2026-12-12: a piece we
+  have made before is looked up, not re-invented). `by` is one of: `ours` (a recipe from a released outfit: `from` is
+  a script in the table's rows for that kind; a new design reruns it with new numbers), `cut` (from Larian's or a
+  mod's garment, named in `from`), `md` (drafted and draped in Marvelous Designer), `with` (made as part of another
+  piece or only painted on it: `from` is that piece's id). `kind` is the table section looked in, by its heading. A
+  `cut` or `md` piece of a kind the table has recipes for says in `why_not_ours` why none of them serves.
 - `fit`: hangs, tight, taut or rigid. A piece that does two (fitted over the bust, hanging below) is two entries or
   says which part does which in `fit_note`.
 - `held_by`: a list of `{"by", "to"}`. `by` is one of seam, stitch, knot, eyelet, fastener, fold, rivet, glue,
@@ -92,8 +103,8 @@ A join:
 
 ## The inspector
 
-One fresh agent (general-purpose), after the file is written and before any modelling. Give it the pieces file and
-the pack's views, and nothing else: no audits, plans, scripts or opinions. It changes nothing. Ask it to check, with
+One fresh agent (general-purpose), after the file is written and before any modelling. Give it the pieces file,
+the pack's views and the made-before table, and nothing else: no audits, plans, scripts or opinions. It changes nothing. Ask it to check, with
 the reasoning or arithmetic written out:
 
 1. Held: is every piece held by something real, and does each chain reach the body? What would slide, spin, fall or
@@ -104,6 +115,8 @@ the reasoning or arithmetic written out:
    against buckles, cords against channels)?
 5. Could each piece be made from real material, and can she put each item on and take it off by the `opens` steps?
 6. Every place a modeller would have to guess, most important first.
+7. Routes, read against the made-before table: for each piece, is there a row of its kind that would serve and is
+   not the one chosen? Does each `why_not_ours` hold up? Is any `with` piece really a piece of its own?
 
 It reports a verdict (ready, or fix first), the findings most serious first with a suggested fix as replacement text
 or numbers, and what it could not check. It has no body measurements, so it cannot judge heights against the body;
@@ -113,6 +126,8 @@ the pack's measuring does that. A second look after large fixes is a new agent, 
 
 - `projects/kunoichi/reference/pack/pieces.json` is the trial, written after the build in a looser form of this
   format (free-text `held_by`, mixed `count` shapes). Use the format above, not its shapes.
+- The pieces files written before 2026-12-12 (Kunoichi, Gladiatrix, Might Maiden, Tangerine Tide) have no routes;
+  the check reports every piece of theirs. Add routes when one of them is next worked on.
 - Not built: a script that compares counts with the mesh by itself, and any gate in `outfit.py audit`. Both wait until
   one outfit has been through intake with the file.
 - What did not transfer from the other skill: a fixed box of space per piece, one builder agent per piece, and blind

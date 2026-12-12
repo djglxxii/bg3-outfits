@@ -209,6 +209,9 @@ as outfits join it.
 After an outfit goes live (a new one or an update), run `python outfit.py pack-release outfit-pack <bundle>
 <live version>`. It takes the pak installed in the game's Mods folder (or `--pak <file>`), checks it is that
 outfit's module at that version, copies it to `releases/` and records it, adding a new outfit to `bundles`.
+It then says whether the made-before table covers that build; if not, fill the table in the same step
+(`.claude/skills/bg3-outfit-blender/references/made-before.md`, "Filling the table after a release";
+`python outfit.py made-before` lists what is owed, and the pack's build warns until it is done).
 Then raise the collection's version, build, sync its Toolkit project, Publish Local and audit. A Toolkit sync
 never deletes, so after an outfit leaves `bundles`, or a release ships fewer files than the last, move the
 `EXTRA` files the sync lists out of the workspace before Publish Local. While the pack is enabled in a test

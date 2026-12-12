@@ -29,6 +29,9 @@ cycle that produces the pak; this skill starts when a pak is ready to ship or a 
   memory. A key the user pastes into chat goes into those files at once; tell them it is now in the
   transcript and can be revoked on the site. Redact keys in any error text you quote.
 - **Only the Outfit Pack goes to Nexus**; single outfits stay on mod.io (the user, 2026-12-01).
+- **Every outfit build that goes live gets its pieces written into the made-before table, unasked** (the user,
+  2026-12-12): after `outfit.py pack-release`, follow the outfit skill's `references/made-before.md`, "Filling the
+  table after a release". `python outfit.py made-before` lists what is owed.
 - **A new mod or a content update (a new body type, a new outfit in the pack) gets a Patreon post; a bug fix doesn't**
   (the user, 2026-12-04): shown with the go-live step,
   published once the mod is live and public (`references/patreon.md`). **The same post goes on Ko-fi** in the same

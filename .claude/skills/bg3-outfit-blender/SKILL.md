@@ -218,7 +218,8 @@ It uses a different, Collada-based pipeline, so treat it as leads to verify, not
 ## References
 
 Stage guides (read the one for the stage you are on):
-- `references/stages.md`: every stage in full, with what to settle and its gate; the pre-export check.
+- `references/stages.md`: every stage, what to settle, its gate; the pre-export check.
+- `references/made-before.md`: released outfits' pieces, by kind. Stage 1 looks here first.
 - `references/modelling.md`, `skinning.md`, `uv-layout.md`, `texturing.md`: stages 3 to 6.
 - `references/pattern-drafting.md`, `marvelous-designer.md`: stage 2b, drafting and draping; `docs/drape-tools.md`
   for the tools' quirks.

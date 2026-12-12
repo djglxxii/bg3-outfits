@@ -987,6 +987,46 @@ class OutfitTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             load_bundle(collection)
 
+    def test_made_before_lists_released_builds_the_table_does_not_cover(self):
+        from bg3outfits.madebefore import covered, owed, notice
+        collection = self.root / "pack"
+        collection.mkdir()
+        (collection / "collection.json").write_text(json.dumps({"released": {
+            "tee": {"version": "1.0.0.4"}, "boots": {"version": "1.0.0.9"}}}))
+        table = self.root / "made-before.md"
+        self.assertEqual(owed(collection, table), [("tee", "1.0.0.4"), ("boots", "1.0.0.9")])
+        table.write_text("# Made before\n\n- tee 1.0.0.4\n\n## Releases covered\n\nText.\n\n- tee 1.0.0.3\n"
+                         "- `boots 1.0.0.9`: boots only\n\n## Later\n\n- tee 1.0.0.4\n", encoding="utf-8")
+        self.assertEqual(covered(table), {("tee", "1.0.0.3"), ("boots", "1.0.0.9")})
+        self.assertEqual(owed(collection, table), [("tee", "1.0.0.4")])
+        self.assertIn("tee 1.0.0.4", notice(owed(collection, table)))
+
+    def test_made_before_checks_every_piece_has_a_route_against_the_table(self):
+        from bg3outfits.madebefore import route_faults
+        table = self.root / "made-before.md"
+        table.write_text("## Close knit tops\n\n| Piece | Outfit | Script(s) |\n| --- | --- | --- |\n"
+                         "| Tee | Y2K | `tools/create_y2k_tee.py` |\n\n## Capes\n\n## Releases covered\n\n- y2k 1.0.0.23\n",
+                         encoding="utf-8")
+        pieces = self.root / "pieces.json"
+
+        def faults(**routes):
+            pieces.write_text(json.dumps({"pieces": {name: ({"route": route} if route else {})
+                                                     for name, route in routes.items()}}))
+            return route_faults(pieces, table)
+
+        tops = "Close knit tops"
+        self.assertEqual(faults(tee={"by": "ours", "kind": tops, "from": "tools/create_y2k_tee.py"},
+                                band={"by": "with", "from": "tee"},
+                                cape={"by": "md", "kind": "Capes"},
+                                vest={"by": "cut", "kind": tops, "from": "HUM_F_CLT_Shirt_D",
+                                      "why_not_ours": "woven, with a collar"}), [])
+        self.assertEqual(len(faults(tee=None)), 1)
+        self.assertEqual(len(faults(tee={"by": "ours", "kind": tops, "from": "tools/create_other.py"})), 1)
+        self.assertEqual(len(faults(tee={"by": "md", "kind": tops})), 1)
+        self.assertEqual(len(faults(tee={"by": "cut", "kind": "Capes"})), 1)
+        self.assertEqual(len(faults(tee={"by": "ours", "kind": "Releases covered", "from": "x"})), 1)
+        self.assertEqual(len(faults(band={"by": "with", "from": "band"})), 1)
+
     def test_pack_release_keeps_the_released_pak_and_checks_it_is_the_outfit(self):
         collection, data, _, _ = self.collection_fixture()
         create_project(self.root / "cape", new_manifest("cape", "Cape"))

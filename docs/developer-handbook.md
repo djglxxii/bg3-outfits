@@ -66,6 +66,30 @@ links to them:
 
 ## Entries
 
+### 2026-12-12 · Process · A piece we had made before was re-invented: route rule and a made-before table
+
+The user, after Tangerine Tide's tee (cut from the shipped Y2K mesh, failed 3 passes, sent to Marvelous Designer): "if
+we have successfully created a particular piece before, we should automatically know how to re-create it. not re-invent
+the method every time."
+
+- Five close knit tops had passed in game (Y2K, Sock Hop, Pop Princess, Mosh Pit, Hello Owlie). Both tee faults were
+  already solved in them: the neckline as one flat cut through a closed-neck shell (`tools/create_pop_princess_top.py`,
+  Mosh Pit's V from two planes) and the bust points smoothed by `toplib.FitBody`. The intake named only the Y2K tee.
+- Four gaps in the instructions: no look-up of our own garments by kind; the route rule gave only "cut from Larian's
+  or a mod's garment" or MD, and its ban on code-made cloth read as banning the recipes that passed; "fork the
+  scripts" and "lift the shipped mesh" stood side by side with no rule for which; fixes recorded only in docstrings.
+- Changed [agreed, the user 2026-12-12]: `AGENTS.md` route order (our own passed recipe first; check earlier outfits
+  before a second attempt), `references/made-before.md` (new), `references/stages.md` stages 1 and 10,
+  `references/modelling.md` ("Fork the nearest item": new design reruns the recipe, a variant lifts the mesh).
+- Filled in automatically at go-live (the user, 2026-12-12): `outfit.py pack-release` and the pack's build say when a
+  released build is missing from the table's "Releases covered" list; `outfit.py made-before` lists what is owed
+  (`bg3outfits/madebefore.py`).
+- Forced at intake: every piece in `pieces.json` has a `route` (ours, cut, md, with), checked by `outfit.py
+  made-before --pieces` before any modelling, and by the pieces inspector (`docs/pieces-file.md`).
+- The table lists publicly released outfits only (the user, 2026-12-12: "just because an outfit exists in our repo
+  doesn't mean it's approved"); rows are added when an outfit goes live.
+- Status: folded into AGENTS.md ("Building a garment piece"), the skill's references/made-before.md, stages.md and modelling.md (2026-12-12)
+
 ### 2026-12-10 · Block-out · Hull rings need the arms dropped and a smoothed radius table
 
 Gladiatrix block-out (`tools/create_gladiatrix_blockout.py`). Hull slices of the workbench body at one height
@@ -11724,3 +11748,37 @@ run only on request. Search with `python tools/catalog/find.py "<word>" --mod va
 - Brief: naming agents ignored "open about half the part pictures" and marked tile-read entries "part picture"; give
   a tool-call floor or a list of ids to open if depth matters.
 - Status: folded into the skill's references/mod-patterns.md ("Plan", how Larian builds clothes), modelling.md ("Finding one") and docs/windows-workflow.md ("Vanilla references", reading Larian's garment files) (2026-12-12)
+
+### 2026-12-11 · Intake · Tangerine Tide: what the pieces inspector and the block-out caught before any modelling
+
+- The pieces-file inspector, given only `pieces.json` and the one source picture, found two faults a build would have
+  hit: a 32 mm harness ring (24 mm inside) for a 25 mm strap, and a close mid-calf boot with no opening ("unbuckling
+  does nothing for a rigid tube"). Check every ring's inside size against what passes through it, and every closed
+  boot's opening, when writing the file. It also miscounted stripes and swapped left and right: check its reading of
+  the picture against an enlarged crop before taking it.
+- Image edits: `--complexity=low` with "change nothing else" kept the body and the rest of the outfit while one piece
+  was repainted (boot height, then the whole skirt's cut in four views), at about $0.10 a view.
+- The four painted views disagreed on a flat ring's size (9 cm edge-on, 5 cm face-on). Size hardware on the object.
+- Flat rings on the side of the hip, 8 mm proud, are still in the hands' path in the walk (0 to 3.5 mm inside, human
+  and elf), and an A-line skirt 20 mm off the side of the thigh is too (21.7 mm). The "nothing hangs at the side of
+  the hip" rule holds for things stitched flat, and for loose cloth there.
+- Evidence: `projects/tangerine-tide/review/blockout.json`, `reference/blockout-loops.png`, `pack/audit-sheet.md`.
+- Status: open
+
+## 2026-12-12 · Modelling · Tangerine Tide: a close tee cut from a cropped tee failed after three passes; MD instead
+
+Status: open
+
+- Cutting a waist-length V-neck tee from the Y2K cropped tee (lift the mesh, grow rings down, recut the neck) took
+  three Opus High passes and still left two faults the route could not remove: the body's bust points tent a cloth
+  fitted as a membrane (a 5 mm nub each side, plus a shelf under the bust), and a diagonal V cut across grid rows
+  leaves a stepped edge. The user chose Marvelous Designer. Evidence: `projects/tangerine-tide-clothes/review/`
+  (tee-clay.json, the pass-3 sheet), `tools/create_tangerine_tide_tee.py`.
+- General: a neck or hem cut on a diagonal belongs in the pattern, not cut across a finished grid. A top worn over
+  a bra is draped over a body with the bust points smoothed away.
+- The fresh-eyes reviewer found the lapped hem band flaring like a peplum; the cause was my brief (tee over the
+  waistband). Tucking the tee in, and painting both bands (the user's call), removed two pieces and their faults.
+- Skirt drape: a hem squared by lifting lines curves the waist edges and the skirt hangs as a cone; draft the hem
+  level. 15 mm of centre-back flare folded in under the seat; 5 mm did not (`projects/tangerine-tide/pattern/drape-v1.json`).
+- The intake entry above quotes the block-out's pass-1 hand numbers; pass 2 found a body-slice fault in them. Use
+  `projects/tangerine-tide/review/blockout.json` pass 2.

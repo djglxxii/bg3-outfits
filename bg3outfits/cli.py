@@ -91,6 +91,11 @@ def parser() -> argparse.ArgumentParser:
     pack.add_argument("collection", help="Collection slug or directory, e.g. outfit-pack")
     pack.add_argument("bundle", help="The outfit's bundle slug, e.g. dragon-officer")
     pack.add_argument("version", help="The outfit's released build, e.g. 1.0.0.23")
+    made = sub.add_parser("made-before", help="List the released builds whose pieces are not yet in the made-before "
+                                              "table (exit 1 if any)")
+    made.add_argument("collection", nargs="?", default="outfit-pack", help="Collection slug or directory")
+    made.add_argument("--pieces", type=Path, help="Check every piece's route in this pieces.json against the table "
+                                                  "instead (exit 1 on any fault)")
     pack.add_argument("--pak", type=Path, help="The released pak, if not the one installed in the game's Mods folder")
     meta = sub.add_parser("strip-metadata", help="Strip metadata (C2PA, generator text, EXIF, XMP) from PNG/JPEG "
                                                  "files or folders in place; pixels stay identical")
@@ -152,6 +157,21 @@ def main(argv=None) -> int:
             from .bundle import record_release
             record = record_release(project_path(args.collection), args.bundle, args.version, args.pak)
             print(f'{args.bundle} {record["version"]} recorded: {record["pak"]} ({record["sha256"][:12]})')
+            from .madebefore import owed, notice
+            pairs = owed(project_path(args.collection))
+            if pairs:
+                print(f"Next: {notice(pairs)}")
+        elif args.command == "made-before":
+            from .madebefore import owed, notice, route_faults
+            if args.pieces:
+                faults = route_faults(args.pieces)
+                print("\n".join(faults) if faults else f"{args.pieces}: every piece has a route")
+                return 1 if faults else 0
+            pairs = owed(project_path(args.collection))
+            if pairs:
+                print(notice(pairs))
+                return 1
+            print("made-before.md covers every released build in the collection")
         elif args.command == "strip-metadata":
             from .imagemeta import images, strip_file
             found = 0

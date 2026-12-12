@@ -202,7 +202,12 @@ the first came from an addition: padding, a two-sided shader, a separate zip, fa
   "is yours or you have the right to use it".
 
 **Fork the nearest item that passed in game.** A new item of a kind made before starts as a copy of that item's scripts
-with named changes, not from an empty file. Three Harlequin items reached clay in one to three runs this way: the
+with named changes, not from an empty file. `made-before.md` lists the pieces of our publicly released outfits by kind, with script
+and result: look there first. Which of the two reuse rules applies: a **new design** of a kind made before (another
+length, neckline or sleeve) reruns the recipe with new numbers, as here; a **variant of the same garment** lifts the
+shipped mesh, as in the next bullet. Recutting a lifted mesh into a new design by hand failed (Tangerine Tide's tee from
+the shipped Y2K tee, 2026-12-12: a stepped V along the grid rows and bust nubs after 3 passes, both already solved by
+the recipe: a closed neck cut flat afterwards, `toplib.FitBody`). Three Harlequin items reached clay in one to three runs this way: the
 bodysuit from the Aerobics leotard's generator (a new outline only), the heels from the Sock Hop heels (a collar instead
 of the cut opening, the block heel drawn in to a stiletto), the glove from the Mosh Pit glove (longer, the fingers cut
 off). Say in the new script's docstring what is kept and what differs. Two traps from the bodysuit: outline keys by
