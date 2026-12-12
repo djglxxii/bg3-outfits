@@ -3,6 +3,7 @@ top-level index.json, all under reference/game/catalog/ (ignored by Git).
 
   python tools/catalog/run.py --mod <extract dir> --lsx <lsx dir> --match <regex> [--force] [--outfit NAME]
       [--no-outfit] [--only-facts]
+  python tools/catalog/run.py --vanilla --chunk N --no-outfit      (Larian's garments; see vanilla.py)
 
 --mod     the mod's raw extract (reference/game/mods/<name>): GR2, DDS, meta.lsx, localization, stats
 --lsx     the same mod with its LSF converted to LSX (reference/game/mods-lsx/<name>)
@@ -34,6 +35,7 @@ import facts as F  # noqa: E402
 
 TILE = (600, 800)
 DO_PARTS = True
+CULL_BACKFACES = False      # --vanilla: Larian's two-shell cloth is drawn with back faces culled (render_sheet.add_cull)
 SHEET_W = 2400
 BAND = 34
 
@@ -176,7 +178,8 @@ def do_visual(idx, vid, mod_key, force) -> dict | None:
                         "nm_mode": mrec.get("nm_mode"),
                         "alpha_test": "alphatest" in (mrec.get("shader") or "").lower(),
                         "flat": (0.78, 0.6, 0.5) if (skin_like or not mrec.get("in_mod")) else (0.6, 0.6, 0.6),
-                        "subject": not skin_like and not m["cloth_physics_proxy"]})
+                        "subject": not skin_like and not m["cloth_physics_proxy"],
+                        "cull_backfaces": CULL_BACKFACES})
     slot = vrec["slot"]
     item_slot = next((i["slot"] for i in items if i.get("slot")), None)
     job = {"mode": "visual", "body_npz": str(convert.body_bundle()), "hide_codes": codes, "meshes": entries,
@@ -558,9 +561,12 @@ def index_entry(mod_key, f):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--mod", required=True)
-    ap.add_argument("--lsx", required=True)
-    ap.add_argument("--match", required=True)
+    ap.add_argument("--mod")
+    ap.add_argument("--lsx")
+    ap.add_argument("--match", default=".")
+    ap.add_argument("--vanilla", action="store_true", help="Larian's garments listed by FTCC (vanilla.py); key 'vanilla'")
+    ap.add_argument("--chunk", type=int, help="with --vanilla: chunk N of reference/game/catalog/vanilla/_chunks.json")
+    ap.add_argument("--list", help="with --vanilla: file of visual names, one per line")
     ap.add_argument("--force", action="store_true")
     ap.add_argument("--outfit")
     ap.add_argument("--no-outfit", action="store_true")
@@ -570,11 +576,25 @@ def main():
     a = ap.parse_args()
     global DO_PARTS
     DO_PARTS = not a.no_parts
-    mod_dir, lsx_dir = Path(a.mod).resolve(), Path(a.lsx).resolve()
-    mod_key = safe_name(mod_dir.name)
-    idx = F.ModIndex(mod_dir, lsx_dir)
     rx = re.compile(a.match)
-    vids = [vid for vid, v in idx.visuals.items() if rx.search(v["attrs"].get("Name") or "")]
+    if a.vanilla:
+        import vanilla as VAN
+        VAN.install_hooks()
+        global CULL_BACKFACES
+        CULL_BACKFACES = True
+        idx, mod_key = VAN.VanillaIndex(), "vanilla"
+        pick = set(VAN.chunk_ids(a.chunk)) if a.chunk else None
+        names_ok = set(Path(a.list).read_text(encoding="utf-8").split()) if a.list else None
+        vids = [vid for vid, v in idx.visuals.items() if rx.search(v["attrs"].get("Name") or "")
+                and (pick is None or vid in pick) and (names_ok is None or v["attrs"].get("Name") in names_ok)]
+        VAN.prefetch(idx, vids)
+    else:
+        if not (a.mod and a.lsx):
+            ap.error("--mod and --lsx are required without --vanilla")
+        mod_dir, lsx_dir = Path(a.mod).resolve(), Path(a.lsx).resolve()
+        mod_key = safe_name(mod_dir.name)
+        idx = F.ModIndex(mod_dir, lsx_dir)
+        vids = [vid for vid, v in idx.visuals.items() if rx.search(v["attrs"].get("Name") or "")]
     vids.sort(key=lambda v: idx.visuals[v]["attrs"].get("Name"))
     log(f"{len(vids)} visuals match {a.match!r}")
     from collections import Counter

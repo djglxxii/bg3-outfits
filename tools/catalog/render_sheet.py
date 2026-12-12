@@ -90,6 +90,21 @@ def load_body(hide_codes):
     return full, masked, P, T, g2b(n)
 
 
+def face_game_normals(P, T, cn, cu):
+    """Wind each triangle so its front side is the side its own (game) corner normals point to; used only with
+    cull_backfaces, so that culling hides the shell facing away rather than a winding left over from export."""
+    if cn is None:
+        return T, cn, cu
+    cr = np.cross(P[T[:, 1]] - P[T[:, 0]], P[T[:, 2]] - P[T[:, 0]])
+    flip = (cr * g2b(cn).reshape(-1, 3, 3).mean(1)).sum(1) < 0
+    if not flip.any():
+        return T, cn, cu
+    order = np.where(flip[:, None], [0, 2, 1], [0, 1, 2])
+    T = np.take_along_axis(T, order, 1)
+    idx = (np.arange(len(T))[:, None] * 3 + order).ravel()
+    return T, cn[idx], None if cu is None else cu[idx]
+
+
 def load_meshes(entries):
     objs = []
     cache = {}
@@ -102,14 +117,39 @@ def load_meshes(entries):
         T = d[f"m{k}_tris"]
         cn = d[f"m{k}_corner_normals"] if f"m{k}_corner_normals" in d else None
         cu = d[f"m{k}_corner_uv0"] if f"m{k}_corner_uv0" in d else None
+        if e.get("cull_backfaces"):
+            T, cn, cu = face_game_normals(P, T, cn, cu)
         ob = make_mesh(e["label"], P, T, cn, cu)
         vn = np.zeros_like(P)
         if cn is not None:
             np.add.at(vn, T.ravel(), g2b(cn))
         vn /= np.maximum(np.linalg.norm(vn, axis=1, keepdims=True), 1e-12)
         ob["entry"] = json.dumps(e)
+        ob["cull"] = 1.0 if e.get("cull_backfaces") else 0.0
         objs.append((ob, e, P, T, vn))
     return objs
+
+
+def add_cull(m):
+    """Back faces see-through on objects whose "cull" property is 1 (set only for entries with cull_backfaces, the
+    vanilla mode: Larian's double-sided cloth is two coincident shells wound opposite ways, drawn with back-face
+    culling in game). On every other object the mix factor is 0 and the material renders as before."""
+    nt = m.node_tree
+    out = next(n for n in nt.nodes if n.type == "OUTPUT_MATERIAL")
+    src = out.inputs["Surface"].links[0].from_socket
+    geo = nt.nodes.new("ShaderNodeNewGeometry")
+    at = nt.nodes.new("ShaderNodeAttribute")
+    at.attribute_type, at.attribute_name = "OBJECT", "cull"
+    mul = nt.nodes.new("ShaderNodeMath")
+    mul.operation = "MULTIPLY"
+    nt.links.new(geo.outputs["Backfacing"], mul.inputs[0])
+    nt.links.new(at.outputs["Fac"], mul.inputs[1])
+    mix = nt.nodes.new("ShaderNodeMixShader")
+    nt.links.new(mul.outputs[0], mix.inputs[0])
+    nt.links.new(src, mix.inputs[1])
+    nt.links.new(nt.nodes.new("ShaderNodeBsdfTransparent").outputs[0], mix.inputs[2])
+    nt.links.new(mix.outputs[0], out.inputs["Surface"])
+    return m
 
 
 def mat_flat(name, rgb, rough=0.55):
@@ -118,7 +158,7 @@ def mat_flat(name, rgb, rough=0.55):
     b = next(n for n in m.node_tree.nodes if n.type == "BSDF_PRINCIPLED")
     b.inputs["Base Color"].default_value = (*rgb, 1)
     b.inputs["Roughness"].default_value = rough
-    return m
+    return add_cull(m)
 
 
 def mat_textured(name, e):
@@ -179,7 +219,7 @@ def mat_textured(name, e):
         nm.uv_map = "UV0"
         nt.links.new(comb.outputs[0], nm.inputs["Color"])
         nt.links.new(nm.outputs["Normal"], b.inputs["Normal"])
-    return m
+    return add_cull(m)
 
 
 def setup_render(w, h):

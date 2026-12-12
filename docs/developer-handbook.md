@@ -11684,3 +11684,25 @@ sheet. Rest-pose renders only: nothing here was seen in game. Look-ups that paid
 - Chains: `"chain"` (flat alpha strips in most; modelled links in Scarlet and Modokawa).
 - Known gaps: the search matches parts of words and stops at 24 hits; no per-height off-skin figures; bust-fit visuals
   measure wrongly near the bust.
+
+### 2026-12-12 · Reference · Larian's own clothes in the parts catalogue: vanilla mode, and how they are built
+
+`python tools/catalog/run.py --vanilla --chunk N --no-outfit` catalogues Larian's Body Type 1 garments listed by
+FearTaylor's Camp Clothes (638 in 13 chunks of 50, `reference/game/catalog/vanilla/_chunks.json`; clothing is chunks
+1 to 3). Chunk 1 is done (50 jackets, shirts, dresses, trousers; 413 parts); the user stopped there, so further chunks
+run only on request. Search with `python tools/catalog/find.py "<word>" --mod vanilla`.
+
+- Tooling: Larian's colour and normal maps are virtual textures. `tools/catalog/read_vt.ps1` (pwsh, LSLib) exports the
+  layers; the normal and physical layers start at level 1, not 0. Larian lists LOD1 to 4 as objects (draw LOD0 only),
+  gives the cloth proxy an object entry (do not draw it), and builds some skirts as two shells on one surface facing
+  opposite ways, which z-fight unless back faces are culled.
+- What chunk 1 shows, from rest-pose renders and measured data, nothing seen in game: a shirt is 2,800 to 9,400
+  triangles and a long coat about 10,000; body panels are single sheets, doubled only at collars, plackets, cuff
+  facings and ruffles; folds are in the normal map and only silhouette, gathers and puffs are modelled; most clothes
+  are skinned with no simulation, and a simulated skirt runs on a 400 to 800 triangle proxy (AnimDrive spring 25 to
+  125, StretchLimit 1.2); lacing is separate cord tubes with a tied bow or only in the maps; no trouser fly is
+  modelled; under a corset the shirt's midriff is deleted; small fill plates close the neck hole over the hidden torso.
+- Limits: chunk 1's entries were named mostly from the tiled part sheets, so edge and end finishes are thin; buttons
+  split one per part; long pieces get the wrong zone; some colours show undyed.
+- Brief: naming agents ignored "open about half the part pictures" and marked tile-read entries "part picture"; give
+  a tool-call floor or a list of ids to open if depth matters.

@@ -109,6 +109,8 @@ def run_parts(JOB, objs=None):
         k = e["index"]
         cn = d[f"m{k}_corner_normals"] if f"m{k}_corner_normals" in d else None
         cu = d[f"m{k}_corner_uv0"] if f"m{k}_corner_uv0" in d else None
+        if e.get("cull_backfaces"):
+            T, cn, cu = R.face_game_normals(P, d[f"m{k}_tris"], cn, cu)
         data[k] = (o, e, P, T, vn, cn, cu)
     garment = [o for o, e, *_ in objs if e["rendered"]]
     result = {"parts": {}}
@@ -161,6 +163,9 @@ def run_parts(JOB, objs=None):
         rest_t = np.setdiff1d(np.arange(len(T)), tris)
         po = build(f"part{n}", P, T, tris, cn, cu)
         ro = build(f"rest{n}", P, T, rest_t, cn, cu) if len(rest_t) else None
+        for x in (po, ro):
+            if x is not None:
+                x["cull"] = 1.0 if e.get("cull_backfaces") else 0.0
         others = [g for g in garment if g is not o] + ([ro] if ro else [])
         pts = P[np.unique(T[tris])]
         V = P[T[tris]]

@@ -1458,6 +1458,35 @@
       ],
       "zone": "shoulders",
       "category": "garment"
-    }
-  ]
+    },
+  {
+    "term": "placket",
+    "synonyms": [
+      "button band",
+      "front opening strip",
+      "button stand"
+    ],
+    "zone": "chest",
+    "category": "closure"
+  },
+  {
+    "term": "peplum",
+    "synonyms": [
+      "flared waist frill",
+      "basque"
+    ],
+    "zone": "waist",
+    "category": "trim"
+  },
+  {
+    "term": "fly",
+    "synonyms": [
+      "trouser fly",
+      "fly front",
+      "laced fly"
+    ],
+    "zone": "hips",
+    "category": "closure"
+  }
+]
 }
