@@ -187,7 +187,9 @@ the top's pieces, seams and settings. Add each result here.
   5.4% and 9.9% small and fell to the floor (drape b). Placed full size, the gathered edge standing out from the seam
   about the body's axis, the import was within 0.6% and the seam gathered it (drape c). A piece placed through the
   body comes out drawn into its hollows: keep every point at least 12 mm [mine] off the body, so the piece starts
-  where it will hang, across the hollow. The importer can still rescale a piece (+6.15% on the ungathered back):
+  where it will hang, across the hollow. Clear means clear of all the body between the point and its seam, not
+  only the body at the point's own height: a gathered back panel placed clear at each height still sank 17-25 mm
+  into the seat cleft on its way to the seam (Gladiatrix mini, drape a). The importer can still rescale a piece (+6.15% on the ungathered back):
   `mdsew.shrinkage` reads each piece's scale, the drape sets it back, and `sew_by_position` matches the traced lengths
   at that scale. Evidence: `tools/kunoichi_md_skirt.py`, `projects/kunoichi/review/skirt-md-c.png`.
 - **Sewing joins whole lines only** (no `AddSeamlinePairGroupPartial` in 2025.2, so no one-line-to-three sewing
@@ -318,6 +320,70 @@ the top's pieces, seams and settings. Add each result here.
   before and after for the dialogs closed. Refuse to call MD when no watcher is found. Settle inside the draping
   call: export every 300 frames, compare, and stop under the limit or at a cap. A drape still moving 0.2-0.8 mm per
   300 frames at frame 4500 is fighting its collider.
+
+### Collars, sleeves, a bodice's join, gathered and cascade skirts (MD 2025.2, 2026-12-10)
+
+From the Might Maiden bodysuit drapes (`tools/drape_might_maiden.py`) and the Gladiatrix mini and drapes
+(`tools/gladiatrix_md_mini.py`, `tools/import_gladiatrix_md_mini.py`, `tools/gladiatrix_md_drapes.py`,
+`tools/import_gladiatrix_md_drapes.py`). All measured in MD and Blender; none of it seen in game.
+
+Draping:
+- **One continuous stand for a neckline of several panels.** Draft it flat as one shallow annular sector
+  (`pattern-drafting.md` §4), leave a gap at the centre back so it can be arranged, and trace the single placed piece.
+  The tracer keeps the neckline's match points but adds corners on each side of their shallow notches: delete only
+  those, then sew each panel's whole lower edge. The one stand removed the side seams that puckered on both earlier
+  fits (handbook 2026-12-10, "One continuous tapered stand").
+- **Place a collar's cut length in sections, each arranged on its own.** The stock arrangement wrapped the front round
+  the back; four individually arranged sections cleared the deep neck intersections on both fits [measured].
+- **Put each half of a sleeve on its own side of the arm.** A one-piece long sleeve on a curved outer-arm arrangement
+  started 6-10 mm inside the forearm and sewed through it; moving its offsets and settling at 5 mm particles left the
+  fault. Split the flat sleeve on its grainline for placement, put the front and back halves on their own arrangement
+  points, and sew the grainline as well as the underarm: zero cloth and avatar intersections at 7 mm on both fits
+  [measured]. The fuller fit still had extra cloth under the arm, seen only in the worn drape.
+- **Check the native sewing direction.** The default joined the shoulder and the underarm at the same vertex. Match the
+  start and end of each sewing pair on its own laid-out piece. A full avatar with its head gave 109 arrangement points.
+- **Anchor a free bodice at its join.** A free upper bodice rode up over 70 mm. Sewing its four waist edges to frozen
+  fitting strips held the waist at the measured 1,200 mm join ("What is held must be held", §8).
+- **Fill only the cleft in the collider.** A gathered panel over the seat sank into the cleft on the bare body. Filling
+  the collider to each slice's convex hull fixed it only when the fill was limited to the cleft (above the seat crease,
+  within 7 cm of the midline): filled down to the thighs it webbed their backs together, and the hem caught under the
+  seat like a bubble skirt, at 1.3x and 1.5x gathering alike. A 4 cm strip of fill between the thighs under the seat
+  then kept the back hem level.
+- **The fabric decides the hang.** Satin stood out as a stiff bell and folded the back hem to a point between the
+  thighs; crepe de chine fell in fine straight gathers. On a cascade the other way round: crepe hung flat and clung to
+  the leg, satin stood out to the reference's flare. Try two fabrics before changing the pattern.
+- **A V hem needs a sharp profile.** A front drop shaped as sin^2 of the angle hung as a flat U; sin^6 gave a V.
+- **Particles set the budget:** a gathered mini at 9 mm kept the look at 25k triangles thickened (6 mm: 59k).
+- **A cascade drape is a ring sector.** Its inner arc is the casing's length and the outer/inner ratio sets the
+  flare: at 3.5 (32 degrees) crepe hung as a flat sheet; at 7 (77 degrees) satin matched the reference's flare
+  within 3 cm down its length. Cut each column to its own drop for a handkerchief point (rounded over 10% of the
+  span; the hem is not sewn). Sew it with `sew_by_position(..., by="arc")`: the default box fit put it 122 mm out
+  and sewed nothing.
+- **Build one side of a symmetric pair and mirror it.** MD's right cascade, placed as the left's mirror, wound against
+  its casing and folded back on itself (183 crossings at the seam). The import keeps the left, reduces it to half the
+  budget, then mirrors it (x to -x, faces reversed), so both sides share one mesh. A mirrored piece then meets an
+  asymmetric layer under it (519 crossings on the mini's fuller side): ease each vertex out along its radius to 4 mm
+  off that layer, sampled 8 mm above and below so a face spanning a hem lip clears it, and spread the push to its
+  neighbours.
+
+Bringing it in (adds to "Bring it in", §8):
+- **Smooth under a gathered seam with the seam row held.** MD crushes a 1.5x gather into the seam as spikes; smooth
+  20 mm under it. The gather line still drew pits and slits in five reviews (three code, two MD routes); the user chose
+  to smooth the top 30 mm radially (ring-average radius, seam held) and paint the small gathers there, real folds
+  below.
+- **Clear crossings by thinning and thickening again.** `mdlib.step_back` and `untangle` on the thickened mesh ran
+  away (65 to 1,788 pairs). Thin the cloth round each crossing, thicken again, then smooth what thinning cannot clear
+  (pleats MD folded flat, the corner where band, panel and side seam meet): 0. Taubin smoothing (0.5/-0.53, 12
+  rounds, open edges only along themselves) cleared MD's crease slits and cut the thickness crossings from 125 to 13.
+- **A placket meets edge to edge, with a hidden underlap.** A lapped placket made by moving the back edge out 2.3 mm
+  crossed the front's gathers about 200 times; edge to edge with bound lips was clean. Split it only from a seam row
+  clear of its foot (a vertex 1 mm over it could not part: 6 crossings). Put the underlap 1 mm inside the inner face
+  (thickness + 1 mm), not 1 mm inside the middle sheet, or it crosses the garment's own inner layer; join each split
+  pair into one underlap vertex, or it comes out as two strips with the gap open behind; keep it 2 mm behind the bound
+  edges' rims.
+- **Stitch remeshed band ends with a strip of faces,** zipped across, not left with a gap: the reviewer saw a slit.
+- **Seat a band on the body's own horizontal slice hull,** not on the drape's collider: a cleft-filled collider
+  overshot at the band's height (3.8 cm off the centre back, where a real tape gives 2.0-2.8).
 
 ## 9. A garment taken from an example's pattern, and what MD does with it
 

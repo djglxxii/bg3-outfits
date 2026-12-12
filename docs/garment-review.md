@@ -173,7 +173,9 @@ agent given that file as its brief). Give it:
   out=projects\\<item>\\review\\raking`; `rakelib.py`, 48 tiles of the Harlequin waistcoat in 7 s). Even-lit clay at
   whole-garment scale hid a 5.5 mm dimple at a dart's foot on the Harlequin BT2 waistcoat; the game's moving highlight
   on glossy cloth showed it (2026-12-10), and in these tiles it is a dark crack with a bright rim. The reviewer is told
-  to look for dents, dimples, puckers and ridges in them, and to say when they are missing;
+  to look for dents, dimples, puckers and ridges in them, and to say when they are missing. They find pinches a
+  mesh that passes every intersection and thickness check still has. Brief it to judge at game distance and to say
+  which findings show only in the close-ups (about 10x game size); don't chase those;
 - which way the renders are mirrored, if they are (workbench renders can be mirror-handed);
 - which pieces to review, when the pictures show others too;
 - the source reference picture and one line saying what the garment is meant to be.
@@ -257,3 +259,9 @@ Each rule was asked for by the user after a fault. The detail is in `docs/develo
   off the centre and the jabot was lifted to cover them), then under the stock's base from the side in the elf idle (a
   slot of 3.8-8.7 mm [measured]). Handbook 2026-12-09, "Close the garment, don't cover the hole", and 2026-12-10,
   "reproduce the user's camera and pose".
+- 2026-12-10, raking close-ups: both Might Maiden bodices cleared intersection and thickness checks, and raking light
+  showed side-neck pinches where the four collar strips met (`projects/might-maiden/review/audit.md`). After five
+  rounds on the Gladiatrix MD mini the user asked whether the last faults (1-3 mm pits, faceted valleys) would show at
+  all; they would not at game size. The fix that helped was the cause (drape at 5 mm particles, decimate with seams
+  held). Handbook 2026-12-10, "A clear bodice mesh can still have a pinched collar" and "Raking close-ups find grain
+  the game camera won't show".

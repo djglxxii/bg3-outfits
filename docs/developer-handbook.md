@@ -73,6 +73,7 @@ Gladiatrix block-out (`tools/create_gladiatrix_blockout.py`). Hull slices of the
 sparse for one slice to give a smooth ring. Fix: drop vertices weighted over half to the arm groups, then build one
 radius table by (height, angle) from a fixed centre, 1 cm slabs, smoothed over 3 cm and 15 degrees. Drapes hung from
 the hip hull flare sideways only (the side views show them 1-5 cm off front-to-back). Status: open.
+- Status: folded into the skill's references/modelling.md ("Building blocks") (2026-12-12)
 
 ### 2026-12-10 · Examples · A mod's mesh names can lead to the Larian garment it was cut from
 Looking at the Queen's Garments drapes the user named for Gladiatrix, the Nightsong Dress's meshes are called
@@ -87,7 +88,7 @@ garment instead of drafted in MD. The `_OLD` and `SharedDev` names don't show up
   `C:\reference\game\...` folder already holds older renders).
 - Evidence: `projects/gladiatrix/reference/pack/objects.md` ("Drape examples"); renders in
   `reference/game/mods-gltf/eqlngerie-1207/review/` and `reference/game/nightsong/review/sheet.png` (ignored)
-- Status: open
+- Status: folded into the skill's references/modelling.md ("Finding one"), docs/third-party-mod-study.md ("Simulated drapes in four Queen's Garments outfits, and a kitbashed Larian dress") and docs/windows-workflow.md ("Vanilla references", path quirks) (2026-12-12)
 
 ### 2026-12-10 · Tooling · The Harlequin Body Type 2 measures and fits moved into the libraries (layerlib, skinlib)
 
@@ -107,42 +108,42 @@ shows between two pieces, a band's seat) and `skinlib.py` (`PointWeights`, `Ring
 Develop the stand flat as a shallow annular sector, leave a gap at the centre back for arrangement, then trace the single placed piece in Marvelous Designer. The tracer retained the three neckline match points but made extra corners on each side of their shallow notches. Delete only those extra points before sewing each complete lower edge. The one continuous stand removes the side seams that puckered on both previous fits.
 
 - Evidence: [One-piece collar placement and sewing](../tools/drape_might_maiden.py), `reference/game/might-maiden/md/<fit>/run-tapered-stand/md-run.json` in the ignored workbench.
-- Status: open
+- Status: folded into the skill's references/marvelous-designer.md ("Collars, sleeves, a bodice's join, gathered and cascade skirts") and pattern-drafting.md ("4. Draft"); measured in MD, not seen in game (2026-12-12)
 
 ### 2026-12-10 · Review · A clear bodice mesh can still have a pinched collar
 
 Both Might Maiden bodices cleared intersection and thickness checks. Raking light showed side-neck pinches where the four placed collar strips met. The restrained edge press kept both meshes clear but left the pinch. Stronger changes to the worn band produced 4–14 crossings on fuller [measured]. A visible zip slider and a part-open image made the centre-back opening legible in the construction review.
 
 - Evidence: [Might Maiden drape audit](../projects/might-maiden/review/audit.md#independent-review).
-- Status: open
+- Status: folded into docs/garment-review.md ("4. Fresh eyes" and its Evidence list) (2026-12-12)
 
 ### 2026-12-10 · Drafting and draping · Put each half of a sleeve on its own side of the arm
 
 A one-piece long sleeve on the curved outer-arm arrangement started 6–10 mm inside the forearm and sewed through it. Moving its arrangement offsets and settling at 5 mm particles left the fault. Split the flat sleeve on its grainline for placement, put the front and back halves on their own arm arrangement points, then sew the grainline as well as the underarm. Both fits reached zero cloth and avatar intersections at 7 mm [measured]. The fuller bodice still had extra cloth under the arm, visible only in the worn drape.
 
 - Evidence: [sleeve placement and sewing](../tools/drape_might_maiden.py), `reference/game/might-maiden/md/{standard,fuller}/run-split-sleeves/inspection-450.json` in the ignored workbench.
-- Status: open
+- Status: folded into the skill's references/marvelous-designer.md ("Collars, sleeves, a bodice's join, gathered and cascade skirts"); measured in MD, not seen in game (2026-12-12)
 
 ### 2026-12-10 · Drafting and draping · Check native sleeve seams and anchor a leotard at its join
 
 The complete Might Maiden HUM_F avatar with its head imported into MD with 109 arrangement points [measured]. The default sewing direction joined the shoulder and underarm at the same vertex. Match the start and end of each sewing pair on its own laid-out piece. A free upper bodice rode up over 70 mm. Sewing its four waist edges to fixed fitting strips held the waist at the measured 1,200 mm join. The collar's stock arrangement wrapped the front round the back. Placing the collar's cut length in four individually arranged sections before sewing eliminated the deep neck intersections on both fits.
 
 - Evidence: [native sewing runner](../tools/drape_might_maiden.py), `reference/game/might-maiden/md/{standard,fuller}/run-placed-collar/inspection-300.json` in the ignored workbench.
-- Status: open
+- Status: folded into the skill's references/marvelous-designer.md ("Collars, sleeves, a bodice's join, gathered and cascade skirts"); measured in MD, not seen in game (2026-12-12)
 
 ### 2026-12-10 · Fit · Might Maiden's upper bodysuit needs its own stretch-knit pattern
 
 Trimming the Rich Doublet for a snug long-sleeved top left clipping at its shoulders, bust and cuff transitions. Cutting a new shoulder join also made long, distorted seam triangles. Draft the upper as a set-in sleeve leotard bodice and join it to the Aerobics-derived lower section at the waist. The locally reshaped full bust measures 1,014 mm, up 88 mm from standard, while the sleeve and neckline sections measure the same on both forms.
 
 - Evidence: [Might Maiden draft measurements](../projects/might-maiden/pattern/measurements.json) and `reference/game/workbench/build-might-maiden/suit/standard-fit.json` in the ignored workbench. Jalie's published descriptions support the mock neck, concealed back zip and set-in sleeve construction. [Fiona](https://jalie.com/products/4237-fiona-raglan-sleeve-leotards) · [Set-in sleeve variation](https://jalie.com/products/4237a4-set-in-sleeve-bodice-variation-pattern-add-on)
-- Status: open
+- Status: folded into the skill's references/pattern-drafting.md ("4. Draft") and close-fitting.md (intro pointer); not seen in game (2026-12-12)
 
 ### 2026-12-10 · Game data · EQLngerie equips the fuller Pillar shape with its outfit
 
 `CAMP_EQL_Pillar_Queen` equips a Queen garment and the `HUM_F_Queen_Lingerie_Queen_v2_Body` visual (`0764d34a-783d-4872-8a15-894a16b099d5`), which draws two skin mesh objects and masks the vanilla torso, thighs, décolletage and shoulders. `CAMP_EQL_Pillar` is a separate item with the base garment visual. Modokawa Queen's measured body slices also show a fuller bust, seat and thighs with a near-vanilla profile around the knee and neck.
 
 - Evidence: `reference/game/mods-lsx/eqlngerie/Public/EQLngerie_7b25c953-f727-cab3-38eb-edad099baf4b/RootTemplates/` in the ignored local extract, templates `80d5b818-1f97-45ca-ae69-df0fb7520204.lsx` and `9926804a-26d5-448e-a110-756a2f9123bd.lsx`. [Might Maiden Stage 1 inventory](../projects/might-maiden/reference/pack/objects.md#fit-variants-and-eqlngerie-precedent)
-- Status: open
+- Status: folded into docs/third-party-mod-study.md ("A fuller body with its outfit: Pillar Queen (Queen's Garments)") (2026-12-12)
 
 ### 2026-12-06 · Process · A parts file checked before the build (the blender-by-parts skill, read for ideas)
 The user asked what `github.com/cth9191/blender-to-web` (its `blender-by-parts` skill) could teach the outfit work.
@@ -10655,7 +10656,7 @@ was masked out by the mask pass, but the brief should say "add nothing that is n
 props". The legs paintings came back slightly leathery (sharp, glossy creases); the brief should ask for soft satin
 folds, not leather.
 - Evidence: `projects/harlequin/reference/bt2/wrinkles/`, `reference/game/harlequin-bt2/refpack-tex/calls.jsonl`
-- Status: open
+- Status: folded into the skill's references/painted-textures.md ("7. Wear and relief together", prompt wording that worked) (2026-12-12)
 
 ### 2026-12-09 · Textures · The user's satin is glossy; give each worn accessory its own dye channel
 
@@ -11006,6 +11007,7 @@ and the gathers vanish wherever the push is large (the sides of the hips, review
 fold's width (`fold_max`, 11 columns) so each fold moves out whole. Three review rounds still left a waistband that didn't
 read, a placket too flush to see (2.8 mm lap) and kinks under the band. Stopped there with an alternate route for the
 user (rule: stop after about 3 tries). Evidence: `projects/gladiatrix-costume/review/` mini-v1..v3 and the reviewer's notes.
+- Status: folded into the skill's references/modelling.md ("Pitfalls") and failure-modes.md ("Blender") (2026-12-12)
 
 ### 2026-12-10 · Marvelous Designer · A gathered mini: fill the cleft in the collider, not under the seat
 Gladiatrix mini skirt (`tools/gladiatrix_md_mini.py`, the Kunoichi skirt's route: frozen band halves on the hips' hull,
@@ -11032,6 +11034,7 @@ behind the bound edges' rims. MD's cleft-filled collider overshot at the band's 
 a real tape 2.0-2.8): seat a band on the body's own horizontal slice hull. Taubin smoothing (0.5/-0.53, 12 rounds, open
 edges along themselves) cleared MD's crease slits and cut the thickness crossings from 125 to 13. bmesh.bisect_plane
 crashed Blender (access violation) slicing the body at some heights: slice triangles with numpy instead.
+- Status: folded into the skill's references/marvelous-designer.md ("Collars, sleeves, a bodice's join, gathered and cascade skirts"; section 8, placing a piece clear of the body) and failure-modes.md ("Blender": bisect crash, cleft fill, untangle running away) (2026-12-12)
 
 ### 2026-12-10 · Marvelous Designer · A cascade drape is a ring sector; build one side and mirror it
 The Gladiatrix drapes (tools/gladiatrix_md_drapes.py, tools/import_gladiatrix_md_drapes.py) hang from a casing along
@@ -11051,7 +11054,7 @@ top), so they were made in MD.
   (519 crossings). Each drape vertex is eased out along its radius to 4 mm off the mini's outer face, sampled 8 mm
   above and below so a face spanning the mini's hem lip clears it, and the push is spread to its neighbours.
 - Evidence: projects/gladiatrix-costume/review/drapes-md1-clay.png, stage3-drapes-md.json
-- Status: open
+- Status: folded into the skill's references/marvelous-designer.md ("Collars, sleeves, a bodice's join, gathered and cascade skirts"), pattern-drafting.md ("4. Draft") and failure-modes.md ("Blender") (2026-12-12)
 
 ### 2026-12-10 · Review · Raking close-ups find grain the game camera won't show
 After five fresh-eyes rounds on the Gladiatrix MD mini, the user looked at the clay and asked whether the remaining
@@ -11060,6 +11063,7 @@ They wouldn't: the raking tiles are glossy, low-lit and about 10x game size. The
 the symptoms: drape at 5 mm particles and collapse-decimate to the budget with seams and open edges held (vertex group
 weight 0), `tools/import_gladiatrix_md_mini.py` reduce step (39,789 to 12,500 faces). Brief the reviewer to judge at
 game distance and say which findings only show in close-ups, and stop chasing those (memory: fix only in-game issues).
+- Status: folded into docs/garment-review.md ("4. Fresh eyes" and its Evidence list) (2026-12-12)
 
 ### 2026-12-10 · Cut drapes · Widening a skinned side drape puts it under the idle hands; turn it back instead
 
@@ -11082,6 +11086,7 @@ Evidence: projects/gladiatrix-costume/review/audit.md, poses-drapes-ns3.json.
   thigh in the sprint (30 mm). Larian's Githyanki HalfPlate B (found through FearTaylor's camp clothes, user's tip) has
   a real shield hip lame, but it is made for the bare body: over the mini and drapes it must stand 41 mm out and wraps
   across the front. Evidence: tools/cut_gladiatrix_hip_plates.py, projects/gladiatrix-costume/review/hip-plates3-clay.png.
+- Status: folded into the skill's references/cloth.md ("2. Planning a full skirt") and failure-modes.md ("In game") (2026-12-12)
 
 
 ### 2026-12-10 · Drawn cloth may lie inside the colliders when its proxy hangs outside them (Larian's way)
@@ -11165,6 +11170,7 @@ paintings in `projects/harlequin/reference/bt2/wear-1049/`. Cost: 40 image calls
   16-26 px); repainting with "stay exactly where they are, pixel for pixel" and `complexity=low` brought p90 to 10-14 px.
   Measure per-tile registration (phase correlation of gradients), not only silhouette IoU.
 - **Brief:** the flat front painting redrew the jabot's outline; the jabot is left out of the wear read-back.
+- Status: folded into the skill's references/painted-textures.md ("7. Wear and relief together: two paint-overs a view"); follow-up: move height_to_normal_ortho into texlib (2026-12-12)
 
 ### 2026-12-11 · Cloth · Gortash's settings were too loose for the Whitburn coat (Harlequin Body Type 2, 1.0.0.50)
 
@@ -11183,6 +11189,7 @@ Evidence: `projects/harlequin-motley/art/cloth.json` ("CoatSkirt" comment), the 
   the old positions exactly. The hold also moves the collider push-out (shell moved up to 18 mm between 0.8 and 1.1 m).
 - **Skinned shape unchanged:** skirt-in-leg 5/4, 57/57, 60/66, 0/0 mm (walk, run, sprint, idle; human/elf), the weights did
   not change with the paint.
+- Status: folded into the skill's references/cloth.md ("6. Settings") and failure-modes.md ("In game"); the replacement settings were never judged in game (Body Type 2 dropped) (2026-12-12)
 
 ### 2026-12-11 · Textures · Painted wear on fully visible pieces: 1.0.0.47's suit as a test item (Harlequin Body Type 2, 1.0.0.51)
 
@@ -11209,6 +11216,7 @@ and prompts in `projects/harlequin/reference/bt2/wear-1051/`, renders in `projec
   darker gold and the jabot dark grey in the flat render, and naming them in the prompt ("the pocket welts are only
   the two darker gold strips"), fixed it in one repaint. Give every real feature its own flat tone.
 - **Brief:** the lit front redrew the jabot again (the 1.0.0.49 note); it takes flat tone only, no painted relief.
+- Status: folded into the skill's references/painted-textures.md ("7. Wear and relief together: two paint-overs a view") (2026-12-12)
 
 ### 2026-12-11 · Harlequin back to Body Type 1 only (1.0.0.52)
 
@@ -11248,6 +11256,7 @@ Evidence: `tools/render_harlequin_bt1_wear.py` (14 lit views + mask + position p
 - **Brief:** the image service refused `torso_left` (a side view of the bodysuit) at moderation, output stage. The
   bodysuit's mask is mirror-symmetric (IoU 0.99989), so `torso_right`'s painting and render mirrored stand in for it.
   For a revealing garment, ask for side views last and plan the mirror before spending on a retry.
+- Status: folded into the skill's references/painted-textures.md ("7. Wear and relief together: two paint-overs a view") (2026-12-12)
 
 ### 2026-12-11 · Textures · Matte opaque tights (Harlequin Body Type 1, 1.0.0.53 test item)
 
@@ -11266,6 +11275,7 @@ Evidence: `--matte` in `tools/texture_harlequin_boots.py` (report `matte` block)
   0.27 mm), full below the knee, half by the thigh top, smoothed 6 mm; tone x (1 + 0.06 x share), median share 0.14.
 - The black stocking's vertical sheen streaks went with the gloss: they were the satin's specular on the read-back
   relief, not the relief itself. The knee creases and ankle gathering (painted wear) stay and still read.
+- Status: folded into the skill's references/painted-textures.md ("7. Wear and relief together", grain coarser than the texel) only; the recipe was rejected in game (1.0.0.55) and is not a method (2026-12-12)
 
 ### 2026-12-11 · Mesh · A crease in a metal band was its sharp-edge angle, not geometry (Harlequin choker, 1.0.0.53)
 
@@ -11284,6 +11294,7 @@ between), smooth the rest; no vertex moved (24,981 unique positions before and a
 - Ruled out on the way: UV seams (none at the step), the painted clasp (it sits at the back centre), the maps (step
   present with no maps), and a geometric kink at az ±121 (an 8 degree turn against 2.5; no line in the renders).
   The patchy tone left on the band is `tl.aged_metal`'s grime, there on purpose since the user's "too perfect".
+- Status: folded into the skill's references/modelling.md ("Checks after every rebuild", sharp-edge angle) and failure-modes.md ("In game") (2026-12-12)
 
 ### 2026-12-11 · Textures · Painted wear trial on a quilted Marvelous Designer jacket (Hello Owlie Body Type 1, not built)
 
@@ -11337,6 +11348,7 @@ sha256), `tools/hello_owlie_wear.py` (read-back), `tools/render_hello_owlie_wear
   wedge that shows the same with no maps at all (`render_hello_owlie_wear_compare.py --sets=clay=<any>`), already there
   in 1.0.0.32. Evidence `projects/hello-owlie-jacket/review/wear-trial/speck/`. Left as it is (user: only visible very
   close up). Quickest test for "map or mesh": the clay render of the same close-up.
+- Status: folded into the skill's references/painted-textures.md ("6. Painted wrinkles", where painted wear works; "7. Wear and relief together") and failure-modes.md ("In game"); the jacket passed in game as 1.0.0.33 (2026-12-12)
 
 ### 2026-12-11 · Fitting · A tiefling's back ridge through a low-backed bodysuit: her own fit, not a looser human one (Harlequin Body Type 1, 1.0.0.54)
 The user, in game on a Body Type 1 tiefling: the gold binding at the bodysuit's centre back looked broken, skin showed
@@ -11362,7 +11374,7 @@ points, in every frame of the idle, walk, run and sprint. Tieflings have no idle
 - Renders: `projects/harlequin/review/bt1-1054/tiefling/` (`before/`, `after/`, `after-tail/`, `human/`, `raking/`); the
   render tool takes `--body=TIF_F --tif-fit --tail`. Lesson for every low-backed or backless top over Body Type 1: measure
   it over `TIF_F_NKD_Body_A` at stage 3, not only over HUM_F (other-bodies.md §1 says it for TIF_FS; it holds for TIF_F).
-- Status: open
+- Status: folded into the skill's references/other-bodies.md ("1. Plan and classify the body"), close-fitting.md ("9. Check and show") and failure-modes.md ("In game") (2026-12-12)
 
 ### 2026-12-11 · Textures · Silk-smooth stockings: find the splotch by turning layers off (Harlequin Body Type 1, 1.0.0.54 test item)
 The user, of the matte stockings in game: "slightly splotchy ... picturing a very smooth silk-like appearance". The diagnosis, one
@@ -11376,7 +11388,7 @@ crease tone under 0.05 each. So the splotch was the image-model wear (its tone a
   Mottle 0.58/0.56 at R 0.60, 0.52/0.62 at 0.68. 0.60 gives a soft long highlight down the calf that reads as silk; 0.68 is
   calmer. Knee creases still read in both.
 - Renders: `projects/harlequin/review/bt1-1054/stockings/` (pairs) and `diag/`.
-- Status: open
+- Status: folded into the skill's references/painted-textures.md ("7. Wear and relief together", one layer off per run) only; the silk recipe was rejected in game (1.0.0.55) (2026-12-12)
 
 ### 2026-12-11 · Textures · Verdicts on the Body Type 1 wear tests: bodysuit and boots kept, stockings back to satin (Harlequin, 1.0.0.55)
 The user, in game on the 1.0.0.54 test items: "The body suit, boots, and glove look great. but the stockings I am not happy
@@ -11395,7 +11407,7 @@ gone by 0.305; the collar tops out at 0.259; no tone, no roughness change, the k
 - Test items retired (UUIDs and handles leave the mod): art and review in `projects/harlequin/retired/bt1-wear-tests-1.0.0.54/`.
   Renders: `projects/harlequin/review/bt1-1055/` (`stockings_*` original vs final, `raking_*` with the silk test as well,
   `outfit_*`); the render tool takes `--sun-up --sun-side --sky` for raking light.
-- Status: open
+- Status: folded into the skill's references/painted-textures.md ("6. Painted wrinkles", where painted wear and relief work) and failure-modes.md ("In game") (2026-12-12)
 
 ### 2026-12-11 · Modelling · Fur cards cut from Larian's barbarian ruff, refit round the Hello Owlie cuff (stage 1 trial)
 Trial for the "styrofoam" cuff (fur study: `projects/hello-owlie-boots/review/fur-study/notes.md`). `tools/create_hello_owlie_boot_fur.py`
@@ -11440,7 +11452,7 @@ stocking (lowest point z 0.838).
 - Evidence: `tools/render_harlequin_stocking_top.py` (the built GR2 and DDS on the workbench rig, game normals, the drow's
   and the human's idle, layers full/mesh/nm/noband), `projects/harlequin/review/bt1-1056/` (`diagnosis/`, `pairs/`),
   the dated note in `projects/harlequin-boots/review/audit.md`.
-- Status: open
+- Status: folded into the skill's references/close-fitting.md ("7. Solver notes", "9. Check and show") and failure-modes.md ("In game") (2026-12-12)
 - Pass 2 (same day, coordinator's brief): fins of edge-to-edge pile (2 triangles each, 65-90 degrees off the roll, any
   azimuth), 1,592 a boot, 13,040 fur triangles for the pair. The outline got its fringe (side views 88 % fringed by at
   least 8 mm, median 19 mm: `review/fur-trial/outline.png`, `fur-outline.json`), but face-on the roll stays 57 % bare at a
@@ -11472,7 +11484,7 @@ The user picked the character by having her selected and dressed in game: Varann
 - The compose spec's leader dot (330,470) fell on her crotch with a new hero; set it per painting (402,372 here).
 - Evidence: `projects/harlequin/publishing/ingame-20261211/`, `projects/harlequin/thumbnail-brief.md`,
   `projects/harlequin/reference/cover-20261211/`
-- Status: open
+- Status: folded into the bg3-ingame-photos skill's SKILL.md ("Before a run", "The run" step 10) (2026-12-12)
 
 ### 2026-12-11 · Textures · Image-model fur on the shipped Hello Owlie cuff: the speckle is the shells' own shadows (trial, not built)
 The user: the boots' white fur reads "sort of like styrofoam"; mesh card rebuilds abandoned, "do an image model paint on it
@@ -11526,6 +11538,7 @@ and Glove. `tools/split_harlequin_choker.py` does the cut and is a pattern for a
   reviews missed it. It went to the user (paint a hinge, or call the band springy).
 Evidence: `projects/harlequin/review/bt1-1057/` (split.json, split-checks.json, renders, icons.png),
 `projects/harlequin-choker/review/audit.md`.
+- Status: folded into the skill's references/uv-layout.md ("Adding a part to a finished item") and release.md ("1. Art the user generates from a brief") (2026-12-12)
 
 ### 2026-12-11 · Release · Motley icon without the choker, listing and cover for the five-item Harlequin (1.0.0.57)
 - **Icon.** `tools/render_harlequin_icon_refs.py --item=motley` took in `HQ_Choker` (it sits in the HQ_Motley collection),
@@ -11539,6 +11552,7 @@ Evidence: `projects/harlequin/review/bt1-1057/` (split.json, split-checks.json, 
   text names no colours; the Underwear slot holds one item, so the combined item is how to wear both.
 - **Cover.** `compose_thumbnail.py` already takes a per-item note (Pop Princess), so no code changed: the third panel is
   "Harlequin Choker and Glove" with "(also on their own)"; the leader dot (402,372) still lands on the belt band.
+- Status: folded into the skill's references/release.md ("1. Art the user generates from a brief", "2. Player-facing text") (2026-12-12)
 
 ### 2026-12-11 · Accessories · A rigid collar with a back clasp and a front pendant hinges at the sides (Harlequin Choker, 1.0.0.58)
 
@@ -11560,7 +11574,7 @@ user's word, "do a painted hinge and let's leave it at that": maps only, `tools/
 - At game size (~400 px a metre) it shows as a fine line at most; the close-ups read as a hinge.
 Evidence: `projects/harlequin/review/bt1-1058/` (hinges.json, before/after renders by `tools/render_harlequin_1058.py`),
 `projects/harlequin-choker/review/audit.md` (Opening, 1.0.0.58).
-- Status: open
+- Status: folded into the skill's references/accessories.md ("10. Rigid plates, bands and joins") (2026-12-12)
 
 ### 2026-12-11 · Textures · Painted wear trial on the shorts, crop top, belt and boot shell (Hello Owlie Body Type 1, not built)
 
@@ -11604,7 +11618,7 @@ Scripts: `tools/render_hello_owlie_wear_items.py` (guide renders), `tools/textur
   UVs identical, both bodies), so the regenerated crotch islands (baked shading and twill phase, nothing misplaced) are
   the right ones. Evidence `projects/hello-owlie-top/review/wear/pre-existing-islands.png`. A map set that is older than
   its mesh's last fit should be re-baked when the fit lands.
-- Status: open
+- Status: folded into the skill's references/painted-textures.md ("7. Wear and relief together") and failure-modes.md ("In game"); rejected in game as 1.0.0.34; the groove beside the garter straps was never fixed (2026-12-12)
 
 ### 2026-12-11 · Working with the user · Painted relief on skin-tight pieces read as melted wax in game (Hello Owlie 1.0.0.34, undone in 1.0.0.35)
 
@@ -11620,6 +11634,7 @@ equal), the jacket's wear kept.
 - Before proposing painted relief on a skin-tight piece again: ask first, and try one piece as a test item beside the
   shipped one, not the whole outfit's maps.
 - Evidence: maps kept in `reference/game/hello-owlie/maps-1.0.0.33/` (restored) and `maps-1.0.0.34/` (the rejected set).
+- Status: folded into the skill's references/painted-textures.md ("6. Painted wrinkles", where painted wear and relief work), working-with-the-user.md and failure-modes.md ("In game") (2026-12-12)
 
 ### 2026-12-11 · In-game photos · Two models in one camp: the other one walks into frame (Hello Owlie reshoot)
 
@@ -11633,6 +11648,7 @@ next time: ask the user to bring one model to camp at a time, or dismiss the oth
   Open list; done in a copy in the Script Extender folder again).
 - With the sun on the front, the gamma lift is barely needed; a no-lift copy is in `no-lift/`. The user accepted the
   standard set ("these photos are fine"), with a bedroll and pack behind her in the 90-degree view.
+- Status: folded into the bg3-ingame-photos skill's SKILL.md ("Before a run") (2026-12-12)
 
 ### 2026-12-11 · Publishing · A Nexus file version's description is set only at upload; mod.io tags want `tags`, not `tags[]`
 
@@ -11642,7 +11658,7 @@ So the new version's file description came out empty and can only be set in the 
 version request next time (the tool needs the option). On mod.io, `POST /tags` with `data={"tags[]": [...]}` answered
 HTTP 500; `data={"tags": [...]}` (as `bg3data.modio.tags` sends) worked. Also: with no `layers.json` entry for the pack,
 replacing `bg3data.nexus.nexus_entry` in the calling script ran the tool's dry run and upload unchanged.
-- Status: open
+- Status: folded into the bg3-mod-publish skill's references/nexus.md ("Upload a new version") and references/modio.md (tags); follow-up: bg3data.nexus.upload needs a description option (2026-12-12)
 - Also (same day): in Nexus's Files editor the file description box takes typed text visually, but the dialog's
   `edit-file` request still sent `"description": ""` (twice), and a third save met a Cloudflare challenge (403). Don't
   automate that box; ask the user, or send `description` in the version request at upload.
@@ -11666,7 +11682,7 @@ From the parts catalogue of eight clothing mods (Char, Luminiari, Obscen1ty, Ski
   or hip. The naming passes were not asked. None of the eight mods has a bodysuit, so there is no outside example of
   creases on one yet; Queen's Garments' two "Bunny" outfits may be the first (file names only, meshes not read).
 - Evidence: `python tools/catalog/find.py "ruffle"`, `"knot"`, `"lace"`; rest-pose renders only, nothing seen in game
-- Status: open
+- Status: folded into the skill's references/mod-patterns.md ("Model") and painted-textures.md ("6. Painted wrinkles"); the bake-from-a-drape route is untested (2026-12-12)
 
 ### 2026-12-11 · Reference · The parts catalogue covers all nine studied mods; what to look up first
 
@@ -11684,6 +11700,7 @@ sheet. Rest-pose renders only: nothing here was seen in game. Look-ups that paid
 - Chains: `"chain"` (flat alpha strips in most; modelled links in Scarlet and Modokawa).
 - Known gaps: the search matches parts of words and stops at 24 hits; no per-height off-skin figures; bust-fit visuals
   measure wrongly near the bust.
+- Status: folded into the skill's references/mod-patterns.md ("Plan"), modelling.md ("Finding one"), stages.md (stage 1 route) and docs/third-party-mod-study.md ("The parts catalogue") (2026-12-12)
 
 ### 2026-12-12 · Reference · Larian's own clothes in the parts catalogue: vanilla mode, and how they are built
 
@@ -11706,3 +11723,4 @@ run only on request. Search with `python tools/catalog/find.py "<word>" --mod va
   split one per part; long pieces get the wrong zone; some colours show undyed.
 - Brief: naming agents ignored "open about half the part pictures" and marked tile-read entries "part picture"; give
   a tool-call floor or a list of ids to open if depth matters.
+- Status: folded into the skill's references/mod-patterns.md ("Plan", how Larian builds clothes), modelling.md ("Finding one") and docs/windows-workflow.md ("Vanilla references", reading Larian's garment files) (2026-12-12)

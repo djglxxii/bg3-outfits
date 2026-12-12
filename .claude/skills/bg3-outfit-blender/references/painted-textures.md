@@ -147,9 +147,27 @@ world (`tools/texture_dragon_officer.py`, "painted detail"; three in-game rounds
 ## 6. Painted wrinkles: paint over a lit render, read the change back as relief
 
 The standard way to give cloth its folds and wrinkles since 2026-12-04 (the user: "the way you're doing the painting
-looks fantastic. I really would like to use this technique going forward"). §2 reads the painting back as colour;
+looks fantastic. I really would like to use this technique going forward"). It suits hanging cloth and folds at
+joints, not large plain skin-tight or glossy surfaces: see "Where painted wear and relief work" below. §2 reads the painting back as colour;
 here it is read back as shape. Worked example: `tools/texture_kunoichi.py` (`--paint`), shots in
 `tools/render_kunoichi_textured.py`.
+
+**Where painted wear and relief work, and where they don't.** They work on hanging cloth, on folds at joints and on
+patterned or crinkled surfaces. On a large plain skin-tight or glossy surface they read as blotches or "melted wax" in
+game. Before painting such a piece, ask the user, and try one piece as a test item beside the shipped one, not the whole
+outfit's maps. A sheet that passes in Blender is not a pass for a tight garment.
+- Passed in game: a hanging quilted jacket (Hello Owlie 1.0.0.33, "I think the jacket looks great"), a satin bodysuit
+  and crinkled patent boots (Harlequin 1.0.0.54, "look great"), the ankle's gathering above a boot.
+- Failed in game: the crop top and shorts (Hello Owlie 1.0.0.34, "looking like melted wax"; denim relief p95 0.75 mm
+  smoothed 1.8 mm, knit 0.5 mm smoothed 2.5 mm), and a plain glossy stocking in satin, matte and silk versions
+  (Harlequin 1.0.0.52-1.0.0.54, "too much splotchiness"). The stockings went back to satin with only the ankle's
+  painted gathering (below z 0.275 m, gone by 0.305). The Blender sheets of both looked plausible.
+- Why [mine, not measured]: broad relief on cloth that follows the body reads as the surface flowing, where on hanging
+  cloth it reads as folds. Other makers' fine creases follow the form under them, as a bake from a sculpt or a drape
+  would; ours are painted over a render. A route to try for a tight piece [mine, not tested]: drape it in Marvelous
+  Designer at higher detail, bake that to the game mesh's normal map, and keep the image model for grain and wear.
+- (handbook 2026-12-11, "Painted relief on skin-tight pieces read as melted wax", "Verdicts on the Body Type 1 wear
+  tests", "Where other makers put folds and creases")
 
 1. **Render the drape lit, not flat** (shot `paint_top_front`, 2.4 px/mm), so the model sees the drape's own folds and
    paints wrinkles that follow them. Image 2 is the source's crop. About $0.07 a view (prompt kept as in "The calls").
@@ -203,6 +221,93 @@ flat cloth. A crinkled relief tile and sharply read-back folds on a metallic, lo
 normal change a hard highlight (the user: "hard creases which makes it look like foil"). No crinkle tile, roughness
 0.34 to 0.42, folds smoothed to 4 mm at half strength [mine]. Smooth painted folds more on metallic cloth than on
 matte.
+
+## 7. Wear and relief together: two paint-overs a view
+
+The method that carried a Larian coat, a suit, a satin bodysuit and boots, and a quilted jacket (Harlequin Body Type 2
+1.0.0.49 and 1.0.0.51, Body Type 1 1.0.0.52; Hello Owlie 1.0.0.33). Worked examples: `tools/texture_harlequin_m_painted.py`,
+`tools/harlequin_bt1_wear.py`, `tools/hello_owlie_wear.py` (`read()`), `tools/wear_registration.py`. About $0.06-0.07 a
+call; the coat took 40 calls ($2.25), a jacket 20 ($1.20). §6's "where it works" decides which pieces get it.
+
+**Two paint-overs a view, read for different things.** A lit grey render (cloth at 0.22) painted with folds is read back
+as relief (§6). A flat emission render in the outfit's colours painted with wear is read back as tone and roughness only
+(§2). Flat views agree between views far better than lit ones (coat r 0.4-0.67 against -0.1 to 0.3: each lit view invents
+its own folds), so tone is the safer half; blend the relief with cos² view weights and keep it shallow.
+
+Reading back:
+- **Every per-view weight soft.** Hard cuts (an outlier test, erosion, the position test, the mask) make the blend step
+  between neighbouring texels; a 0.02 step is invisible in tone and a line in the normals. Use ramps everywhere, and fade
+  each view out over its frame's edge (30 px). A piece seen by two framings (torso views and arm views) is handed over
+  with a ramp by position. Height steps 0 on the suit.
+- **The lit outlier test must not cut crease cores.** At 0.5-0.9 on the log ratio it cut the dark cores of the deepest
+  painted creases, and each cut left a raised island ringed by its crease. 1.0-1.6 fixed it; filling the holes did not
+  (Hello Owlie jacket, `--lit-outlier` in `tools/texture_hello_owlie.py`). Find such faults by imaging each view's weight
+  terms per texel in the atlas.
+- **Set smoothing by how fine the painted grain is, not only by texel density.** Smoothing past the texel density blurs
+  creases into blotches (a satin bodysuit at 2.5 mm; 1.0 mm at 5 texels/mm kept the fold lines). Smoothing near the
+  texel density on a grainy cloth reads the model's painted grain as relief (knit at 1.0 mm and nylon at 1.5 mm
+  crumpled and pockmarked under raking light). Used: denim 0.75 mm p95 at 1.8 mm, knit 0.5 mm at 2.5 mm, rib 0.3 mm at
+  0.8 mm, nylon 1.2 mm at 3.0 mm [mine; steps from the painted field 171 -> 33 on the top, 544 -> 140 on the boots].
+  Stronger relief needs wider smoothing. Folds of hang need a wide broad window: 60 mm washed a coat's folds out; 150 mm,
+  depth p95 1.6 mm, smoothed 5 mm gave soft hanging folds.
+- **Small pieces need a low coverage guard:** smoothstep(0.15, 0.35) read a belt, waistcoat and shirt as empty;
+  (0.005, 0.03) kept them.
+- **Give every real feature its own flat tone in the flat render, and read each feature on its own.** On one flat
+  colour the model draws what it cannot see (pocket slits 15 mm above the real welts, a jabot of its own); a darker tone
+  for each welt, named in the prompt, fixed it in one repaint. The flat paintings also even out real features: back
+  pockets came back as white as the seat, a bright patch the size of the pocket. Take out each feature's median change
+  and read only the variation inside it (`read(segments=True)` in `tools/hello_owlie_wear.py`). Zero the tone reading on
+  code-drawn stitching and keep artwork (hearts, a zip, a patch) out of the read-back.
+- **A glossy lit painting puts its highlights in as bumps.** A shiny painted patent boot read back its reflections as
+  ridges. Ask for matte clay shading; the material's own gloss then plays over the crinkles.
+- **On satin the relief alone barely shows.** 0.8-1.4 mm changed a side render by at most 7 %. Keep the painting's shade
+  as tone too, `exp(k * band)` clipped (k 2.0 satin, 1.5 knit, 0.5 patent, clip 0.72-1.12) [mine].
+- **Side views of a stocking add sheen streaks.** Front and back views alone gave the knee and ankle creases.
+- **Solve normals in an orthogonal frame.** Writing the +U and +V slopes as tangent and bitangent is wrong on sheared
+  islands, by a different amount on each (3 % of a coat's texels sheared over 10°). `height_to_normal_ortho` in
+  `tools/hello_owlie_wear.py` solves the bitangent slope.
+- **On a game mesh split in many pieces, don't fade relief at each piece's outline:** every fade drew a valley line.
+- **A grain or noise layer must be coarser than the texel,** or it moirés: the finest lattice 3.2 texels a cell, 1.1 %
+  of its variance past the texel grid's Nyquist, showed none at game size [measured; it was part of a matte-tights
+  recipe the user rejected in game, so only the rule is kept].
+
+Registration and reuse:
+- **Open pieces paint far better than covered ones.** On a suit with nothing over it every painting kept the outline
+  (silhouette IoU 0.990-0.999, p90 1-2 px); a coat's sleeves under the cuffs and over the shirt moved (IoU 0.87-0.94).
+  Under a covering piece most texels take no paint anyway (70 % of a shirt under its waistcoat).
+- **Check registration edge to edge as well as by tiles.** Phase correlation of gradients per tile catches a moved
+  outline, but on lit paintings it locks onto the new folds and reads them as shift (5 of 10 views, p90 up to 23.6 px).
+  For each strong render edge, the distance to the nearest strong painted edge (p90 1-2 px on every view) shows that no
+  outline moved. Blur 3x3 first, or the render's grain counts as edges (`tools/wear_registration.py --edges`;
+  `--min-edge` for the tile number on structured tiles).
+- **A mesh shared by two versions is painted once.** Check vertex equality; then one set of lit paintings gives both
+  versions their relief.
+- **Check a regenerated map set against the shipped mesh before applying it.** A map set older than its mesh's last fit
+  should be re-baked when the fit lands (every vertex within 0.003 mm and identical UVs showed the regenerated islands
+  were the right ones).
+- **Find a splotch by turning one layer off per run,** measured as band-passed luminance (3-30 mm) taken as a log ratio
+  against the same render with every layer off, so the limb's own shading drops out; a plain std is all shading
+  (`tools/mottle_index.py`). On a stocking it named the painted wear tone, not the knit grain.
+
+**Prompt wording that worked** (wear and wrinkle paint-overs):
+- "Stay exactly where they are, pixel for pixel", with `complexity=low`, for lit views of sleeves and cuffs (tile p90 from
+  16-26 px to 10-14 px).
+- "Add nothing that is not in the picture; no hands or props" (a side view came back with a hand at the hip).
+- "Soft satin folds, not leather" for satin (legs came back with sharp, glossy creases).
+- "Matte clay shading, no shiny reflections, no bright highlights" for any glossy material.
+- Name each real feature by its flat tone: "the pocket welts are only the two darker gold strips".
+- On a quilted or seamed piece, leave the source crop (image 2) out of the lit prompts and say "keep each stitched line
+  where it is, curve for curve"; on faint side views add that the faint lines are the only lines. With the crop, the
+  model redrew curved quilting as the crop's straight grid. Render code-drawn quilting stronger in the guide (normal
+  strength 4, 6 on a side view) so the model sees it.
+- "Keep every wave of the top seams and the sleeve's outline" (a sleeve from behind came back puffier and straightened).
+- "The channels are puffed, not stitched" (stitched dashes appeared on puffed channels).
+- For a revealing garment, ask for side views last and plan a mirror of the other side; the service refused one at
+  moderation.
+- Evidence: handbook 2026-12-09 "Brief: wrinkle paintings of side views and legs"; 2026-12-11 "Painted wear on a Larian
+  coat from several views", "Painted wear on fully visible pieces", "Painted creases on a satin bodysuit, patent heels
+  and stockings", "Painted wear trial on a quilted Marvelous Designer jacket", "Painted wear trial on the shorts, crop
+  top, belt and boot shell", "Silk-smooth stockings", "Matte opaque tights".
 
 ## Review
 

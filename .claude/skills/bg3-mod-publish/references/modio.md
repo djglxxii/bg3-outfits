@@ -39,7 +39,8 @@ Per-mod tools need a `layers.json` entry first (see SKILL.md).
   live description first and compare it with the committed HTML, whitespace ignored. Push the local file only where
   they match; where they don't (Derethee live is still the 1.0 text; Aerobics and Y2K live lack the appearance
   credits line), make the change inside the live text, so nothing unreleased goes out with it.
-- **Tags:** `POST /tags` with all eleven at once.
+- **Tags:** `POST /tags` with all eleven at once, as form field `tags` repeated (`data={"tags": [...]}`, as
+  `bg3data.modio.tags` sends). `tags[]` answered HTTP 500 (Outfit Pack 1.0.0.33, 2026-12-11).
 - **File:** `PUT /games/6715/mods/{id}/files/{file id}` with `changelog` and `active=true` sets the release note and
   makes it the live file, even with the virus scan still pending. It also moves the mod's `status` from 0 to 1
   (accepted), the "live but private" state; `visible` stays 0 and the public API answers 403 "could not be found".

@@ -6,7 +6,8 @@ can be skin tight, like the leotard. but most clothing will hang"). A crop top, 
 `modelling.md`, "First: what object is it?", part 3. A glove is one of the tight ones.
 
 For garments that lie on the skin with nothing between: leotards, bodysuits, leggings, swimwear, tight
-tops, briefs. A loose garment hides the body. A close one shows every decision about which of the body's
+tops, briefs. A snug sleeved top is drafted as a stretch-knit bodice, not cut down from a woven garment
+(`pattern-drafting.md` §4). A loose garment hides the body. A close one shows every decision about which of the body's
 forms it follows, so this guide goes stage by stage through what to follow, what to smooth away and how the
 edges run. It adds to the stage guides (`modelling.md`, `skinning.md`, `uv-layout.md`, `texturing.md`).
 
@@ -256,6 +257,15 @@ glance misled.
 - **Don't even out a graded patch.** Laplacian passes pull a finer patch out toward the coarse side: 3
   vertices were left within 4 mm of the nipple's tip, of about 10. Leave the patch out of the evening-out
   (Poisson spacing is even enough there), and seed a vertex where the shape peaks.
+- **A ring rule that only raises points never takes offset back.** Neighbour floors ("no point under its neighbours
+  less 0.3 mm") and max-smoothing spread each raised point along the limb and add offset wherever the body's facets
+  are widest. On a stocking's top this built a soft roll 5-8 cm tall under the band (offset 3.0 mm rising to
+  4.4-5.5, the radius bending out then in): in game "like there is a band underneath the stocking". Fix with inward
+  moves only, capped at the offset below the roll + 0.3 mm; smooth the radius along the limb (not the offset, which
+  carries the facets) with the end row held, and smooth the move round the ring (smoothing the radius round it
+  flattens the ring). After any such rule, profile the offset up the limb at four azimuths and look for an out-and-in
+  bend, not only the least clearance (§9; Harlequin 1.0.0.56, `tools/smooth_harlequin_stocking_top.py`; handbook
+  2026-12-11, "A roll in a stocking's top").
 
 ## 8. Skin, UVs and textures
 
@@ -278,6 +288,9 @@ glance misled.
 - Render posed shots with the game's normals (`skinning.md`, "Test in poses"), or Blender's facets read as
   lumps.
 - Compare the outline with the sheet row by row, and its curvature with itself.
+- Profile the offset up each limb at front, back and both sides, and look for a bend out and back in (§7).
+- Measure a low-backed or backless top over every race's own body that wears the mesh, not only the workbench body:
+  on Body Type 1, `TIF_F_NKD_Body_A`'s spine ridge and tail root (`other-bodies.md` §1).
 - Assert cover over the nipple and the vulva with rays, at rest and in the loops.
 - Show the user the front, three-quarter and crotch close-ups beside the reference mod, and the options where
   cover and the drawing conflict.

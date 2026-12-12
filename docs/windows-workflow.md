@@ -970,3 +970,17 @@ python outfit.py reference --package Models --search HUM_F_ARM_Leather --limit 2
 patches if a later update changes an asset; rerun `reference --root-templates` so
 generated race maps follow the installed game. Extract helpers restrict game data to
 `reference/game/`; full vanilla extracts and other authors' mods must stay out of Git.
+
+Path quirks (handbook 2026-12-10, "A mod's mesh names can lead to the Larian garment it was cut from"):
+- `bg3outfits.reference.extract(package, internal, destination)` takes the destination *file* path, not a folder.
+- Divine's `convert-resources` needs absolute paths.
+- In a headless Blender script a relative output path resolves against `C:\`, not the repo (a stray
+  `C:\reference\game\...` folder already holds older renders). Build output paths from the repo root.
+
+Reading Larian's garment files (handbook 2026-12-12, "Larian's own clothes in the parts catalogue"):
+- Larian's colour and normal maps are virtual textures, not DDS beside the GR2. `tools/catalog/read_vt.ps1` (pwsh,
+  LSLib) exports their layers. The normal and physical layers start at level 1, not 0.
+- A vanilla visual lists LOD1 to 4 as objects of their own: draw LOD0 only.
+- The cloth proxy has an object entry in a vanilla visual (Toolkit-made mods leave it out): do not draw it.
+- Some skirts are two shells on one surface facing opposite ways. They z-fight in a render unless back faces are
+  culled (`tools/catalog/run.py --vanilla` culls them).

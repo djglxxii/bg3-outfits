@@ -49,6 +49,31 @@ starting choice, and record the in-game result in `docs/validation.md`.
 - **One camp outfit can equip a different body shape with its garment:** EQLngerie's `CAMP_EQL_Pillar_Queen` equips a
   body visual that draws its own skin meshes and masks the vanilla torso, thighs and shoulders (handbook 2026-12-10,
   Game data; still open there with the Might Maiden work).
+- **Look the part up before building it.** `reference/game/catalog/` (ignored) names the parts of nine studied mods
+  and of Larian's own garments, one `construction.md` per visual; `python tools/catalog/find.py "<word>"` makes a
+  contact sheet (`--mod vanilla` for Larian's). Rest-pose renders and measured mesh data only, nothing seen in game.
+  What they show, as starting points (handbook 2026-12-11, "The parts catalogue covers all nine studied mods"):
+
+  | Part | Search | How it is built |
+  |---|---|---|
+  | Knot, bow | `"knot"`, `"bow"` | A knot block with the loops pushed into it, creases in the normal map. The one modelled woven knot is a frog closure's button (Crimson Wings, about 1,550 triangles a half) |
+  | Tailoring | `"waistcoat"`, `"collar"` | Under-collar, collar fall and lapels as separate folded layers (Scarlet) |
+  | Pleats | `"pleat"` | Modelled units, not a texture (Duskraven: 12 knife pleats of about 1,200 triangles each; Maid Skirt) |
+  | Fur | `"fur"` | About ten layered alpha-cut sheets (Regal, 6,400 triangles) or hair cards (Artoria, 50,300) |
+  | Draped, ruched skirt | `"cowl"`, `"ruch"`, `"gown"` | One sheet, simulated with a same-size or reduced proxy; firm setting AnimDrive spring 225, soft 25 (Skirbie) |
+  | Chain | `"chain"` | Flat alpha strips in most; modelled links in Scarlet and Modokawa |
+
+  Known gaps: the search matches parts of words and stops at 24 hits; there are no per-height off-skin figures; visuals
+  fitted to a fuller bust measure wrongly near the bust.
+- **How Larian builds clothes** (vanilla chunk 1: 50 jackets, shirts, dresses, trousers; handbook 2026-12-12, "Larian's
+  own clothes in the parts catalogue"; rest-pose renders and measured data, not seen in game):
+  - A shirt is 2,800 to 9,400 triangles, a long coat about 10,000.
+  - Body panels are single sheets, doubled only at collars, plackets, cuff facings and ruffles.
+  - Folds are in the normal map; only silhouette, gathers and puffs are modelled.
+  - Most clothes are skinned with no simulation. A simulated skirt runs on a 400 to 800 triangle proxy, AnimDrive
+    spring 25 to 125, StretchLimit 1.2.
+  - Lacing is separate cord tubes with a tied bow, or only in the maps. No trouser fly is modelled.
+  - Under a corset the shirt's midriff is deleted; small fill plates close the neck hole over the hidden torso.
 
 ### Model
 
@@ -60,6 +85,14 @@ starting choice, and record the in-game result in `docs/validation.md`.
   The normal map does. Spend geometry on the silhouette, hems, folds that change the outline and
   hard trim. Bake fine wrinkles, seams and weave into NM. `check_garment.py` reports `vertices`
   and `triangles` among its metrics.
+- **Big folds in the mesh, fine ones in the normal map.** Every studied maker models the large folds of skinned cloth,
+  which gets none from simulation (ruffle tiers, a circle skirt's waves, bow loops, puffed sleeves, crumpled strings),
+  and puts everything fine in the normal map (creases on bows and knots, ruching, rib knit, seams, stitching, boning,
+  pockets). Their relief follows the form under it, as a bake from a sculpt or a drape would [mine, inferred from
+  rest-pose renders, not seen in game]. Ours painted over a render passed on a hanging jacket and read as melted wax on
+  skin-tight pieces in game; for a tight piece the route to try is a finer MD drape baked to the game mesh's normal
+  map, with the image model kept for grain and wear [mine, not tested] (handbook 2026-12-11, "Where other makers put
+  folds and creases").
 - **Body under the cloth.** The Char body garments don't mask `Torso` or `Thighs`, so the body
   stays drawn under them. That works only when the cloth clears the skin in every pose, so keep
   the 4–7 mm offset. Mask a region only when the garment fully covers it and its pose tests show

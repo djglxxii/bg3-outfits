@@ -154,6 +154,20 @@ the first came from an addition: padding, a two-sided shader, a separate zip, fa
   Equipment visuals resolve in `Shared.pak`'s clothing banks to a GR2 in `Models.pak`
   (`python outfit.py reference --package Models --search HUM_F_CLT`). Larian's women's jackets run 6,851 to 10,082
   triangles and are smooth: the folds are in the normal map [measured]. Extracts stay in `reference/game/`.
+  - **Search the parts catalogue first, and name the entries considered** before choosing a piece's route (cut from a
+    garment, or Marvelous Designer). `python tools/catalog/find.py "<word>"` makes a contact sheet of named parts from
+    nine studied mods; `--mod vanilla` searches Larian's own garments. The catalogue is rest-pose renders and measured
+    mesh data, not in-game evidence. Each mod's entry carries its permission: Larian's own meshes may be cut from;
+    a mod is for study or for reuse with credit, as its entry records. Only chunk 1 of Larian's 13 is catalogued (50
+    garments); more run only when the user asks (`python tools/catalog/run.py --vanilla --chunk N --no-outfit`). What
+    the searches found while naming is in `mod-patterns.md` (handbook 2026-12-11, "The parts catalogue covers all
+    nine studied mods"; 2026-12-12, "Larian's own clothes in the parts catalogue").
+  - **A mod's mesh names can lead to the Larian garment it was cut from.** Queen's Garments' Nightsong Dress meshes are
+    called `OLD_HUM_F_ARM_Nightsong_A_*`; the base game ships `HUM_F_ARM_Nightsong_A_Body_OLD.GR2`, a 55,826-triangle
+    garment with a hip belt, pointed loincloth panels and side drapes. `_OLD` and `SharedDev` names do not come up in
+    a search by the item's name. Give `bg3outfits.reference.extract` the destination file path, and Divine absolute
+    paths: a relative path in a headless Blender script resolves against `C:\` (handbook 2026-12-10, "A mod's mesh
+    names").
 - **Read it before cutting.** Count its walls (outside and lining), its open edges and its own crossings, at rest and
   in the game's idle. It was cut for another under-layer: that coat ran 2-3 cm inside a crop top's bust.
 - **Tell the walls apart by the skin's normal at the nearest point,** not by the line from the skin to the face. Inside
@@ -431,6 +445,13 @@ length round the outline rather than equal angles (equal angles bunch on a flat 
 straight edges show as facets on a snug cuff. Averaging the radius round the limb (±8°) removes them but
 dips under the bulges (lining 2.4 → 1.1 mm off the skin): raise it back to the hull wherever it fell short,
 then smooth lightly (±4°; 1.8 mm).
+
+**For hull rings from the hips to the bust, drop the arms and use a smoothed radius table.** Slices of the workbench
+body at one height tore a skirt block-out into shreds: the A-pose arms reach the hip and bust slices, and a 9k-vertex
+body is too sparse for one thin slice to give a smooth ring. Drop the vertices weighted over half to the arm groups,
+then build one radius table by (height, angle) from a fixed centre, in 1 cm slabs, smoothed over 3 cm and 15 degrees
+[mine] (`tools/create_gladiatrix_blockout.py`; handbook 2026-12-10, "Hull rings need the arms dropped"). A block-out
+only: it was not built further or seen in game.
 
 **Take a hull from rays, not from a thin band of vertices.** A hull of the body's vertices within 4 mm of a height
 holds too few points: a channel's edge built on it went wavy (its cut 33 → 51 mm tall) and dipped 5 mm under the skin.
@@ -1009,6 +1030,12 @@ Print these from the generator itself, and fix them before showing anything:
   in `tools/mp_objlib.py`) with the hard edges marked by angle (`ml.make_object(sharp_angle=)`): 3 islands and
   smooth pieces [measured]. The crossing checks hide the fault, because they treat faces at one place as
   neighbours.
+- **Sharp-edge angle:** print the histogram of the part's dihedral angles and put the threshold in its gap. On a
+  curved, chamfered part the rim's angle sweeps a range: a chamfered metal band (a cone) ran 25-64 degrees round its
+  ring, so `sharp_angle=40` split only stretches of it, and every switch showed in game as a light/dark step the full
+  height of the one-quad band. Splitting every edge over 18 degrees (the gap was 10-25) fixed it with no vertex moved
+  (Harlequin choker 1.0.0.53, `tools/fix_harlequin_choker_normals.py`; handbook 2026-12-11, "A crease in a metal
+  band"). A step the full height of a one-quad strip is a normal switch, not a texture or a kink.
 - **Triangles:** report per piece and in total, as information. There is no cap, not even the example
   mods' counts (SKILL.md stage 1): match the reference. If a detail comes out faceted or flat, give it
   more triangles where it is modelled. The other way round, a part needs only the rows its shape needs: before the
@@ -1084,6 +1111,12 @@ and before skinning.
 
 `docs/outfit-art-workflow.md` §2 lists them by garment. The ones that recur:
 - Projecting every vertex to its nearest skin point folds fabric into hollows. Bridge them.
+- **Pushing folded cloth off the skin irons the folds flat.** A per-column push to a minimum offset, or onto the
+  tape-measure line, lifts the valleys more than the crests, and the gathers vanish wherever the push is large. Move
+  each fold out whole, by the largest push across its width (`fold_max` over 11 columns in
+  `tools/create_gladiatrix_mini.py`). That generated mini was stopped after three review rounds (a waistband that did
+  not read, a placket too flush, kinks under the band) and made in Marvelous Designer instead, as the standing rule
+  says: cloth is not generated round the body in code (AGENTS.md; handbook 2026-12-10, "Pushing generated gathers").
 - Measure clearance from an under-layer along the vertex's own ray (outermost hit plus the gap), not
   to the nearest point: that misses a layer seen edge-on.
 - **A field sampled by rays misses thin parts seen edge-on.** A scarf laid on a front ray field (rays every millimetre)

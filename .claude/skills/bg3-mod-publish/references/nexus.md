@@ -37,6 +37,15 @@ API also has its own long **id** (14920716412272 for the same mod); `/mods/{id}/
 4. On the user's yes, rerun with `--apply`. The previous version is archived unless `--keep-old`.
 5. Re-read with `publish_status.py --site nexus` and record the result.
 
+**A file version's description is set only at upload.** The v3 API takes `description` only in
+`CreateModFileVersionRequest`; `UpdateModFileRequest` has just `name`. `bg3data.nexus upload` sends no description
+and has no option for one yet (a known gap), so a new version's file description comes out empty and can then be set
+only in the browser: ask the user. Don't automate the Files editor's description box: it took typed text visually,
+but its `edit-file` request still sent `"description": ""` (twice), and a third save met a Cloudflare challenge (403)
+(Outfit Pack 1.0.0.33, 2026-12-11; `docs/validation.md`, "djgLXXII's Outfit Pack 1.0.0.31"). With no `layers.json`
+entry for a mod, replacing `bg3data.nexus.nexus_entry` in the calling script runs the tool's dry run and upload
+unchanged.
+
 ## Page text and settings
 `bg3_nexus_page` drives a dedicated Edge window (CDP port 9223) the user signed in to once: `pull` writes
 `nexus/page.toml` and `description.bbcode`, `diff` compares, `push` is a dry run unless `apply=True`.

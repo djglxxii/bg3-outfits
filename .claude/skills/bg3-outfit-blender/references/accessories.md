@@ -228,6 +228,21 @@ Worked example: the Mulhorandi Priestess top, collar, cuffs and crown (`tools/cr
   standing in the gap reads as a loose pin; six-sided knuckles at 2.2 mm as square tongues. Judge it in a level
   close-up straight onto the joint and one from above; general clay views never settled it (Mulhorandi test B,
   `projects/mulhorandi-regalia-b/review/audit.md`; painted in 1.0.0.27, `tools/texture_mulhorandi.py`, `hinges()`).
+- **A rigid closed collar needs a hinge to open round the neck.** With a clasp at the back centre and a pendant at the
+  front, a jeweller makes it a front arc and two back quarters hinged at the sides (90 degrees from the clasp, at the
+  band's widest point), so the bail and pendant never move. One hinge opposite the clasp would sit under the bail or
+  lopsided beside it. Painted at a clasp's scale, a hinge reads as: a barrel about 2.2 mm wide and 0.25 mm proud, three
+  knuckles with fine seams, a split through the whole band each side, the pin's end on the rims. Multiply the maps'
+  own tone, roughness and normal (add slopes to the decoded normal, don't replace it), so the metal's grime runs on
+  across it, and change only the texels the hinge touches so the rest of each map keeps its bytes. At game size it is
+  a fine line at most; the close-ups read as a hinge (Harlequin Choker 1.0.0.58, a fresh-eyes catch; handbook
+  2026-12-11, "A rigid collar with a back clasp and a front pendant hinges at the sides").
+  - **Painting into an atlas that was moved, not baked:** rasterise the shipped GLB's own UVs for per-texel 3D positions
+    and normals, find the faces by normal (outer, inner, rims), and spread each change into the gutters from the
+    nearest island texel (`texlib.Atlas`), so island edges show no seam. In bg3-ag, PNG rows from the top: x = 2A - 1,
+    y = 2G - 1 along +rows; check the sign on a painted groove whose walls should tilt toward it.
+  - Make a rerun safe: paint only maps whose sha256 is the expected input, and have the tool that writes the maps call
+    the same paint step, so either route gives the same maps (`tools/paint_harlequin_choker_hinges.py`).
 - **Size small hardware from the source's own proportions:** a painted pack view shrank a choker (14 mm against 18) and
   its pendant (13 x 18 against 27 x 30).
 - **Hardware over strap ends is lifted until it cuts nothing** (`settle` in `tools/create_harlequin_straps.py`): 0.3 to

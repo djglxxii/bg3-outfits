@@ -173,6 +173,21 @@ sat 8.9 mm inside the ridge ("her back is clipping a bit through the vest"). A p
 fault to fix before the test, even by under 1 mm: pieces left alone showed in game ("as if they are a bit too small").
 This holds for any piece over unmasked skin, not only skin pieces.
 
+The same holds on Body Type 1: tieflings wear HUM_F's meshes but draw `TIF_F_NKD_Body_A`, with a ridge up the lower
+spine (19 mm outside the human back above the tail's hole, 9 mm at z 1.21), a flare round the tail's root and small
+bony points (3-4 mm) [measured]. They have no loops of their own and move with `HUM_F_Rig`'s. A low-backed bodysuit
+sat up to 8.4 mm inside her in every loop frame; in game the centre-back binding looked broken with pale points beside
+it (Harlequin 1.0.0.54). Measure every low-backed or backless top over her body at stage 3.
+- **Fix it with her own fit, not a looser human one.** The builder's skin-twin mesh (`art/mesh/TIF_F.glb`) carries the
+  HUM_F mesh, distance versions included, moved by one smooth push field (each vertex keeps its HUM_F gap over her
+  body, 4 mm at most, sigma 20 mm), normals and tangents turned with their faces; UVs, weights and triangles untouched,
+  so the human bodies keep theirs byte for byte (`tools/fit_harlequin_motley_tiefling.py`). Easing the HUM_F fit
+  instead would have left the human back standing 9-13 mm off. Larian ships 42 `TIF_F_` clothing models of its own.
+- **Leave free only what the tail's core covers.** Freeing every vertex near the tail hole's rim left a chevron of the
+  root's flare inside the cloth; freeing only cloth more than 8 mm inside the tail at rest (`TIF_F_Tail_A`) cleared it,
+  so a swaying tail cannot show it. Result: back crossings 0 in all 40 loop frames, was 8.4 mm in all; the fix has
+  no recorded in-game verdict yet (`projects/harlequin-motley/review/tiefling-poses.json`; handbook 2026-12-11, "A tiefling's back ridge").
+
 ## 2. Map the bodies
 
 Two bodies that share a base mesh can be paired vertex for vertex. HUM_F and HUM_FS do: the same

@@ -366,6 +366,14 @@ Lettering or a badge on an item whose maps are approved can go in without touchi
   untouched (`tools/uv_pop_princess_clothes.py --tee=PP_TeeCovered`; 3,672 texels/m against 3,837). Copy the shared
   pieces then; one object can't hold two UV layouts. Where both items read the same maps, link the objects instead
   (`modelling.md`, "Fork the nearest item that passed in game").
+- **A piece moved out of an item into its own item gets its own maps without resampling.** Move its UV islands by
+  whole texels from the source atlas into a smaller one; islands whose boxes overlap move together as one box; keep a
+  gutter of the source's own texels round each (8 px). Nothing turns or scales, so tangents and normal maps hold and
+  the check is exact: every triangle centre reads the same texel in all four maps. Compare integer texel indices, not
+  re-floored UVs (a centre at x = 161.99983 floors differently). Harlequin Choker: 131 islands in 22 boxes from the
+  4096 atlas into a 1024 one, skyline packing 60% full, where a shelf packer did not fit (`tools/split_harlequin_choker.py`;
+  `projects/harlequin/review/bt1-1057/split-checks.json`; handbook 2026-12-11, "Moving a piece out of an item into its
+  own Underwear item"). The packaging side is in `release.md`.
 
 **A badge or patch added late.** Scale only its own faces up in free room, with no repack, and hash-check every other
 UV (26 belt faces from 1.4 to 8 texels a mm, `tools/uv_harlequin_m_badge.py`). Lay the art by 3D position (arc length

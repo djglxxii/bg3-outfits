@@ -53,6 +53,14 @@ and ribbons
   The Sock Hop sheet's skirt is 690 mm wide there: its edge runs from 78 mm outside one hand to 12 mm inside the other,
   and in game the idle hands sat inside it (1.0.0.11, 1.0.0.32). The hands decide how wide a skirt can be and how stiff
   its cloth (§6). In the sprint a knee comes 0.45 m forward [measured].
+- **The same holds for a skinned side drape: turn it back rather than widen it into the hands.** The idle hands, human
+  and elf, hang 7-42 degrees in front of the side at hip to mid-thigh height. A side drape cut from a game garment and
+  spread 1.6x to a reference's flare took them about 20 mm deep (2,317 pairs; the untouched game drape: 364, 9.5 mm).
+  Turned 30 degrees toward the back from the belt down, then forward again lower down, it cleared every idle frame and
+  kept the run's thigh contacts at the game drape's level (the user's idea; Gladiatrix,
+  `tools/cut_gladiatrix_ns_drapes.py`, not seen in game). Push a widened strip off the layer under it with one smooth
+  field of height and angle, never per vertex or per cell: those crossed the game drape's tight folds (1,152 pairs).
+  When a reviewer reads a fluted hem as "two layers parting", measure the layers' edge gap first (it was 0 mm).
 - **Simulate the skirt at its drawn resolution.** Give its roundness enough columns: 56 showed as corners at the hem
   (1.0.0.3); 84 shipped. Three dense skirts moved by a coarse proxy clipped where the skirt simulated as drawn didn't
   (1.0.0.3), and why isn't known. The Sock Hop skirt ships on a proxy made of its own outside, one particle per drawn row
@@ -208,6 +216,11 @@ built here yet.
 
 - **Choose the settings for the fabric the garment is made of,** not for a pleasing swing. The Maid's set (spring 100,
   `Damping` .015) read to the user as "very light thin silk"; a felt skirt needed stiffer cloth.
+- **Copy a vanilla example's construction, not its cloth numbers, when the garment's length and weight differ.** A
+  long, heavy coat skirt on Larian's Gortash coat-skirt settings (spring 125, no damping force, `Damping` .015) read in
+  game as "far too loose. it's flapping around like thin cloth" (Harlequin Body Type 2, 1.0.0.49). It was moved to the
+  Sock Hop felt set (spring 100, damping force 500, `Damping` .10; below) with a lower hold (.98 to .87), but that body was dropped before the change was judged in
+  game, so the replacement is untested (handbook 2026-12-11, "Gortash's settings were too loose").
 - **Stiffness takes the spring and the damping force together.** At spring 100, `AnimDriveDampingForce` 5, 15 and 50
   showed nothing (1.0.0.6, 1.0.0.7). Spring 500 with force 200 was "definitely stiffer" (1.0.0.8), and `Damping` .10
   took out the "wiggle" (1.0.0.10). Which of the three did what isn't separated.

@@ -179,8 +179,30 @@ brief: what to deliver, what to attach, a shared prompt, and the checks after ge
   items and its description. The meshes are in `modelling.md`, "Fork the nearest item that passed in game".
   Every item a bag holds needs its own `loot.json` with `{"delivery": "none"}`, or it lands loose in the chest as well
   (Pop Princess 1.0.0.21); the bundle build now refuses that double (`chest_twice` in `bg3outfits/bundle.py`).
+- **A piece moved out of an item into its own item** (Harlequin's choker into two Underwear items, 1.0.0.57;
+  `tools/split_harlequin_choker.py` is the pattern; handbook 2026-12-11, "Moving a piece out of an item"):
+  - Cut it from the built GLB, not the .blend, at every level, so the source item's distance versions carry over.
+    Assert the piece's triangle count and that every other body's fit has the same triangles and UVs; make the
+    script refuse to run twice. When checking in Blender, keep only the `HUM_F_ARM_*` objects: its glTF import adds
+    bone-shape "Icosphere" meshes.
+  - Its maps are moved texel for texel (`uv-layout.md`, "Adding a part to a finished item"). A new BM with no clear
+    texels fails the cut-out shader's check: give it a clear block (64 px in a corner).
+  - Worn with another garment in one item, it is a second material: the piece's meshes with their own `layer_suffix`
+    and maps, interleaved with the other's level by level. Assert the two GLBs' joints and inverse bind matrices
+    match first.
+  - The source item keeps its vertex bytes and its maps; only its triangle indices are renumbered.
+  - Listing the new items can push the bundle description past mod.io's 250 characters (the build warns).
+  - Review the source item again after the move: fresh eyes found the choker, a rigid closed band with only a back
+    clasp, had no way to open round a neck, which earlier reviews missed (`accessories.md` §10).
+- **Check an icon's reference render for pieces that left the item.** A reference script that renders an item's
+  collection draws whatever the collection still holds: the Motley's reference took in the choker after it became its
+  own item, and the old icon showed it floating over the neckline. Leave it out of the render, say "nothing floating
+  above the neckline" in the prompt, and check the built DDS (`tools/render_harlequin_icon_refs.py --item=motley`;
+  handbook 2026-12-11, "Motley icon without the choker").
 - **A new outfit's cover is a spec, not a new script:** `tools/compose_thumbnail.py --spec=<json>` (title,
-  tagline, painting, items, leader dot, glow and gem colours; `projects/hello-owlie/thumbnail.json`).
+  tagline, painting, items, leader dot, glow and gem colours; `projects/hello-owlie/thumbnail.json`). Set the leader
+  dot per painting: with a new hero painting the spec's old dot (330,470) fell on her crotch; (402,372) landed on the
+  belt band (Harlequin, 2026-12-11).
 - **What a screenshot hides, the painting invents.** The game's button prompts covered the boot soles and both
   candidates painted a tread the model lacks. Ask for the feet clear of the prompts, or describe the hidden part.
 - **Icon previews from the game maps.** An outfit whose maps are written straight as BM/NM/PM/MSK has no stage-6
@@ -307,7 +329,8 @@ brief: what to deliver, what to attach, a shared prompt, and the checks after ge
 - **The Mod Manager description** is the manifest's `description` (`bundle.json` for a bundle).
   Make it the mod.io summary word for word, at most 250 characters. Count it when you write it. Y2K's had
   251, which showed only after the first sync, so the build and the sync were done twice. A bundle's build
-  and sync warn about it since 2026-11-25 (`bundle_warnings` in `bg3outfits/bundle.py`).
+  and sync warn about it since 2026-11-25 (`bundle_warnings` in `bg3outfits/bundle.py`). The short summary in the
+  listing file is that same text: Harlequin's five-item summary was the bundle description word for word (240).
 - **Ask players for other bodies.** Every description says that players who want another body type can comment in
   the page's Discussion area, with the body type and race they play, and that it will be considered if enough are
   interested (the user, 2026-11-25: "let's always put this in our mod outfit descriptions. It's too much work to

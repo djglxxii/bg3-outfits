@@ -566,6 +566,37 @@ not copy it. `HUM_F_Queen_Lingerie_Pillar_Body_Queen` [measured with `tools/dump
   not carry over: Pillar's strip is too narrow to show the thigh passing it in a crouch; a wrap does show it.
 - Evidence: `reference/game/mods-lsx/eqlngerie/` and the GR2 in `reference/game/mods/eqlngerie` (ignored).
 
+## A fuller body with its outfit: Pillar Queen (Queen's Garments)
+
+Read on 2026-12-10 for Might Maiden from the ignored LSX extract.
+- `CAMP_EQL_Pillar_Queen` equips a Queen garment and the `HUM_F_Queen_Lingerie_Queen_v2_Body` visual
+  (`0764d34a-783d-4872-8a15-894a16b099d5`). That visual draws two skin meshes of its own and masks the vanilla torso,
+  thighs, décolletage and shoulders. `CAMP_EQL_Pillar` is a separate item with the base garment visual.
+- Modokawa Queen's body slices [measured] show a fuller bust, seat and thighs, near-vanilla at the knee and neck.
+- Evidence: `reference/game/mods-lsx/eqlngerie/Public/EQLngerie_7b25c953-f727-cab3-38eb-edad099baf4b/RootTemplates/`,
+  templates `80d5b818-1f97-45ca-ae69-df0fb7520204.lsx` and `9926804a-26d5-448e-a110-756a2f9123bd.lsx`;
+  `projects/might-maiden/reference/pack/objects.md` (handbook 2026-12-10, "EQLngerie equips the fuller Pillar shape").
+
+## Simulated drapes in four Queen's Garments outfits, and a kitbashed Larian dress
+
+Read on 2026-12-10 for the Gladiatrix drapes (rest-pose renders and files, not seen in game).
+- The Nightsong Dress's meshes are named `OLD_HUM_F_ARM_Nightsong_A_*`. The base game ships that garment as
+  `HUM_F_ARM_Nightsong_A_Body_OLD.GR2` (Models, `Shared/.../Humans/Resources`), one 55,826-triangle mesh on the
+  vanilla HUM_F body. `_OLD` and `SharedDev` names do not show in a search for the item's name, so read a mod's mesh
+  names when looking for the Larian garment it was cut from.
+- Each of the four outfits' simulated pieces is a drawn mesh plus a coarser proxy, or a duplicate at 0 mm.
+  AnimDrive springs are 25-30, apart from Chic's fitted skirt at 225 with damping 75. None turns area wind on.
+- Evidence: `projects/gladiatrix/reference/pack/objects.md`; renders in
+  `reference/game/mods-gltf/eqlngerie-1207/review/` (ignored) (handbook 2026-12-10, "A mod's mesh names can lead to
+  the Larian garment it was cut from").
+
+## The parts catalogue
+
+Since 2026-12-11 `reference/game/catalog/` (ignored) names the parts of nine studied mods (177 Body Type 1 visuals,
+1,954 parts; Queen's Garments is 1,558 of them) and of Larian's garments (vanilla chunk 1, 413 parts), one
+`construction.md` per visual. Search with `python tools/catalog/find.py "<word>"` (`--mod vanilla` for Larian's). The
+patterns it shows are in `.claude/skills/bg3-outfit-blender/references/mod-patterns.md`. Rest-pose renders only.
+
 ## What this means for the builder
 
 Already the same as these mods:

@@ -143,6 +143,19 @@ between and a corner at every edge's ends (MD sews whole lines only, and splits 
   its lower edge, 13.0 on its upper, 2.7 cm high. Laid on a field round the neck, the same collar flared like a funnel:
   the flare came from the field, not from the necks (the largest of the 31 heads' necks and the median agree within
   1 cm up to 157.7 cm).
+- **A stand over a neckline of several panels is one piece:** a shallow annular sector, tapered, its lower edge the
+  neckline's length with notches at the panels' seams, open at the centre back. Four collar strips sewn end to end
+  puckered at their side seams on two fits; the one stand did not (Might Maiden, MD only, not seen in game;
+  `marvelous-designer.md` §8, "Collars, sleeves, a bodice's join").
+- **A cascade that falls from a casing to a point is a ring sector.** The inner arc is the casing's length; the
+  outer/inner ratio sets the flare (3.5 hung flat, 7 matched the reference's flare in satin); each column cut to its
+  own drop gives the point (Gladiatrix drapes, MD only, not seen in game).
+- **A snug long-sleeved top is its own stretch-knit pattern, not a trimmed woven one.** A woven doublet trimmed down
+  for a second-skin top clipped at the shoulders, bust and cuffs, and a newly cut shoulder join made long, distorted
+  seam triangles. Draft it as a set-in sleeve leotard bodice and join it to the lower part at the waist. On the fuller
+  form the bust was reshaped locally (1,014 mm, +88 mm) while the sleeve and neckline stayed the same on both forms
+  (Might Maiden, `projects/might-maiden/pattern/measurements.json`; construction after Jalie's published set-in sleeve
+  bodice description; not seen in game). `close-fitting.md` §1 says which garments are close.
 - **Where block shapes come from:** a pattern-drafting text's standard method; an example garment's mesh, flattened
   (the shape and the seam lines, not the size); or GarmentCode (`github.com/maria-korosteleva/GarmentCode`, MIT
   licence, 2026-12-04). GarmentCode is a programmable, parametric pattern library; which pieces it has, how it takes a
